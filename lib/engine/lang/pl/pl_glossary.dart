@@ -50,7 +50,7 @@ plGlossary = <String, (String, String)>{
     'Być **w** obszarze znaczy być na dowolnym jego polu. W wypowiedziach '
         'przyimek zależy od nazwy: w kuchni, **na** pokładzie, **przy** '
         'wejściu. Grube ściany pokazują, gdzie obszar się kończy, a jego '
-        'nazwa jest wypisana na ścianie.',
+        'nazwa jest na tabliczce.',
   ),
   // "zajmują całe pole", the cards' words since 2026-12-07.
   'on': (
@@ -164,7 +164,7 @@ plGlossary = <String, (String, String)>{
   'samearea': (
     'Ten sam obszar',
     '**Obszar** to wszystko wewnątrz tych samych grubych ścian; jego nazwa '
-        'jest na nim wypisana. W **tym samym obszarze** znaczy: wewnątrz '
+        'jest na tabliczce. W **tym samym obszarze** znaczy: wewnątrz '
         'tych samych ścian, nawet daleko od siebie.',
   ),
   'alone': (

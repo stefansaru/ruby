@@ -1537,7 +1537,7 @@ solution A=1:3:3 B=1:4:4 C=1:1:1 V=1:2:2
 ''',
   '''
 case cat-tutorial-058
-title The Old Cat Treat Bag in the Roof Terrace
+title The Old Cat Treat Bag in the Laundry
 setting flats
 area A Stairwell
 area B Roof Terrace
@@ -1856,7 +1856,7 @@ solution A=1:1:2 B=1:3:3 C=1:2:4 V=1:4:1
 ''',
   '''
 case cat-tutorial-070
-title The Little Sock in the Roof Terrace
+title The Tiny Sock in the Courtyard
 setting flats
 area A Bedroom
 area B Courtyard
@@ -8858,7 +8858,7 @@ solution A=1:1:1 B=1:3:6 C=1:6:5 D=1:7:3 E=1:2:4 F=1:4:7 V=1:5:2
 ''',
   '''
 case cat-normal-058
-title The Last Cat Treat Bag in the Roof Terrace
+title The Last Cat Treat Bag in the Bedroom
 setting flats
 area A Roof Terrace
 area B Living Room
@@ -17814,7 +17814,7 @@ solution A=1:4:6 B=1:7:2 C=1:2:5 D=1:5:8 E=1:3:4 F=1:6:1 G=1:8:7 V=1:1:3
 ''',
   '''
 case cat-expert-022
-title The Lost Kitten in the Roof Terrace
+title The Lost Kitten in the Stairwell
 setting flats
 area A Laundry
 area B Stairwell
@@ -21416,7 +21416,7 @@ solution A=1:8:2 B=1:2:1 C=1:6:4 D=1:1:5 E=1:7:7 F=1:3:3 G=1:5:6 V=1:4:8
 ''',
   '''
 case cat-expert-082
-title The Tiny Kitten in the Roof Terrace
+title The Tiny Kitten in the Stairwell
 setting flats
 rule notouch
 area A Courtyard

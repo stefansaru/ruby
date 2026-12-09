@@ -96,8 +96,9 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    problem 118; GEN-002): "She was in the bathtub"; the meaning is "on", and a reindeer is
    kept off it as off any seat (GEN-071). *Why:* "People should be able to be in the bath"
    (owner). A cat is never in it since 2026-12-08 (GEN-081: nothing holding water holds a
-   cat; "Cats can sit on every object except the bathtub." when it is the one object
-   closed to cats). *Why:* a cat keeps out of water; the line "Cats can sit on every
+   cat; the water line names the bath: "Cats don't go in the water, not even the
+   bathtub.", or "Cats don't go in the bathtub." with no water on the grid, since
+   2026-12-09). *Why:* a cat keeps out of water; the line "Cats can sit on every
    object." with a bath in the room read as wrong (owner).
    An object is called by one name in every statement; the decorated tree of the
    Christmas places, `fir tree` in the data, is read as "Christmas tree" (owner,

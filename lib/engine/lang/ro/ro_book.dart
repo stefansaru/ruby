@@ -53,9 +53,7 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
     BookLine.areasTitle => 'Zonele',
     BookLine.areasNote =>
       'Nu toate zonele apar pe fiecare grilă. Fiecare zonă are numele '
-          'scris pe ea.',
-    BookLine.canBeOnLead => 'Poți sta pe următoarele obiecte:',
-    BookLine.nobodyOnLead => 'Nimeni nu poate sta pe următoarele obiecte:',
+          'scris pe o etichetă.',
     BookLine.practice => 'Încearcă-ți ideile aici',
     BookLine.solution => 'Soluția',
     BookLine.solutions => 'Soluții',
@@ -194,6 +192,17 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
       Mode.cat => 'Cel mult o pisică pe fiecare rând și pe fiecare coloană.',
       Mode.christmas =>
         'Cel mult un personaj pe fiecare rând și pe fiecare coloană.',
+    },
+    // Per story (owner, 2026-12-09, B4). Agent draft.
+    BookModeLine.canBeOnLead => switch (mode) {
+      Mode.detective => 'Poți sta pe următoarele obiecte:',
+      Mode.cat => 'Pisicile pot sta pe următoarele obiecte:',
+      Mode.christmas => 'Personajele pot sta pe următoarele obiecte:',
+    },
+    BookModeLine.nobodyOnLead => switch (mode) {
+      Mode.detective => 'Nimeni nu poate sta pe următoarele obiecte:',
+      Mode.cat => 'Nicio pisică nu poate sta pe următoarele obiecte:',
+      Mode.christmas => 'Niciun personaj nu poate sta pe următoarele obiecte:',
     },
   };
 

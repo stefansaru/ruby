@@ -27,7 +27,10 @@ const Set<String> vehicleKinds = <String>{
 /// bath."; ruled "Everyone, every mode"). Its card says "People can be in
 /// it." (`ObjectUse.getIn`); each language says "in the bathtub" with its
 /// own word (its list of the objects one is in, `enInKinds` and the like).
-const Set<String> inObjectKinds = <String>{bathKind};
+///
+/// The tent too since 2026-12-09 (owner, R08: "She was in the tent."):
+/// its card says "People can be in it.".
+const Set<String> inObjectKinds = <String>{bathKind, 'tent'};
 
 /// The bathtub: in a Cats case it holds water and no cat (GEN-081), and
 /// the water line names it (`catsWaterBathRule`, owner, 2026-12-08).

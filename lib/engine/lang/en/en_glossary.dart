@@ -39,8 +39,10 @@ enGlossary = <String, (String, String)>{
   ),
   'in': (
     'In',
+    // "on a tag" (owner, 2026-12-09, R07; "written on its wall" until
+    // then): the grid shows a tag.
     '**In** an area means on any square of that area. The thick walls show '
-        'where an area ends, and its name is written on its wall.',
+        'where an area ends, and its name is on a tag.',
   ),
   'on': (
     'On',
@@ -130,8 +132,9 @@ enGlossary = <String, (String, String)>{
   ),
   'samearea': (
     'Same area',
+    // "on a tag" (owner, 2026-12-09, R07; "written on it" until then).
     'An **area** is everything inside the same thick walls; its name is '
-        'written on it. In the **same area** means inside the same walls, '
+        'on a tag. In the **same area** means inside the same walls, '
         'however far apart.',
   ),
   'alone': (

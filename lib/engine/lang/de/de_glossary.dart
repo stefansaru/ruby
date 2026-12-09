@@ -37,8 +37,8 @@ deGlossary = <String, (String, String)>{
   'in': (
     'In',
     '**In** einem Bereich heißt: auf einem beliebigen Feld dieses Bereichs. '
-        'Die dicken Wände zeigen, wo der Bereich endet. An einer Wand steht '
-        'sein Name. Bei manchen Bereichen sagt man „auf“ oder „an“: auf der '
+        'Die dicken Wände zeigen, wo der Bereich endet. Sein Name steht auf '
+        'einem Schild. Bei manchen Bereichen sagt man „auf“ oder „an“: auf der '
         'Terrasse, am Ufer.',
   ),
   'on': (
@@ -135,7 +135,7 @@ deGlossary = <String, (String, String)>{
   'samearea': (
     'Selber Bereich',
     'Zu einem **Bereich** gehören alle Felder innerhalb seiner dicken '
-        'Wände. Sein Name steht an einer Wand. Im **selben Bereich** heißt: '
+        'Wände. Sein Name steht auf einem Schild. Im **selben Bereich** heißt: '
         'Beide sind innerhalb derselben Wände, egal wie weit sie voneinander '
         'entfernt sind.',
   ),

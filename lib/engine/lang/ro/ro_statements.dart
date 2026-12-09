@@ -45,6 +45,8 @@ import 'ro_names.dart';
 const Set<String> roInKinds = <String>{
   'tree', 'apple tree', 'cardboard box', 'basket', 'cat tunnel', 'cat bed', //
   'bathtub',
+  // "Era în cort." (owner, 2026-12-09, R08).
+  'tent',
 };
 
 /// The vehicles one is "pe" and not "în" in Romanian, a person and a
@@ -496,7 +498,9 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
             Sees() || LineHas() || BesideKind() => '',
             _ => ' nu $wasThere acolo',
           };
-          return '**${term('general', 'Nimeni')}** '
+          // "Nicio pisică" for the cats (owner, 2026-12-09, R29).
+          final none = cats(c, mode) ? 'Nicio pisică' : 'Nimeni';
+          return '**${term('general', none)}** '
               '${phrase(c, test, neg: true, mode: mode)}, și nici '
               '${thing.noun.def}$there.';
         }
@@ -664,7 +668,8 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     final (form, kinds) = line;
     return switch (form) {
       ClimbForm.every => 'Pisicile pot sta pe orice obiect.',
-      ClimbForm.except => 'Pisicile pot sta pe orice obiect, în afară de '
+      // "oriunde" (owner, 2026-12-09, R17: the cows are no object).
+      ClimbForm.except => 'Pisicile pot sta oriunde, în afară de '
           '${objectMark(c.kinds[kinds.single], theObject(ruleNoun(c, kinds.single)))}.',
       ClimbForm.list => 'Pisicile pot sta și '
           '${joined(<String>[for (final k in kinds) _onObject(c, k)], 'și')}.',

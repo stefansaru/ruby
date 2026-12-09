@@ -42,6 +42,8 @@ const Set<String> frInKinds = <String>{
   // The bathtub, for everyone (owner, 2026-12-07, problem 118,
   // "Everyone, every mode"; `inObjectKinds`).
   'bathtub',
+  // « dans la tente » (owner, 2026-12-09, R08).
+  'tent',
 };
 
 /// How a phrase is denied.
@@ -612,8 +614,9 @@ mixin FrStatements on WordingBase, FrCommon {
         // language; "En comptant le portefeuille, il y en avait exactement
         // 0 dans le canoë." until then). "n'y était pas" only of a place;
         // beside, seeing and a line's object: "Le portefeuille non plus."
+        // « Aucun chat » for the cats (owner, 2026-12-09, R29).
         final none =
-            "**${term('general', 'Personne')}** "
+            "**${term('general', mode == Mode.cat && c.lost == null ? 'Aucun chat' : 'Personne')}** "
             '${phrase(c, test, neg: FrNeg.bare, mode: mode)}';
         final place = switch (test) {
           BesideKind() || Sees() || LineHas() => false,
@@ -695,7 +698,8 @@ mixin FrStatements on WordingBase, FrCommon {
     final (one, _, fem) = folk(c, mode, find);
     final thing = findEntry(find).noun;
     final etait = thing.plural ? 'étaient' : 'était';
-    final voisin = '${thing.fem ? 'voisine' : 'voisin'}${thing.plural ? 's' : ''}';
+    final voisin =
+        '${thing.fem ? 'voisine' : 'voisin'}${thing.plural ? 's' : ''}';
     return "${fem ? 'Aucune' : 'Aucun'} $one n'était sur une case voisine "
         "de celle ${fem ? "d'une autre" : "d'un autre"}, "
         "**même pas en diagonale**, et ${thing.theWord} n'$etait $voisin "
@@ -775,9 +779,11 @@ mixin FrStatements on WordingBase, FrCommon {
     String named(int k) => objectIn(c, k, _theObject(c, k));
     return frTypo(switch (form) {
       ClimbForm.every => "Les chats peuvent s'asseoir sur tous les objets.",
+      // « partout » (owner, 2026-12-09, R17: the cows are no object).
       ClimbForm.except =>
-        "Les chats peuvent s'asseoir sur tous les objets, "
-            'sauf ${named(kinds.single)}.',
+        "Les chats peuvent s'asseoir partout, sauf "
+            '${frInKinds.contains(c.kinds[kinds.single].name) ? 'dans' : 'sur'} '
+            '${named(kinds.single)}.',
       // "sur le lave-linge, dans les cartons, sur les armoires et les
       // étagères": "dans" for the kinds a cat is in ([frInKinds]), as the
       // statements and the English ("in the cardboard boxes"); the

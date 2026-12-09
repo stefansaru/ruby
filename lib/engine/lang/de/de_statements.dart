@@ -601,8 +601,9 @@ mixin DeStatements on WordingBase, DeCommon {
         // 2026-12-08, the en-US book review; "Zählt man den Rubin mit, war
         // genau 0 im Kanu." until then). A test that is no place ends as
         // the denied "außer" does: "auch der Rubin nicht".
+        // "Keine Katze" for the cats (owner, 2026-12-09, R29).
         final none =
-            '**${term('general', 'Niemand')}** '
+            '**${term('general', mode == Mode.cat && c.lost == null ? 'Keine Katze' : 'Niemand')}** '
             '${phrase(c, test, mode: mode).main}';
         final place = test is! Sees && test is! LineHas && test is! BesideKind;
         return place
@@ -727,9 +728,9 @@ mixin DeStatements on WordingBase, DeCommon {
     String at(int k) => _onThe(c, k, isIn(c, k, Mode.cat) ? 'in' : 'auf');
     return switch (form) {
       ClimbForm.every => 'Katzen können auf jedem Gegenstand sitzen.',
+      // "überall" (owner, 2026-12-09, R17: the pigs are no object).
       ClimbForm.except =>
-        'Katzen können auf jedem Gegenstand sitzen, außer '
-            '${at(kinds.single)}.',
+        'Katzen können überall sitzen, außer ${at(kinds.single)}.',
       ClimbForm.list =>
         'Katzen können auch '
             '${joined(<String>[for (final k in kinds) at(k)], 'und')} sitzen.',

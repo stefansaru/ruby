@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/lang/base.dart' show floatOf, hasBath;
 import 'package:ruby/engine/lang/catalogue.dart';
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
@@ -82,9 +83,14 @@ void main() {
     addTearDown(() => Progress.setMode(Mode.detective));
 
     const pack = catPackCases;
-    final index = pack.indexWhere(
-      (String text) => parseCase(text).areas.any((AreaDef a) => a.closed),
-    );
+    // Water with no boat or raft on it: the plain water line (a boat or a
+    // raft adds to it since 2026-12-09, R16).
+    final index = pack.indexWhere((String text) {
+      final c = parseCase(text);
+      return c.areas.any((AreaDef a) => a.closed) &&
+          floatOf(c) == null &&
+          !hasBath(c);
+    });
     expect(index, greaterThanOrEqualTo(0));
     await tester.pumpWidget(
       MaterialApp(

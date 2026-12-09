@@ -102,7 +102,7 @@ def column(c):
 # (what it teaches, told at Christmas too, steps), in the order of lessons.txt.
 LESSONS = [
     ("The goal, the grid, the cards, and placing everyone", True, [
-        say("The scene", "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name hangs on a tab.", GRID),
+        say("The scene", "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name is on a tag.", GRID),
         say("The cards", "Everyone who was here has a card. What a card says is true, and it tells you where that {one} was.", CARDS),
         say("Your goal", "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.", card("V")),  # owner, 2026-12-08 (the rule's own words; "shared an area with" until then)
         say("{A} was on a chair", "**On** an object means being on the square that holds it. This scene has one chair, in the Kitchen.", sq("B2")),

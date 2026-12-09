@@ -57,10 +57,8 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
       'Eles ocupam o quadrado inteiro. Dá para ficar ao lado de um deles.',
     BookLine.areasTitle => 'As áreas',
     BookLine.areasNote =>
-      'Nem toda grade tem todas as áreas. Cada área tem seu nome '
-          'escrito nela.',
-    BookLine.canBeOnLead => 'Dá para ficar em:',
-    BookLine.nobodyOnLead => 'Ninguém pode ficar em:',
+      'Nem toda grade tem todas as áreas. O nome de cada área fica em uma '
+          'plaquinha.',
     BookLine.practice => 'Teste suas ideias aqui',
     BookLine.solution => 'Solução',
     BookLine.solutions => 'Soluções',
@@ -194,6 +192,17 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
       Mode.detective => 'No máximo uma pessoa por linha e por coluna.',
       Mode.cat => 'No máximo um gato por linha e por coluna.',
       Mode.christmas => 'No máximo um personagem por linha e por coluna.',
+    },
+    // Per story (owner, 2026-12-09, B4). Agent draft.
+    BookModeLine.canBeOnLead => switch (mode) {
+      Mode.detective => 'Dá para ficar em:',
+      Mode.cat => 'Os gatos podem ficar em:',
+      Mode.christmas => 'Os personagens podem ficar em:',
+    },
+    BookModeLine.nobodyOnLead => switch (mode) {
+      Mode.detective => 'Ninguém pode ficar em:',
+      Mode.cat => 'Nenhum gato pode ficar em:',
+      Mode.christmas => 'Nenhum personagem pode ficar em:',
     },
   };
 
@@ -364,9 +373,8 @@ String? ptPtBookLine(BookLine line) => switch (line) {
   BookLine.nobodyOnNote =>
     'Ocupam o quadrado inteiro. Podes ficar ao lado de um deles.',
   BookLine.areasNote =>
-    'Nem todas as áreas aparecem em todas as grelhas. Cada área tem o '
-        'nome escrito nela.',
-  BookLine.canBeOnLead => 'Podes ficar em:',
+    'Nem todas as áreas aparecem em todas as grelhas. O nome de cada área '
+        'está numa etiqueta.',
   BookLine.practice => 'Experimenta aqui as tuas ideias',
   BookLine.notes => 'Notas',
   BookLine.promoSpread => 'Afirmações à esquerda, grelha à direita',
@@ -489,6 +497,16 @@ String? ptPtBookModeLine(BookModeLine line, Mode mode) => switch (line) {
     Mode.detective => 'No máximo uma pessoa por linha e por coluna.',
     Mode.cat => 'No máximo um gato por linha e por coluna.',
     Mode.christmas => 'No máximo uma personagem por linha e por coluna.',
+  },
+  // Per story (owner, 2026-12-09, B4); "tu", the personagem feminine.
+  BookModeLine.canBeOnLead => switch (mode) {
+    Mode.detective => 'Podes ficar em:',
+    Mode.cat => null,
+    Mode.christmas => 'As personagens podem ficar em:',
+  },
+  BookModeLine.nobodyOnLead => switch (mode) {
+    Mode.christmas => 'Nenhuma personagem pode ficar em:',
+    _ => null,
   },
 };
 

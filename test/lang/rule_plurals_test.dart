@@ -70,11 +70,17 @@ Set<String> forms(Language lang, String key, {required bool plural}) {
       final n = (plural ? dePlurals[key] : null) ?? deObjects[key]!;
       return <String>{n.words(DeCase.dat, DeDet.def)};
     case Language.es:
-      return <String>{((plural ? esPlurals[key] : null) ?? esObjects[key]!).word};
+      return <String>{
+        ((plural ? esPlurals[key] : null) ?? esObjects[key]!).word,
+      };
     case Language.fr:
-      return <String>{((plural ? frPlurals[key] : null) ?? frObjects[key]!).word};
+      return <String>{
+        ((plural ? frPlurals[key] : null) ?? frObjects[key]!).word,
+      };
     case Language.it:
-      return <String>{((plural ? itPlurals[key] : null) ?? itObjects[key]!).word};
+      return <String>{
+        ((plural ? itPlurals[key] : null) ?? itObjects[key]!).word,
+      };
     case Language.pl:
       final t = (plural ? plPlurals[key] : null) ?? plObjects[key]!;
       return <String>{t.nom, t.gen, t.acc, ?t.loc};
@@ -92,10 +98,8 @@ Set<String> forms(Language lang, String key, {required bool plural}) {
 
 /// [s] as plain words: no marks, the typographic spaces and apostrophe
 /// of French and Polish made plain.
-String plain(String s) => plainText(s)
-    .replaceAll(' ', ' ')
-    .replaceAll(' ', ' ')
-    .replaceAll('’', "'");
+String plain(String s) =>
+    plainText(s).replaceAll(' ', ' ').replaceAll(' ', ' ').replaceAll('’', "'");
 
 /// The kinds a rule line can name in a shipped place: every object a cat
 /// cannot simply sit on in a place of Cats mode (a furniture top, or one
@@ -120,19 +124,19 @@ void main() {
     final one = parseCase(home(1));
     expect(
       plain(en.catsClimbLine(two)),
-      'Cats can sit on every object except the potted plants.',
+      'Cats can sit on everything except the potted plants.',
     );
     expect(
       plain(en.catsClimbLine(one)),
-      'Cats can sit on every object except the potted plant.',
+      'Cats can sit on everything except the potted plant.',
     );
     expect(
       plain(ro.catsClimbLine(two)),
-      'Pisicile pot sta pe orice obiect, în afară de plantele în ghivece.',
+      'Pisicile pot sta oriunde, în afară de plantele în ghivece.',
     );
     expect(
       plain(ro.catsClimbLine(one)),
-      'Pisicile pot sta pe orice obiect, în afară de planta în ghiveci.',
+      'Pisicile pot sta oriunde, în afară de planta în ghiveci.',
     );
   });
 
@@ -150,8 +154,14 @@ void main() {
       line(Language.enGb, one),
       'Reindeer stay only in the Yard, never on the sleigh.',
     );
-    expect(line(Language.ro, two), 'Renii stau doar în curte, niciodată pe sănii.');
-    expect(line(Language.ro, one), 'Renii stau doar în curte, niciodată pe sanie.');
+    expect(
+      line(Language.ro, two),
+      'Renii stau doar în curte, niciodată pe sănii.',
+    );
+    expect(
+      line(Language.ro, one),
+      'Renii stau doar în curte, niciodată pe sanie.',
+    );
   });
 
   test('GEN-071 GEN-073 every kind a rule line can name has a plural in '
@@ -177,9 +187,11 @@ void main() {
             plObjects[key]!.g == G.pn || plPlurals.containsKey(key),
           Language.ptBr =>
             brObjects[key]!.$2.endsWith('p') || brPlurals.containsKey(key),
-          Language.ptPt => ptObjects.containsKey(key)
-              ? ptObjects[key]!.$2.endsWith('p') || ptPlurals.containsKey(key)
-              : brObjects[key]!.$2.endsWith('p') || brPlurals.containsKey(key),
+          Language.ptPt =>
+            ptObjects.containsKey(key)
+                ? ptObjects[key]!.$2.endsWith('p') || ptPlurals.containsKey(key)
+                : brObjects[key]!.$2.endsWith('p') ||
+                      brPlurals.containsKey(key),
           Language.ro => roObjects[key]!.plural || roPlurals.containsKey(key),
         };
         if (!keeps && one.intersection(many).length == one.length) {

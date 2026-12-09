@@ -22,14 +22,14 @@ void main() {
   test('what the card says of an object of several squares', () {
     expect(
       words.objectCovers('sofa', 2),
-      'It covers 2 squares. If someone is standing on one of the squares, it '
-      'is considered "on" the sofa, not "beside" the adjacent sofa square.',
+      // Shorter since 2026-12-09 (owner, R41).
+      'It covers 2 squares. Someone on one of its squares is "on" the sofa, '
+      'not "beside" it.',
     );
     expect(
       words.objectCovers('sofa', 2, most: 3),
-      'It covers 2 or 3 squares. If someone is standing on one of the '
-      'squares, it is considered "on" the sofa, not "beside" the adjacent '
-      'sofa square.',
+      'It covers 2 or 3 squares. Someone on one of its squares is "on" the '
+      'sofa, not "beside" it.',
     );
     // One size given twice is one size.
     expect(
@@ -111,14 +111,14 @@ void main() {
         // One is "in" the bathtub (owner, 2026-12-07, problem 118).
         final into = inObjectKinds.contains(name);
         expect(
-          find.textContaining('is considered "on" the '),
+          find.textContaining('Someone on one of its squares is "on" the '),
           sit && !vehicleKinds.contains(name) && !into
               ? findsOneWidget
               : findsNothing,
           reason: name,
         );
         expect(
-          find.textContaining('is considered "in" the '),
+          find.textContaining('Someone in one of its squares is "in" the '),
           sit && into ? findsOneWidget : findsNothing,
           reason: name,
         );

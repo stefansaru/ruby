@@ -226,7 +226,7 @@ const String _readingCorner =
     'problem 123, 2026-12-07: the Reading Nook is a "Colț de lectură", a '
     'corner, as the corner furniture is "de colț"; a room and a shape';
 
-const Map<String, String> _namesOf20261206 =<String, String>{
+const Map<String, String> _namesOf20261206 = <String, String>{
   'city|Street / lamp': _streetLamp,
   'frozenlake|Open Ice / ice hole': _iceHole,
 };
@@ -379,11 +379,15 @@ approvedOverlaps = <String, Map<String, String>>{
         'luggage car and luggage rack; no other word, a freight car is wrong',
     'village|Post Office / postbox': 'the postbox belongs to the post office',
     // The owner's own names, the overlap allowed (2026-12-06, TODO 261).
-    'city|Bank / bank teller counter': 'owner, 2026-12-06: "ghișeu de bancă" in the Bancă',
+    'city|Bank / bank teller counter':
+        'owner, 2026-12-06: "ghișeu de bancă" in the Bancă',
     // "bibliotecă înaltă" since 2026-12-07 (owner, problem 112: drawn tall).
-    'school_xmas|Library / bookcase': 'owner, 2026-12-07: "bibliotecă înaltă" in the Bibliotecă',
-    'school|Library / bookcase': 'owner, 2026-12-07: "bibliotecă înaltă" in the Bibliotecă',
-    'wintercity|Coffee House / coffee sacks': 'owner, 2026-12-06: "saci de cafea" in the Cafenea',
+    'school_xmas|Library / bookcase':
+        'owner, 2026-12-07: "bibliotecă înaltă" in the Bibliotecă',
+    'school|Library / bookcase':
+        'owner, 2026-12-07: "bibliotecă înaltă" in the Bibliotecă',
+    'wintercity|Coffee House / coffee sacks':
+        'owner, 2026-12-06: "saci de cafea" in the Cafenea',
     'workshop|Toy Bench / drying rack': _toyRack,
     // The tab the room's whole name since problem 123 (owner, 2026-12-07):
     // a nook is a corner, "colț", as the corner furniture's; "în colțul de
@@ -495,6 +499,10 @@ differentWords = <String, Map<String, String>>{
   },
   // Italian (2026-12-07, agent draft, TODO 142).
   'it': <String, String>{
+    // R33 (2026-12-09): the stairwell is the "Vano scale".
+    'flats|Stairwell / ladder':
+        '"scale" (stairs) and "scala a pioli" (a ladder): the area is never '
+        'said "scala", the ladder never without "a pioli"',
     'city|Bank / bank teller counter': '"banca" and "banco": two words',
     'city|Bank / corner cafe counter': '"banca" and "banco": two words',
     'city|Bank / counter': '"banca" and "bancone": two words',
@@ -580,8 +588,7 @@ differentWords = <String, Map<String, String>>{
     'grandma|Garage / hedge': '"garaj" and "gard": two words',
     // The gym mat, "saltea de gimnastică" since problem 108 (2026-12-05).
     'school|Gym / mat': '"sală" (hall) and "saltea" (mattress): two words',
-    'school_xmas|Gym / mat':
-        '"sală" (hall) and "saltea" (mattress): two words',
+    'school_xmas|Gym / mat': '"sală" (hall) and "saltea" (mattress): two words',
     // The school's Hall, "Sală festivă" since the name review (2026-12-06).
     'school|Hall / mat': '"sală" (hall) and "saltea" (mattress): two words',
     'school_xmas|Hall / mat':

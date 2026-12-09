@@ -358,6 +358,8 @@ void main() {
       ('Cats can also sit on tables, shelves and other furniture.', 'cat'),
       ("Cats don't go in the water.", 'cat'),
       ('The only cat in the same area as the mouse found it.', 'mouse'),
+      // R18 (owner, 2026-12-09): on all three doors.
+      ('Each case may add its own rule, shown above the statements.', 'cat'),
     ]);
     const about = <String>{
       'person', 'cat', 'mouse', 'reindeer', 'frosty', 'friend', 'thing', //

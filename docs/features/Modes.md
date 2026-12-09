@@ -41,7 +41,8 @@ Cats case where a cat may sit on furniture the rules said "Cats can also sit on 
 shelves and other furniture." / "Pisicile pot sta și pe mese, rafturi și altă mobilă."
 (GEN-073); since the night of 2026-12-05 (problem 102, "List, or 'all but'") the case names
 its own objects: "Cats can also sit on the table, the shelf and the wardrobe.", "Cats can
-sit on every object except the fridge.", "Cats can sit on every object." The general line
+sit on everything except the fridge." ("every object except" until 2026-12-09, R17), "Cats
+can sit on every object." The general line
 stays on the Cats door. Each door of the main page shows the rules of its mode under its
 heads, a head beside each line (owner, 2026-12-08: "the panels should contain the rules
 inline below the characters"; APP-UX-017, APP-UX-028; `Wording.modeRules`); the menu has had
@@ -54,7 +55,7 @@ no rules entries since that day (from 2026-12-05 it had "Detective rules", "Cat 
 | Nobody stands on furniture that fills a square. | Cats can also sit on tables, shelves and other furniture. | Reindeer stay out of houses, shops, halls and vehicles. |
 | The only person in the same area as the ruby found it. (since 2026-12-08) | Cats don't go in the water. | Frosty never goes indoors or into vehicles. |
 | | The only cat in the same area as the mouse found it. | The only character in the same area as the lost thing found it. |
-| | | Each case may add its own rule, shown under the grid. (since 2026-12-08) |
+| Each case may add its own rule, shown above the statements. (since 2026-12-09, R18) | Each case may add its own rule, shown above the statements. (since 2026-12-09) | Each case may add its own rule, shown above the statements. (since 2026-12-08; "shown under the grid" until 2026-12-09) |
 
 The Christmas lines are the case's rule lines merged with the vehicles (owner, 2026-12-05,
 "Merged into the rule"): "Renii nu intră în case, magazine, săli sau vehicule.", "Frosty nu

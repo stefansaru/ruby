@@ -302,10 +302,12 @@ String _an(String noun, {bool denied = false}) {
       );
     case 'on':
       // A person or a character is in a vehicle, a cat on it (GEN-078).
-      // Everyone is in the bathtub (owner, 2026-12-07, problem 118).
+      // Everyone is in the bathtub (owner, 2026-12-07, problem 118), and
+      // in the tent (owner, 2026-12-09, R08).
       final inside =
           (_vehicles.contains(n.kind[t[1]]) && !n.cats) ||
-          n.kind[t[1]] == 'bathtub';
+          n.kind[t[1]] == 'bathtub' ||
+          n.kind[t[1]] == 'tent';
       return (<String>['${inside ? 'in' : 'on'} ${n.an(t[1])}'], false);
     case 'beside':
       if (t.length == 3) {
@@ -418,8 +420,9 @@ List<String> faults(
         final count = int.parse(t[2]);
         if (count == 0 && thing != null && t[3] != 'not') {
           // "No one was on a chair, and the ruby wasn't there either."
-          // (owner, 2026-12-08, the en-US book review).
-          must('No one ');
+          // (owner, 2026-12-08, the en-US book review); "No cat" for the
+          // cats (owner, 2026-12-09, R29).
+          must(story.one == 'cat' ? 'No cat ' : 'No one ');
           must(thing);
           testWords(n, t.sublist(3)).$1.forEach(must);
           return out;

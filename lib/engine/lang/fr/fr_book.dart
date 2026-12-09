@@ -54,10 +54,8 @@ mixin FrBook on WordingBase, FrCommon {
       'Ils occupent leur case. Vous pouvez vous placer à côté.',
     BookLine.areasTitle => 'Les zones',
     BookLine.areasNote =>
-      'Toutes les zones ne figurent pas sur chaque grille. Chaque zone '
-          'porte son nom.',
-    BookLine.canBeOnLead => 'Vous pouvez vous placer sur :',
-    BookLine.nobodyOnLead => 'Personne ne peut se placer sur :',
+      'Toutes les zones ne figurent pas sur chaque grille. Le nom de chaque '
+          'zone est sur une étiquette.',
     BookLine.practice => 'Testez vos idées ici',
     BookLine.solution => 'Solution',
     BookLine.solutions => 'Solutions',
@@ -194,6 +192,17 @@ mixin FrBook on WordingBase, FrCommon {
       Mode.detective => 'Au plus une personne par ligne et par colonne.',
       Mode.cat => 'Au plus un chat par ligne et par colonne.',
       Mode.christmas => 'Au plus un personnage par ligne et par colonne.',
+    },
+    // Per story (owner, 2026-12-09, B4). Agent draft.
+    BookModeLine.canBeOnLead => switch (mode) {
+      Mode.detective => 'Vous pouvez vous placer sur :',
+      Mode.cat => 'Les chats peuvent être sur :',
+      Mode.christmas => 'Les personnages peuvent être sur :',
+    },
+    BookModeLine.nobodyOnLead => switch (mode) {
+      Mode.detective => 'Personne ne peut se placer sur :',
+      Mode.cat => 'Aucun chat ne peut être sur :',
+      Mode.christmas => 'Aucun personnage ne peut être sur :',
     },
   });
 

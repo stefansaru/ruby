@@ -654,7 +654,8 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Road': ItNoun.f('Strada'),
   // English "Shore".
   'Rocks': ItNoun.f('Riva', prep: 'su'),
-  'Roof Terrace': ItNoun.m('Tetto', prep: 'su'),
+  // R33 (2026-12-09): "Tetto" read as the roof itself.
+  'Roof Terrace': ItNoun.f('Terrazza sul tetto', prep: 'su'),
   'Rooftop Garden': ItNoun.m('Giardino pensile'),
   // English "Garden".
   'Rose Garden': ItNoun.m('Giardino'),
@@ -681,7 +682,8 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Spring': ItNoun.f('Sorgente', prep: 'a'),
   'Square': ItNoun.f('Piazza'),
   'Stage': ItNoun.m('Palco', prep: 'su'),
-  'Stairwell': ItNoun.m('Pianerottolo', prep: 'su'),
+  // R33 (2026-12-09): "Pianerottolo" is a landing, not the stairwell.
+  'Stairwell': ItNoun.m('Vano scale'),
   // The stalls, not the whole stable (2026-12-07, open rows; "Scuderia"
   // until then).
   'Stalls': ItNoun.mp('Stalli'),

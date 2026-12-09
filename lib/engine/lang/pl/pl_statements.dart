@@ -449,10 +449,23 @@ mixin PlStatements on WordingBase, PlNames {
           return 'W $his ${term('area', 'obszarze')} **nie** było ${none[0]} '
               '${term('others', none[1])} ${who.oneGen}$look.';
         }
+        if (lead.isNotEmpty) {
+          // "w swoim obszarze miała dokładnie 3 inne postacie" (R36,
+          // 2026-12-09: "w jej obszarze były ..." after "Jeśli policzyć
+          // gwiazdkę jako postać" read as the star's area). The count in
+          // the accusative: "1 inną osobę", "1 innego kota".
+          final one = shapeOf(count) == 0;
+          final other = one
+              ? (who.g == G.m ? 'innego' : 'inną')
+              : who.other(count);
+          final noun = one ? who.oneAcc : who.after(count);
+          return '${lead}w swoim ${term('area', 'obszarze')} ${mial(g)} '
+              'dokładnie **$count** ${term('others', other)} $noun$look.';
+        }
         final body =
             'w $his ${term('area', 'obszarze')} ${byl(who.verb(count))} dokładnie **$count** '
             '${term('others', who.other(count))} ${who.after(count)}$look.';
-        return lead.isEmpty ? capital(body) : '$lead$body';
+        return capital(body);
       case OnlyOne(:final CellTest test):
         final only =
             '**${term('only', 'Tylko')}** ${male ? 'on' : 'ona'} '
@@ -636,8 +649,9 @@ mixin PlStatements on WordingBase, PlNames {
     // locative in the tables.
     return plTie(switch (form) {
       ClimbForm.every => 'Koty mogą siedzieć na każdym obiekcie.',
+      // "wszędzie" (owner, 2026-12-09, R17: the cows are no object).
       ClimbForm.except =>
-        'Koty mogą siedzieć na każdym obiekcie oprócz '
+        'Koty mogą siedzieć wszędzie, oprócz '
             '${objectMark(c.kinds[kinds.single], ruleThing(c, kinds.single).gen)}.',
       ClimbForm.list =>
         'Koty mogą też wskakiwać '
@@ -683,6 +697,7 @@ mixin PlStatements on WordingBase, PlNames {
       }
       return out.toString();
     }
+
     final never = kinds.isEmpty ? '' : ', nigdy ${nor(kinds)}';
     String say(String who, {required bool one}) {
       // "nie mogą być", a rule, not "nie bywają", a habit (ChatGPT +

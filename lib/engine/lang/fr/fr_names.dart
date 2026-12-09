@@ -307,7 +307,7 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'serving counter': FrNoun('comptoirs de service', _mp),
   'shelf': FrNoun('étagères', _fp),
   'ship wheel': FrNoun('barres à roue', _fp),
-  'shop counter': FrNoun('caisses', _fp),
+  'shop counter': FrNoun('comptoirs-caisses', _mp),
   'skylight': FrNoun('lucarnes', _fp),
   'sledge': FrNoun('luges', _fp),
   'sleigh': FrNoun('traîneaux', _mp),
@@ -518,7 +518,9 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'bar counter': FrNoun('comptoir de bar', _m),
   // The objects of input/new26 (owner's room audit, "Approve all",
   // 2026-12-05): agent drafts (TODO 142).
-  'shop counter': FrNoun('caisse', _f),
+  // « comptoir-caisse » (R34, 2026-12-09: « caisse » alone read as the
+  // crate, « caisse en bois »).
+  'shop counter': FrNoun('comptoir-caisse', _m),
   'praline counter': FrNoun('comptoir à pralines', _m),
   'coffee bar': FrNoun('comptoir à expresso', _m),
   'toy counter': FrNoun('comptoir à peluches', _m),

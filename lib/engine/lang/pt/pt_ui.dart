@@ -112,6 +112,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
         '${fezIsso('A única pessoa na mesma área que o rubi', achou, 'o')}.',
         'thing',
       ),
+      (caseRuleLine, 'person'),
     ],
     Mode.cat => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -125,6 +126,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
         '${fezIsso('O único gato na mesma área que o ${name(NameKind.find, 'mouse')}', achou, 'o')}.',
         'mouse',
       ),
+      (caseRuleLine, 'cat'),
     ],
     Mode.christmas => <(String, String)>[
       // owner, 2026-12-06 (review walkthrough): never two, as a grid may have an empty column.
@@ -143,15 +145,16 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
         '${fezIsso('${personagemFem ? 'A única personagem' : 'O único personagem'} na mesma área que a coisa perdida', achou, 'a')}.',
         'thing',
       ),
-      // The English "Each case may add its own rule, shown under the grid."
-      // (owner, 2026-12-08): "grade" in Brazil, "grelha" in Portugal. Agent
-      // draft (TODO 142).
-      (
-        'Cada caso pode ter uma regra própria, escrita debaixo da $grade.',
-        'friend',
-      ),
+      (caseRuleLine, 'friend'),
     ],
   };
+
+  /// The English "Each case may add its own rule, shown above the
+  /// statements." on all three doors (owner, 2026-12-09, R18; "..., escrita
+  /// debaixo da grade.", Christmas only, until then). The same in Brazil
+  /// and Portugal. Agent draft (TODO 142).
+  static const String caseRuleLine =
+      'Cada caso pode ter uma regra própria, escrita acima das afirmações.';
 
   /// Frosty's line of the Christmas rules; Portugal names him with the
   /// article (pt_pt.dart).
@@ -181,13 +184,18 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       ObjectUse.nobody => 'Ninguém pode estar aqui.',
       // A kind a cat is in says so (the English "Cats can be in it.",
       // owner, 2026-12-08; [ptInKinds]).
-      ObjectUse.catsOnTop || ObjectUse.catsOn => ptInKinds.contains(object)
-          ? 'Os gatos podem ficar dentro.'
-          : 'Os gatos podem ficar em cima.',
+      ObjectUse.catsOnTop || ObjectUse.catsOn =>
+        ptInKinds.contains(object)
+            ? 'Os gatos podem ficar dentro.'
+            : 'Os gatos podem ficar em cima.',
       ObjectUse.noCat => 'Nenhum gato pode estar aqui.',
-      ObjectUse.reindeerFrosty => 'As renas e Frosty não podem estar aqui.',
+      ObjectUse.reindeerFrosty => renasEFrosty,
     };
   }
+
+  /// The reindeer and Frosty card line; Portugal names him with the
+  /// article (R37, 2026-12-09; pt_pt.dart).
+  String get renasEFrosty => 'As renas e Frosty não podem estar aqui.';
 
   /// Agent draft of the owner's English of 2026-12-05 (GEN-073; TODO 142).
   @override
@@ -293,6 +301,31 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get catsWaterBathRule =>
       'Os gatos não entram na água, nem mesmo na banheira.';
+
+  /// A bathtub and no water (owner, 2026-12-09, B6). Agent draft.
+  @override
+  String get catsBathRule => 'Os gatos não entram na banheira.';
+
+  /// A boat or a raft on the water (owner, 2026-12-09, R16): "em um
+  /// barco" in Brazil, "num barco" in Portugal ([emUm]); the raft is each
+  /// country's word. Agent draft.
+  @override
+  String catsWaterFloatRule(CatFloat float) {
+    // "dentro de um barco", "em cima de uma balsa" (ChatGPT, 2026-12-09:
+    // "em" said both).
+    String a(String key) {
+      final n = _cardNoun(key)!;
+      return '${um(n)} ${n.$1}';
+    }
+
+    final where = switch (float) {
+      CatFloat.boat => 'dentro de ${a('boat')}',
+      CatFloat.raft => 'em cima de ${a('raft')}',
+      CatFloat.both => 'dentro de ${a('boat')} ou em cima de ${a('raft')}',
+    };
+    return 'Os gatos não entram na água, mas podem ficar $where.';
+  }
+
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'água';
@@ -381,8 +414,14 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
     // The cats' card (owner, 2026-12-04, "Approve all"); "em" says both
     // "on" and "in". Agent draft (TODO 142).
     final who = mode == Mode.cat ? 'Um gato' : 'Alguém';
-    return n == null
-        ? '$who pode estar neste objeto.'
+    // "dentro dele" for a person in a vehicle, the bathtub and the tent
+    // (owner, 2026-12-09, R08; ChatGPT, the same day: "nele" said both).
+    final inside =
+        mode != Mode.cat &&
+        (vehicleKinds.contains(object) || inObjectKinds.contains(object));
+    if (n == null) return '$who pode estar neste objeto.';
+    return inside
+        ? '$who pode estar dentro ${_ele('de', n)}.'
         : '$who pode estar ${_ele('em', n)}.';
   }
 
@@ -444,9 +483,11 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
           'deles, está ${aspas(on)}, não ${aspas('ao lado')} $other.';
     }
     // The meaning of the owner's English of 2026-12-01: on one of the
-    // squares is "on" the object, not "beside" the square next to it.
-    return '$covers Quem está ${emUm(const ('quadrado', 'm'))} deles conta '
-        'como estando ${aspas(on)}, não ${aspas('ao lado')} $other.';
+    // squares is "on" the object, not "beside" it; shorter since
+    // 2026-12-09 (owner, R41: "... conta como estando “na cama”, não “ao
+    // lado” do outro quadrado da cama." until then).
+    return '$covers Quem está ${emUm(const ('quadrado', 'm'))} deles está '
+        '${aspas(on)}, não ${aspas('ao lado')} ${_ele('de', n)}.';
   }
 
   /// [s] in quotation marks: “ ” in Brazil, « » in Portugal (pt_pt.dart).

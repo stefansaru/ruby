@@ -769,7 +769,11 @@ solutions, and a spread with the grid beside the last card (cat Letter, case 59)
 5. **The lines of where one may be and the rules come right under the head** ("the
    additional hints should be in the books directly after the case heading and subtitle
    e.g 'VERY EASY 4x4 ...'"): "You can be on: bed.", "Nobody can be on: bookshelf, rose
-   bush." (on the grid's page until then), then the case's rules behind the lightbulb
+   bush." (on the grid's page until then; per story since 2026-12-09, owner, B4: Cats
+   "Cats can be on:" / "No cat can be on:", Christmas "Characters can be on:" / "No
+   character can be on:", Detective as before; `BookModeLine.canBeOnLead` and
+   `nobodyOnLead`, which were `BookLine`s until then, so the keys of `book.json`'s
+   `lines` did not change), then the case's rules behind the lightbulb
    (the cats' climbing and water lines, the Christmas barred lines, no touching, the
    liar; in the box of statements until then). The box keeps the statements about
    everyone. *Found on the way:* the books had asked the engine for the detective's rules

@@ -165,6 +165,37 @@ bool hasBath(CaseDef c) {
   return false;
 }
 
+/// The kinds of object that float on the water and that the water line of
+/// a Cats case names when a cat may sit on one (owner, 2026-12-09, R16:
+/// "Cats don't go in the water, but they can sit in a boat." (raft
+/// likewise); [floatOf]). By the English (UK) name of the kind. Not the
+/// footbridge, a bridge (the ruling names the boat and the raft); not the
+/// canoe, the air mattress or the swim ring, which no cat may be on.
+const Set<String> catFloatKinds = <String>{'boat', 'raft'};
+
+/// What floats on the water of Cats case [c] that a cat may sit on: a boat
+/// or a raft standing in its water area (a closed area) with
+/// [CaseDef.canBeOnKind]; null when nothing does (R16, GEN-070).
+CatFloat? floatOf(CaseDef c) {
+  var boat = false;
+  var raft = false;
+  for (final x in c.cells) {
+    if (x.kind < 0 || !c.areas[x.area].closed) continue;
+    if (!c.canBeOnKind(x.kind)) continue;
+    final name = c.kinds[x.kind].name;
+    if (!catFloatKinds.contains(name)) continue;
+    if (name == 'boat') {
+      boat = true;
+    } else {
+      raft = true;
+    }
+  }
+  if (boat && raft) return CatFloat.both;
+  if (boat) return CatFloat.boat;
+  if (raft) return CatFloat.raft;
+  return null;
+}
+
 /// The cats' climbing line of [c]: its form and the kinds it names, or
 /// null when the case has no furniture top ([CaseDef.climb] empty), and
 /// then no line is said. Which object a cat may be on is the engine's own
@@ -355,7 +386,21 @@ abstract class WordingBase extends Wording {
   /// the words the rule line links to the case's water.
   String get catsWaterWord;
 
-  /// The cats' water rule as a rule line of case [c]: [catsWaterRule]
+  /// Which water line Cats case [c] says, before its links: with a
+  /// bathtub [catsWaterBathRule] when it has a water area and
+  /// [catsBathRule] when it has none (owner, 2026-12-09, B6; GEN-081);
+  /// without one [catsWaterFloatRule] when a boat or a raft a cat may sit
+  /// on floats on its water ([floatOf]; owner, 2026-12-09, R16), else
+  /// [catsWaterRule]. A case with a bath and a boat says the bath line (no
+  /// place of Cats mode has both).
+  String catsWaterPlain(CaseDef c) {
+    final water = c.areas.any((AreaDef a) => a.closed);
+    if (hasBath(c)) return water ? catsWaterBathRule : catsBathRule;
+    final float = floatOf(c);
+    return float == null ? catsWaterRule : catsWaterFloatRule(float);
+  }
+
+  /// The cats' water rule as a rule line of case [c]: [catsWaterPlain]
   /// with [catsWaterWord] linked to the water, the one closed area of [c]
   /// (owner, 2026-12-07, problem 111: "Everywhere tappable"; a tap lights
   /// the water). The link is a [waterLink], which lights only the bare
@@ -364,7 +409,7 @@ abstract class WordingBase extends Wording {
   /// setting has two waters), or when the word is not in the line. The
   /// words read the same.
   String catsWaterLine(CaseDef c) {
-    final line = hasBath(c) ? catsWaterBathRule : catsWaterRule;
+    final line = catsWaterPlain(c);
     final closed = <int>[
       for (var a = 0; a < c.areas.length; a++)
         if (c.areas[a].closed) a,

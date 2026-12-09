@@ -67,6 +67,7 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
         "L'unica persona nella stessa zona del rubino l'ha trovato.",
         'thing',
       ),
+      (caseRuleLine, 'person'),
     ],
     Mode.cat => <(String, String)>[
       ('Mai due gatti nella stessa riga o colonna.', 'cat'),
@@ -78,6 +79,7 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
         "L'unico gatto nella stessa zona del topo l'ha trovato.",
         'mouse',
       ),
+      (caseRuleLine, 'cat'),
     ],
     Mode.christmas => <(String, String)>[
       ('Mai due personaggi nella stessa riga o colonna.', 'friend'),
@@ -89,14 +91,17 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
             'trovato.',
         'thing',
       ),
-      // The English "Each case may add its own rule, shown under the grid."
-      // (owner, 2026-12-08). Agent draft (TODO 142).
-      (
-        'Ogni caso può aggiungere una sua regola, scritta sotto la griglia.',
-        'friend',
-      ),
+      (caseRuleLine, 'friend'),
     ],
   };
+
+  /// The English "Each case may add its own rule, shown above the
+  /// statements." on all three doors (owner, 2026-12-09, R18; "...,
+  /// scritta sotto la griglia.", Christmas only, until then). Agent draft
+  /// (TODO 142).
+  static const String caseRuleLine =
+      'Ogni caso può aggiungere una sua regola, scritta sopra le '
+      'dichiarazioni.';
 
   /// The lines of an object's card in one story (GEN-078).
   @override
@@ -224,6 +229,23 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String get catsWaterBathRule =>
       "I gatti non entrano nell'acqua, nemmeno nella vasca.";
+
+  /// A bathtub and no water (owner, 2026-12-09, B6). Agent draft.
+  @override
+  String get catsBathRule => 'I gatti non entrano nella vasca.';
+
+  /// A boat or a raft on the water (owner, 2026-12-09, R16). Agent draft.
+  @override
+  String catsWaterFloatRule(CatFloat float) {
+    final where = switch (float) {
+      // "in una barca", as the English (ChatGPT, 2026-12-09).
+      CatFloat.boat => 'in una barca',
+      CatFloat.raft => 'su una zattera',
+      CatFloat.both => 'in una barca o su una zattera',
+    };
+    return "I gatti non entrano nell'acqua, ma possono stare $where.";
+  }
+
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'acqua';
@@ -305,7 +327,12 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
     // "dentro" in every mode for the kinds one is in, the bathtub too
     // (owner, 2026-12-07, problem 118; English `enInKinds`; it said
     // "sopra" outside Cats until the ChatGPT review, second round).
-    final where = itInKinds.contains(object) ? 'dentro' : 'sopra';
+    // "dentro" for a person in a vehicle (owner, 2026-12-09, R08).
+    final where =
+        itInKinds.contains(object) ||
+            (mode != Mode.cat && vehicleKinds.contains(object))
+        ? 'dentro'
+        : 'sopra';
     return '$who può starci $where.';
   }
 
@@ -367,8 +394,12 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
       return '$covers $many caselle. Un gatto su una di queste caselle è '
           '«$on», non «accanto» $other.';
     }
-    return '$covers $many caselle. Chi è su una di queste caselle è «$on», '
-        'non «accanto» $other.';
+    // Shorter since 2026-12-09 (owner, R41: "Someone on one of its squares
+    // is "on" the bed, not "beside" it.").
+    final its = n.plural ? 'loro' : 'sue';
+    final at = itInKinds.contains(object) ? 'in' : 'su';
+    return '$covers $many caselle. Chi sta $at una delle $its caselle è '
+        '«$on», non «accanto».';
   }
 
   /// What is the same word in Italian and in English, on purpose.

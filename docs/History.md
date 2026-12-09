@@ -1714,6 +1714,40 @@ APP-L10N-004):
   `etsy_pdf`, `etsy_promo_docx` and `etsy_promo_pdf`, files named `<book>_en_<size>`, the
   Word files always kept, `_work` kept, and every earlier batch kept.
 
+## Wording before the owner's rulings of 2026-12-09
+
+Until the rulings on the campaign report (`output/explore_campaign/REPORT.md`, R07 to
+R44, B4, B6; `output/progress/rulings_20261209.md`), in English (every language said the
+same in its own words; the before lines per language are in
+`output/translation/rulings_20261209_lines.md` with the after):
+
+- Where an area's name is: lesson 1 "Each area's name hangs on a tab."; the glossary's
+  **In** "... and its name is written on its wall."; **Same area** "...; its name is
+  written on it."; the books "The name of an area is written on it." (R07).
+- A vehicle's glossary card "Someone can be on it." (R08); "She was on the tent." and the
+  tent's card "People can stand on it." (R08).
+- A Cats case with a boat or a raft on its water said only "Cats don't go in the water."
+  (R16); a Cats case with a bathtub and no water "Cats don't go in the water, not even the
+  bathtub." (B6, from 2026-12-08).
+- "Cats can sit on every object except the pigs." (R17).
+- The last rule line of the Christmas door "Each case may add its own rule, shown under the
+  grid.", and none on the Detective and Cats doors (R18).
+- A hint "Row 3 must hold someone, and only the sardine can can still be there." (R28); "...
+  is on the **chair**, and **on** is not **beside**." with the square first: "**Column
+  10, row 8** is on the **chair**, ..." (R42).
+- Cats: "No one was on a towel, and the sardine tin wasn't there either." (R29).
+- The card of a long object "It covers 2 squares. If someone is standing on one of the
+  squares, it is considered "on" the bed, not "beside" the adjacent bed square." (R41).
+- The books' leads "You can be on:" and "Nobody can be on:" in every story (B4).
+- One language each: de "der Weihnachtsmann, Comet und Ginger füllen ..." (R31) and "Also
+  stimmt bei dem Weihnachtsmann „in Zeile 1“." (R44); it "sulla scatola di cartone" in the
+  climbing line (R32), "Tetto" and "Pianerottolo" for the Roof Terrace and the Stairwell
+  (R33); fr "caisse" for the shop counter (R34); es "Cuenta a los personajes y ..." in a
+  statement (R35); pl "Jeśli policzyć gwiazdkę jako postać, w jej obszarze były dokładnie
+  3 inne postacie." (R36); pt-PT "As renas e Frosty" (R37); ro "a fi pe el" for every
+  object in a hint (R38), "Alege alt personaj" (R39); pt-BR "mas não estava nela", es "sin
+  estar en ella" (R40).
+
 ## A cat in the bath, a squeezed tab and the hint lines (until 2026-12-08, evening)
 
 Until the owner's rulings on the phone screenshots `input/1.jpeg` to `input/6.jpeg`

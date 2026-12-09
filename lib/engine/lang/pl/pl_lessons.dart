@@ -31,7 +31,7 @@ const Map<String, String> plLessons = <String, String>{
   // tied to the next by lessonString (pl_ui.dart), not here.
   'The scene':
       'Tu wszystko się działo',
-  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name hangs on a tab.":
+  "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name is on a tag.":
       'To tutaj {V:zniknal} {V}. Grube ściany dzielą pola na [[area|obszary]]. Nazwa każdego obszaru jest na tabliczce.',
   'The cards':
       'Karty',

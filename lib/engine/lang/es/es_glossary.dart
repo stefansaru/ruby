@@ -21,8 +21,8 @@ esGlossary = <String, (String, String)>{
   'in': (
     'En',
     '**En** una zona quiere decir en cualquier casilla de esa zona. Las '
-        'paredes gruesas muestran dónde acaba una zona, y su nombre está '
-        'escrito en su pared.',
+        'paredes gruesas muestran dónde acaba una zona, y su nombre está en '
+        'una etiqueta.',
   ),
   'on': (
     'Sobre',
@@ -136,7 +136,7 @@ esGlossary = <String, (String, String)>{
     'Misma zona',
     'Una **zona** es todo lo que queda dentro de las mismas paredes '
         // The squares far apart, not the walls (ChatGPT review, 2026-12-07).
-        'gruesas; su nombre está escrito en ella. Dos casillas están en la '
+        'gruesas; su nombre está en una etiqueta. Dos casillas están en la '
         '**misma zona** si quedan dentro de las mismas paredes, aunque estén '
         'lejos una de otra.',
   ),

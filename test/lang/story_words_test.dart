@@ -71,8 +71,13 @@ final Map<String, RegExp> catWords = <String, RegExp>{
 ///
 /// More is not among them since 2026-12-08 (owner, the en-US book review):
 /// "Count the cats and the mouse. The total in ..." names the cats and the
-/// mouse apart, so the mouse is counted as itself, not as a cat.
+/// mouse apart, so the mouse is counted as itself, not as a cat. Nor a
+/// count of nought since 2026-12-09 (owner, R29): "No cat was on a towel,
+/// and the sardine tin wasn't there either." names the mouse apart too.
 bool countsAnyone(Clue clue) => switch (clue) {
+  Count(:final int count, :final CellTest test)
+      when count == 0 && test is! Not =>
+    false,
   Count() || AllOthers() => true,
   Others(:final Selector who) ||
   Group(:final Selector who) => who.gender == null && who.trait == null,

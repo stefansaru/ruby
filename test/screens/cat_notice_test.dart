@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/lang/base.dart' show WordingBase;
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
@@ -75,7 +76,12 @@ void main() {
       expect(w.noticeNoCat, isNot(w.noticeBlocked), reason: language.code);
       // The same sentence as the case's rule line (whose word for the water
       // is a link since 2026-12-07, problem 111) and the rules card's.
-      expect(w.rules(c, Mode.cat).map(stripLinks), contains(w.catsWaterRule));
+      // The case's own water line (with its boat or raft since 2026-12-09,
+      // R16); the door says the plain rule.
+      expect(
+        w.rules(c, Mode.cat).map(stripLinks),
+        contains((w as WordingBase).catsWaterPlain(c)),
+      );
       expect(
         w.modeRules(Mode.cat).map(((String, String) r) => r.$1),
         contains(w.catsWaterRule),

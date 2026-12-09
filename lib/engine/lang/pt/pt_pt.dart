@@ -54,9 +54,8 @@ class WordingPtPt extends WordingPtBr {
   /// (problem 127); none for a name of its own with no plural, so a test
   /// names it.
   @override
-  N? pluralNoun(String key) => ptObjects.containsKey(key)
-      ? ptPlurals[key]
-      : super.pluralNoun(key);
+  N? pluralNoun(String key) =>
+      ptObjects.containsKey(key) ? ptPlurals[key] : super.pluralNoun(key);
 
   @override
   Adj? adjective(String key) => ptTitleAdjectives[key] ?? super.adjective(key);
@@ -155,6 +154,10 @@ class WordingPtPt extends WordingPtBr {
   @override
   String get frostyRule =>
       'O Frosty fica sempre ao ar livre e nunca entra em veículos.';
+
+  /// "o Frosty" (R37, 2026-12-09).
+  @override
+  String get renasEFrosty => 'As renas e o Frosty não podem estar aqui.';
 
   @override
   String get naoCombina => 'Este quadrado não bate certo com essa afirmação.';

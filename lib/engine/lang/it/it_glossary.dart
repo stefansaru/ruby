@@ -22,8 +22,8 @@ itGlossary = <String, (String, String)>{
   'in': (
     'In (nel, nella)',
     '**In** una zona vuol dire in una qualsiasi casella di quella zona. I '
-        'muri spessi mostrano dove finisce la zona. Il nome è scritto sul '
-        'muro.',
+        'muri spessi mostrano dove finisce la zona. Il nome è scritto su '
+        "un'etichetta.",
   ),
   'on': (
     'Su (sul, sulla)',
@@ -121,7 +121,7 @@ itGlossary = <String, (String, String)>{
   'samearea': (
     'Stessa zona',
     "Una **zona** è l'insieme delle caselle racchiuse dagli stessi muri "
-        'spessi. Il suo nome è scritto sul muro. Essere nella **stessa zona** '
+        "spessi. Il suo nome è scritto su un'etichetta. Essere nella **stessa zona** "
         'vuol dire stare dentro gli stessi muri, anche se si è lontani.',
   ),
   'alone': (

@@ -57,10 +57,8 @@ mixin DeBook on WordingBase, DeCommon {
           'stehen.',
     BookLine.areasTitle => 'Die Bereiche',
     BookLine.areasNote =>
-      'Nicht jedes Raster zeigt alle Bereiche. Der Name steht direkt im '
-          'jeweiligen Bereich.',
-    BookLine.canBeOnLead => 'Darauf kannst du stehen:',
-    BookLine.nobodyOnLead => 'Darauf kann niemand stehen:',
+      'Nicht jedes Raster zeigt alle Bereiche. Der Name eines Bereichs steht '
+          'auf einem Schild.',
     BookLine.practice => 'Probier hier deine Ideen aus',
     BookLine.solution => 'Lösung',
     BookLine.solutions => 'Lösungen',
@@ -188,6 +186,17 @@ mixin DeBook on WordingBase, DeCommon {
       Mode.detective => 'Höchstens eine Person pro Zeile und Spalte.',
       Mode.cat => 'Höchstens eine Katze pro Zeile und Spalte.',
       Mode.christmas => 'Höchstens eine Figur pro Zeile und Spalte.',
+    },
+    // Per story (owner, 2026-12-09, B4). Agent draft.
+    BookModeLine.canBeOnLead => switch (mode) {
+      Mode.detective => 'Darauf kannst du stehen:',
+      Mode.cat => 'Darauf können Katzen sein:',
+      Mode.christmas => 'Darauf können Figuren sein:',
+    },
+    BookModeLine.nobodyOnLead => switch (mode) {
+      Mode.detective => 'Darauf kann niemand stehen:',
+      Mode.cat => 'Darauf kann keine Katze sein:',
+      Mode.christmas => 'Darauf kann keine Figur sein:',
     },
   };
 

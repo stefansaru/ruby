@@ -198,12 +198,12 @@ void main() {
       final except = parseCase(home(kinds: 'kind o block stove\n'));
       expect(
         en.catsClimbLine(except),
-        'Cats can sit on every object except the '
+        'Cats can sit on everything except the '
         '[[obj:block:stove|stove]].',
       );
       expect(
         stripLinks(ro.catsClimbLine(except)),
-        'Pisicile pot sta pe orice obiect, în afară de sobă.',
+        'Pisicile pot sta oriunde, în afară de sobă.',
       );
       final list = parseCase(
         home(kinds: 'kind o block stove\nkind f block fireplace\n'),
@@ -253,7 +253,7 @@ void main() {
             expect(said, 'Cats can sit on every object.');
           case ClimbForm.except:
             expect(c.canBeOnKind(kinds.single), isFalse, reason: c.id);
-            expect(said, startsWith('Cats can sit on every object except'));
+            expect(said, startsWith('Cats can sit on everything except'));
             expect(ro.catsClimbLine(c), contains(', în afară de '));
           case ClimbForm.list:
             expect(said, startsWith('Cats can also sit '), reason: c.id);
@@ -275,14 +275,10 @@ void main() {
           expect(w.rules(c, Mode.cat), contains(l));
           // Every object it names opens its card, in every language
           // (problem 111), and nothing else is linked.
-          expect(
-            linksOf(l).toSet(),
-            <String>{
-              if (form != ClimbForm.every)
-                for (final k in kinds) objectLinkOf(c.kinds[k]),
-            },
-            reason: '${c.id} ${w.language.name}: $l',
-          );
+          expect(linksOf(l).toSet(), <String>{
+            if (form != ClimbForm.every)
+              for (final k in kinds) objectLinkOf(c.kinds[k]),
+          }, reason: '${c.id} ${w.language.name}: $l');
         }
       }
       expect(seen, contains(ClimbForm.list));
@@ -310,14 +306,23 @@ void main() {
           final l = (w as WordingBase).catsWaterLine(c);
           final where = '${c.id} ${w.language.name}: $l';
           expect(w.rules(c, Mode.cat), contains(l), reason: where);
+          // The bath line, or the boat or raft line (owner, 2026-12-09,
+          // B6 and R16), or the plain rule: [catsWaterPlain].
+          expect(stripLinks(l), w.catsWaterPlain(c), reason: where);
           expect(
-            stripLinks(l),
-            hasBath(c) ? w.catsWaterBathRule : w.catsWaterRule,
+            <String>[
+              w.catsWaterRule,
+              w.catsWaterBathRule,
+              for (final f in CatFloat.values) w.catsWaterFloatRule(f),
+            ],
+            contains(stripLinks(l)),
             reason: where,
           );
           // A water link since problem 121 (owner, 2026-12-07): it opens
           // the area's card and lights only the water.
-          expect(linksOf(l), <String>[waterLinkOf(closed.single)], reason: where);
+          expect(linksOf(l), <String>[
+            waterLinkOf(closed.single),
+          ], reason: where);
           // The tap on the water itself still says the plain rule.
           expect(w.catsWaterRule, isNot(contains('[[')), reason: where);
         }

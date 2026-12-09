@@ -526,6 +526,12 @@ Map<String, String Function(Wording)> get screenWords =>
       'noticeNoCat': (Wording w) => w.noticeNoCat,
       'catsWaterRule': (Wording w) => w.catsWaterRule,
       'catsWaterBathRule': (Wording w) => w.catsWaterBathRule,
+      // Owner, 2026-12-09: B6 (a bath and no water) and R16 (a boat or a
+      // raft on the water).
+      'catsBathRule': (Wording w) => w.catsBathRule,
+      for (final float in CatFloat.values)
+        'catsWaterFloatRule ${float.name}': (Wording w) =>
+            w.catsWaterFloatRule(float),
       'noticeMisfit': (Wording w) => w.noticeMisfit,
       'noticeSolved': (Wording w) => w.noticeSolved,
       'noticeNoRandomCase': (Wording w) => w.noticeNoRandomCase,
