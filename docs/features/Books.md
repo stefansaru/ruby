@@ -766,6 +766,19 @@ device"; the last languages failed). A run of one language still keeps the older
 for the reason above. `tool/make_book.py` makes `--into` absolute (a relative folder made
 every Chrome run fail without a word).
 
+**Chrome leaves nothing behind, and a book's work files go when its PDF is checked
+(2026-12-09 night, TODO 293).** Every headless Chrome run (`chrome` in `tool/make_book.py`)
+gets `--disable-component-update`, `--disable-extensions`, `--disable-background-networking`,
+`--disable-sync`, `--disable-default-apps` and `--no-pings`, and its TEMP/TMP/TMPDIR point at
+a `chrome_tmp` folder beside its profile, removed after the run. *Why:* Chrome's component
+updater fired on every fresh profile and downloaded an 8.5 MB component into `%TEMP%`
+(`scoped_dir<pid>_*` with a `CRX_INSTALL` tree, and a `.tmp` file), and the process ended
+before it tidied up: two days of builds left 3562 folders and 7727 files, 57 GB, found when
+the drive ran out on 2026-12-09 (owner: "Can we please address the following issue with
+priority?"). And `make_one` removes its own `_work` folder as soon as the book's PDF is
+checked and had no problem (`--keep` keeps it, a problem keeps it to be looked at), so a
+batch's `_work` no longer grows to 6 GB before the tidy at the end.
+
 ## The review of the en-US book (2026-12-08)
 
 ChatGPT reviewed the en-US Detective book in Letter of the batch `output/20261208_120356/`

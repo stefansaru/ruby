@@ -544,19 +544,8 @@ is the owner's word for a case. Done (DONE.md, 2026-12-09): 278-286 and 288-290,
 layout, the icon, the progression, the game's 200 a level with the books' cases among
 them, the shared page order (the Notes pages the layout could not avoid went with the
 progression: none left in the build of the evening); 287 (the books made again and sent),
-291 (the Etsy file size) and 292 (the disk) too. Left: 293 (the drive and the temp folders).
-
-293. [ ] **The drive is nearly full** (2026-12-09 evening: 935 of 953 GB used before the
-    build; a ten-language batch needs about 3.5 GB of PDFs plus a `_work` folder of 6 GB and
-    a picture cache of about 5 GB, and the second full build ran out of space at the ninth
-    language even after the 15 GB check). **(owner)**: make room on the drive, or name
-    another drive for `output/` (the build could take an `--out` folder). Agent: the build
-    should delete a language's `_work` files as soon as its PDFs are checked, not at the end.
-    **Found the same evening:** the headless Chrome runs of `tool/make_book.py` leave their
-    profile folders behind in `%TEMP%` (`scoped_dir*`, 3562 of them, 32 GB, and 7727 `.tmp`
-    files, 25 GB, after two days of builds); deleted by hand on 2026-12-09. The tool must
-    pass Chrome its own `--user-data-dir` under the batch's `_work` and remove it, or clean
-    `%TEMP%` of its own folders after every run.
+291 (the Etsy file size), 292 (the disk) and 293 (the temp folders) too. Nothing of section 14
+is left.
 
 ## Parked (do not start without an owner ruling)
 

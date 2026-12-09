@@ -2088,3 +2088,19 @@ its level.
   1300 pixels at quality 88 (1600 at 92), the practice grid 1000 (1300), the solved maps
   640 (700): 279 to 405 dots an inch on a map as printed, nothing a print shows; English
   A4: Detective 74.3 MB (108 before), Cats 77.0 (112), Christmas 75.1 (108).
+
+## The temp folder leak of the book tool (2026-12-09, night; TODO 293)
+
+- The drive ran out of space twice during the evening's builds. Beyond the batches and the
+  cache, `%TEMP%` held 57 GB of the book tool's leftovers: every headless Chrome run left a
+  `scoped_dir<pid>_*` folder (a `CRX_INSTALL` tree) and an 8.5 MB `.tmp` file, Chrome's
+  component updater downloading a component into a fresh profile and the process ending
+  before it tidied up; 3562 folders and 7727 files after two days.
+- `chrome` in `tool/make_book.py`: `--disable-component-update`, `--disable-extensions`,
+  `--disable-background-networking`, `--disable-sync`, `--disable-default-apps`,
+  `--no-pings`, and TEMP/TMP/TMPDIR pointed at a `chrome_tmp` beside the run's profile,
+  removed after the run. Verified with `--order-only` over ten languages: nothing left in
+  `%TEMP%`, no `chrome_tmp` left. `make_one` removes its `_work` folder as soon as its PDF
+  is checked (kept with `--keep` or on a problem). Books.md "How it is made".
+- Deleted by hand: the leftovers (59 GB), two PDF batches, `output/book_cache`; the owner
+  emptied Downloads: 173 GB free, 19 before.

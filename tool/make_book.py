@@ -1281,13 +1281,33 @@ class Book:
 
 def chrome(source, *args):
     """Runs headless Chrome on [source] with a profile of its own beside
-    it, so that books made side by side do not share one."""
-    profile = os.path.join(os.path.dirname(source), 'chrome')
+    it, so that books made side by side do not share one.
+
+    Chrome's own scratch goes beside the profile too, and is removed after
+    the run (owner, 2026-12-09, TODO 293). Until then every run left a
+    `scoped_dir<pid>_*` folder with a CRX_INSTALL tree and an 8.5 MB `.tmp`
+    download in %TEMP%: the component updater fires on every fresh profile
+    and the process ends before it tidies up; two days of builds left 3562
+    folders and 7727 files, 57 GB. The updater, extensions and the other
+    background networking are switched off as well, so there is nothing to
+    download in the first place."""
+    beside = os.path.dirname(source)
+    profile = os.path.join(beside, 'chrome')
+    scratch = os.path.join(beside, 'chrome_tmp')
+    os.makedirs(scratch, exist_ok=True)
+    env = dict(os.environ, TEMP=scratch, TMP=scratch, TMPDIR=scratch)
     command = [CHROME, '--headless=new', '--disable-gpu', '--no-first-run',
                '--no-default-browser-check', '--allow-file-access-from-files',
-               '--hide-scrollbars', '--user-data-dir=' + profile
+               '--hide-scrollbars', '--disable-component-update',
+               '--disable-extensions', '--disable-background-networking',
+               '--disable-sync', '--disable-default-apps', '--no-pings',
+               '--user-data-dir=' + profile
                ] + list(args) + [url(source)]
-    done = subprocess.run(command, capture_output=True, timeout=600)
+    try:
+        done = subprocess.run(command, capture_output=True, timeout=600,
+                              env=env)
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
     if done.returncode:
         sys.exit('chrome failed: %s' % done.stderr.decode('utf-8', 'replace'))
     return done.stdout.decode('utf-8', 'replace')
@@ -1721,7 +1741,7 @@ def volume_of(lang, name):
         return int(json.load(f)['words'].get('volumeNumber', 1))
 
 
-def make_one(lang, name, target, size, out, shared=None):
+def make_one(lang, name, target, size, out, shared=None, keep=False):
     """One whole book into the batch [out]: out/<lang>/<target>_pdf/
     <book>_<code>_vol<N>_<size>.pdf (owner, 2026-12-08), checked; the promo
     squares from the Etsy Letter PDF. Returns (lines to print, failed)."""
@@ -1771,6 +1791,12 @@ def make_one(lang, name, target, size, out, shared=None):
         '  PROBLEM: ' + p for p in problems[:8]] + (
         ['  ... and %d more problems' % (len(problems) - 8)]
         if len(problems) > 8 else [])
+    # This book's work files go as soon as its PDF is checked, not at the
+    # end of the batch (owner, 2026-12-09, TODO 293: a batch's _work grew to
+    # 6 GB and the drive ran out); kept with --keep or when something is
+    # wrong, so it can be looked at.
+    if not keep and not problems:
+        shutil.rmtree(work, ignore_errors=True)
     return '\n'.join(text), bool(problems), len(book.pages)
 
 
@@ -1820,7 +1846,7 @@ def batch(args):
             print('%s: the page order of %s, from the spreads of %s' % (
                 os.path.relpath(path, ROOT), name,
                 ', '.join(unions[name]['langs'])), flush=True)
-        runs = [pool.submit(make_one, *unit, out, shared[unit[:2]])
+        runs = [pool.submit(make_one, *unit, out, shared[unit[:2]], args.keep)
                 for unit in units]
         counts = {}
         for unit, run in zip(units, runs):
