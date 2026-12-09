@@ -39,17 +39,33 @@ def tidy(out):
     folder after that. We can remove the intermediate _work after the books
     are generated.")."""
     shutil.rmtree(os.path.join(out, '_work'), ignore_errors=True)
-    parent = os.path.dirname(out)
-    for name in sorted(os.listdir(parent)):
-        path = os.path.join(parent, name)
-        if path != out and is_batch(path):
-            # A folder another program holds open stays, and the rest goes
-            # (2026-12-08: an empty folder held by Windows stopped the tidy).
-            shutil.rmtree(path, ignore_errors=True)
-            if os.path.exists(path):
-                print('could not remove the older batch (in use)', path)
-            else:
-                print('removed the older batch', path)
+    remove_batches(os.path.dirname(out), keep=out)
+
+
+def older_batches(parent, keep=None):
+    """The batches of books under [parent] (output/), [keep] left out."""
+    return [os.path.join(parent, name) for name in sorted(os.listdir(parent))
+            if os.path.join(parent, name) != keep
+            and is_batch(os.path.join(parent, name))]
+
+
+def remove_batches(parent, keep=None):
+    """Removes every batch of books under [parent] but [keep]: before a
+    whole build since 2026-12-09 (TODO 292: a batch of the 120-case books in
+    ten languages is about 9 GB, and with the morning's batch still there
+    the drive ran out of space in the middle of the build). A folder another
+    program holds open stays (2026-12-08)."""
+    for path in older_batches(parent, keep):
+        shutil.rmtree(path, ignore_errors=True)
+        if os.path.exists(path):
+            print('could not remove the older batch (in use)', path)
+        else:
+            print('removed the older batch', path)
+
+
+def free_gb(path):
+    """The free space of the drive [path] is on, in gigabytes."""
+    return shutil.disk_usage(path).free / 1e9
 
 
 def folder_size(path):

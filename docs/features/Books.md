@@ -190,6 +190,41 @@ docs/History.md ("The pages of a book before the afternoon of 2026-12-09").
    three pages before its first case, which is why 279 reorders the cases of every
    chapter.
 
+6. **The Etsy files under 20 MB with 120 cases (TODO 291, 2026-12-09 evening).** The
+   first build of the 120-case books (`output/20261209_183048/`) made Etsy PDFs of 32.6 to
+   33.9 MB (the 60-case books were about 18 MB): the maps alone were 13 MB (120 JPEGs of
+   900 pixels at quality 72, 109 KB each), the practice grids 7 MB (720 pixels in sixteen
+   greys, which Chrome stores as raw pixels packed with Flate, 57 KB each), the solved
+   maps 4 MB, the twelve place strips 1.7 MB, everything else about 8 MB. **For the Etsy
+   target only** (the KDP pictures and files are untouched, byte for byte): maps 560
+   pixels at quality 60, the practice grid 520 pixels in eight greys, the solved maps 300
+   pixels, the place strips at their own pixels (enlarged three times they were 1.7 MB,
+   enlarged twice no less). *The trade, measured on the English Cats book in A4:* a map
+   is printed at 114 dots an inch on a 9x9 spread and 164 on a one-page case (183 to 264
+   before), the practice grid at 111 to 152, a solved map at 116 (155 before); the maps
+   5.5 MB, the practice grids 2.8, the solved maps 2.1. *The files (English, A4 and
+   Letter alike):* Detective 18.2 MB (32.6 before), Cats 18.8 (33.9), Christmas 18.9
+   (32.9); the margin under 20 MB is about 1.1 MB. *Why these and not
+   fewer pages:* the page plan is the owner's; a download is read on a screen, where 560
+   pixels show a map at about its printed size, and printed at home. The sizes are in
+   `TARGETS['etsy']` in `tool/make_book.py`; the pictures are made again under a cache
+   folder named by them.
+7. **The KDP files well under 100 MB (TODO 292, 2026-12-09 evening).** With 120 cases a
+   KDP file was 107 to 111 MB (57 with 60): a map 1600 pixels at JPEG quality 92 was
+   459 KB, the practice grid (1300, grey) 230 KB, a solved map (700) 142 KB, 100 MB of
+   pictures a book. Since that evening maps 1300 pixels at quality 88, the practice grid
+   1000, the solved maps 640 (the heads 320 and the drawings as before). *The trade,
+   measured:* a map is printed 8 to 12.5 cm wide, so 1300 pixels are 265 to 410 dots an
+   inch (measured in the PDF: 279 to 405; 340 to 500 before), the practice grid 214 to
+   312, a solved map 251 to 407 on its tile; all about or above the 250 to 300 a print
+   resolves, and quality 88 on flat pixel art shows no ringing at that size (a 300 dpi
+   crop of a 9x9 map was looked at). *The files (English, A4):* Detective 74.3 MB
+   (108 before), Cats 77.0 (112), Christmas 75.1 (108); 72 MB of the 77 are pictures,
+   so the next step down would be the pictures again. The owner's ruling 6 on the proof of
+   2026-12-08 ("about 59 MB, the best print quality") is kept in spirit: a print cannot
+   tell the two apart, and a 110 MB upload is slow and near KDP's 650 MB limit for a
+   series of volumes.
+
 Found on the way (2026-12-09): since the book codes of that morning `book_test.dart`
 named the case's code `code`, the name of the language, so the maps and solved maps of
 every language were filed under the case's code (`output/book/639966/detective/maps/`)
@@ -276,7 +311,10 @@ Romanian KDP A4) and ruled the same evening, by multiple choice:
    not objected to): the practice grid of a download is a lighter grey JPEG (560 pixels),
    the maps 960 pixels at quality 72, the heads 150 pixels; the 10.4 mm squares of a 9x9
    grid on Letter are accepted; the running head is 7.5 points (6.6 in the proof).
-6. **KDP files stay at about 59 MB** (owner: the best print quality). The even centring
+6. **KDP files stay at about 59 MB** (owner: the best print quality; with 120 cases they
+   came to 107 to 111 MB, and since the evening of 2026-12-09 the KDP pictures are smaller
+   with nothing a print shows: TODO 292, "The owner's layout requests of 2026-12-09,
+   afternoon", item 7). The even centring
    of a one-page case ruled with it (reason: "a wide empty band between cards and grids
    on Case 1") was replaced the same evening (next section, ruling 6; docs/History.md).
 
@@ -717,6 +755,17 @@ whole run deletes the older batches:* a run of one language, or a sample, would 
 delete the only copy of the other languages. A failed run deletes nothing. `--keep`
 keeps both.
 
+**The room on the drive comes first (2026-12-09 evening, TODO 292).** `tool/make_books.py`
+prints the free space of the drive and refuses to start with under 15 GB (`FREE_GB`); a
+whole run (no `--lang`, `--books`, `--sizes` or `--targets`) removes the older batches
+BEFORE it builds (`remove_batches` in `tool/book_files.py`; the tidy after the run then
+finds nothing older). *Why:* a batch of the 120-case books in ten languages is about 9 GB
+(the KDP files were 107 to 111 MB each), and with the morning's batch still there the
+drive ran out of space in the middle of the build of 2026-12-09 evening ("No space left on
+device"; the last languages failed). A run of one language still keeps the older batches,
+for the reason above. `tool/make_book.py` makes `--into` absolute (a relative folder made
+every Chrome run fail without a word).
+
 ## The review of the en-US book (2026-12-08)
 
 ChatGPT reviewed the en-US Detective book in Letter of the batch `output/20261208_120356/`
@@ -825,7 +874,7 @@ cedilla ţ, which the game does not use (it writes the comma-below ț).
 | Page | A4, 21 x 29.7 cm (owner, 2026-12-02) | A4 and Letter in one listing |
 | Margins | mirrored: top 1.5 cm, bottom 1.8, inside 2.4, outside 1.7 (owner, 2026-12-02, after advice) | 0.6 in all round |
 | Bleed | none: nothing reaches the edge of the page | none |
-| Maps | 1600 pixels wide, the practice grid 1300, JPEG quality 92 (since the HTML layout of 2026-12-08: a grid is printed 8 to 12 cm wide; 2200 until then) | 960 pixels wide, the practice grid 560, the heads 150, JPEG quality 72 (since the HTML layout of 2026-12-08; 1050 and 74 that morning, 1150 and 80 before), to stay under Etsy's 20 MB a file |
+| Maps | 1300 pixels wide at JPEG quality 88, the practice grid 1000, the solved maps 640, the heads 320 (since the 120-case books of 2026-12-09 evening, TODO 292: 265 to 410 dots an inch on a map; 1600, 1300, 700 at quality 92 from the HTML layout of 2026-12-08, 2200 until then) | 560 pixels wide at JPEG quality 60, the practice grid 520 in eight greys (PNG), the solved maps 300, the heads 150, the place strips at their own pixels (since the 120-case books of 2026-12-09 evening, TODO 291; 900, 720 in sixteen greys, 400 and strips enlarged three times from 2026-12-08 night; 960 and 560 that morning, 1050 and 74 before, 1150 and 80 at first), to stay under Etsy's 20 MB a file |
 
 **No bleed** (decided 2026-12-02 from the design): the pages are white, the cards, maps
 and practice grids sit inside the margins, and nothing is printed to the edge of the

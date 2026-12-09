@@ -1070,3 +1070,16 @@ Grouped by the TODO.md section the item stood in; in each, in the order it stood
 284. [x] **Done 2026-12-09:** GEN-085, `lib/gen/gen_packs.dart`, `tool/generate_cases.dart`, `lib/data/cases.dart`; the book cases spread evenly through the pack of their level, text and id kept; a book case opened from the Book door still offers only "Back". Was: **The book levels in the game's lists** ("We should include all the book levels in the app"), ruled inside the 200 of their level.
 289. [x] **Done 2026-12-09:** `make_book.py --order-only` (401f696) writes `output/book/order/<book>.txt` from the union of the 6x6 spreads of all ten languages; `tool/freeze_book.dart --order` numbers the frozen cases by it (the freeze of the evening: 120 in page order a book). Was: **One case order for every language.**
 290. [x] **Done 2026-12-09:** fixed in c632965; the maps and solved maps of every language drawn again (19 min); the morning's batch deleted. Was: **Maps drawn once in English for every language.**
+
+291. [x] **Done 2026-12-09:** for the Etsy target only, maps 560 pixels at quality 60 (900 at 72), the practice grid 520 pixels in eight greys (720 in sixteen), the solved maps 300 (400), the place strips at their own pixels; English, A4 and Letter alike: Detective 18.2 MB (32.6 before), Cats 18.8 (33.9), Christmas 18.9 (32.9). A map is printed at 114 to 164 dots an inch (183 to 264 before). The KDP files are untouched. Books.md, "The owner's layout requests of 2026-12-09, afternoon", item 6. Was: **Etsy PDFs over 20 MB** (found by the build of 2026-12-09 evening, batch
+    `output/20261209_183048/`): with 120 levels, two "What you will see" pages of larger
+    drawings and six solutions a page, an Etsy file is 33 to 34 MB; Etsy takes 20 MB a file
+    (the 60-level books were about 18 MB). Bring the Etsy target under 20 MB (picture
+    resolution or compression for that target only; the KDP files keep print quality) and
+    say what the trade was. The layout agent.
+292. [x] **Done 2026-12-09:** `tool/make_books.py` prints the free space, refuses to start under 15 GB and, on a whole run, removes the older batches before it builds; the KDP pictures: maps 1300 pixels at quality 88 (1600 at 92), the practice grid 1000 (1300), the solved maps 640 (700), 265 to 410 dots an inch on a map; English A4: Detective 74.3 MB (108 before), Cats 77.0 (112), Christmas 75.1 (108). Books.md, "How it is made" and "The owner's layout requests of 2026-12-09, afternoon", item 7. Was: **The book build filled the disk** (2026-12-09 evening: a batch of the 120-level books
+    in ten languages weighs about 9 GB, the KDP files 107 to 111 MB each; with the morning's
+    batch still there the drive ran out of space, "No space left on device", and the last
+    languages failed). `tool/make_books.py` should remove the older batch before building,
+    not after, and refuse to start with less than, say, 15 GB free; and the KDP file size
+    (57 MB with 60 cases) deserves the same look as the Etsy one (291).

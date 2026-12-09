@@ -551,20 +551,6 @@ sent), 291 (the Etsy file size), 292 (the disk).
     maps must be drawn again for every language (290): a full `py -3 tool/make_books.py`
     without `--reuse-pictures`. Order: cases -> pictures and book.json (all languages) ->
     `make_book.py --order-only` -> `freeze_book.dart --book=all --draft` -> the PDFs.
-291. [ ] **Etsy PDFs over 20 MB** (found by the build of 2026-12-09 evening, batch
-    `output/20261209_183048/`): with 120 levels, two "What you will see" pages of larger
-    drawings and six solutions a page, an Etsy file is 33 to 34 MB; Etsy takes 20 MB a file
-    (the 60-level books were about 18 MB). Bring the Etsy target under 20 MB (picture
-    resolution or compression for that target only; the KDP files keep print quality) and
-    say what the trade was. The layout agent.
-
-292. [ ] **The book build filled the disk** (2026-12-09 evening: a batch of the 120-level books
-    in ten languages weighs about 9 GB, the KDP files 107 to 111 MB each; with the morning's
-    batch still there the drive ran out of space, "No space left on device", and the last
-    languages failed). `tool/make_books.py` should remove the older batch before building,
-    not after, and refuse to start with less than, say, 15 GB free; and the KDP file size
-    (57 MB with 60 cases) deserves the same look as the Etsy one (291).
-
 ## Parked (do not start without an owner ruling)
 
 - Ranked duels, co-op, level editor, community cases: competitors have them; they
