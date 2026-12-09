@@ -3,6 +3,25 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-09
+
+### 2026-12-09: tablets, the lists and the glossary (the owner's rulings on the campaign report)
+
+Until the owner's rulings of 2026-12-09 (output/explore_campaign/REPORT.md, R04 b, R23 a,
+R25 a, R49 a; APP-ACC-002, APP-UX-017, APP-UX-004):
+
+- **A tablet had a phone's type.** Every screen set its text at the phone's sizes whatever
+  the screen: about 14 px statements on a 1024x1366 tablet. *Why it went:* R04 b, a type
+  scale from the shorter side (`lib/theme/scale.dart`).
+- **A list was one column on every screen**, a 1280x800 tablet's rows about 70% empty.
+  *Why it went:* R23 a, two or three columns of tiles from 700 pixels wide.
+- **A level's row too long for its width was shrunk whole** by a `FittedBox`, at 360 wide
+  "School at Christmas · 6x6 · 5 characters" to about 70% of its neighbours. *Why it
+  went:* R25 a, the count is dropped instead (`PackLine`).
+- **Every drawing of an object's card was fitted into 72 by 56 pixels**, so a long object
+  (a washing line, a fence) was drawn about 75 by 20, a third of the height of the rest.
+  *Why it went:* R49 a, every drawing 56 high, a long one wider.
+
 ## 2026-12-08
 
 ### 2026-12-08: the Christmas cast were "friends" (until the owner's ruling of that day)

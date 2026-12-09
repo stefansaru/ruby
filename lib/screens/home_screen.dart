@@ -14,6 +14,7 @@ import '../services/random_case.dart';
 import '../services/ready_cases.dart';
 import '../services/sounds.dart';
 import '../theme/mode_look.dart';
+import '../theme/scale.dart';
 import '../widgets/art.dart';
 import '../widgets/door_route.dart';
 import '../widgets/mode_door.dart';
@@ -725,6 +726,119 @@ class _TabMemoryState extends State<_TabMemory> {
   Widget build(BuildContext context) => widget.child;
 }
 
+/// The rows of a list, one under the other on a phone; on a wider screen
+/// tiles in two or three columns (owner, 2026-12-09, R23 a: "2-3 columns
+/// of case tiles above ~700 px wide"; APP-UX-017): on a 1280x800 tablet one
+/// column of short rows left about 70% of each row empty. A tile is the
+/// row on the card's paper with the mode's ink round it ([listColumns]
+/// says how many). [tile] builds the row of the case at an index.
+class _Tiles extends StatelessWidget {
+  const _Tiles({required this.count, required this.tile});
+
+  final int count;
+
+  /// The row of the case at index `i`; `tiled` when it stands in a tile.
+  /// A tile's row is made as tall as the others of its line, so it must
+  /// not measure its width as it is laid out ([PackLine] does).
+  final Widget Function(BuildContext context, int i, bool tiled) tile;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final columns = listColumns(box.maxWidth);
+      if (columns == 1) {
+        return ListView.builder(
+          itemCount: count,
+          itemBuilder: (context, i) =>
+              SlideInRows.row(i, tile(context, i, false)),
+        );
+      }
+      final look = ModeLook.of(context);
+      final drawn = hasPanel(UiArt.panelCard);
+      final lines = (count + columns - 1) ~/ columns;
+      return ListView.builder(
+        key: ValueKey<String>('tiles-$columns'),
+        padding: const EdgeInsets.all(10),
+        itemCount: lines,
+        itemBuilder: (context, line) => SlideInRows.row(
+          line,
+          // The tiles of a line as tall as the tallest: a lesson's line
+          // under its title runs to one, two or three lines.
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                for (var k = 0; k < columns; k++)
+                  Expanded(
+                    child: line * columns + k >= count
+                        ? const SizedBox.shrink()
+                        : Padding(
+                            padding: const EdgeInsets.all(6),
+                            child: Material(
+                              color: drawn
+                                  ? UiArt.card
+                                  : Theme.of(context).colorScheme.surface,
+                              shape: RoundedRectangleBorder(
+                                side: BorderSide(color: look.ink, width: 2),
+                                borderRadius: const BorderRadius.all(
+                                  Radius.circular(3),
+                                ),
+                              ),
+                              clipBehavior: Clip.antiAlias,
+                              child: Center(
+                                child: tile(context, line * columns + k, true),
+                              ),
+                            ),
+                          ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// The line of a row of a level's list ([Wording.packLine]): the whole
+/// line when it fits, else the line without its count ("School at
+/// Christmas · 6x6"; owner, 2026-12-09, R25 a: "drop '· 5 characters'
+/// from a list row when it does not fit"; [packLineWithoutCount]); that
+/// too drawn a little smaller only when even it does not fit. Until
+/// 2026-12-09 the whole line was shrunk to fit, to about 70% of its
+/// neighbours at 360 wide (the campaign report, R25).
+class PackLine extends StatelessWidget {
+  const PackLine(this.line, {super.key});
+
+  /// The whole line, with its count.
+  final String line;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final style = DefaultTextStyle.of(context).style;
+      final painter = TextPainter(
+        text: TextSpan(text: line, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      final fits = painter.width <= box.maxWidth;
+      painter.dispose();
+      final shown = fits ? line : packLineWithoutCount(line);
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(
+          shown,
+          key: ValueKey<String>(fits ? 'pack-line-whole' : 'pack-line-short'),
+          maxLines: 1,
+        ),
+      );
+    },
+  );
+}
+
 /// The Tutorial tab: the lessons told in [mode], in order.
 class _LessonList extends StatelessWidget {
   const _LessonList({required this.lessons, required this.mode});
@@ -740,30 +854,26 @@ class _LessonList extends StatelessWidget {
     builder: (context, _, _) {
       final solved = Progress.solvedIn(mode);
       return SlideInRows(
-        child: ListView.builder(
-          itemCount: lessons.length,
-          itemBuilder: (context, i) {
+        child: _Tiles(
+          count: lessons.length,
+          tile: (context, i, _) {
             final c = readHeader(lessons[i].text);
             final told = lessonCase(lessons[i], mode);
-            return SlideInRows.row(
-              i,
-              ListTile(
-                key: ValueKey<String>(c.id),
-                leading: _rowNumber(context, i + 1),
-                // A lesson keeps its title: it names what the lesson
-                // teaches, and is no made-up case title (APP-UX-025).
-                title: Text(words.caseTitle(c.id, c.title)),
-                subtitle: Text(lessonText(lessons[i].teaches, told, mode)),
-                trailing: _rowEnd(
-                  solved: solved.contains(c.id),
-                  find: findOf(told, mode),
-                  mode: mode,
-                ),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) =>
-                        CaseScreen.lesson(lessons: lessons, index: i),
-                  ),
+            return ListTile(
+              key: ValueKey<String>(c.id),
+              leading: _rowNumber(context, i + 1),
+              // A lesson keeps its title: it names what the lesson
+              // teaches, and is no made-up case title (APP-UX-025).
+              title: Text(words.caseTitle(c.id, c.title)),
+              subtitle: Text(lessonText(lessons[i].teaches, told, mode)),
+              trailing: _rowEnd(
+                solved: solved.contains(c.id),
+                find: findOf(told, mode),
+                mode: mode,
+              ),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => CaseScreen.lesson(lessons: lessons, index: i),
                 ),
               ),
             );
@@ -787,42 +897,36 @@ class _PackList extends StatelessWidget {
     builder: (context, _, _) {
       final solved = Progress.solvedIn(mode);
       return SlideInRows(
-        child: ListView.builder(
-          itemCount: pack.length,
-          itemBuilder: (context, i) {
+        child: _Tiles(
+          count: pack.length,
+          tile: (context, i, tiled) {
             // Only the header is read here; the case is checked when opened.
             final c = readHeader(pack[i]);
             final size = c.sizes
                 .map(((int, int) g) => '${g.$1}x${g.$2}')
                 .join(' + ');
-            return SlideInRows.row(
-              i,
-              ListTile(
-                key: ValueKey<String>(c.id),
-                // No title (owner, 2026-12-05: "please remove the level
-                // titles, they are nonsense anyway"; ruled "Number only";
-                // APP-UX-025): the number, the line under it, and the
-                // find once solved.
-                leading: _rowNumber(context, i + 1),
-                // One line, as it was under the title, drawn a little
-                // smaller when a long place's name meets the find.
-                title: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    words.packLine(c.setting, size, c.people, mode),
-                    maxLines: 1,
-                  ),
-                ),
-                trailing: _rowEnd(
-                  solved: solved.contains(c.id),
-                  find: findFor(c.id, c.lost, mode),
-                  mode: mode,
-                ),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => CaseScreen(pack: pack, index: i),
-                  ),
+            final line = words.packLine(c.setting, size, c.people, mode);
+            // In a tile, the place over its size and count (R23 a).
+            final (place, rest) = packLineParts(line);
+            return ListTile(
+              key: ValueKey<String>(c.id),
+              // No title (owner, 2026-12-05: "please remove the level
+              // titles, they are nonsense anyway"; ruled "Number only";
+              // APP-UX-025): the number, the line under it, and the
+              // find once solved.
+              leading: _rowNumber(context, i + 1),
+              title: tiled
+                  ? Text(place, key: const ValueKey<String>('tile-place'))
+                  : PackLine(line),
+              subtitle: tiled ? Text(rest) : null,
+              trailing: _rowEnd(
+                solved: solved.contains(c.id),
+                find: findFor(c.id, c.lost, mode),
+                mode: mode,
+              ),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => CaseScreen(pack: pack, index: i),
                 ),
               ),
             );

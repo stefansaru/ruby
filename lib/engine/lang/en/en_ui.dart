@@ -177,6 +177,8 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get licencesSearchHint => 'Search licences';
   @override
+  String get glossarySearchHint => 'Search the glossary';
+  @override
   String get licencesTitleTick => 'Title';
   @override
   String get licencesContentTick => 'Content';

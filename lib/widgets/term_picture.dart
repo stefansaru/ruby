@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -12,6 +13,7 @@ import '../engine/wording.dart';
 import '../theme/faces.dart';
 import '../theme/mode_look.dart';
 import '../theme/palette.dart';
+import '../theme/scale.dart';
 import 'anchors.dart';
 import 'art.dart';
 import 'clue_text.dart';
@@ -429,7 +431,9 @@ class TermCard extends StatelessWidget {
           Center(
             child: ConstrainedBox(
               constraints: BoxConstraints(
-                maxWidth: picture.c.grids.length > 1 ? 300 : 200,
+                maxWidth:
+                    (picture.c.grids.length > 1 ? 300 : 200) *
+                    typeScaleOf(context),
               ),
               child: TermPictureView(
                 picture,
@@ -609,6 +613,46 @@ List<ShownDrawing> drawingsOfObject(Art? art, String name, [CaseDef? c]) {
   return out;
 }
 
+/// The size of the box a one-square drawing of an object card is drawn
+/// in, on a phone; a tablet's is larger by its type scale (R04 b).
+const double objectDrawingWidth = 72;
+const double objectDrawingHeight = 56;
+
+/// The widest a long object's drawing is drawn on its card, on a phone:
+/// a washing line of four squares at the height of the others (R49).
+/// Narrower than a 360-wide phone's card.
+const double objectDrawingMostWidth = 260;
+
+/// The name of object [name] as its card heads it, in the language in
+/// use, with a capital.
+String objectTitle(String name) {
+  final shown = words.name(NameKind.object, name);
+  return shown.isEmpty ? shown : shown[0].toUpperCase() + shown.substring(1);
+}
+
+/// The lines of the card of object [name] opened with no case (the
+/// glossary's list): whether someone can be on it, and its size. An object
+/// that blocks says its size in its one sentence (owner, 2026-12-04,
+/// problem 76: "no need to write twice"). What the glossary's search reads
+/// besides the [objectTitle] (N4).
+List<String> objectLines(
+  String name, {
+  required bool sit,
+  Mode mode = Mode.detective,
+}) {
+  // An object may come in two sizes: a hedge of two squares or three.
+  final sizes = objectSquareCounts(name);
+  final squares = sizes.last;
+  return <String>[
+    if (sit)
+      objectSits(name, mode: mode)
+    else
+      objectBlocks(name, squares: sizes.first, most: squares, mode: mode),
+    if (squares > 1 && sit)
+      objectCovers(name, sizes.first, most: squares, mode: mode),
+  ];
+}
+
 /// One object: its drawings, its name, and whether someone can be on it.
 class ObjectCard extends StatelessWidget {
   const ObjectCard({
@@ -635,10 +679,7 @@ class ObjectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // An object may come in two sizes: a hedge of two squares or three.
-    final sizes = objectSquareCounts(name);
-    final squares = sizes.last;
-    final shown = words.name(NameKind.object, name);
+    final shown = objectTitle(name);
     // Opened from a case: who can be on it in the mode being played, and
     // only that mode (owner, 2026-12-05, V4, "This mode only"; APP-UX-028):
     // "People can be inside it, in the front or the back.", "Cats can sit
@@ -651,41 +692,37 @@ class ObjectCard extends StatelessWidget {
     final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(
-          shown.isEmpty ? shown : shown[0].toUpperCase() + shown.substring(1),
-          style: theme.textTheme.titleMedium,
-        ),
+        Text(shown, style: theme.textTheme.titleMedium),
         const SizedBox(height: 4),
         if (uses.isNotEmpty)
           for (var i = 0; i < uses.length; i++)
             Text(uses[i], key: ValueKey<String>('object-$name-use-$i'))
         else
-          // An object that blocks says its size in its one sentence (owner,
-          // 2026-12-04, problem 76: "no need to write twice").
-          Text(
-            sit
-                ? objectSits(name, mode: mode)
-                : objectBlocks(
-                    name,
-                    squares: sizes.first,
-                    most: squares,
-                    mode: mode,
-                  ),
-          ),
-        if (squares > 1 && sit)
-          Text(objectCovers(name, sizes.first, most: squares, mode: mode)),
+          for (final line in objectLines(name, sit: sit, mode: mode))
+            Text(line),
       ],
     );
+    final scale = typeScaleOf(context);
     return ValueListenableBuilder<Art?>(
       key: ValueKey<String>('object-$name'),
       valueListenable: Art.loaded,
       builder: (context, art, _) {
         final drawings = drawingsOfObject(art, name, c);
+        // Every drawing as tall as the others, a long one wider (owner,
+        // 2026-12-09, R49: "long glossary objects at the same height"):
+        // fitted into the 72 by 56 of a one-square drawing, a washing line
+        // of four squares was drawn 75 by 20, a third of the height of the
+        // rest. Never wider than the card.
+        final tall = objectDrawingHeight * scale;
+        double wide(ShownDrawing d) => math.max(
+          objectDrawingWidth * scale,
+          math.min(tall * d.aspect, objectDrawingMostWidth * scale),
+        );
         final boxes = <Widget>[
           if (drawings.isEmpty)
             SizedBox(
-              width: 72,
-              height: 56,
+              width: objectDrawingWidth * scale,
+              height: tall,
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: sit ? Colors.white70 : const Color(0xFF5D5348),
@@ -697,14 +734,17 @@ class ObjectCard extends StatelessWidget {
           for (var i = 0; i < drawings.length; i++)
             SizedBox(
               key: ValueKey<String>('object-$name-drawing-$i'),
-              width: 72,
-              height: 56,
+              width: wide(drawings[i]),
+              height: tall,
               child: CustomPaint(painter: _DrawingPainter(drawings[i])),
             ),
         ];
-        // One drawing beside the words, as before; two or more side by
-        // side over them.
-        if (boxes.length == 1) {
+        // One drawing of one square beside the words, as before; a long
+        // one, or two or more side by side, over them.
+        final long =
+            drawings.length == 1 &&
+            wide(drawings.single) > objectDrawingWidth * scale * 1.5;
+        if (boxes.length == 1 && !long) {
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -815,8 +855,62 @@ List<SettingDef> placesOfMode(Mode mode) => switch (mode) {
   Mode.christmas => christmasSettings,
 };
 
-/// Every term, one under the other.
-class GlossaryScreen extends StatelessWidget {
+/// One card of the glossary's list: a term, the heading of the objects,
+/// an area found by the search, or an object.
+sealed class _Entry {
+  const _Entry();
+
+  /// What the search remembers the card's words under.
+  String get id;
+}
+
+class _TermEntry extends _Entry {
+  const _TermEntry(this.term);
+  final Term term;
+
+  @override
+  String get id => 'term:${term.id}';
+}
+
+class _ObjectsHeading extends _Entry {
+  const _ObjectsHeading();
+
+  @override
+  String get id => 'objects';
+}
+
+class _AreaEntry extends _Entry {
+  const _AreaEntry(this.name);
+
+  /// The area's name in the language in use.
+  final String name;
+
+  @override
+  String get id => 'area:$name';
+}
+
+class _ObjectEntry extends _Entry {
+  const _ObjectEntry(this.name, {required this.sit});
+  final String name;
+  final bool sit;
+
+  @override
+  String get id => 'object:$name';
+}
+
+/// Every term, one under the other, then the objects of the mode's places,
+/// under a search box (owner, 2026-12-09, N4: "Glossary should have search
+/// function"; APP-UX-004).
+///
+/// The box filters the list as the player types ([searchMatches]): a card
+/// stays when every word typed is found in its title or its text, as the
+/// card shows them in the language in use, capitals and accents never
+/// counted. Terms and objects are searched, and the areas of the mode's
+/// places too: an area whose name holds what was typed shows its card
+/// ("Area: Kitchen" over what an area is), as a tap on its name in a case
+/// does; while the box is empty the list is as before, with no areas.
+/// "Nothing found." when nothing matches.
+class GlossaryScreen extends StatefulWidget {
   const GlossaryScreen({
     this.mode = Mode.detective,
     this.numbers = true,
@@ -829,7 +923,34 @@ class GlossaryScreen extends StatelessWidget {
   final bool numbers;
 
   @override
-  Widget build(BuildContext context) {
+  State<GlossaryScreen> createState() => GlossaryScreenState();
+}
+
+class GlossaryScreenState extends State<GlossaryScreen> {
+  final TextEditingController search = TextEditingController();
+
+  /// The words of every card, as the search reads them, by the card's id,
+  /// for the language and the mode they were read in.
+  (Language, Mode)? _readIn;
+  final Map<String, List<String>> _texts = <String, List<String>>{};
+
+  @override
+  void initState() {
+    super.initState();
+    search.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    search.dispose();
+    super.dispose();
+  }
+
+  Mode get mode => widget.mode;
+
+  /// Every card of the list, in order, and every area of the mode's
+  /// places, each once by its name in the language in use.
+  (List<_Entry>, List<_AreaEntry>) _all() {
     // The objects of the places this story is told in, each once: the
     // cats' twelve places in Cats (docs audit 2026-12-03, item 8; until
     // then Cats listed the everyday places' objects; APP-UX-004).
@@ -840,39 +961,189 @@ class GlossaryScreen extends StatelessWidget {
           kind.name: mode == Mode.cat ? catSits(kind) : kind.sit,
     };
     // In the order of the names as this language says them, by its own
-    // alphabet: "Ãrbol" among the As, not after "Vitrina" (2026-12-01).
-    final sortKeys = <String, String>{
-      for (final key in objects.keys)
-        key: words.sortKey(words.name(NameKind.object, key)),
-    };
+    // alphabet: "Árbol" among the As, not after "Vitrina" (2026-12-01).
+    int byName(String a, String b) =>
+        words.sortKey(a).compareTo(words.sortKey(b));
     final names = objects.keys.toList()
-      ..sort((String a, String b) => sortKeys[a]!.compareTo(sortKeys[b]!));
+      ..sort(
+        (String a, String b) => byName(
+          words.name(NameKind.object, a),
+          words.name(NameKind.object, b),
+        ),
+      );
+    final areas = <String>{
+      for (final setting in placesOfMode(mode))
+        for (final area in setting.areas)
+          words.name(NameKind.area, area.name, place: setting.id),
+    }.toList()..sort(byName);
+    return (
+      <_Entry>[
+        for (final term in glossary) _TermEntry(term),
+        const _ObjectsHeading(),
+        for (final name in names) _ObjectEntry(name, sit: objects[name]!),
+      ],
+      <_AreaEntry>[for (final a in areas) _AreaEntry(a)],
+    );
+  }
+
+  /// What the search reads of [entry]: its title and its lines.
+  List<String> _textOf(_Entry entry) => switch (entry) {
+    _TermEntry(:final term) => <String>[
+      term.title,
+      termText(term, mode),
+      if (TermPicture.of(term) case final TermPicture p when !p.whole)
+        p.example(mode),
+    ],
+    _ObjectsHeading() => const <String>[],
+    // An area is found by its name only: every area's card says what an
+    // area is, and "area" would find them all.
+    _AreaEntry(:final name) => <String>[name],
+    _ObjectEntry(:final name, :final sit) => <String>[
+      objectTitle(name),
+      ...objectLines(name, sit: sit, mode: mode),
+    ],
+  };
+
+  bool _shown(_Entry entry) {
+    final now = (words.language, mode);
+    if (_readIn != now) {
+      _texts.clear();
+      _readIn = now;
+    }
+    return searchMatches(search.text, _texts[entry.id] ??= _textOf(entry));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final look = ModeLook.of(context);
+    final (all, areas) = _all();
+    final searching = searchKey(search.text).isNotEmpty;
+    final objects = <_Entry>[
+      for (final e in all)
+        if (e is _ObjectEntry && _shown(e)) e,
+    ];
+    final shown = !searching
+        ? all
+        : <_Entry>[
+            for (final e in all)
+              if (e is _TermEntry && _shown(e)) e,
+            for (final a in areas)
+              if (_shown(a)) a,
+            if (objects.isNotEmpty) const _ObjectsHeading(),
+            ...objects,
+          ];
+    // On a tablet the cards no wider than a reader's line, in the middle
+    // (R04 b).
+    final width = 720 * typeScaleOf(context);
+    Widget column(Widget child) => Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: width),
+        // As wide as the column, its words from its left edge.
+        child: SizedBox(width: double.infinity, child: child),
+      ),
+    );
+    final edge = BorderSide(color: look.ink, width: 2);
+    OutlineInputBorder frame(BorderSide side) => OutlineInputBorder(
+      borderRadius: const BorderRadius.all(Radius.circular(3)),
+      borderSide: side,
+    );
     return PaperBackground(
       child: BarScaffold(
-        bar: PixelAppBar(
-          look: ModeLook.of(context),
-          title: Text(glossaryLabel),
-        ),
-        body: ListView.separated(
-          padding: const EdgeInsets.all(16),
-          itemCount: glossary.length + 1 + names.length,
-          separatorBuilder: (_, _) => const Divider(height: 28),
-          itemBuilder: (context, i) {
-            if (i < glossary.length) {
-              return TermCard(glossary[i], mode: mode, numbers: numbers);
-            }
-            if (i == glossary.length) {
-              return Text(
-                objectsHeading,
-                key: const ValueKey<String>('objects-heading'),
-                style: Theme.of(context).textTheme.titleLarge,
-              );
-            }
-            final name = names[i - glossary.length - 1];
-            return ObjectCard(name: name, sit: objects[name]!, mode: mode);
-          },
+        bar: PixelAppBar(look: look, title: Text(glossaryLabel)),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            column(
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                child: TextField(
+                  key: const ValueKey<String>('glossary-search'),
+                  controller: search,
+                  style: theme.textTheme.bodyLarge?.copyWith(color: look.ink),
+                  decoration: InputDecoration(
+                    hintText: words.glossarySearchHint,
+                    prefixIcon: Icon(Icons.search, color: look.ink),
+                    suffixIcon: search.text.isEmpty
+                        ? null
+                        : IconButton(
+                            key: const ValueKey<String>('glossary-clear'),
+                            tooltip: words.closeButton,
+                            icon: Icon(Icons.close, color: look.ink),
+                            onPressed: search.clear,
+                          ),
+                    filled: true,
+                    fillColor: UiArt.card,
+                    isDense: true,
+                    border: frame(edge),
+                    enabledBorder: frame(edge),
+                    focusedBorder: frame(edge.copyWith(width: 3)),
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: shown.isEmpty
+                  ? column(
+                      Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Text(
+                          words.licencesNothing,
+                          key: const ValueKey<String>('glossary-nothing'),
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: look.ink,
+                          ),
+                        ),
+                      ),
+                    )
+                  : ListView.separated(
+                      key: const ValueKey<String>('glossary-list'),
+                      padding: const EdgeInsets.all(16),
+                      itemCount: shown.length,
+                      separatorBuilder: (_, _) =>
+                          column(const Divider(height: 28)),
+                      itemBuilder: (context, i) =>
+                          column(_card(context, shown[i])),
+                    ),
+            ),
+          ],
         ),
       ),
     );
   }
+
+  Widget _card(BuildContext context, _Entry entry) => switch (entry) {
+    _TermEntry(:final term) => TermCard(
+      term,
+      mode: mode,
+      numbers: widget.numbers,
+    ),
+    _ObjectsHeading() => Text(
+      objectsHeading,
+      key: const ValueKey<String>('objects-heading'),
+      style: Theme.of(context).textTheme.titleLarge,
+    ),
+    // "Area: Kitchen" over what an area is, as the card of an area opened
+    // in a case says it ([AreaCard]), with no case to light it in.
+    _AreaEntry(:final name) => Column(
+      key: ValueKey<String>('glossary-area-$name'),
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          words.areaCardTitle(name),
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 6),
+        ClueText(termText(termOf('area'), mode)),
+      ],
+    ),
+    _ObjectEntry(:final name, :final sit) => ObjectCard(
+      name: name,
+      sit: sit,
+      mode: mode,
+    ),
+  };
 }

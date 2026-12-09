@@ -125,10 +125,15 @@ focus, the launcher entry and banner, larger type and safe margins.
 
 - A type and spacing scale chosen from the shorter side of the screen (phone, tablet,
   TV), applied through the theme. *Why the shorter side:* it is what distinguishes a
-  tablet from a phone on its side.
-- Case list: two or three columns of cards on wide screens.
+  tablet from a phone on its side. **Built 2026-12-09** for the type (owner, R04 b;
+  APP-ACC-002): `TypeScale` over every screen, 1 on a phone, 1.2 at 800, 1.4 from a
+  shorter side of 1000 (`lib/theme/scale.dart`); not yet the spacing, nor the grid's
+  own tags and numbers.
+- Case list: two or three columns of cards on wide screens. **Built 2026-12-09** (owner,
+  R23 a; APP-UX-017): tiles in two columns from 700 wide, three from 1100.
 - Case screen, wide: let the cards use two columns when there is room; keep the grid at
-  the height of the screen.
+  the height of the screen. Ruled 2026-12-09 (R04 b: upright from about 900 wide the grid
+  the whole width and the cards in two columns; `twoCardColumns`); not built yet.
 - A manual pass on a real tablet (ManualTestPlan), including split-screen and a foldable's
   inner display. Since Android 16, large screens ignore orientation locks, so supporting
   both is required there, not optional; the app already does.

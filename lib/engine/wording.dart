@@ -94,6 +94,28 @@ String get christmasTitleBar => words.christmasTitleBar;
 /// The name of a level on its tab ("Normal").
 String tierLabel(Tier tier) => words.tierLabel(tier);
 
+/// [line], a list row's line ([Wording.packLine]: "School at Christmas ·
+/// 6x6 · 5 characters"), without its count, the part after its last dot:
+/// "School at Christmas · 6x6". What a row says when the whole line does
+/// not fit its width (owner, 2026-12-09, R25 a: "drop '· 5 characters'
+/// from a list row when it does not fit"). Every language ends its line
+/// with the count after a dot (as [Wording.bookCast] reads it too).
+String packLineWithoutCount(String line) {
+  final at = line.lastIndexOf('·');
+  return at < 0 ? line : line.substring(0, at).trimRight();
+}
+
+/// [line] (a [Wording.packLine]) cut at its first dot: the place
+/// ("School at Christmas") and the rest ("6x6 · 5 characters"). A tile of
+/// a list on a tablet says the two on two lines (2026-12-09, R23 a): one
+/// line, the type of a tablet, did not fit a tile of two or three
+/// columns, and most rows would have lost their count.
+(String, String) packLineParts(String line) {
+  final at = line.indexOf('·');
+  if (at < 0) return (line, '');
+  return (line.substring(0, at).trimRight(), line.substring(at + 1).trim());
+}
+
 /// The name of the tab that holds the lessons.
 String get lessonsLabel => words.lessonsLabel;
 

@@ -43,7 +43,9 @@ void main() {
       if (shots != null) await realLetters(tester);
       for (final mode in Mode.values) {
         // Tall enough to build every term at once.
-        tester.view.physicalSize = const Size(1080, 60000);
+        // Taller since 2026-12-09: a long object's drawing stands above
+        // its words (R49).
+        tester.view.physicalSize = const Size(1080, 90000);
         tester.view.devicePixelRatio = 3;
         addTearDown(tester.view.reset);
         final key = GlobalKey();

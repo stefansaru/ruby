@@ -184,6 +184,8 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String get licencesSearchHint => 'Cerca nelle licenze';
   @override
+  String get glossarySearchHint => 'Cerca nel glossario';
+  @override
   String get licencesTitleTick => 'Titolo';
   @override
   String get licencesContentTick => 'Contenuto';

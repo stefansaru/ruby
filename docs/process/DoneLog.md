@@ -1829,3 +1829,22 @@ and menus, F edge cases and machine scans); their findings and the owner's decis
   about 6 pixels ("Sprawa rozwiązana", "Enquête résolue" at 1280 by 800; D F04,
   `lib/widgets/ui_art.dart`, `test/widgets/ui_art_test.dart`).
 - The agents' harnesses in `test/exploratory/` (skipped unless `RUBY_EXPLORE` is set).
+
+## Tablets, the glossary's search, the menu and the lists (2026-12-09)
+
+The owner's rulings of 2026-12-09 (output/progress/rulings_20261209.md) on N4, R04 b, R22 a,
+R23 a, R25 a and R49 a; `test/screens/tablet_test.dart`, pictures `output/round9_tablet/`
+(800x1280, 1280x800, 1024x1366, 412x915, 915x412, 673x841; English, German, Polish).
+
+- The glossary has a search box (APP-UX-004): terms, objects and, while searching, areas by
+  their name; capitals and accents ignored (`searchKey`, `searchMatches`); "Search the
+  glossary" in every language (`glossarySearchHint`, ChatGPT-checked), "Nothing found." when
+  nothing matches.
+- A long object's drawing is as tall as the others on its card (APP-UX-004, R49).
+- The type of a tablet grows with its shorter side, up to 1.4 (APP-ACC-002, R04 b); the
+  two columns of cards on the case screen are left to the case screen's round
+  (`twoCardColumns`).
+- The lists are tiles in two or three columns from 700 wide, the place over its size and
+  count (APP-UX-017, R23); a phone's row drops its count when the line does not fit (R25).
+- The menu's rows are denser on a phone on its side and the Language list opens on the
+  language in use (APP-UX-017, R22).

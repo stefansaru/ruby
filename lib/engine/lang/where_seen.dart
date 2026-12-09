@@ -201,7 +201,14 @@ const Map<String, Where> screenWordWhere = <String, Where>{
   ),
   'licencesNothing': Where(
     'Licences page',
-    'said in place of the list when nothing matches the search',
+    'said in place of the list when nothing matches the search; the '
+        'glossary says it too when nothing matches its search (2026-12-09)',
+  ),
+  'glossarySearchHint': Where(
+    'Glossary',
+    'the hint inside the empty search box at the top of the glossary',
+    chars: 26,
+    fit: _oneLine,
   ),
   'caseLine': Where(
     'Case screen',

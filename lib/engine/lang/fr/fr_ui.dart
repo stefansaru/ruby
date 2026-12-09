@@ -270,6 +270,8 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get licencesSearchHint => 'Rechercher une licence';
   @override
+  String get glossarySearchHint => 'Chercher dans le glossaire';
+  @override
   String get licencesTitleTick => 'Titre';
   @override
   String get licencesContentTick => 'Contenu';
