@@ -524,10 +524,6 @@ book codes). Six agents built them on branches; a Windows update restarted the c
 02:37 with one of them unfinished. Every id is in the merged work (`rulings-20261209`);
 what is left:
 
-273. [ ] **The books made again in all ten languages** (in progress 2026-12-09:
-    `py -3 tool/make_books.py`, log `output/progress/books_20261209.log`) (owner, 2026-12-09: "rebuild the
-    books"), after 272: B1-B8 and the draft codes printed (item 270 (b)). Then the owner
-    reads the proofs. **(owner: the proofs)**
 274. [ ] **On a phone, the rulings of the morning** **(device)**: N1 the landscape
     previous/next no longer covered, at 915x412; N2 no stamp in landscape; N3 the
     lightbulb under the head; N5 and N6 the tags and the vertical names; R05, R09 the
