@@ -325,7 +325,9 @@ img { display: block; }
 
 /* ------------------------------------------------------------ solutions */
 
-.sols { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 4mm var(--gap); margin-top: 3mm; }
+/* Six a page in two columns of three (owner, 2026-12-09: nine were cramped
+   for 7x7 and 8x8); the counts come from tool/make_book.py. */
+.sols { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(var(--scols, 2), 1fr); grid-template-rows: repeat(var(--srows, 3), 1fr); gap: 4mm calc(var(--gap) * 2); margin-top: 3mm; }
 .sol { display: flex; flex-direction: column; min-height: 0; font-size: 12.5pt; line-height: 1.05; }
 /* "Case 48" and "page 98" side by side, centred over the grid, and the
    case's code as bare digits at the foot of the tile (owner, 2026-12-09,

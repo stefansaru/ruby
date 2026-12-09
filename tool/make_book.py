@@ -20,6 +20,14 @@ images/); a file is <book>_<language>_vol<N>_<size>.pdf (owner, 2026-12-08; volu
 Detective 1, Cats 2, Christmas 3 since that night).
 After a whole run that went well, _work and every older batch are deleted.
 
+    py -3 tool/make_book.py --order-only [--books detective,cat]
+
+writes output/book/order/<book>.txt, the cases of each book in the page
+order every language prints them in (the one-page cases that are spreads
+are the union over every language built), lays nothing out and needs no
+code: the freeze numbers the frozen cases from it before the PDFs print
+the codes (owner, 2026-12-09).
+
     py -3 tool/make_book.py --proof --lang en-US,ro --book detective
                             --target kdp,etsy --size a4,letter
 
@@ -134,7 +142,10 @@ MIN_SQUARE = 10.0
 # (`shared_layout`): the measure tries four, then three, then two. Until
 # 2026-12-09 six in three columns (docs/History.md).
 WORDS_PER_PAGE = (4, 3, 2)
-SOLUTIONS_PER_PAGE = 9
+# Six solved grids a page, two columns of three (owner, 2026-12-09: nine
+# were cramped for 7x7 and 8x8; Gemini's review). Nine until then.
+SOLUTIONS_PER_PAGE = 6
+SOLUTION_COLUMNS = 2
 # A chapter's objects on two pages since 2026-12-09 (owner, TODO 286: "so
 # that the images would appear slightly larger. Some of the images have two
 # variants and they appear quite small"): first what one can be on, then
@@ -1186,8 +1197,11 @@ class Book:
         head = '<h1%s>%s</h1>' % (
             ' id="%s"' % anchor('solutions') if k == 0 else '',
             esc(self.lines['solutions']))
-        return self.section(n, 'sols', head + '<div class="sols">%s</div>'
-                            % ''.join(cells))
+        return self.section(n, 'sols', head + '<div class="sols" style="'
+                            '--scols:%d;--srows:%d">%s</div>' % (
+                                SOLUTION_COLUMNS,
+                                -(-SOLUTIONS_PER_PAGE // SOLUTION_COLUMNS),
+                                ''.join(cells)))
 
     # -- the document
 
@@ -1250,6 +1264,124 @@ def print_pdf(source, pdf):
            '--virtual-time-budget=30000', '--print-to-pdf=' + pdf)
 
 
+def fit_report(book, numbers, work):
+    """Lays pages [numbers] of [book] out in Chrome without their pictures
+    and returns tool/book_fit.js's report: for each page its id, the type
+    size that fits (`fit`) and whether it does not fit even at its smallest
+    (`over`). A page is fitted on its own, so a part of the book measures
+    as the whole does."""
+    book.pics.measure = True
+    pages = [book.page(n) for n in numbers]
+    book.pics.measure = False
+    source = os.path.join(work, 'measure.html')
+    with open(source, 'w', encoding='utf-8') as f:
+        f.write(book.document(pages, measure=True))
+    dom = chrome(source, '--virtual-time-budget=20000', '--dump-dom')
+    found = re.search(r'<pre id="fit-report">(.*?)</pre>', dom, re.S)
+    if not found:
+        sys.exit('the measuring pass wrote no report')
+    return json.loads(html.unescape(found.group(1)))
+
+
+def built_languages(name):
+    """The languages whose book [name] has its words and pictures under
+    output/book (`<lang>/<name>/book.json`), in order of their codes."""
+    return [d for d in sorted(os.listdir(SRC))
+            if os.path.isfile(os.path.join(SRC, d, name, 'book.json'))]
+
+
+def union_spreads(name, work):
+    """The one-page cases of book [name] that are spreads in EVERY language:
+    those whose cards do not fit one page in any edition of any language
+    built (owner, 2026-12-09: "Volume 1 · Case 48" has to be the same case in
+    every language and in the app, so the page order, which follows the
+    spreads, is one for all; until then each language decided its own and
+    numbered its cases differently). Measured on the one-page case pages
+    alone, one Chrome pass per language and edition. Returns the languages
+    taken in and the ids."""
+    langs = built_languages(name)
+    spreads = set()
+    for lang in langs:
+        for target in TARGETS:
+            for size in TARGETS[target]['sizes']:
+                book = Book(lang, name, target, size)
+                numbers = [n for n, (kind, _) in enumerate(book.pages, 1)
+                           if kind == 'case1']
+                if not numbers:
+                    continue
+                here = os.path.join(work, 'union_%s_%s_%s' % (
+                    file_code(lang), target, size))
+                os.makedirs(here, exist_ok=True)
+                for r in fit_report(book, numbers, here):
+                    if r['over']:
+                        spreads.add(book.pages[int(r['id'][1:]) - 1][1]['id'])
+    return {'langs': langs, 'spreads': sorted(spreads)}
+
+
+def order_path(name):
+    return os.path.join(SRC, 'order', name + '.txt')
+
+
+def page_order(name, union):
+    """The cases of book [name] in page order, from the union's spreads
+    alone: the same list for every language, edition and run (the words a
+    page and the codes play no part in it). The first language built reads
+    the plan; any would give the same order."""
+    book = Book(union['langs'][0], name, 'kdp', 'a4',
+                {'spreads': union['spreads']})
+    return [c['id'] for c in book.cases]
+
+
+def write_order(name, union):
+    """The page order of [name]'s cases, one generator id a line, into
+    output/book/order/<name>.txt, for tool/freeze_book.dart to number the
+    frozen cases as the books do (owner, 2026-12-09: "Volume 1 · Case 48"
+    is the same case in every language and in the app). The header names
+    the languages whose spreads the order was made from."""
+    path = order_path(name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('# page order, union of 6x6 spreads over: %s\n' % ','.join(
+            union['langs']))
+        for case_id in page_order(name, union):
+            f.write(case_id + '\n')
+    return path
+
+
+def read_order(name):
+    """The ids of output/book/order/<name>.txt, or [] while there is none."""
+    path = order_path(name)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding='utf-8') as f:
+        return [line.strip() for line in f
+                if line.strip() and not line.startswith('#')]
+
+
+def order_only(books):
+    """`--order-only`: the shared page order of each of [books] from every
+    language's book.json present, written to output/book/order/, nothing
+    laid out and no code needed (owner, 2026-12-09: the freeze numbers the
+    frozen cases in page order before the PDFs print the codes, so the build
+    runs cases, pictures and words, this, the freeze, then the PDFs)."""
+    work = os.path.join(ROOT, 'output', 'book_proof', '_work', 'order')
+    ok = True
+    for name in books:
+        if not built_languages(name):
+            print('no <lang>/%s/book.json under %s' % (name, SRC))
+            ok = False
+            continue
+        union = union_spreads(name, os.path.join(work, name))
+        path = write_order(name, union)
+        print('%s: %d cases in page order; 6x6 spreads in every language: '
+              '%s; from %s' % (
+                  os.path.relpath(path, ROOT), len(read_order(name)),
+                  ', '.join(union['spreads']) or 'none',
+                  ', '.join(union['langs'])), flush=True)
+    shutil.rmtree(work, ignore_errors=True)
+    return ok
+
+
 def measure(book, work):
     """Lays the whole book out in Chrome without its pictures and keeps
     each page's fitted size. A one-page 6x6 case that does not fit becomes
@@ -1258,17 +1390,7 @@ def measure(book, work):
     that still do not fit."""
     over = []
     for _ in range(5):
-        book.pics.measure = True
-        pages = [book.page(n) for n in range(1, len(book.pages) + 1)]
-        book.pics.measure = False
-        source = os.path.join(work, 'measure.html')
-        with open(source, 'w', encoding='utf-8') as f:
-            f.write(book.document(pages, measure=True))
-        dom = chrome(source, '--virtual-time-budget=20000', '--dump-dom')
-        found = re.search(r'<pre id="fit-report">(.*?)</pre>', dom, re.S)
-        if not found:
-            sys.exit('the measuring pass wrote no report')
-        report = json.loads(html.unescape(found.group(1)))
+        report = fit_report(book, range(1, len(book.pages) + 1), work)
         book.fits = {r['id']: r['fit'] for r in report}
         over = [int(r['id'][1:]) for r in report if r['over']]
         changed = False
@@ -1459,7 +1581,7 @@ def summary(book, over):
     its cards and the cases that became spreads."""
     spreads = sorted(book.number[i] for i in book.spreads)
     lines = ['%d pages; words a page: %d; app code %.1f pt%s; cards %s; '
-             '6x6 cases moved to a spread: %s' % (
+             '6x6 cases moved to a spread (in every language): %s' % (
                  len(book.pages), book.words_per, book.code_pt,
                  '' if book.code_words and book.cases[0].get('code')
                  else ' (room kept, no code yet)',
@@ -1482,18 +1604,22 @@ def summary(book, over):
     return lines, problems
 
 
-def shared_layout(lang, name, work):
+def shared_layout(lang, name, work, union=None):
     """What every edition of a book shares, so that all have the same pages
     and page numbers (owner, 2026-12-08, on the pages of words): the 6x6
     cases that are spreads (those whose cards do not fit one page in any
     target and size; the first whole batch had Letter books two to eight
     pages longer, their 6x6 cases moved where A4 kept them on one), the
     words a page and whether the rules page shows its first pictures of
-    words (the fewest any edition holds)."""
-    spreads, per, terms = set(), WORDS_PER_PAGE[0], True
+    words (the fewest any edition holds). The spreads start from [union],
+    those of every language built (`union_spreads`), so that every language
+    prints the cases in one order (owner, 2026-12-09); a language measures
+    nothing more than the union, which was measured on the same pages."""
+    union = union or union_spreads(name, work)
+    spreads, per, terms = set(union['spreads']), WORDS_PER_PAGE[0], True
     for target in TARGETS:
         for size in TARGETS[target]['sizes']:
-            edition = Book(lang, name, target, size)
+            edition = Book(lang, name, target, size, {'spreads': spreads})
             here = os.path.join(work, 'shared_%s_%s' % (target, size))
             os.makedirs(here, exist_ok=True)
             measure(edition, here)
@@ -1501,7 +1627,7 @@ def shared_layout(lang, name, work):
             per = min(per, edition.words_per)
             terms = terms and edition.howto_terms
     return {'spreads': sorted(spreads), 'words_per': per,
-            'howto_terms': terms}
+            'howto_terms': terms, 'union': union}
 
 
 def proof(lang, book_name, target, size, extra=()):
@@ -1509,9 +1635,10 @@ def proof(lang, book_name, target, size, extra=()):
     name = '%s_%s_%s_%s' % (file_code(lang), book_name, target, size)
     work = os.path.join(OUT, '_work', name)
     os.makedirs(work, exist_ok=True)
-    book = Book(lang, book_name, target, size,
-                shared_layout(lang, book_name, work))
+    shared = shared_layout(lang, book_name, work)
+    book = Book(lang, book_name, target, size, shared)
     over = measure(book, work)
+    write_order(book_name, shared['union'])
     measured = time.time() - started
     chosen, picks = proof_pages(book, extra)
     pdf = os.path.join(OUT, name + '.pdf')
@@ -1579,6 +1706,17 @@ def make_one(lang, name, target, size, out, shared=None):
         book, list(range(1, len(book.pages) + 1)), pdf, work)
     lines, more = summary(book, over)
     problems += more
+    # Every language prints the cases in the one page order of
+    # output/book/order/<book>.txt (owner, 2026-12-09), and a book for sale
+    # prints every case's code: a case without one is not frozen as printed.
+    order = read_order(name)
+    if order and [c['id'] for c in book.cases] != order:
+        problems.append('the cases are not in the page order of %s' % (
+            os.path.relpath(order_path(name), ROOT)))
+    without = [book.number[c['id']] for c in book.cases if not c.get('code')]
+    if without:
+        problems.append('%d cases without a code (not frozen as printed): '
+                        '%s' % (len(without), ', '.join(map(str, without))))
     mb = os.path.getsize(pdf) / 1e6
     if target == 'etsy' and mb >= ETSY_LIMIT_MB:
         problems.append('%.1f MB, over Etsy\'s %d MB a file' % (
@@ -1628,13 +1766,24 @@ def batch(args):
           flush=True)
     failed = False
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
-        # First the 6x6 cases that are spreads in every edition of a book.
+        # First the one-page cases that are spreads in every language built
+        # (one case order for all, owner 2026-12-09), then what every
+        # edition of a language's book shares.
+        unions = {name: pool.submit(union_spreads, name, os.path.join(
+            out, '_work', 'union_' + name)) for name in books}
+        unions = {name: run.result() for name, run in unions.items()}
         pairs = sorted({(lang, name) for lang, name, _, _ in units})
         shared = {}
         for pair, run in [(pair, pool.submit(
                 shared_layout, *pair, os.path.join(
-                    out, '_work', 'shared_%s_%s' % pair))) for pair in pairs]:
+                    out, '_work', 'shared_%s_%s' % pair), unions[pair[1]]))
+                for pair in pairs]:
             shared[pair] = run.result()
+        for name in books:
+            path = write_order(name, unions[name])
+            print('%s: the page order of %s, from the spreads of %s' % (
+                os.path.relpath(path, ROOT), name,
+                ', '.join(unions[name]['langs'])), flush=True)
         runs = [pool.submit(make_one, *unit, out, shared[unit[:2]])
                 for unit in units]
         counts = {}
@@ -1684,7 +1833,13 @@ def main():
                         help='a proof: case numbers to show too, as "26,40"')
     parser.add_argument('--keep', action='store_true',
                         help='keep _work and the older batches')
+    parser.add_argument('--order-only', action='store_true',
+                        help='write the shared page order of each book '
+                             '(output/book/order/<book>.txt) from every '
+                             'language built, lay out nothing, and stop')
     args = parser.parse_args()
+    if args.order_only:
+        sys.exit(0 if order_only(args.books.split(',')) else 1)
     if not args.proof:
         sys.exit(1 if batch(args) else 0)
     ok = True

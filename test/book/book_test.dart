@@ -286,6 +286,8 @@ void main() {
         );
         final places = bookSettings(book);
         final cases = <Map<String, Object?>>[];
+        // The cases not frozen as printed, which get no code (below).
+        final unfrozen = <String>[];
         // The picture of a person on their card, drawn once per book for all
         // languages: the same person with the same looks is the same picture
         // in every case, and a head carries no words.
@@ -300,14 +302,13 @@ void main() {
           // solved maps are filed under it (2026-12-09: a `code` here hid
           // it, and the maps of every language went under the case's code
           // and were drawn once, in the first language's words).
+          // A case not yet frozen has no code (null): the words and
+          // pictures are made before the freeze since 2026-12-09, so that
+          // `make_book.py --order-only` can give the freeze the page
+          // order; a batch of PDFs with a case without a code fails there
+          // (`make_one`). Until then this test failed on an unfrozen case.
           final caseCode = bookCodeByHash[sha256Hex('${text.trim()}\n')];
-          expect(
-            caseCode,
-            isNotNull,
-            reason:
-                '${c.id} is not frozen as it is printed: run `dart run '
-                'tool/freeze_book.dart --book=all --draft` (a draft) first',
-          );
+          if (caseCode == null) unfrozen.add(c.id);
           // Who is on a card is shown as the game shows them since
           // 2026-12-01: their own head with their looks laid over it, the
           // thing to find as its drawing, a lettered disc for whoever has no
@@ -415,7 +416,7 @@ void main() {
             'id': c.id,
             // Printed right-aligned on the case's heading line and with its
             // solution, "App code 482-913" (BookLine.appCode).
-            'code': formatBookCode(caseCode!),
+            'code': caseCode == null ? null : formatBookCode(caseCode),
             'chapter': chapter,
             // No title: the titles left the books on 2026-12-05 (owner;
             // APP-UX-025).
@@ -620,6 +621,15 @@ void main() {
         File('$out/$code/$book/book.json')
           ..createSync(recursive: true)
           ..writeAsStringSync(const JsonEncoder.withIndent(' ').convert(json));
+        if (unfrozen.isNotEmpty) {
+          // ignore: avoid_print
+          print(
+            '$code/$book: ${unfrozen.length} cases without a code, not '
+            'frozen as printed (run `py -3 tool/make_book.py --order-only`, '
+            'then `dart run tool/freeze_book.dart --book=all --draft`): '
+            '${unfrozen.join(', ')}',
+          );
+        }
       }
     }, timeout: const Timeout(Duration(minutes: 30)));
   }

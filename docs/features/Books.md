@@ -28,8 +28,9 @@ since 2026-12-08 (next section); no Word file is made any more.
 one-page cases in place of Notes pages, a chapter's list at the body's size, the pages of
 words at even spacing with three more pictures, the objects of a place on two pages
 (TODO 278-281, 286; section "The owner's layout requests of 2026-12-09, afternoon").
-Not yet made in every language: the English books of `output/20261209_104855/` show it
-(nine PDFs, every check passed; Detective 148 pages, Cats 152, Christmas 150).
+Not yet made in every language: the English books of `output/20261209_175500/` show it,
+with the evening's six solutions a page and the one page order (nine PDFs, every check
+passed; Detective 151 pages, Cats 155, Christmas 153).
 
 **Changed on 2026-12-08:** the owner moved the layout from Word to HTML and CSS printed
 to PDF by headless Chrome and changed the page plan with it (next section); after the
@@ -108,8 +109,11 @@ docs/History.md ("The pages of a book before the afternoon of 2026-12-09").
    writing the 'App code', just the 'nnn-nnn'". Over each solved grid "Case 48" and
    "page 98" side by side, centred (both links back to the case); under the grid the
    case's code as bare digits, "482-913" (`code` of book.json; nothing while a case has
-   none). This replaces ruling 8 of 2026-12-08 night (Case left, page right). Nine a page
-   stay; the code's line takes 6 mm of a tile's height.
+   none). This replaces ruling 8 of 2026-12-08 night (Case left, page right). The code's
+   line takes 6 mm of a tile's height. **Six a page, two columns of three** (owner,
+   2026-12-09, later the same day; `SOLUTIONS_PER_PAGE`, `SOLUTION_COLUMNS`). *Why:* the
+   nine a page of 2026-11-27 were cramped for the 7x7 and 8x8 grids (Gemini's review);
+   the nine-a-page rule is in docs/History.md. A book's solutions take ten pages.
 2. **No Notes pages (279):** "Instead of the Notes pages ... add at convenient places where
    Notes pages used to be, simply the one-page puzzles." Within a chapter the cases are
    printed in the order with the fewest gaps before a spread, and among those the order
@@ -132,15 +136,28 @@ docs/History.md ("The pages of a book before the afternoon of 2026-12-09").
    the chapter's end, so that every chapter opens on a right page), one page of objects
    again for those chapters, or the progression of TODO 282 (10 cases a place, the bell
    topped at Hard), which mixes the sizes of every chapter.
-   **A consequence to rule on:** the 6x6 cases that are spreads differ by language
-   (`shared_layout` is per language), so the page order and the numbers differ by language
-   too (English Detective prints the generator's cases 19 and 20 the other way round,
-   German 14 and 15); and the frozen books (`lib/data/books/`, docs/features/BookCodes.md)
-   number their cases in the generator's order. The codes themselves are by the case's
-   text and stay right; the number beside a code is not the printed one until the freeze of
-   TODO 287 takes the page order, or the order is made the same in every language (the
-   union of the languages' 6x6 spreads, at the cost of a few more spreads in the shorter
-   languages).
+   **One page order for every language** (owner, 2026-12-09, later the same day: "Volume
+   1 · Case 48" has to be the same case in every language and in the app). The first
+   build of 279 let each language decide its 6x6 spreads (`shared_layout` is per
+   language), so the page order and the numbers differed by language (English Detective
+   printed the generator's cases 19 and 20 the other way round, German 14 and 15). Since
+   that evening **a one-page case that needs a spread in any language built is a spread in
+   all** (`union_spreads`: the union over every language whose `book.json` is under
+   `output/book/<lang>/<book>/`, measured on the one-page case pages alone, one Chrome
+   pass per language and edition; a language that has no fit problem of its own prints a
+   few more spreads for it), and **the order is computed once from that union**
+   (`page_order`) and written to **`output/book/order/<book>.txt`**: a header line "# page
+   order, union of 6x6 spreads over: de,en-GB,..." and then one generator case id a line
+   (`book-detective-03-11`) in page order, for `tool/freeze_book.dart` to number the frozen
+   cases the same way. Where only one language is built, the union is that language and
+   the header says so. Every book of a batch is checked against the file (a book whose
+   cases are not in its order fails), and a batch fails on a case without a code (not
+   frozen as printed). `py -3 tool/make_book.py --order-only` writes the files from the
+   book.json present, lays nothing out and needs no code ("How it is made"); a full run
+   computes the order with the same function on the same inputs. *Why the union and not
+   the first language:* the order follows which cases are spreads, and a spread cannot be
+   un-made where its cards do not fit; the union is the only choice every language can
+   print.
 3. **A chapter's list of cases at the body's size (280):** "the table of contents should
    have the similar or same font size as most of the rest of the text": `--t-body`, 16
    points, with 3 mm between lines (24 points since ruling 3 on the proof of 2026-12-08).
@@ -305,8 +322,9 @@ chapters, the floor of 13.5 points for a spread's cards, Etsy files of up to 19.
    under each solved case solution, it doesn't need to be there."): over each solved grid
    "Case 48" and "page 98" (the book's own `page` word, the case's first page: a spread is
    found by where it opens, and one word reads the same on every tile), both links back
-   to the case; no caption under the grid. Nine a page stay: in three columns a tile is as
-   wide as its column, so it cannot grow into the room the captions left. **Since the
+   to the case; no caption under the grid. Nine a page stayed (in three columns a tile is
+   as wide as its column, so it cannot grow into the room the captions left) until the
+   owner's six a page of 2026-12-09. **Since the
    afternoon of 2026-12-09 the two stand side by side, centred, with the case's code
    under the grid** (TODO 278, "The owner's layout requests of 2026-12-09"); until then
    "Case 48" on the left and "page 98" on the right (docs/History.md).
@@ -503,7 +521,7 @@ The books say **grid**, never "map", and **case** for a puzzle (owner, 2026-12-0
 | 1 per case up to 6x6 | Number, level, size, cast; the lines of where one may be and the case's rules; the statements about everyone in a box; the cards two to a row, filling the room; under them the grid and the practice grid, "Try ideas here", side by side and the same size; the answer line and links to the words and the solution. On any page (owner, 2026-12-08). |
 | 2 per case 7x7 to 9x9 | Left (even) page: the head as above and the cards, as large as the page allows. Right: the grid, the answer line, the practice grid under it as large as the grid, links to the words and to the solution (owner, 2026-12-08). |
 | 3 per case from 10x10 | The cards, the grid, the practice grid, from a left page (owner, 2026-12-08; no such case in volume 1). |
-| 7 | Solutions, nine a page: over each solved grid "Case 48" and "page 98" side by side, centred; under it the case's code as bare digits (TODO 278, 2026-12-09). |
+| 10 | Solutions, six a page in two columns of three (owner, 2026-12-09; nine until then): over each solved grid "Case 48" and "page 98" side by side, centred; under it the case's code as bare digits (TODO 278, 2026-12-09). |
 | (few) | "Notes": a ruled page, put in where a two-page case would start on a right page and the chapter has no one-page case left to print before it (owner, 2026-12-09, TODO 279; before that day wherever a spread would start on a right page). The run names them. |
 
 The plan of 2026-12-07, which the Word books laid out, is in docs/History.md (2026-12-08).
@@ -555,8 +573,13 @@ APP-UX-035, APP-L10N-005). `book.json` gives each case its `code` ("482-913"), t
 the frozen case with the same text, and `words.lines` the lines `appCode` ("App code
 {code}") and `stuckCode` ("Stuck? In the game, open the Book door ..."). The codes of
 2026-12-09 are DRAFTS: a case changed before the owner approves the final PDFs is frozen
-again and gets a new code (`dart run tool/freeze_book.dart --book=all --draft`); a book
-made from cases not frozen as they are fails, so it never prints a stale code.
+again and gets a new code (`dart run tool/freeze_book.dart --book=all --draft`); a case
+not frozen as it is printed has no code (`code` null in book.json; until the evening of
+2026-12-09 `book_test.dart` failed on it, now it names such cases), so a stale code is
+never printed, and a batch of PDFs with a case without a code fails (`make_one`). The
+frozen cases are numbered in the books' page order, read from
+`output/book/order/<book>.txt` ("The owner's layout requests of 2026-12-09, afternoon",
+item 2; the freeze tool's reading of it is TODO 287's).
 
 ## How it is made
 
@@ -577,6 +600,22 @@ dart run tool/make_book_cases.dart                                      cases ->
 RUBY_BOOK=output/book RUBY_BOOK_LANGS=ro flutter test test/book/book_test.dart   pictures and words
 py -3 tool/make_book.py --lang ro                                       pages -> output/<stamp>/ro/
 ```
+
+**Since 2026-12-09 the freeze stands between the words and the pages** (owner: the frozen
+cases are numbered in page order, and the PDFs print the codes): the build is the cases,
+then the pictures and words of all languages (a case not yet frozen gets no code), then
+
+```
+py -3 tool/make_book.py --order-only          output/book/order/<book>.txt, nothing laid out
+dart run tool/freeze_book.dart --book=all --draft   the freeze, numbered from those files (TODO 287)
+```
+
+then the pictures and words again with `RUBY_BOOK_REUSE` (the codes into book.json, a
+minute or two), then `py -3 tool/make_book.py` for the PDFs. `--order-only` reads every
+`<lang>/<book>/book.json` under `output/book/`, decides the one-page cases that are
+spreads by the union over those languages, computes the page order once and writes it; a
+full run computes it with the same function on the same inputs and checks every book
+against the file.
 
 1. `tool/make_book_cases.dart` generates the cases as text. A book whose file exists is
    kept; `--force` makes it again, and is needed after every change to the generator

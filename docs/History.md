@@ -1823,6 +1823,17 @@ docs/features/Books.md, "The owner's layout requests of 2026-12-09, afternoon"):
 - **"What you will see on the grid" on one page**, six columns, drawings 15 mm, the two
   drawn variants of an object sharing one tile's width: two pages since 2026-12-09, 26 mm
   drawings, a variant tile as wide as two.
+- **Nine solutions a page** in three columns of three (since the first draft of
+  2026-11-27): six a page in two columns of three since the evening of 2026-12-09 (owner:
+  the nine were cramped for 7x7 and 8x8; Gemini's review). A book's solutions grew from
+  seven pages to ten.
+- **Each language decided its own 6x6 spreads, and so its own page order and case
+  numbers** (the first build of TODO 279, the afternoon of 2026-12-09): since the evening
+  the spreads are the union over every language built and the order is one for all,
+  written to `output/book/order/<book>.txt` for the freeze. `test/book/book_test.dart`
+  failed on a case not frozen as printed (the morning of 2026-12-09); since the evening it
+  writes the case without a code and names it, so the words can be made before the
+  freeze.
 
 ## Wording before the owner's rulings of 2026-12-09
 

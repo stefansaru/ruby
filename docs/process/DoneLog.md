@@ -1980,3 +1980,15 @@ On branch `worktree-agent-ac30ea51c0d3d8c0d`, in the owner's words on the books 
   drawn again for every language (no `--reuse-pictures`, or delete `maps/` and `solved/`).
   And a Christmas Notes page overflowed by a line under a tall strip: the ruled lines are
   clipped at the foot of their room now.
+- **The evening's two follow-ups (owner):** six solved grids a page in two columns of three
+  (the nine were cramped for 7x7 and 8x8; Gemini's review; a book's solutions ten pages).
+  And one page order for every language: a one-page case that needs a spread in any
+  language built is a spread in all (`union_spreads`, measured on the one-page case
+  pages alone), the order is computed once (`page_order`) and written to
+  `output/book/order/<book>.txt` (header "# page order, union of 6x6 spreads over: ...",
+  then one generator id a line) for the freeze to number the frozen cases the same way;
+  `py -3 tool/make_book.py --order-only` writes it from the book.json present, lays
+  nothing out and needs no code, and a batch checks every book against it. For that,
+  `book_test.dart` no longer fails on a case not frozen as printed: it writes the case
+  without a code and names it, and a batch of PDFs fails on a case without a code. Nine a
+  page and the per-language order are in History.md.
