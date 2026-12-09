@@ -838,6 +838,23 @@ abstract class Wording {
   String bookBarLine(int volume, int number) =>
       '${bookVolume(volume)} · ${bookCase(number)}';
 
+  // The book icon on a case of a printed book (owner, 2026-12-09, TODO 285;
+  // APP-UX-036). PROPOSED COPY: the English awaits the owner's approval.
+
+  /// What the small book icon on the case bar says to a screen reader and
+  /// in its tooltip: "In the printed book".
+  String get bookMarkButton;
+
+  /// The title line of the card the icon opens: "Volume 1 · Edition 1 ·
+  /// Case 48", made of [bookVolume], [bookEdition] and [bookCase].
+  String bookMarkTitle(int volume, int edition, int number) =>
+      '${bookVolume(volume)} · ${bookEdition(edition)} · ${bookCase(number)}';
+
+  /// The body of that card: "This level is in the printed book: Volume 1,
+  /// Edition 1, Case 48. Find out more on our website." The address under
+  /// it is no word: the screen shows it as it is.
+  String bookMarkBody(int volume, int edition, int number);
+
   // ------------------------------------------------------------------
   // The printed books (docs/features/Books.md; APP-L10N-004, 2026-12-08)
   // ------------------------------------------------------------------
@@ -898,6 +915,10 @@ abstract class Wording {
 
   /// "Volume 1", in the book's name.
   String bookVolume(int number);
+
+  /// "Edition 1": the printing of a volume, on the card of the book icon
+  /// (2026-12-09, TODO 285; APP-UX-036). No book prints it yet.
+  String bookEdition(int number);
 
   /// The language as a book's name says it: "English", "English (US)",
   /// "Română" (owner, 2026-12-08: the book is "Volume 1", its language and

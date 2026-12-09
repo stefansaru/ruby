@@ -542,8 +542,9 @@ Map<String, String Function(Wording)> get screenWords =>
       // Every boat, raft and canoe together a case may hold (the canoe
       // since the afternoon of 2026-12-09).
       for (final floats in _floatSets)
-        'catsWaterFloatRule ${floats.map((CatFloat f) => f.name).join('+')}':
-            (Wording w) => w.catsWaterFloatRule(floats),
+        'catsWaterFloatRule ${floats.map((CatFloat f) => f.name).join('+')}': (
+          Wording w,
+        ) => w.catsWaterFloatRule(floats),
       'noticeMisfit': (Wording w) => w.noticeMisfit,
       'noticeSolved': (Wording w) => w.noticeSolved,
       'noticeNoRandomCase': (Wording w) => w.noticeNoRandomCase,
@@ -587,6 +588,10 @@ Map<String, String Function(Wording)> get screenWords =>
         'bookCardLine ${mode.name}': (Wording w) =>
             w.bookCardLine(mode.index + 1, mode, 48),
       'bookBarLine': (Wording w) => w.bookBarLine(1, 48),
+      // The book icon on a case of a printed book (TODO 285; APP-UX-036).
+      'bookMarkButton': (Wording w) => w.bookMarkButton,
+      'bookMarkTitle': (Wording w) => w.bookMarkTitle(1, 1, 48),
+      'bookMarkBody': (Wording w) => w.bookMarkBody(1, 1, 48),
       for (final (n, of) in <(int, int)>[(1, 1), (1, 2), (2, 5), (11, 12)])
         'hintStepOf $n of $of': (Wording w) => w.hintStepOf(n, of),
       'objectsHeading': (Wording w) => w.objectsHeading,
@@ -1279,6 +1284,7 @@ List<Saying> bookSayings() {
     add('bookAsk', t.label, (Wording w) => w.bookAsk(t.c, t.mode));
   }
   add('bookVolume 1', '', (Wording w) => w.bookVolume(1));
+  add('bookEdition 1', '', (Wording w) => w.bookEdition(1));
   add('bookLanguage', '', (Wording w) => w.bookLanguage());
   for (final tier in Tier.values) {
     add('bookLevel ${tier.name}', '', (Wording w) => w.bookLevel(tier));

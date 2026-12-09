@@ -67,6 +67,7 @@ class CaseBar extends StatelessWidget
     this.middleAt = 0,
     this.middleShown = false,
     this.middlePulsing = false,
+    this.bookMark,
     super.key,
   });
 
@@ -77,6 +78,18 @@ class CaseBar extends StatelessWidget
   final VoidCallback onTapTop;
   final ModeLook? look;
 
+  /// The book icon of a case of a printed book (`BookMark`; owner,
+  /// 2026-12-09, TODO 285; APP-UX-036), or null on a case of no book. Across
+  /// the top it stands at the right end of the band, the bar's drawn top
+  /// (the place's strip or the mode's top), over no button; while the bar
+  /// has no band (the art not loaded) at the right end of the buttons' row,
+  /// the buttons sharing out the room left. In landscape it stands at the
+  /// top of the side bar, the buttons centred in the room under it.
+  final Widget? bookMark;
+
+  /// The room the icon takes: a bar button's.
+  static const double bookMarkSlot = kMinInteractiveDimension;
+
   /// The button that comes into the middle of the bar while [middleShown]
   /// (the way back to the whole grid while it is enlarged; APP-UX-031),
   /// before the button at [middleAt]; it pulses while [middlePulsing].
@@ -85,6 +98,11 @@ class CaseBar extends StatelessWidget
   final bool middleShown;
   final bool middlePulsing;
 
+  double get _band => look?.band ?? 0;
+
+  /// With no band to stand in, the icon takes the right end of the row.
+  bool get _markInRow => bookMark != null && _band <= 0;
+
   PixelAppBar get _bar => PixelAppBar(
     look: look,
     placeTop: placeTop,
@@ -92,13 +110,16 @@ class CaseBar extends StatelessWidget
     leading: const SizedBox.shrink(),
     leadingWidth: 0,
     titleSpacing: 0,
-    title: BarButtons(
-      key: const ValueKey<String>('case-bar-buttons'),
-      buttons: buttons,
-      middle: middle,
-      middleAt: middleAt,
-      middleShown: middleShown,
-      middlePulsing: middlePulsing,
+    title: Padding(
+      padding: EdgeInsets.only(right: _markInRow ? bookMarkSlot : 0),
+      child: BarButtons(
+        key: const ValueKey<String>('case-bar-buttons'),
+        buttons: buttons,
+        middle: middle,
+        middleAt: middleAt,
+        middleShown: middleShown,
+        middlePulsing: middlePulsing,
+      ),
     ),
   );
 
@@ -106,13 +127,34 @@ class CaseBar extends StatelessWidget
   Size get preferredSize => _bar.preferredSize;
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    key: const ValueKey<String>('case-bar-top'),
-    // The empty parts of the bar take the tap; a button takes its own.
-    behavior: HitTestBehavior.opaque,
-    onTap: onTapTop,
-    child: _bar,
-  );
+  Widget build(BuildContext context) {
+    final mark = bookMark;
+    final top = MediaQuery.paddingOf(context).top;
+    return GestureDetector(
+      key: const ValueKey<String>('case-bar-top'),
+      // The empty parts of the bar take the tap; a button takes its own.
+      behavior: HitTestBehavior.opaque,
+      onTap: onTapTop,
+      child: mark == null
+          ? _bar
+          : Stack(
+              children: <Widget>[
+                _bar,
+                // In the middle of the band's height at its right end; in
+                // the row's when there is no band.
+                Positioned(
+                  top:
+                      top +
+                      ((_band > 0 ? _band : kToolbarHeight) - bookMarkSlot) / 2,
+                  right: 6,
+                  width: bookMarkSlot,
+                  height: bookMarkSlot,
+                  child: Center(child: mark),
+                ),
+              ],
+            ),
+    );
+  }
 
   /// In landscape (owner, 2026-12-07; APP-UX-033): the same buttons on the
   /// left edge, upright, top to bottom at equal distances, the zoom button
@@ -125,16 +167,30 @@ class CaseBar extends StatelessWidget
     onTap: onTapTop,
     child: SideBar(
       look: look,
-      child: Center(
-        child: BarButtons(
-          key: const ValueKey<String>('case-bar-buttons'),
-          axis: Axis.vertical,
-          buttons: buttons,
-          middle: middle,
-          middleAt: middleAt,
-          middleShown: middleShown,
-          middlePulsing: middlePulsing,
-        ),
+      child: Column(
+        children: <Widget>[
+          // The book icon at the top (APP-UX-036); the buttons centred in
+          // the room under it.
+          if (bookMark case final Widget mark)
+            SizedBox(
+              height: bookMarkSlot,
+              width: bookMarkSlot,
+              child: Center(child: mark),
+            ),
+          Expanded(
+            child: Center(
+              child: BarButtons(
+                key: const ValueKey<String>('case-bar-buttons'),
+                axis: Axis.vertical,
+                buttons: buttons,
+                middle: middle,
+                middleAt: middleAt,
+                middleShown: middleShown,
+                middlePulsing: middlePulsing,
+              ),
+            ),
+          ),
+        ],
       ),
     ),
   );

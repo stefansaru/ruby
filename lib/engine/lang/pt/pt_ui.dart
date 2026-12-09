@@ -408,7 +408,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get bookCodePrompt =>
       'Digite o código de 6 dígitos impresso abaixo de um caso no '
-          'livro.';
+      'livro.';
   @override
   String get bookRecentHeading => 'Abertos recentemente';
   @override
@@ -417,7 +417,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get bookCodeUnknown =>
       'Nenhum caso dos livros tem este código. Confira o código ou '
-          'atualize o jogo.';
+      'atualize o jogo.';
   @override
   String get bookCodeNotDigit => 'Um código do livro só tem dígitos.';
   @override
@@ -427,6 +427,17 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       'Sair deste caso? As pessoas que você colocou serão perdidas.';
   @override
   String get bookBack => 'Voltar';
+
+  // The book icon on a case of a printed book (TODO 285; APP-UX-036).
+  // Agent draft of PROPOSED English, read by nobody (TODO 142); the same
+  // words serve Portugal (pt_pt.dart changes nothing here).
+  @override
+  String get bookMarkButton => 'No livro impresso';
+  @override
+  String bookMarkBody(int volume, int edition, int number) =>
+      'Este nível está no livro impresso: ${bookVolume(volume)}, '
+      '${bookEdition(edition)}, ${bookCase(number)}. '
+      'Saiba mais no nosso site.';
 
   @override
   String get glossaryLabel => 'Glossário';

@@ -486,12 +486,11 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get bookRecentHeading => 'Otwarte wcześniej';
   @override
-  String get bookCodeTypo =>
-      'W tym kodzie jest błąd. Sprawdź każdą cyfrę.';
+  String get bookCodeTypo => 'W tym kodzie jest błąd. Sprawdź każdą cyfrę.';
   @override
   String get bookCodeUnknown =>
       'Żadna sprawa z książek nie ma tego kodu. Sprawdź kod albo '
-          'zaktualizuj grę.';
+      'zaktualizuj grę.';
   @override
   String get bookCodeNotDigit => 'Kod z książki ma tylko cyfry.';
   @override
@@ -501,6 +500,16 @@ mixin PlUi on WordingBase, PlNames {
       'Wyjść z tej sprawy? Ustawione przez ciebie osoby przepadną.';
   @override
   String get bookBack => 'Wróć';
+
+  // The book icon on a case of a printed book (TODO 285; APP-UX-036).
+  // Agent draft of PROPOSED English, read by nobody (TODO 142).
+  @override
+  String get bookMarkButton => 'W drukowanej książce';
+  @override
+  String bookMarkBody(int volume, int edition, int number) =>
+      'Ten poziom znajduje się w drukowanej książce: ${bookVolume(volume)}, '
+      '${bookEdition(edition)}, ${bookCase(number)}. '
+      'Więcej na naszej stronie.';
 
   @override
   String get glossaryLabel => 'Słowniczek';

@@ -361,7 +361,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get bookCodeUnknown =>
       'Ningún caso de los libros tiene este código. Revisa el código o '
-          'actualiza el juego.';
+      'actualiza el juego.';
   @override
   String get bookCodeNotDigit => 'Un código de libro solo tiene cifras.';
   @override
@@ -371,6 +371,16 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       '¿Salir de este caso? Se perderán las personas que has colocado.';
   @override
   String get bookBack => 'Volver';
+
+  // The book icon on a case of a printed book (TODO 285; APP-UX-036).
+  // Agent draft of PROPOSED English, read by nobody (TODO 142).
+  @override
+  String get bookMarkButton => 'En el libro impreso';
+  @override
+  String bookMarkBody(int volume, int edition, int number) =>
+      'Este nivel está en el libro impreso: ${bookVolume(volume)}, '
+      '${bookEdition(edition)}, ${bookCase(number)}. '
+      'Descubre más en nuestra web.';
 
   @override
   String get glossaryLabel => 'Glosario';

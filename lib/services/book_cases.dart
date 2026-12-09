@@ -110,6 +110,19 @@ abstract final class BookCases {
   /// The case of [code], or null.
   static BookCase? of(String code) => byCode[code];
 
+  /// Every known case by its frozen text, trailing whitespace dropped
+  /// (TODO 285; APP-UX-036): a case being played is a book case when its
+  /// text is one of them, whether it was opened from a level list, from the
+  /// Book door or by code. The case's text names it, not its id: a pack's
+  /// copy of a book case (TODO 284) is the same text.
+  static final Map<String, BookCase> byText = <String, BookCase>{
+    for (final b in byCode.values) b.text.trimRight(): b,
+  };
+
+  /// The book case whose frozen text is [text], or null for a case of no
+  /// printed book.
+  static BookCase? ofText(String text) => byText[text.trimRight()];
+
   /// Reads what the player typed (APP-UX-035): nothing to say while fewer
   /// than six digits are in; at six, the case or why there is none; a
   /// character that is no digit at once; more than six digits are a code of

@@ -88,8 +88,7 @@ mixin EsBook on WordingBase, EsNames {
     BookLine.pagesRange => 'páginas {from}–{to}',
     // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
     BookLine.appCode => 'Código de la app {code}',
-    BookLine.stuckCode =>
-      '¿No sabes cómo seguir? En el juego, abre la puerta Libro (o Código de libro en el menú) y escribe el código del caso. Coloca a las personas cuya posición tengas clara y luego pide una pista.',
+    BookLine.stuckCode => '¿No sabes cómo seguir? En el juego, abre la puerta Libro (o Código de libro en el menú) y escribe el código del caso. Coloca a las personas cuya posición tengas clara y luego pide una pista.',
     // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
     // line under the books' picture of "Una declaración falsa".
     BookLine.liarExample =>
@@ -245,6 +244,10 @@ mixin EsBook on WordingBase, EsNames {
 
   @override
   String bookVolume(int number) => 'Volumen $number';
+
+  /// Agent draft (TODO 285, APP-UX-036; TODO 142).
+  @override
+  String bookEdition(int number) => 'Edición $number';
 
   @override
   String bookLanguage() => 'Español';

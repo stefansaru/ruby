@@ -87,8 +87,7 @@ mixin PlBook on WordingBase, PlNames, PlStory {
     BookLine.pagesRange => 'strony {from}–{to}',
     // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
     BookLine.appCode => 'Kod do aplikacji {code}',
-    BookLine.stuckCode =>
-      'Nie wiesz, co dalej? W grze otwórz drzwi Książka (albo Kod z książki w menu) i wpisz kod sprawy. Ustaw na planszy te osoby, których miejsca znasz, a potem poproś o podpowiedź.',
+    BookLine.stuckCode => 'Nie wiesz, co dalej? W grze otwórz drzwi Książka (albo Kod z książki w menu) i wpisz kod sprawy. Ustaw na planszy te osoby, których miejsca znasz, a potem poproś o podpowiedź.',
     // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
     // line under the books' picture of "Jedna fałszywa wypowiedź".
     BookLine.liarExample =>
@@ -252,6 +251,10 @@ mixin PlBook on WordingBase, PlNames, PlStory {
 
   @override
   String bookVolume(int number) => 'Tom $number';
+
+  /// Agent draft (TODO 285, APP-UX-036; TODO 142).
+  @override
+  String bookEdition(int number) => 'Wydanie $number';
 
   @override
   String bookLanguage() => 'Polski';

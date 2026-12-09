@@ -416,7 +416,7 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get bookCodePrompt =>
       'Saisissez le code à 6 chiffres imprimé sous une enquête du '
-          'livre.';
+      'livre.';
   @override
   String get bookRecentHeading => 'Ouvertes récemment';
   @override
@@ -425,18 +425,29 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get bookCodeUnknown =>
       "Aucune enquête des livres n'a ce code. Vérifiez le code ou "
-          'mettez le jeu à jour.';
+      'mettez le jeu à jour.';
   @override
   String get bookCodeNotDigit =>
       'Un code du livre ne contient que des chiffres.';
   @override
   String get bookCodeMenu => 'Code du livre';
   @override
-  String get caseLeaveAsk =>
-      frTypo('Quitter cette enquête ? Les personnes que vous avez placées '
-          'seront perdues.');
+  String get caseLeaveAsk => frTypo(
+    'Quitter cette enquête ? Les personnes que vous avez placées '
+    'seront perdues.',
+  );
   @override
   String get bookBack => 'Retour';
+
+  // The book icon on a case of a printed book (TODO 285; APP-UX-036).
+  // Agent draft of PROPOSED English, read by nobody (TODO 142).
+  @override
+  String get bookMarkButton => 'Dans le livre imprimé';
+  @override
+  String bookMarkBody(int volume, int edition, int number) =>
+      'Ce niveau figure dans le livre imprimé : ${bookVolume(volume)}, '
+      '${bookEdition(edition)}, ${bookCase(number)}. '
+      'Pour en savoir plus, rendez-vous sur notre site.';
 
   @override
   String get glossaryLabel => 'Glossaire';

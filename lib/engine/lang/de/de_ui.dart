@@ -319,7 +319,7 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get bookCodePrompt =>
       'Gib den 6-stelligen Code ein, der im Buch unter einem Fall '
-          'steht.';
+      'steht.';
   @override
   String get bookRecentHeading => 'Zuletzt geöffnet';
   @override
@@ -328,7 +328,7 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get bookCodeUnknown =>
       'Kein Fall aus den Büchern hat diesen Code. Prüfe den Code oder '
-          'aktualisiere das Spiel.';
+      'aktualisiere das Spiel.';
   @override
   String get bookCodeNotDigit => 'Ein Buchcode besteht nur aus Ziffern.';
   @override
@@ -336,9 +336,19 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get caseLeaveAsk =>
       'Diesen Fall verlassen? Die Personen, die du gesetzt hast, gehen '
-          'verloren.';
+      'verloren.';
   @override
   String get bookBack => 'Zurück';
+
+  // The book icon on a case of a printed book (TODO 285; APP-UX-036).
+  // Agent draft of PROPOSED English, read by nobody (TODO 142).
+  @override
+  String get bookMarkButton => 'Im gedruckten Buch';
+  @override
+  String bookMarkBody(int volume, int edition, int number) =>
+      'Dieses Level steht im gedruckten Buch: ${bookVolume(volume)}, '
+      '${bookEdition(edition)}, ${bookCase(number)}. '
+      'Mehr dazu auf unserer Website.';
 
   @override
   String get glossaryLabel => 'Glossar';
