@@ -15,6 +15,12 @@ Rules of this list:
   under the same section heading, keeping its number (owner, 2026-12-08: "Please move
   from the TODO.md all the things that are done, and put them into DONE.md"). A number
   cited elsewhere and missing here is in DONE.md.
+- **Every request of the owner goes in here as soon as it is clear, before the work
+  starts**, with the owner's words and where the details are (a rulings file, a report).
+  An item in progress says so and names its branch or worktree. *Why (owner, 2026-12-09):*
+  a Windows update restarted the computer at 02:37 that night, in the middle of six
+  agents' work; the rulings of that night were in no list, only in a progress note, and
+  "if this happens again we won't be impacted".
 
 Legend: `[ ]` open · **(owner)** only the owner can
 do or decide it · **(device)** needs a phone or emulator · **(gate)** must be green
@@ -509,6 +515,42 @@ Items added after the sections above were full; numbered on from 133.
     - **The books' own copy** (`tool/make_book.py`): "Try ideas here", the running head "RUBY DETECTIVE SUDOKU · <mode> · <place>", the title page, "2 squares" under a long object, the tips, the Christmas titles that repeat their adjective (153, 201).
 
 270. [ ] **Book codes: what is left** (built 2026-12-09, docs/features/BookCodes.md; GEN-082, GEN-083, APP-UX-035, APP-L10N-005). The Book door, its page, the menu's "Book code", the database of codes and the frozen books are in the game; the 180 codes of volumes 1 to 3, edition 1, are DRAFTS. Left: (a) the final freeze, `dart run tool/freeze_book.dart --book=all --final` on an up-to-date main, once the owner approves the final PDFs, and a draft freeze again before that whenever the books' cases are made again; (b) the code printed by `tool/make_book.py` (right-aligned on the heading line, and with the solution) and checked by `tool/book_html_check.py` against `book_codes.json`; (c) the "meaning print" of the frozen sweep; (d) the owner's art for the Book door and the menu entry (a bookshelf and three finds stand in); (e) the English points ChatGPT raised (`output/translation/ai/book_codes_copy_chatgpt.md`): the code is printed on the heading line, not "under a case"; "might be a typo"; "the game doesn't recognise"; "placements won't be saved"; and "The people you placed" in a Cats case; (f) seen on a phone, and ten codes typed from a printed proof. **(owner: (a) the approval, (d), (e); agent: the rest)**
+
+## 13. The rulings of 2026-12-09 (the campaign report, input 7 and 8, the books)
+
+The owner's rulings of that morning are in `output/progress/rulings_20261209.md` (N1-N6 from
+input/7, 8a, 8b; R01-R49 on `output/explore_campaign/REPORT.md`; B1-B8 on the books; the
+book codes). Six agents built them on branches; a Windows update restarted the computer at
+02:37 with one of them unfinished. Every id is in the merged work (`rulings-20261209`);
+what is left:
+
+271. [ ] **Merge the six branches into main** (owner, 2026-12-09: "go ahead"). In progress on
+    branch `rulings-20261209`: all six merged; GEN-082 taken twice (the liar rule R02 is now
+    GEN-084); the menu on its side made dense for real (its ticked rows kept 48 px); the
+    books' cases made again and frozen again as drafts (68 of 180 new codes, R14). Left:
+    the five gates green, then main moved forward.
+272. [ ] **The cat table, R16** (owner, 2026-12-09: "Check also the canoe ... check again the
+    objects on which cats may or may not sit/enter"; the table
+    `output/cat_rules/audit_2026-12-09.md`; owner: "yes, do the cat table"). The canoe and
+    the cart become cat seats; the flower bed, planter, skylight and air mattress stay
+    closed. The water line gets its canoe forms in every language ("Cats don't go in the
+    water, but they can sit in a canoe."). Then the Cats pack and the books' cases made
+    again, a draft freeze, the gates.
+273. [ ] **The books made again in all ten languages** (owner, 2026-12-09: "rebuild the
+    books"), after 272: B1-B8 and the draft codes printed (item 270 (b)). Then the owner
+    reads the proofs. **(owner: the proofs)**
+274. [ ] **On a phone, the rulings of the morning** **(device)**: N1 the landscape
+    previous/next no longer covered, at 915x412; N2 no stamp in landscape; N3 the
+    lightbulb under the head; N5 and N6 the tags and the vertical names; R05, R09 the
+    landscape hint and grid; R20 the pressed X; R22 the dense menu; R04, R23 on a tablet.
+    Add to 268 when the build is on the phone.
+275. [ ] **R43**: Romanian "banchetă" goes to the native reader (item 142). **(owner)**
+276. [ ] **`doctor.ps1` stops on a line on stderr**: `dart run` writes "Running build hooks"
+    there and PowerShell takes it for a failure (found 2026-12-09: gate 3 "failed" with
+    every pack unchanged). `doctor.sh` is right. Fix the PowerShell script.
+277. [ ] **The night's worktrees**: sixteen agent worktrees under `.claude/worktrees/`, most
+    locked; `agent-a2fcaa18` holds uncommitted work of 2026-12-08 that is already in main
+    (a285d75). Remove them once 271 is on main.
 
 ## Parked (do not start without an owner ruling)
 

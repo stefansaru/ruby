@@ -144,6 +144,9 @@ the change is not committed.
 ## Working agreement
 
 - Never commit or push unless asked.
+- Every request of the owner goes into `TODO.md` as soon as it is clear, before the work
+  starts; when done it moves to `DONE.md` (owner, 2026-12-09, after a Windows update
+  restarted the computer mid-work: "if this happens again we won't be impacted").
 - Player-facing copy (clue sentences, rule sentences, store text) is not changed
   without asking: propose before and after.
 - The English text is `lib/engine/lang/en/`. A change to an English sentence, a name
