@@ -467,6 +467,37 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get lessonStay => 'Zostań';
 
+  // Book codes (docs/features/BookCodes.md; APP-UX-035, 2026-12-09).
+  // English approved by the owner; this language an agent draft,
+  // checked by ChatGPT (output/translation/ai/book_codes_copy_chatgpt.md).
+  @override
+  String get bookDoorLabel => 'Książka';
+  @override
+  String get bookDoorLine => 'Rozwiąż sprawę z drukowanych książek.';
+  @override
+  String get bookPageTitle => 'Sprawy z książek';
+  @override
+  String get bookCodePrompt =>
+      'Wpisz 6-cyfrowy kod wydrukowany pod sprawą w książce.';
+  @override
+  String get bookRecentHeading => 'Otwarte wcześniej';
+  @override
+  String get bookCodeTypo =>
+      'W tym kodzie jest błąd. Sprawdź każdą cyfrę.';
+  @override
+  String get bookCodeUnknown =>
+      'Żadna sprawa z książek nie ma tego kodu. Sprawdź kod albo '
+          'zaktualizuj grę.';
+  @override
+  String get bookCodeNotDigit => 'Kod z książki ma tylko cyfry.';
+  @override
+  String get bookCodeMenu => 'Kod z książki';
+  @override
+  String get caseLeaveAsk =>
+      'Wyjść z tej sprawy? Ustawione przez ciebie osoby przepadną.';
+  @override
+  String get bookBack => 'Wróć';
+
   @override
   String get glossaryLabel => 'Słowniczek';
   @override

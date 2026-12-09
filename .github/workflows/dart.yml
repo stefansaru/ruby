@@ -11,6 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The previous commit too: the book codes are held to it, so that
+          # no issued code is ever changed (GEN-082, 2026-12-09).
+          fetch-depth: 2
       - uses: subosito/flutter-action@v2
         with:
           channel: stable

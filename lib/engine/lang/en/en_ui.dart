@@ -312,6 +312,36 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get lessonStay => 'Stay';
 
+  // Book codes (docs/features/BookCodes.md; APP-UX-035, 2026-12-09).
+  // English approved by the owner; this language an agent draft,
+  // checked by ChatGPT (output/translation/ai/book_codes_copy_chatgpt.md).
+  @override
+  String get bookDoorLabel => 'Book';
+  @override
+  String get bookDoorLine => 'Play a case from the printed books.';
+  @override
+  String get bookPageTitle => 'Cases from the books';
+  @override
+  String get bookCodePrompt =>
+      'Type the 6-digit code printed under a case in the book.';
+  @override
+  String get bookRecentHeading => 'Opened before';
+  @override
+  String get bookCodeTypo =>
+      'That code has a typing mistake. Check each digit.';
+  @override
+  String get bookCodeUnknown =>
+      'No book case has this code. Check the code, or update the game.';
+  @override
+  String get bookCodeNotDigit => 'A book code has only digits.';
+  @override
+  String get bookCodeMenu => 'Book code';
+  @override
+  String get caseLeaveAsk =>
+      'Leave this case? The people you placed will be lost.';
+  @override
+  String get bookBack => 'Back';
+
   /// The glossary's cards of objects (2026-12-01).
   @override
   String get glossaryLabel => 'Glossary';

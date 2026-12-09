@@ -8,8 +8,10 @@
 
 import 'dart:io';
 
+import 'package:ruby/data/books/books.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/lesson.dart';
+import 'package:ruby/gen/book_codes.dart';
 import 'package:ruby/gen/gen_book.dart';
 import 'package:ruby/gen/gen_campaign.dart';
 import 'package:ruby/gen/gen_check.dart';
@@ -102,6 +104,33 @@ void main() {
     stdout.writeln('  lesson #${i + 1}: ${wrong.join('; ')}');
   }
   stdout.writeln('lessons: ${lessons.length} cases');
+  // The frozen books and their codes (GEN-082, GEN-083): the database is
+  // sound, the app's Dart file is made from it, and every frozen case is
+  // the case its code records and still plays with today's engine.
+  final codes = BookCodeDb.parse(
+    File('lib/data/books/book_codes.json').readAsStringSync(),
+  );
+  final flat = RegExp(r'\s+');
+  final codeFaults = <String>[
+    ...dbProblems(codes),
+    if (File('lib/data/books/book_codes.dart')
+            .readAsStringSync()
+            .replaceAll(flat, '') !=
+        renderBookCodesDart(codes).replaceAll(flat, ''))
+      'book_codes.dart is not the one made from book_codes.json',
+    ...sweepFrozen(codes, bookEditions),
+  ];
+  for (final e in bookEditions) {
+    total += e.cases.length;
+  }
+  for (final f in codeFaults) {
+    bad++;
+    stdout.writeln('  book codes: $f');
+  }
+  stdout.writeln(
+    'frozen books: ${bookEditions.length} editions, ${codes.codes.length} '
+    'codes',
+  );
   stdout.writeln(
     bad == 0 ? 'All $total cases are sound.' : '$bad of $total FAILED.',
   );

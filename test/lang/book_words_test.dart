@@ -15,15 +15,14 @@ import 'package:ruby/engine/tier.dart';
 /// open bold mark, or a link mark (the pages print no links of the game).
 ///
 /// [renderer] names the placeholders the book's renderer fills itself:
-/// `pagesRange` keeps "{from}" and "{to}" (owner, 2026-12-08), and must
-/// keep both.
-String? _fault(String line, {bool renderer = false}) {
+/// `pagesRange` keeps "{from}" and "{to}" (owner, 2026-12-08), `appCode`
+/// keeps "{code}" (2026-12-09, docs/features/BookCodes.md), and each must
+/// keep them all.
+String? _fault(String line, {List<String> renderer = const <String>[]}) {
   if (line.trim().isEmpty) return 'empty';
-  if (renderer) {
-    if (!line.contains('{from}') || !line.contains('{to}')) {
-      return 'no {from} or {to}';
-    }
-    line = line.replaceAll('{from}', '').replaceAll('{to}', '');
+  for (final mark in renderer) {
+    if (!line.contains(mark)) return 'no $mark';
+    line = line.replaceAll(mark, '');
   }
   if (line.contains('{') || line.contains('}')) return 'a placeholder';
   if (RegExp(r'\bnull\b').hasMatch(line)) return '"null"';
@@ -31,6 +30,12 @@ String? _fault(String line, {bool renderer = false}) {
   if (line.contains('[[') || line.contains(']]')) return 'a link mark';
   return null;
 }
+
+/// The placeholders of the lines the book's renderer fills, by kind.
+const Map<String, List<String>> rendererMarks = <String, List<String>>{
+  'bookLine pagesRange': <String>['{from}', '{to}'],
+  'bookLine appCode': <String>['{code}'],
+};
 
 void main() {
   tearDown(() => setLanguage(Language.enGb));
@@ -97,6 +102,31 @@ void main() {
     expect(wordingOf(Language.ro).bookLanguage(), 'Română');
   });
 
+  test('APP-L10N-005 every language says the two lines of the book code: '
+      '"App code {code}" keeps one place for the code, and the line on how '
+      'to use it has no placeholder', () {
+    expect(
+      wordingOf(Language.enGb).bookLine(BookLine.appCode),
+      'App code {code}',
+    );
+    expect(
+      wordingOf(Language.enGb).bookLine(BookLine.stuckCode),
+      'Stuck? In the game, open the Book door (or Book code in the menu) and '
+      "type the case's code. Place the people you are sure of, then ask for a "
+      'hint.',
+    );
+    for (final language in Language.values) {
+      final w = wordingOf(language);
+      final code = w.bookLine(BookLine.appCode);
+      expect('{code}'.allMatches(code), hasLength(1), reason: language.code);
+      expect(
+        w.bookLine(BookLine.stuckCode),
+        isNot(contains('{')),
+        reason: language.code,
+      );
+    }
+  });
+
   test('APP-L10N-004 the question under a grid names the own find of the case, '
       'in every story', () {
     final w = wordingOf(Language.enGb);
@@ -145,7 +175,7 @@ void main() {
         final where = '$code ${s.kind} ${s.form}';
         final line = s.say(w);
         expect(
-          _fault(line, renderer: s.kind == 'bookLine pagesRange'),
+          _fault(line, renderer: rendererMarks[s.kind] ?? const <String>[]),
           isNull,
           reason: '$where: "$line"',
         );

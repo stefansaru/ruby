@@ -87,6 +87,10 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'páginas {from}–{to}',
+    // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
+    BookLine.appCode => 'Código para o app {code}',
+    BookLine.stuckCode =>
+      'Travou? No jogo, abra a porta Livro (ou Código do livro no menu) e digite o código do caso. Coloque as pessoas cuja posição você já sabe e depois peça uma pista.',
   };
 
   @override
@@ -392,6 +396,9 @@ String? ptPtBookLine(BookLine line) => switch (line) {
   BookLine.promoGetSub =>
     'Imprime as páginas que quiseres, quantas vezes quiseres.',
   BookLine.promoAtBack => 'Todas as soluções no fim',
+  BookLine.appCode => 'Código para a app {code}',
+  BookLine.stuckCode =>
+    'Não sabes como avançar? No jogo, abre a porta Livro (ou Código do livro no menu) e introduz o código do caso. Coloca as pessoas cuja posição já conheces e depois pede uma pista.',
   _ => null,
 };
 

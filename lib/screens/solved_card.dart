@@ -50,6 +50,7 @@ class SolvedCard extends StatelessWidget {
     this.making,
     this.endLine,
     this.onBack,
+    this.backLabel,
     super.key,
   });
 
@@ -121,6 +122,10 @@ class SolvedCard extends StatelessWidget {
   /// lesson."), and its button "Back to the cases"; null for none.
   final String? endLine;
   final VoidCallback? onBack;
+
+  /// The label of [onBack]'s button: "Back to the cases" when not given;
+  /// "Back" for a book case (APP-UX-035).
+  final String? backLabel;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: _build);
@@ -308,7 +313,7 @@ class SolvedCard extends StatelessWidget {
                     key: const ValueKey<String>('solved-back'),
                     icon: UiArt.back,
                     fallbackIcon: Icons.arrow_back,
-                    label: words.backToCases,
+                    label: backLabel ?? words.backToCases,
                     onPressed: onBack,
                   ),
                 // A case made on request has no next one: it offers

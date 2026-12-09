@@ -9,6 +9,7 @@ import '../widgets/art.dart';
 import '../widgets/term_picture.dart';
 import '../widgets/ui_art.dart';
 import 'about_card.dart';
+import 'book_screen.dart';
 import 'licences_screen.dart';
 
 /// The three-dots menu, the same on the main page, a list and in a case:
@@ -18,13 +19,17 @@ import 'licences_screen.dart';
 /// APP-UX-017). No rules: they stand on the doors since 2026-12-08
 /// (owner; APP-UX-028).
 class AppMenu extends StatelessWidget {
-  const AppMenu({this.story, this.enabled = true, super.key});
+  const AppMenu({this.story, this.enabled = true, this.leaveFirst, super.key});
 
   /// The story on screen, when it is not simply the one of the door in
   /// use: the glossary is told in it.
   final Mode? story;
 
   final bool enabled;
+
+  /// A case on screen: "Book code" leaves it for the Book door's page, and
+  /// asks this first (true: leave). Null elsewhere: the page comes on top.
+  final Future<bool> Function()? leaveFirst;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -68,6 +73,18 @@ class AppMenu extends StatelessWidget {
         onCanceled: () => Sounds.play(Sfx.menuClose),
         onSelected: (choice) {
           switch (choice) {
+            // The Book door's page, the box ready (APP-UX-035).
+            case 'book':
+              final ask = leaveFirst;
+              if (ask == null) {
+                BookScreen.open(context, focus: true);
+              } else {
+                ask().then((bool leave) {
+                  if (leave && context.mounted) {
+                    BookScreen.open(context, focus: true, replace: true);
+                  }
+                });
+              }
             case 'glossary':
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
@@ -206,6 +223,15 @@ class AppMenu extends StatelessWidget {
             ),
           ),
           PopupMenuDivider(height: dense ? 6 : 16),
+          // A case of a printed book by its code (APP-UX-035).
+          PopupMenuItem<String>(
+            value: 'book',
+            height: rowHeight,
+            child: _Choice(
+              _Drawing('objects/bookshelf', size: row),
+              words.bookCodeMenu,
+            ),
+          ),
           // The flag of the language in use stands beside the word, so
           // that someone who cannot read the word still finds the entry;
           // with the art, after the drawn globe.
@@ -496,4 +522,25 @@ class _Choice extends StatelessWidget {
       if (after != null) ...<Widget>[const SizedBox(width: 8), after!],
     ],
   );
+}
+
+/// A drawing of the game's art as a menu entry's picture: the Book code's
+/// bookshelf until the owner's own icon exists (APP-UX-035). Nothing is
+/// drawn while the art is not loaded.
+class _Drawing extends StatelessWidget {
+  const _Drawing(this.name, {required this.size});
+
+  final String name;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final image = Art.loaded.value?.drawing(name);
+    return SizedBox.square(
+      dimension: size,
+      child: image == null
+          ? null
+          : RawImage(image: image, filterQuality: UiArt.iconFilter),
+    );
+  }
 }

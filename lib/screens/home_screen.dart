@@ -24,6 +24,7 @@ import '../widgets/side_bar.dart';
 import '../widgets/ui_art.dart';
 import 'app_menu.dart';
 import 'app_theme.dart';
+import 'book_screen.dart';
 import 'case_screen.dart';
 import 'splash_screen.dart';
 
@@ -142,6 +143,17 @@ class HomeScreen extends StatefulWidget {
       'christmas_heads/frosty',
     ],
   };
+
+  /// The pictures on the Book door, the last door (APP-UX-035): drawings
+  /// of the existing art, a bookshelf and the three stories' first finds,
+  /// until the owner's own art exists (owner, 2026-12-08 night).
+  static const List<String> bookHeads = <String>[
+    'objects/bookshelf',
+    'things/ruby',
+    'things/wool',
+    'christmas/lost_star',
+    'objects/bookshelf_2',
+  ];
 
   /// Goes through the door of [mode]: its list, its ticks, its look. The
   /// list grows out of the door at [from] (APP-UX-020), when given.
@@ -382,6 +394,40 @@ class _HomeScreenState extends State<HomeScreen>
     );
   }
 
+  /// The Book door, last, under Christmas (owner, 2026-12-08 night;
+  /// APP-UX-035): in the main page's own look, landing with the last door
+  /// of the modes from the other side, without a pop of its own.
+  Widget _bookDoor(BuildContext context, Art? art, double away) {
+    final last = HomeScreen.doors.length - 1;
+    return AnimatedBuilder(
+      animation: landing,
+      builder: (context, child) => PaintShift(
+        shift: Offset(
+          -sides[last] * away * HomeScreen.landing(last, landing.value),
+          0,
+        ),
+        child: child,
+      ),
+      child: ModeDoor(
+        key: const ValueKey<String>('door-book'),
+        label: words.bookDoorLabel,
+        heads: HomeScreen.bookHeads,
+        rules: Text(
+          words.bookDoorLine,
+          key: const ValueKey<String>('door-book-line'),
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            color: ModeLook.of(context).ink,
+            height: ModeRules.lineHeight,
+          ),
+        ),
+        onPressed: () {
+          Sounds.play(Sfx.button);
+          BookScreen.open(context);
+        },
+      ),
+    );
+  }
+
   /// The three doors one under the other, the page scrolling up and down
   /// (owner, 2026-12-08: "the whole page should be swipeable up and down
   /// to see all the modes"), upright and on its side alike (until then
@@ -406,6 +452,8 @@ class _HomeScreenState extends State<HomeScreen>
                 if (i > 0) const SizedBox(height: HomeScreen.doorGap),
                 _door(context, art, i, away),
               ],
+              const SizedBox(height: HomeScreen.doorGap),
+              _bookDoor(context, art, away),
             ],
           ),
         ),

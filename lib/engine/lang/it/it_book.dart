@@ -86,6 +86,10 @@ mixin ItBook on WordingBase, ItNames {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'pagine {from}–{to}',
+    // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
+    BookLine.appCode => 'Codice app {code}',
+    BookLine.stuckCode =>
+      'Non sai come andare avanti? Nel gioco apri la porta Libro (o Codice del libro nel menu) e digita il codice del caso. Posiziona le persone di cui conosci la posizione, poi chiedi un indizio.',
   };
 
   @override

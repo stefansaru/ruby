@@ -153,6 +153,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-032](app_requirements/ux/APP-UX-032.md) | A Tap on a Square Nobody Can Take Says Why, in the Mode's Words | UX, Copy, Case screen, Modes | 🟡 Built, not judged on a phone |
 | [APP-UX-033](app_requirements/ux/APP-UX-033.md) | In Landscape the Bar Stands on the Left, Its Buttons Upright, With No Art Above It | UX, Look, Landscape, Case screen, Navigation | 🟡 Built, not judged on a phone |
 | [APP-UX-034](app_requirements/ux/APP-UX-034.md) | The Books Are Laid Out in HTML, Every Grid Square at Least 10 mm | UX, Books, Print, Look | 🟡 Built, not judged on paper |
+| [APP-UX-035](app_requirements/ux/APP-UX-035.md) | The Book Door: a Printed Case Opened by Its Code | UX, Books, Main page, Navigation, Copy | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 
@@ -200,6 +201,7 @@ The game carries no ads (owner ruling 2026-11-25). Replaced by APP-PAY-001 (itse
 | [APP-L10N-002](app_requirements/l10n/APP-L10N-002.md) | English First, A Language Only When Complete | Localisation, Release | ⚠️ Partial |
 | [APP-L10N-003](app_requirements/l10n/APP-L10N-003.md) | Every Name Translated and Reviewed | Localisation, Content | ⚠️ Partial |
 | [APP-L10N-004](app_requirements/l10n/APP-L10N-004.md) | The Books in Every Language of the Game | Localisation, Books, Content | ⚠️ Partial |
+| [APP-L10N-005](app_requirements/l10n/APP-L10N-005.md) | The Book Prints Each Case's Code, the Same in Every Language | Localisation, Books, Content | ⚠️ Partial |
 
 ### App — Assets and art
 

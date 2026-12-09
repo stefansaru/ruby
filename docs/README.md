@@ -51,6 +51,7 @@ projects' docs true):
 | [features/Glossary.md](features/Glossary.md) | The glossary: the terms, their computed pictures, the linked words of a statement, the cards of objects. |
 | [features/Translation.md](features/Translation.md) | The eight languages: which are built, why a language is code, the wording layer, the catalogue of everything it must say, what checks a language, the review prompts. |
 | [features/Books.md](features/Books.md) | The printed and downloadable books: parts, cases, how they are made, the KDP and Etsy files, what is not done. |
+| [features/BookCodes.md](features/BookCodes.md) | The codes of the book cases: the database, the drawing rule, freezing a book into the game, the Book door, the checks. |
 | [features/Hints.md](features/Hints.md) | Hints (free): the hint told on the game's own grid one reason at a time, what a wrong placement is told, extra statements, what is left of the hint ladder. |
 | [features/Notes.md](features/Notes.md) | Per-suspect notes and marks. |
 | [features/DailyCase.md](features/DailyCase.md) | The shared daily case. |

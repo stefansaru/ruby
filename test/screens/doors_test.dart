@@ -92,7 +92,9 @@ void main() {
     await tester.pumpWidget(const DetectiveSudokuApp());
     await tester.pumpAndSettle();
     expect(find.text(words.appTitle), findsOneWidget);
-    expect(find.byType(ModeDoor), findsNWidgets(3));
+    // The three modes' doors and, last, the Book door (APP-UX-035,
+    // 2026-12-09).
+    expect(find.byType(ModeDoor), findsNWidgets(4));
     // One under the other, in the owner's order, each in its mode's look;
     // the page itself in the Detective look.
     var above = double.negativeInfinity;
@@ -141,7 +143,7 @@ void main() {
       // Back to the main page.
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.byType(ModeDoor), findsNWidgets(3));
+      expect(find.byType(ModeDoor), findsNWidgets(4));
     }
     expect(tester.takeException(), isNull);
   });

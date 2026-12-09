@@ -9,9 +9,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../engine/model.dart';
-import '../engine/tier.dart';
 import '../engine/wording.dart';
-import '../services/packs.dart';
 import '../widgets/case_grid.dart';
 
 /// The page of a case: [grids] over [cards] upright, the grids at most
@@ -109,24 +107,6 @@ double landscapeGridsWidth(
   }
   final want = widest * c.grids.length + 2 * pad;
   return math.min(want.ceilToDouble() + 1, room.width * 0.6);
-}
-
-/// The level of case [index] of [pack]: the level whose pack is [pack],
-/// looked for first in [story]'s own packs, then by the case's text; null
-/// for a pack of no level (a test's own). (Out of `case_screen.dart`,
-/// 2026-12-09.)
-Tier? levelOf(List<String> pack, int index, Mode story) {
-  final text = pack[index];
-  for (final byText in <bool>[false, true]) {
-    for (final m in <Mode>[story, ...Mode.values.where((x) => x != story)]) {
-      final packs = packsFor(m);
-      for (final tier in tiersOf(m)) {
-        final own = packs[tier.name]!;
-        if (byText ? own.contains(text) : identical(own, pack)) return tier;
-      }
-    }
-  }
-  return null;
 }
 
 /// What a tap on the name of area [area] says besides opening its card:

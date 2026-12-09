@@ -86,6 +86,10 @@ mixin EsBook on WordingBase, EsNames {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'páginas {from}–{to}',
+    // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
+    BookLine.appCode => 'Código de la app {code}',
+    BookLine.stuckCode =>
+      '¿No sabes cómo seguir? En el juego, abre la puerta Libro (o Código de libro en el menú) y escribe el código del caso. Coloca a las personas cuya posición tengas clara y luego pide una pista.',
   };
 
   @override

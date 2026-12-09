@@ -25,7 +25,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/books/books.dart';
 import 'package:ruby/data/settings.dart';
+import 'package:ruby/engine/book_code.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/glossary.dart';
@@ -34,6 +36,7 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/tier.dart';
 import 'package:ruby/engine/wording.dart';
+import 'package:ruby/gen/book_codes.dart' show sha256Hex;
 import 'package:ruby/gen/gen_book.dart';
 import 'package:ruby/theme/faces.dart';
 import 'package:ruby/theme/palette.dart';
@@ -236,6 +239,17 @@ void main() {
         for (final text in file.readAsStringSync().split('\n====\n')) {
           final c = parseCase(text);
           final find = findOf(c, mode);
+          // The case's code (docs/features/BookCodes.md, 2026-12-09): the
+          // frozen case with this very text, so that a book never prints the
+          // code of a case that has changed since the freeze.
+          final code = bookCodeByHash[sha256Hex('${text.trim()}\n')];
+          expect(
+            code,
+            isNotNull,
+            reason:
+                '${c.id} is not frozen as it is printed: run `dart run '
+                'tool/freeze_book.dart --book=all --draft` (a draft) first',
+          );
           // Who is on a card is shown as the game shows them since
           // 2026-12-01: their own head with their looks laid over it, the
           // thing to find as its drawing, a lettered disc for whoever has no
@@ -341,6 +355,9 @@ void main() {
           final culprit = c.answerIn(c.solution!);
           cases.add(<String, Object?>{
             'id': c.id,
+            // Printed right-aligned on the case's heading line and with its
+            // solution, "App code 482-913" (BookLine.appCode).
+            'code': formatBookCode(code!),
             'chapter': chapter,
             // No title: the titles left the books on 2026-12-05 (owner;
             // APP-UX-025).
@@ -706,3 +723,18 @@ bool catFind(Mode mode, Find find) => mode == Mode.cat && find.key == 'kitten';
 /// The level a book case was made for, read back from the book's plan.
 Tier tierOfBookCase(String id, String book) =>
     bookCampaign(book).firstWhere((cfg) => cfg.id == id).tier;
+
+/// The code of every frozen book case by the hash of its text (GEN-082):
+/// where a case is printed first.
+final Map<String, String> bookCodeByHash = <String, String>{
+  for (final e in bookEditions)
+    for (final c in e.cases)
+      c.sha256: bookAppearances
+          .firstWhere(
+            (BookAppearance a) =>
+                a.volume == e.volume &&
+                a.edition == e.edition &&
+                a.number == c.number,
+          )
+          .code,
+};
