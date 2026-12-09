@@ -357,7 +357,7 @@ solution A=1:5:4 B=1:1:3 C=1:2:2 D=1:3:5 V=1:4:1
     id: 'book-cat-03-11',
     tier: 'easy',
     size: '5x5',
-    sha256: '0fca579b413f1aa2e168ceb62ceb79f17533dd11f4c7db1dc28b2878ab8bc7ca',
+    sha256: '6d02d935630c13ddd38392baedaa2d64d282c72d62a9d60c504423eab33c679b',
     text: '''
 case book-cat-03-11
 title The Lost Mouse in the Lawn
@@ -387,7 +387,6 @@ clue A is corner
 clue B is in B
 clue C is beside y
 clue D is on c
-extra B is col 4
 extra B is beside m
 solution A=1:5:1 B=1:3:4 C=1:4:5 D=1:1:2 V=1:2:3
 ''',
@@ -531,7 +530,7 @@ solution A=1:6:5 B=1:2:3 C=1:1:1 D=1:5:2 E=1:3:4 V=1:4:6
     id: 'book-cat-03-15',
     tier: 'normal',
     size: '6x6',
-    sha256: '670a0c552c20197daced3f28cebe1e27402dcd668760dd0da153ab746c6cee0b',
+    sha256: '31823f9f15613860d378b4e5f1c91eacfe93a9f5caf8f68ec47a074d16a7e0d2',
     text: '''
 case book-cat-03-15
 title The Lost Toy Bird in the Lawn
@@ -572,7 +571,6 @@ extra B is line col h
 extra B is row 4
 extra C only on k
 extra D is in A
-extra E is line col n
 extra E is in E
 solution A=1:2:5 B=1:4:2 C=1:5:3 D=1:3:4 E=1:6:6 V=1:1:1
 ''',
@@ -975,7 +973,7 @@ solution A=1:1:4 B=1:6:1 C=1:3:2 D=1:4:6 E=1:2:5 V=1:5:3
     id: 'book-cat-05-25',
     tier: 'normal',
     size: '6x6',
-    sha256: '8e463bc0bfb798f7e52436d7df884411effc3dd584590a83ec85d4419ee4f193',
+    sha256: 'e238177a760e28b17cad784f4749b95ae22793337ff0f4074e25982872eb858b',
     text: '''
 case book-cat-05-25
 title The Hidden Toy Bird in the Yard
@@ -1014,7 +1012,6 @@ clue D is on c
 clue E is line row m
 extra A is in D
 extra B is not border
-extra C is line row r
 extra C is border
 solution A=1:5:2 B=1:3:3 C=1:4:1 D=1:2:5 E=1:6:4 V=1:1:6
 ''',
@@ -1024,7 +1021,7 @@ solution A=1:5:2 B=1:3:3 C=1:4:1 D=1:2:5 E=1:6:4 V=1:1:6
     id: 'book-cat-06-26',
     tier: 'normal',
     size: '6x6',
-    sha256: 'cc0e9b57b82f6434f541afee3534bec07c5cb939169be7737232464b554bcb48',
+    sha256: '4e64a13a04bac0a90dc25e2bf4a30199c3984d4f55bb6dde72f656834b1d25b9',
     text: '''
 case book-cat-06-26
 title The Hidden Collar Bell in the Bridge
@@ -1061,7 +1058,6 @@ clue B only on l
 clue C is line col k
 clue D is beside e
 clue E is on b
-extra C is border
 extra C is col 1
 extra D is line row e
 solution A=1:6:2 B=1:1:3 C=1:2:1 D=1:3:5 E=1:5:6 V=1:4:4
@@ -1173,7 +1169,7 @@ solution A=1:3:5 B=1:5:6 C=1:1:4 D=1:4:2 E=1:7:1 F=1:6:3 V=1:2:7
     id: 'book-cat-06-29',
     tier: 'normal',
     size: '7x7',
-    sha256: '65487959b7166f303bb7997fbaf666f73f2038ede6b9b1e600f60697316480ff',
+    sha256: 'eddd354d285e6ae010887578858561f0066916f43230329e573b8d7abc3b3ec9',
     text: '''
 case book-cat-06-29
 title The Hidden Sardine Tin in the Cabin
@@ -1216,11 +1212,9 @@ clue D is not beside k
 clue E is col 5
 clue F dir E -1 0
 clue F only beside l
-extra A is line row k
 extra A is row 2
 extra C is row 3
 extra D is beside m
-extra E is line col k
 extra E is line row c
 solution A=1:2:6 B=1:6:1 C=1:3:7 D=1:7:3 E=1:5:5 F=1:4:2 V=1:1:4
 ''',
@@ -1230,7 +1224,7 @@ solution A=1:2:6 B=1:6:1 C=1:3:7 D=1:7:3 E=1:5:5 F=1:4:2 V=1:1:4
     id: 'book-cat-06-30',
     tier: 'hard',
     size: '7x7',
-    sha256: '30e0a957e1cabb9052100da88135a4f097b4c5a2e422b9c8a6272fc95dc10341',
+    sha256: '8f73904edbef145758463ae33bca0d8e82509a9a63f7ffbd2d7098e6dba4ea10',
     text: '''
 case book-cat-06-30
 title The Hidden Sock in the Cabin
@@ -1273,7 +1267,6 @@ clue D is front door
 clue E is row 5
 clue F is in A|B
 clue F is line col n
-extra A is in D|E
 extra A is line row n
 extra B only on s
 extra C is line col c
@@ -1613,7 +1606,7 @@ solution A=1:4:6 B=1:2:2 C=1:3:5 D=1:1:4 E=1:5:1 V=1:6:3
     id: 'book-cat-08-37',
     tier: 'normal',
     size: '6x6',
-    sha256: 'a42d1e3a830c63efad0290691e836cd5be23eb3d1af161fbd50ad51a496ddc1a',
+    sha256: '59889d77ba6f37d8c830050a0932403f19e9417178f13f5637dfd0eb7fba4905',
     text: '''
 case book-cat-08-37
 title The Secret Feather Toy in the Flower Rows
@@ -1650,7 +1643,6 @@ clue C offset A * -1
 clue C with D
 clue D dir A 0 -1
 clue E is beside g
-extra A is line row g
 extra A is line col p
 extra C is line col g
 extra D is areacorner
@@ -1719,7 +1711,7 @@ solution A=1:1:1 B=1:2:6 C=1:4:7 D=1:5:2 E=1:7:3 F=1:6:5 V=1:3:4
     id: 'book-cat-08-39',
     tier: 'normal',
     size: '7x7',
-    sha256: '0be23adbd53ef13887245de083f9b901c287cce252460aef4d704a99633623ed',
+    sha256: '34c00dddded2a6b7fb87e85df855ce346762c819fdc44fbe1385f281fad52c3d',
     text: '''
 case book-cat-08-39
 title The Old Sardine Tin in the Greenhouse
@@ -1763,14 +1755,12 @@ clue C dir A 1 1
 clue D with B
 clue E is line col f
 clue F is line row p
-extra A is beside f
 extra A is row 6
 extra B is not border
 extra C is line col x
 extra C is areacorner
 extra D is line col y
 extra D is line row h
-extra E is border
 extra E is line col p
 solution A=1:6:3 B=1:5:5 C=1:7:6 D=1:4:4 E=1:3:7 F=1:2:1 V=1:1:2
 ''',
@@ -1843,7 +1833,7 @@ solution A=1:6:3 B=1:7:4 C=1:3:1 D=1:1:6 E=1:4:2 F=1:5:5 V=1:2:7
     id: 'book-cat-09-41',
     tier: 'hard',
     size: '7x7',
-    sha256: 'a11d652c30424c2843099923258374ba34bab87bb7609e6d5158a799893f1c10',
+    sha256: '9e523e1bf4d6cd144bb92d1a67cc51009c99cd0987359d376f076d044adb01db',
     text: '''
 case book-cat-09-41
 title The Forgotten Mouse in the Bakery
@@ -1886,7 +1876,6 @@ clue E is in D
 clue F is not beside v
 clue F is in C
 extra A is line row 0
-extra B is in D|F
 extra B is in A|F
 extra C is not border
 extra C is line col h
@@ -2026,7 +2015,7 @@ solution A=1:2:4 B=1:8:3 C=1:6:5 D=1:4:1 E=1:3:7 F=1:1:6 G=1:5:2 V=1:7:8
     id: 'book-cat-09-44',
     tier: 'hard',
     size: '8x8',
-    sha256: '63ad25f5656397214ab8128f88a1effa209499d33ecbd7002a937a4cb5efc744',
+    sha256: '5fff2bdfa20c707af9f7c038a135e425a07eefa061c485c591c5d93d9178df59',
     text: '''
 case book-cat-09-44
 title The Forgotten Ball of Wool in the Bakery
@@ -2076,10 +2065,8 @@ clue F is line col v
 clue F others any 1
 clue G is line col n
 clue * count 1 on n
-extra A is in A|G
 extra A is line col i
 extra C is in A|D
-extra D is in C|D
 extra D is line col 2
 extra E is in B|G
 extra F is in A|C
@@ -2221,7 +2208,7 @@ solution A=1:3:3 B=1:7:6 C=1:6:1 D=1:5:4 E=1:2:7 F=1:4:2 V=1:1:5
     id: 'book-cat-10-47',
     tier: 'hard',
     size: '7x7',
-    sha256: '4bf7e51f8caa32f4cf372a09b7d06a16ca59a8aae7d25605bbcd726a4ed32427',
+    sha256: 'd11363d594be8d9161b3fe31d3315ed65f57ae52a1405b5511b1f4ca14f140d8',
     text: '''
 case book-cat-10-47
 title The Forgotten Feather Toy in the Cellar
@@ -2264,7 +2251,6 @@ clue D is col 2
 clue E is in B
 clue F is line row 4
 clue F is not border
-extra A is in D|F
 extra A only on q
 extra B is line row 5
 extra C is line col r
@@ -2280,7 +2266,7 @@ solution A=1:2:7 B=1:7:4 C=1:3:6 D=1:5:2 E=1:6:5 F=1:4:3 V=1:1:1
     id: 'book-cat-10-48',
     tier: 'hard',
     size: '8x8',
-    sha256: '1eeab12daca14aa7198bd21df9ebda57d19ff10becc990db5ceb1385d301e823',
+    sha256: 'a14f02b3170ee7b67d15f3da00fa37d3938ea9c263ecc4a8b039f216d507177b',
     text: '''
 case book-cat-10-48
 title The Forgotten Cat Treat Bag in the Bedroom
@@ -2337,7 +2323,6 @@ extra D is row 1
 extra E is line row g
 extra F is in A|F
 extra F is border
-extra G is in B|D
 extra G is line row r
 solution A=1:7:7 B=1:2:4 C=1:8:8 D=1:1:3 E=1:5:6 F=1:4:1 G=1:6:2 V=1:3:5
 ''',
@@ -2347,7 +2332,7 @@ solution A=1:7:7 B=1:2:4 C=1:8:8 D=1:1:3 E=1:5:6 F=1:4:1 G=1:6:2 V=1:3:5
     id: 'book-cat-10-49',
     tier: 'hard',
     size: '8x8',
-    sha256: 'dfa38d9391e7ef8bfb17ead1ba6829954588d7a63bdc91937750388f1001d2ea',
+    sha256: '8a0ae59bc7f5857c9a54842bc6d9f721f24399bcb6f59eb46d2bfe7585f5e4e6',
     text: '''
 case book-cat-10-49
 title The Forgotten Sardine Tin in the Cellar
@@ -2397,7 +2382,6 @@ clue E is line col 4
 clue F is line row d
 clue G others f 1
 clue G is beside 4
-extra B is in C|D
 extra B is in B|D
 extra C is not border
 extra E is in A|F
@@ -2412,7 +2396,7 @@ solution A=1:8:4 B=1:5:1 C=1:7:5 D=1:2:8 E=1:3:3 F=1:1:6 G=1:4:2 V=1:6:7
     id: 'book-cat-10-50',
     tier: 'expert',
     size: '8x8',
-    sha256: 'ef5263b7e13fb74182baca7ec0055d5df28f4a6f592a26e21690a7921ff42bc5',
+    sha256: '0802ba48c1fe41211b6570a047cdbd202539ccc47fb0b74c16d655bd23fe0cf7',
     text: '''
 case book-cat-10-50
 title The Forgotten Sock in the Bedroom
@@ -2464,10 +2448,8 @@ extra A is in A|B
 extra A is sees r
 extra B is not sees c
 extra B is not sees e
-extra C is row 5
 extra C is in C|F
 extra D is areacorner
-extra E is not sees j
 extra E is in D|G
 extra F is line col b
 extra F is beside r
@@ -2480,7 +2462,7 @@ solution A=1:2:2 B=1:1:3 C=1:5:8 D=1:6:7 E=1:4:5 F=1:3:1 G=1:8:4 V=1:7:6
     id: 'book-cat-11-51',
     tier: 'expert',
     size: '8x8',
-    sha256: '84fe6f9e68c0200f47dc5a846103342e135bf9d6c9c147ed397854a1e648cb22',
+    sha256: '94bfc844873fd842481c96c18b7a512b0ff86b594019ff393b1f96df25c2ba77',
     text: '''
 case book-cat-11-51
 title The Old Mouse in the Hall
@@ -2538,7 +2520,6 @@ clue E is line row a
 clue F offset G * 2
 clue G only beside j
 clue G dist D 8
-extra A is not sees n
 extra A is in A|E
 extra B is not sees r
 extra B is not sees j
@@ -2546,7 +2527,6 @@ extra C is line row r
 extra D is not sees a
 extra D is in A|D
 extra E is sees a
-extra F is in B|F
 extra F is in B
 extra G is line col r
 solution A=1:6:5 B=1:7:1 C=1:8:3 D=1:1:6 E=1:2:8 F=1:3:4 G=1:5:2 V=1:4:7
@@ -2557,7 +2537,7 @@ solution A=1:6:5 B=1:7:1 C=1:8:3 D=1:1:6 E=1:2:8 F=1:3:4 G=1:5:2 V=1:4:7
     id: 'book-cat-11-52',
     tier: 'expert',
     size: '8x8',
-    sha256: 'e7f0fdc936f781546ef12432cf7e1d8afde58dc724b54bfd512e1f15f39a798e',
+    sha256: '5be72f00f2613a25124d90af9b2a1faa07aee7daad994d42a8677062bf629a2d',
     text: '''
 case book-cat-11-52
 title The Old Kitten in the Nap Room
@@ -2622,7 +2602,6 @@ extra D is not sees u
 extra E is in D|G
 extra F is in F|G
 extra F is sees d
-extra G is sees h
 extra G only beside h
 solution A=1:2:3 B=1:3:1 C=1:6:5 D=1:8:6 E=1:1:8 F=1:5:7 G=1:7:2 V=1:4:4
 ''',
@@ -2693,7 +2672,7 @@ solution A=1:2:5 B=1:6:6 C=1:3:7 D=1:5:1 E=1:4:3 F=1:7:4 V=1:1:2
     id: 'book-cat-11-54',
     tier: 'expert',
     size: '9x9',
-    sha256: '0de63ba03fca9ee1114e129f267db742b553609c1864995b6ab3e77fe418370d',
+    sha256: 'bbfc0adc1974d3cab565336a274b7bb0e43481873b5e73d76ea39859c20665f7',
     text: '''
 case book-cat-11-54
 title The Old Ball of Wool in the Cafe Room
@@ -2758,13 +2737,10 @@ clue H diag G
 clue H is in C|E
 extra A is not sees k
 extra A is front door
-extra B is not sees j
 extra B is in F|G
-extra C is not sees l
 extra C is sees s
 extra D is line col k
 extra E is not sees w
-extra F is in D|F
 extra F is in E|F
 extra H is in D|E
 solution A=1:3:6 B=1:7:8 C=1:5:2 D=1:2:3 E=1:8:1 F=1:6:5 G=1:1:4 H=1:4:7 V=1:9:9
@@ -2775,7 +2751,7 @@ solution A=1:3:6 B=1:7:8 C=1:5:2 D=1:2:3 E=1:8:1 F=1:6:5 G=1:1:4 H=1:4:7 V=1:9:9
     id: 'book-cat-11-55',
     tier: 'expert',
     size: '9x9',
-    sha256: '31acfb652968e2e1c26f0dbba4be7ea4876403f9a4ec626393d7a2ea6e7b49fe',
+    sha256: '8002db12cb7beb408621b37bd7297e543ddfebacb89a71cf6672d6f9fcb80590',
     text: '''
 case book-cat-11-55
 title The Old Toy Bird in the Garden
@@ -2830,15 +2806,12 @@ clue G offset B 1 *
 clue G only beside y
 clue G is col 7
 clue H only beside u
-extra A is in B|G
 extra A is beside t
 extra B is not sees a
 extra B is not sees k
 extra C is in A|E
 extra C is row 4
-extra E is in A|D
 extra E is sees 3
-extra F is not sees s
 extra F is line col 3
 extra H is not sees t
 solution A=1:8:6 B=1:2:3 C=1:4:8 D=1:5:1 E=1:1:4 F=1:9:5 G=1:3:7 H=1:7:9 V=1:6:2
@@ -2849,7 +2822,7 @@ solution A=1:8:6 B=1:2:3 C=1:4:8 D=1:5:1 E=1:1:4 F=1:9:5 G=1:3:7 H=1:7:9 V=1:6:2
     id: 'book-cat-12-56',
     tier: 'expert',
     size: '8x8',
-    sha256: 'be5d204a75ddd2199ca2ef51925c89f2af59b3c31d2c8642d77ff4e9299befa3',
+    sha256: '5cb1b02495c445b9a97b5cffe3f9fa9133899cd4162daef6d1dd49682816e9a3',
     text: '''
 case book-cat-12-56
 title The Old Collar Bell in the Attic
@@ -2906,7 +2879,6 @@ extra B is in A|C
 extra C is not sees y
 extra C is not sees l
 extra E is in C|E
-extra F is in D|F
 extra F only beside n
 solution A=1:8:8 B=1:2:3 C=1:3:6 D=1:7:7 E=1:1:2 F=1:6:5 G=1:5:1 V=1:4:4
 ''',

@@ -292,10 +292,10 @@ solution N=1:3:3 F=1:1:1 S=1:4:4 ?=1:2:2
     id: 'book-christmas-02-09',
     tier: 'tutorial',
     size: '4x4',
-    sha256: '1934371fad590eecd6977c67859f65f644a201963c3cc6585df9ccb8207b6584',
+    sha256: 'a48de6ad89bce02c798b915b79d2f0c39d558ee8492ad875ad73578910c522ba',
     text: '''
 case book-christmas-02-09
-title The Missing Toy Train in the Toy Bench
+title The Missing Toy Train in the Store Room
 setting workshop
 lost toy_train
 area A Wrapping Room
@@ -491,7 +491,7 @@ solution B=1:3:2 N=1:6:4 G=1:1:6 P=1:4:3 C=1:5:1 ?=1:2:5
     id: 'book-christmas-03-14',
     tier: 'easy',
     size: '6x6',
-    sha256: '4cf9cc5e4a8c1c8886be5119698333f104f98a597cea8b818ce0d80fbccc2b2d',
+    sha256: '0ecd9e2f6a5f3447d2bf0b281e648189ed79815070cb1fd437cd8ee861c47cce',
     text: '''
 case book-christmas-03-14
 title The Lost Mitten in the Hay Loft
@@ -530,7 +530,6 @@ clue V is on o
 clue T is beside i
 clue D is beside g
 extra B is beside 0
-extra D is in A
 extra D is col 1
 solution G=1:4:2 B=1:2:3 V=1:3:4 T=1:1:5 D=1:5:1 ?=1:6:6
 ''',
@@ -540,7 +539,7 @@ solution G=1:4:2 B=1:2:3 V=1:3:4 T=1:1:5 D=1:5:1 ?=1:6:6
     id: 'book-christmas-03-15',
     tier: 'normal',
     size: '6x6',
-    sha256: 'e2c3491364358d054eb49fe09a455b4f92d37bc9e763430442af0305b3c1eb59',
+    sha256: 'a6a6438982f021a464dca12ad32ed7e82a290df5542b064e5beac1f679cdf2cb',
     text: '''
 case book-christmas-03-15
 title The Lost Candy Cane in the Paddock
@@ -579,7 +578,6 @@ clue T is beside t
 clue N is row 5
 extra B is line col f
 extra B is line row 0
-extra C is areacorner
 extra C is not border
 extra S is in A
 extra N is border
@@ -591,7 +589,7 @@ solution B=1:4:1 C=1:2:4 S=1:1:2 T=1:3:3 N=1:5:6 ?=1:6:5
     id: 'book-christmas-04-16',
     tier: 'easy',
     size: '5x5',
-    sha256: '395a361217312054b57208105b317efc1b3a8661ffc19ab7e4361b7281be2a1c',
+    sha256: 'a913df2032eac3c5d8690d8804576b2060d0a4034f443d298ee1d3f922d8ed71',
     text: '''
 case book-christmas-04-16
 title The Lost Snow Globe in the Post Office
@@ -622,7 +620,6 @@ clue D is corner
 clue V is col 4
 clue C is beside y
 extra J is col 3
-extra D is in D
 solution J=1:5:3 D=1:1:1 V=1:4:4 C=1:3:5 ?=1:2:2
 ''',
   ),
@@ -996,7 +993,7 @@ solution N=1:3:6 B=1:5:4 M=1:1:5 P=1:6:2 F=1:2:1 ?=1:4:3
     id: 'book-christmas-05-25',
     tier: 'normal',
     size: '6x6',
-    sha256: '1fc41d328796ae5283345919470499e8fe2b5168056506a662237e96f852c46c',
+    sha256: 'f4b46ab754a0b59b08f6312a0ea7d9e6ba9129d312b30251d6fd06cc35d6474c',
     text: '''
 case book-christmas-05-25
 title The Hidden Candy Cane in the Town Hall
@@ -1031,11 +1028,8 @@ clue V is line row h
 clue D offset B -2 *
 clue B is col 4
 clue C is beside s
-extra V is not border
 extra D is line row v
-extra D is areacorner
 extra B is line row s
-extra C is line col s
 extra C is line col z
 solution S=1:1:5 V=1:3:2 D=1:2:1 B=1:4:4 C=1:6:3 ?=1:5:6
 ''',
@@ -1045,7 +1039,7 @@ solution S=1:1:5 V=1:3:2 D=1:2:1 B=1:4:4 C=1:6:3 ?=1:5:6
     id: 'book-christmas-06-26',
     tier: 'normal',
     size: '6x6',
-    sha256: 'd55694394572158c4765bb830b75b104392439c416f05426bcef7c4144027dcc',
+    sha256: 'd199973af950d46189da5872c47f72e643c178a31cc0233193ed065742c84f3c',
     text: '''
 case book-christmas-06-26
 title The Secret Snow Globe in the Coffee House
@@ -1089,9 +1083,7 @@ extra D is in B
 extra N is line row h
 extra N only beside h
 extra J is in D
-extra V is border
 extra V is col 1
-extra P is line col g
 extra P is not border
 solution D=1:6:3 N=1:3:2 J=1:1:4 V=1:2:1 P=1:4:5 ?=1:5:6
 ''',
@@ -1151,7 +1143,7 @@ solution N=1:2:2 J=1:3:5 V=1:6:1 B=1:5:6 P=1:1:4 ?=1:4:3
     id: 'book-christmas-06-28',
     tier: 'normal',
     size: '7x7',
-    sha256: '70d1db6436994c123008329cadb4c456ca587c50cd767d2e69dd2b765f2e64e8',
+    sha256: '98586e10ffd7350f76960e1802d694e5cacc3f5b2a1fde1ee3b9bcf0f2844556',
     text: '''
 case book-christmas-06-28
 title The Hidden Wreath in the Avenue
@@ -1199,13 +1191,9 @@ clue D is not on p
 clue G is on a
 clue P alone
 clue P is line row g
-extra V is line col i
-extra V is in B
-extra B is line col r
 extra B is border
 extra J is line row i
 extra D is col 4
-extra D is in A
 extra P is in F
 solution V=1:4:2 B=1:1:7 J=1:7:6 D=1:3:4 G=1:2:3 P=1:5:1 ?=1:6:5
 ''',
@@ -1273,7 +1261,7 @@ solution P=1:4:1 G=1:5:3 J=1:7:2 M=1:6:6 D=1:1:4 S=1:3:7 ?=1:2:5
     id: 'book-christmas-06-30',
     tier: 'hard',
     size: '7x7',
-    sha256: 'bb9567aeefda6e975f5cac1f24d6750ac058e8ed2d225717b8305d91727bcf4f',
+    sha256: 'f0e0b4001469d06043322251a2ec6beebb394c7f5d106e83abbc5c9c7c3edaae',
     text: '''
 case book-christmas-06-30
 title The Hidden Toy Drum in the Rooftop Garden
@@ -1325,7 +1313,6 @@ extra M is in D|F
 extra G is in A|B
 extra J is line row y
 extra J is not border
-extra D is in B|F
 extra D is in F
 solution M=1:2:2 G=1:7:3 J=1:6:5 D=1:4:6 P=1:1:7 F=1:5:1 ?=1:3:4
 ''',
@@ -1386,7 +1373,7 @@ solution D=1:3:6 T=1:6:4 J=1:4:3 S=1:2:2 G=1:5:5 ?=1:1:1
     id: 'book-christmas-07-32',
     tier: 'normal',
     size: '6x6',
-    sha256: '561a20ba87e64242e12e50a225a1dfd0b24096732790e9c26f1efa3e81fbb4af',
+    sha256: '533f988099c522f46fd5d8a6bb5f435e0963c6a129bc08b042d54aa2729e871c',
     text: '''
 case book-christmas-07-32
 title The Secret Star in the Sun Terrace
@@ -1423,7 +1410,6 @@ clue B only beside n
 clue V offset B 3 *
 clue J is line col j
 clue T is not beside j
-extra V is not border
 extra V is beside p
 extra J is line row j
 extra T is line row m
@@ -1436,7 +1422,7 @@ solution M=1:3:2 B=1:2:6 V=1:5:3 J=1:1:5 T=1:6:4 ?=1:4:1
     id: 'book-christmas-07-33',
     tier: 'normal',
     size: '7x7',
-    sha256: '1bc5fad6e88120d6e00b6ec5e9c76ddcde2a9b9fab387229d23a94e71d12c574',
+    sha256: 'f8e43bfb1b4e36f985c276c3242dfa4fd3c4cee23881f531a1d26ab96615064a',
     text: '''
 case book-christmas-07-33
 title The Secret Sleigh Bell in the Pine Forest
@@ -1484,7 +1470,6 @@ extra F is in A
 extra F is line row w
 extra P is not border
 extra D is beside j
-extra C is border
 solution J=1:4:1 V=1:2:6 F=1:3:7 P=1:5:3 D=1:6:2 C=1:7:5 ?=1:1:4
 ''',
   ),
@@ -1612,7 +1597,7 @@ solution T=1:3:6 F=1:6:2 N=1:7:5 D=1:2:4 G=1:1:7 J=1:5:3 ?=1:4:1
     id: 'book-christmas-08-36',
     tier: 'normal',
     size: '6x6',
-    sha256: '57b2b1e67ca8d82356121a810907dce8a8c44acc3d7eb7b31d3cacf2e5a680d1',
+    sha256: 'df3bcadb4dc433d35f3d6d6b3f082e9ff05b5c7c77936be818e0a00890089658',
     text: '''
 case book-christmas-08-36
 title The Secret Snow Globe in the Fishing Hut
@@ -1651,9 +1636,7 @@ clue D alone
 clue N only on b
 clue B is front window
 extra M is in E
-extra P is areacorner
 extra P is not border
-extra D is in A
 extra D is beside i
 solution M=1:2:1 P=1:4:2 D=1:1:5 N=1:3:3 B=1:6:4 ?=1:5:6
 ''',
@@ -1714,7 +1697,7 @@ solution D=1:1:1 T=1:3:4 J=1:5:3 S=1:2:5 N=1:6:6 ?=1:4:2
     id: 'book-christmas-08-38',
     tier: 'normal',
     size: '7x7',
-    sha256: 'eeab246bba725b5ffd9ba9bef92732717664549d7ba6a98aa46f2e7769ae03f1',
+    sha256: 'dea4bc47e601316a86cc26079c3b4f15a5d3ce84ae678cfbb80c1bf33598f0d6',
     text: '''
 case book-christmas-08-38
 title The Secret Wreath in the Island
@@ -1760,7 +1743,6 @@ clue D is not in B
 clue F is not on x
 extra C is line row c
 extra V is line row x
-extra D only beside x
 extra D is col 1
 extra F is beside r
 extra F is col 7
@@ -1889,7 +1871,7 @@ solution G=1:5:4 C=1:4:7 J=1:6:2 V=1:3:3 M=1:7:1 S=1:1:5 ?=1:2:6
     id: 'book-christmas-09-41',
     tier: 'hard',
     size: '7x7',
-    sha256: '2e1b1f52a16bd47dd8270bf3c5e7449de4400af7bbea3925d7a80f9277b82ff3',
+    sha256: '0b30b91a027bc78f23522ef64b43d2ed6440867d359c28080babe8a5385b15e6',
     text: '''
 case book-christmas-09-41
 title The Forgotten Present in the Bathroom
@@ -1931,11 +1913,9 @@ clue P offset J * 1
 clue P is row 2
 clue T is on a
 clue D is col 4
-extra B is in D|F
 extra B is in A|F
 extra M is border
 extra P is in C|F
-extra D is in F
 extra D is not border
 solution J=1:6:5 B=1:5:3 M=1:1:2 P=1:2:6 T=1:7:1 D=1:4:4 ?=1:3:7
 ''',
@@ -1945,7 +1925,7 @@ solution J=1:6:5 B=1:5:3 M=1:1:2 P=1:2:6 T=1:7:1 D=1:4:4 ?=1:3:7
     id: 'book-christmas-09-42',
     tier: 'hard',
     size: '7x7',
-    sha256: 'ec57d01124e74e8eaff62ad3048fa4d639aff4bd94260883305f2c5401c6f737',
+    sha256: 'b33921ebad2630fe2f987ebf56d771139e84cf41108eff2af98ccff7dc755a25',
     text: '''
 case book-christmas-09-42
 title The Forgotten Star in the Garage
@@ -1991,13 +1971,10 @@ clue F alone
 clue F is line row c
 clue N is line col 8
 extra C is beside a
-extra V is in D|F
 extra V is in A|D
-extra M is in A|F
 extra M is in A|B
 extra S is in A|C
 extra S is in C|E
-extra F is in B|D
 extra N is areacorner
 extra N is in D
 solution C=1:3:2 V=1:4:3 M=1:1:6 S=1:7:4 F=1:2:5 N=1:6:1 ?=1:5:7
@@ -2008,7 +1985,7 @@ solution C=1:3:2 V=1:4:3 M=1:1:6 S=1:7:4 F=1:2:5 N=1:6:1 ?=1:5:7
     id: 'book-christmas-09-43',
     tier: 'hard',
     size: '8x8',
-    sha256: '2904345cc8f4bf7fa58daa9d1a2cb08cadad812453f1f88feb485ffed4e4e072',
+    sha256: '4800204562f93d1503d0f127a37ffcb179aaf12af9aa3547f1f486254a52c6bf',
     text: '''
 case book-christmas-09-43
 title The Forgotten Sleigh Bell in the Snowy Garden
@@ -2062,14 +2039,12 @@ clue D with V
 clue D is not border
 clue F dir M -1 -1
 clue F is line col k
-extra M is in B|E
 extra M is in E
 extra G is line row i
 extra G is col 1
 extra V is line row z
 extra V is border
 extra D is line col a
-extra F is in C|G
 solution M=1:8:7 G=1:5:1 V=1:2:8 T=1:6:4 P=1:1:2 D=1:3:6 F=1:4:5 ?=1:7:3
 ''',
   ),
@@ -2078,7 +2053,7 @@ solution M=1:8:7 G=1:5:1 V=1:2:8 T=1:6:4 P=1:1:2 D=1:3:6 F=1:4:5 ?=1:7:3
     id: 'book-christmas-09-44',
     tier: 'hard',
     size: '8x8',
-    sha256: 'c25897fca90d7e6b9dda0f1758ebf8341371f0bc1f7345700c08bf2811191d74',
+    sha256: '0336b13732828ad960bcfd55ed58a2f408f845c639fb9a4d661a333ecb50dbd8',
     text: '''
 case book-christmas-09-44
 title The Forgotten Mitten in the Bathroom
@@ -2129,16 +2104,12 @@ clue V is beside 8
 clue B is not beside 8
 clue B is col 4
 extra D is line col p
-extra D is in D
 extra P is in E|F
 extra P is in C|F
 extra J is line col z
 extra J only beside f
 extra F is line col 8
-extra F is in C|G
-extra V is in A|D
 extra V is line row 8
-extra B is in C|D
 solution M=1:7:6 D=1:2:5 P=1:6:1 J=1:5:7 F=1:1:8 V=1:4:2 B=1:3:4 ?=1:8:3
 ''',
   ),
@@ -2147,7 +2118,7 @@ solution M=1:7:6 D=1:2:5 P=1:6:1 J=1:5:7 F=1:1:8 V=1:4:2 B=1:3:4 ?=1:8:3
     id: 'book-christmas-09-45',
     tier: 'expert',
     size: '8x8',
-    sha256: 'f3b5d66c069d3b1e1d297d8e81e9d47b73a99ceb5db33d83b5b16746e949da6b',
+    sha256: '3c9e333dce880f263992c42a33d37645375c16d3a414c5ce953ee9a9fa32027e',
     text: '''
 case book-christmas-09-45
 title The Forgotten Candy Cane in the Bedroom
@@ -2206,16 +2177,11 @@ clue G is row 7
 clue * count 2 on r
 extra J is line row p
 extra F is sees r
-extra F is in A|B
-extra T is in B|F
 extra T is in F
 extra N is in A|F
 extra N is areacorner
 extra D is in D|G
-extra D is not sees o
-extra V is beside 3
 extra V is line col b
-extra G is in D|E
 extra G is beside n
 solution J=1:4:8 F=1:3:7 T=1:5:4 N=1:1:1 D=1:6:2 V=1:2:6 G=1:7:5 ?=1:8:3
 ''',
@@ -2225,7 +2191,7 @@ solution J=1:4:8 F=1:3:7 T=1:5:4 N=1:1:1 D=1:6:2 V=1:2:6 G=1:7:5 ?=1:8:3
     id: 'book-christmas-10-46',
     tier: 'hard',
     size: '7x7',
-    sha256: 'db844d84692392e36c7571619847ff0e1b788ee374b48e909e7c588e11a7b573',
+    sha256: '4c7c2a8c82d982b1d852b79a3ec6585b1ac1e8c86f5959c9977564e46c2d8349',
     text: '''
 case book-christmas-10-46
 title The Old Snow Globe in the First Class
@@ -2273,7 +2239,6 @@ extra N is in D|E
 extra P is line row l
 extra G is in C|F
 extra J is in B|D
-extra S is in E|F
 extra S is line col c
 solution N=1:1:4 P=1:7:6 M=1:4:3 G=1:3:1 J=1:6:5 S=1:5:7 ?=1:2:2
 ''',
@@ -2283,7 +2248,7 @@ solution N=1:1:4 P=1:7:6 M=1:4:3 G=1:3:1 J=1:6:5 S=1:5:7 ?=1:2:2
     id: 'book-christmas-10-47',
     tier: 'hard',
     size: '7x7',
-    sha256: '828ea821acb11e397fdfb5dc8f83c23dd10b90a8a036c9255dbbff077cab041b',
+    sha256: 'f3f5793016222c0fa62391ffbedbf24081397bfb25a301250a89bcaf01472f38',
     text: '''
 case book-christmas-10-47
 title The Forgotten Stocking in the Engine
@@ -2333,9 +2298,7 @@ clue N is in B|D
 clue P is line col t
 clue T is beside i
 clue T others any 1
-extra J is in D
 extra J is line row y
-extra N is in B|F
 extra N only beside b
 extra P is border
 solution J=1:1:4 M=1:2:1 G=1:5:7 N=1:3:3 P=1:7:2 T=1:4:5 ?=1:6:6
@@ -2346,7 +2309,7 @@ solution J=1:1:4 M=1:2:1 G=1:5:7 N=1:3:3 P=1:7:2 T=1:4:5 ?=1:6:6
     id: 'book-christmas-10-48',
     tier: 'hard',
     size: '8x8',
-    sha256: '5a4de4b8972b00e4a80a990901470f04b5216294500b1423341c4271f6c79aa3',
+    sha256: '5ad18e272db6308988aba1116932da4cd46b83229bce0e98d7103fd2b1e4cea7',
     text: '''
 case book-christmas-10-48
 title The Forgotten Wreath in the Luggage Car
@@ -2397,7 +2360,6 @@ clue M is beside v
 clue T dir P 0 -1
 clue N with S
 extra J is in A|C
-extra S is col 7
 extra S is not border
 extra M is line col n
 extra T is border
@@ -2412,10 +2374,10 @@ solution G=1:8:2 J=1:2:8 S=1:3:7 P=1:5:4 M=1:7:1 T=1:1:3 N=1:4:6 ?=1:6:5
     id: 'book-christmas-10-49',
     tier: 'hard',
     size: '8x8',
-    sha256: '5817e11f6ed7618819ff98c11d1b9f90a7e49aebca29c96ceb107073aa667a4e',
+    sha256: 'db96fdde2cf096c2614fd084751f3733a96e12ca4a3b2278171d5b1ad6f2a72e',
     text: '''
 case book-christmas-10-49
-title The Forgotten Toy Train in the Sleeper
+title The Forgotten Toy Train in the Second Class
 setting snowtrain
 lost toy_train
 area A Dining Car
@@ -2466,7 +2428,6 @@ extra M is in B|C
 extra S is line row y
 extra T is in A|B
 extra T is beside l
-extra P is in B|E
 extra P is in E
 extra J is line row z
 extra J is in C|E
@@ -2478,7 +2439,7 @@ solution G=1:5:6 M=1:3:2 S=1:4:5 N=1:1:3 T=1:2:1 P=1:7:4 J=1:6:7 ?=1:8:8
     id: 'book-christmas-10-50',
     tier: 'expert',
     size: '8x8',
-    sha256: '849db445663f4072db53f3a4647fde4050514c778ee0f4852be6fbffda52a652',
+    sha256: 'b4ab0e731438d5b408e2a1d331dbda9b7cca754cf300a2703a21989881158f10',
     text: '''
 case book-christmas-10-50
 title The Forgotten Toy Drum in the Sleeper
@@ -2533,11 +2494,9 @@ clue G dir N -1 1
 clue G is not sees y
 clue * count 0 on y
 extra S is not sees d
-extra P is not sees z
 extra P only beside d
 extra J is col 8
 extra T is col 5
-extra N is not sees i
 extra N is in B|E
 extra G is line row h
 solution S=1:4:4 P=1:5:1 J=1:6:8 T=1:8:5 M=1:7:3 N=1:2:2 G=1:1:7 ?=1:3:6
@@ -2615,7 +2574,7 @@ solution S=1:8:5 J=1:3:7 T=1:7:4 B=1:2:6 D=1:5:1 G=1:4:8 N=1:1:2 ?=1:6:3
     id: 'book-christmas-11-52',
     tier: 'expert',
     size: '8x8',
-    sha256: '32045e7cb87286b369a352bd68972ccfbe385555ff6ff9f45948558eeca172b5',
+    sha256: '1b7848a1a647313cb023dbbc4851426e8540a6981f2233aaa005ada69debfc0f',
     text: '''
 case book-christmas-11-52
 title The Old Star in the Playground
@@ -2668,14 +2627,11 @@ clue T is not on f
 clue D dist G 10
 clue D offset C * -2
 clue G is in A|E
-extra C is in D|F
 extra C is not sees e
-extra B is in A
 extra B is on v
 extra T is line col p
 extra T is not sees d
 extra D is not sees w
-extra G is in B|E
 extra G is line col t
 solution M=1:4:4 P=1:2:2 C=1:8:7 B=1:3:8 T=1:5:6 D=1:1:5 G=1:7:1 ?=1:6:3
 ''',
@@ -2741,7 +2697,7 @@ solution B=1:6:4 D=1:3:6 S=1:2:2 G=1:7:3 J=1:4:7 F=1:5:1 ?=1:1:5
     id: 'book-christmas-11-54',
     tier: 'expert',
     size: '9x9',
-    sha256: '8026086420a00c2001b7430c0f906e91884183eec830b529cbbc5f2d1ee6f83a',
+    sha256: '420f0c125fd0ea25eb67291e8bda7eed9303e516735ef3884a4fd0ca3c2a08e7',
     text: '''
 case book-christmas-11-54
 title The Old Mitten in the Snowy Path
@@ -2798,13 +2754,10 @@ clue P dir N -1 0
 clue * count 2 on n
 extra C is not sees l
 extra C is not sees e
-extra M is not sees k
 extra M is in A|E
-extra T is not border
 extra T is line col e
 extra D is sees m
 extra D is sees d
-extra N is not sees c
 extra N is in A|C
 extra B is row 3
 extra P is line row m
@@ -2817,7 +2770,7 @@ solution C=1:2:9 M=1:1:7 T=1:7:3 J=1:4:1 D=1:6:5 N=1:9:2 B=1:3:6 P=1:8:4 ?=1:5:8
     id: 'book-christmas-11-55',
     tier: 'expert',
     size: '9x9',
-    sha256: '1eb2546eddaa15a6350788624135d31948501f37468fe9fd0ccb8857c46d7d4b',
+    sha256: 'b8b24d9b5516c8ee00771ed2e962cf75957d5e40e8a7278a3338c7ee4a6a4008',
     text: '''
 case book-christmas-11-55
 title The Old Candy Cane in the Cafe
@@ -2873,13 +2826,10 @@ clue P is line col w
 clue D is col 7
 extra M is not sees n
 extra M is not sees t
-extra J is sees e
 extra J only beside e
 extra T is row 7
-extra V is in B|F
 extra V is in A|B
 extra P is line col t
-extra D is line col c
 extra D is in B|C
 solution M=1:9:4 J=1:1:3 C=1:5:1 T=1:7:2 G=1:8:9 V=1:4:6 P=1:3:5 D=1:2:7 ?=1:6:8
 ''',
@@ -2889,7 +2839,7 @@ solution M=1:9:4 J=1:1:3 C=1:5:1 T=1:7:2 G=1:8:9 V=1:4:6 P=1:3:5 D=1:2:7 ?=1:6:8
     id: 'book-christmas-12-56',
     tier: 'expert',
     size: '8x8',
-    sha256: '604980e2015f15dbc8343c3b7dcca8c53d2f8b6486b497290c0d9d5832f89b26',
+    sha256: 'eec1a73a02fda6303d48fb46fbd3d64752800d4cd312e837efd790c2e194117a',
     text: '''
 case book-christmas-12-56
 title The Old Snow Globe in the Gym
@@ -2950,10 +2900,7 @@ extra G is in C|D
 extra S is line row w
 extra S is border
 extra M is in A|E
-extra N is not sees w
 extra N is sees m
-extra F is not sees o
-extra F is in E|F
 extra V is row 2
 extra V is line col c
 extra C is line row x
@@ -2966,7 +2913,7 @@ solution G=1:5:6 S=1:8:2 M=1:6:1 N=1:4:3 F=1:1:4 V=1:2:5 C=1:3:8 ?=1:7:7
     id: 'book-christmas-12-57',
     tier: 'expert',
     size: '8x8',
-    sha256: 'dd36a1dd302adea2bd9603620302f9b503ef0c2226e3316eb1bb78e86fe38203',
+    sha256: 'b0091dc6162e05043a809943119d6b5a6371f87e4115451f3f7245efc4f13b01',
     text: '''
 case book-christmas-12-57
 title The Old Stocking in the Hall
@@ -3018,14 +2965,10 @@ clue F is not beside q
 extra G is not sees h
 extra G is not sees s
 extra P only beside d
-extra S is not sees m
 extra S is line col i
-extra C is in A|F
-extra C is in D|F
 extra N is beside s
 extra N is beside v
 extra F is row 6
-extra F is in C|F
 solution G=1:8:3 P=1:7:1 S=1:4:8 C=1:5:4 N=1:3:2 T=1:2:5 F=1:6:6 ?=1:1:7
 ''',
   ),
@@ -3034,57 +2977,60 @@ solution G=1:8:3 P=1:7:1 S=1:4:8 C=1:5:4 N=1:3:2 T=1:2:5 F=1:6:6 ?=1:1:7
     id: 'book-christmas-12-58',
     tier: 'expert',
     size: '7x7',
-    sha256: 'c48d281d13f1985a7398d050d60dad371ebafde21675977ae06d762fc908cf01',
+    sha256: 'b0b58648d0e92d6e077c364160765e69fee3a96ec49d31f54cb1896b30547e47',
     text: '''
 case book-christmas-12-58
 title The Old Wreath in the Library
 setting school_xmas
 lost wreath
 rule liar
-area A Gym
-area B Snowy Yard
-area C Classroom
+area A Hall
+area B Gym
+area C Snowy Yard
 area D Canteen
 area E Library
-area F Hall
-kind m sit mat
-kind b sit long bench
-kind x block pine tree
-kind d block desk
+area F Classroom
+kind a block clothes rack
+kind t block table
 kind c sit chair
-kind l block long table
-kind o block bookcase
+kind m sit mat
+kind z sit sledge
+kind i block bin
+kind u block serving counter
 kind q block bookshelf
+kind d block desk
 grid School 7 7
-B.. B.. Fq. Fq. F.. E.. E..
-B.. B.. F.. F.. F.. E.. E..
-B.. Bx. B.. F.. F.. F.. E..
-B.. B.. Fo4 Fo4 Am. Eo3 Eo3
-B.. B.. B.. A.. A.. A.. D..
-Bb1 Bb1 Bb1 A.. Am. Dc. D..
-Bx. B.. B.. Cc. Cd. Dl2 Dl2
-open School 3 3 E door
-open School 4 6 N door
-open School 5 6 E door
-open School 6 5 S door
-open School 7 5 E door
-person N Noel m
-person G Ginger m
-person J Juniper f
-person T Tinsel m
+A.. At. Ac. At. A.. A.. A..
+Aa1 Ac. A.. Fc. A.. A.. A..
+Aa1 A.. A.. Fd. Ci. C.. Cz.
+A.. B.. D.. C.. C.. C.. C..
+Bm. B.. D.. C.. C.. Ci. C..
+Bm. B.. Du2 Du2 C.. C.. C..
+Eq. E.. C.. C.. C.. C.. Cz.
+open School 3 2 S door
+open School 3 3 S door
+open School 7 3 N door
+open School 6 2 S door
+open School 7 3 W door
+open School 7 1 S window
 person B Blitzen m
-person S Santa m
+person F Frosty m
+person J Juniper f
+person N Noel m
+person T Tinsel m
+person G Ginger m
 silent ? Wreath m
-barred animals B A C D E F off m b c
-clue N is sees c
-clue G offset B * 1
-clue J is row 3
-clue T is in A|C
-clue T is in B|C
-clue B is beside c
-clue B is not border
-clue S is line row m
-solution N=1:6:7 G=1:5:3 J=1:3:6 T=1:7:4 B=1:2:2 S=1:4:1 ?=1:1:5
+barred animals B A B D E F off c m z
+barred outdoors F A B D E F
+clue B offset T * -1
+clue F offset B * 3
+clue J is beside u
+clue J is not sees c
+clue N is sees u
+clue T is row 6
+clue G is in A|F
+clue * count 0 on c
+solution B=1:7:4 F=1:3:7 J=1:5:1 N=1:2:3 T=1:6:5 G=1:1:6 ?=1:4:2
 ''',
   ),
   FrozenBookCase(
@@ -3092,7 +3038,7 @@ solution N=1:6:7 G=1:5:3 J=1:3:6 T=1:7:4 B=1:2:2 S=1:4:1 ?=1:1:5
     id: 'book-christmas-12-59',
     tier: 'expert',
     size: '9x9',
-    sha256: 'c28a7d6370676319f8d611019d6de400c9b5073c3af7381d2cdb849b8765e011',
+    sha256: '16a8359f7ef095653ed6aaaec78b3e6cfb24caa129942ccf9ec45152f83afdfe',
     text: '''
 case book-christmas-12-59
 title The Old Toy Train in the Snowy Yard
@@ -3152,7 +3098,6 @@ extra C is not border
 extra C is line col h
 extra G is in B|E
 extra G is line col l
-extra M is sees k
 extra M is sees e
 extra T is in B
 extra B is sees h
@@ -3167,7 +3112,7 @@ solution P=1:5:5 S=1:2:2 C=1:4:8 G=1:6:3 M=1:7:4 T=1:9:7 B=1:3:9 N=1:1:1 ?=1:8:6
     id: 'book-christmas-12-60',
     tier: 'expert',
     size: '9x9',
-    sha256: '08e4c24fc3953b392985699e0c4d33ffba2bf0a9c65439921adc710ff447e0c5',
+    sha256: '37bdd57c3cd42bb65e4144df07944bb6d69b16431d768dcfaaa97dc7334eea13',
     text: '''
 case book-christmas-12-60
 title The Old Toy Drum in the Canteen
@@ -3228,7 +3173,6 @@ clue D alonewith V B
 extra S is not sees e
 extra S is line row e
 extra V is not sees z
-extra V is in C|F
 extra T is in B|D
 extra J is line col c
 extra J is line col z

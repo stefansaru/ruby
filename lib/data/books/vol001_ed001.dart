@@ -958,7 +958,7 @@ solution A=1:6:5 B=1:3:6 C=1:2:3 D=1:1:1 E=1:5:4 V=1:4:2
     id: 'book-detective-05-25',
     tier: 'normal',
     size: '6x6',
-    sha256: '748e98b40695c8243920d7c75d694685ce77e1a22c80e1ce63c0f9d7612eee10',
+    sha256: '98fdaa0964512bc04d29cb37653e51bbeec59cab9d9670c12ba4aacf304b293b',
     text: '''
 case book-detective-05-25
 title The Hidden Pocket Watch in the Yard
@@ -998,7 +998,6 @@ extra A is col 6
 extra C is row 2
 extra D is areacorner
 extra D is in E
-extra E is not border
 extra E is line col u
 solution A=1:3:6 B=1:4:4 C=1:2:2 D=1:1:1 E=1:5:5 V=1:6:3
 ''',
@@ -1161,7 +1160,7 @@ solution A=1:6:3 B=1:4:1 C=1:7:2 D=1:3:5 E=1:5:4 F=1:1:7 V=1:2:6
     id: 'book-detective-06-29',
     tier: 'normal',
     size: '7x7',
-    sha256: '2e83e219989d0bf254085ee3fc2a7fa70e7c861312ff4ee41d5e23beb7fc0afd',
+    sha256: 'f65d5d9ec162cfce745ffe5ccb95f575730b30be57dbf3f86331f80e6912c537',
     text: '''
 case book-detective-06-29
 title The Hidden Key in the Gym
@@ -1206,9 +1205,7 @@ extra A is row 2
 extra C is line col i
 extra C is areacorner
 extra D is line col o
-extra E is line col c
 extra E is col 2
-extra F is line col l
 extra F is col 3
 solution A=1:2:4 B=1:5:7 C=1:7:6 D=1:6:5 E=1:3:2 F=1:1:3 V=1:4:1
 ''',
@@ -1378,7 +1375,7 @@ solution A=1:2:1 B=1:5:4 C=1:6:3 D=1:1:6 E=1:3:2 V=1:4:5
     id: 'book-detective-07-33',
     tier: 'normal',
     size: '7x7',
-    sha256: '20e4b61909b63d2f03294434b6c353f3d3e7262c716dfe2d2370ac501f37008f',
+    sha256: 'bc8a57c47ad1a3554908128488713b17fff71d9577b307ec98ec86952b54e307',
     text: '''
 case book-detective-07-33
 title The Secret Necklace in the First Class
@@ -1422,7 +1419,6 @@ clue E is corner
 clue F is on c
 extra A is in D
 extra A is row 2
-extra B is not border
 extra B is line col i
 extra C is in C
 extra D is col 3
@@ -1598,7 +1594,7 @@ solution A=1:6:2 B=1:1:5 C=1:4:3 D=1:3:1 E=1:5:6 V=1:2:4
     id: 'book-detective-08-37',
     tier: 'normal',
     size: '6x6',
-    sha256: 'a37bb0cda279d0974ca055c928d3611b899649c6386b8adbeecc2bdbc7f63c85',
+    sha256: '216193ba3ee8ab6c98f2cb4064bec25c82843f6ea42265649fcb2e5e784ce0cd',
     text: '''
 case book-detective-08-37
 title The Secret Gold Coin in the Bridge
@@ -1631,11 +1627,9 @@ clue B with D
 clue C is beside x
 clue D offset B 3 *
 clue E is on p
-extra A is line col b
 extra A is in A
 extra B is line row p
 extra B is line row x
-extra D is areacorner
 extra D is line row b
 solution A=1:1:4 B=1:3:5 C=1:2:3 D=1:6:6 E=1:4:2 V=1:5:1
 ''',
@@ -1645,7 +1639,7 @@ solution A=1:1:4 B=1:3:5 C=1:2:3 D=1:6:6 E=1:4:2 V=1:5:1
     id: 'book-detective-08-38',
     tier: 'normal',
     size: '7x7',
-    sha256: '4f0daf04541d95f58126aa30d9aa1ec236836cba556456966533062889e0afcc',
+    sha256: 'caf732c35dfa7631eb09a22961b489940b2c245c403aab8c4bb2fbe5a9cab9ea',
     text: '''
 case book-detective-08-38
 title The Secret Diamond Ring in the Bridge
@@ -1690,7 +1684,6 @@ clue F with D
 clue F is row 5
 extra A is line row p
 extra C only beside x
-extra D is line col p
 extra D is line row e
 extra E is line row y
 extra F is line row b
@@ -1999,7 +1992,7 @@ solution A=1:2:2 B=1:7:8 C=1:8:1 D=1:3:3 E=1:4:4 F=1:6:6 G=1:5:5 V=1:1:7
     id: 'book-detective-09-44',
     tier: 'hard',
     size: '8x8',
-    sha256: 'ff1a52d1851f9db0208e1050d32d5cadc1f550b71d73e74fe790dbb3ebf3c8b3',
+    sha256: 'bdef68952436cc668c23ec4113093fbfad9ea53a18d02f4d3706cc5b0a95bbe1',
     text: '''
 case book-detective-09-44
 title The Forgotten Crown in the Field
@@ -2046,12 +2039,10 @@ clue F is line col n
 clue G is not border
 clue G is row 3
 clue * count 1 on p
-extra A is in B|E
 extra A is row 6
 extra B is line col p
 extra C is border
 extra C is in B
-extra E is beside r
 extra E is col 1
 extra F is in A|C
 extra G is in C|D
@@ -2063,7 +2054,7 @@ solution A=1:6:6 B=1:7:5 C=1:8:2 D=1:4:8 E=1:2:1 F=1:1:4 G=1:3:7 V=1:5:3
     id: 'book-detective-09-45',
     tier: 'expert',
     size: '8x8',
-    sha256: '0bc152a001a88047fa303f4531629caf2acda8728a36ecead0081539e306e585',
+    sha256: '7b6791f99deddf38249cccb7a57edc4e3bde222023c2fc35884e6aa3cfd3295e',
     text: '''
 case book-detective-09-45
 title The Forgotten Pocket Watch in the Kitchen
@@ -2112,7 +2103,6 @@ clue G is line col v
 clue * count 1 on x
 extra A is beside i
 extra C is in B|D
-extra D is in D
 extra D is beside r
 extra E is not sees v
 extra E is not sees i
@@ -2126,7 +2116,7 @@ solution A=1:7:2 B=1:8:6 C=1:3:7 D=1:2:5 E=1:1:4 F=1:5:8 G=1:4:1 V=1:6:3
     id: 'book-detective-10-46',
     tier: 'hard',
     size: '7x7',
-    sha256: 'de3eaaf47003382f42ebd1383ff2db5347f8f8d0010221f9616ad83e31406670',
+    sha256: '768d2b3b243bea2f6128ea58f3c496aae273ba7e8aea584803ec3d19469bdee1',
     text: '''
 case book-detective-10-46
 title The Forgotten Painting in the Garden
@@ -2172,7 +2162,6 @@ clue F is row 5
 clue F is line col h
 clue * count 0 on a
 extra A is in A|C
-extra B is in B|D
 extra B is in D
 extra D is row 7
 extra E is line col a
@@ -2184,7 +2173,7 @@ solution A=1:6:7 B=1:1:3 C=1:2:6 D=1:7:1 E=1:4:5 F=1:5:4 V=1:3:2
     id: 'book-detective-10-47',
     tier: 'hard',
     size: '7x7',
-    sha256: '1902f6ffdafc059f5a04053b3e6a4200cc88dbac248cc65376b8e9f9cbeb5b19',
+    sha256: 'd19fa24486a4b13f391112e6f9faad7d4b63061c57416b67654d9252f0560924',
     text: '''
 case book-detective-10-47
 title The Forgotten Gold Coin in the Lobby
@@ -2227,7 +2216,6 @@ clue E notwith B
 clue F only beside z
 extra C is in E
 extra C is row 2
-extra D is in B
 extra D is line row p
 extra E is areacorner
 extra F is line row b
@@ -2239,7 +2227,7 @@ solution A=1:4:4 B=1:5:7 C=1:2:5 D=1:1:2 E=1:3:3 F=1:6:1 V=1:7:6
     id: 'book-detective-10-48',
     tier: 'hard',
     size: '8x8',
-    sha256: 'f6ce51c40355ea1ed62700e23ef9aa38e2cf7969815e1dc84f8e859dca1d607e',
+    sha256: '43c5275d6146717ed477bda632f6a78d11cd57b754123eb5adf1f93e60fca80a',
     text: '''
 case book-detective-10-48
 title The Forgotten Diamond Ring in the Garden
@@ -2288,7 +2276,6 @@ clue G offset B -1 *
 clue * group scarf border
 extra A is in B|C
 extra B is line col c
-extra C is in A|B
 extra C is line col p
 extra D is in C|D
 extra D is not border
@@ -2303,7 +2290,7 @@ solution A=1:6:5 B=1:2:6 C=1:8:4 D=1:5:7 E=1:7:2 F=1:3:1 G=1:1:8 V=1:4:3
     id: 'book-detective-10-49',
     tier: 'hard',
     size: '8x8',
-    sha256: '7c5cebe51677455efdeeb004fa2681cdfd0d77c601f69cf5df453b6fcc65edb4',
+    sha256: 'b2ebd8d0465872ced17360787ac6dcb2ef149258f38520871383cb4ed8c4397f',
     text: '''
 case book-detective-10-49
 title The Forgotten Key in the Lobby
@@ -2355,7 +2342,6 @@ extra C is line row h
 extra D is in A
 extra E is areacorner
 extra E is in C|D
-extra F is in E|F
 extra F is in F
 extra G is in A|C
 extra G is in A|G
@@ -2367,7 +2353,7 @@ solution A=1:7:1 B=1:4:3 C=1:6:5 D=1:1:6 E=1:5:8 F=1:3:7 G=1:2:4 V=1:8:2
     id: 'book-detective-10-50',
     tier: 'expert',
     size: '8x8',
-    sha256: 'f2ec253458485734eb1d9df54ebe22b0d9d4db3c57bcd3d9946062dce635d8ba',
+    sha256: '70f2fc10c623c39912e359fdac5454aa05394f097b385a946b97baafef73c126',
     text: '''
 case book-detective-10-50
 title The Forgotten Piggy Bank in the Suite
@@ -2415,9 +2401,7 @@ clue F with G
 clue G offset C 2 *
 clue G dir E 0 1
 clue * more G C
-extra B is not sees t
 extra B is sees 4
-extra C is not sees o
 extra C is in B
 extra D is line row o
 extra D is in A|C
@@ -2433,7 +2417,7 @@ solution A=1:7:3 B=1:2:8 C=1:4:6 D=1:5:7 E=1:1:1 F=1:8:4 G=1:6:2 V=1:3:5
     id: 'book-detective-11-51',
     tier: 'expert',
     size: '8x8',
-    sha256: 'acbb0a0a1cc3c463bf2266a85aa24def621edaf9f77e00bfa30e05f485741cdf',
+    sha256: 'cb8edfd4dd9391a1ac00e463f0f284c11f08eace170cdbb57a4bed9be5b4dc49',
     text: '''
 case book-detective-11-51
 title The Old Ruby in the Cafe
@@ -2487,7 +2471,6 @@ extra D is beside z
 extra E is col 3
 extra F is in A|E
 extra F is in B|E
-extra G is line col l
 extra G is line col n
 solution A=1:1:4 B=1:7:8 C=1:2:6 D=1:6:1 E=1:4:3 F=1:5:2 G=1:8:5 V=1:3:7
 ''',
@@ -2497,7 +2480,7 @@ solution A=1:1:4 B=1:7:8 C=1:2:6 D=1:6:1 E=1:4:3 F=1:5:2 G=1:8:5 V=1:3:7
     id: 'book-detective-11-52',
     tier: 'expert',
     size: '8x8',
-    sha256: 'fc0b05a27c2b7881ad8514a521da6eb5287b4f94d838909df34d43cba050a088',
+    sha256: 'abb804a67391040666cf87b1b25e970013c512c6396c3bdeac131016ca8c9205',
     text: '''
 case book-detective-11-52
 title The Old Wallet in the Path
@@ -2546,7 +2529,6 @@ clue E is beside e
 clue F is on w
 clue G is in E
 clue G is line col y
-extra A is line row w
 extra A is in B|C
 extra B is row 6
 extra B is in B|E
@@ -2617,7 +2599,7 @@ solution A=1:5:7 B=1:2:2 C=1:1:4 D=1:3:6 E=1:6:3 F=1:7:1 V=1:4:5
     id: 'book-detective-11-54',
     tier: 'expert',
     size: '9x9',
-    sha256: '9cd21843d693af5ac4902dc65ac7989c1abaf6bfeb8221f8926a945414bbbedf',
+    sha256: '1a1d4609ef373d467f1f292c16d5ff8de85a2eeab866a0dfc1430dc5ba0c50c2',
     text: '''
 case book-detective-11-54
 title The Old Crown in the Playground
@@ -2671,7 +2653,6 @@ clue G is row 4
 clue G is in F
 clue H is in A|B
 clue H is in A|E
-extra A is in C|F
 extra A is sees l
 extra B is line col l
 extra B is not sees w
@@ -2689,7 +2670,7 @@ solution A=1:5:4 B=1:2:8 C=1:6:7 D=1:7:3 E=1:1:2 F=1:3:6 G=1:4:5 H=1:8:9 V=1:9:1
     id: 'book-detective-11-55',
     tier: 'expert',
     size: '9x9',
-    sha256: '1d3e99a3a2ea3ef5e5c2908c00b6d7d2307afd4e6e16c363eb6446a6458dfc13',
+    sha256: 'd456158bdeaa7d7a991e8170b057a5f425dd5ece372e0bdcac5da5546fbb75be',
     text: '''
 case book-detective-11-55
 title The Old Pocket Watch in the Cafe
@@ -2746,7 +2727,6 @@ extra A is in C|D
 extra B is row 8
 extra D is beside l
 extra E is col 4
-extra F is not sees d
 extra F is sees n
 extra G is col 5
 extra H is in B|C
@@ -2759,7 +2739,7 @@ solution A=1:2:2 B=1:8:6 C=1:5:1 D=1:7:7 E=1:6:4 F=1:4:9 G=1:1:5 H=1:9:3 V=1:3:8
     id: 'book-detective-12-56',
     tier: 'expert',
     size: '8x8',
-    sha256: '2a941993c1b82cdd7a75393e1257b3ca452cd4ee1041f3f6aadde2bb56abb29f',
+    sha256: 'd9daca88cb9836548958c405f5803eeabf313df1a967bc5dd62ae53cacb5123b',
     text: '''
 case book-detective-12-56
 title The Old Painting in the Dino Room
@@ -2812,14 +2792,10 @@ clue F dist B 11
 clue G is sees l
 clue G offset E * -3
 clue G alonewith F
-extra A is in C|E
 extra A is in C
 extra B is beside u
-extra C is in D|F
 extra C is in B|F
-extra E is not sees u
 extra E is in D|E
-extra F is not sees d
 extra F is line row p
 solution A=1:2:6 B=1:7:8 C=1:6:3 D=1:8:4 E=1:5:5 F=1:3:1 G=1:1:2 V=1:4:7
 ''',
@@ -2829,7 +2805,7 @@ solution A=1:2:6 B=1:7:8 C=1:6:3 D=1:8:4 E=1:5:5 F=1:3:1 G=1:1:2 V=1:4:7
     id: 'book-detective-12-57',
     tier: 'expert',
     size: '8x8',
-    sha256: 'ef94f411d2847dd5c794019e50cb5a96d56b49e54430a3a4c3bbd4e7ce5c98b2',
+    sha256: 'db12b4bd7d7c54862575d5012f489de94464cfbb549d7e2e57f4e87b7e9d6029',
     text: '''
 case book-detective-12-57
 title The Old Gold Coin in the Gallery
@@ -2889,7 +2865,6 @@ extra B is not sees h
 extra C is not sees d
 extra C is not sees p
 extra D is sees p
-extra G is not sees o
 extra G is in B|C
 solution A=1:4:2 B=1:1:4 C=1:2:8 D=1:7:7 E=1:8:1 F=1:5:5 G=1:6:3 V=1:3:6
 ''',
@@ -3035,7 +3010,7 @@ solution A=1:5:9 B=1:4:3 C=1:1:2 D=1:6:4 E=1:8:7 F=1:7:8 G=1:2:6 H=1:9:1 V=1:3:5
     id: 'book-detective-12-60',
     tier: 'expert',
     size: '9x9',
-    sha256: '822a5c2a3645cfb6fc5c39faf633b6494246bbff3bb723140e287840bb7bf0da',
+    sha256: 'c810f8ffccc4866571412f27427f76c237e4cddb32c7385549565a26e6c7ac70',
     text: '''
 case book-detective-12-60
 title The Old Piggy Bank in the Cafe
@@ -3100,7 +3075,6 @@ extra D is sees p
 extra E is in A|B
 extra E is line row p
 extra G only beside u
-extra H is in A|C
 extra H is in C
 solution A=1:7:1 B=1:9:5 C=1:8:4 D=1:2:8 E=1:5:9 F=1:1:2 G=1:6:7 H=1:4:6 V=1:3:3
 ''',

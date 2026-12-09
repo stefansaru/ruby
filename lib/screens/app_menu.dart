@@ -288,17 +288,24 @@ class AppMenu extends StatelessWidget {
           ),
         ],
       );
-      // The rows with a tick are Material's list rows: dense on its side.
-      return dense
-          ? ListTileTheme(
-              data: const ListTileThemeData(
-                dense: true,
-                minVerticalPadding: 0,
-                visualDensity: VisualDensity(vertical: -4),
-              ),
-              child: button,
-            )
-          : button;
+      // The rows with a tick are Material's list rows: dense on its side,
+      // no taller than the others. Set on the Theme, which the menu's route
+      // carries (2026-12-09: a ListTileTheme round the button never reached
+      // the menu, the ticked rows stayed 48 pixels, and with the Book code
+      // row the menu ran 28 pixels past a 412-high screen).
+      if (!dense) return button;
+      final theme = Theme.of(context);
+      return Theme(
+        data: theme.copyWith(
+          listTileTheme: theme.listTileTheme.copyWith(
+            dense: true,
+            minVerticalPadding: 0,
+            minTileHeight: rowHeight,
+            visualDensity: const VisualDensity(vertical: -4),
+          ),
+        ),
+        child: button,
+      );
     },
   );
 }
