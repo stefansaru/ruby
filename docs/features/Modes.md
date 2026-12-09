@@ -164,7 +164,11 @@ cases read the cat table. Six kinds are said "in" in Cats ("She was in a tree").
 glossary's list of objects in Cats reads the cat table. The lessons, one set for all
 three modes, use only objects that block or hold in every mode, and no lesson has water
 (lessons 01, 04, 11, 13, 14: rose bushes, bushes, a pig, a well, bins for the trees,
-crate and barrel; lesson 02's Sea is the Dunes, lesson 08's Pool the Bar). Detective and
+crate and barrel; lesson 02's Sea is the Dunes, lesson 08's Pool the Bar). Their blocking
+tables and shelves became fireplaces and potted plants (an umbrella on lesson 02's beach)
+on 2026-12-09 (owner, R03 a: "the lessons' blocking example uses objects that block cats
+too"): since GEN-073 of 2026-12-05 a cat sits on tables and shelves, and the Cats telling
+of lesson 3 said they blocked. Detective and
 Christmas are unchanged: their people may still stand in the water (not ruled).
 
 **Since 2026-12-05 Christmas has rules of its own on where the cast may stand** (GEN-071;

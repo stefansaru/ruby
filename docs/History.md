@@ -3,6 +3,43 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-09 (engine, hints, generator, lessons)
+
+### Until 2026-12-09: what the owner's rulings on the exploratory campaign changed
+
+From the owner's rulings of 2026-12-09 on `output/explore_campaign/REPORT.md` (R ids there):
+
+- **R01.** An object's card said "Reindeer and Frosty can't be here." whenever either
+  Christmas rule kept its people off the object (since 2026-12-05, GEN-078); Frosty is kept
+  off vehicles only, so 44 shipped cases had Frosty on a kind whose card said he could not
+  be there. Now each rule its own line, the combined one only when both rules bar it.
+- **R02.** The generator had no gate on a liar case's lie: 11 of the 66 liar cases gave it
+  away by the case's rule or a statement about everyone (GEN-082 since).
+- **R14.** Extras were judged only against the statements before them (GEN-062): one a
+  later extra made useless ("in the Square or the Shop", then "in the Shop") or one the
+  case's rule settled stayed in the packs.
+- **R10.** A liar case's hint opened with "Exactly one statement is false: try each one as
+  the lie. The false statement is X's: ..." at step 1 of every walk; it is the last step
+  now.
+- **R11.** The walk of a square that breaks none of the person's statements began straight
+  with somebody else's statement.
+- **R12.** A counting step said the count and then the square ("... exactly 1 was on a log.
+  Column 2, row 8 has no log, so Frosty cannot be there.") without "Only Frosty can still be
+  on a log."
+- **R13.** A statement told again later in a walk was merged with its earlier use only when
+  nothing told in between rested on the earlier one (2026-12-02); the other way, too, since.
+- **R03.** The lessons' blocking objects were a table and a shelf (lessons 1, 2, 3, 7, 10,
+  13, 14): "Others block their square: a table, a shelf." Since 2026-12-05 a cat sits on
+  tables and shelves (GEN-073), so the Cats telling taught what no Cats case does. Now a
+  fireplace and a potted plant (an umbrella in lesson 2, on the beach).
+- **R06.** Lesson 8 step 11 read "Count the {ones} and {V}. The total in the Garden was
+  **greater** than the total in the Lobby. Nobody is left for the Lobby, so someone was in
+  the Garden. {TheV} is with {D}, so it is {A}." (backwards: Alex was not placed yet).
+- **R19.** Lesson 2 said "The lightbulb on a card gives one more true statement. ..." three
+  steps after the hint's lightbulb, without saying the two differ.
+- **R30.** GEN-070 said a cat sits on "every seat people have but the bus"; a cat may be on
+  the bus since 2026-12-05.
+
 ## 2026-12-08
 
 ### 2026-12-08: the Christmas cast were "friends" (until the owner's ruling of that day)

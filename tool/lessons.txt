@@ -5,7 +5,7 @@ area K Kitchen
 area G Garden
 area H Hall
 kind c sit chair
-kind t block table
+kind t block fireplace
 kind e block rose bush
 grid Home 4 4
 K.. K.. G.. G..
@@ -31,7 +31,7 @@ area W Dunes
 area C Cafe
 kind w sit towel
 kind p block palm
-kind t block table
+kind t block umbrella
 grid Beach 4 4
 S.. Sp. W.. W..
 S.. Sw. W.. W..
@@ -58,8 +58,8 @@ area L Living Room
 area K Kitchen
 kind b sit bed
 kind r sit rug
-kind t block table
-kind s block shelf
+kind t block fireplace
+kind s block plant
 grid Home 4 4
 Bb1 Bb1 L.. Ls.
 B.. B.. L.. L..
@@ -160,7 +160,7 @@ area K Kitchen
 area L Living Room
 area G Garden
 kind c sit chair
-kind t block table
+kind t block fireplace
 kind r sit rug
 grid Home 4 4
 K.. Kt. L.. L..
@@ -244,7 +244,7 @@ area L Living Room
 area H Hall
 area B Bedroom
 kind d sit sofa
-kind t block table
+kind t block fireplace
 kind b sit bed
 kind p block plant
 grid Downstairs 3 3
@@ -332,7 +332,7 @@ area K Kitchen
 area G Garden
 area H Hall
 kind c sit chair
-kind t block table
+kind t block fireplace
 kind e block rose bush
 grid Home 4 4
 K.. K.. G.. Ge.
@@ -361,12 +361,11 @@ area G Garden
 kind c sit chair
 kind r sit rug
 kind e block rose bush
-kind t block table
-kind s block shelf
+kind t block fireplace
 kind p block plant
 grid Home 5 5
 Lc. L.. K.. K.. K..
-L.. Lc. Kt. Ks. K..
+L.. Lc. Kt. Kp. K..
 Br. B.. K.. G.. G..
 B.. Bc. Gp. Ge. Ge.
 B.. Br. G.. G.. G..

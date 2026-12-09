@@ -232,6 +232,26 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
       'Quindi questa casella non è tra quelle che restano '
       '${piece(c, person, mode, prep: 'per')}.';
 
+  /// R11 a (owner, 2026-12-09); agent draft.
+  @override
+  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
+      'Questa casella non contraddice nessuna dichiarazione '
+      '${piece(c, person, mode, prep: 'di')}; ecco perché è comunque '
+      'sbagliata:';
+
+  /// "Solo **Frosty** può ancora stare su un **tronco**." (R12 a, owner,
+  /// 2026-12-09; agent draft.)
+  @override
+  String hintOnlyCanBeOn(CaseDef c, List<int> people, int kind, Mode mode) {
+    final who = joined(<String>[
+      for (final q in people) piece(c, q, mode),
+    ], 'e');
+    final was = phrase(c, OnKind(kind), mode: mode);
+    final on = was.substring(was.indexOf(' ') + 1);
+    return 'Solo $who ${people.length == 1 ? 'può' : 'possono'} ancora '
+        'stare $on.';
+  }
+
   /// "La casella **colonna 6, riga 2** è accanto a ..., quindi **Anna**
   /// non può stare lì." (GEN-068, 2026-12-04.)
   @override

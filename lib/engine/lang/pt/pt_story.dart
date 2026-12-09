@@ -290,6 +290,24 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
       'Portanto, este quadrado não é um dos que sobram '
       '${quem(c, person, mode, prep: 'para')}.';
 
+  /// R11 a (owner, 2026-12-09); agent draft.
+  @override
+  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
+      'Este quadrado não contraria nenhuma afirmação '
+      '${quem(c, person, mode, prep: 'de')}. Mesmo assim, está errado. Veja '
+      'por quê:';
+
+  /// "Só **Frosty** ainda pode estar em um **tronco**." (R12 a, owner,
+  /// 2026-12-09; agent draft.)
+  @override
+  String hintOnlyCanBeOn(CaseDef c, List<int> people, int kind, Mode mode) {
+    final who = joined(<String>[for (final q in people) quem(c, q, mode)], 'e');
+    final was = phrase(c, OnKind(kind), Dono.ele, mode: mode);
+    final on = was.substring(was.indexOf(' ') + 1);
+    return 'Só $who ainda ${people.length == 1 ? 'pode' : 'podem'} estar '
+        '$on.';
+  }
+
   /// "o" or "a": the pronoun of the piece, by the sex of a person or a
   /// cat and by the gender of the noun of a thing.
   String pronome(CaseDef c, int person, Mode mode) {

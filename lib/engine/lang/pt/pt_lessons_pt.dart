@@ -104,8 +104,8 @@ const Map<String, String> ptptLessons = <String, String>{
       'Cada marca mostra um quadrado onde {C} ainda pode ficar. A pista diz porquê. Toca em Seguinte.',
   'One green mark is left. Tap it.':
       'Sobra uma marca verde. Toca nela.',
-  'The lightbulb on a card gives one more true statement. No case needs these extra statements; they are there when you want a little help. Tap it.':
-      'A lâmpada de uma carta dá mais uma afirmação verdadeira. Nenhum caso precisa destas afirmações extra; estão lá para quando quiseres uma ajudinha. Toca nela.',
+  'The lightbulb on a card is not the hint: it gives one more true statement. No case needs these extra statements; they are there when you want a little help. Tap it.':
+      'A lâmpada na carta não abre a pista: revela mais uma afirmação verdadeira. Podes resolver qualquer caso sem estas afirmações extra. Estão lá para quando quiseres uma ajudinha. Toca na lâmpada.',
   'The round arrow clears the board. Tap it.':
   // ChatGPT review, 2026-12-07: "circular" names the restart icon.
       'A seta circular limpa a grelha. Toca nela.',
@@ -126,13 +126,13 @@ const Map<String, String> ptptLessons = <String, String>{
       'Por isso {A} está num dos dois quadrados da cama. Em qualquer um deles, {A} está na linha 1, e mais ninguém pode ficar nessa linha. Deixa {A} para depois.',
   'There is one rug. Tap it.':
       'Só há um tapete. Toca nele.',
-  'These two squares touch the table too, but they are in other [[area|areas]]. A wall is in between: not beside.':
+  'These two squares touch the fireplace too, but they are in other [[area|areas]]. A wall is in between: not beside.':
   // ChatGPT + Gemini (second opinion), 2026-12-06: not the clipped "não é
   // ao lado".
-      'Estes dois quadrados também tocam na mesa, mas ficam noutras [[area|áreas]]. Há uma parede pelo meio, por isso não ficam ao lado da mesa.',
+      'Estes dois quadrados também tocam na lareira, mas ficam noutras [[area|áreas]]. Há uma parede pelo meio, por isso não ficam ao lado da lareira.',
   // owner, 2026-12-06 (review walkthrough): the English changed.
-  'These two touch the table only at a corner. For beside, diagonals never count.':
-      'Estes dois só tocam na mesa por uma ponta. Para «ao lado de», a diagonal nunca conta.',
+  'These two touch the fireplace only at a corner. For beside, diagonals never count.':
+      'Estes dois só tocam na lareira por uma ponta. Para «ao lado de», a diagonal nunca conta.',
   // ---- lesson-04 ----
   'Empty columns, a row that must hold someone, and clashes':
       'Colunas vazias, uma linha que tem de ter alguém e conflitos',
@@ -211,9 +211,9 @@ const Map<String, String> ptptLessons = <String, String>{
       '{B:S} era {B:co} **{B:cunico}** {B:cone} que estava numa cadeira: mais ninguém, nem sequer {V}, estava numa.',
   '{B} was **not** in the Garden. That rules out the chair in the Garden.':
       '{B:S} **não** estava no Jardim. Isso exclui a cadeira do Jardim.',
-  '{C} had a table **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only table is in row 1.':
+  '{C} had a fireplace **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only fireplace is in row 1.':
   // ChatGPT review, 2026-12-07: the one table (GEN-074).
-      '{C:S} tinha a mesa **na linha**: algures na mesma linha, a qualquer distância. As paredes não importam. A única mesa fica na linha 1.',
+      '{C:S} tinha a lareira **na linha**: algures na mesma linha, a qualquer distância. As paredes não importam. A única lareira fica na linha 1.',
   "Column 1 is {C}'s. Row 3 and column 4 are {B}'s. The chair is out too: only {B} was on a chair.":
   // ChatGPT + Gemini (second opinion), 2026-12-06: "está fora" read as
   // outside the room.
@@ -233,11 +233,11 @@ const Map<String, String> ptptLessons = <String, String>{
       'Toca no quadrado da Esplanada.',
   'More in one area':
       'Mais numa área do que noutra',
-  'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+  'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby, so the Garden held someone. {TheV} is with {D}, and everyone else is placed: it is {A}.':
   // Owner, 2026-12-08 (the en-US book review): the statement's new
   // two-sentence frame.
   // ChatGPT + Gemini review, 2026-12-06: havia mais, as the statement says it.
-      'Conta {ones:os} {ones} e {V}. O total no Jardim era **maior** do que o total no Átrio. Não sobra ninguém para o Átrio, por isso alguém estava no Jardim. {TheV} estava {D:com}, por isso quem estava no Jardim era {A}.',
+      'Conta {ones:os} {ones} e {V}. O total no Jardim era **maior** do que no Átrio, por isso havia alguém no Jardim. {TheV} está {D:com}, e todos os outros já estão nos seus lugares: quem estava no Jardim era {A}.',
   '{TheV} shares an [[area|area]] with exactly one {one}. So {V} is never in the area of someone who was alone, or alone with somebody else.':
   // ChatGPT review, 2026-12-07: "sozinho com mais alguém", somebody else.
       '{TheV} está na mesma [[area|área]] que exatamente {one:um} {one}. Por isso, {V} nunca está na área de quem estava sozinho ou sozinho com mais alguém.',
@@ -334,10 +334,10 @@ const Map<String, String> ptptLessons = <String, String>{
   // ChatGPT + Gemini review, 2026-12-06: Por isso, as the other lessons here.
   // ChatGPT review, 2026-12-07: there is no rug there for {B}.
       'Todas as linhas têm alguém. Na linha 4, uma planta em vaso e duas roseiras deixam só dois quadrados livres, nas colunas 1 e 2. Só {A} ou {B} pode ficar nessa linha. Como não há lá um tapete para {B}, é {A}.',
-  'Row 2 must hold someone too. Columns 1 and 2, the table and the shelf leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
+  'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
   // ChatGPT + Gemini (second opinion), 2026-12-06 (Gemini's text): how the
   // squares are ruled out.
-      'A linha 2 também tem de ter alguém. As colunas 1 e 2 já estão ocupadas, e a mesa e a prateleira bloqueiam mais dois quadrados, deixando só um livre na coluna 5. Alguém ou {V} está ali, mesmo antes de saberes quem. Por isso, mais ninguém está na coluna 5.',
+      'A linha 2 também tem de ter alguém. As colunas 1 e 2 já estão ocupadas, e a lareira e uma planta em vaso bloqueiam mais dois quadrados. Só fica um livre. Está lá alguém ou {V}, mesmo que ainda não saibas quem ou o quê. Por isso, mais ninguém está na coluna 5.',
   // ---- lesson-15 (agent draft, 2026-12-02) ----
   '{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.':
   // ChatGPT + Gemini review, 2026-12-06: Ele read as a person.

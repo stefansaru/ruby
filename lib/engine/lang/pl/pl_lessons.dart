@@ -139,8 +139,8 @@ const Map<String, String> plLessons = <String, String>{
       'Został jeden zielony znaczek. Dotknij go.',
   'One more statement':
       'Jeszcze jedna wypowiedź',
-  'The lightbulb on a card gives one more true statement. No case needs these extra statements; they are there when you want a little help. Tap it.':
-      'Żarówka na karcie pokazuje jeszcze jedną prawdziwą wypowiedź. Każdą sprawę da się rozwiązać bez dodatkowych wypowiedzi. Skorzystaj z nich, jeśli potrzebujesz pomocy. Dotknij żarówki.',
+  'The lightbulb on a card is not the hint: it gives one more true statement. No case needs these extra statements; they are there when you want a little help. Tap it.':
+      'Żarówka na karcie nie otwiera podpowiedzi: pokazuje jeszcze jedną prawdziwą wypowiedź. Każdą sprawę da się rozwiązać bez dodatkowych wypowiedzi. Skorzystaj z nich, jeśli potrzebujesz pomocy. Dotknij żarówki.',
   'Start again':
       'Zacznij od nowa',
   'The round arrow clears the board. Tap it.':
@@ -157,8 +157,8 @@ const Map<String, String> plLessons = <String, String>{
       'Na czym można być, co blokuje pole i co znaczy „obok”',
   'Two kinds of objects':
       'Dwa rodzaje obiektów',
-  'Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a table, a shelf. No {one} can be there.':
-      'Na niektórych obiektach może być {one}: na przykład na łóżku, dywanie albo krześle. Inne blokują swoje pole, na przykład stół i regał. {one:Zaden} {one} nie może być na zablokowanym polu.',
+  'Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a fireplace, a potted plant. No {one} can be there.':
+      'Na niektórych obiektach może być {one}: na przykład na łóżku, dywanie albo krześle. Inne blokują swoje pole, na przykład kominek i roślina doniczkowa. {one:Zaden} {one} nie może być na zablokowanym polu.',
   'A wide object':
       'Szeroki obiekt',
   'The bed covers two squares. Whoever is **on** the bed is on one of them.':
@@ -171,20 +171,20 @@ const Map<String, String> plLessons = <String, String>{
       '{C} {C:byl} na dywanie',
   'There is one rug. Tap it.':
       'Dywan jest jeden. Dotknij go.',
-  'Beside the table':
-      'Obok stołu',
-  '{B} was **beside** a table: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.':
-      '{B} {B:byl} **obok** stołu: o jedno pole w lewo, w prawo, w górę albo w dół od niego, w [[samearea|tym samym obszarze]]. W kuchni pasują dwa pola.',
+  'Beside the fireplace':
+      'Obok kominka',
+  '{B} was **beside** a fireplace: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.':
+      '{B} {B:byl} **obok** kominka: o jedno pole w lewo, w prawo, w górę albo w dół od niego, w [[samearea|tym samym obszarze]]. W kuchni pasują dwa pola.',
   'Not through a wall':
       'Nie przez ścianę',
   // ChatGPT + Gemini (second opinion), 2026-12-06: not "to nie jest obok".
-  'These two squares touch the table too, but they are in other [[area|areas]]. A wall is in between: not beside.':
-      'Te dwa pola też stykają się ze stołem, ale są w innych [[area|obszarach]]. Od stołu oddziela je ściana, więc nie są obok niego.',
+  'These two squares touch the fireplace too, but they are in other [[area|areas]]. A wall is in between: not beside.':
+      'Te dwa pola też stykają się z kominkiem, ale są w innych [[area|obszarach]]. Od kominka oddziela je ściana, więc nie są obok niego.',
   'Not at a corner':
       'Nie na ukos',
   // owner, 2026-12-06 (review walkthrough): the English changed.
-  'These two touch the table only at a corner. For beside, diagonals never count.':
-      'Te dwa stykają się ze stołem tylko rogiem. Przy „obok” pola na ukos nigdy się nie liczą.',
+  'These two touch the fireplace only at a corner. For beside, diagonals never count.':
+      'Te dwa stykają się z kominkiem tylko rogiem. Przy „obok” pola na ukos nigdy się nie liczą.',
   '{C} already has row 3, so the square in row 3 is out.':
       '{C} ma już rząd 3, więc pole w rzędzie 3 odpada.',
   'Now {A}':
@@ -351,18 +351,18 @@ const Map<String, String> plLessons = <String, String>{
       '{B} **nie** {B:byl} w ogrodzie. Więc krzesło w ogrodzie odpada.',
   'In the same row':
       'W tym samym rzędzie',
-  '{C} had a table **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only table is in row 1.':
-      '{C} {C:mial} stół **w swoim rzędzie**: gdzieś w tym samym rzędzie, w dowolnej odległości. Ściany nie mają znaczenia. Jedyny stół jest w rzędzie 1.',
-  '{C} was **not** in the Living Room, and the table itself blocks its square.':
-      '{C} **nie** {C:byl} w salonie, a sam stół blokuje swoje pole.',
+  '{C} had a fireplace **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only fireplace is in row 1.':
+      '{C} {C:mial} kominek **w swoim rzędzie**: gdzieś w tym samym rzędzie, w dowolnej odległości. Ściany nie mają znaczenia. Jedyny kominek jest w rzędzie 1.',
+  '{C} was **not** in the Living Room, and the fireplace itself blocks its square.':
+      '{C} **nie** {C:byl} w salonie, a sam kominek blokuje swoje pole.',
   'One of two areas':
       'Jeden z dwóch obszarów',
   '{A} was in the Kitchen **or** the Garden. The statement does not say which. The other statements decide.':
       '{A} {A:byl} w kuchni **albo** w ogrodzie. Wypowiedź nie mówi, w którym z nich. Rozstrzygną to inne wypowiedzi.',
   'The Kitchen?':
       'Kuchnia?',
-  "One of these is in {C}'s column. The other is beside the table, and {A} was **not** beside a table.":
-      'Jedno z tych pól jest w kolumnie {C:gen}. Drugie jest obok stołu, a {A} **nie** {A:byl} obok stołu.',
+  "One of these is in {C}'s column. The other is beside the fireplace, and {A} was **not** beside a fireplace.":
+      'Jedno z tych pól jest w kolumnie {C:gen}. Drugie jest obok kominka, a {A} **nie** {A:byl} obok kominka.',
   'So the Garden':
       'Czyli ogród',
   "Column 1 is {C}'s. Row 3 and column 4 are {B}'s. The chair is out too: only {B} was on a chair.":
@@ -417,8 +417,8 @@ const Map<String, String> plLessons = <String, String>{
   // ChatGPT + Gemini (second opinion), 2026-12-06: not the dangling "Licząc".
   // Owner, 2026-12-08 (the en-US book review): the statement in two
   // sentences, as the cards say it now.
-  'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
-      'Policz {ones} i {V:acc}. W ogrodzie było ich łącznie **więcej** niż w holu. Nikt już nie może być w holu, więc ktoś był w ogrodzie. {TheV} {V:byl} z {D:ins}, więc to {A}.',
+  'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby, so the Garden held someone. {TheV} is with {D}, and everyone else is placed: it is {A}.':
+      'Policz {ones} i {V:acc}. W ogrodzie było ich łącznie **więcej** niż w holu, więc ktoś był w ogrodzie. {TheV} {V:byl} z {D:ins}, a wszyscy inni są już na swoich miejscach. W ogrodzie {A:byl} więc {A}.',
   'In the Garden, columns 1, 3 and 4 are taken.':
       'W ogrodzie kolumny 1, 3 i 4 są zajęte.',
   'Row 4 and column 5 are left.':
@@ -632,16 +632,16 @@ const Map<String, String> plLessons = <String, String>{
       'Kolumna 2 należy teraz do {A:gen}. {B} zajmuje dywan w kolumnie 1.',
   'One free square':
       'Jedno wolne pole',
-  'Row 2 must hold someone too. Columns 1 and 2, the table and the shelf leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
-      'Rząd 2 też musi być zajęty. Kolumny 1 i 2, stół i regał zostawiają jedno pole. Jest tam ktoś albo {V}, nawet jeśli jeszcze nie wiesz, które z nich. Czyli w kolumnie 5 nie ma nikogo innego.',
+  'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
+      'Rząd 2 też musi być zajęty. Kolumny 1 i 2 są już zajęte, a kominek i roślina doniczkowa blokują po jednym polu. Zostaje tylko jedno wolne pole. Jest tam ktoś albo {V}, nawet jeśli jeszcze nie wiesz, kto lub co. Czyli w kolumnie 5 nie może być nikogo innego.',
   'Beside a rose bush':
       'Obok krzewu róży',
   "{D} was beside a rose bush. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.":
       '{D} {D:byl} obok krzewu róży. W ogrodzie cztery pola są obok krzewu róży. Rząd 3 należy do {B:gen}, a kolumna 5 odpada.',
   'One of the four is left.':
       'Zostało jedno z czterech.',
-  '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the table, and {C} was not beside a table.':
-      '{C} i {V} zajmą wolne pole w rzędzie 2 i pole rzędu 1 w kolumnie 3. To drugie jest obok stołu, a {C} nie {C:byl} obok stołu.',
+  '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the fireplace, and {C} was not beside a fireplace.':
+      '{C} i {V} zajmą wolne pole w rzędzie 2 i pole rzędu 1 w kolumnie 3. To drugie jest obok kominka, a {C} nie {C:byl} obok kominka.',
   'Row 1 and column 3 are left.':
       'Zostały rząd 1 i kolumna 3.',
   'Rows and columns that are full':

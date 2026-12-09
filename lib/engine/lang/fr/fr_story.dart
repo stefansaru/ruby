@@ -267,6 +267,27 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
     '${piece(c, person, mode)}.',
   );
 
+  /// R11 a (owner, 2026-12-09); agent draft.
+  @override
+  String hintBreaksNone(CaseDef c, int person, Mode mode) => frTypo(
+    'Cette case ne contredit aucune déclaration ${pieceDe(c, person, mode)} ; '
+    "voici pourquoi il faut quand même l'écarter :",
+  );
+
+  /// « Il n'y a plus que **Frosty** qui puisse être sur une **bûche**. »
+  /// (R12 a, owner, 2026-12-09; agent draft.)
+  @override
+  String hintOnlyCanBeOn(CaseDef c, List<int> people, int kind, Mode mode) {
+    final who = joined(<String>[
+      for (final q in people) piece(c, q, mode),
+    ], 'et');
+    final be = phrase(c, OnKind(kind), infinitive: true, mode: mode);
+    return frTypo(
+      "Il n'y a plus ${frQue(who.replaceAll('**', ''))}$who qui "
+      '${people.length == 1 ? 'puisse' : 'puissent'} $be.',
+    );
+  }
+
   /// « La case **colonne 6, ligne 2** est à côté d'une ..., donc **Anna**
   /// ne peut pas y être. » (GEN-068, 2026-12-04; agent draft.)
   @override

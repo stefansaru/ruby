@@ -109,10 +109,14 @@ the player taps it.
 
 ### The order of the reasons
 
-1. **In a liar case, first what everything rests on:** one step of words only,
-   "Exactly one statement is false: try each one as the lie. The false statement
-   is **Ben**'s: ...". It removes nothing. The false statement is then used as
-   its opposite and is never quoted as something Ben said.
+1. **In a liar case, the liar is named last** (owner, 2026-12-09, R10 b; GEN-026):
+   the walk first tells what needs no lie (the solver's steps with the false
+   statement held back, `solveLieLast`), then "Exactly one statement is false: try
+   each one as the lie. The false statement is **Ben**'s: ...", with the step that
+   rests on it or, when none does, as the walk's last step. The false statement is
+   used as its opposite and is never quoted as something Ben said. *Why:* until
+   then that line opened every walk, and the first hint gave the case's key away
+   with no reason (campaign F F08).
 2. **The person's own statements that speak of a square by itself**, in the
    order of their card (in an area, on or beside or in front of something, a row
    or column, an edge or corner, sees, has something in the row...). One step per
@@ -142,6 +146,14 @@ the player taps it.
    it certain; a statement checked whole on the squares its proof ran into; a dead
    end on the fewest earlier steps that still lead to it, found by asking the
    solver again (`deadEnd`).
+   **Consecutive uses of one statement are one step** (owner, 2026-12-09, R13 a):
+   a statement used again later is told with its earlier use when the later use
+   rests on nothing told in between (and at the later place when nothing in between
+   rests on the earlier one, 2026-12-02). Over the packs of 2026-12-09, walks that
+   tell one statement twice went from 434 to 295 of 12,720.
+   **A square that breaks none of the person's statements** (the card's bare "Wrong
+   square.") gets a walk that opens "This square breaks none of **Cora**'s
+   statements; here is why it is still wrong:" (owner, 2026-12-09, R11 a).
    Earlier (2026-12-01): a row or column that only one person can still be in
    was told after the one step that took each other person's last square in it. *Why:* "The Wrong Parasol" (problem 29) said "Row 1 must hold
    someone, and only **Bea** can still be there" while row 1 looked open to the
@@ -181,7 +193,9 @@ later place, when nothing told in between rests on what it showed the first time
   person's that is on such an object (two at most): "**Column 5, row 2** is on the
   **seat with a table**, and **on** is not **beside**." (owner, 2026-12-04,
   problems 69a-d: "i do not understand how anna is supposed to be there based only
-  from the hints"; GEN-068; proposed copy). The grid is unchanged: the square
+  from the hints"; GEN-068; proposed copy). A counting step whose count only the
+  hinted person and as many others as it needs can still meet says so first: "Only
+  **Frosty** can still be on a **log**." (owner, 2026-12-09, R12 a); The grid is unchanged: the square
   taken is a struck mark, the one left a mark (green when it is the last), and the
   object ringed, which already tells them apart.
 

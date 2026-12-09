@@ -2491,7 +2491,6 @@ clue A is in C
 clue B is beside p
 clue C is beside d
 clue C is row 3
-extra B is in A
 extra B is row 1
 solution A=1:2:1 B=1:1:4 C=1:3:2 V=1:4:3
 ''',

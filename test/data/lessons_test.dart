@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cats.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/exact_solver.dart';
@@ -420,6 +421,27 @@ void main() {
         for (final s in l.steps) ...<String>[s.title, s.text],
       ]) {
         expect(gone.hasMatch(line), isFalse, reason: line);
+      }
+    }
+  });
+
+  // Owner, 2026-12-09, R03 a: the lessons' blocking objects block a cat too,
+  // so one set of lessons is true in every telling (a table and a shelf
+  // blocked in seven lessons until then; a cat sits on them since GEN-073).
+  test('APP-GAM-008 every object that blocks in a lesson blocks a cat too, '
+      'and no lesson line speaks of a table or a shelf', () {
+    for (final l in lessons) {
+      final c = parseCase(l.text);
+      for (final k in c.kinds) {
+        if (k.canOccupy) continue;
+        expect(catCanBeOn[k.name] ?? false, isFalse, reason: '${c.id} ${k.name}');
+      }
+      for (final s in l.steps) {
+        expect(
+          RegExp(r'\b(table|shelf)\b').hasMatch(s.text),
+          isFalse,
+          reason: s.text,
+        );
       }
     }
   });

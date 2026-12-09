@@ -140,8 +140,8 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Sobrou uma marca verde. Toque nela.',
   'One more statement':
       'Mais uma afirmação',
-  'The lightbulb on a card gives one more true statement. No case needs these extra statements; they are there when you want a little help. Tap it.':
-      'A lâmpada de uma carta dá mais uma afirmação verdadeira. Nenhum caso precisa dessas afirmações extras; estão aí para quando você quiser uma ajudinha. Toque nela.',
+  'The lightbulb on a card is not the hint: it gives one more true statement. No case needs these extra statements; they are there when you want a little help. Tap it.':
+      'A lâmpada na carta não abre a dica: ela revela mais uma afirmação verdadeira. Dá para resolver qualquer caso sem essas afirmações extras. Elas estão aí para quando você quiser uma ajudinha. Toque na lâmpada.',
   'Start again':
       'Recomeçar',
   'The round arrow clears the board. Tap it.':
@@ -158,8 +158,8 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Objetos onde ficar, objetos que bloqueiam e o que é ao lado',
   'Two kinds of objects':
       'Dois tipos de objetos',
-  'Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a table, a shelf. No {one} can be there.':
-      'Em alguns objetos pode ficar {one:um} {one}: uma cama, um tapete, uma cadeira. Outros bloqueiam o quadrado: uma mesa, uma prateleira. Ninguém pode ficar ali.',
+  'Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a fireplace, a potted plant. No {one} can be there.':
+      'Em alguns objetos pode ficar {one:um} {one}: uma cama, um tapete, uma cadeira. Outros bloqueiam o quadrado: uma lareira, uma planta em vaso. Ninguém pode ficar ali.',
   'A wide object':
   // ChatGPT + Gemini (second opinion), 2026-12-06: wide, not big.
       'Um objeto largo',
@@ -175,20 +175,20 @@ const Map<String, String> ptbrLessons = <String, String>{
       '{C:S} estava no tapete',
   'There is one rug. Tap it.':
       'Só há um tapete. Toque nele.',
-  'Beside the table':
-      'Ao lado da mesa',
-  '{B} was **beside** a table: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.':
-      '{B:S} estava **ao lado** de uma mesa: logo à esquerda, à direita, acima ou abaixo dela, na [[samearea|mesma área]]. Na Cozinha, isso dá dois quadrados.',
+  'Beside the fireplace':
+      'Ao lado da lareira',
+  '{B} was **beside** a fireplace: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.':
+      '{B:S} estava **ao lado** de uma lareira: logo à esquerda, à direita, acima ou abaixo dela, na [[samearea|mesma área]]. Na Cozinha, isso dá dois quadrados.',
   'Not through a wall':
       'Através da parede, não',
-  'These two squares touch the table too, but they are in other [[area|areas]]. A wall is in between: not beside.':
+  'These two squares touch the fireplace too, but they are in other [[area|areas]]. A wall is in between: not beside.':
   // ChatGPT review, 2026-12-07: "não é ao lado" had no subject.
-      'Estes dois quadrados também encostam na mesa, mas ficam em outras [[area|áreas]]. Como há uma parede no meio, nenhum dos dois fica ao lado da mesa.',
+      'Estes dois quadrados também encostam na lareira, mas ficam em outras [[area|áreas]]. Como há uma parede no meio, nenhum dos dois fica ao lado da lareira.',
   'Not at a corner':
       'Na diagonal, não',
   // owner, 2026-12-06 (review walkthrough): the English changed.
-  'These two touch the table only at a corner. For beside, diagonals never count.':
-      'Estes dois só encostam na mesa por uma ponta. Para “ao lado de”, a diagonal nunca conta.',
+  'These two touch the fireplace only at a corner. For beside, diagonals never count.':
+      'Estes dois só encostam na lareira por uma ponta. Para “ao lado de”, a diagonal nunca conta.',
   '{C} already has row 3, so the square in row 3 is out.':
   // ChatGPT + Gemini (second opinion), 2026-12-06: not the calque "já tem a linha 3". Read in Portugal too.
       '{C:S} já está na linha 3. Por isso, o quadrado dessa linha está descartado.',
@@ -373,19 +373,19 @@ const Map<String, String> ptbrLessons = <String, String>{
       '{B:S} **não** estava no Jardim. Isso descarta a cadeira do Jardim.',
   'In the same row':
       'Na mesma linha',
-  '{C} had a table **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only table is in row 1.':
+  '{C} had a fireplace **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only fireplace is in row 1.':
   // ChatGPT review, 2026-12-07 (Portugal's row): the one table (GEN-074).
-      '{C:S} tinha a mesa **na linha**: em algum lugar da mesma linha, a qualquer distância. As paredes não importam. A única mesa fica na linha 1.',
-  '{C} was **not** in the Living Room, and the table itself blocks its square.':
-      '{C:S} **não** estava na Sala, e a própria mesa bloqueia o quadrado dela.',
+      '{C:S} tinha a lareira **na linha**: em algum lugar da mesma linha, a qualquer distância. As paredes não importam. A única lareira fica na linha 1.',
+  '{C} was **not** in the Living Room, and the fireplace itself blocks its square.':
+      '{C:S} **não** estava na Sala, e a própria lareira bloqueia o quadrado dela.',
   'One of two areas':
       'Uma de duas áreas',
   '{A} was in the Kitchen **or** the Garden. The statement does not say which. The other statements decide.':
       '{A:S} estava na Cozinha **ou** no Jardim. A afirmação não diz em qual. As outras afirmações decidem.',
   'The Kitchen?':
       'A Cozinha?',
-  "One of these is in {C}'s column. The other is beside the table, and {A} was **not** beside a table.":
-      'Um destes fica na coluna {C:de}. O outro fica ao lado da mesa, e {A} **não** estava ao lado de nenhuma mesa.',
+  "One of these is in {C}'s column. The other is beside the fireplace, and {A} was **not** beside a fireplace.":
+      'Um destes fica na coluna {C:de}. O outro fica ao lado da lareira, e {A} **não** estava ao lado de nenhuma lareira.',
   'So the Garden':
       'Então, o Jardim',
   "Column 1 is {C}'s. Row 3 and column 4 are {B}'s. The chair is out too: only {B} was on a chair.":
@@ -438,13 +438,13 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Toque no quadrado do Terraço.',
   'More in one area':
       'Mais em uma área',
-  'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby. Nobody is left for the Lobby, so someone was in the Garden. {TheV} is with {D}, so it is {A}.':
+  'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby, so the Garden held someone. {TheV} is with {D}, and everyone else is placed: it is {A}.':
   // Owner, 2026-12-08 (the en-US book review): the statement's new
   // two-sentence frame.
   // ChatGPT + Gemini (second opinion), 2026-12-06: not "então é {A}".
   // ChatGPT review, 2026-12-07: {TheV} opens a sentence ("Como O rubi"
   // showed a capital mid-sentence).
-      'Conte {ones:os} {ones} e {V}. O total no Jardim era **maior** do que o total no Saguão. Não sobra ninguém para o Saguão, então alguém estava no Jardim. {TheV} estava {D:com}. Por isso, quem estava no Jardim era {A}.',
+      'Conte {ones:os} {ones} e {V}. O total no Jardim era **maior** do que no Saguão, então havia alguém no Jardim. {TheV} está {D:com}, e todos os outros já estão no lugar: quem estava no Jardim era {A}.',
   'In the Garden, columns 1, 3 and 4 are taken.':
       'No Jardim, as colunas 1, 3 e 4 estão ocupadas.',
   'Row 4 and column 5 are left.':
@@ -670,18 +670,18 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Agora a coluna 2 é {A:de}. {B:S} fica com o tapete da coluna 1.',
   'One free square':
       'Um só quadrado livre',
-  'Row 2 must hold someone too. Columns 1 and 2, the table and the shelf leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
+  'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
   // ChatGPT review, 2026-12-07: taken columns and blocking objects apart,
   // as Portugal's.
-      'A linha 2 também precisa ter alguém. As colunas 1 e 2 já estão ocupadas, e a mesa e a prateleira bloqueiam outros quadrados. Só sobra um. Alguém ou {V} está ali, mesmo antes de você saber quem. Então mais ninguém pode ficar na coluna 5.',
+      'A linha 2 também precisa ter alguém. As colunas 1 e 2 já estão ocupadas, e a lareira e uma planta em vaso bloqueiam mais dois quadrados. Só sobra um. Ali está alguém ou {V}, mesmo que você ainda não saiba quem ou o que está ali. Então mais ninguém pode ficar na coluna 5.',
   'Beside a rose bush':
       'Ao lado de uma roseira',
   "{D} was beside a rose bush. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.":
       '{D:S} estava ao lado de uma roseira. Quatro quadrados do Jardim ficam ao lado de uma. A linha 3 é {B:de}, e a coluna 5 está descartada.',
   'One of the four is left.':
       'Sobra um dos quatro.',
-  '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the table, and {C} was not beside a table.':
-      '{C:S} e {V} ficam com o quadrado livre da linha 2 e com o quadrado da linha 1 na coluna 3. Esse fica ao lado da mesa, e {C} não estava ao lado de nenhuma mesa.',
+  '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the fireplace, and {C} was not beside a fireplace.':
+      '{C:S} e {V} ficam com o quadrado livre da linha 2 e com o quadrado da linha 1 na coluna 3. Esse fica ao lado da lareira, e {C} não estava ao lado de nenhuma lareira.',
   'Row 1 and column 3 are left.':
       'Sobram a linha 1 e a coluna 3.',
   'Rows and columns that are full':

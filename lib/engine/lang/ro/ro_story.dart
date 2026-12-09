@@ -221,6 +221,25 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
       'Deci această căsuță nu este printre cele rămase pentru '
       '${piece(c, person, mode, bare: true)}.';
 
+  /// R11 a (owner, 2026-12-09); agent draft.
+  @override
+  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
+      'Această căsuță nu contrazice nicio afirmație făcută de '
+      '${piece(c, person, mode, bare: true)}; iată de ce este totuși '
+      'greșită:';
+
+  /// "Doar **Frosty** mai poate fi pe un **buștean**." (R12 a, owner,
+  /// 2026-12-09; agent draft.)
+  @override
+  String hintOnlyCanBeOn(CaseDef c, List<int> people, int kind, Mode mode) {
+    final who = joined(<String>[
+      for (final q in people) piece(c, q, mode),
+    ], 'și');
+    final was = phrase(c, OnKind(kind), mode: mode);
+    final on = was.substring(was.indexOf(' ') + 1);
+    return 'Doar $who mai ${people.length == 1 ? 'poate' : 'pot'} fi $on.';
+  }
+
   /// "Căsuța **coloana 6, rândul 2** este lângă ..., deci **Anna** nu
   /// poate fi acolo." (GEN-068, 2026-12-04; agent draft.)
   @override

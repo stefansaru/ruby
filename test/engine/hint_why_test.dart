@@ -8,6 +8,7 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/hint_story.dart';
 import 'package:ruby/engine/lang/marks.dart' show plainText;
+import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/wording.dart';
@@ -157,5 +158,64 @@ void main() {
       }
     }
     expect(named, greaterThan(0));
+  });
+
+  test('GEN-068 a counting step states its premise: only the people the '
+      'count needs can still be on the kind it counts, over the Hard pack '
+      '(owner, 2026-12-09, R12 a)', () {
+    var said = 0;
+    for (final text in casePacks['hard']!) {
+      final c = parseCase(text);
+      final s = CaseSession(c);
+      while (!s.complete) {
+        final h = s.hint();
+        if (h == null) break;
+        final walk = hintWalk(c, s.pos, h);
+        for (final step in walk.steps) {
+          final i = step.clue;
+          if (step.technique != Technique.counting || i == null || i < 0) {
+            continue;
+          }
+          final clue = c.clues[i];
+          if (clue is! Count || clue.test is! OnKind) continue;
+          final kind = (clue.test as OnKind).kind;
+          final plain = plainText(step.text);
+          final at = plain.indexOf('Only ');
+          if (at < 0) continue;
+          // After the statement, before any square it names.
+          final out = plain.indexOf('cannot be there');
+          expect(out < 0 || out > at, isTrue, reason: '${c.id}: $plain');
+          expect(
+            plain,
+            contains(' can still be on '),
+            reason: '${c.id}: $plain',
+          );
+          // The one hinted is among those named, the count's number of them,
+          // and the answer puts each of them on the kind.
+          final bold = step.text.toLowerCase();
+          final from = bold.indexOf('only ');
+          final who = bold.substring(from, bold.indexOf(' can still be on '));
+          final names = <int>[
+            for (var q = 0; q < c.people.length; q++)
+              if (who.contains(
+                '**${pieceTitle(c, q, Mode.detective).toLowerCase()}**',
+              ))
+                q,
+          ];
+          expect(names, contains(h.person), reason: '${c.id}: $plain');
+          expect(names, hasLength(clue.count), reason: '${c.id}: $plain');
+          for (final q in names) {
+            expect(
+              c.cells[c.solution![q]].kind,
+              kind,
+              reason: '${c.id}: $plain',
+            );
+          }
+          said++;
+        }
+        s.place(h.person, c.solution![h.person]);
+      }
+    }
+    expect(said, greaterThan(5));
   });
 }

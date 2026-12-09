@@ -45,7 +45,6 @@ extra A is line row p
 extra C is in D
 extra C is row 4
 extra D is in B
-extra E is line col e
 extra E is line col f
 solution A=1:2:6 B=1:3:2 C=1:4:3 D=1:6:5 E=1:5:4 V=1:1:1
 ''',
@@ -86,9 +85,7 @@ clue D is not in D
 clue E dir D -1 -1
 clue E alone
 extra A is beside p
-extra B is line col y
 extra B is col 4
-extra D is in C
 extra D is line row t
 extra E is beside y
 solution A=1:3:1 B=1:2:4 C=1:4:3 D=1:6:6 E=1:1:5 V=1:5:2
@@ -168,7 +165,6 @@ clue C is line col y
 clue D is front door
 clue E with D
 extra A is beside d
-extra D is areacorner
 extra D is col 6
 extra E is border
 extra E is col 5
@@ -337,7 +333,6 @@ clue D offset B * 1
 clue D only beside a
 clue E only on c
 clue E with A
-extra A is in B
 extra A is line row x
 extra B is in C
 extra C is line row n
@@ -457,7 +452,6 @@ clue D is line col c
 clue E offset A 3 *
 clue E is in A
 extra A is line row y
-extra B is line col w
 extra B is in E
 extra C is in C
 extra C is areacorner
@@ -547,7 +541,6 @@ clue E is beside a
 extra B is beside 5
 extra C is line row 5
 extra D is in D
-extra E is line row a
 extra E is col 1
 solution A=1:3:3 B=1:4:2 C=1:5:5 D=1:1:6 E=1:2:1 V=1:6:4
 ''',
@@ -668,7 +661,6 @@ clue E with A
 extra A is not border
 extra B is in B
 extra B is col 1
-extra C is in E
 extra C only beside y
 solution A=1:2:2 B=1:5:1 C=1:6:6 D=1:3:5 E=1:1:4 V=1:4:3
 ''',
@@ -1055,7 +1047,6 @@ clue E is beside z
 extra A is in B
 extra B is areacorner
 extra C is beside e
-extra D is line col r
 extra D is on d
 solution A=1:5:1 B=1:1:5 C=1:2:4 D=1:4:6 E=1:3:3 V=1:6:2
 ''',
@@ -1136,7 +1127,6 @@ clue D is beside e
 clue E offset B * 1
 clue E is not beside e
 extra C is line col k
-extra D is not border
 extra D is line row u
 extra E is line col e
 solution A=1:1:4 B=1:5:1 C=1:6:6 D=1:4:3 E=1:2:2 V=1:3:5
@@ -1220,7 +1210,6 @@ clue C dir B -1 0
 clue D is row 2
 clue E is on h
 extra B is line row u
-extra C is in D
 extra C is line row x
 extra D is line col u
 solution A=1:6:6 B=1:3:1 C=1:1:4 D=1:2:5 E=1:5:2 V=1:4:3
@@ -1263,7 +1252,6 @@ extra A only beside f
 extra A is areacorner
 extra B is line col o
 extra D is line row d
-extra E is in A
 extra E is beside v
 solution A=1:1:5 B=1:3:6 C=1:2:1 D=1:6:3 E=1:5:4 V=1:4:2
 ''',
@@ -1343,7 +1331,6 @@ clue C is beside x
 clue D is line col p
 clue D only beside e
 clue E only on p
-extra A is in E
 extra A is beside l
 extra B is line row c
 extra B is in D
@@ -1468,7 +1455,6 @@ clue C is row 4
 clue D is beside n
 clue E offset C * 3
 extra A is line col z
-extra B is areacorner
 extra B is line col g
 extra C is not border
 extra E is border
@@ -1552,7 +1538,6 @@ clue C is line col z
 clue D is in D
 clue E is not in B
 extra C is border
-extra E is line row q
 extra E is line row c
 solution A=1:5:5 B=1:2:4 C=1:1:3 D=1:4:1 E=1:3:2 V=1:6:6
 ''',
@@ -1768,7 +1753,6 @@ clue C is line row i
 clue D is beside q
 clue E dir A 1 0
 clue E is front door
-extra A is areacorner
 extra A is in A
 extra B is line row q
 extra D is line row m
@@ -1810,7 +1794,6 @@ clue D is beside x
 clue E only on y
 extra A is in E
 extra A is line col i
-extra B is not border
 extra B is in B
 extra C is line row q
 extra C is line col z
@@ -2017,7 +2000,6 @@ clue D is areacorner
 clue E is corner
 extra B is not border
 extra C is border
-extra D is line row d
 extra D is row 3
 extra E is line row t
 solution A=1:1:2 B=1:5:5 C=1:2:1 D=1:3:4 E=1:6:6 V=1:4:3
@@ -2150,7 +2132,6 @@ clue E is beside f
 clue F only on l
 extra A is in A
 extra C is line col s
-extra D is areacorner
 extra D is line row s
 extra E is border
 solution A=1:5:5 B=1:6:2 C=1:3:3 D=1:4:1 E=1:7:4 F=1:2:7 V=1:1:6
@@ -2196,9 +2177,7 @@ clue D is beside w
 clue D is line row w
 clue E is border
 clue F is line col b
-extra A is not border
 extra A is row 2
-extra B is line col s
 extra B is col 2
 extra C is in D
 extra E is line row y
@@ -2348,7 +2327,6 @@ clue F is in A
 extra A is in E
 extra B is line row r
 extra C is in F
-extra D is line col i
 extra D is row 1
 extra F is col 7
 extra F is areacorner
@@ -2545,7 +2523,6 @@ extra A is line row w
 extra B is in E
 extra C is line col w
 extra D is line row c
-extra E is not border
 extra E is in B
 extra F is line col c
 extra F is beside a
@@ -2691,9 +2668,7 @@ clue E offset A * 2
 clue E is row 1
 clue F is areacorner
 extra A is line col c
-extra B is line row k
 extra B is line row w
-extra F is line col o
 extra F is in C
 solution A=1:7:4 B=1:6:3 C=1:5:5 D=1:2:7 E=1:1:6 F=1:4:2 V=1:3:1
 ''',
@@ -2739,11 +2714,9 @@ clue D is in F
 clue E dir F -1 1
 clue E dir B 1 0
 clue F only beside b
-extra A is border
 extra A is line col c
 extra B is areacorner
 extra B is in B
-extra C is line row b
 extra C is beside q
 extra E is col 3
 extra F is col 1
@@ -2788,9 +2761,7 @@ clue C is beside w
 clue D is col 5
 clue E is not border
 clue F is col 1
-extra B is line row m
 extra B is areacorner
-extra D is in B
 extra D is line row w
 extra E only beside d
 extra E is col 2
@@ -2884,7 +2855,6 @@ clue D with A
 clue E is line row e
 clue F with E
 extra A is areacorner
-extra B is line row h
 extra B is row 4
 extra C is line col h
 extra E is not border
@@ -3234,7 +3204,6 @@ clue E is in A
 clue E is areacorner
 clue F is row 3
 extra B is line row f
-extra C is in E
 extra C is line col 9
 extra E is line col f
 extra F is in D
@@ -3436,7 +3405,6 @@ extra A is areacorner
 extra B is not border
 extra C is border
 extra D is line col c
-extra F is line col g
 extra F is col 6
 solution A=1:6:7 B=1:4:2 C=1:1:5 D=1:7:3 E=1:3:4 F=1:5:6 V=1:2:1
 ''',
@@ -3729,11 +3697,9 @@ clue C is on d
 clue D is areacorner
 clue E is row 5
 clue F is in A
-extra A is line row c
 extra A is in F
 extra B is beside c
 extra D is line col t
-extra E is line row d
 extra E is line col e
 solution A=1:1:2 B=1:2:5 C=1:6:4 D=1:4:6 E=1:5:7 F=1:3:1 V=1:7:3
 ''',
@@ -3778,7 +3744,6 @@ clue D alone
 clue E is line row p
 clue E is line col u
 clue F is beside h
-extra A is line row h
 extra A is on l
 extra B is not border
 extra B is in A
@@ -3874,7 +3839,6 @@ clue C offset E * -3
 clue D only beside c
 clue E is in B
 clue F only beside k
-extra B is border
 extra B is col 7
 extra C is line col w
 extra C is in C
@@ -3926,7 +3890,6 @@ clue F is row 5
 extra A is line row d
 extra A is line row i
 extra B is row 1
-extra C is in C
 extra C is beside u
 extra D is in F
 extra D is line col l
@@ -4364,7 +4327,6 @@ extra B is col 2
 extra C is border
 extra D is areacorner
 extra E is line col g
-extra F is in D
 extra F is line col d
 solution A=1:3:5 B=1:1:2 C=1:4:1 D=1:2:4 E=1:6:3 F=1:5:7 V=1:7:6
 ''',
@@ -4455,7 +4417,6 @@ clue E is beside 1
 clue E is not border
 clue F dir A 1 1
 clue F is col 2
-extra A is in B
 extra A is line col f
 extra B is line col y
 extra B is in D

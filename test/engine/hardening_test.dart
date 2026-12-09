@@ -290,6 +290,20 @@ void main() {
       expect(solveLogic(parseCase(starterCase)).lie, isNull);
     });
 
+    test('GEN-026 the false statement held back, a liar case still solves '
+        'to its answer; another statement taken as the lie does not '
+        '(R10 b, 2026-12-09)', () {
+      for (final c in liars) {
+        final lie = solveLogic(c).lie!;
+        final last = solveLieLast(c, lie);
+        expect(last, isNotNull, reason: c.id);
+        expect(last!.pos, c.solution, reason: c.id);
+        expect(last.lie, lie);
+        final other = c.statements.firstWhere((int i) => i != lie);
+        expect(solveLieLast(c, other), isNull, reason: c.id);
+      }
+    });
+
     test('GEN-026 a hint never quotes the false statement as true', () {
       for (final c in liars) {
         final s = CaseSession(c);
@@ -301,11 +315,16 @@ void main() {
           final lines = <String>[
             for (final step in hintWalk(c, s.pos, h).steps) step.text,
           ];
-          // The walk starts from which statement is false.
+          // The walk names the false statement at its last step, and
+          // nowhere before (owner, 2026-12-09, R10 b; at the first step
+          // until then).
           expect(
-            lines.first,
-            endsWith("The false statement is **$liar**'s: $falsehood"),
+            lines.last,
+            contains("The false statement is **$liar**'s: $falsehood"),
           );
+          for (final line in lines.take(lines.length - 1)) {
+            expect(line, isNot(contains('The false statement is')));
+          }
           for (final line in lines) {
             expect(line, isNot(contains('**$liar** said: $falsehood')));
           }
