@@ -1036,3 +1036,21 @@ Grouped by the TODO.md section the item stood in; in each, in the order it stood
 272. [x] **Done 2026-12-09:** a cat sits in a canoe and a cart; the water line names every boat, raft and canoe of the case in every language (`orList`; the nine translations agent drafts); the Cats pack drawn again, 8 Cats book cases with new draft codes; the five gates green (1789 tests, 2175 cases, core 99.19%). GEN-070, History, DoneLog. Was: **The cat table, R16** (owner, 2026-12-09: "Check also the canoe ... check again the objects on which cats may or may not sit/enter"; the table `output/cat_rules/audit_2026-12-09.md`; owner: "yes, do the cat table", "the canoe wording is fine"). The flower bed, planter, skylight and air mattress stay closed.
 
 273. [x] **Done 2026-12-09:** `py -3 tool/make_books.py`, 10.0 min, every book in all ten languages in `output/20261209_085026/` (KDP and Etsy PDFs, A4 and Letter, the promos); B1-B8 and the draft codes printed: in the English Detective and Cats books and the Romanian Christmas book each of the 60 codes of `book_codes.json` is printed and no other. Log `output/progress/books_20261209.log`. The owner's reading of the proofs goes on under 270 (a). Was: **The books made again in all ten languages** (owner, 2026-12-09: "rebuild the books"), after 272.
+
+## 14. The owner's requests of 2026-12-09 (afternoon, on the rebuilt books and the game)
+
+278. [x] **Done 2026-12-09:** over each solved grid "Case 48" and "page 98" side by side, centred; the code as bare digits under the grid (`tool/make_book.py`, `tool/book_style.css`; Books.md, "The owner's layout requests of 2026-12-09, afternoon"; branch `worktree-agent-ac30ea51c0d3d8c0d`). Was: **Solutions page**: "put the Case number and Page number close together side by
+    side, centered horizontally" over each solved grid; "underneath on the bottom side the
+    app code, without writing the 'App code', just the 'nnn-nnn'". (Replaces ruling 8 of
+    2026-12-08: Case left, page right.)
+279. [x] **Done 2026-12-09:** the cases of a chapter in the order with the fewest gaps before a spread (`Book.in_page_order`), numbered in page order; a Notes page only where a chapter has no one-page case left (3 to 7 a book today: the chapters of spreads only; the run names them). The numbers now differ by language where the 6x6 spreads differ, and the frozen books number by the generator's order: for the freeze of 287 (Books.md, same section). Was: **No Notes pages**: "Instead of the Notes pages ... add at convenient places where
+    Notes pages used to be, simply the one-page puzzles": a one-page case (4x4 to 6x6) fills
+    the gap before a spread; the cases are numbered in page order within their chapter.
+280. [x] **Done 2026-12-09:** the list at the body's 16 points, 3 mm between lines (`.cases` in book_style.css). Was: **A chapter's contents** (its first page): "the table of contents should have the
+    similar or same font size as most of the rest of the text".
+281. [x] **Done 2026-12-09:** the rows of a page at even vertical spacing, the words shared out over the pages (5, 4, 4, 4, 3, 3, 3); pictures and lines for "Statements about everyone", "No touching" and "One false statement" (`bookPictures` in test/book/book_test.dart; the engine's own sentence and rule line, and the new `BookLine.liarExample`, PROPOSED COPY for the owner: "Ben said he was in **row 4**. He is in row 3, so his statement is the **false** one.", agent drafts in the other nine languages). Was: **What the words mean**: "distribute evenly the terms and descriptions at even
+    spaces vertically" on each page; "add some examples for 'Statements about everyone',
+    'No touching', 'One false statement'" (a picture and a worked line each, as the other
+    words).
+286. [x] **Done 2026-12-09:** two pages, the objects one can be on, then those that fill their square with the areas; drawings 26 mm (15), a tile with two variants as wide as two, the columns by the count (4, 5 or 7). Was: **"What you will see on the grid" on two pages** ("so that the images would appear
+    slightly larger. Some of the images have two variants and they appear quite small").

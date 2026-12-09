@@ -90,6 +90,11 @@ mixin EsBook on WordingBase, EsNames {
     BookLine.appCode => 'Código de la app {code}',
     BookLine.stuckCode =>
       '¿No sabes cómo seguir? En el juego, abre la puerta Libro (o Código de libro en el menú) y escribe el código del caso. Coloca a las personas cuya posición tengas clara y luego pide una pista.',
+    // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
+    // line under the books' picture of "Una declaración falsa".
+    BookLine.liarExample =>
+      'Ben dijo que estaba en la **fila 4**. Está en la fila 3, así que su '
+          'declaración es la **falsa**.',
   };
 
   @override

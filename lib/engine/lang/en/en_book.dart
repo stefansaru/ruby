@@ -84,6 +84,13 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
     BookLine.appCode => 'App code {code}',
     BookLine.stuckCode =>
       "Stuck? In the game, open the Book door (or Book code in the menu) and type the case's code. Place the people you are sure of, then ask for a hint.",
+    // The worked line under the books' picture of "One false statement"
+    // (owner, 2026-12-09, TODO 281). NEW ENGLISH SENTENCE, PROPOSED COPY:
+    // listed for the owner's approval in
+    // output/progress/books_layout_20261209.md.
+    BookLine.liarExample =>
+      'Ben said he was in **row 4**. He is in row 3, so his statement is the '
+          '**false** one.',
   };
 
   @override

@@ -56,7 +56,7 @@
   --t-term: 15pt;              /* an explanation on a page of words */
   --term-pic: 36mm;            /* its picture */
   --t-see: 14pt;               /* a name on a chapter's page of objects */
-  --see-pic: 15mm;             /* a drawing there */
+  --see-pic: 26mm;             /* a drawing there (15 mm until the two pages of 2026-12-09, TODO 286) */
 
   --gap: 4mm;                  /* between cards, grids, columns */
   --cap: 8mm;                  /* the line over or under a grid */
@@ -170,7 +170,11 @@ img { display: block; }
    the same day so that four words fit a page), its title, example and
    explanation on the right, the pictures stacked down the page; the
    explanation at the ruled 15 points, never fitted. */
-.term-rows { display: flex; flex-direction: column; gap: var(--term-row-gap); }
+/* The rows of a page at even vertical spacing, sharing the room the page
+   leaves (owner, 2026-12-09, TODO 281: "distribute evenly the terms and
+   descriptions at even spaces vertically"); until then stacked from the
+   top, --term-row-gap apart, the room left under them. */
+.term-rows { display: flex; flex-direction: column; gap: var(--term-row-gap); flex: 1 0 auto; justify-content: space-evenly; }
 .term-row { display: grid; grid-template-columns: var(--term-row-pic) 1fr; column-gap: var(--gap); align-items: start; font-size: var(--t-term); line-height: 1.08; }
 .term-row .side { width: 100%; }
 .term-row .pic { width: 100%; aspect-ratio: 1; object-fit: contain; }
@@ -191,7 +195,10 @@ img { display: block; }
 .k-chapter .kicker { font-family: var(--f-bold); font-size: 22pt; color: var(--muted); }
 .k-chapter h1 { font-size: 64pt; margin: 2mm 0 3mm; }
 .k-chapter .levels { font-family: var(--f-bold); font-size: 17pt; color: var(--level); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 9mm; }
-.cases { display: grid; grid-template-columns: auto auto auto 1fr; gap: 5mm 10mm; font-size: 24pt; align-items: baseline; }
+/* The list of cases at the body's size (owner, 2026-12-09, TODO 280: "the
+   similar or same font size as most of the rest of the text"; 24 points
+   from 2026-12-08 until then). */
+.cases { display: grid; grid-template-columns: auto auto auto 1fr; gap: 3mm 8mm; font-size: var(--t-body); align-items: baseline; }
 /* A row of the place's drawings under the list (owner, 2026-12-08). */
 .vignette { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 16mm; padding-top: 6mm; border-top: .6pt solid var(--line); }
 .vignette img { height: 22mm; width: 22mm; object-fit: contain; }
@@ -203,10 +210,18 @@ img { display: block; }
 .k-see h2 { margin-bottom: 3mm; }
 .k-see h3 { font-size: calc(17pt * var(--fit)); color: var(--ink); margin-top: calc(4mm * var(--fit)); }
 .k-see .note { font-size: calc(var(--t-small) * var(--fit)); margin: 1mm 0 2.5mm; }
-.tiles { display: grid; grid-template-columns: repeat(var(--cols, 6), 1fr); gap: calc(2.5mm * var(--fit)) 2mm; }
-.tile { text-align: center; font-size: calc(var(--t-see) * var(--fit)); line-height: 1.02; }
-.tile .arts { display: flex; justify-content: center; gap: 1mm; height: calc(var(--see-pic) * var(--fit)); margin-bottom: 1mm; }
-.tile .arts img { height: 100%; width: calc(var(--see-pic) * var(--fit) * 1.1 / var(--n, 1)); object-fit: contain; }
+/* The objects on two pages (owner, 2026-12-09, TODO 286): the columns set
+   per page by tool/make_book.py (--cols), a tile with two drawn variants
+   as wide as two (--n), each variant at the full --see-pic; until then one
+   page, six columns, 15 mm drawings, the two variants of an object sharing
+   one tile's width. */
+.tiles { display: grid; grid-template-columns: repeat(var(--cols, 6), 1fr); grid-auto-flow: dense; gap: calc(3mm * var(--fit)) 2mm; }
+.tile { text-align: center; font-size: calc(var(--t-see) * var(--fit)); line-height: 1.02; grid-column: span var(--n, 1); }
+.tile .arts { display: flex; justify-content: center; gap: 2mm; height: calc(var(--see-pic) * var(--fit)); margin-bottom: 1mm; }
+/* A drawing is --see-pic wide, or as wide as its share of the tile where
+   the tile is narrower (seven columns, or two variants side by side):
+   never past the tile, so never past the margin. */
+.tile .arts img { height: 100%; width: min(calc(var(--see-pic) * var(--fit)), calc((100% - 2mm * (var(--n, 1) - 1)) / var(--n, 1))); object-fit: contain; }
 .tile .nm { font-family: var(--f-bold); font-size: .95em; }
 .tile .sq { color: var(--ink-soft); }
 .areas { font-size: calc(var(--t-body) * var(--fit)); }
@@ -302,17 +317,27 @@ img { display: block; }
 
 /* ------------------------------------------------------------ notes */
 
-.ruled { flex: 1 1 0; margin-top: 2mm; }
+/* The lines fill the room under the heading and stop at its foot, however
+   tall the chapter's banner (2026-12-09: a Christmas Notes page overflowed
+   by a line under a tall strip). */
+.ruled { flex: 1 1 0; min-height: 0; overflow: hidden; margin-top: 2mm; }
 .ruled div { height: var(--rule-gap); border-bottom: .5pt solid #b9bcc2; }
 
 /* ------------------------------------------------------------ solutions */
 
 .sols { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 4mm var(--gap); margin-top: 3mm; }
 .sol { display: flex; flex-direction: column; min-height: 0; font-size: 12.5pt; line-height: 1.05; }
-.sol .h { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--f-bold); color: var(--brand); font-size: 14pt; margin-bottom: 1mm; }
+/* "Case 48" and "page 98" side by side, centred over the grid, and the
+   case's code as bare digits at the foot of the tile (owner, 2026-12-09,
+   TODO 278); "Case 48" left and "page 98" right from 2026-12-08 night
+   until then. */
+.sol .h { display: flex; justify-content: center; gap: 4mm; align-items: baseline; font-family: var(--f-bold); color: var(--brand); font-size: 14pt; margin-bottom: 1mm; }
 .sol .h .pg { font-family: var(--f-text); font-size: 13pt; color: var(--ink-soft); }
+.sol .code { text-align: center; font-size: 13pt; color: var(--ink-soft); margin-top: 1mm; line-height: 1; }
 .sol figure { margin: 0; flex: 1 1 0; min-height: 0; container-type: size; }
-.sol figure img { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); margin: 0 auto; }
+/* The grid as large as its tile allows, with the code's line under it. */
+.sol .sq { --side: min(100cqw, 100cqh - 6mm); width: var(--side); margin: 0 auto; }
+.sol .sq img { width: var(--side); height: var(--side); }
 
 /* ------------------------------------------------------------ promo square */
 

@@ -160,6 +160,14 @@ enum BookLine {
   /// 2026-12-09.
   stuckCode,
 
+  /// Under the books' own picture of the word "One false statement"
+  /// (owner, 2026-12-09, TODO 281: "add some examples for 'Statements
+  /// about everyone', 'No touching', 'One false statement'"): the worked
+  /// line of the picture, in which Ben, placed on row 3, said he was on row
+  /// 4. The picture's cast is the glossary's, Anna and Ben, in every story.
+  /// PROPOSED COPY (2026-12-09), not yet approved by the owner.
+  liarExample,
+
   // "Grids" and "Statements", the links between the two pages of a
   // spread (gridsLink, statementsLink), left the books on 2026-12-08,
   // night (owner: no page arrows between the pages of a spread).

@@ -1798,6 +1798,32 @@ APP-L10N-004):
   `etsy_pdf`, `etsy_promo_docx` and `etsy_promo_pdf`, files named `<book>_en_<size>`, the
   Word files always kept, `_work` kept, and every earlier batch kept.
 
+## The pages of a book before the afternoon of 2026-12-09
+
+Replaced by the owner's layout requests of 2026-12-09, afternoon (TODO 278-281, 286;
+docs/features/Books.md, "The owner's layout requests of 2026-12-09, afternoon"):
+
+- **The solutions' heads** (ruling 8 of 2026-12-08 night): over each solved grid "Case 48"
+  on the left and "page 98" on the right, nothing under the grid. Since 2026-12-09 the two
+  stand side by side, centred, and the case's code is under the grid as bare digits.
+- **The Notes pages** (owner, 2026-12-07; ruled since; four drawings of the place until B1
+  of 2026-12-09): a ruled page wherever a two-page case would have started on a right
+  page, the cases in the generator's order. Since 2026-12-09 a one-page case of the
+  chapter is printed before the spread instead, the cases are numbered in page order,
+  and a Notes page stands only where the chapter has no one-page case left (the run
+  names it).
+- **A chapter's list of cases at 24 points** (ruling 3 on the proof of 2026-12-08, "larger
+  type on the contents and on a chapter's page"): the body's 16 points since 2026-12-09.
+- **The pages of words stacked from the top**, the rows 4 mm apart and the room left under
+  them, the words four a page and the last page with what was left (two words): since
+  2026-12-09 the rows share the page at even spacing and the words are shared out over
+  the pages (5, 4, 4, 4, 3, 3, 3). The words "Statements about everyone", "No touching" and
+  "One false statement" had no picture and no example line in the books (the game's
+  glossary still has none).
+- **"What you will see on the grid" on one page**, six columns, drawings 15 mm, the two
+  drawn variants of an object sharing one tile's width: two pages since 2026-12-09, 26 mm
+  drawings, a variant tile as wide as two.
+
 ## Wording before the owner's rulings of 2026-12-09
 
 Until the rulings on the campaign report (`output/explore_campaign/REPORT.md`, R07 to

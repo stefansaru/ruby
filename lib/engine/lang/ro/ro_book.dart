@@ -87,6 +87,11 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
     BookLine.appCode => 'Cod pentru aplicație {code}',
     BookLine.stuckCode =>
       'Te-ai blocat? În joc, deschide ușa Carte (sau Cod de carte din meniu) și introdu codul cazului. Așază pe grilă persoanele ale căror poziții le cunoști, apoi cere un indiciu.',
+    // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
+    // line under the books' picture of "O afirmație falsă".
+    BookLine.liarExample =>
+      'Ben a spus că era pe **rândul 4**. El este pe rândul 3, deci '
+          'afirmația lui este cea **falsă**.',
   };
 
   @override

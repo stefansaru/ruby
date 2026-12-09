@@ -1940,3 +1940,43 @@ From `output/progress/rulings_20261209.md` (R ids of `output/explore_campaign/RE
   GameRules, Modes, GEN-053, GEN-073, History.
 - **TODO**: every request of the owner goes into TODO.md as soon as it is clear (owner,
   after the restart); section 13 lists the rulings of 2026-12-09.
+
+## The book layout requests of 2026-12-09 (afternoon; TODO 278-281 and 286)
+
+On branch `worktree-agent-ac30ea51c0d3d8c0d`, in the owner's words on the books of
+`output/20261209_085026/`; docs/features/Books.md, "The owner's layout requests of
+2026-12-09, afternoon"; the English books made with it in `output/20261209_104855/`
+(nine PDFs, every check passed). Progress note `output/progress/books_layout_20261209.md`.
+
+- **278, the solutions:** "Case 48" and "page 98" side by side, centred over each solved
+  grid; the case's code as bare digits under the grid (`.sol .h`, `.sol .code`).
+- **279, no Notes pages:** the cases of a chapter printed in the order with the fewest
+  gaps before a spread and nearest the generator's (`Book.in_page_order`, a search over
+  the chapter's cases as a set and the side of the page), and **numbered in page order**;
+  a Notes page only where every order leaves a gap, which the run names. Left: the
+  chapters of spreads only (three first pages and five spreads are 13 pages, so of two
+  such chapters in a row one opens its first spread on a right page): 3 Notes pages in
+  the English Detective and Christmas books, 4 in Cats, 3 to 7 in the other languages,
+  for the owner (a fourth opener page, the Notes page at a chapter's end, or the
+  progression of 282). Also for the owner: the numbers now differ by language where the
+  6x6 spreads differ, and the frozen books number by the generator's order (287).
+- **280:** a chapter's list of cases at the body's 16 points.
+- **281:** the rows of a page of words at even vertical spacing, the words shared out
+  over the pages (`words_split`); the books' own pictures and lines for "Statements
+  about everyone", "No touching" and "One false statement" (`bookPictures` in
+  test/book/book_test.dart, drawn with the game's `GridPictureView`): the engine's own
+  sentence and rule line under the first two, and a new book line under the third,
+  `BookLine.liarExample`, PROPOSED COPY awaiting the owner ("Ben said he was in **row
+  4**. He is in row 3, so his statement is the **false** one."), with agent drafts in the
+  other nine languages.
+- **286:** "What you will see on the grid" on two pages (the objects one can be on; the
+  objects that fill their square, and the areas), drawings 26 mm, a tile with two variants
+  as wide as two, the columns by the count (`SEE_COLUMNS`); a drawing never wider than its
+  share of the tile (the first run put a 26 mm drawing past the margin in seven columns).
+- **Found:** since the book codes of the morning, `book_test.dart` hid the language's
+  `code` with the case's, so every language's maps and solved maps were filed under the
+  case's code and drawn once, in English: the books of `output/20261209_085026/` show
+  English area names on every map of every language. Fixed (`caseCode`); the maps must be
+  drawn again for every language (no `--reuse-pictures`, or delete `maps/` and `solved/`).
+  And a Christmas Notes page overflowed by a line under a tall strip: the ruled lines are
+  clipped at the foot of their room now.

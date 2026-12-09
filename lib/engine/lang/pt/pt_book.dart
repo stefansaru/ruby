@@ -91,6 +91,12 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
     BookLine.appCode => 'Código para o app {code}',
     BookLine.stuckCode =>
       'Travou? No jogo, abra a porta Livro (ou Código do livro no menu) e digite o código do caso. Coloque as pessoas cuja posição você já sabe e depois peça uma pista.',
+    // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
+    // line under the books' picture of "Uma afirmação falsa". Portugal
+    // says the same (ptPtBookLine leaves it).
+    BookLine.liarExample =>
+      'Ben disse que estava na **linha 4**. Ele está na linha 3, então a '
+          'afirmação dele é a **falsa**.',
   };
 
   @override

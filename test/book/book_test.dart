@@ -32,6 +32,7 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/glossary.dart';
 import 'package:ruby/engine/lang/lang.dart';
+import 'package:ruby/engine/lesson_people.dart' show lessonSquare;
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/tier.dart';
@@ -89,6 +90,49 @@ void main() {
       expect(second.area, find.area, reason: mode.name);
       expect(first.area, isNot(find.area), reason: mode.name);
       expect(c.answerIn(pos), 1, reason: mode.name);
+    }
+  });
+
+  test("APP-L10N-004 the books' own pictures of three words (2026-12-09): the "
+      'chairs of a statement about everyone crossed out and the rest open; '
+      'under no touching the squares next to Ben and the find crossed out '
+      'and four left to Anna; Ben off the row his false statement names', () {
+    for (final mode in Mode.values) {
+      final own = bookPictures(mode);
+      expect(own.keys, <String>['general', 'notouch', 'liar']);
+      for (final p in own.values) {
+        expect(p.example, isNot(contains('[[')), reason: mode.name);
+        expect(p.example.trim(), isNotEmpty, reason: mode.name);
+      }
+      final general = own['general']!.picture;
+      expect(general.no, hasLength(3), reason: mode.name);
+      expect(general.yes, hasLength(13), reason: mode.name);
+      expect(general.placed, isEmpty, reason: mode.name);
+      final notouch = own['notouch']!.picture;
+      final squares = <int, String>{
+        for (final Cell x in notouch.c.cells)
+          x.index: '${String.fromCharCode(65 + x.col)}${x.row + 1}',
+      };
+      expect(
+        notouch.yes.map((int x) => squares[x]).toSet(),
+        <String>{'D1', 'D3', 'A4', 'C4'},
+        reason: mode.name,
+      );
+      expect(
+        notouch.no.map((int x) => squares[x]).toSet(),
+        <String>{'A1', 'C1', 'A3', 'C3', 'D4'},
+        reason: mode.name,
+      );
+      expect(own['notouch']!.example, contains('**'), reason: mode.name);
+      final liar = own['liar']!.picture;
+      expect(liar.yes, hasLength(4), reason: mode.name);
+      final benAt = liar.c.cells[liar.placed[1]!];
+      expect(benAt.row, 2, reason: mode.name);
+      expect(liar.yes.contains(liar.placed[1]), isFalse, reason: mode.name);
+    }
+    // Christmas speaks of its own lost thing, never of the ruby.
+    for (final p in bookPictures(Mode.christmas).values) {
+      expect(p.example.toLowerCase(), isNot(contains('ruby')));
     }
   });
 
@@ -210,6 +254,16 @@ void main() {
             '$out/$code/terms/$book/${term.id}.png',
           );
         }
+        // The books' own pictures of three words the game's glossary
+        // explains without one (owner, 2026-12-09, TODO 281).
+        final own = bookPictures(mode);
+        for (final entry in own.entries) {
+          await shoot(
+            GridPictureView(entry.value.picture),
+            320,
+            '$out/$code/terms/$book/${entry.key}.png',
+          );
+        }
         // The worked example of the rules page (owner, 2026-12-08, the
         // review of the en-US book): a 3x3 grid of two areas, two people
         // and the find, solved, drawn as the solutions are.
@@ -242,9 +296,13 @@ void main() {
           // The case's code (docs/features/BookCodes.md, 2026-12-09): the
           // frozen case with this very text, so that a book never prints the
           // code of a case that has changed since the freeze.
-          final code = bookCodeByHash[sha256Hex('${text.trim()}\n')];
+          // Not named `code`: that is the language's, and the maps and
+          // solved maps are filed under it (2026-12-09: a `code` here hid
+          // it, and the maps of every language went under the case's code
+          // and were drawn once, in the first language's words).
+          final caseCode = bookCodeByHash[sha256Hex('${text.trim()}\n')];
           expect(
-            code,
+            caseCode,
             isNotNull,
             reason:
                 '${c.id} is not frozen as it is printed: run `dart run '
@@ -357,7 +415,7 @@ void main() {
             'id': c.id,
             // Printed right-aligned on the case's heading line and with its
             // solution, "App code 482-913" (BookLine.appCode).
-            'code': formatBookCode(code!),
+            'code': formatBookCode(caseCode!),
             'chapter': chapter,
             // No title: the titles left the books on 2026-12-05 (owner;
             // APP-UX-025).
@@ -487,16 +545,21 @@ void main() {
             for (final term in glossary)
               () {
                 final picture = TermPicture.of(term);
+                // The books' own picture of a word, where the glossary
+                // has none (2026-12-09, TODO 281).
+                final mine = own[term.id];
                 return <String, Object?>{
                   'id': term.id,
                   'title': term.title,
                   'text': termText(term, mode),
-                  'picture': picture == null
+                  'picture': picture == null && mine == null
                       ? null
                       : '$code/terms/$book/${term.id}.png',
                   'wide': (picture?.c.grids.length ?? 1) > 1,
                   // A picture of the whole board has no statement.
-                  'example': picture == null || picture.whole
+                  'example': picture == null
+                      ? mine?.example
+                      : picture.whole
                       ? null
                       : picture.example(mode),
                 };
@@ -597,6 +660,160 @@ CaseDef exampleCase(Mode mode) {
       'solution $a=1:1:2 $b=1:3:1 $v=1:2:3',
     ].join('\n'),
   );
+}
+
+/// A picture the books draw themselves for a word the game's glossary
+/// explains without one, and the line under it.
+typedef BookPicture = ({GridPicture picture, String example});
+
+/// The books' own pictures of three words (owner, 2026-12-09, TODO 281:
+/// "add some examples for 'Statements about everyone', 'No touching', 'One
+/// false statement'", "a picture and a worked line each, as the other
+/// words"), by the word's id. The scenes are in the case text format, as
+/// the glossary's are, with the glossary's cast (Anna, Ben and the thing
+/// to find) in every story; the squares lit and crossed out are worked out
+/// from the case's own rules, so a picture cannot disagree with the rule it
+/// shows. The line under a picture is the engine's own sentence where there
+/// is one (the statement about everyone, the no-touching rule line); under
+/// the false statement it is the books' own `BookLine.liarExample`. The
+/// game's glossary shows these three words without a picture still.
+Map<String, BookPicture> bookPictures(Mode mode) {
+  const people = 'person A Anna f\nperson B Ben m\nsilent V Vera f';
+  CaseDef scene(String id, String grid, String after) => parseCase(
+    'case book-$id\ntitle $id\nsetting home\n$grid\n$people\n$after',
+  );
+  // A Christmas example is told with a Christmas lost thing, as the
+  // glossary's are (`TermPicture`): no card at Christmas speaks of the ruby.
+  CaseDef told(CaseDef c) => mode == Mode.christmas && c.lost == null
+      ? c.copyWith(lost: lostThings.first)
+      : c;
+  Find shown(CaseDef c) => mode == Mode.christmas && c.lost == null
+      ? lostFind(lostThings.first)
+      : findOf(c, mode);
+  int who(CaseDef c, String id) => c.people.indexWhere((Person p) => p.id == id);
+  GridPicture picture(
+    CaseDef c, {
+    required Set<int> yes,
+    Map<int, int> placed = const <int, int>{},
+    Set<int> no = const <int>{},
+  }) => GridPicture(
+    c: c,
+    placed: placed,
+    yes: yes,
+    no: no,
+    find: shown(c),
+    mode: mode,
+  );
+
+  // Statements about everyone: "No one was on a chair, and the ruby wasn't
+  // there either." Nobody is placed; the chairs are crossed out and every
+  // other square is open to everyone.
+  final general = scene(
+    'general',
+    '''
+area K Kitchen
+area G Garden
+kind c sit chair
+grid Home 4 4
+K.. Kc. G.. G..
+K.. K.. G.. G..
+K.. K.. G.. Gc.
+Kc. K.. G.. G..''',
+    'clue * count 0 on c',
+  );
+  final chairs = <int>{
+    for (final Cell x in general.cells)
+      if (x.kind >= 0) x.index,
+  };
+
+  // No touching: Ben on B2 and the thing to find on E5; Anna may be on any
+  // square not in their rows and columns and not next to either, not even
+  // diagonally. The squares a newcomer would still count, those touching
+  // one of them at a corner, are crossed out.
+  final notouch = scene(
+    'notouch',
+    '''
+area K Kitchen
+grid Home 5 5
+K.. K.. K.. K.. K..
+K.. K.. K.. K.. K..
+K.. K.. K.. K.. K..
+K.. K.. K.. K.. K..
+K.. K.. K.. K.. K..''',
+    'rule notouch\nclue A is in K',
+  );
+  final ben = lessonSquare(notouch, 'B2');
+  final vera = lessonSquare(notouch, 'E5');
+  bool clear(int x) => !notouch.conflict(x, ben) && !notouch.conflict(x, vera);
+
+  // One false statement: Anna said she was in column 1 and is; Ben said he
+  // was in row 4 and is in row 3. Row 4, where his statement puts him, is
+  // lit; he is drawn where he is.
+  final liar = scene(
+    'liar',
+    '''
+area K Kitchen
+grid Home 4 4
+K.. K.. K.. K..
+K.. K.. K.. K..
+K.. K.. K.. K..
+K.. K.. K.. K..''',
+    'rule liar\nclue A is col 1\nclue B is row 4',
+  );
+
+  return <String, BookPicture>{
+    'general': (
+      picture: picture(
+        general,
+        yes: <int>{
+          for (final Cell x in general.cells)
+            if (!chairs.contains(x.index)) x.index,
+        },
+        no: chairs,
+      ),
+      example: stripLinks(
+        words.clue(told(general), general.clues.single, mode),
+      ),
+    ),
+    'notouch': (
+      picture: picture(
+        notouch,
+        placed: <int, int>{who(notouch, 'B'): ben, who(notouch, 'V'): vera},
+        yes: <int>{
+          for (final Cell x in notouch.cells)
+            if (notouch.canOccupy(x.index) &&
+                !notouch.clash(x.index, ben) &&
+                !notouch.clash(x.index, vera))
+              x.index,
+        },
+        no: <int>{
+          for (final Cell x in notouch.cells)
+            if (clear(x.index) &&
+                (notouch.touching(x.index, ben) ||
+                    notouch.touching(x.index, vera)))
+              x.index,
+        },
+      ),
+      // The rule line as a case prints it: the first rule of a no-touch
+      // case on a square grid.
+      example: stripLinks(describeRules(told(notouch), mode).first),
+    ),
+    'liar': (
+      picture: picture(
+        liar,
+        placed: <int, int>{
+          who(liar, 'A'): lessonSquare(liar, 'A1'),
+          who(liar, 'B'): lessonSquare(liar, 'C3'),
+          who(liar, 'V'): lessonSquare(liar, 'D2'),
+        },
+        yes: <int>{
+          for (final Cell x in liar.cells)
+            if (x.row == 3) x.index,
+        },
+      ),
+      example: words.bookLine(BookLine.liarExample),
+    ),
+  };
 }
 
 /// The books' own words in the language in use (APP-L10N-004), for

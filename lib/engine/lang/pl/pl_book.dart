@@ -89,6 +89,11 @@ mixin PlBook on WordingBase, PlNames, PlStory {
     BookLine.appCode => 'Kod do aplikacji {code}',
     BookLine.stuckCode =>
       'Nie wiesz, co dalej? W grze otwórz drzwi Książka (albo Kod z książki w menu) i wpisz kod sprawy. Ustaw na planszy te osoby, których miejsca znasz, a potem poproś o podpowiedź.',
+    // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
+    // line under the books' picture of "Jedna fałszywa wypowiedź".
+    BookLine.liarExample =>
+      'Ben powiedział, że był w **rzędzie 4**. Jest w rzędzie 3, więc to '
+          'jego wypowiedź jest **fałszywa**.',
   };
 
   @override

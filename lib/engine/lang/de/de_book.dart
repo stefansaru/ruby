@@ -92,6 +92,11 @@ mixin DeBook on WordingBase, DeCommon {
     BookLine.appCode => 'App-Code {code}',
     BookLine.stuckCode =>
       'Kommst du nicht weiter? Öffne im Spiel die Tür „Buch“ (oder „Buchcode“ im Menü) und gib den Code des Falls ein. Setze die Personen, bei denen du dir sicher bist, und bitte dann um einen Tipp.',
+    // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
+    // line under the books' picture of "Eine falsche Aussage".
+    BookLine.liarExample =>
+      'Ben sagte, er sei in **Zeile 4**. Er ist in Zeile 3, also ist seine '
+          'Aussage die **falsche**.',
   };
 
   @override

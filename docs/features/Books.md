@@ -24,6 +24,13 @@ Letter), in A4 and in US Letter as a download for Etsy, plus square pictures for
 Etsy listing (owner, 2026-11-26). The pages are HTML and CSS printed by headless Chrome
 since 2026-12-08 (next section); no Word file is made any more.
 
+**Changed on 2026-12-09, afternoon:** the solutions' heads, the cases in page order with
+one-page cases in place of Notes pages, a chapter's list at the body's size, the pages of
+words at even spacing with three more pictures, the objects of a place on two pages
+(TODO 278-281, 286; section "The owner's layout requests of 2026-12-09, afternoon").
+Not yet made in every language: the English books of `output/20261209_104855/` show it
+(nine PDFs, every check passed; Detective 148 pages, Cats 152, Christmas 150).
+
 **Changed on 2026-12-08:** the owner moved the layout from Word to HTML and CSS printed
 to PDF by headless Chrome and changed the page plan with it (next section); after the
 proof of the key pages the owner ruled on its design the same evening ("The owner's
@@ -90,6 +97,90 @@ is in docs/History.md (2026-12-09).
    are stuck") ends with the "Stuck? …" line when book.json has it (a book line named
    `stuck…`, other than the heading).
 
+### The owner's layout requests of 2026-12-09, afternoon (TODO 278-281, 286)
+
+Asked in the owner's words on the books of `output/20261209_085026/` and built the same
+day (DoneLog, "The book layout requests of 2026-12-09"). What the pages did before is in
+docs/History.md ("The pages of a book before the afternoon of 2026-12-09").
+
+1. **The solutions (278):** "put the Case number and Page number close together side by
+   side, centered horizontally; underneath on the bottom side the app code, without
+   writing the 'App code', just the 'nnn-nnn'". Over each solved grid "Case 48" and
+   "page 98" side by side, centred (both links back to the case); under the grid the
+   case's code as bare digits, "482-913" (`code` of book.json; nothing while a case has
+   none). This replaces ruling 8 of 2026-12-08 night (Case left, page right). Nine a page
+   stay; the code's line takes 6 mm of a tile's height.
+2. **No Notes pages (279):** "Instead of the Notes pages ... add at convenient places where
+   Notes pages used to be, simply the one-page puzzles." Within a chapter the cases are
+   printed in the order with the fewest gaps before a spread, and among those the order
+   nearest the generator's (`Book.in_page_order`: a search over the chapter's cases as a
+   set and the side of the page; at each step the earliest case still to come that leaves
+   the fewest gaps). So a one-page case fills the page before a spread, or follows a
+   spread that would otherwise start on a right page. **The cases are numbered in page
+   order** ("Case 12" is the twelfth case a reader meets; the generator's id,
+   `book-detective-04-20`, keeps the generator's number): a book's `caseHeads`, its
+   chapter lists, bookmarks and solutions all follow. The run prints the cases printed out
+   of the generator's order. **Where every order leaves a gap, a Notes page still fills
+   it**, and the run names it ("Notes pages: 3 (before case 46, 51, 56)"). *Why it
+   happens:* a chapter of spreads only (hard and expert, 7x7 to 9x9; and any chapter whose
+   6x6 cases all became spreads) has three first pages and five two-page cases, 13 pages:
+   its first spread lands on a left page only if the chapter opens on a right page, and
+   the next such chapter then opens on a left page. In the books of 2026-12-09 that leaves
+   3 Notes pages in the English books (chapters 10 to 12; 4 in the English Cats book) and
+   3 to 7 in the others (German Cats, with ten 6x6 spreads, 7). What would end it is the
+   owner's to choose: a fourth page in the opener of such a chapter (or the Notes page at
+   the chapter's end, so that every chapter opens on a right page), one page of objects
+   again for those chapters, or the progression of TODO 282 (10 cases a place, the bell
+   topped at Hard), which mixes the sizes of every chapter.
+   **A consequence to rule on:** the 6x6 cases that are spreads differ by language
+   (`shared_layout` is per language), so the page order and the numbers differ by language
+   too (English Detective prints the generator's cases 19 and 20 the other way round,
+   German 14 and 15); and the frozen books (`lib/data/books/`, docs/features/BookCodes.md)
+   number their cases in the generator's order. The codes themselves are by the case's
+   text and stay right; the number beside a code is not the printed one until the freeze of
+   TODO 287 takes the page order, or the order is made the same in every language (the
+   union of the languages' 6x6 spreads, at the cost of a few more spreads in the shorter
+   languages).
+3. **A chapter's list of cases at the body's size (280):** "the table of contents should
+   have the similar or same font size as most of the rest of the text": `--t-body`, 16
+   points, with 3 mm between lines (24 points since ruling 3 on the proof of 2026-12-08).
+4. **What the words mean (281):** "distribute evenly the terms and descriptions at even
+   spaces vertically" and "add some examples for 'Statements about everyone', 'No
+   touching', 'One false statement'". The rows of a page share the page's room at even
+   spacing (`justify-content: space-evenly`), and the words are shared out over the pages
+   so that no page is nearly empty (26 words in 7 pages: 5, 4, 4, 4, 3, 3, 3; until then
+   4, 4, 4, 4, 4, 4, 2). The three words have a picture and a line each, drawn by the books
+   themselves (`bookPictures` in test/book/book_test.dart; the game's glossary shows them
+   without a picture still): *Statements about everyone*, two areas and three chairs,
+   nobody placed, the chairs crossed out and every other square open, under the engine's
+   own sentence "**No one** was on a **chair**, and the ruby wasn't there either."; *No
+   touching*, a 5x5 grid with Ben on B2 and the find on E5, the four squares left to Anna
+   lit and the five a newcomer would count (touching one of them at a corner) crossed
+   out, under the engine's rule line "No two people were next to each other, **not even
+   diagonally**, and the ruby was next to nobody."; *One false statement*, Anna on A1,
+   the find on D2, Ben on C3 and row 4 lit, under the books' own line (`BookLine.
+   liarExample`, **proposed copy, not approved**): "Ben said he was in **row 4**. He is in
+   row 3, so his statement is the **false** one." The other nine languages carry agent
+   drafts of that line. At Christmas the lines name the Christmas lost thing, as the
+   glossary's do.
+5. **"What you will see on the grid" on two pages (286):** "so that the images would appear
+   slightly larger. Some of the images have two variants and they appear quite small".
+   The first page the objects one can be on, the second the objects that fill their
+   square and the areas; a drawing 26 mm (15 until then), a tile with two drawn variants
+   as wide as two tiles with each variant at the full size (they shared one tile until
+   then); the columns of a page by how many drawings it holds (`SEE_COLUMNS`: 4 up to 20,
+   5 up to 30, else 7), and a drawing never wider than its share of the tile. A chapter is
+   three pages before its first case, which is why 279 reorders the cases of every
+   chapter.
+
+Found on the way (2026-12-09): since the book codes of that morning `book_test.dart`
+named the case's code `code`, the name of the language, so the maps and solved maps of
+every language were filed under the case's code (`output/book/639966/detective/maps/`)
+and drawn once, in the first language's words: the books of `output/20261209_085026/`
+show English area names on every map. Fixed (`caseCode`); the maps of every language
+must be drawn again (`py -3 tool/make_books.py` without `--reuse-pictures`, or after
+deleting `output/book/<lang>/<book>/maps` and `solved`).
+
 ## The layout in HTML (owner, 2026-12-08)
 
 The owner ruled on 2026-12-08:
@@ -111,9 +202,10 @@ The owner ruled on 2026-12-08:
      smallest size moves to a spread by itself, and the run names it.
    - **7x7, 8x8, 9x9: a spread that always starts on a left-hand (even) page.** Left:
      the cards. Right: the coloured grid on top, the answer line, then the grey practice
-     grid under it, the same size (the owner's idea: the grids stacked). A ruled Notes
-     page fills any gap so that the spreads align. The Etsy PDFs keep the same order of
-     pages.
+     grid under it, the same size (the owner's idea: the grids stacked). A one-page case
+     of the chapter fills any gap so that the spreads align (owner, 2026-12-09, TODO 279;
+     a ruled Notes page until then, and still where the chapter has no one-page case
+     left). The Etsy PDFs keep the same order of pages.
    - **10x10 and larger** (later volumes; none in volume 1): three pages, the cards,
      the coloured grid, the grey grid.
    - **The practice grid is always as large as the coloured one.** *Why:* the review's
@@ -211,11 +303,13 @@ chapters, the floor of 13.5 points for a spread's cards, Etsy files of up to 19.
 8. **The solutions** (owner: "In the solutions chapter, above each solution on the left
    there is 'Case #'. Above and on the right should be 'page #'. Please remove the text
    under each solved case solution, it doesn't need to be there."): over each solved grid
-   "Case 48" on the left and "page 98" on the right (the book's own `page` word, the
-   case's first page: a spread is found by where it opens, and one word reads the same on
-   every tile), both links back to the case; no caption under the grid. Nine a page stay:
-   in three columns a tile is as wide as its column, so it cannot grow into the room the
-   captions left.
+   "Case 48" and "page 98" (the book's own `page` word, the case's first page: a spread is
+   found by where it opens, and one word reads the same on every tile), both links back
+   to the case; no caption under the grid. Nine a page stay: in three columns a tile is as
+   wide as its column, so it cannot grow into the room the captions left. **Since the
+   afternoon of 2026-12-09 the two stand side by side, centred, with the case's code
+   under the grid** (TODO 278, "The owner's layout requests of 2026-12-09"); until then
+   "Case 48" on the left and "page 98" on the right (docs/History.md).
 
 *Why (owner):* the statements and everything a reader writes belong together on the
 cards page, the grids page is for the grids; the foot tells where one is in the book.
@@ -314,7 +408,9 @@ in `output/review/book_design/`), and the owner ruled the same evening:
 10. **A Notes page carries the chapter in its running head** like the pages around it,
     no subtitle (owner, 2026-12-08; its four drawings of the place went with B1 of
     2026-12-09). *Why:* its running head said only the mode in the middle of a
-    chapter (Gemini; the agent saw the same).
+    chapter (Gemini; the agent saw the same). Since the afternoon of 2026-12-09 a Notes
+    page stands only where a chapter has no one-page case left to fill the gap before a
+    spread (TODO 279).
 11. **The Etsy promo leads with a whole one-page case** (cards and grids, a 5x5 where
     there is one) in front of the spread. *Why:* a page of cards alone led until then.
 12. **The sign × of "3×3" and "4×4" in running text is set in Jersey 15**, which draws a
@@ -323,8 +419,9 @@ in `output/review/book_design/`), and the owner ruled the same evening:
 **How the HTML layout works** (`tool/make_book.py`). Every page is a box of the page's
 exact size, so the run knows every page's number and side itself (Chrome cannot print
 "page 143" of an anchor) and mirrors the margins page by page. It plans the whole book
-(title, contents, how to play, the tips, the pages of words, two pages per chapter, the
-cases, Notes pages before a spread that would start on a right page, the solutions),
+(title, contents, how to play, the tips, the pages of words, three pages per chapter, the
+cases in page order with a one-page case before a spread that would start on a right
+page, else a Notes page, the solutions),
 then has Chrome lay out the whole book once without its pictures (`--dump-dom`), where
 `tool/book_fit.js` sets each page's type as large as fits between the design's largest
 and smallest and reports a page that does not fit even at the smallest. A 6x6 case that
@@ -342,10 +439,11 @@ page's type fitting; an Etsy file of 20 MB or more fails the run.
 
 **The proof**: `py -3 tool/make_book.py --proof --lang en-US,ro --book detective
 --target kdp --size a4` prints the key pages only, with their page numbers in the whole
-book: title, contents, how to play and the tips, the first page of words, the first
-chapter's two pages, a 4x4 case, the 6x6 case with the most words, the first Notes page,
-an 8x8 spread, the 9x9 spread with the most words, the page of solutions that holds it,
-and one promo square. It writes `output/book_proof/<lang>_<book>_<target>_<size>.pdf`, a
+book: title, contents, how to play and the tips, the first and the last page of words,
+the first chapter's three pages, a 4x4 case, the 6x6 case with the most words, the first
+one-page case printed before a spread and the page before it, the first Notes page if
+any, an 8x8 spread, the 9x9 spread with the most words, the page of solutions that holds
+it, and one promo square. It writes `output/book_proof/<lang>_<book>_<target>_<size>.pdf`, a
 PNG of each page in a folder of that name, and one contact sheet `..._sheet.png` with
 the pages side by side as spreads, in 5 to 9 seconds. *Why:* a change of the design is
 judged on these pages in seconds, before a batch. `--case 26,40` adds those cases of the
@@ -400,12 +498,13 @@ The books say **grid**, never "map", and **case** for a puzzle (owner, 2026-12-0
 | 2 | Contents: on each line the page first, then the part: "3 How to play", "14 Home (very easy, easy)", "138 Solutions"; with links (owner, 2026-12-07, problem 130; no chapter number and no strip since B2, 2026-12-09). |
 | 3 | How to play: the three steps, the worked example on a small 3×3 grid, three first pictures (since 2026-12-08). |
 | 4 | "When you are stuck": the tips, on a page of their own since 2026-12-08. |
-| 5 onwards | What the words mean, only the words this book uses: each word a row, its picture 40 mm wide on the left and its explanation on the right, four a page (B3, 2026-12-09). |
-| 2 per chapter | First: "Chapter 1", place, levels, and a line per case: "page 10 4×4 Case 1" (owner, 2026-12-07, problem 131: the page first, then the size, then the case; no place, it is the chapter's). Next: the objects of the place (which hold someone, which fill their square, how many squares a long one covers) and its areas, under "What you will see on the grid". On any page. |
+| 5 onwards | What the words mean, only the words this book uses: each word a row, its picture 40 mm wide on the left and its explanation on the right, four a page (B3, 2026-12-09), the rows at even vertical spacing and the words shared out so that no page is nearly empty (TODO 281, 2026-12-09); the three case-rule words with the books' own pictures. |
+| 3 per chapter | First: "Chapter 1", place, levels, and a line per case at the body's size: "page 10 4×4 Case 1 Very easy" (owner, 2026-12-07, problem 131: the page first, then the size, then the case; no place, it is the chapter's; 16 points since TODO 280, 2026-12-09). Then two pages under "What you will see on the grid" (TODO 286, 2026-12-09; one until then): the objects of the place one can be on, then those that fill their square (how many squares a long one covers) and the areas. On any page. |
 | 1 per case up to 6x6 | Number, level, size, cast; the lines of where one may be and the case's rules; the statements about everyone in a box; the cards two to a row, filling the room; under them the grid and the practice grid, "Try ideas here", side by side and the same size; the answer line and links to the words and the solution. On any page (owner, 2026-12-08). |
 | 2 per case 7x7 to 9x9 | Left (even) page: the head as above and the cards, as large as the page allows. Right: the grid, the answer line, the practice grid under it as large as the grid, links to the words and to the solution (owner, 2026-12-08). |
 | 3 per case from 10x10 | The cards, the grid, the practice grid, from a left page (owner, 2026-12-08; no such case in volume 1). |
-| (some) | "Notes": a ruled page, put in where a two-page case would start on a right page. |
+| 7 | Solutions, nine a page: over each solved grid "Case 48" and "page 98" side by side, centred; under it the case's code as bare digits (TODO 278, 2026-12-09). |
+| (few) | "Notes": a ruled page, put in where a two-page case would start on a right page and the chapter has no one-page case left to print before it (owner, 2026-12-09, TODO 279; before that day wherever a spread would start on a right page). The run names them. |
 
 The plan of 2026-12-07, which the Word books laid out, is in docs/History.md (2026-12-08).
 
@@ -1088,10 +1187,12 @@ squares, most of it Word.
 
 ## Not done, and not checked
 
-- **The code on the page** (APP-L10N-005): in `book.json` since 2026-12-09; printed by
-  `tool/make_book.py` and checked by `tool/book_html_check.py` next (another agent's
-  work). The codes are drafts until the owner approves the final PDFs
-  ([BookCodes.md](BookCodes.md)).
+- **The code on the page** (APP-L10N-005): in `book.json` since 2026-12-09, printed on
+  the heading line (B8) and under the solved grid (TODO 278) since that day;
+  `tool/book_html_check.py` does not yet check that every code of the book is printed.
+  The codes are drafts until the owner approves the final PDFs
+  ([BookCodes.md](BookCodes.md)); their numbers follow the generator's order, the printed
+  numbers the page order (TODO 279, above).
 - **A native reader** of any language but English (TODO 142): the books' own words and
   the game's are agent drafts read by ChatGPT only.
 - **Covers** for KDP (front, spine, back, with bleed) are a separate file KDP asks for.

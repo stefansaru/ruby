@@ -90,6 +90,11 @@ mixin ItBook on WordingBase, ItNames {
     BookLine.appCode => 'Codice app {code}',
     BookLine.stuckCode =>
       'Non sai come andare avanti? Nel gioco apri la porta Libro (o Codice del libro nel menu) e digita il codice del caso. Posiziona le persone di cui conosci la posizione, poi chiedi un indizio.',
+    // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
+    // line under the books' picture of "Una dichiarazione falsa".
+    BookLine.liarExample =>
+      'Ben ha detto di essere nella **riga 4**. È nella riga 3, quindi la '
+          'sua dichiarazione è quella **falsa**.',
   };
 
   @override

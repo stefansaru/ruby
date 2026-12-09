@@ -135,6 +135,15 @@ MIN_SQUARE = 10.0
 # 2026-12-09 six in three columns (docs/History.md).
 WORDS_PER_PAGE = (4, 3, 2)
 SOLUTIONS_PER_PAGE = 9
+# A chapter's objects on two pages since 2026-12-09 (owner, TODO 286: "so
+# that the images would appear slightly larger. Some of the images have two
+# variants and they appear quite small"): first what one can be on, then
+# what fills its square, with the areas. One page until then.
+SEE_PAGES = 2
+# The columns of a page of objects by how many drawings it holds (a tile
+# with two drawn variants is as wide as two), so that the drawings are as
+# large as the page allows.
+SEE_COLUMNS = ((20, 4), (30, 5), (10 ** 6, 7))
 # Drawings in the row under a chapter's list of cases.
 VIGNETTE = 6
 
@@ -501,6 +510,8 @@ class Book:
                                    encoding='utf-8'))
         self.text = self.data['words']
         self.lines = self.text['lines']
+        # The cases in the generator's order until `plan`, which puts them
+        # in page order and numbers them so (2026-12-09, TODO 279).
         self.cases = self.data['cases']
         self.number = {c['id']: i + 1 for i, c in enumerate(self.cases)}
         used = {'rowcol'}
@@ -537,14 +548,67 @@ class Book:
         return 'spread' if side <= SPREAD_SIDE else 'three'
 
     def of_chapter(self, index):
+        """The cases of a chapter in page order (`self.cases`)."""
         return [c for c in self.cases if c['chapter'] == index + 1]
+
+    def pages_of(self, case):
+        return {'one': 1, 'spread': 2, 'three': 3}[self.layout(case)]
+
+    def in_page_order(self, cases, page):
+        """The cases of one chapter in the order they are printed, the
+        first starting on [page] (owner, 2026-12-09, TODO 279: "Instead of
+        the Notes pages ... add at convenient places where Notes pages used
+        to be, simply the one-page puzzles"). A case of two or three pages
+        must start on a left (even) page; the order is the one with the
+        fewest gaps, and among those the one nearest the generator's: at
+        each step the earliest case still to come that leaves the fewest
+        gaps (so a one-page case fills the page before a spread, or follows
+        a spread that would otherwise start on a right page). The cases are
+        numbered in this order. Where every order leaves a gap (a chapter
+        of spreads only, whose three first pages put its first spread on a
+        right page), a Notes page fills it (`plan`), and the run names it.
+        The search is over the chapter's cases as a set and the side of the
+        page (a chapter has few cases: 2^n states)."""
+        sizes = [self.pages_of(c) for c in cases]
+        n, done = len(cases), (1 << len(cases)) - 1
+
+        @functools.lru_cache(maxsize=None)
+        def gaps(mask, odd):
+            """The fewest Notes pages for the cases not in [mask], the next
+            starting on a right page when [odd]."""
+            if mask == done:
+                return 0
+            return min(step(mask, odd, i)[0] for i in range(n)
+                       if not mask >> i & 1)
+
+        def step(mask, odd, i):
+            gap = 1 if sizes[i] > 1 and odd else 0
+            after = (odd + gap + sizes[i]) % 2
+            return gap + gaps(mask | 1 << i, after), after
+
+        out, mask, odd = [], 0, page % 2
+        while mask != done:
+            least = gaps(mask, odd)
+            for i in range(n):
+                if mask >> i & 1:
+                    continue
+                total, after = step(mask, odd, i)
+                if total == least:
+                    out.append(cases[i])
+                    mask, odd = mask | 1 << i, after
+                    break
+        return out
 
     def plan(self):
         """Every page of the book in order, as (kind, argument), and the
-        page of every anchor. A spread starts on a left (even) page, a
-        ruled Notes page before it where it would not (owner, 2026-12-07
-        and 2026-12-08)."""
+        page of every anchor. A spread starts on a left (even) page; where
+        it would not, a one-page case of the chapter is printed before it
+        (owner, 2026-12-09, TODO 279), and only where the chapter has none
+        left a ruled Notes page (owner, 2026-12-07 and 2026-12-08), which
+        the run names. Since 2026-12-09 the cases are numbered in page order
+        (`self.cases`, `self.number`)."""
         pages, at = [], {}
+        ordered, self.gaps, self.moved = [], [], []
 
         def add(kind, arg=None):
             pages.append((kind, arg))
@@ -554,33 +618,43 @@ class Book:
         add('contents')
         at['howto'] = add('howto')
         add('stuck')
-        per = self.words_per
-        self.word_pages = [self.terms[i:i + per]
-                           for i in range(0, len(self.terms), per)]
+        self.word_pages = self.words_split()
         for k in range(len(self.word_pages)):
             n = add('words', k)
             at.setdefault('words', n)
             for term in self.word_pages[k]:
                 at['t-' + term['id']] = n
         for i in range(len(self.data['chapters'])):
-            mine = self.of_chapter(i)
+            mine = [c for c in self.data['cases'] if c['chapter'] == i + 1]
             if not mine:
                 continue
             at['chapter-%d' % (i + 1)] = add('chapter', i)
-            add('see', i)
-            for case in mine:
+            # The objects of the place on two pages (owner, 2026-12-09,
+            # TODO 286); one until then.
+            for part in range(SEE_PAGES):
+                add('see', (i, part))
+            order = self.in_page_order(mine, len(pages) + 1)
+            self.moved += [c['id'] for c, was in zip(order, mine)
+                           if c['id'] != was['id']]
+            ordered += order
+            for case in order:
                 kind = self.layout(case)
                 if kind == 'one':
                     at['case-%s' % case['id']] = add('case1', case)
                     continue
                 if (len(pages) + 1) % 2 == 1:
                     add('notes', case['chapter'] - 1)
+                    self.gaps.append(case['id'])
                 at['case-%s' % case['id']] = add('cards', case)
                 if kind == 'spread':
                     add('stack', case)
                 else:
                     add('grid', case)
                     add('practice', case)
+        # The cases in page order, and their numbers: "Case 12" is the
+        # twelfth case a reader meets (owner, 2026-12-09, TODO 279).
+        self.cases = ordered
+        self.number = {c['id']: i + 1 for i, c in enumerate(ordered)}
         per = SOLUTIONS_PER_PAGE
         for k in range(0, len(self.cases), per):
             n = add('sols', k)
@@ -589,6 +663,21 @@ class Book:
                 at['sol-%s' % case['id']] = n
         self.pages, self.at = pages, at
         return pages
+
+    def words_split(self):
+        """The words over their pages: as many pages as `words_per` a page
+        need, the words shared out so that no page is nearly empty (owner,
+        2026-12-09, TODO 281: the rows of a page stand at even spacing, so
+        a last page of one word would spread it over the page)."""
+        per = self.words_per
+        count = -(-len(self.terms) // per)
+        out, start = [], 0
+        for k in range(count):
+            size = len(self.terms) // count + (
+                1 if k < len(self.terms) % count else 0)
+            out.append(self.terms[start:start + size])
+            start += size
+        return out
 
     # -- small pieces
 
@@ -866,20 +955,29 @@ class Book:
                     esc(' \u00b7 '.join(self.levels(mine))), rows, vignette))
         return self.section(n, 'chapter', body, chapter)
 
-    def page_see(self, n, i):
+    def page_see(self, n, arg):
+        """"What you will see on the grid", on two pages since 2026-12-09
+        (owner, TODO 286: "so that the images would appear slightly larger.
+        Some of the images have two variants and they appear quite small"):
+        the first page the objects one can be on, the second the objects
+        that fill their square and the areas. A tile with two drawn variants
+        is as wide as two tiles, each variant at the full size (until then
+        the two shared one tile's width); the columns of a page follow how
+        many drawings it holds (SEE_COLUMNS)."""
+        i, part = arg
         chapter = self.data['chapters'][i]
         out = ['<h2>%s</h2>' % esc(self.lines['seeTitle'])]
-        for on, title, note in ((True, 'canBeOnTitle', 'canBeOnNote'),
-                                (False, 'nobodyOnTitle', 'nobodyOnNote')):
-            things = [o for o in chapter['objects'] if o['on'] == on]
-            if not things:
-                continue
-            tiles = []
+        on, title, note = ((True, 'canBeOnTitle', 'canBeOnNote'),
+                           (False, 'nobodyOnTitle', 'nobodyOnNote'))[part]
+        things = [o for o in chapter['objects'] if o['on'] == on]
+        if things:
+            tiles, units = [], 0
             for thing in things:
                 arts = ([thing['art']] + list(thing.get('more') or [])
                         if thing['art'] else [])
                 pics = ''.join('<img src="%s">' % self.pics.thing(a)
                                for a in arts)
+                units += max(1, len(arts))
                 tiles.append(
                     '<div class="tile" style="--n:%d"><div class="arts">%s</div>'
                     '<div class="nm">%s</div>%s</div>' % (
@@ -887,14 +985,17 @@ class Book:
                         esc(thing.get('said') or thing['name']),
                         '<div class="sq">%s</div>' % esc(thing['squaresNote'])
                         if thing.get('squaresNote') else ''))
+            cols = next(c for most, c in SEE_COLUMNS if units <= most)
             out.append('<h3>%s</h3><p class="note">%s</p>'
-                       '<div class="tiles">%s</div>' % (
+                       '<div class="tiles" style="--cols:%d">%s</div>' % (
                            esc(self.lines[title]), esc(self.lines[note]),
-                           ''.join(tiles)))
-        out.append('<h3>%s</h3><p class="areas">%s.</p><p class="note">%s</p>'
-                   % (esc(self.lines['areasTitle']),
-                      esc(', '.join(chapter['areas'])),
-                      esc(self.lines['areasNote'])))
+                           cols, ''.join(tiles)))
+        if part == SEE_PAGES - 1:
+            out.append('<h3>%s</h3><p class="areas">%s.</p>'
+                       '<p class="note">%s</p>'
+                       % (esc(self.lines['areasTitle']),
+                          esc(', '.join(chapter['areas'])),
+                          esc(self.lines['areasNote'])))
         return self.section(n, 'see', ''.join(out), chapter)
 
     # -- cases
@@ -1053,7 +1154,9 @@ class Book:
         four drawings of the place beside the heading went on 2026-12-09
         (owner, B1)."""
         chapter = self.data['chapters'][i]
-        lines = int((self.text_h - 40) // 8)
+        # More lines than the page holds: the stylesheet clips them at the
+        # foot of the ruled room (--rule-gap apart).
+        lines = int(self.text_h // 8)
         body = '<h1>%s</h1><div class="ruled">%s</div>' % (
             esc(self.lines['notes']), '<div></div>' * lines)
         return self.section(n, 'notes', body, chapter)
@@ -1061,18 +1164,25 @@ class Book:
     def page_sols(self, n, k):
         cells = []
         for case in self.cases[k:k + SOLUTIONS_PER_PAGE]:
-            # "Case 48" on the left, its first page on the right, both a
-            # link back to the case; no caption under the grid (owner,
-            # 2026-12-08 night).
+            # "Case 48" and "page 98" side by side over the grid, centred,
+            # both a link back to the case; under the grid, at the foot of
+            # the tile, the case's code for the app as bare digits,
+            # "482-913" (owner, 2026-12-09, TODO 278: "close together side
+            # by side, centered horizontally"; "without writing the 'App
+            # code', just the 'nnn-nnn'"). Until then "Case 48" on the left
+            # and "page 98" on the right (owner, 2026-12-08 night); no
+            # caption under the grid since that night.
             to = anchor('case-%s' % case['id'])
+            code = ('<div class="code">%s</div>' % esc(case['code'])
+                    if case.get('code') else '')
             cells.append(
                 '<div class="sol" id="%s"><div class="h"><a href="#%s">%s</a>'
                 '<a class="pg" href="#%s">%s</a></div>'
-                '<figure><img src="%s"></figure></div>' % (
+                '<figure><div class="sq"><img src="%s">%s</div></figure></div>' % (
                     anchor('sol-%s' % case['id']), to,
                     esc(self.case_head(case)), to,
                     self.page_ref(self.at['case-%s' % case['id']]),
-                    self.pics.solved(case['solved'][0])))
+                    self.pics.solved(case['solved'][0]), code))
         head = '<h1%s>%s</h1>' % (
             ' id="%s"' % anchor('solutions') if k == 0 else '',
             esc(self.lines['solutions']))
@@ -1204,16 +1314,20 @@ def words_in(case):
 
 def proof_pages(book, extra=()):
     """The key pages for the owner (phase 1): the front matter, the first
-    page of words, the first chapter's two pages, a 4x4 and a 5x5 case, the 6x6 case
-    with the most words, the first Notes page, an 8x8 spread, the 9x9 spread
-    with the most words and the page of solutions that holds it."""
+    page of words, the first chapter's three pages, a 4x4 and a 5x5 case,
+    the 6x6 case with the most words, the first one-page case moved before a
+    spread, the first Notes page if any, an 8x8 spread, the 9x9 spread with
+    the most words and the page of solutions that holds it."""
     kinds = [k for k, _ in book.pages]
     first = {}
     for n, (kind, arg) in enumerate(book.pages, 1):
         first.setdefault(kind, n)
     chosen = {first['title'], first['contents'], first['howto'],
               first['stuck'], first['words'], first['chapter'],
-              first['chapter'] + 1}
+              # The last page of words too (2026-12-09): the books' own
+              # pictures of three words are on it.
+              first['words'] + len(book.word_pages) - 1}
+    chosen.update(first['chapter'] + 1 + k for k in range(SEE_PAGES))
     if 'notes' in kinds:
         chosen.add(first['notes'])
 
@@ -1238,6 +1352,13 @@ def proof_pages(book, extra=()):
     moved = [c for c in book.cases if c['id'] in book.spreads]
     if moved:
         picks.append(moved[0])
+    # The first one-page case printed before a spread in place of a Notes
+    # page (2026-12-09, TODO 279), and the page before it.
+    forward = [c for c in book.cases if c['id'] in book.moved
+               and book.layout(c) == 'one']
+    if forward:
+        picks.append(forward[0])
+        chosen.add(case_page(forward[0]) - 1)
     eight = [c for c in book.cases if side(c) == 8]
     if eight:
         picks.append(max(eight, key=lambda c: (len(c['general']), words_in(c))))
@@ -1346,6 +1467,16 @@ def summary(book, over):
                      {'case1': 'one-page', 'cards': 'spreads'}[k], v)
                      for k, v in sorted(book.card_pt.items())),
                  ', '.join(map(str, spreads)) or 'none')]
+    # The cases printed out of the generator's order to fill the gap
+    # before a spread, by their new numbers, and the gaps no one-page case
+    # was left to fill, where a Notes page stays (2026-12-09, TODO 279).
+    moved = sorted(book.number[i] for i in book.moved)
+    gaps = sorted(book.number[i] for i in book.gaps)
+    lines.append('cases out of the generator\'s order (page order): %s; '
+                 'Notes pages: %d%s' % (
+                     ', '.join(map(str, moved)) or 'none', len(gaps),
+                     ' (before case %s)' % ', '.join(map(str, gaps))
+                     if gaps else ''))
     problems = ['page %d (%s) does not fit at the smallest type' % o
                 for o in over]
     return lines, problems

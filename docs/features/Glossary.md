@@ -101,7 +101,9 @@ corner of an area; in the row, in the column; see; above, below; left, right; ab
 the right; exactly N rows or columns; diagonal; steps; same area; alone; alone with;
 others in the area; the only one; two grids (id `twogrids`, `grid` until 2026-12-02);
 same position; everyone except; statements
-about everyone; no touching; one false statement ("one liar" until 2026-12-08, owner). The last four have no picture.
+about everyone; no touching; one false statement ("one liar" until 2026-12-08, owner). The last four have no picture
+in the game; the printed books draw their own for the last three since 2026-12-09 (owner,
+TODO 281; `bookPictures` in test/book/book_test.dart, docs/features/Books.md).
 
 **In** (id `in`, added 2026-12-01) reads: "**In** an area means on any square of that
 area. The thick walls show where an area ends, and its name is on a tag." ("written on

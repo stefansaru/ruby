@@ -87,6 +87,11 @@ mixin FrBook on WordingBase, FrCommon {
     BookLine.appCode => "Code de l'app {code}",
     BookLine.stuckCode =>
       "Vous ne savez plus comment avancer ? Dans le jeu, ouvrez la porte Livre (ou Code du livre dans le menu) et saisissez le code de l'enquête. Placez les personnes dont vous connaissez la position, puis demandez un indice.",
+    // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
+    // line under the books' picture of "Une déclaration fausse".
+    BookLine.liarExample =>
+      "Ben a dit qu'il était dans la **ligne 4**. Il est dans la ligne 3, "
+          'donc sa déclaration est la **fausse**.',
   });
 
   @override
