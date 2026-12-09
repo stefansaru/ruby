@@ -144,6 +144,42 @@ abstract final class Progress {
     gridNumbers.value = store.read('grid_numbers') != 'off';
     sound.value = store.read('sound') != 'off';
     vibration.value = store.read('vibration') != 'off';
+    bookSolved.value = _ids(store.read(_booksKey));
+    bookRecent.value = _ids(store.read(_recentKey)).take(recentBooks).toList();
+  }
+
+  /// The book cases solved, by code (docs/features/BookCodes.md;
+  /// APP-UX-035): under their own key, `solved.books`, so that a case
+  /// reprinted unchanged, which keeps its code (GEN-082), is solved in
+  /// every edition at once, and no door's list counts them.
+  static final ValueNotifier<Set<String>> bookSolved =
+      ValueNotifier<Set<String>>(<String>{});
+  static const String _booksKey = 'solved.books';
+
+  /// Ticks the book case of [code].
+  static void markBookSolved(String code) {
+    if (bookSolved.value.contains(code)) return;
+    bookSolved.value = <String>{...bookSolved.value, code};
+    _save(_booksKey, bookSolved.value.join(','));
+  }
+
+  /// The codes of the book cases opened last, the latest first: the Book
+  /// door shows them under its empty box (owner, 2026-12-08 night: "the
+  /// last three book cases under the box").
+  static final ValueNotifier<List<String>> bookRecent =
+      ValueNotifier<List<String>>(<String>[]);
+  static const String _recentKey = 'book.recent';
+
+  /// How many [bookRecent] keeps.
+  static const int recentBooks = 3;
+
+  /// [code] was opened: first of [bookRecent].
+  static void openedBook(String code) {
+    bookRecent.value = <String>[
+      code,
+      ...bookRecent.value.where((String c) => c != code),
+    ].take(recentBooks).toList();
+    _save(_recentKey, bookRecent.value.join(','));
   }
 
   /// Saving must never break play: a failed write is dropped, and what
@@ -158,7 +194,10 @@ abstract final class Progress {
 
   /// Ticks [caseId] in the mode in use, or for every mode when it is a
   /// lesson. Cases made on request have no place in the list, so no tick.
-  static void markSolved(String caseId) {
+  /// A case of a printed book is ticked by its [book] code instead, under
+  /// its own key ([markBookSolved]; APP-UX-035).
+  static void markSolved(String caseId, {String? book}) {
+    if (book != null) return markBookSolved(book);
     if (isRandomId(caseId) || solved.value.contains(caseId)) return;
     if (isLessonId(caseId)) {
       _lessons = <String>{..._lessons, caseId};
@@ -278,8 +317,11 @@ abstract final class Progress {
   /// tell the everyday cases too; Detective keeps the keys of before, so
   /// what was opened before the doors stays with it, and a Christmas
   /// case's id is its own.
+  /// A book case's id is its own whatever door is in use (2026-12-09).
   static String _extrasKey(String caseId) =>
-      mode.value == Mode.cat ? 'extras.cat.$caseId' : 'extras.$caseId';
+      mode.value == Mode.cat && !caseId.startsWith('book-')
+      ? 'extras.cat.$caseId'
+      : 'extras.$caseId';
 
   /// How many extra statements each person of [caseId] has open in the
   /// mode in use: one number per person, never negative, whatever was

@@ -82,6 +82,17 @@ const List<String> markedGetters = <String>[
   'lessonLeaveAsk',
   'lessonLeave',
   'lessonStay',
+  'bookDoorLabel',
+  'bookDoorLine',
+  'bookPageTitle',
+  'bookCodePrompt',
+  'bookRecentHeading',
+  'bookCodeTypo',
+  'bookCodeUnknown',
+  'bookCodeNotDigit',
+  'bookCodeMenu',
+  'caseLeaveAsk',
+  'bookBack',
 ];
 
 class MarkedWording extends WordingEnGb {
@@ -220,6 +231,34 @@ class MarkedWording extends WordingEnGb {
   String get lessonLeave => _m(super.lessonLeave);
   @override
   String get lessonStay => _m(super.lessonStay);
+  @override
+  String get bookDoorLabel => _m(super.bookDoorLabel);
+  @override
+  String get bookDoorLine => _m(super.bookDoorLine);
+  @override
+  String get bookPageTitle => _m(super.bookPageTitle);
+  @override
+  String get bookCodePrompt => _m(super.bookCodePrompt);
+  @override
+  String get bookRecentHeading => _m(super.bookRecentHeading);
+  @override
+  String get bookCodeTypo => _m(super.bookCodeTypo);
+  @override
+  String get bookCodeUnknown => _m(super.bookCodeUnknown);
+  @override
+  String get bookCodeNotDigit => _m(super.bookCodeNotDigit);
+  @override
+  String get bookCodeMenu => _m(super.bookCodeMenu);
+  @override
+  String get caseLeaveAsk => _m(super.caseLeaveAsk);
+  @override
+  String get bookBack => _m(super.bookBack);
+  @override
+  String bookCardLine(int volume, Mode mode, int number) =>
+      _m(super.bookCardLine(volume, mode, number));
+  @override
+  String bookBarLine(int volume, int number) =>
+      _m(super.bookBarLine(volume, number));
   // ---- names ----
   @override
   String name(NameKind kind, String key, {String? place}) =>

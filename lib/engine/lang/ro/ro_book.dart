@@ -85,6 +85,10 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'paginile {from}–{to}',
+    // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
+    BookLine.appCode => 'Cod pentru aplicație {code}',
+    BookLine.stuckCode =>
+      'Te-ai blocat? În joc, deschide ușa Carte (sau Cod de carte din meniu) și introdu codul cazului. Așază pe grilă persoanele ale căror poziții le cunoști, apoi cere un indiciu.',
   };
 
   @override

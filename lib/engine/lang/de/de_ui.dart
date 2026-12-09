@@ -281,6 +281,39 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get lessonStay => 'Bleiben';
 
+  // Book codes (docs/features/BookCodes.md; APP-UX-035, 2026-12-09).
+  // English approved by the owner; this language an agent draft,
+  // checked by ChatGPT (output/translation/ai/book_codes_copy_chatgpt.md).
+  @override
+  String get bookDoorLabel => 'Buch';
+  @override
+  String get bookDoorLine => 'Spiele einen Fall aus den gedruckten Büchern.';
+  @override
+  String get bookPageTitle => 'Fälle aus den Büchern';
+  @override
+  String get bookCodePrompt =>
+      'Gib den 6-stelligen Code ein, der im Buch unter einem Fall '
+          'steht.';
+  @override
+  String get bookRecentHeading => 'Zuletzt geöffnet';
+  @override
+  String get bookCodeTypo =>
+      'Dieser Code hat einen Tippfehler. Prüfe jede Ziffer.';
+  @override
+  String get bookCodeUnknown =>
+      'Kein Fall aus den Büchern hat diesen Code. Prüfe den Code oder '
+          'aktualisiere das Spiel.';
+  @override
+  String get bookCodeNotDigit => 'Ein Buchcode besteht nur aus Ziffern.';
+  @override
+  String get bookCodeMenu => 'Buchcode';
+  @override
+  String get caseLeaveAsk =>
+      'Diesen Fall verlassen? Die Personen, die du gesetzt hast, gehen '
+          'verloren.';
+  @override
+  String get bookBack => 'Zurück';
+
   @override
   String get glossaryLabel => 'Glossar';
   @override

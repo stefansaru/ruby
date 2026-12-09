@@ -152,8 +152,11 @@ void main() {
           }
           // The books' page range keeps the renderer's "{from}" and "{to}"
           // (owner, 2026-12-08; test/lang/book_words_test.dart checks both).
+          // The book code's line keeps "{code}" (2026-12-09).
           final printed = s.kind == 'bookLine pagesRange'
               ? line.replaceAll('{from}', '').replaceAll('{to}', '')
+              : s.kind == 'bookLine appCode'
+              ? line.replaceAll('{code}', '')
               : line;
           expect(fault(printed), isNull, reason: '$where: "$line"');
           final clue = s.clue;

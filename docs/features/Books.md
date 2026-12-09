@@ -378,6 +378,19 @@ every book afresh in the gates (ten seconds). *Why (2026-12-01):* the cases are 
 text in `output/book/cases/`, outside git, and those of 2026-11-27 no longer parsed four
 days later; nothing had noticed.
 
+## The codes of the cases (2026-12-09)
+
+Every case carries a 6-digit code, printed "App code 482-913" right-aligned on its heading
+line and with its solution, that opens it in the game's Book door (owner, the concept of
+2026-12-08 night and the rulings of 2026-12-09). The codes, the freezing of a book into
+the game and the checks are in [BookCodes.md](BookCodes.md) (GEN-082, GEN-083,
+APP-UX-035, APP-L10N-005). `book.json` gives each case its `code` ("482-913"), taken from
+the frozen case with the same text, and `words.lines` the lines `appCode` ("App code
+{code}") and `stuckCode` ("Stuck? In the game, open the Book door ..."). The codes of
+2026-12-09 are DRAFTS: a case changed before the owner approves the final PDFs is frozen
+again and gets a new code (`dart run tool/freeze_book.dart --book=all --draft`); a book
+made from cases not frozen as they are fails, so it never prints a stale code.
+
 ## How it is made
 
 One command makes every book in every language of the menu (owner, 2026-12-08: "please
@@ -1003,6 +1016,10 @@ squares, most of it Word.
 
 ## Not done, and not checked
 
+- **The code on the page** (APP-L10N-005): in `book.json` since 2026-12-09; printed by
+  `tool/make_book.py` and checked by `tool/book_html_check.py` next (another agent's
+  work). The codes are drafts until the owner approves the final PDFs
+  ([BookCodes.md](BookCodes.md)).
 - **A native reader** of any language but English (TODO 142): the books' own words and
   the game's are agent drafts read by ChatGPT only.
 - **Covers** for KDP (front, spine, back, with bleed) are a separate file KDP asks for.

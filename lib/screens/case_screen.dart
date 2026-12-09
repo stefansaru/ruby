@@ -13,6 +13,7 @@ import '../engine/session.dart';
 import '../engine/tier.dart';
 import '../engine/wording.dart';
 import '../lessons/telling.dart';
+import '../services/book_cases.dart';
 import '../services/packs.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
@@ -59,6 +60,7 @@ class CaseScreen extends StatefulWidget {
     required this.pack,
     required this.index,
     this.random,
+    this.book,
     super.key,
   }) : lessons = null,
        assert(index >= 0 && index < pack.length, 'no such case in the pack');
@@ -71,6 +73,7 @@ class CaseScreen extends StatefulWidget {
     super.key,
   }) : pack = const <String>[],
        random = null,
+       book = null,
        assert(index >= 0 && index < lessons.length, 'no such lesson');
 
   /// The cases of one tier, in the text format.
@@ -85,6 +88,9 @@ class CaseScreen extends StatefulWidget {
   /// another like it (owner, 2026-12-01; GEN-037). Null for a shipped
   /// case and a lesson.
   final RandomRequest? random;
+
+  /// A case of a printed book, in its own story, ticked by code (APP-UX-035).
+  final BookCase? book;
 
   /// One pulse of a piece just placed (owner, 2026-12-03; APP-GAM-015):
   /// twice on its square, once on a wrong one.
@@ -828,6 +834,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// The story follows the case: a Christmas case is always told as
   /// one, and no other case ever is.
   Mode get mode {
+    if (widget.book case final BookCase b) return b.mode; // APP-UX-035
     if (c.lost != null) return Mode.christmas;
     final chosen = Progress.mode.value;
     return chosen == Mode.christmas ? Mode.detective : chosen;
@@ -1136,7 +1143,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         // X mode goes by itself (owner, 2026-12-04; APP-GAM-017).
         xMode = false;
         _snapList();
-        Progress.markSolved(c.id);
+        Progress.markSolved(c.id, book: widget.book?.code);
         // The piece that was placed last is the one that pulses.
         _targetFound(session.personAt(cell));
       } else {
@@ -1580,7 +1587,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
           // The menu has no mode: a case is told in the mode of its door
           // (APP-UX-017). While a lesson's walkthrough leads, only the lit
           // control answers.
-          AppMenu(story: mode, enabled: now == null),
+          AppMenu(story: mode, enabled: now == null, leaveFirst: _mayLeave),
         ],
       ),
       // Once the walkthrough is closed or over: the way back into it, the
@@ -1680,7 +1687,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                 : 16,
             right: 16,
             child: TitleToast(
-              caseBarLine(c, widget.index, lesson: lesson != null),
+              widget.book?.barLine ??
+                  caseBarLine(c, widget.index, lesson: lesson != null),
             ),
           ),
         if (now != null)
@@ -1884,25 +1892,13 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   bool get _tipsShown =>
       session.complete && session.solved && (lesson?.tips.isNotEmpty ?? false);
 
-  /// The level of this shipped case, told in the story on screen: the
-  /// level whose pack is the one played, looked for first in the story's
-  /// own packs; null for a pack of no level (a test's own).
-  RandomRequest? _levelOrder() {
-    final story = mode;
-    final text = widget.pack[widget.index];
-    for (final byText in <bool>[false, true]) {
-      for (final m in <Mode>[story, ...Mode.values.where((x) => x != story)]) {
-        final packs = packsFor(m);
-        for (final tier in tiersOf(m)) {
-          final pack = packs[tier.name]!;
-          if (byText ? pack.contains(text) : identical(pack, widget.pack)) {
-            return (tier: tier, mode: story);
-          }
-        }
-      }
-    }
-    return null;
-  }
+  /// The level of this shipped case, told in the story on screen
+  /// ([levelOfPack]); null for a pack of no level (a test's, a book's).
+  RandomRequest? _levelOrder() =>
+      levelOfPack(widget.pack, widget.pack[widget.index], mode);
+
+  /// "Book code" asks first from an unsolved case with someone placed.
+  Future<bool> _mayLeave() => askLeaveCase(context, session);
 
   Widget _solvedCard(BuildContext context) {
     final lessons = widget.lessons;
@@ -1951,7 +1947,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       making: making,
       // After the last lesson (owner, 2026-12-03, B7).
       endLine: lessons != null && !hasNext ? words.lastLessonLine : null,
-      onBack: lessons != null && !hasNext
+      // A book case: only "Back", to the Book door (APP-UX-035).
+      backLabel: widget.book == null ? null : words.bookBack,
+      onBack: (lessons != null || widget.book != null) && !hasNext
           ? () => Navigator.of(context).maybePop()
           : null,
     );

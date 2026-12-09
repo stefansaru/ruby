@@ -1,0 +1,301 @@
+// The Book door, its page and the menu's "Book code" (APP-UX-035;
+// docs/features/BookCodes.md): the door last on the main page; nothing
+// under six digits; the card at six; the typing mistake, the unknown code
+// and the letter; a case played in its own story without changing the
+// doors' mode; only "Back" once solved, back to the box with the card
+// ticked; the last three opened; and the question before "Book code"
+// leaves a case with someone placed.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/books/books.dart';
+import 'package:ruby/data/cases.dart';
+import 'package:ruby/engine/book_code.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/wording.dart';
+import 'package:ruby/main.dart';
+import 'package:ruby/screens/book_screen.dart';
+import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/services/book_cases.dart';
+import 'package:ruby/services/progress.dart';
+import 'package:ruby/services/store.dart';
+
+import '../support/doors.dart';
+import '../support/taps.dart';
+
+/// The code of case [number] of [volume], edition 1.
+String codeOf(int volume, int number) => bookAppearances
+    .firstWhere(
+      (BookAppearance a) =>
+          a.volume == volume && a.edition == 1 && a.number == number,
+    )
+    .code;
+
+final Finder box = find.byKey(const ValueKey<String>('book-code-box'));
+final Finder message = find.byKey(const ValueKey<String>('book-code-message'));
+Finder card(String code) => find.byKey(ValueKey<String>('book-card-$code'));
+
+void tallPhone(WidgetTester tester) {
+  tester.view.physicalSize = const Size(1080, 2340);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+}
+
+/// The Book page on top of an empty page, as a door or the menu opens it.
+Future<void> openBookPage(WidgetTester tester) async {
+  tallPhone(tester);
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Builder(
+        builder: (context) => TextButton(
+          key: const ValueKey<String>('start'),
+          onPressed: () => BookScreen.open(context),
+          child: const Text('start'),
+        ),
+      ),
+    ),
+  );
+  await tester.tap(find.byKey(const ValueKey<String>('start')));
+  await tester.pumpAndSettle();
+}
+
+Future<void> chooseMenu(WidgetTester tester, String label) async {
+  await tester.tap(find.byTooltip(words.menuLabel).last);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(label).last);
+  await tester.pumpAndSettle();
+}
+
+Future<void> tapPerson(WidgetTester tester, String id) async {
+  final person = find.byKey(ValueKey<String>('person-$id'));
+  await tester.ensureVisible(person);
+  await tester.pumpAndSettle();
+  await tester.tapAt(tester.getTopLeft(person) + const Offset(30, 30));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  setUp(() => Progress.init(MemoryStore()));
+
+  testWidgets('APP-UX-035 the Book door stands last on the main page, under '
+      'Christmas, and opens the page of the box', (tester) async {
+    tallPhone(tester);
+    await tester.pumpWidget(const DetectiveSudokuApp());
+    await tester.pumpAndSettle();
+    final book = find.byKey(const ValueKey<String>('door-book'));
+    expect(book, findsOneWidget);
+    expect(
+      tester.getRect(book).top,
+      greaterThan(tester.getRect(door(Mode.christmas)).bottom),
+    );
+    expect(find.text(words.bookDoorLabel), findsOneWidget);
+    expect(find.text(words.bookDoorLine), findsOneWidget);
+    await tester.ensureVisible(book);
+    await tester.pumpAndSettle();
+    await tester.tap(book);
+    await tester.pumpAndSettle();
+    expect(find.byType(BookScreen), findsOneWidget);
+    expect(find.text(words.bookPageTitle), findsOneWidget);
+    expect(find.text(words.bookCodePrompt), findsOneWidget);
+    expect(find.text('482-913'), findsOneWidget);
+    expect(Progress.mode.value, Mode.detective);
+  });
+
+  testWidgets('APP-UX-035 nothing shows under six digits; at six the card, '
+      'or why there is none', (tester) async {
+    await openBookPage(tester);
+    final code = codeOf(1, 48);
+    await tester.enterText(box, code.substring(0, 5));
+    await tester.pump();
+    expect(message, findsNothing);
+    expect(card(code), findsNothing);
+    // Typed as printed, with its dash.
+    await tester.enterText(box, '${code.substring(0, 3)}-${code.substring(3)}');
+    await tester.pump();
+    expect(card(code), findsOneWidget);
+    expect(find.text('Volume 1 · Detective · Case 48'), findsOneWidget);
+    final c = parseCase(BookCases.of(code)!.text);
+    expect(find.text(words.caseTitle(c.id, c.title)), findsOneWidget);
+    // One digit wrong, then three.
+    final d = code.split('');
+    d[5] = '${(int.parse(d[5]) + 1) % 10}';
+    await tester.enterText(box, d.join());
+    await tester.pump();
+    expect(find.text(words.bookCodeTypo), findsOneWidget);
+    expect(card(code), findsNothing);
+    // A code three or more digits from every known one.
+    var n = 100003;
+    while (BookCases.lookup('$n').match != BookCodeMatch.unknown) {
+      n += 7919;
+    }
+    final far = '$n';
+    await tester.enterText(box, far);
+    await tester.pump();
+    expect(find.text(words.bookCodeUnknown), findsOneWidget);
+    await tester.enterText(box, '${code}1');
+    await tester.pump();
+    expect(find.text(words.bookCodeUnknown), findsOneWidget);
+    await tester.enterText(box, '48x');
+    await tester.pump();
+    expect(find.text(words.bookCodeNotDigit), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey<String>('book-code-clear')));
+    await tester.pump();
+    expect(message, findsNothing);
+  });
+
+  testWidgets('APP-UX-035 a card plays its case in its own story without '
+      'changing the doors; solved, only "Back", to the box and the card '
+      'ticked; the last three opened under the empty box', (tester) async {
+    await openBookPage(tester);
+    Progress.setMode(Mode.detective);
+    // A Cats case: told with cats, ticked by its code.
+    final code = codeOf(2, 1);
+    await tester.enterText(box, code);
+    await tester.pump();
+    await tester.tap(card(code));
+    await tester.pumpAndSettle();
+    final screen = tester.widget<CaseScreen>(find.byType(CaseScreen));
+    expect(screen.book!.mode, Mode.cat);
+    expect(Progress.mode.value, Mode.detective);
+    // The bar's line: "Volume 2 · Case 1".
+    final restart = tester.getRect(
+      find.ancestor(
+        of: find.byTooltip(words.restartButton),
+        matching: find.byType(IconButton),
+      ),
+    );
+    final x = tester.getRect(xButton);
+    await tester.tapAt(Offset((restart.right + x.left) / 2, x.center.dy));
+    await tester.pump();
+    expect(find.text('Volume 2 · Case 1'), findsOneWidget);
+    await tester.pumpAndSettle();
+    final c = parseCase(BookCases.of(code)!.text);
+    for (var p = 0; p < c.people.length; p++) {
+      await tapPerson(tester, c.people[p].id);
+      await tapSquare(tester, c, c.solution![p]);
+      await tester.pumpAndSettle();
+    }
+    expect(find.text(words.caseSolved), findsOneWidget);
+    expect(find.byKey(const ValueKey<String>('solved-next')), findsNothing);
+    expect(find.byKey(const ValueKey<String>('solved-another')), findsNothing);
+    final back = find.byKey(const ValueKey<String>('solved-back'));
+    expect(
+      find.descendant(of: back, matching: find.text(words.bookBack)),
+      findsOneWidget,
+    );
+    expect(Progress.bookSolved.value, <String>{code});
+    expect(Progress.solvedIn(Mode.cat), isNot(contains(c.id)));
+    await tester.ensureVisible(back);
+    await tester.pumpAndSettle();
+    await tester.tap(back);
+    await tester.pumpAndSettle();
+    expect(find.byType(CaseScreen), findsNothing);
+    expect(
+      find.text('${code.substring(0, 3)}${code.substring(3)}'),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: card(code),
+        matching: find.byKey(const ValueKey<String>('book-card-solved')),
+      ),
+      findsOneWidget,
+    );
+    // Two more opened: the three under the empty box, the latest first.
+    for (final other in <String>[codeOf(1, 2), codeOf(3, 3)]) {
+      await tester.enterText(box, other);
+      await tester.pump();
+      await tester.tap(card(other));
+      await tester.pumpAndSettle();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+    await tester.enterText(box, '');
+    await tester.pump();
+    expect(find.text(words.bookRecentHeading), findsOneWidget);
+    final tops = <double>[
+      for (final c in <String>[codeOf(3, 3), codeOf(1, 2), code])
+        tester.getRect(card(c)).top,
+    ];
+    expect(tops, orderedEquals(<double>[...tops]..sort()));
+    await tester.enterText(box, '1');
+    await tester.pump();
+    expect(find.text(words.bookRecentHeading), findsNothing);
+  });
+
+  testWidgets('APP-UX-035 "Book code" in the menu goes to the page with the '
+      'box ready, from the main page', (tester) async {
+    tallPhone(tester);
+    await tester.pumpWidget(const DetectiveSudokuApp());
+    await tester.pumpAndSettle();
+    await chooseMenu(tester, words.bookCodeMenu);
+    expect(find.byType(BookScreen), findsOneWidget);
+    final field = tester.widget<TextField>(box);
+    expect(field.autofocus, isTrue);
+    expect(field.keyboardType, TextInputType.number);
+    // From the page itself: the same page, no other.
+    await chooseMenu(tester, words.bookCodeMenu);
+    expect(find.byType(BookScreen), findsOneWidget);
+  });
+
+  testWidgets('APP-UX-035 from an unsolved case with someone placed, "Book '
+      'code" asks first: Stay keeps the case, Leave goes to the page; with '
+      'nobody placed it goes at once', (tester) async {
+    tallPhone(tester);
+    final pack = casePacks['easy']!;
+    final c = parseCase(pack.first);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => TextButton(
+            key: const ValueKey<String>('start'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => CaseScreen(pack: pack, index: 0),
+              ),
+            ),
+            child: const Text('start'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey<String>('start')));
+    await tester.pumpAndSettle();
+    await tapSquare(tester, c, c.solution![0]);
+    await tester.pumpAndSettle();
+    await chooseMenu(tester, words.bookCodeMenu);
+    expect(find.text(words.caseLeaveAsk), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey<String>('case-leave-no')));
+    await tester.pumpAndSettle();
+    expect(find.byType(CaseScreen), findsOneWidget);
+    expect(find.byType(BookScreen), findsNothing);
+    await chooseMenu(tester, words.bookCodeMenu);
+    await tester.tap(find.byKey(const ValueKey<String>('case-leave-yes')));
+    await tester.pumpAndSettle();
+    expect(find.byType(CaseScreen), findsNothing);
+    expect(find.byType(BookScreen), findsOneWidget);
+    // The page took the case's place: back goes where the case came from.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey<String>('start')), findsOneWidget);
+    // Nobody placed: no question.
+    await tester.tap(find.byKey(const ValueKey<String>('start')));
+    await tester.pumpAndSettle();
+    await chooseMenu(tester, words.bookCodeMenu);
+    expect(find.text(words.caseLeaveAsk), findsNothing);
+    expect(find.byType(BookScreen), findsOneWidget);
+  });
+
+  testWidgets('APP-UX-035 from a book case, "Book code" goes back to the '
+      'page under it', (tester) async {
+    await openBookPage(tester);
+    final code = codeOf(1, 1);
+    await tester.enterText(box, code);
+    await tester.pump();
+    await tester.tap(card(code));
+    await tester.pumpAndSettle();
+    await chooseMenu(tester, words.bookCodeMenu);
+    expect(find.byType(CaseScreen), findsNothing);
+    expect(find.byType(BookScreen), findsOneWidget);
+    expect(find.text(code), findsOneWidget);
+  });
+}

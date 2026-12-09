@@ -405,8 +405,11 @@ void main() {
       await tester.pumpWidget(DetectiveSudokuApp(key: ValueKey<Size>(logical)));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: '$logical');
+      // The modes' doors and, last, the Book door (APP-UX-035, 2026-12-09).
+      final book = find.byKey(const ValueKey<String>('door-book'));
       final rects = <Rect>[
         for (final mode in HomeScreen.doors) tester.getRect(door(mode)),
+        tester.getRect(book),
       ];
       for (var i = 1; i < rects.length; i++) {
         expect(
@@ -425,7 +428,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(
-        body.bottom - tester.getRect(door(HomeScreen.doors.last)).bottom,
+        body.bottom - tester.getRect(book).bottom,
         closeTo(HomeScreen.doorGap, 0.01),
         reason: '$logical',
       );

@@ -552,6 +552,22 @@ Map<String, String Function(Wording)> get screenWords =>
       'lessonLeaveAsk': (Wording w) => w.lessonLeaveAsk,
       'lessonLeave': (Wording w) => w.lessonLeave,
       'lessonStay': (Wording w) => w.lessonStay,
+      // The Book door and its codes (APP-UX-035, 2026-12-09).
+      'bookDoorLabel': (Wording w) => w.bookDoorLabel,
+      'bookDoorLine': (Wording w) => w.bookDoorLine,
+      'bookPageTitle': (Wording w) => w.bookPageTitle,
+      'bookCodePrompt': (Wording w) => w.bookCodePrompt,
+      'bookRecentHeading': (Wording w) => w.bookRecentHeading,
+      'bookCodeTypo': (Wording w) => w.bookCodeTypo,
+      'bookCodeUnknown': (Wording w) => w.bookCodeUnknown,
+      'bookCodeNotDigit': (Wording w) => w.bookCodeNotDigit,
+      'bookCodeMenu': (Wording w) => w.bookCodeMenu,
+      'caseLeaveAsk': (Wording w) => w.caseLeaveAsk,
+      'bookBack': (Wording w) => w.bookBack,
+      for (final mode in Mode.values)
+        'bookCardLine ${mode.name}': (Wording w) =>
+            w.bookCardLine(mode.index + 1, mode, 48),
+      'bookBarLine': (Wording w) => w.bookBarLine(1, 48),
       for (final (n, of) in <(int, int)>[(1, 1), (1, 2), (2, 5), (11, 12)])
         'hintStepOf $n of $of': (Wording w) => w.hintStepOf(n, of),
       'objectsHeading': (Wording w) => w.objectsHeading,

@@ -1,0 +1,364 @@
+import 'package:flutter/material.dart';
+
+import '../engine/book_code.dart';
+import '../engine/case_text.dart';
+import '../engine/model.dart' show CaseDef;
+import '../engine/session.dart';
+import '../engine/wording.dart';
+import '../services/book_cases.dart';
+import '../services/progress.dart';
+import '../services/sounds.dart';
+import '../theme/faces.dart';
+import '../theme/mode_look.dart';
+import '../widgets/art.dart';
+import '../widgets/case_grid.dart';
+import '../widgets/side_bar.dart';
+import '../widgets/ui_art.dart';
+import 'app_menu.dart';
+import 'app_theme.dart';
+import 'case_screen.dart';
+
+/// The Book door's page (APP-UX-035; docs/features/BookCodes.md): a box the
+/// code printed with a case of a printed book is typed in, with the number
+/// pad. Nothing shows while fewer than six digits are in (a part of a code
+/// would list hidden cases); at six, the case's card (its empty map, its
+/// title and "Volume 1 · Detective · Case 48"), or one line saying why
+/// there is none. Under the empty box, the last three book cases opened. A
+/// card's tap plays the case in its own story, without changing the mode
+/// of the doors.
+///
+/// In the main page's colours, the Detective look (owner, 2026-12-08
+/// night: "the Book door uses the main page's colours").
+class BookScreen extends StatefulWidget {
+  const BookScreen({this.focus = false, super.key});
+
+  /// The box takes the keyboard at once (from the menu's "Book code").
+  final bool focus;
+
+  /// The name of the page's route: the menu goes back to it when it is
+  /// under the screen on show.
+  static const String routeName = 'book';
+
+  /// How many of these pages are open (one at most, but for a moment).
+  static int _open = 0;
+
+  /// Asks the open page's box to take the keyboard.
+  static final ValueNotifier<int> _focusAsked = ValueNotifier<int>(0);
+
+  /// The widest the page's column is drawn, as the doors of the main page.
+  static const double width = 600;
+
+  /// The side of a card's map.
+  static const double mapSize = 112;
+
+  /// Goes to the page: back to it when it is under the screen on show
+  /// (a book case's "Book code" in the menu), else a new page on top, or
+  /// in the place of the screen on show when [replace] (a case of a door
+  /// left from the menu). [focus] puts the keyboard in the box.
+  static Future<void> open(
+    BuildContext context, {
+    bool focus = false,
+    bool replace = false,
+  }) async {
+    final navigator = Navigator.of(context);
+    if (_open > 0) {
+      navigator.popUntil(ModalRoute.withName(routeName));
+      if (focus) _focusAsked.value++;
+      return;
+    }
+    final route = MaterialPageRoute<void>(
+      settings: const RouteSettings(name: routeName),
+      builder: (_) => BookScreen(focus: focus),
+    );
+    await (replace ? navigator.pushReplacement(route) : navigator.push(route));
+  }
+
+  @override
+  State<BookScreen> createState() => _BookScreenState();
+}
+
+class _BookScreenState extends State<BookScreen> {
+  final TextEditingController box = TextEditingController();
+  final FocusNode boxFocus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    BookScreen._open++;
+    box.addListener(_typed);
+    BookScreen._focusAsked.addListener(_focus);
+  }
+
+  @override
+  void dispose() {
+    BookScreen._open--;
+    BookScreen._focusAsked.removeListener(_focus);
+    box.dispose();
+    boxFocus.dispose();
+    super.dispose();
+  }
+
+  /// What the box said last, so that a card shown is heard once.
+  BookLookup? _last;
+
+  void _typed() {
+    final now = BookCases.lookup(box.text);
+    final was = _last;
+    _last = now;
+    if (was != null && was.match == null && now.match != null) {
+      Sounds.play(
+        now.match == BookCodeMatch.found ? Sfx.right : Sfx.errorBlocked,
+      );
+    } else if (was?.fault == null && now.fault != null) {
+      Sounds.play(Sfx.errorBlocked);
+    }
+    setState(() {});
+  }
+
+  void _focus() {
+    if (mounted) boxFocus.requestFocus();
+  }
+
+  Future<void> _play(BookCase book) async {
+    Sounds.play(Sfx.button);
+    Progress.openedBook(book.code);
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            CaseScreen(pack: <String>[book.text], index: 0, book: book),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge(<Listenable>[
+      Progress.language,
+      Progress.bookSolved,
+      Progress.bookRecent,
+      Art.loaded,
+    ]),
+    builder: (context, _) => Theme(
+      data: themeFor(lookFor(Mode.detective, Art.loaded.value)),
+      child: Builder(builder: _page),
+    ),
+  );
+
+  Widget _page(BuildContext context) {
+    final theme = Theme.of(context);
+    final look = ModeLook.of(context);
+    final ink = theme.textTheme.bodyLarge?.copyWith(color: look.ink);
+    final border = OutlineInputBorder(
+      borderRadius: const BorderRadius.all(Radius.circular(3)),
+      borderSide: BorderSide(color: look.ink, width: 2),
+    );
+    final found = BookCases.lookup(box.text);
+    // More than six digits are a code of no book this game knows (a 7-digit
+    // code of a later book, docs/features/BookCodes.md).
+    final message = found.fault == BookCodeFault.notDigit
+        ? words.bookCodeNotDigit
+        : found.fault == BookCodeFault.tooLong
+        ? words.bookCodeUnknown
+        : found.match == BookCodeMatch.typo
+        ? words.bookCodeTypo
+        : found.match == BookCodeMatch.unknown
+        ? words.bookCodeUnknown
+        : null;
+    final recent = <BookCase>[
+      for (final code in Progress.bookRecent.value)
+        if (BookCases.of(code) case final BookCase b) b,
+    ];
+    final empty = found.digits.isEmpty && found.fault == null;
+    final children = <Widget>[
+      Text(
+        words.bookCodePrompt,
+        key: const ValueKey<String>('book-prompt'),
+        style: ink,
+      ),
+      const SizedBox(height: 12),
+      TextField(
+        key: const ValueKey<String>('book-code-box'),
+        controller: box,
+        focusNode: boxFocus,
+        autofocus: widget.focus,
+        keyboardType: TextInputType.number,
+        textAlign: TextAlign.center,
+        autocorrect: false,
+        enableSuggestions: false,
+        style: theme.textTheme.headlineMedium?.copyWith(
+          color: look.ink,
+          letterSpacing: 4,
+        ),
+        decoration: InputDecoration(
+          // The example, reserved: never a code (GEN-082).
+          hintText: formatBookCode(bookCodeExample),
+          hintStyle: theme.textTheme.headlineMedium?.copyWith(
+            color: look.ink.withValues(alpha: 0.35),
+            letterSpacing: 4,
+          ),
+          suffixIcon: box.text.isEmpty
+              ? null
+              : IconButton(
+                  key: const ValueKey<String>('book-code-clear'),
+                  tooltip: words.closeButton,
+                  icon: Icon(Icons.close, color: look.ink),
+                  onPressed: box.clear,
+                ),
+          filled: true,
+          fillColor: UiArt.card,
+          border: border,
+          enabledBorder: border,
+          focusedBorder: border.copyWith(
+            borderSide: BorderSide(color: look.ink, width: 3),
+          ),
+        ),
+      ),
+      const SizedBox(height: 16),
+      if (message != null)
+        Text(
+          message,
+          key: const ValueKey<String>('book-code-message'),
+          style: ink,
+        )
+      else if (found.found case final BookCase book)
+        BookCaseCard(
+          book: book,
+          solved: Progress.bookSolved.value.contains(book.code),
+          onTap: () => _play(book),
+        )
+      else if (empty && recent.isNotEmpty) ...<Widget>[
+        Text(
+          words.bookRecentHeading,
+          key: const ValueKey<String>('book-recent'),
+          style: boldOf(theme.textTheme.titleMedium).copyWith(color: look.ink),
+        ),
+        const SizedBox(height: 8),
+        for (final book in recent)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: BookCaseCard(
+              book: book,
+              solved: Progress.bookSolved.value.contains(book.code),
+              onTap: () => _play(book),
+            ),
+          ),
+      ],
+    ];
+    return PaperBackground(
+      child: BarScaffold(
+        bar: PixelAppBar(
+          look: look,
+          title: Text(words.bookPageTitle),
+          actions: const <Widget>[AppMenu(story: Mode.detective)],
+        ),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            key: const ValueKey<String>('book-scroll'),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: BookScreen.width),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: children,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The card of a book case (APP-UX-035): its empty map, its title in the
+/// language in use, "Volume 1 · Detective · Case 48", and the tick once
+/// solved. A tap plays it.
+class BookCaseCard extends StatelessWidget {
+  const BookCaseCard({
+    required this.book,
+    required this.solved,
+    required this.onTap,
+    super.key,
+  });
+
+  final BookCase book;
+  final bool solved;
+  final VoidCallback onTap;
+
+  static final Map<String, CaseDef> _cases = <String, CaseDef>{};
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final look = ModeLook.of(context);
+    final c = _cases.putIfAbsent(book.code, () => parseCase(book.text));
+    // The map as the book prints it: nobody placed, the first grid.
+    final map = IgnorePointer(
+      child: CaseGrid(
+        session: CaseSession(c),
+        gridIndex: 0,
+        onTapCell: (_) {},
+        mode: book.mode,
+        numbers: false,
+      ),
+    );
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: ValueKey<String>('book-card-${book.code}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: NineSlice(
+          UiArt.panelCard,
+          extra: const EdgeInsets.fromLTRB(4, 4, 4, 4),
+          fallback: (context, child) => Card(
+            child: Padding(padding: const EdgeInsets.all(8), child: child),
+          ),
+          child: Row(
+            children: <Widget>[
+              SizedBox(width: BookScreen.mapSize, child: map),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      words.caseTitle(c.id, c.title),
+                      style: boldOf(theme.textTheme.titleMedium)
+                          .copyWith(color: look.ink),
+                    ),
+                    const SizedBox(height: 4),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        book.cardLine,
+                        maxLines: 1,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: look.ink,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (solved)
+                Padding(
+                  padding: const EdgeInsets.only(left: 8),
+                  child: UiIcon(
+                    UiArt.markSolved,
+                    key: const ValueKey<String>('book-card-solved'),
+                    fallback: Icons.check_circle,
+                    color: Colors.green,
+                    size: 32,
+                    semanticLabel: words.solvedMark,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

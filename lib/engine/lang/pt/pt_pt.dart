@@ -261,6 +261,26 @@ class WordingPtPt extends WordingPtBr {
   String get lessonLeaveAsk =>
       'Sair da lição? Quando voltares, terás de começar do início.';
 
+  // Book codes (docs/features/BookCodes.md; APP-UX-035, 2026-12-09).
+  // English approved by the owner; this language an agent draft,
+  // checked by ChatGPT (output/translation/ai/book_codes_copy_chatgpt.md).
+  @override
+  String get bookDoorLine => 'Resolve um caso dos livros impressos.';
+  @override
+  String get bookCodePrompt =>
+      'Introduz o código de 6 dígitos impresso por baixo de um caso no '
+          'livro.';
+  @override
+  String get bookCodeTypo =>
+      'Esse código tem um erro. Verifica cada dígito.';
+  @override
+  String get bookCodeUnknown =>
+      'Nenhum caso dos livros tem este código. Verifica o código ou '
+          'atualiza o jogo.';
+  @override
+  String get caseLeaveAsk =>
+      'Sair deste caso? As pessoas que colocaste vão perder-se.';
+
   // ---- the glossary ---------------------------------------------------
 
   @override

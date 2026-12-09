@@ -155,6 +155,17 @@ enum BookLine {
   /// Owner, 2026-12-08.
   pagesRange,
 
+  /// The case's code, on the heading line of its page and with its
+  /// solution: "App code {code}" (the book maker puts "482-913" in place of
+  /// {code}). Owner, 2026-12-09 (docs/features/BookCodes.md).
+  appCode,
+
+  /// How to open a case in the game, on the "When you are stuck" page and
+  /// at the head of the solutions: "Stuck? In the game, open the Book door
+  /// (or Book code in the menu) and type the case's code. ..." Owner,
+  /// 2026-12-09.
+  stuckCode,
+
   // "Grids" and "Statements", the links between the two pages of a
   // spread (gridsLink, statementsLink), left the books on 2026-12-08,
   // night (owner: no page arrows between the pages of a spread).
@@ -716,6 +727,58 @@ abstract class Wording {
   String get lessonLeaveAsk;
   String get lessonLeave;
   String get lessonStay;
+
+  // ------------------------------------------------------------------
+  // Book codes (docs/features/BookCodes.md; APP-UX-035). English approved
+  // by the owner on 2026-12-09.
+  // ------------------------------------------------------------------
+
+  /// The fourth door of the main page, last: "Book".
+  String get bookDoorLabel;
+
+  /// The line on the Book door: "Play a case from the printed books."
+  String get bookDoorLine;
+
+  /// The bar of the Book door's page: "Cases from the books".
+  String get bookPageTitle;
+
+  /// The line above the box: "Type the 6-digit code printed under a case
+  /// in the book."
+  String get bookCodePrompt;
+
+  /// Over the last three book cases opened: "Opened before".
+  String get bookRecentHeading;
+
+  /// Six digits within two of a known code: "That code has a typing
+  /// mistake. Check each digit."
+  String get bookCodeTypo;
+
+  /// Six digits far from every known code, or more than six: "No book case
+  /// has this code. Check the code, or update the game."
+  String get bookCodeUnknown;
+
+  /// A character that is not a digit: "A book code has only digits."
+  String get bookCodeNotDigit;
+
+  /// The menu entry that leads to the Book door's page: "Book code".
+  String get bookCodeMenu;
+
+  /// Asked before "Book code" leaves an unsolved case with someone placed:
+  /// "Leave this case? The people you placed will be lost." Its answers
+  /// are [lessonLeave] and [lessonStay].
+  String get caseLeaveAsk;
+
+  /// The one button of a solved book case: "Back".
+  String get bookBack;
+
+  /// The card of a book case: "Volume 1 · Detective · Case 48", made of
+  /// [bookVolume], [modeLabel] and [bookCase].
+  String bookCardLine(int volume, Mode mode, int number) =>
+      '${bookVolume(volume)} · ${modeLabel(mode)} · ${bookCase(number)}';
+
+  /// The line of a book case's bar: "Volume 1 · Case 48".
+  String bookBarLine(int volume, int number) =>
+      '${bookVolume(volume)} · ${bookCase(number)}';
 
   // ------------------------------------------------------------------
   // The printed books (docs/features/Books.md; APP-L10N-004, 2026-12-08)

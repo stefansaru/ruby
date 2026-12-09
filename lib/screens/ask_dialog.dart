@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../engine/session.dart';
 import '../engine/wording.dart';
 import '../theme/mode_look.dart';
 import '../widgets/ui_art.dart';
@@ -15,6 +16,22 @@ Future<bool> askLeaveLesson(BuildContext context) => askTwo(
   no: words.lessonStay,
   yes: words.lessonLeave,
 );
+
+/// "Leave this case? The people you placed will be lost." with "Stay" and
+/// "Leave" (owner, 2026-12-08 night, approved; APP-UX-035): asked before
+/// the menu's "Book code" leaves an unsolved case with someone placed. True
+/// when the player chose Leave, or at once when [session] is solved or has
+/// nobody placed: nothing is lost.
+Future<bool> askLeaveCase(BuildContext context, CaseSession session) async {
+  if ((session.complete && session.solved) || session.empty) return true;
+  return askTwo(
+    context,
+    key: 'case-leave',
+    question: words.caseLeaveAsk,
+    no: words.lessonStay,
+    yes: words.lessonLeave,
+  );
+}
 
 /// A small question with two answers, on the card of the art when there is
 /// one (APP-UX-012), else Material's dialog: true when the player chose

@@ -98,3 +98,5 @@ Conventions:
 | [GEN-079](GEN-079.md) | A corner bench has one back against its area's edge |
 | [GEN-080](GEN-080.md) | A window seat has its window on an outer wall |
 | [GEN-081](GEN-081.md) | In Cats mode no cat and no find stands on anything holding water |
+| [GEN-082](GEN-082.md) | A book case has a random code, at least three digits from every code ever issued |
+| [GEN-083](GEN-083.md) | A printed book is frozen in the app, and its cases still play with every later engine |

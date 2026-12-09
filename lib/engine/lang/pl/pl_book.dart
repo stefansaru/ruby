@@ -89,6 +89,10 @@ mixin PlBook on WordingBase, PlNames, PlStory {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'strony {from}–{to}',
+    // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
+    BookLine.appCode => 'Kod do aplikacji {code}',
+    BookLine.stuckCode =>
+      'Nie wiesz, co dalej? W grze otwórz drzwi Książka (albo Kod z książki w menu) i wpisz kod sprawy. Ustaw na planszy te osoby, których miejsca znasz, a potem poproś o podpowiedź.',
   };
 
   @override

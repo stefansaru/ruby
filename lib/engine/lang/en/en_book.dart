@@ -80,6 +80,10 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'pages {from}–{to}',
+    // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
+    BookLine.appCode => 'App code {code}',
+    BookLine.stuckCode =>
+      "Stuck? In the game, open the Book door (or Book code in the menu) and type the case's code. Place the people you are sure of, then ask for a hint.",
   };
 
   @override

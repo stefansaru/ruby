@@ -127,6 +127,7 @@ to pick the shape, setting and title of a case made on request (GEN-016, GEN-037
 - `title_words.dart`: hand-written. The adjectives of the titles; the order is part of the packs.
 - `cases_<tier>.dart`, `cases_cat.dart` and `cases_christmas.dart`: generated, with a header that says so. Never edited by hand.
 - `cases.dart`: hand-written index of the packs.
+- `books/` (2026-12-09, docs/features/BookCodes.md): the printed books frozen into the game. `book_codes.json` is the record of every book code ever issued; `book_codes.dart` is generated from it; `vol<vvv>_ed<eee>.dart` hold the frozen cases of one volume and edition (FROZEN, written by `tool/freeze_book.dart` only); `books.dart` (hand-written) lists the volumes and editions; `book_case.dart` their shapes (GEN-082, GEN-083).
 
 Packs are source and not assets so that a broken case fails to compile or fails a
 test instead of failing on a phone.
@@ -141,7 +142,8 @@ the data.
 | Command | What it does |
 |---|---|
 | `dart run tool/generate_cases.dart` | Builds every pack. `--only=<tier>`, `--dry-run` (compare with disk, exit 1 on a difference), `--probe=N` (first N slots, funnel only), `--verbose` (a line per slot). |
-| `dart run tool/check_cases.dart` | Runs `checkShipped` over every stored case; exit 1 on any failure. |
+| `dart run tool/check_cases.dart` | Runs `checkShipped` over every stored case, and the frozen sweep over the frozen books with their codes (since 2026-12-09); exit 1 on any failure. |
+| `dart run tool/freeze_book.dart --book=<book or all> (--draft or --final)` | Freezes a printed book into the game and draws its codes (docs/features/BookCodes.md); `--check` holds the codes to the last two commits. |
 | `dart run tool/show_case.dart <tier> <n> [--answer]` | Prints a case as a player reads it; with `--answer`, the answer and the solver's steps. |
 | `dart run tool/bench_gen.dart [--n=N]` | Times a sample of slots from every tier. |
 | `dart run tool/try_slot.dart <tier> <slot> <offset>` | Tries one slot with its seed moved on (also a Christmas slot, or a case made on request): a look at one slot. No longer needed to find a seed that finishes: since 2026-12-03 every slot uses its own seed and a count of squares per draw bounds the search (GEN-067). |

@@ -357,6 +357,38 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get lessonStay => 'Ficar';
 
+  // Book codes (docs/features/BookCodes.md; APP-UX-035, 2026-12-09).
+  // English approved by the owner; this language an agent draft,
+  // checked by ChatGPT (output/translation/ai/book_codes_copy_chatgpt.md).
+  @override
+  String get bookDoorLabel => 'Livro';
+  @override
+  String get bookDoorLine => 'Resolva um caso dos livros impressos.';
+  @override
+  String get bookPageTitle => 'Casos dos livros';
+  @override
+  String get bookCodePrompt =>
+      'Digite o código de 6 dígitos impresso abaixo de um caso no '
+          'livro.';
+  @override
+  String get bookRecentHeading => 'Abertos recentemente';
+  @override
+  String get bookCodeTypo =>
+      'Esse código tem um erro de digitação. Confira cada dígito.';
+  @override
+  String get bookCodeUnknown =>
+      'Nenhum caso dos livros tem este código. Confira o código ou '
+          'atualize o jogo.';
+  @override
+  String get bookCodeNotDigit => 'Um código do livro só tem dígitos.';
+  @override
+  String get bookCodeMenu => 'Código do livro';
+  @override
+  String get caseLeaveAsk =>
+      'Sair deste caso? As pessoas que você colocou serão perdidas.';
+  @override
+  String get bookBack => 'Voltar';
+
   @override
   String get glossaryLabel => 'Glossário';
   @override

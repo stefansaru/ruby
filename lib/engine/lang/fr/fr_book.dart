@@ -85,6 +85,10 @@ mixin FrBook on WordingBase, FrCommon {
     // Owner, 2026-12-08: the HTML books' page range and the links
     // between a spread's cards and its grids.
     BookLine.pagesRange => 'pages {from}–{to}',
+    // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
+    BookLine.appCode => "Code de l'app {code}",
+    BookLine.stuckCode =>
+      "Vous ne savez plus comment avancer ? Dans le jeu, ouvrez la porte Livre (ou Code du livre dans le menu) et saisissez le code de l'enquête. Placez les personnes dont vous connaissez la position, puis demandez un indice.",
   });
 
   @override

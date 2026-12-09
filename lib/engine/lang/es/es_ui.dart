@@ -313,6 +313,37 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get lessonStay => 'Quedarme';
 
+  // Book codes (docs/features/BookCodes.md; APP-UX-035, 2026-12-09).
+  // English approved by the owner; this language an agent draft,
+  // checked by ChatGPT (output/translation/ai/book_codes_copy_chatgpt.md).
+  @override
+  String get bookDoorLabel => 'Libro';
+  @override
+  String get bookDoorLine => 'Prueba un caso de los libros impresos.';
+  @override
+  String get bookPageTitle => 'Casos de los libros';
+  @override
+  String get bookCodePrompt =>
+      'Escribe el código de 6 cifras impreso bajo un caso en el libro.';
+  @override
+  String get bookRecentHeading => 'Casos recientes';
+  @override
+  String get bookCodeTypo =>
+      'Ese código tiene un error de escritura. Revisa cada cifra.';
+  @override
+  String get bookCodeUnknown =>
+      'Ningún caso de los libros tiene este código. Revisa el código o '
+          'actualiza el juego.';
+  @override
+  String get bookCodeNotDigit => 'Un código de libro solo tiene cifras.';
+  @override
+  String get bookCodeMenu => 'Código de libro';
+  @override
+  String get caseLeaveAsk =>
+      '¿Salir de este caso? Se perderán las personas que has colocado.';
+  @override
+  String get bookBack => 'Volver';
+
   @override
   String get glossaryLabel => 'Glosario';
   @override

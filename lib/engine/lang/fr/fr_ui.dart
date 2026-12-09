@@ -378,6 +378,40 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get lessonStay => 'Rester';
 
+  // Book codes (docs/features/BookCodes.md; APP-UX-035, 2026-12-09).
+  // English approved by the owner; this language an agent draft,
+  // checked by ChatGPT (output/translation/ai/book_codes_copy_chatgpt.md).
+  @override
+  String get bookDoorLabel => 'Livre';
+  @override
+  String get bookDoorLine => 'Lancez une enquête tirée des livres imprimés.';
+  @override
+  String get bookPageTitle => 'Enquêtes tirées des livres';
+  @override
+  String get bookCodePrompt =>
+      'Saisissez le code à 6 chiffres imprimé sous une enquête du '
+          'livre.';
+  @override
+  String get bookRecentHeading => 'Ouvertes récemment';
+  @override
+  String get bookCodeTypo =>
+      'Ce code contient une faute de frappe. Vérifiez chaque chiffre.';
+  @override
+  String get bookCodeUnknown =>
+      "Aucune enquête des livres n'a ce code. Vérifiez le code ou "
+          'mettez le jeu à jour.';
+  @override
+  String get bookCodeNotDigit =>
+      'Un code du livre ne contient que des chiffres.';
+  @override
+  String get bookCodeMenu => 'Code du livre';
+  @override
+  String get caseLeaveAsk =>
+      frTypo('Quitter cette enquête ? Les personnes que vous avez placées '
+          'seront perdues.');
+  @override
+  String get bookBack => 'Retour';
+
   @override
   String get glossaryLabel => 'Glossaire';
   @override

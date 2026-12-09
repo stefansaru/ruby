@@ -1829,3 +1829,25 @@ and menus, F edge cases and machine scans); their findings and the owner's decis
   about 6 pixels ("Sprawa rozwiązana", "Enquête résolue" at 1280 by 800; D F04,
   `lib/widgets/ui_art.dart`, `test/widgets/ui_art_test.dart`).
 - The agents' harnesses in `test/exploratory/` (skipped unless `RUBY_EXPLORE` is set).
+
+## Book codes (2026-12-09)
+
+Built from the concept the owner approved on the night of 2026-12-08 and the rulings of
+2026-12-09 (docs/features/BookCodes.md; GEN-082, GEN-083, APP-UX-035, APP-L10N-005):
+
+- The engine reads a typed code (`lib/engine/book_code.dart`): digits of any script,
+  separators dropped, O and I read as digits, a letter a fault, more than six digits never
+  cut; found, a typing mistake (within two digits of a known code) or unknown.
+- The database of codes `lib/data/books/book_codes.json`, the Dart file made from it, the
+  frozen books `vol001_ed001.dart` to `vol003_ed001.dart`, the registry `books.dart`, the
+  baseline `test/golden/books/issued_codes.txt`; the drawing rule, the freeze, the frozen
+  sweep and the typo audit in `lib/gen/book_codes.dart`; `tool/freeze_book.dart`. Volumes
+  1 (Detective), 2 (Cats) and 3 (Christmas), edition 1, frozen as DRAFTS from the books of
+  the night: 180 codes, at least 3 digits apart (Detective case 1 `639-966`, case 48
+  `424-890`).
+- The Book door last on the main page, its page with the box and the cards, the last three
+  opened; a book case in its own story, the doors' mode unchanged, only "Back" once solved;
+  "Book code" in the menu with the leave question; ticks under `solved.books`.
+- The approved English in every language (agent drafts, checked by ChatGPT,
+  `output/translation/ai/book_codes_copy_chatgpt.md`); the book's `code` per case and the
+  lines `appCode` and `stuckCode` in `book.json`.

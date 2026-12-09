@@ -415,6 +415,73 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     chars: 12,
     fit: _oneLine,
   ),
+  // The Book door and its codes (APP-UX-035, 2026-12-09).
+  'bookDoorLabel': Where(
+    'Main page',
+    'the fourth door, last: its name on the wooden bar',
+    chars: 14,
+    fit: _shrinks,
+  ),
+  'bookDoorLine': Where(
+    'Main page',
+    'the Book door > the line under its pictures',
+  ),
+  'bookPageTitle': Where(
+    'Book page',
+    'the title in the top bar',
+    chars: 22,
+    fit: _shrinks,
+  ),
+  'bookCodePrompt': Where(
+    'Book page',
+    'the line above the box the code is typed in',
+  ),
+  'bookRecentHeading': Where(
+    'Book page',
+    'heading over the last three book cases opened',
+    chars: 24,
+    fit: _oneLine,
+  ),
+  'bookCodeTypo': Where(
+    'Book page',
+    'the line under the box when six digits are near a code',
+  ),
+  'bookCodeUnknown': Where(
+    'Book page',
+    'the line under the box when six digits are no code the game knows',
+  ),
+  'bookCodeNotDigit': Where(
+    'Book page',
+    'the line under the box when a character is not a digit',
+  ),
+  'bookCodeMenu': Where(
+    'Three-dots menu',
+    'an entry, beside a small picture',
+    chars: 18,
+    fit: _oneLine,
+  ),
+  'caseLeaveAsk': Where(
+    'Case screen',
+    'question in a small dialog when "Book code" in the menu would leave the case',
+  ),
+  'bookBack': Where(
+    'Case screen',
+    'solved card of a book case > full-width button',
+    chars: 26,
+    fit: _oneLine,
+  ),
+  'bookCardLine': Where(
+    'Book page',
+    'a card of a book case, under its title: volume, story and case',
+    chars: 34,
+    fit: _shrinks,
+  ),
+  'bookBarLine': Where(
+    'Case screen',
+    'the line under the bar when a book case opens or its top is tapped',
+    chars: 30,
+    fit: _oneLine,
+  ),
   'objectsHeading': Where(
     'Glossary',
     'heading above the cards of the objects',

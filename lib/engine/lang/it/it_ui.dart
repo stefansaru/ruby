@@ -284,6 +284,38 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String get lessonStay => 'Resta';
 
+  // Book codes (docs/features/BookCodes.md; APP-UX-035, 2026-12-09).
+  // English approved by the owner; this language an agent draft,
+  // checked by ChatGPT (output/translation/ai/book_codes_copy_chatgpt.md).
+  @override
+  String get bookDoorLabel => 'Libro';
+  @override
+  String get bookDoorLine => 'Affronta un caso tratto dai libri stampati.';
+  @override
+  String get bookPageTitle => 'Casi tratti dai libri';
+  @override
+  String get bookCodePrompt =>
+      'Digita il codice di 6 cifre stampato sotto un caso nel libro.';
+  @override
+  String get bookRecentHeading => 'Aperti di recente';
+  @override
+  String get bookCodeTypo =>
+      'Quel codice ha un errore di battitura. Controlla ogni cifra.';
+  @override
+  String get bookCodeUnknown =>
+      'Nessun caso dei libri ha questo codice. Controlla il codice o '
+          'aggiorna il gioco.';
+  @override
+  String get bookCodeNotDigit => 'Un codice del libro ha solo cifre.';
+  @override
+  String get bookCodeMenu => 'Codice del libro';
+  @override
+  String get caseLeaveAsk =>
+      'Uscire da questo caso? Le persone che hai posizionato andranno '
+          'perse.';
+  @override
+  String get bookBack => 'Indietro';
+
   @override
   String get glossaryLabel => 'Glossario';
   @override
