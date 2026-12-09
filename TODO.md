@@ -543,8 +543,8 @@ Asked in the owner's words after the books of `output/20261209_085026/` (item 27
 is the owner's word for a case. Done (DONE.md, 2026-12-09): 278-286 and 288-290, the book
 layout, the icon, the progression, the game's 200 a level with the books' cases among
 them, the shared page order (the Notes pages the layout could not avoid went with the
-progression: none left in the build of the evening). Left: 287 (the books made again and
-sent), 291 (the Etsy file size), 292 (the disk).
+progression: none left in the build of the evening); 287 (the books made again and sent),
+291 (the Etsy file size) and 292 (the disk) too. Left: 293 (the drive and the temp folders).
 
 293. [ ] **The drive is nearly full** (2026-12-09 evening: 935 of 953 GB used before the
     build; a ten-language batch needs about 3.5 GB of PDFs plus a `_work` folder of 6 GB and
