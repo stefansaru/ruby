@@ -22,6 +22,7 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/tier.dart';
 import 'package:ruby/gen/gen_check.dart';
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/screens/solved_card.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/random_case.dart';
 import 'package:ruby/services/store.dart';
@@ -294,7 +295,7 @@ void main() {
         // The grid stays whole and on screen.
         expect(find.byType(CaseGrid), findsNWidgets(c.grids.length));
         // A solved card is never shown without the tick being saved.
-        if (find.text('Case solved').evaluate().isNotEmpty) {
+        if (find.byType(SolvedCard).evaluate().isNotEmpty) {
           expect(Progress.solved.value, contains(c.id), reason: tier);
         }
       }

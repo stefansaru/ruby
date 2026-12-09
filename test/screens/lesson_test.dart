@@ -16,6 +16,7 @@ import 'package:ruby/lessons/lessons.dart';
 import 'package:ruby/lessons/telling.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/screens/solved_card.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
@@ -107,7 +108,7 @@ void main() {
           (LessonStep s) => s.act == Act.restart,
         );
         expect(
-          find.text('Case solved'),
+          find.byType(SolvedCard),
           restarts ? findsNothing : findsOneWidget,
           reason: id,
         );

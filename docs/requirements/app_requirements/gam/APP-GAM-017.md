@@ -1,14 +1,14 @@
 # APP-GAM-017 — The Player's Own Crosses, in X Mode
 
 **Tags:** Gameplay, Notes, Input
-**Status:** 🟡 Built, not yet judged by the owner on a phone (written 2026-12-01; amended 2026-12-02: press and drag; 2026-12-03: drawn as the game's crosses; 2026-12-04: X mode, the long press opens an object's card)
+**Status:** 🟡 Built, not yet judged by the owner on a phone (written 2026-12-01; amended 2026-12-02: press and drag; 2026-12-03: drawn as the game's crosses; 2026-12-04: X mode, the long press opens an object's card; 2026-12-09: the pressed panel while on)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
 The player puts their own **cross** on an empty square a person could stand on: their note that nobody goes there. Since 2026-12-04 they do it in **X mode** (owner, 2026-12-04: "we should have a different way to add Xs perhaps an "X" mode that can be toggled on or off from the top menu, to the left of the Undo"; rulings by multiple choice the same day):
 
-- **The X button** stands in the case bar left of the undo arrow (APP-UX-012): a pencil drawing an X (owner: "Maybe the icon should be a pencil drawing an X"; `icon_x_mode` / `icon_x_mode_on`, not drawn yet, TODO 236: `XModeStandIn` draws Material's pencil and a small X, on lit on a golden disc). A tap turns X mode on; it **stays on until turned off**.
+- **The X button** stands in the case bar left of the undo arrow (APP-UX-012): a pencil drawing an X (owner: "Maybe the icon should be a pencil drawing an X"; `icon_x_mode` / `icon_x_mode_on`, not drawn yet, TODO 236: `XModeStandIn` draws Material's pencil and a small X, on lit on a golden disc). A tap turns X mode on; it **stays on until turned off**. **While X mode is on the button shows the pressed panel** of the game's buttons (`panel_button_pressed`, in the mode's colours) behind its icon, in a box of 36 pixels within its 48 of touch, the same box empty when off, so nothing moves (`XModeFace` in `lib/screens/case_bar.dart`; since 2026-12-09). *Why:* owner, 2026-12-09, R20 b (D F05: on the wine-red Detective bar only the small x turned red; on and off looked the same): "the pressed panel when on (no new art)"; a lit disc of the art may follow when art is next ordered.
 - **In X mode a tap** on a square puts the player's cross on it, or takes it away; it places and lifts nobody. A tap on a square that takes no cross (a piece, a table) does nothing.
 - **In X mode a drag paints crosses** at once, with no press held first: the finger put on a square and moved crosses every empty square it passes; when the first square **already had a cross**, the drag **erases** every cross it passes instead (owner, 2026-12-02, kept). A press held on a square with no object in X mode starts the same stroke, so a slow drag paints too.
 - **While crosses are being drawn the X button wobbles** (owner, 2026-12-04: "when drawing exes, the active button wobbles so that it can be seen"): each cross put or taken away in X mode turns it a little each way for 0.36 s (`XModeButton.wobbleFor`), so the player sees why taps no longer place. Never with the phone's reduced motion (APP-UX-020).
@@ -42,7 +42,7 @@ The same as the game's crosses: owner, 2026-12-03, on `input/problem50.jpeg` (th
 - [x] Each cross changed in X mode wobbles the button, a tap or a drag; not with reduced motion (`test/screens/notes_test.dart`, 2026-12-04)
 - [x] X mode goes when the case is solved, also by an Undo, and is not turned on then (`test/screens/notes_test.dart`, 2026-12-04)
 - [x] A long press on any object opens its card and crosses nothing, in X mode or not; on a square with no object it does nothing, and in X mode starts a stroke (`test/screens/notes_test.dart`, 2026-12-04)
-- [x] The X button's stand-in, off and on told apart (`test/screens/case_bar_test.dart`)
+- [x] The X button's stand-in, off and on told apart (`test/screens/case_bar_test.dart`); on, the pressed panel behind it, off none, the button the same size (`test/screens/round9_test.dart`, 2026-12-09)
 - [x] The player's cross draws the very same lines as the game's on the same square (`test/widgets/board_order_test.dart`, 2026-12-03)
 - [x] Seen in pictures (`output/shots/case_bar/`, 2026-12-04)
 - [ ] Judged on a phone by the owner (docs/testing/ManualTestPlan.md MT-32, MT-38)

@@ -22,6 +22,8 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/lessons/telling.dart';
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/screens/person_card.dart' show nbsp, unbroken;
+import 'package:ruby/screens/solved_card.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
@@ -70,8 +72,9 @@ Future<CaseDef> _open(
 final Finder _view = find.byType(ZoomView);
 final Finder _reset = find.byKey(const ValueKey<String>('zoom-reset'));
 
-/// Anybody placed has "name  ·  square" on their card.
-final Finder _placed = find.textContaining('  ·  ');
+/// Anybody placed has "name  ·  square" on their card (no-break spaces
+/// before the dot and in the square, R46).
+final Finder _placed = find.textContaining('$nbsp$nbsp·  ');
 
 ZoomViewState _zoom(WidgetTester tester) => tester.state<ZoomViewState>(_view);
 
@@ -169,7 +172,9 @@ Future<void> _tapPerson(WidgetTester tester, String id) async {
 /// The card of person [p] says they are on [cell].
 Finder _on(CaseDef c, int p, int cell) => find.descendant(
   of: _card(c.people[p].id),
-  matching: find.textContaining('  ·  ${words.square(c, cell)}'),
+  matching: find.textContaining(
+    '$nbsp$nbsp·  ${unbroken(words.square(c, cell))}',
+  ),
 );
 
 Walkthrough? _overlay(WidgetTester tester) => walkthroughOf(tester);
@@ -231,7 +236,7 @@ void main() {
       expect(tester.getRect(_view), view);
     }
     expect(places.length, greaterThan(2), reason: 'the grid was moved');
-    expect(find.text(words.caseSolved), findsOneWidget);
+    expect(find.byType(SolvedCard), findsOneWidget);
     _expectNormal(tester);
     expect(_reset, findsNothing);
   });
@@ -616,7 +621,7 @@ void main() {
     expect(bar, findsNothing);
     expect(grid().marks, isNull);
     expect(
-      find.textContaining('  ·  ${words.square(c, square)}'),
+      find.textContaining('$nbsp$nbsp·  ${unbroken(words.square(c, square))}'),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);

@@ -24,11 +24,13 @@ import '../widgets/ui_art.dart';
 /// always seen"; APP-UX-033): given a bounded height, the card keeps its
 /// button at its bottom and lets the sentence (and the tips) scroll above
 /// it. In landscape, or when the room is short ([compact], [shortRoom]),
-/// the card is compact: the rosette and the stamp at three quarters of
-/// their size (three fifths on a narrower card) in one short row beside
-/// the sentence (under it when the card is too narrow for both,
-/// [besideWidth], [besideSmallWidth]), less padding, and no paw prints
-/// of the cats.
+/// the card is compact: less padding and no paw prints of the cats; in
+/// landscape no stamp at all (owner, 2026-12-09, N2), and upright on a
+/// short room the rosette and the stamp at three quarters of their size
+/// (three fifths on a narrower card) in one short row beside the sentence
+/// (under it when the card is too narrow for both, [besideWidth],
+/// [besideSmallWidth]). From 2026-12-08 to 2026-12-09 the landscape card
+/// had that short row too.
 ///
 /// Taken out of `case_screen.dart` on 2026-12-03 (the file passed 2000
 /// lines); it draws what the case screen gives it.
@@ -145,7 +147,11 @@ class SolvedCard extends StatelessWidget {
     // Beside the sentence only the drawn stamp: without the art it is a
     // title as wide as its words.
     final drawn = Art.loaded.value?.ui_(UiArt.stamp) != null;
-    final beside = short && drawn && inner >= besideSmallWidth;
+    // No stamp in landscape: it took too much of the column (owner,
+    // 2026-12-09, N2: "in landscape mode we should not show the 'CASE
+    // SOLVED' stamp because it occupies too much space"; APP-UX-033).
+    final stamped = !barOnSide(context);
+    final beside = stamped && short && drawn && inner >= besideSmallWidth;
     final stamp = SolvedStamp(
       words.caseSolved,
       scale: !short
@@ -179,7 +185,9 @@ class SolvedCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          if (paws)
+          if (!stamped)
+            const SizedBox.shrink()
+          else if (paws)
             Row(
               children: <Widget>[
                 stamp,
@@ -195,7 +203,7 @@ class SolvedCard extends StatelessWidget {
             )
           else
             stamp,
-          const SizedBox(height: 4),
+          if (stamped) const SizedBox(height: 4),
           // The area it names opens its card (owner, 2026-12-07, problem
           // 111: "Everywhere tappable").
           if (cut)

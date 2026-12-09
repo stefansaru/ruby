@@ -3,6 +3,44 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-09
+
+### 2026-12-09: where an area's tag went, and the case screen before the morning rulings
+
+Until the owner's rulings of 2026-12-09 (N2, N3, N5, N6 and the campaign's R05, R09,
+R15, R20, R21, R45 to R48; `output/progress/rulings_20261209.md`):
+
+- **Where a tab went** (2026-12-08, input/5, "prefer empty squares", and "under the
+  area's own wall" that night): the whole name at its full width on the first run of
+  the area's squares in one row, top to bottom and left to right, that held no object
+  and had the area's wall above it; else the first run with no object anywhere in the
+  area (so "Lane" hung under the sleigh and "Post Office" in the fourth row, input/8b,
+  and "Șelărie" from the middle of the Tack Room, input/8a); else one over objects
+  (`tabSpot`). Failing that, the rule of 2026-12-07: set narrower on the top rows, the
+  bottom rows (standing on the bottom wall), the other rows; **turned up the area's
+  longest stretch of left wall, reading upwards**; cut with "…" on whichever was longer
+  (about 60 names cut in it, pl, pt, ro, es, R27). Counted then over every pack case at a
+  phone's width: English (UK) 9502 flat, 87 turned, 0 cut; Romanian 9463, 118, 8.
+- **A tag in a lesson** lay under the walkthrough's dim and under the white outline of
+  what a step lit ("Living R□om", lessons 3, 10, 14; R45), and over a head on its square.
+- **A tap on a tag** said the lines of every rule that kept somebody out of the room ("No
+  reindeer can be here. Frosty cannot be here." whoever was selected, R47), and in a room
+  no rule spoke of fell through to the square under it: in Cats it dropped the selected
+  cat there (R15, APP-UX-026 of 2026-12-05).
+- **The card's lightbulb** (one more statement) stood at the card's right edge (since
+  2026-12-01), and the head line "Anna (hat, glasses)  ·  column 1, row 1" could break
+  inside the square or before the "·" (R46).
+- **In landscape** the grids had three fifths of the width whatever their size (R09); a
+  notice stood beside an open hint and shared its column (R05); the solved card had the
+  rosette and the "Case solved" stamp in a short row beside the sentence (2026-12-08 to
+  2026-12-09, N2).
+- **The X button** looked the same on and off on the wine-red bar: only its small x
+  turned red (R20).
+- **In Letters**, what is to be found was "V" in Detective and Cats, the victim's letter
+  of before GEN-059 (from 2026-12-01, problem 32; R21).
+- **The glass's handle** pointed away from the nearest edge only, and could cover the
+  finder's face on the square it crossed (R48).
+
 ## 2026-12-08
 
 ### 2026-12-08: the Christmas cast were "friends" (until the owner's ruling of that day)

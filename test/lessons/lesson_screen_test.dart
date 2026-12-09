@@ -348,8 +348,8 @@ void main() {
       final id = readHeader(lesson.text).id;
       // No walkthrough card is left over the solved one.
       expect(find.byType(WalkthroughOverlay), findsNothing, reason: id);
-      expect(find.text(words.caseSolved), findsOneWidget, reason: id);
-      final solved = tester.getRect(find.text(words.caseSolved));
+      expect(find.byType(SolvedCard), findsOneWidget, reason: id);
+      final solved = tester.getRect(find.byType(SolvedCard));
       final c = lessonCase(lesson, Mode.detective);
       for (final tip in lesson.tips) {
         final title = find.text(lessonText(tip.title, c));
@@ -503,7 +503,7 @@ void main() {
     for (var i = 0; i < lessons.length; i++) {
       await _open(tester, lessons, i);
       while (await doLessonStep(tester)) {}
-      if (find.text(words.caseSolved).evaluate().isEmpty) {
+      if (find.byType(SolvedCard).evaluate().isEmpty) {
         // The walkthrough ended before the case was solved.
         seen++;
         final reopen = find.byKey(const ValueKey<String>('walkthrough-reopen'));
@@ -583,7 +583,7 @@ void main() {
     expect(find.text('1 / ${lessons.first.walk.length}'), findsOneWidget);
     // A solved lesson has nothing to lose: Back leaves at once.
     while (await doLessonStep(tester)) {}
-    expect(find.text(words.caseSolved), findsOneWidget);
+    expect(find.byType(SolvedCard), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byType(CaseScreen), findsNothing);
@@ -651,7 +651,7 @@ void main() {
     expect(board().every((int x) => x < 0), isTrue);
     // And the whole lesson can still be played through to its end.
     while (await doLessonStep(tester)) {}
-    expect(find.text(words.caseSolved), findsOneWidget);
+    expect(find.byType(SolvedCard), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -711,7 +711,7 @@ void main() {
     expect(session.pos, then, reason: 'the board of that step');
     // Played to the end: solved, and no button.
     while (await doLessonStep(tester)) {}
-    expect(find.text(words.caseSolved), findsOneWidget);
+    expect(find.byType(SolvedCard), findsOneWidget);
     expect(reopen, findsNothing);
     expect(tester.takeException(), isNull);
   });

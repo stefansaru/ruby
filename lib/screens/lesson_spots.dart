@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../engine/lesson.dart';
 import '../engine/model.dart';
 import '../engine/wording.dart';
+import '../theme/faces.dart';
 import '../widgets/case_grid.dart';
 import 'lesson_focus.dart';
 
@@ -119,6 +120,25 @@ class LessonSpots {
     return unionOf(<Rect>[
       for (final a in areas) ...cellRects(areaTagCells(c, a)),
     ]);
+  }
+
+  /// The tabs of the area names on the screen, as the grids draw them:
+  /// kept clear of the dim and the lit outline of a step (owner,
+  /// 2026-12-09, R45; APP-UX-008).
+  List<Rect> tagRects() {
+    final c = caseOf();
+    final out = <Rect>[];
+    for (var g = 0; g < c.grids.length; g++) {
+      final box = gridKeys[g].currentContext?.findRenderObject();
+      if (box is! RenderBox || !box.hasSize) continue;
+      final geometry = GridGeometry(c.grids[g], box.size, numbers: numbers());
+      for (final tab in areaTabs(c, geometry, tinyFace, pos: posOf())) {
+        // Without the slanted end: the floor beside it stays dimmed.
+        final rect = onScreen(box, tab.nameBox);
+        if (rect != null) out.add(rect);
+      }
+    }
+    return out;
   }
 
   /// Everything [now] lights, wherever it is.

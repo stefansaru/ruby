@@ -476,6 +476,8 @@ class XModeButtonState extends State<XModeButton>
       key: const ValueKey<String>('x-mode'),
       tooltip: words.xModeButton,
       isSelected: on,
+      // 48 pixels of touch round the face's box ([XModeFace.side]).
+      padding: const EdgeInsets.all((48 - XModeFace.side) / 2),
       onPressed: widget.onPressed,
       icon: AnimatedBuilder(
         animation: wobble,
@@ -486,17 +488,48 @@ class XModeButtonState extends State<XModeButton>
         ),
         child: Opacity(
           opacity: enabled ? 1 : 0.35,
-          child: UiIcon(
-            on ? UiArt.xModeOn : UiArt.xMode,
-            imageKey: ValueKey<String>(on ? 'x-mode-on' : 'x-mode-off'),
-            fallback: null,
-            fallbackWidget: XModeStandIn(on: on, size: barIconSize),
-            size: barIconSize,
+          child: XModeFace(
+            on: on,
+            child: UiIcon(
+              on ? UiArt.xModeOn : UiArt.xMode,
+              imageKey: ValueKey<String>(on ? 'x-mode-on' : 'x-mode-off'),
+              fallback: null,
+              fallbackWidget: XModeStandIn(on: on, size: barIconSize),
+              size: barIconSize,
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+/// The face of the X button: its icon in a box of [side], on the pressed
+/// button's panel while X mode is on (owner, 2026-12-09, R20: "the X
+/// button shows the pressed panel while X mode is on"; APP-GAM-017), so
+/// that on and off are told apart at a glance; off, the bare icon in the
+/// same box, so nothing moves. Without the panel, the icon alone.
+class XModeFace extends StatelessWidget {
+  const XModeFace({required this.on, required this.child, super.key});
+
+  final bool on;
+  final Widget child;
+
+  /// The side of the box: the icon and four pixels round it.
+  static const double side = barIconSize + 8;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: side,
+    child: !on
+        ? Center(child: child)
+        : NineSlice(
+            UiArt.panelButtonPressed,
+            key: const ValueKey<String>('x-mode-pressed'),
+            padding: EdgeInsets.zero,
+            child: Center(child: child),
+          ),
+  );
 }
 
 /// The X button while `icon_x_mode` and `icon_x_mode_on` are not loaded

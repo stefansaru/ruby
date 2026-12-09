@@ -139,6 +139,13 @@ double lineHeightOf(BuildContext context) {
   return height;
 }
 
+/// The no-break space: a line is never broken at it.
+const String nbsp = ' ';
+
+/// [text] with every space a no-break space: one word for the line
+/// breaker ("column 1, row 1" on a card's head, R46).
+String unbroken(String text) => text.replaceAll(' ', nbsp);
+
 /// How much larger the words on a person's card are than the body text
 /// of the screen (owner, 2026-12-05, problem 94, ruling "Centre all +
 /// 10%"; APP-UX-029).
@@ -278,7 +285,12 @@ class PersonCard extends StatelessWidget {
     final traits = person.traits.isEmpty || !(find.named || !person.isSilent)
         ? ''
         : words.traitsNote(person.traits);
-    final where = placed ? '  ·  ${words.square(c, session.pos[p])}' : '';
+    // "column 1, row 1" never broken inside, and the "·" never at the
+    // start of a line: no-break spaces in the square and before the dot
+    // (owner, 2026-12-09, R46; APP-UX-029).
+    final where = placed
+        ? '$nbsp$nbsp·  ${unbroken(words.square(c, session.pos[p]))}'
+        : '';
     final done = placed && !session.misplaced(p);
     // The card is a panel of the art when there is one (APP-UX-012): the
     // pale card, a red frame when selected, grey when its person is on
@@ -287,6 +299,33 @@ class PersonCard extends StatelessWidget {
         ? UiArt.panelCardSelected
         : (done ? UiArt.panelCardDone : UiArt.panelCard);
     final drawn = hasPanel(panel);
+    final more = shown < session.extrasOf(p).length;
+    final head = ValueListenableBuilder<Art?>(
+      valueListenable: Art.loaded,
+      builder: (context, art, _) {
+        final piece = pieceOf(
+          art,
+          person,
+          mode,
+          find,
+          heads: Progress.heads.value,
+        );
+        return CardPiece(
+          piece: piece,
+          // A letter on a card is black, never of a person's colour (owner,
+          // 2026-12-01); a head several people share keeps its colour to be
+          // told apart.
+          colour: piece.image == null ? letterBlack : personColor(p),
+          letter: pieceLetter(person, find),
+          size: cardPieceSize,
+          // Once placed, the card shows what the grid shows: green or red,
+          // and a cross when wrong (APP-GAM-015).
+          standing: !placed
+              ? Standing.waiting
+              : (session.misplaced(p) ? Standing.wrong : Standing.right),
+        );
+      },
+    );
     return Opacity(
       key: cardKey,
       // A placed person's card steps back; the ticks stay readable. Not
@@ -318,44 +357,39 @@ class PersonCard extends StatelessWidget {
             onTap: onSelect,
             child: Padding(
               // Inside the drawn card's frame, which is wider when selected.
+              // The right as wide as the left since the lightbulb went
+              // under the head (2026-12-09).
               padding: drawn
-                  ? const EdgeInsets.fromLTRB(12, 10, 6, 12)
-                  : const EdgeInsets.fromLTRB(10, 8, 4, 8),
+                  ? const EdgeInsets.fromLTRB(12, 10, 12, 12)
+                  : const EdgeInsets.fromLTRB(10, 8, 10, 8),
               // The head and the words centred on each other (owner,
               // 2026-12-05, problem 91: "Cora and Ben are not centered
               // vertically in their panel"; APP-UX-029).
               child: Row(
                 children: <Widget>[
-                  ValueListenableBuilder<Art?>(
-                    valueListenable: Art.loaded,
-                    builder: (context, art, _) {
-                      final piece = pieceOf(
-                        art,
-                        person,
-                        mode,
-                        find,
-                        heads: Progress.heads.value,
-                      );
-                      return CardPiece(
-                        piece: piece,
-                        // A letter on a card is black, never of a person's
-                        // colour (owner, 2026-12-01); a head several people
-                        // share keeps its colour to be told apart.
-                        colour: piece.image == null
-                            ? letterBlack
-                            : personColor(p),
-                        letter: pieceLetter(person, find),
-                        size: cardPieceSize,
-                        // Once placed, the card shows what the grid shows:
-                        // green or red, and a cross when wrong
-                        // (APP-GAM-015).
-                        standing: !placed
-                            ? Standing.waiting
-                            : (session.misplaced(p)
-                                  ? Standing.wrong
-                                  : Standing.right),
-                      );
-                    },
+                  // The head, and under it the lightbulb for one more
+                  // statement: the words get the width it took on the
+                  // right (owner, 2026-12-09, N3: "put the light bulb
+                  // under the portrait in order to save horizontal space").
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      head,
+                      if (more)
+                        IconButton(
+                          key: moreKey,
+                          tooltip: words.moreButton,
+                          // The lightbulb, as the bar's hint has (owner,
+                          // 2026-12-01: "please use the lightbulb instead
+                          // of plus sign for the panels").
+                          icon: const UiIcon(
+                            UiArt.hint,
+                            fallback: Icons.lightbulb_outline,
+                            size: 26,
+                          ),
+                          onPressed: onMore,
+                        ),
+                    ],
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -417,20 +451,6 @@ class PersonCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (shown < session.extrasOf(p).length)
-                    IconButton(
-                      key: moreKey,
-                      tooltip: words.moreButton,
-                      // The lightbulb, as the bar's hint has (owner,
-                      // 2026-12-01: "please use the lightbulb instead of
-                      // plus sign for the panels"); same action, same words.
-                      icon: const UiIcon(
-                        UiArt.hint,
-                        fallback: Icons.lightbulb_outline,
-                        size: 26,
-                      ),
-                      onPressed: onMore,
-                    ),
                 ],
               ),
             ),

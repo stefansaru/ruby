@@ -144,7 +144,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-023](app_requirements/ux/APP-UX-023.md) | About: Who Made the Game, Its Version, a Link to the Studio | UX, Menu, Studio | 🟡 Built, not judged on a phone |
 | [APP-UX-024](app_requirements/ux/APP-UX-024.md) | The Licences Page: the Game's Own, With a Search | UX, Menu, Licences | 🟡 Built, not judged on a phone |
 | [APP-UX-025](app_requirements/ux/APP-UX-025.md) | No Case Titles: the Number, and the Find Once Solved | UX, Lists, Progression, Books | 🟡 Built, not judged on a phone |
-| [APP-UX-026](app_requirements/ux/APP-UX-026.md) | A Tap on a Room's Name Says Who Cannot Be There | UX, Clarity, Grid, Modes | 🟡 Built, not judged on a phone |
+| [APP-UX-026](app_requirements/ux/APP-UX-026.md) | A Tap on a Room's Name Opens Its Card and Says Who Cannot Be There | UX, Clarity, Grid, Modes | 🟡 Built, not judged on a phone |
 | [APP-UX-027](app_requirements/ux/APP-UX-027.md) | A Case's Rules Are Plain Sentences Behind a Lightbulb | UX, Clarity, Copy, Case screen, Modes | 🟡 Built, not judged on a phone |
 | [APP-UX-028](app_requirements/ux/APP-UX-028.md) | The Rules of Each Mode on Its Door, and Who Can Be on an Object on Its Card | UX, Clarity, Copy, Menu, Modes | 🟡 Built, not judged on a phone |
 | [APP-UX-029](app_requirements/ux/APP-UX-029.md) | A Card Under the Grid Is Centred: the Head on Its Shape, the Words on the Head, Each Line on Its Mark | UX, Look, Case screen, Art | 🟡 Built, not judged on a phone |
