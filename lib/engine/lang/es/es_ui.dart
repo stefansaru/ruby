@@ -261,15 +261,20 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get catsBathRule => 'Los gatos no entran en la bañera.';
 
-  /// A boat or a raft on the water (owner, 2026-12-09, R16). Agent draft.
+  /// A boat, a raft or a canoe on the water (owner, 2026-12-09, R16; the
+  /// canoe that afternoon). Agent draft. Every part starts with "en" or
+  /// "sobre", so the "or" is always "o", never "u".
   @override
-  String catsWaterFloatRule(CatFloat float) {
-    final where = switch (float) {
-      CatFloat.boat => 'en una barca',
-      // "sobre", the game's "on" (ChatGPT, 2026-12-09).
-      CatFloat.raft => 'sobre una balsa',
-      CatFloat.both => 'en una barca o sobre una balsa',
-    };
+  String catsWaterFloatRule(List<CatFloat> floats) {
+    final where = orList(<String>[
+      for (final f in floats)
+        switch (f) {
+          CatFloat.boat => 'en una barca',
+          // "sobre", the game's "on" (ChatGPT, 2026-12-09).
+          CatFloat.raft => 'sobre una balsa',
+          CatFloat.canoe => 'en una canoa',
+        },
+    ], 'o');
     return 'Los gatos no entran en el agua, pero pueden sentarse $where.';
   }
 

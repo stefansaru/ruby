@@ -291,14 +291,18 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get catsBathRule => 'Pisicile nu intră în cadă.';
 
-  /// A boat or a raft on the water (owner, 2026-12-09, R16). Agent draft.
+  /// A boat, a raft or a canoe on the water (owner, 2026-12-09, R16; the
+  /// canoe that afternoon). Agent draft.
   @override
-  String catsWaterFloatRule(CatFloat float) {
-    final where = switch (float) {
-      CatFloat.boat => 'într-o barcă',
-      CatFloat.raft => 'pe o plută',
-      CatFloat.both => 'într-o barcă sau pe o plută',
-    };
+  String catsWaterFloatRule(List<CatFloat> floats) {
+    final where = orList(<String>[
+      for (final f in floats)
+        switch (f) {
+          CatFloat.boat => 'într-o barcă',
+          CatFloat.raft => 'pe o plută',
+          CatFloat.canoe => 'într-o canoe',
+        },
+    ], 'sau');
     return 'Pisicile nu intră în apă, dar pot sta $where.';
   }
   // The word the rule line links to the case's water (problem 111).

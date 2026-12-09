@@ -500,7 +500,7 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   // It blocks for people and for a cat.
   'ball basket': false, 'beach ball': false,
   'beach grass': false, 'bicycle': false, 'bin': false, 'blackboard': false,
-  'bush': false, 'cargo net': false, 'cart': false, 'chimney': false,
+  'bush': false, 'cargo net': false, 'chimney': false,
   'clothes rack': false, 'cow': false,
   'flower bed': false, 'food bowl': false, 'fountain': false, 'hedge': false,
   'ladder': false, 'lamp': false,
@@ -518,13 +518,19 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   // The Ship's anchor winch (2026-12-04): iron and chain, nothing to curl
   // up on.
   'anchor winch': false,
+  // The cart, like the wagon beside it: a cat sits in it (owner,
+  // 2026-12-09, the cat table `output/cat_rules/audit_2026-12-09.md`, "yes,
+  // do the cat table"); it blocked a cat until then.
+  'cart': true,
   // On the water (owner, 2026-12-04: "Boats and bridges allowed"): a cat
-  // may be on a boat, a raft or a footbridge; not in a canoe (owner,
-  // 2026-12-04: "No canoe": a narrow, tippy boat), not on an air mattress
+  // may be on a boat, a raft or a footbridge, and in a canoe since the
+  // afternoon of 2026-12-09 (owner, R16: "Cats go in boat but not canoe
+  // which doesn't make sense"; the "No canoe" of 2026-12-04, a narrow,
+  // tippy boat, did not show in a picture). Not on an air mattress (claws)
   // or a swim ring, which float on the water itself, nor on a duck or in
   // the reeds.
-  'boat': true, 'footbridge': true, 'raft': true,
-  'canoe': false, 'air mattress': false, 'swim ring': false, 'duck': false,
+  'boat': true, 'canoe': true, 'footbridge': true, 'raft': true,
+  'air mattress': false, 'swim ring': false, 'duck': false,
   'reeds': false,
 };
 

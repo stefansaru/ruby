@@ -170,31 +170,39 @@ bool hasBath(CaseDef c) {
 /// "Cats don't go in the water, but they can sit in a boat." (raft
 /// likewise); [floatOf]). By the English (UK) name of the kind. Not the
 /// footbridge, a bridge (the ruling names the boat and the raft); not the
-/// canoe, the air mattress or the swim ring, which no cat may be on.
-const Set<String> catFloatKinds = <String>{'boat', 'raft'};
+/// air mattress or the swim ring, which no cat may be on. The canoe since
+/// the afternoon of 2026-12-09, when it became a cat seat (the cat table,
+/// `output/cat_rules/audit_2026-12-09.md`).
+const Map<String, CatFloat> catFloatKinds = <String, CatFloat>{
+  'boat': CatFloat.boat,
+  'raft': CatFloat.raft,
+  'canoe': CatFloat.canoe,
+};
 
-/// What floats on the water of Cats case [c] that a cat may sit on: a boat
-/// or a raft standing in its water area (a closed area) with
-/// [CaseDef.canBeOnKind]; null when nothing does (R16, GEN-070).
-CatFloat? floatOf(CaseDef c) {
-  var boat = false;
-  var raft = false;
+/// What floats on the water of Cats case [c] that a cat may sit on: each
+/// boat, raft or canoe standing in its water area (a closed area) with
+/// [CaseDef.canBeOnKind], once each, in the order of [CatFloat]; empty when
+/// nothing does (R16, GEN-070).
+List<CatFloat> floatOf(CaseDef c) {
+  final found = <CatFloat>{};
   for (final x in c.cells) {
     if (x.kind < 0 || !c.areas[x.area].closed) continue;
     if (!c.canBeOnKind(x.kind)) continue;
-    final name = c.kinds[x.kind].name;
-    if (!catFloatKinds.contains(name)) continue;
-    if (name == 'boat') {
-      boat = true;
-    } else {
-      raft = true;
-    }
+    final float = catFloatKinds[c.kinds[x.kind].name];
+    if (float != null) found.add(float);
   }
-  if (boat && raft) return CatFloat.both;
-  if (boat) return CatFloat.boat;
-  if (raft) return CatFloat.raft;
-  return null;
+  return <CatFloat>[
+    for (final f in CatFloat.values)
+      if (found.contains(f)) f,
+  ];
 }
+
+/// [parts] as one list for a sentence: "a", "a or b", "a, b or c", with
+/// [or] the language's word ("or", "oder", "sau"...). For the water line of
+/// a Cats case ([Wording.catsWaterFloatRule]).
+String orList(List<String> parts, String or) => parts.length < 2
+    ? parts.join()
+    : '${parts.sublist(0, parts.length - 1).join(', ')} $or ${parts.last}';
 
 /// The cats' climbing line of [c]: its form and the kinds it names, or
 /// null when the case has no furniture top ([CaseDef.climb] empty), and
@@ -410,15 +418,15 @@ abstract class WordingBase extends Wording {
   /// Which water line Cats case [c] says, before its links: with a
   /// bathtub [catsWaterBathRule] when it has a water area and
   /// [catsBathRule] when it has none (owner, 2026-12-09, B6; GEN-081);
-  /// without one [catsWaterFloatRule] when a boat or a raft a cat may sit
-  /// on floats on its water ([floatOf]; owner, 2026-12-09, R16), else
-  /// [catsWaterRule]. A case with a bath and a boat says the bath line (no
-  /// place of Cats mode has both).
+  /// without one [catsWaterFloatRule] when a boat, a raft or a canoe a cat
+  /// may sit on floats on its water ([floatOf]; owner, 2026-12-09, R16),
+  /// else [catsWaterRule]. A case with a bath and a boat says the bath line
+  /// (no place of Cats mode has both).
   String catsWaterPlain(CaseDef c) {
     final water = c.areas.any((AreaDef a) => a.closed);
     if (hasBath(c)) return water ? catsWaterBathRule : catsBathRule;
-    final float = floatOf(c);
-    return float == null ? catsWaterRule : catsWaterFloatRule(float);
+    final floats = floatOf(c);
+    return floats.isEmpty ? catsWaterRule : catsWaterFloatRule(floats);
   }
 
   /// The cats' water rule as a rule line of case [c]: [catsWaterPlain]

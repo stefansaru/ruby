@@ -1918,3 +1918,25 @@ From `output/progress/rulings_20261209.md` (R ids of `output/explore_campaign/RE
   beach), lesson 8 step 11 reasons forwards, lesson 2 says the card's lightbulb is not the
   hint; every language, ChatGPT checked (`output/translation/ai/review_20261209_engine_hints_lessons.md`).
 - **R30** GEN-070: a cat may be on the bus (since 2026-12-05).
+
+## The merge of the night's six branches, and the cat table (2026-12-09, afternoon)
+
+- **The merge** (TODO 271): the six branches of the rulings of 2026-12-09 merged into main
+  after a Windows update had restarted the computer at 02:37 with the engine agent
+  unfinished (its gates were green; committed as found). GEN-082 was taken twice: the book
+  codes keep it, the liar rule R02 is GEN-084. `levelOf` and `levelOfPack`, the same
+  function moved out of `case_screen.dart` by two agents, are one (`levelOfPack`). The
+  menu on its side made dense for real: a `ListTileTheme` round the button never reached
+  the menu's route, so its ticked rows kept 48 px; the values now go on the `Theme`, and
+  with the Book code row the menu fits 915x412 again. The books' cases made again and
+  frozen again as drafts after R14 (68 of 180 new codes).
+- **The cat table** (TODO 272; R16; `output/cat_rules/audit_2026-12-09.md`, owner "yes, do
+  the cat table", "the canoe wording is fine"): a cat sits in a canoe and in a cart. The
+  water line takes the list of what floats (`CatFloat` boat, raft, canoe; `orList`):
+  "Cats don't go in the water, but they can sit in a boat, on a raft or in a canoe." in
+  every language (the canoe's words agent drafts: de "in einem Kanu", fr "dans un canoë",
+  es and it "en/in una canoa", pl "w kajaku", pt "dentro de uma canoa", ro "într-o canoe").
+  The Cats pack drawn again; 8 Cats book cases changed, new draft codes. GEN-070,
+  GameRules, Modes, GEN-053, GEN-073, History.
+- **TODO**: every request of the owner goes into TODO.md as soon as it is clear (owner,
+  after the restart); section 13 lists the rulings of 2026-12-09.

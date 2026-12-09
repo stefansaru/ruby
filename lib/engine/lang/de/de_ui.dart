@@ -231,14 +231,18 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get catsBathRule => 'Katzen gehen nicht in die Badewanne.';
 
-  /// A boat or a raft on the water (owner, 2026-12-09, R16). Agent draft.
+  /// A boat, a raft or a canoe on the water (owner, 2026-12-09, R16; the
+  /// canoe that afternoon). Agent draft.
   @override
-  String catsWaterFloatRule(CatFloat float) {
-    final where = switch (float) {
-      CatFloat.boat => 'in einem Boot',
-      CatFloat.raft => 'auf einem Floß',
-      CatFloat.both => 'in einem Boot oder auf einem Floß',
-    };
+  String catsWaterFloatRule(List<CatFloat> floats) {
+    final where = orList(<String>[
+      for (final f in floats)
+        switch (f) {
+          CatFloat.boat => 'in einem Boot',
+          CatFloat.raft => 'auf einem Floß',
+          CatFloat.canoe => 'in einem Kanu',
+        },
+    ], 'oder');
     return 'Katzen gehen nicht ins Wasser, aber sie können $where sitzen.';
   }
 

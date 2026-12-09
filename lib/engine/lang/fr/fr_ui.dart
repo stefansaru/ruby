@@ -324,14 +324,18 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get catsBathRule => frTypo('Les chats ne vont pas dans la baignoire.');
 
-  /// A boat or a raft on the water (owner, 2026-12-09, R16). Agent draft.
+  /// A boat, a raft or a canoe on the water (owner, 2026-12-09, R16; the
+  /// canoe that afternoon). Agent draft.
   @override
-  String catsWaterFloatRule(CatFloat float) {
-    final where = switch (float) {
-      CatFloat.boat => 'dans une barque',
-      CatFloat.raft => 'sur un radeau',
-      CatFloat.both => 'dans une barque ou sur un radeau',
-    };
+  String catsWaterFloatRule(List<CatFloat> floats) {
+    final where = orList(<String>[
+      for (final f in floats)
+        switch (f) {
+          CatFloat.boat => 'dans une barque',
+          CatFloat.raft => 'sur un radeau',
+          CatFloat.canoe => 'dans un canoë',
+        },
+    ], 'ou');
     return frTypo(
       "Les chats ne vont pas dans l'eau, mais ils peuvent s'asseoir $where.",
     );

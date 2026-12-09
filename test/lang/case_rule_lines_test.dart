@@ -313,7 +313,7 @@ void main() {
             <String>[
               w.catsWaterRule,
               w.catsWaterBathRule,
-              for (final f in CatFloat.values) w.catsWaterFloatRule(f),
+              if (floatOf(c).isNotEmpty) w.catsWaterFloatRule(floatOf(c)),
             ],
             contains(stripLinks(l)),
             reason: where,

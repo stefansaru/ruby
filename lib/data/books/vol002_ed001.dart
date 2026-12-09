@@ -1281,50 +1281,49 @@ solution A=1:6:2 B=1:1:7 C=1:4:6 D=1:3:3 E=1:5:1 F=1:7:5 V=1:2:4
     id: 'book-cat-07-31',
     tier: 'normal',
     size: '6x6',
-    sha256: '44234c2f29aed8a834a5d85cbc5e150f9ce2f3a0a1fb7b0508fc34a58771e9e2',
+    sha256: 'a502a69123637d4430e6d6a0b95194104109f5ff40f992a7f786f23370fae568',
     text: '''
 case book-cat-07-31
 title The Secret Mouse in the Rocks
 setting beach
-area A Sand
-area B Rocks
-area C Cafe
-area D Sea
-area E Dunes
-closed D
-kind s sit surfboard
+area A Sea
+area B Pier
+area C Rocks
+area D Sand
+area E Cafe
+closed A
+kind b sit boat
+kind a sit canoe
 kind k sit rock
-kind 2 block corner cafe counter
-kind y sit dune
-kind i sit picnic blanket
-climb 2
+kind 3 sit deckchair
+kind d sit sunbed
+kind t block table
+kind c sit chair
+climb t
 grid Beach 6 6
-E.. E.. B.. Bk. D.. A..
-E.. E.. E.. Dk. D.. A..
-E.. Ei3 D.. D.. D.. As1
-E.. Ei3 D.. Dk. A.. As1
-E.. Ey. C.. C.. C22 C..
-E.. E.. C.. C.. C22 C22
+E.. E.. E.. E.. E.. A..
+Et. Ec. E.. E.. E.. A..
+Ck. B3. B.. B.. A.. A..
+C.. B.. B.. B.. A.. Ak.
+D.. D.. A.. A.. Aa2 Aa2
+Dd. D.. A.. A.. Ab1 Ab1
 person A Anna f
-person B Ben m
-person C Carl m
-person D Dan m
+person B Bea f
+person C Cora f
+person D Dana f
 person E Eli m
-silent V Val m
-clue A offset D * 1
-clue A is on k
-clue B is in E
-clue C is not border
-clue C is beside y
-clue D is row 5
-clue E is row 1
-extra A is in D
-extra B is line row s
-extra B only beside i
-extra D is in C
-extra D is line row 2
+silent V Viola f
+clue A is on 3
+clue B dir D -1 0
+clue B is not beside c
+clue C is col 5
+clue C only on a
+clue D is in B
+clue E is line col t
+extra B is in E
+extra D is row 4
 extra E is corner
-solution A=1:2:4 B=1:3:1 C=1:4:2 D=1:5:3 E=1:1:6 V=1:6:5
+solution A=1:3:2 B=1:2:4 C=1:5:5 D=1:4:3 E=1:1:1 V=1:6:6
 ''',
   ),
   FrozenBookCase(
@@ -1332,49 +1331,49 @@ solution A=1:2:4 B=1:3:1 C=1:4:2 D=1:5:3 E=1:1:6 V=1:6:5
     id: 'book-cat-07-32',
     tier: 'normal',
     size: '6x6',
-    sha256: '040c49832eedc26bdfd9bf283a87ed47e16bd4149de0c63903d6032ba03e1d54',
+    sha256: '242a9632b558d76446417b70f394ffc58551fb0a8beedaef60f7a98eae9c5fd6',
     text: '''
 case book-cat-07-32
-title The Secret Kitten in the Sand
+title The Secret Kitten in the Rocks
 setting beach
-area A Sea
-area B Rocks
-area C Cafe
-area D Dunes
-area E Sand
-closed A
-kind s sit surfboard
-kind j block beach ball
-kind k sit rock
-kind 2 block corner cafe counter
+area A Pier
+area B Sea
+area C Dunes
+area D Rocks
+area E Cafe
+closed B
+kind 0 sit rope coil
+kind a sit canoe
+kind q block swim ring
 kind y sit dune
-kind i sit picnic blanket
-kind w sit towel
-climb 2
+kind x sit big rock
+kind o block long table
+kind c sit chair
+climb o
 grid Beach 6 6
-C22 C22 C.. A.. Aj. D..
-C.. C22 C.. A.. A.. Dy.
-C.. C.. C.. A.. As1 A..
-E.. E.. E.. A.. As1 A..
-Ew. E.. E.. E.. E.. B..
-Ei3 Ei3 E.. Bk. B.. B..
-person A Anna f
-person B Ben m
+B.. Bq. E.. Eo3 Eo3 D..
+B.. B.. E.. Ec. D.. Dx2
+B.. B.. B.. B.. D.. Dx2
+B.. Bq. B.. B.. C.. Cy.
+Ba1 Ba1 B.. C.. Cy. C..
+A.. A.. A.. A0. C.. C..
+person A Adam m
+person B Bea f
 person C Cora f
-person D Dana f
-person E Eli m
-silent V Victor m
-clue A is beside 2
-clue B only on s
-clue C is col 3
-clue D is row 5
-clue E is not border
-clue E alone
-extra A is row 2
-extra C is line row 2
-extra D is border
-extra E is line col i
-solution A=1:2:1 B=1:3:5 C=1:1:3 D=1:5:6 E=1:4:2 V=1:6:4
+person D Dan m
+person E Eva f
+silent V Vince m
+clue A is col 5
+clue B offset A 1 *
+clue C is line row o
+clue D dir E 1 -1
+clue E is line col q
+extra A only beside x
+extra B is in C
+extra B is line col x
+extra D is in A
+extra D is line row 0
+solution A=1:3:5 B=1:4:6 C=1:1:3 D=1:6:1 E=1:5:2 V=1:2:4
 ''',
   ),
   FrozenBookCase(
@@ -1442,53 +1441,58 @@ solution A=1:4:6 B=1:3:1 C=1:6:4 D=1:2:2 E=1:1:5 F=1:5:3 V=1:7:7
     id: 'book-cat-07-34',
     tier: 'normal',
     size: '7x7',
-    sha256: 'bd57f1aa538a2a169dbb6fa78739177ce9c9c362fb8377dad39d9823542ff859',
+    sha256: 'e7dd3dc726f089dbfaf014554caee61e3e3c274d63409c351545afa643dcc6b4',
     text: '''
 case book-cat-07-34
 title The Secret Ball of Wool in the Dunes
 setting beach
-area A Sand
-area B Cafe
-area C Rocks
-area D Sea
-area E Pier
+area A Cafe
+area B Sea
+area C Sand
+area D Pier
+area E Rocks
 area F Dunes
-closed D
-kind i sit picnic blanket
-kind d sit sunbed
-kind p block palm
-kind 2 block corner cafe counter
-kind x sit big rock
+closed B
+kind t block table
+kind c sit chair
 kind b sit boat
-kind 1 sit barrel
+kind q block swim ring
+kind v block volleyball net
+kind l sit long bench
+kind x sit big rock
 kind y sit dune
-climb 2
+climb t
 grid Beach 7 7
-B.. B22 B.. B.. Db4 Db4 E..
-C.. B22 B22 D.. D.. D.. E1.
-C.. B.. B.. Fy. F.. D.. D..
-C.. C.. C.. F.. F.. Fi5 Fi5
-C.. Cx3 Cx3 F.. F.. A.. A..
-Ap. A.. A.. A.. F.. A.. A..
-A.. A.. A.. Ad. Ai1 Ai1 A..
-person A Anna f
-person B Ben m
-person C Carl m
-person D Dana f
-person E Eli m
-person F Finn m
-silent V Vicky f
-clue A only beside d
-clue B is beside y
-clue C offset F 3 *
-clue D is line col 1
-clue E only on x
-clue F only on 2
-extra C is col 6
-extra C is on i
-extra D is corner
-extra F is col 2
-solution A=1:6:4 B=1:3:5 C=1:4:6 D=1:7:7 E=1:5:3 F=1:1:2 V=1:2:1
+Fy. F.. F.. Bq. B.. B.. B..
+Ex4 Ex4 F.. F.. B.. Bb1 Bb1
+E.. E.. A.. B.. B.. B.. D..
+E.. A.. A.. A.. Bq. B.. Dl3
+Cv2 A.. At. Ac. A.. D.. Dl3
+Cv2 C.. C.. C.. D.. D.. Dl3
+Cv2 C.. C.. C.. D.. D.. D..
+person A Adam m
+person B Bea f
+person C Cora f
+person D Dan m
+person E Eva f
+person F Faye f
+silent V Vera f
+clue A is not border
+clue B is line row b
+clue C with E
+clue D dir C 1 -1
+clue D is row 4
+clue E is in A
+clue F is line col v
+extra A is in D
+extra B is in F
+extra C is line col t
+extra C is areacorner
+extra D is line col x
+extra E is line row c
+extra E only beside c
+extra F is line row q
+solution A=1:6:6 B=1:2:4 C=1:3:3 D=1:4:2 E=1:5:5 F=1:1:1 V=1:7:7
 ''',
   ),
   FrozenBookCase(
@@ -1552,53 +1556,50 @@ solution A=1:1:2 B=1:3:4 C=1:4:3 D=1:7:6 E=1:2:5 F=1:5:7 V=1:6:1
     id: 'book-cat-08-36',
     tier: 'normal',
     size: '6x6',
-    sha256: 'c59fbf276f589863e05f76754dbbb971c7e28b2490bc3c149dd209d68798237d',
+    sha256: 'bcbb64e09b161ea643712b315b52584cda4dcad16216068ded7d5c1421de0b8c',
     text: '''
 case book-cat-08-36
-title The Secret Collar Bell in the Potting Shed
+title The Secret Collar Bell in the Canal Side
 setting flowers
-area A Tea Garden
-area B Tulip Beds
-area C Flower Rows
-area D Canal
-area E Potting Shed
-closed D
+area A Potting Shed
+area B Canal Side
+area C Greenhouse
+area D Tea Garden
+area E Canal
+closed E
+kind f block planter
+kind p block plant
+kind l block lamp
 kind q block long table
 kind h sit chair
-kind g block flower bed
-kind a block cart
-kind 2 block flower stall
-kind y block canoe
-kind p block plant
-climb q 2
+kind y sit canoe
+climb q
 grid Flower_Market 6 6
-Ah. A.. A.. B.. B.. B..
-Aq1 Aq1 A.. A.. Bg2 Bg2
-Ep. C.. C.. C2. B.. Bg2
-E.. C.. C.. C.. Ca. B..
-C2. Ca. C.. Dy3 D.. D..
-C.. C.. C.. Dy3 D.. D..
+Bl. Bl. B.. C.. C.. C..
+B.. B.. B.. Ey3 Cp. Cp.
+A.. A.. Ap. Ey3 E.. C..
+A.. A.. A.. E.. E.. E..
+A.. A.. A.. Dq2 E.. E..
+Af1 Af1 A.. Dq2 Dh. D..
 person A Adam m
 person B Ben m
-person C Carl m
-person D Dana f
-person E Eli m
-silent V Vera f
-clue A offset E -1 *
-clue A is in B
-clue B dir C -1 -1
-clue B is on q
-clue C is not in C
-clue D with A
-clue E is line col q
-extra A is line col g
-extra C is line row g
-extra C is line col a
-extra D is col 4
-extra D is line col 2
-extra E only beside a
-extra E is line row a
-solution A=1:4:6 B=1:2:2 C=1:3:5 D=1:1:4 E=1:5:1 V=1:6:3
+person C Cora f
+person D Dan m
+person E Eva f
+silent V Vince m
+clue A offset D -1 *
+clue A is col 1
+clue B is beside l
+clue C offset D * -1
+clue C is line row q
+clue D is on q
+clue E is line row p
+extra A is in A
+extra B is row 2
+extra C is line row h
+extra E is border
+extra E is row 3
+solution A=1:4:1 B=1:2:2 C=1:6:3 D=1:5:4 E=1:3:6 V=1:1:5
 ''',
   ),
   FrozenBookCase(
@@ -1606,49 +1607,49 @@ solution A=1:4:6 B=1:2:2 C=1:3:5 D=1:1:4 E=1:5:1 V=1:6:3
     id: 'book-cat-08-37',
     tier: 'normal',
     size: '6x6',
-    sha256: '59889d77ba6f37d8c830050a0932403f19e9417178f13f5637dfd0eb7fba4905',
+    sha256: 'f4de05300f0d36419201480e965958ef33b1f302a9f9a8a7bea88f5160def8a1',
     text: '''
 case book-cat-08-37
-title The Secret Feather Toy in the Flower Rows
+title The Secret Feather Toy in the Greenhouse
 setting flowers
-area A Flower Rows
-area B Greenhouse
-area C Canal Side
-area D Canal
-area E Tulip Beds
-closed D
-kind 2 block flower stall
+area A Tea Garden
+area B Potting Shed
+area C Greenhouse
+area D Flower Rows
+area E Canal
+closed E
+kind t block table
+kind h sit chair
 kind p block plant
-kind l block lamp
-kind i block bicycle
-kind x sit rock
-kind g block flower bed
-climb 2
+kind f block planter
+kind y sit canoe
+climb t
 grid Flower_Market 6 6
-E.. E.. Eg1 Eg1 A2. A..
-E.. E.. Eg1 C.. B.. B..
-E.. E.. E.. C.. Bp. B..
-E.. Ci. C.. C.. Ci. C..
-E.. C.. C.. Cl. D.. D..
-Cl. C.. D.. Dx. D.. D..
+E.. Ey3 A.. A.. Ah. At.
+E.. Ey3 Df2 A.. A.. A..
+E.. D.. Df2 C.. C.. Cp.
+D.. D.. D.. C.. C.. C..
+D.. D.. Bp. C.. C.. Cf1
+D.. B.. B.. C.. C.. Cf1
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dan m
-person E Eli m
-silent V Val m
-clue A is not beside l
-clue B only beside 2
-clue C offset A * -1
-clue C with D
-clue D dir A 0 -1
-clue E is beside g
-extra A is line col p
-extra C is line col g
-extra D is areacorner
-extra D is line col i
-extra E is not border
-solution A=1:2:5 B=1:1:6 C=1:4:4 D=1:6:2 E=1:3:3 V=1:5:1
+person D Dana f
+person E Eva f
+silent V Vera f
+clue A is not beside f
+clue B with D
+clue C is areacorner
+clue C is beside p
+clue D dir A -1 0
+clue D is border
+clue E is corner
+extra A is not border
+extra A is in C
+extra B only beside f
+extra B is line row f
+extra D is in D
+solution A=1:5:4 B=1:3:2 C=1:6:3 D=1:4:1 E=1:1:6 V=1:2:5
 ''',
   ),
   FrozenBookCase(
@@ -1656,54 +1657,54 @@ solution A=1:2:5 B=1:1:6 C=1:4:4 D=1:6:2 E=1:3:3 V=1:5:1
     id: 'book-cat-08-38',
     tier: 'normal',
     size: '7x7',
-    sha256: '4d6adf1a2afb467f87d0c631a75943ee062f073cdf88b198c182e2a71b864440',
+    sha256: '63c02ee887120a903e195256869018298b0659b15f8743fc5c2f552479c38d50',
     text: '''
 case book-cat-08-38
-title The Secret Cat Treat Bag in the Greenhouse
+title The Secret Cat Treat Bag in the Potting Shed
 setting flowers
-area A Tea Garden
+area A Tulip Beds
 area B Canal Side
-area C Canal
-area D Flower Rows
-area E Tulip Beds
-area F Greenhouse
-closed C
-kind t block table
-kind h sit chair
-kind f block planter
-kind l block lamp
-kind w block duck
-kind c block crate
+area C Flower Rows
+area D Greenhouse
+area E Tea Garden
+area F Potting Shed
 kind g block flower bed
-kind 2 block flower stall
-climb t c 2
+kind l block lamp
+kind f block planter
+kind t block table
+kind o sit stool
+kind h sit chair
+climb t
 grid Flower_Market 7 7
-E.. Eg3 Eg3 D.. Df2 D.. D..
-E.. Eg3 D.. D.. Df2 D.. D..
-E.. E.. B.. B.. Fg4 Fg4 Dc.
-E.. E.. B.. B.. Fg4 F.. D..
-E2. E.. Bf1 B.. At. F.. F..
-C.. Cw. Bf1 Bl. Ah. F.. F..
-C.. C.. B.. B.. A.. A.. F..
+D.. D.. D.. Df3 F.. Et. Eh.
+D.. D.. D.. Df3 F.. F.. E..
+D.. D.. Do. D.. F.. F.. F..
+A.. A.. Dt. B.. B.. B.. Ff4
+A.. Ag1 A.. B.. B.. B.. Ff4
+A.. Ag1 Ag1 B.. C.. Bl. Bl.
+A.. A.. Cf2 Cf2 C.. C.. C..
 person A Anna f
-person B Ben m
-person C Cora f
-person D Dana f
+person B Bea f
+person C Carl m
+person D Dan m
 person E Eli m
 person F Finn m
 silent V Vicky f
-clue A dir B -1 -1
-clue A is line col 2
-clue B is in D
-clue C only beside c
-clue D only beside 2
-clue E is col 3
-clue E is border
-clue F is on h
-extra A is line row f
-extra B is beside f
-extra B is row 2
-solution A=1:1:1 B=1:2:6 C=1:4:7 D=1:5:2 E=1:7:3 F=1:6:5 V=1:3:4
+clue A is line row f
+clue B is on h
+clue C offset E 2 *
+clue C is col 1
+clue D offset F * 1
+clue D is beside l
+clue E is beside g
+clue F is not beside t
+extra A is row 2
+extra A is line col t
+extra C is line row g
+extra E is not border
+extra F is beside f
+extra F is border
+solution A=1:2:3 B=1:1:7 C=1:6:1 D=1:5:6 E=1:4:2 F=1:7:5 V=1:3:4
 ''',
   ),
   FrozenBookCase(
@@ -1711,58 +1712,56 @@ solution A=1:1:1 B=1:2:6 C=1:4:7 D=1:5:2 E=1:7:3 F=1:6:5 V=1:3:4
     id: 'book-cat-08-39',
     tier: 'normal',
     size: '7x7',
-    sha256: '34c00dddded2a6b7fb87e85df855ce346762c819fdc44fbe1385f281fad52c3d',
+    sha256: 'e78f9d2fb106b6bfca1f1c9ef8397af509f9e4627e298c2428634c3e746ba4b7',
     text: '''
 case book-cat-08-39
 title The Old Sardine Tin in the Greenhouse
 setting flowers
-area A Canal Side
-area B Greenhouse
-area C Potting Shed
-area D Canal
-area E Flower Rows
-area F Tea Garden
-closed D
-kind i block bicycle
+area A Greenhouse
+area B Canal
+area C Flower Rows
+area D Canal Side
+area E Tea Garden
+area F Potting Shed
+closed B
 kind p block plant
-kind f block planter
-kind y block canoe
+kind y sit canoe
 kind x sit rock
-kind a block cart
-kind t block table
+kind d sit boat
+kind 2 block flower stall
+kind k sit long bench
+kind b sit bench
+kind q block long table
 kind h sit chair
-kind u block hedge
-climb t
+kind f block planter
+climb 2 q
 grid Flower_Market 7 7
-F.. F.. D.. D.. D.. Dx. D..
-F.. Fu4 Dx. D.. D.. D.. Bp.
-F.. Fu4 Dy2 Dy2 D.. D.. B..
-Fh. Ft. E.. C.. D.. D.. D..
-F.. F.. Ea. C.. C.. C.. D..
-F.. F.. E.. E.. C.. Cf1 Cf1
-Ai. A.. Ef3 Ef3 E.. E.. C..
-person A Anna f
-person B Bea f
+B.. B.. B.. Eq4 Eq4 Eh. E..
+B.. B.. B.. Bd2 B.. B.. A..
+B.. B.. B.. Bd2 B.. A.. Ap.
+B.. B.. By1 By1 D.. D.. A..
+Bx. Bx. F.. F.. Dk3 D.. D..
+C2. F.. F.. Ff5 Dk3 D.. D..
+C.. C.. F.. Ff5 Dk3 Db. D..
+person A Adam m
+person B Ben m
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eli m
 person F Finn m
-silent V Vanda f
-clue A is in E
-clue B offset F 3 *
-clue B is col 5
-clue C dir A 1 1
-clue D with B
-clue E is line col f
-clue F is line row p
-extra A is row 6
-extra B is not border
-extra C is line col x
-extra C is areacorner
-extra D is line col y
-extra D is line row h
-extra E is line col p
-solution A=1:6:3 B=1:5:5 C=1:7:6 D=1:4:4 E=1:3:7 F=1:2:1 V=1:1:2
+silent V Vera f
+clue A is beside k
+clue B is col 3
+clue B is areacorner
+clue C is on d
+clue D is line col h
+clue E is corner
+clue F is in E
+extra A is not border
+extra D is line col b
+extra E is line row b
+extra F is line row q
+solution A=1:4:5 B=1:5:3 C=1:2:4 D=1:3:6 E=1:7:1 F=1:1:7 V=1:6:2
 ''',
   ),
   FrozenBookCase(
@@ -1770,62 +1769,55 @@ solution A=1:6:3 B=1:5:5 C=1:7:6 D=1:4:4 E=1:3:7 F=1:2:1 V=1:1:2
     id: 'book-cat-08-40',
     tier: 'hard',
     size: '7x7',
-    sha256: '454f8b103829eaf40c0995860b1313da69870e4046c65338c63332293776045e',
+    sha256: '86e391575651c8505f1db878ec4e2f23f49592df1d7f670be5c1d295f425c120',
     text: '''
 case book-cat-08-40
-title The Secret Sock in the Flower Rows
+title The Secret Sock in the Potting Shed
 setting flowers
-area A Tea Garden
+area A Potting Shed
 area B Canal
-area C Canal Side
-area D Potting Shed
-area E Flower Rows
-area F Greenhouse
+area C Tulip Beds
+area D Flower Rows
+area E Greenhouse
+area F Canal Side
 closed B
-kind t block table
-kind h sit chair
-kind w block duck
-kind b sit bench
-kind l block lamp
 kind p block plant
-kind e sit basket
-kind a block cart
-kind j sit wagon
+kind x sit rock
+kind g block flower bed
 kind f block planter
 kind o sit stool
-climb t
+kind i block bicycle
 grid Flower_Market 7 7
-B.. B.. B.. Bw. C.. C.. Cb.
-Dp. De. D.. C.. Cl. C.. C..
-D.. D.. D.. Dp. C.. Cb. C..
-D.. D.. D.. D.. F.. F.. C..
-De. D.. Ej1 Ej1 Ft. Fo. A..
-D.. Ea. E.. E.. F.. F.. Ah.
-E.. E.. E.. E.. Ff2 Ff2 At.
-person A Adam m glasses
-person B Ben m hat,scarf
-person C Cora f
-person D Dana f hat
-person E Eva f hat
-person F Finn m hat,scarf
-silent V Val m
-clue A alonewith B
-clue B is areacorner
-clue C only beside p
-clue C is col 1
-clue D is row 1
-clue E is line col e
-clue F is on t
-clue F is in E|F
-clue * count 0 on b
+Bx. Bx. A.. Ap. Ap. F.. Fi.
+B.. B.. A.. A.. A.. A.. F..
+B.. B.. E.. E.. E.. Ef3 Ef3
+D.. B.. E.. Eo. E.. E.. E..
+D.. D.. D.. E.. E.. E.. C..
+D.. D.. C.. C.. C.. Cg1 Cg1
+Df2 Df2 C.. C.. C.. Cg1 C..
+person A Adam m scarf
+person B Ben m hat
+person C Carl m
+person D Dana f
+person E Eva f hat,scarf
+person F Faye f glasses,scarf
+silent V Vanda f
+clue A is in B|E
+clue B is in D
+clue B is border
+clue C is col 3
+clue C alonewith A
+clue D is not in E
+clue E is beside g
+clue F offset A -1 *
+clue * group scarf not border
 extra A is not border
-extra A is in A|E
-extra B is in B|E
-extra B is border
-extra D is line row b
-extra E is in C|D
-extra E is line col a
-solution A=1:6:3 B=1:7:4 C=1:3:1 D=1:1:6 E=1:4:2 F=1:5:5 V=1:2:7
+extra C is in D|E
+extra D is in B
+extra E is col 5
+extra F is areacorner
+extra F is in A
+solution A=1:3:4 B=1:5:1 C=1:4:3 D=1:1:2 E=1:6:5 F=1:2:6 V=1:7:7
 ''',
   ),
   FrozenBookCase(

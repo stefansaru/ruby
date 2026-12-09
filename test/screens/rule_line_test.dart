@@ -88,7 +88,7 @@ void main() {
     final index = pack.indexWhere((String text) {
       final c = parseCase(text);
       return c.areas.any((AreaDef a) => a.closed) &&
-          floatOf(c) == null &&
+          floatOf(c).isEmpty &&
           !hasBath(c);
     });
     expect(index, greaterThanOrEqualTo(0));

@@ -84,6 +84,16 @@ class Wants {
 // The fixed cases
 // ---------------------------------------------------------------------
 
+/// Every non-empty set of [CatFloat], each in the order of the enum: the
+/// water lines a Cats case can say (R16; the canoe since 2026-12-09).
+final List<List<CatFloat>> _floatSets = <List<CatFloat>>[
+  for (var mask = 1; mask < 1 << CatFloat.values.length; mask++)
+    <CatFloat>[
+      for (var i = 0; i < CatFloat.values.length; i++)
+        if (mask & (1 << i) != 0) CatFloat.values[i],
+    ],
+];
+
 const String _everydayPeople = '''
 person A Anna f hat
 person B Ben m glasses
@@ -529,9 +539,11 @@ Map<String, String Function(Wording)> get screenWords =>
       // Owner, 2026-12-09: B6 (a bath and no water) and R16 (a boat or a
       // raft on the water).
       'catsBathRule': (Wording w) => w.catsBathRule,
-      for (final float in CatFloat.values)
-        'catsWaterFloatRule ${float.name}': (Wording w) =>
-            w.catsWaterFloatRule(float),
+      // Every boat, raft and canoe together a case may hold (the canoe
+      // since the afternoon of 2026-12-09).
+      for (final floats in _floatSets)
+        'catsWaterFloatRule ${floats.map((CatFloat f) => f.name).join('+')}':
+            (Wording w) => w.catsWaterFloatRule(floats),
       'noticeMisfit': (Wording w) => w.noticeMisfit,
       'noticeSolved': (Wording w) => w.noticeSolved,
       'noticeNoRandomCase': (Wording w) => w.noticeNoRandomCase,

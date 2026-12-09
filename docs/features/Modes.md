@@ -158,8 +158,9 @@ and counters blocked a cat until GEN-073 of 2026-12-05, "Cats climb"; a statue u
 2026-12-07, problem 122), and its rooms of water are closed: no cat and no find on the
 bare water (a tap there says the water rule, APP-UX-032; the crosses of a taken row or
 column fall on it as on any square since 2026-12-07, problem 120, "X on water too"; from
-2026-12-05 until then no cross, before that crossed from the start); a boat, a raft or a footbridge still holds a cat, a canoe
-does not (owner, 2026-12-04: "No canoe").
+2026-12-05 until then no cross, before that crossed from the start); a boat, a raft, a
+canoe or a footbridge still holds a cat (the canoe since 2026-12-09, the cat table; "No
+canoe" from 2026-12-04 until then).
 The five Detective places the cats share keep their Detective data; only their Cats
 cases read the cat table. Six kinds are said "in" in Cats ("She was in a tree"). The
 glossary's list of objects in Cats reads the cat table. The lessons, one set for all

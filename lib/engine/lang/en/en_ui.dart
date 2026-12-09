@@ -238,15 +238,19 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get catsBathRule => "Cats don't go in the bathtub.";
 
-  /// With a boat or a raft a cat may sit on (owner, 2026-12-09, R16;
-  /// GEN-070).
+  /// With a boat, a raft or a canoe a cat may sit on (owner, 2026-12-09,
+  /// R16; GEN-070; the canoe approved that afternoon: "the canoe wording is
+  /// fine").
   @override
-  String catsWaterFloatRule(CatFloat float) {
-    final where = switch (float) {
-      CatFloat.boat => 'in a boat',
-      CatFloat.raft => 'on a raft',
-      CatFloat.both => 'in a boat or on a raft',
-    };
+  String catsWaterFloatRule(List<CatFloat> floats) {
+    final where = orList(<String>[
+      for (final f in floats)
+        switch (f) {
+          CatFloat.boat => 'in a boat',
+          CatFloat.raft => 'on a raft',
+          CatFloat.canoe => 'in a canoe',
+        },
+    ], 'or');
     return "Cats don't go in the water, but they can sit $where.";
   }
 

@@ -234,15 +234,19 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String get catsBathRule => 'I gatti non entrano nella vasca.';
 
-  /// A boat or a raft on the water (owner, 2026-12-09, R16). Agent draft.
+  /// A boat, a raft or a canoe on the water (owner, 2026-12-09, R16; the
+  /// canoe that afternoon). Agent draft.
   @override
-  String catsWaterFloatRule(CatFloat float) {
-    final where = switch (float) {
-      // "in una barca", as the English (ChatGPT, 2026-12-09).
-      CatFloat.boat => 'in una barca',
-      CatFloat.raft => 'su una zattera',
-      CatFloat.both => 'in una barca o su una zattera',
-    };
+  String catsWaterFloatRule(List<CatFloat> floats) {
+    final where = orList(<String>[
+      for (final f in floats)
+        switch (f) {
+          // "in una barca", as the English (ChatGPT, 2026-12-09).
+          CatFloat.boat => 'in una barca',
+          CatFloat.raft => 'su una zattera',
+          CatFloat.canoe => 'in una canoa',
+        },
+    ], 'o');
     return "I gatti non entrano nell'acqua, ma possono stare $where.";
   }
 

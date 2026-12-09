@@ -184,8 +184,8 @@ class MarkedWording extends WordingEnGb {
   @override
   String get catsBathRule => _m(super.catsBathRule);
   @override
-  String catsWaterFloatRule(CatFloat float) =>
-      _m(super.catsWaterFloatRule(float));
+  String catsWaterFloatRule(List<CatFloat> floats) =>
+      _m(super.catsWaterFloatRule(floats));
   @override
   String get noticeMisfit => _m(super.noticeMisfit);
   @override

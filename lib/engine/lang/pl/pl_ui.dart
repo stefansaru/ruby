@@ -394,14 +394,18 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get catsBathRule => 'Koty nie wchodzą do wanny.';
 
-  /// A boat or a raft on the water (owner, 2026-12-09, R16). Agent draft.
+  /// A boat, a raft or a canoe on the water (owner, 2026-12-09, R16; the
+  /// canoe that afternoon, "kajak" as the object's name). Agent draft.
   @override
-  String catsWaterFloatRule(CatFloat float) {
-    final where = switch (float) {
-      CatFloat.boat => 'w łódce',
-      CatFloat.raft => 'na tratwie',
-      CatFloat.both => 'w łódce albo na tratwie',
-    };
+  String catsWaterFloatRule(List<CatFloat> floats) {
+    final where = orList(<String>[
+      for (final f in floats)
+        switch (f) {
+          CatFloat.boat => 'w łódce',
+          CatFloat.raft => 'na tratwie',
+          CatFloat.canoe => 'w kajaku',
+        },
+    ], 'albo');
     return plTie('Koty nie wchodzą do wody, ale mogą siedzieć $where.');
   }
 

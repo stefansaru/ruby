@@ -16,27 +16,31 @@ void main() {
   final en = wordings[Language.enGb]! as WordingBase;
   final ro = wordings[Language.ro]! as WordingBase;
 
-  group('GEN-070 the water line names a boat or a raft a cat may sit on '
-      '(owner, 2026-12-09, R16)', () {
+  group('GEN-070 the water line names a boat, a raft or a canoe a cat may '
+      'sit on (owner, 2026-12-09, R16; the canoe that afternoon)', () {
     test('GEN-070 the English lines', () {
+      const lead = "Cats don't go in the water, but they can sit";
+      expect(en.catsWaterFloatRule([CatFloat.boat]), '$lead in a boat.');
+      expect(en.catsWaterFloatRule([CatFloat.raft]), '$lead on a raft.');
+      expect(en.catsWaterFloatRule([CatFloat.canoe]), '$lead in a canoe.');
       expect(
-        en.catsWaterFloatRule(CatFloat.boat),
-        "Cats don't go in the water, but they can sit in a boat.",
+        en.catsWaterFloatRule([CatFloat.boat, CatFloat.raft]),
+        '$lead in a boat or on a raft.',
       );
       expect(
-        en.catsWaterFloatRule(CatFloat.raft),
-        "Cats don't go in the water, but they can sit on a raft.",
+        en.catsWaterFloatRule([CatFloat.boat, CatFloat.canoe]),
+        '$lead in a boat or in a canoe.',
       );
       expect(
-        en.catsWaterFloatRule(CatFloat.both),
-        "Cats don't go in the water, but they can sit in a boat or on a raft.",
+        en.catsWaterFloatRule([CatFloat.boat, CatFloat.raft, CatFloat.canoe]),
+        '$lead in a boat, on a raft or in a canoe.',
       );
     });
 
-    test('GEN-070 pack cases: the line is said exactly when a boat or a raft '
-        'a cat may sit on stands on the water, in every language, its word '
-        'for the water still a link', () {
-      final seen = <CatFloat?>{};
+    test('GEN-070 pack cases: the line is said exactly when a boat, a raft or '
+        'a canoe a cat may sit on stands on the water, in every language, its '
+        'word for the water still a link', () {
+      final seen = <String>{};
       var floats = 0;
       for (final text in catPackCases) {
         final c = parseCase(text);
@@ -50,22 +54,16 @@ void main() {
             if (x.kind >= 0 && water.contains(x.area) && c.canBeOnKind(x.kind))
               c.kinds[x.kind].name,
         };
-        final want = on.contains('boat') && on.contains('raft')
-            ? CatFloat.both
-            : on.contains('boat')
-            ? CatFloat.boat
-            : on.contains('raft')
-            ? CatFloat.raft
-            : null;
+        final want = <CatFloat>[
+          for (final f in CatFloat.values)
+            if (on.contains(f.name)) f,
+        ];
         expect(floatOf(c), want, reason: c.id);
-        // No cat sits in a canoe (the cat table), so a canoe alone never
-        // makes the line.
-        expect(on, isNot(contains('canoe')), reason: c.id);
-        seen.add(want);
+        seen.add(want.map((CatFloat f) => f.name).join('+'));
         if (hasBath(c)) continue;
         for (final w in wordings.values) {
           final lines = w.rules(c, Mode.cat).map(stripLinks).toList();
-          final line = want == null
+          final line = want.isEmpty
               ? w.catsWaterRule
               : w.catsWaterFloatRule(want);
           expect(lines, contains(line), reason: '${c.id} ${w.language.name}');
@@ -75,10 +73,12 @@ void main() {
             reason: '${c.id} ${w.language.name}',
           );
         }
-        if (want != null) floats++;
+        if (want.isNotEmpty) floats++;
       }
       expect(floats, greaterThan(0));
-      expect(seen, contains(null));
+      // Water with nothing a cat may sit on, and a canoe a cat sits in.
+      expect(seen, contains(''));
+      expect(seen.any((String s) => s.contains('canoe')), isTrue);
     });
   });
 

@@ -127,18 +127,23 @@ void main() {
         // Owner, 2026-12-07, problem 122: "I think they should be able to
         // stand on statues".
         'statue',
+        // Owner, 2026-12-09, the cat table: "Cats go in boat but not canoe
+        // which doesn't make sense"; the cart like the wagon. ("No canoe"
+        // from 2026-12-04 until then.)
+        'canoe', 'cart',
       ]) {
         expect(catCanBeOn[yes], isTrue, reason: yes);
       }
       for (final no in <String>[
         'trough', 'duck', 'swim ring', //
-        'canoe', // owner, 2026-12-04: "No canoe"
+        // The cat table of 2026-12-09 keeps these closed.
+        'air mattress', 'flower bed', 'planter', 'skylight',
         // Owner, 2026-12-08: nothing holding water (GEN-081).
         'bathtub',
       ]) {
         expect(catCanBeOn[no], isFalse, reason: no);
       }
-      expect(catCanBeOn.values.where((bool b) => b).length, 77);
+      expect(catCanBeOn.values.where((bool b) => b).length, 79);
       // The statue is a cat's seat, not a furniture top: a Cats case writes
       // it `sit`; people keep it blocked.
       final statue = catSettings

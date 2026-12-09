@@ -5,6 +5,17 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-09
 
+### 2026-12-09: no cat in a canoe or a cart (until the cat table of that afternoon)
+
+- **The canoe blocked a cat** from 2026-12-04 (owner: "No canoe", a narrow, tippy boat)
+  while a boat and a raft held one. *Why it went:* the owner, R16: "Cats go in boat but not
+  canoe which doesn't make sense"; the tippiness does not show in a picture.
+- **The cart blocked a cat** while the wagon beside it held one. *Why it went:* the same
+  mismatch, found by the audit of the whole table (`output/cat_rules/audit_2026-12-09.md`),
+  ruled "yes, do the cat table".
+- **The water line knew a boat, a raft, or both** (`CatFloat.both`). Since then it names
+  every boat, raft and canoe of the case in one list (GEN-070).
+
 ### 2026-12-09: the book pages before the owner's rulings B1 to B8
 
 Until the owner's book rulings of 2026-12-09 (docs/features/Books.md, "The owner's book

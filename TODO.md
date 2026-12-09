@@ -524,19 +524,8 @@ book codes). Six agents built them on branches; a Windows update restarted the c
 02:37 with one of them unfinished. Every id is in the merged work (`rulings-20261209`);
 what is left:
 
-271. [ ] **Merge the six branches into main** (owner, 2026-12-09: "go ahead"). In progress on
-    branch `rulings-20261209`: all six merged; GEN-082 taken twice (the liar rule R02 is now
-    GEN-084); the menu on its side made dense for real (its ticked rows kept 48 px); the
-    books' cases made again and frozen again as drafts (68 of 180 new codes, R14). Left:
-    the five gates green, then main moved forward.
-272. [ ] **The cat table, R16** (owner, 2026-12-09: "Check also the canoe ... check again the
-    objects on which cats may or may not sit/enter"; the table
-    `output/cat_rules/audit_2026-12-09.md`; owner: "yes, do the cat table"). The canoe and
-    the cart become cat seats; the flower bed, planter, skylight and air mattress stay
-    closed. The water line gets its canoe forms in every language ("Cats don't go in the
-    water, but they can sit in a canoe."). Then the Cats pack and the books' cases made
-    again, a draft freeze, the gates.
-273. [ ] **The books made again in all ten languages** (owner, 2026-12-09: "rebuild the
+273. [ ] **The books made again in all ten languages** (in progress 2026-12-09:
+    `py -3 tool/make_books.py`, log `output/progress/books_20261209.log`) (owner, 2026-12-09: "rebuild the
     books"), after 272: B1-B8 and the draft codes printed (item 270 (b)). Then the owner
     reads the proofs. **(owner: the proofs)**
 274. [ ] **On a phone, the rulings of the morning** **(device)**: N1 the landscape

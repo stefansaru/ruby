@@ -310,7 +310,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   /// barco" in Brazil, "num barco" in Portugal ([emUm]); the raft is each
   /// country's word. Agent draft.
   @override
-  String catsWaterFloatRule(CatFloat float) {
+  String catsWaterFloatRule(List<CatFloat> floats) {
     // "dentro de um barco", "em cima de uma balsa" (ChatGPT, 2026-12-09:
     // "em" said both).
     String a(String key) {
@@ -318,11 +318,15 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       return '${um(n)} ${n.$1}';
     }
 
-    final where = switch (float) {
-      CatFloat.boat => 'dentro de ${a('boat')}',
-      CatFloat.raft => 'em cima de ${a('raft')}',
-      CatFloat.both => 'dentro de ${a('boat')} ou em cima de ${a('raft')}',
-    };
+    final where = orList(<String>[
+      for (final f in floats)
+        switch (f) {
+          CatFloat.boat => 'dentro de ${a('boat')}',
+          CatFloat.raft => 'em cima de ${a('raft')}',
+          // The canoe since the afternoon of 2026-12-09 (the cat table).
+          CatFloat.canoe => 'dentro de ${a('canoe')}',
+        },
+    ], 'ou');
     return 'Os gatos não entram na água, mas podem ficar $where.';
   }
 

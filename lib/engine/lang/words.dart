@@ -212,15 +212,19 @@ enum BookModeLine {
 /// What floats on the water of a Cats case that a cat may sit on (GEN-070;
 /// owner, 2026-12-09, R16): the water line then says so ("Cats don't go in
 /// the water, but they can sit in a boat."; [Wording.catsWaterFloatRule]).
+/// A case may hold several; the line names each, in this order. The canoe
+/// since the afternoon of 2026-12-09 (owner, the cat table: "Cats go in boat
+/// but not canoe which doesn't make sense"); until then a value `both` stood
+/// for a boat and a raft.
 enum CatFloat {
-  /// A boat, and no raft.
+  /// A boat: a cat sits in it.
   boat,
 
-  /// A raft, and no boat.
+  /// A raft: a cat sits on it.
   raft,
 
-  /// A boat and a raft.
-  both,
+  /// A canoe: a cat sits in it.
+  canoe,
 }
 
 abstract class Wording {
@@ -702,11 +706,12 @@ abstract class Wording {
   /// GEN-081). With a water area the case says [catsWaterBathRule].
   String get catsBathRule;
 
-  /// [catsWaterRule] for a Cats case whose water holds a boat or a raft a
-  /// cat may sit on: "Cats don't go in the water, but they can sit in a
-  /// boat." (owner, 2026-12-09, R16; GEN-070), "... sit on a raft.", "...
-  /// sit in a boat or on a raft.".
-  String catsWaterFloatRule(CatFloat float);
+  /// [catsWaterRule] for a Cats case whose water holds a boat, a raft or a
+  /// canoe a cat may sit on: "Cats don't go in the water, but they can sit
+  /// in a boat." (owner, 2026-12-09, R16; GEN-070), "... sit on a raft.",
+  /// "... sit in a boat, on a raft or in a canoe.". [floats] is not empty,
+  /// each once, in the order of [CatFloat].
+  String catsWaterFloatRule(List<CatFloat> floats);
   String get noticeMisfit;
   String get noticeSolved;
   String get noticeNoRandomCase;
