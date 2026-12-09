@@ -1083,3 +1083,5 @@ Grouped by the TODO.md section the item stood in; in each, in the order it stood
     languages failed). `tool/make_books.py` should remove the older batch before building,
     not after, and refuse to start with less than, say, 15 GB free; and the KDP file size
     (57 MB with 60 cases) deserves the same look as the Etsy one (291).
+
+287. [x] **Done 2026-12-09:** `output/20261209_194922/`, every book in every language (120 PDFs; Etsy 17-19 MB, KDP 71-77 MB; the Etsy and KDP pictures smaller since 291/292); the English A4 Etsy PDFs sent to the owner's phone. Spanish and Romanian made in a second run after the drive filled (293). Was: **The books made again** after 278-282, 286, 288 and 289, the draft freeze with them, and sent to the owner's phone.

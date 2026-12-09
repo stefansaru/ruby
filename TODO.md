@@ -546,11 +546,18 @@ them, the shared page order (the Notes pages the layout could not avoid went wit
 progression: none left in the build of the evening). Left: 287 (the books made again and
 sent), 291 (the Etsy file size), 292 (the disk).
 
-287. [ ] **The books made again** after 278-282, 286, 288 and 289, the draft freeze with
-    them, and sent to the owner's phone (the English A4 Etsy PDFs as on 2026-12-09). The
-    maps must be drawn again for every language (290): a full `py -3 tool/make_books.py`
-    without `--reuse-pictures`. Order: cases -> pictures and book.json (all languages) ->
-    `make_book.py --order-only` -> `freeze_book.dart --book=all --draft` -> the PDFs.
+293. [ ] **The drive is nearly full** (2026-12-09 evening: 935 of 953 GB used before the
+    build; a ten-language batch needs about 3.5 GB of PDFs plus a `_work` folder of 6 GB and
+    a picture cache of about 5 GB, and the second full build ran out of space at the ninth
+    language even after the 15 GB check). **(owner)**: make room on the drive, or name
+    another drive for `output/` (the build could take an `--out` folder). Agent: the build
+    should delete a language's `_work` files as soon as its PDFs are checked, not at the end.
+    **Found the same evening:** the headless Chrome runs of `tool/make_book.py` leave their
+    profile folders behind in `%TEMP%` (`scoped_dir*`, 3562 of them, 32 GB, and 7727 `.tmp`
+    files, 25 GB, after two days of builds); deleted by hand on 2026-12-09. The tool must
+    pass Chrome its own `--user-data-dir` under the batch's `_work` and remove it, or clean
+    `%TEMP%` of its own folders after every run.
+
 ## Parked (do not start without an owner ruling)
 
 - Ranked duels, co-op, level editor, community cases: competitors have them; they
