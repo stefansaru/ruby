@@ -500,7 +500,7 @@ void main() {
       final lettered = pieceOf(art, vera, Mode.detective, wallet, heads: false);
       expect(lettered.image, isNull);
       expect(lettered.silent, isTrue);
-      expect(pieceLetter(vera, wallet), 'V');
+      expect(pieceLetter(vera, wallet), '?');
       // A thing without a drawing: its letter's disc, silent as well.
       expect(
         pieceOf(null, vera, Mode.detective, wallet, heads: true).silent,
@@ -1055,7 +1055,7 @@ void main() {
     // The mouse is the one lettered drawing: its mode's figure.
     expect(art.token(piece, Mode.cat, catFinds.first), same(mouse));
     expect(hasLetter(piece, catFinds.first), isTrue);
-    expect(pieceLetter(piece, catFinds.first), 'V');
+    expect(pieceLetter(piece, catFinds.first), '?');
     // Every other find, the ruby first, is a thing (GEN-059).
     final things = <(Mode, Find)>[
       for (final f in detectiveFinds) (Mode.detective, f),
@@ -1080,8 +1080,9 @@ void main() {
       expect(art.token(ann, mode, find), same(art.token(ann, mode)));
       expect(hasLetter(piece, find), isFalse);
       expect(hasLetter(ann, find), isTrue);
-      // Its letter is its id, like everyone's (problem 32).
-      expect(pieceLetter(piece, find), 'V');
+      // Its letter is "?" in every mode (R21, 2026-12-09; its id "V" from
+      // problem 32 until then).
+      expect(pieceLetter(piece, find), '?');
       expect(pieceLetter(ann, find), 'A');
       final own = Art(<String, ui.Image>{
         'things/${thingFile(find.key)}': victim!,

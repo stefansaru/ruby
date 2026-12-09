@@ -13,7 +13,6 @@ import '../engine/session.dart';
 import '../engine/tier.dart';
 import '../engine/wording.dart';
 import '../lessons/telling.dart';
-import '../services/packs.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
 import '../services/ready_cases.dart';
@@ -31,6 +30,7 @@ import '../widgets/zoom_view.dart';
 import 'app_menu.dart';
 import 'ask_dialog.dart';
 import 'case_bar.dart';
+import 'case_layout.dart';
 import 'case_motion.dart';
 import 'hint_bar.dart';
 import 'lesson_focus.dart';
@@ -748,13 +748,29 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
           (found[i].bottomRight - holes[i].bottomRight).distance < 0.5;
     }
     final band = _step == null ? null : _stripRect();
-    if (!same || band != strip) {
+    // The tags over the dim and the outline (R45), as far as the page
+    // under the strip shows them.
+    final view = _viewRect();
+    final tags = <Rect>[
+      if (_step != null)
+        for (final t in spots.tagRects())
+          if (view == null) t else if (t.overlaps(view)) t.intersect(view),
+    ];
+    if (!same || band != strip || !_sameRects(tags, tagHoles)) {
       setState(() {
         holes = found;
         strip = band;
+        tagHoles = tags;
       });
     }
   }
+
+  /// The tabs of the area names while a step leads, on the screen.
+  List<Rect> tagHoles = const <Rect>[];
+
+  static bool _sameRects(List<Rect> a, List<Rect> b) =>
+      a.length == b.length &&
+      Iterable<int>.generate(a.length).every((int i) => a[i] == b[i]);
 
   /// The strip of the step, in the coordinates of the whole screen.
   Rect? _stripRect() {
@@ -949,18 +965,17 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     _did(Act.lift);
   }
 
-  /// A tap on the name of area [area] on the grid: when a rule of the case
-  /// keeps somebody out of that room, a note says so, "No reindeer can be
-  /// here." and/or "Frosty cannot be here." (owner, 2026-12-05, "Tap a
-  /// room's name"; APP-UX-026, GEN-071). True when the tap was taken; a
-  /// room no rule speaks of, and every room while a walkthrough leads,
-  /// leaves the tap to the square under the name.
+  /// A tap on the name of area [area] on the grid opens the area's card,
+  /// in every mode, and never places a piece (owner, 2026-12-09, R15;
+  /// APP-UX-026); when a rule keeps the selected piece out of that room, a
+  /// note says that one line (R47, [barredForSelected]). While a
+  /// walkthrough leads the tap is the square's under the name.
   bool _tapAreaName(int area) {
     if (_step != null) return false;
-    final lines = barredHereLines(c, area, mode);
-    if (lines.isEmpty) return false;
+    final lines = barredForSelected(c, area, session.selected, mode);
     Sounds.play(Sfx.tap);
-    setState(() => message = lines.join('\n'));
+    setState(() => message = lines.isEmpty ? null : lines.join('\n'));
+    unawaited(_showTerm(areaLinkOf(area)));
     return true;
   }
 
@@ -1369,6 +1384,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     // Messages stay pinned above the list so they are never scrolled away;
     // the solved card keeps its button in its room (APP-UX-033).
     final solvedNow = session.complete && session.solved;
+    // In landscape no notice beside an open hint: the hint says the same
+    // step by step, and needs the column (owner, 2026-12-09, R05).
+    final notice = walk != null && barOnSide(context) ? null : message;
     final notices = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Column(
@@ -1376,9 +1394,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           if (solvedNow) Flexible(flex: 3, child: _solvedCard(context)),
-          if (message != null && solvedNow)
+          if (notice != null && solvedNow)
             Flexible(child: SingleChildScrollView(child: _messageCard(context)))
-          else if (message != null)
+          else if (notice != null)
             _messageCard(context),
         ],
       ),
@@ -1473,7 +1491,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                   ),
                 // Only when there is one: an empty share would take room
                 // from the bar.
-                if (message != null || solvedNow)
+                if (notice != null || solvedNow)
                   Flexible(
                     child: solvedNow
                         ? notices
@@ -1617,34 +1635,14 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                 ),
               );
             }
-            if (box.maxWidth > box.maxHeight) {
-              return Row(
-                children: <Widget>[
-                  Expanded(
-                    flex: 3,
-                    child: Padding(
-                      padding: const EdgeInsets.all(8),
-                      child: Align(
-                        alignment: Alignment.topCenter,
-                        child: grids,
-                      ),
-                    ),
-                  ),
-                  Expanded(flex: 2, child: cards),
-                ],
-              );
-            }
-            return Column(
-              children: <Widget>[
-                ConstrainedBox(
-                  constraints: BoxConstraints(maxHeight: box.maxHeight * 0.58),
-                  child: Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: grids,
-                  ),
-                ),
-                Expanded(child: cards),
-              ],
+            // Side by side in landscape, the grids' column as wide as the
+            // grids (R09).
+            return CasePage(
+              box: box,
+              c: c,
+              numbers: numbers,
+              grids: grids,
+              cards: cards,
             );
           },
         ),
@@ -1688,6 +1686,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
             child: WalkthroughOverlay(
               holes: holes,
               clear: strip,
+              tags: tagHoles,
               open: now.act != Act.next,
               missed: missed,
               onMiss: _miss,
@@ -1884,24 +1883,11 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   bool get _tipsShown =>
       session.complete && session.solved && (lesson?.tips.isNotEmpty ?? false);
 
-  /// The level of this shipped case, told in the story on screen: the
-  /// level whose pack is the one played, looked for first in the story's
-  /// own packs; null for a pack of no level (a test's own).
+  /// The level of this shipped case ([levelOf]), told in the story on
+  /// screen; null for a pack of no level (a test's own).
   RandomRequest? _levelOrder() {
-    final story = mode;
-    final text = widget.pack[widget.index];
-    for (final byText in <bool>[false, true]) {
-      for (final m in <Mode>[story, ...Mode.values.where((x) => x != story)]) {
-        final packs = packsFor(m);
-        for (final tier in tiersOf(m)) {
-          final pack = packs[tier.name]!;
-          if (byText ? pack.contains(text) : identical(pack, widget.pack)) {
-            return (tier: tier, mode: story);
-          }
-        }
-      }
-    }
-    return null;
+    final tier = levelOf(widget.pack, widget.index, mode);
+    return tier == null ? null : (tier: tier, mode: mode);
   }
 
   Widget _solvedCard(BuildContext context) {

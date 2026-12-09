@@ -253,6 +253,34 @@ const double discShare = 0.6;
   return (away(col, cols), away(row, rows));
 }
 
+/// [glassWay], but turned away from a square where someone stands (owner,
+/// 2026-12-09, R48: the handle covered the finder's face; APP-GAM-016):
+/// the handle lies over the square across the corner it points to; when
+/// [taken] says someone stands there, the first other way, mirrored across
+/// then down then both, whose square is on the grid and free. When none
+/// is, the way of [glassWay].
+(int, int) glassWayClear(
+  int row,
+  int col,
+  int rows,
+  int cols,
+  bool Function(int r, int k) taken,
+) {
+  final (dx, dy) = glassWay(row, col, rows, cols);
+  for (final (x, y) in <(int, int)>[
+    (dx, dy),
+    (-dx, dy),
+    (dx, -dy),
+    (-dx, -dy),
+  ]) {
+    final r = row + y;
+    final k = col + x;
+    if (r < 0 || k < 0 || r >= rows || k >= cols) continue;
+    if (!taken(r, k)) return (x, y);
+  }
+  return (dx, dy);
+}
+
 /// The middle of the lens of the glass over the square at [row], [col]:
 /// the middle of the square (owner, 2026-12-04, problem 68: "please center
 /// the magnifying glass"; APP-GAM-016). Until then it was moved inward at
@@ -535,7 +563,13 @@ class CaseGrid extends StatelessWidget {
               // it has nothing to say of is the square under it, as
               // before (APP-UX-026).
               if (onTapAreaName != null && !onPaper) {
-                final area = areaTabAt(session.c, geometry, tinyFace, at);
+                final area = areaTabAt(
+                  session.c,
+                  geometry,
+                  tinyFace,
+                  at,
+                  pos: session.pos,
+                );
                 if (area >= 0 && onTapAreaName!(area)) return;
               }
               final cell = geometry.cellAt(at);
@@ -1445,7 +1479,18 @@ class _GridPainter extends CustomPainter {
     // (`UiArt.glassRing`), less half its own width.
     final lens = cell * (UiArt.glassRing - 0.085);
     final reach = cell * 1.5;
-    final (dx, dy) = glassWay(x.row, x.col, g.grid.rows, g.grid.cols);
+    // Away from the nearest edge, and from a head (R48).
+    final standing = <int>{
+      for (final at in pos)
+        if (at >= 0) at,
+    };
+    final (dx, dy) = glassWayClear(
+      x.row,
+      x.col,
+      g.grid.rows,
+      g.grid.cols,
+      (int r, int k) => standing.contains(g.grid.cellAt[r][k]),
+    );
     final way = Offset(dx.toDouble(), dy.toDouble());
     canvas
       ..save()
@@ -1754,26 +1799,32 @@ class _GridPainter extends CustomPainter {
   static double _cos(double x) => math.cos(x);
 
   /// Writes each area's name on a tab in the colour of the wall, at the
-  /// spot [areaTabs] finds: the whole name flat on the area's top rows,
-  /// else its bottom rows, else its other rows; turned up its left wall,
-  /// or cut, only when no flat spot holds it (owner, 2026-12-07).
+  /// spot [areaTabs] finds (owner, 2026-12-09, N5 and N6): under the area's
+  /// top wall at its top left; on its bottom wall when it is one square
+  /// wide with an object on its top square, or when someone stands under
+  /// the top-left tab (R45); down the area's column when the name does not
+  /// fit across; cut only when it fits neither way.
   ///
-  /// Owner, 2026-12-02: people, doors and windows are drawn over the tab
-  /// (they come after it); every tab is see-through ([tabSeeThrough]),
-  /// its name edged all round ([tabNameEdge]); the name keeps the size of [tabFontOf] and is cut
-  /// with an ellipsis only when, set as narrow as the face allows, it is
-  /// longer than the squares of its stretch of wall.
+  /// Every tab is see-through ([tabSeeThrough]), its name edged all round
+  /// ([tabNameEdge]), at the size of [tabFontOf] (owner, 2026-12-02).
   void _areaNames(Canvas canvas) {
-    for (final tab in areaTabs(session.c, g, _small)) {
+    for (final tab in areaTabs(session.c, g, _small, pos: pos)) {
       final painter = tab.written();
       canvas.save();
       // Move to where the tab meets the wall, x running along the wall.
-      canvas.translate(tab.at.dx, tab.at.dy);
-      if (tab.turned) canvas.rotate(-1.5707963267948966);
+      // Down a column: x runs down, the wall (the long edge) on the left,
+      // the tops of the letters to the right (2026-12-09).
+      if (tab.turned) {
+        canvas
+          ..translate(tab.at.dx + tab.height, tab.at.dy)
+          ..rotate(1.5707963267948966);
+      } else {
+        canvas.translate(tab.at.dx, tab.at.dy);
+      }
       // A tab on the bottom of its squares stands on the wall below: its
       // flat edge there, its slant at the top (2026-12-07).
       if (tab.bottom) canvas.translate(0, -tab.height);
-      final down = tab.bottom ? 0.0 : tab.height;
+      final down = tab.bottom || tab.turned ? 0.0 : tab.height;
       final up = tab.height - down;
       canvas
         ..drawPath(

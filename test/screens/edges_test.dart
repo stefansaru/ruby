@@ -13,6 +13,8 @@ import 'package:ruby/engine/wording.dart';
 import 'package:ruby/main.dart' as app;
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/screens/home_screen.dart';
+import 'package:ruby/screens/person_card.dart' show nbsp, unbroken;
+import 'package:ruby/screens/solved_card.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/random_case.dart';
 import 'package:ruby/services/ready_cases.dart';
@@ -122,13 +124,13 @@ void main() {
   ) async {
     final c = await open(tester, 'tutorial', (CaseDef c) => true);
     await solve(tester, c);
-    expect(find.text('Case solved'), findsOneWidget);
+    expect(find.byType(SolvedCard), findsOneWidget);
     final empty = c.cells.indexWhere(
       (Cell x) => c.canOccupy(x.index) && !c.solution!.contains(x.index),
     );
     await tapCell(tester, c, empty);
     await tapCell(tester, c, c.solution!.first);
-    expect(find.text('Case solved'), findsOneWidget);
+    expect(find.byType(SolvedCard), findsOneWidget);
     await tester.tap(find.byTooltip('Hint'));
     await tester.pumpAndSettle();
     expect(find.text(noticeSolved), findsOneWidget);
@@ -154,7 +156,7 @@ void main() {
       await tapCell(tester, c, pos[p]);
     }
     expect(find.text(noticeMisfit), findsOneWidget);
-    expect(find.text('Case solved'), findsNothing);
+    expect(find.byType(SolvedCard), findsNothing);
     expect(Progress.solved.value, isEmpty);
   });
 
@@ -252,7 +254,7 @@ void main() {
     await tapCell(tester, two, two.solution![0]);
     expect(
       find.textContaining(
-        '${two.people[0].name}  ·  ${words.square(two, two.solution![0])}',
+        '${two.people[0].name}$nbsp$nbsp·  ${unbroken(words.square(two, two.solution![0]))}',
       ),
       findsOneWidget,
     );

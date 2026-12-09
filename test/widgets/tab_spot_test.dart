@@ -1,27 +1,29 @@
-// Where an area's name goes, as squares (owner, 2026-12-08, input/5,
-// "prefer empty squares", and the same night "under the area's own wall";
-// APP-UX-008): the first run, top to bottom and left to right, of the
-// area's squares in one row with no object and the area's wall above each;
-// else the first with no object; else the first over objects; else none.
-// Pure: shapes drawn as text.
+// Where an area's name goes, as squares (owner, 2026-12-09, N5, N6 and the
+// campaign's R45; APP-UX-008): under the area's top wall at its top left,
+// over objects if need be; on the bottom wall only when the area is one
+// square wide and its top square holds an object; never mid-area; down the
+// area's column when it does not fit across; off a square where someone
+// stands. Pure: shapes drawn as text.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/widgets/tab_spot.dart';
 
-/// The spot for a name of [want] squares on [map]: one line a row, `#` a
-/// bare square of the area, `o` one of its squares with an object, `.` a
-/// square of another area.
-TabSpot? spotOn(List<String> map, int want) => tabSpot(
+/// The place for a name that wants [want] squares across on [map]: one
+/// line a row, `#` a bare square of the area, `o` one of its squares with
+/// an object, `.` a square of another area; `@` a bare square of the area
+/// where someone stands.
+TabPlace? placeOn(List<String> map, int want) => tabPlace(
   rows: map.length,
   cols: map.first.length,
-  want: want,
   mine: (int r, int k) =>
       r >= 0 && k >= 0 && r < map.length && k < map[r].length && map[r][k] != '.',
-  bare: (int r, int k) => map[r][k] == '#',
+  bare: (int r, int k) => map[r][k] != 'o',
+  fits: (int squares) => squares >= want,
+  taken: (int r, int k) => map[r][k] == '@',
 );
 
 void main() {
-  test("APP-UX-008 input/5: the Playground's third row, not its one square "
-      'under the top wall', () {
+  test("APP-UX-008 input/5: the Playground's name at its top left, under its "
+      'top wall, never mid-area; down its column when it does not fit', () {
     // The Playground of cat-normal-003 (B), a swing and a slide in it.
     const playground = <String>[
       '......',
@@ -31,48 +33,70 @@ void main() {
       '..#oo#',
       '..####',
     ];
-    expect(spotOn(playground, 1), (1, 3, 1));
-    // Two squares: under the wall of the Rose Garden, not mid-area.
-    expect(spotOn(playground, 2), (2, 4, 2));
-    expect(spotOn(playground, 3), (2, 3, 3));
-    expect(spotOn(playground, 4), (5, 2, 4));
+    expect(placeOn(playground, 1), const TabPlace(1, 3, 1));
+    // Two squares: no room across its one top square, so down its column
+    // (until 2026-12-09 the first empty run of two, mid-area).
+    expect(placeOn(playground, 2), const TabPlace(1, 3, 2, vertical: true));
+    expect(placeOn(playground, 5), const TabPlace(1, 3, 5, vertical: true));
+    // Fits neither way: cut on the longer, the column of five.
+    expect(
+      placeOn(playground, 6),
+      const TabPlace(1, 3, 5, vertical: true, cut: true),
+    );
   });
 
-  test('APP-UX-008 a bare run comes before one over objects, wherever it is; '
-      'top to bottom, then left to right', () {
-    const map = <String>['oo##.', '#o###', '#####'];
-    expect(spotOn(map, 2), (0, 2, 2));
-    expect(spotOn(map, 3), (1, 2, 3));
-    expect(spotOn(map, 4), (2, 0, 4));
-    expect(spotOn(map, 5), (2, 0, 5));
+  test('APP-UX-008 input/8b: over the object at the top left (the sleigh of '
+      'the Lane, the postbox of the Post Office), not lower down', () {
+    const lane = <String>['oo', '##'];
+    expect(placeOn(lane, 1), const TabPlace(0, 0, 1));
+    expect(placeOn(lane, 2), const TabPlace(0, 0, 2));
+    const office = <String>['oo.', '#o#', '###'];
+    expect(placeOn(office, 2), const TabPlace(0, 0, 2));
   });
 
-  test("APP-UX-008 an empty run under the area's own wall comes before an "
-      'earlier one mid-area (owner, 2026-12-08, night)', () {
-    const map = <String>['o#..', '##..', '####'];
-    expect(spotOn(map, 2), (2, 2, 2));
-    // With no empty run under the wall, the first empty one.
-    expect(spotOn(<String>['o#', '##'], 2), (1, 0, 2));
+  test('APP-UX-008 input/8a: one square wide with an object on its top '
+      'square, the name stands on the bottom wall; up the column when it '
+      'does not fit across', () {
+    const tack = <String>['.#', '.o', '.#'];
+    // The top square is the area's at (0, 1): bare, so the top left.
+    expect(placeOn(tack, 1), const TabPlace(0, 1, 1));
+    const saddle = <String>['.o', '.#'];
+    expect(placeOn(saddle, 1), const TabPlace(1, 1, 1, low: true));
+    expect(
+      placeOn(saddle, 2),
+      const TabPlace(1, 1, 2, vertical: true, low: true),
+    );
+    // Wider than one square: the top left, over the object.
+    expect(placeOn(<String>['o#', '##'], 1), const TabPlace(0, 0, 1));
   });
 
-  test('APP-UX-008 over objects only when no bare run is long enough', () {
-    const map = <String>['#oo#', '.o#.'];
-    expect(spotOn(map, 3), (0, 0, 3));
-    expect(spotOn(map, 4), (0, 0, 4));
-    expect(spotOn(map, 2), (0, 0, 2));
-    // Every run of two crosses an object: the first, top left.
-    expect(spotOn(<String>['o#o', '#o#'], 2), (0, 0, 2));
+  test('APP-UX-008 R45: a flat name over a head goes to the bottom wall, at '
+      'its left, when nobody stands there; else it stays', () {
+    expect(
+      placeOn(<String>['@#', '##'], 1),
+      const TabPlace(1, 0, 1, low: true),
+    );
+    // The bottom row's first square with the wall below: (1, 1).
+    expect(
+      placeOn(<String>['@##', '.##'], 2),
+      const TabPlace(1, 1, 2, low: true),
+    );
+    // Someone there too: it stays.
+    expect(placeOn(<String>['@#', '@#'], 1), const TabPlace(0, 0, 1));
+    // One row: the bottom is the top.
+    expect(placeOn(<String>['@##'], 1), const TabPlace(0, 0, 1));
+    // One wide, an object on top, someone on the bottom: up to the top.
+    expect(placeOn(<String>['o', '@'], 1), const TabPlace(0, 0, 1));
   });
 
   test("APP-UX-008 a run never crosses another area or the grid's edge; none "
-      'when no row is long enough', () {
-    const column = <String>['.#.', '.#.', '.#.'];
-    expect(spotOn(column, 1), (0, 1, 1));
-    expect(spotOn(column, 2), isNull);
-    // Split by another area: two runs of two, not one of four.
-    expect(spotOn(<String>['##.##'], 3), isNull);
-    expect(spotOn(<String>['##.##'], 2), (0, 0, 2));
-    expect(spotOn(<String>['##'], 3), isNull);
-    expect(spotOn(<String>['##'], 0), isNull);
+      'for an area with no square', () {
+    expect(placeOn(<String>['##.##'], 3), const TabPlace(0, 0, 2, cut: true));
+    expect(placeOn(<String>['##.##'], 2), const TabPlace(0, 0, 2));
+    expect(placeOn(<String>['...'], 1), isNull);
+    expect(const TabPlace(1, 1, 2, vertical: true, low: true).squares, <(
+      int,
+      int,
+    )>[(1, 1), (0, 1)]);
   });
 }

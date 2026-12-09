@@ -3,60 +3,195 @@
 /// here for the squares.
 library;
 
-/// A spot for a tab: its row, its first column and how many squares it
-/// spans, on one grid.
-typedef TabSpot = (int row, int col, int length);
+/// Where the tab of an area's name goes: the square where it meets its
+/// wall ([row], [col]), how many squares it runs along ([length]), and how.
+///
+/// - Flat and hanging (neither [vertical] nor [low]): at the top of the
+///   squares (row, col) to (row, col + length - 1), from the area's top
+///   wall.
+/// - Flat and standing ([low]): at the bottom of those squares, on the
+///   area's bottom wall.
+/// - [vertical]: down the area's column from the top of (row, col) to the
+///   bottom of (row + length - 1, col), along the left of the squares;
+///   with [low], up from the bottom of (row, col) to the top of
+///   (row - length + 1, col), its end on the area's bottom wall.
+/// - [cut]: the name does not hold there whole and is cut with an
+///   ellipsis (no spot of the rule holds it).
+class TabPlace {
+  const TabPlace(
+    this.row,
+    this.col,
+    this.length, {
+    this.vertical = false,
+    this.low = false,
+    this.cut = false,
+  });
 
-/// Where [want] squares of one area lie side by side in one row, the tab
-/// at their top: the first such run, top to bottom and left to right, with
-/// no object on any of them and the area's own wall above every one (the
-/// tab hangs from that wall); failing that, the first with no object
-/// anywhere in the area; failing that, the first over objects (a tab is
-/// see-through); null when no row of the area has [want] of its squares
-/// side by side (the caller then shrinks the name, as before 2026-12-08).
+  final int row;
+  final int col;
+  final int length;
+  final bool vertical;
+  final bool low;
+  final bool cut;
+
+  /// The squares under the tab, as (row, column).
+  List<(int, int)> get squares => <(int, int)>[
+    for (var i = 0; i < length; i++)
+      if (!vertical) (row, col + i) else (low ? row - i : row + i, col),
+  ];
+
+  @override
+  bool operator ==(Object other) =>
+      other is TabPlace &&
+      other.row == row &&
+      other.col == col &&
+      other.length == length &&
+      other.vertical == vertical &&
+      other.low == low &&
+      other.cut == cut;
+
+  @override
+  int get hashCode => Object.hash(row, col, length, vertical, low, cut);
+
+  @override
+  String toString() =>
+      'TabPlace($row, $col, $length'
+      '${vertical ? ', vertical' : ''}${low ? ', low' : ''}'
+      '${cut ? ', cut' : ''})';
+}
+
+/// Where the name of one area goes (owner, 2026-12-09, N5 and N6, and the
+/// campaign's R45; APP-UX-008):
+///
+/// 1. **Under the area's top wall, at its top left**: the first square of
+///    the area, top to bottom and left to right, the tab hanging from the
+///    wall above it and running right along the area's squares of that
+///    row, over objects if need be (a tab is see-through).
+/// 2. **On the bottom wall only when the area is one square wide and its
+///    top square holds an object**: the tab stands on the bottom wall of
+///    its lowest square.
+/// 3. **Never mid-area.**
+/// 4. **A name that does not fit across runs down the area's column**
+///    ([TabPlace.vertical]): from the top-left square down (or, on the
+///    bottom wall of rule 2, up from it), instead of being cut. Only when
+///    it fits neither way is it cut, on whichever of the two is longer.
+/// 5. **Off a square where someone stands** (R45): a flat tab hanging
+///    over a square in [taken] goes to the area's bottom wall, at its
+///    lowest row's left (the first square from the left with the area's
+///    wall below it), when the whole name fits there and nobody stands
+///    under it; else it stays. A tab of rule 2 likewise goes up to the
+///    top-left square. A vertical tab stays.
 ///
 /// [mine] says whether the square at row `r`, column `k` (from 0) is the
 /// area's (false off the grid); [bare] whether it holds no object (asked
-/// only of the area's own squares). [rows] and [cols] are the grid's size.
+/// only of the area's own squares); [fits] whether the whole name holds on
+/// that many squares side by side (set narrower if need be); [taken]
+/// whether somebody stands on a square. [rows] and [cols] are the grid's
+/// size. Null when the area has no square on the grid.
 ///
-/// Owner, 2026-12-08 (input/5: "Loc de joacă" squeezed into the
-/// Playground's one square under its top wall while its third and sixth
-/// rows had room), ruled "prefer empty squares"; the same night, so that a
-/// name does not hang mid-area, an empty run under the area's top wall
-/// first. From 2026-12-07 until then the area's top rows came first, then
-/// its bottom rows, then the others, and a name set narrower in one square
-/// counted as fitting.
-TabSpot? tabSpot({
+/// Until 2026-12-09 (from 2026-12-08, input/5, "prefer empty squares") the
+/// first run of empty squares under the area's top wall came first, then
+/// any empty run, then one over objects, wherever in the area it was
+/// (docs/History.md).
+TabPlace? tabPlace({
   required int rows,
   required int cols,
-  required int want,
   required bool Function(int r, int k) mine,
   required bool Function(int r, int k) bare,
+  required bool Function(int squares) fits,
+  bool Function(int r, int k)? taken,
 }) {
-  if (want < 1 || want > cols) return null;
-  TabSpot? hanging;
-  TabSpot? clear;
-  TabSpot? covered;
-  for (var r = 0; r < rows; r++) {
-    for (var k = 0; k + want <= cols; k++) {
-      var whole = true;
-      var empty = true;
-      var walled = true;
-      for (var i = k; i < k + want && whole; i++) {
-        whole = mine(r, i);
-        if (!whole) break;
-        if (!bare(r, i)) empty = false;
-        if (mine(r - 1, i)) walled = false;
-      }
-      if (!whole) continue;
-      if (empty && walled) {
-        hanging ??= (r, k, want);
-      } else if (empty) {
-        clear ??= (r, k, want);
-      } else {
-        covered ??= (r, k, want);
+  // The top left: the first square of the area, row by row. The square
+  // above it is never the area's.
+  int? r0;
+  int? k0;
+  for (var r = 0; r < rows && r0 == null; r++) {
+    for (var k = 0; k < cols; k++) {
+      if (mine(r, k)) {
+        (r0, k0) = (r, k);
+        break;
       }
     }
   }
-  return hanging ?? clear ?? covered;
+  if (r0 == null || k0 == null) return null;
+  final top = r0;
+  final left = k0;
+  bool on(int r, int k) => taken != null && taken(r, k);
+  bool clear(TabPlace p) => !p.squares.any(((int, int) s) => on(s.$1, s.$2));
+  int across(int r, int k, [bool Function(int r, int k)? also]) {
+    var n = 0;
+    while (mine(r, k + n) && (also == null || also(r, k + n))) {
+      n++;
+    }
+    return n;
+  }
+
+  // The least of [most] squares that holds the name, or null.
+  int? least(int most) {
+    for (var i = 1; i <= most; i++) {
+      if (fits(i)) return i;
+    }
+    return null;
+  }
+
+  // One square wide: every square of the area in the top-left's column.
+  var oneWide = true;
+  var bottom = top;
+  for (var r = 0; r < rows && oneWide; r++) {
+    for (var k = 0; k < cols; k++) {
+      if (!mine(r, k)) continue;
+      if (k != left) {
+        oneWide = false;
+        break;
+      }
+      if (r > bottom) bottom = r;
+    }
+  }
+  final down = () {
+    var n = 0;
+    while (mine(top + n, left)) {
+      n++;
+    }
+    return n;
+  }();
+
+  if (oneWide && !bare(top, left)) {
+    // Rule 2: on the bottom wall of the lowest square.
+    final height = bottom - top + 1;
+    final flat = TabPlace(bottom, left, 1, low: true);
+    final hanging = TabPlace(top, left, 1);
+    if (fits(1)) {
+      return !clear(flat) && clear(hanging) ? hanging : flat;
+    }
+    final up = least(height);
+    if (up != null) {
+      return TabPlace(bottom, left, up, vertical: true, low: true);
+    }
+    return height > 1
+        ? TabPlace(bottom, left, height, vertical: true, low: true, cut: true)
+        : TabPlace(bottom, left, 1, low: true, cut: true);
+  }
+
+  final run = across(top, left);
+  final flat = least(run);
+  if (flat != null) {
+    final hanging = TabPlace(top, left, flat);
+    if (clear(hanging)) return hanging;
+    // Rule 5: someone stands under it; the bottom wall, at its left.
+    for (var r = rows - 1; r >= 0; r--) {
+      for (var k = 0; k < cols; k++) {
+        if (!mine(r, k) || mine(r + 1, k)) continue;
+        final low = least(across(r, k, (int r, int k) => !mine(r + 1, k)));
+        if (low == null) return hanging;
+        final standing = TabPlace(r, k, low, low: true);
+        return clear(standing) && (r, k) != (top, left) ? standing : hanging;
+      }
+    }
+    return hanging;
+  }
+  final long = least(down);
+  if (long != null) return TabPlace(top, left, long, vertical: true);
+  return run >= down
+      ? TabPlace(top, left, run, cut: true)
+      : TabPlace(top, left, down, vertical: true, cut: true);
 }

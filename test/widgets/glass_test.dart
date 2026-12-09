@@ -81,6 +81,24 @@ void main() {
     expect(glassWay(0, 5, 12, 6), (-1, 1));
   });
 
+  test('APP-GAM-016 R48: the handle turns away from a square where someone '
+      'stands, mirrored across, then down, then both; as before when every '
+      'way is taken or off the grid', () {
+    bool none(int r, int k) => false;
+    expect(glassWayClear(2, 2, 5, 5, none), (1, 1));
+    // Someone south-east of the middle: south-west.
+    expect(glassWayClear(2, 2, 5, 5, (r, k) => (r, k) == (3, 3)), (-1, 1));
+    // South-east and south-west: north-east.
+    expect(
+      glassWayClear(2, 2, 5, 5, (r, k) => r == 3 && (k == 3 || k == 1)),
+      (1, -1),
+    );
+    // In a corner only the way in is on the grid: it stays, taken or not.
+    expect(glassWayClear(0, 0, 5, 5, (r, k) => (r, k) == (1, 1)), (1, 1));
+    // Every way taken: as glassWay.
+    expect(glassWayClear(2, 2, 5, 5, (r, k) => true), (1, 1));
+  });
+
   test('APP-GAM-016 the lens is centred on its square and the whole glass '
       'is inside the board on every square of every grid from four to '
       'twelve, with and without numbers; smaller at the edge, never '
@@ -198,11 +216,13 @@ void main() {
     final centre = glassCentre(g, x.row, x.col);
     expect(translate.$2[0], closeTo(centre.dx, 1e-6));
     expect(translate.$2[1], closeTo(centre.dy, 1e-6));
-    // Bottom row, column 2 of 5: handle to the north-east; smaller, to
-    // stay inside the board with the lens centred (2026-12-04).
+    // Bottom row, column 2 of 5: the handle away from the edge would point
+    // north-east, over Dan on column 3, row 4; turned away from him to the
+    // north-west (R48, 2026-12-09). Smaller, to stay inside the board with
+    // the lens centred (2026-12-04).
     final fit = glassFit(g, x.row, x.col);
     expect(fit, lessThan(1));
-    expect(scale.$2[0], closeTo(fit, 1e-9));
+    expect(scale.$2[0], closeTo(-fit, 1e-9));
     expect(scale.$2[1], closeTo(-fit, 1e-9));
     // No ring round any piece: with every head drawn, no circle at all.
     expect(calls.where((x) => x.$1 == #drawCircle), isEmpty);

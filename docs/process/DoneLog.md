@@ -1848,3 +1848,25 @@ R23 a, R25 a and R49 a; `test/screens/tablet_test.dart`, pictures `output/round9
   count (APP-UX-017, R23); a phone's row drops its count when the line does not fit (R25).
 - The menu's rows are denser on a phone on its side and the Language list opens on the
   language in use (APP-UX-017, R22).
+
+## The case screen and the grid after the rulings of 2026-12-09 (morning)
+
+The owner's rulings of 2026-12-09 on the case screen and the grid
+(`output/progress/rulings_20261209.md`); pictures in `output/round9_ui/`
+(`test/screens/round9_shots_test.dart`):
+
+- Area tags (N5, N6, R45; APP-UX-008): at the area's top left under its top wall, over
+  objects; on the bottom wall only for a one-square-wide area with an object on top; never
+  mid-area; down the column when the name does not fit across (cut only when neither
+  fits: English 0, Romanian 12 over every pack case); off a head to the bottom wall; above
+  a lesson's dim and lit outline (`tabPlace`, `areaTabs`, `WalkthroughOverlay.tags`).
+- A tap on a tag opens the area's card in every mode and never places (R15); with a
+  barred piece selected, only its line (R47; APP-UX-026).
+- The card's lightbulb under the head (N3); no-break spaces in the head line (R46;
+  APP-UX-029).
+- Landscape (APP-UX-033): no stamp on the solved card (N2); the grids' column as wide as
+  the grids (R09); no notice beside an open hint (R05); input/7 checked gone at 915 by 412
+  and 931 by 418 (N1).
+- The X button on the pressed panel while X mode is on (R20; APP-GAM-017); "?" for the
+  find in Letters in every mode (R21; APP-UX-008); the glass's handle away from a head
+  (R48; APP-GAM-016).

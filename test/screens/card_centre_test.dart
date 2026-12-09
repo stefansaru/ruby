@@ -123,8 +123,11 @@ void main() {
     for (var p = 0; p < c.people.length; p++) {
       final card = find.byKey(ValueKey<String>('person-${c.people[p].id}'));
       final piece = find.descendant(of: card, matching: find.byType(PieceView));
-      // The block of words; its first line is the name.
-      final block = find.descendant(of: card, matching: find.byType(Column));
+      // The block of words, right of the head; its first line is the name.
+      final block = find.descendant(
+        of: find.descendant(of: card, matching: find.byType(Expanded)),
+        matching: find.byType(Column),
+      );
       final name = tester.widget<Text>(
         find.descendant(of: block.first, matching: find.byType(Text)).first,
       );
@@ -132,10 +135,16 @@ void main() {
         name.style!.fontSize,
         closeTo(theme.textTheme.titleSmall!.fontSize! * 1.1, 1e-9),
       );
-      // The block centred on the head (or the head on it).
-      final head = tester.getRect(piece);
+      // The block centred on the head (or the head on it); with the
+      // lightbulb under the head (N3, 2026-12-09), on the head and its
+      // bulb together.
+      final column = find
+          .ancestor(of: piece, matching: find.byType(Column))
+          .first;
+      final head = tester.getRect(column);
       final words = tester.getRect(block.first);
       expect(words.center.dy, closeTo(head.center.dy, 0.5), reason: '$p');
+      expect(tester.getRect(piece).left, closeTo(head.left, 0.5));
     }
     // A head whose centre is known is drawn there: the card hands it on.
     ShapeCentres.put(image!, const Offset(0.5, 6 / 16));

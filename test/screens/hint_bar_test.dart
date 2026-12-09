@@ -14,6 +14,7 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/screens/person_card.dart' show nbsp, unbroken;
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/case_grid.dart';
@@ -247,14 +248,19 @@ void main() {
       final screen = Offset.zero & size;
       for (final key in <String>['hint-count', 'hint-close', 'hint-next']) {
         final r = tester.getRect(find.byKey(ValueKey<String>(key)));
-        expect(screen.contains(r.topLeft) && screen.contains(r.bottomRight),
-            isTrue, reason: '$key at $r');
         expect(
-          tester.hitTestOnBinding(r.center).path.any(
+          screen.contains(r.topLeft) && screen.contains(r.bottomRight),
+          isTrue,
+          reason: '$key at $r',
+        );
+        expect(
+          tester
+              .hitTestOnBinding(r.center)
+              .path
+              .any(
                 (HitTestEntry e) =>
-                    e.target == tester.renderObject(
-                      find.byKey(ValueKey<String>(key)),
-                    ),
+                    e.target ==
+                    tester.renderObject(find.byKey(ValueKey<String>(key))),
               ),
           isTrue,
           reason: '$key is covered or cut at $r',
@@ -338,7 +344,11 @@ void main() {
       }
       await tester.pumpAndSettle();
     }
-    expect(find.textContaining('  ·  '), findsNothing, reason: 'nobody placed');
+    expect(
+      find.textContaining('$nbsp$nbsp·  '),
+      findsNothing,
+      reason: 'nobody placed',
+    );
     // The lamp at the last step changes nothing.
     await tester.tap(find.byTooltip('Hint'));
     await tester.pumpAndSettle();
@@ -388,7 +398,7 @@ void main() {
     expect(_grid(tester).marks, isNull);
     expect(
       find.textContaining(
-        '${c.people[walk.person].name}  ·  ${words.square(c, walk.cell)}',
+        '${c.people[walk.person].name}$nbsp$nbsp·  ${unbroken(words.square(c, walk.cell))}',
       ),
       findsOneWidget,
     );

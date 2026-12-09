@@ -10,11 +10,11 @@ import '../engine/model.dart';
 /// Pure geometry, apart from the screen: the case screen measures and
 /// scrolls; this decides what to bring into view.
 
-/// The squares where the board may write the tag of area [area] of [c]: the
-/// first square of its longest stretch of top wall and of its longest
-/// stretch of left wall (`CaseGrid` hangs the tag from one of them, the
-/// left one when the name has more room there). Empty for an area on no
-/// grid.
+/// The squares where the board may write the tag of area [area] of [c]
+/// (APP-UX-008, owner 2026-12-09): its top-left square, under its top
+/// wall, and the left square of its lowest row with its bottom wall under
+/// it (a one-square-wide area with an object on its top square, or a tag
+/// moved off a head). Empty for an area on no grid.
 List<int> areaTagCells(CaseDef c, int area) {
   final out = <int>[];
   for (var g = 0; g < c.grids.length; g++) {
@@ -26,26 +26,21 @@ List<int> areaTagCells(CaseDef c, int area) {
         k < grid.cols &&
         grid.cellAt[r][k] >= 0 &&
         c.cells[grid.cellAt[r][k]].area == area;
-    var across = (0, 0, 0);
-    var down = (0, 0, 0);
+    int? first;
+    int? last;
     for (var r = 0; r < grid.rows; r++) {
-      var run = 0;
       for (var k = 0; k < grid.cols; k++) {
-        run = mine(r, k) && !mine(r - 1, k) ? run + 1 : 0;
-        if (run > across.$3) across = (r, k - run + 1, run);
+        if (!mine(r, k)) continue;
+        first ??= grid.cellAt[r][k];
+        // The lowest row's first square with the area's wall below it.
+        if (!mine(r + 1, k) && (last == null || c.cells[last].row < r)) {
+          last = grid.cellAt[r][k];
+        }
       }
     }
-    for (var k = 0; k < grid.cols; k++) {
-      var run = 0;
-      for (var r = 0; r < grid.rows; r++) {
-        run = mine(r, k) && !mine(r, k - 1) ? run + 1 : 0;
-        if (run > down.$3) down = (r - run + 1, k, run);
-      }
-    }
-    if (across.$3 == 0) continue;
-    out.add(grid.cellAt[across.$1][across.$2]);
-    final left = grid.cellAt[down.$1][down.$2];
-    if (down.$3 > across.$3 && !out.contains(left)) out.add(left);
+    if (first == null) continue;
+    out.add(first);
+    if (last != null && last != first) out.add(last);
   }
   return out;
 }

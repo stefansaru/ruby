@@ -1,6 +1,7 @@
 // The button of a solved card is always seen: in landscape the card is
-// compact, the rosette and the stamp in one short row beside the sentence,
-// and its button pinned at its bottom; a sentence too long scrolls inside
+// compact, with no stamp since 2026-12-09 (N2; the rosette and the stamp in
+// one short row beside the sentence until then), and its button pinned at
+// its bottom; a sentence too long scrolls inside
 // the card (owner, 2026-12-08: "Compact card, button always seen";
 // APP-UX-033).
 //
@@ -293,10 +294,9 @@ void main() {
     });
   }
 
-  testWidgets('APP-UX-033 in landscape the solved card is compact: the stamp '
-      'in one row beside the sentence; upright on a phone it is as before', (
-    tester,
-  ) async {
+  testWidgets('APP-UX-033 N2 in landscape the solved card is compact and has '
+      'no stamp (2026-12-09; in one row beside the sentence until then); '
+      'upright on a phone it is as before', (tester) async {
     addTearDown(tester.view.reset);
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
@@ -314,19 +314,16 @@ void main() {
         Mode.christmas,
       );
       await _solve(tester);
-      expect(head, compact ? findsOneWidget : findsNothing, reason: '$size');
-      final s = tester.getRect(stamp);
+      expect(head, findsNothing, reason: '$size');
       if (compact) {
-        // Beside the sentence: the stamp and the start of the sentence on
-        // one row, the stamp at three quarters of its size.
-        expect(s.width, closeTo(96, 1));
-        final sentence = tester.getRect(
+        // No stamp: the sentence alone above the button (N2).
+        expect(stamp, findsNothing, reason: '$size');
+        expect(
           find.byKey(const ValueKey<String>('solved-sentence')),
+          findsOneWidget,
         );
-        expect(sentence.left, greaterThan(s.right));
-        expect(sentence.top, lessThan(s.bottom));
       } else {
-        expect(s.width, closeTo(128, 1));
+        expect(tester.getRect(stamp).width, closeTo(128, 1));
       }
     }
     expect(tester.takeException(), isNull);

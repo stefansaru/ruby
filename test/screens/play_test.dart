@@ -8,6 +8,8 @@ import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/screens/person_card.dart' show nbsp;
+import 'package:ruby/screens/solved_card.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/random_case.dart';
 import 'package:ruby/services/store.dart';
@@ -223,7 +225,7 @@ void main() {
       await tapPerson(tester, c.people[p].id);
       await tapCell(tester, c, c.solution![p]);
     }
-    expect(find.text('Case solved'), findsOneWidget);
+    expect(find.byType(SolvedCard), findsOneWidget);
     expect(find.textContaining('found the $lost '), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
     expect(find.textContaining('victim'), findsNothing);
@@ -307,7 +309,7 @@ void main() {
       await tapPerson(tester, c.people[p].id);
       await tapCell(tester, c, c.solution![p]);
     }
-    expect(find.text('Case solved'), findsOneWidget);
+    expect(find.byType(SolvedCard), findsOneWidget);
     expect(find.textContaining('found the wallet '), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
 
@@ -460,12 +462,12 @@ void main() {
     await tapCell(tester, c, answer[0]);
     expect(inCard(anna.id, Icons.check_circle), findsWidgets);
     expect(inCard(anna.id, Icons.cancel), findsNothing);
-    expect(find.textContaining('${anna.name}  ·  '), findsOneWidget);
+    expect(find.textContaining('${anna.name}$nbsp$nbsp·  '), findsOneWidget);
 
     // Tapping her on the grid lifts her, even with someone else selected.
     await tapPerson(tester, c.people[1].id);
     await tapCell(tester, c, answer[0]);
-    expect(find.textContaining('${anna.name}  ·  '), findsNothing);
+    expect(find.textContaining('${anna.name}$nbsp$nbsp·  '), findsNothing);
     expect(inCard(anna.id, Icons.check_circle), findsNothing);
 
     // On a square that breaks her first statement there is a red cross.
@@ -515,7 +517,10 @@ void main() {
     expect(opacityOf(1), 1);
     // The second suspect is now the one a tap places.
     await tapCell(tester, c, c.solution![1]);
-    expect(find.textContaining('${c.people[1].name}  ·  '), findsOneWidget);
+    expect(
+      find.textContaining('${c.people[1].name}$nbsp$nbsp·  '),
+      findsOneWidget,
+    );
   });
 
   testWidgets('APP-GAM-006 a hint opens no page: it is told on the grid, '
@@ -544,7 +549,7 @@ void main() {
             )
           : 0;
       final c = await open(tester, tier, index);
-      expect(find.text('Case solved'), findsNothing);
+      expect(find.byType(SolvedCard), findsNothing);
 
       // A blocked square is refused with a message.
       final blocked = c.cells.indexWhere((x) => !c.canOccupy(x.index));
@@ -570,7 +575,10 @@ void main() {
         find.textContaining('off this square and place', findRichText: true),
         findsOneWidget,
       );
-      expect(find.textContaining('${c.people[0].name}  ·  '), findsOneWidget);
+      expect(
+        find.textContaining('${c.people[0].name}$nbsp$nbsp·  '),
+        findsOneWidget,
+      );
       // Start again puts the hint away with everything else, at once:
       // no question (owner, 2026-12-02; APP-GAM-005).
       await tester.tap(find.byTooltip('Start again'));
@@ -590,7 +598,7 @@ void main() {
         find.textContaining('One square is left for', findRichText: true),
         findsOneWidget,
       );
-      expect(find.textContaining('  ·  '), findsNothing);
+      expect(find.textContaining('$nbsp$nbsp·  '), findsNothing);
       await tester.tap(find.byKey(const ValueKey<String>('hint-close')));
       await tester.pumpAndSettle();
 
@@ -598,7 +606,7 @@ void main() {
         await tapPerson(tester, c.people[p].id);
         await tapCell(tester, c, answer[p]);
       }
-      expect(find.text('Case solved'), findsOneWidget);
+      expect(find.byType(SolvedCard), findsOneWidget);
       // What the case is about takes turns (GEN-043, GEN-059): a thing
       // somebody found (took until 2026-12-07).
       final about = findOf(c);
@@ -621,7 +629,7 @@ void main() {
       await tapPerson(tester, c.people[p].id);
       await tapCell(tester, c, c.solution![p]);
     }
-    expect(find.text('Case solved'), findsOneWidget);
+    expect(find.byType(SolvedCard), findsOneWidget);
     expect(find.textContaining('found the mouse '), findsOneWidget);
     expect(find.textContaining('murderer'), findsNothing);
   });

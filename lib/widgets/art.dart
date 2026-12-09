@@ -973,15 +973,16 @@ const String silentFigure = 'victim';
 bool hasLetter(Person person, Find find) =>
     !person.isSilent || _letteredFinds.contains(find.key);
 
-/// The letter on the disc of [person]: their id, for a thing to find too
-/// (2026-12-01, problem 32). The silent piece of an everyday case is `V`
-/// whatever it is in the story (Viola the kitten, the ruby, the wallet):
-/// its id in the case text, which no suspect has. The lost thing of a
-/// Christmas case has the id `?` in its case text (no member of the cast
-/// is lettered so) and keeps it: what is lost has no name to take a
+/// The letter on the disc of [person]: their id; for what is to be found,
+/// in every mode, `?` (owner, 2026-12-09, R21: in Detective and Cats it
+/// was `V`, the victim's letter of before GEN-059, its id in the case
+/// text, which the case text keeps). What is lost has no name to take a
 /// letter from, and a first letter of its word ("P" for the present)
-/// could be a cast member's. Until 2026-12-01 every thing showed `?`.
-String pieceLetter(Person person, Find find) => person.id;
+/// could be a cast member's; a Christmas case's lost thing has the id `?`
+/// in its case text. From 2026-12-01 (problem 32) to 2026-12-09 the
+/// everyday cases showed `V`; until 2026-12-01 every thing showed `?`.
+String pieceLetter(Person person, Find find) =>
+    person.isSilent ? '?' : person.id;
 
 /// A kind's name as a file name: "hay bale" is `hay_bale`.
 String artName(String kind) => kind.replaceAll(' ', '_');

@@ -257,6 +257,7 @@ class WalkthroughOverlay extends StatefulWidget {
     required this.holes,
     required this.open,
     this.clear,
+    this.tags = const <Rect>[],
     this.missed = 0,
     this.onMiss,
     super.key,
@@ -264,6 +265,11 @@ class WalkthroughOverlay extends StatefulWidget {
 
   /// What stays lit, in this widget's own coordinates.
   final List<Rect> holes;
+
+  /// The tabs of the area names on the grids: neither dimmed nor crossed
+  /// by the outline of what is lit (owner, 2026-12-09, R45: "tags drawn
+  /// above the dim and the lit outline"; APP-UX-008). They take no tap.
+  final List<Rect> tags;
 
   /// The strip of the step, in this widget's coordinates: never dimmed,
   /// and its buttons take their taps.
@@ -353,8 +359,9 @@ class WalkthroughOverlayState extends State<WalkthroughOverlay>
           child: IgnorePointer(
             child: AnimatedBuilder(
               animation: _nudge,
-              builder: (context, _) =>
-                  CustomPaint(painter: _Scrim(holes, widget.clear, glow)),
+              builder: (context, _) => CustomPaint(
+                painter: _Scrim(holes, widget.clear, glow, widget.tags),
+              ),
             ),
           ),
         ),
@@ -400,10 +407,11 @@ bool _same(List<Rect> a, List<Rect> b) {
 }
 
 class _Scrim extends CustomPainter {
-  _Scrim(this.holes, this.clear, this.glow);
+  _Scrim(this.holes, this.clear, this.glow, this.tags);
 
   final List<Rect> holes;
   final Rect? clear;
+  final List<Rect> tags;
 
   /// 0 at rest; up to 1 while a missed tap is answered: the outline
   /// swells and turns gold.
@@ -432,18 +440,40 @@ class _Scrim extends CustomPainter {
     if (clear case final Rect strip) {
       dim = Path.combine(PathOperation.difference, dim, Path()..addRect(strip));
     }
+    // The tags: above the dim and the outline (R45).
+    final names = Path();
+    for (final tag in tags) {
+      names.addRect(tag);
+    }
+    if (tags.isNotEmpty) {
+      dim = Path.combine(PathOperation.difference, dim, names);
+    }
     canvas.drawPath(dim, Paint()..color = const Color(0xA6000000));
     if (holes.isEmpty) return;
-    canvas.drawPath(
-      lit,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.5 + 3 * glow
-        ..color = Color.lerp(Colors.white, const Color(0xFFFFC83D), glow)!,
-    );
+    final outline = tags.isEmpty
+        ? lit
+        : Path.combine(
+            PathOperation.difference,
+            Path()..addRect((Offset.zero & size).inflate(8)),
+            names,
+          );
+    canvas
+      ..save()
+      ..clipPath(outline)
+      ..drawPath(
+        lit,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5 + 3 * glow
+          ..color = Color.lerp(Colors.white, const Color(0xFFFFC83D), glow)!,
+      )
+      ..restore();
   }
 
   @override
   bool shouldRepaint(_Scrim old) =>
-      old.glow != glow || old.clear != clear || !_same(old.holes, holes);
+      old.glow != glow ||
+      old.clear != clear ||
+      !_same(old.holes, holes) ||
+      !_same(old.tags, tags);
 }

@@ -17,6 +17,7 @@ import 'package:ruby/lessons/lessons.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/app_menu.dart';
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/screens/solved_card.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/theme/faces.dart';
@@ -186,7 +187,7 @@ void main() {
       await tapSquare(tester, c, answer[p]);
       await tester.pumpAndSettle();
     }
-    expect(find.text(words.caseSolved), findsOneWidget);
+    expect(find.byType(SolvedCard), findsOneWidget);
     seen += _check(tester, 'a solved case');
     // The walk did look at text, and a good deal of it.
     expect(seen, greaterThan(150));

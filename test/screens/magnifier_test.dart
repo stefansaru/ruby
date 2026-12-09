@@ -15,6 +15,7 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/lessons/lessons.dart';
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/screens/solved_card.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/sounds.dart';
 import 'package:ruby/services/store.dart';
@@ -245,7 +246,7 @@ void main() {
     // the last one, is placed, and the case is solved.
     await tapSquare(tester, c, last);
     await tester.pump();
-    expect(find.text('Case solved'), findsOneWidget);
+    expect(find.byType(SolvedCard), findsOneWidget);
     // No linger and no pop-out (owner, 2026-12-03, problem 46): the
     // waiting glass is gone at once; the grid lays its own over the find
     // of the solved board.

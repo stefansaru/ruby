@@ -8,6 +8,8 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/screens/app_menu.dart';
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/screens/person_card.dart' show nbsp, unbroken;
+import 'package:ruby/screens/solved_card.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/case_grid.dart';
@@ -136,7 +138,10 @@ void main() {
     if (c.canOccupy(first)) {
       await tester.tapAt(box.topLeft + const Offset(3, 3));
       await tester.pumpAndSettle();
-      expect(find.textContaining('  ·  column 1, row 1'), findsOneWidget);
+      expect(
+        find.textContaining('$nbsp$nbsp·  ${unbroken('column 1, row 1')}'),
+        findsOneWidget,
+      );
       await tester.tapAt(box.topLeft + const Offset(3, 3));
       await tester.pumpAndSettle();
     }
@@ -150,7 +155,7 @@ void main() {
       await tapSquare(tester, c, c.solution![p]);
       await tester.pumpAndSettle();
     }
-    expect(find.text(words.caseSolved), findsOneWidget);
+    expect(find.byType(SolvedCard), findsOneWidget);
 
     // The glossary's pictures have no numbers either, but for the one
     // that explains them.
