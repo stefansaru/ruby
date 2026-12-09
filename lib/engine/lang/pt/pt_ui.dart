@@ -250,6 +250,8 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get licencesSearchHint => 'Pesquisar licenças';
   @override
+  String get glossarySearchHint => 'Pesquisar no glossário';
+  @override
   String get licencesTitleTick => 'Título';
   @override
   String get licencesContentTick => 'Conteúdo';

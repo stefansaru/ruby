@@ -15,6 +15,7 @@ library;
 
 import 'case_text.dart';
 import 'clue.dart';
+import 'lang/base.dart' show plainLetters;
 import 'lang/lang.dart';
 import 'lesson_people.dart';
 import 'model.dart';
@@ -818,3 +819,38 @@ List<ClueSpan> linkedSilent(CaseDef c, [Mode mode = Mode.detective]) =>
 /// widget calls it.
 List<ClueSpan> linkedVictim(CaseDef c, [Mode mode = Mode.detective]) =>
     linkedSilent(c, mode);
+
+// ---- the glossary's search (owner, 2026-12-09, N4; APP-UX-004) --------
+
+/// [text] as the glossary's search compares it: without marks or links,
+/// in small letters, every letter with a mark as its plain letter ("é" is
+/// an "e", "ł" an "l", "ß" is "ss"), and every run of spaces one space.
+/// The player need not type the accents (owner, 2026-12-09: "accents
+/// ignored").
+String searchKey(String text) {
+  final out = StringBuffer();
+  var space = false;
+  for (final rune in plainText(text).toLowerCase().runes) {
+    final letter = String.fromCharCode(rune);
+    if (letter.trim().isEmpty) {
+      space = true;
+      continue;
+    }
+    if (space && out.isNotEmpty) out.write(' ');
+    space = false;
+    out.write(letter == 'ß' ? 'ss' : plainLetters[letter] ?? letter);
+  }
+  return out.toString();
+}
+
+/// Whether a glossary card whose words are [texts] (its title and every
+/// line it shows, in the language in use) is shown for the search
+/// [query]: every card while the box is empty; else one in which every
+/// word of the query is found, in any order, each as a part of a word
+/// ("tab" finds "table"). Capitals and accents never count ([searchKey]).
+bool searchMatches(String query, Iterable<String> texts) {
+  final wanted = searchKey(query).split(' ').where((String w) => w.isNotEmpty);
+  if (wanted.isEmpty) return true;
+  final hay = texts.map(searchKey).join(' | ');
+  return wanted.every(hay.contains);
+}

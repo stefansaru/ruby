@@ -234,6 +234,8 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get licencesSearchHint => 'Caută în licențe';
   @override
+  String get glossarySearchHint => 'Caută în glosar';
+  @override
   String get licencesTitleTick => 'Titlu';
   @override
   String get licencesContentTick => 'Conținut';

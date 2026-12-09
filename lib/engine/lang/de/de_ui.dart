@@ -185,6 +185,8 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get licencesSearchHint => 'Lizenzen suchen';
   @override
+  String get glossarySearchHint => 'Glossar durchsuchen';
+  @override
   String get licencesTitleTick => 'Titel';
   @override
   String get licencesContentTick => 'Inhalt';

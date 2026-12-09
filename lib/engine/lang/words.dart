@@ -617,6 +617,12 @@ abstract class Wording {
   String get licencesCaseTick;
   String get licencesNothing;
 
+  /// The hint inside the glossary's empty search box (owner, 2026-12-09,
+  /// N4; APP-UX-004): "Search the glossary". When nothing matches, the
+  /// glossary says [licencesNothing] ("Nothing found."), as the licences
+  /// page does.
+  String get glossarySearchHint;
+
   /// Under the case bar when its top is tapped, where the title was until
   /// 2026-12-05 (owner: "please remove the level titles"; APP-UX-022): the
   /// case's [number] in its list and the name of its level, "Case 12 ·

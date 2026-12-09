@@ -92,6 +92,19 @@ void main() {
             if (RegExp(r'^\p{Lu}\p{Ll}+$', unicode: true).hasMatch(text)) {
               continue;
             }
+            // A list row without its count (2026-12-09, R25: the count is
+            // dropped when the line does not fit, as it never does in the
+            // test's wide letters): a place's name the same as in English
+            // ("Hotel") and its size.
+            final place = text.replaceFirst(RegExp(r'\s+·\s+[\dx +]+$'), '');
+            if (place != text &&
+                (exempt.contains(place) ||
+                    RegExp(
+                      r'^\p{Lu}\p{Ll}+$',
+                      unicode: true,
+                    ).hasMatch(place))) {
+              continue;
+            }
             expect(
               english.contains(text),
               isFalse,

@@ -43,7 +43,17 @@ class AppMenu extends StatelessWidget {
       // On paper with a dark edge when the art is there (APP-UX-012).
       final drawn = hasPanel(UiArt.panelCard);
       const size = 28.0;
-      return PopupMenuButton<String>(
+      // Denser rows on a phone on its side (owner, 2026-12-09, R22 a): at
+      // 882x344 Language, Glossary, Licences and About were below the
+      // fold, a sliver of Language showing, with nothing to say the
+      // menu scrolls. 34 pixels a row and a smaller icon: every row in
+      // sight at 915x412, and still more than the 32 pixels a finger
+      // needs on a row that spans the menu's width.
+      final dense = denseMenu(MediaQuery.sizeOf(context));
+      final row = dense ? 22.0 : size;
+      final rowHeight = dense ? 34.0 : kMinInteractiveDimension;
+      final button = PopupMenuButton<String>(
+        menuPadding: dense ? const EdgeInsets.symmetric(vertical: 2) : null,
         tooltip: words.menuLabel,
         enabled: enabled,
         icon: UiIcon(UiArt.menu, fallback: Icons.adaptive.more, size: size),
@@ -105,26 +115,28 @@ class AppMenu extends StatelessWidget {
         },
         itemBuilder: (context) => <PopupMenuEntry<String>>[
           CheckedPopupMenuItem<String>(
+            height: rowHeight,
             value: 'heads',
             checked: heads,
             child: _Choice(
-              const UiIcon(
+              UiIcon(
                 UiArt.heads,
                 fallback: Icons.face,
-                size: size,
+                size: row,
                 fallbackSize: 22,
               ),
               words.headsLabel,
             ),
           ),
           CheckedPopupMenuItem<String>(
+            height: rowHeight,
             value: 'letters',
             checked: !heads,
             child: _Choice(
               UiIcon(
                 UiArt.letters,
                 fallback: null,
-                size: size,
+                size: row,
                 fallbackWidget: CircleAvatar(
                   radius: 11,
                   backgroundColor: Theme.of(context).colorScheme.primary,
@@ -145,13 +157,14 @@ class AppMenu extends StatelessWidget {
           // The numbers of the columns and rows round the grid (owner,
           // 2026-12-01).
           CheckedPopupMenuItem<String>(
+            height: rowHeight,
             value: 'numbers',
             checked: Progress.gridNumbers.value,
             child: _Choice(
-              const UiIcon(
+              UiIcon(
                 UiArt.gridNumbers,
                 fallback: Icons.tag,
-                size: size,
+                size: row,
                 fallbackSize: 22,
               ),
               words.gridNumbersLabel,
@@ -160,13 +173,14 @@ class AppMenu extends StatelessWidget {
           // The sound effects (owner, 2026-12-01). The drawn icon says
           // whether it is on; the tick says it too.
           CheckedPopupMenuItem<String>(
+            height: rowHeight,
             value: 'sound',
             checked: Progress.sound.value,
             child: _Choice(
               UiIcon(
                 Progress.sound.value ? UiArt.soundOn : UiArt.soundOff,
                 fallback: Icons.volume_up,
-                size: size,
+                size: row,
                 fallbackSize: 22,
               ),
               words.soundLabel,
@@ -176,6 +190,7 @@ class AppMenu extends StatelessWidget {
           // (owner, 2026-12-03; APP-UX-018). The drawn icon says whether it
           // is on, as the sound's does (2026-12-04).
           CheckedPopupMenuItem<String>(
+            height: rowHeight,
             value: 'vibration',
             checked: Progress.vibration.value,
             child: _Choice(
@@ -184,23 +199,24 @@ class AppMenu extends StatelessWidget {
                 fallback: Progress.vibration.value
                     ? Icons.vibration
                     : Icons.mobile_off,
-                size: size,
+                size: row,
                 fallbackSize: 22,
               ),
               words.vibrationLabel,
             ),
           ),
-          const PopupMenuDivider(),
+          PopupMenuDivider(height: dense ? 6 : 16),
           // The flag of the language in use stands beside the word, so
           // that someone who cannot read the word still finds the entry;
           // with the art, after the drawn globe.
           PopupMenuItem<String>(
+            height: rowHeight,
             value: 'language',
             child: _Choice(
               UiIcon(
                 UiArt.language,
                 fallback: null,
-                size: size,
+                size: row,
                 fallbackWidget: _flag(),
               ),
               words.languageLabel,
@@ -210,19 +226,21 @@ class AppMenu extends StatelessWidget {
           // No rules here since 2026-12-08: they stand on the doors of the
           // main page (owner; APP-UX-017, APP-UX-028).
           PopupMenuItem<String>(
+            height: rowHeight,
             value: 'glossary',
             child: hasUi(UiArt.glossary)
                 ? _Choice(
-                    const UiIcon(UiArt.glossary, fallback: null, size: size),
+                    UiIcon(UiArt.glossary, fallback: null, size: row),
                     words.glossaryLabel,
                   )
                 : Text(words.glossaryLabel),
           ),
           PopupMenuItem<String>(
+            height: rowHeight,
             value: 'licenses',
             child: hasUi(UiArt.licences)
                 ? _Choice(
-                    const UiIcon(UiArt.licences, fallback: null, size: size),
+                    UiIcon(UiArt.licences, fallback: null, size: row),
                     words.licensesLabel,
                   )
                 : Text(words.licensesLabel),
@@ -230,12 +248,13 @@ class AppMenu extends StatelessWidget {
           // Last (owner, 2026-12-05: "an about button inside the settings
           // three dots menu"; APP-UX-023).
           PopupMenuItem<String>(
+            height: rowHeight,
             value: 'about',
             child: _Choice(
-              const UiIcon(
+              UiIcon(
                 UiArt.about,
                 fallback: Icons.info_outline,
-                size: size,
+                size: row,
                 fallbackSize: 22,
               ),
               words.aboutLabel,
@@ -243,9 +262,24 @@ class AppMenu extends StatelessWidget {
           ),
         ],
       );
+      // The rows with a tick are Material's list rows: dense on its side.
+      return dense
+          ? ListTileTheme(
+              data: const ListTileThemeData(
+                dense: true,
+                minVerticalPadding: 0,
+                visualDensity: VisualDensity(vertical: -4),
+              ),
+              child: button,
+            )
+          : button;
     },
   );
 }
+
+/// Whether the menu on a screen of [size] has its dense rows (R22 a): a
+/// phone on its side, less than 500 pixels high.
+bool denseMenu(Size size) => size.height < 500;
 
 /// The list of languages: flag and name, the one in use ticked. Only the
 /// languages that are complete are offered (APP-L10N-002). Choosing one
@@ -273,6 +307,23 @@ class _LanguagesState extends State<_Languages> {
   late final List<Language> _order = List<Language>.of(
     Progress.orderedLanguages,
   );
+
+  /// The row of the language in use.
+  final GlobalKey _inUse = GlobalKey(debugLabel: 'language-in-use');
+
+  @override
+  void initState() {
+    super.initState();
+    // The list opens scrolled to the language in use, in the middle of
+    // the card where it can be (owner, 2026-12-09, R22 a): at 915x412 the
+    // list showed 5 of its 10 rows and the language in use was below
+    // them, with nothing to say the list scrolls.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final row = _inUse.currentContext;
+      if (!mounted || row == null) return;
+      Scrollable.ensureVisible(row, alignment: 0.5);
+    });
+  }
 
   // ReorderableListView.onReorderItem gives the index after the dragged row
   // is taken out, so no "newIndex -= 1".
@@ -308,6 +359,7 @@ class _LanguagesState extends State<_Languages> {
             key: ValueKey<String>('language-${_order[i].code}'),
             index: i,
             child: ListTile(
+              key: _order[i] == Progress.language.value ? _inUse : null,
               // Tight at the sides so the longest name ("Português
               // (Portugal)") keeps to one line on a narrow phone beside the
               // tick and the handle.

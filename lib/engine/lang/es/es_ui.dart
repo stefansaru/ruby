@@ -210,6 +210,8 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get licencesSearchHint => 'Buscar licencias';
   @override
+  String get glossarySearchHint => 'Buscar en el glosario';
+  @override
   String get licencesTitleTick => 'Título';
   @override
   String get licencesContentTick => 'Contenido';

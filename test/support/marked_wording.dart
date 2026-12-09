@@ -46,6 +46,7 @@ const List<String> markedGetters = <String>[
   'licencesContentTick',
   'licencesCaseTick',
   'licencesNothing',
+  'glossarySearchHint',
   'randomLabel',
   'randomMaking',
   'randomMakingLong',
@@ -135,6 +136,8 @@ class MarkedWording extends WordingEnGb {
   String get licencesThanks => _m(super.licencesThanks);
   @override
   String get licencesSearchHint => _m(super.licencesSearchHint);
+  @override
+  String get glossarySearchHint => _m(super.glossarySearchHint);
   @override
   String get licencesTitleTick => _m(super.licencesTitleTick);
   @override

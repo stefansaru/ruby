@@ -189,7 +189,7 @@ The game carries no ads (owner ruling 2026-11-25). Replaced by APP-PAY-001 (itse
 | Id | Title | Tags | Status |
 |---|---|---|---|
 | [APP-ACC-001](app_requirements/acc/APP-ACC-001.md) | Nothing by Colour Alone | Accessibility, Grid | ⚠️ Partial |
-| [APP-ACC-002](app_requirements/acc/APP-ACC-002.md) | Tap Targets and Text Size | Accessibility, Layout | ❌ Pending |
+| [APP-ACC-002](app_requirements/acc/APP-ACC-002.md) | Tap Targets and Text Size | Accessibility, Layout, Tablets | ⚠️ Partial (the tablet type scale built 2026-12-09; two columns of cards pending) |
 | [APP-ACC-003](app_requirements/acc/APP-ACC-003.md) | Screen Reader Labels | Accessibility | ❌ Pending |
 
 ### App — Localisation

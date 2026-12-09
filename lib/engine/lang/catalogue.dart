@@ -512,6 +512,7 @@ Map<String, String Function(Wording)> get screenWords =>
       'licencesContentTick': (Wording w) => w.licencesContentTick,
       'licencesCaseTick': (Wording w) => w.licencesCaseTick,
       'licencesNothing': (Wording w) => w.licencesNothing,
+      'glossarySearchHint': (Wording w) => w.glossarySearchHint,
       'caseLine 12, easy': (Wording w) => w.caseLine(12, Tier.easy),
       for (final tier in Tier.values)
         'caseLine ${tier.name}': (Wording w) => w.caseLine(null, tier),

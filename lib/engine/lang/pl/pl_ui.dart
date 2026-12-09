@@ -334,6 +334,8 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get licencesSearchHint => 'Szukaj licencji';
   @override
+  String get glossarySearchHint => 'Szukaj w słowniczku';
+  @override
   String get licencesTitleTick => 'Tytuł';
   @override
   String get licencesContentTick => 'Treść';

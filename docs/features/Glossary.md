@@ -319,6 +319,16 @@ and an object named in a statement is one tap away. Not built: a list of the obj
 the open case* or of its place. The page shows the objects of all places together, and an
 object of the case that no statement names is found only by scrolling that list.
 
+## Search (2026-12-09)
+
+Owner, 2026-12-09 (N4): "Glossary should have search function"; ruled: the list filters as
+the player types, card titles and texts in the app's language, accents ignored, objects and
+areas included. The box stands at the top of the page, "Search the glossary"
+(`glossarySearchHint`). A card stays when every word typed is part of its title or its
+lines; areas, which the page does not list, appear while searching as cards "Area: Kitchen"
+when their name matches. Since the same day a long object's drawing is as tall as the
+others (R49). APP-UX-004 holds the details and the reasons.
+
 ## Where
 
 `lib/engine/glossary.dart` (terms, pictures, links), `lib/widgets/term_picture.dart` (the
