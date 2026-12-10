@@ -16,6 +16,7 @@ import 'area_tabs.dart';
 import 'art.dart';
 import 'board_motion.dart';
 import 'facing.dart';
+import 'grid_light.dart';
 import 'ink.dart';
 import 'piece.dart';
 import 'ui_art.dart';
@@ -780,6 +781,9 @@ class _GridPainter extends CustomPainter {
   /// Which drawing each object is shown with, by its first square.
   late final Map<int, int> _variants = variantsOf(session.c);
 
+  /// The squares indoors, the wall shadows and the lights (APP-UX-037).
+  late final GridLight _light = GridLight.of(session.c);
+
   /// Draws the object of square [x] from the art. False when there is no
   /// drawing for it, so the caller draws the placeholder tile.
   bool _object(Canvas canvas, Cell x, Rect rect) {
@@ -1282,6 +1286,11 @@ class _GridPainter extends CustomPainter {
     for (final (name, at, colour) in names) {
       _text(canvas, name, at, cell * 0.17, colour);
     }
+
+    // The shade of the rooms indoors, the shadows of their walls and the
+    // light of their lamps (APP-UX-037): over the floors, the walls and
+    // the objects, under everything a player reads or moves.
+    paintShade(canvas, board, _light, c, gridIndex, g.cell, g.rectOf);
 
     // What a hint's step speaks of: its rows and columns lit, its objects
     // ringed. Over the objects and the walls, under the crosses, the

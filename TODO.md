@@ -575,15 +575,13 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     for the glossary's "Grid" card, every story: "No two cats share a row or a column,
     and the hidden thing has a row and a column of its own." (and "people", "characters").
     A change in every language once approved.
-317. [ ] **Lighting in the grids, to investigate (owner, 2026-12-10, noon):** "The inner
-    walls separating areas should have thin grayed rectangles under and to the right of
-    the walls separating areas, like shaded areas. The outside areas should be lit
-    normally, but the indoor rooms should be shaded, and let's think of ways of adding
-    light sources that un-dim / brighten a circular area somehow. Please investigate this
-    concept. Are there any locations at night?" Investigated the same hour: no place is at
-    night; the mock-ups and the proposal (wall shadows, indoor dim 10 to 15%, light
-    kinds, windows) in `output/concepts/lighting_tall_2026-12-10.md`. Waiting on the
-    owner's rulings (dim, shadow, light kinds, windows, night).
+317. [ ] **Lighting, what still waits on the owner (from the ruling of 2026-12-10, after
+    noon):** the lighting is built (APP-UX-037, DONE 317 of 2026-12-10: 15% dim, shadows
+    indoors only, a lamp, lantern, fireplace or stove indoors lifting the dim 1.6 squares
+    round it with a cream glow). Open: the light kinds and the reach confirmed or changed;
+    a window on an outer wall letting daylight into the two squares behind it (not built);
+    night (no place has one). The books carry the shade at their next batch made without
+    `--reuse-pictures`.
 318. [ ] **Tall objects reaching into the square above, to investigate (owner, 2026-12-10,
     noon):** "pillar, pine tree, lamp, lantern, kiosk, flower stall, apple tree, tree, ski
     lift, statue, clock, chocolate fountain -> that are tall and could protrude vertically

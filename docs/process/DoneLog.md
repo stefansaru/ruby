@@ -2220,3 +2220,21 @@ its level.
 - **TODO 317 and 318, investigated:** `output/scratch/light_mock.py` over two book maps
   (`output/concepts/home`, `output/concepts/farm`); the note
   `output/concepts/lighting_tall_2026-12-10.md`; no place is at night. Waiting on rulings.
+
+### The lighting built, afternoon of 2026-12-10 (TODO 317; APP-UX-037)
+
+The owner: "let's do the lighting first: 15% dim, shadows indoors only." Built as
+APP-UX-037: `lib/widgets/grid_light.dart`, pure (which squares are indoors by the place
+data's `AreaSpec.indoor`, looked up by the case's setting and the room's name, since the
+engine reads no place data and the case text carries no look; the wall shadows on the top
+and left edges of indoor squares; the lights, objects of `lightKinds` standing indoors),
+and `paintShade` there, called by the painter of `case_grid.dart` (which the 2000-line rule keeps it out of) between the objects and what a hint lights: the dim square
+by square (a path would be taken for a tab by `tabs_test`) in a layer of its own, each
+light cutting a fading disc out of it (`BlendMode.dstOut`), a cream glow clipped to the
+squares indoors, then the shadow strips with a linear fade. First pictures showed the
+city's street lamps glowing into a shop through its wall: a light counts only indoors, and
+the campfire left the kinds. Pictures of the home, the cabin, the workshop and Grandma's
+drawn with the art by a scratch test (`output/scratch/light_shot_test.dart`,
+`output/scratch/light/`). Six tests in `test/widgets/grid_light_test.dart`. Windows as
+lights, night, and the kinds and reach themselves wait on the owner. Gates green (1818
+tests, 99.11%); the release build installed on the phone as an update; committed and pushed.
