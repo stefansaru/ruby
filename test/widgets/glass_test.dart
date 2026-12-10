@@ -224,8 +224,15 @@ void main() {
     expect(fit, lessThan(1));
     expect(scale.$2[0], closeTo(-fit, 1e-9));
     expect(scale.$2[1], closeTo(-fit, 1e-9));
-    // No ring round any piece: with every head drawn, no circle at all.
-    expect(calls.where((x) => x.$1 == #drawCircle), isEmpty);
+    // No ring round any piece: with every head drawn, no circle at all
+    // but the discs of the light (APP-UX-037, since 2026-12-10), which are
+    // filled with a gradient, never a stroke.
+    expect(
+      calls.where(
+        (x) => x.$1 == #drawCircle && (x.$2[2] as Paint).shader == null,
+      ),
+      isEmpty,
+    );
     // Under the tabs (tutorial audit A3).
     expect(calls.indexWhere((x) => x.$1 == #drawPath), greaterThan(at));
   });

@@ -19,14 +19,19 @@ import 'dart:ui' as ui;
 import 'package:flutter/painting.dart';
 
 import '../data/christmas.dart' show findSetting;
+import '../data/settings.dart' show WindowWall, windowSeatKinds;
 import '../engine/model.dart';
 import '../engine/objects.dart';
+import 'facing.dart' show windowSeatWall;
 
 /// How much of the light an indoor square loses: a black layer this
-/// opaque. Mild on purpose: a lesson dims by about half what it does not
-/// light, and a hint's struck marks are faint; a strong dim would read as
-/// "ruled out". The owner's figure (2026-12-10).
-const double indoorDim = 0.15;
+/// opaque. The owner chose 35% from three strengths drawn side by side
+/// (2026-12-10, late afternoon: at the 15% first asked for, "i can't see
+/// or tell what difference" it makes; a grid that is all indoors is dimmed
+/// evenly and the eye adapts, so only the contrast of the strips and the
+/// lights shows). A lesson dims by about half what it does not light, so
+/// the dim stays well under that.
+const double indoorDim = 0.35;
 
 /// The width of a wall's shadow, in squares, and how dark it is at the
 /// wall (it fades to nothing across its width). Light from the top left,
@@ -34,13 +39,14 @@ const double indoorDim = 0.15;
 /// and right: the shadow lies under a wall above and right of a wall on
 /// the left.
 const double shadowShare = 0.07;
-const double shadowDepth = 0.28;
+const double shadowDepth = 0.52;
 
 /// How far a light reaches, in squares from the middle of its object, and
 /// how warm it is at the middle (a cream disc this opaque over the lifted
-/// dim, fading to nothing at its reach).
+/// dim, fading to nothing at its reach). The strips and the glow were
+/// raised with the dim (28% and 22% before).
 const double lightReach = 1.6;
-const double lightGlow = 0.22;
+const double lightGlow = 0.42;
 
 /// The kinds of object that give light, by the name the case text gives
 /// them, when they stand indoors: a street lamp or a lantern outdoors by
@@ -54,10 +60,21 @@ const Set<String> lightKinds = <String>{
   'stove',
 };
 
-/// The light of one case: the squares indoors, the wall shadows on them
-/// and the lights among its objects.
+/// How warm a lamp's glow is, and how pale the daylight's: the colours of
+/// the discs over the lifted dim, each [lightGlow] opaque at the middle.
+const int lampGlowColour = 0xFFFFE6A8;
+const int dayGlowColour = 0xFFF2F8FF;
+
+/// The light of one case: the squares indoors, the wall shadows on them,
+/// the lights among its objects and the windows that let the day in.
 class GridLight {
-  GridLight._(this.indoor, this.shadows, this.lights);
+  GridLight._(
+    this.indoor,
+    this.shadows,
+    this.lights,
+    this.daylight,
+    this.through,
+  );
 
   factory GridLight.of(CaseDef c) {
     final indoorArea = indoorAreas(c);
@@ -76,7 +93,44 @@ class GridLight {
             lightKinds.contains(c.kinds[c.cells[group.first].kind].name))
           group,
     ];
-    return GridLight._(indoor, shadows, lights);
+    final daylight = <(List<int>, Side)>[];
+    for (final o in c.openings) {
+      if (o.isDoor) continue;
+      final n = c.neighbor(o.cell, o.side);
+      final back = Side.values[(o.side.index + 2) % 4];
+      if (indoor.contains(o.cell) && (n < 0 || !indoor.contains(n))) {
+        daylight.add((<int>[o.cell], o.side));
+      } else if (n >= 0 && indoor.contains(n) && !indoor.contains(o.cell)) {
+        daylight.add((<int>[n], back));
+      }
+    }
+    for (final group in objectsOf(c)) {
+      if (!indoor.contains(group.first)) continue;
+      if (!windowSeatKinds.contains(c.kinds[c.cells[group.first].kind].name)) {
+        continue;
+      }
+      final side = switch (windowSeatWall(c, group)) {
+        WindowWall.top => Side.north,
+        WindowWall.left => Side.west,
+        WindowWall.right => Side.east,
+        null => null,
+      };
+      if (side != null) daylight.add((group, side));
+    }
+    // A door joins the rooms on its two sides for the light.
+    final through = <int, Set<int>>{
+      for (var a = 0; a < c.areas.length; a++) a: <int>{a},
+    };
+    for (final o in c.openings) {
+      if (!o.isDoor) continue;
+      final n = c.neighbor(o.cell, o.side);
+      if (n < 0) continue;
+      final a = c.cells[o.cell].area;
+      final b = c.cells[n].area;
+      through[a]!.add(b);
+      through[b]!.add(a);
+    }
+    return GridLight._(indoor, shadows, lights, daylight, through);
   }
 
   /// The squares (by index) that lie in a room indoors.
@@ -89,6 +143,23 @@ class GridLight {
 
   /// The squares of every light indoors, one list per object.
   final List<List<int>> lights;
+
+  /// Every window that lets the day in (owner, 2026-12-10, afternoon:
+  /// "windows letting daylight in", and the window seat "should let light
+  /// in too"): the squares indoors it lights from, and the side of them
+  /// its wall is on. A window drawn in a wall (an `open` line, GEN-023)
+  /// counts when one side of the wall is a room indoors and the other the
+  /// outdoors or the grid's edge, whichever side the line names it from; a
+  /// window between two rooms lets no day in. A window seat's window lies
+  /// on its outer wall (GEN-080): both its squares, from that wall.
+  final List<(List<int>, Side)> daylight;
+
+  /// The areas a light in each area reaches (owner, 2026-12-10, late
+  /// afternoon: "stop the light effect near the wall"; and through a door,
+  /// "Yes, through a door"): the area itself, and every area a door in its
+  /// wall opens onto. The light of a lamp or a window is clipped to the
+  /// squares of these areas, so no wall is lit from the far side.
+  final Map<int, Set<int>> through;
 
   /// True when nothing is to be drawn: no square indoors.
   bool get isEmpty => indoor.isEmpty;
@@ -109,10 +180,12 @@ Set<int> indoorAreas(CaseDef c) {
 }
 
 /// Draws the light of grid [gridIndex] of [c] on [canvas] (owner,
-/// 2026-12-10: "the indoor rooms should be shaded", "15% dim, shadows
-/// indoors only"): every square indoors under a dark layer ([indoorDim]),
-/// lifted round each light in a disc that fades out at [lightReach]; a warm
-/// glow over the lifted part; then a shadow strip along the top of an
+/// 2026-12-10: "the indoor rooms should be shaded", "shadows indoors
+/// only"): every square indoors under a dark layer ([indoorDim]), lifted
+/// round each light, and from each window that lets the day in, in a disc
+/// that fades out at [lightReach] and stops at the room's walls (through a
+/// door it goes on, [GridLight.through]); a warm or pale glow over the
+/// lifted part; then a shadow strip along the top of an
 /// indoor square under a wall and along the left of one right of a wall.
 /// Outdoors nothing changes. [board] bounds the grid, [cell] is a square's
 /// side and [rectOf] gives a square's rectangle.
@@ -126,27 +199,72 @@ void paintShade(
   Rect Function(int row, int col) rectOf,
 ) {
   if (light.isEmpty) return;
-  final indoors = Path();
   final squares = <Rect>[];
   for (final i in light.indoor) {
     final x = c.cells[i];
     if (x.grid != gridIndex) continue;
-    final r = rectOf(x.row, x.col);
-    indoors.addRect(r);
-    squares.add(r);
+    squares.add(rectOf(x.row, x.col));
   }
   if (squares.isEmpty) return;
-  final lamps = <(Offset, double)>[];
-  for (final group in light.lights) {
-    var box = Rect.zero;
+  // Each source: its middle, its reach, its glow and the area it stands
+  // in. A lamp from the middle of its object; the day from the middle of
+  // the window's wall, reaching half a square further for each square the
+  // window spans.
+  final lamps = <(Offset, double, int, int)>[];
+  Rect? boxOf(List<int> group) {
+    Rect? box;
     for (final i in group) {
       final x = c.cells[i];
       if (x.grid != gridIndex) continue;
       final r = rectOf(x.row, x.col);
-      box = box.isEmpty ? r : box.expandToInclude(r);
+      box = box == null ? r : box.expandToInclude(r);
     }
-    if (!box.isEmpty) lamps.add((box.center, cell * lightReach));
+    return box;
   }
+
+  for (final group in light.lights) {
+    final box = boxOf(group);
+    if (box == null) continue;
+    lamps.add((
+      box.center,
+      cell * lightReach,
+      lampGlowColour,
+      c.cells[group.first].area,
+    ));
+  }
+  for (final (group, side) in light.daylight) {
+    final box = boxOf(group);
+    if (box == null) continue;
+    final middle = switch (side) {
+      Side.north => box.topCenter,
+      Side.south => box.bottomCenter,
+      Side.west => box.centerLeft,
+      Side.east => box.centerRight,
+    };
+    final along = side == Side.north || side == Side.south
+        ? box.width
+        : box.height;
+    lamps.add((
+      middle,
+      cell * lightReach + (along - cell) / 2,
+      dayGlowColour,
+      c.cells[group.first].area,
+    ));
+  }
+  // What a light in an area may reach: its room's squares indoors, and
+  // through a door the next room's (owner, 2026-12-10: the light stops at
+  // the wall). Outdoors is never dimmed, so it is left out.
+  final rooms = <int, Path>{};
+  Path roomOf(int area) => rooms.putIfAbsent(area, () {
+    final path = Path();
+    final reach = light.through[area] ?? <int>{area};
+    for (final i in light.indoor) {
+      final x = c.cells[i];
+      if (x.grid != gridIndex || !reach.contains(x.area)) continue;
+      path.addRect(rectOf(x.row, x.col));
+    }
+    return path;
+  });
   // The dim, square by square (a tab is a path: nothing else is), in a
   // layer of its own so that a light can take it away.
   canvas.saveLayer(board, Paint());
@@ -154,36 +272,39 @@ void paintShade(
   for (final r in squares) {
     canvas.drawRect(r, dim);
   }
-  for (final (centre, reach) in lamps) {
-    canvas.drawCircle(
-      centre,
-      reach,
-      Paint()
-        ..blendMode = BlendMode.dstOut
-        ..shader = ui.Gradient.radial(centre, reach, const <Color>[
-          Color(0xFFFFFFFF),
-          Color(0x00FFFFFF),
-        ]),
-    );
-  }
-  canvas.restore();
-  // The glow of the lights, warm, on the squares indoors only.
-  if (lamps.isNotEmpty) {
+  for (final (centre, reach, _, area) in lamps) {
     canvas
       ..save()
-      ..clipPath(indoors);
-    for (final (centre, reach) in lamps) {
-      canvas.drawCircle(
+      ..clipPath(roomOf(area))
+      ..drawCircle(
+        centre,
+        reach,
+        Paint()
+          ..blendMode = BlendMode.dstOut
+          ..shader = ui.Gradient.radial(centre, reach, const <Color>[
+            Color(0xFFFFFFFF),
+            Color(0x00FFFFFF),
+          ]),
+      )
+      ..restore();
+  }
+  canvas.restore();
+  // The glow of the lights, warm, and of the windows, pale, each in its
+  // room and the rooms a door opens onto, indoors only.
+  for (final (centre, reach, colour, area) in lamps) {
+    canvas
+      ..save()
+      ..clipPath(roomOf(area))
+      ..drawCircle(
         centre,
         reach,
         Paint()
           ..shader = ui.Gradient.radial(centre, reach, <Color>[
-            const Color(0xFFFFE6A8).withValues(alpha: lightGlow),
-            const Color(0x00FFE6A8),
+            Color(colour).withValues(alpha: lightGlow),
+            Color(colour).withValues(alpha: 0),
           ]),
-      );
-    }
-    canvas.restore();
+      )
+      ..restore();
   }
   // The shadows of the walls, fading away from the wall.
   final width = cell * shadowShare;

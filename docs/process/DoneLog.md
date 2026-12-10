@@ -2238,3 +2238,24 @@ drawn with the art by a scratch test (`output/scratch/light_shot_test.dart`,
 `output/scratch/light/`). Six tests in `test/widgets/grid_light_test.dart`. Windows as
 lights, night, and the kinds and reach themselves wait on the owner. Gates green (1818
 tests, 99.11%); the release build installed on the phone as an update; committed and pushed.
+
+- **TODO 322, the same afternoon:** "let's go with no night, just windows letting daylight
+  in. Also please note that as i recall, there was a sofa window chair object, that should
+  let light in too." `GridLight.daylight`: a window of an `open` line between a room
+  indoors and the outdoors or the grid's edge (from whichever side the line names it; not
+  between two rooms, not a door), and the window seat along both its squares from its outer
+  wall (`windowSeatWall`, GEN-080). `paintShade` lifts the dim from the middle of the wall,
+  the window's reach half a square more per square it spans, with a pale glow where a lamp's
+  is warm. Pictures of the flats and the cat cafe (window seats) and the home (windows).
+  Night ruled out. APP-UX-037 says so.
+- **TODO 324, late afternoon:** the owner, of the build: "i can't see or tell what difference
+  does the daylight, or interior lighting." A before/after sheet with the difference
+  amplified (`output/scratch/light_pair_test.dart`, `output/scratch/pair/`) showed why: a
+  grid that is all indoors is dimmed evenly and the eye adapts; only the strips and the
+  lights give contrast. Three strengths rendered side by side by swapping the constants and
+  restoring them (`output/scratch/variants/`); the owner chose C: dim 35%, strips 52%, glow
+  42%. Then "stop the light effect near the wall": a light's disc is clipped to its room and
+  to the rooms a door in its wall opens onto (`GridLight.through`; ruled for lamps too, and
+  "through a door"). The scratch renders load the game's fonts since, so the area names
+  show (owner: "no need to hide the names"). `glass_test` counted every circle as a ring:
+  it now skips the light's gradient discs.

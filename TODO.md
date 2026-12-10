@@ -579,9 +579,19 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     noon):** the lighting is built (APP-UX-037, DONE 317 of 2026-12-10: 15% dim, shadows
     indoors only, a lamp, lantern, fireplace or stove indoors lifting the dim 1.6 squares
     round it with a cream glow). Open: the light kinds and the reach confirmed or changed;
-    a window on an outer wall letting daylight into the two squares behind it (not built);
-    night (no place has one). The books carry the shade at their next batch made without
+    the daylight through the windows and the window seat is built (DONE 322); night: none,
+    closed by the owner the same afternoon. The books carry the shade at their next batch made without
     `--reuse-pictures`.
+323. [ ] **Less text on the main page's doors (owner, 2026-12-10, afternoon):** "reduce the
+    text on the main window, in each door we should leave only one bullet, for perspective
+    only. For detective we can leave the bullet with 'Never two persons on the same row or
+    column', for cats 'cats don't go into water', for christmas the one about frosty.
+    Please ask me any clarifications." Clarifications asked before the work.
+325. [ ] **The lighting in the books and on the covers (owner, 2026-12-10, late afternoon):**
+    "install when green and then commit and push. Please make sure that the lighting effects
+    appears in the books as well, and also on the book covers." The books draw with
+    `CaseGrid`, so a batch made without `--reuse-pictures` carries the shade; the covers
+    to check (`tool/book_cover.py`).
 318. [ ] **Tall objects reaching into the square above, to investigate (owner, 2026-12-10,
     noon):** "pillar, pine tree, lamp, lantern, kiosk, flower stall, apple tree, tree, ski
     lift, statue, clock, chocolate fountain -> that are tall and could protrude vertically

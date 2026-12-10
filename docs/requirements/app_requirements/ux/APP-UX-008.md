@@ -13,7 +13,7 @@
 3. a **thin dark grey grid line** between the squares (`gridLineColor`, about a sixtieth of a square and never under one pixel), over the tiles, so that the squares show on every floor, pale ones (snow, ice, checks) too;
 4. the **thick walls**;
 5. the **objects** (reeds, beds, trees), over the grid lines and the walls;
-   - since 2026-12-10, **the shade of the rooms indoors** (APP-UX-037): a 15% dim on every square indoors, lifted round each lamp, and a shadow strip under and right of each wall of a room, over the objects and under everything that follows;
+   - since 2026-12-10, **the shade of the rooms indoors** (APP-UX-037): a 35% dim on every square indoors, lifted round each lamp and window within its room, and a shadow strip under and right of each wall of a room, over the objects and under everything that follows;
 6. what a hint's step lights (its rows, columns, squares, areas and objects);
 7. the **crosses** (the game's and the player's), the **people and finds**, and the marks of a hint;
 8. the **magnifying glass** (APP-GAM-016);
