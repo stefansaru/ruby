@@ -193,6 +193,37 @@ def cut_all(c):
             cut_lamps(c)}
 
 
+# ---------------------------------------------------------------------------
+# The coarse floors drawn again finer, metal, stone and concrete (owner,
+# 2026-12-10, night; docs/Art.md 12.60): tool/sprite_prompts_round17.py,
+# joined here as this file is joined in round 15. Once the lamps have
+# arrived, the owner line names only the new round.
+import sprite_prompts_round17 as round17  # noqa: E402
+
+LAMP_SHEETS = list(SHEETS)
+if all((ROOT / "sprites" / f"{s}.png").exists() for s in LAMP_SHEETS):
+    FIRST_TEXT = round17.FIRST_TEXT
+else:
+    FIRST_TEXT += " " + round17.FIRST_TEXT
+SHEETS += round17.SHEETS
+RATIOS.update(round17.RATIOS)
+_prompts_before_round17 = prompts
+_notes_before_round17 = notes
+_cut_all_before_round17 = cut_all
+
+
+def prompts(p):  # noqa: F811
+    return {**_prompts_before_round17(p), **round17.prompts(p)}
+
+
+def notes(p):  # noqa: F811
+    return {**_notes_before_round17(p), **round17.notes(p)}
+
+
+def cut_all(c):  # noqa: F811
+    return {**_cut_all_before_round17(c), **round17.cut_all(c)}
+
+
 def main():
     """The prompt, with its heading, to output/prompts_lamps/."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))

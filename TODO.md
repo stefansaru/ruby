@@ -703,11 +703,6 @@ five tries a sheet, bundled, about $20 for the night), cut in and committed as A
 drafts, the background left for the owner; older `output/` removed if space runs out;
 subagents in parallel.
 
-333. [ ] **The train's floors (owner, 2026-12-10, night):** "The baggage car/engine car
-    floors have too big squares. Those kind of tiles should be finer like in the
-    restaurant for instance. I think we need to redraw those." Both use `floors/metal.png`
-    (2 x 2 riveted plates per square); the Dining Car's `tile.png` is 6 x 6. Ruled:
-    measure every floor's tile pitch, redraw the coarse ones (generated tonight, drafts).
 334. [ ] **Baggage supports instead of clothing racks in the train (owner, 2026-12-10,
     night):** "In train-4 we can use the baggage supports from the baggage car instead of
     the clothing racks." The `h` clothes rack is listed by First Class only, in both

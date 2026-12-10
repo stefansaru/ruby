@@ -83,11 +83,11 @@ floor only has to say "indoors, wood" or "water", not "this is the Library"
 | 1 | wood | Attic, Bar, Barn, Bridge, Cabin, Cafe, Classroom, Gallery, Gym, Hall, Living Room, Second Class |
 | 2 | tile | Bathroom, Canteen, Dining Car, Galley, Gift Shop, Kitchen, Shop |
 | 3 | carpet | Bank, Bedroom, First Class, House, Library, Sleeper, Suite |
-| 4 | stone | Dino Room, Lobby, Square |
-| 5 | concrete | Garage |
+| 4 | stone | Dino Room, Lobby, Square (6 x 6 small flags since 2026-12-10, 12.60; 3 x 2 before) |
+| 5 | concrete | Garage (6 x 6 faint slabs since 2026-12-10, 12.60; 2 x 2 before) |
 | 6 | cobble | Street |
 | 7 | deck | Bow, Deck, Pier |
-| 8 | metal | Engine, Hold, Luggage Car |
+| 8 | metal | Engine, Hold, Luggage Car (6 x 6 riveted plates since 2026-12-10, 12.60; 2 x 2 before) |
 | 9 | grass | Clearing, Garden, Lawn, Park, Tents |
 | 10 | meadow | Orchard, Rose Garden |
 | 11 | soil | Field |
@@ -111,6 +111,11 @@ separate them; whether that is enough is an owner review item on the phone.
 
 Floors must be quiet (low contrast, no large features) because objects,
 tokens, notes and labels all sit on top of them.
+
+A tiled or planked floor (tiles, plates, flags, slabs, boards) must be fine: six
+repeats or so to a square, never three or fewer (owner, 2026-12-10, night: plates
+two to a square "have too big squares" and pass for the map's grid; section 12.60).
+`py -3 tool/measure_floors.py` measures every floor's pitch and names the coarse ones.
 
 ## 3. The scene: walls, doors, windows, outside
 
@@ -4335,3 +4340,97 @@ drawing; Gemini first, ChatGPT when Gemini's tries are spent; the drafts are cut
 committed as drafts (section 1's rule stands: nothing is called final art until the owner has
 seen it on the phone); backgrounds are left to the owner (no automatic removal of a white
 background; the owner cuts or redraws what the model got wrong).
+
+### 12.60 The coarse floors measured and drawn again finer (2026-12-10, night; TODO 333)
+
+The owner, 2026-12-10, night, on the trains: "The baggage car/engine car floors have too
+big squares. Those kind of tiles should be finer like in the restaurant for instance. I
+think we need to redraw those." Ruled: measure every floor's tile pitch, redraw the coarse
+ones, generated through the local MCP (12.59) as drafts for the morning review.
+
+**The measure.** `py -3 tool/measure_floors.py` (new) reads the 23 files of
+`assets/art/floors/` (80 x 80, one square each) and estimates, along a row and down a
+column, how many times the pattern repeats in a square, in two ways: the autocorrelation
+of the mean-luminance profile (the smallest circular shift at a local peak of at least 0.4
+is the pitch; the first version took the smallest shift above half the best match and read
+3 repeats into every smooth floor, so it was changed to a peak) and the count of dark seam
+lines (one standard deviation under the profile's mean, dark lines within six pixels one
+seam, so that a joint's shadow, its highlight and a rivet beside it count once). The larger
+of the two counts stands per axis, because a half-square symmetry gives a false low peak
+more often than noise gives a false seam. A floor is coarse when it is a tiled or planked
+material (tile, metal, stone, concrete, cobble, deck, wood, roof tiles) and the smaller
+count is 3 or less; the other materials (grass, snow, water, sand, soil, carpet, straw,
+bare rock, a path) have no pitch and are "textureless". The areas come from the four
+floor maps of `lib/data/` read as text. The table, saved to
+`output/floors_measure_2026-12-10.md`:
+
+| file | areas using it | repeats across (autocorr / seams) | repeats down (autocorr / seams) | verdict |
+|---|---|---|---|---|
+| carpet.png | Bank, Bedroom, Bookshop, Carpet Shop, Chill-Out Tent, Commentary Box, First Class, House, Library, Lounge, Nap Room, Open Office, Play Room, Practice Room, Reading Nook, Sleeper, Suite, Tea Room, Trading Tent | 40.0 / 1 | 40.0 / 1 | textureless |
+| cobble.png | Alley, Avenue, Boulevard, Christmas Market, Flower Rows, High Street, Main Road, Market, Spice Lane, Street | 2.0 / 6 | 8.9 / 8 | fine |
+| concrete.png | Back Yard, Backstage, Boat House, Car Park, Cellar, Cells, Garage, Print Room, Rental Hut, Sleigh Shed, Stands, Store Room | - / 2 | - / 2 | coarse |
+| deck.png | Bow, Deck, Jetty, Pier, Porch, Roof Terrace, Sun Terrace | 8.0 / 7 | - / 5 | fine |
+| festive_carpet.png | Break Room, Department Store, Living Room (grandma), Parlour, Warming Hut, Wrapping Room | 6.2 / 0 | 6.2 / 0 | textureless |
+| forest.png | Pines, Thicket, Woods | - / 1 | - / 1 | textureless |
+| grass.png | Base Camp, Campsite, Clearing, Field (camp), Garden, Green, Lawn, Park, Tea Garden, Tents | - / 6 | - / 4 | textureless |
+| ice.png | Frozen Pond, Ice Rink, Open Ice, Skating Rink | - / 1 | - / 1 | textureless |
+| meadow.png | Crowd Field, Orchard, Palm Grove, Rose Garden | - / 1 | - / 1 | textureless |
+| metal.png | Balcony, Engine, Evidence Room, Hold, Luggage Car, Server Room | - / 2 | - / 2 | coarse |
+| path.png | Bus Stop, Bus Stop (london), Canal Side, Fire Ring, Food Court, Kiosk Corner, Old Gate, Path, Riverbank, Tea Stall, Ticket Gate, Well Yard, Yard | - / 1 | - / 1 | textureless |
+| rock.png | Cave, Rocks, Waterfall | - / 3 | - / 3 | textureless |
+| roof_tiles.png | Roofs | 4.0 / 4 | 8.0 / 8 | fine |
+| sand.png | Caravan Camp, Dunes, High Dunes, Playground, Sand | - / 1 | - / 3 | textureless |
+| snow.png | Loading Bay, Paddock, Playground (winterpark), Rooftop Garden, Shore, Sledge Hill, Slope, Snowy Garden, Snowy Lane, Snowy Lawn, Snowy Park, Snowy Yard, Summit | - / 1 | - / 4 | textureless |
+| snowy_forest.png | Island, Pine Forest, Pine Wood | 2.0 / 4 | 2.0 / 5 | textureless |
+| snowy_path.png | Bus Stop, Ski Lift, Snowy Path | - / 2 | 2.0 / 5 | textureless |
+| soil.png | Field, Tulip Beds | - / 4 | 5.3 / 5 | textureless |
+| stone.png | Carol Hall, Clock Square, Courtyard, Dino Room, Entrance, Front Desk, Ghat, Hall (catcafe), Lobby, Plaza, Reception, Ruins, Square, Stairwell, Station Hall, Temple, Temple Steps, Terrace | - / 3 | 2.0 / 2 | coarse |
+| straw.png | Hay Loft, Stalls | - / 3 | 11.4 / 9 | textureless |
+| tile.png | Bakery, Bathroom, Canteen, Chocolate Shop, Dining Car, Galley, Gift Shop, Greenhouse, Interview Room, Kitchen, Lamp Shop, Laundry, Paint Room, Pantry, Shop, Snack Bar, Sweet Shop, Tube Station | 6.2 / 6 | 6.2 / 6 | fine |
+| water.png | Canal, Lake, Pond, Pool, River, Sea, Spring | - / 1 | - / 2 | textureless |
+| wood.png | Attic, Bar, Barn, Bistro, Bridge, Cabin, Cafe, Cafe Room, Chalet, Classroom, Coffee House, Detectives, Fishing Hut, Gallery, Gym, Hall, Inn, Living Room, Mail Room, Main Stage, Meeting Room, Post Office, Potting Shed, Pub, Second Class, Stage, Tack Room, Tailor, Tea House, Town Hall, Toy Bench, Toy Shop, Tree House | - / 4 | 8.0 / 7 | fine |
+
+So three floors were coarse, as the eye says on a contact sheet: `metal.png` 2 x 2 riveted
+plates (the Engine, the Hold, the Luggage Car, the Balcony, the Evidence Room, the Server
+Room), `stone.png` 3 x 2 flags (18 areas, the Lobby, the Square, the Station Hall among
+them) and `concrete.png` 2 x 2 faint slabs (12 areas, the Garage among them). `cobble.png`'s
+autocorrelation says 2 across (a symmetry) and its seams 6; `rock.png` is one boulder shape
+a square but a natural material, left alone. Every other tiled floor has 4 to 10 repeats;
+`tile.png`, the restaurant's, 6 x 6 (12.44).
+
+**The drawing.** One sheet, `floors_fine_1` (`tool/sprite_prompts_round17.py`, chained at
+the end of round 16 as round 16 is in round 15; `tool/write_sprite_prompts.py` carries it
+and the prompt is in `output/prompts_floors_fine/`): 2 x 2 equal square cells at 1:1, each a
+seamless tile filled edge to edge, 6 x 6 riveted steel plates in cool grey, 6 x 6 small
+warm-grey stone flags, plain concrete with 6 x 6 faint slabs, and a second metal of 8 x 8
+plates for the owner's choice; the current `metal`, `stone` and `concrete` floors attached
+for their colours, `tile.png` and `sprites/floor_tile.png` for the pitch wanted. Generated
+with `py -3 tool/review_mcp.py image --provider gemini --aspect 1:1` and those five
+references, cap 3 USD for this work:
+
+- try 1 (21:37, Gemini, 1024 x 1024, 0.1032 USD): four good cells, but the first metal
+  carried a diagonal sheen that tiled into bands, and the concrete came as 4 x 4 slabs
+  with cracks that repeated as a motif; the measure read the concrete as coarse (3 / 4).
+- try 2 (21:39, Gemini, 1024 x 1024, 0.0967 USD), after the cells said "every plate the
+  SAME flat grey, no light streak" and "SIX across and SIX down, no cracks": all four flat
+  and even, taken. No OpenAI try was needed. The ledger stood at 0.34 USD after (the
+  lamps' 0.1376 of the same night before it).
+
+**The cut.** `cut_floors_fine` in round 17 (also run by `cut_all` through the chain when
+`sprites/floors_fine_1.png` is there): each cell by the black grid, shaved of the line,
+box-averaged to 80 x 80 (a floor is one square, 12.44), written over
+`assets/art/floors/metal.png`, `stone.png` and `concrete.png` once it passes the brightness
+floor of 115 (184, 196 and 198); the old files kept in `output/old/<name>_before_fine.png`;
+the 8 x 8 metal in `output/generated/floors_fine/metal_2.png`, in no pack. Measured
+again, all three are 5.7 repeats by autocorrelation (80 / 14) and 5 seams (the sixth seam
+lies on the edge and is counted once round the wrap), verdict fine;
+`output/floors_measure_2026-12-10_after.md`. `test/widgets/art_test.dart` passes (names,
+80 x 80, brightness).
+
+**For the morning review.** These are AI-drawn drafts (section 1's rule): the stone is now
+a mosaic of small square flags where it was large irregular ones, so a Lobby reads more like
+a tiled hall; the concrete's slabs are faint hairlines on a speckle; the metal's plates sit
+on a one-pixel joint with a rivet at each corner. If the owner wants the stone's irregular
+flags back at a finer pitch, or the 8 x 8 metal, the sheet is drawn again with the same
+round and cut. The rule in section 2 stands: a tiled floor has six repeats or so to a
+square.
