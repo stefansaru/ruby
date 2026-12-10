@@ -75,8 +75,10 @@ List<int> _lines(
 
 void main() {
   testWidgets('APP-UX-008 the board is drawn in order: floor tiles, thin '
-      'dark grey grid lines, walls, objects, crosses, people, tabs, doors '
-      'and windows', (tester) async {
+      'dark grey grid lines, walls, objects, crosses, people, doors and '
+      'windows, tabs (the tabs over the openings since 2026-12-10)', (
+    tester,
+  ) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final art = Art.loaded.value!;
@@ -142,7 +144,9 @@ void main() {
     ]) {
       expect(group, isNotEmpty, reason: name);
     }
-    // Each over the one before.
+    // Each over the one before; the tabs last, over the doors and windows
+    // too (owner, 2026-12-10: "The area label should appear on top of the
+    // windows"; the openings lay over the tabs until then).
     final order = <(String, List<int>)>[
       ('floors', floors),
       ('grid lines', grid),
@@ -150,8 +154,8 @@ void main() {
       ('objects', objects),
       ('crosses', crosses),
       ('people', people),
-      ('tabs', tabs),
       ('openings', openings),
+      ('tabs', tabs),
     ];
     for (var i = 1; i < order.length; i++) {
       expect(

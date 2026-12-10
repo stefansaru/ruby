@@ -100,7 +100,9 @@ class TabPlace {
 /// [mine] says whether the square at row `r`, column `k` (from 0) is the
 /// area's (false off the grid); [bare] whether it holds no object (asked
 /// only of the area's own squares); [fits] whether the whole name holds on
-/// that many squares side by side (set narrower if need be), [fitsFull]
+/// that many squares side by side (set narrower if need be, never under
+/// the caller's floor: 80% of the face since 2026-12-10, TODO 335; a name
+/// that holds nowhere at that width goes on to the next place), [fitsFull]
 /// whether it holds there at the face's full width (the same as [fits]
 /// when left out); [taken]
 /// whether somebody stands on a square; [hung] whether another area's name

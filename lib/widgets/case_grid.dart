@@ -1463,13 +1463,15 @@ class _GridPainter extends CustomPainter {
       }
     }
 
-    // The names of the areas, over everything above: a piece, a find, the
-    // glass or a lit outline never covers one (tutorial audit A3, owner
-    // 2026-12-03); under the doors and the windows (owner, 2026-12-02).
-    _areaNames(canvas);
-
-    // Doors and windows on the walls, over the names.
+    // Doors and windows on the walls, under the names (owner, 2026-12-10:
+    // "The area label should appear on top of the windows"; from
+    // 2026-12-02 until then they lay over the tabs).
     _openings(canvas);
+
+    // The names of the areas, over everything above: a piece, a find, the
+    // glass, a lit outline, a door or a window never covers one (tutorial
+    // audit A3, owner 2026-12-03; the openings 2026-12-10).
+    _areaNames(canvas);
   }
 
   /// The square of the find of a solved board, or -1: the glass lies over

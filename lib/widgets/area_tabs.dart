@@ -24,6 +24,15 @@ const double tabTouchSlack = 4;
 /// name's size ([tabFontOf]).
 double tabDepthOf(GridGeometry g) => tabFontOf(g) / 0.17 * 0.2;
 
+/// The narrowest a name is ever set, per cent of the face's own width
+/// (the `wdth` axis of Tiny5): narrower reads as a squeezed name (owner,
+/// 2026-12-10, TODO 335, on cat-expert-082: "the Roof Terrace label appears
+/// stretched", set at 60% on its one square). A name that does not hold at
+/// this width where the tab is offered moves on to the next place of
+/// APP-UX-008 (the bottom wall, down the column) and is cut with an
+/// ellipsis only when none holds it. From 2026-12-02 until then 60.
+const double tabLeastWidth = 80;
+
 /// The tab of one area's name on one grid, where the painter draws it and
 /// where a tap finds it ([areaTabs]; APP-UX-008, APP-UX-026).
 class AreaTab {
@@ -131,8 +140,9 @@ TextPainter tabName(
 
 /// The tabs of the area names on grid [g] of [c], written in [face]
 /// (APP-UX-008; owner, 2026-12-09, N5 and N6): each name whole at its full
-/// width on as many squares as it needs, set narrower down to 60% of the
-/// face's width only when no spot holds it whole (owner, 2026-12-10, TODO
+/// width on as many squares as it needs, set narrower down to
+/// [tabLeastWidth] (80% of the face's width since 2026-12-10, TODO 335;
+/// 60% before) only when no spot holds it whole (owner, 2026-12-10, TODO
 /// 312; until then the fewest squares, squeezed), where [tabPlace] says:
 /// under the area's top wall at its top left, over objects if need be; on
 /// the area's bottom wall at its left when the top row is too short for
@@ -199,12 +209,13 @@ List<AreaTab> areaTabs(
     final wide = full.width;
     full.dispose();
     // How narrow the whole name is set on [squares] squares, or null when
-    // even at 60% of the face's width it does not fit there.
+    // even at [tabLeastWidth] of the face's width it does not fit there:
+    // the tab then tries its next place rather than squeeze the name.
     final fits = <int, double?>{};
     double? fitOn(int squares) => fits.putIfAbsent(squares, () {
       final space = room(squares);
       if (wide <= space) return 100;
-      final narrow = (100 * space / wide).clamp(60.0, 100.0);
+      final narrow = (100 * space / wide).clamp(tabLeastWidth, 100.0);
       final set = tabName(name, face, font, narrow);
       final ok = set.width <= space;
       set.dispose();
@@ -230,8 +241,8 @@ List<AreaTab> areaTabs(
     var narrow = fitOn(squares);
     double? most;
     if (narrow == null) {
-      // Cut: set as narrow as the face allows, then cut to the room.
-      narrow = (100 * space / wide).clamp(60.0, 100.0);
+      // Cut: set as narrow as the rule allows, then cut to the room.
+      narrow = (100 * space / wide).clamp(tabLeastWidth, 100.0);
       most = math.max(space, font);
     }
     final set = tabName(name, face, font, narrow, most: most);
