@@ -597,31 +597,6 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     everyday places, with a rule giving a lamp to every room with no outer wall; (3) a
     view-only ceiling light only if 1 and 2 are refused. Books refrozen on the owner's
     word only. Waiting on the rulings.
-330. [ ] **Regular shapes for the common rooms (owner, 2026-12-10, evening):** "Please try
-    to avoid irregular room shapes for common rooms, such as living room, kitchen,
-    garage, as depicted in `output/scratch/more2`. For these kind of rooms, we should use
-    more regular shapes, rectangular preferably. Can we analyze and implement some kind
-    of rule?" To analyse once 328 and 329 land: how the scene grows its areas (a random
-    frontier, `drawScene`), how far the rooms of a home are from rectangles today, and a
-    rule (a rectangle, or a bounding box nearly full, for a list of room names) with its
-    cost in redraws. Analysed the same evening (`output/concepts/room_shapes_2026-12-10.md`:
-    22% of the rooms indoors are rectangles, the Living Room 7%); a first rule built
-    behind `GenConfig.regularRooms` (off; the rooms indoors grow by whole strips) and
-    drawn in `output/scratch/more4/`. The owner's answer: "indoors rooms can be
-    rectangular, preferably, or L-shaped, unlike for instance home_cat-5-rect which looks
-    off, rooms are too stacked. Ideally the Hall should connect rooms. Rooms should be
-    regular if possible, L-shaped is also acceptable. Hallways / stairs can be narrow and
-    linear, more irregular like L-shaped, C-shaped, but preferably I-shaped". So the next
-    round, with 331: rooms rectangles or an L, the hall a narrow I (or L, C) that touches
-    the rooms it serves, no stack of strips; a floor-plan layout rather than grown blobs.
-    Not applied to the packs; the prototype left the code the same evening (it stood
-    untested under the coverage floor) and is kept in
-    `output/concepts/room_shapes_growth_2026-12-10.dart.txt`. Added by the owner on
-    `home-23-rect`: "even though it's better, I think the garage is still too big. The
-    bedroom and bathroom could be larger" (the sizes of a home's rooms, GEN-086, to be
-    weighed again with the plan: a garage for one car, a bedroom and a bathroom that are
-    not a strip).
-
 331. [ ] **Area placement that makes sense, labels over the windows (owner, 2026-12-10,
     evening):** "please analyze grid diagrams in order to improve area placement. The
     rooms should 'make more sense' unlike for example cat-normal-020-360.png from more3
@@ -657,6 +632,14 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     place (a plan: the train's cars in a row from the engine with the outdoors beside
     them, the flower market's canal and paths, a home's hall), each written as a
     requirement, built in the generator and held by a test.
+    Built the same night for the homes (commit 9923718): GEN-089 (a plan per place), GEN-090
+    (the house round its hall, the garden a band, rooms rectangles or an L by weight) and
+    GEN-091 (doors as a tree from the hall, one to the garden, none onto an object, every one
+    kept); the Home, the cats' Home and Grandma's switched to it, a Landing upstairs, every
+    pack made again; pictures in `output/scratch/more5/`. Left of 331: the train (GEN-092,
+    next), the waterside (the Flower Market), the other places one concept each from the
+    audit (`output/concepts/arrangement_audit_2026-12-10.md`), the Greenhouse's extra
+    windows, the tool shed's tools.
 
 332. [ ] **Objects against the wall, and the wide standing objects (owner, 2026-12-10,
     evening, on `more4/home-23-rect`):** "The placement of rooms in home-23-rect is pretty
@@ -695,6 +678,11 @@ five tries a sheet, bundled, about $20 for the night), cut in and committed as A
 drafts, the background left for the owner; older `output/` removed if space runs out;
 subagents in parallel.
 
+336. [ ] **Split `tool/make_book.py` (agent, night of 2026-12-10):** the book tool reached 2020
+    lines when Letter joined the KDP target (202); the architecture test holds it under
+    2100 meanwhile (`test/architecture_test.dart`, the `known` bound). Split it into the
+    pictures (`class Pictures`), the pages and the command line, each under 2000, with the
+    output byte for byte the same (compare one book's PDF before and after).
 334. [ ] **Baggage supports instead of clothing racks in the train (owner, 2026-12-10,
     night):** "In train-4 we can use the baggage supports from the baggage car instead of
     the clothing racks." The `h` clothes rack is listed by First Class only, in both

@@ -2333,3 +2333,16 @@ phone; committed and pushed.
   small for the column, and no name under 80% at any size; the sweep over every pack case
   counts the narrowest name (80 in English and Romanian; Romanian 20 cut, as before). The
   order tests (`board_order_test.dart`, `tabs_test.dart`) turned round with it.
+- **TODO 330 and the house part of 331 (the night):** `lib/data/layout.dart` (`OpenAir`, `House`,
+  `TrainLayout`, `Waterside`), `SettingDef.layout` and `GenConfig.layout` (GEN-089; the old
+  growth moved whole into `growBlobs`, the packs unchanged by the move); `layoutHouse` and
+  `planDoors` in `lib/gen/gen_layout.dart` (GEN-090, GEN-091); `usedOpenings` keeps every door
+  of a planned place; GEN-086 measures rooms indoors only and not the spine; the Hall
+  downstairs and the Landing upstairs in the three homes, with names in every language
+  (agent drafts) and lesson 10's upstairs Hall renamed; the audit of every place in packs
+  (`output/concepts/arrangement_audit_2026-12-10.md`) by two Explore subagents; the image
+  tool in the MCP (`generate_image`), the lamp sheet drawn by Gemini in one try and cut
+  (six draft files in assets/art/objects/), the coarse floors measured and drawn finer, the
+  tabs over the windows and the 80% floor, CI with the coverage gate, the build scripts,
+  Letter for KDP, the books measured: all by subagents in worktrees, merged. Every pack made
+  again; gates green (1830 tests, core coverage 99.09%).

@@ -332,7 +332,13 @@ void main() {
     // Raised from 5100 to 5600 on 2026-12-01: the plan and prompts of the
     // sixteen waiting places (owner's ruling "prepare them, add later") were
     // added. Splitting the file into parts is left for later.
-    const known = <String, int>{'tool/write_sprite_prompts.py': 5600};
+    // The book tool crossed 2000 on the night of 2026-12-10 with Letter for
+    // the KDP target (TODO 202); its split into pages, pictures and the
+    // command line is TODO 336, and this bound holds it meanwhile.
+    const known = <String, int>{
+      'tool/write_sprite_prompts.py': 5600,
+      'tool/make_book.py': 2100,
+    };
     final scripts = Directory('tool')
         .listSync()
         .whereType<File>()
