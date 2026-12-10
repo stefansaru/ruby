@@ -643,8 +643,13 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     The train followed the same night (GEN-092, commit pending its gates): cars in a row
     from the Engine across the longer side, the Platform on one side and the Pine Wood,
     Shore, Meadow (Snow Train: Field) on the other, doors between cars and one onto the
-    Platform; pictures `output/scratch/more6/`. Left of 331: the waterside, the other
-    places, the Greenhouse's windows, the tool shed's tools.
+    Platform; pictures `output/scratch/more6/`.
+    The waterside followed (GEN-093): the Flower Market's Canal a band one wide, straight
+    or an L, the Canal Side along it, the Greenhouse and the Potting Shed rectangles, the
+    rest grown round them; pictures `output/scratch/more7/`. Left of 331: the other
+    places' concepts (the audit's towns, farmstead, mountain, lake, ship), the Greenhouse's
+    extra windows, the tool shed's tools (a drawing to ask), weights for the waterside's
+    rooms (the Tool Shed comes out large).
 
 332. [ ] **Objects against the wall, and the wide standing objects (owner, 2026-12-10,
     evening, on `more4/home-23-rect`):** "The placement of rooms in home-23-rect is pretty

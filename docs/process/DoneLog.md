@@ -2359,3 +2359,9 @@ phone; committed and pushed.
   line's "in First Class", the floor lookup by place). Pictures `output/scratch/more6/`.
   CI pinned to Flutter 3.47.0 (every run since 2026-12-02 had failed at analyze on the
   newest stable; TODO 55).
+- **The waterside part of 331 (the night):** `layoutWaterside` in `lib/gen/gen_layout.dart`
+  (GEN-093): the canal a band one wide from edge to edge, straight or turning once, the
+  bank along one side, every room indoors a rectangle set where it leaves the free squares
+  in as many pieces as before, a seed of the open air in every piece and the growth of the
+  open air over the rest (`growBlobs` with a `grow` set); the Flower Market on it; every
+  pack made again; pictures `output/scratch/more7/`.

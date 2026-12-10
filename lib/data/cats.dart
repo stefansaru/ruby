@@ -197,6 +197,13 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('2', 'flower stall', sit: false),
     ],
     <String>[],
+    // By the water (GEN-093, night of 2026-12-10): the canal a band, the
+    // quay along it, the glass house and the shed rectangles.
+    layout: Waterside(
+      water: 'Canal',
+      bank: 'Canal Side',
+      rect: <String>{'Greenhouse', 'Potting Shed'},
+    ),
   ),
   SettingDef(
     'paris',

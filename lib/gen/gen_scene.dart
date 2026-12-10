@@ -610,7 +610,18 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         wanted = laid.length;
         if (!take(laid)) return null;
       case Waterside():
-        return null; // No plan built yet.
+        final laid = layoutWaterside(
+          plan: layout,
+          areaOf: areaOf,
+          has: has,
+          pool: areaPool.sublist(areaSpecs.length),
+          wanted: wanted,
+          first: first,
+          rnd: rnd,
+        );
+        if (laid == null) return null;
+        wanted = laid.length;
+        if (!take(laid)) return null;
     }
     final sizes = List<int>.filled(wanted, 0);
     for (final row in areaOf) {

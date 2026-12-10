@@ -25,13 +25,15 @@ const List<(int, int)> steps = <(int, int)>[(-1, 0), (1, 0), (0, -1), (0, 1)];
 /// 2026-12-10 (GEN-089: a place with no plan grows as before, with the same
 /// random calls in the same order). [filled] says how many squares are
 /// taken already (the seeds). False when a free square touches no area:
-/// the grid's cut corners split it.
+/// the grid's cut corners split it. [grow] names the areas that may grow
+/// (every seeded area when it is not given).
 bool growBlobs({
   required List<List<int>> areaOf,
   required List<List<bool>> has,
   required int count,
   required int filled,
   required Random rnd,
+  Set<int>? grow,
 }) {
   final rows = areaOf.length;
   final cols = rows == 0 ? 0 : areaOf.first.length;
@@ -44,7 +46,12 @@ bool growBlobs({
           final rr = r + dr;
           final kk = k + dc;
           if (rr < 0 || kk < 0 || rr >= rows || kk >= cols) continue;
-          if (areaOf[rr][kk] >= 0) frontier.add((r, k, areaOf[rr][kk]));
+          final a = areaOf[rr][kk];
+          // Only the areas allowed to grow ([grow]; every area when it is
+          // not given: a plan's water and rooms stand still).
+          if (a >= 0 && (grow == null || grow.contains(a))) {
+            frontier.add((r, k, a));
+          }
         }
       }
     }
@@ -449,6 +456,246 @@ List<AreaSpec>? layoutTrain({
     }
   }
   return counts.every((int n) => n >= 2) ? order : null;
+}
+
+/// Lays the areas of a [Waterside] place on one grid (GEN-093): the water
+/// ([Waterside.water]) as a band one square wide, straight from edge to
+/// edge or turning once; the bank ([Waterside.bank]) along one side of it;
+/// every room indoors as a rectangle; the other areas outdoors grown
+/// square by square round them ([growBlobs], the open air's growth).
+/// [pool] is the areas this grid may take, in the order the scene would
+/// take them; the first [wanted] are drawn, the water swapped in for the
+/// last area outdoors when the pool lists it. Fills [areaOf] from [first]
+/// and returns the specs in that order; null when the plan does not fit.
+///
+/// Random calls, in order: the water's way (along rows or columns), its
+/// shape (straight or an L) and its line or turn; the bank's side; each
+/// rectangle's place (up to twenty tries); then the growth's seeds and
+/// squares.
+List<AreaSpec>? layoutWaterside({
+  required Waterside plan,
+  required List<List<int>> areaOf,
+  required List<List<bool>> has,
+  required List<AreaSpec> pool,
+  required int wanted,
+  required int first,
+  required Random rnd,
+}) {
+  final rows = areaOf.length;
+  final cols = rows == 0 ? 0 : areaOf.first.length;
+  if (pool.length < wanted || wanted < 2 || rows < 3 || cols < 3) return null;
+  final chosen = pool.take(wanted).toList();
+  final waterAt = pool.indexWhere((AreaSpec s) => s.name == plan.water);
+  if (waterAt >= wanted) {
+    final out = chosen.lastIndexWhere(
+      (AreaSpec s) => !s.indoor && s.name != plan.bank,
+    );
+    if (out >= 0) chosen[out] = pool[waterAt];
+  }
+  final water = chosen.where((AreaSpec s) => s.name == plan.water).toList();
+  final bank = chosen.where((AreaSpec s) => s.name == plan.bank).toList();
+  final rooms = <AreaSpec>[
+    for (final s in chosen)
+      if (s.indoor) s,
+  ];
+  final open = <AreaSpec>[
+    for (final s in chosen)
+      if (!s.indoor && s.name != plan.water && s.name != plan.bank) s,
+  ];
+  // A bank without its water is open air like the rest.
+  if (water.isEmpty) open.addAll(bank);
+  final order = <AreaSpec>[
+    ...water,
+    if (water.isNotEmpty) ...bank,
+    ...rooms,
+    ...open,
+  ];
+  int indexOf(AreaSpec s) => first + order.indexOf(s);
+  bool free(int r, int k) =>
+      r >= 0 && k >= 0 && r < rows && k < cols && has[r][k] && areaOf[r][k] < 0;
+  var count = 0;
+  for (final row in has) {
+    count += row.where((bool b) => b).length;
+  }
+
+  // The water: a line along rows or columns, straight or turning once.
+  if (water.isNotEmpty) {
+    final alongRows = rnd.nextInt(2) == 0; // The band runs left to right.
+    final long = alongRows ? cols : rows;
+    final short = alongRows ? rows : cols;
+    final squares = <(int, int)>[];
+    (int, int) at(int a, int l) => alongRows ? (a, l) : (l, a);
+    final bend = short >= 5 && long >= 5 && rnd.nextInt(3) == 0;
+    if (!bend) {
+      final a = 1 + rnd.nextInt(short - 2);
+      for (var l = 0; l < long; l++) {
+        squares.add(at(a, l));
+      }
+    } else {
+      // Along line `a` from one edge to the turn at `t`, then across to
+      // the far edge on the other side.
+      final a = 1 + rnd.nextInt(short - 2);
+      final t = 1 + rnd.nextInt(long - 2);
+      final fromStart = rnd.nextInt(2) == 0;
+      for (var l = fromStart ? 0 : long - 1; l != t; l += fromStart ? 1 : -1) {
+        squares.add(at(a, l));
+      }
+      squares.add(at(a, t));
+      final down = rnd.nextInt(2) == 0;
+      for (
+        var b = a + (down ? 1 : -1);
+        b >= 0 && b < short;
+        b += down ? 1 : -1
+      ) {
+        squares.add(at(b, t));
+      }
+    }
+    for (final (r, k) in squares) {
+      if (!free(r, k)) return null; // A cut corner on the water's way.
+      areaOf[r][k] = indexOf(water.single);
+    }
+    // The bank along one side of the water, where a square is free.
+    if (bank.isNotEmpty) {
+      final side = rnd.nextInt(2);
+      var laid = 0;
+      for (final (r, k) in squares) {
+        final (dr, dk) = alongRows
+            ? (side == 0 ? -1 : 1, 0)
+            : (0, side == 0 ? -1 : 1);
+        if (free(r + dr, k + dk)) {
+          areaOf[r + dr][k + dk] = indexOf(bank.single);
+          laid++;
+        }
+      }
+      if (laid < 2) return null;
+    }
+  }
+  // Every room indoors a rectangle of about its share, set where it fits
+  // and leaves the free squares in one piece.
+  // How many pieces the free squares lie in: a room may not cut one in two
+  // (the canal already parts the grid; each side must stay whole).
+  int pieces() {
+    final seen = <(int, int)>{};
+    var n = 0;
+    for (var r = 0; r < rows; r++) {
+      for (var k = 0; k < cols; k++) {
+        if (!free(r, k) || seen.contains((r, k))) continue;
+        n++;
+        final queue = <(int, int)>[(r, k)];
+        seen.add((r, k));
+        while (queue.isNotEmpty) {
+          final (cr, ck) = queue.removeLast();
+          for (final (dr, dk) in steps) {
+            final next = (cr + dr, ck + dk);
+            if (free(next.$1, next.$2) && seen.add(next)) queue.add(next);
+          }
+        }
+      }
+    }
+    return n;
+  }
+
+  for (final room in rooms) {
+    final share = max(4, count ~/ max(order.length, 1));
+    final h0 = max(2, sqrt(share).round());
+    final w0 = max(2, (share / h0).round());
+    // The room's size, then smaller when it finds no place: thirty tries
+    // each, at random, where every square is free and the free squares
+    // stay in as many pieces as before.
+    final sizes = <(int, int)>{
+      (h0, w0),
+      (max(2, h0 - 1), w0),
+      (max(2, h0 - 1), max(2, w0 - 1)),
+      (2, 2),
+    };
+    var placed = false;
+    final before = pieces();
+    for (final (h, w) in sizes) {
+      if (placed) break;
+      for (var tries = 0; tries < 30 && !placed; tries++) {
+        final r0 = rnd.nextInt(max(1, rows - h + 1));
+        final k0 = rnd.nextInt(max(1, cols - w + 1));
+        var fits = r0 + h <= rows && k0 + w <= cols;
+        for (var r = r0; r < r0 + h && fits; r++) {
+          for (var k = k0; k < k0 + w && fits; k++) {
+            fits = free(r, k);
+          }
+        }
+        if (!fits) continue;
+        for (var r = r0; r < r0 + h; r++) {
+          for (var k = k0; k < k0 + w; k++) {
+            areaOf[r][k] = indexOf(room);
+          }
+        }
+        if (pieces() <= before) {
+          placed = true;
+        } else {
+          for (var r = r0; r < r0 + h; r++) {
+            for (var k = k0; k < k0 + w; k++) {
+              areaOf[r][k] = -1;
+            }
+          }
+        }
+      }
+    }
+    if (!placed) return null;
+  }
+  // The open air: one seed in every piece the free squares lie in (the
+  // canal parts them; an area is one piece, GEN-006), the other areas on
+  // free squares at random, then the growth of the open air over what is
+  // left, the water, the bank and the rooms standing still.
+  final parts = <List<(int, int)>>[];
+  final seen = <(int, int)>{};
+  for (var r = 0; r < rows; r++) {
+    for (var k = 0; k < cols; k++) {
+      if (!free(r, k) || seen.contains((r, k))) continue;
+      final part = <(int, int)>[(r, k)];
+      seen.add((r, k));
+      for (var at = 0; at < part.length; at++) {
+        final (cr, ck) = part[at];
+        for (final (dr, dk) in steps) {
+          final next = (cr + dr, ck + dk);
+          if (free(next.$1, next.$2) && seen.add(next)) part.add(next);
+        }
+      }
+      parts.add(part);
+    }
+  }
+  if (parts.isEmpty) return open.isEmpty ? order : null;
+  if (open.length < parts.length) return null;
+  final seeds = <(int, int)>[];
+  for (final part in parts) {
+    seeds.add(part[rnd.nextInt(part.length)]);
+  }
+  final rest = <(int, int)>[
+    for (final part in parts)
+      for (final sq in part)
+        if (!seeds.contains(sq)) sq,
+  ]..shuffle(rnd);
+  while (seeds.length < open.length) {
+    if (rest.isEmpty) return null;
+    seeds.add(rest.removeLast());
+  }
+  for (var i = 0; i < open.length; i++) {
+    final (r, k) = seeds[i];
+    areaOf[r][k] = indexOf(open[i]);
+  }
+  var filled = 0;
+  for (final row in areaOf) {
+    filled += row.where((int a) => a >= 0).length;
+  }
+  final growers = <int>{for (final s in open) indexOf(s)};
+  if (!growBlobs(
+    areaOf: areaOf,
+    has: has,
+    count: count,
+    filled: filled,
+    rnd: rnd,
+    grow: growers,
+  )) {
+    return null;
+  }
+  return order;
 }
 
 /// The doors of a grid as a plan (GEN-091): a tree of doors from the
