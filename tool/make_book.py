@@ -14,10 +14,13 @@ and writes pages; every word a page prints comes from book.json
                             [--targets kdp,etsy] [--sizes a4,letter]
                             [--jobs 4] [--keep]
 
-writes output/<yyyymmdd_hhmmss>/<lang>/ with kdp_pdf/ (A4), etsy_pdf/ (A4
-and Letter) and etsy_promo_pdf/ (the promo PDF and its JPG squares in
-images/); a file is <book>_<language>_vol<N>_<size>.pdf (owner, 2026-12-08; volumes
-Detective 1, Cats 2, Christmas 3 since that night).
+writes output/<yyyymmdd_hhmmss>/<lang>/ with kdp_pdf/ (A4; Letter too when
+--sizes names it, TODO 202), etsy_pdf/ (A4 and Letter) and etsy_promo_pdf/
+(the promo PDF and its JPG squares in images/); a file is
+<book>_<language>_vol<N>_<size>.pdf (owner, 2026-12-08; volumes Detective 1,
+Cats 2, Christmas 3 since that night). Without --sizes each target makes
+its own sizes (`TARGETS[...]['sizes']`); with it, the sizes named that the
+target can make, its extra sizes included.
 After a whole run that went well, _work and every older batch are deleted.
 
     py -3 tool/make_book.py --order-only [--books detective,cat]
@@ -94,6 +97,14 @@ SIZES = {'a4': (210.0, 297.0), 'letter': (8.5 * IN, 11 * IN)}
 # about half as wide). Etsy's are smaller to stay under its 20 MB a file.
 TARGETS = {
     'kdp': {'sizes': ('a4',), 'mirror': True,
+            # US Letter for KDP's Expanded Distribution (TODO 202, 2026-12-10:
+            # its list of trim sizes holds 8.5 x 11 in and not A4), made only
+            # when --sizes names it. Not in the union of spreads nor in the
+            # shared layout: the one page order of the frozen codes stays
+            # the A4 and Etsy editions'; a 6x6 case that does not fit on it
+            # is reported ("not in the page order"), not moved. The margins
+            # are the A4 ones, in millimetres.
+            'extra_sizes': ('letter',),
             'margins': {'top': 15, 'bottom': 18, 'inside': 24, 'outside': 17},
             # A grid is printed 8 to 12.5 cm wide since 2026-12-08: 1600
             # pixels are 340 to 500 dots an inch (2200 until then, for
@@ -136,6 +147,17 @@ TARGETS = {
              'strip_zoom': 1,
              'q': 60},
 }
+
+
+def sizes_of(target, asked=None):
+    """The sizes [target] is made in: its own when [asked] (the --sizes
+    argument) is None, else those named that it can make, its extra sizes
+    included (TODO 202, 2026-12-10)."""
+    spec = TARGETS[target]
+    if asked is None:
+        return list(spec['sizes'])
+    can = spec['sizes'] + spec.get('extra_sizes', ())
+    return [s for s in asked.split(',') if s in can]
 
 # The promo squares for the shop: 8 inches, as since 2026-11-26.
 PROMO_SIDE = 8 * IN
@@ -1898,8 +1920,7 @@ def batch(args):
     os.makedirs(out, exist_ok=True)
     units = [(lang, name, target, size) for lang in langs for name in books
              for target in args.targets.split(',')
-             for size in args.sizes.split(',')
-             if size in TARGETS[target]['sizes']]
+             for size in sizes_of(target, args.sizes)]
     print('%d books into %s, %d at a time' % (len(units), out, args.jobs),
           flush=True)
     failed = False
@@ -1939,7 +1960,8 @@ def batch(args):
         print('%s: %.0f MB' % (lang, folder_size(os.path.join(out, lang)) / 1e6))
     whole = (not args.lang and set(books) == set(BOOKS)
              and set(args.targets.split(',')) == set(TARGETS)
-             and set(args.sizes.split(',')) == set(SIZES))
+             and (args.sizes is None
+                  or set(args.sizes.split(',')) == set(SIZES)))
     if failed:
         print('FAILED: nothing deleted')
     elif args.keep:
@@ -1962,7 +1984,11 @@ def main():
                              'a proof)')
     parser.add_argument('--books', '--book', default=','.join(BOOKS))
     parser.add_argument('--targets', '--target', default='kdp,etsy')
-    parser.add_argument('--sizes', '--size', default='a4,letter')
+    parser.add_argument('--sizes', '--size', default=None,
+                        help='page sizes, as "a4,letter"; each target\'s own '
+                             'when left out (KDP A4, Etsy A4 and Letter); '
+                             'named, a target\'s extra sizes are made too '
+                             '(KDP Letter, TODO 202)')
     parser.add_argument('--jobs', type=int, default=4,
                         help='books made side by side')
     parser.add_argument('--into', default=None,
@@ -1984,9 +2010,7 @@ def main():
     for lang in (args.lang or 'en-US').split(','):
         for book in args.books.split(','):
             for target in args.targets.split(','):
-                for size in args.sizes.split(','):
-                    if size not in TARGETS[target]['sizes']:
-                        continue
+                for size in sizes_of(target, args.sizes):
                     ok = proof(lang, book, target, size, [
                         int(c) for c in args.case.split(',') if c]) and ok
     sys.exit(0 if ok else 1)

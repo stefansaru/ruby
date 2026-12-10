@@ -41,7 +41,7 @@ once at the store (USD 3.49; item 266, closed). Next, in this order:
 3. The native review before any release (142): a language nobody fluent has read comes
    off the menu.
 4. The release: the name (49), the store listing and forms (50), the release key's
-   backup (245), the manual test plan on a phone (53), CI (13, 55).
+   backup (245), the manual test plan on a phone (53), CI (55).
 5. Then the open work by section below; wide screens and keys (72, 73) before TV (74).
 
 ## 1. Rules and content (engine and generator)
@@ -70,10 +70,6 @@ once at the store (USD 3.49; item 266, closed). Next, in this order:
     does not reshuffle the packs.
 12. [ ] Difficulty within a tier: use the solver's score to order cases easiest first
     inside each pack.
-13. [ ] Coverage floor. Since 2026-12-01 `doctor.ps1` / `doctor.sh` run it as the
-    fifth gate (`dart run test/support/coverage_floor.dart`, floor 99% on `lib/engine` +
-    `lib/gen`, measured 99.73%; docs/testing/Coverage.md). Left: add the fifth gate to
-    CI (`.github/workflows/dart.yml`) and a line in the commit checklist. **(gate)**
 
 ## 2. The playable case
 
@@ -162,12 +158,12 @@ docs/strategy/Monetisation.md has the model and the evidence.
     "murder theme" until then), data safety form, and the ElevenLabs licence of the
     sounds for a paid app (from item 138). Screenshots for the internal test exist
     (`output/play/screenshots/`, docs/process/Releases.md). **(owner)**
-52. [ ] `build_internal` / `build_release` script twins. (Signing since 2026-12-05,
-    item 245, and versions with codenames since 2026-12-07, docs/process/Releases.md,
-    are done.)
 53. [ ] Manual test plan run on real devices. **(device)** **(gate)**
 55. [ ] CI on GitHub: confirm the workflow in `.github/workflows/dart.yml` runs green
-    on the first push.
+    on the first push. Since 2026-12-10 the workflow runs all five gates (TODO 13, done
+    offline in a worktree, not pushed): watch the first run after the push; gate 5 reads
+    the `coverage/lcov.info` of gate 2 on the runner, and the `fetch-depth: 2` checkout
+    stays for the book codes (GEN-082).
 
 ## 9. Modes and copy (added 2026-11-25)
 
@@ -445,13 +441,12 @@ Items added after the sections above were full; numbered on from 133.
     **(owner)**
 
 
-202. [ ] **KDP Expanded Distribution**: A4 is probably not eligible (from summaries; check
-    kdp.amazon.com). If it is wanted, make the paperback in Letter too (one entry in TARGETS
-    of tool/make_book.py). **(owner)**
-203. [ ] **Books: measure the cards' height from a first PDF** instead of the estimate, so 9x9
-    pages can use their free 1.5-2 in for larger statements and a larger practice grid; four
-    cases get a practice grid under the minimum (cat 11-04, 12-04, 12-05, Christmas 12-04).
-    Etsy PDFs are 18.7-19.6 MB, close to 20 MB. **(agent)**
+202. [ ] **KDP Expanded Distribution, what is left (owner):** whether it is wanted; the
+    tool makes KDP Letter since 2026-12-10 when asked (DONE 202). If yes: the KDP Letter
+    editions of all ten languages in a batch with `--sizes a4,letter`, the sheet's
+    "Expanded distribution" answer, and the 60 KDP Letter books' checks read (a 6x6 case
+    that does not fit the Letter page at the floor is reported as "not in the page
+    order", since the frozen order is the A4 and Etsy editions'). **(owner)**
 204. [ ] **Horizontal sofas and beds along a bottom wall face the wrong way** (cat book p49,
     "The Second Whistle"): a left-right mirror cannot fix it (APP-UX-016); needs a drawing seen
     from the other side or a generator rule. **(owner)** then **(art)**/**(agent)**
@@ -529,9 +524,6 @@ what is left:
     landscape hint and grid; R20 the pressed X; R22 the dense menu; R04, R23 on a tablet.
     Add to 268 when the build is on the phone.
 275. [ ] **R43**: Romanian "banchetă" goes to the native reader (item 142). **(owner)**
-276. [ ] **`doctor.ps1` stops on a line on stderr**: `dart run` writes "Running build hooks"
-    there and PowerShell takes it for a failure (found 2026-12-09: gate 3 "failed" with
-    every pack unchanged). `doctor.sh` is right. Fix the PowerShell script.
 277. [ ] **The night's worktrees**: sixteen agent worktrees under `.claude/worktrees/`, most
     locked; `agent-a2fcaa18` holds uncommitted work of 2026-12-08 that is already in main
     (a285d75). Remove them once 271 is on main.

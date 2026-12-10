@@ -20,7 +20,8 @@ copyright page, the cover and the final title do not exist.
 
 Three books, one per story: **detective**, **cats and mouse**, **Christmas**. Each is made
 as a PDF: in A4 for a paperback at Amazon KDP (owner, 2026-12-02; until then also in US
-Letter), in A4 and in US Letter as a download for Etsy, plus square pictures for the
+Letter, and in Letter again on request since 2026-12-10, `--sizes letter`, for KDP's
+Expanded Distribution, TODO 202), in A4 and in US Letter as a download for Etsy, plus square pictures for the
 Etsy listing (owner, 2026-11-26). The pages are HTML and CSS printed by headless Chrome
 since 2026-12-08 (next section); no Word file is made any more.
 
@@ -139,6 +140,32 @@ and Gemini.
 - **Proposed design, not approved:** there is no cover and no final title (TODO 49). The
   author's name, the finish, the price, the reading age and the AI declaration are the
   owner's (marked OWNER DECIDES in the sheet).
+
+### Letter for KDP and the books measured (TODO 202, 203, 2026-12-10, evening)
+
+- **KDP in US Letter (TODO 202).** KDP's Expanded Distribution takes 8.5 x 11 in and not
+  A4 ("The two targets"). `tool/make_book.py` makes the KDP paperback in Letter when
+  `--sizes` names `letter` (`extra_sizes` of the KDP target, `sizes_of`): the A4 margins
+  in millimetres on the Letter page, the cover at KDP's 8.5 x 11 in trim and the settings
+  sheet saying "= US Letter", why premium colour is kept (the A4 paperback's paper, so
+  both trims print alike) and that this trim is on the Expanded Distribution list. A run
+  without `--sizes` makes KDP in A4 only, as before. KDP Letter is in neither the union of
+  spreads nor the shared layout, so the one page order of the frozen codes stays the A4
+  and Etsy editions'; a 6x6 case that would not fit the Letter page at the floor is
+  reported as "not in the page order", not moved. *Sample:* the English Cats book in
+  2.9 min: 251 pages as the A4 edition, 115.9 MB, cards 16.4 and 15.3 points, no
+  problem; cover 453.17 x 285.75 mm, spine 15.02 mm; its grid squares 13.3 mm (8x8) to
+  21.1 (4x4), the map and the practice grid alike. Whether it is wanted is the owner's
+  (TODO 202).
+- **Measured, not estimated (TODO 203).** The nine English PDFs of
+  `output/20261210_172135/` measured with PyMuPDF (`output/books_measure_2026-12-10.md`):
+  cards 17 to 79 mm high; the room under them 9.3 to 17.2 mm on a one-page case and 2.7
+  to 39 mm on a spread's cards page (no page has 1.5 to 2 in free since Chrome measures
+  every page and the spreads' right page gives both grids the whole height); the smallest
+  grid square 13.2 mm (Etsy Letter 8x8; 14.3 on KDP A4), map and practice grid alike,
+  none under the 10 mm floor, which `check_pdf` measures on both grids of every page.
+  The frozen books hold 4x4 to 8x8 only. Etsy files 18.2 to 18.9 MB in all ten
+  languages, KDP 111 to 116 MB. Nothing in the layout had to change.
 
 ## The owner's requests of 2026-12-10 (TODO 295 to 300)
 
@@ -1070,9 +1097,11 @@ the edge. The margins are well above KDP's least (0.5 in inside for 151 to 300 p
 libraries through KDP), which takes a list of trim sizes on which 8.5 x 11 in stands
 and A4 (8.27 x 11.69 in) does not, as far as summaries say; to be read on
 kdp.amazon.com before uploading. A4 is sold on Amazon itself either way. *Why it is
-recorded:* if Expanded Distribution is wanted, the paperback is made again in Letter,
-which `tool/make_book.py` lays out for Etsy (TARGETS: add `'letter'` to KDP's
-sizes; the margins in centimetres fit Letter too).
+recorded:* if Expanded Distribution is wanted, the paperback is made again in Letter.
+**Since 2026-12-10 (TODO 202) `tool/make_book.py` makes it** when `--sizes` names
+`letter` (`extra_sizes` of the KDP target; the margins the A4 ones, in millimetres; the
+cover and the settings sheet at KDP's 8.5 x 11 in trim); a run without `--sizes` makes
+KDP in A4 only, as before. See "Letter for KDP and the books measured" above.
 
 The promo pictures are seven square pages a book (2000 pixels): cover, a case spread, how
 to play, the words, the levels, the solutions, what the download holds. They are made

@@ -16,7 +16,7 @@ there and here together.
 | 3 | Tests green | `flutter test --coverage --reporter=failures-only` | Includes the architecture test, the requirements test and the replay of every shipped case |
 | 4 | Generator reproduces the packs | `dart run tool/generate_cases.dart --dry-run` | A pack that differs from its seed was edited by hand, or the generator changed without regenerating |
 | 5 | Case sweep | `dart run tool/check_cases.dart` | Every shipped case, read back from the pack: parses, one solution and it is the certified one, solved by logic within its tier, every suspect speaks, no clue to spare, and the later pack rules (full list: `docs/Testing.md` section 3) |
-| 5b | Core coverage at or above the floor | `dart run test/support/coverage_floor.dart` | Gate 5 of CLAUDE.md since 2026-12-01: line coverage of `lib/engine` and `lib/gen` stays at or above 99% (docs/testing/Coverage.md); it reads the `coverage/lcov.info` that gate 3 writes |
+| 5b | Core coverage at or above the floor | `dart run test/support/coverage_floor.dart` | Gate 5 of CLAUDE.md since 2026-12-01: line coverage of `lib/engine` and `lib/gen` stays at or above 99% (docs/testing/Coverage.md); it reads the `coverage/lcov.info` that gate 3 writes. In CI (`.github/workflows/dart.yml`) too since 2026-12-10 (TODO 13): the workflow runs the same five commands as `doctor.ps1` / `doctor.sh`, so a push that fails here fails there |
 | 6 | Nothing from `input/` or `output/` is staged | `git status` | `input/` holds photos of a published book; neither folder is ours to publish |
 | 7 | No secrets | `git diff --cached` | No keystore, no `.env`, no store or billing keys |
 

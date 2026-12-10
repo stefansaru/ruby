@@ -26,6 +26,36 @@ computer.
   `android/app/build.gradle.kts`. Without that file a release build falls back to the debug
   key, and the phone refuses it as an update.
 
+## The build scripts (2026-12-10, TODO 52)
+
+Two PowerShell twins in `tool/` do by script what was done by hand until then (the
+release APK for the owner's phone, DONE 294, 320, 321, 326). Both judge every command by
+its exit code only, as `doctor.ps1` does since the same day (TODO 276), run from any
+folder, print the APK's path and size and the version of `pubspec.yaml`, and take
+`-WhatIf` to print the commands without running them. Neither is a gate: the five
+gates (`doctor.ps1`) run first on anything that goes to the phone.
+
+- `powershell -NoProfile -File tool/build_release.ps1 [-NoInstall] [-Device <serial>]`:
+  `flutter build apk --release` with the signing config already in
+  `android/app/build.gradle.kts` (the release key through `android/key.properties`,
+  above; the script does not change it and refuses to build when the file is missing,
+  since the APK would then carry the debug key and the phone refuses it as an update).
+  When `adb devices` lists exactly one device, or `-Device` names one, it installs with
+  `adb install -r`, which keeps the saved ticks and settings. Never `flutter install`: it
+  uninstalls first and wiped the owner's progress once (2026-11-30). `adb` is taken from
+  the Android SDK (`%LOCALAPPDATA%\Android\Sdk\platform-tools`) or PATH.
+- `powershell -NoProfile -File tool/build_internal.ps1 [-Profile] [-Install] [-Device <serial>]`:
+  `flutter build apk --debug` (how the launch screen was checked, APP-UX-021) or
+  `--profile` for timing. It installs only with `-Install`: Gradle signs debug and
+  profile builds with the debug key, and Android refuses an APK signed with another key
+  as an update of the installed game, so on the owner's phone, which holds the
+  release-signed game, the install fails rather than wipes anything. The script never
+  uninstalls.
+
+The Play bundle (`flutter build appbundle --release`) is still made by hand from a clean
+worktree of the tagged commit ([Releases.md](Releases.md)): it is made once per
+codename and the steps there are deliberate.
+
 ## On the Mac: the iPhone build
 
 The Mac mini is for the iPhone build (owner, 2026-12-05: "the mac mini would be used to make

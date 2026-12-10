@@ -20,6 +20,11 @@ jobs:
           channel: stable
       - run: flutter pub get
       - run: flutter analyze
-      - run: flutter test --reporter=failures-only
+      # The tests run once, with coverage: the fifth gate reads what they write.
+      - run: flutter test --coverage --reporter=failures-only
       - run: dart run tool/generate_cases.dart --dry-run
       - run: dart run tool/check_cases.dart
+      # Gate 5 since 2026-12-10 (TODO 13): line coverage of lib/engine + lib/gen,
+      # generated packs left out, at or above the floor in
+      # test/support/coverage_floor.dart (docs/testing/Coverage.md).
+      - run: dart run test/support/coverage_floor.dart

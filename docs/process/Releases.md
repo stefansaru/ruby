@@ -31,3 +31,7 @@ into it (never into git; docs/process/Building.md, "The release key"), `flutter 
 appbundle --release`, copy the `.aab` to `output/play/ruby-<version>+<build>.aab`, delete
 the copied key.properties and remove the worktree. Done this way for alpha on 2026-12-07,
 while agents were changing the main tree.
+
+**How the phone's APK is made:** `tool/build_release.ps1` since 2026-12-10 (TODO 52): the
+release APK with the release key and `adb install -r` on the one connected device
+([Building.md](Building.md), "The build scripts").
