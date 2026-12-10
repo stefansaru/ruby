@@ -4293,3 +4293,45 @@ light kinds (`lightKinds`, `lib/data/settings.dart`), every language gets their 
 packs are made again. Not registered as awaited kinds (GEN-064) yet: four places (`home_cat`,
 `flats`, `grandma`, `village`) have used every one of the 36 kind codes, so the code alphabet
 must grow first (a decision for the owner, TODO 328).
+
+### 12.59 Drawings generated through the local MCP (2026-12-10, night)
+
+Until now every sheet was drawn by the owner from a prompt (section 1). The owner's ruling of
+2026-12-10, so that sheets can be drawn overnight: the agent may generate them itself through
+the local MCP server `tool/review_mcp.py` (the one of the translation reviews,
+docs/features/Translation.md), which has a tool `generate_image` since that night, and a
+command-line twin:
+
+```
+py -3 tool/review_mcp.py image --provider gemini --prompt-file output/prompts_lamps/objects_lamps.txt \
+    --aspect 16:9 --ref sprites/objects_indoor.png --save output/generated/test.png
+```
+
+**What it is:** one call draws one picture. `provider` is `gemini` (the Gemini API's image
+models, `gemini-3.1-flash-image` by default, "Nano Banana 2", through `generateContent` with an
+IMAGE response; reference pictures go inline) or `openai` (the Images API, `gpt-image-2.6-sunburst`
+by default; `generations`, or `edits` when reference pictures are given; a transparent
+background is asked for and came back as RGBA on the smoke test). `aspect` is one of the sheets'
+ratios, 16:9, 1:1, 4:3, 3:4 or 9:16 (OpenAI draws 1536x1024, 1024x1024 or 1024x1536; Gemini the
+ratio at 1K, 2K or 4K through `quality`). Reference pictures are project paths under `sprites/`,
+`assets/`, `output/`, `input/` or `docs/`. The PNG is saved under `output/generated/<yyyymmdd>/`
+unless `--save` names a path under `output/`; a taken name is never written over (`_2`, `_3`).
+The result is one line: path, size in pixels, provider, model, estimated cost. The models are
+chosen by `GEMINI_IMAGE_MODEL` and `OPENAI_IMAGE_MODEL` if set.
+
+**The cap and the ledger:** every call appends one line (time, provider, model, size, estimated
+USD) to `output/generated/spend.txt`, and the sum of that file is the running total. When the
+total plus the coming picture's estimate would pass the cap (`IMAGE_SPEND_CAP`, default 20.00
+USD; `--cap` on the command line for one call) the call is refused before anything is sent.
+The estimates are the providers' published prices of 2026-12-10 (a table in the script); where
+the answer reports its tokens the ledger line is the cost computed from them instead. The smoke
+test of that night: one 1K Gemini picture 0.08 USD, one low-quality OpenAI picture 0.025 USD;
+a 16:9 sheet at OpenAI's high quality is about 0.17 USD, at Gemini's 1K about 0.07.
+A transport error or a 5xx is tried three times with a pause; a 4xx is final at once.
+
+**The owner's rule for the overnight run (2026-12-10):** five tries per sheet, no more; bundle
+several drawings in one picture (one sheet, as the prompts already do), not one call per
+drawing; Gemini first, ChatGPT when Gemini's tries are spent; the drafts are cut in and
+committed as drafts (section 1's rule stands: nothing is called final art until the owner has
+seen it on the phone); backgrounds are left to the owner (no automatic removal of a white
+background; the owner cuts or redraws what the model got wrong).
