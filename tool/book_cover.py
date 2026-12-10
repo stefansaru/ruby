@@ -14,7 +14,9 @@ The numbers are KDP's own, read from kdp.amazon.com on 2026-12-10
 
 The books print in colour, and KDP offers A4 in premium colour only
 (standard colour "is not available for the A4 paper size"), so the spine
-is premium colour's. The cover is one PDF page of exactly that size, laid
+is premium colour's; the US Letter cover (TRIM_IN['letter'], made when
+make_book.py is asked for KDP Letter, TODO 202, 2026-12-10) keeps premium
+colour so that both trims print alike. The cover is one PDF page of exactly that size, laid
 out in HTML and printed by the same headless Chrome as the pages
 (make_book.py): the back cover on the left, the spine, the front cover on
 the right, the book's colours and fonts, the title page's picture. KDP's
@@ -350,6 +352,9 @@ def settings_text(book, g, cover_pdf, interior_pdf):
     # has the last word, and the other marketplaces their own tables.
     cost = 1.00 + 0.080 * g['pages_kdp']
     least = cost / 0.6
+    # The trim by its width: A4 (210 mm) or US Letter (215.9 mm, TODO 202).
+    a4 = abs(g['trim_w'] - 210) < 1
+    letter = abs(g['trim_w'] - 8.5 * IN) < 1
     lines = [
         'KDP PAPERBACK SETTINGS: %s, %s, %s' % (
             book.text['title'], book.text['mode'], book.text['language']),
@@ -368,12 +373,15 @@ def settings_text(book, g, cover_pdf, interior_pdf):
         'SIZES',
         '  Trim:        %.2f x %.2f in (%.2f x %.2f mm)%s' % (
             in_(g['trim_w']), in_(g['trim_h']), g['trim_w'], g['trim_h'],
-            '  = A4' if abs(g['trim_w'] - 210) < 1 else ''),
+            '  = A4' if a4 else ('  = US Letter' if letter else '')),
         '  Bleed:       %.3f in (%.1f mm) on the cover only; the interior '
         'PDF is the trim size and has no bleed (nothing reaches its edge)' % (
             BLEED_IN, BLEED_IN * IN),
-        '  Paper:       premium colour, white (standard colour is not offered '
-        'for A4)',
+        '  Paper:       premium colour, white (%s)' % (
+            'standard colour is not offered for A4' if a4 else
+            'KDP offers standard colour for this trim too, but the books '
+            'are made for premium colour as the A4 paperback is, and the '
+            'spine below is premium colour\'s'),
         '  Spine:       %d pages x %.6f in = %.4f in (%.2f mm)' % (
             g['pages_kdp'], SPINE_PER_PAGE_IN[g['paper']], in_(g['spine']),
             g['spine']),
@@ -454,8 +462,12 @@ def settings_text(book, g, cover_pdf, interior_pdf):
         'calculator shows them' % least,
         '  List price:          OWNER DECIDES (at %.2f USD the royalty is '
         '%.2f USD a copy)' % (least + 5, (least + 5) * 0.6 - cost),
-        '  Expanded distribution: not offered for A4 premium colour; else No '
-        'at first (40% royalty)',
+        '  Expanded distribution: %s' % (
+            'not offered for A4 premium colour' if a4 else
+            'the 8.5 x 11 in trim is on KDP\'s list as far as summaries '
+            'say (TODO 202; check in the Console, which may exclude premium '
+            'colour); OWNER DECIDES, No at first (bookshops and libraries, '
+            '40% royalty, a higher lowest price)'),
         '  Request printed proofs: Yes, one, before publishing',
         '',
         'BEFORE UPLOAD',

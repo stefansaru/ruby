@@ -1,11 +1,28 @@
 # The commit gates, in order. Stops at the first failure.
 # See docs/Testing.md for the reason behind each.
-$ErrorActionPreference = 'Stop'
+#
+# A gate is judged by its exit code only, as doctor.sh does (2026-12-10, TODO 276):
+# `dart run` writes "Running build hooks" on stderr, and with $ErrorActionPreference
+# 'Stop' PowerShell took that line for a failure while every pack was unchanged.
+# Stderr is merged into the output as plain text, so nothing is lost and nothing stops.
+$ErrorActionPreference = 'Continue'
+$PSNativeCommandUseErrorActionPreference = $false
 Set-Location $PSScriptRoot
+
+# A tool that is not on PATH leaves no exit code behind, so it is checked once here.
+foreach ($tool in 'flutter', 'dart') {
+    if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) {
+        Write-Host "FAILED: $tool is not on PATH"
+        exit 1
+    }
+}
 
 function Invoke-Gate([string]$Name, [scriptblock]$Command) {
     Write-Host "== $Name"
-    & $Command
+    $global:LASTEXITCODE = 0
+    & $Command 2>&1 | ForEach-Object {
+        if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.Exception.Message } else { $_ }
+    }
     if ($LASTEXITCODE -ne 0) {
         Write-Host "FAILED: $Name"
         exit 1
