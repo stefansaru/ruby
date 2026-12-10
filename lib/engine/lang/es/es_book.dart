@@ -124,7 +124,8 @@ mixin EsBook on WordingBase, EsNames {
   String bookModeLine(BookModeLine line, Mode mode) => switch (line) {
     BookModeLine.sub => switch (mode) {
       Mode.detective => 'Acertijos de lógica sobre un tesoro perdido',
-      Mode.cat => 'Acertijos de lógica con gatos y un ratón',
+      // Owner, 2026-12-10 (TODO 315): not only about the mouse.
+      Mode.cat => 'Acertijos de lógica con gatos',
       Mode.christmas => 'Acertijos de lógica de Navidad',
     },
     BookModeLine.story => switch (mode) {

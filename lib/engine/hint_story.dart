@@ -476,11 +476,45 @@ class _Walk {
     // the walk of a wrong placement, which tells only what rules its
     // square out (2026-12-02, GEN-052).
     if (stopAt == null) {
-      for (final a in Atoms(c, clues, rules: false).unary) {
-        if (!trusted) break;
-        if (a.person != p || c.clues[a.clue].subject != p) continue;
-        // Their false statement waits for the solver's steps (R10 b).
-        if (a.clue == lie) continue;
+      final own = <UnaryAtom>[
+        for (final a in Atoms(c, clues, rules: false).unary)
+          if (trusted &&
+              a.person == p &&
+              c.clues[a.clue].subject == p &&
+              // Their false statement waits for the solver's steps (R10 b).
+              a.clue != lie)
+            a,
+      ];
+      // The squares each statement takes, and those the taken rows and
+      // columns take. A statement whose squares the taken lines and the
+      // other told statements take anyway is not told (owner, 2026-12-10,
+      // TODO 305: "the minimum steps necessary"): "He was on the edge of
+      // the grid", taking one square that a placed person's row takes
+      // too, read as a step for nothing. Decided in the order of the
+      // card, each against the taken lines, the statements kept before it
+      // and every statement after it, so that together the kept ones
+      // take what all of them took. What such a statement rules out for
+      // the others is told by the solver's own step when a later step
+      // needs it, so nothing is lost; 666 of 121,243 steps went.
+      Set<int> takes(UnaryAtom a) => <int>{
+        for (final x in marks)
+          if (!a.test.test(c, x)) x,
+      };
+      final taken = <int>{
+        for (final x in marks)
+          if (fixed.values.any((int y) => c.conflict(x, y))) x,
+      };
+      final takesOf = <UnaryAtom, Set<int>>{for (final a in own) a: takes(a)};
+      final skipped = <UnaryAtom>{};
+      for (var i = 0; i < own.length; i++) {
+        final cover = <int>{...taken};
+        for (var j = 0; j < own.length; j++) {
+          if (j != i && !skipped.contains(own[j])) cover.addAll(takesOf[own[j]]!);
+        }
+        if (cover.containsAll(takesOf[own[i]]!)) skipped.add(own[i]);
+      }
+      for (final a in own) {
+        if (skipped.contains(a)) continue;
         // What the same statement rules out for the others, as the
         // solver took it away.
         final same = <int>[
@@ -498,10 +532,7 @@ class _Walk {
             lie: lie,
           ),
           WalkCause.ownStatement,
-          <int>{
-            for (final x in marks)
-              if (!a.test.test(c, x)) x,
-          },
+          takes(a),
           clue: a.clue,
           objects: _objects(c, a.test),
           lines: _linesOf(c, a.test, null),

@@ -248,6 +248,16 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
 
   @override
   String get catsWaterWord => 'Wasser';
+  // The word the bath lines link to the bath's card (TODO 304).
+  @override
+  String get catsBathWord => 'Badewanne';
+  // The words the float line links to the floats' cards (TODO 313).
+  @override
+  String catsFloatWord(CatFloat f) => switch (f) {
+    CatFloat.boat => 'Boot',
+    CatFloat.raft => 'Floß',
+    CatFloat.canoe => 'Kanu',
+  };
   @override
   String get noticeMisfit => 'Alle sind gesetzt, aber etwas passt noch nicht.';
   @override

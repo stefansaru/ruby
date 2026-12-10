@@ -556,6 +556,52 @@ Then 301, the owner on the PDFs of 300: three lines struck from the copyright pa
 the same day). Nothing of section 15 is left; what the owner still approves: the English
 of the new lines and the copyright page (`output/progress/books_20261210.md`).
 
+## 16. The owner's requests of 2026-12-10, mid-morning (input/1 to 3)
+
+Asked in the owner's words ("please help me specify, clarify, implement and test"), with
+three screenshots in `input/`, and the KDP cover the same hour; then, late in the
+morning, the Cats book's tags, the float words and the room sizes. Done (DONE.md,
+2026-12-10): 302 (the books' rule lines), 303 (case 12 is unique), 304 (the bath chip),
+305 (the hint walks), 306 to 309 (the KDP cover, the settings sheet, the reviews), 312
+(the tags at full width, the bottom wall, printed half opaque), 313 (the float chips),
+314 (GEN-086, the rooms' sizes; every pack and book made again), 315 (the Cats
+book's subtitle), 316 (the QR code on the cover). Left:
+
+310. [ ] **Proposed copy, waiting on the owner (from 303):** the game never says outright
+    that the find takes a row and a column of its own; How to play says "look for it on
+    the square left over" and the glossary "No two cats share a row or a column". Proposed
+    for the glossary's "Grid" card, every story: "No two cats share a row or a column,
+    and the hidden thing has a row and a column of its own." (and "people", "characters").
+    A change in every language once approved.
+317. [ ] **Lighting in the grids, to investigate (owner, 2026-12-10, noon):** "The inner
+    walls separating areas should have thin grayed rectangles under and to the right of
+    the walls separating areas, like shaded areas. The outside areas should be lit
+    normally, but the indoor rooms should be shaded, and let's think of ways of adding
+    light sources that un-dim / brighten a circular area somehow. Please investigate this
+    concept. Are there any locations at night?" Investigated the same hour: no place is at
+    night; the mock-ups and the proposal (wall shadows, indoor dim 10 to 15%, light
+    kinds, windows) in `output/concepts/lighting_tall_2026-12-10.md`. Waiting on the
+    owner's rulings (dim, shadow, light kinds, windows, night).
+318. [ ] **Tall objects reaching into the square above, to investigate (owner, 2026-12-10,
+    noon):** "pillar, pine tree, lamp, lantern, kiosk, flower stall, apple tree, tree, ski
+    lift, statue, clock, chocolate fountain -> that are tall and could protrude vertically
+    few pixels more or less (not the same for each object) vertically in the square
+    directly above, or overflow over the map a little bit, to give it a nicer effect. What
+    do you think. The ski lift could potentially overflow to 20% of the square above it."
+    Investigated the same hour (`output/concepts/lighting_tall_2026-12-10.md`): worth it,
+    needs taller drawings from the owner (80 x 80 + N, anchored at the bottom), a "tall"
+    class in the normaliser, the painter clipping at the frame; the overhang per kind
+    proposed. Waiting on the owner's rulings and art.
+319. [ ] **Owner, 2026-12-10, afternoon:** "send me the Cats book when the batch ends";
+    commit and push when the chain and the gates are green.
+320. [ ] **Owner, 2026-12-10, afternoon:** "can you please install on my phone?" (the
+    release build, as an update over adb, gates green first).
+311. [ ] **The cover, waiting on the owner:** the design (proposed; no final title, TODO
+    49), the author's name on KDP, the cover finish, the list price, the reading age, the
+    AI-content declaration, and the spine's direction for the continental languages (KDP
+    takes either; English runs top to bottom). All marked OWNER DECIDES in the sheet
+    `kdp_cover/<book>_kdp_settings.txt` of a batch.
+
 ## Parked (do not start without an owner ruling)
 
 - Ranked duels, co-op, level editor, community cases: competitors have them; they

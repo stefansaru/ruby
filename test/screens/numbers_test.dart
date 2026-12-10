@@ -107,9 +107,18 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final pack = casePacks['easy']!;
-    final c = parseCase(pack.first);
+    // The first Easy case whose top-left square is bare floor one can
+    // stand on: the tap on the very corner then names the square (an
+    // object there would open its card instead; the packs change).
+    final index = pack.indexWhere((String text) {
+      final c = parseCase(text);
+      final first = c.grids.first.cellAt[0][0];
+      return first >= 0 && c.canOccupy(first) && c.cells[first].kind < 0;
+    });
+    expect(index, greaterThanOrEqualTo(0));
+    final c = parseCase(pack[index]);
     await tester.pumpWidget(
-      MaterialApp(home: CaseScreen(pack: pack, index: 0)),
+      MaterialApp(home: CaseScreen(pack: pack, index: index)),
     );
     await tester.pumpAndSettle();
     final grid = find.byKey(const ValueKey<String>('grid-0'));
@@ -136,13 +145,16 @@ void main() {
     // The very corner of the widget is the first square now.
     final first = c.grids.first.cellAt[0][0];
     if (c.canOccupy(first)) {
-      await tester.tapAt(box.topLeft + const Offset(3, 3));
+      // Low in the corner square: its top band may hold the first area's
+      // name, and a tap there opens the area's card (APP-UX-026).
+      final low = box.topLeft + Offset(3, bare.cell - 3);
+      await tester.tapAt(low);
       await tester.pumpAndSettle();
       expect(
         find.textContaining('$nbsp$nbsp·  ${unbroken('column 1, row 1')}'),
         findsOneWidget,
       );
-      await tester.tapAt(box.topLeft + const Offset(3, 3));
+      await tester.tapAt(low);
       await tester.pumpAndSettle();
     }
     // Everybody placed by taps on their squares: the case is solved.

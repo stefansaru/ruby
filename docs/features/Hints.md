@@ -122,6 +122,19 @@ the player taps it.
    or column, an edge or corner, sees, has something in the row...). One step per
    statement: "**Cora** said: She was beside a **boat**." leaves the marks round
    the boat, "**Cora** said: She was in **column 2**." those in that column.
+   **A statement whose squares the taken rows and columns and the other told
+   statements take anyway is not told** (owner, 2026-12-10, TODO 305: "the minimum
+   steps necessary"; until then every statement that took a square was told).
+   Decided in the order of the card, each against the taken lines, the statements
+   kept before it and every statement after it, so that the kept ones together take
+   what all of them took; what the dropped statement ruled out for the others is
+   told by the solver's own step when a later step needs it. *Why:* "**Eli** said:
+   He was on the **edge** of the grid.", taking one square that a placed person's row
+   took too, read as a step for nothing. Measured over every walk of every pack and
+   lesson on 2026-12-10 (25,585 walks, 121,243 steps): 666 such statements in 643
+   walks; no other step is told for nothing: a solver step is told only when a later
+   step or the person's square rests on it (GEN-052), and 42,873 of the 77,553 solver
+   steps narrow somebody else first, which is that chain and stays.
 3. **The rows and columns of the people already placed**, as one step that names the person: "**Bea** was not in a row or column that is
    already taken." (owner, 2026-12-04, problem 70: the step said only "Not in a row or
    column that is already taken." and did not say whose marks it took away.)

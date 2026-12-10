@@ -12,33 +12,33 @@ const List<FrozenBookCase> vol002Ed001 = <FrozenBookCase>[
     id: 'book-cat-01-01',
     tier: 'tutorial',
     size: '4x4',
-    sha256: '6474c06fe7cc8393eead599570dd3893f0e22a75f6073e19b3b30c10285a3a8d',
+    sha256: 'b026f9318f928890409b7e1ecbf14aa85a4241f23aeb981ef39dc23df8f466cb',
     text: '''
 case book-cat-01-01
-title The Missing Mouse in the Living Room
+title The Missing Mouse in the Garage
 setting home_cat
-area A Hall
-area B Living Room
-area C Garage
-kind 8 block cardboard box
-kind d sit sofa
-kind r sit rug
+area A Bathroom
+area B Garage
+area C Hall
+kind z block bathtub
 kind a sit car
-climb 8
+kind r sit rug
 grid Home 4 4
-C.. C.. A8. A..
-C.. C.. A.. A..
-Ca2 Ca2 Bd1 Bd1
-B.. B.. B.. Br.
+C.. C.. Cr. C..
+Cr. Az1 A.. B..
+A.. Az1 A.. Ba2
+A.. A.. B.. Ba2
 person A Adam m
 person B Bea f
 person C Cora f
-silent V Vera f
-clue A is beside 8
-clue B is on a
+silent V Vince m
+clue A is in B
+clue B is beside z
 clue B is col 2
+clue C is col 1
 clue C is on r
-solution A=1:2:3 B=1:3:2 C=1:4:4 V=1:1:1
+extra A is on a
+solution A=1:3:4 B=1:4:2 C=1:2:1 V=1:1:3
 ''',
   ),
   FrozenBookCase(
@@ -46,31 +46,34 @@ solution A=1:2:3 B=1:3:2 C=1:4:4 V=1:1:1
     id: 'book-cat-01-02',
     tier: 'tutorial',
     size: '4x4',
-    sha256: '015ef55ffd1b9ce68603d9814280a76eb20802fc71d19d5193a518d1fa1729db',
+    sha256: 'd274259813f4c70c0a9ea323e2d2236086af272bf8c1070d46642a2aafc093a1',
     text: '''
 case book-cat-01-02
 title The Missing Kitten in the Garage
 setting home_cat
-area A Hall
+area A Garden
 area B Garage
-area C Garden
-kind p block plant
+area C Kitchen
+kind e sit tree
 kind a sit car
-kind h block hedge
+kind n block corner counter
+climb n
 grid Home 4 4
-A.. A.. A.. A..
-A.. Ap. B.. B..
-Ch2 Ap. Ba1 Ba1
-Ch2 C.. C.. C..
-person A Adam m
-person B Ben m
+B.. A.. Ae. C..
+Ba1 B.. C.. Cn2
+Ba1 C.. Cn2 Cn2
+B.. B.. C.. C..
+person A Anna f
+person B Bea f
 person C Carl m
 silent V Vicky f
-clue A is col 2
-clue B is col 4
-clue B is in A
-clue C is on a
-solution A=1:4:2 B=1:1:4 C=1:3:3 V=1:2:1
+clue A is in B
+clue A is row 4
+clue B is beside n
+clue C is beside a
+clue C is row 2
+extra B is col 4
+solution A=1:4:1 B=1:1:4 C=1:2:2 V=1:3:3
 ''',
   ),
   FrozenBookCase(
@@ -78,32 +81,32 @@ solution A=1:4:2 B=1:1:4 C=1:3:3 V=1:2:1
     id: 'book-cat-01-03',
     tier: 'tutorial',
     size: '4x4',
-    sha256: 'a5fa3cea4fdd8cffcc1897c7a776d6f16847b8027998efe1e3d4eaec5b8f463d',
+    sha256: '9ecafb9c0fa3559f6421b5ad8b755c2b0f2fcdfbbe2aa93d8213b5d88855e619',
     text: '''
 case book-cat-01-03
-title The Missing Fish in the Bedroom
+title The Missing Fish in the Hall
 setting home_cat
-area A Bedroom
-area B Living Room
-area C Bathroom
+area A Garage
+area B Hall
+area C Bedroom
+kind a sit car
+kind p block plant
 kind b sit bed
-kind g sit long sofa
-kind r sit rug
-kind z block bathtub
 grid Home 4 4
-Bg2 Bg2 Bg2 B..
-Br. B.. B.. B..
-C.. Cz3 A.. Ab1
-C.. Cz3 A.. Ab1
-person A Adam m
-person B Bea f
-person C Cora f
-silent V Vanda f
-clue A is on b
-clue B is beside z
-clue B is row 3
-clue C is beside r
-solution A=1:4:4 B=1:3:1 C=1:2:2 V=1:1:3
+A.. A.. Aa1 A..
+A.. A.. Aa1 C..
+B.. Bp. Cb2 C..
+B.. B.. Cb2 C..
+person A Anna f
+person B Ben m
+person C Carl m
+silent V Victor m
+clue A is row 4
+clue A is beside p
+clue B is on a
+clue B is row 1
+clue C is beside b
+solution A=1:4:2 B=1:1:3 C=1:3:4 V=1:2:1
 ''',
   ),
   FrozenBookCase(
@@ -111,33 +114,33 @@ solution A=1:4:4 B=1:3:1 C=1:2:2 V=1:1:3
     id: 'book-cat-01-04',
     tier: 'tutorial',
     size: '4x4',
-    sha256: '6034b353b5446b6309f53763983c85996fb2ec5182240e2f8f745f653144cb87',
+    sha256: '6589f00205d1cc848c5890d331f0f7bca8bc9db5d6c64e1a8fc7422d6e89d9c5',
     text: '''
 case book-cat-01-04
-title The Missing Ball of Wool in the Bathroom
+title The Lost Ball of Wool in the Garden
 setting home_cat
-area A Garage
-area B Bathroom
+area A Living Room
+area B Hall
 area C Garden
-kind a sit car
-kind z block bathtub
+kind f sit corner sofa
+kind r sit rug
+kind o block bookcase
 kind p block plant
+climb o
 grid Home 4 4
-A.. B.. Bz2 B..
-Aa1 B.. Bz2 C..
-Aa1 A.. A.. C..
-A.. A.. A.. Cp.
+B.. B.. Cp. C..
+A.. B.. Bo2 Bo2
+A.. A.. Af1 B..
+A.. Ar. Af1 Af1
 person A Adam m
 person B Bea f
 person C Carl m
 silent V Victor m
-clue A is in B
-clue B is in C
-clue B is row 2
-clue C is beside a
-extra A is col 2
-extra C is col 1
-solution A=1:1:2 B=1:2:4 C=1:4:1 V=1:3:3
+clue A is in C
+clue B is beside o
+clue C is beside r
+clue C is col 1
+solution A=1:1:4 B=1:2:2 C=1:4:1 V=1:3:3
 ''',
   ),
   FrozenBookCase(
@@ -145,39 +148,39 @@ solution A=1:1:2 B=1:2:4 C=1:4:1 V=1:3:3
     id: 'book-cat-01-05',
     tier: 'easy',
     size: '5x5',
-    sha256: '0ee08376c7a681e6f6801e978d1b61e4b4f6c8265e2aa83113e71e14210178b6',
+    sha256: '1512ab0f7685e58b7ec6384250c58925979f2bdf540d38b9fa9f5a4de2235be7',
     text: '''
 case book-cat-01-05
-title The Missing Toy Bird in the Living Room
+title The Missing Toy Bird in the Garden
 setting home_cat
-area A Hall
-area B Living Room
-area C Bathroom
+area A Bathroom
+area B Garden
+area C Living Room
 area D Bedroom
-kind 8 block cardboard box
-kind g sit long sofa
-kind r sit rug
 kind z block bathtub
+kind p block plant
+kind f sit corner sofa
+kind r sit rug
 kind b sit bed
-climb 8
 grid Home 5 5
-B.. Br. Bg1 Bg1 Bg1
-D.. B.. B.. B.. B..
-Db3 Db3 D.. B.. B..
-Cz2 D.. D.. A.. A..
-Cz2 C.. C.. A.. A8.
+C.. Cf2 Cf2 D.. D..
+Cr. Cf2 C.. D.. D..
+C.. C.. C.. Db3 Db3
+A.. Az1 C.. Bp. B..
+A.. Az1 A.. B.. B..
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dan m
+person D Dana f
 silent V Vanda f
-clue A is on 8
-clue B is on r
-clue C is beside g
+clue A is in A
+clue B is beside b
+clue B is col 5
+clue C is on f
 clue C is col 3
-clue D is in D
-extra D is col 1
-solution A=1:5:5 B=1:1:2 C=1:2:3 D=1:3:1 V=1:4:4
+clue D is beside p
+extra A is col 1
+solution A=1:4:1 B=1:2:5 C=1:1:3 D=1:5:4 V=1:3:2
 ''',
   ),
   FrozenBookCase(
@@ -185,40 +188,40 @@ solution A=1:5:5 B=1:1:2 C=1:2:3 D=1:3:1 V=1:4:4
     id: 'book-cat-01-06',
     tier: 'easy',
     size: '5x5',
-    sha256: '0cbe261ef8a972c2482fd33f812d17b02ab4ff4ada3ef113a1e1f01f2924fc90',
+    sha256: '6a81253414ecc7c7d19d10445972cb19e2d94ebe32465d080a5d39fae856e20b',
     text: '''
 case book-cat-01-06
-title The Missing Collar Bell in the Garden
+title The Missing Collar Bell in the Hall
 setting home_cat
-area A Garden
-area B Bedroom
-area C Bathroom
-area D Kitchen
-kind p block plant
+area A Bedroom
+area B Bathroom
+area C Hall
+area D Garden
 kind b sit bed
 kind z block bathtub
-kind r sit rug
-kind k block kitchen worktop
-climb k
+kind 8 block cardboard box
+kind p block plant
+kind h block hedge
+climb 8
 grid Home 5 5
-B.. B.. Bb1 C.. C..
-B.. B.. Bb1 C.. Ap.
-B.. C.. Cr. C.. A..
-Cz2 Cz2 C.. C.. A..
-C.. D.. D.. Dk3 Dk3
+B.. Dh3 Dp. D.. D..
+Bz2 Dh3 D.. D.. D..
+Bz2 B.. D.. Ab1 A..
+B.. B.. A.. Ab1 A..
+C.. C.. C.. C8. A..
 person A Adam m
 person B Ben m
 person C Carl m
 person D Dan m
-silent V Vince m
+silent V Vanda f
 clue A is beside z
-clue B is on k
-clue C is row 4
-clue C is in A
-clue D is corner
-extra A is beside r
-extra D is col 1
-solution A=1:3:2 B=1:5:4 C=1:4:5 D=1:1:1 V=1:2:3
+clue A is row 4
+clue B is in B
+clue C is in C
+clue D is col 4
+clue D is beside p
+extra B is col 2
+solution A=1:4:1 B=1:3:2 C=1:5:3 D=1:1:4 V=1:2:5
 ''',
   ),
   FrozenBookCase(
@@ -226,44 +229,46 @@ solution A=1:3:2 B=1:5:4 C=1:4:5 D=1:1:1 V=1:2:3
     id: 'book-cat-01-07',
     tier: 'easy',
     size: '6x6',
-    sha256: '9e368434b7a24daa08fdfe4773abb008f97a6b81610c8f66dd0d9f396d9b87ca',
+    sha256: '64c48f888c67b0fc195fbaff9e9caac528a3817a111ac0a95a23ee284cea57ec',
     text: '''
 case book-cat-01-07
 title The Missing Feather Toy in the Garden
 setting home_cat
 area A Garden
-area B Garage
-area C Living Room
+area B Hall
+area C Bedroom
 area D Bathroom
-area E Bedroom
-kind h block hedge
-kind a sit car
-kind f sit corner sofa
-kind r sit rug
-kind z block bathtub
+area E Garage
+kind p block plant
+kind o block bookcase
 kind b sit bed
+kind z block bathtub
+kind a sit car
+kind 9 block tool bench
+climb o 9
 grid Home 6 6
-E.. E.. A.. A.. Ah1 Ah1
-Eb5 C.. Cf3 A.. A.. A..
-Eb5 Cf3 Cf3 Cr. C.. C..
-C.. C.. Cr. C.. C.. C..
-C.. C.. B.. Ba2 Ba2 C..
-Dz4 Dz4 D.. D.. B.. B..
+B.. B.. A.. A.. D.. Dz3
+B.. Bo1 Ap. D.. D.. Dz3
+B.. Bo1 E.. E.. E.. D..
+C.. C.. E.. E.. E.. E95
+Cb2 Cb2 E.. E.. E.. E95
+C.. C.. E.. Ea4 Ea4 E..
 person A Anna f
 person B Bea f
 person C Cora f
-person D Dan m
-person E Eva f
-silent V Vera f
-clue A is in A
+person D Dana f
+person E Eli m
+silent V Vicky f
+clue A is beside a
 clue B is corner
-clue C is beside a
-clue D is beside b
-clue E is col 4
-clue E is beside r
-extra A is beside h
-extra A is row 2
-solution A=1:2:5 B=1:6:6 C=1:5:3 D=1:1:1 E=1:4:4 V=1:3:2
+clue C is on a
+clue C is col 5
+clue D is on 9
+clue E is col 3
+extra A is row 5
+extra B is col 1
+extra E is in E
+solution A=1:5:4 B=1:1:1 C=1:6:5 D=1:4:6 E=1:3:3 V=1:2:2
 ''',
   ),
   FrozenBookCase(
@@ -271,46 +276,45 @@ solution A=1:2:5 B=1:6:6 C=1:5:3 D=1:1:1 E=1:4:4 V=1:3:2
     id: 'book-cat-01-08',
     tier: 'easy',
     size: '6x6',
-    sha256: 'fe5227a560544614f62e6f7ea500d78b2bca3dfcacecb6e14e7afbff1b35e8f0',
+    sha256: 'cef34e3a0d52124954b924b30793323c4aa4b7af204a50f098cf778c1d748230',
     text: '''
 case book-cat-01-08
-title The Missing Cat Treat Bag in the Bedroom
+title The Missing Cat Treat Bag in the Garden
 setting home_cat
-area A Bedroom
-area B Garage
+area A Kitchen
+area B Hall
 area C Garden
-area D Kitchen
-area E Hall
-kind b sit bed
-kind a sit car
-kind 2 block flower bed
-kind p block plant
+area D Living Room
+area E Bathroom
 kind k block kitchen worktop
-kind o block bookcase
-climb k o
+kind r sit rug
+kind p block plant
+kind d sit sofa
+kind z block bathtub
+climb k
 grid Home 6 6
-E.. E.. E.. E.. A.. A..
-Eo5 Eo5 E.. E.. Ab1 Ab1
-B.. B.. C.. C.. C.. C23
-Ba2 B.. C.. C.. C23 C23
-Ba2 C.. C.. C.. D.. D..
-B.. Cp. C.. D.. Dk4 Dk4
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eli m
-silent V Vera f
-clue A is col 5
-clue A is beside k
-clue B is beside 2
-clue C is beside a
-clue D is beside o
-clue D is col 3
-clue E is in D
-extra C is col 1
-extra E is on k
-solution A=1:5:5 B=1:4:4 C=1:3:1 D=1:2:3 E=1:6:6 V=1:1:2
+A.. A.. A.. Ak1 Ak1 D..
+A.. E.. E.. E.. Dr. Dd3
+A.. Ez4 Ez4 D.. D.. Dd3
+C.. B.. D.. D.. D.. D..
+C.. B.. Br. D.. D.. D..
+Cp. B.. Dd2 Dd2 Dr. D..
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dan m
+person E Eva f
+silent V Vince m
+clue A is in D
+clue B is row 3
+clue C is beside d
+clue C is col 4
+clue D is on r
+clue E is beside r
+clue E is on d
+extra A is row 4
+extra D is col 5
+solution A=1:4:3 B=1:3:1 C=1:5:4 D=1:6:5 E=1:2:6 V=1:1:2
 ''',
   ),
   FrozenBookCase(
@@ -318,51 +322,45 @@ solution A=1:5:5 B=1:4:4 C=1:3:1 D=1:2:3 E=1:6:6 V=1:1:2
     id: 'book-cat-01-09',
     tier: 'normal',
     size: '6x6',
-    sha256: 'e6771c91f10a12237797471bcb7ff1cb572aa70fe68d10303c4c5151cd6e33d8',
+    sha256: '0d3a550be07cf1f236ac8f30e79d68070c629b1c7fe0bfeb7cbbc29182df0447',
     text: '''
 case book-cat-01-09
-title The Lost Sardine Tin in the Living Room
+title The Lost Sardine Tin in the Garage
 setting home_cat
-area A Garage
-area B Living Room
-area C Bathroom
-area D Bedroom
-area E Garden
-kind a sit car
-kind d sit sofa
-kind r sit rug
-kind z block bathtub
-kind v block vanity unit
+area A Bedroom
+area B Hall
+area C Garden
+area D Bathroom
+area E Garage
 kind b sit bed
+kind r sit rug
 kind p block plant
-climb v
+kind e sit tree
+kind z block bathtub
+kind a sit car
 grid Home 6 6
-D.. Db5 Db5 C.. C.. Cr.
-D.. E.. C.. C.. C.. Br.
-E.. Ep. C.. C.. C.. Bd2
-A.. C.. Cz3 Cr. B.. Bd2
-A.. C.. Cz3 C.. B.. B..
-A.. Aa1 Aa1 Cv4 Cv4 C..
+E.. D.. Dz2 Dz2 C.. C..
+Ea3 D.. D.. D.. C.. Cp.
+Ea3 E.. D.. C.. C.. C..
+E.. A.. A.. Ar. Ce. C..
+Ab1 Ab1 A.. A.. C.. Cp.
+Bp. B.. A.. A.. A.. C..
+open Home 1 3 N window
+open Home 6 4 S window
+open Home 6 2 S window
 person A Anna f
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dana f
-person E Eli m
+person E Eva f
 silent V Victor m
-clue A offset D * -3
-clue B is line row v
-clue C dir A 1 -1
-clue D only beside r
-clue E is not in C
-clue E is line col r
-extra A is col 2
-extra A is line col a
-extra B is line col b
-extra C is col 1
-extra C is line row d
-extra D is line col v
-extra E is line row z
-solution A=1:2:2 B=1:6:3 C=1:3:1 D=1:1:5 E=1:5:6 V=1:4:4
+clue A is front window
+clue B is on a
+clue C only on b
+clue D is on e
+clue E is line row p
+extra E only beside z
+solution A=1:6:4 B=1:3:1 C=1:5:2 D=1:4:5 E=1:2:3 V=1:1:6
 ''',
   ),
   FrozenBookCase(
@@ -370,51 +368,50 @@ solution A=1:2:2 B=1:6:3 C=1:3:1 D=1:1:5 E=1:5:6 V=1:4:4
     id: 'book-cat-01-10',
     tier: 'normal',
     size: '6x6',
-    sha256: 'ce1b9cecb7eed31dc56eeab2aea371b52f0bf93a4454b11f72f32b435eaddd7e',
+    sha256: '9bb7b773c8a38a3e05f271f103fe0a28e093c07a959a6ca5fff1a311af175a2f',
     text: '''
 case book-cat-01-10
-title The Missing Sock in the Kitchen
+title The Missing Sock in the Hall
 setting home_cat
-area A Hall
-area B Kitchen
-area C Garden
-area D Bedroom
-area E Living Room
-kind 8 block cardboard box
-kind k block kitchen worktop
-kind h block hedge
-kind b sit bed
-kind d sit sofa
+area A Garden
+area B Bathroom
+area C Living Room
+area D Hall
+area E Kitchen
+kind e sit tree
+kind z block bathtub
+kind f sit corner sofa
 kind r sit rug
-climb 8 k
+kind o block bookcase
+kind k block kitchen worktop
+kind x block food bowl
+climb o k
 grid Home 6 6
-D.. Db3 Db3 C.. C.. C..
-D.. D.. D.. Ch2 Ch2 C..
-D.. D.. D.. E.. E.. Er.
-B.. B.. A8. A.. A.. Ed4
-B.. Bk1 A.. A8. A.. Ed4
-B.. Bk1 A.. A.. A.. E..
-person A Adam m
-person B Ben m
-person C Carl m
+E.. Ex. C.. Co3 C.. C..
+E.. E.. C.. Co3 C.. C..
+E.. Ek4 Ek4 Cf2 A.. Ae.
+B.. E.. E.. Cf2 Cf2 C..
+B.. Bz1 E.. Cr. C.. C..
+B.. Bz1 D.. Dr. C.. C..
+person A Anna f
+person B Bea f
+person C Cora f
 person D Dan m
 person E Eva f
-silent V Viola f
-clue A is border
-clue B is in C
-clue C alone
-clue D dir B 0 1
-clue D is beside 8
-clue E offset C 3 *
-clue E only beside k
-extra A is row 2
-extra B is line row b
-extra B is beside h
-extra C is in D
-extra C is col 2
-extra D is line row d
-extra E is line row k
-solution A=1:2:6 B=1:1:4 C=1:3:2 D=1:5:5 E=1:6:1 V=1:4:3
+silent V Victor m
+clue A dir E 1 0
+clue A only beside x
+clue B is col 4
+clue C only on f
+clue D with B
+clue E is not beside z
+extra B is beside f
+extra C is row 4
+extra D is col 6
+extra D is in C
+extra E only beside o
+extra E is line col k
+solution A=1:2:2 B=1:5:4 C=1:4:5 D=1:6:6 E=1:1:3 V=1:3:1
 ''',
   ),
   FrozenBookCase(
@@ -1558,6 +1555,53 @@ solution A=1:3:5 B=1:6:3 C=1:1:6 D=1:4:1 E=1:5:2 V=1:2:4
   ),
   FrozenBookCase(
     number: 36,
+    id: 'book-cat-04-36',
+    tier: 'easy',
+    size: '6x6',
+    sha256: '60b1b39022b1c2ca40028d985da28bf5cfc3297b5b08889e95a2815ad3db08be',
+    text: '''
+case book-cat-04-36
+title The Secret Collar Bell in the Street
+setting city
+area A Street
+area B Park
+area C Bank
+area D Shop
+area E Square
+kind m block lamp
+kind e sit tree
+kind y block bank teller counter
+kind z block safe
+kind d block clothes rack
+kind w block flower bed
+climb y z
+grid City 6 6
+E.. E.. E.. A.. Am. Be.
+Ew4 Ew4 E.. D.. D.. B..
+E.. Ew4 E.. Dd3 Dd3 D..
+C.. C.. C.. C.. D.. D..
+C.. Cy2 C.. Cy1 C.. C..
+C.. Cy2 Cz. Cy1 C.. C..
+person A Anna f
+person B Ben m
+person C Carl m
+person D Dana f
+person E Eva f
+silent V Vlad m
+clue A is col 1
+clue A is beside y
+clue B is in C
+clue C is beside m
+clue D is col 5
+clue E is on y
+clue E is row 5
+extra B is col 3
+extra D is beside d
+solution A=1:6:1 B=1:4:3 C=1:1:4 D=1:2:5 E=1:5:2 V=1:3:6
+''',
+  ),
+  FrozenBookCase(
+    number: 37,
     id: 'book-cat-04-37',
     tier: 'normal',
     size: '6x6',
@@ -1602,56 +1646,6 @@ extra A is on y
 extra C is line row y
 extra E is not border
 solution A=1:3:5 B=1:5:4 C=1:4:1 D=1:6:2 E=1:2:3 V=1:1:6
-''',
-  ),
-  FrozenBookCase(
-    number: 37,
-    id: 'book-cat-04-38',
-    tier: 'normal',
-    size: '6x6',
-    sha256: 'dee7aa5458ad134583c9c83213dbebf393697e8f9a4929025b487ce1d5155350',
-    text: '''
-case book-cat-04-38
-title The Secret Cat Treat Bag in the Cafe
-setting city
-area A Bank
-area B Square
-area C Cafe
-area D Shop
-area E Street
-kind y block bank teller counter
-kind h block hedge
-kind t block table
-kind c sit chair
-kind d block clothes rack
-kind s block shelf
-kind m block lamp
-climb y t s
-grid City 6 6
-Ct. Ay1 A.. B.. B.. B..
-Cc. Ay1 B.. B.. Bh2 Bh2
-C.. A.. D.. D.. Bh2 B..
-C.. A.. D.. D.. E.. E..
-D.. Ds. D.. D.. E.. E..
-Ds. D.. Dd3 Dd3 E.. Em.
-open City 2 1 W window
-open City 1 2 N window
-open City 6 4 S window
-person A Adam m
-person B Ben m
-person C Carl m
-person D Dana f
-person E Eli m
-silent V Vicky f
-clue A is front window
-clue B is row 4
-clue C is beside s
-clue D only on y
-clue E with C
-extra B is in E
-extra C is beside d
-extra E is row 3
-solution A=1:2:1 B=1:4:6 C=1:5:3 D=1:1:2 E=1:3:4 V=1:6:5
 ''',
   ),
   FrozenBookCase(
@@ -1768,49 +1762,52 @@ solution A=1:1:2 B=1:3:1 C=1:5:3 D=1:6:5 E=1:7:6 F=1:2:4 V=1:4:7
   ),
   FrozenBookCase(
     number: 40,
-    id: 'book-cat-04-36',
-    tier: 'easy',
+    id: 'book-cat-04-38',
+    tier: 'normal',
     size: '6x6',
-    sha256: '60b1b39022b1c2ca40028d985da28bf5cfc3297b5b08889e95a2815ad3db08be',
+    sha256: 'dee7aa5458ad134583c9c83213dbebf393697e8f9a4929025b487ce1d5155350',
     text: '''
-case book-cat-04-36
-title The Secret Collar Bell in the Street
+case book-cat-04-38
+title The Secret Cat Treat Bag in the Cafe
 setting city
-area A Street
-area B Park
-area C Bank
+area A Bank
+area B Square
+area C Cafe
 area D Shop
-area E Square
-kind m block lamp
-kind e sit tree
+area E Street
 kind y block bank teller counter
-kind z block safe
+kind h block hedge
+kind t block table
+kind c sit chair
 kind d block clothes rack
-kind w block flower bed
-climb y z
+kind s block shelf
+kind m block lamp
+climb y t s
 grid City 6 6
-E.. E.. E.. A.. Am. Be.
-Ew4 Ew4 E.. D.. D.. B..
-E.. Ew4 E.. Dd3 Dd3 D..
-C.. C.. C.. C.. D.. D..
-C.. Cy2 C.. Cy1 C.. C..
-C.. Cy2 Cz. Cy1 C.. C..
-person A Anna f
+Ct. Ay1 A.. B.. B.. B..
+Cc. Ay1 B.. B.. Bh2 Bh2
+C.. A.. D.. D.. Bh2 B..
+C.. A.. D.. D.. E.. E..
+D.. Ds. D.. D.. E.. E..
+Ds. D.. Dd3 Dd3 E.. Em.
+open City 2 1 W window
+open City 1 2 N window
+open City 6 4 S window
+person A Adam m
 person B Ben m
 person C Carl m
 person D Dana f
-person E Eva f
-silent V Vlad m
-clue A is col 1
-clue A is beside y
-clue B is in C
-clue C is beside m
-clue D is col 5
-clue E is on y
-clue E is row 5
-extra B is col 3
-extra D is beside d
-solution A=1:6:1 B=1:4:3 C=1:1:4 D=1:2:5 E=1:5:2 V=1:3:6
+person E Eli m
+silent V Vicky f
+clue A is front window
+clue B is row 4
+clue C is beside s
+clue D only on y
+clue E with C
+extra B is in E
+extra C is beside d
+extra E is row 3
+solution A=1:2:1 B=1:4:6 C=1:5:3 D=1:1:2 E=1:3:4 V=1:6:5
 ''',
   ),
   FrozenBookCase(
@@ -1860,52 +1857,6 @@ solution A=1:5:3 B=1:6:6 C=1:4:5 D=1:1:1 E=1:2:4 V=1:3:2
   ),
   FrozenBookCase(
     number: 42,
-    id: 'book-cat-05-44',
-    tier: 'easy',
-    size: '6x6',
-    sha256: '97d938b8b94f1480b0ee9f1279d41aa4fdfe48f5bade0dd4240166a641416cda',
-    text: '''
-case book-cat-05-44
-title The Forgotten Ball of Wool in the Hall
-setting school
-area A Yard
-area B Hall
-area C Library
-area D Gym
-area E Classroom
-kind n sit bench
-kind q block bookshelf
-kind v block volleyball net
-kind s block ball basket
-kind d block desk
-kind c sit chair
-climb q d
-grid School 6 6
-E.. Ed. Dv1 D.. Ds. D..
-E.. Ec. Dv1 D.. D.. D..
-D.. D.. Dv1 D.. A.. An.
-D.. D.. D.. D.. C.. C..
-B.. Cq. Cq. C.. C.. C..
-B.. Bq. B.. B.. Bq. B..
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eva f
-silent V Val m
-clue A is beside n
-clue B is beside d
-clue C is col 3
-clue D is in D
-clue D is col 2
-clue E is in C
-clue E is col 6
-extra C is beside q
-solution A=1:3:5 B=1:1:1 C=1:6:3 D=1:4:2 E=1:5:6 V=1:2:4
-''',
-  ),
-  FrozenBookCase(
-    number: 43,
     id: 'book-cat-05-42',
     tier: 'easy',
     size: '6x6',
@@ -1952,7 +1903,7 @@ solution A=1:4:1 B=1:5:6 C=1:6:3 D=1:3:4 E=1:2:2 V=1:1:5
 ''',
   ),
   FrozenBookCase(
-    number: 44,
+    number: 43,
     id: 'book-cat-05-43',
     tier: 'easy',
     size: '6x6',
@@ -1998,55 +1949,53 @@ solution A=1:2:2 B=1:3:6 C=1:5:1 D=1:4:5 E=1:6:4 V=1:1:3
 ''',
   ),
   FrozenBookCase(
-    number: 45,
-    id: 'book-cat-05-45',
+    number: 44,
+    id: 'book-cat-05-44',
     tier: 'easy',
     size: '6x6',
-    sha256: '813f7e89113237d73a347489457ad841740a07860242bcb9ad20ee5a973600d7',
+    sha256: '97d938b8b94f1480b0ee9f1279d41aa4fdfe48f5bade0dd4240166a641416cda',
     text: '''
-case book-cat-05-45
-title The Forgotten Toy Bird in the Gym
+case book-cat-05-44
+title The Forgotten Ball of Wool in the Hall
 setting school
-area A Hall
-area B Classroom
+area A Yard
+area B Hall
 area C Library
 area D Gym
-area E Yard
+area E Classroom
+kind n sit bench
 kind q block bookshelf
-kind k block blackboard
+kind v block volleyball net
+kind s block ball basket
 kind d block desk
 kind c sit chair
-kind o block bookcase
-kind m sit mat
-kind i block bin
-climb q d o
+climb q d
 grid School 6 6
-B.. E.. Ei. E.. Ei. D..
-B.. B.. E.. D.. D.. D..
-A.. B.. B.. Dm. D.. C..
-A.. B.. Bk1 Bk1 D.. C..
-A.. Bc. Bd. C.. C.. Co2
-Aq. B.. B.. B.. C.. Co2
-person A Anna f
+E.. Ed. Dv1 D.. Ds. D..
+E.. Ec. Dv1 D.. D.. D..
+D.. D.. Dv1 D.. A.. An.
+D.. D.. D.. D.. C.. C..
+B.. Cq. Cq. C.. C.. C..
+B.. Bq. B.. B.. Bq. B..
+person A Adam m
 person B Bea f
 person C Carl m
 person D Dan m
 person E Eva f
-silent V Victor m
-clue A is in B
-clue B is beside k
+silent V Val m
+clue A is beside n
+clue B is beside d
 clue C is col 3
-clue C is in E
-clue D is on m
-clue E is corner
-extra A is col 1
-extra B is beside c
-extra E is row 6
-solution A=1:1:1 B=1:4:2 C=1:2:3 D=1:3:4 E=1:6:6 V=1:5:5
+clue D is in D
+clue D is col 2
+clue E is in C
+clue E is col 6
+extra C is beside q
+solution A=1:3:5 B=1:1:1 C=1:6:3 D=1:4:2 E=1:5:6 V=1:2:4
 ''',
   ),
   FrozenBookCase(
-    number: 46,
+    number: 45,
     id: 'book-cat-05-46',
     tier: 'normal',
     size: '6x6',
@@ -2096,7 +2045,7 @@ solution A=1:3:1 B=1:4:6 C=1:1:3 D=1:2:5 E=1:6:4 V=1:5:2
 ''',
   ),
   FrozenBookCase(
-    number: 47,
+    number: 46,
     id: 'book-cat-05-47',
     tier: 'normal',
     size: '7x7',
@@ -2153,7 +2102,7 @@ solution A=1:5:3 B=1:3:2 C=1:2:1 D=1:6:6 E=1:1:4 F=1:4:7 V=1:7:5
 ''',
   ),
   FrozenBookCase(
-    number: 48,
+    number: 47,
     id: 'book-cat-05-48',
     tier: 'normal',
     size: '7x7',
@@ -2211,7 +2160,7 @@ solution A=1:4:4 B=1:2:7 C=1:1:2 D=1:5:3 E=1:6:5 F=1:7:1 V=1:3:6
 ''',
   ),
   FrozenBookCase(
-    number: 49,
+    number: 48,
     id: 'book-cat-05-49',
     tier: 'normal',
     size: '7x7',
@@ -2267,7 +2216,7 @@ solution A=1:1:5 B=1:2:3 C=1:7:1 D=1:4:7 E=1:5:4 F=1:6:6 V=1:3:2
 ''',
   ),
   FrozenBookCase(
-    number: 50,
+    number: 49,
     id: 'book-cat-05-50',
     tier: 'hard',
     size: '7x7',
@@ -2324,6 +2273,54 @@ extra D is in D|E
 extra D is in C|D
 extra F is in A|B
 solution A=1:4:4 B=1:1:5 C=1:6:1 D=1:7:7 E=1:3:6 F=1:2:3 V=1:5:2
+''',
+  ),
+  FrozenBookCase(
+    number: 50,
+    id: 'book-cat-05-45',
+    tier: 'easy',
+    size: '6x6',
+    sha256: '813f7e89113237d73a347489457ad841740a07860242bcb9ad20ee5a973600d7',
+    text: '''
+case book-cat-05-45
+title The Forgotten Toy Bird in the Gym
+setting school
+area A Hall
+area B Classroom
+area C Library
+area D Gym
+area E Yard
+kind q block bookshelf
+kind k block blackboard
+kind d block desk
+kind c sit chair
+kind o block bookcase
+kind m sit mat
+kind i block bin
+climb q d o
+grid School 6 6
+B.. E.. Ei. E.. Ei. D..
+B.. B.. E.. D.. D.. D..
+A.. B.. B.. Dm. D.. C..
+A.. B.. Bk1 Bk1 D.. C..
+A.. Bc. Bd. C.. C.. Co2
+Aq. B.. B.. B.. C.. Co2
+person A Anna f
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eva f
+silent V Victor m
+clue A is in B
+clue B is beside k
+clue C is col 3
+clue C is in E
+clue D is on m
+clue E is corner
+extra A is col 1
+extra B is beside c
+extra E is row 6
+solution A=1:1:1 B=1:4:2 C=1:2:3 D=1:3:4 E=1:6:6 V=1:5:5
 ''',
   ),
   FrozenBookCase(
@@ -2514,54 +2511,6 @@ solution A=1:6:2 B=1:5:5 C=1:4:4 D=1:1:1 E=1:2:3 V=1:3:6
   ),
   FrozenBookCase(
     number: 55,
-    id: 'book-cat-06-56',
-    tier: 'normal',
-    size: '6x6',
-    sha256: 'ed1ff9d3775ddb67b818ff75efc249b2b817d28be29a1f0e8c2f3919abd44c6c',
-    text: '''
-case book-cat-06-56
-title The Old Collar Bell in the Bridge
-setting ship
-area A Deck
-area B Cabin
-area C Hold
-area D Bridge
-area E Bow
-kind k block crate
-kind b sit bed
-kind l sit barrel
-kind m block cargo net
-kind x block ship wheel
-kind y sit deckchair
-climb k
-grid Ship 6 6
-D.. E.. Bb1 Bb1 B.. B..
-Dx. Ey. B.. B.. B.. B..
-C.. E.. E.. E.. E.. Ey.
-C.. C.. C.. C.. C.. C..
-C.. Cl. C.. Cl. C.. C..
-A.. Ak. C.. Cm2 Cm2 Cm2
-person A Anna f
-person B Ben m
-person C Cora f
-person D Dan m
-person E Eva f
-silent V Vanda f
-clue A is on y
-clue B offset A * -2
-clue B is beside m
-clue C dir D 0 -1
-clue D is areacorner
-clue E only on b
-extra B is line col b
-extra C is col 1
-extra C is in C
-extra D is in A
-solution A=1:3:6 B=1:5:4 C=1:4:1 D=1:6:2 E=1:1:3 V=1:2:5
-''',
-  ),
-  FrozenBookCase(
-    number: 56,
     id: 'book-cat-06-55',
     tier: 'normal',
     size: '6x6',
@@ -2610,7 +2559,7 @@ solution A=1:4:2 B=1:3:4 C=1:5:3 D=1:2:5 E=1:6:1 V=1:1:6
 ''',
   ),
   FrozenBookCase(
-    number: 57,
+    number: 56,
     id: 'book-cat-06-57',
     tier: 'normal',
     size: '7x7',
@@ -2672,7 +2621,7 @@ solution A=1:5:4 B=1:1:3 C=1:4:7 D=1:7:2 E=1:6:6 F=1:3:5 V=1:2:1
 ''',
   ),
   FrozenBookCase(
-    number: 58,
+    number: 57,
     id: 'book-cat-06-58',
     tier: 'normal',
     size: '7x7',
@@ -2729,7 +2678,7 @@ solution A=1:3:2 B=1:7:4 C=1:2:5 D=1:5:7 E=1:4:3 F=1:6:6 V=1:1:1
 ''',
   ),
   FrozenBookCase(
-    number: 59,
+    number: 58,
     id: 'book-cat-06-59',
     tier: 'hard',
     size: '7x7',
@@ -2794,7 +2743,7 @@ solution A=1:2:7 B=1:3:1 C=1:4:2 D=1:6:5 E=1:1:6 F=1:7:3 V=1:5:4
 ''',
   ),
   FrozenBookCase(
-    number: 60,
+    number: 59,
     id: 'book-cat-06-60',
     tier: 'hard',
     size: '7x7',
@@ -2848,6 +2797,54 @@ extra D is in E
 extra E is line row y
 extra F is col 7
 solution A=1:4:6 B=1:3:5 C=1:2:2 D=1:6:4 E=1:7:1 F=1:5:7 V=1:1:3
+''',
+  ),
+  FrozenBookCase(
+    number: 60,
+    id: 'book-cat-06-56',
+    tier: 'normal',
+    size: '6x6',
+    sha256: 'ed1ff9d3775ddb67b818ff75efc249b2b817d28be29a1f0e8c2f3919abd44c6c',
+    text: '''
+case book-cat-06-56
+title The Old Collar Bell in the Bridge
+setting ship
+area A Deck
+area B Cabin
+area C Hold
+area D Bridge
+area E Bow
+kind k block crate
+kind b sit bed
+kind l sit barrel
+kind m block cargo net
+kind x block ship wheel
+kind y sit deckchair
+climb k
+grid Ship 6 6
+D.. E.. Bb1 Bb1 B.. B..
+Dx. Ey. B.. B.. B.. B..
+C.. E.. E.. E.. E.. Ey.
+C.. C.. C.. C.. C.. C..
+C.. Cl. C.. Cl. C.. C..
+A.. Ak. C.. Cm2 Cm2 Cm2
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dan m
+person E Eva f
+silent V Vanda f
+clue A is on y
+clue B offset A * -2
+clue B is beside m
+clue C dir D 0 -1
+clue D is areacorner
+clue E only on b
+extra B is line col b
+extra C is col 1
+extra C is in C
+extra D is in A
+solution A=1:3:6 B=1:5:4 C=1:4:1 D=1:6:2 E=1:1:3 V=1:2:5
 ''',
   ),
   FrozenBookCase(
@@ -2993,6 +2990,55 @@ solution A=1:1:1 B=1:4:2 C=1:2:3 D=1:6:4 E=1:3:6 V=1:5:5
   ),
   FrozenBookCase(
     number: 64,
+    id: 'book-cat-07-64',
+    tier: 'easy',
+    size: '6x6',
+    sha256: '2a93c6d77026446c65e39a6c025de32c98725520f0936f83ae5c8e66832ae98b',
+    text: '''
+case book-cat-07-64
+title The Little Ball of Wool in the Pier
+setting beach
+area A Pier
+area B Sand
+area C Sea
+area D Rocks
+area E Cafe
+closed C
+kind 3 sit deckchair
+kind i sit picnic blanket
+kind p block palm
+kind k sit rock
+kind x sit big rock
+kind w sit towel
+kind t block table
+kind c sit chair
+climb t
+grid Beach 6 6
+A3. A.. B.. B.. B.. Ec.
+C.. Ck. B.. B.. Bp. Et.
+C.. C.. B.. B.. B.. B..
+C.. Ck. Bi1 Bi1 B.. Dx2
+D.. D.. D.. D.. D.. Dx2
+D.. D.. D.. D.. D.. Dw.
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dana f
+person E Eli m
+silent V Vlad m
+clue A is on t
+clue B is in C
+clue C is beside p
+clue D is corner
+clue E is beside i
+clue E is col 3
+extra C is col 5
+extra D is in D
+solution A=1:2:6 B=1:4:2 C=1:1:5 D=1:6:1 E=1:3:3 V=1:5:4
+''',
+  ),
+  FrozenBookCase(
+    number: 65,
     id: 'book-cat-07-65',
     tier: 'normal',
     size: '6x6',
@@ -3045,7 +3091,7 @@ solution A=1:1:5 B=1:3:2 C=1:5:4 D=1:6:3 E=1:2:1 V=1:4:6
 ''',
   ),
   FrozenBookCase(
-    number: 65,
+    number: 66,
     id: 'book-cat-07-66',
     tier: 'normal',
     size: '6x6',
@@ -3098,7 +3144,7 @@ solution A=1:2:1 B=1:5:5 C=1:3:3 D=1:4:4 E=1:6:6 V=1:1:2
 ''',
   ),
   FrozenBookCase(
-    number: 66,
+    number: 67,
     id: 'book-cat-07-67',
     tier: 'normal',
     size: '7x7',
@@ -3155,7 +3201,7 @@ solution A=1:3:7 B=1:5:3 C=1:6:2 D=1:4:1 E=1:2:4 F=1:1:6 V=1:7:5
 ''',
   ),
   FrozenBookCase(
-    number: 67,
+    number: 68,
     id: 'book-cat-07-68',
     tier: 'normal',
     size: '7x7',
@@ -3213,7 +3259,7 @@ solution A=1:6:7 B=1:5:5 C=1:2:1 D=1:7:2 E=1:1:6 F=1:4:4 V=1:3:3
 ''',
   ),
   FrozenBookCase(
-    number: 68,
+    number: 69,
     id: 'book-cat-07-69',
     tier: 'hard',
     size: '7x7',
@@ -3271,7 +3317,7 @@ solution A=1:7:7 B=1:6:3 C=1:3:1 D=1:4:2 E=1:1:4 F=1:2:5 V=1:5:6
 ''',
   ),
   FrozenBookCase(
-    number: 69,
+    number: 70,
     id: 'book-cat-07-70',
     tier: 'hard',
     size: '8x8',
@@ -3330,55 +3376,6 @@ extra C is line col 0
 extra D is in A|C
 extra F only on f
 solution A=1:7:5 B=1:1:8 C=1:2:1 D=1:8:2 E=1:4:4 F=1:3:3 G=1:6:6 V=1:5:7
-''',
-  ),
-  FrozenBookCase(
-    number: 70,
-    id: 'book-cat-07-64',
-    tier: 'easy',
-    size: '6x6',
-    sha256: '2a93c6d77026446c65e39a6c025de32c98725520f0936f83ae5c8e66832ae98b',
-    text: '''
-case book-cat-07-64
-title The Little Ball of Wool in the Pier
-setting beach
-area A Pier
-area B Sand
-area C Sea
-area D Rocks
-area E Cafe
-closed C
-kind 3 sit deckchair
-kind i sit picnic blanket
-kind p block palm
-kind k sit rock
-kind x sit big rock
-kind w sit towel
-kind t block table
-kind c sit chair
-climb t
-grid Beach 6 6
-A3. A.. B.. B.. B.. Ec.
-C.. Ck. B.. B.. Bp. Et.
-C.. C.. B.. B.. B.. B..
-C.. Ck. Bi1 Bi1 B.. Dx2
-D.. D.. D.. D.. D.. Dx2
-D.. D.. D.. D.. D.. Dw.
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eli m
-silent V Vlad m
-clue A is on t
-clue B is in C
-clue C is beside p
-clue D is corner
-clue E is beside i
-clue E is col 3
-extra C is col 5
-extra D is in D
-solution A=1:2:6 B=1:4:2 C=1:1:5 D=1:6:1 E=1:3:3 V=1:5:4
 ''',
   ),
   FrozenBookCase(
@@ -3478,6 +3475,52 @@ solution A=1:1:4 B=1:5:6 C=1:6:3 D=1:2:5 E=1:3:1 V=1:4:2
   ),
   FrozenBookCase(
     number: 73,
+    id: 'book-cat-08-73',
+    tier: 'easy',
+    size: '6x6',
+    sha256: '05830274cd1214240d5e0cf922b7efcb7a142a89234dcc955022bf837f53faa8',
+    text: '''
+case book-cat-08-73
+title The Curious Fish in the Flower Rows
+setting flowers
+area A Flower Rows
+area B Potting Shed
+area C Tea Garden
+area D Tulip Beds
+area E Greenhouse
+kind f block planter
+kind q block long table
+kind h sit chair
+kind g block flower bed
+kind p block plant
+climb q
+grid Flower_Market 6 6
+D.. D.. D.. D.. D.. D..
+D.. D.. D.. Dg4 Dg4 D..
+B.. B.. D.. Dg4 A.. A..
+B.. B.. E.. Cq3 A.. Af1
+B.. B.. Ep. Cq3 A.. Af1
+Bf2 Bf2 C.. Ch. C.. C..
+person A Anna f
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eli m
+silent V Val m
+clue A is beside f
+clue A is col 2
+clue B is col 4
+clue C is beside h
+clue D is in A
+clue E is row 3
+clue E is in B
+extra C is row 6
+extra D is col 5
+solution A=1:5:2 B=1:1:4 C=1:6:3 D=1:4:5 E=1:3:1 V=1:2:6
+''',
+  ),
+  FrozenBookCase(
+    number: 74,
     id: 'book-cat-08-74',
     tier: 'normal',
     size: '6x6',
@@ -3529,7 +3572,7 @@ solution A=1:5:2 B=1:6:6 C=1:3:1 D=1:1:4 E=1:4:3 V=1:2:5
 ''',
   ),
   FrozenBookCase(
-    number: 74,
+    number: 75,
     id: 'book-cat-08-75',
     tier: 'normal',
     size: '7x7',
@@ -3585,7 +3628,7 @@ solution A=1:2:5 B=1:4:2 C=1:6:3 D=1:7:6 E=1:1:1 F=1:5:4 V=1:3:7
 ''',
   ),
   FrozenBookCase(
-    number: 75,
+    number: 76,
     id: 'book-cat-08-76',
     tier: 'normal',
     size: '7x7',
@@ -3642,7 +3685,7 @@ solution A=1:1:2 B=1:6:5 C=1:4:3 D=1:7:1 E=1:3:7 F=1:5:4 V=1:2:6
 ''',
   ),
   FrozenBookCase(
-    number: 76,
+    number: 77,
     id: 'book-cat-08-77',
     tier: 'normal',
     size: '7x7',
@@ -3702,7 +3745,7 @@ solution A=1:2:1 B=1:6:7 C=1:7:4 D=1:3:5 E=1:1:6 F=1:5:3 V=1:4:2
 ''',
   ),
   FrozenBookCase(
-    number: 77,
+    number: 78,
     id: 'book-cat-08-78',
     tier: 'hard',
     size: '7x7',
@@ -3761,7 +3804,7 @@ solution A=1:3:5 B=1:1:3 C=1:7:2 D=1:2:6 E=1:5:4 F=1:4:1 V=1:6:7
 ''',
   ),
   FrozenBookCase(
-    number: 78,
+    number: 79,
     id: 'book-cat-08-79',
     tier: 'hard',
     size: '7x7',
@@ -3817,7 +3860,7 @@ solution A=1:7:1 B=1:4:2 C=1:2:7 D=1:5:5 E=1:1:4 F=1:3:3 V=1:6:6
 ''',
   ),
   FrozenBookCase(
-    number: 79,
+    number: 80,
     id: 'book-cat-08-80',
     tier: 'hard',
     size: '8x8',
@@ -3879,52 +3922,6 @@ extra F is col 8
 extra G only beside p
 extra G is in F|G
 solution A=1:7:1 B=1:5:2 C=1:3:3 D=1:4:4 E=1:8:6 F=1:6:8 G=1:1:7 V=1:2:5
-''',
-  ),
-  FrozenBookCase(
-    number: 80,
-    id: 'book-cat-08-73',
-    tier: 'easy',
-    size: '6x6',
-    sha256: '05830274cd1214240d5e0cf922b7efcb7a142a89234dcc955022bf837f53faa8',
-    text: '''
-case book-cat-08-73
-title The Curious Fish in the Flower Rows
-setting flowers
-area A Flower Rows
-area B Potting Shed
-area C Tea Garden
-area D Tulip Beds
-area E Greenhouse
-kind f block planter
-kind q block long table
-kind h sit chair
-kind g block flower bed
-kind p block plant
-climb q
-grid Flower_Market 6 6
-D.. D.. D.. D.. D.. D..
-D.. D.. D.. Dg4 Dg4 D..
-B.. B.. D.. Dg4 A.. A..
-B.. B.. E.. Cq3 A.. Af1
-B.. B.. Ep. Cq3 A.. Af1
-Bf2 Bf2 C.. Ch. C.. C..
-person A Anna f
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eli m
-silent V Val m
-clue A is beside f
-clue A is col 2
-clue B is col 4
-clue C is beside h
-clue D is in A
-clue E is row 3
-clue E is in B
-extra C is row 6
-extra D is col 5
-solution A=1:5:2 B=1:1:4 C=1:6:3 D=1:4:5 E=1:3:1 V=1:2:6
 ''',
   ),
   FrozenBookCase(
@@ -4021,48 +4018,50 @@ solution A=1:4:5 B=1:1:1 C=1:3:6 D=1:6:3 E=1:2:2 V=1:5:4
   ),
   FrozenBookCase(
     number: 83,
-    id: 'book-cat-09-84',
-    tier: 'normal',
+    id: 'book-cat-09-83',
+    tier: 'easy',
     size: '6x6',
-    sha256: '504e487910d3a57ac690e8581e979937a87c6d4c27903ed5d9cd314afca9be10',
+    sha256: '9e92e4545c2382320b618ec00b72ecce56168ae41e7fa4a8e7e6f78f1d9d2287',
     text: '''
-case book-cat-09-84
-title The Curious Ball of Wool in the Bakery
+case book-cat-09-83
+title The Mysterious Fish in the Kiosk Corner
 setting paris
-area A Plaza
-area B Kiosk Corner
-area C Terrace
+area A Bakery
+area B Terrace
+area C Bistro
 area D Boulevard
-area E Bakery
-kind e sit statue
-kind k block kiosk
-kind u block umbrella
+area E Kiosk Corner
+kind v block counter
+kind 5 block bread rack
+kind 0 block planter
+kind h sit chair
+kind a block table
 kind t sit tree
-kind x block corner counter
-climb k x
+kind k block kiosk
+kind o block hedge
+climb v a k
 grid Paris 6 6
-A.. A.. D.. B.. B.. Bk.
-A.. A.. Dt. B.. C.. B..
-A.. A.. D.. D.. C.. C..
-A.. A.. Dt. E.. C.. C..
-Ae. Ex1 Ex1 E.. Cu. Cu.
-E.. Ex1 E.. E.. C.. C..
-open Paris 6 4 S window
-person A Anna f
-person B Ben m
-person C Carl m
+C.. Bh. B.. B02 B02 B..
+C.. B.. B.. A.. A.. B..
+C.. Ch. B.. E.. A.. A..
+C.. Ca. E.. Ek. A.. Av1
+Dt. E.. E.. A.. A.. Av1
+D.. Eo3 Eo3 E.. A.. A5.
+person A Adam m
+person B Bea f
+person C Cora f
 person D Dan m
-person E Eli m
-silent V Vicky f
-clue A only beside u
-clue B only beside t
-clue C is beside k
-clue D is front window
-clue E dir B -1 0
-clue E is not border
-extra A is line row t
-extra E is in A
-solution A=1:4:6 B=1:3:3 C=1:1:5 D=1:6:4 E=1:2:2 V=1:5:1
+person E Eva f
+silent V Vera f
+clue A is beside k
+clue B is in A
+clue C is on t
+clue D is beside h
+clue E is col 3
+clue E is in E
+extra B is beside 5
+extra D is in B
+solution A=1:3:4 B=1:6:5 C=1:5:1 D=1:2:2 E=1:4:3 V=1:1:6
 ''',
   ),
   FrozenBookCase(
@@ -4432,50 +4431,48 @@ solution A=1:8:3 B=1:3:8 C=1:7:4 D=1:1:6 E=1:5:5 F=1:2:7 G=1:4:2 V=1:6:1
   ),
   FrozenBookCase(
     number: 90,
-    id: 'book-cat-09-83',
-    tier: 'easy',
+    id: 'book-cat-09-84',
+    tier: 'normal',
     size: '6x6',
-    sha256: '9e92e4545c2382320b618ec00b72ecce56168ae41e7fa4a8e7e6f78f1d9d2287',
+    sha256: '504e487910d3a57ac690e8581e979937a87c6d4c27903ed5d9cd314afca9be10',
     text: '''
-case book-cat-09-83
-title The Mysterious Fish in the Kiosk Corner
+case book-cat-09-84
+title The Curious Ball of Wool in the Bakery
 setting paris
-area A Bakery
-area B Terrace
-area C Bistro
+area A Plaza
+area B Kiosk Corner
+area C Terrace
 area D Boulevard
-area E Kiosk Corner
-kind v block counter
-kind 5 block bread rack
-kind 0 block planter
-kind h sit chair
-kind a block table
-kind t sit tree
+area E Bakery
+kind e sit statue
 kind k block kiosk
-kind o block hedge
-climb v a k
+kind u block umbrella
+kind t sit tree
+kind x block corner counter
+climb k x
 grid Paris 6 6
-C.. Bh. B.. B02 B02 B..
-C.. B.. B.. A.. A.. B..
-C.. Ch. B.. E.. A.. A..
-C.. Ca. E.. Ek. A.. Av1
-Dt. E.. E.. A.. A.. Av1
-D.. Eo3 Eo3 E.. A.. A5.
-person A Adam m
-person B Bea f
-person C Cora f
+A.. A.. D.. B.. B.. Bk.
+A.. A.. Dt. B.. C.. B..
+A.. A.. D.. D.. C.. C..
+A.. A.. Dt. E.. C.. C..
+Ae. Ex1 Ex1 E.. Cu. Cu.
+E.. Ex1 E.. E.. C.. C..
+open Paris 6 4 S window
+person A Anna f
+person B Ben m
+person C Carl m
 person D Dan m
-person E Eva f
-silent V Vera f
-clue A is beside k
-clue B is in A
-clue C is on t
-clue D is beside h
-clue E is col 3
-clue E is in E
-extra B is beside 5
-extra D is in B
-solution A=1:3:4 B=1:6:5 C=1:5:1 D=1:2:2 E=1:4:3 V=1:1:6
+person E Eli m
+silent V Vicky f
+clue A only beside u
+clue B only beside t
+clue C is beside k
+clue D is front window
+clue E dir B -1 0
+clue E is not border
+extra A is line row t
+extra E is in A
+solution A=1:4:6 B=1:3:3 C=1:1:5 D=1:6:4 E=1:2:2 V=1:5:1
 ''',
   ),
   FrozenBookCase(
@@ -4483,44 +4480,46 @@ solution A=1:3:4 B=1:6:5 C=1:5:1 D=1:2:2 E=1:4:3 V=1:1:6
     id: 'book-cat-10-91',
     tier: 'easy',
     size: '6x6',
-    sha256: '6536bd85fe5fdda474a21f76e8bc545afa6bddf5c8e4baa7a23a3df6f4c90be9',
+    sha256: '3be2dd766810742734d50ffed13ee0ff9056178853eb613bbc7e6feb0c3de3d7',
     text: '''
 case book-cat-10-91
 title The Mysterious Mouse in the Courtyard
 setting flats
-area A Courtyard
-area B Roof Terrace
-area C Laundry
-area D Stairwell
-area E Bedroom
-kind n sit bench
-kind u sit sunbed
-kind w block washer
-kind 3 block clothes rack
+area A Roof Terrace
+area B Living Room
+area C Courtyard
+area D Laundry
+area E Stairwell
+kind c sit chair
+kind o sit corner sofa
 kind r sit rug
-kind e sit bed
+kind 6 block hedge
+kind w block washer
+kind p block plant
 climb w
 grid Apartment_Building 6 6
-C31 C31 C.. Ee2 E.. A..
-C.. C.. E.. Ee2 E.. An.
-C.. C.. Bu. B.. D.. D..
-Cw. B.. Bu. B.. D.. Dr.
-C.. B.. B.. B.. B.. B..
-B.. B.. B.. B.. B.. B..
+E.. Ep. E.. E.. B.. B..
+A.. E.. E.. A.. B.. B..
+Ac. A.. A.. Ac. B.. Br.
+C.. C.. C.. C62 B.. Bo1
+D.. D.. C.. C62 Bo1 Bo1
+D.. Dw. C.. C.. C.. C..
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dana f
 person E Eli m
 silent V Vera f
-clue A is row 1
-clue A is beside e
-clue B is in B
-clue B is col 2
-clue C is on r
-clue D is beside w
-clue E is on u
-solution A=1:1:5 B=1:6:2 C=1:4:6 D=1:5:1 E=1:3:3 V=1:2:4
+clue A is beside w
+clue B is col 4
+clue C is in E
+clue D is in C
+clue D is col 2
+clue E is corner
+extra B is in A
+extra C is col 3
+extra E is row 1
+solution A=1:6:1 B=1:3:4 C=1:2:3 D=1:4:2 E=1:1:6 V=1:5:5
 ''',
   ),
   FrozenBookCase(
@@ -4528,45 +4527,47 @@ solution A=1:1:5 B=1:6:2 C=1:4:6 D=1:5:1 E=1:3:3 V=1:2:4
     id: 'book-cat-10-92',
     tier: 'easy',
     size: '6x6',
-    sha256: 'e523c7bee301c244fa9b9365393dea5336c21293741af771bc66956615ec9e8d',
+    sha256: '6ccbff8137033d33532376b95f5ebec752aec35aaa79a1ea5cb32a721a900157',
     text: '''
 case book-cat-10-92
 title The Mysterious Kitten in the Courtyard
 setting flats
-area A Roof Terrace
-area B Stairwell
-area C Laundry
+area A Stairwell
+area B Living Room
+area C Courtyard
 area D Cellar
-area E Courtyard
+area E Bedroom
 kind p block plant
-kind b block bicycle
-kind w block washer
-kind 3 block clothes rack
-kind z block wardrobe
-kind a sit tree
-climb w z
+kind q sit long sofa
+kind r sit rug
+kind t block table
+kind i block bin
+kind h block shelf
+kind e sit bed
+climb t h
 grid Apartment_Building 6 6
-C.. C31 C31 C.. C.. Ea.
-Cw. C.. D.. Dz2 Dz2 E..
-C.. B.. B.. A.. D.. E..
-Bb. B.. B.. A.. E.. E..
-B.. B.. B.. Ap. E.. Ea.
-B.. Bb. B.. E.. E.. E..
-person A Adam m
+Ap. A.. A.. A.. B.. B..
+A.. A.. A.. B.. B.. B..
+Dh. Ap. B.. Br. B.. B..
+D.. B.. Bq1 Bq1 Bq1 Bt.
+E.. E.. E.. Ee2 C.. C..
+E.. E.. E.. Ee2 C.. Ci.
+person A Anna f
 person B Bea f
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eva f
-silent V Vera f
-clue A is row 4
-clue A is in E
-clue B is on a
-clue C is on w
-clue D is beside 3
-clue E is col 2
-extra D is row 1
-extra E is in B
-solution A=1:4:5 B=1:5:6 C=1:2:1 D=1:1:4 E=1:3:2 V=1:6:3
+silent V Vince m
+clue A is corner
+clue B is in B
+clue C is beside r
+clue C is row 2
+clue D is in A
+clue D is col 3
+clue E is col 6
+clue E is beside q
+extra B is row 3
+solution A=1:6:1 B=1:3:5 C=1:2:4 D=1:1:3 E=1:4:6 V=1:5:2
 ''',
   ),
   FrozenBookCase(
@@ -4574,56 +4575,56 @@ solution A=1:4:5 B=1:5:6 C=1:2:1 D=1:1:4 E=1:3:2 V=1:6:3
     id: 'book-cat-10-93',
     tier: 'normal',
     size: '7x7',
-    sha256: 'c28036b85923866f027e563868c666ef247f72d33d3da3d3a5c33db247531382',
+    sha256: 'eb769a23eea2e879d566df9d224d94aeceb69d60f6f0617e9269217f5f3e8754',
     text: '''
 case book-cat-10-93
 title The Peculiar Fish in the Laundry
 setting flats
-area A Bedroom
-area B Courtyard
-area C Laundry
-area D Roof Terrace
-area E Stairwell
-area F Living Room
-kind e sit bed
-kind n sit bench
+area A Laundry
+area B Roof Terrace
+area C Living Room
+area D Courtyard
+area E Bedroom
+area F Cellar
 kind w block washer
-kind 3 block clothes rack
-kind z block wardrobe
 kind u sit sunbed
-kind j sit steps
-kind s sit sofa
+kind q sit long sofa
 kind r sit rug
-climb w z
+kind k block scratching post
+kind b block bicycle
+kind e sit bed
+kind y sit cat bed
+kind 8 block ladder
+climb w
 grid Apartment_Building 7 7
-B.. B.. E.. E.. C.. C.. C..
-Bn. B.. E.. E.. C.. C.. Cz3
-Ej4 Ej4 Ej4 C.. C.. C32 Cz3
-E.. E.. Cw. C.. C.. C32 A..
-F.. E.. C.. C.. C.. A.. A..
-F.. Fs5 C.. C.. D.. Ae1 A..
-Fr. Fs5 F.. C.. Du. Ae1 A..
+F.. F.. C.. C.. Cq1 C.. C..
+F83 F.. C.. C.. Cq1 C.. C..
+F83 F.. F.. C.. Cq1 C.. Ck.
+F83 F.. F.. C.. Cr. C.. C..
+Bu. B.. A.. E.. Ee2 Ee2 E..
+D.. D.. Aw. E.. E.. E.. Ey.
+Db. Db. D.. E.. E.. E.. E..
 person A Adam m
-person B Bea f
+person B Ben m
 person C Carl m
-person D Dan m
-person E Eva f
+person D Dana f
+person E Eli m
 person F Faye f
-silent V Vince m
-clue A is beside 3
-clue B only on z
-clue C offset B 3 *
-clue C is in A
-clue D alone
-clue D is line col w
-clue E is line row r
-clue F is line row w
-extra A is line row z
-extra C is areacorner
-extra D is line col j
-extra E is in F
-extra F is in C
-solution A=1:3:5 B=1:2:7 C=1:5:6 D=1:1:3 E=1:7:2 F=1:4:4 V=1:6:1
+silent V Victor m
+clue A offset F * -1
+clue A is line col r
+clue B offset A -2 *
+clue C is beside k
+clue C is row 2
+clue D is line row y
+clue E is in A
+clue F with D
+extra A is line row 8
+extra B is line col u
+extra D is in E
+extra F is border
+extra F is line col e
+solution A=1:3:5 B=1:1:1 C=1:2:7 D=1:6:4 E=1:5:3 F=1:7:6 V=1:4:2
 ''',
   ),
   FrozenBookCase(
@@ -4631,55 +4632,57 @@ solution A=1:3:5 B=1:2:7 C=1:5:6 D=1:1:3 E=1:7:2 F=1:4:4 V=1:6:1
     id: 'book-cat-10-94',
     tier: 'normal',
     size: '7x7',
-    sha256: '21215a68e3d861b8bb8136f65aabf60e6647793ce7d1a6a9ee8885c0f7b13b39',
+    sha256: '1acdc9080fc6bb679312668e717c80c1dc995bfc5cde5f47c83a92c41c8fceed',
     text: '''
 case book-cat-10-94
 title The Mysterious Ball of Wool in the Cellar
 setting flats
-area A Roof Terrace
-area B Stairwell
-area C Bedroom
+area A Stairwell
+area B Laundry
+area C Living Room
 area D Cellar
-area E Laundry
+area E Roof Terrace
 area F Courtyard
-kind 4 block planter
 kind p block plant
+kind w block washer
+kind o sit corner sofa
+kind r sit rug
+kind l sit barrel
 kind g sit long bench
 kind b block bicycle
-kind e sit bed
-kind d block crate
-kind w block washer
-kind 7 block flower bed
-climb d w
+kind 4 block planter
+climb w
 grid Apartment_Building 7 7
-E.. Ew. E.. A.. A.. F.. F74
-Ce3 E.. Dd. A.. A.. F74 F74
-Ce3 E.. D.. A.. A.. F.. F..
-C.. C.. C.. A.. A.. F.. F..
-Ap. C.. A.. A.. A.. B.. B..
-Ap. C.. Ag2 Ag2 Ag2 B.. B..
-A41 A41 A.. A.. A.. Bb. B..
-person A Anna f
-person B Bea f
+B.. B.. Bw. B.. C.. A.. A..
+B.. B.. B.. Dl. C.. A.. Ap.
+F.. F.. F.. D.. C.. C.. C..
+F.. F.. F.. Co1 Cr. C.. C..
+F.. Fb. F.. Co1 Co1 C.. C..
+F43 F43 F.. E.. E.. E.. E..
+E.. E.. Eg2 Eg2 Eg2 E.. E..
+person A Adam m
+person B Ben m
 person C Carl m
 person D Dana f
 person E Eva f
 person F Finn m
-silent V Vince m
-clue A only beside d
-clue B is not beside b
-clue C is row 2
-clue D dir B -1 -1
-clue D is col 4
-clue E is in A
-clue E is not beside g
-clue F is on w
-extra B is line col b
-extra B is areacorner
-extra C is line col 4
-extra D is line col g
-extra E is not border
-solution A=1:3:3 B=1:5:6 C=1:2:1 D=1:4:4 E=1:6:5 F=1:1:2 V=1:7:7
+silent V Val m
+clue A is in B
+clue B dir D 0 1
+clue B is beside 4
+clue C is not border
+clue C is line row o
+clue D offset B -3 *
+clue D is border
+clue E only beside b
+clue F is in E
+extra A is areacorner
+extra A is beside w
+extra C is col 6
+extra D is in F
+extra E is line col 4
+extra F is line col p
+solution A=1:1:4 B=1:6:3 C=1:5:6 D=1:3:1 E=1:4:2 F=1:7:7 V=1:2:5
 ''',
   ),
   FrozenBookCase(
@@ -4687,52 +4690,56 @@ solution A=1:3:3 B=1:5:6 C=1:2:1 D=1:4:4 E=1:6:5 F=1:1:2 V=1:7:7
     id: 'book-cat-10-95',
     tier: 'normal',
     size: '7x7',
-    sha256: '7f9586645636a09ae760f07bd42505a8615cda916b6e079b7ebf204fc676faff',
+    sha256: 'fdf580fd5b20a6b4f52f70832eb527bdf542281d103f0b1092345c5cff372942',
     text: '''
 case book-cat-10-95
 title The Mysterious Toy Bird in the Stairwell
 setting flats
-area A Roof Terrace
-area B Living Room
-area C Cellar
-area D Courtyard
-area E Stairwell
-area F Bedroom
-kind 4 block planter
-kind u sit sunbed
-kind s sit sofa
+area A Living Room
+area B Bedroom
+area C Laundry
+area D Cellar
+area E Roof Terrace
+area F Stairwell
+kind o sit corner sofa
 kind r sit rug
-kind 9 sit log pile
-kind b block bicycle
+kind t block table
+kind k block scratching post
 kind e sit bed
+kind w block washer
+kind d block crate
+kind p block plant
+kind g sit long bench
+climb t w d
 grid Apartment_Building 7 7
-D.. Db. F.. Fe4 B.. B.. Bs2
-Eb. D.. D.. Fe4 B.. Br. Bs2
-E.. D.. Db. F.. Au. B.. A..
-E.. E.. Eb. F.. A.. A.. A..
-E.. E.. A.. A41 A41 A.. A..
-C.. C.. C.. C93 C93 C93 C..
-C.. C.. C.. C.. C.. C.. C..
-person A Adam m
+A.. A.. A.. A.. A.. A.. A..
+Ao1 Ao1 A.. A.. At. F.. Fg3
+Ar. Ao1 At. F.. F.. F.. Fg3
+B.. A.. Ak. A.. F.. F.. Fg3
+B.. A.. A.. A.. E.. E.. Ep.
+Be2 Be2 E.. E.. E.. E.. Ep.
+B.. B.. B.. Dd. D.. C.. Cw.
+person A Anna f
 person B Bea f
 person C Carl m
 person D Dana f
-person E Eli m
+person E Eva f
 person F Faye f
-silent V Vanda f
-clue A offset D -3 *
-clue A is line col s
-clue B dir E 0 -1
-clue C is on e
-clue D is beside 9
-clue E is in E
-clue E only beside b
-clue F is on r
-extra A is line row b
-extra B is areacorner
-extra B is col 1
-extra D is line row 9
-solution A=1:3:7 B=1:5:1 C=1:1:4 D=1:6:3 E=1:4:2 F=1:2:6 V=1:7:5
+silent V Vicky f
+clue A dir B -1 0
+clue A is in E
+clue B offset D 2 *
+clue B is col 1
+clue C is line col t
+clue D is beside g
+clue E is on g
+clue E is row 2
+clue F is on d
+extra A is col 5
+extra B is line col r
+extra C is in A
+extra C is border
+solution A=1:5:5 B=1:6:1 C=1:1:3 D=1:4:6 E=1:2:7 F=1:7:4 V=1:3:2
 ''',
   ),
   FrozenBookCase(
@@ -4740,61 +4747,54 @@ solution A=1:3:7 B=1:5:1 C=1:1:4 D=1:6:3 E=1:4:2 F=1:2:6 V=1:7:5
     id: 'book-cat-10-96',
     tier: 'normal',
     size: '7x7',
-    sha256: '577a5e92c90b3e39a77d45d30ab5fa16f0f4ae4c5996443671eb3de092ed5109',
+    sha256: '2b77b713ef3419d162fa860ae404c325c66ac93f326866e1a0ba5916973ac80c',
     text: '''
 case book-cat-10-96
 title The Mysterious Collar Bell in the Bedroom
 setting flats
-area A Living Room
-area B Bedroom
-area C Stairwell
-area D Laundry
-area E Cellar
-area F Courtyard
-kind s sit sofa
-kind r sit rug
-kind e sit bed
-kind y sit cat bed
-kind b block bicycle
+area A Laundry
+area B Stairwell
+area C Cellar
+area D Roof Terrace
+area E Courtyard
+area F Bedroom
 kind w block washer
-kind z block wardrobe
-kind 1 sit basket
-kind 9 sit log pile
+kind r sit rug
+kind 8 block ladder
+kind h block shelf
+kind u sit sunbed
 kind n sit bench
-climb w z
+kind 4 block planter
+kind e sit bed
+climb w h
 grid Apartment_Building 7 7
-E.. E.. E.. E.. E.. B.. B..
-F.. E94 E94 E94 B.. B.. Be2
-Fn. F.. F.. B.. B.. B.. Be2
-F.. F.. Fn. By. D.. D.. D..
-Ar. As1 Cb. C.. D.. Dz3 D..
-A.. As1 C.. Cb. D1. Dz3 Dw.
-A.. A.. C.. C.. C.. D.. D..
-open Apartment_Building 1 4 N window
-open Apartment_Building 1 6 N window
-open Apartment_Building 7 1 W window
-person A Anna f
-person B Ben m
+E.. E.. E42 Du. D.. D.. Du.
+E.. E.. E42 D.. D.. D.. D..
+E.. E.. E.. E.. C.. C.. C..
+E.. E.. En. C.. C81 C81 C81
+Fe3 C.. Ch. C.. C.. C.. C..
+Fe3 F.. F.. C.. C.. Aw. A..
+F.. F.. F.. B.. Br. A.. A..
+person A Adam m
+person B Bea f
 person C Carl m
-person D Dana f
-person E Eli m
+person D Dan m
+person E Eva f
 person F Faye f
 silent V Vlad m
-clue A is not border
-clue B dir C 0 1
-clue B only beside 1
-clue C is row 2
-clue D is line col s
-clue E dir C -1 -1
-clue E is front window
-clue F is beside n
-extra A is line row e
-extra A is line col b
-extra C is in B
-extra D is border
-extra E is row 1
-extra F is line col r
-solution A=1:3:3 B=1:6:6 C=1:2:5 D=1:7:2 E=1:1:4 F=1:4:1 V=1:5:7
+clue A is beside 4
+clue B with F
+clue C offset F * -3
+clue C is beside r
+clue D is line col r
+clue E is beside e
+clue F is row 2
+extra A is not border
+extra B is line col 8
+extra B is line row u
+extra D is beside 8
+extra F is beside u
+solution A=1:3:3 B=1:1:6 C=1:7:4 D=1:5:5 E=1:6:2 F=1:2:7 V=1:4:1
 ''',
   ),
   FrozenBookCase(
@@ -4802,62 +4802,55 @@ solution A=1:3:3 B=1:6:6 C=1:2:5 D=1:7:2 E=1:1:4 F=1:4:1 V=1:5:7
     id: 'book-cat-10-97',
     tier: 'normal',
     size: '7x7',
-    sha256: 'df512c9beb857893c1f45b2599128f213964f56e5d0283eceb64e923f02aeba4',
+    sha256: '2440bf9faf097b62789607e2e83c0635afedfc42b96ecbb22329942fa35c8841',
     text: '''
 case book-cat-10-97
-title The Mysterious Feather Toy in the Cellar
+title The Peculiar Feather Toy in the Courtyard
 setting flats
-area A Cellar
-area B Living Room
+area A Bedroom
+area B Stairwell
 area C Laundry
 area D Courtyard
-area E Bedroom
-area F Stairwell
-kind z block wardrobe
-kind d block crate
-kind s sit sofa
+area E Roof Terrace
+area F Cellar
+kind e sit bed
 kind r sit rug
 kind w block washer
-kind 2 block cardboard box
-kind i block bin
-kind e sit bed
-kind y sit cat bed
-kind b block bicycle
-climb z d w 2
+kind a sit tree
+kind n sit bench
+kind 4 block planter
+kind u sit sunbed
+kind 8 block ladder
+climb w
 grid Apartment_Building 7 7
-E.. Ey. Ee3 E.. E.. Di. D..
-E.. E.. Ee3 E.. E.. E.. E..
-A.. A.. Az1 A.. E.. E.. E..
-B.. A.. Az1 Ad. Ee4 Ee4 F..
-B.. B.. A.. A.. C.. F.. Fb.
-B.. C.. C.. C.. C.. C2. C..
-Br. Bs2 Bs2 C.. C2. Cw. C..
-open Apartment_Building 1 1 N window
-open Apartment_Building 3 1 W window
-open Apartment_Building 4 1 W window
+C.. C.. Cw. A.. A.. A.. A..
+C.. C.. C.. A.. Ae1 Ae1 E..
+D.. D.. Da. E.. E.. E.. E42
+D.. D.. D.. Eu. E.. E.. E42
+D.. D.. Da. B.. Br. B.. E..
+D.. D.. F.. F.. F.. F.. F..
+D.. Dn. F.. F.. F83 F83 F83
 person A Anna f
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eli m
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eva f
 person F Finn m
-silent V Vanda f
-clue A is line col e
-clue B offset D -1 *
-clue B is col 4
-clue C offset A 1 *
-clue C is front window
-clue D with E
-clue D is line col z
-clue E is beside w
-clue F is beside b
-extra A is line col 2
-extra A is line row e
-extra B is line col d
-extra C is line row z
-extra D is line col s
-extra E is on 2
-solution A=1:2:6 B=1:5:4 C=1:3:1 D=1:6:3 E=1:7:5 F=1:4:7 V=1:1:2
+silent V Vicky f
+clue A offset F * -1
+clue B only beside 4
+clue B is row 4
+clue C is col 1
+clue D is in F
+clue E is line row w
+clue E with C
+clue F is in E
+clue F dir D -1 1
+extra A only beside r
+extra C is in C
+extra D is line col a
+extra F is line col r
+solution A=1:5:4 B=1:4:6 C=1:2:1 D=1:7:3 E=1:1:2 F=1:3:5 V=1:6:7
 ''',
   ),
   FrozenBookCase(
@@ -4865,57 +4858,55 @@ solution A=1:2:6 B=1:5:4 C=1:3:1 D=1:6:3 E=1:7:5 F=1:4:7 V=1:1:2
     id: 'book-cat-10-98',
     tier: 'hard',
     size: '7x7',
-    sha256: 'd2dfe248891c8601942f7d881c097b738a8bc7dbd3772ff315933ca15ff4d15d',
+    sha256: '0028cf06f6a49c5d57c427f0eedb10248fb006aa264ec2f0e2b514b87488843c',
     text: '''
 case book-cat-10-98
-title The Peculiar Cat Treat Bag in the Bedroom
+title The Mysterious Cat Treat Bag in the Cellar
 setting flats
-area A Cellar
-area B Courtyard
-area C Living Room
-area D Laundry
-area E Bedroom
-area F Roof Terrace
-kind 8 block ladder
-kind b block bicycle
-kind i block bin
-kind s sit sofa
+area A Living Room
+area B Stairwell
+area C Roof Terrace
+area D Bedroom
+area E Laundry
+area F Cellar
+kind o sit corner sofa
 kind r sit rug
-kind w block washer
+kind t block table
+kind p block plant
 kind e sit bed
-kind 4 block planter
-kind u sit sunbed
-climb w
+kind w block washer
+kind 2 block cardboard box
+kind h block shelf
+climb t w 2 h
 grid Apartment_Building 7 7
-Cr. Cs2 Cs2 E.. Ee3 Ee3 E..
-C.. Bb. C.. E.. E.. E.. A81
-B.. B.. C.. E.. A.. A.. A81
-B.. B.. B.. Dw. A.. A.. A81
-Bi. Bb. B.. D.. A.. A.. A..
-B.. F.. F.. F.. F44 F.. F..
-B.. Fu. F.. F.. F44 F.. F..
-open Apartment_Building 5 3 E door
-open Apartment_Building 5 5 W door
-person A Anna f scarf
-person B Bea f hat
-person C Carl m hat,glasses
-person D Dana f glasses,scarf
-person E Eva f hat
-person F Faye f
-silent V Vince m
-clue A is front door
-clue B is col 4
-clue C dir D 0 -1
-clue C is in B
-clue C is areacorner
-clue D is beside s
-clue E is line col s
-clue E is row 3
-clue F is in F
-extra A is in A|D
-extra B is in E
-extra F is line col 8
-solution A=1:5:5 B=1:1:4 C=1:7:1 D=1:2:3 E=1:3:2 F=1:6:7 V=1:4:6
+E.. E.. E2. Cp. C.. A.. A..
+E.. E2. E.. Cp. C.. A.. A..
+Ew. E.. E.. E.. C.. A.. A..
+B.. D.. Fh. F.. C.. A.. A..
+B.. De2 A.. A.. Ao1 A.. At.
+B.. De2 Ar. Ao1 Ao1 A.. A..
+Bp. D.. D.. D.. D.. A.. A..
+person A Adam m glasses
+person B Ben m hat,glasses,scarf
+person C Cora f
+person D Dana f hat,glasses,scarf
+person E Eva f scarf
+person F Finn m hat
+silent V Val m
+clue A dir C 0 1
+clue A is line row o
+clue B is corner
+clue C is in A|E
+clue C is line col o
+clue D is beside p
+clue D is areacorner
+clue E is on e
+clue E is row 6
+clue F is not in B
+extra A is in A
+extra B is in A|C
+extra F is in F
+solution A=1:5:6 B=1:7:7 C=1:3:4 D=1:1:5 E=1:6:2 F=1:4:3 V=1:2:1
 ''',
   ),
   FrozenBookCase(
@@ -4923,61 +4914,65 @@ solution A=1:5:5 B=1:1:4 C=1:7:1 D=1:2:3 E=1:3:2 F=1:6:7 V=1:4:6
     id: 'book-cat-10-99',
     tier: 'hard',
     size: '8x8',
-    sha256: '28c1727e385d50001a7d9ff6b52262f7a565458faeff5cc0cb6e87e7bcee8a25',
+    sha256: 'b9ee04071bd2652658b46c5193fa984b52dfd5e0d883770f72c9ec7c4b2f8d82',
     text: '''
 case book-cat-10-99
 title The Peculiar Sardine Tin in the Cellar
 setting flats
-area A Living Room
-area B Courtyard
+area A Bedroom
+area B Stairwell
 area C Cellar
-area D Roof Terrace
-area E Stairwell
+area D Courtyard
+area E Living Room
 area F Laundry
-area G Bedroom
-kind s sit sofa
-kind r sit rug
-kind 6 block hedge
-kind a sit tree
-kind h block shelf
-kind p block plant
-kind g sit long bench
-kind w block washer
+area G Roof Terrace
 kind e sit bed
-climb h w
+kind p block plant
+kind l sit barrel
+kind d block crate
+kind i block bin
+kind q sit long sofa
+kind r sit rug
+kind w block washer
+kind z block wardrobe
+kind 2 block cardboard box
+kind c sit chair
+climb d w z 2
 grid Apartment_Building 8 8
-C.. C.. B.. B.. B62 B62 A.. Ar.
-C.. Ch. B.. B.. B.. G.. As1 As1
-C.. B.. B.. Ba. G.. G.. G.. G..
-C.. B.. B.. E.. G.. Ge4 Ge4 G..
-F.. F.. E.. E.. Eg3 Eg3 Eg3 E..
-F.. F.. E.. E.. E.. E.. E.. E..
-F.. Fw. Dp. D.. D.. D.. D.. D..
-F.. D.. D.. D.. D.. D.. Dp. D..
-person A Anna f hat,glasses
+Ae1 E.. Eq2 F.. F.. F.. Fz3 F..
+Ae1 A.. Eq2 E.. E.. F.. Fz3 F..
+A.. E.. Eq2 E.. F.. Fw. F.. F..
+A.. E.. Er. E.. D.. F2. B.. F..
+A.. E.. E.. E.. Di. G.. Bp. B..
+A.. E.. E.. C.. D.. G.. B.. B..
+C.. C.. C.. C.. Cl. G.. G.. Bp.
+Cd. Cl. C.. C.. C.. C.. Gc. B..
+person A Adam m hat
 person B Ben m scarf
-person C Carl m hat,glasses
-person D Dana f hat
-person E Eli m
-person F Faye f hat
-person G Gus m
-silent V Viola f
-clue A is on a
-clue B is row 5
-clue B is not beside g
-clue C only on h
-clue C dir D 1 0
-clue D dir F 0 1
-clue D is line col p
-clue E is corner
-clue F is row 7
-clue F is not border
-clue G only on e
-extra B is in B|E
-extra D is in A|D
-extra E is in C|F
-extra F is line row w
-solution A=1:3:4 B=1:5:3 C=1:2:2 D=1:1:7 E=1:8:1 F=1:7:5 G=1:4:6 V=1:6:8
+person C Carl m
+person D Dan m glasses
+person E Eli m hat
+person F Finn m hat,scarf
+person G Gina f hat,glasses
+silent V Vlad m
+clue A is line row e
+clue A is beside q
+clue B dir D 1 0
+clue C dir G -1 -1
+clue C is line row r
+clue D dir F -1 -1
+clue D is row 1
+clue E is beside z
+clue F is row 6
+clue G is beside d
+clue G others scarf 1
+extra B is in C|D
+extra B is col 5
+extra C is in A|D
+extra D is in B|F
+extra E is beside w
+extra F is border
+solution A=1:2:4 B=1:7:5 C=1:4:1 D=1:1:6 E=1:3:7 F=1:6:8 G=1:8:2 V=1:5:3
 ''',
   ),
   FrozenBookCase(
@@ -4985,63 +4980,66 @@ solution A=1:3:4 B=1:5:3 C=1:2:2 D=1:1:7 E=1:8:1 F=1:7:5 G=1:4:6 V=1:6:8
     id: 'book-cat-10-100',
     tier: 'hard',
     size: '8x8',
-    sha256: 'e4e5e3c94ab1d458bb074e31f64d8893ca4c56e42e86f392252db46d567790ab',
+    sha256: 'e6f1c47daa1c23922fb2dbb43c71b3a838e9d676d6fbf99b8c15ad0c30164349',
     text: '''
 case book-cat-10-100
 title The Mysterious Sock in the Cellar
 setting flats
-area A Courtyard
-area B Bedroom
-area C Cellar
-area D Living Room
-area E Laundry
-area F Stairwell
-area G Roof Terrace
-kind 6 block hedge
-kind e sit bed
-kind z block wardrobe
-kind l sit barrel
-kind h block shelf
-kind s sit sofa
-kind r sit rug
+area A Laundry
+area B Stairwell
+area C Roof Terrace
+area D Bedroom
+area E Cellar
+area F Living Room
+area G Courtyard
 kind w block washer
-kind p block plant
 kind g sit long bench
-climb z h w
+kind u sit sunbed
+kind e sit bed
+kind c sit chair
+kind l sit barrel
+kind q sit long sofa
+kind r sit rug
+kind t block table
+kind k block scratching post
+kind i block bin
+climb w t
 grid Apartment_Building 8 8
-G.. Dr. Ds5 Ch. Cz3 A.. A.. A..
-G.. D.. Ds5 C.. Cz3 C.. A61 A61
-G.. G.. G.. G.. C.. C.. A.. A61
-B.. Gg6 G.. C.. C.. C.. A.. A..
-B.. Gg6 Ew. C.. C.. C.. C.. A..
-Be2 Gg6 E.. E.. Cz4 Cz4 C.. C..
-Be2 B.. E.. E.. F.. F.. C.. C..
-B.. B.. E.. E.. Fp. F.. Fp. Cl.
-person A Adam m hat,glasses,scarf
-person B Ben m
-person C Carl m
-person D Dana f hat,glasses
-person E Eli m glasses
-person F Finn m glasses
-person G Gina f
-silent V Vera f
-clue A offset D 3 *
-clue B dir C 1 0
-clue C is in A|D
-clue D only on z
-clue E dir B -1 1
-clue E only beside r
-clue F is beside z
-clue G is beside w
-clue * count 0 on e
-extra A is line col l
-extra B is in B|D
-extra B is areacorner
-extra C is line col p
-extra C is beside 6
-extra D is line row s
-extra F is line row w
-solution A=1:4:8 B=1:8:1 C=1:3:7 D=1:1:5 E=1:2:2 F=1:5:6 G=1:6:3 V=1:7:4
+D.. D.. Dc. E.. D.. D.. Aw. A..
+Bg1 B.. D.. El. D.. D.. D.. A..
+Bg1 B.. D.. D.. D.. De2 De2 A..
+Bg1 F.. Fq3 F.. F.. F.. C.. C..
+B.. B.. Fq3 F.. F.. F.. C.. C..
+B.. F.. Fq3 F.. F.. G.. C.. Cu.
+F.. F.. Fr. F.. G.. G.. Gi. G..
+F.. F.. Fk. Ft. G.. G.. G.. Gi.
+person A Anna f glasses
+person B Ben m hat,scarf
+person C Cora f
+person D Dan m scarf
+person E Eva f hat,scarf
+person F Faye f hat,glasses,scarf
+person G Gina f hat
+silent V Vince m
+clue A with D
+clue A is col 4
+clue B is in D
+clue C only on g
+clue D is row 5
+clue E is beside e
+clue F only beside i
+clue G with F
+clue G is areacorner
+clue * count 1 on q
+clue * count 0 on t
+extra A only beside q
+extra B is line col e
+extra B is col 6
+extra D is in F
+extra E is row 2
+extra F is line col i
+extra G is in D|G
+solution A=1:6:4 B=1:1:6 C=1:4:1 D=1:5:3 E=1:2:7 F=1:7:8 G=1:8:5 V=1:3:2
 ''',
   ),
   FrozenBookCase(
@@ -5096,54 +5094,53 @@ solution A=1:3:4 B=1:2:5 C=1:5:1 D=1:1:2 E=1:6:6 V=1:4:3
     id: 'book-cat-11-103',
     tier: 'normal',
     size: '7x7',
-    sha256: '3c793b9fb110cffe88bbda103cd8962f9b12a43887ea80def4f2f300a1d41dd1',
+    sha256: 'f71965a7a9be632e2c56f2de9a55c4195aeccc2439a361d67f3580c2914cf549',
     text: '''
 case book-cat-11-103
-title The Precious Fish in the Play Room
+title The Precious Fish in the Nap Room
 setting catcafe
-area A Kitchen
+area A Cafe Room
 area B Hall
-area C Cafe Room
-area D Reading Nook
-area E Garden
-area F Play Room
-kind u block corner counter
-kind w block plant
-kind b block table
+area C Garden
+area D Kitchen
+area E Play Room
+area F Nap Room
+kind d block counter
 kind a sit chair
-kind s block bookcase
+kind w block plant
+kind 0 sit tree
+kind v block kitchen worktop
 kind k sit cat tree
-kind i block cardboard box
-climb u b s i
+kind j sit cat bed
+climb d v
 grid Cat_Cafe 7 7
-B.. B.. Bw. Ew. A.. Au1 Au1
-B.. D.. D.. E.. A.. Au1 A..
-Ds2 Ds2 D.. D.. A.. A.. A..
-C.. C.. C.. C.. A.. A.. F..
-Ca. Cb. C.. F.. Fi. F.. F..
-Cb. Ca. C.. F.. F.. F.. F..
-C.. C.. C.. F.. Fk3 Fk3 F..
+C.. C.. C.. Cw. C.. D.. Da.
+C.. C0. C0. C.. C.. D.. Dv2
+Aa. A.. B.. Bw. B.. D.. Dv2
+A.. A.. A.. A.. D.. D.. D..
+A.. A.. A.. A.. Ek3 E.. D..
+Ad1 Ad1 E.. E.. Ek3 F.. F..
+Aa. A.. E.. E.. E.. F.. Fj.
 person A Adam m
-person B Bea f
-person C Cora f
+person B Ben m
+person C Carl m
 person D Dana f
 person E Eli m
 person F Finn m
-silent V Vanda f
-clue A is in C
-clue B is in B
-clue C is row 6
-clue C is line col u
-clue D is on u
-clue E with A
-clue F dir E 1 0
-clue F only on a
-extra A is line row k
-extra B is line row w
-extra D is col 6
-extra E is row 4
-extra E is areacorner
-solution A=1:7:3 B=1:1:2 C=1:6:7 D=1:2:6 E=1:4:4 F=1:5:1 V=1:3:5
+silent V Vlad m
+clue A is beside w
+clue B is beside d
+clue C only on k
+clue D offset A 2 *
+clue D with F
+clue E is line row a
+clue F is on v
+clue F only beside a
+extra A is line col 0
+extra B is row 5
+extra D only beside v
+extra E is in E
+solution A=1:1:3 B=1:5:1 C=1:6:5 D=1:3:6 E=1:7:4 F=1:2:7 V=1:4:2
 ''',
   ),
   FrozenBookCase(
@@ -5151,55 +5148,57 @@ solution A=1:7:3 B=1:1:2 C=1:6:7 D=1:2:6 E=1:4:4 F=1:5:1 V=1:3:5
     id: 'book-cat-11-104',
     tier: 'normal',
     size: '7x7',
-    sha256: '8805e3373c5e864639ca7e71c3238fdb86668001c5786376b2303513a08714da',
+    sha256: 'f454e06fee3ff7a5bd32c83a5bff3cc7c4d79bf49ee597da33b7bc592b7f29a7',
     text: '''
 case book-cat-11-104
 title The Peculiar Ball of Wool in the Cafe Room
 setting catcafe
-area A Hall
+area A Cafe Room
 area B Garden
 area C Nap Room
-area D Cafe Room
-area E Kitchen
-area F Reading Nook
-kind x block clothes rack
-kind 0 sit tree
-kind j sit cat bed
+area D Hall
+area E Reading Nook
+area F Kitchen
 kind b block table
 kind a sit chair
-kind v block kitchen worktop
+kind w block plant
+kind j sit cat bed
+kind n sit rug
+kind x block clothes rack
 kind r block bookshelf
-climb b v r
+kind u block corner counter
+climb b r u
 grid Cat_Cafe 7 7
-D.. D.. D.. Db. D.. B0. B..
-D.. D.. A.. Da. D.. D.. D..
-A.. A.. Ax2 Ax2 D.. D.. D..
-Ax1 Ax1 A.. A.. Da. Db. D..
-A.. A.. A.. Fr. F.. E.. E..
-C.. A.. A.. A.. F.. Ev3 Ev3
-C.. Cj. A.. Fr. F.. F.. F..
+En. E.. En. Er. E.. A.. Aa.
+F.. F.. F.. C.. E.. Er. Ab.
+Fu2 Fu2 F.. C.. C.. E.. E..
+Fu2 F.. B.. C.. Cj. E.. E..
+F.. Bw. B.. C.. Cn. E.. E..
+B.. B.. C.. Cj. Dx1 Dx1 D..
+B.. Bw. C.. Cn. C.. D.. D..
 person A Anna f
-person B Ben m
-person C Cora f
+person B Bea f
+person C Carl m
 person D Dana f
 person E Eli m
 person F Faye f
 silent V Vanda f
-clue A offset E -2 *
-clue A is col 2
-clue B is beside r
-clue B with D
-clue C is line col b
-clue D dir E 1 0
-clue E is on b
-clue F is in D
-extra A is line col j
-extra C is line col a
-extra D is areacorner
-extra D is line row j
-extra F is row 1
-extra F only beside b
-solution A=1:2:2 B=1:5:5 C=1:6:4 D=1:7:7 E=1:4:6 F=1:1:3 V=1:3:1
+clue A dir B 1 1
+clue B offset D * 2
+clue B is line row u
+clue C only beside w
+clue D is not in C
+clue E is beside j
+clue E is areacorner
+clue F is in F
+clue F is line row n
+extra A is line row w
+extra A is line col b
+extra B is line col r
+extra C is not border
+extra D is on r
+extra E is line col n
+solution A=1:7:7 B=1:4:6 C=1:6:2 D=1:1:4 E=1:3:5 F=1:5:1 V=1:2:3
 ''',
   ),
   FrozenBookCase(
@@ -5207,55 +5206,57 @@ solution A=1:2:2 B=1:5:5 C=1:6:4 D=1:7:7 E=1:4:6 F=1:1:3 V=1:3:1
     id: 'book-cat-11-105',
     tier: 'normal',
     size: '7x7',
-    sha256: '083a1648df79aaba5a51f132b1f6cd2afa6804e2e55ad24b303b6706e3890c1f',
+    sha256: '77ff5b703143325b7d550f97e622161934aaeaac9c49d54a09d7408b781503a4',
     text: '''
 case book-cat-11-105
 title The Peculiar Toy Bird in the Garden
 setting catcafe
-area A Kitchen
-area B Garden
-area C Nap Room
-area D Hall
+area A Garden
+area B Hall
+area C Reading Nook
+area D Nap Room
 area E Cafe Room
 area F Play Room
-kind v block kitchen worktop
+kind 0 sit tree
+kind m sit long rug
 kind w block plant
+kind r block bookshelf
 kind j sit cat bed
-kind n sit rug
 kind b block table
 kind a sit chair
+kind f block long table
 kind k sit cat tree
-kind h block scratching post
-climb v b
+climb r b f
 grid Cat_Cafe 7 7
-E.. C.. Cj. B.. Bw. F.. F..
-E.. C.. Cj. C.. F.. Fh. F..
-Ea. Eb. E.. C.. F.. Fh. F..
-D.. D.. Av1 A.. A.. F.. Fk2
-D.. Dw. Av1 A.. A.. F.. Fk2
-D.. D.. Dw. Dn. D.. F.. F..
-D.. D.. Dn. D.. D.. F.. F..
-person A Anna f
+E.. A.. A.. A0. D.. Fk3 Fk3
+Ef2 E.. E.. D.. Dj. F.. Fj.
+Ef2 Ea. E.. Ea. E.. F.. F..
+B.. E.. C.. Eb. F.. F.. F..
+Bm1 B.. Cr. E.. F.. F.. F..
+Bm1 B.. B.. E.. F.. F.. Fk4
+Bm1 Bw. B.. B.. B.. F.. Fk4
+person A Adam m
 person B Bea f
 person C Cora f
 person D Dana f
-person E Eva f
-person F Faye f
-silent V Viola f
-clue A is line col n
-clue B offset F * 3
-clue B is beside w
-clue C dir A 1 -1
-clue C is row 4
-clue D only beside k
-clue E only beside n
-clue F is corner
-extra A is line col j
-extra B is line row w
-extra C is in D
-extra D is col 6
-extra F is line col a
-solution A=1:3:3 B=1:1:4 C=1:4:2 D=1:5:6 E=1:6:5 F=1:7:1 V=1:2:7
+person E Eli m
+person F Finn m
+silent V Vlad m
+clue A offset F 1 *
+clue A is beside a
+clue B dir C 0 1
+clue B only beside 0
+clue C alone
+clue D is not in E
+clue E is border
+clue E is line row r
+clue F is on j
+extra A is areacorner
+extra C only beside m
+extra C is col 2
+extra D is line row k
+extra D is row 7
+solution A=1:3:1 B=1:1:3 C=1:6:2 D=1:7:6 E=1:5:7 F=1:2:5 V=1:4:4
 ''',
   ),
   FrozenBookCase(
@@ -5263,52 +5264,52 @@ solution A=1:3:3 B=1:1:4 C=1:4:2 D=1:5:6 E=1:6:5 F=1:7:1 V=1:2:7
     id: 'book-cat-11-106',
     tier: 'normal',
     size: '7x7',
-    sha256: '185ae94850527b016de52b02a3a3401d5d044d08c15cb06642c5aaecbd491d9d',
+    sha256: '4f4a2e9aa871a7890f2a98bab8ce31f22e4685f8c30da2d976ad2231d038c879',
     text: '''
 case book-cat-11-106
-title The Peculiar Collar Bell in the Hall
+title The Peculiar Collar Bell in the Garden
 setting catcafe
-area A Play Room
+area A Reading Nook
 area B Nap Room
-area C Hall
-area D Reading Nook
-area E Cafe Room
-area F Kitchen
-kind k sit cat tree
+area C Garden
+area D Cafe Room
+area E Kitchen
+area F Play Room
+kind s block bookcase
 kind j sit cat bed
-kind h block scratching post
-kind i block cardboard box
-kind r block bookshelf
+kind 0 sit tree
 kind d block counter
-kind u block corner counter
-climb i r d u
+kind f block long table
+kind a sit chair
+kind v block kitchen worktop
+kind k sit cat tree
+kind h block scratching post
+climb s d f v
 grid Cat_Cafe 7 7
-Dr. D.. A.. A.. Aj. A.. A..
-D.. D.. A.. A.. A.. Aj. Ah.
-A.. A.. A.. A.. Ak1 Ak1 B..
-E.. Ed2 F.. Fu3 F.. B.. B..
-E.. Ed2 F.. Fu3 Fu3 B.. Bj.
-E.. Ci. C.. F.. F.. Bj. B..
-C.. C.. Ci. F.. F.. B.. B..
-person A Adam m
+D.. Da. D.. D.. E.. E.. E..
+D.. Df3 Dd2 Ev4 Ev4 E.. E..
+D.. Df3 Dd2 D.. A.. A.. A..
+D.. D.. B.. F.. A.. A.. C0.
+Fh. F.. Bj. F.. As1 C.. C..
+F.. Fk5 F.. F.. As1 C.. C..
+F.. Fk5 F.. F.. C.. C.. C0.
+person A Anna f
 person B Ben m
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eva f
-person F Faye f
-silent V Val m
-clue A offset D -2 *
-clue A is on k
-clue B is on r
-clue C only on j
-clue D only on u
-clue E is line row i
-clue F is in D
-extra C is in B
-extra D is col 4
-extra E is line col h
-extra F is line col d
-solution A=1:3:5 B=1:1:1 C=1:6:6 D=1:5:4 E=1:7:7 F=1:2:2 V=1:4:3
+person F Finn m
+silent V Vera f
+clue A only beside v
+clue B is on a
+clue C only on 0
+clue D offset C 2 *
+clue D is beside k
+clue E is line col j
+clue E is in F
+clue F is on s
+extra D is beside h
+solution A=1:2:6 B=1:1:2 C=1:4:7 D=1:6:1 E=1:7:3 F=1:5:5 V=1:3:4
 ''',
   ),
   FrozenBookCase(
@@ -5316,61 +5317,57 @@ solution A=1:3:5 B=1:1:1 C=1:6:6 D=1:5:4 E=1:7:7 F=1:2:2 V=1:4:3
     id: 'book-cat-11-107',
     tier: 'hard',
     size: '7x7',
-    sha256: 'd4e940c393a9d8f4d94bcf74462dc50d193d52357d9973e435327bfd3b07d45f',
+    sha256: '23f2d66cfc5ba37a431bc81a55d6cb4f3ffc8587debd34c47e19d339c8f113fe',
     text: '''
 case book-cat-11-107
 title The Peculiar Feather Toy in the Kitchen
 setting catcafe
-area A Cafe Room
-area B Play Room
-area C Hall
-area D Nap Room
-area E Kitchen
-area F Reading Nook
-kind d block counter
+area A Play Room
+area B Hall
+area C Nap Room
+area D Kitchen
+area E Reading Nook
+area F Garden
 kind k sit cat tree
-kind i block cardboard box
-kind x block clothes rack
-kind j sit cat bed
-kind v block kitchen worktop
+kind h block scratching post
 kind r block bookshelf
-climb d i v r
+kind j sit cat bed
+kind u block corner counter
+kind a sit chair
+kind t block shelf
+kind v block kitchen worktop
+kind 1 block hedge
+climb r u t v
 grid Cat_Cafe 7 7
-Cx4 C.. Fr. F.. F.. Fr. F..
-Cx4 C.. C.. F.. F.. F.. F..
-C.. C.. C.. D.. Ad1 Ad1 A..
-B.. B.. C.. Dj. E.. A.. A..
-B.. Bi. B.. D.. E.. A.. A..
-B.. B.. B.. E.. E.. Ad2 A..
-B.. Bk3 Bk3 Ev5 Ev5 Ad2 A..
-open Cat_Cafe 7 7 S window
-open Cat_Cafe 7 1 S window
-open Cat_Cafe 7 4 S window
-person A Adam m
-person B Bea f
-person C Carl m hat
-person D Dan m hat
-person E Eva f
-person F Finn m glasses
-silent V Viola f
-clue A is row 5
-clue A is in C|E
-clue B is line row r
-clue C is not beside j
-clue D offset C * -1
-clue D is line row j
-clue E is in A
-clue E alone
-clue F is front window
-clue F others any 1
-clue * group f border
-extra B is line col v
+Ak1 A.. A.. D.. D.. D.. D..
+Ak1 A.. A.. Dv3 Dv3 D.. D..
+A.. Ah. A.. Da. D.. D.. D..
+E.. F14 D.. D.. D.. Dt. D..
+E.. F14 F.. Du2 Du2 Dt. D..
+Er. F.. F.. F.. Du2 Cj. D..
+E.. F.. B.. Br. C.. C.. C..
+person A Adam m glasses,scarf
+person B Bea f hat
+person C Carl m
+person D Dan m hat,glasses,scarf
+person E Eli m
+person F Finn m
+silent V Vince m
+clue A offset E 2 *
+clue B is in C|E
+clue C is corner
+clue D is line col t
+clue E only beside k
+clue F dir E 1 -1
+extra A is line row t
+extra B is areacorner
+extra B is border
 extra C is in C|D
-extra C is in C|F
-extra D is in B|E
-extra E is line row d
-extra F is in A|B
-solution A=1:5:5 B=1:1:4 C=1:3:3 D=1:4:2 E=1:6:7 F=1:7:1 V=1:2:6
+extra D is in C
+extra E is line row k
+extra F is in A|E
+extra F is beside r
+solution A=1:4:4 B=1:7:5 C=1:1:7 D=1:6:6 E=1:2:2 F=1:5:1 V=1:3:3
 ''',
   ),
   FrozenBookCase(
@@ -5378,59 +5375,58 @@ solution A=1:5:5 B=1:1:4 C=1:3:3 D=1:4:2 E=1:6:7 F=1:7:1 V=1:2:6
     id: 'book-cat-11-108',
     tier: 'hard',
     size: '7x7',
-    sha256: 'd7b6f2f89a1ceec62d1291b025cd766ecdf9cb433156243eea6138229167193f',
+    sha256: 'e45e95a3c705cc2058f582bd93c250b3667ec10bbbaee1cb90de37acd7918889',
     text: '''
 case book-cat-11-108
-title The Peculiar Cat Treat Bag in the Garden
+title The Peculiar Cat Treat Bag in the Kitchen
 setting catcafe
-area A Hall
-area B Nap Room
-area C Cafe Room
-area D Garden
-area E Play Room
-area F Reading Nook
-kind r block bookshelf
+area A Nap Room
+area B Garden
+area C Reading Nook
+area D Kitchen
+area E Hall
+area F Cafe Room
 kind j sit cat bed
+kind g sit window seat
+kind o sit armchair
+kind 1 block hedge
+kind s block bookcase
+kind r block bookshelf
+kind v block kitchen worktop
+kind w block plant
 kind b block table
 kind a sit chair
-kind w block plant
-kind k sit cat tree
-kind s block bookcase
-climb r b s
+climb s r v b
 grid Cat_Cafe 7 7
-Ca. Cb. C.. E.. Ek1 Ek1 E..
-Cb. Ca. C.. E.. E.. Ej. E..
-A.. Ar. C.. Ej. E.. B.. Bj.
-C.. C.. C.. E.. E.. Bj. B..
-C.. C.. C.. E.. E.. B.. B..
-D.. D.. Dw. D.. Fs2 Fs2 B..
-D.. D.. D.. Dw. F.. F.. F..
-person A Anna f scarf
-person B Ben m
-person C Carl m
-person D Dana f
-person E Eli m hat
-person F Finn m hat
+Cs3 Cs3 C.. C.. C.. Fb. Fa.
+Cr. C.. C.. C.. D.. D.. Dv5
+C.. C.. C.. C.. D.. E.. Dv5
+Ag1 A.. A.. Cs4 Cs4 Ew. E..
+Ag1 Ao. A.. A.. B.. B.. B..
+A.. A.. A.. Aj. B.. B.. B12
+A.. A.. A.. Aj. A.. B.. B12
+person A Adam m glasses
+person B Ben m hat,glasses
+person C Carl m hat,glasses,scarf
+person D Dan m glasses
+person E Eva f glasses,scarf
+person F Faye f hat,glasses
 silent V Vanda f
-clue A with D
-clue A is line col s
-clue B offset E 3 *
-clue B is not in F
-clue C dir E 1 -1
-clue C is areacorner
-clue D is in B
-clue E is on j
-clue F is line row k
-clue * count 2 on j
-extra A is in B|E
-extra B is beside w
-extra C is in A|D
-extra D is border
-extra D is line col j
-extra E is in D|E
-extra F is line row a
-extra F is line row b
-solution A=1:4:6 B=1:6:2 C=1:7:1 D=1:5:7 E=1:3:4 F=1:1:3 V=1:2:5
+clue A is on g
+clue B only beside o
+clue B others scarf 1
+clue C dir D 0 1
+clue D is row 3
+clue D is beside s
+clue E is line col a
+clue F is line row o
+extra B is col 2
+extra C is line row j
+extra C is in A
+extra E is in D
+extra F is in B|C
+extra F is not border
+solution A=1:4:1 B=1:6:2 C=1:7:5 D=1:3:4 E=1:2:7 F=1:5:6 V=1:1:3
 ''',
   ),
   FrozenBookCase(
@@ -5438,60 +5434,64 @@ solution A=1:4:6 B=1:6:2 C=1:7:1 D=1:5:7 E=1:3:4 F=1:1:3 V=1:2:5
     id: 'book-cat-11-109',
     tier: 'hard',
     size: '8x8',
-    sha256: '59d0a4d16e39fc0408a086cdaa6d697fc3b5c365ae3102471609ab6678c2499b',
+    sha256: '380bf32e7451c0cd7ba1d2e65368dd14f888a87f3325a575d2e99d619c486d14',
     text: '''
 case book-cat-11-109
 title The Peculiar Sardine Tin in the Hall
 setting catcafe
-area A Nap Room
+area A Hall
 area B Kitchen
-area C Hall
+area C Garden
 area D Reading Nook
-area E Cafe Room
+area E Nap Room
 area F Play Room
-area G Garden
-kind j sit cat bed
-kind o sit armchair
-kind v block kitchen worktop
+area G Cafe Room
 kind x block clothes rack
-kind i block cardboard box
+kind u block corner counter
+kind w block plant
 kind s block bookcase
 kind n sit rug
-kind d block counter
+kind j sit cat bed
 kind k sit cat tree
-kind 0 sit tree
-climb v i s d
+kind b block table
+kind a sit chair
+climb u s b
 grid Cat_Cafe 8 8
-C.. Ci. C.. C.. B.. Bv1 Bv1 Ao.
-C.. C.. C.. Aj. B.. B.. B.. Aj.
-Cx2 Cx2 D.. A.. A.. A.. A.. A..
-Ds3 Dn. Ds4 A.. A.. A.. A.. A..
-Ds3 D.. Ds4 D.. G.. G0. A.. A..
-D.. D.. D.. D.. D.. G.. G.. G..
-D.. D.. D.. D.. E.. Fk6 Fk6 F..
-Dn. D.. E.. E.. Ed5 Ed5 F.. F..
-person A Adam m hat,glasses
-person B Ben m
-person C Carl m hat
-person D Dana f
-person E Eva f scarf
-person F Finn m hat
-person G Gus m hat
+G.. Gb. Ga. E.. D.. B.. B.. B..
+C.. C.. Ej. Ej. D.. B.. B.. B..
+C.. Cw. E.. E.. Dn. Bu2 Bu2 B..
+A.. A.. A.. A.. D.. Fk4 Bu2 B..
+Ax1 Ax1 A.. A.. D.. Fk4 F.. F..
+Ds3 Ds3 D.. D.. D.. F.. F.. F..
+D.. D.. Dn. D.. D.. F.. F.. Fj.
+D.. D.. D.. D.. D.. D.. F.. Fj.
+person A Anna f
+person B Bea f glasses,scarf
+person C Cora f
+person D Dan m hat
+person E Eli m hat,scarf
+person F Finn m
+person G Gina f
 silent V Vince m
-clue A is col 7
-clue B is col 3
-clue C is on i
-clue D is beside 0
-clue E is row 5
-clue F alonewith A
-clue F is line row s
-clue G is in C|G
-extra A is in A
-extra B is border
-extra E is beside s
-extra F is in A|G
-extra G is line col n
-solution A=1:3:7 B=1:8:3 C=1:1:2 D=1:6:6 E=1:5:4 F=1:4:8 G=1:2:1 V=1:7:5
+clue A is on k
+clue B offset F 2 *
+clue B is in E
+clue C is line col w
+clue D only on s
+clue E is not on n
+clue F dir E -1 -1
+clue G diag D
+clue * count 1 on u
+clue * group hat border
+extra B is line row w
+extra C is in B|D
+extra C is not border
+extra E is in B|G
+extra E is line row j
+extra F is in D
+extra G is beside n
+extra G is line col a
+solution A=1:5:6 B=1:3:4 C=1:7:2 D=1:6:1 E=1:2:8 F=1:1:5 G=1:8:3 V=1:4:7
 ''',
   ),
   FrozenBookCase(
@@ -5499,63 +5499,66 @@ solution A=1:3:7 B=1:8:3 C=1:1:2 D=1:6:6 E=1:5:4 F=1:4:8 G=1:2:1 V=1:7:5
     id: 'book-cat-11-110',
     tier: 'hard',
     size: '8x8',
-    sha256: '4cd4c400f7e15ead7434e91f252893d125912f172e1e86248fae441389acfb57',
+    sha256: 'b1ea42c7ec254dd0fe230acee05e59aea091cd728eba3215133717cd68eccd85',
     text: '''
 case book-cat-11-110
-title The Peculiar Sock in the Hall
+title The Peculiar Sock in the Garden
 setting catcafe
-area A Hall
-area B Kitchen
-area C Garden
-area D Nap Room
-area E Cafe Room
-area F Reading Nook
-area G Play Room
+area A Play Room
+area B Reading Nook
+area C Hall
+area D Cafe Room
+area E Kitchen
+area F Garden
+area G Nap Room
+kind k sit cat tree
+kind h block scratching post
 kind r block bookshelf
-kind v block kitchen worktop
 kind w block plant
-kind j sit cat bed
+kind d block counter
+kind v block kitchen worktop
 kind b block table
 kind a sit chair
-kind k sit cat tree
-climb r v b
+kind 0 sit tree
+kind j sit cat bed
+kind p sit sofa
+kind n sit rug
+climb r d v b
 grid Cat_Cafe 8 8
-E.. E.. F.. F.. Fr. F.. Fr. C..
-Ea. Eb. E.. F.. A.. F.. F.. Cw.
-E.. E.. E.. E.. Ar. Gk2 C.. C..
-E.. Eb. E.. E.. G.. Gk2 G.. G..
-E.. Ea. E.. E.. G.. G.. G.. G..
-B.. Bv1 E.. Dj. G.. G.. G.. G..
-B.. Bv1 D.. D.. Gj. G.. G.. G..
-B.. Dj. D.. D.. G.. G.. Gk3 Gk3
-person A Adam m hat,glasses,scarf
-person B Ben m hat,glasses
-person C Carl m hat
+G.. Gp4 Gn. Br. B.. A.. Ah. A..
+G.. Gp4 G.. B.. B.. A.. Ak1 A..
+Gj. G.. B.. B.. Br. A.. Ak1 A..
+G.. G.. B.. B.. C.. C.. C.. Cw.
+G.. D.. D.. B.. E.. C.. Cw. C..
+D.. D.. Dd2 D.. E.. C.. C.. F0.
+Ev3 Ea. Dd2 E.. E.. C.. F.. F0.
+Ev3 Eb. E.. E.. E.. F.. F.. F..
+person A Anna f hat
+person B Ben m
+person C Carl m
 person D Dan m
 person E Eva f
-person F Faye f hat
-person G Gina f
+person F Finn m hat,scarf
+person G Gus m hat,glasses,scarf
 silent V Vera f
-clue A is line row a
-clue B with D
-clue B is beside k
-clue C offset D 2 *
-clue D others glasses 1
-clue E is row 3
-clue F is on b
-clue F dir G -1 0
-clue G is areacorner
-clue * group glasses border
-extra A is in C|E
-extra B is line row k
-extra C is on j
-extra C is in D|F
-extra D is in D|G
-extra D is in F|G
-extra E is in B|C
-extra G is line row v
-extra G is in D|E
-solution A=1:5:1 B=1:8:6 C=1:6:4 D=1:4:5 E=1:3:7 F=1:2:2 G=1:7:3 V=1:1:8
+clue A is col 8
+clue B offset D * -1
+clue B only on d
+clue C is line col w
+clue C others glasses 1
+clue D is not border
+clue E only beside j
+clue F is line row a
+clue F only on v
+clue G dir A -1 0
+clue G is in C|G
+extra A is line row v
+extra C is beside w x2
+extra D is in B
+extra D is line row k
+extra E is beside p
+extra G is beside w
+solution A=1:8:8 B=1:6:3 C=1:4:7 D=1:2:4 E=1:3:2 F=1:7:1 G=1:5:6 V=1:1:5
 ''',
   ),
   FrozenBookCase(

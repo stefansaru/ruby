@@ -12,33 +12,34 @@ const List<FrozenBookCase> vol003Ed001 = <FrozenBookCase>[
     id: 'book-christmas-01-01',
     tier: 'tutorial',
     size: '4x4',
-    sha256: '117f47f8718417e6a61485ea6e2defb67f357130ab9093d405969e2d89360a95',
+    sha256: '8056e052781c0cbb08c71f0152c79e362084db4ec4f8a811f99e535eaf660ef7',
     text: '''
 case book-christmas-01-01
-title The Missing Present in the Pantry
+title The Missing Present in the Porch
 setting cabin
 lost present
 area A Pantry
-area B Hall
-area C Parlour
+area B Porch
+area C Kitchen
 kind k block barrel
-kind r sit rug
-kind x block fir tree
+kind c sit chair
+kind o block stove
 grid Cabin 4 4
-C.. C.. C.. C..
-C.. B.. Ak. A..
-C.. Br. A.. Ak.
-Cx. B.. B.. A..
-person N Noel m
-person T Tinsel m
+C.. Bc. B.. B..
+Co. B.. Bc. B..
+Ak. A.. Ak. B..
+A.. A.. A.. A..
+person D Dasher m
+person P Pebble f
 person M Mrs_Claus f
 silent ? Present m
-clue N is beside x
-clue T is in B
+barred animals D A C off c
+clue D is in B
+clue P is in C
+clue M is col 2
 clue M is beside k
-clue M is row 4
-extra T is beside r
-solution N=1:3:1 T=1:2:2 M=1:4:4 ?=1:1:3
+extra D is row 2
+solution D=1:2:4 P=1:1:1 M=1:3:2 ?=1:4:3
 ''',
   ),
   FrozenBookCase(
@@ -115,111 +116,116 @@ solution M=1:4:4 B=1:3:2 F=1:2:3 ?=1:1:1
     id: 'book-christmas-01-04',
     tier: 'tutorial',
     size: '4x4',
-    sha256: 'bd67cb0e54a4c753109903d3860377f2aee615a739462a99b67b19820414f939',
+    sha256: '97a47d99522a8811867f6375fca2c6fb618e5069a2cf82c2935aa28531053f2b',
     text: '''
 case book-christmas-01-04
-title The Missing Mitten in the Bedroom
+title The Missing Mitten in the Hall
 setting cabin
 lost mitten
-area A Kitchen
-area B Pantry
-area C Bedroom
-kind w block corner counter
-kind e block crate
-kind b sit bed
+area A Hall
+area B Porch
+area C Kitchen
+kind x block fir tree
+kind n block snow pile
+kind j block kitchen worktop
+kind t block table
+kind c sit chair
 grid Cabin 4 4
-A.. A.. Aw1 Aw1
-A.. A.. A.. Aw1
-C.. Cb2 B.. B..
-C.. Cb2 C.. Be.
-person P Pebble f
+Ax. A.. C.. Cc.
+A.. A.. C.. Ct.
+A.. Bn. C.. Cj1
+B.. B.. C.. Cj1
+person D Dasher m
 person S Santa m
 person J Juniper f
 silent ? Mitten m
-clue P is beside e
-clue S is row 1
-clue J is on b
-solution P=1:3:4 S=1:1:1 J=1:4:2 ?=1:2:3
+barred animals D A C off c
+clue D is beside n
+clue S is in A
+clue J is col 3
+clue J is beside t
+extra S is col 1
+solution D=1:4:2 S=1:3:1 J=1:2:3 ?=1:1:4
 ''',
   ),
   FrozenBookCase(
     number: 5,
+    id: 'book-christmas-01-06',
+    tier: 'easy',
+    size: '5x5',
+    sha256: 'b2de4ca909020f2744efa570b0bfaabac744708c1052f7197a2805a05069260a',
+    text: '''
+case book-christmas-01-06
+title The Missing Snow Globe in the Kitchen
+setting cabin
+lost snow_globe
+area A Parlour
+area B Snowy Yard
+area C Pantry
+area D Kitchen
+kind x block fir tree
+kind m block hedge
+kind e block crate
+kind o block stove
+grid Cabin 5 5
+C.. C.. C.. B.. B..
+Do. C.. C.. B.. B..
+D.. C.. B.. B.. B..
+D.. C.. Bm1 Bm1 A..
+Ce. Ce. Bm1 A.. Ax.
+person M Mrs_Claus f
+person S Santa m
+person P Pebble f
+person B Blitzen m
+silent ? Snow_globe m
+barred animals B A C D
+clue M is beside e
+clue S is in D
+clue P is in A
+clue B is row 2
+solution M=1:4:2 S=1:3:1 P=1:5:4 B=1:2:5 ?=1:1:3
+''',
+  ),
+  FrozenBookCase(
+    number: 6,
     id: 'book-christmas-01-05',
     tier: 'easy',
     size: '5x5',
-    sha256: 'cda3f6f5736b55288d91ad0fc9c29801a5f79c2370467c83ff446a4a1a96eecc',
+    sha256: 'a3c17289ea065f90d2e54590cb2e477d031bd7f85bd77f02c1a511a3b7175acb',
     text: '''
 case book-christmas-01-05
 title The Missing Candy Cane in the Snowy Yard
 setting cabin
 lost candy_cane
-area A Porch
+area A Kitchen
 area B Snowy Yard
-area C Parlour
-area D Kitchen
-kind n block snow pile
-kind r sit rug
+area C Bedroom
+area D Pantry
 kind j block kitchen worktop
-kind t block table
 kind c sit chair
-grid Cabin 5 5
-Cr. C.. Bn. A.. A..
-D.. B.. B.. A.. A..
-D.. Dj1 D.. A.. A..
-Dc. Dj1 A.. A.. An.
-Dt. D.. A.. An. A..
-person T Tinsel m
-person D Dasher m
-person P Pebble f
-person N Noel m
-silent ? Candy_cane m
-barred animals D C D off c
-clue T is beside c
-clue D is in B
-clue P is beside r
-clue N is col 5
-extra N is beside n
-solution T=1:3:1 D=1:2:3 P=1:1:2 N=1:5:5 ?=1:4:4
-''',
-  ),
-  FrozenBookCase(
-    number: 6,
-    id: 'book-christmas-01-06',
-    tier: 'easy',
-    size: '5x5',
-    sha256: 'a7b1a889430738dc552606e62f34a77b8cd6b0e8ee2d69cdd4df87a880925da5',
-    text: '''
-case book-christmas-01-06
-title The Missing Snow Globe in the Porch
-setting cabin
-lost snow_globe
-area A Bedroom
-area B Pantry
-area C Hall
-area D Porch
-kind b sit bed
-kind k block barrel
-kind 8 block bookshelf
-kind h block bookcase
 kind n block snow pile
+kind b sit bed
+kind s block shelf
 grid Cabin 5 5
-Ch2 Dn. D.. C.. C8.
-Ch2 C.. C.. C.. C..
-C.. C.. C.. Ab1 Bk.
-A.. A.. A.. Ab1 B..
-A.. A.. A.. A.. A..
-person S Santa m
-person P Pebble f
-person T Tinsel m
-person G Ginger m
-silent ? Snow_globe m
-clue S is in C
-clue P is beside 8
-clue P is row 2
-clue T is beside h
-clue G is beside b
-extra S is col 4
-solution S=1:1:4 P=1:2:5 T=1:3:1 G=1:4:3 ?=1:5:2
+D.. D.. D.. B.. Bn.
+Aj1 Ds. Bn. B.. B..
+Aj1 A.. A.. A.. A..
+C.. C.. A.. A.. Ac.
+C.. C.. Cb2 Cb2 C..
+person M Mrs_Claus f
+person N Noel m
+person V Vixen f
+person F Frosty m
+silent ? Candy_cane m
+barred animals V A C D off c b
+barred outdoors F A C D
+clue M is beside j
+clue N is corner
+clue V is beside n
+clue F is col 5
+extra N is in C
+extra V is col 4
+solution M=1:3:2 N=1:5:1 V=1:1:4 F=1:2:5 ?=1:4:3
 ''',
   ),
   FrozenBookCase(
@@ -227,47 +233,46 @@ solution S=1:1:4 P=1:2:5 T=1:3:1 G=1:4:3 ?=1:5:2
     id: 'book-christmas-01-07',
     tier: 'easy',
     size: '6x6',
-    sha256: 'bf9533bb687ed740e89e40366e04adf35fb5b82bfcdcbfce4f7412c2887e93ab',
+    sha256: '42b7656c8478f01c0e81f119c977513d00a66d1d8ce92ce723cb4ec68053ce17',
     text: '''
 case book-christmas-01-07
 title The Missing Stocking in the Snowy Yard
 setting cabin
 lost stocking
-area A Bedroom
-area B Snowy Yard
-area C Hall
-area D Parlour
-area E Porch
-kind b sit bed
-kind 6 block pine tree
-kind n block snow pile
-kind r sit rug
-kind f block fireplace
-kind i sit sofa
+area A Parlour
+area B Kitchen
+area C Bedroom
+area D Snowy Yard
+area E Hall
 kind a sit armchair
-kind c sit chair
+kind w block corner counter
+kind b sit bed
+kind r sit rug
+kind g sit sleigh
+kind 2 block clothes rack
 grid Cabin 6 6
-Bn. B6. B.. B.. E.. Ec.
-B.. B.. B.. B6. E.. E..
-C.. B.. B.. Ab1 Ab1 E..
-C.. C.. C.. A.. A.. E..
-Cr. D.. Di2 D.. D.. D..
-D.. D.. Di2 Da. D.. Df.
-person D Dasher m
-person T Tinsel m
-person V Vixen f
+B.. B.. B.. Bw1 D.. Dg3
+B.. B.. Bw1 Bw1 D.. Dg3
+C.. C.. Cb2 B.. D.. D..
+C.. C.. Cb2 A.. A.. Aa.
+C.. C.. C.. E24 E.. E..
+C.. C.. Cr. E24 E.. E..
+person C Comet m
 person B Blitzen m
-person P Pebble f
+person T Tinsel m
+person G Ginger m
+person M Mrs_Claus f
 silent ? Stocking m
-barred animals DVB A C D off b i a c
-clue D is beside c
-clue T is in C
-clue T is col 3
-clue V is col 1
-clue B is in E
-clue P is on a
-extra B is col 6
-solution D=1:1:5 T=1:4:3 V=1:2:1 B=1:3:6 P=1:6:4 ?=1:5:2
+barred animals CB A B C E off a b g
+clue C is row 1
+clue B is in D
+clue T is corner
+clue G is in B
+clue M is col 4
+extra B is beside g
+extra T is col 1
+extra G is beside w
+solution C=1:1:5 B=1:3:6 T=1:6:1 G=1:2:2 M=1:4:4 ?=1:5:3
 ''',
   ),
   FrozenBookCase(
@@ -323,49 +328,51 @@ solution C=1:4:1 S=1:5:5 N=1:1:3 D=1:2:4 J=1:6:6 ?=1:3:2
     id: 'book-christmas-01-09',
     tier: 'normal',
     size: '6x6',
-    sha256: '3d3327caa73bb5e81838a2b851e8997b790be58a6191d2684d46c0efb6dd93c8',
+    sha256: 'befb2d4277e4096b29c77c53b76776bb3014b3aee4f8aa0561a8f7ebe844680e',
     text: '''
 case book-christmas-01-09
-title The Missing Toy Train in the Hall
+title The Missing Toy Train in the Parlour
 setting cabin
 lost toy_train
-area A Bedroom
-area B Parlour
-area C Snowy Yard
+area A Porch
+area B Bedroom
+area C Parlour
 area D Kitchen
-area E Hall
+area E Snowy Yard
+kind n block snow pile
+kind l block lantern
 kind b sit bed
-kind x block fir tree
-kind g sit sleigh
-kind w block corner counter
-kind 2 block clothes rack
+kind i sit sofa
+kind a sit armchair
+kind j block kitchen worktop
+kind 7 sit sledge
 grid Cabin 6 6
-A.. Ab1 Ab1 C.. C.. C..
-A.. E.. E.. C.. C.. C..
-A.. E24 E.. E.. Cg2 C..
-E.. E24 E.. Ex. Cg2 C..
-E.. D.. Dw3 Dw3 D.. B..
-D.. D.. Dw3 D.. Bx. B..
-person V Vixen f
-person F Frosty m
-person M Mrs_Claus f
-person D Dasher m
+An. Al. A.. D.. D.. D..
+A.. An. A.. D.. Dj3 Dj3
+A.. A.. A.. C.. C.. C..
+E7. E.. A.. C.. C.. C..
+Bb1 B.. Ci2 C.. C.. C..
+Bb1 B.. Ci2 Ca. C.. C..
+person T Tinsel m
 person J Juniper f
+person P Pebble f
+person F Frosty m
+person B Blitzen m
 silent ? Toy_train m
-barred animals VD A B D E off b g
-barred outdoors F A B D E off g
-clue V is not in B
-clue F dir V -1 1
-clue M is line row g
-clue D offset V 2 *
-clue J is not border
-extra V is line col w
-extra F is line row b
-extra M is line col b
-extra D is beside g
-extra D is border
-extra J only beside w
-solution V=1:2:4 F=1:1:5 M=1:3:3 D=1:4:6 J=1:5:2 ?=1:6:1
+barred animals B B C D off b i a 7
+barred outdoors F B C D
+clue T is line row a
+clue J is col 3
+clue P is line col j
+clue P is areacorner
+clue F dir B 0 -1
+clue B only beside n
+extra T is beside a
+extra J is in C
+extra P is corner
+extra F is line col b
+extra B is line col n
+solution T=1:6:5 J=1:5:3 P=1:1:6 F=1:4:1 B=1:3:2 ?=1:2:4
 ''',
   ),
   FrozenBookCase(
@@ -373,45 +380,50 @@ solution V=1:2:4 F=1:1:5 M=1:3:3 D=1:4:6 J=1:5:2 ?=1:6:1
     id: 'book-christmas-01-10',
     tier: 'normal',
     size: '6x6',
-    sha256: '3b0c13d7d8c8deaef84739a4b29f82a137cb1dbe0eda78bffcd37ce2a79aa1ea',
+    sha256: 'f8c55813e6389a36d50403cc039d51daae494d6a6cb7c75c4fccd93fdd54aa97',
     text: '''
 case book-christmas-01-10
-title The Missing Toy Drum in the Pantry
+title The Missing Toy Drum in the Porch
 setting cabin
 lost toy_drum
-area A Snowy Yard
-area B Pantry
-area C Kitchen
-area D Porch
-area E Hall
-kind l block lantern
+area A Parlour
+area B Hall
+area C Porch
+area D Snowy Yard
+area E Pantry
+kind 3 block piano
+kind f block fireplace
+kind x block fir tree
+kind c sit chair
+kind m block hedge
+kind 7 sit sledge
 kind k block barrel
-kind 4 block larder shelves
-kind o block stove
-kind v sit long bench
-kind 8 block bookshelf
 grid Cabin 6 6
-Dl. Dl. D.. Co. E8. E..
-D.. D.. D.. C.. Al. A..
-D.. D.. Dv2 Dv2 Dv2 A..
-B.. B.. D.. D.. D.. A..
-B.. B.. B.. B.. B.. A..
-B.. B41 B41 Bk. B.. Bk.
-person G Ginger m
+D.. D.. Cc. C.. B.. B..
+D.. D.. D.. C.. B.. B..
+Dm2 D.. D.. B.. Bx. E..
+Dm2 D.. A.. Af. A.. Ek.
+D7. D.. A.. A.. A.. A..
+A.. A.. A.. A.. A31 A31
+person M Mrs_Claus f
+person B Blitzen m
+person P Pebble f
 person S Santa m
 person N Noel m
-person T Tinsel m
-person J Juniper f
 silent ? Toy_drum m
-clue G offset N -1 *
-clue S only beside o
-clue N is in A
-clue T is not beside k
-clue T is line row k
-clue J is beside 4
-extra G only on v
-extra J is line col 4
-solution G=1:3:5 S=1:2:4 N=1:4:6 T=1:6:1 J=1:5:2 ?=1:1:3
+barred animals B A B E off c 7
+clue M is in A
+clue B is line col m
+clue P is beside x
+clue S only beside m
+clue S offset M * -2
+clue N with B
+extra M is beside 3
+extra M is border
+extra B is areacorner
+extra S is not border
+extra N is line row x
+solution M=1:6:4 B=1:1:1 P=1:2:5 S=1:4:2 N=1:3:3 ?=1:5:6
 ''',
   ),
   FrozenBookCase(
@@ -3960,45 +3972,50 @@ solution J=1:5:3 B=1:3:6 S=1:4:2 C=1:6:5 N=1:1:1 ?=1:2:4
     id: 'book-christmas-09-81',
     tier: 'easy',
     size: '6x6',
-    sha256: '6fbe60fc26b270a672f98257b0d1d6f67aecb80a37d2113d30e23514a875cf59',
+    sha256: '01ad886de91994de2c7429f57c319040239da7838896290272268877175dd14a',
     text: '''
 case book-christmas-09-81
-title The Curious Present in the Bedroom
+title The Curious Present in the Garage
 setting grandma
 lost present
 area A Garage
-area B Bedroom
-area C Bathroom
-area D Hall
-area E Kitchen
+area B Living Room
+area C Hall
+area D Bathroom
+area E Bedroom
 kind a sit car
-kind 5 block crate
-kind b sit bed
+kind d sit sofa
+kind e sit armchair
+kind t block table
+kind w block wardrobe
 kind z sit bathtub
-kind q block bookshelf
-kind k block kitchen worktop
+kind b sit bed
+kind c sit chair
 grid Grandma's_House 6 6
-E.. E.. E.. E.. C.. C..
-Ek4 Ek4 A.. A.. C.. Cz3
-D.. D.. A.. A.. C.. Cz3
-Dq. A.. A.. A5. A.. Aa1
-B.. B.. B.. A.. A.. Aa1
-B.. Bb2 Bb2 A.. A.. A5.
-person J Juniper f
+A.. Aa1 D.. D.. D.. Dz4
+A.. Aa1 B.. C.. C.. Dz4
+B.. A.. Bd2 Cw3 E.. E..
+B.. Be. Bd2 Cw3 Ec. E..
+Bt. B.. B.. B.. Eb5 Eb5
+B.. B.. E.. E.. E.. E..
+person N Noel m
 person B Blitzen m
-person S Santa m
-person P Pebble f
 person T Tinsel m
+person G Ginger m
+person P Pebble f
 silent ? Present m
-barred animals B B C D E off a b z
-clue J is in B
-clue B is row 3
-clue S is on b
-clue P is col 3
-clue P is in E
-clue T is on z
-extra J is row 5
-solution J=1:5:1 B=1:3:4 S=1:6:2 P=1:1:3 T=1:2:6 ?=1:4:5
+barred animals B B C D E off a d e z b c
+clue N is row 1
+clue N is on a
+clue B is in A
+clue T is beside e
+clue G is in B
+clue P is beside b
+clue P is col 6
+extra B is col 1
+extra T is row 4
+extra G is row 5
+solution N=1:1:2 B=1:2:1 T=1:4:3 G=1:5:4 P=1:6:6 ?=1:3:5
 ''',
   ),
   FrozenBookCase(
@@ -4006,46 +4023,46 @@ solution J=1:5:1 B=1:3:4 S=1:6:2 P=1:1:3 T=1:2:6 ?=1:4:5
     id: 'book-christmas-09-82',
     tier: 'easy',
     size: '6x6',
-    sha256: '985370947164e869630658c11bcaf0ab87fe8568f86421b3f70b1b333a93971d',
+    sha256: '2274f4b0f10f210e335fb72c3d994b5a092a29a4df61ef7eadb6380bf54ca7d3',
     text: '''
 case book-christmas-09-82
-title The Curious Star in the Kitchen
+title The Curious Star in the Garage
 setting grandma
 lost star
-area A Kitchen
-area B Bathroom
-area C Living Room
-area D Snowy Garden
-area E Garage
-kind k block kitchen worktop
-kind z sit bathtub
-kind f sit corner sofa
-kind e sit armchair
-kind t block table
-kind h block hedge
+area A Snowy Garden
+area B Bedroom
+area C Hall
+area D Garage
+area E Bathroom
+kind 3 block pine tree
+kind b sit bed
+kind r sit rug
+kind q block bookshelf
 kind a sit car
+kind z sit bathtub
 grid Grandma's_House 6 6
-C.. C.. E.. E.. E.. B..
-C.. C.. Ea5 Ea5 B.. B..
-Ct. C.. Ct. B.. Bz2 Bz2
-C.. Ce. C.. C.. C.. A..
-C.. Cf3 Cf3 D.. A.. Ak1
-C.. Cf3 Dh4 Dh4 D.. Ak1
-person V Vixen f
+E.. E.. B.. Bb1 Bb1 B..
+E.. E.. B.. B.. B.. B..
+Ez3 Ez3 E.. Br. D.. B..
+A.. A.. A3. Da2 Da2 D..
+A.. A3. C.. C.. D.. D..
+A.. A.. A.. Cq. C.. C..
 person D Dasher m
-person F Frosty m
-person G Ginger m
-person S Santa m
+person N Noel m
+person M Mrs_Claus f
+person V Vixen f
+person J Juniper f
 silent ? Star m
-barred animals VD A B C off z f e a
-barred outdoors F A B C E off a
-clue V is col 3
+barred animals DV B C E off b a z
 clue D is in D
-clue F is col 5
-clue G is beside f
-clue S is on z
-extra G is row 4
-solution V=1:1:3 D=1:5:4 F=1:6:5 G=1:4:2 S=1:3:6 ?=1:2:1
+clue N is beside r
+clue M is in E
+clue V is col 6
+clue J is col 1
+clue J is beside 3
+extra D is col 5
+extra M is row 1
+solution D=1:3:5 N=1:2:4 M=1:1:2 V=1:4:6 J=1:5:1 ?=1:6:3
 ''',
   ),
   FrozenBookCase(
@@ -4053,50 +4070,51 @@ solution V=1:1:3 D=1:5:4 F=1:6:5 G=1:4:2 S=1:3:6 ?=1:2:1
     id: 'book-christmas-09-84',
     tier: 'normal',
     size: '6x6',
-    sha256: 'd0ed14967784c584e18fec28b3e3fd02dbe9612972bd2c9d1e7d983f758c5e24',
+    sha256: '37f2a859782d2e87afe59cde1baac7e21dd4661968ee50484fc56113087c5677',
     text: '''
 case book-christmas-09-84
-title The Curious Mitten in the Hall
+title The Curious Mitten in the Garage
 setting grandma
 lost mitten
-area A Garage
-area B Kitchen
+area A Kitchen
+area B Garage
 area C Living Room
-area D Snowy Garden
-area E Hall
-kind a sit car
-kind k block kitchen worktop
-kind f sit corner sofa
-kind e sit armchair
+area D Hall
+area E Snowy Garden
+kind n block corner counter
 kind c sit chair
+kind a sit car
+kind g sit long sofa
 kind r sit rug
+kind p block plant
+kind 3 block pine tree
 grid Grandma's_House 6 6
-Aa1 Aa1 A.. A.. A.. Bk2
-C.. C.. A.. A.. B.. Bk2
-C.. C.. C.. C.. Er. B..
-C.. C.. C.. E.. E.. E..
-C.. Ce. Cf3 E.. E.. D..
-C.. Cf3 Cf3 Er. Dc. D..
-open Grandma's_House 2 3 W door
-open Grandma's_House 6 5 W door
-person T Tinsel m
-person V Vixen f
-person M Mrs_Claus f
-person N Noel m
+Cg3 Cr. A.. Ac. D.. Dp.
+Cg3 Cr. An1 An1 B.. Ba2
+Cg3 C.. A.. An1 B.. Ba2
+C.. C.. A.. A.. A.. A..
+C.. C.. C.. E.. E3. A..
+C.. C.. C.. E3. E.. E..
+person S Santa m
+person B Blitzen m
 person P Pebble f
+person M Mrs_Claus f
+person T Tinsel m
 silent ? Mitten m
-barred animals V B C E off a f e c
-clue T is areacorner
-clue V is front door
-clue M is line row f
-clue M offset T * -3
-clue N is line row r
-clue P is on e
-extra T is in E
+barred animals B A C D off c a g
+clue S is row 5
+clue B dir S 1 -1
+clue P is line row c
+clue M is not on r
+clue M is beside g
+clue T is in A
+extra S is border
+extra B only beside 3
+extra P is line row g
+extra P is line row r
+extra T is row 4
 extra T is not border
-extra M is beside f
-extra N is col 6
-solution T=1:4:4 V=1:2:3 M=1:6:1 N=1:3:6 P=1:5:2 ?=1:1:5
+solution S=1:5:6 B=1:6:5 P=1:1:3 M=1:3:2 T=1:4:4 ?=1:2:1
 ''',
   ),
   FrozenBookCase(
@@ -4104,53 +4122,55 @@ solution T=1:4:4 V=1:2:3 M=1:6:1 N=1:3:6 P=1:5:2 ?=1:1:5
     id: 'book-christmas-09-85',
     tier: 'normal',
     size: '7x7',
-    sha256: 'd4085b760fd435ac5f80251186d12a53ac2c716a6551a944921a9c8f3b15146d',
+    sha256: '0cf1ffb96e25bc43e1124a69e475345ef2e677c96be41d1809bb4b1abbd79e30',
     text: '''
 case book-christmas-09-85
-title The Curious Candy Cane in the Living Room
+title The Curious Candy Cane in the Kitchen
 setting grandma
 lost candy_cane
-area A Living Room
-area B Bathroom
-area C Hall
-area D Bedroom
-area E Snowy Garden
-area F Garage
-kind d sit sofa
-kind e sit armchair
-kind z sit bathtub
-kind x block clothes rack
-kind q block bookshelf
+area A Snowy Garden
+area B Kitchen
+area C Bedroom
+area D Garage
+area E Bathroom
+area F Living Room
+kind c sit chair
+kind n block corner counter
 kind b sit bed
-kind 3 block pine tree
 kind a sit car
+kind 5 block crate
+kind z sit bathtub
+kind g sit long sofa
+kind r sit rug
+kind 2 block fir tree
 grid Grandma's_House 7 7
-C.. Cq. C.. Cx3 A.. F.. Fa5
-C.. C.. C.. Cx3 A.. F.. Fa5
-C.. C.. C.. A.. A.. F.. F..
-C.. C.. C.. A.. Ae. A.. F..
-E.. E.. E.. A.. Ad1 Ad1 B..
-E.. E3. D.. A.. Db4 B.. Bz2
-E.. E3. D.. D.. Db4 B.. Bz2
-person F Frosty m
-person S Santa m
+F.. F.. F.. F.. B.. B.. B..
+Fr. Fg5 Fg5 Fg5 Bn1 Bn1 B..
+F.. F2. F.. F.. B.. Bn1 D..
+F.. C.. Cb2 C.. C.. C.. Da3
+F.. A.. Cb2 D.. D.. D.. Da3
+F.. A.. A.. E.. Ez4 D.. D5.
+A.. Ac. A.. E.. Ez4 E.. D..
+person T Tinsel m
+person D Dasher m
+person C Comet m
 person B Blitzen m
-person G Ginger m
-person N Noel m
-person J Juniper f
+person M Mrs_Claus f
+person V Vixen f
 silent ? Candy_cane m
-barred animals B A B C D off d e z b a
-barred outdoors F A B C D F off a
-clue F is row 6
-clue S is on b
-clue B dir S -1 1
-clue G is line col q
-clue N is on d
-clue J is row 3
-extra B is line col z
-extra G is in C
-extra J is in A
-solution F=1:6:1 S=1:7:5 B=1:4:7 G=1:2:2 N=1:5:6 J=1:3:4 ?=1:1:3
+barred animals DCBV B C E F off c b a z g
+clue T only beside b
+clue D is not on r
+clue C is line row b
+clue B offset D * -1
+clue M is beside 2
+clue V is corner
+extra D is beside a
+extra C is line col n
+extra B is line row z
+extra B is areacorner
+extra M is not border
+solution T=1:4:4 D=1:3:7 C=1:5:5 B=1:6:6 M=1:2:2 V=1:7:1 ?=1:1:3
 ''',
   ),
   FrozenBookCase(
@@ -4158,59 +4178,56 @@ solution F=1:6:1 S=1:7:5 B=1:4:7 G=1:2:2 N=1:5:6 J=1:3:4 ?=1:1:3
     id: 'book-christmas-09-86',
     tier: 'normal',
     size: '7x7',
-    sha256: 'e0921a6e520418a719970e94ade6a8343f44e43b8846b5333affa32ac58986d9',
+    sha256: 'cf3aafd7ba82c17ec1fecb0c5c180da393c00cc968b48873556f036ea7fbb28d',
     text: '''
 case book-christmas-09-86
 title The Curious Snow Globe in the Snowy Garden
 setting grandma
 lost snow_globe
-area A Hall
-area B Living Room
-area C Garage
-area D Kitchen
-area E Bathroom
-area F Snowy Garden
+area A Bedroom
+area B Kitchen
+area C Living Room
+area D Snowy Garden
+area E Hall
+area F Garage
+kind b sit bed
+kind n block corner counter
+kind g sit long sofa
+kind e sit armchair
+kind 4 block snow pile
 kind q block bookshelf
-kind f sit corner sofa
-kind r sit rug
 kind a sit car
-kind k block kitchen worktop
-kind z sit bathtub
-kind 7 block vanity unit
-kind j block fence
 grid Grandma's_House 7 7
-C.. Ca2 B.. B.. Br. B.. B..
-Dk3 Ca2 F.. F.. Bf1 Bf1 F..
-Dk3 C.. C.. F.. F.. Bf1 F..
-D.. D.. Fj6 Fj6 Fj6 F.. F..
-A.. A.. Ez4 Ez4 E.. E.. F..
-A.. A.. E.. E75 E.. E.. E..
-Aq. E.. E.. E75 E.. E.. E..
-open Grandma's_House 4 2 E door
-open Grandma's_House 5 2 E door
+Fa4 F.. F.. F.. Eq. Eq. D..
+Fa4 F.. F.. F.. E.. E.. D..
+B.. B.. C.. C.. E.. E.. D..
+B.. B.. B.. C.. Ce. C.. D4.
+Bn2 B.. B.. C.. Cg3 Cg3 Cg3
+Bn2 Bn2 Ab1 C.. A.. A.. C..
+A.. A.. Ab1 A.. A.. A.. C..
+person D Dasher m
 person V Vixen f
+person G Ginger m
+person J Juniper f
+person B Blitzen m
 person S Santa m
-person P Pebble f
-person T Tinsel m
-person F Frosty m
-person M Mrs_Claus f
 silent ? Snow_globe m
-barred animals V A B D E off f a z
-barred outdoors F A B C D E off a
-clue V is not beside f
-clue S is col 3
-clue P offset V * -2
-clue P is front door
-clue T only beside r
-clue F is line col f
-clue M with T
-extra V is beside j
-extra V is line col j
-extra S is line row 7
-extra P is row 5
-extra M is areacorner
-extra M is line row a
-solution V=1:3:4 S=1:7:3 P=1:5:2 T=1:2:5 F=1:4:6 M=1:1:7 ?=1:6:1
+barred animals DVB A B C E off b g e a
+clue D is not on b
+clue V is in F
+clue G is on g
+clue G is col 6
+clue J is border
+clue B is line col b
+clue S is beside e
+clue S offset V 3 *
+extra D is row 3
+extra V is line row q
+extra V is line col n
+extra J is line row b
+extra J is areacorner
+extra S is line row 4
+solution D=1:3:7 V=1:1:2 G=1:5:6 J=1:7:1 B=1:2:3 S=1:4:4 ?=1:6:5
 ''',
   ),
   FrozenBookCase(
@@ -4218,57 +4235,60 @@ solution V=1:3:4 S=1:7:3 P=1:5:2 T=1:2:5 F=1:4:6 M=1:1:7 ?=1:6:1
     id: 'book-christmas-09-87',
     tier: 'normal',
     size: '7x7',
-    sha256: '92143fb9997d6371743a123b5db88229c782cc69f7e315a3a590ca1235aee24d',
+    sha256: '404846b168bb9f4b19a3d58d06649343d5f9912a6aa11c56fffe88bc1073caea',
     text: '''
 case book-christmas-09-87
 title The Curious Stocking in the Bedroom
 setting grandma
 lost stocking
-area A Bedroom
+area A Hall
 area B Garage
-area C Bathroom
-area D Living Room
-area E Hall
-area F Snowy Garden
-kind b sit bed
-kind a sit car
-kind 5 block crate
-kind z sit bathtub
-kind g sit long sofa
-kind r sit rug
+area C Bedroom
+area D Snowy Garden
+area E Kitchen
+area F Bathroom
 kind p block plant
-kind 3 block pine tree
+kind a sit car
+kind b sit bed
+kind c sit chair
+kind 8 sit sledge
+kind k block kitchen worktop
+kind t block table
+kind z sit bathtub
 grid Grandma's_House 7 7
-F.. F.. F.. F.. D.. D.. D..
-F.. F.. F.. F.. Dr. D.. D..
-F3. F3. Dg4 Dg4 Dg4 E.. E..
-A.. Ab1 E.. E.. Ep. E.. Er.
-A.. Ab1 B.. E.. E.. Ep. E..
-Ba2 B.. B.. B.. B5. Er. C..
-Ba2 B.. B.. B.. C.. Cz3 Cz3
-person B Blitzen m
-person M Mrs_Claus f
-person C Comet m
+D.. C.. C.. C.. F.. F.. F..
+D.. Cb2 Cb2 B.. B.. Fz4 Fz4
+Dc. D.. B.. B.. B.. A.. Ap.
+D.. D.. B.. B.. B.. Ek3 A..
+D.. D.. Ba1 E.. E.. Ek3 E..
+D8. Dc. Ba1 E.. E.. E.. E..
+D8. D.. E.. E.. E.. Ec. Et.
+open Grandma's_House 2 4 N door
+open Grandma's_House 2 5 E door
+open Grandma's_House 4 7 S door
+open Grandma's_House 7 2 E door
 person D Dasher m
-person J Juniper f
 person P Pebble f
+person C Comet m
+person V Vixen f
+person J Juniper f
+person T Tinsel m
 silent ? Stocking m
-barred animals BCD A C D E off b a z g
-clue B is not in C
-clue M is col 7
-clue C is not beside 3
-clue D with C
-clue J dir D 0 -1
-clue J is line row 3
-clue P is on z
-extra B is line row 5
-extra M is line row b
-extra C is in F
+barred animals DCV A C E F off a b c 8 z
+clue D offset C 2 *
+clue D is col 5
+clue P is in C
+clue P is front door
+clue C is not beside t
+clue V is line row a
+clue J is line col p
+clue T alone
 extra C is border
-extra D is col 4
-extra D is line row r
-extra J is on g
-solution B=1:6:2 M=1:4:7 C=1:1:1 D=1:2:4 J=1:3:3 P=1:7:6 ?=1:5:5
+extra V is not border
+extra J is in E
+extra T is row 3
+extra T is line row c
+solution D=1:4:5 P=1:1:4 C=1:2:1 V=1:5:2 J=1:6:7 T=1:3:6 ?=1:7:3
 ''',
   ),
   FrozenBookCase(
@@ -4276,59 +4296,57 @@ solution B=1:6:2 M=1:4:7 C=1:1:1 D=1:2:4 J=1:3:3 P=1:7:6 ?=1:5:5
     id: 'book-christmas-09-88',
     tier: 'hard',
     size: '7x7',
-    sha256: 'd465207d7e2ced337eebeafc74949f315e2455ba747c8bd71e5d51752ad0e6d7',
+    sha256: 'bb7e3b5ce7b5283c4e5ea99efe448f6c1cae5225574316141356997ba69d4e92',
     text: '''
 case book-christmas-09-88
 title The Curious Wreath in the Bedroom
 setting grandma
 lost wreath
-area A Garage
-area B Hall
+area A Kitchen
+area B Garage
 area C Bathroom
-area D Snowy Garden
-area E Kitchen
+area D Hall
+area E Living Room
 area F Bedroom
+kind k block kitchen worktop
 kind a sit car
-kind i sit long bench
 kind z sit bathtub
-kind 4 block snow pile
-kind n block corner counter
+kind q block bookshelf
+kind g sit long sofa
+kind e sit armchair
+kind 2 block fir tree
 kind b sit bed
 grid Grandma's_House 7 7
-En4 En4 E.. E.. E.. E.. E..
-E.. En4 E.. C.. Cz3 C.. C..
-E.. F.. F.. C.. Cz3 B.. B..
-D4. Fb5 Fb5 B.. B.. B.. B..
-D4. F.. F.. Bi2 Bi2 Bi2 B..
-D.. F.. F.. B.. A.. A.. A..
-D.. D.. F.. A.. A.. Aa1 Aa1
-open Grandma's_House 2 4 N door
-open Grandma's_House 4 1 N door
-open Grandma's_House 7 4 W door
+D.. D.. D.. Dq. F.. E.. E..
+A.. A.. A.. F.. F.. E.. E2.
+Ak1 A.. A.. Fb5 Fb5 E.. E..
+Ak1 A.. F.. F.. F.. E.. Eg4
+C.. C.. Ba2 B.. E.. E.. Eg4
+C.. Cz3 Ba2 B.. B.. E.. Eg4
+C.. Cz3 B.. B.. B.. E.. Ee.
+person G Ginger m hat,glasses
+person M Mrs_Claus f hat,scarf
+person P Pebble f hat
+person S Santa m hat
 person V Vixen f hat
-person P Pebble f
-person N Noel m scarf
-person C Comet m
-person M Mrs_Claus f glasses
-person J Juniper f scarf
+person T Tinsel m hat,scarf
 silent ? Wreath m
-barred animals VC B C E F off a i z b
-clue V is beside 4
-clue P is col 6
-clue N alonewith J
-clue C is front door
-clue M is row 3
-clue J dir P -1 0
-clue * group m border
-clue * count 0 on i
-extra P is line col i
-extra P is in A|B
-extra N is in E
-extra N is line row n
-extra M is in F
-extra J is beside n
-extra J is line col b
-solution V=1:6:1 P=1:4:6 N=1:1:5 C=1:7:4 M=1:3:2 J=1:2:3 ?=1:5:7
+barred animals V A C D E F off a z g e b
+clue G is in C|D
+clue M is line col q
+clue P is row 6
+clue S is line col k
+clue S is in C|F
+clue V others hat 1
+clue V is line col b
+clue T is on g
+clue * count 1 on b
+extra G is in D|E
+extra M is line row k
+extra P is in B|E
+extra P is line row g
+extra S is line row a
+solution G=1:1:2 M=1:3:4 P=1:6:3 S=1:5:1 V=1:7:5 T=1:4:7 ?=1:2:6
 ''',
   ),
   FrozenBookCase(
@@ -4336,66 +4354,65 @@ solution V=1:6:1 P=1:4:6 N=1:1:5 C=1:7:4 M=1:3:2 J=1:2:3 ?=1:5:7
     id: 'book-christmas-09-89',
     tier: 'hard',
     size: '8x8',
-    sha256: '9e6543058905c7d50af02ccc926ef7d9c247cd621546442dfc6724b13fe9a937',
+    sha256: 'd1321e680aaf5657ed74a580cb517ee6f7c9bdde0e86c30407ecd3dbe6cb3ea2',
     text: '''
 case book-christmas-09-89
 title The Curious Toy Train in the Bedroom
 setting grandma
 lost toy_train
-area A Garage
+area A Bedroom
 area B Hall
-area C Bedroom
-area D Bathroom
+area C Garage
+area D Kitchen
 area E Living Room
-area F Snowy Garden
-area G Kitchen
-kind a sit car
-kind q block bookshelf
+area F Bathroom
+area G Snowy Garden
 kind b sit bed
-kind z sit bathtub
-kind f sit corner sofa
+kind c sit chair
+kind r sit rug
+kind a sit car
+kind 8 sit sledge
+kind k block kitchen worktop
+kind g sit long sofa
 kind e sit armchair
-kind l block long table
-kind m block fireplace
-kind 3 block pine tree
-kind n block corner counter
+kind z sit bathtub
+kind 4 block snow pile
 grid Grandma's_House 8 8
-F.. F.. B.. A.. A.. A.. A.. A..
-F.. F3. B.. Bq. Bq. B.. Aa1 Aa1
-F.. E.. E.. E.. C.. C.. A.. G..
-F3. El5 Em. E.. Cb2 C.. Gn6 Gn6
-Ef4 El5 E.. E.. Cb2 C.. Gn6 G..
-Ef4 Ef4 Ee. E.. C.. Dz3 Dz3 G..
-E.. E.. E.. C.. C.. D.. D.. G..
-E.. E.. E.. E.. D.. D.. D.. G..
-person G Ginger m glasses
-person B Blitzen m
-person P Pebble f scarf
+A.. A.. A.. A.. Ac. Eg4 F.. Fz5
+A.. A.. Ab1 Ab1 A.. Eg4 Ee. Fz5
+C.. C.. C.. C.. E.. Eg4 F.. F..
+Ca2 Ca2 C.. C.. E.. G.. G.. G..
+C.. C.. C8. E.. E.. G.. G4. G..
+Dk3 D.. D.. E.. G4. G.. B.. B..
+Dk3 D.. D.. E.. E.. E.. Br. B..
+D.. D.. D.. E.. E.. E.. B.. Br.
+person G Ginger m
+person F Frosty m glasses,scarf
+person V Vixen f scarf
+person B Blitzen m hat
 person J Juniper f hat
-person V Vixen f glasses
-person T Tinsel m hat
-person C Comet m hat,glasses
+person S Santa m
+person M Mrs_Claus f hat
 silent ? Toy_train m
-barred animals BVC B C D E G off a b z f e
-clue G is in B|G
-clue B dir G -1 -1
-clue P notwith T
-clue J is in E
-clue J is not beside l
-clue V offset C * -3
-clue T is row 7
-clue T is in A|D
-clue C offset G -3 *
-extra G is line row f
-extra B is beside 3
-extra B is col 1
-extra P is in C|E
-extra P is in C|G
-extra J is border
-extra V is areacorner
-extra C is beside a
-extra C is line col z
-solution G=1:6:8 B=1:2:1 P=1:4:5 J=1:8:2 V=1:1:4 T=1:7:6 C=1:3:7 ?=1:5:3
+barred animals VB A B D E F off b c a 8 g e z
+barred outdoors F A B C D E F off a
+clue G dir F 1 -1
+clue F is line col e
+clue V dir J 1 -1
+clue V is col 2
+clue B is areacorner
+clue B alonewith F
+clue J is in A|D
+clue S is beside c
+clue S is row 1
+clue M is line row 4
+extra G is col 6
+extra G is in B|E
+extra B is in E|G
+extra J is line row e
+extra J is beside b
+extra M is in D|F
+solution G=1:7:6 F=1:4:7 V=1:3:2 B=1:5:8 J=1:2:5 S=1:1:4 M=1:6:3 ?=1:8:1
 ''',
   ),
   FrozenBookCase(
@@ -4403,62 +4420,61 @@ solution G=1:6:8 B=1:2:1 P=1:4:5 J=1:8:2 V=1:1:4 T=1:7:6 C=1:3:7 ?=1:5:3
     id: 'book-christmas-09-90',
     tier: 'hard',
     size: '8x8',
-    sha256: '23aa1c63910baa956f1a9603d867e3bc37517f95b852abb20d40fd496aeda598',
+    sha256: '11dd4dbca14a8232b6bc9608a655bd834b8093340397ed70c6513d4994e08787',
     text: '''
 case book-christmas-09-90
 title The Curious Toy Drum in the Garage
 setting grandma
 lost toy_drum
-area A Bedroom
+area A Bathroom
 area B Snowy Garden
-area C Bathroom
-area D Kitchen
-area E Hall
-area F Living Room
+area C Kitchen
+area D Hall
+area E Living Room
+area F Bedroom
 area G Garage
-kind b sit bed
-kind h block hedge
 kind z sit bathtub
-kind p block plant
+kind 8 sit sledge
 kind k block kitchen worktop
-kind u sit long rug
-kind d sit sofa
+kind s block shelf
+kind p block plant
+kind g sit long sofa
 kind e sit armchair
+kind b sit bed
 kind a sit car
 grid Grandma's_House 8 8
-E.. Ep. Ab1 Ab1 A.. G.. Ga7 Ga7
-Eu5 E.. E.. A.. A.. A.. D.. G..
-Eu5 E.. E.. A.. Dk4 Dk4 D.. G..
-Eu5 E.. E.. D.. D.. D.. C.. G..
-E.. E.. E.. Fd6 C.. C.. C.. G..
-E.. E.. F.. Fd6 C.. Cz3 Cz3 Cp.
-E.. E.. F.. Fe. F.. C.. C.. C..
-B.. Bh2 Bh2 B.. F.. F.. C.. Cp.
+E.. E.. Az1 Az1 A.. G.. G.. G..
+E.. E.. E.. A.. A.. A.. D.. G..
+Ee. E.. E.. A.. Dp. D.. Dp. Ga5
+Eg3 Eg3 Eg3 D.. D.. D.. Cs. Ga5
+E.. E.. E.. F.. C.. C.. C.. G..
+E.. E.. F.. F.. C.. C.. C.. C..
+E.. E.. F.. Fb4 Fb4 Ck2 Ck2 Cs.
+B.. B.. B8. B.. F.. F.. C.. C..
+person N Noel m
 person B Blitzen m hat
-person C Comet m hat,scarf
-person F Frosty m hat,glasses,scarf
+person P Pebble f hat,scarf
+person C Comet m hat,glasses,scarf
 person S Santa m scarf
-person J Juniper f
 person T Tinsel m
-person M Mrs_Claus f hat,glasses,scarf
+person G Ginger m
 silent ? Toy_drum m
-barred animals BC A C D E F off b z d e a
-barred outdoors F A C D E F G off a
-clue B others hat 1
-clue C is line row d
-clue F offset M 2 *
-clue S is line col u
-clue J is beside k
-clue T is in A|G
-clue M dir B 1 0
-extra B is line col z
-extra S is in C|E
-extra S is areacorner
-extra T is in A|B
-extra T is line col k
-extra M is in E|F
-extra M is in C|F
-solution B=1:1:6 C=1:5:8 F=1:8:4 S=1:7:1 J=1:3:7 T=1:2:5 M=1:6:3 ?=1:4:2
+barred animals BC A C D E F off z 8 g e b a
+clue N only beside b
+clue B is line col k
+clue P is col 7
+clue C offset N * 1
+clue S is not border
+clue S others m 1
+clue T is on e
+clue T notwith S
+clue G offset N -1 *
+extra N is line col z
+extra P is areacorner
+extra C is beside 8
+extra S is in C|G
+extra G is beside s
+solution N=1:7:3 B=1:1:6 P=1:2:7 C=1:8:4 S=1:5:5 T=1:3:1 G=1:6:8 ?=1:4:2
 ''',
   ),
   FrozenBookCase(
@@ -4466,48 +4482,44 @@ solution B=1:1:6 C=1:5:8 F=1:8:4 S=1:7:1 J=1:3:7 T=1:2:5 M=1:6:3 ?=1:4:2
     id: 'book-christmas-09-83',
     tier: 'easy',
     size: '6x6',
-    sha256: 'e736cac0e830612a82a4258c389d29322d4555b84eaef560ee5839acdc0cdda4',
+    sha256: '2ccc16b9eb3f0f3e4fa58426ab870c39f0601079deb8c18b583681f86b07998b',
     text: '''
 case book-christmas-09-83
 title The Curious Sleigh Bell in the Snowy Garden
 setting grandma
 lost bell
 area A Bathroom
-area B Living Room
-area C Bedroom
-area D Snowy Garden
-area E Kitchen
+area B Snowy Garden
+area C Garage
+area D Kitchen
+area E Hall
 kind z sit bathtub
-kind d sit sofa
-kind e sit armchair
-kind b sit bed
 kind c sit chair
-kind 8 sit sledge
-kind n block corner counter
+kind a sit car
+kind k block kitchen worktop
+kind r sit rug
 grid Grandma's_House 6 6
-Bd2 Bd2 D8. D.. A.. A..
-B.. Be. B.. E.. Az1 Az1
-B.. E.. En4 En4 E.. E..
-B.. Cc. C.. En4 E.. E..
-C.. C.. Cb3 C.. C.. E..
-C.. C.. Cb3 C.. Cc. E..
-person J Juniper f
+A.. Az1 B.. Bc. B.. B..
+A.. Az1 C.. C.. C.. C..
+A.. C.. Ca2 Ca2 C.. C..
+A.. Dk3 D.. D.. D.. D..
+D.. Dk3 Dc. D.. D.. D..
+D.. D.. D.. Er. E.. D..
 person G Ginger m
+person S Santa m
+person B Blitzen m
+person P Pebble f
 person N Noel m
-person M Mrs_Claus f
-person C Comet m
 silent ? Bell m
-barred animals C A B C E off z d e b c 8
-clue J is beside n
-clue G is corner
-clue N is row 5
-clue N is in E
-clue M is in A
-clue C is beside 8
-extra J is row 3
-extra G is row 6
-extra M is on z
-solution J=1:3:2 G=1:6:1 N=1:5:6 M=1:2:5 C=1:1:4 ?=1:4:3
+barred animals B A D E off z c a
+clue G is on c
+clue S is in A
+clue S is row 2
+clue B is col 2
+clue P is beside r
+clue N is corner
+extra N is col 6
+solution G=1:5:3 S=1:2:1 B=1:3:2 P=1:6:5 N=1:1:6 ?=1:4:4
 ''',
   ),
   FrozenBookCase(

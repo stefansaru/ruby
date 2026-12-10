@@ -491,7 +491,12 @@ void main() {
             // that the links of an area or an object print as plain words.
             'rules': <Object>[
               for (final String rule in describeRules(c, mode))
-                spans(plainSpans(rule)),
+                // The cats' climbing line names objects the line "Cats can
+                // be on:" already lists (owner, 2026-12-10, TODO 302:
+                // "ensure no duplicates"): the books leave it out. The
+                // game keeps it, having no such list.
+                if (mode != Mode.cat || rule != words.catsClimbLine(c))
+                  spans(plainSpans(rule)),
             ],
             // The objects on this grid, for the lines under the case's head.
             // "On" is what a piece of this case may be on: a cat may sit on

@@ -412,6 +412,18 @@ mixin PlUi on WordingBase, PlNames {
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'wody';
+  // The word the bath lines link to the bath's card (TODO 304), in the
+  // case both lines use ("do wanny").
+  @override
+  String get catsBathWord => 'wanny';
+  // The words the float line links to the floats' cards (TODO 313), in
+  // the case the line uses ("w łódce", "na tratwie", "w kajaku").
+  @override
+  String catsFloatWord(CatFloat f) => switch (f) {
+    CatFloat.boat => 'łódce',
+    CatFloat.raft => 'tratwie',
+    CatFloat.canoe => 'kajaku',
+  };
   @override
   String get noticeMisfit =>
       'Wszyscy są na planszy, ale coś jeszcze się nie zgadza.';

@@ -102,3 +102,4 @@ Conventions:
 | [GEN-083](GEN-083.md) | A printed book is frozen in the app, and its cases still play with every later engine |
 | [GEN-084](GEN-084.md) | A liar case does not give its lie away at a glance |
 | [GEN-085](GEN-085.md) | A printed book's cases stand among the game's cases of their level |
+| [GEN-086](GEN-086.md) | The rooms of a home keep their sizes in order: no bathroom or hall larger than a bedroom or a kitchen, the living room the largest |

@@ -415,6 +415,19 @@ abstract class WordingBase extends Wording {
   /// the words the rule line links to the case's water.
   String get catsWaterWord;
 
+  /// The word of [catsBathRule] and [catsWaterBathRule] that says the
+  /// bathtub ("bathtub", "cadă", "wanny" in the case the Polish line
+  /// needs): the words the rule line links to the bath's own card (owner,
+  /// 2026-12-10, input/3, TODO 304: "cadă" a chip like "blat"; until then
+  /// the bath lines linked nothing).
+  String get catsBathWord;
+
+  /// The word of [catsWaterFloatRule] that names float [f] ("raft",
+  /// "plută", "tratwie" in the case the Polish line needs): the words the
+  /// rule line links to the float's own card (owner, 2026-12-10, the Cats
+  /// book, case 17, TODO 313: "please make the 'raft' bolded too").
+  String catsFloatWord(CatFloat f);
+
   /// Which water line Cats case [c] says, before its links: with a
   /// bathtub [catsWaterBathRule] when it has a water area and
   /// [catsBathRule] when it has none (owner, 2026-12-09, B6; GEN-081);
@@ -434,24 +447,50 @@ abstract class WordingBase extends Wording {
   /// (owner, 2026-12-07, problem 111: "Everywhere tappable"; a tap lights
   /// the water). The link is a [waterLink], which lights only the bare
   /// squares of that area, not a raft or a boat on it (owner, the same
-  /// day, problem 121). Plain when [c] has no closed area or several (no
-  /// setting has two waters), or when the word is not in the line. The
-  /// words read the same.
+  /// day, problem 121). The water is left plain when [c] has no closed
+  /// area or several (no setting has two waters), or when the word is
+  /// not in the line. With a bathtub on the grid, [catsBathWord] is a
+  /// link to the bath's card, as the climbing line links its objects
+  /// (owner, 2026-12-10, TODO 304). The words read the same.
   String catsWaterLine(CaseDef c) {
-    final line = catsWaterPlain(c);
+    var line = catsWaterPlain(c);
     final closed = <int>[
       for (var a = 0; a < c.areas.length; a++)
         if (c.areas[a].closed) a,
     ];
-    if (closed.length != 1) return line;
-    final word = RegExp(
-      r'(?<![\p{L}\p{N}])' + RegExp.escape(catsWaterWord) + r'(?![\p{L}\p{N}])',
+    if (closed.length == 1) {
+      line = _linkWord(line, catsWaterWord, '$waterLink${closed.single}');
+    }
+    if (hasBath(c)) {
+      line = _linkWord(line, catsBathWord, _kindLink(c, bathKind));
+    }
+    // The raft, the boat, the canoe a cat may sit on (TODO 313).
+    for (final f in floatOf(c)) {
+      final kind = catFloatKinds.entries.firstWhere((e) => e.value == f).key;
+      line = _linkWord(line, catsFloatWord(f), _kindLink(c, kind));
+    }
+    return line;
+  }
+
+  /// The id a link to the object kind named [name] of [c] carries
+  /// (`obj:sit:raft`, `obj:block:bathtub`; glossary.dart's `objectLinkOf`).
+  static String _kindLink(CaseDef c, String name) {
+    final kind = c.kinds.firstWhere((ObjectKind k) => k.name == name);
+    return '$objectLink${kind.canOccupy ? 'sit' : 'block'}:$name';
+  }
+
+  /// [line] with the first whole [word] in it a link to [id]; [line]
+  /// itself when the word is not there. Only the plain words are searched,
+  /// never inside a link already made.
+  static String _linkWord(String line, String word, String id) {
+    final at = RegExp(
+      r'(?<![\p{L}\p{N}\[|])' + RegExp.escape(word) + r'(?![\p{L}\p{N}|\]])',
       unicode: true,
     ).firstMatch(line);
-    if (word == null) return line;
-    return '${line.substring(0, word.start)}'
-        '${link('$waterLink${closed.single}', word.group(0)!)}'
-        '${line.substring(word.end)}';
+    if (at == null) return line;
+    return '${line.substring(0, at.start)}'
+        '${link(id, at.group(0)!)}'
+        '${line.substring(at.end)}';
   }
 
   /// [phrase] naming area [a] of [c], linked ([linkIn]).

@@ -38,6 +38,96 @@ proof of the key pages the owner ruled on its design the same evening ("The owne
 rulings on the proof"), and every book of every language is made this way since. What
 the Word layout did is in docs/History.md (2026-12-08, "The books leave Word").
 
+## The owner's requests of 2026-12-10, mid-morning (TODO 302 to 309)
+
+Asked with three screenshots in `input/` and a second note the same hour.
+
+1. **No line twice on a case's statements page (TODO 302, `input/1`):** the cats'
+   climbing line ("Cats can also sit on the wardrobes, the shelf and the washer.") named
+   objects the line "Cats can be on:" already lists, so the books leave it out
+   (`book_test.dart`, `'rules'`); the game keeps it, having no such list. **The statements
+   about everyone** ("No cat was on the bed, and the sock wasn't there either.") stand
+   behind a lightbulb like the rule lines, not in a yellow box (`case_top`; the box from
+   2026-12-07 until then, `.general` gone from the stylesheet).
+2. **The bath's word is a chip (TODO 304, `input/3`):** "Pisicile nu intră în cadă." links
+   "cadă" to the bath's card, as the climbing line links its objects; every language has
+   its word (`catsBathWord`; `catsWaterLine` in base.dart links it beside the water).
+3. **Cats, Normal, case 12 (TODO 303, `input/2`)** has one solution by both solvers
+   (`book-cat-02-19`, "The Lost Sardine Tin in the Barn"). The last step hangs on the
+   find taking a column of its own: with the cats placed, the tin has two squares in the
+   Field in row 2, and Adam's column rules one out. The game says this only as "look for
+   it on the square left over" (How to play) and "No two cats share a row or a column"
+   (glossary); a clearer sentence is proposed to the owner (TODO 310).
+4. **The hint walks (TODO 305):** a statement of the person's own that takes nothing the
+   taken lines and the other told statements do not is no longer told
+   ([Hints.md](Hints.md), "The order of the reasons", 2).
+5. **The area tags (TODO 312, `input/2.png`, the Cats book's cases 3, 4, 7, 8, 9, 11; the
+   owner first wrote "Detective"):** "Living Room" and "Bathroom" looked narrow because a
+   tab took the fewest squares that held its name, squeezed to 60% of the face. Ruled
+   "Full width first, then the bottom wall" (APP-UX-008): a tab runs across its top row at
+   full width; when the row is too short (case 8's Living Room, case 11's Orchard), it
+   stands on the area's bottom wall at its left; only then squeezed, then down the column.
+   Ruled too: **printed tabs half opaque** (solid since 2026-12-02; the game's 35%).
+6. **The float words (TODO 313, case 17):** "raft", "boat" and "canoe" in the water line
+   are chips that open the object's card, in every language (`catsFloatWord`), as the
+   water and the bath are.
+8. **The Cats book's subtitle (TODO 315, noon):** "Enigme de logică cu pisici" in the
+   owner's words; English "Logic puzzles with cats" (proposed) and every other language
+   likewise, the mouse no longer named ("It's not only about the mouse, but also other
+   things"). `BookModeLine.sub` for Mode.cat: the title page, the cover, the PDF's title,
+   the settings sheet's subtitle.
+9. **A QR code on the cover (TODO 316):** `https://jini.solutions/` as a 24 mm code in the
+   lower left of the back cover, above the website line (`qr_data_uri` in
+   `tool/book_cover.py`, drawn by the `segno` package: `py -3 -m pip install segno`;
+   without it the cover prints with no code and the run reports a problem).
+7. **Room sizes (TODO 314, GEN-086):** "the bathroom should be the smaller room, and the
+   livingroom the bigger room": the generator rejects a home whose bathroom or hall is
+   larger than a bedroom or a kitchen, or whose living room is not the largest room. Every
+   pack and the three draft books made again the same day.
+
+### The cover and KDP's settings (TODO 306 to 309, 2026-12-10)
+
+*Why (owner, 2026-12-10):* "generate a pdf with the exact sizes for KDP containing the
+cover for the paperback", "generated together with the books"; "a txt in the output with
+the book settings, fields required, and what to fill in, including sizes and also
+descriptions, tags"; the KDP pages read by subagents, the algorithm reviewed by ChatGPT
+and Gemini.
+
+- **KDP's numbers** were read from kdp.amazon.com on 2026-12-10 by two web agents
+  (`output/kdp/kdp_facts_2026-12-10.md`): cover width = bleed + back + spine + front +
+  bleed, height = bleed + trim + bleed, bleed 0.125 in; spine = pages x 0.002347 in for
+  premium colour on white paper, the one colour option KDP offers for A4 (standard colour
+  "is not available for the A4 paper size"); spine text from 79 pages, 0.0625 in from the
+  folds; the barcode KDP's own, in the lower right of the back cover; 650 MB a file at
+  most, 40 advised; CMYK recommended, no colour profile, flattened, 300 dpi.
+- **`tool/book_cover.py`** computes the geometry from KDP's trim in inches (A4 is 8.27 x
+  11.69 in there, 210.06 x 296.93 mm) and the even page count (KDP adds a blank page to an
+  odd book), lays the cover out in HTML (back, spine, front; the book's colours and faces;
+  the title page's picture at 66 % of the front, over 300 dpi from the KDP map; text 0.25
+  in inside the trim; a white box 2 x 1.2 in for the barcode, 0.25 in from the spine and
+  the bottom trim; the back's text stopped above it) and prints it with the same headless
+  Chrome at `@page` = the cover's size, then checks the PDF's page size and count. A
+  **guide PNG** draws the trim, the folds, the safe areas and the barcode box over the
+  same cover, for the eye, not for upload. The **settings sheet** lists KDP's three tabs
+  with proposed answers, the sizes, the printing cost (1.00 + 0.080 USD a page on
+  amazon.com for a large trim in premium colour) and the lowest list price at 60 %.
+- **Where:** `make_one` writes them beside the KDP PDF, `out/<lang>/kdp_cover/<base>_a4_cover.pdf`,
+  `..._cover_guide.png` and `..._kdp_settings.txt`; a `--proof` of the KDP target writes
+  the same three into `output/book_proof/`.
+- **ChatGPT and Gemini (2026-12-10, `output/translation/ai/kdp_cover_review_*`)** agreed
+  with the formula and the barcode place and corrected four things, all taken: the
+  large-trim price (0.080, not the help page's 0.065 example), no CSS opacity (live
+  transparency in the PDF), a stop for the back's text above the barcode box, KDP's trim
+  inches and the even page count. Both: an RGB PDF from Chrome is accepted; spine text top
+  to bottom is the English convention, continental Europe runs it bottom to top, KDP takes
+  either (open for the owner, per language); the cover's words must match the listing
+  (series and volume); AI-drawn art and AI-drafted translations are to be declared;
+  "Low-content book" stays unchecked; a free KDP ISBN sets the imprint to "Independently
+  published"; expanded distribution is not offered for A4 premium colour.
+- **Proposed design, not approved:** there is no cover and no final title (TODO 49). The
+  author's name, the finish, the price, the reading age and the AI declaration are the
+  owner's (marked OWNER DECIDES in the sheet).
+
 ## The owner's requests of 2026-12-10 (TODO 295 to 300)
 
 Asked on the morning of 2026-12-10, after the phone install, on the books of
@@ -145,7 +235,8 @@ is in docs/History.md (2026-12-09).
    the case, and look alike.
 6. **B7, a cards page with room to spare:** "for cases that have empty space like Cats #26
    on the hints page, we should center the hints vertically". On a spread's cards page the
-   gaps (1) heading line to lightbulb lines, (2) lightbulb lines (and the box) to the
+   gaps (1) heading line to lightbulb lines, (2) lightbulb lines (and, until 2026-12-10,
+   the box) to the
    cards, (3) cards to the answer line are equal and share the room the cards leave; the
    answer line and the rules line stay at the bottom; the cards keep their own height. A
    one-page case has the same equal gaps over its top part (heading, lines, cards, grids),
@@ -353,7 +444,7 @@ Romanian KDP A4) and ruled the same evening, by multiple choice:
    14 points of VT323; a one-page case that would need less becomes a spread (the run
    names it). The sizes are measured per book, target and size, and printed by the run.
    On a spread's page of cards the lines under the head ("You can be on", the case's
-   rules, the box) give way with the cards, to 13.5 points at the least, and a head is
+   rules, the statements about everyone) give way with the cards, to 13.5 points at the least, and a head is
    2.3 times the type (2.5 in the proof): the French cats book's case 59 (9x9, nine
    cards) did not fit at 14 points otherwise, and its size would have set every spread of
    that book smaller.
@@ -373,7 +464,7 @@ Romanian KDP A4) and ruled the same evening, by multiple choice:
    books already use; no new art).
 4. **The cards as shown are approved:** a card tinted with its person's colour, a
    coloured left edge, the letter badge on the head, the statements about everyone in a
-   yellow box.
+   yellow box (behind a lightbulb like the rule lines since 2026-12-10, TODO 302).
 5. **Etsy under 20 MB, 9x9 on Letter and the running head** (the coordinator's defaults,
    not objected to): the practice grid of a download is a lighter grey JPEG (560 pixels),
    the maps 960 pixels at quality 72, the heads 150 pixels; the 10.4 mm squares of a 9x9
@@ -623,7 +714,7 @@ The books say **grid**, never "map", and **case** for a puzzle (owner, 2026-12-0
 | 4 | "When you are stuck": the tips, on a page of their own since 2026-12-08. |
 | 5 onwards | What the words mean, only the words this book uses: each word a row, its picture 40 mm wide on the left and its explanation on the right, four a page (B3, 2026-12-09), the rows at even vertical spacing and the words shared out so that no page is nearly empty (TODO 281, 2026-12-09); the three case-rule words with the books' own pictures. |
 | 3 per chapter | First: "Chapter 1", place, levels, and a line per case at the body's size: "page 10 4×4 Case 1 Very easy" (owner, 2026-12-07, problem 131: the page first, then the size, then the case; no place, it is the chapter's; 16 points since TODO 280, 2026-12-09). Then two pages under "What you will see on the grid" (TODO 286, 2026-12-09; one until then): the objects of the place one can be on, then those that fill their square (how many squares a long one covers) and the areas. On any page. |
-| 1 per case up to 6x6 | Number, level, size, cast; the lines of where one may be and the case's rules; the statements about everyone in a box; the cards two to a row, filling the room; under them the grid and the practice grid, "Try ideas here", side by side and the same size; the answer line and links to the words and the solution. On any page (owner, 2026-12-08). |
+| 1 per case up to 6x6 | Number, level, size, cast; the lines of where one may be, the case's rules and the statements about everyone, each behind a lightbulb (the statements in a box until 2026-12-10, TODO 302); the cards two to a row, filling the room; under them the grid and the practice grid, "Try ideas here", side by side and the same size; the answer line and links to the words and the solution. On any page (owner, 2026-12-08). |
 | 2 per case 7x7 to 9x9 | Left (even) page: the head as above and the cards, as large as the page allows. Right: the grid, the answer line, the practice grid under it as large as the grid, links to the words and to the solution (owner, 2026-12-08). |
 | 3 per case from 10x10 | The cards, the grid, the practice grid, from a left page (owner, 2026-12-08; no such case in volume 1). |
 | 10 | Solutions, six a page in two columns of three (owner, 2026-12-09; nine until then): over each solved grid "Case 48" and "page 98" side by side, centred; under it the case's code as bare digits (TODO 278, 2026-12-09). |
@@ -1386,11 +1477,13 @@ squares, most of it Word.
   numbers the page order (TODO 279, above).
 - **A native reader** of any language but English (TODO 142): the books' own words and
   the game's are agent drafts read by ChatGPT only.
-- **Covers** for KDP (front, spine, back, with bleed) are a separate file KDP asks for.
-- **The store rules were read from summaries, not from the stores' own pages**: KDP's
-  margins by page count, whether KDP prints A4 in every marketplace, KDP's duty to
-  declare AI-made pictures and text, Etsy's rules on AI-made and machine-made listings,
-  Etsy's file size limit. To be read on kdp.amazon.com and etsy.com before uploading.
+- **Covers** for KDP are made since 2026-12-10 ("The cover and KDP's settings"), a
+  proposed design; not yet seen by KDP's previewer.
+- **The store rules were read from summaries, not from the stores' own pages** until
+  2026-12-10, when KDP's were read live (`output/kdp/kdp_facts_2026-12-10.md`): margins
+  by page count, A4 in premium colour only, the AI declaration. Still from summaries:
+  whether KDP prints A4 in every marketplace, Etsy's rules on AI-made and machine-made
+  listings, Etsy's file size limit. To be read on etsy.com before uploading.
 - **No printed proof.** Whether a 9x9 map reads on paper is judged on paper.
 - The books use the places of their mode's pack (twelve each, `bookSettings`; the sixteen of the first packs until 2026-12-02). More places: `docs/Settings.md`,
   "Proposed places".

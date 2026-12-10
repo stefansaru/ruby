@@ -12,32 +12,32 @@ const List<FrozenBookCase> vol001Ed001 = <FrozenBookCase>[
     id: 'book-detective-01-01',
     tier: 'tutorial',
     size: '4x4',
-    sha256: 'ecfade008c0bfb23e04beb2829b05c0e0df6dd80725c65b3b716acac776731d4',
+    sha256: 'b40b80b6c842fbe761dfcf7e4675843d67f01bd27f5e8334a6313741da8ccde8',
     text: '''
 case book-detective-01-01
-title The Missing Ruby in the Hall
+title The Missing Ruby in the Living Room
 setting home
 area A Living Room
 area B Bathroom
-area C Hall
+area C Garden
 kind d sit sofa
 kind r sit rug
 kind z sit bathtub
-kind p block plant
+kind 3 block rose bush
 grid Home 4 4
-B.. Bz2 A.. A..
-B.. Bz2 Ar. A..
-B.. Ad1 Ad1 C..
-C.. Cp. C.. C..
+C3. C.. Ad1 Ad1
+C.. C.. A.. Ar.
+C3. C.. A.. A..
+B.. B.. Bz2 Bz2
 person A Anna f
 person B Bea f
-person C Cora f
-silent V Vlad m
-clue A is row 4
-clue B is beside r
-clue B is row 1
-clue C is beside z
-solution A=1:4:4 B=1:1:3 C=1:2:1 V=1:3:2
+person C Carl m
+silent V Vanda f
+clue A is beside r
+clue A is on d
+clue B is on z
+clue C is col 1
+solution A=1:1:4 B=1:4:3 C=1:2:1 V=1:3:2
 ''',
   ),
   FrozenBookCase(
@@ -45,31 +45,32 @@ solution A=1:4:4 B=1:1:3 C=1:2:1 V=1:3:2
     id: 'book-detective-01-02',
     tier: 'tutorial',
     size: '4x4',
-    sha256: '240d9caea8dd969990c482b3237bdbbcd89c1b99afaf5705902da058f0d616e9',
+    sha256: '87924435a2768de964d6c79e5633ba224f82b8f5ca7048d923f3ea290cece4e6',
     text: '''
 case book-detective-01-02
 title The Missing Wallet in the Bedroom
 setting home
-area A Hall
+area A Bathroom
 area B Bedroom
-area C Garden
-kind q block bookshelf
+area C Living Room
+kind z sit bathtub
 kind b sit bed
-kind 3 block rose bush
+kind d sit sofa
+kind r sit rug
 grid Home 4 4
-A.. Aq. A.. Aq.
-B.. B.. A.. A..
-B.. Bb1 C3. A..
-B.. Bb1 C.. C..
-person A Adam m
+C.. C.. Bb2 Bb2
+C.. C.. B.. B..
+Cd3 Cr. B.. A..
+Cd3 A.. Az1 Az1
+person A Anna f
 person B Bea f
 person C Carl m
-silent V Vicky f
-clue A is beside 3
-clue B is on b
-clue C is col 4
-extra C is in A
-solution A=1:4:3 B=1:3:2 C=1:2:4 V=1:1:1
+silent V Val m
+clue A is on d
+clue B is beside b
+clue B is col 4
+clue C is on z
+solution A=1:3:1 B=1:2:4 C=1:4:3 V=1:1:2
 ''',
   ),
   FrozenBookCase(
@@ -109,32 +110,34 @@ solution A=1:3:1 B=1:1:2 C=1:4:4 V=1:2:3
     id: 'book-detective-01-04',
     tier: 'tutorial',
     size: '4x4',
-    sha256: '852660bbecd2ccd4537cefb28663dab17dd2f5d27652d06035e11295badad5ea',
+    sha256: 'e9cec75ee28d408f388260e9b3bae10740e8afb391a79e4bc604f55a45457ce7',
     text: '''
 case book-detective-01-04
 title The Missing Crown in the Bathroom
 setting home
-area A Living Room
-area B Garage
+area A Garage
+area B Living Room
 area C Bathroom
-kind d sit sofa
-kind r sit rug
 kind a sit car
+kind f sit corner sofa
+kind r sit rug
 kind z sit bathtub
 grid Home 4 4
-B.. B.. Ba2 B..
-B.. B.. Ba2 Ad1
-Cz3 C.. Ar. Ad1
-Cz3 C.. A.. A..
+B.. Br. A.. Aa1
+B.. Bf2 A.. Aa1
+Bf2 Bf2 C.. Cz3
+B.. B.. C.. Cz3
 person A Anna f
 person B Bea f
-person C Cora f
-silent V Val m
+person C Carl m
+silent V Vanda f
+clue A is col 1
 clue A is beside r
-clue B is row 2
-clue B is on a
+clue B is in C
 clue C is on z
-solution A=1:3:4 B=1:2:3 C=1:4:1 V=1:1:2
+clue C is row 3
+extra B is col 3
+solution A=1:1:1 B=1:4:3 C=1:3:4 V=1:2:2
 ''',
   ),
   FrozenBookCase(
@@ -142,39 +145,38 @@ solution A=1:3:4 B=1:2:3 C=1:4:1 V=1:1:2
     id: 'book-detective-01-05',
     tier: 'easy',
     size: '5x5',
-    sha256: '0f1f55c7fa9a340177c078a8749f74af32933091a842810792fc6f0607929915',
+    sha256: '6821e7d047245d3ad9e0b93ea81a52f5be5b9dee5b5903acc89853ac6e2166f3',
     text: '''
 case book-detective-01-05
-title The Missing Pocket Watch in the Garden
+title The Missing Pocket Watch in the Hall
 setting home
-area A Living Room
+area A Garage
 area B Hall
-area C Garage
+area C Bedroom
 area D Garden
-kind d sit sofa
-kind r sit rug
-kind q block bookshelf
 kind a sit car
-kind 4 block apple tree
+kind p block plant
+kind b sit bed
+kind 3 block rose bush
 grid Home 5 5
-C.. C.. B.. Bq. A..
-C.. C.. C.. A.. A..
-C.. Ca2 A.. A.. A..
-C.. Ca2 D4. Ad1 Ad1
-D.. D.. D.. A.. Ar.
+B.. Bp. D.. A.. Aa1
+Bp. B.. D3. D.. Aa1
+B.. C.. C.. C.. A..
+B.. Cb2 C.. C.. C..
+B.. Cb2 C.. C.. C..
 person A Adam m
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dana f
-silent V Vera f
-clue A is beside 4
-clue B is beside a
-clue C is beside d
-clue C is col 4
-clue D is in A
-clue D is row 2
-extra B is col 1
-solution A=1:5:3 B=1:4:1 C=1:3:4 D=1:2:5 V=1:1:2
+silent V Victor m
+clue A is beside p
+clue B is beside 3
+clue C is in B
+clue C is row 2
+clue D is corner
+extra A is col 1
+extra D is col 5
+solution A=1:3:1 B=1:1:3 C=1:2:2 D=1:5:5 V=1:4:4
 ''',
   ),
   FrozenBookCase(
@@ -182,39 +184,39 @@ solution A=1:5:3 B=1:4:1 C=1:3:4 D=1:2:5 V=1:1:2
     id: 'book-detective-01-06',
     tier: 'easy',
     size: '5x5',
-    sha256: 'd1908cb8e286ac4907e81f77919060e5765dafeb930fc800964494bf2ee6f9b8',
+    sha256: '5277526ec9045b714988ad44dce2f6ae579a382a83acfaac224d37cad80b9e1d',
     text: '''
 case book-detective-01-06
-title The Missing Painting in the Bathroom
+title The Missing Painting in the Garden
 setting home
-area A Living Room
-area B Garage
-area C Bedroom
-area D Bathroom
+area A Bathroom
+area B Garden
+area C Hall
+area D Living Room
+kind z sit bathtub
+kind h block hedge
+kind o block bookcase
 kind d sit sofa
 kind r sit rug
-kind a sit car
-kind b sit bed
-kind z sit bathtub
 grid Home 5 5
-Ad1 Ad1 A.. A.. B..
-Ar. A.. Ba2 Ba2 B..
-D.. D.. C.. B.. B..
-Dz4 D.. C.. C.. C..
-Dz4 D.. Cb3 Cb3 C..
+Co3 Co3 C.. A.. A..
+B.. C.. C.. Az1 Az1
+B.. B.. Dd4 A.. A..
+B.. B.. Dd4 D.. D..
+Bh2 Bh2 Dr. D.. D..
 person A Adam m
 person B Bea f
-person C Cora f
-person D Dana f
-silent V Vera f
-clue A is corner
-clue B is beside a
-clue C is in C
-clue D is on d
-clue D is beside r
-extra A is col 5
-extra C is col 3
-solution A=1:5:5 B=1:3:4 C=1:4:3 D=1:1:1 V=1:2:2
+person C Carl m
+person D Dan m
+silent V Viola f
+clue A is beside d
+clue B is on z
+clue B is col 5
+clue C is in B
+clue D is beside h
+clue D is col 2
+extra C is row 3
+solution A=1:5:3 B=1:2:5 C=1:3:1 D=1:4:2 V=1:1:4
 ''',
   ),
   FrozenBookCase(
@@ -222,46 +224,45 @@ solution A=1:5:5 B=1:3:4 C=1:4:3 D=1:1:1 V=1:2:2
     id: 'book-detective-01-07',
     tier: 'easy',
     size: '6x6',
-    sha256: 'face25915e7ffc716055d59b3f5b66688920d91e86b09c3b6ae197883517682d',
+    sha256: 'e6ba1c1ae673df38b2ae0e898c6ce5fa4d767f309631714ccd4574eb5337d71f',
     text: '''
 case book-detective-01-07
 title The Missing Gold Coin in the Living Room
 setting home
-area A Garage
+area A Garden
 area B Living Room
-area C Garden
-area D Hall
-area E Bathroom
-kind a sit car
-kind d sit sofa
+area C Bedroom
+area D Garage
+area E Kitchen
+kind h block hedge
+kind g sit long sofa
 kind r sit rug
-kind 3 block rose bush
-kind x block clothes rack
-kind q block bookshelf
-kind z sit bathtub
+kind b sit bed
+kind a sit car
+kind k block kitchen worktop
 grid Home 6 6
-Dx3 D.. Bd2 Bd2 Br. B..
-Dx3 D.. D.. B.. A.. Aa1
-D.. D.. Dq. A.. A.. Aa1
-D.. D.. E.. E.. A.. C..
-D.. D.. Ez5 Ez5 A.. C3.
-D.. Dx4 Dx4 E.. A.. C..
+B.. B.. B.. Da4 Da4 D..
+Ah1 Ah1 B.. Bg2 D.. D..
+A.. A.. B.. Bg2 B.. B..
+A.. C.. B.. Bg2 B.. E..
+C.. C.. B.. Br. E.. Ek5
+Cb3 Cb3 C.. C.. E.. Ek5
 person A Anna f
-person B Bea f
-person C Carl m
-person D Dana f
+person B Ben m
+person C Cora f
+person D Dan m
 person E Eli m
-silent V Vanda f
-clue A is col 2
+silent V Vicky f
+clue A is on a
 clue B is beside r
-clue C is row 3
-clue C is beside a
-clue D is beside z
-clue E is in A
-extra A is beside x
-extra D is row 4
-extra E is col 6
-solution A=1:5:2 B=1:1:4 C=1:3:5 D=1:4:3 E=1:2:6 V=1:6:1
+clue C is beside b
+clue C is col 1
+clue D is in B
+clue E is in D
+extra D is col 3
+extra D is beside g
+extra E is row 2
+solution A=1:1:5 B=1:4:4 C=1:5:1 D=1:3:3 E=1:2:6 V=1:6:2
 ''',
   ),
   FrozenBookCase(
@@ -269,48 +270,49 @@ solution A=1:5:2 B=1:1:4 C=1:3:5 D=1:4:3 E=1:2:6 V=1:6:1
     id: 'book-detective-01-09',
     tier: 'normal',
     size: '6x6',
-    sha256: '20c1777618e5c90f3fa825cdc313e13552602ae53b3a155579a4c0a54adc458c',
+    sha256: '67067d76b381d25599a00f29bd99184ba1652a541be78d0ecc105c9787728aaa',
     text: '''
 case book-detective-01-09
-title The Missing Key in the Bedroom
+title The Missing Key in the Garden
 setting home
-area A Garden
-area B Living Room
-area C Bedroom
-area D Bathroom
+area A Bedroom
+area B Garden
+area C Bathroom
+area D Hall
 area E Kitchen
-kind e block tree
-kind d sit sofa
-kind r sit rug
 kind b sit bed
+kind w block wardrobe
+kind h block hedge
 kind z sit bathtub
-kind p block plant
+kind r sit rug
 kind k block kitchen worktop
+kind c sit chair
 grid Home 6 6
-E.. E.. Ek4 Ek4 E.. B..
-D.. D.. E.. E.. Br. B..
-D.. D.. D.. Bd1 Bd1 C..
-Ae. D.. Dp. D.. D.. C..
-A.. Dr. D.. Dr. D.. Cb2
-A.. A.. D.. Dz3 Dz3 Cb2
+Aw2 A.. C.. B.. B.. B..
+Aw2 A.. Cz4 Cz4 Bh3 Bh3
+A.. A.. C.. D.. D.. Dr.
+A.. E.. E.. D.. D.. Dr.
+A.. Ab1 E.. E.. E.. Ek5
+A.. Ab1 E.. E.. Ec. Ek5
 person A Anna f
 person B Ben m
-person C Cora f
+person C Carl m
 person D Dana f
-person E Eva f
-silent V Vera f
-clue A dir E -1 -1
-clue B is col 2
-clue C only beside r
-clue C offset E * -2
-clue D is beside b
-clue E is in B
-extra A is line col e
-extra A is areacorner
-extra B is border
-extra C is line row b
-extra E is col 5
-solution A=1:1:1 B=1:6:2 C=1:5:3 D=1:4:6 E=1:2:5 V=1:3:4
+person E Eli m
+silent V Val m
+clue A offset B 2 *
+clue A is line col z
+clue B is line col k
+clue C offset E 1 *
+clue C with E
+clue D only beside w
+clue E is row 4
+extra A is not border
+extra C is line col c
+extra D is col 2
+extra E is line row r
+extra E is areacorner
+solution A=1:3:4 B=1:1:6 C=1:5:5 D=1:2:2 E=1:4:3 V=1:6:1
 ''',
   ),
   FrozenBookCase(
@@ -318,49 +320,48 @@ solution A=1:1:1 B=1:6:2 C=1:5:3 D=1:4:6 E=1:2:5 V=1:3:4
     id: 'book-detective-01-10',
     tier: 'normal',
     size: '6x6',
-    sha256: 'c91fbecd1384370d03c5b8609c9460d7cc87df56fcc37692dac405e0e114ef57',
+    sha256: '7b288e0e6a3c0747ad3559c27b0a76eee95bcd449bb87f90410d6d71bee1886f',
     text: '''
 case book-detective-01-10
-title The Missing Piggy Bank in the Kitchen
+title The Missing Piggy Bank in the Garden
 setting home
-area A Kitchen
-area B Living Room
-area C Garage
-area D Bedroom
+area A Garage
+area B Garden
+area C Bedroom
+area D Living Room
 area E Hall
-kind k block kitchen worktop
-kind d sit sofa
-kind r sit rug
 kind a sit car
+kind 3 block rose bush
 kind b sit bed
-kind c sit chair
-kind o block bookcase
+kind g sit long sofa
+kind r sit rug
+kind p block plant
 grid Home 6 6
-E.. E.. A.. A.. D.. Db4
-Eo6 Eo6 Ak1 Ak1 D.. Db4
-C.. C.. C.. D.. D.. D..
-C.. Ca3 C.. D.. D.. D..
-C.. Ca3 B.. Dc. D.. Db5
-C.. C.. Bd2 Bd2 Br. Db5
+D.. D.. E.. Ep. C.. C..
+D.. D.. Dg3 E.. C.. C..
+D.. Dr. Dg3 C.. Cb2 Cb2
+D.. D.. Dg3 A.. Aa1 Aa1
+D.. D.. D.. A.. A.. A..
+B.. B3. B3. B.. B.. A..
 person A Adam m
 person B Bea f
 person C Carl m
 person D Dan m
 person E Eli m
-silent V Vlad m
-clue A offset E * -3
-clue B is in B
-clue C is beside a
-clue D is line row c
-clue D only on b
-clue E alone
-extra A is in C
-extra A is line col o
-extra B is areacorner
-extra B is line col k
-extra C is line col a
-extra E only beside k
-solution A=1:4:1 B=1:6:3 C=1:3:2 D=1:5:6 E=1:1:4 V=1:2:5
+silent V Victor m
+clue A is beside g
+clue B is in E
+clue B is row 1
+clue C dir A 1 1
+clue C is areacorner
+clue D only beside a
+clue D dir C 0 1
+clue E is beside r
+extra A is line col r
+extra C is in B
+extra D is line col b
+extra E is line row r
+solution A=1:4:2 B=1:1:3 C=1:6:5 D=1:5:6 E=1:3:1 V=1:2:4
 ''',
   ),
   FrozenBookCase(
@@ -368,45 +369,44 @@ solution A=1:4:1 B=1:6:3 C=1:3:2 D=1:5:6 E=1:1:4 V=1:2:5
     id: 'book-detective-01-08',
     tier: 'easy',
     size: '6x6',
-    sha256: '7ac45696ee671b6c703f1b4e452ea569c0cb7d12b39b66d9fb0e5276ae10f07f',
+    sha256: '0ebb652d2831dd1ee93d3506a162583e5c35d6a7804f1baa871b7b0e55354572',
     text: '''
 case book-detective-01-08
 title The Missing Diamond Ring in the Bathroom
 setting home
-area A Garage
-area B Living Room
-area C Bathroom
+area A Hall
+area B Bedroom
+area C Kitchen
 area D Garden
-area E Hall
-kind a sit car
-kind d sit sofa
-kind r sit rug
+area E Bathroom
+kind q block bookshelf
+kind b sit bed
+kind k block kitchen worktop
+kind e block tree
+kind 2 block flower bed
 kind z sit bathtub
-kind h block hedge
-kind 4 block apple tree
 grid Home 6 6
-A.. E.. Er. C.. C.. C..
-A.. B.. B.. C.. Cz3 Cz3
-Aa1 Br. B.. C.. C.. C..
-Aa1 Bd2 Bd2 B.. D.. D4.
-A.. A.. D.. D.. D.. D..
-D.. D.. D.. D.. Dh4 Dh4
-person A Anna f
-person B Ben m
+B.. B.. C.. C.. Ck2 C..
+B.. Bb1 Bb1 D.. Ck2 C..
+E.. B.. B.. D.. D23 D23
+Ez4 E.. B.. D.. De. D23
+Ez4 Aq. D.. D.. D.. D..
+A.. A.. A.. D.. D.. De.
+person A Adam m
+person B Bea f
 person C Cora f
 person D Dan m
-person E Eli m
-silent V Vlad m
-clue A is beside z
-clue A is col 5
-clue B is in A
-clue B is corner
-clue C is beside r
-clue D is beside d
-clue E is row 6
-extra C is in B
-extra C is col 2
-solution A=1:3:5 B=1:1:1 C=1:2:2 D=1:4:4 E=1:6:3 V=1:5:6
+person E Eva f
+silent V Val m
+clue A is on z
+clue B is in D
+clue C is beside 2
+clue D is col 3
+clue D is on b
+clue E is col 4
+clue E is in C
+extra B is col 5
+solution A=1:4:1 B=1:6:5 C=1:5:6 D=1:2:3 E=1:1:4 V=1:3:2
 ''',
   ),
   FrozenBookCase(

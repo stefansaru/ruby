@@ -2140,4 +2140,79 @@ its level.
   `words.dart` and from every `*_book.dart` (French loses its `bookLine` override that
   kept the credit out of `frTypo`); `page_copyright` prints the rights, the rights
   sentence, the licence on the download and the website; `book_words_test` no longer
-  looks for the faces. Books.md item 4, History.md 2026-12-10.
+  looks for the faces. Books.md item 4, History.md 2026-12-10. The batch made again with
+  the pictures reused (`--reuse-pictures --jobs 4`, 13.5 minutes): `output/20261210_080357/`,
+  120 PDFs, no problem reported; the one Notes page is in the Christmas book, before case
+  41. Committed and pushed at the owner's word (2118427).
+
+### The owner's requests of 2026-12-10, mid-morning (TODO 302 to 309)
+
+- **TODO 302 (input/1, the books):** the cats' climbing line left out of a case's rule
+  lines in the books (`book_test.dart`, `'rules'`: it names what "Cats can be on:" lists);
+  the statements about everyone behind a lightbulb (`case_top`), the yellow box gone
+  (`.general`). Books.md item 1 of the new section; History.md.
+- **TODO 303 (input/2):** `book-cat-02-19` (Cats, Normal, case 12) has one solution by both
+  solvers (`output/scratch/case12.dart`); the last step is the find's own column; the
+  game's wording of that rule is thin: proposed copy for the owner (TODO 310).
+- **TODO 304 (input/3):** `catsBathWord` in every language (`*_ui.dart`), linked by
+  `catsWaterLine` to the bath's card (`_linkWord`); `case_rule_lines_test` expects the bath
+  link, `cat_water_test` checks the word and the link in every language.
+- **TODO 305:** measured over every walk of every pack and lesson
+  (`output/scratch/walk_measure.dart`: 25,585 walks, 121,243 steps): 666 own statements
+  in 643 walks took nothing the taken lines and the other told statements did not; the
+  walk now leaves such a statement out (`_Walk.tell`, part 1; `hint_walk_test` checks that
+  a told statement takes something of its own and an untold one is covered). The 42,873
+  solver steps that narrow somebody else first are GEN-052's chain and stay. Hints.md
+  "The order of the reasons" 2; APP-GAM-006 (1).
+- **TODO 306 to 309:** two web agents read kdp.amazon.com (`output/kdp/kdp_facts_2026-12-10.md`);
+  `tool/book_cover.py` (geometry, the cover's HTML, the guide PNG, the settings sheet),
+  called by `make_one` and `proof` for the KDP target; ChatGPT and Gemini reviewed the
+  algorithm (`output/translation/ai/kdp_cover_review_*_2026-12-10.md`), their four
+  corrections taken. Books.md "The cover and KDP's settings". The English detective
+  proof's cover, guide and sheet sent to the owner. Gates green (99.10%); the batch
+  made again with the pictures reused, `output/20261210_094016/` (13.8 minutes, no
+  problem): 120 PDFs, and for every KDP book its cover, guide and settings sheet under
+  `<lang>/kdp_cover/`. Nothing committed yet.
+
+### The owner on the Cats book, late morning of 2026-12-10 (TODO 312 to 314)
+
+- **TODO 313 (case 17, "make the 'raft' bolded too"):** `catsFloatWord` in every
+  language, linked by `catsWaterLine` with `_kindLink`; `case_rule_lines_test` expects
+  the float links and words.
+- **TODO 312 (input/2.png; the owner first wrote "Detective"):** the squeezed names
+  came from `least()` taking the fewest squares that held the name at 60% width. Ruled
+  "Full width first, then the bottom wall": `tabPlace(fitsFull:)`, `standingLow`;
+  `areaTabs` passes `fitOn(n) == 100`; `tab_spot_test` (the owner's three shapes),
+  `tab_place_test` (problems 124 and 125 and input/5 move to the bottom wall where
+  the top row is one square). Ruled "50% opaque" for print: `tabPrinted` in
+  case_grid.dart. APP-UX-008, History.md.
+- **TODO 314 (GEN-086):** `homeRoomRank`, `homeRoomsOk` in gen_scene.dart, checked in
+  `drawScene` right after the sizes (no random call before the rejection);
+  `test/gen/home_rooms_test.dart`; the register row. Then the whole pipeline again:
+  book cases (`--force`), pictures of every language, `--order-only`, the draft freeze,
+  `generate_cases`, the batch (`output/progress/regen_20261210.log`). That first run
+  rejected a scene that broke the rule and ran nine pack slots and one Cats book slot out
+  of their 1500 draws (the cat book had 119 cases, so nothing was frozen and the batch
+  printed its books without codes); `homeRoomOrder` now moves the names between the
+  regions drawn instead, at no draw, and the chain ran again
+  (`output/progress/regen2_20261210.log`): every slot made, the three books frozen (9, 28
+  and 17 codes drawn), `output/20261210_115227/`, 120 PDFs and 30 covers with the QR code,
+  no problem, 24.8 minutes. The English Cats book and its cover sent to the owner. The
+  gates then named five tests: GEN-086 compared rooms across the two grids of hard-121
+  (the rule is per grid: the test and GEN-086.md say so now); three screen tests read
+  `casePacks[...].first` and the first cases changed (they now pick a case by what they
+  need: a bare corner square, an object in the top-left third; the corner tap moved under
+  the area's tag); `tabs_test` expected solid printed tabs and `tab_spot_test` the
+  Playground's name down its column (TODO 312).
+
+### The owner at noon, 2026-12-10 (TODO 315 to 318)
+
+- **TODO 315:** `BookModeLine.sub`, Mode.cat, in every `*_book.dart` ("Logic puzzles with
+  cats"; Portugal takes Brazil's line). Books.md item 8.
+- **TODO 316:** `qr_data_uri`, `.qr` on the back cover above the website line
+  (`tool/book_cover.py`); the `segno` package is needed and its install was refused to the
+  agent by the permission classifier: the owner installs it, until then the cover prints
+  without the code and the run says so.
+- **TODO 317 and 318, investigated:** `output/scratch/light_mock.py` over two book maps
+  (`output/concepts/home`, `output/concepts/farm`); the note
+  `output/concepts/lighting_tall_2026-12-10.md`; no place is at night. Waiting on rulings.

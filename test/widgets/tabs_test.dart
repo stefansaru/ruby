@@ -177,11 +177,13 @@ void main() {
       final colours = tabs(solid: solid, paper: paper);
       expect(colours, isNotEmpty);
       for (final tab in colours) {
-        // Solid only when asked: a page drawn with the screen's faces
-        // (not onPaper) can have them, and onPaper alone does not.
+        // Printed tabs only when asked: a page drawn with the screen's
+        // faces (not onPaper) can have them, and onPaper alone does not.
+        // Half opaque in print since 2026-12-10 (owner, TODO 312; solid
+        // ink until then).
         expect(
           tab.a,
-          solid ? closeTo(boardInk.a, 0.01) : closeTo(tabSeeThrough, 0.01),
+          solid ? closeTo(tabPrinted, 0.01) : closeTo(tabSeeThrough, 0.01),
         );
       }
     }

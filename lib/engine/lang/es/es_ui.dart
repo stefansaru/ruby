@@ -281,6 +281,16 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'agua';
+  // The word the bath lines link to the bath's card (TODO 304).
+  @override
+  String get catsBathWord => 'bañera';
+  // The words the float line links to the floats' cards (TODO 313).
+  @override
+  String catsFloatWord(CatFloat f) => switch (f) {
+    CatFloat.boat => 'barca',
+    CatFloat.raft => 'balsa',
+    CatFloat.canoe => 'canoa',
+  };
   @override
   String get noticeMisfit =>
       'Todos están colocados, pero algo no encaja todavía.';

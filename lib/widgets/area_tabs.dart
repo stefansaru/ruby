@@ -131,12 +131,15 @@ TextPainter tabName(
 
 /// The tabs of the area names on grid [g] of [c], written in [face]
 /// (APP-UX-008; owner, 2026-12-09, N5 and N6): each name whole at its full
-/// width, set narrower down to 60% of the face's width if need be, where
-/// [tabPlace] says: under the area's top wall at its top left, over
-/// objects if need be; on the bottom wall only when the area is one square
-/// wide and its top square holds an object; never mid-area; down the
-/// area's column when it does not fit across, and cut with an ellipsis only
-/// when it fits neither way. A flat tab over a square where someone stands
+/// width on as many squares as it needs, set narrower down to 60% of the
+/// face's width only when no spot holds it whole (owner, 2026-12-10, TODO
+/// 312; until then the fewest squares, squeezed), where [tabPlace] says:
+/// under the area's top wall at its top left, over objects if need be; on
+/// the area's bottom wall at its left when the top row is too short for
+/// the full width; on the bottom wall of a one-square-wide area whose top
+/// square holds an object; never mid-area; down the area's column when it
+/// does not fit across, and cut with an ellipsis only when it fits neither
+/// way. A flat tab over a square where someone stands
 /// in [pos] (a square index per person, -1 for nobody) moves to the area's
 /// bottom wall when the name fits there and nobody stands under it (R45).
 /// An area on another grid has none here.
@@ -213,6 +216,8 @@ List<AreaTab> areaTabs(
       mine: mine,
       bare: bare,
       fits: (int squares) => fitOn(squares) != null,
+      // At the face's full width first (owner, 2026-12-10, TODO 312).
+      fitsFull: (int squares) => fitOn(squares) == 100,
       taken: (int r, int k) => standing.contains(grid.cellAt[r][k]),
       hung: (int r, int k) {
         final other = hanging[(r, k)];

@@ -8,8 +8,10 @@ import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/more_settings.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/glossary.dart';
 import 'package:ruby/engine/lang/base.dart';
 import 'package:ruby/engine/lang/lang.dart';
+import 'package:ruby/engine/objects.dart';
 import 'package:ruby/engine/story.dart';
 
 void main() {
@@ -118,6 +120,22 @@ void main() {
           expect(said, <String>[line], reason: where);
           final want = (water ? bath : bathOnly)[language];
           if (want != null) expect(line, want, reason: where);
+          // The bath's word is a chip that opens the bath's card, as the
+          // climbing line's objects are (owner, 2026-12-10, input/3, TODO
+          // 304: "cadă" bold and tappable); the words read the same.
+          final base = w as WordingBase;
+          final linked = base.catsWaterLine(c);
+          final bathLink = objectLinkOf(
+            c.kinds.firstWhere((k) => k.name == bathKind),
+          );
+          expect(stripLinks(linked), line, reason: where);
+          expect(linksOf(linked), contains(bathLink), reason: where);
+          expect(
+            linked,
+            contains(link(bathLink, base.catsBathWord)),
+            reason: where,
+          );
+          expect(line, contains(base.catsBathWord), reason: where);
           final climb = climbLine(c);
           if (climb != null) {
             expect(climb.$1, ClimbForm.list, reason: where);

@@ -10,7 +10,7 @@ A hint is told **on the game's own grid**, one reason at a time. There is no hin
 
 The lamp starts a walk about the next person the logic can place from the board as it stands. Every square where that person could still be carries a small mark with their letter. Each step gives one reason, as a sentence in a bar above the cards, and takes away the marks that reason rules out:
 
-1. first the person's **own statements** that speak of a square by itself, in the order of their card ("She was beside a boat" leaves the marks round the boat; "She was in column 2" leaves those in that column);
+1. first the person's **own statements** that speak of a square by itself, in the order of their card ("She was beside a boat" leaves the marks round the boat; "She was in column 2" leaves those in that column), leaving out one whose squares the taken rows and columns and the other told statements take anyway (owner, 2026-12-10, TODO 305: the fewest steps; `test/engine/hint_walk_test.dart` checks both ways);
 2. then the rows and columns of the people already placed;
 3. then whatever else the solver needed, its own steps replayed: those that rule out the person's squares left, and before each, the steps that ruled out what it rests on, and so on back; nothing else.
 

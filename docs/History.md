@@ -28,6 +28,27 @@ What the books of `output/20261209_194922/` did, undone by the owner's requests 
   detective book. *Why:* "avoid having adjacent labels, even in the solution".
 - **The KDP pictures were 1300 pixels at quality 88** for the evening of 2026-12-09
   (TODO 292). *Why:* the owner: KDP takes 650 MB a file, no need to lower the quality.
+- **A book's statements page said the cats' climbing line beside "Cats can be on:"**, and
+  put the statements about everyone in a yellow box (2026-12-07 to 2026-12-10, TODO 302).
+  *Why:* "ensure no duplicates"; a lightbulb "too (not yellow background)".
+- **The bath lines linked nothing** ("Pisicile nu intră în cadă." plain; TODO 304,
+  2026-12-10). *Why:* "cada should be bolded/highlighted/clickable too".
+- **A hint walk told every statement of the person's own that took a square** (2026-12-01
+  to 2026-12-10, TODO 305), even one whose squares the taken lines took too. *Why:* "the
+  minimum steps necessary".
+- **A tab took the fewest squares that held its name, squeezed down to 60% of the face**
+  (2026-12-09 to 2026-12-10, TODO 312): "Living Room" condensed on one square while its row
+  had four. *Why:* the owner, on the Cats book: "They should look like bedroom". Now the
+  full width first, then the bottom wall at its left, then squeezed.
+- **A printed tab was solid ink** (2026-12-02 to 2026-12-10). *Why:* "slightly more
+  transparency"; half opaque now (`tabPrinted`).
+- **The float words of the water line were plain** ("they can sit on a raft"; until
+  2026-12-10, TODO 313). *Why:* "please make the 'raft' bolded too".
+- **A home's rooms had any sizes** (until 2026-12-10, GEN-086): a Bathroom of 12 squares
+  by a Living Room of 6 (the Cats book's case 8). *Why:* "the bathroom should be the
+  smaller room, and the livingroom the bigger room".
+- **No cover and no KDP settings sheet** were made; the store rules came from summaries
+  (until 2026-12-10, TODO 306 to 309).
 - **No copyright page**; the contents page was page 2. The page made that morning carried,
   under the licence, the engine's note ("Every case in this book was generated and checked
   by the game's own engine: each has exactly one solution."), the credit of the four faces

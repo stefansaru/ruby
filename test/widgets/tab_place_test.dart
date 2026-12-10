@@ -31,13 +31,23 @@ void main() {
       expect(tabKind(garage), 'flat');
       expect(garage.bottom, isFalse);
       expect(garage.at, g.rectOf(0, 0).topLeft);
-      // "Bucătărie" set narrower on its one square under the top wall:
-      // not mid-area (its second row until 2026-12-09).
+      // "Kitchen" whole on its one square under the top wall; "Bucătărie"
+      // does not hold there whole, so it stands whole on the Kitchen's
+      // bottom wall, (2, 1) and (2, 2) over the Garage (owner, 2026-12-10,
+      // TODO 312; set narrower on the top square from 2026-12-09 until
+      // then, and on its second row before that).
       final kitchen = tabOf(c, g, 'Kitchen');
       expect(tabKind(kitchen), 'flat', reason: kitchen.name);
-      expect(kitchen.bottom, isFalse);
-      expect(kitchen.at, g.rectOf(0, 2).topLeft);
-      expect(kitchen.box.right, lessThanOrEqualTo(g.rectOf(0, 2).right + 0.01));
+      expect(kitchen.narrow, 100, reason: kitchen.name);
+      if (language == Language.ro) {
+        expect(kitchen.bottom, isTrue);
+        expect(kitchen.at, g.rectOf(2, 1).bottomLeft);
+        expect(kitchen.box.right, lessThanOrEqualTo(g.rectOf(2, 2).right + 0.01));
+      } else {
+        expect(kitchen.bottom, isFalse);
+        expect(kitchen.at, g.rectOf(0, 2).topLeft);
+        expect(kitchen.box.right, lessThanOrEqualTo(g.rectOf(0, 2).right + 0.01));
+      }
       final hall = tabOf(c, g, 'Hall');
       expect(tabKind(hall), 'flat');
       expect(hall.bottom, isTrue);
@@ -46,8 +56,11 @@ void main() {
     });
 
     testWidgets('APP-UX-008 problem 125 in ${language.name}: the Balcony over '
-        'its steps at its top left; the Roofs and the Attic at their top '
-        'left, down their column when they do not fit across', (tester) async {
+        'its steps at its top left; the Attic at its top left; the Roofs, '
+        'whose top row is one square, at full width on their bottom wall at '
+        'its left (owner, 2026-12-10, TODO 312; until then squeezed onto the '
+        'top square in English and down the column in Romanian)',
+        (tester) async {
       await loadGameFonts(tester);
       setLanguage(language);
       final c = parseCase(problem125);
@@ -56,36 +69,43 @@ void main() {
       expect(balcony.at, g.rectOf(0, 0).topLeft);
       final roofs = tabOf(c, g, 'Roofs');
       final attic = tabOf(c, g, 'Attic');
-      expect(roofs.at, g.rectOf(2, 1).topLeft);
-      expect(attic.at, g.rectOf(1, 3).topLeft);
       for (final t in <AreaTab>[roofs, attic]) {
-        expect(t.bottom, isFalse, reason: t.name);
-        expect(tabKind(t), isNot('cut'), reason: t.name);
+        expect(tabKind(t), 'flat', reason: t.name);
+        expect(t.narrow, 100, reason: t.name);
       }
       if (language == Language.ro) {
-        // "Acoperișuri" does not fit one square across, even narrower
-        // (cut to "Acoperiș..." on problem 125): down its column.
-        expect(tabKind(roofs), 'vertical');
-        expect(roofs.box.bottom, lessThanOrEqualTo(g.rectOf(3, 1).bottom));
+        // "Acoperișuri" and "Mansardă" hold whole on the two squares of
+        // their areas' bottom rows, not on the one top square.
+        expect(roofs.bottom, isTrue);
+        expect(roofs.at, g.rectOf(3, 0).bottomLeft);
+        expect(roofs.box.right, lessThanOrEqualTo(g.rectOf(3, 1).right + 0.01));
+        expect(attic.bottom, isTrue);
+        expect(attic.at, g.rectOf(3, 2).bottomLeft);
       } else {
-        expect(tabKind(roofs), 'flat');
-        expect(tabKind(attic), 'flat');
+        // "Roofs" and "Attic" hold whole on their one top square.
+        expect(roofs.bottom, isFalse);
+        expect(roofs.at, g.rectOf(2, 1).topLeft);
+        expect(attic.bottom, isFalse);
+        expect(attic.at, g.rectOf(1, 3).topLeft);
       }
       // A tap on the Roofs' tab finds it where it is drawn.
       expect(areaTabAt(c, g, tinyFace, roofs.box.center), roofs.area);
     });
 
     testWidgets('APP-UX-008 input/5 in ${language.name}: the name of the '
-        'Playground at its top left, under its one square of top wall, never '
-        'mid-area (2026-12-09)', (tester) async {
+        "Playground at the face's full width on its bottom wall, at its "
+        'left, its one square of top wall being too short for it; never '
+        'mid-area (2026-12-09; the bottom wall since 2026-12-10, TODO 312, '
+        'when it was squeezed onto the top square)', (tester) async {
       await loadGameFonts(tester);
       setLanguage(language);
       final c = parseCase(problem5);
       final g = phoneGeometry(c, 0);
       final playground = tabOf(c, g, 'Playground');
       expect(tabKind(playground), isNot('cut'));
-      expect(playground.bottom, isFalse);
-      expect(playground.at, g.rectOf(1, 3).topLeft);
+      expect(playground.narrow, 100);
+      expect(playground.bottom, isTrue);
+      expect(playground.at, g.rectOf(5, 2).bottomLeft);
       expect(tabOf(c, g, 'Lawn').at, g.rectOf(0, 0).topLeft);
       expect(tabOf(c, g, 'Cafe').at, g.rectOf(2, 0).topLeft);
     });

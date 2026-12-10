@@ -125,7 +125,9 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
   String bookModeLine(BookModeLine line, Mode mode) => switch (line) {
     BookModeLine.sub => switch (mode) {
       Mode.detective => 'Enigmas de lógica com tesouros perdidos',
-      Mode.cat => 'Enigmas de lógica com gatos e o ratinho',
+      // Owner, 2026-12-10 (TODO 315): not only about the mouse. Portugal
+      // says the same (ptPtBookModeLine leaves it).
+      Mode.cat => 'Enigmas de lógica com gatos',
       Mode.christmas => 'Enigmas de lógica de Natal',
     },
     BookModeLine.story => switch (mode) {
@@ -481,7 +483,8 @@ String? ptPtBookLine(BookLine line) => switch (line) {
 String? ptPtBookModeLine(BookModeLine line, Mode mode) => switch (line) {
   BookModeLine.sub => switch (mode) {
     Mode.detective => 'Enigmas de lógica: o tesouro perdido',
-    Mode.cat => 'Enigmas de lógica com os gatos e o rato',
+    // Brazil's "Enigmas de lógica com gatos" (owner, 2026-12-10, TODO 315).
+    Mode.cat => null,
     Mode.christmas => null,
   },
   BookModeLine.story => switch (mode) {

@@ -66,7 +66,18 @@ class TabPlace {
 /// 1. **Under the area's top wall, at its top left**: the first square of
 ///    the area, top to bottom and left to right, the tab hanging from the
 ///    wall above it and running right along the area's squares of that
-///    row, over objects if need be (a tab is see-through).
+///    row, over objects if need be (a tab is see-through), **at the
+///    face's full width** ([fitsFull]; owner, 2026-12-10, TODO 312: "Living
+///    Room" and "Bathroom" squeezed onto one square while the row had room
+///    "look narrower"; until then the fewest squares that held the name,
+///    squeezed down to 60%).
+/// 1b. **When that row is too short for the full width, the tab stands on
+///    the area's bottom wall at its left**, the lowest row's first square
+///    from the left with the area's wall below it, when the full name fits
+///    there (owner, 2026-12-10, ruled "Full width first, then the bottom
+///    wall": the Cats book's case 8, the Living Room's one top square at
+///    column 6, "should go on bottom"; case 11, the Orchard "in the bottom
+///    left part of the orchard"). Only then squeezed on the top row.
 /// 2. **On the bottom wall only when the area is one square wide and its
 ///    top square holds an object**: the tab stands on the bottom wall of
 ///    its lowest square.
@@ -89,7 +100,9 @@ class TabPlace {
 /// [mine] says whether the square at row `r`, column `k` (from 0) is the
 /// area's (false off the grid); [bare] whether it holds no object (asked
 /// only of the area's own squares); [fits] whether the whole name holds on
-/// that many squares side by side (set narrower if need be); [taken]
+/// that many squares side by side (set narrower if need be), [fitsFull]
+/// whether it holds there at the face's full width (the same as [fits]
+/// when left out); [taken]
 /// whether somebody stands on a square; [hung] whether another area's name
 /// hangs under the top wall of a square (the first square of that area,
 /// top to bottom and left to right; false off the grid). [rows] and [cols]
@@ -105,9 +118,11 @@ TabPlace? tabPlace({
   required bool Function(int r, int k) mine,
   required bool Function(int r, int k) bare,
   required bool Function(int squares) fits,
+  bool Function(int squares)? fitsFull,
   bool Function(int r, int k)? taken,
   bool Function(int r, int k)? hung,
 }) {
+  final full = fitsFull ?? fits;
   // The top left: the first square of the area, row by row. The square
   // above it is never the area's.
   int? r0;
@@ -137,10 +152,32 @@ TabPlace? tabPlace({
     return n;
   }
 
-  // The least of [most] squares that holds the name, or null.
-  int? least(int most) {
+  // The least of [most] squares that holds the name, or null; [whole] at
+  // the face's full width.
+  int? least(int most, {bool whole = false}) {
     for (var i = 1; i <= most; i++) {
-      if (fits(i)) return i;
+      if (whole ? full(i) : fits(i)) return i;
+    }
+    return null;
+  }
+
+  // The tab standing on the area's bottom wall at its left: the lowest
+  // row's first square from the left with the area's wall below it, the
+  // name on the squares from there that have the wall below them. Null
+  // when the name does not hold there ([whole] as for [least]), or when
+  // somebody stands under it or another area's name hangs from that wall.
+  TabPlace? standingLow({required bool whole}) {
+    for (var r = rows - 1; r >= 0; r--) {
+      for (var k = 0; k < cols; k++) {
+        if (!mine(r, k) || mine(r + 1, k)) continue;
+        final low = least(
+          across(r, k, (int r, int k) => !mine(r + 1, k)),
+          whole: whole,
+        );
+        if (low == null) return null;
+        final standing = TabPlace(r, k, low, low: true);
+        return clear(standing) && alone(standing) ? standing : null;
+      }
     }
     return null;
   }
@@ -184,23 +221,20 @@ TabPlace? tabPlace({
   }
 
   final run = across(top, left);
-  final flat = least(run);
+  // Rule 1: the top row at full width; rule 1b: the bottom wall at full
+  // width; then the top row squeezed (TODO 312).
+  final whole = least(run, whole: true);
+  final flat = whole ?? least(run);
+  if (whole == null) {
+    final low = standingLow(whole: true);
+    if (low != null && low.squares.first != (top, left)) return low;
+  }
   if (flat != null) {
     final hanging = TabPlace(top, left, flat);
     if (clear(hanging)) return hanging;
     // Rule 5: someone stands under it; the bottom wall, at its left.
-    for (var r = rows - 1; r >= 0; r--) {
-      for (var k = 0; k < cols; k++) {
-        if (!mine(r, k) || mine(r + 1, k)) continue;
-        final low = least(across(r, k, (int r, int k) => !mine(r + 1, k)));
-        if (low == null) return hanging;
-        final standing = TabPlace(r, k, low, low: true);
-        return clear(standing) && alone(standing) && (r, k) != (top, left)
-            ? standing
-            : hanging;
-      }
-    }
-    return hanging;
+    final low = standingLow(whole: false);
+    return low != null && low.squares.first != (top, left) ? low : hanging;
   }
   final long = least(down);
   if (long != null) return TabPlace(top, left, long, vertical: true);

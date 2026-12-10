@@ -1105,8 +1105,10 @@ class Book:
         centred, its code for the app on the right (owner, 2026-12-09, B8;
         nothing there while book.json has no code). Then a gap, and the
         lightbulb lines: where one may be, in the mode's words (B4), and the
-        case's rules, each behind the app's lightbulb (B5); the statements
-        about everyone in a box under them (owner, 2026-12-07). The gaps
+        case's rules, each behind the app's lightbulb (B5), and the
+        statements about everyone behind a lightbulb too (owner,
+        2026-12-10, TODO 302; in a yellow box under the lines from
+        2026-12-07 until then). The gaps
         between the parts are the page's (B7, `page_case1`, `page_cards`):
         this returns the heading and the lines apart."""
         bulb = '<img class="bulb" src="%s">' % self.pics.asset(
@@ -1119,12 +1121,8 @@ class Book:
                 lines.append('<p>%s<span><b>%s</b> %s.</span></p>' % (
                     bulb, esc(mode_line(self.lines, lead, self.book)),
                     esc(', '.join(names))))
-        for rule in case['rules']:
+        for rule in case['rules'] + case['general']:
             lines.append('<p>%s<span>%s</span></p>' % (bulb, self.spans(rule)))
-        general = ''
-        if case['general']:
-            general = '<div class="general">%s</div>' % ''.join(
-                '<p>%s</p>' % self.spans(g) for g in case['general'])
         code = self.code_text(case)
         head = ('<div class="case-head"><h1 id="%s">%s</h1><div class="sub">%s'
                 '</div><div class="code" style="font-size:%.2fpt">%s</div>'
@@ -1132,9 +1130,9 @@ class Book:
                             esc(self.case_head(case)), self.sub_line(case),
                             self.code_pt, esc(code)))
         block = ''
-        if lines or general:
+        if lines:
             block = '<div class="head-block"><div class="head-lines">%s</div>' \
-                '%s</div>' % (''.join(lines), general)
+                '</div>' % ''.join(lines)
         return head, block
 
     @staticmethod
@@ -1755,6 +1753,20 @@ def proof(lang, book_name, target, size, extra=()):
         promo(book, [shots[chosen.index(n)], shots[chosen.index(n + 1)]],
               work, os.path.join(OUT, name + '_promo.pdf'),
               os.path.join(OUT, name + '_promo.jpg'))
+    # The paperback's cover, from the whole book's page count (TODO 307).
+    if target == 'kdp':
+        from book_cover import make_cover, settings_text
+        cover_pdf = os.path.join(OUT, name + '_cover.pdf')
+        g, more = make_cover(book, len(book.pages), work, cover_pdf,
+                             os.path.join(OUT, name + '_cover_guide.png'),
+                             size)
+        problems += more
+        with open(os.path.join(OUT, name + '_kdp_settings.txt'), 'w',
+                  encoding='utf-8') as f:
+            f.write(settings_text(book, g, cover_pdf, pdf))
+        lines.append('cover: %.2f x %.2f mm, spine %.2f mm for %d pages, '
+                     '%.1f MB; %s' % (g['width'], g['height'], g['spine'],
+                                      g['pages_kdp'], g['mb'], cover_pdf))
     print('%s: %d in the proof (%s); measured in %.1f s, all in %.1f s' % (
         name, len(chosen), ', '.join(map(str, chosen)), measured,
         time.time() - started))
@@ -1822,6 +1834,23 @@ def make_one(lang, name, target, size, out, shared=None, keep=False):
     if target == 'etsy' and mb >= ETSY_LIMIT_MB:
         problems.append('%.1f MB, over Etsy\'s %d MB a file' % (
             mb, ETSY_LIMIT_MB))
+    # The paperback's cover and KDP's settings sheet beside it (owner,
+    # 2026-12-10, TODO 307 and 308: "generated together with the books").
+    if target == 'kdp':
+        from book_cover import make_cover, settings_text
+        folder = os.path.join(home, 'kdp_cover')
+        cover_pdf = os.path.join(folder, '%s_%s_cover.pdf' % (base, size))
+        g, more = make_cover(
+            book, len(book.pages), work, cover_pdf,
+            os.path.join(folder, '%s_%s_cover_guide.png' % (base, size)),
+            size)
+        problems += more
+        with open(os.path.join(folder, '%s_%s_kdp_settings.txt' % (base, size)),
+                  'w', encoding='utf-8') as f:
+            f.write(settings_text(book, g, cover_pdf, pdf))
+        lines.append('cover: %.2f x %.2f mm, spine %.2f mm for %d pages, '
+                     '%.1f MB' % (g['width'], g['height'], g['spine'],
+                                  g['pages_kdp'], g['mb']))
     if target == 'etsy' and size == TARGETS['etsy']['sizes'][-1]:
         from book_promo import promo as promo_squares
         folder = os.path.join(home, 'etsy_promo_pdf')

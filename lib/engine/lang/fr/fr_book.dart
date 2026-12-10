@@ -120,7 +120,8 @@ mixin FrBook on WordingBase, FrCommon {
   String bookModeLine(BookModeLine line, Mode mode) => frTypo(switch (line) {
     BookModeLine.sub => switch (mode) {
       Mode.detective => 'Énigmes de logique sur le thème du trésor perdu',
-      Mode.cat => 'Énigmes de logique avec des chats et une souris',
+      // Owner, 2026-12-10 (TODO 315): not only about the mouse.
+      Mode.cat => 'Énigmes de logique avec des chats',
       Mode.christmas => 'Énigmes de logique de Noël',
     },
     BookModeLine.story => switch (mode) {

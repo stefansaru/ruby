@@ -333,6 +333,17 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'água';
+  // The word the bath lines link to the bath's card (TODO 304).
+  @override
+  String get catsBathWord => 'banheira';
+  // The words the float line links to the floats' cards (TODO 313): the
+  // nouns the line itself uses.
+  @override
+  String catsFloatWord(CatFloat f) => _cardNoun(switch (f) {
+    CatFloat.boat => 'boat',
+    CatFloat.raft => 'raft',
+    CatFloat.canoe => 'canoe',
+  })!.$1;
   // ChatGPT + Gemini review, 2026-12-06 ("estão colocados" read stiff).
   @override
   String get noticeMisfit =>

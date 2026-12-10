@@ -115,7 +115,10 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
   String bookModeLine(BookModeLine line, Mode mode) => switch (line) {
     BookModeLine.sub => switch (mode) {
       Mode.detective => 'Lost treasure logic puzzles',
-      Mode.cat => 'Cats and mouse logic puzzles',
+      // Owner, 2026-12-10 (TODO 315, in Romanian: "Enigme de logică cu
+      // pisici"; "It's not only about the mouse, but also other things").
+      // PROPOSED ENGLISH; "Cats and mouse logic puzzles" until then.
+      Mode.cat => 'Logic puzzles with cats',
       Mode.christmas => 'Christmas logic puzzles',
     },
     BookModeLine.story => switch (mode) {

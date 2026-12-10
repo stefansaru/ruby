@@ -308,6 +308,17 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'apă';
+  // The word the bath lines link to the bath's card (owner, 2026-12-10,
+  // input/3, TODO 304: "cadă" a chip).
+  @override
+  String get catsBathWord => 'cadă';
+  // The words the float line links to the floats' cards (TODO 313).
+  @override
+  String catsFloatWord(CatFloat f) => switch (f) {
+    CatFloat.boat => 'barcă',
+    CatFloat.raft => 'plută',
+    CatFloat.canoe => 'canoe',
+  };
   @override
   // ChatGPT review + agent, 2026-12-06 (was "Toți au un loc").
   String get noticeMisfit => 'Toți sunt pe grilă, dar ceva încă nu se potrivește.';

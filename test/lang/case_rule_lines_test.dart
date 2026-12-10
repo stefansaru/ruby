@@ -12,6 +12,7 @@ import 'package:ruby/engine/lang/base.dart';
 import 'package:ruby/engine/lang/en/en_statements.dart' show enPlural;
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/objects.dart';
 import 'package:ruby/engine/story.dart';
 
 /// A small Christmas case in the Cabin: the Parlour (A), the Snowy Yard
@@ -319,10 +320,28 @@ void main() {
             reason: where,
           );
           // A water link since problem 121 (owner, 2026-12-07): it opens
-          // the area's card and lights only the water.
+          // the area's card and lights only the water. With a bathtub on
+          // the grid, the bath's word is a link to its card too (owner,
+          // 2026-12-10, TODO 304).
+          // The raft, the boat and the canoe a cat may sit on are links
+          // to their cards too (owner, 2026-12-10, TODO 313: "make the
+          // 'raft' bolded too"), each its own word.
+          String kindLink(String name) =>
+              objectLinkOf(c.kinds.firstWhere((k) => k.name == name));
           expect(linksOf(l), <String>[
             waterLinkOf(closed.single),
+            if (hasBath(c)) kindLink(bathKind),
+            for (final f in floatOf(c))
+              kindLink(catFloatKinds.entries.firstWhere((e) => e.value == f).key),
           ], reason: where);
+          for (final f in floatOf(c)) {
+            final name = catFloatKinds.entries.firstWhere((e) => e.value == f).key;
+            expect(
+              l,
+              contains(link(kindLink(name), w.catsFloatWord(f))),
+              reason: where,
+            );
+          }
           // The tap on the water itself still says the plain rule.
           expect(w.catsWaterRule, isNot(contains('[[')), reason: where);
         }

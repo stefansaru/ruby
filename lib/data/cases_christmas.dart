@@ -9,31 +9,30 @@
 const List<String> christmasCases = <String>[
   '''
 case christmas-tutorial-001
-title The Missing Present in the Porch
+title The Missing Present in the Pantry
 setting cabin
 lost present
-area A Snowy Yard
-area B Kitchen
-area C Porch
-kind g sit sleigh
-kind j block kitchen worktop
+area A Bedroom
+area B Porch
+area C Pantry
+kind b sit bed
 kind n block snow pile
+kind s block shelf
 grid Cabin 4 4
-C.. C.. A.. A..
-Bj2 Cn. A.. A..
-Bj2 C.. Cn. Ag1
-B.. B.. C.. Ag1
-person P Pebble f
+C.. C.. Cs. C..
+A.. A.. A.. B..
+Ab1 A.. B.. Bn.
+Ab1 A.. B.. B..
+person J Juniper f
 person F Frosty m
 person T Tinsel m
 silent ? Present m
-barred outdoors F B off g
-clue P is on g
-clue F is in C
-clue T is in B
-clue T is col 2
-extra F is row 1
-solution P=1:3:4 F=1:1:1 T=1:4:2 ?=1:2:3
+barred outdoors F A C
+clue J is beside s
+clue F is row 3
+clue T is beside b
+clue T is row 4
+solution J=1:1:4 F=1:3:3 T=1:4:2 ?=1:2:1
 ''',
   '''
 case christmas-tutorial-002
@@ -228,32 +227,31 @@ solution S=1:2:2 T=1:1:1 D=1:3:3 ?=1:4:4
 ''',
   '''
 case christmas-tutorial-009
-title The Missing Toy Train in the Living Room
+title The Missing Toy Train in the Snowy Garden
 setting grandma
 lost toy_train
-area A Bedroom
-area B Living Room
+area A Living Room
+area B Snowy Garden
 area C Bathroom
-kind b sit bed
-kind d sit sofa
+kind g sit long sofa
 kind r sit rug
+kind 8 sit sledge
 kind z sit bathtub
 grid Grandma's_House 4 4
-B.. Br. A.. A..
-Bd2 Bd2 Ab1 Ab1
-B.. C.. C.. C..
-C.. C.. Cz3 Cz3
-person M Mrs_Claus f
-person G Ginger m
-person N Noel m
+C.. C.. C.. C..
+Cz2 A.. Ag1 A..
+Cz2 Ar. Ag1 A..
+B8. B.. Ag1 A..
+person T Tinsel m
+person P Pebble f
+person C Comet m
 silent ? Toy_train m
-clue M is col 3
-clue M is in A
-clue G is row 1
-clue G is beside r
-clue N is beside z
-clue N is row 3
-solution M=1:2:3 G=1:1:1 N=1:3:4 ?=1:4:2
+barred animals C A C off g 8 z
+clue T is on g
+clue T is row 2
+clue P is beside z
+clue C is in B
+solution T=1:2:3 P=1:1:1 C=1:4:2 ?=1:3:4
 ''',
   '''
 case christmas-tutorial-010
@@ -341,27 +339,27 @@ case christmas-tutorial-013
 title The Lost Mitten in the Bedroom
 setting cabin
 lost mitten
-area A Porch
-area B Bedroom
-area C Hall
-kind c sit chair
+area A Bedroom
+area B Pantry
+area C Kitchen
 kind b sit bed
-kind 8 block bookshelf
+kind s block shelf
+kind o block stove
 grid Cabin 4 4
-B.. A.. A.. Ac.
-B.. B.. C.. C..
-Bb1 B.. C8. C..
-Bb1 B.. C.. C..
-person F Frosty m
+Co. A.. Ab1 Ab1
+C.. A.. A.. A..
+B.. Bs. Bs. A..
+B.. B.. B.. B..
 person S Santa m
-person G Ginger m
+person T Tinsel m
+person M Mrs_Claus f
 silent ? Mitten m
-barred outdoors F B C
-clue F is col 2
-clue S is beside 8
-clue S is row 4
-clue G is on b
-solution F=1:1:2 S=1:4:3 G=1:3:1 ?=1:2:4
+clue S is on b
+clue T is col 2
+clue M is col 4
+clue M is in B
+extra T is in A
+solution S=1:1:3 T=1:2:2 M=1:4:4 ?=1:3:1
 ''',
   '''
 case christmas-tutorial-014
@@ -447,30 +445,31 @@ solution F=1:3:2 T=1:2:4 J=1:4:3 ?=1:1:1
 ''',
   '''
 case book-christmas-01-01
-title The Missing Present in the Pantry
+title The Missing Present in the Porch
 setting cabin
 lost present
 area A Pantry
-area B Hall
-area C Parlour
+area B Porch
+area C Kitchen
 kind k block barrel
-kind r sit rug
-kind x block fir tree
+kind c sit chair
+kind o block stove
 grid Cabin 4 4
-C.. C.. C.. C..
-C.. B.. Ak. A..
-C.. Br. A.. Ak.
-Cx. B.. B.. A..
-person N Noel m
-person T Tinsel m
+C.. Bc. B.. B..
+Co. B.. Bc. B..
+Ak. A.. Ak. B..
+A.. A.. A.. A..
+person D Dasher m
+person P Pebble f
 person M Mrs_Claus f
 silent ? Present m
-clue N is beside x
-clue T is in B
+barred animals D A C off c
+clue D is in B
+clue P is in C
+clue M is col 2
 clue M is beside k
-clue M is row 4
-extra T is beside r
-solution N=1:3:1 T=1:2:2 M=1:4:4 ?=1:1:3
+extra D is row 2
+solution D=1:2:4 P=1:1:1 M=1:3:2 ?=1:4:3
 ''',
   '''
 case christmas-tutorial-018
@@ -559,30 +558,31 @@ solution J=1:3:1 F=1:2:4 C=1:1:2 ?=1:4:3
 ''',
   '''
 case christmas-tutorial-021
-title The Hidden Sleigh Bell in the Living Room
+title The Hidden Sleigh Bell in the Hall
 setting grandma
 lost bell
 area A Hall
-area B Living Room
-area C Kitchen
-kind o block bookcase
+area B Garage
+area C Living Room
+kind x block clothes rack
+kind a sit car
 kind d sit sofa
-kind e sit armchair
-kind k block kitchen worktop
+kind r sit rug
 grid Grandma's_House 4 4
-C.. Ck3 Ck3 A..
-C.. C.. C.. Ao1
-B.. Be. A.. Ao1
-Bd2 Bd2 B.. A..
+C.. C.. C.. Cd3
+B.. B.. Cr. Cd3
+B.. B.. A.. Ax1
+Ba2 Ba2 A.. Ax1
 person G Ginger m
-person T Tinsel m
-person N Noel m
+person D Dasher m
+person J Juniper f
 silent ? Bell m
-clue G is col 4
-clue T is in C
-clue T is col 2
-clue N is beside k
-solution G=1:4:4 T=1:2:2 N=1:1:1 ?=1:3:3
+barred animals D A C off a d
+clue G is beside r
+clue G is on d
+clue D is col 1
+clue J is on a
+solution G=1:2:4 D=1:3:1 J=1:4:2 ?=1:1:3
 ''',
   '''
 case christmas-tutorial-022
@@ -668,32 +668,31 @@ solution G=1:3:1 V=1:1:2 N=1:4:3 ?=1:2:4
 ''',
   '''
 case christmas-tutorial-025
-title The Hidden Stocking in the Kitchen
+title The Hidden Stocking in the Porch
 setting cabin
 lost stocking
-area A Kitchen
-area B Hall
-area C Parlour
-kind o block stove
-kind j block kitchen worktop
-kind h block bookcase
-kind r sit rug
+area A Parlour
+area B Porch
+area C Hall
+kind f block fireplace
+kind c sit chair
+kind 2 block clothes rack
 grid Cabin 4 4
-Ao. Aj1 A.. A..
-A.. Aj1 A.. A..
-C.. C.. B.. Bh2
-Cr. C.. B.. Bh2
-person J Juniper f
-person S Santa m
-person T Tinsel m
+Bc. B.. B.. B..
+C21 B.. B.. Bc.
+C21 C.. C.. A..
+C.. C.. A.. Af.
+person P Pebble f
+person C Comet m
+person F Frosty m
 silent ? Stocking m
-clue J is in A
-clue S is row 2
-clue S is beside j
-clue T is beside r
-clue T is row 3
-extra J is row 1
-solution J=1:1:4 S=1:2:3 T=1:3:1 ?=1:4:2
+barred animals C A C off c
+barred outdoors F A C
+clue P is in A
+clue P is row 3
+clue C is col 2
+clue F is on c
+solution P=1:3:4 C=1:2:2 F=1:1:1 ?=1:4:3
 ''',
   '''
 case christmas-tutorial-026
@@ -892,30 +891,32 @@ solution F=1:4:2 N=1:2:3 P=1:3:1 ?=1:1:4
 ''',
   '''
 case christmas-tutorial-033
-title The Secret Snow Globe in the Snowy Garden
+title The Secret Snow Globe in the Garage
 setting grandma
 lost snow_globe
-area A Bedroom
-area B Snowy Garden
-area C Bathroom
-kind b sit bed
-kind 3 block pine tree
-kind z sit bathtub
-kind 6 block washstand
+area A Living Room
+area B Hall
+area C Garage
+kind g sit long sofa
+kind e sit armchair
+kind q block bookshelf
+kind a sit car
 grid Grandma's_House 4 4
-C6. C.. C.. C..
-C.. Cz2 Cz2 C..
-B3. B.. Ab1 Ab1
-A.. A.. A.. A..
+A.. C.. C.. C..
+Ag1 Ca2 Ca2 C..
+Ag1 Ae. A.. Bq.
+Ag1 A.. A.. B..
+person B Blitzen m
 person J Juniper f
-person N Noel m
-person G Ginger m
+person D Dasher m
 silent ? Snow_globe m
-clue J is beside z
-clue J is col 3
-clue N is on b
-clue G is beside 6
-solution J=1:1:3 N=1:3:4 G=1:2:1 ?=1:4:2
+barred animals BD A B off g e a
+clue B is in C
+clue J is on e
+clue D is row 2
+extra B is beside a
+extra B is row 1
+solution B=1:1:3 J=1:3:2 D=1:2:4 ?=1:4:1
 ''',
   '''
 case christmas-tutorial-034
@@ -1001,30 +1002,29 @@ solution P=1:1:3 B=1:3:4 N=1:2:2 ?=1:4:1
 ''',
   '''
 case christmas-tutorial-037
-title The Secret Toy Drum in the Bedroom
+title The Secret Toy Drum in the Kitchen
 setting cabin
 lost toy_drum
-area A Porch
-area B Bedroom
-area C Pantry
-kind n block snow pile
-kind b sit bed
-kind k block barrel
+area A Snowy Yard
+area B Kitchen
+area C Porch
+kind l block lantern
+kind j block kitchen worktop
+kind c sit chair
 grid Cabin 4 4
-An. A.. A.. A..
-A.. A.. An. B..
-Ck. C.. Bb1 B..
-C.. C.. Bb1 B..
-person J Juniper f
-person F Frosty m
-person T Tinsel m
+C.. C.. C.. Cc.
+A.. Al. B.. Bj1
+A.. A.. A.. Bj1
+Al. A.. A.. B..
+person N Noel m
+person S Santa m
+person M Mrs_Claus f
 silent ? Toy_drum m
-barred outdoors F B C
-clue J is on b
-clue F is row 1
-clue T is col 2
-clue T is beside k
-solution J=1:4:3 F=1:1:4 T=1:3:2 ?=1:2:1
+clue N is col 2
+clue S is in B
+clue M is beside c
+extra N is in A
+solution N=1:3:2 S=1:4:4 M=1:1:3 ?=1:2:1
 ''',
   '''
 case christmas-tutorial-038
@@ -1221,28 +1221,27 @@ case christmas-tutorial-045
 title The Forgotten Toy Train in the Hall
 setting grandma
 lost toy_train
-area A Garage
-area B Hall
-area C Bathroom
-kind a sit car
-kind p block plant
+area A Bathroom
+area B Bedroom
+area C Hall
 kind z sit bathtub
+kind b sit bed
+kind p block plant
 grid Grandma's_House 4 4
-Aa1 C.. C.. Cz2
-Aa1 C.. C.. Cz2
-A.. A.. B.. B..
-A.. A.. B.. Bp.
-person N Noel m
-person D Dasher m
-person P Pebble f
+Bb2 B.. Cp. Az1
+Bb2 B.. C.. Az1
+B.. B.. A.. A..
+B.. B.. A.. A..
+person G Ginger m
+person S Santa m
+person J Juniper f
 silent ? Toy_train m
-barred animals D B C off a z
-clue N is row 1
-clue N is beside z
-clue D is col 1
-clue P is in B
-extra P is beside p
-solution N=1:1:3 D=1:4:1 P=1:3:4 ?=1:2:2
+clue G is beside z
+clue S is beside b
+clue S is row 2
+clue J is in A
+extra J is col 3
+solution G=1:3:4 S=1:2:2 J=1:4:3 ?=1:1:1
 ''',
   '''
 case christmas-tutorial-046
@@ -1329,31 +1328,30 @@ solution T=1:1:4 G=1:4:2 B=1:2:1 ?=1:3:3
 ''',
   '''
 case christmas-tutorial-049
-title The Forgotten Sleigh Bell in the Pantry
+title The Forgotten Sleigh Bell in the Porch
 setting cabin
 lost bell
-area A Porch
+area A Bedroom
 area B Kitchen
-area C Pantry
-kind 5 sit corner bench
+area C Porch
+kind b sit bed
 kind o block stove
-kind k block barrel
+kind n block snow pile
 grid Cabin 4 4
-A51 A51 B.. B..
-A51 A.. Bo. B..
+Ab1 C.. Cn. C..
+Ab1 Cn. C.. Bo.
 A.. A.. B.. B..
-A.. A.. C.. Ck.
-person T Tinsel m
-person C Comet m
+A.. A.. B.. B..
 person P Pebble f
+person F Frosty m
+person D Dasher m
 silent ? Bell m
-barred animals C B C off 5
-clue T is in B
-clue T is row 3
-clue C is col 2
-clue P is beside o
-clue P is col 4
-solution T=1:3:3 C=1:4:2 P=1:2:4 ?=1:1:1
+barred animals D A B off b
+barred outdoors F A B
+clue P is beside b
+clue F is in C
+clue D is col 4
+solution P=1:3:1 F=1:2:3 D=1:1:4 ?=1:4:2
 ''',
   '''
 case christmas-tutorial-050
@@ -1551,31 +1549,29 @@ solution P=1:2:4 T=1:1:3 B=1:3:2 ?=1:4:1
 ''',
   '''
 case christmas-tutorial-057
-title The Old Star in the Bathroom
+title The Old Star in the Hall
 setting grandma
 lost star
 area A Kitchen
-area B Bathroom
-area C Living Room
+area B Bedroom
+area C Hall
 kind k block kitchen worktop
-kind z sit bathtub
-kind d sit sofa
+kind b sit bed
 kind r sit rug
 grid Grandma's_House 4 4
-Cr. C.. A.. A..
-Cd3 Cd3 A.. A..
-B.. B.. A.. A..
-Bz2 Bz2 Ak1 Ak1
+A.. Cr. B.. Bb2
+A.. C.. B.. Bb2
+A.. Ak1 B.. B..
+A.. Ak1 B.. B..
 person M Mrs_Claus f
-person G Ginger m
 person S Santa m
+person N Noel m
 silent ? Star m
-clue M is col 3
-clue M is beside k
-clue G is on z
-clue S is beside r
-clue S is on d
-solution M=1:3:3 G=1:4:2 S=1:2:1 ?=1:1:4
+clue M is row 3
+clue M is beside b
+clue S is on r
+clue N is beside k
+solution M=1:3:4 S=1:1:2 N=1:4:1 ?=1:2:3
 ''',
   '''
 case christmas-tutorial-058
@@ -1660,31 +1656,29 @@ solution P=1:1:1 G=1:3:4 N=1:2:3 ?=1:4:2
 ''',
   '''
 case christmas-tutorial-061
-title The Little Stocking in the Snowy Yard
+title The Little Stocking in the Porch
 setting cabin
 lost stocking
 area A Bedroom
-area B Snowy Yard
-area C Porch
+area B Porch
+area C Hall
 kind b sit bed
-kind r sit rug
 kind n block snow pile
-kind c sit chair
+kind r sit rug
 grid Cabin 4 4
-Ar. A.. A.. A..
-A.. A.. Ab1 Ab1
-C.. Cc. Cc. Bn.
-C.. C.. C.. B..
+C.. A.. Ab1 Ab1
+C.. A.. A.. A..
+C.. C.. A.. B..
+C.. Cr. B.. Bn.
+person T Tinsel m
+person N Noel m
 person D Dasher m
-person V Vixen f
-person G Ginger m
 silent ? Stocking m
-barred animals DV A off b c
-clue D is beside c
-clue V is col 3
-clue G is on b
-extra D is row 3
-solution D=1:3:1 V=1:4:3 G=1:2:4 ?=1:1:2
+barred animals D A C off b
+clue T is beside r
+clue N is on b
+clue D is row 3
+solution T=1:4:1 N=1:1:3 D=1:3:4 ?=1:2:2
 ''',
   '''
 case christmas-tutorial-062
@@ -2204,30 +2198,30 @@ solution D=1:1:4 S=1:4:1 V=1:2:2 ?=1:3:3
 ''',
   '''
 case christmas-tutorial-081
-title The Curious Toy Train in the Snowy Garden
+title The Curious Toy Train in the Hall
 setting grandma
 lost toy_train
-area A Bedroom
-area B Bathroom
-area C Snowy Garden
+area A Living Room
+area B Hall
+area C Bedroom
+kind d sit sofa
+kind e sit armchair
+kind r sit rug
 kind b sit bed
-kind z sit bathtub
-kind c sit chair
 grid Grandma's_House 4 4
-Ab1 Ab1 Cc. C..
+C.. C.. Cb2 Cb2
 A.. A.. C.. C..
-B.. B.. B.. B..
-B.. Bz2 Bz2 B..
-person J Juniper f
-person B Blitzen m
-person C Comet m
+A.. A.. B.. Br.
+Ad1 Ad1 Ae. B..
+person S Santa m
+person T Tinsel m
+person N Noel m
 silent ? Toy_train m
-barred animals BC A B off b z c
-clue J is beside z
-clue J is row 3
-clue B is col 3
-clue C is beside c
-solution J=1:3:2 B=1:2:3 C=1:1:4 ?=1:4:1
+clue S is on b
+clue T is beside e
+clue N is col 3
+clue N is beside b
+solution S=1:1:4 T=1:4:2 N=1:2:3 ?=1:3:1
 ''',
   '''
 case christmas-tutorial-082
@@ -2315,27 +2309,28 @@ case christmas-tutorial-085
 title The Curious Sleigh Bell in the Snowy Yard
 setting cabin
 lost bell
-area A Snowy Yard
-area B Porch
-area C Pantry
-kind g sit sleigh
-kind c sit chair
-kind k block barrel
+area A Parlour
+area B Snowy Yard
+area C Porch
+kind r sit rug
+kind 6 block pine tree
+kind n block snow pile
 grid Cabin 4 4
-B.. B.. C.. C..
-Bc. B.. C.. Ck.
-C.. Ck. C.. Ag1
-A.. A.. A.. Ag1
-person P Pebble f
-person S Santa m
-person C Comet m
+Cn. C.. C.. C..
+A.. A.. A.. Ar.
+B6. B.. A.. A..
+B.. B.. A.. Ar.
+person F Frosty m
+person G Ginger m
+person T Tinsel m
 silent ? Bell m
-barred animals C C off g c
-clue P is on c
-clue S is beside k
-clue S is row 3
-clue C is in A
-solution P=1:2:1 S=1:3:3 C=1:4:2 ?=1:1:4
+barred outdoors F A
+clue F is beside n
+clue G is in B
+clue T is row 2
+clue T is beside r
+extra G is beside 6
+solution F=1:1:2 G=1:4:1 T=1:2:3 ?=1:3:4
 ''',
   '''
 case christmas-tutorial-086
@@ -2533,30 +2528,30 @@ solution C=1:2:4 M=1:4:1 G=1:3:2 ?=1:1:3
 ''',
   '''
 case christmas-tutorial-093
-title The Mysterious Star in the Garage
+title The Mysterious Star in the Bedroom
 setting grandma
 lost star
-area A Living Room
-area B Kitchen
-area C Garage
-kind d sit sofa
-kind r sit rug
-kind k block kitchen worktop
+area A Bedroom
+area B Garage
+area C Hall
+kind b sit bed
 kind a sit car
+kind q block bookshelf
 grid Grandma's_House 4 4
-Bk2 Bk2 B.. B..
-A.. Ad1 Ad1 B..
-A.. Ar. A.. A..
-Ca3 Ca3 C.. C..
+B.. A.. Ab1 A..
+B.. A.. Ab1 C..
+B.. Ba2 A.. Cq.
+B.. Ba2 C.. C..
+person M Mrs_Claus f
 person T Tinsel m
-person P Pebble f
-person C Comet m
+person G Ginger m
 silent ? Star m
-barred animals C A B off d a
-clue T is beside k
-clue P is on d
-clue C is row 4
-solution T=1:1:3 P=1:2:2 C=1:4:4 ?=1:3:1
+clue M is in A
+clue M is col 4
+clue T is on a
+clue G is in C
+extra G is row 4
+solution M=1:1:4 T=1:3:2 G=1:4:3 ?=1:2:1
 ''',
   '''
 case christmas-tutorial-094
@@ -2643,32 +2638,30 @@ solution J=1:4:4 N=1:2:2 G=1:3:3 ?=1:1:1
 ''',
   '''
 case christmas-tutorial-097
-title The Mysterious Snow Globe in the Hall
+title The Mysterious Snow Globe in the Parlour
 setting cabin
 lost snow_globe
-area A Porch
-area B Hall
-area C Bedroom
-kind n block snow pile
-kind 8 block bookshelf
+area A Parlour
+area B Bedroom
+area C Pantry
+kind r sit rug
 kind b sit bed
+kind c sit chair
+kind e block crate
 grid Cabin 4 4
-C.. Cb1 A.. An.
-C.. Cb1 A.. An.
-C.. C.. A.. A..
-B.. B8. B.. A..
-person F Frosty m
-person V Vixen f
-person N Noel m
+A.. A.. B.. B..
+C.. Ar. B.. Bc.
+Ce. A.. Bb1 B..
+Ar. A.. Bb1 B..
+person G Ginger m
+person P Pebble f
+person M Mrs_Claus f
 silent ? Snow_globe m
-barred animals V B C off b
-barred outdoors F B C
-clue F is row 1
-clue V is in A
-clue N is beside b
-clue N is row 3
-extra V is col 4
-solution F=1:1:3 V=1:4:4 N=1:3:2 ?=1:2:1
+clue G is on r
+clue P is row 3
+clue P is beside r
+clue M is on c
+solution G=1:4:1 P=1:3:2 M=1:2:4 ?=1:1:3
 ''',
   '''
 case christmas-tutorial-098
@@ -2864,30 +2857,31 @@ solution F=1:2:3 N=1:4:2 S=1:3:1 ?=1:1:4
 ''',
   '''
 case christmas-tutorial-105
-title The Peculiar Candy Cane in the Hall
+title The Peculiar Candy Cane in the Snowy Garden
 setting grandma
 lost candy_cane
-area A Garage
-area B Bathroom
-area C Hall
-kind a sit car
-kind z sit bathtub
-kind q block bookshelf
+area A Hall
+area B Snowy Garden
+area C Bedroom
+kind p block plant
+kind 3 block pine tree
+kind b sit bed
 grid Grandma's_House 4 4
-B.. B.. B.. B..
-B.. B.. Bz2 C..
-A.. Aa1 Bz2 C..
-A.. Aa1 Cq. C..
-person D Dasher m
-person J Juniper f
-person P Pebble f
+C.. C.. Cb1 C..
+C.. C.. Cb1 C..
+B.. B.. B3. A..
+B.. B3. B.. Ap.
+person S Santa m
+person T Tinsel m
+person N Noel m
 silent ? Candy_cane m
-barred animals D B C off a z
-clue D is in A
-clue J is on z
-clue P is beside q
-extra D is row 3
-solution D=1:3:1 J=1:2:3 P=1:4:4 ?=1:1:2
+clue S is in B
+clue S is col 1
+clue T is row 3
+clue T is beside 3
+clue N is beside b
+clue N is row 1
+solution S=1:4:1 T=1:3:2 N=1:1:4 ?=1:2:3
 ''',
   '''
 case christmas-tutorial-106
@@ -3198,28 +3192,33 @@ solution T=1:1:1 F=1:4:3 S=1:3:2 ?=1:2:4
 ''',
   '''
 case book-christmas-01-04
-title The Missing Mitten in the Bedroom
+title The Missing Mitten in the Hall
 setting cabin
 lost mitten
-area A Kitchen
-area B Pantry
-area C Bedroom
-kind w block corner counter
-kind e block crate
-kind b sit bed
+area A Hall
+area B Porch
+area C Kitchen
+kind x block fir tree
+kind n block snow pile
+kind j block kitchen worktop
+kind t block table
+kind c sit chair
 grid Cabin 4 4
-A.. A.. Aw1 Aw1
-A.. A.. A.. Aw1
-C.. Cb2 B.. B..
-C.. Cb2 C.. Be.
-person P Pebble f
+Ax. A.. C.. Cc.
+A.. A.. C.. Ct.
+A.. Bn. C.. Cj1
+B.. B.. C.. Cj1
+person D Dasher m
 person S Santa m
 person J Juniper f
 silent ? Mitten m
-clue P is beside e
-clue S is row 1
-clue J is on b
-solution P=1:3:4 S=1:1:1 J=1:4:2 ?=1:2:3
+barred animals D A C off c
+clue D is beside n
+clue S is in A
+clue J is col 3
+clue J is beside t
+extra S is col 1
+solution D=1:4:2 S=1:3:1 J=1:2:3 ?=1:1:4
 ''',
   '''
 case christmas-tutorial-118
@@ -3308,29 +3307,28 @@ case christmas-tutorial-121
 title The Treasured Sleigh Bell in the Porch
 setting cabin
 lost bell
-area A Bedroom
-area B Porch
+area A Porch
+area B Bedroom
 area C Parlour
-kind b sit bed
 kind n block snow pile
+kind b sit bed
 kind i sit sofa
-kind a sit armchair
+kind r sit rug
 grid Cabin 4 4
-C.. Ci2 Ab1 Ab1
-Ca. Ci2 A.. A..
-B.. B.. B.. A..
-B.. B.. Bn. Bn.
+A.. C.. Ci2 Ci2
+An. A.. A.. Cr.
+A.. B.. B.. B..
+B.. B.. Bb1 Bb1
 person B Blitzen m
-person S Santa m
-person V Vixen f
+person P Pebble f
+person N Noel m
 silent ? Bell m
-barred animals BV A C off b i a
-clue B is in B
-clue S is on b
-clue S is col 3
-clue V is beside n
-extra B is row 3
-solution B=1:3:1 S=1:1:3 V=1:4:2 ?=1:2:4
+barred animals B B C off b i
+clue B is row 1
+clue P is on r
+clue N is beside b
+clue N is col 2
+solution B=1:1:1 P=1:2:4 N=1:4:2 ?=1:3:3
 ''',
   '''
 case christmas-tutorial-122
@@ -3520,31 +3518,31 @@ solution D=1:4:2 M=1:1:4 S=1:3:3 ?=1:2:1
 ''',
   '''
 case christmas-tutorial-129
-title The Treasured Present in the Hall
+title The Treasured Present in the Garage
 setting grandma
 lost present
-area A Snowy Garden
+area A Bathroom
 area B Hall
 area C Garage
-kind h block hedge
+kind z sit bathtub
 kind p block plant
 kind a sit car
 grid Grandma's_House 4 4
-A.. Ah1 A.. C..
-Bp. Ah1 A.. C..
-B.. A.. C.. C..
+B.. B.. B.. Bp.
 B.. B.. Ca2 Ca2
-person F Frosty m
-person J Juniper f
-person S Santa m
+A.. Az1 C.. C..
+A.. Az1 C.. C..
+person G Ginger m
+person B Blitzen m
+person M Mrs_Claus f
 silent ? Present m
-barred outdoors F B C off a
-clue F is col 1
-clue J is in B
-clue S is beside a
-clue S is col 4
-extra J is row 4
-solution F=1:1:1 J=1:4:2 S=1:3:4 ?=1:2:3
+barred animals B A B off z a
+clue G is beside p
+clue B is in C
+clue M is row 3
+clue M is beside z
+extra B is row 4
+solution G=1:1:3 B=1:4:4 M=1:3:1 ?=1:2:2
 ''',
   '''
 case christmas-tutorial-130
@@ -3628,30 +3626,30 @@ solution P=1:3:2 J=1:1:4 S=1:2:3 ?=1:4:1
 ''',
   '''
 case christmas-tutorial-133
-title The Favourite Snow Globe in the Bedroom
+title The Favourite Snow Globe in the Hall
 setting cabin
 lost snow_globe
-area A Hall
+area A Kitchen
 area B Parlour
-area C Bedroom
-kind x block fir tree
+area C Hall
+kind j block kitchen worktop
 kind f block fireplace
-kind b sit bed
+kind x block fir tree
 grid Cabin 4 4
-Cb1 Bf. B.. B..
-Cb1 B.. A.. A..
-C.. C.. A.. A..
-C.. A.. Ax. A..
-person S Santa m
-person G Ginger m
+A.. A.. Aj1 Aj1
+A.. A.. A.. B..
+B.. Bf. B.. B..
+C.. Cx. C.. B..
 person N Noel m
+person G Ginger m
+person J Juniper f
 silent ? Snow_globe m
-clue S is on b
-clue G is row 4
 clue N is beside f
-clue N is col 2
-extra G is beside x
-solution S=1:1:1 G=1:4:4 N=1:2:2 ?=1:3:3
+clue G is row 2
+clue G is beside j
+clue J is in B
+extra J is col 4
+solution N=1:3:1 G=1:2:3 J=1:4:4 ?=1:1:2
 ''',
   '''
 case christmas-tutorial-134
@@ -3850,32 +3848,32 @@ solution P=1:4:1 D=1:3:3 J=1:2:2 ?=1:1:4
 ''',
   '''
 case christmas-tutorial-141
-title The Beloved Candy Cane in the Snowy Garden
+title The Beloved Candy Cane in the Hall
 setting grandma
 lost candy_cane
-area A Snowy Garden
-area B Hall
-area C Living Room
-kind 8 sit sledge
-kind q block bookshelf
+area A Garage
+area B Living Room
+area C Hall
+kind a sit car
 kind d sit sofa
-kind e sit armchair
+kind r sit rug
+kind q block bookshelf
 grid Grandma's_House 4 4
-Cd1 C.. Bq. B..
-Cd1 Ce. B.. B..
-C.. C.. A.. A8.
-C.. A.. A.. A..
-person C Comet m
-person J Juniper f
-person B Blitzen m
+Aa1 Aa1 C.. C..
+A.. A.. Cq. C..
+A.. A.. Bd2 B..
+B.. Br. Bd2 B..
+person M Mrs_Claus f
+person S Santa m
+person P Pebble f
 silent ? Candy_cane m
-barred animals CB B C off 8 d e
-clue C is in A
-clue J is col 2
-clue J is beside e
-clue B is row 3
-extra C is col 4
-solution C=1:4:4 J=1:1:2 B=1:3:3 ?=1:2:1
+clue M is beside d
+clue M is row 3
+clue S is on a
+clue S is col 2
+clue P is in A
+extra P is beside a
+solution M=1:3:4 S=1:1:2 P=1:2:1 ?=1:4:3
 ''',
   '''
 case christmas-tutorial-142
@@ -3960,30 +3958,32 @@ solution G=1:3:3 T=1:1:2 P=1:4:4 ?=1:2:1
 ''',
   '''
 case christmas-tutorial-145
-title The Beloved Toy Train in the Snowy Yard
+title The Beloved Toy Train in the Parlour
 setting cabin
 lost toy_train
-area A Bedroom
-area B Parlour
-area C Snowy Yard
+area A Parlour
+area B Kitchen
+area C Bedroom
+kind i sit sofa
+kind r sit rug
+kind o block stove
 kind b sit bed
-kind 3 block piano
-kind 6 block pine tree
+kind c sit chair
 grid Cabin 4 4
-A.. A.. A.. B32
-A.. Ab1 A.. B32
-C6. Ab1 B.. B..
-C.. B.. B.. B..
+Cb2 C.. Ai1 A..
+Cb2 C.. Ai1 Ar.
+Cc. C.. A.. A..
+C.. C.. B.. Bo.
+person J Juniper f
 person S Santa m
-person B Blitzen m
-person N Noel m
+person M Mrs_Claus f
 silent ? Toy_train m
-barred animals B A B off b
-clue S is col 2
+clue J is on i
+clue S is row 2
 clue S is beside b
-clue B is in C
-clue N is beside 3
-solution S=1:1:2 B=1:4:1 N=1:3:4 ?=1:2:3
+clue M is in A
+extra M is row 3
+solution J=1:1:3 S=1:2:2 M=1:3:4 ?=1:4:1
 ''',
   '''
 case christmas-tutorial-146
@@ -4176,32 +4176,30 @@ solution P=1:3:3 F=1:1:2 J=1:4:4 ?=1:2:1
 ''',
   '''
 case christmas-tutorial-153
-title The Special Wreath in the Bedroom
+title The Special Wreath in the Bathroom
 setting grandma
 lost wreath
-area A Garage
-area B Bedroom
+area A Kitchen
+area B Bathroom
 area C Living Room
-kind a sit car
-kind b sit bed
+kind k block kitchen worktop
+kind z sit bathtub
 kind d sit sofa
-kind e sit armchair
+kind r sit rug
 grid Grandma's_House 4 4
-Aa1 B.. Bb2 Bb2
-Aa1 Cd3 Cd3 B..
-A.. C.. Ce. B..
-A.. C.. C.. C..
+B.. Ak1 Ak1 A..
+Bz2 Bz2 B.. A..
+C.. Cr. C.. C..
+Cd3 Cd3 C.. C..
 person T Tinsel m
+person S Santa m
 person M Mrs_Claus f
-person C Comet m
 silent ? Wreath m
-barred animals C B C off a b d e
-clue T is col 4
-clue T is on b
-clue M is beside e
-clue M is beside d
-clue C is in A
-solution T=1:1:4 M=1:3:2 C=1:4:1 ?=1:2:3
+clue T is in A
+clue S is on z
+clue M is row 4
+clue M is beside r
+solution T=1:1:4 S=1:2:1 M=1:4:2 ?=1:3:3
 ''',
   '''
 case christmas-tutorial-154
@@ -4285,32 +4283,31 @@ solution M=1:3:1 P=1:1:4 G=1:4:2 ?=1:2:3
 ''',
   '''
 case christmas-tutorial-157
-title The Special Star in the Hall
+title The Special Star in the Bedroom
 setting cabin
 lost star
-area A Snowy Yard
+area A Bedroom
 area B Kitchen
-area C Hall
-kind g sit sleigh
-kind o block stove
-kind r sit rug
+area C Porch
+kind b sit bed
+kind j block kitchen worktop
+kind l block lantern
 grid Cabin 4 4
-C.. C.. Cr. B..
-B.. Bo. B.. B..
-A.. A.. A.. Ag1
-A.. A.. A.. Ag1
-person N Noel m
-person M Mrs_Claus f
-person F Frosty m
+Cl. C.. Cl. C..
+C.. Ab1 Ab1 A..
+Bj2 B.. B.. A..
+Bj2 B.. B.. B..
+person B Blitzen m
+person P Pebble f
+person C Comet m
 silent ? Star m
-barred outdoors F B C off g
-clue N is in B
-clue M is in C
-clue M is col 1
-clue F is beside g
-clue F is row 4
-extra N is row 2
-solution N=1:2:4 M=1:1:1 F=1:4:3 ?=1:3:2
+barred animals BC A B off b
+clue B is col 1
+clue P is beside j
+clue P is row 4
+clue C is in C
+extra C is row 1
+solution B=1:2:1 P=1:4:2 C=1:1:4 ?=1:3:3
 ''',
   '''
 case christmas-tutorial-158
@@ -4508,27 +4505,29 @@ case christmas-tutorial-165
 title The Wonderful Present in the Snowy Garden
 setting grandma
 lost present
-area A Bedroom
-area B Snowy Garden
-area C Living Room
-kind b sit bed
-kind 4 block snow pile
+area A Living Room
+area B Kitchen
+area C Snowy Garden
 kind d sit sofa
 kind e sit armchair
+kind k block kitchen worktop
+kind 8 sit sledge
 grid Grandma's_House 4 4
-A.. Ce. Cd2 Cd2
-A.. C.. A.. B..
-A.. Ab1 Ab1 B..
-B.. B4. B4. B..
-person B Blitzen m
-person S Santa m
-person C Comet m
+A.. A.. A.. A..
+Ad1 Ad1 Ae. B..
+C.. B.. B.. B..
+C8. Bk2 Bk2 B..
+person N Noel m
+person T Tinsel m
+person D Dasher m
 silent ? Present m
-barred animals BC A C off b d e
-clue B is row 3
-clue S is on d
-clue C is beside 4
-solution B=1:3:4 S=1:1:3 C=1:4:1 ?=1:2:2
+barred animals D A B off d e 8
+clue N is col 2
+clue N is beside e
+clue T is in B
+clue D is beside 8
+extra T is beside k
+solution N=1:2:2 T=1:4:4 D=1:3:1 ?=1:1:3
 ''',
   '''
 case christmas-tutorial-166
@@ -4616,30 +4615,31 @@ solution J=1:1:1 N=1:2:2 M=1:3:4 ?=1:4:3
 ''',
   '''
 case christmas-tutorial-169
-title The Wonderful Candy Cane in the Snowy Yard
+title The Wonderful Candy Cane in the Porch
 setting cabin
 lost candy_cane
-area A Snowy Yard
-area B Bedroom
-area C Porch
-kind 7 sit sledge
+area A Porch
+area B Hall
+area C Bedroom
+kind n block snow pile
+kind 8 block bookshelf
 kind b sit bed
-kind l block lantern
 grid Cabin 4 4
-Bb1 Bb1 B.. B..
-B.. B.. C.. Cl.
-B.. C.. C.. Cl.
-A.. A7. C.. C..
-person C Comet m
-person P Pebble f
-person T Tinsel m
+A.. A.. B.. B8.
+A.. An. B.. B..
+A.. C.. Cb1 Cb1
+A.. C.. C.. C..
+person F Frosty m
+person D Dasher m
+person N Noel m
 silent ? Candy_cane m
-barred animals C B off 7 b
-clue C is col 4
-clue P is in B
-clue P is row 3
-clue T is on b
-solution C=1:4:4 P=1:3:1 T=1:1:2 ?=1:2:3
+barred animals D B C off b
+barred outdoors F B C
+clue F is beside n
+clue D is col 2
+clue N is col 3
+clue N is on b
+solution F=1:2:1 D=1:1:2 N=1:3:3 ?=1:4:4
 ''',
   '''
 case christmas-tutorial-170
@@ -4839,31 +4839,31 @@ solution F=1:2:2 C=1:4:1 S=1:1:4 ?=1:3:3
 ''',
   '''
 case christmas-tutorial-177
-title The Lucky Mitten in the Garage
+title The Lucky Mitten in the Bedroom
 setting grandma
 lost mitten
 area A Bathroom
-area B Hall
-area C Garage
+area B Living Room
+area C Bedroom
 kind z sit bathtub
-kind x block clothes rack
-kind a sit car
+kind d sit sofa
+kind r sit rug
+kind b sit bed
 grid Grandma's_House 4 4
-B.. B.. Bx2 Bx2
-B.. B.. Az1 A..
-Ca3 Ca3 Az1 A..
-C.. C.. A.. A..
-person C Comet m
+A.. Az1 Az1 A..
+B.. B.. B.. B..
+Br. Bd2 C.. Cb3
+B.. Bd2 C.. Cb3
 person J Juniper f
-person S Santa m
+person G Ginger m
+person M Mrs_Claus f
 silent ? Mitten m
-barred animals C A B off z a
-clue C is col 2
-clue J is in B
-clue S is row 2
-clue S is on z
-extra J is col 1
-solution C=1:4:2 J=1:1:1 S=1:2:3 ?=1:3:4
+clue J is on z
+clue G is beside b
+clue G is row 3
+clue M is beside d
+extra M is col 1
+solution J=1:1:2 G=1:3:3 M=1:4:1 ?=1:2:4
 ''',
   '''
 case christmas-tutorial-178
@@ -5282,28 +5282,28 @@ case christmas-tutorial-193
 title The Enchanted Star in the Kitchen
 setting cabin
 lost star
-area A Parlour
-area B Snowy Yard
-area C Kitchen
-kind z sit long rug
-kind g sit sleigh
-kind o block stove
+area A Kitchen
+area B Bedroom
+area C Pantry
+kind j block kitchen worktop
+kind b sit bed
+kind k block barrel
 grid Cabin 4 4
-Co. B.. Bg2 B..
-C.. B.. Bg2 B..
-A.. Az1 Az1 Az1
-A.. A.. A.. A..
-person C Comet m
+C.. C.. A.. Aj1
+C.. A.. A.. Aj1
+Ck. C.. B.. B..
+B.. B.. Bb2 Bb2
+person G Ginger m
+person J Juniper f
 person M Mrs_Claus f
-person S Santa m
 silent ? Star m
-barred animals C A C off g
-clue C is beside g
-clue M is on z
-clue M is col 2
-clue S is in C
-extra C is row 1
-solution C=1:1:4 M=1:3:2 S=1:2:1 ?=1:4:3
+clue G is in A
+clue G is col 2
+clue J is col 1
+clue M is col 4
+clue M is on b
+extra J is in C
+solution G=1:2:2 J=1:1:1 M=1:4:4 ?=1:3:3
 ''',
   '''
 case christmas-tutorial-194
@@ -5495,37 +5495,37 @@ solution N=1:1:3 S=1:4:2 G=1:3:4 ?=1:2:1
 ''',
   '''
 case christmas-easy-001
-title The Magic Present in the Bathroom
+title The Magic Present in the Garage
 setting grandma
 lost present
-area A Snowy Garden
-area B Kitchen
-area C Garage
-area D Bathroom
-kind c sit chair
+area A Living Room
+area B Hall
+area C Kitchen
+area D Garage
+kind d sit sofa
+kind e sit armchair
+kind w block wardrobe
 kind k block kitchen worktop
 kind a sit car
-kind z sit bathtub
 grid Grandma's_House 5 5
-Ac. A.. Bk1 Bk1 B..
-C.. C.. Ca2 B.. B..
-C.. C.. Ca2 B.. B..
-C.. D.. D.. B.. B..
-C.. Dz3 Dz3 D.. B..
-person M Mrs_Claus f
-person S Santa m
+B.. Bw2 D.. D.. D..
+B.. Bw2 Da4 Da4 D..
+C.. C.. Ck3 Ck3 A..
+Ad1 A.. A.. A.. A..
+Ad1 Ae. A.. A.. A..
+person T Tinsel m
+person G Ginger m
+person C Comet m
 person N Noel m
-person F Frosty m
 silent ? Present m
-barred outdoors F B C D off a
-clue M is beside a
-clue M is row 3
-clue S is corner
-clue N is beside z
-clue F is in A
-extra S is in B
-extra N is row 4
-solution M=1:3:2 S=1:5:5 N=1:4:3 F=1:1:1 ?=1:2:4
+barred animals C A B C off d e a
+clue T is row 3
+clue G is in B
+clue C is corner
+clue N is beside e
+extra T is in C
+extra N is row 5
+solution T=1:3:2 G=1:2:1 C=1:1:5 N=1:5:3 ?=1:4:4
 ''',
   '''
 case christmas-easy-002
@@ -5560,37 +5560,35 @@ clue T is row 2
 solution N=1:1:4 P=1:3:1 G=1:5:3 T=1:2:2 ?=1:4:5
 ''',
   '''
-case book-christmas-01-05
-title The Missing Candy Cane in the Snowy Yard
+case book-christmas-01-06
+title The Missing Snow Globe in the Kitchen
 setting cabin
-lost candy_cane
-area A Porch
+lost snow_globe
+area A Parlour
 area B Snowy Yard
-area C Parlour
+area C Pantry
 area D Kitchen
-kind n block snow pile
-kind r sit rug
-kind j block kitchen worktop
-kind t block table
-kind c sit chair
+kind x block fir tree
+kind m block hedge
+kind e block crate
+kind o block stove
 grid Cabin 5 5
-Cr. C.. Bn. A.. A..
-D.. B.. B.. A.. A..
-D.. Dj1 D.. A.. A..
-Dc. Dj1 A.. A.. An.
-Dt. D.. A.. An. A..
-person T Tinsel m
-person D Dasher m
+C.. C.. C.. B.. B..
+Do. C.. C.. B.. B..
+D.. C.. B.. B.. B..
+D.. C.. Bm1 Bm1 A..
+Ce. Ce. Bm1 A.. Ax.
+person M Mrs_Claus f
+person S Santa m
 person P Pebble f
-person N Noel m
-silent ? Candy_cane m
-barred animals D C D off c
-clue T is beside c
-clue D is in B
-clue P is beside r
-clue N is col 5
-extra N is beside n
-solution T=1:3:1 D=1:2:3 P=1:1:2 N=1:5:5 ?=1:4:4
+person B Blitzen m
+silent ? Snow_globe m
+barred animals B A C D
+clue M is beside e
+clue S is in D
+clue P is in A
+clue B is row 2
+solution M=1:4:2 S=1:3:1 P=1:5:4 B=1:2:5 ?=1:1:3
 ''',
   '''
 case christmas-easy-004
@@ -5696,37 +5694,39 @@ extra P is col 3
 solution S=1:2:2 P=1:5:3 T=1:3:1 J=1:4:4 ?=1:1:5
 ''',
   '''
-case book-christmas-01-06
-title The Missing Snow Globe in the Porch
+case book-christmas-01-05
+title The Missing Candy Cane in the Snowy Yard
 setting cabin
-lost snow_globe
-area A Bedroom
-area B Pantry
-area C Hall
-area D Porch
-kind b sit bed
-kind k block barrel
-kind 8 block bookshelf
-kind h block bookcase
+lost candy_cane
+area A Kitchen
+area B Snowy Yard
+area C Bedroom
+area D Pantry
+kind j block kitchen worktop
+kind c sit chair
 kind n block snow pile
+kind b sit bed
+kind s block shelf
 grid Cabin 5 5
-Ch2 Dn. D.. C.. C8.
-Ch2 C.. C.. C.. C..
-C.. C.. C.. Ab1 Bk.
-A.. A.. A.. Ab1 B..
-A.. A.. A.. A.. A..
-person S Santa m
-person P Pebble f
-person T Tinsel m
-person G Ginger m
-silent ? Snow_globe m
-clue S is in C
-clue P is beside 8
-clue P is row 2
-clue T is beside h
-clue G is beside b
-extra S is col 4
-solution S=1:1:4 P=1:2:5 T=1:3:1 G=1:4:3 ?=1:5:2
+D.. D.. D.. B.. Bn.
+Aj1 Ds. Bn. B.. B..
+Aj1 A.. A.. A.. A..
+C.. C.. A.. A.. Ac.
+C.. C.. Cb2 Cb2 C..
+person M Mrs_Claus f
+person N Noel m
+person V Vixen f
+person F Frosty m
+silent ? Candy_cane m
+barred animals V A C D off c b
+barred outdoors F A C D
+clue M is beside j
+clue N is corner
+clue V is beside n
+clue F is col 5
+extra N is in C
+extra V is col 4
+solution M=1:3:2 N=1:5:1 V=1:1:4 F=1:2:5 ?=1:4:3
 ''',
   '''
 case christmas-easy-008
@@ -5830,41 +5830,40 @@ case book-christmas-01-07
 title The Missing Stocking in the Snowy Yard
 setting cabin
 lost stocking
-area A Bedroom
-area B Snowy Yard
-area C Hall
-area D Parlour
-area E Porch
-kind b sit bed
-kind 6 block pine tree
-kind n block snow pile
-kind r sit rug
-kind f block fireplace
-kind i sit sofa
+area A Parlour
+area B Kitchen
+area C Bedroom
+area D Snowy Yard
+area E Hall
 kind a sit armchair
-kind c sit chair
+kind w block corner counter
+kind b sit bed
+kind r sit rug
+kind g sit sleigh
+kind 2 block clothes rack
 grid Cabin 6 6
-Bn. B6. B.. B.. E.. Ec.
-B.. B.. B.. B6. E.. E..
-C.. B.. B.. Ab1 Ab1 E..
-C.. C.. C.. A.. A.. E..
-Cr. D.. Di2 D.. D.. D..
-D.. D.. Di2 Da. D.. Df.
-person D Dasher m
-person T Tinsel m
-person V Vixen f
+B.. B.. B.. Bw1 D.. Dg3
+B.. B.. Bw1 Bw1 D.. Dg3
+C.. C.. Cb2 B.. D.. D..
+C.. C.. Cb2 A.. A.. Aa.
+C.. C.. C.. E24 E.. E..
+C.. C.. Cr. E24 E.. E..
+person C Comet m
 person B Blitzen m
-person P Pebble f
+person T Tinsel m
+person G Ginger m
+person M Mrs_Claus f
 silent ? Stocking m
-barred animals DVB A C D off b i a c
-clue D is beside c
-clue T is in C
-clue T is col 3
-clue V is col 1
-clue B is in E
-clue P is on a
-extra B is col 6
-solution D=1:1:5 T=1:4:3 V=1:2:1 B=1:3:6 P=1:6:4 ?=1:5:2
+barred animals CB A B C E off a b g
+clue C is row 1
+clue B is in D
+clue T is corner
+clue G is in B
+clue M is col 4
+extra B is beside g
+extra T is col 1
+extra G is beside w
+solution C=1:1:5 B=1:3:6 T=1:6:1 G=1:2:2 M=1:4:4 ?=1:5:3
 ''',
   '''
 case christmas-easy-012
@@ -5905,35 +5904,36 @@ case christmas-easy-013
 title The Vanishing Mitten in the Living Room
 setting grandma
 lost mitten
-area A Bedroom
-area B Snowy Garden
-area C Living Room
-area D Kitchen
-kind b sit bed
-kind 4 block snow pile
-kind g sit long sofa
-kind r sit rug
+area A Kitchen
+area B Garage
+area C Snowy Garden
+area D Living Room
 kind k block kitchen worktop
+kind a sit car
+kind c sit chair
+kind f sit corner sofa
+kind e sit armchair
 grid Grandma's_House 5 5
-B.. B.. Cg2 Cg2 Cg2
-B4. B.. C.. C.. Cr.
-B.. B4. A.. C.. C..
-D.. D.. A.. Ab1 Ab1
-Dk3 Dk3 A.. A.. A..
-person N Noel m
-person P Pebble f
-person J Juniper f
+C.. A.. Ak1 Ak1 A..
+Cc. D.. De. A.. B..
+C.. D.. Df3 A.. B..
+C.. Df3 Df3 B.. B..
+D.. D.. D.. Ba2 Ba2
 person G Ginger m
+person C Comet m
+person M Mrs_Claus f
+person S Santa m
 silent ? Mitten m
-clue N is col 2
-clue N is beside 4
-clue P is beside b
-clue P is col 5
-clue J is on g
-clue J is col 4
-clue G is in B
-extra G is col 1
-solution N=1:2:2 P=1:5:5 J=1:1:4 G=1:3:1 ?=1:4:3
+barred animals C A D off a c f e
+clue G is in D
+clue C is in B
+clue C is row 3
+clue M is beside k
+clue M is row 1
+clue S is on f
+extra G is row 5
+extra S is row 4
+solution G=1:5:1 C=1:3:5 M=1:1:2 S=1:4:3 ?=1:2:4
 ''',
   '''
 case christmas-easy-014
@@ -6045,37 +6045,40 @@ solution P=1:3:4 N=1:2:3 J=1:1:2 M=1:4:5 ?=1:5:1
 ''',
   '''
 case christmas-easy-017
-title The Vanishing Wreath in the Pantry
+title The Vanishing Wreath in the Porch
 setting cabin
 lost wreath
 area A Parlour
-area B Hall
-area C Snowy Yard
-area D Pantry
-kind r sit rug
+area B Porch
+area C Pantry
+area D Hall
+kind i sit sofa
+kind a sit armchair
+kind c sit chair
+kind e block crate
 kind 2 block clothes rack
-kind 8 block bookshelf
-kind 6 block pine tree
-kind s block shelf
+kind x block fir tree
 grid Cabin 5 5
-B.. B.. B.. B.. D..
-B.. B21 D.. D.. Ds.
-B8. B21 Ar. A.. C6.
-B.. B.. A.. Ar. C..
-B.. A.. A.. A.. A..
+Ai1 Aa. A.. B.. B..
+Ai1 A.. B.. Bc. B..
+Ce. C.. D.. B.. D..
+D.. D.. D22 D22 D..
+Dx. D.. D.. D.. D..
 person N Noel m
-person P Pebble f
+person G Ginger m
 person J Juniper f
-person B Blitzen m
+person C Comet m
 silent ? Wreath m
-barred animals B A B D
-clue N is in D
-clue P is beside 2
-clue J is on r
-clue B is in C
-extra N is beside s
-extra P is col 2
-solution N=1:2:4 P=1:1:2 J=1:3:3 B=1:4:5 ?=1:5:1
+barred animals C A C D off i a c
+clue N is in B
+clue G is row 4
+clue J is beside a
+clue J is on i
+clue C is col 5
+extra N is beside c
+extra N is col 4
+extra G is beside 2
+solution N=1:3:4 G=1:4:2 J=1:1:1 C=1:2:5 ?=1:5:3
 ''',
   '''
 case christmas-easy-018
@@ -6321,33 +6324,34 @@ case christmas-easy-025
 title The Midnight Stocking in the Snowy Garden
 setting grandma
 lost stocking
-area A Kitchen
+area A Snowy Garden
 area B Garage
-area C Hall
-area D Snowy Garden
-kind k block kitchen worktop
-kind a sit car
-kind i sit long bench
+area C Bedroom
+area D Bathroom
 kind 4 block snow pile
+kind a sit car
+kind b sit bed
+kind z sit bathtub
 grid Grandma's_House 5 5
-D.. Ci3 B.. B.. Ba2
-D.. Ci3 B.. B.. Ba2
-D.. Ci3 C.. C.. C..
-D4. A.. C.. C.. C..
-A.. A.. Ak1 Ak1 A..
-person F Frosty m
+C.. C.. Cb2 Cb2 C..
+C.. C.. Dz3 B.. B..
+C.. D.. Dz3 B.. Ba1
+D.. D.. A.. B.. Ba1
+D.. A4. A.. B.. B..
+person N Noel m
+person P Pebble f
+person J Juniper f
 person V Vixen f
-person S Santa m
-person T Tinsel m
 silent ? Stocking m
-barred animals V A C off a i
-barred outdoors F A B C off a
-clue F is row 2
+barred animals V C D off a b z
+clue N is on z
+clue P is col 2
+clue J is on a
+clue J is row 3
 clue V is beside a
-clue S is corner
-clue T is beside i
-extra S is in A
-solution F=1:2:1 V=1:1:4 S=1:5:5 T=1:3:3 ?=1:4:2
+extra P is in C
+extra V is col 4
+solution N=1:2:3 P=1:1:2 J=1:3:5 V=1:4:4 ?=1:5:1
 ''',
   '''
 case christmas-easy-026
@@ -6453,34 +6457,33 @@ case christmas-easy-029
 title The Midnight Present in the Bedroom
 setting cabin
 lost present
-area A Hall
-area B Kitchen
-area C Bedroom
-area D Porch
-kind 8 block bookshelf
-kind w block corner counter
+area A Bedroom
+area B Snowy Yard
+area C Hall
+area D Kitchen
 kind b sit bed
-kind l block lantern
+kind m block hedge
+kind 6 block pine tree
+kind r sit rug
+kind o block stove
+kind j block kitchen worktop
 grid Cabin 5 5
-B.. B.. B.. B.. Bw1
-B.. B.. B.. Bw1 Bw1
-Cb2 C.. Dl. D.. D..
-Cb2 C.. C.. D.. D..
-C.. C.. A.. A.. A8.
-person N Noel m
-person S Santa m
+B6. Cr. C.. A.. Ab1
+B.. B.. B.. B.. Ab1
+Bm2 Bm2 B.. A.. A..
+D.. D.. D.. D.. A..
+D.. Dj3 Dj3 Do. A..
+person P Pebble f
 person D Dasher m
-person J Juniper f
+person M Mrs_Claus f
+person C Comet m
 silent ? Present m
-barred animals D A B C off b
-clue N is in A
-clue S is beside w
-clue S is row 1
-clue D is in D
-clue J is row 3
-clue J is beside b
-extra D is col 5
-solution N=1:5:3 S=1:1:4 D=1:4:5 J=1:3:2 ?=1:2:1
+barred animals DC A C D off b
+clue P is on b
+clue D is col 2
+clue M is beside j
+clue C is beside m
+solution P=1:1:5 D=1:2:2 M=1:5:1 C=1:3:3 ?=1:4:4
 ''',
   '''
 case christmas-easy-030
@@ -7270,36 +7273,36 @@ solution G=1:4:4 P=1:1:3 T=1:3:5 M=1:5:1 ?=1:2:2
 ''',
   '''
 case christmas-easy-053
-title The Last Wreath in the Bedroom
+title The Last Wreath in the Hall
 setting cabin
 lost wreath
 area A Porch
-area B Bedroom
-area C Kitchen
-area D Parlour
-kind 0 block log pile
-kind b sit bed
-kind o block stove
-kind a sit armchair
+area B Hall
+area C Parlour
+area D Kitchen
+kind c sit chair
+kind r sit rug
+kind f block fireplace
+kind w block corner counter
 grid Cabin 5 5
-D.. D.. D.. C.. C..
-A.. Da. D.. C.. C..
-A01 A.. C.. C.. Co.
-A01 A.. A.. Bb2 B..
-A01 A.. A.. Bb2 B..
-person J Juniper f
-person D Dasher m
-person P Pebble f
+D.. D.. C.. C.. Cf.
+D.. Dw1 Dw1 D.. D..
+A.. Dw1 Ac. D.. D..
+A.. Ac. A.. B.. B..
+A.. A.. A.. B.. Br.
+person M Mrs_Claus f
 person C Comet m
+person N Noel m
+person G Ginger m
 silent ? Wreath m
-barred animals DC B C D off b a
-clue J is in A
-clue D is row 4
-clue D is beside 0
-clue P is beside o
-clue C is col 1
-extra J is row 5
-solution J=1:5:3 D=1:4:2 P=1:3:4 C=1:2:1 ?=1:1:5
+barred animals C B C D off c
+clue M is beside f
+clue C is col 2
+clue N is in D
+clue G is beside w
+extra N is col 5
+extra G is row 2
+solution M=1:1:4 C=1:5:2 N=1:3:5 G=1:2:1 ?=1:4:3
 ''',
   '''
 case book-christmas-03-23
@@ -7552,36 +7555,38 @@ solution V=1:2:2 D=1:1:1 M=1:5:3 F=1:3:5 ?=1:4:4
 ''',
   '''
 case christmas-easy-061
-title The Festive Stocking in the Garage
+title The Festive Stocking in the Bedroom
 setting grandma
 lost stocking
-area A Garage
-area B Living Room
-area C Hall
-area D Bedroom
-kind a sit car
-kind g sit long sofa
-kind e sit armchair
-kind q block bookshelf
+area A Bedroom
+area B Hall
+area C Living Room
+area D Kitchen
 kind b sit bed
+kind w block wardrobe
+kind f sit corner sofa
+kind r sit rug
+kind k block kitchen worktop
 grid Grandma's_House 5 5
-C.. Bg2 D.. Db3 Db3
-Cq. Bg2 D.. D.. A..
-B.. Bg2 Be. A.. Aa1
-B.. B.. B.. A.. Aa1
-B.. B.. B.. B.. A..
+B.. Bw2 C.. C.. C..
+B.. Bw2 Ab1 Cr. C..
+A.. A.. Ab1 Cf3 Cf3
+A.. D.. D.. Dk4 Cf3
+D.. D.. D.. Dk4 D..
 person P Pebble f
+person S Santa m
 person G Ginger m
 person T Tinsel m
-person S Santa m
 silent ? Stocking m
-clue P is on a
-clue G is beside e
+clue P is on f
+clue S is in D
+clue S is col 1
+clue G is in A
 clue T is corner
-clue S is col 3
-clue S is beside b
-extra T is row 5
-solution P=1:4:5 G=1:3:2 T=1:5:1 S=1:1:3 ?=1:2:4
+extra P is row 3
+extra G is col 3
+extra T is row 1
+solution P=1:3:4 S=1:5:1 G=1:2:3 T=1:1:5 ?=1:4:2
 ''',
   '''
 case book-christmas-03-25
@@ -7691,37 +7696,37 @@ solution G=1:3:1 S=1:2:3 B=1:5:4 M=1:1:2 ?=1:4:5
 ''',
   '''
 case christmas-easy-065
-title The Festive Present in the Porch
+title The Festive Present in the Kitchen
 setting cabin
 lost present
-area A Porch
-area B Snowy Yard
+area A Bedroom
+area B Hall
 area C Kitchen
-area D Hall
-kind v sit long bench
-kind g sit sleigh
-kind j block kitchen worktop
-kind 8 block bookshelf
+area D Snowy Yard
+kind b sit bed
+kind x block fir tree
+kind o block stove
+kind d block long table
+kind c sit chair
+kind 0 block log pile
 grid Cabin 5 5
-A.. A.. A.. A.. B..
-A.. Av1 Av1 Av1 Bg2
-D.. D.. B.. B.. Bg2
-D.. D8. D8. B.. C..
-D.. D.. C.. Cj3 Cj3
-person J Juniper f
-person V Vixen f
+Bx. D.. D.. D.. D..
+B.. D.. D03 D03 D03
+B.. Ab1 A.. A.. Cd2
+C.. Ab1 A.. Cc. Cd2
+C.. C.. Co. C.. C..
+person S Santa m
+person P Pebble f
 person G Ginger m
-person B Blitzen m
+person D Dasher m
 silent ? Present m
-barred animals VB C D off v g
-clue J is row 5
-clue J is beside 8
-clue V is row 4
-clue G is on g
-clue G is row 2
-clue B is beside v
-extra B is row 1
-solution J=1:5:2 V=1:4:4 G=1:2:5 B=1:1:3 ?=1:3:1
+barred animals D A B C off b c
+clue S is in B
+clue P is beside d
+clue G is in A
+clue G is col 4
+clue D is col 3
+solution S=1:2:1 P=1:5:5 G=1:3:4 D=1:1:3 ?=1:4:2
 ''',
   '''
 case book-christmas-03-26
@@ -8404,36 +8409,36 @@ solution T=1:4:1 S=1:2:2 G=1:5:5 D=1:3:3 ?=1:1:4
 ''',
   '''
 case christmas-easy-085
-title The Golden Sleigh Bell in the Kitchen
+title The Golden Sleigh Bell in the Hall
 setting grandma
 lost bell
-area A Bedroom
-area B Kitchen
-area C Hall
-area D Bathroom
-kind b sit bed
-kind k block kitchen worktop
+area A Hall
+area B Bedroom
+area C Garage
+area D Living Room
 kind r sit rug
-kind z sit bathtub
+kind b sit bed
+kind a sit car
+kind f sit corner sofa
 grid Grandma's_House 5 5
-Ab1 Ab1 A.. D.. D..
-Cr. A.. A.. D.. D..
-C.. C.. B.. Dz3 Dz3
-Cr. C.. B.. B.. Bk2
-C.. C.. B.. B.. Bk2
+D.. D.. Df3 Dr. D..
+D.. Df3 Df3 D.. D..
+Bb1 Bb1 B.. B.. A..
+B.. B.. B.. C.. A..
+Ca2 Ca2 C.. C.. Ar.
 person N Noel m
-person T Tinsel m
-person G Ginger m
-person S Santa m
+person P Pebble f
+person C Comet m
+person V Vixen f
 silent ? Bell m
-clue N is in B
-clue T is on z
-clue G is row 4
-clue G is beside r
-clue S is in A
-clue S is row 2
-extra N is beside k
-solution N=1:5:4 T=1:3:5 G=1:4:2 S=1:2:3 ?=1:1:1
+barred animals CV A B D off b a f
+clue N is row 2
+clue N is beside f
+clue P is in A
+clue C is col 3
+clue V is in C
+extra V is col 4
+solution N=1:2:1 P=1:3:5 C=1:5:3 V=1:4:4 ?=1:1:2
 ''',
   '''
 case christmas-easy-086
@@ -8547,37 +8552,38 @@ solution P=1:2:2 J=1:3:5 B=1:6:6 S=1:1:3 C=1:5:1 ?=1:4:4
 ''',
   '''
 case christmas-easy-089
-title The Homemade Stocking in the Bedroom
+title The Homemade Stocking in the Kitchen
 setting cabin
 lost stocking
-area A Bedroom
-area B Pantry
+area A Pantry
+area B Kitchen
 area C Snowy Yard
-area D Porch
+area D Bedroom
+kind k block barrel
+kind o block stove
+kind 6 block pine tree
+kind l block lantern
 kind b sit bed
-kind e block crate
-kind y block wardrobe
-kind g sit sleigh
-kind n block snow pile
+kind r sit rug
 grid Cabin 5 5
-D.. D.. B.. By2 By2
-Dn. D.. B.. B.. B..
-A.. Ab1 B.. B.. Be.
-A.. Ab1 A.. C.. Cg3
-A.. A.. A.. C.. Cg3
+C.. Cl. Cl. C.. C..
+C.. C.. C6. C.. C..
+Bo. Dr. C6. A.. Ak.
+B.. D.. D.. D.. D..
+D.. D.. Db1 Db1 D..
 person G Ginger m
-person B Blitzen m
-person C Comet m
+person V Vixen f
+person T Tinsel m
 person D Dasher m
 silent ? Stocking m
-barred animals BCD A B off b g
-clue G is row 3
-clue B is in D
-clue C is corner
-clue D is row 5
-extra G is in B
-extra B is beside n
-solution G=1:3:3 B=1:2:2 C=1:1:1 D=1:5:4 ?=1:4:5
+barred animals VD A B D off b
+clue G is beside b
+clue G is col 5
+clue V is col 2
+clue T is in A
+clue D is beside l
+extra D is row 1
+solution G=1:5:5 V=1:2:2 T=1:3:4 D=1:1:1 ?=1:4:3
 ''',
   '''
 case christmas-easy-090
@@ -8834,35 +8840,35 @@ case christmas-easy-097
 title The Glittering Snow Globe in the Garage
 setting grandma
 lost snow_globe
-area A Living Room
-area B Bedroom
-area C Garage
-area D Bathroom
-kind d sit sofa
-kind e sit armchair
-kind b sit bed
-kind r sit rug
+area A Snowy Garden
+area B Garage
+area C Kitchen
+area D Bedroom
+kind h block hedge
 kind a sit car
-kind z sit bathtub
+kind k block kitchen worktop
+kind b sit bed
 grid Grandma's_House 5 5
-Ca3 C.. C.. B.. Br.
-Ca3 C.. D.. B.. B..
-C.. D.. Dz4 Bb2 Bb2
-A.. Ad1 Dz4 B.. B..
-Ae. Ad1 B.. B.. B..
-person P Pebble f
+A.. Ah1 A.. B.. B..
+C.. Ah1 A.. B.. Ba2
+C.. Ck3 Ck3 C.. Ba2
+C.. C.. C.. C.. D..
+Db4 Db4 D.. D.. D..
+person T Tinsel m
 person D Dasher m
+person F Frosty m
 person G Ginger m
-person C Comet m
 silent ? Snow_globe m
-barred animals DC A B D off d e b a z
-clue P is in D
-clue D is in C
-clue G is beside r
-clue C is row 2
-extra P is on z
-extra D is beside a
-solution P=1:4:3 D=1:3:1 G=1:1:4 C=1:2:2 ?=1:5:5
+barred animals D C D off a b
+barred outdoors F B C D off a
+clue T is corner
+clue D is beside h
+clue F is row 2
+clue G is row 3
+extra T is in D
+extra D is row 1
+extra G is in C
+solution T=1:5:5 D=1:1:1 F=1:2:3 G=1:3:4 ?=1:4:2
 ''',
   '''
 case christmas-easy-098
@@ -9772,41 +9778,45 @@ solution N=1:6:5 M=1:1:4 V=1:5:2 S=1:2:3 D=1:3:1 ?=1:4:6
 ''',
   '''
 case christmas-easy-121
-title The Quiet Sleigh Bell in the Hall
+title The Quiet Sleigh Bell in the Garage
 setting grandma
 lost bell
-area A Hall
-area B Living Room
-area C Bedroom
+area A Bedroom
+area B Hall
+area C Garage
 area D Snowy Garden
 area E Kitchen
-kind r sit rug
-kind g sit long sofa
 kind b sit bed
-kind i sit long bench
+kind c sit chair
+kind p block plant
+kind a sit car
+kind 8 sit sledge
+kind 3 block pine tree
+kind 4 block snow pile
 kind k block kitchen worktop
 grid Grandma's_House 6 6
-D.. D.. D.. A.. A.. Ar.
-D.. D.. Di3 A.. Ar. A..
-C.. D.. Di3 E.. Ek4 A..
-Cb2 C.. Di3 E.. Ek4 B..
-Cb2 B.. B.. Bg1 Bg1 Bg1
-C.. B.. B.. B.. Br. B..
-person C Comet m
-person D Dasher m
+D.. D.. D.. C.. Ca2 Ca2
+D3. D.. D.. A.. C.. C..
+D4. D.. D3. A.. C.. C..
+D.. D.. D.. Ab1 Ab1 C8.
+D.. D4. E.. Ac. Bp. B..
+E.. Ek3 Ek3 A.. A.. A..
+person N Noel m
 person M Mrs_Claus f
+person G Ginger m
+person D Dasher m
 person P Pebble f
-person B Blitzen m
 silent ? Bell m
-barred animals CDB A B C E off g b i
-clue C is col 1
-clue D is in D
-clue M is beside k
-clue P is on r
-clue B is col 3
-extra D is row 3
-extra P is col 5
-solution C=1:2:1 D=1:3:2 M=1:4:4 P=1:6:5 B=1:1:3 ?=1:5:6
+barred animals D A B E off b c a 8
+clue N is row 6
+clue M is row 2
+clue M is in A
+clue G is on a
+clue D is beside 4
+clue P is on b
+extra N is corner
+extra D is col 2
+solution N=1:6:1 M=1:2:4 G=1:1:6 D=1:3:2 P=1:4:5 ?=1:5:3
 ''',
   '''
 case book-christmas-06-52
@@ -9929,43 +9939,45 @@ solution V=1:4:2 B=1:5:4 G=1:2:5 S=1:3:1 J=1:6:6 ?=1:1:3
 ''',
   '''
 case christmas-easy-125
-title The Borrowed Stocking in the Hall
+title The Borrowed Stocking in the Kitchen
 setting cabin
 lost stocking
-area A Parlour
-area B Bedroom
-area C Hall
-area D Snowy Yard
+area A Pantry
+area B Porch
+area C Snowy Yard
+area D Bedroom
 area E Kitchen
-kind a sit armchair
-kind b sit bed
-kind c sit chair
-kind r sit rug
-kind l block lantern
-kind w block corner counter
 kind s block shelf
+kind 4 block larder shelves
+kind c sit chair
+kind n block snow pile
+kind b sit bed
+kind o block stove
 grid Cabin 6 6
-Aa. A.. Dl. D.. D.. Cr.
-A.. A.. B.. B.. B.. C..
-A.. E.. E.. Bb1 B.. B..
-Aa. E.. E.. Bb1 B.. B..
-E.. E.. E.. Ew2 Bc. B..
-E.. Es. Ew2 Ew2 B.. Bc.
-person N Noel m
-person D Dasher m
-person S Santa m
-person G Ginger m
+D.. D.. D.. D.. A.. A..
+C.. Db2 Db2 D.. A.. A..
+C.. C.. D.. D.. A.. As.
+Cn. C.. E.. E.. Eo. A41
+Cn. C.. E.. B.. B.. A41
+C.. C.. B.. B.. Bc. B..
+person M Mrs_Claus f
 person P Pebble f
+person C Comet m
+person N Noel m
+person F Frosty m
 silent ? Stocking m
-barred animals D A B C E off a b c
-clue N is beside w
-clue D is beside l
-clue S is on a
-clue G is in B
-clue G is row 3
-clue P is corner
-extra P is row 6
-solution N=1:5:3 D=1:1:4 S=1:4:1 G=1:3:5 P=1:6:6 ?=1:2:2
+barred animals C A D E off c b
+barred outdoors F A D E
+clue M is in A
+clue P is on b
+clue P is col 3
+clue C is beside n
+clue C is row 6
+clue N is beside o
+clue F is in B
+extra M is col 6
+extra F is beside c
+solution M=1:1:6 P=1:2:3 C=1:6:1 N=1:4:4 F=1:5:5 ?=1:3:2
 ''',
   '''
 case book-christmas-06-53
@@ -10259,39 +10271,40 @@ case christmas-easy-133
 title The Shiny Snow Globe in the Hall
 setting grandma
 lost snow_globe
-area A Garage
-area B Bedroom
-area C Kitchen
-area D Hall
-area E Bathroom
+area A Kitchen
+area B Garage
+area C Bathroom
+area D Snowy Garden
+area E Hall
+kind k block kitchen worktop
+kind t block table
+kind c sit chair
 kind a sit car
-kind b sit bed
-kind n block corner counter
-kind q block bookshelf
 kind z sit bathtub
+kind 4 block snow pile
+kind p block plant
 grid Grandma's_House 6 6
-E.. E.. E.. E.. A.. Dq.
-Ez4 Ez4 C.. A.. Aa1 D..
-E.. E.. C.. A.. Aa1 Dq.
-Bb2 B.. C.. A.. D.. D..
-Bb2 B.. C.. Cn3 Cn3 C..
-B.. B.. C.. C.. Cn3 C..
+A.. A.. A.. Ac. At. A..
+A.. A.. A.. A.. A.. A..
+Ak1 Ak1 A.. A.. A.. B..
+Ep. E.. E.. E.. E.. B..
+Ep. C.. C.. D.. B.. Ba2
+C.. Cz3 Cz3 D4. B.. Ba2
+person C Comet m
+person D Dasher m
 person S Santa m
-person B Blitzen m
-person P Pebble f
 person V Vixen f
-person T Tinsel m
+person N Noel m
 silent ? Snow_globe m
-barred animals BV B C D E off a b z
-clue S is beside z
-clue B is row 4
-clue P is beside n
-clue V is col 5
-clue T is row 5
-clue T is beside b
-extra S is col 1
-extra P is row 6
-solution S=1:3:1 B=1:4:4 P=1:6:6 V=1:1:5 T=1:5:2 ?=1:2:3
+barred animals CDV A C E off c a z
+clue C is beside a
+clue D is in D
+clue S is beside k
+clue V is col 6
+clue N is beside p
+extra C is col 5
+extra S is row 2
+solution C=1:6:5 D=1:5:4 S=1:2:1 V=1:3:6 N=1:4:2 ?=1:1:3
 ''',
   '''
 case christmas-easy-134
@@ -10415,43 +10428,45 @@ solution D=1:1:5 P=1:6:1 T=1:4:6 S=1:5:3 C=1:2:4 ?=1:3:2
 ''',
   '''
 case christmas-easy-137
-title The Quiet Toy Drum in the Parlour
+title The Quiet Toy Drum in the Porch
 setting cabin
 lost toy_drum
-area A Parlour
-area B Pantry
-area C Porch
-area D Kitchen
-area E Hall
-kind r sit rug
-kind k block barrel
-kind 0 block log pile
+area A Porch
+area B Kitchen
+area C Hall
+area D Bedroom
+area E Snowy Yard
+kind v sit long bench
 kind j block kitchen worktop
+kind t block table
 kind c sit chair
 kind 8 block bookshelf
+kind b sit bed
+kind m block hedge
 grid Cabin 6 6
-B.. Bk. E.. E.. E8. C01
-B.. Bk. B.. C.. C.. C01
-D.. D.. C.. C.. C.. C01
-D.. Dj2 Dj2 A.. A.. C..
-D.. Dc. A.. Ar. Ar. C..
-D.. D.. A.. A.. A.. C..
-person D Dasher m
-person G Ginger m
-person V Vixen f
+B.. B.. A.. A.. Av1 A..
+Bc. B.. A.. A.. Av1 A..
+Bt. B.. Bj2 A.. Av1 A..
+B.. B.. Bj2 E.. Em4 Em4
+B.. C8. C.. E.. E.. E..
+D.. D.. Db3 Db3 D.. E..
 person M Mrs_Claus f
-person T Tinsel m
+person B Blitzen m
+person P Pebble f
+person J Juniper f
+person S Santa m
 silent ? Toy_drum m
-barred animals DV A B D E off c
-clue D is corner
-clue G is beside r
-clue G is col 3
-clue V is in C
-clue M is in E
-clue T is col 2
-extra V is col 5
-extra T is beside j
-solution D=1:6:6 G=1:5:3 V=1:2:5 M=1:1:4 T=1:3:2 ?=1:4:1
+barred animals B B C D off v c b
+clue M is on v
+clue M is row 2
+clue B is beside m
+clue P is beside t
+clue P is col 1
+clue J is on b
+clue S is beside v
+clue S is row 1
+extra B is row 5
+solution M=1:2:5 B=1:5:6 P=1:4:1 J=1:6:3 S=1:1:4 ?=1:3:2
 ''',
   '''
 case christmas-easy-138
@@ -10736,44 +10751,42 @@ solution P=1:2:2 J=1:6:4 N=1:3:6 B=1:4:3 T=1:5:5 ?=1:1:1
 ''',
   '''
 case christmas-easy-145
-title The Dusty Toy Train in the Living Room
+title The Dusty Toy Train in the Snowy Garden
 setting grandma
 lost toy_train
-area A Living Room
-area B Bathroom
-area C Kitchen
-area D Bedroom
-area E Hall
+area A Snowy Garden
+area B Bedroom
+area C Bathroom
+area D Kitchen
+area E Living Room
+kind 3 block pine tree
+kind b sit bed
+kind z sit bathtub
+kind k block kitchen worktop
 kind d sit sofa
 kind e sit armchair
-kind z sit bathtub
-kind r sit rug
-kind k block kitchen worktop
-kind b sit bed
-kind o block bookcase
 grid Grandma's_House 6 6
-E.. E.. E.. B.. B.. B..
-E.. Eo5 Eo5 B.. B.. B..
-C.. C.. E.. B.. Bz2 Br.
-Ck3 Ck3 A.. D.. Bz2 B..
-C.. Ad1 Ad1 Db4 Db4 D..
-A.. A.. Ae. D.. D.. D..
-person J Juniper f
-person G Ginger m
-person N Noel m
-person M Mrs_Claus f
+D.. Dk3 Dk3 D.. A.. A3.
+D.. Ee. D.. D.. A.. A..
+E.. E.. Cz2 C.. C.. C..
+E.. E.. Cz2 Bb1 Bb1 B..
+Ee. E.. C.. C.. B.. B..
+Ed4 Ed4 E.. E.. B.. B..
+person C Comet m
+person V Vixen f
+person P Pebble f
 person S Santa m
+person N Noel m
 silent ? Toy_train m
-clue J is on d
-clue G is on e
-clue N is in D
-clue M is corner
-clue S is in C
-extra N is beside b
-extra N is col 4
-extra M is row 1
-extra S is col 1
-solution J=1:5:2 G=1:6:3 N=1:4:4 M=1:1:6 S=1:3:1 ?=1:2:5
+barred animals CV B C D E off b z d e
+clue C is row 1
+clue V is in A
+clue P is in B
+clue S is on z
+clue N is on e
+extra V is beside 3
+extra P is on b
+solution C=1:1:5 V=1:2:6 P=1:4:4 S=1:3:3 N=1:5:1 ?=1:6:2
 ''',
   '''
 case christmas-easy-146
@@ -10894,44 +10907,43 @@ solution M=1:6:5 G=1:1:1 C=1:5:2 J=1:2:6 T=1:3:4 ?=1:4:3
 ''',
   '''
 case christmas-easy-149
-title The Merry Sleigh Bell in the Porch
+title The Merry Sleigh Bell in the Snowy Yard
 setting cabin
 lost bell
-area A Parlour
-area B Kitchen
-area C Pantry
-area D Bedroom
-area E Porch
-kind i sit sofa
+area A Hall
+area B Pantry
+area C Snowy Yard
+area D Parlour
+area E Bedroom
+kind r sit rug
+kind s block shelf
+kind 6 block pine tree
+kind 7 sit sledge
 kind a sit armchair
-kind j block kitchen worktop
-kind t block table
-kind c sit chair
-kind e block crate
-kind 1 block ladder
 kind b sit bed
-kind l block lantern
 grid Cabin 6 6
-Ai1 E.. El. Ce. C.. C13
-Ai1 E.. E.. C.. C.. C13
-Aa. A.. A.. C.. C.. C13
-D.. B.. B.. Bj2 Bt. C..
-D.. D.. B.. Bj2 Bc. C..
-Db4 Db4 B.. C.. C.. Ce.
-person D Dasher m
-person B Blitzen m
-person G Ginger m
+C.. C6. C.. C7. C.. Ar.
+C.. C.. C.. C6. A.. A..
+C.. D.. D.. Da. A.. A..
+B.. D.. Da. D.. D.. E..
+B.. B.. Bs. E.. Eb1 E..
+B.. B.. Bs. E.. Eb1 E..
+person J Juniper f
 person T Tinsel m
-person P Pebble f
+person G Ginger m
+person D Dasher m
+person V Vixen f
 silent ? Bell m
-barred animals DB A B C D off i a c b
-clue D is col 3
-clue B is in E
-clue G is beside i
-clue T is on c
-clue P is col 4
-extra B is beside l
-solution D=1:2:3 B=1:1:2 G=1:3:1 T=1:5:5 P=1:6:4 ?=1:4:6
+barred animals DV A B D E off 7 a b
+clue J is row 5
+clue J is beside s
+clue T is beside b
+clue G is on a
+clue D is in C
+clue V is corner
+extra T is row 6
+extra D is col 3
+solution J=1:5:2 T=1:6:6 G=1:3:4 D=1:2:3 V=1:1:1 ?=1:4:5
 ''',
   '''
 case christmas-easy-150
@@ -11218,43 +11230,43 @@ solution D=1:4:1 V=1:3:6 T=1:2:5 N=1:5:3 F=1:1:2 ?=1:6:4
 ''',
   '''
 case christmas-easy-157
-title The Bright Star in the Bedroom
+title The Bright Star in the Bathroom
 setting grandma
 lost star
-area A Bedroom
-area B Garage
-area C Hall
-area D Living Room
-area E Snowy Garden
-kind b sit bed
-kind r sit rug
+area A Garage
+area B Hall
+area C Snowy Garden
+area D Bathroom
+area E Living Room
 kind a sit car
-kind q block bookshelf
-kind d sit sofa
-kind e sit armchair
+kind p block plant
 kind 3 block pine tree
+kind z sit bathtub
+kind f sit corner sofa
+kind r sit rug
+kind 2 block fir tree
 grid Grandma's_House 6 6
-B.. A.. A.. A.. C.. C..
-Ba2 A.. A.. C.. C.. C..
-Ba2 B.. Ar. Ab1 C.. Cq.
-B.. B.. E.. Ab1 Cq. D..
-B.. B.. E.. E3. D.. D..
-E.. E.. E3. Dd3 Dd3 De.
-person J Juniper f
-person S Santa m
+E2. E.. E.. Ef3 Ef3 D..
+E.. E.. E.. Ef3 Er. D..
+E.. E.. E.. E.. D.. D..
+C.. E.. E.. E.. D.. D..
+C3. E.. A.. A.. D.. Dz2
+B.. Bp. A.. Aa1 Aa1 Dz2
 person C Comet m
-person N Noel m
 person P Pebble f
+person G Ginger m
+person V Vixen f
+person M Mrs_Claus f
 silent ? Star m
-barred animals C A C D off b a d e
-clue J is on d
-clue S is on b
-clue S is row 4
-clue C is col 2
-clue N is beside q
-clue P is beside 3
-extra C is in B
-solution J=1:6:5 S=1:4:4 C=1:3:2 N=1:2:6 P=1:5:3 ?=1:1:1
+barred animals CV B D E off a z f
+clue C is col 1
+clue P is beside z
+clue G is on f
+clue V is col 3
+clue M is in D
+clue M is row 2
+extra G is row 1
+solution C=1:4:1 P=1:5:5 G=1:1:4 V=1:6:3 M=1:2:6 ?=1:3:2
 ''',
   '''
 case christmas-easy-158
@@ -11379,40 +11391,43 @@ case christmas-easy-161
 title The Secret Stocking in the Kitchen
 setting cabin
 lost stocking
-area A Pantry
-area B Hall
+area A Parlour
+area B Bedroom
 area C Snowy Yard
 area D Porch
 area E Kitchen
-kind k block barrel
-kind 2 block clothes rack
+kind q sit long sofa
 kind r sit rug
+kind b sit bed
 kind n block snow pile
-kind v sit long bench
+kind l block lantern
 kind j block kitchen worktop
+kind o block stove
 grid Cabin 6 6
-B.. B.. Dv2 Dv2 Dv2 D..
-B.. B.. B.. D.. D.. D..
-B.. B21 B21 B.. D.. D..
-B.. C.. C.. Ak. D.. E..
-Br. C.. Cn. A.. E.. E..
-B.. C.. E.. E.. Ej3 Ej3
-person M Mrs_Claus f
-person J Juniper f
-person S Santa m
+Dl. D.. B.. B.. C.. C..
+D.. D.. B.. B.. C.. Cn.
+D.. D.. B.. Bb2 B.. C..
+Dl. Aq1 A.. Bb2 E.. E..
+A.. Aq1 A.. Eo. E.. E..
+A.. Aq1 Ar. E.. Ej3 Ej3
 person F Frosty m
 person T Tinsel m
+person V Vixen f
+person G Ginger m
+person M Mrs_Claus f
 silent ? Stocking m
+barred animals V A B E off q b
 barred outdoors F A B E
-clue M is in C
-clue J is beside j
-clue S is beside 2
-clue F is corner
-clue T is beside n
-clue T is col 2
-extra M is row 4
-extra S is row 3
-solution M=1:4:3 J=1:6:4 S=1:3:1 F=1:1:6 T=1:5:2 ?=1:2:5
+clue F is beside n
+clue T is in E
+clue V is col 1
+clue G is on q
+clue G is row 4
+clue M is beside b
+clue M is col 4
+extra F is col 6
+extra T is beside o
+solution F=1:1:6 T=1:5:5 V=1:3:1 G=1:4:2 M=1:2:4 ?=1:6:3
 ''',
   '''
 case christmas-easy-162
@@ -11499,42 +11514,47 @@ solution F=1:2:3 B=1:3:2 C=1:4:6 T=1:6:1 P=1:1:5 ?=1:5:4
 ''',
   '''
 case book-christmas-09-81
-title The Curious Present in the Bedroom
+title The Curious Present in the Garage
 setting grandma
 lost present
 area A Garage
-area B Bedroom
-area C Bathroom
-area D Hall
-area E Kitchen
+area B Living Room
+area C Hall
+area D Bathroom
+area E Bedroom
 kind a sit car
-kind 5 block crate
-kind b sit bed
+kind d sit sofa
+kind e sit armchair
+kind t block table
+kind w block wardrobe
 kind z sit bathtub
-kind q block bookshelf
-kind k block kitchen worktop
+kind b sit bed
+kind c sit chair
 grid Grandma's_House 6 6
-E.. E.. E.. E.. C.. C..
-Ek4 Ek4 A.. A.. C.. Cz3
-D.. D.. A.. A.. C.. Cz3
-Dq. A.. A.. A5. A.. Aa1
-B.. B.. B.. A.. A.. Aa1
-B.. Bb2 Bb2 A.. A.. A5.
-person J Juniper f
+A.. Aa1 D.. D.. D.. Dz4
+A.. Aa1 B.. C.. C.. Dz4
+B.. A.. Bd2 Cw3 E.. E..
+B.. Be. Bd2 Cw3 Ec. E..
+Bt. B.. B.. B.. Eb5 Eb5
+B.. B.. E.. E.. E.. E..
+person N Noel m
 person B Blitzen m
-person S Santa m
-person P Pebble f
 person T Tinsel m
+person G Ginger m
+person P Pebble f
 silent ? Present m
-barred animals B B C D E off a b z
-clue J is in B
-clue B is row 3
-clue S is on b
-clue P is col 3
-clue P is in E
-clue T is on z
-extra J is row 5
-solution J=1:5:1 B=1:3:4 S=1:6:2 P=1:1:3 T=1:2:6 ?=1:4:5
+barred animals B B C D E off a d e z b c
+clue N is row 1
+clue N is on a
+clue B is in A
+clue T is beside e
+clue G is in B
+clue P is beside b
+clue P is col 6
+extra B is col 1
+extra T is row 4
+extra G is row 5
+solution N=1:1:2 B=1:2:1 T=1:4:3 G=1:5:4 P=1:6:6 ?=1:3:5
 ''',
   '''
 case christmas-easy-165
@@ -11700,43 +11720,43 @@ solution M=1:2:4 F=1:3:5 D=1:5:6 S=1:4:2 P=1:1:3 ?=1:6:1
 ''',
   '''
 case book-christmas-09-82
-title The Curious Star in the Kitchen
+title The Curious Star in the Garage
 setting grandma
 lost star
-area A Kitchen
-area B Bathroom
-area C Living Room
-area D Snowy Garden
-area E Garage
-kind k block kitchen worktop
-kind z sit bathtub
-kind f sit corner sofa
-kind e sit armchair
-kind t block table
-kind h block hedge
+area A Snowy Garden
+area B Bedroom
+area C Hall
+area D Garage
+area E Bathroom
+kind 3 block pine tree
+kind b sit bed
+kind r sit rug
+kind q block bookshelf
 kind a sit car
+kind z sit bathtub
 grid Grandma's_House 6 6
-C.. C.. E.. E.. E.. B..
-C.. C.. Ea5 Ea5 B.. B..
-Ct. C.. Ct. B.. Bz2 Bz2
-C.. Ce. C.. C.. C.. A..
-C.. Cf3 Cf3 D.. A.. Ak1
-C.. Cf3 Dh4 Dh4 D.. Ak1
-person V Vixen f
+E.. E.. B.. Bb1 Bb1 B..
+E.. E.. B.. B.. B.. B..
+Ez3 Ez3 E.. Br. D.. B..
+A.. A.. A3. Da2 Da2 D..
+A.. A3. C.. C.. D.. D..
+A.. A.. A.. Cq. C.. C..
 person D Dasher m
-person F Frosty m
-person G Ginger m
-person S Santa m
+person N Noel m
+person M Mrs_Claus f
+person V Vixen f
+person J Juniper f
 silent ? Star m
-barred animals VD A B C off z f e a
-barred outdoors F A B C E off a
-clue V is col 3
+barred animals DV B C E off b a z
 clue D is in D
-clue F is col 5
-clue G is beside f
-clue S is on z
-extra G is row 4
-solution V=1:1:3 D=1:5:4 F=1:6:5 G=1:4:2 S=1:3:6 ?=1:2:1
+clue N is beside r
+clue M is in E
+clue V is col 6
+clue J is col 1
+clue J is beside 3
+extra D is col 5
+extra M is row 1
+solution D=1:3:5 N=1:2:4 M=1:1:2 V=1:4:6 J=1:5:1 ?=1:6:3
 ''',
   '''
 case christmas-easy-170
@@ -11864,41 +11884,37 @@ title The Curious Sleigh Bell in the Snowy Garden
 setting grandma
 lost bell
 area A Bathroom
-area B Living Room
-area C Bedroom
-area D Snowy Garden
-area E Kitchen
+area B Snowy Garden
+area C Garage
+area D Kitchen
+area E Hall
 kind z sit bathtub
-kind d sit sofa
-kind e sit armchair
-kind b sit bed
 kind c sit chair
-kind 8 sit sledge
-kind n block corner counter
+kind a sit car
+kind k block kitchen worktop
+kind r sit rug
 grid Grandma's_House 6 6
-Bd2 Bd2 D8. D.. A.. A..
-B.. Be. B.. E.. Az1 Az1
-B.. E.. En4 En4 E.. E..
-B.. Cc. C.. En4 E.. E..
-C.. C.. Cb3 C.. C.. E..
-C.. C.. Cb3 C.. Cc. E..
-person J Juniper f
+A.. Az1 B.. Bc. B.. B..
+A.. Az1 C.. C.. C.. C..
+A.. C.. Ca2 Ca2 C.. C..
+A.. Dk3 D.. D.. D.. D..
+D.. Dk3 Dc. D.. D.. D..
+D.. D.. D.. Er. E.. D..
 person G Ginger m
+person S Santa m
+person B Blitzen m
+person P Pebble f
 person N Noel m
-person M Mrs_Claus f
-person C Comet m
 silent ? Bell m
-barred animals C A B C E off z d e b c 8
-clue J is beside n
-clue G is corner
-clue N is row 5
-clue N is in E
-clue M is in A
-clue C is beside 8
-extra J is row 3
-extra G is row 6
-extra M is on z
-solution J=1:3:2 G=1:6:1 N=1:5:6 M=1:2:5 C=1:1:4 ?=1:4:3
+barred animals B A D E off z c a
+clue G is on c
+clue S is in A
+clue S is row 2
+clue B is col 2
+clue P is beside r
+clue N is corner
+extra N is col 6
+solution G=1:5:3 S=1:2:1 B=1:3:2 P=1:6:5 N=1:1:6 ?=1:4:4
 ''',
   '''
 case christmas-easy-174
@@ -12341,41 +12357,42 @@ solution P=1:1:3 T=1:5:2 M=1:4:6 N=1:2:1 S=1:6:5 ?=1:3:4
 ''',
   '''
 case christmas-easy-185
-title The Secret Sleigh Bell in the Snowy Yard
+title The Secret Sleigh Bell in the Porch
 setting cabin
 lost bell
-area A Snowy Yard
-area B Kitchen
-area C Bedroom
-area D Hall
-area E Pantry
-kind 0 block log pile
-kind o block stove
-kind b sit bed
+area A Pantry
+area B Parlour
+area C Kitchen
+area D Porch
+area E Hall
+kind e block crate
 kind x block fir tree
-kind k block barrel
-kind 1 block ladder
+kind o block stove
+kind j block kitchen worktop
+kind l block lantern
+kind c sit chair
+kind 2 block clothes rack
 grid Cabin 6 6
-Ek. E.. E13 E13 E13 E..
-E.. E.. E.. E.. E.. E..
-A.. E.. C.. Cb2 E.. Ek.
-A.. A.. A.. Cb2 C.. B..
-A.. A.. A.. C.. D.. Bo.
-A01 A01 A01 A.. Dx. B..
-person V Vixen f
-person C Comet m
+Cj1 Cj1 C.. E22 E22 E..
+C.. Co. C.. E.. E.. E..
+D.. D.. C.. C.. E.. E..
+Dc. D.. D.. C.. A.. Bx.
+D.. D.. Dl. D.. A.. B..
+D.. D.. D.. Dl. Ae. B..
+person F Frosty m
+person G Ginger m
+person S Santa m
 person J Juniper f
-person P Pebble f
-person B Blitzen m
+person M Mrs_Claus f
 silent ? Bell m
-barred animals VCB B C D E off b
-clue V is row 6
-clue C is col 2
-clue J is corner
-clue P is in C
-clue B is row 3
-extra P is beside b
-solution V=1:6:4 C=1:5:2 J=1:1:6 P=1:4:5 B=1:3:1 ?=1:2:3
+barred outdoors F A B C E
+clue F is row 6
+clue G is beside 2
+clue G is col 5
+clue S is beside j
+clue J is beside x
+clue M is on c
+solution F=1:6:2 G=1:2:5 S=1:1:3 J=1:5:6 M=1:4:1 ?=1:3:4
 ''',
   '''
 case book-christmas-11-101
@@ -12663,39 +12680,41 @@ title The Lost Star in the Bedroom
 setting grandma
 lost star
 area A Living Room
-area B Bedroom
-area C Garage
-area D Bathroom
-area E Snowy Garden
+area B Garage
+area C Snowy Garden
+area D Kitchen
+area E Bedroom
 kind d sit sofa
-kind r sit rug
-kind b sit bed
+kind e sit armchair
+kind t block table
 kind a sit car
-kind z sit bathtub
-kind 4 block snow pile
+kind 3 block pine tree
+kind k block kitchen worktop
+kind s block shelf
+kind b sit bed
 grid Grandma's_House 6 6
-A.. A.. Ad1 C.. Ca3 Ca3
-A.. Ar. Ad1 C.. C.. C..
-A.. B.. D.. D.. Dr. D..
-B.. Bb2 D.. D.. Dz4 E..
-B.. Bb2 D.. D.. Dz4 E..
-B.. B.. E4. E4. E.. E..
-person B Blitzen m
-person S Santa m
-person T Tinsel m
-person G Ginger m
+E.. A.. A.. A.. A.. A..
+E.. A.. A.. Ad1 Ad1 Ae.
+E.. A.. At. D.. D.. D..
+Eb4 Eb4 B.. B.. D.. Dk3
+C.. C3. Ba2 D.. D.. Dk3
+B.. B.. Ba2 Ds. D.. D..
+person P Pebble f
 person M Mrs_Claus f
+person D Dasher m
+person C Comet m
+person F Frosty m
 silent ? Star m
-barred animals B A B D off d b a z
-clue B is row 5
-clue S is on r
-clue T is corner
-clue G is beside r
-clue G is beside d
-clue M is in A
-extra T is col 1
-extra M is on d
-solution B=1:5:6 S=1:3:5 T=1:6:1 G=1:1:2 M=1:2:3 ?=1:4:4
+barred animals DC A D E off d e a b
+barred outdoors F A B D E off a
+clue P is col 6
+clue P is beside e
+clue M is in D
+clue D is beside a
+clue C is col 4
+clue F is beside 3
+extra M is row 3
+solution P=1:1:6 M=1:3:5 D=1:6:2 C=1:4:4 F=1:5:1 ?=1:2:3
 ''',
   '''
 case book-christmas-12-111
@@ -12822,41 +12841,43 @@ case christmas-easy-197
 title The Forgotten Snow Globe in the Hall
 setting cabin
 lost snow_globe
-area A Kitchen
-area B Pantry
-area C Hall
-area D Bedroom
-area E Porch
-kind j block kitchen worktop
-kind k block barrel
-kind 8 block bookshelf
+area A Hall
+area B Bedroom
+area C Porch
+area D Parlour
+area E Kitchen
+kind x block fir tree
 kind b sit bed
-kind r sit rug
-kind n block snow pile
+kind c sit chair
+kind l block lantern
+kind q sit long sofa
+kind a sit armchair
+kind o block stove
 grid Cabin 6 6
-C.. C.. En. E.. D.. D..
-B.. C8. E.. D.. D.. D..
-B.. B.. A.. D.. D.. D..
-Bk. B.. A.. A.. D.. Dr.
-Bk. B.. A.. A.. Aj1 Db2
-B.. B.. A.. A.. Aj1 Db2
-person S Santa m
+E.. E.. Dq2 D.. B.. B..
+E.. E.. Dq2 D.. Bb1 Bb1
+Eo. Da. Dq2 D.. B.. Bc.
+A.. Ax. D.. D.. B.. B..
+C.. A.. C.. C.. B.. Cl.
+C.. C.. C.. Cl. C.. Cc.
 person F Frosty m
+person M Mrs_Claus f
+person G Ginger m
 person C Comet m
-person N Noel m
-person T Tinsel m
+person S Santa m
 silent ? Snow_globe m
-barred animals C A B C D off b
-barred outdoors F A B C D
-clue S is in B
-clue S is row 6
-clue F is beside n
-clue C is row 2
-clue N is beside r
-clue N is row 4
-clue T is row 5
-clue T is beside k
-solution S=1:6:1 F=1:1:4 C=1:2:3 N=1:4:5 T=1:5:2 ?=1:3:6
+barred animals C A B D E off b c q a
+barred outdoors F A B D E
+clue F is col 2
+clue M is beside c
+clue M is row 4
+clue G is corner
+clue C is in C
+clue S is beside q
+clue S is row 2
+extra G is col 1
+extra C is col 3
+solution F=1:6:2 M=1:4:6 G=1:1:1 C=1:5:3 S=1:2:4 ?=1:3:5
 ''',
   '''
 case book-christmas-12-112
@@ -13072,46 +13093,48 @@ solution G=1:6:5 N=1:2:2 V=1:5:4 S=1:4:1 C=1:1:3 ?=1:3:6
 ''',
   '''
 case book-christmas-01-09
-title The Missing Toy Train in the Hall
+title The Missing Toy Train in the Parlour
 setting cabin
 lost toy_train
-area A Bedroom
-area B Parlour
-area C Snowy Yard
+area A Porch
+area B Bedroom
+area C Parlour
 area D Kitchen
-area E Hall
+area E Snowy Yard
+kind n block snow pile
+kind l block lantern
 kind b sit bed
-kind x block fir tree
-kind g sit sleigh
-kind w block corner counter
-kind 2 block clothes rack
+kind i sit sofa
+kind a sit armchair
+kind j block kitchen worktop
+kind 7 sit sledge
 grid Cabin 6 6
-A.. Ab1 Ab1 C.. C.. C..
-A.. E.. E.. C.. C.. C..
-A.. E24 E.. E.. Cg2 C..
-E.. E24 E.. Ex. Cg2 C..
-E.. D.. Dw3 Dw3 D.. B..
-D.. D.. Dw3 D.. Bx. B..
-person V Vixen f
-person F Frosty m
-person M Mrs_Claus f
-person D Dasher m
+An. Al. A.. D.. D.. D..
+A.. An. A.. D.. Dj3 Dj3
+A.. A.. A.. C.. C.. C..
+E7. E.. A.. C.. C.. C..
+Bb1 B.. Ci2 C.. C.. C..
+Bb1 B.. Ci2 Ca. C.. C..
+person T Tinsel m
 person J Juniper f
+person P Pebble f
+person F Frosty m
+person B Blitzen m
 silent ? Toy_train m
-barred animals VD A B D E off b g
-barred outdoors F A B D E off g
-clue V is not in B
-clue F dir V -1 1
-clue M is line row g
-clue D offset V 2 *
-clue J is not border
-extra V is line col w
-extra F is line row b
-extra M is line col b
-extra D is beside g
-extra D is border
-extra J only beside w
-solution V=1:2:4 F=1:1:5 M=1:3:3 D=1:4:6 J=1:5:2 ?=1:6:1
+barred animals B B C D off b i a 7
+barred outdoors F B C D
+clue T is line row a
+clue J is col 3
+clue P is line col j
+clue P is areacorner
+clue F dir B 0 -1
+clue B only beside n
+extra T is beside a
+extra J is in C
+extra P is corner
+extra F is line col b
+extra B is line col n
+solution T=1:6:5 J=1:5:3 P=1:1:6 F=1:4:1 B=1:3:2 ?=1:2:4
 ''',
   '''
 case christmas-normal-004
@@ -13157,47 +13180,48 @@ solution S=1:1:3 N=1:3:5 D=1:4:2 C=1:2:4 F=1:6:6 ?=1:5:1
 ''',
   '''
 case christmas-normal-005
-title The Peculiar Candy Cane in the Garage
+title The Peculiar Candy Cane in the Hall
 setting grandma
 lost candy_cane
-area A Bathroom
+area A Kitchen
 area B Snowy Garden
-area C Garage
-area D Kitchen
-area E Hall
-kind z sit bathtub
-kind c sit chair
-kind a sit car
-kind 5 block crate
-kind 8 sit sledge
+area C Bathroom
+area D Hall
+area E Bedroom
 kind k block kitchen worktop
-kind p block plant
-kind o block bookcase
+kind c sit chair
+kind z sit bathtub
+kind q block bookshelf
+kind b sit bed
+kind r sit rug
 grid Grandma's_House 6 6
-C.. C.. C.. C.. Dp. D..
-Bc. B.. C5. C8. C.. D..
-C.. Ca2 Ca2 C.. D.. D..
-E.. A.. Az1 E.. D.. D..
-E.. A.. Az1 E.. Dk3 Dk3
-Eo4 Eo4 E.. E.. Dp. D..
-person C Comet m
-person B Blitzen m
+C.. C.. C.. C.. Cz2 Cz2
+Ak1 Ak1 B.. B.. B.. B..
+A.. A.. Bc. B.. Bc. E..
+A.. A.. A.. Eb3 Eb3 E..
+Dq. D.. E.. E.. E.. E..
+D.. D.. E.. E.. E.. Er.
 person M Mrs_Claus f
-person F Frosty m
-person S Santa m
+person B Blitzen m
+person G Ginger m
+person J Juniper f
+person D Dasher m
 silent ? Candy_cane m
-barred animals CB A D E off z c a 8
-barred outdoors F A C D E off a
-clue C offset M * -1
-clue C is beside a
-clue B dir C 0 -1
-clue M is not beside o
-clue F is line col a
-clue S only on z
-extra B is col 1
-extra M is in D
-extra M is col 5
-solution C=1:3:4 B=1:1:1 M=1:4:5 F=1:2:2 S=1:5:3 ?=1:6:6
+barred animals BD A C D E off c z b
+clue M dir J 1 1
+clue M is line row q
+clue B is not beside k
+clue G offset M * -1
+clue G is in C
+clue J is not on b
+clue D is border
+extra M is line col c
+extra B is beside c
+extra B is line col b
+extra G is line row z
+extra J is areacorner
+extra J is line row b
+solution M=1:5:3 B=1:3:4 G=1:1:2 J=1:4:1 D=1:2:6 ?=1:6:5
 ''',
   '''
 case christmas-normal-006
@@ -13242,42 +13266,47 @@ solution G=1:2:5 J=1:1:6 S=1:6:4 N=1:5:2 T=1:3:3 ?=1:4:1
 ''',
   '''
 case book-christmas-01-10
-title The Missing Toy Drum in the Pantry
+title The Missing Toy Drum in the Porch
 setting cabin
 lost toy_drum
-area A Snowy Yard
-area B Pantry
-area C Kitchen
-area D Porch
-area E Hall
-kind l block lantern
+area A Parlour
+area B Hall
+area C Porch
+area D Snowy Yard
+area E Pantry
+kind 3 block piano
+kind f block fireplace
+kind x block fir tree
+kind c sit chair
+kind m block hedge
+kind 7 sit sledge
 kind k block barrel
-kind 4 block larder shelves
-kind o block stove
-kind v sit long bench
-kind 8 block bookshelf
 grid Cabin 6 6
-Dl. Dl. D.. Co. E8. E..
-D.. D.. D.. C.. Al. A..
-D.. D.. Dv2 Dv2 Dv2 A..
-B.. B.. D.. D.. D.. A..
-B.. B.. B.. B.. B.. A..
-B.. B41 B41 Bk. B.. Bk.
-person G Ginger m
+D.. D.. Cc. C.. B.. B..
+D.. D.. D.. C.. B.. B..
+Dm2 D.. D.. B.. Bx. E..
+Dm2 D.. A.. Af. A.. Ek.
+D7. D.. A.. A.. A.. A..
+A.. A.. A.. A.. A31 A31
+person M Mrs_Claus f
+person B Blitzen m
+person P Pebble f
 person S Santa m
 person N Noel m
-person T Tinsel m
-person J Juniper f
 silent ? Toy_drum m
-clue G offset N -1 *
-clue S only beside o
-clue N is in A
-clue T is not beside k
-clue T is line row k
-clue J is beside 4
-extra G only on v
-extra J is line col 4
-solution G=1:3:5 S=1:2:4 N=1:4:6 T=1:6:1 J=1:5:2 ?=1:1:3
+barred animals B A B E off c 7
+clue M is in A
+clue B is line col m
+clue P is beside x
+clue S only beside m
+clue S offset M * -2
+clue N with B
+extra M is beside 3
+extra M is border
+extra B is areacorner
+extra S is not border
+extra N is line row x
+solution M=1:6:4 B=1:1:1 P=1:2:5 S=1:4:2 N=1:3:3 ?=1:5:6
 ''',
   '''
 case christmas-normal-008
@@ -13667,47 +13696,44 @@ solution N=1:5:1 J=1:6:6 T=1:3:5 M=1:1:4 P=1:4:2 ?=1:2:3
 ''',
   '''
 case christmas-normal-017
-title The Little Wreath in the Living Room
+title The Little Wreath in the Hall
 setting grandma
 lost wreath
-area A Kitchen
-area B Bedroom
+area A Hall
+area B Snowy Garden
 area C Living Room
 area D Bathroom
-area E Snowy Garden
-kind k block kitchen worktop
-kind b sit bed
-kind c sit chair
-kind d sit sofa
-kind r sit rug
+area E Garage
+kind u sit long rug
+kind 4 block snow pile
+kind g sit long sofa
+kind e sit armchair
 kind z sit bathtub
-kind p block plant
-kind 8 sit sledge
+kind a sit car
 grid Grandma's_House 6 6
-C.. E.. E8. A.. B.. B..
-Cd3 Cr. Ak1 Ak1 B.. B..
-Cd3 Dp. A.. B.. Bb2 Bb2
-D.. D.. D.. Bc. B.. B..
-Dz4 D.. D.. D.. D.. B..
-Dz4 D.. D.. D.. Dp. D..
-person B Blitzen m
-person G Ginger m
-person N Noel m
-person J Juniper f
+C.. Ce. A.. A.. A.. A..
+C.. Cg2 C.. Au1 Au1 Au1
+C.. Cg2 A.. A.. A.. E..
+C.. Cg2 C.. C.. E.. Ea4
+D.. Dz3 D.. D.. E.. Ea4
+D.. Dz3 B.. B4. E.. E..
+person S Santa m
+person V Vixen f
+person D Dasher m
+person T Tinsel m
 person M Mrs_Claus f
 silent ? Wreath m
-barred animals B A B C D off b c d z 8
-clue B dir M -1 1
-clue G with N
-clue N offset G * 2
-clue N is not on b
-clue J only beside p
-clue M is beside r
-extra G is line row d
-extra G is in B
-extra N is beside b
-extra J is line col b
-solution B=1:1:2 G=1:3:4 N=1:4:6 J=1:5:5 M=1:2:1 ?=1:6:3
+barred animals VD A C D off g e z a
+clue S offset V 1 *
+clue S is line col 4
+clue V only beside a
+clue D offset M * 1
+clue T is on u
+clue M is on g
+extra S is areacorner
+extra V is line row a
+extra D is line row 4
+solution S=1:5:4 V=1:4:5 D=1:6:3 T=1:2:6 M=1:3:2 ?=1:1:1
 ''',
   '''
 case christmas-normal-018
@@ -14194,43 +14220,44 @@ title The Curious Present in the Snowy Garden
 setting grandma
 lost present
 area A Bathroom
-area B Garage
-area C Hall
-area D Snowy Garden
-area E Living Room
+area B Snowy Garden
+area C Kitchen
+area D Hall
+area E Garage
 kind z sit bathtub
+kind 6 block washstand
+kind 8 sit sledge
+kind n block corner counter
 kind p block plant
 kind a sit car
-kind 3 block pine tree
-kind d sit sofa
-kind e sit armchair
 grid Grandma's_House 6 6
-A.. A.. D.. D3. D.. D..
-Cp. A.. A.. E.. E.. D3.
-C.. A.. Ap. E.. E.. Ee.
-C.. A.. A.. A.. Ed3 Ed3
-Az1 A.. A.. B.. B.. B..
-Az1 A.. Ap. Ba2 Ba2 B..
-person V Vixen f
-person N Noel m
-person F Frosty m
+C.. C.. C.. Cn2 C.. C..
+Ea3 C.. Cn2 Cn2 C.. A..
+Ea3 E.. E.. E.. E.. A..
+E.. E.. E.. Az1 A.. A..
+B.. B8. A.. Az1 A6. A..
+Dp. Dp. D.. D.. D.. D..
+open Grandma's_House 2 3 S door
+open Grandma's_House 2 6 W door
+open Grandma's_House 5 4 S door
 person G Ginger m
-person B Blitzen m
+person C Comet m
+person F Frosty m
+person P Pebble f
+person S Santa m
 silent ? Present m
-barred animals VB A C E off z a d e
-barred outdoors F A B C E off a
-clue V dir G 1 1
-clue N is areacorner
-clue F offset V * 1
-clue G is row 2
-clue B with V
-extra V is line col a
-extra V is in B
-extra N is line col z
-extra F is line col d
-extra G is in A
-extra B is line row a
-solution V=1:5:4 N=1:4:1 F=1:1:5 G=1:2:3 B=1:6:6 ?=1:3:2
+barred animals C A C D off z 8 a
+barred outdoors F A C D E off a
+clue G is not on a
+clue C is front door
+clue F offset G -1 *
+clue F only beside 8
+clue P only beside z
+clue S alone
+extra G is line col z
+extra S is line col p
+extra S is border
+solution G=1:6:4 C=1:3:3 F=1:5:1 P=1:4:5 S=1:1:2 ?=1:2:6
 ''',
   '''
 case book-christmas-03-29
@@ -14732,44 +14759,49 @@ solution B=1:5:5 V=1:6:1 S=1:3:6 T=1:2:2 F=1:4:4 ?=1:1:3
 ''',
   '''
 case christmas-normal-041
-title The Beloved Candy Cane in the Kitchen
+title The Beloved Candy Cane in the Garage
 setting grandma
 lost candy_cane
 area A Bathroom
-area B Bedroom
-area C Kitchen
-area D Living Room
+area B Living Room
+area C Garage
+area D Kitchen
 area E Snowy Garden
 kind z sit bathtub
-kind b sit bed
+kind d sit sofa
+kind r sit rug
+kind a sit car
 kind k block kitchen worktop
-kind f sit corner sofa
-kind e sit armchair
-kind j block fence
+kind 3 block pine tree
 grid Grandma's_House 6 6
-A.. Az1 Az1 C.. C.. Ck3
-E.. A.. D.. D.. D.. Ck3
-E.. E.. Df4 De. D.. D..
-E.. E.. Df4 Df4 D.. D..
-Ej5 Ej5 Ej5 B.. B.. B..
-B.. B.. B.. B.. Bb2 Bb2
+D.. D.. Az1 Az1 A.. A..
+Dk4 Dk4 D.. C.. C.. Ca3
+E.. E.. E3. B.. C.. Ca3
+E3. E.. B.. Bd2 Bd2 C..
+E.. E.. B.. B.. Br. C..
+E.. B.. B.. B.. B.. B..
+person C Comet m
+person F Frosty m
 person P Pebble f
-person J Juniper f
-person N Noel m
-person S Santa m
+person M Mrs_Claus f
 person V Vixen f
 silent ? Candy_cane m
-barred animals V A B C D off z b f e
-clue P only on f
-clue J is beside z
-clue N is row 6
-clue N is areacorner
-clue S only beside f
-clue V is not beside j
-extra P is beside e
-extra S is line col f
-extra V is line row f
-solution P=1:4:4 J=1:1:1 N=1:6:6 S=1:2:3 V=1:3:2 ?=1:5:5
+barred animals CV A B D off z d a
+barred outdoors F A B C D off a
+clue C offset V 3 *
+clue C is in C
+clue F is line col 3
+clue F is beside 3
+clue P is col 4
+clue M alone
+clue M is line col z
+clue V dir P 0 1
+extra C is areacorner
+extra P is border
+extra M is in B
+extra V is beside a
+extra V is line row a
+solution C=1:5:6 F=1:3:1 P=1:1:4 M=1:6:3 V=1:2:5 ?=1:4:2
 ''',
   '''
 case christmas-normal-042
@@ -14906,44 +14938,50 @@ solution C=1:4:5 T=1:1:2 F=1:5:1 S=1:3:6 N=1:6:3 ?=1:2:4
 ''',
   '''
 case christmas-normal-045
-title The Tiny Toy Train in the Pantry
+title The Tiny Toy Train in the Parlour
 setting cabin
 lost toy_train
-area A Snowy Yard
-area B Porch
-area C Parlour
-area D Hall
-area E Pantry
+area A Hall
+area B Snowy Yard
+area C Porch
+area D Parlour
+area E Kitchen
+kind 8 block bookshelf
 kind 6 block pine tree
-kind v sit long bench
-kind l block lantern
-kind f block fireplace
+kind n block snow pile
 kind r sit rug
-kind k block barrel
-kind 4 block larder shelves
+kind j block kitchen worktop
 grid Cabin 6 6
-E.. E.. B.. B.. B.. B..
-E.. E.. B.. Bl. B.. B..
-E.. E.. B.. B.. B.. B..
-E.. Ek. E.. E.. Bv1 Cf.
-E42 E42 E.. E.. Bv1 C..
-A6. A.. D.. Dr. Bv1 C..
-person T Tinsel m
-person J Juniper f
+C.. Cn. C.. E.. Ej1 E..
+Cn. C.. C.. E.. Ej1 E..
+B.. B6. E.. E.. E.. E..
+B.. Dr. D.. E.. E.. Ej2
+D.. D.. Dr. E.. E.. Ej2
+A8. A.. A8. A.. A.. A..
+open Cabin 2 3 E door
+open Cabin 3 2 E door
+open Cabin 3 2 S door
+open Cabin 6 3 N door
+open Cabin 6 6 N door
+person S Santa m
 person N Noel m
-person F Frosty m
-person M Mrs_Claus f
+person C Comet m
+person D Dasher m
+person T Tinsel m
 silent ? Toy_train m
-barred outdoors F C D E
-clue T is line col 6
-clue J is in C
-clue N is areacorner
-clue F is on v
-clue M is beside r
-extra N is line col 4
-extra N is in E
-extra F is not border
-solution T=1:2:1 J=1:5:6 N=1:1:2 F=1:4:5 M=1:6:3 ?=1:3:4
+barred animals CD A D E
+clue S offset T 2 *
+clue S only beside j
+clue N is front door
+clue C is line col n
+clue D is col 2
+clue T is line row n
+extra S is row 3
+extra N is areacorner
+extra C is line row r
+extra T is line col 8
+extra T is row 1
+solution S=1:3:5 N=1:6:6 C=1:4:1 D=1:2:2 T=1:1:3 ?=1:5:4
 ''',
   '''
 case christmas-normal-046
@@ -15809,43 +15847,42 @@ case christmas-normal-065
 title The Treasured Present in the Snowy Garden
 setting grandma
 lost present
-area A Bathroom
-area B Living Room
+area A Snowy Garden
+area B Bedroom
 area C Hall
-area D Kitchen
-area E Snowy Garden
-kind z sit bathtub
-kind r sit rug
-kind f sit corner sofa
-kind n block corner counter
-kind 3 block pine tree
+area D Garage
+area E Kitchen
+kind 8 sit sledge
+kind b sit bed
+kind c sit chair
+kind p block plant
+kind a sit car
+kind 5 block crate
+kind k block kitchen worktop
 grid Grandma's_House 6 6
-E3. E.. Bf2 Bf2 Br. B..
-C.. B.. B.. Bf2 B.. B..
-Cr. A.. B.. B.. B.. B..
-A.. A.. Az1 Dn3 Dn3 D..
-A.. A.. Az1 Dn3 D.. D..
-A.. A.. Ar. D.. D.. D..
-person P Pebble f
-person B Blitzen m
-person J Juniper f
-person N Noel m
+D.. D.. D.. B.. Bb1 Bb1
+D.. D.. D.. B.. B.. Bc.
+D.. D5. D.. E.. Ek3 B..
+Da2 Da2 D5. E.. Ek3 B..
+D.. D.. D.. D.. B.. B..
+A.. A.. A8. A.. C.. Cp.
+person C Comet m
 person S Santa m
+person D Dasher m
+person V Vixen f
+person P Pebble f
 silent ? Present m
-barred animals B A B C D off z f
-clue P is line row n
-clue B is not in B
-clue J offset N 3 *
-clue J dir B 0 -1
-clue N is col 6
-clue S is line row z
-extra P only on z
-extra J is row 6
-extra N is in B
-extra N is areacorner
-extra S is not border
-extra S is row 5
-solution P=1:4:3 B=1:1:2 J=1:6:1 N=1:3:6 S=1:5:5 ?=1:2:4
+barred animals CDV B C E off 8 b c a
+clue C is line row c
+clue S only on a
+clue D is beside 8
+clue V dir S 0 -1
+clue V is line row 5
+clue P is not border
+extra C is line col 5
+extra P is row 5
+extra P is areacorner
+solution C=1:2:3 S=1:4:2 D=1:6:4 V=1:3:1 P=1:5:5 ?=1:1:6
 ''',
   '''
 case book-christmas-05-49
@@ -15987,46 +16024,44 @@ solution G=1:2:1 P=1:4:3 S=1:3:4 M=1:1:2 N=1:6:5 ?=1:5:6
 ''',
   '''
 case christmas-normal-069
-title The Wonderful Candy Cane in the Hall
+title The Wonderful Candy Cane in the Parlour
 setting cabin
 lost candy_cane
-area A Porch
-area B Hall
+area A Hall
+area B Pantry
 area C Bedroom
-area D Snowy Yard
+area D Kitchen
 area E Parlour
-kind l block lantern
-kind 2 block clothes rack
-kind r sit rug
+kind h block bookcase
+kind e block crate
 kind b sit bed
-kind n block snow pile
+kind c sit chair
+kind w block corner counter
 kind x block fir tree
 grid Cabin 6 6
-C.. C.. A.. B.. B.. B..
-C.. C.. A.. B.. Br. B..
-Cb2 C.. A.. B.. B21 B..
-Cb2 Ex. Al. B.. B21 B..
-E.. E.. B.. Br. B.. B..
-E.. E.. E.. D.. Dn. D..
-person F Frosty m
-person V Vixen f
+E.. E.. E.. Dw3 Dw3 D..
+A.. Ah1 Ex. E.. Dw3 D..
+B.. Ah1 A.. A.. D.. D..
+B.. B.. A.. A.. D.. C..
+Be. C.. C.. C.. C.. C..
+Cb2 Cb2 C.. Cc. C.. C..
 person P Pebble f
-person G Ginger m
-person T Tinsel m
+person S Santa m
+person N Noel m
+person M Mrs_Claus f
+person J Juniper f
 silent ? Candy_cane m
-barred animals V B C E off b
-barred outdoors F B C E
-clue F offset T * -1
-clue F is line row r
-clue V dir T 1 0
-clue P is not beside b
-clue G is line col 2
-clue T is border
-extra V is in D
-extra P is line row x
-extra G is beside 2
-extra T is col 4
-solution F=1:2:3 V=1:6:6 P=1:4:1 G=1:5:5 T=1:1:4 ?=1:3:2
+clue P is line col e
+clue P alone
+clue S is beside h
+clue N dir J -1 0
+clue M is on c
+clue J is in B
+extra P is line col b
+extra N is beside w
+extra N is border
+extra J is row 4
+solution P=1:1:1 S=1:3:3 N=1:2:6 M=1:6:4 J=1:4:2 ?=1:5:5
 ''',
   '''
 case christmas-normal-070
@@ -16339,45 +16374,51 @@ solution J=1:6:1 P=1:3:3 B=1:2:5 V=1:5:6 F=1:1:4 ?=1:4:2
 ''',
   '''
 case christmas-normal-077
-title The Precious Mitten in the Bathroom
+title The Precious Mitten in the Bedroom
 setting grandma
 lost mitten
-area A Bedroom
-area B Hall
-area C Bathroom
-area D Kitchen
-area E Snowy Garden
+area A Kitchen
+area B Snowy Garden
+area C Living Room
+area D Bedroom
+area E Garage
+kind k block kitchen worktop
+kind 3 block pine tree
+kind d sit sofa
+kind e sit armchair
 kind b sit bed
-kind x block clothes rack
-kind z sit bathtub
-kind n block corner counter
-kind c sit chair
+kind a sit car
 grid Grandma's_House 6 6
-C.. C.. A.. Ab1 Ec. E..
-C.. C.. A.. Ab1 Ec. E..
-Cz3 Cz3 D.. D.. E.. E..
-D.. D.. D.. B.. B.. B..
-Dn4 Dn4 D.. Bx2 Bx2 B..
-D.. Dn4 D.. B.. B.. B..
-person T Tinsel m
-person M Mrs_Claus f
-person D Dasher m
+A.. C.. C.. C.. C.. Ce.
+A.. A.. C.. C.. C.. Cd2
+A.. A.. Ea4 Ea4 C.. Cd2
+A.. A.. E.. E.. D.. B3.
+Ak1 A.. E.. E.. D.. B..
+Ak1 A.. D.. Db3 Db3 D..
+open Grandma's_House 2 3 S door
+open Grandma's_House 5 2 E door
+open Grandma's_House 3 5 S door
+open Grandma's_House 6 4 N door
+open Grandma's_House 4 6 N door
+open Grandma's_House 5 6 S door
+person J Juniper f
 person P Pebble f
-person B Blitzen m
+person F Frosty m
+person N Noel m
+person D Dasher m
 silent ? Mitten m
-barred animals DB A B C D off b z c
-clue T alone
-clue M offset P * 2
-clue D is row 2
-clue P is not border
-clue B is not beside b
-extra T is line row b
-extra T is row 1
-extra M is row 6
-extra M is line col x
-extra P is line col z
-extra B is col 5
-solution T=1:1:1 M=1:6:4 D=1:2:6 P=1:4:2 B=1:3:5 ?=1:5:3
+barred animals D A C D off d e b a
+barred outdoors F A C D E off a
+clue J is line row e
+clue P is front door
+clue F is not in A
+clue N offset P * -2
+clue N with P
+clue D only beside a
+extra J is areacorner
+extra P is col 5
+extra N is line col a
+solution J=1:1:1 P=1:3:5 F=1:5:6 N=1:2:3 D=1:4:4 ?=1:6:2
 ''',
   '''
 case christmas-normal-078
@@ -17038,46 +17079,47 @@ solution P=1:1:6 T=1:5:1 V=1:3:2 J=1:2:5 S=1:4:4 ?=1:6:3
 ''',
   '''
 case christmas-normal-093
-title The Precious Star in the Porch
+title The Precious Star in the Pantry
 setting cabin
 lost star
-area A Porch
-area B Snowy Yard
-area C Hall
-area D Pantry
-area E Kitchen
-kind l block lantern
-kind 6 block pine tree
-kind h block bookcase
+area A Hall
+area B Bedroom
+area C Pantry
+area D Kitchen
+area E Snowy Yard
 kind 8 block bookshelf
-kind s block shelf
+kind b sit bed
 kind y block wardrobe
+kind e block crate
+kind j block kitchen worktop
 kind o block stove
+kind n block snow pile
 grid Cabin 6 6
-Ds. D.. D.. D.. C.. C..
-D.. D.. Dy2 D.. C.. C..
-D.. D.. Dy2 D.. C8. C..
-D.. Ds. D.. Ch1 Ch1 C..
-A.. Al. D.. C.. C8. B..
-A.. A.. E.. Eo. C.. B6.
-person G Ginger m
+Bb1 B.. B.. B.. B.. B..
+Bb1 By2 B.. B.. B.. B..
+A.. By2 E.. E.. B.. B..
+A8. B.. E.. D.. D.. D..
+C.. E.. En. D.. Dj3 D..
+Ce. En. D.. Do. Dj3 D..
 person S Santa m
-person M Mrs_Claus f
-person C Comet m
-person B Blitzen m
+person J Juniper f
+person D Dasher m
+person V Vixen f
+person F Frosty m
 silent ? Star m
-barred animals CB C D E
-clue G is line col o
-clue S is beside y
-clue M dir S 1 0
-clue M is col 6
-clue C is line col l
-clue B is in A
-extra G is line row 8
-extra S is line row s
-extra M is in C
-extra B is col 1
-solution G=1:3:4 S=1:1:3 M=1:4:6 C=1:6:2 B=1:5:1 ?=1:2:5
+barred animals DV A B C D off b
+barred outdoors F A B C D
+clue S dir D 1 0
+clue J is not on b
+clue J is line row y
+clue D is line col o
+clue V offset D * -2
+clue F is not border
+extra S is line row e
+extra J is line row b
+extra V is line row j
+extra F is line row 8
+solution S=1:6:6 J=1:2:5 D=1:3:4 V=1:5:2 F=1:4:3 ?=1:1:1
 ''',
   '''
 case book-christmas-07-66
@@ -17397,54 +17439,60 @@ solution F=1:2:6 P=1:6:3 J=1:1:2 G=1:3:5 D=1:5:4 ?=1:4:1
 ''',
   '''
 case christmas-normal-101
-title The Wonderful Present in the Bedroom
+title The Wonderful Present in the Garage
 setting grandma
 lost present
-area A Garage
-area B Bedroom
-area C Snowy Garden
-area D Kitchen
-area E Hall
-area F Bathroom
-kind a sit car
+area A Bedroom
+area B Hall
+area C Living Room
+area D Garage
+area E Bathroom
+area F Kitchen
 kind b sit bed
-kind 4 block snow pile
-kind k block kitchen worktop
-kind t block table
-kind c sit chair
-kind w block wardrobe
+kind q block bookshelf
+kind d sit sofa
+kind r sit rug
+kind e sit armchair
+kind a sit car
+kind 8 sit sledge
 kind z sit bathtub
-kind p block plant
+kind n block corner counter
 grid Grandma's_House 7 7
-A.. A.. A.. Aa1 Aa1 Fp. F..
-Fz5 Fz5 F.. F.. F.. F.. F..
-B.. B.. B.. Dc. F.. F.. C..
-B.. B.. B.. Dt. D.. C.. C..
-Bb2 D.. D.. D.. Dk3 C4. C..
-Bb2 D.. D.. D.. Dk3 Dt. Dc.
-D.. D.. D.. E.. Ew4 Ew4 E..
-person P Pebble f
-person J Juniper f
+C.. C.. C.. C.. C.. E.. B..
+F.. C.. Cd2 C.. C.. E.. Bq.
+F.. C.. Cd2 Cr. D.. Ez5 Ez5
+F.. F.. Ce. Cd3 D.. A.. Ab1
+F.. Fn6 C.. Cd3 D.. A.. Ab1
+Fn6 Fn6 F.. D.. D.. A.. A..
+D.. D.. Da4 Da4 D8. A.. A..
+open Grandma's_House 2 2 W door
+open Grandma's_House 4 4 E door
+open Grandma's_House 3 5 E door
+open Grandma's_House 4 7 N door
+open Grandma's_House 7 2 N door
+person N Noel m
+person D Dasher m
 person T Tinsel m
 person S Santa m
-person N Noel m
-person F Frosty m
+person M Mrs_Claus f
+person J Juniper f
 silent ? Present m
-barred outdoors F A B D E F off a
-clue P offset J * -2
-clue P is border
-clue J offset T * -1
-clue J only on c
-clue T is not on b
-clue S is row 7
-clue S is in D
-clue N is on b
-clue F is line col t
-extra P is line row a
-extra T is in F
-extra T is line col w
-extra S is areacorner
-solution P=1:1:2 J=1:3:4 T=1:2:5 S=1:7:3 N=1:6:1 F=1:4:6 ?=1:5:7
+barred animals D A B C E F off b d e a 8 z
+clue N offset T -2 *
+clue N is on r
+clue D is row 7
+clue T is line col e
+clue T with M
+clue S dir D 0 -1
+clue S alone
+clue M is not in D
+clue J is front door
+extra D is beside a
+extra T is beside d
+extra S is in F
+extra M is line col 8
+extra J is col 7
+solution N=1:3:4 D=1:7:2 T=1:5:3 S=1:2:1 M=1:1:5 J=1:4:7 ?=1:6:6
 ''',
   '''
 case christmas-normal-102
@@ -17596,48 +17644,51 @@ case christmas-normal-105
 title The Magic Candy Cane in the Bedroom
 setting cabin
 lost candy_cane
-area A Parlour
-area B Porch
-area C Hall
-area D Pantry
-area E Snowy Yard
-area F Bedroom
-kind f block fireplace
-kind c sit chair
-kind 8 block bookshelf
-kind e block crate
-kind g sit sleigh
-kind 6 block pine tree
-kind 7 sit sledge
+area A Hall
+area B Pantry
+area C Porch
+area D Bedroom
+area E Parlour
+area F Kitchen
+kind r sit rug
+kind s block shelf
+kind n block snow pile
 kind b sit bed
+kind q sit long sofa
+kind a sit armchair
+kind o block stove
+kind j block kitchen worktop
 grid Cabin 7 7
-E7. E.. E.. Eg1 E.. E6. E..
-E.. De. E7. Eg1 E.. E.. E..
-D.. D.. C.. E6. E.. E.. E..
-D.. De. C.. E.. E.. F.. E..
-C.. D.. C.. E.. F.. F.. F..
-C.. C.. C8. C8. B.. F.. Fb2
-A.. Af. C.. B.. B.. Bc. Fb2
-person N Noel m
-person T Tinsel m
-person J Juniper f
-person D Dasher m
+E.. E.. Ea. Eq2 Eq2 Eq2 D..
+E.. E.. E.. E.. E.. E.. D..
+B.. Bs. E.. C.. E.. Db1 Db1
+B.. B.. B.. Cn. E.. C.. C..
+Bs. F.. F.. C.. C.. Cn. C..
+F.. F.. F.. F.. F.. F.. C..
+F.. F.. Fo. Fj3 Fj3 Ar. A..
+person S Santa m
 person F Frosty m
-person C Comet m
+person V Vixen f
+person B Blitzen m
+person J Juniper f
+person P Pebble f
 silent ? Candy_cane m
-barred animals DC A C D F off c g 7 b
-barred outdoors F A C D F off g
-clue N only on g
-clue T is on c
-clue J offset T -2 *
-clue D is beside 6
-clue F is line row e
-clue C is line col f
-extra J is line col 8
-extra J is beside 8
-extra D is not border
-extra F is col 7
-solution N=1:2:4 T=1:7:6 J=1:5:3 D=1:3:5 F=1:4:7 C=1:1:2 ?=1:6:1
+barred animals VB A B D E F off b q a
+barred outdoors F A B D E F
+clue S is col 1
+clue F offset P 1 *
+clue V offset F * 1
+clue B with F
+clue J only beside s
+clue P is beside q
+extra S is in F
+extra F is line col q
+extra V is row 5
+extra V is line col j
+extra B is row 6
+extra J is line row n
+extra P is line col n
+solution S=1:7:1 F=1:3:4 V=1:5:5 B=1:6:7 J=1:4:2 P=1:2:6 ?=1:1:3
 ''',
   '''
 case christmas-normal-106
@@ -17987,55 +18038,53 @@ case christmas-normal-113
 title The Special Mitten in the Snowy Garden
 setting grandma
 lost mitten
-area A Garage
-area B Bedroom
+area A Kitchen
+area B Living Room
 area C Snowy Garden
-area D Hall
-area E Bathroom
-area F Living Room
-kind a sit car
-kind 5 block crate
-kind b sit bed
-kind i sit long bench
-kind r sit rug
-kind z sit bathtub
+area D Bathroom
+area E Bedroom
+area F Hall
+kind k block kitchen worktop
+kind p block plant
 kind f sit corner sofa
-kind e sit armchair
+kind r sit rug
+kind h block hedge
+kind z sit bathtub
+kind b sit bed
+kind x block clothes rack
 grid Grandma's_House 7 7
-F.. Ff5 F.. F.. F.. A.. A..
-C.. Ff5 Ff5 Fe. F.. A.. A..
-C.. E.. E.. F.. F.. Aa1 A..
-C.. Ez4 Ez4 E.. A5. Aa1 A..
-C.. C.. C.. B.. B.. A.. A..
-Ci3 Ci3 Ci3 B.. B.. Bb2 A..
-D.. Dr. D.. B.. B.. Bb2 A..
-open Grandma's_House 5 3 N door
-open Grandma's_House 6 4 W door
-open Grandma's_House 7 4 W door
-person J Juniper f
-person V Vixen f
-person P Pebble f
-person C Comet m
+A.. B.. E.. E.. Eb5 D.. D..
+A.. B.. Br. E.. Eb5 Dz4 Dz4
+Ak1 A.. B.. E.. F.. F.. D..
+Ak1 A.. B.. B.. Fx6 Fx6 F..
+A.. A.. B.. Bf2 C.. C.. F..
+A.. B.. Bf2 Bf2 Ch3 Ch3 C..
+Ap. B.. Br. B.. B.. C.. C..
+person B Blitzen m
 person F Frosty m
-person S Santa m
+person T Tinsel m
+person J Juniper f
+person M Mrs_Claus f
+person V Vixen f
 silent ? Mitten m
-barred animals VC B D E F off a b i z f e
-barred outdoors F A B D E F off a
-clue J is beside e
-clue V dir P 1 0
-clue V is front door
-clue P is col 2
-clue C is line col a
-clue F is not beside z
-clue S is in E
-extra J is row 2
-extra P is line col r
-extra P is line col i
-extra C is line row f
-extra F is line row b
-extra S is line row 5
-extra S is areacorner
-solution J=1:2:5 V=1:5:3 P=1:3:2 C=1:1:6 F=1:6:1 S=1:4:4 ?=1:7:7
+barred animals BV A B D E F off f z b
+barred outdoors F A B D E F
+clue B offset V 1 *
+clue B is line row p
+clue F is areacorner
+clue T dir M 1 0
+clue T is line col f
+clue J is line row r
+clue J is in E
+clue M is not border
+clue V is not in B
+extra B is line col x
+extra F is line col h
+extra T is line col r
+extra M is beside k
+extra V is col 7
+extra V is line row f
+solution B=1:7:6 F=1:5:5 T=1:4:3 J=1:2:4 M=1:3:2 V=1:6:7 ?=1:1:1
 ''',
   '''
 case christmas-normal-114
@@ -18196,50 +18245,50 @@ case christmas-normal-117
 title The Wonderful Wreath in the Porch
 setting cabin
 lost wreath
-area A Porch
-area B Hall
-area C Pantry
-area D Bedroom
-area E Snowy Yard
-area F Kitchen
-kind c sit chair
-kind v sit long bench
-kind s block shelf
-kind y block wardrobe
+area A Snowy Yard
+area B Kitchen
+area C Hall
+area D Porch
+area E Bedroom
+area F Parlour
+kind l block lantern
+kind w block corner counter
+kind x block fir tree
+kind 5 sit corner bench
 kind b sit bed
 kind r sit rug
-kind n block snow pile
-kind o block stove
+kind a sit armchair
 grid Cabin 7 7
-F.. E.. En. E.. En. C.. Cs.
-F.. F.. Fo. E.. B.. C.. C..
-F.. Dr. D.. B.. B.. C.. Cy2
-D.. D.. D.. B.. B.. Bv1 Cy2
-Db3 Db3 A.. B.. B.. Bv1 C..
-D.. D.. A.. A.. B.. Bv1 C..
-A.. A.. A.. Ac. Ac. B.. C..
-person T Tinsel m
-person F Frosty m
-person V Vixen f
+F.. F.. F.. Bw1 B.. Al. A..
+Fa. F.. F.. Bw1 Bw1 E.. E..
+Fa. B.. B.. B.. Cx. C.. E..
+D.. D.. D.. B.. B.. C.. Eb3
+D.. D.. D.. B.. E.. E.. Eb3
+D.. D52 D.. E.. Er. E.. E..
+D52 D52 D.. E.. E.. E.. Er.
 person N Noel m
+person M Mrs_Claus f
 person B Blitzen m
-person J Juniper f
+person T Tinsel m
+person C Comet m
+person V Vixen f
 silent ? Wreath m
-barred animals VB B C D F off c v b
-barred outdoors F B C D F
-clue T is line col y
-clue F with V
-clue V only beside n
-clue N alone
-clue B dir J -1 1
-clue J is row 6
-extra F is line row o
-extra N is line row v
-extra N is beside v
-extra B is col 3
-extra B is areacorner
-extra J is beside b
-solution T=1:7:7 F=1:2:4 V=1:1:2 N=1:4:5 B=1:5:3 J=1:6:1 ?=1:3:6
+barred animals BCV B C E F off 5 b a
+clue N is beside r
+clue M with T
+clue B is row 4
+clue T is areacorner
+clue C is not border
+clue V is line row b
+clue V is line col a
+extra N is line col l
+extra M is in B
+extra M is col 4
+extra B is line col 5
+extra T is line col w
+extra T is border
+extra C is beside 5
+solution N=1:7:6 M=1:3:4 B=1:4:2 T=1:1:5 C=1:6:3 V=1:5:1 ?=1:2:7
 ''',
   '''
 case christmas-normal-118
@@ -18604,92 +18653,97 @@ case christmas-normal-125
 title The Enchanted Stocking in the Garage
 setting grandma
 lost stocking
-area A Kitchen
-area B Bedroom
-area C Garage
-area D Bathroom
+area A Bedroom
+area B Living Room
+area C Bathroom
+area D Garage
 area E Hall
 area F Snowy Garden
-kind k block kitchen worktop
-kind s block shelf
 kind b sit bed
-kind c sit chair
-kind a sit car
+kind d sit sofa
+kind e sit armchair
+kind l block long table
 kind z sit bathtub
-kind q block bookshelf
-kind 8 sit sledge
+kind a sit car
+kind p block plant
+kind 4 block snow pile
 grid Grandma's_House 7 7
-F.. F.. As. A.. A.. A.. Bc.
-F.. F8. A.. Ak1 A.. As. B..
-F.. Eq. E.. Ak1 A.. A.. B..
-E.. E.. A.. A.. A.. B.. B..
-E.. Eq. Dz4 A.. Bb2 Bb2 B..
-D.. D.. Dz4 D.. B.. B.. C..
-D.. D.. D.. C.. Ca3 Ca3 C..
-person F Frosty m
-person C Comet m
-person M Mrs_Claus f
+D.. D.. Bl4 B.. B.. E.. E..
+Da6 D.. Bl4 B.. B.. B.. Ep.
+Da6 D.. B.. B.. B.. Be. B..
+D.. A.. A.. B.. B.. Bd3 Bd3
+A.. A.. Ab2 Ab2 Cz5 C.. C..
+A.. Ab1 A.. A.. Cz5 C.. C..
+A.. Ab1 A.. A.. A.. F.. F4.
+person N Noel m
+person T Tinsel m
+person D Dasher m
 person V Vixen f
 person G Ginger m
-person B Blitzen m
+person C Comet m
 silent ? Stocking m
-barred animals CVB A B D E off b c a z 8
-barred outdoors F A B C D E off a
-clue F dir C -1 0
-clue C offset B * -3
-clue M is beside s
-clue V is line row 8
-clue G only on z
-clue B is border
-extra F is line row c
-extra C is line col k
-extra M is col 6
-extra B is line col c
-solution F=1:1:2 C=1:7:4 M=1:3:6 V=1:2:1 G=1:5:3 B=1:6:7 ?=1:4:5
+barred animals DVC A B C E off b d e z a
+clue N is line row e
+clue T offset V 1 *
+clue T with G
+clue D is beside a
+clue V offset D * -1
+clue G is line row z
+clue G is in C
+clue C is not in E
+extra N is in B
+extra N is areacorner
+extra T is on z
+extra D is line row a
+extra V is line col a
+extra G is border
+extra C is line col e
+solution N=1:3:3 T=1:5:5 D=1:2:2 V=1:4:1 G=1:6:7 C=1:7:6 ?=1:1:4
 ''',
   '''
 case book-christmas-09-84
-title The Curious Mitten in the Hall
+title The Curious Mitten in the Garage
 setting grandma
 lost mitten
-area A Garage
-area B Kitchen
+area A Kitchen
+area B Garage
 area C Living Room
-area D Snowy Garden
-area E Hall
-kind a sit car
-kind k block kitchen worktop
-kind f sit corner sofa
-kind e sit armchair
+area D Hall
+area E Snowy Garden
+kind n block corner counter
 kind c sit chair
+kind a sit car
+kind g sit long sofa
 kind r sit rug
+kind p block plant
+kind 3 block pine tree
 grid Grandma's_House 6 6
-Aa1 Aa1 A.. A.. A.. Bk2
-C.. C.. A.. A.. B.. Bk2
-C.. C.. C.. C.. Er. B..
-C.. C.. C.. E.. E.. E..
-C.. Ce. Cf3 E.. E.. D..
-C.. Cf3 Cf3 Er. Dc. D..
-open Grandma's_House 2 3 W door
-open Grandma's_House 6 5 W door
-person T Tinsel m
-person V Vixen f
-person M Mrs_Claus f
-person N Noel m
+Cg3 Cr. A.. Ac. D.. Dp.
+Cg3 Cr. An1 An1 B.. Ba2
+Cg3 C.. A.. An1 B.. Ba2
+C.. C.. A.. A.. A.. A..
+C.. C.. C.. E.. E3. A..
+C.. C.. C.. E3. E.. E..
+person S Santa m
+person B Blitzen m
 person P Pebble f
+person M Mrs_Claus f
+person T Tinsel m
 silent ? Mitten m
-barred animals V B C E off a f e c
-clue T is areacorner
-clue V is front door
-clue M is line row f
-clue M offset T * -3
-clue N is line row r
-clue P is on e
-extra T is in E
+barred animals B A C D off c a g
+clue S is row 5
+clue B dir S 1 -1
+clue P is line row c
+clue M is not on r
+clue M is beside g
+clue T is in A
+extra S is border
+extra B only beside 3
+extra P is line row g
+extra P is line row r
+extra T is row 4
 extra T is not border
-extra M is beside f
-extra N is col 6
-solution T=1:4:4 V=1:2:3 M=1:6:1 N=1:3:6 P=1:5:2 ?=1:1:5
+solution S=1:5:6 B=1:6:5 P=1:1:3 M=1:3:2 T=1:4:4 ?=1:2:1
 ''',
   '''
 case christmas-normal-127
@@ -18794,102 +18848,104 @@ solution G=1:3:4 B=1:6:6 N=1:2:1 T=1:1:7 D=1:5:5 M=1:7:3 ?=1:4:2
 ''',
   '''
 case christmas-normal-129
-title The Unlucky Present in the Hall
+title The Unlucky Present in the Pantry
 setting cabin
 lost present
-area A Hall
-area B Bedroom
-area C Pantry
-area D Parlour
-area E Kitchen
-area F Porch
-kind x block fir tree
+area A Porch
+area B Kitchen
+area C Bedroom
+area D Snowy Yard
+area E Pantry
+area F Parlour
+kind 5 sit corner bench
+kind n block snow pile
+kind j block kitchen worktop
+kind o block stove
+kind c sit chair
 kind b sit bed
 kind r sit rug
-kind s block shelf
-kind f block fireplace
-kind u sit corner sofa
+kind l block lantern
+kind e block crate
 kind a sit armchair
-kind j block kitchen worktop
-kind c sit chair
 grid Cabin 7 7
-A.. A.. C.. C.. E.. E.. E..
-Ax. A.. C.. Cs. Ej3 Ej3 E..
-B.. B.. Br. B.. E.. B.. B..
-Fc. B.. B.. Bb1 Bb1 B.. B..
-F.. F.. F.. D.. D.. D.. D..
-F.. F.. Fc. D.. D.. D.. Du2
-D.. D.. D.. Df. Da. Du2 Du2
+A.. A.. A.. A51 A51 C.. C..
+B.. An. A.. A51 A.. Cb3 Cb3
+B.. A.. A.. A.. C.. C.. F..
+B.. Bj2 A.. C.. C.. Cr. Fa.
+Bc. Bj2 B.. D.. C.. D.. F..
+B.. Bo. B.. D.. D.. D.. Ee.
+B.. B.. Dl. D.. D.. Dl. E..
+person M Mrs_Claus f
 person G Ginger m
 person T Tinsel m
-person C Comet m
-person D Dasher m
+person S Santa m
 person F Frosty m
 person P Pebble f
 silent ? Present m
-barred animals CD A B C D E off b u a c
-barred outdoors F A B C D E
-clue G only on u
-clue T dir P 0 1
-clue T is row 1
-clue C dir F 0 1
-clue D is col 2
-clue F is on c
-clue P is not on b
-extra G is line row f
-extra T is in E
-extra C is beside c
-extra C is line col c
-extra P is beside b
-extra P is beside r
-solution G=1:7:6 T=1:1:5 C=1:5:3 D=1:6:2 F=1:4:1 P=1:3:4 ?=1:2:7
+barred outdoors F B C E F
+clue M is line col o
+clue G dir P 1 0
+clue T offset S 1 *
+clue T only on r
+clue S is col 7
+clue F is line col 5
+clue P is col 4
+clue P is line row o
+extra M only beside n
+extra G is line row l
+extra G is in B
+extra S is beside a
+extra F is beside 5
+solution M=1:1:2 G=1:7:1 T=1:4:6 S=1:3:7 F=1:2:5 P=1:6:4 ?=1:5:3
 ''',
   '''
 case book-christmas-09-85
-title The Curious Candy Cane in the Living Room
+title The Curious Candy Cane in the Kitchen
 setting grandma
 lost candy_cane
-area A Living Room
-area B Bathroom
-area C Hall
-area D Bedroom
-area E Snowy Garden
-area F Garage
-kind d sit sofa
-kind e sit armchair
-kind z sit bathtub
-kind x block clothes rack
-kind q block bookshelf
+area A Snowy Garden
+area B Kitchen
+area C Bedroom
+area D Garage
+area E Bathroom
+area F Living Room
+kind c sit chair
+kind n block corner counter
 kind b sit bed
-kind 3 block pine tree
 kind a sit car
+kind 5 block crate
+kind z sit bathtub
+kind g sit long sofa
+kind r sit rug
+kind 2 block fir tree
 grid Grandma's_House 7 7
-C.. Cq. C.. Cx3 A.. F.. Fa5
-C.. C.. C.. Cx3 A.. F.. Fa5
-C.. C.. C.. A.. A.. F.. F..
-C.. C.. C.. A.. Ae. A.. F..
-E.. E.. E.. A.. Ad1 Ad1 B..
-E.. E3. D.. A.. Db4 B.. Bz2
-E.. E3. D.. D.. Db4 B.. Bz2
-person F Frosty m
-person S Santa m
+F.. F.. F.. F.. B.. B.. B..
+Fr. Fg5 Fg5 Fg5 Bn1 Bn1 B..
+F.. F2. F.. F.. B.. Bn1 D..
+F.. C.. Cb2 C.. C.. C.. Da3
+F.. A.. Cb2 D.. D.. D.. Da3
+F.. A.. A.. E.. Ez4 D.. D5.
+A.. Ac. A.. E.. Ez4 E.. D..
+person T Tinsel m
+person D Dasher m
+person C Comet m
 person B Blitzen m
-person G Ginger m
-person N Noel m
-person J Juniper f
+person M Mrs_Claus f
+person V Vixen f
 silent ? Candy_cane m
-barred animals B A B C D off d e z b a
-barred outdoors F A B C D F off a
-clue F is row 6
-clue S is on b
-clue B dir S -1 1
-clue G is line col q
-clue N is on d
-clue J is row 3
-extra B is line col z
-extra G is in C
-extra J is in A
-solution F=1:6:1 S=1:7:5 B=1:4:7 G=1:2:2 N=1:5:6 J=1:3:4 ?=1:1:3
+barred animals DCBV B C E F off c b a z g
+clue T only beside b
+clue D is not on r
+clue C is line row b
+clue B offset D * -1
+clue M is beside 2
+clue V is corner
+extra D is beside a
+extra C is line col n
+extra B is line row z
+extra B is areacorner
+extra M is not border
+solution T=1:4:4 D=1:3:7 C=1:5:5 B=1:6:6 M=1:2:2 V=1:7:1 ?=1:1:3
 ''',
   '''
 case christmas-normal-131
@@ -19096,53 +19152,50 @@ case book-christmas-09-86
 title The Curious Snow Globe in the Snowy Garden
 setting grandma
 lost snow_globe
-area A Hall
-area B Living Room
-area C Garage
-area D Kitchen
-area E Bathroom
-area F Snowy Garden
+area A Bedroom
+area B Kitchen
+area C Living Room
+area D Snowy Garden
+area E Hall
+area F Garage
+kind b sit bed
+kind n block corner counter
+kind g sit long sofa
+kind e sit armchair
+kind 4 block snow pile
 kind q block bookshelf
-kind f sit corner sofa
-kind r sit rug
 kind a sit car
-kind k block kitchen worktop
-kind z sit bathtub
-kind 7 block vanity unit
-kind j block fence
 grid Grandma's_House 7 7
-C.. Ca2 B.. B.. Br. B.. B..
-Dk3 Ca2 F.. F.. Bf1 Bf1 F..
-Dk3 C.. C.. F.. F.. Bf1 F..
-D.. D.. Fj6 Fj6 Fj6 F.. F..
-A.. A.. Ez4 Ez4 E.. E.. F..
-A.. A.. E.. E75 E.. E.. E..
-Aq. E.. E.. E75 E.. E.. E..
-open Grandma's_House 4 2 E door
-open Grandma's_House 5 2 E door
+Fa4 F.. F.. F.. Eq. Eq. D..
+Fa4 F.. F.. F.. E.. E.. D..
+B.. B.. C.. C.. E.. E.. D..
+B.. B.. B.. C.. Ce. C.. D4.
+Bn2 B.. B.. C.. Cg3 Cg3 Cg3
+Bn2 Bn2 Ab1 C.. A.. A.. C..
+A.. A.. Ab1 A.. A.. A.. C..
+person D Dasher m
 person V Vixen f
+person G Ginger m
+person J Juniper f
+person B Blitzen m
 person S Santa m
-person P Pebble f
-person T Tinsel m
-person F Frosty m
-person M Mrs_Claus f
 silent ? Snow_globe m
-barred animals V A B D E off f a z
-barred outdoors F A B C D E off a
-clue V is not beside f
-clue S is col 3
-clue P offset V * -2
-clue P is front door
-clue T only beside r
-clue F is line col f
-clue M with T
-extra V is beside j
-extra V is line col j
-extra S is line row 7
-extra P is row 5
-extra M is areacorner
-extra M is line row a
-solution V=1:3:4 S=1:7:3 P=1:5:2 T=1:2:5 F=1:4:6 M=1:1:7 ?=1:6:1
+barred animals DVB A B C E off b g e a
+clue D is not on b
+clue V is in F
+clue G is on g
+clue G is col 6
+clue J is border
+clue B is line col b
+clue S is beside e
+clue S offset V 3 *
+extra D is row 3
+extra V is line row q
+extra V is line col n
+extra J is line row b
+extra J is areacorner
+extra S is line row 4
+solution D=1:3:7 V=1:1:2 G=1:5:6 J=1:7:1 B=1:2:3 S=1:4:4 ?=1:6:5
 ''',
   '''
 case christmas-normal-136
@@ -19196,56 +19249,54 @@ solution S=1:5:2 D=1:6:7 F=1:4:5 J=1:7:4 V=1:1:1 C=1:3:6 ?=1:2:3
 ''',
   '''
 case christmas-normal-137
-title The Wonderful Toy Drum in the Bedroom
+title The Wonderful Toy Drum in the Garage
 setting grandma
 lost toy_drum
-area A Snowy Garden
-area B Hall
-area C Bathroom
-area D Bedroom
-area E Garage
+area A Garage
+area B Bathroom
+area C Hall
+area D Snowy Garden
+area E Living Room
 area F Kitchen
-kind h block hedge
-kind 3 block pine tree
-kind x block clothes rack
-kind z sit bathtub
-kind b sit bed
-kind r sit rug
-kind c sit chair
 kind a sit car
 kind 5 block crate
-kind n block corner counter
+kind z sit bathtub
+kind r sit rug
+kind 8 sit sledge
+kind f sit corner sofa
+kind k block kitchen worktop
+kind s block shelf
 grid Grandma's_House 7 7
-C.. C.. C.. D.. D.. Dc. D..
-C.. C.. Cz3 D.. D.. D.. D..
-Ah1 A.. Cz3 B.. B.. B.. Db4
-Ah1 A.. A.. Bx2 Bx2 E.. Db4
-A3. A.. A.. A.. E.. E.. Dr.
-Fn6 Fn6 F.. F.. Ea5 E.. E..
-F.. Fn6 F.. F.. Ea5 E.. E5.
-person J Juniper f
-person N Noel m
-person V Vixen f
-person M Mrs_Claus f
+D.. A.. A.. A.. A.. Aa1 Aa1
+D8. A.. A.. C.. A.. A5. E..
+D.. C.. C.. C.. C.. Cr. E..
+F.. Fk4 C.. B.. Bz2 Bz2 E..
+F.. Fk4 Cr. B.. Er. E.. E..
+F.. F.. B.. B.. Ef3 Ef3 E..
+F.. Fs. B.. B.. E.. Ef3 E..
 person D Dasher m
-person P Pebble f
+person S Santa m
+person V Vixen f
+person G Ginger m
+person C Comet m
+person N Noel m
 silent ? Toy_drum m
-barred animals VD B C D F off z b c a
-clue J is line row b
-clue N offset D * 2
-clue V alone
-clue M only on z
-clue D is not beside h
-clue P is line col 5
-clue P is areacorner
-extra J is beside x
-extra N is line col x
-extra N is row 6
-extra V is col 6
+barred animals DVC B C E F off a z 8 f
+clue D is line row a
+clue S dir N 1 0
+clue S only beside f
+clue V is border
+clue G alone
+clue C is not beside 5
+clue N is in F
 extra D is in A
-extra D is line row 3
-extra P is line col r
-solution J=1:3:5 N=1:6:4 V=1:4:6 M=1:2:3 D=1:5:2 P=1:1:7 ?=1:7:1
+extra S is line col r
+extra V is col 1
+extra G is line col f
+extra G is line col 5
+extra C is line row 8
+extra N only beside s
+solution D=1:1:4 S=1:7:5 V=1:3:1 G=1:4:6 C=1:2:3 N=1:6:2 ?=1:5:7
 ''',
   '''
 case christmas-normal-138
@@ -19307,51 +19358,54 @@ case book-christmas-09-87
 title The Curious Stocking in the Bedroom
 setting grandma
 lost stocking
-area A Bedroom
+area A Hall
 area B Garage
-area C Bathroom
-area D Living Room
-area E Hall
-area F Snowy Garden
-kind b sit bed
-kind a sit car
-kind 5 block crate
-kind z sit bathtub
-kind g sit long sofa
-kind r sit rug
+area C Bedroom
+area D Snowy Garden
+area E Kitchen
+area F Bathroom
 kind p block plant
-kind 3 block pine tree
+kind a sit car
+kind b sit bed
+kind c sit chair
+kind 8 sit sledge
+kind k block kitchen worktop
+kind t block table
+kind z sit bathtub
 grid Grandma's_House 7 7
-F.. F.. F.. F.. D.. D.. D..
-F.. F.. F.. F.. Dr. D.. D..
-F3. F3. Dg4 Dg4 Dg4 E.. E..
-A.. Ab1 E.. E.. Ep. E.. Er.
-A.. Ab1 B.. E.. E.. Ep. E..
-Ba2 B.. B.. B.. B5. Er. C..
-Ba2 B.. B.. B.. C.. Cz3 Cz3
-person B Blitzen m
-person M Mrs_Claus f
-person C Comet m
+D.. C.. C.. C.. F.. F.. F..
+D.. Cb2 Cb2 B.. B.. Fz4 Fz4
+Dc. D.. B.. B.. B.. A.. Ap.
+D.. D.. B.. B.. B.. Ek3 A..
+D.. D.. Ba1 E.. E.. Ek3 E..
+D8. Dc. Ba1 E.. E.. E.. E..
+D8. D.. E.. E.. E.. Ec. Et.
+open Grandma's_House 2 4 N door
+open Grandma's_House 2 5 E door
+open Grandma's_House 4 7 S door
+open Grandma's_House 7 2 E door
 person D Dasher m
-person J Juniper f
 person P Pebble f
+person C Comet m
+person V Vixen f
+person J Juniper f
+person T Tinsel m
 silent ? Stocking m
-barred animals BCD A C D E off b a z g
-clue B is not in C
-clue M is col 7
-clue C is not beside 3
-clue D with C
-clue J dir D 0 -1
-clue J is line row 3
-clue P is on z
-extra B is line row 5
-extra M is line row b
-extra C is in F
+barred animals DCV A C E F off a b c 8 z
+clue D offset C 2 *
+clue D is col 5
+clue P is in C
+clue P is front door
+clue C is not beside t
+clue V is line row a
+clue J is line col p
+clue T alone
 extra C is border
-extra D is col 4
-extra D is line row r
-extra J is on g
-solution B=1:6:2 M=1:4:7 C=1:1:1 D=1:2:4 J=1:3:3 P=1:7:6 ?=1:5:5
+extra V is not border
+extra J is in E
+extra T is row 3
+extra T is line row c
+solution D=1:4:5 P=1:1:4 C=1:2:1 V=1:5:2 J=1:6:7 T=1:3:6 ?=1:7:3
 ''',
   '''
 case christmas-normal-140
@@ -19404,53 +19458,54 @@ solution G=1:3:7 D=1:5:6 M=1:2:2 B=1:6:1 V=1:4:3 S=1:7:5 ?=1:1:4
 ''',
   '''
 case christmas-normal-141
-title The Starlit Candy Cane in the Snowy Yard
+title The Last Candy Cane in the Parlour
 setting cabin
 lost candy_cane
-area A Bedroom
-area B Hall
-area C Kitchen
-area D Pantry
-area E Parlour
-area F Snowy Yard
+area A Hall
+area B Porch
+area C Pantry
+area D Parlour
+area E Kitchen
+area F Bedroom
+kind h block bookcase
+kind l block lantern
+kind n block snow pile
+kind s block shelf
+kind f block fireplace
+kind j block kitchen worktop
 kind b sit bed
 kind r sit rug
-kind v sit long bench
-kind o block stove
-kind s block shelf
-kind i sit sofa
-kind m block hedge
-kind 7 sit sledge
 grid Cabin 7 7
-B.. B.. B.. B.. B.. B.. B..
-B.. B.. B.. Bv2 Bv2 Bv2 Br.
-D.. Ds. Ab1 Ab1 A.. A.. A..
-D.. D.. A.. A.. A.. A.. A..
-C.. C.. F.. F.. F.. E.. Ei3
-Co. F.. Fm4 F.. F.. E.. Ei3
-C.. F.. Fm4 F7. F.. E.. Er.
-person F Frosty m
-person N Noel m
-person V Vixen f
-person P Pebble f
+B.. B.. B.. B.. B.. A.. A..
+B.. Bn. Bl. Df. D.. A.. A..
+Cs. B.. Bn. B.. B.. A.. A..
+C.. B.. Bl. B.. B.. Ah1 Ah1
+Fb3 Fb3 F.. F.. B.. E.. E..
+F.. F.. Fr. F.. Ej2 Ej2 E..
+F.. Fr. F.. F.. E.. E.. E..
 person D Dasher m
-person T Tinsel m
+person S Santa m
+person F Frosty m
+person J Juniper f
+person C Comet m
+person B Blitzen m
 silent ? Candy_cane m
-barred animals VD A B C D E off b v i 7
-barred outdoors F A B C D E
-clue F is beside m
-clue N only on v
-clue V is line row i
-clue V is areacorner
-clue P with T
-clue D dir F -1 0
-clue T is col 1
-extra F is col 4
-extra P is row 4
-extra P is in D
-extra D is line row m
-extra D is col 5
-solution F=1:7:4 N=1:2:6 V=1:5:3 P=1:4:2 D=1:6:5 T=1:3:1 ?=1:1:7
+barred animals DCB A C D E F off b
+barred outdoors F A C D E F
+clue D dir J 0 1
+clue D is beside n
+clue S is row 7
+clue F is beside l
+clue J only beside r
+clue J is line col l
+clue C is not beside h
+clue B is line row n
+extra D is not border
+extra S is line col h
+extra F is line col r
+extra C is areacorner
+extra B is line col b
+solution D=1:3:4 S=1:7:6 F=1:4:2 J=1:5:3 C=1:1:5 B=1:2:1 ?=1:6:7
 ''',
   '''
 case christmas-normal-142
@@ -19816,51 +19871,54 @@ solution M=1:3:2 S=1:7:6 P=1:2:3 G=1:6:1 N=1:4:7 J=1:1:5 ?=1:5:4
 ''',
   '''
 case christmas-normal-149
-title The Enchanted Sleigh Bell in the Snowy Garden
+title The Enchanted Sleigh Bell in the Kitchen
 setting grandma
 lost bell
-area A Hall
+area A Bathroom
 area B Living Room
-area C Garage
-area D Bathroom
+area C Kitchen
+area D Garage
 area E Snowy Garden
 area F Bedroom
-kind p block plant
-kind d sit sofa
-kind e sit armchair
-kind a sit car
-kind 5 block crate
 kind z sit bathtub
-kind 7 block vanity unit
-kind 4 block snow pile
+kind f sit corner sofa
+kind e sit armchair
+kind k block kitchen worktop
+kind a sit car
+kind 8 sit sledge
+kind h block hedge
 kind b sit bed
 grid Grandma's_House 7 7
-A.. A.. C.. C5. D.. D.. E..
-Ap. Fb5 Ca2 D.. D.. D.. E4.
-F.. Fb5 Ca2 D.. D.. D.. D..
-F.. F.. C.. C.. D74 Dp. D..
-B.. Bd1 C.. C.. D74 D.. D..
-Be. Bd1 C.. C.. Dp. D.. D..
-B.. C.. C.. D.. Dz3 Dz3 D..
-person T Tinsel m
+F.. Fb6 Fb6 A.. A.. B.. B..
+F.. F.. Az1 Az1 Bf2 Bf2 B..
+F.. F.. F.. B.. Be. Bf2 B..
+F.. D.. D.. C.. B.. B.. E..
+D.. D8. D.. C.. C.. E.. E..
+Da4 Da4 D.. C.. Ck3 E.. E..
+D.. D.. D8. C.. Ck3 Eh5 Eh5
 person D Dasher m
-person G Ginger m
-person C Comet m
+person F Frosty m
+person P Pebble f
+person T Tinsel m
 person V Vixen f
-person B Blitzen m
+person J Juniper f
 silent ? Bell m
-barred animals DCVB A B D F off d e a z b
-clue T is beside 7
-clue D dir V -1 1
-clue G is row 6
-clue C is col 4
-clue V is not on a
-clue B only beside a
-extra D is corner
-extra G is line col p
-extra C is line row 7
-extra V is line col b
-solution T=1:3:5 D=1:1:7 G=1:6:1 C=1:5:4 V=1:7:2 B=1:4:3 ?=1:2:6
+barred animals DV A B C F off z f e a 8 b
+barred outdoors F A B C D F off a
+clue D is not on e
+clue F offset V * 3
+clue F alone
+clue P is line col h
+clue T is not border
+clue T is in A
+clue V is line row k
+clue J is col 2
+clue J is line row f
+extra D is beside a
+extra D is line row 8
+extra P is row 1
+extra V is line col z
+solution D=1:7:1 F=1:5:6 P=1:1:7 T=1:2:4 V=1:6:3 J=1:3:2 ?=1:4:5
 ''',
   '''
 case christmas-normal-150
@@ -20419,55 +20477,54 @@ solution N=1:1:1 G=1:7:6 C=1:2:5 F=1:5:2 M=1:3:3 S=1:4:4 ?=1:6:7
 ''',
   '''
 case christmas-normal-161
-title The Starlit Stocking in the Living Room
+title The Last Stocking in the Hall
 setting grandma
 lost stocking
-area A Hall
-area B Living Room
-area C Bedroom
+area A Garage
+area B Snowy Garden
+area C Hall
 area D Bathroom
 area E Kitchen
-area F Snowy Garden
-kind x block clothes rack
-kind q block bookshelf
-kind d sit sofa
-kind e sit armchair
-kind b sit bed
+area F Bedroom
+kind a sit car
+kind c sit chair
+kind r sit rug
 kind z sit bathtub
 kind k block kitchen worktop
-kind 4 block snow pile
-kind 3 block pine tree
+kind s block shelf
+kind b sit bed
 grid Grandma's_House 7 7
-D.. D.. D.. D.. D.. D.. Ax1
-D.. Dz4 Dz4 A.. A.. A.. Ax1
-D.. Ek5 Be. Bd2 Bd2 A.. Aq.
-E.. Ek5 B.. A.. A.. A.. C..
-E.. F.. F.. F3. A.. Aq. Cb3
-E.. F.. F4. F.. F.. A.. Cb3
-F.. F.. F.. F.. F4. A.. C..
-open Grandma's_House 1 1 W window
-open Grandma's_House 5 7 E window
+D.. D.. D.. Fb4 Fb4 A.. A..
+D.. Dz2 F.. F.. A.. Aa1 A..
+D.. Dz2 F.. F.. A.. Aa1 A..
+E.. F.. Fb5 Fb5 F.. C.. C..
+E.. F.. F.. F.. F.. Cr. C..
+E.. E.. Ek3 F.. F.. B.. Bc.
+E.. E.. Ek3 Es. F.. F.. B..
+open Grandma's_House 1 3 S door
+open Grandma's_House 3 1 S door
+open Grandma's_House 4 6 W door
+open Grandma's_House 6 7 N door
+person S Santa m
 person D Dasher m
-person J Juniper f
-person N Noel m
 person T Tinsel m
+person V Vixen f
 person B Blitzen m
-person F Frosty m
+person P Pebble f
 silent ? Stocking m
-barred animals DB A B C D E off d e b z
-barred outdoors F A B C D E
-clue D is line col 3
-clue J is beside q
-clue J offset F * 3
-clue N is front window
-clue T is col 7
-clue B is row 5
-clue F is not in E
-extra J is line row q
-extra T only beside b
-extra F is row 7
-extra F is line col z
-solution D=1:6:4 J=1:3:6 N=1:1:1 T=1:4:7 B=1:5:2 F=1:7:3 ?=1:2:5
+barred animals DVB C D E F off a c z b
+clue S is line row c
+clue D dir P 1 0
+clue T is front door
+clue V is row 3
+clue B is col 6
+clue P is line row a
+clue P is not in F
+extra S is in F
+extra D only beside c
+extra T is row 4
+extra P is on z
+solution S=1:6:4 D=1:7:7 T=1:4:1 V=1:3:5 B=1:1:6 P=1:2:2 ?=1:5:3
 ''',
   '''
 case book-christmas-10-97
@@ -21022,49 +21079,49 @@ case christmas-normal-173
 title The Magic Toy Drum in the Bathroom
 setting grandma
 lost toy_drum
-area A Hall
-area B Bathroom
-area C Living Room
-area D Garage
+area A Garage
+area B Bedroom
+area C Bathroom
+area D Hall
 area E Snowy Garden
-area F Kitchen
-kind r sit rug
-kind z sit bathtub
-kind d sit sofa
+area F Living Room
 kind a sit car
-kind 4 block snow pile
-kind k block kitchen worktop
+kind b sit bed
 kind c sit chair
+kind z sit bathtub
+kind q block bookshelf
+kind 8 sit sledge
+kind d sit sofa
+kind e sit armchair
+kind 2 block fir tree
 grid Grandma's_House 7 7
-B.. Bz1 A.. Ar. E4. E.. E..
-B.. Bz1 B.. A.. E.. C.. C..
-B.. B.. D.. D.. E.. C.. C..
-B.. B.. D.. D.. D.. Cd2 C..
-F.. F.. Da3 Da3 D.. Cd2 Cr.
-F.. F.. Fk4 F.. C.. C.. C..
-Fc. F.. Fk4 F.. C.. C.. C..
+C.. C.. E.. E.. F.. F.. Fd4
+C.. C.. C.. E8. F.. Fe. Fd4
+B.. Cz3 Cz3 C.. F.. F.. F..
+B.. F.. F.. F.. F.. F.. F..
+B.. Bc. F.. F.. F2. A.. A..
+B.. B.. Dq. D.. A.. Aa1 A..
+Bb2 Bb2 A.. A.. A.. Aa1 A..
 person M Mrs_Claus f
-person G Ginger m
+person J Juniper f
 person N Noel m
-person C Comet m
 person F Frosty m
 person S Santa m
+person B Blitzen m
 silent ? Toy_drum m
-barred animals C A B C F off z d a c
+barred animals B B C D F off a b c z 8 d e
 barred outdoors F A B C D F off a
-clue M is beside d
-clue G alone
-clue N dir S 1 -1
-clue N is line row c
-clue C is line row z
-clue F is line col d
-clue S only on a
-extra M is border
-extra G is line col c
-extra G is in B
-extra N is in F
-extra C is not border
-solution M=1:4:7 G=1:3:1 N=1:7:2 C=1:2:5 F=1:1:6 S=1:5:3 ?=1:6:4
+clue M is beside z
+clue J is on b
+clue N dir S 0 -1
+clue N is in A
+clue F is col 3
+clue S is line row z
+clue B is line col e
+extra M is line row d
+extra N is line col 2
+extra S is in F
+solution M=1:2:2 J=1:7:1 N=1:6:5 F=1:1:3 S=1:3:7 B=1:5:6 ?=1:4:4
 ''',
   '''
 case christmas-normal-174
@@ -21222,47 +21279,49 @@ title The Vanishing Mitten in the Snowy Yard
 setting cabin
 lost mitten
 area A Porch
-area B Hall
-area C Bedroom
-area D Kitchen
-area E Snowy Yard
-area F Pantry
+area B Snowy Yard
+area C Kitchen
+area D Hall
+area E Pantry
+area F Parlour
+kind c sit chair
 kind l block lantern
-kind 2 block clothes rack
+kind 6 block pine tree
+kind j block kitchen worktop
 kind x block fir tree
-kind b sit bed
-kind w block corner counter
-kind g sit sleigh
-kind 7 sit sledge
-kind k block barrel
+kind e block crate
 grid Cabin 7 7
-D.. F.. Fk. F.. B.. B.. B..
-D.. A.. A.. A.. B.. B22 B22
-Dw4 Dw4 A.. A.. Al. B.. B..
-Dw4 D.. E7. E.. E.. B.. B..
-D.. D.. D.. Eg5 Eg5 B21 B..
-Cb3 Cb3 D.. E.. E.. B21 B..
-C.. C.. C.. E.. E.. B.. Bx.
-person G Ginger m
-person S Santa m
-person M Mrs_Claus f
+C.. C.. Ac. Al. A.. A.. A..
+Cj1 Cj1 C.. A.. A.. Al. A..
+C.. C.. C.. A.. A.. Ac. A..
+E.. E.. E.. A.. A.. A.. A..
+E.. E.. E.. E.. E.. D.. Dx.
+E.. E.. E.. Ee. E.. Ee. D..
+E.. E.. B.. B6. F.. F.. Fx.
+open Cabin 1 2 N window
+open Cabin 5 7 E window
 person T Tinsel m
-person D Dasher m
 person C Comet m
+person D Dasher m
+person P Pebble f
+person J Juniper f
+person V Vixen f
 silent ? Mitten m
-barred animals DC B C D F off b g 7
-clue G with T
-clue S is in A
-clue M is beside x
-clue T is line col 7
-clue D is row 7
-clue C only beside 7
-extra G is line row k
-extra G is line col w
-extra S is line row 2
-extra S is areacorner
-extra T is in D
-solution G=1:1:1 S=1:2:2 M=1:6:7 T=1:5:3 D=1:7:5 C=1:4:4 ?=1:3:6
+barred animals CDV C D E F off c
+clue T is front window
+clue C offset T 3 *
+clue D only beside c
+clue P only beside e
+clue J is not border
+clue V is col 5
+extra C is areacorner
+extra C is line col l
+extra D is line row c
+extra P is row 6
+extra J is line col e
+extra J is line col c
+extra V only beside l
+solution T=1:1:2 C=1:4:4 D=1:3:7 P=1:6:3 J=1:5:6 V=1:2:5 ?=1:7:1
 ''',
   '''
 case christmas-normal-178
@@ -22226,52 +22285,50 @@ case christmas-normal-197
 title The Last Snow Globe in the Bedroom
 setting grandma
 lost snow_globe
-area A Living Room
-area B Bedroom
+area A Bedroom
+area B Bathroom
 area C Hall
-area D Bathroom
+area D Living Room
 area E Kitchen
-area F Snowy Garden
+area F Garage
+kind b sit bed
+kind z sit bathtub
+kind p block plant
 kind f sit corner sofa
 kind r sit rug
-kind b sit bed
-kind q block bookshelf
-kind z sit bathtub
+kind t block table
 kind k block kitchen worktop
-kind 8 sit sledge
+kind a sit car
 grid Grandma's_House 7 7
-F.. A.. A.. A.. A.. A.. A..
-F.. A.. A.. Af1 Ar. A.. A..
-F.. F8. Af1 Af1 B.. Bb2 Bb2
-C.. C.. A.. D.. D.. B.. B..
-C.. Cq. D.. D.. D.. E.. E..
-Cq. C.. D.. Dz3 D.. E.. Ek4
-D.. D.. Dr. Dz3 D.. E.. Ek4
-open Grandma's_House 3 4 S door
-open Grandma's_House 4 6 W door
-open Grandma's_House 6 5 E door
-person G Ginger m
-person F Frosty m
-person D Dasher m
-person S Santa m
-person M Mrs_Claus f
+B.. Bz2 D.. F.. F.. F.. F..
+B.. Bz2 D.. F.. Fa5 Fa5 F..
+E.. D.. D.. D.. D.. Ab1 Ab1
+E.. Ek4 D.. Df3 Df3 A.. A..
+E.. Ek4 D.. Df3 Dr. A.. A..
+Cp. C.. D.. D.. D.. A.. A..
+C.. C.. D.. D.. Dt. D.. A..
+person P Pebble f
 person N Noel m
+person T Tinsel m
+person M Mrs_Claus f
+person B Blitzen m
+person J Juniper f
 silent ? Snow_globe m
-barred animals D A B C D E off f b z 8
-barred outdoors F A B C D E
-clue G is beside z
-clue F with D
-clue D is row 2
-clue S is beside r
-clue M is front door
-clue N is not border
-clue N is row 4
-extra G is row 7
-extra F is line row f
-extra S is in A
-extra M is line row k
-extra N is in D
-solution G=1:7:3 F=1:3:2 D=1:2:1 S=1:1:5 M=1:6:6 N=1:4:4 ?=1:5:7
+barred animals B A B C D E off b z f a
+clue P dir M -1 -1
+clue P is areacorner
+clue N is on b
+clue T is in F
+clue M is not in A
+clue B offset T * 3
+clue B is row 1
+clue J is col 3
+clue J is line row p
+extra P is col 1
+extra T is line row a
+extra M is line col z
+extra M is in C
+solution P=1:5:1 N=1:3:6 T=1:2:4 M=1:7:2 B=1:1:7 J=1:6:3 ?=1:4:5
 ''',
   '''
 case book-christmas-12-116
@@ -22423,59 +22480,53 @@ solution N=1:4:6 M=1:3:4 F=1:6:3 T=1:7:5 S=1:1:7 D=1:5:1 ?=1:2:2
 ''',
   '''
 case christmas-hard-001
-title The Festive Present in the Kitchen
+title The Festive Present in the Hall
 setting cabin
 lost present
-area A Pantry
-area B Parlour
-area C Kitchen
-area D Bedroom
-area E Hall
-area F Porch
-kind k block barrel
-kind a sit armchair
-kind o block stove
-kind b sit bed
-kind 2 block clothes rack
-kind 0 block log pile
-kind l block lantern
+area A Porch
+area B Snowy Yard
+area C Hall
+area D Parlour
+area E Kitchen
+area F Bedroom
 kind c sit chair
+kind n block snow pile
+kind r sit rug
+kind x block fir tree
+kind 3 block piano
+kind j block kitchen worktop
+kind b sit bed
+kind h block bookcase
 grid Cabin 7 7
-F.. E.. E.. E.. B.. Ba. B..
-F.. E.. E22 E22 B.. Db1 D..
-Fl. F.. F.. D.. D.. Db1 D..
-F.. F.. F.. Fc. F.. Fl. D..
-F03 F03 F03 F.. F.. F.. F..
-F.. C.. A.. Ak. A.. F.. F..
-Co. C.. A.. Ak. A.. F.. F..
-open Cabin 1 4 N window
-open Cabin 1 5 N window
-open Cabin 3 7 E window
-open Cabin 7 1 S window
-open Cabin 7 3 S window
-person G Ginger m hat,scarf
-person P Pebble f scarf
-person V Vixen f hat,glasses
-person S Santa m hat,scarf
+C.. Cr. C.. C.. B.. E.. E..
+C.. Cr. A.. A.. Bn. E.. Ej2
+D.. Ac. A.. Ac. F.. E.. Ej2
+D.. D31 A.. F.. F.. F.. E..
+D.. D31 A.. Fb3 F.. F.. Fh4
+D.. F.. F.. Fb3 F.. F.. Fh4
+D.. Dx. F.. Fr. F.. F.. F..
+person B Blitzen m hat,glasses
 person C Comet m glasses
-person M Mrs_Claus f hat,glasses,scarf
+person T Tinsel m
+person P Pebble f hat,glasses,scarf
+person M Mrs_Claus f
+person G Ginger m
 silent ? Present m
-barred animals VC A B C D E off a b c
-clue G alonewith V C
-clue P offset C -2 *
-clue V is line row k
-clue S is in A
-clue S is front window
-clue C is line col a
-clue C only beside l
-clue M dir G 0 -1
+barred animals BC C D E F off c b
+clue B is in B|F
+clue C is line row h
+clue T is line row c
+clue P others f 0
+clue P is line col r
+clue P is row 6
+clue M dir C 1 0
+clue G alone
+extra T is in D|E
+extra M is line row x
+extra M is areacorner
 extra G is in C|F
-extra G is line col 2
-extra P is row 3
-extra P is line row b
-extra M is in D|E
-extra M is line col 0
-solution G=1:4:4 P=1:3:5 V=1:6:1 S=1:7:3 C=1:5:6 M=1:1:2 ?=1:2:7
+extra G is line col 3
+solution B=1:1:5 C=1:5:3 T=1:3:6 P=1:6:4 M=1:7:1 G=1:2:2 ?=1:4:7
 ''',
   '''
 case christmas-hard-002
@@ -22845,49 +22896,53 @@ case christmas-hard-009
 title The Moonlit Toy Train in the Snowy Garden
 setting grandma
 lost toy_train
-area A Living Room
-area B Kitchen
-area C Snowy Garden
-area D Hall
-area E Bathroom
-area F Garage
-kind f sit corner sofa
-kind r sit rug
-kind k block kitchen worktop
-kind 3 block pine tree
-kind w block wardrobe
-kind z sit bathtub
+area A Garage
+area B Bathroom
+area C Kitchen
+area D Snowy Garden
+area E Living Room
+area F Hall
 kind a sit car
+kind z sit bathtub
+kind k block kitchen worktop
+kind h block hedge
+kind d sit sofa
+kind r sit rug
+kind t block table
 grid Grandma's_House 7 7
-C.. C3. C.. C.. Bk2 Bk2 E..
-A.. Af1 C.. C3. B.. E.. E..
-A.. Af1 Af1 Ar. B.. Ez4 E..
-A.. A.. A.. A.. E.. Ez4 E..
-F.. F.. D.. D.. D.. E.. E..
-Fa5 D.. D.. Dr. D.. Dw3 Dw3
-Fa5 D.. D.. D.. D.. D.. D..
-person C Comet m hat
-person T Tinsel m scarf
-person J Juniper f
-person D Dasher m
-person F Frosty m
-person N Noel m
+B.. E.. E.. E.. E.. E.. E..
+Bz2 Bz2 E.. E.. Er. Et. E..
+A.. B.. E.. Ed5 Ed5 E.. E..
+A.. B.. B.. D.. D.. Dh4 E..
+Aa1 F.. B.. D.. Dh4 Dh4 D..
+Aa1 Fr. C.. C.. C.. D.. D..
+C.. C.. C.. C.. Ck3 Ck3 D..
+person S Santa m
+person G Ginger m
+person D Dasher m scarf
+person B Blitzen m
+person P Pebble f hat
+person T Tinsel m hat
 silent ? Toy_train m
-barred animals CD A B D E off f z a
-barred outdoors F A B D E F off a
-clue C dir T -1 -1
-clue T is on z
-clue J offset D 2 *
-clue J is line col f
-clue D is border
-clue F is line col r
-clue N others scarf 1
-clue N is line row r
-extra C is line row f
-extra J is in D
-extra D is in F
-extra N is in D|E
-solution C=1:2:3 T=1:4:6 J=1:7:2 D=1:5:1 F=1:1:4 N=1:3:7 ?=1:6:5
+barred animals DB B C E F off a z d
+clue S is not beside k
+clue G offset D * -3
+clue G is in F
+clue D others any 1
+clue B is in A|D
+clue P is line row a
+clue P others scarf 1
+clue T is not beside r
+clue T is line row z
+clue * count 0 on r
+extra S is in B|C
+extra S is border
+extra D is line col r
+extra B is in A|E
+extra B is areacorner
+extra P is in B|D
+extra T is beside t
+solution S=1:7:3 G=1:5:2 D=1:4:5 B=1:3:1 P=1:6:6 T=1:2:7 ?=1:1:4
 ''',
   '''
 case christmas-hard-010
@@ -23049,51 +23104,59 @@ case christmas-hard-013
 title The Last Mitten in the Snowy Yard
 setting cabin
 lost mitten
-area A Hall
-area B Kitchen
-area C Snowy Yard
-area D Bedroom
-area E Pantry
-area F Porch
-kind 2 block clothes rack
-kind 8 block bookshelf
-kind o block stove
-kind 7 sit sledge
+area A Kitchen
+area B Bedroom
+area C Hall
+area D Porch
+area E Parlour
+area F Snowy Yard
+kind j block kitchen worktop
 kind b sit bed
-kind s block shelf
-kind 4 block larder shelves
+kind y block wardrobe
+kind r sit rug
+kind 8 block bookshelf
 kind l block lantern
+kind c sit chair
+kind i sit sofa
+kind 0 block log pile
 grid Cabin 7 7
-E.. E.. Es. B.. B.. B.. B..
-E.. E.. E.. E43 E43 B.. B..
-E.. E.. E.. E.. Es. E.. Bo.
-F.. Fl. F.. F.. A21 A21 A..
-Fl. F.. C.. D.. D.. A.. A..
-F.. F.. C.. Db2 A.. A8. A..
-C.. C.. C7. Db2 A.. A.. A..
-person M Mrs_Claus f glasses,scarf
-person C Comet m
-person V Vixen f glasses,scarf
-person T Tinsel m glasses
-person D Dasher m
-person S Santa m hat
+F.. F05 F.. A.. Ei4 Ei4 Er.
+F.. F05 F.. Aj1 A.. E.. E..
+F.. F05 F.. Aj1 A.. D.. D..
+B.. Bb2 By3 B.. D.. D.. D..
+B.. Bb2 By3 B.. Dl. Dc. D..
+B.. B.. B.. B.. C.. D.. Dl.
+B.. B.. Br. C.. C8. C.. D..
+open Cabin 2 5 N door
+open Cabin 1 4 W door
+open Cabin 3 4 S door
+open Cabin 3 5 S door
+open Cabin 4 2 N door
+open Cabin 4 4 E door
+open Cabin 6 4 E door
+person G Ginger m glasses
+person F Frosty m hat,glasses
+person D Dasher m glasses
+person P Pebble f hat,glasses
+person V Vixen f hat
+person S Santa m
 silent ? Mitten m
-barred animals CVD A B D E off 7 b
-clue M is line row l
-clue C is row 6
-clue C is beside l
-clue V is line col s
-clue T dir M 0 -1
-clue D is in C|D
-clue S dir T 1 1
-extra M is in D
-extra V is in E|F
-extra T is in A|B
-extra T is in B|C
-extra D is line col l
-extra S is col 6
-extra S is in A|E
-solution M=1:5:5 C=1:6:1 V=1:4:3 T=1:1:4 D=1:7:2 S=1:3:6 ?=1:2:7
+barred animals DV A B C E off b c i
+barred outdoors F A B C E
+clue G is in B
+clue G is line row r
+clue F offset S -3 *
+clue F is line col i
+clue D is in C|F
+clue P is front door
+clue V is col 1
+clue V is line row j
+clue S notwith V
+extra D is line col y
+extra P is in B|D
+extra P is in B|F
+extra S only beside 8
+solution G=1:7:2 F=1:3:6 D=1:1:3 P=1:4:4 V=1:2:1 S=1:6:5 ?=1:5:7
 ''',
   '''
 case book-christmas-05-50
@@ -23452,31 +23515,31 @@ solution B=1:3:1 T=1:1:4 V=1:6:6 F=1:5:3 P=1:4:2 D=1:7:7 ?=1:2:5
 ''',
   '''
 case christmas-hard-021
-title The Shiny Sleigh Bell in the Hall
+title The Shiny Sleigh Bell in the Kitchen
 setting grandma
 lost bell
 area A Kitchen
 area B Snowy Garden
-area C Hall
-area D Bedroom
+area C Bathroom
+area D Hall
 area E Garage
-area F Bathroom
+area F Bedroom
 kind k block kitchen worktop
 kind j block fence
 kind c sit chair
 kind 8 sit sledge
-kind q block bookshelf
-kind b sit bed
-kind a sit car
 kind z sit bathtub
+kind p block plant
+kind a sit car
+kind b sit bed
 grid Grandma's_House 7 7
-C.. Cq. Cq. C.. C.. B.. B..
+C.. Cz3 Cz3 C.. C.. B.. B..
 A.. A.. B.. B.. B8. B.. B..
 Ak1 Ak1 A.. A.. B8. B.. Bc.
-Ea4 Ea4 Bj2 Bj2 Bj2 B.. B..
-D.. E.. E.. E.. Fz5 B.. B..
-Db3 E.. E.. F.. Fz5 B.. B..
-Db3 D.. F.. F.. F.. Bc. B..
+E.. E.. Bj2 Bj2 Bj2 B.. B..
+D.. Ea4 E.. E.. F.. B.. B..
+D.. Ea4 E.. F.. F.. B.. B..
+D.. Dp. Fb5 Fb5 F.. Bc. B..
 person T Tinsel m hat,scarf
 person P Pebble f hat,scarf
 person N Noel m glasses,scarf
@@ -23484,22 +23547,21 @@ person M Mrs_Claus f glasses
 person G Ginger m
 person C Comet m
 silent ? Bell m
-barred animals C A C D F off c 8 b a z
-clue T offset G -2 *
-clue T is col 5
-clue P only beside 8
-clue N is in A
-clue M others m 1
-clue G is line col q
-clue G is in E|F
-clue C is not in A
-extra T is in F
-extra P is col 6
-extra N is line col j
-extra M only on a
-extra G is line row b
-extra C is in E
-solution T=1:5:5 P=1:2:6 N=1:3:4 M=1:4:1 G=1:7:3 C=1:6:2 ?=1:1:7
+barred animals C A C D F off c 8 z a b
+clue T is on a
+clue P is beside 8
+clue N is line col b
+clue M offset N * 2
+clue G is on c
+clue C is row 5
+clue * group glasses border
+extra P is line row 8
+extra P is row 2
+extra N is in C
+extra M is in F
+extra M is areacorner
+extra C is line col c
+solution T=1:6:2 P=1:2:4 N=1:1:3 M=1:7:5 G=1:3:7 C=1:5:6 ?=1:4:1
 ''',
   '''
 case book-christmas-06-59
@@ -23668,49 +23730,51 @@ case christmas-hard-025
 title The Odd Stocking in the Pantry
 setting cabin
 lost stocking
-area A Kitchen
+area A Hall
 area B Pantry
 area C Snowy Yard
-area D Hall
+area D Kitchen
 area E Bedroom
 area F Parlour
-kind o block stove
+kind 8 block bookshelf
 kind e block crate
 kind 6 block pine tree
-kind r sit rug
+kind o block stove
 kind b sit bed
-kind q sit long sofa
+kind c sit chair
+kind 3 block piano
+kind f block fireplace
 grid Cabin 7 7
-D.. Dr. D.. F.. F.. Fr. Fq2
-D.. D.. D.. Dr. F.. F.. Fq2
-Er. E.. E.. E.. F.. F.. Fq2
-A.. E.. Er. E.. Eb1 F.. F..
-A.. E.. E.. E.. Eb1 B.. F..
-Ao. C.. C.. B.. Be. Be. B..
+D.. D.. D.. F.. Ff. F.. F..
+D.. D.. D.. Do. F.. F.. F..
+E.. Ec. E.. Eb1 F32 F32 F..
+A.. E.. E.. Eb1 E.. F.. F..
+A.. E.. E.. E.. E.. B.. F..
+A8. C.. C.. B.. Be. Be. B..
 C.. C.. C6. B.. B.. B.. B..
-person D Dasher m glasses
-person T Tinsel m hat
-person S Santa m
-person B Blitzen m hat,glasses,scarf
-person G Ginger m hat,scarf
-person P Pebble f scarf
+person T Tinsel m glasses
+person G Ginger m hat
+person N Noel m glasses,scarf
+person D Dasher m hat,glasses
+person J Juniper f hat
+person M Mrs_Claus f hat,glasses
 silent ? Stocking m
-barred animals DB A B D E F off b q
-clue D is line row e
-clue T is in A|F
-clue T is not on q
-clue S is line col o
-clue B is not beside q
-clue G is row 4
-clue P others any 1
-clue P is in C|F
-clue P is on r
-extra T is in D|F
-extra S is in A|D
-extra S is line row q
-extra B is border
-extra G is in E
-solution D=1:6:3 T=1:5:7 S=1:2:1 B=1:7:2 G=1:4:5 P=1:1:6 ?=1:3:4
+barred animals D A B D E F off b c
+clue T others hat 1
+clue T is beside 3
+clue G dir J -1 1
+clue N is not border
+clue N is line col c
+clue D dir N 1 -1
+clue J is beside b
+clue J is row 5
+clue M is in C
+extra T is line row b
+extra G is line row f
+extra G only beside f
+extra N is in D|E
+extra M is line row 8
+solution T=1:3:7 G=1:1:6 N=1:2:2 D=1:7:1 J=1:5:4 M=1:6:3 ?=1:4:5
 ''',
   '''
 case christmas-hard-026
@@ -24073,54 +24137,55 @@ solution V=1:4:6 M=1:1:4 P=1:2:1 D=1:3:2 F=1:6:5 C=1:5:3 ?=1:7:7
 ''',
   '''
 case christmas-hard-033
-title The Sparkling Snow Globe in the Hall
+title The Glittering Snow Globe in the Kitchen
 setting grandma
 lost snow_globe
-area A Snowy Garden
-area B Kitchen
-area C Bathroom
-area D Hall
-area E Bedroom
-area F Garage
-kind h block hedge
-kind n block corner counter
-kind z sit bathtub
-kind x block clothes rack
-kind b sit bed
+area A Garage
+area B Living Room
+area C Kitchen
+area D Bedroom
+area E Bathroom
+area F Snowy Garden
 kind a sit car
-kind v block ladder
-kind 9 block tool bench
+kind d sit sofa
+kind e sit armchair
+kind k block kitchen worktop
+kind b sit bed
+kind z sit bathtub
+kind h block hedge
+kind 4 block snow pile
 grid Grandma's_House 7 7
-F98 F98 F.. C.. C.. C.. C..
-F.. Fa6 Fa6 Fv7 Cz3 Cz3 A..
-F.. F.. F.. Fv7 F.. C.. A..
-F.. F.. F.. Fv7 F.. Ah1 Ah1
-E.. E.. F.. F.. F.. B.. Bn2
-Eb5 Eb5 D.. D.. B.. Bn2 Bn2
-E.. E.. Dx4 Dx4 B.. B.. B..
-open Grandma's_House 6 1 W window
-open Grandma's_House 7 7 S window
-open Grandma's_House 7 3 S window
-person T Tinsel m scarf
-person N Noel m glasses,scarf
-person M Mrs_Claus f hat,glasses
-person P Pebble f glasses,scarf
-person C Comet m hat
-person S Santa m
+C.. C.. C.. D.. Db4 D.. D..
+C.. C.. Ck3 Ck3 Db4 D.. D..
+A.. A.. A.. D.. D.. Ez5 E..
+Aa1 Aa1 B.. B.. B.. Ez5 E..
+B.. B.. B.. F.. F.. F.. F..
+B.. B.. Bd2 F.. F4. F.. F..
+B.. Be. Bd2 B.. F4. Fh6 Fh6
+person B Blitzen m
+person D Dasher m hat,glasses
+person J Juniper f scarf
+person P Pebble f
+person T Tinsel m hat,glasses
+person F Frosty m scarf
 silent ? Snow_globe m
-barred animals C B C D E off z b a
-clue T is beside v
-clue N is front window
-clue M is beside x
-clue P is line row z
-clue C only beside a
-clue S dir T 1 0
-extra T is col 5
-extra P is beside 9
-extra C is col 3
-extra S is line col b
-extra S is in B|F
-solution T=1:3:5 N=1:7:7 M=1:6:4 P=1:2:2 C=1:1:3 S=1:4:1 ?=1:5:6
+barred animals BD B C D E off a d e b z
+barred outdoors F A B C D E off a
+clue B is not beside b
+clue D is line col 4
+clue J is in D
+clue J is col 7
+clue P offset J 3 *
+clue P is border
+clue T is line col k
+clue F others hat 1
+extra B is in A|D
+extra P is line row z
+extra T is col 3
+extra T is in B|C
+extra F is beside 4
+extra F is row 6
+solution B=1:3:2 D=1:5:5 J=1:1:7 P=1:4:1 T=1:7:3 F=1:6:4 ?=1:2:6
 ''',
   '''
 case christmas-hard-034
@@ -24276,50 +24341,52 @@ case christmas-hard-037
 title The Festive Toy Drum in the Hall
 setting cabin
 lost toy_drum
-area A Parlour
-area B Pantry
-area C Snowy Yard
-area D Hall
-area E Kitchen
-area F Porch
-kind a sit armchair
-kind s block shelf
+area A Snowy Yard
+area B Kitchen
+area C Porch
+area D Parlour
+area E Hall
+area F Pantry
 kind l block lantern
-kind r sit rug
-kind j block kitchen worktop
+kind w block corner counter
+kind t block table
 kind c sit chair
-kind v sit long bench
+kind n block snow pile
+kind r sit rug
+kind 8 block bookshelf
+kind e block crate
 grid Cabin 7 7
-E.. Fc. F.. F.. F.. Bs. A..
-Ec. F.. F.. F.. F.. B.. Aa.
-E.. F.. Fv2 Fv2 Fv2 B.. A..
-E.. E.. F.. F.. F.. B.. D..
-E.. E.. E.. F.. F.. Dr. D..
-E.. Ej1 Ej1 Fl. Fl. F.. Cl.
-E.. Ec. E.. F.. F.. C.. C..
-person M Mrs_Claus f glasses,scarf
-person V Vixen f
-person N Noel m
-person T Tinsel m hat,scarf
+B.. B.. B.. B.. B.. B.. B..
+Bc. Bt. B.. B.. B.. Bw1 Bw1
+E.. E.. E8. B.. B.. Bw1 A..
+E.. E.. E.. E.. C.. A.. Al.
+F.. F.. E.. E8. C.. Cn. A..
+F.. F.. F.. Fe. C.. D.. Dr.
+Fe. F.. F.. F.. D.. Dr. D..
+person C Comet m hat
 person B Blitzen m glasses
-person F Frosty m hat,glasses
+person T Tinsel m glasses
+person S Santa m scarf
+person D Dasher m scarf
+person G Ginger m
 silent ? Toy_drum m
-barred animals VB A B D E off a c v
-barred outdoors F A B D E
-clue M is not border
-clue V is beside c
-clue N only beside v
-clue T is not on v
-clue B others m 0
-clue F only beside l
-clue F is col 5
-extra M is in A|E
-extra N is col 4
-extra T is in A|D
-extra T is line col a
-extra B is line row c
-extra B is line col r
-solution M=1:4:2 V=1:1:3 N=1:2:4 T=1:3:7 B=1:7:6 F=1:5:5 ?=1:6:1
+barred animals CBD B D E F off c
+clue C is not in E
+clue B others hat 1
+clue T is col 3
+clue S is line row 8
+clue D offset B 3 *
+clue G dir S -1 -1
+clue G others glasses 1
+clue * group glasses border
+extra C is beside l
+extra B is in A|E
+extra T is in B|D
+extra S is line row n
+extra S is in B|F
+extra D is in C
+extra G is col 1
+solution C=1:4:6 B=1:3:7 T=1:1:3 S=1:5:2 D=1:6:5 G=1:2:1 ?=1:7:4
 ''',
   '''
 case christmas-hard-038
@@ -24699,51 +24766,53 @@ case christmas-hard-045
 title The Runaway Toy Train in the Snowy Garden
 setting grandma
 lost toy_train
-area A Hall
-area B Garage
-area C Bathroom
-area D Snowy Garden
-area E Living Room
-area F Kitchen
-kind w block wardrobe
+area A Bedroom
+area B Living Room
+area C Snowy Garden
+area D Kitchen
+area E Garage
+area F Bathroom
+kind b sit bed
+kind r sit rug
+kind g sit long sofa
+kind e sit armchair
+kind 4 block snow pile
+kind k block kitchen worktop
 kind a sit car
 kind z sit bathtub
-kind 6 block washstand
-kind 4 block snow pile
-kind d sit sofa
-kind e sit armchair
-kind n block corner counter
 grid Grandma's_House 7 7
-F.. F.. D.. D.. D.. B.. B..
-F.. Fn5 Fn5 D4. B.. B.. Ba2
-C.. F.. Fn5 F.. F.. F.. Ba2
-C.. C.. C.. C.. A.. E.. Ed4
-C.. C.. Cz3 C.. A.. E.. Ed4
-C.. C.. Cz3 C.. Aw1 Aw1 Ee.
-C.. C.. C.. C6. C.. C6. E..
-person V Vixen f scarf
-person N Noel m hat
-person J Juniper f hat
-person M Mrs_Claus f glasses
+E.. E.. E.. Ea4 F.. F.. Fz5
+B.. B.. E.. Ea4 E.. F.. Fz5
+C4. B.. E.. E.. A.. A.. A..
+C.. B.. B.. B.. A.. A.. Ar.
+C.. B.. B.. D.. A.. A.. Ab1
+C.. Be. B.. D.. D.. A.. Ab1
+Bg2 Bg2 Bg2 Dk3 Dk3 D.. D..
+open Grandma's_House 7 1 N door
+open Grandma's_House 3 5 N door
+open Grandma's_House 4 5 W door
+open Grandma's_House 6 6 S door
+person F Frosty m
 person T Tinsel m hat
-person C Comet m
+person J Juniper f hat,scarf
+person D Dasher m
+person G Ginger m glasses
+person S Santa m
 silent ? Toy_train m
-barred animals VC A C E F off a z d e
-clue V dir J 0 1
-clue N alonewith T
-clue J is row 6
-clue M is in B|F
-clue T is corner
-clue C is beside 4
-clue * count 0 on z
-extra V is col 5
-extra N is line col 6
-extra N is line row z
-extra J is in B|C
-extra M is line row n
-extra M is in D|F
-extra T is in C|E
-solution V=1:2:5 N=1:5:6 J=1:6:1 M=1:3:2 T=1:7:7 C=1:1:4 ?=1:4:3
+barred animals D A B D F off b g e a z
+barred outdoors F A B D E F off a
+clue F offset G -1 *
+clue T is line row 4
+clue J offset S * 1
+clue J is on z
+clue D is front door
+clue G is beside k
+clue S others glasses 1
+extra F is line row b
+extra T is in B|E
+extra G is line col k
+extra S is line row g
+solution F=1:5:1 T=1:3:2 J=1:1:7 D=1:2:5 G=1:6:4 S=1:7:6 ?=1:4:3
 ''',
   '''
 case christmas-hard-046
@@ -24907,55 +24976,56 @@ solution G=1:7:1 M=1:5:7 N=1:6:3 J=1:4:4 T=1:3:5 S=1:1:6 V=1:2:8 ?=1:8:2
 ''',
   '''
 case christmas-hard-049
-title The Silver Sleigh Bell in the Pantry
+title The Silver Sleigh Bell in the Porch
 setting cabin
 lost bell
-area A Kitchen
-area B Bedroom
-area C Pantry
-area D Hall
-area E Parlour
-area F Snowy Yard
-kind o block stove
+area A Hall
+area B Porch
+area C Kitchen
+area D Pantry
+area E Snowy Yard
+area F Bedroom
+kind h block bookcase
+kind c sit chair
+kind j block kitchen worktop
+kind e block crate
+kind y block wardrobe
+kind l block lantern
 kind b sit bed
-kind s block shelf
-kind 2 block clothes rack
-kind a sit armchair
-kind m block hedge
 grid Cabin 7 7
-Ea. E.. E.. D.. D22 D.. D..
-Bb1 E.. E.. D.. D22 F.. F..
-Bb1 B.. F.. F.. F.. F.. Ao.
-B.. B.. F.. F.. F.. Fm4 A..
-B.. F.. F.. F.. F.. Fm4 C..
-B.. F.. Fm3 Fm3 F.. F.. C..
-B.. F.. F.. Fm3 C.. C.. Cs.
-open Cabin 3 7 W door
-open Cabin 4 7 S door
-open Cabin 5 7 W door
-person M Mrs_Claus f glasses
-person P Pebble f hat
+E.. C.. C.. C.. C.. C.. F..
+E.. Cc. C.. Cj2 Cj2 F.. F..
+E.. E.. El. Cc. C.. F.. F..
+Ah1 Ah1 A.. D.. C.. B.. Fb4
+A.. A.. D.. D.. B.. B.. Fb4
+D.. Dy3 D.. D.. Bc. B.. B..
+De. Dy3 D.. D.. Bc. B.. B..
+open Cabin 3 7 E window
+open Cabin 5 1 W window
+open Cabin 6 1 W window
+person C Comet m hat
+person P Pebble f
 person D Dasher m
+person J Juniper f hat
 person T Tinsel m
-person J Juniper f hat,scarf
-person S Santa m
+person N Noel m
 silent ? Bell m
-barred animals D A B C D E off b a
-clue M is front door
-clue P dir S -1 -1
-clue D is col 5
-clue T is row 1
-clue J is col 2
-clue S is not in F
-clue * group hat beside m
-extra M is line row m
-extra P is line col m
-extra P is in F
-extra T is in E
-extra T is areacorner
-extra J is in D|F
-extra S is col 6
-solution M=1:4:7 P=1:5:4 D=1:3:5 T=1:1:1 J=1:6:2 S=1:7:6 ?=1:2:3
+barred animals CD A C D F off c b
+clue C dir N 1 1
+clue C is line col b
+clue C is row 6
+clue P is in F
+clue D others m 0
+clue J is front window
+clue T is line row h
+clue N diag J
+extra P is col 6
+extra D is in D|E
+extra J is in A|F
+extra T is line col j
+extra N is line col c
+extra N is in C|F
+solution C=1:6:7 P=1:2:6 D=1:3:2 J=1:5:1 T=1:4:4 N=1:1:5 ?=1:7:3
 ''',
   '''
 case christmas-hard-050
@@ -25596,62 +25666,62 @@ solution M=1:3:3 S=1:5:4 F=1:1:5 P=1:4:2 J=1:8:8 V=1:2:6 G=1:6:1 ?=1:7:7
 ''',
   '''
 case christmas-hard-061
-title The Missing Stocking in the Hall
+title The Missing Stocking in the Kitchen
 setting cabin
 lost stocking
-area A Snowy Yard
-area B Hall
-area C Porch
-area D Kitchen
-area E Pantry
-area F Bedroom
-area G Parlour
-kind 7 sit sledge
-kind 8 block bookshelf
-kind n block snow pile
+area A Parlour
+area B Porch
+area C Hall
+area D Pantry
+area E Bedroom
+area F Kitchen
+area G Snowy Yard
+kind x block fir tree
+kind 5 sit corner bench
 kind c sit chair
-kind j block kitchen worktop
-kind k block barrel
+kind h block bookcase
 kind e block crate
 kind b sit bed
-kind x block fir tree
+kind r sit rug
+kind o block stove
+kind d block long table
+kind m block hedge
 grid Cabin 8 8
-D.. D.. D.. C.. C.. C.. C.. C..
-A7. A.. D.. C.. C.. C.. Cn. G..
-D.. Dj1 Dj1 C.. Cc. Cn. C.. G..
-D.. D.. D.. D.. C.. C.. Cc. G..
-Ek. Dj2 Dj2 E.. C.. F.. Gx. G..
-E.. E.. Ee. E.. C.. F.. Fb3 G..
-E.. E.. E.. Ek. E.. F.. Fb3 G..
-B8. B.. B.. B.. B.. F.. F.. G..
-person G Ginger m
-person F Frosty m hat
-person B Blitzen m hat
+C.. C.. C.. Cx. E.. Eb4 Eb4 E..
+Ch2 Ch2 C.. C.. E.. E.. E.. Er.
+Bc. B.. B.. B.. E.. E.. E.. E..
+B.. B.. B.. E.. E.. E.. Eb3 Eb3
+F.. B.. B.. B51 E.. De. D.. Ax.
+F.. B.. B51 B51 D.. D.. D.. A..
+F.. Fo. Fc. D.. De. G.. Gm6 G..
+F.. F.. Fd5 Fd5 F.. G.. Gm6 G..
+person D Dasher m scarf
+person M Mrs_Claus f scarf
+person S Santa m scarf
+person T Tinsel m glasses,scarf
+person P Pebble f glasses
 person J Juniper f
-person N Noel m hat,scarf
-person D Dasher m hat,glasses
-person T Tinsel m hat,glasses,scarf
+person F Frosty m hat
 silent ? Stocking m
-barred animals BD B D E F G off 7 c b
-barred outdoors F B D E F G
-clue G notwith D
-clue F is not in D
-clue B is row 3
-clue J only beside k
-clue N dir G 1 0
-clue D others hat 3
-clue D offset G -3 *
-clue D is areacorner
-clue T dir G 0 -1
-clue T is line row x
-extra G is in F|G
-extra G is col 8
-extra F is in C|E
-extra J is row 6
-extra N is in B
-extra N is line col j
-extra T is in C|F
-solution G=1:4:8 F=1:2:6 B=1:3:7 J=1:6:1 N=1:8:3 D=1:1:4 T=1:5:5 ?=1:7:2
+barred animals D A C D E F off 5 c b
+barred outdoors F A C D E F
+clue D notwith J
+clue M offset F 1 *
+clue M others any 1
+clue S diag M
+clue S is line row m
+clue T is row 5
+clue P is line row r
+clue J is line col o
+clue F only on 5
+extra D is beside c
+extra M is in C|D
+extra S is in F|G
+extra T is in D|E
+extra P is line col e
+extra J is line row b
+extra F is row 6
+solution D=1:4:1 M=1:7:4 S=1:8:5 T=1:5:7 P=1:2:6 J=1:1:2 F=1:6:3 ?=1:3:8
 ''',
   '''
 case christmas-hard-062
@@ -26076,60 +26146,55 @@ case christmas-hard-069
 title The Little Candy Cane in the Kitchen
 setting grandma
 lost candy_cane
-area A Living Room
-area B Garage
-area C Kitchen
-area D Hall
+area A Bathroom
+area B Bedroom
+area C Garage
+area D Living Room
 area E Snowy Garden
-area F Bathroom
-area G Bedroom
-kind d sit sofa
-kind r sit rug
-kind a sit car
-kind 8 sit sledge
-kind k block kitchen worktop
-kind n block corner counter
-kind q block bookshelf
-kind j block fence
+area F Hall
+area G Kitchen
 kind z sit bathtub
 kind b sit bed
+kind c sit chair
+kind a sit car
+kind d sit sofa
+kind e sit armchair
+kind r sit rug
+kind q block bookshelf
+kind n block corner counter
 grid Grandma's_House 8 8
-B.. B.. B.. B.. Ba2 B.. D.. D..
-B8. B.. B.. B8. Ba2 B.. Dq. D..
-Fz6 Fz6 F.. B.. B.. B.. A.. A..
-F.. F.. F.. Gb7 Gb7 G.. A.. Ad1
-Ej5 Ej5 Ej5 E.. E.. G.. Ar. Ad1
-E.. E.. Cn4 Cn4 C.. C.. C.. C..
-E.. E.. C.. Cn4 C.. Ck3 C.. C..
-E.. E.. C.. C.. C.. Ck3 C.. C..
-person M Mrs_Claus f scarf
-person N Noel m hat,glasses
-person P Pebble f hat,glasses
-person T Tinsel m scarf
-person F Frosty m hat,glasses
-person S Santa m glasses
-person J Juniper f hat
+Fq. F.. C.. Ec. E.. Ec. Az1 Az1
+F.. Ca3 Ca3 C.. Bc. E.. A.. A..
+B.. B.. B.. Bb2 Bb2 E.. G.. G..
+B.. B.. B.. B.. E.. E.. Gn6 Gn6
+B.. Dd4 Bc. D.. D.. D.. D.. Gn6
+De. Dd4 D.. D.. D.. G.. G.. G..
+D.. D.. D.. D.. D.. Dr. De. Dd5
+Dr. D.. D.. D.. D.. D.. D.. Dd5
+person J Juniper f glasses
+person D Dasher m hat
+person V Vixen f
+person G Ginger m hat
+person T Tinsel m glasses
+person P Pebble f glasses
+person C Comet m glasses,scarf
 silent ? Candy_cane m
-barred outdoors F A B C D F G off a
-clue M dir N 1 0
-clue N is in C|G
-clue P offset M -2 *
-clue T is on 8
-clue F is not in A
-clue S is line row j
-clue J alonewith S
-clue * group hat not border
-clue * count 1 on a
-extra M is in C|F
-extra M is in C|E
-extra N is on b
-extra P is beside k
-extra P is line row n
-extra F is line col z
-extra S is in A
-extra J is in A|G
-extra J is in A|E
-solution M=1:8:3 N=1:4:4 P=1:6:6 T=1:2:1 F=1:7:2 S=1:5:8 J=1:3:7 ?=1:1:5
+barred animals DVC A B D F G off z b c a d e
+clue J offset C 3 *
+clue J is col 1
+clue D is in C|G
+clue V dir P -1 1
+clue V dir C 1 1
+clue G is in G
+clue T only beside d
+clue P others f 0
+clue C only beside c
+extra J is in B|G
+extra G is border
+extra T only on e
+extra P is in B|D
+extra P is in D|F
+solution J=1:4:1 D=1:2:4 V=1:3:6 G=1:6:8 T=1:7:7 P=1:8:2 C=1:1:5 ?=1:5:3
 ''',
   '''
 case christmas-hard-070
@@ -26299,59 +26364,57 @@ case christmas-hard-073
 title The Homemade Toy Drum in the Pantry
 setting cabin
 lost toy_drum
-area A Hall
-area B Snowy Yard
-area C Kitchen
-area D Porch
-area E Parlour
+area A Kitchen
+area B Hall
+area C Parlour
+area D Pantry
+area E Snowy Yard
 area F Bedroom
-area G Pantry
-kind v sit long bench
-kind n block snow pile
-kind j block kitchen worktop
-kind l block lantern
-kind a sit armchair
+area G Porch
+kind o block stove
+kind 8 block bookshelf
+kind x block fir tree
+kind k block barrel
+kind m block hedge
 kind b sit bed
-kind r sit rug
-kind e block crate
+kind l block lantern
+kind n block snow pile
 grid Cabin 8 8
-F.. F.. F.. B.. Bn. A.. A.. A..
-Fr. Fb4 Fb4 Cj2 Cj2 A.. A.. Av1
-F.. F.. F.. C.. C.. A.. A.. Av1
-F.. Fr. G.. E.. E.. D.. D.. Av1
-G.. G.. G.. Ea. E.. D.. D.. D..
-G.. G.. G.. G.. E.. D.. Dl. D..
-G.. G.. Ge. Ge. D.. D.. D.. D..
-G.. G.. Dv3 Dv3 Dv3 D.. D.. Dl.
-person F Frosty m hat,glasses,scarf
-person T Tinsel m glasses
-person P Pebble f hat
-person B Blitzen m hat,glasses
-person N Noel m hat,glasses,scarf
+B.. B.. B.. B8. B.. D.. D.. Dk.
+G.. G.. G.. G.. G.. C.. C.. C..
+G.. G.. G.. G.. C.. C.. C.. C..
+G.. G.. G.. Gl. G.. E.. A.. Cx.
+G.. G.. Gn. Gl. Gn. E.. A.. A..
+F.. F.. E.. E.. E.. E.. A.. A..
+F.. F.. E.. E.. E.. E.. Em1 A..
+F.. F.. Fb2 Fb2 E.. Em1 Em1 Ao.
+person M Mrs_Claus f hat
+person F Frosty m scarf
+person D Dasher m hat,glasses
+person T Tinsel m glasses,scarf
+person C Comet m glasses
 person V Vixen f scarf
-person C Comet m hat
+person G Ginger m glasses
 silent ? Toy_drum m
-barred animals BVC A C E F G off v a b
-barred outdoors F A C E F G
-clue F is row 8
-clue T offset C * 2
-clue T is row 2
-clue P offset T 1 *
-clue P is beside b
-clue B is line row e
-clue N is in D|E
-clue V dir N 1 1
-clue C others any 3
-extra F is line col e
-extra T is in A|G
-extra P is row 3
-extra B is not border
-extra N is row 4
-extra N is in A|E
-extra V is beside l
-extra V is line col l
-extra C is in A|D
-solution F=1:8:3 T=1:2:8 P=1:3:2 B=1:7:5 N=1:4:4 V=1:5:7 C=1:6:6 ?=1:1:1
+barred animals DCV A B C D F off b
+barred outdoors F A B C D F
+clue M is line row n
+clue F is line row o
+clue D others glasses 1
+clue T is not in D
+clue C others m 0
+clue V only beside l
+clue V offset C * 2
+clue G is row 6
+clue * group f not border
+extra M is line col m
+extra D is col 6
+extra T is in B
+extra T is areacorner
+extra C is in C|G
+extra V is line col b
+extra G is in B|E
+solution M=1:5:7 F=1:8:5 D=1:4:6 T=1:1:1 C=1:2:2 V=1:3:4 G=1:6:3 ?=1:7:8
 ''',
   '''
 case book-christmas-08-80
@@ -26774,62 +26837,59 @@ solution G=1:6:4 T=1:5:5 F=1:8:3 C=1:3:6 J=1:1:1 M=1:7:2 D=1:4:7 ?=1:2:8
 ''',
   '''
 case christmas-hard-081
-title The Shiny Toy Train in the Snowy Garden
+title The Shiny Toy Train in the Living Room
 setting grandma
 lost toy_train
-area A Snowy Garden
-area B Living Room
-area C Bedroom
+area A Bedroom
+area B Kitchen
+area C Snowy Garden
 area D Garage
-area E Kitchen
+area E Bathroom
 area F Hall
-area G Bathroom
-kind 3 block pine tree
-kind h block hedge
-kind c sit chair
-kind 4 block snow pile
+area G Living Room
+kind b sit bed
+kind r sit rug
+kind k block kitchen worktop
+kind 8 sit sledge
+kind a sit car
+kind 5 block crate
+kind z sit bathtub
+kind w block wardrobe
 kind d sit sofa
 kind e sit armchair
-kind b sit bed
-kind a sit car
-kind k block kitchen worktop
-kind p block plant
-kind z sit bathtub
 grid Grandma's_House 8 8
-Bd2 Bd2 Be. B.. A.. A4. A.. Ah1
-C.. Cb3 B.. B.. A.. A.. Ah1 Ah1
-C.. Cb3 C.. B.. A.. A.. D.. D..
-C.. C.. A.. A.. A.. D.. Da4 D..
-E.. Ek5 A.. A.. A.. D.. Da4 D..
-E.. Ek5 A.. A3. G.. F.. F.. Fp.
-E.. A.. A.. G.. G.. Gz6 F.. F..
-E.. A.. Ac. G.. G.. Gz6 F.. F..
+D.. D.. D.. D.. F.. F.. F.. G..
+D.. D.. D5. D.. F.. Fw5 Fw5 Ge.
+D.. Da3 Da3 A.. G.. G.. G.. Gd6
+A.. A.. Ab1 Ab1 G.. G.. G.. Gd6
+A.. A.. A.. Ar. G.. G.. G.. G..
+Ez4 E.. A.. A.. C.. C.. G.. G..
+Ez4 E.. B.. B.. Bk2 C.. C8. G..
+E.. B.. B.. B.. Bk2 C.. C8. Ge.
+person N Noel m hat
+person T Tinsel m hat,glasses
 person P Pebble f glasses
-person J Juniper f hat,scarf
-person N Noel m glasses
+person M Mrs_Claus f hat
 person B Blitzen m hat,scarf
-person V Vixen f glasses
-person D Dasher m glasses
-person G Ginger m hat,glasses
+person F Frosty m hat
+person D Dasher m
 silent ? Toy_train m
-barred animals BVD B C E F G off c d e b a z
-clue P offset G 2 *
-clue P is beside b
-clue J is line col 4
-clue N is beside p
-clue B offset V 1 *
-clue V is not in F
-clue D is not in D
-clue G others glasses 2
-clue G is line row b
-extra P is not border
-extra J is in G
-extra B is row 6
-extra V is in A|C
-extra V is line row a
-extra D is col 7
-extra G is in A|B
-solution P=1:4:2 J=1:8:6 N=1:7:8 B=1:6:3 V=1:5:4 D=1:1:7 G=1:2:5 ?=1:3:1
+barred animals BD A B E F G off b 8 a z d e
+barred outdoors F A B D E F G off a
+clue N dir T -1 0
+clue N dir F 0 1
+clue T is on d
+clue P is beside z
+clue M is line col a
+clue B is line col b
+clue F is border
+clue D is line row w
+extra N is line row a
+extra P is col 2
+extra M is in A|B
+extra M is not border
+extra B is areacorner
+solution N=1:3:7 T=1:4:8 P=1:7:2 M=1:5:3 B=1:1:4 F=1:8:6 D=1:2:1 ?=1:6:5
 ''',
   '''
 case christmas-hard-082
@@ -26888,53 +26948,51 @@ case book-christmas-09-88
 title The Curious Wreath in the Bedroom
 setting grandma
 lost wreath
-area A Garage
-area B Hall
+area A Kitchen
+area B Garage
 area C Bathroom
-area D Snowy Garden
-area E Kitchen
+area D Hall
+area E Living Room
 area F Bedroom
+kind k block kitchen worktop
 kind a sit car
-kind i sit long bench
 kind z sit bathtub
-kind 4 block snow pile
-kind n block corner counter
+kind q block bookshelf
+kind g sit long sofa
+kind e sit armchair
+kind 2 block fir tree
 kind b sit bed
 grid Grandma's_House 7 7
-En4 En4 E.. E.. E.. E.. E..
-E.. En4 E.. C.. Cz3 C.. C..
-E.. F.. F.. C.. Cz3 B.. B..
-D4. Fb5 Fb5 B.. B.. B.. B..
-D4. F.. F.. Bi2 Bi2 Bi2 B..
-D.. F.. F.. B.. A.. A.. A..
-D.. D.. F.. A.. A.. Aa1 Aa1
-open Grandma's_House 2 4 N door
-open Grandma's_House 4 1 N door
-open Grandma's_House 7 4 W door
+D.. D.. D.. Dq. F.. E.. E..
+A.. A.. A.. F.. F.. E.. E2.
+Ak1 A.. A.. Fb5 Fb5 E.. E..
+Ak1 A.. F.. F.. F.. E.. Eg4
+C.. C.. Ba2 B.. E.. E.. Eg4
+C.. Cz3 Ba2 B.. B.. E.. Eg4
+C.. Cz3 B.. B.. B.. E.. Ee.
+person G Ginger m hat,glasses
+person M Mrs_Claus f hat,scarf
+person P Pebble f hat
+person S Santa m hat
 person V Vixen f hat
-person P Pebble f
-person N Noel m scarf
-person C Comet m
-person M Mrs_Claus f glasses
-person J Juniper f scarf
+person T Tinsel m hat,scarf
 silent ? Wreath m
-barred animals VC B C E F off a i z b
-clue V is beside 4
-clue P is col 6
-clue N alonewith J
-clue C is front door
-clue M is row 3
-clue J dir P -1 0
-clue * group m border
-clue * count 0 on i
-extra P is line col i
-extra P is in A|B
-extra N is in E
-extra N is line row n
-extra M is in F
-extra J is beside n
-extra J is line col b
-solution V=1:6:1 P=1:4:6 N=1:1:5 C=1:7:4 M=1:3:2 J=1:2:3 ?=1:5:7
+barred animals V A C D E F off a z g e b
+clue G is in C|D
+clue M is line col q
+clue P is row 6
+clue S is line col k
+clue S is in C|F
+clue V others hat 1
+clue V is line col b
+clue T is on g
+clue * count 1 on b
+extra G is in D|E
+extra M is line row k
+extra P is in B|E
+extra P is line row g
+extra S is line row a
+solution G=1:1:2 M=1:3:4 P=1:6:3 S=1:5:1 V=1:7:5 T=1:4:7 ?=1:2:6
 ''',
   '''
 case christmas-hard-084
@@ -26998,60 +27056,58 @@ case christmas-hard-085
 title The Jolly Sleigh Bell in the Parlour
 setting cabin
 lost bell
-area A Kitchen
-area B Snowy Yard
-area C Hall
-area D Parlour
-area E Pantry
-area F Bedroom
-area G Porch
-kind o block stove
-kind m block hedge
-kind v sit long bench
-kind q sit long sofa
+area A Parlour
+area B Kitchen
+area C Porch
+area D Hall
+area E Bedroom
+area F Pantry
+area G Snowy Yard
 kind a sit armchair
-kind k block barrel
-kind 4 block larder shelves
-kind b sit bed
+kind j block kitchen worktop
+kind o block stove
+kind 0 block log pile
 kind c sit chair
-kind l block lantern
+kind 2 block clothes rack
+kind b sit bed
+kind k block barrel
+kind 6 block pine tree
 grid Cabin 8 8
-Fc. F.. Fb5 F.. F.. F.. Ek. E..
-F.. F.. Fb5 F.. F.. A.. E.. E..
-F.. F.. F.. B.. B.. A.. E44 E..
-D.. Dq3 B.. B.. G.. Ao. E44 E..
-D.. Dq3 Bm1 B.. G.. Gl. C.. C..
-Da. Dq3 Bm1 Bm1 G.. G.. C.. C..
-D.. D.. B.. G.. G.. Cv2 Cv2 Cv2
-D.. D.. D.. Gl. G.. C.. C.. C..
-person C Comet m hat,scarf
-person B Blitzen m
+E.. E.. E.. E.. E.. A.. A.. A..
+E.. Eb4 Eb4 E.. Aa. Aa. A.. D..
+G.. G05 G6. E.. D.. D.. D.. D..
+G.. G05 G.. D23 D23 Fk. F.. F..
+B.. G05 G.. G.. C.. C.. Cc. C..
+Bj1 Bj1 G.. G.. C.. C.. C.. C02
+B.. B.. B.. G.. C.. C.. C.. C02
+B.. B.. Bo. C.. C.. C.. C.. C02
+person V Vixen f
+person D Dasher m hat
+person G Ginger m glasses,scarf
 person J Juniper f hat
-person V Vixen f glasses,scarf
-person F Frosty m
-person G Ginger m hat
-person P Pebble f glasses,scarf
+person C Comet m hat,scarf
+person B Blitzen m glasses
+person M Mrs_Claus f hat
 silent ? Bell m
-barred animals CBV A C D E F off v q a b c
-barred outdoors F A C D E F
-clue C dir B -1 1
-clue B offset F * -3
-clue J dir P -1 -1
-clue J is line col a
-clue V is row 3
-clue F notwith C
-clue G only beside v
-clue G is line col k
-clue P is not in E
-clue * count 0 on c
-extra C is line col m
-extra C is in B|E
-extra B is col 3
-extra J is in A|F
-extra F is line col v
-extra P is in B|C
-extra P is line row l
-solution C=1:4:4 B=1:7:3 J=1:2:1 V=1:3:5 F=1:6:6 G=1:8:7 P=1:5:8 ?=1:1:2
+barred animals VDCB A B D E F off a c b
+clue V alonewith D
+clue D diag V
+clue D only beside 0
+clue G dir M 1 1
+clue G is in B|F
+clue J is line row 0
+clue C is row 7
+clue C is line col k
+clue B dir G 0 1
+clue M is in E|F
+extra V is in A|G
+extra D is line col 6
+extra G is in B|G
+extra J is in D|G
+extra J is line row 6
+extra B is in B|C
+extra M is row 1
+solution V=1:5:4 D=1:4:3 G=1:8:2 J=1:3:7 C=1:7:6 B=1:6:5 M=1:1:1 ?=1:2:8
 ''',
   '''
 case christmas-hard-086
@@ -27411,119 +27467,122 @@ case book-christmas-09-89
 title The Curious Toy Train in the Bedroom
 setting grandma
 lost toy_train
-area A Garage
+area A Bedroom
 area B Hall
-area C Bedroom
-area D Bathroom
+area C Garage
+area D Kitchen
 area E Living Room
-area F Snowy Garden
-area G Kitchen
-kind a sit car
-kind q block bookshelf
+area F Bathroom
+area G Snowy Garden
 kind b sit bed
-kind z sit bathtub
-kind f sit corner sofa
+kind c sit chair
+kind r sit rug
+kind a sit car
+kind 8 sit sledge
+kind k block kitchen worktop
+kind g sit long sofa
 kind e sit armchair
-kind l block long table
-kind m block fireplace
-kind 3 block pine tree
-kind n block corner counter
+kind z sit bathtub
+kind 4 block snow pile
 grid Grandma's_House 8 8
-F.. F.. B.. A.. A.. A.. A.. A..
-F.. F3. B.. Bq. Bq. B.. Aa1 Aa1
-F.. E.. E.. E.. C.. C.. A.. G..
-F3. El5 Em. E.. Cb2 C.. Gn6 Gn6
-Ef4 El5 E.. E.. Cb2 C.. Gn6 G..
-Ef4 Ef4 Ee. E.. C.. Dz3 Dz3 G..
-E.. E.. E.. C.. C.. D.. D.. G..
-E.. E.. E.. E.. D.. D.. D.. G..
-person G Ginger m glasses
-person B Blitzen m
-person P Pebble f scarf
+A.. A.. A.. A.. Ac. Eg4 F.. Fz5
+A.. A.. Ab1 Ab1 A.. Eg4 Ee. Fz5
+C.. C.. C.. C.. E.. Eg4 F.. F..
+Ca2 Ca2 C.. C.. E.. G.. G.. G..
+C.. C.. C8. E.. E.. G.. G4. G..
+Dk3 D.. D.. E.. G4. G.. B.. B..
+Dk3 D.. D.. E.. E.. E.. Br. B..
+D.. D.. D.. E.. E.. E.. B.. Br.
+person G Ginger m
+person F Frosty m glasses,scarf
+person V Vixen f scarf
+person B Blitzen m hat
 person J Juniper f hat
-person V Vixen f glasses
-person T Tinsel m hat
-person C Comet m hat,glasses
+person S Santa m
+person M Mrs_Claus f hat
 silent ? Toy_train m
-barred animals BVC B C D E G off a b z f e
-clue G is in B|G
-clue B dir G -1 -1
-clue P notwith T
-clue J is in E
-clue J is not beside l
-clue V offset C * -3
-clue T is row 7
-clue T is in A|D
-clue C offset G -3 *
-extra G is line row f
-extra B is beside 3
-extra B is col 1
-extra P is in C|E
-extra P is in C|G
-extra J is border
-extra V is areacorner
-extra C is beside a
-extra C is line col z
-solution G=1:6:8 B=1:2:1 P=1:4:5 J=1:8:2 V=1:1:4 T=1:7:6 C=1:3:7 ?=1:5:3
+barred animals VB A B D E F off b c a 8 g e z
+barred outdoors F A B C D E F off a
+clue G dir F 1 -1
+clue F is line col e
+clue V dir J 1 -1
+clue V is col 2
+clue B is areacorner
+clue B alonewith F
+clue J is in A|D
+clue S is beside c
+clue S is row 1
+clue M is line row 4
+extra G is col 6
+extra G is in B|E
+extra B is in E|G
+extra J is line row e
+extra J is beside b
+extra M is in D|F
+solution G=1:7:6 F=1:4:7 V=1:3:2 B=1:5:8 J=1:2:5 S=1:1:4 M=1:6:3 ?=1:8:1
 ''',
   '''
 case christmas-hard-093
 title The Dazzling Star in the Bedroom
 setting grandma
 lost star
-area A Bedroom
+area A Bathroom
 area B Snowy Garden
-area C Living Room
-area D Kitchen
-area E Bathroom
-area F Hall
+area C Bedroom
+area D Hall
+area E Living Room
+area F Kitchen
 area G Garage
-kind b sit bed
-kind 3 block pine tree
-kind g sit long sofa
-kind e sit armchair
-kind n block corner counter
-kind t block table
-kind c sit chair
 kind z sit bathtub
-kind p block plant
+kind 3 block pine tree
+kind b sit bed
+kind c sit chair
 kind q block bookshelf
+kind f sit corner sofa
+kind e sit armchair
+kind k block kitchen worktop
 kind a sit car
+kind 8 sit sledge
 grid Grandma's_House 8 8
-E.. E.. E.. G.. G.. Ga5 A.. Ab1
-C.. Ez4 Ez4 G.. G.. Ga5 A.. Ab1
-C.. C.. E.. G.. G.. G.. B3. A..
-C.. C.. E.. Ep. F.. B.. B.. B..
-Ce. C.. E.. E.. F.. Fq. F.. F..
-Cg2 C.. E.. Ep. E.. D.. D.. F..
-Cg2 C.. D.. D.. Dn3 D.. D.. Fq.
-Cg2 C.. C.. Dn3 Dn3 D.. Dc. Dt.
-person C Comet m hat,glasses
-person P Pebble f
-person F Frosty m scarf
-person V Vixen f glasses,scarf
+E.. E.. E.. E.. F.. F.. F.. F..
+E.. E.. E.. E.. Fk4 Fk4 E.. Ef3
+Az1 A.. E.. E.. E.. Ee. Ef3 Ef3
+Az1 A.. E.. E.. B3. B.. B.. B3.
+A.. G.. G.. G.. B.. B.. B.. B..
+D.. G.. G.. G.. B.. B.. C.. Cb2
+Dq. G.. Ga5 Ga5 C.. C.. C.. Cb2
+D.. G.. G.. G8. C.. C.. Cc. C..
+open Grandma's_House 5 1 S door
+open Grandma's_House 5 5 W door
+open Grandma's_House 5 7 S door
+open Grandma's_House 7 5 W door
+person N Noel m hat,scarf
+person D Dasher m hat,glasses
 person G Ginger m hat,scarf
-person J Juniper f hat
-person B Blitzen m hat
+person P Pebble f hat,scarf
+person F Frosty m
+person S Santa m
+person T Tinsel m hat
 silent ? Star m
-barred animals CVB A C D E F off b g e c z a
+barred animals D A C D E F off z b c f e a 8
 barred outdoors F A C D E F G off a
-clue C offset B -1 *
-clue P offset C * -1
-clue P is line row g
-clue F is not beside n
-clue V is line row a
-clue G is areacorner
-clue J diag C
-clue J is line row p
-clue B is not in D
-extra C is in G
-extra P is in C|D
-extra G is line row n
-extra G is in C|E
-extra J is line col q
-extra B is in A|G
-solution C=1:2:4 P=1:7:3 F=1:4:7 V=1:1:5 G=1:8:1 J=1:6:8 B=1:3:6 ?=1:5:2
+clue N others glasses 1
+clue N is not beside a
+clue D dir N 1 0
+clue G alone
+clue P dir F 0 1
+clue P is line row q
+clue P is line col 3
+clue F is front door
+clue S is on f
+clue T is beside k
+extra N is in F|G
+extra D is line row c
+extra D is beside a
+extra G is in A
+extra F is line col k
+extra S is line row z
+solution N=1:6:2 D=1:8:3 G=1:4:1 P=1:7:8 F=1:5:5 S=1:3:7 T=1:1:6 ?=1:2:4
 ''',
   '''
 case christmas-hard-094
@@ -27935,56 +27994,55 @@ case book-christmas-09-90
 title The Curious Toy Drum in the Garage
 setting grandma
 lost toy_drum
-area A Bedroom
+area A Bathroom
 area B Snowy Garden
-area C Bathroom
-area D Kitchen
-area E Hall
-area F Living Room
+area C Kitchen
+area D Hall
+area E Living Room
+area F Bedroom
 area G Garage
-kind b sit bed
-kind h block hedge
 kind z sit bathtub
-kind p block plant
+kind 8 sit sledge
 kind k block kitchen worktop
-kind u sit long rug
-kind d sit sofa
+kind s block shelf
+kind p block plant
+kind g sit long sofa
 kind e sit armchair
+kind b sit bed
 kind a sit car
 grid Grandma's_House 8 8
-E.. Ep. Ab1 Ab1 A.. G.. Ga7 Ga7
-Eu5 E.. E.. A.. A.. A.. D.. G..
-Eu5 E.. E.. A.. Dk4 Dk4 D.. G..
-Eu5 E.. E.. D.. D.. D.. C.. G..
-E.. E.. E.. Fd6 C.. C.. C.. G..
-E.. E.. F.. Fd6 C.. Cz3 Cz3 Cp.
-E.. E.. F.. Fe. F.. C.. C.. C..
-B.. Bh2 Bh2 B.. F.. F.. C.. Cp.
+E.. E.. Az1 Az1 A.. G.. G.. G..
+E.. E.. E.. A.. A.. A.. D.. G..
+Ee. E.. E.. A.. Dp. D.. Dp. Ga5
+Eg3 Eg3 Eg3 D.. D.. D.. Cs. Ga5
+E.. E.. E.. F.. C.. C.. C.. G..
+E.. E.. F.. F.. C.. C.. C.. C..
+E.. E.. F.. Fb4 Fb4 Ck2 Ck2 Cs.
+B.. B.. B8. B.. F.. F.. C.. C..
+person N Noel m
 person B Blitzen m hat
-person C Comet m hat,scarf
-person F Frosty m hat,glasses,scarf
+person P Pebble f hat,scarf
+person C Comet m hat,glasses,scarf
 person S Santa m scarf
-person J Juniper f
 person T Tinsel m
-person M Mrs_Claus f hat,glasses,scarf
+person G Ginger m
 silent ? Toy_drum m
-barred animals BC A C D E F off b z d e a
-barred outdoors F A C D E F G off a
-clue B others hat 1
-clue C is line row d
-clue F offset M 2 *
-clue S is line col u
-clue J is beside k
-clue T is in A|G
-clue M dir B 1 0
-extra B is line col z
-extra S is in C|E
-extra S is areacorner
-extra T is in A|B
-extra T is line col k
-extra M is in E|F
-extra M is in C|F
-solution B=1:1:6 C=1:5:8 F=1:8:4 S=1:7:1 J=1:3:7 T=1:2:5 M=1:6:3 ?=1:4:2
+barred animals BC A C D E F off z 8 g e b a
+clue N only beside b
+clue B is line col k
+clue P is col 7
+clue C offset N * 1
+clue S is not border
+clue S others m 1
+clue T is on e
+clue T notwith S
+clue G offset N -1 *
+extra N is line col z
+extra P is areacorner
+extra C is beside 8
+extra S is in C|G
+extra G is beside s
+solution N=1:7:3 B=1:1:6 P=1:2:7 C=1:8:4 S=1:5:5 T=1:3:1 G=1:6:8 ?=1:4:2
 ''',
   '''
 case christmas-hard-102
@@ -28156,55 +28214,56 @@ case christmas-hard-105
 title The Peculiar Candy Cane in the Bedroom
 setting grandma
 lost candy_cane
-area A Snowy Garden
-area B Kitchen
-area C Living Room
+area A Kitchen
+area B Garage
+area C Snowy Garden
 area D Bedroom
-area E Hall
-area F Bathroom
-kind 3 block pine tree
-kind k block kitchen worktop
-kind d sit sofa
-kind r sit rug
+area E Bathroom
+area F Hall
+kind n block corner counter
+kind a sit car
+kind 8 sit sledge
 kind b sit bed
-kind u sit long rug
 kind z sit bathtub
+kind r sit rug
 grid Downstairs 4 4
-C.. C.. Cr. Cd2
-A3. C.. C.. Cd2
-A.. A.. A.. Bk1
-A.. B.. B.. Bk1
+A.. C.. C8. C..
+A.. An1 An1 A..
+A.. An1 B.. B..
+A.. B.. Ba2 Ba2
 grid Upstairs 4 4
-D.. E.. E.. E..
-D.. Eu4 Eu4 Eu4
-Db3 E.. F.. E..
-Db3 F.. Fz5 Fz5
-person M Mrs_Claus f
-person F Frosty m
-person T Tinsel m
-person J Juniper f
-person P Pebble f
+F.. F.. F.. Fr.
+D.. D.. D.. Db3
+D.. E.. E.. Db3
+E.. E.. Ez4 Ez4
 person N Noel m
-person V Vixen f
+person J Juniper f
+person T Tinsel m
+person F Frosty m
+person M Mrs_Claus f
+person G Ginger m
+person B Blitzen m
 silent ? Candy_cane m
-barred animals V B C D E F off d b z
-barred outdoors F B C D E F
-clue M is areacorner
-clue F notwith T
-clue T dir P 1 1
-clue J is line row z
-clue J only beside z
-clue P only on r
-clue N offset M 1 *
-clue V is line col 3
-extra M is in D|E
-extra M is in B|D
-extra F is row 3
-extra T is row 2
-extra T is in C|D
-extra N only on u
-extra N is line col z
-solution M=2:1:1 F=1:3:2 T=1:2:4 J=2:4:2 P=1:1:3 N=2:2:3 V=1:4:1 ?=2:3:4
+barred animals B A D E F off a 8 b z
+barred outdoors F A B D E F off a
+clue N is row 3
+clue J offset T 1 *
+clue T is not on a
+clue F notwith J
+clue M only beside z
+clue G with M
+clue B is beside a
+clue * count 1 on r
+extra N is line row n
+extra N is border
+extra J is in B|D
+extra J is in A|D
+extra T is in F
+extra T is areacorner
+extra G is col 1
+extra G is in D|E
+extra B is line col n
+solution N=1:3:1 J=2:2:2 T=2:1:4 F=1:1:3 M=2:3:3 G=2:4:1 B=1:4:2 ?=1:2:4
 ''',
   '''
 case christmas-hard-106
@@ -28805,57 +28864,56 @@ solution G=1:4:3 B=2:4:3 S=2:2:2 M=1:2:2 T=1:1:4 F=1:3:1 P=2:1:4 ?=2:3:1
 ''',
   '''
 case christmas-hard-117
-title The Lost Wreath in the Kitchen
+title The Lost Wreath in the Living Room
 setting grandma
 lost wreath
-area A Kitchen
-area B Garage
-area C Snowy Garden
-area D Bathroom
+area A Living Room
+area B Snowy Garden
+area C Garage
+area D Hall
 area E Bedroom
-area F Hall
-kind k block kitchen worktop
+area F Bathroom
+kind d sit sofa
+kind r sit rug
+kind 8 sit sledge
 kind a sit car
-kind c sit chair
-kind z sit bathtub
-kind b sit bed
 kind w block wardrobe
+kind b sit bed
+kind z sit bathtub
 grid Downstairs 4 4
-B.. B.. C.. C..
-B.. Ba2 Cc. C..
-B.. Ba2 A.. Ak1
-B.. B.. A.. Ak1
+C.. Ca2 B.. B..
+C.. Ca2 B8. B..
+C.. A.. Ad1 A..
+C.. Ar. Ad1 A..
 grid Upstairs 4 4
+Fz5 Fz5 F.. F..
+D.. Dw3 Dw3 D..
 E.. Eb4 Eb4 E..
-F.. E.. E.. E..
-Fw5 D.. D.. E..
-Fw5 F.. Dz3 Dz3
-person C Comet m
-person M Mrs_Claus f
-person S Santa m
-person F Frosty m
-person P Pebble f
-person N Noel m
+E.. E.. E.. E..
 person G Ginger m
+person V Vixen f
+person B Blitzen m
+person T Tinsel m
+person J Juniper f
+person D Dasher m
+person N Noel m
 silent ? Wreath m
-barred animals C A D E F off a c z b
-barred outdoors F A B D E F off a
-clue C is beside a
-clue M is not in D
-clue S notwith C
-clue F alone
-clue F diag C
-clue P only on b
-clue P others f 1
-clue N dir M -1 0
-clue G is on z
-extra C is col 2
-extra M is col 4
-extra S is beside k
-extra F is beside c
-extra N is in B|F
-extra N is in D|F
-solution C=1:4:2 M=2:3:4 S=1:3:3 F=1:2:4 P=2:1:2 N=2:2:1 G=2:4:3 ?=1:1:1
+barred animals VBD A D E F off d 8 a b z
+clue G samepos N
+clue V others f 0
+clue B dir V 0 -1
+clue T is not beside d
+clue J only beside w
+clue D dir V 1 1
+clue N only on b
+clue * count 1 on z
+extra G is beside r
+extra V is in B|E
+extra B is in C
+extra T is in E|F
+extra T is in A|F
+extra D is line row 8
+solution G=1:3:2 V=1:1:3 B=1:4:1 T=2:1:1 J=2:2:4 D=1:2:4 N=2:3:2 ?=2:4:3
 ''',
   '''
 case book-christmas-10-99
@@ -29027,7 +29085,7 @@ solution B=1:4:2 T=2:1:3 M=2:4:1 N=1:1:1 J=2:2:4 G=2:3:2 F=1:3:4 ?=1:2:3
 ''',
   '''
 case christmas-hard-121
-title The Hidden Sleigh Bell in the Snowy Yard
+title The Hidden Sleigh Bell in the Parlour
 setting cabin
 lost bell
 area A Pantry
@@ -29476,52 +29534,53 @@ setting grandma
 lost present
 area A Snowy Garden
 area B Kitchen
-area C Living Room
-area D Hall
-area E Bathroom
-area F Bedroom
-kind 4 block snow pile
+area C Garage
+area D Bedroom
+area E Hall
+area F Bathroom
+kind 3 block pine tree
 kind k block kitchen worktop
-kind d sit sofa
-kind r sit rug
-kind z sit bathtub
+kind a sit car
 kind b sit bed
+kind c sit chair
+kind o block bookcase
+kind z sit bathtub
 grid Downstairs 4 4
-C.. B.. Bk1 B..
-Cr. C.. Bk1 B..
-Cd2 Cd2 A4. A..
-C.. A.. A.. A..
+C.. C.. C.. C..
+C.. Ca2 Ca2 C..
+B.. Bk1 A.. A3.
+B.. Bk1 A.. A..
 grid Upstairs 4 4
-D.. Ez3 Ez3 E..
-D.. D.. E.. E..
-F.. D.. Dr. E..
-F.. Fb4 Fb4 F..
-person N Noel m
+E.. D.. D.. D..
+Eo4 Db3 Db3 D..
+Eo4 D.. Dc. F..
+E.. Fz5 Fz5 F..
 person P Pebble f
-person D Dasher m
-person J Juniper f
-person T Tinsel m
+person M Mrs_Claus f
+person N Noel m
+person C Comet m
 person B Blitzen m
 person G Ginger m
+person J Juniper f
 silent ? Present m
-barred animals DB B C D E F off d z b
-clue N others f 0
-clue P is not on z
-clue D dir G 1 0
-clue J is in B|E
-clue T is row 2
-clue T others f 2
-clue B offset D -1 *
-clue G is col 1
-extra N is in C|F
-extra N is in E|F
-extra P is in A|E
+barred animals CB B D E F off a b c z
+clue P others any 2
+clue M is not border
+clue N offset G * -1
+clue C is line col 3
+clue B is in C|D
+clue G is on b
+clue J dir B -1 1
 extra P is col 4
-extra J is on z
-extra T is grid Upstairs
-extra B is line row 4
-extra G is in B|C
-solution N=2:4:1 P=2:3:4 D=1:4:3 J=2:1:2 T=2:2:3 B=1:3:4 G=1:1:1 ?=1:2:2
+extra P is in B|D
+extra M is grid Upstairs
+extra N is in B|E
+extra N is in A|E
+extra C is corner
+extra B is areacorner
+extra J is in A|C
+extra J is in C|F
+solution P=2:1:4 M=2:3:3 N=2:4:1 C=1:4:4 B=1:2:1 G=2:2:2 J=1:1:2 ?=1:3:3
 ''',
   '''
 case christmas-hard-130
@@ -29690,59 +29749,58 @@ solution J=2:2:2 N=2:3:4 D=1:3:2 S=2:1:1 T=1:1:1 B=1:4:4 G=2:4:3 ?=1:2:3
 ''',
   '''
 case christmas-hard-133
-title The Secret Snow Globe in the Kitchen
+title The Secret Snow Globe in the Pantry
 setting cabin
 lost snow_globe
-area A Porch
-area B Kitchen
-area C Pantry
+area A Pantry
+area B Porch
+area C Snowy Yard
 area D Bedroom
 area E Hall
 area F Parlour
-kind v sit long bench
-kind o block stove
-kind e block crate
+kind k block barrel
+kind c sit chair
+kind 7 sit sledge
 kind b sit bed
-kind 8 block bookshelf
+kind r sit rug
 kind x block fir tree
 grid Downstairs 4 4
-A.. A.. A.. B..
-Av1 A.. A.. Bo.
-Av1 C.. C.. B..
-Av1 Ce. C.. C..
+C.. A.. A.. A..
+C.. C.. A.. Ak.
+C7. Bc. A.. A..
+B.. B.. B.. B..
 grid Upstairs 4 4
-Db2 E.. E.. Fx.
-Db2 E8. E.. F..
-D.. E.. E.. F..
-D.. D.. E8. F..
-person V Vixen f
+D.. F.. F.. E..
+D.. F.. F.. Er.
+D.. D.. F.. Fx.
+D.. D.. Db1 Db1
 person S Santa m
-person F Frosty m
-person J Juniper f
+person B Blitzen m
+person V Vixen f
 person G Ginger m
 person P Pebble f
 person T Tinsel m
+person N Noel m
 silent ? Snow_globe m
-barred animals V B C D E F off v b
-barred outdoors F B C D E F
-clue V is not beside v
-clue S dir J 1 0
-clue S is in D
-clue F notwith P
-clue J diag S
-clue G offset V 1 *
-clue G alonewith P
-clue P is in C|F
-clue T is in E
-clue T is line row b
-extra S is line row 8
-extra F is col 1
-extra J is in F
-extra G is not border
-extra P is in C
+barred animals BV A D E F off c 7 b
+clue S is in B|D
+clue S is row 2
+clue B dir V 1 1
+clue V is not beside r
+clue G samegrid S
+clue P dir B 1 0
+clue T is not border
+clue N dir G 1 -1
+extra B is col 2
+extra B is areacorner
+extra V is in C|E
+extra G is corner
+extra G is in D|E
 extra P is border
-extra T is areacorner
-solution V=1:2:3 S=2:4:2 F=1:1:1 J=2:2:4 G=1:3:2 P=1:4:4 T=2:1:3 ?=2:3:1
+extra P is in B|E
+extra T is in A
+extra N is line row x
+solution S=2:2:1 B=1:2:2 V=1:1:1 G=2:1:4 P=1:4:4 T=1:3:3 N=2:3:3 ?=2:4:2
 ''',
   '''
 case christmas-hard-134
@@ -30104,48 +30162,47 @@ case christmas-hard-141
 title The Beloved Candy Cane in the Bedroom
 setting grandma
 lost candy_cane
-area A Bathroom
-area B Hall
-area C Kitchen
-area D Living Room
-area E Snowy Garden
-area F Bedroom
-kind z sit bathtub
-kind w block wardrobe
-kind k block kitchen worktop
-kind f sit corner sofa
-kind r sit rug
-kind h block hedge
-kind c sit chair
+area A Bedroom
+area B Snowy Garden
+area C Bathroom
+area D Kitchen
+area E Living Room
+area F Hall
 kind b sit bed
+kind 8 sit sledge
+kind z sit bathtub
+kind k block kitchen worktop
+kind g sit long sofa
+kind r sit rug
+kind m block fireplace
+kind o block bookcase
 grid Grandma's_House 6 8
-C.. A.. E.. Fb6 Fb6 F.. F.. F..
-Ck3 A.. E.. Df4 Df4 D.. F.. F..
-Ck3 A.. E.. Df4 Dr. Bw2 Bw2 B..
-C.. A.. E.. E.. D.. B.. B.. B..
-C.. Az1 E.. Ec. D.. D.. B.. B..
-C.. Az1 A.. Eh5 Eh5 E.. E.. E..
-person S Santa m
-person B Blitzen m hat
-person C Comet m
-person T Tinsel m hat,glasses
+A.. A.. Ab1 B.. B.. B.. B.. C..
+A.. A.. Ab1 Dk3 D.. D.. B.. Cz2
+A.. E.. Eg4 Dk3 D.. D.. B8. Cz2
+E.. E.. Eg4 E.. E.. E.. F.. C..
+E.. E.. Eg4 Er. E.. E.. Fo5 Fo5
+E.. E.. E.. Em. E.. E.. F.. F..
+person T Tinsel m
 person J Juniper f
+person M Mrs_Claus f hat,glasses
+person F Frosty m hat,scarf
+person N Noel m
 silent ? Candy_cane m
-barred animals BC A B C D F off z f c b
-clue S offset J * -1
-clue S is row 5
-clue B with C
-clue C dir B 0 1
-clue C is not beside h
-clue T is not beside r
-clue J is in A|C
-clue * group hat border
-extra S is in C|E
-extra C is line col w
-extra T is in B|D
-extra T is in B|C
-extra J is line row f
-solution S=1:5:1 B=1:1:3 C=1:6:7 T=1:3:8 J=1:2:2 ?=1:4:6
+barred outdoors F A C D E F
+clue T others f 1
+clue J is line row r
+clue J is on g
+clue M is col 6
+clue F offset T * 3
+clue N offset J * 1
+clue * count 1 on 8
+extra T is in E
+extra T is line row m
+extra M is in A|D
+extra N is in B|E
+extra N is in E|F
+solution T=1:6:2 J=1:5:3 M=1:2:6 F=1:1:5 N=1:4:4 ?=1:3:7
 ''',
   '''
 case christmas-hard-142
@@ -31276,52 +31333,51 @@ solution J=1:4:7 F=1:3:1 S=1:2:3 M=1:1:6 N=1:6:8 ?=1:5:4
 ''',
   '''
 case christmas-hard-165
-title The Curious Present in the Garage
+title The Curious Present in the Hall
 setting grandma
 lost present
-area A Hall
-area B Snowy Garden
-area C Living Room
-area D Bathroom
+area A Bathroom
+area B Hall
+area C Snowy Garden
+area D Living Room
 area E Garage
 area F Kitchen
-kind u sit long rug
+kind z sit bathtub
 kind q block bookshelf
 kind 4 block snow pile
-kind c sit chair
-kind d sit sofa
+kind g sit long sofa
 kind e sit armchair
-kind z sit bathtub
 kind a sit car
-kind k block kitchen worktop
+kind n block corner counter
 grid Grandma's_House 6 8
-B.. B.. Bc. B.. B.. B4. Aq. A..
-B4. B.. B.. D.. D.. A.. Au1 A..
-B.. B.. Dz3 Dz3 D.. D.. Au1 A..
-B.. Fk5 F.. Cd2 D.. D.. Au1 A..
-F.. Fk5 F.. Cd2 E.. Ea4 A.. A..
-F.. F.. C.. Ce. E.. Ea4 A.. A..
-person J Juniper f hat,scarf
-person S Santa m
-person G Ginger m hat,glasses
-person F Frosty m
-person C Comet m glasses
+C.. C.. Dg2 De. F.. F.. A.. A..
+C.. C.. Dg2 D.. F.. F.. Az1 Az1
+C4. C.. Dg2 D.. F.. F.. Fn4 Fn4
+C.. D.. D.. D.. D.. D.. Fn4 Bq.
+C.. C.. D.. D.. D.. E.. E.. B..
+C.. C4. C.. D.. E.. Ea3 Ea3 B..
+person T Tinsel m hat
+person F Frosty m scarf
+person D Dasher m
+person V Vixen f glasses,scarf
+person S Santa m hat
 silent ? Present m
-barred animals C A C D F off c d e z a
-barred outdoors F A C D E F off a
-clue J is line row 4
-clue S offset C * 3
-clue S is in A|D
-clue G is in D|E
-clue F dir C -1 -1
-clue C is line row z
-clue * group hat border
-extra J is col 8
-extra S is not border
-extra G is in B|E
-extra G is line col 4
-extra F is beside 4
-solution J=1:2:8 S=1:4:5 G=1:6:6 F=1:1:1 C=1:3:2 ?=1:5:7
+barred animals DV A B D F off z g e a
+barred outdoors F A B D E F off a
+clue T is not on a
+clue F only beside 4
+clue F is col 2
+clue D is in A|E
+clue V offset S * 3
+clue S only beside g
+clue * count 1 on e
+extra T is in A|C
+extra T is areacorner
+extra D is line row 4
+extra V is in D|E
+extra V is row 5
+extra S is line row g
+solution T=1:2:8 F=1:3:2 D=1:6:5 V=1:5:7 S=1:1:4 ?=1:4:6
 ''',
   '''
 case christmas-hard-166
@@ -31472,59 +31528,60 @@ solution T=1:6:6 D=1:2:2 N=1:3:8 C=1:1:1 J=1:4:4 ?=1:5:5
 ''',
   '''
 case christmas-hard-169
-title The Wonderful Candy Cane in the Porch
+title The Wonderful Candy Cane in the Snowy Yard
 setting cabin
 lost candy_cane
-area A Snowy Yard
-area B Pantry
-area C Hall
-area D Parlour
-area E Bedroom
-area F Kitchen
-area G Porch
-kind g sit sleigh
-kind s block shelf
-kind y block wardrobe
-kind h block bookcase
-kind 8 block bookshelf
-kind r sit rug
+area A Bedroom
+area B Kitchen
+area C Porch
+area D Pantry
+area E Parlour
+area F Hall
+area G Snowy Yard
 kind b sit bed
-kind j block kitchen worktop
-kind 0 block log pile
+kind o block stove
 kind l block lantern
+kind e block crate
+kind f block fireplace
+kind q sit long sofa
+kind a sit armchair
+kind 2 block clothes rack
+kind p block fence
+kind 7 sit sledge
 grid Cabin 8 8
-B.. B.. B.. B.. G.. G06 --- ---
-B.. Bs. B.. G.. Gl. G06 G.. ---
-By2 By2 B.. B.. G.. G06 Gl. G..
-B.. B.. B.. D.. C.. G.. G.. F..
-Bs. E.. E.. Dr. C.. G.. G.. F..
-A.. A.. Eb4 Eb4 Ch3 G.. F.. F..
-A.. A.. E.. C8. Ch3 C.. F.. F..
---- Ag1 Ag1 A.. C.. C.. Fj5 Fj5
-person F Frosty m
-person M Mrs_Claus f
-person S Santa m
+--- --- De. F.. E.. Ea. E.. E..
+--- D.. D.. F24 E.. Eq3 Eq3 Eq3
+B.. D.. F.. F24 Cl. C.. E.. E..
+B.. B.. Bo. G.. G.. E.. Ef. E..
+B.. B.. Gp5 Gp5 Gp5 E.. E.. E..
+G.. G.. G.. G.. A.. Ab2 Ab2 A..
+--- G.. G.. G.. A.. A.. A.. A..
+--- --- G7. G.. Ab1 Ab1 A.. A..
+person J Juniper f
+person D Dasher m
+person N Noel m
 person B Blitzen m
-person G Ginger m
-person C Comet m
+person P Pebble f
+person M Mrs_Claus f
 person V Vixen f
 silent ? Candy_cane m
-barred animals BCV B C D E F off g b
-barred outdoors F B C D E F off g
-clue F offset M 1 *
-clue M is beside b
-clue S is in C
-clue B is row 3
-clue G is col 1
-clue C is line row r
-clue V is beside l
-extra F is line col r
-extra F is in A|B
-extra S is col 5
-extra S is not border
-extra G is corner
-extra V is line row s
-solution F=1:8:4 M=1:7:3 S=1:4:5 B=1:3:8 G=1:1:1 C=1:5:6 V=1:2:7 ?=1:6:2
+barred animals DBV A B D E F off b q a 7
+clue J is line col l
+clue D is line col e
+clue N diag B
+clue N is beside q
+clue B is line row 2
+clue P dir M -1 -1
+clue M notwith N
+clue V offset J 1 *
+extra J only beside b
+extra N is line col q
+extra P is in B|D
+extra P is in B|G
+extra M is in B
+extra M is line row p
+extra V is beside 7
+solution J=1:7:5 D=1:6:3 N=1:1:8 B=1:3:6 P=1:4:1 M=1:5:2 V=1:8:4 ?=1:2:7
 ''',
   '''
 case book-christmas-12-117
@@ -31937,62 +31994,55 @@ title The Old Mitten in the Hall
 setting grandma
 lost mitten
 area A Bedroom
-area B Snowy Garden
+area B Hall
 area C Living Room
-area D Hall
-area E Kitchen
-area F Bathroom
-area G Garage
+area D Garage
+area E Bathroom
+area F Kitchen
+area G Snowy Garden
 kind b sit bed
-kind r sit rug
-kind 4 block snow pile
+kind c sit chair
+kind p block plant
 kind d sit sofa
-kind q block bookshelf
-kind k block kitchen worktop
-kind z sit bathtub
+kind e sit armchair
+kind 2 block fir tree
 kind a sit car
-kind 5 block crate
+kind z sit bathtub
+kind k block kitchen worktop
 grid Grandma's_House 8 8
---- Fz4 Fz4 G5. G.. G.. C.. ---
-F.. F.. F.. G.. G.. Ab1 C.. C..
-F.. F.. Ga5 Ga5 G.. Ab1 Cr. Cd2
-G.. G.. G.. G5. A.. A.. A.. Cd2
-G.. G.. G.. G.. A.. A.. A.. A..
-G.. G.. B.. A.. A.. Ar. Dq. D..
-B.. B.. B4. A.. Ar. E.. D.. Ek3
-B.. B4. B.. A.. E.. E.. E.. Ek3
-open Grandma's_House 4 5 W door
-open Grandma's_House 5 8 S door
-open Grandma's_House 6 3 W door
-open Grandma's_House 7 4 W door
-person D Dasher m
-person T Tinsel m
+C.. C.. C.. C.. C.. C.. --- ---
+C.. Ce. C2. C.. C.. C.. Ez4 ---
+C.. Cd2 C.. C.. F.. E.. Ez4 D..
+Gc. Cd2 C.. C.. F.. Fk5 E.. D..
+G.. G.. A.. F.. F.. Fk5 Da3 Da3
+G.. G.. A.. F.. A.. B.. B.. B..
+G.. G.. A.. A.. A.. Ac. B.. Bp.
+G.. Gc. Ab1 Ab1 A.. A.. A.. ---
 person S Santa m
-person G Ginger m
+person F Frosty m
+person V Vixen f
+person D Dasher m
+person J Juniper f
 person M Mrs_Claus f
 person P Pebble f
-person V Vixen f
 silent ? Mitten m
-barred animals DV A C D E F off b d z a
-clue D offset M 3 *
-clue D is corner
-clue T is in A|F
-clue S offset M * -2
-clue G is line row z
-clue M is front door
-clue P is line row k
-clue V offset P * 2
-clue * count 0 on a
-extra T is beside r
-extra T is line row r
-extra S is in A|C
-extra S is in A|B
-extra G is areacorner
-extra M is col 8
-extra P is line col z
-extra V is beside a
-extra V is line col a
-solution D=1:8:1 T=1:6:5 S=1:3:6 G=1:1:7 M=1:5:8 P=1:7:2 V=1:2:4 ?=1:4:3
+barred animals VD A B C E F off b c d e a z
+barred outdoors F A B C D E F off a
+clue S offset V 1 *
+clue F dir J -1 0
+clue V notwith P
+clue D others m 0
+clue J is row 7
+clue J is beside c
+clue M is col 4
+clue P is in E|F
+extra S is in B|F
+extra S is areacorner
+extra V is in F|G
+extra D is in D|F
+extra M is in C
+extra P is line col a
+solution S=1:6:6 F=1:4:1 V=1:5:2 D=1:3:8 J=1:7:5 M=1:1:4 P=1:2:7 ?=1:8:3
 ''',
   '''
 case christmas-hard-178
@@ -32165,60 +32215,61 @@ solution B=1:5:1 N=1:1:5 S=1:3:8 C=1:4:2 P=1:7:4 F=1:6:3 T=1:8:6 ?=1:2:7
 ''',
   '''
 case christmas-hard-181
-title The Forgotten Toy Train in the Pantry
+title The Forgotten Toy Train in the Kitchen
 setting cabin
 lost toy_train
-area A Porch
-area B Bedroom
+area A Parlour
+area B Hall
 area C Snowy Yard
-area D Parlour
-area E Hall
-area F Pantry
-area G Kitchen
-kind c sit chair
-kind b sit bed
+area D Kitchen
+area E Porch
+area F Bedroom
+area G Pantry
+kind x block fir tree
 kind r sit rug
-kind g sit sleigh
-kind 8 block bookshelf
-kind e block crate
-kind w block corner counter
+kind 0 block log pile
+kind o block stove
+kind t block table
+kind c sit chair
+kind n block snow pile
+kind b sit bed
+kind k block barrel
+kind 4 block larder shelves
 grid Cabin 8 8
-E8. E.. E.. F.. G.. G.. G.. G..
-Cg2 C.. Fe. F.. G.. G.. Dr. D..
-Cg2 C.. F.. F.. G.. G.. G.. D..
-C.. C.. Fe. G.. G.. Gw3 Gw3 Ac.
-B.. B.. F.. B.. B.. Gw3 A.. A..
-B.. B.. Br. B.. B.. Gc. A.. A..
-B.. B.. B.. B.. B.. Bb1 Ac. A..
---- B.. B.. B.. B.. Bb1 Br. ---
-person N Noel m
-person B Blitzen m
-person D Dasher m
-person J Juniper f
+--- --- C.. E.. E.. E.. En. En.
+--- C01 C.. F.. F.. E.. E.. E..
+B.. C01 G.. F.. F.. Fb2 E.. D..
+Br. C01 G.. F.. F.. Fb2 F.. D..
+C.. C.. G.. Gk. D.. Do. D.. D..
+C.. Gk. G43 G43 G.. D.. Dc. Dt.
+--- G.. G.. G.. G.. D.. Ax. A..
+--- --- G.. G.. G.. G.. A.. A..
 person V Vixen f
+person F Frosty m
+person C Comet m
+person N Noel m
+person T Tinsel m
+person S Santa m
 person M Mrs_Claus f
-person P Pebble f
 silent ? Toy_train m
-barred animals BDV B D E F G off c b g
-clue N is on b
-clue N only beside r
-clue B is line row w
-clue D others f 0
-clue J alone
-clue V dir P -1 -1
-clue M is in A|B
-clue P is in A|G
-clue P is line col r
-extra B is in B|C
-extra B is border
-extra D is line col c
-extra J is line col e
-extra J is areacorner
-extra V is in C|E
-extra M is in B|D
-extra M is line row b
-extra P is in F|G
-solution N=1:8:6 B=1:4:1 D=1:6:8 J=1:5:3 V=1:2:2 M=1:7:4 P=1:3:7 ?=1:1:5
+barred animals VC A B D F G off c b
+barred outdoors F A B D F G
+clue V is col 6
+clue F others any 1
+clue C is not on r
+clue N alone
+clue T offset F * 2
+clue S is beside x
+clue M is line col c
+clue M offset F 2 *
+clue M is in C|F
+extra F is beside 0
+extra C is in C
+extra N is in B|G
+extra N is corner
+extra T is beside 4
+extra T is line row k
+solution V=1:1:6 F=1:2:3 C=1:5:2 N=1:3:1 T=1:6:5 S=1:7:8 M=1:4:7 ?=1:8:4
 ''',
   '''
 case christmas-hard-182
@@ -32638,62 +32689,61 @@ solution D=1:4:6 F=1:5:2 M=1:6:1 N=1:1:4 S=1:8:5 P=1:3:7 C=1:7:8 ?=1:2:3
 ''',
   '''
 case christmas-hard-189
-title The Treasured Stocking in the Kitchen
+title The Treasured Stocking in the Hall
 setting grandma
 lost stocking
-area A Garage
+area A Living Room
 area B Snowy Garden
 area C Bedroom
-area D Living Room
-area E Bathroom
-area F Hall
-area G Kitchen
-kind a sit car
-kind 8 sit sledge
-kind 4 block snow pile
-kind b sit bed
-kind r sit rug
+area D Kitchen
+area E Hall
+area F Garage
+area G Bathroom
 kind d sit sofa
-kind z sit bathtub
-kind x block clothes rack
-kind w block wardrobe
+kind r sit rug
+kind m block fireplace
+kind c sit chair
+kind b sit bed
 kind n block corner counter
+kind w block wardrobe
+kind a sit car
+kind 5 block crate
+kind z sit bathtub
 grid Grandma's_House 8 8
-Dd3 Dd3 D.. E.. Ez4 A8. --- ---
-B.. Dr. D.. E.. Ez4 A.. A.. ---
-B4. D.. F.. A.. Aa1 Aa1 A.. A8.
-B.. F.. F.. F.. C.. C.. A.. A..
-B.. F.. F.. F.. C.. C.. C.. A..
-G.. G.. G.. Fw6 F.. Cr. C.. C..
-G.. Gn7 Gn7 Fw6 F.. C.. Cb2 Cb2
-G.. Gn7 G.. Fx5 Fx5 C.. C.. ---
-person J Juniper f
-person S Santa m
-person C Comet m
-person M Mrs_Claus f
+--- Ar. A.. A.. A.. F5. F.. ---
+Ad1 Ad1 A.. A.. A.. F.. F.. F..
+Dn3 D.. A.. A.. Am. F.. F.. Fa5
+Dn3 Dn3 A.. A.. A.. F.. F5. Fa5
+D.. D.. D.. C.. C.. F.. B.. B..
+D.. D.. Cb2 Cb2 C.. C.. Bc. B..
+Gz6 G.. G.. E.. E.. B.. B.. B..
+Gz6 G.. E.. Ew4 Ew4 B.. Bc. B..
 person F Frosty m
+person G Ginger m
+person V Vixen f
 person T Tinsel m
-person N Noel m
+person C Comet m
+person P Pebble f
+person M Mrs_Claus f
 silent ? Stocking m
-barred animals C C D E F G off a 8 b d z
+barred animals VC A C D E G off d c b a z
 barred outdoors F A C D E F G off a
-clue J dir M 0 1
-clue S is beside x
-clue C offset T * 3
-clue M others m 0
-clue F is beside 4
-clue T is line col w
-clue N is not beside n
-clue N is not beside b
-clue * group f beside r
-extra J is in D|G
-extra J is line row r
-extra C is row 3
-extra M is line row 8
-extra M is line col n
-extra T is in B|F
-extra N is in C|G
-solution J=1:2:3 S=1:7:5 C=1:3:7 M=1:1:2 F=1:4:1 T=1:5:4 N=1:8:6 ?=1:6:8
+clue F is not on b
+clue G is col 5
+clue G is line row 5
+clue V offset F -1 *
+clue T is in E|F
+clue C is line row b
+clue P is not in F
+clue M offset P * -1
+clue M is row 8
+extra V is col 6
+extra V is in C|F
+extra T is row 7
+extra P is in D
+extra P is line col n
+extra M is in C|G
+solution F=1:5:7 G=1:1:5 V=1:4:6 T=1:7:4 C=1:6:8 P=1:3:2 M=1:8:1 ?=1:2:3
 ''',
   '''
 case christmas-hard-190
@@ -32879,56 +32929,57 @@ case christmas-hard-193
 title The Secret Star in the Pantry
 setting cabin
 lost star
-area A Parlour
-area B Bedroom
-area C Pantry
-area D Porch
-area E Snowy Yard
-area F Kitchen
-area G Hall
-kind 3 block piano
+area A Porch
+area B Pantry
+area C Hall
+area D Kitchen
+area E Parlour
+area F Snowy Yard
+area G Bedroom
+kind 5 sit corner bench
+kind k block barrel
+kind r sit rug
+kind o block stove
+kind i sit sofa
+kind x block fir tree
+kind l block lantern
+kind g sit sleigh
 kind b sit bed
-kind s block shelf
-kind y block wardrobe
-kind c sit chair
-kind n block snow pile
-kind j block kitchen worktop
-kind d block long table
-kind 2 block clothes rack
 grid Cabin 8 8
---- --- A31 A31 C.. C.. Cs. C..
---- En. E.. A.. Cy3 Cy3 C.. C..
-E.. E.. E.. A.. D.. C.. C.. C..
-Bb2 Bb2 D.. D.. D.. C.. C.. Cs.
-B.. B.. D.. Dc. Dc. C.. C.. C..
-G26 G26 G.. F.. Fs. F.. Fj4 Fj4
-G.. G.. G.. F.. Fd5 Fd5 F.. F..
-G.. G.. F.. F.. F.. Fc. F.. ---
-person G Ginger m
-person M Mrs_Claus f
-person V Vixen f
-person S Santa m
-person F Frosty m
-person D Dasher m
+--- A.. A51 A51 A.. D.. Ex. ---
+Bk. A.. A.. A51 A.. D.. E.. E..
+B.. Bk. A.. A.. D.. D.. E.. E..
+B.. B.. B.. B.. Do. D.. E.. Er.
+Cr. C.. G.. G.. D.. D.. E.. Ei2
+C.. Gb4 G.. G.. F.. Fl. E.. Ei2
+C.. Gb4 G.. G.. Fg3 Fl. F.. E..
+Cr. F.. F.. F.. Fg3 F.. F.. F..
+person P Pebble f
+person N Noel m
 person C Comet m
+person V Vixen f
+person M Mrs_Claus f
+person F Frosty m
+person J Juniper f
 silent ? Star m
-barred animals VDC A B C F G off b c
-barred outdoors F A B C F G
-clue G dir S 0 -1
-clue M is in C|F
-clue V is line col n
-clue S is row 7
-clue F notwith S
-clue D dir S -1 -1
-clue C is line col y
-extra G is in E|G
-extra G is areacorner
-extra M is row 1
-extra M is beside s
-extra S is beside d
-extra F is in C|D
-extra D is in E
-solution G=1:8:1 M=1:1:8 V=1:3:2 S=1:7:7 F=1:5:4 D=1:2:3 C=1:4:5 ?=1:6:6
+barred animals CV B C D E G off 5 i g b
+barred outdoors F B C D E G off g
+clue P dir N 0 -1
+clue N dir V 0 -1
+clue N is beside b
+clue C offset F * 1
+clue V is row 2
+clue M is line row o
+clue M is in D|G
+clue F is not in B
+clue J is line row 5
+extra P is in B|D
+extra P is in A|B
+extra C is in C|F
+extra V is beside 5
+extra F is line row b
+extra J is col 2
+solution P=1:3:1 N=1:6:3 C=1:8:8 V=1:2:5 M=1:4:6 F=1:7:7 J=1:1:2 ?=1:5:4
 ''',
   '''
 case christmas-hard-194
@@ -33340,68 +33391,73 @@ solution V=1:3:6 D=1:2:1 F=1:4:2 M=1:7:5 T=1:6:7 P=1:8:3 B=1:5:4 ?=1:1:8
 ''',
   '''
 case christmas-expert-001
-title The Treasured Present in the Kitchen
+title The Treasured Present in the Hall
 setting grandma
 lost present
-area A Bedroom
-area B Living Room
-area C Snowy Garden
-area D Bathroom
-area E Garage
-area F Kitchen
-area G Hall
-kind b sit bed
-kind g sit long sofa
-kind e sit armchair
-kind h block hedge
-kind z sit bathtub
+area A Garage
+area B Kitchen
+area C Hall
+area D Living Room
+area E Bathroom
+area F Bedroom
+area G Snowy Garden
 kind a sit car
-kind k block kitchen worktop
-kind u sit long rug
+kind n block corner counter
+kind t block table
+kind c sit chair
+kind o block bookcase
+kind d sit sofa
+kind e sit armchair
+kind z sit bathtub
+kind b sit bed
+kind i sit long bench
 grid Grandma's_House 8 8
-G.. Gu8 G.. Ea6 Ea6 E.. E.. E..
-G.. Gu8 G.. E.. C.. C.. Ch4 Ch4
-G.. Gu8 G.. D.. Dz5 Dz5 D.. C..
-A.. A.. F.. F.. F.. D.. D.. D..
-A.. Ab1 B.. B.. Fk7 Fk7 D.. D..
-A.. Ab1 B.. B.. B.. B.. B.. B..
-A.. A.. A.. B.. Be. B.. B.. B..
-Ab2 Ab2 A.. Bg3 Bg3 Bg3 B.. B..
-open Grandma's_House 2 5 S door
-open Grandma's_House 3 4 N door
-open Grandma's_House 4 6 W door
-open Grandma's_House 3 4 W door
-open Grandma's_House 6 6 N door
-open Grandma's_House 6 7 N door
-open Grandma's_House 1 3 N window
-open Grandma's_House 1 8 N window
-open Grandma's_House 4 1 W window
+A.. A.. Aa1 Aa1 E.. E.. G.. G..
+F.. F.. F.. Ez6 Ez6 Gi8 Gi8 Gi8
+C.. F.. F.. F.. G.. G.. G.. G..
+C.. F.. D.. D.. D.. D.. D.. D..
+Co3 Fb7 D.. D.. D.. D.. D.. Dd4
+Co3 Fb7 B.. Bn2 D.. D.. De. Dd4
+C.. F.. Bn2 Bn2 De. Dd5 Dd5 D..
+Bt. Bc. B.. B.. B.. B.. B.. D..
+open Grandma's_House 1 1 S door
+open Grandma's_House 1 4 S door
+open Grandma's_House 6 1 E door
+open Grandma's_House 3 4 E door
+open Grandma's_House 4 4 N door
+open Grandma's_House 8 2 N door
+open Grandma's_House 1 1 N window
+open Grandma's_House 1 6 N window
+open Grandma's_House 6 8 E window
+open Grandma's_House 8 5 S window
+person D Dasher m
 person G Ginger m
-person S Santa m
-person M Mrs_Claus f
-person V Vixen f scarf
-person P Pebble f hat,scarf
-person C Comet m hat,scarf
-person T Tinsel m
+person J Juniper f hat
+person T Tinsel m scarf
+person F Frosty m scarf
+person P Pebble f hat,glasses,scarf
+person C Comet m hat,glasses
 silent ? Present m
-barred animals VC A B D F G off b g e z a
-clue G alonewith T
-clue G is not sees b
-clue S is front door
-clue M is line row k
-clue V others hat 1
-clue V is corner
-clue P is in F|G
-clue C is not on u
-clue T is beside b x2
-extra G is not sees h
-extra S is line col g
-extra S is in B|C
-extra M is line col h
-extra P is in E|F
-extra P is not sees k
-extra C is line col a
-solution G=1:8:1 S=1:6:6 M=1:5:7 V=1:1:8 P=1:4:3 C=1:2:4 T=1:7:2 ?=1:3:5
+barred animals DC B C D E F off a c d e z b i
+barred outdoors F A B C D E F off a
+clue D dir T -1 1
+clue G is border
+clue J is in B|D
+clue T dist F 8
+clue F is not in F
+clue P dir T 1 1
+clue C is not sees e
+clue * group hat border
+clue * count 1 on e
+extra D is not sees a
+extra G is in C|G
+extra G is in A|C
+extra J is line col i
+extra J is in C|D
+extra T is line row b
+extra T is line row n
+extra P is beside n
+solution D=1:3:6 G=1:4:1 J=1:5:8 T=1:6:3 F=1:2:7 P=1:8:4 C=1:1:2 ?=1:7:5
 ''',
   '''
 case christmas-expert-002
@@ -33578,68 +33634,68 @@ solution N=1:8:7 T=1:4:6 V=1:2:3 M=1:7:5 B=1:3:1 C=1:1:2 J=1:6:8 ?=1:5:4
 ''',
   '''
 case christmas-expert-005
-title The Magic Candy Cane in the Pantry
+title The Magic Candy Cane in the Hall
 setting cabin
 lost candy_cane
-area A Snowy Yard
-area B Hall
-area C Bedroom
-area D Kitchen
-area E Parlour
-area F Pantry
-area G Porch
-kind g sit sleigh
-kind x block fir tree
-kind h block bookcase
-kind 8 block bookshelf
+area A Bedroom
+area B Parlour
+area C Pantry
+area D Porch
+area E Snowy Yard
+area F Hall
+area G Kitchen
 kind b sit bed
-kind j block kitchen worktop
-kind 3 block piano
 kind r sit rug
-kind s block shelf
-kind c sit chair
+kind 3 block piano
+kind x block fir tree
+kind e block crate
+kind v sit long bench
+kind n block snow pile
+kind 7 sit sledge
+kind w block corner counter
 grid Cabin 8 8
-G.. G.. Gc. G.. F.. Fs. G.. G..
-C.. C.. B.. G.. G.. G.. Gc. A..
-C.. Cb3 Bh2 Bx. A.. Ag1 A.. A..
-Ch4 Cb3 Bh2 D.. Dj5 Ag1 A.. E..
-Ch4 B.. B.. D.. Dj5 Er. E.. E..
-C.. B.. B.. D.. D.. E.. E.. E..
-C.. B.. B.. B8. B.. E.. Er. E..
-C.. C.. B.. B.. E36 E36 E.. E..
-open Cabin 6 2 W door
-open Cabin 6 3 E door
-open Cabin 3 5 S door
-open Cabin 4 7 S door
-open Cabin 7 1 W window
-open Cabin 7 8 E window
-person D Dasher m hat,glasses
-person B Blitzen m glasses,scarf
-person N Noel m hat
-person J Juniper f glasses
+A.. A.. A.. A.. A.. Dn. D.. D..
+A.. Ar. Ab1 A.. D.. D.. D.. D..
+A.. A.. Ab1 D.. D.. D.. D.. D..
+A.. A.. C.. D.. Dv3 Dv3 Dv3 D..
+C.. C.. C.. G.. G.. Fx. F.. D..
+C.. C.. C.. G.. G.. B.. B.. B..
+Ce. Ce. C.. G.. Gw4 B.. B.. B32
+E.. E7. C.. Gw4 Gw4 Bx. B.. B32
+open Cabin 4 4 S door
+open Cabin 4 6 S door
+open Cabin 7 3 E door
+open Cabin 7 6 W door
+open Cabin 5 1 W window
+open Cabin 8 4 S window
+person F Frosty m hat
+person D Dasher m hat
 person C Comet m
-person T Tinsel m
-person P Pebble f
+person G Ginger m
+person B Blitzen m
+person T Tinsel m glasses,scarf
+person S Santa m hat,glasses
 silent ? Candy_cane m
-barred animals DBC B C D E F off g b c
-clue D is line col r
-clue B dir D -1 -1
-clue N is line row 8
-clue J is in A
-clue C is beside g
-clue T is sees h
-clue T is row 5
-clue P is not in F
-clue * more D E
-clue * more G C
-extra D is sees c
-extra B is in B|G
-extra N is front window
-extra J is not sees j
-extra J is areacorner
-extra C is sees r
-extra P only beside j
-solution D=1:2:6 B=1:1:2 N=1:7:1 J=1:3:8 C=1:4:7 T=1:5:3 P=1:6:5 ?=1:8:4
+barred animals DCB A B C F G off b v 7
+barred outdoors F A B C F G
+clue F dir B 0 -1
+clue D is not sees v
+clue C only beside n
+clue G only beside x
+clue B is not beside b
+clue T dir C 1 0
+clue S dist T 7
+clue * group hat not border
+extra F is not sees n
+extra F is in B|D
+extra D is sees w
+extra G is in B|G
+extra B is in D|G
+extra T is in C|E
+extra T is in C|D
+extra S is in A|E
+extra S is col 2
+solution F=1:4:5 D=1:3:4 C=1:1:7 G=1:7:6 B=1:5:8 T=1:8:3 S=1:2:2 ?=1:6:1
 ''',
   '''
 case christmas-expert-006
@@ -34083,69 +34139,64 @@ case christmas-expert-013
 title The Mysterious Mitten in the Living Room
 setting grandma
 lost mitten
-area A Kitchen
+area A Hall
 area B Bedroom
-area C Hall
-area D Living Room
-area E Garage
-area F Bathroom
+area C Kitchen
+area D Garage
+area E Bathroom
+area F Living Room
 area G Snowy Garden
-kind k block kitchen worktop
-kind c sit chair
+kind q block bookshelf
 kind b sit bed
-kind x block clothes rack
-kind d sit sofa
-kind r sit rug
+kind o block bookcase
+kind k block kitchen worktop
 kind a sit car
 kind 8 sit sledge
 kind z sit bathtub
-kind 3 block pine tree
+kind d sit sofa
+kind r sit rug
+kind m block fireplace
+kind c sit chair
 grid Grandma's_House 8 8
-A.. A.. G.. G.. D.. D.. Dd4 F..
-Ac. A.. G.. G3. E.. E.. Dd4 Fz6
-A.. Ak1 G.. G3. E.. E.. Dr. Fz6
-A.. Ak1 A.. B.. E8. E.. D.. F..
-A.. A.. B.. Bb2 Bb2 E.. E.. E..
-A.. A.. B.. B.. E.. E8. E.. E..
-C.. C.. C.. C.. C.. E.. E.. E..
-Cx3 Cx3 C.. C.. C.. Ea5 Ea5 E..
-open Grandma's_House 1 5 W door
+D.. D.. D8. G.. G.. G.. C.. C..
+D.. D.. D.. D.. G.. Gc. C.. Ck3
+D8. D.. D.. A.. Gc. B.. B.. Ck3
+D.. D.. Da4 Aq. G.. B.. B.. Bo2
+E.. D.. Da4 F.. B.. Bb1 Bb1 Bo2
+E.. F.. F.. F.. F.. F.. B.. B..
+Ez5 Fr. Fm. F.. F.. F.. B.. B..
+Ez5 Fd6 Fd6 F.. F.. F.. B.. B..
+open Grandma's_House 4 4 W door
+open Grandma's_House 4 4 E door
+open Grandma's_House 4 6 W door
 open Grandma's_House 3 7 E door
-open Grandma's_House 2 5 W door
-open Grandma's_House 5 5 N door
-open Grandma's_House 6 1 S door
-open Grandma's_House 6 3 S door
-open Grandma's_House 1 2 N window
-open Grandma's_House 1 5 N window
-open Grandma's_House 3 8 E window
-open Grandma's_House 8 8 E window
-person T Tinsel m hat,glasses
+open Grandma's_House 8 1 E door
+open Grandma's_House 2 8 E window
+open Grandma's_House 8 7 S window
 person C Comet m
-person N Noel m hat,glasses,scarf
-person J Juniper f hat
-person G Ginger m
-person V Vixen f hat
-person M Mrs_Claus f glasses
+person P Pebble f hat
+person N Noel m glasses
+person F Frosty m hat
+person B Blitzen m
+person T Tinsel m
+person S Santa m hat
 silent ? Mitten m
-barred animals CV A B C D F off c b d a 8 z
-clue T only beside c
-clue C others any 2
-clue N is col 2
-clue J is in B|C
-clue J is front door
-clue G is in F
-clue V dist J 6
-clue V is sees 8
-clue M is on 8
-extra T is line col c
-extra C is not sees 8
-extra C is row 5
-extra N is not sees c
-extra N is not border
-extra J is areacorner
-extra G is not sees z
-extra V is line row z
-solution T=1:1:1 C=1:5:7 N=1:7:2 J=1:6:3 G=1:2:8 V=1:3:6 M=1:4:5 ?=1:8:4
+barred animals CB A B C E F off b a 8 z d c
+barred outdoors F A B C D E F off a
+clue C notwith S
+clue P is sees m
+clue N dist C 7
+clue N is line row 8
+clue F is sees o
+clue B is line col z
+clue T others any 2
+clue S offset T 3 *
+clue S is on d
+extra C is in D|F
+extra P is line col c
+extra N is line row c
+extra T is in C|F
+solution C=1:1:2 P=1:7:6 N=1:3:7 F=1:4:5 B=1:2:1 T=1:5:4 S=1:8:3 ?=1:6:8
 ''',
   '''
 case christmas-expert-014
@@ -34333,65 +34384,57 @@ case christmas-expert-017
 title The Precious Wreath in the Kitchen
 setting cabin
 lost wreath
-area A Pantry
-area B Bedroom
-area C Parlour
-area D Porch
-area E Snowy Yard
-area F Hall
-area G Kitchen
-kind k block barrel
-kind b sit bed
-kind i sit sofa
-kind r sit rug
-kind 0 block log pile
-kind l block lantern
-kind 5 sit corner bench
-kind p block fence
+area A Parlour
+area B Pantry
+area C Snowy Yard
+area D Hall
+area E Porch
+area F Kitchen
+area G Bedroom
+kind 3 block piano
 kind x block fir tree
+kind s block shelf
+kind g sit sleigh
+kind l block lantern
+kind 8 block bookshelf
+kind 0 block log pile
 kind o block stove
+kind b sit bed
+kind c sit chair
 grid Cabin 8 8
-A.. A.. A.. A.. C.. F.. F.. F..
-A.. Ak. Ci2 Ci2 Cr. F.. F.. F..
-Go. G.. G.. Dl. D.. D.. F.. Fx.
-G.. G.. G.. D.. D.. D.. D54 D54
-G.. G.. D03 D03 D03 D.. D54 D..
-E.. E.. E.. E.. D.. D.. D.. D..
-E.. E.. E.. El. D.. D.. D.. B..
-Ep5 Ep5 Ep5 E.. Bb1 Bb1 B.. B..
-open Cabin 2 1 S door
-open Cabin 2 3 S door
-open Cabin 8 5 W door
-open Cabin 1 3 N window
-open Cabin 8 7 S window
-person C Comet m
-person J Juniper f
-person V Vixen f glasses
-person S Santa m hat,scarf
-person G Ginger m hat
-person T Tinsel m
-person F Frosty m glasses
+E.. E.. E03 E.. D.. G.. G.. G..
+E.. E.. E03 E.. D8. G.. Gb4 G..
+E.. E.. E03 E.. A.. G.. Gb4 G..
+E.. E.. E.. A.. Ax. A.. G.. G..
+E.. A.. A.. A.. A.. A.. Gc. Gc.
+A.. A.. A.. A.. A31 C.. C.. C..
+A.. A.. B.. B.. A31 C.. C.. C..
+Fo. F.. B.. Bs. Cl. C.. Cg2 Cg2
+person D Dasher m glasses,scarf
+person J Juniper f scarf
+person C Comet m hat,glasses
+person V Vixen f scarf
+person B Blitzen m hat,glasses
+person M Mrs_Claus f
+person S Santa m
 silent ? Wreath m
-barred animals CV A B C F G off b i 5
-barred outdoors F A B C F G
-clue C alonewith V
-clue C is not sees p
-clue J is border
-clue J dist V 4
-clue V is in E|F
-clue S only on i
-clue G is in D|F
-clue G is col 6
-clue T is not in G
-clue F is on 5
-clue * more E C
-extra J is row 4
-extra V is line row l
-extra G is in F|G
-extra T is line col x
-extra T is areacorner
-extra F is col 7
-solution C=1:6:4 J=1:4:1 V=1:7:2 S=1:2:3 G=1:1:6 T=1:8:8 F=1:5:7 ?=1:3:5
+barred animals DCVB A B D F G off g b c
+clue D is areacorner
+clue J offset C -1 *
+clue C is border
+clue V is beside 0
+clue B is row 3
+clue M is not beside b
+clue S dist J 5
+clue S offset B * -2
+extra D is col 1
+extra J is sees x
+extra C is line row 3
+extra V is not border
+extra M is in D|G
+extra M is not sees 8
+extra S is in A|B
+solution D=1:1:1 J=1:5:5 C=1:6:8 V=1:4:3 B=1:3:4 M=1:2:7 S=1:7:2 ?=1:8:6
 ''',
   '''
 case christmas-expert-018
@@ -34848,66 +34891,64 @@ case christmas-expert-025
 title The Wonderful Stocking in the Snowy Garden
 setting grandma
 lost stocking
-area A Bathroom
-area B Garage
+area A Snowy Garden
+area B Living Room
 area C Bedroom
-area D Living Room
+area D Garage
 area E Kitchen
-area F Snowy Garden
-area G Hall
-kind z sit bathtub
-kind a sit car
-kind b sit bed
+area F Hall
+area G Bathroom
+kind 8 sit sledge
+kind 3 block pine tree
 kind d sit sofa
-kind r sit rug
-kind k block kitchen worktop
-kind 4 block snow pile
-kind h block hedge
-kind o block bookcase
+kind e sit armchair
+kind m block fireplace
+kind b sit bed
+kind a sit car
+kind n block corner counter
+kind w block wardrobe
+kind z sit bathtub
 grid Grandma's_House 8 8
-Dr. D.. D.. F.. F.. F4. E.. Ek6
-Dd5 D.. F.. F.. F.. Fh8 E.. Ek6
-Dd5 Fh7 Fh7 F.. F.. Fh8 E.. E..
-Az1 Az1 G.. G.. F.. F.. F4. B..
-A.. A.. Go9 Go9 G.. F.. F.. B..
-A.. C.. C.. C.. Cb3 Cb3 C.. B..
-A.. C.. C.. C.. C.. C.. Ba2 B..
-A.. C.. Cb4 Cb4 C.. C.. Ba2 B..
-open Grandma's_House 4 1 N door
-open Grandma's_House 4 2 E door
-open Grandma's_House 4 8 N door
-open Grandma's_House 6 1 E door
-open Grandma's_House 6 5 N door
-open Grandma's_House 6 6 N door
-open Grandma's_House 7 8 E window
-person P Pebble f hat
-person C Comet m scarf
-person T Tinsel m
-person N Noel m
-person F Frosty m hat
-person D Dasher m hat
-person G Ginger m hat,glasses
+C.. C.. Gz6 Gz6 G.. A.. A.. A..
+C.. C.. C.. G.. G.. A.. A.. A8.
+Cb2 C.. D.. D.. A.. A3. A.. A8.
+Cb2 D.. Da3 Fw5 Fw5 F.. E.. E..
+B.. B.. Da3 D.. F.. E.. En4 En4
+B.. B.. B.. D.. D.. E.. En4 E..
+B.. Be. B.. B.. B.. E.. E.. E..
+Bd1 Bd1 B.. B.. B.. Bm. E.. E..
+person F Frosty m glasses
+person P Pebble f glasses
+person G Ginger m glasses
+person C Comet m hat,glasses
+person S Santa m glasses,scarf
+person V Vixen f glasses,scarf
+person N Noel m hat
 silent ? Stocking m
-barred animals CD A C D E G off z a b d
-barred outdoors F A B C D E G off a
-clue P is front door
-clue P is col 1
-clue C is not sees h
-clue T is line row b
-clue N is beside k
-clue F others f 0
-clue D offset N * -3
-clue D is border
-clue G offset C 1 *
-clue G is col 3
-extra P is in A|G
-extra C is in B|E
-extra T is in C|F
+barred animals CV B C E F G off 8 d e b a z
+barred outdoors F B C D E F G off a
+clue F others m 0
+clue F is beside 3
+clue P dir N -1 -1
+clue P is col 2
+clue G is not in B
+clue C dist G 8
+clue S dir V -1 1
+clue V is not on b
+clue N is line col z
+clue * group hat not border
+extra F is sees 8
+extra P is in C
+extra G is not sees z
+extra G is not sees w
+extra C is not sees a
+extra C is in D|F
+extra S is areacorner
+extra S is in E|G
+extra V is row 6
 extra N is line col a
-extra F is sees h
-extra D is sees 4
-extra G is line col b
-solution P=1:4:1 C=1:6:8 T=1:8:6 N=1:2:7 F=1:3:5 D=1:1:4 G=1:7:3 ?=1:5:2
+extra N is in B|C
+solution F=1:2:6 P=1:1:2 G=1:8:7 C=1:3:4 S=1:4:8 V=1:6:5 N=1:7:3 ?=1:5:1
 ''',
   '''
 case christmas-expert-026
@@ -35089,69 +35130,70 @@ solution S=1:5:1 D=1:7:6 N=1:1:2 B=1:8:5 J=1:6:7 C=1:4:3 F=1:3:4 ?=1:2:8
 ''',
   '''
 case christmas-expert-029
-title The Beloved Present in the Parlour
+title The Beloved Present in the Pantry
 setting cabin
 lost present
 area A Bedroom
-area B Hall
-area C Snowy Yard
-area D Porch
-area E Kitchen
-area F Parlour
+area B Parlour
+area C Kitchen
+area D Snowy Yard
+area E Hall
+area F Porch
 area G Pantry
 kind b sit bed
-kind x block fir tree
-kind m block hedge
-kind 6 block pine tree
-kind l block lantern
+kind r sit rug
+kind a sit armchair
 kind o block stove
-kind d block long table
+kind 6 block pine tree
+kind 8 block bookshelf
+kind 0 block log pile
 kind c sit chair
-kind k block barrel
-kind 4 block larder shelves
-kind s block shelf
+kind e block crate
 grid Cabin 8 8
-G.. G.. Gs. G45 Ab1 Ab1 A.. A..
-F.. G.. Gk. G45 Gk. G.. A.. A..
-F.. G.. G.. G.. G.. E.. E.. Ec.
-F.. F.. C.. C.. G.. E.. Ed4 Ed4
-F.. F.. C.. Eo. E.. E.. E.. E..
-Fx. Dl. C.. C.. C.. E.. Ec. Ed3
-F.. D.. C.. C.. C.. E.. E.. Ed3
-F.. B.. Bx. B.. C.. C6. Cm2 Cm2
-open Cabin 2 7 S door
-open Cabin 1 3 N window
-open Cabin 1 7 N window
-open Cabin 6 1 W window
-open Cabin 7 8 E window
-open Cabin 8 3 S window
-person D Dasher m scarf
+Ge. G.. G.. G.. Ge. D.. D6. D..
+G.. D.. D.. D6. D.. D.. Co. C..
+A.. E.. E8. C.. C.. C.. C.. C..
+A.. A.. C.. C.. C.. C.. C.. C..
+A.. A.. C.. C.. F02 F02 F02 F..
+A.. A.. A.. Ba. F.. F.. F.. F..
+Ar. A.. A.. B.. B.. F.. F.. F..
+Ab1 Ab1 B.. Ba. B.. Fc. F.. F..
+open Cabin 2 2 S door
+open Cabin 3 5 N door
+open Cabin 3 1 N door
+open Cabin 3 4 W door
+open Cabin 6 3 N door
+open Cabin 5 4 E door
+open Cabin 8 5 E door
+open Cabin 8 1 S window
+open Cabin 8 4 S window
 person V Vixen f
-person S Santa m scarf
-person M Mrs_Claus f glasses,scarf
-person B Blitzen m scarf
-person J Juniper f glasses
-person N Noel m hat,scarf
+person T Tinsel m hat
+person N Noel m
+person M Mrs_Claus f
+person P Pebble f glasses,scarf
+person D Dasher m hat,glasses
+person J Juniper f hat
 silent ? Present m
-barred animals DVB A B E F G off b c
-clue D dir B 0 1
-clue V dir D 1 -1
-clue S is line col d
-clue M is not sees k
-clue B is line col o
-clue J dir D -1 -1
-clue J is areacorner
-clue N others scarf 1
-clue N is line row c
-extra D is in C|G
-extra D is not sees 6
-extra V is line col k
-extra S is in E|F
-extra S is not sees c
-extra M is in B
-extra J is col 1
-extra N is sees c
-solution D=1:6:5 V=1:7:3 S=1:5:8 M=1:8:2 B=1:4:4 J=1:1:1 N=1:3:7 ?=1:2:6
+barred animals VD A B C E G off b a c
+clue V is not border
+clue V is areacorner
+clue T is line col r
+clue N dir M 0 1
+clue N is row 4
+clue M others any 2
+clue M is row 6
+clue P is not sees c
+clue P only beside a
+clue D is line col 6
+clue J is not on a
+extra T is front door
+extra N is in C|D
+extra M is in A
+extra D is sees c
+extra J is in A|C
+extra J is line row 0
+solution V=1:2:6 T=1:3:1 N=1:4:5 M=1:6:3 P=1:7:4 D=1:8:7 J=1:5:2 ?=1:1:8
 ''',
   '''
 case christmas-expert-030
@@ -35600,57 +35642,70 @@ case christmas-expert-037
 title The Mysterious Toy Drum in the Bedroom
 setting grandma
 lost toy_drum
-area A Bathroom
-area B Bedroom
+area A Bedroom
+area B Bathroom
 area C Hall
-area D Living Room
+area D Kitchen
 area E Snowy Garden
-area F Garage
-area G Kitchen
-kind z sit bathtub
-kind p block plant
+area F Living Room
+area G Garage
 kind b sit bed
 kind r sit rug
-kind g sit long sofa
-kind e sit armchair
-kind 3 block pine tree
-kind a sit car
+kind z sit bathtub
+kind p block plant
 kind n block corner counter
+kind c sit chair
+kind g sit long sofa
+kind a sit car
+kind 5 block crate
 grid Grandma's_House 8 8
-C.. C.. C.. F.. Br. Bb2 B.. B..
-Cr. C.. F.. Fa4 B.. Bb2 B.. B..
-F.. F.. F.. Fa4 A.. B.. A.. B..
-E3. E.. F.. G.. A.. A.. A.. B..
-G.. Gn5 G.. G.. A.. Az1 Az1 Ap.
-G.. Gn5 Gn5 G.. D.. D.. D.. D..
-G.. G.. G.. D.. D.. D.. D.. D..
-G.. G.. Gp. G.. Dg3 Dg3 Dg3 De.
-person B Blitzen m scarf
-person T Tinsel m hat,glasses
-person D Dasher m hat,glasses
-person N Noel m hat,glasses
-person P Pebble f hat,glasses
-person S Santa m hat
-person C Comet m
+G.. G.. Cp. C.. C.. Fg4 Fg4 Fg4
+G.. G5. Ga5 Ga5 G.. F.. Fr. F..
+G.. G.. G.. Bz2 B.. F.. F.. F..
+A.. G.. G.. Bz2 B.. B.. F.. F..
+A.. A.. A.. B.. B.. Dn3 F.. F..
+A.. A.. Ab1 Ab1 Dn3 Dn3 D.. D..
+A.. Ar. E.. Ec. D.. D.. D.. D..
+A.. E.. E.. Ec. D.. D.. D.. Dp.
+open Grandma's_House 4 6 E door
+open Grandma's_House 4 6 S door
+open Grandma's_House 5 3 E door
+open Grandma's_House 5 6 E door
+open Grandma's_House 6 3 S door
+open Grandma's_House 6 4 E door
+open Grandma's_House 7 5 W door
+open Grandma's_House 1 3 N window
+open Grandma's_House 7 1 W window
+open Grandma's_House 7 8 E window
+person D Dasher m glasses,scarf
+person M Mrs_Claus f
+person F Frosty m hat,glasses
+person J Juniper f
+person S Santa m hat,scarf
+person C Comet m hat
+person G Ginger m hat
 silent ? Toy_drum m
-barred animals BDC A B C D G off z b g e a
-clue B dir S -1 0
-clue T is not in A
-clue T is line col b
-clue D is not on z
-clue N offset S -2 *
-clue N is beside z
-clue P is line row g
-clue S dist B 5
-clue S is not beside n
-clue C is border
-extra B is not sees 3
-extra T is not sees e
-extra D is in F|G
-extra P is corner
-extra S is in E|G
-extra C is row 1
-solution B=1:3:2 T=1:6:6 D=1:2:3 N=1:5:5 P=1:8:8 S=1:7:1 C=1:1:4 ?=1:4:7
+barred animals DC A B C D F off b z c g a
+barred outdoors F A B C D F G off a
+clue D is not sees a
+clue M alonewith S
+clue F notwith G
+clue J is sees n
+clue S is line row b
+clue C dir F -1 -1
+clue C is line row r
+clue G is in F|G
+clue G dist M 9
+clue * group scarf not border
+extra D is in A|G
+extra M is beside n
+extra F is row 8
+extra J is not sees c
+extra J is not sees r
+extra S is not sees b
+extra C is in C|G
+extra G is in C|F
+solution D=1:3:2 M=1:7:5 F=1:8:3 J=1:4:6 S=1:6:7 C=1:2:1 G=1:1:8 ?=1:5:4
 ''',
   '''
 case christmas-expert-038
@@ -35828,69 +35883,58 @@ solution F=1:6:1 D=1:7:2 V=1:8:3 J=1:3:8 C=1:4:4 N=1:5:7 P=1:1:5 ?=1:2:6
 ''',
   '''
 case christmas-expert-041
-title The Last Candy Cane in the Snowy Yard
+title The Starlit Candy Cane in the Snowy Yard
 setting cabin
 lost candy_cane
-area A Porch
-area B Hall
-area C Bedroom
-area D Kitchen
-area E Snowy Yard
-area F Pantry
-area G Parlour
-kind l block lantern
-kind v sit long bench
-kind x block fir tree
-kind r sit rug
+area A Kitchen
+area B Snowy Yard
+area C Pantry
+area D Hall
+area E Bedroom
+area F Parlour
+area G Porch
+kind w block corner counter
+kind s block shelf
+kind 7 sit sledge
+kind 4 block larder shelves
+kind e block crate
+kind h block bookcase
 kind b sit bed
-kind j block kitchen worktop
+kind r sit rug
+kind a sit armchair
 kind 0 block log pile
-kind k block barrel
-kind i sit sofa
 grid Cabin 8 8
-G.. G.. G.. Fk. F.. E.. E04 E..
-Gr. G.. G.. G.. F.. E.. E04 E..
-Gi5 C.. C.. Cb2 Cb2 C.. E04 E..
-Gi5 Cr. D.. Dj3 Dj3 C.. E.. E..
-C.. C.. D.. D.. D.. B.. B.. Bx.
-A.. A.. D.. B.. B.. B.. B.. Bv1
-Al. A.. B.. B.. B.. B.. B.. Bv1
-Al. A.. B.. Br. B.. B.. B.. Bv1
-open Cabin 1 4 S door
-open Cabin 2 6 W door
-open Cabin 6 4 N door
-open Cabin 6 2 E door
-open Cabin 7 2 E door
-open Cabin 1 4 N window
-open Cabin 7 8 E window
-person B Blitzen m glasses
-person D Dasher m
-person N Noel m hat
+G.. G.. G05 G05 G05 A.. A.. A..
+G.. G.. C.. C.. E.. A.. A.. A..
+G.. C.. Cs. Ce. E.. A.. Aw1 Aw1
+G.. C.. C.. Ce. E.. E.. A.. Aw1
+C.. C.. C42 C42 E.. Eb4 Eb4 A..
+C.. C.. B.. E.. E.. E.. Er. As.
+C.. B.. B.. B.. D.. D.. E.. E..
+F.. F.. Fa. B7. Dh3 Dh3 D.. D..
 person J Juniper f hat,glasses
-person F Frosty m glasses
-person S Santa m hat,glasses
-person P Pebble f glasses
+person P Pebble f
+person D Dasher m hat
+person M Mrs_Claus f
+person G Ginger m hat,scarf
+person C Comet m
+person F Frosty m hat,glasses
 silent ? Candy_cane m
-barred animals BD B C D F G off v b i
-barred outdoors F B C D F G
-clue B is row 8
-clue D is line row k
-clue N is not sees i
-clue J is sees j
-clue J offset S * -2
-clue F is in B|E
-clue S is sees l
-clue P is in C|G
-clue P offset N 2 *
-clue * more G D
-extra N is not sees 0
-extra N is in E|G
-extra J is in C|D
-extra F is beside 0
-extra S is not sees r
-extra S is in B|G
-extra P is line col l
-solution B=1:8:2 D=1:1:6 N=1:2:3 J=1:5:5 F=1:3:8 S=1:7:7 P=1:4:1 ?=1:6:4
+barred animals DC A C D E F off 7 b a
+barred outdoors F A C D E F
+clue J dir D 0 1
+clue P dist M 3
+clue P is in E
+clue D is in B|C
+clue M offset J -2 *
+clue G is beside 4
+clue C is row 2
+clue F others hat 1
+extra J is line row s
+extra P is line col 0
+extra D is line col s
+extra M only beside w
+solution J=1:6:6 P=1:3:5 D=1:7:3 M=1:4:7 G=1:5:2 C=1:2:1 F=1:8:4 ?=1:1:8
 ''',
   '''
 case christmas-expert-042
@@ -36354,64 +36398,59 @@ case christmas-expert-049
 title The Beloved Sleigh Bell in the Bedroom
 setting grandma
 lost bell
-area A Garage
-area B Kitchen
-area C Bathroom
-area D Living Room
-area E Hall
-area F Snowy Garden
-area G Bedroom
-kind a sit car
-kind k block kitchen worktop
-kind z sit bathtub
-kind p block plant
-kind d sit sofa
+area A Kitchen
+area B Hall
+area C Living Room
+area D Snowy Garden
+area E Bedroom
+area F Bathroom
+area G Garage
+kind n block corner counter
+kind q block bookshelf
+kind f sit corner sofa
 kind r sit rug
-kind i sit long bench
+kind 4 block snow pile
 kind b sit bed
+kind z sit bathtub
+kind a sit car
+kind 8 sit sledge
 grid Grandma's_House 8 8
-C.. Cp. C.. G.. G.. G.. F.. F..
-C.. C.. C.. G.. G.. F.. F.. F..
-C.. C.. C.. Gb7 Gb7 F.. F.. F..
-Cz3 Cz3 C.. A.. A.. Fi6 Fi6 Fi6
-D.. D.. D.. A.. A.. E.. E.. E..
-Dd4 Dr. A.. Aa1 E.. E.. E.. E..
-Dd4 D.. A.. Aa1 E.. E.. B.. B..
-D.. D.. E.. Ei5 Ei5 Ei5 Bk2 Bk2
-open Grandma's_House 4 2 S door
-open Grandma's_House 7 3 S door
-open Grandma's_House 1 5 N window
-open Grandma's_House 8 1 S window
-open Grandma's_House 8 5 S window
-open Grandma's_House 8 8 S window
-person T Tinsel m hat
-person P Pebble f scarf
-person M Mrs_Claus f hat
-person V Vixen f hat
-person S Santa m
-person C Comet m
-person N Noel m
+An1 A.. A.. D.. D.. Fz4 Fz4 F..
+An1 An1 A.. D.. D.. D.. D.. F..
+A.. A.. A.. D.. D4. Cr. Cf2 C..
+A.. A.. E.. D.. D4. C.. Cf2 Cf2
+E.. Eb3 Eb3 D.. D.. C.. C.. C..
+E.. E.. E.. G.. G.. G8. C.. C..
+E.. G.. G.. G.. G.. Bq. C.. C..
+G.. G8. Ga5 Ga5 G.. B.. B.. C..
+person S Santa m glasses
+person D Dasher m
+person P Pebble f hat
+person B Blitzen m scarf
+person V Vixen f hat,scarf
+person T Tinsel m
+person N Noel m hat
 silent ? Bell m
-barred animals VC B C D E G off a z d i b
-clue T dist P 6
-clue T is beside a
-clue P is not sees i
-clue M is line row d
-clue M others scarf 1
-clue V dir S 0 1
-clue S diag N
-clue C is in B|F
-clue C others hat 1
-clue N is sees i
-clue * group m not border
-extra P is not sees r
-extra P is line col z
-extra M is in D|E
-extra V is in F|G
-extra S is line row b
-extra S is not border
-extra N is line row r
-solution T=1:5:4 P=1:8:1 M=1:7:2 V=1:1:8 S=1:3:3 C=1:2:7 N=1:6:6 ?=1:4:5
+barred animals DBV A B C E F off f b z a 8
+clue S is line row r
+clue D is col 4
+clue P is line row n
+clue P notwith D
+clue B dir T 0 -1
+clue V is border
+clue T is in A
+clue N dir P 1 1
+clue * count 0 on f
+clue * group scarf beside 8
+extra S is not sees 4
+extra S is in C|D
+extra D is beside 4
+extra P only on z
+extra B is row 7
+extra T only beside n
+extra N is in C|F
+extra N is in B|C
+solution S=1:3:8 D=1:4:4 P=1:1:6 B=1:7:2 V=1:8:1 T=1:2:3 N=1:6:7 ?=1:5:5
 ''',
   '''
 case christmas-expert-050
@@ -36593,68 +36632,71 @@ solution P=1:7:6 S=1:2:2 N=1:4:5 G=1:8:7 V=1:3:8 T=1:1:3 M=1:5:4 ?=1:6:1
 ''',
   '''
 case christmas-expert-053
-title The Special Wreath in the Hall
+title The Special Wreath in the Bedroom
 setting cabin
 lost wreath
 area A Hall
-area B Parlour
-area C Bedroom
-area D Kitchen
+area B Bedroom
+area C Porch
+area D Pantry
 area E Snowy Yard
-area F Porch
-area G Pantry
-kind x block fir tree
+area F Kitchen
+area G Parlour
 kind r sit rug
 kind b sit bed
-kind w block corner counter
-kind t block table
-kind c sit chair
-kind p block fence
-kind e block crate
+kind h block bookcase
+kind l block lantern
+kind k block barrel
+kind y block wardrobe
+kind 0 block log pile
+kind j block kitchen worktop
 grid Cabin 8 8
-A.. A.. D.. D.. D.. G.. G.. G..
-A.. A.. D.. D.. Dw2 G.. Ge. G..
-A.. Ax. D.. Dw2 Dw2 G.. G.. Ge.
-Cb1 Cb1 D.. D.. D.. G.. Br. B..
-C.. C.. Dc. D.. B.. B.. B.. B..
-Cr. C.. Dt. E.. E.. E.. F.. Fc.
-C.. C.. D.. E.. E.. Ep3 Ep3 Ep3
-D.. D.. D.. D.. D.. E.. E.. E..
-open Cabin 2 2 E door
-open Cabin 4 5 E door
+C.. C.. C.. Bh2 Bh2 B.. B.. B..
+Cl. C.. C.. B.. B.. B.. B.. B..
+Cl. Fj5 B.. B.. B.. Br. B.. B..
+F.. Fj5 F.. B.. B.. B.. Bb1 B..
+F.. E.. E.. E.. D.. Dk. Bb1 B..
+Ar. E04 E.. D.. D.. D.. Dk. D..
+A.. E04 E.. D.. D.. D.. Dy3 Gr.
+E.. E04 E.. D.. D.. D.. Dy3 G..
 open Cabin 3 1 S door
-open Cabin 7 1 S door
-open Cabin 5 6 S door
-open Cabin 1 5 N window
-open Cabin 1 8 E window
-open Cabin 5 8 E window
-person C Comet m glasses
-person T Tinsel m scarf
-person B Blitzen m hat,glasses,scarf
-person J Juniper f hat
-person N Noel m hat,glasses
-person M Mrs_Claus f glasses,scarf
-person G Ginger m hat
+open Cabin 3 3 S door
+open Cabin 4 4 S door
+open Cabin 5 2 N door
+open Cabin 3 8 E window
+open Cabin 5 1 W window
+open Cabin 7 1 W window
+open Cabin 8 6 S window
+open Cabin 8 8 S window
+person C Comet m
+person F Frosty m hat,glasses
+person D Dasher m
+person N Noel m
+person T Tinsel m glasses
+person M Mrs_Claus f hat,glasses,scarf
+person G Ginger m
 silent ? Wreath m
-barred animals CB A B C D G off b c
-clue C is col 5
-clue T offset C 1 *
-clue T is sees b
-clue B is not sees r
-clue J diag M
-clue N is not sees e
-clue M dist B 9
-clue M alonewith G
-clue G is line row b
-extra T is not sees x
-extra B only beside p
-extra B is line col p
-extra J is beside b
-extra N is row 1
-extra N is in A|G
-extra M is sees w
-extra G is beside w
-solution C=1:6:5 T=1:7:2 B=1:8:7 J=1:5:1 N=1:1:6 M=1:3:3 G=1:4:4 ?=1:2:8
+barred animals CD A B D F G off b
+barred outdoors F A B D F G
+clue C others any 1
+clue F is front door
+clue D dir G 0 -1
+clue N is in D|E
+clue N is not sees k
+clue T is col 4
+clue M is border
+clue M dist C 9
+clue M is line row r
+clue G dir T 1 1
+clue G with T
+clue G others hat 1
+extra C is line row y
+extra F is sees j
+extra D is in C|G
+extra N is not sees j
+extra T is not sees y
+extra T is not sees b
+solution C=1:7:3 F=1:5:2 D=1:1:1 N=1:8:5 T=1:2:4 M=1:3:8 G=1:4:7 ?=1:6:6
 ''',
   '''
 case christmas-expert-054
@@ -37097,69 +37139,58 @@ case christmas-expert-061
 title The Magic Stocking in the Kitchen
 setting grandma
 lost stocking
-area A Snowy Garden
-area B Garage
-area C Bathroom
+area A Garage
+area B Bedroom
+area C Living Room
 area D Kitchen
-area E Hall
-area F Bedroom
-area G Living Room
-kind 8 sit sledge
-kind 4 block snow pile
+area E Bathroom
+area F Snowy Garden
+area G Hall
 kind a sit car
-kind z sit bathtub
-kind k block kitchen worktop
-kind r sit rug
 kind b sit bed
-kind c sit chair
-kind f sit corner sofa
+kind d sit sofa
 kind e sit armchair
+kind r sit rug
+kind n block corner counter
+kind z sit bathtub
+kind c sit chair
+kind p block plant
 grid Grandma's_House 8 8
-C.. Cz2 C.. C.. B.. G.. G.. G..
-C.. Cz2 C.. D.. Ba1 G.. G.. G..
-D.. C.. E.. D.. Ba1 Gf5 Gf5 G..
-D.. D.. Er. Dk3 B.. A.. Gf5 G..
-D.. D.. D.. Dk3 A4. A.. Ge. G..
-F.. F.. F.. D.. A.. A.. A.. A..
-F.. F.. F.. F.. A8. A.. A8. A..
-Fb4 Fb4 F.. Fc. A.. A.. A4. A..
-open Grandma's_House 1 5 E door
-open Grandma's_House 1 5 W door
-open Grandma's_House 2 3 S door
-open Grandma's_House 3 5 W door
-open Grandma's_House 4 2 E door
-open Grandma's_House 5 6 E door
-open Grandma's_House 5 3 S door
-open Grandma's_House 6 5 W door
-open Grandma's_House 1 5 N window
-person C Comet m hat
-person P Pebble f
+B.. B.. E.. E.. Ez6 E.. Cd4 Ce.
+B.. B.. B.. C.. Ez6 C.. Cd4 C..
+Bb2 Bb2 C.. Cr. C.. C.. C.. Cr.
+C.. C.. Ce. C.. C.. C.. C.. C..
+A.. C.. Cd3 Cd3 D.. Dn5 D.. D..
+Aa1 C.. F.. C.. D.. Dn5 Dn5 G..
+Aa1 A.. Fc. D.. D.. D.. D.. Gp.
+A.. F.. F.. D.. G.. Gp. G.. G..
+person C Comet m
+person V Vixen f scarf
 person F Frosty m glasses
-person M Mrs_Claus f hat
-person G Ginger m
-person V Vixen f glasses,scarf
-person T Tinsel m hat,scarf
+person M Mrs_Claus f
+person S Santa m scarf
+person P Pebble f scarf
+person N Noel m glasses
 silent ? Stocking m
-barred animals CV C D E F G off 8 a z b c f e
-barred outdoors F B C D E F G off a
-clue C is not on b
-clue P dir F 0 1
-clue P is line row z
-clue P is not sees z
-clue F dir T 1 0
-clue M is in C|G
-clue M is col 1
-clue G others scarf 1
-clue V is sees 4
-clue T is col 3
-clue T is areacorner
-extra C is sees a
-extra F is line col e
-extra G is not sees c
-extra G is border
-extra V is not sees 8
-extra T is in E|F
-solution C=1:4:5 P=1:2:8 F=1:7:7 M=1:1:1 G=1:8:4 V=1:5:6 T=1:6:3 ?=1:3:2
+barred animals CV B C D E G off a b d e z c
+barred outdoors F A B C D E G off a
+clue C offset V * -1
+clue V is not in C
+clue F is not border
+clue F dist N 7
+clue M only beside r
+clue S is line col p
+clue P is beside z
+clue N dir M 0 1
+extra C is not sees c
+extra V is in A|E
+extra M is not sees e
+extra M is line col d
+extra S is in C
+extra S is line row e
+extra N is corner
+extra N is not sees d
+solution C=1:5:1 V=1:7:2 F=1:6:3 M=1:3:7 S=1:4:6 P=1:1:4 N=1:8:8 ?=1:2:5
 ''',
   '''
 case christmas-expert-062
@@ -37350,67 +37381,67 @@ solution N=1:6:5 V=1:4:3 C=1:2:2 S=1:8:8 J=1:3:6 G=1:7:1 F=1:1:4 ?=1:5:7
 ''',
   '''
 case christmas-expert-065
-title The Unlucky Present in the Kitchen
+title The Unlucky Present in the Hall
 setting cabin
 lost present
 area A Snowy Yard
 area B Parlour
-area C Bedroom
+area C Hall
 area D Kitchen
 area E Porch
 area F Pantry
-area G Hall
+area G Bedroom
 kind m block hedge
 kind n block snow pile
 kind z sit long rug
 kind f block fireplace
+kind 2 block clothes rack
+kind j block kitchen worktop
+kind 5 sit corner bench
+kind s block shelf
 kind b sit bed
-kind o block stove
-kind l block lantern
-kind k block barrel
-kind 8 block bookshelf
 grid Cabin 8 8
 F.. B.. B.. B.. Bz2 Bz2 Bz2 B..
 F.. C.. B.. B.. B.. B.. B.. B..
-Fk. C.. Cb3 Cb3 A.. A.. B.. Bf.
-D.. A.. A.. A.. A.. G.. G.. G8.
-D.. A.. A.. A.. An. G8. G.. G..
-D.. A.. Am1 Am1 An. E.. E.. E..
-D.. Do. D.. Am1 A.. E.. El. E..
-D.. A.. A.. A.. A.. E.. E.. El.
-open Cabin 2 2 W door
-open Cabin 3 6 S door
-open Cabin 3 8 S door
-open Cabin 4 1 N door
+Fs. C.. C23 C23 A.. A.. B.. Bf.
+D.. A.. A.. A.. A.. G.. Gb6 G..
+D.. A.. A.. A.. An. G.. Gb6 G..
+D.. A.. Am1 Am1 An. E55 E55 E..
+Dj4 D.. D.. Am1 A.. E.. E55 E..
+Dj4 A.. A.. A.. A.. E.. E.. E..
+open Cabin 1 2 W door
+open Cabin 3 5 W door
+open Cabin 3 7 S door
+open Cabin 6 8 N door
+open Cabin 4 1 W window
+open Cabin 5 8 E window
+person C Comet m hat,glasses
 person D Dasher m hat
-person N Noel m
-person F Frosty m
+person T Tinsel m
+person V Vixen f glasses
+person S Santa m hat
 person P Pebble f
-person J Juniper f hat,glasses
-person M Mrs_Claus f glasses
-person B Blitzen m glasses
+person M Mrs_Claus f
 silent ? Present m
-barred animals DB B C D F G off b
-barred outdoors F B C D F G
-clue D is front door
-clue D others glasses 1
-clue N is in E|F
-clue F dir M 1 1
-clue F only beside n
-clue P is col 2
-clue J others any 1
-clue J is row 8
-clue M dir P 1 0
-clue B is beside m
-extra N is line row n
-extra N is areacorner
-extra F is line col z
-extra P is border
-extra J is sees l
-extra M is line row 8
-extra B is line col m
-extra B is sees n
-solution D=1:3:6 N=1:6:8 F=1:7:5 P=1:1:2 J=1:8:7 M=1:4:1 B=1:5:3 ?=1:2:4
+barred animals CDV B C D F G off 5 b
+clue C alone
+clue C is line col f
+clue D offset M * 2
+clue T dir V -1 -1
+clue T is areacorner
+clue V is row 6
+clue S is in B|C
+clue S is line col 2
+clue S is not sees z
+clue P is col 6
+clue M others any 1
+extra D is sees n
+extra T is not sees b
+extra V is not sees 5
+extra P is in G
+extra M is in B|D
+extra M is col 3
+solution C=1:8:8 D=1:3:5 T=1:4:1 V=1:6:2 S=1:2:4 P=1:5:6 M=1:7:3 ?=1:1:7
 ''',
   '''
 case christmas-expert-066
@@ -37892,75 +37923,74 @@ solution P=1:8:3 F=1:2:5 T=1:6:9 B=1:5:2 J=1:9:6 C=1:4:7 G=1:7:8 D=1:1:4 ?=1:3:1
 ''',
   '''
 case christmas-expert-073
-title The Favourite Toy Drum in the Kitchen
+title The Favourite Toy Drum in the Living Room
 setting grandma
 lost toy_drum
-area A Hall
-area B Bedroom
+area A Bedroom
+area B Hall
 area C Bathroom
-area D Living Room
-area E Snowy Garden
-area F Kitchen
-area G Garage
-kind r sit rug
+area D Kitchen
+area E Living Room
+area F Garage
+area G Snowy Garden
 kind b sit bed
-kind u sit long rug
-kind z sit bathtub
-kind d sit sofa
-kind e sit armchair
 kind c sit chair
+kind w block wardrobe
+kind r sit rug
+kind z sit bathtub
+kind p block plant
 kind n block corner counter
+kind t block table
+kind f sit corner sofa
 kind a sit car
-kind 8 sit sledge
-kind 9 block tool bench
+kind 3 block pine tree
 grid Grandma's_House 9 9
-Cz3 Cz3 C.. C.. C.. G.. A.. Ar. G..
-C.. C.. C.. C.. C.. G.. Ga6 G8. G..
-C.. Fn5 Fn5 F.. F.. G.. Ga6 G.. G..
-D.. F.. Fn5 F.. G.. G.. G.. G97 G97
-Dd4 F.. G.. G.. G.. G.. G.. G.. G..
-Dd4 D.. G.. G.. G.. G.. G8. G.. B..
-De. E.. E.. B.. B.. B.. B.. B.. B..
-D.. E.. Ec. B.. B.. Bu2 Bu2 Bu2 B..
-E.. Ec. E.. Bb1 Bb1 B.. B.. B.. B..
-open Grandma's_House 4 4 S door
-open Grandma's_House 6 2 N door
-open Grandma's_House 6 2 E door
-open Grandma's_House 8 1 S door
-open Grandma's_House 7 3 N door
-open Grandma's_House 1 6 N window
+A.. A.. A.. Ac. Cz3 Cz3 C.. C.. C..
+A.. A.. Ab1 A.. C.. C.. Cp. C.. C..
+Ac. A.. Ab1 A.. D.. D.. D.. D.. D..
+A.. A.. A.. E.. D.. D.. D.. D.. Dn4
+E.. E.. E.. Ef5 Ef5 Dt. Dc. Dn4 Dn4
+E.. E.. E.. Er. Ef5 E.. F.. F.. F..
+E.. E.. B.. B.. E.. E.. E.. F.. F..
+G.. G3. Bw2 B.. E.. B.. E.. Fa6 Fa6
+B.. Br. Bw2 B.. B.. Br. F.. F.. F..
+open Grandma's_House 1 4 E door
+open Grandma's_House 2 6 S door
+open Grandma's_House 3 4 E door
+open Grandma's_House 4 3 E door
+open Grandma's_House 5 7 S door
+open Grandma's_House 9 6 E door
 open Grandma's_House 1 7 N window
-person J Juniper f scarf
-person V Vixen f hat,scarf
-person T Tinsel m hat,glasses
+open Grandma's_House 9 9 E window
+open Grandma's_House 9 5 S window
 person G Ginger m
-person M Mrs_Claus f hat
-person S Santa m glasses
-person P Pebble f hat
-person N Noel m hat
+person F Frosty m
+person C Comet m hat,scarf
+person S Santa m hat
+person N Noel m
+person M Mrs_Claus f scarf
+person P Pebble f glasses
+person V Vixen f hat
 silent ? Toy_drum m
-barred animals V A B C D F off b z d e c a 8
-clue J dir S -1 0
-clue J is not on z
-clue J with S
-clue V only beside 8
-clue T is row 8
-clue G dist P 8
-clue G is sees e
-clue M is beside c
-clue M is not border
+barred animals CV A B C D E off b c z f a
+barred outdoors F A B C D E F off a
+clue G is in A|C
+clue F is not beside t
+clue C is not sees a
+clue S dir G 1 -1
+clue S is in B|E
 clue S is areacorner
-clue P is in D|G
-clue N is beside 9
-extra V is sees a
-extra T only on u
-extra G is not sees c
-extra S is in A|C
-extra S is in C|G
-extra P is line col a
-extra P is not sees d
-extra N is border
-solution J=1:1:4 V=1:3:8 T=1:8:6 G=1:6:1 M=1:7:3 S=1:2:5 P=1:4:7 N=1:5:9 ?=1:9:2
+clue N is line row p
+clue N is line col 3
+clue M is not sees t
+clue M is line row n
+clue P only beside w
+clue V is front window
+extra G only on z
+extra C is line row f
+extra M is in D
+extra P is not border
+solution G=1:1:6 F=1:8:1 C=1:6:7 S=1:5:5 N=1:2:2 M=1:4:8 P=1:7:3 V=1:9:9 ?=1:3:4
 ''',
   '''
 case christmas-expert-074
@@ -38170,69 +38200,72 @@ solution G=1:4:2 N=1:1:9 S=1:5:4 J=1:6:6 D=1:8:5 T=1:7:7 M=1:2:8 F=1:9:1 ?=1:3:3
 ''',
   '''
 case christmas-expert-077
-title The Special Mitten in the Kitchen
+title The Special Mitten in the Pantry
 setting cabin
 lost mitten
-area A Hall
-area B Parlour
-area C Pantry
+area A Pantry
+area B Hall
+area C Porch
 area D Bedroom
 area E Kitchen
-area F Porch
-area G Snowy Yard
-kind x block fir tree
-kind f block fireplace
-kind k block barrel
-kind 4 block larder shelves
-kind b sit bed
-kind c sit chair
-kind h block bookcase
-kind w block corner counter
+area F Snowy Yard
+area G Parlour
 kind s block shelf
-kind g sit sleigh
+kind 4 block larder shelves
+kind x block fir tree
+kind n block snow pile
+kind 5 sit corner bench
+kind b sit bed
+kind j block kitchen worktop
+kind 0 block log pile
+kind 7 sit sledge
 kind l block lantern
-kind m block hedge
+kind f block fireplace
+kind u sit corner sofa
+kind a sit armchair
 grid Cabin 9 9
-Bf. B.. B.. D.. D.. D.. Dc. D.. D..
-B.. D.. Db3 D.. D.. D.. Dh4 Dh4 D..
-D.. Dc. Db3 D.. D.. D.. E.. D.. E..
-G.. Gl. G.. D.. Db2 Db2 E.. E.. E..
-G.. G.. Gg6 G.. G.. G.. E.. Ew5 E..
-G.. G.. Gg6 G.. G.. F.. Es. Ew5 Ew5
-Gl. G.. G.. Gm7 Gm7 Fc. C.. E.. E..
-A.. Ax. C.. G.. C.. C.. C.. C.. C..
-C.. C.. C.. C.. Ck. Ck. C.. C41 C41
-open Cabin 3 2 S door
-open Cabin 5 7 W door
-open Cabin 8 3 N door
-open Cabin 1 1 W window
-open Cabin 8 1 W window
-person F Frosty m glasses
-person V Vixen f hat,scarf
-person G Ginger m glasses
+C.. C.. C.. C.. F7. F.. F.. Fn. F..
+C.. C.. C.. C.. F05 F05 F05 F.. F..
+C.. C.. C.. C.. Fn. F.. F.. Fl. F7.
+C52 C.. Cn. G.. B.. F.. F.. F.. F..
+C52 C52 G.. G.. B.. A.. F.. F.. F..
+C.. G.. G.. G.. Bx. As. A.. A.. A..
+G.. G.. G.. E.. A.. A.. A.. A41 A41
+Ga. Gu6 Gu6 E.. Ej4 D.. As. A.. A..
+G.. Gf. Gu6 E.. Ej4 D.. Db3 Db3 D..
+person S Santa m hat
+person N Noel m glasses,scarf
 person M Mrs_Claus f
-person P Pebble f glasses
-person B Blitzen m hat,scarf
-person T Tinsel m hat
-person S Santa m
+person V Vixen f hat,glasses
+person G Ginger m
+person C Comet m
+person P Pebble f glasses,scarf
+person J Juniper f glasses,scarf
 silent ? Mitten m
-barred animals VB A B C D E off b c g
-barred outdoors F A B C D E off g
-clue F is line row l
-clue V dir P 0 -1
-clue G is sees 4
-clue M offset B 1 *
-clue P only on c
-clue B is beside m
-clue T is corner
-clue S is beside h
-extra F is beside g
-extra G is line col h
-extra M is beside w
-extra P is in D|E
-extra B is line row s
-extra S is line row h
-solution F=1:4:3 V=1:5:1 G=1:9:7 M=1:7:8 P=1:3:2 B=1:6:4 T=1:1:9 S=1:2:6 ?=1:8:5
+barred animals VC A B D E G off 5 b 7 u a
+clue S dir J 0 -1
+clue N is line row l
+clue M dist C 5
+clue V is not border
+clue V only beside 5
+clue G is in D
+clue G is col 7
+clue C others hat 2
+clue C is line col u
+clue P notwith N
+clue J dist N 3
+extra S is not sees s
+extra S is not sees u
+extra N is not sees 0
+extra N is not sees 5
+extra M is in G
+extra M is not sees a
+extra C is row 2
+extra P is line col j
+extra P is in A|F
+extra J is in D|F
+extra J is line col n
+solution S=1:1:1 N=1:3:9 M=1:6:4 V=1:4:2 G=1:9:7 C=1:2:3 P=1:7:5 J=1:5:8 ?=1:8:6
 ''',
   '''
 case christmas-expert-078
@@ -38731,65 +38764,74 @@ case christmas-expert-085
 title The Unlucky Sleigh Bell in the Snowy Garden
 setting grandma
 lost bell
-area A Living Room
-area B Kitchen
-area C Bedroom
-area D Snowy Garden
+area A Bedroom
+area B Living Room
+area C Kitchen
+area D Hall
 area E Garage
 area F Bathroom
-area G Hall
-kind f sit corner sofa
+area G Snowy Garden
+kind b sit bed
+kind d sit sofa
 kind r sit rug
 kind m block fireplace
-kind k block kitchen worktop
-kind b sit bed
-kind h block hedge
-kind 8 sit sledge
+kind n block corner counter
+kind p block plant
+kind q block bookshelf
 kind a sit car
 kind z sit bathtub
-kind p block plant
-kind w block wardrobe
-kind o block bookcase
+kind i sit long bench
+kind h block hedge
 grid Grandma's_House 9 9
-G.. G.. G.. G.. G.. F.. F.. F.. B..
-G.. G.. Go8 Gw7 F.. Fp. Fz6 Fz6 Bk2
-G.. G.. Go8 Gw7 G.. F.. F.. B.. Bk2
-G.. Gr. E.. E.. F.. F.. F.. F.. A..
-E.. E.. Ea5 Ea5 E.. E.. F.. A.. A..
-E.. E.. E.. E.. E8. E.. Fp. Am. A..
-E.. E.. E8. Cb3 C.. A.. A.. A.. A..
-Dh4 D.. D8. Cb3 C.. A.. Af1 A.. A..
-Dh4 D.. D.. D.. D.. Af1 Af1 Ar. A..
-person V Vixen f
-person S Santa m scarf
-person B Blitzen m
-person D Dasher m scarf
-person J Juniper f hat,scarf
-person F Frosty m scarf
-person G Ginger m hat
-person M Mrs_Claus f scarf
+D.. D.. Dq. D.. D.. B.. B.. B.. B..
+Dq. D.. C.. D.. Br. Bd2 B.. Bm. B..
+D.. D.. Cp. F.. B.. Bd2 Br. B.. B..
+C.. C.. Cn3 F.. E.. B.. B.. B.. B..
+C.. Cn3 Cn3 F.. Ea4 Ea4 G.. G.. G..
+C.. C.. C.. Fz5 Fz5 E.. G.. Gh7 G..
+C.. Cp. C.. A.. E.. E.. G.. Gh7 G..
+C.. A.. A.. A.. Ab1 Ab1 G.. G.. G..
+C.. A.. A.. A.. A.. A.. Gi6 Gi6 Gi6
+open Grandma's_House 2 5 N door
+open Grandma's_House 2 3 W door
+open Grandma's_House 2 4 S door
+open Grandma's_House 5 3 E door
+open Grandma's_House 5 5 S door
+open Grandma's_House 8 5 N door
+open Grandma's_House 8 2 W door
+open Grandma's_House 8 6 E door
+open Grandma's_House 4 9 E window
+open Grandma's_House 9 4 S window
+person N Noel m hat,glasses
+person F Frosty m hat,glasses
+person D Dasher m hat
+person M Mrs_Claus f
+person T Tinsel m scarf
+person P Pebble f
+person C Comet m
+person B Blitzen m hat
 silent ? Bell m
-barred animals VBD A B C F G off f b 8 a z
-barred outdoors F A B C E F G off a
-clue V is col 2
-clue V is line row a
-clue S is col 9
-clue B dist V 2
-clue B is line row m
-clue D is in E
-clue D is border
-clue J is in F
-clue J is not beside p
-clue F is not in E
-clue G is line row p
-clue G dist M 4
-clue M only beside w
-extra S is in A|E
-extra S is not sees r
-extra D is not sees a
-extra J is not sees p
-extra G is in B|F
-solution V=1:5:2 S=1:4:9 B=1:6:3 D=1:7:1 J=1:1:7 F=1:9:4 G=1:2:8 M=1:3:5 ?=1:8:6
+barred animals DCB A B C D F off b d a z i
+barred outdoors F A B C D E F off a
+clue N is not sees r
+clue N is in B|E
+clue F is on i
+clue F is sees h
+clue D is in A|E
+clue M dist N 9
+clue T is col 4
+clue T is in A|G
+clue P is front door
+clue P is not beside p
+clue C is col 5
+clue B dir F 0 -1
+extra N is not sees a
+extra M is in C|D
+extra M is line col n
+extra T is not sees b
+extra P is in C|G
+extra B is line col i
+solution N=1:1:9 F=1:9:8 D=1:6:6 M=1:3:2 T=1:7:4 P=1:8:1 C=1:4:5 B=1:5:7 ?=1:2:3
 ''',
   '''
 case christmas-expert-086
@@ -38997,73 +39039,72 @@ case christmas-expert-089
 title The Midnight Stocking in the Parlour
 setting cabin
 lost stocking
-area A Kitchen
-area B Parlour
-area C Pantry
-area D Porch
-area E Bedroom
-area F Hall
-area G Snowy Yard
-kind o block stove
-kind j block kitchen worktop
-kind c sit chair
-kind a sit armchair
-kind e block crate
+area A Porch
+area B Pantry
+area C Parlour
+area D Kitchen
+area E Snowy Yard
+area F Bedroom
+area G Hall
 kind l block lantern
-kind 0 block log pile
+kind k block barrel
+kind y block wardrobe
+kind f block fireplace
+kind w block corner counter
+kind o block stove
+kind s block shelf
 kind b sit bed
-kind h block bookcase
+kind r sit rug
+kind c sit chair
+kind z sit long rug
 grid Cabin 9 9
-E.. E.. E.. E.. G.. G.. C.. C.. C..
-Eb3 Eb3 E.. E.. Gl. G.. C.. C.. Ce.
-E.. E.. E.. E.. G.. G.. Gl. G.. C..
-E.. E.. Eb4 Eb4 D.. Dc. D.. D.. D..
-B.. B.. E.. F.. Fh5 D.. Dl. D.. Dl.
-B.. Ba. A.. F.. Fh5 F.. D.. D.. D..
-A.. Ao. A.. F.. D.. D.. D.. D.. D..
-Aj1 A.. Ac. A.. A.. D02 D02 D02 D..
-Aj1 A.. A.. A.. A.. A.. A.. D.. Dc.
-open Cabin 1 7 W door
-open Cabin 3 9 S door
-open Cabin 4 5 W door
-open Cabin 6 3 N door
-open Cabin 7 1 N door
-open Cabin 8 5 E door
-open Cabin 2 9 E window
-open Cabin 5 1 W window
-open Cabin 9 5 S window
-person N Noel m
-person V Vixen f hat
-person C Comet m
+C.. C.. D.. D.. D.. D.. F.. F.. F..
+C.. Cf. D.. D.. D.. D.. F.. Fc. Fr.
+C.. D.. D.. Ds. D.. F.. F.. B.. B..
+C.. Dw2 Dw2 D.. D.. Fz4 F.. B.. B..
+C.. Dw2 D.. Do. F.. Fz4 Fc. By1 By1
+E.. A.. D.. D.. F.. Fz4 F.. F.. B..
+E.. A.. A.. G.. G.. F.. F.. F.. Bk.
+E.. E.. Al. Gz5 Gz5 Gz5 F.. F.. F..
+El. G.. G.. G.. G.. G.. Fb3 Fb3 F..
+open Cabin 3 1 E door
+open Cabin 6 9 W door
+open Cabin 6 4 S door
+open Cabin 8 7 W door
+open Cabin 1 3 N window
+open Cabin 1 7 N window
+open Cabin 6 9 E window
+person J Juniper f hat
+person S Santa m hat,glasses
+person C Comet m hat,scarf
 person T Tinsel m hat
-person B Blitzen m
-person P Pebble f glasses
-person F Frosty m
+person G Ginger m hat
+person N Noel m hat,scarf
+person F Frosty m hat,glasses,scarf
 person M Mrs_Claus f
 silent ? Stocking m
-barred animals VCB A B C E F off c a b
-barred outdoors F A B C E F
-clue N offset B -3 *
-clue V with C
-clue V is not sees 0
-clue C offset B -1 *
-clue T dist C 6
-clue B is not sees j
-clue P is col 4
-clue F is sees b
-clue F is on c
-clue M is on b
-clue M is not border
-extra N is in A|E
-extra N is in E|G
-extra C is not sees c
-extra C is line col 0
-extra T is sees 0
-extra T is not sees l
-extra B is in D|E
-extra P is in E
-extra P is line col b
-solution N=1:3:1 V=1:7:9 C=1:5:8 T=1:8:5 B=1:6:7 P=1:1:4 F=1:4:6 M=1:2:2 ?=1:9:3
+barred animals C B C D F G off b c
+barred outdoors F B C D F G
+clue J only beside y
+clue S is line col o
+clue C is in E
+clue T alonewith N
+clue G diag F
+clue N dir S 1 -1
+clue F is sees l
+clue M is line col b
+clue * count 2 on c
+extra J is line col k
+extra S is sees s
+extra C is line row z
+extra C is line col l
+extra T is not sees f
+extra T is not sees r
+extra G is beside r
+extra N is in F|G
+extra F is beside l
+extra M is sees z
+solution J=1:4:9 S=1:1:4 C=1:6:1 T=1:8:6 G=1:2:8 N=1:9:2 F=1:7:3 M=1:5:7 ?=1:3:5
 ''',
   '''
 case christmas-expert-090
@@ -39563,74 +39604,71 @@ case christmas-expert-097
 title The Enchanted Snow Globe in the Garage
 setting grandma
 lost snow_globe
-area A Living Room
-area B Bedroom
-area C Kitchen
-area D Garage
-area E Hall
-area F Bathroom
-area G Snowy Garden
-kind g sit long sofa
-kind e sit armchair
-kind b sit bed
-kind n block corner counter
-kind s block shelf
-kind l block long table
-kind c sit chair
-kind a sit car
-kind 9 block tool bench
-kind x block clothes rack
+area A Snowy Garden
+area B Bathroom
+area C Bedroom
+area D Hall
+area E Garage
+area F Kitchen
+area G Living Room
+kind 4 block snow pile
 kind z sit bathtub
-kind h block hedge
+kind b sit bed
+kind r sit rug
+kind w block wardrobe
+kind a sit car
+kind k block kitchen worktop
+kind t block table
+kind c sit chair
+kind d sit sofa
+kind e sit armchair
+kind u sit long rug
 grid Grandma's_House 9 9
-B.. B.. B.. F.. Fz9 D.. D.. D.. G..
-B.. B.. B.. F.. Fz9 D96 D96 D.. G..
-Bb2 Bb2 F.. F.. Da5 Da5 D.. Gha Gha
-C.. B.. F.. F.. E.. D.. D.. G.. G..
-C.. Cn3 E.. Ex8 E.. D.. D.. D.. Gc.
-Cn3 Cn3 E.. Ex8 E.. D.. D97 D97 G..
-Cc. Cl4 C.. C.. E.. D.. Ag1 Ag1 Ag1
-C.. Cl4 C.. C.. Cs. D.. Ae. A.. A..
-C.. Cs. C.. C.. C.. A.. A.. A.. A..
-open Grandma's_House 2 3 E door
-open Grandma's_House 6 8 E door
-open Grandma's_House 5 6 W door
-open Grandma's_House 7 4 E door
-open Grandma's_House 7 9 N door
-open Grandma's_House 9 6 W door
-open Grandma's_House 1 6 N window
-open Grandma's_House 4 1 W window
-person C Comet m
-person N Noel m hat
+D.. D.. D.. A.. A4. A.. A.. B.. B..
+Dw3 D.. D.. E.. Bz1 Bz1 B.. B.. B..
+Dw3 D.. G.. E.. E.. E.. C.. C.. C..
+G.. D.. G.. G.. G.. E.. C.. Cr. Cb2
+Ge. Gd6 Gd6 G.. Ea4 Ea4 C.. C.. Cb2
+G.. G.. G.. G.. G.. E.. E.. C.. C..
+G.. G.. G.. G.. F.. F.. F.. F.. F..
+G.. G.. G.. G.. Ft. Fc. F.. F.. F..
+G.. Gu7 Gu7 Gu7 Ft. Fc. Fk5 Fk5 F..
+open Grandma's_House 1 4 S door
+open Grandma's_House 2 3 S door
+open Grandma's_House 2 5 S door
+open Grandma's_House 2 7 S door
+open Grandma's_House 5 5 N door
+open Grandma's_House 1 1 N window
+open Grandma's_House 6 9 E window
+person N Noel m
+person J Juniper f
+person T Tinsel m hat,scarf
+person D Dasher m
 person B Blitzen m
-person J Juniper f hat
-person P Pebble f glasses
+person P Pebble f
 person V Vixen f glasses,scarf
-person T Tinsel m hat
-person D Dasher m glasses,scarf
+person S Santa m hat
 silent ? Snow_globe m
-barred animals CBVD A B C E F off g e b c a z
-clue C dir D 0 -1
-clue C is line col h
-clue N others f 1
-clue B others hat 1
-clue J is beside b
-clue P is not sees n
-clue V dir D 1 0
-clue V is beside 9
-clue T dist D 10
-clue T is not sees x
-clue D is row 2
-extra C is in A|D
-extra N is on a
-extra B is sees a
-extra J is line col s
-extra P is not sees s
-extra P is in A|E
-extra V is line col g
-extra T is not sees z
-extra D is in F|G
-solution C=1:1:8 N=1:3:5 B=1:8:6 J=1:4:2 P=1:6:3 V=1:5:7 T=1:7:4 D=1:2:9 ?=1:9:1
+barred animals DBV B C D F G off z b a c d e
+clue N alonewith S
+clue J others f 1
+clue T offset B 1 *
+clue T is line col d
+clue D only beside a
+clue B is not sees 4
+clue P dir J 0 -1
+clue V others any 2
+clue S is sees d
+extra N is in A|D
+extra N is areacorner
+extra J is in B|F
+extra J is not sees z
+extra T is in A|G
+extra P is line col r
+extra P is in C|F
+extra V is line col t
+extra S is front door
+solution N=1:1:1 J=1:9:9 T=1:7:2 D=1:4:6 B=1:6:7 P=1:8:8 V=1:3:5 S=1:2:3 ?=1:5:4
 ''',
   '''
 case christmas-expert-098
@@ -40390,79 +40428,74 @@ solution T=1:1:3 J=1:6:9 M=1:9:6 D=1:4:8 G=1:2:5 C=1:7:4 N=1:8:2 F=1:3:1 ?=1:5:7
 ''',
   '''
 case christmas-expert-109
-title The Wonderful Toy Train in the Bedroom
+title The Wonderful Toy Train in the Garage
 setting grandma
 lost toy_train
-area A Garage
-area B Living Room
-area C Snowy Garden
+area A Kitchen
+area B Garage
+area C Living Room
 area D Hall
-area E Bathroom
-area F Bedroom
-area G Kitchen
+area E Bedroom
+area F Snowy Garden
+area G Bathroom
+kind n block corner counter
 kind a sit car
-kind g sit long sofa
-kind r sit rug
-kind h block hedge
-kind 4 block snow pile
-kind 8 sit sledge
-kind x block clothes rack
-kind z sit bathtub
+kind d sit sofa
+kind e sit armchair
+kind 2 block fir tree
+kind t block table
 kind p block plant
 kind b sit bed
 kind c sit chair
-kind u sit long rug
-kind k block kitchen worktop
+kind j block fence
+kind z sit bathtub
 grid Grandma's_House 9 9
-A.. A.. C.. C.. C.. C.. C.. E.. E..
-A.. Aa1 F.. Fc. C8. C.. C.. Er. E..
-A.. Aa1 F.. C.. Ch3 C4. C.. E.. E..
-Fu7 Fu7 Fu7 C.. Ch3 E.. E.. E.. Ep.
-F.. F.. F.. C4. C.. E.. E.. E.. E..
-Fc. Fb6 F.. B.. B.. B.. Ez5 Ez5 E..
-F.. Fb6 F.. Bg2 Bg2 Bg2 Br. Dx4 D..
-F.. F.. G.. Gk8 Gk8 B.. B.. Dx4 D..
-F.. F.. G.. G.. G.. B.. D.. D.. D..
-open Grandma's_House 1 2 E door
-open Grandma's_House 5 4 W door
-open Grandma's_House 6 4 N door
-open Grandma's_House 6 6 N door
-open Grandma's_House 7 3 S door
-open Grandma's_House 7 4 S door
-open Grandma's_House 9 6 E door
-open Grandma's_House 8 9 E window
-open Grandma's_House 9 6 S window
-person G Ginger m hat,glasses,scarf
-person T Tinsel m scarf
-person V Vixen f
-person B Blitzen m
-person S Santa m
-person C Comet m
-person P Pebble f glasses,scarf
-person N Noel m hat
+F.. F.. E.. E.. E.. Ba2 Ba2 B.. B..
+F.. F.. F.. E.. Ec. B.. B.. B.. B..
+F.. Fj5 Fj5 Fj5 E.. E.. Eb4 B.. B..
+F.. F.. F.. E.. E.. E.. Eb4 C.. C..
+F.. An1 A.. A.. G.. G.. C2. Ce. C..
+F.. An1 An1 G.. G.. G.. Cd3 Cd3 C..
+A.. A.. A.. Gz6 Gz6 C.. C.. C.. C..
+A.. A.. A.. A.. C.. C.. Ct. C.. C..
+A.. A.. A.. D.. Dp. C.. C.. C.. C..
+open Grandma's_House 1 3 S door
+open Grandma's_House 1 6 W door
+open Grandma's_House 5 7 N door
+open Grandma's_House 5 4 N door
+open Grandma's_House 9 6 W door
+open Grandma's_House 1 3 N window
+open Grandma's_House 9 2 S window
+person F Frosty m
+person C Comet m hat
+person S Santa m scarf
+person J Juniper f scarf
+person D Dasher m
+person N Noel m glasses
+person B Blitzen m hat
+person G Ginger m hat,glasses
 silent ? Toy_train m
-barred animals VBC B D E F G off a g 8 z b c
-clue G is not in E
-clue T is row 8
-clue V is row 2
-clue B others f 1
-clue S dist B 9
-clue S only on z
-clue C dir G 1 0
-clue C offset N 1 *
-clue P is on g
-clue N is sees c
-extra G is not sees a
-extra G is row 3
-extra T is not sees r
-extra T is not sees g
-extra V is in C|F
-extra B is border
-extra B is not sees 8
-extra P is line col k
-extra N is col 1
-extra N is not sees 4
-solution G=1:3:2 T=1:8:9 V=1:2:6 B=1:1:3 S=1:6:7 C=1:5:5 P=1:7:4 N=1:4:1 ?=1:9:8
+barred animals CDB A C D E G off a d e b c z
+barred outdoors F A B C D E G off a
+clue F others any 1
+clue C dist S 11
+clue S is not beside n
+clue J is line row 2
+clue D dir F 0 1
+clue N is beside t
+clue N is not sees d
+clue B dist D 3
+clue G is in F
+clue * group hat border
+extra F is sees j
+extra S is in A
+extra J is in F|G
+extra J is in C|G
+extra D is in B|E
+extra B is in B
+extra G is areacorner
+extra G is border
+solution F=1:4:2 C=1:3:9 S=1:8:3 J=1:5:5 D=1:2:6 N=1:9:7 B=1:1:8 G=1:6:1 ?=1:7:4
 ''',
   '''
 case christmas-expert-110
@@ -40659,51 +40692,53 @@ solution P=1:8:5 G=1:1:7 T=1:2:3 J=1:4:8 M=1:6:6 C=1:7:2 F=1:5:1 N=1:9:9 ?=1:3:4
 ''',
   '''
 case christmas-expert-113
-title The Enchanted Mitten in the Porch
+title The Enchanted Mitten in the Snowy Yard
 setting cabin
 lost mitten
 rule liar
-area A Hall
-area B Bedroom
+area A Bedroom
+area B Hall
 area C Snowy Yard
 area D Pantry
-area E Parlour
+area E Kitchen
 area F Porch
-kind r sit rug
 kind b sit bed
-kind c sit chair
+kind x block fir tree
 kind g sit sleigh
-kind e block crate
-kind f block fireplace
+kind n block snow pile
+kind s block shelf
+kind j block kitchen worktop
+kind t block table
+kind c sit chair
 kind v sit long bench
 grid Cabin 7 7
-C.. Ar. A.. B.. Bb2 Bb2 De.
-C.. C.. A.. Bc. B.. B.. D..
-C.. C.. C.. B.. Bb1 Bb1 B..
-Cg3 B.. B.. B.. B.. B.. Br.
-Cg3 Ef. B.. B.. B.. B.. F..
-C.. E.. B.. F.. F.. F.. F..
-E.. E.. E.. F.. Fv4 Fv4 Fv4
-open Cabin 1 3 E door
-open Cabin 2 6 E door
-open Cabin 7 1 W window
-person V Vixen f
-person G Ginger m
+F.. Fv4 F.. F.. C.. Cn. C..
+F.. Fv4 F.. F.. Cg2 Cg2 C..
+F.. Fv4 F.. F.. Cn. C.. C..
+Ec. Et. E.. C.. C.. C.. C..
+E.. E.. E.. B.. C.. A.. A..
+E.. E.. Ej3 Bx. A.. Ab1 Ab1
+E.. E.. Ej3 B.. D.. Ds. A..
 person D Dasher m
-person P Pebble f
-person T Tinsel m
 person M Mrs_Claus f
+person G Ginger m
+person N Noel m
+person P Pebble f
+person F Frosty m
 silent ? Mitten m
-barred animals VD A B D E off b c g v
-clue V is line row c
-clue G offset T * 1
-clue G is on b
-clue D dist M 6
-clue D only beside v
-clue P is sees c
-clue T is row 4
-clue M is beside r
-solution V=1:2:1 G=1:1:6 D=1:6:7 P=1:5:4 T=1:4:5 M=1:7:2 ?=1:3:3
+barred animals D A B D E off b g c v
+barred outdoors F A B D E off g
+clue D only beside n
+clue M offset P * -1
+clue M only on v
+clue G is border
+clue N is beside s
+clue N is beside v
+clue N is row 3
+clue P is not in D
+clue F alonewith M N
+clue * group f not border
+solution D=1:4:5 M=1:2:2 G=1:7:7 N=1:3:1 P=1:5:3 F=1:1:4 ?=1:6:6
 ''',
   '''
 case christmas-expert-114
@@ -41054,51 +41089,45 @@ setting grandma
 lost bell
 rule liar
 area A Hall
-area B Bedroom
+area B Bathroom
 area C Snowy Garden
 area D Kitchen
 area E Living Room
-area F Bathroom
+area F Bedroom
 kind q block bookshelf
-kind b sit bed
-kind 3 block pine tree
-kind 4 block snow pile
-kind k block kitchen worktop
-kind f sit corner sofa
-kind e sit armchair
 kind z sit bathtub
-kind 6 block washstand
+kind h block hedge
+kind 8 sit sledge
+kind n block corner counter
+kind f sit corner sofa
+kind r sit rug
+kind b sit bed
 grid Grandma's_House 7 7
-D.. D.. D.. E.. B.. A.. Aq.
-D.. D.. D.. E.. Bb1 Bb1 B..
-Dk2 Dk2 D.. E.. E.. Ee. E..
-F.. F.. Fz4 E.. E.. Ef3 Ef3
-F.. F.. Fz4 C.. E.. Ef3 E..
-F.. F6. F.. C.. C.. C.. C3.
-C.. C.. C4. C.. C4. C.. C..
-open Grandma's_House 3 3 E door
-open Grandma's_House 3 3 S door
-open Grandma's_House 1 4 N window
-open Grandma's_House 1 7 N window
-open Grandma's_House 4 1 W window
+Dn3 D.. D.. E.. B.. A.. Aq.
+Dn3 Dn3 D.. E.. Bz1 Bz1 B..
+D.. D.. D.. E.. E.. E.. E..
+F.. F.. F.. Ef4 Ef4 E.. E..
+Fr. F.. Fb5 C.. Ef4 Er. E..
+F.. F.. Fb5 C8. C.. C.. C..
+C.. C8. Ch2 Ch2 C.. C.. C..
 person V Vixen f
 person D Dasher m
 person M Mrs_Claus f
 person T Tinsel m
+person S Santa m
 person P Pebble f
-person C Comet m
 silent ? Bell m
-barred animals VDC A B D E F off b f e z
-clue V is not beside e
-clue D dist T 5
-clue D is line row z
-clue M others f 0
-clue T alone
-clue P is in E
-clue P is in D
-clue P offset M * 2
-clue C is not sees 4
-solution V=1:7:7 D=1:5:4 M=1:4:1 T=1:1:5 P=1:3:3 C=1:6:6 ?=1:2:2
+barred animals VD A B D E F off z 8 f b
+clue V is in C|F
+clue D is line col n
+clue M dist S 5
+clue T is beside q
+clue T is col 7
+clue S is line col h
+clue P with S
+clue P diag T
+clue P is areacorner
+solution V=1:6:6 D=1:7:1 M=1:1:2 T=1:3:7 S=1:4:4 P=1:5:5 ?=1:2:3
 ''',
   '''
 case christmas-expert-122
@@ -41654,57 +41683,55 @@ solution S=1:1:1 N=1:6:5 B=1:3:3 F=1:4:4 T=1:7:2 J=1:2:7 ?=1:5:6
 ''',
   '''
 case christmas-expert-133
-title The Last Snow Globe in the Living Room
+title The Last Snow Globe in the Kitchen
 setting grandma
 lost snow_globe
 rule liar
-area A Bathroom
-area B Kitchen
-area C Garage
-area D Snowy Garden
-area E Hall
-area F Living Room
-kind z sit bathtub
-kind n block corner counter
+area A Bedroom
+area B Bathroom
+area C Hall
+area D Kitchen
+area E Garage
+area F Snowy Garden
+kind b sit bed
 kind c sit chair
+kind z sit bathtub
+kind q block bookshelf
+kind n block corner counter
 kind a sit car
-kind 8 sit sledge
-kind 3 block pine tree
-kind w block wardrobe
-kind r sit rug
-kind d sit sofa
-kind e sit armchair
+kind 5 block crate
+kind i sit long bench
 grid Grandma's_House 7 7
-E.. F.. F.. Fe. Fd5 Fd5 B..
-E.. E.. F.. B.. Bn2 Bc. B..
-Er. E.. B.. Bn2 Bn2 C.. C..
-E.. E.. B.. B.. C.. C8. D..
-Ew4 E.. A.. B.. C.. C.. D3.
-Ew4 A.. Az1 B.. C.. C.. D..
-A.. A.. Az1 Ca3 Ca3 D.. D3.
-open Grandma's_House 2 2 N door
-open Grandma's_House 2 5 N door
-open Grandma's_House 5 3 E door
-open Grandma's_House 7 3 E door
+F.. B.. Bz2 B.. E.. E.. E..
+Fi5 F.. Bz2 E.. Ea4 Ea4 E..
+Fi5 F.. C.. Cq. E5. E.. E5.
+Fi5 F.. A.. A.. E.. E.. E..
+F.. F.. Ac. A.. Ab1 E.. E..
+Dn3 D.. D.. A.. Ab1 A.. A..
+Dn3 Dn3 D.. D.. D.. A.. A..
+open Grandma's_House 1 4 E door
+open Grandma's_House 3 4 E door
+open Grandma's_House 5 3 W door
+open Grandma's_House 5 3 S door
+open Grandma's_House 6 1 N door
+person J Juniper f
 person F Frosty m
-person P Pebble f
-person S Santa m
 person T Tinsel m
+person N Noel m
 person V Vixen f
-person G Ginger m
+person M Mrs_Claus f
 silent ? Snow_globe m
-barred animals V A B E F off z c a 8 d e
-barred outdoors F A B C E F off a
-clue F dir G 1 0
-clue P is col 3
-clue S is front door
-clue S is not border
-clue T is beside c
-clue T is on a
-clue V dir F -1 -1
-clue V is line row 3
-clue G is line col r
-solution F=1:6:7 P=1:3:3 S=1:2:2 T=1:7:5 V=1:5:6 G=1:1:1 ?=1:4:4
+barred animals V A B C D off b c z a i
+barred outdoors F A B C D E off a
+clue J is sees c
+clue F is row 4
+clue T is beside n
+clue T is in B|C
+clue N is line row b
+clue V only beside 5
+clue M offset J * 3
+clue * more A F
+solution J=1:5:4 F=1:4:1 T=1:2:3 N=1:6:2 V=1:3:6 M=1:7:7 ?=1:1:5
 ''',
   '''
 case christmas-expert-134
@@ -41866,44 +41893,48 @@ title The Enchanted Toy Drum in the Bedroom
 setting cabin
 lost toy_drum
 rule liar
-area A Hall
-area B Bedroom
-area C Porch
-area D Pantry
-area E Parlour
-area F Kitchen
-kind h block bookcase
+area A Parlour
+area B Hall
+area C Snowy Yard
+area D Kitchen
+area E Bedroom
+area F Pantry
+kind x block fir tree
+kind z sit long rug
+kind a sit armchair
+kind 8 block bookshelf
+kind m block hedge
+kind 6 block pine tree
+kind o block stove
+kind t block table
+kind c sit chair
 kind b sit bed
-kind r sit rug
-kind n block snow pile
-kind e block crate
-kind f block fireplace
-kind w block corner counter
+kind s block shelf
 grid Cabin 7 7
-E.. E.. F.. F.. Cn. C.. C..
-E.. Ef. Fw3 Fw3 C.. Cn. C..
-E.. E.. Fw3 F.. F.. F.. Bb2
-A.. Ah1 B.. B.. B.. B.. Bb2
-A.. Ah1 B.. Br. B.. B.. B..
-D.. D.. D.. D.. D.. B.. B..
-De. De. D.. D.. D.. B.. B..
+D.. Dc. F.. Fs. Az1 Az1 Az1
+D.. Dt. F.. F.. A.. A.. Ax.
+D.. Do. D.. A.. A.. A.. B8.
+D.. Dc. Aa. A.. A.. A.. B..
+D.. Dt. C.. C.. Cm2 C6. E..
+D.. C.. C.. C.. Cm2 C.. Eb3
+D.. C.. C.. C.. C.. E.. Eb3
+person N Noel m
 person J Juniper f
-person V Vixen f
-person S Santa m
-person M Mrs_Claus f
-person B Blitzen m
 person T Tinsel m
+person D Dasher m
+person F Frosty m
+person G Ginger m
 silent ? Toy_drum m
-barred animals VB A B D E F off b
-clue J only beside b
-clue V offset M -2 *
-clue S is in D|E
-clue M is in A
-clue M is beside r
-clue B dir T -1 0
-clue T is in B|E
-clue * group m border
-solution J=1:5:7 V=1:2:5 S=1:7:3 M=1:4:4 B=1:1:6 T=1:3:1 ?=1:6:2
+barred animals D A B D E F off a c b
+barred outdoors F A B D E F
+clue N is line col 8
+clue J is beside a
+clue J is in A|B
+clue T is row 4
+clue D alonewith F G
+clue F only beside 6
+clue G is line col z
+solution N=1:1:7 J=1:3:4 T=1:4:2 D=1:5:3 F=1:6:6 G=1:7:5 ?=1:2:1
 ''',
   '''
 case christmas-expert-138
@@ -42263,59 +42294,55 @@ title The Magic Toy Train in the Snowy Garden
 setting grandma
 lost toy_train
 rule liar
-area A Garage
-area B Bedroom
+area A Snowy Garden
+area B Bathroom
 area C Living Room
-area D Snowy Garden
+area D Garage
 area E Hall
-area F Kitchen
-kind a sit car
-kind 9 block tool bench
-kind b sit bed
+area F Bedroom
+kind i sit long bench
+kind 3 block pine tree
+kind z sit bathtub
 kind r sit rug
 kind d sit sofa
 kind e sit armchair
-kind 8 sit sledge
+kind a sit car
 kind q block bookshelf
-kind n block corner counter
+kind b sit bed
 grid Grandma's_House 7 7
-E.. A.. A.. B.. B.. Br. B..
-E.. E.. A92 A.. B.. Bb3 B..
-E.. A.. A92 A.. A.. Bb3 B..
-Eq. C.. C.. A.. Aa1 B.. B..
-C.. Cd4 C.. A.. Aa1 B.. F..
-D.. Cd4 Ce. Fn5 F.. F.. F..
-D.. D8. Fn5 Fn5 F.. F.. F..
-open Grandma's_House 3 5 E door
-open Grandma's_House 3 3 S door
-open Grandma's_House 5 1 N door
-open Grandma's_House 4 7 S door
-open Grandma's_House 5 1 S door
+B.. B.. B.. Br. C.. Cd3 Ce.
+B.. Bz2 Bz2 B.. C.. Cd3 C..
+A3. A.. A.. C.. C.. C.. C..
+A.. A.. Ai1 Ai1 Ai1 C.. C..
+A.. F.. F.. A.. A.. D.. D..
+Fb5 Fb5 F.. E.. Da4 Da4 D..
+F.. F.. F.. E.. Eq. D.. D..
+open Grandma's_House 4 3 S door
+open Grandma's_House 4 6 S door
 open Grandma's_House 5 4 S door
-open Grandma's_House 6 3 E door
-open Grandma's_House 7 2 E door
-open Grandma's_House 1 1 N window
-open Grandma's_House 5 1 W window
-open Grandma's_House 6 7 E window
-person D Dasher m
+open Grandma's_House 5 5 S door
+open Grandma's_House 7 6 W door
+open Grandma's_House 1 7 E window
+open Grandma's_House 7 7 E window
+person G Ginger m
 person C Comet m
-person M Mrs_Claus f
-person V Vixen f
-person P Pebble f
 person T Tinsel m
+person F Frosty m
+person V Vixen f
+person J Juniper f
 silent ? Toy_train m
-barred animals DCV B C E F off a b d e 8
-clue D is in D
-clue D dist P 4
-clue D is in A|C
-clue C is sees a
-clue M notwith C
-clue V is not sees 8
-clue P is line col n
-clue T is not sees n
-clue T is row 7
-clue * group f not border
-solution D=1:1:2 C=1:3:5 M=1:6:6 V=1:2:4 P=1:4:3 T=1:7:1 ?=1:5:7
+barred animals CV B C E F off i z d e a b
+barred outdoors F B C D E F off a
+clue G is on d
+clue G is beside z
+clue G is line col b
+clue C is row 6
+clue T is not beside b
+clue F is line row i
+clue V is sees q
+clue J offset V * -1
+clue J is line row r
+solution G=1:2:1 C=1:6:7 T=1:5:3 F=1:4:2 V=1:7:6 J=1:1:5 ?=1:3:4
 ''',
   '''
 case christmas-expert-146
@@ -42881,63 +42908,72 @@ title The Enchanted Star in the Bathroom
 setting grandma
 lost star
 rule notouch
-area A Bedroom
-area B Living Room
+area A Snowy Garden
+area B Bedroom
 area C Garage
-area D Bathroom
-area E Snowy Garden
-area F Hall
-area G Kitchen
+area D Living Room
+area E Bathroom
+area F Kitchen
+area G Hall
+kind h block hedge
 kind b sit bed
+kind r sit rug
+kind a sit car
 kind g sit long sofa
 kind e sit armchair
-kind a sit car
+kind m block fireplace
 kind z sit bathtub
-kind h block hedge
-kind 4 block snow pile
-kind u sit long rug
 kind n block corner counter
-kind c sit chair
+kind q block bookshelf
 grid Grandma's_House 8 8
-B.. B.. Bg2 Bg2 Bg2 E.. E.. E..
-Ca3 G.. B.. Be. B.. E.. E.. E..
-Ca3 G.. Gn7 D.. B.. E.. Eh5 Eh5
-C.. Gn7 Gn7 D.. D.. E4. E.. E..
-C.. G.. G.. Dz4 F.. F.. A.. Ab1
-G.. Gc. G.. Dz4 Fu6 F.. A.. Ab1
-G.. G.. G.. F.. Fu6 F.. F.. F..
-G.. G.. G.. F.. Fu6 F.. F.. F..
-open Grandma's_House 4 6 S door
-open Grandma's_House 7 4 W door
-open Grandma's_House 4 1 W window
-open Grandma's_House 6 8 E window
-open Grandma's_House 8 5 S window
-person B Blitzen m
-person C Comet m
-person N Noel m
-person V Vixen f
-person G Ginger m
-person F Frosty m
+D.. D.. D.. C.. C.. E.. E.. E..
+D.. D.. Ca3 Ca3 C.. Ez5 Ez5 E..
+D.. D.. Dg4 D.. C.. G.. B.. B..
+D.. D.. Dg4 De. G.. Gq. B.. B..
+D.. D.. Dg4 D.. D.. Bb2 B.. Br.
+D.. Dm. D.. F.. B.. Bb2 B.. A..
+F.. F.. F.. Fn6 F.. B.. B.. Ah1
+F.. F.. Fn6 Fn6 F.. A.. A.. Ah1
+open Grandma's_House 2 4 S door
+open Grandma's_House 2 5 E door
+open Grandma's_House 2 6 S door
+open Grandma's_House 3 7 N door
+open Grandma's_House 5 4 S door
+open Grandma's_House 5 6 W door
+open Grandma's_House 7 6 W door
+open Grandma's_House 1 2 N window
+open Grandma's_House 1 5 N window
+open Grandma's_House 4 8 E window
+open Grandma's_House 8 3 S window
+person D Dasher m
 person T Tinsel m
+person F Frosty m
+person M Mrs_Claus f
+person G Ginger m
+person P Pebble f
+person N Noel m
 silent ? Star m
-barred animals BCV A B D F G off b g e a z c
-barred outdoors F A B C D F G off a
-clue B dir T 0 1
-clue C alone
-clue N is sees n
-clue V offset C -1 *
-clue G offset B * -2
-clue F is not sees n
-clue T is line row a
-extra B is row 1
-extra C is in C|D
-extra N is line row b
-extra V is in B|E
-extra G is not sees c
-extra G is not sees g
-extra F is line row n
-extra T is beside g
-solution B=1:1:7 C=1:5:1 N=1:6:3 V=1:4:8 G=1:7:5 F=1:3:6 T=1:2:4 ?=1:8:2
+barred animals D B D E F G off b a g e z
+barred outdoors F B C D E F G off a
+clue D is not sees q
+clue T dist G 5
+clue F others f 0
+clue M is line row g
+clue G is row 5
+clue P is in C|E
+clue N dist T 13
+extra D is in C
+extra T is not sees e
+extra T is not sees a
+extra F is areacorner
+extra M is not sees z
+extra M is line row e
+extra G is in B|E
+extra G is sees b
+extra P is on a
+extra N is in C|F
+extra N is in F|G
+solution D=1:3:5 T=1:1:8 F=1:8:6 M=1:4:2 G=1:5:7 P=1:2:3 N=1:7:1 ?=1:6:4
 ''',
   '''
 case christmas-expert-158
@@ -43125,64 +43161,76 @@ solution M=1:7:2 N=1:4:1 J=1:3:6 B=1:2:3 P=1:6:7 C=1:5:4 S=1:1:5 ?=1:8:8
 ''',
   '''
 case christmas-expert-161
-title The Spare Stocking in the Porch
+title The Spare Stocking in the Snowy Yard
 setting cabin
 lost stocking
 rule notouch
 area A Porch
-area B Hall
-area C Bedroom
-area D Parlour
-area E Pantry
-area F Snowy Yard
-area G Kitchen
-kind 0 block log pile
-kind l block lantern
-kind 2 block clothes rack
+area B Pantry
+area C Snowy Yard
+area D Bedroom
+area E Kitchen
+area F Hall
+area G Parlour
+kind c sit chair
+kind k block barrel
+kind 4 block larder shelves
+kind 7 sit sledge
 kind b sit bed
-kind r sit rug
-kind 3 block piano
-kind e block crate
-kind g sit sleigh
-kind 6 block pine tree
-kind o block stove
+kind w block corner counter
+kind h block bookcase
+kind q sit long sofa
+kind a sit armchair
 grid Cabin 8 8
-Dr. D.. D.. D.. B.. B23 C.. C..
-D.. D.. D.. D.. B.. B23 C.. C..
-D35 D35 A.. A.. C.. Cb4 Cb4 Cr.
-A.. A02 A02 A02 C.. G.. Go. C..
-A.. A.. A.. A.. F6. F.. Fg6 F..
-A01 A01 A01 A.. F.. F.. Fg6 F..
-E.. Ee. E.. A.. A.. Al. F.. F..
-E.. E.. E.. A.. A.. A.. F.. F..
-person J Juniper f
-person G Ginger m
+Ew3 Ew3 E.. E.. B.. B.. Bk. B..
+Ew3 E.. E.. B.. B.. B41 B41 B..
+E.. Ec. E.. B.. B.. B.. B.. B..
+E.. E.. E.. C7. G.. G.. B.. F..
+A.. A.. A.. C.. C.. Ga. G.. F..
+D.. Ac. A.. C.. C.. Gq5 F.. F..
+D.. D.. D.. Db2 G.. Gq5 Fh4 Fh4
+D.. Dc. D.. Db2 G.. Gq5 G.. G..
+open Cabin 1 5 W door
+open Cabin 3 4 S door
+open Cabin 4 7 S door
+open Cabin 4 7 E door
+open Cabin 5 5 E door
+open Cabin 5 1 N door
+open Cabin 6 4 S door
+open Cabin 8 4 E door
+open Cabin 6 8 E window
+open Cabin 6 1 W window
+person P Pebble f
 person C Comet m
-person B Blitzen m
-person V Vixen f
+person D Dasher m
+person T Tinsel m
+person F Frosty m
+person N Noel m
 person S Santa m
-person M Mrs_Claus f
 silent ? Stocking m
-barred animals CBV B C D E G off b g
-clue J dir G 1 0
-clue G is beside r
-clue C is in A|E
-clue B dir S -1 0
-clue B is col 7
-clue V is line col 3
-clue S notwith V
-clue M is not border
-clue * more G B
-extra J is in C|E
-extra J is in C|G
-extra G is in D
-extra C is not sees l
-extra V is col 1
+barred animals CD B D E F G off c 7 b q a
+barred outdoors F B D E F G
+clue P dist T 8
+clue P is col 6
+clue C others m 1
+clue D dist N 4
+clue D offset C 1 *
+clue T is not in D
+clue F is in C|E
+clue N is not sees 7
+clue S notwith T
+extra P is line col a
+extra C is in A|G
+extra D is sees c
+extra T is beside q
+extra T is not sees b
+extra F is areacorner
+extra F is sees b
+extra N is not sees c
+extra N is not sees 4
+extra S is in B|C
 extra S is border
-extra S is in B|E
-extra M is line col b
-extra M is line row 0
-solution J=1:2:8 G=1:1:2 C=1:3:4 B=1:7:7 V=1:5:1 S=1:8:3 M=1:4:6 ?=1:6:5
+solution P=1:1:6 C=1:5:1 D=1:6:3 T=1:8:7 F=1:4:4 N=1:3:2 S=1:2:8 ?=1:7:5
 ''',
   '''
 case christmas-expert-162
@@ -43630,66 +43678,57 @@ title The Little Candy Cane in the Garage
 setting grandma
 lost candy_cane
 rule notouch
-area A Snowy Garden
-area B Living Room
-area C Hall
-area D Bedroom
-area E Garage
-area F Kitchen
-area G Bathroom
-kind j block fence
-kind 4 block snow pile
-kind d sit sofa
-kind r sit rug
-kind x block clothes rack
+area A Bedroom
+area B Hall
+area C Bathroom
+area D Garage
+area E Kitchen
+area F Snowy Garden
+area G Living Room
 kind b sit bed
-kind a sit car
-kind 5 block crate
-kind k block kitchen worktop
 kind p block plant
 kind z sit bathtub
+kind a sit car
+kind n block corner counter
+kind 3 block pine tree
+kind g sit long sofa
+kind r sit rug
+kind y block piano
+kind m block fireplace
 grid Grandma's_House 8 8
-E.. E.. Ea5 Ea5 G.. G.. C.. C..
-E.. D.. E.. E.. G.. G.. C.. C..
-D.. Db4 E.. E5. Gz7 Gz7 G.. C..
-D.. Db4 Bd2 Bd2 B.. Cx3 Cx3 C..
-D.. A.. B.. Br. B.. F.. F.. F..
-A4. A.. A.. A.. F.. F.. Fp. Fk6
-A.. A.. A.. A.. F.. F.. F.. Fk6
-Aj1 Aj1 Aj1 A.. F.. F.. F.. Fp.
-open Grandma's_House 5 2 W door
-open Grandma's_House 5 2 E door
-open Grandma's_House 7 4 E door
-person M Mrs_Claus f
+D.. D.. D.. G.. G.. G.. E.. E..
+D.. D.. Gy6 Gy6 Gm. G.. E.. En4
+Da3 G.. G.. G.. G.. G.. En4 En4
+Da3 G.. G.. G.. G.. G.. G.. E..
+F.. G.. G.. G.. G.. A.. A.. E..
+F.. F3. Gr. G.. A.. A.. A.. A..
+F.. F3. Gg5 Gg5 Gg5 C.. Cz2 Ab1
+B.. B.. B.. B.. Bp. C.. Cz2 Ab1
 person N Noel m
+person B Blitzen m
+person D Dasher m
 person S Santa m
-person T Tinsel m
 person G Ginger m
-person J Juniper f
-person F Frosty m
+person T Tinsel m
+person P Pebble f
 silent ? Candy_cane m
-barred outdoors F B C D E F G off a
-clue M is front door
-clue N dir T 1 0
-clue N dist G 6
-clue S offset J * 1
-clue T is in A|C
-clue G notwith T
-clue J is line col x
-clue J is in F
-clue F is not beside x
-clue * more C E
-clue * group f border
-extra M is line row r
-extra M is not sees j
-extra N is not sees r
-extra S is line col p
-extra S is not sees x
-extra T is line col k
-extra G is not sees a
-extra G is not sees b
-extra J is border
-solution M=1:5:1 N=1:6:5 S=1:2:7 T=1:4:8 G=1:1:4 J=1:8:6 F=1:7:3 ?=1:3:2
+barred animals BD A B C E G off b z a g
+clue N is in B|F
+clue B is row 5
+clue D dir T 0 1
+clue S is in E
+clue G offset D * 2
+clue T is not border
+clue P others m 1
+clue P notwith G
+extra N is line col y
+extra S is beside n
+extra G is not sees p
+extra G is in A|B
+extra T is line row a
+extra T is areacorner
+extra P is in G
+solution N=1:8:4 B=1:5:1 D=1:1:3 S=1:2:7 G=1:6:5 T=1:3:2 P=1:4:6 ?=1:7:8
 ''',
   '''
 case christmas-expert-170
@@ -43886,63 +43925,66 @@ title The Moonlit Toy Drum in the Hall
 setting cabin
 lost toy_drum
 rule notouch
-area A Pantry
+area A Snowy Yard
 area B Kitchen
 area C Hall
-area D Bedroom
-area E Snowy Yard
-area F Porch
+area D Porch
+area E Bedroom
+area F Pantry
 area G Parlour
-kind e block crate
-kind o block stove
-kind s block shelf
-kind w block corner counter
-kind z sit long rug
-kind x block fir tree
-kind b sit bed
-kind c sit chair
 kind g sit sleigh
-kind v sit long bench
+kind l block lantern
+kind o block stove
+kind r sit rug
+kind 0 block log pile
+kind b sit bed
+kind s block shelf
+kind u sit corner sofa
+kind x block fir tree
 grid Cabin 8 8
-A.. Ae. G.. B.. B.. B.. B.. B..
-A.. A.. Gx. B.. B.. Bw1 Bw1 B..
-A.. Eg4 G.. B.. B.. Bw1 Bs. B..
-E.. Eg4 G.. Bs. Bo. B.. F.. F..
-E.. E.. G.. B.. B.. B.. Fv5 F..
-C.. C.. D.. Dc. D.. D.. Fv5 F..
-C.. Cx. D.. Db3 Db3 D.. Fv5 F..
-C.. C.. C.. Cz2 Cz2 Cz2 C.. C..
-person G Ginger m
-person M Mrs_Claus f
-person C Comet m
-person P Pebble f
-person F Frosty m
-person T Tinsel m
+F.. F.. F.. A.. A.. A.. A.. A..
+G.. Fs. F.. A.. A.. A.. B.. B..
+G.. G.. Cr. Al. A.. Ag1 Ag1 B..
+G.. G.. C.. C.. E.. E.. E.. Bo.
+G.. Gr. Gr. G.. G.. E.. Eb3 E..
+Gu4 Gu4 G.. E.. E.. Er. Eb3 E..
+G.. Gu4 G.. E.. E.. D.. D.. D..
+Gx. D.. D02 D02 D02 D.. D.. D..
+open Cabin 2 2 S door
+open Cabin 2 4 W door
+open Cabin 3 3 N door
+open Cabin 4 3 W door
+open Cabin 3 6 S door
+open Cabin 4 8 S door
+open Cabin 8 1 S window
+open Cabin 3 8 E window
+person D Dasher m
 person N Noel m
+person J Juniper f
+person G Ginger m
+person B Blitzen m
+person V Vixen f
+person P Pebble f
 silent ? Toy_drum m
-barred animals C A B C D G off b c g v
-barred outdoors F A B C D G off g
-clue G is not in D
-clue G is col 6
-clue M is col 3
-clue C dir P 1 0
-clue P others m 1
-clue F is line row s
-clue F is col 7
-clue T is line col g
-clue N dir M -1 0
-clue * count 1 on c
-extra G is sees w
-extra M is not sees x
-extra M is not sees c
-extra C is in E|G
-extra P is in B|E
-extra P is in B|D
-extra T is in A|C
-extra T is not sees z
-extra N is line row v
-extra N is in A|D
-solution G=1:1:6 M=1:8:3 C=1:5:1 P=1:3:5 F=1:4:7 T=1:2:2 N=1:6:4 ?=1:7:8
+barred animals DBV B C E F G off g b u
+clue D is not sees g
+clue N is not sees x
+clue N is not beside r
+clue J dir D -1 -1
+clue G is col 7
+clue G is line row o
+clue B is line col g
+clue V only beside l
+clue P offset B 2 *
+clue P is areacorner
+extra D is line col o
+extra D is in D
+extra N is not sees o
+extra J is in E|G
+extra J is col 1
+extra B is in A
+extra P is not sees b
+solution D=1:8:8 N=1:7:3 J=1:5:1 G=1:4:7 B=1:1:6 V=1:2:4 P=1:3:2 ?=1:6:5
 ''',
   '''
 case christmas-expert-174
@@ -44382,70 +44424,67 @@ solution N=1:6:7 V=1:7:1 F=1:2:8 M=1:8:4 J=1:5:2 B=1:1:5 G=1:4:6 ?=1:3:3
 ''',
   '''
 case christmas-expert-181
-title The Last Toy Train in the Living Room
+title The Starlit Toy Train in the Bathroom
 setting grandma
 lost toy_train
 rule notouch
-area A Snowy Garden
-area B Bathroom
-area C Bedroom
-area D Living Room
-area E Hall
-area F Garage
-area G Kitchen
-kind 8 sit sledge
-kind z sit bathtub
-kind b sit bed
-kind f sit corner sofa
-kind e sit armchair
-kind o block bookcase
-kind a sit car
+area A Kitchen
+area B Bedroom
+area C Snowy Garden
+area D Garage
+area E Bathroom
+area F Living Room
+area G Hall
 kind k block kitchen worktop
-kind n block corner counter
+kind s block shelf
+kind b sit bed
 kind c sit chair
+kind 8 sit sledge
+kind a sit car
+kind z sit bathtub
+kind 6 block washstand
+kind d sit sofa
+kind r sit rug
+kind t block table
+kind x block clothes rack
 grid Grandma's_House 8 8
-C.. C.. C.. C.. De. D.. D.. D..
-Cb2 Cb2 C.. G.. Df3 Df3 D.. D..
-F.. F.. C.. Gn7 Df3 D.. D.. D..
-Fa5 F.. Gn7 Gn7 G.. G.. G.. B..
-Fa5 F.. Gk8 Gc. Gk6 G.. B.. Bz1
-G.. G.. Gk8 G.. Gk6 B.. B.. Bz1
-A.. A.. G.. G.. G.. E.. B.. B..
-A.. A8. G.. G.. G.. E.. Eo4 Eo4
-open Grandma's_House 1 4 S door
-open Grandma's_House 5 2 S door
-open Grandma's_House 4 8 W door
-open Grandma's_House 8 6 W door
-open Grandma's_House 5 1 W window
-person M Mrs_Claus f
-person G Ginger m
-person D Dasher m
-person S Santa m
+G.. G.. Da3 Da3 D.. D.. D.. B..
+Gx6 Gx6 D.. D.. D.. B.. Bb2 Bc.
+E.. E.. D.. D.. D.. B.. Bb2 B..
+Ez4 Ez4 F.. D8. F.. B.. B.. B..
+E.. E.. Fr. F.. Ft. As. A.. B..
+E.. E6. Fd5 Fd5 A.. Ak1 Ak1 A..
+F.. F.. F.. F.. F.. A.. A.. As.
+C8. C.. F.. F.. F.. A.. A.. A..
+open Grandma's_House 3 5 S door
+open Grandma's_House 6 1 S door
 person J Juniper f
 person T Tinsel m
+person B Blitzen m
+person D Dasher m
 person N Noel m
+person P Pebble f
+person G Ginger m
 silent ? Toy_train m
-barred animals D B C D E G off 8 z b f e a c
-clue M is not sees z
-clue G is beside z
-clue D dir G 0 -1
-clue S alonewith M N
-clue S is row 8
-clue J dist G 5
-clue J is col 6
-clue T dist S 8
-clue N is line col e
-extra M is line col n
-extra M is beside n
-extra G is line row k
-extra D is not sees 8
-extra D is col 1
-extra S is in C|G
-extra J is not sees e
-extra T is in A|C
-extra T is in C|F
-extra N is beside k
-solution M=1:5:4 G=1:6:7 D=1:3:1 S=1:8:3 J=1:2:6 T=1:1:2 N=1:7:5 ?=1:4:8
+barred animals BD A B E F G off b c 8 a z d
+clue J offset G -1 *
+clue J is in B|D
+clue T is row 2
+clue T is in B|C
+clue B is not sees z
+clue D is in A|D
+clue D is border
+clue N is sees k
+clue P is not beside 6
+clue G is col 4
+clue * more B F
+extra J is not sees b
+extra T is not border
+extra N is line row s
+extra P is in C|E
+extra G is not sees r
+extra G is in C|F
+solution J=1:5:8 T=1:2:7 B=1:8:2 D=1:1:5 N=1:7:6 P=1:4:1 G=1:6:4 ?=1:3:3
 ''',
   '''
 case christmas-expert-182
@@ -44635,71 +44674,68 @@ solution N=1:3:7 S=1:5:5 P=1:6:8 D=1:4:2 B=1:7:3 F=1:2:4 C=1:1:1 ?=1:8:6
 ''',
   '''
 case christmas-expert-185
-title The Golden Sleigh Bell in the Hall
+title The Golden Sleigh Bell in the Kitchen
 setting cabin
 lost bell
 rule notouch
-area A Porch
-area B Hall
+area A Pantry
+area B Porch
 area C Parlour
 area D Kitchen
-area E Snowy Yard
-area F Pantry
-area G Bedroom
+area E Hall
+area F Bedroom
+area G Snowy Yard
+kind s block shelf
 kind n block snow pile
-kind v sit long bench
-kind x block fir tree
-kind 8 block bookshelf
-kind u sit corner sofa
-kind a sit armchair
-kind w block corner counter
-kind 7 sit sledge
-kind k block barrel
+kind z sit long rug
+kind j block kitchen worktop
+kind 2 block clothes rack
 kind b sit bed
+kind c sit chair
+kind m block hedge
+kind 6 block pine tree
+kind g sit sleigh
 grid Cabin 8 8
-E.. E.. E.. E7. Cu2 Cu2 Ca. C..
-E7. B.. B.. B.. Cu2 C.. C.. C..
-E.. B.. B8. B.. C.. C.. C.. C..
-B.. B8. Bx. B.. B.. C.. D.. D..
-Bv1 Bv1 Bv1 B.. B.. Dw3 Dw3 D..
-Fk. G.. G.. B.. D.. Dw3 D.. A..
-F.. F.. G.. G.. An. An. A.. A..
-F.. F.. G.. Gb4 Gb4 G.. A.. A..
-open Cabin 3 2 W door
-open Cabin 4 6 E door
-open Cabin 6 4 W door
-open Cabin 5 5 S door
-open Cabin 7 2 E door
-open Cabin 8 7 W door
-open Cabin 4 8 E window
+B.. B.. B.. C.. C.. C.. G.. G..
+Bn. B.. Cz1 Cz1 Cz1 C.. G6. Gm5
+E.. C.. C.. C.. G.. G.. G.. Gm5
+E.. E23 Fc. F.. F.. G.. G.. G..
+E.. E23 E.. F.. G.. G.. A.. A..
+F.. F.. Fb4 Fb4 G.. G.. A.. As.
+F.. F.. D.. Dj2 Gg6 Gg6 G.. A..
+D.. D.. D.. Dj2 D.. G.. Gn. A..
+open Cabin 2 1 S door
+open Cabin 5 7 N door
+open Cabin 1 5 N window
+open Cabin 5 8 E window
 open Cabin 6 1 W window
-open Cabin 8 5 S window
-person F Frosty m
-person J Juniper f
-person S Santa m
-person P Pebble f
+person B Blitzen m
+person D Dasher m
 person T Tinsel m
+person J Juniper f
 person M Mrs_Claus f
-person G Ginger m
+person V Vixen f
+person N Noel m
 silent ? Bell m
-barred outdoors F B C D F G
-clue F is line row a
-clue J dir F 1 1
-clue S offset J * -3
-clue S is in B|E
-clue P with J
-clue P is in A|B
-clue T only beside x
-clue M is not sees 7
-clue G only beside b
-extra F is line col 8
-extra J is in A
+barred animals BDV A C D E F off b c g
+clue B notwith J
+clue B dist T 7
+clue D dist B 5
+clue T is beside b
+clue J is not in C
+clue M is in D|E
+clue V is not sees 2
+clue N is line col j
+extra B is in C|G
+extra D is beside n
 extra J is not sees b
-extra S is not sees v
-extra P is in A|D
-extra M is line row 7
-extra M is sees u
-solution F=1:1:2 J=1:6:8 S=1:4:5 P=1:8:7 T=1:5:3 M=1:2:6 G=1:7:4 ?=1:3:1
+extra J is not sees c
+extra M is in C|D
+extra M is line col z
+extra V is in B|E
+extra V is border
+extra N is line row m
+solution B=1:3:6 D=1:7:7 T=1:6:2 J=1:5:8 M=1:8:5 V=1:1:1 N=1:2:4 ?=1:4:3
 ''',
   '''
 case christmas-expert-186
@@ -45143,67 +45179,65 @@ solution F=1:3:8 S=1:1:6 N=1:8:7 B=1:6:2 J=1:7:4 D=1:4:3 V=1:2:1 ?=1:5:5
 ''',
   '''
 case christmas-expert-193
-title The Moonlit Star in the Living Room
+title The Moonlit Star in the Kitchen
 setting grandma
 lost star
 rule notouch
-area A Garage
-area B Hall
-area C Bathroom
-area D Bedroom
-area E Living Room
-area F Snowy Garden
-area G Kitchen
-kind a sit car
-kind 8 sit sledge
-kind o block bookcase
-kind z sit bathtub
-kind r sit rug
-kind b sit bed
-kind d sit sofa
+area A Living Room
+area B Snowy Garden
+area C Kitchen
+area D Hall
+area E Bathroom
+area F Garage
+area G Bedroom
+kind f sit corner sofa
 kind e sit armchair
-kind 4 block snow pile
+kind i sit long bench
+kind 8 sit sledge
 kind k block kitchen worktop
-kind t block table
+kind r sit rug
+kind z sit bathtub
+kind a sit car
+kind b sit bed
 kind c sit chair
 grid Grandma's_House 8 8
-D.. Db4 Db4 D.. D.. Cr. Cr. C..
-Gc. G.. D.. G.. Cz3 C.. C.. C..
-Gt. G.. G.. G.. Cz3 C.. C.. C..
-G.. Gk6 Gk6 E.. C.. C.. F4. F..
-Bo2 Bo2 G.. Ee. A8. F.. F.. F..
-B.. B.. Ed5 Ed5 A.. A.. A.. A..
-B.. B.. A.. Aa1 A8. A.. A.. A..
-A.. A.. A.. Aa1 A.. A.. A.. A..
-open Grandma's_House 5 5 N door
-open Grandma's_House 6 6 N door
-open Grandma's_House 7 4 N door
-open Grandma's_House 2 1 W window
-open Grandma's_House 6 1 W window
-person N Noel m
+B8. B.. G.. G.. G.. F.. F.. F..
+B.. B.. G.. G.. G.. Gc. Fa5 Fa5
+B.. Bi2 A.. A.. A.. G.. G.. G..
+B.. Bi2 A.. A.. G.. Gb6 Gb6 G..
+B.. Bi2 B.. Ae. Af1 C.. C.. Ck3
+B.. B.. A.. Af1 Af1 C.. C.. Ck3
+B.. B.. A.. A.. A.. D.. E.. Ez4
+B.. A.. A.. A.. D.. Dr. E.. Ez4
+person D Dasher m
 person T Tinsel m
-person V Vixen f
+person P Pebble f
+person C Comet m
+person G Ginger m
 person B Blitzen m
-person S Santa m
 person J Juniper f
-person F Frosty m
 silent ? Star m
-barred animals VB B C D E G off a 8 z b d e c
-barred outdoors F A B C D E G off a
-clue N is in A|E
-clue T diag V
-clue V dist S 5
-clue B dir J 0 -1
-clue S is sees t
-clue J only on b
-clue F notwith B
-extra N is col 5
-extra T is not border
-extra T is not sees 8
-extra V is sees a
-extra B is line col c
-extra S is not sees k
-solution N=1:6:5 T=1:4:6 V=1:7:3 B=1:8:1 S=1:3:4 J=1:1:2 F=1:5:8 ?=1:2:7
+barred animals DCB A C D E G off f e i 8 z a b c
+clue D with B
+clue T is not beside r
+clue P is line col e
+clue P offset D 3 *
+clue C is not beside f
+clue G dist J 6
+clue G is in B|D
+clue B is row 1
+clue J offset T * -1
+extra D is in B|E
+extra D is not sees 8
+extra T is sees b
+extra T is row 4
+extra P is sees f
+extra C is line row f
+extra G is in A|D
+extra B is in B|G
+extra J is in F
+extra J is line row c
+solution D=1:5:3 T=1:4:8 P=1:8:4 C=1:6:1 G=1:7:6 B=1:1:2 J=1:2:7 ?=1:3:5
 ''',
   '''
 case christmas-expert-194
@@ -45398,65 +45432,68 @@ title The Glittering Snow Globe in the Pantry
 setting cabin
 lost snow_globe
 rule notouch
-area A Porch
-area B Kitchen
-area C Hall
-area D Parlour
-area E Snowy Yard
-area F Pantry
-area G Bedroom
-kind l block lantern
-kind w block corner counter
-kind 2 block clothes rack
-kind r sit rug
-kind v sit long bench
-kind x block fir tree
-kind a sit armchair
+area A Snowy Yard
+area B Bedroom
+area C Parlour
+area D Kitchen
+area E Pantry
+area F Hall
+area G Porch
 kind 7 sit sledge
-kind s block shelf
 kind b sit bed
+kind r sit rug
+kind i sit sofa
+kind a sit armchair
+kind o block stove
+kind s block shelf
+kind e block crate
+kind 8 block bookshelf
+kind 5 sit corner bench
+kind l block lantern
 grid Cabin 8 8
-C.. C.. C.. Cx. C.. C.. C.. C..
-C.. C.. C.. C.. C.. C.. C.. B..
-Cr. C.. C.. Cv3 C.. B.. B.. B..
-G.. C22 C22 Cv3 E.. E7. B.. B..
-Gb4 Gb4 G.. Cv3 E.. B.. Bw1 Bw1
-Al. A.. A.. E.. E.. F.. B.. Bw1
-Al. A.. A.. D.. F.. F.. B.. B..
-Da. D.. D.. Da. Fs. Fs. F.. F..
-open Cabin 3 7 N door
-open Cabin 4 4 E door
-open Cabin 6 1 N door
-open Cabin 7 4 E door
-open Cabin 8 5 S window
-person B Blitzen m
-person P Pebble f
-person M Mrs_Claus f
-person J Juniper f
-person C Comet m
-person N Noel m
+B.. Bb1 B.. B.. B.. B.. Ci2 C..
+E.. Bb1 B.. Br. A.. Ca. Ci2 C..
+E.. E.. A7. A.. A.. G.. Do. D..
+Es. E.. A.. G.. G.. G54 G54 D..
+E.. E.. A.. Gl. G.. G.. G54 D..
+Ee. E.. E.. G.. G.. G.. G.. D..
+F8. F8. Es. G.. G.. G.. G53 G..
+F.. F.. F.. G.. G.. G.. G53 G53
+open Cabin 1 6 S door
+open Cabin 3 3 N door
+open Cabin 2 6 S door
+open Cabin 2 8 S door
+open Cabin 6 8 S door
+open Cabin 6 3 E door
+open Cabin 8 3 E door
+open Cabin 2 8 E window
 person G Ginger m
+person T Tinsel m
+person N Noel m
+person J Juniper f
+person B Blitzen m
+person C Comet m
+person P Pebble f
 silent ? Snow_globe m
-barred animals BC B C D F G off v a 7 b
-clue B is not sees s
-clue P is not sees r
-clue P is row 2
-clue M is in C|D
-clue J is line row v
-clue C is not beside r
-clue N offset C * -2
-clue N dir B -1 1
-clue G dir P 0 1
-clue G with J
-extra B is line col b
-extra P is in A|C
-extra M is line col x
-extra M is areacorner
-extra J is in B|F
-extra C is line col s
-extra N is not sees l
-extra G only beside w
-solution B=1:7:2 P=1:2:6 M=1:8:4 J=1:3:8 C=1:4:5 N=1:5:3 G=1:6:7 ?=1:1:1
+barred animals BC B C D E F off 7 b i a 5
+clue G dir J -1 -1
+clue T is sees a
+clue N is line row a
+clue J is in D|E
+clue B is not sees 5
+clue B is not beside 7
+clue C is in B|G
+clue P is not on r
+clue * more F B
+extra G is not sees s
+extra G is not sees e
+extra T is in D|G
+extra N is in A|E
+extra J is in D|F
+extra J is front door
+extra P is not sees 7
+extra P is not sees i
+solution G=1:1:7 T=1:4:6 N=1:2:1 J=1:6:8 B=1:5:3 C=1:7:5 P=1:8:2 ?=1:3:4
 ''',
   '''
 case christmas-expert-198
@@ -45956,85 +45993,77 @@ case christmas-huge-005
 title The Peculiar Candy Cane in the Kitchen
 setting grandma
 lost candy_cane
-area A Garage
-area B Living Room
-area C Snowy Garden
-area D Bedroom
-area E Kitchen
-area F Bathroom
-area G Hall
-kind a sit car
-kind 5 block crate
-kind 8 sit sledge
-kind 9 block tool bench
-kind f sit corner sofa
-kind e sit armchair
-kind 3 block pine tree
-kind b sit bed
-kind n block corner counter
-kind c sit chair
-kind z sit bathtub
-kind p block plant
-kind 7 block vanity unit
-kind x block clothes rack
+area A Living Room
+area B Kitchen
+area C Bathroom
+area D Garage
+area E Hall
+area F Snowy Garden
+area G Bedroom
+kind d sit sofa
 kind r sit rug
+kind e sit armchair
+kind k block kitchen worktop
+kind p block plant
+kind s block shelf
+kind z sit bathtub
+kind a sit car
+kind q block bookshelf
+kind j block fence
+kind 3 block pine tree
+kind 4 block snow pile
+kind b sit bed
+kind c sit chair
 grid Grandma's_House 10 10
-B.. B.. B.. B.. F.. F.. F.. F.. A.. A..
-B.. F.. F.. F.. Fz6 Fz6 F.. D.. D.. A..
-B.. B.. F.. F.. Fp. Fp. F.. D.. Db4 A..
-Be. Bf3 F.. F77 F.. F.. F.. D.. Db4 A..
-Bf3 Bf3 G.. F77 F.. F.. G.. A.. A.. A5.
-Ec. E.. Gx8 Gx8 Gr. G.. G.. A.. Aa1 Aa1
-E.. E.. En5 G.. Gx9 Gx9 G.. A.. A.. A92
-E.. E.. En5 En5 G.. G.. G.. A.. A.. A92
-E.. E.. E.. E.. E.. G.. G.. A.. A.. A..
-E.. C3. C.. E.. Ec. E.. Gr. A5. A.. A8.
-open Grandma's_House 4 10 W door
-open Grandma's_House 1 9 W door
-open Grandma's_House 5 2 E door
-open Grandma's_House 10 8 W door
-open Grandma's_House 10 6 N door
-open Grandma's_House 10 2 W door
+D.. D.. Da5 A.. A.. A.. A.. A.. A.. A..
+D.. D.. Da5 Ae. A.. A.. Ad1 Ad1 A.. A..
+Eq. C.. C.. Ad2 Ad2 A.. A.. Ar. A.. A..
+E.. B.. C.. A.. A.. A.. A.. A.. Ae. G..
+B.. B.. C.. A.. A.. Gc. G.. G.. G.. G..
+Bs. B.. Cz4 C.. G.. Gc. G.. G.. Gb7 Gb7
+B.. B.. Cz4 C.. G.. G.. Gb8 Gb8 G.. G..
+B.. B.. C.. C.. G.. G.. F.. F.. F.. F..
+B.. Bk3 Bk3 F3. F.. Fj6 Fj6 Fj6 F4. F..
+B.. B.. Bp. F.. F.. F.. F3. F.. F.. F..
+open Grandma's_House 1 4 W door
+open Grandma's_House 2 1 S door
+open Grandma's_House 3 2 N door
+open Grandma's_House 7 4 E door
 open Grandma's_House 1 2 N window
-open Grandma's_House 1 5 N window
-open Grandma's_House 1 10 E window
-open Grandma's_House 10 4 S window
-open Grandma's_House 10 7 S window
-person S Santa m
-person P Pebble f hat,scarf
-person B Blitzen m
-person N Noel m scarf
-person V Vixen f
-person F Frosty m hat,scarf
-person D Dasher m hat
-person M Mrs_Claus f hat,glasses,scarf
-person G Ginger m
+open Grandma's_House 4 1 W window
+person J Juniper f hat,scarf
+person F Frosty m scarf
+person V Vixen f hat,glasses
+person M Mrs_Claus f scarf
+person D Dasher m glasses
+person B Blitzen m glasses
+person G Ginger m glasses,scarf
+person T Tinsel m hat
+person P Pebble f
 silent ? Candy_cane m
-barred animals BVD B D E F G off a 8 f e b c z
-barred outdoors F A B D E F G off a
-clue S is line col c
-clue P is line col r
-clue B is not sees b
-clue N dir M 1 0
-clue N is beside z
-clue V is line row a
-clue F dir N 1 -1
-clue D offset N * 2
-clue D is not sees 5
-clue M others scarf 1
-clue G is line row 9
-clue * more G E
-clue * count 0 on e
-extra S is in B|G
-extra S is in B|E
-extra P is not border
-extra P is not sees r
-extra B is line row p
-extra N is not sees 7
-extra M is in E|F
-extra M is not sees c
-extra G is in D|G
-solution S=1:5:1 P=1:8:5 B=1:3:10 N=1:2:7 V=1:6:8 F=1:10:3 D=1:9:9 M=1:1:6 G=1:7:4 ?=1:4:2
+barred animals VDB A B C E G off d e z a b c
+barred outdoors F A B C D E G off a
+clue J with P
+clue J is line col d
+clue F is row 8
+clue F is sees j
+clue V is in A|F
+clue M is line row c
+clue D is front door
+clue D is sees q
+clue B is col 8
+clue G is beside b
+clue G is row 5
+clue T is in B|E
+clue P is areacorner
+extra J is line col 3
+extra V is line row j
+extra M is in C|E
+extra M is line row s
+extra T is in B|C
+extra T is not sees s
+extra P is in A|B
+solution J=1:1:4 F=1:8:7 V=1:9:5 M=1:6:3 D=1:2:1 B=1:10:8 G=1:5:9 T=1:4:2 P=1:3:10 ?=1:7:6
 ''',
   '''
 case christmas-huge-006
@@ -46252,17 +46281,17 @@ solution D=1:2:1 J=1:7:10 P=1:9:3 M=1:10:6 B=1:4:5 C=1:3:2 S=1:5:4 G=1:8:7 N=1:6
 ''',
   '''
 case christmas-huge-009
-title The Festive Toy Train in the Kitchen
+title The Festive Toy Train in the Hall
 setting cabin
 lost toy_train
-area A Kitchen
+area A Hall
 area B Porch
 area C Pantry
 area D Snowy Yard
 area E Parlour
-area F Hall
+area F Kitchen
 area G Bedroom
-kind o block stove
+kind x block fir tree
 kind 5 sit corner bench
 kind e block crate
 kind 4 block larder shelves
@@ -46271,66 +46300,56 @@ kind n block snow pile
 kind l block lantern
 kind 6 block pine tree
 kind r sit rug
-kind h block bookcase
+kind j block kitchen worktop
+kind o block stove
 kind b sit bed
-kind z sit long rug
+kind h block bookcase
+kind c sit chair
 grid Cabin 10 10
-C.. F.. Fh4 F.. E.. Er. E.. E.. G.. G..
-Ce. F.. Fh4 F.. F.. E.. E.. Er. G.. G..
-C.. C.. C.. F.. F.. Gz6 G.. G.. G.. G..
-C.. Cy3 Cy3 C.. G.. Gz6 Gb5 G.. G.. G..
-A.. A.. C.. C.. G.. Gz6 Gb5 D.. D6. G..
-A.. A.. C.. C.. G.. G.. Gr. D.. D.. D..
-Ao. C.. Ce. C.. G.. G.. Dn. D.. D.. D..
+C.. F.. Fj4 F.. E.. Er. E.. E.. Gb7 Gb7
+Ce. Fo. Fj4 F.. F.. E.. E.. Er. G.. G..
+C.. C.. C.. F.. F.. Gc. Gh6 Gh6 G.. G..
+C.. Cy3 Cy3 C.. G.. G.. G.. Gc. G.. G..
+A.. A.. C.. C.. Gb5 Gb5 G.. D.. D6. G..
+A.. A.. C.. C.. G.. G.. G.. D.. D.. D..
+Ax. C.. Ce. C.. G.. G.. Dn. D.. D.. D..
 C.. C42 C42 C.. B.. D.. D.. Dl. D.. Dl.
 B.. B.. B51 B.. B.. D6. D.. D.. D.. D..
 B.. B51 B51 B.. B.. B.. D.. D.. Dn. D..
-open Cabin 2 6 W door
-open Cabin 3 5 S door
-open Cabin 7 1 S door
-open Cabin 7 7 W door
-open Cabin 8 5 N door
-open Cabin 8 5 W door
-open Cabin 1 1 W window
-open Cabin 1 4 N window
-open Cabin 1 7 N window
-open Cabin 5 1 W window
-person G Ginger m glasses
-person C Comet m glasses,scarf
-person B Blitzen m
-person V Vixen f hat,glasses
-person P Pebble f hat
-person J Juniper f hat,glasses
-person T Tinsel m
+person T Tinsel m hat
+person B Blitzen m scarf
+person J Juniper f glasses
+person S Santa m glasses,scarf
 person M Mrs_Claus f
-person N Noel m
+person F Frosty m
+person C Comet m
+person G Ginger m scarf
+person V Vixen f scarf
 silent ? Toy_train m
-barred animals CBV A C E F G off 5 b
-clue G dir P 0 1
-clue C is not sees e
-clue B offset C 3 *
-clue B only beside l
-clue V is not on b
-clue P with G
-clue P only beside 4
-clue J dist T 4
-clue T is line row 6
-clue T is line col y
-clue M is in B|F
-clue N is in E
-clue * count 1 on b
-clue * group m not border
-extra G is line col 5
-extra C is in A|D
-extra B is not sees n
-extra V is row 10
-extra P is front door
-extra J is in G
-extra J is not sees z
-extra T is not sees 5
-extra M only beside h
-extra N is line col 6
-solution G=1:3:2 C=1:6:9 B=1:9:8 V=1:10:10 P=1:8:1 J=1:7:5 T=1:5:3 M=1:1:4 N=1:2:6 ?=1:4:7
+barred animals BCV A C E F G off 5 b c
+barred outdoors F A C E F G
+clue T is col 3
+clue B is beside 5
+clue J is col 7
+clue S dist B 8
+clue S is line col e
+clue M others glasses 1
+clue F with T
+clue C alonewith V
+clue G is on r
+clue G is areacorner
+clue V is beside l
+extra T is in B|D
+extra B is not border
+extra J is in C|G
+extra J is not sees c
+extra S is in C|E
+extra M is in C|D
+extra F is line row l
+extra F is line col b
+extra C is sees 6
+extra V is line row x
+solution T=1:10:3 B=1:9:4 J=1:5:7 S=1:4:1 M=1:3:2 F=1:8:5 C=1:6:9 G=1:2:8 V=1:7:10 ?=1:1:6
 ''',
   '''
 case christmas-huge-010
@@ -46858,82 +46877,79 @@ solution F=1:7:8 G=1:1:4 T=1:3:10 S=1:2:5 B=1:10:3 M=1:5:7 N=1:6:2 D=1:4:1 J=1:9
 ''',
   '''
 case christmas-huge-017
-title The Golden Wreath in the Living Room
+title The Golden Wreath in the Kitchen
 setting grandma
 lost wreath
-area A Bedroom
+area A Hall
 area B Snowy Garden
-area C Kitchen
+area C Living Room
 area D Garage
-area E Hall
-area F Living Room
-area G Bathroom
-kind b sit bed
-kind c sit chair
-kind 8 sit sledge
-kind 4 block snow pile
-kind n block corner counter
-kind 1 sit corner bench
-kind s block shelf
-kind a sit car
+area E Kitchen
+area F Bathroom
+area G Bedroom
+kind u sit long rug
+kind q block bookshelf
+kind i sit long bench
+kind f sit corner sofa
 kind r sit rug
-kind x block clothes rack
-kind d sit sofa
+kind t block table
+kind e sit armchair
+kind a sit car
+kind k block kitchen worktop
+kind l block long table
+kind c sit chair
 kind z sit bathtub
-kind p block plant
+kind b sit bed
 grid Grandma's_House 10 10
-Fd6 Fd6 F.. C.. C.. C.. C13 C13 B.. B..
-Fr. C.. C.. C.. C.. C.. C.. C13 B.. B..
-C.. C.. C.. C.. C.. Cn2 Cs. C.. B.. B..
-C.. C.. C.. C.. Cn2 Cn2 E.. B8. B8. B..
-A.. C.. C.. C.. C.. E.. E.. E.. B.. B4.
-A.. A.. Ac. E.. E.. E.. E.. E.. G.. G..
-Ab1 Ab1 A.. E.. E.. Ex5 Er. G.. G.. G..
-A.. Ac. A.. E.. E.. Ex5 E.. G.. G.. Gp.
-A.. A.. E.. E.. D.. D.. D.. G.. G.. G..
-A.. A.. E.. Er. Da4 Da4 D.. G.. Gz7 Gz7
-open Grandma's_House 2 2 N door
-open Grandma's_House 3 9 W door
-open Grandma's_House 5 5 S door
-open Grandma's_House 6 3 N door
-open Grandma's_House 9 5 N door
-open Grandma's_House 9 7 E door
-person G Ginger m
-person S Santa m glasses
-person J Juniper f hat
-person T Tinsel m glasses
-person M Mrs_Claus f hat
+Fz9 F.. F.. Cf4 Ct. C.. Cr. C.. B.. B..
+Fz9 C.. C.. Cf4 Cf4 Ct. C.. C.. Bi2 B..
+C.. C.. C.. Ce. C.. Cf3 Cf3 Cr. Bi2 B..
+C.. C.. C.. C.. C.. Cf3 E.. B.. Bi2 B..
+A.. C.. C.. C.. C.. E.. E.. E.. B.. B..
+A.. A.. Aq. E.. E.. Ek7 Ek7 E.. G.. Gc.
+Au1 A.. A.. E.. E.. El8 El8 G.. G.. G..
+Au1 A.. A.. E.. Ek6 Ek6 Ec. G.. G.. G..
+Au1 A.. E.. E.. D.. D.. Da5 Gba Gba G..
+A.. A.. E.. E.. D.. D.. Da5 G.. G.. G..
+open Grandma's_House 5 5 E door
+open Grandma's_House 10 7 E door
+open Grandma's_House 1 5 N window
+open Grandma's_House 8 10 E window
+open Grandma's_House 10 4 S window
+person J Juniper f scarf
+person V Vixen f hat,glasses
 person N Noel m
-person F Frosty m
-person C Comet m
-person B Blitzen m
+person P Pebble f
+person B Blitzen m hat
+person T Tinsel m
+person F Frosty m hat,scarf
+person S Santa m
+person D Dasher m hat,scarf
 silent ? Wreath m
-barred animals CB A C E F G off b c 8 1 a d z
+barred animals VBD A C E F G off i f e a c z b
 barred outdoors F A C D E F G off a
-clue G is in A|F
-clue G is in D|F
-clue S is line row c
-clue S is front door
-clue J others m 2
-clue T dist N 6
-clue T is line row 8
-clue M is beside c
-clue M offset N 1 *
-clue N is col 4
-clue F is beside 8
-clue C with F
-clue B is beside a
-clue B is not border
-extra G is not sees d
-extra J is not sees a
-extra J is row 5
-extra T is in C|E
-extra M is col 3
-extra N is line col r
-extra N is not sees n
-extra F is line row n
-extra F is line col z
-solution G=1:1:2 S=1:6:5 J=1:5:8 T=1:4:1 M=1:8:3 N=1:7:4 F=1:3:9 C=1:2:10 B=1:9:6 ?=1:10:7
+clue J dir B 1 -1
+clue J only beside b
+clue V is col 5
+clue V is line row u
+clue N is beside q
+clue P dir T 1 0
+clue P is line col q
+clue B dir P 0 1
+clue T is row 4
+clue F is not on i
+clue F is row 3
+clue S is in B|E
+clue D is not sees k
+extra J is line row c
+extra P is not sees z
+extra B is sees i
+extra B is line row t
+extra T is sees f
+extra S is sees k
+extra S is line col f
+extra D is line col k
+solution J=1:8:8 V=1:9:5 N=1:6:2 P=1:7:3 B=1:1:9 T=1:4:1 F=1:3:10 S=1:5:7 D=1:10:6 ?=1:2:4
 ''',
   '''
 case christmas-huge-018
@@ -47152,77 +47168,73 @@ setting cabin
 lost bell
 area A Parlour
 area B Kitchen
-area C Bedroom
+area C Hall
 area D Porch
 area E Snowy Yard
 area F Pantry
-area G Hall
+area G Bedroom
 kind u sit corner sofa
 kind a sit armchair
 kind o block stove
 kind s block shelf
 kind t block table
 kind c sit chair
-kind b sit bed
+kind x block fir tree
 kind v sit long bench
-kind l block lantern
-kind g sit sleigh
-kind n block snow pile
-kind y block wardrobe
+kind m block hedge
+kind k block barrel
+kind 4 block larder shelves
+kind b sit bed
 kind r sit rug
 grid Cabin 10 10
-B.. B.. B.. B.. B.. F.. Fy5 Fy5 A.. A..
-B.. Bo. Bt. B.. Bt. F.. F.. F.. A.. A..
+B.. B.. B.. B.. B.. F.. F.. Fk. A.. A..
+B.. Bo. Bt. B.. Bt. F.. F.. Fs. A.. A..
 B.. B.. Bc. B.. Bc. F.. F.. F.. A.. A..
-B.. B.. B.. B.. B.. Fs. Fs. F.. A.. A..
-B.. Bs. B.. B.. Bs. E.. F.. F.. Au1 Aa.
-C.. Cb2 Cb2 C.. C.. E.. Eg4 Au1 Au1 A..
-C.. D.. D.. C.. En. E.. Eg4 E.. E.. E..
-Dv3 Dv3 Dv3 D.. E.. E.. Gr. G.. G.. G..
-D.. Dl. D.. D.. D.. Dl. G.. G.. Gr. G..
-D.. D.. D.. D.. D.. D.. D.. G.. G.. G..
-open Cabin 1 9 W door
-open Cabin 6 5 S door
-open Cabin 8 6 E door
-open Cabin 1 7 N window
+B.. B.. B.. B.. B.. F.. F.. F44 A.. A..
+B.. Bs. B.. B.. Bs. E.. F.. F44 Au1 Aa.
+C.. C.. C.. C.. C.. E.. E.. Au1 Au1 A..
+Cx. Dc. D.. C.. Em3 E.. E.. E.. E.. E..
+D.. D.. Dv2 D.. Em3 Em3 G.. G.. Gr. G..
+D.. D.. Dv2 D.. D.. D.. G.. G.. G.. G..
+Dc. D.. Dv2 D.. D.. D.. D.. G.. Gb5 Gb5
+open Cabin 1 6 N window
 open Cabin 4 10 E window
-open Cabin 6 1 W window
-person F Frosty m glasses
-person V Vixen f hat,glasses,scarf
-person M Mrs_Claus f hat
-person C Comet m
-person P Pebble f glasses
-person T Tinsel m hat
-person B Blitzen m
+open Cabin 10 10 E window
+person F Frosty m hat,scarf
+person V Vixen f hat
 person S Santa m
-person J Juniper f hat,glasses,scarf
+person C Comet m hat,scarf
+person P Pebble f hat,glasses
+person N Noel m hat
+person B Blitzen m
+person G Ginger m glasses
+person M Mrs_Claus f hat
 silent ? Bell m
-barred animals VCB A B C F G off u a c b v g
-barred outdoors F A B C F G off g
-clue F is not sees a
-clue V dir S 1 0
-clue M dist J 10
-clue M is not border
-clue C others glasses 1
-clue C is col 4
-clue P is line col u
-clue T dist J 6
-clue T is sees s
-clue T is line col c
-clue B others m 0
-clue B is front door
-clue S only beside y
-clue S alone
-clue J is not beside r
-extra F is line col b
-extra V is in A|E
-extra M is not sees t
-extra P is in A|F
-extra P is not sees s
-extra S is line col y
-extra J is line row c
-extra J is in A|G
-solution F=1:10:2 V=1:7:8 M=1:6:3 C=1:9:4 P=1:1:9 T=1:4:5 B=1:8:6 S=1:2:7 J=1:3:10 ?=1:5:1
+barred animals VCB A B C F G off u a c v b
+barred outdoors F A B C F G
+clue F others f 0
+clue V dir B -1 0
+clue S is line col m
+clue C only beside c
+clue P is beside u
+clue N is front window
+clue B is line row r
+clue G is line col c
+clue G is line row c
+clue M is row 5
+clue M alonewith P
+extra F is not sees c
+extra V is in B|E
+extra V is line col s
+extra S is col 5
+extra S is not sees t
+extra C is line row v
+extra P is not sees a
+extra N is in F|G
+extra B is beside v
+extra G is in B|G
+extra M is not sees 4
+solution F=1:9:3 V=1:7:8 S=1:6:5 C=1:10:2 P=1:4:9 N=1:1:6 B=1:8:4 G=1:3:1 M=1:5:10 ?=1:2:7
 ''',
   '''
 case christmas-huge-022
@@ -47750,81 +47762,75 @@ case christmas-huge-029
 title The Missing Present in the Snowy Garden
 setting grandma
 lost present
-area A Snowy Garden
-area B Garage
-area C Bathroom
-area D Living Room
-area E Kitchen
-area F Bedroom
-area G Hall
-kind 3 block pine tree
-kind 8 sit sledge
-kind a sit car
-kind 9 block tool bench
-kind v block ladder
-kind 5 block crate
-kind z sit bathtub
+area A Kitchen
+area B Bedroom
+area C Living Room
+area D Hall
+area E Garage
+area F Bathroom
+area G Snowy Garden
+kind k block kitchen worktop
 kind p block plant
+kind b sit bed
+kind r sit rug
 kind d sit sofa
 kind e sit armchair
-kind k block kitchen worktop
-kind b sit bed
-kind i sit long bench
+kind g sit long sofa
+kind 2 block fir tree
+kind w block wardrobe
+kind q block bookshelf
+kind a sit car
+kind z sit bathtub
+kind h block hedge
+kind 3 block pine tree
+kind 4 block snow pile
 grid Grandma's_House 10 10
-De. D.. D.. D.. D.. D.. A.. Fb7 Fb7 F..
-Dd5 Dd5 D.. D.. Bv3 B.. A.. F.. F.. F..
-D.. D.. D.. B.. Bv3 B.. A.. A.. A8. A..
-D.. B.. B.. B.. Bv3 B.. B92 A.. A.. A3.
-B.. B.. B.. B.. B.. B5. B92 A.. Ep. A3.
-G.. B.. B.. B.. B.. Ba1 B.. E.. E.. E..
-G.. G.. B.. B5. B.. Ba1 E.. E.. Ep. E..
-G.. Gi8 B.. Cp. C.. C.. E.. E.. E.. E..
-G.. Gi8 C.. C.. C.. C.. C.. E.. Ek6 E..
-G.. Gi8 G.. C.. Cz4 Cz4 C.. C.. Ek6 E..
-open Grandma's_House 1 7 W door
-open Grandma's_House 5 10 S door
-open Grandma's_House 5 1 S door
-open Grandma's_House 6 7 E door
-open Grandma's_House 7 5 S door
-open Grandma's_House 9 3 W door
-open Grandma's_House 1 1 W window
-open Grandma's_House 2 10 E window
+C.. C.. C.. Bb2 Bb2 B.. Br. B.. A.. A..
+C.. C.. C.. C.. B.. Br. B.. B.. Ak1 Ak1
+C.. C.. Cg4 C2. B.. B.. B.. A.. A.. A..
+Cd3 Cd3 Cg4 C.. C.. C.. B.. A.. A.. A..
+C.. Ce. Cg4 Cr. C.. C.. A.. A.. F.. Ap.
+C.. E.. C.. C.. G.. G.. G.. A.. F.. Fz7
+E.. E.. Ea6 C.. G.. G.. G.. G.. F.. Fz7
+E.. E.. Ea6 D.. G.. G.. G.. G.. G4. F..
+E.. D.. D.. D.. G.. G.. G.. Gh8 Gh8 G..
+Dw5 Dw5 D.. Dq. G.. G.. G3. Gh8 G.. G4.
+open Grandma's_House 2 5 W door
+open Grandma's_House 6 3 W door
+open Grandma's_House 10 4 E door
+open Grandma's_House 9 2 W door
+open Grandma's_House 1 8 N window
+person N Noel m
+person C Comet m hat,glasses,scarf
+person V Vixen f
+person F Frosty m hat,glasses
 person B Blitzen m hat
-person F Frosty m
-person N Noel m hat,scarf
-person T Tinsel m glasses
-person V Vixen f hat
-person J Juniper f
-person G Ginger m
-person M Mrs_Claus f hat
+person M Mrs_Claus f
 person S Santa m hat
+person G Ginger m hat
+person D Dasher m hat
 silent ? Present m
-barred animals BV C D E F G off 8 a z d e b i
-barred outdoors F B C D E F G off a
-clue B offset T * -1
-clue B is line row 3
-clue F dir S 0 1
-clue N is line col b
-clue T is not on d
-clue V is beside v
-clue J is sees p
-clue G is line col v
-clue G is row 10
-clue M notwith N
-clue S others f 2
-clue S only beside a
-clue * count 1 on d
-extra B is in B|C
-extra N is not sees a
-extra N is not sees b
-extra T is line row b
-extra V is not sees z
-extra V is not sees 9
-extra J is in E|G
-extra J is not sees 3
-extra M is on a
-extra S is not sees 5
-solution B=1:5:2 F=1:3:10 N=1:9:8 T=1:1:3 V=1:4:4 J=1:8:9 G=1:10:5 M=1:7:6 S=1:6:7 ?=1:2:1
+barred animals CVBD A B C D F off b d e g a z
+barred outdoors F A B C D E F off a
+clue N only beside b
+clue C is line row a
+clue C is sees 3
+clue V is in D|G
+clue F is line col b
+clue F is row 8
+clue B is col 10
+clue M others hat 2
+clue S dir G -1 -1
+clue S is on d
+clue G dir C -1 0
+clue D is not sees q
+extra V is line row q
+extra M is in A|C
+extra M is line row 2
+extra G is not sees d
+extra G is in C|D
+extra D is in E|F
+solution N=1:1:6 C=1:7:7 V=1:10:9 F=1:8:5 B=1:9:10 M=1:3:3 S=1:4:1 G=1:5:4 D=1:6:2 ?=1:2:8
 ''',
   '''
 case christmas-huge-030
@@ -48651,77 +48657,82 @@ solution G=1:10:1 T=1:1:10 V=1:2:9 D=1:6:8 S=1:8:3 C=1:7:7 N=1:9:5 M=1:3:6 F=1:4
 ''',
   '''
 case christmas-huge-041
-title The Beloved Candy Cane in the Garage
+title The Beloved Candy Cane in the Living Room
 setting grandma
 lost candy_cane
-area A Living Room
+area A Garage
 area B Bathroom
-area C Hall
-area D Garage
-area E Snowy Garden
+area C Living Room
+area D Snowy Garden
+area E Hall
 area F Bedroom
 area G Kitchen
-kind d sit sofa
-kind r sit rug
-kind l block long table
-kind 2 block fir tree
-kind z sit bathtub
-kind p block plant
-kind x block clothes rack
 kind a sit car
-kind 4 block snow pile
+kind z sit bathtub
+kind 6 block washstand
+kind d sit sofa
+kind e sit armchair
+kind y block piano
+kind r sit rug
+kind m block fireplace
+kind 3 block pine tree
+kind q block bookshelf
 kind b sit bed
-kind u sit long rug
-kind n block corner counter
+kind c sit chair
+kind k block kitchen worktop
+kind t block table
 grid Grandma's_House 10 10
-G.. G.. G.. G.. F.. F.. F.. Fu8 F.. F..
-G.. Gn9 Gn9 G.. Fb7 Fb7 F.. Fu8 F.. Fr.
-D.. D.. Gn9 Bp. B.. Ad1 F.. Fu8 F.. F..
-D.. B.. B.. B.. B.. Ad1 F.. F.. F.. F..
-Da5 B.. Bz3 Bz3 B.. Ar. A.. Fb6 Fb6 A..
-Da5 D.. B.. C.. C.. C.. A.. A.. A.. A..
-D.. D.. C.. C.. C.. Cr. A.. A.. E.. E..
-C.. C.. Cx4 Cx4 C.. A.. Al2 A.. E4. E..
-C.. Cr. C.. A.. A.. A.. Al2 A.. E.. E..
-C.. C.. A.. A.. A.. A.. A.. A.. A2. E4.
-open Grandma's_House 2 5 W door
-open Grandma's_House 3 5 N door
-open Grandma's_House 10 3 W door
-open Grandma's_House 1 1 N window
-open Grandma's_House 1 8 N window
-person F Frosty m glasses
-person B Blitzen m
-person V Vixen f
+E.. E.. E.. E.. Eq. F.. F.. F.. F.. F..
+E.. E.. B.. B.. Bz2 Fc. F.. F.. Fb7 Fb7
+Eq. E.. B6. B.. Bz2 F.. A.. F.. F.. F..
+E.. C.. B.. B.. B.. C.. A.. A.. Fb6 Fb6
+Cm. C.. Cd3 Cd3 Cy4 C.. A.. A.. A.. F..
+C.. C.. Ce. C.. Cy4 C.. Aa1 Aa1 D.. D..
+C.. C.. Cd5 C.. C.. G.. G.. D.. D.. D..
+C.. C.. Cd5 C.. G.. G.. Gk8 D.. D.. D3.
+C.. C.. Cr. G.. G.. G.. Gk8 D.. D3. D..
+C.. C.. C.. Gc. Gt. G.. G.. G.. Gc. Gt.
+open Grandma's_House 2 3 W door
+open Grandma's_House 2 5 E door
+open Grandma's_House 3 7 E door
+open Grandma's_House 4 2 N door
+open Grandma's_House 8 4 S door
+open Grandma's_House 6 7 S door
+open Grandma's_House 1 9 N window
+open Grandma's_House 10 6 S window
+person C Comet m hat,scarf
+person T Tinsel m hat,glasses,scarf
+person B Blitzen m hat,glasses
+person J Juniper f scarf
 person G Ginger m hat,glasses
-person J Juniper f glasses
-person N Noel m
-person P Pebble f glasses
-person D Dasher m glasses,scarf
-person T Tinsel m scarf
+person V Vixen f
+person P Pebble f hat
+person F Frosty m hat
+person M Mrs_Claus f scarf
 silent ? Candy_cane m
-barred animals BVD A B C F G off d z a b
-barred outdoors F A B C D F G off a
-clue F offset T * 3
+barred animals CBV B C E F G off a z d e b c
+barred outdoors F A B C E F G off a
+clue C dir F 0 -1
+clue T is row 8
+clue B dir V 0 -1
+clue J is sees e
+clue J is col 2
+clue G is line col c
+clue V dir C 0 -1
+clue P others f 1
+clue P is line row d
 clue F is row 9
-clue B is beside a
-clue V is line col r
-clue V is sees a
-clue G is beside u
-clue J dir T 0 -1
-clue J others scarf 1
-clue J is line row r
-clue N dir G 0 -1
-clue N is border
-clue P is line col p
-clue D is beside 4
-clue T is col 6
-extra B is line col a
-extra G is not sees b
-extra N is in A
-extra P is in B
-extra D is col 10
-extra T is in D|F
-solution F=1:9:9 B=1:4:1 V=1:6:2 G=1:3:7 J=1:2:5 N=1:10:3 P=1:5:4 D=1:8:10 T=1:1:6 ?=1:7:8
+clue M is in E
+clue * more B F
+extra C is not sees a
+extra C is in A|C
+extra T is in D|G
+extra T is not sees 3
+extra B is in A|E
+extra G only beside z
+extra P is not sees t
+extra M is line col d
+solution C=1:5:9 T=1:8:5 B=1:3:7 J=1:6:2 G=1:2:4 V=1:4:8 P=1:7:1 F=1:9:10 M=1:1:3 ?=1:10:6
 ''',
   '''
 case christmas-huge-042
@@ -48932,74 +48943,72 @@ case christmas-huge-045
 title The Painted Toy Train in the Bedroom
 setting cabin
 lost toy_train
-area A Hall
+area A Bedroom
 area B Kitchen
 area C Porch
 area D Parlour
-area E Bedroom
+area E Hall
 area F Snowy Yard
 area G Pantry
-kind v sit long bench
-kind x block fir tree
-kind r sit rug
-kind o block stove
-kind w block corner counter
-kind s block shelf
-kind n block snow pile
-kind u sit corner sofa
 kind b sit bed
-kind p block fence
-kind e block crate
+kind z sit long rug
+kind r sit rug
+kind c sit chair
+kind o block stove
+kind 5 sit corner bench
+kind t block table
+kind 0 block log pile
+kind 3 block piano
+kind x block fir tree
+kind 6 block pine tree
+kind k block barrel
 grid Cabin 10 10
-G.. G.. G.. Ar. F.. F.. Fp5 Fp5 Fp5 F..
-G.. A.. Ge. A.. A.. F.. A.. F.. B.. F..
-A.. A.. Ge. A.. A.. A.. A.. A.. Bs. B..
-A.. A.. Ax. A.. D.. D.. D.. D.. Bw2 Bw2
-A.. Av1 Av1 Av1 A.. Du3 D.. D.. B.. Bw2
-A.. A.. Ar. A.. Du3 Du3 Bo. D.. B.. B..
-A.. A.. C.. C.. D.. Dr. B.. B.. B.. B..
-E.. C.. C.. C.. D.. D.. B.. B.. B.. B..
-E.. C.. C.. Cn. D.. D.. B.. B.. B.. B..
-E.. Eb4 Eb4 Cn. D.. D.. D.. B.. B.. B..
-open Cabin 7 7 W door
-open Cabin 6 1 W window
-open Cabin 9 1 W window
-open Cabin 10 7 S window
+G.. G.. G.. Ar. F.. F.. F.. F.. F.. F..
+G.. Ab3 Gk. A.. A.. F6. A.. F6. B.. F..
+A.. Ab3 Gk. A.. A.. A.. Ac. A.. B.. B..
+A.. A.. Az2 A.. D.. D.. D.. D.. B.. B..
+A.. Ab1 Az2 A.. A.. D.. D.. D.. B.. B..
+A.. Ab1 Az2 A.. D.. D.. B.. Dx. B54 B54
+A.. A.. C.. C.. D.. D.. Bc. B.. B.. B54
+Ex. C.. C.. C05 D.. D.. Bt. B.. B.. B..
+E.. C.. C.. C05 D36 D.. B.. B.. Bo. B..
+E.. E.. E.. C05 D36 D.. D.. B.. B.. B..
+open Cabin 2 5 E door
+open Cabin 4 3 N door
+open Cabin 7 2 E door
+open Cabin 7 1 S door
+open Cabin 1 3 N window
+open Cabin 3 1 W window
+person T Tinsel m scarf
+person V Vixen f scarf
+person G Ginger m scarf
+person C Comet m
+person S Santa m hat,glasses
 person P Pebble f glasses
-person C Comet m hat
-person B Blitzen m glasses
-person J Juniper f glasses
-person G Ginger m hat,glasses
-person F Frosty m
-person M Mrs_Claus f hat
-person S Santa m
-person D Dasher m scarf
+person J Juniper f
+person D Dasher m
+person M Mrs_Claus f hat,glasses
 silent ? Toy_train m
-barred animals CBD A B D E G off v u b
-barred outdoors F A B D E G
-clue P is line col u
-clue C is sees p
-clue B is col 6
-clue J only beside u
-clue G is not sees e
-clue F is line row n
-clue F only beside n
-clue M dist S 6
-clue S is line row x
-clue D is in B|C
-clue * group hat border
-clue * more F B
-extra P is in A|C
-extra P is line row e
-extra C is line row p
-extra C only beside p
-extra J is line row w
-extra G is not sees s
-extra G is in A|B
-extra M is not sees n
-extra M is not sees r
-extra S is line col r
-solution P=1:3:5 C=1:1:10 B=1:2:6 J=1:5:7 G=1:10:9 F=1:9:3 M=1:7:1 S=1:4:4 D=1:8:2 ?=1:6:8
+barred animals VCD A B D E G off b c 5
+clue T only beside x
+clue V is not beside 0
+clue G is in C|D
+clue G is line row b
+clue C is line col c
+clue S is sees c
+clue P dir V -1 0
+clue P is on 5
+clue J with P
+clue D is beside 0
+clue M is col 5
+clue * group glasses not border
+extra G is col 6
+extra S is in A|F
+extra P is not sees c
+extra J is sees 5
+extra M is not sees z
+extra M is in A
+solution T=1:9:1 V=1:8:2 G=1:5:6 C=1:1:7 S=1:3:8 P=1:6:9 J=1:4:10 D=1:7:4 M=1:2:5 ?=1:10:3
 ''',
   '''
 case christmas-huge-046
@@ -49549,79 +49558,71 @@ case christmas-huge-053
 title The Missing Wreath in the Garage
 setting grandma
 lost wreath
-area A Snowy Garden
+area A Hall
 area B Bedroom
 area C Garage
-area D Bathroom
-area E Living Room
-area F Kitchen
-area G Hall
-kind h block hedge
-kind i sit long bench
+area D Snowy Garden
+area E Kitchen
+area F Bathroom
+area G Living Room
+kind u sit long rug
 kind b sit bed
+kind c sit chair
 kind a sit car
-kind 8 sit sledge
+kind 9 block tool bench
+kind 5 block crate
+kind n block corner counter
 kind z sit bathtub
-kind 7 block vanity unit
 kind d sit sofa
 kind r sit rug
-kind k block kitchen worktop
+kind 2 block fir tree
 kind t block table
-kind c sit chair
-kind o block bookcase
-kind p block plant
 grid Grandma's_House 10 10
-B.. B.. B.. D.. D76 D76 D.. Dz5 Dz5 D..
-B.. Bb3 Bb3 D.. D.. D.. D.. Ca4 C.. C..
-Go9 Go9 G.. G.. G.. G.. G.. Ca4 C.. C8.
-Gia Gia Gia G.. G.. G.. C.. C.. C8. C..
-G.. G.. G.. G.. G.. Gp. G.. E.. C.. F..
-A.. Gr. Ah1 Ah1 Gr. G.. Ed7 E.. C.. F..
-A.. A.. Ah1 A.. A.. E.. Ed7 F.. F.. F..
-A.. A.. A.. A.. A.. Ai2 Er. F.. F.. F..
-A.. A.. A.. A.. A.. Ai2 Ft. Fc. F.. F..
-A.. A.. A.. A.. A.. Ai2 Fk8 Fk8 F.. F..
-open Grandma's_House 2 7 S door
-open Grandma's_House 5 9 E door
-open Grandma's_House 6 7 W door
-open Grandma's_House 7 5 N door
-open Grandma's_House 1 8 N window
+D.. D.. A.. A.. E.. E.. E.. Ec. E.. E..
+Dc. A.. Au1 A.. E.. E.. E.. E.. E.. En5
+C.. A.. Au1 A.. A.. E.. E.. E.. En5 En5
+C.. C.. Au1 A.. A.. E.. B.. B.. B.. Bc.
+C.. C.. C.. C.. B.. B.. B.. B.. B.. B..
+C.. C94 C94 G2. G.. Bb2 Bb2 B.. F.. Fz6
+Ca3 Ca3 C.. C5. G.. G.. G.. Bc. F.. Fz6
+C.. C.. C.. C5. G.. G.. G.. B.. Gt. Gd7
+C.. C.. C.. G.. G.. G.. G.. G.. Gr. Gd7
+C.. C.. G.. G.. G.. G.. G.. G.. G.. G..
+open Grandma's_House 1 10 E window
+open Grandma's_House 9 1 W window
 open Grandma's_House 4 10 E window
-open Grandma's_House 3 1 W window
-open Grandma's_House 6 10 E window
+open Grandma's_House 10 7 S window
+person V Vixen f hat,glasses
 person C Comet m hat,glasses
-person P Pebble f hat,glasses,scarf
-person B Blitzen m hat,scarf
-person G Ginger m scarf
-person V Vixen f
-person S Santa m hat
-person T Tinsel m hat,glasses
-person M Mrs_Claus f hat
-person F Frosty m
+person B Blitzen m hat
+person T Tinsel m hat
+person J Juniper f
+person N Noel m
+person M Mrs_Claus f
+person D Dasher m
+person P Pebble f hat
 silent ? Wreath m
-barred animals CBV B D E F G off i b a 8 z d c
-barred outdoors F B C D E F G off a
-clue C is not beside k
-clue P offset G * -3
-clue B alone
-clue G is on c
-clue V is row 8
-clue V is beside h
-clue S offset M * 3
-clue S is not sees o
-clue T only on d
-clue M is in B|C
-clue F is not sees h
-clue * more G C
-extra C is in A|E
-extra P is in B|G
-extra P is not sees p
-extra B is sees 8
-extra S is sees i
-extra M is in B
-extra M is border
-extra F is not sees r
-solution C=1:7:2 P=1:3:5 B=1:2:9 G=1:9:8 V=1:8:3 S=1:4:4 T=1:6:7 M=1:1:1 F=1:10:6 ?=1:5:10
+barred animals VCBD A B E F G off b c a z d
+clue V offset P -2 *
+clue C is row 8
+clue B others m 0
+clue T is in A
+clue J is on b
+clue N is front window
+clue M notwith T
+clue D is border
+clue D is areacorner
+clue P is beside z
+extra V is col 4
+extra B is not sees a
+extra B is col 2
+extra T is not border
+extra T is line row c
+extra N is in C|G
+extra M only beside c
+extra M is in A|E
+extra D is line row n
+solution V=1:5:4 C=1:8:3 B=1:1:2 T=1:4:5 J=1:6:6 N=1:10:7 M=1:2:8 D=1:3:1 P=1:7:9 ?=1:9:10
 ''',
   '''
 case christmas-huge-054
@@ -49850,74 +49851,71 @@ case christmas-huge-057
 title The Glittering Star in the Bedroom
 setting cabin
 lost star
-area A Hall
-area B Parlour
-area C Kitchen
-area D Porch
-area E Bedroom
-area F Pantry
-area G Snowy Yard
-kind 2 block clothes rack
-kind x block fir tree
-kind q sit long sofa
-kind a sit armchair
-kind j block kitchen worktop
-kind s block shelf
+area A Snowy Yard
+area B Pantry
+area C Bedroom
+area D Hall
+area E Porch
+area F Kitchen
+area G Parlour
 kind n block snow pile
-kind l block lantern
-kind b sit bed
-kind c sit chair
-kind r sit rug
-kind e block crate
-kind y block wardrobe
-kind 1 block ladder
 kind k block barrel
+kind 4 block larder shelves
+kind b sit bed
+kind r sit rug
+kind z sit long rug
+kind c sit chair
+kind o block stove
+kind w block corner counter
+kind t block table
+kind f block fireplace
+kind q sit long sofa
 grid Cabin 10 10
-F.. F17 F17 F17 F.. F.. F.. F.. A.. A21
-F.. Fe. F.. Fk. F.. F.. F.. A.. A.. A21
-D.. Fe. F.. F.. F.. C.. C.. A.. A.. A..
-D.. D.. F.. Fy6 F.. C.. C.. A.. Ax. A..
-Dl. D.. F.. Fy6 F.. C.. C.. A.. A.. A..
-Dn. Dn. D.. F.. Cs. Cj4 A.. A22 A.. B..
-Dl. D.. D.. D.. E.. Cj4 A.. A22 B.. B..
-Ec. Eb5 D.. E.. E.. E.. B.. B.. Bq3 B..
-E.. Eb5 E.. E.. E.. G.. B.. B.. Bq3 B..
-E.. Er. E.. E.. E.. G.. Gl. G.. Bq3 Ba.
-open Cabin 4 6 W door
-open Cabin 6 9 E door
-open Cabin 8 3 S door
-open Cabin 1 8 N window
-person V Vixen f glasses
-person T Tinsel m scarf
-person J Juniper f hat,glasses,scarf
-person B Blitzen m hat
-person P Pebble f scarf
-person N Noel m hat
+Ec. E.. E.. Cb2 Cb2 C.. C.. C.. C.. Cr.
+E.. E.. E.. A.. A.. Cr. C.. C.. C.. D..
+E.. E.. E.. A.. A.. An. D.. D.. Dz3 D..
+E.. E.. E.. An. A.. F.. F.. D.. Dz3 D..
+Ec. G.. G.. G.. G.. Ft. Fc. F.. Dz3 D..
+B.. B.. Bk. G.. Gq5 F.. F.. F.. Fw4 Fw4
+B.. B41 B.. G.. Gq5 G.. F.. F.. Fw4 F..
+B.. B41 B.. G.. Gq5 Gr. F.. F.. Fo. F..
+B.. B.. G.. G.. G.. G.. F.. F.. F.. F..
+B.. B.. G.. G.. Gf. G.. G.. G.. F.. F..
+open Cabin 2 7 S door
+open Cabin 3 6 E door
+open Cabin 4 3 S door
+open Cabin 10 9 S window
+person P Pebble f hat,glasses,scarf
+person F Frosty m
+person S Santa m hat,glasses
+person V Vixen f
 person C Comet m
-person S Santa m
-person M Mrs_Claus f
+person N Noel m hat
+person B Blitzen m hat
+person G Ginger m hat
+person T Tinsel m hat,scarf
 silent ? Star m
-barred animals VBC A B C E F off q a b c
-clue V is line row e
-clue T dir C 1 0
-clue J is in F
-clue B is line col y
-clue P is not beside 1
-clue N is line col j
-clue C is not sees x
-clue S only beside n
-clue M is in B|C
-clue M is in C|E
-clue * group scarf not border
-extra T is in B|F
-extra J is not sees y
-extra J is beside k
-extra P is in A|G
-extra N is line row 2
-extra C is in D|E
-extra S is line col b
-extra M is sees y
-solution V=1:3:1 T=1:9:8 J=1:2:5 B=1:7:4 P=1:6:9 N=1:1:6 C=1:8:3 S=1:5:2 M=1:4:7 ?=1:10:10
+barred animals VCB B C D F G off b c q
+barred outdoors F B C D F G
+clue P is line row k
+clue P is sees c
+clue F dir V -1 -1
+clue S is line row 4
+clue V alonewith B
+clue V is sees n
+clue C is front door
+clue N offset V 3 *
+clue B is in A|E
+clue G is beside o
+clue T is line row w
+clue T is col 8
+extra F is corner
+extra S is line row o
+extra S is not sees q
+extra N is line row t
+extra B only beside n
+extra G is line col w
+solution P=1:6:7 F=1:1:1 S=1:8:10 V=1:2:4 C=1:4:3 N=1:5:2 B=1:3:5 G=1:9:9 T=1:7:8 ?=1:10:6
 ''',
   '''
 case christmas-huge-058
@@ -50460,83 +50458,76 @@ case christmas-huge-065
 title The Forgotten Present in the Kitchen
 setting grandma
 lost present
-area A Bedroom
+area A Snowy Garden
 area B Hall
-area C Snowy Garden
-area D Living Room
-area E Bathroom
-area F Garage
-area G Kitchen
-kind b sit bed
-kind o block bookcase
-kind j block fence
-kind 3 block pine tree
+area C Kitchen
+area D Bathroom
+area E Living Room
+area F Bedroom
+area G Garage
+kind h block hedge
+kind p block plant
+kind k block kitchen worktop
+kind l block long table
 kind c sit chair
-kind g sit long sofa
-kind r sit rug
-kind e sit armchair
 kind z sit bathtub
+kind f sit corner sofa
+kind e sit armchair
+kind d sit sofa
+kind b sit bed
 kind a sit car
 kind 8 sit sledge
-kind 5 block crate
-kind k block kitchen worktop
 grid Grandma's_House 10 10
-E.. E.. C.. C.. Cc. C3. C.. C.. D.. D..
-Ez7 Ez7 C.. C.. C.. C.. Dg6 Dg6 Dg6 D..
-E.. E.. C.. Cc. C3. C.. D.. De. D.. D..
-E.. E.. C.. C.. C.. C.. Dr. D.. Dr. D..
-G.. F.. Cj3 Cj3 Cj3 C.. D.. Dg4 Dg4 Dg4
-G.. F.. F.. B.. Bo2 Bo2 D.. D.. D.. D..
-G.. A.. F.. F.. F8. B.. D.. D.. D.. D..
-Gk9 Ab1 F5. F.. F.. F.. D.. D.. D.. D..
-Gk9 Ab1 A.. A.. Fa8 F.. D.. D.. Do5 D..
-G.. A.. A.. A.. Fa8 F.. D.. De. Do5 D..
-open Grandma's_House 4 1 S door
-open Grandma's_House 4 2 S door
-open Grandma's_House 5 2 W door
-open Grandma's_House 6 6 N door
-open Grandma's_House 7 6 E door
-open Grandma's_House 7 2 N door
-open Grandma's_House 2 1 W window
-open Grandma's_House 6 10 E window
-open Grandma's_House 10 5 S window
-person F Frosty m
-person C Comet m hat
+F.. F.. D.. Dz5 Dz5 E.. E.. E.. E.. E..
+F.. F.. F.. D.. D.. E.. E.. E.. E.. Ck3
+F.. F.. Fb8 E.. E.. E.. Ed7 Ed7 C.. Ck3
+Fc. F.. Fb8 E.. E.. E.. Ee. C.. C.. C..
+E.. Ef6 Ef6 Ee. E.. C.. C.. C.. C.. C..
+G.. G.. Ef6 E.. Cc. Cl4 Cl4 C.. C.. C..
+G.. G.. G.. E.. A.. B.. B.. B.. Bp. A..
+G.. G8. G.. A.. Ah2 Ah2 A.. A.. A.. Ah1
+G.. G8. G.. Ga9 A.. A.. A.. A.. Ah1 Ah1
+G.. G.. G.. Ga9 A.. A.. A.. A.. A.. A..
+open Grandma's_House 3 9 N door
+open Grandma's_House 5 2 N door
+open Grandma's_House 7 5 E door
+open Grandma's_House 7 6 N door
+open Grandma's_House 1 1 W window
+open Grandma's_House 10 1 S window
+person P Pebble f scarf
+person N Noel m glasses
+person D Dasher m glasses
+person S Santa m glasses
+person C Comet m
+person J Juniper f
+person V Vixen f
+person B Blitzen m hat
 person G Ginger m hat
-person M Mrs_Claus f
-person N Noel m
-person D Dasher m scarf
-person V Vixen f glasses
-person S Santa m scarf
-person P Pebble f
 silent ? Present m
-barred animals CDV A B D E G off b c g e z a 8
-barred outdoors F A B D E F G off a
-clue F others m 0
-clue C dir F 0 -1
-clue G offset S * 1
-clue M only on g
-clue M is col 10
-clue N is corner
-clue D is not sees 5
-clue V is line row z
-clue S is row 7
-clue P is line row 5
-clue * group hat not border
-clue * count 1 on c
-extra F is beside 3
-extra C is not sees b
-extra C is in B|F
-extra G is not sees j
-extra G is not sees 8
-extra N is not sees g
-extra D is in F
-extra V is beside c
-extra S is line col g
-extra S is not sees o
-extra P is in B|D
-extra P is not sees r
-solution F=1:3:4 C=1:6:3 G=1:9:8 M=1:5:10 N=1:1:1 D=1:10:6 V=1:2:5 S=1:7:7 P=1:8:9 ?=1:4:2
+barred animals DCVB B C D E F off c z f e d b a 8
+clue P alone
+clue N alonewith J
+clue D with C
+clue S dir V -1 1
+clue S is in D
+clue C only beside h
+clue J is col 10
+clue J is sees l
+clue V is areacorner
+clue B dist S 8
+clue G is beside b
+clue * count 1 on e
+extra P is line col d
+extra P is not sees p
+extra N is line col h
+extra D is line row 8
+extra D is in A|C
+extra S is col 5
+extra C is line col l
+extra V is in G
+extra B is not sees h
+extra G is line col 8
+solution P=1:4:7 N=1:5:9 D=1:8:8 S=1:1:5 C=1:9:6 J=1:6:10 V=1:10:1 B=1:7:3 G=1:3:2 ?=1:2:4
 ''',
   '''
 case christmas-huge-066
@@ -50755,76 +50746,89 @@ solution C=1:6:10 T=1:9:5 V=1:5:9 M=1:10:4 G=1:7:7 P=1:4:2 J=1:8:1 N=1:1:3 F=1:2
 ''',
   '''
 case christmas-huge-069
-title The Wonderful Candy Cane in the Parlour
+title The Wonderful Candy Cane in the Hall
 setting cabin
 lost candy_cane
 area A Kitchen
 area B Bedroom
-area C Snowy Yard
-area D Porch
-area E Parlour
-area F Hall
-area G Pantry
-kind j block kitchen worktop
-kind t block table
-kind c sit chair
+area C Pantry
+area D Snowy Yard
+area E Porch
+area F Parlour
+area G Hall
+kind w block corner counter
 kind b sit bed
-kind 0 block log pile
-kind 6 block pine tree
-kind v sit long bench
-kind l block lantern
-kind a sit armchair
-kind x block fir tree
+kind r sit rug
+kind h block bookcase
+kind z sit long rug
 kind e block crate
-kind 4 block larder shelves
+kind s block shelf
 kind k block barrel
+kind m block hedge
+kind 5 sit corner bench
+kind n block snow pile
+kind v sit long bench
+kind x block fir tree
 grid Cabin 11 11
-G.. Ge. G.. G.. G48 G48 G.. G.. A.. A.. A..
-Gk. G.. G.. G.. G.. G.. G.. Gk. A.. Ac. D..
-G.. G.. G.. G.. G.. G.. Aj2 Aj2 A.. D06 Dl.
-G.. Aj1 Ge. G.. A.. At. Ac. A.. E.. D06 D..
-A.. Aj1 A.. A.. A.. A.. E.. E.. Ea. D06 D..
-C.. C.. C6. C.. C.. A.. E.. E.. Dv5 D.. D..
-C.. C.. C.. C.. C.. B.. B.. D.. Dv5 D.. D..
-C.. C04 C04 C04 C.. B.. B.. D.. Dv5 D.. D..
-Fv7 C.. C.. C.. C.. Bb3 Bb3 D.. D.. D.. D..
-Fv7 F.. F.. F.. F.. F.. Dl. D.. D.. D.. D..
-Fv7 F.. F.. F.. Fx. F.. D.. D.. D.. D.. D..
-person S Santa m hat,glasses
-person J Juniper f hat,scarf
-person B Blitzen m
-person G Ginger m hat,scarf
-person P Pebble f hat,glasses,scarf
-person T Tinsel m
-person V Vixen f hat
-person C Comet m glasses
+D.. D.. D.. D.. D.. D.. Dm6 D.. E.. Ev8 E..
+D.. D.. D.. D.. D.. D.. Dm6 E.. E.. Ev8 E..
+A.. Dm5 Dm5 D.. D.. D.. E.. E.. E.. Ev8 E..
+Aw1 A.. A.. A.. C.. C.. E.. E.. E.. E57 En.
+Aw1 Aw1 A.. A.. C.. C.. E.. Cs. E.. E57 E57
+A.. A.. A.. C.. C.. C.. C.. C.. C.. Cs. Ce.
+A.. B.. C.. C.. C.. C.. G.. G.. Ck. C.. Ce.
+B.. B.. Bb2 G.. G.. G.. Gh9 Gh9 G.. G.. B..
+B.. B.. Bb2 G.. Br. G.. Gx. B.. B.. B.. B..
+B.. B.. Bz4 Bz4 Bz4 Bh3 Bh3 B.. B.. B.. B..
+B.. Br. B.. B.. B.. F.. Fr. B.. B.. B.. B..
+open Cabin 6 3 S door
+open Cabin 5 6 E door
+open Cabin 7 6 S door
+open Cabin 8 3 N door
+open Cabin 11 8 W door
+open Cabin 6 11 E window
+open Cabin 11 5 S window
+open Cabin 11 6 S window
+person C Comet m
+person M Mrs_Claus f
+person F Frosty m scarf
+person S Santa m
+person N Noel m hat
 person D Dasher m
-person M Mrs_Claus f glasses
+person T Tinsel m glasses
+person B Blitzen m glasses,scarf
+person V Vixen f hat,glasses,scarf
+person G Ginger m
 silent ? Candy_cane m
-barred animals BVCD A B E F G off c b v a
-clue S dir D 0 -1
-clue J dist C 8
-clue B is line col e
-clue B is areacorner
-clue G offset S * 2
-clue G is on a
-clue P alonewith M
-clue P is line row 4
-clue T is line row k
-clue V is beside 0
-clue C is corner
-clue D offset V 1 *
-clue M is in E|G
-extra S is line col b
-extra S is line col c
-extra J is not sees k
-extra J is not sees 6
-extra P is not sees 4
-extra T is in A|E
-extra V is line col 6
-extra D is beside v
-extra M is line col 4
-solution S=1:6:7 J=1:10:4 B=1:9:2 G=1:5:9 P=1:1:1 T=1:2:10 V=1:7:3 C=1:11:11 D=1:8:8 M=1:3:6 ?=1:4:5
+barred animals CDBV A B C F G off b 5 v
+barred outdoors F A B C F G
+clue C is not sees r
+clue M is line row h
+clue M alonewith N
+clue M is sees b
+clue F dir N 0 1
+clue S dist N 3
+clue N only beside r
+clue D is in A|D
+clue D is not beside m
+clue T is line col z
+clue B is not beside 5
+clue B dir C 1 -1
+clue V is in C|D
+clue G is row 7
+clue * group f border
+extra C is in E
+extra F is not sees 5
+extra S is in D|F
+extra S is in E|F
+extra N is not sees z
+extra N is in B
+extra T is not sees s
+extra T is areacorner
+extra V is row 1
+extra V is line col w
+extra G is front door
+solution C=1:2:11 M=1:8:1 F=1:5:10 S=1:11:7 N=1:10:5 D=1:3:6 T=1:9:4 B=1:4:8 V=1:1:2 G=1:7:3 ?=1:6:9
 ''',
   '''
 case christmas-huge-070
@@ -51724,89 +51728,86 @@ solution G=1:8:2 C=1:2:7 M=1:7:3 P=1:11:11 D=1:5:4 B=1:4:6 N=1:9:9 V=1:1:1 J=1:6
 ''',
   '''
 case christmas-huge-081
-title The Dusty Toy Train in the Porch
+title The Dusty Toy Train in the Parlour
 setting cabin
 lost toy_train
 area A Hall
-area B Kitchen
+area B Pantry
 area C Parlour
-area D Porch
-area E Pantry
-area F Snowy Yard
-area G Bedroom
-kind v sit long bench
-kind r sit rug
+area D Bedroom
+area E Porch
+area F Kitchen
+area G Snowy Yard
 kind x block fir tree
-kind 8 block bookshelf
-kind j block kitchen worktop
-kind 0 block log pile
-kind c sit chair
-kind l block lantern
-kind k block barrel
+kind e block crate
+kind q sit long sofa
+kind a sit armchair
+kind r sit rug
 kind b sit bed
-kind z sit long rug
+kind c sit chair
+kind y block wardrobe
+kind n block snow pile
+kind 5 sit corner bench
+kind l block lantern
+kind o block stove
+kind t block table
+kind 6 block pine tree
+kind 0 block log pile
 grid Cabin 11 11
-E.. G.. G.. G.. G.. G.. G.. G.. Gb5 F.. F..
-E.. E.. G.. Gc. G.. G.. Gc. G.. Gb5 F.. F..
-E.. E.. Ek. Bj3 G.. G.. Gz6 Gz6 Gz6 G.. Fl.
-E.. E.. E.. Bj3 G.. G.. G.. G.. G.. A.. A..
-E.. E.. E.. B.. B.. B.. A.. A.. A.. A.. A..
-E.. Ek. D04 D.. B.. A.. Av2 Av2 Av2 A.. A..
-Dc. Dl. D04 D.. B.. A.. A.. A.. A.. A.. A..
-D.. D.. D04 D.. D.. D.. A.. Av1 Av1 Av1 A..
-D.. D.. D.. D.. D.. C.. A8. A.. A.. Ar. A..
-D.. Dl. D.. D.. D.. C.. Cx. C.. Ar. Ax. A8.
-D.. D.. D.. Dc. C.. C.. C.. C.. A.. A.. A..
-open Cabin 2 2 N door
-open Cabin 2 10 S door
-open Cabin 3 4 N door
-open Cabin 5 8 N door
-open Cabin 7 1 N door
-open Cabin 8 7 W door
-open Cabin 10 6 W door
-open Cabin 10 9 W door
-open Cabin 11 6 S window
-person J Juniper f hat,glasses
-person D Dasher m hat
+E.. En. D.. D.. D.. D.. D.. D.. D.. D.. D..
+El. E.. Dr. Db3 Db3 Dy4 Dy4 Dc. D.. D.. Db2
+E.. E.. E.. D.. D.. D.. D.. D.. D.. D.. Db2
+E55 E55 El. E.. G06 G06 G06 D.. D.. D.. Dr.
+E55 E.. E.. E.. G.. G.. G6. G.. G.. D.. Dc.
+E.. E.. C.. C.. C.. G.. G.. G.. G.. G.. G..
+E.. E.. C.. Ca. C.. G.. G.. G6. F.. Fo. Ax.
+E.. E.. Cq1 Cq1 Cq1 C.. C.. F.. Ft. F.. A..
+E.. E.. C.. C.. C.. F.. F.. F.. Fc. F.. Be.
+En. E.. E.. C.. C.. F.. F.. Be. B.. B.. B..
+C.. C.. C.. C.. C.. Cr. F.. B.. B.. B.. B..
+open Cabin 3 5 S door
+open Cabin 6 4 N door
+open Cabin 7 10 N door
+open Cabin 8 11 S door
+open Cabin 8 11 E window
+open Cabin 11 11 S window
+open Cabin 11 2 S window
+open Cabin 11 7 S window
+person S Santa m
+person B Blitzen m
 person F Frosty m hat
-person V Vixen f hat
-person N Noel m hat,glasses
-person S Santa m hat,glasses
-person P Pebble f
-person B Blitzen m glasses
-person G Ginger m
-person T Tinsel m
+person C Comet m hat,glasses,scarf
+person D Dasher m hat,scarf
+person G Ginger m glasses
+person N Noel m scarf
+person J Juniper f hat
+person M Mrs_Claus f
+person V Vixen f scarf
 silent ? Toy_train m
-barred animals DVB A B C E G off v c b
-barred outdoors F A B C E G
-clue J is col 5
-clue D is sees l
-clue D is row 2
-clue F dir J 1 0
-clue V is beside c
-clue N offset S * 3
-clue N is on r
-clue S is beside z
-clue P others f 1
-clue P is in B|E
-clue B is not beside c
-clue B is line row c
-clue G is not sees v
-clue T with D
-clue * count 0 on v
-extra J is in B|F
-extra J is line row 0
-extra F is line col k
-extra F is not sees x
-extra V is not sees l
-extra S is row 3
-extra P is row 5
-extra B is in D
-extra G is in A|G
-extra G is in D|G
-extra T is in A|F
-extra T is line col r
-solution J=1:6:5 D=1:2:11 F=1:9:3 V=1:8:1 N=1:10:9 S=1:3:6 P=1:5:4 B=1:11:2 G=1:4:7 T=1:1:10 ?=1:7:8
+barred animals BCDV A B C D F off q a b c 5
+barred outdoors F A B C D F
+clue S dist M 4
+clue S is line row q
+clue B offset D -2 *
+clue F is beside 5
+clue C is beside n
+clue D is not sees 0
+clue G only beside o
+clue N is row 1
+clue N is line col o
+clue J is in D|G
+clue M is line col e
+clue V is line row b
+extra S is in A|C
+extra F is col 2
+extra C is line col l
+extra D is not sees 6
+extra D is areacorner
+extra J is line row c
+extra J is sees r
+extra M is beside e
+extra V is col 3
+solution S=1:8:7 B=1:4:4 F=1:5:2 C=1:9:1 D=1:6:11 G=1:7:9 N=1:1:10 J=1:2:5 M=1:11:8 V=1:3:3 ?=1:10:6
 ''',
   '''
 case christmas-huge-082
@@ -52398,83 +52399,82 @@ case christmas-huge-089
 title The Mysterious Stocking in the Snowy Garden
 setting grandma
 lost stocking
-area A Bathroom
-area B Bedroom
+area A Kitchen
+area B Hall
 area C Garage
-area D Hall
+area D Bathroom
 area E Living Room
-area F Snowy Garden
-area G Kitchen
-kind z sit bathtub
+area F Bedroom
+area G Snowy Garden
+kind n block corner counter
 kind p block plant
-kind 6 block washstand
-kind b sit bed
 kind c sit chair
-kind u sit long rug
-kind a sit car
-kind 5 block crate
-kind w block wardrobe
-kind g sit long sofa
-kind e sit armchair
 kind r sit rug
+kind a sit car
+kind 8 sit sledge
+kind z sit bathtub
+kind d sit sofa
+kind u sit long rug
+kind e sit armchair
+kind b sit bed
 kind i sit long bench
-kind 3 block pine tree
-kind k block kitchen worktop
 grid Grandma's_House 11 11
-A.. A.. A.. A.. A6. F.. F.. F.. F3. F.. F..
-A.. A.. A.. A.. A.. F.. F.. F.. F.. F.. F..
-A6. Az1 A.. A.. F.. F.. Fi8 Fi8 Fi8 F.. F..
-A.. Az1 Ap. B.. B.. F.. C.. C.. C.. C.. C..
-A.. A.. B.. B.. B.. C.. C5. C.. C5. C.. C..
-Ap. B.. Bb3 B.. B.. C.. Ca5 Ca5 D.. G.. G..
-B.. B.. Bb3 B.. B.. C.. C.. C.. D.. Gk9 Gk9
-B.. B.. B.. B.. B.. C.. C.. C.. D.. D.. Dw6
-Bu4 Bu4 Bu4 B.. E.. E.. E.. Eg7 D.. D.. Dw6
-B.. B.. Bb2 Bc. E.. E.. E.. Eg7 E.. E.. E..
-Bc. B.. Bb2 B.. E.. E.. Ee. Eg7 E.. Er. E..
-open Grandma's_House 5 5 E door
+D.. D.. C.. C.. C.. C.. E.. E.. E.. E.. E..
+D.. D.. Ca2 Ca2 C.. C8. E.. E.. E.. E.. E..
+D.. D.. G.. C.. E.. E.. Ed6 Ee. E.. E.. E..
+D.. D.. G.. G.. G8. E.. Ed6 E.. Eu5 Eu5 Eu5
+Dr. G.. G8. G.. G.. B.. B.. B.. B.. E.. E..
+Dz3 G.. Gi9 G.. G.. Bp. B.. B.. Br. E.. Er.
+Dz3 G.. Gi9 G.. G.. B.. Br. Bp. A.. A.. Ed4
+G.. G.. Gi9 G.. Fb7 F.. A.. A.. A.. An1 Ed4
+F.. F.. F.. F.. Fb7 Fr. A.. A.. An1 An1 Ap.
+F.. F.. F.. F.. F.. F.. A.. A.. A.. Ac. A..
+F.. F.. F.. Fb8 Fb8 F.. A.. A.. A.. A.. A..
+open Grandma's_House 1 3 W door
+open Grandma's_House 3 4 S door
+open Grandma's_House 5 9 E door
+open Grandma's_House 7 9 W door
+open Grandma's_House 8 10 E door
+open Grandma's_House 8 5 N door
 open Grandma's_House 1 3 N window
-open Grandma's_House 6 11 E window
-open Grandma's_House 11 7 S window
-person M Mrs_Claus f
-person D Dasher m hat
+person V Vixen f
+person S Santa m hat
+person T Tinsel m scarf
+person J Juniper f scarf
+person F Frosty m hat
+person N Noel m glasses
+person D Dasher m glasses
+person M Mrs_Claus f hat,scarf
 person C Comet m
-person P Pebble f scarf
-person S Santa m
-person G Ginger m
-person B Blitzen m glasses,scarf
-person J Juniper f
-person V Vixen f glasses
-person T Tinsel m
+person P Pebble f glasses
 silent ? Stocking m
-barred animals DCBV A B D E G off z b c a g e i
-clue M is beside c
-clue M only beside u
-clue D is line row k
-clue D is line col a
-clue C is line col k
-clue C is beside i
-clue P dir M 1 1
-clue S is line col 5
-clue S is line row p
-clue G others m 1
-clue B is not sees z
-clue J dist B 8
-clue J is row 1
-clue V is row 5
-clue T is col 1
-clue T is not on u
-clue * group glasses beside 5
-extra M is not border
-extra P is in D|E
-extra P is not sees e
-extra S is areacorner
-extra G is line col 6
-extra G is in A|B
-extra J is not sees 3
-extra V is not sees a
-extra T is line row g
-solution M=1:9:4 D=1:7:8 C=1:3:10 P=1:10:11 S=1:6:9 G=1:8:5 B=1:4:7 J=1:1:2 V=1:5:6 T=1:11:1 ?=1:2:3
+barred animals VDC A B D E F off c a 8 z d e b i
+barred outdoors F A B C D E F off a
+clue V is line row u
+clue S others glasses 2
+clue S is sees d
+clue T is col 8
+clue J is not beside b
+clue F offset P -1 *
+clue F is sees 8
+clue N is line col b
+clue D dist M 16
+clue M dir C -1 0
+clue C is not sees a
+clue P only on r
+extra V is line col 8
+extra S is not sees r
+extra T is sees n
+extra J is not sees p
+extra J is not sees b
+extra N is in E|F
+extra D is line row d
+extra M is not sees e
+extra M is not sees c
+extra C is line row r
+extra C is not sees 8
+extra P is line col d
+solution V=1:4:3 S=1:2:7 T=1:9:8 J=1:10:6 F=1:5:4 N=1:3:5 D=1:8:1 M=1:1:10 C=1:7:2 P=1:6:11 ?=1:11:9
 ''',
   '''
 case christmas-huge-090
@@ -52709,85 +52709,87 @@ case christmas-huge-093
 title The Golden Star in the Porch
 setting cabin
 lost star
-area A Porch
-area B Snowy Yard
-area C Kitchen
-area D Parlour
-area E Pantry
+area A Pantry
+area B Hall
+area C Snowy Yard
+area D Kitchen
+area E Parlour
 area F Bedroom
-area G Hall
-kind 0 block log pile
-kind m block hedge
-kind l block lantern
-kind 7 sit sledge
-kind j block kitchen worktop
-kind u sit corner sofa
-kind a sit armchair
-kind s block shelf
-kind y block wardrobe
-kind k block barrel
+area G Porch
 kind e block crate
+kind 4 block larder shelves
+kind k block barrel
+kind 8 block bookshelf
+kind 0 block log pile
+kind n block snow pile
+kind 7 sit sledge
+kind g sit sleigh
+kind o block stove
+kind 3 block piano
 kind b sit bed
+kind r sit rug
+kind l block lantern
 kind c sit chair
-kind h block bookcase
-kind z sit long rug
 grid Cabin 11 11
-E.. E.. B.. B.. B.. B.. B.. B.. Bl. B.. Du5
-E.. E.. E.. B.. B.. Bm2 B.. B.. Bm3 Du5 Du5
-E.. E.. E.. E.. B.. Bm2 B.. Bm3 Bm3 Da. D..
-Ee. E.. E.. Ek. E.. B.. B.. B.. C.. D.. D..
-E.. Ek. E.. E.. Es. B7. B.. B.. Cj4 D.. D..
-E.. E.. E.. Ey6 E.. B.. B.. C.. Cj4 C.. D..
-E.. E.. Es. Ey6 F.. F.. C.. C.. C.. G.. D..
-E.. A.. A.. F.. Fc. F.. G.. Gz9 Gz9 Gz9 G..
-A.. A.. A.. A.. F.. F.. Fc. G.. G.. G.. G..
-A.. A01 A01 A01 F.. F.. F.. G.. Gh8 Gh8 G..
-A.. A.. A.. A.. F.. Fb7 Fb7 F.. F.. G.. G..
-open Cabin 1 3 W door
-open Cabin 5 8 S door
-open Cabin 6 6 S door
-open Cabin 7 7 W door
+Gc. G.. G.. Gl. C.. Cn. Cg5 C03 C03 C03 C..
+Gl. G.. G.. G.. B8. C.. Cg5 C.. C.. Cn. C..
+G.. G.. G.. G.. B.. C.. C.. C7. C.. C04 C..
+G.. G.. G08 G.. B.. C.. C.. C.. C.. C04 C..
+G.. G.. G08 G.. C7. C.. C.. C.. C.. C04 C..
+G.. G.. G08 C.. C.. A.. A.. C.. C.. E.. E..
+A.. A.. A.. A.. Ae. A.. A.. A.. E.. E36 E36
+A.. A.. A.. A.. A.. Ae. A.. F.. F.. F.. Fr.
+A41 A.. A.. A.. Ak. F.. F.. Fr. F.. Fb7 F..
+A41 A.. A.. A.. A42 A42 A.. F.. F.. Fb7 F..
+Ak. A.. A.. A.. A.. Do. D.. D.. F.. F.. F..
+open Cabin 3 5 W door
+open Cabin 6 6 N door
+open Cabin 7 3 N door
+open Cabin 8 7 S door
 open Cabin 7 11 S door
-open Cabin 9 1 N door
-open Cabin 9 4 N door
-open Cabin 11 9 N door
-person T Tinsel m hat,glasses
-person P Pebble f
-person V Vixen f hat,scarf
-person F Frosty m
-person C Comet m glasses
-person D Dasher m hat
-person G Ginger m hat,glasses
-person B Blitzen m hat
-person S Santa m glasses
-person J Juniper f hat,scarf
+open Cabin 11 8 E door
+open Cabin 7 11 E window
+open Cabin 11 3 S window
+open Cabin 11 6 S window
+person B Blitzen m
+person G Ginger m hat,scarf
+person T Tinsel m
+person M Mrs_Claus f
+person V Vixen f glasses
+person N Noel m hat
+person C Comet m hat,scarf
+person D Dasher m
+person J Juniper f glasses
+person F Frosty m hat,scarf
 silent ? Star m
-barred animals VCDB C D E F G off 7 u a b c
-barred outdoors F C D E F G
-clue T is in D|E
-clue P only beside k
-clue V dist T 6
-clue V is front door
-clue F notwith D
-clue C is line row e
-clue D is line row h
-clue G is col 8
-clue B is border
-clue S is line row u
-clue J is in D|F
-clue J is line row c
-extra T is not sees s
-extra T is not sees a
-extra P is line row s
-extra V is col 6
-extra F is in B|E
-extra F is line col s
-extra C is line col b
-extra G is in E|G
-extra B is line col z
-extra S is sees k
-extra J is line row z
-solution T=1:7:11 P=1:5:3 V=1:6:6 F=1:3:5 C=1:4:7 D=1:10:1 G=1:9:8 B=1:1:10 S=1:2:2 J=1:8:4 ?=1:11:9
+barred animals BVCD A B D E F off 7 g b c
+barred outdoors F A B D E F off g
+clue B is not sees l
+clue B is row 6
+clue G is on 7
+clue T offset M 1 *
+clue T offset G 3 *
+clue T is in E|F
+clue M alone
+clue V is row 1
+clue N is not sees o
+clue C is not on b
+clue D is beside l
+clue J is not in F
+clue J is line row b
+clue J notwith N
+clue F alonewith G V
+clue F is not sees 7
+clue F is not sees n
+extra M is in A|E
+extra M is in D|E
+extra V is beside 0
+extra N is line row k
+extra C is in F|G
+extra C is not sees c
+extra D is not sees 0
+extra D is line row l
+solution B=1:6:2 G=1:5:5 T=1:8:10 M=1:7:9 V=1:1:11 N=1:9:6 C=1:4:1 D=1:2:4 J=1:10:7 F=1:3:8 ?=1:11:3
 ''',
   '''
 case christmas-huge-094
@@ -53356,84 +53358,82 @@ solution S=1:5:3 M=1:11:6 J=1:8:4 F=1:2:11 P=1:4:2 N=1:6:9 T=1:10:8 B=1:1:1 C=1:
 ''',
   '''
 case christmas-huge-101
-title The Curious Present in the Hall
+title The Curious Present in the Kitchen
 setting grandma
 lost present
-area A Hall
-area B Snowy Garden
+area A Garage
+area B Hall
 area C Bathroom
-area D Living Room
-area E Kitchen
-area F Bedroom
-area G Garage
-kind i sit long bench
-kind h block hedge
+area D Snowy Garden
+area E Bedroom
+area F Living Room
+area G Kitchen
+kind a sit car
+kind 5 block crate
 kind 8 sit sledge
+kind 9 block tool bench
+kind p block plant
 kind z sit bathtub
-kind r sit rug
+kind 4 block snow pile
+kind b sit bed
 kind d sit sofa
 kind e sit armchair
-kind y block piano
-kind 2 block fir tree
-kind k block kitchen worktop
-kind t block table
+kind g sit long sofa
+kind r sit rug
+kind o block bookcase
+kind n block corner counter
+kind l block long table
 kind c sit chair
-kind b sit bed
-kind a sit car
 grid Grandma's_House 11 11
-F.. F.. F.. F.. G.. G.. G8. G.. D.. D.. D..
-Fc. F.. F.. Fc. G.. G.. G8. D.. D.. D.. D..
-F.. F.. Fr. G.. G.. D.. D.. De. D.. D.. D..
-F.. F.. F.. Ga9 Ga9 D.. D.. Dd4 Dd4 D.. D..
-Fb8 Fb8 F.. F.. G.. D.. D.. D.. D.. D.. D..
-Ek7 F.. F.. C.. G.. D.. D.. D.. D.. D2. D..
-Ek7 E.. C.. Cz3 G.. D.. D.. De. D.. D.. B..
-E.. E.. C.. Cz3 C.. Dy5 Dy5 Dd6 Dd6 D.. B8.
-E.. C.. C.. C.. C.. C.. A.. A.. Bh2 B.. B..
-E.. Ec. C.. C.. C.. Cr. A.. A.. Bh2 B.. B..
-E.. Et. C.. Cr. C.. Ai1 Ai1 Ai1 A.. B.. B..
-open Grandma's_House 7 3 N door
-open Grandma's_House 7 4 E door
-open Grandma's_House 11 6 N door
-open Grandma's_House 10 8 E door
-open Grandma's_House 5 11 E window
-open Grandma's_House 11 9 S window
-person G Ginger m glasses,scarf
-person M Mrs_Claus f glasses
-person C Comet m hat
+G.. G.. G.. G.. G.. B.. Bp. B.. Cz4 Cz4 C..
+Gna Gc. Glb G.. E.. E.. E.. C.. C.. C.. C..
+Gna Gna Glb G.. E.. E.. E.. E.. A.. A.. C..
+G.. G.. F.. G.. E.. Eb5 Eb5 A.. A.. A.. A..
+G.. F.. F.. Fr. F.. F.. F.. A.. A.. A.. D4.
+G.. F.. F.. F.. F.. F.. A8. A92 A92 A.. D..
+G.. Fg7 F.. F.. Fe. Fd6 A.. A5. A.. A.. A..
+Fe. Fg7 F.. F.. F.. Fd6 F.. A.. A.. A.. A5.
+Fd9 Fg7 F.. F.. F.. F.. F.. A93 A.. A.. A8.
+Fd9 Fr. F.. F.. F.. F.. A.. A93 A.. A.. A..
+F.. F.. F.. F.. Fo8 Fo8 A.. A.. A.. Aa1 Aa1
+open Grandma's_House 4 8 W door
+open Grandma's_House 7 11 N door
+person P Pebble f hat,glasses
+person S Santa m
+person F Frosty m
+person V Vixen f hat
 person T Tinsel m hat
-person F Frosty m glasses,scarf
-person D Dasher m
-person P Pebble f glasses
-person J Juniper f glasses,scarf
-person B Blitzen m glasses
-person V Vixen f hat,glasses
+person N Noel m
+person B Blitzen m
+person G Ginger m hat,scarf
+person J Juniper f scarf
+person M Mrs_Claus f
 silent ? Present m
-barred animals CDBV A C D E F off i 8 z d e c b a
-barred outdoors F A C D E F G off a
-clue G is not sees y
-clue G others scarf 1
-clue M dir D -1 1
-clue M with J
-clue C is border
-clue T is in C|F
-clue F dir P 0 1
-clue D is not in D
-clue P is line col k
-clue P is line row h
-clue J only beside e
-clue B dir D 1 1
-clue V is beside h
-clue V is row 9
-extra G only beside d
-extra M is not sees c
-extra C is in C|G
-extra T is in F
-extra T only beside r
-extra D is line col c
-extra J only beside y
-extra B is line col a
-solution G=1:5:8 M=1:2:9 C=1:1:6 T=1:4:3 F=1:11:11 D=1:3:4 P=1:10:1 J=1:7:7 B=1:6:5 V=1:9:10 ?=1:8:2
+barred animals VB B C E F G off a 8 z b d e g c
+barred outdoors F A B C E F G off a
+clue P only beside b
+clue P is areacorner
+clue S is on e
+clue F is front door
+clue V is beside a
+clue T dir S 1 0
+clue T offset F * -2
+clue N dir G -1 -1
+clue B dist G 9
+clue G is row 7
+clue J is in D|G
+clue M is col 7
+extra V is line row 9
+extra T is in A|G
+extra N is row 1
+extra N is in C|G
+extra B is sees a
+extra B is line col 5
+extra G is sees e
+extra G is not sees r
+extra J is sees l
+extra M is in B|F
+solution P=1:4:5 S=1:8:1 F=1:6:11 V=1:10:10 T=1:9:9 N=1:1:2 B=1:11:8 G=1:7:3 J=1:3:4 M=1:5:7 ?=1:2:6
 ''',
   '''
 case christmas-huge-102
@@ -53681,80 +53681,85 @@ title The Magic Candy Cane in the Snowy Yard
 setting cabin
 lost candy_cane
 area A Snowy Yard
-area B Hall
-area C Bedroom
-area D Parlour
+area B Bedroom
+area C Porch
+area D Pantry
 area E Kitchen
-area F Porch
-area G Pantry
-kind m block hedge
-kind l block lantern
-kind h block bookcase
-kind 8 block bookshelf
-kind r sit rug
+area F Hall
+area G Parlour
+kind 7 sit sledge
+kind 6 block pine tree
+kind p block fence
 kind b sit bed
-kind 3 block piano
-kind x block fir tree
-kind a sit armchair
-kind w block corner counter
 kind c sit chair
-kind v sit long bench
+kind y block wardrobe
+kind 5 sit corner bench
 kind n block snow pile
-kind e block crate
+kind l block lantern
+kind s block shelf
+kind 4 block larder shelves
+kind w block corner counter
+kind x block fir tree
+kind i sit sofa
+kind r sit rug
 grid Cabin 11 11
-D.. D.. Dx. D.. Ec. E.. Ew5 E.. E.. E.. E..
-D.. D.. D.. Da. E.. Ew5 Ew5 E.. E.. E.. E..
-D.. Da. D34 D34 E.. E.. E.. E.. E.. E.. E..
-D.. D.. D.. D.. F.. F.. F.. F.. F.. F.. Am1
-D.. D.. D.. Dr. F.. F.. F.. F.. Fl. Am1 Am1
-D.. D.. D.. Dr. F.. F.. Fv6 Fv6 Fv6 A.. A..
-D.. D.. F.. F.. Fn. F.. F.. F.. A.. A.. A..
-B.. F.. F.. F.. Fl. Fn. G.. G.. Ge. A.. A..
-B.. B8. B.. F.. F.. F.. G.. Ge. G.. Al. A..
-B.. B.. B.. B.. B.. F.. G.. Cb3 C.. A.. A..
-Bh2 Bh2 B.. Br. B.. Br. C.. Cb3 C.. C.. A..
-open Cabin 2 4 E door
-open Cabin 10 9 N door
-open Cabin 10 10 W door
-open Cabin 11 6 E door
-person G Ginger m hat
-person P Pebble f scarf
-person D Dasher m
-person N Noel m hat,scarf
-person C Comet m hat
-person M Mrs_Claus f hat,glasses,scarf
-person J Juniper f glasses
-person S Santa m glasses
-person V Vixen f hat
-person F Frosty m
+D.. B.. Bb3 Bb3 By4 B.. E.. E.. E.. E.. E..
+D.. B.. B.. Bc. By4 B.. B.. B.. E.. E.. Ew8
+Ds. Ds. D.. D.. B.. B.. B.. B.. E.. Ew8 Ew8
+D.. D47 D47 D.. B.. B.. B.. B.. B.. B.. E..
+D.. D.. D.. D.. B.. A.. A.. B.. B.. B.. E..
+C.. C.. Cn. D.. A6. Ap1 Ap1 Ap1 Bc. A.. A..
+C.. C.. Cn. C55 C55 A.. A7. A.. A.. A7. A..
+C.. C.. C.. C55 C.. A.. Ap2 Ap2 Ap2 A.. A..
+C.. C.. C.. C.. C.. A.. A.. A.. A.. A6. G..
+C56 C56 C.. C.. A.. A.. A.. A.. Gr. Gi9 G..
+C56 C.. Cl. C.. A.. A.. F.. F.. Fx. Gi9 G..
+open Cabin 5 6 W door
+open Cabin 6 5 W door
+open Cabin 6 11 N door
+open Cabin 9 9 S door
+open Cabin 2 1 W window
+open Cabin 1 8 N window
+open Cabin 11 11 E window
+person S Santa m
+person P Pebble f hat,scarf
+person T Tinsel m
+person G Ginger m
+person B Blitzen m
+person V Vixen f scarf
+person J Juniper f scarf
+person F Frosty m hat
+person N Noel m hat
+person C Comet m
 silent ? Candy_cane m
-barred animals DCV B C D E G off b a c v
-barred outdoors F B C D E G
-clue G only beside 3
-clue P dir V -1 1
-clue P is row 2
-clue D dir F 0 -1
-clue N dist C 8
-clue N is line row e
-clue C is row 7
-clue C is beside v
-clue M is front door
-clue J others glasses 1
-clue S is in E|G
-clue V dist M 8
-clue F is line col w
-clue * count 1 on v
-extra G is line col x
-extra P is in B|E
-extra D is in E|F
-extra N is sees h
-extra M is beside b
-extra J is not sees l
-extra J is not sees a
-extra S is line col c
-extra V is line row l
-extra F is col 7
-solution G=1:4:3 P=1:2:11 D=1:9:4 N=1:8:1 C=1:7:8 M=1:10:9 J=1:11:10 S=1:3:5 V=1:5:6 F=1:6:7 ?=1:1:2
+barred animals BVC B D E F G off 7 b c 5 i
+barred outdoors F B D E F G
+clue S dir G -1 1
+clue S others m 1
+clue P is beside x
+clue T is beside w
+clue G is not sees 7
+clue B is line row 7
+clue V only beside l
+clue J alone
+clue J is row 9
+clue F is beside n
+clue N only beside y
+clue C is in A|E
+clue * more A E
+extra S is in B|D
+extra T is line row y
+extra G is not sees n
+extra G is col 4
+extra B only beside 7
+extra B is not sees w
+extra V only beside 5
+extra J is in A|G
+extra F is line col 5
+extra N is line row w
+extra N is not sees b
+extra C is beside p
+solution S=1:4:7 P=1:11:8 T=1:2:10 G=1:5:4 B=1:7:9 V=1:10:3 J=1:9:11 F=1:6:2 N=1:3:5 C=1:8:6 ?=1:1:1
 ''',
   '''
 case christmas-huge-106
@@ -54331,85 +54336,88 @@ solution M=1:10:2 T=1:9:4 N=1:4:8 B=1:2:3 G=1:1:5 C=1:11:10 D=1:6:7 P=1:8:1 F=1:
 ''',
   '''
 case christmas-huge-113
-title The Secret Mitten in the Garage
+title The Secret Mitten in the Hall
 setting grandma
 lost mitten
-area A Garage
-area B Kitchen
-area C Living Room
-area D Snowy Garden
-area E Hall
-area F Bathroom
-area G Bedroom
-kind a sit car
-kind 8 sit sledge
-kind k block kitchen worktop
-kind g sit long sofa
-kind e sit armchair
-kind c sit chair
-kind h block hedge
-kind w block wardrobe
-kind q block bookshelf
+area A Bathroom
+area B Living Room
+area C Garage
+area D Kitchen
+area E Bedroom
+area F Hall
+area G Snowy Garden
 kind z sit bathtub
+kind f sit corner sofa
+kind e sit armchair
 kind r sit rug
-kind u sit long rug
-kind 7 block vanity unit
+kind g sit long sofa
+kind a sit car
+kind 5 block crate
+kind 9 block tool bench
+kind k block kitchen worktop
+kind c sit chair
 kind b sit bed
+kind h block hedge
+kind 8 sit sledge
+kind 4 block snow pile
 grid Grandma's_House 11 11
-F.. F.. F.. Fu9 Fu9 Fu9 Eq. E.. Ew5 E.. E..
-F.. F.. F.. F.. F.. F.. F.. F.. Ew5 E.. E..
-F.. F.. F.. F.. F.. F7a F7a A.. Aa1 E.. E..
-Fz6 Fz6 F.. F.. Fr. F.. Fr. A8. Aa1 A.. A..
-F.. F.. F.. F.. F.. F78 F78 A.. A.. A.. A..
-F.. F.. F.. F.. F.. F.. F.. F.. A.. A8. D..
-G.. G.. C.. F.. F.. Fu7 Fu7 Fu7 A.. D.. D..
-Gc. G.. C.. C.. C.. F.. F.. D.. D.. D.. Dc.
-G.. G.. C.. C.. Ce. C.. C.. D.. D.. B.. B..
-G.. G.. C.. Cg3 Cg3 Cg3 C.. D.. D.. Bk2 Bk2
-Gbb Gbb C.. C.. C.. C.. C.. D.. Dh4 Dh4 Dc.
+B.. B.. B.. B.. Be. Bg3 Bg3 Bg3 D.. D.. D..
+B.. Br. B.. B.. Bf2 Bf2 B.. E.. E.. D.. D..
+B.. B.. B.. B.. B.. Bf2 F.. Eb7 E.. Dc. D..
+B.. B.. B.. B.. B.. Be. F.. Eb7 E.. D.. Dk6
+B.. B.. B.. B.. B.. B.. Fr. E.. C.. D.. Dk6
+B.. B.. G4. B.. C.. C95 C.. C.. C.. C5. D..
+G.. G.. G.. G.. G.. C95 C.. C.. C5. A.. A..
+G.. G.. G.. Gh8 Gh8 C.. C.. C.. C.. C.. Az1
+G.. G.. G8. Gh8 Gc. G.. C.. C.. C.. C.. Az1
+G.. G8. G.. G4. G.. G.. Ca4 Ca4 C.. C.. A..
+G.. Gh9 Gh9 G.. G.. G.. C.. C.. C.. A.. A..
+open Grandma's_House 1 8 E door
 open Grandma's_House 1 8 S door
-open Grandma's_House 3 8 N door
-open Grandma's_House 4 11 N door
-open Grandma's_House 9 3 W door
-open Grandma's_House 8 8 W door
-open Grandma's_House 9 7 E door
-open Grandma's_House 10 10 S door
-person M Mrs_Claus f hat
-person V Vixen f
-person S Santa m glasses,scarf
-person J Juniper f
-person P Pebble f hat,scarf
-person T Tinsel m
-person G Ginger m hat,scarf
-person F Frosty m hat
+open Grandma's_House 1 9 S door
+open Grandma's_House 4 6 E door
+open Grandma's_House 5 8 W door
+open Grandma's_House 8 6 S door
+open Grandma's_House 6 7 N door
+open Grandma's_House 11 11 S window
 person N Noel m hat
-person B Blitzen m
+person V Vixen f
+person J Juniper f scarf
+person T Tinsel m
+person G Ginger m
+person M Mrs_Claus f
+person F Frosty m hat
+person D Dasher m glasses
+person S Santa m
+person B Blitzen m glasses
 silent ? Mitten m
-barred animals VB B C E F G off a 8 g e c z b
-barred outdoors F A B C E F G off a
-clue M is line col c
-clue V is col 10
-clue S dist T 11
-clue J others scarf 2
-clue P only beside r
-clue T is line col b
-clue T is line row q
-clue G only beside z
-clue G is border
-clue F is front door
-clue N only on u
-clue B is beside 8
+barred animals VDB A B D E F off z f e g a c b 8
+barred outdoors F A B C D E F off a
+clue N only beside f
+clue V diag J
+clue V is row 5
+clue J dir N 0 1
+clue T is beside k
+clue G is areacorner
+clue M others glasses 2
+clue M others scarf 1
+clue F offset B 1 *
+clue D is line col r
+clue D is sees h
+clue S is in A|F
+clue B is line col e
 clue * count 0 on g
-clue * more E G
-extra M is in C|E
-extra V is in D|G
+extra N is not sees g
+extra N is line row f
+extra J is line col f
+extra J is not sees f
+extra T is beside c
+extra G is sees g
+extra G is in B|D
+extra M is not sees 5
 extra S is line row b
-extra J is in F
-extra J is line col g
-extra P is line row 8
-extra N is line col 7
-extra B is line col w
-solution M=1:3:11 V=1:8:10 S=1:11:3 J=1:2:5 P=1:4:4 T=1:1:2 G=1:5:1 F=1:9:8 N=1:7:6 B=1:6:9 ?=1:10:7
+extra B is sees 4
+solution N=1:2:4 V=1:5:9 J=1:9:5 T=1:4:10 G=1:1:11 M=1:7:3 F=1:11:1 D=1:8:2 S=1:3:7 B=1:10:6 ?=1:6:8
 ''',
   '''
 case christmas-huge-114
@@ -54566,7 +54574,7 @@ solution J=1:4:1 P=1:7:4 N=1:6:8 F=1:1:6 T=1:5:2 V=1:9:11 S=1:10:10 B=1:8:7 G=1:
 ''',
   '''
 case christmas-huge-116
-title The Treasured Stocking in the Hall
+title The Treasured Stocking in the Library
 setting school_xmas
 lost stocking
 area A Library
@@ -54648,7 +54656,7 @@ solution F=1:2:2 S=1:4:9 D=1:1:4 J=1:11:7 B=1:3:5 P=1:7:1 V=1:5:3 M=1:10:11 N=1:
 ''',
   '''
 case christmas-huge-117
-title The Little Wreath in the Hall
+title The Little Wreath in the Pantry
 setting cabin
 lost wreath
 area A Bedroom
@@ -55313,88 +55321,78 @@ title The Favourite Stocking in the Kitchen
 setting grandma
 lost stocking
 area A Bathroom
-area B Snowy Garden
-area C Living Room
+area B Kitchen
+area C Garage
 area D Hall
-area E Kitchen
-area F Garage
+area E Living Room
+area F Snowy Garden
 area G Bedroom
 kind z sit bathtub
-kind 8 sit sledge
-kind i sit long bench
-kind c sit chair
-kind d sit sofa
-kind r sit rug
-kind p block plant
 kind n block corner counter
 kind l block long table
+kind c sit chair
 kind a sit car
-kind 5 block crate
-kind 9 block tool bench
+kind 8 sit sledge
+kind i sit long bench
+kind d sit sofa
+kind e sit armchair
+kind r sit rug
+kind j block fence
+kind 4 block snow pile
 kind b sit bed
+kind w block wardrobe
 grid Grandma's_House 11 11
-En6 En6 E.. D.. Dp. G.. G.. Gbb G.. G.. G..
-En6 E.. D.. D.. D.. G.. G.. Gbb G.. Gr. B..
-E.. E.. E.. D.. G.. Gba Gba Gr. G.. B.. Bc.
-E.. E.. E.. D.. D.. D.. A.. A.. G.. Bi2 B..
-Ec. E.. E.. Di4 A.. Az1 Az1 A.. B.. Bi2 B..
-El7 El7 E.. Di4 Dp. B.. B.. B.. B.. Bi2 B..
-E.. E.. E.. Di4 D.. B.. B.. B.. B.. B8. Cr.
-E.. E.. E.. D.. B.. B.. Bc. F.. F.. F.. Cd3
-E.. E.. En5 F.. F99 B8. B.. F.. F.. F.. Cd3
-E.. En5 En5 F.. F99 F.. F.. F.. F.. F.. C..
-E.. E.. F5. F.. F.. F.. F.. Fa8 Fa8 F5. C..
-open Grandma's_House 2 3 N door
-open Grandma's_House 3 10 N door
-open Grandma's_House 4 8 N door
-open Grandma's_House 5 6 N door
-open Grandma's_House 6 11 S door
-open Grandma's_House 8 5 S door
-open Grandma's_House 8 4 S door
-person C Comet m
-person T Tinsel m
-person G Ginger m hat,glasses
-person V Vixen f hat,glasses,scarf
+B.. B.. C.. C.. C.. C.. C.. C.. E.. E.. E..
+B.. B.. C.. C.. C.. C.. C.. C.. C.. E.. E..
+Bc. Bl3 Bl3 C.. C.. C8. C8. C.. E.. E.. E..
+B.. B.. Bn2 D.. Ca4 Ca4 D.. Er. Ee. E.. E..
+B.. Bn2 Bn2 Di5 Di5 Di5 D.. E.. Ed6 E.. E..
+A.. B.. B.. B.. B.. D.. D.. El7 Ed6 E.. E..
+A.. A.. B.. B.. B.. B.. G.. El7 E.. E.. E..
+A.. Az1 B.. G.. B.. G.. G.. G.. F4. F.. F..
+A.. Az1 G.. G.. Gwa Gb9 Gb9 F.. F.. F.. F4.
+A.. G.. G.. G.. Gwa F.. F.. F.. Fj8 Fj8 Fj8
+Gbb Gbb G.. G.. G.. G.. G.. F.. F.. F.. F..
 person P Pebble f
-person J Juniper f hat
-person F Frosty m hat,glasses
-person B Blitzen m
-person M Mrs_Claus f glasses,scarf
-person S Santa m glasses
+person S Santa m
+person C Comet m glasses
+person J Juniper f scarf
+person M Mrs_Claus f glasses
+person G Ginger m hat,scarf
+person B Blitzen m glasses
+person V Vixen f hat
+person T Tinsel m scarf
+person F Frosty m hat
 silent ? Stocking m
-barred animals CVB A C D E G off z 8 i c d a b
-barred outdoors F A C D E F G off a
-clue C is areacorner
-clue T is front door
-clue G notwith V
-clue G is col 5
-clue V is beside c
-clue V is not beside 8
-clue P dist B 12
-clue P is line row i
-clue P alonewith M
-clue J dir B -1 -1
-clue J is col 9
-clue F only on i
-clue B is line col d
-clue M offset C * -2
-clue S is line row 9
-clue * count 0 on b
-clue * count 0 on r
-extra C is row 9
-extra C is not sees 8
-extra T is not sees i
-extra T is not border
-extra G is in F|G
-extra V is line row r
-extra J is in B|G
-extra F is line row c
-extra B is line row p
-extra M is in E|F
-extra M is in A|E
-extra S is not sees d
-extra S is in C|F
-solution C=1:9:4 T=1:2:3 G=1:11:5 V=1:7:7 P=1:4:1 J=1:3:9 F=1:5:10 B=1:6:11 M=1:8:2 S=1:10:8 ?=1:1:6
+barred animals CBV A B D E G off z c a 8 i d e b
+barred outdoors F A B C D E G off a
+clue P others scarf 1
+clue S is col 8
+clue C is line col i
+clue C is row 1
+clue J is in A
+clue J offset G 2 *
+clue M alone
+clue M only beside c
+clue G is col 10
+clue B is beside a
+clue V is line col 8
+clue V others m 2
+clue T is beside i
+clue T offset B * 1
+clue F is not on r
+clue * count 0 on d
+extra P is in E|F
+extra P is in C|E
+extra S is areacorner
+extra S is line col r
+extra C is not sees a
+extra J is line col n
+extra G is not sees j
+extra G is not border
+extra T is line row d
+extra F is line col d
+solution P=1:5:11 S=1:8:8 C=1:1:4 J=1:9:2 M=1:4:1 G=1:7:10 B=1:3:5 V=1:2:7 T=1:6:6 F=1:11:9 ?=1:10:3
 ''',
   '''
 case christmas-huge-126
@@ -55639,90 +55637,84 @@ solution V=1:1:10 S=1:8:9 T=1:2:7 F=1:5:11 M=1:11:1 D=1:10:8 J=1:7:2 G=1:4:4 P=1
 ''',
   '''
 case christmas-huge-129
-title The Peculiar Present in the Kitchen
+title The Peculiar Present in the Hall
 setting cabin
 lost present
-area A Bedroom
-area B Pantry
-area C Kitchen
-area D Snowy Yard
-area E Porch
-area F Hall
-area G Parlour
+area A Porch
+area B Snowy Yard
+area C Pantry
+area D Bedroom
+area E Kitchen
+area F Parlour
+area G Hall
+kind 5 sit corner bench
+kind l block lantern
+kind m block hedge
+kind s block shelf
+kind k block barrel
+kind e block crate
 kind b sit bed
 kind r sit rug
-kind k block barrel
-kind 4 block larder shelves
-kind e block crate
+kind z sit long rug
 kind w block corner counter
-kind o block stove
-kind 6 block pine tree
-kind v sit long bench
-kind l block lantern
-kind c sit chair
-kind 2 block clothes rack
-kind x block fir tree
-kind 3 block piano
-kind a sit armchair
+kind f block fireplace
 kind i sit sofa
+kind a sit armchair
+kind 8 block bookshelf
 grid Cabin 11 11
-Ec. E.. El. E.. B.. B.. B.. B.. B.. Bk. B..
-E.. E.. E.. E.. E.. B.. B.. B.. B44 Be. B..
-E.. E.. Ec. E.. E.. G.. G.. B.. B44 B.. B..
-C.. Ev6 Ev6 Ev6 E.. Ga. G.. B.. B.. B43 B43
-Cw5 E.. E.. G.. G.. G.. G.. B.. B.. A.. Ab1
-Cw5 Cw5 D.. G38 G38 G.. G.. G.. A.. A.. Ab1
-C.. G.. D6. Gr. G.. G.. G.. Ar. A.. A.. A..
-C.. G.. Gi9 Gi9 G.. G.. F.. F27 F27 A.. A..
-C.. G.. Ga. G.. G.. F.. F.. F.. F.. A.. A..
-C.. Co. C.. C.. C.. F.. F.. F.. Ab2 A.. A..
-C.. C.. C.. C.. C.. F.. F.. Fx. Ab2 A.. A..
-open Cabin 1 5 W door
-open Cabin 3 5 E door
-open Cabin 6 2 N door
-open Cabin 5 10 W door
-open Cabin 6 2 E door
-open Cabin 8 1 E door
-open Cabin 7 3 S door
-open Cabin 8 7 N door
-open Cabin 10 5 E door
-open Cabin 7 11 E window
-person P Pebble f
-person D Dasher m
-person B Blitzen m scarf
-person M Mrs_Claus f hat
-person S Santa m scarf
-person N Noel m hat
-person G Ginger m hat
-person F Frosty m scarf
-person J Juniper f glasses
-person T Tinsel m
+A51 A.. A.. F.. F.. F.. Ff. B.. B.. B.. B..
+A51 A51 A.. F.. F.. F.. Bm2 Bm2 B.. B.. E..
+A.. A.. A.. A.. F.. F.. F.. Fa. B.. G.. E..
+A.. A.. A.. A.. F.. Fi8 F.. Fi7 F.. G8. E..
+A.. Al. A.. F.. Fr. Fi8 F.. Fi7 E.. G.. E..
+A.. Cs. Ce. C.. C.. C.. C.. C.. Ew6 Ew6 E..
+A.. C.. D.. D.. C.. C.. C.. C.. Ew6 E.. E..
+D.. Db4 Db4 D.. C.. C.. C.. C.. Ck. E.. E..
+D.. D.. D.. D.. D.. C.. C.. Cs. Dr. D.. E..
+D.. D.. D.. D.. D.. D.. D.. Db3 Db3 D.. D..
+D.. D.. D.. Dz5 Dz5 Dz5 D.. D.. D.. D.. D..
+open Cabin 2 8 S door
+open Cabin 2 10 E door
+open Cabin 2 10 S door
+open Cabin 5 9 E door
+open Cabin 6 7 N door
+open Cabin 11 5 S window
+person G Ginger m glasses
+person P Pebble f hat,scarf
+person B Blitzen m
+person N Noel m hat,glasses,scarf
+person M Mrs_Claus f scarf
+person F Frosty m
+person D Dasher m hat,glasses
+person V Vixen f glasses
+person S Santa m glasses
+person C Comet m
 silent ? Present m
-barred animals DB A B C F G off b v c a i
-barred outdoors F A B C F G
-clue P only beside k
-clue D is not beside l
-clue B dir J 0 -1
-clue B is beside c
-clue M is line col 2
-clue M is line row o
-clue S is not sees w
-clue N is col 10
-clue G is beside a
-clue F offset J * 3
-clue J dist S 14
-clue T is sees 6
-extra B is border
-extra S is in A|D
-extra S is not sees r
-extra N is in A|E
-extra N is not sees b
-extra G is line col a
-extra G is not sees c
-extra F is beside v
-extra F is line col 3
-extra J is beside o
-solution P=1:1:9 D=1:3:4 B=1:2:1 M=1:10:8 S=1:6:11 N=1:7:10 G=1:5:6 F=1:4:5 J=1:11:2 T=1:8:3 ?=1:9:7
+barred animals BDVC C D E F G off 5 b i a
+barred outdoors F C D E F G
+clue G notwith B
+clue P is beside z
+clue P is col 4
+clue B dir F 0 -1
+clue N is areacorner
+clue M only on i
+clue F is not beside l
+clue D is not sees l
+clue D is col 3
+clue V is line col w
+clue V only beside m
+clue S with G
+clue S is line row z
+clue C is sees 8
+extra G is line col z
+extra G is not sees r
+extra B is not sees m
+extra N is sees s
+extra N is line col s
+extra M is line row r
+extra F is sees l
+extra S is not sees b
+solution G=1:9:5 P=1:10:4 B=1:7:1 N=1:6:8 M=1:5:6 F=1:3:2 D=1:4:3 V=1:2:9 S=1:11:11 C=1:1:10 ?=1:8:7
 ''',
   '''
 case christmas-huge-130
@@ -56325,88 +56317,92 @@ solution P=1:10:1 B=1:5:7 M=1:6:11 D=1:12:6 C=1:9:4 V=1:2:3 S=1:3:9 G=1:7:5 J=1:
 ''',
   '''
 case christmas-huge-137
-title The Hidden Toy Drum in the Kitchen
+title The Hidden Toy Drum in the Living Room
 setting grandma
 lost toy_drum
-area A Garage
-area B Living Room
-area C Kitchen
-area D Bedroom
-area E Hall
-area F Bathroom
-area G Snowy Garden
-kind a sit car
-kind 8 sit sledge
-kind f sit corner sofa
-kind r sit rug
-kind n block corner counter
-kind t block table
-kind c sit chair
+area A Bedroom
+area B Garage
+area C Hall
+area D Snowy Garden
+area E Bathroom
+area F Living Room
+area G Kitchen
 kind b sit bed
-kind i sit long bench
-kind u sit long rug
+kind c sit chair
+kind o block bookcase
+kind a sit car
+kind 5 block crate
+kind x block clothes rack
+kind r sit rug
+kind h block hedge
 kind z sit bathtub
 kind p block plant
-kind 4 block snow pile
-kind 3 block pine tree
+kind f sit corner sofa
+kind e sit armchair
+kind k block kitchen worktop
 grid Grandma's_House 12 12
-Cn4 Cn4 C.. C.. C.. G.. G.. G.. G.. G.. G.. G3.
-Cn4 C.. C.. C.. C.. G.. G.. G.. G.. G.. G.. G..
-C.. C.. C.. A.. A.. G.. Gi9 Gi9 Gi9 G.. F.. Fz8
-C.. C.. Cc. A.. A.. A8. G.. G.. G.. G4. F.. Fz8
-D.. C.. Ct. A.. A8. A.. Aa1 Aa1 F.. F.. Fp. F..
-D.. C.. C.. A.. A.. A.. A.. A.. A.. Fp. F.. F..
-D.. D.. D.. A.. A.. A.. Bf3 Bf3 B.. B.. B.. F..
-D.. D.. Db5 A.. A.. E.. E.. Bf3 B.. B.. B.. B..
-D.. E.. Db5 D.. E.. E.. Er. Br. B.. B.. B.. Bf2
-D.. E.. E.. E.. E.. E.. E.. E.. B.. B.. Bf2 Bf2
-E.. E.. Ei6 Ei6 Ei6 E.. E.. E.. B.. B.. B.. Br.
-E.. E.. E.. Eu7 Eu7 Eu7 E.. E.. B.. B.. B.. B..
-open Grandma's_House 2 5 E door
-open Grandma's_House 3 4 W door
-open Grandma's_House 8 5 E door
-open Grandma's_House 10 9 W door
-person G Ginger m scarf
-person N Noel m hat,glasses
-person M Mrs_Claus f hat,glasses,scarf
-person D Dasher m
-person P Pebble f glasses,scarf
-person V Vixen f scarf
-person T Tinsel m hat
-person S Santa m glasses
-person C Comet m hat
+D.. D.. Dh6 D.. Ao2 A.. A.. A.. A.. A.. A.. A..
+D.. D.. Dh6 D.. Ao2 A.. A.. A.. Ab1 Ac. A.. A..
+Dh5 Dh5 D.. D.. A.. A.. A.. A.. Ab1 E.. E.. E..
+D.. Dh5 D.. D.. A.. A.. A.. Ac. G.. E.. E.. E..
+D.. D.. D.. F.. F.. F.. F.. G.. Gc. Gc. E.. E..
+F.. F.. F.. F.. F.. F.. F.. Fe. G.. E.. E.. Ep.
+F.. Fr. Ff9 Ff9 F.. F.. F.. F.. G.. E.. Ez7 Ez7
+B.. F.. Ff9 F.. F.. F.. F.. F.. G.. C.. Cx4 Cx4
+B5. B.. F.. Ff8 Ff8 F.. F.. F.. G.. C.. C.. Cr.
+B.. B.. Fr. F.. Ff8 Fe. G.. G.. Gka C.. C.. C..
+Ba3 B.. B.. F.. F.. G.. G.. G.. Gka C.. C.. C..
+Ba3 B.. B.. F.. G.. G.. G.. C.. Cr. C.. C.. C..
+open Grandma's_House 1 5 W door
+open Grandma's_House 4 7 S door
+open Grandma's_House 5 11 W door
+open Grandma's_House 9 8 E door
+open Grandma's_House 12 3 E door
+open Grandma's_House 8 11 N door
+open Grandma's_House 10 10 W door
+open Grandma's_House 4 12 E window
+open Grandma's_House 12 8 S window
+person V Vixen f
+person D Dasher m hat,glasses
 person B Blitzen m scarf
-person J Juniper f
+person T Tinsel m
+person G Ginger m hat
+person M Mrs_Claus f
+person J Juniper f glasses
+person F Frosty m
+person S Santa m
+person N Noel m glasses
+person P Pebble f hat
 silent ? Toy_drum m
-barred animals DVCB B C D E F off a 8 f c b i z
-clue G is in A|C
-clue G is front door
-clue N is in F
-clue M only on f
-clue D notwith P
-clue P offset S 3 *
-clue V is beside 4
-clue T dir P 0 1
-clue T is on i
-clue S is areacorner
-clue C others glasses 1
-clue C with D
-clue C is line row 4
-clue B dist S 5
-clue B is line col f
-clue J is in D|G
-clue J is row 10
-extra G is not sees 8
-extra N only beside p
-extra N is line row p
-extra M is line col 3
-extra D is not sees 3
-extra D is not sees n
-extra P is line row f
-extra P is in D
-extra T is in B|E
-extra S is sees 8
-solution G=1:2:5 N=1:6:11 M=1:9:12 D=1:7:6 P=1:8:2 V=1:3:10 T=1:11:3 S=1:5:8 C=1:4:4 B=1:1:7 J=1:10:1 ?=1:12:9
+barred animals VDB A C E F G off b c a z f e
+barred outdoors F A B C E F G off a
+clue V is beside a
+clue D diag V
+clue D is line row a
+clue B is row 5
+clue T only beside b
+clue T is col 8
+clue G diag F
+clue G is in C
+clue G is not beside r
+clue M is on z
+clue M is sees p
+clue J is not beside f
+clue J others glasses 1
+clue J is line row x
+clue F dir P 1 0
+clue S is in C|D
+clue N is not beside e
+clue P is col 7
+extra V is line row r
+extra F is not sees o
+extra S is not sees k
+extra S is in C|F
+extra N is not sees c
+extra N is line row e
+extra P is not sees b
+extra P is in A|C
+solution V=1:10:1 D=1:11:2 B=1:5:3 T=1:2:8 G=1:9:10 M=1:7:12 J=1:8:6 F=1:3:4 S=1:12:9 N=1:6:5 P=1:1:7 ?=1:4:11
 ''',
   '''
 case christmas-huge-138
@@ -56662,7 +56658,7 @@ solution B=1:6:5 C=1:9:1 G=1:10:11 T=1:3:12 V=1:4:4 J=1:2:6 D=1:8:2 N=1:12:10 M=
 ''',
   '''
 case christmas-huge-141
-title The Last Candy Cane in the Hall
+title The Last Candy Cane in the Snowy Yard
 setting cabin
 lost candy_cane
 area A Pantry
@@ -57374,88 +57370,90 @@ case christmas-huge-149
 title The Mysterious Sleigh Bell in the Snowy Garden
 setting grandma
 lost bell
-area A Kitchen
+area A Living Room
 area B Bedroom
-area C Living Room
-area D Hall
-area E Snowy Garden
-area F Garage
+area C Snowy Garden
+area D Kitchen
+area E Garage
+area F Hall
 area G Bathroom
-kind n block corner counter
+kind d sit sofa
+kind e sit armchair
+kind o block bookcase
 kind l block long table
-kind c sit chair
-kind p block plant
-kind b sit bed
-kind g sit long sofa
 kind r sit rug
-kind y block piano
-kind t block table
-kind x block clothes rack
-kind q block bookshelf
+kind b sit bed
+kind h block hedge
+kind 4 block snow pile
+kind 3 block pine tree
+kind n block corner counter
+kind c sit chair
 kind a sit car
-kind 9 block tool bench
 kind 8 sit sledge
-kind v block ladder
+kind 5 block crate
 kind z sit bathtub
 grid Grandma's_House 12 12
-D.. Dx7 D.. D.. Dx6 F.. Fva Fva Fva F.. G.. G..
-Dq. Dx7 D.. D.. Dx6 F.. F99 F99 F.. F.. Gzd Gzd
-D.. B.. D.. D.. D.. F.. F.. F.. F.. F.. F.. F..
-B.. Bb3 D.. A.. D.. D.. F.. F.. F.. F.. F.. F..
-B.. Bb3 A.. A.. A.. A.. Fvc Fvc Fvc F.. F8. F..
-B.. B.. An1 An1 A.. A.. F.. Fa8 Fa8 F.. F.. F9b
-B.. B.. An1 A.. A.. A.. A.. F.. F8. F.. F.. F9b
-C.. C.. C.. C.. A.. Ap. A.. A.. F.. F.. F.. F..
-C.. C.. Cr. Cg4 Cg4 Cg4 A.. A.. F.. F.. F.. F..
-C.. C.. C.. C.. Cy5 Cy5 C.. A.. A.. F.. F.. F..
-C.. C.. C.. C.. C.. C.. Ct. A.. Ac. Al2 F.. F..
-C.. C.. C.. E.. E.. Ec. C.. C.. C.. Al2 F.. F..
-open Grandma's_House 5 3 N door
-open Grandma's_House 11 5 S door
-open Grandma's_House 5 1 W window
-open Grandma's_House 8 1 W window
-open Grandma's_House 12 10 S window
-person J Juniper f glasses,scarf
-person G Ginger m
-person M Mrs_Claus f scarf
-person F Frosty m hat,scarf
-person D Dasher m hat,glasses,scarf
-person B Blitzen m scarf
-person N Noel m hat
-person S Santa m glasses
-person P Pebble f hat,glasses,scarf
+Gza G.. G.. G.. C.. C.. E.. E.. Fr. F.. E.. E..
+Gza G.. G.. G.. C.. C.. C.. E.. E8. F.. E.. E8.
+C.. C.. G.. C.. C3. C.. C.. C.. E.. E.. E5. E..
+C.. C.. C4. Ch6 Ch6 C.. C.. E.. E.. E.. E.. E..
+C4. C.. C.. B.. Bb5 Bb5 B.. E.. E.. E.. E5. E..
+C.. C.. C3. B.. B.. B.. B.. Bb4 E.. Ea9 Ea9 E..
+C.. C.. C.. B.. A.. B.. B.. Bb4 D.. D.. D.. Dn7
+C.. A.. A.. A.. A.. B.. B.. B.. D.. D.. Dn7 Dn7
+C.. A.. A.. Al3 A.. Br. A.. D.. D.. D.. D.. Dl8
+A.. A.. Ar. Al3 A.. A.. A.. A.. D.. D.. D.. Dl8
+A.. A.. A.. A.. A.. A.. A.. Ad1 D.. D.. D.. Dc.
+A.. A.. A.. Ao2 Ao2 A.. A.. Ad1 Ae. Dc. D.. D..
+open Grandma's_House 3 1 N door
+open Grandma's_House 1 6 E door
+open Grandma's_House 7 9 N door
+open Grandma's_House 8 2 W door
+open Grandma's_House 6 12 E window
+open Grandma's_House 1 9 N window
+open Grandma's_House 11 12 E window
+person M Mrs_Claus f
 person V Vixen f
-person T Tinsel m
+person C Comet m glasses
+person N Noel m
+person J Juniper f hat
+person T Tinsel m glasses
+person S Santa m hat
+person P Pebble f hat
+person B Blitzen m scarf
+person G Ginger m glasses,scarf
+person F Frosty m hat
 silent ? Bell m
-barred animals DBV A B C D G off c b g a 8 z
-barred outdoors F A B C D F G off a
-clue J is in B
-clue G is beside r
-clue M is sees 8
-clue F is not beside b
-clue D is row 11
-clue B only beside 8
-clue N is not beside v
-clue S dist G 4
-clue S is not beside y
-clue P is beside q
-clue P alone
-clue V is not beside 9
-clue T is line row 9
-clue T offset S * -2
-extra J only on b
-extra G is line col n
-extra G is not sees y
-extra M is not sees a
-extra M is not sees 9
-extra F is line col y
-extra B is sees a
-extra N is not sees z
-extra N is not sees p
-extra S is not sees x
-extra V is in D|F
-extra T is not sees 8
-solution J=1:5:2 G=1:9:4 M=1:3:11 F=1:12:6 D=1:11:12 B=1:7:8 N=1:2:10 S=1:8:7 P=1:1:1 V=1:4:9 T=1:6:5 ?=1:10:3
+barred animals VCB A B D F G off d e b c a 8 z
+barred outdoors F A B D E F G off a
+clue M is sees e
+clue V dir F 0 1
+clue C is row 2
+clue C is sees 5
+clue N with S
+clue N is sees o
+clue J is areacorner
+clue J is line row n
+clue T notwith N
+clue S is beside r
+clue P dist N 11
+clue P is row 1
+clue B is line col 4
+clue G is col 1
+clue G is in A
+clue F others f 0
+clue F only beside h
+extra V is beside 5
+extra N is line col h
+extra J is not sees n
+extra T is sees c
+extra T is sees l
+extra S is line row r
+extra S is not sees l
+extra P is line row z
+extra B is sees 4
+extra G is not sees o
+solution M=1:12:8 V=1:3:12 C=1:2:11 N=1:8:5 J=1:7:4 T=1:9:10 S=1:10:2 P=1:1:9 B=1:5:3 G=1:11:1 F=1:4:6 ?=1:6:7
 ''',
   '''
 case christmas-huge-150
@@ -57702,89 +57700,83 @@ case christmas-huge-153
 title The Peculiar Wreath in the Porch
 setting cabin
 lost wreath
-area A Parlour
-area B Porch
+area A Kitchen
+area B Hall
 area C Snowy Yard
-area D Hall
-area E Bedroom
-area F Kitchen
-area G Pantry
-kind x block fir tree
-kind a sit armchair
-kind 0 block log pile
+area D Bedroom
+area E Pantry
+area F Porch
+area G Parlour
+kind w block corner counter
 kind c sit chair
-kind n block snow pile
-kind m block hedge
-kind 6 block pine tree
-kind v sit long bench
-kind 8 block bookshelf
-kind b sit bed
 kind r sit rug
-kind j block kitchen worktop
-kind s block shelf
-kind t block table
+kind 8 block bookshelf
+kind 0 block log pile
+kind l block lantern
+kind b sit bed
+kind h block bookcase
+kind z sit long rug
+kind e block crate
+kind n block snow pile
+kind a sit armchair
+kind 3 block piano
 grid Cabin 12 12
-C.. C.. C.. C.. C.. C.. C.. C.. C.. C.. Fc. Ft.
-C.. C.. C.. C6. Cn. C.. E.. C.. F.. Ft. F.. F..
-C.. C.. Cn. Cm3 Cm3 E.. E.. F.. F.. Fc. F.. F..
-C.. C.. Cm2 C.. Er. Er. E.. F.. F.. F.. F.. F..
-Ec. Cm2 Cm2 C.. E.. E.. E.. F.. F.. F.. F.. F..
-E.. E.. E.. E.. E.. E.. E.. F.. F.. Fj6 Fj6 F..
-D.. D.. E.. E.. E.. E.. Ec. E.. F.. F.. F.. A..
-D.. D.. D.. E.. Eb5 Eb5 E.. F.. F.. F.. Fs. Aa.
-D.. Dx. D.. D.. E.. E.. B.. B.. Fj7 Fj7 A.. Aa.
-D.. Dv4 D.. E.. E.. B.. B01 B.. B.. A.. A.. A..
-D.. Dv4 D8. D.. D.. B.. B01 B.. B.. A.. A.. A..
-D8. Dv4 D.. Gs. G.. G.. B01 B.. Bc. Ax. A.. A..
-open Cabin 4 7 E door
-open Cabin 7 2 E door
-open Cabin 8 12 W door
-open Cabin 9 7 N door
-open Cabin 12 10 W door
-open Cabin 11 5 S door
-open Cabin 11 6 S door
-open Cabin 12 12 S window
+C.. C.. C.. C.. Cl. D.. D.. D.. D.. D.. D.. D..
+C.. C.. C02 C02 C02 D.. D.. D.. Dh4 Dh4 D.. D..
+C.. C.. C.. C.. C.. C.. Fc. D.. Db3 Dz5 Dz5 Dz5
+C.. C.. C.. C.. F.. F.. F.. D.. Db3 D.. D.. D..
+C.. Cl. C.. F.. F.. F.. B.. Br. B.. D.. Dh6 D..
+G.. G39 G39 G.. F.. F.. F.. B.. B.. B.. Dh6 D..
+Gz8 Gz8 Gz8 Fl. F07 F07 F07 F.. B8. B8. B.. Br.
+G.. G.. G.. G.. Fl. Fn. F.. F.. E.. B.. A.. B..
+G.. G.. G.. Ga. F.. F.. A.. A.. Ee. A.. A.. A..
+G.. G.. G.. G.. F.. F.. A.. A.. A.. A.. A.. A..
+G.. G.. G.. F.. F.. A.. A.. A.. A.. A.. Aw1 Aw1
+G.. Ga. G.. F.. F.. A.. A.. A.. Ac. A.. Ac. Aw1
+person J Juniper f hat
+person V Vixen f hat
+person N Noel m hat
+person P Pebble f glasses
 person C Comet m
-person F Frosty m glasses
-person P Pebble f hat,scarf
-person J Juniper f scarf
-person G Ginger m
 person D Dasher m hat
-person S Santa m hat
-person V Vixen f
-person M Mrs_Claus f
+person T Tinsel m
+person G Ginger m
+person S Santa m
+person F Frosty m hat,glasses,scarf
 person B Blitzen m
-person T Tinsel m glasses
 silent ? Wreath m
-barred animals CDVB A D E F G off a c v b
-barred outdoors F A D E F G
-clue C dist S 17
-clue F dist P 3
-clue P is not on r
-clue J is line col t
-clue G others f 2
-clue D is not sees r
-clue S is not beside a
-clue V is in C
-clue V is col 8
-clue M is on r
-clue M is col 5
-clue B is line col j
-clue B others hat 1
-clue T is line row s
-clue T is on v
-clue * group f not border
-extra F is line row j
-extra P is in E
-extra P is not sees 0
-extra J is beside j
-extra J is col 10
-extra G is in B|E
-extra G is in E|G
-extra D is not sees c
-extra S is in A|G
-extra B is line row c
-solution C=1:3:1 F=1:9:7 P=1:7:6 J=1:8:10 G=1:6:3 D=1:5:4 S=1:10:11 V=1:2:8 M=1:4:5 B=1:1:9 T=1:12:2 ?=1:11:12
+barred animals VCDB A B D E G off c b a
+barred outdoors F A B D E G
+clue J dir N 1 -1
+clue V only beside l
+clue N is line row b
+clue P offset V * 2
+clue P is in D|G
+clue C is row 2
+clue D dir J -1 1
+clue D is line row r
+clue T is row 10
+clue G is line row n
+clue G is line col a
+clue S is not beside z
+clue S is beside b
+clue F is in F
+clue B is not beside 0
+clue * group hat not border
+extra J is line row w
+extra J is not sees c
+extra V is line col l
+extra V is not sees 0
+extra N is beside z
+extra N is line col h
+extra P is in D|F
+extra D is not sees l
+extra T is line col w
+extra S is line row c
+extra F is sees 0
+extra F is not sees n
+extra B is in E|F
+solution J=1:11:3 V=1:9:5 N=1:4:11 P=1:1:7 C=1:2:1 D=1:7:8 T=1:10:12 G=1:8:2 S=1:3:10 F=1:6:6 B=1:5:4 ?=1:12:9
 ''',
   '''
 case christmas-huge-154
@@ -58404,92 +58396,93 @@ title The Lucky Stocking in the Garage
 setting grandma
 lost stocking
 area A Living Room
-area B Kitchen
-area C Snowy Garden
-area D Hall
-area E Bedroom
+area B Bedroom
+area C Bathroom
+area D Kitchen
+area E Snowy Garden
 area F Garage
-area G Bathroom
-kind d sit sofa
+area G Hall
+kind f sit corner sofa
 kind r sit rug
-kind n block corner counter
+kind d sit sofa
+kind e sit armchair
+kind y block piano
+kind b sit bed
+kind z sit bathtub
+kind p block plant
+kind k block kitchen worktop
 kind t block table
 kind c sit chair
 kind s block shelf
-kind p block plant
-kind 4 block snow pile
-kind j block fence
-kind 3 block pine tree
-kind w block wardrobe
-kind b sit bed
+kind i sit long bench
+kind h block hedge
 kind a sit car
 kind 8 sit sledge
-kind v block ladder
-kind 9 block tool bench
-kind z sit bathtub
+kind x block clothes rack
+kind q block bookshelf
 grid Grandma's_House 12 12
-D.. D.. F.. F.. Fv9 Fv9 Fv9 A.. A.. Ad1 B.. Bp.
-Dw4 D.. F8. F.. F.. F9a F9a A.. Ar. Ad1 B.. B..
-Dw4 D.. F.. F.. Fa8 Fa8 F.. F.. F.. B.. B.. B..
-D.. E.. F.. F.. F.. F.. F.. F.. B.. B.. B.. B..
-E.. E.. F.. F.. B.. B.. F8. B.. B.. Bs. Bt. Bc.
-E.. E.. E.. F.. B.. B.. Bn2 Bn2 B.. B.. B.. B..
-E.. E.. E.. F.. F.. B.. Bc. Bn2 B.. B.. B.. B..
-E.. E.. E.. E.. E.. E.. Bt. Bs. G.. G.. Gzb G..
-E.. E.. E.. E.. Eb6 B.. B.. C.. C4. C.. Gzb G..
-Eb5 E.. E.. E.. Eb6 C.. C.. C.. C.. C.. C.. C..
-Eb5 E.. Ew7 Ew7 C.. C.. Cc. C3. C3. C.. C4. C..
-E.. E.. E.. E.. Ec. C.. Cj3 Cj3 Cj3 C.. C.. C..
-open Grandma's_House 2 2 E door
-open Grandma's_House 2 8 W door
-open Grandma's_House 2 10 S door
-open Grandma's_House 4 2 E door
-open Grandma's_House 9 6 N door
-open Grandma's_House 7 10 S door
-open Grandma's_House 12 6 W door
-person P Pebble f hat
-person M Mrs_Claus f glasses
-person G Ginger m hat,glasses,scarf
-person B Blitzen m glasses,scarf
-person N Noel m hat
-person V Vixen f hat,glasses
-person F Frosty m
-person T Tinsel m glasses
-person C Comet m scarf
+F.. E.. Ei8 Ei8 Ei8 E.. E.. B.. D.. D.. Dp. D..
+F8. E.. Eh9 Eh9 E.. E.. B.. B.. Br. D.. D.. Dk7
+F.. E.. E.. E.. E.. E.. Br. B.. D.. D.. D.. Dk7
+F.. F.. F.. Faa B.. B.. B.. B.. D.. Dp. D.. D..
+F.. F.. F.. Faa B.. Bb5 Bb5 Dt. Dc. D.. D.. D..
+F.. F8. F.. Ay3 Ay3 A.. Ds. Dt. D.. D.. D.. D..
+Ar. Af1 F.. A.. A.. A.. D.. Dc. D.. D.. D.. D..
+Af1 Af1 A.. A.. A.. A.. A.. A.. D.. D.. D.. D..
+A.. A.. A.. A.. Ae. Ad2 Ad2 A.. C.. Gq. G.. G..
+A.. A.. A.. A.. A.. A.. A.. C.. Cp. G.. G.. G..
+A.. Af4 Af4 A.. A.. A.. A.. Cz6 Cz6 G.. Gxb Gxb
+Ae. Af4 Ar. A.. A.. A.. C.. C.. C.. G.. G.. G..
+open Grandma's_House 5 7 S door
+open Grandma's_House 1 8 W door
+open Grandma's_House 4 5 W door
+open Grandma's_House 8 12 S door
+open Grandma's_House 9 9 N door
+open Grandma's_House 1 8 N window
+open Grandma's_House 10 12 E window
+person G Ginger m scarf
+person B Blitzen m hat,scarf
+person D Dasher m
+person F Frosty m glasses
+person P Pebble f hat,scarf
+person V Vixen f
+person S Santa m
 person J Juniper f hat,glasses
-person D Dasher m hat,scarf
+person N Noel m glasses
+person M Mrs_Claus f
+person T Tinsel m hat
 silent ? Stocking m
-barred animals BVCD A B D E G off d c b a 8 z
-barred outdoors F A B D E F G off a
-clue P is front door
-clue M is row 8
-clue G dist P 9
-clue B is line col 4
-clue N offset G * 3
-clue N is beside p
-clue V is line col 9
-clue F is in C|D
-clue T offset D * 2
-clue T only on a
-clue C others f 1
-clue C with F
-clue J only beside c
-clue D notwith J
-extra P is not sees 9
-extra P is not sees z
-extra M is in C|E
-extra M is not sees b
+barred animals BDV A B C D G off f d e b z c i a 8
+barred outdoors F A B C D F G off a
+clue G is line row i
+clue B only beside a
+clue D offset G 3 *
+clue F is not sees x
+clue P is in A
+clue P is row 9
+clue V is not on b
+clue S is line col d
+clue J is in G
+clue N dist B 8
+clue N is in D|F
+clue M offset P 2 *
+clue T alonewith G
+clue T only on r
+clue * group hat not border
 extra G is in B|F
-extra G is in B|C
-extra B is in C|G
-extra B is line col r
-extra V is beside j
-extra F is beside 3
-extra F is line col j
-extra J is in A|B
-extra J is not sees p
-extra D is not sees a
-solution P=1:2:2 M=1:8:4 G=1:5:8 B=1:10:9 N=1:1:11 V=1:12:6 F=1:11:7 T=1:3:5 C=1:9:10 J=1:6:12 D=1:4:3 ?=1:7:1
+extra D is line col f
+extra F is sees h
+extra P is beside e
+extra V is line col 8
+extra V is not sees a
+extra S is line row f
+extra S is in A|G
+extra J is not sees q
+extra J is line col p
+extra N is in D|E
+extra M is beside x
+extra T is in B
+solution G=1:1:8 B=1:5:3 D=1:4:2 F=1:2:5 P=1:9:4 V=1:6:1 S=1:12:6 J=1:10:11 N=1:7:9 M=1:11:10 T=1:3:7 ?=1:8:12
 ''',
   '''
 case christmas-huge-162
@@ -58760,9 +58753,9 @@ lost present
 area A Pantry
 area B Snowy Yard
 area C Porch
-area D Hall
+area D Bedroom
 area E Kitchen
-area F Bedroom
+area F Hall
 area G Parlour
 kind k block barrel
 kind g sit sleigh
@@ -58770,26 +58763,30 @@ kind 6 block pine tree
 kind 0 block log pile
 kind v sit long bench
 kind l block lantern
-kind 8 block bookshelf
-kind x block fir tree
-kind h block bookcase
-kind o block stove
-kind 5 sit corner bench
 kind b sit bed
-kind f block fireplace
+kind y block wardrobe
+kind r sit rug
+kind z sit long rug
+kind w block corner counter
+kind s block shelf
+kind x block fir tree
+kind 8 block bookshelf
+kind i sit sofa
+kind a sit armchair
 grid Cabin 12 12
 D.. D.. D.. D.. D.. D.. D.. D.. D.. C.. C.. C..
-D.. D.. D.. D.. D.. Dv7 Dv7 Dv7 Dh6 C.. C.. C..
-D.. D.. D.. Dx. Dh8 Dh8 D.. D.. Dh6 C.. Cv3 C..
-D.. D.. D.. D.. D.. D8. D.. D.. D.. C02 Cv3 C..
-Dv5 Dv5 Dv5 D.. D.. D.. D.. D.. D8. C02 Cv3 C..
-D.. D.. D.. D.. D.. D.. D.. D.. D.. C02 C.. C..
+D.. D.. D.. D.. D.. Dr. D.. D.. Dz8 C.. C.. C..
+Dya D.. D.. Dr. Dz9 Dz9 Dz9 D.. Dz8 C.. Cv3 C..
+Dya D.. D.. D.. D.. Dy7 D.. D.. Dz8 C02 Cv3 C..
+Db5 D.. D.. D.. D.. Dy7 D.. D.. Db6 C02 Cv3 C..
+Db5 D.. D.. D.. D.. D.. D.. D.. Db6 C02 C.. C..
 Bg1 Bg1 B.. B.. B.. D.. Ak. A.. D.. C.. C.. C..
 F.. B.. B.. B.. B6. B.. E.. A.. D.. C.. Cl. Cv4
-F.. F.. B.. B.. B6. E.. E.. E.. E5a E5a C.. Cv4
-F.. F.. F.. F.. B.. E.. E.. E.. E5a E.. C.. Cv4
-F.. F.. Fhc Fhc B.. E.. E59 E.. Eo. E.. E.. G..
-F.. F.. Fbb Fbb B.. E.. E59 E59 Gf. G.. G.. G..
+F.. F.. B.. B.. B6. E.. Es. E.. E.. E.. C.. Cv4
+F8. F.. F.. F.. B.. E.. E.. E.. E.. E.. C.. Cv4
+Fvc Fvc Fvc F.. B.. E.. Ewb Ewb E.. E.. E.. Ga.
+Fx. F.. F.. F.. B.. E.. E.. Ewb G.. G.. Gid Gid
+open Cabin 6 10 W door
 open Cabin 8 6 N door
 open Cabin 9 3 S door
 open Cabin 7 8 N door
@@ -58798,48 +58795,49 @@ open Cabin 10 11 W door
 open Cabin 10 12 S door
 open Cabin 4 1 W window
 open Cabin 12 6 S window
-person G Ginger m glasses
-person T Tinsel m
-person V Vixen f hat,scarf
-person B Blitzen m hat,glasses
-person S Santa m hat
-person D Dasher m hat,glasses
-person F Frosty m hat,glasses
-person C Comet m scarf
-person M Mrs_Claus f
-person P Pebble f
-person J Juniper f glasses,scarf
+person B Blitzen m scarf
+person C Comet m
+person P Pebble f glasses
+person M Mrs_Claus f hat,scarf
+person J Juniper f
+person V Vixen f scarf
+person F Frosty m glasses,scarf
+person G Ginger m
+person N Noel m hat
+person T Tinsel m hat
+person D Dasher m scarf
 silent ? Present m
-barred animals VBDC A D E F G off g v 5 b
+barred animals BCVD A D E F G off g v b i a
 barred outdoors F A D E F G off g
-clue G is beside x
-clue G is line row 8
-clue T is in D
-clue T is not sees h
-clue V is not sees o
-clue B notwith D
-clue S others scarf 1
-clue S is on b
-clue D is border
-clue F is line col l
-clue F is row 3
-clue C is not in C
-clue M is in D|G
-clue M is sees 5
-clue P offset V 3 *
-clue J offset C 2 *
-clue * count 1 on 5
-extra T is row 5
-extra V is in A|C
-extra V is not sees l
-extra B is in B
-extra D is sees 0
-extra C is areacorner
-extra M is sees h
-extra P is in E
-extra J is in B|F
-extra J is in F|G
-solution G=1:4:4 T=1:5:7 V=1:6:12 B=1:7:5 S=1:12:3 D=1:1:10 F=1:3:11 C=1:8:2 M=1:2:8 P=1:9:9 J=1:10:1 ?=1:11:6
+clue B is not sees s
+clue C only beside 0
+clue C dist T 8
+clue P only beside r
+clue M is not sees w
+clue M is line row 8
+clue J dir G 1 0
+clue J is in D|F
+clue V is col 4
+clue F is line row v
+clue G is areacorner
+clue N offset D -1 *
+clue T is sees r
+clue D alonewith C F
+clue * count 0 on v
+extra B is not sees y
+extra C is line row z
+extra P is not sees z
+extra P is line col r
+extra M is not sees 6
+extra J is in E|F
+extra F is col 11
+extra G is in D
+extra G is sees y
+extra N is line row y
+extra T is line col v
+extra T is not border
+extra D is row 5
+solution B=1:11:5 C=1:3:10 P=1:1:6 M=1:10:9 J=1:12:2 V=1:7:4 F=1:9:11 G=1:6:1 N=1:4:8 T=1:2:3 D=1:5:12 ?=1:8:7
 ''',
   '''
 case christmas-huge-166
@@ -59474,92 +59472,94 @@ title The Little Toy Drum in the Garage
 setting grandma
 lost toy_drum
 area A Garage
-area B Living Room
-area C Kitchen
-area D Hall
+area B Kitchen
+area C Living Room
+area D Bedroom
 area E Snowy Garden
-area F Bedroom
+area F Hall
 area G Bathroom
 kind a sit car
 kind 5 block crate
+kind n block corner counter
+kind c sit chair
 kind f sit corner sofa
 kind e sit armchair
-kind n block corner counter
-kind s block shelf
+kind 2 block fir tree
 kind r sit rug
-kind q block bookshelf
-kind u sit long rug
-kind h block hedge
-kind c sit chair
-kind j block fence
-kind 4 block snow pile
 kind b sit bed
+kind j block fence
+kind h block hedge
+kind o block bookcase
+kind q block bookshelf
 kind z sit bathtub
-kind 6 block washstand
 grid Grandma's_House 12 12
-F.. F.. A.. A.. A.. A.. A.. A.. A.. A.. A.. A..
-F.. Fb8 Fb8 A.. A.. A.. A.. A.. A.. A.. A.. Aa1
-F.. F.. F.. A.. A.. Cn4 Cn4 A.. A5. A.. A.. Aa1
-F.. C.. Fc. C.. C.. Cn4 Cs. C.. D.. D.. B.. A5.
-F.. C.. C.. C.. C.. C.. C.. C.. D.. D.. B.. B..
-G.. Gz9 C.. C.. Cs. C.. C.. C.. D.. D.. Be. B..
-G.. Gz9 G6. C.. C.. C.. C.. C.. D.. Dr. Bf2 Bf2
-G.. G.. E.. E.. E.. C.. C.. C.. D.. B.. B.. Bf2
-G.. E.. E.. E.. E.. Cn3 Cn3 C.. D.. B.. B.. B..
-Ej7 Ej7 Ej7 Eh6 Eh6 E.. Cn3 C.. Dr. D.. B.. B..
-E.. E.. E.. E.. E.. E.. C.. Dq. Du5 Du5 Du5 D..
-E.. E4. Ec. E4. Ec. E.. E.. D.. D.. D.. D.. Dq.
-open Grandma's_House 3 5 S door
+Fo8 F.. A.. A.. A.. A.. A.. A.. A.. A.. A.. A..
+Fo8 F.. F.. A.. A.. A.. A.. A.. A.. A.. A.. Aa1
+F.. F.. F.. A.. A.. C.. C.. A.. A5. A.. A.. Aa1
+F.. C.. F.. C.. C.. C.. C2. C.. D.. D.. B.. A5.
+Fq. C.. Cf3 C.. C.. C.. C.. C.. D.. D.. B.. B..
+G.. G.. Cf3 Cf3 Ce. C.. C.. C.. D.. D.. B.. B..
+G.. Gz9 G.. C.. C.. C.. C.. C.. D.. D.. Bn2 Bn2
+G.. Gz9 E.. E.. E.. Cr. Cf4 Cf4 D.. B.. Bn2 B..
+G.. E.. E.. E.. E.. C.. Cf4 C.. D.. B.. B.. B..
+E.. E.. E.. E.. E.. E.. C.. C.. D.. Dr. B.. Bc.
+E.. E.. Eh7 Eh7 E.. E.. C.. D.. D.. D.. D.. D..
+E.. Ej6 Ej6 Ej6 E.. E.. E.. Dr. D.. D.. Db5 Db5
+open Grandma's_House 3 5 E door
+open Grandma's_House 3 10 S door
 open Grandma's_House 3 11 S door
-open Grandma's_House 9 10 S door
+open Grandma's_House 4 4 W door
+open Grandma's_House 10 8 S door
+open Grandma's_House 8 10 N door
 open Grandma's_House 5 1 S door
-open Grandma's_House 6 3 W door
-open Grandma's_House 7 5 S door
-open Grandma's_House 8 3 W door
+open Grandma's_House 6 3 S door
+open Grandma's_House 9 2 W door
 open Grandma's_House 12 8 W door
-open Grandma's_House 1 2 N window
-open Grandma's_House 4 12 E window
-open Grandma's_House 6 1 W window
-open Grandma's_House 12 11 S window
-person T Tinsel m hat,scarf
-person F Frosty m glasses
-person V Vixen f hat,scarf
-person P Pebble f
+open Grandma's_House 1 1 W window
+open Grandma's_House 1 3 N window
+open Grandma's_House 12 9 S window
+person C Comet m glasses
+person B Blitzen m scarf
 person N Noel m hat
-person D Dasher m glasses
-person B Blitzen m hat,glasses,scarf
-person M Mrs_Claus f hat
-person S Santa m glasses
-person C Comet m
+person D Dasher m hat
+person V Vixen f hat,glasses,scarf
+person S Santa m hat
+person F Frosty m hat
 person J Juniper f
+person G Ginger m
+person T Tinsel m hat,glasses
+person M Mrs_Claus f hat,glasses
 silent ? Toy_drum m
-barred animals VDBC B C D F G off a f e c b z
+barred animals CBDV B C D F G off a c f e b z
 barred outdoors F A B C D F G off a
-clue T is sees z
-clue F is on c
-clue V is col 5
-clue P dir B 1 -1
-clue N is row 5
-clue D dir J -1 0
-clue B alonewith D
-clue M is line row 6
-clue M others glasses 1
-clue S others m 2
-clue S is not beside n
-clue C is line row j
-clue J is beside q
-clue J is beside r
-clue * group hat not border
-extra T is in C|E
-extra V is in D|E
-extra P is not sees q
-extra P is in D|F
-extra N is line col 4
-extra D is col 12
-extra B is in A|B
-extra M is sees s
-extra S is not sees 6
-solution T=1:6:4 F=1:12:3 V=1:9:5 P=1:3:1 N=1:5:2 D=1:1:12 B=1:2:11 M=1:7:7 S=1:8:8 C=1:10:6 J=1:11:9 ?=1:4:10
+clue C is sees a
+clue C is line col r
+clue B dir M -1 -1
+clue N is line row 5
+clue D is beside j
+clue V is col 11
+clue S only beside b
+clue F dir M -1 0
+clue F is areacorner
+clue J dir G -1 0
+clue G is in A|B
+clue T is not sees o
+clue T is line row 2
+clue M is in E
+clue * count 1 on f
+extra C is not sees 5
+extra B is in D|E
+extra N is line col o
+extra D is not sees r
+extra V is line row o
+extra S is border
+extra J is in A|C
+extra G is not sees c
+extra G is in B|D
+extra T is not sees 2
+extra M is row 10
+extra M is not border
+solution C=1:2:8 B=1:9:4 N=1:3:1 D=1:11:2 V=1:1:11 S=1:12:10 F=1:8:5 J=1:5:3 G=1:6:12 T=1:4:9 M=1:10:6 ?=1:7:7
 ''',
   '''
 case christmas-huge-174
@@ -60528,93 +60528,95 @@ case christmas-huge-185
 title The Favourite Sleigh Bell in the Kitchen
 setting grandma
 lost bell
-area A Garage
-area B Snowy Garden
-area C Living Room
-area D Bedroom
-area E Bathroom
-area F Kitchen
-area G Hall
-kind a sit car
-kind 5 block crate
-kind 4 block snow pile
-kind f sit corner sofa
-kind e sit armchair
-kind r sit rug
-kind y block piano
+area A Bedroom
+area B Kitchen
+area C Garage
+area D Living Room
+area E Snowy Garden
+area F Hall
+area G Bathroom
 kind b sit bed
-kind 0 block corner desk
 kind c sit chair
-kind w block wardrobe
-kind z sit bathtub
 kind n block corner counter
-kind s block shelf
 kind l block long table
-kind o block bookcase
-kind p block plant
+kind a sit car
+kind 8 sit sledge
+kind 5 block crate
+kind f sit corner sofa
+kind r sit rug
+kind e sit armchair
+kind 3 block pine tree
+kind h block hedge
+kind q block bookshelf
+kind z sit bathtub
+kind 6 block washstand
+kind 7 block vanity unit
 grid Grandma's_House 12 12
-F.. F.. Fn9 F.. F.. F.. F.. D.. D.. D.. D.. D..
-Fna F.. Fn9 Fn9 Flb Flb F.. D.. D.. D.. D.. D..
-Fna Fna F.. F.. Fc. F.. F.. Dw7 Dw7 D.. Db5 Db5
-C.. C.. F.. F.. F.. F.. F.. Fs. Dr. Dc. D06 D..
-C.. C.. C.. F.. F.. Fs. F.. F.. Dr. Db4 D06 D06
-C.. C.. C.. C.. C.. C.. Cr. Cr. D.. Db4 D.. D..
-C.. C.. C.. C.. C.. Cy3 Cy3 C.. D.. D.. D.. D..
-C.. C.. C.. C.. Ce. Cf2 Cf2 C.. D.. A.. D.. D..
-G.. G.. G.. G.. C.. Cf2 C.. C.. C.. A5. A.. A..
-Gp. G.. G.. God G.. G.. C.. C.. C.. Aa1 Aa1 A..
-Goc Goc G.. God G.. B4. C.. E.. E.. E.. A.. A..
-Gr. G.. G.. G.. B.. B.. E.. Er. E.. Ez8 Ez8 E..
-open Grandma's_House 6 7 N door
-open Grandma's_House 8 8 E door
-open Grandma's_House 8 10 E door
-open Grandma's_House 10 10 W door
-open Grandma's_House 11 7 E door
-open Grandma's_House 12 5 W door
-open Grandma's_House 11 6 E door
-open Grandma's_House 1 7 N window
-open Grandma's_House 5 1 W window
-open Grandma's_House 12 12 E window
-person D Dasher m
-person P Pebble f scarf
-person B Blitzen m
+F.. F.. G.. G.. G.. G.. G.. Gz9 G6. G.. G.. Bl4
+F.. F.. G.. G.. G7a G.. G6. Gz9 G.. B.. Bc. Bl4
+F.. Fq. G.. G.. G7a G.. B.. Bn3 B.. B.. B.. C..
+F.. F.. F.. B.. B.. B.. Bn3 Bn3 B.. B.. Ca5 Ca5
+F.. Fr. F.. E.. B.. B.. D.. D.. D.. D.. D.. C..
+F.. E.. E3. E.. B.. B.. D.. D.. D.. D.. D.. C5.
+Fr. E.. E.. E.. E.. D.. D.. D.. D.. D.. D.. C..
+E.. E8. E.. Ab1 A.. D.. Df7 Df7 D.. D.. D.. C..
+E.. E3. E.. Ab1 A.. De. Df7 Dr. D.. Dr. C.. C..
+E.. Eh8 E8. A.. A.. Ac. A.. D.. Df6 Df6 C.. C5.
+E.. Eh8 E.. A.. A.. A.. A.. Ab2 Df6 D.. C.. C..
+E.. A.. A.. A.. A.. A.. A.. Ab2 D.. D.. C8. C..
+open Grandma's_House 6 5 W door
+open Grandma's_House 4 4 W door
+open Grandma's_House 4 8 S door
+open Grandma's_House 6 12 W door
+open Grandma's_House 8 1 N door
+open Grandma's_House 8 4 W door
+open Grandma's_House 8 5 E door
+open Grandma's_House 1 2 N window
+open Grandma's_House 11 12 E window
+open Grandma's_House 12 7 S window
+person P Pebble f hat
 person V Vixen f scarf
-person S Santa m glasses
-person T Tinsel m hat,glasses,scarf
 person M Mrs_Claus f
-person G Ginger m
-person N Noel m hat,scarf
+person C Comet m hat
+person S Santa m
+person B Blitzen m
+person F Frosty m
+person G Ginger m hat
+person D Dasher m hat,glasses
+person T Tinsel m glasses
 person J Juniper f hat
-person C Comet m hat,scarf
 silent ? Bell m
-barred animals DBVC C D E F G off a f e b c z
-clue D is line col a
+barred animals VCBD A B D F G off b c a 8 f e z
+barred outdoors F A B C D F G off a
+clue P dir B -1 -1
 clue P only beside n
-clue B notwith J
-clue V offset B * -1
-clue V is sees 5
-clue S is line row w
-clue T offset D -1 *
+clue V is line row c
+clue M dist P 4
 clue M is in C
-clue G only beside s
-clue G is line col c
-clue N is line col o
-clue J is col 1
-clue C dir N 1 0
-extra D is beside 5
-extra P is row 1
-extra B is line col 0
-extra V is line row 5
-extra S is in B|F
-extra T is not sees y
-extra T is line col w
-extra M is row 6
-extra M is line row r
-extra N is beside p
-extra J is in C|E
-extra J is not sees r
-extra C is not sees 5
-solution D=1:8:10 P=1:1:4 B=1:11:12 V=1:9:11 S=1:3:7 T=1:7:9 M=1:6:3 G=1:5:5 N=1:10:2 J=1:4:1 C=1:12:6 ?=1:2:8
+clue C is sees 3
+clue C is not sees 8
+clue S is beside z
+clue B is in C|E
+clue F diag P
+clue G is col 6
+clue D others f 1
+clue T is on b
+clue J alone
+clue * more C B
+clue * group glasses not border
+extra P is line row q
+extra V is in A|E
+extra M is on a
+extra C is not sees r
+extra B is not sees a
+extra B is in A|C
+extra F is row 7
+extra G is in G
+extra D is row 8
+extra T is line col n
+extra J is line col r
+extra J is not sees n
+solution P=1:3:9 V=1:10:1 M=1:4:12 C=1:6:4 S=1:1:7 B=1:9:11 F=1:7:5 G=1:2:6 D=1:8:3 T=1:11:8 J=1:5:10 ?=1:12:2
 ''',
   '''
 case christmas-huge-186
@@ -60870,12 +60872,12 @@ solution M=1:3:6 N=1:12:3 B=1:4:4 T=1:11:9 C=1:7:5 J=1:8:8 F=1:5:1 D=1:1:2 S=1:6
 ''',
   '''
 case christmas-huge-189
-title The Enchanted Stocking in the Hall
+title The Enchanted Stocking in the Kitchen
 setting cabin
 lost stocking
 area A Parlour
-area B Kitchen
-area C Hall
+area B Hall
+area C Kitchen
 area D Snowy Yard
 area E Pantry
 area F Bedroom
@@ -60883,73 +60885,78 @@ area G Porch
 kind q sit long sofa
 kind r sit rug
 kind a sit armchair
-kind w block corner counter
-kind t block table
-kind c sit chair
-kind v sit long bench
-kind x block fir tree
-kind m block hedge
-kind k block barrel
-kind 4 block larder shelves
-kind y block wardrobe
-kind e block crate
-kind b sit bed
 kind h block bookcase
-kind 0 block log pile
+kind 8 block bookshelf
+kind o block stove
+kind d block long table
+kind c sit chair
+kind 7 sit sledge
+kind s block shelf
+kind 1 block ladder
+kind y block wardrobe
+kind b sit bed
+kind v sit long bench
+kind l block lantern
 kind n block snow pile
 grid Cabin 12 12
-G.. G.. F.. F.. F.. Fba Fba Ek. Ey7 E.. E.. E..
-G.. G.. F.. F.. Fr. F.. F.. E.. Ey7 E46 E46 E..
-G.. G.. G.. G.. F.. F.. F.. E.. E.. E.. E.. E..
-G.. G.. G.. G.. Fr. Fb8 Fb8 F.. F.. E.. Ee. E..
-G.. G.. G.. G.. F.. F.. F.. Fh9 F.. F.. E.. E..
-G0b G.. G.. G.. G.. Gn. F.. Fh9 F.. F.. E.. E..
-G0b G.. Gn. G0c G0c G0c A.. F.. C.. F.. E.. Ek.
-G0b G.. A.. A.. A.. A.. A.. A.. C.. C.. C.. C..
-B.. Aq1 Aq1 Aq1 A.. Aa. A.. A.. Dm5 C.. C.. C..
-Bw2 B.. B.. Ar. A.. A.. D.. D.. Dm5 C.. Cv3 C..
-Bw2 Bw2 B.. B.. A.. A.. D.. D.. D.. C.. Cv3 C..
-B.. B.. Bc. Bt. Dm4 Dm4 D.. D.. D.. C.. Cv3 Cx.
+G.. G.. F.. F.. F.. F.. Fh7 E.. E.. E.. E.. E14
+G.. G.. F.. F.. F.. F.. Fh7 E.. Es. E.. E.. E14
+G.. G.. G.. Gva Fh8 Fh8 F.. Ey5 Ey5 E.. E.. E14
+G.. G.. Gl. Gva F.. F.. F.. F.. F.. E.. E.. E..
+G.. G.. G.. Gva F.. Fr. F.. F.. F.. F.. E.. E..
+G.. G.. Gn. G.. G.. G.. F.. F.. F.. Fb6 E.. E..
+G.. G.. G.. Gv9 Gv9 Gv9 A.. F.. C.. Fb6 E.. Es.
+Gl. G.. A.. A.. A.. A.. A.. A.. C.. C.. C.. C..
+B.. Aq1 Aq1 Aq1 A.. Aa. A.. A.. D.. C.. C.. C..
+Bh2 Bh2 B.. Ar. A.. A.. D.. D7. D.. C.. Co. C..
+B.. B.. B.. B.. A.. A.. D.. D7. D.. Cc. Cd3 Cd3
+B.. B.. B.. B8. D.. D.. D.. D.. D.. C.. C.. C..
+open Cabin 2 4 S door
+open Cabin 8 12 N door
+open Cabin 11 5 S door
+open Cabin 2 12 E window
+open Cabin 9 1 W window
+person M Mrs_Claus f hat,scarf
+person T Tinsel m hat,glasses
+person J Juniper f scarf
+person G Ginger m glasses
+person C Comet m hat,scarf
+person S Santa m
+person V Vixen f hat
+person P Pebble f hat
 person N Noel m
-person P Pebble f
-person C Comet m
-person M Mrs_Claus f
 person F Frosty m
 person B Blitzen m hat
-person J Juniper f
-person G Ginger m hat
-person T Tinsel m
-person V Vixen f scarf
-person D Dasher m
 silent ? Stocking m
-barred animals CBVD A B C E F off q a c v b
+barred animals CVB A B C E F off q a c 7 b v
 barred outdoors F A B C E F
-clue N is on b
-clue P dist J 12
-clue C dir M -1 0
-clue C is line col r
-clue M notwith J
-clue F is line col m
-clue B is row 3
-clue J is beside w
-clue J is corner
-clue G only beside a
-clue T is row 8
-clue V offset M * -2
-clue D is line row n
-clue * more C F
-extra N is line row k
-extra P is not sees x
-extra P is line row q
-extra M is beside e
-extra M is not sees 4
-extra F is in A|G
-extra B is line col q
-extra G is line col a
-extra T is in C|F
-extra T is not sees v
-extra V is line row w
-solution N=1:1:7 P=1:9:10 C=1:4:4 M=1:5:11 F=1:6:5 B=1:3:3 J=1:12:1 G=1:10:6 T=1:8:12 V=1:11:9 D=1:7:2 ?=1:2:8
+clue M is in C
+clue M is line row d
+clue M others m 1
+clue T only on q
+clue J is not sees d
+clue G is not beside c
+clue C is line row 1
+clue C is not sees l
+clue S with J
+clue S is beside a
+clue V is row 2
+clue P only beside r
+clue N is line row l
+clue N is line col 1
+clue F is front door
+clue B is line row 7
+extra T is not sees r
+extra J is in A|B
+extra J is in A|E
+extra G is col 11
+extra G is in B|C
+extra S is line col a
+extra V is line col l
+extra P is in F
+extra P is line col v
+extra F is in C|G
+solution M=1:11:10 T=1:9:3 J=1:7:7 G=1:12:11 C=1:1:2 S=1:8:6 V=1:2:1 P=1:5:5 N=1:4:12 F=1:3:4 B=1:10:9 ?=1:6:8
 ''',
   '''
 case christmas-huge-190
@@ -61557,90 +61564,88 @@ title The Beloved Snow Globe in the Living Room
 setting grandma
 lost snow_globe
 area A Kitchen
-area B Hall
+area B Garage
 area C Living Room
-area D Snowy Garden
-area E Bathroom
-area F Bedroom
-area G Garage
-kind k block kitchen worktop
+area D Bedroom
+area E Snowy Garden
+area F Hall
+area G Bathroom
+kind n block corner counter
 kind s block shelf
 kind t block table
 kind c sit chair
-kind u sit long rug
-kind r sit rug
-kind w block wardrobe
-kind d sit sofa
-kind e sit armchair
-kind 4 block snow pile
-kind z sit bathtub
-kind p block plant
-kind 6 block washstand
-kind 7 block vanity unit
-kind b sit bed
 kind a sit car
 kind 5 block crate
+kind d sit sofa
+kind r sit rug
+kind 2 block fir tree
+kind e sit armchair
+kind b sit bed
+kind h block hedge
+kind q block bookshelf
+kind z sit bathtub
+kind p block plant
 grid Grandma's_House 12 12
-B.. B.. B.. B.. G.. G.. G.. G.. G.. G5. G.. Cd5
-B.. B.. B.. B.. G.. B.. G.. G.. G5. G.. C.. Cd5
-B.. B.. B.. B.. Bu3 B.. B.. G.. G.. Ga9 C.. Ce.
-B.. B.. B.. B.. Bu3 B.. B.. E.. E.. Ga9 C.. C..
-Bw4 B.. Br. Br. Bu3 B.. E.. E.. E.. E.. F.. F..
-Bw4 A.. A.. A.. A.. A.. E.. E.. E.. Ep. Fb8 F..
-At. A.. A.. A.. A.. As. E6. E.. E.. Ez6 Fb8 E..
-Ac. Ac. At. As. A.. A.. A.. E.. E.. Ez6 F.. E..
-A.. A.. A.. A.. A.. A.. E.. E.. E.. E.. E.. E..
-A.. Ak2 Ak2 A.. A.. A.. A.. E.. E.. E.. E.. E..
-D.. D.. A.. A.. A.. A.. A.. E.. E77 E.. Ep. E..
-D.. D4. Ak1 Ak1 A.. A.. A.. E.. E77 E.. E6. E..
-open Grandma's_House 4 9 E door
-open Grandma's_House 7 12 N door
-open Grandma's_House 6 6 N door
-open Grandma's_House 2 1 W window
-open Grandma's_House 1 11 N window
-open Grandma's_House 1 12 E window
-open Grandma's_House 8 12 E window
-person B Blitzen m glasses,scarf
-person M Mrs_Claus f
-person J Juniper f
+Cr. C.. C.. A.. A.. Ac. As. A.. Ba2 B.. B.. B..
+Cd3 C.. Ct. C.. A.. At. A.. A.. Ba2 B.. B.. B5.
+Cd3 C.. C.. C.. F.. A.. A.. B5. B.. B.. B.. B..
+C.. C.. C.. C.. F.. A.. B.. B.. B.. B.. B.. B..
+C.. C.. C.. Cd4 Fq. A.. A.. A.. G.. G.. G.. G..
+C.. C.. Ce. Cd4 A.. As. A.. An1 An1 G.. G.. G..
+C.. C.. C.. C.. C2. C.. A.. An1 E.. G.. G.. G..
+D.. Ct. C.. C.. C.. Db5 E.. A.. E.. E.. G.. Gz9
+D.. C.. C.. C.. D.. Db5 Eh8 Eh8 E.. E.. G.. Gz9
+D.. D.. D.. Dc. D.. E.. E.. Eh8 E.. E.. E.. Gp.
+D.. D.. D.. D.. D.. E.. E.. E.. E.. E.. G.. Gp.
+D.. D.. Db6 Db6 D.. E.. E.. Eh7 Eh7 E.. Gr. Gr.
+open Grandma's_House 3 7 S door
+open Grandma's_House 2 5 S door
+open Grandma's_House 4 4 E door
+open Grandma's_House 8 8 E door
+open Grandma's_House 10 11 N door
+open Grandma's_House 11 5 E door
+person P Pebble f hat,glasses
+person S Santa m
+person N Noel m
+person B Blitzen m hat
+person F Frosty m scarf
 person G Ginger m glasses
-person D Dasher m
-person V Vixen f hat
-person T Tinsel m
-person F Frosty m hat,glasses
-person S Santa m hat,scarf
-person P Pebble f scarf
-person N Noel m hat,scarf
+person M Mrs_Claus f hat,scarf
+person C Comet m scarf
+person D Dasher m hat
+person V Vixen f
+person T Tinsel m hat,glasses
 silent ? Snow_globe m
-barred animals BDV A B C E F off c d e z b a
-barred outdoors F A B C E F G off a
-clue B others any 2
-clue B is line row e
-clue M dist V 11
-clue J is line row k
-clue G dist N 16
-clue D is not sees b
-clue V is not beside w
-clue T is in F
-clue F dist M 13
-clue S is not beside 7
-clue P is on u
-clue N is col 3
-clue N is border
-clue * count 0 on b
-extra M is beside z
-extra M is sees 7
-extra J is row 10
-extra J is not sees c
-extra G is in E|G
-extra G is in D|E
-extra D is not sees a
-extra V is line col c
-extra T is areacorner
-extra T is line row w
-extra S is not sees t
-extra S is not sees 6
-solution B=1:3:8 M=1:7:9 J=1:10:4 G=1:9:11 D=1:2:7 V=1:11:2 T=1:6:12 F=1:12:1 S=1:4:10 P=1:5:5 N=1:1:3 ?=1:8:6
+barred animals BCDV A C D F G off c a d e b z
+barred outdoors F A B C D F G off a
+clue P dist T 13
+clue S is line row r
+clue N offset M -2 *
+clue B only beside h
+clue B is line col n
+clue F notwith S
+clue G is beside r
+clue M dir S 0 -1
+clue C is col 10
+clue D alonewith B F
+clue D is line row z
+clue V only beside 5
+clue T is in C|F
+clue T is front door
+extra P is not sees a
+extra P is not sees h
+extra S is not sees c
+extra S is not sees 5
+extra N is in A|F
+extra N is not border
+extra B is line row p
+extra G is in B|C
+extra M is line col d
+extra C is line row 5
+extra V is line row d
+extra V is line col r
+extra T is row 4
+solution P=1:9:12 S=1:12:3 N=1:5:7 B=1:11:8 F=1:10:6 G=1:1:2 M=1:7:1 C=1:3:10 D=1:8:9 V=1:2:11 T=1:4:4 ?=1:6:5
 ''',
   '''
 case christmas-huge-198

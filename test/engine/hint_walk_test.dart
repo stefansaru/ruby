@@ -173,12 +173,19 @@ void _checkWalk(CaseDef c, List<int> pos, Hint h, HintWalk walk) {
   expect(marks, <int>{answer}, reason: why);
 
   // Every statement of theirs about a square that rules a free square
-  // out is told, before anything else but the words of a liar case.
+  // out is told, before anything else but the words of a liar case,
+  // unless the taken rows and columns and the other told statements rule
+  // out every square it would (owner, 2026-12-10, TODO 305: the fewest
+  // steps; until then every such statement was told).
   final told = <int>{
     for (final s in walk.steps)
       if (s.cause == WalkCause.ownStatement) s.clue!,
   };
-  var open = walk.start;
+  final taken = <int>{
+    for (final x in walk.start)
+      if (pos.any((int y) => y >= 0 && c.conflict(x, y))) x,
+  };
+  final outOf = <int, Set<int>>{};
   for (var i = 0; i < c.clues.length; i++) {
     if (c.clues[i].subject != h.person) continue;
     // In a liar case whose lie the solver did not find, no statement of
@@ -194,13 +201,38 @@ void _checkWalk(CaseDef c, List<int> pos, Hint h, HintWalk walk) {
       continue;
     }
     final tests = _ownTests(c, i, h.person, h.lie);
-    final out = <int>{
-      for (final x in open)
+    outOf[i] = <int>{
+      for (final x in walk.start)
         if (tests.any((CellTest t) => !t.test(c, x))) x,
     };
-    expect(told.contains(i), out.isNotEmpty, reason: '$why: statement $i');
-    open = open.difference(out);
   }
+  final covered = <int>{
+    ...taken,
+    for (final i in told) ...outOf[i]!,
+  };
+  outOf.forEach((int i, Set<int> out) {
+    if (told.contains(i)) {
+      // Told: it takes something, and something the others do not.
+      expect(out, isNotEmpty, reason: '$why: statement $i');
+      final others = <int>{
+        ...taken,
+        for (final j in told)
+          if (j != i) ...outOf[j]!,
+      };
+      expect(
+        others.containsAll(out),
+        isFalse,
+        reason: '$why: statement $i is told for nothing',
+      );
+    } else {
+      // Not told: the taken lines and the told statements take it all.
+      expect(
+        covered.containsAll(out),
+        isTrue,
+        reason: '$why: statement $i is not told and takes a square',
+      );
+    }
+  });
   if (told.isNotEmpty) {
     final first = walk.steps.firstWhere(
       (WalkStep s) => s.cause != WalkCause.words,

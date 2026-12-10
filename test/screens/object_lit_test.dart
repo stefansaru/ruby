@@ -121,10 +121,20 @@ void main() {
     tester.view.physicalSize = const Size(411, 914);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final text = casePacks['normal']!.first;
-    final c = parseCase(text);
     // An object with a square in the grid's top-left third: still in sight
-    // at twice the size about the window's corner.
+    // at twice the size about the window's corner. The first Normal case
+    // that has one (the packs change; the first case until 2026-12-10).
+    bool topLeftObject(CaseDef c) => c.cells.any(
+      (Cell x) =>
+          x.kind >= 0 &&
+          x.grid == 0 &&
+          x.row < c.grids[0].rows / 3 &&
+          x.col < c.grids[0].cols / 3,
+    );
+    final text = casePacks['normal']!.firstWhere(
+      (String t) => topLeftObject(parseCase(t)),
+    );
+    final c = parseCase(text);
     final grid = c.grids[0];
     final kind = c.kinds.firstWhere(
       (ObjectKind k) => c.cells.any(

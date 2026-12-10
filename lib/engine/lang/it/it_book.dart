@@ -122,7 +122,8 @@ mixin ItBook on WordingBase, ItNames {
   String bookModeLine(BookModeLine line, Mode mode) => switch (line) {
     BookModeLine.sub => switch (mode) {
       Mode.detective => 'Enigmi logici sul tesoro perduto',
-      Mode.cat => 'Enigmi logici con gatti e un topo',
+      // Owner, 2026-12-10 (TODO 315): not only about the mouse.
+      Mode.cat => 'Enigmi logici con gatti',
       Mode.christmas => 'Enigmi logici di Natale',
     },
     BookModeLine.story => switch (mode) {

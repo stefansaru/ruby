@@ -158,6 +158,11 @@ double tabFontOf(GridGeometry g) => numberSizeOf(g.cell);
 /// grid should be semi-transparent, not just some of them").
 const double tabSeeThrough = 0.35;
 
+/// How opaque the tab is on a printed page ([CaseGrid.solidTabs]): half,
+/// the owner's ruling of 2026-12-10 (TODO 312, "slightly more
+/// transparency"; solid from 2026-12-02 until then).
+const double tabPrinted = 0.5;
+
 /// The edge of the white name on a see-through tab: the wall's colour a
 /// little under a pixel out in eight directions, so that every stroke of
 /// a letter has a dark side whatever floor shows through (APP-UX-008).
@@ -522,10 +527,12 @@ class CaseGrid extends StatelessWidget {
   /// no green or red, which are helps for someone playing on the screen.
   final bool onPaper;
 
-  /// The tabs of the area names in the solid ink of the walls, not
-  /// see-through ([tabSeeThrough]): for a printed page, where the thin
-  /// edge of a white name is lost (the agent's decision, 2026-12-02).
-  /// Apart from [onPaper], which also changes the faces.
+  /// The tabs of the area names as printed ([tabPrinted], half opaque;
+  /// owner, 2026-12-10, TODO 312: "slightly more transparency"), not as
+  /// see-through as on the screen ([tabSeeThrough]). Solid ink from
+  /// 2026-12-02 (the agent's decision: the thin edge of a white name is
+  /// lost in print) until then. Apart from [onPaper], which also changes
+  /// the faces.
   final bool solidTabs;
 
   /// People as heads (true) or as letters.
@@ -1837,12 +1844,13 @@ class _GridPainter extends CustomPainter {
             ..lineTo(tab.width, down)
             ..lineTo(0, down)
             ..close(),
-          // A printed map keeps its tabs solid: thin edges of a letter
-          // are lost in print (the agent's decision, 2026-12-02).
+          // A printed map keeps its tabs darker than the screen's: thin
+          // edges of a letter are lost in print (2026-12-02); half opaque
+          // since 2026-12-10 (owner, TODO 312).
           Paint()
-            ..color = solidTabs
-                ? _wallColor
-                : _wallColor.withValues(alpha: tabSeeThrough),
+            ..color = _wallColor.withValues(
+              alpha: solidTabs ? tabPrinted : tabSeeThrough,
+            ),
         )
         ..translate(tab.pad, (tab.height - painter.height) / 2);
       painter

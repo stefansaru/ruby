@@ -123,7 +123,8 @@ mixin PlBook on WordingBase, PlNames, PlStory {
   String bookModeLine(BookModeLine line, Mode mode) => switch (line) {
     BookModeLine.sub => switch (mode) {
       Mode.detective => 'Łamigłówki logiczne o zgubionym skarbie',
-      Mode.cat => 'Łamigłówki logiczne z kotami i myszką',
+      // Owner, 2026-12-10 (TODO 315): not only about the mouse.
+      Mode.cat => 'Łamigłówki logiczne z kotami',
       Mode.christmas => 'Świąteczne łamigłówki logiczne',
     },
     BookModeLine.story => switch (mode) {

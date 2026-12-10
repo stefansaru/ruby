@@ -126,7 +126,8 @@ mixin DeBook on WordingBase, DeCommon {
   String bookModeLine(BookModeLine line, Mode mode) => switch (line) {
     BookModeLine.sub => switch (mode) {
       Mode.detective => 'Logikrätsel um verlorene Schätze',
-      Mode.cat => 'Logikrätsel mit Katzen und einer Maus',
+      // Owner, 2026-12-10 (TODO 315): not only about the mouse.
+      Mode.cat => 'Logikrätsel mit Katzen',
       Mode.christmas => 'Logikrätsel zu Weihnachten',
     },
     BookModeLine.story => switch (mode) {

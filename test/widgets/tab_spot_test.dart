@@ -7,12 +7,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/widgets/tab_spot.dart';
 
-/// The place for a name that wants [want] squares across on [map]: one
+/// The place for a name that wants [want] squares across on [map], and
+/// [full] squares at the face's full width (the same when left out): one
 /// line a row, `#` a bare square of the area, `o` one of its squares with
 /// an object, `.` a square of another area, `^` one of another area under
 /// whose top wall that area's name hangs; `@` a bare square of the area
 /// where someone stands.
-TabPlace? placeOn(List<String> map, int want) => tabPlace(
+TabPlace? placeOn(List<String> map, int want, {int? full}) => tabPlace(
   rows: map.length,
   cols: map.first.length,
   mine: (int r, int k) =>
@@ -24,6 +25,7 @@ TabPlace? placeOn(List<String> map, int want) => tabPlace(
       map[r][k] != '^',
   bare: (int r, int k) => map[r][k] != 'o',
   fits: (int squares) => squares >= want,
+  fitsFull: (int squares) => squares >= (full ?? want),
   taken: (int r, int k) => map[r][k] == '@',
   hung: (int r, int k) =>
       r >= 0 &&
@@ -34,8 +36,42 @@ TabPlace? placeOn(List<String> map, int want) => tabPlace(
 );
 
 void main() {
+  test('APP-UX-008 TODO 312 (owner, 2026-12-10, the Cats book): a name at '
+      "the face's full width first, on as many squares of the top row as it "
+      'needs; on the bottom wall at its left when the top row is too short; '
+      'squeezed on the top row only when neither holds it', () {
+    // "Living Room" over a wide room: two squares unsqueezed, not one
+    // squeezed (cases 3, 4, 7, 9).
+    expect(placeOn(<String>['####', '####'], 1, full: 2), const TabPlace(0, 0, 2));
+    // The Cats book's case 8: the Living Room's top row is its one square
+    // at column 6 (rows 2 and 3), its lower part three wide: "should go on
+    // bottom", the bottom wall's left, two squares at full width.
+    const living = <String>['..#', '..#', '###', '###'];
+    expect(placeOn(living, 1, full: 2), const TabPlace(3, 0, 2, low: true));
+    // Case 11: the Orchard's top square holds an apple tree and is alone
+    // in its row; "in the bottom left part of the orchard".
+    const orchard = <String>['..o', '.##', '###'];
+    expect(placeOn(orchard, 1, full: 2), const TabPlace(2, 0, 2, low: true));
+    // No row holds it whole: squeezed on the top row, as before.
+    expect(placeOn(<String>['..#', '..#'], 1, full: 2), const TabPlace(0, 2, 1));
+    // The bottom wall taken by somebody, or by another name hanging under
+    // it: squeezed on the top row.
+    expect(
+      placeOn(<String>['..#', '..#', '###', '@##'], 1, full: 2),
+      const TabPlace(0, 2, 1),
+    );
+    expect(
+      placeOn(<String>['..#', '..#', '###', '^^^'], 1, full: 2),
+      const TabPlace(0, 2, 1),
+    );
+    // A name that fits one square whole stays at the top left.
+    expect(placeOn(living, 1), const TabPlace(0, 2, 1));
+  });
+
   test("APP-UX-008 input/5: the Playground's name at its top left, under its "
-      'top wall, never mid-area; down its column when it does not fit', () {
+      'top wall, never mid-area; on its bottom wall when its one top square '
+      'is too short (2026-12-10, TODO 312); down its column when neither '
+      'holds it', () {
     // The Playground of cat-normal-003 (B), a swing and a slide in it.
     const playground = <String>[
       '......',
@@ -46,9 +82,12 @@ void main() {
       '..####',
     ];
     expect(placeOn(playground, 1), const TabPlace(1, 3, 1));
-    // Two squares: no room across its one top square, so down its column
-    // (until 2026-12-09 the first empty run of two, mid-area).
-    expect(placeOn(playground, 2), const TabPlace(1, 3, 2, vertical: true));
+    // Two squares: no room across its one top square, so on the bottom
+    // wall at its left, (5, 2) (owner, 2026-12-10, TODO 312; down its
+    // column from 2026-12-09 until then, and before that the first empty
+    // run of two, mid-area).
+    expect(placeOn(playground, 2), const TabPlace(5, 2, 2, low: true));
+    // Five squares: the bottom row holds four, so down its column.
     expect(placeOn(playground, 5), const TabPlace(1, 3, 5, vertical: true));
     // Fits neither way: cut on the longer, the column of five.
     expect(

@@ -257,6 +257,16 @@ mixin EnUi on WordingBase, EnCommon {
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'water';
+  // The word the bath lines link to the bath's card (TODO 304).
+  @override
+  String get catsBathWord => 'bathtub';
+  // The words the float line links to the floats' cards (TODO 313).
+  @override
+  String catsFloatWord(CatFloat f) => switch (f) {
+    CatFloat.boat => 'boat',
+    CatFloat.raft => 'raft',
+    CatFloat.canoe => 'canoe',
+  };
   @override
   String get noticeMisfit =>
       'Everyone is placed, but something does not fit yet.';

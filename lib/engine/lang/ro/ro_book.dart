@@ -119,7 +119,8 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
   String bookModeLine(BookModeLine line, Mode mode) => switch (line) {
     BookModeLine.sub => switch (mode) {
       Mode.detective => 'Enigme de logică despre comori pierdute',
-      Mode.cat => 'Pisicile și șoricelul: enigme de logică',
+      // The owner's own words (2026-12-10, TODO 315).
+      Mode.cat => 'Enigme de logică cu pisici',
       Mode.christmas => 'Enigme de logică de Crăciun',
     },
     BookModeLine.story => switch (mode) {

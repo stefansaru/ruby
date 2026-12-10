@@ -68,8 +68,10 @@ Half built:
   "Sound" switch (APP-UX-011, docs/Sound.md); not yet heard on a phone (TODO 138).
 - Three printable books from the same engine, 120 cases each since 2026-12-09, in all ten
   languages (docs/features/Books.md, `tool/make_book.py`: HTML and CSS printed by headless
-  Chrome since 2026-12-08, no Word); a copyright page since 2026-12-10 (proposed copy);
-  output only and NOT for sale: no cover or final title, the freeze a draft.
+  Chrome since 2026-12-08, no Word); a copyright page since 2026-12-10 (proposed copy); a
+  KDP cover PDF at KDP's size with a guide picture and a settings sheet beside every KDP
+  book since 2026-12-10 (`tool/book_cover.py`, a proposed design); output only and NOT
+  for sale: no final title, the freeze a draft.
 - Nine more places written as data and drawn, in no pack until their areas follow the
   map rules and the owner says when (`lib/data/more_settings.dart`, docs/Settings.md).
 

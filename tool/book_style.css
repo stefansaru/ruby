@@ -257,18 +257,15 @@ h2.examples { margin-top: calc(6mm * var(--fit)); }
 .case-head h1 { font-size: var(--t-h1); white-space: nowrap; }
 .case-head .sub { font-family: var(--f-bold); font-size: var(--t-sub); color: var(--level); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .case-head .code { justify-self: end; white-space: nowrap; color: var(--ink-soft); }
-/* The lightbulb lines (owner, 2026-12-09, B5): where one may be and the
-   case's rules, each behind the app's lightbulb, a wrapped line under its
-   words, not under the bulb. */
+/* The lightbulb lines (owner, 2026-12-09, B5): where one may be, the
+   case's rules and, since 2026-12-10 (TODO 302; a yellow box until then),
+   the statements about everyone, each behind the app's lightbulb, a
+   wrapped line under its words, not under the bulb. */
 .head-block { flex: none; }
 .head-lines { font-size: var(--t-head-line); }
 .head-lines p { display: flex; align-items: baseline; }
 .head-lines p + p { margin-top: .6mm; }
 .head-lines .bulb { flex: none; align-self: flex-start; height: 1em; width: 1em; margin: .05em .3em 0 0; }
-.general {
-  background: var(--box-bg); border: .8pt solid var(--box-line); border-radius: 1.5mm;
-  padding: 1.6mm 3mm; margin-top: 2.5mm; font-size: var(--t-head-line);
-}
 /* The gaps of a cards page (owner, 2026-12-09, B7): the heading line, the
    lightbulb lines, the cards and the answer line one equal gap apart,
    sharing the room the cards leave; on a one-page case each at most
@@ -283,7 +280,7 @@ h2.examples { margin-top: calc(6mm * var(--fit)); }
 }
 /* On a page of cards the lines under the head give way a little with
    them, to 13.5 points at the least (2026-12-08: a French 9x9 cats case). */
-.k-cards .head-lines, .k-cards .general { font-size: calc(var(--t-head-line) * max(.9, var(--fit))); }
+.k-cards .head-lines { font-size: calc(var(--t-head-line) * max(.9, var(--fit))); }
 .k-case1 .cards { font-size: calc(var(--t-card-one) * var(--fit)); }
 /* The cards of a spread stand at their own height from the top; the room
    left stays white (owner, 2026-12-08, after the design review: stretched

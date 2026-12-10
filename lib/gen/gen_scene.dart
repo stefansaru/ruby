@@ -103,6 +103,113 @@ List<KindSpec> _kindsFor(List<KindSpec> all, KindSpec? shown, int size) {
   return out;
 }
 
+/// The rank of a home's rooms by the size they should have (GEN-086;
+/// owner, 2026-12-10: "In principle the bathroom should be the smaller
+/// room, and the livingroom the bigger room", ruled "Rule in the home
+/// places"): a bathroom or a hall is never larger than a bedroom or a
+/// kitchen, and the living room is the largest room of the scene. Read by
+/// the English (UK) names of the areas, in any place that has them.
+const Map<String, int> homeRoomRank = <String, int>{
+  'Bathroom': 0,
+  'Hall': 0,
+  'Bedroom': 1,
+  'Kitchen': 1,
+  'Living Room': 2,
+};
+
+/// Whether areas [names] of sizes [sizes] (squares, one to one) keep
+/// GEN-086: a room of a lower [homeRoomRank] is no larger than one of a
+/// higher rank, a bathroom or a hall strictly smaller than a living room,
+/// and a living room no smaller than any other area, home room or not.
+/// Rooms without a rank (a Garden, a Garage) are bound only by the living
+/// room. True when no such rooms are present.
+bool homeRoomsOk(List<String> names, List<int> sizes) {
+  for (var i = 0; i < names.length; i++) {
+    final ri = homeRoomRank[names[i]];
+    if (ri == null) continue;
+    for (var j = 0; j < names.length; j++) {
+      if (i == j) continue;
+      final rj = homeRoomRank[names[j]];
+      if (ri == 2) {
+        if (sizes[i] < sizes[j]) return false;
+        if (rj == 0 && sizes[i] <= sizes[j]) return false;
+      } else if (rj != null && ri < rj && sizes[i] > sizes[j]) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+/// Which of the area names drawn each region of a grid takes so that
+/// [homeRoomsOk] holds (GEN-086): `order[a]` is the index, in [names], of
+/// the name region `a` takes; the identity when the names keep the rule as
+/// they stand, null when no assignment does. Regions of [sizes] squares.
+/// Deterministic and without a random call: the living room's name moves
+/// to the largest region, then a bathroom's or a hall's swaps with a
+/// bedroom's or a kitchen's while it is the larger, then a bathroom's or a
+/// hall's as large as the living room swaps with an unranked room's that
+/// is smaller. Rooms without a rank keep their regions unless such a swap
+/// needs one.
+List<int>? homeRoomOrder(List<String> names, List<int> sizes) {
+  final n = names.length;
+  final order = List<int>.generate(n, (int a) => a);
+  int? rankAt(int a) => homeRoomRank[names[order[a]]];
+  void swap(int a, int b) {
+    final t = order[a];
+    order[a] = order[b];
+    order[b] = t;
+  }
+
+  // 1. The living room to the largest region.
+  final living = <int>[
+    for (var a = 0; a < n; a++)
+      if (rankAt(a) == 2) a,
+  ];
+  if (living.length > 1) return null;
+  if (living.isNotEmpty) {
+    var largest = 0;
+    for (var a = 1; a < n; a++) {
+      if (sizes[a] > sizes[largest]) largest = a;
+    }
+    if (sizes[largest] > sizes[living.single]) swap(living.single, largest);
+  }
+  // 2. A bathroom or a hall never larger than a bedroom or a kitchen.
+  var swapped = true;
+  for (var guard = 0; swapped && guard < n * n; guard++) {
+    swapped = false;
+    for (var a = 0; a < n; a++) {
+      if (rankAt(a) != 0) continue;
+      for (var b = 0; b < n; b++) {
+        if (rankAt(b) == 1 && sizes[a] > sizes[b]) {
+          swap(a, b);
+          swapped = true;
+        }
+      }
+    }
+  }
+  // 3. A bathroom or a hall strictly smaller than the living room.
+  if (living.isNotEmpty) {
+    final lr = <int>[
+      for (var a = 0; a < n; a++)
+        if (rankAt(a) == 2) a,
+    ].single;
+    for (var a = 0; a < n; a++) {
+      if (rankAt(a) != 0 || sizes[a] < sizes[lr]) continue;
+      var moved = false;
+      for (var u = 0; u < n && !moved; u++) {
+        if (rankAt(u) == null && sizes[u] < sizes[lr]) {
+          swap(a, u);
+          moved = true;
+        }
+      }
+      if (!moved) return null;
+    }
+  }
+  final after = <String>[for (var a = 0; a < n; a++) names[order[a]]];
+  return homeRoomsOk(after, sizes) ? order : null;
+}
+
 /// Whether an outdoor area of one grid is shut in by areas indoors
 /// (GEN-054): no square of it reaches the grid's outline through outdoor
 /// squares. [has] says where the grid has a square, [areaOf] the area of
@@ -448,6 +555,30 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       }
     }
     if (sizes.any((int s) => s < 2 || s > count * 0.5)) return null;
+    // The rooms of a home keep their sizes in order (GEN-086): no
+    // bathroom or hall larger than a bedroom or a kitchen, the living room
+    // the largest. The names move between the regions drawn rather than
+    // the scene being drawn again (a redraw ran a slot of every pack out
+    // of its 1500 draws on 2026-12-10). No random call: a scene that keeps
+    // the rule as drawn is left as drawn; one that cannot keep it is no
+    // scene.
+    final order = homeRoomOrder(
+      <String>[for (var a = 0; a < wanted; a++) areaSpecs[first + a].name],
+      sizes,
+    );
+    if (order == null) return null;
+    final specsDrawn = <AreaSpec>[
+      for (var a = 0; a < wanted; a++) areaSpecs[first + a],
+    ];
+    for (var a = 0; a < wanted; a++) {
+      final spec = specsDrawn[order[a]];
+      areaSpecs[first + a] = spec;
+      areas[first + a] = AreaDef(
+        areas[first + a].code,
+        spec.name,
+        closed: cfg.cats && waterRooms.contains(spec.name),
+      );
+    }
     // A room of water has room to be water (GEN-055), and every outdoor
     // room reaches the open air (GEN-054). No random call: a scene that
     // keeps both is drawn on as before.
