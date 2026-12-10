@@ -566,7 +566,8 @@ morning, the Cats book's tags, the float words and the room sizes. Done (DONE.md
 (the tags at full width, the bottom wall, printed half opaque), 313 (the float chips),
 314 (GEN-086, the rooms' sizes; every pack and book made again), 315 (the Cats
 book's subtitle), 316 (the QR code on the cover), 319 (the Cats book sent; committed and
-pushed, d910731), 320 (the build installed on the phone). Left:
+pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). Left:
+
 
 310. [ ] **Proposed copy, waiting on the owner (from 303):** the game never says outright
     that the find takes a row and a column of its own; How to play says "look for it on
