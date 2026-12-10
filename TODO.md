@@ -505,13 +505,13 @@ what is left:
     landscape hint and grid; R20 the pressed X; R22 the dense menu; R04, R23 on a tablet.
     Add to 268 when the build is on the phone.
 275. [ ] **R43**: Romanian "banchetă" goes to the native reader (item 142). **(owner)**
-277. [ ] **The worktrees**: the agent worktrees under `.claude/worktrees/` (sixteen of
-    2026-12-08, most locked, `agent-a2fcaa18` holding work already in main at a285d75; and
-    the night of 2026-12-10's, whose branches were merged into main: the image tool, the
-    tabs, the floors, the release plumbing, the objects, the hints, the lamps) and
-    `C:/tmp/ruby_head`. Remove each whose branch is merged (`git branch --merged main`),
-    unlock first; 271 is in main.
-
+277. [ ] **The worktrees**: on the morning of 2026-12-11 the twenty-two merged and clean
+    agent worktrees under `.claude/worktrees/` and their branches were removed. Left:
+    `agent-a2fcaa18` (29 uncommitted files of 2026-12-08, work already in main at
+    a285d75: look once, then `git worktree remove --force`) and `C:/tmp/ruby_head`
+    (detached at dc001b2, the phone's old build: remove when not needed); the folder of
+    `agent-a56885fc` stayed busy (a process held it) after its branch was merged and
+    removed: delete the folder by hand.
 ## 14. The owner's requests of 2026-12-09 (afternoon, on the rebuilt books and the game)
 
 Asked in the owner's words after the books of `output/20261209_085026/` (item 273). "Level"

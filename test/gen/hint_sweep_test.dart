@@ -11,6 +11,7 @@ import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/exact_solver.dart';
+import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/gen/gen_check.dart';
 
@@ -41,8 +42,10 @@ void main() {
         'one that leaves more is not; a card that names the square by '
         "itself is not the extras' doing", () {
       expect(extrasNameSquare(parseCase(farm())), isNull);
-      expect(extrasNameSquare(parseCase(farm(extras: 'extra A is in A\n'))),
-          isNull);
+      expect(
+        extrasNameSquare(parseCase(farm(extras: 'extra A is in A\n'))),
+        isNull,
+      );
       expect(
         extrasNameSquare(parseCase(farm(extras: 'extra A is col 2\n'))),
         contains('Anna'),
@@ -69,8 +72,9 @@ void main() {
         contains('Anna'),
       );
       // The card alone leaves one square: not judged.
-      final named = farm(extras: 'extra B is in A\n')
-          .replaceFirst('clue A is row 1\n', 'clue A is row 1\nclue A is col 2\n');
+      final named = farm(
+        extras: 'extra B is in A\n',
+      ).replaceFirst('clue A is row 1\n', 'clue A is row 1\nclue A is col 2\n');
       expect(extrasNameSquare(parseCase(named)), isNull);
     });
 
@@ -176,8 +180,7 @@ void main() {
     });
   });
 
-  group('GEN-019 GEN-020 the statements kept so that every suspect speaks',
-      () {
+  group('GEN-019 GEN-020 the statements kept so that every suspect speaks', () {
     test("GEN-019 spareOnlyStatements names only a speaker's only "
         'statement, and only one the case does without', () {
       // The first cases of the easiest pack: small enough to solve fast.
@@ -186,7 +189,8 @@ void main() {
         final spare = spareOnlyStatements(c);
         for (var i = 0; i < c.clues.length; i++) {
           final s = c.clues[i].subject;
-          final only = s != null &&
+          final only =
+              s != null &&
               c.clues.where((Clue x) => x.subject == s).length == 1;
           if (!only) {
             expect(spare, isNot(contains(i)), reason: c.id);
@@ -196,7 +200,8 @@ void main() {
           final rest = solveExact(
             c.copyWith(clues: without, extras: const <Clue>[]),
           );
-          final stillOne = rest.length == 1 &&
+          final stillOne =
+              rest.length == 1 &&
               rest.single.join(',') == c.solution!.join(',');
           expect(spare.contains(i), stillOne, reason: '${c.id} clue ${i + 1}');
         }
@@ -205,8 +210,12 @@ void main() {
       final none = parseCase(farm().replaceFirst(RegExp(r'solution .*\n'), ''));
       expect(none.solution, isNull);
       expect(spareOnlyStatements(none), isEmpty);
-      // A solve cut short counts the statement as needed.
-      final first = parseCase(casePacks['tutorial']!.first);
+      // A solve cut short counts the statement as needed: on the first
+      // case of the easiest pack that keeps a statement for its speaker
+      // (the packs change; on 2026-12-11 the very first case kept none).
+      final first = casePacks['tutorial']!
+          .map(parseCase)
+          .firstWhere((CaseDef c) => spareOnlyStatements(c).isNotEmpty);
       expect(spareOnlyStatements(first), isNotEmpty);
       final tiny = SearchBudget(1);
       expect(spareOnlyStatements(first, budget: tiny), isEmpty);

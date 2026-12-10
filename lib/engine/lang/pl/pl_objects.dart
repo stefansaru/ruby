@@ -269,7 +269,7 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     null,
     'lampach stojących',
   ),
-  'table lamp': Thing(
+  'reading lamp': Thing(
     G.pn,
     'lampki nocne',
     'lampek nocnych',
@@ -1173,7 +1173,7 @@ const Map<String, Thing> plObjects = <String, Thing>{
   // small lamp on a side table is a "lampka nocna" (English "reading
   // lamp"), so no name holds another's (GEN-069).
   'floor lamp': Thing(G.f, 'lampa stojąca', 'lampy stojącej', 'lampę stojącą'),
-  'table lamp': Thing(G.f, 'lampka nocna', 'lampki nocnej', 'lampkę nocną'),
+  'reading lamp': Thing(G.f, 'lampka nocna', 'lampki nocnej', 'lampkę nocną'),
   'candle': Thing(G.f, 'świeca', 'świecy', 'świecę'),
   // "sanie" and "sanki" are only ever plural.
   'sleigh': Thing(G.pn, 'sanie', 'sań', 'sanie', 'w', 'saniach'),

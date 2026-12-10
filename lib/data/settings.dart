@@ -419,11 +419,11 @@ WindowWall? windowWall(
 /// also emit light"); a campfire is not one (ruled the same evening). The
 /// view lifts the shade round one (APP-UX-037, `lib/widgets/grid_light.dart`)
 /// and the generator sets one in a room indoors that gets no window
-/// (GEN-088). The floor lamp, the table lamp and the candle joined on the
+/// (GEN-088). The floor lamp, the reading lamp and the candle joined on the
 /// night of 2026-12-10, when their drawings came (docs/Art.md 12.58; owner,
 /// that evening: "let's add some indoor lamps objects too, Especially to
 /// dark areas"; TODO 328): the floor lamp for living rooms, lobbies,
-/// libraries, halls, shops and offices, the table lamp for bedrooms, cafes,
+/// libraries, halls, shops and offices, the reading lamp for bedrooms, cafes,
 /// bistros and hotel rooms, the candle for cabins, caves, barns, attics and
 /// the Christmas rooms with no lantern or fireplace. Each one square, it
 /// blocks (`sit: false`). A room lists one of them at most, and only where
@@ -436,7 +436,7 @@ const Set<String> lightKinds = <String>{
   'stove',
   'fir tree',
   'floor lamp',
-  'table lamp',
+  'reading lamp',
   'candle',
 };
 
@@ -837,7 +837,7 @@ const List<SettingDef> settings = <SettingDef>[
       // coil and the barrel drawn for the Ship (room audit, owner
       // 2026-12-05, "Approve all").
       AreaSpec('Pier', '01lhf3', indoor: false),
-      // A table lamp on the Cafe's side table (TODO 328, night of
+      // A reading lamp on the Cafe's side table (TODO 328, night of
       // 2026-12-10): the Cafe's light when it has no window (GEN-088).
       AreaSpec('Cafe', 'ctno2hr', must: 'ton2'),
       AreaSpec('Dunes', 'wpkfiyz', must: 'y', indoor: false),
@@ -880,7 +880,7 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('3', 'deckchair', sit: true),
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`).
-      KindSpec('r', 'table lamp', sit: false),
+      KindSpec('r', 'reading lamp', sit: false),
     ],
     <String>[
       'Sandcastle',
@@ -969,7 +969,7 @@ const List<SettingDef> settings = <SettingDef>[
       // display case in the Shop (owner, 2026-12-05, problem 85, "Out now
       // + toy counter": the display case stays in museum rooms only); it
       // keeps three long kinds.
-      // A floor lamp in the Shop and the Bank, a table lamp in the Cafe
+      // A floor lamp in the Shop and the Bank, a reading lamp in the Cafe
       // (TODO 328, night of 2026-12-10): their light when they have no
       // window (GEN-088).
       AreaSpec('Shop', 'stbdqr', must: 'sd'),
@@ -1015,7 +1015,7 @@ const List<SettingDef> settings = <SettingDef>[
       // 2026-12-10): light kinds (`lightKinds`). The place's lamp (m) is
       // the street lamp outdoors.
       KindSpec('r', 'floor lamp', sit: false),
-      KindSpec('v', 'table lamp', sit: false),
+      KindSpec('v', 'reading lamp', sit: false),
     ],
     <String>[
       'Taxi',
@@ -1037,7 +1037,7 @@ const List<SettingDef> settings = <SettingDef>[
     'Farm',
     <String>['Farmyard', 'Fields'],
     <AreaSpec>[
-      // A candle in the Barn, a table lamp in the House (TODO 328, night of
+      // A candle in the Barn, a reading lamp in the House (TODO 328, night of
       // 2026-12-10): their light when they have no window (GEN-088).
       AreaSpec('Barn', 'haogrun0', must: 'hogu', grid: 0),
       AreaSpec('Field', 'haofnuz', indoor: false, grid: 1, namesGrid: true),
@@ -1079,7 +1079,7 @@ const List<SettingDef> settings = <SettingDef>[
       // 2026-12-10): light kinds (`lightKinds`); digits, the letters being
       // all in use.
       KindSpec('0', 'candle', sit: false),
-      KindSpec('1', 'table lamp', sit: false),
+      KindSpec('1', 'reading lamp', sit: false),
     ],
     <String>[
       'Scarecrow',
@@ -1182,7 +1182,7 @@ const List<SettingDef> settings = <SettingDef>[
       // makes less sense for a train").
       AreaSpec('First Class', 'ctlhyz', must: 'cy'),
       AreaSpec('Second Class', 'clyz', must: 'cy'),
-      // A candle on the Dining Car's tables, a table lamp in the Sleeper
+      // A candle on the Dining Car's tables, a reading lamp in the Sleeper
       // (TODO 328, night of 2026-12-10): their light when they have no
       // window (GEN-088).
       AreaSpec('Dining Car', 'ctgyrbfk', must: 'tgr'),
@@ -1217,7 +1217,7 @@ const List<SettingDef> settings = <SettingDef>[
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): light kinds (`lightKinds`). The place's lamp (j) is
       // the street lamp of the Platform.
-      KindSpec('e', 'table lamp', sit: false),
+      KindSpec('e', 'reading lamp', sit: false),
       KindSpec('k', 'candle', sit: false),
       ...trainKinds,
     ],
@@ -1254,7 +1254,7 @@ const List<SettingDef> settings = <SettingDef>[
       // (input/new26), and the ship's wheel as the Bridge's must.
       AreaSpec('Deck', 'lknhpay', indoor: false, grid: 0),
       AreaSpec('Bridge', 'ctsnhx', must: 'x', grid: 0),
-      // A table lamp in the Cabin (TODO 328, night of 2026-12-10): its light
+      // A reading lamp in the Cabin (TODO 328, night of 2026-12-10): its light
       // when it has no window (GEN-088).
       AreaSpec('Cabin', 'brctwsdo', must: 'b', grid: 1),
       AreaSpec('Galley', 'tlceghi', must: 'ei', grid: 1),
@@ -1292,7 +1292,7 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('y', 'deckchair', sit: true),
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`).
-      KindSpec('o', 'table lamp', sit: false),
+      KindSpec('o', 'reading lamp', sit: false),
     ],
     <String>[
       'Anchor',
@@ -1379,7 +1379,7 @@ const List<SettingDef> settings = <SettingDef>[
     'Hotel',
     <String>['Ground Floor', 'First Floor'],
     <AreaSpec>[
-      // A floor lamp in the Lobby and the Attic, a table lamp in the Suite,
+      // A floor lamp in the Lobby and the Attic, a reading lamp in the Suite,
       // a candle on the Bar's tables (TODO 328, night of 2026-12-10): their
       // light when they have no window (GEN-088).
       AreaSpec('Lobby', 'opcflja3d', grid: 0),
@@ -1428,7 +1428,7 @@ const List<SettingDef> settings = <SettingDef>[
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): light kinds (`lightKinds`).
       KindSpec('d', 'floor lamp', sit: false),
-      KindSpec('k', 'table lamp', sit: false),
+      KindSpec('k', 'reading lamp', sit: false),
       KindSpec('5', 'candle', sit: false),
     ],
     <String>[
@@ -1456,7 +1456,7 @@ const List<SettingDef> settings = <SettingDef>[
       AreaSpec('Pond', 'bdiqvx', indoor: false),
       AreaSpec('Path', 'nuhlam', indoor: false),
       AreaSpec('Rose Garden', 'fnhmljy', must: 'y', indoor: false),
-      // A table lamp in the Cafe (TODO 328, night of 2026-12-10): its light
+      // A reading lamp in the Cafe (TODO 328, night of 2026-12-10): its light
       // when it has no window (GEN-088).
       AreaSpec('Cafe', 'tckzojr', must: 'tokz'),
     ],
@@ -1491,7 +1491,7 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('z', 'corner cafe counter', sit: false, shape: Shape.ell),
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`).
-      KindSpec('r', 'table lamp', sit: false),
+      KindSpec('r', 'reading lamp', sit: false),
     ],
     <String>[
       'Picnic',
@@ -1513,7 +1513,7 @@ const List<SettingDef> settings = <SettingDef>[
     'Museum',
     <String>['Ground Floor', 'First Floor'],
     <AreaSpec>[
-      // A floor lamp in the Hall and the Gift Shop, a table lamp in the Cafe
+      // A floor lamp in the Hall and the Gift Shop, a reading lamp in the Cafe
       // (TODO 328, night of 2026-12-10): their light when they have no
       // window (GEN-088). The Gallery and the Dino Room show their exhibits
       // and get no lamp.
@@ -1553,7 +1553,7 @@ const List<SettingDef> settings = <SettingDef>[
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): light kinds (`lightKinds`).
       KindSpec('m', 'floor lamp', sit: false),
-      KindSpec('q', 'table lamp', sit: false),
+      KindSpec('q', 'reading lamp', sit: false),
     ],
     <String>[
       'Painting',

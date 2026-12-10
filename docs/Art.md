@@ -4268,14 +4268,14 @@ The prompt (`tool/sprite_prompts_round15.py`, wired in at the end of `_round14.p
   problem 118 earlier that day; until then the writer stopped on "the plan of objects of several
   squares is not sound" and wrote no prompt.
 
-### 12.58 The lamps indoors: a floor lamp, a table lamp and a candle asked (2026-12-10, evening)
+### 12.58 The lamps indoors: a floor lamp, a reading lamp and a candle asked (2026-12-10, evening)
 
 The rooms indoors lie in shade since 2026-12-10 (APP-UX-037) and a lamp lifts the shade round
 it; but the game has no lamp that stands indoors (the City's lamp is a street lamp post, the
 lantern, the stove and the fireplace are Christmas things), and 79% of the rooms indoors had
 no light at all (`output/concepts/light_sources_2026-12-10.md`). The owner, that evening:
 "Please let's add some indoor lamps objects too, Especially to dark areas"; by multiple choice
-"Floor lamp (new drawing)", "Table lamp (new drawing)", "Candle or candlestick (new drawing)",
+"Floor lamp (new drawing)", "Reading lamp (new drawing)", "Candle or candlestick (new drawing)",
 and the rule "Every room with no window gets one lamp" (GEN-088).
 
 **Asked** (`tool/sprite_prompts_round16.py`, joined at the end of round 15; the prompt in
@@ -4286,7 +4286,7 @@ kind so that two rooms do not look the same, and two empty cells:
 | cell | drawing | file |
 |---|---|---|
 | 1, 2 | floor lamp: brass pole and cream shade; green tripod and sage shade | `objects/floor_lamp.png`, `floor_lamp_2.png` |
-| 3, 4 | table lamp on a small side table: blue base, cream shade; brass stem, coral shade | `objects/table_lamp.png`, `table_lamp_2.png` |
+| 3, 4 | reading lamp on a small side table: blue base, cream shade; brass stem, coral shade | `objects/reading_lamp.png`, `reading_lamp_2.png` |
 | 5, 6 | candle: one cream candle in a brass candlestick; three in a green holder | `objects/candle.png`, `candle_2.png` |
 
 Each blocks its square (`sit: false`), in the medium warm colours of the indoor furniture

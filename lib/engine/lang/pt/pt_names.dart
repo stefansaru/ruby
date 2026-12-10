@@ -137,7 +137,7 @@ const Map<String, N> brPlurals = <String, N>{
   'lamp': ('postes de luz', 'mp'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': ('luminárias de chão', 'fp'),
-  'table lamp': ('abajures', 'mp'),
+  'reading lamp': ('abajures', 'mp'),
   'candle': ('velas', 'fp'),
   'long bench': ('bancos compridos', 'mp'),
   'long sofa': ('sofás compridos', 'mp'),
@@ -398,7 +398,7 @@ const Map<String, N> brObjects = <String, N>{
   // the "abajur" (English "reading lamp"), which holds no other object's
   // name (GEN-069); Portugal's names are in pt_names_pt.dart.
   'floor lamp': ('luminária de chão', 'f'),
-  'table lamp': ('abajur', 'm'),
+  'reading lamp': ('abajur', 'm'),
   'candle': ('vela', 'f'),
   'sleigh': ('trenó', 'm'),
   'sledge': ('trenozinho', 'm'),

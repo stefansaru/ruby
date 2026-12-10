@@ -211,7 +211,7 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'lamp': ItNoun.mp('lampioni'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': ItNoun.fp('lampade a stelo'),
-  'table lamp': ItNoun.fp('lampade da comodino'),
+  'reading lamp': ItNoun.fp('lampade da comodino'),
   'candle': ItNoun.fp('candele'),
   'long bench': ItNoun.fp('panchine lunghe'),
   'long sofa': ItNoun.mp('divani lunghi'),
@@ -406,7 +406,7 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   // lamp"), whose "lettura" the area test takes for the Sleeper's "letto":
   // the bedside "lampada da comodino".
   'floor lamp': ItNoun.f('lampada a stelo'),
-  'table lamp': ItNoun.f('lampada da comodino'),
+  'reading lamp': ItNoun.f('lampada da comodino'),
   'candle': ItNoun.f('candela'),
   'lifeboat': ItNoun.f('scialuppa'),
   // The Ship's deck things (owner, 2026-12-04, problem 79): "rope" and

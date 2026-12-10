@@ -213,6 +213,13 @@ String? checkShipped(String text, Tier tier) {
       return 'clue ${i + 1} is not needed';
     }
   }
+  // Nor is one fact told from both sides (GEN-063, 2026-12-11; judged
+  // last, after the counts the tests of the other rules provoke).
+  final twice = mirroredStatement(<Clue>[...c.clues, ...c.extras]);
+  if (twice != null) {
+    return '"${clueNotation(c, twice)}" tells a fact already told from the '
+        'other side';
+  }
   return null;
 }
 

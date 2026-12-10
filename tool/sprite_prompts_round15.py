@@ -210,7 +210,7 @@ def cut_all(c):
 
 
 # ---------------------------------------------------------------------------
-# The lamps indoors, a floor lamp, a table lamp and a candle (owner,
+# The lamps indoors, a floor lamp, a reading lamp and a candle (owner,
 # 2026-12-10, evening; docs/Art.md 12.58): tool/sprite_prompts_round16.py,
 # joined here as this file is joined in round 14. Once the washing line has
 # arrived, the owner line names only the new round.

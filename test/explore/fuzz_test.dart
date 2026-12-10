@@ -203,12 +203,18 @@ void main() {
         if (c.cells.length <= 25) {
           expect(oracle.everyAnswer(limit: 2), hasLength(1), reason: what);
         }
-        // Both mirrors are the same puzzle.
-        for (final columns in <bool>[true, false]) {
-          final m = parseCase(mirrored(text, columns: columns));
-          expect(solveExact(m, limit: 3), <List<int>>[
-            m.solution!,
-          ], reason: what);
+        // Both mirrors are the same puzzle, but for a case with a seat
+        // (GEN-077): the tractor's seat is its top or right square and is
+        // never mirrored, so one mirror moves the seat and is another
+        // puzzle (seen on 2026-12-11, a standing tractor mirrored top to
+        // bottom).
+        if (c.seat.isEmpty) {
+          for (final columns in <bool>[true, false]) {
+            final m = parseCase(mirrored(text, columns: columns));
+            expect(solveExact(m, limit: 3), <List<int>>[
+              m.solution!,
+            ], reason: what);
+          }
         }
       }
     }

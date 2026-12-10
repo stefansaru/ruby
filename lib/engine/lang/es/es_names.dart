@@ -154,7 +154,7 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'lamp': EsNoun.fp('farolas'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': EsNoun.fp('lámparas de pie'),
-  'table lamp': EsNoun.fp('lámparas de lectura'),
+  'reading lamp': EsNoun.fp('lámparas de lectura'),
   'candle': EsNoun.fp('velas'),
   'long bench': EsNoun.mp('bancos largos'),
   'long sofa': EsNoun.mp('sofás largos'),
@@ -369,7 +369,7 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   // native reader (TODO 142). Not "lámpara de mesa", which would hold the
   // "mesa" (GEN-069): a "lámpara de lectura", as English "reading lamp".
   'floor lamp': EsNoun.f('lámpara de pie'),
-  'table lamp': EsNoun.f('lámpara de lectura'),
+  'reading lamp': EsNoun.f('lámpara de lectura'),
   'candle': EsNoun.f('vela'),
   'lifeboat': EsNoun.m('bote salvavidas'),
   // The Ship's deck things (2026-12-04): agent draft (TODO 142); "el ancla".

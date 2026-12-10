@@ -2391,3 +2391,17 @@ phone; committed and pushed.
   changed. The hint ladder's rest written as proposals in Hints.md (labels per technique,
   three pictures of why, squares for a chosen person); nothing built. No pack changed, no
   random call moved.
+- **The morning of 2026-12-11, the night's branches merged:** the hints round (186, 3
+  closed; the clue census; the hint ladder proposals), the objects round of 332 (the
+  wide drawings measured and redrawn narrower as AI drafts, the bar bigger, blank tables
+  and twelve tops, `lib/data/table_tops.dart`; `assets/art/tops/` shipped in pubspec) and
+  the lamps of 328 (46 rooms in 23 places list a floor lamp, a table lamp or a candle;
+  the names in every language as drafts; four places have no free code, TODO 337). The
+  regeneration drew one fact told from both sides (christmas-hard-110), so the GEN-063
+  guard the hints round proposed went in: `chooseClues`, `chooseExtras` and
+  `checkShipped` refuse a mirrored statement. The kind asked for as "a table lamp" is
+  named **reading lamp** (its key, its files `reading_lamp*.png`, its translations):
+  the key and the English name are one word again, and "table" is a word of nearly
+  every place (GEN-069). German says Standlampe, not Stehlampe (GEN-060 reads "stehl").
+  The fuzz test's mirror check skips a case with a seat (GEN-077: a standing tractor
+  mirrored top to bottom moves its seat). Every pack made again.

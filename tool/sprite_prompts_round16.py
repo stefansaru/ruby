@@ -9,7 +9,7 @@ skipped.
 The owner, 2026-12-10, evening, after the rooms indoors went into shade
 (APP-UX-037) and 79% of them turned out to have no light at all: "Please
 let's add some indoor lamps objects too, Especially to dark areas", and by
-multiple choice "Floor lamp (new drawing)", "Table lamp (new drawing)",
+multiple choice "Floor lamp (new drawing)", "Reading lamp (new drawing)",
 "Candle or candlestick (new drawing)", with the rule "Every room with no
 window gets one lamp" (GEN-088). The game has no lamp that stands indoors:
 the City's lamp is a street lamp post, the lantern, the stove and the
@@ -23,9 +23,9 @@ School, Train, Ship, the cafes; the candle the Cabin, the Cave, the Barn,
 the Attic and the Christmas rooms) and the packs are made again.
 
   sprites/objects_lamps.png (4 x 2, 16:9): floor lamp 1, floor lamp 2,
-      table lamp 1, table lamp 2; candle 1, candle 2, two empty cells
-      -> objects/floor_lamp.png, floor_lamp_2.png, table_lamp.png,
-         table_lamp_2.png, candle.png, candle_2.png (new files)
+      reading lamp 1, reading lamp 2; candle 1, candle 2, two empty cells
+      -> objects/floor_lamp.png, floor_lamp_2.png, reading_lamp.png,
+         reading_lamp_2.png, candle.png, candle_2.png (new files)
 
 Writes the prompt on its own: py -3 tool/sprite_prompts_round16.py (to
 output/prompts_lamps/); tool/write_sprite_prompts.py also writes it with the
@@ -38,13 +38,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 OWNER = ("owner, 2026-12-10, evening: \"Please let's add some indoor lamps objects too, "
-         "Especially to dark areas\"; by multiple choice a floor lamp, a table lamp and a "
+         "Especially to dark areas\"; by multiple choice a floor lamp, a reading lamp and a "
          "candle or candlestick, new drawings")
 
 SHEET = "objects_lamps"
 COLS, ROWS, RATIO = 4, 2, "16:9"
 # Cell order, left to right, row by row; None is a cell asked empty.
-FILES = ["floor_lamp", "floor_lamp_2", "table_lamp", "table_lamp_2",
+FILES = ["floor_lamp", "floor_lamp_2", "reading_lamp", "reading_lamp_2",
          "candle", "candle_2", None, None]
 # The tone and the view wanted: the game's indoor furniture, and the sheets
 # that hold the lantern, the stove and the fireplace (the lights the game has).
@@ -126,10 +126,10 @@ def prompt(p):
         f"SHEET LAYOUT - ONE IMAGE, {COLS} COLUMNS x {ROWS} ROWS\n\n"
         f"{p.grid_text(COLS, ROWS)}\n"
         "- Each drawing is centred in its cell and fills about 80% of the cell's HEIGHT "
-        "(a floor lamp) or less (a table lamp, a candle), with a clear white margin on every "
+        "(a floor lamp) or less (a reading lamp, a candle), with a clear white margin on every "
         "side. NOTHING touches a grid line. The last two cells stay EMPTY and white.\n"
         "- All drawings share one scale and one viewpoint, those of the attached sheets: a "
-        "floor lamp is about as tall as the game's wardrobe, a table lamp about as tall as "
+        "floor lamp is about as tall as the game's wardrobe, a reading lamp about as tall as "
         "its chair, a candle a little shorter.\n\n"
         "FINAL CHECK\n\n"
         f"- {COLS} x {ROWS} equal square cells, thin black grid, white background, six "
@@ -148,7 +148,7 @@ def prompt(p):
 # Joined into the prompt writer by tool/sprite_prompts_round15.py.
 SHEETS = [SHEET]
 RATIOS = {SHEET: RATIO}
-FIRST_TEXT = ("The lamps indoors asked: a floor lamp, a table lamp and a candle, two drawings "
+FIRST_TEXT = ("The lamps indoors asked: a floor lamp, a reading lamp and a candle, two drawings "
               "each, on one sheet (" + OWNER + "). They light the shaded rooms (APP-UX-037) "
               "and join the everyday places' rooms when the sheet arrives (GEN-088).")
 
@@ -162,7 +162,7 @@ def notes(p):
     return {SHEET: (
         "The game has no lamp that stands indoors, and the rooms indoors lie in shade since "
         "2026-12-10 (" + OWNER + "). Six NEW drawings of one square, all lit: a floor lamp, "
-        "a table lamp and a candle, two of each. Cut to "
+        "a reading lamp and a candle, two of each. Cut to "
         + ", ".join(f"objects/{f}.png" for f in FILES if f) + " (docs/Art.md 12.58).",
         f"a {RATIO} image, {COLS} x {ROWS} equal square cells, the last two empty; attach "
         "FIRST " + ", ".join(f"sprites/{s}.png" for s in TONE_SHEETS) + " (the tone, size "
@@ -189,7 +189,7 @@ def cut_lamps(c):
 
 def cut_all(c):
     """name -> count, for the report of cut_sheets.main."""
-    return {"2026-12-10: the lamps indoors, a floor lamp, a table lamp, a candle":
+    return {"2026-12-10: the lamps indoors, a floor lamp, a reading lamp, a candle":
             cut_lamps(c)}
 
 

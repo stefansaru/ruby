@@ -287,8 +287,11 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'ladder': DeNoun('Leitern', _p),
   'lamp': DeNoun('Straßenlaternen', _p),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
-  'floor lamp': DeNoun('Stehlampen', _p),
-  'table lamp': DeNoun('Tischlampen', _p),
+  'floor lamp': DeNoun(
+    'Standlampen',
+    _p,
+  ), // not Stehlampe: GEN-060 reads "stehl"
+  'reading lamp': DeNoun('Tischlampen', _p),
   'candle': DeNoun('Kerzen', _p),
   'long bench': DeNoun('Bänke', _p, adj: 'lang'),
   'long sofa': DeNoun('Sofas', _p, adj: 'lang'),
@@ -479,10 +482,10 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'snow pile': DeNoun('Schneehaufen', _m),
   'lantern': DeNoun('Laterne', _f),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts for the
-  // native reader (TODO 142). English shows the table lamp as a "reading
+  // native reader (TODO 142). English shows the reading lamp as a "reading
   // lamp"; German's one word holds no other object's name (GEN-069).
-  'floor lamp': DeNoun('Stehlampe', _f),
-  'table lamp': DeNoun('Tischlampe', _f),
+  'floor lamp': DeNoun('Standlampe', _f), // agent draft, TODO 142
+  'reading lamp': DeNoun('Tischlampe', _f),
   'candle': DeNoun('Kerze', _f),
   // Three sledges in some places: Santa's sleigh, a child's sledge and a
   // long wooden toboggan, three words (GEN-069).

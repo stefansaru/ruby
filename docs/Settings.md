@@ -305,7 +305,7 @@ evening for daylight in every room and lamps in the dark ones. The rooms half op
 sky, shaded between the two (`halfOpenRooms`: balconies, terraces, porches, decks, yards,
 squares, markets, the greenhouse), are a list of names read by the view only.
 
-**The lamps indoors: floor lamp, table lamp, candle** (night of 2026-12-10, TODO 328; the
+**The lamps indoors: floor lamp, reading lamp, candle** (night of 2026-12-10, TODO 328; the
 owner that evening: "let's add some indoor lamps objects too, Especially to dark areas";
 drawings docs/Art.md 12.58). Three kinds of one square that block, light kinds of
 `lightKinds`, so GEN-088 lays one in a room with no window and the view lifts the shade
@@ -325,7 +325,7 @@ none. *Why these rooms:* the arrangement audit of the same night named the dark 
 a lamp belongs where somebody sits and reads, a candle where there is no wiring. **Five
 places list none yet:** Home, the cats' Home, the Apartment Building, Grandma's House and
 the Village have used every one of the 36 kind codes (TODO 337). The names: English shows
-the table lamp as a "reading lamp", because nearly every place has a "table" (GEN-069, no
+the reading lamp as a "reading lamp", because nearly every place has a "table" (GEN-069, no
 object's name inside another's); the floor lamp and the candle show their keys; the eight
 other languages are agent drafts for the native readers (TODO 142). No cat sits on any of
 the three (`catCanBeOn`, an agent's reading). The packs are made again for them.

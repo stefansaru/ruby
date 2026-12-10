@@ -105,7 +105,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
     'Farm',
     <String>['Farmyard', 'Fields'],
     <AreaSpec>[
-      // A candle in the Barn, a table lamp in the House (TODO 328, night of
+      // A candle in the Barn, a reading lamp in the House (TODO 328, night of
       // 2026-12-10): their light when they have no window (GEN-088).
       AreaSpec('Barn', 'hzaogrun4', must: 'hogu', grid: 0),
       AreaSpec('Field', 'haofun3', indoor: false, grid: 1, namesGrid: true),
@@ -153,7 +153,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // 2026-12-10): light kinds (`lightKinds`); digits, the letters being
       // all in use.
       KindSpec('4', 'candle', sit: false),
-      KindSpec('5', 'table lamp', sit: false),
+      KindSpec('5', 'reading lamp', sit: false),
     ],
     <String>[],
   ),
@@ -226,7 +226,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // place of the long table, the bread rack in place of the pantry
       // shelf, and a bread oven.
       AreaSpec('Bakery', 'a5hqvxw4', must: 'vx'),
-      // A table lamp in the Bistro and the Bookshop (TODO 328, night of
+      // A reading lamp in the Bistro and the Bookshop (TODO 328, night of
       // 2026-12-10): their light when they have no window (GEN-088).
       AreaSpec('Bistro', 'ahpyvzs', must: 'ay'),
       AreaSpec('Terrace', 'hau0zn', indoor: false),
@@ -274,7 +274,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`). The place's lamp (l) is
       // the street lamp of the Boulevard.
-      KindSpec('s', 'table lamp', sit: false),
+      KindSpec('s', 'reading lamp', sit: false),
     ],
     <String>[],
   ),
@@ -341,7 +341,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       AreaSpec('Cafe Room', 'abdefcg4', must: 'bd', grid: 0),
       // A floor lamp in the Reading Nook, the Hall and the Nap Room (TODO
       // 328, night of 2026-12-10): their light when they have no window
-      // (GEN-088). No table lamp here: its English name, "reading lamp",
+      // (GEN-088). No reading lamp here: its English name, "reading lamp",
       // would share a word with the Reading Nook; no candle among cats.
       AreaSpec('Reading Nook', 'onrsqmg5', must: 'sr', grid: 1),
       AreaSpec('Kitchen', 'abtuve', must: 'uv', grid: 0),
@@ -571,7 +571,7 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   // The lamps indoors (TODO 328, night of 2026-12-10): a lit lamp or candle
   // is hot and has no top to sit on; a floor lamp is a thin pole. An
   // agent's reading, open for the owner.
-  'floor lamp': false, 'table lamp': false, 'candle': false,
+  'floor lamp': false, 'reading lamp': false, 'candle': false,
   // The cart, like the wagon beside it: a cat sits in it (owner,
   // 2026-12-09, the cat table `output/cat_rules/audit_2026-12-09.md`, "yes,
   // do the cat table"); it blocked a cat until then.

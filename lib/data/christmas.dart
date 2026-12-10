@@ -412,7 +412,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // must until the toy counter is drawn (TODO 244). Since it came
       // (input/new26, 2026-12-05) the toy counter is its must, with a toy
       // shelf.
-      // A floor lamp in the Toy Shop, a table lamp in the Chocolate Shop
+      // A floor lamp in the Toy Shop, a reading lamp in the Chocolate Shop
       // (TODO 328, night of 2026-12-10): their light when they have no
       // window (GEN-088); the halls have their trees.
       AreaSpec('Toy Shop', 'taovqpyg', must: 'v'),
@@ -465,7 +465,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): light kinds (`lightKinds`).
       KindSpec('g', 'floor lamp', sit: false),
-      KindSpec('6', 'table lamp', sit: false),
+      KindSpec('6', 'reading lamp', sit: false),
     ],
     <String>[],
     christmas: true,
@@ -548,7 +548,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Slope', 'snjdhk', indoor: false),
       AreaSpec('Ski Lift', 'blnmhpq', must: 'm', indoor: false),
       AreaSpec('Chalet', 'afretuv'),
-      // A table lamp in the Rental Hut (TODO 328, night of 2026-12-10): its
+      // A reading lamp in the Rental Hut (TODO 328, night of 2026-12-10): its
       // light when it has no window (GEN-088); the Chalet has its fire.
       AreaSpec('Rental Hut', 'copwx2', must: 'p'),
       AreaSpec('Sun Terrace', 'ielqyp', indoor: false),
@@ -586,7 +586,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('1', 'big rock', sit: false, shape: Shape.two),
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`).
-      KindSpec('2', 'table lamp', sit: false),
+      KindSpec('2', 'reading lamp', sit: false),
     ],
     <String>[],
     christmas: true,
@@ -751,7 +751,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('First Class', 'ctlshyz', must: 'cy'),
       AreaSpec('Second Class', 'clyz', must: 'cy'),
       AreaSpec('Dining Car', 'ctsgyrbf', must: 'tgr'),
-      // A table lamp in the Sleeper (TODO 328, night of 2026-12-10): its
+      // A reading lamp in the Sleeper (TODO 328, night of 2026-12-10): its
       // light when it has no window (GEN-088); the Dining Car has its tree.
       AreaSpec('Sleeper', 'xlwze', must: 'x'),
       AreaSpec('Luggage Car', 'lvdzan', must: 'lvz'),
@@ -791,7 +791,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('7', 'hay bale', sit: true),
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`), with the Train's code.
-      KindSpec('e', 'table lamp', sit: false),
+      KindSpec('e', 'reading lamp', sit: false),
       ...trainKinds,
     ],
     <String>[],
@@ -810,7 +810,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Frozen Pond', 'deiqfm', must: 'eiq', indoor: false),
       AreaSpec('Snowy Path', 'npbhla', indoor: false),
       AreaSpec('Sledge Hill', 'fdbavxhu', must: 'f', indoor: false),
-      // A table lamp in the Cafe (TODO 328, night of 2026-12-10): its light
+      // A reading lamp in the Cafe (TODO 328, night of 2026-12-10): its light
       // when it has no window (GEN-088).
       AreaSpec('Cafe', 'tckoyjr', must: 'tkoy'),
     ],
@@ -846,7 +846,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('y', 'corner cafe counter', sit: false, shape: Shape.ell),
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`).
-      KindSpec('r', 'table lamp', sit: false),
+      KindSpec('r', 'reading lamp', sit: false),
     ],
     <String>[],
     christmas: true,

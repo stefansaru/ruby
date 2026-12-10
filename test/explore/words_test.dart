@@ -23,6 +23,7 @@
 //       object one can be on (owner, 2026-12-03, problem 54).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
+import 'package:ruby/engine/lang/en/en_gb.dart' show enGrids;
 import 'package:ruby/engine/tier.dart';
 import 'package:ruby/engine/wording.dart';
 
@@ -328,7 +329,10 @@ String _an(String noun, {bool denied = false}) {
     case 'col':
       return (<String>['in column ${t[1]}'], false);
     case 'grid':
-      return (<String>['on the ${t[1].replaceAll('_', ' ')} grid'], false);
+      // The English wording calls Winter City's upper grid the "Old Town"
+      // (enGrids; owner, 2026-12-08).
+      final grid = t[1].replaceAll('_', ' ');
+      return (<String>['on the ${enGrids[grid] ?? grid} grid'], false);
     case 'border':
       return (<String>['on the edge of the grid'], false);
     case 'corner':

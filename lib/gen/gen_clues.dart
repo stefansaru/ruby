@@ -10,6 +10,7 @@ import '../engine/case_text.dart';
 import '../engine/clue.dart';
 import '../engine/exact_solver.dart';
 import '../engine/model.dart';
+import 'gen_check.dart' show pairKey;
 import 'gen_config.dart';
 
 /// A clue family, the tier it first appears in and how often it is drawn.
@@ -495,11 +496,17 @@ List<Candidate>? chooseClues(
   var general = 0;
   var relatives = 0;
 
+  // One fact told from both sides ("She was with Ben", "He was with
+  // Anna") reads as one statement printed twice (GEN-063, 2026-12-11):
+  // the pair's key and who told it first.
+  final pairs = <String, int?>{};
   bool allowed(Candidate x) {
     if (used.contains(note(x))) return false;
     final s = x.clue.subject;
     final k = key(x);
     if (said.containsKey(k) && said[k] != s) return false;
+    final pk = pairKey(x.clue);
+    if (pk != null && pairs.containsKey(pk) && pairs[pk] != s) return false;
     if (s == null) return general < 2;
     if (spoken[s] >= perPerson) return false;
     // Few statements place one person by another (GEN-025). Every suspect
@@ -514,6 +521,8 @@ List<Candidate>? chooseClues(
     chosen.add(x);
     used.add(note(x));
     said[key(x)] = x.clue.subject;
+    final pk = pairKey(x.clue);
+    if (pk != null) pairs[pk] ??= x.clue.subject;
     final s = x.clue.subject;
     if (s == null) {
       general++;
@@ -704,6 +713,17 @@ List<Clue> chooseExtras(CaseDef c, GenConfig cfg, Random rnd) {
     return said.containsKey(key) && said[key] != x.subject;
   }
 
+  // Nor the same fact from the other side (GEN-063, 2026-12-11).
+  final pairs = <String, int?>{};
+  for (final x in c.clues) {
+    final pk = pairKey(x);
+    if (pk != null) pairs[pk] ??= x.subject;
+  }
+  bool mirrored(Clue x) {
+    final pk = pairKey(x);
+    return pk != null && pairs.containsKey(pk) && pairs[pk] != x.subject;
+  }
+
   final out = <Clue>[];
   for (var p = 0; p < c.people.length; p++) {
     if (p == c.silent) continue;
@@ -723,6 +743,7 @@ List<Clue> chooseExtras(CaseDef c, GenConfig cfg, Random rnd) {
               // One statement by another person's place is enough (GEN-025).
               !(x.family.relative && mine.any(isRelative)) &&
               !another(x.clue) &&
+              !mirrored(x.clue) &&
               extraFault(c, x.clue, mine) == null)
             x,
       ];
@@ -738,6 +759,8 @@ List<Clue> chooseExtras(CaseDef c, GenConfig cfg, Random rnd) {
       out.add(pick.clue);
       used.add(clueNotation(c, pick.clue));
       said[statementKey(c, pick.clue)] = p;
+      final pk = pairKey(pick.clue);
+      if (pk != null) pairs[pk] ??= p;
     }
   }
   return out;

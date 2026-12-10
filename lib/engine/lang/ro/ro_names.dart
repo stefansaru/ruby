@@ -162,7 +162,7 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'lamp': RoNoun('p', 'lămpi stradale', 'lămpile stradale'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': RoNoun('p', 'lampadare', 'lampadarele'),
-  'table lamp': RoNoun('p', 'veioze', 'veiozele'),
+  'reading lamp': RoNoun('p', 'veioze', 'veiozele'),
   'candle': RoNoun('p', 'lumânări', 'lumânările'),
   'long bench': RoNoun('p', 'bănci lungi', 'băncile lungi'),
   'long sofa': RoNoun('p', 'canapele lungi', 'canapelele lungi'),
@@ -361,7 +361,7 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   // "veioză" (English "reading lamp"), which holds no other object's name
   // (GEN-069); the street lamp stays the "lampă stradală".
   'floor lamp': RoNoun('n', 'lampadar', 'lampadarul'),
-  'table lamp': RoNoun('f', 'veioză', 'veioza'),
+  'reading lamp': RoNoun('f', 'veioză', 'veioza'),
   'candle': RoNoun('f', 'lumânare', 'lumânarea'),
   'sleigh': RoNoun('f', 'sanie', 'sania'),
   'sledge': RoNoun('f', 'săniuță', 'săniuța'),

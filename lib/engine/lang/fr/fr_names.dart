@@ -289,7 +289,7 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'lamp': FrNoun('lampadaires', _mp),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': FrNoun('lampes sur pied', _fp),
-  'table lamp': FrNoun('lampes de lecture', _fp),
+  'reading lamp': FrNoun('lampes de lecture', _fp),
   'candle': FrNoun('bougies', _fp),
   'long bench': FrNoun('longs bancs', _mp),
   'long sofa': FrNoun('longs canapés', _mp),
@@ -494,7 +494,7 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   // the City and in Paris, and not "lampe de table", which would hold the
   // "table" (GEN-069): a "lampe de lecture", as English "reading lamp".
   'floor lamp': FrNoun('lampe sur pied', _f),
-  'table lamp': FrNoun('lampe de lecture', _f),
+  'reading lamp': FrNoun('lampe de lecture', _f),
   'candle': FrNoun('bougie', _f),
   'sleigh': FrNoun('traîneau', _m),
   'sledge': FrNoun('luge', _f),
