@@ -130,10 +130,13 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Parlour', 'afrxuiq3z'),
       // No office desk with a computer in a North Pole log cabin (room
       // audit, owner 2026-12-05, "Approve all").
-      AreaSpec('Bedroom', 'brcyzh', must: 'b', grid: 1),
+      // A candle in the Bedroom, the Hall and the Pantry (TODO 328, night of
+      // 2026-12-10), the rooms with no fire, tree or lantern: their light
+      // when they have no window (GEN-088).
+      AreaSpec('Bedroom', 'brcyzh9', must: 'b', grid: 1),
       AreaSpec('Kitchen', 'ctsodw5j', must: 'owj', grid: 0),
-      AreaSpec('Hall', 'rxhz2v8'),
-      AreaSpec('Pantry', 's41yek', must: 'sek', grid: 0),
+      AreaSpec('Hall', 'rxhz2v89'),
+      AreaSpec('Pantry', 's41yek9', must: 'sek', grid: 0),
       AreaSpec('Porch', 'cnlv50', indoor: false, grid: 0),
       AreaSpec('Snowy Yard', 'nlgp0m67', indoor: false, grid: 0),
     ],
@@ -176,6 +179,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // owner, "Approve all"; the sheets "Cut all"):
       // the Pantry's larder shelves in place of the kitchen corner counter.
       KindSpec('4', 'larder shelves', sit: false, shape: Shape.two),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`), on the place's last free
+      // code.
+      KindSpec('9', 'candle', sit: false),
     ],
     <String>[],
     christmas: true,
@@ -185,13 +192,16 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     'Workshop',
     <String>['Toy Floor', 'Packing Floor'],
     <AreaSpec>[
-      AreaSpec('Toy Bench', 'wukbo3', must: 'w', grid: 0),
-      AreaSpec('Paint Room', 'ubjwo34', must: 'j', grid: 0),
-      AreaSpec('Wrapping Room', 'tukrpbo6', must: '6', grid: 1),
-      AreaSpec('Store Room', 'skqyhm'),
+      // A candle in every workroom (TODO 328, night of 2026-12-10; the
+      // Break Room has its fire and its tree): their light when they have
+      // no window (GEN-088).
+      AreaSpec('Toy Bench', 'wukbo37', must: 'w', grid: 0),
+      AreaSpec('Paint Room', 'ubjwo347', must: 'j', grid: 0),
+      AreaSpec('Wrapping Room', 'tukrpbo67', must: '6', grid: 1),
+      AreaSpec('Store Room', 'skqyhm7'),
       // The mail sacks in place of Santa's toy sack (room audit, owner
       // 2026-12-05, "Approve all").
-      AreaSpec('Mail Room', 'dcb25o1', must: '2', grid: 1),
+      AreaSpec('Mail Room', 'dcb25o17', must: '2', grid: 1),
       AreaSpec('Break Room', 'acrxflbeiz'),
       AreaSpec('Loading Bay', 'gqn0yvk', must: 'g0q', indoor: false, grid: 1),
     ],
@@ -236,6 +246,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // owner, "Approve all"; the sheets "Cut all"):
       // the Wrapping Room's must.
       KindSpec('6', 'wrapping table', sit: false, shape: Shape.two),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`).
+      KindSpec('7', 'candle', sit: false),
     ],
     <String>[],
     christmas: true,
@@ -257,7 +270,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // No shop rail of coats in the Tack Room (room audit, owner
       // 2026-12-05); the saddle rack its must since its drawing came the
       // same day (input/new26).
-      AreaSpec('Tack Room', 'uqbvw0', must: '0', animals: true),
+      // A candle in the Tack Room (TODO 328, night of 2026-12-10): its light
+      // when it has no window (GEN-088); none in the hay.
+      AreaSpec('Tack Room', 'uqbvw01', must: '0', animals: true),
       AreaSpec('Sleigh Shed', 'gqapjku', must: 'g', animals: true),
       AreaSpec(
         'Paddock',
@@ -305,6 +320,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // owner, "Approve all"; the sheets "Cut all"):
       // the Tack Room's must.
       KindSpec('0', 'saddle rack', sit: false),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`).
+      KindSpec('1', 'candle', sit: false),
     ],
     <String>[],
     christmas: true,
@@ -394,14 +412,17 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // must until the toy counter is drawn (TODO 244). Since it came
       // (input/new26, 2026-12-05) the toy counter is its must, with a toy
       // shelf.
-      AreaSpec('Toy Shop', 'taovqpy', must: 'v'),
+      // A floor lamp in the Toy Shop, a table lamp in the Chocolate Shop
+      // (TODO 328, night of 2026-12-10): their light when they have no
+      // window (GEN-088); the halls have their trees.
+      AreaSpec('Toy Shop', 'taovqpyg', must: 'v'),
       // No old stove, museum case or bread counter in the Chocolate Shop
       // (owner, 2026-12-05, problems 82 to 84): the service counter (its
       // must), stools and a long rug, all drawn, until the shop's own
       // drawings come (praline counter, sweet-jar shelf, chocolate
       // fountain; docs/Settings.md). They came the same day (input/new26):
       // the praline counter is its must.
-      AreaSpec('Chocolate Shop', 'theoz0p45', must: 'z'),
+      AreaSpec('Chocolate Shop', 'theoz0p456', must: 'z'),
       AreaSpec('Snowy Park', 'nibjkw1', indoor: false),
       AreaSpec('Carol Hall', 'hrfkp2', must: 'k'),
     ],
@@ -441,6 +462,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('z', 'praline counter', sit: false, shape: Shape.two),
       KindSpec('4', 'sweet jar shelf', sit: false),
       KindSpec('5', 'chocolate fountain', sit: false),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): light kinds (`lightKinds`).
+      KindSpec('g', 'floor lamp', sit: false),
+      KindSpec('6', 'table lamp', sit: false),
     ],
     <String>[],
     christmas: true,
@@ -463,7 +488,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // audit, owner 2026-12-05).
       AreaSpec('Coffee House', 'diovw01z3', must: 'dw'),
       AreaSpec('Rooftop Garden', 'nbfgy0q', indoor: false),
-      AreaSpec('Station Hall', 'r25qh4'),
+      // A floor lamp in the Station Hall (TODO 328, night of 2026-12-10):
+      // its light when it has no window (GEN-088).
+      AreaSpec('Station Hall', 'r25qh46'),
     ],
     <KindSpec>[
       KindSpec('s', 'sledge', sit: true),
@@ -506,6 +533,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('w', 'coffee bar', sit: false, shape: Shape.two),
       KindSpec('z', 'coffee sacks', sit: true),
       KindSpec('3', 'cake stand', sit: false),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`).
+      KindSpec('6', 'floor lamp', sit: false),
     ],
     <String>[],
     christmas: true,
@@ -518,7 +548,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Slope', 'snjdhk', indoor: false),
       AreaSpec('Ski Lift', 'blnmhpq', must: 'm', indoor: false),
       AreaSpec('Chalet', 'afretuv'),
-      AreaSpec('Rental Hut', 'copwx', must: 'p'),
+      // A table lamp in the Rental Hut (TODO 328, night of 2026-12-10): its
+      // light when it has no window (GEN-088); the Chalet has its fire.
+      AreaSpec('Rental Hut', 'copwx2', must: 'p'),
       AreaSpec('Sun Terrace', 'ielqyp', indoor: false),
       AreaSpec('Pine Forest', 'gnjkzd', must: 'j', indoor: false),
       AreaSpec('Summit', 'nlb01qd', indoor: false, grid: 0),
@@ -552,6 +584,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('z', 'log pile', sit: false, shape: Shape.three),
       KindSpec('0', 'rock', sit: false),
       KindSpec('1', 'big rock', sit: false, shape: Shape.two),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`).
+      KindSpec('2', 'table lamp', sit: false),
     ],
     <String>[],
     christmas: true,
@@ -716,7 +751,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('First Class', 'ctlshyz', must: 'cy'),
       AreaSpec('Second Class', 'clyz', must: 'cy'),
       AreaSpec('Dining Car', 'ctsgyrbf', must: 'tgr'),
-      AreaSpec('Sleeper', 'xlwz', must: 'x'),
+      // A table lamp in the Sleeper (TODO 328, night of 2026-12-10): its
+      // light when it has no window (GEN-088); the Dining Car has its tree.
+      AreaSpec('Sleeper', 'xlwze', must: 'x'),
       AreaSpec('Luggage Car', 'lvdzan', must: 'lvz'),
       // The outside of the train (GEN-092, night of 2026-12-10): a snowy
       // platform, the pine wood, a frozen shore and a snowy field ("Field"), bands
@@ -752,6 +789,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('5', 'reeds', sit: false, shape: Shape.ell),
       KindSpec('6', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('7', 'hay bale', sit: true),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`), with the Train's code.
+      KindSpec('e', 'table lamp', sit: false),
       ...trainKinds,
     ],
     <String>[],
@@ -770,7 +810,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Frozen Pond', 'deiqfm', must: 'eiq', indoor: false),
       AreaSpec('Snowy Path', 'npbhla', indoor: false),
       AreaSpec('Sledge Hill', 'fdbavxhu', must: 'f', indoor: false),
-      AreaSpec('Cafe', 'tckoyj', must: 'tkoy'),
+      // A table lamp in the Cafe (TODO 328, night of 2026-12-10): its light
+      // when it has no window (GEN-088).
+      AreaSpec('Cafe', 'tckoyjr', must: 'tkoy'),
     ],
     <KindSpec>[
       KindSpec('n', 'bench', sit: true),
@@ -802,6 +844,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // owner, "Approve all"; the sheets "Cut all"):
       // the Cafe's counter in place of the kitchen corner counter.
       KindSpec('y', 'corner cafe counter', sit: false, shape: Shape.ell),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`).
+      KindSpec('r', 'table lamp', sit: false),
     ],
     <String>[],
     christmas: true,
@@ -812,7 +857,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <String>['Ground Floor', 'First Floor'],
     <AreaSpec>[
       AreaSpec('Classroom', 'dceobkjq', must: 'dkj', grid: 1),
-      AreaSpec('Library', 'dctogjq', must: 'oq', grid: 1),
+      // A floor lamp in the Library (TODO 328, night of 2026-12-10): its
+      // light when it has no window (GEN-088); the Classroom and the Hall
+      // have their trees.
+      AreaSpec('Library', 'dctogjq0', must: 'oq', grid: 1),
       AreaSpec('Gym', 'mbvps', must: 'mv', grid: 0),
       AreaSpec('Hall', 'cteobrapqw'),
       AreaSpec('Canteen', 'ctlbup', must: 'tlu', grid: 0),
@@ -848,6 +896,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // owner, "Approve all"; the sheets "Cut all"):
       // the Canteen's must in place of the bakery counter.
       KindSpec('u', 'serving counter', sit: false, shape: Shape.two),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`); a digit, the letters
+      // being all in use.
+      KindSpec('0', 'floor lamp', sit: false),
     ],
     <String>[],
     christmas: true,

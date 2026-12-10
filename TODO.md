@@ -693,6 +693,14 @@ subagents in parallel.
     2100 meanwhile (`test/architecture_test.dart`, the `known` bound). Split it into the
     pictures (`class Pictures`), the pages and the command line, each under 2000, with the
     output byte for byte the same (compare one book's PDF before and after).
+337. [ ] **The lamps in the five full places (agent, night of 2026-12-10, from 328):** Home,
+    the cats' Home, the Apartment Building, Grandma's House and the Village have used every
+    one of the 36 kind codes (a kind's code is one character, `KindSpec.code`), so their
+    dark rooms (Living Room, Bedroom, Hall, Landing, Stairwell, Cellar, Post Office, Bakery)
+    list no floor lamp, table lamp or candle yet. Either the code alphabet grows (capital
+    letters: the case text takes any character but `.`, docs/Levels.md; a decision for the
+    owner), or a kind leaves each of those places to free a code. Then the rooms list a
+    light and the packs are made again.
 
 ## Parked (do not start without an owner ruling)
 

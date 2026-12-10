@@ -287,6 +287,10 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'kitchen worktop': FrNoun('plans de travail', _mp),
   'ladder': FrNoun('échelles', _fp),
   'lamp': FrNoun('lampadaires', _mp),
+  // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
+  'floor lamp': FrNoun('lampes sur pied', _fp),
+  'table lamp': FrNoun('lampes de lecture', _fp),
+  'candle': FrNoun('bougies', _fp),
   'long bench': FrNoun('longs bancs', _mp),
   'long sofa': FrNoun('longs canapés', _mp),
   'long table': FrNoun('longues tables', _fp),
@@ -485,6 +489,13 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'fir tree': FrNoun('sapin', _m),
   'snow pile': FrNoun('tas de neige', _m),
   'lantern': FrNoun('lanterne', _f),
+  // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts for the
+  // native reader (TODO 142). Not "lampadaire", the street lamp's name in
+  // the City and in Paris, and not "lampe de table", which would hold the
+  // "table" (GEN-069): a "lampe de lecture", as English "reading lamp".
+  'floor lamp': FrNoun('lampe sur pied', _f),
+  'table lamp': FrNoun('lampe de lecture', _f),
+  'candle': FrNoun('bougie', _f),
   'sleigh': FrNoun('traîneau', _m),
   'sledge': FrNoun('luge', _f),
   'workbench': FrNoun('établi', _m),

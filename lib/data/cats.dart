@@ -105,10 +105,12 @@ const List<SettingDef> catPlaces = <SettingDef>[
     'Farm',
     <String>['Farmyard', 'Fields'],
     <AreaSpec>[
-      AreaSpec('Barn', 'hzaogrun', must: 'hogu', grid: 0),
+      // A candle in the Barn, a table lamp in the House (TODO 328, night of
+      // 2026-12-10): their light when they have no window (GEN-088).
+      AreaSpec('Barn', 'hzaogrun4', must: 'hogu', grid: 0),
       AreaSpec('Field', 'haofun3', indoor: false, grid: 1, namesGrid: true),
       AreaSpec('Yard', 'hagfiun3', indoor: false, grid: 0, namesGrid: true),
-      AreaSpec('House', 'ctblswq012', grid: 0),
+      AreaSpec('House', 'ctblswq0125', grid: 0),
       AreaSpec('Pond', 'kdjmve', indoor: false, grid: 1),
       AreaSpec('Orchard', 'hfprnxy3', must: 'x', indoor: false, grid: 1),
     ],
@@ -147,6 +149,11 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // Owner, 2026-12-03: "Add the hedge there" (GEN-046: the fence lies
       // only across, the hedge makes the upright and cornered runs).
       KindSpec('3', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): light kinds (`lightKinds`); digits, the letters being
+      // all in use.
+      KindSpec('4', 'candle', sit: false),
+      KindSpec('5', 'table lamp', sit: false),
     ],
     <String>[],
   ),
@@ -219,11 +226,13 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // place of the long table, the bread rack in place of the pantry
       // shelf, and a bread oven.
       AreaSpec('Bakery', 'a5hqvxw4', must: 'vx'),
-      AreaSpec('Bistro', 'ahpyvz', must: 'ay'),
+      // A table lamp in the Bistro and the Bookshop (TODO 328, night of
+      // 2026-12-10): their light when they have no window (GEN-088).
+      AreaSpec('Bistro', 'ahpyvzs', must: 'ay'),
       AreaSpec('Terrace', 'hau0zn', indoor: false),
       AreaSpec('Kiosk Corner', 'kbino1', must: 'k', indoor: false),
       AreaSpec('Plaza', 'fbenz1', indoor: false),
-      AreaSpec('Bookshop', 'drg2j36', must: '2d'),
+      AreaSpec('Bookshop', 'drg2j36s', must: '2d'),
     ],
     <KindSpec>[
       KindSpec('c', 'car', sit: true, shape: Shape.two),
@@ -262,6 +271,10 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('4', 'bread oven', sit: false),
       KindSpec('5', 'bread rack', sit: false),
       KindSpec('6', 'shop counter', sit: false, shape: Shape.two),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`). The place's lamp (l) is
+      // the street lamp of the Boulevard.
+      KindSpec('s', 'table lamp', sit: false),
     ],
     <String>[],
   ),
@@ -326,12 +339,16 @@ const List<SettingDef> catPlaces = <SettingDef>[
     <String>['Downstairs', 'Upstairs'],
     <AreaSpec>[
       AreaSpec('Cafe Room', 'abdefcg4', must: 'bd', grid: 0),
-      AreaSpec('Reading Nook', 'onrsqmg', must: 'sr', grid: 1),
+      // A floor lamp in the Reading Nook, the Hall and the Nap Room (TODO
+      // 328, night of 2026-12-10): their light when they have no window
+      // (GEN-088). No table lamp here: its English name, "reading lamp",
+      // would share a word with the Reading Nook; no candle among cats.
+      AreaSpec('Reading Nook', 'onrsqmg5', must: 'sr', grid: 1),
       AreaSpec('Kitchen', 'abtuve', must: 'uv', grid: 0),
-      AreaSpec('Hall', 'nwxymri'),
+      AreaSpec('Hall', 'nwxymri5'),
       AreaSpec('Garden', 'zw01y23', must: 'w013', indoor: false, grid: 0),
       // Out of `awaitedAreas` with its cat bed (2026-12-03).
-      AreaSpec('Nap Room', 'nopqmjg', must: 'j', grid: 1),
+      AreaSpec('Nap Room', 'nopqmjg5', must: 'j', grid: 1),
       // Out of `awaitedAreas` with its cat tree (2026-12-03).
       AreaSpec('Play Room', 'mhijlk', must: 'k', grid: 1),
     ],
@@ -371,6 +388,10 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
       // owner, "Approve all"; the sheets "Cut all").
       KindSpec('4', 'corner cafe counter', sit: false, shape: Shape.ell),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`); a digit, the letters
+      // being all in use.
+      KindSpec('5', 'floor lamp', sit: false),
     ],
     <String>[],
   ),
@@ -382,7 +403,9 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // The Fire Escape until problem 108 (owner, 2026-12-05: "Balcony
       // everywhere"); the same objects and the same metal floor.
       AreaSpec('Balcony', 'bfegh', indoor: false, grid: 0),
-      AreaSpec('Attic', 'ijlmnko', grid: 0),
+      // A candle in the Attic (TODO 328, night of 2026-12-10): its light
+      // when it has no window (GEN-088).
+      AreaSpec('Attic', 'ijlmnko0', grid: 0),
       AreaSpec('Alley', 'pjqregk', indoor: false, grid: 1),
       // A long table in place of the museum display case (owner,
       // 2026-12-05, problem 85, "Out now + toy counter") until the pastry
@@ -428,6 +451,10 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // With the letters of the long table and the shelf they replaced.
       KindSpec('x', 'pastry case', sit: false, shape: Shape.two),
       KindSpec('u', 'bread rack', sit: false),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`); a digit, the letters
+      // being all in use.
+      KindSpec('0', 'candle', sit: false),
     ],
     <String>[],
   ),
@@ -541,6 +568,10 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   // The Ship's anchor winch (2026-12-04): iron and chain, nothing to curl
   // up on.
   'anchor winch': false,
+  // The lamps indoors (TODO 328, night of 2026-12-10): a lit lamp or candle
+  // is hot and has no top to sit on; a floor lamp is a thin pole. An
+  // agent's reading, open for the owner.
+  'floor lamp': false, 'table lamp': false, 'candle': false,
   // The cart, like the wagon beside it: a cat sits in it (owner,
   // 2026-12-09, the cat table `output/cat_rules/audit_2026-12-09.md`, "yes,
   // do the cat table"); it blocked a cat until then.

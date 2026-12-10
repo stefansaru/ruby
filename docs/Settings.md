@@ -305,6 +305,31 @@ evening for daylight in every room and lamps in the dark ones. The rooms half op
 sky, shaded between the two (`halfOpenRooms`: balconies, terraces, porches, decks, yards,
 squares, markets, the greenhouse), are a list of names read by the view only.
 
+**The lamps indoors: floor lamp, table lamp, candle** (night of 2026-12-10, TODO 328; the
+owner that evening: "let's add some indoor lamps objects too, Especially to dark areas";
+drawings docs/Art.md 12.58). Three kinds of one square that block, light kinds of
+`lightKinds`, so GEN-088 lays one in a room with no window and the view lifts the shade
+round it. Each room lists one of them at most, and only a room with no light of its own
+(no lamp, lantern, fireplace, stove or fir tree): the **floor lamp** in living rooms,
+lobbies, libraries, halls, shops and offices (School Classroom, Library, Hall; Hotel Lobby,
+Attic; Museum Hall, Gift Shop; City Shop, Bank; Cat Cafe Reading Nook, Hall, Nap Room;
+Winter Town Toy Shop; Winter City Station Hall; Christmas School Library); the **table
+lamp**, a lamp on a small side table, in bedrooms, cafes, bistros and hotel rooms (the
+Cafes of the Beach, Park, City, Museum and Winter Park; Farm House; Ship Cabin; Hotel Suite;
+both Sleepers; Paris Bistro, Bookshop; Winter Town Chocolate Shop; Ski Rental Hut); the
+**candle** in cabins, caves, barns, attics and the Christmas rooms with no lantern or fire
+(Forest Cabin, Cave; Farm Barn; Rooftops Attic; Hotel Bar; Train Dining Car; Cabin Bedroom,
+Hall, Pantry; the Workshop's five workrooms; Stable Tack Room). Kitchens, bathrooms,
+garages, gyms, canteens, galleys, holds, engines, luggage cars, sheds, stalls and lofts get
+none. *Why these rooms:* the arrangement audit of the same night named the dark rooms;
+a lamp belongs where somebody sits and reads, a candle where there is no wiring. **Five
+places list none yet:** Home, the cats' Home, the Apartment Building, Grandma's House and
+the Village have used every one of the 36 kind codes (TODO 337). The names: English shows
+the table lamp as a "reading lamp", because nearly every place has a "table" (GEN-069, no
+object's name inside another's); the floor lamp and the candle show their keys; the eight
+other languages are agent drafts for the native readers (TODO 142). No cat sits on any of
+the three (`catCanBeOn`, an agent's reading). The packs are made again for them.
+
 **A pier touches water** (GEN-051, 2026-12-02). A room named Pier, Jetty, Boat House, Dock
 or Quay (`pierRooms` in `lib/data/settings.dart`) shares a wall with a water room (`waterRooms`:
 Sea, Lake, Pond, Pool, River, Canal, Spring, Frozen Pond, Open Ice) on its own grid, at

@@ -117,6 +117,12 @@ const Map<String, String> enObjects = <String, String>{
   // pack yet).
   'mat': 'gym mat',
   'lamp': 'street lamp',
+  // The lamps indoors (TODO 328, night of 2026-12-10; docs/Art.md 12.58):
+  // the table lamp, a lamp on a small side table, is a "reading lamp" so
+  // that its name holds no other object's name: nearly every place has a
+  // "table" (GEN-069). The floor lamp and the candle show their keys.
+  // Proposed copy.
+  'table lamp': 'reading lamp',
 };
 
 /// Areas (`NameKind.area`) whose name is not their key (problem 80;

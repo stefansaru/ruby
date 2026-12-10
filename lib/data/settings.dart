@@ -393,14 +393,25 @@ WindowWall? windowWall(
 /// also emit light"); a campfire is not one (ruled the same evening). The
 /// view lifts the shade round one (APP-UX-037, `lib/widgets/grid_light.dart`)
 /// and the generator sets one in a room indoors that gets no window
-/// (GEN-088). The floor lamp, the table lamp and the candle join when their
-/// drawings exist (TODO 328).
+/// (GEN-088). The floor lamp, the table lamp and the candle joined on the
+/// night of 2026-12-10, when their drawings came (docs/Art.md 12.58; owner,
+/// that evening: "let's add some indoor lamps objects too, Especially to
+/// dark areas"; TODO 328): the floor lamp for living rooms, lobbies,
+/// libraries, halls, shops and offices, the table lamp for bedrooms, cafes,
+/// bistros and hotel rooms, the candle for cabins, caves, barns, attics and
+/// the Christmas rooms with no lantern or fireplace. Each one square, it
+/// blocks (`sit: false`). A room lists one of them at most, and only where
+/// it has no light; five places (home, home_cat, flats, grandma, village)
+/// have no kind code free and list none yet.
 const Set<String> lightKinds = <String>{
   'lamp',
   'lantern',
   'fireplace',
   'stove',
   'fir tree',
+  'floor lamp',
+  'table lamp',
+  'candle',
 };
 
 /// How many windows a room indoors gets (GEN-087; owner, 2026-12-10,
@@ -800,7 +811,9 @@ const List<SettingDef> settings = <SettingDef>[
       // coil and the barrel drawn for the Ship (room audit, owner
       // 2026-12-05, "Approve all").
       AreaSpec('Pier', '01lhf3', indoor: false),
-      AreaSpec('Cafe', 'ctno2h', must: 'ton2'),
+      // A table lamp on the Cafe's side table (TODO 328, night of
+      // 2026-12-10): the Cafe's light when it has no window (GEN-088).
+      AreaSpec('Cafe', 'ctno2hr', must: 'ton2'),
       AreaSpec('Dunes', 'wpkfiyz', must: 'y', indoor: false),
       AreaSpec('Rocks', 'kwixg', must: 'kx', indoor: false),
     ],
@@ -839,6 +852,9 @@ const List<SettingDef> settings = <SettingDef>[
       // deckchair on the Sand and the Pier.
       KindSpec('2', 'corner cafe counter', sit: false, shape: Shape.ell),
       KindSpec('3', 'deckchair', sit: true),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`).
+      KindSpec('r', 'table lamp', sit: false),
     ],
     <String>[
       'Sandcastle',
@@ -863,9 +879,11 @@ const List<SettingDef> settings = <SettingDef>[
       AreaSpec('Clearing', 'lkufgpn', indoor: false),
       AreaSpec('Pines', 'lkgnfe', must: 'e', indoor: false),
       AreaSpec('Lake', 'bkaijsq', indoor: false),
-      AreaSpec('Cabin', 'ctrdomw'),
+      // A candle in the Cabin and the Cave (TODO 328, night of 2026-12-10):
+      // their light when they have no window (GEN-088).
+      AreaSpec('Cabin', 'ctrdomwh'),
       AreaSpec('Path', 'lkufng', indoor: false),
-      AreaSpec('Cave', 'klgvxy', must: 'kv'),
+      AreaSpec('Cave', 'klgvxyh', must: 'kv'),
     ],
     <KindSpec>[
       KindSpec('u', 'bush', sit: false),
@@ -893,6 +911,9 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('x', 'campfire', sit: false),
       // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
       KindSpec('y', 'stalagmites', sit: false, shape: Shape.two),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`).
+      KindSpec('h', 'candle', sit: false),
     ],
     <String>[
       'Acorn',
@@ -922,12 +943,15 @@ const List<SettingDef> settings = <SettingDef>[
       // display case in the Shop (owner, 2026-12-05, problem 85, "Out now
       // + toy counter": the display case stays in museum rooms only); it
       // keeps three long kinds.
-      AreaSpec('Shop', 'stbdq', must: 'sd'),
-      AreaSpec('Cafe', 'tckxoj', must: 'tokx'),
+      // A floor lamp in the Shop and the Bank, a table lamp in the Cafe
+      // (TODO 328, night of 2026-12-10): their light when they have no
+      // window (GEN-088).
+      AreaSpec('Shop', 'stbdqr', must: 'sd'),
+      AreaSpec('Cafe', 'tckxojv', must: 'tokx'),
       AreaSpec('Square', 'nmeihlwju', indoor: false),
       // The reception desk left the Bank for the teller counter (owner,
       // 2026-12-05, "Remove the desk").
-      AreaSpec('Bank', 'tclgyz', must: 'y'),
+      AreaSpec('Bank', 'tclgyzr', must: 'y'),
       AreaSpec('Park', 'neimhlwpf', must: 'ehw', indoor: false),
     ],
     <KindSpec>[
@@ -961,6 +985,11 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('x', 'corner cafe counter', sit: false, shape: Shape.ell),
       KindSpec('y', 'bank teller counter', sit: false, shape: Shape.two),
       KindSpec('z', 'safe', sit: false),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): light kinds (`lightKinds`). The place's lamp (m) is
+      // the street lamp outdoors.
+      KindSpec('r', 'floor lamp', sit: false),
+      KindSpec('v', 'table lamp', sit: false),
     ],
     <String>[
       'Taxi',
@@ -982,10 +1011,12 @@ const List<SettingDef> settings = <SettingDef>[
     'Farm',
     <String>['Farmyard', 'Fields'],
     <AreaSpec>[
-      AreaSpec('Barn', 'haogrun', must: 'hogu', grid: 0),
+      // A candle in the Barn, a table lamp in the House (TODO 328, night of
+      // 2026-12-10): their light when they have no window (GEN-088).
+      AreaSpec('Barn', 'haogrun0', must: 'hogu', grid: 0),
       AreaSpec('Field', 'haofnuz', indoor: false, grid: 1, namesGrid: true),
       AreaSpec('Yard', 'aghfuinz', indoor: false, grid: 0, namesGrid: true),
-      AreaSpec('House', 'ctblwqs', grid: 0),
+      AreaSpec('House', 'ctblwqs1', grid: 0),
       AreaSpec('Pond', 'kdjmve', indoor: false, grid: 1),
       AreaSpec('Orchard', 'hfrnpxyz', must: 'x', indoor: false, grid: 1),
     ],
@@ -1018,6 +1049,11 @@ const List<SettingDef> settings = <SettingDef>[
       // Owner, 2026-12-03: "Add the hedge there" (GEN-046: the fence lies
       // only across, the hedge makes the upright and cornered runs).
       KindSpec('z', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): light kinds (`lightKinds`); digits, the letters being
+      // all in use.
+      KindSpec('0', 'candle', sit: false),
+      KindSpec('1', 'table lamp', sit: false),
     ],
     <String>[
       'Scarecrow',
@@ -1039,10 +1075,13 @@ const List<SettingDef> settings = <SettingDef>[
     'School',
     <String>['Ground Floor', 'First Floor'],
     <AreaSpec>[
-      AreaSpec('Classroom', 'dcojkbq', must: 'djk', grid: 1),
-      AreaSpec('Library', 'tcdojgq', must: 'oq', grid: 1),
+      // A floor lamp in the Classroom, the Library and the Hall (TODO 328,
+      // night of 2026-12-10): their light when they have no window
+      // (GEN-088).
+      AreaSpec('Classroom', 'dcojkbqu', must: 'djk', grid: 1),
+      AreaSpec('Library', 'tcdojgqu', must: 'oq', grid: 1),
       AreaSpec('Gym', 'mbpvs', must: 'mv', grid: 0),
-      AreaSpec('Hall', 'ctbarpoq'),
+      AreaSpec('Hall', 'ctbarpoqu'),
       AreaSpec('Canteen', 'tclxpb', must: 'tlx', grid: 0),
       AreaSpec('Yard', 'neihbfwv', indoor: false, grid: 0),
     ],
@@ -1073,6 +1112,9 @@ const List<SettingDef> settings = <SettingDef>[
       // owner, "Approve all"; the sheets "Cut all"):
       // the Canteen's must in place of the bakery counter.
       KindSpec('x', 'serving counter', sit: false, shape: Shape.two),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`).
+      KindSpec('u', 'floor lamp', sit: false),
     ],
     <String>[
       'Blackboard',
@@ -1114,8 +1156,11 @@ const List<SettingDef> settings = <SettingDef>[
       // makes less sense for a train").
       AreaSpec('First Class', 'ctlhyz', must: 'cy'),
       AreaSpec('Second Class', 'clyz', must: 'cy'),
-      AreaSpec('Dining Car', 'ctgyrbf', must: 'tgr'),
-      AreaSpec('Sleeper', 'xlwz', must: 'x'),
+      // A candle on the Dining Car's tables, a table lamp in the Sleeper
+      // (TODO 328, night of 2026-12-10): their light when they have no
+      // window (GEN-088).
+      AreaSpec('Dining Car', 'ctgyrbfk', must: 'tgr'),
+      AreaSpec('Sleeper', 'xlwze', must: 'x'),
       AreaSpec('Luggage Car', 'ldzan', must: 'lz'),
       // The outside of the train (GEN-092, night of 2026-12-10; owner: "long
       // rectangular 'train cars' that start with the engine, and outside
@@ -1143,6 +1188,11 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('v', 'rock', sit: false),
       KindSpec('d', 'ladder', sit: false, shape: Shape.three),
       KindSpec('h', 'clothes rack', sit: false, shape: Shape.two),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): light kinds (`lightKinds`). The place's lamp (j) is
+      // the street lamp of the Platform.
+      KindSpec('e', 'table lamp', sit: false),
+      KindSpec('k', 'candle', sit: false),
       ...trainKinds,
     ],
     <String>[
@@ -1178,7 +1228,9 @@ const List<SettingDef> settings = <SettingDef>[
       // (input/new26), and the ship's wheel as the Bridge's must.
       AreaSpec('Deck', 'lknhpay', indoor: false, grid: 0),
       AreaSpec('Bridge', 'ctsnhx', must: 'x', grid: 0),
-      AreaSpec('Cabin', 'brctwsd', must: 'b', grid: 1),
+      // A table lamp in the Cabin (TODO 328, night of 2026-12-10): its light
+      // when it has no window (GEN-088).
+      AreaSpec('Cabin', 'brctwsdo', must: 'b', grid: 1),
       AreaSpec('Galley', 'tlceghi', must: 'ei', grid: 1),
       AreaSpec('Hold', 'klfjm', must: 'kl', grid: 1),
       AreaSpec('Bow', 'lnhpay', indoor: false, grid: 0),
@@ -1212,6 +1264,9 @@ const List<SettingDef> settings = <SettingDef>[
       // the Bridge's wheel (its must) and a deckchair on the open decks.
       KindSpec('x', 'ship wheel', sit: false),
       KindSpec('y', 'deckchair', sit: true),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`).
+      KindSpec('o', 'table lamp', sit: false),
     ],
     <String>[
       'Anchor',
@@ -1298,12 +1353,15 @@ const List<SettingDef> settings = <SettingDef>[
     'Hotel',
     <String>['Ground Floor', 'First Floor'],
     <AreaSpec>[
-      AreaSpec('Lobby', 'opcflja3', grid: 0),
-      AreaSpec('Suite', 'bcpwqa', must: 'b', grid: 1),
-      AreaSpec('Attic', 'bctwoa', must: 'b', grid: 1),
+      // A floor lamp in the Lobby and the Attic, a table lamp in the Suite,
+      // a candle on the Bar's tables (TODO 328, night of 2026-12-10): their
+      // light when they have no window (GEN-088).
+      AreaSpec('Lobby', 'opcflja3d', grid: 0),
+      AreaSpec('Suite', 'bcpwqak', must: 'b', grid: 1),
+      AreaSpec('Attic', 'bctwoad', must: 'b', grid: 1),
       // The bar counter in place of the bakery counter and the kitchen L
       // (room audit, owner 2026-12-05, "Approve all").
-      AreaSpec('Bar', 'cto4ljm', must: '4'),
+      AreaSpec('Bar', 'cto4ljm5', must: '4'),
       AreaSpec('Pool', 'svuz2', must: 'svu', indoor: false, grid: 0),
       AreaSpec('Kitchen', 'tcrnx0', must: 'r0', grid: 0),
       AreaSpec('Garden', 'epchygi1', must: 'e1phy', indoor: false, grid: 0),
@@ -1341,6 +1399,11 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('3', 'reception desk', sit: false, shape: Shape.two),
       // Drawn for the Dining Car; in the Bar since 2026-12-05.
       KindSpec('4', 'bar counter', sit: false, shape: Shape.two),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): light kinds (`lightKinds`).
+      KindSpec('d', 'floor lamp', sit: false),
+      KindSpec('k', 'table lamp', sit: false),
+      KindSpec('5', 'candle', sit: false),
     ],
     <String>[
       'Room Key',
@@ -1367,7 +1430,9 @@ const List<SettingDef> settings = <SettingDef>[
       AreaSpec('Pond', 'bdiqvx', indoor: false),
       AreaSpec('Path', 'nuhlam', indoor: false),
       AreaSpec('Rose Garden', 'fnhmljy', must: 'y', indoor: false),
-      AreaSpec('Cafe', 'tckzoj', must: 'tokz'),
+      // A table lamp in the Cafe (TODO 328, night of 2026-12-10): its light
+      // when it has no window (GEN-088).
+      AreaSpec('Cafe', 'tckzojr', must: 'tokz'),
     ],
     <KindSpec>[
       KindSpec('n', 'bench', sit: true),
@@ -1398,6 +1463,9 @@ const List<SettingDef> settings = <SettingDef>[
       // owner, "Approve all"; the sheets "Cut all"):
       // the Cafe's counter in place of the kitchen corner counter.
       KindSpec('z', 'corner cafe counter', sit: false, shape: Shape.ell),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): a light kind (`lightKinds`).
+      KindSpec('r', 'table lamp', sit: false),
     ],
     <String>[
       'Picnic',
@@ -1419,11 +1487,15 @@ const List<SettingDef> settings = <SettingDef>[
     'Museum',
     <String>['Ground Floor', 'First Floor'],
     <AreaSpec>[
-      AreaSpec('Hall', 'uplead'),
+      // A floor lamp in the Hall and the Gift Shop, a table lamp in the Cafe
+      // (TODO 328, night of 2026-12-10): their light when they have no
+      // window (GEN-088). The Gallery and the Dino Room show their exhibits
+      // and get no lamp.
+      AreaSpec('Hall', 'upleadm'),
       AreaSpec('Gallery', 'vuldea', must: 'uvd'),
       AreaSpec('Dino Room', 'odlep', must: 'o'),
-      AreaSpec('Gift Shop', 'vbdlpjx', must: 'd', grid: 0),
-      AreaSpec('Cafe', 'ctpkyge', must: 'tgky', grid: 0),
+      AreaSpec('Gift Shop', 'vbdlpjxm', must: 'd', grid: 0),
+      AreaSpec('Cafe', 'ctpkygeq', must: 'tgky', grid: 0),
       AreaSpec('Garden', 'nuphwlfi', must: 'iphw', indoor: false, grid: 0),
     ],
     <KindSpec>[
@@ -1452,6 +1524,10 @@ const List<SettingDef> settings = <SettingDef>[
       // counter in place of the kitchen corner counter.
       KindSpec('x', 'shop counter', sit: false, shape: Shape.two),
       KindSpec('y', 'corner cafe counter', sit: false, shape: Shape.ell),
+      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
+      // 2026-12-10): light kinds (`lightKinds`).
+      KindSpec('m', 'floor lamp', sit: false),
+      KindSpec('q', 'table lamp', sit: false),
     ],
     <String>[
       'Painting',

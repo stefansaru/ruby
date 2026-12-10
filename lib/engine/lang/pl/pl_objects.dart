@@ -260,6 +260,24 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     null,
     'lampach ulicznych',
   ),
+  // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
+  'floor lamp': Thing(
+    G.pn,
+    'lampy stojące',
+    'lamp stojących',
+    'lampy stojące',
+    null,
+    'lampach stojących',
+  ),
+  'table lamp': Thing(
+    G.pn,
+    'lampki nocne',
+    'lampek nocnych',
+    'lampki nocne',
+    null,
+    'lampkach nocnych',
+  ),
+  'candle': Thing(G.pn, 'świece', 'świec', 'świece', null, 'świecach'),
   'long bench': Thing(
     G.pn,
     'długie ławki',
@@ -1150,6 +1168,13 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'fir tree': Thing(G.f, 'choinka', 'choinki', 'choinkę'),
   'snow pile': Thing(G.f, 'zaspa', 'zaspy', 'zaspę'),
   'lantern': Thing(G.f, 'latarnia', 'latarni', 'latarnię'),
+  // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts for the
+  // native reader (TODO 142). The street lamp is the "lampa uliczna"; the
+  // small lamp on a side table is a "lampka nocna" (English "reading
+  // lamp"), so no name holds another's (GEN-069).
+  'floor lamp': Thing(G.f, 'lampa stojąca', 'lampy stojącej', 'lampę stojącą'),
+  'table lamp': Thing(G.f, 'lampka nocna', 'lampki nocnej', 'lampkę nocną'),
+  'candle': Thing(G.f, 'świeca', 'świecy', 'świecę'),
   // "sanie" and "sanki" are only ever plural.
   'sleigh': Thing(G.pn, 'sanie', 'sań', 'sanie', 'w', 'saniach'),
   'sledge': Thing(G.pn, 'sanki', 'sanek', 'sanki', 'na', 'sankach'),
