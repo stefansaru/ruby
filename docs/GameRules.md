@@ -170,7 +170,10 @@ murder keyword anywhere, this would help the rating, and make the book more chil
 - **Doors and windows sit on walls.** A wall is the outline of a grid or the border between
   two areas. The parser refuses a door or window anywhere else. A shipped case has a
   door only where a building has one: one of the two areas is indoors and neither is
-  water (GEN-044, 2026-11-29; `docs/Settings.md` says which areas are indoors).
+  water (GEN-044, 2026-11-29; `docs/Settings.md` says which areas are indoors). Every
+  room indoors has windows on its outer walls, whether or not a clue uses them (GEN-087,
+  2026-12-10), and a window seat's window is one of them, written into its wall: a
+  person on the seat is in front of a window (GEN-080).
 
 ## 3. Coordinates
 

@@ -383,6 +383,46 @@ WindowWall? windowWall(
   return null;
 }
 
+/// The kinds of object that give light, by name: a lamp (the city's lamp
+/// post), a lantern, a fireplace, a stove, and the fir tree, the lit
+/// Christmas tree (owner, 2026-12-10, evening: "The christmas tree should
+/// also emit light"); a campfire is not one (ruled the same evening). The
+/// view lifts the shade round one (APP-UX-037, `lib/widgets/grid_light.dart`)
+/// and the generator sets one in a room indoors that gets no window
+/// (GEN-088). The floor lamp, the table lamp and the candle join when their
+/// drawings exist (TODO 328).
+const Set<String> lightKinds = <String>{
+  'lamp',
+  'lantern',
+  'fireplace',
+  'stove',
+  'fir tree',
+};
+
+/// How many windows a room indoors gets (GEN-087; owner, 2026-12-10,
+/// evening, by multiple choice: "One per four squares, at most three"): one
+/// for every [wallPerWindow] pieces of outer wall, [windowsAtMost] at most,
+/// one at least when it has an outer wall at all. A window seat's window
+/// counts as one of them.
+const int wallPerWindow = 4;
+const int windowsAtMost = 3;
+
+/// Rooms half open to the sky, shaded between the outdoors and a room
+/// indoors (APP-UX-037; owner, 2026-12-10, evening: "light the balconies at
+/// 'B' level ... rather than 'C' (interior, current)", and by multiple
+/// choice every group offered: the balconies and terraces, the roofed open
+/// places, the glass house, the walled open air). Read by the view only
+/// (`lib/widgets/grid_light.dart`): no rule reads it, and [AreaSpec.indoor]
+/// stays what it is for every rule (a Greenhouse is indoors for the
+/// windows and the window seats, a Market outdoors for Frosty).
+const Set<String> halfOpenRooms = <String>{
+  'Balcony', 'Terrace', 'Roof Terrace', 'Sun Terrace', 'Rooftop Garden', //
+  'Porch', 'Deck', 'Loading Bay', 'Jetty', 'Pier', //
+  'Greenhouse', //
+  'Courtyard', 'Yard', 'Snowy Yard', 'Back Yard', 'Well Yard', //
+  'Market', 'Christmas Market', 'Square', 'Clock Square', //
+};
+
 /// Rooms that stand at the water's edge and must share a wall with water
 /// (GEN-051; owner, 2026-12-02: "A pier must touch water"). Every name of
 /// the kind the owner listed, in any place, the waiting ones included:

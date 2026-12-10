@@ -11,6 +11,7 @@ import '../data/title_words.dart';
 import '../engine/clue.dart';
 import '../engine/lang/lang.dart' show wordings;
 import '../engine/model.dart';
+import '../engine/objects.dart' show objectGroups;
 import '../engine/story.dart' show detectiveFinds;
 import 'gen_check.dart' show dryPier, narrowLine;
 import 'gen_config.dart';
@@ -861,6 +862,48 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       // one with no room for its bed (GEN-048).
       if (shown == null && spec.must.isNotEmpty) return null;
 
+      // A room indoors with no outer wall gets no window (GEN-087), so it
+      // keeps a light of its own (GEN-088; owner, 2026-12-10, evening:
+      // "Every room with no window gets one lamp"): one of the light kinds
+      // it lists ([lightKinds]), laid before the rest on any free square.
+      // A room that lists none, or has no square left after its must
+      // kind, is left as it is: the rule asks for a lamp where one fits.
+      bool outerWall() {
+        for (final (r, k) in mine) {
+          for (final (dr, dk) in const <(int, int)>[
+            (-1, 0),
+            (1, 0),
+            (0, -1),
+            (0, 1),
+          ]) {
+            final rr = r + dr;
+            final kk = k + dk;
+            if (rr < 0 || kk < 0 || rr >= rows || kk >= cols) return true;
+            final b = areaOf[rr][kk];
+            if (b < 0 || !areaSpecs[b].indoor) return true;
+          }
+        }
+        return false;
+      }
+
+      if (spec.indoor &&
+          !lightKinds.contains(shown?.name) &&
+          listed.any((KindSpec k) => lightKinds.contains(k.name)) &&
+          !outerWall()) {
+        for (final kind in listed.where(
+          (KindSpec k) => lightKinds.contains(k.name),
+        )) {
+          var lit = false;
+          for (final (r, k) in mine) {
+            if (lay(kind, r, k)) {
+              lit = true;
+              break;
+            }
+          }
+          if (lit) break;
+        }
+      }
+
       final fits = _kindsFor(listed, shown, mine.length);
       // The area's long kind is tried first, so that it is seen where it
       // fits at all; after that, any of the area's kinds.
@@ -1119,20 +1162,32 @@ List<Person> _christmasPeople(
 }
 
 /// A door between some neighbouring areas where one fits ([doorFits],
-/// GEN-044), a window on some outer walls of indoor areas.
+/// GEN-044); the window of every window seat, on its squares' outer wall
+/// (GEN-080 as amended on 2026-12-10: the seat "acts as a window", so a
+/// clue counts it as one); and windows on the outer walls of every area
+/// indoors (GEN-087; owner, 2026-12-10, evening: every room gets its
+/// daylight): one for every [wallPerWindow] pieces of outer wall, the
+/// seat's counted, [windowsAtMost] at most and one at least, spread along
+/// the walls in reading order with a random place in each stretch. An
+/// outer wall is the grid's outline or a wall to an area outdoors. The
+/// doors are drawn first (their random calls come first) and kept last,
+/// where no window took the wall. Until that evening a room had one
+/// window at most, with a 45% chance, on the outline only, and kept it
+/// only when a clue used it.
 List<Opening> _drawOpenings(CaseDef c, List<AreaSpec> specs, Random rnd) {
   final doors = <(int, int), List<Opening>>{};
-  final windows = <int, List<Opening>>{};
+  final walls = <int, List<(int, Side)>>{};
+  bool outside(int cell) => cell < 0 || !specs[c.cells[cell].area].indoor;
   for (final cell in c.cells) {
     for (final side in Side.values) {
       final other = c.neighbor(cell.index, side);
-      if (other < 0) {
-        if (specs[cell.area].indoor) {
-          windows
-              .putIfAbsent(cell.area, () => <Opening>[])
-              .add(Opening(cell.index, side, isDoor: false));
-        }
-      } else if (c.cells[other].area > cell.area &&
+      if (specs[cell.area].indoor && outside(other)) {
+        walls
+            .putIfAbsent(cell.area, () => <(int, Side)>[])
+            .add((cell.index, side));
+      }
+      if (other >= 0 &&
+          c.cells[other].area > cell.area &&
           doorFits(specs[cell.area], specs[c.cells[other].area])) {
         doors
             .putIfAbsent((cell.area, c.cells[other].area), () => <Opening>[])
@@ -1140,12 +1195,74 @@ List<Opening> _drawOpenings(CaseDef c, List<AreaSpec> specs, Random rnd) {
       }
     }
   }
-  return <Opening>[
+  final drawnDoors = <Opening>[
     for (final List<Opening> list in doors.values)
       if (rnd.nextInt(100) < 45) list[rnd.nextInt(list.length)],
-    for (final List<Opening> list in windows.values)
-      if (rnd.nextInt(100) < 45) list[rnd.nextInt(list.length)],
   ];
+  final openings = <Opening>[];
+  final taken = <(int, Side)>{};
+  final has = <int, int>{};
+  // The window seats' windows first (GEN-080).
+  for (final group in objectGroups(c.cells, c.grids)) {
+    final first = c.cells[group.first];
+    if (!windowSeatKinds.contains(c.kinds[first.kind].name)) continue;
+    final grid = c.grids[first.grid];
+    final wall = windowWall(
+      <(int, int)>[for (final x in group) (c.cells[x].row, c.cells[x].col)],
+      (int r, int k) =>
+          r < 0 ||
+          k < 0 ||
+          r >= grid.rows ||
+          k >= grid.cols ||
+          outside(grid.cellAt[r][k]),
+    );
+    final side = switch (wall) {
+      WindowWall.top => Side.north,
+      WindowWall.left => Side.west,
+      WindowWall.right => Side.east,
+      null => null,
+    };
+    if (side == null) continue;
+    for (final x in group) {
+      openings.add(Opening(x, side, isDoor: false));
+      taken.add((x, side));
+    }
+    has[first.area] = (has[first.area] ?? 0) + 1;
+  }
+  // Then the walls' windows, in area order (GEN-087).
+  final areas = walls.keys.toList()..sort();
+  for (final area in areas) {
+    final pieces = walls[area]!.where((p) => !taken.contains(p)).toList();
+    final due =
+        (walls[area]!.length / wallPerWindow).ceil().clamp(1, windowsAtMost) -
+        (has[area] ?? 0);
+    for (var k = 0; k < due && pieces.isNotEmpty; k++) {
+      final stretch = pieces.length / (due - k);
+      final at = (rnd.nextDouble() * stretch).floor().clamp(
+        0,
+        pieces.length - 1,
+      );
+      final (cell, side) = pieces.removeAt(at);
+      // The stretch before the window is spent too: the next window lies
+      // further along the wall.
+      pieces.removeRange(0, min(at, pieces.length));
+      openings.add(Opening(cell, side, isDoor: false));
+      taken.add((cell, side));
+    }
+  }
+  // The doors last, where no window is: a square's side holds one opening
+  // (the parser refuses two), seen from either room. A door onto the
+  // garden gives way to the room's window; the door was drawn first, so
+  // the random calls fall as they did.
+  for (final door in drawnDoors) {
+    final n = c.neighbor(door.cell, door.side);
+    final back = (n, Side.values[(door.side.index + 2) % 4]);
+    if (taken.contains((door.cell, door.side)) || taken.contains(back)) {
+      continue;
+    }
+    openings.add(door);
+  }
+  return openings;
 }
 
 /// Gives the people of [pos] its squares again so that nobody stands in a

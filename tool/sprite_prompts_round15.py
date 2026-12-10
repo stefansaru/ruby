@@ -209,6 +209,37 @@ def cut_all(c):
     return {"2026-12-07: the standing washing line, washing on one side": cut_line(c)}
 
 
+# ---------------------------------------------------------------------------
+# The lamps indoors, a floor lamp, a table lamp and a candle (owner,
+# 2026-12-10, evening; docs/Art.md 12.58): tool/sprite_prompts_round16.py,
+# joined here as this file is joined in round 14. Once the washing line has
+# arrived, the owner line names only the new round.
+import sprite_prompts_round16 as round16  # noqa: E402
+
+LINE_SHEETS = list(SHEETS)
+if all((ROOT / "sprites" / f"{s}.png").exists() for s in LINE_SHEETS):
+    FIRST_TEXT = round16.FIRST_TEXT
+else:
+    FIRST_TEXT += " " + round16.FIRST_TEXT
+SHEETS += round16.SHEETS
+RATIOS.update(round16.RATIOS)
+_prompts_before_round16 = prompts
+_notes_before_round16 = notes
+_cut_all_before_round16 = cut_all
+
+
+def prompts(p):  # noqa: F811
+    return {**_prompts_before_round16(p), **round16.prompts(p)}
+
+
+def notes(p):  # noqa: F811
+    return {**_notes_before_round16(p), **round16.notes(p)}
+
+
+def cut_all(c):  # noqa: F811
+    return {**_cut_all_before_round16(c), **round16.cut_all(c)}
+
+
 def main():
     """The prompt, with its heading, to output/prompts_washing_line/."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))

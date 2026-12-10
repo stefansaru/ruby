@@ -246,7 +246,12 @@ void main() {
       await tester.tap(find.byTooltip('Hint'));
       await tester.pumpAndSettle();
       final screen = Offset.zero & size;
-      for (final key in <String>['hint-count', 'hint-close', 'hint-next']) {
+      // The walk's buttons: "Next" with more steps to come; when the first
+      // step is the only one, Previous (greyed) is the row's one button.
+      final forward = _firstWalk(c).steps.length >= 2
+          ? 'hint-next'
+          : 'hint-previous';
+      for (final key in <String>['hint-count', 'hint-close', forward]) {
         final r = tester.getRect(find.byKey(ValueKey<String>(key)));
         expect(
           screen.contains(r.topLeft) && screen.contains(r.bottomRight),

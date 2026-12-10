@@ -396,27 +396,33 @@ void main() {
       );
     });
 
-    test('GEN-034 which openings the clues need', () {
+    test('GEN-034 which openings the clues need: every window stays, a door '
+        'only when a clue uses it', () {
+      // The board has one door and one window.
       List<Opening> used(List<String> clues) {
         final c = board(clues);
         return usedOpenings(c, c.clues);
       }
 
-      expect(used(<String>['clue A is in K']), isEmpty);
-      expect(used(<String>['clue A is front door']).single.isDoor, isTrue);
+      bool window(Opening o) => !o.isDoor;
+      expect(used(<String>['clue A is in K']).single, predicate(window));
+      expect(used(<String>['clue A is front door']), hasLength(2));
       expect(
-        used(<String>['clue A is not front window']).single.isDoor,
-        isFalse,
+        used(<String>['clue A is not front window']).single,
+        predicate(window),
       );
-      expect(used(<String>['clue A only front door']), hasLength(1));
+      expect(used(<String>['clue A only front door']), hasLength(2));
       expect(used(<String>['clue A allothers not front window']), hasLength(1));
-      expect(used(<String>['clue * count 0 front door']), hasLength(1));
-      expect(used(<String>['clue * group f not front door']), hasLength(1));
+      expect(used(<String>['clue * count 0 front door']), hasLength(2));
+      expect(used(<String>['clue * group f not front door']), hasLength(2));
       // What someone can see depends on every opening.
       expect(used(<String>['clue A is sees t']), hasLength(2));
-      expect(used(<String>['clue A alone', 'clue B with C']), isEmpty);
+      expect(
+        used(<String>['clue A alone', 'clue B with C']).single,
+        predicate(window),
+      );
       final c = board(<String>['clue A alone']);
-      expect(usedOpenings(c, <Clue>[negate(c.clues.single)]), isEmpty);
+      expect(usedOpenings(c, <Clue>[negate(c.clues.single)]), hasLength(1));
     });
   });
 

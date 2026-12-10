@@ -3,6 +3,7 @@
 // "15% dim, shadows indoors only").
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/settings.dart' show lightKinds;
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
@@ -124,14 +125,23 @@ void main() {
     }
   });
 
-  test('APP-UX-037 a lamp indoors is a light; a lantern outdoors and a '
-      'chair are not', () {
+  test('APP-UX-037 a lamp indoors and a lantern outdoors are lights (the '
+      'painter tells them apart by their shade); a chair is not', () {
     final c = parseCase(_lit);
     final light = GridLight.of(c);
-    expect(light.lights, <List<int>>[
-      <int>[at(c, 1, 2)],
-    ]);
+    expect(light.lights, hasLength(2));
+    // A list compares by identity: as text.
+    expect(
+      light.lights.map((g) => g.join(' ')),
+      contains('${at(c, 1, 2)}'),
+    );
+    final lantern = light.lights.firstWhere((g) => g.first != at(c, 1, 2));
+    expect(c.areas[c.cells[lantern.first].area].name, 'Garden');
+    expect(light.levels[c.cells[lantern.first].area], Shade.open);
+    expect(light.levels[c.cells[at(c, 1, 2)].area], Shade.indoor);
     expect(lightKinds, contains('lantern'));
+    // The lit Christmas tree (owner, 2026-12-10, evening).
+    expect(lightKinds, contains('fir tree'));
     expect(lightKinds, isNot(contains('chair')));
   });
 
@@ -156,6 +166,23 @@ void main() {
     ]);
   });
 
+  test('APP-UX-037 GEN-080 the window line the generator writes on a window '
+      "seat's wall is the seat's own window: the day comes in once", () {
+    final c = parseCase(_lit);
+    final lines = parseCase(
+      _lit.replaceFirst(
+        'person ',
+        'open Home 3 1 W window\nopen Home 4 1 W window\nperson ',
+      ),
+    );
+    expect(lines.openings, hasLength(c.openings.length + 2));
+    String seen(CaseDef x) => <String>[
+      for (final (squares, side) in GridLight.of(x).daylight)
+        '${squares.join(' ')} $side',
+    ].join('; ');
+    expect(seen(lines), seen(c));
+  });
+
   test('APP-UX-037 a light stops at the walls of its room and goes on '
       'through a door: the Kitchen and the Hall share a door, the Garden '
       'has only a window onto the Kitchen', () {
@@ -176,47 +203,78 @@ void main() {
     expect(GridLight.of(c).isEmpty, isTrue);
   });
 
-  testWidgets('APP-UX-037 the painter dims the squares indoors by 35%, lifts '
-      'the dim round each light and shades under the walls', (tester) async {
+  testWidgets('APP-UX-037 the painter shades every square by its level (24% '
+      'indoors, 8% in the open), lifts the shade round each light to the '
+      "open air's level, room by room, and shades under the walls", (
+    tester,
+  ) async {
     final c = parseCase(_lit);
     await _pump(tester, c);
     final calls = _calls(tester);
     final light = GridLight.of(c);
-    // The dim: one black square at 35% on every square indoors.
-    final dims = calls.where(
+    Iterable<(Symbol, List<Object?>)> dimsAt(double a) => calls.where(
       (call) =>
           call.$1 == #drawRect &&
           (call.$2[1] as Paint).shader == null &&
-          (call.$2[1] as Paint).color.a > indoorDim - 0.01 &&
-          (call.$2[1] as Paint).color.a < indoorDim + 0.01,
+          (call.$2[1] as Paint).color.a > a - 0.01 &&
+          (call.$2[1] as Paint).color.a < a + 0.01,
     );
-    expect(dims, hasLength(light.indoor.length));
-    // The one light indoors (the lamp; not the Garden's lantern) and the
-    // four windows each take the dim away in a disc of 1.6 squares (the
-    // seat's half a square more, it spans two), cut out of the dim's layer.
+    // One black square at 24% on every square indoors, at 8% on every
+    // square of the Garden.
+    expect(dimsAt(Shade.indoor.dim), hasLength(light.indoor.length));
+    expect(
+      dimsAt(Shade.open.dim),
+      hasLength(c.cells.length - light.indoor.length),
+    );
+    // Every light and every window takes part of the shade away in a disc
+    // cut out of the layer, once per room it reaches (its own and the ones
+    // behind its doors) whose shade is deeper than what it lifts to: the
+    // lamp in the Kitchen reaches the Hall through the door; the lantern
+    // in the Garden lifts the open air's 8% clear; a window lifts to 8%.
+    var expected = 0;
+    for (final group in light.lights) {
+      final area = c.cells[group.first].area;
+      expected += light.levels[area] == Shade.open
+          ? 1
+          : light.through[area]!
+                .where((a) => light.levels[a] != Shade.open)
+                .length;
+    }
+    for (final (group, _) in light.daylight) {
+      final area = c.cells[group.first].area;
+      expected += light.through[area]!
+          .where((a) => light.levels[a] != Shade.open)
+          .length;
+    }
     final lifts = calls.where(
       (call) =>
           call.$1 == #drawCircle &&
           (call.$2[2] as Paint).blendMode == BlendMode.dstOut,
     );
-    expect(lifts, hasLength(1 + light.daylight.length));
+    expect(lifts, hasLength(expected));
+    expect(expected, greaterThan(light.lights.length + light.daylight.length));
     final square = tester.getSize(find.byType(CaseGrid)).width / 5;
     for (final lift in lifts) {
-      // The grid's margin keeps a square under a fifth of the width.
-      expect(lift.$2[1] as double, closeTo(1.85 * square, square * 0.7));
+      // A fifth of the width is near a square (the numbers' margin, the
+      // grid's four columns): a street lamp reaches 0.8 squares, a lamp
+      // 1.6, a window 2.5, the window seat 3.
+      expect(
+        lift.$2[1] as double,
+        inInclusiveRange(0.7 * square, 3.5 * square),
+      );
     }
-    // The glows: the lamp's warm, the windows' pale.
+    // The glows: the lamp's and the lantern's, warm; daylight has none.
     final glows = calls.where(
       (call) =>
           call.$1 == #drawCircle &&
           (call.$2[2] as Paint).blendMode != BlendMode.dstOut &&
           (call.$2[2] as Paint).shader != null,
     );
-    expect(glows, hasLength(1 + light.daylight.length));
+    expect(glows, hasLength(light.lights.length));
     // Each lift and each glow inside a clip to its room (the walls stop
     // the light): one clipPath before every disc.
     final clips = calls.where((call) => call.$1 == #clipPath).length;
-    expect(clips, greaterThanOrEqualTo(2 * (1 + light.daylight.length)));
+    expect(clips, greaterThanOrEqualTo(expected + light.lights.length));
     // A shadow strip on every shadow of the first grid.
     final strips = calls.where(
       (call) => call.$1 == #drawRect && (call.$2[1] as Paint).shader != null,

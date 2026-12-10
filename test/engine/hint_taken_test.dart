@@ -73,31 +73,55 @@ void main() {
     expect(placements, greaterThan(50));
   });
 
-  test('GEN-052 tutorial-004: after "Ben must be on column 3, row 4" no '
-      'mark of Adam stays in row 4 or column 3, and the squares left for '
-      'him at the end are those the walk has shown', () {
-    final c = parseCase(casePacks['tutorial']![3]);
-    expect(c.id, 'tutorial-004');
-    final s = CaseSession(c);
-    final adam = c.people.indexWhere((Person x) => x.name == 'Adam');
-    final wrong = c.cells.firstWhere((Cell x) => x.col == 1 && x.row == 0);
-    s.place(adam, wrong.index);
-    final walk = hintWalk(c, s.pos, s.hint()!, mode: Mode.detective);
-    expect(walk.reason, WrongReason.walk);
-    final ben = walk.steps.indexWhere(
-      (WalkStep x) =>
-          x.technique == Technique.single && x.text.startsWith('**Ben**'),
-    );
-    expect(ben, greaterThanOrEqualTo(0));
-    for (final x in walk.steps[ben].left) {
-      expect(c.cells[x].row, isNot(3), reason: 'row 4 is taken');
-      expect(c.cells[x].col, isNot(2), reason: 'column 3 is taken');
+  test('GEN-052 the first Very easy case whose wrong piece is walked: after '
+      '"X must be on column c, row r" no mark of the hinted person stays in '
+      'row r or column c, and the step before the last names only squares '
+      'the walk still had', () {
+    // Until the packs were made again on 2026-12-10 this was tutorial-004
+    // (Adam's "A" on the long bench after "Ben must be on column 3, row 4,
+    // so row 4 and column 3 are taken"); the first case that walks a wrong
+    // piece through a placement is taken now, whatever its number.
+    var found = false;
+    for (final text in casePacks['tutorial']!) {
+      final c = parseCase(text);
+      final s = CaseSession(c);
+      final p = c.people.indexWhere((Person x) => !x.isSilent);
+      final right = c.cells[c.solution![p]];
+      final wrong = c.cells.firstWhere(
+        (Cell x) =>
+            x.index != right.index &&
+            c.canOccupy(x.index) &&
+            x.row != right.row &&
+            x.col != right.col,
+      );
+      s.place(p, wrong.index);
+      final walk = hintWalk(c, s.pos, s.hint()!, mode: Mode.detective);
+      if (walk.reason != WrongReason.walk) continue;
+      final placing = walk.steps.indexWhere(
+        (WalkStep x) => x.technique == Technique.single && x.squares.isNotEmpty,
+      );
+      if (placing < 0 || walk.steps.length < 2) continue;
+      found = true;
+      final step = walk.steps[placing];
+      for (final placed in step.squares) {
+        for (final x in step.left) {
+          expect(c.cells[x].row, isNot(c.cells[placed].row), reason: c.id);
+          expect(c.cells[x].col, isNot(c.cells[placed].col), reason: c.id);
+        }
+      }
+      // "So this square is not one of those left for them": every square
+      // the step before the last names is one the walk still had.
+      final notAmong = walk.steps[walk.steps.length - 2];
+      final had = <int>{
+        ...walk.steps.length > 2
+            ? walk.steps[walk.steps.length - 3].left
+            : notAmong.before,
+      };
+      for (final x in notAmong.before) {
+        expect(had, contains(x), reason: c.id);
+      }
+      break;
     }
-    // "So this square is not one of those left for Adam": rows 2 and 3,
-    // columns 1 and 2, less the cashier's desk, once Carl takes row 1
-    // and column 4.
-    final notAmong = walk.steps[walk.steps.length - 2];
-    String at(int x) => '${c.cells[x].col + 1},${c.cells[x].row + 1}';
-    expect(notAmong.before.map(at).toSet(), <String>{'2,2', '1,3', '2,3'});
+    expect(found, isTrue);
   });
 }

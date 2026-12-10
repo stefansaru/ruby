@@ -2278,3 +2278,42 @@ phone; committed and pushed.
   --skip-cases --jobs 4`, 24.8 minutes, `output/20261210_172135/`): the shade is on every
   case page and, through the title page's map, on every cover. The English Cats book and
   cover sent.
+- **TODO 326:** the closing docs of 325 committed and pushed (bca7306); the build of
+  d81dbe6 installed again on the phone.
+- **TODO 327 (investigated, waiting on the owner):** the light in every shipped case
+  measured (`output/scratch/light_audit.dart`): 8386 of 10561 rooms indoors are dark,
+  2579 of the 3500 cases with indoor rooms show no light at all, because GEN-034 keeps a
+  window only when a clue uses it (and only on the outline, one per room at 45%) and only
+  8 of the 42 places list a lamp that stands indoors. The ways and their costs, with four
+  cases drawn three ways (`output/scratch/more/`), in
+  `output/concepts/light_sources_2026-12-10.md`: windows for every room with an outer
+  wall first (generator, no art), lamps indoors second (data, then art), a view-only
+  ceiling light as the fallback.
+- **TODO 328 and 329 (the lighting, evening):** the owner's rulings, by multiple choice
+  and in words, taken one by one: the fir tree a light; daylight reaching 2.5 squares, a
+  lamp 1.6; windows stay clues and every room indoors gets them (one per four pieces of
+  outer wall, at most three, GEN-087; GEN-034 now for doors only); the window seat's window
+  written into its wall by the generator (GEN-080); a lamp in a room with no window where
+  its place lists one (GEN-088); three levels of shade, 8% in the open, 20% in the
+  half-open rooms (`halfOpenRooms`, every group offered taken), 32% indoors ("8, 16, 24
+  perhaps" drawn first, then "let's try 8 / 20 / 32, then apply everywhere"); lamps and
+  windows lift to the open air's level only, the daylight without glow, the lamp's glow
+  30%; shadows 48% indoors, 30% under half a roof, none in the open; a street lamp or
+  lantern in the open a small halo (0.8 squares, 20%); the campfire no light. Built in
+  `lib/widgets/grid_light.dart` (`Shade`, `GridLight.levels`), `lib/gen/gen_scene.dart`
+  (`_drawOpenings`: seats, then windows, then the doors where no window took the wall;
+  the lamp rule in the object laying), `lib/engine/openings.dart` (`usedOpenings` keeps
+  every window), `lib/widgets/case_grid.dart` (no wall window drawn on a seat); the light
+  kinds moved to the place data (`lightKinds`). Examples drawn before each step
+  (`output/scratch/more2/`, `more3/`; the owner: "Please generate some examples before
+  applying everywhere", and "put the new drawings into a new folder each time"). Every
+  pack made again three times that evening (a door and a window on one wall; the door
+  giving way to the window). Three pack-bound tests mended (a Christmas sentence's "in
+  First Class", the hint walk of a Very easy case, the hint note's one-step walk). The
+  lamp drawings asked (`tool/sprite_prompts_round16.py`, sheet `objects_lamps`;
+  docs/Art.md 12.58); four places have no kind code left for them (TODO 328). Gates
+  green (1825 tests, core coverage 99.09%); not committed and not installed, neither
+  asked. TODO 330 (room shapes) analysed the same evening and a first prototype drawn
+  (`output/scratch/more4/`), then taken out of the code on the owner's answer; the
+  owner's notes of that hour on the rooms, the doors, the train and the objects wait in
+  TODO 330 to 332.

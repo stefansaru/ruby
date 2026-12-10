@@ -114,7 +114,7 @@ String? checkShipped(String text, Tier tier) {
   final oddDoor = misplacedDoor(c);
   if (oddDoor != null) return oddDoor;
   if (usedOpenings(c, c.clues).length != c.openings.length) {
-    return 'a door or window is on the map but in no clue';
+    return 'a door is on the map but in no clue';
   }
   final said = <String>{};
   // No two people make the same statement (GEN-063).

@@ -57,9 +57,14 @@ changed, down to "lift her off" and "Sleigh bell", is in docs/process/DoneLog.md
   Polish, Portuguese (Brazil and Portugal), Romanian and Spanish are agent drafts that
   NO native speaker has read (TODO 142). Since 2026-12-07 Italian too, an agent draft
   read by ChatGPT only (TODO 265).
-- 2026-12-10: the rooms indoors in shade, a 35% dim with a shadow under every wall, and
-  lamps, windows and the window seat that lift it inside their room (APP-UX-037,
-  `lib/widgets/grid_light.dart`; the light kinds a proposal; no night, owner's ruling).
+- 2026-12-10: the board in three levels of shade, 8% in the open, 20% in the half-open
+  rooms, 32% indoors, with a shadow under every wall under a roof; lamps, the fir tree
+  and the windows lift it to the open air's level inside their room, a street lamp a
+  little (APP-UX-037, `lib/widgets/grid_light.dart`; no night, owner's ruling). Every
+  room indoors has its windows, kept whether or not a clue uses them (GEN-087), the
+  window seat's written into its wall (GEN-080), a lamp in a room with no window where
+  its place lists one (GEN-088); the floor lamp, table lamp and candle await the owner's
+  drawings. Every pack made again that evening.
 - 2026-12-04: "C Deep mode colour" per mode (APP-UX-015); the question-mark app icon; the
   Tiny font on the coarsest art pixel, drawing crisp (APP-UX-019). Art target 80 px a
   square; eight sheets pending (TODO 226). Motion (APP-UX-020); a modern Engine in both

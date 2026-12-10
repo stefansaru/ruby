@@ -2003,6 +2003,27 @@ Until the owner's rulings on the phone screenshots `input/1.jpeg` to `input/6.jp
   Verlorene hat es gefunden."; Portuguese "… foi quem o achou." (Portugal "… foi quem o
   encontrou."), in all three modes.
 
+## One level of shade on the rooms indoors, windows only where a clue used them (until 2026-12-10, evening)
+
+- **The shade** (APP-UX-037) began at noon on 2026-12-10 as a 15% dim on the rooms indoors
+  alone, with wall shadows at 28% and a cream glow of 22% round a lamp; the owner could
+  not see it on an all-indoor grid and chose 35% (shadows 52%, glow 42%) from three
+  strengths drawn side by side. The outdoors was not dimmed at all. In the evening the
+  board went to three levels: 8% in the open, 20% in the half-open rooms, 32% indoors
+  (drawn first at 8 / 16 / 24), lamps and windows lifting to the open air's level only,
+  the daylight without its pale glow, the street lamps given a small halo. *Why:* "The
+  light from the outside should not make things brighter on the inside, just to bring
+  them as bright as they were on the outside"; the balconies "at 'B' level".
+- **Windows** (GEN-034, 2026-11-25 to 2026-12-10): a window stayed on the map only when a
+  clue said "in front of a window" or looked through it, and the generator drew at most
+  one per room indoors, with a 45% chance, on the grid's outline only, never on a wall to
+  the garden; the tutorial and easy cases had none. Measured on the packs that evening:
+  79% of the rooms indoors had no light at all. Since then every room indoors has its
+  windows, kept always (GEN-087), and the window seat's window is written into its wall
+  (GEN-080); doors alone still need a clue.
+- **The light kinds** lived in the view (`lightKinds` in `lib/widgets/grid_light.dart`)
+  until the generator needed them for the lamp rule (GEN-088); they are place data now.
+
 ## The standing washing line spread both ways (until 2026-12-07)
 
 Until the owner's ruling of 2026-12-07 (problem 129, docs/Art.md 12.57), the second try of

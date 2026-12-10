@@ -691,9 +691,11 @@ void main() {
         // 2026-12-05, problem 95; until then "Blitzen was the only friend
         // in the Bedroom with the present. Blitzen found it.").
         final finder = c.people[c.answerIn(c.solution!)].name;
+        // "in the Bedroom", or "in First Class" (a room that takes no
+        // article in English).
         expect(
           solved,
-          matches(RegExp('^$finder found the $name (in|on) the ')),
+          matches(RegExp('^$finder found the $name (in|on) ')),
         );
         // Every sentence that names what is lost names it in full, with
         // "the" (never "a snow globe", never the word of the case text).

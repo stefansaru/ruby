@@ -103,3 +103,5 @@ Conventions:
 | [GEN-084](GEN-084.md) | A liar case does not give its lie away at a glance |
 | [GEN-085](GEN-085.md) | A printed book's cases stand among the game's cases of their level |
 | [GEN-086](GEN-086.md) | The rooms of a home keep their sizes in order: no bathroom or hall larger than a bedroom or a kitchen, the living room the largest |
+| [GEN-087](GEN-087.md) | Every room indoors has its windows: one per four pieces of outer wall, at most three |
+| [GEN-088](GEN-088.md) | A room indoors with no window keeps a lamp |

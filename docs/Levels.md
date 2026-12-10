@@ -357,11 +357,16 @@ the packs with the change that caused them.
   suspect has three statements in all, where the scene has that many true things left to
   say. They are drawn last so they never decide which draw is accepted, and the solvers
   never read them (GEN-035).
-- **Doors and windows.** A draw still places them, because clues may use them; once the
-  clues are chosen, every opening no clue needs is removed (GEN-034). A door is drawn
-  only between two areas of which one at least is indoors, and never onto water
-  (GEN-044, 2026-11-29: a door between the rocks and the sea makes no sense). A window
-  is on the outer wall of an indoor area.
+- **Doors and windows.** A draw places doors because clues may use them; once the clues
+  are chosen, every door no clue needs is removed (GEN-034). A door is drawn only
+  between two areas of which one at least is indoors, and never onto water (GEN-044,
+  2026-11-29: a door between the rocks and the sea makes no sense). Every room indoors
+  has its windows and keeps them whether or not a clue uses them (GEN-087, 2026-12-10:
+  they let the day into the shaded rooms, APP-UX-037): one for every four pieces of
+  outer wall, the grid's outline or a wall to a room outdoors, at most three a room; a
+  window seat's window is written into its wall as window lines (GEN-080). A room with
+  no outer wall gets no window and a lamp instead, where its place lists one (GEN-088).
+  Until 2026-12-10 a window was kept like a door, only when a clue used it.
 - **Titles** come from the setting (GEN-033, `docs/Settings.md`). Since 2026-12-05 no
   screen and no book shows them (owner: "please remove the level titles"; APP-UX-025);
   the generator still makes them and the packs keep them.

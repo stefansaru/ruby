@@ -92,7 +92,10 @@ carries it, and the cover too (its picture is the title page's map): the books o
 `output/20261210_172135/` are the first (owner: "make sure that the lighting effects
 appears in the books as well, and also on the book covers"). A batch made with
 `--reuse-pictures` keeps older pictures, so after a change of the grid's look the batch
-runs without it.
+runs without it. Since the evening of 2026-12-10 the shade has three levels (8% in the
+open, 20% under half a roof, 32% indoors) and every generated room its windows (GEN-087);
+the frozen book cases keep the text they were printed with, windows and all, until the
+owner asks for a freeze again, so their pictures show the new shade on the old windows.
 
 ### The cover and KDP's settings (TODO 306 to 309, 2026-12-10)
 

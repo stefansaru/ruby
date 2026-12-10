@@ -1,0 +1,61 @@
+Create ONE pixel-art sheet of ONE drawing of a LARGE OBJECT, the WASHING LINE, standing, covering THREE squares of the map, drawn again with its washing on ONE side, for the game described below.
+
+ABOUT THE GAME
+
+These sprites are for "Ruby Detective Sudoku", a cosy mystery logic puzzle for phones. The screen shows a small map seen from above: a grid of square cells divided into named areas (Kitchen, Garden, Pond...) by thick walls. Objects stand on some cells. The player reads short clues ("She was beside a table", "He was on a chair") and places one token per row and column until only one square is left for the stolen ruby; whoever shared its area is the thief. The mood is a board game on a rainy afternoon: warm, tidy, friendly. Nothing is shown of the theft itself.
+
+In the game one cell is drawn 30-56 pixels wide, so everything must read instantly at that size, and the player must be able to tell at a glance WHICH object is on a cell, because the clues name objects.
+
+ART STYLE
+
+- Crisp, detailed pixel art at about 80 pixels per map square, clean hard edges, in the spirit of a classic 16-bit RPG.
+- Crisp square pixels, a dark 1-2 pixel outline, a limited warm palette, subtle pixel shading only.
+- No anti-aliasing, no blur, no gradients, no painterly rendering, no smooth vector edges, no 3D, no photorealism.
+- Hand-made look: simple shapes, a few well-chosen details, the same outline weight and the same light direction (from the top left) on every drawing.
+- Cosy and family-friendly: no blood, no weapons, no bodies, nothing frightening.
+
+WHAT THIS IS FOR
+
+Most objects of the game fill one map cell. This one covers THREE neighbouring cells in a line. The game treats every cell of an object separately, so the object must be spread EVENLY over its three cells: cut in three, each third holds an equal part of it, and each part still reads as part of a washing line seen alone. An object can lie left to right in a room or run top to bottom; the game does NOT rotate pictures, so each direction is its own drawing. This sheet asks ONLY the standing (top to bottom) drawing of variant 1; the lying drawings and the standing variant 2 are in the game and stay.
+
+A WASHING LINE on the flat roofs of a town, where cats roam: a line to dry clothes on, taut between two short wooden POSTS, one at each end, with the washing pegged to it. It covers THREE squares of the map in a line and BLOCKS them (nobody can be on it). This drawing is the line STANDING: it runs from a short post at the TOP of the cell to a short post at the BOTTOM, the line a thin straight rope down the cell, seen from the front and above as the game's other long objects are.
+
+THE ONE CHANGE: ALL THE WASHING ON ONE SIDE (owner, 2026-12-07, problem 129: "The thing on which clothes are dried has clothes on both left and right sides. Clothes should be on only one side. I think we should regenerate that image."). The drawing in the game has its washing pegged at the middle and spread out BOTH ways, to the left AND to the right of the line, so that at game size it reads as a fishbone or a coat stand. Draw every piece of washing hanging off the line to its LEFT ONLY: each piece pegged to the line by its top edge with one or two little pegs, and hanging away from the line towards the left, a little longer than wide, its far edge loose. NOTHING of the washing crosses to the RIGHT of the line: to the right of the rope there is only the white of the cell. The line itself runs down the RIGHT part of the drawing, its two posts there, and the washing fills the space to its left. Four or five pieces, one after another down the whole line, so that each of the three squares holds an equal part of the washing: two BLUE SHIRTS (short sleeves, a collar, a few buttons) and two or three YELLOW TOWELS (plain, with a thin darker stripe near one end), alternating. The game's other standing washing line (variant 2 on the attached `objects_long_62`, grey metal posts, a striped towel, green dresses and a pillowcase) already hangs its washing to the left: this one does the same, in its own colours.
+
+COLOURS. The same object as the LYING washing line of variant 1 on `objects_long_62` (it stays in the game): its BLUE SHIRTS and YELLOW TOWELS and its wooden posts, so that lying and standing are plainly the same washing line. The posts in a MEDIUM HONEY-BROWN wood, the rope a light tan, the shirts a mid sky blue, the towels a warm sunny yellow: no darker in tone than the game's honey-wood shelf, stool, table and wardrobe (the attached `objects_indoor`), and NOT darker than the drawing it replaces. The only dark colour is the 1-2 pixel outline and a few small shadows inside a fold. The light comes from the top left, as on every drawing of the game.
+
+Attach FIRST `objects_long_62`, the sheet the washing lines in the game came on: its lying variant 1 for the colours, its standing variant 2 for washing hung to one side, and all of it for the size, view and pixel style. Then attach `objects_indoor` (the tone wanted) and `objects_long_18`, `objects_long_42` (the view of the game's long objects, standing).
+
+SIMPLE AND READABLE. In the game a map square is often only 40 pixels wide. Draw ONLY the posts, the rope, the pegs and the four or five big pieces of washing, each with its own clear dark outline; no clutter. Pixel size: about 80 pixels across each square the object covers. Crisp square pixel art with a dark outline and flat shading: NOT smoother, NOT painted, NO anti-aliasing.
+
+THE VIEW. Seen FROM THE FRONT AND ABOVE, the view of the game's furniture. NO cast shadow under the line, the posts or the washing, and NO shadow on the ground: nothing but the object on plain white. NO roof tiles, NO floor, NO chimney drawn round it.
+
+NO SOCKS. NO sock, NO stocking, NO woollens and NO knitting anywhere on the line (the sock is a find of cat mode, never drawn as decoration).
+
+NOTHING on these drawings may look like a thing a case is about, in ANY mode: no ruby or other gem, wallet, necklace, crown, pocket watch, painting or framed picture, coin, ring, key or piggy bank; no mouse, kitten, fish, ball of wool or knitting, toy bird or any bird, bell of any kind, feather, bag of treats, tin of sardines or sock; no present or parcel with a ribbon, star of any kind (no starfish, no star on a tree), mitten, candy cane, snow globe, stocking, wreath, toy train, any toy or drum. The player looks for the find on the screen, so a find drawn here would mislead.
+
+WHAT TO DRAW - 1 CELL
+
+(Write NOTHING of these words on the image.)
+
+Row 1: 1. WASHING LINE, VARIANT 1 (honey-wood posts, blue shirts and yellow towels), VERTICAL (running top to bottom, THREE times as tall as wide); every piece of washing hangs to the LEFT of the line, nothing to its right.
+
+SHEET LAYOUT - ONE IMAGE, 1 COLUMN x 1 ROW
+
+- ONE image with the aspect ratio 1:1, divided into EXACTLY 1 columns x 1 rows = 1 cells OF EQUAL SIZE: every column has the same width and every row the same height.
+- With this aspect ratio every cell is exactly square.
+- Draw the cell borders as THIN 1-PIXEL SOLID BLACK LINES (#000000) between all cells and around the outside edge, so every cell is a closed box.
+- The background inside every cell is plain solid WHITE (#FFFFFF). It is cut away afterwards, so draw NO floor, NO grass, NO shadow and NO scenery behind anything.
+- NO PURE WHITE INSIDE A DRAWING: white is cut away by colour. Use cream, pale grey or pale blue instead, and give every drawing a dark 1-2 pixel outline all the way round.
+- No text, labels, numbers or arrows anywhere on the image.
+- The one cell holds ONE drawing, centred. The drawing has its TRUE SHAPE: a tall strip down the middle of the cell, THREE times as tall as it is wide, reaching almost from the top of the cell to the bottom; the cell stays white to its left and right. Never stretched to the shape of the cell. NOTHING touches the frame.
+- The background is plain WHITE all round, so that the drawing can be cut out cleanly: no pale grey, no texture, no vignette.
+
+FINAL CHECK
+
+- One square cell framed by a thin black line, white background, one drawing.
+- The rope runs straight from a short post at the top to a short post at the bottom, down the RIGHT part of the drawing.
+- EVERY piece of washing hangs to the LEFT of the rope; NOTHING sticks out to the right of it. Seen at 40 pixels a square it reads as a washing line with clothes on it, not a fishbone, a feather or a coat stand.
+- Blue shirts and yellow towels, honey-wood posts: the same washing line as the lying variant 1, no darker than the game's honey-wood furniture.
+- Three times as tall as wide, the washing spread evenly over the three squares.
+- No shadow, no ground, no socks; no pure white inside the drawing (use cream); no text, labels, numbers or arrows.

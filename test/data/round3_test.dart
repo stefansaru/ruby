@@ -100,40 +100,57 @@ void main() {
   });
 
   group('doors and windows', () {
-    test('GEN-034 none is on a map unless a clue uses it', () {
-      var withOpenings = 0;
+    test('GEN-034 no door is on a map unless a clue uses it; every window '
+        'stays', () {
+      var withDoors = 0;
       for (final c in shipped()) {
         expect(
           usedOpenings(c, c.clues),
           hasLength(c.openings.length),
           reason: c.id,
         );
-        if (c.openings.isNotEmpty) withOpenings++;
+        if (c.openings.any((Opening o) => o.isDoor)) withDoors++;
       }
       // The clue family still exists: some cases do have them.
-      expect(withOpenings, greaterThan(0));
+      expect(withDoors, greaterThan(0));
     });
 
-    test('GEN-034 tutorial and easy cases have none', () {
+    test('GEN-034 tutorial and easy cases have no door; since 2026-12-10 '
+        'they have their windows (GEN-087)', () {
+      var windows = 0;
       for (final tier in <String>['tutorial', 'easy']) {
         for (final text in casePacks[tier]!) {
-          expect(parseCase(text).openings, isEmpty);
+          final c = parseCase(text);
+          expect(c.openings.where((Opening o) => o.isDoor), isEmpty);
+          windows += c.openings.length;
         }
       }
+      expect(windows, greaterThan(0));
     });
 
     test('GEN-034 a door nobody mentions is not shipped', () {
       final text = casePacks['tutorial']!.first;
       final c = parseCase(text);
+      // A wall to the east with no window in it yet (GEN-087 put one on
+      // some walls to the garden).
       final cell = c.cells.firstWhere((Cell x) {
         final east = c.neighbor(x.index, Side.east);
-        return east >= 0 && c.cells[east].area != x.area;
+        return east >= 0 &&
+            c.cells[east].area != x.area &&
+            !c.openings.any(
+              (Opening o) =>
+                  (o.cell == x.index && o.side == Side.east) ||
+                  (o.cell == east && o.side == Side.west),
+            );
       });
       final door =
           'open ${c.grids[cell.grid].name} ${cell.row + 1} ${cell.col + 1} '
           'E door\n';
       final withDoor = text.replaceFirst('person ', '${door}person ');
-      expect(parseCase(withDoor).openings, hasLength(1));
+      expect(
+        parseCase(withDoor).openings.where((Opening o) => o.isDoor),
+        hasLength(1),
+      );
       expect(checkShipped(withDoor, Tier.tutorial), contains('in no clue'));
     });
   });

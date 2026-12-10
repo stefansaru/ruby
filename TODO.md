@@ -575,13 +575,6 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     for the glossary's "Grid" card, every story: "No two cats share a row or a column,
     and the hidden thing has a row and a column of its own." (and "people", "characters").
     A change in every language once approved.
-317. [ ] **Lighting, what still waits on the owner (from the ruling of 2026-12-10, after
-    noon):** the lighting is built (APP-UX-037, DONE 317 of 2026-12-10: 15% dim, shadows
-    indoors only, a lamp, lantern, fireplace or stove indoors lifting the dim 1.6 squares
-    round it with a cream glow). Open: the light kinds and the reach confirmed or changed;
-    the daylight through the windows and the window seat is built (DONE 322); night: none,
-    closed by the owner the same afternoon. The books carry the shade at their next batch made without
-    `--reuse-pictures`.
 318. [ ] **Tall objects reaching into the square above, to investigate (owner, 2026-12-10,
     noon):** "pillar, pine tree, lamp, lantern, kiosk, flower stall, apple tree, tree, ski
     lift, statue, clock, chocolate fountain -> that are tall and could protrude vertically
@@ -597,14 +590,132 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     AI-content declaration, and the spine's direction for the continental languages (KDP
     takes either; English runs top to bottom). All marked OWNER DECIDES in the sheet
     `kdp_cover/<book>_kdp_settings.txt` of a batch.
-326. [ ] **Commit and push the closing docs of 325, install on the phone (owner,
-    2026-12-10, evening):** "commit and push. Please install on my phone."
-327. [ ] **More light sources inside the rooms, to investigate (owner, 2026-12-10,
+327. [ ] **More light sources inside the rooms, waiting on the owner (owner, 2026-12-10,
     evening):** "Please help me find ways to add lightsources inside rooms. Perhaps could
     we add more windows to the exterior for rooms? How should we proceed. Maybe add
-    lighting objects in empty squares? Please investigate." An investigation: which rooms
-    are dark today, what each way would take, a proposal; no change to the data without a
-    ruling.
+    lighting objects in empty squares? Please investigate." Investigated the same evening
+    (`output/concepts/light_sources_2026-12-10.md`; pictures `output/scratch/more/`):
+    79% of the rooms indoors are dark and 74% of the cases with indoor rooms show no
+    light at all, because a window stays only when a clue uses it (GEN-034, outline
+    only, one per room at 45%) and 8 places of 42 list a lamp that stands indoors.
+    Proposed order: (1) a window for every room with an outer wall, the garden walls
+    included, daylight reaching further than a lamp (generator and two constants, no
+    art; GEN-034 reworded, a ruling); (2) lamps indoors: the lantern added to the dark
+    Christmas rooms (data only), then a floor or table lamp drawn by the owner for the
+    everyday places, with a rule giving a lamp to every room with no outer wall; (3) a
+    view-only ceiling light only if 1 and 2 are refused. Books refrozen on the owner's
+    word only. Waiting on the rulings.
+330. [ ] **Regular shapes for the common rooms (owner, 2026-12-10, evening):** "Please try
+    to avoid irregular room shapes for common rooms, such as living room, kitchen,
+    garage, as depicted in `output/scratch/more2`. For these kind of rooms, we should use
+    more regular shapes, rectangular preferably. Can we analyze and implement some kind
+    of rule?" To analyse once 328 and 329 land: how the scene grows its areas (a random
+    frontier, `drawScene`), how far the rooms of a home are from rectangles today, and a
+    rule (a rectangle, or a bounding box nearly full, for a list of room names) with its
+    cost in redraws. Analysed the same evening (`output/concepts/room_shapes_2026-12-10.md`:
+    22% of the rooms indoors are rectangles, the Living Room 7%); a first rule built
+    behind `GenConfig.regularRooms` (off; the rooms indoors grow by whole strips) and
+    drawn in `output/scratch/more4/`. The owner's answer: "indoors rooms can be
+    rectangular, preferably, or L-shaped, unlike for instance home_cat-5-rect which looks
+    off, rooms are too stacked. Ideally the Hall should connect rooms. Rooms should be
+    regular if possible, L-shaped is also acceptable. Hallways / stairs can be narrow and
+    linear, more irregular like L-shaped, C-shaped, but preferably I-shaped". So the next
+    round, with 331: rooms rectangles or an L, the hall a narrow I (or L, C) that touches
+    the rooms it serves, no stack of strips; a floor-plan layout rather than grown blobs.
+    Not applied to the packs; the prototype left the code the same evening (it stood
+    untested under the coverage floor) and is kept in
+    `output/concepts/room_shapes_growth_2026-12-10.dart.txt`. Added by the owner on
+    `home-23-rect`: "even though it's better, I think the garage is still too big. The
+    bedroom and bathroom could be larger" (the sizes of a home's rooms, GEN-086, to be
+    weighed again with the plan: a garage for one car, a bedroom and a bathroom that are
+    not a strip).
+
+331. [ ] **Area placement that makes sense, labels over the windows (owner, 2026-12-10,
+    evening):** "please analyze grid diagrams in order to improve area placement. The
+    rooms should 'make more sense' unlike for example cat-normal-020-360.png from more3
+    makes very little sense. We could try to give specific rules to specific areas like
+    the flower paths and greenhouses to contain plants and flowers; the canal could be
+    linear from top to bottom or from left to right, or L-shaped, tool shed should be
+    rectangular. Also please note that the windows appear in front of the room labels,
+    and the Greenhouse, for instance, has two windows. Perhaps it could use more. The
+    area label should appear on top of the windows. The tool shed should contain some
+    kind of tools, maybe we could generate more if needed. Please ask me clarifications.
+    Please ensure everything is specified clearly, implemented and tested. but please
+    tackle this after we resolve the lighting issue." After 328 and 329: an analysis of
+    the Flower Market (and every place) with rules per area (shape, contents), the board
+    order changed so the tabs lie over the windows (APP-UX-008), the Greenhouse's windows,
+    the tool shed's tools (drawings if needed); clarifications first. Added the same
+    evening, on `more4/home-11-rect`: "the door to the kitchen is facing the garden,
+    directly in the plants. we can remove the door in that situation completely. Also
+    area tags should appear on top of windows. If doors are used inside a building, then
+    the rooms in that building should be connected through doors. In home-11-rect we
+    can't go from the living room into the hall for instance, we should have doors. We
+    should have a door also towards the outside. The room shape is pretty good though."
+    So: doors as a connected plan (every room of a building reached through doors, one
+    door to the outside, none onto a planted square), no longer a 45% draw per wall.
+    And, on the rest of `more4/`: "hotel-7-sheet looks pretty good"; "school-3-sheet looks
+    pretty good, a good improvement"; "train-4-sheet i don't like. The train arrangement
+    should be representative of the train, e.g. we can have long rectangular 'train
+    cars' that start with the engine, and outside we can have trainstation, or forest or
+    something on the exterior, like sea, beach, etc.. Please analyze the train concept of
+    areas. Actually each area should have its own arrangement concept that we could
+    enforce through specification, implementation and test. The goal is to improve the
+    gameplay experience of the users." So the round is one arrangement concept per
+    place (a plan: the train's cars in a row from the engine with the outdoors beside
+    them, the flower market's canal and paths, a home's hall), each written as a
+    requirement, built in the generator and held by a test.
+
+332. [ ] **Objects against the wall, and the wide standing objects (owner, 2026-12-10,
+    evening, on `more4/home-23-rect`):** "The placement of rooms in home-23-rect is pretty
+    good, however, the sofa is facing the wall, it should ideally be placed on the upper
+    wall of the living room. The vertical kitchen object is too wide and gives the
+    impression that no-one can sit beside it, perhaps it should be slightly smaller,
+    narrower. Maybe there are other objects in this situation. Please analyze." To
+    analyse with 330 and 331: a sofa (and every backed object, APP-UX-016) laid with its
+    back on a wall, the long sofa on the room's top wall; the standing kitchen worktop
+    and every other drawing that fills its squares' width measured, and the wide ones
+    listed for a narrower drawing or a cut. Added on `more4/hotel-7` and `train-4`: "the
+    bar object with two stools could be drawn bigger. Objects such as the tables, kitchen
+    counters, or similar, should be drawn blank, so that we can add different objects on
+    top of them depending on which room we're in. I know this means generating more
+    objects." and "the clothing rack makes less sense for a train" (the Train's kinds to
+    be read again, room by room, with 331). The owner: subagents may take these in
+    parallel.
+
+## 17. The night of 2026-12-10 (the owner: "plan all the things in the TODOs. I'd like to leave you running overnight")
+
+The plan: `C:\Users\stefa\.claude\plans\hazy-fluttering-fox-of-71e17b41-316a-4ce4-8ce6-a63a83d69bb0.md`
+(approved). Rulings for the night, by multiple choice and in words: commit and push each
+piece as its gates go green, a phone install only if the phone is plugged in; the
+arrangement of rooms first, then the objects, then the small fixes; each concept built,
+drawn into a new folder (`more5`...), applied to the packs, judged in the morning (one
+revert per concept); every door of a plan stays on the map; the spine (Hall, Lobby,
+Stairwell, Station Hall, Entrance) a narrow I or L or C touching every room, else rooms
+side by side with doors in a chain; GEN-086 compares rooms indoors only (the Garden may be
+bigger than the Living Room); a Hall downstairs and a new "Landing" upstairs; a door's two
+squares bare floor; table tops drawn by the view on blank tables; every floor's tile pitch
+measured and the coarse ones redrawn; the trains get Platform, Forest / Pine Wood, Shore /
+Sea, Fields / Meadow; also overnight: release plumbing, hints and engine leftovers, books,
+housekeeping of TODO.md; an arrangement audit of the 26 places in packs with whole-grid
+rules; images generated through the local MCP (Gemini first, ChatGPT after two failures,
+five tries a sheet, bundled, about $20 for the night), cut in and committed as AI-drawn
+drafts, the background left for the owner; older `output/` removed if space runs out;
+subagents in parallel.
+
+333. [ ] **The train's floors (owner, 2026-12-10, night):** "The baggage car/engine car
+    floors have too big squares. Those kind of tiles should be finer like in the
+    restaurant for instance. I think we need to redraw those." Both use `floors/metal.png`
+    (2 x 2 riveted plates per square); the Dining Car's `tile.png` is 6 x 6. Ruled:
+    measure every floor's tile pitch, redraw the coarse ones (generated tonight, drafts).
+334. [ ] **Baggage supports instead of clothing racks in the train (owner, 2026-12-10,
+    night):** "In train-4 we can use the baggage supports from the baggage car instead of
+    the clothing racks." The `h` clothes rack is listed by First Class only, in both
+    trains; the Luggage Car's luggage rack, trunk stack and mail sacks are the baggage
+    objects. With the train plan (331).
+335. [ ] **A stretched area label (owner, 2026-12-10, night):** "in cat-expert-082-360.png,
+    the Roof Terrace label appears stretched." `fitOn` in lib/widgets/area_tabs.dart sets
+    a tab's font as narrow as 60% of its width in a one-square column. With the label
+    fixes of 331.
 
 ## Parked (do not start without an owner ruling)
 

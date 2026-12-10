@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 
-import '../data/settings.dart' show WindowWall;
+import '../data/settings.dart' show WindowWall, windowSeatKinds;
 import '../engine/model.dart';
 import '../engine/objects.dart';
 import '../engine/session.dart';
@@ -997,9 +997,30 @@ class _GridPainter extends CustomPainter {
     canvas
       ..save()
       ..clipRect(outer);
+    // The window the generator writes into a window seat's wall (GEN-080,
+    // so that the seat counts as a window in a clue) is the one the seat's
+    // own drawing shows: nothing more is drawn there (owner, 2026-12-10,
+    // evening: "the seat's own drawn window is enough").
+    final seatWindows = <(int, Side)>{};
+    for (final group in objectsOf(c)) {
+      if (!windowSeatKinds.contains(c.kinds[c.cells[group.first].kind].name)) {
+        continue;
+      }
+      final side = switch (windowSeatWall(c, group)) {
+        WindowWall.top => Side.north,
+        WindowWall.left => Side.west,
+        WindowWall.right => Side.east,
+        null => null,
+      };
+      if (side == null) continue;
+      for (final i in group) {
+        seatWindows.add((i, side));
+      }
+    }
     for (final o in c.openings) {
       final x = c.cells[o.cell];
       if (x.grid != gridIndex) continue;
+      if (!o.isDoor && seatWindows.contains((o.cell, o.side))) continue;
       var (a, b) = _edge(g.rectOf(x.row, x.col), o.side);
       // On the outer wall: inward by half a wall.
       final inward = switch (o.side) {

@@ -4,27 +4,24 @@ library;
 import 'clue.dart';
 import 'model.dart';
 
-/// The doors and windows of [c] that [clues] need: doors when a clue says
-/// "in front of a door", windows likewise, and all of them when a clue is
-/// about what someone can see, because openings let people see through
-/// walls. Everything else is left off the map.
+/// The openings of [c] a map keeps: every window (since 2026-12-10, when
+/// every room indoors got its windows for the daylight, GEN-087; the owner:
+/// windows stay clues, and the window seat counts as one), and the doors
+/// that [clues] need: when a clue says "in front of a door", or is about
+/// what someone can see, because openings let people see through walls.
+/// A door no clue needs is left off the map.
 ///
 /// Both switches list every type and have no default, so a new clue or
 /// test cannot be added without deciding here whether it reads openings.
 List<Opening> usedOpenings(CaseDef c, List<Clue> clues) {
   var doors = false;
-  var windows = false;
   var sight = false;
   void look(CellTest t) {
     switch (t) {
       case Not(:final CellTest inner):
         look(inner);
       case FrontOf(:final bool door):
-        if (door) {
-          doors = true;
-        } else {
-          windows = true;
-        }
+        if (door) doors = true;
       case Sees():
         sight = true;
       case InArea() ||
@@ -59,6 +56,6 @@ List<Opening> usedOpenings(CaseDef c, List<Clue> clues) {
   clues.forEach(read);
   return <Opening>[
     for (final Opening o in c.openings)
-      if (sight || (o.isDoor ? doors : windows)) o,
+      if (!o.isDoor || sight || doors) o,
   ];
 }

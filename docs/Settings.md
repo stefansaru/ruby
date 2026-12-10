@@ -288,10 +288,22 @@ standing) along the grid's outline or a room outdoors (`windowSeatKinds`, `windo
 `lib/data/settings.dart`); the grid mirrors a standing one whose wall is at the right
 (APP-UX-016). *Why:* the owner saw one out in a room (problem 108): "The window seat should
 be adjacent to the wall", ruled "Generator + mirror" and "directly on the edge and on a
-wall from the interior towards the outside". The windows drawn in the walls are another
-matter: at most one per room indoors, at random, and only on the grid's outline
-(`_drawOpenings` in `lib/gen/gen_scene.dart`), never on a wall beside a room outdoors, so a
-window seat seldom has a drawn window beside it (TODO 251).
+wall from the interior towards the outside". Since 2026-12-10, evening, the seat's window
+is a window of the case: the generator writes a window line on each of its squares, on
+its wall, so a clue counts the seat as a window and the day comes in from it (owner: "it
+acts as a window"; the grid draws no second window there). Until then the windows drawn
+in the walls were another matter, at most one per room indoors, on the outline only, and
+a window seat seldom had one beside it (TODO 251).
+
+**Every room indoors has its windows** (GEN-087, 2026-12-10): one for every four pieces of
+outer wall, the grid's outline or a wall to a room outdoors, at most three a room, the
+window seat's counted; kept whether or not a clue uses them (GEN-034 as amended). A room
+with no outer wall gets none and keeps a lamp instead where its place lists a light kind
+(GEN-088; `lightKinds` in `lib/data/settings.dart`: lamp, lantern, fireplace, stove, fir
+tree). *Why:* the rooms indoors are drawn in shade (APP-UX-037) and the owner asked that
+evening for daylight in every room and lamps in the dark ones. The rooms half open to the
+sky, shaded between the two (`halfOpenRooms`: balconies, terraces, porches, decks, yards,
+squares, markets, the greenhouse), are a list of names read by the view only.
 
 **A pier touches water** (GEN-051, 2026-12-02). A room named Pier, Jetty, Boat House, Dock
 or Quay (`pierRooms` in `lib/data/settings.dart`) shares a wall with a water room (`waterRooms`:
