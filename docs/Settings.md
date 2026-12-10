@@ -555,6 +555,16 @@ their translations, so they can come back if the owner wants place words again.
 
 Title words: Teacup, Key, Slipper, Doorbell, Curtain, Saucepan, Cushion, Doormat, Armchair, Teapot, Photograph, Blanket.
 
+**Arrangement (GEN-090, night of 2026-12-10):** a house round its hall. The Garden is a band
+along one side; the Hall (Downstairs) or the Landing (Upstairs) a corridor one square wide
+touching every room; the rooms rectangles (or an L) on its two sides, the Living Room the
+largest (weight 3), Kitchen, Bedroom and Garage 2, the Bathroom 1, the Garage capped at six
+squares; a door from every room to the hall and one from the house to the garden (GEN-091).
+The same plan serves the cats' Home and Grandma's House. *Why:* the owner, 2026-12-10,
+evening: rooms "rectangular, preferably, or L-shaped", "the Hall should connect rooms",
+"the garage is still too big. The bedroom and bathroom could be larger"; ruled "a Hall
+downstairs and a Landing upstairs".
+
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
 | Kitchen | yes | corner counter, kitchen worktop | chair, table, shelf, plant, long table, corner counter, corner bench, kitchen worktop |
@@ -562,6 +572,7 @@ Title words: Teacup, Key, Slipper, Doorbell, Curtain, Saucepan, Cushion, Doormat
 | Bathroom | yes | bathtub | rug, plant, wardrobe, long rug, bathtub |
 | Living Room | yes | corner sofa, sofa, long sofa | chair, rug, table, plant, long table, bookcase, corner sofa, sofa, long sofa, long rug, piano |
 | Hall | yes | - | rug, plant, bookcase, long bench, wardrobe, long rug, clothes rack, bookshelf |
+| Landing (Upstairs; the Hall's twin, night of 2026-12-10) | yes | - | the Hall's |
 | Garden | no | plant, tree, hedge, flower bed, rose bush, apple tree | chair, table, plant, tree, hedge, long bench, fence, picnic blanket, flower bed, rose bush, apple tree |
 | Garage | yes | car | car, ladder, crate, bin, paint pot, tool bench |
 

@@ -6,6 +6,10 @@
 /// docs/Art.md is derived from it, so a new object here is a new sprite.
 library;
 
+import 'layout.dart';
+
+export 'layout.dart';
+
 class AreaSpec {
   const AreaSpec(
     this.name,
@@ -627,9 +631,17 @@ class SettingDef {
     this.christmas = false,
     this.awaited = const <KindSpec>[],
     this.awaitedAreas = const <AreaSpec>[],
+    this.layout = const OpenAir(),
   });
   final String id;
   final String name;
+
+  /// How the place lays out its areas (GEN-089, night of 2026-12-10): a
+  /// [House] round a hall, a [TrainLayout] of cars in a row, a [Waterside]
+  /// with its canal, or the [OpenAir] growth every place had until then.
+  /// Read by the generator only; a place keeps [OpenAir] until its own
+  /// plan is built and drawn for the owner.
+  final Layout layout;
 
   /// The kinds this place will have once they are drawn (GEN-064): listed
   /// in the rooms' [AreaSpec.awaits], with codes of their own that no kind
@@ -671,7 +683,12 @@ const List<SettingDef> settings = <SettingDef>[
       AreaSpec('Bedroom', 'brcowu0', must: 'b', grid: 1),
       AreaSpec('Bathroom', 'rpzu96', must: 'z', grid: 1),
       AreaSpec('Living Room', 'crtplofdgyu', must: 'dfg', grid: 0),
-      AreaSpec('Hall', 'rpouwxiq', grid: 1),
+      // The Hall is Downstairs and joins the rooms (the spine of the house
+      // plan, GEN-090); the Landing is its Upstairs twin (owner, 2026-12-10,
+      // night: "a Hall downstairs and a Landing upstairs"). Until then one
+      // Hall stood Upstairs only.
+      AreaSpec('Hall', 'rpouwxiq', grid: 0),
+      AreaSpec('Landing', 'rpouwxiq', grid: 1),
       AreaSpec('Garden', 'epcth2mji34', must: 'e43ph2', indoor: false, grid: 0),
       // The bin and the paint pot left the Garage to free two codes for the
       // Bathroom (owner, 2026-12-05, "Swap out small props"); the cardboard
@@ -741,6 +758,19 @@ const List<SettingDef> settings = <SettingDef>[
       'Photograph',
       'Blanket',
     ],
+    // A house round its hall (GEN-090; owner, 2026-12-10, night): the
+    // living room the largest room, the garage for one car.
+    layout: House(
+      spine: 'Hall',
+      weights: <String, int>{
+        'Living Room': 3,
+        'Kitchen': 2,
+        'Bedroom': 2,
+        'Garage': 2,
+        'Bathroom': 1,
+      },
+      caps: <String, int>{'Garage': 6},
+    ),
   ),
   SettingDef(
     'beach',

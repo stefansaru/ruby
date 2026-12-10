@@ -3,7 +3,8 @@
 // request (GEN-037), checked on every shipped case.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
-import 'package:ruby/data/settings.dart' show waterRooms;
+import 'package:ruby/data/christmas.dart' show doorFits, findSetting;
+import 'package:ruby/data/settings.dart' show AreaSpec, OpenAir, waterRooms;
 import 'package:ruby/data/title_words.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
@@ -100,49 +101,71 @@ void main() {
   });
 
   group('doors and windows', () {
-    test('GEN-034 no door is on a map unless a clue uses it; every window '
-        'stays', () {
+    // A place whose doors are a plan keeps them all (GEN-091, the night of
+    // 2026-12-10); GEN-034 binds the places with no plan.
+    bool planned(CaseDef c) => findSetting(c.setting)!.layout is! OpenAir;
+
+    test('GEN-034 no door is on a map unless a clue uses it, in a place with '
+        'no plan; every window stays', () {
       var withDoors = 0;
       for (final c in shipped()) {
         expect(
-          usedOpenings(c, c.clues),
+          usedOpenings(c, c.clues, keepDoors: planned(c)),
           hasLength(c.openings.length),
           reason: c.id,
         );
-        if (c.openings.any((Opening o) => o.isDoor)) withDoors++;
+        if (!planned(c) && c.openings.any((Opening o) => o.isDoor)) {
+          withDoors++;
+        }
       }
       // The clue family still exists: some cases do have them.
       expect(withDoors, greaterThan(0));
     });
 
-    test('GEN-034 tutorial and easy cases have no door; since 2026-12-10 '
-        'they have their windows (GEN-087)', () {
+    test('GEN-034 tutorial and easy cases of a place with no plan have no '
+        'door; since 2026-12-10 they have their windows (GEN-087)', () {
       var windows = 0;
       for (final tier in <String>['tutorial', 'easy']) {
         for (final text in casePacks[tier]!) {
           final c = parseCase(text);
-          expect(c.openings.where((Opening o) => o.isDoor), isEmpty);
-          windows += c.openings.length;
+          if (!planned(c)) {
+            expect(c.openings.where((Opening o) => o.isDoor), isEmpty);
+          }
+          windows += c.openings.where((Opening o) => !o.isDoor).length;
         }
       }
       expect(windows, greaterThan(0));
     });
 
     test('GEN-034 a door nobody mentions is not shipped', () {
-      final text = casePacks['tutorial']!.first;
-      final c = parseCase(text);
-      // A wall to the east with no window in it yet (GEN-087 put one on
-      // some walls to the garden).
-      final cell = c.cells.firstWhere((Cell x) {
-        final east = c.neighbor(x.index, Side.east);
-        return east >= 0 &&
-            c.cells[east].area != x.area &&
-            !c.openings.any(
-              (Opening o) =>
-                  (o.cell == x.index && o.side == Side.east) ||
-                  (o.cell == east && o.side == Side.west),
-            );
-      });
+      // A case of a place with no plan, and in it a wall to the east that
+      // a door may stand in (one side a building, GEN-044) with no window
+      // in it yet (GEN-087 put one on some walls to the garden).
+      late CaseDef c;
+      late String text;
+      late Cell cell;
+      for (final t in casePacks['tutorial']!) {
+        c = parseCase(t);
+        if (planned(c)) continue;
+        final place = findSetting(c.setting)!;
+        AreaSpec spec(int a) =>
+            place.areas.firstWhere((s) => s.name == c.areas[a].name);
+        final found = c.cells.where((Cell x) {
+          final east = c.neighbor(x.index, Side.east);
+          return east >= 0 &&
+              c.cells[east].area != x.area &&
+              doorFits(spec(x.area), spec(c.cells[east].area)) &&
+              !c.openings.any(
+                (Opening o) =>
+                    (o.cell == x.index && o.side == Side.east) ||
+                    (o.cell == east && o.side == Side.west),
+              );
+        });
+        if (found.isEmpty) continue;
+        text = t;
+        cell = found.first;
+        break;
+      }
       final door =
           'open ${c.grids[cell.grid].name} ${cell.row + 1} ${cell.col + 1} '
           'E door\n';

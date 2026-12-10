@@ -453,6 +453,9 @@ const Map<String, N> brAreas = <String, N>{
   // English area name), kept apart from the Lobby's "Saguão" (pt-PT
   // "Átrio").
   'Hall': ('Entrada', 'f'),
+  // The upstairs twin of the Hall (night of 2026-12-10, GEN-090); an agent
+  // draft for the native readers (TODO 142).
+  'Landing': ('Patamar', 'm'),
   'school|Hall': ('Salão', 'm'),
   // The same hall at Christmas (problem 108, 2026-12-05; was "Entrada").
   'school_xmas|Hall': ('Salão', 'm'),

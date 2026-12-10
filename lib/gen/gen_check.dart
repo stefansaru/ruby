@@ -113,7 +113,12 @@ String? checkShipped(String text, Tier tier) {
 
   final oddDoor = misplacedDoor(c);
   if (oddDoor != null) return oddDoor;
-  if (usedOpenings(c, c.clues).length != c.openings.length) {
+  // A place whose doors are a plan keeps them all (GEN-091); any other
+  // shows a door only where a clue uses it (GEN-034).
+  final planned =
+      (findSetting(c.setting)?.layout ?? const OpenAir()) is! OpenAir;
+  if (usedOpenings(c, c.clues, keepDoors: planned).length !=
+      c.openings.length) {
     return 'a door is on the map but in no clue';
   }
   final said = <String>{};

@@ -357,10 +357,19 @@ the packs with the change that caused them.
   suspect has three statements in all, where the scene has that many true things left to
   say. They are drawn last so they never decide which draw is accepted, and the solvers
   never read them (GEN-035).
-- **Doors and windows.** A draw places doors because clues may use them; once the clues
-  are chosen, every door no clue needs is removed (GEN-034). A door is drawn only
-  between two areas of which one at least is indoors, and never onto water (GEN-044,
-  2026-11-29: a door between the rocks and the sea makes no sense). Every room indoors
+- **The arrangement of the areas.** Every place names a plan (GEN-089, `SettingDef.layout`,
+  night of 2026-12-10): the open-air growth every place had (areas grown square by square
+  from random seeds), or a plan of its own. A house (`House`: the homes, the cats' home,
+  Grandma's) lays its garden as a band along one side, its hall as a corridor one square
+  wide and its rooms as rectangles on the corridor's two sides, sized by weight (GEN-090).
+  The train and the waterside plans follow (TODO 331).
+- **Doors and windows.** In a place with a plan the doors are a plan too (GEN-091): a tree
+  from the hall to every room, one door from the house to the garden, none onto a square
+  that holds an object, and every one kept on the map. Elsewhere a draw places doors
+  because clues may use them; once the clues are chosen, every door no clue needs is
+  removed (GEN-034). A door is drawn only between two areas of which one at least is
+  indoors, and never onto water (GEN-044, 2026-11-29: a door between the rocks and the sea
+  makes no sense). Every room indoors
   has its windows and keeps them whether or not a clue uses them (GEN-087, 2026-12-10:
   they let the day into the shaded rooms, APP-UX-037): one for every four pieces of
   outer wall, the grid's outline or a wall to a room outdoors, at most three a room; a

@@ -5,6 +5,8 @@ library;
 
 import 'dart:math';
 
+import '../data/christmas.dart' show findSetting;
+import '../data/layout.dart';
 import '../engine/case_text.dart';
 import '../engine/clue.dart';
 import '../engine/exact_solver.dart';
@@ -95,7 +97,12 @@ GenOutcome generateCase(GenConfig cfg, {GenProfile? profile}) {
       clues: clues,
       liar: cfg.liar,
       // No door or window that no clue speaks of (GEN-034).
-      openings: usedOpenings(scene, clues),
+      // A place whose doors are a plan keeps them all (GEN-091).
+      openings: usedOpenings(
+        scene,
+        clues,
+        keepDoors: (cfg.layout ?? findSetting(cfg.setting)!.layout) is! OpenAir,
+      ),
     );
     final found = _timed(
       profile,

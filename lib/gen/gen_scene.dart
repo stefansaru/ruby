@@ -15,6 +15,7 @@ import '../engine/objects.dart' show objectGroups;
 import '../engine/story.dart' show detectiveFinds;
 import 'gen_check.dart' show dryPier, narrowLine;
 import 'gen_config.dart';
+import 'gen_layout.dart';
 
 const List<(String, String)> _names = <(String, String)>[
   ('Anna', 'Adam'), ('Bea', 'Ben'), ('Cora', 'Carl'), ('Dana', 'Dan'),
@@ -113,6 +114,7 @@ List<KindSpec> _kindsFor(List<KindSpec> all, KindSpec? shown, int size) {
 const Map<String, int> homeRoomRank = <String, int>{
   'Bathroom': 0,
   'Hall': 0,
+  'Landing': 0,
   'Bedroom': 1,
   'Kitchen': 1,
   'Living Room': 2,
@@ -122,14 +124,19 @@ const Map<String, int> homeRoomRank = <String, int>{
 /// GEN-086: a room of a lower [homeRoomRank] is no larger than one of a
 /// higher rank, a bathroom or a hall strictly smaller than a living room,
 /// and a living room no smaller than any other area, home room or not.
-/// Rooms without a rank (a Garden, a Garage) are bound only by the living
-/// room. True when no such rooms are present.
-bool homeRoomsOk(List<String> names, List<int> sizes) {
+/// Rooms without a rank (a Garage, a Reading Nook) are bound only by the
+/// living room; an area that is not [measured] (an area outdoors, a
+/// Garden or a Yard; the spine of a house laid out as a plan, GEN-090,
+/// whose length is the house's) is not measured against it at all (owner,
+/// 2026-12-10, night: "the Living Room is the largest ROOM, the Garden may
+/// be bigger"; every area is measured when [measured] is not given). True
+/// when no such rooms are present.
+bool homeRoomsOk(List<String> names, List<int> sizes, {List<bool>? measured}) {
   for (var i = 0; i < names.length; i++) {
     final ri = homeRoomRank[names[i]];
-    if (ri == null) continue;
+    if (ri == null || measured != null && !measured[i]) continue;
     for (var j = 0; j < names.length; j++) {
-      if (i == j) continue;
+      if (i == j || measured != null && !measured[j]) continue;
       final rj = homeRoomRank[names[j]];
       if (ri == 2) {
         if (sizes[i] < sizes[j]) return false;
@@ -152,10 +159,18 @@ bool homeRoomsOk(List<String> names, List<int> sizes) {
 /// hall's as large as the living room swaps with an unranked room's that
 /// is smaller. Rooms without a rank keep their regions unless such a swap
 /// needs one.
-List<int>? homeRoomOrder(List<String> names, List<int> sizes) {
+List<int>? homeRoomOrder(
+  List<String> names,
+  List<int> sizes, {
+  List<bool>? measured,
+}) {
   final n = names.length;
   final order = List<int>.generate(n, (int a) => a);
-  int? rankAt(int a) => homeRoomRank[names[order[a]]];
+  // An area that is not measured (outdoors; a house plan's spine) keeps
+  // its region and its name and is never compared (GEN-086 as amended on
+  // the night of 2026-12-10).
+  bool inside(int a) => measured == null || measured[order[a]];
+  int? rankAt(int a) => inside(a) ? homeRoomRank[names[order[a]]] : null;
   void swap(int a, int b) {
     final t = order[a];
     order[a] = order[b];
@@ -169,9 +184,9 @@ List<int>? homeRoomOrder(List<String> names, List<int> sizes) {
   ];
   if (living.length > 1) return null;
   if (living.isNotEmpty) {
-    var largest = 0;
-    for (var a = 1; a < n; a++) {
-      if (sizes[a] > sizes[largest]) largest = a;
+    var largest = living.single;
+    for (var a = 0; a < n; a++) {
+      if (inside(a) && sizes[a] > sizes[largest]) largest = a;
     }
     if (sizes[largest] > sizes[living.single]) swap(living.single, largest);
   }
@@ -199,7 +214,7 @@ List<int>? homeRoomOrder(List<String> names, List<int> sizes) {
       if (rankAt(a) != 0 || sizes[a] < sizes[lr]) continue;
       var moved = false;
       for (var u = 0; u < n && !moved; u++) {
-        if (rankAt(u) == null && sizes[u] < sizes[lr]) {
+        if (rankAt(u) == null && inside(u) && sizes[u] < sizes[lr]) {
           swap(a, u);
           moved = true;
         }
@@ -208,7 +223,10 @@ List<int>? homeRoomOrder(List<String> names, List<int> sizes) {
     }
   }
   final after = <String>[for (var a = 0; a < n; a++) names[order[a]]];
-  return homeRoomsOk(after, sizes) ? order : null;
+  final afterMeasured = measured == null
+      ? null
+      : <bool>[for (var a = 0; a < n; a++) measured[order[a]]];
+  return homeRoomsOk(after, sizes, measured: afterMeasured) ? order : null;
 }
 
 /// Whether an outdoor area of one grid is shut in by areas indoors
@@ -441,6 +459,9 @@ String detectiveFindOfId(String id) {
 CaseDef? drawScene(GenConfig cfg, Random rnd) {
   final setting = findSetting(cfg.setting)!;
   final areaPool = List<AreaSpec>.of(setting.areas)..shuffle(rnd);
+  // The arrangement the scene is drawn by (GEN-089): the place's own, or
+  // the one a picture test forces on the slot.
+  final layout = cfg.layout ?? setting.layout;
 
   final grids = <GridDef>[];
   final areas = <AreaDef>[];
@@ -504,19 +525,12 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       rows,
       (_) => List<int>.filled(cols, -1),
     );
-    final free = <(int, int)>[
-      for (var r = 0; r < rows; r++)
-        for (var k = 0; k < cols; k++)
-          if (has[r][k]) (r, k),
-    ]..shuffle(rnd);
     final first = areas.length;
-    for (var a = 0; a < wanted; a++) {
-      final (r, k) = free[a];
-      areaOf[r][k] = first + a;
-      final spec = areaPool[areaSpecs.length];
+    // An area takes the next letter; the water of a Cats case is closed:
+    // no cat and no find on its bare floor (GEN-070). No random call: the
+    // other modes draw as before.
+    void adopt(AreaSpec spec) {
       areaSpecs.add(spec);
-      // The water of a Cats case is closed: no cat and no find on its bare
-      // floor (GEN-070). No random call: the other modes draw as before.
       areas.add(
         AreaDef(
           String.fromCharCode(65 + areas.length),
@@ -525,29 +539,51 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         ),
       );
     }
-    var filled = wanted;
-    while (filled < count) {
-      final frontier = <(int, int, int)>[];
-      for (var r = 0; r < rows; r++) {
-        for (var k = 0; k < cols; k++) {
-          if (!has[r][k] || areaOf[r][k] >= 0) continue;
-          for (final (dr, dc) in const <(int, int)>[
-            (-1, 0),
-            (1, 0),
-            (0, -1),
-            (0, 1),
-          ]) {
-            final rr = r + dr;
-            final kk = k + dc;
-            if (rr < 0 || kk < 0 || rr >= rows || kk >= cols) continue;
-            if (areaOf[rr][kk] >= 0) frontier.add((r, k, areaOf[rr][kk]));
+
+    // The areas fill the grid by the place's plan (GEN-089, `Layout`): a
+    // place with none seeds them at random and grows them square by square
+    // as it always did, with the same random calls in the same order
+    // (growBlobs); a house is laid out round its spine (GEN-090).
+    switch (layout) {
+      case OpenAir():
+        final free = <(int, int)>[
+          for (var r = 0; r < rows; r++)
+            for (var k = 0; k < cols; k++)
+              if (has[r][k]) (r, k),
+        ]..shuffle(rnd);
+        for (var a = 0; a < wanted; a++) {
+          final (r, k) = free[a];
+          areaOf[r][k] = first + a;
+          adopt(areaPool[areaSpecs.length]);
+        }
+        if (!growBlobs(
+          areaOf: areaOf,
+          has: has,
+          count: count,
+          filled: wanted,
+          rnd: rnd,
+        )) {
+          return null; // The cut split the grid.
+        }
+      case House():
+        final laid = layoutHouse(
+          plan: layout,
+          areaOf: areaOf,
+          has: has,
+          pool: areaPool.sublist(areaSpecs.length),
+          wanted: wanted,
+          first: first,
+          rnd: rnd,
+        );
+        if (laid == null) return null;
+        laid.forEach(adopt);
+        for (var r = 0; r < rows; r++) {
+          for (var k = 0; k < cols; k++) {
+            if (has[r][k] && areaOf[r][k] < 0) return null;
           }
         }
-      }
-      if (frontier.isEmpty) return null; // The cut split the grid.
-      final (r, k, a) = frontier[rnd.nextInt(frontier.length)];
-      areaOf[r][k] = a;
-      filled++;
+      case TrainLayout() || Waterside():
+        return null; // No plan built yet.
     }
     final sizes = List<int>.filled(wanted, 0);
     for (final row in areaOf) {
@@ -566,6 +602,13 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     final order = homeRoomOrder(
       <String>[for (var a = 0; a < wanted; a++) areaSpecs[first + a].name],
       sizes,
+      // Outdoors is not measured, nor the spine of a house plan (its
+      // length is the house's, GEN-090).
+      measured: <bool>[
+        for (var a = 0; a < wanted; a++)
+          areaSpecs[first + a].indoor &&
+              !(layout is House && areaSpecs[first + a].name == layout.spine),
+      ],
     );
     if (order == null) return null;
     final specsDrawn = <AreaSpec>[
@@ -1033,7 +1076,21 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
   // a line with none, which holds no case, or with one, which gives a cat
   // away at once. No random call, as above.
   if (cfg.cats && narrowLine(scene) != null) return null;
-  final openings = _drawOpenings(scene, areaSpecs, rnd);
+  // The doors of a place with a plan are a plan too (GEN-091): a tree from
+  // the spine to every room, one door outside; a room that cannot be
+  // joined through a bare-floor wall makes the scene a redraw.
+  List<Opening>? planned;
+  if (layout is! OpenAir) {
+    planned = <Opening>[];
+    final indoor = <bool>[for (final s in areaSpecs) s.indoor];
+    final spine = layout is House ? layout.spine : null;
+    for (var g = 0; g < grids.length; g++) {
+      final doors = planDoors(scene, g, indoor, spine, rnd);
+      if (doors == null) return null;
+      planned.addAll(doors);
+    }
+  }
+  final openings = _drawOpenings(scene, areaSpecs, rnd, planned: planned);
   final solution = _drawPlacement(scene, rnd);
   if (solution == null) return null;
   return CaseDef(
@@ -1174,7 +1231,12 @@ List<Person> _christmasPeople(
 /// where no window took the wall. Until that evening a room had one
 /// window at most, with a 45% chance, on the outline only, and kept it
 /// only when a clue used it.
-List<Opening> _drawOpenings(CaseDef c, List<AreaSpec> specs, Random rnd) {
+List<Opening> _drawOpenings(
+  CaseDef c,
+  List<AreaSpec> specs,
+  Random rnd, {
+  List<Opening>? planned,
+}) {
   final doors = <(int, int), List<Opening>>{};
   final walls = <int, List<(int, Side)>>{};
   bool outside(int cell) => cell < 0 || !specs[c.cells[cell].area].indoor;
@@ -1182,9 +1244,10 @@ List<Opening> _drawOpenings(CaseDef c, List<AreaSpec> specs, Random rnd) {
     for (final side in Side.values) {
       final other = c.neighbor(cell.index, side);
       if (specs[cell.area].indoor && outside(other)) {
-        walls
-            .putIfAbsent(cell.area, () => <(int, Side)>[])
-            .add((cell.index, side));
+        walls.putIfAbsent(cell.area, () => <(int, Side)>[]).add((
+          cell.index,
+          side,
+        ));
       }
       if (other >= 0 &&
           c.cells[other].area > cell.area &&
@@ -1195,13 +1258,27 @@ List<Opening> _drawOpenings(CaseDef c, List<AreaSpec> specs, Random rnd) {
       }
     }
   }
-  final drawnDoors = <Opening>[
-    for (final List<Opening> list in doors.values)
-      if (rnd.nextInt(100) < 45) list[rnd.nextInt(list.length)],
-  ];
+  // The doors: the plan's (GEN-091) where the place has one, else a 45%
+  // draw per pair of neighbouring areas, as always.
+  final drawnDoors =
+      planned ??
+      <Opening>[
+        for (final List<Opening> list in doors.values)
+          if (rnd.nextInt(100) < 45) list[rnd.nextInt(list.length)],
+      ];
   final openings = <Opening>[];
   final taken = <(int, Side)>{};
   final has = <int, int>{};
+  // A planned door is sure: its wall is taken before any window.
+  if (planned != null) {
+    for (final door in planned) {
+      final n = c.neighbor(door.cell, door.side);
+      taken
+        ..add((door.cell, door.side))
+        ..add((n, Side.values[(door.side.index + 2) % 4]));
+      openings.add(door);
+    }
+  }
   // The window seats' windows first (GEN-080).
   for (final group in objectGroups(c.cells, c.grids)) {
     final first = c.cells[group.first];
@@ -1254,13 +1331,15 @@ List<Opening> _drawOpenings(CaseDef c, List<AreaSpec> specs, Random rnd) {
   // (the parser refuses two), seen from either room. A door onto the
   // garden gives way to the room's window; the door was drawn first, so
   // the random calls fall as they did.
-  for (final door in drawnDoors) {
-    final n = c.neighbor(door.cell, door.side);
-    final back = (n, Side.values[(door.side.index + 2) % 4]);
-    if (taken.contains((door.cell, door.side)) || taken.contains(back)) {
-      continue;
+  if (planned == null) {
+    for (final door in drawnDoors) {
+      final n = c.neighbor(door.cell, door.side);
+      final back = (n, Side.values[(door.side.index + 2) % 4]);
+      if (taken.contains((door.cell, door.side)) || taken.contains(back)) {
+        continue;
+      }
+      openings.add(door);
     }
-    openings.add(door);
   }
   return openings;
 }

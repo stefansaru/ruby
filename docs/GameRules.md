@@ -173,7 +173,10 @@ murder keyword anywhere, this would help the rating, and make the book more chil
   water (GEN-044, 2026-11-29; `docs/Settings.md` says which areas are indoors). Every
   room indoors has windows on its outer walls, whether or not a clue uses them (GEN-087,
   2026-12-10), and a window seat's window is one of them, written into its wall: a
-  person on the seat is in front of a window (GEN-080).
+  person on the seat is in front of a window (GEN-080). In a place laid out as a plan
+  (the homes first, night of 2026-12-10) the doors are a plan as well: every room is
+  reached through doors, one door leads outside, none opens onto an object, and every
+  one stays on the map (GEN-091).
 
 ## 3. Coordinates
 

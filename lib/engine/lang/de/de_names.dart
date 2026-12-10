@@ -588,6 +588,9 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'Bathroom': DeArea('Bad', _n),
   'Living Room': DeArea('Wohnzimmer', _n),
   'Hall': DeArea('Diele', _f),
+  // The upstairs twin of the Hall (night of 2026-12-10, GEN-090); an agent
+  // draft for the native readers (TODO 142).
+  'Landing': DeArea('Treppenflur', _m),
   // The school's Hall is its assembly hall, as in every language (owner,
   // 2026-12-06, the drawing: long benches in rows).
   'school|Hall': DeArea('Aula', _f),

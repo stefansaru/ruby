@@ -11,6 +11,8 @@ const Map<String, String> floorOfArea = <String, String>{
   'Bathroom': 'tile',
   'Living Room': 'wood',
   'Hall': 'wood',
+  // The Hall's upstairs twin (night of 2026-12-10, GEN-090).
+  'Landing': 'wood',
   'Garden': 'grass',
   'Garage': 'concrete',
   'Sand': 'sand',

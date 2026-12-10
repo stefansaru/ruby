@@ -622,7 +622,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // the Garage's two kinds of one square.
       AreaSpec('Bathroom', 'rp7uz6', must: 'z', grid: 1),
       AreaSpec('Living Room', 'erm2tlofdguy', must: 'fdg', grid: 0),
-      AreaSpec('Hall', 'rpoiwuxq', grid: 1),
+      // The Hall Downstairs, the spine of the house plan (GEN-090); the
+      // Landing its Upstairs twin (owner, 2026-12-10, night).
+      AreaSpec('Hall', 'rpoiwuxq', grid: 0),
+      AreaSpec('Landing', 'rpoiwuxq', grid: 1),
       AreaSpec('Snowy Garden', 'c348hij', indoor: false, grid: 0),
       AreaSpec('Garage', 'av589', must: 'a', grid: 0, animals: true),
     ],
@@ -671,6 +674,19 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('9', 'tool bench', sit: false, shape: Shape.two),
     ],
     <String>[],
+    // A house round its hall (GEN-090; owner, 2026-12-10, night): the
+    // living room the largest room, the garage for one car.
+    layout: House(
+      spine: 'Hall',
+      weights: <String, int>{
+        'Living Room': 3,
+        'Kitchen': 2,
+        'Bedroom': 2,
+        'Garage': 2,
+        'Bathroom': 1,
+      },
+      caps: <String, int>{'Garage': 6},
+    ),
     christmas: true,
   ),
   SettingDef(

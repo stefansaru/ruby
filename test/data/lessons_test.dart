@@ -251,11 +251,13 @@ void main() {
         expect(anywhere, contains(p.id), reason: '${c.id}: ${p.name}');
       }
     }
-    // Lesson 10: Frosty stood in the Home's Hall, indoors; Ginger since.
+    // Lesson 10: Frosty stood in the Home's upstairs Hall, indoors; Ginger
+    // since; the room is the Landing since the night of 2026-12-10 (the
+    // Hall went Downstairs, GEN-090).
     final ten = lessonCase(lessons[9], Mode.christmas);
     final e = ten.people.indexWhere((Person p) => p.name == 'Ginger');
     expect(e, 4);
-    expect(ten.areas[ten.cells[ten.solution![e]].area].name, 'Hall');
+    expect(ten.areas[ten.cells[ten.solution![e]].area].name, 'Landing');
   });
 
   test('the words of a step follow the story', () {

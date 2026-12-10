@@ -554,6 +554,9 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Greenhouse': EsNoun.m('Invernadero'),
   'Gym': EsNoun.m('Gimnasio'),
   'Hall': EsNoun.m('Pasillo'),
+  // The upstairs twin of the Hall (night of 2026-12-10, GEN-090); an agent
+  // draft for the native readers (TODO 142).
+  'Landing': EsNoun.m('Rellano'),
   'school|Hall': EsNoun.m('Salón'),
   // The same hall at Christmas (problem 108, 2026-12-05; was "Pasillo").
   'school_xmas|Hall': EsNoun.m('Salón'),

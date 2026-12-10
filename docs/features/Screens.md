@@ -331,7 +331,7 @@ Seen in pictures (`output/shots/view_round/`), on no phone. Manual checks: MT-31
 Owner's rulings on `output/explore_emulator_2026-12-01/report.md`.
 
 - **Tabs under the people** (APP-UX-008; the people went under the tabs on 2026-12-03,
-  see "The board round"): doors and windows are drawn over the tabs with the area names; every tab is 35% opaque (over an object only until the owner
+  see "The board round"): the tabs with the area names are drawn over the doors and windows (since the night of 2026-12-10; the other way round from 2026-12-02 until then, APP-UX-008); every tab is 35% opaque (over an object only until the owner
   asked for all, 2026-12-02, problem 35), its white name edged all round; a name is never smaller
   than the grid's numbers, and is cut with an ellipsis only past its stretch of wall.
   Reason: the tabs hid a door, a vase and a head, and were too small to read on 10x10.

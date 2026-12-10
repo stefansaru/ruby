@@ -497,6 +497,9 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Bathroom': RoArea('Baie', 'în', 'baie'),
   'Living Room': RoArea('Living', 'în', 'living'),
   'Hall': RoArea('Hol', 'pe', 'hol'),
+  // The upstairs twin of the Hall (night of 2026-12-10, GEN-090); an agent
+  // draft for the native readers (TODO 142).
+  'Landing': RoArea('Palier', 'pe', 'palier'),
   'Garden': RoArea('Grădină', 'în', 'grădină'),
   'Garage': RoArea('Garaj', 'în', 'garaj'),
   // beach

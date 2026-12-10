@@ -4,6 +4,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/books/books.dart';
 import 'package:ruby/data/cases.dart';
+import 'package:ruby/data/christmas.dart' show findSetting;
+import 'package:ruby/data/layout.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/gen/gen_scene.dart';
@@ -105,10 +107,24 @@ void main() {
     for (final text in texts) {
       final c = parseCase(text);
       if (c.areas.any((a) => homeRoomRank.containsKey(a.name))) homes++;
+      // The outdoors is not measured, nor the spine of a house laid out as
+      // a plan (GEN-090; the night of 2026-12-10).
+      final place = findSetting(c.setting);
+      final layout = place?.layout ?? const OpenAir();
+      bool measured(String name) {
+        final spec = place?.areas.where((a) => a.name == name).firstOrNull;
+        if (spec != null && !spec.indoor) return false;
+        return !(layout is House && name == layout.spine);
+      }
+
       for (var g = 0; g < c.grids.length; g++) {
         final (names, sizes) = _rooms(c, g);
         expect(
-          homeRoomsOk(names, sizes),
+          homeRoomsOk(
+            names,
+            sizes,
+            measured: <bool>[for (final n in names) measured(n)],
+          ),
           isTrue,
           reason: '${c.id} grid $g: ${Map.fromIterables(names, sizes)}',
         );

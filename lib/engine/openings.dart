@@ -13,7 +13,14 @@ import 'model.dart';
 ///
 /// Both switches list every type and have no default, so a new clue or
 /// test cannot be added without deciding here whether it reads openings.
-List<Opening> usedOpenings(CaseDef c, List<Clue> clues) {
+List<Opening> usedOpenings(
+  CaseDef c,
+  List<Clue> clues, {
+  bool keepDoors = false,
+}) {
+  // A place whose doors are a plan keeps every one of them on the map
+  // (GEN-091; the generator says so, the engine reads no place data).
+  if (keepDoors) return List<Opening>.of(c.openings);
   var doors = false;
   var sight = false;
   void look(CellTest t) {

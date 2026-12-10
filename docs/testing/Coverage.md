@@ -47,7 +47,7 @@ reached 99.73% on 2026-12-01, rounded down to a whole percent. Raise it when cov
 rises; never lower it to let a change in. `--floor N` overrides it for one run, and
 `--lcov PATH` reads another file.
 
-CI (`.github/workflows/dart.yml`) runs gates 1 to 4 only as of 2026-12-01.
+CI (`.github/workflows/dart.yml`) runs all five gates since the night of 2026-12-10 (TODO 13; gates 1 to 4 only from 2026-12-01 until then).
 
 ## 3. Before and after (2026-12-01)
 

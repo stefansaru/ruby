@@ -105,3 +105,6 @@ Conventions:
 | [GEN-086](GEN-086.md) | The rooms of a home keep their sizes in order: no bathroom or hall larger than a bedroom or a kitchen, the living room the largest |
 | [GEN-087](GEN-087.md) | Every room indoors has its windows: one per four pieces of outer wall, at most three |
 | [GEN-088](GEN-088.md) | A room indoors with no window keeps a lamp |
+| [GEN-089](GEN-089.md) | A place lays out its areas by a plan, and a place without one grows as before |
+| [GEN-090](GEN-090.md) | A house is laid out as a plan: rooms as rectangles round a spine, the outdoors along a side |
+| [GEN-091](GEN-091.md) | Doors are a plan: every room of a building is reached through doors, one door leads outside, no door opens onto an object |

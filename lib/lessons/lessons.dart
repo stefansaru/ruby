@@ -420,7 +420,7 @@ title Two Grids
 setting home
 area K Kitchen
 area L Living Room
-area H Hall
+area H Landing
 area B Bedroom
 kind d sit sofa
 kind t block fireplace

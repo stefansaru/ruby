@@ -438,7 +438,7 @@ solution A=1:1:1 V=1:2:4
     // and the Roofs (the chimney).
     // The two Sleepers, which asked for their bed, ask for their bunk
     // berths since the afternoon of 2026-12-03.
-    expect(areas, 202);
+    expect(areas, 205);
     // The Ship's Bridge (its wheel) and the Stable's Tack Room (its saddle
     // rack) ask since their drawings came (input/new26, 2026-12-05).
     expect(asking, 130);
@@ -772,7 +772,7 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
         );
       }
     }
-    expect(areas, 202);
+    expect(areas, 205);
     // What the plan marks as a landmark stands once in an area (GEN-045).
     for (final name in <String>[
       'piano', 'pool table', 'bathtub', 'blackboard', 'wagon', 'footbridge',

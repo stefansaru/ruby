@@ -6,9 +6,10 @@ checks a person runs are in [testing/ManualTestPlan.md](testing/ManualTestPlan.m
 ## 1. The gates
 
 Run before every commit, in this order. `doctor.sh` / `doctor.ps1` run them all and
-stop at the first failure. CI (`.github/workflows/dart.yml`) runs the first four
-(checked against both scripts and the workflow on 2026-12-01); the fifth, the
-coverage floor, was added to the scripts the same day (TODO 13) and is not in CI yet.
+stop at the first failure. CI (`.github/workflows/dart.yml`) runs all five since the
+night of 2026-12-10 (TODO 13: the test step with `--coverage`, then the floor); until
+then it ran the first four (checked against both scripts and the workflow on
+2026-12-01). The first run with the fifth gate is still to be watched (TODO 55).
 
 Gate 3 is no longer quick: it builds every pack again, the everyday Very hard pack in
 4 minutes 37 seconds and the Christmas pack in 2 minutes 33 seconds on the owner's

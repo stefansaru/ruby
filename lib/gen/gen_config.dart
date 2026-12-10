@@ -2,6 +2,7 @@
 library;
 
 import '../data/christmas.dart';
+import '../data/layout.dart';
 import '../engine/model.dart' show lostThings;
 import '../engine/tier.dart';
 
@@ -35,6 +36,7 @@ class GenConfig {
     this.find,
     this.attempts = 1500,
     this.searchBudget = drawSearchBudget,
+    this.layout,
   }) {
     if (id.isEmpty) throw ArgumentError.value(id, 'id', 'must not be empty');
     if (find != null && lost != null) {
@@ -133,9 +135,16 @@ class GenConfig {
   /// search of it, before the draw is given up (GEN-067).
   final int searchBudget;
 
+  /// The arrangement to draw the scene by, in place of the setting's own
+  /// (`SettingDef.layout`, GEN-089): null takes the setting's. Set by the
+  /// picture tests that show the owner a plan before its place is switched
+  /// to it; the packs never set it.
+  final Layout? layout;
+
   /// This slot with another seed or budget; everything else the same.
   GenConfig copyWith({int? seed, int? searchBudget, int? attempts}) =>
       GenConfig(
+        layout: layout,
         id: id,
         tier: tier,
         setting: setting,

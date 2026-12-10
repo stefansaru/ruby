@@ -28,6 +28,9 @@ const Map<String, Place> plAreas = <String, Place>{
   'Bathroom': Place('Łazienka', 'w', 'łazience'),
   'Living Room': Place('Salon', 'w', 'salonie'),
   'Hall': Place('Hol', 'w', 'holu'),
+  // The upstairs twin of the Hall (night of 2026-12-10, GEN-090); an agent
+  // draft for the native readers (TODO 142).
+  'Landing': Place('Podest', 'na', 'podeście'),
   'Garden': Place('Ogród', 'w', 'ogrodzie'),
   'Garage': Place('Garaż', 'w', 'garażu'),
   // beach

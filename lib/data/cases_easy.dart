@@ -9,42 +9,45 @@
 const List<String> easyCases = <String>[
   '''
 case easy-001
-title The Peculiar Ruby in the Kitchen
+title The Peculiar Ruby in the Landing
 setting home
 area A Hall
-area B Bathroom
-area C Kitchen
-area D Garage
+area B Kitchen
+area C Landing
+area D Bedroom
 kind p block plant
-kind z sit bathtub
 kind k block kitchen worktop
-kind s block shelf
-kind a sit car
+kind q block bookshelf
+kind b sit bed
+kind c sit chair
 grid Home 5 5
-B.. Bz1 A.. Ap. A..
-B.. Bz1 C.. Ck2 C..
-C.. C.. C.. Ck2 C..
-Cs. C.. D.. Da3 Da3
-C.. D.. D.. D.. D..
-open Home 1 3 N window
-open Home 2 1 W window
+C.. C.. B.. B.. Bk1
+C.. Cq. B.. B.. Bk1
+A.. Ap. A.. A.. A..
+D.. Dc. D.. D.. D..
+D.. D.. Db2 Db2 D..
+open Home 2 1 S door
+open Home 2 3 S door
+open Home 4 1 N door
 open Home 3 1 W window
-open Home 5 1 S window
+open Home 1 4 N window
+open Home 2 5 E window
+open Home 1 1 N window
 open Home 4 5 E window
-open Home 5 2 S window
+open Home 5 1 S window
+open Home 5 1 W window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dana f
-silent V Val m
-clue A is in A
-clue A is col 3
-clue B is on z
-clue C is col 4
-clue C is on a
-clue D is beside s
-clue D is row 3
-solution A=1:1:3 B=1:2:2 C=1:4:4 D=1:3:1 V=1:5:5
+person D Dan m
+silent V Vlad m
+clue A is beside k
+clue B is beside b
+clue B is row 4
+clue C is in A
+clue D is beside q
+clue D is col 1
+solution A=1:1:4 B=1:4:3 C=1:3:5 D=1:2:1 V=1:5:2
 ''',
   '''
 case easy-002
@@ -298,7 +301,7 @@ solution A=1:4:3 B=1:2:4 C=1:1:5 D=1:3:1 V=1:5:2
 ''',
   '''
 case easy-009
-title The Peculiar Key in the Woods
+title The Peculiar Key in the Kitchen
 setting camp
 area A Field
 area B Woods
@@ -449,40 +452,43 @@ case easy-013
 title The Precious Necklace in the Bathroom
 setting home
 area A Hall
-area B Living Room
-area C Kitchen
-area D Bathroom
+area B Bathroom
+area C Living Room
+area D Garage
 kind p block plant
+kind z sit bathtub
 kind g sit long sofa
 kind r sit rug
-kind k block kitchen worktop
-kind z sit bathtub
+kind a sit car
 grid Home 5 5
-Bg1 Bg1 Bg1 B.. B..
-Br. B.. B.. C.. B..
-A.. Ap. A.. C.. C..
-D.. Dz3 A.. C.. Ck2
-D.. Dz3 C.. C.. Ck2
+Bz1 B.. D.. D.. Da3
+Bz1 B.. D.. D.. Da3
+A.. A.. Ap. A.. A..
+C.. C.. C.. C.. Cr.
+C.. C.. Cg2 Cg2 Cg2
+open Home 2 2 S door
+open Home 2 4 S door
+open Home 4 1 N door
 open Home 3 1 W window
 open Home 1 1 N window
-open Home 1 3 N window
-open Home 2 1 W window
-open Home 4 5 E window
-open Home 5 5 E window
-open Home 5 1 W window
+open Home 4 1 W window
+open Home 5 1 S window
+open Home 5 3 S window
+open Home 1 5 N window
+open Home 1 5 E window
 person A Adam m
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
 silent V Victor m
-clue A is beside z
-clue B is in C
-clue C is row 5
-clue C is beside k
-clue D is col 3
-clue D is on g
-extra B is row 3
-solution A=1:4:1 B=1:3:5 C=1:5:4 D=1:1:3 V=1:2:2
+clue A is beside g
+clue A is col 5
+clue B is in B
+clue C is row 2
+clue C is on z
+clue D is beside p
+extra B is beside z
+solution A=1:4:5 B=1:1:2 C=1:2:1 D=1:3:4 V=1:5:3
 ''',
   '''
 case easy-014
@@ -887,42 +893,43 @@ solution A=1:2:3 B=1:5:2 C=1:1:5 D=1:4:4 V=1:3:1
 ''',
   '''
 case easy-025
-title The Treasured Pocket Watch in the Garage
+title The Treasured Pocket Watch in the Hall
 setting home
-area A Garage
+area A Garden
 area B Hall
-area C Bedroom
-area D Living Room
-kind a sit car
+area C Landing
+area D Bedroom
+kind e block tree
 kind q block bookshelf
+kind w block wardrobe
 kind b sit bed
-kind g sit long sofa
-kind r sit rug
+kind c sit chair
 grid Home 5 5
-Aa1 Aa1 A.. Dg3 B..
-A.. A.. D.. Dg3 Bq.
-C.. Cb2 Dr. Dg3 D..
-C.. Cb2 C.. D.. D..
-C.. C.. C.. D.. D..
-open Home 1 1 W window
+A.. Ae. A.. A.. A..
+C.. C.. C.. Cw1 Cw1
+B.. B.. B.. Bq. Bq.
+D.. D.. D.. D.. D..
+D.. Db2 Db2 D.. Dc.
+open Home 2 1 S door
+open Home 4 3 N door
+open Home 2 1 N door
+open Home 3 5 E window
 open Home 2 1 W window
-open Home 1 5 N window
-open Home 3 1 W window
+open Home 2 4 N window
 open Home 4 1 W window
-open Home 1 4 N window
-open Home 5 5 S window
-person A Adam m
-person B Ben m
-person C Carl m
+open Home 5 1 W window
+open Home 5 2 S window
+person A Anna f
+person B Bea f
+person C Cora f
 person D Dan m
-silent V Vanda f
-clue A is on r
-clue B is row 5
-clue B is beside b
-clue C is in B
-clue D is beside a
-extra D is row 2
-solution A=1:3:3 B=1:5:2 C=1:1:5 D=1:2:1 V=1:4:4
+silent V Victor m
+clue A is in C
+clue B is col 5
+clue B is beside c
+clue C is beside e
+clue D is beside q
+solution A=1:2:2 B=1:4:5 C=1:1:1 D=1:3:3 V=1:5:4
 ''',
   '''
 case easy-026
@@ -2196,41 +2203,46 @@ solution A=1:1:1 B=1:3:2 C=1:5:5 D=1:4:4 V=1:2:3
 ''',
   '''
 case easy-061
-title The Wonderful Ruby in the Hall
+title The Wonderful Ruby in the Kitchen
 setting home
 area A Hall
-area B Garage
-area C Bedroom
-area D Bathroom
-kind p block plant
-kind a sit car
+area B Kitchen
+area C Living Room
+area D Bedroom
+kind q block bookshelf
+kind k block kitchen worktop
+kind d sit sofa
+kind r sit rug
 kind b sit bed
-kind z sit bathtub
 grid Home 5 5
-A.. A.. Ap. Dz3 Dz3
-A.. A.. D.. D.. D..
-C.. C.. C.. C.. C..
-C.. Cb2 B.. Ba1 Ba1
-C.. Cb2 B.. B.. B..
+D.. D.. B.. B.. B..
+Db3 Db3 Bk1 Bk1 B..
+A.. A.. Aq. Aq. A..
+C.. Cr. C.. C.. C..
+Cd2 Cd2 C.. C.. C..
+open Home 2 5 S door
+open Home 4 1 N door
+open Home 1 2 E door
+open Home 3 1 W window
+open Home 1 4 N window
+open Home 2 5 E window
+open Home 4 5 E window
+open Home 5 2 S window
+open Home 5 5 E window
 open Home 1 1 N window
-open Home 1 1 W window
-open Home 5 4 S window
-open Home 5 5 S window
-open Home 3 5 E window
-open Home 5 1 S window
-open Home 1 5 E window
 person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dana f
-silent V Vlad m
-clue A is corner
-clue A is on z
-clue B is on a
-clue C is on b
-clue D is in D
-extra D is row 2
-solution A=1:1:5 B=1:4:4 C=1:5:2 D=1:2:3 V=1:3:1
+silent V Vera f
+clue A is beside r
+clue B is in A
+clue C is beside k
+clue D is col 1
+clue D is beside b
+extra A is row 4
+extra B is beside q
+solution A=1:4:3 B=1:3:2 C=1:2:5 D=1:1:1 V=1:5:4
 ''',
   '''
 case book-detective-03-25
@@ -2493,7 +2505,7 @@ solution A=1:4:2 B=1:2:1 C=1:1:3 D=1:3:4 V=1:5:5
 ''',
   '''
 case easy-069
-title The Wonderful Key in the Tents
+title The Wonderful Key in the Kitchen
 setting camp
 area A Field
 area B Tents
@@ -2641,40 +2653,46 @@ solution A=1:1:3 B=1:2:1 C=1:4:2 D=1:3:4 V=1:5:5
 ''',
   '''
 case easy-073
-title The Lucky Necklace in the Garden
+title The Lucky Necklace in the Hall
 setting home
-area A Garage
-area B Hall
-area C Garden
-area D Bathroom
-kind a sit car
-kind 7 block cardboard box
+area A Hall
+area B Kitchen
+area C Landing
+area D Garage
 kind q block bookshelf
-kind 4 block apple tree
-kind z sit bathtub
+kind k block kitchen worktop
+kind p block plant
+kind a sit car
+kind 5 block crate
 grid Home 5 5
-Dz2 Dz2 B.. A7. A..
-D.. D.. Bq. Aa1 A..
-C.. C.. B.. Aa1 A..
-C.. C4. A.. A.. A..
-C.. C.. C.. A.. A..
+C.. C.. Bk1 Bk1 B..
+C.. Cp. B.. B.. B..
+A.. Aq. Aq. A.. A..
+D.. D5. D.. D.. D..
+Da2 Da2 D.. D.. D..
+open Home 2 1 S door
+open Home 2 4 S door
+open Home 4 4 N door
+open Home 3 5 E window
 open Home 1 4 N window
 open Home 1 5 N window
-open Home 4 3 S window
-open Home 1 3 N window
-open Home 1 2 N window
-open Home 2 2 S window
-person A Anna f
+open Home 2 1 W window
+open Home 4 5 E window
+open Home 5 1 W window
+open Home 5 5 S window
+person A Adam m
 person B Bea f
-person C Carl m
-person D Dan m
-silent V Val m
-clue A is on z
-clue B is row 5
-clue B is beside 4
-clue C is on a
+person C Cora f
+person D Dana f
+silent V Victor m
+clue A is in B
+clue B is row 4
+clue C is row 2
+clue C is in C
 clue D is beside q
-solution A=1:1:1 B=1:5:2 C=1:2:4 D=1:3:3 V=1:4:5
+extra A is beside k
+extra B is beside 5
+solution A=1:1:5 B=1:4:3 C=1:2:1 D=1:3:4 V=1:5:2
 ''',
   '''
 case easy-074
@@ -3090,39 +3108,41 @@ case easy-085
 title The Unlucky Pocket Watch in the Garden
 setting home
 area A Garden
-area B Bedroom
-area C Garage
-area D Hall
-kind p block plant
-kind b sit bed
+area B Hall
+area C Living Room
+area D Bedroom
+kind h block hedge
+kind w block wardrobe
+kind g sit long sofa
 kind r sit rug
-kind a sit car
+kind b sit bed
 grid Home 5 5
-A.. Dr. D.. B.. B..
-Ap. D.. D.. D.. B..
-A.. Dr. B.. B.. Br.
-B.. B.. Bb1 Bb1 C..
-B.. B.. C.. Ca2 Ca2
-open Home 2 5 E window
-open Home 4 1 W window
-open Home 5 1 W window
-open Home 4 5 E window
-open Home 5 5 E window
-open Home 1 2 N window
+A.. C.. Cr. Bw2 D..
+Ah1 C.. Cg3 Bw2 Db4
+Ah1 C.. Cg3 B.. Db4
+A.. C.. Cg3 B.. D..
+A.. C.. C.. B.. D..
+open Home 5 3 E door
+open Home 5 5 W door
+open Home 1 2 W door
+open Home 1 4 N window
 open Home 1 3 N window
-person A Adam m
-person B Ben m
+open Home 4 2 W window
+open Home 5 2 W window
+open Home 2 5 E window
+open Home 5 5 S window
+person A Anna f
+person B Bea f
 person C Cora f
 person D Dana f
-silent V Vera f
-clue A is beside r
-clue B is in B
-clue B is row 1
-clue C is beside a
-clue C is col 5
-clue D is beside p
-extra A is in D
-solution A=1:2:2 B=1:1:4 C=1:4:5 D=1:3:1 V=1:5:3
+silent V Val m
+clue A is beside g
+clue A is row 4
+clue B is beside b
+clue C is in A
+clue D is in B
+extra C is corner
+solution A=1:4:2 B=1:1:5 C=1:5:1 D=1:3:4 V=1:2:3
 ''',
   '''
 case easy-086
@@ -3539,40 +3559,41 @@ solution A=1:2:2 B=1:1:5 C=1:3:4 D=1:4:3 E=1:6:6 V=1:5:1
 case easy-097
 title The Enchanted Gold Coin in the Kitchen
 setting home
-area A Hall
-area B Living Room
+area A Garden
+area B Hall
 area C Kitchen
-area D Bedroom
-kind p block plant
-kind d sit sofa
+area D Living Room
+kind e block tree
+kind o block bookcase
+kind k block kitchen worktop
+kind f sit corner sofa
 kind r sit rug
-kind n block corner counter
-kind b sit bed
 grid Home 5 5
-C.. C.. C.. D.. D..
-Ap. C.. D.. Db3 Db3
-A.. C.. Bd1 B.. B..
-C.. Cn2 Bd1 B.. B..
-Cn2 Cn2 Br. B.. B..
-open Home 3 1 W window
-open Home 4 5 E window
-open Home 5 4 S window
-open Home 1 3 N window
-open Home 4 1 W window
+Ae. D.. D.. B.. Ck2
+A.. D.. D.. B.. Ck2
+A.. D.. D.. Bo1 C..
+A.. Dr. Df3 Bo1 C..
+A.. Df3 Df3 B.. C..
+open Home 2 3 E door
+open Home 5 5 W door
+open Home 3 2 W door
 open Home 1 4 N window
+open Home 1 5 E window
+open Home 4 5 E window
+open Home 1 2 N window
+open Home 2 2 W window
+open Home 5 3 S window
 person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dan m
-silent V Vanda f
-clue A is beside d
-clue A is row 4
-clue B is in C
-clue C is beside b
-clue C is row 1
-clue D is in A
-extra B is col 2
-solution A=1:4:4 B=1:2:2 C=1:1:5 D=1:3:1 V=1:5:3
+silent V Viola f
+clue A is in C
+clue B is beside e
+clue C is on f
+clue D is beside o
+extra C is beside r
+solution A=1:3:5 B=1:2:1 C=1:4:3 D=1:5:4 V=1:1:2
 ''',
   '''
 case easy-098
@@ -4550,49 +4571,51 @@ solution A=1:3:2 B=1:1:4 C=1:6:1 D=1:5:5 E=1:2:6 V=1:4:3
 ''',
   '''
 case easy-121
-title The Midnight Ruby in the Hall
+title The Midnight Ruby in the Landing
 setting home
-area A Bathroom
-area B Kitchen
-area C Garage
-area D Hall
-area E Garden
-kind z sit bathtub
+area A Garden
+area B Hall
+area C Landing
+area D Kitchen
+area E Living Room
+kind p block plant
+kind q block bookshelf
 kind n block corner counter
-kind a sit car
+kind f sit corner sofa
 kind r sit rug
-kind 3 block rose bush
 grid Home 6 6
-B.. B.. Bn2 E3. D.. D..
-B.. Bn2 Bn2 E.. D.. Dr.
-B.. B.. C.. E3. E.. E..
-B.. C.. C.. E.. E.. Az1
-B.. Ca3 Ca3 C.. A.. Az1
-B.. C.. C.. C.. A.. A..
-open Home 4 6 N window
-open Home 4 6 W window
-open Home 1 1 W window
-open Home 2 3 E window
-open Home 6 1 S window
-open Home 3 3 E window
-open Home 6 3 S window
+Dn1 Dn1 D.. D.. C.. C..
+D.. Dn1 D.. D.. Cq. C..
+B.. Bq. Bq. B.. B.. B..
+E.. E.. E.. E.. Er. Ef2
+E.. E.. E.. E.. Ef2 Ef2
+A.. A.. A.. A.. A.. Ap.
+open Home 2 4 S door
+open Home 2 6 S door
+open Home 4 4 N door
+open Home 5 1 S door
+open Home 3 6 E window
 open Home 1 6 E window
-open Home 2 5 W window
+open Home 1 1 W window
+open Home 1 4 N window
+open Home 4 6 E window
+open Home 5 3 S window
+open Home 5 6 E window
 person A Adam m
 person B Bea f
 person C Carl m
 person D Dana f
 person E Eva f
-silent V Vince m
-clue A is beside n
-clue B is in D
-clue C is on a
-clue D is on r
-clue E is in C
-extra A is col 2
-extra B is row 1
-extra E is row 6
-solution A=1:3:2 B=1:1:5 C=1:5:3 D=1:2:6 E=1:6:4 V=1:4:1
+silent V Vanda f
+clue A is beside q
+clue B is beside r
+clue C is row 2
+clue D is corner
+clue E is beside p
+extra A is in B
+extra B is row 4
+extra C is beside n
+solution A=1:3:1 B=1:4:4 C=1:2:3 D=1:1:6 E=1:6:5 V=1:5:2
 ''',
   '''
 case book-detective-06-52
@@ -5065,51 +5088,51 @@ solution A=1:6:4 B=1:1:1 C=1:4:5 D=1:5:3 E=1:2:6 V=1:3:2
 ''',
   '''
 case easy-133
-title The Moonlit Necklace in the Garage
+title The Moonlit Necklace in the Garden
 setting home
-area A Living Room
-area B Garage
-area C Kitchen
-area D Bathroom
-area E Garden
-kind d sit sofa
+area A Garden
+area B Hall
+area C Landing
+area D Bedroom
+area E Living Room
+kind 4 block apple tree
+kind x block clothes rack
+kind p block plant
+kind b sit bed
+kind g sit long sofa
 kind r sit rug
-kind a sit car
-kind k block kitchen worktop
-kind z sit bathtub
-kind 3 block rose bush
 grid Home 6 6
-C.. C.. C.. C.. D.. Dz4
-C.. C.. Ck3 Ck3 A.. Dz4
-C.. A.. A.. Ar. A.. D..
-A.. Ar. A.. A.. E3. E..
-A.. Ad1 E.. E.. E.. E3.
-A.. Ad1 Ba2 Ba2 B.. B..
-open Home 4 3 S window
-open Home 4 4 S window
-open Home 5 2 E window
-open Home 6 3 N window
-open Home 6 3 S window
-open Home 6 6 S window
-open Home 1 2 N window
-open Home 1 3 N window
-open Home 1 6 N window
+C.. Cp. D.. D.. D.. Db2
+C.. C.. D.. D.. D.. Db2
+B.. Bx1 Bx1 B.. B.. B..
+E.. E.. E.. Er. E.. E..
+E.. E.. E.. Eg3 Eg3 Eg3
+A.. A.. A.. A4. A.. A..
+open Home 2 1 S door
+open Home 2 4 S door
+open Home 4 5 N door
+open Home 5 3 S door
+open Home 3 6 E window
+open Home 1 1 N window
+open Home 1 5 N window
 open Home 2 6 E window
-person A Anna f
+open Home 5 1 S window
+open Home 5 4 S window
+open Home 5 5 S window
+person A Adam m
 person B Bea f
 person C Cora f
 person D Dan m
 person E Eva f
-silent V Vanda f
-clue A is row 1
-clue A is beside z
+silent V Viola f
+clue A is on r
 clue B is in B
-clue C is in E
-clue D is col 4
-clue D is beside r
-clue E is beside k
-extra C is row 5
-solution A=1:1:5 B=1:6:6 C=1:5:3 D=1:4:4 E=1:2:2 V=1:3:1
+clue C is row 2
+clue C is on b
+clue D is in C
+clue E is beside 4
+extra D is col 1
+solution A=1:4:4 B=1:3:5 C=1:2:6 D=1:1:1 E=1:6:3 V=1:5:2
 ''',
   '''
 case easy-134
@@ -5587,46 +5610,50 @@ solution A=1:5:5 B=1:2:1 C=1:6:3 D=1:1:6 E=1:3:2 V=1:4:4
 case easy-145
 title The Starlit Pocket Watch in the Garage
 setting home
-area A Hall
-area B Garage
-area C Garden
-area D Living Room
-area E Bedroom
-kind p block plant
+area A Garden
+area B Hall
+area C Garage
+area D Bedroom
+area E Bathroom
+kind 4 block apple tree
+kind q block bookshelf
 kind a sit car
-kind h block hedge
-kind g sit long sofa
-kind r sit rug
 kind b sit bed
+kind r sit rug
+kind z sit bathtub
 grid Home 6 6
-D.. D.. D.. D.. D.. D..
-D.. D.. Dg3 Dg3 Dg3 D..
-E.. E.. B.. B.. Dr. D..
-C.. E.. E.. Ba1 Ba1 A..
-C.. Ch2 E.. Eb4 Eb4 Ap.
-C.. Ch2 E.. E.. E.. A..
-open Home 5 6 E window
-open Home 1 2 N window
-open Home 1 3 N window
-open Home 1 4 N window
-open Home 3 1 W window
-open Home 5 3 W window
-open Home 6 3 W window
+Ez3 Ez3 E.. C.. C.. C..
+E.. E.. E.. Ca1 Ca1 C..
+Bq. Bq. B.. B.. B.. B..
+D.. D.. D.. Db2 Db2 D..
+D.. D.. D.. Dr. D.. D..
+A.. A.. A.. A.. A4. A4.
+open Home 2 3 S door
+open Home 2 6 S door
+open Home 4 3 N door
+open Home 5 2 S door
+open Home 3 6 E window
+open Home 1 5 N window
+open Home 1 6 N window
+open Home 5 1 S window
+open Home 5 1 W window
+open Home 5 5 S window
+open Home 1 1 W window
+open Home 2 1 W window
 person A Anna f
 person B Ben m
-person C Cora f
+person C Carl m
 person D Dan m
-person E Eli m
-silent V Val m
-clue A is on a
-clue B is beside h
-clue C is in E
-clue D is beside b
-clue D is col 5
-clue E is corner
-extra C is col 2
-extra E is in D
-solution A=1:4:4 B=1:5:1 C=1:3:2 D=1:6:5 E=1:1:6 V=1:2:3
+person E Eva f
+silent V Vanda f
+clue A is beside q
+clue B is beside a
+clue C is in A
+clue D is col 2
+clue D is on z
+clue E is on b
+clue E is beside r
+solution A=1:3:3 B=1:2:6 C=1:6:1 D=1:1:2 E=1:4:4 V=1:5:5
 ''',
   '''
 case easy-146
@@ -6095,49 +6122,53 @@ solution A=1:3:1 B=1:5:2 C=1:1:4 D=1:2:5 E=1:6:6 V=1:4:3
 ''',
   '''
 case easy-157
-title The Last Gold Coin in the Garden
+title The Last Gold Coin in the Hall
 setting home
 area A Hall
-area B Garage
-area C Living Room
-area D Garden
-area E Bedroom
+area B Living Room
+area C Garage
+area D Bedroom
+area E Bathroom
 kind q block bookshelf
-kind a sit car
-kind d sit sofa
+kind f sit corner sofa
 kind r sit rug
-kind 4 block apple tree
+kind a sit car
 kind b sit bed
+kind z sit bathtub
 grid Home 6 6
-B.. B.. B.. B.. C.. C..
-B.. Ba1 Ba1 B.. Cd2 C..
-D.. D4. B.. A.. Cd2 C..
-D.. E.. Eb3 Aq. Cr. C..
-E.. E.. Eb3 A.. C.. C..
-E.. E.. E.. E.. C.. C..
-open Home 1 1 W window
-open Home 2 1 S window
-open Home 3 3 W window
+D.. D.. D.. B.. B.. Bf1
+D.. D.. D.. B.. Bf1 Bf1
+Db3 Db3 D.. B.. Br. B..
+Aq. A.. A.. A.. A.. Aq.
+E.. E.. Ez4 C.. C.. C..
+E.. E.. Ez4 Ca2 Ca2 C..
+open Home 3 3 S door
+open Home 3 4 S door
+open Home 5 2 N door
+open Home 5 5 N door
+open Home 4 1 W window
 open Home 1 6 N window
-open Home 4 6 E window
+open Home 2 6 E window
 open Home 5 6 E window
-open Home 4 2 N window
-open Home 4 2 W window
-open Home 6 4 S window
-person A Anna f
+open Home 6 6 S window
+open Home 1 1 N window
+open Home 3 1 W window
+open Home 5 1 W window
+open Home 6 3 S window
+person A Adam m
 person B Ben m
-person C Cora f
-person D Dan m
+person C Carl m
+person D Dana f
 person E Eva f
 silent V Vera f
-clue A is on b
-clue B is on r
-clue C is beside a
-clue C is row 2
-clue D is in E
+clue A is on a
+clue B is in C
+clue C is row 1
+clue C is beside f
+clue D is on b
 clue E is beside q
-extra D is col 2
-solution A=1:5:3 B=1:4:5 C=1:2:1 D=1:6:2 E=1:3:4 V=1:1:6
+extra B is col 6
+solution A=1:6:4 B=1:5:6 C=1:1:5 D=1:3:1 E=1:4:2 V=1:2:3
 ''',
   '''
 case easy-158
@@ -7639,49 +7670,51 @@ solution A=1:4:2 B=1:6:5 C=1:2:3 D=1:1:4 E=1:5:1 V=1:3:6
 ''',
   '''
 case easy-193
-title The Sparkling Necklace in the Hall
+title The Sparkling Necklace in the Garden
 setting home
-area A Hall
-area B Bathroom
-area C Living Room
-area D Garden
-area E Garage
-kind x block clothes rack
+area A Garden
+area B Hall
+area C Bedroom
+area D Bathroom
+area E Landing
+kind 3 block rose bush
+kind w block wardrobe
+kind b sit bed
 kind z sit bathtub
-kind f sit corner sofa
-kind r sit rug
-kind 4 block apple tree
-kind m sit picnic blanket
-kind a sit car
+kind u sit long rug
 grid Home 6 6
-Cf3 Cf3 C.. D4. D.. D..
-Cf3 C.. C.. D.. D.. Dm4
-Cr. C.. C.. D.. D.. Dm4
-B.. Bz2 C.. C.. Ea5 Ea5
-B.. Bz2 C.. E.. E.. E..
-B.. Ax1 Ax1 A.. A.. E..
-open Home 6 4 S window
-open Home 4 1 W window
-open Home 1 2 N window
+E.. Eu5 B.. C.. C.. A..
+E.. Eu5 Bw1 C.. C.. A3.
+E.. Eu5 Bw1 C.. C.. A..
+E.. E.. B.. Cb2 Cb2 A3.
+D.. D.. B.. C.. Cw3 A..
+Dz4 Dz4 B.. C.. Cw3 A..
+open Home 4 2 E door
+open Home 1 4 W door
+open Home 5 2 E door
+open Home 1 5 E door
 open Home 1 3 N window
-open Home 1 3 E window
-open Home 4 5 N window
-open Home 4 6 E window
+open Home 1 5 N window
+open Home 5 5 E window
+open Home 6 5 S window
+open Home 6 1 W window
+open Home 1 1 N window
+open Home 4 1 W window
 person A Adam m
 person B Ben m
-person C Carl m
-person D Dan m
+person C Cora f
+person D Dana f
 person E Eva f
-silent V Vicky f
-clue A is in A
-clue B is beside 4
-clue C is in B
-clue D is row 5
-clue D is in C
-clue E is on f
-clue E is corner
-extra C is on z
-solution A=1:6:5 B=1:2:4 C=1:4:2 D=1:5:3 E=1:1:1 V=1:3:6
+silent V Vlad m
+clue A is corner
+clue B is row 6
+clue B is beside w
+clue C is col 3
+clue D is beside u
+clue D is row 3
+clue E is on b
+extra A is in A
+solution A=1:1:6 B=1:6:4 C=1:5:3 D=1:3:1 E=1:4:5 V=1:2:2
 ''',
   '''
 case book-detective-12-111

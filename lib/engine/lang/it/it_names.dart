@@ -582,6 +582,9 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Greenhouse': ItNoun.f('Serra'),
   'Gym': ItNoun.f('Palestra'),
   'Hall': ItNoun.m('Ingresso'),
+  // The upstairs twin of the Hall (night of 2026-12-10, GEN-090); an agent
+  // draft for the native readers (TODO 142).
+  'Landing': ItNoun.m('Pianerottolo'),
   // The assembly hall of both schools (owner, 2026-12-06: long benches in
   // rows, the piano in the Christmas one).
   'school|Hall': ItNoun.f('Aula magna'),

@@ -32,7 +32,10 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // more would have to go.
       AreaSpec('Bathroom', 'rpvuz', must: 'z', grid: 1),
       AreaSpec('Living Room', 'crtplofdguy467', must: 'fdg', grid: 0),
-      AreaSpec('Hall', 'rpoiwuq8', grid: 1),
+      // The Hall Downstairs, the spine of the house plan (GEN-090); the
+      // Landing its Upstairs twin (owner, 2026-12-10, night).
+      AreaSpec('Hall', 'rpoiwuq8', grid: 0),
+      AreaSpec('Landing', 'rpoiwuq8', grid: 1),
       AreaSpec('Garden', 'ctpehijm2', must: 'peh2', indoor: false, grid: 0),
       // Without the ladder (2026-12-05) a cat tree keeps the Garage's three
       // long kinds (a long bench left a slot of the Cats pack with no case).
@@ -83,6 +86,19 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('7', 'window seat', sit: true, shape: Shape.two),
     ],
     <String>[],
+    // A house round its hall (GEN-090; owner, 2026-12-10, night): the
+    // living room the largest room, the garage for one car.
+    layout: House(
+      spine: 'Hall',
+      weights: <String, int>{
+        'Living Room': 3,
+        'Kitchen': 2,
+        'Bedroom': 2,
+        'Garage': 2,
+        'Bathroom': 1,
+      },
+      caps: <String, int>{'Garage': 6},
+    ),
   ),
   SettingDef(
     'farm_cat',
