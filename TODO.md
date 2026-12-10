@@ -565,7 +565,8 @@ morning, the Cats book's tags, the float words and the room sizes. Done (DONE.md
 305 (the hint walks), 306 to 309 (the KDP cover, the settings sheet, the reviews), 312
 (the tags at full width, the bottom wall, printed half opaque), 313 (the float chips),
 314 (GEN-086, the rooms' sizes; every pack and book made again), 315 (the Cats
-book's subtitle), 316 (the QR code on the cover). Left:
+book's subtitle), 316 (the QR code on the cover), 319 (the Cats book sent; committed and
+pushed, d910731), 320 (the build installed on the phone). Left:
 
 310. [ ] **Proposed copy, waiting on the owner (from 303):** the game never says outright
     that the find takes a row and a column of its own; How to play says "look for it on
@@ -592,10 +593,6 @@ book's subtitle), 316 (the QR code on the cover). Left:
     needs taller drawings from the owner (80 x 80 + N, anchored at the bottom), a "tall"
     class in the normaliser, the painter clipping at the frame; the overhang per kind
     proposed. Waiting on the owner's rulings and art.
-319. [ ] **Owner, 2026-12-10, afternoon:** "send me the Cats book when the batch ends";
-    commit and push when the chain and the gates are green.
-320. [ ] **Owner, 2026-12-10, afternoon:** "can you please install on my phone?" (the
-    release build, as an update over adb, gates green first).
 311. [ ] **The cover, waiting on the owner:** the design (proposed; no final title, TODO
     49), the author's name on KDP, the cover finish, the list price, the reading age, the
     AI-content declaration, and the spine's direction for the continental languages (KDP

@@ -2203,7 +2203,8 @@ its level.
   `casePacks[...].first` and the first cases changed (they now pick a case by what they
   need: a bare corner square, an object in the top-left third; the corner tap moved under
   the area's tag); `tabs_test` expected solid printed tabs and `tab_spot_test` the
-  Playground's name down its column (TODO 312).
+  Playground's name down its column (TODO 312). Gates green (1812 tests, 99.11%);
+  committed and pushed (d910731); the release build installed on the phone (TODO 319, 320).
 
 ### The owner at noon, 2026-12-10 (TODO 315 to 318)
 
