@@ -619,7 +619,9 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     places' concepts (the audit's towns, farmstead, mountain, lake, ship), the Greenhouse's
     extra windows, the tool shed's tools (a drawing to ask), weights for the waterside's
     rooms (the Tool Shed comes out large).
-
+    Night of 2026-12-11: the Greenhouse has twice the windows (GEN-087 amended, `glassRooms`;
+    `output/scratch/more9/`). Left of 331: the other places' concepts (the audit), the shed's
+    tools (a drawing), the waterside weights.
 332. [ ] **Objects against the wall, and the wide standing objects (owner, 2026-12-10,
     evening, on `more4/home-23-rect`):** "The placement of rooms in home-23-rect is pretty
     good, however, the sofa is facing the wall, it should ideally be placed on the upper
@@ -636,7 +638,11 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     Merged on 2026-12-11 (2598a7c): left of 332 is the VIEW WIRING of the table tops
     (`lib/data/table_tops.dart` names a top per room; `case_grid.dart` must draw
     `assets/art/tops/<name>.png` over a blank table or counter, after the object and before
-    the shade), the lying bar at full length, and your judgement of the drafts. Added on `more4/hotel-7` and `train-4`: "the
+    the shade), the lying bar at full length, and your judgement of the drafts.
+    The blank drawings cover one way only (lying `_h1`, the corner `ne1`, the one-square
+    table, desk and dining table): before the view can switch, a second sheet must draw
+    the `_h2`, `_v1`, `_v2` and the other corners blank, else a board would mix blank tables
+    with drawn ones. Added on `more4/hotel-7` and `train-4`: "the
     bar object with two stools could be drawn bigger. Objects such as the tables, kitchen
     counters, or similar, should be drawn blank, so that we can add different objects on
     top of them depending on which room we're in. I know this means generating more

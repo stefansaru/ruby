@@ -27,7 +27,9 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       # The tests run once, with coverage: the fifth gate reads what they write.
-      - run: flutter test --coverage --reporter=failures-only
+      # The timeout factor: the runner is slower than the desk, where the
+      # slowest tests already pass 30 s (2026-12-11, TODO 55).
+      - run: flutter test --coverage --reporter=failures-only --timeout 3x
       - run: dart run tool/generate_cases.dart --dry-run
       - run: dart run tool/check_cases.dart
       # Gate 5 since 2026-12-10 (TODO 13): line coverage of lib/engine + lib/gen,

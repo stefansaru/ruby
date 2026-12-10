@@ -1414,8 +1414,12 @@ List<Opening> _drawOpenings(
   final areas = walls.keys.toList()..sort();
   for (final area in areas) {
     final pieces = walls[area]!.where((p) => !taken.contains(p)).toList();
+    // A room of glass has twice the windows (GEN-087 as amended).
+    final glass = glassRooms.contains(specs[area].name);
     final due =
-        (walls[area]!.length / wallPerWindow).ceil().clamp(1, windowsAtMost) -
+        (walls[area]!.length / (glass ? wallPerGlassWindow : wallPerWindow))
+            .ceil()
+            .clamp(1, glass ? glassWindowsAtMost : windowsAtMost) -
         (has[area] ?? 0);
     for (var k = 0; k < due && pieces.isNotEmpty; k++) {
       final stretch = pieces.length / (due - k);

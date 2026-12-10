@@ -2405,3 +2405,7 @@ phone; committed and pushed.
   every place (GEN-069). German says Standlampe, not Stehlampe (GEN-060 reads "stehl").
   The fuzz test's mirror check skips a case with a seat (GEN-077: a standing tractor
   mirrored top to bottom moves its seat). Every pack made again.
+- **The Greenhouse's windows (331, night of 2026-12-11):** a room of glass (`glassRooms`,
+  the Greenhouse) has a window for every two pieces of outer wall, six at most (GEN-087
+  amended; owner on more4/flowers-3: "the greenhouse should have more windows"); pictures
+  `output/scratch/more9/`; every pack made again. CI's test step gets `--timeout 3x`.

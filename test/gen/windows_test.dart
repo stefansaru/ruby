@@ -84,6 +84,7 @@ void main() {
       'a room with no outer wall has none', () {
     var rooms = 0;
     var three = 0;
+    var glassRoomsSeen = 0;
     for (final c in generated()) {
       final indoor = indoorOf(c);
       final walls = outerWalls(c, indoor);
@@ -112,9 +113,13 @@ void main() {
       for (var a = 0; a < c.areas.length; a++) {
         if (!indoor[a]) continue;
         final pieces = walls[a]?.length ?? 0;
-        final due = pieces == 0
-            ? 0
-            : (pieces / wallPerWindow).ceil().clamp(1, windowsAtMost);
+        // A room of glass has twice the windows (GEN-087 as amended on
+        // 2026-12-11).
+        final glass = glassRooms.contains(c.areas[a].name);
+        final per = glass ? wallPerGlassWindow : wallPerWindow;
+        final most = glass ? glassWindowsAtMost : windowsAtMost;
+        final due = pieces == 0 ? 0 : (pieces / per).ceil().clamp(1, most);
+        if (glass && due > 1) glassRoomsSeen++;
         expect(
           windows[a] ?? 0,
           due,
@@ -127,6 +132,7 @@ void main() {
     }
     expect(rooms, greaterThan(1000));
     expect(three, greaterThan(100));
+    expect(glassRoomsSeen, greaterThan(50));
   });
 
   test('GEN-080 a window seat has a window line on each of its squares, on '

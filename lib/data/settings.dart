@@ -448,6 +448,14 @@ const Set<String> lightKinds = <String>{
 const int wallPerWindow = 4;
 const int windowsAtMost = 3;
 
+/// Rooms of glass (owner, 2026-12-10, evening, on `more4/flowers-3`: "the
+/// greenhouse should have more windows"; built on the night of
+/// 2026-12-11, GEN-087 amended): a window for every [wallPerGlassWindow]
+/// pieces of outer wall, [glassWindowsAtMost] at most.
+const Set<String> glassRooms = <String>{'Greenhouse'};
+const int wallPerGlassWindow = 2;
+const int glassWindowsAtMost = 6;
+
 /// Kinds a room still lists for the cases frozen in the books (GEN-085:
 /// an object must stand in a room that lists it) but that the generator no
 /// longer lays there: place id -> room -> kind names. The clothes rack of
