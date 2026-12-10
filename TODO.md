@@ -632,7 +632,11 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     listed for a narrower drawing or a cut.
     The backs to the wall were built the same night (GEN-079 as amended, `wallBackedKinds`;
     204 closed with it); pictures `output/scratch/more8/`. The rest of 332 (the widths, the
-    blank tables and tops, the bar) a subagent of the night drew; see the morning sheet. Added on `more4/hotel-7` and `train-4`: "the
+    blank tables and tops, the bar) a subagent of the night drew; see the morning sheet.
+    Merged on 2026-12-11 (2598a7c): left of 332 is the VIEW WIRING of the table tops
+    (`lib/data/table_tops.dart` names a top per room; `case_grid.dart` must draw
+    `assets/art/tops/<name>.png` over a blank table or counter, after the object and before
+    the shade), the lying bar at full length, and your judgement of the drafts. Added on `more4/hotel-7` and `train-4`: "the
     bar object with two stools could be drawn bigger. Objects such as the tables, kitchen
     counters, or similar, should be drawn blank, so that we can add different objects on
     top of them depending on which room we're in. I know this means generating more
