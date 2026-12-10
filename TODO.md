@@ -26,23 +26,27 @@ Legend: `[ ]` open · **(owner)** only the owner can
 do or decide it · **(device)** needs a phone or emulator · **(gate)** must be green
 before release.
 
-## Resume here (2026-12-08, after the cleanup pass)
+## Resume here (the morning of 2026-12-11, after the night run)
 
-What is built is in CLAUDE.md, "State"; what was done each day is in the DoneLog. On
-2026-12-08 every open item was checked against the code, the docs and the git log:
-what was done or overtaken was closed, and the "judge on a phone" and "approve the
-copy" items of the last two weeks were merged into items 268 and 269 (DoneLog,
-"The cleanup pass"). The owner's phone holds the build of dc001b2. The game is paid
-once at the store (USD 3.49; item 266, closed). Next, in this order:
+What is built is in CLAUDE.md, "State"; what was done each day is in the DoneLog; what
+the night of 2026-12-10 did, commit by commit, with the pictures to judge and every
+decision that waits, is in `output/progress/morning_20261211.md` (read it first). The
+owner's phone holds the build of d81dbe6 (the night installed nothing: the phone was not
+plugged in; `tool/build_release.ps1` builds and installs in one go). The game is paid once
+at the store (USD 3.49; item 266, closed). Next, in this order:
 
-1. The owner's two lists: what is still to judge on the phone (268) and the copy still
+1. The morning sheet: the pictures of `output/scratch/more5` to `more7` (the house, the
+   train and the waterside plans), the AI-drawn drafts (the lamps, the floors), the
+   decisions with their defaults.
+2. The owner's two lists: what is still to judge on the phone (268) and the copy still
    to approve (269).
-2. German and Italian, the owner's decisions after the ChatGPT review (264, 265).
 3. The native review before any release (142): a language nobody fluent has read comes
-   off the menu.
+   off the menu; the night's new area names are agent drafts.
 4. The release: the name (49), the store listing and forms (50), the release key's
-   backup (245), the manual test plan on a phone (53), CI (55).
-5. Then the open work by section below; wide screens and keys (72, 73) before TV (74).
+   backup (245), the manual test plan on a phone (53), CI (55: every run has failed at
+   `flutter analyze` since 2026-12-02 and the log needs the owner's eyes).
+5. The rest of 331 and 332 (the other places' arrangement concepts from the audit, the
+   objects), then the open work by section below.
 
 ## 1. Rules and content (engine and generator)
 
@@ -447,9 +451,6 @@ Items added after the sections above were full; numbered on from 133.
     "Expanded distribution" answer, and the 60 KDP Letter books' checks read (a 6x6 case
     that does not fit the Letter page at the floor is reported as "not in the page
     order", since the frozen order is the A4 and Etsy editions'). **(owner)**
-204. [ ] **Horizontal sofas and beds along a bottom wall face the wrong way** (cat book p49,
-    "The Second Whistle"): a left-right mirror cannot fix it (APP-UX-016); needs a drawing seen
-    from the other side or a generator rule. **(owner)** then **(art)**/**(agent)**
 206. [ ] **A drawn door per mode, if wanted** (APP-UX-017): today each door is built from
     the kit (card edge, bar wood with the mode's band ornaments, the mode's paper, three
     heads). Prompt line if the owner wants drawings: "Three wide pixel-art door panels,
@@ -524,9 +525,12 @@ what is left:
     landscape hint and grid; R20 the pressed X; R22 the dense menu; R04, R23 on a tablet.
     Add to 268 when the build is on the phone.
 275. [ ] **R43**: Romanian "banchetă" goes to the native reader (item 142). **(owner)**
-277. [ ] **The night's worktrees**: sixteen agent worktrees under `.claude/worktrees/`, most
-    locked; `agent-a2fcaa18` holds uncommitted work of 2026-12-08 that is already in main
-    (a285d75). Remove them once 271 is on main.
+277. [ ] **The worktrees**: the agent worktrees under `.claude/worktrees/` (sixteen of
+    2026-12-08, most locked, `agent-a2fcaa18` holding work already in main at a285d75; and
+    the night of 2026-12-10's, whose branches were merged into main: the image tool, the
+    tabs, the floors, the release plumbing, the objects, the hints, the lamps) and
+    `C:/tmp/ruby_head`. Remove each whose branch is merged (`git branch --merged main`),
+    unlock first; 271 is in main.
 
 ## 14. The owner's requests of 2026-12-09 (afternoon, on the rebuilt books and the game)
 
@@ -582,21 +586,6 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     AI-content declaration, and the spine's direction for the continental languages (KDP
     takes either; English runs top to bottom). All marked OWNER DECIDES in the sheet
     `kdp_cover/<book>_kdp_settings.txt` of a batch.
-327. [ ] **More light sources inside the rooms, waiting on the owner (owner, 2026-12-10,
-    evening):** "Please help me find ways to add lightsources inside rooms. Perhaps could
-    we add more windows to the exterior for rooms? How should we proceed. Maybe add
-    lighting objects in empty squares? Please investigate." Investigated the same evening
-    (`output/concepts/light_sources_2026-12-10.md`; pictures `output/scratch/more/`):
-    79% of the rooms indoors are dark and 74% of the cases with indoor rooms show no
-    light at all, because a window stays only when a clue uses it (GEN-034, outline
-    only, one per room at 45%) and 8 places of 42 list a lamp that stands indoors.
-    Proposed order: (1) a window for every room with an outer wall, the garden walls
-    included, daylight reaching further than a lamp (generator and two constants, no
-    art; GEN-034 reworded, a ruling); (2) lamps indoors: the lantern added to the dark
-    Christmas rooms (data only), then a floor or table lamp drawn by the owner for the
-    everyday places, with a rule giving a lamp to every room with no outer wall; (3) a
-    view-only ceiling light only if 1 and 2 are refused. Books refrozen on the owner's
-    word only. Waiting on the rulings.
 331. [ ] **Area placement that makes sense, labels over the windows (owner, 2026-12-10,
     evening):** "please analyze grid diagrams in order to improve area placement. The
     rooms should 'make more sense' unlike for example cat-normal-020-360.png from more3
@@ -660,7 +649,10 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     analyse with 330 and 331: a sofa (and every backed object, APP-UX-016) laid with its
     back on a wall, the long sofa on the room's top wall; the standing kitchen worktop
     and every other drawing that fills its squares' width measured, and the wide ones
-    listed for a narrower drawing or a cut. Added on `more4/hotel-7` and `train-4`: "the
+    listed for a narrower drawing or a cut.
+    The backs to the wall were built the same night (GEN-079 as amended, `wallBackedKinds`;
+    204 closed with it); pictures `output/scratch/more8/`. The rest of 332 (the widths, the
+    blank tables and tops, the bar) a subagent of the night drew; see the morning sheet. Added on `more4/hotel-7` and `train-4`: "the
     bar object with two stools could be drawn bigger. Objects such as the tables, kitchen
     counters, or similar, should be drawn blank, so that we can add different objects on
     top of them depending on which room we're in. I know this means generating more
@@ -708,11 +700,16 @@ in docs/History.md). Every item named here says what is left.
 
 **Now:**
 
+- The morning sheet of the night of 2026-12-10 (`output/progress/morning_20261211.md`):
+  the pictures of the three plans, the AI-drawn drafts, the code alphabet for the lamps,
+  Letter for KDP (202), each with a default.
 - Item 268: what is still to judge on the phone (one line each).
 - Item 269: the copy still to approve, in one sitting.
-- Items 264 and 265: German and Italian after the ChatGPT review.
 - Item 245: back up the release key and its passwords.
-- Item 142: the native review, Romanian first; the cast names are asked again after it.
+- Item 142: the native review, Romanian first; the cast names are asked again after it;
+  the night's new area names (Landing, Platform, Meadow, Field) are agent drafts.
+- Item 55: CI's `flutter analyze` log (the agent cannot read it without a token).
+- (Items 264 and 265, German and Italian, were closed on 2026-12-08.)
 
 **Decisions, when there is time:**
 
@@ -725,9 +722,9 @@ in docs/History.md). Every item named here says what is left.
   waiting places join), 221 (more train objects), 235 (alike object names), 238 (d)
   (Detective people in the water), 246 (the cats' Home washstand), 162 (the pantry
   shelf).
-- Art: 229 and 232 (the unused plaid and detective mark), 233 (crowded drawings, second
-  tier), 206 (drawn doors), 204 (sofas along a bottom wall),
-  248 (white inside drawings, by hand).
+- Art: 233 (crowded drawings, second tier), 206 (drawn doors), 318 (tall objects),
+  248 (white inside drawings, by hand); 229 and 232 were closed on 2026-12-08, 204 by
+  the back-on-wall rule of the night of 2026-12-10 (GEN-079).
 - The books: 102, 151, 152, 202.
 - Later: 49 (the name), 1 (fun on paper), 8 (the cut corner), 46 (the daily case), 59
   (cat names), 42 (what the listing says about the art), 74 (TV), 242 (fifteen more

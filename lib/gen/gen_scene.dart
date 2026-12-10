@@ -458,7 +458,13 @@ String detectiveFindOfId(String id) {
 /// did not work out (the caller draws again).
 CaseDef? drawScene(GenConfig cfg, Random rnd) {
   final setting = findSetting(cfg.setting)!;
-  final areaPool = List<AreaSpec>.of(setting.areas)..shuffle(rnd);
+  // An area of two-grid cases only (the Landing, GEN-057) is left out of a
+  // case of one grid.
+  final areaPool = List<AreaSpec>.of(
+    setting.areas.where(
+      (AreaSpec s) => cfg.grids.length > 1 || !s.onlyWithGrids,
+    ),
+  )..shuffle(rnd);
   // The arrangement the scene is drawn by (GEN-089): the place's own, or
   // the one a picture test forces on the slot.
   final layout = cfg.layout ?? setting.layout;
@@ -781,6 +787,41 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
                       kk < cols &&
                       areaOf[rr][kk] == first + a,
                 );
+            // A backed object of [wallBackedKinds] stands with its back on
+            // a wall of its room (GEN-079 as amended on the night of
+            // 2026-12-10): the wall above it lying across or on one
+            // square (a wall beside a one-square one does too, the grid
+            // mirrors its back to it), the wall left or right of it along
+            // its whole length standing.
+            bool backOnWall(List<(int, int)> w) {
+              if (!wallBackedKinds.contains(kind.name)) return true;
+              final squares = <(int, int)>[
+                (r, k),
+                for (final (dr, dc) in w) (r + dr, k + dc),
+              ];
+              bool outside(int rr, int kk) =>
+                  rr < 0 ||
+                  kk < 0 ||
+                  rr >= rows ||
+                  kk >= cols ||
+                  !has[rr][kk] ||
+                  areaOf[rr][kk] != first + a;
+              final oneRow = squares.every((s) => s.$1 == r);
+              final oneCol = squares.every((s) => s.$2 == k);
+              if (!oneRow && !oneCol) return true; // Round a corner.
+              if (oneRow) {
+                if (squares.every((s) => outside(s.$1 - 1, s.$2))) {
+                  return true;
+                }
+                if (squares.length == 1) {
+                  return outside(r, k - 1) || outside(r, k + 1);
+                }
+                return false;
+              }
+              return squares.every((s) => outside(s.$1, s.$2 - 1)) ||
+                  squares.every((s) => outside(s.$1, s.$2 + 1));
+            }
+
             // A window seat has its window on an outer wall of its room
             // indoors (GEN-080): above it lying across, left or right of it
             // standing. Never in a room outdoors.
@@ -848,6 +889,7 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
                   w.every(free) &&
                   mounts(w) &&
                   backs(w) &&
+                  backOnWall(w) &&
                   window(w) &&
                   crosses(w) &&
                   apart(w),

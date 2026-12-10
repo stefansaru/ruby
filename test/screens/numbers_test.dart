@@ -108,17 +108,27 @@ void main() {
     addTearDown(tester.view.reset);
     final pack = casePacks['easy']!;
     // The first Easy case whose top-left square is bare floor one can
-    // stand on: the tap on the very corner then names the square (an
-    // object there would open its card instead; the packs change).
+    // stand on, in an area at least two squares wide on the top row: the
+    // tap low on the very corner then names the square (an object there
+    // would open its card instead, and an area's tab that does not fit on
+    // one square moves down the area and takes the tap, APP-UX-008; the
+    // packs change).
     final index = pack.indexWhere((String text) {
       final c = parseCase(text);
       final first = c.grids.first.cellAt[0][0];
-      return first >= 0 && c.canOccupy(first) && c.cells[first].kind < 0;
+      final next = c.grids.first.cellAt[0][1];
+      return first >= 0 &&
+          c.canOccupy(first) &&
+          c.cells[first].kind < 0 &&
+          next >= 0 &&
+          c.cells[next].area == c.cells[first].area;
     });
     expect(index, greaterThanOrEqualTo(0));
     final c = parseCase(pack[index]);
     await tester.pumpWidget(
-      MaterialApp(home: CaseScreen(pack: pack, index: index)),
+      MaterialApp(
+        home: CaseScreen(pack: pack, index: index),
+      ),
     );
     await tester.pumpAndSettle();
     final grid = find.byKey(const ValueKey<String>('grid-0'));

@@ -90,6 +90,38 @@ List<int>? apportion(List<int> weights, int total, {int least = 1}) {
   return shares;
 }
 
+/// Whether [squares] fill their bounding box (a rectangle) or all of it but
+/// one rectangle in a corner (an L), the shapes a room of a plan may take
+/// (GEN-090).
+bool rectangleOrL(List<(int, int)> squares) {
+  if (squares.isEmpty) return false;
+  var r0 = squares.first.$1, r1 = r0, k0 = squares.first.$2, k1 = k0;
+  for (final (r, k) in squares) {
+    r0 = min(r0, r);
+    r1 = max(r1, r);
+    k0 = min(k0, k);
+    k1 = max(k1, k);
+  }
+  final box = (r1 - r0 + 1) * (k1 - k0 + 1);
+  if (squares.length == box) return true;
+  final set = squares.toSet();
+  final missing = <(int, int)>[
+    for (var r = r0; r <= r1; r++)
+      for (var k = k0; k <= k1; k++)
+        if (!set.contains((r, k))) (r, k),
+  ];
+  var mr0 = missing.first.$1, mr1 = mr0, mk0 = missing.first.$2, mk1 = mk0;
+  for (final (r, k) in missing) {
+    mr0 = min(mr0, r);
+    mr1 = max(mr1, r);
+    mk0 = min(mk0, k);
+    mk1 = max(mk1, k);
+  }
+  final full = missing.length == (mr1 - mr0 + 1) * (mk1 - mk0 + 1);
+  final corner = (mr0 == r0 || mr1 == r1) && (mk0 == k0 || mk1 == k1);
+  return full && corner;
+}
+
 /// Lays the areas of a [House] place on one grid (GEN-090): the area
 /// outdoors as a band along one side, the spine (when drawn) as a line
 /// one square wide along the longer axis of what is left, and the rooms
@@ -280,7 +312,20 @@ List<AreaSpec>? layoutHouse({
         if (a >= first && a < first + order.length) counts[a - first]++;
       }
     }
-    return counts.every((int n) => n > 0) ? order : null;
+    if (!counts.every((int n) => n > 0)) return null;
+    // A cut corner of an irregular grid may have notched a room past an L
+    // (a stair): such a scene is drawn again.
+    for (var i = 0; i < order.length; i++) {
+      final s = order[i];
+      if (!s.indoor || s.name == plan.spine) continue;
+      final squares = <(int, int)>[
+        for (var r = 0; r < rows; r++)
+          for (var k = 0; k < cols; k++)
+            if (areaOf[r][k] == first + i) (r, k),
+      ];
+      if (!rectangleOrL(squares)) return null;
+    }
+    return order;
   }
 
   if (spine.isEmpty || across < 3 || rooms.length < 2) {

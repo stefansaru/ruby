@@ -35,7 +35,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // The Hall Downstairs, the spine of the house plan (GEN-090); the
       // Landing its Upstairs twin (owner, 2026-12-10, night).
       AreaSpec('Hall', 'rpoiwuq8', grid: 0),
-      AreaSpec('Landing', 'rpoiwuq8', grid: 1),
+      AreaSpec('Landing', 'rpoiwuq8', grid: 1, onlyWithGrids: true),
       AreaSpec('Garden', 'ctpehijm2', must: 'peh2', indoor: false, grid: 0),
       // Without the ladder (2026-12-05) a cat tree keeps the Garage's three
       // long kinds (a long bench left a slot of the Cats pack with no case).

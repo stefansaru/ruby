@@ -572,7 +572,7 @@ downstairs and a Landing upstairs".
 | Bathroom | yes | bathtub | rug, plant, wardrobe, long rug, bathtub |
 | Living Room | yes | corner sofa, sofa, long sofa | chair, rug, table, plant, long table, bookcase, corner sofa, sofa, long sofa, long rug, piano |
 | Hall | yes | - | rug, plant, bookcase, long bench, wardrobe, long rug, clothes rack, bookshelf |
-| Landing (Upstairs; the Hall's twin, night of 2026-12-10) | yes | - | the Hall's |
+| Landing (Upstairs, two-grid cases only; the Hall's twin, night of 2026-12-10) | yes | - | the Hall's |
 | Garden | no | plant, tree, hedge, flower bed, rose bush, apple tree | chair, table, plant, tree, hedge, long bench, fence, picnic blanket, flower bed, rose bush, apple tree |
 | Garage | yes | car | car, ladder, crate, bin, paint pot, tool bench |
 

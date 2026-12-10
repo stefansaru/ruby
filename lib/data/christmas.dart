@@ -625,7 +625,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // The Hall Downstairs, the spine of the house plan (GEN-090); the
       // Landing its Upstairs twin (owner, 2026-12-10, night).
       AreaSpec('Hall', 'rpoiwuxq', grid: 0),
-      AreaSpec('Landing', 'rpoiwuxq', grid: 1),
+      AreaSpec('Landing', 'rpoiwuxq', grid: 1, onlyWithGrids: true),
       AreaSpec('Snowy Garden', 'c348hij', indoor: false, grid: 0),
       AreaSpec('Garage', 'av589', must: 'a', grid: 0, animals: true),
     ],

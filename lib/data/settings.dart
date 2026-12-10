@@ -20,8 +20,15 @@ class AreaSpec {
     this.namesGrid = false,
     this.awaits = '',
     this.animals = false,
+    this.onlyWithGrids = false,
   });
   final String name;
+
+  /// An area that exists only when the case has two grids (GEN-057 as
+  /// amended on the night of 2026-12-10): the Landing, the upstairs twin of
+  /// the Hall, which a bungalow of one grid does not have. The generator
+  /// leaves it out of a case of one grid.
+  final bool onlyWithGrids;
 
   /// A room indoors where an animal may be: a stall, a hay loft, a shed, a
   /// garage, a boat house; a luggage car until the night of 2026-12-05,
@@ -296,6 +303,20 @@ int? mountEnd(
 /// lies along its area's edge. Only kinds the owner named: a corner sofa
 /// or a corner desk can stand out in a room.
 const Set<String> cornerBackKinds = <String>{'corner bench'};
+
+/// The backed kinds ([backedKinds]) the generator lays with their back on a
+/// wall of their room (GEN-079 as amended on the night of 2026-12-10;
+/// owner, on `output/scratch/more4/home-23-rect`: "the sofa is facing the
+/// wall, it should ideally be placed on the upper wall of the living
+/// room"): the wall above it when it lies across or takes one square, the
+/// wall beside it when it stands (the grid mirrors the drawing to that
+/// side, APP-UX-016). A chair, a seat or a bench stands free: it belongs at
+/// a table as much as by a wall.
+const Set<String> wallBackedKinds = <String>{
+  'bed', 'bunk', 'sofa', 'long sofa', 'piano', 'bathtub', //
+  'kitchen worktop', 'bunk berth', 'seat pair table', 'bar counter', //
+  'control console', //
+};
 
 /// Whether a cornered object on [squares] (row, column; three squares of a
 /// two-by-two block) has at least one of its two backs along its area's
@@ -705,7 +726,7 @@ const List<SettingDef> settings = <SettingDef>[
       // night: "a Hall downstairs and a Landing upstairs"). Until then one
       // Hall stood Upstairs only.
       AreaSpec('Hall', 'rpouwxiq', grid: 0),
-      AreaSpec('Landing', 'rpouwxiq', grid: 1),
+      AreaSpec('Landing', 'rpouwxiq', grid: 1, onlyWithGrids: true),
       AreaSpec('Garden', 'epcth2mji34', must: 'e43ph2', indoor: false, grid: 0),
       // The bin and the paint pot left the Garage to free two codes for the
       // Bathroom (owner, 2026-12-05, "Swap out small props"); the cardboard

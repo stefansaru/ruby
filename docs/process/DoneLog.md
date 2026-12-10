@@ -2365,3 +2365,16 @@ phone; committed and pushed.
   in as many pieces as before, a seed of the open air in every piece and the growth of the
   open air over the rest (`growBlobs` with a `grow` set); the Flower Market on it; every
   pack made again; pictures `output/scratch/more7/`.
+- **The back-on-wall part of 332, and 204 (the night):** `wallBackedKinds` in
+  lib/data/settings.dart and `backOnWall` in `drawScene`'s laying (GEN-079 as amended): a
+  bed, sofa, piano, bathtub, worktop, berth, paired seat, bar counter or console is laid
+  only under the wall above it (lying or one square; a one-square one may have the wall
+  beside it) or against the wall left or right of it (standing); every pack made again;
+  the test `test/gen/wall_back_test.dart` holds every generated case to it. The clean
+  clone analyses clean on the desk, so CI's analyze failure is in its environment; the
+  log waits for the owner (TODO 55). In the same commit: the Landing is an area of
+  two-grid cases only (`AreaSpec.onlyWithGrids`, GEN-057 amended: a bungalow has no
+  landing); a house plan's room notched past an L by a cut corner is drawn again
+  (`rectangleOrL` in gen_layout.dart, found by the GEN-090 sweep on hard-181); the undo
+  and Grid-numbers screen tests choose a case that fits their assumptions instead of the
+  first one.

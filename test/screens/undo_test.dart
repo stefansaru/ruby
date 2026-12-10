@@ -19,11 +19,14 @@ import 'package:ruby/widgets/case_grid.dart';
 
 import '../support/taps.dart';
 
-/// The first case of one grid of the easiest pack, and its text.
+/// The first case of one grid of the easiest pack with a row of three free
+/// squares to stroke over, and its text (the packs change: on 2026-12-11
+/// the first such case had no such row).
 (String, CaseDef) _oneGrid() {
-  final text = casePacks['tutorial']!.firstWhere(
-    (String t) => parseCase(t).grids.length == 1,
-  );
+  final text = casePacks['tutorial']!.firstWhere((String t) {
+    final c = parseCase(t);
+    return c.grids.length == 1 && _freeRowOrNull(c, 3) != null;
+  });
   return (text, parseCase(text));
 }
 
@@ -83,7 +86,10 @@ Future<void> _stroke(
 
 /// A row of the grid with at least [n] empty squares a person could
 /// stand on that are nobody's answer, in order from the left.
-List<int> _freeRow(CaseDef c, int n) {
+List<int> _freeRow(CaseDef c, int n) =>
+    _freeRowOrNull(c, n) ?? (throw StateError('no row with $n free squares'));
+
+List<int>? _freeRowOrNull(CaseDef c, int n) {
   final grid = c.grids.first;
   for (var r = 0; r < grid.rows; r++) {
     final row = <int>[
@@ -95,7 +101,7 @@ List<int> _freeRow(CaseDef c, int n) {
     ];
     if (row.length >= n) return row;
   }
-  throw StateError('no row with $n free squares');
+  return null;
 }
 
 void main() {
