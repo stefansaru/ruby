@@ -910,6 +910,131 @@ String? bareRoom(CaseDef c) {
   return null;
 }
 
+// ------------------------------------------------- the hint sweep's checks
+//
+// The campaign sweep of 2026-12-02 (TODO 186) counted four things of the
+// generator: extras that add nothing (900), two people with one statement
+// (186), an extra that alone gives the square away (97), and statements the
+// case does not need (70). The first three became GEN-062 and GEN-063 that
+// day (`extraFault`, `extraUseless`, `sameStatement`, all in `checkShipped`).
+// What follows (2026-12-10, night) asks each a second way, so that a sweep
+// over the packs can say how many are left: the square given away with the
+// case's rules counted; the same fact told from both sides; and the
+// statements kept only because every suspect speaks.
+
+/// The squares a piece can take that [p]'s statements among [said] and the
+/// case's rules (GEN-071) leave them: `_ownSquares` of gen_clues.dart with
+/// the rules, for the checks below.
+Set<int> squaresLeftFor(CaseDef c, int p, Iterable<Clue> said) {
+  var own = <int>{
+    for (var x = 0; x < c.cells.length; x++)
+      if (c.canOccupy(x) && !c.barredFrom(p, x)) x,
+  };
+  for (final clue in said) {
+    if (clue.subject == p) own = own.intersection(squaresAllowed(c, clue, p));
+  }
+  return own;
+}
+
+/// Null when no suspect's lightbulbs, all opened, name their square: for
+/// every speaker whose card and the case's rules leave two squares or
+/// more, the card, every extra of theirs and the rules together still
+/// leave two or more. Otherwise who is given away. GEN-062 judges each
+/// extra against the card and the extras before it without the rules
+/// (`extraFault`); this asks the same of the whole card with the rules
+/// counted (GEN-071: a Christmas rule can take the one other square). A
+/// card that names the square by itself is not the extras' doing and is
+/// not judged here.
+String? extrasNameSquare(CaseDef c) {
+  if (c.extras.isEmpty) return null;
+  for (var p = 0; p < c.people.length; p++) {
+    if (p == c.silent || !c.extras.any((Clue x) => x.subject == p)) continue;
+    final card = squaresLeftFor(c, p, c.clues);
+    if (card.length < 2) continue;
+    final all = squaresLeftFor(c, p, <Clue>[...c.clues, ...c.extras]);
+    if (all.length < 2) {
+      return "${c.people[p].name}'s extras, with the card and the case's "
+          'rules, leave one square';
+    }
+  }
+  return null;
+}
+
+/// What [clue] says of two people with neither named as the speaker, the
+/// same whichever of the two says it: "A with B" and "B with A" are one
+/// key, as are "A two rows above B" and "B two rows below A", and "exactly
+/// A and B in the area" said by either. Null for a statement that is not
+/// about two people (a statement about three or more is not mirrored).
+String? pairKey(Clue clue) {
+  if (clue is AloneWith && clue.others.length == 1) {
+    final a = clue.subject;
+    final b = clue.others.single;
+    return 'alonewith ${a < b ? '$a $b' : '$b $a'}';
+  }
+  if (clue is! Rel) return null;
+  final s = clue.subject;
+  final o = clue.other;
+  final flip = s > o;
+  final lo = flip ? o : s;
+  final hi = flip ? s : o;
+  // Seen from the lower-numbered person: a row sign or an offset turns
+  // round, a distance and the symmetric kinds do not.
+  int? turn(int? v) => v == null || !flip ? v : -v;
+  return switch (clue.kind) {
+    RelKind.direction => 'dir $lo $hi ${turn(clue.a)} ${turn(clue.b)}',
+    RelKind.offset =>
+      'offset $lo $hi ${turn(clue.a) ?? '*'} ${turn(clue.b) ?? '*'}',
+    RelKind.distance => 'dist $lo $hi ${clue.a}',
+    _ => '${clue.kind.name} $lo $hi',
+  };
+}
+
+/// The first statement of [clues] that says of its speaker and one other
+/// person what that other has already said of the two of them ("Anna: She
+/// was with Ben." and "Ben: He was with Anna."), or null. GEN-063 counts
+/// two people with one statement by its notation (`sameStatement`); this
+/// is the same fact told from both sides, which reads as one statement
+/// printed twice. The card and the extras together are judged.
+Clue? mirroredStatement(List<Clue> clues) {
+  final seen = <String, int>{};
+  for (final clue in clues) {
+    final key = pairKey(clue);
+    final s = clue.subject;
+    if (key == null || s == null) continue;
+    final by = seen[key];
+    if (by != null && by != s) return clue;
+    seen[key] ??= s;
+  }
+  return null;
+}
+
+/// The statements on the cards of [c] the case does not need and keeps
+/// because each is its speaker's only one (GEN-019's exception, so that
+/// every suspect speaks, GEN-020): with any one of them taken away the
+/// case, with only its shown statements (GEN-065), still has exactly its
+/// certified answer. Indices into `c.clues`. A solve that runs out of
+/// [budget] counts the statement as needed: the answer is then not known.
+List<int> spareOnlyStatements(CaseDef c, {SearchBudget? budget}) {
+  final answer = c.solution;
+  if (answer == null) return const <int>[];
+  final out = <int>[];
+  for (var i = 0; i < c.clues.length; i++) {
+    final s = c.clues[i].subject;
+    if (s == null) continue;
+    if (c.clues.where((Clue x) => x.subject == s).length != 1) continue;
+    final without = List<Clue>.of(c.clues)..removeAt(i);
+    final rest = solveExact(
+      c.copyWith(clues: without, extras: const <Clue>[]),
+      budget: budget,
+    );
+    if (budget?.spent ?? false) continue;
+    if (rest.length == 1 && rest.single.join(',') == answer.join(',')) {
+      out.add(i);
+    }
+  }
+  return out;
+}
+
 /// Null when every object of [c] stands in an area its setting lists it
 /// for (docs/Settings.md), otherwise the first one that does not.
 String? misplacedObject(CaseDef c) {

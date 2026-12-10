@@ -35,6 +35,7 @@ projects' docs true):
 | [testing/Coverage.md](testing/Coverage.md) | Line coverage per folder and file, the coverage floor (gate 5), and the lines left uncovered with their reasons. |
 | [testing/ManualTestPlan.md](testing/ManualTestPlan.md) | Checks a person runs. |
 | [testing/Exploratory.md](testing/Exploratory.md) | The rules explored by tests that draw their own inputs, the second witness, planted bugs, and charters for exploring by hand. |
+| [testing/ClueCensus.md](testing/ClueCensus.md) | How often each family of statement is drawn over the shipped packs, which the generator never draws, and the proposed weights (TODO 5). |
 | [Performance.md](Performance.md) | Measured generator and solver times. |
 | [Art.md](Art.md) | What must be drawn, sheet formats, the art pipeline. |
 | [Sound.md](Sound.md) | The sound effects: the list and the style, the prompts, and how a file gets into the game. |

@@ -52,12 +52,16 @@ once at the store (USD 3.49; item 266, closed). Next, in this order:
 2. [ ] Grid capacities with empty grids (several small grids, some empty; a grid is
    empty or full). Needs a capacity per grid in the format and the solver's
    full-line rule per grid.
-3. [ ] Partly usable large objects (front and back seat of a car, the back half of a
-   boat): per-square "can hold a person" inside one object. Objects of two and three
-   squares exist since 2026-12-01 (GEN-046), every square of one object alike.
 4. [ ] "Someone who..." clues ("she was in a row above someone on a chair").
 5. [ ] Use the clue types the engine has but the generator never draws: everyone
    except, two-axis exact offsets, "on exactly 1 or 3 sides", negated front/corner.
+   **Counted on 2026-12-10 (night):** the census over the 3600 pack cases is in
+   docs/testing/ClueCensus.md (`lib/gen/clue_census.dart`, `tool/clue_census.dart`,
+   `test/gen/clue_census_test.dart`): 43 of the engine's 196 families drawn, the four
+   above never, twenty under 1%. Left: the owner's ruling on the proposed weights there
+   (everyone except at Hard, two-axis offsets at Expert, "exactly three sides", the
+   negated front and area corner; not "exactly one side", not "not a corner"); each
+   changes the packs and needs its sentence in every language. **(owner)**
 8. [ ] Irregular grids: decide whether "corner of the grid" should count the squares
    around a cut corner. Today it does. **(owner)**
 9. [ ] Case intro line per case (one sentence of story); templates per setting. (The
@@ -111,6 +115,11 @@ once at the store (USD 3.49; item 266, closed). Next, in this order:
     DoneLog, and a Place button is ruled out: the player taps the green mark). Left of
     the ladder: the technique's name, squares for a person the player chooses, a
     picture of *why* for counting, shared rows and dead ends, and items 108, 129, 130.
+    **Proposed on 2026-12-10 (night), nothing built:** the labels per technique, the
+    three pictures, the long press for a chosen person, and the state of 108, 129 and
+    130, in docs/features/Hints.md, "Proposed (2026-12-10, night)". Left: the owner's
+    ruling on the proposals (the labels need ten glossary cards in every language);
+    then build in the order given there. **(owner)**
 28. [ ] Measure the logic solver on a low-end phone; move it off the UI thread if a
     hint takes longer than a blink. **(device)**
 
@@ -396,35 +405,6 @@ Items added after the sections above were full; numbered on from 133.
 ## 12. The round of 2026-12-02
 
 
-186. [ ] **Smaller hint and case findings of the sweep** (2026-12-02; owner: check each,
-    specify, fix, test): walks longer than 12 steps (up to 31; 353 cases); a statement
-    told twice in one walk, not in a row (293); "Wrong square." with no reason although
-    a statement is broken (477); dead-end steps with no contradiction shown (263); "A few
-    people ..." never says who (202); "that area" said with no area lit (107); wrong-square
-    hints over 12 steps (122); an area named but not lit (75); "Wrong square." because
-    only the walk rules the square out (677); extras that add nothing (900); two people
-    with the same statement (186); an extra that alone gives the square away (97);
-    statements the case does not need (70). **(agent)**
-    Checked on 2026-12-02 (hint agent; decisions with reasons in
-    `output/progress/hint_order_2026-12-02.md`). Fixed: dead ends name their
-    contradiction; groups name people and lines; "its area"; areas of "more" and of the
-    lie lit; a statement told again merged where nothing in between needs it; "Wrong
-    square: that breaks her statement (about X)"; wrong-square walks only what the
-    square rests on (over 12 steps: 137 to 62). Not a fault: a statement that comes back
-    because a step in between rests on it; "Wrong square." when only a walk can say why
-    (one line cannot hold a chain; the hint does). Owner, the same evening: the dead-end
-    sentence and "Wrong square: that breaks her statement about **Bea**." approved; the
-    group sentence in his simpler form ("**Ben**, **Cora** and the **wallet** fill **rows
-    4, 5 and 6**, so nobody else can be there."), done in all eight languages; "dead
-    end" never said to a player; long walks stay (item 129). Final sweep on the remade
-    packs (`output/hint_order_2026-12-02/sweep_final/`): no leap, no unnamed group or
-    dead end, no "that area", no unlit area, no bare "Wrong square." for a broken
-    statement. Left (2026-12-08: "its area" / "the victim's area" is moot, there is no
-    victim since GEN-059; the drafts are item 142): the generator's four (extras that add nothing,
-    two people with one statement, an extra that alone gives the square away; the
-    "statements not needed" are not: 54 are a speaker's only statement, GEN-019's
-    exception, 13 are used inside a dead end, 4 are in hand-written lessons) go to the
-    generator agent as a proposal.
 187. [ ] **Campaign phases 2 and 3**: the three map viewers' findings
     (`output/campaign_2026-12-02/viewer_*.md`) are done for what the owner ruled on the
     evening of 2026-12-02 (GEN-053 to GEN-058, GEN-051 at two squares, second drawings,

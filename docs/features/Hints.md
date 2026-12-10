@@ -427,6 +427,82 @@ plan:
 The technique names would be the ones in [Techniques.md](../Techniques.md) and
 in the glossary; the hint text comes from the wording, like clue text.
 
+### Proposed (2026-12-10, night; TODO 25, nothing built)
+
+What is left of the ladder is copy and one picture, so it is proposed here first, in the
+order a player would meet it. Every sentence is proposed copy, English (UK), to be approved
+and then written in every language (`Wording`, `lib/engine/lang/en/en_story.dart`). The
+view changes nothing until the owner rules; the walk itself (GEN-052) does not change.
+
+**1. The technique's name on a step.** Each step of a walk already carries the solver's
+`technique` (`WalkStep.technique`, null for the person's own statements and the taken
+lines). Proposal: a small label in the step's bar, right of "Step n of m", in the game's
+small font, saying which way of thinking the step is, with the glossary's name for it so
+that a tap opens its card. Names, from [Techniques.md](../Techniques.md) and the glossary,
+one per `Technique`:
+
+| `Technique` | Label (proposed) | Shown on |
+|---|---|---|
+| `clue` | *Statement* | a step that tells a statement (the person's own, or somebody else's) |
+| `single` | *One square left* | the closing line; the placements the walk replays |
+| `lastInLine` | *Last in the line* | "Row 3 must hold someone, and only Ben can still be there." |
+| `oneFreeSquare` | *One free square* | "Column 1 has one free square left, so ..." |
+| `intersection` | *Every square in one line* | "Every square left for Ben is in column 2 ..." |
+| `pair` | *Two people together* | a step on a statement about two people |
+| `subset` | *Shared rows* | "Ben, Cora and the wallet fill rows 4, 5 and 6 ..." |
+| `counting` | *Counting* | a step on alone, with, others, a count, "more", the find's rule |
+| `whatIf` | *Try it and see* | a dead end: "If Anna were on column 4, row 1 ..." |
+| `liarSplit` | *One statement is false* | the liar's step of a liar case |
+
+*Why a label and not a sentence:* the step's sentence already says what happens; the name
+is for the player who wants to learn the move and look it up. The glossary has no card
+for a technique today (docs/features/Glossary.md: terms, objects and areas), so each label
+would need one, a card of two or three sentences from Techniques.md's examples: ten cards,
+new copy in every language. *Why not on the person's own statements:* "Statement" on every first step would be noise; proposed only on
+the solver's steps, so the label appears when the reasoning begins. The owner may prefer
+no label at all: Hints.md rule 2, the walk decides nothing, holds either way.
+
+**2. A picture of why.** Three kinds of step are told in words and shown only by their
+struck marks; each would get one more thing lit, drawn by `GridMarks` with what it already
+has (lines, squares, areas, rings), so no new drawing primitive:
+
+- *Counting* ("Only one person found the ruby, so its area holds the ruby and exactly one
+  person."; "Exactly two others were with Dana"): light the area's outline (done for
+  "more" and the rules since 2026-12-06) **and show a small count on the area's tab**, "2
+  of 2" in the tab's corner, people placed or certain over the number the statement names.
+  *Why:* the owner's problems 69a-d were about not seeing why a count was full.
+- *Shared rows* (`subset`): light the lines the group fills (done) **and the marks of the
+  group's people in those lines in their own colour** rather than the pale "others" marks,
+  so that the player sees the three people and the three rows as one block.
+- *Dead end* (`whatIf`): the square tried is lit (done); **draw the chain**: the squares
+  the supposition takes away for the person who ends with none, as struck marks with that
+  person's letter, in the order the solver found them. `DeadEnd` already lists the steps
+  it rests on (`deadEnd` in `lib/engine/logic_solver.dart`); the walk would hand them to
+  the marks as `gone`. A long chain would be cut at six squares with "..." in the bar.
+
+**3. Squares for a person the player chooses.** A long press on a card (today a long
+press on an object's card opens it, 2026-12-04) would show, on the grid, every square that
+person can still be on given the statements and the people placed, as the walk's black
+marks, with the bar reading "**Cora** can still be on these squares." and a Close. Nothing
+is placed, nothing is explained: it is the walk's first picture for anyone, on request.
+*How:* `CaseSession.hint` runs the logic solver from the board; the solver keeps the
+squares still open per person (`_Solver.cand` in `lib/engine/logic_solver.dart`) and
+returns only the placements (`LogicResult.pos`), so handing out one person's set is a
+small addition to the engine, no new rule. *Why free:* it is a
+reading of the board, not a step of the answer; a player with a pencil and the crosses of
+X mode can draw it by hand today.
+
+**4. The rest of item 25's list.** Item 108 (lesson 2 and the menu) was merged into 269 on
+2026-12-08 and the hint part is done; item 129 (long walks) was closed by the owner on
+2026-12-02 ("Leave them long"); item 130 (a wrong-square walk can name where somebody not
+yet placed stands) waits for the owner's choice between "say only that other statements rule
+the square out" and "stop at the first such step". With those, item 25 would close when the
+owner rules on 1 to 3 above.
+
+*Order of building, if approved:* 1 (a label, half a day), 3 (a day, engine first), 2 (the
+counting tab, then the dead-end chain; the shared rows last, as the marks' colours are
+the mode's).
+
 ## Open, for the owner
 
 - **Whether extra statements or hints are ever sold.** The owner said on

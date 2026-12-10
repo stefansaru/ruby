@@ -2359,3 +2359,16 @@ phone; committed and pushed.
   line's "in First Class", the floor lookup by place). Pictures `output/scratch/more6/`.
   CI pinned to Flutter 3.47.0 (every run since 2026-12-02 had failed at analyze on the
   newest stable; TODO 55).
+- **TODO 186, 3, 5, 25 (the night; a worktree agent):** the hint sweep's generator four
+  asked a second way in `lib/gen/gen_check.dart` and swept over the 3600 pack cases
+  (`test/gen/hint_sweep_test.dart`): `extrasNameSquare` finds 153 Christmas suspects whose
+  lightbulbs with the card and the case's rule leave one square (measured, not enforced;
+  the fix proposed in GEN-062), `mirroredStatement` none, `spareOnlyStatements` 2520 kept
+  for GEN-019's exception; item 186 closed. Item 3 closed: the car and the boat are drawn
+  with a head place on both squares (Art.md 12.12) and the tractor alone was restricted
+  (GEN-077); `test/gen/vehicle_seats_test.dart` holds the two lists apart. The clue census
+  (`lib/gen/clue_census.dart`, `tool/clue_census.dart`, docs/testing/ClueCensus.md): 43 of
+  196 families drawn, the four of item 5 never, twenty under 1%, weights proposed and none
+  changed. The hint ladder's rest written as proposals in Hints.md (labels per technique,
+  three pictures of why, squares for a chosen person); nothing built. No pack changed, no
+  random call moved.
