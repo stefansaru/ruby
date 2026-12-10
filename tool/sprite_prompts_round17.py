@@ -221,6 +221,38 @@ def cut_all(c):
             cut_floors_fine(c)}
 
 
+# ---------------------------------------------------------------------------
+# The wide standing drawings asked narrower and the bar counter bigger
+# (owner, 2026-12-10, evening, TODO 332; docs/Art.md 12.61):
+# tool/sprite_prompts_round18.py, joined here as this file is joined in
+# round 16. Once the floors have arrived, the owner line names only the new
+# round.
+import sprite_prompts_round18 as round18  # noqa: E402
+
+FLOOR_SHEETS = list(SHEETS)
+if all((ROOT / "sprites" / f"{s}.png").exists() for s in FLOOR_SHEETS):
+    FIRST_TEXT = round18.FIRST_TEXT
+else:
+    FIRST_TEXT += " " + round18.FIRST_TEXT
+SHEETS += round18.SHEETS
+RATIOS.update(round18.RATIOS)
+_prompts_before_round18 = prompts
+_notes_before_round18 = notes
+_cut_all_before_round18 = cut_all
+
+
+def prompts(p):  # noqa: F811
+    return {**_prompts_before_round18(p), **round18.prompts(p)}
+
+
+def notes(p):  # noqa: F811
+    return {**_notes_before_round18(p), **round18.notes(p)}
+
+
+def cut_all(c):  # noqa: F811
+    return {**_cut_all_before_round18(c), **round18.cut_all(c)}
+
+
 def main():
     """The prompt, with its heading, to output/prompts_floors_fine/."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
