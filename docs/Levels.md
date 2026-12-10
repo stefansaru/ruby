@@ -362,7 +362,9 @@ the packs with the change that caused them.
   from random seeds), or a plan of its own. A house (`House`: the homes, the cats' home,
   Grandma's) lays its garden as a band along one side, its hall as a corridor one square
   wide and its rooms as rectangles on the corridor's two sides, sized by weight (GEN-090).
-  The train and the waterside plans follow (TODO 331).
+  A train (`TrainLayout`: the Train and the Snow Train) is a row of cars across the longer
+  side, the Engine at an end, with a platform on one side and the countryside on the
+  other (GEN-092). The waterside plan follows (TODO 331).
 - **Doors and windows.** In a place with a plan the doors are a plan too (GEN-091): a tree
   from the hall to every room, one door from the house to the garden, none onto a square
   that holds an object, and every one kept on the map. Elsewhere a draw places doors

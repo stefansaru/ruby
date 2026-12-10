@@ -294,36 +294,36 @@ solution B=1:2:4 S=1:4:1 N=1:3:3 ?=1:1:2
 ''',
   '''
 case christmas-tutorial-010
-title The Missing Toy Drum in the Luggage Car
+title The Missing Toy Drum in the Second Class
 setting snowtrain
 lost toy_drum
-area A Luggage Car
-area B Engine
-area C First Class
-kind l block suitcase
+area A Engine
+area B Second Class
+area C Platform
 kind i block control desk
 kind c sit seat
+kind 9 block barrier
 grid Snow_Train 4 4
-Bi. B.. B.. Al.
-B.. B.. B.. A..
-Cc. C.. C.. A..
-C.. C.. C.. A..
-open Snow_Train 1 4 N window
-open Snow_Train 1 4 E window
-open Snow_Train 1 1 W window
-open Snow_Train 1 3 N window
-open Snow_Train 3 1 W window
-open Snow_Train 4 1 W window
-person S Santa m
+C.. C91 C91 C91
+C.. C.. C.. C..
+A.. A.. B.. B..
+A.. Ai. Bc. B..
+open Snow_Train 3 3 W door
+open Snow_Train 3 3 N door
+open Snow_Train 3 1 N window
+open Snow_Train 4 2 S window
+open Snow_Train 3 4 E window
+open Snow_Train 4 4 E window
 person T Tinsel m
-person N Noel m
+person G Ginger m
+person D Dasher m
 silent ? Toy_drum m
-clue S is col 2
-clue S is beside c
+barred animals D A B off c
 clue T is in B
-clue N is beside l
-extra T is row 1
-solution S=1:3:2 T=1:1:3 N=1:2:4 ?=1:4:1
+clue G is on c
+clue D is col 2
+extra T is row 3
+solution T=1:3:4 G=1:4:3 D=1:2:2 ?=1:1:1
 ''',
   '''
 case christmas-tutorial-011
@@ -677,34 +677,36 @@ solution P=1:2:1 V=1:1:2 J=1:3:3 ?=1:4:4
 ''',
   '''
 case christmas-tutorial-022
-title The Hidden Mitten in the First Class
+title The Hidden Mitten in the Dining Car
 setting snowtrain
 lost mitten
 area A Engine
-area B Sleeper
-area C First Class
+area B Dining Car
+area C Platform
 kind i block control desk
-kind q block control console
-kind x sit bunk berth
-kind y sit seat pair table
+kind g block long table
+kind j block lantern
 grid Snow_Train 4 4
-Aq1 A.. C.. C..
-Aq1 A.. Cy3 Cy3
-A.. Ai. B.. B..
-A.. A.. Bx2 Bx2
-open Snow_Train 1 2 N window
-open Snow_Train 4 1 W window
-open Snow_Train 4 3 S window
-open Snow_Train 2 4 E window
-person P Pebble f
-person S Santa m
-person J Juniper f
+C.. C.. C.. C..
+Cj. Cj. C.. C..
+A.. A.. B.. Bg1
+A.. Ai. B.. Bg1
+open Snow_Train 3 3 W door
+open Snow_Train 3 3 N door
+open Snow_Train 3 1 N window
+open Snow_Train 3 1 W window
+open Snow_Train 3 4 N window
+open Snow_Train 4 4 S window
+person G Ginger m
+person M Mrs_Claus f
+person D Dasher m
 silent ? Mitten m
-clue P is beside x
-clue S is col 3
-clue S is beside y
-clue J is col 1
-solution P=1:3:4 S=1:1:3 J=1:4:1 ?=1:2:2
+barred animals D A B
+clue G is in B
+clue M is row 3
+clue M is beside i
+clue D is row 2
+solution G=1:4:3 M=1:3:2 D=1:2:4 ?=1:1:1
 ''',
   '''
 case christmas-tutorial-023
@@ -1047,35 +1049,39 @@ solution G=1:3:3 M=1:1:2 J=1:2:1 ?=1:4:4
 ''',
   '''
 case christmas-tutorial-034
-title The Secret Stocking in the First Class
+title The Secret Stocking in the Sleeper
 setting snowtrain
 lost stocking
-area A First Class
-area B Engine
-area C Second Class
-kind y sit seat pair table
+area A Engine
+area B Sleeper
+area C Platform
 kind i block control desk
+kind x sit bunk berth
+kind j block lantern
+kind a block trunk stack
 grid Snow_Train 4 4
-B.. A.. A.. A..
-B.. A.. Ay1 Ay1
-Bi. C.. C.. C..
-Cy2 Cy2 C.. C..
-open Snow_Train 1 2 N window
-open Snow_Train 1 3 N window
-open Snow_Train 3 1 W window
-open Snow_Train 4 1 S window
-open Snow_Train 4 3 S window
+A.. A.. Bx1 Bx1
+Ai. A.. B.. B..
+C.. Ca2 C.. C..
+Cj. Ca2 C.. C..
+open Snow_Train 2 3 W door
+open Snow_Train 2 4 S door
+open Snow_Train 1 1 N window
+open Snow_Train 1 1 W window
+open Snow_Train 1 4 E window
+open Snow_Train 2 4 E window
+person B Blitzen m
 person G Ginger m
-person J Juniper f
-person M Mrs_Claus f
+person T Tinsel m
 silent ? Stocking m
-clue G is col 1
-clue J is beside y
-clue J is in A
-clue M is on y
-clue M is col 4
-extra J is row 1
-solution G=1:4:1 J=1:1:3 M=1:2:4 ?=1:3:2
+barred animals B A B off x
+clue B is beside a
+clue B is row 3
+clue G is in A
+clue T is beside i
+clue T is row 2
+extra G is row 1
+solution B=1:3:3 G=1:1:1 T=1:2:2 ?=1:4:4
 ''',
   '''
 case christmas-tutorial-035
@@ -1423,33 +1429,36 @@ solution S=1:2:3 M=1:1:1 J=1:3:2 ?=1:4:4
 ''',
   '''
 case christmas-tutorial-046
-title The Forgotten Toy Drum in the Luggage Car
+title The Forgotten Toy Drum in the Engine
 setting snowtrain
 lost toy_drum
-area A Luggage Car
-area B First Class
-area C Sleeper
-kind v block sack
-kind y sit seat pair table
-kind x sit bunk berth
+area A Engine
+area B Second Class
+area C Platform
+kind i block control desk
+kind c sit seat
+kind 9 block barrier
 grid Snow_Train 4 4
-C.. A.. A.. Av.
-C.. C.. Cx2 Cx2
-By1 By1 B.. B..
-B.. B.. B.. B..
-open Snow_Train 1 4 N window
-open Snow_Train 4 1 W window
-open Snow_Train 4 4 S window
-open Snow_Train 2 1 W window
-person N Noel m
-person T Tinsel m
-person P Pebble f
+C.. C91 C91 C91
+C.. C.. C.. C..
+A.. A.. Bc. B..
+Ai. A.. B.. B..
+open Snow_Train 4 3 W door
+open Snow_Train 3 4 N door
+open Snow_Train 3 1 W window
+open Snow_Train 4 1 S window
+open Snow_Train 3 4 E window
+open Snow_Train 4 3 S window
+person D Dasher m
+person F Frosty m
+person M Mrs_Claus f
 silent ? Toy_drum m
-clue N is in A
-clue T is beside y
-clue T is col 2
-clue P is on x
-solution N=1:1:3 T=1:4:2 P=1:2:4 ?=1:3:1
+barred animals D A B off c
+barred outdoors F A B
+clue D is col 2
+clue F is beside 9
+clue M is on c
+solution D=1:2:2 F=1:1:1 M=1:3:3 ?=1:4:4
 ''',
   '''
 case christmas-tutorial-047
@@ -1784,33 +1793,36 @@ solution M=1:2:1 P=1:1:2 S=1:4:3 ?=1:3:4
 ''',
   '''
 case christmas-tutorial-058
-title The Old Sleigh Bell in the Second Class
+title The Old Sleigh Bell in the First Class
 setting snowtrain
 lost bell
-area A First Class
-area B Second Class
-area C Dining Car
-kind c sit seat
-kind h block clothes rack
-kind t block table
+area A Engine
+area B First Class
+area C Platform
+kind i block control desk
+kind y sit seat pair table
+kind j block lantern
 grid Snow_Train 4 4
-C.. Bc. B.. B..
-C.. C.. Ct. Ct.
-Ah1 A.. A.. Ac.
-Ah1 A.. A.. A..
+Cj. C.. C.. C..
+C.. C.. C.. Cj.
+A.. A.. B.. By1
+A.. Ai. B.. By1
+open Snow_Train 3 3 W door
+open Snow_Train 3 3 N door
 open Snow_Train 3 1 W window
+open Snow_Train 4 1 S window
 open Snow_Train 3 4 E window
-open Snow_Train 1 3 N window
-open Snow_Train 1 1 W window
-person T Tinsel m
-person G Ginger m
-person M Mrs_Claus f
+open Snow_Train 4 3 S window
+person J Juniper f
+person S Santa m
+person D Dasher m
 silent ? Bell m
-clue T is beside t
-clue G is on c
-clue M is in C
-extra M is col 1
-solution T=1:2:2 G=1:3:4 M=1:1:1 ?=1:4:3
+barred animals D A B off y
+clue J is row 4
+clue J is beside y
+clue S is beside i
+clue D is col 4
+solution J=1:4:3 S=1:3:2 D=1:1:4 ?=1:2:1
 ''',
   '''
 case christmas-tutorial-059
@@ -2155,32 +2167,33 @@ case christmas-tutorial-070
 title The Little Snow Globe in the Engine
 setting snowtrain
 lost snow_globe
-area A Sleeper
-area B Engine
-area C Dining Car
-kind x sit bunk berth
-kind z block luggage rack
+area A Engine
+area B Luggage Car
+area C Platform
 kind i block control desk
-kind g block long table
+kind l block suitcase
+kind 9 block barrier
 grid Snow_Train 4 4
-B.. C.. A.. A..
-Bi. C.. Ax1 A..
-Cg2 C.. Ax1 A..
-Cg2 C.. Az. A..
-open Snow_Train 1 4 E window
-open Snow_Train 4 4 S window
-open Snow_Train 1 1 N window
-open Snow_Train 3 1 W window
-open Snow_Train 4 1 W window
-person S Santa m
-person M Mrs_Claus f
+C.. C91 C91 C91
+C.. C.. C.. C..
+A.. Ai. B.. Bl.
+A.. A.. B.. B..
+open Snow_Train 4 3 W door
+open Snow_Train 3 3 N door
+open Snow_Train 3 2 N window
+open Snow_Train 4 1 S window
+open Snow_Train 3 4 N window
+open Snow_Train 4 3 S window
+person F Frosty m
 person J Juniper f
+person N Noel m
 silent ? Snow_globe m
-clue S is beside z
-clue S is row 3
-clue M is in B
-clue J is beside g
-solution S=1:3:3 M=1:1:1 J=1:4:2 ?=1:2:4
+barred outdoors F A B
+clue F is row 1
+clue J is in A
+clue N is beside l
+extra J is beside i
+solution F=1:1:1 J=1:4:2 N=1:3:3 ?=1:2:4
 ''',
   '''
 case christmas-tutorial-071
@@ -2523,32 +2536,33 @@ case christmas-tutorial-082
 title The Curious Toy Drum in the Engine
 setting snowtrain
 lost toy_drum
-area A Luggage Car
-area B Dining Car
-area C Engine
-kind l block suitcase
-kind t block table
-kind y sit seat pair table
+area A Engine
+area B Second Class
+area C Platform
 kind i block control desk
+kind y sit seat pair table
+kind 9 block barrier
 grid Snow_Train 4 4
-B.. B.. Ci. C..
-B.. B.. A.. C..
-By1 By1 A.. A..
-Bt. B.. Al. A..
-open Snow_Train 3 4 E window
+A.. Ai. B.. By1
+A.. A.. B.. By1
+C.. C.. C.. C..
+C92 C92 C92 C..
+open Snow_Train 2 3 W door
+open Snow_Train 2 3 S door
 open Snow_Train 1 1 W window
-open Snow_Train 4 1 S window
+open Snow_Train 2 2 S window
+open Snow_Train 1 4 N window
 open Snow_Train 1 4 E window
-person S Santa m
-person J Juniper f
+person P Pebble f
+person B Blitzen m
 person T Tinsel m
 silent ? Toy_drum m
-clue S is in A
-clue J is on y
-clue J is col 2
-clue T is beside l
-extra S is col 3
-solution S=1:2:3 J=1:3:2 T=1:4:4 ?=1:1:1
+barred animals B A B off y
+clue P is beside y
+clue B is row 4
+clue T is row 2
+clue T is beside i
+solution P=1:1:3 B=1:4:4 T=1:2:2 ?=1:3:1
 ''',
   '''
 case christmas-tutorial-083
@@ -2887,31 +2901,34 @@ case christmas-tutorial-094
 title The Mysterious Sleigh Bell in the First Class
 setting snowtrain
 lost bell
-area A Second Class
+area A Engine
 area B First Class
-area C Engine
-kind y sit seat pair table
+area C Platform
 kind i block control desk
+kind c sit seat
+kind j block lantern
 grid Snow_Train 4 4
-A.. Ay1 B.. B..
-A.. Ay1 A.. By2
-Ci. C.. C.. By2
-C.. Ci. C.. C..
-open Snow_Train 1 1 W window
-open Snow_Train 1 4 N window
-open Snow_Train 3 4 E window
-open Snow_Train 3 1 W window
-open Snow_Train 4 4 E window
-person N Noel m
-person S Santa m
-person G Ginger m
+A.. A.. B.. Bc.
+Ai. A.. B.. B..
+C.. C.. C.. C..
+C.. Cj. Cj. C..
+open Snow_Train 2 3 W door
+open Snow_Train 2 3 S door
+open Snow_Train 1 2 N window
+open Snow_Train 2 2 S window
+open Snow_Train 1 3 N window
+open Snow_Train 1 4 E window
+person P Pebble f
+person V Vixen f
+person M Mrs_Claus f
 silent ? Bell m
-clue N is row 3
-clue S is on y
-clue S is row 1
-clue G is in C
-clue G is col 4
-solution N=1:3:3 S=1:1:2 G=1:4:4 ?=1:2:1
+barred animals V A B off c
+clue P is beside c
+clue P is col 3
+clue V is col 2
+clue M is in B
+extra M is row 2
+solution P=1:1:3 V=1:3:2 M=1:2:4 ?=1:4:1
 ''',
   '''
 case christmas-tutorial-095
@@ -3254,34 +3271,35 @@ solution C=1:3:1 J=1:1:4 M=1:2:2 ?=1:4:3
 ''',
   '''
 case christmas-tutorial-106
-title The Treasured Snow Globe in the Second Class
+title The Treasured Snow Globe in the Engine
 setting snowtrain
 lost snow_globe
-area A Dining Car
+area A Engine
 area B Luggage Car
-area C Second Class
-kind g block long table
+area C Platform
+kind i block control desk
 kind z block luggage rack
-kind c sit seat
+kind 9 block barrier
 grid Snow_Train 4 4
-Ag1 Ag1 A.. A..
-B.. A.. A.. A..
-B.. Bz. C.. A..
-B.. Bz. C.. Cc.
-open Snow_Train 1 1 W window
+A.. Ai. B.. Bz.
+A.. A.. B.. B..
+C.. C.. C.. C..
+C91 C91 C91 C..
+open Snow_Train 2 3 W door
+open Snow_Train 2 4 S door
+open Snow_Train 1 2 N window
+open Snow_Train 2 1 S window
 open Snow_Train 1 4 N window
-open Snow_Train 2 1 W window
-open Snow_Train 4 1 W window
-open Snow_Train 4 3 S window
-person N Noel m
-person J Juniper f
+open Snow_Train 2 4 E window
+person T Tinsel m
 person M Mrs_Claus f
+person J Juniper f
 silent ? Snow_globe m
-clue N is in B
-clue J is on c
+clue T is beside z
 clue M is col 2
-extra N is beside z
-solution N=1:3:1 J=1:4:4 M=1:2:2 ?=1:1:3
+clue J is col 1
+clue J is in C
+solution T=1:1:3 M=1:2:2 J=1:3:1 ?=1:4:4
 ''',
   '''
 case christmas-tutorial-107
@@ -3627,36 +3645,37 @@ solution D=1:4:2 S=1:3:1 J=1:2:3 ?=1:1:4
 ''',
   '''
 case christmas-tutorial-118
-title The Precious Toy Train in the Second Class
+title The Precious Toy Train in the Engine
 setting snowtrain
 lost toy_train
-area A Second Class
-area B Sleeper
-area C Luggage Car
-kind c sit seat
-kind x sit bunk berth
-kind z block luggage rack
+area A Engine
+area B Dining Car
+area C Platform
+kind i block control desk
+kind g block long table
+kind j block lantern
+kind n sit mail sacks
 grid Snow_Train 4 4
-C.. Cz. B.. Bx1
-Ac. A.. B.. Bx1
+Ai. A.. Bg1 Bg1
 A.. A.. B.. B..
-A.. Ac. A.. B..
-open Snow_Train 2 1 W window
-open Snow_Train 4 1 W window
-open Snow_Train 1 4 N window
-open Snow_Train 2 4 E window
+C.. C.. C.. C..
+Cj. Cn2 Cn2 C..
+open Snow_Train 2 3 W door
+open Snow_Train 2 3 S door
 open Snow_Train 1 1 N window
-person T Tinsel m
-person J Juniper f
+open Snow_Train 1 1 W window
+open Snow_Train 1 3 N window
+open Snow_Train 1 4 E window
 person S Santa m
+person J Juniper f
+person G Ginger m
 silent ? Toy_train m
-clue T is in A
-clue T is row 3
-clue J is beside x
-clue J is row 1
-clue S is on c
-clue S is col 2
-solution T=1:3:1 J=1:1:3 S=1:4:2 ?=1:2:4
+clue S is col 1
+clue J is beside g
+clue J is col 4
+clue G is in A
+extra G is beside i
+solution S=1:3:1 J=1:2:4 G=1:1:2 ?=1:4:3
 ''',
   '''
 case christmas-tutorial-119
@@ -3996,31 +4015,36 @@ case christmas-tutorial-130
 title The Treasured Star in the Dining Car
 setting snowtrain
 lost star
-area A Sleeper
-area B First Class
-area C Dining Car
-kind x sit bunk berth
-kind c sit seat
-kind g block long table
+area A Engine
+area B Dining Car
+area C Platform
+kind i block control desk
+kind r block dining table
+kind j block lantern
+kind a block trunk stack
 grid Snow_Train 4 4
-B.. C.. C.. C..
-Bc. C.. A.. A..
-C.. Cg2 Ax1 A..
-C.. Cg2 Ax1 A..
+Ai. A.. B.. Br.
+A.. A.. B.. B..
+C.. Ca1 Cj. C..
+C.. Ca1 C.. C..
+open Snow_Train 1 3 W door
+open Snow_Train 2 4 S door
+open Snow_Train 1 1 W window
+open Snow_Train 2 1 S window
+open Snow_Train 1 3 N window
 open Snow_Train 2 4 E window
-open Snow_Train 4 4 E window
-open Snow_Train 1 1 N window
-open Snow_Train 1 4 E window
-open Snow_Train 4 1 S window
-person G Ginger m
-person J Juniper f
 person P Pebble f
+person D Dasher m
+person G Ginger m
 silent ? Star m
-clue G is beside c
-clue J is on x
-clue J is row 3
-clue P is col 2
-solution G=1:1:1 J=1:3:3 P=1:2:2 ?=1:4:4
+barred animals D A B
+clue P is in A
+clue D is beside j
+clue D is row 3
+clue G is row 2
+clue G is in B
+extra P is col 2
+solution P=1:1:2 D=1:3:4 G=1:2:3 ?=1:4:1
 ''',
   '''
 case christmas-tutorial-131
@@ -4364,35 +4388,38 @@ solution D=1:4:2 S=1:1:1 N=1:2:4 ?=1:3:3
 ''',
   '''
 case christmas-tutorial-142
-title The Beloved Snow Globe in the First Class
+title The Beloved Snow Globe in the Second Class
 setting snowtrain
 lost snow_globe
-area A First Class
-area B Dining Car
-area C Engine
-kind c sit seat
-kind g block long table
+area A Engine
+area B Second Class
+area C Platform
 kind i block control desk
-kind q block control console
+kind y sit seat pair table
+kind j block lantern
+kind n sit mail sacks
 grid Snow_Train 4 4
-A.. Ac. Ci. C..
-C.. C.. C.. Cq2
-B.. B.. B.. Cq2
-B.. Bg1 Bg1 C..
-open Snow_Train 1 1 N window
+C.. C.. Cj. C..
+Cn2 Cn2 C.. C..
+A.. A.. B.. B..
+Ai. A.. By1 By1
+open Snow_Train 3 3 W door
+open Snow_Train 3 3 N door
+open Snow_Train 3 1 N window
 open Snow_Train 4 1 W window
-open Snow_Train 4 3 S window
-open Snow_Train 1 4 E window
-open Snow_Train 2 4 E window
-person S Santa m
-person P Pebble f
-person T Tinsel m
+open Snow_Train 3 4 N window
+open Snow_Train 4 4 S window
+person G Ginger m
+person N Noel m
+person V Vixen f
 silent ? Snow_globe m
-clue S is row 2
-clue P is in B
-clue P is col 2
-clue T is beside g
-solution S=1:2:3 P=1:3:2 T=1:4:1 ?=1:1:4
+barred animals V A B off y n
+clue G is beside i
+clue N is on y
+clue N is col 3
+clue V is beside n
+extra V is beside j
+solution G=1:3:1 N=1:4:3 V=1:1:2 ?=1:2:4
 ''',
   '''
 case christmas-tutorial-143
@@ -4741,35 +4768,36 @@ solution T=1:3:3 B=1:4:4 N=1:2:2 ?=1:1:1
 ''',
   '''
 case christmas-tutorial-154
-title The Special Toy Train in the Second Class
+title The Special Toy Train in the Luggage Car
 setting snowtrain
 lost toy_train
-area A Second Class
-area B Dining Car
-area C First Class
-kind c sit seat
-kind g block long table
-kind y sit seat pair table
+area A Engine
+area B Luggage Car
+area C Platform
+kind i block control desk
+kind z block luggage rack
+kind 9 block barrier
 grid Snow_Train 4 4
-B.. C.. C.. Cy2
-B.. C.. C.. Cy2
-B.. B.. B.. C..
-Bg1 Bg1 Ac. A..
-open Snow_Train 4 4 E window
-open Snow_Train 1 1 N window
-open Snow_Train 2 1 W window
-open Snow_Train 1 3 N window
+A.. Ai. Bz. B..
+A.. A.. B.. B..
+C91 C91 C91 C..
+C.. C.. C.. C..
+open Snow_Train 2 3 W door
+open Snow_Train 2 4 S door
+open Snow_Train 1 1 W window
+open Snow_Train 2 2 S window
 open Snow_Train 1 4 E window
-person M Mrs_Claus f
-person J Juniper f
+open Snow_Train 2 3 S window
 person S Santa m
+person T Tinsel m
+person C Comet m
 silent ? Toy_train m
-clue M is beside g
-clue M is col 1
-clue J is on y
-clue J is row 2
+barred animals C A B
 clue S is in A
-solution M=1:3:1 J=1:2:4 S=1:4:3 ?=1:1:2
+clue T is beside z
+clue C is row 3
+extra S is col 1
+solution S=1:1:1 T=1:2:3 C=1:3:4 ?=1:4:2
 ''',
   '''
 case christmas-tutorial-155
@@ -5113,35 +5141,35 @@ solution M=1:1:3 G=1:3:1 N=1:4:4 ?=1:2:2
 ''',
   '''
 case christmas-tutorial-166
-title The Wonderful Star in the First Class
+title The Wonderful Star in the Engine
 setting snowtrain
 lost star
-area A Dining Car
-area B Luggage Car
-area C First Class
-kind t block table
-kind y sit seat pair table
-kind v block sack
+area A Engine
+area B First Class
+area C Platform
+kind i block control desk
 kind c sit seat
+kind j block lantern
+kind n sit mail sacks
 grid Snow_Train 4 4
-A.. Ay1 Ay1 A..
-A.. At. A.. A..
-B.. B.. B.. C..
-Bv. B.. Cc. C..
-open Snow_Train 1 3 N window
-open Snow_Train 2 4 E window
+C.. Cn1 Cn1 Cj.
+C.. C.. C.. C..
+A.. A.. B.. B..
+A.. Ai. Bc. B..
+open Snow_Train 3 3 W door
+open Snow_Train 3 4 N door
+open Snow_Train 3 1 N window
 open Snow_Train 4 1 S window
-open Snow_Train 4 4 S window
+open Snow_Train 4 3 S window
+open Snow_Train 4 4 E window
 person N Noel m
 person M Mrs_Claus f
-person S Santa m
+person T Tinsel m
 silent ? Star m
-clue N is on y
-clue M is in B
-clue S is beside v
-clue S is row 3
-extra M is col 2
-solution N=1:1:3 M=1:4:2 S=1:3:1 ?=1:2:4
+clue N is col 4
+clue M is beside i
+clue T is on c
+solution N=1:2:4 M=1:3:2 T=1:4:3 ?=1:1:1
 ''',
   '''
 case christmas-tutorial-167
@@ -5496,31 +5524,34 @@ case christmas-tutorial-178
 title The Magic Candy Cane in the Dining Car
 setting snowtrain
 lost candy_cane
-area A Dining Car
-area B Engine
-area C Sleeper
-kind t block table
+area A Engine
+area B Dining Car
+area C Platform
 kind i block control desk
-kind x sit bunk berth
+kind g block long table
+kind j block lantern
+kind n sit mail sacks
 grid Snow_Train 4 4
-Bi. C.. C.. A..
-Bi. C.. Cx1 At.
-B.. B.. Cx1 C..
-B.. B.. C.. C..
-open Snow_Train 2 4 E window
-open Snow_Train 2 1 W window
-open Snow_Train 3 1 W window
-open Snow_Train 3 4 E window
+Cn2 Cj. C.. C..
+Cn2 C.. C.. C..
+A.. A.. B.. Bg1
+Ai. A.. B.. Bg1
+open Snow_Train 3 3 W door
+open Snow_Train 3 3 N door
+open Snow_Train 3 2 N window
+open Snow_Train 4 2 S window
+open Snow_Train 3 4 N window
 open Snow_Train 4 4 E window
-person N Noel m
-person T Tinsel m
-person G Ginger m
+person J Juniper f
+person P Pebble f
+person V Vixen f
 silent ? Candy_cane m
-clue N is in A
-clue T is beside i
-clue G is beside x
-clue G is row 2
-solution N=1:1:4 T=1:3:1 G=1:2:2 ?=1:4:3
+barred animals V A B off n
+clue J is beside g
+clue J is row 4
+clue P is beside i
+clue V is row 1
+solution J=1:4:3 P=1:3:1 V=1:1:4 ?=1:2:2
 ''',
   '''
 case christmas-tutorial-179
@@ -5864,36 +5895,38 @@ solution J=1:2:3 P=1:4:4 B=1:1:1 ?=1:3:2
 ''',
   '''
 case christmas-tutorial-190
-title The Unlucky Wreath in the Luggage Car
+title The Enchanted Wreath in the Engine
 setting snowtrain
 lost wreath
-area A Luggage Car
-area B Second Class
-area C Engine
-kind l block suitcase
-kind c sit seat
+area A Engine
+area B Dining Car
+area C Platform
 kind i block control desk
-kind q block control console
+kind t block table
+kind j block lantern
+kind a block trunk stack
 grid Snow_Train 4 4
-Cq1 C.. B.. B..
-Cq1 C.. B.. Bc.
-Ci. C.. B.. B..
-C.. C.. A.. Al.
-open Snow_Train 4 3 S window
-open Snow_Train 1 4 N window
+C.. C.. Cj. C..
+Ca1 Ca1 C.. C..
+A.. A.. Bt. B..
+Ai. A.. B.. B..
+open Snow_Train 4 3 W door
+open Snow_Train 3 4 N door
+open Snow_Train 3 2 N window
+open Snow_Train 4 2 S window
 open Snow_Train 3 4 E window
-open Snow_Train 2 1 W window
-open Snow_Train 3 1 W window
+open Snow_Train 4 4 S window
+person V Vixen f
+person N Noel m
 person P Pebble f
-person J Juniper f
-person S Santa m
 silent ? Wreath m
+barred animals V A B
+clue V is col 3
+clue N is in B
+clue P is row 3
 clue P is beside i
-clue J is beside q
-clue J is row 2
-clue S is row 3
-clue S is beside c
-solution P=1:4:1 J=1:2:2 S=1:3:4 ?=1:1:3
+extra N is row 4
+solution V=1:2:3 N=1:4:4 P=1:3:1 ?=1:1:2
 ''',
   '''
 case christmas-tutorial-191
@@ -6252,43 +6285,44 @@ solution T=1:3:5 J=1:2:4 N=1:4:3 M=1:1:1 ?=1:5:2
 ''',
   '''
 case christmas-easy-002
-title The Magic Star in the First Class
+title The Magic Star in the Engine
 setting snowtrain
 lost star
-area A Dining Car
-area B Sleeper
-area C First Class
-area D Luggage Car
+area A Engine
+area B Dining Car
+area C Platform
+area D Field
+kind i block control desk
 kind t block table
-kind x sit bunk berth
-kind y sit seat pair table
-kind z block luggage rack
-kind n sit mail sacks
+kind j block lantern
+kind 7 sit hay bale
+kind m block pine tree
 grid Snow_Train 5 5
-C.. D.. D.. Dz. D..
-C.. C.. D.. D.. B..
-Cy2 Cy2 D.. B.. Bx1
-C.. C.. D.. B.. Bx1
-C.. Dn3 Dn3 A.. At.
-open Snow_Train 5 4 S window
-open Snow_Train 2 5 E window
-open Snow_Train 1 1 W window
-open Snow_Train 2 1 W window
-open Snow_Train 1 5 N window
-open Snow_Train 5 3 S window
-person G Ginger m
-person T Tinsel m
-person M Mrs_Claus f
-person S Santa m
+D.. D7. D.. Dm. D..
+D.. D.. D.. D7. D..
+A.. A.. B.. Bt. B..
+Ai. A.. B.. B.. B..
+C.. C.. C.. C.. Cj.
+open Snow_Train 3 3 W door
+open Snow_Train 4 4 S door
+open Snow_Train 3 1 N window
+open Snow_Train 4 1 S window
+open Snow_Train 3 5 E window
+open Snow_Train 4 5 E window
+person J Juniper f
+person C Comet m
+person P Pebble f
+person B Blitzen m
 silent ? Star m
-clue G is in B
-clue T is on y
-clue M is row 2
-clue M is beside z
-clue S is corner
-clue S is row 5
-extra G is on x
-solution G=1:4:5 T=1:3:2 M=1:2:4 S=1:5:1 ?=1:1:3
+barred animals CB A B
+clue J is in B
+clue C is beside 7
+clue C is col 5
+clue P is row 3
+clue P is beside i
+clue B is beside j
+extra J is row 4
+solution J=1:4:3 C=1:2:5 P=1:3:1 B=1:5:4 ?=1:1:2
 ''',
   '''
 case book-christmas-01-06
@@ -6712,42 +6746,40 @@ case christmas-easy-014
 title The Vanishing Candy Cane in the Engine
 setting snowtrain
 lost candy_cane
-area A Luggage Car
-area B Engine
-area C Sleeper
-area D Second Class
-kind v block sack
+area A Engine
+area B Second Class
+area C Platform
+area D Shore
 kind i block control desk
-kind q block control console
-kind x sit bunk berth
 kind y sit seat pair table
+kind j block lantern
+kind 2 block rock
+kind 4 block snow bank
 grid Snow_Train 5 5
-C.. Cx2 C.. Bq1 B..
-C.. Cx2 C.. Bq1 B..
-Dy3 Dy3 C.. B.. B..
-A.. D.. D.. B.. Bi.
-A.. Av. A.. A.. B..
-open Snow_Train 5 1 W window
-open Snow_Train 5 2 S window
-open Snow_Train 2 5 E window
-open Snow_Train 5 5 E window
-open Snow_Train 1 1 W window
-open Snow_Train 2 1 W window
-open Snow_Train 3 1 W window
-person N Noel m
+D.. D2. D.. D.. D..
+D42 D42 D.. D.. D..
+A.. A.. B.. B.. B..
+A.. Ai. By1 By1 B..
+C.. C.. Cj. C.. C..
+open Snow_Train 3 3 W door
+open Snow_Train 4 5 S door
+open Snow_Train 3 1 N window
+open Snow_Train 4 1 S window
+open Snow_Train 3 4 N window
+open Snow_Train 4 4 S window
 person S Santa m
-person J Juniper f
+person F Frosty m
+person M Mrs_Claus f
 person T Tinsel m
 silent ? Candy_cane m
-clue N is in A
-clue S is beside i
-clue J is on x
-clue J is row 1
-clue T is row 3
-clue T is beside q
-extra N is col 1
-extra S is col 5
-solution N=1:4:1 S=1:5:5 J=1:1:2 T=1:3:4 ?=1:2:3
+barred outdoors F A B
+clue S is in A
+clue F is beside 2
+clue M is col 2
+clue T is beside y
+clue T is col 4
+extra S is col 1
+solution S=1:4:1 F=1:1:3 M=1:5:2 T=1:3:4 ?=1:2:5
 ''',
   '''
 case book-christmas-01-08
@@ -7158,42 +7190,44 @@ solution T=1:1:5 C=1:5:1 P=1:4:2 J=1:3:3 ?=1:2:4
 ''',
   '''
 case christmas-easy-026
-title The Last Wreath in the Dining Car
+title The Moonlit Wreath in the Platform
 setting snowtrain
 lost wreath
-area A Dining Car
+area A Engine
 area B Second Class
-area C First Class
-area D Sleeper
-kind r block dining table
-kind c sit seat
-kind h block clothes rack
-kind x sit bunk berth
-kind z block luggage rack
+area C Platform
+area D Shore
+kind i block control desk
+kind y sit seat pair table
+kind j block lantern
+kind 2 block rock
+kind u sit log
 grid Snow_Train 5 5
-C.. C.. C.. D.. D..
-C.. C.. C.. D.. D..
-C.. Ch1 Cc. Dx2 D..
-C.. Ch1 C.. Dx2 Dz.
-A.. A.. Ar. Bc. B..
-open Snow_Train 5 1 S window
-open Snow_Train 5 5 E window
-open Snow_Train 1 2 N window
-open Snow_Train 1 3 N window
-open Snow_Train 1 4 N window
-open Snow_Train 2 5 E window
-person S Santa m
-person T Tinsel m
-person N Noel m
+D.. Du. D2. D.. D..
+D.. D.. D.. D.. D2.
+A.. A.. B.. B.. B..
+A.. Ai. By1 By1 B..
+C.. C.. Cj. C.. C..
+open Snow_Train 3 3 W door
+open Snow_Train 4 5 S door
+open Snow_Train 3 1 N window
+open Snow_Train 4 2 S window
+open Snow_Train 3 3 N window
+open Snow_Train 3 4 N window
 person J Juniper f
+person G Ginger m
+person S Santa m
+person D Dasher m
 silent ? Wreath m
-clue S is col 5
-clue S is corner
-clue T is beside z
-clue N is beside r
-clue J is beside c
-extra J is in C
-solution S=1:1:5 T=1:4:4 N=1:5:2 J=1:2:3 ?=1:3:1
+barred animals D A B off y
+clue J is beside y
+clue J is col 4
+clue G is in B
+clue S is beside j
+clue D is beside 2
+clue D is row 2
+extra G is row 4
+solution J=1:3:4 G=1:4:5 S=1:5:2 D=1:2:3 ?=1:1:1
 ''',
   '''
 case christmas-easy-027
@@ -7613,42 +7647,42 @@ solution T=1:6:2 N=1:5:1 C=1:3:6 P=1:2:5 G=1:4:3 ?=1:1:4
 ''',
   '''
 case christmas-easy-038
-title The Moonlit Present in the First Class
+title The Moonlit Present in the Platform
 setting snowtrain
 lost present
-area A Second Class
+area A Engine
 area B First Class
-area C Sleeper
-area D Engine
-kind y sit seat pair table
-kind c sit seat
-kind x sit bunk berth
-kind l block suitcase
+area C Platform
+area D Shore
 kind i block control desk
+kind c sit seat
+kind j block lantern
+kind 3 block big rock
 grid Snow_Train 5 5
-C.. C.. D.. Di. D..
-C.. C.. C.. C.. D..
-Cl. C.. Cx2 Bc. B..
-C.. A.. Cx2 A.. B..
-C.. A.. A.. Ay1 Ay1
-open Snow_Train 5 3 S window
-open Snow_Train 5 5 S window
-open Snow_Train 3 5 E window
-open Snow_Train 1 1 N window
-open Snow_Train 5 1 W window
-open Snow_Train 1 3 N window
-open Snow_Train 1 5 E window
-person S Santa m
-person M Mrs_Claus f
-person T Tinsel m
-person N Noel m
+C.. C.. C.. Cj. C..
+A.. Ai. B.. B.. B..
+A.. A.. B.. B.. Bc.
+D.. D.. D.. D.. D..
+D.. D31 D31 D.. D..
+open Snow_Train 3 3 W door
+open Snow_Train 2 5 N door
+open Snow_Train 2 2 N window
+open Snow_Train 3 1 S window
+open Snow_Train 2 4 N window
+open Snow_Train 3 5 S window
+person D Dasher m
+person C Comet m
+person V Vixen f
+person P Pebble f
 silent ? Present m
-clue S is beside i
-clue M is in A
-clue T is on c
-clue N is on x
-extra M is row 5
-solution S=1:1:5 M=1:5:2 T=1:3:4 N=1:4:3 ?=1:2:1
+barred animals DCV A B off c
+clue D is beside j
+clue D is corner
+clue C is col 2
+clue V is beside 3
+clue P is beside c
+extra V is row 5
+solution D=1:1:5 C=1:4:2 V=1:5:1 P=1:3:4 ?=1:2:3
 ''',
   '''
 case christmas-easy-039
@@ -8068,45 +8102,43 @@ solution C=1:5:2 D=1:3:3 G=1:2:4 P=1:1:5 ?=1:4:1
 ''',
   '''
 case christmas-easy-050
-title The Starlit Mitten in the Second Class
+title The Starlit Mitten in the Platform
 setting snowtrain
 lost mitten
-area A Sleeper
-area B Second Class
-area C Dining Car
-area D Engine
-kind x sit bunk berth
-kind z block luggage rack
-kind c sit seat
-kind t block table
+area A Engine
+area B Luggage Car
+area C Platform
+area D Field
 kind i block control desk
+kind v block sack
+kind j block lantern
+kind 7 sit hay bale
 grid Snow_Train 5 5
-A.. Ax1 Ax1 Bc. B..
-A.. A.. A.. Di. B..
-Az. A.. A.. D.. D..
-C.. Ct. A.. Di. D..
-C.. C.. C.. D.. D..
-open Snow_Train 1 2 N window
+C.. Cj. C.. C.. C..
+A.. Ai. B.. B.. Bv.
+A.. A.. B.. Bv. B..
+D.. D.. D.. D.. D..
+D.. D7. D.. D.. D7.
+open Snow_Train 3 3 W door
+open Snow_Train 2 4 N door
+open Snow_Train 2 2 N window
 open Snow_Train 3 1 W window
-open Snow_Train 2 5 E window
-open Snow_Train 4 1 W window
-open Snow_Train 5 1 S window
-open Snow_Train 3 5 E window
-open Snow_Train 5 5 E window
+open Snow_Train 2 3 N window
+open Snow_Train 2 5 N window
+person D Dasher m
 person T Tinsel m
-person S Santa m
-person M Mrs_Claus f
-person G Ginger m
+person C Comet m
+person J Juniper f
 silent ? Mitten m
-clue T is row 4
-clue T is beside i
-clue S is on x
-clue S is col 2
-clue M is corner
-clue G is beside x
-extra M is col 1
-extra G is row 2
-solution T=1:4:5 S=1:1:2 M=1:5:1 G=1:2:3 ?=1:3:4
+barred animals DC A B
+clue D is beside j
+clue T is col 3
+clue T is beside v
+clue C is beside 7
+clue C is col 2
+clue J is in B
+extra J is row 2
+solution D=1:1:1 T=1:3:3 C=1:4:2 J=1:2:4 ?=1:5:5
 ''',
   '''
 case christmas-easy-051
@@ -9017,42 +9049,46 @@ solution G=1:3:5 P=1:5:4 N=1:4:2 C=1:1:1 ?=1:2:3
 ''',
   '''
 case christmas-easy-074
-title The Surprise Present in the Luggage Car
+title The Surprise Present in the Platform
 setting snowtrain
 lost present
 area A Engine
-area B Dining Car
-area C Sleeper
-area D Luggage Car
+area B Sleeper
+area C Platform
+area D Pine Wood
 kind i block control desk
-kind q block control console
-kind t block table
 kind x sit bunk berth
-kind l block suitcase
+kind j block lantern
+kind m block pine tree
+kind 3 block big rock
 grid Snow_Train 5 5
-C.. Cx2 C.. Ai. A..
-Cl. Cx2 C.. A.. A..
-C.. C.. A.. Aq1 Aq1
-C.. C.. B.. A.. A..
-C.. B.. Bt. Dl. D..
-open Snow_Train 1 4 N window
-open Snow_Train 3 5 E window
-open Snow_Train 5 2 S window
-open Snow_Train 1 2 N window
-open Snow_Train 1 3 N window
-open Snow_Train 2 1 W window
-open Snow_Train 5 4 S window
+C.. C.. Cj. C.. C..
+A.. A.. B.. B.. B..
+A.. Ai. Bx1 Bx1 B..
+D.. D.. D.. D32 D..
+D.. D.. Dm. D32 D..
+open Snow_Train 2 3 W door
+open Snow_Train 2 4 N door
+open Snow_Train 2 2 N window
+open Snow_Train 3 1 W window
+open Snow_Train 2 5 E window
+open Snow_Train 3 4 S window
+person B Blitzen m
+person F Frosty m
 person S Santa m
-person T Tinsel m
-person J Juniper f
-person N Noel m
+person D Dasher m
 silent ? Present m
-clue S is col 4
-clue T is beside t
-clue J is beside l
-clue J is beside x
-clue N is in D
-solution S=1:2:4 T=1:4:3 J=1:1:1 N=1:5:5 ?=1:3:2
+barred animals BD A B off x
+barred outdoors F A B
+clue B is col 5
+clue B is in C
+clue F is in D
+clue S is on x
+clue S is col 3
+clue D is corner
+extra F is col 2
+extra D is row 5
+solution B=1:1:5 F=1:4:2 S=1:3:3 D=1:5:1 ?=1:2:4
 ''',
   '''
 case book-christmas-04-31
@@ -9493,40 +9529,39 @@ case christmas-easy-086
 title The Odd Mitten in the Engine
 setting snowtrain
 lost mitten
-area A Second Class
-area B Engine
-area C Sleeper
-area D Luggage Car
-kind c sit seat
-kind y sit seat pair table
+area A Engine
+area B Sleeper
+area C Platform
+area D Shore
 kind i block control desk
 kind x sit bunk berth
-kind l block suitcase
+kind j block lantern
+kind 3 block big rock
 grid Snow_Train 5 5
-C.. Dl. D.. Bi. B..
-C.. C.. D.. B.. B..
-Cx2 Cx2 C.. B.. B..
-A.. A.. A.. Ay1 Ac.
-A.. A.. A.. Ay1 A..
-open Snow_Train 4 5 E window
-open Snow_Train 5 1 S window
-open Snow_Train 5 1 W window
-open Snow_Train 1 4 N window
-open Snow_Train 1 5 E window
-open Snow_Train 1 1 W window
-open Snow_Train 1 3 N window
-person G Ginger m
-person P Pebble f
-person N Noel m
+D.. D.. D.. D.. D..
+D.. D32 D32 D.. D..
+A.. A.. B.. B.. B..
+A.. Ai. Bx1 Bx1 B..
+C.. C.. Cj. C.. C..
+open Snow_Train 3 3 W door
+open Snow_Train 4 5 S door
+open Snow_Train 3 1 W window
+open Snow_Train 4 1 S window
+open Snow_Train 3 5 N window
+open Snow_Train 4 3 S window
+person C Comet m
 person M Mrs_Claus f
+person N Noel m
+person D Dasher m
 silent ? Mitten m
-clue G is beside i
-clue P is on x
-clue P is col 1
-clue N is in C
-clue M is beside c
-extra N is row 2
-solution G=1:1:5 P=1:3:1 N=1:2:2 M=1:4:4 ?=1:5:3
+barred animals CD A B off x
+clue C is beside j
+clue M is col 3
+clue M is beside x
+clue N is on x
+clue D is beside 3
+extra D is row 2
+solution C=1:5:2 M=1:3:3 N=1:4:4 D=1:2:1 ?=1:1:5
 ''',
   '''
 case christmas-easy-087
@@ -9963,45 +9998,44 @@ solution S=1:4:4 J=1:1:3 T=1:3:5 G=1:2:2 ?=1:5:1
 ''',
   '''
 case christmas-easy-098
-title The Odd Stocking in the Engine
+title The Odd Stocking in the Platform
 setting snowtrain
 lost stocking
-area A Dining Car
-area B Second Class
-area C Engine
-area D Sleeper
-kind g block long table
-kind c sit seat
+area A Engine
+area B First Class
+area C Platform
+area D Shore
 kind i block control desk
-kind q block control console
-kind x sit bunk berth
-kind z block luggage rack
+kind y sit seat pair table
+kind j block lantern
+kind 3 block big rock
+kind u sit log
 grid Snow_Train 5 5
-D.. D.. Ci. C.. C..
-Dx3 D.. C.. Cq2 Cq2
-Dx3 C.. C.. C.. B..
-D.. D.. A.. Bc. B..
-D.. Dz. A.. Ag1 Ag1
-open Snow_Train 5 5 E window
-open Snow_Train 4 5 E window
-open Snow_Train 1 4 N window
-open Snow_Train 1 5 N window
-open Snow_Train 1 1 W window
-open Snow_Train 3 1 W window
-open Snow_Train 5 1 W window
+C.. C.. C.. C.. Cj.
+A.. A.. B.. B.. By1
+Ai. A.. B.. B.. By1
+D.. D.. D.. D.. D..
+D.. D32 D32 D.. Du.
+open Snow_Train 3 3 W door
+open Snow_Train 2 4 N door
+open Snow_Train 2 1 N window
+open Snow_Train 3 2 S window
+open Snow_Train 2 5 N window
+open Snow_Train 3 4 S window
 person P Pebble f
-person J Juniper f
+person C Comet m
+person V Vixen f
 person S Santa m
-person T Tinsel m
 silent ? Stocking m
-clue P is beside g
-clue J is beside q
-clue J is row 3
-clue S is beside x
-clue S is row 2
-clue T is in B
-extra T is row 4
-solution P=1:5:3 J=1:3:4 S=1:2:2 T=1:4:5 ?=1:1:1
+barred animals CV A B off y
+clue P is beside y
+clue P is row 2
+clue C is beside 3
+clue C is row 5
+clue V is in C
+clue S is in A
+extra S is col 2
+solution P=1:2:4 C=1:5:1 V=1:1:3 S=1:3:2 ?=1:4:5
 ''',
   '''
 case christmas-easy-099
@@ -10473,48 +10507,50 @@ case christmas-easy-110
 title The Homemade Toy Drum in the Engine
 setting snowtrain
 lost toy_drum
-area A Luggage Car
-area B Second Class
-area C Dining Car
-area D Sleeper
-area E Engine
-kind z block luggage rack
-kind y sit seat pair table
-kind t block table
-kind b block bar counter
-kind x sit bunk berth
+area A Engine
+area B First Class
+area C Luggage Car
+area D Platform
+area E Pine Wood
+area F Shore
 kind i block control desk
+kind c sit seat
+kind l block suitcase
+kind j block lantern
+kind m block pine tree
+kind 4 block snow bank
+kind 2 block rock
 grid Snow_Train 6 6
-E.. Ei. E.. Ei. E.. C..
-C.. C.. Cb2 Cb2 C.. C..
-D.. C.. C.. Ct. C.. C..
-D.. Dz. D.. D.. D.. C..
-B.. D.. Dx3 Dx3 D.. A..
-B.. By1 By1 Az. A.. A..
-open Snow_Train 6 5 S window
-open Snow_Train 6 6 S window
-open Snow_Train 6 1 S window
-open Snow_Train 6 3 S window
-open Snow_Train 1 6 N window
-open Snow_Train 2 6 E window
-open Snow_Train 3 1 W window
-open Snow_Train 1 1 W window
-open Snow_Train 1 3 N window
-person T Tinsel m
+E.. E.. Em. F.. F.. F2.
+E41 E41 E.. F.. F.. F2.
+E.. E.. E.. F.. F.. F..
+A.. A.. B.. B.. C.. Cl.
+Ai. A.. Bc. B.. C.. C..
+D.. D.. D.. D.. Dj. D..
+open Snow_Train 4 3 W door
+open Snow_Train 4 5 W door
+open Snow_Train 5 4 S door
+open Snow_Train 4 2 N window
+open Snow_Train 5 1 W window
+open Snow_Train 4 4 N window
+open Snow_Train 4 6 E window
+open Snow_Train 5 6 S window
+person B Blitzen m
 person M Mrs_Claus f
-person G Ginger m
-person S Santa m
 person N Noel m
+person C Comet m
+person T Tinsel m
 silent ? Toy_drum m
-clue T is corner
-clue T is in B
-clue M is beside t
-clue G is row 1
-clue S is beside b
+barred animals BC A B C off c
+clue B is beside 2
+clue M is in C
+clue M is col 5
+clue N is beside c
 clue N is row 4
-clue N is beside z
-extra S is row 2
-solution T=1:6:1 M=1:3:5 G=1:1:6 S=1:2:2 N=1:4:3 ?=1:5:4
+clue C is beside m
+clue T is corner
+extra T is col 1
+solution B=1:3:6 M=1:5:5 N=1:4:3 C=1:1:2 T=1:6:1 ?=1:2:4
 ''',
   '''
 case christmas-easy-111
@@ -11572,50 +11608,53 @@ solution S=1:5:5 V=1:6:1 P=1:1:4 N=1:3:3 J=1:4:2 ?=1:2:6
 ''',
   '''
 case christmas-easy-134
-title The Missing Stocking in the Second Class
+title The Missing Stocking in the Pine Wood
 setting snowtrain
 lost stocking
-area A First Class
-area B Dining Car
-area C Second Class
-area D Engine
-area E Luggage Car
-kind c sit seat
-kind y sit seat pair table
-kind g block long table
+area A Engine
+area B Second Class
+area C Luggage Car
+area D Platform
+area E Field
+area F Pine Wood
 kind i block control desk
-kind q block control console
+kind c sit seat
 kind v block sack
+kind j block lantern
+kind 7 sit hay bale
+kind m block pine tree
+kind 4 block snow bank
 grid Snow_Train 6 6
-C.. C.. D.. D.. Di. D..
-C.. Cc. D.. Dq3 D.. D..
-B.. Cc. A.. Dq3 D.. D..
-B.. A.. A.. A.. E.. E..
-Bg2 Ay1 Ay1 A.. E.. Ev.
-Bg2 Ac. A.. A.. E.. E..
-open Snow_Train 6 3 S window
-open Snow_Train 4 1 W window
-open Snow_Train 6 1 W window
-open Snow_Train 1 1 W window
-open Snow_Train 1 3 N window
-open Snow_Train 3 6 E window
-open Snow_Train 5 6 E window
-open Snow_Train 6 5 S window
+Dj. D.. D.. D.. D.. D..
+A.. A.. B.. B.. C.. Cv.
+A.. Ai. B.. Bc. C.. C..
+E.. E.. E7. F.. F.. F..
+E.. E.. E7. F.. Fm. F41
+E.. E.. E.. F.. F.. F41
+open Snow_Train 2 3 W door
+open Snow_Train 2 5 W door
+open Snow_Train 2 4 N door
+open Snow_Train 2 1 N window
+open Snow_Train 3 1 W window
+open Snow_Train 3 3 S window
+open Snow_Train 2 5 N window
+open Snow_Train 3 6 S window
 person T Tinsel m
-person G Ginger m
-person P Pebble f
+person B Blitzen m
 person M Mrs_Claus f
-person J Juniper f
+person D Dasher m
+person G Ginger m
 silent ? Stocking m
-clue T is col 4
-clue G is beside v
-clue P is beside c
-clue M is on y
-clue J is on c
-clue J is beside y
-extra G is col 6
-extra P is row 2
-solution T=1:1:4 G=1:4:6 P=1:2:1 M=1:5:3 J=1:6:2 ?=1:3:5
+barred animals BD A B C off c
+clue T is row 2
+clue T is in B
+clue B is in D
+clue B is col 4
+clue M is col 5
+clue D is col 6
+clue G is corner
+extra M is in C
+solution T=1:2:3 B=1:1:4 M=1:3:5 D=1:4:6 G=1:6:1 ?=1:5:2
 ''',
   '''
 case book-christmas-07-63
@@ -12115,49 +12154,54 @@ solution S=1:2:2 D=1:5:6 P=1:6:1 N=1:3:4 T=1:4:3 ?=1:1:5
 ''',
   '''
 case christmas-easy-146
-title The Jolly Toy Drum in the Dining Car
+title The Jolly Toy Drum in the Engine
 setting snowtrain
 lost toy_drum
-area A Sleeper
-area B Second Class
-area C Luggage Car
-area D First Class
-area E Dining Car
-kind x sit bunk berth
+area A Engine
+area B Luggage Car
+area C Second Class
+area D Platform
+area E Shore
+area F Field
+kind i block control desk
 kind l block suitcase
 kind y sit seat pair table
-kind z block luggage rack
-kind t block table
-kind r block dining table
+kind j block lantern
+kind 2 block rock
+kind 6 block hedge
+kind o block snow pile
 grid Snow_Train 6 6
-E.. E.. Er. D.. Dy3 Cz.
-B.. B.. D.. D.. Dy3 C..
-By2 By2 Dt. D.. D.. C..
-D.. D.. D.. D.. D.. C..
-Al. D.. D.. Ax1 Ax1 A..
-A.. A.. A.. A.. A.. A..
-open Snow_Train 6 1 S window
-open Snow_Train 6 1 W window
-open Snow_Train 6 2 S window
-open Snow_Train 3 1 W window
-open Snow_Train 2 6 E window
-open Snow_Train 4 6 E window
-open Snow_Train 1 5 N window
-open Snow_Train 1 1 W window
-person P Pebble f
-person S Santa m
+Dj. D.. D.. D.. D.. D..
+A.. A.. B.. Bl. C.. Cy1
+A.. Ai. B.. B.. C.. Cy1
+E2. E.. E.. F.. Fo. F..
+E2. E.. E.. F.. F.. F..
+E.. E.. E.. F62 F62 F..
+open Snow_Train 2 3 W door
+open Snow_Train 3 5 W door
+open Snow_Train 2 3 N door
+open Snow_Train 2 2 N window
+open Snow_Train 3 2 S window
+open Snow_Train 3 4 S window
+open Snow_Train 2 5 N window
+open Snow_Train 3 6 S window
 person G Ginger m
 person N Noel m
-person M Mrs_Claus f
+person F Frosty m
+person B Blitzen m
+person V Vixen f
 silent ? Toy_drum m
-clue P is beside r
-clue S is beside t
-clue G is on x
-clue N is beside y
-clue N is col 4
-clue M is in C
-extra S is col 3
-solution P=1:1:2 S=1:4:3 G=1:5:5 N=1:2:4 M=1:3:6 ?=1:6:1
+barred animals BV A B C off y
+barred outdoors F A B C
+clue G is in E
+clue N is on y
+clue N is row 3
+clue F is col 1
+clue B is col 4
+clue V is beside 2
+clue V is row 4
+extra G is row 5
+solution G=1:5:3 N=1:3:6 F=1:6:1 B=1:1:4 V=1:4:2 ?=1:2:5
 ''',
   '''
 case book-christmas-07-64
@@ -12654,50 +12698,53 @@ solution P=1:6:5 V=1:1:3 F=1:2:1 B=1:4:2 S=1:3:4 ?=1:5:6
 ''',
   '''
 case christmas-easy-158
-title The Missing Sleigh Bell in the First Class
+title The Missing Sleigh Bell in the Shore
 setting snowtrain
 lost bell
-area A Second Class
+area A Engine
 area B Luggage Car
 area C Sleeper
-area D Dining Car
-area E First Class
-kind y sit seat pair table
-kind l block suitcase
+area D Platform
+area E Shore
+area F Pine Wood
+kind i block control desk
+kind v block sack
 kind x sit bunk berth
-kind r block dining table
-kind c sit seat
+kind j block lantern
+kind 3 block big rock
+kind u sit log
+kind m block pine tree
+kind 4 block snow bank
 grid Snow_Train 6 6
-A.. A.. A.. D.. D.. D..
-Ay1 Ay1 A.. A.. D.. Dr.
-B.. B.. C.. Cx2 Cx2 C..
-B.. B.. E.. Ec. C.. C..
-Bl. B.. B.. E.. C.. C..
-Bl. B.. E.. E.. E.. Ec.
-open Snow_Train 1 2 N window
-open Snow_Train 2 1 W window
-open Snow_Train 4 1 W window
-open Snow_Train 5 1 W window
-open Snow_Train 3 6 E window
-open Snow_Train 1 4 N window
-open Snow_Train 1 6 E window
-open Snow_Train 6 4 S window
-open Snow_Train 6 5 S window
-person N Noel m
-person M Mrs_Claus f
-person T Tinsel m
-person S Santa m
+D.. D.. D.. D.. Dj. Dj.
+Ai. A.. Bv. B.. C.. C..
+A.. A.. B.. B.. Cx1 Cx1
+E.. Eu. E32 F43 F43 F..
+E.. E.. E32 Fm. F.. F..
+E.. E.. E.. F.. F.. F..
+open Snow_Train 3 3 W door
+open Snow_Train 2 5 W door
+open Snow_Train 2 4 N door
+open Snow_Train 2 1 N window
+open Snow_Train 3 1 S window
+open Snow_Train 3 3 S window
+open Snow_Train 2 5 N window
+open Snow_Train 3 5 S window
+person B Blitzen m
 person P Pebble f
+person F Frosty m
+person C Comet m
+person V Vixen f
 silent ? Bell m
-clue N is in C
-clue N is row 5
-clue M is beside l
-clue T is beside r
-clue S is row 6
-clue S is in E
+barred animals BCV A B C off x
+barred outdoors F A B C
+clue B is in F
 clue P is row 2
-clue P is beside y
-solution N=1:5:5 M=1:4:1 T=1:1:6 S=1:6:4 P=1:2:3 ?=1:3:2
+clue F is beside j
+clue C is col 3
+clue V is col 5
+extra B is beside 4
+solution B=1:4:6 P=1:2:2 F=1:1:4 C=1:6:3 V=1:5:5 ?=1:3:1
 ''',
   '''
 case christmas-easy-159
@@ -13184,50 +13231,55 @@ solution D=1:3:5 N=1:2:4 M=1:1:2 V=1:4:6 J=1:5:1 ?=1:6:3
 ''',
   '''
 case christmas-easy-170
-title The Lost Snow Globe in the First Class
+title The Lost Snow Globe in the Engine
 setting snowtrain
 lost snow_globe
-area A Sleeper
-area B Second Class
-area C Engine
-area D Dining Car
-area E First Class
-kind x sit bunk berth
-kind l block suitcase
-kind y sit seat pair table
+area A Engine
+area B Dining Car
+area C Second Class
+area D Platform
+area E Pine Wood
+area F Shore
 kind i block control desk
-kind r block dining table
+kind t block table
 kind c sit seat
+kind j block lantern
+kind m block pine tree
+kind 4 block snow bank
+kind 3 block big rock
+kind u sit log
 grid Snow_Train 6 6
-A.. A.. A.. C.. C.. C..
-Ax1 Ax1 A.. Ci. C.. B..
-A.. A.. Al. A.. By3 By3
-A.. A.. D.. Dr. D.. B..
-A.. Ax2 Ec. D.. B.. B..
-A.. Ax2 E.. D.. Dr. B..
-open Snow_Train 1 3 N window
-open Snow_Train 2 1 W window
-open Snow_Train 3 1 W window
-open Snow_Train 2 6 E window
-open Snow_Train 6 6 E window
-open Snow_Train 1 4 N window
-open Snow_Train 6 4 S window
-open Snow_Train 6 3 S window
-person G Ginger m
-person T Tinsel m
-person N Noel m
-person S Santa m
+E41 E.. E.. F.. F32 F32
+E41 E.. Em. Fu. F.. F..
+E.. E.. E.. F.. F.. F..
+Ai. A.. B.. B.. C.. Cc.
+A.. A.. Bt. B.. C.. C..
+D.. D.. Dj. D.. Dj. D..
+open Snow_Train 4 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 5 4 S door
+open Snow_Train 4 2 N window
+open Snow_Train 5 2 S window
+open Snow_Train 5 3 S window
+open Snow_Train 4 6 E window
+open Snow_Train 5 6 S window
+person P Pebble f
+person B Blitzen m
 person M Mrs_Claus f
+person F Frosty m
+person T Tinsel m
 silent ? Snow_globe m
-clue G is row 6
-clue G is beside x
-clue T is beside i
-clue N is col 3
-clue N is in D
-clue S is beside r
-clue M is on y
-extra S is col 4
-solution G=1:6:1 T=1:2:5 N=1:4:3 S=1:5:4 M=1:3:6 ?=1:1:2
+barred animals B A B C off c
+barred outdoors F A B C
+clue P is in A
+clue B is corner
+clue M is on c
+clue F is beside m
+clue T is beside u
+clue T is row 3
+extra P is col 2
+extra F is col 3
+solution P=1:5:2 B=1:6:1 M=1:4:6 F=1:1:3 T=1:3:4 ?=1:2:5
 ''',
   '''
 case christmas-easy-171
@@ -13717,45 +13769,51 @@ case christmas-easy-182
 title The Lost Toy Drum in the Engine
 setting snowtrain
 lost toy_drum
-area A Sleeper
-area B Dining Car
+area A Engine
+area B First Class
 area C Luggage Car
-area D First Class
-area E Engine
-kind x sit bunk berth
-kind l block suitcase
-kind t block table
-kind b block bar counter
-kind z block luggage rack
-kind c sit seat
+area D Platform
+area E Pine Wood
+area F Shore
 kind i block control desk
+kind y sit seat pair table
+kind z block luggage rack
+kind j block lantern
+kind m block pine tree
+kind 4 block snow bank
+kind 2 block rock
 grid Snow_Train 6 6
-B.. B.. B.. B.. Bb2 Bb2
-A.. B.. B.. B.. Bt. C..
-A.. B.. B.. B.. E.. C..
-A.. A.. Bt. B.. Ei. Cz.
-Ax1 A.. A.. A.. Al. C..
-Ax1 A.. D.. Dc. D.. D..
-open Snow_Train 3 1 W window
-open Snow_Train 6 1 W window
-open Snow_Train 1 1 N window
-open Snow_Train 1 4 N window
-open Snow_Train 5 6 E window
-open Snow_Train 6 4 S window
-open Snow_Train 6 6 E window
-person J Juniper f
-person N Noel m
-person P Pebble f
+D.. D.. Dj. Dj. D.. D..
+A.. Ai. By1 By1 Cz. C..
+A.. A.. B.. B.. C.. C..
+E.. E42 E.. F.. F.. F..
+E.. E42 E.. F.. F2. F..
+E.. E.. Em. F.. F2. F..
+open Snow_Train 3 3 W door
+open Snow_Train 3 5 W door
+open Snow_Train 2 6 N door
+open Snow_Train 2 1 N window
+open Snow_Train 2 2 N window
+open Snow_Train 3 3 S window
+open Snow_Train 2 5 N window
+open Snow_Train 3 6 E window
 person S Santa m
-person G Ginger m
+person J Juniper f
+person C Comet m
+person M Mrs_Claus f
+person D Dasher m
 silent ? Toy_drum m
-clue J is beside t
-clue N is col 5
-clue P is beside l
-clue S is in A
-clue S is col 2
-clue G is in C
-solution J=1:3:3 N=1:6:5 P=1:5:4 S=1:4:2 G=1:2:6 ?=1:1:1
+barred animals CD A B C off y
+clue S is in B
+clue J is beside j
+clue C is row 4
+clue C is beside 2
+clue M is col 3
+clue M is beside y
+clue D is beside 4
+extra S is on y
+extra D is col 1
+solution S=1:2:4 J=1:1:2 C=1:4:5 M=1:3:3 D=1:5:1 ?=1:6:6
 ''',
   '''
 case christmas-easy-183
@@ -14821,55 +14879,57 @@ solution P=1:6:4 D=1:2:2 V=1:1:3 F=1:3:1 T=1:5:5 ?=1:4:6
 ''',
   '''
 case christmas-normal-006
-title The Old Snow Globe in the First Class
+title The Old Snow Globe in the Field
 setting snowtrain
 lost snow_globe
-area A Luggage Car
-area B Engine
-area C Second Class
-area D First Class
-area E Dining Car
-kind z block luggage rack
-kind l block suitcase
+area A Engine
+area B First Class
+area C Sleeper
+area D Platform
+area E Pine Wood
+area F Field
 kind i block control desk
-kind y sit seat pair table
 kind c sit seat
-kind r block dining table
+kind x sit bunk berth
+kind j block lantern
+kind m block pine tree
+kind 4 block snow bank
+kind 6 block hedge
+kind o block snow pile
 grid Snow_Train 6 6
-C.. C.. C.. C.. A.. A..
-C.. Cy1 Cy1 C.. A.. Az.
-B.. C.. E.. Al. A.. A..
-B.. Cl. Er. A.. A.. Az.
-Bi. B.. E.. E.. E.. Dc.
-Bi. B.. Er. E.. D.. D..
-open Snow_Train 1 6 N window
+E.. E.. Em. F.. F.. Fo.
+E.. E42 E42 F.. F.. F..
+E.. E.. E.. F.. F63 F63
+A.. A.. Bc. B.. Cx1 Cx1
+Ai. A.. B.. B.. C.. C..
+D.. Dj. D.. D.. D.. Dj.
+open Snow_Train 5 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 5 3 S door
+open Snow_Train 4 1 W window
+open Snow_Train 5 1 S window
+open Snow_Train 4 4 N window
 open Snow_Train 4 6 E window
-open Snow_Train 3 1 W window
-open Snow_Train 6 1 W window
-open Snow_Train 1 2 N window
-open Snow_Train 1 3 N window
-open Snow_Train 6 6 E window
-open Snow_Train 6 4 S window
-person T Tinsel m
-person P Pebble f
-person G Ginger m
+open Snow_Train 5 6 E window
 person N Noel m
-person J Juniper f
+person C Comet m
+person F Frosty m
+person P Pebble f
+person T Tinsel m
 silent ? Snow_globe m
-clue T is in B
-clue P offset G -3 *
-clue P is col 5
-clue G with N
-clue N is beside r
-clue J dir P -1 0
-clue J is not border
-extra T is line row r
-extra P is in A
-extra G is front window
-extra G is areacorner
-extra N is line col y
-extra J is col 2
-solution T=1:4:1 P=1:3:5 G=1:6:4 N=1:5:3 J=1:2:2 ?=1:1:6
+barred animals C A B C off c x
+barred outdoors F A B C
+clue N dir C 1 1
+clue C only beside 6
+clue F offset C * 1
+clue P is beside m
+clue T is row 4
+extra N is line col j
+extra N is border
+extra C is not border
+extra F is col 5
+extra T is line col 4
+solution N=1:5:6 C=1:3:4 F=1:6:5 P=1:1:2 T=1:4:3 ?=1:2:1
 ''',
   '''
 case book-christmas-01-10
@@ -15405,51 +15465,57 @@ solution G=1:6:3 M=1:2:6 S=1:4:4 T=1:3:5 V=1:1:1 ?=1:5:2
 ''',
   '''
 case christmas-normal-018
-title The Forgotten Toy Train in the Sleeper
+title The Forgotten Toy Train in the Shore
 setting snowtrain
 lost toy_train
 area A Engine
-area B Luggage Car
-area C Dining Car
-area D Sleeper
-area E First Class
+area B Second Class
+area C Luggage Car
+area D Platform
+area E Shore
+area F Field
 kind i block control desk
-kind z block luggage rack
-kind t block table
-kind x sit bunk berth
 kind c sit seat
+kind v block sack
+kind j block lantern
+kind 3 block big rock
+kind o block snow pile
+kind 6 block hedge
 grid Snow_Train 6 6
-B.. B.. B.. B.. D.. D..
-A.. B.. Bz. Bz. D.. D..
-Ai. A.. A.. Dx1 Dx1 C..
-A.. A.. A.. A.. Ct. C..
-Ec. E.. Ai. Ec. C.. Ct.
-E.. E.. E.. E.. C.. C..
-open Snow_Train 2 1 W window
-open Snow_Train 1 1 N window
-open Snow_Train 1 4 N window
-open Snow_Train 4 6 E window
-open Snow_Train 6 6 S window
-open Snow_Train 1 6 E window
-open Snow_Train 6 1 W window
-open Snow_Train 6 2 S window
-person J Juniper f
-person G Ginger m
-person P Pebble f
-person S Santa m
+Dj. D.. D.. D.. Dj. D..
+Ai. A.. B.. B.. C.. C..
+A.. A.. Bc. B.. Cv. C..
+E.. E.. E.. F.. F.. F..
+E31 E31 E.. F.. F62 F62
+Eo. E.. E.. F.. F.. F62
+open Snow_Train 2 3 W door
+open Snow_Train 2 5 W door
+open Snow_Train 2 4 N door
+open Snow_Train 2 2 N window
+open Snow_Train 3 1 S window
+open Snow_Train 3 4 S window
+open Snow_Train 2 6 N window
+open Snow_Train 3 5 S window
 person N Noel m
+person M Mrs_Claus f
+person T Tinsel m
+person V Vixen f
+person C Comet m
 silent ? Toy_train m
-clue J is col 3
-clue G is on x
-clue P is beside i
-clue S offset G * -1
-clue S only beside z
-clue N with G
-extra J is border
-extra P is line col c
-extra S is line col z
-extra N is col 6
-solution J=1:6:3 G=1:3:5 P=1:4:1 S=1:1:4 N=1:2:6 ?=1:5:2
+barred animals VC A B C off c
+clue N dir M -1 1
+clue N is not in B
+clue M alone
+clue M is border
+clue T is line row v
+clue V is col 2
+clue C is row 6
+extra N is in C
+extra M is beside 3
+extra T is in B
+extra V is front window
+extra C is in F
+solution N=1:2:6 M=1:4:1 T=1:3:3 V=1:1:2 C=1:6:5 ?=1:5:4
 ''',
   '''
 case christmas-normal-019
@@ -16592,51 +16658,56 @@ solution G=1:6:6 T=1:4:3 N=1:1:5 P=1:3:1 D=1:5:2 ?=1:2:4
 ''',
   '''
 case christmas-normal-042
-title The Treasured Snow Globe in the Engine
+title The Mysterious Snow Globe in the Field
 setting snowtrain
 lost snow_globe
-area A First Class
-area B Engine
-area C Luggage Car
-area D Dining Car
-area E Sleeper
-kind c sit seat
-kind s block fir tree
+area A Engine
+area B Luggage Car
+area C Dining Car
+area D Platform
+area E Field
+area F Pine Wood
 kind i block control desk
-kind v block sack
-kind d block ladder
-kind g block long table
-kind x sit bunk berth
+kind l block suitcase
+kind t block table
+kind j block lantern
+kind 6 block hedge
+kind m block pine tree
 grid Snow_Train 6 6
-C.. C.. C.. Cd1 Cv. C..
-C.. C.. C.. Cd1 C.. C..
-C.. C.. C.. Cd1 C.. D..
-B.. B.. As. D.. Dg2 Dg2
-Bi. B.. Ac. D.. E.. E..
-B.. B.. B.. Bi. Ex3 Ex3
-open Snow_Train 6 1 S window
-open Snow_Train 6 4 S window
-open Snow_Train 1 1 N window
-open Snow_Train 1 5 N window
+D.. Dj. D.. D.. D.. Dj.
+Ai. A.. B.. Bl. C.. C..
+A.. A.. B.. B.. C.. Ct.
+E.. E.. Em. F.. Fm. F..
+E.. E.. E.. Fm. F.. F..
+E.. E61 E61 F.. F.. F..
+open Snow_Train 2 3 W door
+open Snow_Train 3 5 W door
+open Snow_Train 2 3 N door
+open Snow_Train 2 1 N window
+open Snow_Train 2 1 W window
+open Snow_Train 3 4 S window
 open Snow_Train 2 6 E window
-open Snow_Train 4 6 E window
-open Snow_Train 6 5 S window
-person J Juniper f
+open Snow_Train 3 5 S window
+person D Dasher m
+person V Vixen f
+person F Frosty m
+person M Mrs_Claus f
 person S Santa m
-person N Noel m
-person G Ginger m
-person T Tinsel m
 silent ? Snow_globe m
-clue J dir N 0 1
-clue S is beside i
-clue N is beside v
-clue G is line row c
-clue G dir T 0 -1
-clue T is row 1
-extra J is beside g
-extra S is row 6
-extra G is not border
-solution J=1:3:6 S=1:6:1 N=1:2:5 G=1:5:2 T=1:1:3 ?=1:4:4
+barred animals DV A B C
+barred outdoors F A B C
+clue D is line col m
+clue V is line row j
+clue F only beside 6
+clue F dir V 0 1
+clue M is in A
+clue S is in B
+extra D is row 6
+extra V is beside j
+extra F is line row m
+extra M is line col 6
+extra S is beside l
+solution D=1:6:5 V=1:1:1 F=1:5:3 M=1:2:2 S=1:3:4 ?=1:4:6
 ''',
   '''
 case christmas-normal-043
@@ -17173,53 +17244,55 @@ solution J=1:2:4 M=1:4:1 F=1:1:6 B=1:6:5 S=1:3:3 ?=1:5:2
 ''',
   '''
 case christmas-normal-054
-title The Curious Toy Train in the Sleeper
+title The Curious Toy Train in the Shore
 setting snowtrain
 lost toy_train
-area A Luggage Car
-area B Engine
-area C First Class
-area D Sleeper
-area E Second Class
-kind v block sack
+area A Engine
+area B Dining Car
+area C Luggage Car
+area D Platform
+area E Field
+area F Shore
 kind i block control desk
-kind q block control console
-kind c sit seat
-kind x sit bunk berth
+kind t block table
+kind v block sack
+kind j block lantern
+kind 6 block hedge
+kind 3 block big rock
 grid Snow_Train 6 6
-E.. Ec. B.. B.. Bq1 Bq1
-E.. Ec. E.. B.. Bi. B..
-E.. A.. B.. B.. B.. B..
-A.. A.. Av. Bi. B.. B..
-A.. D.. D.. Dx3 B.. Bq2
-Cc. C.. D.. Dx3 B.. Bq2
-open Snow_Train 4 1 W window
-open Snow_Train 1 6 N window
+D.. D.. D.. D.. D.. Dj.
+A.. A.. B.. B.. C.. C..
+A.. Ai. Bt. B.. Cv. C..
+E.. E.. E.. F32 F32 F..
+E61 E61 E.. F.. F.. F..
+E61 E.. E.. F.. F.. F..
+open Snow_Train 2 3 W door
+open Snow_Train 2 5 W door
+open Snow_Train 2 4 N door
+open Snow_Train 2 1 N window
+open Snow_Train 2 2 N window
+open Snow_Train 3 4 S window
 open Snow_Train 2 6 E window
-open Snow_Train 4 6 E window
-open Snow_Train 6 1 W window
-open Snow_Train 6 4 S window
-open Snow_Train 1 1 W window
-open Snow_Train 3 1 W window
-person N Noel m
+open Snow_Train 3 5 S window
+person D Dasher m
+person S Santa m
 person P Pebble f
-person G Ginger m
-person T Tinsel m
 person M Mrs_Claus f
+person G Ginger m
 silent ? Toy_train m
-clue N dir T -1 0
-clue P offset G 1 *
-clue P with M
-clue G is line col i
-clue T is on c
-clue M is in D
-clue M is front window
-extra N is col 1
-extra N is in E
-extra P is line row x
-extra G is line row i
-extra T is col 2
-solution N=1:1:1 P=1:5:3 G=1:4:5 T=1:2:2 M=1:6:4 ?=1:3:6
+barred animals D A B C
+clue D offset P * 2
+clue S dir D 1 1
+clue P only beside i
+clue M is col 6
+clue G is line col t
+clue G is beside 6
+extra D is border
+extra D is line col 3
+extra S is row 6
+extra S is in F
+extra M is in C
+solution D=1:1:4 S=1:6:5 P=1:2:2 M=1:3:6 G=1:5:3 ?=1:4:1
 ''',
   '''
 case christmas-normal-055
@@ -18353,53 +18426,55 @@ solution P=1:2:4 G=1:3:3 D=1:6:2 J=1:4:6 V=1:5:1 ?=1:1:5
 ''',
   '''
 case christmas-normal-078
-title The Unlucky Candy Cane in the First Class
+title The Lucky Candy Cane in the Platform
 setting snowtrain
 lost candy_cane
 area A Engine
-area B Luggage Car
-area C First Class
-area D Sleeper
-area E Dining Car
+area B Dining Car
+area C Sleeper
+area D Platform
+area E Shore
+area F Pine Wood
 kind i block control desk
-kind z block luggage rack
-kind y sit seat pair table
-kind l block suitcase
+kind r block dining table
 kind x sit bunk berth
-kind t block table
+kind j block lantern
+kind 2 block rock
+kind m block pine tree
 grid Snow_Train 6 6
-B.. D.. D.. D.. C.. C..
-B.. D.. D.. D.. C.. C..
-B.. Bz. Dx2 D.. C.. Cl.
-A.. Ai. Dx2 C.. Cy1 C..
-A.. A.. A.. C.. Cy1 C..
-E.. E.. Et. E.. E.. C..
-open Snow_Train 5 1 W window
-open Snow_Train 3 1 W window
-open Snow_Train 1 6 E window
-open Snow_Train 3 6 E window
-open Snow_Train 6 6 E window
-open Snow_Train 1 2 N window
-open Snow_Train 6 1 W window
-open Snow_Train 6 4 S window
-person M Mrs_Claus f
-person T Tinsel m
+E.. E2. E.. F.. Fm. F..
+E2. E.. E.. Fm. F.. F..
+E.. E.. E.. F.. F.. F..
+A.. A.. B.. B.. C.. Cx1
+Ai. A.. Br. B.. C.. Cx1
+D.. D.. D.. Dj. D.. Dj.
+open Snow_Train 4 3 W door
+open Snow_Train 4 5 W door
+open Snow_Train 5 5 S door
+open Snow_Train 4 1 N window
+open Snow_Train 5 2 S window
+open Snow_Train 4 4 N window
+open Snow_Train 4 6 E window
+open Snow_Train 5 6 S window
 person N Noel m
 person G Ginger m
-person P Pebble f
+person C Comet m
+person T Tinsel m
+person B Blitzen m
 silent ? Candy_cane m
-clue M only beside t
-clue T dir G -1 1
-clue T is line row y
-clue N offset P * 3
-clue N is row 1
-clue G is not in A
-clue P is row 3
-extra T is line row x
-extra N is in D
-extra G is on y
-extra P is areacorner
-solution M=1:6:2 T=1:4:6 N=1:1:4 G=1:5:5 P=1:3:1 ?=1:2:3
+barred animals CB A B C off x
+clue N is line col m
+clue G offset N 2 *
+clue G only beside j
+clue C is not border
+clue T is front door
+clue B is beside m
+extra N is in B
+extra C is col 2
+extra T is in C
+extra B is line row m
+extra B is line col j
+solution N=1:4:4 G=1:6:3 C=1:2:2 T=1:5:5 B=1:1:6 ?=1:3:1
 ''',
   '''
 case christmas-normal-079
@@ -18936,52 +19011,57 @@ solution F=1:6:6 D=1:5:5 P=1:2:1 B=1:3:3 N=1:1:4 ?=1:4:2
 ''',
   '''
 case christmas-normal-090
-title The Favourite Wreath in the Luggage Car
+title The Favourite Wreath in the Platform
 setting snowtrain
 lost wreath
-area A Dining Car
-area B First Class
-area C Luggage Car
-area D Sleeper
-area E Second Class
-kind t block table
-kind b block bar counter
-kind c sit seat
-kind y sit seat pair table
-kind l block suitcase
-kind x sit bunk berth
+area A Engine
+area B Luggage Car
+area C Dining Car
+area D Platform
+area E Pine Wood
+area F Field
+kind i block control desk
 kind z block luggage rack
+kind g block long table
+kind j block lantern
+kind m block pine tree
+kind 4 block snow bank
+kind 7 sit hay bale
 grid Snow_Train 6 6
-Cl. E.. E.. B.. D.. D..
-C.. E.. Ec. B.. D.. Dz.
-C.. B.. Bc. B.. D.. D..
-Bc. B.. By2 By2 B.. D..
-At. A.. B.. B.. Dx3 Dx3
-A.. A.. A.. A.. Ab1 Ab1
-open Snow_Train 6 1 W window
-open Snow_Train 6 3 S window
-open Snow_Train 6 5 S window
+E42 E42 E.. F.. F.. F..
+E.. E.. E.. F.. F.. F..
+Em. E.. E.. F.. F7. F7.
+A.. A.. B.. Bz. C.. Cg1
+Ai. A.. B.. B.. C.. Cg1
+D.. D.. D.. D.. Dj. D..
+open Snow_Train 5 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 5 3 S door
 open Snow_Train 4 1 W window
-open Snow_Train 1 1 N window
-open Snow_Train 1 6 N window
-open Snow_Train 5 6 E window
-open Snow_Train 1 3 N window
+open Snow_Train 5 2 S window
+open Snow_Train 4 4 N window
+open Snow_Train 4 6 N window
+open Snow_Train 5 5 S window
 person G Ginger m
+person C Comet m
 person S Santa m
-person M Mrs_Claus f
-person T Tinsel m
+person B Blitzen m
 person J Juniper f
 silent ? Wreath m
-clue G is line col z
-clue S is on y
-clue M is corner
-clue T is line col c
-clue J is not in A
-clue J is row 5
-extra G is beside z
-extra T is beside c
-extra J is in D
-solution G=1:3:6 S=1:4:4 M=1:6:1 T=1:1:3 J=1:5:5 ?=1:2:2
+barred animals CB A B C
+clue G is line row i
+clue C is line col z
+clue S is in F
+clue B offset S -2 *
+clue J dir B 0 1
+clue J is line row j
+extra G is front window
+extra C is not border
+extra S is col 5
+extra B is col 3
+extra B is areacorner
+extra J only beside j
+solution G=1:5:2 C=1:2:4 S=1:3:5 B=1:1:3 J=1:6:6 ?=1:4:1
 ''',
   '''
 case christmas-normal-091
@@ -19546,62 +19626,66 @@ solution V=1:4:1 F=1:1:3 G=1:5:6 T=1:2:7 B=1:3:2 M=1:7:5 ?=1:6:4
 ''',
   '''
 case christmas-normal-102
-title The Treasured Star in the Luggage Car
+title The Treasured Star in the Pine Wood
 setting snowtrain
 lost star
-area A Dining Car
-area B First Class
-area C Engine
-area D Second Class
-area E Luggage Car
-area F Sleeper
-kind t block table
-kind b block bar counter
-kind c sit seat
-kind h block clothes rack
+area A Engine
+area B Luggage Car
+area C Sleeper
+area D Platform
+area E Pine Wood
+area F Field
 kind i block control desk
-kind v block sack
+kind l block suitcase
+kind a block trunk stack
 kind x sit bunk berth
+kind j block lantern
+kind m block pine tree
+kind 3 block big rock
+kind 7 sit hay bale
 grid Snow_Train 7 7
-C.. Ac. A.. E.. Ev. Ev. E..
-Ci. Ab1 Ab1 A.. E.. E.. E..
-Ci. C.. A.. At. A.. A.. A..
-C.. C.. A.. A.. A.. A.. At.
-A.. A.. A.. A.. D.. D.. Dc.
-Bc. B.. B.. B.. B.. F.. F..
-Bh2 Bh2 B.. B.. B.. Fx3 Fx3
-open Snow_Train 3 7 E window
+E.. E.. Em. F7. F.. F.. F..
+E.. E33 E.. F.. F7. F.. F..
+E.. E33 E.. F.. F.. Fm. F..
+A.. A.. Ba1 Ba1 B.. C.. C..
+A.. A.. B.. B.. B.. C.. C..
+Ai. A.. B.. Bl. B.. Cx2 Cx2
+Dj. Dj. D.. D.. D.. D.. D..
+open Snow_Train 5 3 W door
+open Snow_Train 5 6 W door
+open Snow_Train 6 5 S door
+open Snow_Train 4 1 N window
 open Snow_Train 5 1 W window
-open Snow_Train 6 1 W window
-open Snow_Train 7 4 S window
-open Snow_Train 1 1 W window
-open Snow_Train 4 1 W window
-open Snow_Train 5 7 E window
-open Snow_Train 1 6 N window
-open Snow_Train 1 7 E window
-open Snow_Train 7 7 E window
-person G Ginger m
+open Snow_Train 4 4 N window
+open Snow_Train 6 4 S window
+open Snow_Train 4 7 N window
+open Snow_Train 6 7 E window
+person D Dasher m
+person T Tinsel m
 person M Mrs_Claus f
-person P Pebble f
+person B Blitzen m
+person C Comet m
 person S Santa m
-person N Noel m
-person J Juniper f
 silent ? Star m
-clue G dir P 0 -1
-clue G with P
-clue M offset N * 2
-clue M is row 5
-clue P is in B
-clue P is not border
-clue S is line row c
-clue N is border
-clue J is beside v
-extra G is col 4
+barred animals DBC A B C off x
+clue D is in F
+clue D is line row 7
+clue T dir D 1 1
+clue T is line row l
+clue M dir S 0 -1
+clue M is line col 3
+clue B is not beside 7
+clue C is row 7
+clue C is line col x
+clue S is line row 3
+clue S is border
+extra D only beside 7
+extra T is in B
 extra M is in A
-extra S is col 7
-extra N is beside i
-extra J is line row b
-solution G=1:7:4 M=1:5:3 P=1:6:5 S=1:1:7 N=1:4:1 J=1:2:6 ?=1:3:2
+extra B is line col i
+extra B is line row m
+extra S is front window
+solution D=1:2:4 T=1:6:5 M=1:4:2 B=1:1:1 C=1:7:6 S=1:3:7 ?=1:5:3
 ''',
   '''
 case book-christmas-07-68
@@ -20204,60 +20288,64 @@ solution C=1:1:2 D=1:5:7 J=1:6:4 N=1:4:6 M=1:7:1 G=1:3:3 ?=1:2:5
 ''',
   '''
 case christmas-normal-114
-title The Last Candy Cane in the Engine
+title The Vanishing Candy Cane in the Field
 setting snowtrain
 lost candy_cane
-area A Sleeper
-area B Dining Car
-area C Second Class
-area D Luggage Car
-area E Engine
-area F First Class
-kind x sit bunk berth
-kind g block long table
-kind y sit seat pair table
-kind v block sack
-kind a block trunk stack
+area A Engine
+area B Second Class
+area C Dining Car
+area D Platform
+area E Pine Wood
+area F Field
 kind i block control desk
 kind c sit seat
-kind l block suitcase
+kind y sit seat pair table
+kind r block dining table
+kind j block lantern
+kind m block pine tree
+kind 4 block snow bank
+kind 7 sit hay bale
 grid Snow_Train 7 7
-F.. F.. F.. A.. A.. Ax1 Ax1
-F.. F.. F.. Cy3 A.. A.. Bg2
-Fc. F.. Fc. Cy3 B.. B.. Bg2
-F.. F.. F.. C.. C.. B.. B..
-F.. F.. D.. Dv. Dv. E.. Ei.
-Fl. D.. D.. Da4 Da4 D.. D..
-F.. Fy5 Fy5 D.. D.. D.. D..
-open Snow_Train 1 4 N window
-open Snow_Train 1 5 N window
-open Snow_Train 3 7 E window
-open Snow_Train 7 4 S window
-open Snow_Train 7 7 S window
-open Snow_Train 5 7 E window
-open Snow_Train 1 1 N window
-open Snow_Train 1 2 N window
-open Snow_Train 7 1 S window
-person P Pebble f
-person T Tinsel m
-person S Santa m
+E42 E42 E.. F7. F.. F.. F..
+Em. E.. E.. F.. F.. F7. F..
+E.. E.. E.. F43 F43 F.. F..
+Ai. A.. By1 By1 Bc. Cr. C..
+A.. A.. B.. B.. B.. C.. Cr.
+A.. Ai. B.. B.. B.. C.. C..
+Dj. D.. Dj. D.. D.. D.. D..
+open Snow_Train 5 3 W door
+open Snow_Train 6 6 W door
+open Snow_Train 6 4 S door
+open Snow_Train 4 1 W window
+open Snow_Train 6 1 W window
+open Snow_Train 4 4 N window
+open Snow_Train 6 3 S window
+open Snow_Train 4 7 N window
+open Snow_Train 6 7 S window
 person G Ginger m
-person J Juniper f
+person P Pebble f
+person M Mrs_Claus f
 person N Noel m
+person C Comet m
+person J Juniper f
 silent ? Candy_cane m
-clue P offset G * -1
-clue P is in A
-clue T is not beside a
-clue S offset T * -1
-clue S is in F
-clue G is beside x
-clue J only beside g
-clue N is col 2
-extra P is line col a
-extra T is in C
-extra S is col 3
-extra N is areacorner
-solution P=1:1:5 T=1:3:4 S=1:7:3 G=1:2:6 J=1:4:7 N=1:6:2 ?=1:5:1
+barred animals C A B C off c y
+clue G is line col y
+clue G is col 4
+clue P is row 5
+clue M dir N -1 -1
+clue M is border
+clue N is not in B
+clue C is front window
+clue J with N
+clue J is line col c
+extra G is line col 7
+extra P is in A
+extra M is areacorner
+extra N is line col r
+extra N is in F
+extra J is beside 7
+solution G=1:6:4 P=1:5:1 M=1:1:3 N=1:3:6 C=1:7:7 J=1:2:5 ?=1:4:2
 ''',
   '''
 case christmas-normal-115
@@ -21546,64 +21634,65 @@ solution G=1:2:6 J=1:3:7 V=1:6:4 S=1:1:5 F=1:7:1 N=1:4:3 ?=1:5:2
 ''',
   '''
 case christmas-normal-138
-title The Enchanted Present in the Engine
+title The Enchanted Present in the Field
 setting snowtrain
 lost present
 area A Engine
-area B First Class
-area C Sleeper
-area D Dining Car
-area E Luggage Car
-area F Second Class
+area B Luggage Car
+area C Second Class
+area D Platform
+area E Field
+area F Shore
 kind i block control desk
-kind q block control console
-kind y sit seat pair table
-kind x sit bunk berth
-kind z block luggage rack
-kind g block long table
-kind a block trunk stack
+kind l block suitcase
+kind n sit mail sacks
 kind c sit seat
+kind j block lantern
+kind 6 block hedge
+kind 3 block big rock
+kind u sit log
 grid Snow_Train 7 7
-E.. E.. By2 D.. Dg4 Dg4 D..
-E.. B.. By2 F.. Fc. Fc. F..
-E.. B.. A.. F.. F.. F.. Fy6
-E.. A.. A.. Ai. F.. F.. Fy6
-Ez. Aq1 Aq1 A.. A.. F.. F..
-E.. C.. C.. Cx3 Cx3 Cz. F..
-Ea5 Ea5 C.. C.. C.. C.. F..
-open Snow_Train 1 3 N window
-open Snow_Train 7 4 S window
-open Snow_Train 1 6 N window
-open Snow_Train 1 7 N window
-open Snow_Train 1 1 W window
-open Snow_Train 5 1 W window
-open Snow_Train 7 1 S window
-open Snow_Train 2 7 E window
+D.. D.. D.. D.. Dj. Dj. D..
+Ai. A.. B.. B.. B.. C.. C..
+A.. A.. B.. B.. B.. Cc. C..
+A.. A.. Bn1 Bn1 Bl. Cc. C..
+E.. E62 E62 F.. F.. F.. Fu.
+E.. E.. E62 F.. F.. Fu. F..
+E.. E.. E.. F.. F33 F33 F..
+open Snow_Train 2 3 W door
+open Snow_Train 2 6 W door
+open Snow_Train 2 4 N door
+open Snow_Train 3 1 W window
+open Snow_Train 4 2 S window
+open Snow_Train 2 3 N window
+open Snow_Train 2 5 N window
+open Snow_Train 2 6 N window
 open Snow_Train 3 7 E window
-open Snow_Train 5 2 W door
-open Snow_Train 5 4 S door
+person C Comet m
+person B Blitzen m
+person P Pebble f
 person M Mrs_Claus f
-person S Santa m
-person T Tinsel m
-person J Juniper f
-person N Noel m
-person G Ginger m
+person F Frosty m
+person D Dasher m
 silent ? Present m
-clue M is col 2
-clue S dir J -1 1
-clue S is row 5
-clue T is front door
-clue J is areacorner
-clue N is line row i
-clue N with M
-clue G is in B
-extra M is line row y
-extra S is in F
-extra J is row 7
-extra J is in C
-extra N is border
-extra G is line row c
-solution M=1:1:2 S=1:5:7 T=1:6:4 J=1:7:6 N=1:4:1 G=1:2:3 ?=1:3:5
+barred animals CBD A B C off n c
+barred outdoors F A B C
+clue C is not in C
+clue B dir M 1 -1
+clue P is row 2
+clue P is border
+clue M alone
+clue M is areacorner
+clue F is line col n
+clue D is beside 6
+clue D is line col i
+extra C is line col 3
+extra C is beside u
+extra B is line row 3
+extra B is in E
+extra M is line row l
+extra F is in D
+solution C=1:6:5 B=1:7:2 P=1:2:7 M=1:4:3 F=1:1:4 D=1:5:1 ?=1:3:6
 ''',
   '''
 case book-christmas-09-87
@@ -22256,63 +22345,61 @@ solution F=1:4:1 S=1:7:3 B=1:2:7 V=1:1:6 J=1:5:5 N=1:3:4 ?=1:6:2
 ''',
   '''
 case christmas-normal-150
-title The Unlucky Mitten in the Second Class
+title The Unlucky Mitten in the Platform
 setting snowtrain
 lost mitten
-area A Second Class
-area B Dining Car
-area C Sleeper
-area D Engine
-area E First Class
-area F Luggage Car
-kind c sit seat
-kind r block dining table
+area A Engine
+area B Sleeper
+area C Dining Car
+area D Platform
+area E Field
+area F Pine Wood
+kind i block control desk
 kind x sit bunk berth
 kind l block suitcase
-kind i block control desk
-kind z block luggage rack
-kind n sit mail sacks
-kind a block trunk stack
+kind r block dining table
+kind j block lantern
+kind 7 sit hay bale
+kind m block pine tree
+kind 0 sit fallen tree
 grid Snow_Train 7 7
-F.. F.. Fa3 Br. Di. Ec. E..
-F.. F.. Fa3 B.. D.. E.. A..
-F.. F.. F.. F.. D.. A.. Ac.
-F.. Fz. Fz. D.. D.. C.. C..
-F.. F.. F.. Di. C.. C.. Cx1
-F.. Fn2 Fn2 C.. C.. C.. Cx1
-F.. F.. F.. Cl. C.. C.. C..
-open Snow_Train 2 7 E window
-open Snow_Train 1 4 N window
-open Snow_Train 6 7 E window
-open Snow_Train 7 4 S window
-open Snow_Train 1 5 N window
-open Snow_Train 1 6 N window
-open Snow_Train 1 1 W window
-open Snow_Train 1 2 N window
-open Snow_Train 7 1 S window
-open Snow_Train 1 5 E door
-open Snow_Train 3 6 S door
-open Snow_Train 6 4 W door
-person S Santa m
-person J Juniper f
-person G Ginger m
+E.. E7. E7. F.. F.. F.. F..
+E.. E.. E.. F02 F02 F02 F..
+E.. E.. E.. F.. F.. F.. Fm.
+A.. Ai. B.. B.. Bl. C.. C..
+A.. A.. B.. B.. B.. C.. C..
+A.. A.. B.. Bx1 Bx1 Cr. C..
+D.. Dj. D.. D.. Dj. D.. D..
+open Snow_Train 5 3 W door
+open Snow_Train 5 6 W door
+open Snow_Train 6 3 S door
+open Snow_Train 4 1 N window
+open Snow_Train 6 2 S window
+open Snow_Train 4 3 N window
+open Snow_Train 6 5 S window
+open Snow_Train 4 7 N window
+open Snow_Train 6 6 S window
+person D Dasher m
+person F Frosty m
+person M Mrs_Claus f
 person N Noel m
 person P Pebble f
-person T Tinsel m
+person C Comet m
 silent ? Mitten m
-clue S only beside i
-clue J dir T 1 1
-clue J is line row x
-clue G is front door
-clue N is line col a
+barred animals DC A B C off x
+barred outdoors F A B C
+clue D offset M -2 *
+clue D is col 1
+clue F only on 0
+clue M is beside i
+clue N is on x
+clue P is in F
 clue P is col 4
-clue T dir N 1 -1
-extra J only beside n
-extra G is col 6
-extra N is beside z
-extra T is row 4
-extra T is border
-solution S=1:2:5 J=1:5:2 G=1:1:6 N=1:3:3 P=1:6:4 T=1:4:1 ?=1:7:7
+clue C is line col m
+extra D is in E
+extra P is beside 0
+extra C is corner
+solution D=1:3:1 F=1:2:6 M=1:5:2 N=1:6:5 P=1:1:4 C=1:7:7 ?=1:4:3
 ''',
   '''
 case christmas-normal-151
@@ -23610,60 +23697,61 @@ solution V=1:1:6 J=1:5:4 T=1:4:3 P=1:2:1 F=1:7:5 N=1:3:7 ?=1:6:2
 ''',
   '''
 case christmas-normal-174
-title The Moonlit Present in the Second Class
+title The Moonlit Present in the Field
 setting snowtrain
 lost present
-area A Sleeper
-area B Dining Car
-area C Second Class
-area D Engine
-area E First Class
-area F Luggage Car
-kind x sit bunk berth
-kind g block long table
-kind c sit seat
+area A Engine
+area B Luggage Car
+area C Sleeper
+area D Platform
+area E Field
+area F Shore
 kind i block control desk
-kind q block control console
-kind y sit seat pair table
-kind z block luggage rack
+kind v block sack
+kind n sit mail sacks
+kind x sit bunk berth
+kind j block lantern
+kind 7 sit hay bale
+kind 4 block snow bank
+kind 3 block big rock
+kind 2 block rock
 grid Snow_Train 7 7
-F.. F.. Fz. F.. B.. C.. Cc.
-A.. A.. A.. F.. Bc. C.. C..
-A.. A.. Ax1 F.. B.. C.. C..
-Ey4 E.. Ax1 Fz. B.. B.. B..
-Ey4 Dq3 D.. D.. Bg2 Bg2 B..
-E.. Dq3 D.. D.. D.. D.. B..
-D.. D.. D.. D.. Di. D.. D..
-open Snow_Train 2 1 W window
-open Snow_Train 5 7 E window
-open Snow_Train 1 7 E window
-open Snow_Train 2 7 E window
-open Snow_Train 7 1 S window
-open Snow_Train 7 4 S window
-open Snow_Train 7 7 E window
+E.. E.. E.. F.. F.. F.. F2.
+E43 E.. E.. F.. F.. F34 F34
+E43 E.. E7. F.. F.. F2. F..
+A.. A.. B.. B.. B.. C.. Cx2
+A.. Ai. Bn1 Bv. B.. C.. Cx2
+A.. Ai. Bn1 B.. B.. C.. C..
+Dj. D.. Dj. D.. D.. D.. D..
+open Snow_Train 4 3 W door
+open Snow_Train 5 6 W door
+open Snow_Train 6 5 S door
 open Snow_Train 4 1 W window
-open Snow_Train 1 1 N window
-open Snow_Train 1 2 N window
-person M Mrs_Claus f
-person G Ginger m
-person P Pebble f
-person S Santa m
+open Snow_Train 5 1 W window
+open Snow_Train 4 4 N window
+open Snow_Train 6 4 S window
+open Snow_Train 4 7 N window
+open Snow_Train 4 7 E window
 person T Tinsel m
 person N Noel m
+person S Santa m
+person P Pebble f
+person V Vixen f
+person B Blitzen m
 silent ? Present m
-clue M is in B
-clue G is on x
-clue P offset N * 3
-clue P is not border
-clue S only beside g
-clue T is front window
-clue N is on y
-clue N is line row x
-extra M is line col i
-extra P is line col z
-extra S is line col c
-extra T is in F
-solution M=1:2:5 G=1:3:3 P=1:6:4 S=1:5:7 T=1:1:2 N=1:4:1 ?=1:7:6
+barred animals VB A B C off n x
+clue T offset V * 1
+clue N is on n
+clue S is line row 3
+clue P is line row v
+clue P is col 7
+clue V is not in F
+clue B is beside j
+extra T is line row 2
+extra T is beside 4
+extra S is in F
+extra V is corner
+solution T=1:3:2 N=1:6:3 S=1:2:5 P=1:5:7 V=1:1:1 B=1:7:4 ?=1:4:6
 ''',
   '''
 case christmas-normal-175
@@ -24277,64 +24365,59 @@ case christmas-normal-186
 title The Midnight Mitten in the Engine
 setting snowtrain
 lost mitten
-area A Second Class
-area B Engine
-area C First Class
-area D Luggage Car
-area E Sleeper
-area F Dining Car
-kind y sit seat pair table
+area A Engine
+area B Dining Car
+area C Sleeper
+area D Platform
+area E Field
+area F Shore
 kind i block control desk
-kind z block luggage rack
-kind a block trunk stack
-kind x sit bunk berth
-kind l block suitcase
 kind r block dining table
-kind s block fir tree
+kind b block bar counter
+kind x sit bunk berth
+kind j block lantern
+kind 7 sit hay bale
+kind 2 block rock
+kind 4 block snow bank
 grid Snow_Train 7 7
-E.. E.. E.. C.. C.. C.. Cy2
-Ex4 E.. E.. C.. C.. C.. Cy2
-Ex4 E.. Ez. El. E.. Da3 D..
-E.. A.. A.. Fs. Fr. Da3 D..
-A.. Ay1 Ay1 A.. F.. Dz. D..
-A.. A.. A.. A.. F.. F.. D..
-A.. Bi. Bi. B.. B.. B.. D..
-open Snow_Train 7 1 S window
-open Snow_Train 7 2 S window
-open Snow_Train 7 4 S window
-open Snow_Train 1 6 N window
-open Snow_Train 1 7 N window
-open Snow_Train 4 7 E window
-open Snow_Train 5 7 E window
-open Snow_Train 1 2 N window
-open Snow_Train 4 1 W window
-open Snow_Train 3 5 S door
-open Snow_Train 3 6 W door
+E.. E.. E.. F.. F.. F43 F2.
+E.. E.. E7. F.. F.. F43 F..
+E7. E.. E.. F.. F.. F.. F..
+A.. Ai. B.. Br. B.. C.. Cx2
+A.. A.. B.. Bb1 Bb1 C.. Cx2
+A.. Ai. B.. B.. B.. C.. C..
+D.. D.. D.. Dj. D.. D.. D..
+open Snow_Train 5 3 W door
+open Snow_Train 4 6 W door
 open Snow_Train 6 3 S door
-open Snow_Train 7 6 N door
+open Snow_Train 4 1 W window
+open Snow_Train 6 1 S window
+open Snow_Train 4 3 N window
+open Snow_Train 6 4 S window
+open Snow_Train 4 6 N window
+open Snow_Train 4 7 N window
+person B Blitzen m
 person N Noel m
-person J Juniper f
-person G Ginger m
-person S Santa m
-person M Mrs_Claus f
-person P Pebble f
+person D Dasher m
+person T Tinsel m
+person F Frosty m
+person V Vixen f
 silent ? Mitten m
-clue N offset G 1 *
-clue N is front door
-clue J with P
-clue G is not beside s
-clue S is beside l
-clue M is beside y
-clue M is border
-clue P with G
-clue P is front window
-extra N is not border
-extra J is in A
-extra J is line row r
-extra G is line col s
-extra G is line row y
-extra P is line col x
-solution N=1:6:3 J=1:4:2 G=1:5:4 S=1:3:5 M=1:1:6 P=1:7:1 ?=1:2:7
+barred animals BDV A B C off x
+barred outdoors F A B C
+clue B is in E
+clue N only beside r
+clue D offset B 1 *
+clue D only beside 4
+clue T is on x
+clue F is beside 7
+clue V is line col 7
+extra B is line row 4
+extra B is not border
+extra D is line row 7
+extra F is border
+extra V is line row j
+solution B=1:2:2 N=1:4:5 D=1:3:6 T=1:5:7 F=1:1:3 V=1:7:1 ?=1:6:4
 ''',
   '''
 case christmas-normal-187
@@ -25648,58 +25731,63 @@ solution S=1:6:2 P=1:4:5 F=1:1:1 T=1:3:3 N=1:2:4 C=1:7:6 ?=1:5:7
 ''',
   '''
 case christmas-hard-010
-title The Moonlit Toy Drum in the Second Class
+title The Moonlit Toy Drum in the Field
 setting snowtrain
 lost toy_drum
-area A Dining Car
-area B First Class
-area C Second Class
-area D Sleeper
-area E Engine
-area F Luggage Car
-kind r block dining table
-kind g block long table
-kind y sit seat pair table
-kind c sit seat
-kind x sit bunk berth
+area A Engine
+area B Second Class
+area C Dining Car
+area D Platform
+area E Field
+area F Shore
 kind i block control desk
-kind l block suitcase
+kind c sit seat
+kind y sit seat pair table
+kind t block table
+kind j block lantern
+kind 6 block hedge
+kind 2 block rock
+kind 3 block big rock
 grid Snow_Train 7 7
-Ei. E.. A.. A.. A.. A.. A..
-D.. D.. Ag1 Ag1 A.. A.. A..
-Dx4 Dx4 A.. A.. Ag2 A.. Ar.
-F.. F.. A.. A.. Ag2 A.. Ar.
-Fl. F.. A.. A.. A.. A.. By3
-F.. F.. C.. B.. B.. B.. By3
-C.. Cc. C.. B.. B.. B.. B..
-open Snow_Train 1 3 N window
-open Snow_Train 1 6 N window
-open Snow_Train 3 7 E window
-open Snow_Train 7 4 S window
-open Snow_Train 7 7 E window
-open Snow_Train 7 2 S window
-open Snow_Train 2 1 W window
-open Snow_Train 1 1 N window
-open Snow_Train 4 1 W window
-person S Santa m hat,glasses
-person N Noel m glasses
-person J Juniper f glasses
-person G Ginger m scarf
-person P Pebble f glasses
-person T Tinsel m scarf
+D.. D.. D.. Dj. D.. D.. Dj.
+A.. Ai. B.. B.. B.. C.. C..
+A.. Ai. B.. Bc. B.. Ct. C..
+A.. A.. B.. By1 By1 C.. C..
+E.. E.. E.. F.. F33 F.. F..
+E.. E62 E62 F.. F33 F.. F..
+E.. E.. E62 F.. F2. F.. F..
+open Snow_Train 4 3 W door
+open Snow_Train 2 6 W door
+open Snow_Train 2 3 N door
+open Snow_Train 2 1 N window
+open Snow_Train 4 1 S window
+open Snow_Train 4 3 S window
+open Snow_Train 4 4 S window
+open Snow_Train 2 7 N window
+open Snow_Train 4 6 S window
+person F Frosty m scarf
+person S Santa m hat,glasses,scarf
+person V Vixen f scarf
+person B Blitzen m
+person J Juniper f
+person C Comet m glasses,scarf
 silent ? Toy_drum m
-clue S is in A|C
-clue N is beside r
-clue J is border
-clue J is areacorner
-clue G is on x
-clue P is in E
-clue T is line row l
-clue T is beside g
-extra S is not border
-extra S is line col g
-extra J is line row c
-solution S=1:4:3 N=1:2:7 J=1:7:4 G=1:3:1 P=1:1:2 T=1:5:5 ?=1:6:6
+barred animals VBC A B C off c y
+barred outdoors F A B C
+clue F is beside 6 x2
+clue S is on c
+clue V only beside 3
+clue B is in D|E
+clue J is not beside 2
+clue C dir V 1 -1
+clue * count 1 on y
+extra V is front window
+extra B is beside j
+extra J is border
+extra J is in C|D
+extra C is in C|E
+extra C is line row 3
+solution F=1:7:2 S=1:3:4 V=1:5:6 B=1:1:3 J=1:2:7 C=1:6:1 ?=1:4:5
 ''',
   '''
 case christmas-hard-011
@@ -27053,65 +27141,66 @@ solution F=1:7:7 N=1:3:4 T=1:6:3 S=1:1:1 C=1:5:2 P=1:2:5 ?=1:4:6
 ''',
   '''
 case christmas-hard-034
-title The Spare Stocking in the Luggage Car
+title The Spare Stocking in the Platform
 setting snowtrain
 lost stocking
-area A Second Class
-area B Sleeper
-area C Luggage Car
-area D First Class
-area E Engine
-area F Dining Car
-kind y sit seat pair table
-kind x sit bunk berth
-kind v block sack
-kind a block trunk stack
-kind c sit seat
+area A Engine
+area B Dining Car
+area C Sleeper
+area D Platform
+area E Shore
+area F Field
 kind i block control desk
-kind g block long table
+kind r block dining table
+kind b block bar counter
+kind x sit bunk berth
+kind j block lantern
+kind 2 block rock
+kind 3 block big rock
+kind 6 block hedge
+kind 7 sit hay bale
 grid Snow_Train 7 7
-A.. A.. C.. C.. E.. Ei. E..
-A.. Ay1 C.. C.. C.. C.. E..
-A.. Ay1 Ca3 Ca3 Cv. C.. E..
-A.. Fg5 C.. C.. D.. D.. D..
-F.. Fg5 F.. D.. Dy4 Dy4 D..
-B.. F.. F.. D.. D.. Dc. D..
-B.. Bx2 Bx2 D.. D.. D.. D..
-open Snow_Train 1 1 N window
-open Snow_Train 1 1 W window
-open Snow_Train 6 1 W window
-open Snow_Train 7 1 W window
-open Snow_Train 1 4 N window
-open Snow_Train 6 7 E window
-open Snow_Train 7 6 S window
-open Snow_Train 1 6 N window
-open Snow_Train 2 7 E window
-open Snow_Train 5 1 W window
-person J Juniper f
-person P Pebble f glasses
-person G Ginger m hat
-person T Tinsel m hat,glasses
-person S Santa m
-person M Mrs_Claus f scarf
+D.. D.. Dj. D.. D.. Dj. D..
+A.. A.. B.. B.. B.. C.. Cx2
+Ai. Ai. Bb1 Bb1 Br. C.. Cx2
+A.. A.. B.. B.. B.. C.. C..
+E2. E.. E33 F.. F7. F.. F..
+E.. E.. E33 F.. F.. F.. F64
+E.. E.. E.. F.. F.. F.. F64
+open Snow_Train 2 3 W door
+open Snow_Train 4 6 W door
+open Snow_Train 2 4 N door
+open Snow_Train 2 1 W window
+open Snow_Train 4 2 S window
+open Snow_Train 2 3 N window
+open Snow_Train 4 5 S window
+open Snow_Train 3 7 E window
+open Snow_Train 4 7 E window
+person P Pebble f scarf
+person G Ginger m hat,scarf
+person T Tinsel m scarf
+person B Blitzen m hat,glasses
+person S Santa m hat
+person N Noel m scarf
 silent ? Stocking m
-clue J offset S * -2
-clue J is line row y
-clue P is border
-clue G dir M 1 -1
-clue G is line col x
-clue T is in B|C
-clue S is in C
-clue M is col 6
-clue M is beside v
-clue * group hat not border
-clue * count 1 on y
-extra J is col 1
-extra P is in D
-extra P is line row x
-extra G is in A|F
-extra T is row 4
-extra S is row 1
-solution J=1:2:1 P=1:7:7 G=1:6:2 T=1:4:4 S=1:1:3 M=1:3:6 ?=1:5:5
+barred animals B A B C off x
+clue P is in A|E
+clue P is not beside 2
+clue G is col 7
+clue T is front window
+clue B is line row 6
+clue B is not beside 6
+clue S is line col 7
+clue N dir T 0 -1
+clue N is in A|C
+clue N is not border
+extra P is in D|E
+extra G is in C|D
+extra G is in C|F
+extra T is in B
+extra B is row 6
+extra S is in B|D
+solution P=1:7:1 G=1:3:7 T=1:2:3 B=1:6:4 S=1:1:5 N=1:4:2 ?=1:5:6
 ''',
   '''
 case christmas-hard-035
@@ -27765,62 +27854,64 @@ solution C=1:2:5 V=1:3:6 J=1:6:3 N=1:5:4 P=1:1:2 D=1:7:7 ?=1:4:1
 ''',
   '''
 case christmas-hard-046
-title The Painted Toy Drum in the Engine
+title The Painted Toy Drum in the Dining Car
 setting snowtrain
 lost toy_drum
-area A Sleeper
-area B Dining Car
-area C Luggage Car
-area D First Class
-area E Second Class
-area F Engine
-kind x sit bunk berth
-kind g block long table
-kind s block fir tree
-kind v block sack
-kind a block trunk stack
-kind c sit seat
-kind y sit seat pair table
+area A Engine
+area B First Class
+area C Dining Car
+area D Platform
+area E Shore
+area F Pine Wood
 kind i block control desk
-kind q block control console
+kind c sit seat
+kind g block long table
+kind j block lantern
+kind 2 block rock
+kind m block pine tree
+kind o block snow pile
 grid Snow_Train 7 7
-Fq5 Fq5 F.. F.. F.. A.. Ax1
-F.. F.. Fi. B.. B.. Bg2 Ax1
-F.. F.. E.. Bs. B.. Bg2 A..
-Ey4 Ey4 E.. B.. B.. B.. A..
-E.. E.. E.. Ec. E.. B.. B..
-E.. E.. E.. Ec. Cv. C.. C..
-C.. C.. Ca3 Ca3 C.. Dc. D..
-open Snow_Train 1 6 N window
+D.. D.. D.. Dj. Dj. D.. D..
+A.. A.. B.. B.. Bc. C.. C..
+A.. A.. B.. B.. B.. C.. C..
+Ai. A.. B.. B.. Bc. Cg1 Cg1
+E.. E2. E.. Fm. F.. F.. F..
+E.. E2. E.. F.. F.. F.. F..
+E.. E.. E.. Fm. F.. F.. Fo.
+open Snow_Train 2 3 W door
+open Snow_Train 3 6 W door
+open Snow_Train 2 6 N door
+open Snow_Train 2 2 N window
+open Snow_Train 3 1 W window
+open Snow_Train 2 3 N window
+open Snow_Train 2 4 N window
 open Snow_Train 3 7 E window
-open Snow_Train 5 7 E window
-open Snow_Train 7 1 S window
-open Snow_Train 7 1 W window
-open Snow_Train 7 7 S window
-open Snow_Train 4 1 W window
-open Snow_Train 1 2 N window
-open Snow_Train 1 5 N window
-person S Santa m hat
+open Snow_Train 4 6 S window
+person B Blitzen m scarf
 person M Mrs_Claus f hat
-person T Tinsel m hat,glasses,scarf
-person J Juniper f hat,glasses,scarf
-person N Noel m glasses
-person P Pebble f hat
+person T Tinsel m scarf
+person S Santa m hat,scarf
+person C Comet m
+person D Dasher m hat
 silent ? Toy_drum m
-clue S only beside x
-clue M dir T 1 1
-clue M is front window
-clue T is line col q
-clue J is row 6
-clue N is in A|F
-clue N is border
-clue P is line row s
-extra M is in D|F
-extra T is beside y
-extra J is line col a
-extra N only beside q
-extra P is in A|B
-solution S=1:1:6 M=1:7:7 T=1:5:2 J=1:6:3 N=1:2:1 P=1:3:5 ?=1:4:4
+barred animals BCD A B C off c
+clue B offset S -3 *
+clue M is line col m
+clue T others any 2
+clue T is row 2
+clue S is line col j
+clue S offset D -3 *
+clue C is in D|E
+clue C is areacorner
+clue D is not beside i
+extra B is line row j
+extra M is in B
+extra T is in B|C
+extra S is in B|D
+extra C is in C|E
+extra D is in B|F
+extra D is line row m
+solution B=1:1:2 M=1:3:4 T=1:2:3 S=1:4:5 C=1:5:1 D=1:7:6 ?=1:6:7
 ''',
   '''
 case christmas-hard-047
@@ -28515,71 +28606,70 @@ solution C=1:1:2 P=1:3:4 D=1:5:1 G=1:6:3 S=1:4:6 N=1:7:7 ?=1:2:5
 ''',
   '''
 case christmas-hard-058
-title The Twinkling Sleigh Bell in the Second Class
+title The Twinkling Sleigh Bell in the Pine Wood
 setting snowtrain
 lost bell
-area A Sleeper
-area B Dining Car
-area C Second Class
-area D Luggage Car
-area E First Class
-area F Engine
-kind x sit bunk berth
-kind r block dining table
-kind c sit seat
-kind v block sack
-kind n sit mail sacks
-kind a block trunk stack
-kind h block clothes rack
+area A Engine
+area B Second Class
+area C Luggage Car
+area D First Class
+area E Platform
+area F Pine Wood
+area G Shore
 kind i block control desk
-kind q block control console
-kind p sit driver seat
+kind y sit seat pair table
+kind z block luggage rack
+kind c sit seat
+kind 9 block barrier
+kind j block lantern
+kind m block pine tree
+kind 4 block snow bank
+kind 2 block rock
 grid Snow_Train 8 8
-A.. A.. C.. Cc. E.. E.. Ec. E..
-Ax1 Ax1 F.. F.. F.. E.. E.. E..
-D.. D.. Dv. Fp. Fq5 Eh4 Eh4 E..
-D.. D.. D.. F.. Fq5 F.. F.. F..
-D.. D.. D.. D.. F.. Fi. F.. F..
-D.. D.. D.. Dv. F.. F.. F.. B..
-Dn2 Dn2 Da3 D.. Fc. F.. F.. Br.
-D.. D.. Da3 D.. Fi. Fp. B.. B..
-open Snow_Train 1 1 W window
-open Snow_Train 6 8 E window
-open Snow_Train 8 8 E window
-open Snow_Train 1 3 N window
-open Snow_Train 4 1 W window
-open Snow_Train 8 1 S window
-open Snow_Train 8 2 S window
-open Snow_Train 1 5 N window
-open Snow_Train 1 6 N window
-open Snow_Train 5 8 E window
-person N Noel m glasses
-person S Santa m
-person T Tinsel m
-person J Juniper f hat
-person M Mrs_Claus f glasses
-person G Ginger m hat,glasses
-person P Pebble f hat
+F.. F.. F.. Fm. G.. G.. G2. G2.
+F.. F.. F43 F.. G.. G.. G.. G..
+F.. F.. F43 F.. G.. G.. G.. G..
+A.. Ai. By1 By1 C.. Cz. Dc. D..
+Ai. A.. B.. B.. C.. C.. D.. D..
+A.. A.. B.. B.. C.. C.. D.. D..
+E.. E.. E.. E.. E.. E.. E.. E..
+E.. Ej. E.. E92 E92 E92 E.. E..
+open Snow_Train 6 3 W door
+open Snow_Train 6 5 W door
+open Snow_Train 6 7 W door
+open Snow_Train 6 4 S door
+open Snow_Train 4 2 N window
+open Snow_Train 6 1 W window
+open Snow_Train 4 4 N window
+open Snow_Train 6 6 S window
+open Snow_Train 4 7 N window
+open Snow_Train 6 7 S window
+person M Mrs_Claus f hat
+person N Noel m hat
+person F Frosty m hat,glasses,scarf
+person C Comet m scarf
+person T Tinsel m hat,glasses,scarf
+person V Vixen f hat,scarf
+person D Dasher m
 silent ? Bell m
-clue N dir S 0 1
-clue N is line col c
-clue S others m 0
-clue T is line row q
-clue J only beside a
-clue M is col 1
-clue G diag P
-clue G is on p
-clue P others any 3
-clue P is beside i
-extra N is in E|F
-extra S is line col v
-extra S is line col p
-extra T is in F
-extra T is areacorner
-extra J is beside v
-extra M is in A|E
-extra P is line col q
-solution N=1:5:7 S=1:1:4 T=1:4:8 J=1:6:3 M=1:2:1 G=1:8:6 P=1:7:5 ?=1:3:2
+barred animals CVD A B C D off y c
+barred outdoors F A B C D
+clue M offset D 1 *
+clue M is in B|C
+clue N dir T 0 1
+clue N is in A|B
+clue F is beside j
+clue C only beside 9
+clue T only beside y
+clue V is line col z
+clue D is border
+extra M is in C|E
+extra N is in B|E
+extra F is line col i
+extra C is line row j
+extra V is in G
+extra D is in B|F
+solution M=1:4:5 N=1:6:4 F=1:7:2 C=1:8:7 T=1:5:3 V=1:1:6 D=1:3:1 ?=1:2:8
 ''',
   '''
 case christmas-hard-059
@@ -29314,72 +29404,74 @@ solution G=1:3:6 C=1:6:8 V=1:7:7 P=1:1:3 F=1:8:1 N=1:4:4 S=1:2:2 ?=1:5:5
 ''',
   '''
 case christmas-hard-070
-title The Wintry Snow Globe in the Second Class
+title The Twinkling Snow Globe in the Platform
 setting snowtrain
 lost snow_globe
-area A Second Class
+area A Engine
 area B First Class
 area C Sleeper
-area D Engine
-area E Dining Car
-area F Luggage Car
-kind c sit seat
-kind y sit seat pair table
-kind z block luggage rack
-kind l block suitcase
-kind x sit bunk berth
+area D Luggage Car
+area E Platform
+area F Pine Wood
+area G Field
 kind i block control desk
-kind r block dining table
-kind b block bar counter
-kind a block trunk stack
+kind y sit seat pair table
+kind x sit bunk berth
+kind v block sack
+kind 9 block barrier
+kind l block suitcase
+kind m block pine tree
+kind 4 block snow bank
+kind 7 sit hay bale
+kind o block snow pile
 grid Snow_Train 8 8
-E.. E.. E.. D.. D.. A.. A.. A..
-E.. E.. E.. Er. Di. A.. A.. Ac.
-Eb5 Eb5 E.. E.. A.. A.. C.. C..
-B.. Bc. B.. By3 By3 A.. Cx4 C..
-B.. B.. B.. A.. A.. A.. Cx4 C..
-Az. A.. A.. Al. Ay1 A.. F.. F..
-A.. A.. A.. A.. Ay1 F.. F.. F..
-Ay2 Ay2 Ac. A.. Fl. Fa6 Fa6 F..
-open Snow_Train 1 8 N window
-open Snow_Train 7 1 W window
-open Snow_Train 8 4 S window
+E.. E.. E.. E.. E.. E.. E.. E..
+E.. El. E.. E.. E93 E93 E93 El.
+A.. A.. By1 B.. C.. C.. D.. Dv.
+Ai. A.. By1 B.. Cx2 Cx2 Dv. D..
+A.. A.. B.. B.. C.. C.. D.. D..
+Fm. F.. F44 F44 G.. G.. G.. G..
+F.. Fm. F.. F.. G7. G.. G.. G..
+F.. F.. F.. F.. G.. G7. Go. G..
+open Snow_Train 5 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 5 7 W door
+open Snow_Train 3 4 N door
 open Snow_Train 4 1 W window
+open Snow_Train 5 1 S window
+open Snow_Train 5 3 S window
+open Snow_Train 3 6 N window
 open Snow_Train 3 8 E window
-open Snow_Train 1 4 N window
-open Snow_Train 1 2 N window
-open Snow_Train 2 1 W window
-open Snow_Train 6 8 E window
-open Snow_Train 8 5 S window
-person N Noel m
-person S Santa m hat
-person T Tinsel m
-person J Juniper f
-person M Mrs_Claus f hat,glasses
-person G Ginger m
-person P Pebble f hat,glasses
+open Snow_Train 5 8 E window
+person F Frosty m
+person P Pebble f
+person D Dasher m hat,glasses
+person M Mrs_Claus f hat
+person B Blitzen m hat
+person S Santa m
+person V Vixen f
 silent ? Snow_globe m
-clue N is line col x
-clue S is in E|F
-clue T is line col r
-clue T notwith J
-clue J is border
-clue M others hat 1
-clue M is col 6
-clue G is col 2
-clue P others m 1
-clue P is line row i
-clue P is beside b
-clue * count 0 on c
-extra N is line row y
-extra S is line col c
-extra S is line row c
-extra T is in D|E
-extra J is in C|D
-extra J is in B|D
-extra M is areacorner
-extra G is line row x
-solution N=1:6:7 S=1:8:8 T=1:3:4 J=1:1:5 M=1:7:6 G=1:5:2 P=1:2:1 ?=1:4:3
+barred animals DBV A B C D off y x
+barred outdoors F A B C D
+clue F is row 7
+clue P dir S 1 1
+clue D is line col y
+clue M is col 5
+clue B is beside 9
+clue B offset S * -3
+clue B others hat 1
+clue S notwith M
+clue V is line col 7
+clue * count 1 on x
+extra F is beside m
+extra P is in D|E
+extra P is line col l
+extra D is in C|E
+extra M is line row y
+extra S is in C|D
+extra S is areacorner
+extra V is line row 4
+solution F=1:7:1 P=1:5:8 D=1:1:3 M=1:4:5 B=1:2:4 S=1:3:7 V=1:6:6 ?=1:8:2
 ''',
   '''
 case christmas-hard-071
@@ -30129,69 +30221,70 @@ solution F=1:2:8 T=1:8:1 N=1:4:7 S=1:6:3 D=1:1:5 J=1:7:6 M=1:3:2 ?=1:5:4
 ''',
   '''
 case christmas-hard-082
-title The Golden Toy Drum in the Dining Car
+title The Golden Toy Drum in the Engine
 setting snowtrain
 lost toy_drum
-area A Luggage Car
-area B Engine
+area A Engine
+area B Luggage Car
 area C Second Class
-area D Dining Car
-area E Sleeper
-area F First Class
-kind z block luggage rack
+area D Sleeper
+area E Platform
+area F Shore
+area G Field
 kind i block control desk
-kind q block control console
-kind y sit seat pair table
 kind l block suitcase
 kind c sit seat
-kind g block long table
 kind x sit bunk berth
-kind w block wardrobe
-kind s block fir tree
+kind 9 block barrier
+kind 8 block clock
+kind 2 block rock
+kind 5 block reeds
+kind 7 sit hay bale
 grid Snow_Train 8 8
-B.. B.. B.. B.. Az. A.. A.. A..
-B.. Bi. B.. B.. Fc. F.. D.. A..
-Bq1 E.. El. Ex5 Fs. Dg4 D.. A..
-Bq1 E.. E.. Ex5 E.. Dg4 D.. D..
-E.. Ew6 Ew6 Cl. C.. C.. C.. C..
-E.. E.. E.. Cy2 C.. C.. C.. C..
-E.. E.. E.. Cy2 C.. Cz. Cc. C..
-E.. E.. E.. C.. C.. C.. Cy3 Cy3
-open Snow_Train 1 5 N window
-open Snow_Train 2 8 E window
-open Snow_Train 1 3 N window
+E8. E.. E.. E.. E92 E92 E92 E..
+E.. E.. E.. E.. E.. E.. E.. E..
+A.. Ai. Bl. B.. Cc. C.. D.. D..
+Ai. A.. B.. Bl. Cc. C.. Dx1 D..
+A.. A.. B.. B.. C.. C.. Dx1 D..
+F.. F.. F.. F53 G.. G.. G.. G..
+F.. F.. F53 F53 G.. G.. G.. G..
+F.. F2. F.. F.. G.. G7. G.. G7.
+open Snow_Train 4 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 3 7 W door
+open Snow_Train 3 7 N door
+open Snow_Train 3 2 N window
 open Snow_Train 4 1 W window
-open Snow_Train 7 8 E window
-open Snow_Train 8 5 S window
-open Snow_Train 8 8 S window
+open Snow_Train 3 3 N window
+open Snow_Train 5 6 S window
 open Snow_Train 4 8 E window
-open Snow_Train 6 1 W window
-open Snow_Train 7 1 W window
-person T Tinsel m hat,glasses
-person P Pebble f
-person J Juniper f
-person N Noel m hat
-person S Santa m scarf
-person M Mrs_Claus f scarf
-person G Ginger m
+open Snow_Train 5 7 S window
+person J Juniper f hat,scarf
+person M Mrs_Claus f glasses
+person N Noel m hat,glasses
+person S Santa m hat
+person T Tinsel m
+person G Ginger m hat
+person P Pebble f scarf
 silent ? Toy_drum m
-clue T is row 3
-clue P alone
-clue J is corner
-clue N is line row c
-clue N is col 4
-clue S is in C
-clue M only beside z
-clue M is line col s
-clue G is in B
-clue G is col 1
-extra T is in E
-extra P is line row q
-extra P is in A|D
-extra J is in A|C
-extra S is line row l
-extra S is line col z
-solution T=1:3:2 P=1:4:7 J=1:8:8 N=1:2:4 S=1:5:6 M=1:7:5 G=1:1:1 ?=1:6:3
+clue J is in F|G
+clue J is line col x
+clue M only beside 5
+clue N is beside i
+clue S offset T 3 *
+clue S is beside 7
+clue T is in B|F
+clue G alonewith T
+clue P is corner
+extra J is line row 5
+extra M is beside 2
+extra N is col 1
+extra S is border
+extra T is in B|C
+extra G is beside l
+extra G is line row l
+extra P is in E|G
+solution J=1:6:7 M=1:7:2 N=1:3:1 S=1:8:5 T=1:5:4 G=1:4:3 P=1:1:8 ?=1:2:6
 ''',
   '''
 case book-christmas-09-88
@@ -30925,72 +31018,76 @@ solution P=1:1:6 V=1:8:3 D=1:6:8 N=1:3:5 J=1:4:1 S=1:5:4 B=1:7:7 ?=1:2:2
 ''',
   '''
 case christmas-hard-094
-title The Merry Sleigh Bell in the Second Class
+title The Merry Sleigh Bell in the Engine
 setting snowtrain
 lost bell
-area A First Class
-area B Sleeper
-area C Luggage Car
-area D Dining Car
-area E Engine
-area F Second Class
-kind c sit seat
-kind x sit bunk berth
-kind v block sack
-kind t block table
-kind y sit seat pair table
-kind r block dining table
-kind f block serving trolley
+area A Engine
+area B Dining Car
+area C Sleeper
+area D Second Class
+area E Platform
+area F Field
+area G Pine Wood
 kind i block control desk
-kind q block control console
-kind z block luggage rack
+kind r block dining table
+kind x sit bunk berth
+kind c sit seat
+kind j block lantern
+kind a block trunk stack
 kind l block suitcase
+kind 7 sit hay bale
+kind 6 block hedge
+kind m block pine tree
+kind o block snow pile
 grid Snow_Train 8 8
-A.. Ac. Dr. D.. D.. D.. D.. E..
-D.. Df. D.. D.. D.. D.. E.. E..
-Bx1 D.. Dt. D.. D.. D.. Dy2 E..
-Bx1 B.. B.. B.. D.. D.. Dy2 E..
-B.. B.. Cv. C.. D.. Dr. Dt. Eq3
-Cv. C.. C.. C.. E.. E.. E.. Eq3
-F.. Fz. F.. F.. F.. Fy4 E.. Ei.
-F.. F.. F.. Fl. F.. Fy4 F.. F..
-open Snow_Train 1 1 N window
-open Snow_Train 5 1 W window
-open Snow_Train 6 1 W window
-open Snow_Train 1 4 N window
-open Snow_Train 1 6 N window
-open Snow_Train 1 8 N window
-open Snow_Train 6 8 E window
-open Snow_Train 8 1 S window
-open Snow_Train 8 4 S window
-open Snow_Train 8 5 S window
-person S Santa m hat
-person M Mrs_Claus f scarf
-person P Pebble f glasses
-person T Tinsel m hat,scarf
-person G Ginger m hat
+E.. E.. E.. E.. E.. E.. E.. E..
+El. E.. E.. E.. E.. Ej. Ea2 Ea2
+A.. Ai. Br. Br. C.. C.. D.. D..
+A.. Ai. B.. B.. Cx1 Cx1 Dc. D..
+A.. A.. B.. B.. C.. C.. D.. Dc.
+F.. F.. F.. F63 Go. G.. G.. G..
+F.. F7. F.. F63 G.. Gm. G.. G..
+F.. F.. F.. F.. Go. G.. G.. Gm.
+open Snow_Train 5 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 5 7 W door
+open Snow_Train 3 5 N door
+open Snow_Train 3 2 N window
+open Snow_Train 4 1 W window
+open Snow_Train 3 3 N window
+open Snow_Train 5 5 S window
+open Snow_Train 3 8 E window
+open Snow_Train 4 8 E window
+person N Noel m hat,scarf
+person M Mrs_Claus f
+person V Vixen f scarf
+person S Santa m scarf
+person P Pebble f hat
+person F Frosty m
 person J Juniper f
-person N Noel m hat
 silent ? Bell m
-clue S is not in B
-clue S is line row t
-clue M diag G
-clue P is beside v
-clue T is line row y
-clue G is line col r
-clue J is beside y
-clue N only beside i
-clue * group scarf not border
-extra S is in D|E
-extra M is col 2
-extra M is line row v
-extra P is row 6
-extra T is in B|E
-extra T is in B|D
-extra G is in D|F
-extra G is col 6
-extra J is line row l
-solution S=1:3:8 M=1:5:2 P=1:6:3 T=1:4:4 G=1:1:6 J=1:8:5 N=1:7:7 ?=1:2:1
+barred animals V A B C D off x c
+barred outdoors F A B C D
+clue N is col 5
+clue M is beside 6
+clue V is line col 6
+clue S is not beside j
+clue P is front door
+clue F dir S 0 1
+clue J others hat 1
+clue J is line row x
+clue * group scarf border
+extra N is in E
+extra M is line row m
+extra V is areacorner
+extra S is line row r
+extra S is in A|C
+extra P is in C|D
+extra P is line row c
+extra F only beside o
+extra F is not border
+extra J is in A|D
+solution N=1:1:5 M=1:7:3 V=1:8:4 S=1:3:1 P=1:5:7 F=1:6:6 J=1:4:8 ?=1:2:2
 ''',
   '''
 case christmas-hard-095
@@ -31702,68 +31799,70 @@ solution S=2:3:2 J=2:1:1 T=1:1:4 M=1:3:2 G=2:4:4 N=1:2:1 P=2:2:3 ?=1:4:3
 ''',
   '''
 case christmas-hard-106
-title The Missing Snow Globe in the Second Class
+title The Missing Snow Globe in the Pine Wood
 setting snowtrain
 lost snow_globe
 area A Engine
 area B Second Class
-area C Dining Car
+area C Platform
 area D Luggage Car
-area E Sleeper
-area F First Class
+area E First Class
+area F Pine Wood
 kind i block control desk
 kind c sit seat
-kind r block dining table
-kind l block suitcase
-kind x sit bunk berth
+kind j block lantern
+kind v block sack
 kind y sit seat pair table
+kind m block pine tree
+kind 4 block snow bank
 grid Front_Cars 4 4
-A.. A.. B.. C..
-A.. B.. Bc. C..
-A.. Bc. Cr. C..
-Ai. B.. B.. C..
+A.. Ai. B.. Bc.
+A.. A.. B.. B..
+C.. C.. C.. Cj.
+C.. C.. Cj. C..
 grid Rear_Cars 4 4
-Fy2 Fy2 F.. D..
-E.. F.. F.. Dl.
-Ex1 F.. F.. Fc.
-Ex1 E.. E.. E..
-open Front_Cars 1 2 N window
-open Front_Cars 4 1 S window
-open Front_Cars 4 2 S window
+F.. F.. F.. F42
+F.. F.. Fm. F42
+D.. D.. E.. E..
+Dv. D.. Ey1 Ey1
+open Front_Cars 2 3 W door
+open Front_Cars 2 3 S door
+open Rear_Cars 3 3 W door
+open Front_Cars 1 1 W window
+open Front_Cars 2 1 W window
+open Front_Cars 1 4 N window
 open Front_Cars 2 4 E window
-open Front_Cars 4 4 E window
-open Rear_Cars 2 4 E window
-open Rear_Cars 4 1 S window
+open Rear_Cars 3 1 N window
 open Rear_Cars 4 2 S window
-open Rear_Cars 1 2 N window
-open Rear_Cars 1 3 N window
+open Rear_Cars 3 3 N window
+open Rear_Cars 3 4 N window
 person S Santa m
-person N Noel m
-person P Pebble f
-person M Mrs_Claus f
-person G Ginger m
+person V Vixen f
+person B Blitzen m
 person T Tinsel m
-person J Juniper f
+person G Ginger m
+person M Mrs_Claus f
+person C Comet m
 silent ? Snow_globe m
-clue S is in A|D
-clue N dir J 1 -1
-clue P dir S 1 1
-clue P is beside c
-clue M is line col c
-clue G is col 1
-clue G is front window
-clue T is areacorner
-clue J samepos M
-extra S is line col i
-extra N is on c
-extra N is in B|D
-extra P is border
-extra M is grid Rear_Cars
-extra T is col 2
-extra T is in A|F
-extra J is col 4
-extra J is in C|E
-solution S=1:3:1 N=1:2:3 P=1:4:2 M=2:1:4 G=2:4:1 T=2:3:2 J=1:1:4 ?=2:2:3
+barred animals VBC A B D E off c y
+clue S others m 0
+clue V dir T 1 1
+clue B is not beside v
+clue T is line row i
+clue G dir V 1 -1
+clue M is on y
+clue M is line col 4
+clue C samepos T
+extra S is in A|B
+extra S is in B|D
+extra V is beside j x2
+extra B only beside m
+extra T is front window
+extra G is grid Front_Cars
+extra G is in C|F
+extra C is line row 4
+extra C is areacorner
+solution S=1:2:4 V=1:3:3 B=2:2:2 T=1:1:1 G=1:4:2 M=2:4:4 C=2:1:1 ?=2:3:3
 ''',
   '''
 case christmas-hard-107
@@ -33180,62 +33279,66 @@ title The Silver Star in the Luggage Car
 setting snowtrain
 lost star
 area A Engine
-area B First Class
-area C Second Class
-area D Sleeper
-area E Luggage Car
-area F Dining Car
+area B Luggage Car
+area C Platform
+area D Second Class
+area E First Class
+area F Field
 kind i block control desk
-kind q block control console
-kind c sit seat
-kind x sit bunk berth
-kind v block sack
-kind t block table
+kind l block suitcase
+kind 9 block barrier
+kind y sit seat pair table
+kind 6 block hedge
 grid Front_Cars 4 4
-A.. A.. Ai. A..
-B.. Aq1 Aq1 A..
-B.. B.. C.. A..
-Bc. B.. C.. Cc.
+C.. C.. C.. C..
+C91 C91 C91 C..
+A.. A.. B.. B..
+Ai. A.. Bl. B..
 grid Rear_Cars 4 4
-E.. Ev. E.. E..
-E.. E.. E.. F..
-D.. Dx2 Dx2 Ft.
-D.. D.. D.. F..
-open Front_Cars 1 1 W window
-open Front_Cars 1 4 N window
-open Front_Cars 2 1 W window
+F.. F.. F64 F..
+F.. F.. F64 F64
+D.. D.. E.. Ey3
+Dy2 Dy2 E.. Ey3
+open Front_Cars 3 3 W door
+open Front_Cars 3 4 N door
+open Rear_Cars 3 3 W door
+open Front_Cars 3 2 N window
 open Front_Cars 4 2 S window
+open Front_Cars 4 3 S window
 open Front_Cars 4 4 E window
+open Rear_Cars 3 2 N window
 open Rear_Cars 4 1 W window
-open Rear_Cars 4 2 S window
-open Rear_Cars 1 2 N window
-open Rear_Cars 2 1 W window
-open Rear_Cars 2 4 E window
-person M Mrs_Claus f
-person T Tinsel m
+open Rear_Cars 3 3 N window
+open Rear_Cars 4 3 S window
+person C Comet m
+person V Vixen f
 person N Noel m
-person P Pebble f
+person F Frosty m
+person M Mrs_Claus f
 person G Ginger m
-person J Juniper f
-person S Santa m
+person D Dasher m
 silent ? Star m
-clue M is beside t
-clue T dir M -1 -1
-clue N others f 1
-clue N is front window
-clue P is in C|E
-clue G is not beside v
-clue J dir G 0 -1
-clue J is on c
-clue S is col 2
-extra T only on x
-extra N is col 1
-extra P is beside v
-extra G is in C
-extra G is line col q
-extra S is in A|D
-extra S is border
-solution M=2:4:4 T=2:3:2 N=2:2:1 P=2:1:3 G=1:3:3 J=1:4:1 S=1:1:2 ?=1:2:4
+barred animals CVD A B D E off y
+barred outdoors F A B D E
+clue C dir F 1 -1
+clue V dir D 1 1
+clue N is in A|F
+clue F samegrid C
+clue M is col 1
+clue G is corner
+clue D is not in E
+extra C is in F
+extra V is beside 9
+extra V is areacorner
+extra N is in A|C
+extra N is col 2
+extra F is row 1
+extra F is in D|F
+extra M is line col 9
+extra G is in C|E
+extra G is col 4
+extra D is in B|C
+solution C=2:2:1 V=1:2:4 N=1:4:2 F=2:1:2 M=1:3:1 G=2:4:4 D=1:1:3 ?=2:3:3
 ''',
   '''
 case christmas-hard-131
@@ -33875,57 +33978,59 @@ solution V=1:5:2 F=1:3:1 J=1:4:7 D=1:6:4 N=1:1:8 ?=1:2:6
 ''',
   '''
 case christmas-hard-142
-title The Little Snow Globe in the First Class
+title The Forgotten Snow Globe in the Platform
 setting snowtrain
 lost snow_globe
-area A Sleeper
-area B Luggage Car
-area C First Class
-area D Second Class
-area E Engine
-area F Dining Car
-kind x sit bunk berth
-kind v block sack
-kind z block luggage rack
-kind c sit seat
-kind y sit seat pair table
+area A Engine
+area B Dining Car
+area C Second Class
+area D Sleeper
+area E Platform
+area F Field
+area G Shore
 kind i block control desk
-kind q block control console
 kind r block dining table
+kind c sit seat
+kind x sit bunk berth
+kind j block lantern
+kind 7 sit hay bale
+kind m block pine tree
+kind 3 block big rock
 grid Snow_Train 6 8
-Fr. F.. A.. A.. A.. E.. E.. E..
-F.. F.. Ax1 Ax1 E.. Ei. Eq3 E..
-B.. B.. Bz. E.. E.. Ei. Eq3 E..
-B.. Bv. B.. D.. D.. D.. E.. E..
-B.. B.. Cc. D.. D.. Dy2 E.. E..
-Bv. B.. C.. D.. D.. Dy2 D.. Dc.
-open Snow_Train 1 5 N window
-open Snow_Train 5 1 W window
-open Snow_Train 6 2 S window
-open Snow_Train 6 3 S window
-open Snow_Train 6 4 S window
-open Snow_Train 6 8 E window
-open Snow_Train 1 7 N window
-open Snow_Train 2 8 E window
-open Snow_Train 2 1 W window
-person P Pebble f hat,scarf
-person S Santa m glasses
-person J Juniper f hat,scarf
-person N Noel m glasses,scarf
-person G Ginger m glasses
+F.. F.. F7. F.. G.. G.. G32 G..
+F.. F.. F.. F7. G.. G.. G32 G..
+F.. F.. F.. Fm. G33 G33 G.. G..
+A.. Ai. B.. Br. C.. C.. D.. Dx1
+A.. A.. B.. B.. C.. Cc. D.. Dx1
+E.. E.. E.. E.. E.. E.. Ej. Ej.
+open Snow_Train 5 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 4 7 W door
+open Snow_Train 5 4 S door
+open Snow_Train 4 1 N window
+open Snow_Train 4 1 W window
+open Snow_Train 4 4 N window
+open Snow_Train 4 5 N window
+open Snow_Train 4 8 E window
+open Snow_Train 5 7 S window
+person G Ginger m hat,glasses,scarf
+person T Tinsel m hat
+person P Pebble f hat
+person D Dasher m glasses
+person B Blitzen m hat,glasses
 silent ? Snow_globe m
-clue P is in B|F
-clue P is line row i
-clue S is line col x
-clue J is line row x
-clue J is beside r
-clue N is on y
-clue G is in B
-clue * count 1 on c
-extra P is in B|E
-extra S is in A
-extra G is beside z
-solution P=1:3:2 S=1:1:4 J=1:2:1 N=1:5:6 G=1:4:3 ?=1:6:8
+barred animals DB A B C D off c x
+clue G is beside c
+clue T only beside r
+clue P is in B|E
+clue D is areacorner
+clue B is border
+clue B is line col 3
+clue * count 1 on 7
+extra P is in D|E
+extra D is in F
+extra B is in C|G
+solution G=1:5:5 T=1:4:3 P=1:6:2 D=1:3:1 B=1:1:6 ?=1:2:4
 ''',
   '''
 case christmas-hard-143
@@ -34524,62 +34629,62 @@ solution M=1:5:1 C=1:2:5 D=1:6:2 S=1:4:6 B=1:3:8 J=1:1:4 G=1:7:3 ?=1:8:7
 ''',
   '''
 case christmas-hard-154
-title The Lost Toy Train in the Sleeper
+title The Lost Toy Train in the Engine
 setting snowtrain
 lost toy_train
-area A Dining Car
-area B Sleeper
-area C Second Class
-area D First Class
-area E Engine
-area F Luggage Car
-kind r block dining table
-kind y sit seat pair table
-kind x sit bunk berth
-kind c sit seat
-kind s block fir tree
-kind z block luggage rack
+area A Engine
+area B Luggage Car
+area C First Class
+area D Dining Car
+area E Platform
+area F Field
+area G Pine Wood
 kind i block control desk
-kind q block control console
-kind v block sack
+kind l block suitcase
+kind c sit seat
+kind r block dining table
+kind 9 block barrier
+kind 6 block hedge
+kind m block pine tree
+kind 3 block big rock
 grid Snow_Train 6 8
-Cc. C.. C.. B.. B.. B.. B.. A..
-C.. C.. Cc. Bx2 Bx2 B.. A.. A..
-C.. D.. D.. E.. E.. E.. A.. A..
-D.. D.. D.. D.. Dy3 Eq4 A.. Ar.
-D.. Dz. D.. D.. Dy3 Eq4 Ay1 Ay1
-F.. Fv. Ds. E.. E.. Ei. E.. A..
-open Snow_Train 1 8 N window
-open Snow_Train 6 8 S window
-open Snow_Train 1 7 N window
-open Snow_Train 1 1 W window
-open Snow_Train 1 3 N window
-open Snow_Train 5 1 W window
-open Snow_Train 6 5 S window
-open Snow_Train 6 2 S window
-person G Ginger m
-person T Tinsel m hat
-person M Mrs_Claus f scarf
-person J Juniper f scarf
-person P Pebble f
+E.. E.. E91 E91 E91 E.. E.. E..
+A.. A.. B.. B.. C.. Cc. D.. D..
+Ai. A.. B.. Bl. C.. C.. D.. Dr.
+F.. F.. Fm. F.. G.. G.. G.. Gm.
+F.. F.. Fm. F.. G33 G.. G.. G..
+F.. F.. F62 F62 G33 G.. G.. G..
+open Snow_Train 2 3 W door
+open Snow_Train 2 5 W door
+open Snow_Train 3 7 W door
+open Snow_Train 2 7 N door
+open Snow_Train 2 1 N window
+open Snow_Train 2 2 N window
+open Snow_Train 2 4 N window
+open Snow_Train 2 6 N window
+open Snow_Train 2 8 E window
+open Snow_Train 3 7 S window
+person B Blitzen m glasses
+person V Vixen f
+person P Pebble f hat,glasses,scarf
+person N Noel m glasses
+person M Mrs_Claus f glasses
 silent ? Toy_train m
-clue G notwith J
-clue G is beside x
-clue T is not border
-clue T is in C|E
-clue M is not in E
-clue M alone
-clue J others m 1
-clue P dir M -1 0
-clue P only beside z
-clue P is line row z
-clue * count 0 on y
-extra G is line col x
-extra T is in C|F
-extra M is in A|D
-extra J is row 3
-extra J is in A|C
-solution G=1:1:5 T=1:2:2 M=1:6:8 J=1:3:1 P=1:5:3 ?=1:4:4
+barred animals BV A B C D off c
+clue B is in E
+clue B is col 7
+clue V offset P * 3
+clue V is not beside 3
+clue V alone
+clue P is line col m
+clue P is line row c
+clue N notwith B
+clue M is border
+clue M is line row m
+extra N is in C
+extra N is line row r
+extra M is in D|F
+solution B=1:1:7 V=1:4:6 P=1:2:3 N=1:3:5 M=1:5:1 ?=1:6:2
 ''',
   '''
 case christmas-hard-155
@@ -35200,60 +35305,61 @@ solution P=1:3:2 M=1:4:1 T=1:6:8 G=1:2:6 B=1:1:4 ?=1:5:7
 ''',
   '''
 case christmas-hard-166
-title The Missing Star in the First Class
+title The Missing Star in the Platform
 setting snowtrain
 lost star
-area A Dining Car
-area B Second Class
-area C Sleeper
-area D Luggage Car
-area E First Class
-area F Engine
-kind t block table
+area A Engine
+area B First Class
+area C Second Class
+area D Sleeper
+area E Platform
+area F Shore
+area G Field
+kind i block control desk
+kind y sit seat pair table
 kind c sit seat
 kind x sit bunk berth
-kind z block luggage rack
-kind l block suitcase
-kind n sit mail sacks
-kind h block clothes rack
-kind i block control desk
+kind 9 block barrier
+kind 3 block big rock
+kind o block snow pile
+kind 7 sit hay bale
 grid Snow_Train 6 8
-D.. Dn2 Dl. Bc. B.. Bc. B.. B..
-D.. Dn2 C.. C.. Cz. B.. B.. E..
-D.. D.. Cx1 C.. C.. Ec. E.. E..
-D.. D.. Cx1 C.. Eh3 Eh3 E.. E..
-D.. C.. C.. F.. F.. Fi. At. A..
-C.. C.. C.. Fi. F.. F.. A.. A..
-open Snow_Train 6 8 S window
-open Snow_Train 1 5 N window
-open Snow_Train 1 8 E window
-open Snow_Train 6 2 S window
-open Snow_Train 1 2 N window
-open Snow_Train 3 1 W window
-open Snow_Train 2 8 E window
-open Snow_Train 6 5 S window
-person N Noel m hat
-person S Santa m hat,scarf
-person J Juniper f scarf
-person G Ginger m
-person P Pebble f scarf
+F.. Fo. F.. F34 G.. Go. G.. G7.
+F.. F.. F.. F34 G7. G.. G.. G..
+F.. F.. Fo. F.. G.. G.. G.. G..
+Ai. A.. By1 By1 Cc. C.. D.. Dx2
+A.. A.. B.. B.. C.. C.. D.. Dx2
+E.. E.. E.. E.. E.. E93 E93 E93
+open Snow_Train 5 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 5 7 W door
+open Snow_Train 5 4 S door
+open Snow_Train 4 1 W window
+open Snow_Train 5 1 S window
+open Snow_Train 4 3 N window
+open Snow_Train 5 5 S window
+open Snow_Train 4 8 E window
+open Snow_Train 5 7 S window
+person M Mrs_Claus f
+person G Ginger m glasses
+person F Frosty m
+person J Juniper f hat
+person V Vixen f hat
 silent ? Star m
-clue N offset P * 2
-clue S is row 1
-clue S only beside n
-clue J only beside h
-clue J is line row h
-clue G is not in E
-clue P is line col x
-clue P alonewith G
-clue * count 1 on n
-clue * group hat border
-extra N is in E|F
-extra N is in B|F
-extra G is beside x
-extra G is line row x
-extra P is line row i
-solution N=1:6:5 S=1:1:1 J=1:4:7 G=1:3:4 P=1:5:3 ?=1:2:2
+barred animals V A B C D off y c x
+barred outdoors F A B C D
+clue M is beside y
+clue G others f 0
+clue F dir V 1 -1
+clue F only beside o
+clue J is in A|G
+clue V is on 7
+clue * group f not border
+extra G is in E
+extra G is front window
+extra F is in A|F
+extra J is col 2
+solution M=1:5:3 G=1:6:1 F=1:3:4 J=1:4:2 V=1:2:5 ?=1:1:8
 ''',
   '''
 case christmas-hard-167
@@ -35969,67 +36075,71 @@ solution M=1:5:7 P=1:6:2 S=1:7:4 J=1:2:6 V=1:4:8 G=1:3:1 B=1:1:5 ?=1:8:3
 ''',
   '''
 case christmas-hard-178
-title The Unlucky Candy Cane in the Second Class
+title The Unlucky Candy Cane in the Platform
 setting snowtrain
 lost candy_cane
-area A Luggage Car
-area B Engine
-area C First Class
-area D Second Class
-area E Dining Car
-area F Sleeper
-kind z block luggage rack
-kind d block ladder
+area A Engine
+area B Luggage Car
+area C Dining Car
+area D Sleeper
+area E Platform
+area F Shore
+area G Pine Wood
 kind i block control desk
-kind y sit seat pair table
-kind l block suitcase
-kind g block long table
-kind c sit seat
+kind z block luggage rack
+kind t block table
 kind x sit bunk berth
+kind 9 block barrier
+kind v block sack
+kind 2 block rock
+kind 4 block snow bank
+kind m block pine tree
 grid Snow_Train 8 8
---- Cy2 Cy2 C.. C.. C.. --- ---
-Bi. C.. C.. Ad1 A.. Dl. Dy3 ---
-B.. B.. B.. Ad1 A.. D.. Dy3 D..
-A.. A.. Az. Ad1 F.. D.. E.. D..
-A.. A.. A.. A.. F.. E.. E.. D..
-A.. A.. A.. Fx5 Fx5 E.. E.. D..
-A.. A.. A.. A.. Ec. E.. E.. Eg4
-A.. A.. Az. A.. A.. E.. E.. Eg4
-open Snow_Train 5 1 W window
-open Snow_Train 8 1 S window
-open Snow_Train 8 5 S window
-open Snow_Train 2 1 N window
-open Snow_Train 1 4 N window
-open Snow_Train 1 6 E window
-open Snow_Train 3 8 N window
-open Snow_Train 5 8 E window
-open Snow_Train 8 6 S window
-open Snow_Train 8 8 E window
-person P Pebble f
-person S Santa m
+E.. E.. E.. E.. Ev. E.. E.. E..
+E.. E.. E92 E92 E92 E.. E.. E..
+A.. A.. B.. B.. C.. C.. D.. D..
+A.. Ai. Bz. B.. Ct. C.. D.. Dx1
+Ai. A.. Bz. B.. C.. C.. D.. Dx1
+F.. F2. F.. F.. Gm. G.. G.. Gm.
+--- F.. F.. F.. G.. G.. G.. ---
+--- --- F43 F43 G.. G.. --- ---
+open Snow_Train 3 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 4 7 W door
+open Snow_Train 3 7 N door
+open Snow_Train 4 1 W window
+open Snow_Train 5 2 S window
+open Snow_Train 5 3 S window
+open Snow_Train 3 5 N window
+open Snow_Train 4 8 E window
+open Snow_Train 5 8 S window
+person V Vixen f
 person G Ginger m
-person N Noel m
-person T Tinsel m
+person D Dasher m
+person F Frosty m
 person M Mrs_Claus f
-person J Juniper f
+person S Santa m
+person N Noel m
 silent ? Candy_cane m
-clue P is not beside x
-clue P is line col c
-clue S is col 3
-clue G with M
-clue N is in B
-clue T is line col g
-clue M is col 6
-clue J is in B|E
-clue J is line row d
-extra P is in E|F
+barred animals VD A B C D off x
+barred outdoors F A B C D
+clue V is not in D
+clue G is row 3
+clue D is areacorner
+clue D is line row 9
+clue F is line col v
+clue M is beside t
+clue S others m 1
+clue S is in B
+clue N dir D 0 1
+clue N is in D|E
+extra V only beside 2
+extra V is line col i
+extra G is in B|E
+extra M is line row i
 extra S is beside z
-extra G is beside y
-extra N is areacorner
-extra T is front window
-extra M is in C|D
-extra J is not border
-solution P=1:6:5 S=1:7:3 G=1:2:2 N=1:3:1 T=1:5:8 M=1:1:6 J=1:4:7 ?=1:8:4
+extra N is in A|E
+solution V=1:7:2 G=1:3:3 D=1:2:1 F=1:8:5 M=1:4:6 S=1:5:4 N=1:1:8 ?=1:6:7
 ''',
   '''
 case book-christmas-12-118
@@ -36763,65 +36873,70 @@ case christmas-hard-190
 title The Curious Wreath in the Second Class
 setting snowtrain
 lost wreath
-area A Second Class
-area B Dining Car
-area C Engine
-area D Luggage Car
-area E First Class
-area F Sleeper
-kind c sit seat
-kind r block dining table
-kind g block long table
-kind t block table
+area A Engine
+area B Luggage Car
+area C Sleeper
+area D Second Class
+area E Platform
+area F Shore
+area G Field
 kind i block control desk
 kind z block luggage rack
-kind d block ladder
 kind x sit bunk berth
-kind w block wardrobe
+kind y sit seat pair table
+kind j block lantern
+kind a block trunk stack
+kind 2 block rock
+kind 5 block reeds
+kind 6 block hedge
+kind o block snow pile
 grid Snow_Train 8 8
---- --- Bt. Bg1 Ac. A.. A.. ---
---- E.. B.. Bg1 B.. B.. Br. C..
-E.. E.. Br. B.. B.. B.. B.. C..
-E.. Ec. B.. B.. B.. B.. D.. Ci.
-F.. Fx3 Fx3 F.. B.. D.. D.. D..
-F.. F.. F.. F.. D.. Dd2 D.. D..
-F.. F.. F.. D.. D.. Dd2 D.. Dz.
-F.. F.. Fw4 Fw4 Dz. Dd2 D.. D..
-open Snow_Train 1 7 E window
-open Snow_Train 1 3 N window
-open Snow_Train 4 8 E window
-open Snow_Train 6 8 E window
-open Snow_Train 8 8 E window
-open Snow_Train 2 2 W window
+--- E.. Ej. E.. E.. E.. E.. ---
+E.. E.. E.. Ea3 Ea3 E.. Ej. E..
+A.. A.. Bz. B.. Cx1 C.. D.. D..
+A.. Ai. B.. Bz. Cx1 C.. D.. D..
+Ai. A.. B.. B.. C.. C.. Dy2 Dy2
+F.. F.. F.. F.. G.. G.. G.. G..
+F.. F.. F.. F54 G.. G.. Go. G..
+F.. F2. F54 F54 Go. G.. G65 G65
+open Snow_Train 5 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 3 7 W door
+open Snow_Train 3 6 N door
 open Snow_Train 3 1 W window
 open Snow_Train 5 1 W window
-open Snow_Train 8 2 S window
-person T Tinsel m
-person N Noel m
-person G Ginger m
+open Snow_Train 3 3 N window
+open Snow_Train 5 5 S window
+open Snow_Train 3 7 N window
+open Snow_Train 5 7 S window
 person J Juniper f
+person T Tinsel m
+person F Frosty m
+person D Dasher m
 person M Mrs_Claus f
-person P Pebble f
+person C Comet m
 person S Santa m
 silent ? Wreath m
-clue T is line col w
-clue T with S
-clue N offset J * 3
-clue G is front window
-clue J is not beside z
-clue M is on x
-clue P offset S * 2
-clue P is beside c
-clue S is row 6
-extra T is in C|F
-extra N is row 8
-extra G is in E
-extra J is line col z
-extra J is line col c
-extra P is line row c
-extra S is in A|F
-extra S is not border
-solution T=1:7:3 N=1:8:8 G=1:3:1 J=1:2:5 M=1:5:2 P=1:1:6 S=1:6:4 ?=1:4:7
+barred animals DC A B C D off x y
+barred outdoors F A B C D
+clue J dir M 0 1
+clue J is front window
+clue T is line row a
+clue F offset C * 1
+clue F is beside a
+clue D is col 8
+clue D only beside o
+clue M is line row x
+clue C dir T 1 0
+clue S is in F
+clue * count 0 on y
+extra J is in C|D
+extra T is not border
+extra F is line col 5
+extra M is in C|G
+extra C is in B|F
+extra S only beside 2
+solution J=1:3:7 T=1:2:2 F=1:1:4 D=1:7:8 M=1:4:6 C=1:6:3 S=1:8:1 ?=1:5:5
 ''',
   '''
 case christmas-hard-191
@@ -37561,73 +37676,76 @@ solution M=1:6:4 V=1:7:7 S=1:2:3 G=1:4:2 D=1:8:6 N=1:3:8 J=1:1:1 ?=1:5:5
 ''',
   '''
 case christmas-expert-002
-title The Forgotten Star in the Luggage Car
+title The Forgotten Star in the Shore
 setting snowtrain
 lost star
-area A Sleeper
-area B Dining Car
-area C Second Class
-area D Luggage Car
-area E Engine
-area F First Class
-kind x sit bunk berth
-kind l block suitcase
-kind g block long table
-kind f block serving trolley
-kind s block fir tree
-kind y sit seat pair table
-kind z block luggage rack
+area A Engine
+area B Sleeper
+area C Dining Car
+area D Second Class
+area E Platform
+area F Shore
+area G Field
 kind i block control desk
+kind x sit bunk berth
+kind g block long table
+kind y sit seat pair table
+kind 9 block barrier
+kind l block suitcase
+kind 3 block big rock
+kind u sit log
+kind 7 sit hay bale
+kind o block snow pile
 grid Snow_Train 8 8
-E.. E.. Ei. Ei. E.. F.. F.. D..
-E.. Cy3 C.. C.. F.. F.. D.. D..
-A.. Cy3 F.. F.. Fy5 F.. Dz. D..
-A.. C.. A.. A.. Fy5 F.. Dz. D..
-A.. A.. Ax1 Ax1 Fs. Fy4 Fy4 F..
-B.. Bf. A.. Al. F.. F.. F.. F..
-B.. B.. Bs. B.. Bg2 B.. B.. B..
-B.. B.. B.. B.. Bg2 B.. B.. B..
-open Snow_Train 5 1 W window
-open Snow_Train 6 1 W window
-open Snow_Train 8 3 S window
-open Snow_Train 8 7 S window
-open Snow_Train 1 8 E window
-open Snow_Train 3 8 E window
-open Snow_Train 1 1 N window
-open Snow_Train 1 4 N window
-open Snow_Train 6 8 E window
-open Snow_Train 1 5 S door
-open Snow_Train 4 7 S door
-open Snow_Train 2 3 N door
-open Snow_Train 3 1 E door
-person N Noel m glasses,scarf
-person J Juniper f scarf
-person M Mrs_Claus f glasses
-person S Santa m scarf
-person P Pebble f
-person G Ginger m scarf
+E.. E94 E94 E94 E.. E.. E.. E..
+E.. E.. E.. E.. El. E.. E.. E..
+A.. A.. B.. B.. C.. C.. D.. D..
+A.. A.. B.. Bx1 Cg2 Cg2 D.. Dy3
+Ai. A.. B.. Bx1 C.. C.. D.. Dy3
+Fu. F.. Fu. F.. G.. G.. Go. G..
+F35 F35 F.. F.. Go. G.. G.. G..
+F.. F.. F.. F.. G7. G.. G7. G..
+open Snow_Train 3 3 W door
+open Snow_Train 3 5 W door
+open Snow_Train 5 7 W door
+open Snow_Train 3 4 N door
+open Snow_Train 3 2 N window
+open Snow_Train 4 1 W window
+open Snow_Train 5 4 S window
+open Snow_Train 3 6 N window
+open Snow_Train 3 8 N window
+open Snow_Train 5 8 E window
+person G Ginger m hat
+person P Pebble f glasses
+person C Comet m hat,glasses
 person T Tinsel m glasses
+person N Noel m glasses,scarf
+person J Juniper f hat,scarf
+person M Mrs_Claus f hat,scarf
 silent ? Star m
-clue N is row 5
-clue J dir M 0 -1
-clue J others glasses 1
-clue M offset P * -2
-clue M only beside x
-clue S dist J 8
-clue S is in B|D
-clue P is not sees l
-clue G is row 8
-clue T is line col s
-clue T is beside y
-extra N is in E|F
-extra N is not border
-extra J is not sees y
-extra M is row 4
-extra S is in D|E
-extra P is in B
-extra P is not sees s
-extra G is areacorner
-solution N=1:5:7 J=1:3:2 M=1:4:4 S=1:1:8 P=1:7:6 G=1:8:1 T=1:2:3 ?=1:6:5
+barred animals C A B C D off x y
+clue G is in C|G
+clue G is front window
+clue P notwith N
+clue P is line col o
+clue C dir N 1 -1
+clue T dist M 4
+clue N offset P 1 *
+clue N is in B|E
+clue J is line col u
+clue J is not border
+clue M is line col y
+clue * count 0 on 7
+extra P is in D|G
+extra C is line row 7
+extra C is line col 9
+extra T is row 6
+extra T is in E|G
+extra N is not sees g
+extra J is not sees x
+extra M is not sees 9
+extra M is not sees l
+solution G=1:3:6 P=1:4:7 C=1:8:2 T=1:6:5 N=1:5:4 J=1:2:3 M=1:7:8 ?=1:1:1
 ''',
   '''
 case christmas-expert-003
@@ -38415,69 +38533,73 @@ solution V=1:2:3 B=1:1:4 F=1:8:2 N=1:6:1 J=1:4:8 M=1:7:5 T=1:3:7 ?=1:5:6
 ''',
   '''
 case christmas-expert-014
-title The Last Candy Cane in the Luggage Car
+title The Vanishing Candy Cane in the Shore
 setting snowtrain
 lost candy_cane
 area A Engine
 area B Luggage Car
-area C Second Class
+area C Dining Car
 area D First Class
-area E Dining Car
-area F Sleeper
+area E Platform
+area F Pine Wood
+area G Shore
 kind i block control desk
 kind v block sack
-kind c sit seat
+kind r block dining table
 kind y sit seat pair table
-kind g block long table
-kind f block serving trolley
-kind x sit bunk berth
+kind 9 block barrier
+kind l block suitcase
+kind m block pine tree
+kind 3 block big rock
+kind 2 block rock
+kind 4 block snow bank
 grid Snow_Train 8 8
-A.. B.. B.. E.. E.. Ef. E.. E..
-A.. B.. Cy1 E.. Eg5 Eg5 Ec. E..
-Ai. Bv. Cy1 E.. E.. E.. Eg4 Eg4
-A.. B.. C.. C.. C.. E.. E.. E..
-Fx6 F.. F.. C.. Dy2 Dy2 D.. D..
-Fx6 F.. C.. C.. Cc. D.. Dy3 D..
-F.. F.. F.. C.. C.. D.. Dy3 D..
-F.. C.. C.. Cc. C.. D.. D.. D..
-open Snow_Train 1 1 W window
+F.. F.. F.. F.. G2. G.. G.. G..
+F33 F33 F.. F.. G.. G44 G.. G..
+F.. F.. Fm. F.. G.. G44 G.. G..
+Ai. A.. B.. B.. Cr. C.. D.. Dy1
+A.. A.. Bv. Bv. Cr. C.. D.. Dy1
+Ai. A.. B.. B.. C.. C.. D.. D..
+E.. E.. E.. El. E.. E.. E.. E..
+E.. E.. E.. E.. E.. E92 E92 E92
+open Snow_Train 4 3 W door
+open Snow_Train 6 5 W door
+open Snow_Train 6 7 W door
+open Snow_Train 6 5 S door
 open Snow_Train 4 1 W window
-open Snow_Train 1 2 N window
-open Snow_Train 8 5 S window
-open Snow_Train 7 8 E window
-open Snow_Train 8 7 S window
-open Snow_Train 1 5 N window
-open Snow_Train 1 8 E window
-open Snow_Train 2 8 E window
 open Snow_Train 5 1 W window
-open Snow_Train 7 1 W window
-person P Pebble f scarf
-person G Ginger m scarf
-person M Mrs_Claus f scarf
-person J Juniper f glasses
-person T Tinsel m glasses
-person S Santa m
-person N Noel m glasses,scarf
+open Snow_Train 4 3 N window
+open Snow_Train 4 6 N window
+open Snow_Train 4 8 N window
+open Snow_Train 4 8 E window
+person M Mrs_Claus f
+person P Pebble f glasses,scarf
+person F Frosty m
+person C Comet m hat
+person T Tinsel m
+person S Santa m hat,scarf
+person B Blitzen m
 silent ? Candy_cane m
-clue P dir J 0 1
-clue G dist P 10
-clue G is in A|C
-clue M dir T 0 -1
-clue M is in B|E
-clue J is row 6
-clue T is line row i
-clue S is beside x
-clue N is border
-clue * count 1 on x
-clue * more F C
-extra P is sees y
-extra G is line row c
-extra M is sees f
-extra J is in A|F
-extra T is line col g
-extra S is line col v
-extra N is row 4
-solution P=1:8:7 G=1:2:3 M=1:1:4 J=1:6:1 T=1:3:5 S=1:5:2 N=1:4:8 ?=1:7:6
+barred animals CB A B C D off y
+barred outdoors F A B C D
+clue M dir B 0 -1
+clue M is in G
+clue M is row 1
+clue P with S
+clue F dist P 5
+clue C is col 6
+clue T dir S -1 1
+clue T is line col m
+clue S is line row y
+clue B is not in B
+extra P is beside i
+extra F is beside m
+extra C is not sees 2
+extra T is not sees 3
+extra S is in A|F
+extra S is line row v
+extra B is in C|G
+solution M=1:1:7 P=1:6:2 F=1:3:4 C=1:7:6 T=1:4:3 S=1:5:1 B=1:2:8 ?=1:8:5
 ''',
   '''
 case christmas-expert-015
@@ -39244,72 +39366,73 @@ solution S=1:2:4 C=1:8:6 J=1:7:3 N=1:1:5 G=1:5:1 T=1:4:7 B=1:3:8 ?=1:6:2
 ''',
   '''
 case christmas-expert-026
-title The Treasured Wreath in the Dining Car
+title The Treasured Wreath in the Engine
 setting snowtrain
 lost wreath
-area A Luggage Car
-area B First Class
-area C Engine
-area D Dining Car
-area E Sleeper
-area F Second Class
-kind l block suitcase
-kind y sit seat pair table
-kind z block luggage rack
+area A Engine
+area B Second Class
+area C First Class
+area D Sleeper
+area E Platform
+area F Pine Wood
+area G Field
 kind i block control desk
-kind q block control console
-kind g block long table
-kind s block fir tree
-kind x sit bunk berth
 kind c sit seat
+kind x sit bunk berth
+kind j block lantern
+kind n sit mail sacks
+kind m block pine tree
+kind 4 block snow bank
+kind 6 block hedge
+kind 7 sit hay bale
 grid Snow_Train 8 8
-Cq2 Cq2 C.. C.. A.. A.. A.. A..
-Ci. C.. C.. C.. A.. A.. A.. A..
-C.. C.. C.. D.. Al. Al. A.. A..
-C.. E.. D.. Dg3 D.. B.. B.. B..
-E.. E.. D.. Dg3 D.. B.. Bz. B..
-E.. E.. E.. D.. Ds. B.. By1 By1
-E.. Ex4 Ex4 F.. F.. F.. F.. F..
-F.. Fc. Fc. Fl. F.. F.. F.. F..
-open Snow_Train 1 7 N window
-open Snow_Train 1 8 N window
-open Snow_Train 6 8 E window
-open Snow_Train 1 3 N window
-open Snow_Train 3 1 W window
-open Snow_Train 5 1 W window
-open Snow_Train 7 8 E window
-open Snow_Train 8 4 S window
-open Snow_Train 8 7 S window
-open Snow_Train 3 6 S door
-open Snow_Train 5 3 W door
-open Snow_Train 5 6 W door
-open Snow_Train 7 3 S door
-person N Noel m hat
-person T Tinsel m
-person J Juniper f glasses
+E.. E.. E.. E.. E.. E.. E.. Ej.
+E.. E.. E.. E.. E.. Ej. En2 En2
+Ai. A.. Bc. Bc. C.. Cc. D.. D..
+Ai. A.. B.. B.. Cc. C.. D.. Dx1
+A.. A.. B.. B.. C.. C.. D.. Dx1
+F.. F.. Fm. F.. G.. G.. G64 G..
+F.. F43 F43 F.. G.. G.. G64 G..
+F.. F.. F.. F.. G7. G.. G.. G..
+open Snow_Train 4 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 4 7 W door
+open Snow_Train 3 5 N door
+open Snow_Train 3 2 N window
+open Snow_Train 5 1 S window
+open Snow_Train 5 4 S window
+open Snow_Train 5 6 S window
+open Snow_Train 3 7 N window
+open Snow_Train 3 8 E window
+person D Dasher m hat
 person G Ginger m glasses
-person S Santa m
-person M Mrs_Claus f glasses,scarf
-person P Pebble f
+person N Noel m glasses
+person C Comet m hat,scarf
+person F Frosty m
+person T Tinsel m
+person B Blitzen m
 silent ? Wreath m
-clue N is row 2
-clue T dist J 8
-clue T is line col c
-clue J is line col x
-clue G is sees y
-clue G is row 4
-clue S others f 1
-clue M is line row y
-clue P with N
-extra N is in A|E
-extra T is sees q
-extra J only on c
-extra S is in E|F
-extra S is not sees g
-extra M is line col q
-extra P is in A|F
-extra P is not sees x
-solution N=1:2:5 T=1:1:3 J=1:8:2 G=1:4:8 S=1:7:4 M=1:6:1 P=1:3:7 ?=1:5:6
+barred animals DCB A B C D off c x n
+barred outdoors F A B C D
+clue D dist B 4
+clue D is line row m
+clue G alone
+clue N is in C|G
+clue N offset G -2 *
+clue C is line row j
+clue C is corner
+clue F diag N
+clue T is col 4
+clue B is in A|G
+extra D is in A|F
+extra G is col 8
+extra G is in D|G
+extra N is not sees c
+extra F is line col 6
+extra F is sees j
+extra T only beside c
+extra B is beside 7
+solution D=1:6:2 G=1:5:8 N=1:3:6 C=1:1:1 F=1:2:7 T=1:4:4 B=1:7:5 ?=1:8:3
 ''',
   '''
 case christmas-expert-027
@@ -40072,73 +40195,73 @@ solution S=1:5:7 V=1:3:2 M=1:6:4 J=1:7:1 G=1:1:6 T=1:4:5 C=1:2:8 ?=1:8:3
 ''',
   '''
 case christmas-expert-038
-title The Special Present in the Engine
+title The Special Present in the Luggage Car
 setting snowtrain
 lost present
 area A Engine
-area B First Class
+area B Luggage Car
 area C Sleeper
-area D Luggage Car
-area E Dining Car
-area F Second Class
+area D Dining Car
+area E Platform
+area F Pine Wood
+area G Shore
 kind i block control desk
-kind q block control console
-kind p sit driver seat
-kind c sit seat
-kind y sit seat pair table
+kind z block luggage rack
 kind x sit bunk berth
-kind l block suitcase
-kind a block trunk stack
-kind g block long table
+kind r block dining table
+kind j block lantern
+kind 9 block barrier
+kind m block pine tree
+kind 3 block big rock
+kind 2 block rock
+kind u sit log
 grid Snow_Train 8 8
-Cx3 D.. D.. D.. D.. B.. B.. B..
-Cx3 D.. D.. Dl. D.. B.. B.. Bc.
-C.. D.. D.. Da4 Da4 D.. B.. B..
-C.. C.. D.. D.. Dl. B.. By2 By2
-C.. C.. A.. Ai. E.. E.. E.. E..
-A.. A.. A.. A.. Ai. A.. F.. Eg5
-A.. A.. Ap. A.. A.. F.. Fc. Eg5
-A.. A.. A.. A.. A.. Ap. Aq1 Aq1
-open Snow_Train 7 1 W window
-open Snow_Train 8 1 S window
-open Snow_Train 8 7 S window
-open Snow_Train 1 6 N window
-open Snow_Train 4 8 E window
-open Snow_Train 2 1 W window
-open Snow_Train 4 1 W window
-open Snow_Train 1 3 N window
-open Snow_Train 6 8 E window
-open Snow_Train 3 1 E door
-open Snow_Train 2 6 S door
-open Snow_Train 4 7 S door
-open Snow_Train 5 4 N door
-open Snow_Train 6 8 W door
-person J Juniper f scarf
-person G Ginger m hat,glasses
-person M Mrs_Claus f glasses,scarf
-person N Noel m scarf
-person S Santa m
-person P Pebble f scarf
+F.. F.. F.. F.. G2. G.. G.. G..
+F.. Fm. F.. F.. G.. G.. G.. G..
+F33 F33 F.. F.. G2. G.. Gu. G..
+A.. A.. B.. B.. C.. C.. D.. D..
+Ai. A.. B.. Bz. Cx1 C.. Dr. D..
+Ai. A.. Bz. B.. Cx1 C.. D.. Dr.
+E.. E.. E.. E.. E92 E92 E92 E..
+E.. E.. E.. E.. E.. E.. Ej. Ej.
+open Snow_Train 4 3 W door
+open Snow_Train 4 5 W door
+open Snow_Train 6 7 W door
+open Snow_Train 6 4 S door
+open Snow_Train 4 1 N window
+open Snow_Train 6 1 S window
+open Snow_Train 4 3 N window
+open Snow_Train 4 5 N window
+open Snow_Train 4 7 N window
+open Snow_Train 6 7 S window
+person S Santa m hat
+person F Frosty m glasses,scarf
+person P Pebble f hat
 person T Tinsel m scarf
+person G Ginger m hat,glasses
+person N Noel m hat,glasses
+person B Blitzen m hat,scarf
 silent ? Present m
-clue J is sees g
-clue G offset S * -1
-clue M is in D
-clue M is row 3
-clue N is line row c
-clue N alone
-clue N is not border
-clue S is row 8
-clue P dir G -1 1
-clue P offset S * 2
-clue P is beside i
-clue T is not beside y
-extra G is not sees g
-extra G is in A|F
-extra M is areacorner
-extra S is line col i
-extra T is in C
-solution J=1:5:8 G=1:7:3 M=1:3:2 N=1:2:7 S=1:8:4 P=1:6:6 T=1:4:1 ?=1:1:5
+barred animals B A B C D off x
+barred outdoors F A B C D
+clue S is line row z
+clue S is sees x
+clue F others scarf 1
+clue P offset S * -2
+clue P alonewith T
+clue T notwith B
+clue G is border
+clue G is col 4
+clue N is beside i
+clue B is front window
+extra S is sees r
+extra F is in D|E
+extra P is not sees r
+extra T is in C|G
+extra T is in F|G
+extra N is line row i
+extra B is in C|E
+solution S=1:6:7 F=1:8:3 P=1:2:5 T=1:3:6 G=1:1:4 N=1:5:2 B=1:7:1 ?=1:4:8
 ''',
   '''
 case christmas-expert-039
@@ -40929,77 +41052,71 @@ solution N=1:8:3 T=1:7:7 M=1:5:6 B=1:2:2 F=1:6:1 P=1:1:5 G=1:3:4 ?=1:4:8
 ''',
   '''
 case christmas-expert-050
-title The Treasured Mitten in the Sleeper
+title The Treasured Mitten in the Luggage Car
 setting snowtrain
 lost mitten
-area A First Class
-area B Sleeper
-area C Dining Car
-area D Luggage Car
-area E Second Class
-area F Engine
-kind c sit seat
-kind s block fir tree
-kind x sit bunk berth
-kind g block long table
-kind y sit seat pair table
-kind l block suitcase
-kind v block sack
+area A Engine
+area B Second Class
+area C Luggage Car
+area D First Class
+area E Platform
+area F Shore
+area G Field
 kind i block control desk
-kind q block control console
+kind c sit seat
+kind v block sack
+kind j block lantern
+kind n sit mail sacks
+kind 3 block big rock
+kind u sit log
+kind 7 sit hay bale
+kind 6 block hedge
 grid Snow_Train 8 8
-F.. F.. Cy3 C.. C.. Cg2 Cg2 C..
-F.. Fi. Cy3 C.. C.. C.. Cc. C..
-F.. F.. Dl. C.. Cc. C.. C.. C..
-Fq5 Fq5 D.. Ac. C.. C.. B.. Bx1
-D.. D.. Dv. A.. A.. A.. B.. Bx1
-D.. D.. D.. D.. A.. As. A.. B..
-D.. Dl. D.. E.. E.. E.. B.. B..
-D.. E.. Ec. Ey4 Ey4 E.. B.. B..
-open Snow_Train 4 8 E window
-open Snow_Train 7 8 E window
-open Snow_Train 1 3 N window
-open Snow_Train 1 5 N window
+E.. En1 En1 E.. E.. E.. E.. E..
+E.. E.. E.. Ej. E.. E.. E.. Ev.
+Ai. A.. B.. B.. C.. Cv. D.. D..
+A.. Ai. B.. Bc. C.. C.. D.. Dc.
+A.. A.. Bc. B.. C.. C.. D.. Dc.
+F.. F.. F.. F.. G.. G.. G.. G7.
+F32 F32 Fu. F.. G.. G.. G7. G..
+F.. F.. F.. F.. G63 G63 G.. G..
+open Snow_Train 3 3 W door
+open Snow_Train 3 5 W door
+open Snow_Train 4 7 W door
+open Snow_Train 3 3 N door
+open Snow_Train 3 1 N window
+open Snow_Train 5 1 S window
+open Snow_Train 5 4 S window
+open Snow_Train 5 5 S window
 open Snow_Train 3 8 E window
-open Snow_Train 6 1 W window
-open Snow_Train 8 1 S window
-open Snow_Train 8 2 S window
-open Snow_Train 8 3 S window
-open Snow_Train 1 2 N window
-open Snow_Train 4 1 W window
-open Snow_Train 2 3 W door
-open Snow_Train 5 1 N door
-open Snow_Train 6 7 S door
-open Snow_Train 7 3 E door
-person P Pebble f scarf
-person G Ginger m glasses
-person T Tinsel m glasses
-person N Noel m hat,scarf
-person M Mrs_Claus f hat,glasses,scarf
-person S Santa m hat,scarf
-person J Juniper f
+open Snow_Train 5 7 S window
+person G Ginger m glasses,scarf
+person T Tinsel m hat
+person P Pebble f
+person V Vixen f
+person J Juniper f glasses,scarf
+person N Noel m hat
+person D Dasher m hat
 silent ? Mitten m
-clue P is not sees x
-clue G dist M 3
-clue G is beside q
-clue T others glasses 1
-clue T is in A|B
-clue N is line row g
-clue M notwith J
-clue S dir G 1 0
-clue S is front door
-clue J offset P -2 *
-clue J is in B|C
-clue * count 2 on y
-extra P is in A|E
-extra P is in E|F
-extra T is beside s
-extra N is line col c
-extra M is not sees c
-extra M is in A|C
-extra S is not sees q
-extra J is beside x
-solution P=1:8:5 G=1:3:2 T=1:5:6 N=1:1:3 M=1:4:4 S=1:7:7 J=1:6:8 ?=1:2:1
+barred animals VD A B C D off c n
+clue G is front window
+clue T with G
+clue T is not in D
+clue P is border
+clue V offset T 1 *
+clue J is on c
+clue J is not sees c
+clue N only beside j
+clue D is col 5
+extra G is line row 7
+extra G is not sees 6
+extra T is col 6
+extra P is in A
+extra V is row 8
+extra V is not sees u
+extra N is sees n
+extra D is in E
+solution G=1:6:7 T=1:7:6 P=1:5:1 V=1:8:8 J=1:4:4 N=1:2:3 D=1:1:5 ?=1:3:2
 ''',
   '''
 case christmas-expert-051
@@ -41780,73 +41897,73 @@ solution P=1:7:1 G=1:8:7 F=1:1:8 S=1:5:2 D=1:3:3 J=1:4:6 V=1:2:4 ?=1:6:5
 ''',
   '''
 case christmas-expert-062
-title The Wonderful Wreath in the Luggage Car
+title The Wonderful Wreath in the Platform
 setting snowtrain
 lost wreath
-area A Dining Car
-area B Second Class
-area C Sleeper
-area D Luggage Car
-area E Engine
-area F First Class
-kind t block table
-kind y sit seat pair table
+area A Engine
+area B Luggage Car
+area C First Class
+area D Sleeper
+area E Platform
+area F Shore
+area G Field
+kind i block control desk
+kind z block luggage rack
 kind c sit seat
 kind x sit bunk berth
+kind 9 block barrier
 kind l block suitcase
-kind z block luggage rack
-kind n sit mail sacks
-kind i block control desk
-kind q block control console
-kind h block clothes rack
+kind 2 block rock
+kind u sit log
+kind 7 sit hay bale
 grid Snow_Train 8 8
-D.. D.. Cl. C.. C.. Cx2 Cx2 C..
-D.. Dn3 Dn3 C.. C.. A.. At. A..
-Dz. D.. D.. B.. By1 By1 A.. A..
-D.. D.. B.. B.. B.. F.. A.. A..
-B.. Bc. B.. B.. F.. Fc. A.. At.
-Eq4 Eq4 Ei. E.. F.. F.. F.. F..
-E.. E.. Ec. E.. F.. F.. Fc. Fh5
-E.. E.. E.. E.. F.. F.. F.. Fh5
-open Snow_Train 4 8 E window
-open Snow_Train 5 1 W window
-open Snow_Train 1 3 N window
-open Snow_Train 1 6 N window
-open Snow_Train 1 1 N window
-open Snow_Train 1 1 W window
-open Snow_Train 8 1 S window
-open Snow_Train 8 3 S window
-open Snow_Train 6 8 E window
-open Snow_Train 8 7 S window
-open Snow_Train 1 3 W door
-open Snow_Train 4 7 W door
-person P Pebble f glasses,scarf
-person N Noel m
-person M Mrs_Claus f
-person S Santa m hat
-person G Ginger m scarf
-person J Juniper f
-person T Tinsel m scarf
+E.. E.. E92 E92 E92 E.. E.. El.
+E.. E.. El. E.. E.. E.. E.. E..
+A.. Ai. Bz. B.. C.. C.. Dx1 D..
+A.. Ai. B.. B.. Cc. Cc. Dx1 D..
+A.. A.. B.. Bz. C.. C.. D.. D..
+F.. F2. F.. F2. G.. G.. G.. G7.
+F.. F.. F.. F.. G.. G.. G.. G..
+Fu. F.. F.. F.. G.. G7. G.. G..
+open Snow_Train 5 3 W door
+open Snow_Train 3 5 W door
+open Snow_Train 5 7 W door
+open Snow_Train 3 6 N door
+open Snow_Train 4 1 W window
+open Snow_Train 5 2 S window
+open Snow_Train 3 4 N window
+open Snow_Train 5 6 S window
+open Snow_Train 3 8 E window
+open Snow_Train 5 8 S window
+person T Tinsel m
+person F Frosty m hat
+person V Vixen f scarf
+person N Noel m scarf
+person G Ginger m glasses,scarf
+person B Blitzen m glasses
+person P Pebble f
 silent ? Wreath m
-clue P is beside c
-clue N dir J 0 1
-clue N is line col c
-clue M is not sees z
-clue S dir N 0 -1
-clue G is in D|F
-clue G is row 7
-clue J is row 4
-clue T only on x
-clue * more C B
-clue * group f not border
-extra P is not border
-extra N is col 7
-extra M is not sees l
-extra M is not sees c
-extra S is in E|F
-extra G is line row c
-extra J is in D|E
-solution P=1:5:3 N=1:3:7 M=1:2:4 S=1:8:1 G=1:7:5 J=1:4:2 T=1:1:6 ?=1:6:8
+barred animals VB A B C D off c x
+barred outdoors F A B C D
+clue T dir F 1 0
+clue F is row 7
+clue V offset P * -1
+clue N is in C|F
+clue N is line row z
+clue G is on x
+clue G is areacorner
+clue B is not sees l
+clue P dist T 5
+clue P alonewith F
+extra T is not sees x
+extra T is not sees 9
+extra F is line col z
+extra V is not sees z
+extra V is not sees 7
+extra N is line col 9
+extra B is line row l
+extra P is not sees c
+solution T=1:8:6 F=1:7:4 V=1:2:2 N=1:5:5 G=1:3:7 B=1:1:1 P=1:6:3 ?=1:4:8
 ''',
   '''
 case christmas-expert-063
@@ -42663,70 +42780,82 @@ solution G=1:3:6 V=1:2:9 T=1:5:3 S=1:4:8 P=1:1:4 N=1:7:7 J=1:9:1 M=1:6:5 ?=1:8:2
 ''',
   '''
 case christmas-expert-074
-title The Enchanted Present in the Playground
-setting winterpark
+title The Enchanted Present in the Platform
+setting snowtrain
 lost present
-area A Playground
-area B Snowy Path
-area C Snowy Lawn
-area D Sledge Hill
-area E Frozen Pond
-area F Cafe
-kind g sit seesaw
-kind l sit long bench
-kind b block pine tree
-kind n sit bench
-kind f sit sledge
-kind e block ice hole
-kind y block corner cafe counter
-kind t block table
-kind c sit chair
-grid Winter_Park 9 9
-C.. C.. C.. C.. B.. B.. E.. E.. Ee.
-A.. C.. Cn. C.. C.. B.. B.. Ee. E..
-A.. A.. C.. C.. C.. Bb. Bl2 E.. E..
-A.. Ag1 C.. Cb. C.. C.. Bl2 B.. B..
-A.. Ag1 C.. C.. Cn. B.. Bl2 B.. B..
-Df. D.. Cb. F.. F.. Ft. F.. F.. F..
-D.. D.. F.. F.. F.. Fc. F.. F.. F..
-Df. D.. D.. D.. F.. F.. F.. Fy3 Fy3
-D.. D.. D.. D.. F.. F.. Fc. F.. Fy3
-open Winter_Park 6 9 N window
-open Winter_Park 6 9 E window
-open Winter_Park 9 9 E window
-open Winter_Park 5 8 S door
-open Winter_Park 7 2 E door
-person S Santa m
-person N Noel m hat
-person G Ginger m glasses
-person T Tinsel m hat,scarf
-person B Blitzen m
-person M Mrs_Claus f
+area A Engine
+area B Second Class
+area C Luggage Car
+area D First Class
+area E Platform
+area F Field
+area G Pine Wood
+kind i block control desk
+kind y sit seat pair table
+kind z block luggage rack
+kind v block sack
+kind c sit seat
+kind 9 block barrier
+kind a block trunk stack
+kind 8 block clock
+kind 6 block hedge
+kind 0 sit fallen tree
+kind m block pine tree
+kind u sit log
+grid Snow_Train 9 9
+F.. F64 F.. F.. G.. G.. G.. Gu. Gu.
+F.. F64 F.. F.. Gm. G.. G.. G.. Gm.
+F.. F.. F.. F.. G.. G.. G.. G.. G..
+F05 F05 F05 F.. G.. G.. G06 G06 G06
+A.. A.. B.. Bz. B.. Cv. Cv. D.. D..
+A.. Ai. B.. B.. B.. C.. C.. D.. D..
+Ai. A.. By1 By1 B.. C.. C.. Dc. Dc.
+Ea3 Ea3 E.. E.. E.. E.. E.. E.. E..
+E92 E92 E92 E8. E.. E.. E.. E.. E..
+open Snow_Train 5 3 W door
+open Snow_Train 7 6 W door
+open Snow_Train 6 8 W door
+open Snow_Train 7 7 S door
+open Snow_Train 5 1 W window
+open Snow_Train 7 1 S window
+open Snow_Train 5 4 N window
+open Snow_Train 7 4 S window
+open Snow_Train 5 6 N window
+open Snow_Train 5 9 N window
+open Snow_Train 6 9 E window
+person N Noel m
+person D Dasher m hat
+person C Comet m
+person F Frosty m hat,scarf
 person P Pebble f hat
-person C Comet m hat,scarf
+person T Tinsel m glasses
+person B Blitzen m
+person J Juniper f
 silent ? Present m
-barred animals BC F off g l n f c
-clue S dist B 9
-clue N is row 4
-clue G is sees f
-clue G is col 4
-clue T is line col l
-clue B is beside f
-clue M dir C -1 1
-clue M is line row g
-clue P alonewith N
-clue C is corner
-clue * group f not border
-extra S is in E
-extra N is in B|D
-extra N is line row l
-extra T is in B|F
-extra T is not sees l
-extra B is col 2
-extra M is in C|D
-extra P is in B|E
-extra P only beside b
-solution S=1:3:8 N=1:4:9 G=1:8:4 T=1:7:7 B=1:6:2 M=1:5:5 P=1:2:6 C=1:9:1 ?=1:1:3
+barred animals DCB A B C D off y c
+barred outdoors F A B C D
+clue N diag C
+clue N is in A|F
+clue D dist J 6
+clue C is sees 0
+clue C is in B|G
+clue C is not sees v
+clue F is line col 0
+clue P is row 5
+clue P is not sees y
+clue T only beside i
+clue B dir J 1 0
+clue J is line col m
+clue J only beside m
+extra N is not sees i
+extra D is sees a
+extra D is not sees 9
+extra F is line col a
+extra P is in A|B
+extra T is not sees z
+extra B is row 9
+extra J is line col c
+solution N=1:4:4 D=1:8:8 C=1:1:7 F=1:2:1 P=1:5:5 T=1:7:2 B=1:9:6 J=1:3:9 ?=1:6:3
 ''',
   '''
 case christmas-expert-075
@@ -43546,74 +43675,82 @@ solution B=1:4:7 S=1:6:5 M=1:5:4 T=1:1:1 J=1:9:3 C=1:2:8 P=1:3:2 D=1:7:9 ?=1:8:6
 ''',
   '''
 case christmas-expert-086
-title The Wonderful Mitten in the Snowy Lawn
-setting winterpark
+title The Wonderful Mitten in the Engine
+setting snowtrain
 lost mitten
-area A Snowy Lawn
-area B Sledge Hill
-area C Frozen Pond
-area D Playground
-area E Snowy Path
-area F Cafe
-kind h block hedge
-kind b block pine tree
-kind f sit sledge
-kind q block reeds
-kind m block snow bank
-kind e block ice hole
-kind w sit swing
-kind n sit bench
-kind t block table
-kind c sit chair
-grid Winter_Park 9 9
-E.. Eb. B.. B.. B.. C.. C.. C.. C..
-Fc. Ft. B.. B.. B.. C.. Ce. C.. Cm4
-F.. A.. B.. Bf. Bf. C.. C.. C.. Cm4
-A.. A.. A.. A.. B.. C.. C.. C.. C..
-A.. A.. A.. C.. C.. C.. C.. C.. C..
-A.. A.. Ab. C.. C.. C.. Cq3 Cq3 C..
-Ah1 Ah1 A.. C.. C.. C.. Cq3 D.. Dn.
-A.. A.. A.. Cq5 Cq5 D.. D.. Dw. D..
-A.. Ah2 Ah2 Cq5 C.. D.. Dw. D.. D..
-open Winter_Park 2 2 E window
-open Winter_Park 3 1 E window
-open Winter_Park 1 2 S door
-person T Tinsel m glasses
-person G Ginger m hat,scarf
-person S Santa m hat,glasses,scarf
-person V Vixen f hat,scarf
-person M Mrs_Claus f glasses
-person J Juniper f glasses
-person F Frosty m hat,glasses
-person D Dasher m glasses
+area A Engine
+area B Luggage Car
+area C First Class
+area D Sleeper
+area E Platform
+area F Pine Wood
+area G Shore
+kind i block control desk
+kind z block luggage rack
+kind y sit seat pair table
+kind x sit bunk berth
+kind 9 block barrier
+kind l block suitcase
+kind m block pine tree
+kind 3 block big rock
+kind o block snow pile
+kind 2 block rock
+kind 0 sit fallen tree
+grid Snow_Train 9 9
+E.. E.. E.. E93 E93 E93 E.. E.. E..
+El. E.. E.. E.. E.. E.. E.. E.. E..
+Ai. A.. B.. B.. B.. C.. C.. D.. D..
+A.. A.. B.. Bz. B.. C.. Cy1 D.. D..
+A.. Ai. Bz. B.. B.. C.. Cy1 Dx2 Dx2
+F.. F.. F.. F.. G.. G05 G.. G.. G..
+Fo. F.. Fo. F34 G.. G05 G.. G.. G2.
+Fm. F.. F.. F34 G.. G05 G.. G.. G..
+F.. F.. F.. F.. G.. G.. G.. G.. G..
+open Snow_Train 4 3 W door
+open Snow_Train 4 6 W door
+open Snow_Train 3 8 W door
+open Snow_Train 3 3 N door
+open Snow_Train 3 1 W window
+open Snow_Train 4 1 W window
+open Snow_Train 5 3 S window
+open Snow_Train 5 5 S window
+open Snow_Train 5 7 S window
+open Snow_Train 3 9 E window
+open Snow_Train 5 9 S window
+person M Mrs_Claus f scarf
+person S Santa m
+person F Frosty m hat
+person D Dasher m hat
+person J Juniper f hat,scarf
+person B Blitzen m
+person P Pebble f hat
+person G Ginger m glasses
 silent ? Mitten m
-barred animals VD F off f w n c
-barred outdoors F F
-clue T offset D -1 *
-clue T is beside q
-clue G dir M -1 0
-clue G is border
-clue S is line row b
-clue S is line col h
-clue V is not sees e
-clue V is not sees m
-clue M dist F 6
-clue M is in A|B
-clue J is in A|D
-clue F is line col e
-clue D others m 1
-clue D is col 4
-clue * count 0 on c
-extra T is row 5
-extra G is not sees q
-extra S is in B|E
-extra V is not sees b
-extra M is not sees f
-extra J is line row h
-extra J is in B|D
-extra F is line row q
-extra D is in C|F
-solution T=1:5:8 G=1:3:1 S=1:1:3 V=1:4:6 M=1:8:2 J=1:7:9 F=1:9:7 D=1:6:4 ?=1:2:5
+barred animals DB A B C D off y x
+barred outdoors F A B C D
+clue M is not sees 2
+clue S is line row m
+clue F is sees l
+clue D is line col i
+clue D others hat 1
+clue J is row 4
+clue B offset S * -3
+clue B is front window
+clue P is not beside z
+clue G dir J 0 1
+clue G others m 2
+clue G is beside 0
+clue * group scarf border
+extra M is sees 0
+extra S is not sees y
+extra S is in D|G
+extra F is not sees z
+extra F is not sees 9
+extra J is in A|G
+extra B is in C|G
+extra P is line row i
+extra P is not sees x
+solution M=1:9:6 S=1:8:8 F=1:2:9 D=1:1:2 J=1:4:1 B=1:6:5 P=1:3:3 G=1:7:7 ?=1:5:4
 ''',
   '''
 case christmas-expert-087
@@ -44467,73 +44604,79 @@ solution P=1:3:5 S=1:4:7 J=1:2:4 M=1:5:6 F=1:8:9 C=1:9:1 G=1:6:8 D=1:7:2 ?=1:1:3
 ''',
   '''
 case christmas-expert-098
-title The Moonlit Stocking in the Cafe
-setting winterpark
+title The Moonlit Stocking in the Platform
+setting snowtrain
 lost stocking
-area A Playground
-area B Frozen Pond
-area C Sledge Hill
-area D Snowy Path
-area E Cafe
-area F Snowy Lawn
-kind g sit seesaw
-kind q block reeds
-kind f sit sledge
-kind h block hedge
-kind p block lantern
-kind t block table
-kind c sit chair
-kind o block long table
-kind a block fence
-kind d block snow pile
-grid Winter_Park 9 9
-C.. Cf. A.. A.. A.. Ag1 Ag1 F.. F..
-C.. C.. A.. A.. F.. Fd. Fa5 Fa5 Fa5
-Cf. C.. F.. A.. F.. F.. F.. F.. F..
-E.. F.. F.. Fd. F.. F.. F.. D.. Dp.
-E.. E.. E.. B.. F.. B.. B.. D.. D..
-E.. E.. E.. Bq2 Bq2 Bf. B.. Dh3 D..
-Eo4 Eo4 Ec. Bq2 D.. D.. D.. Dh3 D..
-E.. E.. Ec. B.. B.. B.. D.. D.. B..
-E.. E.. Et. B.. B.. Bf. B.. B.. B..
-open Winter_Park 4 1 N window
-open Winter_Park 7 1 W window
-open Winter_Park 8 3 E window
-open Winter_Park 5 3 N door
-open Winter_Park 9 4 W door
-person B Blitzen m
-person N Noel m glasses
-person J Juniper f hat
+area A Engine
+area B Dining Car
+area C First Class
+area D Luggage Car
+area E Platform
+area F Field
+area G Shore
+kind i block control desk
+kind g block long table
+kind c sit seat
+kind v block sack
+kind j block lantern
+kind n sit mail sacks
+kind 6 block hedge
+kind m block pine tree
+kind 3 block big rock
+kind 4 block snow bank
+kind u sit log
+grid Snow_Train 9 9
+E.. E.. E.. Ev. En2 E.. E.. E.. E..
+E.. E.. E.. E.. En2 Ej. E.. E.. Ej.
+A.. A.. B.. B.. Bg1 C.. C.. D.. Dv.
+A.. A.. B.. B.. Bg1 C.. Cc. D.. D..
+Ai. A.. B.. B.. B.. C.. C.. D.. D..
+F.. F.. F.. F.. G.. G.. G.. G.. Gu.
+F63 F.. Fm. F.. G.. G.. G.. G.. G46
+F63 F.. F64 F.. G.. G.. G35 Gu. G46
+F.. F.. F64 F.. G.. G.. G35 G.. G..
+open Snow_Train 4 3 W door
+open Snow_Train 5 6 W door
+open Snow_Train 3 8 W door
+open Snow_Train 3 3 N door
+open Snow_Train 3 2 N window
+open Snow_Train 5 1 W window
+open Snow_Train 3 5 N window
+open Snow_Train 5 5 S window
+open Snow_Train 5 7 S window
+open Snow_Train 3 8 N window
+open Snow_Train 5 9 S window
+person P Pebble f hat
+person F Frosty m glasses
+person J Juniper f glasses
 person G Ginger m scarf
-person C Comet m hat
-person P Pebble f scarf
-person D Dasher m hat,glasses,scarf
-person S Santa m hat
+person D Dasher m glasses
+person C Comet m
+person B Blitzen m hat
+person T Tinsel m hat
 silent ? Stocking m
-barred animals BCD E off g f c
-clue B offset D -1 *
-clue N with G
-clue N is not sees a
-clue J is on f
-clue G offset D * 1
-clue G is beside d
-clue C notwith J
-clue C is row 9
-clue P others f 0
-clue D alonewith B
-clue S is in A|C
-extra B is in D|F
-extra B is in B|D
-extra N is in E|F
-extra J is not sees o
-extra J is not sees q
-extra G is not sees c
-extra C is not sees t
-extra P is col 1
-extra P is beside o
-extra D is line row o
-extra S is col 4
-solution B=1:6:9 N=1:4:3 J=1:1:2 G=1:3:6 C=1:9:8 P=1:8:1 D=1:7:5 S=1:2:4 ?=1:5:7
+barred animals DCB A B C D off c n
+barred outdoors F A B C D
+clue P is line col 4
+clue F is border
+clue J others scarf 1
+clue J is areacorner
+clue G is row 5
+clue D offset G * -1
+clue D is not sees 3
+clue C dist F 9
+clue C is not sees 4
+clue C is not sees 6
+clue B is row 1
+clue T is in B
+extra P is beside 4
+extra F is not sees u
+extra J is not sees n
+extra G is in C|G
+extra B is not sees v
+extra B is not sees j
+extra T only beside g
+solution P=1:6:9 F=1:9:1 J=1:3:7 G=1:5:6 D=1:7:5 C=1:2:3 B=1:1:8 T=1:4:4 ?=1:8:2
 ''',
   '''
 case christmas-expert-099
@@ -45379,75 +45522,81 @@ solution S=1:8:9 B=1:6:3 T=1:4:5 C=1:3:1 J=1:7:7 D=1:5:4 V=1:9:2 N=1:1:8 ?=1:2:6
 ''',
   '''
 case christmas-expert-110
-title The Wonderful Toy Drum in the Cafe
-setting winterpark
+title The Wonderful Toy Drum in the Field
+setting snowtrain
 lost toy_drum
-area A Snowy Path
-area B Frozen Pond
-area C Cafe
-area D Playground
-area E Snowy Lawn
-area F Sledge Hill
-kind b block pine tree
-kind h block hedge
-kind e block ice hole
-kind k block counter
-kind c sit chair
-kind y block corner cafe counter
-kind w sit swing
-kind l sit long bench
-kind n sit bench
-kind f sit sledge
-grid Winter_Park 9 9
-A.. A.. A.. B.. E.. E.. E.. E.. E..
-A.. A.. A.. Be. B.. E.. E.. E.. E..
-A.. A.. Ab. B.. Be. E.. En. E.. Eb.
-A.. A.. Ab. B.. El5 El5 El5 Eb. E..
-A.. A.. C.. Ck2 Ck2 C.. C.. C.. E..
-A.. Ah1 Ah1 C.. C.. C.. C.. Cc. F..
-A.. A.. C.. C.. C.. C.. C.. F.. F..
-C.. C.. Ck3 Ck3 C.. C.. Cy4 Ff. Dw.
-Cc. C.. C.. C.. C.. Cy4 Cy4 D.. D..
-open Winter_Park 5 8 E window
-open Winter_Park 8 1 W window
-open Winter_Park 8 2 N window
-open Winter_Park 5 2 E door
-open Winter_Park 4 4 S door
-open Winter_Park 9 7 E door
-person M Mrs_Claus f hat
-person F Frosty m hat
-person J Juniper f scarf
-person P Pebble f hat
-person C Comet m hat,glasses
-person G Ginger m glasses
-person T Tinsel m
-person D Dasher m hat
+area A Engine
+area B First Class
+area C Dining Car
+area D Sleeper
+area E Platform
+area F Field
+area G Shore
+kind i block control desk
+kind c sit seat
+kind y sit seat pair table
+kind t block table
+kind x sit bunk berth
+kind j block lantern
+kind a block trunk stack
+kind 7 sit hay bale
+kind 4 block snow bank
+kind m block pine tree
+kind 2 block rock
+kind o block snow pile
+grid Snow_Train 9 9
+Ej. E.. E.. Ej. Ea4 Ea4 E.. E.. E..
+E.. Ea3 Ea3 E.. E.. E.. E.. E.. E..
+A.. A.. B.. B.. B.. Ct. C.. D.. D..
+Ai. A.. Bc. B.. B.. C.. C.. D.. D..
+A.. A.. By1 By1 B.. C.. C.. Dx2 Dx2
+F.. F.. F7. F.. G.. G2. G.. G.. G..
+F.. F.. F7. F45 G.. G.. G.. G.. Go.
+F.. F.. Fm. F45 G.. G.. Go. G.. G..
+F.. F.. F.. F.. G2. G.. G.. G.. G..
+open Snow_Train 3 3 W door
+open Snow_Train 4 6 W door
+open Snow_Train 4 8 W door
+open Snow_Train 3 4 N door
+open Snow_Train 3 2 N window
+open Snow_Train 5 1 W window
+open Snow_Train 3 3 N window
+open Snow_Train 5 5 S window
+open Snow_Train 5 6 S window
+open Snow_Train 4 9 E window
+open Snow_Train 5 8 S window
+person T Tinsel m glasses
+person B Blitzen m glasses
+person M Mrs_Claus f glasses
+person C Comet m hat
+person F Frosty m scarf
+person J Juniper f glasses
+person S Santa m hat,scarf
+person V Vixen f glasses
 silent ? Toy_drum m
-barred animals CD C off c w l n f
-barred outdoors F C
-clue M with P
-clue M is not sees c
-clue F dist C 10
-clue J is line col y
-clue J only beside y
-clue P is not sees e
-clue C dir G 0 -1
-clue C is in E
-clue G is not border
-clue T is sees k
-clue T is row 6
-clue D is row 2
-clue D is not sees h
-clue * count 1 on w
-extra M is line col b
-extra F is in D|E
-extra F is not sees n
-extra P is in A|C
-extra P is line col e
-extra C is not sees b
-extra G is beside b
-extra D is not sees l
-solution M=1:5:3 F=1:8:9 J=1:7:7 P=1:9:4 C=1:1:6 G=1:3:8 T=1:6:5 D=1:2:1 ?=1:4:2
+barred animals BCV A B C D off c y x
+barred outdoors F A B C D
+clue T is not sees t
+clue B is not beside 2
+clue M is front door
+clue C notwith M
+clue F offset B -1 *
+clue F is line row o
+clue J is col 1
+clue S only beside j
+clue V offset T * -2
+clue V alonewith B C
+clue V only beside o
+extra T is in D|E
+extra B is in G
+extra B is not sees o
+extra M is in B|F
+extra M is line row t
+extra C is in B|G
+extra F is sees m
+extra J only beside i
+extra S is line row j
+solution T=1:4:9 B=1:9:8 M=1:3:4 C=1:6:5 F=1:8:2 J=1:5:1 S=1:1:3 V=1:7:7 ?=1:2:6
 ''',
   '''
 case christmas-expert-111
@@ -46095,58 +46244,59 @@ solution D=1:2:5 P=1:6:1 S=1:7:4 G=1:4:3 C=1:5:7 B=1:1:6 ?=1:3:2
 ''',
   '''
 case christmas-expert-122
-title The Magic Mitten in the Sleeper
+title The Magic Mitten in the Platform
 setting snowtrain
 lost mitten
 rule liar
-area A Dining Car
-area B First Class
-area C Second Class
-area D Engine
-area E Luggage Car
-area F Sleeper
-kind g block long table
-kind y sit seat pair table
-kind c sit seat
+area A Engine
+area B Dining Car
+area C Luggage Car
+area D Platform
+area E Field
+area F Pine Wood
 kind i block control desk
-kind l block suitcase
-kind x sit bunk berth
+kind r block dining table
+kind v block sack
+kind j block lantern
+kind 7 sit hay bale
+kind m block pine tree
+kind 3 block big rock
 grid Snow_Train 7 7
-A.. A.. A.. Bc. D.. Di. D..
-A.. A.. A.. B.. D.. E.. E..
-A.. A.. A.. B.. E.. El. F..
-A.. Ag3 Ay2 A.. Cy4 E.. F..
-A.. Ag3 Ay2 A.. Cy4 F.. F..
-A.. A.. Ag1 Ag1 C.. Fx5 Fx5
-C.. C.. C.. C.. C.. F.. F..
-open Snow_Train 1 2 N window
-open Snow_Train 3 1 W window
-open Snow_Train 5 1 W window
-open Snow_Train 1 4 N window
-open Snow_Train 7 2 S window
-open Snow_Train 7 3 S window
-open Snow_Train 1 7 E window
-open Snow_Train 2 7 E window
-open Snow_Train 6 7 E window
-open Snow_Train 7 6 S window
-person J Juniper f
-person T Tinsel m
-person S Santa m
-person M Mrs_Claus f
-person N Noel m
+E.. E.. E.. F.. F.. Fm. F..
+E.. E.. E7. F31 F31 F.. F..
+E.. E.. E7. F.. F.. F.. F..
+Ai. A.. B.. B.. B.. C.. C..
+A.. A.. B.. B.. B.. Cv. C..
+A.. Ai. B.. Br. Br. C.. Cv.
+D.. D.. D.. D.. D.. D.. Dj.
+open Snow_Train 5 3 W door
+open Snow_Train 4 6 W door
+open Snow_Train 6 3 S door
+open Snow_Train 4 1 N window
+open Snow_Train 6 1 S window
+open Snow_Train 4 4 N window
+open Snow_Train 6 5 S window
+open Snow_Train 4 6 N window
+open Snow_Train 4 7 E window
 person G Ginger m
+person B Blitzen m
+person N Noel m
+person P Pebble f
+person C Comet m
+person J Juniper f
 silent ? Mitten m
-clue J dir S 1 -1
-clue J is row 5
-clue T dir N 0 -1
-clue T is in C|F
-clue S is col 2
-clue M is in A|C
-clue M is front window
-clue N is in B
-clue N is line row i
-clue G others any 2
-solution J=1:5:1 T=1:6:6 S=1:3:2 M=1:7:3 N=1:1:7 G=1:4:4 ?=1:2:5
+barred animals BC A B C
+clue G is beside r
+clue G is not sees r
+clue B only beside m
+clue N only beside v
+clue N is not sees m
+clue P is row 6
+clue P dir G 0 1
+clue C is border
+clue J is in B|C
+clue J offset C 2 *
+solution G=1:7:2 B=1:1:5 N=1:5:7 P=1:6:3 C=1:2:1 J=1:4:4 ?=1:3:6
 ''',
   '''
 case christmas-expert-123
@@ -46781,53 +46931,57 @@ title The Cosy Stocking in the Luggage Car
 setting snowtrain
 lost stocking
 rule liar
-area A Second Class
-area B First Class
-area C Dining Car
-area D Engine
-area E Sleeper
-area F Luggage Car
-kind c sit seat
-kind g block long table
+area A Engine
+area B Luggage Car
+area C Second Class
+area D Platform
+area E Field
+area F Shore
 kind i block control desk
-kind q block control console
-kind x sit bunk berth
-kind l block suitcase
+kind z block luggage rack
+kind c sit seat
+kind j block lantern
+kind 6 block hedge
+kind m block pine tree
+kind 2 block rock
+kind 4 block snow bank
 grid Snow_Train 7 7
-D.. D.. D.. C.. C.. Cg1 B..
-D.. Dq2 Dq2 C.. C.. Cg1 Bc.
-D.. Di. D.. D.. C.. E.. E..
-F.. D.. D.. D.. C.. E.. El.
-F.. D.. D.. Di. A.. E.. E..
-F.. F.. Dq3 Dq3 Ac. Ex4 Ex4
-F.. F.. F.. Fl. Fl. E.. E..
-open Snow_Train 1 7 E window
-open Snow_Train 1 5 N window
-open Snow_Train 1 1 N window
-open Snow_Train 1 2 N window
-open Snow_Train 5 7 E window
-open Snow_Train 7 7 S window
+E.. E.. E.. F.. F.. F42 F..
+Em. E.. E61 F2. F.. F42 F..
+E.. E.. E61 F.. F.. F.. F..
+A.. Ai. Bz. B.. B.. Cc. C..
+Ai. A.. B.. B.. B.. C.. C..
+A.. A.. B.. B.. Bz. Cc. C..
+Dj. D.. D.. D.. D.. D.. Dj.
+open Snow_Train 5 3 W door
+open Snow_Train 5 6 W door
+open Snow_Train 6 4 S door
+open Snow_Train 4 2 N window
 open Snow_Train 6 1 W window
-open Snow_Train 7 1 S window
-open Snow_Train 7 3 S window
-person N Noel m
+open Snow_Train 4 3 N window
+open Snow_Train 6 3 S window
+open Snow_Train 4 7 E window
+open Snow_Train 6 6 S window
 person S Santa m
+person B Blitzen m
+person F Frosty m
 person T Tinsel m
-person P Pebble f
 person J Juniper f
 person M Mrs_Claus f
 silent ? Stocking m
-clue N is line col i
-clue N is line row l
-clue S offset P 2 *
-clue S is row 7
-clue S is beside l
-clue T is beside g
-clue P dist J 4
-clue J is in F
-clue J is areacorner
-clue M is col 2
-solution N=1:4:4 S=1:7:3 T=1:1:5 P=1:5:6 J=1:2:7 M=1:6:2 ?=1:3:1
+barred animals B A B C off c
+barred outdoors F A B C
+clue S is beside 4
+clue S is row 1
+clue B offset M * -3
+clue F only beside 4
+clue F is sees 2
+clue T is line row i
+clue T is line col 4
+clue J is in B|F
+clue J is sees i
+clue M is line row j
+solution S=1:1:2 B=1:3:1 F=1:2:5 T=1:4:6 J=1:5:3 M=1:7:4 ?=1:6:7
 ''',
   '''
 case christmas-expert-135
@@ -47466,63 +47620,57 @@ title The Magic Toy Drum in the Dining Car
 setting snowtrain
 lost toy_drum
 rule liar
-area A Second Class
-area B Sleeper
+area A Engine
+area B Luggage Car
 area C Dining Car
-area D Luggage Car
-area E Engine
-area F First Class
-kind c sit seat
-kind x sit bunk berth
-kind g block long table
-kind f block serving trolley
-kind l block suitcase
+area D Platform
+area E Pine Wood
+area F Shore
 kind i block control desk
-kind y sit seat pair table
-kind z block luggage rack
-kind t block table
+kind v block sack
+kind r block dining table
+kind j block lantern
+kind m block pine tree
+kind 4 block snow bank
+kind 2 block rock
+kind 3 block big rock
 grid Snow_Train 7 7
-Bx1 Bx1 B.. B.. F.. F.. F..
-B.. B.. B.. F.. F.. Fz. F..
-B.. D.. D.. F.. F.. F.. F..
-C.. Dl. D.. Ft. Fz. Fy3 F..
-C.. C.. Cf. F.. F.. Fy3 F..
-C.. Cg2 Ei. E.. A.. F.. F..
-C.. Cg2 E.. E.. A.. Ac. A..
-open Snow_Train 7 5 S window
-open Snow_Train 1 1 N window
-open Snow_Train 2 1 W window
+Dj. D.. D.. D.. D.. D.. Dj.
+Ai. A.. B.. B.. B.. Cr. Cr.
+A.. A.. Bv. B.. B.. C.. C..
+A.. A.. B.. B.. Bv. C.. C..
+E.. E41 E.. F32 F32 F.. F..
+E.. E41 Em. F.. F.. F2. F..
+E.. E.. E.. F.. F.. F.. F..
+open Snow_Train 4 3 W door
+open Snow_Train 3 6 W door
+open Snow_Train 2 5 N door
+open Snow_Train 3 1 W window
 open Snow_Train 4 1 W window
-open Snow_Train 6 1 W window
-open Snow_Train 7 3 S window
-open Snow_Train 1 7 N window
-open Snow_Train 2 7 E window
+open Snow_Train 2 4 N window
+open Snow_Train 4 3 S window
 open Snow_Train 3 7 E window
-open Snow_Train 1 4 S door
-open Snow_Train 5 3 N door
-open Snow_Train 5 3 E door
-open Snow_Train 7 2 E door
-open Snow_Train 6 4 N door
-open Snow_Train 6 5 N door
-open Snow_Train 6 5 W door
+open Snow_Train 4 7 E window
+person D Dasher m
+person C Comet m
+person B Blitzen m
 person S Santa m
-person M Mrs_Claus f
-person P Pebble f
-person T Tinsel m
 person J Juniper f
-person G Ginger m
+person N Noel m
 silent ? Toy_drum m
-clue S is sees i
-clue M is col 1
-clue P only beside c
-clue T is beside c
-clue T is beside y
-clue T is not border
-clue J is line col i
-clue J others any 1
-clue G is sees g
-clue * group f border
-solution S=1:6:4 M=1:2:1 P=1:7:5 T=1:3:6 J=1:1:3 G=1:5:2 ?=1:4:7
+barred animals DCB A B C
+clue D dist C 7
+clue D is col 6
+clue D alone
+clue C is not in A
+clue B is line row m
+clue S dist N 3
+clue S is beside v
+clue J is in B|D
+clue J is front window
+clue N is beside j
+clue N is line col 4
+solution D=1:1:6 C=1:7:5 B=1:6:1 S=1:3:4 J=1:4:3 N=1:2:2 ?=1:5:7
 ''',
   '''
 case christmas-expert-147
@@ -48165,75 +48313,76 @@ solution J=1:4:4 F=1:8:5 D=1:5:2 G=1:7:8 T=1:3:1 M=1:6:6 S=1:2:7 ?=1:1:3
 ''',
   '''
 case christmas-expert-158
-title The Last Sleigh Bell in the Second Class
+title The Last Sleigh Bell in the Field
 setting snowtrain
 lost bell
 rule notouch
-area A Luggage Car
-area B Sleeper
-area C First Class
-area D Dining Car
-area E Engine
-area F Second Class
-kind v block sack
-kind a block trunk stack
-kind x sit bunk berth
-kind z block luggage rack
-kind l block suitcase
-kind c sit seat
-kind r block dining table
-kind b block bar counter
+area A Engine
+area B Second Class
+area C Luggage Car
+area D First Class
+area E Platform
+area F Pine Wood
+area G Field
 kind i block control desk
+kind c sit seat
+kind z block luggage rack
+kind j block lantern
+kind n sit mail sacks
+kind l block suitcase
+kind m block pine tree
+kind 3 block big rock
+kind 6 block hedge
 grid Snow_Train 8 8
-Cc. C.. E.. E.. E.. Bx3 B.. B..
-F.. Fc. Ei. E.. B.. Bx3 B.. B..
-F.. F.. E.. B.. B.. B.. Bz. Bz.
-A.. A.. Ei. A.. Bx2 Bx2 B.. Bl.
-A.. Aa1 A.. A.. A.. B.. B.. B..
-A.. Aa1 A.. A.. Dc. B.. B.. B..
-Av. D.. D.. D.. Db4 Db4 B.. B..
-D.. D.. D.. Dr. D.. D.. D.. D..
-open Snow_Train 4 1 W window
-open Snow_Train 1 8 N window
-open Snow_Train 2 8 E window
-open Snow_Train 5 8 E window
-open Snow_Train 1 2 N window
-open Snow_Train 8 1 S window
-open Snow_Train 8 1 W window
-open Snow_Train 8 8 S window
-open Snow_Train 1 5 N window
-open Snow_Train 2 1 W window
-open Snow_Train 1 2 S door
+E.. El. E.. E.. En1 Ej. E.. E..
+E.. E.. E.. Ej. En1 E.. E.. E..
+A.. A.. B.. B.. C.. C.. D.. Dc.
+A.. A.. B.. B.. Cz. C.. D.. D..
+Ai. Ai. Bc. B.. C.. Cz. Dc. D..
+F.. F.. F.. F.. G.. G.. G.. G..
+F32 F.. Fm. F.. G.. G.. G.. G..
+F32 F.. Fm. F.. G63 G63 G.. G..
 open Snow_Train 3 3 W door
-open Snow_Train 4 4 W door
-open Snow_Train 5 5 E door
-open Snow_Train 6 3 S door
-person S Santa m
-person M Mrs_Claus f
+open Snow_Train 5 5 W door
+open Snow_Train 4 7 W door
+open Snow_Train 3 3 N door
+open Snow_Train 3 2 N window
+open Snow_Train 5 1 S window
+open Snow_Train 3 4 N window
+open Snow_Train 5 6 S window
+open Snow_Train 3 8 N window
+open Snow_Train 5 8 E window
+person G Ginger m
+person B Blitzen m
+person D Dasher m
+person F Frosty m
+person V Vixen f
 person N Noel m
 person T Tinsel m
-person G Ginger m
-person P Pebble f
-person J Juniper f
 silent ? Bell m
-clue S is line col x
-clue S is in E|F
-clue M is beside z
-clue N only beside a
-clue T is line col i
-clue G is sees c
-clue P is in D
-clue J is front window
-clue J is not beside z
-extra M is line row c
-extra N is line col v
-extra T is not sees i
-extra T is in D|E
-extra G is in D|F
-extra P is row 8
-extra P is beside b
-extra J is in A|B
-solution S=1:1:5 M=1:2:7 N=1:6:1 T=1:7:3 G=1:3:2 P=1:8:6 J=1:5:8 ?=1:4:4
+barred animals BDV A B C D off c n
+barred outdoors F A B C D
+clue G is line col j
+clue B is sees i
+clue D diag T
+clue D is in E
+clue F offset N -1 *
+clue F is col 5
+clue V dir D 1 0
+clue N is not in B
+clue T others m 1
+extra G is in B|G
+extra G is not sees 6
+extra B is areacorner
+extra D is sees l
+extra F is sees j
+extra V is beside 6
+extra V is row 7
+extra N is in A|D
+extra N is not sees z
+extra T is in B|D
+extra T is in D|G
+solution G=1:4:4 B=1:6:1 D=1:1:3 F=1:2:5 V=1:7:6 N=1:3:8 T=1:5:7 ?=1:8:2
 ''',
   '''
 case christmas-expert-159
@@ -49022,79 +49171,70 @@ solution D=1:3:8 J=1:4:6 N=1:1:4 G=1:2:1 M=1:5:2 S=1:8:3 T=1:7:5 ?=1:6:7
 ''',
   '''
 case christmas-expert-170
-title The Snowy Snow Globe in the First Class
+title The Festive Snow Globe in the Pine Wood
 setting snowtrain
 lost snow_globe
 rule notouch
-area A Luggage Car
-area B Dining Car
-area C Sleeper
-area D Second Class
-area E First Class
-area F Engine
-kind l block suitcase
-kind g block long table
-kind c sit seat
-kind r block dining table
-kind t block table
-kind x sit bunk berth
-kind z block luggage rack
-kind s block fir tree
+area A Engine
+area B First Class
+area C Second Class
+area D Dining Car
+area E Platform
+area F Pine Wood
+area G Shore
 kind i block control desk
+kind c sit seat
+kind t block table
+kind 9 block barrier
+kind m block pine tree
+kind o block snow pile
+kind 3 block big rock
 grid Snow_Train 8 8
-B.. B.. Br. C.. C.. C.. C.. C..
-B.. B.. B.. C.. C.. Cz. C.. Cx2
-Bc. Bg1 B.. C.. C.. C.. C.. Cx2
-B.. Bg1 Br. B.. B.. C.. C.. Cz.
-B.. B.. Bt. B.. B.. Es. Dc. D..
-B.. B.. B.. B.. B.. E.. E.. D..
-B.. F.. Fi. A.. E.. E.. Ec. D..
-F.. F.. F.. A.. A.. Al. Al. A..
-open Snow_Train 8 6 S window
-open Snow_Train 8 8 S window
-open Snow_Train 1 1 W window
-open Snow_Train 1 2 N window
-open Snow_Train 6 1 W window
-open Snow_Train 1 4 N window
-open Snow_Train 1 8 N window
-open Snow_Train 2 8 E window
-open Snow_Train 6 8 E window
-open Snow_Train 8 1 S window
-open Snow_Train 4 6 S door
-open Snow_Train 4 8 S door
-open Snow_Train 7 1 E door
-open Snow_Train 7 4 N door
-open Snow_Train 8 4 W door
+F.. F.. Fo. Fo. G.. G.. G.. Go.
+F.. F.. F.. Fm. G.. G32 G.. G..
+F.. F.. F.. Fm. G.. G32 G.. G..
+A.. A.. B.. Bc. C.. C.. D.. Dt.
+A.. A.. B.. B.. C.. C.. D.. D..
+A.. Ai. Bc. B.. C.. Cc. Dt. D..
+E.. E.. E.. E.. E.. E91 E91 E91
+E.. E.. E.. E.. E.. E.. E.. E..
+open Snow_Train 5 3 W door
+open Snow_Train 6 5 W door
+open Snow_Train 4 7 W door
+open Snow_Train 6 4 S door
+open Snow_Train 4 2 N window
+open Snow_Train 5 1 W window
+open Snow_Train 6 3 S window
+open Snow_Train 4 5 N window
+open Snow_Train 4 8 E window
+open Snow_Train 6 7 S window
+person F Frosty m
+person C Comet m
 person N Noel m
-person M Mrs_Claus f
-person G Ginger m
-person T Tinsel m
+person V Vixen f
 person P Pebble f
-person S Santa m
 person J Juniper f
+person S Santa m
 silent ? Snow_globe m
-clue N is not in A
-clue M others f 2
-clue M is row 5
-clue G dir T -1 0
-clue T is not sees l
-clue P with N
-clue P is line col t
-clue S others any 1
-clue S dist T 8
-clue J dir G -1 0
-clue J is line col c
-extra N is line col g
-extra N is in B|C
-extra M is in A|B
-extra G is line row g
-extra G is in C|E
-extra T is not sees s
-extra T is not sees c
-extra P is beside r
-extra S is not sees r
-extra J is not sees g
-solution N=1:6:2 M=1:5:5 G=1:4:7 T=1:7:4 P=1:3:3 S=1:1:6 J=1:2:1 ?=1:8:8
+barred animals CV A B C D off c
+barred outdoors F A B C D
+clue F is in E|G
+clue C alonewith F
+clue C is line col t
+clue N offset J * 2
+clue V is col 3
+clue P only beside i
+clue J is on c
+clue S is beside 3
+extra F is not sees c
+extra F is not sees o
+extra C is in D|E
+extra N is line row i
+extra N is in C|E
+extra V is sees o
+extra J is in B|E
+extra S is col 7
+solution F=1:7:1 C=1:8:8 N=1:6:6 V=1:2:3 P=1:5:2 J=1:4:4 S=1:3:7 ?=1:1:5
 ''',
   '''
 case christmas-expert-171
@@ -49884,71 +50024,74 @@ solution N=1:3:3 F=1:2:8 J=1:5:7 T=1:8:6 S=1:1:5 P=1:7:4 C=1:4:1 ?=1:6:2
 ''',
   '''
 case christmas-expert-182
-title The Last Toy Drum in the First Class
+title The Last Toy Drum in the Field
 setting snowtrain
 lost toy_drum
 rule notouch
-area A Sleeper
-area B First Class
-area C Engine
-area D Second Class
-area E Luggage Car
-area F Dining Car
-kind x sit bunk berth
-kind l block suitcase
-kind c sit seat
-kind h block clothes rack
+area A Engine
+area B Second Class
+area C Sleeper
+area D First Class
+area E Platform
+area F Pine Wood
+area G Field
 kind i block control desk
-kind q block control console
 kind y sit seat pair table
-kind v block sack
-kind a block trunk stack
-kind t block table
+kind x sit bunk berth
+kind c sit seat
+kind 9 block barrier
+kind m block pine tree
+kind 3 block big rock
+kind 7 sit hay bale
+kind 4 block snow bank
 grid Snow_Train 8 8
-F.. F.. E.. E.. Ea6 E.. Ci. C..
-Ft. Ax1 Ax1 Ev. Ea6 E.. C.. C..
-A.. Al. A.. E.. E.. C.. C.. C..
-A.. A.. B.. Bh2 E.. E.. C.. C..
-A.. A.. B.. Bh2 E.. Dy5 Cq4 Cq4
-A.. B.. B.. B.. Ev. Dy5 D.. D..
-A.. B.. B.. B.. B.. Bh3 D.. D..
-Bc. Bc. B.. B.. B.. Bh3 D.. Dc.
-open Snow_Train 4 1 W window
-open Snow_Train 7 1 W window
-open Snow_Train 8 1 S window
-open Snow_Train 8 2 S window
-open Snow_Train 1 8 E window
+E.. E93 E93 E93 E.. E.. E.. E..
+E.. E.. E.. E.. E.. E.. E.. E..
+A.. A.. B.. B.. C.. C.. D.. D..
+Ai. A.. B.. By1 C.. C.. Dc. D..
+A.. Ai. B.. By1 Cx2 Cx2 D.. D..
+F.. F.. F.. F.. G.. G.. G.. G7.
+Fm. F.. F.. F.. G.. G7. G.. G45
+F34 F34 F.. F.. G.. G.. G.. G45
+open Snow_Train 3 3 W door
+open Snow_Train 3 5 W door
+open Snow_Train 3 7 W door
+open Snow_Train 3 4 N door
+open Snow_Train 3 1 W window
+open Snow_Train 5 1 W window
+open Snow_Train 3 3 N window
+open Snow_Train 5 6 S window
+open Snow_Train 4 8 E window
 open Snow_Train 5 8 E window
-open Snow_Train 7 8 E window
-open Snow_Train 8 8 E window
-open Snow_Train 1 5 N window
-open Snow_Train 1 1 N window
 person J Juniper f
+person B Blitzen m
 person G Ginger m
-person P Pebble f
-person T Tinsel m
-person M Mrs_Claus f
-person S Santa m
 person N Noel m
+person S Santa m
+person F Frosty m
+person V Vixen f
 silent ? Toy_drum m
-clue J only beside a
-clue G dir S 0 1
-clue P is line col v
-clue T is line row v
-clue T is beside h
-clue M notwith P
-clue S is in C|F
-clue N dist M 3
-clue N dist P 5
-extra J is not sees v
-extra G is areacorner
-extra G is in D
-extra P is in A|E
-extra P is line col a
-extra M is beside c
-extra S is line row l
-extra N is in A
-solution J=1:1:6 G=1:8:8 P=1:4:5 T=1:6:4 M=1:7:2 S=1:3:7 N=1:5:1 ?=1:2:3
+barred animals BV A B C D off y x c
+barred outdoors F A B C D
+clue J offset N -2 *
+clue J is line col 9
+clue B others m 1
+clue G is not beside 4
+clue N is areacorner
+clue S is beside i x2
+clue F dir B 1 1
+clue F is line col x
+clue V is in B|E
+clue * count 1 on 7
+clue * group f not border
+extra J is in A|B
+extra B is in A|F
+extra G only beside 3
+extra N is in D
+extra N is border
+extra F is in A|G
+extra V is not sees y
+solution J=1:3:4 B=1:6:1 G=1:8:3 N=1:5:8 S=1:4:2 F=1:7:6 V=1:2:7 ?=1:1:5
 ''',
   '''
 case christmas-expert-183
@@ -50733,68 +50876,70 @@ title The Silver Sleigh Bell in the Second Class
 setting snowtrain
 lost bell
 rule notouch
-area A Luggage Car
-area B Dining Car
-area C Engine
-area D Sleeper
-area E First Class
-area F Second Class
-kind l block suitcase
-kind t block table
-kind y sit seat pair table
+area A Engine
+area B Luggage Car
+area C Second Class
+area D Dining Car
+area E Platform
+area F Pine Wood
+area G Field
 kind i block control desk
-kind x sit bunk berth
-kind z block luggage rack
-kind w block wardrobe
+kind v block sack
 kind c sit seat
+kind r block dining table
+kind 9 block barrier
+kind a block trunk stack
+kind m block pine tree
+kind 4 block snow bank
+kind 6 block hedge
+kind o block snow pile
 grid Snow_Train 8 8
-A.. D.. D.. D.. Dl. D.. D.. D..
-A.. A.. D.. D.. D.. D.. E.. E..
-A.. A.. D.. D.. D.. D.. E.. E..
-Al. Al. Dz. Dx2 Dx2 D.. Ey4 Ey4
-B.. B.. B.. Dw3 Dw3 D.. D.. D..
-B.. B.. B.. B.. B.. C.. F.. F..
-B.. B.. B.. B.. Bt. Ci. C.. Fc.
-B.. By1 By1 Bt. C.. C.. C.. C..
-open Snow_Train 1 1 W window
-open Snow_Train 2 1 W window
-open Snow_Train 5 1 W window
-open Snow_Train 8 1 W window
-open Snow_Train 8 6 S window
-open Snow_Train 8 8 S window
-open Snow_Train 1 4 N window
-open Snow_Train 1 6 N window
-open Snow_Train 1 8 N window
-open Snow_Train 4 8 E window
-open Snow_Train 7 8 E window
-person J Juniper f
-person S Santa m
-person N Noel m
-person T Tinsel m
+Ea2 Ea2 E91 E91 E91 E.. E.. E..
+E.. E.. E.. E.. E.. E.. E.. E..
+Ai. A.. B.. Bv. Cc. C.. Dr. D..
+A.. A.. B.. B.. Cc. C.. D.. Dr.
+Ai. A.. Bv. B.. C.. C.. D.. D..
+F.. F43 F43 F.. G.. G64 G.. G..
+F.. Fm. F.. F.. G.. G64 G.. G..
+F.. F.. F.. F.. G.. Go. G.. G..
+open Snow_Train 3 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 4 7 W door
+open Snow_Train 3 3 N door
+open Snow_Train 3 2 N window
+open Snow_Train 5 2 S window
+open Snow_Train 3 4 N window
+open Snow_Train 3 5 N window
+open Snow_Train 3 7 N window
+open Snow_Train 5 7 S window
+person D Dasher m
 person G Ginger m
-person P Pebble f
+person V Vixen f
+person J Juniper f
 person M Mrs_Claus f
+person C Comet m
+person B Blitzen m
 silent ? Bell m
-clue J is line col z
-clue S others any 2
-clue S only beside l
-clue N dist S 9
-clue N is line row y
-clue T is not on c
-clue G dist P 8
-clue P is in D
-clue M only beside y
-extra J is sees y
-extra S is row 1
-extra N is not sees l
-extra T is sees z
-extra T is line col t
-extra G is not sees y
-extra G is not sees i
-extra P is line row w
-extra P is not border
-extra M is in D|E
-solution J=1:6:3 S=1:1:4 N=1:8:6 T=1:4:5 G=1:2:2 P=1:5:7 M=1:3:8 ?=1:7:1
+barred animals DVCB A B C D off c
+clue D is sees r
+clue G is in C
+clue V is beside m
+clue J is beside v
+clue M offset C -2 *
+clue C dist J 9
+clue B others m 0
+extra D is in D|E
+extra G is not sees 9
+extra G is line row r
+extra V is not sees 4
+extra J is sees 9
+extra M is line row i
+extra M is in A|B
+extra C is in G
+extra C is not sees o
+extra B is beside 4
+extra B is not sees m
+solution D=1:1:7 G=1:4:6 V=1:8:2 J=1:3:3 M=1:5:4 C=1:7:8 B=1:6:1 ?=1:2:5
 ''',
   '''
 case christmas-expert-195
@@ -51405,7 +51550,7 @@ solution G=1:2:3 N=1:3:4 V=1:8:8 J=1:5:2 P=1:4:10 B=1:7:9 M=1:1:5 F=1:10:6 T=1:6
 ''',
   '''
 case christmas-huge-003
-title The Twinkling Sleigh Bell in the Pine Forest
+title The Twinkling Sleigh Bell in the Summit
 setting ski
 lost bell
 area A Summit
@@ -51658,77 +51803,86 @@ solution F=1:9:2 J=1:3:4 C=1:6:8 G=1:10:6 P=1:2:7 S=1:4:9 T=1:8:3 B=1:5:10 D=1:1
 ''',
   '''
 case christmas-huge-006
-title The Shimmering Snow Globe in the Snowy Lawn
-setting winterpark
+title The Shimmering Snow Globe in the Field
+setting snowtrain
 lost snow_globe
-area A Cafe
-area B Sledge Hill
-area C Snowy Path
-area D Frozen Pond
-area E Playground
-area F Snowy Lawn
-kind o block long table
-kind c sit chair
-kind f sit sledge
-kind h block hedge
-kind n sit bench
-kind p block lantern
-kind a block fence
-kind e block ice hole
-kind m block snow bank
-kind d block snow pile
-kind g sit seesaw
-kind w sit swing
-kind l sit long bench
-kind b block pine tree
-grid Winter_Park 10 10
-F.. F.. F.. F.. F.. E.. E.. E.. Eg5 Eg5
-F.. F.. F.. F.. E.. E.. E.. Ew. E.. E..
-F.. Fb. Fd. F.. Fl6 Fl6 Fl6 E.. E.. E..
-F.. A.. Ao1 F.. F.. F.. C.. Cn. C.. C..
-A.. Ac. Ao1 Fb. C.. C.. C.. C.. C.. Cp.
-A.. D.. D.. B.. B.. Cp. C.. C.. C.. C..
-D.. D.. D.. B.. B.. C.. Ca3 Ca3 Ca3 C..
-D.. D.. Dd. B.. Bh2 B.. Bf. C.. C.. C..
-D.. De. Dm4 Dm4 Bh2 B.. B.. C.. C.. C..
-D.. D.. D.. D.. D.. B.. B.. B.. Cn. C..
-open Winter_Park 4 3 N window
-open Winter_Park 4 3 E window
-open Winter_Park 5 3 E window
+area A Engine
+area B Luggage Car
+area C Second Class
+area D First Class
+area E Sleeper
+area F Platform
+area G Pine Wood
+area H Field
+kind i block control desk
+kind v block sack
+kind y sit seat pair table
+kind x sit bunk berth
+kind 9 block barrier
+kind m block pine tree
+kind 4 block snow bank
+kind o block snow pile
+kind 7 sit hay bale
+kind 0 sit fallen tree
+grid Snow_Train 10 10
+F.. Fv. F.. F.. F.. F.. F.. F.. F.. F..
+F94 F94 F94 F.. F.. F.. F.. F.. F.. F..
+Ai. A.. B.. Bv. Cy1 C.. D.. D.. E.. E..
+A.. A.. B.. B.. Cy1 C.. D.. D.. E.. Ex3
+Ai. A.. B.. B.. C.. C.. Dy2 Dy2 E.. Ex3
+G.. G.. G.. G.. G.. H.. H.. H.. H.. H..
+G.. G.. Gm. G45 G45 H.. H.. H.. H.. H..
+Go. G.. G.. G.. G.. H.. H.. H7. H07 H..
+Gm. G.. G.. G.. G46 H.. H48 H48 H07 H..
+G.. G.. Go. G.. G46 H.. H7. H.. H07 H..
+open Snow_Train 4 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 4 7 W door
+open Snow_Train 4 9 W door
+open Snow_Train 3 7 N door
+open Snow_Train 3 2 N window
+open Snow_Train 5 1 W window
+open Snow_Train 5 4 S window
+open Snow_Train 5 5 S window
+open Snow_Train 3 8 N window
+open Snow_Train 3 10 N window
+open Snow_Train 4 10 E window
+person C Comet m hat
 person S Santa m hat
-person M Mrs_Claus f
-person D Dasher m scarf
-person B Blitzen m
-person G Ginger m
-person P Pebble f scarf
-person C Comet m hat,glasses
-person T Tinsel m
-person V Vixen f hat,glasses
+person J Juniper f
+person M Mrs_Claus f hat,scarf
+person G Ginger m hat
+person F Frosty m scarf
+person D Dasher m
+person V Vixen f hat
+person T Tinsel m glasses
 silent ? Snow_globe m
-barred animals DBCV A off c f n g w l
-clue S is row 4
-clue S only beside n
-clue M is sees f
-clue D only beside d
-clue B alonewith D
-clue G is beside p
-clue P dist D 6
-clue C is line row l
-clue T is line col l
-clue V is border
-clue V only beside a
-extra M is beside f
-extra D is line col m
-extra D is not sees b
-extra B is not sees o
-extra B is in D|F
-extra G is line row b
-extra P is not sees e
-extra P is col 1
-extra C is line col n
-extra T is not sees a
-extra T is not sees g
-solution S=1:4:9 M=1:9:7 D=1:2:3 B=1:1:2 G=1:5:6 P=1:6:1 C=1:3:8 T=1:10:5 V=1:7:10 ?=1:8:4
+barred animals CDV A B C D E off y x
+barred outdoors F A B C D E
+clue C is line col 4
+clue C is line row m
+clue S dir J 0 -1
+clue J others glasses 1
+clue M is beside y
+clue M is line row i
+clue G is not sees o
+clue F offset V * -2
+clue F others m 1
+clue D only beside o
+clue V is front window
+clue T dir J -1 0
+clue T is col 2
+clue * count 1 on y
+extra C is in E|H
+extra S is in D|F
+extra S is line col 9
+extra J is in G
+extra G is in E
+extra F is line col 7
+extra D is sees 4
+extra V is in C|F
+extra T is not sees 4
+solution C=1:7:7 S=1:1:1 J=1:8:4 M=1:3:6 G=1:5:9 F=1:10:8 D=1:9:3 V=1:2:10 T=1:6:2 ?=1:4:5
 ''',
   '''
 case christmas-huge-007
@@ -52649,76 +52803,87 @@ solution V=1:5:1 F=1:1:7 B=1:3:2 J=1:6:10 N=1:7:8 G=1:4:4 D=1:2:9 P=1:10:3 S=1:8
 ''',
   '''
 case christmas-huge-018
-title The Runaway Toy Train in the Snowy Path
-setting winterpark
+title The Runaway Toy Train in the Dining Car
+setting snowtrain
 lost toy_train
-area A Frozen Pond
-area B Snowy Path
-area C Sledge Hill
-area D Playground
-area E Cafe
-area F Snowy Lawn
-kind i sit footbridge
-kind d block snow pile
-kind p block lantern
-kind f sit sledge
-kind u sit toboggan
-kind s sit slide
-kind g sit seesaw
-kind n sit bench
-kind y block corner cafe counter
-kind h block hedge
-kind a block fence
-grid Winter_Park 10 10
-B.. B.. B.. B.. F.. F.. F.. E.. E.. E..
-A.. Bp. B.. Bp. F.. F.. F.. E.. E.. E..
-A.. A.. Ai1 A.. F.. Fh8 Fh8 Ey5 Ey5 E..
-Ad. A.. Ai1 A.. F.. Fd. F.. F.. Ey5 E..
-A.. A.. Ai1 Fa7 Fa7 Fa7 Fh6 Fh6 E.. C..
-F.. F.. F.. F.. F.. F.. Fh6 F.. Cu2 Cf.
-Dn. D.. D.. F.. D.. F.. F.. Fd. Cu2 C..
-D.. D.. D.. D.. D.. D.. F.. F.. C.. C..
-D.. D.. Dg4 Dg4 D.. D.. F.. F.. C.. C..
-D.. D.. Ds3 Ds3 D.. D.. D.. C.. C.. C..
-open Winter_Park 1 10 E window
-open Winter_Park 2 10 E window
-open Winter_Park 4 10 E window
-person P Pebble f hat,scarf
-person F Frosty m hat
-person V Vixen f
-person S Santa m hat,scarf
+area A Engine
+area B Luggage Car
+area C Dining Car
+area D First Class
+area E Sleeper
+area F Platform
+area G Pine Wood
+area H Shore
+kind i block control desk
+kind z block luggage rack
+kind g block long table
+kind y sit seat pair table
+kind x sit bunk berth
+kind 9 block barrier
+kind l block suitcase
+kind a block trunk stack
+kind m block pine tree
+kind 3 block big rock
+kind 4 block snow bank
+kind o block snow pile
+kind 2 block rock
+kind 0 sit fallen tree
+grid Snow_Train 10 10
+F.. F.. F.. F.. Fa5 Fa5 F.. F.. F.. F..
+Fl. F.. F.. F.. F94 F94 F94 F.. F.. F..
+A.. Ai. Bz. B.. C.. Cg1 D.. Dy2 Ex3 Ex3
+A.. A.. B.. B.. C.. Cg1 D.. Dy2 E.. E..
+A.. A.. B.. B.. C.. C.. D.. D.. E.. E..
+G.. G.. G.. G.. G.. H.. H.. H2. H.. H..
+G.. G.. G.. G.. Gm. H.. H.. H2. H.. H..
+G.. G.. G.. G47 G47 H.. H.. H49 H49 H..
+G.. G.. Gm. G.. G.. H.. H08 H08 H08 H..
+G36 G36 G.. G.. Go. H.. H.. H.. H.. H..
+open Snow_Train 5 3 W door
+open Snow_Train 3 5 W door
+open Snow_Train 5 7 W door
+open Snow_Train 5 9 W door
+open Snow_Train 3 4 N door
+open Snow_Train 4 1 W window
+open Snow_Train 5 2 S window
+open Snow_Train 3 3 N window
+open Snow_Train 3 6 N window
+open Snow_Train 5 8 S window
+open Snow_Train 3 9 N window
+open Snow_Train 4 10 E window
+person P Pebble f
+person J Juniper f glasses,scarf
 person G Ginger m hat,scarf
-person M Mrs_Claus f hat,glasses
-person J Juniper f scarf
-person T Tinsel m scarf
-person N Noel m hat
+person S Santa m glasses,scarf
+person C Comet m
+person D Dasher m
+person V Vixen f hat,scarf
+person B Blitzen m
+person F Frosty m scarf
 silent ? Toy_train m
-barred animals V E off f u s g n
-barred outdoors F E off u
-clue P is areacorner
-clue F dir S 1 1
-clue V is col 3
-clue S is line row p
-clue G with V
-clue G is on n
-clue M diag J
-clue M is sees s
-clue M is col 7
-clue J is not beside i
-clue T is line row f
-clue N is col 2
-clue * more B C
-extra P is in E|F
-extra P is line row i
-extra F is beside h
-extra F is line col d
-extra V is not sees d
-extra V is in A|D
-extra S is in A|F
-extra J is in D
-extra T is line col a
-extra N is in B|F
-solution P=1:5:9 F=1:4:8 V=1:8:3 S=1:2:5 G=1:7:1 M=1:10:7 J=1:9:6 T=1:6:4 N=1:1:2 ?=1:3:10
+barred animals CDVB A B C D E off y x
+barred outdoors F A B C D E
+clue P only on y
+clue P is row 4
+clue J is in D|E
+clue G is not sees 4
+clue G is col 1
+clue S is beside y
+clue C only beside o
+clue D is line col m
+clue D is line row m
+clue V is line col 9
+clue B is areacorner
+clue F is beside 9
+extra J is in E
+extra G is in E|G
+extra S is line row g
+extra V is sees 4
+extra V is not sees 0
+extra B is in G|H
+extra B is not sees 3
+extra F is row 2
+solution P=1:4:8 J=1:5:9 G=1:6:1 S=1:3:7 C=1:9:5 D=1:7:3 V=1:8:6 B=1:10:10 F=1:2:4 ?=1:1:2
 ''',
   '''
 case christmas-huge-019
@@ -53633,71 +53798,92 @@ solution N=1:7:9 B=1:2:2 S=1:3:3 G=1:9:4 D=1:1:10 T=1:5:8 P=1:6:7 V=1:10:1 J=1:8
 ''',
   '''
 case christmas-huge-030
-title The Festive Star in the Cafe
-setting winterpark
+title The Festive Star in the Sleeper
+setting snowtrain
 lost star
-area A Sledge Hill
-area B Snowy Path
-area C Cafe
-area D Frozen Pond
-area E Playground
-area F Snowy Lawn
-kind f sit sledge
-kind h block hedge
-kind a block fence
-kind o block long table
-kind c sit chair
-kind q block reeds
-kind w sit swing
-kind s sit slide
-kind n sit bench
-grid Winter_Park 10 10
-Ba2 Ba2 Ba2 B.. B.. En. E.. E.. E.. E..
-B.. B.. B.. B.. B.. B.. En. Es5 E.. E..
-Af. Af. A.. A.. Ah1 A.. A.. Es5 Ew. E..
-A.. A.. A.. A.. Ah1 A.. E.. E.. E.. E..
-F.. F.. F.. F.. E.. E.. E.. E.. E.. Ew.
-F.. F.. Fh7 Fn. C.. E.. E.. E.. E.. E..
-F.. F.. Fh7 F.. Cc. Co3 Cc. C.. C.. C..
-F.. Fn. F.. D.. C.. Co3 C.. C.. C.. C..
-F.. Fh6 D.. D.. Dq4 C.. C.. C.. D.. C..
-F.. Fh6 F.. Dq4 Dq4 D.. D.. D.. D.. D..
-open Winter_Park 7 8 N window
-open Winter_Park 7 10 E window
-open Winter_Park 9 8 E window
-open Winter_Park 9 6 S door
-person F Frosty m hat
-person N Noel m hat
-person B Blitzen m
-person J Juniper f
+area A Engine
+area B Sleeper
+area C First Class
+area D Luggage Car
+area E Second Class
+area F Platform
+area G Shore
+area H Pine Wood
+kind i block control desk
+kind x sit bunk berth
+kind y sit seat pair table
+kind v block sack
+kind c sit seat
+kind 9 block barrier
+kind a block trunk stack
+kind 8 block clock
+kind 2 block rock
+kind 5 block reeds
+kind u sit log
+kind o block snow pile
+kind m block pine tree
+kind 4 block snow bank
+grid Snow_Train 10 10
+G55 G.. G2. G.. G.. H.. H.. Hu. H.. H..
+G55 G55 G.. Go. G.. H.. H.. H46 H.. Hm.
+G.. G.. Gu. G.. Go. H.. H.. H46 H.. H..
+G.. G.. G.. G.. G.. H.. H.. H.. Ho. Ho.
+G.. G.. G2. G.. G.. H47 H47 H.. Hm. H..
+Ai. A.. B.. Bx1 Cy2 C.. D.. D.. Ec. E..
+Ai. A.. B.. Bx1 Cy2 C.. D.. D.. E.. E..
+A.. A.. B.. B.. C.. C.. Dv. D.. E.. Ec.
+F93 F93 F93 F.. F.. F.. F.. F.. Fa4 F..
+F.. F.. F.. Fv. F.. F.. F8. F.. Fa4 F..
+open Snow_Train 6 3 W door
+open Snow_Train 8 5 W door
+open Snow_Train 7 7 W door
+open Snow_Train 7 9 W door
+open Snow_Train 8 6 S door
+open Snow_Train 6 2 N window
+open Snow_Train 8 2 S window
+open Snow_Train 8 4 S window
+open Snow_Train 6 6 N window
+open Snow_Train 6 8 N window
+open Snow_Train 6 10 N window
+open Snow_Train 6 10 E window
+person N Noel m scarf
 person P Pebble f hat,glasses
-person S Santa m hat,glasses
 person V Vixen f
-person C Comet m hat,glasses,scarf
+person S Santa m
 person D Dasher m hat
+person B Blitzen m
+person C Comet m glasses
+person T Tinsel m hat
+person G Ginger m hat,scarf
 silent ? Star m
-barred animals BVCD C off f c w s n
-barred outdoors F C
-clue F alonewith P D
-clue N is col 9
-clue B is line col q
-clue J is sees o
-clue P only on w
-clue S is beside q x2
-clue V only beside n
-clue C is sees f
-clue C is line col h
-clue D is line col o
-clue * count 1 on n
-extra F is in E
-extra N is in B|D
-extra B is sees a
-extra J is line row o
-extra V is sees h
-extra V is line col a
-extra C is line row w
-extra D is not sees w
-solution F=1:2:7 N=1:10:9 B=1:1:5 J=1:8:8 P=1:5:10 S=1:9:4 V=1:7:2 C=1:3:3 D=1:6:6 ?=1:4:1
+barred animals VDBC A B C D E off x y c
+clue N dir S -1 0
+clue N is beside c
+clue P is not beside u
+clue V is beside 2
+clue S is line col o
+clue S is row 7
+clue D is beside 5
+clue D alonewith P V
+clue B offset D -1 *
+clue B is line col v
+clue C dir B 0 -1
+clue C is not sees v
+clue T is sees 9
+clue G only beside 4
+clue G is not beside o
+extra N is areacorner
+extra P is not sees 2
+extra P is not sees a
+extra V is not sees 5
+extra V is not sees u
+extra S is in E
+extra D is beside u
+extra B is line row 5
+extra C is not sees 8
+extra T is in A
+extra G is sees o
+solution N=1:6:10 P=1:3:1 V=1:5:4 S=1:7:9 D=1:2:3 B=1:1:7 C=1:9:5 T=1:8:2 G=1:4:6 ?=1:10:8
 ''',
   '''
 case christmas-huge-031
@@ -54627,79 +54813,87 @@ solution S=1:3:7 G=1:2:3 M=1:5:8 B=1:9:2 F=1:10:1 N=1:7:4 P=1:4:10 D=1:8:6 J=1:1
 ''',
   '''
 case christmas-huge-042
-title The Shiny Snow Globe in the Sledge Hill
-setting winterpark
+title The Shiny Snow Globe in the Platform
+setting snowtrain
 lost snow_globe
-area A Playground
-area B Snowy Lawn
-area C Frozen Pond
-area D Snowy Path
-area E Sledge Hill
-area F Cafe
-kind s sit slide
-kind n sit bench
-kind d block snow pile
-kind q block reeds
-kind f sit sledge
-kind h block hedge
-kind u sit toboggan
-kind k block counter
-kind c sit chair
-kind o block long table
-grid Winter_Park 10 10
-E.. E.. E.. E.. Eu5 Cq2 Cq2 C.. C.. C..
-E.. Ef. Ef. E.. Eu5 C.. Cq2 C.. Cf. C..
-D.. Dn. E.. E.. E.. C.. C.. C.. C.. C..
-Dn. D.. D.. E.. E.. E.. F.. F.. F.. F..
-D.. Dh3 D.. Dh4 E.. F.. F.. Fc. Fo8 Fo8
-D.. Dh3 D.. Dh4 D.. F.. F.. F.. Fk7 Fk7
-D.. D.. D.. Bn. F.. Fk6 Fk6 F.. F.. F..
-D.. A.. D.. Bd. F.. F.. F.. Fc. F.. F..
-A.. A.. A.. B.. B.. B.. B.. B.. F.. F..
-A.. As1 As1 A.. Bn. B.. B.. B.. B.. B..
-open Winter_Park 4 10 E window
-open Winter_Park 8 5 S window
-open Winter_Park 8 7 S window
-open Winter_Park 3 9 S door
-open Winter_Park 4 6 S door
-open Winter_Park 9 8 E door
-person G Ginger m hat,scarf
-person M Mrs_Claus f hat,glasses,scarf
-person N Noel m hat,scarf
-person D Dasher m hat,glasses
-person S Santa m scarf
-person P Pebble f
-person J Juniper f hat
-person T Tinsel m hat,scarf
-person V Vixen f hat
+area A Engine
+area B First Class
+area C Dining Car
+area D Sleeper
+area E Second Class
+area F Platform
+area G Shore
+area H Field
+kind i block control desk
+kind c sit seat
+kind r block dining table
+kind x sit bunk berth
+kind y sit seat pair table
+kind 9 block barrier
+kind v block sack
+kind l block suitcase
+kind 8 block clock
+kind 3 block big rock
+kind u sit log
+kind o block snow pile
+kind 7 sit hay bale
+kind 6 block hedge
+grid Snow_Train 10 10
+Fl. F.. F.. F.. F.. F93 F93 F93 F.. F..
+F.. F.. F.. Fv. F.. F.. F.. F.. F8. F..
+A.. Ai. B.. Bc. Cr. C.. D.. D.. E.. E..
+A.. Ai. Bc. B.. C.. C.. D.. D.. E.. Ey2
+A.. A.. B.. B.. C.. C.. Dx1 Dx1 E.. Ey2
+G.. G.. G.. G.. Go. Ho. H.. H66 H.. H..
+G35 G.. G.. G.. G34 H.. H66 H66 H7. H..
+G35 G.. G.. G.. G34 H.. H.. H.. H.. H7.
+G.. G.. G.. Gu. Gu. H.. H.. H.. H.. H..
+G.. G.. G.. G.. G.. H.. H.. H.. H.. H..
+open Snow_Train 5 3 W door
+open Snow_Train 4 5 W door
+open Snow_Train 4 7 W door
+open Snow_Train 4 9 W door
+open Snow_Train 3 7 N door
+open Snow_Train 3 1 N window
+open Snow_Train 3 2 N window
+open Snow_Train 3 3 N window
+open Snow_Train 3 5 N window
+open Snow_Train 3 8 N window
+open Snow_Train 3 9 N window
+open Snow_Train 5 10 S window
+person D Dasher m hat
+person C Comet m hat,scarf
+person B Blitzen m
+person N Noel m scarf
+person M Mrs_Claus f glasses
+person F Frosty m
+person J Juniper f scarf
+person V Vixen f glasses,scarf
+person G Ginger m
 silent ? Snow_globe m
-barred animals DV F off s n f u c
-clue G is not beside k
-clue M dir G 1 0
-clue N alonewith M T
-clue D is border
-clue D others any 2
-clue S is col 8
-clue P dir D 1 -1
-clue J dir M 1 -1
-clue J is in E|F
-clue T only beside c
-clue V is sees k
-clue * count 1 on s
-extra G is not sees o
-extra G is not sees s
-extra M is not sees c
-extra M is not sees n
-extra N is line row k
-extra N is in C|F
-extra D is not sees k
-extra S is in A|C
-extra S is not sees f
-extra P is in A
-extra P is line col f
-extra J is sees u
-extra T is line row d
-solution G=1:2:1 M=1:4:10 N=1:6:6 D=1:1:3 S=1:3:8 P=1:10:2 J=1:5:5 T=1:8:9 V=1:9:7 ?=1:7:4
+barred animals DCBV A B C D E off c x y
+barred outdoors F A B C D E
+clue D is sees l
+clue C is beside u
+clue C is border
+clue B dist G 11
+clue N is row 5
+clue M dist J 7
+clue F is sees i
+clue J is sees r
+clue V is line col v
+clue G is sees x
+clue G with N
+clue * count 0 on 7
+extra D is sees 9
+extra B is not sees o
+extra B is not sees c
+extra N is in D|H
+extra M is in H
+extra J is beside r
+extra V is sees u
+extra G is sees y
+solution D=1:1:3 C=1:10:5 B=1:9:1 N=1:5:8 M=1:6:10 F=1:2:2 J=1:3:6 V=1:7:4 G=1:4:7 ?=1:8:9
 ''',
   '''
 case christmas-huge-043
@@ -55617,72 +55811,91 @@ solution T=1:1:9 S=1:7:2 F=1:9:7 M=1:3:6 P=1:4:1 B=1:10:4 V=1:5:3 J=1:2:10 G=1:6
 ''',
   '''
 case christmas-huge-054
-title The Shiny Toy Train in the Snowy Lawn
-setting winterpark
+title The Shiny Toy Train in the Shore
+setting snowtrain
 lost toy_train
-area A Playground
-area B Cafe
-area C Frozen Pond
-area D Snowy Lawn
-area E Sledge Hill
-area F Snowy Path
-kind w sit swing
-kind h block hedge
-kind s sit slide
-kind n sit bench
-kind t block table
-kind c sit chair
-kind e block ice hole
-kind f sit sledge
-kind l sit long bench
-kind b block pine tree
-grid Winter_Park 10 10
-A.. Ah1 Ah1 A.. A.. A.. A.. A.. A.. A..
-A.. A.. A.. A.. A.. A.. A.. A.. A.. A..
-D.. B.. B.. As2 Aw. A.. A.. Aw. A.. A..
-D.. B.. B.. As2 An. A.. A.. A.. A.. Ah3
-Dh4 D.. B.. A.. A.. A.. A.. An. Ah3 Ah3
-Dh4 Dh4 B.. Bt. B.. A.. A.. A.. A.. A..
-D.. D.. Ef. Bc. Bc. Bt. F.. Fb. F.. F..
-Ce. Ce. E.. E.. F.. Fn. F.. F.. F.. F..
-C.. C.. Ef. E.. F.. F.. F.. F.. F.. F..
-C.. C.. E.. E.. F.. F.. F.. Fl5 Fl5 Fl5
-open Winter_Park 4 2 S window
-open Winter_Park 6 3 S window
-open Winter_Park 6 3 W window
-person M Mrs_Claus f hat,scarf
-person B Blitzen m scarf
-person D Dasher m hat,glasses,scarf
-person G Ginger m
-person N Noel m hat
-person T Tinsel m
-person S Santa m
-person V Vixen f hat
+area A Engine
+area B Second Class
+area C Dining Car
+area D First Class
+area E Sleeper
+area F Platform
+area G Pine Wood
+area H Shore
+kind i block control desk
+kind y sit seat pair table
+kind g block long table
+kind c sit seat
+kind x sit bunk berth
+kind 9 block barrier
+kind 8 block clock
+kind m block pine tree
+kind 0 sit fallen tree
+kind o block snow pile
+kind 4 block snow bank
+kind 2 block rock
+kind u sit log
+grid Snow_Train 10 10
+F94 F94 F94 F.. F.. F.. F.. F.. F.. F..
+F.. F.. F8. F.. F.. F.. F95 F95 F95 F..
+Ai. A.. B.. B.. Cg2 C.. D.. D.. E.. E..
+A.. A.. By1 B.. Cg2 C.. D.. Dc. E.. Ex3
+A.. Ai. By1 B.. C.. C.. D.. D.. E.. Ex3
+G.. G.. G.. G.. G.. H.. H08 H08 H08 H..
+G.. G.. G47 G.. G.. H.. H.. H.. H.. H..
+G.. G.. G47 G.. G.. H.. H.. H.. H.. H..
+G06 G06 G06 G.. Gm. H.. H.. H.. H.. Hu.
+G.. Go. Gm. G.. G.. Hu. H2. H2. H.. H..
+open Snow_Train 3 3 W door
+open Snow_Train 5 5 W door
+open Snow_Train 4 7 W door
+open Snow_Train 3 9 W door
+open Snow_Train 3 4 N door
+open Snow_Train 3 1 N window
+open Snow_Train 3 1 W window
+open Snow_Train 5 4 S window
+open Snow_Train 3 6 N window
+open Snow_Train 3 7 N window
+open Snow_Train 3 10 E window
+open Snow_Train 4 10 E window
 person F Frosty m
+person C Comet m hat,glasses,scarf
+person V Vixen f
+person D Dasher m
+person G Ginger m
+person J Juniper f hat
+person S Santa m glasses,scarf
+person P Pebble f hat,glasses
+person T Tinsel m scarf
 silent ? Toy_train m
-barred animals BDV B off w s n c f l
-barred outdoors F B
-clue M is beside h x2
-clue B dist F 9
-clue D is line col f
-clue G only on w
-clue N is in B|D
-clue T is col 10
-clue S others hat 2
-clue S is areacorner
-clue V is line row b
-clue F dir B 0 1
-clue * count 0 on l
-extra B is sees f
-extra D is not border
-extra N is in D|F
-extra N is line row h
-extra T is in B|F
-extra T is line col l
-extra S is line row t
-extra V is beside h
-extra F is in A
-solution M=1:4:9 B=1:9:4 D=1:2:3 G=1:3:8 N=1:5:2 T=1:8:10 S=1:6:6 V=1:7:1 F=1:1:5 ?=1:10:7
+barred animals CVD A B C D E off y c x
+barred outdoors F A B C D E
+clue F dist C 2
+clue C is line col m
+clue V is not in D
+clue D is line row 4
+clue G is line row g
+clue J dist D 4
+clue J is beside 0
+clue S only beside g
+clue S is sees c
+clue P is in H
+clue T only beside m
+clue * group hat not border
+extra F is sees 9
+extra C is in F|H
+extra V only beside 2
+extra V is row 10
+extra D is not sees 2
+extra D is in C|H
+extra G is not sees g
+extra G is line col 9
+extra J is sees 2
+extra P is col 8
+extra P is not sees u
+extra T is not border
+extra T is line row m
+solution F=1:1:4 C=1:2:5 V=1:10:9 D=1:8:10 G=1:3:2 J=1:7:7 S=1:4:6 P=1:6:8 T=1:9:3 ?=1:5:1
 ''',
   '''
 case christmas-huge-055
@@ -56597,73 +56810,88 @@ solution T=1:8:4 C=1:7:1 M=1:6:9 B=1:10:10 N=1:5:7 V=1:9:3 J=1:4:6 S=1:2:5 G=1:3
 ''',
   '''
 case christmas-huge-066
-title The Shimmering Star in the Sledge Hill
-setting winterpark
+title The Shimmering Star in the Second Class
+setting snowtrain
 lost star
-area A Snowy Path
-area B Frozen Pond
-area C Cafe
-area D Sledge Hill
-area E Snowy Lawn
-area F Playground
-kind h block hedge
-kind e block ice hole
-kind d block snow pile
-kind y block corner cafe counter
-kind f sit sledge
-kind v sit fallen tree
-kind b block pine tree
-kind n sit bench
-kind w sit swing
-grid Winter_Park 10 10
-Dh4 D.. D.. D.. D.. D.. D.. Db. Df. Ah1
-Dh4 D.. D.. D.. D.. D.. D.. Cy2 Cy2 Ah1
-D.. Dv3 Dv3 Dv3 D.. D.. D.. C.. Cy2 A..
-E.. E.. D.. D.. D.. Db. C.. C.. C.. A..
-E.. E.. E.. E.. E.. E.. Eh6 C.. C.. A..
-E.. En. E.. E.. E.. E.. Eh6 F.. C.. A..
-B.. E.. E.. Eh5 Eh5 E.. E.. F.. F.. A..
-B.. E.. E.. B.. B.. B.. E.. Fw. F.. F..
-B.. E.. B.. B.. B.. Bd. B.. F.. F.. F..
-B.. Be. Bd. Be. B.. B.. B.. B.. F.. Fw.
-open Winter_Park 2 8 N window
-open Winter_Park 4 7 N window
-open Winter_Park 5 9 E window
-person J Juniper f hat
-person V Vixen f glasses
-person M Mrs_Claus f glasses,scarf
-person G Ginger m
-person P Pebble f glasses
-person T Tinsel m
-person S Santa m hat,glasses
-person B Blitzen m hat,glasses,scarf
-person D Dasher m scarf
+area A Engine
+area B First Class
+area C Sleeper
+area D Second Class
+area E Luggage Car
+area F Platform
+area G Pine Wood
+area H Shore
+kind i block control desk
+kind y sit seat pair table
+kind x sit bunk berth
+kind c sit seat
+kind v block sack
+kind 9 block barrier
+kind l block suitcase
+kind 8 block clock
+kind m block pine tree
+kind 3 block big rock
+kind u sit log
+kind 2 block rock
+kind 5 block reeds
+grid Snow_Train 10 10
+G.. G.. G.. G.. G.. H.. H.. H.. H.. H..
+G.. Gm. G35 G35 G.. H.. H.. H.. H.. H..
+Gu. G.. G.. G.. G.. H2. H.. H.. H56 H..
+Gu. G.. G.. G.. G.. H.. H.. H56 H56 H..
+Gm. G34 G34 G.. G.. H.. H2. H.. H.. H..
+Ai. A.. By1 By1 C.. C.. D.. D.. E.. Ev.
+A.. A.. B.. B.. C.. C.. Dc. Dc. E.. Ev.
+A.. A.. B.. B.. Cx2 Cx2 D.. D.. E.. E..
+F.. F8. Fl. F.. F.. F.. F.. F.. F.. F..
+F.. F.. Fl. F.. F93 F93 F93 F.. F.. F..
+open Snow_Train 7 3 W door
+open Snow_Train 7 5 W door
+open Snow_Train 6 7 W door
+open Snow_Train 6 9 W door
+open Snow_Train 8 8 S door
+open Snow_Train 6 1 W window
+open Snow_Train 8 2 S window
+open Snow_Train 8 4 S window
+open Snow_Train 6 6 N window
+open Snow_Train 6 7 N window
+open Snow_Train 6 10 N window
+open Snow_Train 8 9 S window
+person M Mrs_Claus f
+person V Vixen f
+person D Dasher m hat,glasses,scarf
+person N Noel m glasses
+person F Frosty m hat
+person J Juniper f glasses
+person C Comet m glasses
+person T Tinsel m hat,glasses
+person B Blitzen m hat,scarf
 silent ? Star m
-barred animals VBD C off f n w
-clue J only beside b
-clue J is line col y
-clue V alonewith T
-clue M only beside w
-clue G is sees h
-clue G offset J * -2
-clue P is beside h
-clue T is col 5
-clue S is beside d
-clue B is line col d
-clue D is row 7
-extra V is in E|F
-extra M is col 8
-extra G is in D|F
-extra P is in B|D
-extra P is line row y
-extra T is in D|E
-extra T is not sees v
-extra S is line row w
-extra B is sees b
-extra B is sees v
-extra D is in A|F
-extra D is not sees w
-solution J=1:1:9 V=1:5:2 M=1:9:8 G=1:2:7 P=1:3:1 T=1:6:5 S=1:10:6 B=1:4:3 D=1:7:10 ?=1:8:4
+barred animals VDCB A B C D E off y x c
+barred outdoors F A B C D E
+clue M only on y
+clue V offset D * -3
+clue V is row 4
+clue D is not in B
+clue N alonewith C
+clue F others m 1
+clue J is line col 9
+clue J is on c
+clue C dir F 1 1
+clue C is line col x
+clue T is in D
+clue B offset D -3 *
+clue B only beside u
+extra V is in D|G
+extra D is line row 3
+extra D is not sees 5
+extra N is line row l
+extra N is not sees l
+extra F is sees m
+extra C is not sees 2
+extra T is line row x
+extra B is col 1
+solution M=1:6:4 V=1:4:3 D=1:5:6 N=1:10:9 F=1:1:2 J=1:7:7 C=1:9:5 T=1:8:8 B=1:2:1 ?=1:3:10
 ''',
   '''
 case christmas-huge-067
@@ -57647,80 +57875,97 @@ solution B=1:4:3 T=1:11:11 G=1:9:6 D=1:1:2 S=1:8:8 P=1:5:9 J=1:6:4 F=1:2:7 M=1:1
 ''',
   '''
 case christmas-huge-078
-title The Lucky Candy Cane in the Sledge Hill
-setting winterpark
+title The Unlucky Candy Cane in the Field
+setting snowtrain
 lost candy_cane
-area A Playground
-area B Sledge Hill
-area C Cafe
-area D Frozen Pond
-area E Snowy Lawn
-area F Snowy Path
-kind w sit swing
-kind f sit sledge
-kind a block fence
-kind b block pine tree
-kind o block long table
-kind c sit chair
-kind q block reeds
-kind h block hedge
-kind l sit long bench
-kind n sit bench
-kind p block lantern
-grid Winter_Park 11 11
-Df. D.. D.. D.. D.. B.. B.. B.. Aw. A.. Aw.
-Dq4 Dq4 D.. D.. Ba1 Ba1 Ba1 B.. A.. A.. A..
-Dq4 D.. D.. D.. D.. B.. B.. Bb. Bf. B.. A..
-D.. Dq3 D.. D.. D.. B.. D.. B.. B.. B.. El6
-D.. Dq3 Dq3 D.. D.. D.. D.. B.. B.. Bf. El6
-F.. F.. D.. D.. D.. E.. E.. Eb. E.. E.. El6
-Fp. F.. F.. D.. D.. E.. E.. E.. E.. E.. E..
-F.. F.. F.. F.. E.. E.. En. E.. E.. E.. Eb.
-F.. Fl8 Fp. E.. E.. E.. E.. Eh7 E.. E.. E..
-F.. Fl8 Co2 Co2 C.. E.. E.. Eh7 E.. En. E..
-F.. Fl8 F.. Cc. C.. Eh5 Eh5 E.. E.. E.. E..
-open Winter_Park 10 3 S window
-open Winter_Park 10 3 W window
-open Winter_Park 10 5 N window
-person G Ginger m
-person B Blitzen m hat,scarf
-person F Frosty m hat,glasses,scarf
-person S Santa m hat
-person V Vixen f hat,scarf
-person T Tinsel m hat,scarf
-person P Pebble f
-person C Comet m glasses
-person M Mrs_Claus f
-person N Noel m glasses
+area A Engine
+area B Dining Car
+area C Luggage Car
+area D First Class
+area E Sleeper
+area F Platform
+area G Pine Wood
+area H Field
+kind i block control desk
+kind r block dining table
+kind y sit seat pair table
+kind v block sack
+kind x sit bunk berth
+kind j block lantern
+kind a block trunk stack
+kind m block pine tree
+kind 3 block big rock
+kind 4 block snow bank
+kind 7 sit hay bale
+kind 0 sit fallen tree
+kind 6 block hedge
+grid Snow_Train 11 11
+F.. F.. F.. F.. F.. F.. F.. F.. Fj. F.. Fv.
+F.. Fa4 Fa4 F.. F.. F.. Fj. F.. F.. F.. F..
+A.. Ai. Br. B.. B.. Cv. C.. D.. Dy2 Ex3 E..
+A.. A.. B.. B.. B.. C.. C.. D.. Dy2 Ex3 E..
+Ai. A.. By1 By1 B.. C.. C.. D.. D.. E.. E..
+G.. G35 G.. G.. G.. H.. H.. H.. H.. H.. H..
+G.. G35 G.. G.. G.. H.. H09 H09 H09 H.. H..
+G.. G.. G.. Gm. G.. H.. H.. H.. H.. H.. H..
+Gm. G.. G.. G.. G.. H68 H.. H.. H.. H7. H7.
+G.. G.. G.. G46 G46 H68 H07 H07 H07 H.. Hm.
+G.. G.. G.. G.. G.. H.. H.. H.. H.. H.. Hm.
+open Snow_Train 4 3 W door
+open Snow_Train 5 6 W door
+open Snow_Train 3 8 W door
+open Snow_Train 5 10 W door
+open Snow_Train 3 5 N door
+open Snow_Train 3 1 W window
+open Snow_Train 5 1 W window
+open Snow_Train 5 3 S window
+open Snow_Train 5 5 S window
+open Snow_Train 5 7 S window
+open Snow_Train 3 9 N window
+open Snow_Train 3 11 N window
+open Snow_Train 4 11 E window
+person B Blitzen m glasses,scarf
+person C Comet m
+person V Vixen f
+person G Ginger m hat
+person J Juniper f
+person N Noel m
+person S Santa m
+person P Pebble f hat
+person M Mrs_Claus f hat,glasses,scarf
+person D Dasher m hat,glasses
 silent ? Candy_cane m
-barred animals BVC C off w f c l n
-barred outdoors F C
-clue G is line row b
-clue B is in A|E
-clue F only beside b
-clue F is not beside a
-clue S is line row f
-clue V is line col c
-clue V is line row w
-clue T is sees h
-clue T is col 10
-clue P is beside o
-clue C others any 2
-clue C is row 8
-clue M diag C
-clue M is line col p
-clue N with F
-clue N is beside f
-extra G is in D|F
-extra B is not sees h
-extra B is not sees l
-extra F is in A|B
-extra S is in B|F
-extra T is line col n
-extra C is in F
-extra M is in E|F
-extra N is not sees q
-solution G=1:6:1 B=1:2:11 F=1:4:8 S=1:3:6 V=1:1:4 T=1:11:10 P=1:10:5 C=1:8:2 M=1:7:3 N=1:5:9 ?=1:9:7
+barred animals BCVD A B C D E off y x
+clue B is not in H
+clue B is line row 4
+clue B is not beside 4
+clue C dist G 5
+clue C with V
+clue C is sees 6
+clue V notwith S
+clue G is not on x
+clue J is front window
+clue N is beside m
+clue S dir M -1 -1
+clue S is not sees a
+clue P dist V 2
+clue P is in C|F
+clue M offset V * 3
+clue M others f 0
+clue D is line row a
+clue D is not sees 4
+clue * more D B
+extra V is in H
+extra G is border
+extra G is line col v
+extra J is not sees 3
+extra J is not sees j
+extra N is line col 7
+extra S is sees 4
+extra P is in C|E
+extra M is in D|H
+extra D is beside a
+solution B=1:10:2 C=1:9:8 V=1:6:6 G=1:7:11 J=1:3:1 N=1:11:10 S=1:1:5 P=1:5:7 M=1:4:9 D=1:2:4 ?=1:8:3
 ''',
   '''
 case christmas-huge-079
@@ -58710,83 +58955,98 @@ solution V=1:4:3 M=1:5:8 N=1:9:6 G=1:3:2 C=1:10:7 J=1:8:11 D=1:11:9 S=1:2:5 T=1:
 ''',
   '''
 case christmas-huge-090
-title The Secret Wreath in the Snowy Path
-setting winterpark
+title The Secret Wreath in the Luggage Car
+setting snowtrain
 lost wreath
-area A Sledge Hill
-area B Frozen Pond
-area C Snowy Lawn
-area D Cafe
-area E Playground
-area F Snowy Path
-kind f sit sledge
-kind q block reeds
-kind e block ice hole
-kind d block snow pile
-kind l sit long bench
-kind o block long table
-kind c sit chair
-kind t block table
-kind g sit seesaw
-kind w sit swing
-kind p block lantern
-kind h block hedge
-grid Winter_Park 11 11
-D.. D.. D.. B.. B.. B.. B.. B.. B.. B.. Bq1
-D.. D.. B.. B.. B.. Be. B.. B.. B.. Bq1 Bq1
-Dc. Do4 Do4 Be. B.. B.. B.. Bf. Bd. B.. B..
-D.. D.. D.. B.. B.. B.. B.. B.. B.. Bq2 B..
-D.. D.. B.. B.. B.. B.. B.. B.. Bq2 Bq2 Bd.
-D.. Dc. Dt. B.. E.. E.. Eg5 B.. B.. B.. B..
-Af. Fp. F.. E.. E.. E.. Eg5 Cd. B.. B.. B..
-A.. F.. F.. E.. E.. E.. E.. C.. C.. C.. Cd.
-Fh7 F.. F.. F.. E.. E.. C.. Cl3 C.. C.. C..
-Fh7 F.. Fh6 F.. E.. E.. C.. Cl3 C.. C.. C..
-F.. F.. Fh6 Fp. Ew. Ew. C.. Cl3 C.. C.. C..
-open Winter_Park 1 1 N window
-open Winter_Park 1 3 S window
-open Winter_Park 6 3 N window
-person V Vixen f hat
-person F Frosty m
+area A Engine
+area B Dining Car
+area C Second Class
+area D First Class
+area E Luggage Car
+area F Platform
+area G Field
+area H Pine Wood
+kind i block control desk
+kind r block dining table
+kind g block long table
+kind y sit seat pair table
+kind z block luggage rack
+kind 9 block barrier
+kind n sit mail sacks
+kind v block sack
+kind 7 sit hay bale
+kind 4 block snow bank
+kind o block snow pile
+kind m block pine tree
+kind 0 sit fallen tree
+kind u sit log
+grid Snow_Train 11 11
+F.. F.. Fv. F.. F94 F94 F94 F.. F.. Fn5 Fn5
+F.. F.. F.. F.. F.. F.. F.. F.. F.. F.. F..
+A.. A.. B.. B.. B.. C.. Cy2 D.. Dy3 E.. E..
+Ai. Ai. B.. Bg1 Bg1 C.. Cy2 D.. Dy3 E.. Ez.
+A.. A.. B.. Br. B.. C.. C.. D.. D.. E.. Ez.
+G.. G.. G7. G.. G.. H.. H.. H.. H.. H.. H..
+G.. G.. G.. G.. G.. H.. H.. H.. H.. H.. H..
+G.. G.. G7. G.. Go. H09 H09 H09 H.. H.. H..
+G.. G.. Go. G46 Gm. H.. H.. H.. H08 H08 H08
+G.. G.. G.. G46 G.. Ho. Hu. H.. Hm. H.. Hm.
+G.. G47 G47 G.. G.. H.. H.. H.. H.. H.. Hu.
+open Snow_Train 3 3 W door
+open Snow_Train 3 6 W door
+open Snow_Train 5 8 W door
+open Snow_Train 5 10 W door
+open Snow_Train 3 4 N door
+open Snow_Train 4 1 W window
+open Snow_Train 5 1 W window
+open Snow_Train 5 3 S window
+open Snow_Train 5 5 S window
+open Snow_Train 3 7 N window
+open Snow_Train 5 9 S window
+open Snow_Train 3 10 N window
+open Snow_Train 3 11 E window
+person D Dasher m hat
+person J Juniper f scarf
+person N Noel m hat,glasses
+person F Frosty m hat
+person S Santa m hat,scarf
+person C Comet m glasses
 person M Mrs_Claus f
-person D Dasher m
-person B Blitzen m hat,glasses,scarf
-person N Noel m glasses,scarf
-person C Comet m scarf
-person G Ginger m glasses
-person J Juniper f glasses,scarf
-person T Tinsel m hat,scarf
+person P Pebble f glasses
+person B Blitzen m hat
+person G Ginger m glasses,scarf
 silent ? Wreath m
-barred animals VDBC D off f l c g w
-barred outdoors F D
-clue V is not beside f
-clue F is row 4
-clue M dist V 3
-clue D others f 0
-clue D is col 11
-clue B is line col e
-clue N offset T * 3
-clue N is row 8
-clue C is row 9
-clue G is line col f
-clue J dir V 1 -1
-clue T is in B|C
-clue T alonewith N C
-clue * more B C
-extra V is not sees p
-extra V is not sees l
-extra F is line col w
-extra M is on c
-extra D is in A|B
-extra B is in B
-extra B is line row d
-extra N is not sees w
-extra C is beside l
-extra G is sees q
-extra J is not sees t
-extra J is not sees g
-extra T is sees l
-solution V=1:7:4 F=1:4:5 M=1:6:2 D=1:3:11 B=1:5:6 N=1:8:10 C=1:9:9 G=1:2:8 J=1:11:1 T=1:10:7 ?=1:1:3
+barred animals DCB A B C D E off y n
+barred outdoors F A B C D E
+clue D is col 3
+clue D is beside o
+clue J is line row 9
+clue N is in A|F
+clue F only beside 9
+clue S others scarf 1
+clue S is sees z
+clue C is col 6
+clue M is line row 7
+clue P dist J 18
+clue B is sees u
+clue B is not sees 0
+clue G is on y
+clue * count 0 on 0
+extra J is line col i
+extra N is in A
+extra N is sees y
+extra F is not sees v
+extra F is not sees n
+extra S is in D|E
+extra C is in H
+extra C is not sees u
+extra M is in C|H
+extra M is row 6
+extra P is not sees z
+extra P is in E|H
+extra B is not sees o
+extra G is in D
+solution D=1:8:3 J=1:1:1 N=1:3:2 F=1:2:5 S=1:5:8 C=1:9:6 M=1:6:11 P=1:10:10 B=1:11:7 G=1:4:9 ?=1:7:4
 ''',
   '''
 case christmas-huge-091
@@ -59776,80 +60036,95 @@ solution G=1:3:3 P=1:5:5 S=1:2:9 D=1:10:2 M=1:8:6 C=1:11:4 J=1:1:11 V=1:9:1 N=1:
 ''',
   '''
 case christmas-huge-102
-title The Silver Star in the Sledge Hill
-setting winterpark
+title The Silver Star in the Pine Wood
+setting snowtrain
 lost star
-area A Snowy Path
-area B Playground
-area C Sledge Hill
-area D Cafe
-area E Frozen Pond
-area F Snowy Lawn
-kind h block hedge
-kind g sit seesaw
-kind n sit bench
-kind l sit long bench
-kind a block fence
-kind f sit sledge
-kind y block corner cafe counter
-kind j sit corner bench
-kind e block ice hole
-kind d block snow pile
-kind b block pine tree
-grid Winter_Park 11 11
-B.. B.. B.. F.. F.. F.. F.. F.. A.. Ah1 Ah1
-B.. B.. B.. B.. B.. F.. F.. F.. A.. E.. E..
-B.. B.. B.. B.. B.. Fb. F.. F.. E.. E.. E..
-Bl4 B.. B.. B.. B.. B.. F.. Fb. E.. Ee. Ed.
-Bl4 B.. B.. B.. B.. D.. D.. D.. Dy7 E.. Ee.
-Bl4 B.. B.. B.. D.. D.. D.. Dy7 Dy7 E.. E..
-B.. B.. B.. Bg2 Bg2 D.. D.. D.. C.. C.. C..
-B.. B.. B.. B.. Bl3 Bn. D.. D.. C.. C.. C..
-Ba5 Ba5 Ba5 B.. Bl3 Dj8 Dj8 C.. C.. C.. Cf.
-B.. B.. B.. B.. Bl3 D.. Dj8 C.. Ca6 Ca6 Ca6
-B.. B.. B.. B.. Bn. D.. D.. C.. Cf. C.. C..
-open Winter_Park 5 9 N window
-open Winter_Park 5 9 E window
-open Winter_Park 6 5 W window
-open Winter_Park 5 8 N door
-person S Santa m glasses
-person D Dasher m
-person F Frosty m scarf
-person M Mrs_Claus f glasses,scarf
-person T Tinsel m hat,scarf
-person N Noel m hat
-person G Ginger m
-person V Vixen f
-person P Pebble f hat
+area A Engine
+area B Sleeper
+area C First Class
+area D Luggage Car
+area E Second Class
+area F Platform
+area G Shore
+area H Pine Wood
+kind i block control desk
+kind x sit bunk berth
+kind c sit seat
+kind z block luggage rack
+kind y sit seat pair table
+kind j block lantern
+kind a block trunk stack
+kind v block sack
+kind 2 block rock
+kind 4 block snow bank
+kind o block snow pile
+kind m block pine tree
+kind u sit log
+kind 0 sit fallen tree
+grid Snow_Train 11 11
+G.. G46 G.. G.. G.. H.. H.. H.. H.. H.. H..
+G.. G46 G.. G.. G.. H.. H.. H.. H.. Ho. H..
+G.. G.. G.. G.. G.. H.. H.. H.. Hm. H.. H..
+G.. G.. G.. G.. G2. H.. H.. H07 H07 H07 H..
+G.. G2. G.. G.. G.. H.. H.. H.. H.. Hu. Hm.
+G45 G45 G.. Go. G.. H.. H08 H08 H08 H.. H..
+A.. A.. B.. B.. B.. C.. Cc. D.. D.. E.. E..
+A.. Ai. B.. B.. B.. C.. C.. D.. Dz. E.. Ey2
+Ai. A.. Bx1 Bx1 B.. C.. C.. D.. D.. E.. Ey2
+F.. F.. F.. F.. F.. F.. Fj. F.. F.. F.. F..
+F.. F.. Fa4 Fa4 F.. F.. F.. F.. Fa3 Fa3 Fv.
+open Snow_Train 7 3 W door
+open Snow_Train 9 6 W door
+open Snow_Train 8 8 W door
+open Snow_Train 9 10 W door
+open Snow_Train 9 9 S door
+open Snow_Train 7 1 N window
+open Snow_Train 9 2 S window
+open Snow_Train 7 3 N window
+open Snow_Train 7 5 N window
+open Snow_Train 7 6 N window
+open Snow_Train 7 9 N window
+open Snow_Train 7 10 N window
+open Snow_Train 8 11 E window
+person M Mrs_Claus f glasses
+person D Dasher m glasses
 person C Comet m hat
+person N Noel m glasses,scarf
+person J Juniper f
+person V Vixen f hat,scarf
+person G Ginger m
+person F Frosty m
+person B Blitzen m hat,scarf
+person P Pebble f
 silent ? Star m
-barred animals DVC D off g n l f j
-barred outdoors F D
-clue S diag P
-clue S is sees d
-clue D is front window
-clue F only beside b
-clue F is row 3
-clue M is beside l
-clue T is on j
-clue N is line col h
-clue N alonewith C
-clue G is on l
-clue V with D
-clue P is not beside a
-clue C is line col b
-extra D is line col g
-extra M is not sees a
-extra M is line col l
-extra T is line row f
-extra N is in B|C
-extra G is line row e
-extra V is line row h
-extra V is in B|E
-extra P is in B|D
-extra P is line row n
-extra C is in A|C
-solution S=1:2:11 D=1:6:4 F=1:3:7 M=1:7:5 T=1:9:6 N=1:8:10 G=1:5:1 V=1:1:3 P=1:11:2 C=1:10:8 ?=1:4:9
+barred animals DCVB A B C D E off x c y
+barred outdoors F A B C D E
+clue M is in E|H
+clue M is line row z
+clue D offset C 1 *
+clue C others m 1
+clue C is beside 4
+clue N alone
+clue N is col 8
+clue J is line col v
+clue J offset C -2 *
+clue V only on 0
+clue G is on x
+clue G is areacorner
+clue F is line row 2
+clue B is line col a
+clue B only beside a
+clue P is col 7
+extra D is not sees v
+extra C is line col 4
+extra N is not sees j
+extra J is not sees o
+extra V is line col m
+extra F is line col 2
+extra B is not sees z
+extra P is not sees c
+extra P is line col c
+solution M=1:8:10 D=1:4:6 C=1:3:2 N=1:7:8 J=1:1:11 V=1:6:9 G=1:9:3 F=1:5:5 B=1:10:4 P=1:2:7 ?=1:11:1
 ''',
   '''
 case christmas-huge-103
@@ -60836,84 +61111,100 @@ solution T=1:1:10 B=1:7:1 J=1:4:11 V=1:11:7 S=1:6:6 D=1:9:2 M=1:5:3 P=1:8:4 G=1:
 ''',
   '''
 case christmas-huge-114
-title The Vanishing Candy Cane in the Sledge Hill
-setting winterpark
+title The Vanishing Candy Cane in the Pine Wood
+setting snowtrain
 lost candy_cane
-area A Sledge Hill
-area B Playground
-area C Snowy Path
-area D Frozen Pond
-area E Snowy Lawn
-area F Cafe
-kind f sit sledge
-kind w sit swing
-kind h block hedge
-kind n sit bench
-kind e block ice hole
-kind d block snow pile
-kind q block reeds
-kind b block pine tree
-kind a block fence
-kind t block table
-kind c sit chair
-kind y block corner cafe counter
-grid Winter_Park 11 11
-D.. D.. D.. D.. F.. F.. F.. F.. Fc. Ft. E..
-D.. Dq2 Dq2 D.. F.. F.. F.. F.. F.. Eb. E..
-Dd. D.. Dq2 D.. F.. F.. E.. Eb. F.. E.. E..
-D.. D.. D.. Dd. De. F.. E.. E.. E.. E.. E..
-De. D.. D.. D.. D.. F.. F.. E.. Eh4 Eh4 E..
-D.. D.. D.. D.. F.. Fc. F.. E.. Ea3 Ea3 Ea3
-D.. D.. D.. F.. Fy6 Ft. E.. E.. E.. E.. E..
-D.. D.. F.. F.. Fy6 Fy6 E.. E.. E.. E.. Ed.
-D.. D.. F.. B.. Bh1 E.. E.. Eh5 Ed. Cn. C..
-B.. B.. B.. B.. Bh1 Bh1 E.. Eh5 E.. C.. C..
-Bw. B.. B.. B.. B.. B.. B.. Af. A.. A.. A..
-open Winter_Park 1 10 N window
-open Winter_Park 3 9 W window
-open Winter_Park 7 4 N window
-open Winter_Park 4 5 E door
-open Winter_Park 6 8 W door
-open Winter_Park 9 4 N door
-person P Pebble f glasses
-person V Vixen f hat,glasses,scarf
-person J Juniper f
+area A Engine
+area B Sleeper
+area C First Class
+area D Luggage Car
+area E Second Class
+area F Platform
+area G Field
+area H Pine Wood
+kind i block control desk
+kind x sit bunk berth
+kind z block luggage rack
+kind y sit seat pair table
+kind v block sack
+kind 9 block barrier
+kind 8 block clock
+kind a block trunk stack
+kind 6 block hedge
+kind o block snow pile
+kind m block pine tree
+kind 4 block snow bank
+kind u sit log
+kind 3 block big rock
+grid Snow_Train 11 11
+G.. G.. Go. G67 G.. H48 Hm. Hu. H.. H.. H..
+G.. G66 G.. G67 G.. H48 H.. H.. H.. Hu. H..
+G.. G66 G.. G.. G.. H.. H.. H.. H.. H.. H39
+G.. G.. Gm. G.. G.. H.. H.. H.. H4a H4a H39
+G.. G.. G.. G.. G.. H.. H.. H.. Hm. H.. H..
+G.. G.. G.. G.. G.. H.. H.. H.. H.. H.. H..
+A.. A.. B.. B.. B.. C.. C.. D.. Dv. E.. Ey3
+A.. A.. B.. B.. Bx1 Cy2 Cy2 Dv. D.. E.. Ey3
+A.. Ai. B.. Bz. Bx1 C.. C.. D.. D.. E.. E..
+F.. F.. F.. Fa5 F.. F.. F.. F94 F94 F94 F..
+F.. F.. F.. Fa5 F.. F.. F.. F.. F8. F.. F..
+open Snow_Train 8 3 W door
+open Snow_Train 7 6 W door
+open Snow_Train 7 8 W door
+open Snow_Train 8 10 W door
+open Snow_Train 9 6 S door
+open Snow_Train 7 1 W window
+open Snow_Train 8 1 W window
+open Snow_Train 7 4 N window
+open Snow_Train 9 5 S window
+open Snow_Train 7 7 N window
+open Snow_Train 9 8 S window
+open Snow_Train 7 11 N window
+open Snow_Train 7 11 E window
+person T Tinsel m
+person S Santa m scarf
+person V Vixen f glasses
 person F Frosty m hat
-person S Santa m
-person M Mrs_Claus f scarf
-person C Comet m scarf
-person D Dasher m hat
-person B Blitzen m scarf
-person G Ginger m glasses,scarf
+person B Blitzen m
+person P Pebble f glasses
+person C Comet m
+person J Juniper f
+person D Dasher m
+person N Noel m scarf
 silent ? Candy_cane m
-barred animals VCDB F off f w n c
-barred outdoors F F
-clue P is not sees c
-clue P is line row a
-clue V offset S * 1
-clue V is line row e
-clue J is not sees q
-clue F is on f
-clue S dir B 1 -1
-clue S is not sees e
-clue M is front door
-clue C is not beside d
-clue D offset J * 3
-clue B is col 5
-clue G offset M * -1
-clue * more F B
-extra P is not sees d
-extra V is in D
-extra J is in A|F
-extra J is line row q
-extra S is beside w
-extra M is in C|F
-extra C is sees n
-extra D only beside b
-extra B is areacorner
-extra G is in C|D
-extra G is in D|E
-solution P=1:6:6 V=1:4:2 J=1:2:7 F=1:11:8 S=1:10:1 M=1:8:4 C=1:9:11 D=1:3:10 B=1:5:5 G=1:1:3 ?=1:7:9
+barred animals VBCD A B C D E off x y
+barred outdoors F A B C D E
+clue T is row 1
+clue S dist N 3
+clue S is not sees y
+clue V dist C 5
+clue V is row 6
+clue F offset T * -2
+clue F is sees o
+clue B is beside 6
+clue B is row 3
+clue P dir N -1 -1
+clue C is line col m
+clue J is not sees o
+clue D is sees 4
+clue D with C
+clue N is in C|E
+clue * more C B
+clue * group f not border
+extra T is sees 6
+extra S is in D|E
+extra V is in G
+extra F is line row 4
+extra B is not sees z
+extra P is areacorner
+extra P only beside y
+extra C is not sees 3
+extra C is line col y
+extra J is in F|H
+extra J is not sees 9
+extra D is beside 4
+extra N is sees 3
+solution T=1:1:5 S=1:9:9 V=1:6:4 F=1:2:3 B=1:3:1 P=1:7:6 C=1:4:7 J=1:10:2 D=1:5:10 N=1:8:11 ?=1:11:8
 ''',
   '''
 case christmas-huge-115
@@ -61904,82 +62195,95 @@ solution M=1:3:3 N=1:6:11 J=1:1:2 T=1:4:6 G=1:2:1 S=1:5:10 B=1:11:9 C=1:8:5 V=1:
 ''',
   '''
 case christmas-huge-126
-title The Tiny Wreath in the Snowy Lawn
-setting winterpark
+title The Tiny Wreath in the Engine
+setting snowtrain
 lost wreath
-area A Playground
-area B Snowy Path
-area C Sledge Hill
-area D Snowy Lawn
-area E Cafe
-area F Frozen Pond
-kind g sit seesaw
-kind n sit bench
-kind h block hedge
-kind a block fence
-kind f sit sledge
-kind u sit toboggan
-kind x block log pile
-kind t block table
-kind c sit chair
-kind q block reeds
-grid Winter_Park 11 11
-An. An. A.. A.. A.. A.. A.. A.. A.. B.. B..
-A.. A.. A.. A.. Ag1 Ag1 E.. Ec. Et. B.. B..
-D.. D.. D.. A.. E.. E.. E.. E.. B.. B.. B..
-D.. Dh7 D.. D.. D.. Bn. Bh4 B.. B.. B.. B..
-Dh7 Dh7 D.. D.. B.. B.. Bh4 Bh4 B.. B.. B..
-D.. D.. Dn. C.. Ba3 Ba3 Ba3 B.. Bh2 B.. B..
-C.. Cf. C.. C.. C.. C.. B.. F.. Bh2 B.. B..
-C.. C.. C.. C.. C.. C.. F.. F.. B.. B.. B..
-C.. C.. C.. C.. C.. C.. F.. Fq8 F.. Bn. B..
-C.. C.. C.. C.. C.. Cu5 F.. Fq8 Fq8 B.. B..
-C.. Cx6 Cx6 Cx6 Cf. Cu5 C.. F.. F.. B.. B..
-open Winter_Park 2 7 N window
-open Winter_Park 2 8 N window
-open Winter_Park 3 5 S window
-person N Noel m
-person V Vixen f hat,glasses
-person C Comet m hat
-person P Pebble f hat
-person J Juniper f
-person G Ginger m glasses,scarf
-person T Tinsel m
-person B Blitzen m
-person M Mrs_Claus f hat,scarf
-person F Frosty m
+area A Engine
+area B Luggage Car
+area C Dining Car
+area D First Class
+area E Sleeper
+area F Platform
+area G Field
+area H Shore
+kind i block control desk
+kind v block sack
+kind n sit mail sacks
+kind r block dining table
+kind y sit seat pair table
+kind x sit bunk berth
+kind 9 block barrier
+kind 8 block clock
+kind 6 block hedge
+kind m block pine tree
+kind 4 block snow bank
+kind 2 block rock
+kind 5 block reeds
+kind o block snow pile
+kind u sit log
+grid Snow_Train 11 11
+G.. G.. G.. G.. G.. H.. H.. H.. H.. H.. H..
+Gm. G.. G.. G.. G.. H.. H.. H.. H.. H58 Ho.
+G.. G.. G.. G.. G.. Hu. H.. H.. H.. H58 H58
+Gm. G.. G.. G.. G65 H.. H.. H2. H.. H.. H..
+G.. G.. G.. G65 G65 H57 H57 H.. H.. H.. Ho.
+G46 G46 G.. G.. G.. H57 H2. H.. H.. H.. H..
+A.. A.. B.. Bn1 B.. C.. C.. D.. D.. E.. E..
+Ai. A.. B.. Bn1 B.. Cr. C.. D.. Dy2 E.. E..
+A.. A.. Bv. B.. B.. C.. Cr. D.. Dy2 Ex3 Ex3
+F8. F.. F.. F.. F.. F.. F94 F94 F94 F.. F..
+F.. F.. F.. F.. F.. F.. F.. F.. F.. F.. F..
+open Snow_Train 7 3 W door
+open Snow_Train 9 6 W door
+open Snow_Train 7 8 W door
+open Snow_Train 7 10 W door
+open Snow_Train 9 5 S door
+open Snow_Train 7 1 W window
+open Snow_Train 8 1 W window
+open Snow_Train 7 4 N window
+open Snow_Train 9 4 S window
+open Snow_Train 9 7 S window
+open Snow_Train 7 8 N window
+open Snow_Train 7 10 N window
+open Snow_Train 9 11 E window
+person D Dasher m
+person N Noel m glasses,scarf
+person T Tinsel m glasses
+person J Juniper f glasses
+person V Vixen f hat
+person P Pebble f glasses
+person C Comet m scarf
+person M Mrs_Claus f hat,glasses
+person B Blitzen m hat
+person S Santa m scarf
 silent ? Wreath m
-barred animals VCB E off g n f u c
-barred outdoors F E off u
-clue N is line col c
-clue V is line row h
-clue V is not beside h
-clue C is not sees n
-clue P is sees c
-clue J is in B|D
-clue G is line row x
-clue G alone
-clue T notwith V
-clue T is beside x
-clue B is col 2
-clue B is line row q
-clue M dist C 4
-clue M dir C 1 -1
-clue F diag J
-clue F is sees x
-extra N is in A|B
-extra N is not sees a
-extra V is line col a
-extra C is not sees x
-extra C is not sees u
-extra P only beside c
-extra J is sees n
-extra J is line row a
-extra G is sees q
-extra T is sees u
-extra M is not sees t
-extra F is line col x
-solution N=1:1:8 V=1:5:5 C=1:4:11 P=1:2:7 J=1:6:1 G=1:11:9 T=1:10:4 B=1:9:2 M=1:7:10 F=1:8:3 ?=1:3:6
+barred animals DVCB A B C D E off n y x
+clue D is beside 8
+clue N is not beside r
+clue N alone
+clue T only beside 4
+clue J others any 2
+clue J others hat 2
+clue V is border
+clue V is not sees 2
+clue P offset J * -2
+clue P is row 9
+clue C is not sees m
+clue M dist B 7
+clue M is line col 5
+clue B is beside 6
+clue S only beside v
+clue * group glasses not border
+extra N is not sees n
+extra T is line row 6
+extra J is line row m
+extra V is in E|H
+extra P is sees r
+extra C is not sees o
+extra C is not border
+extra M is line col x
+extra B is col 5
+solution D=1:11:1 N=1:7:9 T=1:5:2 J=1:2:8 V=1:1:7 P=1:9:6 C=1:3:4 M=1:4:10 B=1:6:5 S=1:8:3 ?=1:10:11
 ''',
   '''
 case christmas-huge-127
@@ -62998,85 +63302,103 @@ solution N=1:4:1 B=1:7:9 M=1:11:3 J=1:12:8 S=1:5:5 F=1:8:12 G=1:9:6 V=1:6:10 C=1
 ''',
   '''
 case christmas-huge-138
-title The Precious Present in the Snowy Path
-setting winterpark
+title The Precious Present in the Luggage Car
+setting snowtrain
 lost present
-area A Snowy Lawn
-area B Snowy Path
-area C Frozen Pond
-area D Sledge Hill
-area E Playground
-area F Cafe
-kind n sit bench
-kind h block hedge
-kind b block pine tree
-kind e block ice hole
-kind q block reeds
-kind f sit sledge
-kind d block snow pile
-kind w sit swing
+area A Engine
+area B Dining Car
+area C Sleeper
+area D Luggage Car
+area E First Class
+area F Second Class
+area G Platform
+area H Pine Wood
+area I Shore
+kind i block control desk
 kind t block table
-kind c sit chair
-kind y block corner cafe counter
-grid Winter_Park 12 12
-E.. E.. E.. E.. E.. A.. A.. Dh6 D.. D.. Dh5 Df.
-E.. E.. Ew. A.. A.. Ah1 An. Dh6 D.. Df. Dh5 Bb.
-E.. E.. E.. A.. A.. Ah1 D.. D.. D.. D.. D.. B..
-F.. F.. Ew. An. A.. A.. D.. D.. D.. D.. B.. B..
-Fy7 Fy7 F.. F.. F.. Fc. C.. Ce. B.. B.. B.. Bb.
-Fy7 Fc. F.. F.. F.. Ft. Cq3 Cq3 B.. B.. Bn. Bh2
-F.. Ft. F.. F.. F.. C.. Cq3 C.. C.. C.. B.. Bh2
-F.. F.. Cf. F.. F.. C.. C.. C.. C.. Cf. C.. B..
-F.. F.. C.. C.. C.. C.. C.. C.. C.. C.. B.. B..
-C.. C.. C.. Cd. C.. C.. C.. C.. C.. C.. C.. C..
-C.. C.. C.. C.. C.. C.. C.. Cq4 C.. C.. C.. C..
-C.. C.. C.. C.. C.. C.. Cq4 Cq4 C.. Ce. Cd. C..
-open Winter_Park 5 3 N window
-open Winter_Park 7 5 E window
-open Winter_Park 9 1 W window
-person B Blitzen m glasses,scarf
+kind x sit bunk berth
+kind v block sack
+kind y sit seat pair table
+kind j block lantern
+kind 8 block clock
+kind m block pine tree
+kind 4 block snow bank
+kind 3 block big rock
+kind u sit log
+kind o block snow pile
+grid Snow_Train 12 12
+Hu. H.. H.. H35 H35 H.. I.. I.. I38 I.. I4b I..
+Hm. H.. H.. Hm. H.. H.. I.. I.. I38 I.. I4b I..
+H.. H.. H.. H.. Hu. H.. I.. Iu. I.. I.. I.. I..
+H.. H.. H.. H37 H37 H.. I.. I49 I49 I.. I.. Iu.
+H46 H46 H.. H.. H.. H.. I.. I.. I.. I.. I.. I..
+H.. H.. H.. H.. H.. H.. I.. I.. I.. I.. I.. I..
+H44 H44 H.. H.. H.. H.. I3a I3a Io. Io. I.. I..
+Ai. A.. B.. Bt. C.. C.. D.. D.. Ey2 Ey2 F.. F..
+A.. A.. B.. Bt. C.. Cx1 D.. D.. E.. E.. F.. F..
+A.. Ai. B.. B.. C.. Cx1 D.. Dv. E.. E.. Fy3 Fy3
+G.. G.. G.. G.. G.. Gv. G.. G.. G.. G8. Gj. Gv.
+G.. G.. G.. Gj. G.. G.. G.. G.. G.. G.. G.. G..
+open Snow_Train 9 3 W door
+open Snow_Train 10 5 W door
+open Snow_Train 8 7 W door
+open Snow_Train 9 9 W door
+open Snow_Train 9 11 W door
+open Snow_Train 10 4 S door
+open Snow_Train 8 1 W window
+open Snow_Train 8 2 N window
+open Snow_Train 10 3 S window
+open Snow_Train 8 6 N window
+open Snow_Train 10 8 S window
+open Snow_Train 8 9 N window
+open Snow_Train 8 12 E window
+open Snow_Train 9 12 E window
+person V Vixen f glasses
+person N Noel m glasses
+person G Ginger m
 person S Santa m glasses
-person C Comet m
-person T Tinsel m
-person M Mrs_Claus f
-person F Frosty m
-person V Vixen f hat,scarf
-person J Juniper f hat,scarf
-person G Ginger m hat
-person D Dasher m hat
-person P Pebble f scarf
+person C Comet m scarf
+person F Frosty m hat,glasses,scarf
+person T Tinsel m hat
+person P Pebble f glasses,scarf
+person J Juniper f hat
+person B Blitzen m
+person M Mrs_Claus f glasses
 silent ? Present m
-barred animals BCVD F off n f w c
-barred outdoors F F
-clue B offset P * -1
-clue B is row 8
-clue S is col 5
-clue S is in D|E
-clue C is beside q
-clue T dir V 0 -1
-clue T is not border
-clue M is line row c
-clue F offset M -1 *
-clue V is line col d
-clue J is beside n
-clue G is col 2
-clue D is beside f
-clue P is on f
-extra C is line col t
-extra T is not sees b
-extra M is line col n
-extra M is in B|C
-extra F is line col b
-extra F is not sees q
-extra V is line row q
-extra V is in C|D
-extra J is line row h
-extra J is in A|C
-extra G is beside y
-extra D is in C|F
-extra D is not sees e
-extra P is col 10
-solution B=1:8:9 S=1:1:5 C=1:12:6 T=1:10:8 M=1:5:7 F=1:4:12 V=1:11:11 J=1:3:4 G=1:6:2 D=1:9:3 P=1:2:10 ?=1:7:1
+barred animals VCB A B C D E F off x y
+barred outdoors F A B C D E F
+clue V dir J 0 -1
+clue N is line col j
+clue N is beside 3
+clue G is sees 4
+clue G offset F 2 *
+clue S only beside m
+clue S is not sees 3
+clue C is beside u
+clue F alonewith P B
+clue T is front window
+clue P is not in G
+clue J is col 11
+clue J is line row t
+clue J is areacorner
+clue B is not beside 3
+clue M others m 0
+clue * group f not border
+extra V is in F|H
+extra G is in A|B
+extra S is not sees u
+extra C is line col v
+extra C is line row u
+extra F is in H|I
+extra F is not sees x
+extra T is row 11
+extra P is line col 8
+extra P is in B|I
+extra B is sees 3
+extra B is row 1
+extra M is not sees 4
+extra M is in A|E
+solution V=1:6:5 N=1:5:4 G=1:9:2 S=1:2:3 C=1:3:6 F=1:7:12 T=1:11:8 P=1:4:10 J=1:8:11 B=1:1:7 M=1:10:9 ?=1:12:1
 ''',
   '''
 case christmas-huge-139
@@ -64163,88 +64485,102 @@ solution T=1:11:4 V=1:12:9 J=1:3:7 C=1:5:12 B=1:10:10 G=1:2:8 P=1:4:5 D=1:6:11 S
 ''',
   '''
 case christmas-huge-150
-title The Little Mitten in the Snowy Path
-setting winterpark
+title The Little Mitten in the Dining Car
+setting snowtrain
 lost mitten
-area A Sledge Hill
-area B Playground
-area C Snowy Lawn
-area D Snowy Path
-area E Frozen Pond
-area F Cafe
-kind f sit sledge
-kind u sit toboggan
-kind b block pine tree
-kind g sit seesaw
-kind w sit swing
-kind h block hedge
-kind a block fence
-kind n sit bench
-kind l sit long bench
-kind q block reeds
-kind e block ice hole
-kind d block snow pile
+area A Engine
+area B Dining Car
+area C Second Class
+area D Sleeper
+area E First Class
+area F Luggage Car
+area G Platform
+area H Pine Wood
+area I Field
+kind i block control desk
 kind t block table
-kind c sit chair
-grid Winter_Park 12 12
-C.. E.. Ee. E.. E.. E.. E.. Ed. E.. B.. B.. B..
-C.. Eqa Eqa E.. E.. E.. E.. E.. B.. B.. B.. B..
-Cb. E.. Eqa E.. E.. Dl9 D.. E.. Bh3 Bh3 B.. Bw.
-C.. C.. E.. Ee. D.. Dl9 D.. B.. B.. B.. B.. B..
-C.. C.. C.. C.. D.. Dl9 D.. B.. B.. B.. B.. B..
-C.. Cn. C.. C.. C.. D.. B.. Bw. B.. B.. B.. A..
-C.. C.. Ch8 C.. C.. D.. Ba5 Ba5 Ba5 B.. B.. A..
-C.. C.. Ch8 C.. D.. D.. B.. B.. B.. B.. Ab. Au1
-Cl6 C.. C.. C.. Dn. B.. B.. Bh4 A.. A.. A.. Au1
-Cl6 C.. C.. Bg2 Bg2 B.. F.. Bh4 A.. A.. A.. A..
-Cl6 Ch7 C.. B.. B.. B.. Fc. A.. A.. Af. A.. A..
-C.. Ch7 Cn. B.. B.. B.. Ft. A.. Ab. A.. A.. Af.
-open Winter_Park 10 7 E window
-open Winter_Park 12 7 E window
-person J Juniper f glasses
-person T Tinsel m hat,glasses
+kind y sit seat pair table
+kind x sit bunk berth
+kind c sit seat
+kind l block suitcase
+kind 9 block barrier
+kind v block sack
+kind j block lantern
+kind 8 block clock
+kind m block pine tree
+kind 0 sit fallen tree
+kind 3 block big rock
+kind u sit log
+kind 6 block hedge
+kind o block snow pile
+kind 4 block snow bank
+grid Snow_Train 12 12
+H.. Hu. H.. H.. H04 H.. I.. I.. I4a I4a I.. I..
+H.. H.. H.. H.. H04 Hm. I08 I08 I08 I.. Io. I..
+H06 Hu. H35 H35 H04 H.. I.. I.. I.. I.. I.. I69
+H06 H.. H.. H.. H.. H.. I.. I.. I.. I.. I.. I69
+H06 H.. H.. H.. H.. H.. I.. I.. I.. I.. Io. I..
+H.. H.. H.. H.. H.. Hm. I.. I.. I.. I.. I.. I..
+H.. H.. H.. H.. H.. H.. I.. I.. I67 I67 I.. I..
+A.. A.. B.. Bt. C.. C.. D.. D.. E.. Ec. F.. F..
+Ai. Ai. B.. B.. Cy1 Cy1 D.. D.. E.. E.. F.. Fl.
+A.. A.. B.. B.. C.. C.. Dx2 Dx2 E.. E.. F.. F..
+G.. G8. G.. G.. G.. Gv. G93 G93 G93 G.. Gj. G..
+G.. G.. Gj. G.. G.. G.. G.. G.. G.. G.. Gv. G..
+open Snow_Train 10 3 W door
+open Snow_Train 10 5 W door
+open Snow_Train 8 7 W door
+open Snow_Train 9 9 W door
+open Snow_Train 10 11 W door
+open Snow_Train 10 3 S door
+open Snow_Train 8 2 N window
+open Snow_Train 10 1 W window
+open Snow_Train 8 4 N window
+open Snow_Train 8 6 N window
+open Snow_Train 8 8 N window
+open Snow_Train 10 9 S window
+open Snow_Train 8 12 E window
+open Snow_Train 10 11 S window
+person N Noel m
+person V Vixen f scarf
+person P Pebble f hat
+person M Mrs_Claus f
+person C Comet m glasses
+person D Dasher m glasses
+person B Blitzen m
+person J Juniper f
+person G Ginger m
+person F Frosty m glasses
 person S Santa m
-person G Ginger m glasses
-person C Comet m glasses,scarf
-person B Blitzen m hat
-person M Mrs_Claus f glasses,scarf
-person N Noel m hat
-person F Frosty m
-person P Pebble f scarf
-person D Dasher m hat,glasses
 silent ? Mitten m
-barred animals CBD F off f u g w n l c
-barred outdoors F F off u
-clue J is line row b
-clue T is sees q
-clue T is areacorner
-clue S is line col h
-clue S is beside f
-clue G offset D -1 *
-clue G is in A|C
-clue C is sees t
-clue B is row 6
-clue M is col 2
-clue N is in B|C
-clue F alonewith B D
-clue F is line row n
-clue P with C
-clue D only beside h
-clue D is line col f
-extra J is in A|F
-extra J is not sees t
-extra T is beside e
-extra S is sees b
-extra G is border
-extra B is in A|B
-extra M is line col n
-extra M is not sees e
-extra N is not sees n
-extra N is not sees w
-extra F is in B|D
-extra P is line row l
-extra P is line col b
-solution J=1:8:12 T=1:4:3 S=1:11:9 G=1:1:1 C=1:12:8 B=1:6:7 M=1:5:2 N=1:7:5 F=1:9:6 P=1:10:11 D=1:2:10 ?=1:3:4
+barred animals VCDB A B C D E F off y x c
+barred outdoors F A B C D E F
+clue N is beside u
+clue V is front window
+clue P is beside l
+clue M is beside 6
+clue M is line col l
+clue C dir N -1 0
+clue C is not sees 0
+clue D is not beside x
+clue B is in C|I
+clue B is col 9
+clue J is in A|H
+clue G is in C
+clue G is row 10
+clue F others glasses 1
+clue F is col 2
+clue F is sees 0
+clue S is col 3
+clue * group glasses not border
+extra N is not sees i
+extra N is line col i
+extra V is in E|I
+extra D is in F|G
+extra B is line row m
+extra J is line row 0
+extra S is not sees 3
+solution N=1:3:1 V=1:7:8 P=1:9:11 M=1:5:12 C=1:2:5 D=1:11:10 B=1:6:9 J=1:1:4 G=1:10:6 F=1:4:2 S=1:8:3 ?=1:12:7
 ''',
   '''
 case christmas-huge-151
@@ -65321,91 +65657,103 @@ solution V=1:7:2 P=1:12:8 S=1:8:9 G=1:10:6 B=1:6:1 J=1:1:4 N=1:4:3 F=1:11:11 T=1
 ''',
   '''
 case christmas-huge-162
-title The Precious Wreath in the Snowy Lawn
-setting winterpark
+title The Precious Wreath in the Engine
+setting snowtrain
 lost wreath
-area A Snowy Lawn
-area B Cafe
-area C Sledge Hill
-area D Snowy Path
-area E Playground
-area F Frozen Pond
-kind l sit long bench
-kind k block counter
-kind t block table
-kind c sit chair
-kind o block long table
-kind f sit sledge
-kind u sit toboggan
-kind h block hedge
-kind d block snow pile
-kind p block lantern
-kind w sit swing
-kind a block fence
-kind n sit bench
-kind q block reeds
-grid Winter_Park 12 12
-D.. Dp. Dp. D.. E.. E.. E.. E.. C.. C.. Cd. C..
-D.. D.. E.. D.. E.. E.. E.. En. E.. C.. C.. C..
-D.. D.. E.. E.. E.. Ew. E.. E.. E.. Ch5 Ch5 C..
-E.. E.. E.. Ea7 Ea7 Ea7 E.. E.. E.. C.. C.. C..
-A.. A.. E.. F.. E.. E.. E.. E.. C.. C.. C.. C..
-A.. A.. F.. F.. E.. En. E.. Ew. C.. C.. C.. Cd.
-A.. F.. F.. F.. F.. F.. E.. E.. C.. Ch6 C.. C..
-A.. F.. F.. F.. Ff. F.. B.. C.. C.. Ch6 C.. C..
-Al1 A.. A.. F.. Ff. B.. B.. C.. C.. C.. C.. Cf.
-Al1 A.. A.. F.. Fq8 B.. B.. C.. C.. Cf. C.. C..
-Al1 B.. B.. Fq8 Fq8 Bc. Bo3 Bk2 Cu4 Cu4 C.. C..
-B.. Bt. Bc. B.. B.. B.. Bo3 Bk2 B.. B.. B.. B..
-open Winter_Park 11 2 W window
-open Winter_Park 12 1 W window
-open Winter_Park 12 12 N window
-open Winter_Park 8 7 N door
-person N Noel m hat,scarf
-person V Vixen f hat,glasses
-person J Juniper f hat
-person G Ginger m
+area A Engine
+area B Luggage Car
+area C Sleeper
+area D Second Class
+area E Dining Car
+area F First Class
+area G Platform
+area H Field
+area I Shore
+kind i block control desk
+kind z block luggage rack
+kind x sit bunk berth
+kind c sit seat
+kind r block dining table
+kind y sit seat pair table
+kind j block lantern
+kind 8 block clock
+kind l block suitcase
+kind 6 block hedge
+kind 4 block snow bank
+kind 7 sit hay bale
+kind o block snow pile
+kind 3 block big rock
+kind 0 sit fallen tree
+grid Snow_Train 12 12
+Ho. H.. H.. H.. H.. H.. I.. I.. I.. I.. Io. I..
+H44 H44 H.. H.. H.. H.. I.. I.. I.. I.. I.. I..
+H.. H.. H46 H46 H.. Ho. Io. I.. I.. I.. I.. I0a
+H.. H.. H7. H.. H.. H.. I.. I.. I09 I37 I.. I0a
+H.. H65 H65 H.. H.. H.. I.. I.. I09 I37 I.. I0a
+H.. H.. H7. H.. H.. H.. I.. I.. I09 I.. I.. I..
+H.. H63 H63 H.. H.. H.. I.. I.. I.. I.. I38 I38
+A.. A.. B.. Bz. C.. C.. D.. Dc. Er. E.. F.. F..
+Ai. A.. B.. B.. C.. C.. D.. Dc. Er. E.. Fy2 Fy2
+A.. A.. Bz. B.. Cx1 Cx1 D.. D.. E.. E.. F.. F..
+G.. G.. G.. Gl. G.. G.. G.. G.. G.. Gj. G.. Gj.
+G.. G.. G.. G.. G.. G.. G.. Gl. G.. G.. G.. G8.
+open Snow_Train 8 3 W door
+open Snow_Train 9 5 W door
+open Snow_Train 9 7 W door
+open Snow_Train 10 9 W door
+open Snow_Train 10 11 W door
+open Snow_Train 10 7 S door
+open Snow_Train 8 1 N window
+open Snow_Train 10 2 S window
+open Snow_Train 8 3 N window
+open Snow_Train 8 6 N window
+open Snow_Train 8 7 N window
+open Snow_Train 8 9 N window
+open Snow_Train 8 11 N window
+open Snow_Train 9 12 E window
+person J Juniper f glasses,scarf
+person V Vixen f hat,scarf
+person B Blitzen m
+person M Mrs_Claus f hat,scarf
+person N Noel m scarf
 person S Santa m hat
-person F Frosty m glasses
-person D Dasher m hat,scarf
-person C Comet m
-person T Tinsel m scarf
-person M Mrs_Claus f
-person P Pebble f
+person G Ginger m hat
+person P Pebble f glasses,scarf
+person T Tinsel m glasses
+person C Comet m glasses
+person F Frosty m hat,glasses
 silent ? Wreath m
-barred animals VDC B off l c f u w n
-barred outdoors F B off u
-clue N dist C 20
-clue V dist G 5
-clue J is not in B
-clue J is areacorner
-clue G others f 1
-clue G others scarf 2
-clue S is line col k
-clue F offset G * 3
-clue F is beside a
-clue D is line col o
-clue C is sees h
-clue T is in B|E
-clue M is col 4
-clue M is line row n
-clue P is beside h
-extra N is in B|D
-extra N is not sees k
-extra V is in E
-extra J is sees u
-extra G is not sees o
-extra S is not sees h
-extra S is in B|C
-extra F is line col c
-extra D is not sees a
-extra C is line col h
-extra C is line col d
-extra T is row 3
-extra T is line row w
-extra P is line col u
-extra P is line col f
-solution N=1:12:1 V=1:1:5 J=1:11:12 G=1:4:3 S=1:10:8 F=1:5:6 D=1:7:7 C=1:2:11 T=1:3:9 M=1:6:4 P=1:9:10 ?=1:8:2
+barred animals VBC A B C D E F off x c y
+barred outdoors F A B C D E F
+clue J is not sees 7
+clue V is front window
+clue B is col 6
+clue M only beside i
+clue M offset J 1 *
+clue M dist G 6
+clue N is line col j
+clue N is not beside 3
+clue S offset B 1 *
+clue S is in F
+clue G is not sees c
+clue P is line col 0
+clue T is col 12
+clue C is line col 4
+clue C is sees o
+clue F is sees 6
+extra J only on c
+extra V is line col 6
+extra B is not border
+extra B is in A|H
+extra N is in C|I
+extra S is row 8
+extra G is on 7
+extra P is beside 0
+extra T is not sees o
+extra T is in D|I
+extra C is line col z
+extra F is not sees x
+solution J=1:9:8 V=1:11:2 B=1:7:6 M=1:10:1 N=1:2:10 S=1:8:11 G=1:6:3 P=1:3:9 T=1:4:12 C=1:1:4 F=1:5:5 ?=1:12:7
 ''',
   '''
 case christmas-huge-163
@@ -66455,85 +66803,104 @@ solution P=1:11:4 S=1:5:8 J=1:7:5 T=1:8:3 M=1:9:7 F=1:10:11 V=1:1:10 D=1:2:9 N=1
 ''',
   '''
 case christmas-huge-174
-title The Special Present in the Snowy Path
-setting winterpark
+title The Special Present in the Pine Wood
+setting snowtrain
 lost present
-area A Cafe
-area B Sledge Hill
-area C Snowy Lawn
-area D Frozen Pond
-area E Snowy Path
-area F Playground
-kind t block table
-kind c sit chair
-kind f sit sledge
-kind u sit toboggan
-kind h block hedge
-kind d block snow pile
-kind b block pine tree
-kind a block fence
-kind q block reeds
-kind g sit seesaw
-kind n sit bench
-grid Winter_Park 12 12
-Fga Fga Fhb F.. Fn. F.. F.. F.. B.. B.. B.. B..
-F.. F.. Fhb Fac Fac Fac A.. Ac. Bu1 Bu1 B.. B..
-F.. F.. F.. F.. F.. F.. F.. At. E.. E.. B.. Bf.
-D.. F.. F.. F.. C.. C.. E.. E.. E.. B.. B.. B..
-Dq6 Dq6 D.. C.. C.. C.. E.. E.. Ea8 Ea8 Ea8 B..
-D.. Dq6 D.. C.. C.. C.. C.. E.. E.. E.. E.. Eb.
-D.. D.. C.. Ca4 Ca4 Ca4 C.. E.. E.. E.. E.. E..
-D.. D.. C.. C.. C.. C.. C.. E.. E.. Ea7 Ea7 Ea7
-D.. D.. Ch3 Ch3 C.. C.. C.. Cd. C.. E.. E.. Eh9
-D.. Df. Ca5 Ca5 Ca5 Ch2 Ch2 C.. C.. E.. Eb. Eh9
-Df. D.. C.. C.. C.. C.. Ch2 C.. C.. E.. E.. E..
-D.. D.. C.. C.. Cb. C.. C.. Cb. C.. Cd. C.. E..
-open Winter_Park 2 7 W window
-open Winter_Park 2 8 N window
-person B Blitzen m glasses
-person P Pebble f scarf
-person N Noel m scarf
-person S Santa m
-person G Ginger m
-person D Dasher m hat,scarf
-person C Comet m
-person T Tinsel m hat
-person M Mrs_Claus f
-person V Vixen f hat
+area A Engine
+area B Second Class
+area C Sleeper
+area D First Class
+area E Luggage Car
+area F Dining Car
+area G Platform
+area H Field
+area I Pine Wood
+kind i block control desk
+kind c sit seat
+kind x sit bunk berth
+kind y sit seat pair table
+kind v block sack
+kind r block dining table
+kind 9 block barrier
+kind l block suitcase
+kind 7 sit hay bale
+kind 4 block snow bank
+kind 6 block hedge
+kind o block snow pile
+kind m block pine tree
+kind u sit log
+grid Snow_Train 12 12
+G.. G.. G.. G.. G.. Gl. G.. G93 G93 G93 G.. G..
+Gl. G.. G.. G.. G.. G.. G.. G.. G.. G.. G.. G..
+Ai. A.. B.. Bc. C.. Cx1 Dy2 Dy2 Ev. E.. F.. Fr.
+A.. Ai. B.. B.. C.. Cx1 D.. D.. E.. E.. F.. Fr.
+A.. A.. B.. B.. C.. C.. D.. D.. Ev. E.. F.. F..
+H.. H.. H.. H.. H.. H.. I.. I.. I.. I.. I.. I..
+H7. H7. H.. H.. H.. H.. I.. I.. I.. I.. Iu. I..
+H.. H.. H.. H.. H.. H.. I.. I.. Io. I.. I.. I..
+H.. Ho. H.. H.. H.. H44 I.. I.. I.. I.. I.. I..
+H.. H.. H.. H.. H.. H44 I.. I47 I47 I.. I.. I..
+H66 H45 H45 H.. H.. Ho. Im. I.. Io. I.. I.. I..
+H66 H.. H.. H.. H.. H.. Im. I.. I.. I.. I.. Iu.
+open Snow_Train 3 3 W door
+open Snow_Train 4 5 W door
+open Snow_Train 5 7 W door
+open Snow_Train 4 9 W door
+open Snow_Train 3 11 W door
+open Snow_Train 3 3 N door
+open Snow_Train 3 2 N window
+open Snow_Train 5 2 S window
+open Snow_Train 3 4 N window
+open Snow_Train 3 6 N window
+open Snow_Train 3 8 N window
+open Snow_Train 5 9 S window
+open Snow_Train 3 12 E window
+open Snow_Train 5 11 S window
+person N Noel m glasses
 person J Juniper f
+person D Dasher m scarf
+person M Mrs_Claus f hat,glasses
+person V Vixen f hat,scarf
+person S Santa m
+person F Frosty m glasses
+person B Blitzen m
+person C Comet m
+person T Tinsel m
+person P Pebble f hat
 silent ? Present m
-barred animals BDCV A off c f u g n
-clue B is col 5
-clue P is line row b
-clue P is line row h
-clue N is in C|D
-clue S is row 1
-clue G is on u
-clue G is areacorner
-clue D others f 3
-clue D is beside d
-clue C is row 8
-clue T alone
-clue T only beside a
-clue M is in D|E
-clue M only beside f
-clue V is not sees a
-clue V is beside h
-clue J is sees h
-extra B is not sees h
-extra B is in B|C
-extra P is not sees q
-extra N is in C|E
-extra S is on g
-extra D is not sees b
-extra C is line col h
-extra C is line col a
-extra T is line col u
+barred animals DVBC A B C D E F off c x y
+barred outdoors F A B C D E F
+clue N is in F|I
+clue J is beside o
+clue J is line col 6
+clue D is not in E
+clue M only beside m
+clue V dir T -1 1
+clue S dir N 1 -1
+clue S is in B|G
+clue F diag T
+clue B is in H
+clue B is col 3
+clue C is beside 7
+clue C is sees o
+clue T others any 3
+clue P is in G
+clue P is not beside l
+clue P is line col o
+clue * count 0 on 7
+clue * group hat not border
+extra N is line row i
+extra D is not sees 7
+extra D is not sees c
 extra M is not border
-extra V is not sees g
-extra J is in C|F
-extra J is not sees n
-solution B=1:4:5 P=1:10:8 N=1:5:4 S=1:1:1 G=1:2:9 D=1:12:11 C=1:8:3 T=1:7:10 M=1:9:2 V=1:11:6 J=1:6:7 ?=1:3:12
+extra V is line col 4
+extra V is in I
+extra S is in B|D
+extra F is line row 4
+extra F is in B|I
+extra B is beside 4
+extra T is sees 7
+solution N=1:3:11 J=1:9:1 D=1:1:5 M=1:10:7 V=1:6:8 S=1:4:4 F=1:11:10 B=1:12:3 C=1:8:2 T=1:7:6 P=1:2:9 ?=1:5:12
 ''',
   '''
 case christmas-huge-175
@@ -67598,92 +67965,106 @@ solution M=1:1:9 G=1:7:8 S=1:11:6 B=1:8:2 C=1:6:1 J=1:5:3 T=1:3:5 D=1:9:12 N=1:2
 ''',
   '''
 case christmas-huge-186
-title The Peculiar Mitten in the Playground
-setting winterpark
+title The Peculiar Mitten in the Dining Car
+setting snowtrain
 lost mitten
-area A Snowy Lawn
-area B Sledge Hill
-area C Snowy Path
-area D Cafe
-area E Playground
-area F Frozen Pond
-kind a block fence
-kind d block snow pile
-kind f sit sledge
-kind h block hedge
-kind l sit long bench
-kind n sit bench
-kind y block corner cafe counter
-kind c sit chair
-kind t block table
-kind w sit swing
-kind q block reeds
-kind e block ice hole
-grid Winter_Park 12 12
-E.. Aa1 Aa1 Aa1 A.. A.. C.. C.. C.. Cl3 Cl3 Cl3
-E.. A.. A.. A.. A.. A.. C.. C.. C.. C.. C.. C..
-E.. A.. Ad. A.. A.. Eh7 Eh7 B.. Cn. C.. C.. C..
-E.. E.. E.. E.. A.. E.. B.. B.. B.. Bf. B.. Cn.
-Eh6 Eh6 E.. Ew. E.. E.. B.. Bh2 B.. B.. Bf. D..
-F.. F.. F.. E.. E.. Fe. B.. Bh2 Bd. B.. D.. D..
-F.. F.. F.. Fq8 F.. F.. B.. B.. B.. Dy5 Dy5 D..
-F.. F.. Ff. Fq8 Fq8 F.. D.. D.. D.. D.. Dy5 D..
-F.. F.. F.. F.. F.. D.. D.. D.. D.. D.. Dt. D..
-F.. F.. F.. F.. F.. D.. D.. D.. D.. D.. Dc. D..
-F.. F.. Ff. F.. F.. D.. D.. D.. Dc. D.. D.. Dy4
-Fe. F.. F.. F.. D.. D.. D.. D.. D.. D.. Dy4 Dy4
-open Winter_Park 7 10 N window
-open Winter_Park 11 6 W window
-open Winter_Park 12 7 S window
-open Winter_Park 4 12 S door
-open Winter_Park 7 9 S door
-person F Frosty m hat
-person G Ginger m
-person V Vixen f hat,glasses
-person C Comet m hat,scarf
-person N Noel m hat
-person D Dasher m
-person T Tinsel m
-person M Mrs_Claus f
-person B Blitzen m hat
-person S Santa m
-person P Pebble f hat,glasses
+area A Engine
+area B First Class
+area C Second Class
+area D Luggage Car
+area E Dining Car
+area F Sleeper
+area G Platform
+area H Shore
+area I Field
+kind i block control desk
+kind y sit seat pair table
+kind c sit seat
+kind z block luggage rack
+kind r block dining table
+kind x sit bunk berth
+kind 9 block barrier
+kind 8 block clock
+kind v block sack
+kind 2 block rock
+kind 4 block snow bank
+kind 0 sit fallen tree
+kind 5 block reeds
+kind 6 block hedge
+kind o block snow pile
+kind m block pine tree
+grid Snow_Train 12 12
+H.. H.. H.. H.. H.. H.. I.. I.. I4a I4a I68 I68
+H.. H.. H.. H.. H.. H.. I69 I.. I.. I.. I.. I..
+H.. H.. H.. H2. H.. H2. I69 I69 I.. I.. I.. Io.
+H.. H.. H05 H05 H05 H.. I.. I.. I.. I.. I.. I..
+H47 H47 H.. H.. H.. H.. I.. Io. Im. I.. I.. I..
+H.. H.. H44 H44 H56 H56 I.. I.. I.. I.. I.. I..
+H.. H.. H.. H.. H56 H.. I.. Im. I.. I.. I.. I..
+A.. A.. B.. B.. C.. Cc. D.. D.. E.. E.. F.. Fx2
+A.. Ai. By1 By1 Cc. C.. D.. Dz. Er. E.. F.. Fx2
+Ai. A.. B.. B.. C.. C.. Dz. D.. E.. E.. F.. F..
+G.. Gv. G.. G.. G8. G.. G.. G93 G93 G93 G.. G..
+G.. G.. G.. G.. G.. G.. G.. G.. G.. G.. G.. G..
+open Snow_Train 8 3 W door
+open Snow_Train 10 5 W door
+open Snow_Train 9 7 W door
+open Snow_Train 8 9 W door
+open Snow_Train 10 11 W door
+open Snow_Train 10 4 S door
+open Snow_Train 8 1 W window
+open Snow_Train 10 2 S window
+open Snow_Train 8 4 N window
+open Snow_Train 8 6 N window
+open Snow_Train 10 7 S window
+open Snow_Train 8 9 N window
+open Snow_Train 8 11 N window
+open Snow_Train 9 12 E window
+person J Juniper f hat,scarf
+person V Vixen f hat,scarf
+person S Santa m glasses
+person D Dasher m glasses
+person T Tinsel m hat
+person G Ginger m hat
+person B Blitzen m scarf
+person P Pebble f hat,scarf
+person M Mrs_Claus f glasses
+person F Frosty m hat,glasses
+person N Noel m hat,glasses,scarf
 silent ? Mitten m
-barred animals VCDB D off f l n c w
-barred outdoors F D
-clue F is beside h
-clue F others glasses 1
-clue G is row 9
-clue V is row 2
-clue C is line row f
-clue C is line col h
-clue N is beside t
-clue N others m 2
-clue D is sees c
-clue T dist M 6
-clue T is beside y
-clue T is line row e
-clue M is not in B
-clue B is line col a
-clue S is sees l
-clue S is sees n
-clue P dir N 1 0
-extra F is line row h
-extra G is not sees f
-extra G is not sees d
-extra V is in C|E
-extra V is not sees l
-extra C is not sees q
-extra N is line col f
-extra D is sees d
-extra M is in D|F
-extra M is in C|D
-extra B is line col q
-extra B is in E
-extra S is col 12
-extra P is line row c
-extra P is in B|F
-solution F=1:5:3 G=1:9:6 V=1:2:1 C=1:4:2 N=1:10:11 D=1:7:9 T=1:12:10 M=1:8:8 B=1:6:4 S=1:3:12 P=1:11:5 ?=1:1:7
+barred animals VDB A B C D E F off y c x
+barred outdoors F A B C D E F
+clue J dist P 10
+clue J is on 0
+clue V dir J 0 -1
+clue V is line row 4
+clue S is in D|G
+clue D is corner
+clue T is line col 5
+clue G is border
+clue G is sees 2
+clue B is not sees 5
+clue B with T
+clue B only beside 0
+clue P is not beside 0
+clue M only beside r
+clue F is row 2
+clue N is beside o
+clue * more D F
+extra J is sees 4
+extra V is not sees r
+extra S is beside z
+extra D is in A|G
+extra T is in D|H
+extra T is not sees 2
+extra G is line col 4
+extra P is in E|H
+extra P is not sees m
+extra M is col 9
+extra F is in B|H
+extra F is not sees 4
+extra N is not sees 6
+solution J=1:4:4 V=1:1:2 S=1:9:7 D=1:12:12 T=1:7:6 G=1:3:1 B=1:5:3 P=1:8:10 M=1:10:9 F=1:2:5 N=1:6:8 ?=1:11:11
 ''',
   '''
 case christmas-huge-187
@@ -68748,85 +69129,101 @@ solution F=1:1:5 J=1:9:9 N=1:12:11 T=1:5:10 C=1:4:2 B=1:2:6 D=1:3:3 G=1:7:7 P=1:
 ''',
   '''
 case christmas-huge-198
-title The Magic Stocking in the Sledge Hill
-setting winterpark
+title The Magic Stocking in the Second Class
+setting snowtrain
 lost stocking
-area A Cafe
-area B Sledge Hill
-area C Snowy Lawn
-area D Playground
-area E Snowy Path
-area F Frozen Pond
-kind k block counter
-kind f sit sledge
-kind b block pine tree
-kind d block snow pile
-kind a block fence
-kind h block hedge
-kind n sit bench
-kind w sit swing
-kind g sit seesaw
-kind l sit long bench
-kind q block reeds
-grid Winter_Park 12 12
-Bf. A.. Ak1 Ak1 A.. A.. A.. D.. D.. D.. D.. D..
-Bd. F.. F.. F.. A.. A.. A.. D.. Da5 Da5 Da5 D..
-B.. B.. F.. F.. F.. F.. F.. D.. Dg6 Dg6 Dw. D..
-B.. B.. F.. Fq8 Fq8 F.. Ff. D.. Dw. D.. D.. D..
-B.. B.. B.. Fq8 F.. F.. F.. F.. F.. D.. C.. D..
-B.. B.. Bb. Bb. E.. E.. C.. Cn. C.. C.. C.. D..
-B.. B.. B.. B.. E.. El7 Ch3 Ch3 C.. C.. C.. C..
-B.. B.. B.. B.. E.. El7 E.. Ch3 C.. C.. Ch4 Ch4
-B.. B.. B.. B.. B.. El7 E.. E.. C.. Cb. C.. Ch4
-B.. Ba2 Ba2 Ba2 B.. En. E.. E.. Cb. C.. C.. C..
-B.. B.. B.. B.. Bd. E.. En. E.. C.. C.. C.. C..
-Bf. B.. B.. B.. B.. E.. E.. E.. E.. C.. C.. C..
-open Winter_Park 1 3 S window
-open Winter_Park 1 6 N window
-open Winter_Park 2 5 W window
-open Winter_Park 1 7 E door
-person S Santa m scarf
-person V Vixen f hat,scarf
-person F Frosty m
-person B Blitzen m hat,scarf
-person J Juniper f hat,glasses
-person T Tinsel m glasses
-person C Comet m hat,scarf
-person G Ginger m
-person D Dasher m
-person P Pebble f glasses
-person M Mrs_Claus f glasses
+area A Engine
+area B First Class
+area C Luggage Car
+area D Sleeper
+area E Dining Car
+area F Second Class
+area G Platform
+area H Shore
+area I Pine Wood
+kind i block control desk
+kind y sit seat pair table
+kind v block sack
+kind x sit bunk berth
+kind t block table
+kind 9 block barrier
+kind l block suitcase
+kind 2 block rock
+kind 4 block snow bank
+kind o block snow pile
+kind u sit log
+kind m block pine tree
+kind 3 block big rock
+grid Snow_Train 12 12
+Ho. H.. H.. H.. H.. Hu. I.. I.. I.. I.. I.. Io.
+H.. H.. H.. H.. H.. H.. I.. I.. I.. I.. I.. I..
+H.. H.. H.. H.. H.. H.. I.. I.. I.. I.. I39 I39
+H.. H.. H.. Hu. H46 H46 I.. I.. Im. I.. I48 I..
+H.. H.. H.. Ho. H.. H.. I.. I.. I.. I.. I48 I..
+H.. H.. H.. H.. H.. H.. Io. I.. I.. I.. I.. I..
+H.. H2. H2. H.. H45 H45 I.. I37 I37 I.. I.. Im.
+Ai. Ai. By1 By1 C.. C.. Dx2 D.. Et. E.. F.. F..
+A.. A.. B.. B.. C.. Cv. Dx2 D.. E.. E.. Fy3 Fy3
+A.. A.. B.. B.. C.. C.. D.. D.. Et. E.. F.. F..
+G.. G94 G94 G94 G.. G.. G.. G.. G.. G.. Gl. G..
+G.. G.. Gl. G.. G.. G.. G.. G.. G.. G.. G.. G..
+open Snow_Train 9 3 W door
+open Snow_Train 10 5 W door
+open Snow_Train 10 7 W door
+open Snow_Train 9 9 W door
+open Snow_Train 10 11 W door
+open Snow_Train 10 6 S door
+open Snow_Train 8 1 W window
+open Snow_Train 10 1 W window
+open Snow_Train 10 3 S window
+open Snow_Train 8 5 N window
+open Snow_Train 8 8 N window
+open Snow_Train 8 10 N window
+open Snow_Train 8 12 N window
+open Snow_Train 9 12 E window
+person G Ginger m scarf
+person P Pebble f hat,scarf
+person S Santa m glasses
+person N Noel m hat
+person F Frosty m hat
+person D Dasher m hat
+person C Comet m hat
+person V Vixen f
+person J Juniper f hat,scarf
+person M Mrs_Claus f
+person T Tinsel m
 silent ? Stocking m
-barred animals VBCD A off f n w g l
-barred outdoors F A
-clue S is in A
-clue S is line col n
-clue V is sees f
-clue V is col 4
-clue F is row 8
-clue B dir D 1 0
-clue B diag G
-clue B is line row b
-clue J is not sees g
-clue J is not sees w
-clue T is line col g
-clue C others hat 1
-clue C is line row k
-clue G is row 9
-clue D is beside h
-clue P only beside a
-clue M is areacorner
-extra S is not sees k
-extra F is line col d
-extra J is not sees a
-extra T is not border
-extra T is in B|C
-extra G is beside b
-extra D is row 6
-extra P is line row n
-extra M is sees q
-extra M is line col k
-solution S=1:2:6 V=1:12:4 F=1:8:1 B=1:10:10 J=1:5:12 T=1:7:9 C=1:1:8 G=1:9:11 D=1:6:7 P=1:11:2 M=1:4:3 ?=1:3:5
+barred animals DCV A B C D E F off y x
+barred outdoors F A B C D E F
+clue G is line row v
+clue G dist N 16
+clue P is col 3
+clue P is sees y
+clue S is beside u
+clue N is in A|I
+clue F is beside m
+clue D is row 3
+clue C others scarf 1
+clue V is beside 9
+clue J offset S * 2
+clue J is not beside o
+clue M only beside l
+clue T is col 9
+clue T is not sees 3
+extra G is not sees m
+extra S is sees 4
+extra N is line col y
+extra F is not border
+extra F is line col 3
+extra D is line col o
+extra D is not sees u
+extra C is sees o
+extra C is line row o
+extra V is sees l
+extra J is in I
+extra M is line col 9
+extra T is in E|I
+solution G=1:9:1 P=1:10:3 S=1:2:6 N=1:4:12 F=1:7:11 D=1:3:7 C=1:6:10 V=1:11:5 J=1:5:8 M=1:12:2 T=1:1:9 ?=1:8:4
 ''',
   '''
 case christmas-huge-199

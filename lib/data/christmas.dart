@@ -706,14 +706,27 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // night of 2026-12-05; owner, problem 105, reindeer in the Engine
       // and the Luggage Car: "renii nu are sens sa intre nici in
       // tren/vagoane", no reindeer in the train or its cars): until then
-      // the Luggage Car was one. With every room indoors, a Snow Train case
-      // casts no reindeer, as it casts no Frosty.
+      // the Luggage Car was one. With every room indoors a Snow Train case
+      // cast no reindeer and no Frosty, until the outside came on the night
+      // of 2026-12-10 (GEN-092): they stand on the platform and the field.
       AreaSpec('Engine', 'cpiq', must: 'i', grid: 0),
+      // First Class still lists the clothes rack for the frozen book cases
+      // (GEN-085); the generator lays none since the night of 2026-12-10
+      // (`retiredKinds`, settings.dart).
       AreaSpec('First Class', 'ctlshyz', must: 'cy'),
       AreaSpec('Second Class', 'clyz', must: 'cy'),
       AreaSpec('Dining Car', 'ctsgyrbf', must: 'tgr'),
       AreaSpec('Sleeper', 'xlwz', must: 'x'),
       AreaSpec('Luggage Car', 'lvdzan', must: 'lvz'),
+      // The outside of the train (GEN-092, night of 2026-12-10): a snowy
+      // platform, the pine wood, a frozen shore and a snowy field ("Field"), bands
+      // beside the cars on either grid. Frosty and the reindeer may stand
+      // on them (`Stays.outdoors`, GEN-071), so a Snow Train case casts
+      // them again since that night.
+      AreaSpec('Platform', 'j8l9anv', must: 'j9', indoor: false),
+      AreaSpec('Pine Wood', 'mou043', must: 'm', indoor: false),
+      AreaSpec('Shore', '2o3u540', must: '23', indoor: false),
+      AreaSpec('Field', 'om6740', must: '67', indoor: false),
     ],
     <KindSpec>[
       KindSpec('c', 'seat', sit: true),
@@ -725,9 +738,26 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('v', 'sack', sit: false),
       KindSpec('d', 'ladder', sit: false, shape: Shape.three),
       KindSpec('h', 'clothes rack', sit: false, shape: Shape.two),
+      // The outside's kinds (GEN-092), drawn for other Christmas places.
+      KindSpec('j', 'lantern', sit: false),
+      KindSpec('8', 'clock', sit: false),
+      KindSpec('9', 'barrier', sit: false, shape: Shape.three),
+      KindSpec('m', 'pine tree', sit: false),
+      KindSpec('o', 'snow pile', sit: false),
+      KindSpec('u', 'log', sit: true),
+      KindSpec('0', 'fallen tree', sit: true, shape: Shape.three),
+      KindSpec('2', 'rock', sit: false),
+      KindSpec('3', 'big rock', sit: false, shape: Shape.two),
+      KindSpec('4', 'snow bank', sit: false, shape: Shape.two),
+      KindSpec('5', 'reeds', sit: false, shape: Shape.ell),
+      KindSpec('6', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
+      KindSpec('7', 'hay bale', sit: true),
       ...trainKinds,
     ],
     <String>[],
+    // A row of cars from the engine with the outdoors beside them
+    // (GEN-092, night of 2026-12-10).
+    layout: TrainLayout(),
     christmas: true,
   ),
   SettingDef(
@@ -845,6 +875,9 @@ const Map<String, String> christmasFloorOfArea = <String, String>{
   'Paddock': 'snow',
   'Frozen Pond': 'ice',
   'Pine Wood': 'snowy_forest',
+  // The Snow Train's outside (night of 2026-12-10, GEN-092); its Field is
+  // snow by `placeFloorOfArea`, the everyday Field being soil.
+  'Platform': 'snowy_path',
   'Market': 'cobble',
   'Bakery': 'tile',
   'Post Office': 'wood',

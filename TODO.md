@@ -640,6 +640,11 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     next), the waterside (the Flower Market), the other places one concept each from the
     audit (`output/concepts/arrangement_audit_2026-12-10.md`), the Greenhouse's extra
     windows, the tool shed's tools.
+    The train followed the same night (GEN-092, commit pending its gates): cars in a row
+    from the Engine across the longer side, the Platform on one side and the Pine Wood,
+    Shore, Meadow (Snow Train: Field) on the other, doors between cars and one onto the
+    Platform; pictures `output/scratch/more6/`. Left of 331: the waterside, the other
+    places, the Greenhouse's windows, the tool shed's tools.
 
 332. [ ] **Objects against the wall, and the wide standing objects (owner, 2026-12-10,
     evening, on `more4/home-23-rect`):** "The placement of rooms in home-23-rect is pretty
@@ -683,11 +688,6 @@ subagents in parallel.
     2100 meanwhile (`test/architecture_test.dart`, the `known` bound). Split it into the
     pictures (`class Pictures`), the pages and the command line, each under 2000, with the
     output byte for byte the same (compare one book's PDF before and after).
-334. [ ] **Baggage supports instead of clothing racks in the train (owner, 2026-12-10,
-    night):** "In train-4 we can use the baggage supports from the baggage car instead of
-    the clothing racks." The `h` clothes rack is listed by First Class only, in both
-    trains; the Luggage Car's luggage rack, trunk stack and mail sacks are the baggage
-    objects. With the train plan (331).
 
 ## Parked (do not start without an owner ruling)
 

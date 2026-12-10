@@ -627,6 +627,10 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Paddock': RoArea('Țarc', 'în', 'țarc'),
   'Frozen Pond': RoArea('Iaz înghețat', 'pe', 'iazul înghețat'),
   'Pine Wood': RoArea('Pădure', 'în', 'pădure'),
+  // The trains' outside (night of 2026-12-10, GEN-092); agent drafts for
+  // the native readers (TODO 142).
+  'Platform': RoArea('Peron', 'pe', 'peron'),
+  'Meadow': RoArea('Pajiște', 'pe', 'pajiște'),
   // village
   'Market': RoArea('Târg', 'la', 'târg'),
   'Bakery': RoArea('Brutărie', 'în', 'brutărie'),

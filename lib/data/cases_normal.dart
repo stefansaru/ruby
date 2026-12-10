@@ -853,50 +853,52 @@ solution A=1:6:3 B=1:4:2 C=1:1:6 D=1:2:4 E=1:3:1 V=1:5:5
 ''',
   '''
 case normal-019
-title The Vanishing Key in the Engine
+title The Vanishing Key in the Dining Car
 setting train
-area A Sleeper
-area B Engine
-area C Second Class
-area D Luggage Car
-area E First Class
-kind x sit bunk berth
-kind l block suitcase
+area A Engine
+area B Luggage Car
+area C Dining Car
+area D Platform
+area E Shore
+area F Meadow
 kind i block control desk
-kind c sit seat
-kind z block luggage rack
-kind y sit seat pair table
+kind l block suitcase
+kind r block dining table
+kind j block lamp
+kind v block rock
+kind u block hedge
 grid Train 6 6
-Bi. B.. B.. B.. D.. D..
-B.. B.. Ax1 D.. Dz. D..
-A.. A.. Ax1 A.. Dz. D..
-A.. A.. A.. A.. Ey2 E..
-A.. A.. C.. A.. Ey2 E..
-Cc. C.. C.. Al. A.. A..
+E.. E.. Ev. F.. F.. F..
+E.. E.. Ev. F.. F.. F..
+E.. E.. E.. F.. Fu1 Fu1
+A.. Ai. B.. B.. C.. Cr.
+A.. A.. B.. Bl. C.. C..
+D.. D.. D.. Dj. D.. D..
+open Train 5 3 W door
+open Train 4 5 W door
+open Train 5 6 S door
+open Train 4 1 N window
 open Train 4 1 W window
-open Train 6 5 S window
-open Train 1 1 N window
-open Train 2 1 W window
-open Train 6 3 S window
-open Train 1 6 E window
-open Train 2 6 E window
+open Train 5 3 S window
+open Train 4 6 N window
 open Train 5 6 E window
-person A Anna f
-person B Bea f
-person C Cora f
+person A Adam m
+person B Ben m
+person C Carl m
 person D Dan m
-person E Eli m
-silent V Vanda f
-clue A dir D -1 0
-clue A alone
-clue B is on c
-clue C is on y
-clue C is row 4
-clue D is in B
-clue E only on x
-extra A is row 1
-extra D is line row z
-solution A=1:1:6 B=1:6:1 C=1:4:5 D=1:2:2 E=1:3:3 V=1:5:4
+person E Eva f
+silent V Vicky f
+clue A is front door
+clue B is line row v
+clue C only beside l
+clue D dir B 1 0
+clue D is beside v
+clue E is in A
+clue E is line row i
+extra A is line col r
+extra B is col 5
+extra D is line col i
+solution A=1:6:6 B=1:1:5 C=1:5:3 D=1:2:2 E=1:4:1 V=1:3:4
 ''',
   '''
 case normal-020
@@ -1412,52 +1414,50 @@ solution A=1:7:2 B=1:1:6 C=1:6:4 D=1:5:5 E=1:3:7 F=1:2:1 V=1:4:3
 ''',
   '''
 case normal-031
-title The Moonlit Ruby in the Second Class
+title The Moonlit Ruby in the Platform
 setting train
-area A Dining Car
-area B Second Class
-area C First Class
-area D Engine
-area E Sleeper
-kind r block dining table
-kind b block bar counter
-kind t block table
-kind c sit seat
+area A Engine
+area B Dining Car
+area C Luggage Car
+area D Platform
+area E Pine Wood
+area F Shore
 kind i block control desk
-kind x sit bunk berth
+kind t block table
+kind z block luggage rack
+kind j block lamp
+kind m block pine tree
+kind v block rock
 grid Train 6 6
-C.. C.. Cc. A.. A.. Bc.
-D.. D.. Cc. A.. A.. B..
-D.. Di. C.. A.. A.. A..
-E.. E.. C.. Ar. A.. At.
-E.. E.. Ex2 A.. A.. Ab1
-E.. E.. Ex2 E.. A.. Ab1
-open Train 4 6 E window
-open Train 6 5 S window
-open Train 1 6 N window
-open Train 1 1 W window
-open Train 2 1 W window
-open Train 4 1 W window
-open Train 6 3 S window
-person A Adam m
-person B Bea f
+Em. E.. E.. F.. F.. F..
+Em. E.. E.. F.. F.. F..
+E.. E.. E.. Fv. Fv. F..
+Ai. A.. Bt. B.. C.. C..
+A.. A.. B.. B.. C.. Cz.
+Dj. D.. Dj. D.. D.. D..
+open Train 5 3 W door
+open Train 4 5 W door
+open Train 5 4 S door
+open Train 4 1 N window
+open Train 5 2 S window
+open Train 4 4 N window
+open Train 4 6 N window
+open Train 5 5 S window
+person A Anna f
+person B Ben m
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eva f
-silent V Viola f
-clue A only on c
-clue B dir C -1 -1
-clue C offset B * 3
-clue C is beside t
-clue D is front window
-clue E is in E
-extra A is border
-extra B is line col i
-extra B is areacorner
-extra D is line row b
-extra E is line row x
-extra E is col 1
-solution A=1:1:6 B=1:2:2 C=1:4:5 D=1:6:3 E=1:5:1 V=1:3:4
+silent V Victor m
+clue A only beside j
+clue B only beside t
+clue C is line col i
+clue D offset E -3 *
+clue D is line col v
+clue E is in A
+extra D is in F
+extra E is beside i
+solution A=1:6:4 B=1:5:3 C=1:3:1 D=1:1:5 E=1:4:2 V=1:2:6
 ''',
   '''
 case normal-032
@@ -1990,53 +1990,55 @@ solution A=1:5:1 B=1:1:6 C=1:3:4 D=1:2:3 E=1:4:5 V=1:6:2
 ''',
   '''
 case normal-043
-title The Starlit Necklace in the Second Class
+title The Starlit Necklace in the Pine Wood
 setting train
-area A Luggage Car
-area B Engine
-area C Dining Car
-area D Second Class
-area E First Class
-kind z block luggage rack
-kind a block trunk stack
+area A Engine
+area B Luggage Car
+area C Second Class
+area D Platform
+area E Pine Wood
+area F Meadow
 kind i block control desk
-kind r block dining table
-kind g block long table
+kind z block luggage rack
 kind c sit seat
-kind y sit seat pair table
+kind j block lamp
+kind m block pine tree
+kind s block big rock
+kind u block hedge
 grid Train 6 6
-D.. Dc. E.. E.. E.. E..
-D.. Dc. D.. Ey3 Ey3 E..
-Aa1 A.. D.. E.. E.. C..
-Aa1 Az. Cr. C.. C.. C..
-A.. A.. C.. Cg2 Cg2 C..
-A.. A.. Bi. B.. B.. C..
-open Train 4 1 W window
-open Train 6 2 S window
-open Train 6 4 S window
-open Train 3 6 E window
-open Train 6 6 E window
-open Train 1 2 N window
-open Train 1 4 N window
-open Train 1 6 E window
-person A Adam m
-person B Ben m
-person C Carl m
-person D Dana f
+Dj. D.. D.. D.. Dj. D..
+A.. A.. B.. Bz. C.. Cc.
+A.. Ai. B.. B.. C.. C..
+Es1 E.. E.. Fu2 Fu2 F..
+Es1 E.. E.. Fu2 F.. F..
+E.. Em. E.. F.. F.. F..
+open Train 2 3 W door
+open Train 3 5 W door
+open Train 2 3 N door
+open Train 2 1 W window
+open Train 3 1 S window
+open Train 3 3 S window
+open Train 2 5 N window
+open Train 2 6 E window
+person A Anna f
+person B Bea f
+person C Cora f
+person D Dan m
 person E Eli m
 silent V Viola f
-clue A with D
-clue B is corner
-clue C alone
-clue D dir A 1 1
-clue D is on y
-clue E is col 3
-extra A is front window
-extra A is line col y
-extra B is line row i
-extra C is line row z
-extra E is in D
-solution A=1:1:4 B=1:6:1 C=1:4:6 D=1:2:5 E=1:3:3 V=1:5:2
+clue A offset E -1 *
+clue A alone
+clue B dir A -1 1
+clue C is in A
+clue D is line row i
+clue D is beside z
+clue E is beside u
+extra A is beside s
+extra B is front door
+extra B is col 3
+extra C is line col s
+extra E is line row u
+solution A=1:4:2 B=1:1:3 C=1:2:1 D=1:3:4 E=1:5:5 V=1:6:6
 ''',
   '''
 case book-detective-04-37
@@ -2547,51 +2549,54 @@ solution A=1:3:4 B=1:4:2 C=1:1:1 D=1:6:6 E=1:2:3 V=1:5:5
 ''',
   '''
 case normal-055
-title The Last Pocket Watch in the Engine
+title The Last Pocket Watch in the Dining Car
 setting train
 area A Engine
 area B Dining Car
-area C Second Class
-area D Luggage Car
-area E Sleeper
+area C Sleeper
+area D Platform
+area E Meadow
+area F Shore
 kind i block control desk
-kind q block control console
-kind g block long table
-kind c sit seat
-kind y sit seat pair table
-kind z block luggage rack
+kind r block dining table
 kind x sit bunk berth
+kind a block trunk stack
+kind u block hedge
+kind v block rock
 grid Train 6 6
-A.. A.. B.. B.. C.. C..
-Aq1 A.. Bg2 Bg2 C.. C..
-Aq1 E.. E.. B.. B.. C..
-Ai. Ex4 Ex4 C.. Cy3 Cy3
-A.. A.. E.. C.. Cc. C..
-Ai. A.. A.. A.. Dz. D..
-open Train 1 2 N window
-open Train 5 1 W window
-open Train 6 3 S window
-open Train 1 4 N window
-open Train 1 5 N window
-open Train 1 6 N window
-open Train 6 6 E window
-person A Adam m
+D.. D.. Da2 Da2 D.. D..
+A.. Ai. Br. B.. C.. Cx1
+A.. A.. B.. B.. C.. Cx1
+E.. E.. Eu3 F.. F.. F..
+E.. Eu3 Eu3 Fv. F.. F..
+E.. E.. E.. F.. F.. Fv.
+open Train 3 3 W door
+open Train 3 5 W door
+open Train 2 5 N door
+open Train 2 1 W window
+open Train 3 1 W window
+open Train 3 3 S window
+open Train 2 6 N window
+open Train 3 5 S window
+person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dan m
 person E Eli m
-silent V Vlad m
-clue A is col 1
-clue B is col 5
-clue C dir B 1 0
-clue D is in C
-clue D alone
-clue E is beside i
-extra B is line row q
-extra C is line col g
-extra C is in E
-extra D is line row g
-solution A=1:5:1 B=1:3:5 C=1:4:3 D=1:2:6 E=1:6:2 V=1:1:4
+silent V Viola f
+clue A dir E -1 -1
+clue A is in C
+clue B offset C * -3
+clue C only beside r
+clue D is line row u
+clue E alone
+extra A is front door
+extra B is corner
+extra B is in D
+extra D is beside u
+extra E is beside v
+extra E is line row v
+solution A=1:3:5 B=1:1:1 C=1:2:4 D=1:4:2 E=1:5:6 V=1:6:3
 ''',
   '''
 case normal-056
@@ -3136,52 +3141,51 @@ solution A=1:1:1 B=1:3:2 C=1:6:6 D=1:2:4 E=1:4:7 F=1:5:5 V=1:7:3
 ''',
   '''
 case normal-067
-title The Borrowed Gold Coin in the Engine
+title The Borrowed Gold Coin in the Meadow
 setting train
-area A Luggage Car
-area B Second Class
-area C Sleeper
-area D Engine
-area E Dining Car
-kind z block luggage rack
-kind y sit seat pair table
-kind x sit bunk berth
+area A Engine
+area B Luggage Car
+area C Dining Car
+area D Platform
+area E Shore
+area F Meadow
 kind i block control desk
-kind q block control console
-kind p sit driver seat
+kind z block luggage rack
 kind g block long table
+kind a block trunk stack
+kind v block rock
+kind u block hedge
 grid Train 6 6
-B.. D.. D.. Cx2 Cx2 C..
-B.. D.. Dp. D.. C.. C..
-B.. B.. D.. Dq3 D.. D..
-B.. By1 By1 Dq3 D.. Di.
-Bz. B.. B.. E.. E.. D..
-A.. A.. Az. E.. Eg4 Eg4
-open Train 6 1 W window
-open Train 2 1 W window
-open Train 5 1 W window
-open Train 1 5 N window
-open Train 2 6 E window
-open Train 1 2 N window
+E.. E.. Eu3 F.. F.. F..
+E.. Ev. Eu3 F.. F.. F..
+E.. E.. E.. Fu4 Fu4 F..
+A.. A.. B.. B.. C.. C..
+A.. Ai. B.. Bz. Cg1 Cg1
+D.. D.. D.. D.. Da2 Da2
+open Train 4 3 W door
+open Train 4 5 W door
+open Train 5 3 S door
+open Train 4 2 N window
+open Train 5 1 S window
+open Train 4 4 N window
 open Train 4 6 E window
-open Train 6 6 E window
+open Train 5 6 E window
 person A Anna f
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dan m
-person E Eva f
-silent V Vanda f
-clue A is line col z
-clue A is not in A
-clue B dir E -1 1
-clue B is not on x
-clue C only on y
-clue D is col 4
-clue E is on p
-extra A is row 3
-extra B is corner
-extra D is in E
-solution A=1:3:1 B=1:1:6 C=1:4:2 D=1:6:4 E=1:2:3 V=1:5:5
+person E Eli m
+silent V Victor m
+clue A is in A
+clue B is border
+clue C is row 1
+clue D is in C
+clue E only beside a
+extra A only beside i
+extra B is in F
+extra B is line col g
+extra C is in E
+solution A=1:5:1 B=1:2:6 C=1:1:2 D=1:4:5 E=1:6:4 V=1:3:3
 ''',
   '''
 case normal-068
@@ -3699,52 +3703,51 @@ solution A=1:6:4 B=1:3:6 C=1:4:1 D=1:2:2 E=1:1:3 V=1:5:5
 ''',
   '''
 case normal-079
-title The Borrowed Key in the First Class
+title The Borrowed Key in the Platform
 setting train
-area A Second Class
-area B Luggage Car
-area C First Class
-area D Engine
-area E Dining Car
-kind y sit seat pair table
-kind l block suitcase
-kind c sit seat
+area A Engine
+area B Second Class
+area C Sleeper
+area D Platform
+area E Shore
+area F Meadow
 kind i block control desk
-kind q block control console
-kind t block table
+kind c sit seat
+kind x sit bunk berth
+kind j block lamp
+kind v block rock
+kind s block big rock
+kind u block hedge
 grid Train 6 6
-Ay1 A.. A.. A.. A.. A..
-Ay1 A.. A.. A.. Ay2 Ay2
-Bl. E.. C.. C.. Cc. D..
-B.. Et. E.. E.. Dq3 D..
-B.. Et. D.. D.. Dq3 D..
-E.. E.. D.. D.. D.. Di.
-open Train 1 1 W window
-open Train 1 5 N window
-open Train 2 6 E window
-open Train 3 1 W window
-open Train 6 3 S window
-open Train 6 6 E window
-open Train 6 2 S window
-person A Adam m
+Es2 Es2 E.. F.. F.. Fu3
+E.. Ev. E.. F.. F.. Fu3
+E.. E.. E.. F.. F.. F..
+A.. A.. B.. B.. C.. C..
+Ai. A.. B.. Bc. Cx1 Cx1
+D.. Dj. D.. D.. D.. Dj.
+open Train 5 3 W door
+open Train 4 5 W door
+open Train 5 3 S door
+open Train 4 1 N window
+open Train 5 1 W window
+open Train 5 4 S window
+open Train 4 6 N window
+open Train 5 6 S window
+person A Anna f
 person B Ben m
-person C Cora f
+person C Carl m
 person D Dana f
 person E Eli m
-silent V Vicky f
-clue A dir D -1 0
-clue A is in E
-clue B dir D 1 -1
-clue B is not beside t
-clue C is on y
-clue D only beside q
-clue E only beside c
-extra A is line row t
-extra B is col 1
-extra C is row 2
-extra D is line row q
-extra D is border
-solution A=1:4:3 B=1:6:1 C=1:2:5 D=1:5:6 E=1:3:4 V=1:1:2
+silent V Vlad m
+clue A only beside x
+clue B only beside j
+clue C is col 1
+clue D offset A * -1
+clue D is areacorner
+clue E is beside i
+extra C is in E
+extra D is line row u
+solution A=1:4:5 B=1:6:3 C=1:2:1 D=1:1:4 E=1:5:2 V=1:3:6
 ''',
   '''
 case book-detective-06-57
@@ -4268,52 +4271,52 @@ solution A=1:3:3 B=1:4:2 C=1:2:6 D=1:1:5 E=1:6:4 V=1:5:1
 ''',
   '''
 case normal-091
-title The Glittering Ruby in the Dining Car
+title The Glittering Ruby in the Engine
 setting train
-area A Luggage Car
-area B Dining Car
-area C Engine
-area D Second Class
-area E Sleeper
-kind z block luggage rack
-kind g block long table
+area A Engine
+area B Second Class
+area C Luggage Car
+area D Platform
+area E Shore
+area F Pine Wood
 kind i block control desk
-kind q block control console
 kind c sit seat
-kind x sit bunk berth
 kind l block suitcase
+kind a block trunk stack
+kind v block rock
+kind m block pine tree
+kind s block big rock
 grid Train 6 6
-Ci. C.. Bg1 Bg1 B.. Ex3
-C.. C.. B.. B.. E.. Ex3
-C.. C.. C.. C.. E.. E..
-C.. Ci. Cq2 E.. E.. El.
-A.. Az. Cq2 D.. D.. Dc.
-A.. A.. A.. D.. D.. D..
-open Train 6 1 W window
-open Train 6 2 S window
-open Train 1 3 N window
-open Train 1 1 W window
-open Train 2 1 W window
-open Train 6 5 S window
-open Train 6 6 S window
-open Train 1 6 N window
-open Train 3 6 E window
-person A Anna f
+E.. E.. E.. Fm. F.. F..
+E.. E.. E.. F.. F.. Fs2
+E.. Ev. Ev. F.. F.. Fs2
+Ai. A.. B.. B.. C.. C..
+A.. A.. Bc. B.. C.. Cl.
+D.. D.. D.. D.. Da1 Da1
+open Train 4 3 W door
+open Train 5 5 W door
+open Train 5 4 S door
+open Train 4 1 N window
+open Train 5 1 W window
+open Train 5 3 S window
+open Train 4 6 N window
+open Train 5 6 S window
+person A Adam m
 person B Bea f
-person C Cora f
-person D Dana f
-person E Eva f
+person C Carl m
+person D Dan m
+person E Eli m
 silent V Vince m
-clue A dir B 1 -1
-clue B only beside c
-clue C is col 4
-clue C is beside g
-clue D is on x
-clue E is line col z
-extra A is areacorner
-extra A is line col q
-extra E is beside i
-solution A=1:6:3 B=1:5:5 C=1:2:4 D=1:1:6 E=1:3:2 V=1:4:1
+clue A is beside c
+clue B is front window
+clue C is line row c
+clue D is line row s
+clue D is beside s
+clue E is col 2
+extra B is line col i
+extra C is front door
+extra E is border
+solution A=1:4:3 B=1:3:1 C=1:5:4 D=1:2:5 E=1:6:2 V=1:1:6
 ''',
   '''
 case normal-092
@@ -5482,60 +5485,56 @@ solution A=1:7:7 B=1:6:4 C=1:2:1 D=1:3:5 E=1:5:6 F=1:1:3 V=1:4:2
 ''',
   '''
 case normal-115
-title The Silent Pocket Watch in the Engine
+title The Silent Pocket Watch in the Meadow
 setting train
-area A First Class
-area B Sleeper
-area C Engine
-area D Luggage Car
-area E Dining Car
-area F Second Class
-kind c sit seat
-kind x sit bunk berth
+area A Engine
+area B First Class
+area C Sleeper
+area D Platform
+area E Meadow
+area F Shore
 kind i block control desk
-kind z block luggage rack
-kind g block long table
 kind y sit seat pair table
 kind l block suitcase
+kind x sit bunk berth
+kind j block lamp
+kind u block hedge
+kind v block rock
 grid Train 7 7
-Dz. D.. B.. B.. Bx1 Bx1 B..
-D.. D.. A.. Ac. E.. Eg3 Eg3
-F.. Ci. C.. E.. E.. Ec. E..
-F.. F.. F.. Ec. E.. E.. E..
-F.. Fy4 Fc. F.. Eg2 Eg2 E..
-F.. Fy4 Fl. F.. E.. E.. E..
-F.. F.. F.. Fc. E.. E.. E..
-open Train 1 5 N window
-open Train 1 7 N window
-open Train 2 1 W window
-open Train 4 7 E window
-open Train 7 5 S window
-open Train 7 7 S window
-open Train 3 1 W window
-open Train 7 1 S window
-open Train 7 4 S window
-person A Anna f
-person B Bea f
-person C Cora f
-person D Dana f
-person E Eli m
+Eu3 Eu3 E.. Fu4 Fu4 F.. Fv.
+E.. Eu3 E.. F.. F.. F.. F..
+E.. E.. E.. F.. F.. F.. F..
+A.. A.. Bl. B.. B.. C.. C..
+Ai. Ai. B.. B.. B.. Cx2 Cx2
+A.. A.. B.. By1 By1 C.. C..
+D.. Dj. D.. D.. D.. D.. Dj.
+open Train 6 3 W door
+open Train 4 6 W door
+open Train 6 3 S door
+open Train 5 1 W window
+open Train 6 1 W window
+open Train 4 3 N window
+open Train 6 4 S window
+open Train 4 7 N window
+open Train 5 7 E window
+person A Adam m
+person B Ben m
+person C Carl m
+person D Dan m
+person E Eva f
 person F Faye f
-silent V Victor m
-clue A only beside z
-clue B is beside g
-clue C offset E * 1
-clue C is beside c
-clue D is not beside x
-clue D is row 1
-clue E offset A 1 *
-clue F is line col l
-extra B is col 7
-extra C is row 4
-extra D is line col c
-extra E is row 3
-extra E is in E
-extra F is beside l
-solution A=1:2:1 B=1:5:7 C=1:4:5 D=1:1:6 E=1:3:4 F=1:7:3 V=1:6:2
+silent V Vicky f
+clue A is col 3
+clue B is line row y
+clue C is areacorner
+clue D is beside j
+clue E is in E
+clue F is beside l
+extra A is beside u
+extra B is beside i
+extra C is in F
+extra E is col 1
+solution A=1:1:3 B=1:6:2 C=1:3:7 D=1:7:6 E=1:2:1 F=1:4:4 V=1:5:5
 ''',
   '''
 case book-detective-08-76
@@ -6126,59 +6125,58 @@ solution A=1:5:2 B=1:6:3 C=1:4:5 D=1:1:4 E=1:2:6 F=1:3:7 V=1:7:1
 case normal-127
 title The Missing Gold Coin in the Second Class
 setting train
-area A Sleeper
-area B Luggage Car
-area C Engine
-area D Second Class
-area E First Class
-area F Dining Car
-kind x sit bunk berth
-kind z block luggage rack
+area A Engine
+area B Second Class
+area C Luggage Car
+area D Platform
+area E Meadow
+area F Pine Wood
 kind i block control desk
-kind c sit seat
 kind y sit seat pair table
-kind t block table
-kind r block dining table
+kind l block suitcase
+kind z block luggage rack
+kind j block lamp
+kind u block hedge
+kind m block pine tree
 grid Train 7 7
-E.. E.. Et. Ci. A.. Ax1 F..
-E.. C.. Ci. C.. A.. Ax1 F..
-Ey3 C.. C.. Fr. F.. F.. F..
-Ey3 E.. E.. F.. Fy4 Fy4 F..
-E.. D.. Dy2 Dy2 D.. D.. F..
-E.. D.. D.. B.. B.. B.. B..
-E.. Dc. D.. B.. Bz. B.. Bz.
-open Train 1 6 N window
-open Train 6 7 E window
-open Train 7 4 S window
-open Train 1 4 N window
-open Train 7 2 S window
-open Train 1 2 N window
+E.. E.. E.. F.. Fm. F.. F..
+E.. E.. E.. F.. F.. F.. Fu3
+E.. Eu2 Eu2 F.. F.. Fm. Fu3
+A.. A.. B.. B.. B.. C.. Cz.
+A.. A.. By1 By1 B.. C.. Cz.
+A.. Ai. B.. B.. Bl. C.. C..
+D.. D.. D.. Dj. Dj. D.. D..
+open Train 4 3 W door
+open Train 5 6 W door
+open Train 6 7 S door
 open Train 4 1 W window
-open Train 5 1 W window
-open Train 2 7 E window
+open Train 6 2 S window
+open Train 4 4 N window
+open Train 6 3 S window
+open Train 4 7 E window
 open Train 5 7 E window
 person A Anna f
-person B Bea f
-person C Cora f
-person D Dan m
+person B Ben m
+person C Carl m
+person D Dana f
 person E Eli m
-person F Finn m
-silent V Vince m
-clue A is row 4
-clue B offset A * 2
-clue B is on y
-clue C is in C
-clue C is col 2
-clue D only beside y
-clue E is col 5
-clue F is line row x
-extra A is in E
-extra B is in D
-extra D is row 3
-extra E is not border
-extra E is line col y
-extra F is col 7
-solution A=1:4:1 B=1:5:3 C=1:2:2 D=1:3:6 E=1:6:5 F=1:1:7 V=1:7:4
+person F Faye f
+silent V Viola f
+clue A is beside y
+clue B only beside j
+clue C offset F * -2
+clue D dir E -1 1
+clue E is beside z
+clue F is row 6
+extra A is line row z
+extra A is line col j
+extra C is line col i
+extra C is in E
+extra D is row 1
+extra D is corner
+extra E is col 6
+extra F is in B
+solution A=1:5:5 B=1:7:3 C=1:2:2 D=1:1:7 E=1:4:6 F=1:6:4 V=1:3:1
 ''',
   '''
 case normal-128
@@ -7406,61 +7404,61 @@ solution A=1:5:4 B=1:3:3 C=1:1:5 D=1:4:7 E=1:2:1 F=1:7:6 V=1:6:2
 ''',
   '''
 case normal-151
-title The Hidden Ruby in the First Class
+title The Hidden Ruby in the Engine
 setting train
-area A Sleeper
-area B First Class
-area C Luggage Car
-area D Second Class
-area E Engine
-area F Dining Car
-kind x sit bunk berth
-kind z block luggage rack
-kind c sit seat
-kind l block suitcase
-kind y sit seat pair table
+area A Engine
+area B Dining Car
+area C Second Class
+area D Platform
+area E Meadow
+area F Shore
 kind i block control desk
-kind q block control console
-kind g block long table
+kind t block table
+kind b block bar counter
+kind c sit seat
+kind a block trunk stack
+kind u block hedge
+kind m block pine tree
+kind v block rock
+kind s block big rock
 grid Train 7 7
-D.. Dc. D.. A.. A.. A.. Ax1
-D.. Dy2 Dy2 D.. A.. A.. Ax1
-F.. Fg4 D.. D.. D.. A.. Az.
-F.. Fg4 D.. D.. D.. Bc. B..
-F.. F.. Dc. Eq3 B.. Bc. B..
-Cl. C.. C.. Eq3 E.. Ei. B..
-C.. C.. C.. E.. E.. E.. E..
-open Train 1 6 N window
-open Train 1 7 E window
-open Train 6 7 E window
-open Train 6 1 W window
-open Train 7 1 S window
-open Train 1 1 N window
-open Train 2 1 W window
-open Train 7 5 S window
-open Train 7 6 S window
+Eu3 E.. E.. F.. F.. Fv. F..
+Eu3 E.. Em. Fs4 Fs4 F.. F..
+E.. E.. E.. Fv. F.. F.. F..
+A.. A.. B.. B.. B.. C.. C..
+A.. Ai. B.. Bb1 Bb1 Cc. C..
+Ai. A.. B.. Bt. B.. C.. Cc.
+D.. D.. D.. D.. D.. Da2 Da2
+open Train 6 3 W door
+open Train 6 6 W door
+open Train 6 3 S door
 open Train 5 1 W window
-person A Adam m
+open Train 6 1 W window
+open Train 4 3 N window
+open Train 6 4 S window
+open Train 4 6 N window
+open Train 4 7 N window
+person A Anna f
 person B Bea f
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eva f
 person F Finn m
-silent V Vera f
-clue A offset D * 3
-clue A only beside z
-clue B is front window
-clue C is line col l
-clue D is beside y
-clue E is in E
-clue F offset A * -1
-clue F is line row y
-extra B is line col z
-extra C is beside g
+silent V Vlad m
+clue A alone
+clue B is line row v
+clue C only beside b
+clue D is col 1
+clue D with B
+clue E only on c
+clue F is beside m
+extra A is line row a
+extra A is line col s
+extra B is line col m
+extra C is line row c
 extra D is areacorner
-extra E is beside q
-extra F is in A
-solution A=1:3:6 B=1:6:7 C=1:4:1 D=1:1:3 E=1:7:4 F=1:2:5 V=1:5:2
+extra F is line row u
+solution A=1:7:4 B=1:1:3 C=1:6:5 D=1:3:1 E=1:5:6 F=1:2:2 V=1:4:7
 ''',
   '''
 case normal-152
@@ -8052,62 +8050,62 @@ solution A=1:7:5 B=1:4:2 C=1:3:1 D=1:2:3 E=1:1:7 F=1:5:6 V=1:6:4
 ''',
   '''
 case normal-163
-title The Charming Necklace in the Second Class
+title The Charming Necklace in the Platform
 setting train
-area A Sleeper
-area B Second Class
-area C Engine
-area D First Class
-area E Dining Car
-area F Luggage Car
-kind x sit bunk berth
-kind z block luggage rack
-kind c sit seat
-kind y sit seat pair table
+area A Engine
+area B First Class
+area C Luggage Car
+area D Platform
+area E Pine Wood
+area F Meadow
 kind i block control desk
-kind h block clothes rack
-kind t block table
-kind r block dining table
-kind l block suitcase
+kind y sit seat pair table
+kind z block luggage rack
+kind a block trunk stack
+kind m block pine tree
+kind u block hedge
+kind v block rock
 grid Train 7 7
-D.. D.. Dt. D.. A.. A.. A..
-D.. Dh3 D.. Dc. A.. Az. A..
-D.. Dh3 D.. A.. A.. Ax1 B..
-Dc. D.. D.. C.. A.. Ax1 B..
-D.. D.. Er. C.. C.. B.. Bc.
-F.. D.. E.. Ci. Ci. B.. B..
-F.. Fl. E.. C.. C.. By2 By2
-open Train 1 6 N window
-open Train 1 7 N window
-open Train 6 7 E window
-open Train 7 7 S window
-open Train 7 5 S window
-open Train 1 2 N window
-open Train 1 3 N window
-open Train 2 1 W window
-open Train 7 3 S window
-open Train 7 2 S window
-person A Anna f
-person B Bea f
+D.. D.. D.. D.. D.. Da2 Da2
+A.. Ai. B.. B.. Bz. C.. C..
+A.. A.. B.. By1 By1 Cz. C..
+A.. Ai. B.. B.. B.. C.. Cz.
+E.. E.. Em. F.. F.. Fu3 F..
+E.. E.. Em. F.. F.. Fu3 F..
+E.. E.. E.. Fv. F.. F.. F..
+open Train 3 3 W door
+open Train 4 6 W door
+open Train 2 3 N door
+open Train 2 2 N window
+open Train 4 1 W window
+open Train 2 4 N window
+open Train 2 5 N window
+open Train 2 7 N window
+open Train 4 6 S window
+person A Adam m
+person B Ben m
 person C Carl m
 person D Dana f
 person E Eli m
 person F Finn m
-silent V Viola f
-clue A is beside l
-clue B dir E 0 -1
-clue B is not on c
-clue C is row 3
-clue D dir E -1 -1
-clue D is row 4
-clue E alone
-clue E is in C
-clue F is line col h
-extra B is beside c
-extra C is in A
-extra D is not border
-extra E only beside i
-solution A=1:7:1 B=1:1:4 C=1:3:6 D=1:4:3 E=1:5:5 F=1:6:2 V=1:2:7
+silent V Vanda f
+clue A is not in E
+clue B only beside z
+clue C is line row y
+clue D only beside v
+clue D alone
+clue E offset C 3 *
+clue E is col 1
+clue F is line col z
+extra A is in D
+extra A is front window
+extra B is in C
+extra B is line row i
+extra C is not border
+extra E is line row m
+extra F is border
+extra F is line row z
+solution A=1:1:4 B=1:4:6 C=1:3:3 D=1:7:5 E=1:6:1 F=1:2:7 V=1:5:2
 ''',
   '''
 case normal-164
@@ -8714,59 +8712,61 @@ solution A=1:4:7 B=1:5:2 C=1:3:6 D=1:7:4 E=1:1:1 F=1:2:3 V=1:6:5
 ''',
   '''
 case normal-175
-title The Secret Pocket Watch in the Luggage Car
+title The Secret Pocket Watch in the Pine Wood
 setting train
-area A Sleeper
-area B Luggage Car
-area C Dining Car
-area D Engine
-area E First Class
-area F Second Class
-kind x sit bunk berth
-kind z block luggage rack
-kind t block table
-kind g block long table
+area A Engine
+area B Second Class
+area C Luggage Car
+area D Platform
+area E Shore
+area F Pine Wood
 kind i block control desk
-kind p sit driver seat
-kind c sit seat
-kind h block clothes rack
+kind y sit seat pair table
+kind l block suitcase
+kind a block trunk stack
+kind v block rock
+kind m block pine tree
 grid Train 7 7
-Bz. Dp. D.. D.. E.. E.. E..
-B.. D.. D.. Di. Ec. Eh3 Eh3
-B.. D.. D.. C.. C.. E.. E..
-B.. Di. D.. Cg2 C.. E.. E..
-D.. D.. D.. Cg2 C.. C.. C..
-A.. A.. D.. A.. Ct. C.. F..
-A.. A.. A.. Ax1 Ax1 A.. Fc.
-open Train 6 1 W window
-open Train 7 2 S window
-open Train 1 1 N window
-open Train 3 1 W window
-open Train 5 7 E window
-open Train 1 3 N window
-open Train 1 7 N window
-open Train 2 7 E window
-open Train 6 7 E window
+Da2 Da2 D.. D.. D.. D.. D..
+A.. A.. B.. B.. B.. C.. Cl.
+Ai. A.. B.. B.. By1 C.. Cl.
+A.. A.. B.. B.. By1 C.. C..
+E.. Ev. E.. Fv. F.. Fv. F..
+E.. Ev. E.. F.. F.. F.. Fm.
+E.. E.. E.. F.. F.. F.. Fm.
+open Train 3 3 W door
+open Train 2 6 W door
+open Train 2 4 N door
+open Train 2 1 N window
+open Train 4 1 W window
+open Train 2 5 N window
+open Train 4 3 S window
+open Train 2 7 N window
+open Train 3 7 E window
 person A Adam m
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dana f
 person E Eli m
 person F Finn m
 silent V Vicky f
-clue A is line col c
-clue B only beside x
-clue C is row 3
-clue D with C
-clue E offset A -2 *
-clue E is beside p
-clue F is on x
-extra A is line row g
-extra A is col 7
-extra B is areacorner
-extra C is in D
-extra D is line col z
-solution A=1:4:7 B=1:6:4 C=1:3:3 D=1:5:1 E=1:2:2 F=1:7:5 V=1:1:6
+clue A dir F -1 1
+clue A is line col v
+clue B dir E 1 0
+clue B is col 7
+clue C is not beside y
+clue C is line row l
+clue D is line row v
+clue D is in E
+clue E is line col i
+clue F alone
+clue F is not in B
+extra A is row 1
+extra C is in B
+extra D is row 5
+extra E only beside i
+extra F is beside v
+solution A=1:1:6 B=1:4:7 C=1:3:5 D=1:5:3 E=1:2:1 F=1:6:4 V=1:7:2
 ''',
   '''
 case book-detective-11-105
@@ -9360,61 +9360,59 @@ solution A=1:3:4 B=1:7:3 C=1:6:2 D=1:5:7 E=1:2:5 F=1:1:6 V=1:4:1
 ''',
   '''
 case normal-187
-title The Little Gold Coin in the First Class
+title The Little Gold Coin in the Meadow
 setting train
-area A First Class
-area B Engine
+area A Engine
+area B Sleeper
 area C Second Class
-area D Sleeper
-area E Luggage Car
-area F Dining Car
-kind c sit seat
+area D Platform
+area E Pine Wood
+area F Meadow
 kind i block control desk
-kind q block control console
 kind x sit bunk berth
-kind z block luggage rack
-kind r block dining table
-kind y sit seat pair table
+kind c sit seat
+kind a block trunk stack
+kind m block pine tree
+kind s block big rock
+kind u block hedge
+kind v block rock
 grid Train 7 7
-C.. Cc. F.. F.. A.. A.. A..
-Cc. C.. F.. F.. F.. A.. Ac.
-C.. F.. Fy3 Fy3 F.. A.. Ac.
-E.. Bi. B.. B.. F.. F.. F..
-E.. Bq1 Bq1 B.. F.. F.. Fr.
-E.. Ez. B.. B.. B.. D.. Dx2
-E.. Ez. B.. B.. B.. D.. Dx2
-open Train 1 7 N window
-open Train 2 7 E window
-open Train 7 4 S window
-open Train 1 1 W window
-open Train 2 1 W window
-open Train 6 7 E window
-open Train 5 1 W window
-open Train 6 1 W window
-open Train 1 4 N window
+E.. E.. E.. F.. F.. F.. Fu4
+E.. E.. Es3 F.. F.. F.. Fu4
+E.. Em. Es3 F.. Fv. F.. Fv.
+A.. A.. B.. B.. B.. Cc. C..
+A.. A.. B.. B.. B.. C.. C..
+Ai. A.. B.. Bx1 Bx1 Cc. C..
+D.. D.. D.. D.. D.. Da2 Da2
+open Train 6 3 W door
+open Train 5 6 W door
+open Train 6 3 S door
+open Train 4 2 N window
+open Train 6 2 S window
+open Train 4 5 N window
+open Train 6 4 S window
+open Train 4 7 N window
+open Train 5 7 E window
 person A Adam m
-person B Ben m
-person C Cora f
+person B Bea f
+person C Carl m
 person D Dana f
 person E Eva f
 person F Finn m
-silent V Vlad m
-clue A is areacorner
-clue B is beside c
-clue C with E
-clue D is line row y
-clue E is col 6
-clue E is not beside r
-clue F dir B 1 1
-clue F is on c
-extra A is line row x
-extra A is in B
-extra B is corner
-extra C is line row r
-extra C is not border
-extra D only beside y
-extra F is line col r
-solution A=1:7:3 B=1:1:1 C=1:5:5 D=1:3:2 E=1:4:6 F=1:2:7 V=1:6:4
+silent V Val m
+clue A offset E -3 *
+clue B offset F * 2
+clue C is beside s
+clue D only beside x
+clue E is on c
+clue F is line col s
+clue F is line row a
+extra A is line row s
+extra A is in E
+extra B is col 5
+extra B is in F
+extra D is line col x
+solution A=1:3:1 B=1:1:5 C=1:2:2 D=1:5:4 E=1:6:6 F=1:7:3 V=1:4:7
 ''',
   '''
 case normal-188
@@ -10012,63 +10010,59 @@ solution A=1:4:4 B=1:5:7 C=1:6:2 D=1:7:3 E=1:1:1 F=1:3:6 V=1:2:5
 ''',
   '''
 case normal-199
-title The Little Key in the Second Class
+title The Little Key in the Platform
 setting train
-area A Second Class
-area B Luggage Car
-area C Sleeper
-area D Dining Car
-area E First Class
-area F Engine
-kind c sit seat
-kind l block suitcase
-kind x sit bunk berth
-kind w block wardrobe
-kind t block table
-kind b block bar counter
-kind y sit seat pair table
+area A Engine
+area B Dining Car
+area C Second Class
+area D Platform
+area E Meadow
+area F Pine Wood
 kind i block control desk
+kind r block dining table
+kind y sit seat pair table
+kind c sit seat
+kind j block lamp
+kind u block hedge
+kind m block pine tree
 grid Train 7 7
-B.. B.. B.. B.. Ac. A.. A..
-Ey4 Ey4 Bl. Bl. B.. A.. Fi.
-C.. E.. E.. D.. D.. F.. F..
-C.. C.. E.. D.. D.. D.. Db3
-C.. C.. Cw2 Cl. Cx1 D.. Db3
-C.. C.. Cw2 C.. Cx1 Dt. D..
-C.. C.. C.. Cl. D.. D.. D..
-open Train 1 7 E window
-open Train 1 1 W window
-open Train 1 4 N window
-open Train 5 1 W window
-open Train 7 1 W window
-open Train 7 3 S window
-open Train 5 7 E window
-open Train 7 6 S window
-open Train 2 1 W window
+D.. Dj. D.. D.. D.. Dj. D..
+A.. A.. By1 B.. B.. Cc. C..
+A.. A.. By1 B.. B.. Cc. C..
+Ai. A.. B.. Br. B.. C.. C..
+Eu2 E.. E.. Fu3 F.. F.. Fm.
+Eu2 Eu2 E.. Fu3 F.. F.. F..
+E.. E.. E.. F.. F.. F.. F..
+open Train 4 3 W door
+open Train 4 6 W door
+open Train 2 5 N door
+open Train 3 1 W window
+open Train 4 1 S window
+open Train 2 3 N window
+open Train 2 4 N window
 open Train 2 7 E window
+open Train 4 6 S window
 person A Anna f
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 person D Dana f
-person E Eli m
-person F Faye f
+person E Eva f
+person F Finn m
 silent V Val m
-clue A is line row i
-clue B with D
-clue B only beside w
-clue C offset B -1 *
-clue C is col 6
-clue D is line row b
-clue E is row 3
-clue F is col 4
-extra A is line row y
-extra B is line row t
-extra C is in D
-extra D is row 4
-extra D is line col y
-extra E is line col l
-extra F is areacorner
-solution A=1:2:5 B=1:6:2 C=1:5:6 D=1:4:1 E=1:3:3 F=1:1:4 V=1:7:7
+clue A dir C 1 -1
+clue A is line col i
+clue B is line col y
+clue C is in B
+clue D is col 6
+clue E is col 4
+clue E is beside r
+clue F is front window
+extra A is corner
+extra B is border
+extra C is row 4
+extra D is line row u
+extra F is beside c
+solution A=1:7:1 B=1:1:3 C=1:4:5 D=1:6:6 E=1:3:4 F=1:2:7 V=1:5:2
 ''',
   '''
 case normal-200

@@ -45,8 +45,15 @@ class House extends Layout {
 /// grid's longer side, the [engine] at one end, with one or two bands of
 /// the outdoors beside them (a platform, a wood, a shore, a meadow).
 class TrainLayout extends Layout {
-  const TrainLayout({this.engine = 'Engine', this.carWidth = 3});
+  const TrainLayout({
+    this.engine = 'Engine',
+    this.platform = 'Platform',
+    this.carWidth = 2,
+  });
   final String engine;
+
+  /// The area outdoors the train's one door outside opens onto.
+  final String platform;
 
   /// About how many squares along the train one car takes.
   final int carWidth;

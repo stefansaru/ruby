@@ -227,7 +227,10 @@ void main() {
     final used = <String>{};
     for (final s in settings) {
       for (final a in s.areas) {
-        final floor = floorOfArea[a.name];
+        // As the game looks it up: the place's own table first (the
+        // Train's Pine Wood and Shore are green and sandy, the Christmas
+        // places' snowy; night of 2026-12-10, GEN-092).
+        final floor = floorOf(a.name, s.id);
         expect(floor, isNotNull, reason: '${s.id}: ${a.name}');
         expect(drawn('floors', floor!), isTrue, reason: floor);
         used.add(a.name);

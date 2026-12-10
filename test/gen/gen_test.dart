@@ -438,10 +438,12 @@ solution A=1:1:1 V=1:2:4
     // and the Roofs (the chimney).
     // The two Sleepers, which asked for their bed, ask for their bunk
     // berths since the afternoon of 2026-12-03.
-    expect(areas, 205);
+    expect(areas, 213);
     // The Ship's Bridge (its wheel) and the Stable's Tack Room (its saddle
     // rack) ask since their drawings came (input/new26, 2026-12-05).
-    expect(asking, 130);
+    // Eight more since the night of 2026-12-10: the four outdoor areas of
+    // each train (GEN-092), each with a must.
+    expect(asking, 138);
     // The report: a "Pines" that held only a berry bush.
     expect(must('forest', 'Pines'), <String>{'pine tree'});
     expect(kinds('forest', 'Pines'), isNot(contains('bush')));
@@ -772,7 +774,7 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
         );
       }
     }
-    expect(areas, 205);
+    expect(areas, 213);
     // What the plan marks as a landmark stands once in an area (GEN-045).
     for (final name in <String>[
       'piano', 'pool table', 'bathtub', 'blackboard', 'wagon', 'footbridge',

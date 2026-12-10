@@ -2346,3 +2346,16 @@ phone; committed and pushed.
   tabs over the windows and the 80% floor, CI with the coverage gate, the build scripts,
   Letter for KDP, the books measured: all by subagents in worktrees, merged. Every pack made
   again; gates green (1830 tests, core coverage 99.09%).
+- **The train part of 331, and 334 (the night):** `layoutTrain` in `lib/gen/gen_layout.dart`
+  (GEN-092): the cars one band across the longer side, two deep (three from seven), the
+  Engine two squares at an end, the Platform band on a drawn side, the far side one or two
+  areas side by side; `planDoors` with the plan's exits (from a car that is not the Engine,
+  onto the Platform only). Data: Platform, Pine Wood, Shore and Meadow for the Train, Platform,
+  Pine Wood, Shore and Field (snow) for the Snow Train, their kinds from the drawn ones (no
+  bench: problems 52 and 60; no log pile: the modern Engine's rule), their floors, their
+  names in every language (agent drafts); the clothes rack retired from First Class
+  (`retiredKinds`) but listed for the frozen books; the Snow Train casts Frosty and the
+  reindeer again (GEN-071). Tests mended for the new rooms (the lamp's areas, the barred
+  line's "in First Class", the floor lookup by place). Pictures `output/scratch/more6/`.
+  CI pinned to Flutter 3.47.0 (every run since 2026-12-02 had failed at analyze on the
+  newest stable; TODO 55).

@@ -321,6 +321,136 @@ List<AreaSpec>? layoutHouse({
   return done();
 }
 
+/// Lays the areas of a [TrainLayout] place on one grid (GEN-092): the cars
+/// as one band across the grid's longer side, two squares deep (three on a
+/// grid of seven rows or more), each car a rectangle spanning the band's
+/// depth, the [TrainLayout.engine] at one end; the squares off the band as
+/// bands outdoors, the platform ([TrainLayout.platform]) on one side and
+/// another area (a wood, a shore, a field) on the other where the grid is
+/// deep enough. [pool] is the areas this grid may take, in the order the
+/// scene would take them. Fills [areaOf] from [first] and returns the specs
+/// in that order; null when the plan does not fit.
+///
+/// Random calls, in order: the platform's side; the far side's area when
+/// the pool offers several.
+List<AreaSpec>? layoutTrain({
+  required TrainLayout plan,
+  required List<List<int>> areaOf,
+  required List<List<bool>> has,
+  required List<AreaSpec> pool,
+  required int first,
+  required Random rnd,
+}) {
+  final rows = areaOf.length;
+  final cols = rows == 0 ? 0 : areaOf.first.length;
+  if (rows < 3 || cols < 3) return null;
+  // The train runs along the longer side; `across` is the grid's depth.
+  final alongRows = cols >= rows;
+  final along = alongRows ? cols : rows;
+  final across = alongRows ? rows : cols;
+  final depth = across >= 7 ? 3 : 2;
+  if (across - depth < 1) return null;
+  final indoor = <AreaSpec>[
+    for (final s in pool)
+      if (s.indoor) s,
+  ];
+  final outdoor = <AreaSpec>[
+    for (final s in pool)
+      if (!s.indoor) s,
+  ];
+  if (indoor.length < 2 || outdoor.isEmpty) return null;
+  // The cars: the engine first when the grid has it, then the rest in the
+  // pool's order, as many as the length allows.
+  final engineAt = indoor.indexWhere((AreaSpec s) => s.name == plan.engine);
+  final cars = <AreaSpec>[
+    if (engineAt >= 0) indoor[engineAt],
+    for (var i = 0; i < indoor.length; i++)
+      if (i != engineAt) indoor[i],
+  ];
+  final count = max(2, min(cars.length, along ~/ plan.carWidth));
+  cars.removeRange(count, cars.length);
+  // The bands outdoors: the platform on a drawn side, the rest beyond.
+  final platformAt = outdoor.indexWhere(
+    (AreaSpec s) => s.name == plan.platform,
+  );
+  final near = platformAt >= 0 ? outdoor[platformAt] : outdoor.first;
+  final others = <AreaSpec>[
+    for (final s in outdoor)
+      if (s != near) s,
+  ];
+  final spare = across - depth;
+  final nearDepth = spare <= 2 ? spare : (spare >= 5 ? 2 : 1);
+  final farDepth = spare - nearDepth;
+  final nearSide = rnd.nextInt(2); // 0: before the train, 1: after it.
+  // The far side: one area, or two side by side along the train (a wood,
+  // then a field) when the pool offers two and the train is long enough.
+  AreaSpec? far;
+  AreaSpec? far2;
+  if (farDepth > 0 && others.isNotEmpty) {
+    final pick = others.length == 1 ? 0 : rnd.nextInt(others.length);
+    far = others[pick];
+    if (others.length >= 2 && along >= 6) {
+      far2 = others[(pick + 1) % others.length];
+    }
+  }
+  if (farDepth > 0 && far == null) return null; // Nothing to fill it.
+  final order = <AreaSpec>[...cars, near, ?far, ?far2];
+  int indexOf(AreaSpec s) => first + order.indexOf(s);
+  // Across: the near band, the train, the far band (or the other way).
+  final nearFrom = nearSide == 0 ? 0 : across - nearDepth;
+  final trainFrom = nearSide == 0 ? nearDepth : farDepth;
+  final farFrom = nearSide == 0 ? nearDepth + depth : 0;
+  void put(int a, int l, AreaSpec s) {
+    final r = alongRows ? a : l;
+    final k = alongRows ? l : a;
+    if (has[r][k]) areaOf[r][k] = indexOf(s);
+  }
+
+  for (var a = 0; a < nearDepth; a++) {
+    for (var l = 0; l < along; l++) {
+      put(nearFrom + a, l, near);
+    }
+  }
+  if (far != null) {
+    final split = far2 == null ? along : along ~/ 2;
+    for (var a = 0; a < farDepth; a++) {
+      for (var l = 0; l < along; l++) {
+        put(farFrom + a, l, l < split ? far : far2!);
+      }
+    }
+  }
+  // The cars along the band: the engine two squares at most, the others
+  // by equal share.
+  final weights = <int>[
+    for (final s in cars)
+      if (s.name == plan.engine) 1 else 2,
+  ];
+  final shares = apportion(weights, along);
+  if (shares == null) return null;
+  final engineIndex = cars.indexWhere((AreaSpec s) => s.name == plan.engine);
+  if (engineIndex >= 0 && shares[engineIndex] > 2 && cars.length > 1) {
+    final spare = shares[engineIndex] - 2;
+    shares[engineIndex] = 2;
+    shares[engineIndex == 0 ? 1 : engineIndex - 1] += spare;
+  }
+  var l = 0;
+  for (var i = 0; i < cars.length; i++) {
+    for (var j = 0; j < shares[i]; j++, l++) {
+      for (var a = 0; a < depth; a++) {
+        put(trainFrom + a, l, cars[i]);
+      }
+    }
+  }
+  // Every area took a square; the cut corners may have eaten a band.
+  final counts = List<int>.filled(order.length, 0);
+  for (final row in areaOf) {
+    for (final a in row) {
+      if (a >= first && a < first + order.length) counts[a - first]++;
+    }
+  }
+  return counts.every((int n) => n >= 2) ? order : null;
+}
+
 /// The doors of a grid as a plan (GEN-091): a tree of doors from the
 /// spine (or the first room indoors) to every room indoors of the grid,
 /// one door from the building to the outdoors when the grid has an area
@@ -336,8 +466,10 @@ List<Opening>? planDoors(
   int gridIndex,
   List<bool> indoor,
   String? spine,
-  Random rnd,
-) {
+  Random rnd, {
+  bool Function(int area)? exitFrom,
+  bool Function(int area)? exitTo,
+}) {
   final areas = <int>{
     for (final x in c.cells)
       if (x.grid == gridIndex) x.area,
@@ -399,16 +531,27 @@ List<Opening>? planDoors(
   }
   // One door to the outdoors: from the spine when it touches the open
   // air, else from the room with the longest bare wall to it.
+  // The plan may name which rooms may hold the door outside ([exitFrom]:
+  // not the Engine of a train) and which areas it may open onto ([exitTo]:
+  // the Platform, not the wood).
   final outside = <int>[
     for (final a in areas)
-      if (!indoor[a] && !waterRooms.contains(c.areas[a].name)) a,
+      if (!indoor[a] &&
+          !waterRooms.contains(c.areas[a].name) &&
+          (exitTo?.call(a) ?? true))
+        a,
   ];
   if (outside.isNotEmpty) {
     int wall(int a) =>
         outside.fold(0, (int n, int o) => n + (pieces[(a, o)]?.length ?? 0));
+    final may = <int>[
+      for (final a in inside)
+        if (exitFrom?.call(a) ?? true) a,
+    ];
+    if (may.isEmpty) return null;
     var from = root;
-    if (c.areas[root].name != spine || wall(root) == 0) {
-      from = inside.reduce((int a, int b) => wall(a) >= wall(b) ? a : b);
+    if (!may.contains(root) || c.areas[root].name != spine || wall(root) == 0) {
+      from = may.reduce((int a, int b) => wall(a) >= wall(b) ? a : b);
     }
     if (wall(from) == 0) return null;
     final to = outside.reduce(

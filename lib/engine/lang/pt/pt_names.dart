@@ -576,6 +576,10 @@ const Map<String, N> brAreas = <String, N>{
   // 2026-12-07; open rows of 2026-12-07, "Lagoa" since 2026-12-06).
   'Frozen Pond': ('Lagoa Congelada', 'f'),
   'Pine Wood': ('Pinhal', 'm'),
+  // The trains' outside (night of 2026-12-10, GEN-092); agent drafts for
+  // the native readers (TODO 142).
+  'Platform': ('Plataforma', 'f'),
+  'Meadow': ('Prado', 'm'),
   // Village
   'Market': ('Mercado', 'm'),
   'Bakery': ('Padaria', 'f'),

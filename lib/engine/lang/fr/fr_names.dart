@@ -709,6 +709,10 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Paddock': FrArea('Enclos', _m),
   'Frozen Pond': FrArea('Étang gelé', _m, 'sur'),
   'Pine Wood': FrArea('Forêt', _f),
+  // The trains' outside (night of 2026-12-10, GEN-092); agent drafts for
+  // the native readers (TODO 142).
+  'Platform': FrArea('Quai', _m, 'sur'),
+  'Meadow': FrArea('Pré', _m),
   'Market': FrArea('Marché', _m, 'à'),
   'Bakery': FrArea('Boulangerie', _f, 'à'),
   'Post Office': FrArea('Poste', _f, 'à'),

@@ -724,6 +724,10 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'Frozen Pond': DeArea('Eisteich', _m, 'auf'),
   // "Woods" in English.
   'Pine Wood': DeArea('Wald', _m),
+  // The trains' outside (night of 2026-12-10, GEN-092); agent drafts for
+  // the native readers (TODO 142).
+  'Platform': DeArea('Bahnsteig', _m),
+  'Meadow': DeArea('Wiese', _f),
   'Pine Forest': DeArea('Wald', _m),
   'Market': DeArea('Markt', _m, 'auf'),
   'Post Office': DeArea('Postamt', _n),

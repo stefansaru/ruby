@@ -141,6 +141,10 @@ const Map<String, Place> plAreas = <String, Place>{
   'Paddock': Place('Wybieg', 'na', 'wybiegu'),
   'Frozen Pond': Place('Zamarznięty staw', 'na', 'zamarzniętym stawie'),
   'Pine Wood': Place('Bór', 'w', 'borze'),
+  // The trains' outside (night of 2026-12-10, GEN-092); agent drafts for
+  // the native readers (TODO 142).
+  'Platform': Place('Peron', 'na', 'peronie'),
+  'Meadow': Place('Łąka', 'na', 'łące'),
   // village
   'Market': Place('Targ', 'na', 'targu'),
   'Bakery': Place('Piekarnia', 'w', 'piekarni'),

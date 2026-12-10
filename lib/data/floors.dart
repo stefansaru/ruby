@@ -34,6 +34,10 @@ const Map<String, String> floorOfArea = <String, String>{
   'Park': 'grass',
   'Barn': 'wood',
   'Field': 'soil',
+  // The trains' outside (night of 2026-12-10, GEN-092); the Snow Train's
+  // platform is snowy by `placeFloorOfArea`.
+  'Platform': 'stone',
+  'Meadow': 'meadow',
   'Yard': 'path',
   'House': 'carpet',
   'Pond': 'water',
@@ -78,6 +82,16 @@ const Map<String, String> floorOfArea = <String, String>{
 const Map<String, Map<String, String>> placeFloorOfArea =
     <String, Map<String, String>>{
       'camp': <String, String>{'Field': 'grass'},
+      // The everyday train's outside (night of 2026-12-10, GEN-092): a paved
+      // platform, a green wood, a sandy shore, a meadow.
+      'train': <String, String>{
+        'Platform': 'stone',
+        'Pine Wood': 'forest',
+        'Shore': 'sand',
+        'Meadow': 'meadow',
+      },
+      // The Snow Train's field is snow (the everyday Field is soil).
+      'snowtrain': <String, String>{'Field': 'snow', 'Platform': 'snowy_path'},
       // The places of 2026-12-02 (GEN-061, places spec section 3): Grandma's living room dressed for Christmas, a
       // playground under snow, the Cat Cafe's stone hall.
       // London's Bus Stop (waiting) is a plain path; Winter City's is

@@ -492,24 +492,35 @@ void main() {
   });
 
   group('GEN-071 the data and the packs', () {
-    test('GEN-071 no reindeer in the Snow Train (problem 105): no room of '
-        'it is open to them, and its turn of a grid too large for its cast '
-        'passes to the next place', () {
+    test("GEN-071 no reindeer in the Snow Train's cars (problem 105): only "
+        'its outside is open to them since the night of 2026-12-10 '
+        "(GEN-092), and a grid too large for a place's cast passes to the "
+        'next place', () {
       final train = christmasSettings.firstWhere(
         (SettingDef s) => s.id == 'snowtrain',
       );
       final reindeer = christmasCast.firstWhere((m) => m.name == 'Dasher');
-      expect(train.areas.any(reindeer.mayBeIn), isFalse);
-      expect(christmasCastRoom(train), 7);
+      // The cars are shut to them; the platform, the wood, the shore and
+      // the field are open.
+      for (final a in train.areas) {
+        expect(reindeer.mayBeIn(a), !a.indoor, reason: a.name);
+      }
+      expect(christmasCastRoom(train), christmasCast.length);
       final turn = christmasSettings.indexOf(train);
       expect(christmasPlaceFor(turn, 8).id, 'snowtrain');
-      expect(christmasPlaceFor(turn, 9).id, isNot('snowtrain'));
       expect(() => christmasPlaceFor(0, 14), throwsStateError);
       var trains = 0;
       for (final c in christmasPack().where((c) => c.setting == 'snowtrain')) {
         trains++;
-        for (final p in c.people) {
-          expect(castOf(p)?.stays, isNot(Stays.animalPlaces), reason: c.id);
+        // A reindeer or Frosty in a Snow Train case stands outside the cars.
+        for (var p = 0; p < c.people.length; p++) {
+          final stays = castOf(c.people[p])?.stays;
+          if (stays != Stays.animalPlaces && stays != Stays.outdoors) {
+            continue;
+          }
+          final room = c.areas[c.cells[c.solution![p]].area].name;
+          final spec = train.areas.firstWhere((a) => a.name == room);
+          expect(spec.indoor, isFalse, reason: '${c.id}: ${c.people[p].name}');
         }
       }
       expect(trains, greaterThan(20));

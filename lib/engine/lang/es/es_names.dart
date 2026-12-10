@@ -613,6 +613,10 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Path': EsNoun.m('Camino'),
   'Pier': EsNoun.m('Muelle'),
   'Pine Wood': EsNoun.m('Bosque'),
+  // The trains' outside (night of 2026-12-10, GEN-092); agent drafts for
+  // the native readers (TODO 142).
+  'Platform': EsNoun.m('Andén'),
+  'Meadow': EsNoun.m('Prado'),
   'Pines': EsNoun.f('Espesura'),
   'Playground': EsNoun.m('Parque infantil'),
   'Plaza': EsNoun.f('Plaza'),

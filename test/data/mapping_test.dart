@@ -87,7 +87,8 @@ void main() {
       expect(areasOf('swing'), <String>{'Playground'});
       expect(areasOf('skeleton'), <String>{'Dino Room'});
       // A lamp only blocks a square where it is a lamp post (input/problem5).
-      expect(areasOf('lamp'), <String>{'Street', 'Square', 'Park'});
+      // The train's Platform since the night of 2026-12-10 (GEN-092).
+      expect(areasOf('lamp'), <String>{'Street', 'Square', 'Park', 'Platform'});
       expect(areasOf('suitcase'), isNotEmpty);
       for (final s in settings) {
         for (final a in s.areas) {

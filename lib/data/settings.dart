@@ -411,6 +411,23 @@ const Set<String> lightKinds = <String>{
 const int wallPerWindow = 4;
 const int windowsAtMost = 3;
 
+/// Kinds a room still lists for the cases frozen in the books (GEN-085:
+/// an object must stand in a room that lists it) but that the generator no
+/// longer lays there: place id -> room -> kind names. The clothes rack of
+/// both trains' First Class since the night of 2026-12-10 (owner: "the
+/// clothing rack makes less sense for a train"; the Luggage Car's baggage
+/// serves). A kind leaves this map and the room's list together, at the
+/// books' next freeze.
+const Map<String, Map<String, Set<String>>> retiredKinds =
+    <String, Map<String, Set<String>>>{
+      'train': <String, Set<String>>{
+        'First Class': <String>{'clothes rack'},
+      },
+      'snowtrain': <String, Set<String>>{
+        'First Class': <String>{'clothes rack'},
+      },
+    };
+
 /// Rooms half open to the sky, shaded between the outdoors and a room
 /// indoors (APP-UX-037; owner, 2026-12-10, evening: "light the balconies at
 /// 'B' level ... rather than 'C' (interior, current)", and by multiple
@@ -1091,11 +1108,25 @@ const List<SettingDef> settings = <SettingDef>[
       // and with the seat pair table; the Luggage Car without the coat
       // rail and the trunk (the trunk stack carries the look).
       AreaSpec('Engine', 'cpiq', must: 'i', grid: 0),
+      // First Class still lists the clothes rack for the frozen book cases
+      // that hold one (GEN-085), but the generator lays none since the
+      // night of 2026-12-10 ([retiredKinds]; owner: "the clothing rack
+      // makes less sense for a train").
       AreaSpec('First Class', 'ctlhyz', must: 'cy'),
       AreaSpec('Second Class', 'clyz', must: 'cy'),
       AreaSpec('Dining Car', 'ctgyrbf', must: 'tgr'),
       AreaSpec('Sleeper', 'xlwz', must: 'x'),
       AreaSpec('Luggage Car', 'ldzan', must: 'lz'),
+      // The outside of the train (GEN-092, night of 2026-12-10; owner: "long
+      // rectangular 'train cars' that start with the engine, and outside
+      // we can have trainstation, or forest or something on the exterior,
+      // like sea, beach"; by multiple choice a Platform, a Forest / Pine
+      // Wood, a Shore / Sea and Fields / Meadow): bands beside the cars on
+      // either grid.
+      AreaSpec('Platform', 'jlanu', must: 'ja', indoor: false),
+      AreaSpec('Pine Wood', 'mosuv', must: 'm', indoor: false),
+      AreaSpec('Shore', 'vmosu', must: 'v', indoor: false),
+      AreaSpec('Meadow', 'mouvs', must: 'u', indoor: false),
     ],
     <KindSpec>[
       KindSpec('c', 'seat', sit: true),
@@ -1103,6 +1134,13 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('l', 'suitcase', sit: false),
       KindSpec('g', 'long table', sit: false, shape: Shape.two),
       KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
+      // The outside's kinds (GEN-092), drawn for other places already.
+      KindSpec('j', 'lamp', sit: false),
+      KindSpec('m', 'pine tree', sit: false),
+      KindSpec('o', 'fallen tree', sit: true, shape: Shape.three),
+      KindSpec('s', 'big rock', sit: false, shape: Shape.two),
+      KindSpec('u', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
+      KindSpec('v', 'rock', sit: false),
       KindSpec('d', 'ladder', sit: false, shape: Shape.three),
       KindSpec('h', 'clothes rack', sit: false, shape: Shape.two),
       ...trainKinds,
@@ -1121,6 +1159,9 @@ const List<SettingDef> settings = <SettingDef>[
       'Berth',
       'Luggage Rack',
     ],
+    // A row of cars from the engine with the outdoors beside them
+    // (GEN-092, night of 2026-12-10).
+    layout: TrainLayout(),
   ),
   SettingDef(
     'ship',

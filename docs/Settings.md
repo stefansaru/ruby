@@ -819,6 +819,26 @@ Title words: Blackboard, Satchel, Ruler, Homework, Bell, Notebook, Chalk, Report
 
 Title words: Ticket, Luggage, Whistle, Timetable, Platform, Lantern, Carriage, Compartment, Signal, Tunnel, Berth, Luggage Rack.
 
+**Arrangement (GEN-092, night of 2026-12-10):** a row of cars across the grid's longer
+side, two squares deep (three on a grid of seven or more), the Engine two squares at one
+end, each car a rectangle; beside the train the outside, new areas that night: the
+Platform (paved; lamp, suitcase, trunk stack, mail sacks, hedge: no bench, as no long
+wooden bench rides a train, problems 52 and 60) on one side,
+and on the other the Pine Wood (shown as "Woods"; pine tree, fallen tree, log pile, hedge,
+rock), the Shore (sand; rock, pine tree, fallen tree, log pile, hedge) or the Meadow
+(hedge, hay bale, rock, fence, log pile), two of them side by side when the train is long.
+Doors join consecutive cars, one door leads from a car onto the Platform, none onto the
+countryside (GEN-091). The clothes rack is laid no more in First Class since that night
+(owner: "the clothing rack makes less sense for a train"): the room still lists it for the
+frozen book cases that hold one, and `retiredKinds` keeps the generator from laying it
+until the books' next freeze. The Snow Train has the same plan with a snowy Platform, the
+Pine Wood, the Shore and a Snowy Field, and so casts Frosty and the reindeer again
+(GEN-071). *Why (owner, 2026-12-10, evening):* "The train arrangement should be
+representative of the train, e.g. we can have long rectangular 'train cars' that start
+with the engine, and outside we can have trainstation, or forest or something on the
+exterior, like sea, beach"; by multiple choice all four of Platform, Forest / Pine Wood,
+Shore / Sea and Fields / Meadow.
+
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
 | Engine | yes | control desk | seat, crate, control desk, driver seat, control console |

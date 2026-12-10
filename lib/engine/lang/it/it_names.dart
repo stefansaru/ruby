@@ -636,6 +636,12 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Pier': ItNoun.m('Molo', prep: 'su'),
   // English "Woods".
   'Pine Wood': ItNoun.m('Bosco'),
+  // The trains' outside (night of 2026-12-10, GEN-092); agent drafts for
+  // the native readers (TODO 142).
+  'Platform': ItNoun.m('Binario', prep: 'su'),
+  // "Pascolo", not "Prato": the latter shares its stem with "tavolo da
+  // pranzo" for the test that keeps area and object names apart.
+  'Meadow': ItNoun.m('Pascolo'),
   // English "Evergreens".
   'Pines': ItNoun.mp('Sempreverdi', prep: 'tra'),
   'Playground': ItNoun.m('Parco giochi'),

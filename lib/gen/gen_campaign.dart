@@ -172,9 +172,11 @@ List<_Shape> _christmasShapes(Tier tier) {
 }
 
 /// How many of the Christmas cast some room of [s] is open to (GEN-071):
-/// twelve in a place with a room outdoors, seven in the Snow Train, where
-/// every room is indoors and none is for animals since the night of
-/// 2026-12-05 (owner, problem 105: no reindeer in the train).
+/// twelve in a place with a room outdoors. The Snow Train was open to
+/// seven from the night of 2026-12-05 (owner, problem 105: no reindeer in
+/// the train; every room indoors, none for animals) until the night of
+/// 2026-12-10, when its platform, wood, shore and field came (GEN-092) and
+/// Frosty and the reindeer could stand outside the cars again.
 int christmasCastRoom(SettingDef s) => christmasCast
     .where((CastMember m) => s.areas.any(m.mayBeIn))
     .length;

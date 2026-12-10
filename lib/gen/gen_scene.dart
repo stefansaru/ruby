@@ -498,7 +498,9 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     // Areas: seeds grown one square at a time until the grid is full.
     final left = areaPool.length - areaSpecs.length;
     final share = cfg.grids.length == 1 ? left : left ~/ (2 - g);
-    final wanted = max(2, min(share, sqrt(count).round() - 1));
+    // A plan may take more or fewer areas than this (the train: its cars
+    // and the bands beside them), so the count is final only after it.
+    var wanted = max(2, min(share, sqrt(count).round() - 1));
     // A setting with too few areas for this shape: no scene.
     if (areaSpecs.length + wanted > areaPool.length) return null;
     // In a case of two grids the areas go where the grids' names allow
@@ -540,6 +542,24 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       );
     }
 
+    // A plan's areas: moved to the front of what is left of the pool, in
+    // the plan's order, so that the next grid draws from the rest, then
+    // adopted; false when a square the grid has was left out.
+    bool take(List<AreaSpec> laid) {
+      final rest = areaPool.sublist(areaSpecs.length)
+        ..removeWhere(laid.contains);
+      areaPool
+        ..removeRange(areaSpecs.length, areaPool.length)
+        ..addAll(<AreaSpec>[...laid, ...rest]);
+      laid.forEach(adopt);
+      for (var r = 0; r < rows; r++) {
+        for (var k = 0; k < cols; k++) {
+          if (has[r][k] && areaOf[r][k] < 0) return false;
+        }
+      }
+      return true;
+    }
+
     // The areas fill the grid by the place's plan (GEN-089, `Layout`): a
     // place with none seeds them at random and grows them square by square
     // as it always did, with the same random calls in the same order
@@ -576,13 +596,20 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
           rnd: rnd,
         );
         if (laid == null) return null;
-        laid.forEach(adopt);
-        for (var r = 0; r < rows; r++) {
-          for (var k = 0; k < cols; k++) {
-            if (has[r][k] && areaOf[r][k] < 0) return null;
-          }
-        }
-      case TrainLayout() || Waterside():
+        if (!take(laid)) return null;
+      case TrainLayout():
+        final laid = layoutTrain(
+          plan: layout,
+          areaOf: areaOf,
+          has: has,
+          pool: areaPool.sublist(areaSpecs.length),
+          first: first,
+          rnd: rnd,
+        );
+        if (laid == null) return null;
+        wanted = laid.length;
+        if (!take(laid)) return null;
+      case Waterside():
         return null; // No plan built yet.
     }
     final sizes = List<int>.filled(wanted, 0);
@@ -650,7 +677,16 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
           for (var k = 0; k < cols; k++)
             if (areaOf[r][k] == first + a) (r, k),
       ]..shuffle(rnd);
-      final listed = setting.kinds.where(spec.allows).toList()..shuffle(rnd);
+      // A kind the room still lists for the books' frozen cases but lays
+      // no more ([retiredKinds]: the trains' clothes rack) is left out.
+      final retired = retiredKinds[cfg.setting]?[spec.name] ?? const <String>{};
+      final listed =
+          setting.kinds
+              .where(
+                (KindSpec k) => spec.allows(k) && !retired.contains(k.name),
+              )
+              .toList()
+            ..shuffle(rnd);
       if (listed.isEmpty) continue;
       final target = (mine.length * (0.2 + rnd.nextDouble() * 0.15)).round();
       // A long or cornered object may take a small area past its target:
@@ -1084,8 +1120,23 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     planned = <Opening>[];
     final indoor = <bool>[for (final s in areaSpecs) s.indoor];
     final spine = layout is House ? layout.spine : null;
+    // A train's door outside: from a car that is not the Engine, onto the
+    // Platform and nothing else (GEN-092).
+    final train = layout is TrainLayout ? layout : null;
     for (var g = 0; g < grids.length; g++) {
-      final doors = planDoors(scene, g, indoor, spine, rnd);
+      final doors = planDoors(
+        scene,
+        g,
+        indoor,
+        spine,
+        rnd,
+        exitFrom: train == null
+            ? null
+            : (int a) => scene.areas[a].name != train.engine,
+        exitTo: train == null
+            ? null
+            : (int a) => scene.areas[a].name == train.platform,
+      );
       if (doors == null) return null;
       planned.addAll(doors);
     }

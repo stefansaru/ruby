@@ -108,3 +108,4 @@ Conventions:
 | [GEN-089](GEN-089.md) | A place lays out its areas by a plan, and a place without one grows as before |
 | [GEN-090](GEN-090.md) | A house is laid out as a plan: rooms as rectangles round a spine, the outdoors along a side |
 | [GEN-091](GEN-091.md) | Doors are a plan: every room of a building is reached through doors, one door leads outside, no door opens onto an object |
+| [GEN-092](GEN-092.md) | A train is a row of cars from the engine, with the outdoors beside it |

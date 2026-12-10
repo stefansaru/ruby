@@ -17,7 +17,13 @@ jobs:
           fetch-depth: 2
       - uses: subosito/flutter-action@v2
         with:
+          # The version the gates run on at the desk (docs/Testing.md), not
+          # the newest stable: every run since 2026-12-02 failed at `flutter
+          # analyze` on a newer analyzer than the one the code is kept clean
+          # for (seen on the night of 2026-12-10, TODO 55). Raised together
+          # with the desk's Flutter.
           channel: stable
+          flutter-version: 3.47.0
       - run: flutter pub get
       - run: flutter analyze
       # The tests run once, with coverage: the fifth gate reads what they write.

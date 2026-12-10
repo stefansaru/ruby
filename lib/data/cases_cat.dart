@@ -47242,7 +47242,7 @@ solution A=1:1:1 B=1:3:6 C=1:8:3 D=1:6:7 E=1:4:4 F=1:2:8 G=1:5:2 V=1:7:5
 ''',
   '''
 case cat-expert-160
-title The Moonlit Sock in the Park
+title The Moonlit Sock in the Cafe
 setting city
 rule notouch
 area A Park
@@ -49989,7 +49989,7 @@ solution A=1:1:6 B=1:5:1 C=1:4:4 D=1:2:2 E=1:7:5 F=1:6:8 G=1:8:3 V=1:3:7
 ''',
   '''
 case cat-expert-200
-title The Spare Sock in the Canal Side
+title The Spare Sock in the Flower Rows
 setting flowers
 rule notouch
 area A Tea Garden
