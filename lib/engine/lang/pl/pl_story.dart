@@ -92,7 +92,7 @@ mixin PlStory on WordingBase, PlNames {
       // [onPrep] knows the vehicles and the toboggan's own "na" (owner,
       // 2026-12-06 (review walkthrough), GEN-078 exception for Polish).
       final inside = onPrep(c, at.kind, mode) == 'w';
-      on ='${inside ? 'w' : 'na'} $loc ';
+      on = '${inside ? 'w' : 'na'} $loc ';
     }
     return plTie(
       '**${personName(who)}** ${findDid(find, g)} ${findNoun(find).acc} '

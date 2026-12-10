@@ -266,52 +266,6 @@ solution A=1:5:2 B=1:1:4 C=1:3:5 D=1:4:3 E=1:2:6 V=1:6:1
   ),
   FrozenBookCase(
     number: 8,
-    id: 'book-detective-01-08',
-    tier: 'easy',
-    size: '6x6',
-    sha256: '7ac45696ee671b6c703f1b4e452ea569c0cb7d12b39b66d9fb0e5276ae10f07f',
-    text: '''
-case book-detective-01-08
-title The Missing Diamond Ring in the Bathroom
-setting home
-area A Garage
-area B Living Room
-area C Bathroom
-area D Garden
-area E Hall
-kind a sit car
-kind d sit sofa
-kind r sit rug
-kind z sit bathtub
-kind h block hedge
-kind 4 block apple tree
-grid Home 6 6
-A.. E.. Er. C.. C.. C..
-A.. B.. B.. C.. Cz3 Cz3
-Aa1 Br. B.. C.. C.. C..
-Aa1 Bd2 Bd2 B.. D.. D4.
-A.. A.. D.. D.. D.. D..
-D.. D.. D.. D.. Dh4 Dh4
-person A Anna f
-person B Ben m
-person C Cora f
-person D Dan m
-person E Eli m
-silent V Vlad m
-clue A is beside z
-clue A is col 5
-clue B is in A
-clue B is corner
-clue C is beside r
-clue D is beside d
-clue E is row 6
-extra C is in B
-extra C is col 2
-solution A=1:3:5 B=1:1:1 C=1:2:2 D=1:4:4 E=1:6:3 V=1:5:6
-''',
-  ),
-  FrozenBookCase(
-    number: 9,
     id: 'book-detective-01-09',
     tier: 'normal',
     size: '6x6',
@@ -360,7 +314,7 @@ solution A=1:1:1 B=1:6:2 C=1:5:3 D=1:4:6 E=1:2:5 V=1:3:4
 ''',
   ),
   FrozenBookCase(
-    number: 10,
+    number: 9,
     id: 'book-detective-01-10',
     tier: 'normal',
     size: '6x6',
@@ -407,6 +361,52 @@ extra B is line col k
 extra C is line col a
 extra E only beside k
 solution A=1:4:1 B=1:6:3 C=1:3:2 D=1:5:6 E=1:1:4 V=1:2:5
+''',
+  ),
+  FrozenBookCase(
+    number: 10,
+    id: 'book-detective-01-08',
+    tier: 'easy',
+    size: '6x6',
+    sha256: '7ac45696ee671b6c703f1b4e452ea569c0cb7d12b39b66d9fb0e5276ae10f07f',
+    text: '''
+case book-detective-01-08
+title The Missing Diamond Ring in the Bathroom
+setting home
+area A Garage
+area B Living Room
+area C Bathroom
+area D Garden
+area E Hall
+kind a sit car
+kind d sit sofa
+kind r sit rug
+kind z sit bathtub
+kind h block hedge
+kind 4 block apple tree
+grid Home 6 6
+A.. E.. Er. C.. C.. C..
+A.. B.. B.. C.. Cz3 Cz3
+Aa1 Br. B.. C.. C.. C..
+Aa1 Bd2 Bd2 B.. D.. D4.
+A.. A.. D.. D.. D.. D..
+D.. D.. D.. D.. Dh4 Dh4
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dan m
+person E Eli m
+silent V Vlad m
+clue A is beside z
+clue A is col 5
+clue B is in A
+clue B is corner
+clue C is beside r
+clue D is beside d
+clue E is row 6
+extra C is in B
+extra C is col 2
+solution A=1:3:5 B=1:1:1 C=1:2:2 D=1:4:4 E=1:6:3 V=1:5:6
 ''',
   ),
   FrozenBookCase(
@@ -1089,6 +1089,52 @@ solution A=1:3:2 B=1:2:1 C=1:1:5 D=1:4:6 E=1:5:4 V=1:6:3
   ),
   FrozenBookCase(
     number: 27,
+    id: 'book-detective-03-27',
+    tier: 'normal',
+    size: '6x6',
+    sha256: '600c75e7468ebc167b53c553f8152d901970204e83dd8d6fd077d12df4b3f787',
+    text: '''
+case book-detective-03-27
+title The Hidden Gold Coin in the Clearing
+setting forest
+area A Clearing
+area B Cabin
+area C Pines
+area D Path
+area E Lake
+kind f block fence
+kind o block long table
+kind c sit chair
+kind e block pine tree
+kind u block bush
+kind k block rock
+grid Forest 6 6
+E.. E.. Ce. C.. B.. Bo2
+E.. E.. C.. C.. Bc. Bo2
+E.. Ek. Ce. C.. B.. B..
+E.. Ek. Du. D.. B.. B..
+E.. Af1 Af1 Af1 A.. A..
+A.. A.. A.. A.. A.. A..
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dana f
+person E Eva f
+silent V Vicky f
+clue A is beside k
+clue B is beside f
+clue C dir E 1 0
+clue D is on c
+clue E is beside u
+extra A is border
+extra B is line col f
+extra C is in A
+extra C is row 5
+solution A=1:3:1 B=1:6:3 C=1:5:6 D=1:2:5 E=1:4:4 V=1:1:2
+''',
+  ),
+  FrozenBookCase(
+    number: 28,
     id: 'book-detective-03-28',
     tier: 'normal',
     size: '6x6',
@@ -1136,7 +1182,7 @@ solution A=1:1:4 B=1:3:6 C=1:4:2 D=1:2:3 E=1:6:1 V=1:5:5
 ''',
   ),
   FrozenBookCase(
-    number: 28,
+    number: 29,
     id: 'book-detective-03-29',
     tier: 'normal',
     size: '7x7',
@@ -1191,7 +1237,7 @@ solution A=1:7:2 B=1:1:6 C=1:6:4 D=1:5:5 E=1:3:7 F=1:2:1 V=1:4:3
 ''',
   ),
   FrozenBookCase(
-    number: 29,
+    number: 30,
     id: 'book-detective-03-30',
     tier: 'normal',
     size: '7x7',
@@ -1245,52 +1291,6 @@ extra C only beside f
 extra D is in A
 extra F is not border
 solution A=1:1:6 B=1:2:5 C=1:3:2 D=1:6:1 E=1:7:7 F=1:4:3 V=1:5:4
-''',
-  ),
-  FrozenBookCase(
-    number: 30,
-    id: 'book-detective-03-27',
-    tier: 'normal',
-    size: '6x6',
-    sha256: '600c75e7468ebc167b53c553f8152d901970204e83dd8d6fd077d12df4b3f787',
-    text: '''
-case book-detective-03-27
-title The Hidden Gold Coin in the Clearing
-setting forest
-area A Clearing
-area B Cabin
-area C Pines
-area D Path
-area E Lake
-kind f block fence
-kind o block long table
-kind c sit chair
-kind e block pine tree
-kind u block bush
-kind k block rock
-grid Forest 6 6
-E.. E.. Ce. C.. B.. Bo2
-E.. E.. C.. C.. Bc. Bo2
-E.. Ek. Ce. C.. B.. B..
-E.. Ek. Du. D.. B.. B..
-E.. Af1 Af1 Af1 A.. A..
-A.. A.. A.. A.. A.. A..
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eva f
-silent V Vicky f
-clue A is beside k
-clue B is beside f
-clue C dir E 1 0
-clue D is on c
-clue E is beside u
-extra A is border
-extra B is line col f
-extra C is in A
-extra C is row 5
-solution A=1:3:1 B=1:6:3 C=1:5:6 D=1:2:5 E=1:4:4 V=1:1:2
 ''',
   ),
   FrozenBookCase(
@@ -1565,6 +1565,54 @@ solution A=1:6:2 B=1:4:1 C=1:5:5 D=1:2:3 E=1:1:4 V=1:3:6
   ),
   FrozenBookCase(
     number: 37,
+    id: 'book-detective-04-38',
+    tier: 'normal',
+    size: '6x6',
+    sha256: 'a258af4d97024d23122fed7df843afb0750c6fd01cb3e62022b520eb3e7230c9',
+    text: '''
+case book-detective-04-38
+title The Secret Diamond Ring in the Park
+setting city
+area A Cafe
+area B Bank
+area C Shop
+area D Park
+area E Street
+kind k block counter
+kind y block bank teller counter
+kind s block shelf
+kind q block service counter
+kind h block hedge
+kind m block lamp
+grid City 6 6
+B.. B.. B.. B.. By2 By2
+B.. C.. C.. C.. B.. B..
+C.. C.. C.. A.. B.. B..
+Cs. Cq3 Cq3 A.. A.. A..
+Dh4 D.. E.. A.. A.. A..
+Dh4 D.. Em. A.. Ak1 Ak1
+person A Adam m
+person B Bea f
+person C Cora f
+person D Dana f
+person E Eli m
+silent V Vanda f
+clue A offset B -3 *
+clue A is border
+clue B offset E 2 *
+clue B is not beside k
+clue C with B
+clue D is in D
+clue E is beside s
+extra A is line col y
+extra B is in A
+extra C is line col k
+extra C is line row q
+solution A=1:2:6 B=1:5:4 C=1:4:5 D=1:6:2 E=1:3:1 V=1:1:3
+''',
+  ),
+  FrozenBookCase(
+    number: 38,
     id: 'book-detective-04-37',
     tier: 'normal',
     size: '6x6',
@@ -1613,7 +1661,7 @@ solution A=1:1:6 B=1:6:1 C=1:2:5 D=1:4:3 E=1:3:4 V=1:5:2
 ''',
   ),
   FrozenBookCase(
-    number: 38,
+    number: 39,
     id: 'book-detective-04-39',
     tier: 'normal',
     size: '7x7',
@@ -1666,7 +1714,7 @@ solution A=1:4:6 B=1:6:5 C=1:2:1 D=1:5:2 E=1:1:7 F=1:3:4 V=1:7:3
 ''',
   ),
   FrozenBookCase(
-    number: 39,
+    number: 40,
     id: 'book-detective-04-40',
     tier: 'hard',
     size: '7x7',
@@ -1719,54 +1767,6 @@ extra D is line row c
 extra E is line row d
 extra F is in B|C
 solution A=1:3:5 B=1:6:7 C=1:1:2 D=1:2:6 E=1:4:3 F=1:7:4 V=1:5:1
-''',
-  ),
-  FrozenBookCase(
-    number: 40,
-    id: 'book-detective-04-38',
-    tier: 'normal',
-    size: '6x6',
-    sha256: 'a258af4d97024d23122fed7df843afb0750c6fd01cb3e62022b520eb3e7230c9',
-    text: '''
-case book-detective-04-38
-title The Secret Diamond Ring in the Park
-setting city
-area A Cafe
-area B Bank
-area C Shop
-area D Park
-area E Street
-kind k block counter
-kind y block bank teller counter
-kind s block shelf
-kind q block service counter
-kind h block hedge
-kind m block lamp
-grid City 6 6
-B.. B.. B.. B.. By2 By2
-B.. C.. C.. C.. B.. B..
-C.. C.. C.. A.. B.. B..
-Cs. Cq3 Cq3 A.. A.. A..
-Dh4 D.. E.. A.. A.. A..
-Dh4 D.. Em. A.. Ak1 Ak1
-person A Adam m
-person B Bea f
-person C Cora f
-person D Dana f
-person E Eli m
-silent V Vanda f
-clue A offset B -3 *
-clue A is border
-clue B offset E 2 *
-clue B is not beside k
-clue C with B
-clue D is in D
-clue E is beside s
-extra A is line col y
-extra B is in A
-extra C is line col k
-extra C is line row q
-solution A=1:2:6 B=1:5:4 C=1:4:5 D=1:6:2 E=1:3:1 V=1:1:3
 ''',
   ),
   FrozenBookCase(
@@ -1954,6 +1954,52 @@ solution A=1:4:6 B=1:1:5 C=1:6:3 D=1:2:2 E=1:3:4 V=1:5:1
   ),
   FrozenBookCase(
     number: 45,
+    id: 'book-detective-05-45',
+    tier: 'easy',
+    size: '6x6',
+    sha256: '46404c4e7b97398d1906596d2c078f7eb588296bc1a503f0e86c3409bc231074',
+    text: '''
+case book-detective-05-45
+title The Forgotten Pocket Watch in the Orchard
+setting farm
+area A Orchard
+area B Pond
+area C Field
+area D Yard
+area E House
+kind x block apple tree
+kind d sit boat
+kind f block fence
+kind a sit tractor
+kind n sit wagon
+kind c sit chair
+seat a
+grid Farm 6 6
+A.. A.. Ax. A.. D.. D..
+A.. A.. A.. Ax. Dn4 Dn4
+C.. C.. C.. Ec. D.. D..
+C.. C.. Ca3 E.. C.. D..
+B.. B.. Ca3 Cf2 Cf2 Cf2
+Bd1 Bd1 C.. C.. C.. C..
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eli m
+silent V Vicky f
+clue A is beside d
+clue B is on n
+clue B is col 5
+clue C is on c
+clue D is beside f
+clue E is beside x
+extra D is row 6
+extra E is row 1
+solution A=1:5:1 B=1:2:5 C=1:3:4 D=1:6:6 E=1:1:2 V=1:4:3
+''',
+  ),
+  FrozenBookCase(
+    number: 46,
     id: 'book-detective-05-46',
     tier: 'normal',
     size: '6x6',
@@ -2002,7 +2048,7 @@ solution A=1:5:1 B=1:6:3 C=1:2:5 D=1:3:6 E=1:1:4 V=1:4:2
 ''',
   ),
   FrozenBookCase(
-    number: 46,
+    number: 47,
     id: 'book-detective-05-47',
     tier: 'normal',
     size: '7x7',
@@ -2060,7 +2106,7 @@ solution A=1:2:5 B=1:4:2 C=1:3:3 D=1:6:7 E=1:5:1 F=1:7:4 V=1:1:6
 ''',
   ),
   FrozenBookCase(
-    number: 47,
+    number: 48,
     id: 'book-detective-05-48',
     tier: 'normal',
     size: '7x7',
@@ -2117,7 +2163,7 @@ solution A=1:3:7 B=1:1:5 C=1:7:4 D=1:4:3 E=1:5:2 F=1:6:1 V=1:2:6
 ''',
   ),
   FrozenBookCase(
-    number: 48,
+    number: 49,
     id: 'book-detective-05-49',
     tier: 'normal',
     size: '7x7',
@@ -2178,7 +2224,7 @@ solution A=1:1:1 B=1:3:2 C=1:6:6 D=1:2:4 E=1:4:7 F=1:5:5 V=1:7:3
 ''',
   ),
   FrozenBookCase(
-    number: 49,
+    number: 50,
     id: 'book-detective-05-50',
     tier: 'hard',
     size: '7x7',
@@ -2235,52 +2281,6 @@ solution A=1:6:4 B=1:1:7 C=1:3:2 D=1:4:3 E=1:7:1 F=1:5:5 V=1:2:6
 ''',
   ),
   FrozenBookCase(
-    number: 50,
-    id: 'book-detective-05-45',
-    tier: 'easy',
-    size: '6x6',
-    sha256: '46404c4e7b97398d1906596d2c078f7eb588296bc1a503f0e86c3409bc231074',
-    text: '''
-case book-detective-05-45
-title The Forgotten Pocket Watch in the Orchard
-setting farm
-area A Orchard
-area B Pond
-area C Field
-area D Yard
-area E House
-kind x block apple tree
-kind d sit boat
-kind f block fence
-kind a sit tractor
-kind n sit wagon
-kind c sit chair
-seat a
-grid Farm 6 6
-A.. A.. Ax. A.. D.. D..
-A.. A.. A.. Ax. Dn4 Dn4
-C.. C.. C.. Ec. D.. D..
-C.. C.. Ca3 E.. C.. D..
-B.. B.. Ca3 Cf2 Cf2 Cf2
-Bd1 Bd1 C.. C.. C.. C..
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eli m
-silent V Vicky f
-clue A is beside d
-clue B is on n
-clue B is col 5
-clue C is on c
-clue D is beside f
-clue E is beside x
-extra D is row 6
-extra E is row 1
-solution A=1:5:1 B=1:2:5 C=1:3:4 D=1:6:6 E=1:1:2 V=1:4:3
-''',
-  ),
-  FrozenBookCase(
     number: 51,
     id: 'book-detective-06-51',
     tier: 'easy',
@@ -2328,50 +2328,6 @@ solution A=1:6:2 B=1:4:4 C=1:5:6 D=1:3:5 E=1:2:1 V=1:1:3
   ),
   FrozenBookCase(
     number: 52,
-    id: 'book-detective-06-53',
-    tier: 'easy',
-    size: '6x6',
-    sha256: 'dd1269648f82ec0fc58df678376a5c03c8e176afded110b1875370ab9cda60b9',
-    text: '''
-case book-detective-06-53
-title The Old Necklace in the Library
-setting school
-area A Hall
-area B Library
-area C Classroom
-area D Yard
-area E Canteen
-kind c sit chair
-kind q block bookshelf
-kind d block desk
-kind v block volleyball net
-kind x block serving counter
-grid School 6 6
-Dv1 Dv1 Dv1 D.. D.. D..
-D.. D.. D.. B.. Bq. Bq.
-Cc. C.. B.. B.. E.. E..
-Cd. C.. C.. Ex2 Ex2 E..
-C.. C.. A.. A.. A.. E..
-A.. A.. Ac. Ac. E.. E..
-person A Adam m
-person B Ben m
-person C Cora f
-person D Dana f
-person E Eva f
-silent V Vanda f
-clue A is row 3
-clue A is beside d
-clue B is in D
-clue C is on c
-clue D is beside q
-clue E is beside x
-extra B is row 1
-extra C is in A
-solution A=1:3:1 B=1:1:5 C=1:6:3 D=1:2:4 E=1:4:6 V=1:5:2
-''',
-  ),
-  FrozenBookCase(
-    number: 53,
     id: 'book-detective-06-52',
     tier: 'easy',
     size: '6x6',
@@ -2416,7 +2372,96 @@ solution A=1:6:1 B=1:2:4 C=1:4:2 D=1:1:6 E=1:5:5 V=1:3:3
 ''',
   ),
   FrozenBookCase(
+    number: 53,
+    id: 'book-detective-06-53',
+    tier: 'easy',
+    size: '6x6',
+    sha256: 'dd1269648f82ec0fc58df678376a5c03c8e176afded110b1875370ab9cda60b9',
+    text: '''
+case book-detective-06-53
+title The Old Necklace in the Library
+setting school
+area A Hall
+area B Library
+area C Classroom
+area D Yard
+area E Canteen
+kind c sit chair
+kind q block bookshelf
+kind d block desk
+kind v block volleyball net
+kind x block serving counter
+grid School 6 6
+Dv1 Dv1 Dv1 D.. D.. D..
+D.. D.. D.. B.. Bq. Bq.
+Cc. C.. B.. B.. E.. E..
+Cd. C.. C.. Ex2 Ex2 E..
+C.. C.. A.. A.. A.. E..
+A.. A.. Ac. Ac. E.. E..
+person A Adam m
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eva f
+silent V Vanda f
+clue A is row 3
+clue A is beside d
+clue B is in D
+clue C is on c
+clue D is beside q
+clue E is beside x
+extra B is row 1
+extra C is in A
+solution A=1:3:1 B=1:1:5 C=1:6:3 D=1:2:4 E=1:4:6 V=1:5:2
+''',
+  ),
+  FrozenBookCase(
     number: 54,
+    id: 'book-detective-06-54',
+    tier: 'easy',
+    size: '6x6',
+    sha256: 'd6f87b06ec5ae32b351ce9ed53464184f274562c9d85dc309585a7330a91477b',
+    text: '''
+case book-detective-06-54
+title The Old Crown in the Library
+setting school
+area A Canteen
+area B Library
+area C Classroom
+area D Hall
+area E Gym
+kind l block long table
+kind c sit chair
+kind q block bookshelf
+kind j block corner desk
+kind m sit mat
+kind s block ball basket
+grid School 6 6
+C.. Em. Es. E.. E.. E..
+C.. C.. E.. Es. E.. E..
+C.. C.. E.. E.. E.. Em.
+C.. C.. E.. E.. Al1 Al1
+D.. Cc. Cj2 B.. A.. Ac.
+Dq. Cj2 Cj2 Bq. A.. A..
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eva f
+silent V Val m
+clue A is beside s
+clue A is row 3
+clue B is in A
+clue C is in E
+clue D is on c
+clue E is beside m
+extra B is row 6
+extra C is col 3
+solution A=1:3:4 B=1:6:5 C=1:4:3 D=1:5:2 E=1:2:6 V=1:1:1
+''',
+  ),
+  FrozenBookCase(
+    number: 55,
     id: 'book-detective-06-55',
     tier: 'normal',
     size: '6x6',
@@ -2463,7 +2508,7 @@ solution A=1:1:5 B=1:5:3 C=1:6:6 D=1:2:4 E=1:3:2 V=1:4:1
 ''',
   ),
   FrozenBookCase(
-    number: 55,
+    number: 56,
     id: 'book-detective-06-56',
     tier: 'normal',
     size: '6x6',
@@ -2513,7 +2558,7 @@ solution A=1:3:5 B=1:1:1 C=1:2:2 D=1:6:4 E=1:4:6 V=1:5:3
 ''',
   ),
   FrozenBookCase(
-    number: 56,
+    number: 57,
     id: 'book-detective-06-57',
     tier: 'normal',
     size: '7x7',
@@ -2567,7 +2612,7 @@ solution A=1:4:4 B=1:6:1 C=1:7:6 D=1:2:7 E=1:1:2 F=1:3:3 V=1:5:5
 ''',
   ),
   FrozenBookCase(
-    number: 57,
+    number: 58,
     id: 'book-detective-06-58',
     tier: 'normal',
     size: '7x7',
@@ -2622,7 +2667,7 @@ solution A=1:6:3 B=1:3:1 C=1:1:5 D=1:5:2 E=1:4:6 F=1:7:4 V=1:2:7
 ''',
   ),
   FrozenBookCase(
-    number: 58,
+    number: 59,
     id: 'book-detective-06-59',
     tier: 'hard',
     size: '7x7',
@@ -2677,7 +2722,7 @@ solution A=1:7:7 B=1:3:2 C=1:6:4 D=1:5:6 E=1:4:1 F=1:2:5 V=1:1:3
 ''',
   ),
   FrozenBookCase(
-    number: 59,
+    number: 60,
     id: 'book-detective-06-60',
     tier: 'hard',
     size: '7x7',
@@ -2734,51 +2779,6 @@ extra D is line row s
 extra D is in D
 extra F is in A
 solution A=1:5:4 B=1:1:2 C=1:2:3 D=1:3:1 E=1:6:6 F=1:7:5 V=1:4:7
-''',
-  ),
-  FrozenBookCase(
-    number: 60,
-    id: 'book-detective-06-54',
-    tier: 'easy',
-    size: '6x6',
-    sha256: 'd6f87b06ec5ae32b351ce9ed53464184f274562c9d85dc309585a7330a91477b',
-    text: '''
-case book-detective-06-54
-title The Old Crown in the Library
-setting school
-area A Canteen
-area B Library
-area C Classroom
-area D Hall
-area E Gym
-kind l block long table
-kind c sit chair
-kind q block bookshelf
-kind j block corner desk
-kind m sit mat
-kind s block ball basket
-grid School 6 6
-C.. Em. Es. E.. E.. E..
-C.. C.. E.. Es. E.. E..
-C.. C.. E.. E.. E.. Em.
-C.. C.. E.. E.. Al1 Al1
-D.. Cc. Cj2 B.. A.. Ac.
-Dq. Cj2 Cj2 Bq. A.. A..
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eva f
-silent V Val m
-clue A is beside s
-clue A is row 3
-clue B is in A
-clue C is in E
-clue D is on c
-clue E is beside m
-extra B is row 6
-extra C is col 3
-solution A=1:3:4 B=1:6:5 C=1:4:3 D=1:5:2 E=1:2:6 V=1:1:1
 ''',
   ),
   FrozenBookCase(
@@ -2924,53 +2924,6 @@ solution A=1:1:4 B=1:3:6 C=1:2:3 D=1:4:1 E=1:6:2 V=1:5:5
   ),
   FrozenBookCase(
     number: 64,
-    id: 'book-detective-07-64',
-    tier: 'easy',
-    size: '6x6',
-    sha256: '2ff5bbe3dcd27f526a88a92b496706a38bd5ad11f75d66237508ab7c2a34c3dd',
-    text: '''
-case book-detective-07-64
-title The Little Crown in the Luggage Car
-setting train
-area A Second Class
-area B Luggage Car
-area C Engine
-area D Dining Car
-area E Sleeper
-kind c sit seat
-kind y sit seat pair table
-kind z block luggage rack
-kind i block control desk
-kind t block table
-kind g block long table
-kind x sit bunk berth
-grid Train 6 6
-D.. E.. E.. A.. A.. Ay1
-D.. E.. E.. Ez. Ac. Ay1
-D.. Ex3 Ex3 E.. E.. A..
-D.. Dg2 E.. E.. E.. A..
-D.. Dg2 Dt. Bz. C.. A..
-D.. D.. B.. B.. Ci. C..
-person A Anna f
-person B Ben m
-person C Carl m
-person D Dana f
-person E Eli m
-silent V Vera f
-clue A is beside z
-clue B is in D
-clue B is row 3
-clue C is in E
-clue D is beside g
-clue E is beside y
-extra A is beside x
-extra C is row 4
-extra E is col 5
-solution A=1:2:3 B=1:3:1 C=1:4:4 D=1:6:2 E=1:1:5 V=1:5:6
-''',
-  ),
-  FrozenBookCase(
-    number: 65,
     id: 'book-detective-07-65',
     tier: 'normal',
     size: '6x6',
@@ -3021,7 +2974,7 @@ solution A=1:2:2 B=1:5:3 C=1:4:5 D=1:3:1 E=1:6:4 V=1:1:6
 ''',
   ),
   FrozenBookCase(
-    number: 66,
+    number: 65,
     id: 'book-detective-07-66',
     tier: 'normal',
     size: '6x6',
@@ -3069,7 +3022,7 @@ solution A=1:4:1 B=1:2:5 C=1:5:6 D=1:6:3 E=1:3:2 V=1:1:4
 ''',
   ),
   FrozenBookCase(
-    number: 67,
+    number: 66,
     id: 'book-detective-07-67',
     tier: 'normal',
     size: '7x7',
@@ -3123,7 +3076,7 @@ solution A=1:4:6 B=1:2:4 C=1:3:1 D=1:7:3 E=1:6:7 F=1:5:5 V=1:1:2
 ''',
   ),
   FrozenBookCase(
-    number: 68,
+    number: 67,
     id: 'book-detective-07-68',
     tier: 'normal',
     size: '7x7',
@@ -3177,7 +3130,7 @@ solution A=1:1:4 B=1:6:1 C=1:4:7 D=1:5:5 E=1:3:6 F=1:2:2 V=1:7:3
 ''',
   ),
   FrozenBookCase(
-    number: 69,
+    number: 68,
     id: 'book-detective-07-69',
     tier: 'hard',
     size: '7x7',
@@ -3235,7 +3188,7 @@ solution A=1:7:7 B=1:3:4 C=1:5:5 D=1:2:1 E=1:6:3 F=1:1:6 V=1:4:2
 ''',
   ),
   FrozenBookCase(
-    number: 70,
+    number: 69,
     id: 'book-detective-07-70',
     tier: 'hard',
     size: '8x8',
@@ -3291,6 +3244,53 @@ extra C is in A|B
 extra F is in C|E
 extra G is line row c
 solution A=1:1:2 B=1:8:3 C=1:4:4 D=1:7:6 E=1:5:5 F=1:2:7 G=1:6:8 V=1:3:1
+''',
+  ),
+  FrozenBookCase(
+    number: 70,
+    id: 'book-detective-07-64',
+    tier: 'easy',
+    size: '6x6',
+    sha256: '2ff5bbe3dcd27f526a88a92b496706a38bd5ad11f75d66237508ab7c2a34c3dd',
+    text: '''
+case book-detective-07-64
+title The Little Crown in the Luggage Car
+setting train
+area A Second Class
+area B Luggage Car
+area C Engine
+area D Dining Car
+area E Sleeper
+kind c sit seat
+kind y sit seat pair table
+kind z block luggage rack
+kind i block control desk
+kind t block table
+kind g block long table
+kind x sit bunk berth
+grid Train 6 6
+D.. E.. E.. A.. A.. Ay1
+D.. E.. E.. Ez. Ac. Ay1
+D.. Ex3 Ex3 E.. E.. A..
+D.. Dg2 E.. E.. E.. A..
+D.. Dg2 Dt. Bz. C.. A..
+D.. D.. B.. B.. Ci. C..
+person A Anna f
+person B Ben m
+person C Carl m
+person D Dana f
+person E Eli m
+silent V Vera f
+clue A is beside z
+clue B is in D
+clue B is row 3
+clue C is in E
+clue D is beside g
+clue E is beside y
+extra A is beside x
+extra C is row 4
+extra E is col 5
+solution A=1:2:3 B=1:3:1 C=1:4:4 D=1:6:2 E=1:1:5 V=1:5:6
 ''',
   ),
   FrozenBookCase(
@@ -3433,6 +3433,53 @@ solution A=1:3:3 B=1:2:6 C=1:6:1 D=1:4:5 E=1:1:4 V=1:5:2
   ),
   FrozenBookCase(
     number: 74,
+    id: 'book-detective-08-74',
+    tier: 'normal',
+    size: '6x6',
+    sha256: '4e9f332cdc90d4082e90f8c24de387094be986840beb38ed001229aa84965b52',
+    text: '''
+case book-detective-08-74
+title The Tiny Crown in the Bridge
+setting ship
+area A Bow
+area B Hold
+area C Bridge
+area D Cabin
+area E Galley
+kind a block anchor winch
+kind k block crate
+kind x block ship wheel
+kind b sit bed
+kind e block corner counter
+grid Ship 6 6
+C.. C.. Aa. Aa. A.. A..
+C.. C.. Cx. A.. A.. B..
+E.. E.. Bk. B.. B.. B..
+E.. E.. Ee2 Bk. B.. B..
+E.. E.. Ee2 Ee2 E.. E..
+D.. D.. D.. D.. Db1 Db1
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dana f
+person E Eva f
+silent V Vince m
+clue A is beside x
+clue B is in C
+clue C only beside e
+clue D offset E * 3
+clue E is not beside x
+extra B is line row a
+extra C is row 5
+extra D is col 6
+extra D is areacorner
+extra E is line row b
+extra E is line col a
+solution A=1:2:2 B=1:1:1 C=1:5:5 D=1:4:6 E=1:6:3 V=1:3:4
+''',
+  ),
+  FrozenBookCase(
+    number: 75,
     id: 'book-detective-08-75',
     tier: 'normal',
     size: '7x7',
@@ -3491,7 +3538,7 @@ solution A=1:3:6 B=1:7:7 C=1:4:5 D=1:5:2 E=1:1:4 F=1:6:3 V=1:2:1
 ''',
   ),
   FrozenBookCase(
-    number: 75,
+    number: 76,
     id: 'book-detective-08-76',
     tier: 'normal',
     size: '7x7',
@@ -3548,7 +3595,7 @@ solution A=1:4:2 B=1:6:7 C=1:2:1 D=1:3:5 E=1:7:4 F=1:1:6 V=1:5:3
 ''',
   ),
   FrozenBookCase(
-    number: 76,
+    number: 77,
     id: 'book-detective-08-77',
     tier: 'normal',
     size: '7x7',
@@ -3605,7 +3652,7 @@ solution A=1:3:1 B=1:5:3 C=1:6:7 D=1:4:2 E=1:1:5 F=1:2:4 V=1:7:6
 ''',
   ),
   FrozenBookCase(
-    number: 77,
+    number: 78,
     id: 'book-detective-08-78',
     tier: 'hard',
     size: '7x7',
@@ -3661,7 +3708,7 @@ solution A=1:3:3 B=1:6:4 C=1:1:2 D=1:5:5 E=1:7:1 F=1:2:6 V=1:4:7
 ''',
   ),
   FrozenBookCase(
-    number: 78,
+    number: 79,
     id: 'book-detective-08-79',
     tier: 'hard',
     size: '7x7',
@@ -3718,7 +3765,7 @@ solution A=1:7:5 B=1:2:4 C=1:4:6 D=1:5:2 E=1:6:1 F=1:3:7 V=1:1:3
 ''',
   ),
   FrozenBookCase(
-    number: 79,
+    number: 80,
     id: 'book-detective-08-80',
     tier: 'hard',
     size: '8x8',
@@ -3774,53 +3821,6 @@ extra E is line col p
 extra F is in D|E
 extra G is in B
 solution A=1:3:6 B=1:7:1 C=1:1:5 D=1:6:3 E=1:8:8 F=1:2:4 G=1:4:7 V=1:5:2
-''',
-  ),
-  FrozenBookCase(
-    number: 80,
-    id: 'book-detective-08-74',
-    tier: 'normal',
-    size: '6x6',
-    sha256: '4e9f332cdc90d4082e90f8c24de387094be986840beb38ed001229aa84965b52',
-    text: '''
-case book-detective-08-74
-title The Tiny Crown in the Bridge
-setting ship
-area A Bow
-area B Hold
-area C Bridge
-area D Cabin
-area E Galley
-kind a block anchor winch
-kind k block crate
-kind x block ship wheel
-kind b sit bed
-kind e block corner counter
-grid Ship 6 6
-C.. C.. Aa. Aa. A.. A..
-C.. C.. Cx. A.. A.. B..
-E.. E.. Bk. B.. B.. B..
-E.. E.. Ee2 Bk. B.. B..
-E.. E.. Ee2 Ee2 E.. E..
-D.. D.. D.. D.. Db1 Db1
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eva f
-silent V Vince m
-clue A is beside x
-clue B is in C
-clue C only beside e
-clue D offset E * 3
-clue E is not beside x
-extra B is line row a
-extra C is row 5
-extra D is col 6
-extra D is areacorner
-extra E is line row b
-extra E is line col a
-solution A=1:2:2 B=1:1:1 C=1:5:5 D=1:4:6 E=1:6:3 V=1:3:4
 ''',
   ),
   FrozenBookCase(
@@ -3962,53 +3962,6 @@ solution A=1:4:4 B=1:1:3 C=1:6:6 D=1:5:5 E=1:3:1 V=1:2:2
   ),
   FrozenBookCase(
     number: 84,
-    id: 'book-detective-09-84',
-    tier: 'normal',
-    size: '6x6',
-    sha256: '1de6623788518d802107a432a94876c15565dd9ec9e8e42c9b2e2f9bc16a652b',
-    text: '''
-case book-detective-09-84
-title The Curious Crown in the Field
-setting camp
-area A Field
-area B Fire Ring
-area C Woods
-area D Tents
-area E Lake
-kind v block volleyball net
-kind f block campfire
-kind y block pine tree
-kind n sit tent
-kind s block reeds
-grid Camp 6 6
-C.. Cy. Bf. D.. D.. Dn.
-C.. C.. B.. B.. E.. D..
-A.. A.. B.. B.. E.. E..
-Av1 A.. B.. B.. Es2 Es2
-Av1 A.. E.. E.. Es2 E..
-Av1 A.. E.. E.. E.. E..
-person A Anna f
-person B Ben m
-person C Cora f
-person D Dana f
-person E Eli m
-silent V Val m
-clue A is row 6
-clue B dir C 0 -1
-clue C is in C
-clue D is in D
-clue D is col 4
-clue E is row 4
-extra A is line col s
-extra B is beside v
-extra B is border
-extra C only beside y
-extra E is in B
-solution A=1:6:5 B=1:3:1 C=1:2:2 D=1:1:4 E=1:4:3 V=1:5:6
-''',
-  ),
-  FrozenBookCase(
-    number: 85,
     id: 'book-detective-09-85',
     tier: 'normal',
     size: '7x7',
@@ -4067,7 +4020,7 @@ solution A=1:5:2 B=1:6:3 C=1:4:5 D=1:1:4 E=1:2:6 F=1:3:7 V=1:7:1
 ''',
   ),
   FrozenBookCase(
-    number: 86,
+    number: 85,
     id: 'book-detective-09-86',
     tier: 'normal',
     size: '7x7',
@@ -4122,7 +4075,7 @@ solution A=1:5:5 B=1:2:7 C=1:4:4 D=1:6:2 E=1:1:1 F=1:7:3 V=1:3:6
 ''',
   ),
   FrozenBookCase(
-    number: 87,
+    number: 86,
     id: 'book-detective-09-87',
     tier: 'normal',
     size: '7x7',
@@ -4174,7 +4127,7 @@ solution A=1:5:1 B=1:4:2 C=1:3:7 D=1:6:5 E=1:1:4 F=1:2:6 V=1:7:3
 ''',
   ),
   FrozenBookCase(
-    number: 88,
+    number: 87,
     id: 'book-detective-09-88',
     tier: 'hard',
     size: '7x7',
@@ -4231,7 +4184,7 @@ solution A=1:3:6 B=1:4:3 C=1:1:7 D=1:5:1 E=1:2:2 F=1:7:5 V=1:6:4
 ''',
   ),
   FrozenBookCase(
-    number: 89,
+    number: 88,
     id: 'book-detective-09-89',
     tier: 'hard',
     size: '8x8',
@@ -4296,7 +4249,7 @@ solution A=1:6:5 B=1:3:2 C=1:4:6 D=1:1:7 E=1:5:8 F=1:2:4 G=1:8:3 V=1:7:1
 ''',
   ),
   FrozenBookCase(
-    number: 90,
+    number: 89,
     id: 'book-detective-09-90',
     tier: 'hard',
     size: '8x8',
@@ -4361,6 +4314,53 @@ solution A=1:2:4 B=1:4:8 C=1:1:5 D=1:8:3 E=1:7:7 F=1:6:6 G=1:5:2 V=1:3:1
 ''',
   ),
   FrozenBookCase(
+    number: 90,
+    id: 'book-detective-09-84',
+    tier: 'normal',
+    size: '6x6',
+    sha256: '1de6623788518d802107a432a94876c15565dd9ec9e8e42c9b2e2f9bc16a652b',
+    text: '''
+case book-detective-09-84
+title The Curious Crown in the Field
+setting camp
+area A Field
+area B Fire Ring
+area C Woods
+area D Tents
+area E Lake
+kind v block volleyball net
+kind f block campfire
+kind y block pine tree
+kind n sit tent
+kind s block reeds
+grid Camp 6 6
+C.. Cy. Bf. D.. D.. Dn.
+C.. C.. B.. B.. E.. D..
+A.. A.. B.. B.. E.. E..
+Av1 A.. B.. B.. Es2 Es2
+Av1 A.. E.. E.. Es2 E..
+Av1 A.. E.. E.. E.. E..
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eli m
+silent V Val m
+clue A is row 6
+clue B dir C 0 -1
+clue C is in C
+clue D is in D
+clue D is col 4
+clue E is row 4
+extra A is line col s
+extra B is beside v
+extra B is border
+extra C only beside y
+extra E is in B
+solution A=1:6:5 B=1:3:1 C=1:2:2 D=1:1:4 E=1:4:3 V=1:5:6
+''',
+  ),
+  FrozenBookCase(
     number: 91,
     id: 'book-detective-10-91',
     tier: 'easy',
@@ -4407,6 +4407,50 @@ solution A=1:4:6 B=1:1:1 C=1:5:5 D=1:2:2 E=1:6:3 V=1:3:4
   ),
   FrozenBookCase(
     number: 92,
+    id: 'book-detective-10-92',
+    tier: 'easy',
+    size: '6x6',
+    sha256: '116b96427871ecfe5b6bb35f8128bd89b5441772cad53de4a41bbf7bff4f9c37',
+    text: '''
+case book-detective-10-92
+title The Mysterious Wallet in the Garden
+setting hotel
+area A Lobby
+area B Pool
+area C Attic
+area D Suite
+area E Garden
+kind j block piano
+kind u sit swim ring
+kind s sit air mattress
+kind b sit bed
+kind h block hedge
+grid Hotel 6 6
+D.. D.. D.. D.. D.. D..
+B.. B.. D.. Db4 D.. D..
+Cb3 B.. Bu. Db4 Aj1 A..
+Cb3 C.. B.. A.. Aj1 A..
+C.. B.. B.. E.. Eh5 Eh5
+Bs2 Bs2 B.. E.. E.. E..
+person A Anna f
+person B Ben m
+person C Carl m
+person D Dana f
+person E Eva f
+silent V Vera f
+clue A is in C
+clue A is on b
+clue B is beside b
+clue C is in E
+clue C is col 5
+clue D is on u
+clue E is col 6
+extra B is in D
+solution A=1:4:1 B=1:1:4 C=1:6:5 D=1:3:3 E=1:2:6 V=1:5:2
+''',
+  ),
+  FrozenBookCase(
+    number: 93,
     id: 'book-detective-10-93',
     tier: 'normal',
     size: '7x7',
@@ -4461,7 +4505,7 @@ solution A=1:4:2 B=1:7:1 C=1:6:4 D=1:5:5 E=1:3:6 F=1:2:7 V=1:1:3
 ''',
   ),
   FrozenBookCase(
-    number: 93,
+    number: 94,
     id: 'book-detective-10-94',
     tier: 'normal',
     size: '7x7',
@@ -4513,7 +4557,7 @@ solution A=1:3:7 B=1:1:3 C=1:6:4 D=1:4:1 E=1:5:2 F=1:7:6 V=1:2:5
 ''',
   ),
   FrozenBookCase(
-    number: 94,
+    number: 95,
     id: 'book-detective-10-95',
     tier: 'normal',
     size: '7x7',
@@ -4568,7 +4612,7 @@ solution A=1:2:4 B=1:6:5 C=1:3:2 D=1:7:6 E=1:4:3 F=1:5:1 V=1:1:7
 ''',
   ),
   FrozenBookCase(
-    number: 95,
+    number: 96,
     id: 'book-detective-10-96',
     tier: 'normal',
     size: '7x7',
@@ -4624,7 +4668,7 @@ solution A=1:7:5 B=1:5:1 C=1:4:2 D=1:3:6 E=1:2:3 F=1:1:7 V=1:6:4
 ''',
   ),
   FrozenBookCase(
-    number: 96,
+    number: 97,
     id: 'book-detective-10-97',
     tier: 'normal',
     size: '7x7',
@@ -4680,7 +4724,7 @@ solution A=1:7:5 B=1:4:2 C=1:3:1 D=1:2:3 E=1:1:7 F=1:5:6 V=1:6:4
 ''',
   ),
   FrozenBookCase(
-    number: 97,
+    number: 98,
     id: 'book-detective-10-98',
     tier: 'hard',
     size: '7x7',
@@ -4736,7 +4780,7 @@ solution A=1:1:2 B=1:4:4 C=1:7:3 D=1:2:7 E=1:5:5 F=1:3:6 V=1:6:1
 ''',
   ),
   FrozenBookCase(
-    number: 98,
+    number: 99,
     id: 'book-detective-10-99',
     tier: 'hard',
     size: '8x8',
@@ -4802,7 +4846,7 @@ solution A=1:1:5 B=1:3:3 C=1:6:6 D=1:5:2 E=1:4:8 F=1:7:4 G=1:2:7 V=1:8:1
 ''',
   ),
   FrozenBookCase(
-    number: 99,
+    number: 100,
     id: 'book-detective-10-100',
     tier: 'hard',
     size: '8x8',
@@ -4864,50 +4908,6 @@ solution A=1:2:8 B=1:1:1 C=1:8:5 D=1:6:7 E=1:5:4 F=1:4:6 G=1:7:3 V=1:3:2
 ''',
   ),
   FrozenBookCase(
-    number: 100,
-    id: 'book-detective-10-92',
-    tier: 'easy',
-    size: '6x6',
-    sha256: '116b96427871ecfe5b6bb35f8128bd89b5441772cad53de4a41bbf7bff4f9c37',
-    text: '''
-case book-detective-10-92
-title The Mysterious Wallet in the Garden
-setting hotel
-area A Lobby
-area B Pool
-area C Attic
-area D Suite
-area E Garden
-kind j block piano
-kind u sit swim ring
-kind s sit air mattress
-kind b sit bed
-kind h block hedge
-grid Hotel 6 6
-D.. D.. D.. D.. D.. D..
-B.. B.. D.. Db4 D.. D..
-Cb3 B.. Bu. Db4 Aj1 A..
-Cb3 C.. B.. A.. Aj1 A..
-C.. B.. B.. E.. Eh5 Eh5
-Bs2 Bs2 B.. E.. E.. E..
-person A Anna f
-person B Ben m
-person C Carl m
-person D Dana f
-person E Eva f
-silent V Vera f
-clue A is in C
-clue A is on b
-clue B is beside b
-clue C is in E
-clue C is col 5
-clue D is on u
-clue E is col 6
-extra B is in D
-solution A=1:4:1 B=1:1:4 C=1:6:5 D=1:3:3 E=1:2:6 V=1:5:2
-''',
-  ),
-  FrozenBookCase(
     number: 101,
     id: 'book-detective-11-101',
     tier: 'easy',
@@ -4953,52 +4953,6 @@ solution A=1:1:4 B=1:3:6 C=1:2:1 D=1:4:2 E=1:6:5 V=1:5:3
   ),
   FrozenBookCase(
     number: 102,
-    id: 'book-detective-11-102',
-    tier: 'easy',
-    size: '6x6',
-    sha256: '2080cd8f3d2ed962dce796ead5648f417b3baa5612209b88ddd593312277e132',
-    text: '''
-case book-detective-11-102
-title The Peculiar Wallet in the Lawn
-setting park
-area A Rose Garden
-area B Cafe
-area C Playground
-area D Lawn
-area E Pond
-kind y block rose bush
-kind h block hedge
-kind k block counter
-kind w sit swing
-kind g sit seesaw
-kind u block bush
-kind x block rock
-grid Park 6 6
-Ex. E.. E.. E.. B.. B..
-A.. E.. Ex. C.. B.. Bk2
-Ay. A.. A.. C.. Cw. Bk2
-A.. A.. A.. C.. Cg3 C..
-A.. A.. A.. Ay. Cg3 C..
-A.. A.. Ah1 Ah1 D.. Du.
-person A Anna f
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eli m
-silent V Vlad m
-clue A is beside w
-clue B is corner
-clue C is in E
-clue D is in B
-clue E is on g
-clue E is row 4
-extra C is col 2
-extra D is beside k
-solution A=1:3:4 B=1:6:1 C=1:2:2 D=1:1:6 E=1:4:5 V=1:5:3
-''',
-  ),
-  FrozenBookCase(
-    number: 103,
     id: 'book-detective-11-103',
     tier: 'normal',
     size: '7x7',
@@ -5055,7 +5009,7 @@ solution A=1:4:6 B=1:6:3 C=1:1:5 D=1:5:1 E=1:7:7 F=1:2:2 V=1:3:4
 ''',
   ),
   FrozenBookCase(
-    number: 104,
+    number: 103,
     id: 'book-detective-11-104',
     tier: 'normal',
     size: '7x7',
@@ -5110,7 +5064,7 @@ solution A=1:2:4 B=1:7:3 C=1:4:5 D=1:3:7 E=1:1:2 F=1:5:6 V=1:6:1
 ''',
   ),
   FrozenBookCase(
-    number: 105,
+    number: 104,
     id: 'book-detective-11-105',
     tier: 'normal',
     size: '7x7',
@@ -5164,7 +5118,7 @@ solution A=1:6:1 B=1:5:4 C=1:3:5 D=1:7:6 E=1:4:7 F=1:1:3 V=1:2:2
 ''',
   ),
   FrozenBookCase(
-    number: 106,
+    number: 105,
     id: 'book-detective-11-106',
     tier: 'normal',
     size: '7x7',
@@ -5220,7 +5174,7 @@ solution A=1:5:4 B=1:2:6 C=1:3:3 D=1:1:1 E=1:6:2 F=1:7:5 V=1:4:7
 ''',
   ),
   FrozenBookCase(
-    number: 107,
+    number: 106,
     id: 'book-detective-11-107',
     tier: 'hard',
     size: '7x7',
@@ -5273,7 +5227,7 @@ solution A=1:7:3 B=1:5:6 C=1:6:1 D=1:4:7 E=1:1:4 F=1:3:5 V=1:2:2
 ''',
   ),
   FrozenBookCase(
-    number: 108,
+    number: 107,
     id: 'book-detective-11-108',
     tier: 'hard',
     size: '7x7',
@@ -5333,7 +5287,7 @@ solution A=1:7:2 B=1:5:4 C=1:4:3 D=1:1:7 E=1:6:5 F=1:3:6 V=1:2:1
 ''',
   ),
   FrozenBookCase(
-    number: 109,
+    number: 108,
     id: 'book-detective-11-109',
     tier: 'hard',
     size: '8x8',
@@ -5394,7 +5348,7 @@ solution A=1:7:1 B=1:1:3 C=1:2:5 D=1:6:7 E=1:8:6 F=1:5:4 G=1:3:2 V=1:4:8
 ''',
   ),
   FrozenBookCase(
-    number: 110,
+    number: 109,
     id: 'book-detective-11-110',
     tier: 'hard',
     size: '8x8',
@@ -5457,6 +5411,52 @@ solution A=1:5:1 B=1:7:4 C=1:4:6 D=1:6:5 E=1:8:7 F=1:3:8 G=1:2:3 V=1:1:2
 ''',
   ),
   FrozenBookCase(
+    number: 110,
+    id: 'book-detective-11-102',
+    tier: 'easy',
+    size: '6x6',
+    sha256: '2080cd8f3d2ed962dce796ead5648f417b3baa5612209b88ddd593312277e132',
+    text: '''
+case book-detective-11-102
+title The Peculiar Wallet in the Lawn
+setting park
+area A Rose Garden
+area B Cafe
+area C Playground
+area D Lawn
+area E Pond
+kind y block rose bush
+kind h block hedge
+kind k block counter
+kind w sit swing
+kind g sit seesaw
+kind u block bush
+kind x block rock
+grid Park 6 6
+Ex. E.. E.. E.. B.. B..
+A.. E.. Ex. C.. B.. Bk2
+Ay. A.. A.. C.. Cw. Bk2
+A.. A.. A.. C.. Cg3 C..
+A.. A.. A.. Ay. Cg3 C..
+A.. A.. Ah1 Ah1 D.. Du.
+person A Anna f
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eli m
+silent V Vlad m
+clue A is beside w
+clue B is corner
+clue C is in E
+clue D is in B
+clue E is on g
+clue E is row 4
+extra C is col 2
+extra D is beside k
+solution A=1:3:4 B=1:6:1 C=1:2:2 D=1:1:6 E=1:4:5 V=1:5:3
+''',
+  ),
+  FrozenBookCase(
     number: 111,
     id: 'book-detective-12-111',
     tier: 'easy',
@@ -5501,6 +5501,52 @@ solution A=1:1:3 B=1:6:1 C=1:2:5 D=1:5:4 E=1:3:6 V=1:4:2
   ),
   FrozenBookCase(
     number: 112,
+    id: 'book-detective-12-112',
+    tier: 'easy',
+    size: '6x6',
+    sha256: 'a665410815df8310a4e6ce101a1d695222af9d446e03e84c007de0bc49b4e964',
+    text: '''
+case book-detective-12-112
+title The Precious Wallet in the Hall
+setting museum
+area A Gallery
+area B Dino Room
+area C Hall
+area D Gift Shop
+area E Garden
+kind v block vase
+kind o block skeleton
+kind l sit long bench
+kind d block display case
+kind i block rose bush
+kind n sit bench
+grid Museum 6 6
+E.. En. E.. E.. C.. C..
+Ei. E.. E.. C.. Cd2 Cd2
+E.. E.. Ei. Bo. B.. B..
+D.. A.. A.. B.. B.. B..
+D.. Av. B.. Bl1 Bl1 Bl1
+Dd3 Dd3 B.. B.. B.. B..
+person A Adam m
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eli m
+silent V Vicky f
+clue A is beside l
+clue A is col 6
+clue B is row 1
+clue B is beside d
+clue C is beside i
+clue D is beside v
+clue E is row 3
+extra C is row 2
+extra E is in E
+solution A=1:6:6 B=1:1:5 C=1:2:3 D=1:4:2 E=1:3:1 V=1:5:4
+''',
+  ),
+  FrozenBookCase(
+    number: 113,
     id: 'book-detective-12-113',
     tier: 'normal',
     size: '7x7',
@@ -5553,7 +5599,7 @@ solution A=1:6:5 B=1:2:6 C=1:5:3 D=1:7:7 E=1:4:4 F=1:1:2 V=1:3:1
 ''',
   ),
   FrozenBookCase(
-    number: 113,
+    number: 114,
     id: 'book-detective-12-114',
     tier: 'normal',
     size: '7x7',
@@ -5609,7 +5655,7 @@ solution A=1:3:5 B=1:5:1 C=1:4:6 D=1:1:3 E=1:6:7 F=1:2:4 V=1:7:2
 ''',
   ),
   FrozenBookCase(
-    number: 114,
+    number: 115,
     id: 'book-detective-12-115',
     tier: 'normal',
     size: '7x7',
@@ -5663,7 +5709,7 @@ solution A=1:7:2 B=1:1:1 C=1:4:4 D=1:3:7 E=1:2:3 F=1:5:5 V=1:6:6
 ''',
   ),
   FrozenBookCase(
-    number: 115,
+    number: 116,
     id: 'book-detective-12-116',
     tier: 'normal',
     size: '7x7',
@@ -5717,7 +5763,7 @@ solution A=1:4:4 B=1:5:7 C=1:6:2 D=1:7:3 E=1:1:1 F=1:3:6 V=1:2:5
 ''',
   ),
   FrozenBookCase(
-    number: 116,
+    number: 117,
     id: 'book-detective-12-117',
     tier: 'hard',
     size: '7x7',
@@ -5774,7 +5820,7 @@ solution A=1:5:4 B=1:3:7 C=1:7:2 D=1:2:5 E=1:1:1 F=1:6:3 V=1:4:6
 ''',
   ),
   FrozenBookCase(
-    number: 117,
+    number: 118,
     id: 'book-detective-12-118',
     tier: 'hard',
     size: '8x8',
@@ -5841,7 +5887,7 @@ solution A=1:6:1 B=1:5:8 C=1:8:7 D=1:7:4 E=1:2:5 F=1:3:6 G=1:4:2 V=1:1:3
 ''',
   ),
   FrozenBookCase(
-    number: 118,
+    number: 119,
     id: 'book-detective-12-119',
     tier: 'hard',
     size: '8x8',
@@ -5904,7 +5950,7 @@ solution A=1:3:2 B=1:1:6 C=1:5:1 D=1:6:7 E=1:2:8 F=1:8:4 G=1:7:5 V=1:4:3
 ''',
   ),
   FrozenBookCase(
-    number: 119,
+    number: 120,
     id: 'book-detective-12-120',
     tier: 'hard',
     size: '8x8',
@@ -5960,52 +6006,6 @@ extra D is row 2
 extra E is col 5
 extra F is row 7
 solution A=1:4:1 B=1:6:4 C=1:8:8 D=1:2:2 E=1:5:5 F=1:7:7 G=1:1:6 V=1:3:3
-''',
-  ),
-  FrozenBookCase(
-    number: 120,
-    id: 'book-detective-12-112',
-    tier: 'easy',
-    size: '6x6',
-    sha256: 'a665410815df8310a4e6ce101a1d695222af9d446e03e84c007de0bc49b4e964',
-    text: '''
-case book-detective-12-112
-title The Precious Wallet in the Hall
-setting museum
-area A Gallery
-area B Dino Room
-area C Hall
-area D Gift Shop
-area E Garden
-kind v block vase
-kind o block skeleton
-kind l sit long bench
-kind d block display case
-kind i block rose bush
-kind n sit bench
-grid Museum 6 6
-E.. En. E.. E.. C.. C..
-Ei. E.. E.. C.. Cd2 Cd2
-E.. E.. Ei. Bo. B.. B..
-D.. A.. A.. B.. B.. B..
-D.. Av. B.. Bl1 Bl1 Bl1
-Dd3 Dd3 B.. B.. B.. B..
-person A Adam m
-person B Ben m
-person C Cora f
-person D Dana f
-person E Eli m
-silent V Vicky f
-clue A is beside l
-clue A is col 6
-clue B is row 1
-clue B is beside d
-clue C is beside i
-clue D is beside v
-clue E is row 3
-extra C is row 2
-extra E is in E
-solution A=1:6:6 B=1:1:5 C=1:2:3 D=1:4:2 E=1:3:1 V=1:5:4
 ''',
   ),
 ];

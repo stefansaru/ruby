@@ -468,7 +468,6 @@ Items added after the sections above were full; numbered on from 133.
 218. [ ] **Tutorial audit** (owner, 2026-12-03: "begin an audit using exploratory testing during which agents play every game tutorial, in every mode, and every language"; ruled "Render all, agents read; play a sample"): every step of the 15 lessons rendered in 3 modes x 8 languages (`output/tutorial_audit/renders/`), one reading agent per language, then the lessons played on an emulator in English and Romanian in one mode; findings proposed to the owner before any fix. Started 2026-12-03 after the tutorial fixes went green. Reading done the same day (`output/tutorial_audit/findings_*.md`, `proposals.md` with the owner's rulings); fixes made in the afternoon round of 2026-12-03 (item 219, closed: DoneLog); the full re-render after it showed 0 problems in 5728 pictures (`output/tutorial_audit/renders2/`). Left: the lessons played on an emulator in English and Romanian. **(agent)**
 221. [ ] **More train objects** (DATA, 2026-12-03): with the sofa, beds, rugs and long bench out of the trains (problems 52, 60), each train room has two long kinds, below the three of the rule (Engine: log pile, coal heap; First Class: clothes rack, seat with a table; Second Class: corner bench, seat with a table; Sleeper: bunk bed, wardrobe; Luggage Car: ladder, clothes rack; both trains). Owner, 2026-12-03: "add a few more". Prompts, then the kinds, then the packs made again. Done for the two rooms the owner named (2026-12-04, `input/new19`, docs/Art.md 12.33): the trunk stack and the mail sacks in both Luggage Cars (now four long kinds), the bar counter and the serving trolley in both Dining Cars; packs and books made again. Owner's rulings the same day: shown as "pile of trunks" and "mail bags" (done in every language); the short drawings (pile of trunks all four, mail bags standing, bar counter lying) "Ask again": prompt `objects_long_67` written, cut over exactly those files when it comes (docs/Art.md 12.35). The sheet `objects_long_67` came back and was cut on 2026-12-04 (`input/new20`: the pile of trunks all four, the mail bags standing, the bar counter lying, now 1.5 to 2.1 times as long as thick); the Engine's new objects are in (item 227). Left: First Class, Second Class and Sleeper still have two long kinds each and the Engine has one, the console (GEN-046's exception); the trolley blocks (owner, 2026-12-04: "It blocks"; as drawn and listed).
 224. [ ] **The store's "Many places" line** (`docs/marketing/StoreListing_Draft.md`) still names the everyday places of draft 2; since 2026-12-02 each mode has its own twelve places, and the packs of all three modes are in the app. Rewrite it (left over from item 212). **(owner)**
-226. [ ] **One drawing still owed** (rewritten 2026-12-08: `output/prompts/all_art_prompts.txt` says every image of the earlier lists has arrived and is in the game, the three sounds `door_land`, `board_land` and `sparkle` are in `assets/sounds/`, and the corner desk is cut). Left: prompt 1 of that file, `objects_washing_line_1`, the standing washing line with all its washing on one side (owner, 2026-12-07, problem 129; docs/Art.md 12.57), cut over `wide/washing_line_v1.png`. The second tier of coarse drawings is item 233. **(owner)** then **(agent)** (Before 2026-12-08 this item listed the drawings and sounds of `input/new21` to `input/new27`; DoneLog.)
 233. [ ] **Crowded drawings, the second tier** (2026-12-04, `output/crowded_1204/list.md`): after the simpler sheets of item 226 (all but the corner desk in since `input/new21`), ask the owner whether the long desks, `service_counter_v2`, `display_case_h2` and the train's dining tables are drawn again simpler too. **(owner)**
 235. [ ] **Alike object names that wait for the owner** (2026-12-04, GEN-069): the pairs `test/lang/object_names_test.dart` found and lists in `waitingForTheOwner` (docs/features/Translation.md, "Rulings of 2026-12-04"): mostly one thing in two sizes ("table" / "long table"); worth a look first: Romanian shelf "raft" inside the new "raft mic de cărți", pt-PT "caixote" / "caixote do lixo", Spanish "caja" / "caja de cartón", the sledges of Spanish, French and Romanian, Polish "kosz" / "kosz na piłki". Rename, or rule them no confusion. **(owner)**
 
@@ -547,6 +546,16 @@ progression: none left in the build of the evening); 287 (the books made again a
 291 (the Etsy file size), 292 (the disk) and 293 (the temp folders) too. Nothing of section 14
 is left.
 
+## 15. The owner's requests of 2026-12-10 (on the books of `output/20261209_194922/`)
+
+Asked in the owner's words on the morning of 2026-12-10, after the phone install (294), and
+ruled by multiple choice the same morning. Done (DONE.md, 2026-12-10): 295 to 299 (the
+rules page's examples, the stuck tip, the solutions, the copyright page, the KDP sizes) and
+226 (the washing line), and 300 (the batch `output/20261210_015848/`, sent to the owner).
+Then 301, the owner on the PDFs of 300: three lines struck from the copyright page (done
+the same day). Nothing of section 15 is left; what the owner still approves: the English
+of the new lines and the copyright page (`output/progress/books_20261210.md`).
+
 ## Parked (do not start without an owner ruling)
 
 - Ranked duels, co-op, level editor, community cases: competitors have them; they
@@ -565,7 +574,6 @@ in docs/History.md). Every item named here says what is left.
 - Item 269: the copy still to approve, in one sitting.
 - Items 264 and 265: German and Italian after the ChatGPT review.
 - Item 245: back up the release key and its passwords.
-- Item 226: one drawing, the standing washing line (problem 129).
 - Item 142: the native review, Romanian first; the cast names are asked again after it.
 
 **Decisions, when there is time:**

@@ -85,7 +85,29 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
     BookLine.pagesRange => 'paginile {from}–{to}',
     // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
     BookLine.appCode => 'Cod pentru aplicație {code}',
-    BookLine.stuckCode => 'Te-ai blocat? În joc, deschide ușa Carte (sau Cod de carte din meniu) și introdu codul cazului. Așază pe grilă persoanele ale căror poziții le cunoști, apoi cere un indiciu.',
+    // Agent draft (2026-12-10, TODO 296), read by nobody fluent: the last
+    // tip of the "stuck" heading; the tip of the book code until then.
+    BookLine.stuckApp =>
+      'În aplicație, un indiciu te poartă prin caz direct pe grilă, pas cu '
+          'pas, și îți spune motivul fiecărui pas. Cartea aceasta arată doar '
+          'grilele rezolvate, de la pagina {page}. Află mai multe pe '
+          'jini.solutions/ruby.',
+    // Agent draft (2026-12-10, TODO 295), read by nobody fluent.
+    BookLine.examples => 'Exemple',
+    // The copyright page (owner, 2026-12-10, TODO 298). Agent draft, read
+    // by nobody fluent; the font and holder names stay as in English.
+    BookLine.firstEdition => 'Prima ediție, {year}',
+    BookLine.rights => '© {year} Jini Solutions. Toate drepturile rezervate.',
+    BookLine.noCopy =>
+      'Cu excepția cazurilor permise de lege, nicio parte a acestei cărți nu '
+          'poate fi reprodusă, stocată într-un sistem de regăsire a '
+          'informațiilor sau transmisă, sub nicio formă și prin niciun '
+          'mijloc, fără acordul prealabil scris al editorului.',
+    BookLine.pdfLicence =>
+      'Acest PDF îți este licențiat pentru uz personal, necomercial. Poți '
+          'tipări câte exemplare vrei, pentru uzul tău. Nu ai voie să '
+          'partajezi, să vinzi sau să distribui fișierul ori paginile lui, '
+          'nici în format digital, nici tipărit.',
     // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
     // line under the books' picture of "O afirmație falsă".
     BookLine.liarExample =>
@@ -193,6 +215,34 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
             'iar Tinsel pe rândul 3 și pe coloana 1. Pentru stea rămân rândul '
             '2 și coloana 3. Tinsel e în aceeași zonă cu steaua, dar Juniper '
             'nu. Așadar, Tinsel a găsit-o.',
+    },
+    // The first two of the three examples (owner, 2026-12-10, TODO 295: one
+    // per step). Agent draft, read by nobody fluent; "bucătărie" in lower
+    // case inside a sentence, as the lessons write it.
+    BookModeLine.exampleRead => switch (mode) {
+      Mode.detective || Mode.cat =>
+        'Anna spune că era pe **coloana 2**. Afirmația ei permite cele trei '
+            'căsuțe bifate și nicio alta. Citește așa fiecare cartonaș.',
+      Mode.christmas =>
+        'Juniper spune că era pe **coloana 2**. Afirmația ei permite cele '
+            'trei căsuțe bifate și nicio alta. Citește așa fiecare cartonaș.',
+    },
+    BookModeLine.examplePlace => switch (mode) {
+      Mode.detective =>
+        'Anna mai spune că era în **bucătărie**, pe rândul de sus. O '
+            'singură căsuță este și pe coloana 2, și în bucătărie, așa că o '
+            'așezi acolo. Marchează cu X celelalte căsuțe de pe rândul și de '
+            'pe coloana ei: nimeni altcineva nu poate fi acolo.',
+      Mode.cat =>
+        'Anna mai spune că era în **bucătărie**, pe rândul de sus. O '
+            'singură căsuță este și pe coloana 2, și în bucătărie, așa că o '
+            'așezi acolo. Marchează cu X celelalte căsuțe de pe rândul și de '
+            'pe coloana ei: nicio altă pisică nu poate fi acolo.',
+      Mode.christmas =>
+        'Juniper mai spune că era în **bucătărie**, pe rândul de sus. O '
+            'singură căsuță este și pe coloana 2, și în bucătărie, așa că o '
+            'așezi acolo. Marchează cu X celelalte căsuțe de pe rândul și de '
+            'pe coloana ei: niciun alt personaj nu poate fi acolo.',
     },
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective =>

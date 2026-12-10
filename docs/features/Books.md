@@ -38,6 +38,72 @@ proof of the key pages the owner ruled on its design the same evening ("The owne
 rulings on the proof"), and every book of every language is made this way since. What
 the Word layout did is in docs/History.md (2026-12-08, "The books leave Word").
 
+## The owner's requests of 2026-12-10 (TODO 295 to 300)
+
+Asked on the morning of 2026-12-10, after the phone install, on the books of
+`output/20261209_194922/`; the open points ruled by multiple choice the same morning.
+What the pages did before is in docs/History.md (2026-12-10).
+
+1. **"How to play": three examples, no word cards (TODO 295).** The cards "Row and
+   column", "On" and "Beside" under the example are gone (the words keep their rows on
+   the pages of words); after step 3, on the same page, a heading "Examples"
+   (`BookLine.examples`) and three boxed examples numbered as the steps, **one per
+   step** (owner's ruling): *Read*, Anna's "She was in column 2" with the three squares
+   of column 2 ticked (`example_read.png`, a `GridPicture` as the pictures of the words);
+   *Place*, Anna on the one square of column 2 in the Kitchen, the rest of her row and
+   column crossed out (`example_place.png`); *Find*, the solved 3×3 of 2026-12-08
+   (`example.png`). The lines are `BookModeLine.exampleRead`, `examplePlace` and
+   `example` (the first two new, PROPOSED COPY), per story (Juniper at Christmas); the
+   pictures under `examples` in `book.json`. The measure no longer drops anything from
+   the page: it is fitted as a whole (`FIT_MIN['howto']`).
+2. **"When you are stuck": the app's hint and the website (TODO 296).** The last tip is
+   `BookLine.stuckApp` (owner's ruling "Short"): "In the app, a hint walks you through
+   the case on the grid, one step at a time, with the reason for each step. This book
+   shows only the solved grids, from page {page}. Find out more on jini.solutions/ruby."
+   The page maker puts the first page of the solutions in place of `{page}` and makes
+   the address a link (`linked`, `WEBSITE`). The tip of 2026-12-09 that told how to type
+   the case's code (`stuckCode`) went with it; the code is explained by its line on every
+   case.
+3. **The pages of solutions (TODO 297).** The solved maps carry **no numbers** round them
+   (`CaseGrid(numbers: false)`) and the **magnifying glass over the find**, drawn as in
+   the game (`glass:`); over each grid one centred line, **"Case 35 · page 62 · App code
+   840-339"** (the first two a link to the case; it wraps to a second line in a language
+   whose code line is long), and nothing under the grid. And **no two area tags side by
+   side**: rule 5 of `tabPlace` (R45, a name off a square where someone stands) no
+   longer stands a name on a wall from which another area's name hangs, and rule 2 (one
+   square wide, an object on top) hangs the name over the object rather than stand it
+   over another's (`hung`, `test/widgets/tab_spot_test.dart`). *Why:* case 35 of the
+   English detective book (page 234): the find stood on the Street's top-left square, so
+   "Street" went to the wall over "Shop" and the two tags touched. The rule is the
+   game's too.
+4. **A copyright page (TODO 298)**, the verso of the title page (`page_copyright`,
+   `k-copyright`), no band and no page number, set low on the page: the book's name,
+   "First edition, 2026", "© 2026 Jini Solutions. All rights reserved." (the holder by
+   the owner's ruling), the rights sentence ("Except as permitted by law, no part of
+   this book ..."), on the Etsy download only the personal-use licence ("This PDF is
+   licensed for your personal, non-commercial use. ...") and the website as a link. The
+   first batch of the day also had the engine's note ("Every case in this book was
+   generated and checked by the game's own engine: each has exactly one solution."), the
+   faces' credit (the copyright lines of docs/Licences.md) and "Published by Jini
+   Solutions, Bucharest, Romania."; the owner struck all three on reading the PDFs (TODO
+   301, 2026-12-10). The faces' licences stay in docs/Licences.md and on the game's
+   Licences page. The year is `YEAR` in `tool/make_book.py`, put in place of
+   `{year}`. Drafted by the agent and read by ChatGPT and Gemini the same day
+   (`output/translation/ai/copyright_review_{chatgpt,gemini}_2026-12-10.md`; both: the
+   OFL asks for no credit in a document or a print, the credit is a courtesy; no ISBN
+   line until KDP assigns one; "First edition, 2026" rather than "Edition 1"; the rights
+   sentence with "Except as permitted by law"; the PDF licence worded as they advised).
+   PROPOSED COPY until the owner approves the page. The contents page is page 3 since
+   (the bookmarks follow `at['contents']`).
+5. **KDP pictures back to full size (TODO 299):** maps 1600 pixels at JPEG quality 92,
+   the practice grid 1300, the solved maps 700, as from the HTML layout of 2026-12-08
+   until the evening of 2026-12-09 (item 7 of "The owner's layout requests of
+   2026-12-09, afternoon"). *Why (owner):* "Amazon KDP has a 650 MB maximum file size
+   limit so i think there's no need to reduce the image quality for the KDP". A KDP file
+   is about 110 MB again; the Etsy sizes stay.
+6. **The books made again (TODO 300)** with all of it and the standing washing line
+   drawn anew (docs/Art.md 12.57, cut 2026-12-10).
+
 ## The owner's book rulings of 2026-12-09
 
 The owner ruled on the pages of the batch of 2026-12-08 night (B1 to B8; B6, the bath
@@ -223,7 +289,8 @@ docs/History.md ("The pages of a book before the afternoon of 2026-12-09").
    so the next step down would be the pictures again. The owner's ruling 6 on the proof of
    2026-12-08 ("about 59 MB, the best print quality") is kept in spirit: a print cannot
    tell the two apart, and a 110 MB upload is slow and near KDP's 650 MB limit for a
-   series of volumes.
+   series of volumes. **Undone on 2026-12-10** (owner, TODO 299: KDP's limit is 650 MB
+   a file, so the quality need not go down): 1600, 1300 and 700 at quality 92 again.
 
 Found on the way (2026-12-09): since the book codes of that morning `book_test.dart`
 named the case's code `code`, the name of the language, so the maps and solved maps of
@@ -887,7 +954,7 @@ cedilla ţ, which the game does not use (it writes the comma-below ț).
 | Page | A4, 21 x 29.7 cm (owner, 2026-12-02) | A4 and Letter in one listing |
 | Margins | mirrored: top 1.5 cm, bottom 1.8, inside 2.4, outside 1.7 (owner, 2026-12-02, after advice) | 0.6 in all round |
 | Bleed | none: nothing reaches the edge of the page | none |
-| Maps | 1300 pixels wide at JPEG quality 88, the practice grid 1000, the solved maps 640, the heads 320 (since the 120-case books of 2026-12-09 evening, TODO 292: 265 to 410 dots an inch on a map; 1600, 1300, 700 at quality 92 from the HTML layout of 2026-12-08, 2200 until then) | 560 pixels wide at JPEG quality 60, the practice grid 520 in eight greys (PNG), the solved maps 300, the heads 150, the place strips at their own pixels (since the 120-case books of 2026-12-09 evening, TODO 291; 900, 720 in sixteen greys, 400 and strips enlarged three times from 2026-12-08 night; 960 and 560 that morning, 1050 and 74 before, 1150 and 80 at first), to stay under Etsy's 20 MB a file |
+| Maps | 1600 pixels wide at JPEG quality 92, the practice grid 1300, the solved maps 700, the heads 320 (from the HTML layout of 2026-12-08, 2200 until then; 1300, 1000 and 640 at quality 88 for the evening of 2026-12-09 only, TODO 292, undone on 2026-12-10 by the owner's TODO 299: KDP takes 650 MB a file) | 560 pixels wide at JPEG quality 60, the practice grid 520 in eight greys (PNG), the solved maps 300, the heads 150, the place strips at their own pixels (since the 120-case books of 2026-12-09 evening, TODO 291; 900, 720 in sixteen greys, 400 and strips enlarged three times from 2026-12-08 night; 960 and 560 that morning, 1050 and 74 before, 1150 and 80 at first), to stay under Etsy's 20 MB a file |
 
 **No bleed** (decided 2026-12-02 from the design): the pages are white, the cards, maps
 and practice grids sit inside the margins, and nothing is printed to the edge of the
@@ -1295,8 +1362,9 @@ squares, most of it Word.
   only person" of a cat: the final run's statements count cats, `output/book/cat/book.json`.)
 - **Solved maps of 8x8 and 9x9 are small** at nine to a page (2.1 inches): the discs can
   be read in the PDF, on paper it is not known.
-- **No title-page verso:** no copyright line, no publisher, no year, no ISBN place, no
-  line on how the pictures were made. The PDF's author field is empty.
+- **The title-page verso** is the copyright page since 2026-12-10 (TODO 298, above):
+  no ISBN line yet (KDP assigns one), no line on how the pictures were made. The PDF's
+  author field is empty.
 - **The pixel faces on paper** are judged on a printed proof, not on a screen: VT323
   at 17.5 points reads well in the PDF at 150 to 200 dots per inch; its thin strokes in
   grey (page numbers, "page 46" in a chapter list) are the first thing to check on
@@ -1311,7 +1379,7 @@ squares, most of it Word.
 ## Not done, and not checked
 
 - **The code on the page** (APP-L10N-005): in `book.json` since 2026-12-09, printed on
-  the heading line (B8) and under the solved grid (TODO 278) since that day;
+  the heading line (B8) and over the solved grid (TODO 297; under it on 2026-12-09);
   `tool/book_html_check.py` does not yet check that every code of the book is printed.
   The codes are drafts until the owner approves the final PDFs
   ([BookCodes.md](BookCodes.md)); their numbers follow the generator's order, the printed

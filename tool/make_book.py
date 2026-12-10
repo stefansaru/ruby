@@ -96,15 +96,17 @@ TARGETS = {
     'kdp': {'sizes': ('a4',), 'mirror': True,
             'margins': {'top': 15, 'bottom': 18, 'inside': 24, 'outside': 17},
             # A grid is printed 8 to 12.5 cm wide since 2026-12-08: 1600
-            # pixels were 340 to 500 dots an inch (2200 until then, for
+            # pixels are 340 to 500 dots an inch (2200 until then, for
             # 17 cm; a book came to 98 MB with its practice grids at that
-            # width). Since the 120-case books (2026-12-09 evening, TODO
-            # 292: a file was 107 to 111 MB) maps 1300 pixels at quality 88,
-            # the practice grid 1000, the solved maps 640: 265 to 410 dots
-            # an inch on a map, nothing a print shows, about 70 MB a book.
-            'px': {'map': 1300, 'practice': 1000, 'solved': 640, 'term': 640,
+            # width). On the evening of 2026-12-09 (TODO 292: a 120-case
+            # file was 107 to 111 MB) the maps went to 1300 pixels at
+            # quality 88, the practice grid to 1000 and the solved maps to
+            # 640; back to 1600, 1300 and 700 at 92 on 2026-12-10 (owner,
+            # TODO 299: KDP takes a file of up to 650 MB, "no need to
+            # reduce the image quality for the KDP"), about 110 MB a book.
+            'px': {'map': 1600, 'practice': 1300, 'solved': 700, 'term': 640,
                    'face': 320},
-            'q': 88},
+            'q': 92},
     'etsy': {'sizes': ('a4', 'letter'), 'mirror': False,
              'margins': {'top': 0.6 * IN, 'bottom': 0.6 * IN,
                          'inside': 0.6 * IN, 'outside': 0.6 * IN},
@@ -281,8 +283,17 @@ def card_min(kind):
 
 
 # The first pictures of words a newcomer needs, on the rules page.
-FIRST_TERMS = ('rowcol', 'on', 'beside')
 TIPS = ('tip1', 'tip2', 'tip3', 'tip4', 'tip5', 'tip6', 'lastTip')
+# The rules page printed the cards of three words ("Row and column", "On",
+# "Beside") under its example until 2026-12-10 (owner, TODO 295: three
+# worked examples instead, one per step; the words stay on their pages).
+
+# The website, a link wherever a line names it (owner, 2026-12-10, TODO
+# 296 and 298: "find out more on jini.solutions/ruby").
+WEBSITE = 'jini.solutions/ruby'
+# The year of the copyright page (owner, 2026-12-10, TODO 298), put in
+# place of {year} in its lines; the first edition's.
+YEAR = 2026
 
 PAGE_MARK = '{page}'
 BLANK = ('data:image/gif;base64,'
@@ -356,6 +367,12 @@ def marked(text):
     """Text with ** round its bold words."""
     return ''.join('<b>%s</b>' % esc(part) if i % 2 else esc(part)
                    for i, part in enumerate(text.split('**')) if part)
+
+
+def linked(text):
+    """[text] escaped, the website in it a link (TODO 296, 298)."""
+    return esc(text).replace(
+        WEBSITE, '<a class="web" href="https://%s">%s</a>' % (WEBSITE, WEBSITE))
 
 
 def anchor(name):
@@ -581,7 +598,6 @@ class Book:
         shared = shared or {}
         self.spreads = set(shared.get('spreads', ()))
         self.words_per = shared.get('words_per', WORDS_PER_PAGE[0])
-        self.howto_terms = shared.get('howto_terms', True)
         self.plan()
 
     # -- the plan
@@ -660,9 +676,11 @@ class Book:
             return len(pages)
 
         add('title')
-        add('contents')
+        # Its verso, the copyright page (owner, 2026-12-10, TODO 298).
+        add('copyright')
+        at['contents'] = add('contents')
         at['howto'] = add('howto')
-        add('stuck')
+        at['stuck'] = add('stuck')
         self.word_pages = self.words_split()
         for k in range(len(self.word_pages)):
             n = add('words', k)
@@ -883,6 +901,30 @@ class Book:
                 esc(self.text['titleCounts']), esc(self.lines['story'])))
         return self.section(n, 'title', body, head=False)
 
+    def page_copyright(self, n, _):
+        """The verso of the title page (owner, 2026-12-10, TODO 298; the
+        holder "Jini Solutions" by the owner's ruling; the lines read by
+        ChatGPT and Gemini the same day): the book's name and edition, the
+        copyright line, the rights, on a download the personal-use licence,
+        and the website. The engine's note, the faces' credit and the
+        publisher line stood between the licence and the website for one
+        batch; the owner struck them the same day (TODO 301). No band, no
+        page number, as the title page; the lines low on the page, as a
+        verso is set."""
+        year = str(YEAR)
+        lines = [self.lines[k].replace('{year}', year)
+                 for k in ('rights', 'noCopy')]
+        if self.target == 'etsy':
+            # The download, not the paperback.
+            lines.append(self.lines['pdfLicence'])
+        body = ('<div class="name">%s</div><div class="edition">%s</div>%s'
+                '<div class="web">%s</div>' % (
+                    esc(self.name()),
+                    esc(self.lines['firstEdition'].replace('{year}', year)),
+                    ''.join('<p>%s</p>' % linked(l) for l in lines),
+                    linked(WEBSITE)))
+        return self.section(n, 'copyright', body, head=False)
+
     def page_contents(self, n, _):
         rows = []
 
@@ -923,31 +965,40 @@ class Book:
     def page_howto(self, n, _):
         steps = ''.join('<div class="num">%d</div><p>%s</p>' % (i + 1, marked(t))
                         for i, t in enumerate(self.data['howToPlay']))
-        example = ''
-        if self.data.get('example'):
-            example = '<div class="example"><img src="%s"><p>%s</p></div>' % (
-                self.pics.term(self.data['example']),
-                marked(self.lines['example']))
-        # The three first pictures of words, while the page holds them at
-        # the prose's 15 points (2026-12-08: the German rules page did not;
-        # they are on the pages of words too).
-        first = [t for t in self.terms if t['id'] in FIRST_TERMS
-                 and self.howto_terms]
+        # Three worked examples under a heading, one per step, after step 3
+        # on the same page (owner, 2026-12-10, TODO 295); one example and
+        # the cards of three words until then. The numbers of the steps
+        # again, so that each example says which step it shows.
+        examples = ''
+        pictures = self.data.get('examples') or []
+        if pictures:
+            examples = '<h2 class="examples">%s</h2>%s' % (
+                esc(self.lines['examples']),
+                ''.join(
+                    '<div class="example"><div class="num">%d</div>'
+                    '<img src="%s"><p>%s</p></div>' % (
+                        i + 1, self.pics.term(rel), marked(self.lines[key]))
+                    for i, (rel, key) in enumerate(zip(
+                        pictures, ('exampleRead', 'examplePlace', 'example')))))
         body = ('<h1 id="%s">%s</h1><p class="lead">%s</p>'
-                '<div class="steps">%s</div>%s<div class="first-terms">%s</div>'
+                '<div class="steps">%s</div>%s'
                 % (anchor('howto'), esc(self.lines['howToPlay']),
-                   esc(self.lines['story']), steps, example,
-                   ''.join(self.term_card(t, False) for t in first)))
+                   esc(self.lines['story']), steps, examples))
         return self.section(n, 'howto', body)
 
     def page_stuck(self, n, _):
-        # The last tip sends the reader to the app with the case's code,
-        # when the wording has that line (owner, 2026-12-09, B8).
-        tips = [self.lines[t] for t in TIPS] + [
-            t for t in (stuck_line(self.lines),) if t]
+        # The last tip sends the reader to the app's hint and the website,
+        # and names the first page of the solutions (owner, 2026-12-10,
+        # TODO 296; from 2026-12-09 it told how to type the case's code,
+        # B8), when the wording has that line.
+        tips = [esc(self.lines[t]) for t in TIPS]
+        last = stuck_line(self.lines)
+        if last:
+            tips.append(linked(last.replace(
+                PAGE_MARK, str(self.at['solutions']))))
         body = '<h1>%s</h1><ul class="tips">%s</ul>' % (
             esc(self.lines['stuck']),
-            ''.join('<li>%s</li>' % esc(t) for t in tips))
+            ''.join('<li>%s</li>' % t for t in tips))
         return self.section(n, 'stuck', body)
 
     def term_row(self, term):
@@ -1209,25 +1260,25 @@ class Book:
     def page_sols(self, n, k):
         cells = []
         for case in self.cases[k:k + SOLUTIONS_PER_PAGE]:
-            # "Case 48" and "page 98" side by side over the grid, centred,
-            # both a link back to the case; under the grid, at the foot of
-            # the tile, the case's code for the app as bare digits,
-            # "482-913" (owner, 2026-12-09, TODO 278: "close together side
-            # by side, centered horizontally"; "without writing the 'App
-            # code', just the 'nnn-nnn'"). Until then "Case 48" on the left
-            # and "page 98" on the right (owner, 2026-12-08 night); no
-            # caption under the grid since that night.
+            # "Case 48 · page 98 · App code 482-913" over the grid, centred,
+            # the first two a link back to the case (owner, 2026-12-10,
+            # TODO 297: "Case # page # and App Code nnn-nnn" on top, the
+            # code under the grid gone). From 2026-12-09 (TODO 278) the
+            # bare code stood under the grid; before that night "Case 48"
+            # on the left and "page 98" on the right (2026-12-08).
             to = anchor('case-%s' % case['id'])
-            code = ('<div class="code">%s</div>' % esc(case['code'])
-                    if case.get('code') else '')
+            code = ('<span class="dot">·</span><span class="code">%s</span>'
+                    % esc(self.code_words.replace('{code}', case['code']))
+                    if case.get('code') and self.code_words else '')
             cells.append(
                 '<div class="sol" id="%s"><div class="h"><a href="#%s">%s</a>'
-                '<a class="pg" href="#%s">%s</a></div>'
-                '<figure><div class="sq"><img src="%s">%s</div></figure></div>' % (
+                '<span class="dot">·</span><a class="pg" href="#%s">%s</a>'
+                '%s</div>'
+                '<figure><div class="sq"><img src="%s"></div></figure></div>' % (
                     anchor('sol-%s' % case['id']), to,
                     esc(self.case_head(case)), to,
-                    self.page_ref(self.at['case-%s' % case['id']]),
-                    self.pics.solved(case['solved'][0]), code))
+                    self.page_ref(self.at['case-%s' % case['id']]), code,
+                    self.pics.solved(case['solved'][0])))
         head = '<h1%s>%s</h1>' % (
             ' id="%s"' % anchor('solutions') if k == 0 else '',
             esc(self.lines['solutions']))
@@ -1454,9 +1505,6 @@ def measure(book, work):
             if kind == 'case1':
                 book.spreads.add(arg['id'])
                 changed = True
-        if 'howto' in kinds and book.howto_terms:
-            book.howto_terms = False
-            changed = True
         # One step fewer words a page per round, however many ran over.
         if 'words' in kinds and book.words_per != WORDS_PER_PAGE[-1]:
             book.words_per = WORDS_PER_PAGE[
@@ -1498,8 +1546,8 @@ def proof_pages(book, extra=()):
     first = {}
     for n, (kind, arg) in enumerate(book.pages, 1):
         first.setdefault(kind, n)
-    chosen = {first['title'], first['contents'], first['howto'],
-              first['stuck'], first['words'], first['chapter'],
+    chosen = {first['title'], first['copyright'], first['contents'],
+              first['howto'], first['stuck'], first['words'], first['chapter'],
               # The last page of words too (2026-12-09): the books' own
               # pictures of three words are on it.
               first['words'] + len(book.word_pages) - 1}
@@ -1584,9 +1632,9 @@ def bookmarks(book, chosen, pdf):
     finds the other half of a spread and the next chapter by them)."""
     import fitz
     at = {n: i + 1 for i, n in enumerate(chosen)}
-    marks = [(1, book.lines['contents'], 2),
+    marks = [(1, book.lines['contents'], book.at['contents']),
              (1, book.lines['howToPlay'], book.at['howto']),
-             (1, book.lines['stuck'], book.at['howto'] + 1),
+             (1, book.lines['stuck'], book.at['stuck']),
              (1, book.lines['wordsTitle'], book.at['words'])]
     for i, chapter in enumerate(book.data['chapters']):
         mine = book.of_chapter(i)
@@ -1664,13 +1712,14 @@ def shared_layout(lang, name, work, union=None):
     cases that are spreads (those whose cards do not fit one page in any
     target and size; the first whole batch had Letter books two to eight
     pages longer, their 6x6 cases moved where A4 kept them on one), the
-    words a page and whether the rules page shows its first pictures of
-    words (the fewest any edition holds). The spreads start from [union],
+    words a page (the fewest any edition holds; until 2026-12-10 also
+    whether the rules page showed its three pictures of words, which went
+    with TODO 295). The spreads start from [union],
     those of every language built (`union_spreads`), so that every language
     prints the cases in one order (owner, 2026-12-09); a language measures
     nothing more than the union, which was measured on the same pages."""
     union = union or union_spreads(name, work)
-    spreads, per, terms = set(union['spreads']), WORDS_PER_PAGE[0], True
+    spreads, per = set(union['spreads']), WORDS_PER_PAGE[0]
     for target in TARGETS:
         for size in TARGETS[target]['sizes']:
             edition = Book(lang, name, target, size, {'spreads': spreads})
@@ -1679,9 +1728,7 @@ def shared_layout(lang, name, work, union=None):
             measure(edition, here)
             spreads |= edition.spreads
             per = min(per, edition.words_per)
-            terms = terms and edition.howto_terms
-    return {'spreads': sorted(spreads), 'words_per': per,
-            'howto_terms': terms, 'union': union}
+    return {'spreads': sorted(spreads), 'words_per': per, 'union': union}
 
 
 def proof(lang, book_name, target, size, extra=()):

@@ -154,11 +154,45 @@ enum BookLine {
   /// {code}). Owner, 2026-12-09 (docs/features/BookCodes.md).
   appCode,
 
-  /// How to open a case in the game, on the "When you are stuck" page and
-  /// at the head of the solutions: "Stuck? In the game, open the Book door
-  /// (or Book code in the menu) and type the case's code. ..." Owner,
-  /// 2026-12-09.
-  stuckCode,
+  /// The last tip of "When you are stuck" (owner, 2026-12-10, TODO 296,
+  /// ruled "Short"): "In the app, a hint walks you through the case on the
+  /// grid, one step at a time, with the reason for each step. This book
+  /// shows only the solved grids, from page {page}. Find out more on
+  /// jini.solutions/ruby." The book maker puts the first page of the
+  /// solutions in place of {page} and makes the address a link. From
+  /// 2026-12-09 to 2026-12-10 the tip was `stuckCode`, "Stuck? In the game,
+  /// open the Book door (or Book code in the menu) and type the case's
+  /// code. ..." (docs/History.md).
+  stuckApp,
+
+  /// The heading over the three worked examples of the rules page
+  /// (owner, 2026-12-10, TODO 295): "Examples".
+  examples,
+
+  /// The copyright page, the verso of the title page (owner, 2026-12-10,
+  /// TODO 298; the holder "Jini Solutions" by the owner's ruling; the
+  /// wording read by ChatGPT and Gemini the same day). The book maker puts
+  /// the year in place of {year}. PROPOSED COPY until the owner approves.
+  /// "First edition, {year}".
+  firstEdition,
+
+  /// "© {year} Jini Solutions. All rights reserved."
+  rights,
+
+  /// "Except as permitted by law, no part of this book may be reproduced,
+  /// ..."
+  noCopy,
+
+  /// On the PDF edition only: "This PDF is licensed for your personal,
+  /// non-commercial use. ..."
+  pdfLicence,
+
+  // The page had three more lines on the morning of 2026-12-10: the
+  // engine's note ("Every case in this book was generated and checked by
+  // the game's own engine ..."), the credit of the four faces and
+  // "Published by Jini Solutions, Bucharest, Romania."; the owner struck
+  // all three the same day (TODO 301). The faces' licences are still
+  // kept in docs/Licences.md and shown in the game's Licences page.
 
   /// Under the books' own picture of the word "One false statement"
   /// (owner, 2026-12-09, TODO 281: "add some examples for 'Statements
@@ -198,8 +232,21 @@ enum BookModeLine {
   step3,
 
   /// The worked example beside the small 3×3 grid of the rules page: who
-  /// stands where, what is left, who found it (owner, 2026-12-08).
+  /// stands where, what is left, who found it (owner, 2026-12-08). Since
+  /// 2026-12-10 (owner, TODO 295: three examples, one per step) the third,
+  /// after [exampleRead] and [examplePlace], on the same 3×3 grid of the
+  /// Kitchen over the Hall.
   example,
+
+  /// The first example, for "Read": Anna (Juniper at Christmas) says she
+  /// was in column 2; the picture ticks the three squares her statement
+  /// allows. PROPOSED COPY (2026-12-10).
+  exampleRead,
+
+  /// The second, for "Place": she also says she was in the Kitchen, the
+  /// top row; one square is in both, she goes there, and the rest of her
+  /// row and column is crossed out. PROPOSED COPY (2026-12-10).
+  examplePlace,
 
   /// The start of the line of page numbers under a grid: "At most one
   /// person per row and column." (owner, 2026-12-08; "One per row and per

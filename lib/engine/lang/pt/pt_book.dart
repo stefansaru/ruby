@@ -89,7 +89,30 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
     BookLine.pagesRange => 'páginas {from}–{to}',
     // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
     BookLine.appCode => 'Código para o app {code}',
-    BookLine.stuckCode => 'Travou? No jogo, abra a porta Livro (ou Código do livro no menu) e digite o código do caso. Coloque as pessoas cuja posição você já sabe e depois peça uma pista.',
+    // Agent draft (2026-12-10, TODO 296), read by nobody fluent: the last
+    // tip of the "stuck" heading; the tip of the book code until then.
+    BookLine.stuckApp =>
+      'No app, uma pista guia você pelo caso na grade, passo a passo, com o '
+          'motivo de cada passo. Este livro mostra só as grades resolvidas, a '
+          'partir da página {page}. Saiba mais em jini.solutions/ruby.',
+    // Agent draft (2026-12-10, TODO 295), read by nobody fluent. Portugal
+    // says the same.
+    BookLine.examples => 'Exemplos',
+    // The copyright page (owner, 2026-12-10, TODO 298). Agent draft, read
+    // by nobody fluent; the font and holder names stay as in English.
+    // Portugal says the edition, the rights and the fonts the same.
+    BookLine.firstEdition => 'Primeira edição, {year}',
+    BookLine.rights => '© {year} Jini Solutions. Todos os direitos reservados.',
+    BookLine.noCopy =>
+      'Exceto nos casos previstos em lei, nenhuma parte deste livro pode ser '
+          'reproduzida, armazenada em sistema de recuperação ou transmitida, '
+          'de qualquer forma ou por qualquer meio, sem a autorização prévia, '
+          'por escrito, da editora.',
+    BookLine.pdfLicence =>
+      'Este PDF é licenciado para seu uso pessoal e não comercial. Você pode '
+          'imprimir quantas cópias quiser para uso próprio. Você não pode '
+          'compartilhar, vender nem distribuir o arquivo ou suas páginas, em '
+          'formato digital ou impresso.',
     // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
     // line under the books' picture of "Uma afirmação falsa". Portugal
     // says the same (ptPtBookLine leaves it).
@@ -196,6 +219,35 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
             'está na linha 3 e na coluna 1. Sobram a linha 2 e a coluna 3: a '
             'estrela fica onde elas se cruzam. Tinsel está na mesma área que '
             'a estrela, mas Juniper não. Foi Tinsel quem achou a estrela.',
+    },
+    // The first two of the three examples (owner, 2026-12-10, TODO 295: one
+    // per step). Agent draft, read by nobody fluent.
+    BookModeLine.exampleRead => switch (mode) {
+      Mode.detective || Mode.cat =>
+        'Anna diz que estava na **coluna 2**. A afirmação dela permite os '
+            'três quadrados com sinal de certo e nenhum outro. Leia assim cada '
+            'cartão.',
+      Mode.christmas =>
+        'Juniper diz que estava na **coluna 2**. A afirmação dela permite os '
+            'três quadrados com sinal de certo e nenhum outro. Leia assim cada '
+            'cartão.',
+    },
+    BookModeLine.examplePlace => switch (mode) {
+      Mode.detective =>
+        'Anna também diz que estava na **Cozinha**, a linha de cima. Só um '
+            'quadrado fica ao mesmo tempo na coluna 2 e na Cozinha, então ela '
+            'vai para lá. Marque com um xis os outros quadrados da linha e da '
+            'coluna dela: ninguém mais pode ficar neles.',
+      Mode.cat =>
+        'Anna também diz que estava na **Cozinha**, a linha de cima. Só um '
+            'quadrado fica ao mesmo tempo na coluna 2 e na Cozinha, então ela '
+            'vai para lá. Marque com um xis os outros quadrados da linha e da '
+            'coluna dela: nenhum outro gato pode ficar neles.',
+      Mode.christmas =>
+        'Juniper também diz que estava na **Cozinha**, a linha de cima. Só '
+            'um quadrado fica ao mesmo tempo na coluna 2 e na Cozinha, então '
+            'ela vai para lá. Marque com um xis os outros quadrados da linha e '
+            'da coluna dela: nenhum outro personagem pode ficar neles.',
     },
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective => 'No máximo uma pessoa por linha e por coluna.',
@@ -406,7 +458,21 @@ String? ptPtBookLine(BookLine line) => switch (line) {
     'Imprime as páginas que quiseres, quantas vezes quiseres.',
   BookLine.promoAtBack => 'Todas as soluções no fim',
   BookLine.appCode => 'Código para a app {code}',
-  BookLine.stuckCode => 'Não sabes como avançar? No jogo, abre a porta Livro (ou Código do livro no menu) e introduz o código do caso. Coloca as pessoas cuja posição já conheces e depois pede uma pista.',
+  // Agent drafts (2026-12-10, TODO 296 and 298), read by nobody fluent.
+  BookLine.stuckApp =>
+    'Na app, uma pista guia-te pelo caso na grelha, passo a passo, com o '
+        'motivo de cada passo. Este livro mostra apenas as grelhas resolvidas, '
+        'a partir da página {page}. Sabe mais em jini.solutions/ruby.',
+  BookLine.noCopy =>
+    'Salvo nos casos previstos na lei, nenhuma parte deste livro pode ser '
+        'reproduzida, armazenada num sistema de recuperação ou transmitida, '
+        'por qualquer forma ou por qualquer meio, sem autorização prévia, por '
+        'escrito, do editor.',
+  BookLine.pdfLicence =>
+    'Este PDF é licenciado para o teu uso pessoal e não comercial. Podes '
+        'imprimir quantas cópias quiseres para uso próprio. Não podes '
+        'partilhar, vender nem distribuir o ficheiro ou as suas páginas, em '
+        'formato digital ou impresso.',
   _ => null,
 };
 
@@ -507,6 +573,33 @@ String? ptPtBookModeLine(BookModeLine line, Mode mode) => switch (line) {
           'Tinsel na linha 3 e na coluna 1. Para a estrela sobram a linha 2 '
           'e a coluna 3. A estrela e o Tinsel estão na mesma área, e a '
           'Juniper não: foi o Tinsel que a encontrou.',
+  },
+  // The first two of the three examples (owner, 2026-12-10, TODO 295).
+  // Agent draft, read by nobody fluent: "tu", "visto", "a Anna".
+  BookModeLine.exampleRead => switch (mode) {
+    Mode.detective || Mode.cat =>
+      'A Anna diz que estava na **coluna 2**. A afirmação dela permite os '
+          'três quadrados com um visto e nenhum outro. Lê assim cada cartão.',
+    Mode.christmas =>
+      'A Juniper diz que estava na **coluna 2**. A afirmação dela permite os '
+          'três quadrados com um visto e nenhum outro. Lê assim cada cartão.',
+  },
+  BookModeLine.examplePlace => switch (mode) {
+    Mode.detective =>
+      'A Anna também diz que estava na **Cozinha**, a linha de cima. Só um '
+          'quadrado está ao mesmo tempo na coluna 2 e na Cozinha, por isso é '
+          'aí que ela fica. Risca os outros quadrados da linha e da coluna '
+          'dela: mais ninguém pode lá ficar.',
+    Mode.cat =>
+      'A Anna também diz que estava na **Cozinha**, a linha de cima. Só um '
+          'quadrado está ao mesmo tempo na coluna 2 e na Cozinha, por isso é '
+          'aí que ela fica. Risca os outros quadrados da linha e da coluna '
+          'dela: nenhum outro gato pode lá ficar.',
+    Mode.christmas =>
+      'A Juniper também diz que estava na **Cozinha**, a linha de cima. Só '
+          'um quadrado está ao mesmo tempo na coluna 2 e na Cozinha, por isso '
+          'é aí que ela fica. Risca os outros quadrados da linha e da coluna '
+          'dela: nenhuma outra personagem pode lá ficar.',
   },
   BookModeLine.onePerLine => switch (mode) {
     Mode.detective => 'No máximo uma pessoa por linha e por coluna.',

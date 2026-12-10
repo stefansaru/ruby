@@ -4128,41 +4128,42 @@ extra C is row 1
 solution A=1:4:6 B=1:3:2 C=1:1:4 D=1:2:3 E=1:5:1 V=1:6:5
 ''',
   '''
-case book-detective-06-53
-title The Old Necklace in the Library
+case book-detective-06-52
+title The Old Wallet in the Gym
 setting school
-area A Hall
+area A Canteen
 area B Library
-area C Classroom
+area C Gym
 area D Yard
-area E Canteen
+area E Hall
+kind t block table
 kind c sit chair
-kind q block bookshelf
-kind d block desk
-kind v block volleyball net
-kind x block serving counter
+kind o block bookcase
+kind m sit mat
+kind i block bin
+kind a block clothes rack
 grid School 6 6
-Dv1 Dv1 Dv1 D.. D.. D..
-D.. D.. D.. B.. Bq. Bq.
-Cc. C.. B.. B.. E.. E..
-Cd. C.. C.. Ex2 Ex2 E..
-C.. C.. A.. A.. A.. E..
-A.. A.. Ac. Ac. E.. E..
+A.. At. Ac. C.. C.. C..
+Bo1 Bo1 B.. B.. Bc. Cm.
+B.. B.. B.. B.. B.. B..
+B.. E.. E.. E.. E.. E..
+E.. Ea2 E.. Ea3 D.. D..
+E.. Ea2 E.. Ea3 D.. Di.
 person A Adam m
 person B Ben m
-person C Cora f
-person D Dana f
+person C Carl m
+person D Dan m
 person E Eva f
-silent V Vanda f
-clue A is row 3
-clue A is beside d
-clue B is in D
-clue C is on c
-clue D is beside q
-clue E is beside x
-extra B is row 1
-extra C is in A
-solution A=1:3:1 B=1:1:5 C=1:6:3 D=1:2:4 E=1:4:6 V=1:5:2
+silent V Vera f
+clue A is beside a
+clue A is col 1
+clue B is beside c
+clue C is in E
+clue C is col 2
+clue D is beside m
+clue E is row 5
+clue E is in D
+solution A=1:6:1 B=1:2:4 C=1:4:2 D=1:1:6 E=1:5:5 V=1:3:3
 ''',
   '''
 case easy-123
@@ -4276,42 +4277,41 @@ extra E is col 3
 solution A=1:1:2 B=1:6:4 C=1:3:5 D=1:4:1 E=1:2:3 V=1:5:6
 ''',
   '''
-case book-detective-06-52
-title The Old Wallet in the Gym
+case book-detective-06-53
+title The Old Necklace in the Library
 setting school
-area A Canteen
+area A Hall
 area B Library
-area C Gym
+area C Classroom
 area D Yard
-area E Hall
-kind t block table
+area E Canteen
 kind c sit chair
-kind o block bookcase
-kind m sit mat
-kind i block bin
-kind a block clothes rack
+kind q block bookshelf
+kind d block desk
+kind v block volleyball net
+kind x block serving counter
 grid School 6 6
-A.. At. Ac. C.. C.. C..
-Bo1 Bo1 B.. B.. Bc. Cm.
-B.. B.. B.. B.. B.. B..
-B.. E.. E.. E.. E.. E..
-E.. Ea2 E.. Ea3 D.. D..
-E.. Ea2 E.. Ea3 D.. Di.
+Dv1 Dv1 Dv1 D.. D.. D..
+D.. D.. D.. B.. Bq. Bq.
+Cc. C.. B.. B.. E.. E..
+Cd. C.. C.. Ex2 Ex2 E..
+C.. C.. A.. A.. A.. E..
+A.. A.. Ac. Ac. E.. E..
 person A Adam m
 person B Ben m
-person C Carl m
-person D Dan m
+person C Cora f
+person D Dana f
 person E Eva f
-silent V Vera f
-clue A is beside a
-clue A is col 1
-clue B is beside c
-clue C is in E
-clue C is col 2
-clue D is beside m
-clue E is row 5
-clue E is in D
-solution A=1:6:1 B=1:2:4 C=1:4:2 D=1:1:6 E=1:5:5 V=1:3:3
+silent V Vanda f
+clue A is row 3
+clue A is beside d
+clue B is in D
+clue C is on c
+clue D is beside q
+clue E is beside x
+extra B is row 1
+extra C is in A
+solution A=1:3:1 B=1:1:5 C=1:6:3 D=1:2:4 E=1:4:6 V=1:5:2
 ''',
   '''
 case easy-127

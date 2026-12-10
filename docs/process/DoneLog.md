@@ -2104,3 +2104,40 @@ its level.
   is checked (kept with `--keep` or on a problem). Books.md "How it is made".
 - Deleted by hand: the leftovers (59 GB), two PDF batches, `output/book_cache`; the owner
   emptied Downloads: 173 GB free, 19 before.
+
+## The owner's requests of 2026-12-10, morning (TODO 295 to 299, and 226)
+
+- **TODO 226, the standing washing line:** `input/clothes.png` cut over
+  `wide/washing_line_v1.png` with round 15's cutter (docs/Art.md 12.57); thin as drawn,
+  kept by the owner's ruling.
+- **TODO 295, the rules page:** the three word cards gone; "Examples" after step 3 with
+  three numbered boxes, one per step (`example_read.png`, `example_place.png` drawn by
+  `book_test.dart` as `GridPicture`s; `BookModeLine.exampleRead`, `examplePlace`,
+  proposed copy; `BookLine.examples`); `howto_terms` and `FIRST_TERMS` out of the tool.
+- **TODO 296, the stuck page:** `BookLine.stuckApp` in place of `stuckCode` (the page
+  number of the solutions filled in, the website a link: `linked`, `WEBSITE`).
+- **TODO 297, the solutions:** `CaseGrid(numbers: false, glass: find)` for the solved
+  maps, the glass drawn on paper too; "Case 35 · page 62 · App code 840-339" over each
+  grid; `tabPlace(hung:)` so that no name stands on a wall another name hangs from
+  (`areaTabs` passes the first square of every area; `tab_spot_test`, `tab_place_test`;
+  APP-UX-008).
+- **TODO 298, the copyright page:** `page_copyright`, `k-copyright`, `YEAR`; nine
+  `BookLine`s; the draft read by ChatGPT and Gemini
+  (`output/translation/ai/copyright_review_*_2026-12-10.md`), proposed copy.
+- **TODO 299:** the KDP sizes of 2026-12-08 again (1600, 1300, 700 at quality 92).
+- Nine languages drafted by an agent (`lib/engine/lang/*/*_book.dart`; the choices to show
+  the native readers in `output/progress/books_20261210.md`); `languages_test.dart` and
+  `book_words_test.dart` know the `{page}` and `{year}` marks. Books.md "The owner's
+  requests of 2026-12-10"; History.md 2026-12-10; BookCodes.md; APP-L10N-005.
+- **TODO 300 (night):** pictures of all ten languages drawn anew; `--order-only`, then
+  `freeze_book.dart --book=all --draft` (the copyright page moved every page by one, so
+  the page order and the printed numbers changed; 0 codes drawn); `generate_cases.dart`
+  (four packs changed where the renumbered book cases sit); gates green (1808 tests,
+  99.10%); `output/20261210_015848/`: 120 PDFs, no problem, Etsy 18.4 to 19.2 MB, KDP
+  113 to 118 MB.
+- **TODO 301 (the owner, on the PDFs of 300):** the engine's note, the faces' credit and
+  the publisher line struck from the copyright page: three `BookLine`s gone from
+  `words.dart` and from every `*_book.dart` (French loses its `bookLine` override that
+  kept the credit out of `frTypo`); `page_copyright` prints the rights, the rights
+  sentence, the licence on the download and the website; `book_words_test` no longer
+  looks for the faces. Books.md item 4, History.md 2026-12-10.

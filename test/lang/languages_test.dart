@@ -152,12 +152,20 @@ void main() {
           }
           // The books' page range keeps the renderer's "{from}" and "{to}"
           // (owner, 2026-12-08; test/lang/book_words_test.dart checks both).
-          // The book code's line keeps "{code}" (2026-12-09).
-          final printed = s.kind == 'bookLine pagesRange'
-              ? line.replaceAll('{from}', '').replaceAll('{to}', '')
-              : s.kind == 'bookLine appCode'
-              ? line.replaceAll('{code}', '')
-              : line;
+          // The book code's line keeps "{code}" (2026-12-09); the stuck
+          // tip "{page}" and the copyright page's lines "{year}"
+          // (2026-12-10, TODO 296 and 298).
+          var printed = line;
+          for (final mark in switch (s.kind) {
+            'bookLine pagesRange' => const <String>['{from}', '{to}'],
+            'bookLine appCode' => const <String>['{code}'],
+            'bookLine stuckApp' => const <String>['{page}'],
+            'bookLine firstEdition' ||
+            'bookLine rights' => const <String>['{year}'],
+            _ => const <String>[],
+          }) {
+            printed = printed.replaceAll(mark, '');
+          }
           expect(fault(printed), isNull, reason: '$where: "$line"');
           final clue = s.clue;
           if (clue == null) {
@@ -246,11 +254,9 @@ void main() {
         check(describeSilent(c, mode), 'card of the silent one');
         check(describeSolved(c, c.solution!, mode), 'solved line');
         // The area it names opens its card (problem 111), and only that.
-        expect(
-          linksOf(markedSolved(c, c.solution!, mode)),
-          <String>[areaLinkOf(c.cells[c.solution![c.silent]].area)],
-          reason: '$code ${c.id} ${mode.name} solved line',
-        );
+        expect(linksOf(markedSolved(c, c.solution!, mode)), <String>[
+          areaLinkOf(c.cells[c.solution![c.silent]].area),
+        ], reason: '$code ${c.id} ${mode.name} solved line');
         expect(
           stripLinks(markedSolved(c, c.solution!, mode)),
           describeSolved(c, c.solution!, mode),

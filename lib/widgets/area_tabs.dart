@@ -167,6 +167,20 @@ List<AreaTab> areaTabs(
     for (final at in pos)
       if (at >= 0) at,
   };
+  // The first square of each area on this grid, top to bottom and left to
+  // right: where its name hangs unless it moves. A name standing on its
+  // bottom wall never stands over another's hanging there (owner,
+  // 2026-12-10, TODO 297: no two tags side by side).
+  final firstOf = <int, (int, int)>{};
+  for (var r = 0; r < grid.rows; r++) {
+    for (var k = 0; k < grid.cols; k++) {
+      final cell = grid.cellAt[r][k];
+      if (cell >= 0) firstOf.putIfAbsent(c.cells[cell].area, () => (r, k));
+    }
+  }
+  final hanging = <(int, int), int>{
+    for (final MapEntry<int, (int, int)> e in firstOf.entries) e.value: e.key,
+  };
   final tabs = <AreaTab>[];
   for (var a = 0; a < c.areas.length; a++) {
     bool mine(int r, int k) =>
@@ -200,6 +214,10 @@ List<AreaTab> areaTabs(
       bare: bare,
       fits: (int squares) => fitOn(squares) != null,
       taken: (int r, int k) => standing.contains(grid.cellAt[r][k]),
+      hung: (int r, int k) {
+        final other = hanging[(r, k)];
+        return other != null && other != a;
+      },
     );
     if (place == null) continue; // The area is on another grid.
     final squares = place.length;

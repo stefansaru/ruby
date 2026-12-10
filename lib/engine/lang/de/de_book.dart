@@ -90,7 +90,31 @@ mixin DeBook on WordingBase, DeCommon {
     BookLine.pagesRange => 'Seiten {from}–{to}',
     // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
     BookLine.appCode => 'App-Code {code}',
-    BookLine.stuckCode => 'Kommst du nicht weiter? Öffne im Spiel die Tür „Buch“ (oder „Buchcode“ im Menü) und gib den Code des Falls ein. Setze die Personen, bei denen du dir sicher bist, und bitte dann um einen Tipp.',
+    // Agent draft (2026-12-10, TODO 296), read by nobody fluent: the last
+    // tip of "Wenn du nicht weiterkommst"; the tip of the book code until
+    // then.
+    BookLine.stuckApp =>
+      'In der App führt dich ein Tipp Schritt für Schritt durch den Fall, '
+          'direkt auf dem Raster, und nennt zu jedem Schritt den Grund. '
+          'Dieses Buch zeigt nur die gelösten Raster, ab Seite {page}. Mehr '
+          'dazu auf jini.solutions/ruby.',
+    // Agent draft (2026-12-10, TODO 295), read by nobody fluent.
+    BookLine.examples => 'Beispiele',
+    // The copyright page (owner, 2026-12-10, TODO 298). Agent draft, read
+    // by nobody fluent; the font and holder names stay as in English.
+    BookLine.firstEdition => 'Erste Auflage, {year}',
+    BookLine.rights => '© {year} Jini Solutions. Alle Rechte vorbehalten.',
+    BookLine.noCopy =>
+      'Soweit gesetzlich nicht anders erlaubt, darf kein Teil dieses Buches '
+          'ohne vorherige schriftliche Genehmigung des Verlags in irgendeiner '
+          'Form oder mit irgendwelchen Mitteln vervielfältigt, in einem '
+          'Datenabrufsystem gespeichert oder übertragen werden.',
+    BookLine.pdfLicence =>
+      'Diese PDF-Datei ist für deinen persönlichen, nicht kommerziellen '
+          'Gebrauch lizenziert. Du darfst für deinen eigenen Gebrauch so '
+          'viele Exemplare ausdrucken, wie du möchtest. Du darfst die Datei '
+          'oder ihre Seiten weder digital noch gedruckt weitergeben, '
+          'verkaufen oder verbreiten.',
     // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
     // line under the books' picture of "Eine falsche Aussage".
     BookLine.liarExample =>
@@ -189,6 +213,34 @@ mixin DeBook on WordingBase, DeCommon {
             'Tinsel in Zeile 3 und Spalte 1. Für den Stern bleiben Zeile 2 '
             'und Spalte 3. Der Stern und Tinsel sind im selben Bereich, '
             'Juniper nicht: Tinsel hat ihn gefunden.',
+    },
+    // The first two of the three examples (owner, 2026-12-10, TODO 295: one
+    // per step). Agent draft, read by nobody fluent.
+    BookModeLine.exampleRead => switch (mode) {
+      Mode.detective || Mode.cat =>
+        'Anna sagt, sie sei in **Spalte 2** gewesen. Ihre Aussage lässt die '
+            'drei Felder mit Haken zu und kein anderes. Lies jede Karte so.',
+      Mode.christmas =>
+        'Juniper sagt, sie sei in **Spalte 2** gewesen. Ihre Aussage lässt '
+            'die drei Felder mit Haken zu und kein anderes. Lies jede Karte '
+            'so.',
+    },
+    BookModeLine.examplePlace => switch (mode) {
+      Mode.detective =>
+        'Anna sagt auch, sie sei in der **Küche** gewesen, der obersten '
+            'Zeile. Nur ein Feld liegt sowohl in Spalte 2 als auch in der '
+            'Küche, also kommt sie dorthin. Streiche die anderen Felder ihrer '
+            'Zeile und Spalte durch: Dort kann sonst niemand sein.',
+      Mode.cat =>
+        'Anna sagt auch, sie sei in der **Küche** gewesen, der obersten '
+            'Zeile. Nur ein Feld liegt sowohl in Spalte 2 als auch in der '
+            'Küche, also kommt sie dorthin. Streiche die anderen Felder ihrer '
+            'Zeile und Spalte durch: Dort kann keine andere Katze sein.',
+      Mode.christmas =>
+        'Juniper sagt auch, sie sei in der **Küche** gewesen, der obersten '
+            'Zeile. Nur ein Feld liegt sowohl in Spalte 2 als auch in der '
+            'Küche, also kommt sie dorthin. Streiche die anderen Felder ihrer '
+            'Zeile und Spalte durch: Dort kann keine andere Figur sein.',
     },
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective => 'Höchstens eine Person pro Zeile und Spalte.',

@@ -113,16 +113,19 @@ void main() {
         for (final Cell x in notouch.c.cells)
           x.index: '${String.fromCharCode(65 + x.col)}${x.row + 1}',
       };
-      expect(
-        notouch.yes.map((int x) => squares[x]).toSet(),
-        <String>{'D1', 'D3', 'A4', 'C4'},
-        reason: mode.name,
-      );
-      expect(
-        notouch.no.map((int x) => squares[x]).toSet(),
-        <String>{'A1', 'C1', 'A3', 'C3', 'D4'},
-        reason: mode.name,
-      );
+      expect(notouch.yes.map((int x) => squares[x]).toSet(), <String>{
+        'D1',
+        'D3',
+        'A4',
+        'C4',
+      }, reason: mode.name);
+      expect(notouch.no.map((int x) => squares[x]).toSet(), <String>{
+        'A1',
+        'C1',
+        'A3',
+        'C3',
+        'D4',
+      }, reason: mode.name);
       expect(own['notouch']!.example, contains('**'), reason: mode.name);
       final liar = own['liar']!.picture;
       expect(liar.yes, hasLength(4), reason: mode.name);
@@ -284,6 +287,43 @@ void main() {
           420,
           '$out/$code/$book/example.png',
         );
+        // The two examples before it (owner, 2026-12-10, TODO 295: one per
+        // step), on the same grid, drawn as the pictures of the words are:
+        // "Read", the three squares of column 2 ticked for Anna's statement;
+        // "Place", Anna on the one square of column 2 in the Kitchen (the
+        // top row), the rest of her row and column crossed out.
+        final column2 = <int>{
+          for (final Cell x in example.cells)
+            if (x.col == 1) x.index,
+        };
+        final annaAt = example.cells
+            .firstWhere((Cell x) => x.row == 0 && x.col == 1)
+            .index;
+        final steps = <String, GridPicture>{
+          'read': GridPicture(
+            c: example,
+            yes: column2,
+            find: findOf(example, mode),
+            mode: mode,
+          ),
+          'place': GridPicture(
+            c: example,
+            placed: <int, int>{0: annaAt},
+            no: <int>{
+              for (final Cell x in example.cells)
+                if ((x.row == 0 || x.col == 1) && x.index != annaAt) x.index,
+            },
+            find: findOf(example, mode),
+            mode: mode,
+          ),
+        };
+        for (final entry in steps.entries) {
+          await shoot(
+            GridPictureView(entry.value),
+            320,
+            '$out/$code/$book/example_${entry.key}.png',
+          );
+        }
         final places = bookSettings(book);
         final cases = <Map<String, Object?>>[];
         // The cases not frozen as printed, which get no code (below).
@@ -392,6 +432,9 @@ void main() {
               '$out/$code/$book/maps/${c.id}$tag.png',
             );
             await shoot(
+              // The solved map without the numbers round it and with the
+              // magnifying glass over the find (owner, 2026-12-10, TODO
+              // 297); numbered, without the glass, until then.
               CaseGrid(
                 session: solved,
                 gridIndex: g,
@@ -399,6 +442,8 @@ void main() {
                 mode: mode,
                 onPaper: true,
                 solidTabs: true,
+                numbers: false,
+                glass: c.solution![c.silent],
               ),
               500,
               '$out/$code/$book/solved/${c.id}$tag.png',
@@ -540,7 +585,14 @@ void main() {
             ])
               words.bookModeLine(step, mode),
           ],
-          'example': '$code/$book/example.png',
+          // The three worked examples of the rules page in the order of
+          // the steps (owner, 2026-12-10, TODO 295); one, the last, until
+          // then under the key `example`.
+          'examples': <String>[
+            '$code/$book/example_read.png',
+            '$code/$book/example_place.png',
+            '$code/$book/example.png',
+          ],
           'words': bookWords(mode, cases, places),
           'terms': <Map<String, Object?>>[
             for (final term in glossary)
@@ -700,7 +752,8 @@ Map<String, BookPicture> bookPictures(Mode mode) {
   Find shown(CaseDef c) => mode == Mode.christmas && c.lost == null
       ? lostFind(lostThings.first)
       : findOf(c, mode);
-  int who(CaseDef c, String id) => c.people.indexWhere((Person p) => p.id == id);
+  int who(CaseDef c, String id) =>
+      c.people.indexWhere((Person p) => p.id == id);
   GridPicture picture(
     CaseDef c, {
     required Set<int> yes,
@@ -718,9 +771,7 @@ Map<String, BookPicture> bookPictures(Mode mode) {
   // Statements about everyone: "No one was on a chair, and the ruby wasn't
   // there either." Nobody is placed; the chairs are crossed out and every
   // other square is open to everyone.
-  final general = scene(
-    'general',
-    '''
+  final general = scene('general', '''
 area K Kitchen
 area G Garden
 kind c sit chair
@@ -728,9 +779,7 @@ grid Home 4 4
 K.. Kc. G.. G..
 K.. K.. G.. G..
 K.. K.. G.. Gc.
-Kc. K.. G.. G..''',
-    'clue * count 0 on c',
-  );
+Kc. K.. G.. G..''', 'clue * count 0 on c');
   final chairs = <int>{
     for (final Cell x in general.cells)
       if (x.kind >= 0) x.index,
@@ -740,18 +789,14 @@ Kc. K.. G.. G..''',
   // square not in their rows and columns and not next to either, not even
   // diagonally. The squares a newcomer would still count, those touching
   // one of them at a corner, are crossed out.
-  final notouch = scene(
-    'notouch',
-    '''
+  final notouch = scene('notouch', '''
 area K Kitchen
 grid Home 5 5
 K.. K.. K.. K.. K..
 K.. K.. K.. K.. K..
 K.. K.. K.. K.. K..
 K.. K.. K.. K.. K..
-K.. K.. K.. K.. K..''',
-    'rule notouch\nclue A is in K',
-  );
+K.. K.. K.. K.. K..''', 'rule notouch\nclue A is in K');
   final ben = lessonSquare(notouch, 'B2');
   final vera = lessonSquare(notouch, 'E5');
   bool clear(int x) => !notouch.conflict(x, ben) && !notouch.conflict(x, vera);
@@ -759,17 +804,13 @@ K.. K.. K.. K.. K..''',
   // One false statement: Anna said she was in column 1 and is; Ben said he
   // was in row 4 and is in row 3. Row 4, where his statement puts him, is
   // lit; he is drawn where he is.
-  final liar = scene(
-    'liar',
-    '''
+  final liar = scene('liar', '''
 area K Kitchen
 grid Home 4 4
 K.. K.. K.. K..
 K.. K.. K.. K..
 K.. K.. K.. K..
-K.. K.. K.. K..''',
-    'rule liar\nclue A is col 1\nclue B is row 4',
-  );
+K.. K.. K.. K..''', 'rule liar\nclue A is col 1\nclue B is row 4');
 
   return <String, BookPicture>{
     'general': (

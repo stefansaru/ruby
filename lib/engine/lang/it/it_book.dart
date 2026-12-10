@@ -88,7 +88,29 @@ mixin ItBook on WordingBase, ItNames {
     BookLine.pagesRange => 'pagine {from}–{to}',
     // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
     BookLine.appCode => 'Codice app {code}',
-    BookLine.stuckCode => 'Non sai come andare avanti? Nel gioco apri la porta Libro (o Codice del libro nel menu) e digita il codice del caso. Posiziona le persone di cui conosci la posizione, poi chiedi un indizio.',
+    // Agent draft (2026-12-10, TODO 296), read by nobody fluent: the last
+    // tip of the "stuck" heading; the tip of the book code until then.
+    BookLine.stuckApp =>
+      'Nell’app un indizio ti guida nel caso direttamente sulla griglia, un '
+          'passo alla volta, spiegandoti il motivo di ogni passo. Questo libro '
+          'mostra solo le griglie risolte, a partire da pagina {page}. Scopri '
+          'di più su jini.solutions/ruby.',
+    // Agent draft (2026-12-10, TODO 295), read by nobody fluent.
+    BookLine.examples => 'Esempi',
+    // The copyright page (owner, 2026-12-10, TODO 298). Agent draft, read
+    // by nobody fluent; the font and holder names stay as in English.
+    BookLine.firstEdition => 'Prima edizione, {year}',
+    BookLine.rights => '© {year} Jini Solutions. Tutti i diritti riservati.',
+    BookLine.noCopy =>
+      'Salvo quanto consentito dalla legge, nessuna parte di questo libro può '
+          'essere riprodotta, memorizzata in sistemi di recupero o trasmessa '
+          'in qualsiasi forma o con qualsiasi mezzo senza la previa '
+          'autorizzazione scritta dell’editore.',
+    BookLine.pdfLicence =>
+      'Questo PDF è concesso in licenza per il tuo uso personale e non '
+          'commerciale. Puoi stamparne tutte le copie che vuoi per uso '
+          'personale. Non puoi condividere, vendere o distribuire il file o le '
+          'sue pagine, né in formato digitale né su carta.',
     // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
     // line under the books' picture of "Una dichiarazione falsa".
     BookLine.liarExample =>
@@ -197,6 +219,35 @@ mixin ItBook on WordingBase, ItNames {
             'colonna 3: la stella è nella casella in cui si incrociano. La '
             "stella e Tinsel sono nella stessa zona, Juniper no: l'ha trovata "
             'Tinsel.',
+    },
+    // The first two of the three examples (owner, 2026-12-10, TODO 295: one
+    // per step). Agent draft, read by nobody fluent.
+    BookModeLine.exampleRead => switch (mode) {
+      Mode.detective || Mode.cat =>
+        'Anna dice di essere stata nella **colonna 2**. La sua dichiarazione '
+            'ammette le tre caselle con il segno verde e nessun’altra. Leggi '
+            'ogni carta in questo modo.',
+      Mode.christmas =>
+        'Juniper dice di essere stata nella **colonna 2**. La sua '
+            'dichiarazione ammette le tre caselle con il segno verde e '
+            'nessun’altra. Leggi ogni carta in questo modo.',
+    },
+    BookModeLine.examplePlace => switch (mode) {
+      Mode.detective =>
+        'Anna dice anche di essere stata nella **Cucina**, la riga in alto. '
+            'Solo una casella è sia nella colonna 2 sia nella Cucina, quindi '
+            'Anna va lì. Barra le altre caselle della sua riga e della sua '
+            'colonna: nessun altro può starci.',
+      Mode.cat =>
+        'Anna dice anche di essere stata nella **Cucina**, la riga in alto. '
+            'Solo una casella è sia nella colonna 2 sia nella Cucina, quindi '
+            'Anna va lì. Barra le altre caselle della sua riga e della sua '
+            'colonna: nessun altro gatto può starci.',
+      Mode.christmas =>
+        'Juniper dice anche di essere stata nella **Cucina**, la riga in '
+            'alto. Solo una casella è sia nella colonna 2 sia nella Cucina, '
+            'quindi Juniper va lì. Barra le altre caselle della sua riga e '
+            'della sua colonna: nessun altro personaggio può starci.',
     },
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective => 'Al massimo una persona per riga e per colonna.',

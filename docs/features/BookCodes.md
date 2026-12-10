@@ -130,10 +130,12 @@ by `test/screens/book_mark_test.dart` with the art at 360x780, 412x915 and 915x4
 
 `test/book/book_test.dart` writes `code` (formatted `482-913`) per case into `book.json`,
 taken from the frozen case with the same text by its hash: a book never prints the code
-of a case that changed after the freeze (the run fails and says to freeze again). The lines
-`appCode` ("App code {code}") and `stuckCode` ("Stuck? In the game, open the Book door ...")
-are in `words.lines`. The book maker prints the code right-aligned on the case's heading
-line (rulings of 2026-12-09, B8) and with the solution.
+of a case that changed after the freeze (the run fails and says to freeze again). The line
+`appCode` ("App code {code}") is in `words.lines`. The book maker prints the code
+right-aligned on the case's heading line (rulings of 2026-12-09, B8) and over the solution
+("Case 35 · page 62 · App code 840-339", TODO 297, 2026-12-10). The tip `stuckCode`
+("Stuck? In the game, open the Book door ...") of 2026-12-09 gave way on 2026-12-10 to
+`stuckApp`, which names the app's hint and the website (owner, TODO 296; docs/History.md).
 
 ## The words (English approved by the owner, 2026-12-09)
 

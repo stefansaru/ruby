@@ -5704,44 +5704,42 @@ extra D is col 5
 solution A=1:1:3 B=1:4:2 C=1:2:1 D=1:5:5 V=1:3:4
 ''',
   '''
-case book-cat-01-08
-title The Missing Cat Treat Bag in the Bedroom
+case book-cat-01-07
+title The Missing Feather Toy in the Garden
 setting home_cat
-area A Bedroom
+area A Garden
 area B Garage
-area C Garden
-area D Kitchen
-area E Hall
-kind b sit bed
+area C Living Room
+area D Bathroom
+area E Bedroom
+kind h block hedge
 kind a sit car
-kind 2 block flower bed
-kind p block plant
-kind k block kitchen worktop
-kind o block bookcase
-climb k o
+kind f sit corner sofa
+kind r sit rug
+kind z block bathtub
+kind b sit bed
 grid Home 6 6
-E.. E.. E.. E.. A.. A..
-Eo5 Eo5 E.. E.. Ab1 Ab1
-B.. B.. C.. C.. C.. C23
-Ba2 B.. C.. C.. C23 C23
-Ba2 C.. C.. C.. D.. D..
-B.. Cp. C.. D.. Dk4 Dk4
-person A Adam m
+E.. E.. A.. A.. Ah1 Ah1
+Eb5 C.. Cf3 A.. A.. A..
+Eb5 Cf3 Cf3 Cr. C.. C..
+C.. C.. Cr. C.. C.. C..
+C.. C.. B.. Ba2 Ba2 C..
+Dz4 Dz4 D.. D.. B.. B..
+person A Anna f
 person B Bea f
-person C Carl m
-person D Dana f
-person E Eli m
+person C Cora f
+person D Dan m
+person E Eva f
 silent V Vera f
-clue A is col 5
-clue A is beside k
-clue B is beside 2
+clue A is in A
+clue B is corner
 clue C is beside a
-clue D is beside o
-clue D is col 3
-clue E is in D
-extra C is col 1
-extra E is on k
-solution A=1:5:5 B=1:4:4 C=1:3:1 D=1:2:3 E=1:6:6 V=1:1:2
+clue D is beside b
+clue E is col 4
+clue E is beside r
+extra A is beside h
+extra A is row 2
+solution A=1:2:5 B=1:6:6 C=1:5:3 D=1:1:1 E=1:4:4 V=1:3:2
 ''',
   '''
 case cat-easy-012
@@ -5843,42 +5841,44 @@ extra C is in D
 solution A=1:2:4 B=1:3:2 C=1:1:1 D=1:5:3 V=1:4:5
 ''',
   '''
-case book-cat-01-07
-title The Missing Feather Toy in the Garden
+case book-cat-01-08
+title The Missing Cat Treat Bag in the Bedroom
 setting home_cat
-area A Garden
+area A Bedroom
 area B Garage
-area C Living Room
-area D Bathroom
-area E Bedroom
-kind h block hedge
-kind a sit car
-kind f sit corner sofa
-kind r sit rug
-kind z block bathtub
+area C Garden
+area D Kitchen
+area E Hall
 kind b sit bed
+kind a sit car
+kind 2 block flower bed
+kind p block plant
+kind k block kitchen worktop
+kind o block bookcase
+climb k o
 grid Home 6 6
-E.. E.. A.. A.. Ah1 Ah1
-Eb5 C.. Cf3 A.. A.. A..
-Eb5 Cf3 Cf3 Cr. C.. C..
-C.. C.. Cr. C.. C.. C..
-C.. C.. B.. Ba2 Ba2 C..
-Dz4 Dz4 D.. D.. B.. B..
-person A Anna f
+E.. E.. E.. E.. A.. A..
+Eo5 Eo5 E.. E.. Ab1 Ab1
+B.. B.. C.. C.. C.. C23
+Ba2 B.. C.. C.. C23 C23
+Ba2 C.. C.. C.. D.. D..
+B.. Cp. C.. D.. Dk4 Dk4
+person A Adam m
 person B Bea f
-person C Cora f
-person D Dan m
-person E Eva f
+person C Carl m
+person D Dana f
+person E Eli m
 silent V Vera f
-clue A is in A
-clue B is corner
+clue A is col 5
+clue A is beside k
+clue B is beside 2
 clue C is beside a
-clue D is beside b
-clue E is col 4
-clue E is beside r
-extra A is beside h
-extra A is row 2
-solution A=1:2:5 B=1:6:6 C=1:5:3 D=1:1:1 E=1:4:4 V=1:3:2
+clue D is beside o
+clue D is col 3
+clue E is in D
+extra C is col 1
+extra E is on k
+solution A=1:5:5 B=1:4:4 C=1:3:1 D=1:2:3 E=1:6:6 V=1:1:2
 ''',
   '''
 case cat-easy-016
@@ -7436,44 +7436,45 @@ extra D is row 1
 solution A=1:5:2 B=1:3:1 C=1:4:3 D=1:1:4 V=1:2:5
 ''',
   '''
-case book-cat-03-25
-title The Hidden Toy Bird in the Rose Garden
+case book-cat-03-26
+title The Hidden Collar Bell in the Lawn
 setting park
-area A Playground
+area A Lawn
 area B Rose Garden
-area C Cafe
-area D Lawn
-area E Path
-kind w sit swing
+area C Pond
+area D Playground
+area E Cafe
+closed C
+kind n sit bench
 kind y block rose bush
+kind q block reeds
+kind w sit swing
+kind s sit slide
 kind o block long table
 kind c sit chair
-kind e sit tree
-kind u block bush
-kind h block hedge
 climb o
 grid Park 6 6
-Aw. A.. D.. D.. D.. By.
-D.. A.. D.. De. D.. B..
-D.. D.. D.. C.. B.. B..
-D.. Dh2 C.. Cc. B.. By.
-D.. Dh2 Co1 Co1 C.. B..
-D.. Du. De. C.. E.. Eu.
+C.. C.. An. A.. A.. B..
+C.. C.. Cq1 A.. By. B..
+C.. Cq1 Cq1 D.. D.. D..
+Eo3 Eo3 C.. C.. D.. D..
+E.. Ec. Ds2 Ds2 Dw. D..
+E.. E.. E.. D.. D.. Dw.
 person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
-person E Eva f
-silent V Val m
-clue A is in C
-clue B is beside y
-clue C is row 5
-clue C is in B
-clue D is on w
-clue E is beside h
-extra A is beside o
-extra A is col 4
-solution A=1:6:4 B=1:4:5 C=1:5:6 D=1:1:1 E=1:3:2 V=1:2:3
+person E Eli m
+silent V Victor m
+clue A is on n
+clue B is beside c
+clue B is row 5
+clue C is in E
+clue C is row 6
+clue D is beside y
+clue E is col 4
+extra E is in D
+solution A=1:1:3 B=1:5:1 C=1:6:2 D=1:2:6 E=1:3:4 V=1:4:5
 ''',
   '''
 case cat-easy-063
@@ -7571,45 +7572,44 @@ extra D is row 1
 solution A=1:3:3 B=1:5:2 C=1:2:1 D=1:1:4 V=1:4:5
 ''',
   '''
-case book-cat-03-26
-title The Hidden Collar Bell in the Lawn
+case book-cat-03-25
+title The Hidden Toy Bird in the Rose Garden
 setting park
-area A Lawn
+area A Playground
 area B Rose Garden
-area C Pond
-area D Playground
-area E Cafe
-closed C
-kind n sit bench
-kind y block rose bush
-kind q block reeds
+area C Cafe
+area D Lawn
+area E Path
 kind w sit swing
-kind s sit slide
+kind y block rose bush
 kind o block long table
 kind c sit chair
+kind e sit tree
+kind u block bush
+kind h block hedge
 climb o
 grid Park 6 6
-C.. C.. An. A.. A.. B..
-C.. C.. Cq1 A.. By. B..
-C.. Cq1 Cq1 D.. D.. D..
-Eo3 Eo3 C.. C.. D.. D..
-E.. Ec. Ds2 Ds2 Dw. D..
-E.. E.. E.. D.. D.. Dw.
+Aw. A.. D.. D.. D.. By.
+D.. A.. D.. De. D.. B..
+D.. D.. D.. C.. B.. B..
+D.. Dh2 C.. Cc. B.. By.
+D.. Dh2 Co1 Co1 C.. B..
+D.. Du. De. C.. E.. Eu.
 person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dana f
-person E Eli m
-silent V Victor m
-clue A is on n
-clue B is beside c
-clue B is row 5
-clue C is in E
-clue C is row 6
-clue D is beside y
-clue E is col 4
-extra E is in D
-solution A=1:1:3 B=1:5:1 C=1:6:2 D=1:2:6 E=1:3:4 V=1:4:5
+person E Eva f
+silent V Val m
+clue A is in C
+clue B is beside y
+clue C is row 5
+clue C is in B
+clue D is on w
+clue E is beside h
+extra A is beside o
+extra A is col 4
+solution A=1:6:4 B=1:4:5 C=1:5:6 D=1:1:1 E=1:3:2 V=1:2:3
 ''',
   '''
 case cat-easy-067
@@ -7745,44 +7745,45 @@ extra B is col 4
 solution A=1:1:3 B=1:4:4 C=1:2:2 D=1:5:5 V=1:3:1
 ''',
   '''
-case book-cat-04-34
-title The Secret Ball of Wool in the Park
+case book-cat-04-31
+title The Secret Mouse in the Square
 setting city
-area A Street
-area B Cafe
+area A Cafe
+area B Park
 area C Bank
-area D Park
-area E Shop
-kind a sit car
-kind k block counter
+area D Street
+area E Square
+kind o block long table
+kind c sit chair
+kind h block hedge
 kind y block bank teller counter
-kind e sit tree
-kind d block clothes rack
 kind t block table
-climb k y t
+kind a sit car
+kind e sit tree
+climb o y t
 grid City 6 6
-A.. A.. C.. Cy3 Cy3 C..
-A.. Aa1 Aa1 Bk2 C.. C..
-E.. A.. B.. Bk2 B.. B..
-E.. Ed4 E.. B.. B.. B..
-E.. Ed4 De. D.. D.. D..
-E.. Et. D.. De. D.. D..
+Ac. D.. D.. Bh2 B.. B..
+Ao1 Ao1 Da4 Bh2 E.. B..
+A.. D.. Da4 Ee. E.. E..
+A.. D.. D.. E.. E.. E..
+C.. C.. C.. C.. C.. Ee.
+C.. C.. Cy3 Cy3 Ct. Cc.
 person A Adam m
-person B Bea f
-person C Cora f
+person B Ben m
+person C Carl m
 person D Dana f
 person E Eva f
 silent V Vince m
-clue A is on t
-clue B is beside k
-clue B is row 3
+clue A is beside y
+clue A is row 5
+clue B is in A
 clue C is in E
-clue D is beside y
-clue E is in D
-clue E is col 5
-extra C is row 4
-extra D is row 1
-solution A=1:6:2 B=1:3:3 C=1:4:1 D=1:1:6 E=1:5:5 V=1:2:4
+clue C is row 2
+clue D is in B
+clue E is on a
+extra B is col 1
+extra D is col 6
+solution A=1:5:4 B=1:4:1 C=1:2:5 D=1:1:6 E=1:3:3 V=1:6:2
 ''',
   '''
 case cat-easy-072
@@ -7887,45 +7888,43 @@ extra D is col 1
 solution A=1:2:5 B=1:1:4 C=1:4:3 D=1:3:1 V=1:5:2
 ''',
   '''
-case book-cat-04-31
-title The Secret Mouse in the Square
+case book-cat-04-32
+title The Secret Kitten in the Street
 setting city
 area A Cafe
-area B Park
-area C Bank
-area D Street
-area E Square
-kind o block long table
-kind c sit chair
-kind h block hedge
-kind y block bank teller counter
+area B Bank
+area C Park
+area D Square
+area E Street
 kind t block table
+kind c sit chair
+kind y block bank teller counter
+kind h block hedge
+kind n sit bench
 kind a sit car
-kind e sit tree
-climb o y t
+climb t y
 grid City 6 6
-Ac. D.. D.. Bh2 B.. B..
-Ao1 Ao1 Da4 Bh2 E.. B..
-A.. D.. Da4 Ee. E.. E..
-A.. D.. D.. E.. E.. E..
-C.. C.. C.. C.. C.. Ee.
-C.. C.. Cy3 Cy3 Ct. Cc.
-person A Adam m
-person B Ben m
-person C Carl m
-person D Dana f
+B.. B.. Bc. Bt. B.. B..
+B.. By1 B.. B.. C.. C..
+B.. By1 B.. B.. C.. C..
+At. Bc. Bt. C.. C.. C..
+Ac. Ea3 E.. Dn. D.. Ch2
+A.. Ea3 E.. D.. D.. Ch2
+person A Anna f
+person B Bea f
+person C Cora f
+person D Dan m
 person E Eva f
-silent V Vince m
-clue A is beside y
+silent V Vanda f
 clue A is row 5
-clue B is in A
-clue C is in E
+clue A is on a
+clue B is beside h
+clue C is in B
 clue C is row 2
-clue D is in B
-clue E is on a
-extra B is col 1
-extra D is col 6
-solution A=1:5:4 B=1:4:1 C=1:2:5 D=1:1:6 E=1:3:3 V=1:6:2
+clue D is beside a
+clue E is on t
+extra C is beside y
+solution A=1:5:2 B=1:4:6 C=1:2:1 D=1:6:3 E=1:1:4 V=1:3:5
 ''',
   '''
 case cat-easy-076
@@ -8027,43 +8026,45 @@ extra D is on b
 solution A=1:2:1 B=1:5:2 C=1:4:5 D=1:3:4 V=1:1:3
 ''',
   '''
-case book-cat-04-32
-title The Secret Kitten in the Street
+case book-cat-04-33
+title The Secret Fish in the Bank
 setting city
-area A Cafe
-area B Bank
-area C Park
-area D Square
-area E Street
+area A Street
+area B Shop
+area C Cafe
+area D Park
+area E Bank
+kind m block lamp
+kind s block shelf
 kind t block table
 kind c sit chair
+kind e sit tree
+kind f sit fence
 kind y block bank teller counter
-kind h block hedge
-kind n sit bench
-kind a sit car
-climb t y
+climb s t y
 grid City 6 6
-B.. B.. Bc. Bt. B.. B..
-B.. By1 B.. B.. C.. C..
-B.. By1 B.. B.. C.. C..
-At. Bc. Bt. C.. C.. C..
-Ac. Ea3 E.. Dn. D.. Ch2
-A.. Ea3 E.. D.. D.. Ch2
-person A Anna f
-person B Bea f
+De. D.. D.. D.. Ey2 E..
+D.. D.. D.. D.. Ey2 E..
+D.. Df1 Df1 Df1 Ec. Et.
+Am. A.. B.. B.. E.. E..
+B.. B.. Bs. C.. E.. E..
+B.. Bs. Ct. Cc. E.. E..
+person A Adam m
+person B Ben m
 person C Cora f
 person D Dan m
-person E Eva f
-silent V Vanda f
-clue A is row 5
-clue A is on a
-clue B is beside h
-clue C is in B
-clue C is row 2
-clue D is beside a
-clue E is on t
-extra C is beside y
-solution A=1:5:2 B=1:4:6 C=1:2:1 D=1:6:3 E=1:1:4 V=1:3:5
+person E Eli m
+silent V Vera f
+clue A is row 1
+clue A is in E
+clue B is in B
+clue B is row 4
+clue C is row 3
+clue C is beside f
+clue D is on t
+clue E is beside t
+extra E is col 6
+solution A=1:1:5 B=1:4:4 C=1:3:1 D=1:6:3 E=1:2:6 V=1:5:2
 ''',
   '''
 case cat-easy-080
@@ -8168,45 +8169,44 @@ extra D is col 1
 solution A=1:3:3 B=1:1:4 C=1:5:2 D=1:4:1 V=1:2:5
 ''',
   '''
-case book-cat-04-33
-title The Secret Fish in the Bank
+case book-cat-04-34
+title The Secret Ball of Wool in the Park
 setting city
 area A Street
-area B Shop
-area C Cafe
+area B Cafe
+area C Bank
 area D Park
-area E Bank
-kind m block lamp
-kind s block shelf
-kind t block table
-kind c sit chair
-kind e sit tree
-kind f sit fence
+area E Shop
+kind a sit car
+kind k block counter
 kind y block bank teller counter
-climb s t y
+kind e sit tree
+kind d block clothes rack
+kind t block table
+climb k y t
 grid City 6 6
-De. D.. D.. D.. Ey2 E..
-D.. D.. D.. D.. Ey2 E..
-D.. Df1 Df1 Df1 Ec. Et.
-Am. A.. B.. B.. E.. E..
-B.. B.. Bs. C.. E.. E..
-B.. Bs. Ct. Cc. E.. E..
+A.. A.. C.. Cy3 Cy3 C..
+A.. Aa1 Aa1 Bk2 C.. C..
+E.. A.. B.. Bk2 B.. B..
+E.. Ed4 E.. B.. B.. B..
+E.. Ed4 De. D.. D.. D..
+E.. Et. D.. De. D.. D..
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
-person D Dan m
-person E Eli m
-silent V Vera f
-clue A is row 1
-clue A is in E
-clue B is in B
-clue B is row 4
-clue C is row 3
-clue C is beside f
-clue D is on t
-clue E is beside t
-extra E is col 6
-solution A=1:1:5 B=1:4:4 C=1:3:1 D=1:6:3 E=1:2:6 V=1:5:2
+person D Dana f
+person E Eva f
+silent V Vince m
+clue A is on t
+clue B is beside k
+clue B is row 3
+clue C is in E
+clue D is beside y
+clue E is in D
+clue E is col 5
+extra C is row 4
+extra D is row 1
+solution A=1:6:2 B=1:3:3 C=1:4:1 D=1:1:6 E=1:5:5 V=1:2:4
 ''',
   '''
 case cat-easy-084
@@ -8797,44 +8797,43 @@ extra C is row 5
 solution A=1:4:3 B=1:1:1 C=1:5:4 D=1:3:5 V=1:2:2
 ''',
   '''
-case book-cat-05-42
-title The Forgotten Kitten in the Hall
+case book-cat-05-44
+title The Forgotten Ball of Wool in the Hall
 setting school
-area A Library
-area B Gym
-area C Classroom
-area D Yard
-area E Hall
-kind o block bookcase
-kind m sit mat
+area A Yard
+area B Hall
+area C Library
+area D Gym
+area E Classroom
+kind n sit bench
+kind q block bookshelf
+kind v block volleyball net
+kind s block ball basket
 kind d block desk
 kind c sit chair
-kind e sit tree
-kind a block clothes rack
-kind q block bookshelf
-climb o d q
+climb q d
 grid School 6 6
-C.. Cc. Cd. D.. D.. De.
-A.. C.. D.. D.. D.. D..
-A.. Ao1 De. D.. D.. E..
-A.. Ao1 E.. Ea2 D.. E..
-A.. Bm. E.. Ea2 E.. E..
-B.. B.. E.. E.. E.. Eq.
-person A Anna f
-person B Ben m
-person C Cora f
-person D Dana f
-person E Eli m
+E.. Ed. Dv1 D.. Ds. D..
+E.. Ec. Dv1 D.. D.. D..
+D.. D.. Dv1 D.. A.. An.
+D.. D.. D.. D.. C.. C..
+B.. Cq. Cq. C.. C.. C..
+B.. Bq. B.. B.. Bq. B..
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eva f
 silent V Val m
-clue A is beside o
-clue B is beside q
-clue B is col 6
-clue C is in E
+clue A is beside n
+clue B is beside d
 clue C is col 3
-clue D is col 4
-clue D is beside e
-clue E is beside c
-solution A=1:4:1 B=1:5:6 C=1:6:3 D=1:3:4 E=1:2:2 V=1:1:5
+clue D is in D
+clue D is col 2
+clue E is in C
+clue E is col 6
+extra C is beside q
+solution A=1:3:5 B=1:1:1 C=1:6:3 D=1:4:2 E=1:5:6 V=1:2:4
 ''',
   '''
 case cat-easy-102
@@ -8956,43 +8955,44 @@ extra D is col 1
 solution A=1:3:3 B=1:6:6 C=1:2:2 D=1:1:1 E=1:4:5 V=1:5:4
 ''',
   '''
-case book-cat-05-43
-title The Forgotten Fish in the Yard
+case book-cat-05-42
+title The Forgotten Kitten in the Hall
 setting school
-area A Classroom
-area B Canteen
-area C Gym
-area D Library
-area E Yard
+area A Library
+area B Gym
+area C Classroom
+area D Yard
+area E Hall
+kind o block bookcase
+kind m sit mat
 kind d block desk
 kind c sit chair
-kind l block long table
-kind v block volleyball net
-kind q block bookshelf
 kind e sit tree
-climb d l q
+kind a block clothes rack
+kind q block bookshelf
+climb o d q
 grid School 6 6
-A.. A.. A.. C.. C.. B..
-A.. Ad. Ac. C.. C.. Bl1
-E.. E.. E.. Cv2 C.. Bl1
-Ee. E.. C.. Cv2 B.. Bc.
-Ee. E.. C.. Cv2 B.. B..
-E.. E.. D.. Dq. B.. B..
+C.. Cc. Cd. D.. D.. De.
+A.. C.. D.. D.. D.. D..
+A.. Ao1 De. D.. D.. E..
+A.. Ao1 E.. Ea2 D.. E..
+A.. Bm. E.. Ea2 E.. E..
+B.. B.. E.. E.. E.. Eq.
 person A Anna f
 person B Ben m
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eli m
-silent V Viola f
-clue A is beside c
-clue A is row 2
-clue B is on l
+silent V Val m
+clue A is beside o
+clue B is beside q
+clue B is col 6
 clue C is in E
-clue D is row 4
-clue D is in B
-clue E is on q
-extra C is row 5
-solution A=1:2:2 B=1:3:6 C=1:5:1 D=1:4:5 E=1:6:4 V=1:1:3
+clue C is col 3
+clue D is col 4
+clue D is beside e
+clue E is beside c
+solution A=1:4:1 B=1:5:6 C=1:6:3 D=1:3:4 E=1:2:2 V=1:1:5
 ''',
   '''
 case cat-easy-106
@@ -9115,45 +9115,43 @@ extra E is col 6
 solution A=1:5:4 B=1:6:2 C=1:2:5 D=1:4:1 E=1:1:6 V=1:3:3
 ''',
   '''
-case book-cat-05-45
-title The Forgotten Toy Bird in the Gym
+case book-cat-05-43
+title The Forgotten Fish in the Yard
 setting school
-area A Hall
-area B Classroom
-area C Library
-area D Gym
+area A Classroom
+area B Canteen
+area C Gym
+area D Library
 area E Yard
-kind q block bookshelf
-kind k block blackboard
 kind d block desk
 kind c sit chair
-kind o block bookcase
-kind m sit mat
-kind i block bin
-climb q d o
+kind l block long table
+kind v block volleyball net
+kind q block bookshelf
+kind e sit tree
+climb d l q
 grid School 6 6
-B.. E.. Ei. E.. Ei. D..
-B.. B.. E.. D.. D.. D..
-A.. B.. B.. Dm. D.. C..
-A.. B.. Bk1 Bk1 D.. C..
-A.. Bc. Bd. C.. C.. Co2
-Aq. B.. B.. B.. C.. Co2
+A.. A.. A.. C.. C.. B..
+A.. Ad. Ac. C.. C.. Bl1
+E.. E.. E.. Cv2 C.. Bl1
+Ee. E.. C.. Cv2 B.. Bc.
+Ee. E.. C.. Cv2 B.. B..
+E.. E.. D.. Dq. B.. B..
 person A Anna f
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dan m
-person E Eva f
-silent V Victor m
-clue A is in B
-clue B is beside k
-clue C is col 3
+person E Eli m
+silent V Viola f
+clue A is beside c
+clue A is row 2
+clue B is on l
 clue C is in E
-clue D is on m
-clue E is corner
-extra A is col 1
-extra B is beside c
-extra E is row 6
-solution A=1:1:1 B=1:4:2 C=1:2:3 D=1:3:4 E=1:6:6 V=1:5:5
+clue D is row 4
+clue D is in B
+clue E is on q
+extra C is row 5
+solution A=1:2:2 B=1:3:6 C=1:5:1 D=1:4:5 E=1:6:4 V=1:1:3
 ''',
   '''
 case cat-easy-110
@@ -9275,43 +9273,45 @@ extra D is col 3
 solution A=1:1:1 B=1:4:2 C=1:2:5 D=1:3:3 E=1:6:6 V=1:5:4
 ''',
   '''
-case book-cat-05-44
-title The Forgotten Ball of Wool in the Hall
+case book-cat-05-45
+title The Forgotten Toy Bird in the Gym
 setting school
-area A Yard
-area B Hall
+area A Hall
+area B Classroom
 area C Library
 area D Gym
-area E Classroom
-kind n sit bench
+area E Yard
 kind q block bookshelf
-kind v block volleyball net
-kind s block ball basket
+kind k block blackboard
 kind d block desk
 kind c sit chair
-climb q d
+kind o block bookcase
+kind m sit mat
+kind i block bin
+climb q d o
 grid School 6 6
-E.. Ed. Dv1 D.. Ds. D..
-E.. Ec. Dv1 D.. D.. D..
-D.. D.. Dv1 D.. A.. An.
-D.. D.. D.. D.. C.. C..
-B.. Cq. Cq. C.. C.. C..
-B.. Bq. B.. B.. Bq. B..
-person A Adam m
+B.. E.. Ei. E.. Ei. D..
+B.. B.. E.. D.. D.. D..
+A.. B.. B.. Dm. D.. C..
+A.. B.. Bk1 Bk1 D.. C..
+A.. Bc. Bd. C.. C.. Co2
+Aq. B.. B.. B.. C.. Co2
+person A Anna f
 person B Bea f
 person C Carl m
 person D Dan m
 person E Eva f
-silent V Val m
-clue A is beside n
-clue B is beside d
+silent V Victor m
+clue A is in B
+clue B is beside k
 clue C is col 3
-clue D is in D
-clue D is col 2
-clue E is in C
-clue E is col 6
-extra C is beside q
-solution A=1:3:5 B=1:1:1 C=1:6:3 D=1:4:2 E=1:5:6 V=1:2:4
+clue C is in E
+clue D is on m
+clue E is corner
+extra A is col 1
+extra B is beside c
+extra E is row 6
+solution A=1:1:1 B=1:4:2 C=1:2:3 D=1:3:4 E=1:6:6 V=1:5:5
 ''',
   '''
 case cat-easy-114
@@ -15855,46 +15855,45 @@ extra E is on s
 solution A=1:6:4 B=1:1:5 C=1:2:3 D=1:3:6 E=1:4:1 V=1:5:2
 ''',
   '''
-case book-cat-06-55
-title The Old Toy Bird in the Bow
+case book-cat-06-56
+title The Old Collar Bell in the Bridge
 setting ship
-area A Galley
-area B Hold
-area C Bridge
-area D Deck
+area A Deck
+area B Cabin
+area C Hold
+area D Bridge
 area E Bow
-kind e block corner counter
+kind k block crate
+kind b sit bed
 kind l sit barrel
+kind m block cargo net
 kind x block ship wheel
-kind p sit rope coil
-kind a block anchor winch
-climb e
+kind y sit deckchair
+climb k
 grid Ship 6 6
-A.. Ae1 C.. Cx. C.. C..
-A.. Ae1 Ae1 C.. C.. C..
-A.. A.. B.. B.. C.. C..
-A.. A.. B.. B.. Cx. D..
-Ea. B.. B.. Bl. Dp. D..
-E.. B.. B.. Bl. Dp. D..
-person A Adam m
-person B Bea f
+D.. E.. Bb1 Bb1 B.. B..
+Dx. Ey. B.. B.. B.. B..
+C.. E.. E.. E.. E.. Ey.
+C.. C.. C.. C.. C.. C..
+C.. Cl. C.. Cl. C.. C..
+A.. Ak. C.. Cm2 Cm2 Cm2
+person A Anna f
+person B Ben m
 person C Cora f
 person D Dan m
 person E Eva f
-silent V Viola f
-clue A dir D 1 -1
-clue A alone
-clue B offset E -3 *
-clue B is line col l
-clue C is in B
-clue D is not beside x
-clue D is line col p
-clue E is in E
-extra A is line col e
-extra B is areacorner
-extra C is col 3
-extra C only beside l
-solution A=1:4:2 B=1:3:4 C=1:5:3 D=1:2:5 E=1:6:1 V=1:1:6
+silent V Vanda f
+clue A is on y
+clue B offset A * -2
+clue B is beside m
+clue C dir D 0 -1
+clue D is areacorner
+clue E only on b
+extra B is line col b
+extra C is col 1
+extra C is in C
+extra D is in A
+solution A=1:3:6 B=1:5:4 C=1:4:1 D=1:6:2 E=1:1:3 V=1:2:5
 ''',
   '''
 case cat-normal-072
@@ -16066,59 +16065,46 @@ extra D only on g
 solution A=1:1:4 B=1:2:6 C=1:6:1 D=1:4:3 E=1:3:5 V=1:5:2
 ''',
   '''
-case book-cat-06-57
-title The Old Feather Toy in the Cabin
+case book-cat-06-55
+title The Old Toy Bird in the Bow
 setting ship
-area A Bow
+area A Galley
 area B Hold
 area C Bridge
-area D Cabin
-area E Deck
-area F Galley
-kind p sit rope coil
-kind k block crate
+area D Deck
+area E Bow
+kind e block corner counter
+kind l sit barrel
 kind x block ship wheel
-kind b sit bed
-kind n sit long bench
-kind y sit deckchair
-kind i block kitchen worktop
-climb k i
-grid Ship 7 7
-E.. Ey. E.. E.. C.. C.. C..
-E.. E.. E.. E.. E.. C.. C..
-Ek. E.. En2 Ek. A.. Cx. Bk.
-E.. E.. En2 Ey. A.. A.. B..
-D.. E.. En2 A.. Ap. Ap. B..
-D.. D.. F.. Fi3 F.. B.. B..
-Db1 Db1 D.. Fi3 F.. Bk. B..
-open Ship 3 7 W door
-open Ship 4 6 E door
-open Ship 6 2 N door
-open Ship 5 5 S door
-open Ship 7 6 W door
-open Ship 7 2 S window
+kind p sit rope coil
+kind a block anchor winch
+climb e
+grid Ship 6 6
+A.. Ae1 C.. Cx. C.. C..
+A.. Ae1 Ae1 C.. C.. C..
+A.. A.. B.. B.. C.. C..
+A.. A.. B.. B.. Cx. D..
+Ea. B.. B.. Bl. Dp. D..
+E.. B.. B.. Bl. Dp. D..
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dan m
 person E Eva f
-person F Finn m
-silent V Val m
-clue A is in A
-clue B offset E * -3
-clue B is beside y
-clue C is front door
-clue D is front window
-clue E dir A 1 0
-clue E is col 6
-clue F is line row k
-extra A is beside p
-extra A is areacorner
-extra B is line row y
-extra C is line col k
-extra E is line col p
-extra F is line row n
-solution A=1:5:4 B=1:1:3 C=1:4:7 D=1:7:2 E=1:6:6 F=1:3:5 V=1:2:1
+silent V Viola f
+clue A dir D 1 -1
+clue A alone
+clue B offset E -3 *
+clue B is line col l
+clue C is in B
+clue D is not beside x
+clue D is line col p
+clue E is in E
+extra A is line col e
+extra B is areacorner
+extra C is col 3
+extra C only beside l
+solution A=1:4:2 B=1:3:4 C=1:5:3 D=1:2:5 E=1:6:1 V=1:1:6
 ''',
   '''
 case cat-normal-077
@@ -16247,54 +16233,59 @@ extra E is col 4
 solution A=1:6:1 B=1:4:5 C=1:2:3 D=1:3:2 E=1:5:4 V=1:1:6
 ''',
   '''
-case book-cat-06-58
-title The Old Cat Treat Bag in the Galley
+case book-cat-06-57
+title The Old Feather Toy in the Cabin
 setting ship
-area A Deck
-area B Bow
-area C Galley
-area D Bridge
-area E Hold
-area F Cabin
-kind l sit barrel
-kind n sit long bench
-kind i block kitchen worktop
-kind x block ship wheel
+area A Bow
+area B Hold
+area C Bridge
+area D Cabin
+area E Deck
+area F Galley
+kind p sit rope coil
 kind k block crate
+kind x block ship wheel
 kind b sit bed
-kind r sit rug
-climb i k
+kind n sit long bench
+kind y sit deckchair
+kind i block kitchen worktop
+climb k i
 grid Ship 7 7
-F.. F.. F.. F.. E.. E.. E..
-F.. Fr. Dx. D.. Ek. E.. Ek.
-F.. Fb3 A.. D.. B.. B.. B..
-F.. Fb3 Al. A.. Bn1 Bn1 Bn1
-F.. A.. A.. Al. A.. B.. B..
-C.. C.. C.. Ci2 Ci2 B.. B..
-C.. C.. C.. C.. C.. B.. B..
-open Ship 2 3 W door
-open Ship 2 4 E door
-open Ship 3 7 N door
-open Ship 6 6 W door
-person A Anna f
-person B Bea f
+E.. Ey. E.. E.. C.. C.. C..
+E.. E.. E.. E.. E.. C.. C..
+Ek. E.. En2 Ek. A.. Cx. Bk.
+E.. E.. En2 Ey. A.. A.. B..
+D.. E.. En2 A.. Ap. Ap. B..
+D.. D.. F.. Fi3 F.. B.. B..
+Db1 Db1 D.. Fi3 F.. Bk. B..
+open Ship 3 7 W door
+open Ship 4 6 E door
+open Ship 6 2 N door
+open Ship 5 5 S door
+open Ship 7 6 W door
+open Ship 7 2 S window
+person A Adam m
+person B Ben m
 person C Cora f
 person D Dan m
 person E Eva f
 person F Finn m
-silent V Vicky f
-clue A is on b
-clue B only beside i
-clue C offset E * 2
-clue C is line row x
-clue D only beside n
-clue E is on l
-clue F is front door
-extra B is line col i
-extra C is on k
-extra D is border
-extra F is in B
-solution A=1:3:2 B=1:7:4 C=1:2:5 D=1:5:7 E=1:4:3 F=1:6:6 V=1:1:1
+silent V Val m
+clue A is in A
+clue B offset E * -3
+clue B is beside y
+clue C is front door
+clue D is front window
+clue E dir A 1 0
+clue E is col 6
+clue F is line row k
+extra A is beside p
+extra A is areacorner
+extra B is line row y
+extra C is line col k
+extra E is line col p
+extra F is line row n
+solution A=1:5:4 B=1:1:3 C=1:4:7 D=1:7:2 E=1:6:6 F=1:3:5 V=1:2:1
 ''',
   '''
 case cat-normal-081
@@ -16468,45 +16459,54 @@ extra C is in A
 solution A=1:2:3 B=1:5:2 C=1:4:5 D=1:3:6 E=1:6:4 V=1:1:1
 ''',
   '''
-case book-cat-06-56
-title The Old Collar Bell in the Bridge
+case book-cat-06-58
+title The Old Cat Treat Bag in the Galley
 setting ship
 area A Deck
-area B Cabin
-area C Hold
+area B Bow
+area C Galley
 area D Bridge
-area E Bow
+area E Hold
+area F Cabin
+kind l sit barrel
+kind n sit long bench
+kind i block kitchen worktop
+kind x block ship wheel
 kind k block crate
 kind b sit bed
-kind l sit barrel
-kind m block cargo net
-kind x block ship wheel
-kind y sit deckchair
-climb k
-grid Ship 6 6
-D.. E.. Bb1 Bb1 B.. B..
-Dx. Ey. B.. B.. B.. B..
-C.. E.. E.. E.. E.. Ey.
-C.. C.. C.. C.. C.. C..
-C.. Cl. C.. Cl. C.. C..
-A.. Ak. C.. Cm2 Cm2 Cm2
+kind r sit rug
+climb i k
+grid Ship 7 7
+F.. F.. F.. F.. E.. E.. E..
+F.. Fr. Dx. D.. Ek. E.. Ek.
+F.. Fb3 A.. D.. B.. B.. B..
+F.. Fb3 Al. A.. Bn1 Bn1 Bn1
+F.. A.. A.. Al. A.. B.. B..
+C.. C.. C.. Ci2 Ci2 B.. B..
+C.. C.. C.. C.. C.. B.. B..
+open Ship 2 3 W door
+open Ship 2 4 E door
+open Ship 3 7 N door
+open Ship 6 6 W door
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dan m
 person E Eva f
-silent V Vanda f
-clue A is on y
-clue B offset A * -2
-clue B is beside m
-clue C dir D 0 -1
-clue D is areacorner
-clue E only on b
-extra B is line col b
-extra C is col 1
-extra C is in C
-extra D is in A
-solution A=1:3:6 B=1:5:4 C=1:4:1 D=1:6:2 E=1:1:3 V=1:2:5
+person F Finn m
+silent V Vicky f
+clue A is on b
+clue B only beside i
+clue C offset E * 2
+clue C is line row x
+clue D only beside n
+clue E is on l
+clue F is front door
+extra B is line col i
+extra C is on k
+extra D is border
+extra F is in B
+solution A=1:3:2 B=1:7:4 C=1:2:5 D=1:5:7 E=1:4:3 F=1:6:6 V=1:1:1
 ''',
   '''
 case cat-normal-086

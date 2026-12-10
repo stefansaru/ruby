@@ -184,6 +184,46 @@ solution T=1:3:1 D=1:2:3 P=1:1:2 N=1:5:5 ?=1:4:4
   ),
   FrozenBookCase(
     number: 6,
+    id: 'book-christmas-01-06',
+    tier: 'easy',
+    size: '5x5',
+    sha256: 'a7b1a889430738dc552606e62f34a77b8cd6b0e8ee2d69cdd4df87a880925da5',
+    text: '''
+case book-christmas-01-06
+title The Missing Snow Globe in the Porch
+setting cabin
+lost snow_globe
+area A Bedroom
+area B Pantry
+area C Hall
+area D Porch
+kind b sit bed
+kind k block barrel
+kind 8 block bookshelf
+kind h block bookcase
+kind n block snow pile
+grid Cabin 5 5
+Ch2 Dn. D.. C.. C8.
+Ch2 C.. C.. C.. C..
+C.. C.. C.. Ab1 Bk.
+A.. A.. A.. Ab1 B..
+A.. A.. A.. A.. A..
+person S Santa m
+person P Pebble f
+person T Tinsel m
+person G Ginger m
+silent ? Snow_globe m
+clue S is in C
+clue P is beside 8
+clue P is row 2
+clue T is beside h
+clue G is beside b
+extra S is col 4
+solution S=1:1:4 P=1:2:5 T=1:3:1 G=1:4:3 ?=1:5:2
+''',
+  ),
+  FrozenBookCase(
+    number: 7,
     id: 'book-christmas-01-07',
     tier: 'easy',
     size: '6x6',
@@ -231,47 +271,55 @@ solution D=1:1:5 T=1:4:3 V=1:2:1 B=1:3:6 P=1:6:4 ?=1:5:2
 ''',
   ),
   FrozenBookCase(
-    number: 7,
-    id: 'book-christmas-01-06',
+    number: 8,
+    id: 'book-christmas-01-08',
     tier: 'easy',
-    size: '5x5',
-    sha256: 'a7b1a889430738dc552606e62f34a77b8cd6b0e8ee2d69cdd4df87a880925da5',
+    size: '6x6',
+    sha256: '6bbb6a8d59cb8ae636ef9f11f8cb0fc2687fe12335c8712fe8cf43ef66f645bf',
     text: '''
-case book-christmas-01-06
-title The Missing Snow Globe in the Porch
+case book-christmas-01-08
+title The Missing Wreath in the Bedroom
 setting cabin
-lost snow_globe
-area A Bedroom
-area B Pantry
-area C Hall
-area D Porch
-kind b sit bed
-kind k block barrel
-kind 8 block bookshelf
-kind h block bookcase
+lost wreath
+area A Pantry
+area B Porch
+area C Snowy Yard
+area D Parlour
+area E Bedroom
+kind e block crate
+kind 5 sit corner bench
 kind n block snow pile
-grid Cabin 5 5
-Ch2 Dn. D.. C.. C8.
-Ch2 C.. C.. C.. C..
-C.. C.. C.. Ab1 Bk.
-A.. A.. A.. Ab1 B..
-A.. A.. A.. A.. A..
+kind g sit sleigh
+kind 6 block pine tree
+kind i sit sofa
+kind r sit rug
+kind b sit bed
+grid Cabin 6 6
+C.. C.. A.. Ae. B.. B..
+C.. C.. B.. B.. B.. B..
+C6. C.. Bn. B51 Bn. B..
+C.. Cg2 B.. B51 B51 B..
+C.. Cg2 E.. E.. Di3 Di3
+C.. C.. Eb4 Eb4 D.. Dr.
+person C Comet m
 person S Santa m
-person P Pebble f
-person T Tinsel m
-person G Ginger m
-silent ? Snow_globe m
-clue S is in C
-clue P is beside 8
-clue P is row 2
-clue T is beside h
-clue G is beside b
-extra S is col 4
-solution S=1:1:4 P=1:2:5 T=1:3:1 G=1:4:3 ?=1:5:2
+person N Noel m
+person D Dasher m
+person J Juniper f
+silent ? Wreath m
+barred animals CD A D E off 5 g i b
+clue C is row 4
+clue S is on i
+clue N is beside e
+clue D is beside 5
+clue J is beside i
+clue J is corner
+extra C is in C
+solution C=1:4:1 S=1:5:5 N=1:1:3 D=1:2:4 J=1:6:6 ?=1:3:2
 ''',
   ),
   FrozenBookCase(
-    number: 8,
+    number: 9,
     id: 'book-christmas-01-09',
     tier: 'normal',
     size: '6x6',
@@ -321,7 +369,7 @@ solution V=1:2:4 F=1:1:5 M=1:3:3 D=1:4:6 J=1:5:2 ?=1:6:1
 ''',
   ),
   FrozenBookCase(
-    number: 9,
+    number: 10,
     id: 'book-christmas-01-10',
     tier: 'normal',
     size: '6x6',
@@ -364,54 +412,6 @@ clue J is beside 4
 extra G only on v
 extra J is line col 4
 solution G=1:3:5 S=1:2:4 N=1:4:6 T=1:6:1 J=1:5:2 ?=1:1:3
-''',
-  ),
-  FrozenBookCase(
-    number: 10,
-    id: 'book-christmas-01-08',
-    tier: 'easy',
-    size: '6x6',
-    sha256: '6bbb6a8d59cb8ae636ef9f11f8cb0fc2687fe12335c8712fe8cf43ef66f645bf',
-    text: '''
-case book-christmas-01-08
-title The Missing Wreath in the Bedroom
-setting cabin
-lost wreath
-area A Pantry
-area B Porch
-area C Snowy Yard
-area D Parlour
-area E Bedroom
-kind e block crate
-kind 5 sit corner bench
-kind n block snow pile
-kind g sit sleigh
-kind 6 block pine tree
-kind i sit sofa
-kind r sit rug
-kind b sit bed
-grid Cabin 6 6
-C.. C.. A.. Ae. B.. B..
-C.. C.. B.. B.. B.. B..
-C6. C.. Bn. B51 Bn. B..
-C.. Cg2 B.. B51 B51 B..
-C.. Cg2 E.. E.. Di3 Di3
-C.. C.. Eb4 Eb4 D.. Dr.
-person C Comet m
-person S Santa m
-person N Noel m
-person D Dasher m
-person J Juniper f
-silent ? Wreath m
-barred animals CD A D E off 5 g i b
-clue C is row 4
-clue S is on i
-clue N is beside e
-clue D is beside 5
-clue J is beside i
-clue J is corner
-extra C is in C
-solution C=1:4:1 S=1:5:5 N=1:1:3 D=1:2:4 J=1:6:6 ?=1:3:2
 ''',
   ),
   FrozenBookCase(
@@ -525,46 +525,6 @@ solution G=1:3:2 M=1:1:3 D=1:2:1 S=1:5:5 ?=1:4:4
   ),
   FrozenBookCase(
     number: 14,
-    id: 'book-christmas-02-15',
-    tier: 'easy',
-    size: '5x5',
-    sha256: '1474856683efb65886484430d0b9c85a0bf6b34b318683d870238f57227455f3',
-    text: '''
-case book-christmas-02-15
-title The Lost Candy Cane in the Store Room
-setting workshop
-lost candy_cane
-area A Store Room
-area B Wrapping Room
-area C Break Room
-area D Paint Room
-kind k block sack
-kind 6 block wrapping table
-kind e sit sofa
-kind r sit rug
-kind j block paint pot
-grid Workshop 5 5
-C.. Cr. Ce2 A.. Ak.
-C.. C.. Ce2 Ak. A..
-Dj. B.. B.. A.. A..
-D.. B.. B.. B.. B..
-Dj. D.. D.. B61 B61
-person P Pebble f
-person G Ginger m
-person M Mrs_Claus f
-person N Noel m
-silent ? Candy_cane m
-clue P is col 1
-clue G is on e
-clue M is in A
-clue N is beside k
-clue N is col 5
-extra M is col 4
-solution P=1:4:1 G=1:1:3 M=1:3:4 N=1:2:5 ?=1:5:2
-''',
-  ),
-  FrozenBookCase(
-    number: 15,
     id: 'book-christmas-02-14',
     tier: 'easy',
     size: '5x5',
@@ -602,6 +562,46 @@ clue T is beside c
 clue C is beside q
 extra V is col 4
 solution V=1:1:4 N=1:5:3 T=1:2:1 C=1:3:5 ?=1:4:2
+''',
+  ),
+  FrozenBookCase(
+    number: 15,
+    id: 'book-christmas-02-15',
+    tier: 'easy',
+    size: '5x5',
+    sha256: '1474856683efb65886484430d0b9c85a0bf6b34b318683d870238f57227455f3',
+    text: '''
+case book-christmas-02-15
+title The Lost Candy Cane in the Store Room
+setting workshop
+lost candy_cane
+area A Store Room
+area B Wrapping Room
+area C Break Room
+area D Paint Room
+kind k block sack
+kind 6 block wrapping table
+kind e sit sofa
+kind r sit rug
+kind j block paint pot
+grid Workshop 5 5
+C.. Cr. Ce2 A.. Ak.
+C.. C.. Ce2 Ak. A..
+Dj. B.. B.. A.. A..
+D.. B.. B.. B.. B..
+Dj. D.. D.. B61 B61
+person P Pebble f
+person G Ginger m
+person M Mrs_Claus f
+person N Noel m
+silent ? Candy_cane m
+clue P is col 1
+clue G is on e
+clue M is in A
+clue N is beside k
+clue N is col 5
+extra M is col 4
+solution P=1:4:1 G=1:1:3 M=1:3:4 N=1:2:5 ?=1:5:2
 ''',
   ),
   FrozenBookCase(
@@ -700,6 +700,50 @@ solution T=1:6:2 N=1:5:1 C=1:3:6 P=1:2:5 G=1:4:3 ?=1:1:4
   ),
   FrozenBookCase(
     number: 18,
+    id: 'book-christmas-02-18',
+    tier: 'easy',
+    size: '6x6',
+    sha256: '7c8f4b1e8f17e21602eba848b9d9767f202f1cdd8a63da2d920975cb94991569',
+    text: '''
+case book-christmas-02-18
+title The Lost Wreath in the Toy Bench
+setting workshop
+lost wreath
+area A Store Room
+area B Mail Room
+area C Wrapping Room
+area D Paint Room
+area E Toy Bench
+kind s block shelf
+kind 2 block postbox
+kind 6 block wrapping table
+kind r sit rug
+kind j block paint pot
+kind w block workbench
+grid Workshop 6 6
+A.. A.. As. B.. B.. C..
+A.. B2. B.. B.. B.. C..
+E.. E.. E.. C.. C61 C..
+E.. E.. Ew. C.. C61 Dj.
+C.. C.. C.. C.. Cr. D..
+C.. C.. C.. C62 C62 D..
+person G Ginger m
+person N Noel m
+person S Santa m
+person M Mrs_Claus f
+person J Juniper f
+silent ? Wreath m
+clue G is beside w
+clue N is in D
+clue S is on r
+clue M is beside 2
+clue J is corner
+extra J is col 1
+solution G=1:4:2 N=1:6:6 S=1:5:5 M=1:2:3 J=1:1:1 ?=1:3:4
+''',
+  ),
+  FrozenBookCase(
+    number: 19,
     id: 'book-christmas-02-19',
     tier: 'normal',
     size: '6x6',
@@ -747,7 +791,7 @@ solution G=1:1:5 C=1:3:1 T=1:2:4 N=1:5:3 P=1:6:2 ?=1:4:6
 ''',
   ),
   FrozenBookCase(
-    number: 19,
+    number: 20,
     id: 'book-christmas-02-20',
     tier: 'normal',
     size: '6x6',
@@ -794,50 +838,6 @@ extra N is in E
 extra N is row 5
 extra M is line col l
 solution N=1:5:1 J=1:6:6 T=1:3:5 M=1:1:4 P=1:4:2 ?=1:2:3
-''',
-  ),
-  FrozenBookCase(
-    number: 20,
-    id: 'book-christmas-02-18',
-    tier: 'easy',
-    size: '6x6',
-    sha256: '7c8f4b1e8f17e21602eba848b9d9767f202f1cdd8a63da2d920975cb94991569',
-    text: '''
-case book-christmas-02-18
-title The Lost Wreath in the Toy Bench
-setting workshop
-lost wreath
-area A Store Room
-area B Mail Room
-area C Wrapping Room
-area D Paint Room
-area E Toy Bench
-kind s block shelf
-kind 2 block postbox
-kind 6 block wrapping table
-kind r sit rug
-kind j block paint pot
-kind w block workbench
-grid Workshop 6 6
-A.. A.. As. B.. B.. C..
-A.. B2. B.. B.. B.. C..
-E.. E.. E.. C.. C61 C..
-E.. E.. Ew. C.. C61 Dj.
-C.. C.. C.. C.. Cr. D..
-C.. C.. C.. C62 C62 D..
-person G Ginger m
-person N Noel m
-person S Santa m
-person M Mrs_Claus f
-person J Juniper f
-silent ? Wreath m
-clue G is beside w
-clue N is in D
-clue S is on r
-clue M is beside 2
-clue J is corner
-extra J is col 1
-solution G=1:4:2 N=1:6:6 S=1:5:5 M=1:2:3 J=1:1:1 ?=1:3:4
 ''',
   ),
   FrozenBookCase(
@@ -1110,6 +1110,59 @@ solution F=1:3:4 N=1:6:3 G=1:5:5 S=1:4:2 T=1:1:1 ?=1:2:6
   ),
   FrozenBookCase(
     number: 27,
+    id: 'book-christmas-03-27',
+    tier: 'normal',
+    size: '6x6',
+    sha256: '8746cdd36ca6c62cb5ea2c5a9762fb45ece07a98f1eca91e6434144615364ee1',
+    text: '''
+case book-christmas-03-27
+title The Hidden Stocking in the Stalls
+setting stable
+lost stocking
+area A Stalls
+area B Tack Room
+area C Frozen Pond
+area D Hay Loft
+area E Sleigh Shed
+kind t block trough
+kind q block crate
+kind 0 block saddle rack
+kind i block ice hole
+kind h sit hay bale
+kind g sit sleigh
+kind k block sack
+grid Stable 6 6
+Ci. C.. C.. C.. D.. D..
+E.. E.. E.. E.. D.. D..
+E.. Eg2 Eg2 E.. E.. Dh.
+A.. A.. A.. Aq. Ek. D..
+A.. A.. A.. B.. B0. B..
+At1 At1 A.. B.. B.. B0.
+open Stable 1 4 E door
+open Stable 4 4 S door
+open Stable 5 6 N door
+person N Noel m
+person P Pebble f
+person C Comet m
+person V Vixen f
+person F Frosty m
+silent ? Stocking m
+barred animals CV off g
+barred outdoors F A B D E off g
+clue N is not in A
+clue P is col 2
+clue C is front door
+clue V is on h
+clue F dir N 0 1
+extra N is col 1
+extra P is in A
+extra C is line row 0
+extra F is line col g
+solution N=1:2:1 P=1:4:2 C=1:5:4 V=1:3:6 F=1:1:3 ?=1:6:5
+''',
+  ),
+  FrozenBookCase(
+    number: 28,
     id: 'book-christmas-03-28',
     tier: 'normal',
     size: '6x6',
@@ -1159,7 +1212,7 @@ solution D=1:3:6 J=1:1:5 T=1:4:3 V=1:5:4 C=1:6:1 ?=1:2:2
 ''',
   ),
   FrozenBookCase(
-    number: 28,
+    number: 29,
     id: 'book-christmas-03-29',
     tier: 'normal',
     size: '7x7',
@@ -1215,7 +1268,7 @@ solution F=1:6:6 B=1:4:7 S=1:7:4 P=1:3:2 J=1:5:1 N=1:2:5 ?=1:1:3
 ''',
   ),
   FrozenBookCase(
-    number: 29,
+    number: 30,
     id: 'book-christmas-03-30',
     tier: 'normal',
     size: '7x7',
@@ -1276,60 +1329,53 @@ solution F=1:6:4 N=1:5:1 C=1:1:5 D=1:4:7 J=1:2:6 S=1:3:3 ?=1:7:2
 ''',
   ),
   FrozenBookCase(
-    number: 30,
-    id: 'book-christmas-03-27',
-    tier: 'normal',
+    number: 31,
+    id: 'book-christmas-04-36',
+    tier: 'easy',
     size: '6x6',
-    sha256: '8746cdd36ca6c62cb5ea2c5a9762fb45ece07a98f1eca91e6434144615364ee1',
+    sha256: '1b789a203947f0c70e34a09b7947e6f67f5436aee05ce0b67038bbd41a4048d7',
     text: '''
-case book-christmas-03-27
-title The Hidden Stocking in the Stalls
-setting stable
-lost stocking
-area A Stalls
-area B Tack Room
-area C Frozen Pond
-area D Hay Loft
-area E Sleigh Shed
-kind t block trough
-kind q block crate
-kind 0 block saddle rack
-kind i block ice hole
-kind h sit hay bale
-kind g sit sleigh
-kind k block sack
-grid Stable 6 6
-Ci. C.. C.. C.. D.. D..
-E.. E.. E.. E.. D.. D..
-E.. Eg2 Eg2 E.. E.. Dh.
-A.. A.. A.. Aq. Ek. D..
-A.. A.. A.. B.. B0. B..
-At1 At1 A.. B.. B.. B0.
-open Stable 1 4 E door
-open Stable 4 4 S door
-open Stable 5 6 N door
+case book-christmas-04-36
+title The Secret Snow Globe in the Bakery
+setting village
+lost snow_globe
+area A Post Office
+area B Snowy Lane
+area C Inn
+area D Ice Rink
+area E Bakery
+kind e block postbox
+kind 5 block service counter
+kind n block snow pile
+kind h block long table
+kind 9 block ice sculpture
+kind u block counter
+grid Village 6 6
+B.. C.. Ch2 B.. B.. E..
+B.. C.. Ch2 B.. E.. Eu4
+B.. B.. B.. Bn. B.. Eu4
+D.. D.. B.. Ae. B.. Bn.
+D93 D.. A.. A.. A.. A..
+D93 A51 A51 A.. A.. A..
 person N Noel m
-person P Pebble f
-person C Comet m
-person V Vixen f
-person F Frosty m
-silent ? Stocking m
-barred animals CV off g
-barred outdoors F A B D E off g
-clue N is not in A
-clue P is col 2
-clue C is front door
-clue V is on h
-clue F dir N 0 1
-extra N is col 1
-extra P is in A
-extra C is line row 0
-extra F is line col g
-solution N=1:2:1 P=1:4:2 C=1:5:4 V=1:3:6 F=1:1:3 ?=1:6:5
+person D Dasher m
+person S Santa m
+person G Ginger m
+person J Juniper f
+silent ? Snow_globe m
+barred animals D A C E
+clue N is row 1
+clue N is beside u
+clue D is col 3
+clue S is beside e
+clue G is beside h
+clue J is in D
+extra J is beside 9
+solution N=1:1:6 D=1:3:3 S=1:5:4 G=1:2:2 J=1:4:1 ?=1:6:5
 ''',
   ),
   FrozenBookCase(
-    number: 31,
+    number: 32,
     id: 'book-christmas-04-31',
     tier: 'easy',
     size: '6x6',
@@ -1377,7 +1423,7 @@ solution P=1:6:2 B=1:5:5 C=1:2:6 N=1:1:3 F=1:4:1 ?=1:3:4
 ''',
   ),
   FrozenBookCase(
-    number: 32,
+    number: 33,
     id: 'book-christmas-04-32',
     tier: 'easy',
     size: '6x6',
@@ -1423,7 +1469,7 @@ solution B=1:2:1 P=1:4:6 G=1:5:4 F=1:6:3 N=1:1:2 ?=1:3:5
 ''',
   ),
   FrozenBookCase(
-    number: 33,
+    number: 34,
     id: 'book-christmas-04-33',
     tier: 'easy',
     size: '6x6',
@@ -1470,7 +1516,7 @@ solution S=1:5:4 G=1:3:1 B=1:2:5 N=1:6:3 T=1:1:6 ?=1:4:2
 ''',
   ),
   FrozenBookCase(
-    number: 34,
+    number: 35,
     id: 'book-christmas-04-34',
     tier: 'easy',
     size: '6x6',
@@ -1519,7 +1565,7 @@ solution P=1:2:2 J=1:3:5 B=1:6:6 S=1:1:3 C=1:5:1 ?=1:4:4
 ''',
   ),
   FrozenBookCase(
-    number: 35,
+    number: 36,
     id: 'book-christmas-04-35',
     tier: 'easy',
     size: '6x6',
@@ -1568,7 +1614,7 @@ solution P=1:2:2 G=1:3:4 V=1:6:5 T=1:4:1 J=1:5:3 ?=1:1:6
 ''',
   ),
   FrozenBookCase(
-    number: 36,
+    number: 37,
     id: 'book-christmas-04-37',
     tier: 'normal',
     size: '6x6',
@@ -1625,7 +1671,7 @@ solution P=1:5:2 N=1:2:1 T=1:1:5 F=1:4:4 B=1:3:3 ?=1:6:6
 ''',
   ),
   FrozenBookCase(
-    number: 37,
+    number: 38,
     id: 'book-christmas-04-38',
     tier: 'normal',
     size: '6x6',
@@ -1679,7 +1725,7 @@ solution C=1:4:5 T=1:1:2 F=1:5:1 S=1:3:6 N=1:6:3 ?=1:2:4
 ''',
   ),
   FrozenBookCase(
-    number: 38,
+    number: 39,
     id: 'book-christmas-04-39',
     tier: 'normal',
     size: '7x7',
@@ -1737,7 +1783,7 @@ solution M=1:7:2 V=1:2:7 F=1:6:5 B=1:4:6 G=1:3:1 P=1:1:3 ?=1:5:4
 ''',
   ),
   FrozenBookCase(
-    number: 39,
+    number: 40,
     id: 'book-christmas-04-40',
     tier: 'hard',
     size: '7x7',
@@ -1793,52 +1839,6 @@ extra G is in A|C
 extra G is in A|B
 extra T is line row a
 solution F=1:2:3 C=1:3:2 J=1:6:4 G=1:5:1 V=1:7:7 T=1:1:5 ?=1:4:6
-''',
-  ),
-  FrozenBookCase(
-    number: 40,
-    id: 'book-christmas-04-36',
-    tier: 'easy',
-    size: '6x6',
-    sha256: '1b789a203947f0c70e34a09b7947e6f67f5436aee05ce0b67038bbd41a4048d7',
-    text: '''
-case book-christmas-04-36
-title The Secret Snow Globe in the Bakery
-setting village
-lost snow_globe
-area A Post Office
-area B Snowy Lane
-area C Inn
-area D Ice Rink
-area E Bakery
-kind e block postbox
-kind 5 block service counter
-kind n block snow pile
-kind h block long table
-kind 9 block ice sculpture
-kind u block counter
-grid Village 6 6
-B.. C.. Ch2 B.. B.. E..
-B.. C.. Ch2 B.. E.. Eu4
-B.. B.. B.. Bn. B.. Eu4
-D.. D.. B.. Ae. B.. Bn.
-D93 D.. A.. A.. A.. A..
-D93 A51 A51 A.. A.. A..
-person N Noel m
-person D Dasher m
-person S Santa m
-person G Ginger m
-person J Juniper f
-silent ? Snow_globe m
-barred animals D A C E
-clue N is row 1
-clue N is beside u
-clue D is col 3
-clue S is beside e
-clue G is beside h
-clue J is in D
-extra J is beside 9
-solution N=1:1:6 D=1:3:3 S=1:5:4 G=1:2:2 J=1:4:1 ?=1:6:5
 ''',
   ),
   FrozenBookCase(

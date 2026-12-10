@@ -5696,45 +5696,37 @@ extra P is col 3
 solution S=1:2:2 P=1:5:3 T=1:3:1 J=1:4:4 ?=1:1:5
 ''',
   '''
-case book-christmas-01-07
-title The Missing Stocking in the Snowy Yard
+case book-christmas-01-06
+title The Missing Snow Globe in the Porch
 setting cabin
-lost stocking
+lost snow_globe
 area A Bedroom
-area B Snowy Yard
+area B Pantry
 area C Hall
-area D Parlour
-area E Porch
+area D Porch
 kind b sit bed
-kind 6 block pine tree
+kind k block barrel
+kind 8 block bookshelf
+kind h block bookcase
 kind n block snow pile
-kind r sit rug
-kind f block fireplace
-kind i sit sofa
-kind a sit armchair
-kind c sit chair
-grid Cabin 6 6
-Bn. B6. B.. B.. E.. Ec.
-B.. B.. B.. B6. E.. E..
-C.. B.. B.. Ab1 Ab1 E..
-C.. C.. C.. A.. A.. E..
-Cr. D.. Di2 D.. D.. D..
-D.. D.. Di2 Da. D.. Df.
-person D Dasher m
-person T Tinsel m
-person V Vixen f
-person B Blitzen m
+grid Cabin 5 5
+Ch2 Dn. D.. C.. C8.
+Ch2 C.. C.. C.. C..
+C.. C.. C.. Ab1 Bk.
+A.. A.. A.. Ab1 B..
+A.. A.. A.. A.. A..
+person S Santa m
 person P Pebble f
-silent ? Stocking m
-barred animals DVB A C D off b i a c
-clue D is beside c
-clue T is in C
-clue T is col 3
-clue V is col 1
-clue B is in E
-clue P is on a
-extra B is col 6
-solution D=1:1:5 T=1:4:3 V=1:2:1 B=1:3:6 P=1:6:4 ?=1:5:2
+person T Tinsel m
+person G Ginger m
+silent ? Snow_globe m
+clue S is in C
+clue P is beside 8
+clue P is row 2
+clue T is beside h
+clue G is beside b
+extra S is col 4
+solution S=1:1:4 P=1:2:5 T=1:3:1 G=1:4:3 ?=1:5:2
 ''',
   '''
 case christmas-easy-008
@@ -5834,37 +5826,45 @@ extra D is beside p
 solution C=1:4:5 T=1:2:1 P=1:1:4 D=1:5:2 ?=1:3:3
 ''',
   '''
-case book-christmas-01-06
-title The Missing Snow Globe in the Porch
+case book-christmas-01-07
+title The Missing Stocking in the Snowy Yard
 setting cabin
-lost snow_globe
+lost stocking
 area A Bedroom
-area B Pantry
+area B Snowy Yard
 area C Hall
-area D Porch
+area D Parlour
+area E Porch
 kind b sit bed
-kind k block barrel
-kind 8 block bookshelf
-kind h block bookcase
+kind 6 block pine tree
 kind n block snow pile
-grid Cabin 5 5
-Ch2 Dn. D.. C.. C8.
-Ch2 C.. C.. C.. C..
-C.. C.. C.. Ab1 Bk.
-A.. A.. A.. Ab1 B..
-A.. A.. A.. A.. A..
-person S Santa m
-person P Pebble f
+kind r sit rug
+kind f block fireplace
+kind i sit sofa
+kind a sit armchair
+kind c sit chair
+grid Cabin 6 6
+Bn. B6. B.. B.. E.. Ec.
+B.. B.. B.. B6. E.. E..
+C.. B.. B.. Ab1 Ab1 E..
+C.. C.. C.. A.. A.. E..
+Cr. D.. Di2 D.. D.. D..
+D.. D.. Di2 Da. D.. Df.
+person D Dasher m
 person T Tinsel m
-person G Ginger m
-silent ? Snow_globe m
-clue S is in C
-clue P is beside 8
-clue P is row 2
-clue T is beside h
-clue G is beside b
-extra S is col 4
-solution S=1:1:4 P=1:2:5 T=1:3:1 G=1:4:3 ?=1:5:2
+person V Vixen f
+person B Blitzen m
+person P Pebble f
+silent ? Stocking m
+barred animals DVB A C D off b i a c
+clue D is beside c
+clue T is in C
+clue T is col 3
+clue V is col 1
+clue B is in E
+clue P is on a
+extra B is col 6
+solution D=1:1:5 T=1:4:3 V=1:2:1 B=1:3:6 P=1:6:4 ?=1:5:2
 ''',
   '''
 case christmas-easy-012
@@ -6283,37 +6283,38 @@ extra V is col 3
 solution D=1:2:2 F=1:1:1 V=1:4:3 G=1:3:4 ?=1:5:5
 ''',
   '''
-case book-christmas-02-15
-title The Lost Candy Cane in the Store Room
+case book-christmas-02-14
+title The Lost Mitten in the Loading Bay
 setting workshop
-lost candy_cane
-area A Store Room
-area B Wrapping Room
-area C Break Room
-area D Paint Room
-kind k block sack
+lost mitten
+area A Loading Bay
+area B Toy Bench
+area C Mail Room
+area D Wrapping Room
+kind q block crate
+kind w block workbench
+kind 2 block postbox
+kind c sit chair
 kind 6 block wrapping table
-kind e sit sofa
-kind r sit rug
-kind j block paint pot
 grid Workshop 5 5
-C.. Cr. Ce2 A.. Ak.
-C.. C.. Ce2 Ak. A..
-Dj. B.. B.. A.. A..
-D.. B.. B.. B.. B..
-Dj. D.. D.. B61 B61
-person P Pebble f
-person G Ginger m
-person M Mrs_Claus f
+Bw. B.. B.. A.. A..
+C.. Cc. C.. C2. A..
+Cc. C.. C.. A.. A..
+C.. C.. C.. D.. Aq.
+C.. C.. D.. D61 D61
+person V Vixen f
 person N Noel m
-silent ? Candy_cane m
-clue P is col 1
-clue G is on e
-clue M is in A
-clue N is beside k
-clue N is col 5
-extra M is col 4
-solution P=1:4:1 G=1:1:3 M=1:3:4 N=1:2:5 ?=1:5:2
+person T Tinsel m
+person C Comet m
+silent ? Mitten m
+barred animals VC B C D off c
+clue V is in A
+clue N is beside 6
+clue T is row 2
+clue T is beside c
+clue C is beside q
+extra V is col 4
+solution V=1:1:4 N=1:5:3 T=1:2:1 C=1:3:5 ?=1:4:2
 ''',
   '''
 case christmas-easy-025
@@ -6415,38 +6416,37 @@ extra J is row 5
 solution J=1:5:3 P=1:4:5 D=1:1:2 C=1:2:1 ?=1:3:4
 ''',
   '''
-case book-christmas-02-14
-title The Lost Mitten in the Loading Bay
+case book-christmas-02-15
+title The Lost Candy Cane in the Store Room
 setting workshop
-lost mitten
-area A Loading Bay
-area B Toy Bench
-area C Mail Room
-area D Wrapping Room
-kind q block crate
-kind w block workbench
-kind 2 block postbox
-kind c sit chair
+lost candy_cane
+area A Store Room
+area B Wrapping Room
+area C Break Room
+area D Paint Room
+kind k block sack
 kind 6 block wrapping table
+kind e sit sofa
+kind r sit rug
+kind j block paint pot
 grid Workshop 5 5
-Bw. B.. B.. A.. A..
-C.. Cc. C.. C2. A..
-Cc. C.. C.. A.. A..
-C.. C.. C.. D.. Aq.
-C.. C.. D.. D61 D61
-person V Vixen f
+C.. Cr. Ce2 A.. Ak.
+C.. C.. Ce2 Ak. A..
+Dj. B.. B.. A.. A..
+D.. B.. B.. B.. B..
+Dj. D.. D.. B61 B61
+person P Pebble f
+person G Ginger m
+person M Mrs_Claus f
 person N Noel m
-person T Tinsel m
-person C Comet m
-silent ? Mitten m
-barred animals VC B C D off c
-clue V is in A
-clue N is beside 6
-clue T is row 2
-clue T is beside c
-clue C is beside q
-extra V is col 4
-solution V=1:1:4 N=1:5:3 T=1:2:1 C=1:3:5 ?=1:4:2
+silent ? Candy_cane m
+clue P is col 1
+clue G is on e
+clue M is in A
+clue N is beside k
+clue N is col 5
+extra M is col 4
+solution P=1:4:1 G=1:1:3 M=1:3:4 N=1:2:5 ?=1:5:2
 ''',
   '''
 case christmas-easy-029
@@ -7902,45 +7902,43 @@ extra D is col 1
 solution F=1:3:4 G=1:5:2 S=1:4:3 D=1:1:1 ?=1:2:5
 ''',
   '''
-case book-christmas-04-31
-title The Secret Present in the Snowy Lane
+case book-christmas-04-36
+title The Secret Snow Globe in the Bakery
 setting village
-lost present
-area A Inn
-area B Ice Rink
-area C Square
-area D Snowy Lane
+lost snow_globe
+area A Post Office
+area B Snowy Lane
+area C Inn
+area D Ice Rink
 area E Bakery
-kind 1 block piano
-kind a sit armchair
-kind j sit sledge
-kind x block fir tree
-kind 7 block pine tree
-kind z block pastry case
-kind s block bread rack
+kind e block postbox
+kind 5 block service counter
+kind n block snow pile
+kind h block long table
+kind 9 block ice sculpture
+kind u block counter
 grid Village 6 6
-E.. E.. E.. E.. B.. B..
-E.. E.. Es. E.. B.. B..
-D.. Es. E.. A.. A.. Bj.
-D.. Ez2 A.. A.. A.. C..
-D.. Ez2 A.. A.. C.. C..
-D7. Aa. A11 A11 Cx. C..
-person P Pebble f
-person B Blitzen m
-person C Comet m
+B.. C.. Ch2 B.. B.. E..
+B.. C.. Ch2 B.. E.. Eu4
+B.. B.. B.. Bn. B.. Eu4
+D.. D.. B.. Ae. B.. Bn.
+D93 D.. A.. A.. A.. A..
+D93 A51 A51 A.. A.. A..
 person N Noel m
-person F Frosty m
-silent ? Present m
-barred animals BC A E off a j
-barred outdoors F A E
-clue P is beside 1
-clue B is row 5
-clue C is beside j
+person D Dasher m
+person S Santa m
+person G Ginger m
+person J Juniper f
+silent ? Snow_globe m
+barred animals D A C E
 clue N is row 1
-clue N is beside s
-clue F is row 4
-extra B is in C
-solution P=1:6:2 B=1:5:5 C=1:2:6 N=1:1:3 F=1:4:1 ?=1:3:4
+clue N is beside u
+clue D is col 3
+clue S is beside e
+clue G is beside h
+clue J is in D
+extra J is beside 9
+solution N=1:1:6 D=1:3:3 S=1:5:4 G=1:2:2 J=1:4:1 ?=1:6:5
 ''',
   '''
 case christmas-easy-072
@@ -8042,43 +8040,45 @@ extra J is row 1
 solution G=1:3:4 M=1:5:1 J=1:1:3 N=1:4:5 ?=1:2:2
 ''',
   '''
-case book-christmas-04-32
-title The Secret Star in the Square
+case book-christmas-04-31
+title The Secret Present in the Snowy Lane
 setting village
-lost star
-area A Square
-area B Snowy Lane
-area C Ice Rink
-area D Bakery
-area E Inn
-kind l block lantern
-kind 9 block ice sculpture
-kind n block snow pile
-kind o block bread oven
-kind h block long table
+lost present
+area A Inn
+area B Ice Rink
+area C Square
+area D Snowy Lane
+area E Bakery
+kind 1 block piano
 kind a sit armchair
+kind j sit sledge
+kind x block fir tree
+kind 7 block pine tree
+kind z block pastry case
+kind s block bread rack
 grid Village 6 6
-C.. C.. C91 C91 E.. E..
-C.. E.. E.. E.. Ea. Eh2
-C.. C.. E.. E.. E.. Eh2
-Cn. C.. E.. E.. E.. Ea.
-C.. C.. Al. B.. D.. Do.
-C.. C.. A.. B.. B.. Bl.
-person B Blitzen m
+E.. E.. E.. E.. B.. B..
+E.. E.. Es. E.. B.. B..
+D.. Es. E.. A.. A.. Bj.
+D.. Ez2 A.. A.. A.. C..
+D.. Ez2 A.. A.. C.. C..
+D7. Aa. A11 A11 Cx. C..
 person P Pebble f
-person G Ginger m
-person F Frosty m
+person B Blitzen m
+person C Comet m
 person N Noel m
-silent ? Star m
-barred animals B D E off a
-barred outdoors F D E
-clue B is row 2
-clue P is on a
-clue G is in B
-clue F is col 3
-clue N is beside 9
-extra G is col 4
-solution B=1:2:1 P=1:4:6 G=1:5:4 F=1:6:3 N=1:1:2 ?=1:3:5
+person F Frosty m
+silent ? Present m
+barred animals BC A E off a j
+barred outdoors F A E
+clue P is beside 1
+clue B is row 5
+clue C is beside j
+clue N is row 1
+clue N is beside s
+clue F is row 4
+extra B is in C
+solution P=1:6:2 B=1:5:5 C=1:2:6 N=1:1:3 F=1:4:1 ?=1:3:4
 ''',
   '''
 case christmas-easy-076
@@ -8185,44 +8185,43 @@ extra C is col 5
 solution N=1:5:1 M=1:3:4 J=1:2:3 C=1:4:5 ?=1:1:2
 ''',
   '''
-case book-christmas-04-33
-title The Secret Sleigh Bell in the Bakery
+case book-christmas-04-32
+title The Secret Star in the Square
 setting village
-lost bell
-area A Post Office
-area B Bakery
-area C Square
-area D Market
-area E Ice Rink
-kind e block postbox
-kind 3 sit mail sacks
-kind u block counter
-kind i block hedge
-kind y block stall
-kind 2 sit toboggan
+lost star
+area A Square
+area B Snowy Lane
+area C Ice Rink
+area D Bakery
+area E Inn
+kind l block lantern
+kind 9 block ice sculpture
+kind n block snow pile
+kind o block bread oven
+kind h block long table
+kind a sit armchair
 grid Village 6 6
-A.. A.. D.. D.. Dy. D..
-A.. A.. Dy. D.. C.. C..
-A31 A31 A.. A.. Ci3 Ci3
-A.. A.. B.. B.. B.. B..
-A.. A.. B.. B.. Bu2 Bu2
-Ae. E.. E.. E.. E24 E24
-person S Santa m
-person G Ginger m
+C.. C.. C91 C91 E.. E..
+C.. E.. E.. E.. Ea. Eh2
+C.. C.. E.. E.. E.. Eh2
+Cn. C.. E.. E.. E.. Ea.
+C.. C.. Al. B.. D.. Do.
+C.. C.. A.. B.. B.. Bl.
 person B Blitzen m
+person P Pebble f
+person G Ginger m
+person F Frosty m
 person N Noel m
-person T Tinsel m
-silent ? Bell m
-barred animals B A B off 3 2
-clue S is beside u
-clue G is on 3
-clue G is col 1
-clue B is in C
-clue N is in E
-clue N is col 3
-clue T is corner
-extra T is col 6
-solution S=1:5:4 G=1:3:1 B=1:2:5 N=1:6:3 T=1:1:6 ?=1:4:2
+silent ? Star m
+barred animals B D E off a
+barred outdoors F D E
+clue B is row 2
+clue P is on a
+clue G is in B
+clue F is col 3
+clue N is beside 9
+extra G is col 4
+solution B=1:2:1 P=1:4:6 G=1:5:4 F=1:6:3 N=1:1:2 ?=1:3:5
 ''',
   '''
 case christmas-easy-080
@@ -8328,46 +8327,44 @@ extra N is row 3
 solution T=1:2:3 J=1:4:2 B=1:1:5 N=1:3:4 ?=1:5:1
 ''',
   '''
-case book-christmas-04-34
-title The Secret Mitten in the Post Office
+case book-christmas-04-33
+title The Secret Sleigh Bell in the Bakery
 setting village
-lost mitten
+lost bell
 area A Post Office
-area B Market
-area C Snowy Lane
-area D Ice Rink
-area E Square
+area B Bakery
+area C Square
+area D Market
+area E Ice Rink
 kind e block postbox
+kind 3 sit mail sacks
+kind u block counter
+kind i block hedge
 kind y block stall
-kind 4 sit wagon
-kind 0 block log pile
-kind n block snow pile
-kind x block fir tree
+kind 2 sit toboggan
 grid Village 6 6
-E.. Ex. E.. C.. C.. Ae.
-E.. E.. E.. C.. C.. A..
-E.. D.. Dn. B.. C.. C..
-B.. B.. B.. B.. C02 C..
-B.. By. B41 B.. C02 C..
-B.. B.. B41 B.. C02 C..
-person P Pebble f
-person J Juniper f
-person B Blitzen m
+A.. A.. D.. D.. Dy. D..
+A.. A.. Dy. D.. C.. C..
+A31 A31 A.. A.. Ci3 Ci3
+A.. A.. B.. B.. B.. B..
+A.. A.. B.. B.. Bu2 Bu2
+Ae. E.. E.. E.. E24 E24
 person S Santa m
-person C Comet m
-silent ? Mitten m
-barred animals BC A off 4
-clue P is in E
-clue J is in C
-clue B is row 6
-clue B is beside 0
-clue S is beside x
-clue S is row 1
-clue C is row 5
-clue C is beside y
-extra P is row 2
-extra J is row 3
-solution P=1:2:2 J=1:3:5 B=1:6:6 S=1:1:3 C=1:5:1 ?=1:4:4
+person G Ginger m
+person B Blitzen m
+person N Noel m
+person T Tinsel m
+silent ? Bell m
+barred animals B A B off 3 2
+clue S is beside u
+clue G is on 3
+clue G is col 1
+clue B is in C
+clue N is in E
+clue N is col 3
+clue T is corner
+extra T is col 6
+solution S=1:5:4 G=1:3:1 B=1:2:5 N=1:6:3 T=1:1:6 ?=1:4:2
 ''',
   '''
 case christmas-easy-084
@@ -8507,46 +8504,46 @@ extra C is col 4
 solution J=1:4:1 S=1:5:3 P=1:1:5 C=1:3:4 ?=1:2:2
 ''',
   '''
-case book-christmas-04-35
-title The Secret Candy Cane in the Market
+case book-christmas-04-34
+title The Secret Mitten in the Post Office
 setting village
-lost candy_cane
-area A Bakery
+lost mitten
+area A Post Office
 area B Market
 area C Snowy Lane
-area D Post Office
-area E Inn
-kind o block bread oven
-kind y block stall
-kind j sit sledge
+area D Ice Rink
+area E Square
 kind e block postbox
-kind 3 sit mail sacks
-kind f block fireplace
-kind k block bar counter
+kind y block stall
+kind 4 sit wagon
+kind 0 block log pile
+kind n block snow pile
+kind x block fir tree
 grid Village 6 6
-E.. Ek2 Ek2 D.. D.. D..
-E.. E.. E.. D.. De. D..
-E.. E.. D.. D.. D31 C..
-E.. Ef. D.. D.. D31 Cj.
-B.. By. B.. A.. Ao. C..
-B.. By. B.. B.. B.. B..
+E.. Ex. E.. C.. C.. Ae.
+E.. E.. E.. C.. C.. A..
+E.. D.. Dn. B.. C.. C..
+B.. B.. B.. B.. C02 C..
+B.. By. B41 B.. C02 C..
+B.. B.. B41 B.. C02 C..
 person P Pebble f
-person G Ginger m
-person V Vixen f
-person T Tinsel m
 person J Juniper f
-silent ? Candy_cane m
-barred animals V A D E off j 3
+person B Blitzen m
+person S Santa m
+person C Comet m
+silent ? Mitten m
+barred animals BC A off 4
 clue P is in E
-clue G is beside 3
-clue V is col 5
-clue T is beside f
-clue T is row 4
-clue J is in B
+clue J is in C
+clue B is row 6
+clue B is beside 0
+clue S is beside x
+clue S is row 1
+clue C is row 5
+clue C is beside y
 extra P is row 2
-extra P is beside k
-extra J is col 3
-solution P=1:2:2 G=1:3:4 V=1:6:5 T=1:4:1 J=1:5:3 ?=1:1:6
+extra J is row 3
+solution P=1:2:2 J=1:3:5 B=1:6:6 S=1:1:3 C=1:5:1 ?=1:4:4
 ''',
   '''
 case christmas-easy-089
@@ -8650,43 +8647,46 @@ extra F is beside t
 solution T=1:2:4 B=1:4:1 F=1:5:5 G=1:3:2 ?=1:1:3
 ''',
   '''
-case book-christmas-04-36
-title The Secret Snow Globe in the Bakery
+case book-christmas-04-35
+title The Secret Candy Cane in the Market
 setting village
-lost snow_globe
-area A Post Office
-area B Snowy Lane
-area C Inn
-area D Ice Rink
-area E Bakery
+lost candy_cane
+area A Bakery
+area B Market
+area C Snowy Lane
+area D Post Office
+area E Inn
+kind o block bread oven
+kind y block stall
+kind j sit sledge
 kind e block postbox
-kind 5 block service counter
-kind n block snow pile
-kind h block long table
-kind 9 block ice sculpture
-kind u block counter
+kind 3 sit mail sacks
+kind f block fireplace
+kind k block bar counter
 grid Village 6 6
-B.. C.. Ch2 B.. B.. E..
-B.. C.. Ch2 B.. E.. Eu4
-B.. B.. B.. Bn. B.. Eu4
-D.. D.. B.. Ae. B.. Bn.
-D93 D.. A.. A.. A.. A..
-D93 A51 A51 A.. A.. A..
-person N Noel m
-person D Dasher m
-person S Santa m
+E.. Ek2 Ek2 D.. D.. D..
+E.. E.. E.. D.. De. D..
+E.. E.. D.. D.. D31 C..
+E.. Ef. D.. D.. D31 Cj.
+B.. By. B.. A.. Ao. C..
+B.. By. B.. B.. B.. B..
+person P Pebble f
 person G Ginger m
+person V Vixen f
+person T Tinsel m
 person J Juniper f
-silent ? Snow_globe m
-barred animals D A C E
-clue N is row 1
-clue N is beside u
-clue D is col 3
-clue S is beside e
-clue G is beside h
-clue J is in D
-extra J is beside 9
-solution N=1:1:6 D=1:3:3 S=1:5:4 G=1:2:2 J=1:4:1 ?=1:6:5
+silent ? Candy_cane m
+barred animals V A D E off j 3
+clue P is in E
+clue G is beside 3
+clue V is col 5
+clue T is beside f
+clue T is row 4
+clue J is in B
+extra P is row 2
+extra P is beside k
+extra J is col 3
+solution P=1:2:2 G=1:3:4 V=1:6:5 T=1:4:1 J=1:5:3 ?=1:1:6
 ''',
   '''
 case christmas-easy-093
@@ -13841,47 +13841,50 @@ extra G is line row q
 solution M=1:3:2 N=1:1:1 D=1:4:3 P=1:5:5 G=1:2:4 ?=1:6:6
 ''',
   '''
-case book-christmas-03-28
-title The Hidden Wreath in the Pine Wood
+case book-christmas-03-27
+title The Hidden Stocking in the Stalls
 setting stable
-lost wreath
-area A Hay Loft
-area B Stalls
-area C Sleigh Shed
-area D Pine Wood
-area E Paddock
-kind h sit hay bale
+lost stocking
+area A Stalls
+area B Tack Room
+area C Frozen Pond
+area D Hay Loft
+area E Sleigh Shed
 kind t block trough
+kind q block crate
+kind 0 block saddle rack
+kind i block ice hole
+kind h sit hay bale
 kind g sit sleigh
 kind k block sack
-kind e block pine tree
 grid Stable 6 6
-Ck. Ck. C.. D.. Dg3 Dg3
-C.. C.. Et4 Et4 D.. D..
-C.. C.. B.. E.. D.. D..
-C.. Cg2 B.. E.. E.. De.
-C.. Cg2 B.. E.. E.. A..
-C.. C.. Bt1 Bt1 A.. Ah.
-open Stable 5 3 E door
+Ci. C.. C.. C.. D.. D..
+E.. E.. E.. E.. D.. D..
+E.. Eg2 Eg2 E.. E.. Dh.
+A.. A.. A.. Aq. Ek. D..
+A.. A.. A.. B.. B0. B..
+At1 At1 A.. B.. B.. B0.
+open Stable 1 4 E door
+open Stable 4 4 S door
 open Stable 5 6 N door
-open Stable 6 5 W door
-person D Dasher m
-person J Juniper f
-person T Tinsel m
-person V Vixen f
+person N Noel m
+person P Pebble f
 person C Comet m
-silent ? Wreath m
-barred animals DVC off g
-clue D is beside e
-clue J only on g
-clue T is not in E
-clue T alone
-clue V is front door
-clue C is corner
-extra J is in D
-extra T is line row e
-extra V is line col t
-solution D=1:3:6 J=1:1:5 T=1:4:3 V=1:5:4 C=1:6:1 ?=1:2:2
+person V Vixen f
+person F Frosty m
+silent ? Stocking m
+barred animals CV off g
+barred outdoors F A B D E off g
+clue N is not in A
+clue P is col 2
+clue C is front door
+clue V is on h
+clue F dir N 0 1
+extra N is col 1
+extra P is in A
+extra C is line row 0
+extra F is line col g
+solution N=1:2:1 P=1:4:2 C=1:5:4 V=1:3:6 F=1:1:3 ?=1:6:5
 ''',
   '''
 case christmas-normal-022
@@ -14056,53 +14059,47 @@ extra F is line col z
 solution T=1:6:6 S=1:3:3 D=1:1:1 P=1:5:4 F=1:4:2 ?=1:2:5
 ''',
   '''
-case book-christmas-03-29
-title The Hidden Toy Train in the Paddock
+case book-christmas-03-28
+title The Hidden Wreath in the Pine Wood
 setting stable
-lost toy_train
-area A Frozen Pond
-area B Sleigh Shed
-area C Pine Wood
-area D Stalls
-area E Tack Room
-area F Paddock
-kind i block ice hole
-kind c block snow bank
-kind g sit sleigh
-kind u sit stool
-kind e block pine tree
+lost wreath
+area A Hay Loft
+area B Stalls
+area C Sleigh Shed
+area D Pine Wood
+area E Paddock
 kind h sit hay bale
-kind 0 block saddle rack
 kind t block trough
-grid Stable 7 7
-Ce. C.. C.. C.. C.. D.. D..
-B.. B.. Ce. C.. C.. Dh. Dh.
-Bu. B.. B.. A.. A.. D.. D..
-Bg2 B.. A.. Ai. A.. D.. F..
-Bg2 B.. Ai. Ac1 A.. A.. Ft3
-B.. B.. E0. Ac1 A.. A.. Ft3
-B.. B.. E.. A.. A.. F.. F..
-person F Frosty m
-person B Blitzen m
-person S Santa m
-person P Pebble f
+kind g sit sleigh
+kind k block sack
+kind e block pine tree
+grid Stable 6 6
+Ck. Ck. C.. D.. Dg3 Dg3
+C.. C.. Et4 Et4 D.. D..
+C.. C.. B.. E.. D.. D..
+C.. Cg2 B.. E.. E.. De.
+C.. Cg2 B.. E.. E.. A..
+C.. C.. Bt1 Bt1 A.. Ah.
+open Stable 5 3 E door
+open Stable 5 6 N door
+open Stable 6 5 W door
+person D Dasher m
 person J Juniper f
-person N Noel m
-silent ? Toy_train m
-barred animals B off g u
-barred outdoors F B D E off g
-clue F is areacorner
-clue B is beside t
-clue S offset F 1 *
-clue S is col 4
-clue P is beside u
-clue J with P
-clue N is line row h
-extra F is line row t
-extra S is in A
-extra J is on g
-extra N is in C
-solution F=1:6:6 B=1:4:7 S=1:7:4 P=1:3:2 J=1:5:1 N=1:2:5 ?=1:1:3
+person T Tinsel m
+person V Vixen f
+person C Comet m
+silent ? Wreath m
+barred animals DVC off g
+clue D is beside e
+clue J only on g
+clue T is not in E
+clue T alone
+clue V is front door
+clue C is corner
+extra J is in D
+extra T is line row e
+extra V is line col t
+solution D=1:3:6 J=1:1:5 T=1:4:3 V=1:5:4 C=1:6:1 ?=1:2:2
 ''',
   '''
 case christmas-normal-027
@@ -14236,58 +14233,53 @@ extra B is line row a
 solution V=1:5:4 N=1:4:1 F=1:1:5 G=1:2:3 B=1:6:6 ?=1:3:2
 ''',
   '''
-case book-christmas-03-30
-title The Hidden Toy Drum in the Pine Wood
+case book-christmas-03-29
+title The Hidden Toy Train in the Paddock
 setting stable
-lost toy_drum
-area A Paddock
-area B Pine Wood
-area C Sleigh Shed
-area D Tack Room
-area E Stalls
-area F Hay Loft
-kind t block trough
-kind e block pine tree
-kind n block snow pile
+lost toy_train
+area A Frozen Pond
+area B Sleigh Shed
+area C Pine Wood
+area D Stalls
+area E Tack Room
+area F Paddock
+kind i block ice hole
+kind c block snow bank
 kind g sit sleigh
-kind 0 block saddle rack
+kind u sit stool
+kind e block pine tree
 kind h sit hay bale
-kind z block feed bin
+kind 0 block saddle rack
+kind t block trough
 grid Stable 7 7
-A.. At1 E.. E.. E.. Eh. F..
-A.. At1 E.. E.. E.. F.. F..
-B.. A.. E.. Eh. D.. Fz3 Fz3
-B.. Bn. Be. Be. D.. D0. Fh.
-C.. C.. B.. B.. D.. F.. F..
-Cg2 Cg2 B.. B.. F.. F.. F..
-C.. C.. B.. Bn. F.. F.. Fh.
-open Stable 1 6 N window
-open Stable 6 7 E window
-open Stable 5 1 W window
+Ce. C.. C.. C.. C.. D.. D..
+B.. B.. Ce. C.. C.. Dh. Dh.
+Bu. B.. B.. A.. A.. D.. D..
+Bg2 B.. A.. Ai. A.. D.. F..
+Bg2 B.. Ai. Ac1 A.. A.. Ft3
+B.. B.. E0. Ac1 A.. A.. Ft3
+B.. B.. E.. A.. A.. F.. F..
 person F Frosty m
-person N Noel m
-person C Comet m
-person D Dasher m
-person J Juniper f
+person B Blitzen m
 person S Santa m
-silent ? Toy_drum m
-barred animals CD off g
-barred outdoors F C D E F off g
-clue F offset D * -3
-clue N is front window
-clue C offset D * -2
-clue D is not in E
-clue J is beside z
-clue S is line row z
-clue S with C
-extra F is line row g
-extra N is areacorner
-extra C is line row t
-extra C is line row h
-extra D is col 7
-extra J is line col h
-extra S is in E
-solution F=1:6:4 N=1:5:1 C=1:1:5 D=1:4:7 J=1:2:6 S=1:3:3 ?=1:7:2
+person P Pebble f
+person J Juniper f
+person N Noel m
+silent ? Toy_train m
+barred animals B off g u
+barred outdoors F B D E off g
+clue F is areacorner
+clue B is beside t
+clue S offset F 1 *
+clue S is col 4
+clue P is beside u
+clue J with P
+clue N is line row h
+extra F is line row t
+extra S is in A
+extra J is on g
+extra N is in C
+solution F=1:6:6 B=1:4:7 S=1:7:4 P=1:3:2 J=1:5:1 N=1:2:5 ?=1:1:3
 ''',
   '''
 case christmas-normal-031
@@ -14465,50 +14457,58 @@ extra D is beside q
 solution F=1:6:3 M=1:1:5 G=1:4:1 D=1:5:2 P=1:3:6 ?=1:2:4
 ''',
   '''
-case book-christmas-03-27
-title The Hidden Stocking in the Stalls
+case book-christmas-03-30
+title The Hidden Toy Drum in the Pine Wood
 setting stable
-lost stocking
-area A Stalls
-area B Tack Room
-area C Frozen Pond
-area D Hay Loft
-area E Sleigh Shed
+lost toy_drum
+area A Paddock
+area B Pine Wood
+area C Sleigh Shed
+area D Tack Room
+area E Stalls
+area F Hay Loft
 kind t block trough
-kind q block crate
-kind 0 block saddle rack
-kind i block ice hole
-kind h sit hay bale
+kind e block pine tree
+kind n block snow pile
 kind g sit sleigh
-kind k block sack
-grid Stable 6 6
-Ci. C.. C.. C.. D.. D..
-E.. E.. E.. E.. D.. D..
-E.. Eg2 Eg2 E.. E.. Dh.
-A.. A.. A.. Aq. Ek. D..
-A.. A.. A.. B.. B0. B..
-At1 At1 A.. B.. B.. B0.
-open Stable 1 4 E door
-open Stable 4 4 S door
-open Stable 5 6 N door
-person N Noel m
-person P Pebble f
-person C Comet m
-person V Vixen f
+kind 0 block saddle rack
+kind h sit hay bale
+kind z block feed bin
+grid Stable 7 7
+A.. At1 E.. E.. E.. Eh. F..
+A.. At1 E.. E.. E.. F.. F..
+B.. A.. E.. Eh. D.. Fz3 Fz3
+B.. Bn. Be. Be. D.. D0. Fh.
+C.. C.. B.. B.. D.. F.. F..
+Cg2 Cg2 B.. B.. F.. F.. F..
+C.. C.. B.. Bn. F.. F.. Fh.
+open Stable 1 6 N window
+open Stable 6 7 E window
+open Stable 5 1 W window
 person F Frosty m
-silent ? Stocking m
-barred animals CV off g
-barred outdoors F A B D E off g
-clue N is not in A
-clue P is col 2
-clue C is front door
-clue V is on h
-clue F dir N 0 1
-extra N is col 1
-extra P is in A
-extra C is line row 0
-extra F is line col g
-solution N=1:2:1 P=1:4:2 C=1:5:4 V=1:3:6 F=1:1:3 ?=1:6:5
+person N Noel m
+person C Comet m
+person D Dasher m
+person J Juniper f
+person S Santa m
+silent ? Toy_drum m
+barred animals CD off g
+barred outdoors F C D E F off g
+clue F offset D * -3
+clue N is front window
+clue C offset D * -2
+clue D is not in E
+clue J is beside z
+clue S is line row z
+clue S with C
+extra F is line row g
+extra N is areacorner
+extra C is line row t
+extra C is line row h
+extra D is col 7
+extra J is line col h
+extra S is in E
+solution F=1:6:4 N=1:5:1 C=1:1:5 D=1:4:7 J=1:2:6 S=1:3:3 ?=1:7:2
 ''',
   '''
 case christmas-normal-036

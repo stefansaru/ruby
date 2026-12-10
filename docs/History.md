@@ -3,6 +3,38 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-10
+
+### 2026-12-10: the books' rules page, stuck tip, solutions and KDP sizes (until the morning)
+
+What the books of `output/20261209_194922/` did, undone by the owner's requests of
+2026-12-10 (docs/features/Books.md, "The owner's requests of 2026-12-10"):
+
+- **The rules page printed the cards of three words** ("Row and column", "On", "Beside")
+  under its one example, since the review of the en-US book (2026-12-08); the measure
+  dropped them when the page did not hold them (`howto_terms`). *Why they went:* the
+  owner asked for three examples, one per step, under a heading "Examples"; the words
+  stay on their pages.
+- **The last tip of "When you are stuck" told how to type the case's code** into the
+  Book door (`BookLine.stuckCode`, 2026-12-09, B8). *Why:* the owner asked for a tip
+  that names the app's hint and the website; the code's own line on every case says what
+  it is.
+- **The solved maps carried the numbers round them and the bare code under the grid**
+  ("Case 48" and "page 98" over it; TODO 278, 2026-12-09). *Why:* "remove all numbers
+  from rows and columns", "Case # page # and App Code nnn-nnn" on top, the magnifying
+  glass over the find.
+- **A name moved off a square where someone stands could stand on a wall another name
+  hung from** (R45, 2026-12-09): "Street" over "Shop" on page 234 of the English
+  detective book. *Why:* "avoid having adjacent labels, even in the solution".
+- **The KDP pictures were 1300 pixels at quality 88** for the evening of 2026-12-09
+  (TODO 292). *Why:* the owner: KDP takes 650 MB a file, no need to lower the quality.
+- **No copyright page**; the contents page was page 2. The page made that morning carried,
+  under the licence, the engine's note ("Every case in this book was generated and checked
+  by the game's own engine: each has exactly one solution."), the credit of the four faces
+  with their copyright lines and "Published by Jini Solutions, Bucharest, Romania."; the
+  owner struck the three on reading the PDFs the same day (TODO 301). *Why:* the owner's
+  wish; the faces' licences stay in docs/Licences.md and on the game's Licences page.
+
 ## 2026-12-09
 
 ### 2026-12-09: books of 60 cases up to Expert, packs of a hundred a level (until the afternoon)

@@ -134,6 +134,16 @@ img { display: block; }
 .k-title .counts { font-family: var(--f-bold); font-size: 15pt; color: var(--brand); }
 .k-title .story { font-size: 17pt; color: var(--ink-soft); max-width: 80%; }
 
+/* ------------------------------------------------------------ copyright */
+
+/* The verso of the title page (owner, 2026-12-10, TODO 298): small type,
+   set low on the page, the website a link. */
+.k-copyright .body { justify-content: flex-end; gap: 3.5mm; font-size: 13pt; line-height: 1.3; color: var(--ink-soft); padding-bottom: 4mm; }
+.k-copyright .name { font-family: var(--f-bold); font-size: 15pt; color: var(--brand); }
+.k-copyright .edition { margin-top: -2mm; }
+.k-copyright .web { font-family: var(--f-bold); font-size: 14pt; color: var(--brand); }
+a.web { text-decoration: underline; text-decoration-thickness: .4pt; text-underline-offset: 1.5pt; }
+
 /* ------------------------------------------------------------ contents */
 
 /* Larger since 2026-12-08 (owner: the page was mostly empty). The page
@@ -152,12 +162,20 @@ img { display: block; }
   font-family: var(--f-bold); color: #fff; background: var(--brand); border-radius: 50%;
   width: 9mm; height: 9mm; line-height: 9mm; text-align: center; font-size: 16pt;
 }
+/* Three worked examples under their heading, one per step, after the
+   steps (owner, 2026-12-10, TODO 295); one example and the cards of three
+   words until then. Each in a box with its step's number, its picture
+   and its line. */
+h2.examples { margin-top: calc(6mm * var(--fit)); }
 .example {
-  display: flex; gap: 5mm; align-items: center; margin: 5mm 0; padding: 3mm 4mm;
+  display: flex; gap: 4mm; align-items: center; margin: calc(3mm * var(--fit)) 0 0; padding: 2.5mm 3.5mm;
   border: .6pt solid var(--line); border-radius: 2mm; font-size: var(--t-prose); line-height: var(--prose-leading);
 }
-.example img { width: calc(42mm * var(--fit)); flex: none; }
-.first-terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.example .num {
+  font-family: var(--f-bold); color: #fff; background: var(--brand); border-radius: 50%;
+  width: 7mm; height: 7mm; line-height: 7mm; text-align: center; font-size: 13pt; flex: none;
+}
+.example img { width: calc(36mm * var(--fit)); flex: none; }
 .tips { list-style: none; padding: 0; margin: 5mm 0 0; font-size: var(--t-prose); line-height: var(--prose-leading); }
 .tips li { padding-left: 6mm; text-indent: -6mm; margin-bottom: 4mm; }
 .tips li::before { content: "\2022"; color: var(--brand); display: inline-block; width: 6mm; text-indent: 0; }
@@ -333,9 +351,12 @@ img { display: block; }
    case's code as bare digits at the foot of the tile (owner, 2026-12-09,
    TODO 278); "Case 48" left and "page 98" right from 2026-12-08 night
    until then. */
-.sol .h { display: flex; justify-content: center; gap: 4mm; align-items: baseline; font-family: var(--f-bold); color: var(--brand); font-size: 14pt; margin-bottom: 1mm; }
-.sol .h .pg { font-family: var(--f-text); font-size: 13pt; color: var(--ink-soft); }
-.sol .code { text-align: center; font-size: 13pt; color: var(--ink-soft); margin-top: 1mm; line-height: 1; }
+/* "Case 48 · page 98 · App code 482-913" over the grid (owner, 2026-12-10,
+   TODO 297); wraps to a second line where a language's code line is long,
+   the grid then a little smaller. */
+.sol .h { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2.5mm; align-items: baseline; font-family: var(--f-bold); color: var(--brand); font-size: 14pt; margin-bottom: 1mm; white-space: nowrap; }
+.sol .h .pg, .sol .h .code { font-family: var(--f-text); font-size: 13pt; color: var(--ink-soft); }
+.sol .h .dot { color: var(--muted); font-family: var(--f-text); font-size: 13pt; }
 .sol figure { margin: 0; flex: 1 1 0; min-height: 0; container-type: size; }
 /* The grid as large as its tile allows, with the code's line under it. */
 .sol .sq { --side: min(100cqw, 100cqh - 6mm); width: var(--side); margin: 0 auto; }

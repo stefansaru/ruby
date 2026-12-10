@@ -78,16 +78,22 @@ class TabPlace {
 /// 5. **Off a square where someone stands** (R45): a flat tab hanging
 ///    over a square in [taken] goes to the area's bottom wall, at its
 ///    lowest row's left (the first square from the left with the area's
-///    wall below it), when the whole name fits there and nobody stands
-///    under it; else it stays. A tab of rule 2 likewise goes up to the
-///    top-left square. A vertical tab stays.
+///    wall below it), when the whole name fits there, nobody stands under
+///    it and no other area's name hangs from that wall ([hung]: owner,
+///    2026-12-10, TODO 297, the solutions of the books: "Street" stood on
+///    the wall over the hanging "Shop", "We should avoid having adjacent
+///    labels, even in the solution"); else it stays. A tab of rule 2
+///    likewise goes up to the top-left square, and stands on its bottom
+///    wall only where no other name hangs from it. A vertical tab stays.
 ///
 /// [mine] says whether the square at row `r`, column `k` (from 0) is the
 /// area's (false off the grid); [bare] whether it holds no object (asked
 /// only of the area's own squares); [fits] whether the whole name holds on
 /// that many squares side by side (set narrower if need be); [taken]
-/// whether somebody stands on a square. [rows] and [cols] are the grid's
-/// size. Null when the area has no square on the grid.
+/// whether somebody stands on a square; [hung] whether another area's name
+/// hangs under the top wall of a square (the first square of that area,
+/// top to bottom and left to right; false off the grid). [rows] and [cols]
+/// are the grid's size. Null when the area has no square on the grid.
 ///
 /// Until 2026-12-09 (from 2026-12-08, input/5, "prefer empty squares") the
 /// first run of empty squares under the area's top wall came first, then
@@ -100,6 +106,7 @@ TabPlace? tabPlace({
   required bool Function(int r, int k) bare,
   required bool Function(int squares) fits,
   bool Function(int r, int k)? taken,
+  bool Function(int r, int k)? hung,
 }) {
   // The top left: the first square of the area, row by row. The square
   // above it is never the area's.
@@ -118,6 +125,10 @@ TabPlace? tabPlace({
   final left = k0;
   bool on(int r, int k) => taken != null && taken(r, k);
   bool clear(TabPlace p) => !p.squares.any(((int, int) s) => on(s.$1, s.$2));
+  // A flat tab standing on its bottom wall, with no other area's name
+  // hanging from that wall under any of its squares (TODO 297).
+  bool alone(TabPlace p) =>
+      hung == null || !p.squares.any(((int, int) s) => hung(s.$1 + 1, s.$2));
   int across(int r, int k, [bool Function(int r, int k)? also]) {
     var n = 0;
     while (mine(r, k + n) && (also == null || also(r, k + n))) {
@@ -161,7 +172,7 @@ TabPlace? tabPlace({
     final flat = TabPlace(bottom, left, 1, low: true);
     final hanging = TabPlace(top, left, 1);
     if (fits(1)) {
-      return !clear(flat) && clear(hanging) ? hanging : flat;
+      return !(clear(flat) && alone(flat)) && clear(hanging) ? hanging : flat;
     }
     final up = least(height);
     if (up != null) {
@@ -184,7 +195,9 @@ TabPlace? tabPlace({
         final low = least(across(r, k, (int r, int k) => !mine(r + 1, k)));
         if (low == null) return hanging;
         final standing = TabPlace(r, k, low, low: true);
-        return clear(standing) && (r, k) != (top, left) ? standing : hanging;
+        return clear(standing) && alone(standing) && (r, k) != (top, left)
+            ? standing
+            : hanging;
       }
     }
     return hanging;

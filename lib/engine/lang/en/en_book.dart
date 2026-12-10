@@ -82,7 +82,26 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
     BookLine.pagesRange => 'pages {from}–{to}',
     // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
     BookLine.appCode => 'App code {code}',
-    BookLine.stuckCode => "Stuck? In the game, open the Book door (or Book code in the menu) and type the case's code. Place the people you are sure of, then ask for a hint.",
+    // Owner, 2026-12-10 (TODO 296, ruled "Short"); the "Stuck? In the
+    // game, open the Book door ..." tip of 2026-12-09 until then.
+    BookLine.stuckApp =>
+      'In the app, a hint walks you through the case on the grid, one step '
+          'at a time, with the reason for each step. This book shows only the '
+          'solved grids, from page {page}. Find out more on jini.solutions/ruby.',
+    BookLine.examples => 'Examples',
+    // The copyright page (owner, 2026-12-10, TODO 298). PROPOSED COPY,
+    // read by ChatGPT and Gemini (output/translation/ai/copyright_review_*).
+    BookLine.firstEdition => 'First edition, {year}',
+    BookLine.rights => '© {year} Jini Solutions. All rights reserved.',
+    BookLine.noCopy =>
+      'Except as permitted by law, no part of this book may be reproduced, '
+          'stored in a retrieval system or transmitted in any form or by any '
+          'means without the prior written permission of the publisher.',
+    BookLine.pdfLicence =>
+      'This PDF is licensed for your personal, non-commercial use. You may '
+          'print as many copies as you like for your own use. You may not '
+          'share, sell or distribute the file or its pages, digitally or in '
+          'print.',
     // The worked line under the books' picture of "One false statement"
     // (owner, 2026-12-09, TODO 281). NEW ENGLISH SENTENCE, PROPOSED COPY:
     // listed for the owner's approval in
@@ -182,6 +201,33 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
             'is in row 3 and column 1. The star goes on the square where row '
             "2 and column 3 cross. Tinsel is the only character in the star's "
             'area, so Tinsel found it.',
+    },
+    // The first two of the three examples (owner, 2026-12-10, TODO 295: one
+    // per step). PROPOSED COPY.
+    BookModeLine.exampleRead => switch (mode) {
+      Mode.detective || Mode.cat =>
+        'Anna says she was in **column 2**. Her statement allows the three '
+            'ticked squares and no other. Read every card this way.',
+      Mode.christmas =>
+        'Juniper says she was in **column 2**. Her statement allows the '
+            'three ticked squares and no other. Read every card this way.',
+    },
+    BookModeLine.examplePlace => switch (mode) {
+      Mode.detective =>
+        'Anna also says she was in the **Kitchen**, the top row. Only one '
+            'square is in both column 2 and the Kitchen, so she goes there. '
+            'Cross out the other squares of her row and column: nobody else '
+            'can be in them.',
+      Mode.cat =>
+        'Anna also says she was in the **Kitchen**, the top row. Only one '
+            'square is in both column 2 and the Kitchen, so she goes there. '
+            'Cross out the other squares of her row and column: no other cat '
+            'can be in them.',
+      Mode.christmas =>
+        'Juniper also says she was in the **Kitchen**, the top row. Only one '
+            'square is in both column 2 and the Kitchen, so she goes there. '
+            'Cross out the other squares of her row and column: no other '
+            'character can be in them.',
     },
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective => 'At most one person per row and column.',

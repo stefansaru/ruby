@@ -168,9 +168,7 @@ class WordingEnUs extends WordingEnGb {
     NameKind.titleAdjective => usTitleAdjectives,
     NameKind.titleNoun => usTitleNouns,
     NameKind.place => usPlaces,
-    NameKind.trait ||
-    NameKind.lost ||
-    NameKind.opening => null,
+    NameKind.trait || NameKind.lost || NameKind.opening => null,
   };
 
   @override

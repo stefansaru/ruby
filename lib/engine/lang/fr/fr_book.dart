@@ -85,7 +85,30 @@ mixin FrBook on WordingBase, FrCommon {
     BookLine.pagesRange => 'pages {from}–{to}',
     // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
     BookLine.appCode => "Code de l'app {code}",
-    BookLine.stuckCode => "Vous ne savez plus comment avancer ? Dans le jeu, ouvrez la porte Livre (ou Code du livre dans le menu) et saisissez le code de l'enquête. Placez les personnes dont vous connaissez la position, puis demandez un indice.",
+    // Agent draft (2026-12-10, TODO 296), read by nobody fluent: the last
+    // tip of "Si vous bloquez"; the tip of the book code until then.
+    BookLine.stuckApp =>
+      'Dans l’app, un indice vous guide pas à pas dans l’enquête, sur la '
+          'grille, en donnant la raison de chaque étape. Ce livre ne montre '
+          'que les grilles résolues, à partir de la page {page}. Pour en '
+          'savoir plus, rendez-vous sur jini.solutions/ruby.',
+    // Agent draft (2026-12-10, TODO 295), read by nobody fluent.
+    BookLine.examples => 'Exemples',
+    // The copyright page (owner, 2026-12-10, TODO 298). Agent draft, read
+    // by nobody fluent; the font and holder names stay as in English.
+    BookLine.firstEdition => 'Première édition, {year}',
+    BookLine.rights => '© {year} Jini Solutions. Tous droits réservés.',
+    BookLine.noCopy =>
+      'Sauf dans les cas autorisés par la loi, aucune partie de ce livre ne '
+          'peut être reproduite, stockée dans un système de recherche '
+          'documentaire ou transmise, sous quelque forme ou par quelque moyen '
+          'que ce soit, sans l’autorisation écrite préalable de l’éditeur.',
+    BookLine.pdfLicence =>
+      'Ce PDF vous est concédé sous licence pour un usage personnel et non '
+          'commercial. Vous pouvez en imprimer autant d’exemplaires que vous '
+          'le souhaitez pour votre propre usage. Vous ne pouvez pas partager, '
+          'vendre ni distribuer le fichier ou ses pages, sous forme numérique '
+          'ou imprimée.',
     // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
     // line under the books' picture of "Une déclaration fausse".
     BookLine.liarExample =>
@@ -195,6 +218,38 @@ mixin FrBook on WordingBase, FrCommon {
             'reste la ligne 2 et la colonne 3 pour l’étoile. Tinsel est dans '
             'la même zone que l’étoile, mais pas Juniper : c’est donc Tinsel '
             'qui l’a trouvée.',
+    },
+    // The first two of the three examples (owner, 2026-12-10, TODO 295: one
+    // per step). Agent draft, read by nobody fluent.
+    BookModeLine.exampleRead => switch (mode) {
+      Mode.detective || Mode.cat =>
+        'Anna dit qu’elle était dans la **colonne 2**. Sa déclaration '
+            'autorise les trois cases cochées, et aucune autre. Lisez chaque '
+            'carte de cette façon.',
+      Mode.christmas =>
+        'Juniper dit qu’elle était dans la **colonne 2**. Sa déclaration '
+            'autorise les trois cases cochées, et aucune autre. Lisez chaque '
+            'carte de cette façon.',
+    },
+    BookModeLine.examplePlace => switch (mode) {
+      Mode.detective =>
+        'Anna dit aussi qu’elle était dans la **Cuisine**, la ligne du '
+            'haut. Une seule case se trouve à la fois dans la colonne 2 et '
+            'dans la Cuisine : Anna s’y place donc. Marquez d’une croix les '
+            'autres cases de sa ligne et de sa colonne, car personne d’autre '
+            'ne peut s’y trouver.',
+      Mode.cat =>
+        'Anna dit aussi qu’elle était dans la **Cuisine**, la ligne du '
+            'haut. Une seule case se trouve à la fois dans la colonne 2 et '
+            'dans la Cuisine : Anna s’y place donc. Marquez d’une croix les '
+            'autres cases de sa ligne et de sa colonne, car aucun autre chat '
+            'ne peut s’y trouver.',
+      Mode.christmas =>
+        'Juniper dit aussi qu’elle était dans la **Cuisine**, la ligne du '
+            'haut. Une seule case se trouve à la fois dans la colonne 2 et '
+            'dans la Cuisine : Juniper s’y place donc. Marquez d’une croix '
+            'les autres cases de sa ligne et de sa colonne, car aucun autre '
+            'personnage ne peut s’y trouver.',
     },
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective => 'Au plus une personne par ligne et par colonne.',

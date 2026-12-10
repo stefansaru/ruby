@@ -9,16 +9,28 @@ import 'package:ruby/widgets/tab_spot.dart';
 
 /// The place for a name that wants [want] squares across on [map]: one
 /// line a row, `#` a bare square of the area, `o` one of its squares with
-/// an object, `.` a square of another area; `@` a bare square of the area
+/// an object, `.` a square of another area, `^` one of another area under
+/// whose top wall that area's name hangs; `@` a bare square of the area
 /// where someone stands.
 TabPlace? placeOn(List<String> map, int want) => tabPlace(
   rows: map.length,
   cols: map.first.length,
   mine: (int r, int k) =>
-      r >= 0 && k >= 0 && r < map.length && k < map[r].length && map[r][k] != '.',
+      r >= 0 &&
+      k >= 0 &&
+      r < map.length &&
+      k < map[r].length &&
+      map[r][k] != '.' &&
+      map[r][k] != '^',
   bare: (int r, int k) => map[r][k] != 'o',
   fits: (int squares) => squares >= want,
   taken: (int r, int k) => map[r][k] == '@',
+  hung: (int r, int k) =>
+      r >= 0 &&
+      k >= 0 &&
+      r < map.length &&
+      k < map[r].length &&
+      map[r][k] == '^',
 );
 
 void main() {
@@ -89,14 +101,45 @@ void main() {
     expect(placeOn(<String>['o', '@'], 1), const TabPlace(0, 0, 1));
   });
 
+  test(
+    'APP-UX-008 TODO 297 (owner, 2026-12-10, the solutions of the books): '
+    'a name never stands on a wall another name hangs from, so no two tags '
+    'are side by side; it stays where it hung, or goes where no name hangs',
+    () {
+      // The Street over the Shop (case 35 of the English detective book): the
+      // find on the Street's top left, the Shop's name hanging under the wall
+      // the Street's would stand on.
+      expect(placeOn(<String>['@#', '##', '^.'], 1), const TabPlace(0, 0, 1));
+      // The wall under the bottom row's first square is free: it stands
+      // there; wanting two squares it would reach over the other name, so it
+      // stays.
+      expect(
+        placeOn(<String>['@##', '.##', '..^'], 1),
+        const TabPlace(1, 1, 1, low: true),
+      );
+      expect(
+        placeOn(<String>['@##', '.##', '..^'], 2),
+        const TabPlace(0, 0, 2),
+      );
+      // Rule 2, one square wide with an object on top: it hangs over the
+      // object instead of standing over the other name.
+      expect(placeOn(<String>['o', '#', '^'], 1), const TabPlace(0, 0, 1));
+      expect(
+        placeOn(<String>['o', '#', '.'], 1),
+        const TabPlace(1, 0, 1, low: true),
+      );
+      expect(placeOn(<String>['o', '@', '^'], 1), const TabPlace(0, 0, 1));
+    },
+  );
+
   test("APP-UX-008 a run never crosses another area or the grid's edge; none "
       'for an area with no square', () {
     expect(placeOn(<String>['##.##'], 3), const TabPlace(0, 0, 2, cut: true));
     expect(placeOn(<String>['##.##'], 2), const TabPlace(0, 0, 2));
     expect(placeOn(<String>['...'], 1), isNull);
-    expect(const TabPlace(1, 1, 2, vertical: true, low: true).squares, <(
-      int,
-      int,
-    )>[(1, 1), (0, 1)]);
+    expect(
+      const TabPlace(1, 1, 2, vertical: true, low: true).squares,
+      <(int, int)>[(1, 1), (0, 1)],
+    );
   });
 }

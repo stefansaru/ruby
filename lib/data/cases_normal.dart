@@ -852,45 +852,43 @@ extra E is not border
 solution A=1:1:3 B=1:5:2 C=1:6:6 D=1:4:5 E=1:2:4 V=1:3:1
 ''',
   '''
-case book-detective-03-28
-title The Hidden Diamond Ring in the Clearing
+case book-detective-03-27
+title The Hidden Gold Coin in the Clearing
 setting forest
-area A Cave
-area B Path
+area A Clearing
+area B Cabin
 area C Pines
-area D Clearing
-area E Cabin
-kind k block rock
-kind y block stalagmites
-kind e block pine tree
-kind l sit log
+area D Path
+area E Lake
+kind f block fence
+kind o block long table
 kind c sit chair
+kind e block pine tree
+kind u block bush
+kind k block rock
 grid Forest 6 6
-D.. E.. A.. A.. Ay1 A..
-Dl. E.. Ec. A.. Ay1 A..
-D.. E.. Ak. A.. A.. A..
-D.. C.. Ck. C.. C.. C..
-B.. Bk. Ce. C.. C.. C..
-B.. B.. C.. C.. Ce. C..
+E.. E.. Ce. C.. B.. Bo2
+E.. E.. C.. C.. Bc. Bo2
+E.. Ek. Ce. C.. B.. B..
+E.. Ek. Du. D.. B.. B..
+E.. Af1 Af1 Af1 A.. A..
+A.. A.. A.. A.. A.. A..
 person A Adam m
 person B Bea f
 person C Carl m
 person D Dana f
 person E Eva f
-silent V Val m
-clue A dir B 0 -1
-clue A is line row y
-clue B is not beside y
-clue B is row 3
-clue C offset E * 1
+silent V Vicky f
+clue A is beside k
+clue B is beside f
+clue C dir E 1 0
 clue D is on c
-clue E is corner
-extra A is in A
-extra B is border
-extra C is in C
-extra C is areacorner
-extra E is col 1
-solution A=1:1:4 B=1:3:6 C=1:4:2 D=1:2:3 E=1:6:1 V=1:5:5
+clue E is beside u
+extra A is border
+extra B is line col f
+extra C is in A
+extra C is row 5
+solution A=1:3:1 B=1:6:3 C=1:5:6 D=1:2:5 E=1:4:4 V=1:1:2
 ''',
   '''
 case normal-022
@@ -1060,52 +1058,45 @@ extra D is on d
 solution A=1:5:1 B=1:1:5 C=1:2:4 D=1:4:6 E=1:3:3 V=1:6:2
 ''',
   '''
-case book-detective-03-29
-title The Hidden Key in the Pines
+case book-detective-03-28
+title The Hidden Diamond Ring in the Clearing
 setting forest
-area A Pines
-area B Cave
-area C Path
+area A Cave
+area B Path
+area C Pines
 area D Clearing
 area E Cabin
-area F Lake
-kind e block pine tree
 kind k block rock
-kind g block log pile
-kind f block fence
-kind u block bush
-kind w block wardrobe
-grid Forest 7 7
-E.. Ew3 Ew3 E.. D.. D.. D..
-C.. E.. Df2 Df2 Df2 D.. D..
-Ck. C.. C.. Du. D.. Du. D..
-C.. B.. B.. B.. D.. D.. D..
-A.. F.. Bk. B.. B.. B.. Bg1
-Ae. F.. Bk. F.. B.. B.. Bg1
-A.. F.. Fk. Fk. F.. B.. Bg1
-person A Anna f
-person B Ben m
+kind y block stalagmites
+kind e block pine tree
+kind l sit log
+kind c sit chair
+grid Forest 6 6
+D.. E.. A.. A.. Ay1 A..
+Dl. E.. Ec. A.. Ay1 A..
+D.. E.. Ak. A.. A.. A..
+D.. C.. Ck. C.. C.. C..
+B.. Bk. Ce. C.. C.. C..
+B.. B.. C.. C.. Ce. C..
+person A Adam m
+person B Bea f
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eva f
-person F Faye f
-silent V Victor m
-clue A is not in B
-clue B dir D 0 1
-clue C is line col k
-clue C is in F
-clue D is line row k
-clue D is in B
-clue E is beside u
-clue E is col 7
-clue F is in C
-extra A is border
-extra A is beside k
-extra B is in D
-extra B is line col u
-extra D is not border
-extra F is line col e
-solution A=1:7:2 B=1:1:6 C=1:6:4 D=1:5:5 E=1:3:7 F=1:2:1 V=1:4:3
+silent V Val m
+clue A dir B 0 -1
+clue A is line row y
+clue B is not beside y
+clue B is row 3
+clue C offset E * 1
+clue D is on c
+clue E is corner
+extra A is in A
+extra B is border
+extra C is in C
+extra C is areacorner
+extra E is col 1
+solution A=1:1:4 B=1:3:6 C=1:4:2 D=1:2:3 E=1:6:1 V=1:5:5
 ''',
   '''
 case normal-027
@@ -1231,54 +1222,52 @@ extra D is line col u
 solution A=1:6:6 B=1:3:1 C=1:1:4 D=1:2:5 E=1:5:2 V=1:4:3
 ''',
   '''
-case book-detective-03-30
-title The Hidden Piggy Bank in the Clearing
+case book-detective-03-29
+title The Hidden Key in the Pines
 setting forest
-area A Cabin
+area A Pines
 area B Cave
 area C Path
-area D Pines
-area E Clearing
+area D Clearing
+area E Cabin
 area F Lake
-kind o block long table
-kind c sit chair
-kind t block table
-kind k block rock
-kind f block fence
 kind e block pine tree
-kind l sit log
-kind b sit boat
-kind i sit raft
+kind k block rock
+kind g block log pile
+kind f block fence
+kind u block bush
+kind w block wardrobe
 grid Forest 7 7
-C.. C.. C.. C.. D.. D.. D..
-Cf2 Cf2 Cf2 D.. D.. D.. De.
-Ac. C.. C.. C.. El. D.. De.
-At. Ao1 C.. C.. E.. Bk. B..
-Ac. Ao1 A.. F.. F.. F.. Fi4
-A.. A.. A.. F.. Fb3 Fb3 Fi4
-A.. A.. F.. F.. F.. F.. F..
+E.. Ew3 Ew3 E.. D.. D.. D..
+C.. E.. Df2 Df2 Df2 D.. D..
+Ck. C.. C.. Du. D.. Du. D..
+C.. B.. B.. B.. D.. D.. D..
+A.. F.. Bk. B.. B.. B.. Bg1
+Ae. F.. Bk. F.. B.. B.. Bg1
+A.. F.. Fk. Fk. F.. B.. Bg1
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
-person D Dana f
-person E Eli m
-person F Finn m
-silent V Vanda f
-clue A dir B -1 1
-clue A is not beside e
-clue B dir F -1 1
-clue B is col 5
-clue C is line col o
-clue D is line col c
-clue E only beside i
+person D Dan m
+person E Eva f
+person F Faye f
+silent V Victor m
+clue A is not in B
+clue B dir D 0 1
+clue C is line col k
+clue C is in F
+clue D is line row k
+clue D is in B
+clue E is beside u
+clue E is col 7
 clue F is in C
-clue F is line col f
-extra A is in D
-extra B is line col b
-extra C only beside f
-extra D is in A
-extra F is not border
-solution A=1:1:6 B=1:2:5 C=1:3:2 D=1:6:1 E=1:7:7 F=1:4:3 V=1:5:4
+extra A is border
+extra A is beside k
+extra B is in D
+extra B is line col u
+extra D is not border
+extra F is line col e
+solution A=1:7:2 B=1:1:6 C=1:6:4 D=1:5:5 E=1:3:7 F=1:2:1 V=1:4:3
 ''',
   '''
 case normal-031
@@ -1447,43 +1436,54 @@ extra E is border
 solution A=1:4:1 B=1:2:2 C=1:1:5 D=1:5:3 E=1:3:6 V=1:6:4
 ''',
   '''
-case book-detective-03-27
-title The Hidden Gold Coin in the Clearing
+case book-detective-03-30
+title The Hidden Piggy Bank in the Clearing
 setting forest
-area A Clearing
-area B Cabin
-area C Pines
-area D Path
-area E Lake
-kind f block fence
+area A Cabin
+area B Cave
+area C Path
+area D Pines
+area E Clearing
+area F Lake
 kind o block long table
 kind c sit chair
-kind e block pine tree
-kind u block bush
+kind t block table
 kind k block rock
-grid Forest 6 6
-E.. E.. Ce. C.. B.. Bo2
-E.. E.. C.. C.. Bc. Bo2
-E.. Ek. Ce. C.. B.. B..
-E.. Ek. Du. D.. B.. B..
-E.. Af1 Af1 Af1 A.. A..
-A.. A.. A.. A.. A.. A..
-person A Adam m
+kind f block fence
+kind e block pine tree
+kind l sit log
+kind b sit boat
+kind i sit raft
+grid Forest 7 7
+C.. C.. C.. C.. D.. D.. D..
+Cf2 Cf2 Cf2 D.. D.. D.. De.
+Ac. C.. C.. C.. El. D.. De.
+At. Ao1 C.. C.. E.. Bk. B..
+Ac. Ao1 A.. F.. F.. F.. Fi4
+A.. A.. A.. F.. Fb3 Fb3 Fi4
+A.. A.. F.. F.. F.. F.. F..
+person A Anna f
 person B Bea f
 person C Carl m
 person D Dana f
-person E Eva f
-silent V Vicky f
-clue A is beside k
-clue B is beside f
-clue C dir E 1 0
-clue D is on c
-clue E is beside u
-extra A is border
-extra B is line col f
-extra C is in A
-extra C is row 5
-solution A=1:3:1 B=1:6:3 C=1:5:6 D=1:2:5 E=1:4:4 V=1:1:2
+person E Eli m
+person F Finn m
+silent V Vanda f
+clue A dir B -1 1
+clue A is not beside e
+clue B dir F -1 1
+clue B is col 5
+clue C is line col o
+clue D is line col c
+clue E only beside i
+clue F is in C
+clue F is line col f
+extra A is in D
+extra B is line col b
+extra C only beside f
+extra D is in A
+extra F is not border
+solution A=1:1:6 B=1:2:5 C=1:3:2 D=1:6:1 E=1:7:7 F=1:4:3 V=1:5:4
 ''',
   '''
 case normal-036
@@ -1609,46 +1609,45 @@ extra E is in B
 solution A=1:3:2 B=1:5:5 C=1:1:6 D=1:6:4 E=1:2:1 V=1:4:3
 ''',
   '''
-case book-detective-04-37
-title The Secret Gold Coin in the Cafe
+case book-detective-04-38
+title The Secret Diamond Ring in the Park
 setting city
-area A Park
-area B Street
-area C Square
-area D Shop
-area E Cafe
-kind e block tree
-kind a sit car
-kind i block bin
-kind m block lamp
+area A Cafe
+area B Bank
+area C Shop
+area D Park
+area E Street
+kind k block counter
+kind y block bank teller counter
 kind s block shelf
-kind b block bookcase
-kind t block table
-kind c sit chair
+kind q block service counter
+kind h block hedge
+kind m block lamp
 grid City 6 6
-B.. Bi. B.. Ba1 Bi. B..
-B.. B.. B.. Ba1 B.. B..
-B.. E.. E.. Ec. A.. B..
-Db2 Db2 E.. Et. Ae. A..
-D.. D.. D.. C.. C.. A..
-D.. Ds. D.. Cm. C.. Cm.
-person A Anna f
-person B Ben m
+B.. B.. B.. B.. By2 By2
+B.. C.. C.. C.. B.. B..
+C.. C.. C.. A.. B.. B..
+Cs. Cq3 Cq3 A.. A.. A..
+Dh4 D.. E.. A.. A.. A..
+Dh4 D.. Em. A.. Ak1 Ak1
+person A Adam m
+person B Bea f
 person C Cora f
 person D Dana f
-person E Eva f
-silent V Viola f
-clue A dir E 0 1
-clue A is in B
-clue B is col 1
-clue C is line col e
-clue C is beside a
-clue D is not in D
-clue E is on c
-extra A is line row i
-extra B is in D
-extra D is line row b
-solution A=1:1:6 B=1:6:1 C=1:2:5 D=1:4:3 E=1:3:4 V=1:5:2
+person E Eli m
+silent V Vanda f
+clue A offset B -3 *
+clue A is border
+clue B offset E 2 *
+clue B is not beside k
+clue C with B
+clue D is in D
+clue E is beside s
+extra A is line col y
+extra B is in A
+extra C is line col k
+extra C is line row q
+solution A=1:2:6 B=1:5:4 C=1:4:5 D=1:6:2 E=1:3:1 V=1:1:3
 ''',
   '''
 case normal-040
@@ -1825,50 +1824,46 @@ extra C is line col z
 solution A=1:1:6 B=1:5:3 C=1:2:4 D=1:3:1 E=1:6:2 V=1:4:5
 ''',
   '''
-case book-detective-04-39
-title The Secret Key in the Shop
+case book-detective-04-37
+title The Secret Gold Coin in the Cafe
 setting city
-area A Square
-area B Cafe
-area C Street
-area D Park
-area E Shop
-area F Bank
-kind m block lamp
-kind o block long table
-kind c sit chair
-kind a sit car
+area A Park
+area B Street
+area C Square
+area D Shop
+area E Cafe
 kind e block tree
-kind d block clothes rack
-kind y block bank teller counter
-grid City 7 7
-A.. A.. Am. A.. A.. Am. E..
-F.. A.. B.. A.. E.. E.. E..
-F.. F.. B.. A.. A.. Ed3 Ed3
-Fy4 Fy4 Bo1 A.. A.. Ca2 E..
-B.. B.. Bo1 C.. C.. Ca2 C..
-De. D.. Bc. C.. C.. Cm. C..
-D.. B.. B.. C.. Cm. C.. C..
+kind a sit car
+kind i block bin
+kind m block lamp
+kind s block shelf
+kind b block bookcase
+kind t block table
+kind c sit chair
+grid City 6 6
+B.. Bi. B.. Ba1 Bi. B..
+B.. B.. B.. Ba1 B.. B..
+B.. E.. E.. Ec. A.. B..
+Db2 Db2 E.. Et. Ae. A..
+D.. D.. D.. C.. C.. A..
+D.. Ds. D.. Cm. C.. Cm.
 person A Anna f
 person B Ben m
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eva f
-person F Faye f
 silent V Viola f
-clue A is on a
-clue B is beside m
-clue C offset D * -1
-clue C is in F
-clue D only beside o
-clue E alone
-clue F is line row d
-extra B is line row c
-extra C is line col e
-extra E is line col d
-extra E is in E
-extra F is in A
-solution A=1:4:6 B=1:6:5 C=1:2:1 D=1:5:2 E=1:1:7 F=1:3:4 V=1:7:3
+clue A dir E 0 1
+clue A is in B
+clue B is col 1
+clue C is line col e
+clue C is beside a
+clue D is not in D
+clue E is on c
+extra A is line row i
+extra B is in D
+extra D is line row b
+solution A=1:1:6 B=1:6:1 C=1:2:5 D=1:4:3 E=1:3:4 V=1:5:2
 ''',
   '''
 case normal-045
@@ -1994,45 +1989,50 @@ extra D is not border
 solution A=1:1:1 B=1:4:3 C=1:6:2 D=1:5:5 E=1:3:6 V=1:2:4
 ''',
   '''
-case book-detective-04-38
-title The Secret Diamond Ring in the Park
+case book-detective-04-39
+title The Secret Key in the Shop
 setting city
-area A Cafe
-area B Bank
-area C Shop
+area A Square
+area B Cafe
+area C Street
 area D Park
-area E Street
-kind k block counter
-kind y block bank teller counter
-kind s block shelf
-kind q block service counter
-kind h block hedge
+area E Shop
+area F Bank
 kind m block lamp
-grid City 6 6
-B.. B.. B.. B.. By2 By2
-B.. C.. C.. C.. B.. B..
-C.. C.. C.. A.. B.. B..
-Cs. Cq3 Cq3 A.. A.. A..
-Dh4 D.. E.. A.. A.. A..
-Dh4 D.. Em. A.. Ak1 Ak1
-person A Adam m
-person B Bea f
+kind o block long table
+kind c sit chair
+kind a sit car
+kind e block tree
+kind d block clothes rack
+kind y block bank teller counter
+grid City 7 7
+A.. A.. Am. A.. A.. Am. E..
+F.. A.. B.. A.. E.. E.. E..
+F.. F.. B.. A.. A.. Ed3 Ed3
+Fy4 Fy4 Bo1 A.. A.. Ca2 E..
+B.. B.. Bo1 C.. C.. Ca2 C..
+De. D.. Bc. C.. C.. Cm. C..
+D.. B.. B.. C.. Cm. C.. C..
+person A Anna f
+person B Ben m
 person C Cora f
-person D Dana f
-person E Eli m
-silent V Vanda f
-clue A offset B -3 *
-clue A is border
-clue B offset E 2 *
-clue B is not beside k
-clue C with B
-clue D is in D
-clue E is beside s
-extra A is line col y
-extra B is in A
-extra C is line col k
-extra C is line row q
-solution A=1:2:6 B=1:5:4 C=1:4:5 D=1:6:2 E=1:3:1 V=1:1:3
+person D Dan m
+person E Eva f
+person F Faye f
+silent V Viola f
+clue A is on a
+clue B is beside m
+clue C offset D * -1
+clue C is in F
+clue D only beside o
+clue E alone
+clue F is line row d
+extra B is line row c
+extra C is line col e
+extra E is line col d
+extra E is in E
+extra F is in A
+solution A=1:4:6 B=1:6:5 C=1:2:1 D=1:5:2 E=1:1:7 F=1:3:4 V=1:7:3
 ''',
   '''
 case normal-049
@@ -4539,56 +4539,44 @@ extra F is line row r
 solution A=1:5:7 B=1:3:4 C=1:4:6 D=1:7:5 E=1:1:3 F=1:6:1 V=1:2:2
 ''',
   '''
-case book-detective-08-75
-title The Tiny Pocket Watch in the Deck
+case book-detective-08-74
+title The Tiny Crown in the Bridge
 setting ship
-area A Bridge
-area B Galley
-area C Bow
-area D Deck
-area E Hold
-area F Cabin
-kind x block ship wheel
-kind e block corner counter
-kind l block barrel
+area A Bow
+area B Hold
+area C Bridge
+area D Cabin
+area E Galley
 kind a block anchor winch
-kind j block cargo pallet
+kind k block crate
+kind x block ship wheel
 kind b sit bed
-kind t block table
-kind c sit chair
-grid Ship 7 7
-F.. F.. F.. F.. F.. Fc. A..
-Fb3 Fb3 B.. F.. F.. Ft. Ax.
-B.. B.. Bl. B.. B.. B.. Ej2
-B.. Be1 Be1 B.. B.. E.. Ej2
-Bl. B.. Be1 B.. B.. E.. E..
-Da. D.. D.. D.. E.. El. El.
-Ca. C.. D.. E.. E.. E.. E..
+kind e block corner counter
+grid Ship 6 6
+C.. C.. Aa. Aa. A.. A..
+C.. C.. Cx. A.. A.. B..
+E.. E.. Bk. B.. B.. B..
+E.. E.. Ee2 Bk. B.. B..
+E.. E.. Ee2 Ee2 E.. E..
+D.. D.. D.. D.. Db1 Db1
 person A Adam m
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
-person E Eli m
-person F Finn m
-silent V Vera f
-clue A offset C * 1
-clue A is line row j
-clue B is row 7
-clue C is row 4
-clue D is beside e
-clue E offset D * 2
-clue E is line row c
-clue F alone
-extra A is in B
-extra B is line col l
-extra B is in E
-extra C is not border
-extra D is line col b
-extra D is line row l
-extra E is in F
-extra F is in D
-extra F is line col e
-solution A=1:3:6 B=1:7:7 C=1:4:5 D=1:5:2 E=1:1:4 F=1:6:3 V=1:2:1
+person E Eva f
+silent V Vince m
+clue A is beside x
+clue B is in C
+clue C only beside e
+clue D offset E * 3
+clue E is not beside x
+extra B is line row a
+extra C is row 5
+extra D is col 6
+extra D is areacorner
+extra E is line row b
+extra E is line col a
+solution A=1:2:2 B=1:1:1 C=1:5:5 D=1:4:6 E=1:6:3 V=1:3:4
 ''',
   '''
 case normal-108
@@ -4784,54 +4772,56 @@ extra F is in E
 solution A=1:2:1 B=1:5:2 C=1:1:5 D=1:3:3 E=1:6:6 F=1:4:4 V=1:7:7
 ''',
   '''
-case book-detective-08-76
-title The Tiny Painting in the Galley
+case book-detective-08-75
+title The Tiny Pocket Watch in the Deck
 setting ship
-area A Cabin
-area B Deck
-area C Hold
-area D Bridge
-area E Galley
-area F Bow
-kind b sit bed
-kind h sit corner bench
-kind y sit deckchair
-kind l block barrel
+area A Bridge
+area B Galley
+area C Bow
+area D Deck
+area E Hold
+area F Cabin
 kind x block ship wheel
-kind s block corner desk
+kind e block corner counter
+kind l block barrel
+kind a block anchor winch
+kind j block cargo pallet
+kind b sit bed
+kind t block table
 kind c sit chair
-kind i block kitchen worktop
-kind n sit long bench
 grid Ship 7 7
-Ei4 Ei4 C.. C.. Cl. C.. B..
-E.. E.. E.. B.. C.. C.. B..
-F.. F.. B.. B.. B.. B.. B..
-F.. F.. Bh2 B.. B.. By. B..
-Fn5 F.. Bh2 Bh2 D.. Dx. D..
-Fn5 Ds3 Ds3 Dc. D.. D.. D..
-Fn5 D.. Ds3 Ab1 Ab1 A.. A..
+F.. F.. F.. F.. F.. Fc. A..
+Fb3 Fb3 B.. F.. F.. Ft. Ax.
+B.. B.. Bl. B.. B.. B.. Ej2
+B.. Be1 Be1 B.. B.. E.. Ej2
+Bl. B.. Be1 B.. B.. E.. E..
+Da. D.. D.. D.. E.. El. El.
+Ca. C.. D.. E.. E.. E.. E..
 person A Adam m
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 person D Dana f
-person E Eva f
+person E Eli m
 person F Finn m
-silent V Vicky f
-clue A is not in B
-clue B offset E * 3
-clue B alone
-clue C is line col n
-clue D offset A -1 *
-clue D is row 3
-clue E is in A
-clue F is beside l
-extra A is line row y
-extra B is in D
-extra C is areacorner
-extra D is in B
-extra E only on b
-extra F is line row l
-solution A=1:4:2 B=1:6:7 C=1:2:1 D=1:3:5 E=1:7:4 F=1:1:6 V=1:5:3
+silent V Vera f
+clue A offset C * 1
+clue A is line row j
+clue B is row 7
+clue C is row 4
+clue D is beside e
+clue E offset D * 2
+clue E is line row c
+clue F alone
+extra A is in B
+extra B is line col l
+extra B is in E
+extra C is not border
+extra D is line col b
+extra D is line row l
+extra E is in F
+extra F is in D
+extra F is line col e
+solution A=1:3:6 B=1:7:7 C=1:4:5 D=1:5:2 E=1:1:4 F=1:6:3 V=1:2:1
 ''',
   '''
 case normal-113
@@ -4986,54 +4976,54 @@ extra F is line row w
 solution A=1:2:2 B=1:4:6 C=1:7:7 D=1:3:4 E=1:1:1 F=1:5:3 V=1:6:5
 ''',
   '''
-case book-detective-08-77
-title The Tiny Gold Coin in the Hold
+case book-detective-08-76
+title The Tiny Painting in the Galley
 setting ship
-area A Deck
-area B Bow
-area C Bridge
-area D Galley
-area E Hold
-area F Cabin
-kind y sit deckchair
-kind n sit long bench
-kind x block ship wheel
-kind i block kitchen worktop
-kind t block table
-kind c sit chair
-kind l block barrel
+area A Cabin
+area B Deck
+area C Hold
+area D Bridge
+area E Galley
+area F Bow
 kind b sit bed
+kind h sit corner bench
+kind y sit deckchair
+kind l block barrel
+kind x block ship wheel
+kind s block corner desk
+kind c sit chair
+kind i block kitchen worktop
+kind n sit long bench
 grid Ship 7 7
-F.. F.. Fb4 Fb4 F.. Dt. Dc.
-Fb3 Fb3 F.. F.. F.. D.. D..
-F.. F.. Fc. F.. Di2 D.. C..
-F.. Fc. E.. El. Di2 D.. C..
-F.. A.. E.. E.. D.. Cx. C..
-Ay. A.. A.. Bn1 Bn1 Bn1 B..
-A.. Ay. A.. B.. B.. B.. B..
+Ei4 Ei4 C.. C.. Cl. C.. B..
+E.. E.. E.. B.. C.. C.. B..
+F.. F.. B.. B.. B.. B.. B..
+F.. F.. Bh2 B.. B.. By. B..
+Fn5 F.. Bh2 Bh2 D.. Dx. D..
+Fn5 Ds3 Ds3 Dc. D.. D.. D..
+Fn5 D.. Ds3 Ab1 Ab1 A.. A..
 person A Adam m
 person B Ben m
 person C Carl m
 person D Dana f
 person E Eva f
 person F Finn m
-silent V Vera f
-clue A is beside b
-clue B is line col c
-clue C is beside n
-clue C is col 7
-clue D with F
-clue D is on c
-clue E is line row b
-clue F is row 2
-extra A is col 1
-extra B is line row x
-extra B is line col b
-extra D is areacorner
-extra E is col 5
-extra F is in F
-extra F is line col n
-solution A=1:3:1 B=1:5:3 C=1:6:7 D=1:4:2 E=1:1:5 F=1:2:4 V=1:7:6
+silent V Vicky f
+clue A is not in B
+clue B offset E * 3
+clue B alone
+clue C is line col n
+clue D offset A -1 *
+clue D is row 3
+clue E is in A
+clue F is beside l
+extra A is line row y
+extra B is in D
+extra C is areacorner
+extra D is in B
+extra E only on b
+extra F is line row l
+solution A=1:4:2 B=1:6:7 C=1:2:1 D=1:3:5 E=1:7:4 F=1:1:6 V=1:5:3
 ''',
   '''
 case normal-117
@@ -5234,44 +5224,54 @@ extra E is beside t
 solution A=1:3:1 B=1:6:2 C=1:5:4 D=1:1:7 E=1:7:5 F=1:2:3 V=1:4:6
 ''',
   '''
-case book-detective-08-74
-title The Tiny Crown in the Bridge
+case book-detective-08-77
+title The Tiny Gold Coin in the Hold
 setting ship
-area A Bow
-area B Hold
+area A Deck
+area B Bow
 area C Bridge
-area D Cabin
-area E Galley
-kind a block anchor winch
-kind k block crate
+area D Galley
+area E Hold
+area F Cabin
+kind y sit deckchair
+kind n sit long bench
 kind x block ship wheel
+kind i block kitchen worktop
+kind t block table
+kind c sit chair
+kind l block barrel
 kind b sit bed
-kind e block corner counter
-grid Ship 6 6
-C.. C.. Aa. Aa. A.. A..
-C.. C.. Cx. A.. A.. B..
-E.. E.. Bk. B.. B.. B..
-E.. E.. Ee2 Bk. B.. B..
-E.. E.. Ee2 Ee2 E.. E..
-D.. D.. D.. D.. Db1 Db1
+grid Ship 7 7
+F.. F.. Fb4 Fb4 F.. Dt. Dc.
+Fb3 Fb3 F.. F.. F.. D.. D..
+F.. F.. Fc. F.. Di2 D.. C..
+F.. Fc. E.. El. Di2 D.. C..
+F.. A.. E.. E.. D.. Cx. C..
+Ay. A.. A.. Bn1 Bn1 Bn1 B..
+A.. Ay. A.. B.. B.. B.. B..
 person A Adam m
-person B Bea f
+person B Ben m
 person C Carl m
 person D Dana f
 person E Eva f
-silent V Vince m
-clue A is beside x
-clue B is in C
-clue C only beside e
-clue D offset E * 3
-clue E is not beside x
-extra B is line row a
-extra C is row 5
-extra D is col 6
+person F Finn m
+silent V Vera f
+clue A is beside b
+clue B is line col c
+clue C is beside n
+clue C is col 7
+clue D with F
+clue D is on c
+clue E is line row b
+clue F is row 2
+extra A is col 1
+extra B is line row x
+extra B is line col b
 extra D is areacorner
-extra E is line row b
-extra E is line col a
-solution A=1:2:2 B=1:1:1 C=1:5:5 D=1:4:6 E=1:6:3 V=1:3:4
+extra E is col 5
+extra F is in F
+extra F is line col n
+solution A=1:3:1 B=1:5:3 C=1:6:7 D=1:4:2 E=1:1:5 F=1:2:4 V=1:7:6
 ''',
   '''
 case normal-122
@@ -5467,44 +5467,56 @@ extra F is line row o
 solution A=1:2:1 B=1:4:2 C=1:6:3 D=1:7:7 E=1:1:4 F=1:5:6 V=1:3:5
 ''',
   '''
-case book-detective-09-84
-title The Curious Crown in the Field
+case book-detective-09-85
+title The Curious Pocket Watch in the Kitchen
 setting camp
-area A Field
-area B Fire Ring
-area C Woods
-area D Tents
-area E Lake
-kind v block volleyball net
+area A Kitchen
+area B Field
+area C Lake
+area D Woods
+area E Fire Ring
+area F Tents
+kind r block kitchen worktop
+kind o block long table
+kind w block duck
+kind e block tree
+kind k block rock
 kind f block campfire
-kind y block pine tree
+kind l sit log
 kind n sit tent
-kind s block reeds
-grid Camp 6 6
-C.. Cy. Bf. D.. D.. Dn.
-C.. C.. B.. B.. E.. D..
-A.. A.. B.. B.. E.. E..
-Av1 A.. B.. B.. Es2 Es2
-Av1 A.. E.. E.. Es2 E..
-Av1 A.. E.. E.. E.. E..
+grid Camp 7 7
+D.. D.. D.. D.. Dk. Ar1 Ar1
+D.. Dk. D.. De. D.. A.. A..
+D.. D.. De. D.. E.. E.. A..
+B.. F.. Fn. F.. El. E.. E..
+Bo2 B.. E.. Ef. E.. E.. E..
+Bo2 B.. El. C.. C.. E.. E..
+B.. B.. E.. C.. C.. Cw. Cw.
 person A Anna f
-person B Ben m
-person C Cora f
-person D Dana f
-person E Eli m
-silent V Val m
-clue A is row 6
-clue B dir C 0 -1
-clue C is in C
-clue D is in D
-clue D is col 4
-clue E is row 4
-extra A is line col s
-extra B is beside v
-extra B is border
-extra C only beside y
-extra E is in B
-solution A=1:6:5 B=1:3:1 C=1:2:2 D=1:1:4 E=1:4:3 V=1:5:6
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eva f
+person F Finn m
+silent V Vicky f
+clue A is line row o
+clue B dir A 1 1
+clue B is not border
+clue C is in E
+clue C is not beside l
+clue D only beside e
+clue E is not in E
+clue F with E
+clue F is col 7
+extra A is areacorner
+extra A is line row f
+extra B is col 3
+extra C is on l
+extra D is line col e
+extra D only beside k
+extra E is beside r
+extra F is line row e
+solution A=1:5:2 B=1:6:3 C=1:4:5 D=1:1:4 E=1:2:6 F=1:3:7 V=1:7:1
 ''',
   '''
 case normal-127
@@ -5662,56 +5674,52 @@ extra E is line row b
 solution A=1:6:5 B=1:5:1 C=1:2:7 D=1:1:3 E=1:4:4 F=1:7:2 V=1:3:6
 ''',
   '''
-case book-detective-09-85
-title The Curious Pocket Watch in the Kitchen
+case book-detective-09-86
+title The Curious Painting in the Kitchen
 setting camp
-area A Kitchen
-area B Field
-area C Lake
-area D Woods
-area E Fire Ring
-area F Tents
-kind r block kitchen worktop
-kind o block long table
-kind w block duck
-kind e block tree
+area A Field
+area B Lake
+area C Woods
+area D Tents
+area E Kitchen
+area F Fire Ring
+kind 0 sit camp chair
 kind k block rock
-kind f block campfire
+kind b sit canoe
+kind y block pine tree
 kind l sit log
 kind n sit tent
+kind g block corner counter
+kind c sit chair
+kind f block campfire
 grid Camp 7 7
-D.. D.. D.. D.. Dk. Ar1 Ar1
-D.. Dk. D.. De. D.. A.. A..
-D.. D.. De. D.. E.. E.. A..
-B.. F.. Fn. F.. El. E.. E..
-Bo2 B.. E.. Ef. E.. E.. E..
-Bo2 B.. El. C.. C.. E.. E..
-B.. B.. E.. C.. C.. Cw. Cw.
-person A Anna f
+B.. Bk. B.. Cl. C.. C.. C..
+B.. B.. B.. Cy. C.. C.. C..
+B.. B.. Bb1 Bb1 C.. C.. Cy.
+F.. F.. F.. F.. F.. C.. E..
+F.. F.. E.. Ff. Dn. D.. Eg2
+A.. A.. E.. E.. D.. Eg2 Eg2
+A.. A0. E.. E.. E.. Ec. E..
+person A Adam m
 person B Bea f
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eva f
-person F Finn m
-silent V Vicky f
-clue A is line row o
-clue B dir A 1 1
-clue B is not border
-clue C is in E
-clue C is not beside l
-clue D only beside e
-clue E is not in E
-clue F with E
-clue F is col 7
-extra A is areacorner
-extra A is line row f
-extra B is col 3
-extra C is on l
-extra D is line col e
-extra D only beside k
-extra E is beside r
-extra F is line row e
-solution A=1:5:2 B=1:6:3 C=1:4:5 D=1:1:4 E=1:2:6 F=1:3:7 V=1:7:1
+person F Faye f
+silent V Vlad m
+clue A dir F -1 1
+clue A is on n
+clue B is line col y
+clue C is beside f
+clue D is in A
+clue E is beside k
+clue E is areacorner
+clue F is border
+clue F is in E
+extra B is line row y
+extra D is beside 0
+extra F is line col b
+solution A=1:5:5 B=1:2:7 C=1:4:4 D=1:6:2 E=1:1:1 F=1:7:3 V=1:3:6
 ''',
   '''
 case normal-131
@@ -5914,52 +5922,49 @@ extra F is line row a
 solution A=1:3:6 B=1:4:7 C=1:6:4 D=1:2:5 E=1:7:1 F=1:1:3 V=1:5:2
 ''',
   '''
-case book-detective-09-86
-title The Curious Painting in the Kitchen
+case book-detective-09-87
+title The Curious Gold Coin in the Woods
 setting camp
-area A Field
-area B Lake
+area A Tents
+area B Fire Ring
 area C Woods
-area D Tents
-area E Kitchen
-area F Fire Ring
-kind 0 sit camp chair
-kind k block rock
-kind b sit canoe
-kind y block pine tree
-kind l sit log
+area D Field
+area E Lake
+area F Kitchen
 kind n sit tent
-kind g block corner counter
-kind c sit chair
 kind f block campfire
+kind e block tree
+kind l sit log
+kind o block long table
+kind s block reeds
+kind g block corner counter
 grid Camp 7 7
-B.. Bk. B.. Cl. C.. C.. C..
-B.. B.. B.. Cy. C.. C.. C..
-B.. B.. Bb1 Bb1 C.. C.. Cy.
-F.. F.. F.. F.. F.. C.. E..
-F.. F.. E.. Ff. Dn. D.. Eg2
-A.. A.. E.. E.. D.. Eg2 Eg2
-A.. A0. E.. E.. E.. Ec. E..
+A.. D.. D.. Cl. C.. C.. C..
+An. D.. Do1 C.. Ce. C.. C..
+D.. D.. Do1 C.. C.. C.. E..
+D.. D.. Ce. C.. E.. E.. Es2
+D.. D.. Bf. B.. E.. Es2 Es2
+F.. F.. B.. F.. F.. Fg3 E..
+F.. F.. F.. F.. Fg3 Fg3 E..
 person A Adam m
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dana f
 person E Eva f
 person F Faye f
-silent V Vlad m
-clue A dir F -1 1
-clue A is on n
-clue B is line col y
-clue C is beside f
-clue D is in A
-clue E is beside k
-clue E is areacorner
-clue F is border
-clue F is in E
-extra B is line row y
-extra D is beside 0
-extra F is line col b
-solution A=1:5:5 B=1:2:7 C=1:4:4 D=1:6:2 E=1:1:1 F=1:7:3 V=1:3:6
+silent V Vera f
+clue A is line row f
+clue B is not border
+clue C is col 7
+clue D only beside g
+clue E only on l
+clue F is not in D
+clue F is line row n
+extra A is in D
+extra B is row 4
+extra C only beside s
+extra F only beside e
+solution A=1:5:1 B=1:4:2 C=1:3:7 D=1:6:5 E=1:1:4 F=1:2:6 V=1:7:3
 ''',
   '''
 case normal-136
@@ -6109,49 +6114,44 @@ extra F only beside t
 solution A=1:6:1 B=1:3:5 C=1:5:3 D=1:2:4 E=1:7:2 F=1:1:7 V=1:4:6
 ''',
   '''
-case book-detective-09-87
-title The Curious Gold Coin in the Woods
+case book-detective-09-84
+title The Curious Crown in the Field
 setting camp
-area A Tents
+area A Field
 area B Fire Ring
 area C Woods
-area D Field
+area D Tents
 area E Lake
-area F Kitchen
-kind n sit tent
+kind v block volleyball net
 kind f block campfire
-kind e block tree
-kind l sit log
-kind o block long table
+kind y block pine tree
+kind n sit tent
 kind s block reeds
-kind g block corner counter
-grid Camp 7 7
-A.. D.. D.. Cl. C.. C.. C..
-An. D.. Do1 C.. Ce. C.. C..
-D.. D.. Do1 C.. C.. C.. E..
-D.. D.. Ce. C.. E.. E.. Es2
-D.. D.. Bf. B.. E.. Es2 Es2
-F.. F.. B.. F.. F.. Fg3 E..
-F.. F.. F.. F.. Fg3 Fg3 E..
-person A Adam m
+grid Camp 6 6
+C.. Cy. Bf. D.. D.. Dn.
+C.. C.. B.. B.. E.. D..
+A.. A.. B.. B.. E.. E..
+Av1 A.. B.. B.. Es2 Es2
+Av1 A.. E.. E.. Es2 E..
+Av1 A.. E.. E.. E.. E..
+person A Anna f
 person B Ben m
 person C Cora f
 person D Dana f
-person E Eva f
-person F Faye f
-silent V Vera f
-clue A is line row f
-clue B is not border
-clue C is col 7
-clue D only beside g
-clue E only on l
-clue F is not in D
-clue F is line row n
-extra A is in D
-extra B is row 4
-extra C only beside s
-extra F only beside e
-solution A=1:5:1 B=1:4:2 C=1:3:7 D=1:6:5 E=1:1:4 F=1:2:6 V=1:7:3
+person E Eli m
+silent V Val m
+clue A is row 6
+clue B dir C 0 -1
+clue C is in C
+clue D is in D
+clue D is col 4
+clue E is row 4
+extra A is line col s
+extra B is beside v
+extra B is border
+extra C only beside y
+extra E is in B
+solution A=1:6:5 B=1:3:1 C=1:2:2 D=1:1:4 E=1:4:3 V=1:5:6
 ''',
   '''
 case normal-140

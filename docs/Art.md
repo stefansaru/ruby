@@ -4251,6 +4251,13 @@ The prompt (`tool/sprite_prompts_round15.py`, wired in at the end of `_round14.p
   the file replaced is kept once in `output/old/washing_line_v1_before_one_side.png`. The
   cutter warns when the drawing is still dark or less than 2.5 times as tall as wide.
   Nothing is cut until the sheet is in `sprites/`.
+- **Cut 2026-12-10** from `input/clothes.png` (copied to `sprites/objects_washing_line_1.png`;
+  `round15.cut_all` run on its own, 121 pixels of white fringe cleared): a pole with five
+  pieces, yellow, blue, red, green and white, all hanging to the left, stored 48 x 144 on
+  its own grid (12.44). The sheet drew the line thin: it takes half the square's width,
+  where the old drawing and the standing variant 2 fill it. The owner saw the three side
+  by side and ruled **"Keep it"** (TODO 226 closed). The Cats book's Rooftops pictures
+  show it from the build of TODO 300.
 - The same day the prompt writer's catalogue of objects of several squares (`LONG_OBJECTS` in
   `tool/write_sprite_prompts.py`) takes the bathtub as a seat, as `lib/data/` has had it since
   problem 118 earlier that day; until then the writer stopped on "the plan of objects of several

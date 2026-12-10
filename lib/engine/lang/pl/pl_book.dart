@@ -87,7 +87,31 @@ mixin PlBook on WordingBase, PlNames, PlStory {
     BookLine.pagesRange => 'strony {from}–{to}',
     // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
     BookLine.appCode => 'Kod do aplikacji {code}',
-    BookLine.stuckCode => 'Nie wiesz, co dalej? W grze otwórz drzwi Książka (albo Kod z książki w menu) i wpisz kod sprawy. Ustaw na planszy te osoby, których miejsca znasz, a potem poproś o podpowiedź.',
+    // Agent draft (2026-12-10, TODO 296), read by nobody fluent: the last
+    // tip of the "stuck" heading; the tip of the book code until then.
+    BookLine.stuckApp =>
+      'W aplikacji podpowiedź prowadzi cię przez sprawę na planszy, krok po '
+          'kroku, i przy każdym kroku podaje powód. Ta książka pokazuje tylko '
+          'rozwiązane plansze, od strony {page}. Więcej na '
+          'jini.solutions/ruby.',
+    // Agent draft (2026-12-10, TODO 295), read by nobody fluent.
+    BookLine.examples => 'Przykłady',
+    // The copyright page (owner, 2026-12-10, TODO 298). Agent draft, read
+    // by nobody fluent; the font and holder names stay as in English.
+    BookLine.firstEdition => 'Wydanie pierwsze, {year}',
+    BookLine.rights => '© {year} Jini Solutions. Wszelkie prawa zastrzeżone.',
+    BookLine.noCopy =>
+      'Z wyjątkiem przypadków dozwolonych przez prawo żadna część tej '
+          'książki nie może być powielana, przechowywana w systemie '
+          'wyszukiwania informacji ani przekazywana w jakiejkolwiek formie i '
+          'za pomocą jakichkolwiek środków bez uprzedniej pisemnej zgody '
+          'wydawcy.',
+    BookLine.pdfLicence =>
+      'Ten plik PDF jest licencjonowany wyłącznie do twojego osobistego, '
+          'niekomercyjnego użytku. Możesz wydrukować na własny użytek tyle '
+          'kopii, ile chcesz. Nie wolno ci udostępniać, sprzedawać ani '
+          'rozpowszechniać pliku ani jego stron, ani w formie cyfrowej, ani '
+          'drukowanej.',
     // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
     // line under the books' picture of "Jedna fałszywa wypowiedź".
     BookLine.liarExample =>
@@ -192,6 +216,34 @@ mixin PlBook on WordingBase, PlNames, PlStory {
             'pozostałego rzędu 2 i pozostałej kolumny 3. Tinsel jest w tym '
             'samym obszarze co gwiazda, a Juniper jest poza nim. To Tinsel '
             'znalazł gwiazdę.',
+    },
+    // The first two of the three examples (owner, 2026-12-10, TODO 295: one
+    // per step). Agent draft, read by nobody fluent; "kuchnia" in lower
+    // case inside a sentence, as the lessons write it.
+    BookModeLine.exampleRead => switch (mode) {
+      Mode.detective || Mode.cat =>
+        'Anna mówi, że była w **kolumnie 2**. Jej wypowiedź dopuszcza trzy '
+            'pola z ptaszkiem i żadnego innego. Tak czytaj każdą kartę.',
+      Mode.christmas =>
+        'Juniper mówi, że była w **kolumnie 2**. Jej wypowiedź dopuszcza '
+            'trzy pola z ptaszkiem i żadnego innego. Tak czytaj każdą kartę.',
+    },
+    BookModeLine.examplePlace => switch (mode) {
+      Mode.detective =>
+        'Anna mówi też, że była w **kuchni**, czyli w górnym rzędzie. Tylko '
+            'jedno pole jest jednocześnie w kolumnie 2 i w kuchni, więc tam ją '
+            'ustawiasz. Zaznacz krzyżykiem pozostałe pola w jej rzędzie i '
+            'kolumnie: nikt inny nie może na nich być.',
+      Mode.cat =>
+        'Anna mówi też, że była w **kuchni**, czyli w górnym rzędzie. Tylko '
+            'jedno pole jest jednocześnie w kolumnie 2 i w kuchni, więc tam ją '
+            'ustawiasz. Zaznacz krzyżykiem pozostałe pola w jej rzędzie i '
+            'kolumnie: żaden inny kot nie może na nich być.',
+      Mode.christmas =>
+        'Juniper mówi też, że była w **kuchni**, czyli w górnym rzędzie. '
+            'Tylko jedno pole jest jednocześnie w kolumnie 2 i w kuchni, więc '
+            'tam ją ustawiasz. Zaznacz krzyżykiem pozostałe pola w jej rzędzie '
+            'i kolumnie: żadna inna postać nie może na nich być.',
     },
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective =>

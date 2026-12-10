@@ -88,7 +88,31 @@ mixin EsBook on WordingBase, EsNames {
     BookLine.pagesRange => 'páginas {from}–{to}',
     // Book codes (owner, 2026-12-09; docs/features/BookCodes.md).
     BookLine.appCode => 'Código de la app {code}',
-    BookLine.stuckCode => '¿No sabes cómo seguir? En el juego, abre la puerta Libro (o Código de libro en el menú) y escribe el código del caso. Coloca a las personas cuya posición tengas clara y luego pide una pista.',
+    // Agent draft (2026-12-10, TODO 296), read by nobody fluent: the last
+    // tip of "Cuando no sepas cómo seguir"; the tip of the book code until
+    // then.
+    BookLine.stuckApp =>
+      'En la app, una pista te guía por el caso en el tablero, paso a paso, '
+          'con el motivo de cada paso. Este libro solo muestra los tableros '
+          'resueltos, a partir de la página {page}. Más información en '
+          'jini.solutions/ruby.',
+    // Agent draft (2026-12-10, TODO 295), read by nobody fluent.
+    BookLine.examples => 'Ejemplos',
+    // The copyright page (owner, 2026-12-10, TODO 298). Agent draft, read
+    // by nobody fluent; the font and holder names stay as in English.
+    BookLine.firstEdition => 'Primera edición, {year}',
+    BookLine.rights =>
+      '© {year} Jini Solutions. Todos los derechos reservados.',
+    BookLine.noCopy =>
+      'Salvo en los casos previstos por la ley, no se permite la '
+          'reproducción total o parcial de este libro, ni su incorporación a '
+          'un sistema informático, ni su transmisión en cualquier forma o por '
+          'cualquier medio, sin el permiso previo y por escrito del editor.',
+    BookLine.pdfLicence =>
+      'Este PDF se te concede con licencia para tu uso personal y no '
+          'comercial. Puedes imprimir tantas copias como quieras para tu '
+          'propio uso. No puedes compartir, vender ni distribuir el archivo '
+          'ni sus páginas, ni en formato digital ni impreso.',
     // Agent draft (2026-12-09, TODO 281), read by nobody fluent: the worked
     // line under the books' picture of "Una declaración falsa".
     BookLine.liarExample =>
@@ -195,6 +219,35 @@ mixin EsBook on WordingBase, EsNames {
             'casilla donde se cruzan la fila 2 y la columna 3. Tinsel está en '
             'la misma zona que la estrella y Juniper no, así que Tinsel la '
             'encontró.',
+    },
+    // The first two of the three examples (owner, 2026-12-10, TODO 295: one
+    // per step). Agent draft, read by nobody fluent.
+    BookModeLine.exampleRead => switch (mode) {
+      Mode.detective || Mode.cat =>
+        'Anna dice que estaba en la **columna 2**. Su declaración permite '
+            'las tres casillas con marca verde y ninguna otra. Lee así cada '
+            'tarjeta.',
+      Mode.christmas =>
+        'Juniper dice que estaba en la **columna 2**. Su declaración permite '
+            'las tres casillas con marca verde y ninguna otra. Lee así cada '
+            'tarjeta.',
+    },
+    BookModeLine.examplePlace => switch (mode) {
+      Mode.detective =>
+        'Anna también dice que estaba en la **Cocina**, la fila de arriba. '
+            'Solo una casilla está a la vez en la columna 2 y en la Cocina, '
+            'así que Anna va ahí. Tacha las demás casillas de su fila y de su '
+            'columna: nadie más puede estar en ellas.',
+      Mode.cat =>
+        'Anna también dice que estaba en la **Cocina**, la fila de arriba. '
+            'Solo una casilla está a la vez en la columna 2 y en la Cocina, '
+            'así que Anna va ahí. Tacha las demás casillas de su fila y de su '
+            'columna: ningún otro gato puede estar en ellas.',
+      Mode.christmas =>
+        'Juniper también dice que estaba en la **Cocina**, la fila de '
+            'arriba. Solo una casilla está a la vez en la columna 2 y en la '
+            'Cocina, así que Juniper va ahí. Tacha las demás casillas de su '
+            'fila y de su columna: ningún otro personaje puede estar en ellas.',
     },
     BookModeLine.onePerLine => switch (mode) {
       Mode.detective => 'Como mucho una persona por fila y por columna.',

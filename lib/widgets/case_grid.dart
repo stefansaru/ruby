@@ -615,7 +615,10 @@ class CaseGrid extends StatelessWidget {
                   solidTabs: solidTabs,
                   marks: onPaper ? null : marks,
                   pulse: pulse,
-                  glass: onPaper ? -1 : glass,
+                  // On paper too: the books' solved maps lay the glass
+                  // over the find (owner, 2026-12-10, TODO 297); none
+                  // there until that day.
+                  glass: glass,
                   glassPop: glassPop,
                   glassArrive: glassArrive,
                   arriveFrom: arriveFrom,

@@ -47,9 +47,7 @@ void main() {
 
     testWidgets('APP-UX-008 problem 125 in ${language.name}: the Balcony over '
         'its steps at its top left; the Roofs and the Attic at their top '
-        'left, down their column when they do not fit across', (
-      tester,
-    ) async {
+        'left, down their column when they do not fit across', (tester) async {
       await loadGameFonts(tester);
       setLanguage(language);
       final c = parseCase(problem125);
@@ -133,12 +131,31 @@ void main() {
   testWidgets('APP-UX-008 R45: a tab over a head moves to the bottom wall, '
       'and a tap finds it there', (tester) async {
     await loadGameFonts(tester);
-    final c = parseCase(problem5);
+    // In input/5 as it is, the Cafe's name hangs from the wall under the
+    // Lawn's lowest row, (2, 0): the Lawn's name stays over the head
+    // rather than stand on that wall (owner, 2026-12-10, TODO 297: no two
+    // tags side by side; until then it moved there).
+    final crowded = parseCase(problem5);
+    final cg = phoneGeometry(crowded, 0);
+    final lawnTab = tabOf(crowded, cg, 'Lawn');
+    expect(lawnTab.at, cg.rectOf(0, 0).topLeft);
+    final cpos = List<int>.filled(crowded.people.length, -1);
+    cpos[0] = crowded.grids[0].cellAt[0][0];
+    final stayed = areaTabs(
+      crowded,
+      cg,
+      tinyFace,
+      pos: cpos,
+    ).firstWhere((AreaTab t) => t.area == lawnTab.area);
+    expect(stayed.bottom, isFalse);
+    expect(stayed.at, cg.rectOf(0, 0).topLeft);
+    // With the Lawn one square longer, (2, 0), the Cafe's name hangs from
+    // (2, 1) and the wall under (2, 0) is free: the Lawn's name goes to
+    // its bottom wall, the left of its lowest row.
+    final c = parseCase(problem5.replaceFirst('A.. A.. E..', 'D.. A.. E..'));
     final g = phoneGeometry(c, 0);
     final lawn = tabOf(c, g, 'Lawn');
     expect(lawn.at, g.rectOf(0, 0).topLeft);
-    // Someone on the Lawn's top left: its name goes to its bottom wall,
-    // the left of its lowest row, (1, 0).
     final pos = List<int>.filled(c.people.length, -1);
     pos[0] = c.grids[0].cellAt[0][0];
     final moved = areaTabs(
@@ -148,11 +165,8 @@ void main() {
       pos: pos,
     ).firstWhere((AreaTab t) => t.area == lawn.area);
     expect(moved.bottom, isTrue);
-    expect(moved.at, g.rectOf(1, 0).bottomLeft);
-    expect(
-      areaTabAt(c, g, tinyFace, moved.box.center, pos: pos),
-      lawn.area,
-    );
+    expect(moved.at, g.rectOf(2, 0).bottomLeft);
+    expect(areaTabAt(c, g, tinyFace, moved.box.center, pos: pos), lawn.area);
   });
 
   testWidgets('APP-UX-008 every pack case in English and Romanian: the names '

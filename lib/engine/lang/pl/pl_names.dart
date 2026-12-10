@@ -211,8 +211,7 @@ mixin PlNames on WordingBase {
 
   /// "**kuchni**": the name of area [a] as "w" asks for it, bold and
   /// linked to the area.
-  String boldArea(CaseDef c, int a) =>
-      '**${areaMark(a, areaOf(c, a).where)}**';
+  String boldArea(CaseDef c, int a) => '**${areaMark(a, areaOf(c, a).where)}**';
 
   /// The grid [g] of case [c]: "Piętro".
   String gridName(CaseDef c, int g) => name(NameKind.grid, c.grids[g].label);

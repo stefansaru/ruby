@@ -279,14 +279,13 @@ class WordingPtPt extends WordingPtBr {
   @override
   String get bookCodePrompt =>
       'Introduz o código de 6 dígitos impresso por baixo de um caso no '
-          'livro.';
+      'livro.';
   @override
-  String get bookCodeTypo =>
-      'Esse código tem um erro. Verifica cada dígito.';
+  String get bookCodeTypo => 'Esse código tem um erro. Verifica cada dígito.';
   @override
   String get bookCodeUnknown =>
       'Nenhum caso dos livros tem este código. Verifica o código ou '
-          'atualiza o jogo.';
+      'atualiza o jogo.';
   @override
   String get caseLeaveAsk =>
       'Sair deste caso? As pessoas que colocaste vão perder-se.';

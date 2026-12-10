@@ -35,6 +35,11 @@ String? _fault(String line, {List<String> renderer = const <String>[]}) {
 const Map<String, List<String>> rendererMarks = <String, List<String>>{
   'bookLine pagesRange': <String>['{from}', '{to}'],
   'bookLine appCode': <String>['{code}'],
+  // The first page of the solutions (owner, 2026-12-10, TODO 296) and the
+  // year of the copyright page (TODO 298).
+  'bookLine stuckApp': <String>['{page}'],
+  'bookLine firstEdition': <String>['{year}'],
+  'bookLine rights': <String>['{year}'],
 };
 
 void main() {
@@ -102,27 +107,50 @@ void main() {
     expect(wordingOf(Language.ro).bookLanguage(), 'Română');
   });
 
-  test('APP-L10N-005 every language says the two lines of the book code: '
-      '"App code {code}" keeps one place for the code, and the line on how '
-      'to use it has no placeholder', () {
+  test('APP-L10N-005 every language says the line of the book code, "App '
+      'code {code}", with one place for the code; and the last tip of "When '
+      'you are stuck" (owner, 2026-12-10, TODO 296) names the app, the first '
+      'page of the solutions once and the website', () {
     expect(
       wordingOf(Language.enGb).bookLine(BookLine.appCode),
       'App code {code}',
     );
     expect(
-      wordingOf(Language.enGb).bookLine(BookLine.stuckCode),
-      'Stuck? In the game, open the Book door (or Book code in the menu) and '
-      "type the case's code. Place the people you are sure of, then ask for a "
-      'hint.',
+      wordingOf(Language.enGb).bookLine(BookLine.stuckApp),
+      'In the app, a hint walks you through the case on the grid, one step '
+      'at a time, with the reason for each step. This book shows only the '
+      'solved grids, from page {page}. Find out more on jini.solutions/ruby.',
     );
     for (final language in Language.values) {
       final w = wordingOf(language);
       final code = w.bookLine(BookLine.appCode);
       expect('{code}'.allMatches(code), hasLength(1), reason: language.code);
+      final stuck = w.bookLine(BookLine.stuckApp);
+      expect('{page}'.allMatches(stuck), hasLength(1), reason: language.code);
+      expect(stuck, contains('jini.solutions/ruby'), reason: language.code);
+    }
+  });
+
+  test('APP-L10N-004 the copyright page (owner, 2026-12-10, TODO 298; three '
+      'lines struck by TODO 301): the holder is the same in every language, '
+      'and the year has its one place', () {
+    for (final language in Language.values) {
+      final w = wordingOf(language);
+      final reason = language.code;
       expect(
-        w.bookLine(BookLine.stuckCode),
-        isNot(contains('{')),
-        reason: language.code,
+        w.bookLine(BookLine.rights),
+        contains('Jini Solutions'),
+        reason: reason,
+      );
+      expect(
+        '{year}'.allMatches(w.bookLine(BookLine.rights)),
+        hasLength(1),
+        reason: reason,
+      );
+      expect(
+        '{year}'.allMatches(w.bookLine(BookLine.firstEdition)),
+        hasLength(1),
+        reason: reason,
       );
     }
   });
