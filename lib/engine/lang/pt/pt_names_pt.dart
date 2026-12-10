@@ -32,6 +32,9 @@ const Map<String, N> ptPlurals = <String, N>{
   'fountain': ('fontes', 'fp'),
   'hedge': ('sebes', 'fp'),
   'lamp': ('candeeiros de rua', 'mp'),
+  // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
+  'floor lamp': ('candeeiros de pé', 'mp'),
+  'table lamp': ('candeeiros de leitura', 'mp'),
   'mat': ('colchões de ginástica', 'mp'),
   'reeds': ('caniçais', 'mp'),
   'seesaw': ('balancés', 'mp'),
@@ -75,6 +78,13 @@ const Map<String, N> ptObjects = <String, N>{
   // on a post is the "lampião", as in Brazil (owner's ruling of 2026-12-06
   // on the name review): in Portugal a "lanterna" is first a torch.
   'lamp': ('candeeiro de rua', 'm'),
+  // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts for the
+  // native reader (TODO 142). A lamp indoors is a "candeeiro" in Portugal
+  // (Brazil's "luminária" and "abajur"); not "candeeiro de mesa", which
+  // would hold the "mesa" (GEN-069): "de leitura", as English "reading
+  // lamp". The candle is Brazil's "vela".
+  'floor lamp': ('candeeiro de pé', 'm'),
+  'table lamp': ('candeeiro de leitura', 'm'),
   // A thick gym mat: "colchão de ginástica" in Portugal (owner's ruling of
   // 2026-12-06 on the name review); Brazil's "colchonete".
   'mat': ('colchão de ginástica', 'm'),

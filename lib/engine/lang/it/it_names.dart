@@ -209,6 +209,10 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'kitchen worktop': ItNoun.mp('ripiani'),
   'ladder': ItNoun.fp('scale a pioli'),
   'lamp': ItNoun.mp('lampioni'),
+  // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
+  'floor lamp': ItNoun.fp('lampade a stelo'),
+  'table lamp': ItNoun.fp('lampade da comodino'),
+  'candle': ItNoun.fp('candele'),
   'long bench': ItNoun.fp('panchine lunghe'),
   'long sofa': ItNoun.mp('divani lunghi'),
   'long table': ItNoun.mp('tavoli lunghi'),
@@ -396,6 +400,14 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   // A lamp post, English "street lamp" since 2026-12-06 (owner).
   'lamp': ItNoun.m('lampione'),
   'lantern': ItNoun.f('lanterna'),
+  // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts for the
+  // native reader (TODO 265). Not "lampada da tavolo", which would hold the
+  // "tavolo" (GEN-069), and not "lampada da lettura" (English "reading
+  // lamp"), whose "lettura" the area test takes for the Sleeper's "letto":
+  // the bedside "lampada da comodino".
+  'floor lamp': ItNoun.f('lampada a stelo'),
+  'table lamp': ItNoun.f('lampada da comodino'),
+  'candle': ItNoun.f('candela'),
   'lifeboat': ItNoun.f('scialuppa'),
   // The Ship's deck things (owner, 2026-12-04, problem 79): "rope" and
   // "anchor" in English.
