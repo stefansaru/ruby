@@ -85,6 +85,15 @@ Asked with three screenshots in `input/` and a second note the same hour.
    larger than a bedroom or a kitchen, or whose living room is not the largest room. Every
    pack and the three draft books made again the same day.
 
+### The shade in the pictures (2026-12-10, late afternoon)
+
+Since the rooms indoors are drawn in shade (APP-UX-037), every case picture of a book
+carries it, and the cover too (its picture is the title page's map): the books of
+`output/20261210_172135/` are the first (owner: "make sure that the lighting effects
+appears in the books as well, and also on the book covers"). A batch made with
+`--reuse-pictures` keeps older pictures, so after a change of the grid's look the batch
+runs without it.
+
 ### The cover and KDP's settings (TODO 306 to 309, 2026-12-10)
 
 *Why (owner, 2026-12-10):* "generate a pdf with the exact sizes for KDP containing the

@@ -2273,3 +2273,8 @@ the `test/lang/` tests and ready should a card want them. The three doors now fi
 in English (755 pixels): the scroll test runs at 360x560. History.md keeps the full-rules
 doors of 2026-12-08 to 2026-12-10. Gates green (1821 tests, 99.11%); installed on the
 phone; committed and pushed.
+
+- **TODO 325:** the books made again without `--reuse-pictures` (`py -3 tool/make_books.py
+  --skip-cases --jobs 4`, 24.8 minutes, `output/20261210_172135/`): the shade is on every
+  case page and, through the title page's map, on every cover. The English Cats book and
+  cover sent.

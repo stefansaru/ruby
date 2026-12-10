@@ -582,11 +582,6 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     the daylight through the windows and the window seat is built (DONE 322); night: none,
     closed by the owner the same afternoon. The books carry the shade at their next batch made without
     `--reuse-pictures`.
-325. [ ] **The lighting in the books and on the covers (owner, 2026-12-10, late afternoon):**
-    "install when green and then commit and push. Please make sure that the lighting effects
-    appears in the books as well, and also on the book covers." The books draw with
-    `CaseGrid`, so a batch made without `--reuse-pictures` carries the shade; the covers
-    to check (`tool/book_cover.py`).
 318. [ ] **Tall objects reaching into the square above, to investigate (owner, 2026-12-10,
     noon):** "pillar, pine tree, lamp, lantern, kiosk, flower stall, apple tree, tree, ski
     lift, statue, clock, chocolate fountain -> that are tall and could protrude vertically
@@ -602,6 +597,14 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     AI-content declaration, and the spine's direction for the continental languages (KDP
     takes either; English runs top to bottom). All marked OWNER DECIDES in the sheet
     `kdp_cover/<book>_kdp_settings.txt` of a batch.
+326. [ ] **Commit and push the closing docs of 325, install on the phone (owner,
+    2026-12-10, evening):** "commit and push. Please install on my phone."
+327. [ ] **More light sources inside the rooms, to investigate (owner, 2026-12-10,
+    evening):** "Please help me find ways to add lightsources inside rooms. Perhaps could
+    we add more windows to the exterior for rooms? How should we proceed. Maybe add
+    lighting objects in empty squares? Please investigate." An investigation: which rooms
+    are dark today, what each way would take, a proposal; no change to the data without a
+    ruling.
 
 ## Parked (do not start without an owner ruling)
 
