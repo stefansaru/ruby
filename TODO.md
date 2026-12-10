@@ -636,18 +636,19 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     makes very little sense. We could try to give specific rules to specific areas like
     the flower paths and greenhouses to contain plants and flowers; the canal could be
     linear from top to bottom or from left to right, or L-shaped, tool shed should be
-    rectangular. Also please note that the windows appear in front of the room labels,
-    and the Greenhouse, for instance, has two windows. Perhaps it could use more. The
-    area label should appear on top of the windows. The tool shed should contain some
+    rectangular. ~~Also please note that the windows appear in front of the room labels,~~
+    and the Greenhouse, for instance, has two windows. Perhaps it could use more. ~~The
+    area label should appear on top of the windows.~~ The tool shed should contain some
     kind of tools, maybe we could generate more if needed. Please ask me clarifications.
     Please ensure everything is specified clearly, implemented and tested. but please
     tackle this after we resolve the lighting issue." After 328 and 329: an analysis of
-    the Flower Market (and every place) with rules per area (shape, contents), the board
-    order changed so the tabs lie over the windows (APP-UX-008), the Greenhouse's windows,
+    the Flower Market (and every place) with rules per area (shape, contents), ~~the board
+    order changed so the tabs lie over the windows (APP-UX-008)~~ (done 2026-12-10, night,
+    with 335: the tabs are the last layer of the board), the Greenhouse's windows,
     the tool shed's tools (drawings if needed); clarifications first. Added the same
     evening, on `more4/home-11-rect`: "the door to the kitchen is facing the garden,
-    directly in the plants. we can remove the door in that situation completely. Also
-    area tags should appear on top of windows. If doors are used inside a building, then
+    directly in the plants. we can remove the door in that situation completely. ~~Also
+    area tags should appear on top of windows.~~ If doors are used inside a building, then
     the rooms in that building should be connected through doors. In home-11-rect we
     can't go from the living room into the hall for instance, we should have doors. We
     should have a door also towards the outside. The room shape is pretty good though."
@@ -712,10 +713,6 @@ subagents in parallel.
     the clothing racks." The `h` clothes rack is listed by First Class only, in both
     trains; the Luggage Car's luggage rack, trunk stack and mail sacks are the baggage
     objects. With the train plan (331).
-335. [ ] **A stretched area label (owner, 2026-12-10, night):** "in cat-expert-082-360.png,
-    the Roof Terrace label appears stretched." `fitOn` in lib/widgets/area_tabs.dart sets
-    a tab's font as narrow as 60% of its width in a one-square column. With the label
-    fixes of 331.
 
 ## Parked (do not start without an owner ruling)
 

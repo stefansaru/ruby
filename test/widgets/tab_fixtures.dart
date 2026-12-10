@@ -95,6 +95,35 @@ silent V Val m
 solution A=1:6:5 B=1:4:2 C=1:2:4 D=1:3:6 E=1:1:3 V=1:5:1
 ''';
 
+/// The owner's `output/scratch/more3/cat-expert-082-360.png` of 2026-12-10
+/// (TODO 335), cut down: an Apartment Building whose Roof Terrace is one
+/// square wide and three tall, its top square holding the sunbed, so that
+/// "Roof Terrace" went on the bottom wall of its one square, squeezed to
+/// 60% ("the Roof Terrace label appears stretched").
+const String roofTerrace = '''
+case roof
+title Roof Terrace
+setting flats
+area S Stairwell
+area L Living Room
+area B Bedroom
+area E Roof Terrace
+kind u sit sunbed
+kind c sit chair
+grid Apartment_Building 5 5
+S.. S.. L.. L.. Eu.
+S.. L.. L.. L.. E..
+Bc. L.. L.. L.. E..
+B.. B.. L.. L.. L..
+B.. B.. B.. L.. L..
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dan m
+silent V Val m
+solution A=1:1:3 B=1:2:4 C=1:3:5 D=1:4:1 V=1:5:2
+''';
+
 /// How a tab is set: flat across, turned up a wall, or cut.
 String tabKind(AreaTab t) => t.most != null
     ? 'cut'
@@ -119,8 +148,10 @@ GridGeometry phoneGeometry(CaseDef c, int grid) => GridGeometry(
 );
 
 /// Every tab of every pack case in [language], counted by how it is set
-/// (flat, vertical, cut), and how many of the flat ones stand on the
-/// bottom of their squares ('bottom').
+/// (flat, vertical, cut), how many of the flat ones stand on the bottom of
+/// their squares ('bottom'), and the narrowest any name is set, per cent
+/// of the face's width, rounded down ('least'; never under
+/// [tabLeastWidth], TODO 335).
 Map<String, int> sweepTabs(Language language) {
   setLanguage(language);
   final counts = <String, int>{
@@ -128,6 +159,7 @@ Map<String, int> sweepTabs(Language language) {
     'vertical': 0,
     'cut': 0,
     'bottom': 0,
+    'least': 100,
   };
   for (final mode in Mode.values) {
     for (final pack in packsFor(mode).values) {
@@ -138,6 +170,9 @@ Map<String, int> sweepTabs(Language language) {
             counts[tabKind(t)] = counts[tabKind(t)]! + 1;
             if (t.bottom && t.most == null) {
               counts['bottom'] = counts['bottom']! + 1;
+            }
+            if (t.narrow.floor() < counts['least']!) {
+              counts['least'] = t.narrow.floor();
             }
           }
         }

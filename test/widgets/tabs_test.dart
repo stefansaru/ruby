@@ -82,9 +82,9 @@ void main() {
     expect(tabFontOf(large), closeTo(large.cell * tinyShare, 1e-9));
   });
 
-  testWidgets('APP-UX-008 the tabs are drawn over the people, and the doors '
-      'and windows over the tabs; a tab over an object lets it show '
-      'through', (tester) async {
+  testWidgets('APP-UX-008 the tabs are drawn over the people and over the '
+      'doors and windows (since 2026-12-10); a tab over an object lets it '
+      'show through', (tester) async {
     // Anna, Ben and Cora on their squares; the board has a door and a
     // window.
     final c = board(<String>[
@@ -103,7 +103,6 @@ void main() {
         if (method == #drawPath) (args[1] as Paint).color,
     ];
     final firstTab = calls.indexWhere((x) => x.$1 == #drawPath);
-    final lastTab = calls.lastIndexWhere((x) => x.$1 == #drawPath);
     // Without the art: a person is a disc, a door or a window a line. The
     // tabs come after every person (tutorial audit A3, owner, 2026-12-03:
     // a piece never covers a name).
@@ -111,7 +110,9 @@ void main() {
     expect(lastDisc, greaterThan(0));
     expect(firstTab, greaterThan(lastDisc));
     // The window on the outer wall (row 1) and the door: their lines come
-    // after the tabs.
+    // before the tabs (owner, 2026-12-10, on cat-expert-082: the windows
+    // hid "Laundry" and "Stairwell"; "The area label should appear on top
+    // of the windows". From 2026-12-02 until then they came after).
     final lines = <int>[
       for (var i = 0; i < calls.length; i++)
         if (calls[i].$1 == #drawLine &&
@@ -123,7 +124,7 @@ void main() {
           i,
     ];
     expect(lines, hasLength(2));
-    expect(lines.first, greaterThan(lastTab));
+    expect(lines.last, lessThan(firstTab));
     // Every tab is see-through, over an object (the Garden's reaches its
     // tree) or over a bare floor (the Hall's) alike (owner, 2026-12-02:
     // "all the area tags shown on the grid should be semi-transparent").

@@ -148,6 +148,66 @@ void main() {
     expect(down.at, big.rectOf(0, 3).topLeft);
   });
 
+  testWidgets('APP-UX-008 TODO 335: a name is never set narrower than 80% '
+      'of the face; "Roof Terrace", one square wide under its sunbed, runs '
+      'up its column instead of being squeezed, and is cut only when the '
+      'column is too short too (owner, 2026-12-10: "the Roof Terrace label '
+      'appears stretched"; 60% until then)', (tester) async {
+    await loadGameFonts(tester);
+    final c = parseCase(roofTerrace);
+    final name = words.name(NameKind.area, 'Roof Terrace', place: c.setting);
+    // The board of the owner's picture, 9 by 9 at 360 pixels: a square of
+    // about 38. Found here as the first size, from the phone's down, at
+    // which the name holds on the one square at 60% of the face but not at
+    // 80%: where the old rule squeezed it onto the square.
+    GridGeometry? squeezedOn;
+    for (var side = boardWidth; side >= 120 && squeezedOn == null; side -= 5) {
+      final g = GridGeometry(c.grids.first, Size(side, side));
+      final roof = tabOf(c, g, 'Roof Terrace');
+      final room = g.cell - 2 * roof.pad;
+      final at60 = tabName(name, tinyFace, roof.font, 60);
+      final at80 = tabName(name, tinyFace, roof.font, 80);
+      if (at60.width <= room && at80.width > room) squeezedOn = g;
+      at60.dispose();
+      at80.dispose();
+    }
+    expect(squeezedOn, isNotNull, reason: 'no size squeezes the name');
+    final g = squeezedOn!;
+    final roof = tabOf(c, g, 'Roof Terrace');
+    // Rule 2 offers the bottom wall of the one square; at 80% the name does
+    // not hold there, so it goes on to rule 4: up the column from that
+    // wall, whole, at the face's full width.
+    expect(tabKind(roof), 'vertical');
+    expect(roof.narrow, 100);
+    expect(roof.most, isNull);
+    expect(roof.box.left, closeTo(g.rectOf(0, 4).left, 0.01));
+    expect(roof.box.bottom, closeTo(g.rectOf(2, 4).bottom, 0.01));
+    expect(roof.box.top, greaterThanOrEqualTo(g.rectOf(0, 4).top - 0.01));
+    // The rest of the board as before: the other names whole and flat.
+    for (final t in areaTabs(c, g, tinyFace)) {
+      expect(t.narrow, greaterThanOrEqualTo(tabLeastWidth), reason: t.name);
+      if (t.area != roof.area) expect(tabKind(t), 'flat', reason: t.name);
+    }
+    // A board too small for the column too: cut with an ellipsis, still
+    // never narrower than 80%.
+    final tiny = GridGeometry(c.grids.first, const Size(60, 60));
+    final cut = tabOf(c, tiny, 'Roof Terrace');
+    expect(tabKind(cut), 'cut');
+    expect(cut.narrow, greaterThanOrEqualTo(tabLeastWidth));
+    expect(cut.most, isNotNull);
+    // Whatever the size, no name of the board under 80%.
+    for (var side = 60.0; side <= boardWidth; side += 7) {
+      final gg = GridGeometry(c.grids.first, Size(side, side));
+      for (final t in areaTabs(c, gg, tinyFace)) {
+        expect(
+          t.narrow,
+          greaterThanOrEqualTo(tabLeastWidth),
+          reason: '${t.name} at $side',
+        );
+      }
+    }
+  });
+
   testWidgets('APP-UX-008 R45: a tab over a head moves to the bottom wall, '
       'and a tap finds it there', (tester) async {
     await loadGameFonts(tester);
@@ -204,6 +264,8 @@ void main() {
       // en-GB 0, ro 12 (8 before, on any row of the area) over 1800 cases;
       // ro 31 over the 3600 of the evening of 2026-12-09.
       expect(counts['cut'], lessThanOrEqualTo(32), reason: '$counts');
+      // Never narrower than 80% of the face (TODO 335, 2026-12-10).
+      expect(counts['least'], greaterThanOrEqualTo(80), reason: '$counts');
     }
     // Never mid-area: every tab on a square under the area's top wall, or
     // standing on its bottom wall.

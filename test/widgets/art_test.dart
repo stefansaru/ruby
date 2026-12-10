@@ -1232,8 +1232,8 @@ void main() {
       expect(tester.takeException(), isNull, reason: entry.key);
       // Area names are painted on every grid (their tabs are the only
       // paths drawn; an object's own squares are a clip). Their place in
-      // the order, over the people and under the doors and windows since
-      // 2026-12-03, is checked with the art in
+      // the order, over the people since 2026-12-03 and over the doors and
+      // windows since 2026-12-10, is checked with the art in
       // `test/widgets/board_order_test.dart`.
       for (var g = 0; g < c.grids.length; g++) {
         final calls = <Symbol>[];

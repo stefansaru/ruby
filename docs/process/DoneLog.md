@@ -2317,3 +2317,19 @@ phone; committed and pushed.
   (`output/scratch/more4/`), then taken out of the code on the owner's answer; the
   owner's notes of that hour on the rooms, the doors, the train and the objects wait in
   TODO 330 to 332.
+- **TODO 335, and the label point of 331 (the night, in a worktree):** on the owner's
+  `output/scratch/more3/cat-expert-082-360.png` ("the windows appear in front of the room
+  labels ... The area label should appear on top of the windows"; "the Roof Terrace label
+  appears stretched"): the painter draws the doors and windows before the area names, so
+  the tabs are the last layer of the board (APP-UX-008 steps 9 and 10 turned round; from
+  2026-12-02 until then the openings lay over the tabs as "thin bars" that were thought
+  to hide no letter, which a window in every room indoors, GEN-087, undid); and a name is
+  never set narrower than 80% of the Tiny face's width (`tabLeastWidth` in
+  `lib/widgets/area_tabs.dart`, 60% before): a place that does not hold the name at 80%
+  is passed over for the next of `tabPlace`'s, and the name is cut with an ellipsis only
+  when none holds it, so "Roof Terrace", one square wide under its sunbed, runs up its
+  column whole. The owner's board rebuilt five by five in `test/widgets/tab_fixtures.dart`
+  (`roofTerrace`), tested at the size where 60% held and 80% did not, cut on a board too
+  small for the column, and no name under 80% at any size; the sweep over every pack case
+  counts the narrowest name (80 in English and Romanian; Romanian 20 cut, as before). The
+  order tests (`board_order_test.dart`, `tabs_test.dart`) turned round with it.
