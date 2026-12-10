@@ -4434,3 +4434,182 @@ on a one-pixel joint with a rivet at each corner. If the owner wants the stone's
 flags back at a finer pitch, or the 8 x 8 metal, the sheet is drawn again with the same
 round and cut. The rule in section 2 stands: a tiled floor has six repeats or so to a
 square.
+
+### 12.61 The wide drawings measured, the standing counters drawn narrower, the bar bigger (2026-12-10, night; TODO 332)
+
+The owner, 2026-12-10, evening, on `more4/home-23-rect`: "The vertical kitchen object is
+too wide and gives the impression that no-one can sit beside it, perhaps it should be
+slightly smaller, narrower. Maybe there are other objects in this situation. Please
+analyze." And on `hotel-7` and `train-4`: "the bar object with two stools could be drawn
+bigger." Done overnight as the floors were (12.59, 12.60): measured, asked again through
+the local MCP, cut in as AI-drawn drafts for the morning review.
+
+**The measure.** `py -3 tool/measure_widths.py` (new) reads every long drawing of
+`assets/art/wide/` (`_h1`, `_h2` lying, `_v1`, `_v2` standing; the bare copy of h1 and
+the corner L's left out) and every one-square drawing of `assets/art/objects/`, finds the
+box of what is drawn (alpha over 40, as the cutter's `drawing_box`) and states it AS THE
+PLAYER SEES IT: the files are stored at their own art resolution (a long bench 93 x 31),
+so the squares come from `assets/art/sizes.json` and the box is put through the view's
+fit (`lib/widgets/case_grid.dart`: a long drawing into (n - 0.1) squares by 0.95,
+keeping its proportions; a one-square drawing into 0.88 of its square; the long bench's
+`drawnDepth` 0.45 since 12.55). Lying, the width share is of the n squares together and
+the height share of the one square it is deep; standing, the other way round. Wide: a
+standing drawing over 0.65 of its square's width or a lying one over 0.65 deep (the
+cutter's old bound for the long bench, 12.51). The verdict tells apart the furniture
+people SIT OR STAND AT (counters, tables, desks, worktops) from what fills its squares by
+nature (a bed, a bathtub, a car, a hedge) and from what stands against a wall by rule or
+is a cupboard (APP-UX-016: a sofa, a bookcase, a wardrobe). The whole table, 92 long
+objects and 199 one-square drawings, is `output/widths_measure_2026-12-10.md` (before)
+and `..._after.md`; the rows of the kinds sat at, before the redraw:
+
+| name | lying w/h share (h1; h2) | standing w/h share (v1; v2) | verdict |
+|---|---|---|---|
+| kitchen_worktop | 0.73 / 0.95; 0.83 / 0.95 | 0.90 / 0.95; 0.95 / 0.90 | wide (standing 0.95); sat at: narrower |
+| counter | 0.64 / 0.95; 0.68 / 0.95 | 0.87 / 0.95; 0.82 / 0.95 | wide (standing 0.87); sat at: narrower |
+| long_table | 0.76 / 0.95; 0.84 / 0.95 | 0.95 / 0.86; 0.95 / 0.79 | wide (standing 0.95); sat at: narrower |
+| coffee_bar | 0.60 / 0.95; 0.60 / 0.95 | 0.90 / 0.95; 0.90 / 0.95 | wide (standing 0.90); sat at: narrower |
+| reception_desk | 0.67 / 0.95; 0.66 / 0.95 | 0.91 / 0.95; 0.89 / 0.95 | wide (standing 0.91); sat at: narrower |
+| shop_counter | 0.63 / 0.95; 0.65 / 0.95 | 0.78 / 0.95; 0.79 / 0.95 | wide (standing 0.79); sat at: narrower |
+| service_counter | 0.92 / 0.95; 0.95 / 0.89 | 0.84 / 0.95; 0.71 / 0.95 | wide (standing 0.84); sat at: narrower |
+| bank_teller_counter | 0.82 / 0.95; 0.74 / 0.95 | 0.87 / 0.95; 0.85 / 0.95 | wide (standing 0.87); sat at: narrower |
+| display_case | 0.72 / 0.95; 0.70 / 0.95 | 0.93 / 0.95; 0.75 / 0.95 | wide (standing 0.93); sat at: narrower |
+| praline_counter | 0.83 / 0.95; 0.73 / 0.95 | 0.88 / 0.95; 0.76 / 0.95 | wide (standing 0.88); sat at: narrower |
+| pastry_case | 0.72 / 0.95; 0.77 / 0.95 | 0.89 / 0.95; 0.89 / 0.95 | wide (standing 0.89); sat at: narrower |
+| serving_counter | 0.79 / 0.95; 0.77 / 0.95 | 0.95 / 0.93; 0.95 / 0.88 | wide (standing 0.95); sat at: narrower |
+| long_desk | 0.72 / 0.95; 0.72 / 0.95 | 0.85 / 0.95; 0.87 / 0.95 | wide (standing 0.87); sat at: narrower |
+| work_table | 0.83 / 0.95; 0.83 / 0.95 | 0.90 / 0.95; 0.90 / 0.95 | wide (standing 0.90); sat at: narrower |
+| wrapping_table | 0.69 / 0.95; 0.69 / 0.95 | 0.95 / 0.95; 0.95 / 0.95 | wide (standing 0.95); sat at: narrower |
+| tool_bench | 0.68 / 0.95; 0.68 / 0.95 | 0.84 / 0.95; 0.83 / 0.95 | wide (standing 0.84); sat at: narrower |
+| bar_counter | 0.54 / 0.95; 0.70 / 0.95 | 0.95 / 0.72; 0.95 / 0.82 | wide; sat at: asked BIGGER (owner) |
+| control_console | 0.95 / 0.87; 0.95 / 0.87 | 0.78 / 0.95; 0.79 / 0.95 | wide; sat at, left: the Engine's console, against its wall |
+| park_bench | 0.85 / 0.95; - | 0.95 / 0.95; - | wide; sat at, left: one drawing, outdoors, its back on a wall or a path's edge |
+| pool_table | 0.77 / 0.95; 0.77 / 0.95 | 0.95 / 0.67; 0.95 / 0.68 | wide; sat at, left: a table as wide as it is by nature |
+| seat_pair_table | 0.72 / 0.95; 0.72 / 0.95 | 0.95 / 0.81; 0.95 / 0.92 | wide; sat at, left: the train's two seats with a table between |
+| toy_counter | 0.95 / 0.94; 0.95 / 0.95 | 0.59 / 0.95; 0.63 / 0.95 | wide lying only; standing 0.59 and 0.63 already |
+| vanity_unit | 0.74 / 0.95; 0.74 / 0.95 | 0.78 / 0.95; 0.78 / 0.95 | wide; sat at, left: a bathroom's, against its wall |
+| long_bench | 0.97 / 0.72; 0.97 / 0.77 | 0.65 / 0.97; 0.64 / 0.97 | the view squeezes it to 0.45 (12.55); slim as seen |
+
+So the kitchen worktop is not alone: of the long furniture people sit or stand at,
+SIXTEEN kinds stand 0.78 to 0.95 of their square wide (a standing counter fills its
+column like a wall), six more are wide but left for the owner with the reason beside
+them, thirteen wide ones stand on a wall or are cupboards (a person is in front, not
+beside) and forty-nine fill their squares by nature. Lying, nearly every long drawing is
+0.95 deep (the view's cap), which was not asked about. Of the one-square drawings
+(each blocks its square whatever its width) seventeen fill over 0.85 both ways; they are
+listed in the file and nothing is done with them.
+
+**The drawing** (`tool/sprite_prompts_round18.py`, chained at the end of round 17 as 17
+is in 16; prompts in `output/prompts_narrow/`): two sheets of 8 x 2 tall cells at 16:9,
+`objects_narrow_1` (the v1 and v2 of the first eight kinds above) and `objects_narrow_2`
+(the next eight), each standing drawing asked two fifths to a half of a square wide, the
+floor showing on both sides, the same colours and things on top as its drawing in use;
+and `objects_bar_big`, 2 x 2 at 1:1, the bar counter's h1, h2, v1 and v2 filling their
+two squares' length with the stools in front. Generated with
+`py -3 tool/review_mcp.py image --provider gemini --quality 2K` (cap for this work 6
+USD):
+
+- `objects_narrow_1` try 1 (23:40, 0.1682 USD): the reference was the drawings in use laid
+  in the same cells (`output/round_1210/objects_narrow_1_refs.png`) and the model COPIED
+  THEIR WIDTH, 0.65 to 0.8 of a square, whatever the words said. Try 2 (0.1678) was a
+  wasted repeat of the same prompt (a failed edit script, the shell went on). Try 3
+  (0.1491): the reference picture remade with the drawings in use SQUASHED to 0.45 of a
+  square wide (`make_refs`, the model follows the picture more than the words) and the
+  prompt saying "draw the things on top properly, not squashed": all sixteen narrow, the
+  plates round again, taken.
+- `objects_narrow_2` try 1 (0.1501): all sixteen narrow; the long desk's second drawing
+  came with computer screens. Try 2 (0.1370): long desks with a lamp and a book, but the
+  serving counter's first drawing with empty trays. Taken: try 1 with the long desk's two
+  cells pasted in from try 2 (`output/generated/narrow/objects_narrow_2_composed.png`;
+  the tries beside it). The display case's second drawing keeps the CROWN on a cushion
+  that its drawing in use has had since `objects_long_19`, a find by the rule of section
+  1: for the owner.
+- `objects_bar_big` try 1 (2K, 0.1364): an 8 x 8 lattice drawn over the whole image and
+  the stools on long legs, bar and stools 1.5 squares deep. Try 2 (1K, 0.1055): a 4 x 4
+  lattice again, 1.4 times as long as deep. Try 3 (1K, 0.0935): no lattice, the standing
+  bars right (a square wide with their stools, 0.94 and 0.95 long), the lying ones still
+  on legs, 1.5 times as long as deep: taken, the best of the three. Try 4 at OpenAI (high,
+  0.0640, `objects_bar_big_try4_openai.png`): the proportions RIGHT at last (the stools
+  tucked under the bar, 2 : 1 both ways) but on a dark brown glow with a half-transparent
+  alpha, not a background the cutter can take; kept in `output/generated/narrow/` for the
+  owner, who cuts backgrounds (12.59).
+
+**The cut** (`cut_narrow`, `cut_bar` in round 18, run by `cut_all` through the chain):
+the cells by the black lines or an even split (`round14.pieces`), specks and ground
+shadows removed, each standing piece fitted into 1 x 2 squares and each lying one into
+2 x 1, written OVER `wide/<name>_v1.png` and `_v2.png` (32 files) and over the bar's
+five files; the old ones kept once in `output/old/<name>_before_narrow.png` and
+`<name>_before_big.png`. The cutter prints each drawing's width share and warns above
+0.55 (none) and when the bar is under 0.85 of its length. Measured again
+(`output/widths_measure_2026-12-10_after.md`): all 32 standing drawings are 0.40 to
+0.48 of a square wide (the tool bench 0.46 to 0.48); the bar lying 0.54 and 0.70 ->
+0.67 and 0.67 of its two squares (h1 longer, h2 a touch shorter), standing 0.94 and
+0.95 long and a square wide with its stools. Two of the new drawings are dark
+(`work_table_v2` 70, `tool_bench_v2` 61 of 255, the cutter's note): their drawings in
+use were the dark-wood second looks already. Before and after on a square grid:
+`output/round_1210/narrow_before_after_v1.png` and `bar_before_after.png`.
+
+**For the morning review.** AI-drawn drafts (section 1's rule). Left to the owner: the
+six wide kinds "left" in the table; the lying drawings, 0.95 deep everywhere, if a
+lying counter should also show floor above or below it; the bar's lying drawings, still
+only two thirds of their length, and whether the OpenAI try is worth a cut by hand; the
+crown in the display case. Nothing in the generator or the view changed: the drawings
+are narrower in the same squares.
+
+### 12.62 Blank tables and the tops laid on them by room (2026-12-10, night; TODO 332)
+
+The owner, 2026-12-10, evening, on `more4/hotel-7` and `train-4`: "Objects such as the
+tables, kitchen counters, or similar, should be drawn blank, so that we can add different
+objects on top of them depending on which room we're in. I know this means generating
+more objects." Ruled by multiple choice the same evening: the things on top are drawn by
+the VIEW on a blank table, chosen by the room; no new kinds. This section is the
+drawings and the data; the view is wired later (TODO 332).
+
+**The blank drawings** (`tool/sprite_prompts_round19.py`, chained at the end of round 18;
+prompts in `output/prompts_blank/`): one sheet `objects_blank_1`, 3 x 3 at 1:1, of the
+table kinds that carry things today, found in `lib/data/settings.dart`, `cats.dart` and
+`christmas.dart`: the table, the dining table and the desk (one square); the long table,
+the counter, the kitchen worktop, the work table and the long desk (lying, asked HALF a
+square deep so that turned standing they are half a square wide, the ruling of 12.61);
+the corner counter (an L, empty quarter top right). Cut to NEW files beside the drawings
+in use, which stay until the view switches: `objects/table_blank.png`,
+`dining_table_blank.png`, `desk_blank.png`, `wide/long_table_h1_blank.png`,
+`counter_h1_blank.png`, `kitchen_worktop_h1_blank.png`, `work_table_h1_blank.png`,
+`long_desk_h1_blank.png`, `wide/corner_counter_ne1_blank.png` (one way each: the view
+turns a first drawing to the other ways). Tries (Gemini, 2K): try 1 (0.1492), the files
+attached one by one, drew the lying ones 1.2 squares deep; try 2 (0.1509), with a
+reference picture of the drawings in use in the same cells and the lying ones squashed
+to half a square (`output/round_1210/objects_blank_1_refs.png`, as in 12.61), got the
+depth right but wrote each cell's FILE NAME under its drawing (the prompt's header named
+them); try 3 (0.1364), the header left off the prompt and "NO caption, no file name",
+clean: taken. The one-square tables are drawn from a corner as the game's own
+`table.png`, `dining_table.png` and `desk.png` are. Measured: the lying blanks are 0.41
+to 0.51 of a square deep; the corner counter's arms are a full square deep, as the one
+in use (not the half asked: for the owner).
+
+**The tops**: one sheet `objects_tops_1`, 4 x 3 at 4:3, twelve small things each alone on
+white at about half its cell: a teapot and cups, a stack of books, a cake on a stand, a
+vase of flowers, a bowl of fruit, papers and a pen, a lantern, a bread basket, a toolbox,
+a sewing basket, a chess board, a candle. Gemini, 1K, one try (0.1042), all twelve
+readable. Cut with the cutter's `fit` to one square into a NEW folder
+`assets/art/tops/<name>.png` (128 x 128: `tool/normalise_art.py` does not know the
+folder yet, so the shared save hook keeps the cutter's tile; the view draws a top at
+about half a square and decides the size). `pubspec.yaml` does not list the folder yet
+(it is not shipped until the view reads it); `test/widgets/art_test.dart`'s check that
+every folder of `assets/art/` is in `pubspec.yaml` fails on it until the line
+`- assets/art/tops/` is added, which is the main session's to do with the view.
+
+**The data**: `lib/data/table_tops.dart` (new, data only, nothing reads it): `topNames`
+(the twelve), `tableKinds` (the kinds that get a top), `defaultTops` and
+`tableTops`, room name -> the tops it may carry, the first preferred, for the 54 rooms of
+the three data files that list a table kind (the places of `more_settings.dart` are in no
+pack and not listed). The owner's examples came first (Kitchen: a teapot, a bread basket,
+a fruit bowl; Library: books, a candle, papers; Cafe: a cake, a teapot; Living Room: a
+vase, a chess board; the workshop rooms: a toolbox; Bedroom: books, a candle); the rest
+follow their sense (a Bakery: a bread basket, a cake; a Bank, a Post Office, a Mail Room:
+papers; a Cabin, a Fishing Hut: a lantern and a candle). None is a find.
+
+**Spent tonight on 12.61 and 12.62:** thirteen pictures, 1.71 USD by the ledger
+(`output/generated/spend.txt`, 23:40 to 23:53: twelve Gemini lines of 0.09 to 0.17 and
+one OpenAI line of 0.06; the ledger stood at 0.34 before and 2.05 after; the cap for
+this work was 6 USD). `test/widgets/art_test.dart` after the cut: 25 tests pass, one
+fails, the pubspec check on the new `tops/` folder named above.

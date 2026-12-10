@@ -662,6 +662,24 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     objects." and "the clothing rack makes less sense for a train" (the Train's kinds to
     be read again, room by room, with 331). The owner: subagents may take these in
     parallel.
+    **Done in the night of 2026-12-10 (a worktree, docs/Art.md 12.61 and 12.62):** the
+    analysis, `tool/measure_widths.py` (`output/widths_measure_2026-12-10.md`): of the
+    long furniture people sit or stand at, sixteen kinds stood 0.78 to 0.95 of a square
+    wide, the kitchen worktop among them; their 32 standing drawings were asked again
+    through the local MCP (round 18, three sheets, Gemini) and cut over the old files at
+    0.40 to 0.48 of a square (the old in `output/old/<name>_before_narrow.png`); six wide
+    kinds left for the owner with reasons in the table. The bar counter drawn again in
+    four tries (standing right, lying still two thirds of its length; an OpenAI try with
+    the right proportions but a dirty background in `output/generated/narrow/`). Blank
+    tables and tops (round 19): nine blank drawings as NEW files beside the old
+    (`objects/*_blank.png`, `wide/*_h1_blank.png`, `corner_counter_ne1_blank.png`),
+    twelve tops in a new folder `assets/art/tops/`, and the data draft
+    `lib/data/table_tops.dart` (room -> tops; nothing reads it). All AI-drawn drafts.
+    **Left:** the sofa and every backed object with its back on a wall (the main session,
+    in the generator); the view switched to the blank drawings and the tops, with
+    `- assets/art/tops/` added to `pubspec.yaml` (until then one check of
+    `test/widgets/art_test.dart` fails on the new folder); the Train's kinds read again
+    with 331; the owner's rulings on the "left" kinds and on the lying bar.
 
 ## 17. The night of 2026-12-10 (the owner: "plan all the things in the TODOs. I'd like to leave you running overnight")
 
