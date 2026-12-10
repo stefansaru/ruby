@@ -173,6 +173,11 @@ const Set<String> vehicleKinds = <String>{
 /// 'back seat' in case of the tractor", ruled "People seat, cats both").
 /// The drawings put the tractor's engine at the left lying across and at
 /// the bottom standing, so the seat is the right square or the top one.
+/// Not the car and not the boat (TODO 3, closed 2026-12-10): their drawings
+/// keep a place for a head on each square (docs/Art.md 12.12, "the roof of
+/// the car, ... the seats of the sleigh and the boats"), and the owner's
+/// ruling of 2026-12-05 restricted the tractor alone ("people can be
+/// 'inside' the vehicles, in the front, middle ... or back").
 const Set<String> backSeatKinds = <String>{'tractor'};
 
 /// The furniture tops (GEN-073; owner, 2026-12-05: "we should have a rule
