@@ -450,10 +450,11 @@ doors". The game opens on a main page instead of the case list:
   small screen of its mode: the card's dark edge round it, the bar's wood on top with the
   mode's ornaments on their band (snow and lights at Christmas, the peeking cat for the
   cats) and the mode's name in cream, then the mode's paper with five heads of its cast
-  and, under a thin line of the mode's ink, the mode's rules, a 40-pixel head beside each
-  line (owner, 2026-12-08: "the panels should contain the rules inline below the
-  characters"; APP-UX-017, APP-UX-028). The whole door, its rules too, is one button (a
-  screen reader hears the mode's name, then the rules); pressed, it sinks two pixels, as
+  and, under a thin line of the mode's ink, one rule of the mode, a 40-pixel head beside
+  it (owner, 2026-12-10: "only one bullet, for perspective only"; every rule from
+  2026-12-08, "the panels should contain the rules inline below the characters";
+  APP-UX-017, APP-UX-028). The whole door, its rule too, is one button (a screen reader
+  hears the mode's name, then the rule); pressed, it sinks two pixels, as
   the drawn button's face does. Reason for no drawing of its own: none is needed to ship;
   a drawn door can replace the kit later (TODO).
 - **The page scrolls up and down** (owner, 2026-12-08: "the whole page should be

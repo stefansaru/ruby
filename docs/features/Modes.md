@@ -43,17 +43,21 @@ shelves and other furniture." / "Pisicile pot sta și pe mese, rafturi și altă
 its own objects: "Cats can also sit on the table, the shelf and the wardrobe.", "Cats can
 sit on everything except the fridge." ("every object except" until 2026-12-09, R17), "Cats
 can sit on every object." The general line
-stays on the Cats door. Each door of the main page shows the rules of its mode under its
-heads, a head beside each line (owner, 2026-12-08: "the panels should contain the rules
-inline below the characters"; APP-UX-017, APP-UX-028; `Wording.modeRules`); the menu has had
-no rules entries since that day (from 2026-12-05 it had "Detective rules", "Cat rules",
-"Christmas rules", `Wording.rulesMenuLabel`, each opening a card):
+stays on the Cats door. Each door of the main page shows one rule of its mode under its
+heads, a head beside it (owner, 2026-12-10: "only one bullet, for perspective only";
+`Wording.doorRule`: the first Detective line, the cats' water line, the Frosty line; from
+2026-12-08 to 2026-12-10 every line, owner: "the panels should contain the rules inline
+below the characters"; APP-UX-017, APP-UX-028); the menu has had no rules entries since
+2026-12-08 (from 2026-12-05 it had "Detective rules", "Cat rules", "Christmas rules",
+`Wording.rulesMenuLabel`, each opening a card). The rules of each mode, all of which
+`Wording.modeRules` still holds in every language (the lessons and a case's own rule lines
+teach the ones no door shows); the door's line in bold:
 
 | Detective | Cats | Christmas |
 |---|---|---|
-| Never two people in one row or one column. | Never two cats in one row or one column. | Never two characters in one row or one column. |
+| **Never two people in one row or one column.** | Never two cats in one row or one column. | Never two characters in one row or one column. |
 | Nobody stands on furniture that fills a square. | Cats can also sit on tables, shelves and other furniture. | Reindeer stay out of houses, shops, halls and vehicles. |
-| The only person in the same area as the ruby found it. (since 2026-12-08) | Cats don't go in the water. | Frosty never goes indoors or into vehicles. |
+| The only person in the same area as the ruby found it. (since 2026-12-08) | **Cats don't go in the water.** | **Frosty never goes indoors or into vehicles.** |
 | | The only cat in the same area as the mouse found it. | The only character in the same area as the lost thing found it. |
 | Each case may add its own rule, shown above the statements. (since 2026-12-09, R18) | Each case may add its own rule, shown above the statements. (since 2026-12-09) | Each case may add its own rule, shown above the statements. (since 2026-12-08; "shown under the grid" until 2026-12-09) |
 

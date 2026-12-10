@@ -78,8 +78,8 @@ void main() {
 
   for (final language in Language.values) {
     testWidgets('APP-UX-017 the main page in ${language.code}: each door '
-        'shows every rule of its mode under its heads, a head beside each '
-        'line, nothing overflows upright or on its side', (tester) async {
+        'shows its one rule under its heads, a head beside the line, '
+        'nothing overflows upright or on its side', (tester) async {
       addTearDown(tester.view.reset);
       for (final size in <Size>[
         const Size(360, 780),
@@ -92,8 +92,8 @@ void main() {
         final why = '${language.code} $size';
         expect(tester.takeException(), isNull, reason: why);
         for (final mode in HomeScreen.doors) {
-          final rules = words.modeRules(mode);
-          expect(rules, isNotEmpty, reason: mode.name);
+          // One line per door since 2026-12-10 (APP-UX-028).
+          final rules = <(String, String)>[words.doorRule(mode)];
           final heads = tester.getRect(
             find.descendant(
               of: door(mode),
@@ -122,9 +122,10 @@ void main() {
             );
             // Inside its door.
             expect(
-              tester.getRect(door(mode)).inflate(0.5).contains(
-                tester.getRect(text).bottomRight,
-              ),
+              tester
+                  .getRect(door(mode))
+                  .inflate(0.5)
+                  .contains(tester.getRect(text).bottomRight),
               isTrue,
               reason: '$why $line',
             );
@@ -152,18 +153,20 @@ void main() {
     tester,
   ) async {
     addTearDown(tester.view.reset);
-    _screen(tester, const Size(360, 780), 1);
+    // A short phone: with one rule per door (2026-12-10, APP-UX-028) the
+    // three doors fit 360x780 in English, so 360x560 to have a scroll.
+    _screen(tester, const Size(360, 560), 1);
     await _home(tester, Language.enGb);
     // Longer than the screen: the Christmas door's foot below it.
-    expect(tester.getRect(door(Mode.christmas)).bottom, greaterThan(780));
+    expect(tester.getRect(door(Mode.christmas)).bottom, greaterThan(560));
     expect(_position(tester).maxScrollExtent, greaterThan(0));
     await tester.drag(_scroll, const Offset(0, -2000));
     await tester.pumpAndSettle();
     // At the foot of the page, the last door's foot on the screen.
     final christmas = tester.getRect(door(Mode.christmas));
-    expect(christmas.bottom, lessThanOrEqualTo(780 - HomeScreen.doorGap));
-    // A tap on the last rule line of Christmas opens Christmas.
-    final rules = words.modeRules(Mode.christmas);
+    expect(christmas.bottom, lessThanOrEqualTo(560 - HomeScreen.doorGap));
+    // A tap on the rule line of Christmas opens Christmas.
+    final rules = <(String, String)>[words.doorRule(Mode.christmas)];
     await tester.tap(
       find.descendant(
         of: door(Mode.christmas),
@@ -212,6 +215,42 @@ void main() {
     await noRules('the main page');
     await openDoor(tester, Mode.cat);
     await noRules('the cats list');
+  });
+
+  testWidgets('APP-UX-028 each door shows one rule only: the row rule for '
+      'the detectives, the water for the cats, Frosty at Christmas; no '
+      'other rule anywhere on the page', (tester) async {
+    _screen(tester, const Size(411, 914), 1);
+    await _home(tester, Language.enGb);
+    const shown = <Mode, String>{
+      Mode.detective: 'Never two people in one row or one column.',
+      Mode.cat: "Cats don't go in the water.",
+      Mode.christmas: 'Frosty never goes indoors or into vehicles.',
+    };
+    for (final mode in Mode.values) {
+      expect(words.doorRule(mode).$1, shown[mode], reason: mode.name);
+      for (final (String line, _) in words.modeRules(mode)) {
+        await tester.scrollUntilVisible(
+          door(mode),
+          200,
+          scrollable: find.descendant(
+            of: _scroll,
+            matching: find.byType(Scrollable),
+          ),
+        );
+        expect(
+          find.text(line),
+          line == shown[mode] ? findsOneWidget : findsNothing,
+          reason: '${mode.name}: $line',
+        );
+      }
+    }
+    // In every language the door's row is the right one.
+    for (final w in wordings.values) {
+      expect(w.doorRule(Mode.detective), w.modeRules(Mode.detective).first);
+      expect(w.doorRule(Mode.cat).$1, w.catsWaterRule, reason: w.language.name);
+      expect(w.doorRule(Mode.christmas).$2, 'frosty', reason: w.language.name);
+    }
   });
 
   test('APP-UX-028 every rule of every mode is about somebody the door can '
@@ -265,10 +304,11 @@ void main() {
       Language.pl,
       Language.ptBr,
     ]) {
-      for (final (String tag, Size size, double ratio) in <(String, Size, double)>[
-        ('portrait', const Size(412, 915), 2.6),
-        ('landscape', const Size(914, 411), 2.6),
-      ]) {
+      for (final (String tag, Size size, double ratio)
+          in <(String, Size, double)>[
+            ('portrait', const Size(412, 915), 2.6),
+            ('landscape', const Size(914, 411), 2.6),
+          ]) {
         _screen(tester, size, ratio);
         await _home(tester, language);
         expect(tester.takeException(), isNull, reason: '${language.code} $tag');
@@ -276,10 +316,7 @@ void main() {
         File('$dir/heights.txt')
           ..createSync(recursive: true)
           ..writeAsStringSync(
-            '${language.code} $tag: ${<String>[
-              for (final mode in HomeScreen.doors)
-                '${mode.name} ${tester.getRect(door(mode)).height.round()}',
-            ].join(', ')}\n',
+            '${language.code} $tag: ${<String>[for (final mode in HomeScreen.doors) '${mode.name} ${tester.getRect(door(mode)).height.round()}'].join(', ')}\n',
             mode: FileMode.append,
           );
         final position = _position(tester);

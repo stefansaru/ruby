@@ -94,8 +94,11 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     fit: _oneLine,
   ),
   'modeRules': Where(
-    'Rules card (from the three-dots menu)',
-    'one line per rule, each beside the head of whom it is about',
+    'Main page, the doors',
+    'one line per door since 2026-12-10 (doorRule: the first for the '
+        'detectives, the water line for the cats, the Frosty line), beside '
+        'the head of whom it is about; every line from 2026-12-08, a card '
+        'from the three-dots menu before; the other lines are shown nowhere',
   ),
   'catsClimbRule': Where(
     'Case screen',

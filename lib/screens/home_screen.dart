@@ -384,9 +384,13 @@ class _HomeScreenState extends State<HomeScreen>
             key: ValueKey<String>('door-${mode.name}'),
             label: words.modeLabel(mode),
             heads: HomeScreen.doorHeads[mode]!,
-            // The mode's rules under its heads (owner, 2026-12-08;
-            // APP-UX-017, APP-UX-028).
-            rules: ModeRules(mode: mode, lines: words.modeRules(mode)),
+            // One rule of the mode under its heads (owner, 2026-12-10:
+            // "only one bullet, for perspective only"; every rule from
+            // 2026-12-08; APP-UX-017, APP-UX-028).
+            rules: ModeRules(
+              mode: mode,
+              lines: <(String, String)>[words.doorRule(mode)],
+            ),
             onPressed: () => _open(context, i),
           ),
         ),

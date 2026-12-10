@@ -643,6 +643,22 @@ abstract class Wording {
   /// cats' and Christmas lines likewise.
   List<(String, String)> modeRules(Mode mode);
 
+  /// The one rule a mode's door shows (APP-UX-028; owner, 2026-12-10:
+  /// "reduce the text on the main window, in each door we should leave
+  /// only one bullet, for perspective only"): the first line for the
+  /// detectives ("Never two people in one row or one column."), the water
+  /// line for the cats ("Cats don't go in the water."), the line about
+  /// Frosty at Christmas. One row of [modeRules], at the same place in
+  /// every language (`test/lang/` checks the row is the right one). The
+  /// other rules are shown nowhere (the owner's ruling): the lessons and a
+  /// case's own rule lines teach them.
+  (String, String) doorRule(Mode mode) =>
+      modeRules(mode)[switch (mode) {
+        Mode.detective => 0,
+        Mode.cat => 2,
+        Mode.christmas => 2,
+      }];
+
   /// The general line of the cats' climbing rule (GEN-073; owner,
   /// 2026-12-05, approved): "Cats can also sit on tables, shelves and other
   /// furniture." [modeRules] gives it for the cats; a case's own line is

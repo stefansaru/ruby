@@ -5,6 +5,18 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-10
 
+### 2026-12-10: every rule of a mode on its door (2026-12-08 to the afternoon of 2026-12-10)
+
+From 2026-12-08 each door of the main page showed every rule line of its mode under its
+heads, four or five lines with a head beside each (owner, 2026-12-08: "the panels should
+contain the rules inline below the characters"; before that day the rules were three
+entries of the three-dots menu, each opening a card, from 2026-12-05). On 2026-12-10 the
+owner asked to "reduce the text on the main window, in each door we should leave only one
+bullet, for perspective only": the first Detective line, the cats' water line and the
+Frosty line stay, one per door (`Wording.doorRule`), and the other rules are shown nowhere
+(the owner's ruling, asked where they should live): the lessons and a case's own rule lines
+teach them. `Wording.modeRules` keeps every line in every language. APP-UX-028, APP-UX-017.
+
 ### 2026-12-10: the books' rules page, stuck tip, solutions and KDP sizes (until the morning)
 
 What the books of `output/20261209_194922/` did, undone by the owner's requests of

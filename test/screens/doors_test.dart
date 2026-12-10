@@ -330,14 +330,15 @@ void main() {
           findsNWidgets(HomeScreen.doorHeads[mode]!.length),
           reason: '$size ${mode.name}: every head of the door is drawn',
         );
-        // And a drawn head beside every rule line (2026-12-08).
+        // And a drawn head beside the door's one rule line (2026-12-08;
+        // one line since 2026-12-10, APP-UX-028).
         expect(
           find.descendant(
             of: find.byKey(ValueKey<String>('rules-${mode.name}')),
             matching: find.byType(RawImage),
           ),
-          findsNWidgets(words.modeRules(mode).length),
-          reason: '$size ${mode.name}: a head beside every rule',
+          findsOneWidget,
+          reason: '$size ${mode.name}: a head beside the rule',
         );
         // Five different heads, all inside the door (owner, 2026-12-04,
         // problem 64: "we should show 5 characters on the buttons").

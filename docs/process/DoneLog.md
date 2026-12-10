@@ -2259,3 +2259,17 @@ tests, 99.11%); the release build installed on the phone as an update; committed
   "through a door"). The scratch renders load the game's fonts since, so the area names
   show (owner: "no need to hide the names"). `glass_test` counted every circle as a ring:
   it now skips the light's gradient discs.
+
+### One rule per door, late afternoon of 2026-12-10 (TODO 323; APP-UX-028)
+
+The owner: "reduce the text on the main window, in each door we should leave only one
+bullet, for perspective only": the row rule for the detectives, the water line for the
+cats, the Frosty line at Christmas. Asked where the other rules go: "Nowhere"; the wording:
+"The approved lines as they are"; the head beside the line: "Keep the head".
+`Wording.doorRule` picks one row of `modeRules` (the first, the third, the third; a test
+checks the row is the water line and the Frosty line in every language), `HomeScreen`
+hands that one row to `ModeRules`. `modeRules` keeps every line in every language, read by
+the `test/lang/` tests and ready should a card want them. The three doors now fit 360x780
+in English (755 pixels): the scroll test runs at 360x560. History.md keeps the full-rules
+doors of 2026-12-08 to 2026-12-10. Gates green (1821 tests, 99.11%); installed on the
+phone; committed and pushed.
