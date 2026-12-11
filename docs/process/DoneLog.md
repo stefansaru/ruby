@@ -2646,3 +2646,23 @@ phone; committed and pushed.
   room's bottom wall (GEN-098, Easy 81). Every pack made again (2788 of 3600 cases
   changed, 60 of them by the rename only), book cases rewritten; tests
   `test/gen/doors_test.dart`. Pictures in `output/scratch/more28/`.
+- **The second phone review's drawings, by hand (owner, 2026-12-11, evening, TODO.md "The second
+  phone review"):** drawn pixel by pixel on the guide's grid as drafts (`output/pr2/`, one script a
+  drawing; no AI picture): the open door (`objects/door_open.png`, the leaf swung about 40
+  degrees on the closed door's 21 x 21 canvas); the flower bush (`flower_bush.png`, `_2`: big
+  blooms of five petals with yellow hearts; `rose_bush*.png` deleted); the 17 tops to the new
+  contract (one board square at the game's pixel, the thing at its real size, its foot on row
+  24; docs/ArtStyle.md 1.1); the stool smaller (16 x 21, was 22 x 30); the deckchair (frame,
+  crossbar, sagging canvas, legs); the rope coil (two turns, a groove, a twist, the loose end);
+  the driver seat in brown and olive leather (was near black); the reeds without their water box
+  (clumps, ripples, a lily pad); the L hedge as one clipped box with one outline (eight corners,
+  from the straight hedges' colours and texture); the candle's three flames (`candle_f1`..`f3`,
+  `candle.png` given its flame back) and the fountain's three jets (`fountain_f1`..`f3`).
+  `sizes.json` rows for each. docs/Art.md 12.68, docs/ArtStyle.md 1.1, 7, 8, 11. Review sheets
+  `output/scratch/more27/`.
+- **The owner's rulings on the second phone review's drawings (2026-12-11, night):** the open
+  door at 60 degrees on a canvas of one square (`objects/door_open.png` 32 x 32, laid in one
+  square; the view's box to change); the berry bush's berries round; frames for the candelabra
+  (`candle_2_f1`..`f3`, `candle_2.png` given its flames back) and the round fountain
+  (`fountain_2_f1`..`f3`); the deck hatch (`deck_hatch.png`, `_2`) in place of the rope coil,
+  `rope_coil*.png` deleted. docs/Art.md 12.69. Review sheets `output/scratch/more32/`.

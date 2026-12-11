@@ -1112,6 +1112,45 @@ in docs/History.md). Every item named here says what is left.
     again from AI sheets (ChatGPT and Gemini, the better of the two per head), reduced to
     29 px and touched up by hand to the template and style C, each person keeping their
     identity (hair, beard, collar colour); validated again before merging.
+  - [x] **Done 2026-12-11 (the art; worktree branch, docs/Art.md 12.68):** drawn by hand on the
+    guide's grid as drafts: the open door (`objects/door_open.png`, the leaf swung about 40
+    degrees on the closed door's canvas); the flower bush (`objects/flower_bush.png`, `_2`:
+    big pink or white blooms with yellow hearts; `rose_bush*.png` deleted); the 17 tops to the
+    new contract (one board square at the game's pixel, the thing at its real size, foot on
+    row 24; docs/ArtStyle.md 1.1); the stool smaller; the deckchair (frame, crossbar, sagging
+    canvas, legs); the rope coil; the driver seat lighter; the reeds without their water box;
+    the L hedge as one hedge; the candle's three flames (`candle_f1`..`f3`, and `candle.png`
+    given its flame back) and the fountain's three jets (`fountain_f1`..`f3`). Review sheets
+    `output/scratch/more27/`. Left to the code: the view lays the tops by the new contract,
+    draws `door_open` for an open door, and the rename to "flower bush".
+  - [x] **Done 2026-12-11, night (the owner's rulings on the sheets, docs/Art.md 12.69):** the
+    open door redrawn at 60 degrees on a 32 x 32 canvas laid in one square (the view's box for
+    it to change from 0.66 to 1); the berry bush's berries round; `candle_2_f1`..`f3` and
+    `fountain_2_f1`..`f3`; the deck hatch (`deck_hatch.png`, `_2`) in place of the rope coil.
+    Sheets `output/scratch/more32/`. The art test awaits "rope coil" and "rose bush" until the
+    renames land.
+- **The sounds reworked (owner, 2026-12-11, evening, in words):** "also i think the sounds need
+  some improvement ... sounds are not realtime. They sound a bit off after the objects appear
+  when the grid is started. Please try to sync the beep in the audio with what is seen on the
+  screen. Perhaps some trimming needs to happen at the beginning of each audio clip. Also when
+  the detective starts, it shounds like a hollow thud. Perhaps we could use something like a
+  trumpet. Anyway I'd like to regenerate all sounds with vintage soft beep sounds. We could have
+  like a rework of these sounds? I would aim for retro, vintage, low bit, simple, soothing
+  beeping sounds, for clicking, taps, character placement, every interaction with the UI should
+  have a soft retro beep that is satisfactory, and pleasant". To do: (a) measure the silence at
+  the head of every clip in `assets/sounds/` and trim it, so each sound starts on the frame its
+  picture appears (the grid's start, the objects landing); (b) the Detective's start a short
+  trumpet-like call instead of the hollow thud; (c) every one of the 27 sounds made again as one
+  family: retro, low-bit, soft, soothing beeps (taps, clicks, placing a person, every UI
+  interaction), docs/Sound.md to say how they are made; heard on the phone by the owner.
+- **The Train as a Train Station (owner, 2026-12-11, night, in words):** "I don't like how
+  "Train" looks. It's kinda shitty. Perhaps we should go for "Train station" in which to have
+  trains like vertical sauseges 1 square wide and long with cars separate and with railroad
+  tracks design and platforms and station buildings and such. I think it would make the train
+  setup less shitty this way. The engine themselves can be represented visually so the player
+  undersstands what is actually going on. Please explore this concept". To explore and propose
+  (questions to the owner): the concept `output/concepts/train_station_2026-12-11.md` (agent
+  draft); nothing built.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

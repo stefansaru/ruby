@@ -52,6 +52,30 @@ median of 131 to 212 colours a drawing (`output/concepts/art_audit_2026-12-11.md
   every file; a margin drawn by the artist is a margin the artist chose, and a fit by the view
   changes the pixel size per drawing.
 
+### 1.1 The tops laid on blank tables (2026-12-11, evening)
+
+A top (`assets/art/tops/<name>.png`: the teapot, the screen, the till... that the view lays on a
+blank table or counter, docs/Art.md 12.62, 12.67) follows the same grid as every other drawing:
+
+- **The canvas is exactly one board square: 32 x 32 art pixels, laid by the view at one square,
+  so its art pixel is the board's.** Never scaled down by the view.
+- **The thing is drawn at its real size on that grid**: most 12 to 22 pixels across (a card
+  terminal 12, a monitor with its keyboard 22), front and above like everything else (section 3),
+  so a monitor shows its screen and stand, a teapot its spout, handle and lid.
+- **Centred across; its lowest pixel on row 24, the foot line.** The view lays the canvas so the
+  foot line lies on the middle of the table's top face (the thing stands on the top and may rise
+  above the table's back edge); rows 25 to 31 stay clear.
+- Transparent around, the 1-pixel ink outline (section 4), the palette's material ramps only
+  (section 5), no shadow (section 10).
+
+*Why:* the owner, 2026-12-11, on the phone (the tops of 12.67 were 32 x 32 files laid at half a
+square): "should have the same pixel size as the rest of the drawing, not just smaller, but less
+pixels too, it is also drawn too small, and in a weird position at the bottom of the countertop.
+I cannot tell what's on the long desk, whether it's a monitor or not"; and on the galley, "the
+objects on the countertop ... are too small". Laid at half a square, a top's art pixel was half
+the board's, the mix of pixel sizes section 1 forbids; at its real size on the board's grid it
+reads at a glance. The foot line puts every top on the table, not at its front edge.
+
 ## 2. Placement inside the canvas
 
 - **Every object stands on its squares' bottom**: its lowest pixel on row 31 of the square or
@@ -225,7 +249,7 @@ make it read as made (a handle, a knob, a seam); leave out everything that is te
 | a wardrobe's door split and two 1-pixel knobs | wood grain, panels' bevels |
 | a sofa's cushion split (one line), its armrests | fabric weave, buttons, stitching |
 | a tree's 3 to 5 round leaf clumps, its trunk | single leaves, speckled pixel noise |
-| apples, tulips as single 2-pixel dots of colour; **roses as few BIG blooms, 5 x 5 pixels** (a round bloom lit at its top left, a dark curl inside, a shade at its bottom right; five or six on a bush) | petals, small red dots for roses |
+| apples, tulips as single 2-pixel dots of colour; **a flower bush's blooms few and BIG, 6 x 6 pixels**: five round petals lit at the top left round a 2 x 2 yellow heart, a dark-green edge (not ink: an inner line), six or seven on a bush (until 2026-12-11 roses of 5 x 5, a dark curl inside) | single petals' lines, small dots of colour for flowers |
 | a kitchen worktop's hob (4 dark dots) and one thing on it | knobs, a full set of utensils |
 | a car's windows, two wheels, its lights | badges, handles, reflections |
 | checks and stripes of 4 pixels | fine checks that become noise |
@@ -256,7 +280,7 @@ Clues name kinds ("beside a small table"), so each kind must be told from its ne
 | basins | washstand, sink, kitchen sink | the washstand a white basin on one pedestal with a tap, nothing hung on it (owner, 2026-12-11: "no towel on its right") |
 | lamps and lights | floor lamp, reading lamp, street lamp, lantern, candle | floor lamp: a pole and a shade at the top; reading lamp: on a bedside table; street lamp: a post with a lantern head, outdoors; lantern: hangs or stands, a handle; candle: a stick and a flame. **A lampshade is a trapezoid, wider at the bottom, with its warm-yellow lit edge; never a round cream blob**: in the pilot a shade drawn round read as a HEAD next to the pieces (output/scratch/more17/style_one_B_review.png) |
 | boxes | crate, cardboard box, trunk, suitcase, cargo pallet, barrel, feed bin, bin | crate: slats; cardboard box: open flaps; trunk: a domed lid and straps; suitcase: a handle and wheels; pallet: low slats with goods; barrel: hoops; feed bin: a lid and a scoop; bin: a pedal lid |
-| plants | plant, planter, bush, flower bush, hedge, flower bed, tree, apple tree, pine tree, fir tree, palm, bamboo, reeds, beach grass | pot or soil (plant, planter, flower bed); dots of colour (apple tree red on a trunk, flower bed in rows); the flower bush on the ground with five or six big 5 x 5 roses (section 7), never in a pot (that is a plant); the bush (the BERRY bush, its English name) a dark dome with clusters of three round 3 x 3 berries (red, or blue in its second drawing), never without them (owner, 2026-12-11, on the phone: "The berry bush has no visible berries. I can't tell what the plants bushes are"); the hedge a clipped box (a flat top, a straight front); the outline of the crown (round tree, cone pine, cone fir with snow or baubles, fan palm); stalks (bamboo; reeds with big brown cattail heads in a water patch; beach grass as tufts of blades on sand) |
+| plants | plant, planter, bush, flower bush, hedge, flower bed, tree, apple tree, pine tree, fir tree, palm, bamboo, reeds, beach grass | pot or soil (plant, planter, flower bed); dots of colour (apple tree red on a trunk, flower bed in rows); the flower bush (the rose bush until 2026-12-11, owner: "the rose bushes look odd, let's call them flower bushes, or make the roses more obvious") a low light-green mound on the ground with six or seven big blooms of five petals, each 6 x 6 with a yellow heart and a dark-green edge (pink, or white in its second drawing), never in a pot (that is a plant); the bush (the BERRY bush, its English name) a dark dome with clusters of three round 4 x 4 berries, each lit at its top left (red, or blue in its second drawing; never plus-shaped dots, which read as flowers: owner, 2026-12-11, 12.69), never without them (owner, 2026-12-11, on the phone: "The berry bush has no visible berries. I can't tell what the plants bushes are"); the hedge a clipped box (a flat top, a straight front); the outline of the crown (round tree, cone pine, cone fir with snow or baubles, fan palm); stalks (bamboo; reeds as clumps of blades with big brown cattail heads on transparent ground, a broken ring of ripples at their foot and now and then a lily pad, never a water patch of their own (owner, 2026-12-11: "these have weird background"); the L hedge one clipped box with one outline, its top running on through the turn (12.68); beach grass as tufts of blades on sand) |
 | rugs and flat things | round rug, long rug, mat, picnic blanket, towel, air mattress | round rug: rings; long rug: a border; mat: plain with a fringe; picnic blanket: 4-pixel checks and a basket; towel: stripes; air mattress: puffed tubes |
 | rocks | small rock, big rock, rock pool, stalagmites, dune, snow pile, snow bank | size and colour; rock pool: water inside; stalagmites: points up |
 
@@ -369,7 +393,8 @@ room.
 
 | Kind | Frames | Timing |
 |---|---|---|
-| fountain | 4 (the jet's crest moves) | 160 ms each, looping |
+| fountain | 3 (`fountain_f1`..`f3`, `fountain_2_f1`..`f3`: the jet's crest at three heights, its drops falling; 2026-12-11) | 160 ms each, looping |
+| candle, candelabra | 3 (`candle_f1`..`f3`, `candle_2_f1`..`f3`: the flame upright, leaning left and short, leaning right and tall, each with a pale core; owner, 2026-12-11: "the flame should have 2-3 frames that change randomly and look like fire") | 120 to 200 ms each, in random order |
 | duck | 2 (`duck_f1` swimming, `duck_f2` head dipped to drink; round 3) | 600 ms each, a dip every 4 to 8 s; it also bobs (below) |
 | a cat's tail (the cat on the cat bed, the cat tree) | 3 (tail flick) | 180 ms each, every 4 to 8 s |
 | a flag (on a stall's or a ship's pole) | 3 (waving) | 200 ms each, looping |
