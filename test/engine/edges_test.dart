@@ -41,7 +41,7 @@ void main() {
       );
       refused(swap('kind c sit chair', 'kind c sit'), 'kind <code> sit|block');
       refused(
-        swap('kind t block table', 'kind c block table'),
+        swap('kind t block small table', 'kind c block small table'),
         'defined twice',
       );
       refused(swap('grid Home 4 4', 'grid Home 0 4'), 'out of range');
@@ -117,7 +117,7 @@ victim V Vera f
       final said = <String>[for (final x in c.clues) describeClue(c, x)];
       expect(
         said[0],
-        contains('did **not** have a **table** on exactly **2**'),
+        contains('did **not** have a **small table** on exactly **2**'),
       );
       expect(said[1], contains('had **no** chair in his **row**'));
     });

@@ -21,25 +21,28 @@ void main() {
 
   test('what the card says of an object of several squares', () {
     expect(
-      words.objectCovers('sofa', 2),
+      words.objectCovers('two-seat sofa', 2),
       // Shorter since 2026-12-09 (owner, R41).
-      'It covers 2 squares. Someone on one of its squares is "on" the sofa, '
+      'It covers 2 squares. Someone on one of its squares is "on" the two-seat sofa, '
       'not "beside" it.',
     );
     expect(
-      words.objectCovers('sofa', 2, most: 3),
+      words.objectCovers('two-seat sofa', 2, most: 3),
       'It covers 2 or 3 squares. Someone on one of its squares is "on" the '
-      'sofa, not "beside" it.',
+      'two-seat sofa, not "beside" it.',
     );
     // One size given twice is one size.
     expect(
-      words.objectCovers('sofa', 3, most: 3),
+      words.objectCovers('two-seat sofa', 3, most: 3),
       startsWith('It covers 3 squares.'),
     );
     // Nobody can be on an object that blocks: the card does not say so.
-    expect(words.objectCovers('sofa', 3, sit: false), 'It covers 3 squares.');
     expect(
-      words.objectCovers('sofa', 2, most: 3, sit: false),
+      words.objectCovers('two-seat sofa', 3, sit: false),
+      'It covers 3 squares.',
+    );
+    expect(
+      words.objectCovers('two-seat sofa', 2, most: 3, sit: false),
       'It covers 2 or 3 squares.',
     );
   });
@@ -48,7 +51,7 @@ void main() {
   // "occupies both" in case of two, no need to write twice".
   test('an object that blocks says its size in its one sentence', () {
     expect(
-      words.objectBlocks('table'),
+      words.objectBlocks('small table'),
       'It fills its square: nobody can be there.',
     );
     expect(

@@ -51,7 +51,7 @@ LONG_ACROSS, LONG_DEEP, ONE_FIT = 0.1, 0.95, 0.88  # lib/widgets/case_grid.dart
 # beside them, where the person is. Those were asked narrower (round 18) or,
 # the bar counter, bigger. Everything else fills by nature.
 SAT_AT = {
-    "bar_counter", "bank_teller_counter", "coffee_bar", "counter", "display_case",
+    "bar_counter", "bank_teller_counter", "coffee_bar", "sales_counter", "display_case",
     "kitchen_worktop", "long_desk", "long_table", "pastry_case", "praline_counter",
     "reception_desk", "service_counter", "serving_counter", "shop_counter", "work_table",
     "wrapping_table", "tool_bench",
@@ -71,7 +71,7 @@ LEFT = {
 # person is in front, not beside, and the drawing may fill its squares.
 ON_WALL = {"blackboard", "bookcase", "larder_shelves", "wardrobe", "clothes_rack",
            "ski_rack", "drying_rack", "feed_bin", "trough", "piano", "window_seat",
-           "sofa", "long_sofa"}
+           "two-seat_sofa", "long_sofa"}
 # What the view squeezes a drawing to, whatever the file (lib/widgets/case_grid.dart).
 DRAWN_DEPTH = {"long_bench": 0.45}
 

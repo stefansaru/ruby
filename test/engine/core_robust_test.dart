@@ -256,7 +256,7 @@ case robust-blocked
 title Blocked
 setting home
 area K Kitchen
-kind t block table
+kind t block small table
 grid Home 2 2
 Kt. Kt.
 Kt. Kt.

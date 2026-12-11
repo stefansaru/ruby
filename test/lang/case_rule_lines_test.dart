@@ -38,7 +38,7 @@ String home({String climb = 't h', String kinds = ''}) =>
     'title The Quiet Kitchen\n'
     'setting home\n'
     'area K Kitchen\narea G Garden\n'
-    'kind c sit chair\nkind r sit rug\nkind t block table\n'
+    'kind c sit chair\nkind r sit round rug\nkind t block small table\n'
     'kind h block shelf\n$kinds'
     'grid Home 4 4\n'
     'Kc. Kr. Kt. G..\n'
@@ -222,12 +222,12 @@ void main() {
       );
       expect(
         en.catsClimbLine(list),
-        'Cats can also sit on the [[obj:block:table|table]] and the '
+        'Cats can also sit on the [[obj:block:small table|small table]] and the '
         '[[obj:block:shelf|shelf]].',
       );
       expect(
         stripLinks(ro.catsClimbLine(list)),
-        'Pisicile pot sta și pe masă și pe raft.',
+        'Pisicile pot sta și pe masa mică și pe raft.',
       );
       for (final c in <CaseDef>[every, except, list]) {
         expect(en.rules(c, Mode.cat), contains(en.catsClimbLine(c)));

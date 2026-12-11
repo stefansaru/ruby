@@ -2491,3 +2491,16 @@ phone; committed and pushed.
   GEN-081), the long desk is a desk top with a chair (GEN-073, GEN-072); names in every
   language are agent drafts; "bench / park bench" waits for the owner (GEN-069). The
   tram and the coal heap stay unplaced. Every pack made again.
+- **No vague object names (owner, 2026-12-11, in words: "When two objects such as bench
+  and 'park bench' exist, please rename 'bench' to 'somethingsomething_bench' e.g.
+  'garden_bench' in order to avoid having vague objects"; by multiple choice, "Same-thing
+  pairs"):** bench → garden bench, table → small table, counter → sales counter, sofa →
+  two-seat sofa, desk → school desk, rug → round rug, lamp → street lamp, seat → train
+  seat, rock → small rock, in every place and mode (`lib/data`, the helper sets of the
+  generator and the view), the lessons' cases (`tool/lessons.txt`), the tests' cases, and
+  every language (agent drafts, keyed by the new names). 27 drawings renamed with `git mv`
+  (`objects/garden_bench.png`, `wide/two-seat_sofa_h1.png`...), `assets/art/sizes.json`
+  and `lib/widgets/facing.dart` with them. The pairs of the nine left GEN-069's waiting
+  lists; the garden bench in a garden is an approved overlap of
+  `test/lang/area_names_test.dart`. docs/Settings.md (the naming rule). Every pack made
+  again.

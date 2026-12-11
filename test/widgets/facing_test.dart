@@ -31,11 +31,11 @@ area A Sleeper
 area B First Class
 area C Second Class
 area D Dining Car
-kind f sit sofa
+kind f sit two-seat sofa
 kind b sit bed
-kind c sit seat
+kind c sit train seat
 kind l block suitcase
-kind t block table
+kind t block small table
 grid Train 5 5
 A.. Bl. B.. B.. Bf1
 A.. A.. B.. B.. Bf1
@@ -61,8 +61,8 @@ area A Sleeper
 area B First Class
 $more
 kind b sit bed
-kind c sit seat
-kind f sit sofa
+kind c sit train seat
+kind f sit two-seat sofa
 kind e block corner counter
 kind l block suitcase
 grid Train 5 5
@@ -99,7 +99,7 @@ area A Garden
 area B Hall
 area C Living Room
 kind e sit tree
-kind d sit sofa
+kind d sit two-seat sofa
 grid Home 4 4
 Ae. A.. B.. B..
 A.. C.. B.. B..
@@ -117,7 +117,7 @@ List<int> groupOf(CaseDef c, String name) => objectsOf(c)
     .firstWhere((List<int> g) => c.kinds[c.cells[g.first].kind].name == name);
 
 /// The kind a drawing's name is of: `wide/long_sofa_v2` is a long sofa,
-/// `objects/seat_2` a seat.
+/// `objects/train_seat_2` a seat.
 String kindOfDrawing(String drawing) {
   final file = drawing.split('/').last;
   final bare = file.replaceFirst(RegExp(r'_([hv]\d|2)$'), '');
@@ -129,13 +129,13 @@ void main() {
       'row 3 and the seat at column 2 all turn their backs to the wall on '
       'their right, and are mirrored', () {
     final c = parseCase(bookPage);
-    final sofa = groupOf(c, 'sofa');
+    final sofa = groupOf(c, 'two-seat sofa');
     final bed = groupOf(c, 'bed');
-    final seat = groupOf(c, 'seat');
+    final seat = groupOf(c, 'train seat');
     // The sofa: the grid's edge on its right, First Class on its left.
     expect(nearerWall(c, sofa), Back.right);
-    expect(mirrorBack(c, sofa, 'wide/sofa_v1'), isTrue);
-    expect(mirrorBack(c, sofa, 'wide/sofa_v2'), isTrue);
+    expect(mirrorBack(c, sofa, 'wide/two-seat_sofa_v1'), isTrue);
+    expect(mirrorBack(c, sofa, 'wide/two-seat_sofa_v2'), isTrue);
     // The bed: First Class's wall beyond column 3, the Sleeper's column 1
     // before column 2. Its headboard is drawn on the left.
     expect(nearerWall(c, bed), Back.right);
@@ -145,11 +145,11 @@ void main() {
     // on its left. The blue seat has its back on the left, the red one on
     // the right already.
     expect(nearerWall(c, seat), Back.right);
-    expect(mirrorBack(c, seat, 'objects/seat'), isTrue);
-    expect(mirrorBack(c, seat, 'objects/seat_2'), isFalse);
+    expect(mirrorBack(c, seat, 'objects/train_seat'), isTrue);
+    expect(mirrorBack(c, seat, 'objects/train_seat_2'), isFalse);
     // Nothing else on the page has a back.
     expect(nearerWall(c, groupOf(c, 'suitcase')), isNull);
-    expect(nearerWall(c, groupOf(c, 'table')), isNull);
+    expect(nearerWall(c, groupOf(c, 'small table')), isNull);
   });
 
   test('APP-UX-016 a back goes to the nearer wall; in the middle, round a '
@@ -164,9 +164,9 @@ void main() {
         'A.. A.. A.. B.. B..',
       ]),
     );
-    expect(nearerWall(c, groupOf(c, 'seat')), Back.left);
-    expect(mirrorBack(c, groupOf(c, 'seat'), 'objects/seat'), isFalse);
-    expect(mirrorBack(c, groupOf(c, 'seat'), 'objects/seat_2'), isTrue);
+    expect(nearerWall(c, groupOf(c, 'train seat')), Back.left);
+    expect(mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat'), isFalse);
+    expect(mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat_2'), isTrue);
     // A seat between two area borders, as near each (Second Class on its
     // left, First Class on its right): drawn as it is.
     c = parseCase(
@@ -178,9 +178,9 @@ void main() {
         'C.. A.. A.. B.. B..',
       ], 'area C Second Class'),
     );
-    expect(nearerWall(c, groupOf(c, 'seat')), isNull);
-    expect(mirrorBack(c, groupOf(c, 'seat'), 'objects/seat'), isFalse);
-    expect(mirrorBack(c, groupOf(c, 'seat'), 'objects/seat_2'), isFalse);
+    expect(nearerWall(c, groupOf(c, 'train seat')), isNull);
+    expect(mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat'), isFalse);
+    expect(mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat_2'), isFalse);
     // A bed lying down at column 3, the Sleeper's wall on its right: the
     // drawing of a bed down is a front view, which no mirror turns.
     c = parseCase(
@@ -208,7 +208,7 @@ void main() {
         'A.. A.. A.. B.. B..',
       ], 'area C Second Class'),
     );
-    expect(nearerWall(c, groupOf(c, 'sofa')), Back.left);
+    expect(nearerWall(c, groupOf(c, 'two-seat sofa')), Back.left);
     // A corner counter (no back) and a square of no object: nothing.
     c = parseCase(
       sleeper(<String>[
@@ -230,7 +230,7 @@ void main() {
     // column, an area border on its left on one row and the grid's edge
     // on its right on both.
     expect(
-      nearerWall(parseCase(couchEdge), groupOf(parseCase(couchEdge), 'sofa')),
+      nearerWall(parseCase(couchEdge), groupOf(parseCase(couchEdge), 'two-seat sofa')),
       Back.right,
     );
     var c = parseCase(
@@ -242,9 +242,9 @@ void main() {
         'A.. A.. A.. B.. B..',
       ]),
     );
-    final sofa = groupOf(c, 'sofa');
+    final sofa = groupOf(c, 'two-seat sofa');
     expect(nearerWall(c, sofa), Back.right);
-    expect(mirrorBack(c, sofa, 'wide/sofa_v1'), isTrue);
+    expect(mirrorBack(c, sofa, 'wide/two-seat_sofa_v1'), isTrue);
     // The same on the left: the grid's edge at column 1, a border at 2.
     c = parseCase(
       sleeper(<String>[
@@ -255,7 +255,7 @@ void main() {
         'A.. A.. A.. B.. B..',
       ], 'area C Second Class'),
     );
-    expect(nearerWall(c, groupOf(c, 'sofa')), Back.left);
+    expect(nearerWall(c, groupOf(c, 'two-seat sofa')), Back.left);
     // A seat one square from each wall: the grid's edge on the left, the
     // Sleeper's border on the right; the edge wins.
     c = parseCase(
@@ -267,7 +267,7 @@ void main() {
         'A.. A.. A.. B.. B..',
       ]),
     );
-    expect(nearerWall(c, groupOf(c, 'seat')), Back.left);
+    expect(nearerWall(c, groupOf(c, 'train seat')), Back.left);
     // Two edges in a tie: a seat in the middle of a row of five squares
     // of Second Class, the grid's edge two squares away on both sides.
     // (Two borders in a tie: the test above.)
@@ -280,7 +280,7 @@ void main() {
         'A.. A.. A.. B.. B..',
       ], 'area C Second Class'),
     );
-    expect(nearerWall(c, groupOf(c, 'seat')), isNull);
+    expect(nearerWall(c, groupOf(c, 'train seat')), isNull);
   });
 
   test('GEN-080 a standing window seat turns its window to the outer wall, '
@@ -352,7 +352,7 @@ area A Living Room
 area B Hall
 area C Garden
 kind w sit window seat
-kind s sit sofa
+kind s sit two-seat sofa
 grid Downstairs 5 5
 ${rows.join('\n')}
 person A Anna f
@@ -388,7 +388,7 @@ silent V Victor m
     );
     // Not a window seat, or a drawing with no band: not moved.
     expect(
-      windowSeatShift(right, groupOf(right, 'sofa'), 'wide/sofa_h1', wall),
+      windowSeatShift(right, groupOf(right, 'two-seat sofa'), 'wide/two-seat_sofa_h1', wall),
       isNull,
     );
     expect(windowSeatShift(right, r, 'wide/window_seat', wall), isNull);
@@ -585,7 +585,7 @@ silent V Victor m
       // Problem 114 (2026-12-07): the couch at the grid's edge in a tie.
       'couch_edge': couchEdge,
       'bed': pick(casePacks['normal']!, 'bed'),
-      'sofa': pick(casePacks['hard']!, 'long sofa'),
+      'two-seat sofa': pick(casePacks['hard']!, 'long sofa'),
       'chair': pick(casePacks['easy']!, 'chair'),
       // APP-UX-013: the long bench drawn 0.45 of a square deep (2026-12-06).
       'long_bench': pick(casePacks['normal']!, 'long bench'),

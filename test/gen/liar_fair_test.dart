@@ -24,7 +24,7 @@ area E Galley
 area F Cabin
 kind p sit rope coil
 kind x block ship wheel
-kind t block table
+kind t block small table
 kind c sit chair
 kind l sit barrel
 kind j sit cargo pallet

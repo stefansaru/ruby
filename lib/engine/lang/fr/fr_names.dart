@@ -246,7 +246,8 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'beach ball': FrNoun('ballons de plage', _mp),
   'beach grass': FrNoun("touffes d'herbe", _fp),
   'bed': FrNoun('lits', _mp),
-  'bench': FrNoun('bancs', _mp),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': FrNoun('bancs de jardin', _mp),
   'bicycle': FrNoun('vélos', _mp),
   'bin': FrNoun('poubelles', _fp),
   'blackboard': FrNoun('tableaux noirs', _mp),
@@ -271,10 +272,12 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'corner counter': FrNoun("comptoirs d'angle", _mp),
   'corner desk': FrNoun("bureaux d'angle", _mp),
   'corner sofa': FrNoun("canapés d'angle", _mp),
-  'counter': FrNoun('comptoirs', _mp),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': FrNoun('comptoirs de vente', _mp),
   'cow': FrNoun('vaches', _fp),
   'crate': FrNoun('caisses en bois', _fp),
-  'desk': FrNoun('bureaux', _mp),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': FrNoun('pupitres', _mp),
   'driver seat': FrNoun('sièges du conducteur', _mp),
   'duck': FrNoun('canards', _mp),
   'flower bed': FrNoun('parterres de fleurs', _mp),
@@ -286,7 +289,7 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'kiosk': FrNoun('kiosques', _mp),
   'kitchen worktop': FrNoun('plans de travail', _mp),
   'ladder': FrNoun('échelles', _fp),
-  'lamp': FrNoun('lampadaires', _mp),
+  'street lamp': FrNoun('lampadaires', _mp),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': FrNoun('lampes sur pied', _fp),
   'plank bridge': FrNoun('petits ponts', _mp),
@@ -313,7 +316,8 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'rose bush': FrNoun('rosiers', _mp),
   'safe': FrNoun('coffres-forts', _mp),
   'scratching post': FrNoun('griffoirs', _mp),
-  'seat': FrNoun('sièges', _mp),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': FrNoun('sièges de train', _mp),
   'seat pair table': FrNoun('sièges à tablette', _mp),
   'seesaw': FrNoun('bascules', _fp),
   'service counter': FrNoun('guichets', _mp),
@@ -325,11 +329,13 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'sledge': FrNoun('luges', _fp),
   'sleigh': FrNoun('traîneaux', _mp),
   'slide': FrNoun('toboggans', _mp),
-  'sofa': FrNoun('canapés', _mp),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': FrNoun('canapés deux places', _mp),
   'stool': FrNoun('tabourets', _mp),
   'swim ring': FrNoun('bouées', _fp),
   'swing': FrNoun('balançoires', _fp),
-  'table': FrNoun('tables', _fp),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': FrNoun('petites tables', _fp),
   'toboggan': FrNoun('luges en bois', _fp),
   'tool bench': FrNoun('bancs à outils', _mp),
   'trough': FrNoun('abreuvoirs', _mp),
@@ -348,8 +354,10 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
 const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'chair': FrNoun('chaise', _f),
   'bed': FrNoun('lit', _m),
-  'rug': FrNoun('tapis', _m),
-  'table': FrNoun('table', _f),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'round rug': FrNoun('tapis rond', _m),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': FrNoun('petite table', _f),
   'shelf': FrNoun('étagère', _f),
   // "Plante en pot" since 2026-12-03 (problem 49, owner: a fir tree is a
   // plant too).
@@ -357,7 +365,8 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'tree': FrNoun('arbre', _m),
   'car': FrNoun('voiture', _f),
   'long table': FrNoun('longue table', _f),
-  'counter': FrNoun('comptoir', _m),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': FrNoun('comptoir de vente', _m),
   'corner counter': FrNoun("comptoir d'angle", _m),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). Agent draft.
@@ -366,7 +375,8 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'bookcase': FrNoun('bibliothèque haute', _f),
   'hedge': FrNoun('haie', _f, h: true),
   'corner sofa': FrNoun("canapé d'angle", _m),
-  'sofa': FrNoun('canapé', _m),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': FrNoun('canapé deux places', _m),
   'long sofa': FrNoun('long canapé', _m),
   'long bench': FrNoun('long banc', _m),
   'fence': FrNoun('clôture', _f),
@@ -399,7 +409,8 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'sunbed': FrNoun('bain de soleil', _m),
   'umbrella': FrNoun('parasol', _m),
   'palm': FrNoun('palmier', _m),
-  'rock': FrNoun('rocher', _m),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small rock': FrNoun('petit rocher', _m),
   'canoe': FrNoun('canoë', _m),
   'raft': FrNoun('radeau', _m),
   'volleyball net': FrNoun('filet de volley', _m),
@@ -429,8 +440,9 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'pine tree': FrNoun('pin', _m),
   'duck': FrNoun('canard', _m),
   'campfire': FrNoun('feu de camp', _m),
-  'bench': FrNoun('banc', _m),
-  'lamp': FrNoun('lampadaire', _m),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': FrNoun('banc de jardin', _m),
+  'street lamp': FrNoun('lampadaire', _m),
   'display case': FrNoun('vitrine', _f),
   'service counter': FrNoun('guichet', _m),
   'bookshelf': FrNoun('petite bibliothèque', _f),
@@ -476,12 +488,14 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'pig': FrNoun('cochon', _m),
   'trough': FrNoun('abreuvoir', _m),
   'wagon': FrNoun('chariot', _m),
-  'desk': FrNoun('bureau', _m),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': FrNoun('pupitre', _m),
   // A thick gym mat is drawn, not a woven straw "natte" (problem 108,
   // 2026-12-05); "tapis" is the rug's word.
   'mat': FrNoun('matelas de gym', _m),
   'blackboard': FrNoun('tableau noir', _m),
-  'seat': FrNoun('siège', _m),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': FrNoun('siège de train', _m),
   'trunk': FrNoun('malle', _f),
   'suitcase': FrNoun('valise', _f),
   'stove': FrNoun('poêle', _m),

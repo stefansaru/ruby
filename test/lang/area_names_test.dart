@@ -226,8 +226,27 @@ const String _readingCorner =
     'problem 123, 2026-12-07: the Reading Nook is a "Colț de lectură", a '
     'corner, as the corner furniture is "de colț"; a room and a shape';
 
+/// The garden bench (owner, 2026-12-11: "rename 'bench' to
+/// 'somethingsomething_bench' e.g. 'garden_bench' in order to avoid having
+/// vague objects"): a garden bench stands in a garden; "in the Garden" and
+/// "beside a garden bench" put somebody in the area or beside the object,
+/// never the one for the other.
+const String _gardenBench =
+    'a garden bench stands in a garden (owner, 2026-12-11: "garden_bench")';
+
+/// The places where an area is a garden and the garden bench may stand
+/// (2026-12-11), per language as each names its areas.
+const Map<String, String> _gardenBenches = <String, String>{
+  'catcafe|Garden / garden bench': _gardenBench,
+  'flowers|Tea Garden / garden bench': _gardenBench,
+  'flowers|Tulip Beds / garden bench': _gardenBench,
+  'museum|Garden / garden bench': _gardenBench,
+  'park|Rose Garden / garden bench': _gardenBench,
+  'wintercity|Rooftop Garden / garden bench': _gardenBench,
+};
+
 const Map<String, String> _namesOf20261206 = <String, String>{
-  'city|Street / lamp': _streetLamp,
+  'city|Street / street lamp': _streetLamp,
   'frozenlake|Open Ice / ice hole': _iceHole,
 };
 
@@ -245,6 +264,7 @@ const String _mailRoom =
 const Map<String, Map<String, String>>
 approvedOverlaps = <String, Map<String, String>>{
   'en-GB': <String, String>{
+    ..._gardenBenches,
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
     'workshop|Mail Room / mail sacks':
@@ -263,6 +283,7 @@ approvedOverlaps = <String, Map<String, String>>{
     'workshop|Toy Bench / drying rack': _toyRack,
   },
   'en-US': <String, String>{
+    ..._gardenBenches,
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
     'flowers|Flower Rows / flower bed':
@@ -278,6 +299,7 @@ approvedOverlaps = <String, Map<String, String>>{
   },
   // Italian (2026-12-07, agent draft, TODO 142).
   'it': <String, String>{
+    ..._gardenBenches,
     'frozenlake|Open Ice / ice hole':
         'the hole is cut in that ice: "sul Ghiaccio" and "accanto al buco nel '
         'ghiaccio" put somebody in the area or beside the hole, never one for '
@@ -295,9 +317,14 @@ approvedOverlaps = <String, Map<String, String>>{
         '2026-12-07)',
   },
   'pl': <String, String>{
+    'catcafe|Garden / garden bench': _gardenBench,
+    'flowers|Tulip Beds / garden bench': _gardenBench,
+    'museum|Garden / garden bench': _gardenBench,
+    'park|Rose Garden / garden bench': _gardenBench,
+    'wintercity|Rooftop Garden / garden bench': _gardenBench,
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
-    'city|Street / lamp': _streetLamp,
+    'city|Street / street lamp': _streetLamp,
     'village|Post Office / mail sacks':
         'mail sacks belong to the post office (room audit, 2026-12-05)',
     'flats|Laundry / washer':
@@ -314,6 +341,7 @@ approvedOverlaps = <String, Map<String, String>>{
         'tell them apart, as the Post Office / postbox (owner, 2026-12-08)',
   },
   'pt-BR': <String, String>{
+    ..._gardenBenches,
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
     'frozenlake|Open Ice / ice hole': _iceHole,
@@ -340,6 +368,7 @@ approvedOverlaps = <String, Map<String, String>>{
         '2026-12-07)',
   },
   'pt-PT': <String, String>{
+    ..._gardenBenches,
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
     // "Lagoa Gelada" (owner, 2026-12-06, review walkthrough: "Accept all"):
@@ -364,9 +393,13 @@ approvedOverlaps = <String, Map<String, String>>{
     'workshop|Mail Room / postbox': _mailRoom,
   },
   'ro': <String, String>{
+    'catcafe|Garden / garden bench': _gardenBench,
+    'flowers|Tulip Beds / garden bench': _gardenBench,
+    'museum|Garden / garden bench': _gardenBench,
+    'park|Rose Garden / garden bench': _gardenBench,
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
-    'city|Street / lamp': _streetLamp,
+    'city|Street / street lamp': _streetLamp,
     'village|Post Office / mail sacks':
         'mail sacks belong to the post office (room audit, 2026-12-05)',
     'snowtrain|Luggage Car / luggage rack':
@@ -407,6 +440,11 @@ approvedOverlaps = <String, Map<String, String>>{
         '2026-12-08)',
   },
   'es': <String, String>{
+    'catcafe|Garden / garden bench': _gardenBench,
+    'flowers|Tea Garden / garden bench': _gardenBench,
+    'flowers|Tulip Beds / garden bench': _gardenBench,
+    'museum|Garden / garden bench': _gardenBench,
+    'park|Rose Garden / garden bench': _gardenBench,
     'stable|Tack Room / saddle rack':
         'the tack room holds the saddle rack: "Monturas" and "soporte de '
         'monturas" (owner, 2026-12-06, review walkthrough: "Accept all")',
@@ -430,6 +468,11 @@ approvedOverlaps = <String, Map<String, String>>{
         'bathroom and bathtub: baño and bañera, a room and a thing',
   },
   'fr': <String, String>{
+    'catcafe|Garden / garden bench': _gardenBench,
+    'flowers|Tea Garden / garden bench': _gardenBench,
+    'flowers|Tulip Beds / garden bench': _gardenBench,
+    'museum|Garden / garden bench': _gardenBench,
+    'wintercity|Rooftop Garden / garden bench': _gardenBench,
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
     'village|Post Office / mail sacks':
@@ -484,7 +527,7 @@ differentWords = <String, Map<String, String>>{
     'camp|Field / chair': '"champ" and "chaise": two words',
     'wintercity|Department Store / coffee sacks':
         '"grand" and "grains": two words',
-    'city|Bank / bench': '"banque" and "banc": two words',
+    'city|Bank / garden bench': '"banque" and "banc": two words',
     'city|Bank / corner bench': '"banque" and "banc": two words',
     'city|Bank / long bench': '"banque" and "banc": two words',
     'farm_cat|Field / cat bed': '"champ" and "chat": two words',
@@ -505,7 +548,9 @@ differentWords = <String, Map<String, String>>{
         'said "scala", the ladder never without "a pioli"',
     'city|Bank / bank teller counter': '"banca" and "banco": two words',
     'city|Bank / corner cafe counter': '"banca" and "banco": two words',
-    'city|Bank / counter': '"banca" and "bancone": two words',
+    'city|Bank / sales counter': '"banca" and "bancone": two words',
+    'workshop|Mail Room / two-seat sofa':
+        '"posta" (mail) and "posti" (seats): two words',
     'farm_cat|House / crate': '"casa" (house) and "cassa" (crate): two words',
     'farm|House / crate': '"casa" (house) and "cassa" (crate): two words',
     'flowers|Canal / canoe': '"canale" and "canoa": two words',
@@ -521,7 +566,7 @@ differentWords = <String, Map<String, String>>{
     'ski|Slope / long table': '"stok" and "stół": two words',
     'ski|Slope / ski rack': '"stok" and "stojak": two words',
     'ski|Slope / stool': '"stok" and "stołek": two words',
-    'ski|Slope / table': '"stok" and "stół": two words',
+    'ski|Slope / small table': '"stok" and "stół": two words',
   },
   'pt-BR': <String, String>{
     'beach|Sea / rock pool': '"mar" and "maré": two words',
@@ -575,7 +620,7 @@ differentWords = <String, Map<String, String>>{
     // The one real clash allowed, by the owner's word (2026-12-06: "Please
     // use Bancă for Bank, this i know for sure even though it is the same as
     // Bench in Romanian"): "în bancă" and "lângă o bancă" tell them apart.
-    'city|Bank / bench': 'owner, 2026-12-06: Bancă for the Bank',
+    'city|Bank / garden bench': 'owner, 2026-12-06: Bancă for the Bank',
     'city|Bank / corner bench': 'owner, 2026-12-06: Bancă for the Bank',
     'city|Bank / long bench': 'owner, 2026-12-06: Bancă for the Bank',
     'beach|Sea / big rock':

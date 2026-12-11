@@ -776,14 +776,6 @@ in docs/History.md). Every item named here says what is left.
 - **The modern drafts (owner, 2026-12-11):** "I'll look first": the 106 tiles of
   `output/generated/modern/tiles/` (review sheets `output/scratch/more15/*_review.png`)
   wait for the owner's word; nothing goes into assets/ before it.
-- **No vague object names (owner, 2026-12-11, in words, on "bench" beside "park
-  bench"):** "When two objects such as bench and 'park bench' exist, please rename
-  'bench' to 'somethingsomething_bench' e.g. 'garden_bench' in order to avoid having
-  vague objects." **Scope ruled by multiple choice: "Same-thing pairs"**: bench → garden
-  bench, table → small table, counter → sales counter, sofa → two-seat sofa, desk →
-  school desk, rug → round rug, lamp → street lamp, seat → train seat, rock → small rock;
-  tree, bush, chair, shelf and bed keep their names (a cat bed or a flower bed is another
-  thing). Each in every language, the drawings' files renamed with them.
 - **Historical places (owner, 2026-12-11, in words):** "we should have also historical
   places, such as Middle ages (Castle), Pyramid (pharohs, mummies, etc..), Roman empire
   (e.g. Ancient Rome), stuff like that." **Ruled by multiple choice the same day:** one

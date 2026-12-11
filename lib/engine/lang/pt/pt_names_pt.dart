@@ -28,14 +28,15 @@ const Map<String, N> ptPlurals = <String, N>{
   'cardboard box': ('caixas de cartão', 'fp'),
   'clothes rack': ('bengaleiros', 'mp'),
   'corner desk': ('secretárias de canto', 'fp'),
-  'desk': ('secretárias', 'fp'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': ('assentos de comboio', 'mp'),
   // The objects placed on 2026-12-11 (owner, by multiple choice): agent
   // drafts, Portugal's desk and waterfall.
   'long desk': ('secretárias compridas', 'fp'),
   'waterfall': ('cascatas', 'fp'),
   'fountain': ('fontes', 'fp'),
   'hedge': ('sebes', 'fp'),
-  'lamp': ('candeeiros de rua', 'mp'),
+  'street lamp': ('candeeiros de rua', 'mp'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': ('candeeiros de pé', 'mp'),
   'reading lamp': ('candeeiros de leitura', 'mp'),
@@ -69,7 +70,8 @@ const Map<String, N> ptObjects = <String, N>{
   'wardrobe': ('roupeiro', 'm'),
   'clothes rack': ('bengaleiro', 'm'),
   'corner desk': ('secretária de canto', 'f'),
-  'desk': ('secretária', 'f'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': ('assento de comboio', 'm'),
   // The objects placed on 2026-12-11 (owner, by multiple choice): agent
   // drafts, Portugal's desk and waterfall (the area "Cascata").
   'long desk': ('secretária comprida', 'f'),
@@ -85,7 +87,7 @@ const Map<String, N> ptObjects = <String, N>{
   // "candeeiro de rua"); "candeeiro" alone is a lamp indoors. The lantern
   // on a post is the "lampião", as in Brazil (owner's ruling of 2026-12-06
   // on the name review): in Portugal a "lanterna" is first a torch.
-  'lamp': ('candeeiro de rua', 'm'),
+  'street lamp': ('candeeiro de rua', 'm'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts for the
   // native reader (TODO 142). A lamp indoors is a "candeeiro" in Portugal
   // (Brazil's "luminária" and "abajur"); not "candeeiro de mesa", which

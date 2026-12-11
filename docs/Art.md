@@ -1144,11 +1144,11 @@ has its files in `assets/art/wide/`).
 | tractor | two | on it | yes | drawn | 3 | green; red with grey wheels |
 | lifeboat | two | on it | yes | drawn | 2 | orange with a cream rim; yellow with a dark-blue rim |
 | canoe | two | on it | yes | drawn | 5 | golden-yellow wood; red with cream ends |
-| sofa | two | on it | - | drawn | 8 | teal; warm orange with brown arms |
+| two-seat sofa | two | on it | - | drawn | 8 | teal; warm orange with brown arms |
 | sleigh | two | on it | yes | drawn | 7 | red with green seats; dark green with red seats |
 | rickshaw | two | on it | yes | drawn | 0 | a yellow body with a green roof; a black body with a yellow roof |
 | long table | two | blocks | - | drawn | 26 | dark brown wood, cream plates, two candles and a bowl of fruit; a pale-green tablecloth, a soup tureen and a cake on a stand |
-| counter | two | blocks | - | drawn | 22 | a grey stone top with a brass till, jars and a bread board, on dark wood; a pale wooden top with a cake stand, a coffee machine and cups, on a dark-blue cabinet |
+| sales counter | two | blocks | - | drawn | 22 | a grey stone top with a brass till, jars and a bread board, on dark wood; a pale wooden top with a cake stand, a coffee machine and cups, on a dark-blue cabinet |
 | bookcase | two | blocks | - | drawn | 9 | a mid-brown wooden frame; a cream-painted frame, with a globe and a small plant among the books |
 | hedge | two | blocks | - | drawn | 15 | dark green with small red berries; lighter green with small cream flowers |
 | long sofa | three | on it | - | drawn | 7 | mustard yellow; plum purple with cream piping |
@@ -2568,14 +2568,14 @@ where it is at the top (a front view), no mirror moves it.
 |---|---|---|---|
 | bed | headboard left (h1, h2); top (v1, v2, front views) | h only | backed |
 | bunk | headboard right (one drawing) | yes | backed |
-| sofa | backrest top (h, front views); left (v1, v2) | v only | backed |
+| two-seat sofa | backrest top (h, front views); left (v1, v2) | v only | backed |
 | long sofa | backrest top (h); left (v1, v2) | v only | backed |
 | piano | body top (h, keyboard to the front); body left, keys and stool right (v1, v2) | v only | backed |
 | bathtub | taps left (h1, h2); top (v1, v2) | h only | backed: taps go to a wall |
 | kitchen worktop | splashback top (h, front views); left, doors right (v1, v2) | v only | backed |
 | chair | backrest left, facing right (both drawings) | yes | backed |
-| seat | blue: back left, facing right; red (`seat_2`): back right, facing left | yes | backed |
-| bench | green: back right, facing down left; orange (`bench_2`): back left, facing down right | yes | backed |
+| train seat | blue: back left, facing right; red (`train_seat_2`): back right, facing left | yes | backed |
+| garden bench | green: back right, facing down left; orange (`garden_bench_2`): back left, facing down right | yes | backed |
 | armchair | front views, back at the top (both) | no | not backed: cannot be fixed by mirroring |
 | bookcase, bookshelf, wardrobe, locker, shelf, fireplace, stove, server, washer, printer, phone box | front views, back at the top | no | not backed: cannot be fixed by mirroring |
 | corner sofa, corner bench, corner desk, corner counter | backs along the outer sides, already | no (a mirror changes the shape) | not backed |

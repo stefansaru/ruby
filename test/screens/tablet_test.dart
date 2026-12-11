@@ -438,7 +438,7 @@ void main() {
         await _save(tester, dir, '${name}_5_glossary_long');
         await _type(
           tester,
-          words.name(NameKind.object, 'sofa').substring(0, 3).toUpperCase(),
+          words.name(NameKind.object, 'two-seat sofa').substring(0, 3).toUpperCase(),
         );
         await _save(tester, dir, '${name}_6_glossary_search');
         Navigator.of(tester.element(find.byType(GlossaryScreen))).pop();

@@ -26,6 +26,18 @@ Two more rules follow from how clues are worded:
   because the sentence builder writes "beside a ...". A plural-looking name would read
   wrongly.
 - **Within a setting, every object has its own one-letter code**, used in the case format.
+- **No vague object names** (owner, 2026-12-11, in words: "When two objects such as bench
+  and 'park bench' exist, please rename 'bench' to 'somethingsomething_bench' e.g.
+  'garden_bench' in order to avoid having vague objects"; then by multiple choice, "Same-thing
+  pairs"). A bare name beside a longer name of the same thing says which one it is. Renamed
+  in every place and every mode, the key, the drawings' file names and every language
+  with them: bench → **garden bench**, table → **small table**, counter → **sales
+  counter**, sofa → **two-seat sofa**, desk → **school desk**, rug → **round rug**, lamp →
+  **street lamp** (its English name already), seat → **train seat**, rock → **small
+  rock**. The tree, bush, chair, shelf and bed keep their names (the owner's choice). The
+  older sections below keep the old names where they tell what was decided then.
+  *Why:* "beside a bench" in a place that also has a park bench, a long bench and a corner
+  bench could be read as any of them.
 
 ## Which object goes where
 

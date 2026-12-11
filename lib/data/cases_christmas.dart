@@ -118,7 +118,7 @@ area A Post Office
 area B Square
 area C Bakery
 kind e block postbox
-kind m sit bench
+kind m sit garden bench
 kind o block bread oven
 grid Village 4 4
 C.. A.. A.. Ae.
@@ -214,7 +214,7 @@ lost stocking
 area A Chalet
 area B Slope
 area C Summit
-kind r sit rug
+kind r sit round rug
 kind n block snow pile
 kind q sit long bench
 grid Ski_Slope 4 4
@@ -309,7 +309,7 @@ area A Engine
 area B Second Class
 area C Platform
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind j block lantern
 kind a block trunk stack
 grid Snow_Train 4 4
@@ -343,7 +343,7 @@ area A Sledge Hill
 area B Cafe
 area C Snowy Path
 kind f sit sledge
-kind k block counter
+kind k block sales counter
 kind h block hedge
 grid Winter_Park 4 4
 Ch2 C.. B.. Bk1
@@ -374,10 +374,10 @@ lost bell
 area A Classroom
 area B Snowy Yard
 area C Hall
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind h block hedge
-kind t block table
+kind t block small table
 grid School 4 4
 Ac. C.. C.. C..
 Ad. C.. Cc. C..
@@ -743,7 +743,7 @@ area B Sledge Hill
 area C Snowy Path
 kind e block ice hole
 kind f sit sledge
-kind n sit bench
+kind n sit garden bench
 grid Winter_Park 4 4
 B.. B.. Bf. Cn.
 Bf. B.. B.. C..
@@ -994,7 +994,7 @@ area A Summit
 area B Chalet
 area C Ski Lift
 kind l block lantern
-kind e block table
+kind e block small table
 kind m block ski lift
 grid Ski_Slope 4 4
 B.. A.. A.. Al.
@@ -1025,7 +1025,7 @@ area A Warming Hut
 area B Jetty
 area C Open Ice
 kind f block fireplace
-kind b sit bench
+kind b sit garden bench
 kind i block ice hole
 grid Frozen_Lake 4 4
 B.. B.. Af. A..
@@ -1279,8 +1279,8 @@ lost bell
 area A Inn
 area B Bakery
 area C Ice Rink
-kind r sit rug
-kind u block counter
+kind r sit round rug
+kind u block sales counter
 kind j sit sledge
 grid Village 4 4
 A.. A.. A.. Ar.
@@ -1438,8 +1438,8 @@ area A Garage
 area B Living Room
 area C Hall
 kind a sit car
-kind d sit sofa
-kind r sit rug
+kind d sit two-seat sofa
+kind r sit round rug
 kind x block clothes rack
 grid Grandma's_House 4 4
 Cx3 Cx3 C.. C..
@@ -1473,7 +1473,7 @@ area A Engine
 area B Second Class
 area C Platform
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind 9 block barrier
 grid Snow_Train 4 4
 C.. C91 C91 C91
@@ -1599,7 +1599,7 @@ area B Store Room
 area C Break Room
 kind w block workbench
 kind h block bookcase
-kind r sit rug
+kind r sit round rug
 grid Workshop 4 4
 B.. B.. C.. C..
 B.. Bh1 B.. Cr.
@@ -1725,7 +1725,7 @@ lost toy_train
 area A Coffee House
 area B Skating Rink
 area C Rooftop Garden
-kind d block table
+kind d block small table
 kind i sit chair
 kind j sit toboggan
 kind n block snow pile
@@ -1789,7 +1789,7 @@ lost present
 area A Jetty
 area B Open Ice
 area C Fishing Hut
-kind b sit bench
+kind b sit garden bench
 kind i block ice hole
 kind c block crate
 grid Frozen_Lake 4 4
@@ -1889,7 +1889,7 @@ area A Playground
 area B Snowy Lawn
 area C Snowy Path
 kind w sit swing
-kind n sit bench
+kind n sit garden bench
 kind h block hedge
 grid Winter_Park 4 4
 Aw. A.. B.. B..
@@ -1952,7 +1952,7 @@ area A Kitchen
 area B Hall
 area C Parlour
 kind o block stove
-kind r sit rug
+kind r sit round rug
 kind x block fir tree
 grid Cabin 4 4
 A.. Ao. A.. A..
@@ -2085,7 +2085,7 @@ area C Snowy Park
 kind s block stall
 kind d sit wagon
 kind q block bookcase
-kind b sit bench
+kind b sit garden bench
 grid Winter_Town 4 4
 A.. A.. B.. B..
 Ad1 Ad1 B.. B..
@@ -2202,7 +2202,7 @@ lost candy_cane
 area A Hall
 area B Bathroom
 area C Snowy Garden
-kind r sit rug
+kind r sit round rug
 kind z sit bathtub
 kind c sit chair
 grid Grandma's_House 4 4
@@ -2236,7 +2236,7 @@ area A Engine
 area B Second Class
 area C Platform
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind 9 block barrier
 grid Snow_Train 4 4
 A.. A.. B.. B..
@@ -2271,7 +2271,7 @@ area B Snowy Lawn
 area C Snowy Path
 kind f sit sledge
 kind b block pine tree
-kind n sit bench
+kind n sit garden bench
 grid Winter_Park 4 4
 A.. Af. Cn. C..
 A.. A.. C.. C..
@@ -2297,9 +2297,9 @@ lost toy_train
 area A Canteen
 area B Classroom
 area C Hall
-kind t block table
+kind t block small table
 kind c sit chair
-kind d block desk
+kind d block school desk
 kind q block bookshelf
 grid School 4 4
 B.. B.. C.. C..
@@ -2363,8 +2363,8 @@ lost present
 area A Break Room
 area B Toy Bench
 area C Store Room
-kind e sit sofa
-kind r sit rug
+kind e sit two-seat sofa
+kind r sit round rug
 kind w block workbench
 kind s block shelf
 grid Workshop 4 4
@@ -2584,8 +2584,8 @@ lost toy_train
 area A Living Room
 area B Kitchen
 area C Hall
-kind d sit sofa
-kind r sit rug
+kind d sit two-seat sofa
+kind r sit round rug
 kind k block kitchen worktop
 kind Z block floor lamp
 grid Grandma's_House 4 4
@@ -2819,7 +2819,7 @@ area C Square
 kind z block pastry case
 kind c sit chair
 kind 2 sit toboggan
-kind m sit bench
+kind m sit garden bench
 grid Village 4 4
 B22 B.. A.. A..
 B22 B.. A.. A..
@@ -2941,7 +2941,7 @@ area B Shore
 area C Fishing Hut
 kind g sit log
 kind d block pine tree
-kind a block table
+kind a block small table
 kind t sit stool
 grid Frozen_Lake 4 4
 A.. B.. C.. C..
@@ -2971,7 +2971,7 @@ area A Garage
 area B Hall
 area C Snowy Garden
 kind a sit car
-kind r sit rug
+kind r sit round rug
 kind h block hedge
 grid Grandma's_House 4 4
 A.. B.. B.. Br.
@@ -3005,7 +3005,7 @@ area A Engine
 area B First Class
 area C Platform
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind j block lantern
 kind a block trunk stack
 grid Snow_Train 4 4
@@ -3108,7 +3108,7 @@ area B Kitchen
 area C Parlour
 kind e block crate
 kind o block stove
-kind r sit rug
+kind r sit round rug
 grid Cabin 4 4
 C.. C.. C.. B..
 C.. Cr. Cr. Bo.
@@ -3310,7 +3310,7 @@ area A Pine Forest
 area B Sun Terrace
 area C Summit
 kind j block pine tree
-kind e block table
+kind e block small table
 kind i sit chair
 kind 1 block big rock
 grid Ski_Slope 4 4
@@ -3441,7 +3441,7 @@ area B Playground
 area C Cafe
 kind e block ice hole
 kind w sit swing
-kind t block table
+kind t block small table
 kind c sit chair
 grid Winter_Park 4 4
 Bw. A.. Ae. A..
@@ -3471,7 +3471,7 @@ lost wreath
 area A Canteen
 area B Hall
 area C Library
-kind t block table
+kind t block small table
 kind c sit chair
 kind e block fir tree
 kind q block bookshelf
@@ -3507,7 +3507,7 @@ lost toy_train
 area A Parlour
 area B Bedroom
 area C Porch
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind l block lantern
 grid Cabin 4 4
@@ -3704,7 +3704,7 @@ area B Ski Lift
 area C Sun Terrace
 kind s sit sledge
 kind m block ski lift
-kind e block table
+kind e block small table
 kind i sit chair
 grid Ski_Slope 4 4
 B.. A.. As. A..
@@ -3854,7 +3854,7 @@ lost present
 area A Snowy Yard
 area B Classroom
 area C Gym
-kind n sit bench
+kind n sit garden bench
 kind k block blackboard
 kind m sit mat
 grid School 4 4
@@ -3923,7 +3923,7 @@ area B Loading Bay
 area C Break Room
 kind 2 block postbox
 kind g sit sleigh
-kind r sit rug
+kind r sit round rug
 grid Workshop 4 4
 C.. C.. B.. B..
 C.. C.. B.. Bg1
@@ -4019,7 +4019,7 @@ area B Town Hall
 area C Toy Shop
 kind s block stall
 kind m block long table
-kind r sit rug
+kind r sit round rug
 kind v block toy counter
 grid Winter_Town 4 4
 C.. C.. C.. Br.
@@ -4134,7 +4134,7 @@ lost present
 area A Living Room
 area B Snowy Garden
 area C Garage
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 kind h block hedge
 kind a sit car
@@ -4236,7 +4236,7 @@ area A Snowy Yard
 area B Classroom
 area C Library
 kind x block pine tree
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind o block bookcase
 grid School 4 4
@@ -4469,7 +4469,7 @@ area A Slope
 area B Sun Terrace
 area C Rental Hut
 kind s sit sledge
-kind e block table
+kind e block small table
 kind i sit chair
 kind p block ski rack
 grid Ski_Slope 4 4
@@ -4530,8 +4530,8 @@ lost candy_cane
 area A Living Room
 area B Garage
 area C Bathroom
-kind d sit sofa
-kind r sit rug
+kind d sit two-seat sofa
+kind r sit round rug
 kind a sit car
 kind z sit bathtub
 grid Grandma's_House 4 4
@@ -4601,7 +4601,7 @@ area A Playground
 area B Cafe
 area C Snowy Path
 kind g sit seesaw
-kind k block counter
+kind k block sales counter
 kind p block lantern
 grid Winter_Park 4 4
 A.. Ag1 Ag1 A..
@@ -4797,7 +4797,7 @@ area A Town Hall
 area B Snowy Park
 area C Clock Square
 kind f block fir tree
-kind b sit bench
+kind b sit garden bench
 kind u block clock
 grid Winter_Town 4 4
 B.. B.. B.. B..
@@ -4921,11 +4921,11 @@ lost wreath
 area A Living Room
 area B Snowy Garden
 area C Hall
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 kind h block hedge
 kind 4 block snow pile
-kind r sit rug
+kind r sit round rug
 grid Grandma's_House 4 4
 Ad1 Ad1 A.. Cr.
 Ae. A.. A.. C..
@@ -4955,7 +4955,7 @@ area A Engine
 area B Second Class
 area C Platform
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind j block lantern
 kind n sit mail sacks
 grid Snow_Train 4 4
@@ -4989,7 +4989,7 @@ area A Frozen Pond
 area B Cafe
 area C Snowy Path
 kind e block ice hole
-kind k block counter
+kind k block sales counter
 kind p block lantern
 grid Winter_Park 4 4
 Cp. C.. Cp. C..
@@ -5020,7 +5020,7 @@ lost present
 area A Canteen
 area B Library
 area C Classroom
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block bookcase
 kind k block blackboard
@@ -5088,7 +5088,7 @@ area B Paint Room
 area C Break Room
 kind 2 block postbox
 kind j block paint pot
-kind r sit rug
+kind r sit round rug
 grid Workshop 4 4
 B.. B.. B.. C..
 B.. Bj. B.. Cr.
@@ -5247,7 +5247,7 @@ lost toy_train
 area A Summit
 area B Pine Forest
 area C Ski Lift
-kind b sit bench
+kind b sit garden bench
 kind j block pine tree
 kind m block ski lift
 grid Ski_Slope 4 4
@@ -5275,7 +5275,7 @@ area A Warming Hut
 area B Island
 area C Shore
 kind f block fireplace
-kind 2 block rock
+kind 2 block small rock
 kind d block pine tree
 grid Frozen_Lake 4 4
 A.. A.. A.. A..
@@ -5622,7 +5622,7 @@ lost star
 area A Sun Terrace
 area B Chalet
 area C Slope
-kind e block table
+kind e block small table
 kind i sit chair
 kind a sit armchair
 kind n block snow pile
@@ -5755,7 +5755,7 @@ area B Sledge Hill
 area C Cafe
 kind d block snow pile
 kind f sit sledge
-kind t block table
+kind t block small table
 kind c sit chair
 grid Winter_Park 4 4
 Cc. Ct. Ad. A..
@@ -5820,7 +5820,7 @@ area B Porch
 area C Hall
 kind j block kitchen worktop
 kind l block lantern
-kind r sit rug
+kind r sit round rug
 grid Cabin 4 4
 B.. Aj1 Aj1 A..
 Bl. B.. A.. A..
@@ -5849,7 +5849,7 @@ lost toy_drum
 area A Break Room
 area B Mail Room
 area C Wrapping Room
-kind r sit rug
+kind r sit round rug
 kind 2 block postbox
 kind 5 sit mail sacks
 kind 6 block wrapping table
@@ -6069,8 +6069,8 @@ area B Garage
 area C Living Room
 kind b sit bed
 kind a sit car
-kind d sit sofa
-kind r sit rug
+kind d sit two-seat sofa
+kind r sit round rug
 grid Grandma's_House 4 4
 A.. Ab1 Ab1 A..
 Cd3 Cd3 Cr. C..
@@ -6365,7 +6365,7 @@ lost stocking
 area A Coffee House
 area B Rooftop Garden
 area C Avenue
-kind d block table
+kind d block small table
 kind i sit chair
 kind y block hedge
 kind l block lantern
@@ -6456,7 +6456,7 @@ area B Hall
 area C Garage
 area D Kitchen
 kind 8 sit sledge
-kind r sit rug
+kind r sit round rug
 kind a sit car
 kind k block kitchen worktop
 grid Grandma's_House 5 5
@@ -6542,7 +6542,7 @@ area D Pantry
 kind x block fir tree
 kind b sit bed
 kind o block stove
-kind t block table
+kind t block small table
 kind c sit chair
 kind k block barrel
 grid Cabin 5 5
@@ -6758,8 +6758,8 @@ area C Inn
 area D Post Office
 kind g sit sleigh
 kind 9 block ice sculpture
-kind t block table
-kind r sit rug
+kind t block small table
+kind r sit round rug
 kind e block postbox
 grid Village 5 5
 B.. B.. B92 D.. D..
@@ -6839,7 +6839,7 @@ area D Station Hall
 kind l block lantern
 kind w block coffee bar
 kind z sit coffee sacks
-kind b sit bench
+kind b sit garden bench
 kind 2 block suitcase
 grid Winter_City 5 5
 C.. C.. D.. D.. D..
@@ -6886,7 +6886,7 @@ kind h block bookcase
 kind k block barrel
 kind y block wardrobe
 kind q sit long sofa
-kind r sit rug
+kind r sit round rug
 grid Cabin 6 6
 A.. E.. E.. Ch1 D.. D..
 Al. E.. E.. Ch1 D.. D..
@@ -7010,9 +7010,9 @@ area B Second Class
 area C Platform
 area D Shore
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind j block lantern
-kind 2 block rock
+kind 2 block small rock
 kind 4 block snow bank
 grid Snow_Train 5 5
 C.. Cj. C.. C.. C..
@@ -7055,7 +7055,7 @@ kind 7 sit sledge
 kind 8 block bookshelf
 kind a sit armchair
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 grid Cabin 6 6
 A.. D.. Da. C.. E.. Eb1
 Ac. D.. D.. C.. E.. Eb1
@@ -7100,7 +7100,7 @@ area B Hall
 area C Library
 area D Gym
 kind h block hedge
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block bookcase
 kind m sit mat
@@ -7187,7 +7187,7 @@ area D Break Room
 kind 2 block postbox
 kind 6 block wrapping table
 kind h block bookcase
-kind r sit rug
+kind r sit round rug
 grid Workshop 5 5
 B.. B.. B.. Ch2 C..
 B.. B.. B.. Ch2 C..
@@ -7273,7 +7273,7 @@ kind 0 sit wagon
 kind 6 block wrapping table
 kind 7 block candle
 kind w block workbench
-kind r sit rug
+kind r sit round rug
 grid Workshop 5 5
 A.. A.. A01 A01 A..
 C.. C.. C.. D.. D..
@@ -7353,7 +7353,7 @@ area C Coffee House
 area D Rooftop Garden
 kind y block hedge
 kind h block service counter
-kind d block table
+kind d block small table
 kind i sit chair
 kind o sit stool
 kind n block snow pile
@@ -7396,8 +7396,8 @@ area D Summit
 kind p block ski rack
 kind 2 block reading lamp
 kind j block pine tree
-kind e block table
-kind 0 block rock
+kind e block small table
+kind 0 block small rock
 grid Ski_Slope 5 5
 A2. A.. Ap1 Bj. B..
 A.. A.. Ap1 B.. B..
@@ -7478,7 +7478,7 @@ area B Hall
 area C Garage
 area D Living Room
 kind 8 sit sledge
-kind r sit rug
+kind r sit round rug
 kind a sit car
 kind g sit long sofa
 kind e sit armchair
@@ -7563,7 +7563,7 @@ area D Cafe
 kind b block pine tree
 kind d block snow pile
 kind g sit seesaw
-kind n sit bench
+kind n sit garden bench
 kind o block long table
 kind c sit chair
 grid Winter_Park 5 5
@@ -7902,7 +7902,7 @@ area B Pine Forest
 area C Rental Hut
 area D Sun Terrace
 kind a sit armchair
-kind e block table
+kind e block small table
 kind j block pine tree
 kind p block ski rack
 kind i sit chair
@@ -7983,7 +7983,7 @@ area E Break Room
 kind w block workbench
 kind 2 block postbox
 kind 6 block wrapping table
-kind r sit rug
+kind r sit round rug
 kind j block paint pot
 kind c sit chair
 grid Workshop 6 6
@@ -8150,8 +8150,8 @@ kind j block paint pot
 kind 4 block drying rack
 kind q block crate
 kind 2 block postbox
-kind e sit sofa
-kind r sit rug
+kind e sit two-seat sofa
+kind r sit round rug
 kind w block workbench
 grid Workshop 6 6
 E.. E.. B.. B.. Dr. D..
@@ -8198,7 +8198,7 @@ area A Break Room
 area B Mail Room
 area C Toy Bench
 area D Store Room
-kind r sit rug
+kind r sit round rug
 kind 2 block postbox
 kind w block workbench
 kind h block bookcase
@@ -8397,7 +8397,7 @@ area C Chalet
 area D Rental Hut
 kind m block ski lift
 kind n block snow pile
-kind r sit rug
+kind r sit round rug
 kind p block ski rack
 grid Ski_Slope 5 5
 B.. B.. Bn. C.. Cr.
@@ -8435,7 +8435,7 @@ area C Fishing Hut
 area D Warming Hut
 kind d block pine tree
 kind i block ice hole
-kind a block table
+kind a block small table
 kind t sit stool
 kind f block fireplace
 kind 6 block long table
@@ -8559,10 +8559,10 @@ area A Snowy Path
 area B Sledge Hill
 area C Playground
 area D Cafe
-kind n sit bench
+kind n sit garden bench
 kind f sit sledge
 kind s sit slide
-kind t block table
+kind t block small table
 kind c sit chair
 grid Winter_Park 5 5
 B.. B.. B.. Dc. Dt.
@@ -8779,7 +8779,7 @@ kind n block snow pile
 kind e block postbox
 kind Z block floor lamp
 kind y block stall
-kind r sit rug
+kind r sit round rug
 grid Village 5 5
 C.. C.. C.. D.. D..
 Cy. Cy. C.. D.. Dr.
@@ -9286,7 +9286,7 @@ area D Inn
 kind g sit sleigh
 kind 9 block ice sculpture
 kind e block postbox
-kind d block desk
+kind d block school desk
 kind a sit armchair
 grid Village 5 5
 B.. B.. B.. D.. Da.
@@ -9449,7 +9449,7 @@ kind d block pine tree
 kind i block ice hole
 kind c block crate
 kind v sit corner bench
-kind a block table
+kind a block small table
 kind t sit stool
 grid Frozen_Lake 5 5
 C.. C.. C.. Ad. A..
@@ -9483,7 +9483,7 @@ area B Hall
 area C Garage
 area D Kitchen
 kind 4 block snow pile
-kind r sit rug
+kind r sit round rug
 kind a sit car
 kind 5 block crate
 kind k block kitchen worktop
@@ -9528,7 +9528,7 @@ area D Shore
 kind i block control desk
 kind x sit bunk berth
 kind j block lantern
-kind 2 block rock
+kind 2 block small rock
 kind o block snow pile
 grid Snow_Train 5 5
 C.. C.. C.. C.. Cj.
@@ -9615,7 +9615,7 @@ area C Classroom
 area D Library
 kind y block snow pile
 kind a block clothes rack
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind q block bookshelf
 grid School 5 5
@@ -9657,8 +9657,8 @@ area C Parlour
 area D Bedroom
 kind n block snow pile
 kind h block bookcase
-kind i sit sofa
-kind r sit rug
+kind i sit two-seat sofa
+kind r sit round rug
 kind b sit bed
 grid Cabin 5 5
 An. C.. C.. B.. D..
@@ -9700,7 +9700,7 @@ area D Mail Room
 kind j block paint pot
 kind m block wardrobe
 kind 6 block wrapping table
-kind t block table
+kind t block small table
 kind u sit stool
 kind 2 block postbox
 grid Workshop 5 5
@@ -9746,7 +9746,7 @@ kind j sit sledge
 kind e block postbox
 kind y block stall
 kind 4 sit wagon
-kind m sit bench
+kind m sit garden bench
 grid Village 6 6
 B.. Bj. B.. D42 D.. D..
 B.. B.. B.. D42 D.. D..
@@ -9859,7 +9859,7 @@ area D Rooftop Garden
 kind e sit sleigh
 kind k block snow bank
 kind p sit bus
-kind b sit bench
+kind b sit garden bench
 grid Winter_City 5 5
 D.. D.. B.. B.. B..
 D.. Db. B.. Bk2 Bk2
@@ -9890,7 +9890,7 @@ area C Post Office
 area D Market
 area E Inn
 kind g sit sleigh
-kind u block counter
+kind u block sales counter
 kind e block postbox
 kind y block stall
 kind h block long table
@@ -10061,7 +10061,7 @@ area B Snowy Lawn
 area C Sledge Hill
 area D Frozen Pond
 kind p block lantern
-kind n sit bench
+kind n sit garden bench
 kind f sit sledge
 kind e block ice hole
 grid Winter_Park 5 5
@@ -10098,7 +10098,7 @@ kind l block lantern
 kind 2 sit toboggan
 kind y block stall
 kind h block long table
-kind r sit rug
+kind r sit round rug
 grid Village 6 6
 C.. C.. C.. B21 B.. B..
 C.. C.. Cy. B21 B.. B..
@@ -10141,7 +10141,7 @@ kind 6 block pine tree
 kind c sit chair
 kind 9 block candle
 kind f block fireplace
-kind r sit rug
+kind r sit round rug
 grid Cabin 5 5
 C.. C.. D.. D.. D..
 C.. C.. D.. D.. D..
@@ -10385,7 +10385,7 @@ area D Chalet
 kind j block pine tree
 kind l block lantern
 kind p block ski rack
-kind r sit rug
+kind r sit round rug
 grid Ski_Slope 5 5
 A.. Aj. A.. Aj. Cp1
 A.. A.. C.. C.. Cp1
@@ -10421,7 +10421,7 @@ area C Snowy Park
 area D Toy Shop
 area E Clock Square
 kind s block stall
-kind b sit bench
+kind b sit garden bench
 kind k sit long bench
 kind h sit chair
 kind j block pine tree
@@ -10509,7 +10509,7 @@ area B First Class
 area C Platform
 area D Field
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind j block lantern
 kind 7 sit hay bale
 kind 4 block snow bank
@@ -10582,9 +10582,9 @@ area B Classroom
 area C Canteen
 area D Gym
 kind w block piano
-kind d block desk
+kind d block school desk
 kind c sit chair
-kind t block table
+kind t block small table
 kind m sit mat
 grid School 5 5
 C.. Ct. Dm. D.. D..
@@ -10631,7 +10631,7 @@ kind q block bookcase
 kind u block clock
 kind v block toy counter
 kind k sit long bench
-kind r sit rug
+kind r sit round rug
 grid Winter_Town 6 6
 C.. Cu. C.. B.. B.. D..
 A.. B.. B.. B.. D.. D..
@@ -10674,7 +10674,7 @@ area D Paint Room
 area E Store Room
 kind 2 block postbox
 kind 6 block wrapping table
-kind r sit rug
+kind r sit round rug
 kind j block paint pot
 kind k block sack
 grid Workshop 6 6
@@ -10779,8 +10779,8 @@ area E Post Office
 kind g sit sleigh
 kind a sit armchair
 kind x block fir tree
-kind u block counter
-kind t block table
+kind u block sales counter
+kind t block small table
 kind c sit chair
 kind e block postbox
 grid Village 6 6
@@ -10880,7 +10880,7 @@ kind e sit sleigh
 kind h block service counter
 kind k block snow bank
 kind y block hedge
-kind b sit bench
+kind b sit garden bench
 kind w block coffee bar
 grid Winter_City 6 6
 C.. C.. Ck3 E.. Ew5 Ew5
@@ -10972,7 +10972,7 @@ area C Warming Hut
 area D Island
 area E Open Ice
 kind l block lantern
-kind b sit bench
+kind b sit garden bench
 kind n block snow pile
 kind f block fireplace
 kind i block ice hole
@@ -11065,7 +11065,7 @@ area E Field
 area F Pine Wood
 kind i block control desk
 kind r block dining table
-kind c sit seat
+kind c sit train seat
 kind j block lantern
 kind 7 sit hay bale
 kind 4 block snow bank
@@ -11158,7 +11158,7 @@ kind c sit chair
 kind q block bookshelf
 kind k block blackboard
 kind e block fir tree
-kind t block table
+kind t block small table
 grid School 6 6
 E.. Et. Bc. De. D.. A..
 E.. Ec. B.. D.. D.. A..
@@ -11398,10 +11398,10 @@ area E Chocolate Shop
 kind u block clock
 kind s block stall
 kind k sit long bench
-kind r sit rug
-kind b sit bench
+kind r sit round rug
+kind b sit garden bench
 kind z block praline counter
-kind t block table
+kind t block small table
 kind o sit stool
 grid Winter_Town 6 6
 A.. A.. Cr. B.. Bs. D..
@@ -11442,11 +11442,11 @@ area C Department Store
 area D Bus Stop
 area E Rooftop Garden
 kind l block lantern
-kind d block table
+kind d block small table
 kind i sit chair
 kind x block clothes rack
 kind p sit bus
-kind b sit bench
+kind b sit garden bench
 grid Winter_City 6 6
 Eb. E.. E.. Bi. Bd. B..
 E.. E.. E.. B.. B.. B..
@@ -11491,7 +11491,7 @@ area E Slope
 kind l block lantern
 kind j block pine tree
 kind t sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind m block ski lift
 kind s sit sledge
 grid Ski_Slope 6 6
@@ -11626,7 +11626,7 @@ kind j sit toboggan
 kind n block snow pile
 kind f block fir tree
 kind p sit bus
-kind d block table
+kind d block small table
 kind o sit stool
 grid Winter_City 6 6
 D.. D.. D.. B.. B.. B..
@@ -11671,7 +11671,7 @@ area F Frozen Stream
 kind b block pine tree
 kind w sit swing
 kind f sit sledge
-kind k block counter
+kind k block sales counter
 kind h block hedge
 kind z sit plank bridge
 grid Winter_Park 6 6
@@ -11711,7 +11711,7 @@ area B Canteen
 area C Classroom
 area D Library
 area E Gym
-kind t block table
+kind t block small table
 kind c sit chair
 kind u block serving counter
 kind j block corner desk
@@ -11961,7 +11961,7 @@ area D Christmas Market
 area E Town Hall
 kind u block clock
 kind v block toy counter
-kind t block table
+kind t block small table
 kind o sit stool
 kind z block praline counter
 kind e block shelf
@@ -12058,7 +12058,7 @@ area C Slope
 area D Rental Hut
 area E Summit
 kind m block ski lift
-kind e block table
+kind e block small table
 kind n block snow pile
 kind p block ski rack
 grid Ski_Slope 6 6
@@ -12103,7 +12103,7 @@ area D Shore
 area E Jetty
 kind i block ice hole
 kind k sit toboggan
-kind 2 block rock
+kind 2 block small rock
 kind o block stove
 kind d block pine tree
 kind v sit corner bench
@@ -12147,7 +12147,7 @@ area E Kitchen
 kind 4 block snow pile
 kind p block plant
 kind z sit bathtub
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 kind n block corner counter
 grid Grandma's_House 6 6
@@ -12196,7 +12196,7 @@ area E Shore
 area F Pine Wood
 kind i block control desk
 kind r block dining table
-kind c sit seat
+kind c sit train seat
 kind j block lantern
 kind 3 block big rock
 kind m block pine tree
@@ -12346,7 +12346,7 @@ area E Bedroom
 kind 8 block bookshelf
 kind e block crate
 kind u sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind o block stove
 kind d block long table
 kind c sit chair
@@ -12452,7 +12452,7 @@ kind p block ski rack
 kind j block pine tree
 kind l block lantern
 kind u block long table
-kind r sit rug
+kind r sit round rug
 grid Ski_Slope 6 6
 C.. Cj. C.. B.. A.. A..
 C.. C.. B.. B.. A.. Ap1
@@ -12544,12 +12544,12 @@ area C Christmas Market
 area D Clock Square
 area E Town Hall
 kind v block toy counter
-kind b sit bench
+kind b sit garden bench
 kind s block stall
 kind u block clock
 kind q block bookcase
 kind f block fir tree
-kind r sit rug
+kind r sit round rug
 grid Winter_Town 6 6
 Du. C.. Cs. E.. E.. Eq2
 D.. D.. C.. Eq3 E.. Eq2
@@ -12590,7 +12590,7 @@ area C Department Store
 area D Skating Rink
 area E Station Hall
 kind y block hedge
-kind d block table
+kind d block small table
 kind o sit stool
 kind h block service counter
 kind k block snow bank
@@ -12639,8 +12639,8 @@ area C Sun Terrace
 area D Rental Hut
 area E Pine Forest
 kind s sit sledge
-kind b sit bench
-kind 0 block rock
+kind b sit garden bench
+kind 0 block small rock
 kind i sit chair
 kind p block ski rack
 kind o sit stool
@@ -12728,7 +12728,7 @@ kind 4 block snow pile
 kind q block bookshelf
 kind a sit car
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 kind z sit bathtub
 grid Grandma's_House 6 6
 Ez3 Ez3 B.. Dg2 D.. A..
@@ -12777,7 +12777,7 @@ area E Pine Wood
 area F Field
 kind i block control desk
 kind g block long table
-kind c sit seat
+kind c sit train seat
 kind j block lantern
 kind m block pine tree
 kind 6 block hedge
@@ -12823,12 +12823,12 @@ area C Pine Forest
 area D Rental Hut
 area E Chalet
 kind m block ski lift
-kind b sit bench
+kind b sit garden bench
 kind s sit sledge
 kind j block pine tree
 kind p block ski rack
 kind t sit corner sofa
-kind r sit rug
+kind r sit round rug
 grid Ski_Slope 6 6
 D.. Dp1 C.. B.. Bs. Bs.
 D.. Dp1 Cj. B.. B.. B..
@@ -12871,9 +12871,9 @@ area E Canteen
 kind z sit sledge
 kind q block bookshelf
 kind m sit mat
-kind d block desk
+kind d block school desk
 kind c sit chair
-kind t block table
+kind t block small table
 grid School 6 6
 C.. C.. C.. E.. E.. E..
 C.. Cm. C.. Et. Ec. E..
@@ -13166,7 +13166,7 @@ area E Department Store
 kind l block lantern
 kind p sit bus
 kind j sit toboggan
-kind b sit bench
+kind b sit garden bench
 kind h block service counter
 grid Winter_City 6 6
 D.. D.. D.. E.. E.. Eh3
@@ -13210,7 +13210,7 @@ kind m block ski lift
 kind p block ski rack
 kind s sit sledge
 kind a sit armchair
-kind 0 block rock
+kind 0 block small rock
 kind j block pine tree
 grid Ski_Slope 6 6
 D.. D.. C.. C.. Ej. E..
@@ -13252,11 +13252,11 @@ area D Fishing Hut
 area E Warming Hut
 kind i block ice hole
 kind p block snow bank
-kind b sit bench
+kind b sit garden bench
 kind 3 block big rock
 kind t sit stool
 kind f block fireplace
-kind u sit rug
+kind u sit round rug
 grid Frozen_Lake 6 6
 E.. E.. E.. C.. C.. C..
 B.. E.. Ef. C.. C.. C..
@@ -13298,7 +13298,7 @@ area E Kitchen
 kind 8 sit sledge
 kind o block bookcase
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind a sit car
 kind k block kitchen worktop
 grid Grandma's_House 6 6
@@ -13349,7 +13349,7 @@ area E Field
 area F Shore
 kind i block control desk
 kind g block long table
-kind c sit seat
+kind c sit train seat
 kind j block lantern
 kind 6 block hedge
 kind m block pine tree
@@ -13399,7 +13399,7 @@ area D Playground
 area E Snowy Lawn
 area F Frozen Stream
 kind b block pine tree
-kind t block table
+kind t block small table
 kind c sit chair
 kind q block reeds
 kind w sit swing
@@ -13444,7 +13444,7 @@ area E Warming Hut
 kind i block ice hole
 kind p block snow bank
 kind e sit sleigh
-kind b sit bench
+kind b sit garden bench
 kind c block crate
 kind f block fireplace
 kind 6 block long table
@@ -13491,7 +13491,7 @@ area D Bedroom
 area E Parlour
 kind n block snow pile
 kind l block lantern
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind q sit long sofa
 kind a sit armchair
@@ -13543,7 +13543,7 @@ kind s block shelf
 kind w block workbench
 kind o sit corner bench
 kind 6 block wrapping table
-kind e sit sofa
+kind e sit two-seat sofa
 kind a sit armchair
 grid Workshop 6 6
 Aq. A.. A.. A.. A.. Aq.
@@ -13794,7 +13794,7 @@ area E Ski Lift
 kind j block pine tree
 kind l block lantern
 kind k sit fallen tree
-kind e block table
+kind e block small table
 kind u block long table
 kind m block ski lift
 grid Ski_Slope 6 6
@@ -13877,7 +13877,7 @@ area D Garage
 area E Bedroom
 kind p block plant
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind k block kitchen worktop
 kind a sit car
 kind b sit bed
@@ -13978,7 +13978,7 @@ area C Snowy Lawn
 area D Sledge Hill
 area E Frozen Pond
 area F Frozen Stream
-kind n sit bench
+kind n sit garden bench
 kind g sit seesaw
 kind l sit long bench
 kind f sit sledge
@@ -14072,7 +14072,7 @@ area E Garage
 kind x block clothes rack
 kind z sit bathtub
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind n block corner counter
 kind a sit car
 grid Grandma's_House 6 6
@@ -14220,7 +14220,7 @@ area C Inn
 area D Square
 area E Ice Rink
 kind i block hedge
-kind u block counter
+kind u block sales counter
 kind b sit corner sofa
 kind a sit armchair
 kind 6 sit corner bench
@@ -14271,7 +14271,7 @@ kind i block control desk
 kind v block sack
 kind y sit seat pair table
 kind j block lantern
-kind 2 block rock
+kind 2 block small rock
 kind 6 block hedge
 grid Snow_Train 6 6
 D.. Dj. D.. D.. Dj. D..
@@ -14317,10 +14317,10 @@ area C Department Store
 area D Rooftop Garden
 area E Station Hall
 kind y block hedge
-kind d block table
+kind d block small table
 kind i sit chair
 kind h block service counter
-kind b sit bench
+kind b sit garden bench
 kind 5 block trunk stack
 grid Winter_City 6 6
 B.. B.. B.. C.. C.. C..
@@ -14458,9 +14458,9 @@ area E Shore
 area F Pine Wood
 kind i block control desk
 kind l block suitcase
-kind c sit seat
+kind c sit train seat
 kind j block lantern
-kind 2 block rock
+kind 2 block small rock
 kind 4 block snow bank
 kind m block pine tree
 grid Snow_Train 6 6
@@ -14506,7 +14506,7 @@ area D Platform
 area E Pine Wood
 area F Field
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind x sit bunk berth
 kind j block lantern
 kind m block pine tree
@@ -14559,7 +14559,7 @@ area E Snowy Lawn
 area F Frozen Stream
 kind h block hedge
 kind f sit sledge
-kind t block table
+kind t block small table
 kind c sit chair
 kind e block ice hole
 kind d block snow pile
@@ -14601,13 +14601,13 @@ area B Hall
 area C Gym
 area D Library
 area E Canteen
-kind n sit bench
+kind n sit garden bench
 kind o block bookcase
 kind m sit mat
 kind q block bookshelf
 kind j block corner desk
 kind c sit chair
-kind t block table
+kind t block small table
 grid School 6 6
 E.. Ec. Et. C.. Cm. C..
 E.. E.. E.. C.. C.. Cm.
@@ -14657,7 +14657,7 @@ kind l block lantern
 kind x block fir tree
 kind s block shelf
 kind w block corner counter
-kind t block table
+kind t block small table
 kind c sit chair
 grid Cabin 6 6
 Al. Et. Ec. C.. D.. D..
@@ -14794,7 +14794,7 @@ area E Square
 kind 4 sit wagon
 kind y block stall
 kind h block long table
-kind t block table
+kind t block small table
 kind 1 block piano
 kind 9 block ice sculpture
 kind i block hedge
@@ -14839,7 +14839,7 @@ kind s block stall
 kind k sit long bench
 kind p sit long rug
 kind v block toy counter
-kind t block table
+kind t block small table
 kind o sit stool
 kind u block clock
 grid Winter_Town 6 6
@@ -14885,7 +14885,7 @@ area E Frozen Pond
 area F Frozen Stream
 kind p block lantern
 kind f sit sledge
-kind n sit bench
+kind n sit garden bench
 kind w sit swing
 kind e block ice hole
 kind z sit plank bridge
@@ -14964,11 +14964,11 @@ area B Open Ice
 area C Boat House
 area D Fishing Hut
 area E Warming Hut
-kind 2 block rock
+kind 2 block small rock
 kind i block ice hole
 kind 0 sit canoe
 kind c block crate
-kind a block table
+kind a block small table
 kind t sit stool
 kind f block fireplace
 grid Frozen_Lake 6 6
@@ -15018,7 +15018,7 @@ area E Kitchen
 kind h block hedge
 kind x block clothes rack
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind k block kitchen worktop
 grid Grandma's_House 6 6
@@ -15066,9 +15066,9 @@ area B Hall
 area C Canteen
 area D Gym
 area E Library
-kind n sit bench
+kind n sit garden bench
 kind w block piano
-kind t block table
+kind t block small table
 kind c sit chair
 kind m sit mat
 kind o block bookcase
@@ -15118,10 +15118,10 @@ area C Sledge Hill
 area D Cafe
 area E Frozen Pond
 area F Frozen Stream
-kind n sit bench
+kind n sit garden bench
 kind l sit long bench
 kind f sit sledge
-kind k block counter
+kind k block sales counter
 kind e block ice hole
 kind z sit plank bridge
 grid Winter_Park 6 6
@@ -15215,7 +15215,7 @@ kind l block lantern
 kind 9 block candle
 kind b sit bed
 kind h block bookcase
-kind r sit rug
+kind r sit round rug
 kind j block kitchen worktop
 grid Cabin 6 6
 D.. D.. D.. D.. E.. Ej3
@@ -15364,7 +15364,7 @@ kind g sit sleigh
 kind h block long table
 kind 2 sit toboggan
 kind j sit sledge
-kind u block counter
+kind u block sales counter
 kind y block stall
 grid Village 6 6
 E.. E.. E.. C.. C.. C..
@@ -15408,7 +15408,7 @@ area D Chocolate Shop
 area E Christmas Market
 kind 1 block fence
 kind k sit long bench
-kind r sit rug
+kind r sit round rug
 kind z block praline counter
 kind s block stall
 grid Winter_Town 6 6
@@ -15456,7 +15456,7 @@ kind f block fir tree
 kind p sit bus
 kind x block clothes rack
 kind u block mannequin
-kind d block table
+kind d block small table
 kind o sit stool
 grid Winter_City 6 6
 C.. C.. C.. D.. D.. Dx2
@@ -15564,7 +15564,7 @@ kind i block ice hole
 kind h block reeds
 kind n block snow pile
 kind l block lantern
-kind b sit bench
+kind b sit garden bench
 grid Frozen_Lake 6 6
 B.. B.. Bd. At. C.. Cf.
 E.. E.. D.. A.. A.. C..
@@ -15655,11 +15655,11 @@ area D Platform
 area E Field
 area F Shore
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind z block luggage rack
 kind j block lantern
 kind 6 block hedge
-kind 2 block rock
+kind 2 block small rock
 kind 4 block snow bank
 grid Snow_Train 6 6
 Dj. D.. D.. D.. Dj. D..
@@ -15816,7 +15816,7 @@ kind n block snow pile
 kind x block fir tree
 kind s block shelf
 kind e block crate
-kind i sit sofa
+kind i sit two-seat sofa
 kind a sit armchair
 grid Cabin 6 6
 A.. Ei1 E.. C.. D.. D..
@@ -16077,7 +16077,7 @@ area C Station Hall
 area D Rooftop Garden
 area E Department Store
 kind l block lantern
-kind d block table
+kind d block small table
 kind o sit stool
 kind 2 block suitcase
 kind f block fir tree
@@ -16129,9 +16129,9 @@ area B Sun Terrace
 area C Ski Lift
 area D Pine Forest
 area E Slope
-kind 0 block rock
+kind 0 block small rock
 kind q sit long bench
-kind e block table
+kind e block small table
 kind i sit chair
 kind m block ski lift
 kind p block ski rack
@@ -16177,7 +16177,7 @@ area E Paint Room
 kind h block bookcase
 kind 6 block wrapping table
 kind i sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind w block workbench
 kind j block paint pot
 grid Workshop 6 6
@@ -16286,7 +16286,7 @@ area D Platform
 area E Shore
 area F Field
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind z block luggage rack
 kind j block lantern
 kind 3 block big rock
@@ -16490,7 +16490,7 @@ area D Toy Bench
 area E Mail Room
 kind q block crate
 kind 6 block wrapping table
-kind r sit rug
+kind r sit round rug
 kind w block workbench
 kind u sit stool
 kind 2 block postbox
@@ -16599,7 +16599,7 @@ kind 4 sit wagon
 kind e block postbox
 kind 9 block ice sculpture
 kind j sit sledge
-kind u block counter
+kind u block sales counter
 kind y block stall
 grid Village 6 6
 C.. C.. C.. E.. E.. E..
@@ -16643,7 +16643,7 @@ area B Clock Square
 area C Town Hall
 area D Chocolate Shop
 area E Toy Shop
-kind b sit bench
+kind b sit garden bench
 kind u block clock
 kind q block bookcase
 kind z block praline counter
@@ -16792,7 +16792,7 @@ area B Open Ice
 area C Fishing Hut
 area D Warming Hut
 area E Shore
-kind 2 block rock
+kind 2 block small rock
 kind i block ice hole
 kind o block stove
 kind f block fireplace
@@ -16840,7 +16840,7 @@ area C Kitchen
 area D Garage
 area E Bathroom
 kind h block hedge
-kind r sit rug
+kind r sit round rug
 kind n block corner counter
 kind a sit car
 kind 8 sit sledge
@@ -16954,9 +16954,9 @@ area C Cafe
 area D Frozen Pond
 area E Snowy Lawn
 area F Frozen Stream
-kind n sit bench
+kind n sit garden bench
 kind w sit swing
-kind k block counter
+kind k block sales counter
 kind e block ice hole
 kind h block hedge
 kind z sit plank bridge
@@ -17001,7 +17001,7 @@ area E Classroom
 kind h block hedge
 kind o block bookcase
 kind c sit chair
-kind d block desk
+kind d block school desk
 kind m sit mat
 kind k block blackboard
 grid School 6 6
@@ -17059,7 +17059,7 @@ kind x block fir tree
 kind j block kitchen worktop
 kind o block stove
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 grid Cabin 6 6
 A.. D.. D.. C.. E.. E..
 Ac. Dj1 D.. Cx. E.. E..
@@ -17109,7 +17109,7 @@ area E Wrapping Room
 kind w block workbench
 kind h block bookcase
 kind i sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind j block paint pot
 kind 6 block wrapping table
 grid Workshop 6 6
@@ -17227,7 +17227,7 @@ kind i block hedge
 kind e block postbox
 kind w sit long bench
 kind o block bread oven
-kind t block table
+kind t block small table
 grid Village 6 6
 C.. C.. C.. D.. D.. D..
 Cw2 Cw2 Cw2 D.. D.. Do.
@@ -17329,7 +17329,7 @@ kind g block pine tree
 kind h block service counter
 kind c block sack
 kind k block snow bank
-kind d block table
+kind d block small table
 kind i sit chair
 kind 5 block trunk stack
 grid Winter_City 6 6
@@ -17384,8 +17384,8 @@ area D Bakery
 area E Post Office
 kind l block lantern
 kind w sit long bench
-kind t block table
-kind u block counter
+kind t block small table
+kind u block sales counter
 kind c sit chair
 kind e block postbox
 grid Village 6 6
@@ -17434,7 +17434,7 @@ area B Open Ice
 area C Jetty
 area D Shore
 area E Fishing Hut
-kind 2 block rock
+kind 2 block small rock
 kind i block ice hole
 kind l block lantern
 kind e sit sleigh
@@ -17589,7 +17589,7 @@ area C Snowy Lawn
 area D Sledge Hill
 area E Playground
 area F Frozen Stream
-kind n sit bench
+kind n sit garden bench
 kind e block ice hole
 kind d block snow pile
 kind f sit sledge
@@ -17638,7 +17638,7 @@ kind 8 block snow bank
 kind n block snow pile
 kind y block stall
 kind j sit sledge
-kind u block counter
+kind u block sales counter
 grid Village 6 6
 C.. C.. C.. B.. B.. Bn.
 C.. C.. C.. B81 B.. B..
@@ -17683,7 +17683,7 @@ area B Bedroom
 area C Kitchen
 area D Parlour
 area E Pantry
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind o block stove
 kind f block fireplace
@@ -17738,7 +17738,7 @@ area D Mail Room
 area E Wrapping Room
 kind w block workbench
 kind j block paint pot
-kind r sit rug
+kind r sit round rug
 kind 2 block postbox
 kind 6 block wrapping table
 grid Workshop 6 6
@@ -17906,7 +17906,7 @@ area D Clock Square
 area E Chocolate Shop
 kind v block toy counter
 kind s block stall
-kind b sit bench
+kind b sit garden bench
 kind u block clock
 kind z block praline counter
 kind e block shelf
@@ -17958,7 +17958,7 @@ area E Skating Rink
 kind e sit sleigh
 kind h block service counter
 kind r block crate
-kind d block table
+kind d block small table
 kind i sit chair
 kind m block ice sculpture
 grid Winter_City 6 6
@@ -18011,7 +18011,7 @@ area D Ski Lift
 area E Sun Terrace
 kind s sit sledge
 kind u block long table
-kind e block table
+kind e block small table
 kind j block pine tree
 kind m block ski lift
 kind i sit chair
@@ -18060,11 +18060,11 @@ area D Island
 area E Jetty
 kind f block fireplace
 kind 6 block long table
-kind u sit rug
+kind u sit round rug
 kind n block snow pile
 kind i block ice hole
 kind 3 block big rock
-kind b sit bench
+kind b sit garden bench
 grid Frozen_Lake 6 6
 B.. B.. A.. A.. A.. A..
 B.. Bn. B.. Af. A61 A61
@@ -18109,7 +18109,7 @@ kind z block praline counter
 kind u block clock
 kind s block stall
 kind 1 block fence
-kind b sit bench
+kind b sit garden bench
 grid Winter_Town 6 6
 C.. Cu. D.. D.. D.. Ds.
 C.. D.. Ds. D.. E.. Eb.
@@ -18153,13 +18153,13 @@ area D Platform
 area E Field
 area F Shore
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind x sit bunk berth
 kind j block lantern
 kind 7 sit hay bale
 kind 4 block snow bank
 kind 3 block big rock
-kind 2 block rock
+kind 2 block small rock
 grid Snow_Train 6 6
 E.. E42 E.. F.. F33 F..
 E.. E42 E.. F2. F33 F..
@@ -18207,10 +18207,10 @@ area D Sledge Hill
 area E Snowy Lawn
 area F Frozen Stream
 kind p block lantern
-kind k block counter
+kind k block sales counter
 kind g sit seesaw
 kind f sit sledge
-kind n sit bench
+kind n sit garden bench
 kind z sit plank bridge
 grid Winter_Park 6 6
 D.. D.. F.. Ap. C.. C..
@@ -18252,11 +18252,11 @@ area C Library
 area D Gym
 area E Classroom
 kind q block bookshelf
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block bookcase
 kind v block volleyball net
-kind d block desk
+kind d block school desk
 grid School 6 6
 E.. Ed. E.. B.. Bt. Bc.
 E.. Ec. E.. B.. B.. B..
@@ -18309,7 +18309,7 @@ area F Christmas Market
 kind u block clock
 kind z block praline counter
 kind h sit chair
-kind b sit bench
+kind b sit garden bench
 kind v block toy counter
 kind q block bookcase
 kind o sit stool
@@ -18366,8 +18366,8 @@ area B Wrapping Room
 area C Toy Bench
 area D Mail Room
 area E Paint Room
-kind e sit sofa
-kind r sit rug
+kind e sit two-seat sofa
+kind r sit round rug
 kind 6 block wrapping table
 kind w block workbench
 kind 2 block postbox
@@ -18475,7 +18475,7 @@ area E Market
 kind g sit sleigh
 kind j sit sledge
 kind e block postbox
-kind u block counter
+kind u block sales counter
 kind y block stall
 grid Village 6 6
 E.. E.. Ey. D.. D.. D..
@@ -18574,7 +18574,7 @@ area F Clock Square
 kind k sit long bench
 kind i sit sledge
 kind s block stall
-kind b sit bench
+kind b sit garden bench
 kind z block praline counter
 kind v block toy counter
 kind u block clock
@@ -18628,7 +18628,7 @@ area D Summit
 area E Pine Forest
 kind j block pine tree
 kind l block lantern
-kind e block table
+kind e block small table
 kind d block fence
 grid Ski_Slope 6 6
 E.. C.. C.. B.. B.. B..
@@ -18675,7 +18675,7 @@ kind 0 sit canoe
 kind c block crate
 kind i block ice hole
 kind f block fireplace
-kind a block table
+kind a block small table
 grid Frozen_Lake 6 6
 D.. D.. D.. D.. Di. Di.
 C.. C.. C.. A.. B.. B..
@@ -18722,7 +18722,7 @@ area D Kitchen
 area E Bathroom
 kind Z block floor lamp
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind n block corner counter
 kind z sit bathtub
@@ -18776,7 +18776,7 @@ kind v block toy counter
 kind g block floor lamp
 kind j block pine tree
 kind k sit long bench
-kind r sit rug
+kind r sit round rug
 kind z block praline counter
 kind s block stall
 kind h sit chair
@@ -18833,7 +18833,7 @@ area D Frozen Pond
 area E Playground
 area F Frozen Stream
 kind b block pine tree
-kind k block counter
+kind k block sales counter
 kind f sit sledge
 kind q block reeds
 kind s sit slide
@@ -18880,7 +18880,7 @@ area D Canteen
 area E Library
 kind i block bin
 kind e block fir tree
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind u block serving counter
 kind o block bookcase
@@ -18933,7 +18933,7 @@ area E Bedroom
 kind 6 block pine tree
 kind n block snow pile
 kind 2 block clothes rack
-kind r sit rug
+kind r sit round rug
 kind a sit armchair
 kind b sit bed
 kind 9 block candle
@@ -19036,7 +19036,7 @@ area C Skating Rink
 area D Bus Stop
 area E Rooftop Garden
 kind y block hedge
-kind d block table
+kind d block small table
 kind i sit chair
 kind j sit toboggan
 kind n block snow pile
@@ -19326,8 +19326,8 @@ area B Living Room
 area C Bathroom
 area D Bedroom
 area E Kitchen
-kind r sit rug
-kind d sit sofa
+kind r sit round rug
+kind d sit two-seat sofa
 kind e sit armchair
 kind z sit bathtub
 kind b sit bed
@@ -19386,7 +19386,7 @@ kind z block luggage rack
 kind r block dining table
 kind j block lantern
 kind 3 block big rock
-kind 2 block rock
+kind 2 block small rock
 kind m block pine tree
 grid Snow_Train 6 6
 Dj. D.. D.. D.. D.. Dj.
@@ -19434,12 +19434,12 @@ area C Frozen Pond
 area D Playground
 area E Cafe
 area F Frozen Stream
-kind n sit bench
+kind n sit garden bench
 kind h block hedge
 kind e block ice hole
 kind m block snow bank
 kind g sit seesaw
-kind t block table
+kind t block small table
 kind c sit chair
 kind z sit plank bridge
 grid Winter_Park 6 6
@@ -19767,7 +19767,7 @@ kind k block snow bank
 kind y block hedge
 kind 2 block suitcase
 kind 5 block trunk stack
-kind d block table
+kind d block small table
 kind i sit chair
 kind x block clothes rack
 grid Winter_City 7 7
@@ -19824,7 +19824,7 @@ kind e sit sleigh
 kind h block service counter
 kind f block fir tree
 kind k block snow bank
-kind d block table
+kind d block small table
 kind o sit stool
 kind y block hedge
 grid Winter_City 6 6
@@ -19926,7 +19926,7 @@ kind i block ice hole
 kind p block snow bank
 kind d block pine tree
 kind z sit boat
-kind a block table
+kind a block small table
 kind t sit stool
 kind 3 block big rock
 kind g sit log
@@ -19977,7 +19977,7 @@ area E Pine Forest
 kind q sit long bench
 kind s sit sledge
 kind m block ski lift
-kind r sit rug
+kind r sit round rug
 kind j block pine tree
 kind g sit log
 grid Ski_Slope 6 6
@@ -20022,7 +20022,7 @@ area D Platform
 area E Pine Wood
 area F Field
 kind i block control desk
-kind t block table
+kind t block small table
 kind l block suitcase
 kind j block lantern
 kind m block pine tree
@@ -20118,7 +20118,7 @@ area C Canteen
 area D Gym
 area E Library
 kind y block snow pile
-kind t block table
+kind t block small table
 kind c sit chair
 kind l block long table
 kind m sit mat
@@ -20170,9 +20170,9 @@ area B Kitchen
 area C Parlour
 area D Pantry
 area E Bedroom
-kind r sit rug
+kind r sit round rug
 kind j block kitchen worktop
-kind i sit sofa
+kind i sit two-seat sofa
 kind a sit armchair
 kind e block crate
 kind b sit bed
@@ -20323,7 +20323,7 @@ area E Ice Rink
 kind g sit sleigh
 kind e block postbox
 kind i block hedge
-kind t block table
+kind t block small table
 kind 2 sit toboggan
 grid Village 6 6
 E.. E.. E.. B.. B.. Be.
@@ -20422,7 +20422,7 @@ area D Sun Terrace
 area E Rental Hut
 area F Slope
 kind m block ski lift
-kind b sit bench
+kind b sit garden bench
 kind f block fireplace
 kind l block lantern
 kind i sit chair
@@ -20524,7 +20524,7 @@ kind z sit boat
 kind c block crate
 kind n block snow pile
 kind f block fireplace
-kind b sit bench
+kind b sit garden bench
 grid Frozen_Lake 6 6
 B.. A.. A.. D.. Df. E..
 B.. B.. Ai. A.. A.. E..
@@ -20641,7 +20641,7 @@ kind a block trunk stack
 kind x sit bunk berth
 kind j block lantern
 kind 7 sit hay bale
-kind 2 block rock
+kind 2 block small rock
 kind 4 block snow bank
 grid Snow_Train 7 7
 D.. D.. Dj. Dj. D.. D.. D..
@@ -20694,7 +20694,7 @@ area C Ski Lift
 area D Chalet
 area E Pine Forest
 area F Rental Hut
-kind e block table
+kind e block small table
 kind i sit chair
 kind q sit long bench
 kind m block ski lift
@@ -20819,7 +20819,7 @@ kind 8 block bookshelf
 kind j block kitchen worktop
 kind s block shelf
 kind q sit long sofa
-kind r sit rug
+kind r sit round rug
 kind a sit armchair
 grid Cabin 7 7
 Fq3 F.. Fa. F.. F.. F.. E..
@@ -20943,7 +20943,7 @@ kind 6 block long table
 kind m sit armchair
 kind i block ice hole
 kind e sit sleigh
-kind a block table
+kind a block small table
 kind t sit stool
 kind 0 sit canoe
 kind c block crate
@@ -21229,7 +21229,7 @@ kind 0 sit canoe
 kind y block barrel
 kind q sit long bench
 kind o block stove
-kind a block table
+kind a block small table
 kind t sit stool
 grid Frozen_Lake 7 7
 E.. E.. E.. E.. E.. E.. E..
@@ -21286,7 +21286,7 @@ kind h block hedge
 kind x block clothes rack
 kind a sit car
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind k block kitchen worktop
 kind s block shelf
 kind z sit bathtub
@@ -21412,7 +21412,7 @@ kind h block hedge
 kind e block ice hole
 kind s sit slide
 kind f sit sledge
-kind k block counter
+kind k block sales counter
 kind z sit plank bridge
 grid Winter_Park 7 7
 E.. E.. E.. Ef. Ce. C.. C..
@@ -21463,13 +21463,13 @@ area F Warming Hut
 kind z sit boat
 kind c block crate
 kind g sit log
-kind a block table
+kind a block small table
 kind t sit stool
 kind i block ice hole
 kind d block pine tree
 kind f block fireplace
 kind 4 sit corner sofa
-kind u sit rug
+kind u sit round rug
 grid Frozen_Lake 7 7
 A.. A.. A.. A.. A.. A.. Ac.
 A.. A.. Ac. A.. Az1 Az1 A..
@@ -21527,7 +21527,7 @@ kind b sit bed
 kind s block shelf
 kind j block kitchen worktop
 kind 3 block piano
-kind r sit rug
+kind r sit round rug
 grid Cabin 7 7
 Ej3 E.. E.. B.. D.. D.. An.
 Ej3 E.. E.. B21 Ds. D.. A..
@@ -21583,8 +21583,8 @@ area D Toy Bench
 area E Mail Room
 area F Paint Room
 kind m block wardrobe
-kind e sit sofa
-kind r sit rug
+kind e sit two-seat sofa
+kind r sit round rug
 kind 6 block wrapping table
 kind w block workbench
 kind k block sack
@@ -21939,7 +21939,7 @@ kind n block snow pile
 kind f block fireplace
 kind 6 block long table
 kind i block ice hole
-kind a block table
+kind a block small table
 kind t sit stool
 grid Frozen_Lake 7 7
 B.. B.. C.. C.. Cn. C.. C..
@@ -21990,7 +21990,7 @@ area F Bedroom
 kind c sit chair
 kind q block bookshelf
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind a sit car
 kind z sit bathtub
 kind b sit bed
@@ -22108,7 +22108,7 @@ area F Snowy Lawn
 area G Frozen Stream
 kind b block pine tree
 kind e block ice hole
-kind t block table
+kind t block small table
 kind c sit chair
 kind s sit slide
 kind f sit sledge
@@ -22166,7 +22166,7 @@ kind i block bin
 kind e block fir tree
 kind m sit mat
 kind s block ball basket
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind u block serving counter
 kind q block bookshelf
@@ -22287,7 +22287,7 @@ area D Garage
 area E Kitchen
 area F Bathroom
 kind 8 sit sledge
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind c sit chair
 kind a sit car
@@ -22417,7 +22417,7 @@ kind j sit sledge
 kind 2 sit toboggan
 kind y block stall
 kind k block bar counter
-kind u block counter
+kind u block sales counter
 grid Village 7 7
 D.. D.. D.. Dy. E.. Ek3 Ek3
 D.. D.. D.. Dy. E.. E.. E..
@@ -22649,7 +22649,7 @@ area D Warming Hut
 area E Jetty
 area F Open Ice
 kind g sit log
-kind a block table
+kind a block small table
 kind t sit stool
 kind 0 sit canoe
 kind c block crate
@@ -22770,7 +22770,7 @@ kind i block control desk
 kind y sit seat pair table
 kind z block luggage rack
 kind j block lantern
-kind 2 block rock
+kind 2 block small rock
 kind 4 block snow bank
 kind 6 block hedge
 kind o block snow pile
@@ -22825,10 +22825,10 @@ area D Kitchen
 area E Bedroom
 area F Living Room
 kind 4 block snow pile
-kind r sit rug
+kind r sit round rug
 kind a sit car
 kind k block kitchen worktop
-kind t block table
+kind t block small table
 kind c sit chair
 kind b sit bed
 kind g sit long sofa
@@ -22891,11 +22891,11 @@ area C Canteen
 area D Classroom
 area E Library
 area F Gym
-kind n sit bench
+kind n sit garden bench
 kind e block fir tree
 kind l block long table
 kind c sit chair
-kind d block desk
+kind d block school desk
 kind o block bookcase
 kind v block volleyball net
 kind s block ball basket
@@ -22960,7 +22960,7 @@ kind l block lantern
 kind 6 block pine tree
 kind x block fir tree
 kind u sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind 9 block candle
 kind k block barrel
@@ -23022,8 +23022,8 @@ area E Paint Room
 area F Toy Bench
 kind g sit sleigh
 kind 6 block wrapping table
-kind r sit rug
-kind t block table
+kind r sit round rug
+kind t block small table
 kind u sit stool
 kind l block long table
 kind c sit chair
@@ -23152,7 +23152,7 @@ area D Platform
 area E Field
 area F Pine Wood
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind y sit seat pair table
 kind j block lantern
 kind 6 block hedge
@@ -23209,7 +23209,7 @@ area D Snowy Park
 area E Toy Shop
 area F Chocolate Shop
 kind q block bookcase
-kind r sit rug
+kind r sit round rug
 kind s block stall
 kind u block clock
 kind i sit sledge
@@ -23325,11 +23325,11 @@ area D Sun Terrace
 area E Ski Lift
 area F Summit
 kind n block snow pile
-kind r sit rug
+kind r sit round rug
 kind p block ski rack
 kind i sit chair
 kind m block ski lift
-kind b sit bench
+kind b sit garden bench
 kind q sit long bench
 grid Ski_Slope 7 7
 D.. D.. E.. A.. A.. F.. Fq2
@@ -23497,7 +23497,7 @@ area E Field
 area F Shore
 kind i block control desk
 kind v block sack
-kind t block table
+kind t block small table
 kind j block lantern
 kind 7 sit hay bale
 kind 4 block snow bank
@@ -23616,7 +23616,7 @@ area F Gym
 kind z sit sledge
 kind e block fir tree
 kind u block serving counter
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind q block bookshelf
 kind m sit mat
@@ -23924,11 +23924,11 @@ area D Platform
 area E Shore
 area F Pine Wood
 kind i block control desk
-kind t block table
+kind t block small table
 kind b block bar counter
 kind l block suitcase
 kind j block lantern
-kind 2 block rock
+kind 2 block small rock
 kind 4 block snow bank
 kind m block pine tree
 grid Snow_Train 7 7
@@ -23984,12 +23984,12 @@ area E Department Store
 area F Coffee House
 kind y block hedge
 kind g block pine tree
-kind b sit bench
+kind b sit garden bench
 kind m block ice sculpture
 kind 6 block floor lamp
 kind 5 block trunk stack
 kind x block clothes rack
-kind d block table
+kind d block small table
 kind i sit chair
 grid Winter_City 7 7
 Bb. Bb. B.. D53 D.. D.. D..
@@ -24049,7 +24049,7 @@ kind i sit chair
 kind 2 block reading lamp
 kind n block snow pile
 kind m block ski lift
-kind b sit bench
+kind b sit garden bench
 grid Ski_Slope 7 7
 E.. D.. D.. D.. A.. A.. B..
 E.. Dn. E.. A.. A.. Aj. B..
@@ -24101,7 +24101,7 @@ kind f block fireplace
 kind c block crate
 kind q sit long bench
 kind l block lantern
-kind 2 block rock
+kind 2 block small rock
 kind n block snow pile
 kind i block ice hole
 kind 0 sit canoe
@@ -24159,7 +24159,7 @@ kind b sit bed
 kind Y block reading lamp
 kind n block corner counter
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 kind z sit bathtub
 kind a sit car
 grid Grandma's_House 7 7
@@ -24279,7 +24279,7 @@ area F Frozen Pond
 area G Frozen Stream
 kind b block pine tree
 kind w sit swing
-kind k block counter
+kind k block sales counter
 kind h block hedge
 kind f sit sledge
 kind e block ice hole
@@ -24331,7 +24331,7 @@ area C Classroom
 area D Canteen
 area E Gym
 area F Library
-kind n sit bench
+kind n sit garden bench
 kind e block fir tree
 kind k block blackboard
 kind u block serving counter
@@ -24400,7 +24400,7 @@ kind f block fireplace
 kind s block shelf
 kind o block stove
 kind j block kitchen worktop
-kind t block table
+kind t block small table
 kind c sit chair
 grid Cabin 7 7
 A.. F.. F.. C.. Es. E.. E..
@@ -24455,7 +24455,7 @@ area D Sledge Hill
 area E Playground
 area F Frozen Pond
 area G Frozen Stream
-kind n sit bench
+kind n sit garden bench
 kind o block long table
 kind c sit chair
 kind b block pine tree
@@ -24699,7 +24699,7 @@ kind h block service counter
 kind y block hedge
 kind j sit toboggan
 kind 5 block trunk stack
-kind d block table
+kind d block small table
 kind i sit chair
 grid Winter_City 7 7
 B.. B.. Bh2 E55 E.. F.. Fd.
@@ -24757,7 +24757,7 @@ kind b block pine tree
 kind f sit sledge
 kind e block ice hole
 kind s sit slide
-kind t block table
+kind t block small table
 kind c sit chair
 kind a block fence
 kind z sit plank bridge
@@ -24810,7 +24810,7 @@ area F Open Ice
 kind c block crate
 kind 0 sit canoe
 kind y block barrel
-kind 2 block rock
+kind 2 block small rock
 kind x sit fallen tree
 kind f block fireplace
 kind i block ice hole
@@ -24868,7 +24868,7 @@ kind w block wardrobe
 kind z sit bathtub
 kind b sit bed
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind m block fireplace
 kind a sit car
 grid Grandma's_House 7 7
@@ -24928,7 +24928,7 @@ area D Platform
 area E Shore
 area F Field
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind y sit seat pair table
 kind l block suitcase
 kind j block lantern
@@ -24989,7 +24989,7 @@ area E Frozen Pond
 area F Playground
 area G Frozen Stream
 kind p block lantern
-kind k block counter
+kind k block sales counter
 kind f sit sledge
 kind l sit long bench
 kind e block ice hole
@@ -25040,8 +25040,8 @@ area D Sledge Hill
 area E Playground
 area F Frozen Pond
 area G Frozen Stream
-kind n sit bench
-kind t block table
+kind n sit garden bench
+kind t block small table
 kind c sit chair
 kind h block hedge
 kind f sit sledge
@@ -25099,7 +25099,7 @@ kind o block stove
 kind s block shelf
 kind e block crate
 kind u sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind c sit chair
 grid Cabin 7 7
@@ -25280,7 +25280,7 @@ area D Snowy Lawn
 area E Playground
 area F Cafe
 area G Frozen Stream
-kind n sit bench
+kind n sit garden bench
 kind f sit sledge
 kind e block ice hole
 kind h block hedge
@@ -25333,7 +25333,7 @@ area D Clock Square
 area E Town Hall
 area F Carol Hall
 kind v block toy counter
-kind b sit bench
+kind b sit garden bench
 kind z block praline counter
 kind u block clock
 kind k sit long bench
@@ -25395,7 +25395,7 @@ kind l block lantern
 kind k block snow bank
 kind 5 block trunk stack
 kind g block pine tree
-kind d block table
+kind d block small table
 kind o sit stool
 kind x block clothes rack
 grid Winter_City 7 7
@@ -25455,7 +25455,7 @@ kind k sit fallen tree
 kind l block lantern
 kind m block ski lift
 kind p block ski rack
-kind e block table
+kind e block small table
 kind a sit armchair
 grid Ski_Slope 7 7
 A.. A.. A.. A.. A.. F.. Bl.
@@ -25510,7 +25510,7 @@ kind i block ice hole
 kind p block snow bank
 kind d block pine tree
 kind c block crate
-kind a block table
+kind a block small table
 kind t sit stool
 kind f block fireplace
 grid Frozen_Lake 7 7
@@ -25567,7 +25567,7 @@ kind l block long table
 kind c sit chair
 kind v block volleyball net
 kind m sit mat
-kind d block desk
+kind d block school desk
 kind o block bookcase
 grid School 7 7
 A.. E.. E.. E.. Ba1 F.. F..
@@ -25627,10 +25627,10 @@ area D Platform
 area E Shore
 area F Field
 kind i block control desk
-kind t block table
+kind t block small table
 kind y sit seat pair table
 kind j block lantern
-kind 2 block rock
+kind 2 block small rock
 kind 4 block snow bank
 kind 7 sit hay bale
 kind m block pine tree
@@ -25690,7 +25690,7 @@ area E Frozen Pond
 area F Playground
 area G Frozen Stream
 kind p block lantern
-kind t block table
+kind t block small table
 kind c sit chair
 kind h block hedge
 kind f sit sledge
@@ -25743,11 +25743,11 @@ area D Canteen
 area E Classroom
 area F Gym
 kind z sit sledge
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block bookcase
 kind l block long table
-kind d block desk
+kind d block school desk
 kind m sit mat
 kind s block ball basket
 grid School 7 7
@@ -25811,7 +25811,7 @@ kind h block hedge
 kind e block fir tree
 kind k block blackboard
 kind u block serving counter
-kind t block table
+kind t block small table
 kind c sit chair
 kind q block bookshelf
 kind v block volleyball net
@@ -26060,7 +26060,7 @@ area E Christmas Market
 area F Town Hall
 kind z block praline counter
 kind k sit long bench
-kind r sit rug
+kind r sit round rug
 kind 2 block piano
 kind v block toy counter
 kind j block pine tree
@@ -26179,7 +26179,7 @@ area C Summit
 area D Ski Lift
 area E Chalet
 area F Rental Hut
-kind e block table
+kind e block small table
 kind i sit chair
 kind j block pine tree
 kind n block snow pile
@@ -26236,7 +26236,7 @@ area F Boat House
 kind i block ice hole
 kind g sit log
 kind v sit corner bench
-kind 2 block rock
+kind 2 block small rock
 kind f block fireplace
 kind 6 block long table
 kind 0 sit canoe
@@ -26296,7 +26296,7 @@ kind q block bookshelf
 kind a sit car
 kind z sit bathtub
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind c sit chair
 kind n block corner counter
@@ -26425,7 +26425,7 @@ kind h block hedge
 kind s sit slide
 kind b block pine tree
 kind e block ice hole
-kind k block counter
+kind k block sales counter
 kind f sit sledge
 kind u sit toboggan
 kind z sit plank bridge
@@ -26474,11 +26474,11 @@ area D Canteen
 area E Classroom
 area F Gym
 kind z sit sledge
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block bookcase
 kind l block long table
-kind d block desk
+kind d block school desk
 kind v block volleyball net
 grid School 7 7
 E.. E.. B.. Dc. D.. D.. Az.
@@ -26729,10 +26729,10 @@ area D Inn
 area E Bakery
 area F Post Office
 kind i block hedge
-kind m sit bench
+kind m sit garden bench
 kind 9 block ice sculpture
 kind a sit armchair
-kind u block counter
+kind u block sales counter
 kind e block postbox
 grid Village 7 7
 B.. B.. Bm. F.. F.. D.. D..
@@ -26794,7 +26794,7 @@ kind i block hedge
 kind 2 sit toboggan
 kind z block pastry case
 kind e block postbox
-kind t block table
+kind t block small table
 kind y block stall
 grid Village 7 7
 B.. B.. B.. B.. D.. D.. D..
@@ -26914,7 +26914,7 @@ area E Slope
 area F Pine Forest
 kind p block ski rack
 kind t sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind m block ski lift
 kind y sit corner bench
 kind l block lantern
@@ -27026,7 +27026,7 @@ kind z sit bathtub
 kind k block kitchen worktop
 kind b sit bed
 kind a sit car
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 grid Grandma's_House 7 7
 B.. B.. E.. Ea4 D.. Db3 Db3
@@ -27148,7 +27148,7 @@ area E Playground
 area F Sledge Hill
 area G Frozen Stream
 kind p block lantern
-kind k block counter
+kind k block sales counter
 kind e block ice hole
 kind a block fence
 kind w sit swing
@@ -27207,7 +27207,7 @@ area D Canteen
 area E Gym
 area F Library
 kind h block hedge
-kind t block table
+kind t block small table
 kind c sit chair
 kind j block corner desk
 kind v block volleyball net
@@ -27275,7 +27275,7 @@ kind n block snow pile
 kind c sit chair
 kind h block bookcase
 kind q sit long sofa
-kind r sit rug
+kind r sit round rug
 kind a sit armchair
 kind j block kitchen worktop
 kind s block shelf
@@ -27518,7 +27518,7 @@ area F Christmas Market
 kind u block clock
 kind z block praline counter
 kind o sit stool
-kind r sit rug
+kind r sit round rug
 kind w block hedge
 kind k sit long bench
 kind s block stall
@@ -27578,7 +27578,7 @@ kind a sit armchair
 kind 5 block trunk stack
 kind r block crate
 kind w block coffee bar
-kind b sit bench
+kind b sit garden bench
 grid Winter_City 7 7
 F.. F.. D.. D53 D53 Bm1 B..
 F.. Fb. Dr. D.. D.. Bm1 B..
@@ -27634,9 +27634,9 @@ area E Pine Forest
 area F Sun Terrace
 kind j block pine tree
 kind 1 block big rock
-kind b sit bench
+kind b sit garden bench
 kind m block ski lift
-kind e block table
+kind e block small table
 kind i sit chair
 grid Ski_Slope 7 7
 A.. A.. B.. B.. B.. B.. B..
@@ -27690,7 +27690,7 @@ kind f block fireplace
 kind 0 sit canoe
 kind v sit corner bench
 kind c block crate
-kind b sit bench
+kind b sit garden bench
 kind g sit log
 kind i block ice hole
 grid Frozen_Lake 7 7
@@ -27811,7 +27811,7 @@ kind e sit sleigh
 kind l block lantern
 kind m block ice sculpture
 kind h block service counter
-kind d block table
+kind d block small table
 kind o sit stool
 kind r block crate
 kind n block snow pile
@@ -27873,9 +27873,9 @@ area D Frozen Pond
 area E Playground
 area F Snowy Lawn
 area G Frozen Stream
-kind n sit bench
+kind n sit garden bench
 kind f sit sledge
-kind k block counter
+kind k block sales counter
 kind e block ice hole
 kind s sit slide
 kind h block hedge
@@ -28308,7 +28308,7 @@ kind j sit toboggan
 kind s sit sledge
 kind 6 block floor lamp
 kind y block hedge
-kind d block table
+kind d block small table
 kind o sit stool
 grid Winter_City 7 7
 B.. B.. B.. D.. D.. Fo. Fd.
@@ -28540,10 +28540,10 @@ area D Platform
 area E Shore
 area F Pine Wood
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind y sit seat pair table
 kind j block lantern
-kind 2 block rock
+kind 2 block small rock
 kind m block pine tree
 kind o block snow pile
 grid Snow_Train 7 7
@@ -28601,7 +28601,7 @@ area E Frozen Pond
 area F Snowy Lawn
 area G Frozen Stream
 kind b block pine tree
-kind t block table
+kind t block small table
 kind c sit chair
 kind f sit sledge
 kind w sit swing
@@ -28661,9 +28661,9 @@ kind e block fir tree
 kind m sit mat
 kind q block bookshelf
 kind u block serving counter
-kind t block table
+kind t block small table
 kind c sit chair
-kind d block desk
+kind d block school desk
 grid School 7 7
 Et. E.. Eu1 C.. C.. C.. C..
 Ec. E.. Eu1 C.. C.. C.. C..
@@ -28786,7 +28786,7 @@ area F Store Room
 kind j block paint pot
 kind 2 block postbox
 kind 6 block wrapping table
-kind t block table
+kind t block small table
 kind u sit stool
 kind z block pool table
 kind w block workbench
@@ -29028,7 +29028,7 @@ kind l block lantern
 kind y block hedge
 kind x block clothes rack
 kind f block fir tree
-kind d block table
+kind d block small table
 kind i sit chair
 kind k block snow bank
 kind 5 block trunk stack
@@ -29088,12 +29088,12 @@ area C Rental Hut
 area D Sun Terrace
 area E Pine Forest
 area F Ski Lift
-kind b sit bench
-kind 0 block rock
+kind b sit garden bench
+kind 0 block small rock
 kind f block fireplace
 kind u block long table
 kind p block ski rack
-kind e block table
+kind e block small table
 kind i sit chair
 kind j block pine tree
 kind m block ski lift
@@ -29269,7 +29269,7 @@ area D Platform
 area E Field
 area F Shore
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind y sit seat pair table
 kind j block lantern
 kind 7 sit hay bale
@@ -29392,11 +29392,11 @@ kind p block ski rack
 kind c block crate
 kind q sit long bench
 kind l block lantern
-kind r sit rug
+kind r sit round rug
 kind j block pine tree
 kind s sit sledge
 kind m block ski lift
-kind b sit bench
+kind b sit garden bench
 grid Ski_Slope 8 8
 G.. Gl. G.. G.. Gl. A.. A.. F..
 G.. G.. Gb. G.. G.. A.. Ap1 Fj.
@@ -29523,7 +29523,7 @@ kind 1 block service counter
 kind 6 block wrapping table
 kind j block paint pot
 kind i sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind m block wardrobe
 grid Workshop 7 7
 A.. A.. A.. B.. B.. E.. E..
@@ -29801,7 +29801,7 @@ kind l block lantern
 kind p sit bus
 kind y block hedge
 kind h block service counter
-kind d block table
+kind d block small table
 kind i sit chair
 kind 2 block suitcase
 kind k block snow bank
@@ -29873,10 +29873,10 @@ kind 2 block reading lamp
 kind i sit chair
 kind j block pine tree
 kind m block ski lift
-kind 0 block rock
+kind 0 block small rock
 kind s sit sledge
 kind v sit long rug
-kind r sit rug
+kind r sit round rug
 grid Ski_Slope 8 8
 A2. Ap1 Ap1 C.. C.. F.. Fs. F..
 A.. A.. A.. C.. C.. C.. G.. Fs.
@@ -29935,7 +29935,7 @@ kind y block barrel
 kind c block crate
 kind f block fireplace
 kind 6 block long table
-kind a block table
+kind a block small table
 kind r block log pile
 kind i block ice hole
 kind o block stove
@@ -30007,8 +30007,8 @@ kind c block crate
 kind y block barrel
 kind f block fireplace
 kind v sit corner bench
-kind 2 block rock
-kind a block table
+kind 2 block small rock
+kind a block small table
 kind t sit stool
 grid Frozen_Lake 7 7
 D.. D.. D.. Dv2 Dv2 D.. Ft.
@@ -30063,12 +30063,12 @@ area G Shore
 kind i block control desk
 kind y sit seat pair table
 kind z block luggage rack
-kind c sit seat
+kind c sit train seat
 kind 9 block barrier
 kind j block lantern
 kind m block pine tree
 kind 4 block snow bank
-kind 2 block rock
+kind 2 block small rock
 grid Snow_Train 8 8
 F.. F.. F.. Fm. G.. G.. G2. G2.
 F.. F.. F43 F.. G.. G.. G.. G..
@@ -30348,7 +30348,7 @@ kind 6 block wrapping table
 kind 7 block candle
 kind w block workbench
 kind b sit long bench
-kind r sit rug
+kind r sit round rug
 kind j block paint pot
 grid Workshop 8 8
 A.. Ew. E.. E.. E.. D.. D63 D63
@@ -30558,7 +30558,7 @@ area D Chocolate Shop
 area E Christmas Market
 area F Clock Square
 area G Carol Hall
-kind b sit bench
+kind b sit garden bench
 kind v block toy counter
 kind h sit chair
 kind z block praline counter
@@ -30625,7 +30625,7 @@ kind c block crate
 kind d block pine tree
 kind f block fireplace
 kind 6 block long table
-kind b sit bench
+kind b sit garden bench
 kind x sit fallen tree
 kind i block ice hole
 grid Frozen_Lake 7 7
@@ -30680,10 +30680,10 @@ area G Summit
 kind j block pine tree
 kind m block ski lift
 kind p block ski rack
-kind e block table
+kind e block small table
 kind i sit chair
 kind k sit fallen tree
-kind b sit bench
+kind b sit garden bench
 kind q sit long bench
 grid Ski_Slope 8 8
 F.. F.. F.. F.. F.. De. D.. D..
@@ -30815,11 +30815,11 @@ kind h block hedge
 kind w block wardrobe
 kind a sit car
 kind k block kitchen worktop
-kind t block table
+kind t block small table
 kind c sit chair
 kind b sit bed
 kind z sit bathtub
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 grid Grandma's_House 8 8
 A.. F.. Fz6 Fz6 F.. B.. E.. E..
@@ -31023,7 +31023,7 @@ kind w block piano
 kind q block bookshelf
 kind k block blackboard
 kind u block serving counter
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block bookcase
 kind m sit mat
@@ -31101,7 +31101,7 @@ kind s block shelf
 kind 3 block piano
 kind a sit armchair
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 kind j block kitchen worktop
 grid Cabin 8 8
 Ds. D.. F.. Fb4 Fb4 F.. F.. F..
@@ -31318,7 +31318,7 @@ kind n block snow pile
 kind o block bread oven
 kind e block postbox
 kind 1 block piano
-kind t block table
+kind t block small table
 kind y block stall
 grid Village 8 8
 Cn. C.. C.. E.. E.. B.. B.. B..
@@ -31451,7 +31451,7 @@ area G Bus Stop
 kind q sit long bench
 kind l block lantern
 kind 5 block trunk stack
-kind d block table
+kind d block small table
 kind o sit stool
 kind h block service counter
 kind a sit armchair
@@ -31523,8 +31523,8 @@ kind n block snow pile
 kind s sit sledge
 kind j block pine tree
 kind g sit log
-kind 0 block rock
-kind b sit bench
+kind 0 block small rock
+kind b sit garden bench
 kind p block ski rack
 kind u block long table
 kind o sit stool
@@ -31665,7 +31665,7 @@ kind z sit bathtub
 kind k block kitchen worktop
 kind f sit corner sofa
 kind e sit armchair
-kind t block table
+kind t block small table
 grid Grandma's_House 8 8
 A.. C.. C.. C.. B.. D.. Da2 Da2
 Ac. C.. C.. Cb1 B.. D.. D.. D..
@@ -31801,7 +31801,7 @@ kind p block plant
 kind z sit bathtub
 kind a sit car
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 grid Grandma's_House 7 7
 Da2 D.. D.. C.. C.. C.. Cz1
@@ -31862,13 +31862,13 @@ area C Library
 area D Gym
 area E Classroom
 area F Canteen
-kind n sit bench
+kind n sit garden bench
 kind c sit chair
 kind o block bookcase
 kind v block volleyball net
 kind p sit corner bench
 kind k block blackboard
-kind t block table
+kind t block small table
 grid School 8 8
 A.. E.. E.. E.. Ec. B.. F.. F..
 An. E.. E.. E.. E.. B.. Fc. F..
@@ -31941,7 +31941,7 @@ kind b sit bed
 kind 9 block candle
 kind e block crate
 kind j block kitchen worktop
-kind r sit rug
+kind r sit round rug
 kind a sit armchair
 grid Cabin 8 8
 G.. Gr. G.. Gr. G.. F.. F.. Fj4
@@ -32160,7 +32160,7 @@ kind e block postbox
 kind y block stall
 kind z block pastry case
 kind Z block floor lamp
-kind r sit rug
+kind r sit round rug
 grid Village 8 8
 C83 C83 C.. F.. F.. B.. B.. Bg2
 C.. C.. C.. F.. FZ. B.. B.. Bg2
@@ -32223,9 +32223,9 @@ area G Chocolate Shop
 kind v block toy counter
 kind s block stall
 kind k sit long bench
-kind r sit rug
+kind r sit round rug
 kind h sit chair
-kind b sit bench
+kind b sit garden bench
 kind u block clock
 kind z block praline counter
 kind 5 block chocolate fountain
@@ -32287,7 +32287,7 @@ area F Rooftop Garden
 area G Department Store
 kind q sit long bench
 kind g block pine tree
-kind d block table
+kind d block small table
 kind o sit stool
 kind 2 block suitcase
 kind r block crate
@@ -32427,7 +32427,7 @@ area F Bathroom
 area G Bedroom
 kind i sit long bench
 kind u sit long rug
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 kind a sit car
 kind k block kitchen worktop
@@ -32503,7 +32503,7 @@ kind b sit bed
 kind k block kitchen worktop
 kind p block plant
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind a sit car
 kind z sit bathtub
 grid Grandma's_House 8 8
@@ -32577,7 +32577,7 @@ kind 9 block barrier
 kind l block suitcase
 kind m block pine tree
 kind 3 block big rock
-kind 2 block rock
+kind 2 block small rock
 grid Snow_Train 8 8
 F34 F.. F.. F.. G.. G.. G35 G..
 F34 F.. F.. F.. G.. G.. G35 G..
@@ -32703,7 +32703,7 @@ kind v block volleyball net
 kind b sit long bench
 kind l block long table
 kind c sit chair
-kind d block desk
+kind d block school desk
 kind q block bookshelf
 grid School 8 8
 A.. E.. Eo5 Ed. E.. B.. Fq. F..
@@ -33129,7 +33129,7 @@ area D Avenue
 area E Department Store
 area F Station Hall
 kind s sit sledge
-kind d block table
+kind d block small table
 kind o sit stool
 kind f block fir tree
 kind y block hedge
@@ -33194,12 +33194,12 @@ area C Pine Forest
 area D Rental Hut
 area E Slope
 area F Chalet
-kind 0 block rock
+kind 0 block small rock
 kind m block ski lift
 kind j block pine tree
 kind p block ski rack
 kind s sit sledge
-kind r sit rug
+kind r sit round rug
 grid Upper_Slope 4 4
 C.. C.. C.. C..
 C.. Cj. C.. Cj.
@@ -33253,11 +33253,11 @@ area D Open Ice
 area E Jetty
 area F Warming Hut
 kind n block snow pile
-kind 2 block rock
-kind a block table
+kind 2 block small rock
+kind a block small table
 kind t sit stool
 kind i block ice hole
-kind b sit bench
+kind b sit garden bench
 kind f block fireplace
 grid North_Shore 4 4
 C.. Ct. Ca. A..
@@ -33381,10 +33381,10 @@ area D Dining Car
 area E First Class
 area F Pine Wood
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind j block lantern
 kind a block trunk stack
-kind t block table
+kind t block small table
 kind y sit seat pair table
 kind m block pine tree
 grid Front_Cars 4 4
@@ -33452,7 +33452,7 @@ kind o block long table
 kind c sit chair
 kind f sit sledge
 kind e block ice hole
-kind n sit bench
+kind n sit garden bench
 grid North_Park 4 4
 Cc. Co2 C.. B..
 C.. Co2 C.. Bd.
@@ -33571,11 +33571,11 @@ area D Platform
 area E Shore
 area F Pine Wood
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind y sit seat pair table
 kind j block lantern
 kind 3 block big rock
-kind 2 block rock
+kind 2 block small rock
 kind m block pine tree
 grid Snow_Train 7 7
 Dj. D.. D.. Dj. D.. D.. D..
@@ -33767,7 +33767,7 @@ area E Ice Rink
 area F Snowy Lane
 kind e block postbox
 kind i block hedge
-kind r sit rug
+kind r sit round rug
 kind y block stall
 kind 2 sit toboggan
 grid Upper_Village 4 4
@@ -34013,7 +34013,7 @@ area E Open Ice
 area F Jetty
 kind g sit log
 kind f block fireplace
-kind a block table
+kind a block small table
 kind t sit stool
 kind i block ice hole
 kind c block crate
@@ -34076,7 +34076,7 @@ area E Bedroom
 area F Landing
 kind a sit car
 kind c sit chair
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 kind z sit bathtub
 kind b sit bed
@@ -34145,12 +34145,12 @@ area E Platform
 area F Shore
 area G Field
 kind i block control desk
-kind t block table
-kind c sit seat
+kind t block small table
+kind c sit train seat
 kind x sit bunk berth
 kind 9 block barrier
 kind j block lantern
-kind 2 block rock
+kind 2 block small rock
 kind 3 block big rock
 kind 7 sit hay bale
 kind 6 block hedge
@@ -34536,7 +34536,7 @@ area E Snowy Lane
 area F Market
 kind n block snow pile
 kind 1 block piano
-kind u block counter
+kind u block sales counter
 kind e block postbox
 kind l block lantern
 kind y block stall
@@ -34731,7 +34731,7 @@ kind n sit mail sacks
 kind v block sack
 kind m block pine tree
 kind 3 block big rock
-kind 2 block rock
+kind 2 block small rock
 grid Snow_Train 8 8
 E.. E.. E.. Ev. En3 E.. E.. E..
 E.. E.. Ej. Ej. En3 E.. E.. E..
@@ -34855,8 +34855,8 @@ area D Bedroom
 area E Landing
 area F Bathroom
 kind a sit car
-kind d sit sofa
-kind r sit rug
+kind d sit two-seat sofa
+kind r sit round rug
 kind k block kitchen worktop
 kind b sit bed
 kind w block wardrobe
@@ -35057,7 +35057,7 @@ kind x block pine tree
 kind u block serving counter
 kind m sit mat
 kind o block bookcase
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind e block fir tree
 grid Ground_Floor 4 4
@@ -35260,7 +35260,7 @@ area E Sledge Hill
 area F Snowy Lawn
 area G Frozen Stream
 kind h block hedge
-kind t block table
+kind t block small table
 kind c sit chair
 kind g sit seesaw
 kind e block ice hole
@@ -35375,7 +35375,7 @@ kind z block praline counter
 kind i sit sledge
 kind s block stall
 kind k sit long bench
-kind r sit rug
+kind r sit round rug
 kind u block clock
 grid Winter_Town 6 8
 E.. B.. B.. B.. B.. B.. B.. B..
@@ -35480,7 +35480,7 @@ area C Pine Forest
 area D Chalet
 area E Rental Hut
 area F Slope
-kind b sit bench
+kind b sit garden bench
 kind q sit long bench
 kind j block pine tree
 kind a sit armchair
@@ -35533,7 +35533,7 @@ area C Shore
 area D Warming Hut
 area E Boat House
 area F Open Ice
-kind a block table
+kind a block small table
 kind t sit stool
 kind l block lantern
 kind g sit log
@@ -35651,12 +35651,12 @@ area F Field
 area G Shore
 kind i block control desk
 kind x sit bunk berth
-kind t block table
-kind c sit seat
+kind t block small table
+kind c sit train seat
 kind j block lantern
 kind a block trunk stack
 kind 7 sit hay bale
-kind 2 block rock
+kind 2 block small rock
 kind 4 block snow bank
 grid Snow_Train 6 8
 E.. Ej. Ea2 Ea2 E.. E.. E.. E..
@@ -35759,7 +35759,7 @@ area F Snowy Lawn
 area G Frozen Stream
 kind p block lantern
 kind e block ice hole
-kind t block table
+kind t block small table
 kind c sit chair
 kind f sit sledge
 kind w sit swing
@@ -35877,7 +35877,7 @@ kind q block crate
 kind j block paint pot
 kind 3 block work table
 kind 2 block postbox
-kind e sit sofa
+kind e sit two-seat sofa
 kind a sit armchair
 kind w block workbench
 grid Workshop 6 8
@@ -36001,7 +36001,7 @@ area F Market
 kind g sit sleigh
 kind e block postbox
 kind 3 sit mail sacks
-kind u block counter
+kind u block sales counter
 kind 2 sit toboggan
 kind k block bar counter
 kind a sit armchair
@@ -36117,7 +36117,7 @@ kind l block lantern
 kind h block service counter
 kind 5 block trunk stack
 kind r block crate
-kind d block table
+kind d block small table
 kind i sit chair
 kind s sit sledge
 kind y block hedge
@@ -36174,7 +36174,7 @@ kind j block pine tree
 kind m block ski lift
 kind p block ski rack
 kind 1 block big rock
-kind r sit rug
+kind r sit round rug
 kind a sit armchair
 kind v sit long rug
 grid Ski_Slope 6 8
@@ -36221,7 +36221,7 @@ area E Boat House
 area F Warming Hut
 kind e sit sleigh
 kind g sit log
-kind 2 block rock
+kind 2 block small rock
 kind i block ice hole
 kind c block crate
 kind 0 sit canoe
@@ -36334,7 +36334,7 @@ area F Pine Wood
 area G Shore
 kind i block control desk
 kind g block long table
-kind c sit seat
+kind c sit train seat
 kind y sit seat pair table
 kind j block lantern
 kind m block pine tree
@@ -36393,7 +36393,7 @@ kind q block reeds
 kind w sit swing
 kind f sit sledge
 kind u sit toboggan
-kind t block table
+kind t block small table
 kind c sit chair
 grid Winter_Park 6 8
 C.. C.. C.. Cq3 Eu4 Eu4 E.. Ef.
@@ -36564,7 +36564,7 @@ kind x block fir tree
 kind w block workbench
 kind b sit long bench
 kind 6 block wrapping table
-kind t block table
+kind t block small table
 kind u sit stool
 grid Workshop 6 8
 E.. E.. E.. E.. A.. A.. Cj. C..
@@ -36740,7 +36740,7 @@ kind q block reeds
 kind a block fence
 kind d block snow pile
 kind w sit swing
-kind t block table
+kind t block small table
 kind c sit chair
 kind f sit sledge
 kind z sit plank bridge
@@ -36857,7 +36857,7 @@ kind s sit sledge
 kind m block ski lift
 kind p block ski rack
 kind i sit chair
-kind e block table
+kind e block small table
 kind j block pine tree
 grid Ski_Slope 6 8
 A.. A.. A.. Fj. Fj. F.. B.. Bp2
@@ -36959,8 +36959,8 @@ area E Kitchen
 area F Bathroom
 kind h block hedge
 kind o block bookcase
-kind d sit sofa
-kind r sit rug
+kind d sit two-seat sofa
+kind r sit round rug
 kind a sit car
 kind n block corner counter
 kind z sit bathtub
@@ -37020,12 +37020,12 @@ area E Platform
 area F Field
 area G Shore
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind l block suitcase
 kind j block lantern
 kind 6 block hedge
 kind m block pine tree
-kind 2 block rock
+kind 2 block small rock
 kind u sit log
 grid Snow_Train 6 8
 F.. F.. F.. F.. G.. G.. G.. G2.
@@ -37077,12 +37077,12 @@ area D Frozen Pond
 area E Snowy Lawn
 area F Cafe
 kind h block hedge
-kind n sit bench
+kind n sit garden bench
 kind g sit seesaw
 kind f sit sledge
 kind q block reeds
 kind l sit long bench
-kind t block table
+kind t block small table
 kind c sit chair
 grid Winter_Park 6 8
 E.. E.. El4 E.. Ft. F.. Cf. C..
@@ -37132,10 +37132,10 @@ kind f block fence
 kind c sit chair
 kind o block bookcase
 kind q block bookshelf
-kind d block desk
+kind d block school desk
 kind m sit mat
 kind u block serving counter
-kind t block table
+kind t block small table
 grid School 6 8
 E.. E.. E.. E.. E.. D.. D.. D..
 Em. E.. E.. E.. Em. D.. Dc. Dd.
@@ -37197,7 +37197,7 @@ kind w block corner counter
 kind s block shelf
 kind u sit corner sofa
 kind a sit armchair
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind 9 block candle
 grid Cabin 8 8
@@ -37738,7 +37738,7 @@ kind o block bookcase
 kind b sit bed
 kind z sit bathtub
 kind k block kitchen worktop
-kind t block table
+kind t block small table
 kind c sit chair
 kind f sit corner sofa
 kind e sit armchair
@@ -37811,12 +37811,12 @@ area E Platform
 area F Shore
 area G Field
 kind i block control desk
-kind c sit seat
-kind t block table
+kind c sit train seat
+kind t block small table
 kind x sit bunk berth
 kind j block lantern
 kind l block suitcase
-kind 2 block rock
+kind 2 block small rock
 kind 0 sit fallen tree
 kind 7 sit hay bale
 kind 4 block snow bank
@@ -37956,9 +37956,9 @@ area E Library
 area F Gym
 kind x block pine tree
 kind b sit long bench
-kind t block table
+kind t block small table
 kind c sit chair
-kind d block desk
+kind d block school desk
 kind o block bookcase
 kind m sit mat
 grid School 8 8
@@ -38029,7 +38029,7 @@ kind l block lantern
 kind z sit long rug
 kind x block fir tree
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 kind o block stove
 kind j block kitchen worktop
 kind s block shelf
@@ -38251,7 +38251,7 @@ kind i block hedge
 kind 7 block pine tree
 kind g sit sleigh
 kind l block lantern
-kind r sit rug
+kind r sit round rug
 kind e block postbox
 kind o block bread oven
 kind z block pastry case
@@ -38320,7 +38320,7 @@ kind v block toy counter
 kind u block clock
 kind f block fir tree
 kind k sit long bench
-kind r sit rug
+kind r sit round rug
 kind z block praline counter
 kind h sit chair
 grid Winter_Town 8 8
@@ -38523,7 +38523,7 @@ kind 3 block big rock
 kind f block fireplace
 kind d block pine tree
 kind l block lantern
-kind a block table
+kind a block small table
 kind t sit stool
 kind i block ice hole
 kind n block snow pile
@@ -38595,7 +38595,7 @@ kind Y block reading lamp
 kind a sit car
 kind n block corner counter
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 grid Grandma's_House 8 8
 Fn5 F.. F.. E.. E.. Cz2 C.. ---
 Fn5 Fn5 F.. E.. Ea4 Cz2 C.. C..
@@ -38661,14 +38661,14 @@ area E Platform
 area F Field
 area G Shore
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind y sit seat pair table
 kind x sit bunk berth
 kind 9 block barrier
 kind 8 block clock
 kind 6 block hedge
 kind m block pine tree
-kind 2 block rock
+kind 2 block small rock
 grid Snow_Train 8 8
 --- F.. F.. F.. G.. G2. --- ---
 Fm. F.. F.. F.. G2. G.. G.. ---
@@ -38729,7 +38729,7 @@ area D Playground
 area E Snowy Lawn
 area F Frozen Pond
 kind h block hedge
-kind t block table
+kind t block small table
 kind c sit chair
 kind f sit sledge
 kind s sit slide
@@ -38794,7 +38794,7 @@ kind w block piano
 kind v block volleyball net
 kind m sit mat
 kind k block blackboard
-kind t block table
+kind t block small table
 kind c sit chair
 kind q block bookshelf
 kind o block bookcase
@@ -38868,7 +38868,7 @@ kind 6 block pine tree
 kind z sit long rug
 kind k block barrel
 kind u sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind o block stove
 kind j block kitchen worktop
@@ -39081,7 +39081,7 @@ area F Canteen
 kind x block pine tree
 kind w block piano
 kind e block fir tree
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind q block bookshelf
 kind m sit mat
@@ -39153,7 +39153,7 @@ area G Snowy Park
 kind k sit long bench
 kind s block stall
 kind z block praline counter
-kind r sit rug
+kind r sit round rug
 kind v block toy counter
 kind g block floor lamp
 kind u block clock
@@ -39227,13 +39227,13 @@ area G Department Store
 kind y block hedge
 kind g block pine tree
 kind l block lantern
-kind d block table
+kind d block small table
 kind i sit chair
 kind 4 block barrier
 kind 6 block floor lamp
 kind p sit bus
 kind s sit sledge
-kind b sit bench
+kind b sit garden bench
 kind h block service counter
 kind c block sack
 grid Winter_City 8 8
@@ -39302,7 +39302,7 @@ kind p block ski rack
 kind c block crate
 kind m block ski lift
 kind l block lantern
-kind e block table
+kind e block small table
 kind j block pine tree
 grid Ski_Slope 8 8
 --- --- C.. G.. G.. G.. G.. G..
@@ -39368,7 +39368,7 @@ area G Warming Hut
 kind r block log pile
 kind d block pine tree
 kind i block ice hole
-kind b sit bench
+kind b sit garden bench
 kind 3 block big rock
 kind z sit boat
 kind c block crate
@@ -39431,7 +39431,7 @@ area E Bathroom
 area F Living Room
 area G Garage
 kind i sit long bench
-kind r sit rug
+kind r sit round rug
 kind x block clothes rack
 kind k block kitchen worktop
 kind c sit chair
@@ -39508,12 +39508,12 @@ area G Shore
 kind i block control desk
 kind r block dining table
 kind x sit bunk berth
-kind c sit seat
+kind c sit train seat
 kind j block lantern
 kind a block trunk stack
 kind m block pine tree
 kind 4 block snow bank
-kind 2 block rock
+kind 2 block small rock
 kind o block snow pile
 grid Snow_Train 8 8
 F.. F.. F.. F.. G2. G.. G.. G..
@@ -39579,9 +39579,9 @@ kind a block fence
 kind f sit sledge
 kind b block pine tree
 kind e block ice hole
-kind t block table
+kind t block small table
 kind c sit chair
-kind n sit bench
+kind n sit garden bench
 kind g sit seesaw
 kind w sit swing
 kind z sit plank bridge
@@ -39714,9 +39714,9 @@ kind z sit long rug
 kind j block kitchen worktop
 kind s block shelf
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 kind x block fir tree
-kind i sit sofa
+kind i sit two-seat sofa
 grid Cabin 8 8
 A.. A.. A.. An. Bc. B.. B.. B..
 G.. G.. G.. G.. Gi4 E.. Eb3 Eb3
@@ -40004,7 +40004,7 @@ kind s block stall
 kind u block clock
 kind w block hedge
 kind v block toy counter
-kind t block table
+kind t block small table
 kind o sit stool
 grid Winter_Town 8 8
 D.. Df. B.. E.. E.. E.. E.. Ek3
@@ -40141,8 +40141,8 @@ area G Sun Terrace
 kind j block pine tree
 kind n block snow pile
 kind m block ski lift
-kind 0 block rock
-kind e block table
+kind 0 block small rock
+kind e block small table
 kind a sit armchair
 kind u block long table
 kind p block ski rack
@@ -40209,9 +40209,9 @@ kind c block crate
 kind 0 sit canoe
 kind w block fence
 kind l block lantern
-kind b sit bench
+kind b sit garden bench
 kind 3 block big rock
-kind 2 block rock
+kind 2 block small rock
 kind n block snow pile
 kind f block fireplace
 kind i block ice hole
@@ -40280,10 +40280,10 @@ kind Z block floor lamp
 kind w block wardrobe
 kind a sit car
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 kind z sit bathtub
 kind g sit long sofa
-kind t block table
+kind t block small table
 kind k block kitchen worktop
 kind p block plant
 grid Grandma's_House 8 8
@@ -40351,7 +40351,7 @@ area F Field
 area G Pine Wood
 kind i block control desk
 kind x sit bunk berth
-kind c sit seat
+kind c sit train seat
 kind 9 block barrier
 kind v block sack
 kind 7 sit hay bale
@@ -40425,7 +40425,7 @@ kind y block corner cafe counter
 kind q block reeds
 kind f sit sledge
 kind 0 sit park bench
-kind n sit bench
+kind n sit garden bench
 kind z sit plank bridge
 grid Winter_Park 8 8
 D.. D.. C.. C.. F.. F.. F.. F..
@@ -40486,7 +40486,7 @@ area F Library
 kind y block snow pile
 kind h block hedge
 kind w block piano
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind u block serving counter
 kind m sit mat
@@ -40563,7 +40563,7 @@ kind a sit armchair
 kind x block fir tree
 kind e block crate
 kind j block kitchen worktop
-kind t block table
+kind t block small table
 kind c sit chair
 kind b sit bed
 kind 9 block candle
@@ -40636,7 +40636,7 @@ kind w block workbench
 kind o sit corner bench
 kind 2 block postbox
 kind f block fireplace
-kind e sit sofa
+kind e sit two-seat sofa
 kind a sit armchair
 kind 6 block wrapping table
 kind k block sack
@@ -40934,7 +40934,7 @@ kind n block snow pile
 kind k block snow bank
 kind p sit bus
 kind h block service counter
-kind d block table
+kind d block small table
 kind i sit chair
 kind f block fir tree
 grid Winter_City 8 8
@@ -41006,7 +41006,7 @@ kind h block barrier
 kind n block snow pile
 kind q sit long bench
 kind l block lantern
-kind e block table
+kind e block small table
 kind i sit chair
 kind m block ski lift
 kind p block ski rack
@@ -41074,7 +41074,7 @@ kind l block lantern
 kind f block fireplace
 kind d block pine tree
 kind i block ice hole
-kind a block table
+kind a block small table
 kind t sit stool
 kind n block snow pile
 grid Frozen_Lake 8 8
@@ -41141,7 +41141,7 @@ area F Garage
 area G Bathroom
 kind i sit long bench
 kind p block plant
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 kind k block kitchen worktop
 kind b sit bed
@@ -41283,13 +41283,13 @@ area E Frozen Pond
 area F Cafe
 area G Frozen Stream
 kind 0 sit park bench
-kind n sit bench
+kind n sit garden bench
 kind h block hedge
 kind f sit sledge
 kind u sit toboggan
 kind w sit swing
 kind q block reeds
-kind k block counter
+kind k block sales counter
 kind z sit plank bridge
 grid Winter_Park 8 8
 Bn. B.. B.. A.. Gz. C.. C.. C..
@@ -41424,7 +41424,7 @@ kind h block bookcase
 kind e block crate
 kind f block fireplace
 kind 3 block piano
-kind i sit sofa
+kind i sit two-seat sofa
 kind a sit armchair
 kind b sit bed
 kind c sit chair
@@ -41492,8 +41492,8 @@ area G Store Room
 kind g sit sleigh
 kind 6 block wrapping table
 kind j block paint pot
-kind e sit sofa
-kind r sit rug
+kind e sit two-seat sofa
+kind r sit round rug
 kind w block workbench
 kind o sit corner bench
 kind 2 block postbox
@@ -41648,7 +41648,7 @@ kind e block postbox
 kind Z block floor lamp
 kind o block bread oven
 kind 9 block ice sculpture
-kind t block table
+kind t block small table
 kind l block lantern
 grid Village 8 8
 G.. Gl. Gl. D.. D.. Do. F.. F..
@@ -41717,7 +41717,7 @@ kind k sit long bench
 kind v block toy counter
 kind z block praline counter
 kind p sit long rug
-kind b sit bench
+kind b sit garden bench
 kind q block bookcase
 kind 3 block reception desk
 kind f block fir tree
@@ -41788,7 +41788,7 @@ kind x block clothes rack
 kind m block ice sculpture
 kind s sit sledge
 kind p sit bus
-kind d block table
+kind d block small table
 kind i sit chair
 grid Winter_City 8 8
 D.. Dy5 Dy5 C.. Cx4 Cx4 Gd. Gi.
@@ -41854,7 +41854,7 @@ area G Slope
 kind p block ski rack
 kind o sit stool
 kind j block pine tree
-kind e block table
+kind e block small table
 kind l block lantern
 kind i sit chair
 kind m block ski lift
@@ -41988,7 +41988,7 @@ kind a sit car
 kind k block kitchen worktop
 kind p block plant
 kind b sit bed
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 kind m block fireplace
 kind z sit bathtub
@@ -42056,13 +42056,13 @@ area F Field
 area G Shore
 kind i block control desk
 kind x sit bunk berth
-kind c sit seat
+kind c sit train seat
 kind y sit seat pair table
 kind j block lantern
 kind n sit mail sacks
 kind v block sack
 kind 7 sit hay bale
-kind 2 block rock
+kind 2 block small rock
 kind 4 block snow bank
 grid Snow_Train 8 8
 F.. F.. F.. F.. G.. G.. G.. G2.
@@ -42130,7 +42130,7 @@ kind o block long table
 kind c sit chair
 kind l sit long bench
 kind s sit slide
-kind n sit bench
+kind n sit garden bench
 kind z sit plank bridge
 grid Winter_Park 8 8
 D.. D.. C.. C.. E.. E.. E.. E..
@@ -42265,7 +42265,7 @@ kind c sit chair
 kind z sit long rug
 kind j block kitchen worktop
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 kind k block barrel
 kind 3 block piano
 grid Cabin 8 8
@@ -42490,7 +42490,7 @@ kind 6 sit corner bench
 kind x block fir tree
 kind 9 block ice sculpture
 kind o block bread oven
-kind r sit rug
+kind r sit round rug
 kind e block postbox
 kind y block stall
 grid Village 8 8
@@ -42556,10 +42556,10 @@ area E Town Hall
 area F Chocolate Shop
 area G Christmas Market
 kind k sit long bench
-kind r sit rug
+kind r sit round rug
 kind u block clock
 kind 1 block fence
-kind b sit bench
+kind b sit garden bench
 kind v block toy counter
 kind z block praline counter
 kind s block stall
@@ -42688,7 +42688,7 @@ area D Slope
 area E Sun Terrace
 area F Rental Hut
 area G Summit
-kind e block table
+kind e block small table
 kind j block pine tree
 kind m block ski lift
 kind p block ski rack
@@ -42758,16 +42758,16 @@ area F Boat House
 area G Jetty
 kind i block ice hole
 kind k sit toboggan
-kind 2 block rock
+kind 2 block small rock
 kind f block fireplace
-kind u sit rug
-kind a block table
+kind u sit round rug
+kind a block small table
 kind t sit stool
 kind g sit log
 kind 0 sit canoe
 kind z sit boat
 kind c block crate
-kind b sit bench
+kind b sit garden bench
 grid Frozen_Lake 8 8
 Cf. C.. C.. C.. Cu. C.. Cu. C..
 E.. Eg. Eg. A.. C.. C.. Fz3 Fz3
@@ -42835,7 +42835,7 @@ kind g sit long sofa
 kind e sit armchair
 kind a sit car
 kind z sit bathtub
-kind r sit rug
+kind r sit round rug
 kind k block kitchen worktop
 kind s block shelf
 grid Grandma's_House 8 8
@@ -42909,7 +42909,7 @@ kind 9 block barrier
 kind v block sack
 kind 7 sit hay bale
 kind 6 block hedge
-kind 2 block rock
+kind 2 block small rock
 kind 4 block snow bank
 grid Snow_Train 8 8
 F7. F.. F64 F64 G.. G.. G2. G..
@@ -42975,7 +42975,7 @@ area F Snowy Lawn
 area G Frozen Stream
 kind a block fence
 kind g sit seesaw
-kind t block table
+kind t block small table
 kind c sit chair
 kind q block reeds
 kind f sit sledge
@@ -43036,10 +43036,10 @@ area E Classroom
 area F Gym
 kind i block bin
 kind b sit long bench
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block bookcase
-kind d block desk
+kind d block school desk
 kind v block volleyball net
 kind m sit mat
 grid School 8 8
@@ -43110,7 +43110,7 @@ kind m block hedge
 kind c sit chair
 kind z sit long rug
 kind f block fireplace
-kind r sit rug
+kind r sit round rug
 kind k block barrel
 kind b sit bed
 kind o block stove
@@ -43327,9 +43327,9 @@ area F Square
 area G Market
 kind p block fence
 kind 7 block pine tree
-kind u block counter
+kind u block sales counter
 kind 9 block ice sculpture
-kind r sit rug
+kind r sit round rug
 kind 1 block piano
 kind e block postbox
 kind 6 sit corner bench
@@ -43398,7 +43398,7 @@ kind u block clock
 kind k sit long bench
 kind i sit sledge
 kind 3 block reception desk
-kind r sit rug
+kind r sit round rug
 kind v block toy counter
 kind s block stall
 kind z block praline counter
@@ -43468,7 +43468,7 @@ area G Station Hall
 kind q sit long bench
 kind g block pine tree
 kind x block clothes rack
-kind d block table
+kind d block small table
 kind i sit chair
 kind f block fir tree
 kind k block snow bank
@@ -43543,7 +43543,7 @@ kind c block crate
 kind j block pine tree
 kind k sit fallen tree
 kind l block lantern
-kind r sit rug
+kind r sit round rug
 kind n block snow pile
 grid Ski_Slope 8 8
 D.. D.. Dj. Dk3 E.. El. Cp2 Cc.
@@ -43606,7 +43606,7 @@ kind c block crate
 kind l block lantern
 kind f block fireplace
 kind 6 block long table
-kind u sit rug
+kind u sit round rug
 kind i block ice hole
 kind p block snow bank
 kind 3 block big rock
@@ -43677,7 +43677,7 @@ kind i sit long bench
 kind u sit long rug
 kind a sit car
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind c sit chair
 kind n block corner counter
@@ -43748,11 +43748,11 @@ area F Shore
 area G Pine Wood
 kind i block control desk
 kind x sit bunk berth
-kind c sit seat
-kind t block table
+kind c sit train seat
+kind t block small table
 kind j block lantern
 kind n sit mail sacks
-kind 2 block rock
+kind 2 block small rock
 kind m block pine tree
 kind 3 block big rock
 grid Snow_Train 8 8
@@ -43874,15 +43874,15 @@ area C Canteen
 area D Library
 area E Gym
 area F Classroom
-kind n sit bench
-kind t block table
+kind n sit garden bench
+kind t block small table
 kind c sit chair
 kind u block serving counter
 kind o block bookcase
 kind v block volleyball net
 kind s block ball basket
 kind k block blackboard
-kind d block desk
+kind d block school desk
 grid School 8 8
 E.. Es. E.. E.. E.. D.. D.. D..
 E.. Ev3 Ev3 Ev3 E.. D.. D.. D..
@@ -43951,7 +43951,7 @@ kind m block hedge
 kind c sit chair
 kind h block bookcase
 kind q sit long sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind y block wardrobe
 kind e block crate
@@ -44026,7 +44026,7 @@ kind j block paint pot
 kind 4 block drying rack
 kind 6 block wrapping table
 kind k block sack
-kind r sit rug
+kind r sit round rug
 kind y block ladder
 kind w block workbench
 kind 3 block work table
@@ -44172,7 +44172,7 @@ kind j sit sledge
 kind o block bread oven
 kind e block postbox
 kind k block bar counter
-kind t block table
+kind t block small table
 kind y block stall
 kind n block snow pile
 grid Village 8 8
@@ -44317,7 +44317,7 @@ area G Skating Rink
 kind e sit sleigh
 kind g block pine tree
 kind y block hedge
-kind b sit bench
+kind b sit garden bench
 kind w block coffee bar
 kind x block clothes rack
 kind a sit armchair
@@ -44397,9 +44397,9 @@ kind p block ski rack
 kind k sit fallen tree
 kind s sit sledge
 kind m block ski lift
-kind b sit bench
+kind b sit garden bench
 kind 1 block big rock
-kind 0 block rock
+kind 0 block small rock
 kind j block pine tree
 kind g sit log
 kind i sit chair
@@ -44551,8 +44551,8 @@ kind p block plant
 kind b sit bed
 kind a sit car
 kind g sit long sofa
-kind r sit rug
-kind t block table
+kind r sit round rug
+kind t block small table
 kind z sit bathtub
 grid Grandma's_House 9 9
 A.. A.. F.. Fg4 Fg4 Fg4 B.. D.. D..
@@ -44627,7 +44627,7 @@ area E Platform
 area F Pine Wood
 area G Field
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind l block suitcase
 kind r block dining table
 kind 9 block barrier
@@ -44703,8 +44703,8 @@ area D Sledge Hill
 area E Playground
 area F Frozen Pond
 area G Frozen Stream
-kind n sit bench
-kind t block table
+kind n sit garden bench
+kind t block small table
 kind c sit chair
 kind h block hedge
 kind f sit sledge
@@ -44771,9 +44771,9 @@ area E Library
 area F Gym
 kind y block snow pile
 kind z sit sledge
-kind t block table
+kind t block small table
 kind c sit chair
-kind d block desk
+kind d block school desk
 kind l block long table
 kind q block bookshelf
 kind m sit mat
@@ -44851,7 +44851,7 @@ kind g sit sleigh
 kind v sit long bench
 kind 2 block clothes rack
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 kind c sit chair
 kind s block shelf
 kind o block stove
@@ -44932,7 +44932,7 @@ area G Break Room
 kind g sit sleigh
 kind k block sack
 kind 6 block wrapping table
-kind t block table
+kind t block small table
 kind u sit stool
 kind w block workbench
 kind 3 block work table
@@ -44942,7 +44942,7 @@ kind 2 block postbox
 kind 5 sit mail sacks
 kind h block bookcase
 kind i sit corner sofa
-kind r sit rug
+kind r sit round rug
 grid Workshop 9 9
 Ak. A.. A.. A.. A.. A.. A.. A.. A..
 A.. A.. Ag1 Ag1 A.. A.. A.. A.. Ak.
@@ -45092,7 +45092,7 @@ area F Square
 area G Ice Rink
 kind g sit sleigh
 kind j sit sledge
-kind u block counter
+kind u block sales counter
 kind c sit chair
 kind y block stall
 kind w sit long bench
@@ -45169,7 +45169,7 @@ area E Carol Hall
 area F Town Hall
 area G Clock Square
 kind z block praline counter
-kind b sit bench
+kind b sit garden bench
 kind v block toy counter
 kind q block bookcase
 kind a block sack
@@ -45322,11 +45322,11 @@ area F Ski Lift
 area G Pine Forest
 kind j block pine tree
 kind p block ski rack
-kind e block table
+kind e block small table
 kind i sit chair
 kind q sit long bench
 kind 1 block big rock
-kind b sit bench
+kind b sit garden bench
 kind m block ski lift
 kind l block lantern
 kind n block snow pile
@@ -45479,7 +45479,7 @@ kind e sit armchair
 kind 2 block fir tree
 kind a sit car
 kind k block kitchen worktop
-kind t block table
+kind t block small table
 kind c sit chair
 kind b sit bed
 grid Grandma's_House 9 9
@@ -45634,7 +45634,7 @@ area G Frozen Stream
 kind b block pine tree
 kind w sit swing
 kind 0 sit park bench
-kind n sit bench
+kind n sit garden bench
 kind o block long table
 kind c sit chair
 kind e block ice hole
@@ -45779,8 +45779,8 @@ kind p block fence
 kind e block crate
 kind q sit long sofa
 kind a sit armchair
-kind i sit sofa
-kind r sit rug
+kind i sit two-seat sofa
+kind r sit round rug
 kind b sit bed
 kind o block stove
 kind d block long table
@@ -46013,13 +46013,13 @@ area G Post Office
 kind 4 sit wagon
 kind n block snow pile
 kind o block bread oven
-kind u block counter
+kind u block sales counter
 kind 8 block snow bank
 kind i block hedge
 kind x block fir tree
 kind a sit armchair
 kind 1 block piano
-kind r sit rug
+kind r sit round rug
 kind y block stall
 kind h block long table
 kind e block postbox
@@ -46093,7 +46093,7 @@ area G Christmas Market
 kind u block clock
 kind x sit sleigh
 kind z block praline counter
-kind b sit bench
+kind b sit garden bench
 kind n block snow pile
 kind v block toy counter
 kind g block floor lamp
@@ -46247,7 +46247,7 @@ kind j block pine tree
 kind m block ski lift
 kind h block barrier
 kind n block snow pile
-kind e block table
+kind e block small table
 kind p block ski rack
 kind l block lantern
 kind 1 block big rock
@@ -46315,7 +46315,7 @@ area E Shore
 area F Island
 area G Warming Hut
 kind v sit corner bench
-kind a block table
+kind a block small table
 kind t sit stool
 kind z sit boat
 kind i block ice hole
@@ -46392,12 +46392,12 @@ kind 4 block snow pile
 kind q block bookshelf
 kind a sit car
 kind k block kitchen worktop
-kind t block table
+kind t block small table
 kind c sit chair
 kind z sit bathtub
 kind b sit bed
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 kind m block fireplace
 grid Grandma's_House 9 9
 Dt. Dk3 Dk3 D.. F.. Fb5 Fb5 E.. Ez4
@@ -46470,7 +46470,7 @@ area F Field
 area G Shore
 kind i block control desk
 kind g block long table
-kind c sit seat
+kind c sit train seat
 kind v block sack
 kind j block lantern
 kind n sit mail sacks
@@ -46548,7 +46548,7 @@ area G Frozen Stream
 kind h block hedge
 kind b block pine tree
 kind g sit seesaw
-kind n sit bench
+kind n sit garden bench
 kind q block reeds
 kind 0 sit park bench
 kind f sit sledge
@@ -46617,7 +46617,7 @@ kind h block hedge
 kind z sit sledge
 kind i block bin
 kind o block bookcase
-kind t block table
+kind t block small table
 kind c sit chair
 kind m sit mat
 kind b sit long bench
@@ -46697,7 +46697,7 @@ kind 0 block log pile
 kind g sit sleigh
 kind l block lantern
 kind h block bookcase
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind y block wardrobe
 kind c sit chair
@@ -46940,13 +46940,13 @@ kind 4 sit wagon
 kind l block lantern
 kind j sit sledge
 kind g sit sleigh
-kind m sit bench
+kind m sit garden bench
 kind y block stall
 kind e block postbox
 kind 5 block service counter
 kind o block bread oven
 kind h block long table
-kind r sit rug
+kind r sit round rug
 kind 8 block snow bank
 grid Village 9 9
 C.. Cy. C.. Eo. E.. E.. G85 G.. G..
@@ -47017,14 +47017,14 @@ area E Clock Square
 area F Toy Shop
 area G Town Hall
 kind k sit long bench
-kind r sit rug
+kind r sit round rug
 kind z block praline counter
 kind e block shelf
 kind s block stall
 kind m block long table
 kind u block clock
 kind v block toy counter
-kind t block table
+kind t block small table
 kind o sit stool
 grid Winter_Town 9 9
 A.. A.. A.. Ak1 A.. A.. Ar. A.. Dk4
@@ -47100,7 +47100,7 @@ kind k block snow bank
 kind p sit bus
 kind f block fir tree
 kind n block snow pile
-kind d block table
+kind d block small table
 kind i sit chair
 kind x block clothes rack
 kind a sit armchair
@@ -47171,13 +47171,13 @@ area F Slope
 area G Ski Lift
 kind j block pine tree
 kind p block ski rack
-kind e block table
+kind e block small table
 kind i sit chair
 kind 2 block reading lamp
 kind w block service counter
 kind o sit stool
 kind f block fireplace
-kind b sit bench
+kind b sit garden bench
 kind s sit sledge
 kind m block ski lift
 grid Ski_Slope 9 9
@@ -47322,7 +47322,7 @@ area F Bedroom
 area G Living Room
 kind 3 block pine tree
 kind c sit chair
-kind r sit rug
+kind r sit round rug
 kind z sit bathtub
 kind a sit car
 kind k block kitchen worktop
@@ -47547,12 +47547,12 @@ area F Classroom
 kind h block hedge
 kind z sit sledge
 kind w block piano
-kind t block table
+kind t block small table
 kind c sit chair
 kind v block volleyball net
 kind s block ball basket
 kind o block bookcase
-kind d block desk
+kind d block school desk
 grid School 9 9
 E.. E.. Eo5 Bc. F.. F.. F.. A.. A..
 E.. E.. Eo5 Bt. F.. F.. F.. A.. A..
@@ -47622,7 +47622,7 @@ area E Parlour
 area F Bedroom
 kind n block snow pile
 kind 7 sit sledge
-kind r sit rug
+kind r sit round rug
 kind j block kitchen worktop
 kind x block fir tree
 kind a sit armchair
@@ -47860,11 +47860,11 @@ area D Carol Hall
 area E Clock Square
 area F Christmas Market
 kind i sit sledge
-kind b sit bench
+kind b sit garden bench
 kind v block toy counter
 kind g block floor lamp
 kind 3 block reception desk
-kind r sit rug
+kind r sit round rug
 kind k sit long bench
 kind u block clock
 kind s block stall
@@ -47924,7 +47924,7 @@ kind j sit toboggan
 kind f block fir tree
 kind x block clothes rack
 kind a sit armchair
-kind d block table
+kind d block small table
 kind i sit chair
 grid Winter_City 7 7
 Df. D.. D.. C.. C.. C.. C..
@@ -47980,7 +47980,7 @@ kind m block ski lift
 kind u block long table
 kind v sit long rug
 kind f block fireplace
-kind r sit rug
+kind r sit round rug
 kind s sit sledge
 kind p block ski rack
 kind j block pine tree
@@ -48088,7 +48088,7 @@ area E Kitchen
 area F Garage
 kind p block plant
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 kind z sit bathtub
 kind b sit bed
 kind n block corner counter
@@ -48208,7 +48208,7 @@ kind p block lantern
 kind h block hedge
 kind w sit swing
 kind e block ice hole
-kind t block table
+kind t block small table
 kind c sit chair
 kind f sit sledge
 kind z sit plank bridge
@@ -48259,7 +48259,7 @@ area E Gym
 area F Canteen
 kind z sit sledge
 kind c sit chair
-kind d block desk
+kind d block school desk
 kind q block bookshelf
 kind v block volleyball net
 kind s block ball basket
@@ -48326,8 +48326,8 @@ kind s block shelf
 kind e block crate
 kind b sit bed
 kind x block fir tree
-kind i sit sofa
-kind r sit rug
+kind i sit two-seat sofa
+kind r sit round rug
 grid Cabin 7 7
 Fr. F.. F.. F.. E.. E.. E..
 Fi2 F.. F.. F.. E.. E.. Eb1
@@ -48507,7 +48507,7 @@ kind j sit sledge
 kind 9 block ice sculpture
 kind e block postbox
 kind o block bread oven
-kind t block table
+kind t block small table
 kind y block stall
 grid Village 7 7
 Fy. Fy. F.. C.. Ce. E.. Et.
@@ -48684,7 +48684,7 @@ kind j block pine tree
 kind p block ski rack
 kind l block lantern
 kind m block ski lift
-kind b sit bench
+kind b sit garden bench
 kind s sit sledge
 grid Ski_Slope 7 7
 F.. F.. C.. C.. C.. C.. E..
@@ -48729,7 +48729,7 @@ area C Island
 area D Boat House
 area E Shore
 area F Open Ice
-kind a block table
+kind a block small table
 kind t sit stool
 kind f block fireplace
 kind 3 block big rock
@@ -48791,7 +48791,7 @@ kind 8 sit sledge
 kind p block plant
 kind z sit bathtub
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind 2 block fir tree
 kind b sit bed
 kind a sit car
@@ -48964,7 +48964,7 @@ kind o block bookcase
 kind u block serving counter
 kind m sit mat
 kind s block ball basket
-kind t block table
+kind t block small table
 kind c sit chair
 kind k block blackboard
 grid School 7 7
@@ -49024,11 +49024,11 @@ area F Pantry
 kind l block lantern
 kind 2 block clothes rack
 kind a sit armchair
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind 9 block candle
 kind j block kitchen worktop
-kind t block table
+kind t block small table
 kind c sit chair
 kind k block barrel
 grid Cabin 7 7
@@ -49087,7 +49087,7 @@ kind 6 block wrapping table
 kind w block workbench
 kind o sit corner bench
 kind j block paint pot
-kind r sit rug
+kind r sit round rug
 kind 2 block postbox
 grid Workshop 7 7
 C.. C.. C.. A.. A.. E.. E..
@@ -49203,7 +49203,7 @@ area F Market
 kind i block hedge
 kind j sit sledge
 kind 6 sit corner bench
-kind r sit rug
+kind r sit round rug
 kind z block pastry case
 kind 9 block ice sculpture
 kind y block stall
@@ -49260,7 +49260,7 @@ area F Town Hall
 kind v block toy counter
 kind u block clock
 kind s block stall
-kind b sit bench
+kind b sit garden bench
 kind i sit sledge
 kind z block praline counter
 kind h sit chair
@@ -49317,7 +49317,7 @@ area E Skating Rink
 area F Station Hall
 kind e sit sleigh
 kind l block lantern
-kind b sit bench
+kind b sit garden bench
 kind w block coffee bar
 kind h block service counter
 kind k block snow bank
@@ -49372,7 +49372,7 @@ area E Pine Forest
 area F Slope
 kind q sit long bench
 kind p block ski rack
-kind e block table
+kind e block small table
 kind n block snow pile
 kind j block pine tree
 kind s sit sledge
@@ -49482,7 +49482,7 @@ kind z sit bathtub
 kind b sit bed
 kind a sit car
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 grid Grandma's_House 7 7
 Ff6 F.. F.. F.. F.. E.. Ea5
 Ff6 Ff6 F.. F.. F.. E.. Ea5
@@ -49545,7 +49545,7 @@ kind r block dining table
 kind j block lantern
 kind m block pine tree
 kind 4 block snow bank
-kind 2 block rock
+kind 2 block small rock
 kind 3 block big rock
 grid Snow_Train 7 7
 Dj. D.. D.. D.. D.. D.. Dj.
@@ -49602,7 +49602,7 @@ kind f sit sledge
 kind w sit swing
 kind o block long table
 kind c sit chair
-kind n sit bench
+kind n sit garden bench
 kind z sit plank bridge
 grid Winter_Park 7 7
 Dw. D.. D.. D.. B.. B.. Be.
@@ -49651,13 +49651,13 @@ area C Classroom
 area D Gym
 area E Library
 area F Canteen
-kind n sit bench
+kind n sit garden bench
 kind c sit chair
 kind k block blackboard
 kind v block volleyball net
 kind o block bookcase
 kind 0 block floor lamp
-kind t block table
+kind t block small table
 grid School 7 7
 An. F.. F.. B.. Eo3 Eo3 E..
 A.. Fc. F.. B.. E.. E.. E0.
@@ -49952,7 +49952,7 @@ area F Toy Shop
 kind q block bookcase
 kind h sit chair
 kind z block praline counter
-kind b sit bench
+kind b sit garden bench
 kind s block stall
 kind l block lantern
 kind u block clock
@@ -50011,7 +50011,7 @@ area E Station Hall
 area F Skating Rink
 kind y block hedge
 kind w block coffee bar
-kind b sit bench
+kind b sit garden bench
 kind h block service counter
 kind u block mannequin
 kind j sit toboggan
@@ -50070,10 +50070,10 @@ area E Rental Hut
 area F Slope
 kind i sit chair
 kind j block pine tree
-kind e block table
+kind e block small table
 kind m block ski lift
 kind q sit long bench
-kind b sit bench
+kind b sit garden bench
 kind p block ski rack
 kind s sit sledge
 grid Ski_Slope 7 7
@@ -50127,7 +50127,7 @@ area F Boat House
 kind i block ice hole
 kind q sit long bench
 kind l block lantern
-kind a block table
+kind a block small table
 kind t sit stool
 kind n block snow pile
 kind f block fireplace
@@ -50189,8 +50189,8 @@ kind z sit bathtub
 kind b sit bed
 kind c sit chair
 kind n block corner counter
-kind d sit sofa
-kind r sit rug
+kind d sit two-seat sofa
+kind r sit round rug
 kind a sit car
 grid Grandma's_House 8 8
 A.. D.. D.. B.. Fd6 F.. F.. F..
@@ -50258,7 +50258,7 @@ area E Platform
 area F Field
 area G Pine Wood
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind z block luggage rack
 kind x sit bunk berth
 kind j block lantern
@@ -50331,7 +50331,7 @@ area G Frozen Stream
 kind b block pine tree
 kind q block reeds
 kind g sit seesaw
-kind k block counter
+kind k block sales counter
 kind f sit sledge
 kind h block hedge
 kind l sit long bench
@@ -50396,7 +50396,7 @@ kind j block corner desk
 kind c sit chair
 kind m sit mat
 kind v block volleyball net
-kind t block table
+kind t block small table
 grid School 8 8
 A.. E.. E.. E.. B.. C.. Co3 C..
 A.. E.. E.. E.. B.. C.. Co3 C..
@@ -50468,13 +50468,13 @@ kind m block hedge
 kind v sit long bench
 kind o block stove
 kind j block kitchen worktop
-kind t block table
+kind t block small table
 kind u sit corner sofa
 kind a sit armchair
 kind x block fir tree
 kind e block crate
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 grid Cabin 8 8
 A.. A.. Ac. A.. B.. B.. Bm1 Bm1
 Gr. Gb5 Gb5 E.. E.. E.. E.. E..
@@ -50773,7 +50773,7 @@ kind k sit long bench
 kind v block toy counter
 kind z block praline counter
 kind 5 block chocolate fountain
-kind t block table
+kind t block small table
 grid Winter_Town 8 8
 Gh. Gt. G.. G.. D.. D.. Dh. D..
 G.. G.. G.. D.. D.. D.. D.. D..
@@ -50846,7 +50846,7 @@ kind n block snow pile
 kind x block clothes rack
 kind w block coffee bar
 kind p sit bus
-kind b sit bench
+kind b sit garden bench
 kind 5 block trunk stack
 kind r block crate
 grid Winter_City 8 8
@@ -50910,7 +50910,7 @@ kind j block pine tree
 kind m block ski lift
 kind h block barrier
 kind n block snow pile
-kind e block table
+kind e block small table
 kind i sit chair
 kind d block fence
 kind p block ski rack
@@ -50982,7 +50982,7 @@ kind d block pine tree
 kind 3 block big rock
 kind q sit long bench
 kind t sit stool
-kind a block table
+kind a block small table
 kind 0 sit canoe
 kind y block barrel
 kind w block fence
@@ -51191,7 +51191,7 @@ area F Playground
 area G Frozen Stream
 kind h block hedge
 kind e block ice hole
-kind t block table
+kind t block small table
 kind c sit chair
 kind b block pine tree
 kind f sit sledge
@@ -51252,7 +51252,7 @@ area E Classroom
 area F Gym
 kind h block hedge
 kind a block clothes rack
-kind t block table
+kind t block small table
 kind c sit chair
 kind q block bookshelf
 kind k block blackboard
@@ -51327,10 +51327,10 @@ kind g sit sleigh
 kind n block snow pile
 kind z sit long rug
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 kind 3 block piano
 kind f block fireplace
-kind i sit sofa
+kind i sit two-seat sofa
 kind a sit armchair
 kind j block kitchen worktop
 kind c sit chair
@@ -51624,7 +51624,7 @@ area G Christmas Market
 kind u block clock
 kind w block hedge
 kind i sit sledge
-kind r sit rug
+kind r sit round rug
 kind v block toy counter
 kind q block bookcase
 kind a block sack
@@ -51849,9 +51849,9 @@ kind i block ice hole
 kind k sit toboggan
 kind f block fireplace
 kind 6 block long table
-kind u sit rug
+kind u sit round rug
 kind q sit long bench
-kind a block table
+kind a block small table
 kind t sit stool
 grid Frozen_Lake 8 8
 B01 B.. B.. B.. F.. F.. Fu. F..
@@ -51917,7 +51917,7 @@ kind b sit bed
 kind Y block reading lamp
 kind z sit bathtub
 kind n block corner counter
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 kind m block fireplace
 grid Grandma's_House 8 8
@@ -51987,7 +51987,7 @@ area E Platform
 area F Pine Wood
 area G Shore
 kind i block control desk
-kind t block table
+kind t block small table
 kind x sit bunk berth
 kind y sit seat pair table
 kind j block lantern
@@ -51995,7 +51995,7 @@ kind n sit mail sacks
 kind m block pine tree
 kind 3 block big rock
 kind u sit log
-kind 2 block rock
+kind 2 block small rock
 kind 0 sit fallen tree
 grid Snow_Train 8 8
 F.. F34 Fm. F.. G.. G.. G.. G..
@@ -52060,7 +52060,7 @@ area F Snowy Lawn
 area G Frozen Stream
 kind p block lantern
 kind g sit seesaw
-kind k block counter
+kind k block sales counter
 kind f sit sledge
 kind e block ice hole
 kind 0 sit park bench
@@ -52198,11 +52198,11 @@ area G Pantry
 kind l block lantern
 kind c sit chair
 kind 2 block clothes rack
-kind i sit sofa
-kind r sit rug
+kind i sit two-seat sofa
+kind r sit round rug
 kind a sit armchair
 kind o block stove
-kind t block table
+kind t block small table
 kind b sit bed
 kind 9 block candle
 kind s block shelf
@@ -52275,7 +52275,7 @@ kind w block workbench
 kind o sit corner bench
 kind h block bookcase
 kind 6 block wrapping table
-kind r sit rug
+kind r sit round rug
 kind j block paint pot
 kind x block fir tree
 kind 2 block postbox
@@ -52422,10 +52422,10 @@ area F Market
 area G Ice Rink
 kind n block snow pile
 kind g sit sleigh
-kind u block counter
-kind m sit bench
+kind u block sales counter
+kind m sit garden bench
 kind e block postbox
-kind r sit rug
+kind r sit round rug
 kind f block fireplace
 kind y block stall
 kind 9 block ice sculpture
@@ -52497,7 +52497,7 @@ kind 3 block reception desk
 kind z block praline counter
 kind s block stall
 kind m block long table
-kind b sit bench
+kind b sit garden bench
 kind k sit long bench
 grid Winter_Town 8 8
 Bv2 B.. B.. B.. B.. B.. E.. E..
@@ -52569,7 +52569,7 @@ kind q sit long bench
 kind l block lantern
 kind j sit toboggan
 kind n block snow pile
-kind d block table
+kind d block small table
 kind o sit stool
 kind p sit bus
 kind f block fir tree
@@ -52640,14 +52640,14 @@ area F Sun Terrace
 area G Slope
 kind m block ski lift
 kind 1 block big rock
-kind 0 block rock
+kind 0 block small rock
 kind l block lantern
 kind j block pine tree
 kind f block fireplace
 kind t sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind p block ski rack
-kind e block table
+kind e block small table
 kind i sit chair
 kind s sit sledge
 grid Ski_Slope 8 8
@@ -52710,7 +52710,7 @@ area D Fishing Hut
 area E Shore
 area F Warming Hut
 area G Island
-kind b sit bench
+kind b sit garden bench
 kind v sit corner bench
 kind i block ice hole
 kind k sit toboggan
@@ -52786,10 +52786,10 @@ kind p block plant
 kind z sit bathtub
 kind a sit car
 kind k block kitchen worktop
-kind t block table
+kind t block small table
 kind c sit chair
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 kind g sit long sofa
 kind m block fireplace
 grid Grandma's_House 8 8
@@ -52859,7 +52859,7 @@ area E Platform
 area F Pine Wood
 area G Shore
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind x sit bunk berth
 kind l block suitcase
 kind 9 block barrier
@@ -52929,7 +52929,7 @@ area G Frozen Stream
 kind b block pine tree
 kind e block ice hole
 kind m block snow bank
-kind t block table
+kind t block small table
 kind c sit chair
 kind f sit sledge
 kind s sit slide
@@ -52990,7 +52990,7 @@ kind f block fence
 kind e block fir tree
 kind m sit mat
 kind p sit corner bench
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind q block bookshelf
 kind u block serving counter
@@ -53065,11 +53065,11 @@ kind 3 block piano
 kind f block fireplace
 kind o block stove
 kind 5 sit corner bench
-kind t block table
+kind t block small table
 kind c sit chair
 kind s block shelf
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 grid Cabin 8 8
 G.. Gb5 Gb5 D.. Df. D.. D33 D33
 G.. G.. G.. D.. D.. D.. D.. D..
@@ -53291,7 +53291,7 @@ kind z block pastry case
 kind e block postbox
 kind 5 block service counter
 kind l block lantern
-kind t block table
+kind t block small table
 grid Village 8 8
 B22 B22 B.. E.. E.. C43 C.. C..
 B.. B.. B.. E55 E55 C43 Cq. C..
@@ -53360,7 +53360,7 @@ kind o sit stool
 kind u block clock
 kind k sit long bench
 kind h sit chair
-kind r sit rug
+kind r sit round rug
 kind v block toy counter
 kind w block hedge
 kind 1 block fence
@@ -53450,7 +53450,7 @@ kind h block service counter
 kind a sit armchair
 kind u block mannequin
 kind y block hedge
-kind b sit bench
+kind b sit garden bench
 kind m block ice sculpture
 kind n block snow pile
 kind s sit sledge
@@ -53529,13 +53529,13 @@ kind p block ski rack
 kind o sit stool
 kind w block service counter
 kind q sit long bench
-kind e block table
+kind e block small table
 kind i sit chair
 kind j block pine tree
 kind s sit sledge
 kind d block fence
 kind 1 block big rock
-kind b sit bench
+kind b sit garden bench
 kind v sit long rug
 kind a sit armchair
 kind m block ski lift
@@ -53692,8 +53692,8 @@ kind z sit bathtub
 kind p block plant
 kind k block kitchen worktop
 kind s block shelf
-kind d sit sofa
-kind r sit rug
+kind d sit two-seat sofa
+kind r sit round rug
 kind 2 block fir tree
 kind l block long table
 kind a sit car
@@ -53778,14 +53778,14 @@ area F Platform
 area G Field
 area H Shore
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind z block luggage rack
 kind x sit bunk berth
 kind j block lantern
 kind 9 block barrier
 kind 6 block hedge
 kind o block snow pile
-kind 2 block rock
+kind 2 block small rock
 kind 4 block snow bank
 kind u sit log
 grid Snow_Train 10 10
@@ -53868,10 +53868,10 @@ kind f sit sledge
 kind h block hedge
 kind s sit slide
 kind w sit swing
-kind k block counter
+kind k block sales counter
 kind l sit long bench
 kind b block pine tree
-kind n sit bench
+kind n sit garden bench
 kind z sit plank bridge
 grid Winter_Park 10 10
 Be. B.. B.. B.. Bd. D.. Dw. D.. D.. D..
@@ -53948,7 +53948,7 @@ kind v block volleyball net
 kind s block ball basket
 kind p sit corner bench
 kind l block long table
-kind t block table
+kind t block small table
 kind q block bookshelf
 grid School 10 10
 F.. F.. B.. E.. E.. E.. E.. E.. Ay. A..
@@ -54032,7 +54032,7 @@ kind h block bookcase
 kind x block fir tree
 kind a sit armchair
 kind u sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind z sit long rug
 kind 9 block candle
@@ -54119,7 +54119,7 @@ kind 4 block drying rack
 kind w block workbench
 kind o sit corner bench
 kind 6 block wrapping table
-kind t block table
+kind t block small table
 kind u sit stool
 kind 2 block postbox
 kind b sit long bench
@@ -54289,11 +54289,11 @@ kind 4 sit wagon
 kind 0 block log pile
 kind y block stall
 kind l block lantern
-kind m sit bench
+kind m sit garden bench
 kind 6 sit corner bench
 kind e block postbox
 kind 5 block service counter
-kind u block counter
+kind u block sales counter
 kind 2 sit toboggan
 kind n block snow pile
 kind k block bar counter
@@ -54543,11 +54543,11 @@ area F Slope
 area G Rental Hut
 kind j block pine tree
 kind t sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind a sit armchair
 kind d block fence
 kind l block lantern
-kind e block table
+kind e block small table
 kind i sit chair
 kind m block ski lift
 kind q sit long bench
@@ -54708,8 +54708,8 @@ kind o block bookcase
 kind a sit car
 kind b sit bed
 kind g sit long sofa
-kind r sit rug
-kind t block table
+kind r sit round rug
+kind t block small table
 kind z sit bathtub
 kind n block corner counter
 grid Grandma's_House 10 10
@@ -54791,7 +54791,7 @@ area F Platform
 area G Pine Wood
 area H Field
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind y sit seat pair table
 kind r block dining table
 kind l block suitcase
@@ -55128,7 +55128,7 @@ kind n block snow pile
 kind 2 block postbox
 kind c sit chair
 kind z block pool table
-kind r sit rug
+kind r sit round rug
 kind 6 block wrapping table
 kind b sit long bench
 kind w block workbench
@@ -55306,10 +55306,10 @@ kind 7 block pine tree
 kind 0 block log pile
 kind f block fireplace
 kind h block long table
-kind t block table
+kind t block small table
 kind 6 sit corner bench
 kind x block fir tree
-kind m sit bench
+kind m sit garden bench
 kind e block postbox
 kind 2 sit toboggan
 kind n block snow pile
@@ -55558,9 +55558,9 @@ kind 2 block reading lamp
 kind x block clothes rack
 kind m block ski lift
 kind j block pine tree
-kind e block table
+kind e block small table
 kind t sit corner sofa
-kind r sit rug
+kind r sit round rug
 grid Ski_Slope 10 10
 D.. Dx5 D.. D2. G.. G.. G.. G.. G.. G..
 D.. Dx5 Dp4 G.. Gr. Gt7 Gt7 G.. Ge. G..
@@ -55719,11 +55719,11 @@ kind l block long table
 kind m block fireplace
 kind a sit car
 kind n block corner counter
-kind t block table
+kind t block small table
 kind c sit chair
 kind z sit bathtub
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 grid Grandma's_House 10 10
 D.. D.. B.. C.. C.. C.. C.. C.. A4. A..
 Da5 D.. Bu2 C.. C.. C.. C.. Cl4 A3. A..
@@ -55801,7 +55801,7 @@ area G Field
 area H Pine Wood
 kind i block control desk
 kind g block long table
-kind c sit seat
+kind c sit train seat
 kind z block luggage rack
 kind 9 block barrier
 kind a block trunk stack
@@ -55887,9 +55887,9 @@ area F Frozen Pond
 area G Frozen Stream
 kind p block lantern
 kind l sit long bench
-kind n sit bench
+kind n sit garden bench
 kind b block pine tree
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block long table
 kind f sit sledge
@@ -55971,7 +55971,7 @@ kind u block serving counter
 kind c sit chair
 kind q block bookshelf
 kind 0 block floor lamp
-kind d block desk
+kind d block school desk
 grid School 10 10
 A.. A.. A.. Ah2 Az. A.. A.. A.. Ax. A..
 A.. A.. Ah2 Ah2 A.. Ah1 Ah1 A.. A.. A..
@@ -56054,7 +56054,7 @@ kind 0 block log pile
 kind n block snow pile
 kind v sit long bench
 kind u sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind a sit armchair
 kind w block corner counter
 kind o block stove
@@ -56316,13 +56316,13 @@ kind o block bread oven
 kind Z block floor lamp
 kind e block postbox
 kind k block bar counter
-kind t block table
+kind t block small table
 kind a sit armchair
 kind 2 sit toboggan
 kind y block stall
 kind h block long table
 kind q block crate
-kind m sit bench
+kind m sit garden bench
 kind g sit sleigh
 grid Village 10 10
 G.. G.. G.. Gg7 C.. C.. C.. E25 E25 E..
@@ -56399,7 +56399,7 @@ area G Snowy Park
 kind z block praline counter
 kind k sit long bench
 kind v block toy counter
-kind t block table
+kind t block small table
 kind o sit stool
 kind a block sack
 kind q block bookcase
@@ -56476,14 +56476,14 @@ area G Coffee House
 kind q sit long bench
 kind g block pine tree
 kind y block hedge
-kind b sit bench
+kind b sit garden bench
 kind h block service counter
 kind 2 block suitcase
 kind s sit sledge
 kind j sit toboggan
 kind p sit bus
 kind f block fir tree
-kind d block table
+kind d block small table
 kind i sit chair
 kind o sit stool
 grid Winter_City 10 10
@@ -56561,7 +56561,7 @@ area G Sun Terrace
 kind p block ski rack
 kind o sit stool
 kind m block ski lift
-kind b sit bench
+kind b sit garden bench
 kind s sit sledge
 kind d block fence
 kind q sit long bench
@@ -56643,7 +56643,7 @@ kind 0 sit canoe
 kind y block barrel
 kind q sit long bench
 kind o block stove
-kind a block table
+kind a block small table
 kind t sit stool
 kind f block fireplace
 kind i block ice hole
@@ -56732,8 +56732,8 @@ kind c sit chair
 kind z sit bathtub
 kind k block kitchen worktop
 kind p block plant
-kind d sit sofa
-kind r sit rug
+kind d sit two-seat sofa
+kind r sit round rug
 kind l block long table
 grid Grandma's_House 10 10
 Ca3 Ca3 G.. G.. Gd7 Gd7 Gr. G.. G.. G..
@@ -56812,9 +56812,9 @@ area F Platform
 area G Shore
 area H Field
 kind i block control desk
-kind t block table
+kind t block small table
 kind y sit seat pair table
-kind c sit seat
+kind c sit train seat
 kind x sit bunk berth
 kind 9 block barrier
 kind a block trunk stack
@@ -56898,7 +56898,7 @@ area E Frozen Pond
 area F Sledge Hill
 area G Frozen Stream
 kind h block hedge
-kind n sit bench
+kind n sit garden bench
 kind y block corner cafe counter
 kind w sit swing
 kind g sit seesaw
@@ -56969,7 +56969,7 @@ area C Gym
 area D Canteen
 area E Classroom
 area F Library
-kind n sit bench
+kind n sit garden bench
 kind y block snow pile
 kind z sit sledge
 kind c sit chair
@@ -56980,7 +56980,7 @@ kind u block serving counter
 kind k block blackboard
 kind q block bookshelf
 kind o block bookcase
-kind d block desk
+kind d block school desk
 grid School 10 10
 C.. C.. C.. C.. B.. D.. D.. D.. Ay. A..
 Cs. C.. Cm. Cv1 B.. Dc. D.. Du2 An. A..
@@ -57060,7 +57060,7 @@ kind n block snow pile
 kind h block bookcase
 kind x block fir tree
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 kind y block wardrobe
 kind e block crate
 kind w block corner counter
@@ -57145,7 +57145,7 @@ area G Store Room
 kind 0 sit wagon
 kind k block sack
 kind 6 block wrapping table
-kind t block table
+kind t block small table
 kind u sit stool
 kind j block paint pot
 kind 4 block drying rack
@@ -57154,7 +57154,7 @@ kind 3 block work table
 kind 2 block postbox
 kind 1 block service counter
 kind i sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind m block wardrobe
 kind 7 block candle
 grid Workshop 10 10
@@ -57324,12 +57324,12 @@ area F Bakery
 area G Market
 kind g sit sleigh
 kind n block snow pile
-kind t block table
+kind t block small table
 kind e block postbox
 kind 5 block service counter
 kind 2 sit toboggan
 kind l block lantern
-kind u block counter
+kind u block sales counter
 kind c sit chair
 kind y block stall
 kind h block long table
@@ -57487,7 +57487,7 @@ area G Skating Rink
 kind e sit sleigh
 kind y block hedge
 kind l block lantern
-kind d block table
+kind d block small table
 kind i sit chair
 kind h block service counter
 kind a sit armchair
@@ -57579,7 +57579,7 @@ kind i sit chair
 kind f block fireplace
 kind v sit long rug
 kind u block long table
-kind e block table
+kind e block small table
 kind m block ski lift
 kind q sit long bench
 kind l block lantern
@@ -57652,7 +57652,7 @@ area F Shore
 area G Warming Hut
 kind 3 block big rock
 kind n block snow pile
-kind 2 block rock
+kind 2 block small rock
 kind g sit log
 kind z sit boat
 kind y block barrel
@@ -57743,9 +57743,9 @@ kind h block hedge
 kind 3 block pine tree
 kind u sit long rug
 kind a sit car
-kind d sit sofa
-kind r sit rug
-kind t block table
+kind d sit two-seat sofa
+kind r sit round rug
+kind t block small table
 kind l block long table
 kind k block kitchen worktop
 kind c sit chair
@@ -57829,8 +57829,8 @@ area H Pine Wood
 kind i block control desk
 kind y sit seat pair table
 kind x sit bunk berth
-kind c sit seat
-kind t block table
+kind c sit train seat
+kind t block small table
 kind 9 block barrier
 kind v block sack
 kind j block lantern
@@ -57908,7 +57908,7 @@ area E Snowy Lawn
 area F Playground
 area G Frozen Stream
 kind 0 sit park bench
-kind k block counter
+kind k block sales counter
 kind f sit sledge
 kind e block ice hole
 kind m block snow bank
@@ -57916,7 +57916,7 @@ kind h block hedge
 kind b block pine tree
 kind d block snow pile
 kind g sit seesaw
-kind n sit bench
+kind n sit garden bench
 kind z sit plank bridge
 grid Winter_Park 10 10
 F.. F.. G.. A.. D.. D.. D.. D.. D.. D..
@@ -57993,7 +57993,7 @@ kind j block corner desk
 kind c sit chair
 kind u block serving counter
 kind l block long table
-kind t block table
+kind t block small table
 kind m sit mat
 kind b sit long bench
 kind s block ball basket
@@ -58080,7 +58080,7 @@ kind z sit long rug
 kind u sit corner sofa
 kind a sit armchair
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 grid Cabin 10 10
 Ee. E.. C.. G.. Gh7 G.. Gr. Gb6 A.. A..
 E.. E.. C.. G.. Gh7 G.. G.. Gb6 A.. A..
@@ -58416,7 +58416,7 @@ kind h sit chair
 kind z block praline counter
 kind 4 block sweet jar shelf
 kind 5 block chocolate fountain
-kind t block table
+kind t block small table
 kind o sit stool
 kind 3 block reception desk
 kind v block toy counter
@@ -58581,7 +58581,7 @@ area F Pine Forest
 area G Ski Lift
 kind p block ski rack
 kind u block long table
-kind r sit rug
+kind r sit round rug
 kind n block snow pile
 kind l block lantern
 kind i sit chair
@@ -58589,7 +58589,7 @@ kind j block pine tree
 kind z block log pile
 kind m block ski lift
 kind h block barrier
-kind b sit bench
+kind b sit garden bench
 grid Ski_Slope 10 10
 F.. F.. F.. E.. E.. E.. E.. D.. D.. C..
 F.. Fz4 F.. E.. E.. El. E.. D.. Dl. Cn.
@@ -58658,7 +58658,7 @@ area F Open Ice
 area G Boat House
 kind f block fireplace
 kind c block crate
-kind b sit bench
+kind b sit garden bench
 kind l block lantern
 kind n block snow pile
 kind e sit sleigh
@@ -58741,13 +58741,13 @@ kind x block clothes rack
 kind a sit car
 kind k block kitchen worktop
 kind s block shelf
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 kind m block fireplace
 kind o block bookcase
 kind z sit bathtub
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 grid Grandma's_House 10 10
 A.. A.. A.. A.. A.. A.. A.. A.. A.. A8.
 A.. A.. Ah1 Ah1 A.. Ah2 Ah2 A4. A.. A..
@@ -58823,13 +58823,13 @@ area F Platform
 area G Shore
 area H Pine Wood
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind y sit seat pair table
 kind x sit bunk berth
 kind g block long table
 kind 9 block barrier
 kind j block lantern
-kind 2 block rock
+kind 2 block small rock
 kind 5 block reeds
 kind u sit log
 kind m block pine tree
@@ -58912,7 +58912,7 @@ kind f sit sledge
 kind v sit fallen tree
 kind b block pine tree
 kind w sit swing
-kind n sit bench
+kind n sit garden bench
 kind y block corner cafe counter
 kind q block reeds
 kind z sit plank bridge
@@ -58984,13 +58984,13 @@ kind b sit long bench
 kind z sit sledge
 kind h block hedge
 kind r sit long rug
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind k block blackboard
 kind v block volleyball net
 kind s block ball basket
 kind l block long table
-kind t block table
+kind t block small table
 kind q block bookshelf
 kind j block corner desk
 grid School 10 10
@@ -59169,7 +59169,7 @@ kind m block wardrobe
 kind i sit corner sofa
 kind a sit armchair
 kind x block fir tree
-kind r sit rug
+kind r sit round rug
 kind j block paint pot
 kind b sit long bench
 kind 2 block postbox
@@ -59365,7 +59365,7 @@ kind y block stall
 kind w sit long bench
 kind 8 block snow bank
 kind 9 block ice sculpture
-kind t block table
+kind t block small table
 grid Village 11 11
 E.. E.. Ew7 Ew7 Ew7 G.. G.. G.. D.. Do. D..
 Ey. Ey. E.. E.. E.. G.. Gt. G.. D.. D.. Do.
@@ -59448,7 +59448,7 @@ kind h sit chair
 kind u block clock
 kind w block hedge
 kind j block pine tree
-kind b sit bench
+kind b sit garden bench
 kind v block toy counter
 kind z block praline counter
 kind 4 block sweet jar shelf
@@ -59548,7 +59548,7 @@ kind n block snow pile
 kind h block service counter
 kind 4 block barrier
 kind 2 block suitcase
-kind d block table
+kind d block small table
 kind i sit chair
 grid Winter_City 11 11
 C.. C.. Cq4 Gi. G.. Gd. E.. E.. E.. E.. E..
@@ -59629,7 +59629,7 @@ area F Chalet
 area G Slope
 kind q sit long bench
 kind 1 block big rock
-kind 0 block rock
+kind 0 block small rock
 kind l block lantern
 kind n block snow pile
 kind j block pine tree
@@ -59723,7 +59723,7 @@ kind w block fence
 kind v sit corner bench
 kind z sit boat
 kind c block crate
-kind a block table
+kind a block small table
 kind t sit stool
 kind f block fireplace
 grid Frozen_Lake 11 11
@@ -59810,12 +59810,12 @@ kind e sit armchair
 kind y block piano
 kind z sit bathtub
 kind p block plant
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind c sit chair
 kind n block corner counter
 kind l block long table
-kind t block table
+kind t block small table
 kind a sit car
 grid Grandma's_House 11 11
 A.. A.. A.. A.. A4. A.. A.. A.. A.. A.. A..
@@ -59900,7 +59900,7 @@ area G Field
 area H Shore
 kind i block control desk
 kind x sit bunk berth
-kind c sit seat
+kind c sit train seat
 kind z block luggage rack
 kind y sit seat pair table
 kind j block lantern
@@ -60073,7 +60073,7 @@ kind m sit mat
 kind v block volleyball net
 kind s block ball basket
 kind o block bookcase
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind l block long table
 kind w block piano
@@ -60170,7 +60170,7 @@ kind g sit sleigh
 kind b sit bed
 kind w block corner counter
 kind 5 sit corner bench
-kind t block table
+kind t block small table
 kind c sit chair
 kind s block shelf
 kind 4 block larder shelves
@@ -60178,7 +60178,7 @@ kind k block barrel
 kind x block fir tree
 kind 2 block clothes rack
 kind z sit long rug
-kind r sit rug
+kind r sit round rug
 kind v sit long bench
 grid Cabin 11 11
 Ag1 A.. A.. A.. A.. A.. A.. A.. F.. F.. F..
@@ -60270,7 +60270,7 @@ kind 0 sit wagon
 kind n block snow pile
 kind k block sack
 kind i sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind f block fireplace
 kind a sit armchair
 kind b sit long bench
@@ -60462,7 +60462,7 @@ kind j sit sledge
 kind 6 sit corner bench
 kind g sit sleigh
 kind 9 block ice sculpture
-kind u block counter
+kind u block sales counter
 kind e block postbox
 kind y block stall
 kind 4 sit wagon
@@ -60548,14 +60548,14 @@ area G Snowy Park
 kind z block praline counter
 kind 6 block reading lamp
 kind u block clock
-kind b sit bench
+kind b sit garden bench
 kind w block hedge
 kind n block snow pile
 kind s block stall
 kind m block long table
 kind q block bookcase
 kind k sit long bench
-kind r sit rug
+kind r sit round rug
 kind v block toy counter
 kind a block sack
 kind 1 block fence
@@ -60652,7 +60652,7 @@ kind q sit long bench
 kind f block fir tree
 kind 4 block barrier
 kind r block crate
-kind d block table
+kind d block small table
 kind i sit chair
 kind m block ice sculpture
 kind k block snow bank
@@ -60735,16 +60735,16 @@ area F Sun Terrace
 area G Slope
 kind p block ski rack
 kind t sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind v sit long rug
 kind f block fireplace
 kind 1 block big rock
-kind b sit bench
+kind b sit garden bench
 kind j block pine tree
 kind k sit fallen tree
 kind m block ski lift
 kind i sit chair
-kind e block table
+kind e block small table
 kind l block lantern
 kind h block barrier
 kind s sit sledge
@@ -60822,20 +60822,20 @@ area E Open Ice
 area F Warming Hut
 area G Island
 kind w block fence
-kind b sit bench
+kind b sit garden bench
 kind z sit boat
 kind y block barrel
 kind 0 sit canoe
 kind c block crate
 kind r block log pile
-kind a block table
+kind a block small table
 kind t sit stool
 kind x sit fallen tree
 kind n block snow pile
 kind i block ice hole
 kind f block fireplace
 kind d block pine tree
-kind 2 block rock
+kind 2 block small rock
 grid Frozen_Lake 11 11
 D.. D.. G.. G.. G.. G.. G.. G.. Ff. F.. G..
 D.. D.. D.. D.. G.. G.. G.. Gx7 Gx7 Gx7 G..
@@ -60924,7 +60924,7 @@ kind 0 block corner desk
 kind c sit chair
 kind g sit long sofa
 kind e sit armchair
-kind t block table
+kind t block small table
 kind a sit car
 grid Grandma's_House 11 11
 C.. C.. Cs. C.. Cn4 C.. C.. Cs. G.. G.. G..
@@ -61008,7 +61008,7 @@ area G Shore
 area H Field
 kind i block control desk
 kind y sit seat pair table
-kind c sit seat
+kind c sit train seat
 kind z block luggage rack
 kind x sit bunk berth
 kind j block lantern
@@ -61096,7 +61096,7 @@ area E Playground
 area F Snowy Lawn
 area G Frozen Stream
 kind 0 sit park bench
-kind t block table
+kind t block small table
 kind c sit chair
 kind f sit sledge
 kind h block hedge
@@ -61104,7 +61104,7 @@ kind e block ice hole
 kind m block snow bank
 kind d block snow pile
 kind s sit slide
-kind n sit bench
+kind n sit garden bench
 kind z sit plank bridge
 grid Winter_Park 11 11
 D.. D.. D.. B.. B.. Fh5 F.. F.. F.. F.. F..
@@ -61180,7 +61180,7 @@ kind q block bookshelf
 kind g sit long sofa
 kind j block corner desk
 kind o block bookcase
-kind t block table
+kind t block small table
 kind v block volleyball net
 kind p sit corner bench
 kind s block ball basket
@@ -61269,7 +61269,7 @@ kind 6 block pine tree
 kind b sit bed
 kind h block bookcase
 kind z sit long rug
-kind r sit rug
+kind r sit round rug
 kind x block fir tree
 kind 9 block candle
 kind o block stove
@@ -61548,11 +61548,11 @@ kind i block hedge
 kind y block stall
 kind h block long table
 kind q block crate
-kind m sit bench
+kind m sit garden bench
 kind 6 sit corner bench
 kind e block postbox
 kind 5 block service counter
-kind d block desk
+kind d block school desk
 kind a sit armchair
 kind z block pastry case
 kind s block bread rack
@@ -61643,9 +61643,9 @@ kind s block stall
 kind v block toy counter
 kind h sit chair
 kind f block fir tree
-kind r sit rug
+kind r sit round rug
 kind n block snow pile
-kind b sit bench
+kind b sit garden bench
 kind i sit sledge
 kind u block clock
 kind w block hedge
@@ -61730,7 +61730,7 @@ area G Skating Rink
 kind q sit long bench
 kind g block pine tree
 kind p sit bus
-kind b sit bench
+kind b sit garden bench
 kind 5 block trunk stack
 kind 6 block floor lamp
 kind 2 block suitcase
@@ -61819,7 +61819,7 @@ area D Slope
 area E Chalet
 area F Ski Lift
 area G Rental Hut
-kind 0 block rock
+kind 0 block small rock
 kind p block ski rack
 kind j block pine tree
 kind k sit fallen tree
@@ -61901,7 +61901,7 @@ area D Fishing Hut
 area E Warming Hut
 area F Shore
 area G Open Ice
-kind b sit bench
+kind b sit garden bench
 kind 0 sit canoe
 kind y block barrel
 kind c block crate
@@ -61909,7 +61909,7 @@ kind 1 block ladder
 kind d block pine tree
 kind o block stove
 kind f block fireplace
-kind u sit rug
+kind u sit round rug
 kind 6 block long table
 kind n block snow pile
 kind x sit fallen tree
@@ -62000,9 +62000,9 @@ kind 4 block snow pile
 kind u sit long rug
 kind k block kitchen worktop
 kind 1 sit corner bench
-kind t block table
+kind t block small table
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 kind m block fireplace
 kind b sit bed
 kind z sit bathtub
@@ -62181,7 +62181,7 @@ area F Frozen Pond
 area G Frozen Stream
 kind 0 sit park bench
 kind a block fence
-kind n sit bench
+kind n sit garden bench
 kind b block pine tree
 kind g sit seesaw
 kind y block corner cafe counter
@@ -62351,12 +62351,12 @@ area F Bedroom
 area G Pantry
 kind 0 block log pile
 kind 3 block piano
-kind r sit rug
+kind r sit round rug
 kind g sit sleigh
 kind l block lantern
 kind n block snow pile
 kind w block corner counter
-kind t block table
+kind t block small table
 kind c sit chair
 kind z sit long rug
 kind 8 block bookshelf
@@ -62448,7 +62448,7 @@ kind a sit armchair
 kind b sit long bench
 kind f block fireplace
 kind i sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind w block workbench
 kind 7 block candle
 kind j block paint pot
@@ -62725,7 +62725,7 @@ area G Chocolate Shop
 kind s block stall
 kind d sit wagon
 kind l block lantern
-kind b sit bench
+kind b sit garden bench
 kind u block clock
 kind k sit long bench
 kind h sit chair
@@ -62910,13 +62910,13 @@ kind i sit chair
 kind p block ski rack
 kind a sit armchair
 kind m block ski lift
-kind b sit bench
+kind b sit garden bench
 kind j block pine tree
 kind z block log pile
 kind g sit log
 kind d block fence
 kind n block snow pile
-kind 0 block rock
+kind 0 block small rock
 kind s sit sledge
 grid Ski_Slope 11 11
 E.. Ej. E.. Eg. E.. E.. E.. Ej. Ca. C.. Gs.
@@ -63093,7 +63093,7 @@ kind n block corner counter
 kind 1 sit corner bench
 kind z sit bathtub
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 kind m block fireplace
 kind 2 block fir tree
 grid Grandma's_House 11 11
@@ -63264,7 +63264,7 @@ area D Playground
 area E Sledge Hill
 area F Cafe
 area G Frozen Stream
-kind n sit bench
+kind n sit garden bench
 kind e block ice hole
 kind m block snow bank
 kind f sit sledge
@@ -63273,7 +63273,7 @@ kind d block snow pile
 kind g sit seesaw
 kind w sit swing
 kind a block fence
-kind t block table
+kind t block small table
 kind c sit chair
 kind z sit plank bridge
 grid Winter_Park 11 11
@@ -63350,7 +63350,7 @@ kind j block corner desk
 kind c sit chair
 kind q block bookshelf
 kind o block bookcase
-kind d block desk
+kind d block school desk
 kind e block fir tree
 kind a block clothes rack
 kind l block long table
@@ -63439,13 +63439,13 @@ area D Hall
 area E Snowy Yard
 area F Porch
 area G Bedroom
-kind r sit rug
+kind r sit round rug
 kind e block crate
 kind 1 block ladder
 kind 9 block candle
 kind 4 block larder shelves
 kind w block corner counter
-kind t block table
+kind t block small table
 kind c sit chair
 kind v sit long bench
 kind x block fir tree
@@ -63546,7 +63546,7 @@ kind v block log pile
 kind w block workbench
 kind b sit long bench
 kind 6 block wrapping table
-kind t block table
+kind t block small table
 kind u sit stool
 kind i sit corner sofa
 kind a sit armchair
@@ -63733,15 +63733,15 @@ kind h block long table
 kind f block fireplace
 kind 6 sit corner bench
 kind x block fir tree
-kind m sit bench
+kind m sit garden bench
 kind i block hedge
 kind e block postbox
 kind 5 block service counter
-kind d block desk
+kind d block school desk
 kind y block stall
 kind 8 block snow bank
 kind z block pastry case
-kind t block table
+kind t block small table
 kind c sit chair
 grid Village 11 11
 C.. Cm. C.. C.. C.. B.. B.. B.. F.. F88 Fn.
@@ -63822,7 +63822,7 @@ kind u block clock
 kind w block hedge
 kind k sit long bench
 kind f block fir tree
-kind r sit rug
+kind r sit round rug
 kind p sit long rug
 kind n block snow pile
 kind i sit sledge
@@ -63830,7 +63830,7 @@ kind h sit chair
 kind z block praline counter
 kind s block stall
 kind d sit wagon
-kind b sit bench
+kind b sit garden bench
 kind v block toy counter
 grid Winter_Town 11 11
 Gva G.. F.. F.. Fb. Fs. F.. F.. F.. F.. F..
@@ -63916,7 +63916,7 @@ kind q sit long bench
 kind g block pine tree
 kind y block hedge
 kind p sit bus
-kind b sit bench
+kind b sit garden bench
 kind l block lantern
 kind h block service counter
 kind c block sack
@@ -63927,7 +63927,7 @@ kind m block ice sculpture
 kind j sit toboggan
 kind n block snow pile
 kind k block snow bank
-kind d block table
+kind d block small table
 kind o sit stool
 grid Winter_City 11 11
 C.. Cb. Cp3 D.. Df. D.. D.. F.. F.. F.. Fn.
@@ -64090,7 +64090,7 @@ area D Boat House
 area E Shore
 area F Open Ice
 area G Island
-kind b sit bench
+kind b sit garden bench
 kind t sit stool
 kind f block fireplace
 kind 0 sit canoe
@@ -64182,10 +64182,10 @@ kind 4 block snow pile
 kind Z block floor lamp
 kind x block clothes rack
 kind k block kitchen worktop
-kind t block table
+kind t block small table
 kind z sit bathtub
 kind p block plant
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 kind m block fireplace
 kind y block piano
@@ -64276,14 +64276,14 @@ area H Pine Wood
 kind i block control desk
 kind z block luggage rack
 kind a block trunk stack
-kind c sit seat
+kind c sit train seat
 kind x sit bunk berth
 kind j block lantern
 kind 9 block barrier
 kind l block suitcase
 kind 3 block big rock
 kind u sit log
-kind 2 block rock
+kind 2 block small rock
 kind m block pine tree
 kind 0 sit fallen tree
 kind 4 block snow bank
@@ -64372,11 +64372,11 @@ area G Frozen Stream
 kind l sit long bench
 kind q block reeds
 kind f sit sledge
-kind n sit bench
+kind n sit garden bench
 kind a block fence
 kind h block hedge
 kind 0 sit park bench
-kind k block counter
+kind k block sales counter
 kind r block reading lamp
 kind s sit slide
 kind z sit plank bridge
@@ -64449,7 +64449,7 @@ area D Canteen
 area E Hall
 area F Gym
 kind o block bookcase
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind 0 block floor lamp
 kind f block fence
@@ -64459,7 +64459,7 @@ kind z sit sledge
 kind j block corner desk
 kind q block bookshelf
 kind l block long table
-kind t block table
+kind t block small table
 kind v block volleyball net
 grid School 11 11
 E.. E.. E.. E.. E.. D.. Dl5 B.. B.. B.. B..
@@ -64543,12 +64543,12 @@ area F Porch
 area G Hall
 kind w block corner counter
 kind o block stove
-kind t block table
+kind t block small table
 kind c sit chair
 kind s block shelf
 kind y block wardrobe
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 kind f block fireplace
 kind 6 block pine tree
 kind p block fence
@@ -64838,9 +64838,9 @@ kind k block bar counter
 kind y block stall
 kind w sit long bench
 kind q block crate
-kind u block counter
+kind u block sales counter
 kind x block fir tree
-kind m sit bench
+kind m sit garden bench
 grid Village 11 11
 Eq. E.. E.. E.. E.. D.. D.. D.. B.. B.. BZ.
 E.. E.. E.. E.. Ew6 D.. D.. D.. B.. B.. B..
@@ -64923,12 +64923,12 @@ kind q block bookcase
 kind f block fir tree
 kind z block praline counter
 kind e block shelf
-kind t block table
+kind t block small table
 kind o sit stool
 kind u block clock
 kind 1 block fence
 kind n block snow pile
-kind b sit bench
+kind b sit garden bench
 kind j block pine tree
 kind k sit long bench
 kind v block toy counter
@@ -65020,7 +65020,7 @@ kind y block hedge
 kind l block lantern
 kind g block pine tree
 kind p sit bus
-kind b sit bench
+kind b sit garden bench
 kind n block snow pile
 kind 5 block trunk stack
 kind r block crate
@@ -65115,7 +65115,7 @@ kind h block barrier
 kind q sit long bench
 kind v sit long rug
 kind t sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind d block fence
 kind n block snow pile
 kind j block pine tree
@@ -65206,9 +65206,9 @@ kind v sit corner bench
 kind c block crate
 kind f block fireplace
 kind l block lantern
-kind b sit bench
+kind b sit garden bench
 kind 3 block big rock
-kind 2 block rock
+kind 2 block small rock
 kind i block ice hole
 kind h block reeds
 kind z sit boat
@@ -65304,7 +65304,7 @@ kind x block clothes rack
 kind Z block floor lamp
 kind g sit long sofa
 kind e sit armchair
-kind r sit rug
+kind r sit round rug
 kind m block fireplace
 kind 2 block fir tree
 kind a sit car
@@ -65405,7 +65405,7 @@ area G Platform
 area H Pine Wood
 area I Field
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind v block sack
 kind x sit bunk berth
 kind r block dining table
@@ -65503,7 +65503,7 @@ area F Sledge Hill
 area G Frozen Stream
 kind l sit long bench
 kind s sit slide
-kind n sit bench
+kind n sit garden bench
 kind w sit swing
 kind a block fence
 kind 0 sit park bench
@@ -65598,14 +65598,14 @@ kind i block bin
 kind f block fence
 kind c sit chair
 kind w block piano
-kind d block desk
+kind d block school desk
 kind o block bookcase
 kind q block bookshelf
 kind v block volleyball net
 kind p sit corner bench
 kind s block ball basket
 kind u block serving counter
-kind t block table
+kind t block small table
 grid School 12 12
 A.. A.. Ai. E.. E.. Es. Ev5 Ev5 Ev5 E.. Ep6 Ep6
 A.. A.. A.. E.. E.. E.. E.. E.. E.. E.. E.. Ep6
@@ -65692,7 +65692,7 @@ kind 1 block ladder
 kind 9 block candle
 kind b sit bed
 kind y block wardrobe
-kind r sit rug
+kind r sit round rug
 kind j block kitchen worktop
 kind l block lantern
 kind v sit long bench
@@ -65793,14 +65793,14 @@ kind 0 sit wagon
 kind k block sack
 kind g sit sleigh
 kind q block crate
-kind e sit sofa
+kind e sit two-seat sofa
 kind a sit armchair
 kind f block fireplace
 kind x block fir tree
-kind r sit rug
+kind r sit round rug
 kind 6 block wrapping table
 kind p sit long rug
-kind t block table
+kind t block small table
 kind u sit stool
 kind j block paint pot
 kind o sit corner bench
@@ -65996,7 +65996,7 @@ kind 0 block log pile
 kind i block hedge
 kind e block postbox
 kind w sit long bench
-kind d block desk
+kind d block school desk
 kind 3 sit mail sacks
 kind l block lantern
 kind a sit armchair
@@ -66100,9 +66100,9 @@ kind 4 block sweet jar shelf
 kind h sit chair
 kind s block stall
 kind d sit wagon
-kind b sit bench
+kind b sit garden bench
 kind p sit long rug
-kind r sit rug
+kind r sit round rug
 kind 3 block reception desk
 kind v block toy counter
 kind k sit long bench
@@ -66191,7 +66191,7 @@ area G Department Store
 kind y block hedge
 kind e sit sleigh
 kind l block lantern
-kind d block table
+kind d block small table
 kind o sit stool
 kind q sit long bench
 kind r block crate
@@ -66299,9 +66299,9 @@ kind d block fence
 kind j block pine tree
 kind z block log pile
 kind g sit log
-kind 0 block rock
+kind 0 block small rock
 kind q sit long bench
-kind e block table
+kind e block small table
 kind i sit chair
 kind y sit corner bench
 grid Ski_Slope 12 12
@@ -66386,8 +66386,8 @@ area G Fishing Hut
 kind f block fireplace
 kind 4 sit corner sofa
 kind m sit armchair
-kind a block table
-kind u sit rug
+kind a block small table
+kind u sit round rug
 kind x sit fallen tree
 kind d block pine tree
 kind r block log pile
@@ -66400,7 +66400,7 @@ kind z sit boat
 kind 0 sit canoe
 kind y block barrel
 kind c block crate
-kind b sit bench
+kind b sit garden bench
 kind t sit stool
 grid Frozen_Lake 12 12
 A41 A41 A.. A.. A.. Aa. Af. A.. Au. A.. Au. A..
@@ -66490,7 +66490,7 @@ kind c sit chair
 kind 3 block pine tree
 kind u sit long rug
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 kind m block fireplace
 kind l block long table
 kind z sit bathtub
@@ -66591,11 +66591,11 @@ area G Platform
 area H Field
 area I Shore
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind y sit seat pair table
 kind l block suitcase
 kind x sit bunk berth
-kind t block table
+kind t block small table
 kind 9 block barrier
 kind j block lantern
 kind 7 sit hay bale
@@ -66777,7 +66777,7 @@ area D Gym
 area E Hall
 area F Canteen
 kind k block blackboard
-kind n sit bench
+kind n sit garden bench
 kind f block fence
 kind y block snow pile
 kind b sit long bench
@@ -66787,7 +66787,7 @@ kind m sit mat
 kind a block clothes rack
 kind e block fir tree
 kind u block serving counter
-kind t block table
+kind t block small table
 kind c sit chair
 grid School 12 12
 F.. F.. F.. F.. F.. A.. A.. Ak1 A.. A.. A.. Eaa
@@ -66876,7 +66876,7 @@ area E Pantry
 area F Snowy Yard
 area G Kitchen
 kind v sit long bench
-kind r sit rug
+kind r sit round rug
 kind 8 block bookshelf
 kind 5 sit corner bench
 kind c sit chair
@@ -66889,7 +66889,7 @@ kind e block crate
 kind 6 block pine tree
 kind 0 block log pile
 kind j block kitchen worktop
-kind t block table
+kind t block small table
 grid Cabin 12 12
 Cr. C.. C.. C.. C.. C.. F.. F.. F.. F.. F.. F..
 Ee. E.. C.. C.. C.. Cx. F6. F.. F.. F.. F07 F..
@@ -66989,14 +66989,14 @@ kind u sit stool
 kind o sit corner bench
 kind m block wardrobe
 kind 2 block postbox
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind j block paint pot
 kind 4 block drying rack
 kind b sit long bench
 kind l block long table
 kind f block fireplace
-kind r sit rug
+kind r sit round rug
 grid Workshop 12 12
 B.. B.. B.. B.. B.. B.. B.. A.. A.. A.. A.. A..
 By3 By3 By3 B.. B.. B.. A.. A.. A7. A.. A.. A..
@@ -67193,7 +67193,7 @@ kind 6 sit corner bench
 kind 5 block service counter
 kind 3 sit mail sacks
 kind 8 block snow bank
-kind m sit bench
+kind m sit garden bench
 kind l block lantern
 kind j sit sledge
 kind y block stall
@@ -67282,7 +67282,7 @@ kind k sit long bench
 kind h sit chair
 kind u block clock
 kind w block hedge
-kind r sit rug
+kind r sit round rug
 kind s block stall
 kind z block praline counter
 kind 4 block sweet jar shelf
@@ -67374,7 +67374,7 @@ kind h block service counter
 kind u block mannequin
 kind c block sack
 kind p sit bus
-kind b sit bench
+kind b sit garden bench
 kind k block snow bank
 kind m block ice sculpture
 kind n block snow pile
@@ -67463,14 +67463,14 @@ area E Sun Terrace
 area F Chalet
 area G Pine Forest
 kind q sit long bench
-kind b sit bench
+kind b sit garden bench
 kind m block ski lift
 kind p block ski rack
 kind n block snow pile
 kind s sit sledge
 kind j block pine tree
 kind i sit chair
-kind e block table
+kind e block small table
 kind v sit long rug
 kind a sit armchair
 kind k sit fallen tree
@@ -67555,7 +67555,7 @@ area G Island
 kind r block log pile
 kind n block snow pile
 kind c block crate
-kind b sit bench
+kind b sit garden bench
 kind w block fence
 kind q sit long bench
 kind 0 sit canoe
@@ -67564,7 +67564,7 @@ kind y block barrel
 kind z sit boat
 kind i block ice hole
 kind p block snow bank
-kind a block table
+kind a block small table
 kind t sit stool
 kind f block fireplace
 kind x sit fallen tree
@@ -67650,16 +67650,16 @@ kind i sit long bench
 kind o block bookcase
 kind q block bookshelf
 kind n block corner counter
-kind t block table
+kind t block small table
 kind z sit bathtub
 kind 6 block washstand
 kind b sit bed
 kind Y block reading lamp
 kind a sit car
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 kind m block fireplace
-kind r sit rug
+kind r sit round rug
 grid Grandma's_House 12 12
 A.. A.. C.. C.. B.. Gr. Gda Gda G.. G.. Gd8 Gd8
 A.. A.. C.. C.. B.. G.. Go9 Go9 G.. G.. G.. Ge.
@@ -67754,7 +67754,7 @@ kind y sit seat pair table
 kind x sit bunk berth
 kind z block luggage rack
 kind g block long table
-kind c sit seat
+kind c sit train seat
 kind 9 block barrier
 kind j block lantern
 kind l block suitcase
@@ -67763,7 +67763,7 @@ kind m block pine tree
 kind 4 block snow bank
 kind u sit log
 kind 3 block big rock
-kind 2 block rock
+kind 2 block small rock
 kind 5 block reeds
 kind o block snow pile
 grid Snow_Train 12 12
@@ -67858,11 +67858,11 @@ kind f sit sledge
 kind u sit toboggan
 kind a block fence
 kind g sit seesaw
-kind n sit bench
+kind n sit garden bench
 kind l sit long bench
 kind 0 sit park bench
 kind d block snow pile
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block long table
 kind z sit plank bridge
@@ -67944,11 +67944,11 @@ kind c sit chair
 kind o block bookcase
 kind v block volleyball net
 kind s block ball basket
-kind t block table
+kind t block small table
 kind q block bookshelf
 kind j block corner desk
 kind g sit long sofa
-kind n sit bench
+kind n sit garden bench
 kind z sit sledge
 kind i block bin
 kind l block long table
@@ -68053,7 +68053,7 @@ kind y block wardrobe
 kind e block crate
 kind l block lantern
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 grid Cabin 12 12
 E.. Ek. Eya Eya E.. E.. Eyb A.. A.. A.. A.. A..
 Ek. E.. E.. E.. Ee. E.. Eyb A.. A.. A.. A.. A..
@@ -68137,7 +68137,7 @@ area E Mail Room
 area F Wrapping Room
 area G Loading Bay
 kind c sit chair
-kind e sit sofa
+kind e sit two-seat sofa
 kind a sit armchair
 kind w block workbench
 kind 3 block work table
@@ -68149,7 +68149,7 @@ kind k block sack
 kind q block crate
 kind 2 block postbox
 kind 6 block wrapping table
-kind r sit rug
+kind r sit round rug
 kind u sit stool
 kind p sit long rug
 kind g sit sleigh
@@ -68343,19 +68343,19 @@ kind g sit sleigh
 kind l block lantern
 kind y block stall
 kind 4 sit wagon
-kind m sit bench
+kind m sit garden bench
 kind b sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind 1 block piano
 kind 6 sit corner bench
 kind x block fir tree
 kind e block postbox
 kind 3 sit mail sacks
-kind d block desk
+kind d block school desk
 kind 9 block ice sculpture
 kind j sit sledge
 kind 2 sit toboggan
-kind u block counter
+kind u block sales counter
 kind s block bread rack
 grid Village 12 12
 F.. F.. F.. F.. C.. C.. C.. B.. B.. By. B.. B..
@@ -68439,13 +68439,13 @@ area F Carol Hall
 area G Clock Square
 kind z block praline counter
 kind 5 block chocolate fountain
-kind t block table
+kind t block small table
 kind o sit stool
 kind h sit chair
 kind p sit long rug
 kind s block stall
 kind k sit long bench
-kind b sit bench
+kind b sit garden bench
 kind v block toy counter
 kind w block hedge
 kind j block pine tree
@@ -68541,7 +68541,7 @@ kind y block hedge
 kind g block pine tree
 kind 0 sit corner bench
 kind f block fir tree
-kind d block table
+kind d block small table
 kind o sit stool
 kind i sit chair
 kind p sit bus
@@ -68642,14 +68642,14 @@ kind g sit log
 kind m block ski lift
 kind h block barrier
 kind l block lantern
-kind r sit rug
+kind r sit round rug
 kind a sit armchair
 kind y sit corner bench
 kind p block ski rack
 kind c block crate
 kind w block service counter
 kind 2 block reading lamp
-kind 0 block rock
+kind 0 block small rock
 grid Ski_Slope 12 12
 E.. E.. E.. C.. Ca. F.. F.. F.. F.. F.. F.. F..
 E.. E.. C.. C.. B.. F.. F2. F.. F.. F.. F.. Aj.
@@ -68732,7 +68732,7 @@ kind g sit log
 kind r block log pile
 kind e sit sleigh
 kind 3 block big rock
-kind 2 block rock
+kind 2 block small rock
 kind 0 sit canoe
 kind i block ice hole
 kind s sit sledge
@@ -68831,7 +68831,7 @@ kind p block plant
 kind z sit bathtub
 kind 6 block washstand
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 kind c sit chair
 grid Grandma's_House 12 12
 F.. F.. F.. F.. Fp. F.. F.. F.. Fza C.. Ca4 C..
@@ -68921,7 +68921,7 @@ area H Field
 area I Pine Wood
 kind i block control desk
 kind x sit bunk berth
-kind c sit seat
+kind c sit train seat
 kind r block dining table
 kind z block luggage rack
 kind j block lantern
@@ -69016,7 +69016,7 @@ area E Sledge Hill
 area F Snowy Lawn
 area G Frozen Stream
 kind h block hedge
-kind n sit bench
+kind n sit garden bench
 kind o block long table
 kind c sit chair
 kind r block reading lamp
@@ -69105,13 +69105,13 @@ area F Hall
 kind b sit long bench
 kind z sit sledge
 kind y block snow pile
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind o block bookcase
 kind v block volleyball net
 kind s block ball basket
 kind j block corner desk
-kind t block table
+kind t block small table
 grid School 12 12
 Fc. Ft. C.. Cb4 Cb4 Cb4 C.. Cs. Cs. E.. Ec. Et.
 F.. F.. C.. Cv3 C.. C.. C.. C.. C.. E.. Ec. Et.
@@ -69200,7 +69200,7 @@ area E Kitchen
 area F Hall
 area G Snowy Yard
 kind u sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind f block fireplace
 kind b sit bed
 kind y block wardrobe
@@ -69304,7 +69304,7 @@ kind h block bookcase
 kind 7 block candle
 kind 6 block wrapping table
 kind p sit long rug
-kind r sit rug
+kind r sit round rug
 kind i sit corner sofa
 kind a sit armchair
 kind c sit chair
@@ -69512,7 +69512,7 @@ kind p block fence
 kind j sit sledge
 kind 7 block pine tree
 kind f block fireplace
-kind r sit rug
+kind r sit round rug
 kind v sit long sofa
 kind a sit armchair
 kind i block hedge
@@ -69525,7 +69525,7 @@ kind e block postbox
 kind 2 sit toboggan
 kind n block snow pile
 kind 8 block snow bank
-kind u block counter
+kind u block sales counter
 grid Village 12 12
 F.. F28 Fj. F.. Ba. B.. Br. C.. Cx. C.. C.. Cw7
 F.. F28 F.. F.. Bv2 Bf. B.. C.. C.. C.. C.. Cw7
@@ -69608,13 +69608,13 @@ area F Christmas Market
 area G Chocolate Shop
 kind k sit long bench
 kind f block fir tree
-kind r sit rug
+kind r sit round rug
 kind q block bookcase
 kind p sit long rug
 kind u block clock
 kind n block snow pile
 kind w block hedge
-kind b sit bench
+kind b sit garden bench
 kind v block toy counter
 kind s block stall
 kind m block long table
@@ -69715,7 +69715,7 @@ kind j sit toboggan
 kind n block snow pile
 kind q sit long bench
 kind 6 block floor lamp
-kind b sit bench
+kind b sit garden bench
 kind w block coffee bar
 kind z sit coffee sacks
 grid Winter_City 12 12
@@ -69799,14 +69799,14 @@ area F Ski Lift
 area G Summit
 kind k sit fallen tree
 kind n block snow pile
-kind r sit rug
+kind r sit round rug
 kind j block pine tree
 kind z block log pile
 kind p block ski rack
 kind c block crate
 kind l block lantern
 kind y sit corner bench
-kind e block table
+kind e block small table
 kind i sit chair
 kind m block ski lift
 kind q sit long bench
@@ -69885,7 +69885,7 @@ area E Shore
 area F Fishing Hut
 area G Boat House
 kind x sit fallen tree
-kind 2 block rock
+kind 2 block small rock
 kind 3 block big rock
 kind i block ice hole
 kind n block snow pile
@@ -69894,7 +69894,7 @@ kind f block fireplace
 kind d block pine tree
 kind o block stove
 kind t sit stool
-kind a block table
+kind a block small table
 kind 0 sit canoe
 kind 1 block ladder
 grid Frozen_Lake 12 12
@@ -69982,7 +69982,7 @@ kind h block hedge
 kind 4 block snow pile
 kind c sit chair
 kind o block bookcase
-kind r sit rug
+kind r sit round rug
 kind a sit car
 kind g sit long sofa
 kind e sit armchair
@@ -70181,10 +70181,10 @@ area E Playground
 area F Snowy Lawn
 area G Frozen Stream
 kind l sit long bench
-kind n sit bench
+kind n sit garden bench
 kind f sit sledge
 kind x block log pile
-kind t block table
+kind t block small table
 kind c sit chair
 kind e block ice hole
 kind m block snow bank
@@ -70271,10 +70271,10 @@ kind q block bookshelf
 kind m sit mat
 kind v block volleyball net
 kind b sit long bench
-kind t block table
+kind t block small table
 kind c sit chair
 kind p sit corner bench
-kind n sit bench
+kind n sit garden bench
 kind x block pine tree
 kind k block blackboard
 grid School 12 12
@@ -70364,7 +70364,7 @@ area G Kitchen
 kind n block snow pile
 kind l block lantern
 kind h block bookcase
-kind r sit rug
+kind r sit round rug
 kind 9 block candle
 kind x block fir tree
 kind z sit long rug
@@ -70672,11 +70672,11 @@ kind e block postbox
 kind w sit long bench
 kind Z block floor lamp
 kind z block pastry case
-kind t block table
+kind t block small table
 kind c sit chair
 kind s block bread rack
 kind 1 block piano
-kind r sit rug
+kind r sit round rug
 kind a sit armchair
 kind y block stall
 kind h block long table
@@ -70771,16 +70771,16 @@ kind v block toy counter
 kind g block floor lamp
 kind k sit long bench
 kind f block fir tree
-kind r sit rug
+kind r sit round rug
 kind q block bookcase
 kind z block praline counter
 kind e block shelf
-kind t block table
+kind t block small table
 kind h sit chair
 kind s block stall
 kind u block clock
 kind n block snow pile
-kind b sit bench
+kind b sit garden bench
 kind 1 block fence
 grid Winter_Town 12 12
 F.. Dh. D.. D.. D.. D.. G.. G.. Gk8 Gb. G.. G..
@@ -70867,7 +70867,7 @@ kind g block pine tree
 kind 5 block trunk stack
 kind r block crate
 kind 6 block floor lamp
-kind d block table
+kind d block small table
 kind i sit chair
 kind w block coffee bar
 kind z sit coffee sacks
@@ -71053,13 +71053,13 @@ kind t sit stool
 kind i block ice hole
 kind k sit toboggan
 kind 3 block big rock
-kind 2 block rock
+kind 2 block small rock
 kind 0 sit canoe
 kind f block fireplace
 kind 6 block long table
 kind q sit long bench
 kind l block lantern
-kind b sit bench
+kind b sit garden bench
 grid Frozen_Lake 12 12
 F.. F.. F67 F67 B.. B.. B.. A.. D.. D.. D.. D2.
 Ff. F.. F.. B.. B.. B.. B.. Ad. A.. D.. D.. D..
@@ -71151,10 +71151,10 @@ kind p block plant
 kind s block shelf
 kind b sit bed
 kind 0 block corner desk
-kind r sit rug
+kind r sit round rug
 kind z sit bathtub
 kind 6 block washstand
-kind d sit sofa
+kind d sit two-seat sofa
 kind e sit armchair
 kind 2 block fir tree
 kind o block bookcase
@@ -71244,7 +71244,7 @@ area G Platform
 area H Field
 area I Shore
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind g block long table
 kind x sit bunk berth
 kind v block sack
@@ -71255,7 +71255,7 @@ kind 7 sit hay bale
 kind 4 block snow bank
 kind 6 block hedge
 kind m block pine tree
-kind 2 block rock
+kind 2 block small rock
 kind o block snow pile
 kind 5 block reeds
 grid Snow_Train 12 12
@@ -71342,7 +71342,7 @@ area E Sledge Hill
 area F Playground
 area G Frozen Stream
 kind h block hedge
-kind n sit bench
+kind n sit garden bench
 kind 0 sit park bench
 kind d block snow pile
 kind y block corner cafe counter
@@ -71426,7 +71426,7 @@ area C Gym
 area D Classroom
 area E Snowy Yard
 area F Canteen
-kind t block table
+kind t block small table
 kind c sit chair
 kind q block bookshelf
 kind 0 block floor lamp
@@ -71437,7 +71437,7 @@ kind s block ball basket
 kind p sit corner bench
 kind j block corner desk
 kind h block hedge
-kind n sit bench
+kind n sit garden bench
 kind l block long table
 grid School 12 12
 F.. F.. F.. F.. F.. D.. At. Ac. A.. B.. B0. B..

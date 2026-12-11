@@ -227,7 +227,7 @@ area G Garden
 area K Kitchen
 area P Pond
 kind c sit chair
-kind t block table
+kind t block small table
 grid Home 4 4
 G.. G.. G.. K..
 G.. Gc. K.. Kt.

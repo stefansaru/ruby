@@ -21,7 +21,7 @@ area K Kitchen
 area G Garden
 area H Hall
 kind c sit chair
-kind l block lamp
+kind l block street lamp
 kind n block lantern
 kind w sit window seat
 grid Home 4 4

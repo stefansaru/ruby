@@ -2239,7 +2239,7 @@
    ],
    "sure": 0.31
   },
-  "objects/bench.png": {
+  "objects/garden_bench.png": {
    "before": [
     128,
     128
@@ -2263,7 +2263,7 @@
    ],
    "sure": 0.48
   },
-  "objects/bench_2.png": {
+  "objects/garden_bench_2.png": {
    "before": [
     128,
     128
@@ -3285,7 +3285,7 @@
    ],
    "sure": 0.55
   },
-  "objects/desk.png": {
+  "objects/school_desk.png": {
    "before": [
     128,
     128
@@ -3309,7 +3309,7 @@
    ],
    "sure": 0.53
   },
-  "objects/desk_2.png": {
+  "objects/school_desk_2.png": {
    "before": [
     128,
     128
@@ -3955,7 +3955,7 @@
    ],
    "sure": 0.56
   },
-  "objects/lamp.png": {
+  "objects/street_lamp.png": {
    "before": [
     128,
     128
@@ -3979,7 +3979,7 @@
    ],
    "sure": 0.57
   },
-  "objects/lamp_2.png": {
+  "objects/street_lamp_2.png": {
    "before": [
     128,
     128
@@ -4605,7 +4605,7 @@
    ],
    "sure": 0.42
   },
-  "objects/rock.png": {
+  "objects/small_rock.png": {
    "before": [
     128,
     128
@@ -4629,7 +4629,7 @@
    ],
    "sure": 0.37
   },
-  "objects/rock_2.png": {
+  "objects/small_rock_2.png": {
    "before": [
     128,
     128
@@ -4751,7 +4751,7 @@
    ],
    "sure": 0.43
   },
-  "objects/rug.png": {
+  "objects/round_rug.png": {
    "before": [
     128,
     128
@@ -4775,7 +4775,7 @@
    ],
    "sure": 0.66
   },
-  "objects/rug_2.png": {
+  "objects/round_rug_2.png": {
    "before": [
     128,
     128
@@ -5007,7 +5007,7 @@
    ],
    "sure": 0.43
   },
-  "objects/seat.png": {
+  "objects/train_seat.png": {
    "before": [
     128,
     128
@@ -5031,7 +5031,7 @@
    ],
    "sure": 0.41
   },
-  "objects/seat_2.png": {
+  "objects/train_seat_2.png": {
    "before": [
     128,
     128
@@ -5887,7 +5887,7 @@
    ],
    "sure": 0.53
   },
-  "objects/table.png": {
+  "objects/small_table.png": {
    "before": [
     128,
     128
@@ -5911,7 +5911,7 @@
    ],
    "sure": 0.44
   },
-  "objects/table_2.png": {
+  "objects/small_table_2.png": {
    "before": [
     128,
     128
@@ -14472,7 +14472,7 @@
    ],
    "sure": 0.54
   },
-  "wide/counter.png": {
+  "wide/sales_counter.png": {
    "before": [
     256,
     128
@@ -14494,7 +14494,7 @@
    ],
    "sure": 0.69
   },
-  "wide/counter_h1.png": {
+  "wide/sales_counter_h1.png": {
    "before": [
     256,
     128
@@ -14516,7 +14516,7 @@
    ],
    "sure": 0.69
   },
-  "wide/counter_h2.png": {
+  "wide/sales_counter_h2.png": {
    "before": [
     256,
     128
@@ -14541,7 +14541,7 @@
    ],
    "sure": 0.49
   },
-  "wide/counter_v1.png": {
+  "wide/sales_counter_v1.png": {
    "before": [
     128,
     256
@@ -14563,7 +14563,7 @@
    ],
    "sure": 0.52
   },
-  "wide/counter_v2.png": {
+  "wide/sales_counter_v2.png": {
    "before": [
     128,
     256
@@ -20607,7 +20607,7 @@
    ],
    "sure": 0.31
   },
-  "wide/sofa.png": {
+  "wide/two-seat_sofa.png": {
    "before": [
     256,
     128
@@ -20631,14 +20631,14 @@
    ],
    "sure": 0.46
   },
-  "wide/sofa_h1.png": {
+  "wide/two-seat_sofa_h1.png": {
    "before": [
     256,
     128
    ],
    "bytes_after": 6466,
    "bytes_before": 32114,
-   "copy_of": "wide/sofa.png",
+   "copy_of": "wide/two-seat_sofa.png",
    "group": "board",
    "how": "down",
    "measured": 75.6,
@@ -20656,7 +20656,7 @@
    ],
    "sure": 0.46
   },
-  "wide/sofa_h2.png": {
+  "wide/two-seat_sofa_h2.png": {
    "before": [
     256,
     128
@@ -20680,7 +20680,7 @@
    ],
    "sure": 0.51
   },
-  "wide/sofa_v1.png": {
+  "wide/two-seat_sofa_v1.png": {
    "before": [
     128,
     256
@@ -20704,7 +20704,7 @@
    ],
    "sure": 0.54
   },
-  "wide/sofa_v2.png": {
+  "wide/two-seat_sofa_v2.png": {
    "before": [
     128,
     256

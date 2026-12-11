@@ -119,7 +119,8 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'beach ball': RoNoun('p', 'mingi de plajă', 'mingile de plajă'),
   'beach grass': RoNoun('f', 'iarbă de dune', 'iarba de dune'),
   'bed': RoNoun('p', 'paturi', 'paturile'),
-  'bench': RoNoun('p', 'bănci', 'băncile'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': RoNoun('p', 'bănci de grădină', 'băncile de grădină'),
   'bicycle': RoNoun('p', 'biciclete', 'bicicletele'),
   'bin': RoNoun('p', 'coșuri de gunoi', 'coșurile de gunoi'),
   'blackboard': RoNoun('p', 'table', 'tablele'),
@@ -144,10 +145,16 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'corner counter': RoNoun('p', 'tejghele de colț', 'tejghelele de colț'),
   'corner desk': RoNoun('p', 'birouri de colț', 'birourile de colț'),
   'corner sofa': RoNoun('p', 'colțare', 'colțarele'),
-  'counter': RoNoun('p', 'tejghele', 'tejghelele'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': RoNoun(
+    'p',
+    'tejghele de vânzare',
+    'tejghelele de vânzare',
+  ),
   'cow': RoNoun('p', 'vaci', 'vacile'),
   'crate': RoNoun('p', 'lăzi', 'lăzile'),
-  'desk': RoNoun('p', 'birouri', 'birourile'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': RoNoun('p', 'pupitre', 'pupitrele'),
   'driver seat': RoNoun('p', 'scaune de mecanic', 'scaunele de mecanic'),
   'duck': RoNoun('p', 'rațe', 'rațele'),
   'flower bed': RoNoun('p', 'straturi de flori', 'straturile de flori'),
@@ -159,7 +166,7 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'kiosk': RoNoun('p', 'chioșcuri', 'chioșcurile'),
   'kitchen worktop': RoNoun('p', 'blaturi', 'blaturile'),
   'ladder': RoNoun('p', 'scări', 'scările'),
-  'lamp': RoNoun('p', 'lămpi stradale', 'lămpile stradale'),
+  'street lamp': RoNoun('p', 'lămpi stradale', 'lămpile stradale'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': RoNoun('p', 'lampadare', 'lampadarele'),
   'plank bridge': RoNoun('p', 'punți', 'punțile'),
@@ -187,7 +194,8 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'rose bush': RoNoun('p', 'tufe de trandafiri', 'tufele de trandafiri'),
   'safe': RoNoun('p', 'seifuri', 'seifurile'),
   'scratching post': RoNoun('pm', 'stâlpi de zgâriat', 'stâlpii de zgâriat'),
-  'seat': RoNoun('p', 'banchete', 'banchetele'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': RoNoun('p', 'banchete de tren', 'banchetele de tren'),
   'seat pair table': RoNoun('p', 'banchete cu măsuță', 'banchetele cu măsuță'),
   'seesaw': RoNoun('p', 'balansoare', 'balansoarele'),
   'service counter': RoNoun('p', 'ghișee', 'ghișeele'),
@@ -199,11 +207,17 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'sledge': RoNoun('p', 'săniuțe', 'săniuțele'),
   'sleigh': RoNoun('p', 'sănii', 'săniile'),
   'slide': RoNoun('p', 'tobogane', 'toboganele'),
-  'sofa': RoNoun('p', 'canapele', 'canapelele'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': RoNoun(
+    'p',
+    'canapele de două locuri',
+    'canapelele de două locuri',
+  ),
   'stool': RoNoun('p', 'taburete', 'taburetele'),
   'swim ring': RoNoun('pm', 'colaci de înot', 'colacii de înot'),
   'swing': RoNoun('p', 'leagăne', 'leagănele'),
-  'table': RoNoun('p', 'mese', 'mesele'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': RoNoun('p', 'mese mici', 'mesele mici'),
   'toboggan': RoNoun('p', 'sănii de lemn', 'săniile de lemn'),
   'tool bench': RoNoun('p', 'bancuri de scule', 'bancurile de scule'),
   'trough': RoNoun('p', 'troace', 'troacele'),
@@ -220,8 +234,10 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
 const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'chair': RoNoun('n', 'scaun', 'scaunul'),
   'bed': RoNoun('n', 'pat', 'patul'),
-  'rug': RoNoun('n', 'covor', 'covorul'),
-  'table': RoNoun('f', 'masă', 'masa'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'round rug': RoNoun('n', 'covor rotund', 'covorul rotund'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': RoNoun('f', 'masă mică', 'masa mică'),
   'shelf': RoNoun('n', 'raft', 'raftul'),
   // "Potted plant" in every language (owner, 2026-12-03, problem 49: the
   // fir tree is a plant too).
@@ -230,7 +246,8 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'tree': RoNoun('m', 'copac', 'copacul'),
   'car': RoNoun('f', 'mașină', 'mașina'),
   'long table': RoNoun('f', 'masă lungă', 'masa lungă'),
-  'counter': RoNoun('f', 'tejghea', 'tejgheaua'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': RoNoun('f', 'tejghea de vânzare', 'tejgheaua de vânzare'),
   'corner counter': RoNoun('f', 'tejghea de colț', 'tejgheaua de colț'),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). The owner's own Romanian words.
@@ -241,7 +258,8 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'bookcase': RoNoun('f', 'bibliotecă înaltă', 'biblioteca înaltă'),
   'hedge': RoNoun('n', 'gard viu', 'gardul viu'),
   'corner sofa': RoNoun('n', 'colțar', 'colțarul'),
-  'sofa': RoNoun('f', 'canapea', 'canapeaua'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': RoNoun('f', 'canapea de două locuri', 'canapeaua de două locuri'),
   'long sofa': RoNoun('f', 'canapea lungă', 'canapeaua lungă'),
   'long bench': RoNoun('f', 'bancă lungă', 'banca lungă'),
   'fence': RoNoun('n', 'gard', 'gardul'),
@@ -266,7 +284,8 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'sunbed': RoNoun('n', 'șezlong', 'șezlongul'),
   'umbrella': RoNoun('f', 'umbrelă', 'umbrela'),
   'palm': RoNoun('m', 'palmier', 'palmierul'),
-  'rock': RoNoun('m', 'bolovan', 'bolovanul'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small rock': RoNoun('m', 'bolovan mic', 'bolovanul mic'),
   'big rock': RoNoun('m', 'bolovan mare', 'bolovanul mare'),
   'canoe': RoNoun('f', 'canoe', 'canoea'),
   'raft': RoNoun('f', 'plută', 'pluta'),
@@ -295,10 +314,11 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'pine tree': RoNoun('m', 'pin', 'pinul'),
   'duck': RoNoun('f', 'rață', 'rața'),
   'campfire': RoNoun('n', 'foc de tabără', 'focul de tabără'),
-  'bench': RoNoun('f', 'bancă', 'banca'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': RoNoun('f', 'bancă de grădină', 'banca de grădină'),
   // A lamp post, as English "street lamp" (2026-12-06); "lampă" alone
   // until then reads as a lamp indoors. As "ceas stradal".
-  'lamp': RoNoun('f', 'lampă stradală', 'lampa stradală'),
+  'street lamp': RoNoun('f', 'lampă stradală', 'lampa stradală'),
   'display case': RoNoun('f', 'vitrină', 'vitrina'),
   'service counter': RoNoun('n', 'ghișeu', 'ghișeul'),
   'bookshelf': RoNoun('n', 'raft mic de cărți', 'raftul mic de cărți'),
@@ -344,12 +364,14 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'pig': RoNoun('m', 'porc', 'porcul'),
   'trough': RoNoun('f', 'troacă', 'troaca'),
   'wagon': RoNoun('f', 'căruță', 'căruța'),
-  'desk': RoNoun('n', 'birou', 'biroul'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': RoNoun('n', 'pupitru', 'pupitrul'),
   // A thick gym mat is drawn, not a straw "rogojină" (problem 108,
   // 2026-12-05).
   'mat': RoNoun('f', 'saltea de gimnastică', 'salteaua de gimnastică'),
   'blackboard': RoNoun('f', 'tablă', 'tabla'),
-  'seat': RoNoun('f', 'banchetă', 'bancheta'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': RoNoun('f', 'banchetă de tren', 'bancheta de tren'),
   'trunk': RoNoun('n', 'cufăr', 'cufărul'),
   'suitcase': RoNoun('f', 'valiză', 'valiza'),
   'stove': RoNoun('f', 'sobă', 'soba'),

@@ -192,7 +192,7 @@ area C Bathroom
 area D Hall
 area E Garage
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind z block bathtub
 kind p block plant

@@ -30,11 +30,11 @@ area C Cafe
 area D Sea
 area E Pier
 kind y block dune
-kind k block rock
+kind k block small rock
 kind x block big rock
 kind o block long table
 kind q sit swim ring
-kind t block table
+kind t block small table
 grid Beach 6 6
 C.. C.. Co2 Bx1 Bx1 B..
 C.. D.. Co2 B.. B.. B..

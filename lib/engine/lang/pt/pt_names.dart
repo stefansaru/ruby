@@ -94,7 +94,8 @@ const Map<String, N> brPlurals = <String, N>{
   'beach ball': ('bolas de praia', 'fp'),
   'beach grass': ('capim de duna', 'm'),
   'bed': ('camas', 'fp'),
-  'bench': ('bancos', 'mp'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': ('bancos de jardim', 'mp'),
   'bicycle': ('bicicletas', 'fp'),
   'bin': ('lixeiras', 'fp'),
   'blackboard': ('lousas', 'fp'),
@@ -119,10 +120,12 @@ const Map<String, N> brPlurals = <String, N>{
   'corner counter': ('balcões de canto', 'mp'),
   'corner desk': ('escrivaninhas de canto', 'fp'),
   'corner sofa': ('sofás de canto', 'mp'),
-  'counter': ('balcões', 'mp'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': ('balcões de vendas', 'mp'),
   'cow': ('vacas', 'fp'),
   'crate': ('caixotes', 'mp'),
-  'desk': ('escrivaninhas', 'fp'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': ('carteiras escolares', 'fp'),
   'driver seat': ('assentos do maquinista', 'mp'),
   'duck': ('patos', 'mp'),
   'flower bed': ('canteiros', 'mp'),
@@ -134,7 +137,7 @@ const Map<String, N> brPlurals = <String, N>{
   'kiosk': ('quiosques', 'mp'),
   'kitchen worktop': ('bancadas de cozinha', 'fp'),
   'ladder': ('escadas', 'fp'),
-  'lamp': ('postes de luz', 'mp'),
+  'street lamp': ('postes de luz', 'mp'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': ('luminárias de chão', 'fp'),
   'plank bridge': ('pinguelas', 'fp'),
@@ -162,7 +165,8 @@ const Map<String, N> brPlurals = <String, N>{
   'rose bush': ('roseiras', 'fp'),
   'safe': ('cofres', 'mp'),
   'scratching post': ('arranhadores', 'mp'),
-  'seat': ('assentos', 'mp'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': ('assentos de trem', 'mp'),
   'seat pair table': ('bancos com mesinha', 'mp'),
   'seesaw': ('gangorras', 'fp'),
   'service counter': ('guichês', 'mp'),
@@ -174,11 +178,13 @@ const Map<String, N> brPlurals = <String, N>{
   'sledge': ('trenozinhos', 'mp'),
   'sleigh': ('trenós', 'mp'),
   'slide': ('escorregadores', 'mp'),
-  'sofa': ('sofás', 'mp'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': ('sofás de dois lugares', 'mp'),
   'stool': ('banquinhos', 'mp'),
   'swim ring': ('boias', 'fp'),
   'swing': ('balanços', 'mp'),
-  'table': ('mesas', 'fp'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': ('mesas pequenas', 'fp'),
   'toboggan': ('trenós de madeira', 'mp'),
   'tool bench': ('bancadas de ferramentas', 'fp'),
   'trough': ('cochos', 'mp'),
@@ -195,8 +201,10 @@ const Map<String, N> brPlurals = <String, N>{
 const Map<String, N> brObjects = <String, N>{
   'chair': ('cadeira', 'f'),
   'bed': ('cama', 'f'),
-  'rug': ('tapete', 'm'),
-  'table': ('mesa', 'f'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'round rug': ('tapete redondo', 'm'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': ('mesa pequena', 'f'),
   'shelf': ('prateleira', 'f'),
   // A potted plant since 2026-12-03 (owner, problem 49: the fir tree is a
   // plant too; the same in every language). Draft, TODO 142.
@@ -204,7 +212,8 @@ const Map<String, N> brObjects = <String, N>{
   'tree': ('árvore', 'f'),
   'car': ('carro', 'm'),
   'long table': ('mesa comprida', 'f'),
-  'counter': ('balcão', 'm'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': ('balcão de vendas', 'm'),
   'corner counter': ('balcão de canto', 'm'),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). Agent draft.
@@ -213,7 +222,8 @@ const Map<String, N> brObjects = <String, N>{
   'bookcase': ('estante alta', 'f'),
   'hedge': ('cerca viva', 'f'),
   'corner sofa': ('sofá de canto', 'm'),
-  'sofa': ('sofá', 'm'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': ('sofá de dois lugares', 'm'),
   'long sofa': ('sofá comprido', 'm'),
   'long bench': ('banco comprido', 'm'),
   'fence': ('cerca', 'f'),
@@ -240,7 +250,8 @@ const Map<String, N> brObjects = <String, N>{
   'sunbed': ('espreguiçadeira', 'f'),
   'umbrella': ('guarda-sol', 'm'),
   'palm': ('palmeira', 'f'),
-  'rock': ('pedra', 'f'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small rock': ('pedra pequena', 'f'),
   'canoe': ('canoa', 'f'),
   'raft': ('balsa', 'f'),
   'volleyball net': ('rede de vôlei', 'f'),
@@ -272,10 +283,11 @@ const Map<String, N> brObjects = <String, N>{
   'pine tree': ('pinheiro', 'm'),
   'duck': ('pato', 'm'),
   'campfire': ('fogueira', 'f'),
-  'bench': ('banco', 'm'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': ('banco de jardim', 'm'),
   // A street lamp, English "street lamp" (owner's ruling of 2026-12-06 on
   // the name review); a "luminária" is a light indoors.
-  'lamp': ('poste de luz', 'm'),
+  'street lamp': ('poste de luz', 'm'),
   'display case': ('vitrine', 'f'),
   'service counter': ('guichê', 'm'),
   'bookshelf': ('estante pequena', 'f'),
@@ -381,12 +393,14 @@ const Map<String, N> brObjects = <String, N>{
   'pig': ('porco', 'm'),
   'trough': ('cocho', 'm'),
   'wagon': ('carroça', 'f'),
-  'desk': ('escrivaninha', 'f'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': ('carteira escolar', 'f'),
   // A thick gym mat is drawn: "colchonete", not a straw "esteira" (in
   // Brazil also a treadmill; problem 108, 2026-12-05).
   'mat': ('colchonete', 'm'),
   'blackboard': ('lousa', 'f'),
-  'seat': ('assento', 'm'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': ('assento de trem', 'm'),
   'trunk': ('baú', 'm'),
   'suitcase': ('mala', 'f'),
   'stove': ('fogão', 'm'),

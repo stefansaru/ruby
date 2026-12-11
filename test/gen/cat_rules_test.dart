@@ -35,7 +35,7 @@ String farm({
 }) =>
     'case $id\ntitle The Sleepy Mouse in the Field\nsetting farm_cat\n'
     'area A Field\narea P Pond\n$closed\n'
-    'kind b sit boat\nkind e $tree tree\nkind t block table\n$climb\n'
+    'kind b sit boat\nkind e $tree tree\nkind t block small table\n$climb\n'
     'grid Farm 4 4\n$rows\n'
     'person A Anna f\nperson B Ben m\nperson C Cora f\nsilent V Vera f\n'
     '$solution\n';
@@ -123,7 +123,7 @@ void main() {
         'tree', 'cat tree', 'bookcase', 'cardboard box', 'boat', 'raft', //
         'footbridge', 'chair', 'bed',
         // Since 2026-12-05 (GEN-073 and the vehicles ruling).
-        'table', 'counter', 'bus',
+        'small table', 'sales counter', 'bus',
         // Owner, 2026-12-07, problem 122: "I think they should be able to
         // stand on statues".
         'statue',
@@ -271,7 +271,10 @@ void main() {
       expect(
         catRuleFault(
           parseCase(
-            farm().replaceFirst('kind t block table', 'kind t block gadget'),
+            farm().replaceFirst(
+              'kind t block small table',
+              'kind t block gadget',
+            ),
           ),
         ),
         contains('no row for "gadget"'),

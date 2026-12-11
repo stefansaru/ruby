@@ -33,7 +33,7 @@ setting home
 area G Garden
 area H Hall
 kind j block fence
-kind r sit rug
+kind r sit round rug
 grid Home 4 4
 G.. Gj1 G.. G..
 G.. Gj1 G.. G..

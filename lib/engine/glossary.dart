@@ -140,7 +140,7 @@ clue A is in K''',
         '''
 area K Kitchen
 kind c sit chair
-kind t block table
+kind t block small table
 grid Home 4 4
 K.. K.. K.. K..
 K.. Kc. K.. K..
@@ -156,7 +156,7 @@ clue A is on c''',
         '''
 area K Kitchen
 area G Garden
-kind t block table
+kind t block small table
 grid Home 4 4
 K.. K.. K.. G..
 K.. K.. Kt. G..
@@ -228,7 +228,7 @@ clue A is areacorner''',
     scene:
         '''
 area K Kitchen
-kind t block table
+kind t block small table
 grid Home 4 4
 K.. K.. K.. K..
 K.. K.. Kt. K..
@@ -244,7 +244,7 @@ clue A is line row t''',
         '''
 area K Kitchen
 area G Garden
-kind t block table
+kind t block small table
 kind p block plant
 grid Home 4 4
 K.. K.. Kt. K..

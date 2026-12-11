@@ -189,7 +189,7 @@ void main() {
         'car',
         language,
       );
-      await objectCard('table_cats', Mode.cat, catPackCases, 'table', language);
+      await objectCard('table_cats', Mode.cat, catPackCases, 'small table', language);
     }
     speak(Language.enGb);
     Progress.language.value = Language.enGb;

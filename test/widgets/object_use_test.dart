@@ -18,7 +18,7 @@ title Use card
 setting home
 area L Living Room
 kind a sit chair
-kind b block table
+kind b block small table
 grid Home 4 4
 La. Lb. L.. L..
 L.. L.. L.. L..

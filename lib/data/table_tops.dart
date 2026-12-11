@@ -46,11 +46,11 @@ const List<String> topNames = <String>[
 /// The object kinds that get a top: those with a blank drawing (the first
 /// nine) and those that would use one when drawn blank in turn.
 const Set<String> tableKinds = <String>{
-  'table',
+  'small table',
   'dining table',
-  'desk',
+  'school desk',
   'long table',
-  'counter',
+  'sales counter',
   'kitchen worktop',
   'work table',
   'long desk',

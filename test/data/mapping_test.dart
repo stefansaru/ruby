@@ -90,7 +90,7 @@ void main() {
       expect(areasOf('skeleton'), <String>{'Dino Room'});
       // A lamp only blocks a square where it is a lamp post (input/problem5).
       // The train's Platform since the night of 2026-12-10 (GEN-092).
-      expect(areasOf('lamp'), <String>{'Street', 'Square', 'Park', 'Platform'});
+      expect(areasOf('street lamp'), <String>{'Street', 'Square', 'Park', 'Platform'});
       expect(areasOf('suitcase'), isNotEmpty);
       for (final s in settings) {
         for (final a in s.areas) {
@@ -98,9 +98,9 @@ void main() {
             // Furniture stays indoors; trees stay outdoors.
             if (const <String>{
               'bed',
-              'sofa',
+              'two-seat sofa',
               'shelf',
-              'desk',
+              'school desk',
             }.contains(k.name)) {
               expect(a.indoor, isTrue, reason: '${k.name} in ${a.name}');
             }
@@ -142,9 +142,9 @@ void main() {
                 if (a.allows(k)) a.name,
       };
       expect(
-        food.containsAll(rooms('counter')),
+        food.containsAll(rooms('sales counter')),
         isTrue,
-        reason: '${rooms('counter')}',
+        reason: '${rooms('sales counter')}',
       );
       expect(
         food.containsAll(rooms('corner counter')),
@@ -157,7 +157,7 @@ void main() {
         reason: '${rooms('shelf')}',
       );
       for (final room in <String>['Bank', 'Library', 'Hall']) {
-        expect(rooms('counter'), isNot(contains(room)));
+        expect(rooms('sales counter'), isNot(contains(room)));
         expect(rooms('shelf'), isNot(contains(room)));
       }
       // The counter's drawing has a till: a shop or cafe counter, not a
@@ -168,7 +168,7 @@ void main() {
       // all"); the Chocolate Shop and the Coffee House lost the bread
       // counter (owner, problems 82 to 84). The Canteens took the serving
       // counter in its place when it was drawn (input/new26, 2026-12-05).
-      expect(rooms('counter'), <String>{
+      expect(rooms('sales counter'), <String>{
         'Cafe', 'Bakery', 'Bistro', 'Cafe Room', //
       });
       expect(rooms('bar counter'), <String>{'Dining Car', 'Bar', 'Inn'});
@@ -246,7 +246,7 @@ void main() {
             for (final k in s.kinds)
               if (a.allows(k)) k.name,
           };
-          expect(names, isNot(contains('bench')), reason: '${s.id} ${a.name}');
+          expect(names, isNot(contains('garden bench')), reason: '${s.id} ${a.name}');
           if (a.name != 'Garage') {
             expect(names, isNot(contains('bin')), reason: '${s.id} ${a.name}');
           }
@@ -398,8 +398,8 @@ void main() {
         // The map viewers' report (owner, 2026-12-02, "Fix all"): the
         // hotel's desk is the school pupil's; benches and fences off the
         // ice; footbridges off the dry Paths.
-        ('hotel', 'Lobby', 'desk'), ('hotel', 'Suite', 'desk'),
-        ('hotel', 'Attic', 'desk'), ('village', 'Ice Rink', 'long bench'),
+        ('hotel', 'Lobby', 'school desk'), ('hotel', 'Suite', 'school desk'),
+        ('hotel', 'Attic', 'school desk'), ('village', 'Ice Rink', 'long bench'),
         ('village', 'Ice Rink', 'corner bench'),
         ('village', 'Ice Rink', 'fence'),
         ('stable', 'Frozen Pond', 'long bench'),
@@ -409,7 +409,7 @@ void main() {
       }
       expect(
         findSetting('hotel')!.kinds.map((KindSpec k) => k.name),
-        isNot(contains('desk')),
+        isNot(contains('school desk')),
       );
       // The waiting places: no park bench or street bin indoors, no jar
       // shelf outside food rooms and stores, no leafy tree in the snow.
@@ -425,7 +425,7 @@ void main() {
           };
           final room = '${s.id} ${a.name}';
           if (a.indoor) {
-            expect(names, isNot(contains('bench')), reason: room);
+            expect(names, isNot(contains('garden bench')), reason: room);
             expect(names, isNot(contains('bin')), reason: room);
           } else {
             expect(names, isNot(contains('mat')), reason: room);

@@ -31,9 +31,9 @@ area F Pier
 kind q sit swim ring
 kind j block beach ball
 kind y block dune
-kind k block rock
+kind k block small rock
 kind i sit picnic blanket
-kind n block counter
+kind n block sales counter
 kind c sit chair
 grid Beach 7 7
 A.. A.. F.. F.. F.. E.. E..

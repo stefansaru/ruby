@@ -22,10 +22,10 @@ setting home
 area K Kitchen
 area G Garden
 kind c sit chair
-kind r sit rug
-kind s sit sofa
+kind r sit round rug
+kind s sit two-seat sofa
 kind b sit car
-kind t block table
+kind t block small table
 grid Home 4 4
 Kc. Kc. Kr. G..
 Ks1 Ks1 K.. Gb1
@@ -62,10 +62,10 @@ void main() {
   final c = parseCase(_home);
   int kind(String name) => c.kinds.indexWhere((ObjectKind k) => k.name == name);
   final chair = kind('chair');
-  final rug = kind('rug');
-  final sofa = kind('sofa');
+  final rug = kind('round rug');
+  final sofa = kind('two-seat sofa');
   final car = kind('car');
-  final table = kind('table');
+  final table = kind('small table');
   const anna = 0;
   const ben = 1;
   final en = wordings[Language.enGb]!;
@@ -83,54 +83,68 @@ void main() {
     });
 
     test('GEN-074 English says "the" for the one, "a" for two or more', () {
-      expect(say(en, Is(anna, OnKind(rug))), 'She was on the rug.');
+      expect(say(en, Is(anna, OnKind(rug))), 'She was on the round rug.');
       expect(say(en, Is(anna, OnKind(chair))), 'She was on a chair.');
-      expect(say(en, Is(anna, BesideKind(sofa))), 'She was beside the sofa.');
+      expect(
+        say(en, Is(anna, BesideKind(sofa))),
+        'She was beside the two-seat sofa.',
+      );
       expect(
         say(en, Is(anna, Not(BesideKind(rug)))),
-        'She was not beside the rug.',
+        'She was not beside the round rug.',
       );
-      expect(say(en, Is(anna, Sees(table))), 'She could see the table.');
+      expect(say(en, Is(anna, Sees(table))), 'She could see the small table.');
       // A denied possession keeps its "no".
       expect(
         say(en, Is(ben, Not(LineHas(rug, row: true)))),
-        'He had no rug in his row.',
+        'He had no round rug in his row.',
       );
       expect(
         say(en, Is(ben, LineHas(rug, row: false))),
-        'He had the rug in his column, but was not on it.',
+        'He had the round rug in his column, but was not on it.',
       );
     });
 
     test('GEN-074 Romanian: the bare noun after a preposition, the articled '
-        'one after a verb', () {
-      expect(say(ro, Is(anna, OnKind(rug))), 'Era pe covor.');
+        'one after a verb or with its adjective', () {
+      // The bare noun: the car is one word. Since 2026-12-11 the rug is a
+      // "covor rotund" and the sofa a "canapea de două locuri" (owner: no
+      // vague object names); a noun with its adjective keeps its article
+      // after "pe" and "lângă".
+      expect(say(ro, Is(anna, BesideKind(car))), 'Era lângă mașină.');
+      expect(say(ro, Is(anna, OnKind(rug))), 'Era pe covorul rotund.');
       expect(say(ro, Is(anna, OnKind(chair))), 'Era pe un scaun.');
-      expect(say(ro, Is(anna, BesideKind(sofa))), 'Era lângă canapea.');
-      expect(say(ro, Is(anna, Not(BesideKind(rug)))), 'Nu era lângă covor.');
-      expect(say(ro, Is(anna, Sees(table))), 'Putea vedea masa.');
+      expect(
+        say(ro, Is(anna, BesideKind(sofa))),
+        'Era lângă canapeaua de două locuri.',
+      );
+      expect(
+        say(ro, Is(anna, Not(BesideKind(rug)))),
+        'Nu era lângă covorul rotund.',
+      );
+      expect(say(ro, Is(anna, Sees(table))), 'Putea vedea masa mică.');
       expect(
         say(ro, Is(ben, Not(LineHas(rug, row: true)))),
-        'Nu avea niciun covor pe rândul său.',
+        'Nu avea niciun covor rotund pe rândul său.',
       );
     });
 
     test('GEN-074 the other languages take their article for the one', () {
       expect(
         say(wordings[Language.fr]!, Is(anna, OnKind(rug))),
-        contains('sur le tapis'),
+        contains('sur le tapis rond'),
       );
       expect(
         say(wordings[Language.es]!, Is(anna, BesideKind(rug))),
-        contains('junto a la alfombra'),
+        contains('junto a la alfombra redonda'),
       );
       expect(
         say(wordings[Language.ptBr]!, Is(anna, BesideKind(rug))),
-        contains('ao lado do tapete'),
+        contains('ao lado do tapete redondo'),
       );
       expect(
         say(wordings[Language.ptBr]!, Is(anna, OnKind(rug))),
-        contains('no tapete'),
+        contains('no tapete redondo'),
       );
       for (final w in wordings.values) {
         expect(say(w, Is(anna, OnKind(rug))), isNotEmpty);
@@ -151,7 +165,7 @@ void main() {
           stripLinks(en.solvedLine(c, onRug, mode)),
           // The object first (owner, 2026-12-06); "on" in every mode
           // since 2026-12-07, when nothing is taken "from" it any more.
-          '**Anna** found the ${f.name} on the rug in the **Kitchen**.',
+          '**Anna** found the ${f.name} on the round rug in the **Kitchen**.',
         );
         expect(
           stripLinks(en.solvedLine(c, onFloor, mode)),
@@ -165,10 +179,10 @@ void main() {
       // (owner, problems 109 and 110).
       final lost = stripLinks(ro.solvedLine(c, onRug, Mode.detective));
       expect(lost, startsWith('**Anna** a găsit '));
-      expect(lost, endsWith(' în **bucătărie**, pe covor.'));
+      expect(lost, endsWith(' în **bucătărie**, pe covorul rotund.'));
       final found = stripLinks(ro.solvedLine(c, onRug, Mode.cat));
       expect(found, startsWith('**Anna** a găsit '));
-      expect(found, endsWith(' în **bucătărie**, pe covor.'));
+      expect(found, endsWith(' în **bucătărie**, pe covorul rotund.'));
       expect(
         stripLinks(ro.solvedLine(c, onFloor, Mode.cat)),
         endsWith(' în **bucătărie**.'),

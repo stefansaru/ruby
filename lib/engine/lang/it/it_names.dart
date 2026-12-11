@@ -168,7 +168,8 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'beach ball': ItNoun.mp('palloni da spiaggia'),
   'beach grass': ItNoun.mp("ciuffi d'erba"),
   'bed': ItNoun.mp('letti'),
-  'bench': ItNoun.fp('panchine'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': ItNoun.fp('panchine da giardino'),
   'bicycle': ItNoun.fp('biciclette'),
   'bin': ItNoun.fp('pattumiere'),
   'blackboard': ItNoun.fp('lavagne'),
@@ -193,10 +194,12 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'corner counter': ItNoun.mp('banconi ad angolo'),
   'corner desk': ItNoun.fp('scrivanie ad angolo'),
   'corner sofa': ItNoun.mp('divani ad angolo'),
-  'counter': ItNoun.mp('banconi'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': ItNoun.mp('banconi di vendita'),
   'cow': ItNoun.fp('mucche'),
   'crate': ItNoun.fp('casse di legno'),
-  'desk': ItNoun.fp('scrivanie'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': ItNoun.mp('banchi di scuola'),
   'driver seat': ItNoun.mp('sedili del macchinista'),
   'duck': ItNoun.fp('anatre'),
   'flower bed': ItNoun.fp('aiuole'),
@@ -208,7 +211,7 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'kiosk': ItNoun.fp('edicole'),
   'kitchen worktop': ItNoun.mp('ripiani'),
   'ladder': ItNoun.fp('scale a pioli'),
-  'lamp': ItNoun.mp('lampioni'),
+  'street lamp': ItNoun.mp('lampioni'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': ItNoun.fp('lampade a stelo'),
   'plank bridge': ItNoun.fp('passerelle'),
@@ -236,7 +239,8 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'rose bush': ItNoun.mp('cespugli di rose'),
   'safe': ItNoun.fp('casseforti'),
   'scratching post': ItNoun.mp('tiragraffi'),
-  'seat': ItNoun.mp('sedili'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': ItNoun.mp('sedili del treno'),
   'seat pair table': ItNoun.mp('sedili con tavolino'),
   'seesaw': ItNoun.mp('dondoli'),
   'service counter': ItNoun.mp('sportelli'),
@@ -248,11 +252,13 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'sledge': ItNoun.mp('slittini'),
   'sleigh': ItNoun.fp('slitte'),
   'slide': ItNoun.mp('scivoli'),
-  'sofa': ItNoun.mp('divani'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': ItNoun.mp('divani a due posti'),
   'stool': ItNoun.mp('sgabelli'),
   'swim ring': ItNoun.mp('salvagenti'),
   'swing': ItNoun.fp('altalene'),
-  'table': ItNoun.mp('tavoli'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': ItNoun.mp('tavoli piccoli'),
   'toboggan': ItNoun.mp('toboga'),
   'tool bench': ItNoun.mp('banchi degli attrezzi'),
   'trough': ItNoun.mp('abbeveratoi'),
@@ -279,7 +285,8 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'beach ball': ItNoun.m('pallone da spiaggia'),
   'beanbag': ItNoun.m('pouf'),
   'bed': ItNoun.m('letto'),
-  'bench': ItNoun.f('panchina'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': ItNoun.f('panchina da giardino'),
   'bicycle': ItNoun.f('bicicletta'),
   // A boulder: its own word, not "big rock" (GEN-069).
   'big rock': ItNoun.m('masso'),
@@ -307,10 +314,12 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'corner counter': ItNoun.m('bancone ad angolo'),
   'corner desk': ItNoun.f('scrivania ad angolo'),
   'corner sofa': ItNoun.m('divano ad angolo'),
-  'counter': ItNoun.m('bancone'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': ItNoun.m('bancone di vendita'),
   'cow': ItNoun.f('mucca'),
   'crate': ItNoun.f('cassa di legno'),
-  'desk': ItNoun.f('scrivania'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': ItNoun.m('banco di scuola'),
   'display case': ItNoun.f('vetrina'),
   'service counter': ItNoun.m('sportello'),
   // English "worktop": "cucina" is the Kitchen's name (problem 80).
@@ -416,7 +425,7 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'kiosk': ItNoun.f('edicola'),
   'ladder': ItNoun.f('scala a pioli'),
   // A lamp post, English "street lamp" since 2026-12-06 (owner).
-  'lamp': ItNoun.m('lampione'),
+  'street lamp': ItNoun.m('lampione'),
   'lantern': ItNoun.f('lanterna'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts for the
   // native reader (TODO 265). Not "lampada da tavolo", which would hold the
@@ -464,12 +473,15 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   // One clump of them is one object: a reed bed, singular.
   'reeds': ItNoun.m('canneto'),
   'rickshaw': ItNoun.m('risciò'),
-  'rock': ItNoun.f('roccia'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small rock': ItNoun.f('piccola roccia'),
   'rose bush': ItNoun.m('cespuglio di rose'),
-  'rug': ItNoun.m('tappeto'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'round rug': ItNoun.m('tappeto rotondo'),
   'sack': ItNoun.m('sacco'),
   'screen': ItNoun.m('schermo'),
-  'seat': ItNoun.m('sedile'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': ItNoun.m('sedile del treno'),
   'seesaw': ItNoun.m('dondolo'),
   'server': ItNoun.m('server'),
   'shelf': ItNoun.m('scaffale'),
@@ -478,7 +490,8 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'sleigh': ItNoun.f('slitta'),
   'slide': ItNoun.m('scivolo'),
   'snow pile': ItNoun.m('mucchio di neve'),
-  'sofa': ItNoun.m('divano'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': ItNoun.m('divano a due posti'),
   'speaker': ItNoun.f('cassa acustica'),
   'stall': ItNoun.f('bancarella'),
   'statue': ItNoun.f('statua'),
@@ -489,7 +502,8 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'surfboard': ItNoun.f('tavola da surf'),
   'swim ring': ItNoun.m('salvagente'),
   'swing': ItNoun.f('altalena'),
-  'table': ItNoun.m('tavolo'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': ItNoun.m('tavolo piccolo'),
   'tent': ItNoun.f('tenda'),
   'towel': ItNoun.m('asciugamano'),
   'tractor': ItNoun.m('trattore'),

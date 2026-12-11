@@ -111,7 +111,8 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'beach ball': EsNoun.fp('pelotas de playa'),
   'beach grass': EsNoun.f('hierba de duna'),
   'bed': EsNoun.fp('camas'),
-  'bench': EsNoun.mp('bancos'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': EsNoun.mp('bancos de jardín'),
   'bicycle': EsNoun.fp('bicicletas'),
   'bin': EsNoun.fp('papeleras'),
   'blackboard': EsNoun.fp('pizarras'),
@@ -136,10 +137,12 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'corner counter': EsNoun.mp('mostradores de esquina'),
   'corner desk': EsNoun.mp('escritorios de esquina'),
   'corner sofa': EsNoun.mp('sofás de esquina'),
-  'counter': EsNoun.mp('mostradores'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': EsNoun.mp('mostradores de venta'),
   'cow': EsNoun.fp('vacas'),
   'crate': EsNoun.mp('cajones de madera'),
-  'desk': EsNoun.mp('escritorios'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': EsNoun.mp('pupitres'),
   'driver seat': EsNoun.mp('asientos del maquinista'),
   'duck': EsNoun.mp('patos'),
   'flower bed': EsNoun.mp('parterres'),
@@ -151,7 +154,7 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'kiosk': EsNoun.mp('quioscos'),
   'kitchen worktop': EsNoun.fp('encimeras'),
   'ladder': EsNoun.fp('escaleras'),
-  'lamp': EsNoun.fp('farolas'),
+  'street lamp': EsNoun.fp('farolas'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': EsNoun.fp('lámparas de pie'),
   'plank bridge': EsNoun.fp('pasarelas'),
@@ -178,7 +181,8 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'rose bush': EsNoun.mp('rosales'),
   'safe': EsNoun.fp('cajas fuertes'),
   'scratching post': EsNoun.mp('rascadores'),
-  'seat': EsNoun.mp('asientos'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': EsNoun.mp('asientos de tren'),
   'seat pair table': EsNoun.mp('asientos con mesita'),
   'seesaw': EsNoun.mp('balancines'),
   'service counter': EsNoun.fp('ventanillas'),
@@ -190,11 +194,13 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'sledge': EsNoun.mp('trineos pequeños'),
   'sleigh': EsNoun.mp('trineos'),
   'slide': EsNoun.mp('toboganes'),
-  'sofa': EsNoun.mp('sofás'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': EsNoun.mp('sofás de dos plazas'),
   'stool': EsNoun.mp('taburetes'),
   'swim ring': EsNoun.mp('flotadores'),
   'swing': EsNoun.mp('columpios'),
-  'table': EsNoun.fp('mesas'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': EsNoun.fp('mesas pequeñas'),
   'toboggan': EsNoun.mp('trineos de madera'),
   'tool bench': EsNoun.mp('bancos de herramientas'),
   'trough': EsNoun.mp('abrevaderos'),
@@ -219,7 +225,8 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'beach ball': EsNoun.f('pelota de playa'),
   'beanbag': EsNoun.m('puf'),
   'bed': EsNoun.f('cama'),
-  'bench': EsNoun.m('banco'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': EsNoun.m('banco de jardín'),
   'bicycle': EsNoun.f('bicicleta'),
   'big rock': EsNoun.f('roca grande'),
   'bin': EsNoun.f('papelera'),
@@ -245,13 +252,15 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'corner counter': EsNoun.m('mostrador de esquina'),
   'corner desk': EsNoun.m('escritorio de esquina'),
   'corner sofa': EsNoun.m('sofá de esquina'),
-  'counter': EsNoun.m('mostrador'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': EsNoun.m('mostrador de venta'),
   'cow': EsNoun.f('vaca'),
   // "cajón de madera" (the coordinator under the owner's permission,
   // 2026-12-08, a tester's question: "caja" read as the cardboard box,
   // "caja de cartón"); "caja" until then.
   'crate': EsNoun.m('cajón de madera'),
-  'desk': EsNoun.m('escritorio'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': EsNoun.m('pupitre'),
   'display case': EsNoun.f('vitrina'),
   'service counter': EsNoun.f('ventanilla'),
   'bookshelf': EsNoun.f('estantería pequeña'),
@@ -381,7 +390,7 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'ice hole': EsNoun.m('agujero en el hielo'),
   'kiosk': EsNoun.m('quiosco'),
   'ladder': EsNoun.f('escalera'),
-  'lamp': EsNoun.f('farola'),
+  'street lamp': EsNoun.f('farola'),
   'lantern': EsNoun.m('farol'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts for the
   // native reader (TODO 142). Not "lámpara de mesa", which would hold the
@@ -422,12 +431,15 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   // One clump of them is one object; Spanish says it in the plural too.
   'reeds': EsNoun.mp('juncos'),
   'rickshaw': EsNoun.m('rickshaw'),
-  'rock': EsNoun.f('roca'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small rock': EsNoun.f('roca pequeña'),
   'rose bush': EsNoun.m('rosal'),
-  'rug': EsNoun.f('alfombra'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'round rug': EsNoun.f('alfombra redonda'),
   'sack': EsNoun.m('saco'),
   'screen': EsNoun.f('pantalla'),
-  'seat': EsNoun.m('asiento'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': EsNoun.m('asiento de tren'),
   'seesaw': EsNoun.m('balancín'),
   'server': EsNoun.m('servidor'),
   'shelf': EsNoun.m('estante'),
@@ -436,7 +448,8 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'sleigh': EsNoun.m('trineo'),
   'slide': EsNoun.m('tobogán'),
   'snow pile': EsNoun.m('montón de nieve'),
-  'sofa': EsNoun.m('sofá'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': EsNoun.m('sofá de dos plazas'),
   'speaker': EsNoun.m('altavoz'),
   'stall': EsNoun.m('puesto'),
   'statue': EsNoun.f('estatua'),
@@ -447,7 +460,8 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'surfboard': EsNoun.f('tabla de surf'),
   'swim ring': EsNoun.m('flotador'),
   'swing': EsNoun.m('columpio'),
-  'table': EsNoun.f('mesa'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': EsNoun.f('mesa pequeña'),
   'tent': EsNoun.f('tienda de campaña'),
   'towel': EsNoun.f('toalla'),
   'tractor': EsNoun.m('tractor'),

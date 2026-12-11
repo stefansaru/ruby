@@ -366,7 +366,7 @@ void main() {
           for (final k in s.kinds.where(a.allows)) {
             expect(
               <String>{
-                'sofa', 'long sofa', 'bed', 'rug', 'long rug', 'long bench', //
+                'two-seat sofa', 'long sofa', 'bed', 'round rug', 'long rug', 'long bench', //
               },
               isNot(contains(k.name)),
               reason: '${s.id} ${a.name}',
@@ -415,7 +415,7 @@ void main() {
         expect(listed, <String>{
           // No wooden crate in the modern cab (room audit, owner
           // 2026-12-05).
-          'seat', 'control desk', 'driver seat', 'control console', //
+          'train seat', 'control desk', 'driver seat', 'control console', //
         }, reason: id);
         final musts = <String>{
           for (final k in s.kinds)

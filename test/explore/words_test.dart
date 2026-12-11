@@ -209,7 +209,6 @@ class Names {
             // The English names to match the drawings (owner, 2026-12-06).
             'coffee bar' => 'espresso counter',
             'mat' => 'gym mat',
-            'lamp' => 'street lamp',
             'coffee sacks' => 'bean sacks',
             'chocolate fountain' => 'cocoa fountain',
             'toy counter' => 'teddy counter',
@@ -745,7 +744,7 @@ void _checkerTest() {
 area K Kitchen
 area G Garden
 kind c sit chair
-kind t block table
+kind t block small table
 person A Anna f
 person B Ben m
 silent V Vera f
@@ -832,7 +831,7 @@ silent V Vera f
       'She had a chair in her row.',
       ok: false,
     );
-    story(Story.cats, 'A is line row t', 'She had a table in her row.');
+    story(Story.cats, 'A is line row t', 'She had a small table in her row.');
     story(Story.cats, '* group f on c', 'Every female was on a chair.');
     story(Story.christmas, '* group m on c', 'Every boy was on a chair.');
     story(

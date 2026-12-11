@@ -245,7 +245,8 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'beach ball': DeNoun('Wasserbälle', _p),
   'beach grass': DeNoun('Strandgras', _n),
   'bed': DeNoun('Betten', _p),
-  'bench': DeNoun('Bänke', _p),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': DeNoun('Gartenbänke', _p),
   'bicycle': DeNoun('Fahrräder', _p),
   'bin': DeNoun('Mülleimer', _p),
   'blackboard': DeNoun('Tafeln', _p),
@@ -270,10 +271,12 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'corner counter': DeNoun('Ecktheken', _p),
   'corner desk': DeNoun('Eckschreibtische', _p),
   'corner sofa': DeNoun('Ecksofas', _p),
-  'counter': DeNoun('Theken', _p),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': DeNoun('Verkaufstheken', _p),
   'cow': DeNoun('Kühe', _p),
   'crate': DeNoun('Holzkisten', _p),
-  'desk': DeNoun('Schreibtische', _p),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': DeNoun('Schulpulte', _p),
   'driver seat': DeNoun('Fahrersitze', _p),
   'duck': DeNoun('Enten', _p),
   'flower bed': DeNoun('Blumenbeete', _p),
@@ -285,7 +288,7 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'kiosk': DeNoun('Kioske', _p),
   'kitchen worktop': DeNoun('Arbeitsplatten', _p),
   'ladder': DeNoun('Leitern', _p),
-  'lamp': DeNoun('Straßenlaternen', _p),
+  'street lamp': DeNoun('Straßenlaternen', _p),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': DeNoun(
     'Standlampen',
@@ -316,7 +319,8 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'rose bush': DeNoun('Rosensträucher', _p),
   'safe': DeNoun('Tresore', _p),
   'scratching post': DeNoun('Kratzpfosten', _p),
-  'seat': DeNoun('Sitze', _p),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': DeNoun('Zugsitze', _p),
   'seat pair table': DeNoun('Sitze', _p, tail: ' mit Tisch'),
   'seesaw': DeNoun('Wippen', _p),
   'service counter': DeNoun('Schalter', _p),
@@ -328,11 +332,13 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'sledge': DeNoun('Schlitten', _p),
   'sleigh': DeNoun('Rentierschlitten', _p),
   'slide': DeNoun('Rutschen', _p),
-  'sofa': DeNoun('Sofas', _p),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': DeNoun('Zweiersofas', _p),
   'stool': DeNoun('Hocker', _p),
   'swim ring': DeNoun('Schwimmringe', _p),
   'swing': DeNoun('Schaukeln', _p),
-  'table': DeNoun('Tische', _p),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': DeNoun('Tische', _p, adj: 'klein'),
   'toboggan': DeNoun('Holzrodel', _p),
   'tool bench': DeNoun('Werkzeugbänke', _p),
   'trough': DeNoun('Tröge', _p),
@@ -354,15 +360,18 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
 const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'chair': DeNoun('Stuhl', _m),
   'bed': DeNoun('Bett', _n),
-  'rug': DeNoun('Teppich', _m),
-  'table': DeNoun('Tisch', _m),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'round rug': DeNoun('Teppich', _m, adj: 'rund'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': DeNoun('Tisch', _m, adj: 'klein'),
   'shelf': DeNoun('Regal', _n),
   // A "potted plant" (owner, problem 49: a Christmas tree is a plant too).
   'plant': DeNoun('Topfpflanze', _f),
   'tree': DeNoun('Baum', _m),
   'car': DeNoun('Auto', _n),
   'long table': DeNoun('Tisch', _m, adj: 'lang'),
-  'counter': DeNoun('Theke', _f),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': DeNoun('Verkaufstheke', _f),
   'corner counter': DeNoun('Ecktheke', _f),
   // "Tall" and "small" as English (owner, problems 73, 77, 112: the
   // bookcase is drawn standing up, in every language "tall").
@@ -370,7 +379,8 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'bookshelf': DeNoun('Bücherregal', _n, adj: 'klein'),
   'hedge': DeNoun('Hecke', _f),
   'corner sofa': DeNoun('Ecksofa', _n),
-  'sofa': DeNoun('Sofa', _n),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': DeNoun('Zweiersofa', _n),
   'long sofa': DeNoun('Sofa', _n, adj: 'lang'),
   'long bench': DeNoun('Bank', _f, adj: 'lang'),
   'fence': DeNoun('Zaun', _m),
@@ -397,7 +407,8 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'sunbed': DeNoun('Sonnenliege', _f),
   'umbrella': DeNoun('Sonnenschirm', _m),
   'palm': DeNoun('Palme', _f),
-  'rock': DeNoun('Felsen', _m),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small rock': DeNoun('Felsen', _m, adj: 'klein'),
   'canoe': DeNoun('Kanu', _n),
   'raft': DeNoun('Floß', _n),
   'volleyball net': DeNoun('Volleyballnetz', _n),
@@ -428,9 +439,10 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'pine tree': DeNoun('Kiefer', _f),
   'duck': DeNoun('Ente', _f),
   'campfire': DeNoun('Lagerfeuer', _n),
-  'bench': DeNoun('Bank', _f),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': DeNoun('Gartenbank', _f),
   // A lamp post, "street lamp" in English (owner, 2026-12-06).
-  'lamp': DeNoun('Straßenlaterne', _f),
+  'street lamp': DeNoun('Straßenlaterne', _f),
   'display case': DeNoun('Vitrine', _f),
   'service counter': DeNoun('Schalter', _m),
   'kitchen worktop': DeNoun('Arbeitsplatte', _f),
@@ -470,11 +482,13 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'pig': DeNoun('Schwein', _n),
   'trough': DeNoun('Trog', _m),
   'wagon': DeNoun('Holzwagen', _m),
-  'desk': DeNoun('Schreibtisch', _m),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': DeNoun('Schulpult', _n),
   // A thick gym mat, "gym mat" in English (owner, 2026-12-06).
   'mat': DeNoun('Turnmatte', _f),
   'blackboard': DeNoun('Tafel', _f),
-  'seat': DeNoun('Sitz', _m),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': DeNoun('Zugsitz', _m),
   'trunk': DeNoun('Truhe', _f),
   'suitcase': DeNoun('Koffer', _m),
   'stove': DeNoun('Ofen', _m),

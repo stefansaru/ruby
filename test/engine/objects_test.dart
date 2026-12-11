@@ -22,7 +22,7 @@ area F Field
 kind a sit tractor
 kind b sit bed
 kind c sit chair
-kind s sit sofa
+kind s sit two-seat sofa
 grid Farm 4 4
 H.. Hb1 Hc. Ha.
 H.. Hb1 H.. H..
@@ -74,11 +74,11 @@ void main() {
     expect(beside.test(c, at('A2')), isFalse);
     // The sofa round the corner: on any of its squares, not beside it;
     // in its hollow, it is on two sides.
-    final sofa = BesideKind(kind('sofa'));
+    final sofa = BesideKind(kind('two-seat sofa'));
     for (final on in <String>['C3', 'C4', 'D4']) {
       expect(sofa.test(c, at(on)), isFalse, reason: on);
     }
-    expect(BesideKind(kind('sofa'), exactly: 2).test(c, at('D3')), isTrue);
+    expect(BesideKind(kind('two-seat sofa'), exactly: 2).test(c, at('D3')), isTrue);
   });
 
   test('GEN-047 someone on an object does not see it or have it in their '
@@ -117,7 +117,7 @@ title X
 setting home
 area A Hall
 area B Kitchen
-kind r sit rug
+kind r sit round rug
 kind c sit chair
 grid Home 3 3
 Ar. A.. B..
@@ -133,8 +133,8 @@ solution A=1:3:3 B=1:1:2 V=1:2:1
     final h = parseCase(rugs);
     int sq(String s) => lessonSquare(h, s);
     int k(String name) => h.kinds.indexWhere((ObjectKind o) => o.name == name);
-    final column = LineHas(k('rug'), row: false);
-    final row = LineHas(k('rug'), row: true);
+    final column = LineHas(k('round rug'), row: false);
+    final row = LineHas(k('round rug'), row: true);
     // Two rugs in column A, A1 and A2: on either, no rug in the column.
     expect(column.test(h, sq('A1')), isFalse);
     expect(column.test(h, sq('A2')), isFalse);
@@ -171,16 +171,16 @@ solution A=1:3:3 B=1:1:2 V=1:2:1
     final oracle = Oracle(farm);
     for (final (line, test) in <(String, CellTest)>[
       ('beside a', BesideKind(kind('tractor'))),
-      ('beside s', BesideKind(kind('sofa'))),
-      ('beside s x2', BesideKind(kind('sofa'), exactly: 2)),
+      ('beside s', BesideKind(kind('two-seat sofa'))),
+      ('beside s x2', BesideKind(kind('two-seat sofa'), exactly: 2)),
       ('beside b', BesideKind(kind('bed'))),
       ('sees a', Sees(kind('tractor'))),
       ('sees b', Sees(kind('bed'))),
-      ('sees s', Sees(kind('sofa'))),
+      ('sees s', Sees(kind('two-seat sofa'))),
       ('line row a', LineHas(kind('tractor'), row: true)),
       ('line col a', LineHas(kind('tractor'), row: false)),
-      ('line row s', LineHas(kind('sofa'), row: true)),
-      ('line col s', LineHas(kind('sofa'), row: false)),
+      ('line row s', LineHas(kind('two-seat sofa'), row: true)),
+      ('line col s', LineHas(kind('two-seat sofa'), row: false)),
     ]) {
       final asked = oracle.squareTest(line.split(' '));
       for (final x in c.cells) {

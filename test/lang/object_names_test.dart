@@ -65,235 +65,85 @@ Set<String> alikePairs(Wording w, List<SettingDef> places) {
 /// "table" and "long table"; the ruling of 2026-12-04 renamed only the
 /// bookshelf, the bookcase and the bush). A pair leaves this list when its
 /// names change (the test then says so) or when the owner rules it is no
-/// confusion; a new pair fails the test.
+/// confusion; a new pair fails the test. The pairs of the bench, table,
+/// counter, sofa, desk, rug, lamp, seat and rock left it on 2026-12-11, when
+/// those nine were renamed (owner: "rename 'bench' to
+/// 'somethingsomething_bench' e.g. 'garden_bench' in order to avoid having
+/// vague objects"): the garden bench, small table, sales counter, two-seat
+/// sofa, school desk, round rug, street lamp, train seat and small rock.
 const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
   // Italian (2026-12-07, agent draft, TODO 142): the same one-thing-in-two-
   // sizes pairs as every language, nothing else.
-  'it': <String>{
-    'bench / corner bench',
-    'bench / long bench',
-    'cat tree / tree',
-    'corner counter / counter',
-    'corner desk / desk',
-    'corner sofa / sofa',
-    'dining table / table',
-    'driver seat / seat',
-    'fallen tree / tree',
-    'long rug / rug',
-    'long sofa / sofa',
-    'long table / table',
-    'seat / seat pair table',
-    'table / work table',
-  },
+  'it': <String>{'cat tree / tree', 'fallen tree / tree'},
   'en-GB': <String>{
     'apple tree / tree',
-    'bar counter / counter',
     'bed / cat bed',
     'bed / flower bed',
-    'bench / corner bench',
-    'bench / long bench',
-    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
-    // more bench, as the long bench.
-    'bench / park bench',
-    'big rock / rock',
     'cat tree / tree',
-    'corner counter / counter',
-    'corner desk / desk',
-    'corner sofa / sofa',
-    'counter / service counter',
-    'dining table / table',
-    'driver seat / seat',
     'fallen tree / tree',
     'log / log pile',
-    'long rug / rug',
-    'long sofa / sofa',
-    'long table / table',
     'pine tree / tree',
-    'pool table / table',
-    'rock / rock pool',
-    'seat / seat pair table',
-    'seat pair table / table',
-    'table / work table',
   },
   'en-US': <String>{
     'apple tree / tree',
-    'bar counter / counter',
     'bed / cat bed',
     'bed / flower bed',
-    'bench / corner bench',
-    'bench / long bench',
-    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
-    // more bench, as the long bench.
-    'bench / park bench',
-    'big rock / rock',
     'cat tree / tree',
     'chair / sunbed',
-    'corner counter / counter',
-    'corner desk / desk',
-    'corner sofa / sofa',
-    'counter / service counter',
-    'dining table / table',
-    'driver seat / seat',
     'fallen tree / tree',
     'log / log pile',
-    'long rug / rug',
-    'long sofa / sofa',
-    'long table / table',
     'pine tree / tree',
-    'pool table / table',
-    'seat / seat pair table',
-    'seat pair table / table',
-    'table / work table',
   },
   // German (agent draft, 2026-12-07): the size and shape pairs every
   // language has; German joins most others into one word ("Ecksofa",
   // "Esstisch", "Läufer"), so they are not alike.
-  'de': <String>{
-    'bench / long bench',
-    'fallen tree / tree',
-    'long sofa / sofa',
-    'long table / table',
-    'seat / seat pair table',
-    'seat pair table / table',
-  },
+  'de': <String>{'fallen tree / tree'},
   'fr': <String>{
-    'bar counter / counter',
     'basket / cat bed',
-    'bench / corner bench',
-    'bench / long bench',
-    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
-    // more bench, as the long bench.
-    'bench / park bench',
-    'big rock / rock',
     'cat tree / tree',
-    'corner counter / counter',
-    'corner desk / desk',
-    'corner sofa / sofa',
-    'dining table / table',
-    'driver seat / seat',
     'fallen tree / tree',
-    'long rug / rug',
-    'long sofa / sofa',
-    'long table / table',
-    'seat / seat pair table',
     'sledge / toboggan',
-    'table / work table',
     // The toy rack, the owner's word (2026-12-06, TODO 261: "Allow, as in Romanian").
     'drying rack / shelf',
-    // R34 (2026-12-09): the shop counter is the "comptoir-caisse", as the
-    // campaign proposed, so that it is no longer the crate's "caisse"; it
-    // is one more counter beside the "comptoir" (open for the owner).
-    'counter / shop counter',
   },
   'pl': <String>{
     'ball basket / bin',
-    'bar counter / counter',
-    'bench / corner bench',
-    'bench / long bench',
-    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
-    // more bench, as the long bench.
-    'bench / park bench',
-    'corner counter / counter',
-    'corner desk / desk',
     'crate / feed bin',
-    'dining table / table',
     'fallen tree / tree',
-    'long rug / rug',
-    'long sofa / sofa',
-    'long table / table',
-    'pool table / table',
-    'seat / seat pair table',
     // The toboggan "drewniane sanki" since 2026-12-06 (owner's ruling on
     // the name review: "tobogan" reads as a slide); the review keeps the
     // pair with this list, as French "luge en bois" and Spanish "trineo de
     // madera".
     'sledge / toboggan',
     'seesaw / swing',
-    'table / tool bench',
-    'table / work table',
-    'table / workbench',
     // The toy rack, the owner's word (2026-12-06, TODO 261: "Allow, as in Romanian").
     'drying rack / shelf',
   },
   'pt-BR': <String>{
-    'bar counter / counter',
     'beach grass / dune',
-    'bench / corner bench',
-    'bench / long bench',
-    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
-    // more bench, as the long bench.
-    'bench / park bench',
-    // "barranco de neve" and "torre para gatos" since 2026-12-06 (ChatGPT +
-    // Gemini (second opinion)): no longer alike "banco" and "árvore".
-    'bench / window seat',
-    'corner counter / counter',
-    'corner desk / desk',
-    'corner sofa / sofa',
-    'dining table / table',
-    'driver seat / seat',
     'fallen tree / tree',
     'fence / hedge',
-    'long rug / rug',
-    'long sofa / sofa',
-    'long table / table',
     'plant / vase',
-    'pool table / table',
     // The toboggan "trenó de madeira" since 2026-12-06 (owner's ruling on
     // the name review: "tobogã" is a slide in Brazil), as Spanish.
     'sleigh / toboggan',
-    'table / work table',
   },
   'pt-PT': <String>{
-    'bar counter / counter',
     'beach grass / dune',
-    'bench / corner bench',
-    'bench / long bench',
-    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
-    // more bench, as the long bench.
-    'bench / park bench',
-    // As Brazil's (2026-12-06, ChatGPT + Gemini (second opinion)).
-    'bench / window seat',
     'bin / crate',
-    'corner counter / counter',
-    'corner desk / desk',
-    'corner sofa / sofa',
-    'dining table / table',
-    'driver seat / seat',
     'fallen tree / tree',
-    'long rug / rug',
-    'long sofa / sofa',
-    'long table / table',
-    'pool table / table',
     // As Brazil's (2026-12-06).
     'sleigh / toboggan',
-    'table / work table',
   },
   'ro': <String>{
-    'bar counter / counter',
     'basket / bin',
-    'bench / corner bench',
-    'bench / long bench',
-    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
-    // more bench, as the long bench.
-    'bench / park bench',
-    'big rock / rock',
     'bookshelf / shelf',
     'cat tree / tree',
-    'corner counter / counter',
-    'corner desk / desk',
     'crate / feed bin',
-    'dining table / table',
     'fallen tree / tree',
     'fence / hedge',
-    'long rug / rug',
-    'long sofa / sofa',
-    'long table / table',
-    'pool table / table',
-    'seat / seat pair table',
     'sleigh / toboggan',
-    'table / work table',
     // The owner's own names, the overlap allowed (2026-12-06, TODO 261).
-    'bank teller counter / bench',
     'bank teller counter / service counter',
     'camp chair / chair',
     'drying rack / shelf',
@@ -301,30 +151,12 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
   'es': <String>{
     'beach grass / dune',
     'bed / cat bed',
-    'bench / corner bench',
-    'bench / long bench',
-    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
-    // more bench, as the long bench.
-    'bench / park bench',
-    'bench / window seat',
-    'big rock / rock',
     // 'cardboard box / crate' left on 2026-12-08: the crate is "cajón de
     // madera" (a tester's question, decided under the owner's permission).
     'cat tree / tree',
-    'corner counter / counter',
-    'corner desk / desk',
-    'corner sofa / sofa',
-    'dining table / table',
-    'driver seat / seat',
     'fallen tree / tree',
-    'long rug / rug',
-    'long sofa / sofa',
-    'long table / table',
-    'pool table / table',
-    'seat / seat pair table',
     'sledge / sleigh',
     'sleigh / toboggan',
-    'table / work table',
     // The toy rack, the owner's word (2026-12-06, TODO 261: "Allow, as in Romanian").
     'drying rack / shelf',
   },

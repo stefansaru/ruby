@@ -178,7 +178,7 @@ void main() {
               (Cell x) =>
                   x.kind >= 0 &&
                   c.areas[x.area].name == 'Cafe' &&
-                  c.kinds[x.kind].name.contains('table'),
+                  c.kinds[x.kind].name.contains('small table'),
             )) {
           continue;
         }

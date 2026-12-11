@@ -81,11 +81,14 @@ void main() {
 
     test('a link names its object by its English name and its kind', () {
       expect(objectOfLink('obj:sit:long sofa'), (name: 'long sofa', sit: true));
-      expect(objectOfLink('obj:block:table'), (name: 'table', sit: false));
+      expect(objectOfLink('obj:block:small table'), (
+        name: 'small table',
+        sit: false,
+      ));
       expect(objectOfLink('beside'), isNull);
       expect(
-        objectLinkOf(const ObjectKind('t', 'table', canOccupy: false)),
-        'obj:block:table',
+        objectLinkOf(const ObjectKind('t', 'small table', canOccupy: false)),
+        'obj:block:small table',
       );
     });
   });

@@ -82,13 +82,13 @@ area C Sand
 area D Sea
 area E Rocks
 area F Pier
-kind n block counter
+kind n block sales counter
 kind r block reading lamp
 kind y block dune
 kind z block beach grass
 kind w sit towel
 kind q sit swim ring
-kind k block rock
+kind k block small rock
 kind i sit picnic blanket
 kind 3 sit deckchair
 grid Beach 7 7
@@ -140,7 +140,7 @@ area G Stream
 kind u block bush
 kind o block long table
 kind c sit chair
-kind k block rock
+kind k block small rock
 kind e block pine tree
 kind z sit plank bridge
 grid Forest 7 7
@@ -197,7 +197,7 @@ kind a sit car
 kind i block bin
 kind l sit long bench
 kind y block bank teller counter
-kind k block counter
+kind k block sales counter
 kind h block hedge
 kind s block shelf
 grid City 7 7
@@ -253,11 +253,11 @@ area C Bank
 area D Park
 area E Cafe
 area F Square
-kind m block lamp
+kind m block street lamp
 kind d block clothes rack
 kind y block bank teller counter
 kind w block flower bed
-kind t block table
+kind t block small table
 kind c sit chair
 kind j sit corner bench
 grid City 7 7
@@ -317,8 +317,8 @@ kind e block tree
 kind c sit chair
 kind q block bookshelf
 kind v block volleyball net
-kind d block desk
-kind t block table
+kind d block school desk
+kind t block small table
 grid School 7 7
 Ae. A.. Ae. A.. A.. A.. A..
 C.. C.. Cq. C.. Fc. Ft. F..
@@ -377,13 +377,13 @@ area D Platform
 area E Pine Wood
 area F Shore
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind y sit seat pair table
-kind t block table
+kind t block small table
 kind a block trunk stack
 kind m block pine tree
 kind u block hedge
-kind v block rock
+kind v block small rock
 grid Train 7 7
 E.. E.. E.. F.. F.. F.. F..
 Em. E.. E.. F.. F.. Fv. F..
@@ -499,7 +499,7 @@ kind f block campfire
 kind 0 sit camp chair
 kind p sit picnic blanket
 kind z block hedge
-kind k block rock
+kind k block small rock
 kind n sit tent
 kind r block kitchen worktop
 kind e block tree
@@ -549,7 +549,7 @@ area D Suite
 area E Bar
 area F Attic
 kind h block hedge
-kind o sit sofa
+kind o sit two-seat sofa
 kind 0 block kitchen worktop
 kind b sit bed
 kind c sit chair
@@ -668,7 +668,7 @@ kind h block hedge
 kind m block floor lamp
 kind d block display case
 kind v block vase
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block skeleton
 grid Museum 7 7
@@ -727,9 +727,9 @@ area E Bedroom
 area F Garage
 kind Z block floor lamp
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 kind k block kitchen worktop
-kind t block table
+kind t block small table
 kind c sit chair
 kind z sit bathtub
 kind b sit bed
@@ -903,12 +903,12 @@ area C Bank
 area D Square
 area E Cafe
 area F Shop
-kind m block lamp
+kind m block street lamp
 kind f block fence
 kind i block bin
 kind w block flower bed
 kind y block bank teller counter
-kind t block table
+kind t block small table
 kind c sit chair
 kind d block clothes rack
 grid City 7 7
@@ -1020,10 +1020,10 @@ area C Classroom
 area D Canteen
 area E Gym
 area F Library
-kind n sit bench
+kind n sit garden bench
 kind c sit chair
-kind d block desk
-kind t block table
+kind d block school desk
+kind t block small table
 kind v block volleyball net
 kind m sit mat
 kind o block bookcase
@@ -1086,7 +1086,7 @@ kind l block suitcase
 kind r block dining table
 kind a block trunk stack
 kind u block hedge
-kind v block rock
+kind v block small rock
 kind s block big rock
 grid Train 7 7
 E.. E.. E.. Fv. F.. F.. F..
@@ -1201,7 +1201,7 @@ area D Tents
 area E Woods
 area F Field
 kind r block kitchen worktop
-kind t block table
+kind t block small table
 kind c sit chair
 kind b sit canoe
 kind f block campfire
@@ -1251,13 +1251,13 @@ area C Gym
 area D Classroom
 area E Canteen
 area F Library
-kind n sit bench
+kind n sit garden bench
 kind q block bookshelf
 kind m sit mat
 kind s block ball basket
 kind k block blackboard
 kind x block serving counter
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block bookcase
 grid School 7 7
@@ -1317,10 +1317,10 @@ area E Cafe
 area F Rose Garden
 area G Stream
 kind u block bush
-kind x block rock
+kind x block small rock
 kind a block fence
 kind s sit slide
-kind k block counter
+kind k block sales counter
 kind y block rose bush
 kind 0 sit plank bridge
 grid Park 7 7
@@ -1436,7 +1436,7 @@ kind e block tree
 kind q block bookshelf
 kind a sit car
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind Y block reading lamp
 kind z sit bathtub
@@ -1552,7 +1552,7 @@ kind l sit log
 kind e block pine tree
 kind a sit canoe
 kind d sit bed
-kind t block table
+kind t block small table
 kind c sit chair
 kind n sit fallen tree
 kind v block big rock
@@ -1608,10 +1608,10 @@ area D Park
 area E Cafe
 area F Bank
 kind u sit bus
-kind m block lamp
+kind m block street lamp
 kind d block clothes rack
 kind h block hedge
-kind k block counter
+kind k block sales counter
 kind y block bank teller counter
 grid City 7 7
 C.. C.. C.. Bd2 Bd2 Fy6 F..
@@ -1669,7 +1669,7 @@ area E Orchard
 area F Barn
 area G Stream
 kind g block pig
-kind k block rock
+kind k block small rock
 kind l block long table
 kind c sit chair
 kind f block fence
@@ -1725,7 +1725,7 @@ area C Classroom
 area D Library
 area E Gym
 area F Canteen
-kind n sit bench
+kind n sit garden bench
 kind c sit chair
 kind k block blackboard
 kind o block bookcase
@@ -1787,12 +1787,12 @@ area C Gym
 area D Library
 area E Classroom
 area F Canteen
-kind n sit bench
+kind n sit garden bench
 kind u block floor lamp
 kind m sit mat
 kind b sit long bench
 kind o block bookcase
-kind t block table
+kind t block small table
 kind c sit chair
 kind j block corner desk
 kind l block long table
@@ -1912,7 +1912,7 @@ area C Kitchen
 area D Fire Ring
 area E Lake
 area F Woods
-kind t block table
+kind t block small table
 kind n sit tent
 kind p sit picnic blanket
 kind r block kitchen worktop
@@ -1970,7 +1970,7 @@ kind s sit air mattress
 kind 1 block rose bush
 kind c sit chair
 kind b sit bed
-kind t block table
+kind t block small table
 kind 4 block bar counter
 kind p block plant
 grid Hotel 7 7
@@ -2028,12 +2028,12 @@ area D Playground
 area E Pond
 area F Cafe
 area G Stream
-kind n sit bench
+kind n sit garden bench
 kind e block tree
 kind y block rose bush
 kind w sit swing
-kind x block rock
-kind k block counter
+kind x block small rock
+kind k block sales counter
 kind 0 sit plank bridge
 grid Park 7 7
 E.. E.. E.. E.. C.. C.. C..
@@ -2147,7 +2147,7 @@ kind o block bookcase
 kind z sit bathtub
 kind n block corner counter
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind c sit chair
 grid Home 7 7
@@ -2204,8 +2204,8 @@ area C Pier
 area D Dunes
 area E Sea
 area F Sand
-kind k block rock
-kind n block counter
+kind k block small rock
+kind n block sales counter
 kind h sit corner bench
 kind y block dune
 kind z block beach grass
@@ -2256,7 +2256,7 @@ area C Pines
 area D Clearing
 area E Lake
 area F Cabin
-kind k block rock
+kind k block small rock
 kind v block big rock
 kind e block pine tree
 kind g block log pile
@@ -2370,7 +2370,7 @@ area F House
 area G Stream
 kind n sit wagon
 kind h sit hay bale
-kind k block rock
+kind k block small rock
 kind z block hedge
 kind x block apple tree
 kind b sit bed
@@ -2428,10 +2428,10 @@ area F Canteen
 kind e block tree
 kind u block floor lamp
 kind q block bookshelf
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind m sit mat
-kind t block table
+kind t block small table
 grid School 7 7
 D.. D.. D.. E.. E.. E.. Em.
 Dc. D.. D.. E.. E.. E.. Em.
@@ -2493,10 +2493,10 @@ area F Shore
 kind i block control desk
 kind r block dining table
 kind b block bar counter
-kind c sit seat
-kind j block lamp
+kind c sit train seat
+kind j block street lamp
 kind m block pine tree
-kind v block rock
+kind v block small rock
 grid Train 7 7
 Em. Em. E.. F.. F.. F.. F..
 E.. E.. E.. F.. F.. F.. F..
@@ -2611,7 +2611,7 @@ area D Lake
 area E Woods
 area F Kitchen
 kind f block campfire
-kind t block table
+kind t block small table
 kind n sit tent
 kind h sit raft
 kind x sit swim ring
@@ -2667,7 +2667,7 @@ kind d block floor lamp
 kind 4 block bar counter
 kind 5 block candle
 kind b sit bed
-kind t block table
+kind t block small table
 kind c sit chair
 kind 0 block kitchen worktop
 grid Hotel 7 7
@@ -2728,10 +2728,10 @@ area D Rose Garden
 area E Lawn
 area F Pond
 area G Stream
-kind n sit bench
+kind n sit garden bench
 kind s sit slide
 kind w sit swing
-kind t block table
+kind t block small table
 kind c sit chair
 kind y block rose bush
 kind u block bush
@@ -2784,12 +2784,12 @@ area G Shore
 kind i block control desk
 kind l block suitcase
 kind x sit bunk berth
-kind t block table
-kind j block lamp
+kind t block small table
+kind j block street lamp
 kind n sit mail sacks
 kind m block pine tree
 kind s block big rock
-kind v block rock
+kind v block small rock
 kind o sit fallen tree
 grid Train 8 8
 Fm. Fs3 Fs3 F.. G.. G.. Go4 Gv.
@@ -2853,7 +2853,7 @@ kind z sit bathtub
 kind b sit bed
 kind a sit car
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 grid Home 7 7
 A.. D.. D.. B.. F.. Fr. Fg4
 A.. D.. D.. BZ. F.. F.. Fg4
@@ -2915,7 +2915,7 @@ area F Dunes
 kind l sit long bench
 kind o block long table
 kind c sit chair
-kind k block rock
+kind k block small rock
 kind i sit picnic blanket
 kind e sit raft
 kind q sit swim ring
@@ -2968,7 +2968,7 @@ area G Stream
 kind u block bush
 kind v block big rock
 kind e block pine tree
-kind k block rock
+kind k block small rock
 kind g block log pile
 kind o block long table
 kind c sit chair
@@ -3028,12 +3028,12 @@ area D Square
 area E Shop
 area F Cafe
 kind a sit car
-kind m block lamp
+kind m block street lamp
 kind y block bank teller counter
 kind h block hedge
 kind u sit bus
 kind d block clothes rack
-kind t block table
+kind t block small table
 kind c sit chair
 grid City 8 8
 D.. D.. D.. D.. D.. E.. E.. E..
@@ -3097,7 +3097,7 @@ kind a sit tractor
 kind o block cow
 kind x block apple tree
 kind e block duck
-kind t block table
+kind t block small table
 kind c sit chair
 seat a
 grid Farm 8 8
@@ -3154,13 +3154,13 @@ area D Gym
 area E Canteen
 area F Classroom
 kind i block bin
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block bookcase
 kind v block volleyball net
 kind s block ball basket
 kind x block serving counter
-kind d block desk
+kind d block school desk
 grid School 8 8
 A.. A.. A.. A.. Ai. A.. A.. Ai.
 Fd. F.. F.. F.. C.. Co1 C.. C..
@@ -3225,13 +3225,13 @@ area E Platform
 area F Meadow
 area G Pine Wood
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind r block dining table
-kind j block lamp
+kind j block street lamp
 kind a block trunk stack
 kind u block hedge
 kind m block pine tree
-kind v block rock
+kind v block small rock
 kind o sit fallen tree
 grid Train 8 8
 E.. E.. E.. E.. Ea1 E.. E.. E..
@@ -3298,7 +3298,7 @@ kind i block kitchen worktop
 kind c sit chair
 kind b sit bed
 kind x block ship wheel
-kind t block table
+kind t block small table
 kind h sit corner bench
 grid Ship 8 8
 F.. F.. F.. C.. C.. C.. D.. D..
@@ -3432,7 +3432,7 @@ kind u sit swim ring
 kind l sit long sofa
 kind 0 block kitchen worktop
 kind b sit bed
-kind t block table
+kind t block small table
 kind c sit chair
 kind 4 block bar counter
 kind w block wardrobe
@@ -3499,14 +3499,14 @@ area E Playground
 area F Lawn
 area G Stream
 kind u block bush
-kind t block table
+kind t block small table
 kind c sit chair
 kind y block rose bush
 kind h block hedge
 kind q block reeds
 kind s sit slide
 kind a block fence
-kind n sit bench
+kind n sit garden bench
 kind 0 sit plank bridge
 grid Park 8 8
 Dq2 D.. D.. D.. A.. G0. E.. E..
@@ -3564,7 +3564,7 @@ kind o block skeleton
 kind d block display case
 kind e sit corner bench
 kind u block statue
-kind t block table
+kind t block small table
 kind c sit chair
 grid Museum 8 8
 A.. D.. D.. B.. C.. C.. C.. C..
@@ -3633,7 +3633,7 @@ area G Bedroom
 kind 3 block rose bush
 kind m sit picnic blanket
 kind o block bookcase
-kind r sit rug
+kind r sit round rug
 kind f sit corner sofa
 kind a sit car
 kind n block corner counter
@@ -3700,10 +3700,10 @@ area D Rocks
 area E Sea
 area F Dunes
 kind u block umbrella
-kind t block table
+kind t block small table
 kind c sit chair
 kind 0 sit rope coil
-kind k block rock
+kind k block small rock
 kind i sit picnic blanket
 kind a sit canoe
 kind j block beach ball
@@ -3762,7 +3762,7 @@ kind n sit fallen tree
 kind e block pine tree
 kind f block fence
 kind a sit canoe
-kind k block rock
+kind k block small rock
 kind d sit bed
 kind y block stalagmites
 grid Forest 8 8
@@ -3820,10 +3820,10 @@ area F Shop
 kind a sit car
 kind i block bin
 kind e block tree
-kind m block lamp
+kind m block street lamp
 kind y block bank teller counter
 kind c sit chair
-kind t block table
+kind t block small table
 kind d block clothes rack
 grid City 8 8
 E.. Ee. E.. Ee. E.. D.. D.. Dt.
@@ -4011,12 +4011,12 @@ area F Pine Wood
 area G Shore
 kind i block control desk
 kind y sit seat pair table
-kind c sit seat
+kind c sit train seat
 kind x sit bunk berth
 kind a block trunk stack
 kind u block hedge
 kind m block pine tree
-kind v block rock
+kind v block small rock
 grid Train 8 8
 Eu4 Eu4 E.. E.. E.. E.. Ea3 E..
 Eu4 E.. E.. E.. E.. E.. Ea3 E..
@@ -4081,7 +4081,7 @@ kind x block ship wheel
 kind i block kitchen worktop
 kind m block cargo net
 kind b sit bed
-kind t block table
+kind t block small table
 kind c sit chair
 grid Ship 8 8
 Eh4 Eh4 E.. E.. Bx. B.. B.. B..
@@ -4144,9 +4144,9 @@ area D Tents
 area E Kitchen
 area F Lake
 kind p sit picnic blanket
-kind t block table
+kind t block small table
 kind e block tree
-kind k block rock
+kind k block small rock
 kind f block campfire
 kind n sit tent
 kind 0 sit camp chair
@@ -4278,7 +4278,7 @@ kind s sit slide
 kind 1 sit park bench
 kind p sit picnic blanket
 kind y block rose bush
-kind k block counter
+kind k block sales counter
 kind v block duck
 kind 0 sit plank bridge
 grid Park 8 8
@@ -4333,7 +4333,7 @@ kind i block rose bush
 kind h block hedge
 kind p block plant
 kind d block display case
-kind t block table
+kind t block small table
 kind c sit chair
 kind u block statue
 kind a sit long rug
@@ -4406,8 +4406,8 @@ kind p block plant
 kind a sit car
 kind z sit bathtub
 kind 6 block washstand
-kind d sit sofa
-kind r sit rug
+kind d sit two-seat sofa
+kind r sit round rug
 kind n block corner counter
 kind b sit bed
 grid Home 8 8
@@ -4548,7 +4548,7 @@ kind c sit chair
 kind v block big rock
 kind l sit log
 kind p sit picnic blanket
-kind k block rock
+kind k block small rock
 kind e block pine tree
 kind z sit plank bridge
 grid Forest 8 8
@@ -4604,14 +4604,14 @@ area C Square
 area D Cafe
 area E Park
 area F Shop
-kind m block lamp
+kind m block street lamp
 kind h block hedge
 kind y block bank teller counter
 kind l sit long bench
-kind k block counter
+kind k block sales counter
 kind c sit chair
 kind w block flower bed
-kind n sit bench
+kind n sit garden bench
 kind d block clothes rack
 grid City 8 8
 C.. C.. C.. F.. Fd6 Fd6 B.. B..
@@ -4807,14 +4807,14 @@ area E Platform
 area F Pine Wood
 area G Shore
 kind i block control desk
-kind t block table
+kind t block small table
 kind x sit bunk berth
 kind y sit seat pair table
-kind j block lamp
+kind j block street lamp
 kind u block hedge
 kind m block pine tree
 kind s block big rock
-kind v block rock
+kind v block small rock
 grid Train 8 8
 E.. E.. E.. E.. E.. E.. E.. E..
 E.. E.. E.. Eu3 Eu3 E.. E.. Ej.
@@ -4942,7 +4942,7 @@ area D Tents
 area E Woods
 area F Fire Ring
 kind s block reeds
-kind k block rock
+kind k block small rock
 kind o block long table
 kind r block kitchen worktop
 kind g block corner counter
@@ -5070,7 +5070,7 @@ area C Lake
 area D Woods
 area E Fire Ring
 area F Kitchen
-kind t block table
+kind t block small table
 kind n sit tent
 kind x sit swim ring
 kind e block tree
@@ -5201,7 +5201,7 @@ kind z sit bathtub
 kind a sit car
 kind b sit bed
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 grid Home 8 8
 D.. D.. D.. Dz3 F.. F.. F.. Fb5
 D.. D.. D.. Dz3 F.. F.. F.. Fb5
@@ -5273,9 +5273,9 @@ kind 1 block barrel
 kind x block big rock
 kind w sit towel
 kind 3 sit deckchair
-kind n block counter
+kind n block sales counter
 kind c sit chair
-kind k block rock
+kind k block small rock
 grid Beach 8 8
 D3. D.. A.. A.. Ec. E.. E.. E..
 D.. D.. D.. A.. E.. E.. E.. E..
@@ -5330,7 +5330,7 @@ kind l sit log
 kind o block long table
 kind c sit chair
 kind b sit boat
-kind k block rock
+kind k block small rock
 kind p sit picnic blanket
 kind z sit plank bridge
 grid Forest 8 8
@@ -5517,10 +5517,10 @@ area E Library
 area F Classroom
 kind v block volleyball net
 kind c sit chair
-kind t block table
+kind t block small table
 kind s block ball basket
 kind q block bookshelf
-kind d block desk
+kind d block school desk
 grid School 8 8
 F.. F.. F.. Fc. Ct. Cc. C.. C..
 F.. F.. F.. Fd. C.. C.. C.. C..
@@ -5589,9 +5589,9 @@ kind i block control desk
 kind g block long table
 kind y sit seat pair table
 kind z block luggage rack
-kind j block lamp
+kind j block street lamp
 kind n sit mail sacks
-kind v block rock
+kind v block small rock
 kind s block big rock
 kind m block pine tree
 kind u block hedge
@@ -5650,7 +5650,7 @@ area C Woods
 area D Tents
 area E Fire Ring
 area F Kitchen
-kind t block table
+kind t block small table
 kind h sit raft
 kind w block duck
 kind b sit canoe
@@ -5710,12 +5710,12 @@ area E Lake
 area F Fire Ring
 kind n sit tent
 kind 0 sit camp chair
-kind t block table
+kind t block small table
 kind z block hedge
 kind r block kitchen worktop
 kind c sit chair
 kind y block pine tree
-kind k block rock
+kind k block small rock
 kind f block campfire
 kind p sit picnic blanket
 grid Camp 8 8
@@ -5776,7 +5776,7 @@ kind 4 block bar counter
 kind 5 block candle
 kind b sit bed
 kind k block reading lamp
-kind o sit sofa
+kind o sit two-seat sofa
 kind 0 block kitchen worktop
 grid Hotel 8 8
 Fo6 F.. F.. Fb5 Cj2 G.. G.. A..
@@ -5847,8 +5847,8 @@ kind q block reeds
 kind m block flower bed
 kind y block rose bush
 kind s sit slide
-kind n sit bench
-kind k block counter
+kind n sit garden bench
+kind k block sales counter
 kind 0 sit plank bridge
 grid Park 8 8
 C.. C.. C.. C.. Fk4 F.. D.. D..
@@ -5900,7 +5900,7 @@ area D Dino Room
 area E Gift Shop
 area F Cafe
 kind h block hedge
-kind n sit bench
+kind n sit garden bench
 kind m block floor lamp
 kind u block statue
 kind a sit long rug
@@ -5978,7 +5978,7 @@ kind i sit long bench
 kind b sit bed
 kind Y block reading lamp
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 kind p block plant
 kind z sit bathtub
 kind a sit car
@@ -6048,11 +6048,11 @@ area C Cafe
 area D Pier
 area E Dunes
 area F Sand
-kind k block rock
+kind k block small rock
 kind j block beach ball
 kind s block surfboard
 kind g block rock pool
-kind n block counter
+kind n block sales counter
 kind c sit chair
 kind 1 block barrel
 kind y block dune
@@ -6111,7 +6111,7 @@ area G Stream
 kind l sit log
 kind c sit chair
 kind h block candle
-kind k block rock
+kind k block small rock
 kind n sit fallen tree
 kind e block pine tree
 kind b sit boat
@@ -6169,11 +6169,11 @@ area C Bank
 area D Cafe
 area E Park
 area F Square
-kind m block lamp
+kind m block street lamp
 kind s block shelf
 kind q block service counter
 kind y block bank teller counter
-kind t block table
+kind t block small table
 kind c sit chair
 kind h block hedge
 kind e block tree
@@ -6291,7 +6291,7 @@ area D Classroom
 area E Library
 area F Hall
 kind e block tree
-kind t block table
+kind t block small table
 kind c sit chair
 kind m sit mat
 kind k block blackboard
@@ -6358,7 +6358,7 @@ area E Dining Car
 area F Meadow
 kind i block control desk
 kind x sit bunk berth
-kind j block lamp
+kind j block street lamp
 kind a block trunk stack
 kind y sit seat pair table
 kind r block dining table
@@ -6607,7 +6607,7 @@ area F Rose Garden
 kind b sit boat
 kind h block hedge
 kind w sit swing
-kind t block table
+kind t block small table
 kind c sit chair
 kind y block rose bush
 grid North_Park 4 4
@@ -6663,7 +6663,7 @@ area E Hall
 area F Gallery
 kind h block hedge
 kind d block display case
-kind k block counter
+kind k block sales counter
 kind o block skeleton
 kind p block plant
 kind v block vase
@@ -6789,7 +6789,7 @@ kind p block palm
 kind 1 block barrel
 kind s block surfboard
 kind y block dune
-kind k block rock
+kind k block small rock
 kind 2 block corner cafe counter
 grid North_Beach 4 4
 A.. Cs1 C.. C..
@@ -6841,7 +6841,7 @@ area D Clearing
 area E Path
 area F Pines
 kind v block big rock
-kind k block rock
+kind k block small rock
 kind c sit chair
 kind l sit log
 kind e block pine tree
@@ -6897,9 +6897,9 @@ area C Bank
 area D Square
 area E Shop
 area F Park
-kind t block table
+kind t block small table
 kind c sit chair
-kind m block lamp
+kind m block street lamp
 kind y block bank teller counter
 kind w block flower bed
 kind s block shelf
@@ -7086,11 +7086,11 @@ area D Sleeper
 area E Second Class
 area F Pine Wood
 kind i block control desk
-kind t block table
+kind t block small table
 kind a block trunk stack
-kind j block lamp
+kind j block street lamp
 kind x sit bunk berth
-kind c sit seat
+kind c sit train seat
 kind m block pine tree
 kind s block big rock
 grid Front_Cars 4 4
@@ -7275,7 +7275,7 @@ kind c sit chair
 kind 0 block kitchen worktop
 kind 4 block bar counter
 kind b sit bed
-kind t block table
+kind t block small table
 kind p block plant
 grid Hotel 8 8
 F.. Fb5 Fb5 C.. D.. D.. D03 A..
@@ -7338,11 +7338,11 @@ area D Path
 area E Lawn
 area F Pond
 kind s sit slide
-kind k block counter
+kind k block sales counter
 kind y block rose bush
 kind u block bush
 kind 3 block bamboo
-kind x block rock
+kind x block small rock
 grid North_Park 4 4
 B.. B.. B.. B..
 C.. Bk2 Bk2 As1
@@ -7464,8 +7464,8 @@ area E Bedroom
 area F Landing
 kind k block kitchen worktop
 kind 4 block apple tree
-kind d sit sofa
-kind r sit rug
+kind d sit two-seat sofa
+kind r sit round rug
 kind z sit bathtub
 kind b sit bed
 kind q block bookshelf
@@ -7533,9 +7533,9 @@ area F Cafe
 kind 3 sit deckchair
 kind e sit raft
 kind p block palm
-kind k block rock
+kind k block small rock
 kind y block dune
-kind t block table
+kind t block small table
 kind c sit chair
 grid North_Beach 4 4
 Cp. C.. B.. B..
@@ -7589,7 +7589,7 @@ area E Clearing
 area F Cabin
 kind u block bush
 kind e block pine tree
-kind k block rock
+kind k block small rock
 kind 1 block bamboo
 kind h block candle
 grid East_Woods 4 4
@@ -7644,7 +7644,7 @@ area C Square
 area D Bank
 area E Park
 area F Shop
-kind m block lamp
+kind m block street lamp
 kind o block long table
 kind c sit chair
 kind i block bin
@@ -7776,7 +7776,7 @@ area F Hall
 kind x block serving counter
 kind e block tree
 kind m sit mat
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind q block bookshelf
 grid Ground_Floor 4 4
@@ -7840,7 +7840,7 @@ area F Bar
 area G Attic
 kind h block hedge
 kind u sit swim ring
-kind o sit sofa
+kind o sit two-seat sofa
 kind 0 block kitchen worktop
 kind b sit bed
 kind p block plant
@@ -8091,7 +8091,7 @@ area C Rose Garden
 area D Cafe
 area E Playground
 area F Path
-kind x block rock
+kind x block small rock
 kind l sit long bench
 kind y block rose bush
 kind o block long table
@@ -8210,8 +8210,8 @@ area C Garage
 area D Bathroom
 area E Bedroom
 area F Landing
-kind d sit sofa
-kind r sit rug
+kind d sit two-seat sofa
+kind r sit round rug
 kind 3 block rose bush
 kind a sit car
 kind z sit bathtub
@@ -8279,7 +8279,7 @@ area D Sea
 area E Pier
 area F Dunes
 kind x block big rock
-kind n block counter
+kind n block sales counter
 kind u block umbrella
 kind j block beach ball
 kind 0 sit rope coil
@@ -8334,8 +8334,8 @@ area D Pond
 area E Rose Garden
 area F Playground
 area G Stream
-kind n sit bench
-kind t block table
+kind n sit garden bench
+kind t block small table
 kind c sit chair
 kind u block bush
 kind b sit boat
@@ -8390,7 +8390,7 @@ area D Park
 area E Shop
 area F Bank
 kind a sit car
-kind t block table
+kind t block small table
 kind c sit chair
 kind l sit long bench
 kind w block flower bed
@@ -8493,12 +8493,12 @@ area C Library
 area D Classroom
 area E Gym
 area F Canteen
-kind n sit bench
+kind n sit garden bench
 kind c sit chair
 kind q block bookshelf
 kind k block blackboard
 kind v block volleyball net
-kind t block table
+kind t block small table
 grid School 6 8
 C.. C.. C.. C.. F.. Ft. Fc. A..
 C.. Cq. Cq. C.. F.. F.. F.. A..
@@ -8557,9 +8557,9 @@ area F Pine Wood
 area G Meadow
 kind i block control desk
 kind z block luggage rack
-kind t block table
+kind t block small table
 kind x sit bunk berth
-kind j block lamp
+kind j block street lamp
 kind u block hedge
 kind m block pine tree
 kind s block big rock
@@ -8675,7 +8675,7 @@ kind f block campfire
 kind i block log pile
 kind g block corner counter
 kind y block pine tree
-kind t block table
+kind t block small table
 kind n sit tent
 kind a sit boat
 grid Camp 6 8
@@ -8728,10 +8728,10 @@ kind u sit swim ring
 kind p block plant
 kind c sit chair
 kind b sit bed
-kind o sit sofa
+kind o sit two-seat sofa
 kind d block floor lamp
 kind 4 block bar counter
-kind t block table
+kind t block small table
 grid Hotel 6 8
 E.. E.. Eb3 Eb3 F.. Ft. F.. F44
 E.. E.. E.. E.. F.. Fc. F.. F44
@@ -8782,10 +8782,10 @@ area D Cafe
 area E Playground
 area F Rose Garden
 area G Stream
-kind n sit bench
-kind x block rock
+kind n sit garden bench
+kind x block small rock
 kind 3 block bamboo
-kind t block table
+kind t block small table
 kind c sit chair
 kind g sit seesaw
 kind y block rose bush
@@ -8890,7 +8890,7 @@ kind h block hedge
 kind w block wardrobe
 kind a sit car
 kind z sit bathtub
-kind r sit rug
+kind r sit round rug
 kind k block kitchen worktop
 kind c sit chair
 kind f sit corner sofa
@@ -8949,12 +8949,12 @@ area C Sand
 area D Cafe
 area E Dunes
 area F Rocks
-kind k block rock
+kind k block small rock
 kind f block fence
 kind 0 sit rope coil
 kind i sit picnic blanket
 kind d sit sunbed
-kind t block table
+kind t block small table
 kind c sit chair
 kind y block dune
 grid Beach 6 8
@@ -9001,7 +9001,7 @@ area F Lake
 kind u block bush
 kind w block wardrobe
 kind c sit chair
-kind k block rock
+kind k block small rock
 kind n sit fallen tree
 kind e block pine tree
 kind i sit raft
@@ -9050,9 +9050,9 @@ area D Square
 area E Park
 area F Bank
 kind a sit car
-kind m block lamp
+kind m block street lamp
 kind d block clothes rack
-kind t block table
+kind t block small table
 kind c sit chair
 kind h block hedge
 kind e block tree
@@ -9161,7 +9161,7 @@ area D Canteen
 area E Library
 area F Classroom
 kind b sit long bench
-kind t block table
+kind t block small table
 kind c sit chair
 kind m sit mat
 kind o block bookcase
@@ -9220,10 +9220,10 @@ area E Platform
 area F Meadow
 area G Pine Wood
 kind i block control desk
-kind t block table
+kind t block small table
 kind z block luggage rack
 kind y sit seat pair table
-kind j block lamp
+kind j block street lamp
 kind u block hedge
 kind m block pine tree
 kind s block big rock
@@ -9339,8 +9339,8 @@ kind s sit slide
 kind y block rose bush
 kind z block corner cafe counter
 kind m block flower bed
-kind n sit bench
-kind x block rock
+kind n sit garden bench
+kind x block small rock
 kind 0 sit plank bridge
 grid Park 8 8
 F.. Fx. G.. A.. C.. Cy. C.. C..
@@ -9396,7 +9396,7 @@ kind b sit bed
 kind k block reading lamp
 kind 0 block kitchen worktop
 kind 4 block bar counter
-kind t block table
+kind t block small table
 grid Hotel 6 8
 A.. Fb4 F.. F.. Ck. C.. C.. C..
 Ap. Fb4 Ft. F.. C.. C.. Ck. Cb1
@@ -9453,7 +9453,7 @@ area E Pond
 area F Lawn
 area G Stream
 kind u block bush
-kind k block counter
+kind k block sales counter
 kind y block rose bush
 kind g sit seesaw
 kind d sit raft
@@ -9507,7 +9507,7 @@ kind o block skeleton
 kind d block display case
 kind u block statue
 kind v block vase
-kind k block counter
+kind k block sales counter
 grid Museum 6 8
 A.. A.. A.. Ah1 Ah1 A.. A.. A..
 C.. C.. Cd3 C.. C.. D.. D.. D..
@@ -9560,7 +9560,7 @@ kind p block plant
 kind i sit long bench
 kind a sit car
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind b sit bed
 kind z sit bathtub
 grid Home 6 8
@@ -9618,7 +9618,7 @@ kind u block umbrella
 kind h sit corner bench
 kind y block dune
 kind s block surfboard
-kind k block rock
+kind k block small rock
 kind q sit swim ring
 kind o block long table
 kind c sit chair
@@ -9666,7 +9666,7 @@ area F Cabin
 kind g block log pile
 kind 0 block waterfall
 kind p sit picnic blanket
-kind k block rock
+kind k block small rock
 kind e block pine tree
 kind l sit log
 kind d sit bed
@@ -9721,7 +9721,7 @@ kind c sit chair
 kind h block hedge
 kind s block shelf
 kind e block tree
-kind m block lamp
+kind m block street lamp
 kind y block bank teller counter
 grid City 6 8
 C.. C.. C.. Fy4 F.. F.. B.. Bc.
@@ -9776,10 +9776,10 @@ kind h block hedge
 kind u block bush
 kind y block rose bush
 kind f block fountain
-kind x block rock
+kind x block small rock
 kind g sit seesaw
-kind n sit bench
-kind k block counter
+kind n sit garden bench
+kind k block sales counter
 kind 0 sit plank bridge
 grid Park 8 8
 Dx. D.. F.. F.. B.. B.. Bh2 B..
@@ -9833,7 +9833,7 @@ area F Canteen
 kind e block tree
 kind q block bookshelf
 kind o block bookcase
-kind d block desk
+kind d block school desk
 kind c sit chair
 kind m sit mat
 kind l block long table
@@ -9892,11 +9892,11 @@ area F Meadow
 area G Shore
 kind i block control desk
 kind l block suitcase
-kind c sit seat
+kind c sit train seat
 kind x sit bunk berth
 kind a block trunk stack
 kind u block hedge
-kind v block rock
+kind v block small rock
 kind m block pine tree
 grid Train 6 8
 Fu3 F.. F.. F.. G.. G.. Gv. G..
@@ -10053,11 +10053,11 @@ area E Attic
 area F Bar
 kind p block plant
 kind v sit diving board
-kind o sit sofa
+kind o sit two-seat sofa
 kind 0 block kitchen worktop
 kind b sit bed
 kind 4 block bar counter
-kind t block table
+kind t block small table
 kind c sit chair
 grid Hotel 6 8
 A.. Ap. A.. A.. B.. B.. Bv1 Bv1
@@ -10109,10 +10109,10 @@ area D Cafe
 area E Rose Garden
 area F Playground
 kind u block bush
-kind n sit bench
+kind n sit garden bench
 kind d sit raft
 kind 2 block waterfall
-kind k block counter
+kind k block sales counter
 kind y block rose bush
 kind g sit seesaw
 grid Park 6 8
@@ -10159,7 +10159,7 @@ area E Dino Room
 area F Gallery
 kind h block hedge
 kind m block floor lamp
-kind k block counter
+kind k block sales counter
 kind c sit chair
 kind d block display case
 kind o block skeleton
@@ -10219,7 +10219,7 @@ kind a sit car
 kind n block corner counter
 kind c sit chair
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind z sit bathtub
 kind p block plant
 kind b sit bed
@@ -10293,7 +10293,7 @@ kind p block plant
 kind d block display case
 kind v block vase
 kind u block statue
-kind k block counter
+kind k block sales counter
 kind o block skeleton
 grid Museum 7 7
 F.. Fo. B.. D.. D.. D.. Ai.
@@ -10349,10 +10349,10 @@ area D Pines
 area E Lake
 area F Clearing
 kind n sit fallen tree
-kind k block rock
+kind k block small rock
 kind o block long table
 kind c sit chair
-kind r sit rug
+kind r sit round rug
 kind e block pine tree
 kind b sit boat
 kind p sit picnic blanket
@@ -10409,13 +10409,13 @@ area C Square
 area D Park
 area E Bank
 area F Cafe
-kind m block lamp
+kind m block street lamp
 kind h block hedge
 kind s block shelf
 kind b block bookcase
 kind e block tree
 kind w block flower bed
-kind n sit bench
+kind n sit garden bench
 kind y block bank teller counter
 kind o block long table
 kind c sit chair
@@ -10480,10 +10480,10 @@ kind a sit tractor
 kind h sit hay bale
 kind u block trough
 kind 0 block candle
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block cow
-kind k block rock
+kind k block small rock
 kind x block apple tree
 kind p sit picnic blanket
 seat a
@@ -10547,7 +10547,7 @@ kind x block serving counter
 kind v block volleyball net
 kind s block ball basket
 kind q block bookshelf
-kind t block table
+kind t block small table
 kind c sit chair
 kind j block corner desk
 grid School 8 8
@@ -10614,11 +10614,11 @@ area F Shore
 area G Meadow
 kind i block control desk
 kind z block luggage rack
-kind c sit seat
+kind c sit train seat
 kind x sit bunk berth
 kind a block trunk stack
 kind u block hedge
-kind v block rock
+kind v block small rock
 kind s block big rock
 grid Train 8 8
 --- E.. E.. E.. Ea2 E.. E.. E..
@@ -10757,7 +10757,7 @@ kind f block campfire
 kind n sit tent
 kind e block tree
 kind d block fence
-kind k block rock
+kind k block small rock
 kind w block duck
 grid Camp 8 8
 --- --- F.. E.. E.. E.. E.. E..
@@ -10883,7 +10883,7 @@ area E Dino Room
 area F Gift Shop
 kind h block hedge
 kind u block statue
-kind t block table
+kind t block small table
 kind c sit chair
 kind r sit fallen pillar
 kind o block skeleton
@@ -11032,7 +11032,7 @@ kind a sit car
 kind z sit bathtub
 kind b sit bed
 kind f sit corner sofa
-kind r sit rug
+kind r sit round rug
 kind c sit chair
 grid Home 8 8
 A.. Ae. A.. A.. A.. Ae. A.. ---
@@ -11102,7 +11102,7 @@ kind y block dune
 kind z block beach grass
 kind 0 sit rope coil
 kind m sit air mattress
-kind k block rock
+kind k block small rock
 kind j block beach ball
 kind i sit picnic blanket
 kind 2 block corner cafe counter
@@ -11159,9 +11159,9 @@ area E Lake
 area F Pines
 kind f block fence
 kind p sit picnic blanket
-kind k block rock
+kind k block small rock
 kind w block wardrobe
-kind t block table
+kind t block small table
 kind c sit chair
 kind 0 block waterfall
 kind e block pine tree
@@ -11222,10 +11222,10 @@ area E Square
 area F Cafe
 kind a sit car
 kind h block hedge
-kind n sit bench
+kind n sit garden bench
 kind d block clothes rack
 kind y block bank teller counter
-kind m block lamp
+kind m block street lamp
 kind o block long table
 kind c sit chair
 grid City 8 8
@@ -11363,7 +11363,7 @@ kind s block ball basket
 kind x block serving counter
 kind q block bookshelf
 kind c sit chair
-kind d block desk
+kind d block school desk
 grid School 8 8
 --- Ai. A.. A.. Ai. A.. A.. ---
 F.. F.. F.. F.. D.. D.. D.. Dx3
@@ -11429,7 +11429,7 @@ kind h block hedge
 kind u block statue
 kind o block skeleton
 kind d block display case
-kind k block counter
+kind k block sales counter
 kind p block plant
 kind r sit fallen pillar
 grid Museum 8 8
@@ -11569,7 +11569,7 @@ kind f block campfire
 kind g block corner counter
 kind n sit tent
 kind z block hedge
-kind t block table
+kind t block small table
 kind x sit swim ring
 grid Camp 8 8
 --- F.. D.. D.. D.. D.. --- ---
@@ -11692,10 +11692,10 @@ area F Playground
 kind a block fence
 kind y block rose bush
 kind 3 block bamboo
-kind t block table
+kind t block small table
 kind c sit chair
 kind u block bush
-kind x block rock
+kind x block small rock
 kind g sit seesaw
 grid Park 8 8
 B.. B.. B.. By. F.. F.. F.. F..
@@ -11750,7 +11750,7 @@ kind l sit long bench
 kind d block display case
 kind v block vase
 kind e sit corner bench
-kind t block table
+kind t block small table
 kind c sit chair
 kind o block skeleton
 grid Museum 8 8
@@ -11823,7 +11823,7 @@ kind i sit long bench
 kind b sit bed
 kind c sit chair
 kind g sit long sofa
-kind r sit rug
+kind r sit round rug
 kind a sit car
 kind z sit bathtub
 kind k block kitchen worktop
@@ -11895,11 +11895,11 @@ kind q sit swim ring
 kind h sit corner bench
 kind 3 sit deckchair
 kind p block palm
-kind k block rock
+kind k block small rock
 kind x block big rock
 kind y block dune
 kind z block beach grass
-kind t block table
+kind t block small table
 kind c sit chair
 grid Beach 8 8
 Ft. D.. Dk. D.. D.. D.. D.. ---
@@ -11952,9 +11952,9 @@ area F Pines
 kind f block fence
 kind q block duck
 kind a sit canoe
-kind k block rock
+kind k block small rock
 kind l sit log
-kind t block table
+kind t block small table
 kind c sit chair
 kind e block pine tree
 grid Forest 8 8
@@ -12087,7 +12087,7 @@ kind v block reeds
 kind o block cow
 kind n sit wagon
 kind u block trough
-kind t block table
+kind t block small table
 kind c sit chair
 kind x block apple tree
 grid Farm 8 8
@@ -12144,10 +12144,10 @@ area C Canteen
 area D Library
 area E Gym
 area F Classroom
-kind n sit bench
+kind n sit garden bench
 kind a block clothes rack
 kind c sit chair
-kind t block table
+kind t block small table
 kind q block bookshelf
 kind m sit mat
 kind b sit long bench
@@ -12216,15 +12216,15 @@ area E Platform
 area F Meadow
 area G Shore
 kind i block control desk
-kind c sit seat
+kind c sit train seat
 kind r block dining table
 kind z block luggage rack
-kind j block lamp
+kind j block street lamp
 kind a block trunk stack
 kind l block suitcase
 kind u block hedge
 kind m block pine tree
-kind v block rock
+kind v block small rock
 grid Train 8 8
 --- Ea1 E.. E.. E.. El. E.. ---
 E.. Ea1 E.. E.. E.. E.. Ej. E..
@@ -12285,7 +12285,7 @@ area F Bridge
 kind h sit corner bench
 kind p sit rope coil
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 kind l block barrel
 kind k block crate
 kind i block kitchen worktop

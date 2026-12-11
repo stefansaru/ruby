@@ -355,7 +355,7 @@ area G Garden
 area H Hall
 kind j block fence
 kind h block hedge
-kind r sit rug
+kind r sit round rug
 grid Home 4 4
 $rows
 person A Anna f
@@ -552,10 +552,10 @@ solution A=1:1:1 V=1:2:4
     expect(none, lessThan(scenes * 3 ~/ 2));
     // Long and one-square must kinds both keep their chance.
     expect(shown, contains('home/Living Room/corner sofa'));
-    expect(shown, contains('home/Living Room/sofa'));
+    expect(shown, contains('home/Living Room/two-seat sofa'));
     expect(shown, contains('park/Playground/swing'));
     expect(shown, contains('park/Playground/slide'));
-    expect(shown, contains('city/Street/lamp'));
+    expect(shown, contains('city/Street/street lamp'));
     expect(shown, contains('city/Street/bus'));
     expect(shown, contains('forest/Pines/pine tree'));
   });
@@ -877,7 +877,7 @@ area P Parlour
 area H Hall
 kind f block fireplace
 kind u sit corner sofa
-kind r sit rug
+kind r sit round rug
 grid Cabin 4 4
 $rows
 person A Santa m

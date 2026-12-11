@@ -31,7 +31,7 @@ String barn({
 }) =>
     'case $id\ntitle The Sleepy Mouse in the Field\nsetting farm_cat\n'
     'area A Field\narea B Barn\narea C Yard\narea P Pond\nclosed P\n'
-    'kind b sit boat\nkind t block table\nkind s block shelf\n$climb\n'
+    'kind b sit boat\nkind t block small table\nkind s block shelf\n$climb\n'
     'grid Farm 4 4\n'
     'A.. A.. A.. A..\nAs. A.. Pb1 Pb1\nB.. Bt. P.. C..\nB.. B.. C.. C..\n'
     'person A Anna f\nperson B Ben m\nperson C Cora f\nsilent V Vera f\n'
@@ -43,7 +43,7 @@ void main() {
   group('GEN-073 the case text', () {
     test('GEN-073 a climb line lets a piece stand on a kind that blocks', () {
       final c = parseCase(barn());
-      final table = c.kinds.indexWhere((ObjectKind k) => k.name == 'table');
+      final table = c.kinds.indexWhere((ObjectKind k) => k.name == 'small table');
       expect(c.kinds[table].canOccupy, isFalse);
       expect(c.climb, contains(table));
       expect(c.canBeOnKind(table), isTrue);
@@ -172,14 +172,14 @@ void main() {
         'bookcases, wardrobes, chests, boxes, crates, stalls; never a '
         'stove, a fireplace, a plant, a tree or a vehicle', () {
       for (final yes in <String>[
-        'table', 'desk', 'counter', 'shelf', 'bookcase', 'wardrobe', //
+        'small table', 'school desk', 'sales counter', 'shelf', 'bookcase', 'wardrobe', //
         'trunk', 'cardboard box', 'crate', 'stall',
       ]) {
         expect(climbKinds, contains(yes), reason: yes);
       }
       for (final no in <String>[
         'stove', 'fireplace', 'plant', 'tree', 'fir tree', 'car', 'bus', //
-        'tractor', 'boat', 'bathtub', 'fountain', 'chair', 'sofa',
+        'tractor', 'boat', 'bathtub', 'fountain', 'chair', 'two-seat sofa',
       ]) {
         expect(climbKinds, isNot(contains(no)), reason: no);
       }

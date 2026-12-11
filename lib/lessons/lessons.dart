@@ -111,7 +111,7 @@ area B Bedroom
 area L Living Room
 area K Kitchen
 kind b sit bed
-kind r sit rug
+kind r sit round rug
 kind t block fireplace
 kind s block plant
 grid Home 4 4
@@ -287,7 +287,7 @@ area L Living Room
 area G Garden
 kind c sit chair
 kind t block fireplace
-kind r sit rug
+kind r sit round rug
 grid Home 4 4
 K.. Kt. L.. L..
 K.. K.. Lr. L..
@@ -422,7 +422,7 @@ area K Kitchen
 area L Living Room
 area H Landing
 area B Bedroom
-kind d sit sofa
+kind d sit two-seat sofa
 kind t block fireplace
 kind b sit bed
 kind p block plant
@@ -474,7 +474,7 @@ area Q Square
 area M Market
 kind f block fountain
 kind e block bin
-kind n sit bench
+kind n sit garden bench
 grid City 5 5
 P.. Pf. P.. Q.. Qe.
 P.. Pe. P.. Q.. Q..
@@ -600,7 +600,7 @@ area K Kitchen
 area B Bedroom
 area G Garden
 kind c sit chair
-kind r sit rug
+kind r sit round rug
 kind e block rose bush
 kind t block fireplace
 kind p block plant
@@ -646,8 +646,8 @@ area L Living Room
 area B Bedroom
 area G Garden
 kind c sit chair
-kind d sit sofa
-kind r sit rug
+kind d sit two-seat sofa
+kind r sit round rug
 kind p block plant
 grid Home 5 5
 Kp. K.. Ld1 Ld1 L..

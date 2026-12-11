@@ -83,15 +83,15 @@ void main() {
   test('GEN-041 "had a rug in his column, but was not on it" for an object '
       'one can be on; a blocking object needs no tail', () {
     final c = lesson(3);
-    final rug = kindOf(c, 'rug');
+    final rug = kindOf(c, 'round rug');
     // A fireplace since 2026-12-09 (R03: a table until then, which a cat
     // sits on).
     final table = kindOf(c, 'fireplace');
     final bruno = c.people.indexWhere((Person p) => p.id == 'B');
     expect(
       plain(en.clue(c, Is(bruno, LineHas(rug, row: false)), Mode.detective)),
-      // Lesson 3 has one rug: "the rug" (GEN-074).
-      'He had the rug in his column, but was not on it.',
+      // Lesson 3 has one rug: "the round rug" (GEN-074).
+      'He had the round rug in his column, but was not on it.',
     );
     expect(
       plain(en.clue(c, Is(bruno, LineHas(table, row: true)), Mode.detective)),
@@ -101,7 +101,7 @@ void main() {
       plain(
         en.clue(c, Is(bruno, Not(LineHas(rug, row: true))), Mode.detective),
       ),
-      'He had no rug in his row.',
+      'He had no round rug in his row.',
     );
   });
 

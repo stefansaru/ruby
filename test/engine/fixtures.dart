@@ -13,7 +13,7 @@ area G Garden
 area K Kitchen
 area P Pond
 kind c sit chair
-kind t block table
+kind t block small table
 kind r block tree
 grid Home 4 4
 Gr. G.. G.. K..
@@ -41,7 +41,7 @@ area K Kitchen
 area G Garden
 area H Hall
 kind c sit chair
-kind t block table
+kind t block small table
 kind e block tree
 grid Home 5 5
 K.. K.. Kt. G.. Ge.

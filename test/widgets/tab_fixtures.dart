@@ -72,7 +72,7 @@ area B Playground
 area C Rose Garden
 area D Lawn
 area E Path
-kind k block counter
+kind k block sales counter
 kind c sit chair
 kind s sit slide
 kind w sit swing

@@ -22,8 +22,8 @@ enum Back { left, right }
 const Map<String, Back> drawnBacks = <String, Back>{
   'wide/bed_h1': Back.left,
   'wide/bed_h2': Back.left,
-  'wide/sofa_v1': Back.left,
-  'wide/sofa_v2': Back.left,
+  'wide/two-seat_sofa_v1': Back.left,
+  'wide/two-seat_sofa_v2': Back.left,
   'wide/long_sofa_v1': Back.left,
   'wide/long_sofa_v2': Back.left,
   'wide/piano_v1': Back.left,
@@ -55,10 +55,10 @@ const Map<String, Back> drawnBacks = <String, Back>{
   'objects/bunk': Back.right,
   'objects/chair': Back.left,
   'objects/chair_2': Back.left,
-  'objects/seat': Back.left,
-  'objects/seat_2': Back.right,
-  'objects/bench': Back.right,
-  'objects/bench_2': Back.left,
+  'objects/train_seat': Back.left,
+  'objects/train_seat_2': Back.right,
+  'objects/garden_bench': Back.right,
+  'objects/garden_bench_2': Back.left,
 };
 
 /// The side of its area whose wall is nearer the object of [c] on the

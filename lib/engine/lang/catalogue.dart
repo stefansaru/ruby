@@ -640,8 +640,8 @@ const List<String> catalogueInObjects = <String>['tree', 'basket', 'cat bed'];
 /// chosen so that a language's "it" is asked for a masculine, a feminine
 /// and a plural noun in most of them.
 const List<String> catalogueObjects = <String>[
-  'sofa',
-  'table',
+  'two-seat sofa',
+  'small table',
   'hedge',
   'reeds',
   'sledge',

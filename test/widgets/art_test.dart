@@ -724,7 +724,7 @@ void main() {
     // Two distinct images, whichever (the people's figures served until
     // they were taken out on 2026-12-11).
     final one = art.object('chair')!;
-    final two = art.object('table')!;
+    final two = art.object('small table')!;
     final series = Art(<String, ui.Image>{
       'overlays/hat_01': one,
       'overlays/hat_02': two,
@@ -835,7 +835,7 @@ void main() {
     );
 
     final h1 = art.wide('bed')!;
-    final h2 = art.wide('sofa')!;
+    final h2 = art.wide('two-seat sofa')!;
     final v1 = art.wide('boat')!;
     final first = art.wide('car')!;
     final some = Art(<String, ui.Image>{
@@ -963,7 +963,7 @@ void main() {
     // Stand-ins: a kind with a third drawing, and one with two.
     final one = art.object('chair')!;
     final two = art.object('stool')!;
-    final three = art.object('table')!;
+    final three = art.object('small table')!;
     final some = Art(<String, ui.Image>{
       'objects/hay_bale': one,
       'objects/hay_bale_2': two,

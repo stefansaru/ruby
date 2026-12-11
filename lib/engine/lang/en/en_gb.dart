@@ -116,7 +116,10 @@ const Map<String, String> enObjects = <String, String>{
   // Boulevard, Canal Side, and the Car Park and streets of places in no
   // pack yet).
   'mat': 'gym mat',
-  'lamp': 'street lamp',
+  // The lamp's key is "street lamp" itself since 2026-12-11 (owner: "rename
+  // 'bench' to 'somethingsomething_bench' ... in order to avoid having vague
+  // objects"), as the garden bench, small table, sales counter, two-seat
+  // sofa, school desk, round rug, train seat and small rock.
   // The lamps indoors (TODO 328, night of 2026-12-10; docs/Art.md 12.58)
   // show their keys: the kind the owner asked for as "a table lamp" is
   // named "reading lamp" (2026-12-11) so that its name holds no other

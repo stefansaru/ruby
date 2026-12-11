@@ -17,7 +17,7 @@ import 'package:ruby/gen/gen_scene.dart';
 /// [chair], a chair beside it.
 String cafe({String room = 'Cafe', String chair = 'A..'}) =>
     'case easy-001\ntitle The Peculiar Ruby in the $room\nsetting city\n'
-    'area A $room\nkind t block table\nkind c sit chair\n'
+    'area A $room\nkind t block small table\nkind c sit chair\n'
     'grid City 3 3\nAt. $chair A..\nA.. A.. A..\nA.. A.. A..\n'
     'person A Anna f\nperson B Ben m\nsilent V Vera f\n';
 
@@ -30,11 +30,11 @@ void main() {
     };
     expect(
       furnitureGroups.keys,
-      containsAll(<String>['table', 'desk', 'sofa']),
+      containsAll(<String>['small table', 'school desk', 'two-seat sofa']),
     );
-    expect(furnitureGroups['table'], <String>['chair', 'stool']);
-    expect(furnitureGroups['desk'], <String>['chair']);
-    expect(furnitureGroups['sofa'], <String>['rug', 'armchair']);
+    expect(furnitureGroups['small table'], <String>['chair', 'stool']);
+    expect(furnitureGroups['school desk'], <String>['chair']);
+    expect(furnitureGroups['two-seat sofa'], <String>['round rug', 'armchair']);
     for (final e in furnitureGroups.entries) {
       expect(kinds, contains(e.key));
       for (final p in e.value) {
@@ -55,7 +55,7 @@ void main() {
     // A chair in another room is not beside it in the same room.
     final split = parseCase(
       'case easy-001\ntitle The Peculiar Ruby in the Bank\nsetting city\n'
-      'area A Cafe\narea B Bank\nkind t block table\nkind c sit chair\n'
+      'area A Cafe\narea B Bank\nkind t block small table\nkind c sit chair\n'
       'grid City 3 3\nAt. Bc. B..\nA.. A.. B..\nA.. A.. B..\n'
       'person A Anna f\nperson B Ben m\nsilent V Vera f\n',
     );

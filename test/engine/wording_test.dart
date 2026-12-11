@@ -15,7 +15,10 @@ void main() {
     expect(say('B is not in H'), 'He was **not** in the **Hall**.');
     expect(say('A is on c'), 'She was on a **chair**.');
     expect(say('B is beside e'), 'He was beside a **tree**.');
-    expect(say('B is not beside t'), 'He was **not** beside a **table**.');
+    expect(
+      say('B is not beside t'),
+      'He was **not** beside a **small table**.',
+    );
     expect(
       say('B is beside e x2'),
       'He had a **tree** on exactly **2** sides.',
@@ -33,7 +36,7 @@ void main() {
     expect(say('A is areacorner'), 'She was in a **corner** of her area.');
     expect(say('B is sees e'), 'He could **see** a **tree**.');
     expect(say('B is not sees e'), 'He could **not** **see** a **tree**.');
-    expect(say('A is line row t'), 'She had a **table** in her **row**.');
+    expect(say('A is line row t'), 'She had a **small table** in her **row**.');
     // The board's case is about the ruby (GEN-059): what counts it says so
     // (GEN-043).
     expect(

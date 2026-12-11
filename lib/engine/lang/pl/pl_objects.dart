@@ -72,7 +72,15 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     'trawie wydmowej',
   ),
   'bed': Thing(G.pn, 'łóżka', 'łóżek', 'łóżka', null, 'łóżkach'),
-  'bench': Thing(G.pn, 'ławki', 'ławek', 'ławki', null, 'ławkach'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': Thing(
+    G.pn,
+    'ławki ogrodowe',
+    'ławek ogrodowych',
+    'ławki ogrodowe',
+    null,
+    'ławkach ogrodowych',
+  ),
   'bicycle': Thing(G.pn, 'rowery', 'rowerów', 'rowery', null, 'rowerach'),
   'bin': Thing(G.pn, 'kosze', 'koszy', 'kosze', null, 'koszach'),
   'blackboard': Thing(G.pn, 'tablice', 'tablic', 'tablice', null, 'tablicach'),
@@ -195,10 +203,26 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     null,
     'narożnikach',
   ),
-  'counter': Thing(G.pn, 'lady', 'lad', 'lady', null, 'ladach'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': Thing(
+    G.pn,
+    'lady sprzedażowe',
+    'lad sprzedażowych',
+    'lady sprzedażowe',
+    null,
+    'ladach sprzedażowych',
+  ),
   'cow': Thing(G.pn, 'krowy', 'krów', 'krowy', null, 'krowach'),
   'crate': Thing(G.pn, 'skrzynie', 'skrzyń', 'skrzynie', null, 'skrzyniach'),
-  'desk': Thing(G.pn, 'biurka', 'biurek', 'biurka', null, 'biurkach'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': Thing(
+    G.pn,
+    'biurka szkolne',
+    'biurek szkolnych',
+    'biurka szkolne',
+    null,
+    'biurkach szkolnych',
+  ),
   'driver seat': Thing(
     G.pn,
     'fotele maszynisty',
@@ -252,7 +276,7 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     'blatach kuchennych',
   ),
   'ladder': Thing(G.pn, 'drabiny', 'drabin', 'drabiny', null, 'drabinach'),
-  'lamp': Thing(
+  'street lamp': Thing(
     G.pn,
     'lampy uliczne',
     'lamp ulicznych',
@@ -392,7 +416,15 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     null,
     'drapakach',
   ),
-  'seat': Thing(G.pn, 'siedzenia', 'siedzeń', 'siedzenia', null, 'siedzeniach'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': Thing(
+    G.pn,
+    'siedzenia kolejowe',
+    'siedzeń kolejowych',
+    'siedzenia kolejowe',
+    null,
+    'siedzeniach kolejowych',
+  ),
   'seat pair table': Thing(
     G.pn,
     'siedzenia ze stolikiem',
@@ -451,7 +483,15 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     null,
     'zjeżdżalniach',
   ),
-  'sofa': Thing(G.pn, 'kanapy', 'kanap', 'kanapy', null, 'kanapach'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': Thing(
+    G.pn,
+    'kanapy dwuosobowe',
+    'kanap dwuosobowych',
+    'kanapy dwuosobowe',
+    null,
+    'kanapach dwuosobowych',
+  ),
   'stool': Thing(G.pn, 'stołki', 'stołków', 'stołki', null, 'stołkach'),
   'swim ring': Thing(
     G.pn,
@@ -462,7 +502,15 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     'dmuchanych kołach',
   ),
   'swing': Thing(G.pn, 'huśtawki', 'huśtawek', 'huśtawki', null, 'huśtawkach'),
-  'table': Thing(G.pn, 'stoły', 'stołów', 'stoły', null, 'stołach'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': Thing(
+    G.pn,
+    'małe stoły',
+    'małych stołów',
+    'małe stoły',
+    null,
+    'małych stołach',
+  ),
   'tool bench': Thing(
     G.pn,
     'stoły narzędziowe',
@@ -515,8 +563,24 @@ const Map<String, Thing> plPlurals = <String, Thing>{
 const Map<String, Thing> plObjects = <String, Thing>{
   'chair': Thing(G.n, 'krzesło', 'krzesła', 'krzesło', 'na', 'krześle'),
   'bed': Thing(G.n, 'łóżko', 'łóżka', 'łóżko', 'na', 'łóżku'),
-  'rug': Thing(G.m, 'dywan', 'dywanu', 'dywan', 'na', 'dywanie'),
-  'table': Thing(G.m, 'stół', 'stołu', 'stół', 'na', 'stole'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'round rug': Thing(
+    G.m,
+    'okrągły dywan',
+    'okrągłego dywanu',
+    'okrągły dywan',
+    'na',
+    'okrągłym dywanie',
+  ),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small table': Thing(
+    G.m,
+    'mały stół',
+    'małego stołu',
+    'mały stół',
+    'na',
+    'małym stole',
+  ),
   'shelf': Thing(G.m, 'regał', 'regału', 'regał', 'na', 'regale'),
   // "Roślina doniczkowa", a potted plant, in every language (problem 49,
   // owner 2026-12-03: a fir tree is a plant too); until then "roślina".
@@ -536,7 +600,15 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'długim stole',
   ),
-  'counter': Thing(G.f, 'lada', 'lady', 'ladę', 'na', 'ladzie'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'sales counter': Thing(
+    G.f,
+    'lada sprzedażowa',
+    'lady sprzedażowej',
+    'ladę sprzedażową',
+    'na',
+    'ladzie sprzedażowej',
+  ),
   'corner counter': Thing(
     G.f,
     'narożna lada',
@@ -568,7 +640,15 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'narożniku',
   ),
-  'sofa': Thing(G.f, 'kanapa', 'kanapy', 'kanapę', 'na', 'kanapie'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'two-seat sofa': Thing(
+    G.f,
+    'kanapa dwuosobowa',
+    'kanapy dwuosobowej',
+    'kanapę dwuosobową',
+    'na',
+    'kanapie dwuosobowej',
+  ),
   'long sofa': Thing(
     G.f,
     'długa kanapa',
@@ -655,7 +735,15 @@ const Map<String, Thing> plObjects = <String, Thing>{
   ),
   'umbrella': Thing(G.m, 'parasol', 'parasola', 'parasol'),
   'palm': Thing(G.f, 'palma', 'palmy', 'palmę'),
-  'rock': Thing(G.m, 'kamień', 'kamienia', 'kamień', 'na', 'kamieniu'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'small rock': Thing(
+    G.m,
+    'mały kamień',
+    'małego kamienia',
+    'mały kamień',
+    'na',
+    'małym kamieniu',
+  ),
   'canoe': Thing(G.m, 'kajak', 'kajaka', 'kajak', 'w', 'kajaku'),
   'raft': Thing(G.f, 'tratwa', 'tratwy', 'tratwę', 'na', 'tratwie'),
   // "siatka" alone is also a shopping bag or a fence (ChatGPT + Gemini
@@ -741,10 +829,18 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'pine tree': Thing(G.f, 'sosna', 'sosny', 'sosnę'),
   'duck': Thing(G.f, 'kaczka', 'kaczki', 'kaczkę'),
   'campfire': Thing(G.n, 'ognisko', 'ogniska', 'ognisko'),
-  'bench': Thing(G.f, 'ławka', 'ławki', 'ławkę', 'na', 'ławce'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'garden bench': Thing(
+    G.f,
+    'ławka ogrodowa',
+    'ławki ogrodowej',
+    'ławkę ogrodową',
+    'na',
+    'ławce ogrodowej',
+  ),
   // A lamp post, as English "street lamp" (2026-12-06); "latarnia" is the
   // lantern's name, so "lampa uliczna", as "zegar uliczny".
-  'lamp': Thing(G.f, 'lampa uliczna', 'lampy ulicznej', 'lampę uliczną'),
+  'street lamp': Thing(G.f, 'lampa uliczna', 'lampy ulicznej', 'lampę uliczną'),
   'display case': Thing(G.f, 'gablota', 'gabloty', 'gablotę'),
   'service counter': Thing(
     G.n,
@@ -1165,7 +1261,15 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'pig': Thing(G.f, 'świnka', 'świnki', 'świnkę'),
   'trough': Thing(G.n, 'koryto', 'koryta', 'koryto'),
   'wagon': Thing(G.m, 'wóz', 'wozu', 'wóz', 'na', 'wozie'),
-  'desk': Thing(G.n, 'biurko', 'biurka', 'biurko', 'na', 'biurku'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'school desk': Thing(
+    G.n,
+    'biurko szkolne',
+    'biurka szkolnego',
+    'biurko szkolne',
+    'na',
+    'biurku szkolnym',
+  ),
   // A thick gym mat, English "gym mat" since 2026-12-06 (owner); "mata"
   // alone is any mat.
   'mat': Thing(
@@ -1177,7 +1281,15 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'materacu gimnastycznym',
   ),
   'blackboard': Thing(G.f, 'tablica', 'tablicy', 'tablicę'),
-  'seat': Thing(G.n, 'siedzenie', 'siedzenia', 'siedzenie', 'na', 'siedzeniu'),
+  // agent draft 2026-12-11 (owner: no vague object names)
+  'train seat': Thing(
+    G.n,
+    'siedzenie kolejowe',
+    'siedzenia kolejowego',
+    'siedzenie kolejowe',
+    'na',
+    'siedzeniu kolejowym',
+  ),
   'trunk': Thing(G.m, 'kufer', 'kufra', 'kufer', 'na', 'kufrze'),
   'suitcase': Thing(G.f, 'walizka', 'walizki', 'walizkę'),
   'stove': Thing(G.m, 'piecyk', 'piecyka', 'piecyk'),

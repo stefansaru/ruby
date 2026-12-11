@@ -425,7 +425,7 @@ void main() {
     test('GEN-071 a reindeer stands only on ground-like things (problem '
         '106, "Ground-like things only")', () {
       expect(reindeerGround, <String>{
-        'rug', 'long rug', 'hay bale', 'log', 'fallen tree', 'footbridge', //
+        'round rug', 'long rug', 'hay bale', 'log', 'fallen tree', 'footbridge', //
       });
       final reindeer = christmasCast.firstWhere((m) => m.name == 'Dasher');
       final frosty = christmasCast.firstWhere((m) => m.name == 'Frosty');
@@ -447,8 +447,8 @@ void main() {
         expect(names[name]?.sit, isTrue, reason: name);
       }
       for (final name in <String>[
-        'chair', 'stool', 'armchair', 'bench', 'corner bench', //
-        'long bench', 'sofa', 'bed', 'coffee sacks', 'sleigh',
+        'chair', 'stool', 'armchair', 'garden bench', 'corner bench', //
+        'long bench', 'two-seat sofa', 'bed', 'coffee sacks', 'sleigh',
       ]) {
         expect(reindeer.mayBeOn(names[name]!), isFalse, reason: name);
       }
