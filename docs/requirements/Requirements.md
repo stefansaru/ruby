@@ -156,6 +156,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-035](app_requirements/ux/APP-UX-035.md) | The Book Door: a Printed Case Opened by Its Code | UX, Books, Main page, Navigation, Copy | 🟡 Built, not judged on a phone |
 | [APP-UX-036](app_requirements/ux/APP-UX-036.md) | A Book Icon on the Bar of a Case That Is in a Printed Book, Opening a Card That Names the Volume, Edition and Case | UX, Books, Case screen, Copy, Navigation | 🟡 Built, not judged on a phone |
 | [APP-UX-037](app_requirements/ux/APP-UX-037.md) | The Board in Three Levels of Shade: 8% in the Open, 20% Under Half a Roof, 32% Indoors, a Shadow Under Every Wall, and Lamps and Windows That Lift It to the Open Air's Level | UX, Look, Grid, Art | 🟡 Built, not judged on a phone |
+| [APP-UX-038](app_requirements/ux/APP-UX-038.md) | The Board Drawn to the Style Guide: Objects Row by Row and Heads Last, Shadows Shaped and Lit, Reflections on Ice and Water, Floats, Flames, Creatures and Weather, Still With Reduced Motion | UX, Look, Grid, Art, Motion | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

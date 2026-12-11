@@ -668,6 +668,15 @@ art_test.dart` checks the 32 grid, the palette and opaque pixels. Today's drawin
 ones can live side by side during the rollout only if the view keeps the old fit for 80-pixel
 files: one rule by file size.
 
+**Built on 2026-12-11** ([features/BoardLife.md](features/BoardLife.md), APP-UX-038): the order
+with the heads last, the art grid known by file size with its rise and the whole art pixel (the
+80-pixel drawings keep their fit), the shaped and lit shadows, the reflections (heads too), the
+bob, the flicker, the shimmer, the glint, the breath, the smoke, the drawn frames' timings, the
+small life and the weather, under the Motion switch. **Still to do:** the 48-pixel head (its
+square sizes are the owner's), the blink swapped in (`Art.blinkOf` finds the frame; none is
+drawn), the turned wardrobes in `drawnBacks` (once drawn; the bookcase is never stood up, owner
+on round 3), `tool/normalise_art.py`, `sizes.json` and `art_test.dart` for 32.
+
 ## 18. The pilot: the Home (2026-12-11)
 
 AI drafts under `output/` only; nothing in `assets/`. Sheets, tries and the review pictures:

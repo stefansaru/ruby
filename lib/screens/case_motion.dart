@@ -7,36 +7,39 @@
 library;
 
 import 'package:flutter/animation.dart';
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/widgets.dart';
 
 import '../engine/model.dart';
+import '../engine/wording.dart' show Mode;
 import '../services/sounds.dart';
+import '../widgets/board_life.dart';
 import '../widgets/board_motion.dart';
 
 class CaseMotion {
-  CaseMotion(TickerProvider vsync, CaseDef c)
-    : entrance = BoardEntrance.of(c),
-      boardIn = AnimationController(vsync: vsync),
+  CaseMotion(this._vsync, this._case)
+    : entrance = BoardEntrance.of(_case),
+      boardIn = AnimationController(vsync: _vsync),
       celebrate = AnimationController(
-        vsync: vsync,
+        vsync: _vsync,
         duration: Celebration.total,
       ),
       glassPop = AnimationController(
-        vsync: vsync,
+        vsync: _vsync,
         duration: const Duration(milliseconds: 250),
         reverseDuration: const Duration(milliseconds: 200),
       ),
       glassArrive = AnimationController(
-        vsync: vsync,
+        vsync: _vsync,
         duration: glassArrival,
         value: 1,
       ),
       targetPulse = AnimationController(
-        vsync: vsync,
+        vsync: _vsync,
         duration: const Duration(milliseconds: 1600),
       ),
       objectSheet = AnimationController(
-        vsync: vsync,
+        vsync: _vsync,
         duration: const Duration(milliseconds: 250),
         reverseDuration: const Duration(milliseconds: 200),
       ) {
@@ -46,8 +49,18 @@ class CaseMotion {
     celebrate.addListener(_celebrationSound);
   }
 
+  final TickerProvider _vsync;
+  final CaseDef _case;
+
   /// The turns of the objects as the board is drawn.
   final BoardEntrance entrance;
+
+  /// The board's life (docs/ArtStyle.md 11, `board_life.dart`): its clock
+  /// once [start] has started it, null for a still board (reduced motion,
+  /// APP-UX-020; [BoardLife.allowed] off, as in the tests; a case with
+  /// nothing that moves).
+  ValueListenable<double>? get life => _life;
+  BoardClock? _life;
 
   /// The board being drawn: floors and walls sweep in, then the objects
   /// fly in from the nearest edge, in 1 to 2 s at most. The pieces and
@@ -96,9 +109,13 @@ class CaseMotion {
 
   /// Starts the drawing of the board once, when the screen is first built:
   /// with reduced motion [still], the board is simply there.
-  void start({required bool still}) {
+  void start({required bool still, Mode mode = Mode.detective}) {
     if (_started) return;
     _started = true;
+    final step = lifeStep(_case, mode);
+    if (!still && BoardLife.allowed.value && step != null) {
+      _life = BoardClock(_vsync, step)..start();
+    }
     if (still) {
       boardIn.value = 1;
     } else {
@@ -162,5 +179,6 @@ class CaseMotion {
     ]) {
       c.dispose();
     }
+    _life?.dispose();
   }
 }

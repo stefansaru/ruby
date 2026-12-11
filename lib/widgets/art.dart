@@ -12,6 +12,7 @@ import '../engine/objects.dart';
 import '../engine/wording.dart' show Find, Mode;
 import '../theme/mode_look.dart';
 import '../theme/recolour.dart';
+import 'life_frames.dart';
 
 /// How the drawings of the grid, the pieces and their looks are sampled:
 /// the nearest pixel, so their pixels stay hard edged instead of smoothed
@@ -34,7 +35,9 @@ class Art {
         const <String, Map<String, OrnamentSize>>{},
     Map<String, ui.Image> tinted = const <String, ui.Image>{},
     Map<ui.Image, ui.Rect> figureBoxes = const <ui.Image, ui.Rect>{},
-  }) : _tinted = Map<String, ui.Image>.unmodifiable(tinted),
+    Map<ui.Image, List<ui.Image>> frames = const <ui.Image, List<ui.Image>>{},
+  }) : _frames = Map<ui.Image, List<ui.Image>>.unmodifiable(frames),
+       _tinted = Map<String, ui.Image>.unmodifiable(tinted),
        _figureBoxes = Map<ui.Image, ui.Rect>.unmodifiable(figureBoxes),
        _images = Map<String, ui.Image>.unmodifiable(images),
        _panels = Map<String, PanelInsets>.unmodifiable(panels),
@@ -65,6 +68,49 @@ class Art {
   /// Christmas `lost_` ones), as shares of the image (0 to 1 each way):
   /// the box of their pixels at least half opaque. Measured by [load].
   final Map<ui.Image, ui.Rect> _figureBoxes;
+
+  /// The frames the game made of some drawings by changing their own
+  /// colours (docs/ArtStyle.md 11; `life_frames.dart`): a flame's three
+  /// states, the water floor's two. The first is the drawing itself.
+  final Map<ui.Image, List<ui.Image>> _frames;
+
+  /// The frames of [image] ([_frames]), or null when it has none.
+  List<ui.Image>? framesOf(ui.Image image) => _frames[image];
+
+  /// The blink of the head [image]: its drawn frame `<name>_blink.png`
+  /// (docs/ArtStyle.md 11 and 13), or null. None is drawn yet (2026-12-11):
+  /// the hook the painter will use once they are in the folders.
+  ui.Image? blinkOf(ui.Image image) => _blinks[image];
+
+  late final Map<ui.Image, ui.Image> _blinks = <ui.Image, ui.Image>{
+    for (final MapEntry(key: key, value: image) in _images.entries)
+      if (_images['${key}_blink'] case final ui.Image blink) image: blink,
+  };
+
+  /// Whether the drawing [key] gets frames of its own colours, and which:
+  /// 'flame' for a fire kind's drawing (`objects/candle`, `_2`, in any
+  /// period's folder), 'water' for the water floor; null for none.
+  static String? framesKind(String key) {
+    final parts = key.split('/');
+    if (parts.length < 2) return null;
+    final folder = parts[parts.length - 2];
+    final name = parts.last;
+    if (folder == 'floors') return name == 'water' ? 'water' : null;
+    if (folder != 'objects') return null;
+    final base = name.replaceFirst(RegExp(r'_\d+$'), '');
+    return fireArt.contains(base) ? 'flame' : null;
+  }
+
+  /// The file names of the fire kinds' drawings (`board_life.dart`,
+  /// `fireKinds`).
+  static const Set<String> fireArt = <String>{
+    'fireplace',
+    'campfire',
+    'candle',
+    'lantern',
+    'stove',
+    'bread_oven',
+  };
 
   /// The visible part of the find's drawing [image] as shares of its width
   /// and height, or null when it was not measured (APP-GAM-016, owner
@@ -139,6 +185,7 @@ class Art {
         ornaments: ornaments,
         tinted: await _derive(images, panels),
         figureBoxes: await _figureBoxesOf(images),
+        frames: await _framesOf(images),
       );
     } on Object catch (e) {
       debugPrint('the art could not be loaded: $e');
@@ -170,6 +217,36 @@ class Art {
         box.right / image.width,
         box.bottom / image.height,
       );
+    }
+    return out;
+  }
+
+  /// The frames of the flames and the water ([framesOf]), made once at
+  /// load: a dozen small drawings.
+  static Future<Map<ui.Image, List<ui.Image>>> _framesOf(
+    Map<String, ui.Image> images,
+  ) async {
+    final out = <ui.Image, List<ui.Image>>{};
+    for (final MapEntry(key: key, value: image) in images.entries) {
+      final kind = framesKind(key);
+      if (kind == null) continue;
+      final data = await image.toByteData(
+        format: ui.ImageByteFormat.rawStraightRgba,
+      );
+      if (data == null) continue;
+      final rgba = data.buffer.asUint8List();
+      final made = kind == 'flame'
+          ? flameFrames(rgba)
+          : switch (shimmerFrame(rgba)) {
+              final Uint8List second => <Uint8List>[rgba, second],
+              null => null,
+            };
+      if (made == null) continue;
+      out[image] = <ui.Image>[
+        image,
+        for (final bytes in made.skip(1))
+          await _imageOf(bytes, image.width, image.height),
+      ];
     }
     return out;
   }

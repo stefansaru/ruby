@@ -81,6 +81,7 @@ flutter:
     - assets/art/cats_heads/
     - assets/art/christmas_heads/
     - assets/art/overlays/
+    - assets/art/life/
     # The licences of the four fonts below, shown on the Licences page.
     - assets/licenses/
     # The sound effects, dropped in by `py -3 tool/convert_sounds.py` from

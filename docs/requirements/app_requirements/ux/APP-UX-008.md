@@ -9,13 +9,14 @@
 **The order of the board (since 2026-12-03).** A grid is drawn in this order, each over the one before:
 
 1. the numbers round the grid;
-2. the **floor tiles**;
+2. the **floor tiles**; since 2026-12-11 with what the weather does to the floors in the open and the reflections on ice and water (APP-UX-038);
 3. a **thin dark grey grid line** between the squares (`gridLineColor`, about a sixtieth of a square and never under one pixel), over the tiles, so that the squares show on every floor, pale ones (snow, ice, checks) too;
 4. the **thick walls**;
-5. the **objects** (reeds, beds, trees), over the grid lines and the walls;
+   - since 2026-12-11, **the shadows** of the standing objects, one layer (APP-UX-038);
+5. the **objects** (reeds, beds, trees), over the grid lines and the walls; since 2026-12-11 **row by row from the top**, each by the row its bottom stands on and in a row from the left, so that a lower one covers a higher one (owner: "first floor, then grid lines, then objects from top to bottom"; APP-UX-038), with the creatures round the plants after them;
    - since 2026-12-10, **the shade of the rooms indoors** (APP-UX-037): a 35% dim on every square indoors, lifted round each lamp and window within its room, and a shadow strip under and right of each wall of a room, over the objects and under everything that follows;
 6. what a hint's step lights (its rows, columns, squares, areas and objects);
-7. the **crosses** (the game's and the player's), the **people and finds**, and the marks of a hint;
+7. the **people and finds**, then the weather (APP-UX-038), then the **crosses** (the game's and the player's) and the marks of a hint (the crosses before the people from 2026-12-03 to 2026-12-11; a cross is on an empty square, so only the weather sees the change);
 8. the **magnifying glass** (APP-GAM-016);
 9. the **doors and windows**, on the walls (since 2026-12-10; from 2026-12-02 until then they lay over the tabs, as "thin bars on the wall line" that were thought to hide no letter);
 10. the **tabs with the area names**, over all of that, so that a name is never covered by a piece, a find, the glass, a lit outline, a door or a window.

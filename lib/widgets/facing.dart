@@ -59,6 +59,12 @@ const Map<String, Back> drawnBacks = <String, Back>{
   'objects/train_seat_2': Back.right,
   'objects/garden_bench': Back.right,
   'objects/garden_bench_2': Back.left,
+  // To add once the redrawn standing wardrobes are in assets/art (owner,
+  // 2026-12-11, round 3 of the pilot; docs/ArtStyle.md 3): turned, their
+  // back on the LEFT, 'wide/wardrobe_v1' and 'wide/wardrobe_v2' as
+  // Back.left. Not before: today's standing wardrobes are front views,
+  // which a mirror cannot turn. The bookcase is never stood up (owner, the
+  // same day: "Never stand it"), so it needs no entry.
 };
 
 /// The side of its area whose wall is nearer the object of [c] on the

@@ -302,7 +302,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    motion.start(still: MediaQuery.disableAnimationsOf(context));
+    motion.start(still: MediaQuery.disableAnimationsOf(context), mode: mode);
   }
 
   /// Starts the wait for the glass again, if there is a square it could
@@ -1338,6 +1338,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                           placedPulse: placedPulse,
                           boardIn: motion.boardIn,
                           celebrate: motion.celebrate,
+                          life: motion.life,
                           joined: !share
                               ? null
                               : (g == 0 ? Side.east : Side.west),

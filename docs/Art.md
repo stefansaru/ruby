@@ -4697,3 +4697,31 @@ same in every period goes to the shared folder, as before. A shared drawing is m
 a period folder only when another period draws its own (the old crate to
 `vintage/objects/crate.png` when Today's box arrives, if the owner keeps it for the
 archive). No drawing was moved or made on 2026-12-11: the mechanism only.
+
+
+### 12.66 The board drawn to the style guide; the creatures' drafts (2026-12-11; owner)
+
+The view's part of docs/ArtStyle.md (sections 1, 9, 10, 11; its section 17) is built:
+the objects row by row from the top and every head after them, a drawing on the art grid
+of 32 known by its size and laid as it is with its rise (no drawing in use is on it yet:
+today's keep their fit), the shadows shaped from each drawing and lit by its room's
+windows and lamps, the reflections on ice and water (heads too), the floats' bob, the
+flames' flicker and the water's shimmer from the drawings' own colours, the ice glint, the
+lamps' breath, chimney smoke, the creatures round the plants outdoors and the weather on
+the areas in the open, all still with the phone's reduced motion. The account:
+[features/BoardLife.md](features/BoardLife.md) (APP-UX-038).
+
+**`assets/art/life/`** (listed in `pubspec.yaml`): the pilot's round-3 drawings of the
+creatures, `bird_f1` to `_f3`, `butterfly_f1`, `_f2`, `bee_f1`, `_f2`, `snail_f1`, `_f2`,
+and of `duck_f1`, `_f2` and `swim_ring` for the redraw (not used: today's duck and swim
+ring stay), copied from `output/generated/style3/tiles/`. **AI drafts**, 32 x 32 canvases
+with the creature at the foot, on the guide's palette. **The bee is to be redrawn with a
+dark stripe in its middle** (owner, on round 3). Not in `sizes.json` (the tools' manifest
+of the 80-pixel drawings) and not checked by the 80-pixel rules of `test/widgets/art_test.dart`:
+they are on the new grid.
+
+**What the view still lacks for the redraw** (ArtStyle.md 17): the blink swapped in
+(`Art.blinkOf` finds `<head>_blink.png`; none is drawn), the 48-pixel head's square sizes
+(the owner's), the turned standing wardrobes in `drawnBacks` (a comment in `facing.dart`
+says which; not before the drawings land), `tool/normalise_art.py` and `sizes.json` knowing
+32, and `test/widgets/art_test.dart` checking the 32 grid and the palette.
