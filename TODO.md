@@ -1287,6 +1287,24 @@ in docs/History.md). Every item named here says what is left.
   multiple choice:** the Detective call `detective_sting` (four notes) kept; if the board's
   clicks still feel late on the phone, the code may ask for each a frame or two early; the
   family overall: "Make them more soft digital vintage" (retuned by the sound agent).
+- **Art round 4 (merged 2026-12-12 as c37f0a4; sheets `output/scratch/more38/`), ruled:** the
+  hedges' teal top kept; the three mode doors wired into the main page; every standing
+  shelf, rack and board faces the camera (the rule); and in the owner's words, to redo:
+  "1: flower petals need to be better defined, 2: no vertical nets please, just use something
+  else instead, 3: all buttons should have contours clearly defined, 4: ok clearly better, but
+  the clothes rack has some black at the top of the clothes. Please use generic clothes, can be
+  identical t shirts, easily recognizable, 5: please use clear contrasting colors, and contours
+  to illustrate the shape. use contour when not contrasting enough like the safe. the
+  green-white dashes are too high in contrast and you cannot tell apart the shape, should be
+  dimmer color with contour. same for the sink. use simple shapes easily recognizable and
+  contours the horizontal benches are seen from below, should be seen from top. the vertical
+  benches i think look almost ok, 7: the tea pots look weird, the trolley table should have
+  clearly defined details and less details, 8 please use basic jar lids, and use contour also
+  for cheese, i cannot understand what is going on. needs to be re-done; 9: the monitor should
+  be slightly up, the bell on the hotel counter should be a bell not a triangle, in the glass
+  display it's ok to have two objects, but defined better with contour, the coffe cups should
+  be clearly defined with contour especially the holder where you put the finger in. Look again
+  at tiny farm, how minimalistic it is and aim for something like that".
 - **Two computers (owner, 2026-12-11, night, in words):** "I think we could use a protocol to
   combine both computers. You coud provide workpackages in TODO2.md, basically taking from
   todo and putting in todo2, then the remote agent puts from todo2 into done2. They could be
