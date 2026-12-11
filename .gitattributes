@@ -1,0 +1,15 @@
+# Two computers share this repo since 2026-12-11 (README2.md): Windows (core.autocrlf true)
+# and macOS. Every text file is stored with LF (it already was: `git ls-files --eol` showed no
+# CRLF on 2026-12-11); shell scripts keep LF on disk too, so they run on the Mac; media are
+# binary and never converted.
+* text=auto
+*.sh text eol=lf
+*.png binary
+*.gif binary
+*.jpg binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.pdf binary

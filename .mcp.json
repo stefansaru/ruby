@@ -10,7 +10,7 @@
         "GEMINI_MODEL": "${GEMINI_MODEL:-gemini-4-neon}",
         "GEMINI_IMAGE_MODEL": "${GEMINI_IMAGE_MODEL:-gemini-3.1-flash-image}",
         "OPENAI_IMAGE_MODEL": "${OPENAI_IMAGE_MODEL:-gpt-image-2.6-sunburst}",
-        "IMAGE_SPEND_CAP": "${IMAGE_SPEND_CAP:-20.00}"
+        "IMAGE_SPEND_CAP": "${IMAGE_SPEND_CAP:-30.00}"
       }
     }
   }

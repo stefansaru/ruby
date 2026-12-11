@@ -1036,6 +1036,11 @@ in docs/History.md). Every item named here says what is left.
     instead?", then by multiple choice the **deck hatch** in place of the rope coil on
     both ships (a kind one can be on: "Bea is on the hatch"; renamed in every language,
     packs remade).
+  - **Ruled on the art branch's second sheets (`output/scratch/more32/`) the same night:**
+    the open door at 60 degrees, swinging as drawn; the deck hatch "metal grey with a
+    clearly visible handle"; the berry bush drawn again: smaller and many berries, in
+    hanging bunches, with different (pointed, jagged) leaves so its outline differs from
+    the flower bush; the candelabra in lighter brass.
   - **Ruled on the board branch's pictures (`output/scratch/more26/`) the same evening:**
     the forest floor lighter (the dark pine disappeared on it); gravel for paths in nature,
     **stone paving in towns** and stations; one table top per square as made; the water:
@@ -1143,6 +1148,26 @@ in docs/History.md). Every item named here says what is left.
   trumpet-like call instead of the hollow thud; (c) every one of the 27 sounds made again as one
   family: retro, low-bit, soft, soothing beeps (taps, clicks, placing a person, every UI
   interaction), docs/Sound.md to say how they are made; heard on the phone by the owner.
+  Sent to the Mac as **WP-001** in `TODO2.md` (2026-12-11, night).
+- **Two computers (owner, 2026-12-11, night, in words):** "I think we could use a protocol to
+  combine both computers. You coud provide workpackages in TODO2.md, basically taking from
+  todo and putting in todo2, then the remote agent puts from todo2 into done2. They could be
+  instructed to only take instructions after performing a git pull at exactly even minutes.
+  Therefore if you post tasks in todo2 at odd minutes, i think this could work." Written as
+  `README2.md` (the protocol: posting at odd minutes, pulling at even ones, git's push as the
+  lock, one branch per package, only TODO2.md and DONE2.md on main from the Mac), `TODO2.md`
+  and `DONE2.md`. Left to the owner: setting up the Mac (README2.md, "Setting up the Mac").
+  Then: "please review the parallel working concept with both chatgpt and gemini before i
+  start to implement it. Please instruct the other agent in README2 how to set up their
+  mcps." Both reviewed it (`output/translation/ai/parallel_review_chatgpt.md`, `_gemini.md`):
+  drop the clock rule, one writer on main. **Ruled by multiple choice:** GitHub pull
+  requests (the coordinator the only writer of main; packages as `work/WP-NNN.md`; the Mac
+  claims by a draft PR, asks in PR comments, marks it ready; labels as states); the Mac uses
+  the PC's API keys, kept in its local MCP config only. README2.md rewritten with the MCP
+  setup (a local-scope `llm-review` with every value given, the Mac's image cap 0 unless a
+  package grants a share), `.gitattributes` added, `doctor.sh` executable. The image budget
+  raised to 30 USD (owner: "Ok i will increase the budget"; `.mcp.json`'s default cap 30.00,
+  read when the server starts).
 - **The Train as a Train Station (owner, 2026-12-11, night, in words):** "I don't like how
   "Train" looks. It's kinda shitty. Perhaps we should go for "Train station" in which to have
   trains like vertical sauseges 1 square wide and long with cars separate and with railroad
@@ -1151,6 +1176,15 @@ in docs/History.md). Every item named here says what is left.
   undersstands what is actually going on. Please explore this concept". To explore and propose
   (questions to the owner): the concept `output/concepts/train_station_2026-12-11.md` (agent
   draft); nothing built.
+  - **Ruled on the mock boards (`output/scratch/more35/`, A to D) the same night:** all
+    four layouts, the generator varying between them (A one train down a column; B two
+    tracks, one empty; C the train across a row; D cars of 1 x 3 on 9 x 9 grids); **all
+    three trains** become stations (the Train, the Snow Train with snowy platforms, the
+    Steam Train with a steam engine's nose); the engine's front square its drawn nose (an
+    object, nobody on it) and its back square the cab with the driver seat, where a person
+    may stand; an empty track is not an area (rails as scenery, nobody stands there). To
+    build after the second rules branch is merged: the generator's station layouts, the
+    rails floor, the car shells and couplers drawn by the view, the engine noses drawn.
   - **Done 2026-12-11 (the board's part):** the water (swaying arcs, still streaks, a lit
     shore, soft glints; prototypes in `output/scratch/more26/water_prototypes/`), the floats'
     reflections, the bird's way, the snails on grass and after rain, drawn frames for any
