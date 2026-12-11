@@ -1,7 +1,7 @@
 # APP-UX-011 — Sound Effects, Dropped In
 
 **Tags:** UX, Sound, Settings
-**Status:** 🟡 Built with the owner's twenty-seven files (all since 2026-12-03; twenty-four on 2026-12-01); not yet heard on a phone (written 2026-12-01; the stream fixed that evening; one click per object and the jingle always, 2026-12-07)
+**Status:** 🟡 Built; since 2026-12-12 every file is made by code by `tool/make_sounds.py` (the owner's ElevenLabs files from 2026-12-01 to 2026-12-11); not yet heard on a phone (written 2026-12-01; the stream fixed that evening; one click per object and the jingle always, 2026-12-07)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`, 2026-12-01)
 **NORM Sources:** (derived; no normative register exists yet)
 
@@ -28,7 +28,7 @@ The game has short sound effects in a "low-bitrate vintage computer style" and n
 - *Why SoundPool for the clicks and not more ordinary players*: an ordinary player (Android's MediaPlayer) is a whole decoder and audio track per player; sixteen of them for one file, on top of the others, is what the platform warns against, while SoundPool is made for many short sounds at once from one decoded file (up to 32 streams in the package). The reason it was left on 2026-12-01 (it drops a play asked for while its file still loads) no longer holds: the players are got ready at start and `setSource` waits for the file to be loaded.
 
 ## Why
-Owner, 2026-12-01: sound effects "in a low-bitrate vintage computer style", the fuller set, no music. The owner makes the files later (ElevenLabs, from the prompts in `output/prompts/sfx_prompts.txt`) and saves them in `sounds/` at the root of the repository; `py -3 tool/convert_sounds.py` turns them into the game's files. The plumbing is built first so that the sounds only need dropping in.
+Owner, 2026-12-01: sound effects "in a low-bitrate vintage computer style", the fuller set, no music. From 2026-12-01 to 2026-12-11 the owner made the files with ElevenLabs (from the prompts in `output/prompts/sfx_prompts.txt`) and `py -3 tool/convert_sounds.py` turned them into the game's files. **Since 2026-12-12 every file is synthesised by `py -3 tool/make_sounds.py`** (Python standard library only; owner, 2026-12-11: "retro, vintage, low bit, simple, soothing beeping sounds", and 2026-12-12: "Make them more soft digital vintage"; docs/Sound.md section 9): no ElevenLabs sound ships, so ElevenLabs' terms no longer apply to the game. The plumbing was built first so that the sounds only needed dropping in; a file dropped in still plays.
 
 **The package** is `audioplayers` (6.x, MIT, by Blue Fire): small, maintained, one API for Android, iOS, the desktops and the web, a low-latency mode meant for short effects, and several players at once. Considered: `just_audio` (made for long audio and playlists, heavier), `flutter_soloud` (lowest latency, but a native engine built from C++ on every platform), `soundpool` (no longer maintained). Flutter shows its licence on the Licences page by itself.
 
@@ -43,7 +43,8 @@ Owner, 2026-12-01: sound effects "in a low-bitrate vintage computer style", the 
 - [x] `magnifier_out` plays when the idle magnifying glass (APP-GAM-016) hides again because the player acts, and not when the glass goes to the find (owner, 2026-12-03: "Find a use for it"; `test/screens/magnifier_test.dart`)
 - [x] The switch is in the menu, saved and restored
 - [x] "right" at 0.8 of its loudness, every other effect at 1 (`test/services/sounds_test.dart`, 2026-12-03); since 2026-12-04 the motions' `door_land` at 0.7 (0.5 since 2026-12-07, APP-UX-030) and `board_land` at 0.5
-- [ ] The files of `door_land`, `board_land` and `sparkle` (owner, from the prompts)
+- [x] The files of `door_land`, `board_land` and `sparkle` (by the owner on 2026-12-04; by `tool/make_sounds.py` since 2026-12-12)
+- [x] Every clip heard within 5 ms of its start and the family one loudness (`test/services/sound_clips_test.dart`, 2026-12-11)
 - [x] One click per object: while the board with the most objects of the detective pack is drawn, each object's click is asked for within 20 ms of its landing and every one is heard; at the closest landings of any pack case every click rings whole (`test/services/sound_pacing_test.dart`, fake players of the files' real lengths, 2026-12-07)
 - [x] The jingle plays over three effects ringing, over the clicks in flight, late, and when solved again within its length (`test/services/sound_pacing_test.dart`, 2026-12-07)
 - [ ] Heard on a phone by the owner: one click per object, and the jingle every time
@@ -55,7 +56,7 @@ Owner, 2026-12-01: sound effects "in a low-bitrate vintage computer style", the 
 - [ ] The owner decides whether sound is on at first start (docs/Sound.md)
 
 ## Implementation
-`Sfx`, `Sounds`, `SoundPlayer`, `AudioSounds`, `soundContext`, `effectsOfTap` and `effectOfMode` in `lib/services/sounds.dart`; `Progress.sound`; the entry in `lib/screens/app_menu.dart` (`Wording.soundLabel`); the calls in `lib/screens/case_screen.dart`, `home_screen.dart` and `app_menu.dart`; `Sounds.load()` in `lib/main.dart`; `tool/convert_sounds.py`; `assets/sounds/` in `pubspec.yaml`.
+`Sfx`, `Sounds`, `SoundPlayer`, `AudioSounds`, `soundContext`, `effectsOfTap` and `effectOfMode` in `lib/services/sounds.dart`; `Progress.sound`; the entry in `lib/screens/app_menu.dart` (`Wording.soundLabel`); the calls in `lib/screens/case_screen.dart`, `home_screen.dart` and `app_menu.dart`; `Sounds.load()` in `lib/main.dart`; `tool/make_sounds.py` (the clips, since 2026-12-12), `tool/convert_sounds.py` (a file from outside); `assets/sounds/` in `pubspec.yaml`.
 
 ## Related Tests
 `test/services/sounds_test.dart`.

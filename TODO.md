@@ -1185,6 +1185,13 @@ in docs/History.md). Every item named here says what is left.
     silence (`board_land` 0.5 ms), so a board click still late on the phone is in the
     playing, not the file (a question for the owner). docs/Sound.md section 9; old and new
     side by side in `output/scratch/sounds/`. Not heard on the phone yet.
+  - [x] **Done 2026-12-12 (owner, on hearing them: keep the four-note Detective call; "Make
+    them more soft digital vintage"):** every clip made again softer and more chip-like by
+    `tool/make_sounds.py`: triangle and square only, 11 025 Hz 6-bit grain held into the
+    22 050 Hz files, stepped envelopes, arpeggio steps for glides, little treble, -18 dBFS RMS
+    and peaks under -6, no long bells; `detective_sting_b` dropped. APP-UX-011 and
+    docs/Licences.md say the sounds are the project's own since 2026-12-12 (ElevenLabs' terms
+    no longer apply). Round 3 in `output/scratch/sounds/new2/`. Not heard on the phone yet.
 - **The owner's answers to the open questions, batch 1 (2026-12-11, night, multiple
   choice):** item 8: "corner of the grid" keeps counting the squares round a cut corner, as
   today (closed); item 104: Very hard **stops at 12 x 12** (no 13 to 15; B, C, D not

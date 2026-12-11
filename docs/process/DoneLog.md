@@ -2774,3 +2774,20 @@ phone; committed and pushed.
   clip heard within 5 ms, one loudness, each made by the script. docs/Sound.md section 9
   (the before/after table, the clips, how to run it). Old and new side by side for the
   owner in `output/scratch/sounds/`. Not heard on a phone yet.
+
+## The sounds softer and more digital vintage (2026-12-12; TODO "The sounds reworked")
+
+- **The owner, on hearing the first family made by code:** keep the four-note Detective
+  call (`detective_sting_b` and `--extras` dropped); "Make them more soft digital vintage".
+  `tool/make_sounds.py` now plays an early handheld's chip gently: a triangle and a square
+  (a narrow pulse for the Cats' door and the bugle) only, no bell partials; every clip
+  worked out at 11 025 Hz in 6-bit samples and each sample held twice into the 22 050 Hz
+  file (the grain); the volume in sixteen levels once a frame (120 a second), so tails step
+  down; sweeps as three or four notes of the chord; low-passes at 3.2 kHz and 6 kHz; the
+  loudest 50 ms at -18 dBFS RMS (was -15), peaks under -6 dBFS (was -3), `door_land` still
+  0.56 for the three doors. Every clip still heard within 2 ms; the lengths the pacing
+  tests need kept. `test/services/sound_clips_test.dart` holds the new loudness.
+- APP-UX-011 and docs/Licences.md: the sound effects are the project's own, made by
+  `tool/make_sounds.py` since 2026-12-12; the ElevenLabs files and their terms no longer
+  apply. docs/Sound.md section 9 rewritten (the owner's words, the three rounds' heads,
+  the clips). Round 3 beside the others in `output/scratch/sounds/new2/`.

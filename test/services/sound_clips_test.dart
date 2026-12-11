@@ -2,7 +2,8 @@
 // ... Perhaps some trimming needs to happen at the beginning of each audio
 // clip"; "retro, vintage, low bit, simple, soothing beeping sounds"): every
 // clip made by tool/make_sounds.py sounds from its first 5 ms and the family
-// is one loudness (docs/Sound.md, section 9).
+// is one quiet loudness (2026-12-12: "Make them more soft digital vintage";
+// docs/Sound.md, section 9).
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -48,8 +49,9 @@ void main() {
     }
   });
 
-  test('APP-UX-011 the clips are one loudness: the loudest 50 ms of each '
-      'within 1.5 dB of -15 dBFS, no peak above -3 dBFS', () {
+  test('APP-UX-011 the clips are one soft loudness: the loudest 50 ms of '
+      'each within 1.5 dB of -18 dBFS, no peak above -6 dBFS; the door pop '
+      'set by its peak, which the game plays at half', () {
     const window = rate ~/ 20;
     for (final MapEntry(:key, :value) in clips.entries) {
       var run = 0.0;
@@ -63,8 +65,15 @@ void main() {
       }
       final rms = _db(math.sqrt(best / math.min(window, value.length)));
       final peak = _db(value.fold<double>(0, (m, x) => math.max(m, x.abs())));
-      expect(rms, closeTo(-15, 1.5), reason: key.file);
-      expect(peak, lessThanOrEqualTo(-2.9), reason: key.file);
+      if (key == Sfx.doorLand) {
+        // Three doors may land on one sample at 0.5 each: 0.56 of full
+        // scale, so the three stay under it (sound_pacing_test).
+        expect(peak, closeTo(_db(0.56), 0.2), reason: key.file);
+        expect(key.volume, 0.5);
+        continue;
+      }
+      expect(rms, closeTo(-18, 1.5), reason: key.file);
+      expect(peak, lessThanOrEqualTo(-6), reason: key.file);
     }
   });
 
