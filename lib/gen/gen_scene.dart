@@ -1212,6 +1212,17 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     // Platform and nothing else (GEN-092).
     final train = layout is TrainLayout ? layout : null;
     for (var g = 0; g < grids.length; g++) {
+      // A grid of a town with no street of its own (the Stable, whose
+      // blocks have none; the Ship's Lower Deck) has its doors as a house
+      // has them: the rooms joined as a tree, one door outside (night of
+      // 2026-12-11: the Stable from 8 x 8 drew no scene, its four rooms in
+      // two strips could not all open onto the first). No random call: a
+      // grid whose rooms all open onto the first draws the same doors.
+      final street =
+          town != null &&
+          scene.cells.any(
+            (Cell x) => x.grid == g && scene.areas[x.area].name == town.spine,
+          );
       final doors = planDoors(
         scene,
         g,
@@ -1221,12 +1232,12 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         exitFrom: train == null
             ? null
             : (int a) => scene.areas[a].name != train.engine,
-        exitTo: town != null
+        exitTo: street
             ? (int a) => false
             : train == null
             ? null
             : (int a) => scene.areas[a].name == train.platform,
-        chain: town == null,
+        chain: !street,
       );
       if (doors == null) return null;
       planned.addAll(doors);

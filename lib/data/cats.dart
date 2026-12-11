@@ -156,6 +156,19 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('5', 'reading lamp', sit: false),
     ],
     <String>[],
+    // As the Farm (GEN-090 as amended on 2026-12-11).
+    layout: House(
+      spine: 'Yard',
+      band: false,
+      spineWidth: 2,
+      weights: <String, int>{
+        'Barn': 3,
+        'House': 2,
+        'Field': 3,
+        'Orchard': 2,
+        'Pond': 2,
+      },
+    ),
   ),
   SettingDef(
     'flowers',

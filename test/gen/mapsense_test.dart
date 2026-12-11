@@ -409,6 +409,10 @@ solution S=1:1:1 M=2:1:2 T=2:2:1 ?=1:2:2
     for (final id in <String>['forest', 'farm', 'camp', 'park', 'stable']) {
       sweep(findSetting(id)!, <(int, int)>[(10, 10)], 60);
     }
+    // Since the plans of 2026-12-11 the ponds of the Park, the Forest and
+    // the Stable are rectangles a footbridge cannot cross; the Farm keeps
+    // about one in eighty scenes with one, so it is swept further.
+    sweep(findSetting('farm')!, <(int, int)>[(10, 10)], 240);
     // The rules leave footbridges and outdoor rooms in the scenes.
     expect(bridges, greaterThan(0));
     expect(outdoors, greaterThan(50));

@@ -69,89 +69,93 @@ solution A=1:3:1 B=1:4:4 C=1:1:3 V=1:2:2
 ''',
   '''
 case tutorial-003
-title The Missing Necklace in the Cave
+title The Missing Necklace in the Path
 setting forest
-area A Cabin
-area B Cave
-area C Lake
-kind c sit chair
+area A Cave
+area B Lake
+area C Path
 kind v block big rock
 kind k block rock
 grid Forest 4 4
-B.. B.. C.. C..
-B.. Bv1 Bv1 C..
-B.. Ac. C.. C..
-B.. A.. A.. Ck.
-open Forest 4 2 S window
-open Forest 4 3 E window
-open Forest 1 2 N window
-open Forest 1 2 E window
-open Forest 4 1 W window
+B.. B.. A.. A..
+Bk. Bk. A.. Av1
+B.. C.. C.. Av1
+B.. B.. Ck. A..
+open Forest 2 3 S door
+open Forest 1 4 N window
+open Forest 1 4 E window
+open Forest 4 4 E window
 person A Anna f
-person B Ben m
-person C Carl m
-silent V Val m
-clue A is in B
-clue A is row 1
-clue B is row 2
-clue C is beside c
-solution A=1:1:1 B=1:2:4 C=1:4:2 V=1:3:3
+person B Bea f
+person C Cora f
+silent V Viola f
+clue A is row 2
+clue B is beside k
+clue C is in A
+clue C is row 1
+extra B is col 1
+solution A=1:2:3 B=1:3:1 C=1:1:4 V=1:4:2
 ''',
   '''
 case tutorial-004
-title The Missing Crown in the Park
+title The Missing Crown in the Bank
 setting city
-area A Bank
-area B Park
-area C Square
+area A Street
+area B Shop
+area C Bank
+kind a sit car
+kind s block shelf
 kind y block bank teller counter
-kind w block flower bed
-kind m block lamp
 grid City 4 4
-B.. Cm. C.. A..
-B.. Bw2 Bw2 A..
-B.. Bw2 A.. Ay1
-B.. B.. A.. Ay1
-open City 1 4 W window
-open City 2 4 E window
-open City 4 4 E window
-person A Anna f
-person B Ben m
-person C Cora f
-silent V Viola f
-clue A is beside w
-clue B is in B
-clue B is row 1
-clue C is col 3
-extra C is beside y
-solution A=1:4:2 B=1:1:1 C=1:3:3 V=1:2:4
-''',
-  '''
-case tutorial-005
-title The Missing Pocket Watch in the Field
-setting farm
-area A Pond
-area B Barn
-area C Field
-kind e block duck
-kind u block trough
-kind a sit tractor
-seat a
-grid Farm 4 4
-Bu1 B.. Ca2 C..
-Bu1 B.. Ca2 C..
-A.. A.. A.. C..
-Ae. A.. A.. A..
-open Farm 1 1 N window
-open Farm 2 2 E window
+Bs. Cy2 Cy2 C..
+B.. B.. C.. C..
+A.. B.. A.. A..
+A.. Aa1 Aa1 A..
+open City 3 2 W door
+open City 2 3 S door
+open City 1 1 N window
+open City 3 2 S window
+open City 1 4 N window
+open City 2 4 S window
 person A Adam m
 person B Bea f
 person C Cora f
-silent V Victor m
-clue A is on a
-clue B is row 4
-clue C is beside u
-solution A=1:1:3 B=1:4:4 C=1:2:2 V=1:3:1
+silent V Viola f
+clue A is row 1
+clue B is on a
+clue B is col 3
+clue C is beside s
+solution A=1:1:4 B=1:4:3 C=1:2:1 V=1:3:2
+''',
+  '''
+case tutorial-005
+title The Missing Pocket Watch in the Orchard
+setting farm
+area A Barn
+area B Pond
+area C Orchard
+kind h sit hay bale
+kind d sit boat
+kind x block apple tree
+grid Farm 4 4
+Bd1 Bd1 B.. B..
+C.. C.. C.. B..
+A.. C.. Cx. B..
+Ah. A.. A.. Ah.
+open Farm 3 1 E door
+open Farm 4 1 W window
+open Farm 4 2 N window
+open Farm 4 4 E window
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Vlad m
+clue A is beside h
+clue B is beside x
+clue B is row 3
+clue C is on d
+extra A is row 4
+solution A=1:4:3 B=1:3:2 C=1:1:1 V=1:2:4
 ''',
   '''
 case tutorial-006
@@ -221,35 +225,32 @@ solution A=1:3:2 B=1:2:3 C=1:4:1 V=1:1:4
 ''',
   '''
 case tutorial-008
-title The Missing Diamond Ring in the Bridge
+title The Missing Diamond Ring in the Cabin
 setting ship
-area A Bridge
-area B Galley
-area C Hold
-kind x block ship wheel
-kind i block kitchen worktop
-kind l block barrel
+area A Cabin
+area B Bow
+area C Deck
+kind b sit bed
+kind p sit rope coil
 grid Ship 4 4
-Ax. B.. B.. B..
-A.. Cl. B.. Bi1
-C.. Cl. B.. Bi1
-C.. C.. C.. C..
+Ab1 A.. Bp. B..
+Ab1 B.. B.. B..
+A.. C.. C.. Cp.
+A.. C.. C.. C..
+open Ship 4 1 E door
+open Ship 1 1 N window
+open Ship 1 1 W window
 open Ship 2 1 W window
-open Ship 1 4 N window
-open Ship 2 4 E window
-open Ship 4 1 S window
-open Ship 4 2 S window
 person A Anna f
-person B Bea f
-person C Cora f
-silent V Viola f
-clue A is row 2
-clue A is beside i
+person B Ben m
+person C Carl m
+silent V Vanda f
+clue A is beside p
 clue B is in B
-clue C is beside l
-clue C is row 4
-extra B is row 1
-solution A=1:2:3 B=1:1:4 C=1:4:2 V=1:3:1
+clue B is on p
+clue C is beside b
+extra A is in C
+solution A=1:4:4 B=1:1:3 C=1:3:1 V=1:2:2
 ''',
   '''
 case tutorial-009
@@ -310,32 +311,28 @@ solution A=1:2:4 B=1:4:3 C=1:1:1 V=1:3:2
 ''',
   '''
 case tutorial-011
-title The Lost Ruby in the Cafe
+title The Lost Ruby in the Path
 setting park
 area A Lawn
-area B Path
-area C Cafe
+area B Rose Garden
+area C Path
+kind a block fence
+kind y block rose bush
 kind n sit bench
-kind h block hedge
-kind o block long table
-kind c sit chair
 grid Park 4 4
-A.. C.. C.. C..
-A.. A.. An. Co2
-Bh1 A.. A.. Co2
-Bh1 B.. B.. Cc.
-open Park 1 3 N window
-open Park 1 4 E window
-open Park 2 4 E window
+Cn. C.. C.. By.
+A.. C.. A.. B..
+A.. A.. A.. B..
+Aa1 Aa1 Aa1 B..
 person A Anna f
-person B Bea f
-person C Cora f
-silent V Vera f
-clue A is beside o
-clue B is col 2
-clue B is in C
+person B Ben m
+person C Carl m
+silent V Vince m
+clue A is beside n
+clue B is row 4
+clue C is beside a
 clue C is col 1
-solution A=1:4:4 B=1:1:2 C=1:2:1 V=1:3:3
+solution A=1:1:2 B=1:4:4 C=1:3:1 V=1:2:3
 ''',
   '''
 case tutorial-012
@@ -439,59 +436,60 @@ solution A=1:4:1 B=1:3:4 C=1:2:2 V=1:1:3
 case tutorial-015
 title The Lost Pocket Watch in the Clearing
 setting forest
-area A Path
+area A Lake
 area B Clearing
-area C Cabin
-kind k block rock
+area C Path
+kind q block duck
+kind u block bush
 kind l sit log
-kind o block long table
-kind c sit chair
 grid Forest 4 4
-C.. C.. C.. C..
-B.. C.. A.. Cc.
-Bl. A.. Ak. Co1
-B.. A.. A.. Co1
-open Forest 1 1 W window
-open Forest 1 2 N window
-open Forest 3 4 W window
+A.. Aq. A.. A..
+Bu. Aq. A.. A..
+B.. Cl. C.. C..
+B.. C.. C.. Cl.
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Victor m
-clue A is in B
-clue B is beside k
+silent V Vince m
+clue A is in C
 clue B is row 4
-clue C is on c
-solution A=1:3:1 B=1:4:3 C=1:2:4 V=1:1:2
+clue B is on l
+clue C is row 2
+extra A is col 2
+solution A=1:3:2 B=1:4:4 C=1:2:3 V=1:1:1
 ''',
   '''
 case tutorial-016
-title The Lost Painting in the Square
+title The Lost Painting in the Park
 setting city
-area A Park
-area B Shop
-area C Square
-kind h block hedge
-kind s block shelf
+area A Cafe
+area B Bank
+area C Park
+kind o block long table
+kind c sit chair
+kind y block bank teller counter
 kind e block tree
 grid City 4 4
-C.. C.. Bs. B..
-Ce. C.. B.. B..
-A.. A.. Ah1 A..
-A.. A.. Ah1 Ah1
-open City 1 4 E window
-open City 2 3 S window
-person A Anna f
+Ao1 Ao1 A.. C..
+A.. Ac. A.. C..
+A.. B.. A.. Ce.
+B.. B.. By2 By2
+open City 3 2 E door
+open City 1 3 E door
+open City 1 1 N window
+open City 1 3 N window
+open City 2 1 W window
+open City 4 1 W window
+open City 4 4 E window
+person A Adam m
 person B Bea f
 person C Cora f
-silent V Vince m
-clue A is in B
-clue B is beside s
-clue B is row 1
-clue C is beside h
-clue C is row 3
-extra A is row 2
-solution A=1:2:3 B=1:1:4 C=1:3:2 V=1:4:1
+silent V Val m
+clue A is col 4
+clue B is row 4
+clue C is beside c
+clue C is beside o
+solution A=1:1:4 B=1:4:2 C=1:2:1 V=1:3:3
 ''',
   '''
 case book-detective-01-01
@@ -588,29 +586,36 @@ solution A=1:4:2 B=1:1:4 C=1:2:1 V=1:3:3
 ''',
   '''
 case tutorial-020
-title The Lost Piggy Bank in the Hold
+title The Lost Piggy Bank in the Galley
 setting ship
-area A Hold
+area A Galley
 area B Deck
-area C Bow
-kind k block crate
-kind h sit corner bench
+area C Cabin
+kind i block kitchen worktop
+kind p sit rope coil
+kind b sit bed
 grid Ship 4 4
-C.. C.. B.. B..
-C.. C.. B.. Bk.
-C.. Ch1 B.. Bk.
-Ch1 Ch1 A.. Ak.
-open Ship 4 3 N window
-open Ship 4 4 N window
-person A Anna f
-person B Bea f
+C.. Cb2 Cb2 C..
+A.. A.. B.. C..
+A.. Bp. B.. B..
+A.. Ai1 Ai1 A..
+open Ship 2 4 W door
+open Ship 4 4 N door
+open Ship 2 2 S window
+open Ship 3 1 W window
+open Ship 4 3 S window
+open Ship 1 1 W window
+open Ship 1 3 S window
+open Ship 1 4 N window
+person A Adam m
+person B Ben m
 person C Carl m
-silent V Val m
-clue A is in A
-clue B is col 4
-clue C is on h
-extra C is col 2
-solution A=1:4:3 B=1:1:4 C=1:3:2 V=1:2:1
+silent V Victor m
+clue A is on p
+clue B is on b
+clue C is beside i
+clue C is col 1
+solution A=1:3:2 B=1:1:3 C=1:4:1 V=1:2:4
 ''',
   '''
 case tutorial-021
@@ -673,30 +678,33 @@ solution A=1:3:1 B=1:1:2 C=1:2:3 V=1:4:4
 ''',
   '''
 case tutorial-023
-title The Secret Necklace in the Path
+title The Hidden Necklace in the Cafe
 setting park
-area A Pond
+area A Lawn
 area B Path
-area C Lawn
-kind v block duck
+area C Cafe
+kind n sit bench
 kind u block bush
-kind l sit long bench
+kind t block table
+kind c sit chair
 grid Park 4 4
-A.. A.. B.. B..
-A.. Av. B.. Bu.
-C.. Cl1 Cl1 Cl1
-C.. C.. C.. C..
-person A Anna f
-person B Ben m
-person C Carl m
-silent V Vince m
-clue A is beside v
-clue A is col 1
-clue B is in B
-clue C is col 4
-clue C is on l
-extra B is row 1
-solution A=1:2:1 B=1:1:3 C=1:3:4 V=1:4:2
+C.. C.. Cc. C..
+A.. An. Ct. C..
+A.. B.. Bu. C..
+A.. B.. B.. C..
+open Park 4 4 W door
+open Park 1 1 N window
+open Park 1 2 N window
+open Park 1 4 N window
+person A Adam m
+person B Bea f
+person C Cora f
+silent V Vlad m
+clue A is on n
+clue B is beside t
+clue C is row 4
+clue C is in C
+solution A=1:2:2 B=1:1:3 C=1:4:4 V=1:3:1
 ''',
   '''
 case tutorial-024
@@ -791,89 +799,101 @@ solution A=1:4:4 B=1:3:3 C=1:1:2 V=1:2:1
 case tutorial-027
 title The Hidden Gold Coin in the Pines
 setting forest
-area A Cabin
-area B Lake
-area C Pines
-kind t block table
-kind c sit chair
-kind i sit raft
-kind q block duck
+area A Pines
+area B Cave
+area C Cabin
 kind e block pine tree
+kind k block rock
+kind o block long table
+kind c sit chair
 grid Forest 4 4
-B.. Bq. C.. Ce.
-Bi1 Bi1 C.. C..
-B.. B.. At. C..
-B.. B.. Ac. A..
-open Forest 3 3 W window
-open Forest 4 3 W window
-person A Adam m
+A.. Ae. A.. B..
+C.. C.. B.. Bk.
+Cc. C.. B.. B..
+Co1 Co1 B.. B..
+open Forest 3 2 E door
+open Forest 1 4 W door
+open Forest 1 4 N window
+open Forest 2 3 N window
+open Forest 4 4 S window
+open Forest 3 1 W window
+open Forest 4 2 S window
+person A Anna f
 person B Bea f
-person C Carl m
-silent V Victor m
-clue A is on i
-clue A is col 1
-clue B is beside e
-clue C is beside c
-solution A=1:2:1 B=1:1:3 C=1:4:4 V=1:3:2
+person C Cora f
+silent V Vicky f
+clue A is on c
+clue B is in C
+clue C is beside k
+extra B is row 2
+extra C is col 4
+solution A=1:3:1 B=1:2:2 C=1:1:4 V=1:4:3
 ''',
   '''
 case tutorial-028
 title The Hidden Diamond Ring in the Shop
 setting city
 area A Shop
-area B Street
-area C Square
+area B Square
+area C Cafe
 kind s block shelf
-kind m block lamp
-kind e block tree
+kind n sit bench
+kind t block table
+kind c sit chair
 grid City 4 4
-C.. As. As. A..
-C.. Ce. A.. A..
-C.. C.. A.. A..
-B.. Bm. B.. B..
-open City 3 3 S door
-open City 1 3 N window
-open City 1 4 N window
-open City 3 3 W window
-person A Anna f
+As. A.. B.. B..
+A.. A.. Bn. Ct.
+As. C.. C.. Cc.
+A.. C.. C.. C..
+open City 3 2 N door
+open City 1 2 E door
+open City 1 2 N window
+open City 2 1 W window
+open City 2 2 E window
+open City 2 4 E window
+open City 2 4 W window
+open City 3 4 E window
+person A Adam m
 person B Ben m
 person C Cora f
-silent V Vanda f
-clue A is col 1
-clue A is beside e
+silent V Vicky f
+clue A is beside c
+clue B is row 2
 clue B is beside s
+clue C is col 4
 clue C is in B
-extra C is beside m
-solution A=1:2:1 B=1:1:4 C=1:4:3 V=1:3:2
+solution A=1:3:3 B=1:2:1 C=1:1:4 V=1:4:2
 ''',
   '''
 case tutorial-029
-title The Hidden Key in the Barn
+title The Hidden Key in the Yard
 setting farm
-area A Barn
-area B Pond
-area C House
-kind o block cow
-kind j sit raft
-kind 1 block reading lamp
+area A House
+area B Yard
+area C Pond
+kind t block table
+kind c sit chair
+kind g block pig
+kind k block rock
 grid Farm 4 4
-Bj1 A.. Ao. A..
-Bj1 B.. C.. C..
-B.. B.. C.. C..
-B.. B.. C.. C1.
-open Farm 1 2 W window
-open Farm 1 4 E window
-open Farm 3 4 E window
-open Farm 4 3 S window
+At. A.. Ck. C..
+Ac. A.. C.. C..
+A.. A.. C.. C..
+B.. B.. Bg. Ck.
+open Farm 3 1 S door
+open Farm 1 2 N window
+open Farm 1 2 E window
+open Farm 3 2 S window
 person A Anna f
-person B Bea f
-person C Carl m
-silent V Vera f
-clue A is on j
-clue B is beside o
-clue C is beside 1
-clue C is row 3
-solution A=1:2:1 B=1:1:2 C=1:3:4 V=1:4:3
+person B Ben m
+person C Cora f
+silent V Viola f
+clue A is col 4
+clue A is beside k
+clue B is in B
+clue C is col 2
+clue C is beside t
+solution A=1:3:4 B=1:4:1 C=1:1:2 V=1:2:3
 ''',
   '''
 case tutorial-030
@@ -941,33 +961,36 @@ solution A=1:3:4 B=1:2:1 C=1:1:3 V=1:4:2
 ''',
   '''
 case tutorial-032
-title The Secret Wallet in the Deck
+title The Secret Wallet in the Cabin
 setting ship
 area A Bridge
-area B Galley
-area C Deck
+area B Hold
+area C Cabin
 kind x block ship wheel
-kind e block corner counter
-kind p sit rope coil
+kind l block barrel
+kind b sit bed
 grid Ship 4 4
-A.. Cp. C.. C..
+Bl. B.. B.. C..
+B.. A.. A.. Cb1
+A.. A.. C.. Cb1
 A.. Ax. C.. C..
-B.. B.. Be1 B..
-B.. B.. Be1 Be1
-open Ship 1 1 W window
-open Ship 2 1 W window
-open Ship 3 4 N window
+open Ship 1 4 W door
+open Ship 2 3 N door
 open Ship 4 2 S window
-open Ship 4 4 E window
+open Ship 1 1 W window
+open Ship 1 2 N window
+open Ship 1 4 N window
+open Ship 4 4 S window
 person A Anna f
 person B Bea f
 person C Carl m
-silent V Vicky f
-clue A is on p
-clue B is beside e
+silent V Vlad m
+clue A is beside b
+clue B is beside x
+clue C is in B
 clue C is col 3
-extra B is row 3
-solution A=1:1:2 B=1:3:4 C=1:2:3 V=1:4:1
+extra A is col 4
+solution A=1:4:4 B=1:3:2 C=1:1:3 V=1:2:1
 ''',
   '''
 case tutorial-033
@@ -1027,28 +1050,30 @@ solution A=1:1:2 B=1:2:4 C=1:4:3 V=1:3:1
 ''',
   '''
 case tutorial-035
-title The Secret Pocket Watch in the Lawn
+title The Secret Pocket Watch in the Path
 setting park
 area A Lawn
-area B Playground
-area C Pond
-kind u block bush
-kind w sit swing
+area B Pond
+area C Path
+kind n sit bench
 kind x block rock
+kind u block bush
 grid Park 4 4
-Bw. Au. Au. A..
-B.. A.. A.. C..
-B.. B.. C.. C..
-B.. Cx. C.. C..
-person A Adam m
-person B Ben m
-person C Cora f
+An. A.. Cu. B..
+A.. A.. C.. Bx.
+A.. A.. B.. B..
+An. A.. B.. B..
+person A Anna f
+person B Bea f
+person C Carl m
 silent V Vanda f
-clue A is in B
-clue A is row 2
-clue B is row 1
+clue A is col 1
+clue A is beside n
+clue B is in B
+clue C is row 3
 clue C is beside x
-solution A=1:2:1 B=1:1:4 C=1:4:3 V=1:3:2
+extra B is row 4
+solution A=1:2:1 B=1:4:3 C=1:3:4 V=1:1:2
 ''',
   '''
 case tutorial-036
@@ -1146,30 +1171,38 @@ solution A=1:2:1 B=1:3:4 C=1:1:2 V=1:4:3
 ''',
   '''
 case tutorial-039
-title The Secret Key in the Cabin
+title The Secret Key in the Cave
 setting forest
-area A Path
+area A Cave
 area B Pines
 area C Cabin
-kind u block bush
+kind k block rock
 kind e block pine tree
-kind h block candle
+kind d sit bed
+kind r sit rug
 grid Forest 4 4
-Be. Be. C.. Ch.
-B.. B.. B.. Au.
-B.. A.. A.. Au.
-A.. A.. A.. A..
-open Forest 1 3 S window
-open Forest 1 3 W window
-person A Anna f
-person B Ben m
+C.. Cd1 Cd1 A..
+C.. Cr. C.. Ak.
+Be. B.. C.. A..
+B.. B.. C.. A..
+open Forest 4 4 W door
+open Forest 3 3 W door
+open Forest 2 4 E window
+open Forest 4 4 E window
+open Forest 1 1 W window
+open Forest 2 1 W window
+open Forest 4 3 W window
+person A Adam m
+person B Bea f
 person C Cora f
 silent V Vince m
-clue A is in C
-clue B is beside e
-clue B is col 1
-clue C is beside u
-solution A=1:1:3 B=1:2:1 C=1:4:4 V=1:3:2
+clue A is beside e
+clue A is row 4
+clue B is on d
+clue B is col 3
+clue C is in A
+extra C is beside k
+solution A=1:4:1 B=1:1:3 C=1:3:4 V=1:2:2
 ''',
   '''
 case tutorial-040
@@ -1202,31 +1235,29 @@ solution A=1:2:1 B=1:1:3 C=1:3:4 V=1:4:2
 ''',
   '''
 case tutorial-041
-title The Forgotten Ruby in the Orchard
+title The Forgotten Ruby in the Yard
 setting farm
-area A Yard
-area B Orchard
-area C House
+area A Field
+area B Yard
+area C Pond
 kind h sit hay bale
-kind x block apple tree
-kind s sit sofa
+kind g block pig
+kind j sit raft
 grid Farm 4 4
-A.. Bx. B.. Cs1
-Ah. A.. C.. Cs1
-A.. A.. C.. C..
-A.. Ah. C.. C..
-open Farm 2 3 N window
-open Farm 2 4 E window
-open Farm 3 3 W window
+B.. A.. C.. C..
+Bg. A.. A.. Cj1
+B.. B.. A.. Cj1
+Bg. B.. Ah. C..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Vicky f
-clue A is beside s
-clue B is beside x
-clue C is on h
-clue C is row 4
-solution A=1:3:4 B=1:1:3 C=1:4:2 V=1:2:1
+silent V Vlad m
+clue A is on j
+clue B is beside g
+clue C is row 1
+clue C is in A
+extra B is col 1
+solution A=1:2:4 B=1:3:1 C=1:1:2 V=1:4:3
 ''',
   '''
 case tutorial-042
@@ -1295,34 +1326,38 @@ solution A=1:4:2 B=1:3:4 C=1:2:1 V=1:1:3
 ''',
   '''
 case tutorial-044
-title The Forgotten Crown in the Bridge
+title The Forgotten Crown in the Bow
 setting ship
-area A Bridge
-area B Cabin
-area C Galley
+area A Bow
+area B Bridge
+area C Cabin
+kind l block barrel
 kind x block ship wheel
 kind b sit bed
-kind i block kitchen worktop
 grid Ship 4 4
-C.. C.. Ax. Bb1
-C.. C.. A.. Bb1
-Ci2 C.. B.. B..
-Ci2 C.. B.. B..
-open Ship 1 3 N window
+C.. C.. B.. Bx.
+Cb1 A.. A.. B..
+Cb1 C.. A.. B..
+C.. C.. Al. A..
+open Ship 1 3 W door
+open Ship 3 4 S door
+open Ship 1 4 N window
+open Ship 2 4 E window
 open Ship 3 4 E window
-open Ship 4 3 S window
 open Ship 1 1 N window
 open Ship 3 1 W window
-person A Adam m
-person B Bea f
+open Ship 3 2 N window
+person A Anna f
+person B Ben m
 person C Cora f
-silent V Victor m
-clue A is col 3
-clue B is beside i
-clue C is row 4
-clue C is in C
-extra A is in B
-solution A=1:3:3 B=1:2:1 C=1:4:2 V=1:1:4
+silent V Vince m
+clue A is in A
+clue B is row 2
+clue B is in B
+clue C is beside b
+clue C is row 1
+extra A is beside l
+solution A=1:3:3 B=1:2:4 C=1:1:1 V=1:4:2
 ''',
   '''
 case tutorial-045
@@ -1385,29 +1420,30 @@ solution A=1:2:2 B=1:3:4 C=1:4:3 V=1:1:1
 case tutorial-047
 title The Forgotten Gold Coin in the Rose Garden
 setting park
-area A Cafe
-area B Path
+area A Lawn
+area B Cafe
 area C Rose Garden
+kind n sit bench
 kind t block table
 kind c sit chair
-kind h block hedge
 kind y block rose bush
 grid Park 4 4
-C.. C.. At. Ac.
-C.. B.. A.. A..
-Cy. B.. B.. B..
-B.. Bh1 Bh1 B..
-open Park 1 3 W window
-open Park 2 4 E window
-person A Adam m
+A.. C.. C.. C..
+An. A.. Cy. Cy.
+A.. Bt. Bc. B..
+An. A.. A.. A..
+open Park 3 4 S door
+open Park 3 2 W window
+open Park 3 3 S window
+person A Anna f
 person B Ben m
 person C Cora f
-silent V Val m
-clue A is row 1
-clue A is in A
-clue B is col 1
-clue C is beside t
-solution A=1:1:4 B=1:4:1 C=1:2:3 V=1:3:2
+silent V Vince m
+clue A is beside c
+clue B is beside y
+clue C is on n
+clue C is row 2
+solution A=1:3:4 B=1:1:3 C=1:2:1 V=1:4:2
 ''',
   '''
 case tutorial-048
@@ -1531,57 +1567,61 @@ solution A=1:3:1 B=1:2:4 C=1:4:3 V=1:1:2
 case tutorial-052
 title The Old Wallet in the Street
 setting city
-area A Park
+area A Shop
 area B Street
-area C Bank
-kind h block hedge
+area C Square
+kind s block shelf
+kind u sit bus
 kind m block lamp
-kind y block bank teller counter
-kind r block floor lamp
 grid City 4 4
-C.. C.. B.. B..
-Cr. Cy2 Bm. B..
-C.. Cy2 A.. A..
-C.. C.. Ah1 Ah1
-open City 1 2 E door
-open City 1 2 N window
-open City 2 2 E window
-open City 4 2 S window
+B.. B.. A.. Cm.
+B.. Bu1 A.. C..
+B.. Bu1 As. A..
+B.. Bu1 A.. A..
+open City 1 3 W door
+open City 1 3 E window
+open City 3 4 N window
+open City 4 3 W window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Vince m
-clue A is beside y
-clue A is row 1
-clue B is beside h
+silent V Vicky f
+clue A is row 3
+clue B is on u
+clue B is row 4
 clue C is in B
-extra C is beside m
-solution A=1:1:2 B=1:3:3 C=1:2:4 V=1:4:1
+clue C is row 1
+solution A=1:3:4 B=1:4:2 C=1:1:1 V=1:2:3
 ''',
   '''
 case tutorial-053
-title The Old Necklace in the Yard
+title The Old Necklace in the Field
 setting farm
-area A Pond
-area B Yard
-area C Orchard
-kind d sit boat
-kind n sit wagon
-kind x block apple tree
+area A Field
+area B House
+area C Yard
+kind a sit tractor
+kind c sit chair
+kind g block pig
+seat a
 grid Farm 4 4
-B.. B.. B.. C..
-B.. Bn2 C.. Cx.
-A.. Bn2 C.. C..
-A.. Ad1 Ad1 A..
+Cg. C.. C.. C..
+C.. Cg. Bc. Aa1
+C.. B.. B.. Aa1
+B.. B.. A.. A..
+open Farm 3 2 W door
+open Farm 2 3 E window
+open Farm 3 3 E window
+open Farm 4 2 S window
 person A Adam m
 person B Bea f
-person C Carl m
-silent V Vera f
-clue A is beside n
-clue B is row 2
-clue C is beside d
+person C Cora f
+silent V Val m
+clue A is beside a
+clue B is on c
 clue C is col 1
-solution A=1:1:2 B=1:2:3 C=1:4:1 V=1:3:4
+extra C is in C
+solution A=1:4:4 B=1:2:3 C=1:3:1 V=1:1:2
 ''',
   '''
 case tutorial-054
@@ -1650,33 +1690,32 @@ solution A=1:3:3 B=1:4:1 C=1:1:2 V=1:2:4
 ''',
   '''
 case tutorial-056
-title The Old Painting in the Hold
+title The Old Painting in the Deck
 setting ship
-area A Hold
-area B Cabin
-area C Bridge
-kind l block barrel
+area A Deck
+area B Bow
+area C Cabin
+kind p sit rope coil
 kind b sit bed
-kind x block ship wheel
 grid Ship 4 4
-Al. C.. C.. C..
-A.. A.. C.. Cx.
-C.. Cx. C.. B..
-B.. Bb1 Bb1 B..
-open Ship 1 1 W window
-open Ship 4 1 S window
-open Ship 4 4 E window
-open Ship 1 2 N window
-open Ship 1 4 E window
+Cb1 B.. B.. B..
+Cb1 Bp. B.. B..
+C.. A.. Ap. A..
+C.. A.. Ap. A..
+open Ship 3 1 E door
+open Ship 1 1 N window
+open Ship 2 1 W window
+open Ship 3 1 W window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
 silent V Vicky f
-clue A is col 3
-clue A is beside x
-clue B is beside l
-clue C is on b
-solution A=1:3:3 B=1:2:1 C=1:4:2 V=1:1:4
+clue A is beside p
+clue B is beside b
+clue C is on p
+clue C is in A
+extra A is in B
+solution A=1:1:2 B=1:3:1 C=1:4:3 V=1:2:4
 ''',
   '''
 case tutorial-057
@@ -1742,28 +1781,29 @@ solution A=1:1:1 B=1:2:4 C=1:4:3 V=1:3:2
 ''',
   '''
 case tutorial-059
-title The Old Key in the Playground
+title The Old Key in the Lawn
 setting park
-area A Playground
-area B Lawn
-area C Pond
-kind g sit seesaw
-kind n sit bench
-kind x block rock
+area A Lawn
+area B Pond
+area C Playground
+kind u block bush
+kind d sit raft
+kind s sit slide
 grid Park 4 4
-B.. Cx. C.. C..
-B.. B.. C.. C..
-B.. B.. A.. Ag1
-B.. Bn. A.. Ag1
+B.. B.. B.. Cs2
+Bd1 C.. C.. Cs2
+Bd1 Au. C.. C..
+B.. A.. C.. C..
 person A Adam m
 person B Bea f
 person C Carl m
-silent V Vanda f
-clue A is on g
-clue A is row 4
-clue B is row 1
-clue C is beside g
-solution A=1:4:4 B=1:1:1 C=1:3:3 V=1:2:2
+silent V Vince m
+clue A is col 3
+clue A is in B
+clue B is in C
+clue B is row 4
+clue C is col 2
+solution A=1:1:3 B=1:4:4 C=1:2:2 V=1:3:1
 ''',
   '''
 case tutorial-060
@@ -1856,90 +1896,101 @@ solution A=1:1:3 B=1:3:2 C=1:2:4 V=1:4:1
 ''',
   '''
 case tutorial-063
-title The Little Necklace in the Cave
+title The Little Necklace in the Clearing
 setting forest
-area A Lake
-area B Pines
-area C Cave
-kind a sit canoe
-kind e block pine tree
+area A Cabin
+area B Cave
+area C Clearing
+kind m sit corner bench
 kind k block rock
+kind l sit log
 grid Forest 4 4
-A.. A.. A.. B..
-Aa1 Aa1 B.. Be.
-Ck. A.. B.. B..
-C.. A.. Be. B..
-open Forest 3 1 E window
-open Forest 4 1 W window
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Viola f
-clue A is beside a
-clue B is in A
-clue B is row 4
-clue C is col 4
-extra A is row 1
-solution A=1:1:1 B=1:4:2 C=1:3:4 V=1:2:3
-''',
-  '''
-case tutorial-064
-title The Little Crown in the Cafe
-setting city
-area A Park
-area B Street
-area C Cafe
-kind e block tree
-kind m block lamp
-kind k block counter
-grid City 4 4
-A.. A.. Ae. A..
-C.. B.. B.. A..
-C.. B.. B.. Bm.
-Ck1 Ck1 Bm. B..
-open City 2 1 E door
-open City 3 1 E window
-open City 3 1 W window
-open City 4 1 S window
+Bk. B.. C.. C..
+B.. B.. Cl. C..
+Am1 A.. A.. A..
+Am1 Am1 A.. A..
+open Forest 3 2 N door
+open Forest 1 2 E door
+open Forest 3 4 N window
+open Forest 4 2 S window
+open Forest 4 4 E window
+open Forest 1 1 N window
+open Forest 2 2 E window
 person A Anna f
 person B Bea f
 person C Cora f
-silent V Vanda f
-clue A is beside k
-clue B is in A
-clue C is row 4
-extra B is beside e
-solution A=1:3:1 B=1:1:2 C=1:4:4 V=1:2:3
+silent V Vera f
+clue A is row 1
+clue A is beside l
+clue B is beside m
+clue C is in B
+extra C is beside k
+solution A=1:1:3 B=1:3:2 C=1:2:1 V=1:4:4
 ''',
   '''
-case tutorial-065
-title The Little Pocket Watch in the Orchard
-setting farm
-area A Barn
-area B Yard
-area C Orchard
-kind o block cow
-kind n sit wagon
-kind x block apple tree
-grid Farm 4 4
-C.. C.. B.. Bn1
-Cx. C.. B.. Bn1
-A.. A.. B.. B..
-A.. Ao. A.. B..
-open Farm 3 2 E window
-open Farm 4 2 S window
-open Farm 4 3 E window
+case tutorial-064
+title The Little Crown in the Shop
+setting city
+area A Street
+area B Cafe
+area C Shop
+kind a sit car
+kind t block table
+kind c sit chair
+kind s block shelf
+grid City 4 4
+A.. Bt. Bc. B..
+Aa1 A.. B.. B..
+Aa1 A.. B.. B..
+A.. C.. C.. Cs.
+open City 3 3 W door
+open City 4 2 N door
+open City 1 2 N window
+open City 1 3 N window
+open City 3 4 E window
+open City 4 2 W window
+open City 4 4 S window
 person A Adam m
 person B Ben m
 person C Carl m
-silent V Viola f
-clue A is beside n
-clue A is row 1
+silent V Vera f
+clue A is on a
 clue B is in C
-clue C is beside o
-extra B is beside x
-extra C is row 4
-solution A=1:1:3 B=1:2:2 C=1:4:1 V=1:3:4
+clue C is row 2
+clue C is beside c
+solution A=1:3:1 B=1:4:2 C=1:2:3 V=1:1:4
+''',
+  '''
+case tutorial-065
+title The Little Pocket Watch in the House
+setting farm
+area A House
+area B Yard
+area C Barn
+kind c sit chair
+kind h sit hay bale
+kind g block pig
+grid Farm 4 4
+C.. C.. C.. Cg.
+Bh. B.. Cg. C..
+B.. B.. B.. C..
+Bh. Ac. A.. A..
+open Farm 3 4 W door
+open Farm 4 3 N door
+open Farm 4 2 N window
+open Farm 4 2 W window
+open Farm 1 1 W window
+open Farm 1 2 N window
+open Farm 1 4 E window
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Vanda f
+clue A is beside h
+clue A is row 2
+clue B is in A
+clue C is beside g
+solution A=1:2:2 B=1:4:4 C=1:1:3 V=1:3:1
 ''',
   '''
 case tutorial-066
@@ -2010,29 +2061,32 @@ solution A=1:3:2 B=1:2:3 C=1:4:4 V=1:1:1
 case tutorial-068
 title The Little Diamond Ring in the Bridge
 setting ship
-area A Bow
-area B Bridge
-area C Deck
-kind n sit long bench
+area A Cabin
+area B Bow
+area C Bridge
+kind b sit bed
+kind h sit corner bench
 kind x block ship wheel
-kind l block barrel
 grid Ship 4 4
-B.. Bx. B.. C..
-Bx. B.. B.. Cl.
-A.. A.. A.. A..
-A.. An1 An1 An1
-open Ship 1 1 N window
-open Ship 2 1 S window
-open Ship 2 3 S window
-person A Anna f
+B.. B.. Bh2 B..
+B.. Bh2 Bh2 B..
+A.. Ab1 Ab1 Cx.
+A.. A.. C.. C..
+open Ship 4 3 W door
+open Ship 3 1 N door
+open Ship 3 1 W window
+open Ship 3 2 N window
+open Ship 3 4 E window
+open Ship 4 4 S window
+person A Adam m
 person B Bea f
-person C Cora f
-silent V Val m
-clue A is in C
-clue B is beside x
-clue C is col 1
-clue C is beside n
-solution A=1:1:4 B=1:2:2 C=1:4:1 V=1:3:3
+person C Carl m
+silent V Vanda f
+clue A is on b
+clue B is col 2
+clue B is on h
+clue C is in C
+solution A=1:3:3 B=1:2:2 C=1:4:4 V=1:1:1
 ''',
   '''
 case tutorial-069
@@ -2094,32 +2148,29 @@ solution A=1:2:3 B=1:1:2 C=1:3:1 V=1:4:4
 ''',
   '''
 case tutorial-071
-title The Tiny Ruby in the Cafe
+title The Tiny Ruby in the Lawn
 setting park
-area A Rose Garden
-area B Cafe
+area A Lawn
+area B Pond
 area C Playground
-kind y block rose bush
-kind t block table
-kind c sit chair
-kind s sit slide
+kind u block bush
+kind q block reeds
+kind w sit swing
 grid Park 4 4
-C.. Cs1 Bt. Bc.
-C.. Cs1 C.. C..
-C.. A.. Ay. Ay.
-A.. A.. A.. A..
-open Park 1 3 N window
-open Park 1 4 E window
-person A Adam m
-person B Bea f
+B.. Au. A.. A..
+B.. B.. B.. C..
+B.. Bq1 Cw. C..
+Bq1 Bq1 C.. Cw.
+person A Anna f
+person B Ben m
 person C Cora f
-silent V Vanda f
+silent V Vince m
 clue A is row 1
-clue B is beside y
-clue C is in A
-clue C is col 4
-extra A is in C
-solution A=1:1:1 B=1:3:2 C=1:4:4 V=1:2:3
+clue B is in C
+clue C is row 4
+clue C is on w
+extra B is row 3
+solution A=1:1:1 B=1:3:3 C=1:4:4 V=1:2:2
 ''',
   '''
 case tutorial-072
@@ -2214,92 +2265,92 @@ solution A=1:1:4 B=1:4:2 C=1:2:1 V=1:3:3
 ''',
   '''
 case tutorial-075
-title The Tiny Pocket Watch in the Cabin
+title The Tiny Pocket Watch in the Cave
 setting forest
-area A Cabin
-area B Pines
-area C Path
-kind r sit rug
-kind e block pine tree
-kind u block bush
+area A Lake
+area B Path
+area C Cave
+kind q block duck
+kind k block rock
 grid Forest 4 4
-B.. Be. Be. A..
-B.. B.. Ar. A..
-B.. B.. C.. Cu.
-B.. C.. C.. C..
-open Forest 1 4 E window
-open Forest 2 4 E window
+Bk. B.. B.. B..
+B.. B.. Aq. A..
+Bk. C.. A.. Aq.
+B.. Ck. C.. A..
+open Forest 3 2 N door
+open Forest 3 2 W window
+open Forest 4 3 E window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
 silent V Val m
-clue A is col 4
-clue A is beside u
-clue B is in C
-clue C is col 2
-extra B is col 3
-extra C is in B
-solution A=1:4:4 B=1:3:3 C=1:2:2 V=1:1:1
+clue A is beside q
+clue A is row 2
+clue B is row 1
+clue C is in A
+solution A=1:2:4 B=1:1:2 C=1:3:3 V=1:4:1
 ''',
   '''
 case tutorial-076
-title The Tiny Painting in the Park
+title The Tiny Painting in the Square
 setting city
-area A Bank
-area B Shop
-area C Park
+area A Square
+area B Bank
+area C Cafe
+kind i block bin
 kind y block bank teller counter
-kind d block clothes rack
-kind e block tree
+kind o block long table
+kind c sit chair
 grid City 4 4
-B.. B.. B.. B..
-A.. A.. B.. Bd2
-A.. A.. B.. Bd2
-Ay1 Ay1 Ce. C..
-open City 2 2 E door
-open City 4 1 S window
-open City 4 1 W window
-open City 1 2 N window
-open City 2 4 E window
-open City 3 3 S window
-person A Anna f
-person B Ben m
-person C Cora f
+Co2 C.. Ai. A..
+Co2 Cc. C.. A..
+B.. C.. B.. B..
+B.. By1 By1 B..
+open City 3 3 W door
+open City 2 3 E door
+open City 3 4 E window
+open City 4 2 S window
+open City 4 4 E window
+open City 1 1 N window
+open City 1 1 W window
+person A Adam m
+person B Bea f
+person C Carl m
 silent V Victor m
-clue A is beside y
-clue A is col 2
-clue B is in C
-clue C is beside d
-extra C is col 3
-solution A=1:3:2 B=1:4:4 C=1:2:3 V=1:1:1
+clue A is beside c
+clue B is beside y
+clue B is col 1
+clue C is row 1
+clue C is in C
+solution A=1:2:3 B=1:4:1 C=1:1:2 V=1:3:4
 ''',
   '''
 case tutorial-077
 title The Tiny Gold Coin in the Yard
 setting farm
 area A Barn
-area B Yard
-area C Orchard
+area B Orchard
+area C Yard
 kind u block trough
-kind h sit hay bale
 kind x block apple tree
+kind n sit wagon
 grid Farm 4 4
-C.. A.. A.. Au1
-C.. A.. A.. Au1
-C.. Cx. A.. Bh.
-C.. Cx. C.. B..
-open Farm 1 4 N window
-open Farm 2 4 E window
-open Farm 3 3 S window
+Cn2 B.. Bx. C..
+Cn2 C.. C.. C..
+A.. A.. A.. A..
+A.. Au1 Au1 A..
+open Farm 3 2 N door
+open Farm 3 4 N window
+open Farm 4 1 W window
+open Farm 4 2 S window
 person A Adam m
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 silent V Victor m
-clue A is beside h
-clue B is in C
-clue B is row 1
-clue C is row 3
-solution A=1:4:4 B=1:1:1 C=1:3:3 V=1:2:2
+clue A is beside x
+clue B is on n
+clue C is col 3
+solution A=1:1:2 B=1:2:1 C=1:3:3 V=1:4:4
 ''',
   '''
 case tutorial-078
@@ -2367,33 +2418,34 @@ solution A=1:4:2 B=1:3:1 C=1:1:4 V=1:2:3
 ''',
   '''
 case tutorial-080
-title The Tiny Piggy Bank in the Hold
+title The Tiny Piggy Bank in the Galley
 setting ship
-area A Hold
-area B Galley
-area C Cabin
-kind l block barrel
+area A Galley
+area B Bow
+area C Deck
 kind i block kitchen worktop
-kind b sit bed
+kind p sit rope coil
+kind l block barrel
 grid Ship 4 4
-A.. A.. Al. A..
-C.. C.. C.. Cb2
-Bi1 B.. B.. Cb2
-Bi1 B.. B.. B..
-open Ship 1 1 N window
-open Ship 1 3 N window
-open Ship 3 1 W window
-open Ship 4 4 E window
+B.. Bp. B.. A..
+Bp. B.. B.. Ai1
+B.. Cl. C.. Ai1
+C.. C.. A.. A..
+open Ship 4 3 W door
+open Ship 1 4 N window
 open Ship 2 4 E window
-person A Adam m
-person B Ben m
+open Ship 4 3 S window
+person A Anna f
+person B Bea f
 person C Carl m
-silent V Viola f
-clue A is in A
-clue B is on b
-clue C is row 3
-clue C is beside i
-solution A=1:1:1 B=1:2:4 C=1:3:2 V=1:4:3
+silent V Vanda f
+clue A is col 2
+clue A is in C
+clue B is in A
+clue C is beside p
+extra B is beside i
+extra C is col 1
+solution A=1:4:2 B=1:1:4 C=1:3:1 V=1:2:3
 ''',
   '''
 case tutorial-081
@@ -2457,26 +2509,27 @@ solution A=1:2:4 B=1:4:3 C=1:3:2 V=1:1:1
 case tutorial-083
 title The Curious Necklace in the Rose Garden
 setting park
-area A Rose Garden
-area B Lawn
+area A Pond
+area B Rose Garden
 area C Playground
+kind x block rock
 kind y block rose bush
-kind n sit bench
 kind g sit seesaw
 grid Park 4 4
-A.. Ay. Bn. C..
-B.. B.. B.. C..
-B.. B.. B.. Cg1
-Bn. C.. C.. Cg1
+A.. Ax. B.. B..
+Ax. A.. B.. By.
+A.. A.. B.. C..
+C.. C.. Cg1 Cg1
 person A Adam m
-person B Bea f
+person B Ben m
 person C Carl m
-silent V Viola f
-clue A is beside n
-clue B is in A
-clue C is row 4
-clue C is on g
-solution A=1:2:3 B=1:1:1 C=1:4:4 V=1:3:2
+silent V Victor m
+clue A is on g
+clue B is beside y
+clue B is col 4
+clue C is col 1
+extra C is in A
+solution A=1:4:3 B=1:1:4 C=1:3:1 V=1:2:2
 ''',
   '''
 case book-detective-01-03
@@ -2571,85 +2624,88 @@ solution A=1:2:2 B=1:3:3 C=1:1:1 V=1:4:4
 case tutorial-087
 title The Curious Gold Coin in the Pines
 setting forest
-area A Pines
-area B Clearing
-area C Cave
+area A Clearing
+area B Pines
+area C Lake
+kind u block bush
 kind e block pine tree
-kind p sit picnic blanket
-kind v block big rock
+kind i sit raft
 grid Forest 4 4
-Bp1 Bp1 Cv2 Cv2
-A.. B.. C.. C..
-A.. B.. C.. C..
-Ae. B.. C.. C..
-open Forest 1 3 W window
-open Forest 1 4 N window
-open Forest 2 4 E window
+A.. C.. C.. Ci1
+Au. A.. C.. Ci1
+A.. A.. Be. B..
+Au. A.. B.. B..
 person A Adam m
 person B Ben m
-person C Carl m
-silent V Vlad m
-clue A is on p
-clue B is beside v
-clue B is col 3
-clue C is in A
-solution A=1:1:2 B=1:2:3 C=1:3:1 V=1:4:4
+person C Cora f
+silent V Val m
+clue A is col 2
+clue A is in C
+clue B is beside u
+clue C is beside e
+extra B is col 1
+solution A=1:1:2 B=1:3:1 C=1:4:3 V=1:2:4
 ''',
   '''
 case tutorial-088
-title The Curious Diamond Ring in the Park
+title The Curious Diamond Ring in the Cafe
 setting city
-area A Park
-area B Square
-area C Shop
-kind e block tree
-kind m block lamp
-kind s block shelf
+area A Cafe
+area B Street
+area C Square
+kind t block table
+kind c sit chair
+kind a sit car
+kind n sit bench
 grid City 4 4
-A.. A.. A.. Ae.
-Bm. B.. B.. B..
-B.. C.. C.. Bm.
-Cs. Cs. C.. C..
-open City 3 3 N window
-open City 4 1 W window
+B.. Ba1 C.. C..
+B.. Ba1 Cn. Cn.
+A.. A.. A.. C..
+Ac. At. A.. C..
+open City 3 1 N door
+open City 3 2 N window
+open City 3 3 E window
 open City 4 3 S window
-person A Anna f
+person A Adam m
 person B Ben m
 person C Cora f
-silent V Vlad m
-clue A is col 1
-clue B is beside e
-clue C is in C
-extra C is row 4
-solution A=1:3:1 B=1:1:3 C=1:4:4 V=1:2:2
+silent V Victor m
+clue A is beside a
+clue A is row 2
+clue B is row 4
+clue C is beside n
+clue C is row 3
+extra B is beside t
+solution A=1:2:1 B=1:4:3 C=1:3:4 V=1:1:2
 ''',
   '''
 case tutorial-089
-title The Curious Key in the Orchard
+title The Curious Key in the Yard
 setting farm
-area A Pond
-area B Barn
-area C Orchard
-kind k block rock
+area A Yard
+area B Pond
+area C House
 kind u block trough
-kind x block apple tree
+kind j sit raft
+kind c sit chair
 grid Farm 4 4
-A.. C.. Cx. C..
-A.. A.. A.. C..
-Ak. Bu1 Bu1 B..
-B.. B.. B.. B..
-open Farm 3 4 N window
+B.. B.. Bj2 A..
+B.. B.. Bj2 Au1
+C.. C.. Cc. Au1
+C.. Cc. C.. A..
+open Farm 4 3 E door
+open Farm 3 2 N window
+open Farm 4 1 S window
 open Farm 4 1 W window
-open Farm 4 2 S window
-person A Anna f
+person A Adam m
 person B Ben m
-person C Cora f
-silent V Vanda f
-clue A is in C
-clue B is beside k
-clue C is row 3
-extra A is row 1
-solution A=1:1:2 B=1:2:1 C=1:3:4 V=1:4:3
+person C Carl m
+silent V Vera f
+clue A is row 1
+clue A is beside j
+clue B is beside u
+clue C is on c
+solution A=1:1:2 B=1:4:4 C=1:3:3 V=1:2:1
 ''',
   '''
 case tutorial-090
@@ -2717,33 +2773,36 @@ solution A=1:2:4 B=1:4:2 C=1:1:3 V=1:3:1
 ''',
   '''
 case tutorial-092
-title The Mysterious Wallet in the Cabin
+title The Mysterious Wallet in the Hold
 setting ship
-area A Galley
-area B Cabin
-area C Bridge
-kind i block kitchen worktop
-kind b sit bed
+area A Bridge
+area B Hold
+area C Deck
 kind x block ship wheel
+kind l block barrel
+kind k block crate
 grid Ship 4 4
-Ai1 Ai1 A.. A..
-C.. A.. A.. A..
-Cx. A.. B.. Bb2
-C.. C.. B.. Bb2
-open Ship 1 1 N window
-open Ship 1 4 N window
-open Ship 4 3 S window
+A.. A.. C.. Ck.
+Ax. A.. C.. Ck.
+B.. B.. B.. C..
+B.. Bl. B.. C..
+open Ship 1 2 E door
+open Ship 3 3 E door
+open Ship 1 2 N window
+open Ship 2 1 W window
 open Ship 4 1 S window
-open Ship 4 1 W window
-person A Adam m
+open Ship 4 2 S window
+person A Anna f
 person B Ben m
-person C Carl m
-silent V Val m
-clue A is row 4
-clue A is beside x
-clue B is row 1
-clue C is beside b
-solution A=1:4:1 B=1:1:4 C=1:3:3 V=1:2:2
+person C Cora f
+silent V Vera f
+clue A is beside k
+clue B is beside l
+clue B is row 3
+clue C is in A
+extra A is col 3
+extra C is beside x
+solution A=1:2:3 B=1:3:2 C=1:1:1 V=1:4:4
 ''',
   '''
 case tutorial-093
@@ -2803,30 +2862,34 @@ solution A=1:1:3 B=1:3:1 C=1:4:4 V=1:2:2
 ''',
   '''
 case tutorial-095
-title The Mysterious Pocket Watch in the Path
+title The Mysterious Pocket Watch in the Cafe
 setting park
-area A Rose Garden
-area B Playground
-area C Path
-kind y block rose bush
-kind s sit slide
+area A Pond
+area B Cafe
+area C Lawn
+kind d sit raft
+kind x block rock
+kind o block long table
+kind c sit chair
 kind u block bush
 grid Park 4 4
-C.. Cu. B.. B..
-C.. C.. Bs1 Bs1
-Ay. A.. Ay. A..
-A.. A.. A.. A..
+Ax. A.. B.. Cu.
+A.. A.. Bc. C..
+A.. Ad1 Bo2 C..
+A.. Ad1 Bo2 B..
+open Park 4 4 N door
+open Park 2 3 E window
+open Park 3 3 W window
+open Park 4 3 W window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Carl m
-silent V Vera f
-clue A is in C
-clue B is col 3
-clue C is beside y
-clue C is col 1
-extra A is row 2
-extra B is in B
-solution A=1:2:2 B=1:1:3 C=1:4:1 V=1:3:4
+silent V Val m
+clue A is in B
+clue B is on c
+clue C is beside x
+extra A is beside o
+solution A=1:4:4 B=1:2:3 C=1:1:2 V=1:3:1
 ''',
   '''
 case tutorial-096
@@ -2922,96 +2985,94 @@ solution A=1:3:3 B=1:1:4 C=1:4:2 V=1:2:1
 ''',
   '''
 case tutorial-099
-title The Mysterious Key in the Cave
+title The Mysterious Key in the Clearing
 setting forest
-area A Cave
+area A Clearing
 area B Lake
-area C Clearing
-kind v block big rock
-kind q block duck
-kind n sit fallen tree
+area C Path
+kind l sit log
+kind b sit boat
+kind u block bush
 grid Forest 4 4
-C.. Cn2 A.. Av1
-C.. Cn2 A.. Av1
-C.. Cn2 B.. B..
-C.. C.. Bq. B..
-open Forest 1 3 W window
-open Forest 1 4 E window
-person A Adam m
-person B Bea f
-person C Carl m
-silent V Vicky f
-clue A is row 2
-clue A is beside n
-clue B is in A
-clue C is beside q
-solution A=1:2:1 B=1:1:3 C=1:4:4 V=1:3:2
+Al. A.. C.. C..
+C.. C.. C.. Cu.
+Bb1 Bb1 B.. B..
+B.. B.. B.. B..
+person A Anna f
+person B Ben m
+person C Cora f
+silent V Val m
+clue A is in C
+clue B is beside b
+clue B is col 1
+clue C is col 3
+clue C is beside u
+extra A is row 1
+solution A=1:1:4 B=1:4:1 C=1:2:3 V=1:3:2
 ''',
   '''
 case tutorial-100
-title The Mysterious Piggy Bank in the Shop
+title The Mysterious Piggy Bank in the Square
 setting city
-area A Shop
-area B Cafe
-area C Bank
-kind s block shelf
-kind t block table
-kind c sit chair
+area A Square
+area B Bank
+area C Shop
+kind n sit bench
 kind y block bank teller counter
+kind s block shelf
 grid City 4 4
-B.. Bc. Bt. C..
-B.. B.. C.. C..
-B.. B.. C.. Cy1
-A.. As. C.. Cy1
-open City 3 3 W door
-open City 4 1 N door
-open City 4 1 S window
-open City 1 1 W window
-open City 2 1 W window
-open City 1 4 N window
+By1 B.. A.. An.
+By1 B.. C.. A..
+B.. B.. Cs. C..
+B.. C.. C.. C..
+open City 2 3 W door
+open City 2 3 N door
+open City 1 2 E window
+open City 4 1 W window
 open City 3 4 E window
-person A Adam m
-person B Bea f
-person C Carl m
-silent V Vanda f
-clue A is col 1
-clue A is beside c
-clue B is in B
-clue C is col 4
-extra B is row 3
-solution A=1:1:1 B=1:3:2 C=1:2:4 V=1:4:3
-''',
-  '''
-case tutorial-101
-title The Peculiar Ruby in the Field
-setting farm
-area A Barn
-area B Field
-area C House
-kind h sit hay bale
-kind u block trough
-kind s sit sofa
-grid Farm 4 4
-C.. Cs2 B.. B..
-C.. Cs2 Bu1 Bu1
-C.. A.. Ah. A..
-C.. A.. Ah. A..
-open Farm 3 4 N window
-open Farm 4 2 S window
-open Farm 1 1 N window
-open Farm 1 2 N window
-open Farm 2 1 W window
+open City 4 3 S window
 person A Adam m
 person B Bea f
 person C Cora f
 silent V Victor m
-clue A is in A
-clue B is on s
-clue B is row 1
-clue C is row 3
-clue C is on h
-extra A is row 4
-solution A=1:4:4 B=1:1:2 C=1:3:3 V=1:2:1
+clue A is beside s
+clue A is col 4
+clue B is in A
+clue C is col 1
+extra B is beside n
+solution A=1:3:4 B=1:1:3 C=1:4:1 V=1:2:2
+''',
+  '''
+case tutorial-101
+title The Peculiar Ruby in the Orchard
+setting farm
+area A House
+area B Orchard
+area C Field
+kind 1 block reading lamp
+kind b sit bed
+kind x block apple tree
+kind o block cow
+grid Farm 4 4
+C.. A.. Ab1 Ab1
+C.. A.. A.. A..
+C.. C.. A.. A1.
+C.. Co. Bx. B..
+open Farm 3 3 W door
+open Farm 1 4 N window
+open Farm 1 4 E window
+open Farm 3 4 E window
+person A Anna f
+person B Bea f
+person C Cora f
+silent V Vince m
+clue A is beside b
+clue A is col 3
+clue B is in C
+clue C is beside o
+clue C is row 4
+extra B is row 3
+solution A=1:2:3 B=1:3:2 C=1:4:1 V=1:1:4
 ''',
   '''
 case tutorial-102
@@ -3080,33 +3141,34 @@ solution A=1:1:2 B=1:3:3 C=1:2:1 V=1:4:4
 ''',
   '''
 case tutorial-104
-title The Peculiar Crown in the Deck
+title The Peculiar Crown in the Bow
 setting ship
-area A Hold
+area A Bow
 area B Galley
-area C Deck
-kind l block barrel
+area C Hold
+kind y sit deckchair
 kind e block corner counter
-kind p sit rope coil
+kind k block crate
 grid Ship 4 4
-A.. Al. Cp. C..
-C.. C.. C.. B..
-C.. B.. B.. Be1
-B.. B.. Be1 Be1
-open Ship 1 1 W window
-open Ship 1 2 S window
-open Ship 2 4 N window
-open Ship 4 1 N window
-open Ship 4 1 S window
+B.. B.. B.. B..
+B.. Be1 Ck. C..
+Be1 Be1 C.. Ay.
+C.. C.. C.. A..
+open Ship 2 4 N door
+open Ship 4 3 E door
+open Ship 1 1 N window
+open Ship 1 2 N window
+open Ship 2 4 E window
+open Ship 4 3 S window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
-silent V Vince m
-clue A is beside p
-clue B is row 4
-clue C is in C
+silent V Victor m
+clue A is beside k
+clue B is in B
+clue B is col 4
 clue C is col 2
-solution A=1:1:4 B=1:4:1 C=1:2:2 V=1:3:3
+solution A=1:3:3 B=1:1:4 C=1:4:2 V=1:2:1
 ''',
   '''
 case tutorial-105
@@ -3167,30 +3229,28 @@ solution A=1:1:3 B=1:3:2 C=1:2:1 V=1:4:4
 ''',
   '''
 case tutorial-107
-title The Peculiar Gold Coin in the Rose Garden
+title The Old Gold Coin in the Playground
 setting park
-area A Path
+area A Playground
 area B Lawn
-area C Rose Garden
-kind n sit bench
+area C Pond
+kind g sit seesaw
 kind e block tree
-kind y block rose bush
+kind b sit boat
 grid Park 4 4
-An. A.. B.. B..
-A.. A.. B.. Be.
-An. A.. Cy. C..
-A.. A.. C.. C..
-person A Anna f
+Ag1 Ag1 A.. Cb2
+A.. A.. A.. Cb2
+B.. B.. B.. C..
+Be. B.. B.. C..
+person A Adam m
 person B Bea f
 person C Cora f
-silent V Vera f
-clue A is in C
-clue B is on n
-clue B is row 3
-clue C is beside e
-clue C is col 3
-extra A is col 4
-solution A=1:4:4 B=1:3:1 C=1:2:3 V=1:1:2
+silent V Victor m
+clue A is on b
+clue B is beside e
+clue C is col 2
+clue C is on g
+solution A=1:2:4 B=1:3:1 C=1:1:2 V=1:4:3
 ''',
   '''
 case tutorial-108
@@ -3290,89 +3350,92 @@ solution A=1:2:4 B=1:4:1 C=1:3:3 V=1:1:2
 case tutorial-111
 title The Precious Ruby in the Clearing
 setting forest
-area A Lake
-area B Clearing
-area C Cabin
-kind q block duck
+area A Clearing
+area B Pines
+area C Path
 kind l sit log
-kind c sit chair
+kind e block pine tree
+kind k block rock
 grid Forest 4 4
-B.. B.. Bl. C..
-A.. A.. Aq. C..
-A.. A.. C.. C..
-Aq. A.. Cc. Cc.
-open Forest 1 4 E window
-open Forest 1 4 W window
-open Forest 2 4 W window
+C.. Ck. B.. B..
+C.. C.. A.. B..
+Ck. C.. A.. Be.
+C.. A.. Al. A..
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Val m
-clue A is on c
-clue A is col 4
-clue B is row 2
-clue C is beside l
-extra B is in A
-solution A=1:4:4 B=1:2:1 C=1:1:2 V=1:3:3
+silent V Vlad m
+clue A is in B
+clue A is col 3
+clue B is in A
+clue C is row 3
+extra B is beside l
+extra B is row 4
+solution A=1:1:3 B=1:4:4 C=1:3:2 V=1:2:1
 ''',
   '''
 case tutorial-112
-title The Precious Wallet in the Shop
+title The Precious Wallet in the Square
 setting city
-area A Park
+area A Cafe
 area B Street
-area C Shop
-kind e block tree
-kind u sit bus
-kind d block clothes rack
+area C Square
+kind t block table
+kind c sit chair
+kind a sit car
+kind i block bin
 grid City 4 4
-Cd2 C.. A.. B..
-Cd2 A.. Ae. Bu1
-C.. B.. B.. Bu1
-C.. B.. B.. Bu1
-open City 4 1 E door
+A.. A.. C.. Ci.
+Ac. At. C.. C..
+A.. A.. B.. Ba1
+A.. B.. B.. Ba1
+open City 3 2 S door
+open City 1 1 N window
 open City 1 1 W window
-open City 1 2 E window
-open City 4 1 S window
+open City 4 1 W window
 person A Adam m
-person B Bea f
-person C Carl m
-silent V Vanda f
-clue A is beside d
-clue B is row 2
-clue C is beside u
-clue C is row 1
-solution A=1:3:1 B=1:2:2 C=1:1:4 V=1:4:3
+person B Ben m
+person C Cora f
+silent V Vicky f
+clue A is in A
+clue B is row 3
+clue B is on a
+clue C is on c
+extra A is col 2
+solution A=1:1:2 B=1:3:4 C=1:2:1 V=1:4:3
 ''',
   '''
 case tutorial-113
-title The Precious Necklace in the Orchard
+title The Precious Necklace in the House
 setting farm
 area A Barn
-area B Orchard
-area C Yard
+area B House
+area C Orchard
 kind h sit hay bale
-kind a sit tractor
+kind u block trough
+kind 1 block reading lamp
 kind x block apple tree
-seat a
 grid Farm 4 4
-Ch. Aa1 Bx. B..
-C.. Aa1 B.. B..
-C.. A.. A.. A..
-C.. A.. A.. Ah.
-open Farm 1 2 N window
-open Farm 2 2 E window
+B.. B.. A.. A..
+B.. B.. B1. Ah.
+Cx. B1. A.. Au1
+C.. A.. A.. Au1
+open Farm 1 3 W door
+open Farm 4 2 W door
+open Farm 1 4 E window
+open Farm 3 4 E window
 open Farm 4 2 S window
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Val m
-clue A is row 3
-clue A is beside h
-clue B is in B
-clue C is on h
-extra B is beside x
-solution A=1:3:4 B=1:2:3 C=1:1:1 V=1:4:2
+open Farm 1 1 N window
+open Farm 1 1 W window
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Vicky f
+clue A is in B
+clue B is on h
+clue C is beside x
+extra A is col 2
+solution A=1:1:2 B=1:2:4 C=1:4:1 V=1:3:3
 ''',
   '''
 case tutorial-114
@@ -3442,30 +3505,36 @@ solution A=1:3:3 B=1:4:2 C=1:1:1 V=1:2:4
 ''',
   '''
 case tutorial-116
-title The Precious Painting in the Deck
+title The Precious Painting in the Galley
 setting ship
-area A Deck
+area A Bow
 area B Cabin
-area C Bow
+area C Galley
 kind y sit deckchair
 kind b sit bed
-kind l block barrel
+kind i block kitchen worktop
 grid Ship 4 4
-A.. A.. Ay. B..
-A.. A.. B.. B..
-C.. Cl. B.. Bb1
-C.. C.. B.. Bb1
-open Ship 2 3 N window
-open Ship 2 3 W window
-open Ship 4 3 W window
-person A Adam m
-person B Bea f
-person C Carl m
-silent V Vera f
-clue A is beside b
-clue B is row 3
-clue C is on y
-solution A=1:2:4 B=1:3:1 C=1:1:3 V=1:4:2
+B.. A.. A.. A..
+Bb1 B.. A.. A..
+Bb1 C.. Ay. Ci2
+B.. C.. C.. Ci2
+open Ship 4 2 W door
+open Ship 2 2 E door
+open Ship 1 1 N window
+open Ship 2 2 N window
+open Ship 4 1 S window
+open Ship 3 4 E window
+open Ship 4 2 S window
+open Ship 4 4 E window
+person A Anna f
+person B Ben m
+person C Cora f
+silent V Vlad m
+clue A is in C
+clue B is on b
+clue C is beside y
+extra A is col 2
+solution A=1:4:2 B=1:3:1 C=1:2:3 V=1:1:4
 ''',
   '''
 case book-detective-01-04
@@ -3674,58 +3743,61 @@ solution A=1:1:1 B=1:4:4 C=1:2:3 V=1:3:2
 case tutorial-124
 title The Treasured Crown in the Cafe
 setting city
-area A Cafe
+area A Shop
 area B Square
-area C Street
+area C Cafe
+kind s block shelf
+kind d block clothes rack
+kind e block tree
 kind t block table
 kind c sit chair
-kind e block tree
-kind m block lamp
 grid City 4 4
-A.. A.. B.. Be.
-At. A.. A.. B..
-Ac. Cm. B.. B..
-A.. C.. B.. B..
-open City 4 1 E door
+A.. C.. C.. C..
+A.. Cc. Ct. C..
+Ad1 As. A.. Be.
+Ad1 A.. A.. B..
+open City 1 2 W door
+open City 4 3 E door
 open City 1 1 N window
-open City 1 2 E window
+open City 1 1 W window
 open City 4 1 W window
-person A Adam m
-person B Ben m
-person C Carl m
-silent V Victor m
-clue A is in C
-clue B is on c
-clue C is row 1
-solution A=1:4:2 B=1:3:1 C=1:1:3 V=1:2:4
-''',
-  '''
-case tutorial-125
-title The Treasured Pocket Watch in the Field
-setting farm
-area A Barn
-area B Orchard
-area C Field
-kind o block cow
-kind x block apple tree
-kind a sit tractor
-seat a
-grid Farm 4 4
-Bx. B.. B.. B..
-B.. Bx. B.. Ao.
-C.. C.. C.. A..
-C.. Ca1 Ca1 A..
-open Farm 2 4 E window
-open Farm 3 4 E window
+open City 1 2 N window
+open City 1 4 N window
 person A Anna f
 person B Bea f
 person C Carl m
-silent V Vince m
-clue A is in A
+silent V Vicky f
+clue A is beside c
+clue B is col 3
+clue C is in B
+extra B is in A
+solution A=1:1:2 B=1:3:3 C=1:4:4 V=1:2:1
+''',
+  '''
+case tutorial-125
+title The Treasured Pocket Watch in the Orchard
+setting farm
+area A Field
+area B Orchard
+area C Yard
+kind a sit tractor
+kind x block apple tree
+kind h sit hay bale
+seat a
+grid Farm 4 4
+C.. C.. C.. A..
+C.. Bx. A.. A..
+Ch. B.. A.. Aa1
+B.. B.. A.. Aa1
+person A Anna f
+person B Ben m
+person C Cora f
+silent V Val m
+clue A is col 2
 clue B is beside a
-clue B is col 2
-clue C is col 1
-solution A=1:4:4 B=1:3:2 C=1:2:1 V=1:1:3
+clue C is on a
+extra B is col 3
+solution A=1:1:2 B=1:4:3 C=1:3:4 V=1:2:1
 ''',
   '''
 case tutorial-126
@@ -3796,28 +3868,30 @@ solution A=1:2:4 B=1:4:3 C=1:1:2 V=1:3:1
 case tutorial-128
 title The Treasured Diamond Ring in the Bow
 setting ship
-area A Galley
-area B Deck
-area C Bow
-kind i block kitchen worktop
-kind k block crate
+area A Deck
+area B Bow
+area C Galley
+kind l block barrel
 kind p sit rope coil
+kind e block corner counter
 grid Ship 4 4
-Ai1 Ai1 A.. A..
-A.. A.. A.. C..
-B.. Bk. C.. Cp.
-B.. B.. C.. C..
-open Ship 1 1 W window
-open Ship 1 4 E window
-open Ship 2 3 E window
+B.. Bp. B.. A..
+B.. Ce1 Ce1 A..
+C.. Ce1 C.. A..
+C.. C.. C.. Al.
+open Ship 3 3 E door
+open Ship 2 2 N window
+open Ship 3 1 N window
+open Ship 4 1 W window
 person A Anna f
-person B Ben m
-person C Carl m
-silent V Vicky f
-clue A is beside k
-clue B is on p
-clue C is row 1
-solution A=1:4:2 B=1:3:4 C=1:1:3 V=1:2:1
+person B Bea f
+person C Cora f
+silent V Vera f
+clue A is beside e
+clue A is col 3
+clue B is col 4
+clue C is on p
+solution A=1:3:3 B=1:2:4 C=1:1:2 V=1:4:1
 ''',
   '''
 case tutorial-129
@@ -3884,32 +3958,34 @@ solution A=1:1:4 B=1:3:1 C=1:4:2 V=1:2:3
 ''',
   '''
 case tutorial-131
-title The Favourite Ruby in the Cafe
+title The Favourite Ruby in the Lawn
 setting park
-area A Path
-area B Cafe
+area A Cafe
+area B Lawn
 area C Pond
-kind l sit long bench
-kind k block counter
+kind t block table
+kind c sit chair
+kind e block tree
 kind v block duck
 grid Park 4 4
-A.. A.. A.. A..
-Al1 Al1 Al1 B..
-C.. A.. Bk2 Bk2
-Cv. C.. C.. B..
-open Park 2 4 N window
-open Park 3 3 N window
-open Park 3 3 S window
+At. Ac. C.. Cv.
+A.. A.. C.. C..
+A.. A.. B.. B..
+At. Ac. B.. Be.
+open Park 3 2 E door
+open Park 1 1 N window
+open Park 2 1 W window
+open Park 4 2 S window
 person A Adam m
 person B Ben m
 person C Carl m
-silent V Vlad m
-clue A is in C
-clue A is col 2
-clue B is col 3
-clue C is beside k
-extra B is in A
-solution A=1:4:2 B=1:1:3 C=1:2:4 V=1:3:1
+silent V Viola f
+clue A is col 1
+clue B is beside v
+clue B is col 4
+clue C is in C
+extra C is col 3
+solution A=1:3:1 B=1:2:4 C=1:1:3 V=1:4:2
 ''',
   '''
 case tutorial-132
@@ -4003,87 +4079,93 @@ solution A=1:3:2 B=1:1:3 C=1:2:1 V=1:4:4
 case tutorial-135
 title The Favourite Pocket Watch in the Clearing
 setting forest
-area A Cave
-area B Pines
-area C Clearing
-kind v block big rock
-kind e block pine tree
-kind l sit log
+area A Cabin
+area B Clearing
+area C Lake
+kind o block long table
+kind c sit chair
+kind k block rock
+kind q block duck
 grid Forest 4 4
-Be. B.. A.. Av1
-C.. Cl. A.. Av1
-C.. C.. A.. A..
-C.. Cl. A.. A..
-open Forest 1 4 E window
-open Forest 3 4 E window
-open Forest 4 3 S window
-person A Adam m
+Ac. C.. C.. C..
+Ao1 C.. Cq. C..
+Ao1 A.. A.. A..
+A.. A.. B.. Bk.
+open Forest 4 2 E door
+open Forest 2 1 W window
+open Forest 3 2 N window
+open Forest 3 4 N window
+person A Anna f
 person B Bea f
 person C Cora f
-silent V Viola f
-clue A is in B
-clue B is beside v
-clue B is col 3
-clue C is beside l
-extra C is col 1
-solution A=1:1:2 B=1:2:3 C=1:4:1 V=1:3:4
+silent V Vlad m
+clue A is in C
+clue A is col 4
+clue B is beside o
+clue C is col 2
+clue C is beside q
+extra B is col 1
+solution A=1:1:4 B=1:4:1 C=1:2:2 V=1:3:3
 ''',
   '''
 case tutorial-136
 title The Favourite Painting in the Park
 setting city
-area A Square
-area B Cafe
+area A Bank
+area B Street
 area C Park
-kind e block tree
-kind t block table
-kind c sit chair
+kind y block bank teller counter
+kind a sit car
+kind h block hedge
 grid City 4 4
-Bt. B.. C.. A..
-Bc. B.. Ce. A..
-B.. B.. Ae. A..
-B.. B.. A.. Ae.
-open City 1 2 E window
-open City 3 2 E window
-open City 4 2 E window
+A.. Ay1 Ay1 A..
+A.. B.. C.. C..
+Ba2 Ba2 Ch3 Ch3
+B.. B.. C.. C..
+open City 2 1 E door
+open City 1 2 N window
+open City 1 4 N window
+open City 1 4 S window
 person A Anna f
-person B Ben m
-person C Cora f
-silent V Vera f
-clue A is beside t
-clue A is col 2
-clue B is in B
-clue B is row 3
-clue C is beside e
-extra C is in A
-solution A=1:1:2 B=1:3:1 C=1:4:3 V=1:2:4
+person B Bea f
+person C Carl m
+silent V Vlad m
+clue A is in A
+clue B is col 3
+clue C is beside a
+clue C is col 1
+extra A is beside y
+solution A=1:1:4 B=1:2:3 C=1:4:1 V=1:3:2
 ''',
   '''
 case tutorial-137
 title The Favourite Gold Coin in the Field
 setting farm
-area A Barn
-area B Yard
-area C Field
-kind g block pig
-kind h sit hay bale
+area A Field
+area B Orchard
+area C House
+kind z block hedge
+kind x block apple tree
+kind b sit bed
 grid Farm 4 4
-B.. B.. C.. C..
-B.. Bg. Bg. Ch.
-A.. A.. A.. Ag.
-A.. A.. A.. Ag.
-open Farm 3 1 N window
-open Farm 3 4 N window
-open Farm 4 2 S window
+Az1 Az1 C.. C..
+A.. A.. Cb2 C..
+A.. B.. Cb2 B..
+A.. Bx. B.. B..
+open Farm 2 4 S door
+open Farm 1 3 W window
+open Farm 1 4 N window
+open Farm 1 4 E window
 person A Adam m
-person B Bea f
-person C Cora f
-silent V Vera f
-clue A is beside g
-clue A is row 3
-clue B is row 2
-clue C is beside h
-solution A=1:3:3 B=1:2:1 C=1:1:4 V=1:4:2
+person B Ben m
+person C Carl m
+silent V Vanda f
+clue A is beside z
+clue A is col 1
+clue B is row 4
+clue C is beside b
+extra B is in B
+solution A=1:2:1 B=1:4:4 C=1:1:3 V=1:3:2
 ''',
   '''
 case tutorial-138
@@ -4153,32 +4235,36 @@ solution A=1:3:4 B=1:2:2 C=1:4:1 V=1:1:3
 ''',
   '''
 case tutorial-140
-title The Favourite Piggy Bank in the Hold
+title The Favourite Piggy Bank in the Deck
 setting ship
-area A Deck
-area B Hold
-area C Bow
+area A Cabin
+area B Deck
+area C Bridge
+kind b sit bed
 kind l block barrel
-kind p sit rope coil
+kind x block ship wheel
 grid Ship 4 4
-Al. A.. Cp. C..
-A.. Al. C.. Cp.
-A.. Bl. C.. C..
-A.. B.. B.. B..
+C.. C.. C.. B..
+C.. Cx. B.. Bl.
+C.. A.. B.. B..
+A.. A.. Ab1 Ab1
+open Ship 1 3 S door
+open Ship 3 2 E door
 open Ship 4 2 S window
-open Ship 4 2 W window
+open Ship 4 3 N window
 open Ship 4 4 S window
+open Ship 1 1 N window
+open Ship 1 3 E window
+open Ship 3 1 W window
 person A Adam m
 person B Ben m
-person C Cora f
-silent V Viola f
-clue A is row 2
-clue A is beside p
-clue B is col 2
-clue B is in B
-clue C is in A
-extra C is col 1
-solution A=1:2:3 B=1:4:2 C=1:3:1 V=1:1:4
+person C Carl m
+silent V Val m
+clue A is col 2
+clue B is on b
+clue C is beside l
+clue C is row 3
+solution A=1:1:2 B=1:4:3 C=1:3:4 V=1:2:1
 ''',
   '''
 case tutorial-141
@@ -4239,29 +4325,28 @@ solution A=1:3:1 B=1:4:3 C=1:1:2 V=1:2:4
 ''',
   '''
 case tutorial-143
-title The Beloved Necklace in the Path
+title The Beloved Necklace in the Rose Garden
 setting park
-area A Rose Garden
-area B Path
-area C Pond
-kind y block rose bush
-kind h block hedge
+area A Pond
+area B Rose Garden
+area C Playground
 kind v block duck
+kind y block rose bush
+kind s sit slide
 grid Park 4 4
-A.. Bh1 Bh1 B..
-A.. A.. Ay. B..
-A.. A.. C.. C..
-A.. Ay. C.. Cv.
-person A Adam m
+C.. Av. A.. Av.
+C.. C.. A.. A..
+Cs1 B.. B.. A..
+Cs1 C.. By. A..
+person A Anna f
 person B Bea f
-person C Cora f
-silent V Val m
-clue A is in C
-clue B is row 1
-clue C is beside v
-clue C is row 3
-extra A is col 3
-solution A=1:4:3 B=1:1:1 C=1:3:4 V=1:2:2
+person C Carl m
+silent V Vanda f
+clue A is in B
+clue A is col 2
+clue B is col 4
+clue C is beside s
+solution A=1:3:2 B=1:4:4 C=1:2:1 V=1:1:3
 ''',
   '''
 case tutorial-144
@@ -4360,81 +4445,97 @@ solution A=1:3:4 B=1:2:3 C=1:4:1 V=1:1:2
 ''',
   '''
 case tutorial-147
-title The Beloved Gold Coin in the Pines
+title The Beloved Gold Coin in the Cave
 setting forest
 area A Cabin
-area B Pines
-area C Path
-kind o block long table
-kind c sit chair
-kind e block pine tree
-kind u block bush
+area B Cave
+area C Lake
+kind d sit bed
+kind v block big rock
+kind i sit raft
 grid Forest 4 4
-B.. A.. A.. A..
-B.. Ao1 Ao1 Ac.
-Be. C.. Cu. Cu.
-B.. C.. C.. C..
-open Forest 1 3 N window
-open Forest 2 2 S window
-open Forest 2 2 W window
-person A Anna f
-person B Ben m
-person C Carl m
-silent V Vicky f
-clue A is row 3
-clue B is beside e
-clue C is on c
-solution A=1:3:2 B=1:4:1 C=1:2:4 V=1:1:3
-''',
-  '''
-case tutorial-148
-title The Beloved Diamond Ring in the Square
-setting city
-area A Square
-area B Street
-area C Park
-kind m block lamp
-kind a sit car
-kind w block flower bed
-grid City 4 4
-B.. B.. B.. A..
-C.. Ba1 Ba1 A..
-Cw2 Cw2 C.. Am.
-C.. Cw2 C.. C..
-person A Anna f
+A.. Ad1 Ad1 B..
+C.. Ci3 A.. B..
+C.. Ci3 C.. Bv2
+C.. C.. C.. Bv2
+open Forest 2 4 W door
+open Forest 1 2 N window
+open Forest 2 3 S window
+open Forest 2 4 E window
+open Forest 3 4 E window
+person A Adam m
 person B Ben m
 person C Carl m
 silent V Victor m
-clue A is beside a
-clue B is in A
-clue C is row 3
-solution A=1:1:2 B=1:2:4 C=1:3:3 V=1:4:1
+clue A is col 4
+clue B is on d
+clue C is beside i
+clue C is col 2
+solution A=1:2:4 B=1:1:3 C=1:4:2 V=1:3:1
 ''',
   '''
-case tutorial-149
-title The Beloved Key in the Yard
-setting farm
-area A Yard
-area B Orchard
-area C Pond
-kind a sit tractor
-kind x block apple tree
-kind n sit wagon
-kind e block duck
-seat a
-grid Farm 4 4
-B.. B.. B.. Aa1
-B.. B.. Bx. Aa1
-C.. Bn2 Bn2 A..
-C.. C.. Ce. A..
+case tutorial-148
+title The Beloved Diamond Ring in the Cafe
+setting city
+area A Street
+area B Cafe
+area C Shop
+kind m block lamp
+kind t block table
+kind c sit chair
+kind s block shelf
+grid City 4 4
+C.. C.. A.. Am.
+C.. Cs. B.. B..
+C.. C.. B.. B..
+C.. B.. Bc. Bt.
+open City 1 2 E door
+open City 2 3 N door
+open City 3 4 E window
+open City 4 4 S window
+open City 1 1 W window
+open City 4 1 S window
 person A Anna f
 person B Bea f
 person C Carl m
 silent V Vera f
-clue A is row 2
-clue B is on a
-clue C is beside e
-solution A=1:2:1 B=1:1:4 C=1:4:2 V=1:3:3
+clue A is row 3
+clue A is beside t
+clue B is in B
+clue B is row 2
+clue C is beside s
+extra C is col 2
+solution A=1:3:4 B=1:2:3 C=1:1:2 V=1:4:1
+''',
+  '''
+case tutorial-149
+title The Beloved Key in the Barn
+setting farm
+area A Orchard
+area B Pond
+area C Barn
+kind x block apple tree
+kind d sit boat
+kind u block trough
+grid Farm 4 4
+A.. Cu2 Cu2 C..
+A.. C.. C.. C..
+Ax. A.. B.. B..
+A.. Ax. Bd1 Bd1
+open Farm 2 2 S door
+open Farm 1 2 W window
+open Farm 2 2 W window
+open Farm 2 4 S window
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Viola f
+clue A is in C
+clue B is row 3
+clue C is beside u
+clue C is col 3
+extra A is col 4
+solution A=1:1:4 B=1:3:2 C=1:2:3 V=1:4:1
 ''',
   '''
 case tutorial-150
@@ -4495,33 +4596,34 @@ solution A=1:1:1 B=1:3:3 C=1:4:2 V=1:2:4
 ''',
   '''
 case tutorial-152
-title The Special Wallet in the Cabin
+title The Special Wallet in the Deck
 setting ship
-area A Bridge
-area B Bow
-area C Cabin
-kind x block ship wheel
+area A Bow
+area B Deck
+area C Bridge
+kind y sit deckchair
 kind p sit rope coil
-kind b sit bed
+kind x block ship wheel
 grid Ship 4 4
-B.. Bp. B.. B..
-Bp. B.. C.. C..
-Ax. B.. C.. Cb1
-A.. A.. A.. Cb1
+C.. C.. C.. Ay.
+C.. Bp. B.. A..
+Cx. B.. A.. A..
+C.. A.. A.. Ay.
+open Ship 1 3 S door
+open Ship 1 1 N window
+open Ship 1 3 N window
 open Ship 3 1 E window
-open Ship 4 3 S window
-open Ship 2 4 N window
-open Ship 4 4 S window
 person A Anna f
 person B Bea f
-person C Cora f
-silent V Vanda f
-clue A is in A
-clue A is col 3
-clue B is on b
-clue C is beside p
-clue C is row 1
-solution A=1:4:3 B=1:3:4 C=1:1:1 V=1:2:2
+person C Carl m
+silent V Victor m
+clue A is beside x
+clue A is row 2
+clue B is col 4
+clue B is beside y
+clue C is in C
+clue C is col 2
+solution A=1:2:1 B=1:3:4 C=1:1:2 V=1:4:3
 ''',
   '''
 case tutorial-153
@@ -4583,31 +4685,33 @@ solution A=1:4:1 B=1:3:4 C=1:2:2 V=1:1:3
 ''',
   '''
 case tutorial-155
-title The Special Pocket Watch in the Playground
+title The Special Pocket Watch in the Cafe
 setting park
 area A Playground
-area B Cafe
-area C Rose Garden
-kind w sit swing
-kind z block corner cafe counter
-kind y block rose bush
+area B Path
+area C Cafe
+kind g sit seesaw
+kind n sit bench
+kind t block table
+kind c sit chair
 grid Park 4 4
-C.. C.. B.. B..
-Cy. C.. B.. B..
-Aw. C.. B.. Bz1
-A.. C.. Bz1 Bz1
-open Park 1 3 W window
-open Park 3 3 W window
+A.. A.. A.. A..
+B.. Ag1 Ag1 A..
+Bn. C.. Cc. C..
+B.. C.. Ct. C..
+open Park 4 2 W door
+open Park 3 2 N window
+open Park 3 4 N window
 open Park 4 3 S window
 person A Adam m
 person B Bea f
 person C Carl m
-silent V Vicky f
-clue A is in C
-clue A is row 3
-clue B is row 4
-clue C is beside z
-solution A=1:3:2 B=1:4:1 C=1:2:4 V=1:1:3
+silent V Viola f
+clue A is on c
+clue B is row 2
+clue B is beside g
+clue C is beside n
+solution A=1:3:3 B=1:2:4 C=1:4:1 V=1:1:2
 ''',
   '''
 case tutorial-156
@@ -4704,92 +4808,95 @@ solution A=1:2:3 B=1:4:1 C=1:1:4 V=1:3:2
 ''',
   '''
 case tutorial-159
-title The Special Key in the Path
+title The Special Key in the Clearing
 setting forest
-area A Cabin
-area B Pines
-area C Path
-kind o block long table
-kind c sit chair
-kind e block pine tree
+area A Clearing
+area B Path
+area C Lake
 kind l sit log
+kind k block rock
+kind q block duck
 grid Forest 4 4
-B.. Be. Cl. C..
-B.. B.. B.. C..
-A.. Ao1 A.. A..
-A.. Ao1 Ac. A..
-open Forest 3 1 N window
-open Forest 3 4 E window
-open Forest 4 1 W window
-person A Anna f
-person B Ben m
-person C Cora f
-silent V Vince m
-clue A is col 2
+Bk. B.. A.. A..
+B.. B.. A.. Al.
+C.. C.. Cq. C..
+Cq. C.. C.. C..
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Vera f
+clue A is beside l
+clue A is col 3
 clue B is row 4
-clue B is beside c
-clue C is in C
+clue C is in A
+extra B is beside q
 extra C is row 1
-solution A=1:2:2 B=1:4:4 C=1:1:3 V=1:3:1
+solution A=1:2:3 B=1:4:2 C=1:1:4 V=1:3:1
 ''',
   '''
 case tutorial-160
 title The Special Piggy Bank in the Street
 setting city
 area A Shop
-area B Street
-area C Bank
-kind s block shelf
+area B Cafe
+area C Street
+kind d block clothes rack
+kind t block table
+kind c sit chair
 kind m block lamp
-kind y block bank teller counter
 grid City 4 4
-A.. A.. B.. B..
-A.. A.. C.. Bm.
-As. A.. C.. C..
-C.. C.. Cy1 Cy1
+B.. B.. C.. Cm.
+B.. B.. A.. A..
+Bt. B.. A.. Ad1
+Bc. B.. A.. Ad1
 open City 1 2 E door
 open City 2 3 N door
-open City 1 1 N window
-open City 3 1 W window
-open City 3 4 E window
-open City 4 1 S window
+open City 2 4 N window
 open City 4 4 S window
+open City 1 2 N window
+open City 2 1 W window
+open City 4 2 S window
 person A Anna f
 person B Bea f
 person C Carl m
-silent V Vera f
-clue A is col 4
-clue B is beside y
-clue B is col 3
-clue C is beside s
-solution A=1:1:4 B=1:3:3 C=1:2:1 V=1:4:2
+silent V Victor m
+clue A is col 1
+clue B is in A
+clue B is row 4
+clue C is beside d
+solution A=1:1:1 B=1:4:3 C=1:2:4 V=1:3:2
 ''',
   '''
 case tutorial-161
-title The Wonderful Ruby in the Field
+title The Wonderful Ruby in the House
 setting farm
-area A Orchard
-area B Barn
-area C Field
-kind x block apple tree
-kind h sit hay bale
-kind u block trough
+area A Pond
+area B House
+area C Yard
+kind d sit boat
+kind 1 block reading lamp
+kind a sit tractor
+kind g block pig
+seat a
 grid Farm 4 4
-A.. A.. Bh. Cu1
-Ax. A.. B.. Cu1
-A.. A.. C.. C..
-A.. Ax. C.. C..
-open Farm 1 3 E window
-open Farm 2 3 W window
+Ca2 C.. A.. A..
+Ca2 C.. Ad1 Ad1
+C.. Cg. A.. A..
+C.. C.. B.. B1.
+open Farm 4 3 W door
+open Farm 4 3 N window
+open Farm 4 4 E window
 person A Anna f
 person B Ben m
 person C Cora f
-silent V Val m
-clue A is beside u
-clue B is col 1
-clue C is in C
-extra C is col 3
-solution A=1:3:4 B=1:1:1 C=1:4:3 V=1:2:2
+silent V Victor m
+clue A is beside g
+clue B is in A
+clue B is row 3
+clue C is col 4
+clue C is on d
+extra A is col 2
+solution A=1:4:2 B=1:3:3 C=1:2:4 V=1:1:1
 ''',
   '''
 case tutorial-162
@@ -4858,34 +4965,36 @@ solution A=1:3:1 B=1:4:3 C=1:1:4 V=1:2:2
 ''',
   '''
 case tutorial-164
-title The Wonderful Crown in the Bow
+title The Wonderful Crown in the Bridge
 setting ship
-area A Hold
-area B Bow
-area C Galley
-kind k block crate
-kind a block anchor winch
-kind e block corner counter
+area A Bow
+area B Galley
+area C Bridge
+kind p sit rope coil
+kind i block kitchen worktop
+kind x block ship wheel
 grid Ship 4 4
-C.. Ce1 A.. A..
-Ce1 Ce1 Ak. A..
-C.. C.. Ba. B..
-C.. C.. B.. B..
+Bi1 B.. C.. Cx.
+Bi1 B.. A.. A..
+B.. B.. A.. Ap.
+B.. A.. Ap. A..
+open Ship 1 3 W door
+open Ship 3 2 S door
+open Ship 1 1 W window
+open Ship 3 1 W window
+open Ship 4 1 S window
 open Ship 1 4 N window
 open Ship 1 4 E window
-open Ship 1 1 W window
-open Ship 1 2 N window
-open Ship 4 2 S window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Vlad m
-clue A is in A
-clue B is beside e
-clue B is col 2
-clue C is row 2
-extra A is beside k
-solution A=1:1:3 B=1:3:2 C=1:2:4 V=1:4:1
+silent V Val m
+clue A is in B
+clue A is row 1
+clue B is beside p
+clue B is row 2
+clue C is beside i
+solution A=1:1:2 B=1:2:4 C=1:3:1 V=1:4:3
 ''',
   '''
 case tutorial-165
@@ -4945,29 +5054,29 @@ solution A=1:1:1 B=1:2:4 C=1:4:2 V=1:3:3
 ''',
   '''
 case tutorial-167
-title The Wonderful Gold Coin in the Path
+title The Magic Gold Coin in the Playground
 setting park
 area A Lawn
-area B Rose Garden
-area C Path
-kind u block bush
-kind y block rose bush
+area B Pond
+area C Playground
+kind p sit picnic blanket
+kind x block rock
+kind w sit swing
 grid Park 4 4
-A.. A.. A.. Au.
-Au. A.. A.. Cu.
-B.. B.. C.. C..
-By. B.. B.. C..
+B.. B.. B.. Bx.
+B.. Bx. A.. A..
+C.. B.. A.. A..
+Cw. A.. Ap1 Ap1
 person A Anna f
 person B Ben m
-person C Cora f
+person C Carl m
 silent V Vicky f
-clue A is in C
-clue B is beside u
-clue B is col 2
-clue C is in B
-clue C is row 3
-extra A is col 4
-solution A=1:4:4 B=1:2:2 C=1:3:1 V=1:1:3
+clue A is row 1
+clue B is beside p
+clue B is col 3
+clue C is on w
+extra A is beside x
+solution A=1:1:2 B=1:3:3 C=1:4:1 V=1:2:4
 ''',
   '''
 case tutorial-168
@@ -5061,91 +5170,97 @@ solution A=1:3:1 B=1:4:3 C=1:2:4 V=1:1:2
 ''',
   '''
 case tutorial-171
-title The Lucky Ruby in the Clearing
+title The Lucky Ruby in the Cave
 setting forest
-area A Pines
-area B Cabin
+area A Cabin
+area B Cave
 area C Clearing
-kind e block pine tree
-kind w block wardrobe
-kind u block bush
+kind o block long table
+kind c sit chair
+kind v block big rock
+kind p sit picnic blanket
 grid Forest 4 4
-A.. A.. A.. Ae.
-A.. A.. C.. Cu.
-B.. B.. B.. B..
-B.. B.. Bw1 Bw1
+A.. Ac. Ao1 A..
+B.. B.. Ao1 A..
+B.. Bv2 Bv2 A..
+C.. Cp3 Cp3 C..
+open Forest 2 1 N door
+open Forest 3 4 S door
+open Forest 1 1 W window
+open Forest 1 4 N window
+open Forest 3 4 E window
+open Forest 2 1 W window
 open Forest 3 1 W window
-open Forest 3 4 N window
-open Forest 4 3 S window
-person A Adam m
-person B Ben m
+person A Anna f
+person B Bea f
 person C Carl m
-silent V Victor m
-clue A is in A
-clue B is beside w
-clue B is row 4
-clue C is beside e
-extra A is col 1
-solution A=1:2:1 B=1:4:2 C=1:1:3 V=1:3:4
+silent V Vicky f
+clue A is on c
+clue B is col 3
+clue C is beside v
+solution A=1:1:2 B=1:4:3 C=1:3:1 V=1:2:4
 ''',
   '''
 case tutorial-172
-title The Lucky Wallet in the Park
+title The Lucky Wallet in the Square
 setting city
-area A Cafe
-area B Park
-area C Shop
-kind t block table
-kind c sit chair
+area A Park
+area B Square
+area C Bank
 kind e block tree
-kind s block shelf
-kind b block bookcase
+kind y block bank teller counter
 grid City 4 4
-Cs. C.. C.. A..
-B.. C.. C.. Ac.
-Be. B.. C.. At.
-B.. B.. Cb1 Cb1
-open City 1 4 W door
-open City 1 4 E window
-open City 1 1 N window
-open City 1 3 N window
-open City 2 2 S window
-person A Adam m
+A.. A.. A.. Ae.
+A.. B.. B.. A..
+Be. B.. C.. C..
+B.. B.. Cy1 Cy1
+open City 3 3 N door
+open City 3 4 N window
+open City 4 3 W window
+person A Anna f
 person B Bea f
 person C Cora f
-silent V Vicky f
-clue A is beside s
-clue B is row 4
-clue C is on c
-solution A=1:1:2 B=1:4:1 C=1:2:4 V=1:3:3
+silent V Vlad m
+clue A is in B
+clue B is col 4
+clue C is beside e
+clue C is col 2
+extra A is row 4
+solution A=1:4:1 B=1:2:4 C=1:3:2 V=1:1:3
 ''',
   '''
 case tutorial-173
-title The Lucky Necklace in the Field
+title The Lucky Necklace in the Barn
 setting farm
-area A Field
-area B Barn
-area C Orchard
-kind z block hedge
+area A House
+area B Field
+area C Barn
+kind c sit chair
+kind a sit tractor
 kind o block cow
-kind x block apple tree
+kind h sit hay bale
+seat a
 grid Farm 4 4
-Bo. Az1 Az1 A..
-B.. B.. A.. A..
-B.. B.. Cx. A..
-B.. Bo. C.. A..
-open Farm 2 1 W window
+C.. C.. B.. B..
+Ch. C.. B.. Bo.
+Ac. C.. Ba1 B..
+A.. A.. Ba1 B..
+open Farm 4 2 N door
+open Farm 1 2 E door
 open Farm 3 1 W window
 open Farm 4 2 E window
+open Farm 1 2 N window
+open Farm 2 1 W window
 person A Anna f
 person B Ben m
 person C Carl m
-silent V Val m
-clue A is in C
-clue B is beside o
-clue B is row 3
-clue C is row 1
-solution A=1:4:3 B=1:3:2 C=1:1:4 V=1:2:1
+silent V Vince m
+clue A is in A
+clue B is col 4
+clue C is on c
+extra A is row 4
+extra B is beside o
+solution A=1:4:2 B=1:1:4 C=1:3:1 V=1:2:3
 ''',
   '''
 case tutorial-174
@@ -5214,34 +5329,36 @@ solution A=1:4:4 B=1:3:3 C=1:2:1 V=1:1:2
 ''',
   '''
 case tutorial-176
-title The Lucky Painting in the Hold
+title The Lucky Painting in the Cabin
 setting ship
-area A Deck
-area B Galley
-area C Hold
-kind y sit deckchair
-kind i block kitchen worktop
+area A Cabin
+area B Bridge
+area C Deck
+kind b sit bed
+kind x block ship wheel
 kind l block barrel
 grid Ship 4 4
-C.. Cl. C.. B..
-C.. Cl. Bi1 B..
-C.. A.. Bi1 B..
-C.. A.. A.. Ay.
+Cl. C.. C.. Bx.
+C.. Ab1 B.. B..
+C.. Ab1 B.. B..
+A.. A.. Bx. B..
+open Ship 2 3 N door
+open Ship 4 1 N door
+open Ship 2 2 N window
+open Ship 2 2 W window
+open Ship 1 4 E window
 open Ship 2 4 E window
-open Ship 3 3 W window
-open Ship 1 1 W window
-open Ship 3 1 E window
-open Ship 4 1 E window
+open Ship 4 3 S window
 person A Adam m
 person B Ben m
-person C Cora f
-silent V Vlad m
+person C Carl m
+silent V Val m
 clue A is row 1
-clue A is in B
-clue B is row 3
-clue C is beside l
-extra C is col 1
-solution A=1:1:4 B=1:3:2 C=1:2:1 V=1:4:3
+clue B is beside x
+clue C is on b
+clue C is row 2
+extra B is col 4
+solution A=1:1:3 B=1:4:4 C=1:2:2 V=1:3:1
 ''',
   '''
 case tutorial-177
@@ -5307,32 +5424,33 @@ solution A=1:4:4 B=1:2:2 C=1:3:3 V=1:1:1
 ''',
   '''
 case tutorial-179
-title The Lucky Key in the Cafe
+title The Lucky Key in the Rose Garden
 setting park
-area A Path
-area B Cafe
+area A Cafe
+area B Pond
 area C Rose Garden
-kind n sit bench
-kind t block table
+kind o block long table
 kind c sit chair
+kind d sit raft
 kind y block rose bush
 grid Park 4 4
-B.. Bc. Bt. Cy.
-B.. C.. C.. C..
-A.. A.. An. A..
-An. A.. A.. A..
-open Park 1 1 W window
-open Park 1 2 N window
-open Park 1 3 S window
+Cy. C.. C.. A..
+B.. C.. Cy. A..
+B.. A.. Ac. A..
+Bd2 Bd2 Ao1 Ao1
+open Park 3 2 N door
+open Park 2 4 E window
+open Park 3 3 N window
+open Park 4 4 E window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
 silent V Victor m
-clue A is beside t
-clue B is col 3
-clue B is beside n
-clue C is in C
-solution A=1:1:2 B=1:4:3 C=1:2:4 V=1:3:1
+clue A is on d
+clue B is on c
+clue C is beside y
+clue C is row 2
+solution A=1:4:1 B=1:3:3 C=1:2:2 V=1:1:4
 ''',
   '''
 case tutorial-180
@@ -5426,33 +5544,32 @@ solution A=1:3:1 B=1:1:3 C=1:2:4 V=1:4:2
 ''',
   '''
 case tutorial-183
-title The Unlucky Necklace in the Pines
+title The Unlucky Necklace in the Clearing
 setting forest
-area A Cabin
+area A Lake
 area B Cave
-area C Pines
-kind r sit rug
+area C Clearing
+kind a sit canoe
 kind v block big rock
-kind x block campfire
-kind e block pine tree
+kind k block rock
 grid Forest 4 4
-B.. Bx. B.. Bv1
-B.. B.. A.. Bv1
-B.. A.. A.. C..
-Ar. A.. A.. Ce.
-open Forest 4 1 S window
-open Forest 4 3 S window
-open Forest 1 1 W window
-open Forest 1 4 E window
+Aa1 A.. A.. A..
+Aa1 A.. A.. B..
+Ck. A.. Bv2 Bv2
+C.. B.. B.. B..
+open Forest 4 2 W door
 open Forest 2 4 E window
-person A Anna f
+open Forest 3 4 E window
+open Forest 4 2 S window
+person A Adam m
 person B Ben m
-person C Cora f
-silent V Vanda f
-clue A is col 2
-clue B is on r
-clue C is beside e
-solution A=1:2:2 B=1:4:1 C=1:3:4 V=1:1:3
+person C Carl m
+silent V Vlad m
+clue A is beside v
+clue B is in C
+clue C is row 3
+extra A is col 4
+solution A=1:2:4 B=1:4:1 C=1:3:2 V=1:1:3
 ''',
   '''
 case book-detective-02-12
@@ -5483,31 +5600,32 @@ solution A=1:3:4 B=1:2:3 C=1:4:1 V=1:1:2
 ''',
   '''
 case tutorial-185
-title The Unlucky Pocket Watch in the Orchard
+title The Unlucky Pocket Watch in the Field
 setting farm
 area A Pond
-area B House
-area C Orchard
-kind e block duck
-kind 1 block reading lamp
-kind x block apple tree
+area B Barn
+area C Field
+kind k block rock
+kind u block trough
+kind h sit hay bale
 grid Farm 4 4
-B.. B.. B.. B..
-B.. A.. B1. B1.
-A.. A.. Ae. A..
-A.. Ae. Cx. C..
-open Farm 1 2 N window
-open Farm 1 3 N window
-open Farm 2 1 W window
+C.. C.. C.. B..
+Ch. C.. B.. B..
+A.. A.. Bu1 Bu1
+A.. Ak. A.. Ak.
+open Farm 2 3 W door
+open Farm 1 4 E window
+open Farm 2 4 E window
+open Farm 3 4 S window
 person A Adam m
 person B Ben m
 person C Carl m
-silent V Vera f
-clue A is col 3
-clue B is in C
-clue C is beside e
-extra C is row 3
-solution A=1:1:3 B=1:4:4 C=1:3:2 V=1:2:1
+silent V Vince m
+clue A is row 3
+clue B is on h
+clue C is in B
+extra C is col 4
+solution A=1:3:2 B=1:2:1 C=1:1:4 V=1:4:3
 ''',
   '''
 case tutorial-186
@@ -5577,29 +5695,35 @@ solution A=1:1:3 B=1:2:1 C=1:4:4 V=1:3:2
 case tutorial-188
 title The Unlucky Diamond Ring in the Bow
 setting ship
-area A Deck
-area B Bridge
-area C Bow
-kind l block barrel
+area A Bridge
+area B Bow
+area C Galley
 kind x block ship wheel
-kind y sit deckchair
+kind l block barrel
+kind i block kitchen worktop
 grid Ship 4 4
+C.. C.. Ci1 Ci1
+Ax. C.. C.. B..
+A.. A.. C.. Bl.
 A.. A.. A.. A..
-Bx. Al. A.. B..
-B.. B.. B.. Bx.
-C.. C.. Cy. B..
-open Ship 2 1 N window
+open Ship 3 2 E door
+open Ship 2 3 E door
 open Ship 3 1 W window
-open Ship 3 4 E window
-person A Adam m
+open Ship 4 1 W window
+open Ship 4 3 S window
+open Ship 1 1 N window
+open Ship 1 3 N window
+open Ship 1 4 N window
+person A Anna f
 person B Ben m
 person C Cora f
 silent V Vicky f
-clue A is beside l
-clue B is beside x
-clue B is row 4
-clue C is row 2
-solution A=1:1:2 B=1:4:4 C=1:2:3 V=1:3:1
+clue A is beside x
+clue B is row 2
+clue B is beside i
+clue C is in C
+extra C is col 2
+solution A=1:3:1 B=1:2:3 C=1:1:2 V=1:4:4
 ''',
   '''
 case tutorial-189
@@ -5663,29 +5787,34 @@ solution A=1:1:3 B=1:4:1 C=1:3:4 V=1:2:2
 ''',
   '''
 case tutorial-191
-title The Enchanted Ruby in the Lawn
+title The Enchanted Ruby in the Cafe
 setting park
 area A Rose Garden
-area B Path
-area C Lawn
+area B Playground
+area C Cafe
 kind y block rose bush
-kind n sit bench
-kind e block tree
+kind s sit slide
+kind t block table
+kind c sit chair
 grid Park 4 4
-B.. B.. Ay. A..
-Bn. Bn. A.. A..
-B.. A.. A.. Ay.
-Ce. C.. C.. C..
-person A Adam m
-person B Bea f
+Ay. A.. B.. Bs1
+A.. Ay. A.. Bs1
+Cc. C.. C.. B..
+Ct. C.. C.. C..
+open Park 3 3 E door
+open Park 3 1 N window
+open Park 3 2 N window
+open Park 4 1 W window
+person A Anna f
+person B Ben m
 person C Carl m
-silent V Vlad m
-clue A is row 3
-clue B is beside n
-clue B is row 1
-clue C is beside e
-extra A is in A
-solution A=1:3:3 B=1:1:1 C=1:4:2 V=1:2:4
+silent V Vera f
+clue A is beside t
+clue B is in A
+clue C is beside s
+clue C is row 1
+extra B is row 2
+solution A=1:4:2 B=1:2:1 C=1:1:3 V=1:3:4
 ''',
   '''
 case tutorial-192
@@ -5784,31 +5913,33 @@ solution A=1:3:1 B=1:2:2 C=1:4:4 V=1:1:3
 ''',
   '''
 case tutorial-195
-title The Enchanted Pocket Watch in the Cave
+title The Enchanted Pocket Watch in the Cabin
 setting forest
-area A Lake
+area A Path
 area B Clearing
-area C Cave
-kind q block duck
+area C Cabin
 kind u block bush
 kind k block rock
+kind o block long table
+kind c sit chair
 grid Forest 4 4
-B.. B.. B.. B..
-Bu. B.. B.. Bu.
-A.. A.. Aq. Aq.
-A.. Ck. C.. A..
-open Forest 4 2 W window
-open Forest 4 3 E window
+C.. B.. B.. B..
+C.. Co1 A.. Bk.
+Cc. Co1 A.. Bk.
+C.. A.. Au. Au.
+open Forest 4 1 E door
+open Forest 1 1 N window
+open Forest 2 1 W window
+open Forest 2 2 N window
 person A Anna f
 person B Ben m
 person C Carl m
-silent V Victor m
-clue A is in A
-clue B is beside u
-clue B is col 2
+silent V Vince m
+clue A is row 2
+clue B is beside k
+clue C is in A
 clue C is row 3
-extra A is row 4
-solution A=1:4:4 B=1:2:2 C=1:3:1 V=1:1:3
+solution A=1:2:1 B=1:1:4 C=1:3:3 V=1:4:2
 ''',
   '''
 case tutorial-196
@@ -5847,29 +5978,29 @@ solution A=1:3:2 B=1:1:4 C=1:4:3 V=1:2:1
 case tutorial-197
 title The Enchanted Gold Coin in the Barn
 setting farm
-area A Pond
-area B Barn
-area C Field
-kind j sit raft
-kind g block pig
+area A Barn
+area B Field
+area C Yard
 kind h sit hay bale
+kind g block pig
 grid Farm 4 4
-A.. A.. A.. Bg.
-A.. Aj1 Aj1 B..
-Ch. C.. C.. B..
-C.. C.. C.. Ch.
-open Farm 1 4 E window
-open Farm 3 4 W window
-person A Anna f
-person B Ben m
-person C Carl m
+C.. C.. C.. B..
+Cg. C.. Bh. B..
+Cg. C.. B.. B..
+A.. A.. Ah. B..
+open Farm 4 2 N door
+open Farm 4 1 N window
+open Farm 4 1 W window
+person A Adam m
+person B Bea f
+person C Cora f
 silent V Viola f
-clue A is in B
-clue B is beside h
-clue C is beside j
-clue C is col 1
-extra B is row 4
-solution A=1:3:4 B=1:4:3 C=1:2:1 V=1:1:2
+clue A is beside h
+clue A is col 3
+clue B is in A
+clue C is beside g
+clue C is col 2
+solution A=1:3:3 B=1:4:1 C=1:2:2 V=1:1:4
 ''',
   '''
 case tutorial-198
@@ -5940,32 +6071,32 @@ solution A=1:3:3 B=1:2:1 C=1:1:2 V=1:4:4
 ''',
   '''
 case tutorial-200
-title The Enchanted Piggy Bank in the Deck
+title The Enchanted Piggy Bank in the Galley
 setting ship
-area A Cabin
-area B Deck
-area C Bridge
-kind b sit bed
-kind l block barrel
-kind x block ship wheel
+area A Deck
+area B Bow
+area C Galley
+kind a block anchor winch
+kind y sit deckchair
+kind i block kitchen worktop
 grid Ship 4 4
-C.. C.. Cx. Bl.
-A.. Cx. C.. B..
-Ab1 A.. A.. B..
-Ab1 A.. A.. B..
-open Ship 2 1 W window
-open Ship 4 3 S window
-open Ship 1 1 N window
-open Ship 1 1 W window
+A.. A.. A.. Aa.
+Ci1 A.. Aa. A..
+Ci1 C.. B.. By.
+C.. C.. B.. B..
+open Ship 3 2 N door
+open Ship 2 1 E window
+open Ship 3 2 E window
+open Ship 4 1 S window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Viola f
-clue A is in C
-clue B is beside b
-clue B is row 4
-clue C is beside l
-extra A is row 1
-solution A=1:1:1 B=1:4:2 C=1:2:4 V=1:3:3
+silent V Vanda f
+clue A is in B
+clue B is col 1
+clue C is beside y
+clue C is col 4
+extra A is col 3
+solution A=1:3:3 B=1:1:1 C=1:4:4 V=1:2:2
 ''',
 ];

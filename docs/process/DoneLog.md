@@ -2426,3 +2426,19 @@ phone; committed and pushed.
   neighbour (now the scene is drawn again, `planDoors(chain: false)`); Winter City at
   8 x 8 made no case while the Bus Stop (weight 1) had no room for its bus (weight 2,
   the Kiosk Corner likewise).
+- **Seven more places on the town plan (331, night of 2026-12-11):** the Park and Winter
+  Park along their path, the Forest along its path, the Farm and the cats' Farm round
+  their yard, the Ship along its deck, the Stable as blocks in two strips; pictures
+  `output/scratch/more12/`; every pack made again.
+- **The Stable's doors (331, morning of 2026-12-11):** the night's run stopped at 02:29
+  (Windows Update restarted the computer) with 37 Christmas slots unmade, all the Stable
+  from 8 x 8: with no street, the town rule asked every room to open onto the first one.
+  A town grid with no street of its own now has its doors as a house (GEN-091 amended);
+  Stable scenes from 0 to about 85% of draws at 8 x 8 and up; every pack made again.
+- **The owner's rulings of the morning of 2026-12-11 (multiple choice):** keep every plan
+  of the night (331); ponds get a narrow neck (338); capital letters as kind codes (337);
+  the other blank tables before the tops are wired (332); the AI drawings of the night
+  kept as drafts (lamps, finer floors, narrow objects, the bar, blanks and tops); the
+  GEN-062 extras dropped (339); the five clue families from Hard up (340); the Snow
+  Train's Frosty and reindeer outside, and the clothes rack listed until the next book
+  freeze, both accepted. The build of the morning installed on the phone.

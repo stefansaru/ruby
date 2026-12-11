@@ -721,6 +721,8 @@ Title words: Acorn, Mushroom, Owl, Trail, Fern, Pinecone, Moss, Birdhouse, Hollo
 | campfire | x | no | 1 |
 | stalagmites | y | no | 2 in a line |
 
+**Arrangement (GEN-090 as amended, night of 2026-12-11):** a forest along its path: the Path the spine, the Pines and the Clearing the bulk (weight 3), the Lake a block at an end, the Cabin and the Cave with their doors onto the path. *From:* the audit, section 4.
+
 ### City — grids: Old Town, New Town
 
 Title words: Taxi, Newspaper, Tram, Alley, Rooftop, Briefcase, Pigeon, Signpost, Receipt, Umbrella, Pavement, Clocktower.
@@ -802,6 +804,8 @@ Title words: Scarecrow, Pitchfork, Rooster, Haystack, Milk Pail, Horseshoe, Whee
 | apple tree | x | no | 1 |
 | crate | y | no | 1 |
 | hedge | z | no | 2 in a line, or 3 round a corner |
+
+**Arrangement (GEN-090 as amended, night of 2026-12-11):** a farmstead round its yard: the Yard the spine, outdoors and two wide, the Barn (weight 3) and the House beside it with their doors onto it (GEN-091); the Fields grid, with no yard, in two strips of blocks (Field 3, Orchard and Pond 2). The cats' Farm the same. *From:* the audit, section 6.
 
 ### School — grids: Ground Floor, First Floor
 
@@ -1021,6 +1025,8 @@ and the Bow, and so the Ship; a coil of rope (one can be on it, a cat too) and a
 the drawings' names. The Deck and the Bow have two long kinds since (the long bench, the
 corner bench).
 
+**Arrangement (GEN-090 as amended, night of 2026-12-11):** a ship along its deck: the Deck the spine, outdoors and two wide, the Bridge and the Bow beside it; the Lower Deck, with no deck of its own, in two strips (the Hold 3, the Cabin and the Galley 2). *From:* the audit, section 10.
+
 ### Camp — grids: Lakeside, Hillside
 
 Title words: Marshmallow, Sleeping Bag, Torch, Rucksack, Tent Peg, Kettle, Flask, Songbook, Paddle, Guy Rope, Firewood, Billycan.
@@ -1151,6 +1157,8 @@ Title words: Picnic, Kite, Duck, Bandstand, Ice Cream, Squirrel, Frisbee, Wateri
 | duck | v | no | 1 |
 | rock | x | no | 1 |
 | rose bush | y | no | 1 |
+
+**Arrangement (GEN-090 as amended, night of 2026-12-11):** a park along its path: the Path the spine, outdoors and one wide, the Lawn the bulk (weight 4), the Pond, the Playground and the Rose Garden blocks beside it, the Cafe with its door onto the path. Winter Park the same along its Snowy Path. *From:* the audit, section 13.
 
 ### Museum — grids: Ground Floor, First Floor
 
@@ -1388,6 +1396,8 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | sledge | y | yes | 1 |
 | haystack | s | yes | 2 in a line |
 | snow bank | 0 | no | 2 in a line |
+
+**Arrangement (GEN-090 as amended, night of 2026-12-11):** blocks side by side with no spine, in two strips: the Sleigh Shed the largest (weight 3), the Hay Loft 2, the Tack Room 1, the Frozen Pond (3) and the Pine Wood at the ends of the rows on the grid's edge. *From:* the Christmas audit, section 3.
 
 ### Village — grids: Upper Village, Lower Village
 

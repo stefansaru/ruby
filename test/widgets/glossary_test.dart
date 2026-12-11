@@ -256,8 +256,17 @@ void main() {
     final c = parseCase(
       casePacks['tutorial']!.firstWhere((String text) {
         final c = parseCase(text);
+        // The first "in" statement of an area reads "in", not "on" (the
+        // Deck, since the packs of 2026-12-11).
+        final inArea = c.clues
+            .where((Clue x) => x is Is && x.test is InArea)
+            .firstOrNull;
         return c.clues.any((Clue x) => x is Is && x.test is OnKind) &&
-            c.clues.any((Clue x) => x is Is && x.test is InArea);
+            inArea != null &&
+            linkedClue(
+              c,
+              inArea,
+            ).any((ClueSpan s) => s.term == 'in' && s.text == 'in');
       }),
     );
     final on = c.clues.firstWhere((Clue x) => x is Is && x.test is OnKind);
@@ -265,7 +274,9 @@ void main() {
     final link = linkedClue(c, on).singleWhere(
       (ClueSpan s) => s.term != null && s.term!.startsWith(objectLink),
     );
-    expect(link.text, kind.name);
+    // The link reads as the player reads the object ("rope" for the rope
+    // coil) and opens it by its data name.
+    expect(link.text, words.name(NameKind.object, kind.name));
     expect(objectOfLink(link.term!), (name: kind.name, sit: true));
     expect(objectOfLink('beside'), isNull);
 

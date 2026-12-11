@@ -351,6 +351,19 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     ],
     <String>[],
     christmas: true,
+    // The stable as blocks side by side, no spine (GEN-090 as amended on
+    // 2026-12-11; the Christmas audit, section 3): the Sleigh Shed the largest.
+    layout: House(
+      spine: '',
+      band: false,
+      weights: <String, int>{
+        'Sleigh Shed': 3,
+        'Hay Loft': 2,
+        'Tack Room': 1,
+        'Frozen Pond': 3,
+        'Pine Wood': 2,
+      },
+    ),
   ),
   SettingDef(
     'village',
@@ -905,6 +918,20 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     ],
     <String>[],
     christmas: true,
+    // A park along its path (GEN-090 as amended on 2026-12-11; the Christmas
+    // audit, section 11).
+    layout: House(
+      spine: 'Snowy Path',
+      band: false,
+      spineWidth: 1,
+      weights: <String, int>{
+        'Snowy Lawn': 4,
+        'Frozen Pond': 2,
+        'Playground': 2,
+        'Sledge Hill': 2,
+        'Cafe': 1,
+      },
+    ),
   ),
   SettingDef(
     'school_xmas',

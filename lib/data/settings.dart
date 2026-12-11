@@ -963,6 +963,21 @@ const List<SettingDef> settings = <SettingDef>[
       'Axe',
       'Birdsong',
     ],
+    // A forest along its path (GEN-090 as amended on 2026-12-11; the audit,
+    // section 4): the Pines and the Clearing the bulk, the Lake a block at an
+    // end, the Cabin and the Cave with their doors onto the path.
+    layout: House(
+      spine: 'Path',
+      band: false,
+      spineWidth: 1,
+      weights: <String, int>{
+        'Pines': 3,
+        'Clearing': 3,
+        'Lake': 2,
+        'Cabin': 2,
+        'Cave': 1,
+      },
+    ),
   ),
   SettingDef(
     'city',
@@ -1117,6 +1132,21 @@ const List<SettingDef> settings = <SettingDef>[
       'Gate',
       'Harvest',
     ],
+    // A farmstead round its yard (GEN-090 as amended on 2026-12-11; the audit,
+    // section 6): the Barn and the House beside the Yard with their doors onto
+    // it; the Fields grid, with no yard, in two strips.
+    layout: House(
+      spine: 'Yard',
+      band: false,
+      spineWidth: 2,
+      weights: <String, int>{
+        'Barn': 3,
+        'House': 2,
+        'Field': 3,
+        'Orchard': 2,
+        'Pond': 2,
+      },
+    ),
   ),
   SettingDef(
     'school',
@@ -1341,6 +1371,21 @@ const List<SettingDef> settings = <SettingDef>[
       'Sail',
       'Cargo',
     ],
+    // A ship along its deck (GEN-090 as amended on 2026-12-11; the audit,
+    // section 10): the Bridge and the Bow beside the Deck; the Lower Deck, with
+    // no deck of its own, in two strips.
+    layout: House(
+      spine: 'Deck',
+      band: false,
+      spineWidth: 2,
+      weights: <String, int>{
+        'Bridge': 2,
+        'Bow': 2,
+        'Hold': 3,
+        'Cabin': 2,
+        'Galley': 2,
+      },
+    ),
   ),
   SettingDef(
     'camp',
@@ -1547,6 +1592,21 @@ const List<SettingDef> settings = <SettingDef>[
       'Carousel',
       'Balloon',
     ],
+    // A park along its path (GEN-090 as amended on 2026-12-11; the audit of
+    // 2026-12-10, section 13): the Lawn the bulk, the Pond, the Playground and
+    // the Rose Garden blocks beside the path, the Cafe with its door onto it.
+    layout: House(
+      spine: 'Path',
+      band: false,
+      spineWidth: 1,
+      weights: <String, int>{
+        'Lawn': 4,
+        'Pond': 2,
+        'Playground': 2,
+        'Rose Garden': 2,
+        'Cafe': 1,
+      },
+    ),
   ),
   SettingDef(
     'museum',

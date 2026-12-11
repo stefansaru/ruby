@@ -329,7 +329,12 @@ void main() {
               outsideDoors++;
             }
           }
-          if (inside.isNotEmpty && layout.band) {
+          // A grid of a town with no street of its own (the Stable, the
+          // Ship's Lower Deck) has its doors as a house has them (GEN-091
+          // as amended later on 2026-12-11).
+          final street = areas.where((a) => c.areas[a].name == layout.spine);
+          final asHouse = layout.band || street.isEmpty;
+          if (inside.isNotEmpty && asHouse) {
             expect(
               joined[inside.first],
               inside,
@@ -339,7 +344,7 @@ void main() {
           final outside = areas.where(
             (a) => !spec(a).indoor && !waterRooms.contains(c.areas[a].name),
           );
-          if (layout.band) {
+          if (asHouse) {
             expect(
               outsideDoors,
               outside.isEmpty || inside.isEmpty ? 0 : 1,
@@ -348,7 +353,6 @@ void main() {
           } else {
             // A town: every building its own door onto the street, none
             // between buildings (GEN-091 as amended on 2026-12-11).
-            final street = areas.where((a) => c.areas[a].name == layout.spine);
             for (final a in inside) {
               final mine = c.openings.where(
                 (o) =>

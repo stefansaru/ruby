@@ -622,9 +622,13 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     Night of 2026-12-11: the Greenhouse has twice the windows (GEN-087 amended, `glassRooms`;
     `output/scratch/more9/`). The School, Hotel, Museum, Apartment Building, Cat Cafe, Cabin,
     Workshop and Christmas School took a House plan the same night (`more10/`); the City,
-    Paris, the Village and Winter City the town variant (`more11/`). Left of 331: the
-    open-air places' concepts (the farm, the ship, the beach, the parks, the mountain, the
-    lake, Winter Town, the stable, the rooftops: new layout kinds, the audit names them), the shed's tools (a drawing),
+    Paris, the Village and Winter City the town variant (`more11/`), then the Park, Winter
+    Park, the Forest, the Farm, the cats' Farm, the Ship and the Stable (`more12/`; finished
+    the morning after a Windows restart cut the run: the Stable's doors, GEN-091 amended).
+    **Owner, 2026-12-11 morning, by multiple choice: "Keep all"** (every plan of the night,
+    `more5` to `more12`; go on with the places left). Left of
+    331: the beach, the ski slope, the frozen lake and the camp (bands, a new layout kind),
+    Winter Town and the Rooftops (no spine-like area), the waiting places, the shed's tools (a drawing),
     the waterside weights.
 332. [ ] **Objects against the wall, and the wide standing objects (owner, 2026-12-10,
     evening, on `more4/home-23-rect`):** "The placement of rooms in home-23-rect is pretty
@@ -646,7 +650,9 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     The blank drawings cover one way only (lying `_h1`, the corner `ne1`, the one-square
     table, desk and dining table): before the view can switch, a second sheet must draw
     the `_h2`, `_v1`, `_v2` and the other corners blank, else a board would mix blank tables
-    with drawn ones. Added on `more4/hotel-7` and `train-4`: "the
+    with drawn ones. **Owner, 2026-12-11 morning, by multiple choice: "Draw the other
+    blanks first"**: the second sheet of blanks, then the wiring, then judged on the phone.
+    Added on `more4/hotel-7` and `train-4`: "the
     bar object with two stools could be drawn bigger. Objects such as the tables, kitchen
     counters, or similar, should be drawn blank, so that we can add different objects on
     top of them depending on which room we're in. I know this means generating more
@@ -704,7 +710,24 @@ subagents in parallel.
     list no floor lamp, table lamp or candle yet. Either the code alphabet grows (capital
     letters: the case text takes any character but `.`, docs/Levels.md; a decision for the
     owner), or a kind leaves each of those places to free a code. Then the rooms list a
-    light and the packs are made again.
+    light and the packs are made again. **Owner, 2026-12-11 morning, by multiple choice:
+    "Allow capital letters"**: a kind code may be any character but `.` and the area
+    letters.
+338. [ ] **The footbridges nearly gone (agent, morning of 2026-12-11, from 331):** the plans
+    of the night lay the ponds of the Park, Winter Park, the Forest and the Stable as
+    rectangles, and a footbridge (three squares, land to land over water, GEN-053) cannot
+    cross one. The packs held 8 footbridges before and hold 1 now; of 200 scenes at
+    10 x 10 only the Farm (2) and the cats' Farm (1) draw one. **Owner, 2026-12-11
+    morning, by multiple choice: "Give ponds a narrow neck"**: a planned pond or lake gets
+    a channel one square wide so a footbridge fits; packs made again.
+339. [ ] **The extras that give a square away (owner, 2026-12-11 morning, by multiple
+    choice: "Fix it"):** an extra statement that, with the Christmas rules, names its
+    speaker's square outright (GEN-062; 153 Christmas cases with a barred room, found by
+    the hints round of the night) is dropped; the packs are made again.
+340. [ ] **The five clue families never drawn (owner, 2026-12-11 morning, by multiple
+    choice: "Add at Hard and up"):** everyone-except, two-axis offset, beside by three, not
+    the front door or a window, not an area corner, drawn from Hard up at the weights
+    proposed in docs/testing/ClueCensus.md; the packs are made again.
 
 ## Parked (do not start without an owner ruling)
 

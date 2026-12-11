@@ -203,7 +203,9 @@ void main() {
         'the water rule, linked; cat-',
         'objects, plural; christmas',
         'object card, getIn; detective; bathtub',
-        'object card, inside2; christmas; sleigh',
+        // Which two vehicles the file shows follows the pack order (the
+        // sleigh until the packs of 2026-12-11; its "pe" is checked below).
+        'object card, inside2; christmas; ',
         'objectCovers 2, bathtub; detective',
       ]) {
         expect(ro, contains(key), reason: key);
