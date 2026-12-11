@@ -340,10 +340,11 @@ Items added after the sections above were full; numbered on from 133.
     reader has reviewed comes off the menu (`ready` false in its file) or is reviewed
     (APP-L10N-002). After the review, ask again about the cast names (item 143).
     **(owner)** **(gate)**
-149. [ ] **UI art drawn but not used yet** (2026-12-01): `stamp_red` (a stamp for a
+149. [x] **UI art drawn but not used yet** (2026-12-01): `stamp_red` (a stamp for a
     wrong solution or a failed case, if the owner wants one), `mark_lock` (no use since
     2026-12-07: the app is paid at the store and nothing is locked), `mark_star` (no use decided). The
-    badges stay on the pieces only.
+    badges stay on the pieces only. **Done 2026-12-11, night** (owner, batch 7: delete them):
+    `stamp_red` and `mark_star` deleted, `mark_lock` gone already (docs/Art.md 12.72).
 150. [ ] **Still Material inside the pixel screens** (2026-12-01): the ticks of the
     menu's checked entries and its dividers; the drag handle and body of a term's
     sheet (on the cards' pale colour); the snack bar "no random case"; the spinner
@@ -419,7 +420,9 @@ Items added after the sections above were full; numbered on from 133.
     heads). Prompt line if the owner wants drawings: "Three wide pixel-art door panels,
     192x128, same kit as panel_card: a detective's study door with a brass magnifier
     knocker; a cat-flap door with paw prints; a snowy wooden door with a wreath; no
-    words, no finds." **(owner)** then **(art)**
+    words, no finds." **(owner)** then **(art)** **Drawn 2026-12-11, night** (owner, batch 7;
+    docs/Art.md 12.72): `ui/door_detective.png`, `ui/door_cats.png`, `ui/door_christmas.png`,
+    192 x 128. **Left:** wiring them into the home screen **(agent, screens)**.
 208. [ ] **Retire `christmasTitleBar`**: since the doors (2026-12-02) every list says its
     mode's name (`modeLabel`); the key is used by no screen. **(agent, ENGINE)**
 
@@ -1202,6 +1205,9 @@ in docs/History.md). Every item named here says what is left.
   praline and toy counters back to blocked; packs remade); standing counters drawn with the
   head over them, accepted; the door share of 34% accepted; the flower bush: fewer, bigger
   blooms (4-5 large five-petal flowers) with green leaves showing between them.
+  - [x] **Done 2026-12-11, night (the flower bush; art round 4, docs/Art.md 12.72):** five blooms
+    of 9 x 9 with leaf sprigs between, pink and white, by hand. Sheet
+    `output/scratch/more38/01_flower_bush.png`.
 - **Batch 4 (2026-12-11, night, multiple choice):** item 49, the name shortlist: later; item
   142: **an AI cross-review** (ChatGPT and Gemini review every language against each other,
   what both agree on applied) and all ten languages ship; item 242, fifteen more languages:
@@ -1226,6 +1232,17 @@ in docs/History.md). Every item named here says what is left.
   **face the camera** when standing; item 206: **draw the three mode doors** (a detective's
   study door with a brass knocker, a cat-flap door with paw prints, a snowy door with a
   wreath); item 149: delete the unused stamp, lock and star.
+  - [x] **Done 2026-12-11, night (art round 4, docs/Art.md 12.72; drafts until the owner's
+    verdict):** the whiteboard and volleyball net standing drawn facing the camera, the park
+    bench and the second washstand by hand; the control console, the standing clothes rack, the
+    roll cage (one cage), the larder shelves (on the 32 grid), the safe, the sunbed and the
+    Vintage crate, trunk, suitcase and serving trolley from ChatGPT sheets, reduced and checked
+    by hand; the three doors `ui/door_detective.png`, `door_cats.png`, `door_christmas.png`
+    (192 x 128, not wired into the home screen: a screens task); `ui/stamp_red.png` and
+    `ui/mark_star.png` deleted (the lock was gone already). Also, from the coordinator's emulator
+    audit (`output/scratch/more36/`): every hedge piece's top teal with leaf clumps, told from
+    the grass; the corner bench's standing arm (ne, nw) drawn as a bench seen from above. 0.80 USD
+    of pictures. Before | after sheets `output/scratch/more38/`.
 - **Batch 8 (2026-12-11, night, multiple choice):** item 103, the sixteen waiting places:
   **after the release**; item 341(b): the Stable has no stream (closed); item 221: more train
   objects decided by the Train Station rework; Romanian "behind": "în spatele tejghelei"
@@ -1243,6 +1260,10 @@ in docs/History.md). Every item named here says what is left.
   "Statements" (new headings in every language); item 318 closed (ArtStyle 9 does it); item
   233: the crowded drawings (the long desks, `service_counter_v2`, `display_case_h2`, the
   train's dining tables) redrawn simpler with tonight's redraws.
+  - [x] **Done 2026-12-11, night (item 233; art round 4, docs/Art.md 12.72):** by hand: the
+    long desks lying with their monitor only, a small service bell on `service_counter_v2`, the
+    vase alone in `display_case_h2` with plain drawers, the train's dining tables (today and
+    Vintage) with one small cup. Sheet `output/scratch/more38/09_simpler.png`.
 - **Batch 11 (2026-12-11, night, multiple choice):** item 162 confirmed (the pantry shelf
   stays in the kitchens and the Bakery too; closed); item 235: the alike names folded into
   the AI cross-review of the languages (batch 4); item 245(a): **the release key backed up**
