@@ -332,6 +332,18 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('x', 'window seat', sit: true, shape: Shape.two),
     ],
     <String>[],
+    // Flats round their stairwell (GEN-090; the audit, section 17): the
+    // laundry small.
+    layout: House(
+      spine: 'Stairwell',
+      weights: <String, int>{
+        'Living Room': 3,
+        'Bedroom': 2,
+        'Cellar': 2,
+        'Laundry': 1,
+      },
+      caps: <String, int>{'Laundry': 4},
+    ),
   ),
   SettingDef(
     'catcafe',
@@ -394,6 +406,18 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('5', 'floor lamp', sit: false),
     ],
     <String>[],
+    // The cafe round its hall (GEN-090; the audit, section 18): the cafe room
+    // the biggest.
+    layout: House(
+      spine: 'Hall',
+      weights: <String, int>{
+        'Cafe Room': 6,
+        'Play Room': 4,
+        'Kitchen': 3,
+        'Reading Nook': 3,
+        'Nap Room': 3,
+      },
+    ),
   ),
   SettingDef(
     'rooftops',

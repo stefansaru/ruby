@@ -142,24 +142,28 @@ class GenConfig {
   final Layout? layout;
 
   /// This slot with another seed or budget; everything else the same.
-  GenConfig copyWith({int? seed, int? searchBudget, int? attempts}) =>
-      GenConfig(
-        layout: layout,
-        id: id,
-        tier: tier,
-        setting: setting,
-        grids: grids,
-        seed: seed ?? this.seed,
-        titleIndex: titleIndex,
-        irregular: irregular,
-        liar: liar,
-        noTouch: noTouch,
-        traits: traits,
-        lost: lost,
-        find: find,
-        attempts: attempts ?? this.attempts,
-        searchBudget: searchBudget ?? this.searchBudget,
-      );
+  GenConfig copyWith({
+    int? seed,
+    int? searchBudget,
+    int? attempts,
+    Layout? layout,
+  }) => GenConfig(
+    layout: layout ?? this.layout,
+    id: id,
+    tier: tier,
+    setting: setting,
+    grids: grids,
+    seed: seed ?? this.seed,
+    titleIndex: titleIndex,
+    irregular: irregular,
+    liar: liar,
+    noTouch: noTouch,
+    traits: traits,
+    lost: lost,
+    find: find,
+    attempts: attempts ?? this.attempts,
+    searchBudget: searchBudget ?? this.searchBudget,
+  );
 
   /// One person per row and column: each grid holds as many people as its
   /// shorter side.

@@ -228,11 +228,32 @@ void main() {
         final place = findSetting(c.setting)!;
         final layout = place.layout;
         if (layout is! House) continue;
+        // The plan needs a grid five a side, and a band outdoors deep enough
+        // for everyone who must stand outdoors (GEN-071); else the areas
+        // grew free (night of 2026-12-11).
+        final mustOut = c.lost == null
+            ? 0
+            : max(
+                0,
+                c.people.length -
+                    1 -
+                    christmasCast
+                        .where(
+                          (m) =>
+                              place.areas.any((a) => a.indoor && m.mayBeIn(a)),
+                        )
+                        .length,
+              );
         cases++;
         AreaSpec spec(int a) =>
             place.areas.firstWhere((s) => s.name == c.areas[a].name);
         for (var g = 0; g < c.grids.length; g++) {
           final grid = c.grids[g];
+          if (grid.rows < 5 ||
+              grid.cols < 5 ||
+              mustOut > houseBandDepth(grid.rows, grid.cols)) {
+            continue;
+          }
           final areas = <int>{
             for (final x in c.cells)
               if (x.grid == g) x.area,

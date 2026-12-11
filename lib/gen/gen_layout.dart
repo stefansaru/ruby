@@ -122,6 +122,10 @@ bool rectangleOrL(List<(int, int)> squares) {
   return full && corner;
 }
 
+/// How deep the band of the outdoors is on a house's grid (GEN-090): two
+/// squares from nine a side, one below.
+int houseBandDepth(int rows, int cols) => min(rows, cols) >= 9 ? 2 : 1;
+
 /// Lays the areas of a [House] place on one grid (GEN-090): the area
 /// outdoors as a band along one side, the spine (when drawn) as a line
 /// one square wide along the longer axis of what is left, and the rooms
@@ -206,7 +210,7 @@ List<AreaSpec>? layoutHouse({
     final cuts = <int>[for (var s = 0; s < 4; s++) cut(s)];
     final most = cuts.reduce(max);
     if (most > 0) side = cuts.indexOf(most);
-    final depth = min(rows, cols) >= 9 ? 2 : 1;
+    final depth = houseBandDepth(rows, cols);
     final band = <(int, int)>[];
     switch (side) {
       case 0:
@@ -330,9 +334,34 @@ List<AreaSpec>? layoutHouse({
 
   if (spine.isEmpty || across < 3 || rooms.length < 2) {
     // No corridor: the rooms (and a spine drawn on a grid too small for a
-    // corridor, or with one room only to join) side by side across the
-    // whole box.
-    return strip(<AreaSpec>[...spine, ...rooms], 0, across - 1) ? done() : null;
+    // corridor, or with one room only to join) side by side. Three rooms
+    // or more on a box four deep or more stand in two strips, so that no
+    // room is a line one square deep across the whole box (the Workshop,
+    // night of 2026-12-11); fewer, or a shallower box, in one strip.
+    final all = <AreaSpec>[...spine, ...rooms];
+    if (all.length >= 3 && across >= 4) {
+      final byWeight = List<AreaSpec>.of(all)
+        ..sort((AreaSpec a, AreaSpec b) => weightOf(b).compareTo(weightOf(a)));
+      final first = <AreaSpec>[];
+      final second = <AreaSpec>[];
+      for (var i = 0; i < byWeight.length; i++) {
+        (i.isEven ? first : second).add(byWeight[i]);
+      }
+      int sum(List<AreaSpec> who) =>
+          who.fold(0, (int n, AreaSpec s) => n + weightOf(s));
+      final depths = apportion(
+        <int>[sum(first), sum(second)],
+        across,
+        least: 2,
+      );
+      if (depths != null &&
+          strip(first, 0, depths[0] - 1) &&
+          strip(second, depths[0], across - 1)) {
+        return done();
+      }
+      return null;
+    }
+    return strip(all, 0, across - 1) ? done() : null;
   }
   // The spine's line: an interior line leaving two squares each side
   // where the box allows, one otherwise.

@@ -1164,6 +1164,17 @@ const List<SettingDef> settings = <SettingDef>[
       'Register',
       'Eraser',
     ],
+    // A school round its hall (GEN-090; the audit of 2026-12-10, section 8): the
+    // gym the biggest room.
+    layout: House(
+      spine: 'Hall',
+      weights: <String, int>{
+        'Gym': 3,
+        'Classroom': 2,
+        'Library': 2,
+        'Canteen': 2,
+      },
+    ),
   ),
   SettingDef(
     'train',
@@ -1453,6 +1464,13 @@ const List<SettingDef> settings = <SettingDef>[
       'Pillow',
       'Reservation',
     ],
+    // A hotel round its lobby downstairs (GEN-090; the audit, section 12): the
+    // suite the biggest room upstairs, the kitchen small.
+    layout: House(
+      spine: 'Lobby',
+      weights: <String, int>{'Suite': 5, 'Attic': 4, 'Bar': 4, 'Kitchen': 3},
+      caps: <String, int>{'Kitchen': 6},
+    ),
   ),
   SettingDef(
     'park',
@@ -1577,5 +1595,16 @@ const List<SettingDef> settings = <SettingDef>[
       'Mask',
       'Sculpture',
     ],
+    // A museum round its hall (GEN-090; the audit, section 14): the gallery
+    // and the dino room large, the shop and the cafe small.
+    layout: House(
+      spine: 'Hall',
+      weights: <String, int>{
+        'Gallery': 6,
+        'Dino Room': 6,
+        'Gift Shop': 3,
+        'Cafe': 3,
+      },
+    ),
   ),
 ];

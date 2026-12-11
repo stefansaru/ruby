@@ -569,8 +569,34 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     // The areas fill the grid by the place's plan (GEN-089, `Layout`): a
     // place with none seeds them at random and grows them square by square
     // as it always did, with the same random calls in the same order
-    // (growBlobs); a house is laid out round its spine (GEN-090).
-    switch (layout) {
+    // (growBlobs); a house is laid out round its spine (GEN-090). A house
+    // needs a grid five squares a side: on a smaller one (two 4 x 4 grids
+    // at Hard) the band, the spine and the rooms leave no room for the
+    // objects, so the areas grow free as in a place with no plan
+    // (night of 2026-12-11; the Cabin).
+    // And its band outdoors holds everyone who must stand outdoors
+    // (GEN-071: Frosty, and the reindeer in a place with no room for
+    // animals), each in a row and a column of their own: at Christmas, when
+    // more of them must be taken than the band is deep, the areas grow
+    // free too (the Cabin at 11 x 11 with the whole cast).
+    final mustOut = cfg.lost == null
+        ? 0
+        : max(
+            0,
+            cfg.people -
+                1 -
+                christmasCast
+                    .where(
+                      (CastMember m) => setting.areas.any(
+                        (AreaSpec a) => a.indoor && m.mayBeIn(a),
+                      ),
+                    )
+                    .length,
+          );
+    final fits =
+        rows >= 5 && cols >= 5 && mustOut <= houseBandDepth(rows, cols);
+    final plan = layout is House && !fits ? const OpenAir() : layout;
+    switch (plan) {
       case OpenAir():
         final free = <(int, int)>[
           for (var r = 0; r < rows; r++)
@@ -593,7 +619,7 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         }
       case House():
         final laid = layoutHouse(
-          plan: layout,
+          plan: plan,
           areaOf: areaOf,
           has: has,
           pool: areaPool.sublist(areaSpecs.length),
@@ -605,7 +631,7 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         if (!take(laid)) return null;
       case TrainLayout():
         final laid = layoutTrain(
-          plan: layout,
+          plan: plan,
           areaOf: areaOf,
           has: has,
           pool: areaPool.sublist(areaSpecs.length),
@@ -617,7 +643,7 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         if (!take(laid)) return null;
       case Waterside():
         final laid = layoutWaterside(
-          plan: layout,
+          plan: plan,
           areaOf: areaOf,
           has: has,
           pool: areaPool.sublist(areaSpecs.length),

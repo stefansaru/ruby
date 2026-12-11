@@ -585,7 +585,7 @@ along one side; the Hall (Downstairs) or the Landing (Upstairs) a corridor one s
 touching every room; the rooms rectangles (or an L) on its two sides, the Living Room the
 largest (weight 3), Kitchen, Bedroom and Garage 2, the Bathroom 1, the Garage capped at six
 squares; a door from every room to the hall and one from the house to the garden (GEN-091).
-The same plan serves the cats' Home and Grandma's House. *Why:* the owner, 2026-12-10,
+The same plan serves the cats' Home and Grandma's House, and since the night of 2026-12-11 the Apartment Building (spine Stairwell; Living Room 3, Bedroom and Cellar 2, Laundry 1 capped at four) and the Cat Cafe (spine Hall; Cafe Room 6, Play Room 4, Kitchen, Reading Nook and Nap Room 3), from the audit's sections 17 and 18. *Why:* the owner, 2026-12-10,
 evening: rooms "rectangular, preferably, or L-shaped", "the Hall should connect rooms",
 "the garage is still too big. The bedroom and bathroom could be larger"; ruled "a Hall
 downstairs and a Landing upstairs".
@@ -839,6 +839,8 @@ Title words: Blackboard, Satchel, Ruler, Homework, Bell, Notebook, Chalk, Report
 | flower bed | w | no | 3 round a corner |
 | bookshelf | q | no | 1 |
 | ball basket | s | no | 1 |
+
+**Arrangement (GEN-090, night of 2026-12-11):** a school round its hall: the Hall a corridor touching every room, the Gym the largest room (weight 3), Classroom, Library and Canteen 2, the Yard a band along one side; doors as a tree from the hall, one onto the yard (GEN-091). The Christmas School takes the same plan. *From:* the arrangement audit of 2026-12-10, section 8.
 
 ### Train — grids: Front Cars, Rear Cars
 
@@ -1105,6 +1107,8 @@ Title words: Room Key, Luggage Cart, Suite, Guestbook, Trolley, Towel, Minibar, 
 | lane rope | 2 | no | 3 in a line |
 | reception desk | 3 | no | 2 in a line |
 
+**Arrangement (GEN-090, night of 2026-12-11):** a hotel round its lobby: the Lobby (Ground Floor) a corridor touching every room, the Suite the largest room (weight 5), the Attic and the Bar 4, the Kitchen 3 and capped at six squares; the Garden and the Pool share the band along one side. Upstairs, with no lobby, the rooms stand side by side with doors in a chain. *From:* the audit, section 12.
+
 ### Park — grids: North Park, South Park
 
 Title words: Picnic, Kite, Duck, Bandstand, Ice Cream, Squirrel, Frisbee, Watering Can, Birdbath, Sundial, Carousel, Balloon.
@@ -1239,6 +1243,8 @@ have no title nouns per place: a title names what was lost. Floors of the new ar
 
 The tables below are written from `lib/data/christmas.dart` (the evening of 2026-12-02).
 
+**Arrangement (GEN-090, night of 2026-12-11):** a museum round its hall: the Gallery and the Dino Room large (weight 6), the Gift Shop and the Cafe small (3), the Garden a band along one side. *From:* the audit, section 14.
+
 ### Cabin — grids: Downstairs, Upstairs
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
@@ -1289,6 +1295,8 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | kitchen worktop | j | no | 2 in a line |
 | bookshelf | 8 | no | 1 |
 
+**Arrangement (GEN-090, night of 2026-12-11):** the cabin round its hall: the Parlour the largest room (weight 4), Bedroom and Kitchen 2, the Pantry 1 and capped at four squares; the Porch and the Snowy Yard share the band along one side. *From:* the Christmas audit, section 1.
+
 ### Workshop — grids: Toy Floor, Packing Floor
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
@@ -1334,6 +1342,8 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | service counter | 1 | no | 2 in a line |
 | work table | 3 | no | 2 in a line |
 | drying rack | 4 | no | 2 in a line |
+
+**Arrangement (GEN-090, night of 2026-12-11):** the workshop as rooms side by side with no spine (doors in a chain, GEN-091): the Toy Bench the largest (weight 4), the Wrapping Room 3, the other rooms 2; the Loading Bay a band along one side. *From:* the Christmas audit, section 2.
 
 ### Stable — grids: Stalls, Paddock
 

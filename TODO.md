@@ -620,8 +620,11 @@ pushed, d910731), 320 and 321 (the build installed on the phone, twice asked). L
     extra windows, the tool shed's tools (a drawing to ask), weights for the waterside's
     rooms (the Tool Shed comes out large).
     Night of 2026-12-11: the Greenhouse has twice the windows (GEN-087 amended, `glassRooms`;
-    `output/scratch/more9/`). Left of 331: the other places' concepts (the audit), the shed's
-    tools (a drawing), the waterside weights.
+    `output/scratch/more9/`). The School, Hotel, Museum, Apartment Building, Cat Cafe, Cabin,
+    Workshop and Christmas School took a House plan the same night (`more10/`). Left of 331:
+    the open-air places' concepts (the towns, the farm, the ship, the beach, the parks, the
+    mountain, the lake: new layout kinds, the audit names them), the shed's tools (a drawing),
+    the waterside weights.
 332. [ ] **Objects against the wall, and the wide standing objects (owner, 2026-12-10,
     evening, on `more4/home-23-rect`):** "The placement of rooms in home-23-rect is pretty
     good, however, the sofa is facing the wall, it should ideally be placed on the upper

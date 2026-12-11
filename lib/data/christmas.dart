@@ -186,6 +186,18 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     ],
     <String>[],
     christmas: true,
+    // The cabin round its hall (GEN-090; the Christmas audit, section 1): the
+    // parlour the biggest room, the pantry small.
+    layout: House(
+      spine: 'Hall',
+      weights: <String, int>{
+        'Parlour': 4,
+        'Bedroom': 2,
+        'Kitchen': 2,
+        'Pantry': 1,
+      },
+      caps: <String, int>{'Pantry': 4},
+    ),
   ),
   SettingDef(
     'workshop',
@@ -252,6 +264,19 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     ],
     <String>[],
     christmas: true,
+    // The workshop as rooms side by side, no spine (GEN-090; the Christmas
+    // audit, section 2): the toy bench the biggest.
+    layout: House(
+      spine: '',
+      weights: <String, int>{
+        'Toy Bench': 4,
+        'Wrapping Room': 3,
+        'Paint Room': 2,
+        'Store Room': 2,
+        'Mail Room': 2,
+        'Break Room': 2,
+      },
+    ),
   ),
   SettingDef(
     'stable',
@@ -903,6 +928,16 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     ],
     <String>[],
     christmas: true,
+    // The school round its hall (GEN-090; the Christmas audit, section 12).
+    layout: House(
+      spine: 'Hall',
+      weights: <String, int>{
+        'Gym': 3,
+        'Classroom': 2,
+        'Library': 2,
+        'Canteen': 2,
+      },
+    ),
   ),
 ];
 

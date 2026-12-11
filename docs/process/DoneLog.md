@@ -2409,3 +2409,12 @@ phone; committed and pushed.
   the Greenhouse) has a window for every two pieces of outer wall, six at most (GEN-087
   amended; owner on more4/flowers-3: "the greenhouse should have more windows"); pictures
   `output/scratch/more9/`; every pack made again. CI's test step gets `--timeout 3x`.
+- **Eight more places as a house (331, night of 2026-12-11):** the School, the Hotel, the
+  Museum, the Apartment Building, the Cat Cafe, the Cabin, the Workshop (no spine) and the
+  Christmas School take a House plan with weights from the arrangement audit (GEN-090,
+  GEN-091); pictures `output/scratch/more10/`; every pack made again. Found on the way:
+  a spineless floor laid its rooms as one-square strips (now two strips, GEN-090
+  amended); the plan does not fit a grid under five a side nor, at Christmas, a cast
+  that must stand outdoors deeper than the band (35 Christmas slots made no case):
+  such grids grow free (`fits` in drawScene, GEN-090 amended). `GenConfig.copyWith`
+  takes a layout.
