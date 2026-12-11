@@ -2718,6 +2718,17 @@ phone; committed and pushed.
   grey with a big bar handle; the berry bush drawn again with pointed jagged leaves, many small
   berries and hanging bunches; the candelabra (`candle_2.png` and its three frames) in light
   brass. docs/Art.md 12.71. Review sheets `output/scratch/more34/`.
+- **Art round 4: the audit's redraws, the simpler drawings, the mode doors (owner, 2026-12-11,
+  night, batches 2, 3, 7 and 10; the emulator audit):** the flower bush with five big blooms and
+  leaves between; the standing whiteboard and volleyball net facing the camera; the control
+  console, the standing clothes rack, the roll cage (one cage), the larder shelves (on the 32
+  grid, filling their two squares), the safe, the sunbed and the Vintage crate, trunk, suitcase
+  and serving trolley from ChatGPT sheets reduced to the grid and the palette; the second
+  washstand, the park bench, the long desks, `service_counter_v2`, `display_case_h2` and the
+  train's dining tables by hand, simpler; every hedge's top teal with leaf clumps; the corner
+  bench's standing arm a bench seen from above; three mode doors `ui/door_detective`,
+  `door_cats`, `door_christmas` (192 x 128, not wired in); `ui/stamp_red` and `ui/mark_star`
+  deleted. 0.80 USD of pictures. docs/Art.md 12.72; sheets `output/scratch/more38/`.
 - **More door clues, people behind the counters where staff stand, the deck hatch (owner,
   2026-12-11, evening, TODO.md "The second phone review" and "The audit of every
   drawing"):** where the tier tells of seeing (Expert and Very hard) and the case has a door,

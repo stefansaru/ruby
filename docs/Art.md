@@ -5112,3 +5112,60 @@ new at the board's size and enlarged). Drafts until the owner's verdict.
    middle one higher), all in brass in four steps lit at the top left. The three small flames
    still lean their own ways in each frame; `candle_2.png` is the first frame. It stays inside
    its square: the candle has no rise (docs/ArtStyle.md 9).
+
+### 12.72 Round 4: the audit's redraws, the simpler drawings, the mode doors (2026-12-11, night; owner)
+
+**Asked** (TODO.md, batches 2, 3, 7 and 10 of the owner's answers; the coordinator's emulator
+audit, `output/scratch/more36/`): the flower bush with fewer, bigger blooms and leaves between;
+what the audit of 12.70 found pixel work cannot fix; the crowded drawings simpler; the three mode
+doors (item 206); the unused UI art deleted (item 149); and, from the emulator audit, every
+hedge's top told from the grass and the corner bench's standing arm read as a bench. All are
+**drafts** until the owner's verdict on the phone. Scripts in the worktree's `output/a4/`
+(`cut.py` the reduction, `hand/*.py` one per hand drawing, `install.py`, `review.py`); before |
+after sheets, each drawing at 1x on its squares and at 4x: `output/scratch/more38/` (01 to 12).
+
+**How the AI sheets were made.** Four sheets, each asked of both models on magenta with the farm
+pack as the style picture and the prompt blocks of docs/ArtStyle.md 15.3 (one view, no corner
+view, every edge horizontal or vertical, no shadow): twelve one-square things (4 x 3), six long
+things lying (2 x 3), eight standing (4 x 2), the three doors (1 x 3). **ChatGPT was the better
+for every object sheet** (Gemini drew the cells out of place on the first, a roll cage in
+perspective and a console with curved screens on the others); its transparent dark glow was cut
+at alpha 224. For the doors Gemini drew the magnifier knocker and the cat flap, ChatGPT the snowy
+door. One try a sheet sufficed. Each drawing was reduced by `output/prompts_style/style_tools.py`
+(the mode of each block of palette-snapped colours, the object ramps only, at most 24 colours, the
+ink outline) into a box set by its class (docs/ArtStyle.md 2). **Cost 0.80 USD** (8 pictures; the
+ledger at 19.23 of 30).
+
+| Files | Was | Now | How |
+|---|---|---|---|
+| `objects/flower_bush`, `_2` | seven blooms of 7 x 6 close together | five blooms of 9 x 9 (five round petals lit at the top left, a 2 x 2 yellow heart, a dark-green edge), pointed leaf sprigs showing between them; pink, white | by hand (`flower_bush.py`) |
+| `wide/blackboard_v1`, `_v2` (the whiteboard) | edge-on, a bare pole | **facing the camera** on its two squares: a tall white board in its frame (grey; teal), a red circle, a blue house and a green line in marker, a pen tray, two legs on castor feet | by hand (`standing.py`) |
+| `wide/volleyball_net_v1`, `_v2` | edge-on, a bare pole | **facing the camera** down its three squares: a post at each end on a foot (red; blue), the white tape down the left, the cord down the right, the mesh as open squares the floor shows through, the ball | by hand |
+| `wide/control_console` (h1 copy), `_h1`, `_h2`, `_v1`, `_v2` | a slanted corner view, dark mush | lying: a low desk front and above, three screens, four big buttons, a plain front with vents (light grey; steel blue with green screens); standing: turned, the screens along the LEFT (its back, `drawnBacks`) facing right, a column of buttons, the end panel toward us | AI (ChatGPT) |
+| `wide/clothes_rack_v1`, `_v2` | read as a feather | facing the camera: a chrome frame with two rails, three garments on each | AI |
+| `wide/mail_sacks` (h1 copy), `_h1`, `_h2`, `_v1`, `_v2` (the parcels' roll cage) | two separate cages with a gap | ONE wheeled wire cage with shelves of parcels (silver; yellow) | AI |
+| `wide/larder_shelves` (h1 copy), `_h1`, `_h2`, `_v1`, `_v2` | 80-pixel drawings, one square of shelf in a two-square canvas | on the 32 grid (64 x 42, 32 x 74), filling the length: three shelves of big jars and a cheese lying, five shelves standing (honey pine; dark wood with pale jars and a crock) | AI |
+| `objects/safe`, `_2` | a corner view with a side face | front and above: a round dial, a lever, hinges, feet (steel; navy with a brass dial) | AI |
+| `objects/washstand_2` | a tilted wall basin | the first washstand's pedestal basin glazed cream and stone with a brass tap (the family's one form, docs/ArtStyle.md 8) | by hand (`simplify.py`) |
+| `objects/sunbed`, `_2` | read as a fridge | a lounger running up the square, its back raised at the top, a striped cushion, a white frame (teal; orange) | AI |
+| `wide/park_bench` (h1 copy), `_h1`, `_v1` | a corner view | lying: two back boards on iron posts, the seat's slats, iron arm-ends; standing: the slats down the squares, the back edge-on along the left, the iron ends across | by hand (`park_bench.py`) |
+| `vintage/objects/crate`, `_2`, `trunk`, `_2`, `suitcase`, `_2`, `serving_trolley`, `_2` | corner views | front and above: the crate's slats and brace; the trunk's domed lid, straps, brass corners and lock (brown; green); the suitcase on its edge with handle and clasps (tan; teal); the two-tier trolley with ONE thing on top (a white teapot; a copper kettle) | AI |
+| `wide/long_desk` (h1 copy), `_h1`, `_h2` | a monitor, papers and clutter | the blank desk and its monitor only | by hand |
+| `wide/service_counter_v2` | a cloche hanging over both edges | a small brass service bell, 9 wide, inside the top | by hand |
+| `wide/display_case_h2` | a bowl and a vase, speckled drawer fronts | the vase alone under the glass, three plain drawers | by hand |
+| `objects/dining_table`, `_2`, `vintage/objects/dining_table`, `_2` (the train's) | a lamp that read as a head, a cup, a candle | the blank table with one small cup on its top; the Vintage blanks' leftover speck cleared | by hand |
+| `wide/hedge` (h1 copy), `_h1`, `_h2`, `_v1`, `_v2`, the eight corners | the top the grass's own green (the emulator audit: "an outline with two dark boxes") | one mapping per variant for every piece: the top teal (#23897a; the second #196b5f), the front dark green (#215c2f; #173f2a), still lighter on top than in front; leaf clumps on the top every 16 pixels across, staggered every 8 rows, so neighbouring pieces' clumps line up | by hand (`hedges.py`) |
+| `wide/corner_bench` (ne1 copy), `_ne1`, `_ne2`, `_nw1`, `_nw2` | the standing arm a plain upright plank | the arm as a bench from above: the back edge-on along the outer edge with three rails to the seat, the seat's short boards across it (wood), or a cushion with the lying arm's red stripes (the second); nw the mirror; the se and sw corners (a cushioned seat seen from above already) unchanged | by hand (`corner_bench.py`) |
+| `ui/door_detective`, `ui/door_cats`, `ui/door_christmas` (new, 192 x 128) | (each door built from the kit) | a dark panelled study door with a brass magnifier knocker in green wallpaper and wainscot; a cream cottage door with a hinged cat flap in a brick wall, four paw prints walking to it; a plank door with a holly wreath and a red bow, snow on its lintel and step, in a snowy stone wall under a winter sky; no words, no lost things | AI, reduced to 96 x 64 on the palette (at most 32 colours), the flap and the paws by hand, enlarged twice |
+
+**Deleted (item 149):** `ui/stamp_red.png` and `ui/mark_star.png` (no screen shows them; the
+lock was gone already; `stamp_green` stays, the solved card's stamp). Their rows left
+`sizes.json`.
+
+**Left to the code** (a later screens task): the three doors are under `assets/art/ui/` with
+`sizes.json` rows (`"how": "drawn"`) and are not wired into the home screen. The larder shelves
+are now grid32 files (64 x 42, 32 x 74), laid by `gridRise` like every redrawn drawing.
+
+**Questions for the owner.** The standing larder shelves and clothes rack are drawn facing the
+camera like the whiteboard and the net (the turned view of docs/ArtStyle.md 3 reads as a strip at
+32 pixels): is that the rule for every standing shelf? The hedges' top teal: or a darker green?
