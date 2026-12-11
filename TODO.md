@@ -1175,6 +1175,11 @@ in docs/History.md). Every item named here says what is left.
   the square out, never another person's square; item 133: fix the engine (the liar split
   uses the people placed), the packs unchanged. The split of the work (2026-12-11, night):
   the Mac takes only WP-003 (the iPhone and web builds); art stays on the PC.
+- **Batch 2 (2026-12-11, night, multiple choice):** item 125: keep A to K (names from the first
+  eleven pairs only; the other heads stay unused; closed); items 135 and 190: **refurnish the
+  lessons** to the room and map rules (boards and step texts, `tool/lessons.txt`, every
+  language); item 154: lesson 9 shown at Christmas too; art round 3 (`more34`): the berry
+  bush fine, "but perhaps we can improve the flowers on the flower bushes".
 - **Two computers (owner, 2026-12-11, night, in words):** "I think we could use a protocol to
   combine both computers. You coud provide workpackages in TODO2.md, basically taking from
   todo and putting in todo2, then the remote agent puts from todo2 into done2. They could be
