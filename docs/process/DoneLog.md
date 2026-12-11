@@ -2626,6 +2626,26 @@ phone; committed and pushed.
   screen); the door and window at 21 x 21 (the board's pixel in the view's 0.66 box); the
   waterfall's three frames; the bee's dark stripe. docs/Art.md 12.67, docs/ArtStyle.md 8
   and 18. Review sheets `output/scratch/more24/pr_*.png`.
+- **The second phone review, the board's part (owner, 2026-12-11, evening, TODO.md "The second
+  phone review"):** the water's waves sway left and right as arcs over still streaks, with a lit
+  shore and soft glints (three prototypes researched and made, the second built; Easy 26 and 70);
+  a float's reflection from its water line, darker and longer; the sparrow faces its way; snails
+  on any grass outdoors and on stone or paving after a shower; drawn frames `<name>_f1`... for any
+  object, a flame's at random and unevenly, and a flame's light that flickers gently (the candle's
+  and fountain's frames are the art agent's); the tops at one square on the measured top face of
+  their table, one a square of a straight table (Normal 94's plates no longer under the
+  tabletop); the diving board's foot paved; the plank bridge centred; a gravel path and a forest
+  floor of moss and needles painted by code; the train's sway 0.4 of a pixel over 5 s; a shadow
+  that starts at the foot of what casts it (Easy 80's apple tree) and an L that casts each arm
+  from its own foot (Normal 98's hedge). APP-UX-038 point 7, docs/features/BoardLife.md 10,
+  docs/ArtStyle.md 10.2, 11, 12 and 18. Tests: `test/widgets/board_review2_test.dart`,
+  `board_ground_test.dart`. Pictures and GIFs: `output/scratch/more26/`.
+- **The rulings on the second review's pictures (owner, 2026-12-11, late evening):** waves that
+  live (born small, travel a few pixels one way, shrink and fade, born again elsewhere; no
+  glints), the forest floor two steps lighter, stone paving for path floors in built places
+  (school, Flower Market, Paris, Cairo, Indian Street, London), gravel in nature. BoardLife.md
+  11; GIFs `output/scratch/more33/`. The open door laid at its drawing's width (a whole square
+  for the open door of 32) and the wall left open across its doorway (GEN-097).
 - **Open and closed doors, the door and window cards, the flower bush, counters facing the
   room (owner, 2026-12-11, evening, TODO.md "The second phone review"):** a door is open
   or closed (GEN-097): a closed door stops the view like its wall, an open one and a

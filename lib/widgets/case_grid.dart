@@ -1026,14 +1026,14 @@ class _GridPainter extends CustomPainter {
           ..save()
           ..translate(middle.dx, middle.dy);
         if (a.dx == b.dx) canvas.rotate(1.5707963267948966);
+        // In a box of its width in art pixels over 32 of a square: 0.66
+        // for the 21-pixel door and window, a whole square for the open
+        // door of 32 (owner, 2026-12-11: open at 60 degrees, wider).
+        final side = bar.width <= 32 ? cell * bar.width / 32 : cell * 0.66;
         _image(
           canvas,
           bar,
-          Rect.fromCenter(
-            center: Offset.zero,
-            width: cell * 0.66,
-            height: cell * 0.66,
-          ),
+          Rect.fromCenter(center: Offset.zero, width: side, height: side),
         );
         canvas.restore();
         continue;
@@ -1195,7 +1195,7 @@ class _GridPainter extends CustomPainter {
         }
         final (a, b) = _edge(rect, side);
         final shift = by ?? Offset.zero;
-        canvas.drawLine(a + shift, b + shift, wall);
+        _ground.wallLine(canvas, x.index, side, a + shift, b + shift, wall);
       }
     }
     // The shadows of every standing object, one layer over the floors and

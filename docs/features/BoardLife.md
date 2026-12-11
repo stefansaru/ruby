@@ -110,7 +110,7 @@ Shaped from the drawing, flattened, leaning away from the nearest light of its r
 |---|---|---|
 | bob | every float on water (`floatKinds`) | 1 art pixel up and down, a sine of 2.4 s, its own phase |
 | flicker | fireplace, campfire, candle, lantern, stove, bread oven | its drawn frames `<name>_f1`... at random, 40 to 200 ms each, where they exist; else three states of the flame's own pixels (brass light -> red light -> brass base), 120 to 200 ms each; and its light (APP-UX-037) glides between 0.90 and 1.06 of itself, a new level every 30 to 210 ms (section 10) |
-| waves | every water floor (pond, lake, sea, stream, canal, pool) | section 10: arcs swaying left and right and drifting very slowly over still streaks, a lit shore, soft glints; never a blink (the shimmer of two swapped frames went on 2026-12-11: the owner saw it blink) |
+| waves | every water floor (pond, lake, sea, stream, canal, pool) | section 11: each wave lives: born small and faint, it grows to its 6 to 8 pixels as it travels 3 to 6 pixels one way (left or right, its own), then shrinks and fades at the end of its travel, never turning back; it rests unseen and is born again in another cell, the waves out of step; over still streaks, inside a lit shore; never a blink (the shimmer of two swapped frames went on 2026-12-11: the owner saw it blink) |
 | sway | the cars of a train | section 9: the whole car, at most 0.4 of an art pixel, 5 s, each car a little behind the one before (a pixel over 4 s until the second phone review: "trains should have less bobbing") |
 | glint | every ice square | a 3-pixel white diagonal crosses it once every 6 to 9 s, 400 ms |
 | breath | the lamps' glow (APP-UX-037) | plus or minus 3% over 3 s |
@@ -282,7 +282,8 @@ for frames).
   that breathes over 6 s; in each square now and then (3 to 6 s) a white glint that brightens and
   fades over 1.2 s with its two neighbours at half. Sub-pixel smooth; a wave goes round outside its
   area's box. Still: the waves and rim at rest, no glint. *Why B:* the owner asked for the sway;
-  the shore and the streaks give the water an edge and a depth without moving; the glints are the
+  the shore and the streaks give the water an edge and a depth without moving (the sway and the
+  glints went in section 11, the owner's ruling on these pictures); the glints are the
   calm pond's own motion in every reference, kept rare and faded, never switched.
 - **Reflections on water** ("objects (boat) should have a reflection in the water"): they existed
   but began at the bottom of the float's box, 6 pixels under its hull (the water line of the
@@ -320,7 +321,8 @@ for frames).
   ruled: its foot paved, the board over the water): the end of the board farther from the middle
   of its water gets pool-side paving (slabs of 8 in the taupes, a darker coping where it meets
   the water); no wave, rim or reflection on it (`pavedSquares`, `pavingPixel`).
-- **Floors** ("The path tiles look a bit odd"; "the floor on the Evergreens looks weird"): the
+- **Floors** ("The path tiles look a bit odd"; "the floor on the Evergreens looks weird"; the
+  ground and the paving changed again in section 11): the
   path is painted by code as gravel (rounded pebbles lit on top, shaded at the foot, on a pale
   taupe), the forest floor as moss and needles (`#215c2f` ground, soft dithered patches of
   `#2c7a34`, short slanted needles of brown), one texture across the area like the others.
@@ -336,3 +338,38 @@ for frames).
   foot (the L-shaped hedge's top arm cast from the other arm's foot, a square too low); any other
   long thing whose squares end on different rows casts column by column. The hedge's corner
   drawings themselves are the art agent's.
+
+## 11. The rulings on the second review's pictures (owner, 2026-12-11, late evening)
+
+Pictures and GIFs in `output/scratch/more33/` (`water_pond_easy-026_after.gif`,
+`water_pool_easy-070_after.gif`, each beside its `_before.gif` of section 10; `after/`). Tests:
+`test/widgets/board_review2_test.dart`, `board_ground_test.dart`.
+
+- **Waves that live** ("short waves are okay perhaps but make them appear and dissapear. so they
+  go left and right. when these reach their rightmost point they should dissappear rather than
+  starting to go the other way around left. similar when they go left. they should appear
+  gradually small move and then dissappear. Let's see how this looks"): each wave lives: born small and faint, it grows to its 6 to 8 pixels as it travels 3 to 6 pixels one way (left or right, its own), then shrinks and fades at the end of its travel, never turning back; it rests unseen and is born again in another cell, the waves out of step (`waveAt`,
+  a life of 3 to 5 s, unseen a fifth of its cycle). About two a square; a still board shows each
+  at the middle of its life, at rest. The lit shore and the still streaks stay. **The glints are
+  gone** (the waves carry the motion now; the owner did not ask to keep them). The sway of
+  section 10 went with this.
+- **The forest floor two steps lighter** (so the dark pines stand out): its ground `#2c7a34`, its
+  moss `#56ad3f` with a fleck of `#a3d65e`, the same needles.
+- **Paving in towns** (by multiple choice): a path floor is gravel in nature and on the land, and
+  stone paving in a built place (`pavedPathPlaces`, `pathOf`): slabs of 10 by 8 in courses half
+  a slab apart, two stones by slab, a darker joint. Paved: the school (Yard), the Flower Market
+  (Canal Side), Paris (Kiosk Corner), the Cairo Bazaar (Old Gate), the Indian Street (Tea Stall),
+  London (Bus Stop), and their copies in another period. Gravel: the park and the forest (Path),
+  the farm and the cats' farm (Yard), the camp (Fire Ring), the music festival (Food Court, Ticket
+  Gate), the desert oasis (Well Yard), the jungle (Riverbank).
+- **The tops**: one a square of a straight table, as section 10 built them (kept).
+- **The open door** (GEN-097; owner, 2026-12-11: the open door wider, at 60 degrees): a door or
+  window drawing is laid in a box of its width over 32 of a square (0.66 for the 21-pixel door
+  and window, a whole square for the open door's 32 by 32, its wall between rows 15 and 16),
+  centred on its wall's middle, turned a quarter on a wall that runs down; where an open door's
+  drawing is drawn, the wall is not drawn across its doorway (the closed door's width, 21 of 32,
+  left open), so the gap shows (`BoardGround.doorways`, `wallLine`). Tried with a temporary copy
+  of the art branch's drawing (`more33/doors_with_temporary_open_door/`), not committed.
+- **Drawn frames tried again**: the temporary candle frames of section 10 never reached the
+  board (the test's asset bundle is made again only when `pubspec.yaml` changes); tried again
+  with it touched (`more33/candle_easy-108_with_temporary_frames.gif`).

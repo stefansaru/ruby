@@ -37,8 +37,10 @@ whole account in [features/BoardLife.md](../../../features/BoardLife.md)):
    (`BoardLife.allowed`, turned on by the app's `main` only).
 7. **The second phone review** (owner, 2026-12-11, evening; TODO.md "The second phone review";
    features/BoardLife.md section 10): the water's waves sway left and right ("perhaps the wave
-   should move slightly left and right, please research better water effects"), arcs over still
-   streaks, with a lit shore and soft glints, never a blink; a float's reflection starts at its
+   should move slightly left and right, please research better water effects"; on the pictures,
+   "make them appear and dissapear"): each wave is born small, travels a few pixels one way and
+   shrinks and fades out, never turning back, then is born again elsewhere; over still streaks,
+   with a lit shore, never a blink, no glints; a float's reflection starts at its
    water line, darker, 0.45 over 16 ("objects (boat) should have a reflection in the water"); a
    bird faces the way it flies ("bird should not fly backwards"); a snail anywhere on the grass
    outdoors and, after a shower, on stone, concrete or paving outdoors; a drawing's frames
@@ -48,7 +50,8 @@ whole account in [features/BoardLife.md](../../../features/BoardLife.md)):
    pixel, one a square of a straight table ("the same pixel size as the rest of the drawing";
    "under the table"); a diving board's foot square paved ("no ground underneath"); the plank
    bridge centred ("off-center"); a gravel path and a forest floor of moss and needles painted by
-   code ("The path tiles look a bit odd"; "the floor on the Evergreens looks weird"); a train's
+   code ("The path tiles look a bit odd"; "the floor on the Evergreens looks weird"), the forest
+   floor two steps lighter and a path paved in built places ("Paving in towns"); a train's
    cars sway 0.4 of a pixel over 5 s ("trains should have less bobbing"); a shadow starts at the
    foot of what casts it, the push growing with the height ("It should start from the tree
    trunk"), and a cornered thing casts each arm from its own foot ("the shadow of the hedge looks

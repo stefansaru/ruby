@@ -129,37 +129,28 @@ solution A=1:1:1 B=1:2:3 C=1:3:2 D=1:4:4
 ''';
 
 void main() {
-  test('APP-UX-038 the waves on the water never blink: each drifts a little '
-      'from one moment to the next, none appears or vanishes in the open '
-      'water, and a still board shows them at rest', () {
+  test('APP-UX-038 the waves on the water never blink: from one moment to '
+      'the next each moves, grows or fades a little, and a still board shows '
+      'them at rest', () {
     const area = FloorArea(0, 32, 96, 64, 12345);
-    final first = wavesOf(area, 6, 0);
-    expect(first, hasLength(12));
-    expect(wavesOf(area, 6, null), first, reason: 'at rest: as at 0 s');
+    expect(wavesOf(area, 6, null), wavesOf(area, 6, null));
+    expect(wavesOf(area, 6, null), hasLength(waveCount(6)));
     const dt = 0.04;
     var moved = false;
-    for (var t = 0.0; t < 120; t += dt) {
-      final now = wavesOf(area, 6, t);
-      final next = wavesOf(area, 6, t + dt);
-      expect(next, hasLength(now.length));
-      for (var i = 0; i < now.length; i++) {
-        final a = now[i];
-        final b = next[i];
-        expect(b.y - a.y, inInclusiveRange(-0.05, 0.05), reason: 'rise $t');
-        final dx = b.x - a.x;
-        if (dx.abs() < 1) {
-          // Drifting and swaying (since the second phone review of
-          // 2026-12-11), slowly: a small part of a pixel a frame.
-          expect(dx.abs(), lessThan(0.2));
-          if (dx != 0) moved = true;
-        } else {
-          // Round again: from outside the box on one side to outside it
-          // on the other, never seen to jump.
-          bool outside(Wave w) =>
-              w.x >= area.left + area.width || w.x + w.length <= area.left;
-          expect(outside(a), isTrue);
-          expect(outside(b), isTrue);
+    for (var t = 0.0; t < 60; t += dt) {
+      for (var i = 0; i < waveCount(6); i++) {
+        final a = waveAt(area, 6, i, t);
+        final b = waveAt(area, 6, i, t + dt);
+        if (a == null || b == null) {
+          // Born or gone: only ever small and faint.
+          final w = a ?? b;
+          if (w != null) expect(w.alpha, lessThan(0.25));
+          continue;
         }
+        expect((b.alpha - a.alpha).abs(), lessThan(0.12));
+        expect((b.x - a.x).abs(), lessThan(0.3));
+        expect((b.y - a.y).abs(), lessThan(0.05));
+        if (b.x != a.x) moved = true;
       }
     }
     expect(moved, isTrue);
@@ -180,7 +171,7 @@ void main() {
     List<Rect> crests(List<(Symbol, List<dynamic>)> calls) => <Rect>[
       for (final (method, args) in calls)
         if (method == #drawRect &&
-            (args[1] as Paint).color.toARGB32() == 0xFFAEE6F5)
+            (args[1] as Paint).color.toARGB32() & 0xFFFFFF == 0xAEE6F5)
           args.first as Rect,
     ];
     await _pump(tester, s, life: ValueNotifier<double>(3));
@@ -188,16 +179,10 @@ void main() {
     await _pump(tester, s, life: ValueNotifier<double>(3.1));
     final later = crests(_calls(tester));
     final before = crests(at3);
-    // Two waves a square of water.
-    expect(before, hasLength(12));
-    expect(later, hasLength(12));
-    var moved = 0;
-    final p = GridGeometry(c.grids.first, _box, numbers: false).cell / gridArt;
-    for (var i = 0; i < before.length; i++) {
-      final d = later[i].left - before[i].left;
-      if (d.abs() > 1e-9 && d.abs() < p) moved++;
-    }
-    expect(moved, greaterThan(6));
+    // Up to two waves a square of water, some resting unseen.
+    expect(before.length, inInclusiveRange(4, 12));
+    expect(later.length, inInclusiveRange(4, 12));
+    expect(later, isNot(before), reason: 'they move');
     // The water's drawing is never laid: its floor is painted.
     expect(_drawnAt(at3, images['floors/water']!), isEmpty);
   });

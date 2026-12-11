@@ -8,6 +8,7 @@ library;
 import 'package:flutter/painting.dart';
 
 import '../data/christmas.dart' show floorOf;
+import '../data/periods.dart' show periodOf;
 import '../engine/model.dart';
 import '../theme/palette.dart' show areaColor;
 import 'art.dart';
@@ -106,6 +107,50 @@ class BoardGround {
         x.index,
   }, paved);
 
+  /// The walls with an open door drawn open in them (GEN-097, its drawing
+  /// `objects/door_open` there), as (square, side) from both squares the
+  /// wall parts: the wall is not drawn across the doorway, so the gap
+  /// shows (owner, 2026-12-11, the open door at 60 degrees).
+  late final Set<(int, Side)> doorways = () {
+    final out = <(int, Side)>{};
+    if (art?.object('door open', 0, periodOf(c.setting)) == null) return out;
+    for (final o in c.openings) {
+      if (!o.isDoor || o.closed || c.cells[o.cell].grid != gridIndex) continue;
+      out.add((o.cell, o.side));
+      final n = c.neighbor(o.cell, o.side);
+      if (n >= 0) out.add((n, Side.values[(o.side.index + 2) % 4]));
+    }
+    return out;
+  }();
+
+  /// How wide a doorway is, as a share of its wall: the closed door's
+  /// drawing's width (21 of 32 pixels).
+  static const double doorwayShare = 21 / 32;
+
+  /// The wall on [side] of square [index] from [a] to [b] with [wall]: in
+  /// two pieces where an open door stands in it ([doorways]), the
+  /// doorway's middle [doorwayShare] of the square left open (the
+  /// stroke's square caps allowed for), else whole.
+  void wallLine(
+    Canvas canvas,
+    int index,
+    Side side,
+    Offset a,
+    Offset b,
+    Paint wall,
+  ) {
+    if (!doorways.contains((index, side))) {
+      canvas.drawLine(a, b, wall);
+      return;
+    }
+    final cap = wall.strokeWidth / 2 / (b - a).distance;
+    final cut = (1 - doorwayShare) / 2 - cap;
+    if (cut <= 0) return;
+    canvas
+      ..drawLine(a, Offset.lerp(a, b, cut)!, wall)
+      ..drawLine(Offset.lerp(a, b, 1 - cut)!, b, wall);
+  }
+
   /// The cars of a train on this grid (`trainCars`): they sway; and the
   /// squares that never do, as one path.
   late final Set<int> cars = trainCars(c, gridIndex).keys.toSet();
@@ -190,8 +235,9 @@ class BoardGround {
     });
   }
 
-  /// The water at [t] (at rest when still): its shore, its swaying waves
-  /// and its glints (`paintWaves`); only with the art loaded.
+  /// The water at [t] (at rest when still): its shore and its waves, each
+  /// born, travelling one way and fading (`paintWaves`); only with the art
+  /// loaded.
   void paintWater(Canvas canvas, Rect board, double? t) {
     if (art == null) return;
     paintWaves(
@@ -202,7 +248,6 @@ class BoardGround {
       board.topLeft,
       g.cell / gridArt,
       shore: shore,
-      squares: wet,
     );
   }
 

@@ -11,6 +11,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/model.dart' show CaseDef;
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/main.dart';
@@ -43,7 +44,14 @@ void main() {
     final notes = StringBuffer();
     for (final w in want) {
       final [tier, n] = w.split(':');
-      final c = parseCase(casePacks[tier]![int.parse(n) - 1]);
+      // `id:<case id>` names a case by its id, in any pack.
+      final c = tier == 'id'
+          ? <CaseDef>[
+              for (final pack in casePacks.values)
+                for (final text in pack)
+                  if (text.contains('case $n\n')) parseCase(text),
+            ].first
+          : parseCase(casePacks[tier]![int.parse(n) - 1]);
       notes.writeln('== $tier ${n.padLeft(3, '0')} ${c.id} ${c.setting}');
       for (var g = 0; g < c.grids.length; g++) {
         notes.writeln('grid $g ${c.grids[g].name}');

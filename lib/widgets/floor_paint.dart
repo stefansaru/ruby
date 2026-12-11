@@ -25,7 +25,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter/painting.dart';
 
-import '../data/christmas.dart' show floorOf;
+import '../data/christmas.dart' show baseOf, floorOf;
 import '../engine/model.dart';
 import '../engine/objects.dart';
 import 'board_life.dart' show gridArt, mix, stableHash, unitOf;
@@ -211,6 +211,8 @@ int floorPixel(String floor, int x, int y, FloorArea area) {
       return _water(lx, ly, s);
     case 'path':
       return _gravel(lx, ly, s);
+    case pavedPath:
+      return _paving(lx, ly, s);
     case 'forest':
       return _forest(lx, ly, s);
   }
@@ -282,13 +284,61 @@ int _gravel(int lx, int ly, int s) {
   return FloorInk.taupe2;
 }
 
-/// A forest floor: the darkest leaf green but one for its ground, soft
-/// patches of moss a step lighter (blobs from a coarse hash, eased and
-/// dithered at their edge, so they have no square corners), and fallen
+/// What a path floor is painted as in a built place ([pavedPathPlaces]):
+/// stone paving, not gravel.
+const String pavedPath = 'path_paved';
+
+/// The places whose path floor is paved, not gravel (owner, 2026-12-11, on
+/// the second review's pictures, by multiple choice: "Paving in towns"):
+/// the built places among those with a path floor (the school's Yard, the
+/// Flower Market's Canal Side, Paris's Kiosk Corner, the Cairo Bazaar's Old
+/// Gate, the Indian Street's Tea Stall, London's Bus Stop), and their
+/// copies in another period. Gravel stays in nature and on the land: the
+/// park, the forest, the farm (both), the camp, the music festival's field,
+/// the desert oasis, the jungle.
+const Set<String> pavedPathPlaces = <String>{
+  'school',
+  'flowers',
+  'paris',
+  'cairo',
+  'india',
+  'london',
+};
+
+/// The floor a path area of the place [setting] is painted as: [pavedPath]
+/// in a built place ([pavedPathPlaces], or a copy of one), else 'path'.
+String pathOf(String? setting) =>
+    pavedPathPlaces.contains(setting) ||
+        pavedPathPlaces.contains(baseOf(setting ?? ''))
+    ? pavedPath
+    : 'path';
+
+/// Stone paving for a path in a built place: slabs of 10 by 8 laid in
+/// courses, each course half a slab on from the last, a joint of the
+/// darker taupe, two greys of stone by slab and a pore here and there
+/// (owner, 2026-12-11: "Paving in towns").
+int _paving(int lx, int ly, int s) {
+  final course = (ly + 4) ~/ 8;
+  final ty = (ly + 4) % 8;
+  final at = lx + 5 + (course.isOdd ? 5 : 0);
+  final tx = at % 10;
+  if (ty == 7 || tx == 9) return FloorInk.taupe1;
+  if (_h(s, lx, ly, 48) % 1000 < 15) return FloorInk.taupe1;
+  if (ty == 0 && tx < 8) return FloorInk.taupe3;
+  return _h(s, at ~/ 10, course, 49) % 3 == 0
+      ? FloorInk.grey2
+      : FloorInk.taupe2;
+}
+
+/// A forest floor: the middle leaf green (`#2c7a34`) for its ground, soft
+/// patches of moss in the grass's green (blobs from a coarse hash, eased
+/// and dithered at their edge, so they have no square corners), and fallen
 /// needles, short slanted strokes of brown, in about one cell of 8 in
-/// three (owner, the second phone review of 2026-12-11: "the
-/// floor on the Evergreens looks weird, it can be improved"; it was a
-/// camouflage of blotches).
+/// three (owner, the second phone review of 2026-12-11: "the floor on the
+/// Evergreens looks weird, it can be improved"; it was a camouflage of
+/// blotches). Two steps lighter than first painted (`#215c2f` ground,
+/// `#2c7a34` moss), on the owner's ruling of the same evening, so that the
+/// dark pines stand out on it.
 int _forest(int lx, int ly, int s) {
   final h = _h(s, lx ~/ 8, ly ~/ 8, 43);
   if (h % 3 == 0) {
@@ -315,9 +365,9 @@ int _forest(int lx, int ly, int s) {
   final bottom = at(i, j + 1) + (at(i + 1, j + 1) - at(i, j + 1)) * fx;
   final moss = top + (bottom - top) * fy;
   if (moss > 0.64 || (moss > 0.58 && (lx + ly).isEven)) {
-    return _h(s, lx, ly, 45) % 1000 < 30 ? FloorInk.green3 : FloorInk.green2;
+    return _h(s, lx, ly, 45) % 1000 < 30 ? FloorInk.green4 : FloorInk.green3;
   }
-  return _h(s, lx, ly, 46) % 1000 < 20 ? FloorInk.green2 : FloorInk.green1;
+  return _h(s, lx, ly, 46) % 1000 < 20 ? FloorInk.green3 : FloorInk.green2;
 }
 
 /// The pool-side paving under the foot of a diving board (owner, the
@@ -690,8 +740,9 @@ class PaintedFloors {
     var any = false;
     for (final x in c.cells) {
       if (x.grid != gridIndex) continue;
-      final floor = floorOf(c.areas[x.area].name, c.setting);
-      if (floor == null || !codeFloors.contains(floor)) continue;
+      final named = floorOf(c.areas[x.area].name, c.setting);
+      if (named == null || !codeFloors.contains(named)) continue;
+      final floor = named == 'path' ? pathOf(c.setting) : named;
       any = true;
       final area = areas[x.area]!;
       // A paved square: its sides that meet the water.
@@ -769,97 +820,98 @@ class PaintedFloors {
 }
 
 /// One wave on the water at a moment: where its crest starts, in art
-/// pixels of the grid (fractional: it moves smoothly), and how long it
-/// is.
-typedef Wave = ({double x, double y, int length});
+/// pixels of the grid (fractional: it moves smoothly), how long it is
+/// (fractional: it grows and shrinks) and how strongly it shows (0 to 1).
+typedef Wave = ({double x, double y, double length, double alpha});
 
-/// How fast the waves drift, in art pixels a second: the slowest and the
-/// fastest (a square crossed in 2 to 3 minutes: calm water; 32 to 64 s
-/// until the second phone review of 2026-12-11, when the sway took the
-/// motion's lead).
-const double waveSlowest = 0.2;
-const double waveFastest = 0.3;
+/// How long one wave lives, the slowest and the quickest, in seconds; it
+/// then rests a little and is born again elsewhere.
+const double waveLifeShortest = 3.0;
+const double waveLifeLongest = 5.0;
 
-/// How far a wave sways left and right of its drifting place, in art
-/// pixels: 1 to [swayMost], on a sine of 3.5 to 6 s of its own (owner, the
-/// second phone review of 2026-12-11: "perhaps the wave should move
-/// slightly left and right").
-const double swayMost = 1.8;
+/// The share of its cycle a wave is seen: the rest it rests unseen, so the
+/// water always has a few waves at different stages.
+const double waveShown = 0.8;
 
-/// The waves on the water area [area] at [t] seconds (null: the board is
-/// still; the waves lie where they are at 0): about two a square, spread
-/// over the area (each in its own cell of 16 by 16), each an arc of 6 to
-/// 8 pixels, swaying left and right by 1 to [swayMost] pixels on a slow
-/// sine of its own, drifting right very slowly, and rising and falling
-/// half a pixel (owner, 2026-12-11: "calm waves motion", never a blink;
-/// the second phone review of that day: "perhaps the wave should move
-/// slightly left and right, please research better water effects"). A
-/// wave leaves the area's box on the right and comes back on the left,
-/// outside the box, so none appears or vanishes in the open water.
-List<Wave> wavesOf(FloorArea area, int squares, double? t) {
-  final time = t ?? 0;
-  final n = math.max(1, squares * 2);
+/// How far a wave travels in its life, the least and the most, in art
+/// pixels: a few (owner, 2026-12-11, on the second review's pictures: "so
+/// they go left and right").
+const double waveTravelLeast = 3.0;
+const double waveTravelMost = 6.0;
+
+/// The waves on the water area [area] at [t] seconds (owner, 2026-12-11,
+/// on the pictures of the second phone review: "short waves are okay
+/// perhaps but make them appear and dissapear. so they go left and right.
+/// when these reach their rightmost point they should dissappear rather
+/// than starting to go the other way around left. similar when they go
+/// left. they should appear gradually small move and then dissappear"):
+/// about two a square, each with a life of its own. It is born small (a
+/// pixel long, faint), grows to its full 6 to 8 pixels as it travels 3 to
+/// 6 pixels one way (left or right, its own for that life), and shrinks
+/// and fades out at the end of its travel; it never turns back. It then
+/// rests unseen and is born again in another cell of 16 by 16 of the area,
+/// going its own way; the waves' lives are staggered, so the water always
+/// shows a few at different stages. A wave also rises and falls half a
+/// pixel. Still ([t] null): each at the middle of its first life, at rest.
+/// Waves wholly unseen at [t] are left out.
+List<Wave> wavesOf(FloorArea area, int squares, double? t) => <Wave>[
+  for (var i = 0; i < waveCount(squares); i++)
+    if (waveAt(area, squares, i, t) case final Wave w) w,
+];
+
+/// How many waves an area of [squares] water squares has: two a square.
+int waveCount(int squares) => math.max(1, squares * 2);
+
+/// Wave [i] of [wavesOf] at [t], or null while it rests unseen.
+Wave? waveAt(FloorArea area, int squares, int i, double? t) {
+  final n = waveCount(squares);
   final across = math.max(1, area.width ~/ 16);
   final down = math.max(1, area.height ~/ 16);
   final cells = across * down;
-  return <Wave>[
-    for (var i = 0; i < n; i++)
-      () {
-        final length = 6 + _h(area.seed, i, 30) % 3;
-        final span = area.width + length + 2;
-        final speed =
-            waveSlowest +
-            (waveFastest - waveSlowest) * unitOf(_h(area.seed, i, 31));
-        // Its cell: the cells dealt out evenly, so no two waves bunch.
-        final cell = (i * cells) ~/ n + _h(area.seed, i, 36) % 2;
-        final cx = (cell % cells) % across;
-        final cy = (cell % cells) ~/ across;
-        final start = cx * 16 + 1 + unitOf(_h(area.seed, i, 32)) * 6;
-        final phase = unitOf(_h(area.seed, i, 34)) * 2 * math.pi;
-        final swing = 1 + (swayMost - 1) * unitOf(_h(area.seed, i, 37));
-        final beat = 3.5 + 2.5 * unitOf(_h(area.seed, i, 38));
-        final sway = swing * math.sin(2 * math.pi * time / beat + phase);
-        final x =
-            (start + length + 1 + speed * time + sway) % span - length - 1;
-        final row = cy * 16 + 3 + _h(area.seed, i, 33) % 10;
-        final period = 4 + 2 * unitOf(_h(area.seed, i, 35));
-        final y =
-            math.min(row, area.height - 3) +
-            0.5 * math.sin(2 * math.pi * time / period + phase);
-        return (x: area.left + x, y: area.top + y, length: length);
-      }(),
-  ];
-}
-
-/// The glints on a water area at [t]: in each square of it now and then
-/// (a cycle of 3 to 6 s), a white pixel that brightens and fades over 1.2
-/// s at a place of that cycle's own, with its two neighbours at half (the
-/// sparkle the sun makes on calm water, the main motion of a still pond in
-/// pixel art; never a blink: it rises and falls smoothly). As (x, y,
-/// strength 0 to 1), in art pixels of the grid; none when still.
-List<(double, double, double)> glintsOf(
-  Iterable<(int, int)> squares,
-  int seed,
-  double? t,
-) {
-  if (t == null) return const <(double, double, double)>[];
-  final out = <(double, double, double)>[];
-  for (final (row, col) in squares) {
-    final h = _h(seed, row, col, 50);
-    final cycle = 3 + 3 * unitOf(h);
-    final shifted = t + unitOf(_h(seed, row, col, 51)) * cycle;
-    final local = shifted % cycle;
-    if (local >= 1.2) continue;
-    final n = (shifted / cycle).floor();
-    final x = 4 + _h(seed, row * 64 + col, n, 52) % 24;
-    final y = 4 + _h(seed, row * 64 + col, n, 53) % 24;
-    out.add((
-      col * gridArt + x.toDouble(),
-      row * gridArt + y.toDouble(),
-      math.sin(math.pi * local / 1.2),
-    ));
+  final cycle =
+      (waveLifeShortest +
+          (waveLifeLongest - waveLifeShortest) * unitOf(_h(area.seed, i, 30))) /
+      waveShown;
+  final double v;
+  final int life;
+  if (t == null) {
+    v = 0.5;
+    life = 0;
+  } else {
+    final shifted = t + unitOf(_h(area.seed, i, 31)) * cycle;
+    life = (shifted / cycle).floor();
+    final u = shifted / cycle - life;
+    if (u >= waveShown) return null;
+    v = u / waveShown;
   }
-  return out;
+  // Where this life is: the cells dealt out evenly among the waves, each
+  // life moving on by a step of its own.
+  final h = _h(area.seed, i, life, 32);
+  final cell = ((i * cells) ~/ n + life * (1 + h % 3)) % cells;
+  final cx = cell % across;
+  final cy = cell ~/ across;
+  final full = 6.0 + h % 3;
+  final travel =
+      waveTravelLeast +
+      (waveTravelMost - waveTravelLeast) * unitOf(_h(area.seed, i, life, 33));
+  final way = (h >> 8).isEven ? 1.0 : -1.0;
+  // Its size: from nothing to full and back, smoothly.
+  final grow = math.sin(math.pi * v);
+  final length = 1 + (full - 1) * grow;
+  final middle = cx * 16 + 8 + (unitOf(_h(area.seed, i, life, 34)) - 0.5) * 4;
+  final centre = middle + way * travel * (v - 0.5);
+  final row = math.min(
+    cy * 16 + 3 + _h(area.seed, i, life, 35) % 10,
+    area.height - 3,
+  );
+  final phase = unitOf(_h(area.seed, i, 36)) * 2 * math.pi;
+  final rise = 0.5 * math.sin(2 * math.pi * (t ?? 0) / 5 + phase);
+  return (
+    x: area.left + centre - length / 2,
+    y: area.top + row + rise,
+    length: length,
+    alpha: math.min(1.0, grow * 2),
+  );
 }
 
 /// The shore of the water: for each water square, its sides that meet
@@ -869,13 +921,13 @@ List<(double, double, double)> glintsOf(
 /// per grid.
 typedef Shore = ({List<Rect> rim, List<Rect> inner});
 
-/// The water of a grid at [t] (docs/features/BoardLife.md 10; the second
-/// phone review of 2026-12-11): its shore's rim, lit and still, with a
-/// broken line inside it that breathes over 6 s; its waves, each an arc
-/// (a light crest whose ends dip a pixel, a darker line under its
-/// middle), swaying; and its glints. On the board's art pixel, each area
-/// clipped to its path ([areaPaths]). [origin] is the top left of the
-/// grid's squares on the canvas and [p] the size of an art pixel.
+/// The water of a grid at [t] (docs/features/BoardLife.md 10 and 11): its
+/// shore's rim, lit and still, with a broken line inside it that breathes
+/// over 6 s; its waves ([wavesOf]), each an arc (a light crest whose ends
+/// dip a pixel, a darker line under its middle) as long and as strong as
+/// its life says. On the board's art pixel, each area clipped to its path
+/// ([areaPaths]). [origin] is the top left of the grid's squares on the
+/// canvas and [p] the size of an art pixel.
 void paintWaves(
   Canvas canvas,
   double? t,
@@ -884,7 +936,6 @@ void paintWaves(
   Offset origin,
   double p, {
   Shore? shore,
-  Map<int, List<(int, int)>> squares = const <int, List<(int, int)>>{},
 }) {
   if (water.isEmpty) return;
   Rect onBoard(Rect r) => Rect.fromLTWH(
@@ -893,9 +944,6 @@ void paintWaves(
     r.width * p,
     r.height * p,
   );
-  final crest = Paint()..color = const Color(0xFF000000 | FloorInk.water3);
-  final end = Paint()..color = const Color(0xFF86CDEA);
-  final trough = Paint()..color = const Color(0xFF2E7DB0);
   if (shore != null) {
     final rim = Paint()..color = const Color(0xFF000000 | waterMid);
     for (final r in shore.rim) {
@@ -919,32 +967,26 @@ void paintWaves(
       final left = origin.dx + w.x * p;
       final top = origin.dy + w.y * p;
       final l = w.length;
+      final crest = Paint()
+        ..color = const Color(0xFF000000 | FloorInk.water3)
+            .withValues(alpha: w.alpha);
+      if (l < 3) {
+        // Newly born or nearly gone: a short crest only.
+        canvas.drawRect(Rect.fromLTWH(left, top, l * p, p), crest);
+        continue;
+      }
+      final end = Paint()
+        ..color = const Color(0xFF86CDEA).withValues(alpha: w.alpha);
       canvas
         ..drawRect(Rect.fromLTWH(left, top + p, p, p), end)
         ..drawRect(Rect.fromLTWH(left + p, top, (l - 2) * p, p), crest)
-        ..drawRect(Rect.fromLTWH(left + (l - 1) * p, top + p, p, p), end)
-        ..drawRect(
+        ..drawRect(Rect.fromLTWH(left + (l - 1) * p, top + p, p, p), end);
+      if (l >= 5) {
+        canvas.drawRect(
           Rect.fromLTWH(left + 2 * p, top + p, (l - 4) * p, p),
-          trough,
+          Paint()..color = const Color(0xFF2E7DB0).withValues(alpha: w.alpha),
         );
-    }
-    for (final (x, y, a) in glintsOf(
-      squares[area] ?? const <(int, int)>[],
-      box.seed,
-      t,
-    )) {
-      final at = Offset(origin.dx + x * p, origin.dy + y * p);
-      canvas
-        ..drawRect(
-          Rect.fromLTWH(at.dx - p, at.dy, 3 * p, p),
-          Paint()
-            ..color = const Color(0xFF000000 | FloorInk.water3)
-                .withValues(alpha: 0.5 * a),
-        )
-        ..drawRect(
-          Rect.fromLTWH(at.dx, at.dy, p, p),
-          Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: a),
-        );
+      }
     }
     canvas.restore();
   }

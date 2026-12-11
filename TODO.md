@@ -1017,6 +1017,19 @@ in docs/History.md). Every item named here says what is left.
     closed doors** as a rule: a closed door stops the view like a wall, an open one (drawn
     open at about 45 degrees) lets it through; windows always let it through. Engine,
     solver, wording, glossary, books and every pack.
+  - **Done 2026-12-11 (the board's part):** the water (swaying arcs, still streaks, a lit
+    shore, soft glints; prototypes in `output/scratch/more26/water_prototypes/`), the floats'
+    reflections, the bird's way, the snails on grass and after rain, drawn frames for any
+    object (a flame's at random) and a flame's flickering light, the tops at one square on
+    their table's measured top face, the diving board's paved foot, the plank bridge centred,
+    the gravel path and the forest floor, the train's smaller sway, the shadows from the foot
+    (the apple tree) and each arm of an L from its own (the hedge). Waiting: the art agent's
+    `candle_f1..f3`, `fountain_f1..f3`, the tops redrawn at their real size, the hedge's corner
+    pieces; the owner's look on the phone. docs/features/BoardLife.md 10.
+  - **Done 2026-12-11 (the rulings on those pictures):** waves born small that travel one
+    way and fade, no glints; the forest floor two steps lighter; paving for path floors in
+    built places, gravel in nature; the tops one a square, kept. BoardLife.md 11, pictures
+    `output/scratch/more33/`.
   - **Done 2026-12-11** (worktree branch `worktree-agent-a9853c7f2e0383950`,
     docs/process/DoneLog.md; every pack made again): **open and closed doors** (GEN-097: a
     closed door stops the view like its wall, an open one and a window let it through, "in
