@@ -613,8 +613,14 @@ The rows are those the looks already assume (`overlays/`, laid over the whole he
 - **Status (2026-12-11, night):** a first redraw by rule from the old drawings was rejected
   by the validator (faces, lost collars, lopsided glasses, scarves without a knot); the
   owner: "I think 29 pix, but might need to regenerate all of them using chatgpt and
-  gemini". The heads are being drawn again from AI sheets to this section (docs/Art.md
-  12.70); none of the 29-pixel heads is in `assets/art` yet.
+  gemini". All 52 people's heads and their blinks, the Christmas cast and the looks are now
+  in `assets/art` at 29 x 29, drawn from AI sheets and touched up to this section (docs/Art.md
+  12.70, v2 and v3). They are drafts until the owner's verdict; the cats keep their
+  80-pixel looks (`overlays/cats/`).
+- **Skin comes from the skin ramps of the person's own tone** (skin, skin_warm, skin_deep),
+  never from the wood, brick or pine ramps. *Why:* the validator found faces turned orange
+  or yellow by the reduction (2026-12-11); a yellow skin on an East Asian character is a
+  stereotype the game must not ship, and the owner asked for proper dark skin.
 
 ## 14. Periods and era looks
 

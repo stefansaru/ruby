@@ -81,6 +81,8 @@ flutter:
     - assets/art/cats_heads/
     - assets/art/christmas_heads/
     - assets/art/overlays/
+    # The cats keep the 80-pixel looks (2026-12-11, docs/Art.md 12.68).
+    - assets/art/overlays/cats/
     - assets/art/life/
     # The licences of the four fonts below, shown on the Licences page.
     - assets/licenses/

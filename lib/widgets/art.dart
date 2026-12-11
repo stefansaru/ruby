@@ -735,6 +735,7 @@ class Art {
         looks: looks(
           person,
           except: mode == Mode.christmas ? drawnInto(person.name) : null,
+          cat: mode == Mode.cat,
         ),
       );
     }
@@ -756,7 +757,11 @@ class Art {
         ),
         silent: person.isSilent,
         // The figures have their hat and glasses drawn in, and no scarf.
-        looks: looks(person, except: const <String>{'hat', 'glasses'}),
+        looks: looks(
+          person,
+          except: const <String>{'hat', 'glasses'},
+          cat: true,
+        ),
       );
     }
     return null;
@@ -768,18 +773,30 @@ class Art {
   /// the person's letter among the drawings that exist, purely for
   /// variety: a hat is a hat. Without any drawing the game draws a plain
   /// stand-in itself.
-  List<PieceLook> looks(Person person, {Set<String>? except}) => <PieceLook>[
+  ///
+  /// A cat ([cat]) wears the looks of `overlays/cats/` where there are any:
+  /// the people's looks are drawn on the 29-pixel head template since
+  /// 2026-12-11 (docs/ArtStyle.md 13.1), the cats' heads are still 80
+  /// pixels, and one piece must not show two pixel sizes (owner,
+  /// 2026-12-11: "Some items are too pixelated ... while others have
+  /// higher resolution"). The cats keep the 80-pixel looks they had.
+  List<PieceLook> looks(
+    Person person, {
+    Set<String>? except,
+    bool cat = false,
+  }) => <PieceLook>[
     for (final String look in person.traits)
       if (except == null || !except.contains(look))
-        PieceLook(look, _overlay(look, person.id)),
+        PieceLook(look, _overlay(look, person.id, cat: cat)),
   ];
 
   /// The drawings of each look that exist, in the order of their numbers.
   /// The numbers need not run on: `hat_01`, `hat_02`, `hat_04` is a
   /// series of three (2026-12-01: a sheet came back with gaps, and the
-  /// series used to end at the first number missing).
+  /// series used to end at the first number missing). The cats' own looks
+  /// (`overlays/cats/hat_01`) are the series `cats/hat`.
   late final Map<String, List<ui.Image>> _series = () {
-    final numbered = RegExp(r'^overlays/([a-z]+)_(\d+)$');
+    final numbered = RegExp(r'^overlays/((?:cats/)?[a-z]+)_(\d+)$');
     final found = <String, Map<int, ui.Image>>{};
     _images.forEach((String key, ui.Image image) {
       final m = numbered.firstMatch(key);
@@ -799,8 +816,8 @@ class Art {
   /// How many drawings look [look] has: for the tests.
   int seriesOf(String look) => _series[look]?.length ?? 0;
 
-  ui.Image? _overlay(String look, String letter) {
-    final series = _series[look];
+  ui.Image? _overlay(String look, String letter, {bool cat = false}) {
+    final series = (cat ? _series['cats/$look'] : null) ?? _series[look];
     if (series == null || series.isEmpty) return null;
     return series[(letter.codeUnitAt(0) - 65).abs() % series.length];
   }

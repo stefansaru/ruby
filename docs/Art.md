@@ -5046,8 +5046,37 @@ weird ears") and the scarves moved down (docs/ArtStyle.md 13.1).
   validator** (51 of 52 heads: faces, or the collar lost in the reduction; 7 of the cast; 22
   of 26 looks: hats too small or plain, glasses lopsided, scarves read as collars with no
   knot). The owner then: "I think 29 pix, but might need to regenerate all of them using
-  chatgpt and gemini". **In progress:** every head, the cast and the looks drawn again from
-  AI sheets (ChatGPT and Gemini) to the template, reduced to 29 and touched up by hand.
+  chatgpt and gemini" (and raised the image budget to 30 USD).
+- **Heads v2, from AI sheets** (`output/generated/heads29/`). Gemini and ChatGPT each drew
+  the four head sheets, every person described from its description and its drawing in
+  use, and ChatGPT drew one sheet of looks; 0.92 USD in all. ChatGPT's set was the more
+  even (one head size, one eye line) and was taken for every head. Each head was brought to
+  29 x 29 (27 rows high, foot on row 28) and the model's inner ink lines were cleared. The
+  model's eyes became style C on the template's rows, and the outline was drawn again round
+  the silhouette. Each blink frame was made from its final head
+  (`output/scratch/more29/tools/heads2.py`, `build_v2.py`).
+- **The cast and the looks of v2:** Santa, Mrs Claus, Noel, Juniper, Tinsel and Blitzen
+  were drawn the same way. Frosty is ChatGPT's drawing, its coal eyes centred and its
+  carrot whole. Comet, Dasher, Vixen, Ginger and Pebble keep the files that passed in v1.
+  The flat cap, the straw hat (a full brim), the bobble beanie (head-wide), the beret, the
+  cowboy hat and the cap (with its peak) were drawn again, and so were the seven scarves (a
+  band from row 21, a knot, a hanging end). Hats 01, 02, 05 and 09 are kept from v1, and
+  the glasses are v1's with the left lens mirrored about x 14. The validator passed the
+  cast, all looks and the cats' looks.
+- **The cats keep their 80-pixel looks** (`overlays/cats/`): the people's looks are 29 and
+  the cats' heads 80, and one piece must not show two pixel sizes (the owner, 2026-12-11:
+  "Some items are too pixelated ... while others have higher resolution"). `Art.looks(person,
+  cat:)` picks the `cats/` series in Cats mode; test in `test/widgets/standing_test.dart`.
+- **Heads v3** (`output/scratch/more29/tools/fix_v3.py`; sheet `heads_v3.png`). The
+  validator's second round passed 30 of the 52 heads; 22 were rejected, nearly all for
+  skin taken from the wrong ramps. Jade and Zak had a pine yellow, which on East Asian
+  characters is a stereotype the game must not ship. Five dark skins had been lightened,
+  and eight faces had turned orange from the wood and brick ramps. Each rejected face was
+  put back on its original tone's skin ramp (base, light and shade read from the drawing
+  in use on main), and the blotches were cleared: Ivan's and Victor's grey, Gus's scalp,
+  Vince's yellow, Vicky's blocks and strands, Vera's streak as one rose band, and Bea's
+  skin tongue. Their blinks were made again.
+- `sizes.json` rows `"how": "head29"`; every file in `hand_fixed.txt`.
 
 **Listed for rule (c) (not changed):** every counter, desk and table measured per square
 (the worktree's `output/scratch/more29/audit/fill_table.md`): the counters lying 0.54 to 0.71

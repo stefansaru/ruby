@@ -257,4 +257,31 @@ void main() {
       expect(art.looks(wearing('A', 'glasses')).single.image, isNull);
     });
   });
+
+  testWidgets('a cat wears the looks of overlays/cats/ where there are any, '
+      'the people the others (2026-12-11: one pixel size a piece)', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      final person = await _plain(const Color(0xFF000001));
+      final cat = await _plain(const Color(0xFF000002));
+      final art = Art(<String, ui.Image>{
+        'overlays/hat_01': person,
+        'overlays/scarf_01': person,
+        'overlays/cats/hat_01': cat,
+      });
+      Person wearing(String look) => Person(
+        id: 'A',
+        name: 'X',
+        gender: Gender.male,
+        traits: <String>{look},
+      );
+      expect(art.seriesOf('hat'), 1);
+      expect(art.seriesOf('cats/hat'), 1);
+      expect(art.looks(wearing('hat')).single.image, person);
+      expect(art.looks(wearing('hat'), cat: true).single.image, cat);
+      // No cat drawing of a look: the people's one.
+      expect(art.looks(wearing('scarf'), cat: true).single.image, person);
+    });
+  });
 }

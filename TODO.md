@@ -1265,9 +1265,12 @@ in docs/History.md). Every item named here says what is left.
     pine's trunk, two cutter's lines, specks, the Christmas star's rim). docs/Art.md 12.68.
     The heads (owner, the same evening): style C and one head template chosen on the
     options sheet (docs/ArtStyle.md 13.1); `people_heads/victim` deleted. A first redraw
-    by rule was rejected by the validator; **left:** every head, the Christmas cast and
-    the looks drawn again from AI sheets (ChatGPT and Gemini) at 29 x 29 (owner: "I think
-    29 pix, but might need to regenerate all of them using chatgpt and gemini").
+    by rule was rejected by the validator; every head, the Christmas cast and the looks
+    then drawn again from AI sheets (ChatGPT and Gemini) at 29 x 29 (owner: "I think 29
+    pix, but might need to regenerate all of them using chatgpt and gemini"), touched up
+    to the template, the skins put back on their own tones (v3); the cats keep their
+    80-pixel looks. **Left:** the validator's check of the 22 heads of v3, the owner on the
+    phone.
     **Left:** the redraws it lists (edge-on whiteboard and volleyball net, control
     console, clothes rack standing, safe, second washstand, sunbed, park bench, the Vintage
     corner views, the roll cage, the other modes' 80-pixel drawings and old heads); rule

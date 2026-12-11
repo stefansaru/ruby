@@ -1087,18 +1087,20 @@
     128,
     128
    ],
-   "bytes_after": 1609,
+   "bytes_after": 659,
    "bytes_before": 14721,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 86.7,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0092,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -1111,18 +1113,20 @@
     128,
     128
    ],
-   "bytes_after": 1790,
+   "bytes_after": 960,
    "bytes_before": 12529,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 85.4,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0004,
    "phone_diff": 0.0094,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -1135,18 +1139,20 @@
     128,
     128
    ],
-   "bytes_after": 1564,
+   "bytes_after": 878,
    "bytes_before": 12192,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 84.6,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0076,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -1159,18 +1165,20 @@
     128,
     128
    ],
-   "bytes_after": 2164,
+   "bytes_after": 498,
    "bytes_before": 8983,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 93.3,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0052,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -1183,18 +1191,20 @@
     128,
     128
    ],
-   "bytes_after": 2005,
+   "bytes_after": 1053,
    "bytes_before": 10446,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 88.1,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0059,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -1207,18 +1217,20 @@
     128,
     128
    ],
-   "bytes_after": 2637,
+   "bytes_after": 1219,
    "bytes_before": 16192,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 76.7,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0001,
    "phone_diff": 0.0095,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -1231,18 +1243,20 @@
     128,
     128
    ],
-   "bytes_after": 2382,
+   "bytes_after": 945,
    "bytes_before": 12229,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 83.7,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0059,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -1255,18 +1269,20 @@
     128,
     128
    ],
-   "bytes_after": 2302,
+   "bytes_after": 923,
    "bytes_before": 11152,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 92.0,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0001,
    "phone_diff": 0.0097,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -1279,18 +1295,20 @@
     128,
     128
    ],
-   "bytes_after": 1810,
+   "bytes_after": 963,
    "bytes_before": 7578,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 108.2,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0059,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -1303,18 +1321,20 @@
     128,
     128
    ],
-   "bytes_after": 3096,
+   "bytes_after": 1215,
    "bytes_before": 17723,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 72.8,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0103,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -1327,18 +1347,20 @@
     128,
     128
    ],
-   "bytes_after": 2261,
+   "bytes_after": 1081,
    "bytes_before": 15601,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 73.6,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0002,
    "phone_diff": 0.0091,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -1351,18 +1373,20 @@
     128,
     128
    ],
-   "bytes_after": 1871,
+   "bytes_after": 972,
    "bytes_before": 9672,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 100.2,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0063,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7517,19 +7541,21 @@
     128,
     128
    ],
-   "bytes_after": 418,
+   "bytes_after": 201,
    "bytes_before": 2940,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 59.6,
    "measured_on": "file",
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0018,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7542,20 +7568,22 @@
     128,
     128
    ],
-   "bytes_after": 412,
+   "bytes_after": 239,
    "bytes_before": 2893,
    "copy_of": "overlays/cats_glasses.png",
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 60.2,
    "measured_on": "file",
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0019,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7568,20 +7596,22 @@
     128,
     128
    ],
-   "bytes_after": 398,
+   "bytes_after": 226,
    "bytes_before": 3066,
    "copy_of": "overlays/christmas_glasses.png",
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 60.5,
    "measured_on": "file",
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0018,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7594,19 +7624,21 @@
     128,
     128
    ],
-   "bytes_after": 481,
+   "bytes_after": 220,
    "bytes_before": 2395,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 61.3,
    "measured_on": "file",
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0028,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7619,19 +7651,21 @@
     128,
     128
    ],
-   "bytes_after": 491,
+   "bytes_after": 204,
    "bytes_before": 3311,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 58.0,
    "measured_on": "file",
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0014,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7644,19 +7678,21 @@
     128,
     128
    ],
-   "bytes_after": 361,
+   "bytes_after": 196,
    "bytes_before": 2633,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 56.6,
    "measured_on": "file",
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0013,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7669,18 +7705,20 @@
     128,
     128
    ],
-   "bytes_after": 497,
+   "bytes_after": 177,
    "bytes_before": 3350,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 180.8,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0028,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7693,19 +7731,21 @@
     128,
     128
    ],
-   "bytes_after": 470,
+   "bytes_after": 189,
    "bytes_before": 3222,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 60.6,
    "measured_on": "file",
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.002,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7718,19 +7758,21 @@
     128,
     128
    ],
-   "bytes_after": 441,
+   "bytes_after": 196,
    "bytes_before": 3036,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 59.5,
    "measured_on": "file",
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.001,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7743,18 +7785,20 @@
     128,
     128
    ],
-   "bytes_after": 1043,
+   "bytes_after": 399,
    "bytes_before": 6007,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 134.5,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0042,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7767,19 +7811,21 @@
     128,
     128
    ],
-   "bytes_after": 1166,
+   "bytes_after": 352,
    "bytes_before": 6059,
    "copy_of": "overlays/cats_hat.png",
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 135.8,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0039,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7792,18 +7838,20 @@
     128,
     128
    ],
-   "bytes_after": 1126,
+   "bytes_after": 456,
    "bytes_before": 7503,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 66.2,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0041,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7816,18 +7864,20 @@
     128,
     128
    ],
-   "bytes_after": 1434,
+   "bytes_after": 472,
    "bytes_before": 8107,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 69.0,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0052,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7840,18 +7890,20 @@
     128,
     128
    ],
-   "bytes_after": 1149,
+   "bytes_after": 324,
    "bytes_before": 6172,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 70.6,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0053,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7864,18 +7916,20 @@
     128,
     128
    ],
-   "bytes_after": 1608,
+   "bytes_after": 445,
    "bytes_before": 7625,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 77.3,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0042,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7888,18 +7942,20 @@
     128,
     128
    ],
-   "bytes_after": 968,
+   "bytes_after": 324,
    "bytes_before": 6193,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 69.1,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0042,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7912,18 +7968,20 @@
     128,
     128
    ],
-   "bytes_after": 1248,
+   "bytes_after": 540,
    "bytes_before": 8849,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 70.6,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0058,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7936,18 +7994,20 @@
     128,
     128
    ],
-   "bytes_after": 1269,
+   "bytes_after": 384,
    "bytes_before": 6613,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 71.7,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0047,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7960,18 +8020,20 @@
     128,
     128
    ],
-   "bytes_after": 1404,
+   "bytes_after": 421,
    "bytes_before": 6173,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 70.5,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0054,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -7984,19 +8046,21 @@
     128,
     128
    ],
-   "bytes_after": 569,
+   "bytes_after": 349,
    "bytes_before": 3512,
    "copy_of": "overlays/christmas_scarf.png",
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 202.4,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0002,
    "phone_diff": 0.0027,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8009,18 +8073,20 @@
     128,
     128
    ],
-   "bytes_after": 1098,
+   "bytes_after": 341,
    "bytes_before": 6277,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 93.6,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0046,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8033,18 +8099,20 @@
     128,
     128
    ],
-   "bytes_after": 1108,
+   "bytes_after": 256,
    "bytes_before": 5797,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 90.7,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.003,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8057,18 +8125,20 @@
     128,
     128
    ],
-   "bytes_after": 956,
+   "bytes_after": 315,
    "bytes_before": 6467,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 86.3,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0025,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8081,18 +8151,20 @@
     128,
     128
    ],
-   "bytes_after": 904,
+   "bytes_after": 296,
    "bytes_before": 6350,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 88.8,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0034,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8105,18 +8177,20 @@
     128,
     128
    ],
-   "bytes_after": 940,
+   "bytes_after": 383,
    "bytes_before": 6496,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 89.0,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0036,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8129,18 +8203,20 @@
     128,
     128
    ],
-   "bytes_after": 771,
+   "bytes_after": 349,
    "bytes_before": 6044,
    "group": "overlay",
-   "how": "down",
+   "how": "head29",
    "measured": 90.0,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0031,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8153,20 +8229,20 @@
     80,
     80
    ],
-   "bytes_after": 1371,
+   "bytes_after": 696,
    "bytes_before": 2482,
    "group": "face",
-   "how": "grid32",
+   "how": "head29",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; a head is 48 x 48 on one square (docs/ArtStyle.md 13)",
-   "per_square": 48,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    48,
-    48
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8176,20 +8252,20 @@
   },
   "people_heads/adam_blink.png": {
    "before": null,
-   "bytes_after": 1284,
+   "bytes_after": 663,
    "bytes_before": null,
    "group": "face",
-   "how": "grid32",
+   "how": "head29",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; a head is 48 x 48 on one square (docs/ArtStyle.md 13)",
-   "per_square": 48,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    48,
-    48
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8202,20 +8278,20 @@
     80,
     80
    ],
-   "bytes_after": 877,
+   "bytes_after": 701,
    "bytes_before": 2625,
    "group": "face",
-   "how": "grid32",
+   "how": "head29",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; a head is 48 x 48 on one square (docs/ArtStyle.md 13)",
-   "per_square": 48,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    48,
-    48
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8225,20 +8301,20 @@
   },
   "people_heads/anna_blink.png": {
    "before": null,
-   "bytes_after": 844,
+   "bytes_after": 690,
    "bytes_before": null,
    "group": "face",
-   "how": "grid32",
+   "how": "head29",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; a head is 48 x 48 on one square (docs/ArtStyle.md 13)",
-   "per_square": 48,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    48,
-    48
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8251,18 +8327,20 @@
     128,
     128
    ],
-   "bytes_after": 3079,
+   "bytes_after": 706,
    "bytes_before": 16145,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 76.3,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0003,
    "phone_diff": 0.0094,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8270,23 +8348,48 @@
    ],
    "sure": 0.44
   },
+  "people_heads/bea_blink.png": {
+   "before": null,
+   "bytes_after": 666,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/ben.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2021,
+   "bytes_after": 572,
    "bytes_before": 11259,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 74.4,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0062,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8294,25 +8397,48 @@
    ],
    "sure": 0.49
   },
-  "people_heads/carl.png": {
-   "before": [
-    80,
-    80
-   ],
-   "bytes_after": 1377,
-   "bytes_before": 2434,
+  "people_heads/ben_blink.png": {
+   "before": null,
+   "bytes_after": 547,
+   "bytes_before": null,
    "group": "face",
-   "how": "grid32",
+   "how": "head29",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; a head is 48 x 48 on one square (docs/ArtStyle.md 13)",
-   "per_square": 48,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    48,
-    48
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
+  "people_heads/carl.png": {
+   "before": [
+    80,
+    80
+   ],
+   "bytes_after": 783,
+   "bytes_before": 2434,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8322,20 +8448,20 @@
   },
   "people_heads/carl_blink.png": {
    "before": null,
-   "bytes_after": 1286,
+   "bytes_after": 758,
    "bytes_before": null,
    "group": "face",
-   "how": "grid32",
+   "how": "head29",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; a head is 48 x 48 on one square (docs/ArtStyle.md 13)",
-   "per_square": 48,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    48,
-    48
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8348,18 +8474,20 @@
     128,
     128
    ],
-   "bytes_after": 1925,
+   "bytes_after": 757,
    "bytes_before": 13558,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 78.9,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0089,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8367,23 +8495,48 @@
    ],
    "sure": 0.49
   },
+  "people_heads/cora_blink.png": {
+   "before": null,
+   "bytes_after": 718,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/dan.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2372,
+   "bytes_after": 641,
    "bytes_before": 9696,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 74.2,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0001,
    "phone_diff": 0.0056,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8391,23 +8544,48 @@
    ],
    "sure": 0.53
   },
+  "people_heads/dan_blink.png": {
+   "before": null,
+   "bytes_after": 614,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/dana.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 1775,
+   "bytes_after": 700,
    "bytes_before": 11970,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 78.0,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0063,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8415,25 +8593,48 @@
    ],
    "sure": 0.44
   },
-  "people_heads/eli.png": {
-   "before": [
-    80,
-    80
-   ],
-   "bytes_after": 1023,
-   "bytes_before": 2676,
+  "people_heads/dana_blink.png": {
+   "before": null,
+   "bytes_after": 676,
+   "bytes_before": null,
    "group": "face",
-   "how": "grid32",
+   "how": "head29",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; a head is 48 x 48 on one square (docs/ArtStyle.md 13)",
-   "per_square": 48,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    48,
-    48
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
+  "people_heads/eli.png": {
+   "before": [
+    80,
+    80
+   ],
+   "bytes_after": 825,
+   "bytes_before": 2676,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8443,20 +8644,20 @@
   },
   "people_heads/eli_blink.png": {
    "before": null,
-   "bytes_after": 948,
+   "bytes_after": 797,
    "bytes_before": null,
    "group": "face",
-   "how": "grid32",
+   "how": "head29",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; a head is 48 x 48 on one square (docs/ArtStyle.md 13)",
-   "per_square": 48,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    48,
-    48
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8469,18 +8670,20 @@
     128,
     128
    ],
-   "bytes_after": 2912,
+   "bytes_after": 1066,
    "bytes_before": 16476,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 75.7,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0007,
    "phone_diff": 0.0094,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8488,23 +8691,48 @@
    ],
    "sure": 0.5
   },
+  "people_heads/eva_blink.png": {
+   "before": null,
+   "bytes_after": 1022,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/faye.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2672,
+   "bytes_after": 976,
    "bytes_before": 14406,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 78.0,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0074,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8512,23 +8740,48 @@
    ],
    "sure": 0.51
   },
+  "people_heads/faye_blink.png": {
+   "before": null,
+   "bytes_after": 930,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/finn.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2662,
+   "bytes_after": 862,
    "bytes_before": 13889,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 73.7,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0001,
    "phone_diff": 0.0073,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8536,23 +8789,48 @@
    ],
    "sure": 0.52
   },
+  "people_heads/finn_blink.png": {
+   "before": null,
+   "bytes_after": 824,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/gina.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2156,
+   "bytes_after": 799,
    "bytes_before": 13635,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 76.4,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0076,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8560,23 +8838,48 @@
    ],
    "sure": 0.49
   },
+  "people_heads/gina_blink.png": {
+   "before": null,
+   "bytes_after": 775,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/gus.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 1868,
+   "bytes_after": 560,
    "bytes_before": 9861,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 74.5,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0047,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8584,23 +8887,48 @@
    ],
    "sure": 0.53
   },
+  "people_heads/gus_blink.png": {
+   "before": null,
+   "bytes_after": 533,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/hana.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2373,
+   "bytes_after": 570,
    "bytes_before": 11834,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 79.8,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0021,
    "phone_diff": 0.0089,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8608,23 +8936,48 @@
    ],
    "sure": 0.48
   },
+  "people_heads/hana_blink.png": {
+   "before": null,
+   "bytes_after": 536,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/hugo.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2585,
+   "bytes_after": 651,
    "bytes_before": 12400,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 75.3,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0001,
    "phone_diff": 0.0086,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8632,23 +8985,48 @@
    ],
    "sure": 0.46
   },
+  "people_heads/hugo_blink.png": {
+   "before": null,
+   "bytes_after": 602,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/ida.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2159,
+   "bytes_after": 721,
    "bytes_before": 11293,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 76.4,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0057,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8656,23 +9034,48 @@
    ],
    "sure": 0.53
   },
+  "people_heads/ida_blink.png": {
+   "before": null,
+   "bytes_after": 695,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/ivan.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2496,
+   "bytes_after": 822,
    "bytes_before": 12160,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 72.4,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0062,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8680,47 +9083,97 @@
    ],
    "sure": 0.55
   },
+  "people_heads/ivan_blink.png": {
+   "before": null,
+   "bytes_after": 780,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/jack.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2609,
+   "bytes_after": 921,
    "bytes_before": 13227,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 74.0,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0087,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
     1
    ],
    "sure": 0.49
+  },
+  "people_heads/jack_blink.png": {
+   "before": null,
+   "bytes_after": 883,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
   },
   "people_heads/jade.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2885,
+   "bytes_after": 652,
    "bytes_before": 14664,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 77.0,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0007,
    "phone_diff": 0.0111,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8728,23 +9181,48 @@
    ],
    "sure": 0.49
   },
+  "people_heads/jade_blink.png": {
+   "before": null,
+   "bytes_after": 609,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/karl.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2330,
+   "bytes_after": 653,
    "bytes_before": 11196,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 72.0,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0073,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8752,23 +9230,48 @@
    ],
    "sure": 0.51
   },
+  "people_heads/karl_blink.png": {
+   "before": null,
+   "bytes_after": 625,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/kira.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2131,
+   "bytes_after": 812,
    "bytes_before": 13556,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 77.6,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0088,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8776,47 +9279,97 @@
    ],
    "sure": 0.57
   },
+  "people_heads/kira_blink.png": {
+   "before": null,
+   "bytes_after": 781,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/lena.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2337,
+   "bytes_after": 945,
    "bytes_before": 17327,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 74.5,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0088,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
     1
    ],
    "sure": 0.51
+  },
+  "people_heads/lena_blink.png": {
+   "before": null,
+   "bytes_after": 911,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
   },
   "people_heads/leo.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2017,
+   "bytes_after": 658,
    "bytes_before": 13775,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 73.5,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0075,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8824,23 +9377,48 @@
    ],
    "sure": 0.51
   },
+  "people_heads/leo_blink.png": {
+   "before": null,
+   "bytes_after": 614,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/max.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2141,
+   "bytes_after": 861,
    "bytes_before": 13675,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 78.9,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.007,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8848,23 +9426,48 @@
    ],
    "sure": 0.45
   },
+  "people_heads/max_blink.png": {
+   "before": null,
+   "bytes_after": 837,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/mia.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2311,
+   "bytes_after": 950,
    "bytes_before": 17424,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 66.1,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0003,
    "phone_diff": 0.0108,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8872,23 +9475,48 @@
    ],
    "sure": 0.58
   },
+  "people_heads/mia_blink.png": {
+   "before": null,
+   "bytes_after": 928,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/ned.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2369,
+   "bytes_after": 914,
    "bytes_before": 13946,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 76.8,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0082,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8896,23 +9524,48 @@
    ],
    "sure": 0.54
   },
+  "people_heads/ned_blink.png": {
+   "before": null,
+   "bytes_after": 881,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/nora.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2735,
+   "bytes_after": 882,
    "bytes_before": 15705,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 66.7,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0002,
    "phone_diff": 0.0096,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8920,23 +9573,48 @@
    ],
    "sure": 0.59
   },
+  "people_heads/nora_blink.png": {
+   "before": null,
+   "bytes_after": 849,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/olga.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2624,
+   "bytes_after": 963,
    "bytes_before": 16933,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 67.6,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0105,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8944,23 +9622,48 @@
    ],
    "sure": 0.61
   },
+  "people_heads/olga_blink.png": {
+   "before": null,
+   "bytes_after": 895,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/otto.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2325,
+   "bytes_after": 685,
    "bytes_before": 11087,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 81.5,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0076,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -8968,47 +9671,97 @@
    ],
    "sure": 0.43
   },
+  "people_heads/otto_blink.png": {
+   "before": null,
+   "bytes_after": 647,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/paul.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2367,
+   "bytes_after": 721,
    "bytes_before": 13352,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 78.1,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0063,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
     1
    ],
    "sure": 0.48
+  },
+  "people_heads/paul_blink.png": {
+   "before": null,
+   "bytes_after": 704,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
   },
   "people_heads/pia.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2892,
+   "bytes_after": 692,
    "bytes_before": 16979,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 66.7,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0098,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9016,23 +9769,48 @@
    ],
    "sure": 0.48
   },
+  "people_heads/pia_blink.png": {
+   "before": null,
+   "bytes_after": 653,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/rex.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2376,
+   "bytes_after": 736,
    "bytes_before": 13380,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 78.5,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0082,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9040,23 +9818,48 @@
    ],
    "sure": 0.5
   },
+  "people_heads/rex_blink.png": {
+   "before": null,
+   "bytes_after": 698,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/rosa.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2817,
+   "bytes_after": 568,
    "bytes_before": 16136,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 67.4,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0004,
    "phone_diff": 0.0082,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9064,23 +9867,48 @@
    ],
    "sure": 0.45
   },
+  "people_heads/rosa_blink.png": {
+   "before": null,
+   "bytes_after": 542,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/sam.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2503,
+   "bytes_after": 594,
    "bytes_before": 12674,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 78.3,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0081,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9088,23 +9916,48 @@
    ],
    "sure": 0.4
   },
+  "people_heads/sam_blink.png": {
+   "before": null,
+   "bytes_after": 553,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/sara.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 3220,
+   "bytes_after": 875,
    "bytes_before": 17408,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 66.0,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0002,
    "phone_diff": 0.0108,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9112,23 +9965,48 @@
    ],
    "sure": 0.46
   },
+  "people_heads/sara_blink.png": {
+   "before": null,
+   "bytes_after": 842,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/tina.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2909,
+   "bytes_after": 874,
    "bytes_before": 18155,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 67.5,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0001,
    "phone_diff": 0.0102,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9136,23 +10014,48 @@
    ],
    "sure": 0.56
   },
+  "people_heads/tina_blink.png": {
+   "before": null,
+   "bytes_after": 854,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/tom.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2228,
+   "bytes_after": 1028,
    "bytes_before": 13850,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 79.7,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0077,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9160,23 +10063,48 @@
    ],
    "sure": 0.48
   },
+  "people_heads/tom_blink.png": {
+   "before": null,
+   "bytes_after": 1015,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/uma.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 3096,
+   "bytes_after": 577,
    "bytes_before": 14420,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 65.8,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0005,
    "phone_diff": 0.0107,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9184,23 +10112,48 @@
    ],
    "sure": 0.53
   },
+  "people_heads/uma_blink.png": {
+   "before": null,
+   "bytes_after": 551,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/uri.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 1967,
+   "bytes_after": 535,
    "bytes_before": 10524,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 80.3,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0063,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9208,23 +10161,48 @@
    ],
    "sure": 0.4
   },
+  "people_heads/uri_blink.png": {
+   "before": null,
+   "bytes_after": 509,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/val.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2594,
+   "bytes_after": 752,
    "bytes_before": 13624,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 64.5,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0001,
    "phone_diff": 0.0081,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9232,23 +10210,48 @@
    ],
    "sure": 0.56
   },
+  "people_heads/val_blink.png": {
+   "before": null,
+   "bytes_after": 715,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/vanda.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 3357,
+   "bytes_after": 987,
    "bytes_before": 19871,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 64.9,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0118,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9256,23 +10259,48 @@
    ],
    "sure": 0.49
   },
+  "people_heads/vanda_blink.png": {
+   "before": null,
+   "bytes_after": 963,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/vera.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2783,
+   "bytes_after": 855,
    "bytes_before": 15320,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 75.8,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0007,
    "phone_diff": 0.0092,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9280,23 +10308,48 @@
    ],
    "sure": 0.55
   },
+  "people_heads/vera_blink.png": {
+   "before": null,
+   "bytes_after": 813,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/vicky.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2482,
+   "bytes_after": 717,
    "bytes_before": 15314,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 76.6,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0002,
    "phone_diff": 0.0092,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9304,23 +10357,48 @@
    ],
    "sure": 0.56
   },
+  "people_heads/vicky_blink.png": {
+   "before": null,
+   "bytes_after": 673,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/victor.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2962,
+   "bytes_after": 868,
    "bytes_before": 16208,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 62.8,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0098,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9328,23 +10406,48 @@
    ],
    "sure": 0.57
   },
+  "people_heads/victor_blink.png": {
+   "before": null,
+   "bytes_after": 832,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/vince.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2345,
+   "bytes_after": 954,
    "bytes_before": 14918,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 68.4,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0001,
    "phone_diff": 0.0093,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9352,23 +10455,48 @@
    ],
    "sure": 0.55
   },
+  "people_heads/vince_blink.png": {
+   "before": null,
+   "bytes_after": 903,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/viola.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2735,
+   "bytes_after": 769,
    "bytes_before": 14434,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 74.4,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0094,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9376,23 +10504,48 @@
    ],
    "sure": 0.49
   },
+  "people_heads/viola_blink.png": {
+   "before": null,
+   "bytes_after": 745,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/vlad.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2237,
+   "bytes_after": 630,
    "bytes_before": 12347,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 67.4,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0001,
    "phone_diff": 0.0062,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9400,23 +10553,48 @@
    ],
    "sure": 0.58
   },
+  "people_heads/vlad_blink.png": {
+   "before": null,
+   "bytes_after": 583,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/wanda.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2412,
+   "bytes_after": 736,
    "bytes_before": 16420,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 65.0,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0087,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9424,23 +10602,48 @@
    ],
    "sure": 0.56
   },
+  "people_heads/wanda_blink.png": {
+   "before": null,
+   "bytes_after": 699,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/will.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2594,
+   "bytes_after": 738,
    "bytes_before": 13357,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 81.4,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0067,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9448,23 +10651,48 @@
    ],
    "sure": 0.37
   },
+  "people_heads/will_blink.png": {
+   "before": null,
+   "bytes_after": 707,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/zak.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2704,
+   "bytes_after": 591,
    "bytes_before": 14258,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 80.4,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0013,
    "phone_diff": 0.0103,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
@@ -9472,29 +10700,77 @@
    ],
    "sure": 0.41
   },
+  "people_heads/zak_blink.png": {
+   "before": null,
+   "bytes_after": 564,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
+  },
   "people_heads/zoe.png": {
    "before": [
     128,
     128
    ],
-   "bytes_after": 2828,
+   "bytes_after": 881,
    "bytes_before": 15752,
    "group": "face",
-   "how": "down",
+   "how": "head29",
    "measured": 66.5,
-   "per_square": 80,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
    "phone_changed": 0.0,
    "phone_diff": 0.0096,
    "rebuild_error": null,
+   "rise": 0,
    "size": [
-    80,
-    80
+    29,
+    29
    ],
    "squares": [
     1,
     1
    ],
    "sure": 0.56
+  },
+  "people_heads/zoe_blink.png": {
+   "before": null,
+   "bytes_after": 853,
+   "bytes_before": null,
+   "group": "face",
+   "how": "head29",
+   "measured": null,
+   "note": "the audit of 2026-12-11 (docs/Art.md 12.68, docs/ArtStyle.md 13.1): drawn again from AI sheets (ChatGPT, Gemini) to the head template in face style C, touched up by hand, on the board's head of 29 x 29 (0.9 of a 32-pixel square); a draft until the owner's verdict",
+   "per_square": 29,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    29,
+    29
+   ],
+   "squares": [
+    1,
+    1
+   ],
+   "sure": null
   },
   "things/cat_treat_bag.png": {
    "before": [
