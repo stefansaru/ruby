@@ -157,8 +157,8 @@ const Map<String, String> plLessons = <String, String>{
       'Na czym można być, co blokuje pole i co znaczy „obok”',
   'Two kinds of objects':
       'Dwa rodzaje obiektów',
-  'Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a fireplace, a potted plant. No {one} can be there.':
-      'Na niektórych obiektach może być {one}: na przykład na łóżku, dywanie albo krześle. Inne blokują swoje pole, na przykład kominek i roślina doniczkowa. {one:Zaden} {one} nie może być na zablokowanym polu.',
+  'Some objects can hold a {one}: a bed, a round rug, a chair. Others block their square: a fireplace, a potted plant. No {one} can be there.':
+      'Na niektórych obiektach może być {one}: na przykład na łóżku, okrągłym dywanie albo krześle. Inne blokują swoje pole, na przykład kominek i roślina doniczkowa. {one:Zaden} {one} nie może być na zablokowanym polu.',
   'A wide object':
       'Szeroki obiekt',
   'The bed covers two squares. Whoever is **on** the bed is on one of them.':
@@ -167,10 +167,10 @@ const Map<String, String> plLessons = <String, String>{
       '{A} {A:byl} na łóżku',
   'So {A} is on one of its two squares. Either way {A} is in row 1, and nobody else is. Leave {A} for now.':
       'Czyli {A} jest na jednym z jego dwóch pól. Tak czy inaczej {A} jest w rzędzie 1 i nikogo innego tam nie ma. Na razie zostaw {A:acc}.',
-  '{C} was on the rug':
-      '{C} {C:byl} na dywanie',
-  'There is one rug. Tap it.':
-      'Dywan jest jeden. Dotknij go.',
+  '{C} was on the round rug':
+      '{C} {C:byl} na okrągłym dywanie',
+  'There is one round rug. Tap it.':
+      'Okrągły dywan jest jeden. Dotknij go.',
   'Beside the fireplace':
       'Obok kominka',
   '{B} was **beside** a fireplace: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.':
@@ -480,8 +480,8 @@ const Map<String, String> plLessons = <String, String>{
       'Każda [[grid|plansza]] ma własne rzędy i kolumny, numerowane od 1, więc wypowiedź mówi, o którą planszę chodzi. Każdy może być na dowolnej z nich.',
   '{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.':
       '{A} {A:byl} w kuchni, w rogu [[grid|planszy]]. Kuchnia ma jeden taki róg.',
-  "{B} was on the sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.":
-      '{B} {B:byl} na kanapie, w kolumnie 3 na parterze: w rzędzie 1 albo 2. Rząd 1 należy tam do {A:gen}.',
+  "{B} was on the two-seat sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.":
+      '{B} {B:byl} na kanapie dwuosobowej, w kolumnie 3 na parterze: w rzędzie 1 albo 2. Rząd 1 należy tam do {A:gen}.',
   'Same position':
       'To samo miejsce',
   '**Same position**, on [[twogrids|another grid]]: the same row and the same column. {B} is on {sq:1:C2}, so {D} is on {sq:2:C2}.':
@@ -505,8 +505,8 @@ const Map<String, String> plLessons = <String, String>{
       'Widok i kroki',
   'Seeing an object, steps apart, an object on two sides':
       'Widzenie obiektu, odległość w krokach, obiekt z dwóch stron',
-  '{D} was on a bench. There is one.':
-      '{D} {D:byl} na ławce. Ławka jest jedna.',
+  '{D} was on a garden bench. There is one.':
+      '{D} {D:byl} na ławce ogrodowej. Ławka ogrodowa jest jedna.',
   'On exactly 2 sides':
       'Z dokładnie 2 stron',
   // owner, 2026-12-06 (review walkthrough): the English changed.
@@ -613,10 +613,10 @@ const Map<String, String> plLessons = <String, String>{
       'Dwa pionki w dwóch kolumnach',
   'Two who fill two columns, and a row only one can reach':
       '{one:Dwa} {ones} w dwóch kolumnach i rząd tylko dla {one:jednego}',
-  'Chairs and rugs':
-      'Krzesła i dywany',
-  '{A} was on a chair and {B} on a rug. All three chairs and both rugs are in columns 1 and 2.':
-      '{A} {A:byl} na krześle, a {B} na dywanie. Wszystkie trzy krzesła i oba dywany są w kolumnach 1 i 2.',
+  'Chairs and round rugs':
+      'Krzesła i okrągłe dywany',
+  '{A} was on a chair and {B} on a round rug. All three chairs and both round rugs are in columns 1 and 2.':
+      '{A} {A:byl} na krześle, a {B} na okrągłym dywanie. Wszystkie trzy krzesła i oba okrągłe dywany są w kolumnach 1 i 2.',
   'Two {ones}, two columns':
       '{one:Dwa} {ones}, dwie kolumny',
   'Whichever squares they take, {A} and {B} fill columns 1 and 2 between them, one each. Nobody else can be in those two columns.':
@@ -624,12 +624,12 @@ const Map<String, String> plLessons = <String, String>{
   // Gemini review + agent, 2026-12-06: "jedna z nich" was wrong of two cats.
   'Only one can reach row 4':
       'Rząd 4: tylko jedno z nich',
-  'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
-      'Każdy rząd musi być zajęty. W rzędzie 4 roślina doniczkowa i dwa krzewy róży zostawiają dwa pola, oba w kolumnach 1 i 2. Czyli to {A} albo {B}, a {B} nie ma tam dywanu. To {A}.',
+  'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
+      'Każdy rząd musi być zajęty. W rzędzie 4 roślina doniczkowa i dwa krzewy róży zostawiają dwa pola, oba w kolumnach 1 i 2. Czyli to {A} albo {B}, a {B} nie ma tam okrągłego dywanu. To {A}.',
   'The chair in row 4.':
       'Krzesło w rzędzie 4.',
-  "Column 2 is {A}'s now. {B} takes the rug in column 1.":
-      'Kolumna 2 należy teraz do {A:gen}. {B} zajmuje dywan w kolumnie 1.',
+  "Column 2 is {A}'s now. {B} takes the round rug in column 1.":
+      'Kolumna 2 należy teraz do {A:gen}. {B} zajmuje okrągły dywan w kolumnie 1.',
   'One free square':
       'Jedno wolne pole',
   'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
@@ -653,8 +653,8 @@ const Map<String, String> plLessons = <String, String>{
       'Skrzyżowania',
   'Crossing squares: where nobody else can be':
       'Pola na skrzyżowaniu: tam nie może być nikt inny',
-  '{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.':
-      '{C} {C:byl} na dywanie. Dywan jest w sypialni, więc {C} {C:byl} w sypialni.',
+  '{C} was on the round rug. It is in the Bedroom, so {C} was in the Bedroom.':
+      '{C} {C:byl} na okrągłym dywanie. Okrągły dywan jest w sypialni, więc {C} {C:byl} w sypialni.',
   'Two chairs':
       'Dwa krzesła',
   '{A} was on a chair. The two chairs are in different rows and different columns.':
@@ -664,10 +664,10 @@ const Map<String, String> plLessons = <String, String>{
   // ChatGPT + Gemini (second opinion), 2026-12-06: the two clashes spelled out.
   "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can be on them.":
       'Wyobraź sobie, że krzesła stoją w dwóch rogach prostokąta. Każdy z dwóch pozostałych rogów jest w tym samym rzędzie co jedno krzesło i w tej samej kolumnie co drugie. Nieważne, na którym krześle {A:byl} {A}: nikt inny nie może być w tych dwóch rogach.',
-  '{B} was on a sofa':
-      '{B} {B:byl} na kanapie',
-  "One sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.":
-      'Jedna kanapa leży w rzędzie 1, druga w kolumnie 5. Kolumna {C:gen} wyklucza jedno pole pierwszej, więc dla {B:gen} zostają trzy pola.',
+  '{B} was on a two-seat sofa':
+      '{B} {B:byl} na kanapie dwuosobowej',
+  "One two-seat sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.":
+      'Jedna kanapa dwuosobowa leży w rzędzie 1, druga w kolumnie 5. Kolumna {C:gen} wyklucza jedno pole pierwszej, więc dla {B:gen} zostają trzy pola.',
   'One square lines up with all':
       'Pole w linii ze wszystkimi',
   // ChatGPT + Gemini (second opinion), 2026-12-06: not "w jednej linii", which can read as a diagonal.
@@ -681,8 +681,8 @@ const Map<String, String> plLessons = <String, String>{
       'Dotknij rogu, który został.',
   "The chair in row 5 is in {D}'s row.":
       'Krzesło w rzędzie 5 jest w rzędzie {D:gen}.',
-  "Column 5 is {D}'s, so {B} is on the sofa in row 1, on the square that is left.":
-      'Kolumna 5 należy do {D:gen}, więc {B} jest na kanapie w rzędzie 1, na polu, które zostało.',
+  "Column 5 is {D}'s, so {B} is on the two-seat sofa in row 1, on the square that is left.":
+      'Kolumna 5 należy do {D:gen}, więc {B} jest na kanapie dwuosobowej w rzędzie 1, na polu, które zostało.',
   'Squares nobody else can take':
       'Pola wykluczone dla innych',
   'When every square left for someone shares a row or a column with one square, nobody else can be on it. A hint lights such squares too.':

@@ -124,8 +124,8 @@ const Map<String, String> ptptLessons = <String, String>{
   // ChatGPT review, 2026-12-07 (Brazil's row): "da cama", the row said
   // plainly.
       'Por isso {A} está num dos dois quadrados da cama. Em qualquer um deles, {A} está na linha 1, e mais ninguém pode ficar nessa linha. Deixa {A} para depois.',
-  'There is one rug. Tap it.':
-      'Só há um tapete. Toca nele.',
+  'There is one round rug. Tap it.':
+      'Só há um tapete redondo. Toca nele.',
   'These two squares touch the fireplace too, but they are in other [[area|areas]]. A wall is in between: not beside.':
   // ChatGPT + Gemini (second opinion), 2026-12-06: not the clipped "não é
   // ao lado".
@@ -280,9 +280,9 @@ const Map<String, String> ptptLessons = <String, String>{
   'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Hall.':
       'O Andar de Cima tem duas [[area|áreas]]. {D:S} estava no Quarto, por isso só {E} estava com {V} na Entrada.',
   // ---- lesson-11 ----
-  '{D} was on a bench. There is one.':
+  '{D} was on a garden bench. There is one.':
   // ChatGPT review, 2026-12-07: the one bench (GEN-074).
-      '{D:S} estava no banco. Só há um.',
+      '{D:S} estava no banco de jardim. Só há um.',
   // owner, 2026-12-06 (review walkthrough): the English changed.
   '{C} had a bin on **exactly 2 sides**: two of the four squares above, below, left and right of that square hold a bin, in the [[samearea|same area]]. Only one square has a bin above and a bin below.':
       '{C:S} tinha um caixote do lixo em **exatamente 2 lados**: dois dos quatro quadrados acima, abaixo, à esquerda e à direita desse quadrado têm um caixote do lixo, na [[samearea|mesma área]]. Só um quadrado tem um caixote do lixo acima e outro abaixo.',
@@ -328,28 +328,28 @@ const Map<String, String> ptptLessons = <String, String>{
   'Start with whoever has the fewest possible squares. Read every word again. Look along rows and columns. Or ask for a hint.':
       'Começa por quem tem menos quadrados possíveis. Lê outra vez cada palavra. Olha para as linhas e as colunas. Ou pede uma pista.',
   // ---- lesson-14 (agent draft, 2026-12-02) ----
-  '{A} was on a chair and {B} on a rug. All three chairs and both rugs are in columns 1 and 2.':
-      '{A:S} estava numa cadeira e {B} num tapete. As três cadeiras e os dois tapetes ficam todos nas colunas 1 e 2.',
-  'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
+  '{A} was on a chair and {B} on a round rug. All three chairs and both round rugs are in columns 1 and 2.':
+      '{A:S} estava numa cadeira e {B} num tapete redondo. As três cadeiras e os dois tapetes redondos ficam todos nas colunas 1 e 2.',
+  'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
   // ChatGPT + Gemini review, 2026-12-06: Por isso, as the other lessons here.
   // ChatGPT review, 2026-12-07: there is no rug there for {B}.
-      'Todas as linhas têm alguém. Na linha 4, uma planta em vaso e duas roseiras deixam só dois quadrados livres, nas colunas 1 e 2. Só {A} ou {B} pode ficar nessa linha. Como não há lá um tapete para {B}, é {A}.',
+      'Todas as linhas têm alguém. Na linha 4, uma planta em vaso e duas roseiras deixam só dois quadrados livres, nas colunas 1 e 2. Só {A} ou {B} pode ficar nessa linha. Como não há lá um tapete redondo para {B}, é {A}.',
   'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
   // ChatGPT + Gemini (second opinion), 2026-12-06 (Gemini's text): how the
   // squares are ruled out.
       'A linha 2 também tem de ter alguém. As colunas 1 e 2 já estão ocupadas, e a lareira e uma planta em vaso bloqueiam mais dois quadrados. Só fica um livre. Está lá alguém ou {V}, mesmo que ainda não saibas quem ou o quê. Por isso, mais ninguém está na coluna 5.',
   // ---- lesson-15 (agent draft, 2026-12-02) ----
-  '{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.':
+  '{C} was on the round rug. It is in the Bedroom, so {C} was in the Bedroom.':
   // ChatGPT + Gemini review, 2026-12-06: Ele read as a person.
-      '{C:S} estava no tapete. O tapete fica no Quarto, por isso {C} estava no Quarto.',
+      '{C:S} estava no tapete redondo. O tapete redondo fica no Quarto, por isso {C} estava no Quarto.',
   '{A} was on a chair. The two chairs are in different rows and different columns.':
       '{A:S} estava numa cadeira. As duas cadeiras ficam em linhas diferentes e em colunas diferentes.',
   "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can be on them.":
   // ChatGPT + Gemini (second opinion), 2026-12-06: each corner in the row
   // of one chair and the column of the other, as Brazil.
       'Imagina as cadeiras como dois cantos de um retângulo. Cada um dos outros dois cantos fica na linha de uma cadeira e na coluna da outra. Seja qual for a cadeira {A:de}, mais ninguém pode ficar nesses dois cantos.',
-  '{B} was on a sofa':
-      '{B:S} estava num sofá',
+  '{B} was on a two-seat sofa':
+      '{B:S} estava num sofá de dois lugares',
   '{D} was in a corner':
       '{D:S} estava num canto',
   '{D} was in a corner. A potted plant fills one, and the two crossing squares you found are corners too.':

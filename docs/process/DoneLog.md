@@ -2504,3 +2504,11 @@ phone; committed and pushed.
   lists; the garden bench in a garden is an approved overlap of
   `test/lang/area_names_test.dart`. docs/Settings.md (the naming rule). Every pack made
   again.
+- **The lessons say the new names (owner, 2026-12-11, by multiple choice, "Update them"):**
+  after the renames the lessons' boards held a round rug, a two-seat sofa and a garden
+  bench while their sentences still said "the rug", "the sofa", "a bench". 13 English
+  lines of `tool/write_lessons.py` now name the kinds as the board does (lessons 3, 10,
+  11, 14 and 15), `lib/lessons/lessons.dart` written again, and every language's lesson
+  table re-keyed with its own name of the kind and its forms (de "Zweiersofa", "runden
+  Teppich"; fr "tapis rond"; pl "na okrągłym dywanie"; ro "covorul rotund"...: 13 lines in
+  each, 6 in pt-PT; agent drafts). No pack changed.

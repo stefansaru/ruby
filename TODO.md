@@ -806,9 +806,6 @@ in docs/History.md). Every item named here says what is left.
   owner's look on the phone, then place by place; **the modern drafts redrawn in the new
   style** (their designs kept as the brief). The Vintage and historical places' art is
   drawn straight to the guide.
-- **After the renames (owner, 2026-12-11, by multiple choice):** "garden bench" kept beside
-  the Garden areas (the overlap approved); the lessons' sentences updated to the new names
-  ("the round rug", "the two-seat sofa", "a garden bench") in every language.
 - **The Vintage places in the books (owner, 2026-12-11, by multiple choice):** "Replace
   three chapters": the books keep twelve chapters; the Train, the Ship and the Hotel step
   out and their Vintage twins (the Steam Train, the Ocean Liner, the Grand Hotel) take

@@ -158,8 +158,8 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Objetos onde ficar, objetos que bloqueiam e o que é ao lado',
   'Two kinds of objects':
       'Dois tipos de objetos',
-  'Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a fireplace, a potted plant. No {one} can be there.':
-      'Em alguns objetos pode ficar {one:um} {one}: uma cama, um tapete, uma cadeira. Outros bloqueiam o quadrado: uma lareira, uma planta em vaso. Ninguém pode ficar ali.',
+  'Some objects can hold a {one}: a bed, a round rug, a chair. Others block their square: a fireplace, a potted plant. No {one} can be there.':
+      'Em alguns objetos pode ficar {one:um} {one}: uma cama, um tapete redondo, uma cadeira. Outros bloqueiam o quadrado: uma lareira, uma planta em vaso. Ninguém pode ficar ali.',
   'A wide object':
   // ChatGPT + Gemini (second opinion), 2026-12-06: wide, not big.
       'Um objeto largo',
@@ -171,10 +171,10 @@ const Map<String, String> ptbrLessons = <String, String>{
   'So {A} is on one of its two squares. Either way {A} is in row 1, and nobody else is. Leave {A} for now.':
   // ChatGPT review, 2026-12-07: "da cama", not "dela"; the row said plainly.
       'Então {A} está em um dos dois quadrados da cama. Em qualquer um deles, {A} está na linha 1, e mais ninguém pode ficar nessa linha. Deixe {A} para depois.',
-  '{C} was on the rug':
-      '{C:S} estava no tapete',
-  'There is one rug. Tap it.':
-      'Só há um tapete. Toque nele.',
+  '{C} was on the round rug':
+      '{C:S} estava no tapete redondo',
+  'There is one round rug. Tap it.':
+      'Só há um tapete redondo. Toque nele.',
   'Beside the fireplace':
       'Ao lado da lareira',
   '{B} was **beside** a fireplace: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.':
@@ -506,8 +506,8 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Cada [[grid|grade]] tem as suas linhas e colunas, numeradas a partir de 1, por isso a afirmação diz de qual grade fala. Qualquer um pode estar em qualquer uma das duas.',
   '{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.':
       '{A:S} estava na Cozinha, em um canto da [[grid|grade]]. A Cozinha tem um.',
-  "{B} was on the sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.":
-      '{B:S} estava no sofá, na coluna 3 do Andar de Baixo: linha 1 ou linha 2. No Andar de Baixo, a linha 1 é {A:de}.',
+  "{B} was on the two-seat sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.":
+      '{B:S} estava no sofá de dois lugares, na coluna 3 do Andar de Baixo: linha 1 ou linha 2. No Andar de Baixo, a linha 1 é {A:de}.',
   'Same position':
       'Mesma posição',
   '**Same position**, on [[twogrids|another grid]]: the same row and the same column. {B} is on {sq:1:C2}, so {D} is on {sq:2:C2}.':
@@ -531,9 +531,9 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Ver e passos',
   'Seeing an object, steps apart, an object on two sides':
       'Ver um objeto, passos de distância, um objeto em dois lados',
-  '{D} was on a bench. There is one.':
+  '{D} was on a garden bench. There is one.':
   // ChatGPT review, 2026-12-07: the one bench (GEN-074).
-      '{D:S} estava no banco. Só há um.',
+      '{D:S} estava no banco de jardim. Só há um.',
   'On exactly 2 sides':
       'Em exatamente 2 lados',
   // owner, 2026-12-06 (review walkthrough): the English changed.
@@ -649,10 +649,10 @@ const Map<String, String> ptbrLessons = <String, String>{
   'Two who fill two columns, and a row only one can reach':
   // ChatGPT + Gemini (second opinion), 2026-12-06 (Gemini's text): not "aonde só um chega". Read in Portugal too.
       'Dois em duas colunas e uma linha onde só um pode ficar',
-  'Chairs and rugs':
-      'Cadeiras e tapetes',
-  '{A} was on a chair and {B} on a rug. All three chairs and both rugs are in columns 1 and 2.':
-      '{A:S} estava em uma cadeira e {B} em um tapete. As três cadeiras e os dois tapetes ficam todos nas colunas 1 e 2.',
+  'Chairs and round rugs':
+      'Cadeiras e tapetes redondos',
+  '{A} was on a chair and {B} on a round rug. All three chairs and both round rugs are in columns 1 and 2.':
+      '{A:S} estava em uma cadeira e {B} em um tapete redondo. As três cadeiras e os dois tapetes redondos ficam todos nas colunas 1 e 2.',
   'Two {ones}, two columns':
   // ChatGPT review, 2026-12-07: English's {ones} restored; digits, so
   // no numeral to agree.
@@ -661,13 +661,13 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Sejam quais forem os quadrados, {A} e {B} ocupam as colunas 1 e 2, uma coluna cada. Mais ninguém pode estar nessas duas colunas.',
   'Only one can reach row 4':
       'Só um chega à linha 4',
-  'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
+  'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
   // ChatGPT review, 2026-12-07: no rug there, not {B} without a rug.
-      'Toda linha tem alguém. Na linha 4, uma planta em vaso e duas roseiras deixam só dois quadrados livres, os dois nas colunas 1 e 2. Quem está nessa linha é {A} ou {B}. Como não há tapete ali, não pode ser {B}. É {A}.',
+      'Toda linha tem alguém. Na linha 4, uma planta em vaso e duas roseiras deixam só dois quadrados livres, os dois nas colunas 1 e 2. Quem está nessa linha é {A} ou {B}. Como não há tapete redondo ali, não pode ser {B}. É {A}.',
   'The chair in row 4.':
       'A cadeira da linha 4.',
-  "Column 2 is {A}'s now. {B} takes the rug in column 1.":
-      'Agora a coluna 2 é {A:de}. {B:S} fica com o tapete da coluna 1.',
+  "Column 2 is {A}'s now. {B} takes the round rug in column 1.":
+      'Agora a coluna 2 é {A:de}. {B:S} fica com o tapete redondo da coluna 1.',
   'One free square':
       'Um só quadrado livre',
   'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
@@ -696,9 +696,9 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Quadrados de cruzamento',
   'Crossing squares: where nobody else can be':
       'Quadrados de cruzamento: onde mais ninguém pode estar',
-  '{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.':
+  '{C} was on the round rug. It is in the Bedroom, so {C} was in the Bedroom.':
   // ChatGPT + Gemini review, 2026-12-06: "Ele" read as a person.
-      '{C:S} estava no tapete. O tapete fica no Quarto, então {C} estava no Quarto.',
+      '{C:S} estava no tapete redondo. O tapete redondo fica no Quarto, então {C} estava no Quarto.',
   'Two chairs':
       'Duas cadeiras',
   '{A} was on a chair. The two chairs are in different rows and different columns.':
@@ -707,11 +707,11 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Quadrados de cruzamento',
   "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can be on them.":
       'Imagine as cadeiras como dois cantos de um retângulo. Cada um dos outros dois cantos fica na linha de uma cadeira e na coluna da outra. Seja qual for a cadeira {A:de}, mais ninguém pode ocupar esses dois cantos.',
-  '{B} was on a sofa':
-      '{B:S} estava em um sofá',
-  "One sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.":
+  '{B} was on a two-seat sofa':
+      '{B:S} estava em um sofá de dois lugares',
+  "One two-seat sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.":
   // ChatGPT + Gemini (second opinion), 2026-12-06: the square is ruled out, not taken off. Read in Portugal too.
-      'Um sofá fica na linha 1, e o outro na coluna 5. A coluna {C:de} elimina um dos quadrados do primeiro sofá. Por isso, sobram três quadrados para {B}.',
+      'Um sofá de dois lugares fica na linha 1, e o outro na coluna 5. A coluna {C:de} elimina um dos quadrados do primeiro sofá. Por isso, sobram três quadrados para {B}.',
   'One square lines up with all':
       'Um quadrado alinhado com todos',
   'The top right corner is in row 1 and in column 5: it shares a line with all three squares left for {B}. Wherever {B} is, nobody else can be on that corner.':
@@ -725,8 +725,8 @@ const Map<String, String> ptbrLessons = <String, String>{
       'Toque no canto que sobra.',
   "The chair in row 5 is in {D}'s row.":
       'A cadeira da linha 5 está na linha {D:de}.',
-  "Column 5 is {D}'s, so {B} is on the sofa in row 1, on the square that is left.":
-      'A coluna 5 é {D:de}, por isso {B} está no sofá da linha 1, no quadrado que sobra.',
+  "Column 5 is {D}'s, so {B} is on the two-seat sofa in row 1, on the square that is left.":
+      'A coluna 5 é {D:de}, por isso {B} está no sofá de dois lugares da linha 1, no quadrado que sobra.',
   'Squares nobody else can take':
   // ChatGPT + Gemini review, 2026-12-06 (38 letters, about 30).
       'Onde mais ninguém pode ficar',

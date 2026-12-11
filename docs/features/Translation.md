@@ -797,8 +797,9 @@ English and Romanian approved; French, Spanish, Portuguese and Polish are agent 
   which names is decided once in `base.dart` (`climbLine`, `barredLine`); a language only
   says the shape, with its own preposition per area and per object. Spanish, French,
   Polish and Portuguese are agent drafts (TODO 142).
-- **Lesson 15** opens "{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom." /
-  "{C} era pe covor. Covorul este în dormitor, deci {C} era în dormitor." (problem 93).
+- **Lesson 15** opens "{C} was on the round rug. It is in the Bedroom, so {C} was in the
+  Bedroom." / "{C} era pe covorul rotund. Covorul rotund este în dormitor, deci {C} era în
+  dormitor." (problem 93; "the rug" / "pe covor" until the renames of 2026-12-11).
 - **The new26 objects** (owner, 2026-12-05, "Approve renames"): the kind names of the room
   audit shared a word with an area of their place or held another object's name, so
   English shows twelve of them by another name (`enObjects`; the ids keep the drawings'

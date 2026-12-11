@@ -161,8 +161,8 @@ const Map<String, String> frLessons = <String, String>{
       "Être sur un objet, cases bloquées et sens de « à côté »",
   'Two kinds of objects':
       "Deux sortes d'objets",
-  'Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a fireplace, a potted plant. No {one} can be there.':
-      "On peut être sur certains objets : un lit, un tapis, une chaise. D'autres bloquent leur case : une cheminée, une plante en pot. {one:Aucun} ne peut y être.",
+  'Some objects can hold a {one}: a bed, a round rug, a chair. Others block their square: a fireplace, a potted plant. No {one} can be there.':
+      "On peut être sur certains objets : un lit, un tapis rond, une chaise. D'autres bloquent leur case : une cheminée, une plante en pot. {one:Aucun} ne peut y être.",
   // "{one:Aucun}" above: "No {one}", so "Aucun chat" to the cats (ChatGPT +
   // Gemini review, 2026-12-06; "Personne" in every story until then).
   'A wide object':
@@ -173,10 +173,10 @@ const Map<String, String> frLessons = <String, String>{
       "{A:Le} était sur le lit",
   'So {A} is on one of its two squares. Either way {A} is in row 1, and nobody else is. Leave {A} for now.':
       "{A:Le} est donc sur l'une de ses deux cases. Dans les deux cas, {A} est dans la ligne 1, et personne d'autre n'y est. Laissez {A} pour l'instant.",
-  '{C} was on the rug':
-      "{C} était sur le tapis",
-  'There is one rug. Tap it.':
-      "Il y a un seul tapis. Touchez-le.",
+  '{C} was on the round rug':
+      "{C} était sur le tapis rond",
+  'There is one round rug. Tap it.':
+      "Il y a un seul tapis rond. Touchez-le.",
   'Beside the fireplace':
       'À côté de la cheminée',
   '{B} was **beside** a fireplace: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.':
@@ -500,8 +500,8 @@ const Map<String, String> frLessons = <String, String>{
       "Chaque [[grid|grille]] a ses propres lignes et colonnes, numérotées à partir de 1 : une déclaration dit donc de quelle grille elle parle. Chacun peut être sur l'une ou l'autre grille.",
   '{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.':
       "{A:Le} était dans la Cuisine, dans un coin de la [[grid|grille]]. La Cuisine en a un seul.",
-  "{B} was on the sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.":
-      "{B:Le} était sur le canapé, dans la colonne 3 du Rez-de-chaussée : ligne 1 ou ligne 2. Là, la ligne 1 est celle {A:de}.",
+  "{B} was on the two-seat sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.":
+      "{B:Le} était sur le canapé deux places, dans la colonne 3 du Rez-de-chaussée : ligne 1 ou ligne 2. Là, la ligne 1 est celle {A:de}.",
   'Same position':
       "Même position",
   '**Same position**, on [[twogrids|another grid]]: the same row and the same column. {B} is on {sq:1:C2}, so {D} is on {sq:2:C2}.':
@@ -526,8 +526,8 @@ const Map<String, String> frLessons = <String, String>{
       "Voir et compter les pas",
   'Seeing an object, steps apart, an object on two sides':
       "Voir un objet, les pas d'écart, un objet sur deux côtés",
-  '{D} was on a bench. There is one.':
-      "{D} était sur un banc. Il y en a un seul.",
+  '{D} was on a garden bench. There is one.':
+      "{D} était sur un banc de jardin. Il y en a un seul.",
   'On exactly 2 sides':
       "Sur exactement 2 côtés",
   // owner, 2026-12-06 (review walkthrough): the English changed.
@@ -634,10 +634,10 @@ const Map<String, String> frLessons = <String, String>{
   'Two who fill two columns, and a row only one can reach':
       // Within 60 (ChatGPT + Gemini review, 2026-12-06).
       "Deux qui occupent deux colonnes et une ligne pour un seul",
-  'Chairs and rugs':
-      "Chaises et tapis",
-  '{A} was on a chair and {B} on a rug. All three chairs and both rugs are in columns 1 and 2.':
-      "{A:Le} était sur une chaise et {B} sur un tapis. Les trois chaises et les deux tapis sont tous dans les colonnes 1 et 2.",
+  'Chairs and round rugs':
+      "Chaises et tapis ronds",
+  '{A} was on a chair and {B} on a round rug. All three chairs and both round rugs are in columns 1 and 2.':
+      "{A:Le} était sur une chaise et {B} sur un tapis rond. Les trois chaises et les deux tapis ronds sont tous dans les colonnes 1 et 2.",
   'Two {ones}, two columns':
       "Deux {ones}, deux colonnes",
   'Whichever squares they take, {A} and {B} fill columns 1 and 2 between them, one each. Nobody else can be in those two columns.':
@@ -645,12 +645,12 @@ const Map<String, String> frLessons = <String, String>{
   'Only one can reach row 4':
       // Within 30, no movement verb (ChatGPT + Gemini (second opinion), 2026-12-06).
       "Un seul pour la ligne 4",
-  'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.':
-      "Chaque ligne contient quelqu'un. Dans la ligne 4, une plante en pot et deux rosiers laissent deux cases, toutes deux dans les colonnes 1 et 2. C'est donc {A} ou {B}, et il n'y a pas de tapis pour {B} dans cette ligne. C'est {A}.",
+  'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
+      "Chaque ligne contient quelqu'un. Dans la ligne 4, une plante en pot et deux rosiers laissent deux cases, toutes deux dans les colonnes 1 et 2. C'est donc {A} ou {B}, et il n'y a pas de tapis rond pour {B} dans cette ligne. C'est {A}.",
   'The chair in row 4.':
       "La chaise de la ligne 4.",
-  "Column 2 is {A}'s now. {B} takes the rug in column 1.":
-      "La colonne 2 est maintenant celle {A:de}. {B:Le} prend le tapis de la colonne 1.",
+  "Column 2 is {A}'s now. {B} takes the round rug in column 1.":
+      "La colonne 2 est maintenant celle {A:de}. {B:Le} prend le tapis rond de la colonne 1.",
   'One free square':
       "Une seule case libre",
   'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
@@ -675,8 +675,8 @@ const Map<String, String> frLessons = <String, String>{
       "Cases croisées",
   'Crossing squares: where nobody else can be':
       "Les cases croisées : là où personne d'autre ne peut être",
-  '{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.':
-      '{C} était sur le tapis. Il est dans la Chambre, donc {C} était dans la Chambre.',
+  '{C} was on the round rug. It is in the Bedroom, so {C} was in the Bedroom.':
+      '{C} était sur le tapis rond. Il est dans la Chambre, donc {C} était dans la Chambre.',
   'Two chairs':
       "Deux chaises",
   '{A} was on a chair. The two chairs are in different rows and different columns.':
@@ -685,10 +685,10 @@ const Map<String, String> frLessons = <String, String>{
       "Cases croisées",
   "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can be on them.":
       "Imaginez que les deux chaises forment deux coins opposés d'un rectangle. Chacun des deux autres coins est dans la même ligne que l'une des chaises et dans la même colonne que l'autre. Quelle que soit la chaise {A:de}, personne d'autre ne peut se mettre sur ces coins.",
-  '{B} was on a sofa':
-      "{B:Le} était sur un canapé",
-  "One sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.":
-      "Un canapé est dans la ligne 1, l'autre dans la colonne 5. La colonne {C:de} élimine une case du premier : il reste trois cases pour {B}.",
+  '{B} was on a two-seat sofa':
+      "{B:Le} était sur un canapé deux places",
+  "One two-seat sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.":
+      "Un canapé deux places est dans la ligne 1, l'autre dans la colonne 5. La colonne {C:de} élimine une case du premier : il reste trois cases pour {B}.",
   'One square lines up with all':
       "Une case alignée avec les trois",
   'The top right corner is in row 1 and in column 5: it shares a line with all three squares left for {B}. Wherever {B} is, nobody else can be on that corner.':
@@ -701,8 +701,8 @@ const Map<String, String> frLessons = <String, String>{
       "Touchez le coin qui reste.",
   "The chair in row 5 is in {D}'s row.":
       "La chaise de la ligne 5 est dans la ligne {D:de}.",
-  "Column 5 is {D}'s, so {B} is on the sofa in row 1, on the square that is left.":
-      "La colonne 5 est celle {D:de} : {B} est donc sur le canapé de la ligne 1, sur la case qui reste.",
+  "Column 5 is {D}'s, so {B} is on the two-seat sofa in row 1, on the square that is left.":
+      "La colonne 5 est celle {D:de} : {B} est donc sur le canapé deux places de la ligne 1, sur la case qui reste.",
   'Squares nobody else can take':
       // Within a step title (ChatGPT + Gemini review, 2026-12-06; 46 letters
       // until then).

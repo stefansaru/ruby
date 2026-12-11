@@ -135,10 +135,10 @@ LESSONS = [
         say("On your own", "Solve this case on your own. {TheV} goes last, on the square that is left."),
     ]),
     ("Objects you can be on, objects that block, and what beside means", True, [
-        say("Two kinds of objects", "Some objects can hold a {one}: a bed, a rug, a chair. Others block their square: a fireplace, a potted plant. No {one} can be there.", GRID),
+        say("Two kinds of objects", "Some objects can hold a {one}: a bed, a round rug, a chair. Others block their square: a fireplace, a potted plant. No {one} can be there.", GRID),
         say("A wide object", "The bed covers two squares. Whoever is **on** the bed is on one of them.", sq("A1", "B1")),
         say("{A} was on the bed", "So {A} is on one of its two squares. Either way {A} is in row 1, and nobody else is. Leave {A} for now.", row("1")),
-        place("{C} was on the rug", "There is one rug. Tap it.", "C", "C3"),
+        place("{C} was on the round rug", "There is one round rug. Tap it.", "C", "C3"),
         say("Beside the fireplace", "{B} was **beside** a fireplace: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.", sq("A3", "B4")),
         say("Not through a wall", "These two squares touch the fireplace too, but they are in other [[area|areas]]. A wall is in between: not beside.", sq("B2", "C3")),
         say("Not at a corner", "These two touch the fireplace only at a corner. For beside, diagonals never count.", sq("A4", "C4")),  # owner, 2026-12-06 (review walkthrough)
@@ -248,7 +248,7 @@ LESSONS = [
         say("Its own numbers", "Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.",
             "Spot.grid(1)"),
         place("Place {A}", "{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.", "A", "1:A1"),
-        place("Place {B}", "{B} was on the sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.", "B", "1:C2"),
+        place("Place {B}", "{B} was on the two-seat sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.", "B", "1:C2"),
         say("Same position", "**Same position**, on [[twogrids|another grid]]: the same row and the same column. {B} is on {sq:1:C2}, so {D} is on {sq:2:C2}.",
             sq("1:C2", "2:C2")),
         place("Place {D}", "Tap {sq:2:C2}.", "D", "2:C2"),
@@ -258,7 +258,7 @@ LESSONS = [
         tip("Another area", "Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Hall."),
     ]),
     ("Seeing an object, steps apart, an object on two sides", True, [
-        place("Place {D}", "{D} was on a bench. There is one.", "D", "D4"),
+        place("Place {D}", "{D} was on a garden bench. There is one.", "D", "D4"),
         say("On exactly 2 sides", "{C} had a bin on **exactly 2 sides**: two of the four squares above, below, left and right of that square hold a bin, in the [[samearea|same area]]. Only one square has a bin above and a bin below.", sq("E2")),  # owner, 2026-12-06 (review walkthrough)
         place("Place {C}", "Tap {sq:E2}.", "C", "E2"),
         say("Seeing", "To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these two squares it is.",
@@ -302,14 +302,14 @@ LESSONS = [
     # its intersection, both the crossing kind (asserted in
     # test/data/lessons_test.dart).
     ("Two who fill two columns, and a row only one can reach", True, [
-        say("Chairs and rugs", "{A} was on a chair and {B} on a rug. All three chairs and both rugs are in columns 1 and 2.",
+        say("Chairs and round rugs", "{A} was on a chair and {B} on a round rug. All three chairs and both round rugs are in columns 1 and 2.",
             sq("A1", "B2", "B4", "A3", "B5")),
         say("Two {ones}, two columns", "Whichever squares they take, {A} and {B} fill columns 1 and 2 between them, one each. Nobody else can be in those two columns.",
             sq("A1", "A2", "A3", "A4", "A5", "B1", "B2", "B3", "B4", "B5")),
-        say("Only one can reach row 4", "Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no rug there. It is {A}.",
+        say("Only one can reach row 4", "Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.",
             row("4")),
         place("Place {A}", "The chair in row 4.", "A", "B4"),
-        place("Place {B}", "Column 2 is {A}'s now. {B} takes the rug in column 1.", "B", "A3"),
+        place("Place {B}", "Column 2 is {A}'s now. {B} takes the round rug in column 1.", "B", "A3"),
         say("One free square", "Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.",
             row("2")),
         say("Beside a rose bush", "{D} was beside a rose bush. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.",
@@ -320,11 +320,11 @@ LESSONS = [
         tip("Rows and columns that are full", "Two {ones} who can only be in the same two columns fill them between them. So do two in two rows, or three in three. Nobody else fits there."),
     ]),
     ("Crossing squares: where nobody else can be", True, [
-        place("Place {C}", "{C} was on the rug. It is in the Bedroom, so {C} was in the Bedroom.", "C", "C4"),
+        place("Place {C}", "{C} was on the round rug. It is in the Bedroom, so {C} was in the Bedroom.", "C", "C4"),
         say("Two chairs", "{A} was on a chair. The two chairs are in different rows and different columns.", sq("A2", "B5")),
         say("Crossing squares", "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can be on them.",
             sq("A5", "B2")),
-        say("{B} was on a sofa", "One sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.",
+        say("{B} was on a two-seat sofa", "One two-seat sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.",
             sq("D1", "E2", "E3")),
         say("One square lines up with all", "The top right corner is in row 1 and in column 5: it shares a line with all three squares left for {B}. Wherever {B} is, nobody else can be on that corner.",
             sq("E1", "D1", "E2", "E3")),
@@ -332,7 +332,7 @@ LESSONS = [
             sq("A1", "A5", "E1")),
         place("Place {D}", "Tap the corner that is left.", "D", "E5"),
         place("Place {A}", "The chair in row 5 is in {D}'s row.", "A", "A2"),
-        place("Place {B}", "Column 5 is {D}'s, so {B} is on the sofa in row 1, on the square that is left.", "B", "D1"),
+        place("Place {B}", "Column 5 is {D}'s, so {B} is on the two-seat sofa in row 1, on the square that is left.", "B", "D1"),
         place("The last square", "Row 3 and column 2 are left.", "V", "B3"),
         tip("Squares nobody else can take", "When every square left for someone shares a row or a column with one square, nobody else can be on it. A hint lights such squares too."),
     ]),
