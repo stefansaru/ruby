@@ -5,7 +5,6 @@
 // read the way a player reads them: through each language's wording, case
 // by case, mode by mode.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ruby/data/title_words.dart';
 import 'package:ruby/engine/atoms.dart';
 import 'package:ruby/engine/glossary.dart';
 import 'package:ruby/engine/lang/catalogue.dart';
@@ -149,14 +148,6 @@ void main() {
       }
       for (final f in <Find>[...detectiveFinds, ...catFinds]) {
         scan(l, found, 'find ${f.key}', w.name(NameKind.find, f.key));
-      }
-      for (final a in <String>{
-        ...titleAdjectives,
-        ...christmasTitleAdjectives,
-        ...catTitleAdjectives,
-      }) {
-        if (!w.knows(NameKind.titleAdjective, a)) continue;
-        scan(l, found, 'title word $a', w.name(NameKind.titleAdjective, a));
       }
     }
     expect(found, isEmpty, reason: found.take(20).join('\n'));

@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
-import 'package:ruby/data/title_words.dart';
 import 'package:ruby/engine/atoms.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
@@ -16,7 +15,6 @@ import 'package:ruby/gen/gen_case.dart';
 import 'package:ruby/gen/gen_check.dart';
 import 'package:ruby/gen/gen_config.dart';
 import 'package:ruby/gen/gen_packs.dart';
-import 'package:ruby/gen/gen_scene.dart';
 import 'package:ruby/services/random_case.dart';
 
 String plain(String s) => s.replaceAll('**', '');
@@ -128,18 +126,12 @@ void main() {
       }
     });
 
-    test('GEN-042 every case names what is lost, in its title too', () {
-      final titles = <String>{};
+    test('GEN-042 GEN-033 every case names what is lost, and no title', () {
       final lostIn = <String, Set<String>>{};
       for (final c in cases) {
         expect(lostThings, contains(c.lost), reason: c.id);
-        final words = lostName(c.lost!).split(' ');
-        expect(
-          c.title.toLowerCase(),
-          contains('${words.last} in the '),
-          reason: c.id,
-        );
-        expect(titles.add(c.title), isTrue, reason: 'twice: ${c.title}');
+        // The case titles were retired on 2026-12-11 (owner, batch 6).
+        expect(c.title, isEmpty, reason: c.id);
         expect(titleFault(c), isNull, reason: c.id);
         lostIn.putIfAbsent(c.setting, () => <String>{}).add(c.lost!);
         final lost = c.people[c.silent];
@@ -153,33 +145,12 @@ void main() {
       for (final things in lostIn.values) {
         expect(things, hasLength(lostThings.length));
       }
-      // Twelve hundred cases (six hundred until 2026-12-09), no title twice
-      // in a level (GEN-033 as amended on 2026-12-03: the adjective fits
-      // what is lost, so a thing has fewer than the turns; the area tells
-      // the titles apart).
-      expect(titles, hasLength(1200));
+      // Twelve hundred cases (six hundred until 2026-12-09).
+      expect(cases, hasLength(1200));
       expect(lostThings, hasLength(10));
-      expect(christmasTitleCount, 120);
       // The reindeer are characters now: none is lost any more.
       expect(lostThings, isNot(contains('reindeer')));
       expect(lostThings.last, 'toy_drum');
-    });
-
-    test('GEN-042 no title is the name of one of the cast', () {
-      // "The Frosty Star" would read as the snowman's star.
-      for (final thing in lostThings) {
-        final seen = <String>{};
-        for (var i = 0; i < christmasTitleCount; i++) {
-          final title = christmasTitle(thing, i);
-          // The adjectives that fit the thing, counted round.
-          if (i < titleAdjectivesFor(lostTitleNoun(thing)).length) {
-            expect(seen.add(title), isTrue, reason: title);
-          }
-          for (final m in christmasCast) {
-            expect(title.split(' '), isNot(contains(m.name)), reason: title);
-          }
-        }
-      }
     });
 
     test('GEN-042 only the cast appear, with no look but the three', () {
@@ -470,14 +441,7 @@ void main() {
         final slot = entries[i];
         final made = generateCase(slot).result;
         expect(made, isNotNull);
-        // The title as the build left it (`distinctTitles` may move it to
-        // another area or adjective, GEN-033).
-        final shipped = parseCase(christmasPackCases[i]);
-        expect(titleFault(shipped), isNull);
-        expect(
-          writeCase(made!.copyWith(title: shipped.title)),
-          christmasPackCases[i].trimLeft(),
-        );
+        expect(writeCase(made!), christmasPackCases[i].trimLeft());
       }
     });
 
@@ -606,7 +570,7 @@ void main() {
       final c = parseCase(text);
       expect(c.lost, isNotNull);
       expect(writeCase(c), text.trimLeft());
-      expect(parseCase(writeCase(c.copyWith(title: 'Other'))).lost, c.lost);
+      expect(parseCase(writeCase(c)).lost, c.lost);
     });
 
     test('GEN-042 refuses a thing nobody loses, and a second line', () {
@@ -733,10 +697,6 @@ void main() {
         expect(
           all.where((String s) => s.contains('the $name')),
           hasLength(greaterThan(11)),
-        );
-        expect(
-          christmasTitle(thing, 0),
-          'The Missing ${names[thing]!.split(' ').map((String w) => w[0].toUpperCase() + w.substring(1)).join(' ')}',
         );
         for (final said in <String>[card, solved]) {
           for (final word in <String>['murder', 'victim', 'cat', 'mouse']) {

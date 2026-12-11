@@ -33,9 +33,10 @@ roGlossary = <String, (String, String)>{
   ),
   'grid': (
     'Grilă',
+    // "{thing}": item 310, 2026-12-11 (agent draft, TODO 142).
     'Toată tabla de căsuțe. Nu sunt niciodată {two} pe același rând sau pe '
-        'aceeași coloană. Unele cazuri au două grile, fiecare cu rândurile și '
-        'coloanele ei.',
+        'aceeași coloană, iar {thing} are un rând și o coloană doar ale lui. '
+        'Unele cazuri au două grile, fiecare cu rândurile și coloanele ei.',
   ),
   'rowcol': (
     'Rând și coloană',
@@ -69,13 +70,14 @@ roGlossary = <String, (String, String)>{
   // "aflată chiar deasupra, dedesubt, la stânga sau la dreapta" here and
   // in 'sides': Gemini review + agent, 2026-12-06.
   // A counter where staff stand (GEN-099; owner, 2026-12-11: agent draft, TODO 142).
+  // "În spatele", not "după" (owner, 2026-12-11, night, batch 8).
   'behind': (
-    'După',
+    'În spatele',
     'Unele tejghele, ca aceea dintr-un magazin, de la un bar sau '
         'dintr-o bancă, au loc în spate pentru cine servește. Cine stă în '
-        'căsuța unei astfel de tejghele este **după** ea. Căsuțele din '
-        'fața ei nu contează, iar cine e după o tejghea lungă nu e '
-        '**lângă** ea.',
+        'căsuța unei astfel de tejghele este **în spatele** ei. Căsuțele '
+        'din fața ei nu contează, iar cine e în spatele unei tejghele lungi '
+        'nu e **lângă** ea.',
   ),
   'beside': (
     'Lângă',
@@ -301,6 +303,12 @@ mixin RoGlossary on WordingBase {
       plainTermText(id, mode) ??
       (id == 'on' && mode == Mode.cat ? roOnCats : roGlossary[id]!.$2)
       // The thing after "nici" in the dative (owner, 2026-12-06 (review walkthrough)).
+      // The find as a thing (the Grid card, item 310, 2026-12-11).
+      .replaceAll('{thing}', switch (mode) {
+        Mode.detective => 'lucrul pierdut',
+        Mode.cat => 'lucrul ascuns',
+        Mode.christmas => 'lucrul pierdut',
+      })
       .replaceAll('{Vdat}', switch (mode) {
         Mode.detective => 'lucrului pierdut',
         Mode.cat => 'lucrului ascuns sau pierdut',

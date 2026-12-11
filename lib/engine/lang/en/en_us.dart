@@ -81,36 +81,6 @@ const Map<String, String> usFinds = <String, String>{
   'sardine_tin': 'sardine can',
 };
 
-/// Title adjectives (`NameKind.titleAdjective`).
-const Map<String, String> usTitleAdjectives = <String, String>{
-  'Cosy': 'Cozy',
-  'Favourite': 'Favorite',
-  'Travelling': 'Traveling',
-};
-
-/// Title nouns (`NameKind.titleNoun`).
-const Map<String, String> usTitleNouns = <String, String>{
-  'Deckchair': 'Beach Chair',
-  'Sunhat': 'Sun Hat',
-  'Lifebelt': 'Life Preserver',
-  'Pavement': 'Sidewalk',
-  'Satchel': 'Book Bag',
-  'Register': 'Attendance List',
-  'Timetable': 'Schedule',
-  'Carriage': 'Train Car',
-  'Torch': 'Flashlight',
-  'Rucksack': 'Backpack',
-  'Flask': 'Thermos',
-  'Guy Rope': 'Guy Line',
-  'Billycan': 'Camp Pot',
-  'Trolley': 'Service Cart',
-  'Catalogue': 'Catalog',
-  'Letterbox': 'Mailbox',
-  'Neighbour': 'Neighbor',
-  'Parcel': 'Package',
-  'Washing Line': 'Clothesline',
-};
-
 /// The lesson lines that read differently: a "tick" is a "check mark", a
 /// "red cross" a "red X", and one starts "over", not "again". Keyed by the
 /// British line, as tool/write_lessons.py has it; a test fails when a key
@@ -128,9 +98,9 @@ const Map<String, String> usLessons = <String, String>{
       '{A} turns green: the right square. The green check mark says the '
       'statement fits. The game then selects the next {one}.',
   'The red cross': 'The red X',
-  '{B} turns red: the wrong square. That square is in the Hills, so that statement '
+  '{B} turns red: the wrong square. That square is in the Field, so that statement '
           'has a tick. It is not in row 3, so that one has a red cross.':
-      '{B} turns red: the wrong square. That square is in the Hills, so that statement '
+      '{B} turns red: the wrong square. That square is in the Field, so that statement '
       'has a check mark. It is not in row 3, so that one has a red X.',
   'Start again': 'Start over',
   'Crossed out all round': 'Crossed out all around',
@@ -148,10 +118,10 @@ const Map<String, String> usLessons = <String, String>{
       'trash can below.',
   'A wall stops the view, unless it has a window or an open door there. Any object '
           'stops it too: from these two squares, a wall or a bin hides the '
-          'fountain. {Ones} do not.':
+          'street lamp. {Ones} do not.':
       'A wall stops the view, unless it has a window or an open door there. Any object '
       'stops it too: from these two squares, a wall or a trash can hides the '
-      'fountain. {Ones} do not.',
+      'street lamp. {Ones} do not.',
 };
 
 class WordingEnUs extends WordingEnGb {
@@ -165,8 +135,6 @@ class WordingEnUs extends WordingEnGb {
     NameKind.area => usAreas,
     NameKind.grid => usGrids,
     NameKind.find => usFinds,
-    NameKind.titleAdjective => usTitleAdjectives,
-    NameKind.titleNoun => usTitleNouns,
     NameKind.place => usPlaces,
     NameKind.trait || NameKind.lost || NameKind.opening => null,
   };

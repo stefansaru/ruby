@@ -301,3 +301,28 @@ class Look {
   /// After "bez", of several: "kapeluszy", "okularów", "szalików".
   final String withoutThem;
 }
+
+/// The masculine adjective [m] for a noun of gender [g]: "ciekawski",
+/// "ciekawska", "ciekawskie"; "ostatni", "ostatnia", "ostatnie"; "stary",
+/// "stara", "stare". A plural noun ("kajdanki") takes the same ending as
+/// a neuter one. The story's line of the find says it ("Zagubiony rubin");
+/// here since 2026-12-11, when the case titles that it was written for were
+/// retired (GEN-033).
+String adjectiveFor(String m, G g) {
+  if (g == G.m) return m;
+  final space = m.indexOf(' ');
+  final word = space < 0 ? m : m.substring(0, space);
+  final rest = space < 0 ? '' : m.substring(space);
+  final fem = g == G.f;
+  final String out;
+  if (word.endsWith('ki') || word.endsWith('gi')) {
+    final stem = word.substring(0, word.length - 1);
+    out = fem ? '${stem}a' : '${stem}ie';
+  } else if (word.endsWith('i')) {
+    out = fem ? '${word}a' : '${word}e';
+  } else {
+    final stem = word.substring(0, word.length - 1);
+    out = fem ? '${stem}a' : '${stem}e';
+  }
+  return '$out$rest';
+}

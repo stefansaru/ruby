@@ -1,5 +1,5 @@
 /// Romanian: the names. Objects, areas, grids, places, looks, finds, lost
-/// things, door and window. The title words are in ro_titles.dart.
+/// things, door and window.
 ///
 /// What Romanian grammar asks of a name, and how it is stored:
 ///
@@ -22,7 +22,6 @@ library;
 import '../../model.dart';
 import '../base.dart';
 import '../words.dart';
-import 'ro_titles.dart';
 
 /// A noun: gender ('m', 'f' or 'n'), bare singular, singular with the
 /// article. 'p' is a noun said only in the plural ("trepte", "treptele";
@@ -48,6 +47,43 @@ class RoNoun {
   /// "el", "ea" or "ele": the object as a pronoun ("pe el").
   String get it => plural ? (g == 'pm' ? 'ei' : 'ele') : (fem ? 'ea' : 'el');
 }
+
+/// The genitive of a counter where staff stand (GEN-099), which "în
+/// spatele" takes: the noun after "unei" or "unui" ("unei **tejghele de
+/// bar**"), the definite form ("**tejghelei de bar**") and the definite
+/// plural, for a rule line ("**tejghelelor de bar**"). The owner, 2026-12-11,
+/// night, by multiple choice (batch 8): "în spatele tejghelei" everywhere,
+/// statements and card ("după tejghea" until then). Agent draft (TODO 142).
+const Map<String, (String, String, String)> roBehindGenitives =
+    <String, (String, String, String)>{
+      'sales counter': (
+        'tejghele de vânzare',
+        'tejghelei de vânzare',
+        'tejghelelor de vânzare',
+      ),
+      'bar counter': ('tejghele de bar', 'tejghelei de bar', 'tejghelelor de bar'),
+      'coffee bar': (
+        'tejghele cu espressor',
+        'tejghelei cu espressor',
+        'tejghelelor cu espressor',
+      ),
+      'shop counter': ('case de marcat', 'casei de marcat', 'caselor de marcat'),
+      'reception desk': (
+        'birou de recepție',
+        'biroului de recepție',
+        'birourilor de recepție',
+      ),
+      'bank teller counter': (
+        'ghișeu de bancă',
+        'ghișeului de bancă',
+        'ghișeelor de bancă',
+      ),
+      'corner cafe counter': (
+        'bar de colț',
+        'barului de colț',
+        'barurilor de colț',
+      ),
+    };
 
 /// An area: the name on its tab, the preposition a sentence uses, the
 /// words between the preposition and the bold name (often none), and the
@@ -1079,8 +1115,6 @@ mixin RoNames on WordingBase {
     NameKind.find => roFinds.containsKey(key),
     NameKind.lost => roLost.containsKey(key),
     NameKind.opening => roOpenings.containsKey(key),
-    NameKind.titleNoun => roTitleNouns.containsKey(key),
-    NameKind.titleAdjective => roTitleAdjectives.containsKey(key),
   };
 
   @override
@@ -1093,8 +1127,6 @@ mixin RoNames on WordingBase {
     NameKind.find => roFinds[key]?.noun.sg,
     NameKind.lost => roLost[key]?.noun.sg,
     NameKind.opening => roOpenings[key]?.$1.sg,
-    NameKind.titleNoun => roTitleNouns[key]?.sg,
-    NameKind.titleAdjective => roTitleAdjectives[key]?.m,
   } ?? key;
 
   @override
@@ -1143,38 +1175,7 @@ mixin RoNames on WordingBase {
         };
       case NameKind.place:
         return <String, String>{'nume': roPlaces[key]!};
-      case NameKind.titleNoun:
-        final n = roTitleNouns[key]!;
-        return <String, String>{
-          'nearticulat': n.sg,
-          'articulat': n.def,
-          'gen': n.g,
-          'titlu': titleFrom('Curious', key),
-          'titlu cu „ultimul”': titleFrom('Last', key),
-        };
-      case NameKind.titleAdjective:
-        final a = roTitleAdjectives[key]!;
-        return <String, String>{
-          'cu „fotoliu” (n.)': a.title(roTitleNouns['Armchair']!, small),
-          'cu „stea” (f.)': a.title(roTitleNouns['Star']!, small),
-          'cu „ciorap” (m.)': a.title(roTitleNouns['Stocking']!, small),
-        };
     }
-  }
-
-  @override
-  String titleFrom(String adjective, String noun) {
-    final a = roTitleAdjectives[adjective];
-    final n = roTitleNouns[noun];
-    if (a == null || n == null) return 'The $adjective $noun';
-    return a.title(n, small);
-  }
-  /// "Rubinul ciudat în brutărie" (GEN-033; draft, TODO 142).
-  @override
-  String titleIn(String title, String area) {
-    final a = roAreas[area];
-    if (a == null) return '$title ($area)';
-    return '$title ${a.prep} ${a.words}';
   }
 
 }

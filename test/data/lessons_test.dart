@@ -85,7 +85,8 @@ void main() {
   // Owner, 2026-12-02: the statements of lessons 5, 8, 9 and 11 that the
   // solution never needed were removed or made useful, and the lessons keep
   // the map rules of the packs (GEN-056: at most two of a kind in a room;
-  // GEN-057: a grid's name agrees with its rooms).
+  // GEN-057: a grid's name agrees with its rooms); since 2026-12-11 the
+  // room rules too (GEN-029, GEN-048).
   test('APP-GAM-008 the solver uses every statement of every lesson, and '
       'every lesson keeps the map rules', () {
     for (var i = 0; i < lessons.length; i++) {
@@ -106,6 +107,30 @@ void main() {
       }
       expect(crowdedKind(c), isNull, reason: 'lesson ${i + 1}');
       expect(misplacedGrid(c), isNull, reason: 'lesson ${i + 1}');
+      // Since 2026-12-11, night (owner by multiple choice, batch 2, items
+      // 135 and 190: "refurnish the lessons"): the room rules of the packs
+      // too, every check of `checkShipped` that reads the map.
+      final rooms = <String, String? Function(CaseDef)>{
+        'GEN-029 misplacedObject': misplacedObject,
+        'misshapenObject': misshapenObject,
+        'GEN-048 bareRoom': bareRoom,
+        'looseMount': looseMount,
+        'looseBack': looseBack,
+        'counterBackShown': counterBackShown,
+        'GEN-099 behindFault': behindFault,
+        'looseWindowSeat': looseWindowSeat,
+        'dryPier': dryPier,
+        'looseBridge': looseBridge,
+        'shutOutdoors': shutOutdoors,
+        'smallWater': smallWater,
+        'waterBesideWater': waterBesideWater,
+        'naturalOpening': naturalOpening,
+        'uprightFence': uprightFence,
+        'placeOfOtherMode': placeOfOtherMode,
+      };
+      for (final rule in rooms.entries) {
+        expect(rule.value(c), isNull, reason: 'lesson ${i + 1}, ${rule.key}');
+      }
     }
   });
 
@@ -215,24 +240,38 @@ void main() {
         shown,
         hasLength(lessons.where((Lesson l) => l.atChristmas).length),
       );
-      expect(shown.length, lessThan(lessons.length));
+      // Every lesson at Christmas too since 2026-12-11, night (owner by
+      // multiple choice, batch 2, item 154: lesson 9 shown at Christmas).
+      expect(shown, hasLength(lessons.length));
       expect(lessonsFor(Mode.cat), hasLength(lessons.length));
       for (final lesson in shown) {
         final c = lessonCase(lesson, Mode.christmas);
         final plain = parseCase(lesson.text);
         expect(c.lost, isNotNull);
         expect(c.people[c.silent].id, lostId);
-        expect(c.people.first.name, 'Santa');
         expect(c.solution, plain.solution);
         expect(solveExact(c), hasLength(1));
-        // No statement in a Christmas lesson speaks of men, women or hats.
-        for (final clue in plain.clues) {
-          final said = describeClue(plain, clue);
-          expect(said, isNot(contains(' man')), reason: said);
-          expect(said, isNot(contains('woman')), reason: said);
-          expect(said, isNot(contains('hat')), reason: said);
+        // Each of the cast stands for one of the lesson's own gender and
+        // wears what the lesson gives them: a statement that counts men or
+        // hats means the same at Christmas.
+        for (var p = 0; p < c.people.length; p++) {
+          if (c.people[p].isSilent) continue;
+          expect(c.people[p].gender, plain.people[p].gender, reason: c.id);
+          expect(c.people[p].traits, plain.people[p].traits, reason: c.id);
         }
       }
+      // Lesson 9 at Christmas: the two hats, the glasses, the man Cora
+      // counts.
+      final nine = lessonCase(lessons[8], Mode.christmas);
+      expect(nine.people.map((Person p) => p.name).take(4), <String>[
+        'Mrs Claus',
+        'Santa',
+        'Juniper',
+        'Tinsel',
+      ]);
+      expect(nine.people[0].traits, <String>{'hat'});
+      expect(nine.people[1].traits, <String>{'glasses'});
+      expect(nine.people[3].traits, <String>{'hat'});
     },
   );
 
@@ -281,8 +320,9 @@ void main() {
     expect(
       lessonText(raw, x, Mode.christmas),
       // Characters at Christmas (owner, 2026-12-08; friends from 2026-12-01,
-      // "person" before).
-      'The present and the present: Santa is the one who found the '
+      // "person" before). Mrs Claus for Anna since 2026-12-11 (the cast by
+      // gender, for lesson 9 at Christmas); Santa until then.
+      'The present and the present: Mrs Claus is the one who found the '
       'present, one of the characters: a character.',
     );
     for (final l in lessons) {
@@ -413,7 +453,9 @@ void main() {
   // asks nothing. No English lesson line may name what is gone.
   test('APP-GAM-008 no lesson line names a control or a look that is gone', () {
     final gone = RegExp(
-      r'\*\*\+\*\*|"\+"|\blamp\b|\btoken|\bpawn|\bpiece|\bdisc\b|\bring\b|'
+      // "street lamp" is an object of the City (lesson 11 since 2026-12-11),
+      // not the lightbulb.
+      r'\*\*\+\*\*|"\+"|(?<!street )\blamp\b|\btoken|\bpawn|\bpiece|\bdisc\b|\bring\b|'
       r'\bcircle|\bSkip\b|Clear the board|victim|murder',
       caseSensitive: false,
     );

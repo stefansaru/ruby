@@ -214,16 +214,10 @@ List<GenConfig> bookCampaign(String book) {
           grids: <(int, int)>[(s.side, s.side)],
           // No pack seed is this large (the packs stay below 1.4 million).
           seed: 5000000 + b * 1000000 + n * 7919,
-          // The title names the find with an adjective that fits it
-          // (GEN-033): each find six times, under six adjectives.
-          titleIndex: book == 'christmas'
-              ? n ~/ drawnLostThings
-              : n ~/ catFinds.length,
           find: book == 'cat' ? catFinds[n % catFinds.length].name : null,
           traits: s.traits,
           lost: book == 'christmas'
-              // The things with drawings, each once under one adjective:
-              // no two cases of the book share a title.
+              // The things with drawings, each in turn.
               ? lostThings[n % drawnLostThings]
               : null,
         ),

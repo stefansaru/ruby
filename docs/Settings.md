@@ -594,22 +594,14 @@ French "Remise", Polish "Szopa", approved; docs/features/Translation.md).
 
 ## Titles
 
-**A case title names the case's find, with an adjective that fits it** ("The Sparkling
-Ruby", "The Sleepy Mouse", "The Twinkling Star"; GEN-033 as amended on 2026-12-03, owner,
-`input/problem46`: "make sure they make sense to what is depicted"; ruling "Audit all
-titles"). The adjectives per find are in `lib/data/title_words.dart`
-(`titleAdjectivesFor`). *Why:* a place's title word ("The Broken Pillow" in the Home) was
-on no map, and an adjective drawn from one list for every noun gave nonsense pairs.
-
-Each setting still has its twelve title words (`SettingDef.titles`, no word in two
-settings, 2026-11-25): no title uses them since 2026-12-03, and every language keeps
-their translations, so they can come back if the owner wants place words again.
+**A case has no title** since 2026-12-11, night (owner, batch 6: "retire the case titles";
+GEN-033); a place has no title words. What the titles were (the find with an adjective and
+an area, the twelve title words of each place before 2026-12-03) is in docs/History.md.
 
 ## The settings
 
 ### Home — grids: Downstairs, Upstairs
 
-Title words: Teacup, Key, Slipper, Doorbell, Curtain, Saucepan, Cushion, Doormat, Armchair, Teapot, Photograph, Blanket.
 
 **Arrangement (GEN-090, night of 2026-12-10):** a house round its hall. The Garden is a band
 along one side; the Hall (Downstairs) or the Landing (Upstairs) a corridor one square wide
@@ -684,7 +676,6 @@ see docs/process/DoneLog.md (2026-12-11, more22).
 
 ### Beach — grids: North Beach, South Beach
 
-Title words: Sandcastle, Seashell, Sunhat, Lighthouse, Tide, Deckchair, Lifebelt, Flip-Flop, Bucket, Crab, Postcard, Parasol.
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
@@ -726,7 +717,6 @@ Title words: Sandcastle, Seashell, Sunhat, Lighthouse, Tide, Deckchair, Lifebelt
 
 ### Forest — grids: East Woods, West Woods
 
-Title words: Acorn, Mushroom, Owl, Trail, Fern, Pinecone, Moss, Birdhouse, Hollow, Footprint, Axe, Birdsong.
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
@@ -777,7 +767,6 @@ bamboo in the Clearing.
 
 ### City — grids: Old Town, New Town
 
-Title words: Taxi, Newspaper, Tram, Alley, Rooftop, Briefcase, Pigeon, Signpost, Receipt, Umbrella, Pavement, Clocktower.
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
@@ -817,7 +806,6 @@ Title words: Taxi, Newspaper, Tram, Alley, Rooftop, Briefcase, Pigeon, Signpost,
 
 ### Farm — grids: Farmyard, Fields
 
-Title words: Scarecrow, Pitchfork, Rooster, Haystack, Milk Pail, Horseshoe, Wheelbarrow, Fence, Egg Basket, Weathervane, Gate, Harvest.
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
@@ -863,7 +851,6 @@ Title words: Scarecrow, Pitchfork, Rooster, Haystack, Milk Pail, Horseshoe, Whee
 
 ### School — grids: Ground Floor, First Floor
 
-Title words: Blackboard, Satchel, Ruler, Homework, Bell, Notebook, Chalk, Report Card, Lunchbox, Pencil, Register, Eraser.
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
@@ -904,7 +891,6 @@ Title words: Blackboard, Satchel, Ruler, Homework, Bell, Notebook, Chalk, Report
 
 ### Train — grids: Front Cars, Rear Cars
 
-Title words: Ticket, Luggage, Whistle, Timetable, Platform, Lantern, Carriage, Compartment, Signal, Tunnel, Berth, Luggage Rack.
 
 **Arrangement (GEN-092, night of 2026-12-10):** a row of cars across the grid's longer
 side, two squares deep (three on a grid of seven or more), the Engine two squares at one
@@ -1044,7 +1030,6 @@ Maybe we can draw something else instead?", then by multiple choice the deck hat
 be on it ("Bea is on the hatch."), as on the rope; its drawings `objects/deck_hatch.png` and
 `_2` hold the rope's until the new ones are drawn.
 
-Title words: Anchor, Porthole, Compass, Logbook, Lifebuoy, Rope, Gangway, Chart, Hammock, Spyglass, Sail, Cargo.
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
@@ -1097,7 +1082,6 @@ the ship's wheel is a landmark (GEN-045).
 
 ### Camp — grids: Lakeside, Hillside
 
-Title words: Marshmallow, Sleeping Bag, Torch, Rucksack, Tent Peg, Kettle, Flask, Songbook, Paddle, Guy Rope, Firewood, Billycan.
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
@@ -1139,7 +1123,6 @@ Title words: Marshmallow, Sleeping Bag, Torch, Rucksack, Tent Peg, Kettle, Flask
 
 ### Hotel — grids: Ground Floor, First Floor
 
-Title words: Room Key, Luggage Cart, Suite, Guestbook, Trolley, Towel, Minibar, Revolving Door, Elevator, Wake-Up Call, Pillow, Reservation.
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
@@ -1192,7 +1175,6 @@ GEN-073, and it stands with a chair, GEN-072).
 
 ### Park — grids: North Park, South Park
 
-Title words: Picnic, Kite, Duck, Bandstand, Ice Cream, Squirrel, Frisbee, Watering Can, Birdbath, Sundial, Carousel, Balloon.
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
@@ -1248,7 +1230,6 @@ word (GEN-069, `waitingForTheOwner`), as the bench and the long bench are.
 
 ### Museum — grids: Ground Floor, First Floor
 
-Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait, Relic, Display Case, Ticket Stub, Mask, Sculpture.
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
@@ -1297,8 +1278,7 @@ Storybook; **amended the same day: Detective only**, the owner: "We shouldn't ha
 neither in the Ocean Liner, nor the train, nor the hotel"); the first are **the Steam Train, the Ocean Liner and the Grand Hotel**, copies
 of the Train, the Ship and the Hotel, each with **a name of its own**; a Vintage place may
 change its floors, table tops, light and place strip besides its pictures, and keeps the
-people's heads, the finds and the title words of its mode (no title words of its own, so
-no title can repeat, GEN-033); the case list does not mark the period (the place's name
+people's heads and the finds of its mode; the case list does not mark the period (the place's name
 says it).
 
 **How a copy is written.** `lib/data/vintage.dart`: `periodCopy(base, id:, name:, rooms:,
@@ -1666,9 +1646,6 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
   Cat Cafe had only the Reading Nook and the Hall upstairs, too few for a grid of four by
   four, so its turn at a case of two grids went to the next place; with the Nap Room every
   place of every mode holds two grids.
-- A Cats place has no title words: a Cats case is named after its find ("The Sleepy
-  Mouse", `catTitleAdjectives` in title_words.dart), as a Christmas case after what is
-  lost.
 - **What a cat can be on is the cat table** (GEN-070; owner, 2026-12-04: "Cats can
   occupy very many objects e.g. tree, cat tree, bookcase maybe, etc.. but not
   swimmingpool or bathtub"; the table of `output/cat_rules/proposal_2026-12-04.md`,
@@ -1712,7 +1689,7 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
 The owner approved thirty-two places (2026-11-27). On that day sixteen were drawn and in
 the packs (twelve everyday, four Christmas); since 2026-12-02 seven of the waiting ones are
 in the Cats and Christmas packs too (GEN-061; the mode lists above). The other nine are written in
-`lib/data/more_settings.dart` (`moreSettings`), with their areas, objects and title words,
+`lib/data/more_settings.dart` (`moreSettings`), with their areas and objects,
 and **are in no pack and on no screen yet**.
 
 *Why they are kept apart:* the packs are drawn from `settings` and `christmasSettings`, so
@@ -1722,8 +1699,7 @@ when its drawings have arrived, and the packs are made again then, once.
 
 **One flag instead of seasons** (owner, 2026-11-27): `SettingDef.christmas` says a place
 belongs to Christmas mode and to no other. *Why:* the season was only ever going to be
-used to choose the places of Christmas mode. A Christmas place has no title words: its
-cases are named after what is lost.
+used to choose the places of Christmas mode.
 
 | | Places |
 |---|---|

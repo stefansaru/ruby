@@ -518,9 +518,6 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get bookCodeMenu => 'Kod z książki';
   @override
-  String get caseLeaveAsk =>
-      'Wyjść z tej sprawy? Ustawione przez ciebie osoby przepadną.';
-  @override
   String get bookBack => 'Wróć';
 
   // The book icon on a case of a printed book (TODO 285; APP-UX-036).

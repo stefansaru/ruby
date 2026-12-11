@@ -25,8 +25,8 @@ Future<bool> askLeaveLesson(BuildContext context) => askTwo(
 /// nobody placed, as the owner's words have it. From 2026-12-09 until then
 /// the menu's "Book code" left the case for the page itself, asking "Leave
 /// this case? The people you placed will be lost." (Stay / Leave) only with
-/// someone placed (`caseLeaveAsk`, kept in the languages for the owner to
-/// rule on).
+/// someone placed (`caseLeaveAsk`, dropped from every language on
+/// 2026-12-11: owner, batch 6).
 Future<bool> askQuitCase(BuildContext context, CaseSession session) async {
   if (session.complete && session.solved) return true;
   return askTwo(

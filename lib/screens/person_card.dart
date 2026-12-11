@@ -281,10 +281,11 @@ class PersonCard extends StatelessWidget {
     final placed = session.pos[p] >= 0;
     final isSelected = p == session.selected;
     final find = findOf(c, mode);
-    // A thing has no hat: only somebody shows what they wear.
-    final traits = person.traits.isEmpty || !(find.named || !person.isSilent)
-        ? ''
-        : words.traitsNote(person.traits);
+    // A thing has no hat: only somebody shows what they wear (the engine
+    // says which, `showsLooks`).
+    final traits = showsLooks(c, p, mode)
+        ? words.traitsNote(person.traits)
+        : '';
     // "column 1, row 1" never broken inside, and the "·" never at the
     // start of a line: no-break spaces in the square and before the dot
     // (owner, 2026-12-09, R46; APP-UX-029).

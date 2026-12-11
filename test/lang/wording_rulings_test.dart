@@ -55,7 +55,9 @@ void main() {
           Mode.detective,
         ),
       ),
-      'Wrong square: this square has no towel.',
+      // A hay bale since 2026-12-11 (lesson 2 moved to the Farm: a beach
+      // room without water or a rock to climb was not left).
+      'Wrong square: this square has no hay bale.',
     );
   });
 
@@ -85,8 +87,9 @@ void main() {
     final c = lesson(3);
     final rug = kindOf(c, 'round rug');
     // A fireplace since 2026-12-09 (R03: a table until then, which a cat
-    // sits on).
-    final table = kindOf(c, 'fireplace');
+    // sits on); a potted plant since 2026-12-11 (the lessons refurnished to
+    // the room rules: a Home has no fireplace).
+    final table = kindOf(c, 'plant');
     final bruno = c.people.indexWhere((Person p) => p.id == 'B');
     expect(
       plain(en.clue(c, Is(bruno, LineHas(rug, row: false)), Mode.detective)),
@@ -95,7 +98,7 @@ void main() {
     );
     expect(
       plain(en.clue(c, Is(bruno, LineHas(table, row: true)), Mode.detective)),
-      'He had the fireplace in his row.',
+      'He had the potted plant in his row.',
     );
     expect(
       plain(
@@ -113,7 +116,12 @@ void main() {
       // Two potted plants in lesson 14 since 2026-12-09 (R03).
       'She was beside a potted plant.',
     );
-    final hotel = lesson(8);
+    // Lesson 8's Terrace is its Suite since 2026-12-11 (the lessons
+    // refurnished: a Hotel has no Terrace); the wording of an area one is
+    // "on" is read on the same case with the old name.
+    final hotel = parseCase(
+      lessons[7].text.replaceFirst('area T Suite', 'area T Terrace'),
+    );
     final terrace = hotel.areas.indexWhere((AreaDef a) => a.name == 'Terrace');
     expect(
       plain(en.clue(hotel, Is(0, InArea(<int>{terrace})), Mode.detective)),

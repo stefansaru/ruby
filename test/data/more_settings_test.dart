@@ -48,18 +48,6 @@ void main() {
         for (final s in moreSettings)
           if (s.christmas) s.id,
       ], isEmpty);
-      // A Christmas case is named after what is lost, a Cats case after its
-      // find (GEN-061); a Detective one after a thing of its place, but a
-      // copy in another period has no title words (GEN-095).
-      for (final s in allSettings) {
-        expect(
-          s.titles,
-          hasLength(
-            s.christmas || catPlaces.contains(s) || s.base != null ? 0 : 12,
-          ),
-          reason: s.id,
-        );
-      }
     });
 
     test('GEN-029 list only their own objects, each with a place', () {
@@ -123,15 +111,6 @@ void main() {
       };
       for (final floor in moreFloorOfArea.values) {
         expect(drawn, contains(floor));
-      }
-    });
-
-    test('GEN-033 no title word belongs to two places', () {
-      final seen = <String, String>{};
-      for (final s in allSettings) {
-        for (final t in s.titles) {
-          expect(seen.putIfAbsent(t, () => s.id), s.id, reason: t);
-        }
       }
     });
 

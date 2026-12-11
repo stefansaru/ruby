@@ -35,10 +35,6 @@ void main() {
     }
   });
 
-  test('French: a title of words it does not know stays English', () {
-    expect(const WordingFr().titleFrom('Zzq', 'Yyq'), 'The Zzq Yyq');
-  });
-
   test('the forms of a lesson person: French agrees with her or him', () {
     final fr = wordingOf(Language.fr) as WordingBase;
     final forms = <String?, (String, String)>{

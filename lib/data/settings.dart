@@ -358,17 +358,19 @@ const Set<String> counterKinds = <String>{
 /// sales, bar, bank teller, reception, café counters)", worded "behind the
 /// counter"). In a Detective or Christmas case each is a `behind` kind
 /// (`ObjectKind.behind`): someone may stand on its square, and is behind
-/// it. The service counter is the post office's and the shops' counter,
-/// staff behind it too; the café's two are the coffee bar and the corner
-/// café counter; the praline and toy counters are the sweet shop's and the
-/// toy shop's. Not the serving counter of a canteen or the kitchen worktop
-/// (the owner: "worktops and serving counters stay blocked"), nor the
-/// kitchen's corner counter or the pastry case. A Cats case keeps them as
-/// furniture tops a cat climbs ([climbKinds], GEN-073): a cat is on them.
+/// it. The café's two are the coffee bar and the corner café counter. Not
+/// the serving counter of a canteen or the kitchen worktop (the owner:
+/// "worktops and serving counters stay blocked"), nor the kitchen's corner
+/// counter or the pastry case; and since 2026-12-11, night, not the service,
+/// praline and toy counters either (owner by multiple choice, batch 3:
+/// "behind the counter only for the shop, sales, bar, bank teller,
+/// reception, coffee bar and corner café counters"), blocked again. A Cats
+/// case keeps them as furniture tops a cat climbs ([climbKinds], GEN-073):
+/// a cat is on them.
 const Set<String> behindKinds = <String>{
-  'shop counter', 'sales counter', 'service counter', 'bar counter', //
+  'shop counter', 'sales counter', 'bar counter', //
   'bank teller counter', 'reception desk', 'coffee bar', //
-  'corner cafe counter', 'praline counter', 'toy counter', //
+  'corner cafe counter', //
 };
 
 /// Whether a counter on [squares] (row, column) stands against its room's
@@ -776,8 +778,7 @@ class SettingDef {
     this.name,
     this.gridNames,
     this.areas,
-    this.kinds,
-    this.titles, {
+    this.kinds, {
     this.christmas = false,
     this.awaited = const <KindSpec>[],
     this.awaitedAreas = const <AreaSpec>[],
@@ -822,13 +823,8 @@ class SettingDef {
   final List<AreaSpec> areas;
   final List<KindSpec> kinds;
 
-  /// Things that belong to this place, for case titles ("The Last
-  /// Ticket"). No word appears in two settings (GEN-033).
-  final List<String> titles;
-
   /// A place of Christmas mode, and of no other mode (owner, 2026-11-27:
-  /// one flag instead of a season per place). Its cases are named after
-  /// what is lost, so it has no [titles].
+  /// one flag instead of a season per place).
   final bool christmas;
 }
 
@@ -926,20 +922,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('Z', 'floor lamp', sit: false),
       KindSpec('Y', 'reading lamp', sit: false),
     ],
-    <String>[
-      'Teacup',
-      'Key',
-      'Slipper',
-      'Doorbell',
-      'Curtain',
-      'Saucepan',
-      'Cushion',
-      'Doormat',
-      'Armchair',
-      'Teapot',
-      'Photograph',
-      'Blanket',
-    ],
     // A house round its hall (GEN-090; owner, 2026-12-10, night): the
     // living room the largest room, the garage for one car.
     layout: House(
@@ -1010,20 +992,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // 2026-12-10): a light kind (`lightKinds`).
       KindSpec('r', 'reading lamp', sit: false),
     ],
-    <String>[
-      'Sandcastle',
-      'Seashell',
-      'Sunhat',
-      'Lighthouse',
-      'Tide',
-      'Deckchair',
-      'Lifebelt',
-      'Flip-Flop',
-      'Bucket',
-      'Crab',
-      'Postcard',
-      'Parasol',
-    ],
   ),
   SettingDef(
     'forest',
@@ -1083,20 +1051,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // clump of canes, two. Both block.
       KindSpec('0', 'waterfall', sit: false),
       KindSpec('1', 'bamboo', sit: false, shape: Shape.two),
-    ],
-    <String>[
-      'Acorn',
-      'Mushroom',
-      'Owl',
-      'Trail',
-      'Fern',
-      'Pinecone',
-      'Moss',
-      'Birdhouse',
-      'Hollow',
-      'Footprint',
-      'Axe',
-      'Birdsong',
     ],
     // A forest along its path (GEN-090 as amended on 2026-12-11; the audit,
     // section 4): the Pines and the Clearing the bulk, the Lake a block at an
@@ -1182,20 +1136,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // choice; docs/Art.md 12.64): a digit, the letters being all in use.
       KindSpec('0', 'long desk', sit: false, shape: Shape.two),
     ],
-    <String>[
-      'Taxi',
-      'Newspaper',
-      'Tram',
-      'Alley',
-      'Rooftop',
-      'Briefcase',
-      'Pigeon',
-      'Signpost',
-      'Receipt',
-      'Umbrella',
-      'Pavement',
-      'Clocktower',
-    ],
     // A town along its street (GEN-090 as amended on 2026-12-11; the audit of
     // 2026-12-10, section 5): the Square and the Park blocks beside it.
     layout: House(
@@ -1266,20 +1206,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('0', 'candle', sit: false),
       KindSpec('1', 'reading lamp', sit: false),
     ],
-    <String>[
-      'Scarecrow',
-      'Pitchfork',
-      'Rooster',
-      'Haystack',
-      'Milk Pail',
-      'Horseshoe',
-      'Wheelbarrow',
-      'Fence',
-      'Egg Basket',
-      'Weathervane',
-      'Gate',
-      'Harvest',
-    ],
     // A farmstead round its yard (GEN-090 as amended on 2026-12-11; the audit,
     // section 6): the Barn and the House beside the Yard with their doors onto
     // it; the Fields grid, with no yard, in two strips.
@@ -1342,20 +1268,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`).
       KindSpec('u', 'floor lamp', sit: false),
-    ],
-    <String>[
-      'Blackboard',
-      'Satchel',
-      'Ruler',
-      'Homework',
-      'Bell',
-      'Notebook',
-      'Chalk',
-      'Report Card',
-      'Lunchbox',
-      'Pencil',
-      'Register',
-      'Eraser',
     ],
     // A school round its hall (GEN-090; the audit of 2026-12-10, section 8): the
     // gym the biggest room.
@@ -1432,20 +1344,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('k', 'candle', sit: false),
       ...trainKinds,
     ],
-    <String>[
-      'Ticket',
-      'Luggage',
-      'Whistle',
-      'Timetable',
-      'Platform',
-      'Lantern',
-      'Carriage',
-      'Compartment',
-      'Signal',
-      'Tunnel',
-      'Berth',
-      'Luggage Rack',
-    ],
     // A row of cars from the engine with the outdoors beside them
     // (GEN-092, night of 2026-12-10).
     layout: TrainLayout(),
@@ -1511,20 +1409,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // Back on the Deck since 2026-12-11 (owner, by multiple choice), on a
       // free letter; it left the ship on 2026-12-04 (problem 79).
       KindSpec('q', 'lifeboat', sit: true, shape: Shape.two),
-    ],
-    <String>[
-      'Anchor',
-      'Porthole',
-      'Compass',
-      'Logbook',
-      'Lifebuoy',
-      'Rope',
-      'Gangway',
-      'Chart',
-      'Hammock',
-      'Spyglass',
-      'Sail',
-      'Cargo',
     ],
     // A ship along its deck (GEN-090 as amended on 2026-12-11; the audit,
     // section 10): the Bridge and the Bow beside the Deck; the Lower Deck, with
@@ -1592,20 +1476,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // a camp chair in place of the indoor dining chair outdoors.
       KindSpec('0', 'camp chair', sit: true),
     ],
-    <String>[
-      'Marshmallow',
-      'Sleeping Bag',
-      'Torch',
-      'Rucksack',
-      'Tent Peg',
-      'Kettle',
-      'Flask',
-      'Songbook',
-      'Paddle',
-      'Guy Rope',
-      'Firewood',
-      'Billycan',
-    ],
   ),
   SettingDef(
     'hotel',
@@ -1669,20 +1539,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // Drawn and placed nowhere until 2026-12-11 (owner, by multiple
       // choice; docs/Art.md 12.64).
       KindSpec('6', 'long desk', sit: false, shape: Shape.two),
-    ],
-    <String>[
-      'Room Key',
-      'Luggage Cart',
-      'Suite',
-      'Guestbook',
-      'Trolley',
-      'Towel',
-      'Minibar',
-      'Revolving Door',
-      'Elevator',
-      'Wake-Up Call',
-      'Pillow',
-      'Reservation',
     ],
     // A hotel round its lobby downstairs (GEN-090; the audit, section 12): the
     // suite the biggest room upstairs, the kitchen small.
@@ -1755,20 +1611,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('2', 'waterfall', sit: false),
       KindSpec('3', 'bamboo', sit: false, shape: Shape.two),
     ],
-    <String>[
-      'Picnic',
-      'Kite',
-      'Duck',
-      'Bandstand',
-      'Ice Cream',
-      'Squirrel',
-      'Frisbee',
-      'Watering Can',
-      'Birdbath',
-      'Sundial',
-      'Carousel',
-      'Balloon',
-    ],
     // A park along its path (GEN-090 as amended on 2026-12-11; the audit of
     // 2026-12-10, section 13): the Lawn the bulk, the Pond, the Playground and
     // the Rose Garden blocks beside the path, the Cafe with its door onto it.
@@ -1838,20 +1680,6 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // choice; docs/Art.md 12.64): a stone column lying, three squares,
       // drawn to be sat on like the fallen tree (docs/Art.md 12.11).
       KindSpec('r', 'fallen pillar', sit: true, shape: Shape.three),
-    ],
-    <String>[
-      'Painting',
-      'Fossil',
-      'Mummy',
-      'Catalogue',
-      'Exhibit',
-      'Audio Guide',
-      'Portrait',
-      'Relic',
-      'Display Case',
-      'Ticket Stub',
-      'Mask',
-      'Sculpture',
     ],
     // A museum round its hall (GEN-090; the audit, section 14): the gallery
     // and the dino room large, the shop and the cafe small.

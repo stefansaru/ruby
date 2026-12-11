@@ -6,7 +6,6 @@ library;
 import '../data/cats.dart';
 import '../data/christmas.dart';
 import '../data/settings.dart';
-import '../data/title_words.dart';
 import '../engine/atoms.dart' show noTouchRule, silentRule;
 import '../engine/case_text.dart';
 import '../engine/clue.dart';
@@ -19,7 +18,7 @@ import '../engine/story.dart';
 import 'gen_campaign.dart' show catPack, christmasPack;
 import 'gen_clues.dart';
 import 'gen_config.dart';
-import 'gen_scene.dart' show christmasBarred, titleLength, titleMostCharsEver;
+import 'gen_scene.dart' show christmasBarred;
 
 /// Null when [text] is a sound case of [tier], otherwise what is wrong.
 String? checkShipped(String text, Tier tier) {
@@ -336,46 +335,14 @@ Mode? titleModeOf(String id) {
   return modeOfId(id);
 }
 
-/// Null when the title of [c] names its find with an adjective that fits
-/// it, and one of its areas that is not the find's (GEN-033 as amended on
-/// 2026-12-03; owner, problem46: titles must "make sense to what is
-/// depicted"; then "Keep, but add a place word"): "The", an adjective, the
-/// find, "in the", an area. The find is its lost thing, what the cats
-/// find (`findOf`) or what is lost; the adjective one of
-/// [titleAdjectivesFor] it; the area one of the case's, never the one its
-/// solution puts the find in. Otherwise what is wrong. A lesson and a case
-/// of no pack or book are not judged.
+/// Null when [c], a case of a pack, of a book or made on request, has no
+/// title, as every such case since 2026-12-11 (GEN-033; owner, batch 6:
+/// "retire the case titles": no screen had shown one since 2026-12-05 and
+/// the books printed none); otherwise what is wrong. A lesson keeps its
+/// hand-written title, and a test's case is not judged.
 String? titleFault(CaseDef c) {
-  final mode = titleModeOf(c.id);
-  if (mode == null) return null;
-  final lost = c.lost;
-  final noun = lost != null
-      ? lostTitleNoun(lost)
-      : findTitleNoun(findOf(c, mode).name);
-  final at = c.title.lastIndexOf(' in the ');
-  final head = at < 0 ? c.title : c.title.substring(0, at);
-  final area = at < 0 ? null : c.title.substring(at + 8);
-  final fits = titleAdjectivesFor(noun)
-      .any((String a) => head == 'The $a $noun');
-  if (!fits) {
-    return 'the title "${c.title}" does not name the $noun with an '
-        'adjective that fits it';
-  }
-  if (area == null || !c.areas.any((AreaDef a) => a.name == area)) {
-    return 'the title "${c.title}" does not end in one of its areas';
-  }
-  final solution = c.solution;
-  if (solution != null &&
-      c.areas[c.cells[solution[c.silent]].area].name == area) {
-    return 'the title "${c.title}" names the area the $noun is in';
-  }
-  // Read whole in the bar of a phone 360 wide, in every language.
-  final length = titleLength(c.id, c.title);
-  if (length > titleMostCharsEver) {
-    return 'the title "${c.title}" is $length characters long in a '
-        'language, more than $titleMostCharsEver';
-  }
-  return null;
+  if (titleModeOf(c.id) == null || c.title.isEmpty) return null;
+  return 'the case has a title ("${c.title}"), retired on 2026-12-11';
 }
 
 /// The fewest squares a piece can take that every row and column of a

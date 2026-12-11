@@ -352,9 +352,6 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get bookCodeMenu => 'Book code';
   @override
-  String get caseLeaveAsk =>
-      'Leave this case? The people you placed will be lost.';
-  @override
   String get bookBack => 'Back';
 
   // The book icon on a case of a printed book (owner, 2026-12-09, TODO 285;

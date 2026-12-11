@@ -12,7 +12,6 @@
 
 import 'dart:io';
 
-import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/model.dart';
@@ -20,49 +19,6 @@ import 'package:ruby/gen/gen_campaign.dart';
 import 'package:ruby/gen/gen_case.dart';
 import 'package:ruby/gen/gen_config.dart';
 import 'package:ruby/gen/gen_packs.dart';
-import 'package:ruby/gen/gen_scene.dart' show distinctTitles, titleReadings;
-import 'package:ruby/lessons/lessons.dart';
-
-/// The title readings taken by each pack built so far in this run (its own
-/// and the levels' before it).
-final Map<String, List<String>> built = <String, List<String>>{};
-
-/// The order the packs are titled in: the Detective levels, easiest first,
-/// then the Christmas pack and the Cats pack.
-final List<String> packOrder = <String>[
-  for (final Tier t in Tier.values) t.name,
-  christmasPack,
-  catPack,
-];
-
-/// The shipped cases of the pack [name].
-List<String> shipped(String name) => name == christmasPack
-    ? christmasPackCases
-    : name == catPack
-    ? catPackCases
-    : casePacks[name]!;
-
-/// The titles a pack may not take (owner, 2026-12-03, problem 61: "no two
-/// level names may be the same anywhere in the game"; GEN-033): those of
-/// the lessons and of every pack before it in [packOrder], in every
-/// language, as built in this run or, when they were not, as shipped. Until
-/// then only the Detective levels were held apart, and each pack of the
-/// other modes on its own. The printed books' cases are titled with their
-/// pack since 2026-12-11 (GEN-085); from 2026-12-09 until then they were
-/// frozen and every pack avoided their titles.
-Set<String> takenBefore(String name) {
-  final i = packOrder.indexOf(name);
-  // The last pack built holds the readings of all before it.
-  if (i > 0) {
-    final before = built[packOrder[i - 1]];
-    if (before != null) return <String>{...before};
-  }
-  return titleReadings(<CaseDef>[
-    for (final l in lessons) parseCase(l.text),
-    for (final t in packOrder.take(i))
-      for (final x in shipped(t)) parseCase(x),
-  ]);
-}
 
 void main(List<String> args) {
   final dryRun = args.contains('--dry-run');
@@ -154,13 +110,8 @@ void main(List<String> args) {
     }
 
     final file = File('lib/data/cases_$name.dart');
-    // No title twice in the game (GEN-033): every pack after the lessons
-    // and the packs before it.
-    final taken = takenBefore(name);
-    final titled = distinctTitles(cases, taken);
-    built[name] = <String>[...taken];
     final written = <GenConfig, String>{
-      for (var i = 0; i < slots.length; i++) slots[i]: writeCase(titled[i]),
+      for (var i = 0; i < slots.length; i++) slots[i]: writeCase(cases[i]),
     };
     final text = renderLaidOutPack(name, slots, written);
     if (dryRun) {

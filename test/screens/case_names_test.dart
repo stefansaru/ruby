@@ -112,7 +112,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.textContaining(c.title), findsNothing);
+    expect(c.title, isEmpty);
     await tester.pumpAndSettle(const Duration(seconds: 4));
     for (var p = 0; p < c.people.length; p++) {
       final person = find.byKey(ValueKey<String>('person-${c.people[p].id}'));
@@ -124,8 +124,8 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(find.text(words.caseSolved), findsOneWidget);
-    expect(find.textContaining(c.title), findsNothing);
-    expect(find.textContaining(words.caseTitle(c.id, c.title)), findsNothing);
+    // No title since 2026-12-11 (GEN-033).
+    expect(c.title, isEmpty);
   });
 
   testWidgets('APP-UX-039 "Book code" in the menu of a book case opens the '
@@ -237,7 +237,7 @@ void main() {
       tester.widget<Text>(code).data,
       'App code ${formatBookCode(book.code)}',
     );
-    expect(find.textContaining(c.title), findsNothing);
+    expect(c.title, isEmpty);
     expect(
       caseName(parseCase(book.text), 0, lesson: false),
       'Case ${i + 1} · Easy',

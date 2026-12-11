@@ -39,8 +39,7 @@ class RoomChange {
 /// A copy of [base] in another period (GEN-095): its own [id] and [name],
 /// its base's grid names, plan, rooms and kinds, but where [rooms] changes a
 /// room's codes, [addKinds] brings kinds of its own (on codes its base does
-/// not use) and [dropKinds] (by name) takes some of its base's away. No
-/// title words ([SettingDef.titles] empty): a title names the find (GEN-033).
+/// not use) and [dropKinds] (by name) takes some of its base's away.
 ///
 /// Throws on a room its base does not have, a code of [addKinds] its base
 /// already uses or a name it already has, a name of [dropKinds] its base
@@ -104,7 +103,6 @@ SettingDef periodCopy(
         if (!dropKinds.contains(k.name)) k,
       ...addKinds,
     ],
-    const <String>[],
     christmas: base.christmas,
     awaited: base.awaited,
     awaitedAreas: base.awaitedAreas,

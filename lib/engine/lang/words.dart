@@ -57,12 +57,6 @@ enum NameKind {
 
   /// "door", "window".
   opening,
-
-  /// "Armchair", "Coffee Mug", "Candy Cane": the noun of a case title.
-  titleNoun,
-
-  /// "Curious", "Midnight": the adjective of a case title.
-  titleAdjective,
 }
 
 /// The fixed lines of the printed books (docs/features/Books.md), the same
@@ -334,13 +328,11 @@ abstract class Wording {
   /// the grid.
   String personName(Person person);
 
-  /// The title of a case. Since 2026-12-05 a screen shows it only for a
-  /// lesson (owner: "please remove the level titles"; APP-UX-025); the
-  /// review prompts and the translation lists still read it.
-  /// [stored] is the English title the pack holds:
-  /// "The Curious Armchair" ("The", an adjective, a noun), or a lesson's
-  /// hand-written title. A part this language does not know falls back to
-  /// [stored].
+  /// The title of a lesson in this language: [stored] is its hand-written
+  /// English title ("The First Case"). Only a lesson has a title: the case
+  /// titles were retired on 2026-12-11 (owner, batch 6: "retire the case
+  /// titles"; GEN-033), after no screen had shown one since 2026-12-05. For
+  /// any other case [stored] comes back as it is.
   String caseTitle(String caseId, String stored);
 
   /// The name of a square as a player reads it, by its column and its
@@ -883,11 +875,6 @@ abstract class Wording {
 
   /// The menu entry that leads to the Book door's page: "Book code".
   String get bookCodeMenu;
-
-  /// Asked before "Book code" leaves an unsolved case with someone placed:
-  /// "Leave this case? The people you placed will be lost." Its answers
-  /// are [lessonLeave] and [lessonStay].
-  String get caseLeaveAsk;
 
   /// The one button of a solved book case: "Back".
   String get bookBack;

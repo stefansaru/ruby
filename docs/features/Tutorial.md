@@ -167,18 +167,51 @@ stay the same. The scenes are everyday ones (a kitchen, a beach) in all three te
 
 Since 2026-12-05 the Christmas telling passes over Frosty and the four reindeer, the
 members a rule of GEN-071 keeps out of rooms: a lesson has no `barred` line, and its
-scenes are indoors as often as not. The cast of a lesson is Santa, Mrs Claus, Tinsel,
-Juniper, Ginger, Pebble and Noel, in that order. *Why:* owner, 2026-12-05, "Swap Frosty
-out": lesson 10, the only lesson with five speakers, put Frosty in the Home's Hall,
-indoors; Ginger stands there since. No other lesson cast Frosty or a reindeer (checked
-the same day over all fifteen).
+scenes are indoors as often as not. The cast of a lesson is taken from Santa, Mrs Claus,
+Tinsel, Juniper, Ginger, Pebble and Noel, in that order, each person by the next member
+of their own gender, and each keeps the looks the lesson gives them (2026-12-11, night:
+lesson 9 counts men and puts hats and glasses on its people, so a man stays a man and a
+hat a hat; until then the cast went in order whatever the gender, and wore only its own
+looks). *Why Frosty is passed over:* owner, 2026-12-05, "Swap Frosty out": lesson 10, the
+only lesson with five speakers, put Frosty in the Home's Hall, indoors; Ginger stands
+there since (the room is the Landing since 2026-12-10). No other lesson cast Frosty or a
+reindeer (checked the same day over all fifteen).
 
-Lesson 9 is about men, women, hats and glasses and is left out at Christmas
-(`atChristmas: false`, `lessonsFor` in `lib/lessons/telling.dart`), so the Christmas tab
-has fourteen lessons (twelve until lessons 14 and 15 came, 2026-12-02). The reason it was left out, that no Christmas statement spoke of
-them, has not held since the evening of 2026-12-01, when the owner gave Christmas the
-same statements as the other modes (GEN-042; boys and girls, `docs/features/Modes.md`).
-Whether lesson 9 should now be shown at Christmas is open (owner).
+All fifteen lessons are told at Christmas since 2026-12-11, night (owner by multiple
+choice, batch 2, item 154: "lesson 9 shown at Christmas too"). Until then lesson 9, about
+men, women, hats and glasses, was left out (`atChristmas: false`, `lessonsFor` in
+`lib/lessons/telling.dart`), and the Christmas tab had fourteen lessons; the reason, that
+no Christmas statement spoke of them, had not held since the evening of 2026-12-01, when
+the owner gave Christmas the same statements as the other modes (GEN-042; boys and girls,
+`docs/features/Modes.md`). `Lesson.atChristmas` stays for a lesson that may need it.
+
+## The rooms of the lessons
+
+Since 2026-12-11, night, every lesson keeps the room rules of the packs (owner by
+multiple choice, batch 2, items 135 and 190: "refurnish the lessons" to the room and map
+rules): every area is a room of its place, every object a kind its room lists, under the
+place's own code (GEN-029), every room named after a thing shows one (GEN-048), at most two
+of a kind in a room (GEN-056) and the grid names agree with the rooms (GEN-057). The checks
+of `checkShipped` that read the map (`misplacedObject`, `misshapenObject`, `bareRoom`,
+`crowdedKind`, `misplacedGrid` and the others of the chain) pass on every lesson, and
+test/data/lessons_test.dart holds them to it. Until then the lessons were hand-written
+outside those rules: a fireplace in a Home, a well and berry bushes on a Farm, a fountain
+in a Park, a Study, a Road, a Station, a Restaurant, a Terrace and a Market that no place
+has, and Kitchens without a worktop (`output/progress/lesson_rooms_r3_2026-12-01.txt`).
+
+Two older rules of the lessons narrowed the choice, and are kept: a lesson is one text for
+the three tellings, so every object that blocks a person blocks a cat too (R03, owner
+2026-12-09: no table, shelf, worktop, counter, tree, rock or dune blocks in a lesson), and
+no lesson has a water room, where a cat may not stand. A Kitchen of the Home and the
+Hotel must show a worktop or a corner counter, both furniture tops a cat climbs, so no
+lesson has a Kitchen: its rooms became a Living Room with its sofa (lessons 1, 13), a Hall
+(lessons 3, 7, 10, 14) or a Garden (lesson 15); the hotel's an Attic or a Suite with a
+bed. The beach of lesson 2 had no room left that is neither water nor a pier nor asks for
+a climbable thing (the Dunes a dune, the Rocks a rock, the Cafe a table or a counter), so
+lesson 2 is on the Farm: a Yard with a hay bale and a pig, and a Field. Each lesson
+teaches the same thing in the same steps and has the same answer; the step lines that
+named a changed room or object were changed with it, in every language (agent drafts; the
+list is in docs/process/DoneLog.md, 2026-12-11).
 
 A lesson is always about the first find of its mode (the ruby, the mouse), whatever its
 number, because its steps say so (`findOf`).
@@ -327,5 +360,5 @@ number, because its steps say so (`findOf`).
 - Nothing is shown by itself the first time a player meets a new word in an ordinary
   case; the word is a link the player may tap (TODO 100).
 - The lessons were written before long and cornered objects (GEN-046) and before
-  landmarks (GEN-045, which they are not held to). Lesson 3 shows an object of two
+  landmarks (GEN-045; the map checks of `checkShipped` hold them since 2026-12-11). Lesson 3 shows an object of two
   squares; none shows one of three or one round a corner.

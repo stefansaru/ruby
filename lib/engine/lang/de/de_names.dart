@@ -17,7 +17,6 @@ import '../../model.dart';
 import '../../story.dart';
 import '../base.dart';
 import '../words.dart';
-import 'de_titles.dart';
 
 // ---------------------------------------------------------------------
 // The grammar
@@ -193,22 +192,6 @@ class DeArea {
 
   /// "die Küche", "der Garten": the name with its article, as a subject.
   String get theWord => '${deArticle(DeDet.def, DeCase.nom, g)} $word';
-}
-
-/// A title adjective: its stem, declined with no article ("Seltsamer
-/// Sessel", "Zerbrochene Handschellen").
-class DeAdj {
-  const DeAdj(this.stem);
-  final String stem;
-
-  /// The form with no article in the nominative (strong): a title has
-  /// none ("Seltsamer Sessel", "Versteckte Maus", "Verlorenes Geschenk").
-  String agree(DeNoun noun) =>
-      '$stem${switch (noun.g) {
-        'm' => 'er',
-        'n' => 'es',
-        _ => 'e',
-      }}';
 }
 
 /// What a case is about: its noun, and what happened to it, as an
@@ -1200,8 +1183,6 @@ mixin DeNames on WordingBase, DeCommon {
     NameKind.find => deFinds.containsKey(key),
     NameKind.lost => deLost.containsKey(key),
     NameKind.opening => deOpenings.containsKey(key),
-    NameKind.titleNoun => deTitleNouns.containsKey(key),
-    NameKind.titleAdjective => deTitleAdjectives.containsKey(key),
   };
 
   @override
@@ -1214,8 +1195,6 @@ mixin DeNames on WordingBase, DeCommon {
     NameKind.find => deFinds[key]?.noun.alone ?? key,
     NameKind.lost => deLost[key]?.noun.alone ?? key,
     NameKind.opening => deOpenings[key]?.alone ?? key,
-    NameKind.titleNoun => deTitleNouns[key]?.alone ?? key,
-    NameKind.titleAdjective => deTitleAdjectives[key]?.stem ?? key,
   };
 
   @override
@@ -1269,39 +1248,7 @@ mixin DeNames on WordingBase, DeCommon {
         };
       case NameKind.place:
         return <String, String>{'Name': name(kind, key)};
-      case NameKind.titleNoun:
-        final n = deTitleNouns[key];
-        if (n == null) return <String, String>{'Name': key};
-        return <String, String>{'Titel': titleFrom('Curious', key)};
-      case NameKind.titleAdjective:
-        final a = deTitleAdjectives[key];
-        if (a == null) return <String, String>{'Name': key};
-        return <String, String>{
-          'maskulin': titleFrom(key, 'Armchair'),
-          'feminin': titleFrom(key, 'Teacup'),
-          'neutral': titleFrom(key, 'Photograph'),
-        };
     }
   }
 
-  /// "Seltsamer Sessel", "Zerbrochene Handschellen": the adjective with a
-  /// capital, declined with no article, as German titles of books and
-  /// films often go, and the noun. *Why no article:* a title must read
-  /// whole in 42 characters in every language or the generator chooses
-  /// another one and the packs change (GEN-033, `titleMostChars`); "Das
-  /// versteckte Geschenk auf dem Weihnachtsmarkt" did not fit.
-  @override
-  String titleFrom(String adjective, String noun) {
-    final n = deTitleNouns[noun];
-    final a = deTitleAdjectives[adjective];
-    if (n == null || a == null) return 'The $adjective $noun';
-    return '${capital(a.agree(n))} ${n.word}';
-  }
-
-  /// "Der seltsame Rubin in der Bäckerei" (GEN-033).
-  @override
-  String titleIn(String title, String area) {
-    final a = deAreas[area];
-    return a == null ? '$title ($area)' : '$title ${a.inWord}';
-  }
 }

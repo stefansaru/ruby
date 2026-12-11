@@ -54,7 +54,7 @@ in `open` and `solution` lines and never used letters.)
 | Line | Form | Notes |
 |---|---|---|
 | `case` | `case <id>` | Required. |
-| `title` | `title <text>` | Shown to the player. |
+| `title` | `title <text>` | A lesson's only: its hand-written title, shown on the lesson ("The First Case"). No case of a pack, a book or made on request has one since 2026-12-11, night (owner, batch 6: "retire the case titles"; GEN-033): `writeCase` writes the line only for a case that has a title, and an old text that has one still reads, but `checkShipped` refuses it. |
 | `setting` | `setting <id>` | A setting id from `lib/data/settings.dart`; chooses the art. |
 | `lost` | `lost <thing>` | Optional, at most once. A Christmas case: what was lost, one of the ten words of `lostThings` in `lib/engine/model.dart` (`present`, `star`, `bell`, `mitten`, `candy_cane`, `snow_globe`, `stocking`, `wreath`, `toy_train`, `toy_drum`; one word, `_` for a space; `reindeer` was the first until the evening of 2026-12-01). It is the silent piece (GEN-042, GEN-059). The setting is then one of `lib/data/christmas.dart`. |
 | `rule` | `rule liar` or `rule notouch` | Case rules (`docs/GameRules.md` section 6). |

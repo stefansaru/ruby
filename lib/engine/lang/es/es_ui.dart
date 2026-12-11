@@ -378,9 +378,6 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get bookCodeMenu => 'Código de libro';
   @override
-  String get caseLeaveAsk =>
-      '¿Salir de este caso? Se perderán las personas que has colocado.';
-  @override
   String get bookBack => 'Volver';
 
   // The book icon on a case of a printed book (TODO 285; APP-UX-036).

@@ -25,9 +25,11 @@ frGlossary = <String, (String, String)>{
   ),
   'grid': (
     'Grille',
+    // "{thing}": item 310, 2026-12-11 (agent draft, TODO 142).
     'Tout le plateau de cases. Deux {ones} ne sont jamais dans la même '
-        'ligne ni dans la même colonne. Certaines enquêtes ont deux '
-        'grilles, chacune avec ses propres lignes et colonnes.',
+        'ligne ni dans la même colonne, et {thing} a sa propre ligne et sa '
+        'propre colonne. Certaines enquêtes ont deux grilles, chacune avec '
+        'ses propres lignes et colonnes.',
   ),
   // Not the calque "Une case se nomme par les deux" (ChatGPT + Gemini
   // (second opinion), 2026-12-06).
@@ -287,6 +289,12 @@ mixin FrGlossary on WordingBase {
       plainTermText(id, mode) ??
       frTypo(
         (id == 'on' && mode == Mode.cat ? frOnCats : frGlossary[id]?.$2 ?? id)
+            // The find as a thing (the Grid card, item 310, 2026-12-11).
+            .replaceAll('{thing}', switch (mode) {
+              Mode.detective => "l'objet perdu",
+              Mode.cat => "l'objet caché",
+              Mode.christmas => "l'objet perdu",
+            })
             .replaceAll('{V}', switch (mode) {
               // "what was lost" (owner, 2026-12-07, problems 109 and 110;
               // "ce qui a été volé" from 2026-12-02, GEN-059).

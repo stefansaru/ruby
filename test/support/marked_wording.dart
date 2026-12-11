@@ -93,7 +93,6 @@ const List<String> markedGetters = <String>[
   'bookCodeUnknown',
   'bookCodeNotDigit',
   'bookCodeMenu',
-  'caseLeaveAsk',
   'bookBack',
   'bookMarkButton',
   'bookNotInBook',
@@ -264,8 +263,6 @@ class MarkedWording extends WordingEnGb {
   String get bookCodeNotDigit => _m(super.bookCodeNotDigit);
   @override
   String get bookCodeMenu => _m(super.bookCodeMenu);
-  @override
-  String get caseLeaveAsk => _m(super.caseLeaveAsk);
   @override
   String get bookBack => _m(super.bookBack);
   @override

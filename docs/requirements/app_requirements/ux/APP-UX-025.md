@@ -13,7 +13,7 @@ No screen and no book shows a case's title ("The Peculiar Ruby in the Bakery").
 - **The Tutorial tab keeps its lessons' titles** ("The First Case", "Rows and Columns"; the agent's reading, 2026-12-05): they name what each lesson teaches and are written by hand, not made up. A solved lesson shows its find too.
 - **The case bar** says "Case 12 · Easy" where the title was (APP-UX-022).
 - **The books** (tool/make_book.py, docs/features/Books.md): a case's pages and its solution are headed "Case 12" (`Wording.bookCase`, in the book's language since 2026-12-08); the contents name the case's place where its title was.
-- **The titles stay in the data**: the generator still writes one per case (GEN-033, unchanged), the case text keeps its `title` line, the wording still says it (`caseTitle`, read by the review prompts and the translation lists). Nothing in the game shows it.
+- **The titles are gone from the data too** since 2026-12-11, night (owner, batch 6: "retire the case titles"; GEN-033): the generator writes none and no case text of a pack has a `title` line; only a lesson keeps its title. From 2026-12-05 until then the generator still wrote one per case that nothing showed.
 
 ## Why
 Owner, 2026-12-05: "please remove the level titles, they are nonsense anyway. Instead of the medal with green tick, we should put the image of the actual object that was found in the level select windows." Ruled the same day: "The things that are found are shown instead of the medal when a level is solved. The titles leave the books too. The level list will look cleaner."; the row "Number only"; the case bar "Case 12 · Easy". *Why keep them in the data* (the brief of 2026-12-05): GEN-033 and the packs are left as they are rather than regenerated; a later round may drop them.
@@ -32,7 +32,7 @@ Owner, 2026-12-05: "please remove the level titles, they are nonsense anyway. In
 ## Related Requirements
 - [APP-UX-017](APP-UX-017.md) — the lists behind the doors
 - [APP-UX-022](APP-UX-022.md) — the line under the case bar
-- [GEN-033](../../gen/GEN-033.md) — the titles the generator still makes
+- [GEN-033](../../gen/GEN-033.md) — a case has no title, a lesson its own
 
 ## Related Docs
 - [features/Books.md](../../../features/Books.md)

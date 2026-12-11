@@ -173,9 +173,11 @@ void main() {
     expect(termOf('grid').title, 'Grid');
     expect(
       termText(termOf('grid')),
-      // Owner, 2026-12-04 (the Spanish review's note on the English).
-      'The whole board of squares. No two people share a row or a column. '
-      'Some cases have two grids, each with its own rows and columns.',
+      // Owner, 2026-12-04 (the Spanish review's note on the English); the
+      // find's row and column since 2026-12-11 (batch 9, item 310).
+      'The whole board of squares. No two people share a row or a column, '
+      'and the lost thing has a row and a column of its own. Some cases '
+      'have two grids, each with its own rows and columns.',
     );
     expect(termText(termOf('grid'), Mode.cat), contains('No two cats share'));
     expect(termOf('twogrids').title, 'Two grids');

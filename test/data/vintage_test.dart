@@ -99,7 +99,6 @@ void main() {
       expect(copy.gridNames, base.gridNames);
       expect(copy.layout, same(base.layout));
       expect(copy.christmas, base.christmas);
-      expect(copy.titles, isEmpty, reason: 'GEN-033: ${copy.id}');
       expect(
         <String>[for (final a in copy.areas) a.name],
         <String>[for (final a in base.areas) a.name],

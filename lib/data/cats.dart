@@ -92,7 +92,6 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('Z', 'floor lamp', sit: false),
       KindSpec('Y', 'reading lamp', sit: false),
     ],
-    <String>[],
     // A house round its hall (GEN-090; owner, 2026-12-10, night): the
     // living room the largest room, the garage for one car.
     layout: House(
@@ -169,7 +168,6 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('4', 'candle', sit: false),
       KindSpec('5', 'reading lamp', sit: false),
     ],
-    <String>[],
     // As the Farm (GEN-090 as amended on 2026-12-11), its stream too
     // (GEN-094).
     layout: House(
@@ -231,7 +229,6 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // the flower stall, the Flower Rows' must in place of the fruit stall.
       KindSpec('2', 'flower stall', sit: false),
     ],
-    <String>[],
     // By the water (GEN-093, night of 2026-12-10): the canal a band, the
     // quay along it, the glass house and the shed rectangles.
     layout: Waterside(
@@ -304,7 +301,6 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // the street lamp of the Boulevard.
       KindSpec('s', 'reading lamp', sit: false),
     ],
-    <String>[],
     // A town along its boulevard (GEN-090 as amended on 2026-12-11; the
     // audit, section 16).
     layout: House(
@@ -382,7 +378,6 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('Y', 'reading lamp', sit: false),
       KindSpec('X', 'candle', sit: false),
     ],
-    <String>[],
     // Flats round their stairwell (GEN-090; the audit, section 17): the
     // laundry small.
     layout: House(
@@ -456,7 +451,6 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // being all in use.
       KindSpec('5', 'floor lamp', sit: false),
     ],
-    <String>[],
     // The cafe round its hall (GEN-090; the audit, section 18): the cafe room
     // the biggest.
     layout: House(
@@ -531,7 +525,6 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // being all in use.
       KindSpec('0', 'candle', sit: false),
     ],
-    <String>[],
   ),
 ];
 

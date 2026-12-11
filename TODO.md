@@ -1194,6 +1194,10 @@ in docs/History.md). Every item named here says what is left.
   praline and toy counters back to blocked; packs remade); standing counters drawn with the
   head over them, accepted; the door share of 34% accepted; the flower bush: fewer, bigger
   blooms (4-5 large five-petal flowers) with green leaves showing between them.
+  - Done 2026-12-12 (branch `worktree-agent-aece123847fac2e85`): `behindKinds` is the
+    shop, sales, bar and bank teller counters, the reception desk, the coffee bar and the
+    corner café counter; the service, praline and toy counters blocked again (GEN-099,
+    docs/GameRules.md, docs/History.md); packs remade. The flower bush is the art agents'.
 - **Batch 4 (2026-12-11, night, multiple choice):** item 49, the name shortlist: later; item
   142: **an AI cross-review** (ChatGPT and Gemini review every language against each other,
   what both agree on applied) and all ten languages ship; item 242, fifteen more languages:
@@ -1210,6 +1214,13 @@ in docs/History.md). Every item named here says what is left.
   not in a printed book.", "Quit the current case?", "Yes", "No") and `caseLeaveAsk`
   dropped from every language; item 238(d): Detective people may stand in water, as today
   (closed); item 246: the cats' Home stays without a washstand (closed).
+  - Done 2026-12-12 (branch `worktree-agent-aece123847fac2e85`): the generator makes no
+    title (`titleOf`, `titleWithArea`, `distinctTitles`, `titleTurn`, `titleIndex` gone;
+    `lib/data/title_words.dart`, the five `*_titles.dart`, the title tables of en-US, French
+    and Portuguese, `NameKind.titleNoun`/`titleAdjective`, `SettingDef.titles` removed);
+    `writeCase` writes a `title` line only for a lesson, an old text with one still reads
+    and `checkShipped` refuses it (GEN-033 amended, docs/History.md, docs/Levels.md);
+    `caseLeaveAsk` dropped from every language. Packs remade without titles.
 - **Batch 7, drawings (2026-12-11, night, multiple choice):** redraw now, from AI sheets with
   a validator pass, what the audit found pixel work cannot fix (the whiteboard and the
   volleyball net, the control console, the standing clothes rack, the safe, the second
@@ -1222,6 +1233,9 @@ in docs/History.md). Every item named here says what is left.
   **after the release**; item 341(b): the Stable has no stream (closed); item 221: more train
   objects decided by the Train Station rework; Romanian "behind": "în spatele tejghelei"
   everywhere (statements and card).
+  - Done 2026-12-12 (Romanian "behind"): "în spatele" with the genitive in statements,
+    "but was not behind it" ("în spatele ei"), the solved line, the hint, the glossary
+    term and its card ("În spatele"); `roBehindGenitives` (agent draft, TODO 142).
 - **Batch 9, hints (2026-12-11, night, multiple choice):** item 25 ruled on the proposals of
   docs/features/Hints.md (2026-12-10, night), all as proposed: **a label per hint step** with
   a glossary card per technique (ten new cards, every language); **the three pictures of
@@ -1229,12 +1243,18 @@ in docs/History.md). Every item named here says what is left.
   the dead end's chain up to six squares); **a long press on a person's card** shows every
   square they can still be on; item 310: the Grid card's line approved ("No two people share
   a row or a column, and the lost thing has a row and a column of its own.", per mode).
+  - Done 2026-12-12 (item 310 only): the Grid card says it per mode ("people"/"the lost
+    thing", "cats"/"the hidden thing", "characters"/"the lost thing"; `{thing}` in every
+    language, agent drafts). The labels, pictures and long press of item 25 are not done.
 - **Batch 10 (2026-12-11, night, multiple choice):** item 156: move both decisions into the
   engine, a test each; item 157, asked again on `output/scratch/more37/rules_group.png`:
   **the case rules as their own group** under a "Case rules" heading above the people's
   "Statements" (new headings in every language); item 318 closed (ArtStyle 9 does it); item
   233: the crowded drawings (the long desks, `service_counter_v2`, `display_case_h2`, the
   train's dining tables) redrawn simpler with tonight's redraws.
+  - Done 2026-12-12 (item 156 only): `CaseSession.solvedLine(mode)` gives the solved card's
+    line, `showsLooks(c, p, mode)` (lib/engine/story.dart) decides a card's looks; no
+    visible change; `test/engine/view_decisions_test.dart`. Item 157 and 233 not done.
 - **Batch 11 (2026-12-11, night, multiple choice):** item 162 confirmed (the pantry shelf
   stays in the kitchens and the Bakery too; closed); item 235: the alike names folded into
   the AI cross-review of the languages (batch 4); item 245(a): **the release key backed up**

@@ -1,23 +1,24 @@
 case lesson-01
 title The First Case
 setting home
-area K Kitchen
+area K Living Room
 area G Garden
 area H Hall
 kind c sit stool
-kind t block fireplace
-kind e block flower bush
+kind p block plant
+kind 3 block flower bush
+kind d sit two-seat sofa
 grid Home 4 4
-K.. K.. G.. G..
-K.. Kc. G.. Ge.
+Kd1 Kd1 G.. G..
+K.. Kc. G.. G3.
 H.. H.. G.. G..
-H.. Ht. H.. G..
+H.. Hp. H.. G..
 person A Anna f
 person B Ben m
 person C Cora f
 silent V Vera f
 clue A is on c
-clue B is beside e
+clue B is beside 3
 clue B is row 1
 clue C is in H
 clue C is col 3
@@ -25,26 +26,24 @@ solution A=1:2:2 B=1:1:4 C=1:4:3 V=1:3:1
 ====
 case lesson-02
 title The Controls
-setting beach
-area S Sand
-area W Dunes
-area C Cafe
-kind w sit towel
-kind p block palm
-kind t block umbrella
-grid Beach 4 4
-S.. Sp. W.. W..
-S.. Sw. W.. W..
-C.. S.. S.. W..
-C.. Ct. C.. W..
+setting farm
+area S Yard
+area W Field
+kind h sit hay bale
+kind g block pig
+grid Farm 4 4
+S.. S.. W.. W..
+S.. Sh. W.. W..
+S.. S.. S.. W..
+S.. Sg. S.. W..
 person A Adam m
 person B Bea f
 person C Carl m
 silent V Vlad m
-clue A is on w
+clue A is on h
 clue B is in W
 clue B is row 3
-clue C is beside t
+clue C is beside g
 clue C is col 1
 extra A is in S
 extra A is col 2
@@ -55,46 +54,46 @@ title On and Beside
 setting home
 area B Bedroom
 area L Living Room
-area K Kitchen
+area K Hall
 kind b sit bed
 kind r sit round rug
-kind t block fireplace
-kind s block plant
+kind p block plant
+kind d sit two-seat sofa
 grid Home 4 4
-Bb1 Bb1 L.. Ls.
+Bb1 Bb1 L.. L..
 B.. B.. L.. L..
-K.. Kt. Lr. L..
-K.. K.. K.. L..
+K.. Kp. Lr. Ld1
+K.. K.. K.. Ld1
 person A Alma f
 person B Bruno m
 person C Cora f
 silent V Viktor m
 clue A is on b
-clue B is beside t
+clue B is beside p
 clue C is on r
 solution A=1:1:1 B=1:4:2 C=1:3:3 V=1:2:4
 ====
 case lesson-04
 title Rows and Columns
 setting farm
-area F Field
+area F Yard
 area B Barn
-area Y Yard
-kind e block bush
-kind k block well
-kind l block pig
+area Y Field
+kind z block hedge
 kind o block cow
+kind g block pig
+kind u block trough
 grid Farm 4 5
-Fe. Fe. F.. Fo. Fo.
-F.. F.. F.. Bo. B..
-Y.. Y.. Y.. B.. B..
-Y.. Yk. Y.. Y.. Bl.
+Fz1 Fz1 F.. Fz2 Fz2
+F.. F.. F.. Bu1 B..
+Y.. Y.. Y.. Bu1 B..
+Y.. Yo. Y.. Y.. Bg.
 person A Abel m
 person B Beth f
 person C Cora f
 silent V Vito m
-clue A is beside l
-clue B is beside k
+clue A is beside g
+clue B is beside o
 clue C is col 3
 solution A=1:3:5 B=1:4:1 C=1:1:3 V=1:2:2
 ====
@@ -102,15 +101,18 @@ case lesson-05
 title Edges and Corners
 setting home
 area H Hall
-area S Study
-area K Kitchen
+area S Bedroom
+area K Living Room
 area G Garden
+kind b sit bed
+kind d sit two-seat sofa
+kind 3 block flower bush
 grid Home 5 5
-H.. H.. S.. S.. ---
-H.. H.. S.. S.. S..
-K.. H.. G.. G.. G..
-K.. K.. G.. G.. G..
-K.. K.. G.. G.. G..
+H.. H.. Sb1 S.. ---
+H.. H.. Sb1 S.. S..
+K.. H.. G.. G3. G..
+Kd1 K.. G.. G.. G..
+Kd1 K.. G.. G.. G..
 open Home 3 1 E door
 open Home 2 5 E window
 person A Ada f
@@ -130,15 +132,18 @@ case lesson-06
 title Above, Below, Left, Right
 setting city
 area P Park
-area R Road
+area R Street
 area Q Square
-area T Station
+area T Shop
+kind h block hedge
+kind m block street lamp
+kind d block clothes rack
 grid City 5 5
-P.. P.. P.. R.. R..
-P.. P.. P.. R.. R..
-Q.. Q.. Q.. R.. R..
-Q.. Q.. T.. T.. T..
-Q.. Q.. T.. T.. T..
+P.. Ph1 P.. R.. R..
+P.. Ph1 P.. R.. R..
+Q.. Q.. Q.. Rm. R..
+Q.. Q.. Td1 T.. T..
+Q.. Q.. Td1 T.. T..
 person A Anna f
 person B Bill m
 person C Cass f
@@ -156,43 +161,48 @@ solution A=1:2:3 B=1:4:1 C=1:1:5 D=1:5:4 V=1:3:2
 case lesson-07
 title Not, Or, Only
 setting home
-area K Kitchen
+area K Hall
 area L Living Room
 area G Garden
 kind c sit stool
-kind t block fireplace
+kind p block plant
 kind r sit round rug
+kind d sit two-seat sofa
+kind 3 block flower bush
 grid Home 4 4
-K.. Kt. L.. L..
+K.. Kp. Ld1 Ld1
 K.. K.. Lr. L..
-G.. G.. L.. Lc.
+G3. G.. L.. Lc.
 G.. Gc. G.. G..
 person A Aron m
 person B Bea f
 person C Cleo f
 silent V Vern m
 clue A is in K|G
-clue A is not beside t
+clue A is not beside p
 clue B only on c
 clue B is not in G
 clue C is not in L
-clue C is line row t
+clue C is line row p
 solution A=1:4:3 B=1:3:4 C=1:1:1 V=1:2:2
 ====
 case lesson-08
 title Company
 setting hotel
 area P Bar
-area R Restaurant
+area R Attic
 area Q Lobby
-area T Terrace
+area T Suite
 area S Garden
+kind 4 behind bar counter
+kind b sit bed
+kind p block plant
 grid Hotel 5 5
-P.. P.. P.. R.. R..
+P41 P41 P.. Rb1 Rb1
 P.. P.. R.. R.. R..
-Q.. Q.. Q.. T.. R..
-Q.. Q.. Q.. T.. T..
-S.. S.. S.. S.. T..
+Q.. Q.. Q.. Tb2 R..
+Q.. Q.. Q.. Tb2 T..
+S.. S.. S.. Sp. T..
 person A Alex m
 person B Bea f
 person C Cara f
@@ -213,14 +223,17 @@ setting hotel
 area L Lobby
 area B Bar
 area G Garden
-area R Restaurant
+area R Suite
 kind c sit stool
+kind 4 behind bar counter
+kind b sit bed
+kind p block plant
 grid Hotel 5 5
-L.. L.. L.. B.. B..
+L.. L.. L.. B41 B41
 L.. Lc. L.. B.. Bc.
-G.. G.. G.. B.. B..
-G.. G.. Gc. R.. R..
-G.. G.. R.. R.. R..
+Gp. G.. G.. B.. B..
+G.. G.. Gc. R.. Rb1
+G.. G.. R.. R.. Rb1
 person A Anna f hat
 person B Ben m glasses
 person C Cora f
@@ -239,17 +252,16 @@ solution A=1:1:1 B=1:2:5 C=1:4:3 D=1:5:2 V=1:3:4
 case lesson-10
 title Two Grids
 setting home
-area K Kitchen
+area K Hall
 area L Living Room
 area H Landing
 area B Bedroom
 kind d sit two-seat sofa
-kind t block fireplace
 kind b sit bed
 kind p block plant
 grid Downstairs 3 3
 K.. K.. Ld1
-K.. Kt. Ld1
+K.. Kp. Ld1
 L.. L.. L..
 grid Upstairs 3 3
 H.. H.. Bb1
@@ -275,26 +287,28 @@ case lesson-11
 title Looking and Steps
 setting city
 area P Park
-area Q Square
-area M Market
-kind f block fountain
-kind e block bin
+area Q Street
+area M Square
+kind m block street lamp
+kind i block bin
 kind n sit garden bench
+kind h block hedge
+kind a sit car
 grid City 5 5
-P.. Pf. P.. Q.. Qe.
-P.. Pe. P.. Q.. Q..
-P.. P.. P.. Q.. Qe.
+P.. Pm. P.. Q.. Qi.
+P.. Pi. Ph1 Qa1 Q..
+P.. P.. Ph1 Qa1 Qi.
 M.. M.. M.. Mn. Q..
-M.. Me. M.. M.. M..
+M.. Mi. M.. M.. M..
 person A Ava f
 person B Ben m
 person C Cy m
 person D Dana f
 silent V Vic m
-clue A is sees f
+clue A is sees m
 clue B dist A 3
 clue B dir A 0 -1
-clue C is beside e x2
+clue C is beside i x2
 clue D is on n
 solution A=1:1:3 B=1:3:2 C=1:2:5 D=1:4:4 V=1:5:1
 ====
@@ -303,15 +317,18 @@ title No Touching
 setting city
 rule notouch
 area P Park
-area R Road
+area R Street
 area Q Square
-area S Station
+area S Shop
+kind h block hedge
+kind m block street lamp
+kind d block clothes rack
 grid City 5 5
-P.. P.. P.. R.. R..
-P.. P.. P.. R.. R..
+P.. Ph1 P.. Rm. R..
+P.. Ph1 P.. R.. R..
 Q.. Q.. R.. R.. R..
-Q.. S.. S.. S.. S..
-Q.. Q.. S.. S.. S..
+Q.. S.. S.. S.. Sd1
+Q.. Q.. S.. S.. Sd1
 person A Adam m
 person B Bea f
 person C Cal m
@@ -328,17 +345,18 @@ case lesson-13
 title One False Statement
 setting home
 rule liar
-area K Kitchen
+area K Living Room
 area G Garden
 area H Hall
 kind c sit stool
-kind t block fireplace
-kind e block flower bush
+kind p block plant
+kind 3 block flower bush
+kind d sit two-seat sofa
 grid Home 4 4
-K.. K.. G.. Ge.
-K.. Kc. G.. Ge.
+Kd1 K.. G.. G3.
+Kd1 Kc. G.. G3.
 H.. H.. G.. G..
-H.. Ht. H.. Gc.
+H.. Hp. H.. Gc.
 person A Anna f
 person B Ben m
 person C Cora f
@@ -347,7 +365,7 @@ clue A is row 1
 clue A is on c
 clue B is in H
 clue B is corner
-clue C is beside e
+clue C is beside 3
 clue C is row 2
 solution A=1:1:2 B=1:4:1 C=1:2:3 V=1:3:4
 ====
@@ -355,20 +373,22 @@ case lesson-14
 title Two in Two Columns
 setting home
 area L Living Room
-area K Kitchen
+area K Hall
 area B Bedroom
 area G Garden
 kind c sit stool
 kind r sit round rug
-kind e block flower bush
-kind t block fireplace
+kind 3 block flower bush
+kind x block clothes rack
 kind p block plant
+kind d sit two-seat sofa
+kind b sit bed
 grid Home 5 5
-Lc. L.. K.. K.. K..
-L.. Lc. Kt. Kp. K..
-Br. B.. K.. G.. G..
-B.. Bc. Gp. Ge. Ge.
-B.. Br. G.. G.. G..
+Lc. Lc. K.. K.. K..
+Ld1 Ld1 Kx1 Kp. K..
+Br. B.. Kx1 G.. G..
+Bb1 Bc. Gp. G3. G3.
+Bb1 Br. G.. G.. G..
 person A Ada f
 person B Hugo m
 person C Cora f
@@ -376,26 +396,27 @@ person D Max m
 silent V Vito m
 clue A is on c
 clue B is on r
-clue C is not beside t
-clue D is beside e
+clue C is not beside x
+clue D is beside 3
 solution A=1:4:2 B=1:3:1 C=1:2:5 D=1:5:4 V=1:1:3
 ====
 case lesson-15
 title Crossing Squares
 setting home
-area K Kitchen
+area K Garden
 area L Living Room
 area B Bedroom
-area G Garden
+area G Hall
 kind c sit stool
 kind d sit two-seat sofa
 kind r sit round rug
 kind p block plant
+kind b sit bed
 grid Home 5 5
 Kp. K.. Ld1 Ld1 L..
 Kc. K.. L.. L.. Ld2
-B.. B.. B.. L.. Ld2
-B.. B.. Br. L.. L..
+Bb1 B.. B.. L.. Ld2
+Bb1 B.. Br. L.. L..
 B.. Bc. B.. G.. G..
 person A Alma f
 person B Leo m

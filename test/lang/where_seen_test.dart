@@ -61,7 +61,6 @@ void main() {
   test('every kind of name, the case titles and every lesson line have '
       'their place', () {
     expect(nameWhere.keys.toSet(), NameKind.values.toSet());
-    expect(caseTitleWhere.chars, isNotNull);
     final seen = <String>{};
     for (final line in lessonLines()) {
       final where = lessonLineWhere(line.what);

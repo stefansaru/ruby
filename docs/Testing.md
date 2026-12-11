@@ -72,8 +72,7 @@ It takes the stored text and trusts nothing the generator said:
    board has exactly one end on its area's edge (GEN-050, the night of 2026-12-01);
 3. the case is in a place of its mode's pack (GEN-061); the silent piece is listed last,
    has no look (GEN-059), and outside Christmas has the id V and a name that begins with V
-   (GEN-030); the title reads "The <adjective> <find> in the <area>", the area not the find's
-   (`titleFault`, GEN-033);
+   (GEN-030); the case has no title (`titleFault`, GEN-033; retired 2026-12-11);
    in a Christmas case what is lost is listed last under its own id, everyone else is
    one of the cast, and no look is given or counted below Hard (GEN-042);
 4. every look anyone has is a look of the game (hat, glasses, scarf);

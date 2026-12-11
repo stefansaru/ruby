@@ -27,8 +27,10 @@ enGlossary = <String, (String, String)>{
     'Grid',
     // Owner, 2026-12-04 (the Spanish review): "one in each row" was wrong
     // with empty rows or columns.
-    'The whole board of squares. No two {ones} share a row or a column. '
-        'Some cases have two grids, each with its own rows and columns.',
+    // "and {thing} has ...": owner, 2026-12-11, night (batch 9, item 310).
+    'The whole board of squares. No two {ones} share a row or a column, and '
+        '{thing} has a row and a column of its own. Some cases have two '
+        'grids, each with its own rows and columns.',
   ),
   'rowcol': (
     'Row and column',
@@ -250,6 +252,12 @@ mixin EnGlossary on WordingBase {
       // The plainer four of 2026-12-08, in the game and the books alike.
       plainTermText(id, mode) ??
       (id == 'on' && mode == Mode.cat ? enOnCats : enGlossary[id]!.$2)
+          // The find as a thing (the Grid card, item 310, 2026-12-11).
+          .replaceAll('{thing}', switch (mode) {
+            Mode.detective => 'the lost thing',
+            Mode.cat => 'the hidden thing',
+            Mode.christmas => 'the lost thing',
+          })
           .replaceAll('{V}', switch (mode) {
             // Owner, 2026-12-07 (problems 109 and 110); "what was stolen"
             // from 2026-12-02, "the victim" until then (GEN-059).

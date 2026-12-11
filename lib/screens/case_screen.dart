@@ -1921,7 +1921,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         : null;
     return SolvedCard(
       cardKey: solvedKey,
-      text: markedSolved(c, c.solution!, mode),
+      // The session says the line (TODO 156), once solved.
+      text: session.solvedLine(mode) ?? '',
       tips: <(String, String)>[
         if (_tipsShown)
           for (final tip in lesson!.tips)

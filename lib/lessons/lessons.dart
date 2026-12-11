@@ -15,23 +15,24 @@ const List<Lesson> lessons = <Lesson>[
 case lesson-01
 title The First Case
 setting home
-area K Kitchen
+area K Living Room
 area G Garden
 area H Hall
 kind c sit stool
-kind t block fireplace
-kind e block flower bush
+kind p block plant
+kind 3 block flower bush
+kind d sit two-seat sofa
 grid Home 4 4
-K.. K.. G.. G..
-K.. Kc. G.. Ge.
+Kd1 Kd1 G.. G..
+K.. Kc. G.. G3.
 H.. H.. G.. G..
-H.. Ht. H.. G..
+H.. Hp. H.. G..
 person A Anna f
 person B Ben m
 person C Cora f
 silent V Vera f
 clue A is on c
-clue B is beside e
+clue B is beside 3
 clue B is row 1
 clue C is in H
 clue C is col 3
@@ -41,7 +42,7 @@ solution A=1:2:2 B=1:1:4 C=1:4:3 V=1:3:1
       LessonStep.say('The scene', "This is where {V} went missing. Thick walls split the squares into [[area|areas]]. Each area's name is on a tag.", spot: Spot.grid()),
       LessonStep.say('The cards', 'Everyone who was here has a card. What a card says is true, and it tells you where that {one} was.', spot: Spot.cards()),
       LessonStep.say('Your goal', "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.", spot: Spot.card('V')),
-      LessonStep.say('{A} was on a stool', '**On** an object means being on the square that holds it. This scene has one stool, in the Kitchen.', spot: Spot.squares(<String>['B2'])),
+      LessonStep.say('{A} was on a stool', '**On** an object means being on the square that holds it. This scene has one stool, in the Living Room.', spot: Spot.squares(<String>['B2'])),
       LessonStep.place('Place {A}', "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the stool.", 'A', 'B2'),
       LessonStep.say('At most one per row and column', "No two share a row or a column. Nobody else can be in {A}'s row or column, so the game crosses those squares out.", spot: Spot.squares(<String>['A2', 'C2', 'D2', 'B1', 'B3', 'B4'])),
       LessonStep.say('Squares have names', 'Columns and rows have numbers: columns from the left, rows from the top. {A} is on **{sq:B2}**.', spot: Spot.grid()),
@@ -57,26 +58,24 @@ solution A=1:2:2 B=1:1:4 C=1:4:3 V=1:3:1
     text: '''
 case lesson-02
 title The Controls
-setting beach
-area S Sand
-area W Dunes
-area C Cafe
-kind w sit towel
-kind p block palm
-kind t block umbrella
-grid Beach 4 4
-S.. Sp. W.. W..
-S.. Sw. W.. W..
-C.. S.. S.. W..
-C.. Ct. C.. W..
+setting farm
+area S Yard
+area W Field
+kind h sit hay bale
+kind g block pig
+grid Farm 4 4
+S.. S.. W.. W..
+S.. Sh. W.. W..
+S.. S.. S.. W..
+S.. Sg. S.. W..
 person A Adam m
 person B Bea f
 person C Carl m
 silent V Vlad m
-clue A is on w
+clue A is on h
 clue B is in W
 clue B is row 3
-clue C is beside t
+clue C is beside g
 clue C is col 1
 extra A is in S
 extra A is col 2
@@ -87,12 +86,12 @@ solution A=1:2:2 B=1:3:4 C=1:4:1 V=1:1:3
       LessonStep.say('The selected card', 'The card with the thick border is **selected**: the next square you tap is theirs.', spot: Spot.card('A')),
       LessonStep.select('Choose someone else', "You can place them in any order. Tap {C}'s card to select it.", 'C'),
       LessonStep.select('And back', "Tap {A}'s card.", 'A'),
-      LessonStep.place('{A} was on a towel', 'There is one towel. Tap its square.', 'A', 'B2'),
+      LessonStep.place('{A} was on a hay bale', 'There is one hay bale. Tap its square.', 'A', 'B2'),
       LessonStep.say('The tick', '{A} turns green: the right square. The green tick says the statement fits. The game then selects the next {one}.', spot: Spot.squares(<String>['B2'])),
-      LessonStep.place('A mistake, on purpose', '{B} was in the Hills, in row 3. Put {B} in row 1 anyway: tap the lit square.', 'B', 'D1', wrong: true),
-      LessonStep.say('The red cross', '{B} turns red: the wrong square. That square is in the Hills, so that statement has a tick. It is not in row 3, so that one has a red cross.', spot: Spot.squares(<String>['D1'])),
+      LessonStep.place('A mistake, on purpose', '{B} was in the Field, in row 3. Put {B} in row 1 anyway: tap the lit square.', 'B', 'D1', wrong: true),
+      LessonStep.say('The red cross', '{B} turns red: the wrong square. That square is in the Field, so that statement has a tick. It is not in row 3, so that one has a red cross.', spot: Spot.squares(<String>['D1'])),
       LessonStep.lift('Take it back', 'Tap {B} on the [[grid|grid]] to lift {B:him} off again.', 'B'),
-      LessonStep.place('The right square', 'The Hills have one square in row 3. Tap it.', 'B', 'D3'),
+      LessonStep.place('The right square', 'The Field has one square in row 3. Tap it.', 'B', 'D3'),
       LessonStep.hint('Stuck?', 'Tap the lightbulb at the top for hints.'),
       LessonStep.hintNext('The marks', 'A mark is a square left for {C}. The hint says why. Tap Next.'),
       LessonStep.place('Place {C}', 'One green mark is left. Tap it.', 'C', 'A4'),
@@ -109,33 +108,33 @@ title On and Beside
 setting home
 area B Bedroom
 area L Living Room
-area K Kitchen
+area K Hall
 kind b sit bed
 kind r sit round rug
-kind t block fireplace
-kind s block plant
+kind p block plant
+kind d sit two-seat sofa
 grid Home 4 4
-Bb1 Bb1 L.. Ls.
+Bb1 Bb1 L.. L..
 B.. B.. L.. L..
-K.. Kt. Lr. L..
-K.. K.. K.. L..
+K.. Kp. Lr. Ld1
+K.. K.. K.. Ld1
 person A Alma f
 person B Bruno m
 person C Cora f
 silent V Viktor m
 clue A is on b
-clue B is beside t
+clue B is beside p
 clue C is on r
 solution A=1:1:1 B=1:4:2 C=1:3:3 V=1:2:4
 ''',
     steps: <LessonStep>[
-      LessonStep.say('Two kinds of objects', 'Some objects can hold a {one}: a bed, a round rug, a stool. Others block their square: a fireplace, a potted plant. No {one} can be there.', spot: Spot.grid()),
+      LessonStep.say('Two kinds of objects', 'Some objects can hold a {one}: a bed, a round rug, a stool. Others block their square, like a potted plant. No {one} can be there.', spot: Spot.grid()),
       LessonStep.say('A wide object', 'The bed covers two squares. Whoever is **on** the bed is on one of them.', spot: Spot.squares(<String>['A1', 'B1'])),
       LessonStep.say('{A} was on the bed', 'So {A} is on one of its two squares. Either way {A} is in row 1, and nobody else is. Leave {A} for now.', spot: Spot.row('1')),
       LessonStep.place('{C} was on the round rug', 'There is one round rug. Tap it.', 'C', 'C3'),
-      LessonStep.say('Beside the fireplace', '{B} was **beside** a fireplace: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.', spot: Spot.squares(<String>['A3', 'B4'])),
-      LessonStep.say('Not through a wall', 'These two squares touch the fireplace too, but they are in other [[area|areas]]. A wall is in between: not beside.', spot: Spot.squares(<String>['B2', 'C3'])),
-      LessonStep.say('Not at a corner', 'These two touch the fireplace only at a corner. For beside, diagonals never count.', spot: Spot.squares(<String>['A4', 'C4'])),
+      LessonStep.say('Beside the plant', '{B} was **beside** a potted plant: directly left, right, above or below it, in the [[samearea|same area]]. In the Hall that makes two squares.', spot: Spot.squares(<String>['A3', 'B4'])),
+      LessonStep.say('Not through a wall', 'These two squares touch the plant too, but they are in other [[area|areas]]. A wall is in between: not beside.', spot: Spot.squares(<String>['B2', 'C3'])),
+      LessonStep.say('Not at a corner', 'These two touch the plant only at a corner. For beside, diagonals never count.', spot: Spot.squares(<String>['A4', 'C4'])),
       LessonStep.place('Place {B}', '{C} already has row 3, so the square in row 3 is out.', 'B', 'B4'),
       LessonStep.place('Now {A}', '{B} has column 2, so the right half of the bed is out.', 'A', 'A1'),
       LessonStep.place('The last square', 'One row and one column are left.', 'V', 'D2'),
@@ -147,24 +146,24 @@ solution A=1:1:1 B=1:4:2 C=1:3:3 V=1:2:4
 case lesson-04
 title Rows and Columns
 setting farm
-area F Field
+area F Yard
 area B Barn
-area Y Yard
-kind e block bush
-kind k block well
-kind l block pig
+area Y Field
+kind z block hedge
 kind o block cow
+kind g block pig
+kind u block trough
 grid Farm 4 5
-Fe. Fe. F.. Fo. Fo.
-F.. F.. F.. Bo. B..
-Y.. Y.. Y.. B.. B..
-Y.. Yk. Y.. Y.. Bl.
+Fz1 Fz1 F.. Fz2 Fz2
+F.. F.. F.. Bu1 B..
+Y.. Y.. Y.. Bu1 B..
+Y.. Yo. Y.. Y.. Bg.
 person A Abel m
 person B Beth f
 person C Cora f
 silent V Vito m
-clue A is beside l
-clue B is beside k
+clue A is beside g
+clue B is beside o
 clue C is col 3
 solution A=1:3:5 B=1:4:1 C=1:1:3 V=1:2:2
 ''',
@@ -173,14 +172,14 @@ solution A=1:3:5 B=1:4:1 C=1:1:3 V=1:2:2
       LessonStep.say('Above the statements', 'The game tells you this here, above the statements.', spot: Spot.rules()),
       LessonStep.say('{A} was beside a pig', 'The square to its left is across a wall, so only the square above the pig is beside it.', spot: Spot.squares(<String>['E3', 'E4'])),
       LessonStep.place('Place {A}', 'Tap {sq:E3}.', 'A', 'E3'),
-      LessonStep.say('A row with one free square', 'Berry bushes and cows block row 1 except for one square. Every row holds someone or {V}, so one of them is on that square.', spot: Spot.row('1')),
+      LessonStep.say('A row with one free square', 'Two hedges block row 1 except for one square. Every row holds someone or {V}, so one of them is on that square.', spot: Spot.row('1')),
       LessonStep.say('Who is it?', 'Whoever is in row 1 is the only one in column 3. {C} was in column 3, so it is {C}.', spot: Spot.column('C')),
       LessonStep.place('Place {C}', 'Tap {sq:C1}.', 'C', 'C1'),
-      LessonStep.place('A clash, on purpose', '{B} was beside a well: left of it, above it or right of it. The square above it is crossed out, but tap it anyway.', 'B', 'B3', wrong: true),
+      LessonStep.place('A clash, on purpose', '{B} was beside a cow: left of it, above it or right of it. The square above it is crossed out, but tap it anyway.', 'B', 'B3', wrong: true),
       LessonStep.say('Two in one row', '{B} and {A} now share row 3. That cannot be: {B} turns red, the wrong square.', spot: Spot.row('3')),
       LessonStep.lift('Take it back', 'Tap {B} to lift {B:him} off.', 'B'),
-      LessonStep.place('Place {B}', "Row 3 is {A}'s and column 3 is {C}'s. That leaves the square left of the well.", 'B', 'A4'),
-      LessonStep.place('The last square', 'Row 2 is left. Columns 1, 3 and 5 are taken and a cow stands in column 4.', 'V', 'B2'),
+      LessonStep.place('Place {B}', "Row 3 is {A}'s and column 3 is {C}'s. That leaves the square left of the cow.", 'B', 'A4'),
+      LessonStep.place('The last square', 'Row 2 is left. Columns 1, 3 and 5 are taken and a trough stands in column 4.', 'V', 'B2'),
       LessonStep.tip('A tip for later', 'When stuck, look along the rows that must hold someone. One with a single free square has someone, or {V}, there, even before you know who.'),
     ],
   ),
@@ -191,15 +190,18 @@ case lesson-05
 title Edges and Corners
 setting home
 area H Hall
-area S Study
-area K Kitchen
+area S Bedroom
+area K Living Room
 area G Garden
+kind b sit bed
+kind d sit two-seat sofa
+kind 3 block flower bush
 grid Home 5 5
-H.. H.. S.. S.. ---
-H.. H.. S.. S.. S..
-K.. H.. G.. G.. G..
-K.. K.. G.. G.. G..
-K.. K.. G.. G.. G..
+H.. H.. Sb1 S.. ---
+H.. H.. Sb1 S.. S..
+K.. H.. G.. G3. G..
+Kd1 K.. G.. G.. G..
+Kd1 K.. G.. G.. G..
 open Home 3 1 E door
 open Home 2 5 E window
 person A Ada f
@@ -236,15 +238,18 @@ case lesson-06
 title Above, Below, Left, Right
 setting city
 area P Park
-area R Road
+area R Street
 area Q Square
-area T Station
+area T Shop
+kind h block hedge
+kind m block street lamp
+kind d block clothes rack
 grid City 5 5
-P.. P.. P.. R.. R..
-P.. P.. P.. R.. R..
-Q.. Q.. Q.. R.. R..
-Q.. Q.. T.. T.. T..
-Q.. Q.. T.. T.. T..
+P.. Ph1 P.. R.. R..
+P.. Ph1 P.. R.. R..
+Q.. Q.. Q.. Rm. R..
+Q.. Q.. Td1 T.. T..
+Q.. Q.. Td1 T.. T..
 person A Anna f
 person B Bill m
 person C Cass f
@@ -282,36 +287,38 @@ solution A=1:2:3 B=1:4:1 C=1:1:5 D=1:5:4 V=1:3:2
 case lesson-07
 title Not, Or, Only
 setting home
-area K Kitchen
+area K Hall
 area L Living Room
 area G Garden
 kind c sit stool
-kind t block fireplace
+kind p block plant
 kind r sit round rug
+kind d sit two-seat sofa
+kind 3 block flower bush
 grid Home 4 4
-K.. Kt. L.. L..
+K.. Kp. Ld1 Ld1
 K.. K.. Lr. L..
-G.. G.. L.. Lc.
+G3. G.. L.. Lc.
 G.. Gc. G.. G..
 person A Aron m
 person B Bea f
 person C Cleo f
 silent V Vern m
 clue A is in K|G
-clue A is not beside t
+clue A is not beside p
 clue B only on c
 clue B is not in G
 clue C is not in L
-clue C is line row t
+clue C is line row p
 solution A=1:4:3 B=1:3:4 C=1:1:1 V=1:2:2
 ''',
     steps: <LessonStep>[
       LessonStep.say('The only one', '{B} was the **only** {one} on a stool: nobody else, not even {V}, was on one.', spot: Spot.squares(<String>['D3', 'B4'])),
       LessonStep.place('Place {B}', '{B} was **not** in the Garden. That rules out the stool in the Garden.', 'B', 'D3'),
-      LessonStep.say('In the same row', '{C} had a fireplace **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only fireplace is in row 1.', spot: Spot.row('1')),
-      LessonStep.place('Place {C}', '{C} was **not** in the Living Room, and the fireplace itself blocks its square.', 'C', 'A1'),
-      LessonStep.say('One of two areas', '{A} was in the Kitchen **or** the Garden. The statement does not say which. The other statements decide.', spot: Spot.card('A')),
-      LessonStep.say('The Kitchen?', "One of these is in {C}'s column. The other is beside the fireplace, and {A} was **not** beside a fireplace.", spot: Spot.squares(<String>['A2', 'B2'])),
+      LessonStep.say('In the same row', '{C} had a potted plant **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only one is in row 1.', spot: Spot.row('1')),
+      LessonStep.place('Place {C}', '{C} was **not** in the Living Room, and the plant itself blocks its square.', 'C', 'A1'),
+      LessonStep.say('One of two areas', '{A} was in the Hall **or** the Garden. The statement does not say which. The other statements decide.', spot: Spot.card('A')),
+      LessonStep.say('The Hall?', "One of these is in {C}'s column. The other is beside the plant, and {A} was **not** beside a potted plant.", spot: Spot.squares(<String>['A2', 'B2'])),
       LessonStep.say('So the Garden', "Column 1 is {C}'s. Row 3 and column 4 are {B}'s. The stool is out too: only {B} was on a stool.", spot: Spot.area('Garden')),
       LessonStep.place('Place {A}', 'Without the stool, one square of the Garden is left.', 'A', 'C4'),
       LessonStep.place('The last square', 'Row 2 and column 2 are left.', 'V', 'B2'),
@@ -324,16 +331,19 @@ case lesson-08
 title Company
 setting hotel
 area P Bar
-area R Restaurant
+area R Attic
 area Q Lobby
-area T Terrace
+area T Suite
 area S Garden
+kind 4 behind bar counter
+kind b sit bed
+kind p block plant
 grid Hotel 5 5
-P.. P.. P.. R.. R..
+P41 P41 P.. Rb1 Rb1
 P.. P.. R.. R.. R..
-Q.. Q.. Q.. T.. R..
-Q.. Q.. Q.. T.. T..
-S.. S.. S.. S.. T..
+Q.. Q.. Q.. Tb2 R..
+Q.. Q.. Q.. Tb2 T..
+S.. S.. S.. Sp. T..
 person A Alex m
 person B Bea f
 person C Cara f
@@ -357,8 +367,8 @@ solution A=1:5:2 B=1:1:3 C=1:2:1 D=1:3:4 V=1:4:5
       LessonStep.place('Place {B}', 'Column 3 of the Bar.', 'B', 'C1'),
       LessonStep.place('Place {C}', "Column 1 of the Bar, not in {B}'s row.", 'C', 'A2'),
       LessonStep.say("{D}'s one other", '{B} and {C} were alone together, and {A} was alone. So the one other with {D} is {V}, in row 4 or row 5.', spot: Spot.card('D')),
-      LessonStep.say('Where {D} was', "{D} was in row 3. The Restaurant has no free square in rows 4 and 5, and the Lobby's only one is in {D}'s own column. The Terrace has one.", spot: Spot.squares(<String>['B3', 'D3', 'E3'])),
-      LessonStep.place('Place {D}', 'Tap the square on the Terrace.', 'D', 'D3'),
+      LessonStep.say('Where {D} was', "{D} was in row 3. The Attic has no free square in rows 4 and 5, and the Lobby's only one is in {D}'s own column. The Suite has one.", spot: Spot.squares(<String>['B3', 'D3', 'E3'])),
+      LessonStep.place('Place {D}', 'Tap the square in the Suite.', 'D', 'D3'),
       LessonStep.say('More in one area', 'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby, so the Garden held someone. {TheV} is with {D}, and everyone else is placed: it is {A}.', spot: Spot.area('Garden')),
       LessonStep.place('Place {A}', 'In the Garden, columns 1, 3 and 4 are taken.', 'A', 'B5'),
       LessonStep.place('The last square', 'Row 4 and column 5 are left.', 'V', 'E4'),
@@ -367,7 +377,6 @@ solution A=1:5:2 B=1:1:3 C=1:2:1 D=1:3:4 V=1:4:5
   ),
   Lesson(
     teaches: 'Hats and glasses, {men} and {women}, and statements about everyone',
-    atChristmas: false,
     text: '''
 case lesson-09
 title Hats, Glasses and Counting
@@ -375,14 +384,17 @@ setting hotel
 area L Lobby
 area B Bar
 area G Garden
-area R Restaurant
+area R Suite
 kind c sit stool
+kind 4 behind bar counter
+kind b sit bed
+kind p block plant
 grid Hotel 5 5
-L.. L.. L.. B.. B..
+L.. L.. L.. B41 B41
 L.. Lc. L.. B.. Bc.
-G.. G.. G.. B.. B..
-G.. G.. Gc. R.. R..
-G.. G.. R.. R.. R..
+Gp. G.. G.. B.. B..
+G.. G.. Gc. R.. Rb1
+G.. G.. R.. R.. Rb1
 person A Anna f hat
 person B Ben m glasses
 person C Cora f
@@ -418,17 +430,16 @@ solution A=1:1:1 B=1:2:5 C=1:4:3 D=1:5:2 V=1:3:4
 case lesson-10
 title Two Grids
 setting home
-area K Kitchen
+area K Hall
 area L Living Room
 area H Landing
 area B Bedroom
 kind d sit two-seat sofa
-kind t block fireplace
 kind b sit bed
 kind p block plant
 grid Downstairs 3 3
 K.. K.. Ld1
-K.. Kt. Ld1
+K.. Kp. Ld1
 L.. L.. L..
 grid Upstairs 3 3
 H.. H.. Bb1
@@ -453,14 +464,14 @@ solution A=1:1:1 B=1:2:3 C=1:3:2 D=2:2:3 E=2:1:2 V=2:3:1
     steps: <LessonStep>[
       LessonStep.say('Two grids', 'This case has [[twogrids|two grids]]. The rule of at most one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.', spot: Spot.squares(<String>['1:A1', '1:B1', '1:C1', '1:A2', '1:B2', '1:C2', '1:A3', '1:B3', '1:C3', '2:A1', '2:B1', '2:C1', '2:A2', '2:B2', '2:C2', '2:A3', '2:B3', '2:C3'])),
       LessonStep.say('Its own numbers', 'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.', spot: Spot.grid(1)),
-      LessonStep.place('Place {A}', '{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.', 'A', '1:A1'),
+      LessonStep.place('Place {A}', '{A} was in the Hall, in a corner of the [[grid|grid]]. The Hall has one.', 'A', '1:A1'),
       LessonStep.place('Place {B}', "{B} was on the two-seat sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.", 'B', '1:C2'),
       LessonStep.say('Same position', '**Same position**, on [[twogrids|another grid]]: the same row and the same column. {B} is on {sq:1:C2}, so {D} is on {sq:2:C2}.', spot: Spot.squares(<String>['1:C2', '2:C2'])),
       LessonStep.place('Place {D}', 'Tap {sq:2:C2}.', 'D', '2:C2'),
       LessonStep.place('Place {C}', '{C} was on the [[twogrids|same grid]] as {A}, in row 3. Columns 1 and 3 Downstairs are taken.', 'C', '1:B3'),
       LessonStep.place('Place {E}', "{E} was on the Upstairs [[grid|grid]], in column 2. Row 2 is {D}'s and a potted plant blocks row 3.", 'E', '2:B1'),
       LessonStep.place('The last square', 'Downstairs is full: three rows, three {ones}. Upstairs, row 3 and column 1 are left.', 'V', '2:A3'),
-      LessonStep.tip('Another area', 'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Hall.'),
+      LessonStep.tip('Another area', 'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Landing.'),
     ],
   ),
   Lesson(
@@ -470,26 +481,28 @@ case lesson-11
 title Looking and Steps
 setting city
 area P Park
-area Q Square
-area M Market
-kind f block fountain
-kind e block bin
+area Q Street
+area M Square
+kind m block street lamp
+kind i block bin
 kind n sit garden bench
+kind h block hedge
+kind a sit car
 grid City 5 5
-P.. Pf. P.. Q.. Qe.
-P.. Pe. P.. Q.. Q..
-P.. P.. P.. Q.. Qe.
+P.. Pm. P.. Q.. Qi.
+P.. Pi. Ph1 Qa1 Q..
+P.. P.. Ph1 Qa1 Qi.
 M.. M.. M.. Mn. Q..
-M.. Me. M.. M.. M..
+M.. Mi. M.. M.. M..
 person A Ava f
 person B Ben m
 person C Cy m
 person D Dana f
 silent V Vic m
-clue A is sees f
+clue A is sees m
 clue B dist A 3
 clue B dir A 0 -1
-clue C is beside e x2
+clue C is beside i x2
 clue D is on n
 solution A=1:1:3 B=1:3:2 C=1:2:5 D=1:4:4 V=1:5:1
 ''',
@@ -497,8 +510,8 @@ solution A=1:1:3 B=1:3:2 C=1:2:5 D=1:4:4 V=1:5:1
       LessonStep.place('Place {D}', '{D} was on a garden bench. There is one.', 'D', 'D4'),
       LessonStep.say('On exactly 2 sides', '{C} had a bin on **exactly 2 sides**: two of the four squares above, below, left and right of that square hold a bin, in the [[samearea|same area]]. Only one square has a bin above and a bin below.', spot: Spot.squares(<String>['E2'])),
       LessonStep.place('Place {C}', 'Tap {sq:E2}.', 'C', 'E2'),
-      LessonStep.say('Seeing', 'To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these two squares it is.', spot: Spot.squares(<String>['A1', 'C1'])),
-      LessonStep.say('What stops the view', 'A wall stops the view, unless it has a window or an open door there. Any object stops it too: from these two squares, a wall or a bin hides the fountain. {Ones} do not.', spot: Spot.squares(<String>['D1', 'B3'])),
+      LessonStep.say('Seeing', 'To **see** a street lamp: look straight up, down, left or right. The first object met is a street lamp. From these two squares it is.', spot: Spot.squares(<String>['A1', 'C1'])),
+      LessonStep.say('What stops the view', 'A wall stops the view, unless it has a window or an open door there. Any object stops it too: from these two squares, a wall or a bin hides the street lamp. {Ones} do not.', spot: Spot.squares(<String>['D1', 'B3'])),
       LessonStep.say('Where {A} was', '{B} was in a column to the **left** of {A}. Nothing is left of column 1, so {A} is in column 3.', spot: Spot.squares(<String>['C1'])),
       LessonStep.place('Place {A}', 'Tap {sq:C1}.', 'A', 'C1'),
       LessonStep.say('Steps', '**3 steps**: rows apart plus columns apart make 3. Of the squares left for {B}, left of {A}, only one is 3 steps away.', spot: Spot.squares(<String>['A3', 'B3', 'A5'])),
@@ -515,15 +528,18 @@ title No Touching
 setting city
 rule notouch
 area P Park
-area R Road
+area R Street
 area Q Square
-area S Station
+area S Shop
+kind h block hedge
+kind m block street lamp
+kind d block clothes rack
 grid City 5 5
-P.. P.. P.. R.. R..
-P.. P.. P.. R.. R..
+P.. Ph1 P.. Rm. R..
+P.. Ph1 P.. R.. R..
 Q.. Q.. R.. R.. R..
-Q.. S.. S.. S.. S..
-Q.. Q.. S.. S.. S..
+Q.. S.. S.. S.. Sd1
+Q.. Q.. S.. S.. Sd1
 person A Adam m
 person B Bea f
 person C Cal m
@@ -538,12 +554,12 @@ solution A=1:1:1 B=1:2:3 C=1:3:5 D=1:4:2 V=1:5:4
 ''',
     steps: <LessonStep>[
       LessonStep.say('A rule for this case', 'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**, and {V} was next to nobody.', spot: Spot.rules()),
-      LessonStep.say('{D} and {A}', '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.', spot: Spot.squares(<String>['B4'])),
+      LessonStep.say('{D} and {A}', '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Shop has one square there.', spot: Spot.squares(<String>['B4'])),
       LessonStep.place('Place {D}', 'Tap {sq:B4}.', 'D', 'B4'),
       LessonStep.say('Crossed out all round', 'The game also crosses out every square that touches {D}, corners included.', spot: Spot.squares(<String>['A3', 'B3', 'C3', 'A4', 'C4', 'A5', 'B5', 'C5'])),
       LessonStep.place('Place {A}', 'The bottom corner touches {D} diagonally, so {A} takes the top one.', 'A', 'A1'),
       LessonStep.place('Place {B}', "{B} was in the Park. Three of its squares touch {A}, and one more is in {A}'s row.", 'B', 'C2'),
-      LessonStep.place('Place {C}', "{C} was in the Road. Rows 1 and 2 are taken. In row 3, column 3 is {B}'s and column 4 touches {B}.", 'C', 'E3'),
+      LessonStep.place('Place {C}', "{C} was in the Street. Rows 1 and 2 are taken. In row 3, column 3 is {B}'s and column 4 touches {B}.", 'C', 'E3'),
       LessonStep.place('The last square', 'Row 5 and column 4 are left, and that square touches nobody.', 'V', 'D5'),
     ],
   ),
@@ -554,17 +570,18 @@ case lesson-13
 title One False Statement
 setting home
 rule liar
-area K Kitchen
+area K Living Room
 area G Garden
 area H Hall
 kind c sit stool
-kind t block fireplace
-kind e block flower bush
+kind p block plant
+kind 3 block flower bush
+kind d sit two-seat sofa
 grid Home 4 4
-K.. K.. G.. Ge.
-K.. Kc. G.. Ge.
+Kd1 K.. G.. G3.
+Kd1 Kc. G.. G3.
 H.. H.. G.. G..
-H.. Ht. H.. Gc.
+H.. Hp. H.. Gc.
 person A Anna f
 person B Ben m
 person C Cora f
@@ -573,7 +590,7 @@ clue A is row 1
 clue A is on c
 clue B is in H
 clue B is corner
-clue C is beside e
+clue C is beside 3
 clue C is row 2
 solution A=1:1:2 B=1:4:1 C=1:2:3 V=1:3:4
 ''',
@@ -596,20 +613,22 @@ case lesson-14
 title Two in Two Columns
 setting home
 area L Living Room
-area K Kitchen
+area K Hall
 area B Bedroom
 area G Garden
 kind c sit stool
 kind r sit round rug
-kind e block flower bush
-kind t block fireplace
+kind 3 block flower bush
+kind x block clothes rack
 kind p block plant
+kind d sit two-seat sofa
+kind b sit bed
 grid Home 5 5
-Lc. L.. K.. K.. K..
-L.. Lc. Kt. Kp. K..
-Br. B.. K.. G.. G..
-B.. Bc. Gp. Ge. Ge.
-B.. Br. G.. G.. G..
+Lc. Lc. K.. K.. K..
+Ld1 Ld1 Kx1 Kp. K..
+Br. B.. Kx1 G.. G..
+Bb1 Bc. Gp. G3. G3.
+Bb1 Br. G.. G.. G..
 person A Ada f
 person B Hugo m
 person C Cora f
@@ -617,20 +636,20 @@ person D Max m
 silent V Vito m
 clue A is on c
 clue B is on r
-clue C is not beside t
-clue D is beside e
+clue C is not beside x
+clue D is beside 3
 solution A=1:4:2 B=1:3:1 C=1:2:5 D=1:5:4 V=1:1:3
 ''',
     steps: <LessonStep>[
-      LessonStep.say('Stools and round rugs', '{A} was on a stool and {B} on a round rug. All three stools and both round rugs are in columns 1 and 2.', spot: Spot.squares(<String>['A1', 'B2', 'B4', 'A3', 'B5'])),
+      LessonStep.say('Stools and round rugs', '{A} was on a stool and {B} on a round rug. All three stools and both round rugs are in columns 1 and 2.', spot: Spot.squares(<String>['A1', 'B1', 'B4', 'A3', 'B5'])),
       LessonStep.say('Two {ones}, two columns', 'Whichever squares they take, {A} and {B} fill columns 1 and 2 between them, one each. Nobody else can be in those two columns.', spot: Spot.squares(<String>['A1', 'A2', 'A3', 'A4', 'A5', 'B1', 'B2', 'B3', 'B4', 'B5'])),
       LessonStep.say('Only one can reach row 4', 'Every row holds someone. In row 4, a potted plant and two flower bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.', spot: Spot.row('4')),
       LessonStep.place('Place {A}', 'The stool in row 4.', 'A', 'B4'),
       LessonStep.place('Place {B}', "Column 2 is {A}'s now. {B} takes the round rug in column 1.", 'B', 'A3'),
-      LessonStep.say('One free square', 'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.', spot: Spot.row('2')),
+      LessonStep.say('One free square', 'Row 2 must hold someone too. Columns 1 and 2, a clothes rack and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.', spot: Spot.row('2')),
       LessonStep.say('Beside a flower bush', "{D} was beside a flower bush. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.", spot: Spot.squares(<String>['D3', 'E3', 'D5', 'E5'])),
       LessonStep.place('Place {D}', 'One of the four is left.', 'D', 'D5'),
-      LessonStep.place('Place {C}', '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the fireplace, and {C} was not beside a fireplace.', 'C', 'E2'),
+      LessonStep.place('Place {C}', '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the clothes rack, and {C} was not beside a clothes rack.', 'C', 'E2'),
       LessonStep.place('The last square', 'Row 1 and column 3 are left.', 'V', 'C1'),
       LessonStep.tip('Rows and columns that are full', 'Two {ones} who can only be in the same two columns fill them between them. So do two in two rows, or three in three. Nobody else fits there.'),
     ],
@@ -641,19 +660,20 @@ solution A=1:4:2 B=1:3:1 C=1:2:5 D=1:5:4 V=1:1:3
 case lesson-15
 title Crossing Squares
 setting home
-area K Kitchen
+area K Garden
 area L Living Room
 area B Bedroom
-area G Garden
+area G Hall
 kind c sit stool
 kind d sit two-seat sofa
 kind r sit round rug
 kind p block plant
+kind b sit bed
 grid Home 5 5
 Kp. K.. Ld1 Ld1 L..
 Kc. K.. L.. L.. Ld2
-B.. B.. B.. L.. Ld2
-B.. B.. Br. L.. L..
+Bb1 B.. B.. L.. Ld2
+Bb1 B.. Br. L.. L..
 B.. Bc. B.. G.. G..
 person A Alma f
 person B Leo m

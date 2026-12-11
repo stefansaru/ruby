@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/cats.dart';
 import 'package:ruby/data/christmas.dart';
+import 'package:ruby/data/more_settings.dart';
 import 'package:ruby/data/settings.dart';
-import 'package:ruby/data/title_words.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/exact_solver.dart';
@@ -184,9 +184,9 @@ void main() {
 
   test('GEN-044 a door joins a building and never opens onto water', () {
     var doors = 0;
-    // The places that wait for their drawings have no titles yet, so no
-    // scene; the rule itself knows nothing of the place.
-    for (final s in allSettings.where((SettingDef s) => s.titles.isNotEmpty)) {
+    // The everyday places of their own, those that wait for their drawings
+    // too (until 2026-12-11 picked as the places with title words).
+    for (final s in _ownPlaces) {
       final byName = <String, AreaSpec>{for (final a in s.areas) a.name: a};
       for (var seed = 0; seed < 12; seed++) {
         final scene = drawScene(
@@ -256,7 +256,7 @@ void main() {
     // A name with two shapes: how often it came out in each.
     final bent = <(String, Shape), int>{};
     var landmarks = 0;
-    for (final s in allSettings.where((SettingDef s) => s.titles.isNotEmpty)) {
+    for (final s in _ownPlaces) {
       for (var seed = 0; seed < 30; seed++) {
         final scene = drawScene(
           config(setting: s.id, grids: <(int, int)>[(8, 8)], seed: seed),
@@ -982,57 +982,6 @@ solution A=1:1:1 V=1:2:3
       expect(writeCase(scene), contains('---'));
     });
 
-    test('GEN-033 a title names the find with an adjective that fits it, '
-        'and the ten turns of a level give ten titles', () {
-      // Owner, 2026-12-03 (problem46): "some titles don't make sense ...
-      // make sure they make sense to what is depicted".
-      expect(catTitle('ruby', 0), 'The Missing Ruby');
-      expect(catTitle('ball of wool', 0), 'The Missing Ball of Wool');
-      expect(christmasTitle('bell', 0), 'The Missing Sleigh Bell');
-      final nouns = <String>[
-        for (final f in detectiveFinds) findTitleNoun(f.name),
-        for (final f in catFinds) findTitleNoun(f.name),
-        for (final l in lostThings) lostTitleNoun(l),
-      ];
-      final known = <String>{...titleAdjectives, ...christmasTitleAdjectives};
-      for (final noun in nouns) {
-        final words = titleAdjectivesFor(noun);
-        expect(words.toSet(), hasLength(words.length), reason: noun);
-        // Ten cases of a find in a level: ten adjectives at least.
-        expect(words.length, greaterThanOrEqualTo(10), reason: noun);
-        // Every language already has every word.
-        expect(known, containsAll(words), reason: noun);
-        // What reads wrong is never offered.
-        for (final odd in <String>[
-          'Broken', 'Crooked', 'Wrong', 'Second', 'Third', 'Final', //
-        ]) {
-          expect(words, isNot(contains(odd)), reason: noun);
-        }
-        if (!titleAnimals.contains(noun)) {
-          for (final a in animalAdjectives) {
-            // Only the bells and the drum fall silent or quiet, only a
-            // ball of wool, a sock, a sleigh bell and the toy train and
-            // drum run away or are jolly.
-            if (titleExtras[noun]!.contains(a)) continue;
-            expect(words, isNot(contains(a)), reason: '$a $noun');
-          }
-        }
-      }
-      expect(titleAdjectivesFor('Pillow'), isEmpty);
-      expect(titleAdjectivesFor('Fish'), isNot(contains('Old')));
-      expect(titleAdjectivesFor('Gold Coin'), isNot(contains('Golden')));
-      expect(titleAdjectivesFor('Mouse'), contains('Sleepy'));
-      expect(titleAdjectivesFor('Sock'), isNot(contains('Sleepy')));
-    });
-
-    test('GEN-033 no title word belongs to two settings', () {
-      final nouns = <String>[for (final s in settings) ...s.titles];
-      expect(nouns.toSet(), hasLength(nouns.length));
-      // A copy in another period has none of its own (GEN-095).
-      for (final s in settings) {
-        expect(s.titles, hasLength(s.base == null ? 12 : 0), reason: s.id);
-      }
-    });
   });
 
   group('clues', () {
@@ -1157,7 +1106,6 @@ solution A=1:1:1 V=1:2:3
     test('GEN-028 every pack has unique ids, titles and seeds', () {
       final ids = <String>{};
       final seeds = <int>{};
-      final titles = <String>{};
       var total = 0;
       for (final tier in Tier.values) {
         final slots = campaign(tier);
@@ -1166,55 +1114,25 @@ solution A=1:1:1 V=1:2:3
           total++;
           ids.add(cfg.id);
           seeds.add(cfg.seed);
-          titles.add(
-            '${tier.name} ${cfg.titleIndex} ${cfg.id.substring(cfg.id.length - 1)}',
-          );
           expect(cfg.tier, tier);
           expect(cfg.id, startsWith('${tier.name}-'));
         }
       }
       expect(ids, hasLength(total));
       expect(seeds, hasLength(total));
-      // The find by the last digit, the adjective by the turn: no title
-      // twice in a level (GEN-033).
-      expect(titles, hasLength(total));
     });
 
-    test('GEN-033 a title already taken moves to another area, never the '
-        "find's own", () {
-      final c = parseCase(casePacks['easy']!.first);
-      final twice = distinctTitles(<CaseDef>[c, c, c], <String>{});
-      expect(twice.map((CaseDef x) => x.title).toSet(), hasLength(3));
-      for (final x in twice) {
-        expect(titleFault(x), isNull, reason: x.title);
-      }
-      expect(twice.first.title, c.title);
-      final lesson = c.copyWith(title: 'The First Case');
-      expect(
-        distinctTitles(<CaseDef>[lesson, lesson], <String>{}),
-        hasLength(2),
-      );
-    });
-
-    test('GEN-033 the title turn moves on every ten cases of a level', () {
-      expect(titleTurn(0, 1), 0);
-      expect(titleTurn(0, 10), 0);
-      expect(titleTurn(0, 11), 1);
-      expect(titleTurn(5, 100), 59);
-      expect(titleTurn(5, 200), 69);
-      for (final tier in Tier.values) {
-        final titles = <String>{};
-        for (final cfg in campaign(tier)) {
-          final made = titleOf(cfg);
-          expect(titles.add(made), isTrue, reason: '${cfg.id} $made');
-        }
-        final cats = <String>{
-          for (final cfg in catCampaign().where((c) => c.tier == tier))
-            titleOf(cfg),
-        };
-        expect(cats, hasLength(200), reason: tier.name);
-      }
-      expect(titleOf(randomConfig(Tier.easy, 12)), startsWith('The '));
+    test('GEN-033 a case made by the generator has no title', () {
+      // The case titles retired on 2026-12-11 (owner, batch 6).
+      final made = generateCase(randomConfig(Tier.tutorial, 12)).result!;
+      expect(made.title, isEmpty);
+      expect(writeCase(made), isNot(contains('\ntitle ')));
+      expect(titleFault(made), isNull);
+      expect(titleFault(made.copyWith(title: 'The Old')), contains('title'));
+      // A lesson keeps its title, and is not judged.
+      final lesson = made.copyWith(id: 'lesson-99', title: 'The First Case');
+      expect(titleFault(lesson), isNull);
+      expect(writeCase(lesson), contains('\ntitle The First Case\n'));
     });
 
     test('GEN-028 every pack beyond the tutorial visits every setting', () {
@@ -1334,3 +1252,10 @@ class _Bare extends GenProfile {
   @override
   T time<T>(String phase, T Function() run) => run();
 }
+
+/// The everyday places of their own (no Christmas, Cats or period copy),
+/// the twelve of today and those that wait for their drawings.
+final List<SettingDef> _ownPlaces = <SettingDef>[
+  ...todaySettings,
+  ...moreSettings,
+];

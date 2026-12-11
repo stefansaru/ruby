@@ -57,9 +57,6 @@ class WordingPtPt extends WordingPtBr {
   N? pluralNoun(String key) =>
       ptObjects.containsKey(key) ? ptPlurals[key] : super.pluralNoun(key);
 
-  @override
-  Adj? adjective(String key) => ptTitleAdjectives[key] ?? super.adjective(key);
-
   /// Santa and Mrs Claus by Portugal's own names (owner, 2026-12-03): "o
   /// Pai Natal", "a Mãe Natal". The disc keeps S and M.
   @override
@@ -286,9 +283,6 @@ class WordingPtPt extends WordingPtBr {
   String get bookCodeUnknown =>
       'Nenhum caso dos livros tem este código. Verifica o código ou '
       'atualiza o jogo.';
-  @override
-  String get caseLeaveAsk =>
-      'Sair deste caso? As pessoas que colocaste vão perder-se.';
   // Agent draft, 2026-12-11 (APP-UX-039): Portugal's grid is "grelha".
   @override
   String get bookPlayFromBook => 'Jogar uma grelha de um livro';

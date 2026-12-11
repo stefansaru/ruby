@@ -19,7 +19,6 @@ import 'package:ruby/gen/gen_clues.dart';
 import 'package:ruby/gen/gen_config.dart';
 import 'package:ruby/gen/gen_packs.dart';
 import 'package:ruby/gen/gen_render.dart';
-import 'package:ruby/gen/gen_scene.dart' show distinctTitles, titleReadings;
 import 'package:ruby/lessons/lessons.dart';
 
 void main() {
@@ -59,11 +58,10 @@ void main() {
     ];
     expect(shipped, hasLength(slots.length));
     final caseIds = <String>{};
-    final titles = <String>{};
     for (final text in shipped) {
       final h = readHeader(text);
       expect(caseIds.add(h.id), isTrue, reason: 'case ${h.id} twice');
-      expect(titles.add(h.title), isTrue, reason: 'title "${h.title}" twice');
+      expect(h.title, isEmpty, reason: h.id);
     }
     // The shipped ids: every slot that is made, the books' among them in
     // the places they took (GEN-085, 2026-12-09).
@@ -161,7 +159,6 @@ void main() {
       // (GEN-085, 2026-12-09), made like the others since 2026-12-11.
       final entries = layOut(campaign(tier), bookSlotsFor(tier.name));
       expect(pack, hasLength(entries.length));
-      final titles = <String>{};
       for (var i = 0; i < pack.length; i++) {
         final c = parseCase(pack[i]);
         final slot = entries[i];
@@ -171,7 +168,7 @@ void main() {
         expect(c.noTouch, slot.noTouch);
         expect(c.people.length, slot.people);
         expect(writeCase(c), pack[i]);
-        expect(titles.add(c.title), isTrue, reason: 'title used twice');
+        expect(c.title, isEmpty, reason: c.id);
       }
     });
 
@@ -318,26 +315,23 @@ void main() {
     }
   });
 
-  test('GEN-033 no two titles of the game read the same in any language: '
-      'the lessons and every case of the three modes', () {
-    // Owner, 2026-12-03 (problem 61): "no two level names may be the same
-    // anywhere in the game", every mode and level; the books stay apart.
-    final seen = <String, String>{};
-    final twice = <String>[];
+  test('GEN-033 no case of the three modes has a title; every lesson has '
+      'its own', () {
+    // The case titles retired on 2026-12-11 (owner, batch 6: "retire the
+    // case titles"); a lesson keeps its hand-written title.
     for (final text in <String>[
-      for (final l in lessons) l.text,
       for (final p in casePacks.values) ...p,
       ...christmasPackCases,
       ...catPackCases,
     ]) {
-      final c = parseCase(text);
-      for (final r in titleReadings(<CaseDef>[c])) {
-        final other = seen[r];
-        if (other != null) twice.add('${c.id} and $other: $r');
-        seen[r] = c.id;
-      }
+      expect(text, isNot(contains('\ntitle ')));
+      expect(parseCase(text).title, isEmpty);
     }
-    expect(twice, isEmpty);
+    final titles = <String>{
+      for (final l in lessons) parseCase(l.text).title,
+    };
+    expect(titles, hasLength(lessons.length));
+    expect(titles, isNot(contains('')));
   });
 
   test('GEN-022 pack files carry the generated header', () {
@@ -352,19 +346,13 @@ void main() {
 
   test('GEN-022 regenerating a pack reproduces the file byte for byte', () {
     // The two cheapest packs; `generate_cases.dart --dry-run` covers all.
-    // The titles as the build makes them differ across the mode
-    // (`distinctTitles`, GEN-033): the levels before take theirs first.
-    // As `tool/generate_cases.dart` does it: the lessons' titles taken
-    // first, the books' slots in their places (GEN-085), made like the
-    // others since 2026-12-11.
-    final taken = titleReadings(<CaseDef>[
-      for (final l in lessons) parseCase(l.text),
-    ]);
+    // As `tool/generate_cases.dart` does it: the books' slots in their
+    // places (GEN-085), made like the others since 2026-12-11.
     for (final tier in <Tier>[Tier.tutorial, Tier.easy]) {
       final slots = layOut(campaign(tier), bookSlotsFor(tier.name));
-      final cases = distinctTitles(<CaseDef>[
+      final cases = <CaseDef>[
         for (final cfg in slots) generateCase(cfg).result!,
-      ], taken);
+      ];
       final written = <GenConfig, String>{
         for (var i = 0; i < slots.length; i++) slots[i]: writeCase(cases[i]),
       };

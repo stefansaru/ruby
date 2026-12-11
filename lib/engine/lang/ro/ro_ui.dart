@@ -411,10 +411,6 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get bookCodeMenu => 'Cod de carte';
   @override
-  String get caseLeaveAsk =>
-      'Ieși din acest caz? Persoanele pe care le-ai așezat se vor '
-          'pierde.';
-  @override
   String get bookBack => 'Înapoi';
 
   // The book icon on a case of a printed book (TODO 285; APP-UX-036).
