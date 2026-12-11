@@ -1031,6 +1031,46 @@ in docs/History.md). Every item named here says what is left.
   the objects, wide pieces, heads, finds, tops and life frames of the board; not the
   screens' top artwork. The drawings the second review's art agent is redrawing are left
   to it.
+  - The owner's refinements the same evening: "It's ok for some shapes like counter tops
+    for instance to fill only 80-90% ... to have some place for the person to actually be
+    there"; "The image audit could leave out for now the images under work or subject to
+    change"; "ensure that the contour of the objects are recognizable". **Ruled by
+    multiple choice:** hedges and other wall-like things fill their squares edge to edge;
+    the things one can be on, "Depends on object" (rugs and mats most of the square,
+    stools and chairs smaller, sofas and beds as now); counters 90% wide (chosen on
+    `output/scratch/more30/counter_options.png`); "Counters should have space for people to
+    be behind them or in front too if it's a bank counter", then **only some counters**:
+    the counters where staff stand (shop, sales, bar, bank teller, reception, café
+    counters) become things a person can be at, behind them (drawn lower in the square,
+    the head over them); worktops and serving counters stay blocked. A new clue wording
+    ("behind the counter") in every language and the packs remade: a rules task after the
+    doors' branch is merged. The wording, ruled the same evening: "behind the counter"
+    ("Bea is behind the sales counter").
+  - The heads, on `output/scratch/more30/people_heads.png` the same evening: "Lena has red
+    eye on the left. Victim we don't use any more. Eli looks off, Zak has a goatee but I
+    don't quite understand. The eyes look odd for almost all of them. Please give them a
+    uniform style of the eyes, and clearly recognizable shapes for nose and mouth areas";
+    Eli: "A teenager is fine" (restyled to match). The auditor draws face-style options
+    (eyes, nose, mouth) on a few heads for the owner to choose before redrawing all 53;
+    `people_heads/victim*.png` deleted (unused: the silent piece shows its find).
+    Then: "Please ensure uniform head styles and eye position so they fit the
+    glasses/eyewear/hats/scarf as well as think of the people / character heads from other
+    storylines like historical, or storyline (christmas) to have some kind of consistent
+    style for these with clearly recognizable face shapes": one head template (head
+    size, eye line, nose and mouth places, neck) that the overlays (`overlays/glasses_*`,
+    `hat_*`, `scarf_*`) fit on every head; the Christmas cast (`christmas_heads`, twelve,
+    people and reindeer) and the heads of the historical places to come follow the same
+    template where they have a human face; each face shape clearly recognisable.
+    **Ruled on `output/scratch/more29/face_styles.png`:** style C (lid, white, an iris
+    with its catchlight, brows, an L-shaped nose, lips), "but please check that frosty's
+    eyes are off-centered. We might need to regenerate frosty"; the scarves moved two
+    rows down, below the mouth; the template for every head: "Looks good, but please check
+    every character. Please note that some of the characters shown in face_styles have
+    weird ears, e.g. zak, adam". And: "please check the characters yourself, the hat looks
+    a bit small for adam's head" (the main session's own look: the hat narrower than the
+    hair, sitting low, with no outline; the ears flat blocks at uneven heights; a pink
+    pixel under the lips; the eyes on uneven rows; skin in the hairline: all sent to the
+    auditor for every head, every hat wider than the widest head).
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,
