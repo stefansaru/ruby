@@ -210,7 +210,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
 
   @override
   String hintRuledOut(CaseDef c, int person, Mode mode) =>
-      "This square does not fit: other statements rule it out.";
+      'This square does not fit: other statements rule it out.';
 
   /// "Only **Frosty** can still be on a **log**." (owner, 2026-12-09, R12 a.)
   @override

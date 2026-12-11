@@ -104,7 +104,7 @@ void main() {
       expect(
         <String>[for (final step in walk.steps) step.text],
         <String>[
-          "This square does not fit: other statements rule it out.",
+          'This square does not fit: other statements rule it out.',
           words.hintTakeOff(c, p, Mode.detective),
         ],
         reason: c.id,
