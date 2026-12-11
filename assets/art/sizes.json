@@ -9118,7 +9118,7 @@
     128,
     128
    ],
-   "bytes_after": 862,
+   "bytes_after": 861,
    "bytes_before": 13675,
    "group": "face",
    "how": "head29",
@@ -9141,7 +9141,7 @@
   },
   "people_heads/max_blink.png": {
    "before": null,
-   "bytes_after": 838,
+   "bytes_after": 837,
    "bytes_before": null,
    "group": "face",
    "how": "head29",
@@ -10147,7 +10147,7 @@
     128,
     128
    ],
-   "bytes_after": 1011,
+   "bytes_after": 954,
    "bytes_before": 14918,
    "group": "face",
    "how": "head29",
@@ -10170,7 +10170,7 @@
   },
   "people_heads/vince_blink.png": {
    "before": null,
-   "bytes_after": 967,
+   "bytes_after": 903,
    "bytes_before": null,
    "group": "face",
    "how": "head29",
@@ -10343,7 +10343,7 @@
     128,
     128
    ],
-   "bytes_after": 726,
+   "bytes_after": 738,
    "bytes_before": 13357,
    "group": "face",
    "how": "head29",
@@ -10366,7 +10366,7 @@
   },
   "people_heads/will_blink.png": {
    "before": null,
-   "bytes_after": 702,
+   "bytes_after": 707,
    "bytes_before": null,
    "group": "face",
    "how": "head29",
