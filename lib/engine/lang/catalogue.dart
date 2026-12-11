@@ -592,6 +592,13 @@ Map<String, String Function(Wording)> get screenWords =>
       'bookMarkButton': (Wording w) => w.bookMarkButton,
       'bookMarkTitle': (Wording w) => w.bookMarkTitle(1, 1, 48),
       'bookMarkBody': (Wording w) => w.bookMarkBody(1, 1, 48),
+      // The menu's "Book code" during a case (2026-12-11; APP-UX-039).
+      'appCodeLine': (Wording w) => w.appCodeLine('482-913'),
+      'bookNotInBook': (Wording w) => w.bookNotInBook,
+      'bookPlayFromBook': (Wording w) => w.bookPlayFromBook,
+      'bookQuitAsk': (Wording w) => w.bookQuitAsk,
+      'yesButton': (Wording w) => w.yesButton,
+      'noButton': (Wording w) => w.noButton,
       for (final (n, of) in <(int, int)>[(1, 1), (1, 2), (2, 5), (11, 12)])
         'hintStepOf $n of $of': (Wording w) => w.hintStepOf(n, of),
       'objectsHeading': (Wording w) => w.objectsHeading,

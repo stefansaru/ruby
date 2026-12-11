@@ -17,19 +17,24 @@ Future<bool> askLeaveLesson(BuildContext context) => askTwo(
   yes: words.lessonLeave,
 );
 
-/// "Leave this case? The people you placed will be lost." with "Stay" and
-/// "Leave" (owner, 2026-12-08 night, approved; APP-UX-035): asked before
-/// the menu's "Book code" leaves an unsolved case with someone placed. True
-/// when the player chose Leave, or at once when [session] is solved or has
-/// nobody placed: nothing is lost.
-Future<bool> askLeaveCase(BuildContext context, CaseSession session) async {
-  if ((session.complete && session.solved) || session.empty) return true;
+/// "Quit the current case?" with "No" and "Yes" (owner, 2026-12-11: "a
+/// button 'Play a grid from a book' which would ask you if you want to
+/// quit the current game. If so, then navigate to the page where you input
+/// the book code"; APP-UX-039): true when the player chose Yes, or at once
+/// when [session] is solved: there is no game left to quit. Asked even with
+/// nobody placed, as the owner's words have it. From 2026-12-09 until then
+/// the menu's "Book code" left the case for the page itself, asking "Leave
+/// this case? The people you placed will be lost." (Stay / Leave) only with
+/// someone placed (`caseLeaveAsk`, kept in the languages for the owner to
+/// rule on).
+Future<bool> askQuitCase(BuildContext context, CaseSession session) async {
+  if (session.complete && session.solved) return true;
   return askTwo(
     context,
-    key: 'case-leave',
-    question: words.caseLeaveAsk,
-    no: words.lessonStay,
-    yes: words.lessonLeave,
+    key: 'case-quit',
+    question: words.bookQuitAsk,
+    no: words.noButton,
+    yes: words.yesButton,
   );
 }
 

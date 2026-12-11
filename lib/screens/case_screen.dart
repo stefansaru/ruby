@@ -32,6 +32,7 @@ import '../widgets/zoom_view.dart';
 import 'app_menu.dart';
 import 'ask_dialog.dart';
 import 'book_mark.dart';
+import 'book_screen.dart';
 import 'case_bar.dart';
 import 'case_layout.dart';
 import 'case_motion.dart';
@@ -1542,7 +1543,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         // while a lesson's walkthrough leads.
         bookMark: inBook == null || now != null
             ? null
-            : BookMark(book: inBook!),
+            : BookMark(book: inBook!, onOpen: _bookCard),
         buttons: <Widget>[
           if (back) const BackButton(),
           IconButton(
@@ -1589,7 +1590,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
           // The menu has no mode: a case is told in the mode of its door
           // (APP-UX-017). While a lesson's walkthrough leads, only the lit
           // control answers.
-          AppMenu(story: mode, enabled: now == null, leaveFirst: _mayLeave),
+          AppMenu(story: mode, enabled: now == null, onBookCode: _bookCard),
         ],
       ),
       // Once the walkthrough is closed or over: the way back into it, the
@@ -1668,9 +1669,14 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                 ? sideBarWidth + MediaQuery.paddingOf(context).left + 16
                 : 16,
             right: 16,
+            // "Case 26 · Easy" and its app code (APP-UX-039).
             child: TitleToast(
-              widget.book?.barLine ??
-                  caseBarLine(c, widget.index, lesson: lesson != null),
+              caseBarLine(
+                c,
+                widget.index,
+                lesson: lesson != null,
+                code: inBook?.code,
+              ),
             ),
           ),
         if (now != null)
@@ -1884,8 +1890,19 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       ? null
       : levelOfPack(widget.pack, widget.pack[widget.index], mode);
 
-  /// "Book code" asks first from an unsolved case with someone placed.
-  Future<bool> _mayLeave() => askLeaveCase(context, session);
+  /// The book icon's card, also the menu's "Book code" here (APP-UX-039):
+  /// "Play a grid from a book" asks, then goes to the Book door's page.
+  Future<void> _bookCard() async {
+    final play = await showBookMarkCard(
+      context,
+      inBook,
+      name: caseName(c, widget.index, lesson: lesson != null),
+      askQuit: (BuildContext card) => askQuitCase(card, session),
+    );
+    if (play && mounted) {
+      await BookScreen.open(context, focus: true, replace: true);
+    }
+  }
 
   Widget _solvedCard(BuildContext context) {
     final lessons = widget.lessons;

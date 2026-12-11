@@ -360,6 +360,19 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Mehr dazu auf unserer Website.';
 
+  // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
+  // Agent draft, 2026-12-11, read by nobody (TODO 142).
+  @override
+  String get bookNotInBook => 'Dieser Fall steht in keinem gedruckten Buch.';
+  @override
+  String get bookPlayFromBook => 'Ein Raster aus einem Buch spielen';
+  @override
+  String get bookQuitAsk => 'Den aktuellen Fall beenden?';
+  @override
+  String get yesButton => 'Ja';
+  @override
+  String get noButton => 'Nein';
+
   @override
   String get glossaryLabel => 'Glossar';
   @override

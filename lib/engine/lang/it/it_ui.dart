@@ -364,6 +364,19 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Scopri di più sul nostro sito.';
 
+  // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
+  // Agent draft, 2026-12-11, read by nobody (TODO 265).
+  @override
+  String get bookNotInBook => 'Questo caso non è in nessun libro stampato.';
+  @override
+  String get bookPlayFromBook => 'Gioca una griglia da un libro';
+  @override
+  String get bookQuitAsk => 'Uscire dal caso in corso?';
+  @override
+  String get yesButton => 'Sì';
+  @override
+  String get noButton => 'No';
+
   @override
   String get glossaryLabel => 'Glossario';
   @override

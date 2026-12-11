@@ -520,6 +520,42 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     'the card the book icon opens > the sentence under the title, over the '
         'address of the website',
   ),
+  // The menu's "Book code" during a case (2026-12-11; APP-UX-039).
+  'appCodeLine': Where(
+    'Case screen, Book page, case lists',
+    'the card of the book icon and of "Book code" > under the title; a book '
+        'card; the line under the bar; a row of a level list',
+    chars: 30,
+    fit: _shrinks,
+  ),
+  'bookNotInBook': Where(
+    'Case screen',
+    'the card "Book code" in the menu opens on a case of no printed book > '
+        'its sentence',
+  ),
+  'bookPlayFromBook': Where(
+    'Case screen',
+    'the card of the book icon and of "Book code" > full-width button',
+    chars: 34,
+    fit: _shrinks,
+  ),
+  'bookQuitAsk': Where(
+    'Case screen',
+    'question in a small dialog when "Play a grid from a book" would leave '
+        'the case',
+  ),
+  'yesButton': Where(
+    'Case screen',
+    'the answers of a small question > a button',
+    chars: 10,
+    fit: _oneLine,
+  ),
+  'noButton': Where(
+    'Case screen',
+    'the answers of a small question > a button',
+    chars: 10,
+    fit: _oneLine,
+  ),
   'objectsHeading': Where(
     'Glossary',
     'heading above the cards of the objects',

@@ -459,6 +459,20 @@ mixin FrUi on WordingBase, FrCommon {
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Pour en savoir plus, rendez-vous sur notre site.';
 
+  // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
+  // Agent draft, 2026-12-11, read by nobody (TODO 142).
+  @override
+  String get bookNotInBook =>
+      frTypo("Cette enquête n'est dans aucun livre imprimé.");
+  @override
+  String get bookPlayFromBook => frTypo("Jouer une grille d'un livre");
+  @override
+  String get bookQuitAsk => frTypo("Quitter l'enquête en cours ?");
+  @override
+  String get yesButton => 'Oui';
+  @override
+  String get noButton => 'Non';
+
   @override
   String get glossaryLabel => 'Glossaire';
   @override

@@ -19,7 +19,7 @@ import 'licences_screen.dart';
 /// APP-UX-017). No rules: they stand on the doors since 2026-12-08
 /// (owner; APP-UX-028).
 class AppMenu extends StatelessWidget {
-  const AppMenu({this.story, this.enabled = true, this.leaveFirst, super.key});
+  const AppMenu({this.story, this.enabled = true, this.onBookCode, super.key});
 
   /// The story on screen, when it is not simply the one of the door in
   /// use: the glossary is told in it.
@@ -27,9 +27,11 @@ class AppMenu extends StatelessWidget {
 
   final bool enabled;
 
-  /// A case on screen: "Book code" leaves it for the Book door's page, and
-  /// asks this first (true: leave). Null elsewhere: the page comes on top.
-  final Future<bool> Function()? leaveFirst;
+  /// A case on screen: "Book code" opens the card of the book icon, with
+  /// the case's app code and "Play a grid from a book" (owner, 2026-12-11;
+  /// APP-UX-039). Null elsewhere: the Book door's page comes on top. From
+  /// 2026-12-09 until then it left the case for the page, asking first.
+  final VoidCallback? onBookCode;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -75,15 +77,11 @@ class AppMenu extends StatelessWidget {
           switch (choice) {
             // The Book door's page, the box ready (APP-UX-035).
             case 'book':
-              final ask = leaveFirst;
-              if (ask == null) {
+              final card = onBookCode;
+              if (card == null) {
                 BookScreen.open(context, focus: true);
               } else {
-                ask().then((bool leave) {
-                  if (leave && context.mounted) {
-                    BookScreen.open(context, focus: true, replace: true);
-                  }
-                });
+                card();
               }
             case 'glossary':
               Navigator.of(context).push(

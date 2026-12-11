@@ -38,6 +38,32 @@ Map<String, List<String>> packsFor(Mode mode) => switch (mode) {
   return null;
 }
 
+/// Where the case [id] stands in the lists of the doors: its number in its
+/// level's list and that level, or null for a case of no list (a lesson, a
+/// case made on request, a test's own). A book case is found too, as the
+/// level list it stands in (GEN-085), so that a case is named "Case 26 ·
+/// Easy" however it was opened (owner, 2026-12-11: "remove these titles,
+/// and just use the Case number and the difficulty level and the App
+/// Code"; APP-UX-039).
+({int number, Tier tier})? casePlace(String id) => _places[id];
+
+final Map<String, ({int number, Tier tier})> _places =
+    <String, ({int number, Tier tier})>{
+      for (final mode in Mode.values)
+        for (final tier in tiersOf(mode))
+          for (final (i, text) in packsFor(mode)[tier.name]!.indexed)
+            if (_idOf(text) case final String id)
+              id: (number: i + 1, tier: tier),
+    };
+
+/// The id on the first line of a case's [text].
+String? _idOf(String text) {
+  final start = text.trimLeft();
+  final end = start.indexOf('\n');
+  final first = (end < 0 ? start : start.substring(0, end)).trim();
+  return first.startsWith('case ') ? first.substring(5).trim() : null;
+}
+
 /// The levels of [mode] that have cases, easiest first: the tabs of its
 /// list after the Tutorial tab.
 List<Tier> tiersOf(Mode mode) {

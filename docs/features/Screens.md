@@ -421,7 +421,8 @@ still ornaments. Where they go, and why there:
   undo, hint, menu at equal distances (owner: "we should remove the title from the top
   menu, because it is already too crowded. the buttons should be distributed evenly at
   even distances"). The case's number and level ("Case 12 · Easy"; its title until
-  2026-12-05, owner: "please remove the level titles", APP-UX-025) show under the bar
+  2026-12-05, owner: "please remove the level titles", APP-UX-025), and under them
+  "App code 482-913" on a case of a printed book, show under the bar
   for three seconds when the bar's top is tapped (the place art when drawn, the mode's top until then; owner: "Tap the place
   art"); not as a case opens (owner, 2026-12-04: "Only on tap"; APP-UX-022).
   From 2026-12-02 to 2026-12-04: `[back][start again]` title `[undo][hint][menu]` (owner:
@@ -517,3 +518,34 @@ buttons sharing out the rest. `lib/screens/book_mark.dart`, `CaseBar.bookMark`;
 `test/screens/book_mark_test.dart` lays it out with the art at 360x780, 412x915 and
 915x412 and fails when it covers a button or leaves the bar; pictures with RUBY_SHOTS in
 `output/shots/book_mark/`. Seen on no phone.
+
+## A case's name, and "Book code" during a case (2026-12-11; APP-UX-039)
+
+**No case title anywhere.** Owner, 2026-12-11, the phone review of the Detective redraw:
+"In the Detective case 'The lost pocket watch in the cafe' please remove these titles, and
+just use the Case number and the difficulty level and the App Code" (settled as everywhere
+a case is named). A case is **"Case 26 · Easy"**, its number in its level's list and the
+level, found by its id in every door's packs (`casePlace`), however it was opened; a book
+case adds **"App code 482-913"**. Before that day a book case of a list showed its title
+under the bar (its id, `book-detective-10-48`, names no level, and the bar fell back to
+the title), and one opened by its code "Volume 1 · Case 48". Where it shows: under the
+bar (two lines on a book case); a list's row keeps its number and line and adds the app
+code under them on a book case; the Book door's card has the name in bold, the book's line
+and the app code; the solved card names nothing. A lesson keeps its title (APP-UX-025). The
+generator still writes a title into each case; nothing shows it (TODO: retire it, which
+remakes every pack).
+
+**"Book code" in a case's menu opens the book icon's card** (owner, 2026-12-11: "the same
+window as when you click the book icon. In that window we should show the App code too.
+We should have a button 'Play a grid from a book' which would ask you if you want to quit
+the current game. If so, then navigate to the page where you input the book code"). The
+card, from the menu or the icon alike: "Volume 1 · Edition 1 · Case 48"; "Case 26 · Easy";
+"App code 482-913"; the sentence; the address; the button **"Play a grid from a book"**.
+On a case of no book: the case's name as the title, "This case is not in a printed book.",
+no code, no address, the same button. The button asks "Quit the current case?" (No / Yes;
+not on a solved case); Yes goes to the Book door's page with the box ready, in the case's
+place. From 2026-12-09 to 2026-12-11 the menu went to the page at once, asking "Leave this
+case? The people you placed will be lost." only with someone placed. Elsewhere "Book code"
+opens the page as before. `lib/screens/book_mark.dart`, `_bookCard` in the case screen;
+`test/screens/case_names_test.dart`, `test/screens/book_screen_test.dart`. Seen on no
+phone.

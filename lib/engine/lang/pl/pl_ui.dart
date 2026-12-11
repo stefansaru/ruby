@@ -523,6 +523,19 @@ mixin PlUi on WordingBase, PlNames {
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Więcej na naszej stronie.';
 
+  // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
+  // Agent draft, 2026-12-11, read by nobody (TODO 142).
+  @override
+  String get bookNotInBook => 'Tej sprawy nie ma w żadnej drukowanej książce.';
+  @override
+  String get bookPlayFromBook => 'Zagraj planszę z książki';
+  @override
+  String get bookQuitAsk => 'Wyjść z bieżącej sprawy?';
+  @override
+  String get yesButton => 'Tak';
+  @override
+  String get noButton => 'Nie';
+
   @override
   String get glossaryLabel => 'Słowniczek';
   @override

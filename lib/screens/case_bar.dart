@@ -16,9 +16,11 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../engine/book_code.dart' show formatBookCode;
 import '../engine/model.dart' show CaseDef, isRandomId;
 import '../engine/tier.dart' show tierInId;
 import '../engine/wording.dart' show words;
+import '../services/packs.dart' show casePlace;
 import '../theme/mode_look.dart';
 import '../widgets/side_bar.dart';
 import '../widgets/ui_art.dart';
@@ -32,15 +34,36 @@ const bool showTitleOnOpen = false;
 /// How long the title stays once shown.
 const Duration titleToastFor = Duration(seconds: 3);
 
-/// What shows under the bar when its top is tapped (APP-UX-022): since
-/// 2026-12-05 (owner: "please remove the level titles, they are nonsense
-/// anyway"; ruled "Case 12 · Easy") the case's number in its list,
-/// [index] + 1, and its level; a case made on request its level alone, as
-/// it has no number in a list. A lesson keeps its title, which names what
-/// it teaches; so does a case whose id names no level.
-String caseBarLine(CaseDef c, int index, {required bool lesson}) {
+/// What shows under the bar when its top is tapped (APP-UX-022): the case's
+/// name ([caseName]), and under it "App code 482-913" when [code] is the
+/// code of the printed book the case is in (owner, 2026-12-11: "just use
+/// the Case number and the difficulty level and the App Code"; APP-UX-039).
+/// Until 2026-12-11 a book case showed its title here (its id names no
+/// level), and one opened by its code "Volume 1 · Case 48".
+String caseBarLine(CaseDef c, int index, {required bool lesson, String? code}) {
+  final name = caseName(c, index, lesson: lesson);
+  return code == null
+      ? name
+      : '$name\n${words.appCodeLine(formatBookCode(code))}';
+}
+
+/// What a case is called everywhere in the game (owner, 2026-12-11: "please
+/// remove these titles, and just use the Case number and the difficulty
+/// level"; APP-UX-039; since 2026-12-05 on the bar, APP-UX-022): "Case 26 ·
+/// Easy", its number in its level's list and that level, found by its id
+/// whatever way it was opened (a book case by its code too, `casePlace`);
+/// a case of no list whose id names a level, [index] + 1 and that level; a
+/// case made on request its level alone, as it has no number in a list. A
+/// lesson keeps its title, which names what it teaches (APP-UX-025). A case
+/// that says no level (a test's own) is "Case 1", [index] + 1: never its
+/// title, which the generator still writes but nothing shows (TODO).
+String caseName(CaseDef c, int index, {required bool lesson}) {
+  if (lesson) return words.caseTitle(c.id, c.title);
+  if (casePlace(c.id) case final place?) {
+    return words.caseLine(place.number, place.tier);
+  }
   final tier = tierInId(c.id);
-  if (lesson || tier == null) return words.caseTitle(c.id, c.title);
+  if (tier == null) return words.bookCase(index + 1);
   return words.caseLine(isRandomId(c.id) ? null : index + 1, tier);
 }
 

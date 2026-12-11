@@ -3,11 +3,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../engine/book_code.dart' show formatBookCode;
 import '../engine/case_text.dart';
 import '../engine/lesson.dart';
 import '../engine/tier.dart';
 import '../engine/wording.dart';
 import '../lessons/telling.dart';
+import '../services/book_cases.dart';
 import '../services/packs.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
@@ -960,6 +962,14 @@ class _PackList extends StatelessWidget {
             final line = words.packLine(c.setting, size, c.people, mode);
             // In a tile, the place over its size and count (R23 a).
             final (place, rest) = packLineParts(line);
+            // A case of a printed book says its app code under its line
+            // (owner, 2026-12-11: "the Case number and the difficulty level
+            // and the App Code"; APP-UX-039): the number is the row's, the
+            // level the tab's.
+            final book = BookCases.ofText(pack[i]);
+            final code = book == null
+                ? null
+                : words.appCodeLine(formatBookCode(book.code));
             return ListTile(
               key: ValueKey<String>(c.id),
               // No title (owner, 2026-12-05: "please remove the level
@@ -970,7 +980,11 @@ class _PackList extends StatelessWidget {
               title: tiled
                   ? Text(place, key: const ValueKey<String>('tile-place'))
                   : PackLine(line),
-              subtitle: tiled ? Text(rest) : null,
+              subtitle: tiled
+                  ? Text(code == null ? rest : '$rest\n$code')
+                  : code == null
+                  ? null
+                  : Text(code, key: ValueKey<String>('row-code-${c.id}')),
               trailing: _rowEnd(
                 solved: solved.contains(c.id),
                 find: findFor(c.id, c.lost, mode),

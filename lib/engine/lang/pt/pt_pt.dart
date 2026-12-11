@@ -289,6 +289,9 @@ class WordingPtPt extends WordingPtBr {
   @override
   String get caseLeaveAsk =>
       'Sair deste caso? As pessoas que colocaste vão perder-se.';
+  // Agent draft, 2026-12-11 (APP-UX-039): Portugal's grid is "grelha".
+  @override
+  String get bookPlayFromBook => 'Jogar uma grelha de um livro';
 
   // ---- the glossary ---------------------------------------------------
 

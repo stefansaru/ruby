@@ -14,6 +14,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../engine/book_code.dart' show formatBookCode;
 import '../engine/wording.dart' show words;
 import '../services/book_cases.dart';
 import '../services/sounds.dart';
@@ -45,10 +46,19 @@ const String bookMarkDrawing = 'objects/bookshelf';
 /// over the screen. While the art is not loaded, Material's book in the
 /// disc's place.
 class BookMark extends StatelessWidget {
-  const BookMark({required this.book, this.size = bookMarkSize, super.key});
+  const BookMark({
+    required this.book,
+    this.size = bookMarkSize,
+    this.onOpen,
+    super.key,
+  });
 
   final BookCase book;
   final double size;
+
+  /// What a tap does: the case screen opens the card with the case's name
+  /// and its button (APP-UX-039); null, the card of [book] alone.
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) => IconButton(
@@ -58,7 +68,12 @@ class BookMark extends StatelessWidget {
     padding: EdgeInsets.all((48 - size - 4) / 2),
     onPressed: () {
       Sounds.play(Sfx.tap);
-      showBookMarkCard(context, book);
+      final open = onOpen;
+      if (open != null) {
+        open();
+      } else {
+        showBookMarkCard(context, book);
+      }
     },
     icon: ValueListenableBuilder<Art?>(
       valueListenable: Art.loaded,
@@ -91,23 +106,60 @@ class BookMark extends StatelessWidget {
   );
 }
 
-/// Shows the card of [book] over the screen.
-Future<void> showBookMarkCard(BuildContext context, BookCase book) =>
-    showDialog<void>(
-      context: context,
-      builder: (context) => BookMarkCard(book: book),
-    );
+/// Shows the card of [book] over the screen; [book] null, the card of a
+/// case of no printed book. [name] is the case's name ("Case 26 · Easy").
+/// With [askQuit], the card has the button "Play a grid from a book", which
+/// asks [askQuit] first (owner, 2026-12-11; APP-UX-039): the future is true
+/// when the player chose it and said yes, and the card is closed then.
+Future<bool> showBookMarkCard(
+  BuildContext context,
+  BookCase? book, {
+  String? name,
+  Future<bool> Function(BuildContext context)? askQuit,
+}) async {
+  final play = await showDialog<bool>(
+    context: context,
+    builder: (context) => BookMarkCard(
+      book: book,
+      name: name,
+      onPlayFromBook: askQuit == null
+          ? null
+          : () async {
+              Sounds.play(Sfx.button);
+              final quit = await askQuit(context);
+              if (quit && context.mounted) Navigator.of(context).pop(true);
+            },
+    ),
+  );
+  return play ?? false;
+}
 
-/// The card the book icon opens: the title line "Volume 1 · Edition 1 ·
-/// Case 48" with an X at its right that closes the card, the sentence
-/// under it, and the address of the site, underlined, which opens it in
-/// the browser (`openLink`, the About card's; where nothing can open it the
-/// address stays, and can be selected and copied). On the drawn paper card
-/// when the art is there (APP-UX-012), else a plain dialog.
+/// The card the book icon opens, and "Book code" in the menu during a case
+/// (owner, 2026-12-11: "the same window as when you click the book icon";
+/// APP-UX-039): the title line "Volume 1 · Edition 1 · Case 48" with an X
+/// at its right that closes the card; the case's name "Case 26 · Easy" and
+/// "App code 482-913" under it; the sentence; and the address of the site,
+/// underlined, which opens it in the browser (`openLink`, the About card's;
+/// where nothing can open it the address stays, and can be selected and
+/// copied). On a case of no book ([book] null) the title is the case's
+/// name and the sentence says it is in no printed book, with no code and
+/// no address. Then the button "Play a grid from a book" when
+/// [onPlayFromBook] is given. On the drawn paper card when the art is
+/// there (APP-UX-012), else a plain dialog.
 class BookMarkCard extends StatelessWidget {
-  const BookMarkCard({required this.book, super.key});
+  const BookMarkCard({
+    required this.book,
+    this.name,
+    this.onPlayFromBook,
+    super.key,
+  });
 
-  final BookCase book;
+  final BookCase? book;
+
+  /// "Case 26 · Easy", or null where the card does not know it.
+  final String? name;
+
+  final VoidCallback? onPlayFromBook;
 
   static const Color linkBlue = Color(0xFF1F5FA8);
 
@@ -115,6 +167,12 @@ class BookMarkCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final ink = ModeLook.of(context).ink;
+    final book = this.book;
+    final name = this.name;
+    final title = book != null
+        ? words.bookMarkTitle(book.volume, book.edition, book.number)
+        : name ?? '';
+    final lines = theme.textTheme.titleSmall?.copyWith(color: ink);
     final body = Column(
       key: const ValueKey<String>('book-mark-card'),
       mainAxisSize: MainAxisSize.min,
@@ -127,7 +185,7 @@ class BookMarkCard extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.only(top: 10),
                 child: Text(
-                  words.bookMarkTitle(book.volume, book.edition, book.number),
+                  title,
                   key: const ValueKey<String>('book-mark-title'),
                   style: boldOf(theme.textTheme.titleMedium)
                       .copyWith(color: ink),
@@ -142,29 +200,53 @@ class BookMarkCard extends StatelessWidget {
             ),
           ],
         ),
+        if (book != null && name != null)
+          Text(
+            name,
+            key: const ValueKey<String>('book-mark-name'),
+            style: lines,
+          ),
+        if (book != null)
+          Text(
+            words.appCodeLine(formatBookCode(book.code)),
+            key: const ValueKey<String>('book-mark-code'),
+            style: lines,
+          ),
         const SizedBox(height: 6),
         Text(
-          words.bookMarkBody(book.volume, book.edition, book.number),
+          book != null
+              ? words.bookMarkBody(book.volume, book.edition, book.number)
+              : words.bookNotInBook,
           key: const ValueKey<String>('book-mark-body'),
           style: theme.textTheme.bodyLarge?.copyWith(color: ink),
         ),
-        const SizedBox(height: 12),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: SelectableText(
-            bookSiteText,
-            key: const ValueKey<String>('book-mark-link'),
-            onTap: () {
-              Sounds.play(Sfx.tap);
-              openLink(bookSite);
-            },
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: linkBlue,
-              decoration: TextDecoration.underline,
-              decorationColor: linkBlue,
+        if (book != null) ...<Widget>[
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: SelectableText(
+              bookSiteText,
+              key: const ValueKey<String>('book-mark-link'),
+              onTap: () {
+                Sounds.play(Sfx.tap);
+                openLink(bookSite);
+              },
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: linkBlue,
+                decoration: TextDecoration.underline,
+                decorationColor: linkBlue,
+              ),
             ),
           ),
-        ),
+        ],
+        if (onPlayFromBook != null) ...<Widget>[
+          const SizedBox(height: 12),
+          PixelButton(
+            key: const ValueKey<String>('book-mark-play'),
+            label: words.bookPlayFromBook,
+            onPressed: onPlayFromBook,
+          ),
+        ],
         const SizedBox(height: 4),
       ],
     );

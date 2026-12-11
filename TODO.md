@@ -702,6 +702,18 @@ subagents in parallel.
     (`make_book_cases.dart`, the pictures, `--order-only`, `number_book.dart`, the PDFs)
     before showing them to anyone. (c) What the freeze at the release holds (the texts, the
     codes, or both) and its tool: to rule on when the owner announces the release.
+344. [ ] **The case titles nobody sees (agent, 2026-12-11, from the phone review's
+    "Titles", APP-UX-039):** since 2026-12-11 no screen shows a case's title (the books
+    never did since 2026-12-05), yet the generator still makes one for every case
+    (`titleOf`, `titleWithArea`, `lib/data/title_words.dart`, every language's
+    `*_titles.dart`, GEN-033's "no title twice") and the case format requires the
+    `title` line. Retiring them would remake every pack: to do in a round that
+    regenerates anyway, with the owner's word. (b) **(owner)** `caseLeaveAsk` ("Leave
+    this case? The people you placed will be lost.", approved 2026-12-08) is now used by
+    no screen: the "Play a grid from a book" button asks the new "Quit the current
+    case?" (No / Yes). Keep it for later, or drop it from every language? (c) **(owner)**
+    The new English to approve: "This case is not in a printed book.", "Quit the current
+    case?", "Yes", "No".
 
 ## Parked (do not start without an owner ruling)
 
@@ -884,9 +896,15 @@ in docs/History.md). Every item named here says what is left.
     should have like this sandy backgorund (as in playground for instance) but a bigger
     picture that can be put behind the objects on the flooring tiles."
   - "I like the weather effects."
-  - Titles: "In the Detective case 'The lost pocket watch in the cafe' please remove these
+  - [x] **Done 2026-12-11 (worktree branch `worktree-agent-a85c6a58ede169c60`,
+    APP-UX-039):** a case is "Case 26 · Easy" and, in a book, "App code 482-913" under
+    the bar, on a list row and on the Book door's card; no title anywhere (what is left:
+    344). Titles: "In the Detective case 'The lost pocket watch in the cafe' please remove these
     titles, and just use the Case number and the difficulty level and the App Code."
-  - Book code: "When clicking book code from the menu, during a game, we should show the
+  - [x] **Done 2026-12-11 (same branch, APP-UX-039):** "Book code" in a case's menu
+    opens the book icon's card, with the app code and "Play a grid from a book", which
+    asks "Quit the current case?" and on Yes goes to the page with the box. Book code:
+    "When clicking book code from the menu, during a game, we should show the
     same window as when you click the book icon. In that window we should show the App
     code too. We should have a button 'Play a grid from a book' which would ask you if you
     want to quit the current game. If so, then navigate to the page where you input the

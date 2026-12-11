@@ -918,6 +918,35 @@ abstract class Wording {
   /// it is no word: the screen shows it as it is.
   String bookMarkBody(int volume, int edition, int number);
 
+  // The menu's "Book code" during a case (owner, 2026-12-11: "When clicking
+  // book code from the menu, during a game, we should show the same window
+  // as when you click the book icon. In that window we should show the App
+  // code too. We should have a button 'Play a grid from a book' which would
+  // ask you if you want to quit the current game"). APP-UX-039.
+
+  /// The line of that card under its title: "App code 482-913", the books'
+  /// own [BookLine.appCode] with [code] put in, so that the app and the book
+  /// say it in the same words. [code] is formatted, `482-913`.
+  String appCodeLine(String code) =>
+      bookLine(BookLine.appCode).replaceAll('{code}', code);
+
+  /// The card's sentence on a case of no printed book: "This case is not in
+  /// a printed book." PROPOSED COPY (2026-12-11).
+  String get bookNotInBook;
+
+  /// The card's button that leads to the Book door's page: "Play a grid
+  /// from a book" (the owner's words, 2026-12-11).
+  String get bookPlayFromBook;
+
+  /// Asked before that button leaves an unsolved case: "Quit the current
+  /// case?" PROPOSED COPY (2026-12-11). Its answers are [yesButton] and
+  /// [noButton].
+  String get bookQuitAsk;
+
+  /// "Yes" and "No", the answers of [bookQuitAsk].
+  String get yesButton;
+  String get noButton;
+
   // ------------------------------------------------------------------
   // The printed books (docs/features/Books.md; APP-L10N-004, 2026-12-08)
   // ------------------------------------------------------------------

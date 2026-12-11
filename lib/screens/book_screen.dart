@@ -16,13 +16,15 @@ import '../widgets/side_bar.dart';
 import '../widgets/ui_art.dart';
 import 'app_menu.dart';
 import 'app_theme.dart';
+import 'case_bar.dart' show caseName;
 import 'case_screen.dart';
 
 /// The Book door's page (APP-UX-035; docs/features/BookCodes.md): a box the
 /// code printed with a case of a printed book is typed in, with the number
 /// pad. Nothing shows while fewer than six digits are in (a part of a code
 /// would list hidden cases); at six, the case's card (its empty map, its
-/// title and "Volume 1 · Detective · Case 48"), or one line saying why
+/// name "Case 26 · Easy", "Volume 1 · Detective · Case 48" and its app code;
+/// its title until 2026-12-11, APP-UX-039), or one line saying why
 /// there is none. Under the empty box, the last three book cases opened. A
 /// card's tap plays the case in its own story, without changing the mode
 /// of the doors.
@@ -271,9 +273,9 @@ class _BookScreenState extends State<BookScreen> {
   }
 }
 
-/// The card of a book case (APP-UX-035): its empty map, its title in the
-/// language in use, "Volume 1 · Detective · Case 48", and the tick once
-/// solved. A tap plays it.
+/// The card of a book case (APP-UX-035): its empty map, its name "Case 26 ·
+/// Easy" (its title until 2026-12-11, APP-UX-039), "Volume 1 · Detective ·
+/// Case 48", "App code 482-913", and the tick once solved. A tap plays it.
 class BookCaseCard extends StatelessWidget {
   const BookCaseCard({
     required this.book,
@@ -323,23 +325,30 @@ class BookCaseCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
+                    // "Case 26 · Easy", never the case's title (owner,
+                    // 2026-12-11; APP-UX-039).
                     Text(
-                      words.caseTitle(c.id, c.title),
+                      caseName(c, 0, lesson: false),
+                      key: ValueKey<String>('book-card-name-${book.code}'),
                       style: boldOf(theme.textTheme.titleMedium)
                           .copyWith(color: look.ink),
                     ),
                     const SizedBox(height: 4),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Text(
-                        book.cardLine,
-                        maxLines: 1,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: look.ink,
+                    for (final line in <String>[
+                      book.cardLine,
+                      words.appCodeLine(formatBookCode(book.code)),
+                    ])
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          line,
+                          maxLines: 1,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: look.ink,
+                          ),
                         ),
                       ),
-                    ),
                   ],
                 ),
               ),

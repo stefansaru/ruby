@@ -12,6 +12,8 @@ import 'package:ruby/engine/wording.dart';
 import 'package:ruby/lessons/lessons.dart';
 import 'package:ruby/screens/case_bar.dart';
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/services/book_cases.dart';
+import 'package:ruby/services/packs.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 
@@ -94,8 +96,9 @@ void main() {
       'lesson its own title', () {
     final easy = parseCase(casePacks['easy']![11]);
     expect(caseBarLine(easy, 11, lesson: false), 'Case 12 · Easy');
+    // A case of no list whose id names a level: its index and that level.
     final cat = parseCase(casePacks['huge']!.first)
-        .copyWith(id: 'cat-huge-041');
+        .copyWith(id: 'test-huge-041');
     expect(caseBarLine(cat, 40, lesson: false), 'Case 41 · Very hard');
     final made = easy.copyWith(id: '${randomIdPrefix}christmas-hard-77');
     expect(caseBarLine(made, 0, lesson: false), 'Hard');
@@ -106,12 +109,42 @@ void main() {
     );
     expect(tierInId('lesson-03'), isNull);
     expect(tierInId('christmas-tutorial-002'), Tier.tutorial);
-    // An id without a level falls back to the title rather than say a
-    // wrong one.
+    // An id without a level says "Case 1", never the title (owner,
+    // 2026-12-11; APP-UX-039; until then it fell back to the title).
+    expect(caseBarLine(easy.copyWith(id: 'odd-1'), 0, lesson: false), 'Case 1');
+  });
+
+  test('APP-UX-039 a case is named by its number in its level list and '
+      'the level, found by its id however it was opened, and a book case '
+      'says its app code under it (owner, 2026-12-11: "remove these titles, '
+      'and just use the Case number and the difficulty level and the App '
+      'Code")', () {
+    // A book case of a level list (GEN-085): its id names no level.
+    final pack = casePacks['easy']!;
+    final i = pack.indexWhere((String t) => BookCases.ofText(t) != null);
+    expect(i, greaterThanOrEqualTo(0));
+    final book = BookCases.ofText(pack[i])!;
+    final c = parseCase(pack[i]);
+    expect(tierInId(c.id), isNull);
+    final name = 'Case ${i + 1} · Easy';
+    expect(caseName(c, i, lesson: false), name);
+    // Opened by its code, alone in a pack of one: the same name.
+    expect(caseName(c, 0, lesson: false), name);
+    expect(casePlace(c.id), (number: i + 1, tier: Tier.easy));
+    final code = '${book.code.substring(0, 3)}-${book.code.substring(3)}';
     expect(
-      caseBarLine(easy.copyWith(id: 'odd-1'), 0, lesson: false),
-      words.caseTitle('odd-1', easy.title),
+      caseBarLine(c, 0, lesson: false, code: book.code),
+      '$name\nApp code $code',
     );
+    expect(caseBarLine(c, 0, lesson: false), isNot(contains(c.title)));
+    // The Cats and Christmas lists too.
+    for (final mode in <Mode>[Mode.cat, Mode.christmas]) {
+      final hard = packsFor(mode)['hard']!;
+      expect(
+        caseName(parseCase(hard[6]), 0, lesson: false),
+        'Case 7 · ${words.tierLabel(Tier.hard)}',
+      );
+    }
   });
 
   testWidgets('APP-UX-022 a lesson does not show the title as it opens: its '

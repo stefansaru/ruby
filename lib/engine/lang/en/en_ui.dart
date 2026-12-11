@@ -368,6 +368,19 @@ mixin EnUi on WordingBase, EnCommon {
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Find out more on our website.';
 
+  // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
+  // "Play a grid from a book" is the owner's; the rest PROPOSED COPY.
+  @override
+  String get bookNotInBook => 'This case is not in a printed book.';
+  @override
+  String get bookPlayFromBook => 'Play a grid from a book';
+  @override
+  String get bookQuitAsk => 'Quit the current case?';
+  @override
+  String get yesButton => 'Yes';
+  @override
+  String get noButton => 'No';
+
   /// The glossary's cards of objects (2026-12-01).
   @override
   String get glossaryLabel => 'Glossary';

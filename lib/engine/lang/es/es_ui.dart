@@ -392,6 +392,19 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Descubre más en nuestra web.';
 
+  // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
+  // Agent draft, 2026-12-11, read by nobody (TODO 142).
+  @override
+  String get bookNotInBook => 'Este caso no está en ningún libro impreso.';
+  @override
+  String get bookPlayFromBook => 'Jugar una cuadrícula de un libro';
+  @override
+  String get bookQuitAsk => '¿Salir del caso actual?';
+  @override
+  String get yesButton => 'Sí';
+  @override
+  String get noButton => 'No';
+
   @override
   String get glossaryLabel => 'Glosario';
   @override

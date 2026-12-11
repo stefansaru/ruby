@@ -420,6 +420,19 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Aflați mai multe pe site-ul nostru.';
 
+  // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
+  // Agent draft, 2026-12-11, read by nobody (TODO 142).
+  @override
+  String get bookNotInBook => 'Acest caz nu se află în nicio carte tipărită.';
+  @override
+  String get bookPlayFromBook => 'Joacă o grilă dintr-o carte';
+  @override
+  String get bookQuitAsk => 'Ieși din cazul curent?';
+  @override
+  String get yesButton => 'Da';
+  @override
+  String get noButton => 'Nu';
+
   @override
   String get glossaryLabel => 'Glosar';
   @override

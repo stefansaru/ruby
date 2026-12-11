@@ -450,6 +450,20 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Saiba mais no nosso site.';
 
+  // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
+  // Agent draft, 2026-12-11, read by nobody (TODO 142); Portugal's grid is
+  // "grelha" (pt_pt.dart).
+  @override
+  String get bookNotInBook => 'Este caso não está em nenhum livro impresso.';
+  @override
+  String get bookPlayFromBook => 'Jogar uma grade de um livro';
+  @override
+  String get bookQuitAsk => 'Sair do caso atual?';
+  @override
+  String get yesButton => 'Sim';
+  @override
+  String get noButton => 'Não';
+
   @override
   String get glossaryLabel => 'Glossário';
   @override

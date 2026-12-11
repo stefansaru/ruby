@@ -2550,3 +2550,33 @@ phone; committed and pushed.
   with their `sizes.json` rows. docs/Settings.md (the dated rule, the place tables),
   docs/GameRules.md (the examples), GEN-046. Every pack made again
   (`output/progress/stool_bookcase_generate.log`).
+
+## The phone review of 2026-12-11: no case titles, and "Book code" during a case (APP-UX-039)
+
+- **No case title anywhere (owner, 2026-12-11: "In the Detective case 'The lost pocket
+  watch in the cafe' please remove these titles, and just use the Case number and the
+  difficulty level and the App Code"; settled as everywhere):** a book case of a level
+  list showed its title under the bar, because its id (`book-detective-10-48`) names no
+  level and `caseBarLine` fell back to the title. A case is now named by its number in its
+  level's list and the level, found by its id in every door's packs (`casePlace`,
+  `lib/services/packs.dart`; `caseName`, `lib/screens/case_bar.dart`), however it was
+  opened, and a book case adds "App code 482-913" (`Wording.appCodeLine`, the books'
+  `BookLine.appCode`): under the bar on two lines (a case opened by its code said "Volume
+  1 · Case 48" there until then), under a list row's line, and on the Book door's card in
+  place of the title. The solved card names nothing, as before; the books already printed
+  no title. The generator still writes the title line; retiring its title words (which
+  remakes every pack) is left in TODO.md.
+- **"Book code" during a case (owner, 2026-12-11: "show the same window as when you click
+  the book icon ... show the App code too ... a button 'Play a grid from a book' which
+  would ask you if you want to quit the current game"):** in a case's menu it opens the
+  book icon's card, which since then also names the case and its app code and ends with
+  "Play a grid from a book"; on a case of no book the card says "This case is not in a
+  printed book." with no code. The button asks "Quit the current case?" (No / Yes, not on
+  a solved case); Yes goes to the Book door's page, box ready, in the case's place.
+  `AppMenu.leaveFirst` and `askLeaveCase` gave way to `AppMenu.onBookCode` and
+  `askQuitCase`; `caseLeaveAsk` stays in the languages, unused, for the owner to rule on.
+- New words in every language (agent drafts, 2026-12-11): `bookNotInBook`,
+  `bookPlayFromBook` (the owner's English), `bookQuitAsk`, `yesButton`, `noButton`; the
+  English other than the owner's words is PROPOSED copy. Tests:
+  `test/screens/case_names_test.dart` (new), `case_bar_test.dart`, `book_screen_test.dart`.
+  Docs: APP-UX-039, docs/features/Screens.md, BookCodes.md, Books.md.

@@ -14,6 +14,7 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/book_screen.dart';
+import 'package:ruby/screens/case_bar.dart' show caseName;
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/book_cases.dart';
 import 'package:ruby/services/progress.dart';
@@ -113,8 +114,16 @@ void main() {
     await tester.pump();
     expect(card(code), findsOneWidget);
     expect(find.text('Volume 1 · Detective · Case 48'), findsOneWidget);
+    // Named "Case 26 · Easy" and its app code, never its title (owner,
+    // 2026-12-11; APP-UX-039; its title until then).
     final c = parseCase(BookCases.of(code)!.text);
-    expect(find.text(words.caseTitle(c.id, c.title)), findsOneWidget);
+    expect(find.text(words.caseTitle(c.id, c.title)), findsNothing);
+    expect(find.text(caseName(c, 0, lesson: false)), findsOneWidget);
+    expect(caseName(c, 0, lesson: false), startsWith('Case '));
+    expect(
+      find.text('App code ${code.substring(0, 3)}-${code.substring(3)}'),
+      findsOneWidget,
+    );
     // One digit wrong, then three.
     final d = code.split('');
     d[5] = '${(int.parse(d[5]) + 1) % 10}';
@@ -156,7 +165,8 @@ void main() {
     final screen = tester.widget<CaseScreen>(find.byType(CaseScreen));
     expect(screen.book!.mode, Mode.cat);
     expect(Progress.mode.value, Mode.detective);
-    // The bar's line: "Volume 2 · Case 1".
+    // The bar's line: "Case 26 · Easy" and the app code (owner,
+    // 2026-12-11; APP-UX-039; "Volume 2 · Case 1" until then).
     final restart = tester.getRect(
       find.ancestor(
         of: find.byTooltip(words.restartButton),
@@ -166,9 +176,15 @@ void main() {
     final x = tester.getRect(xButton);
     await tester.tapAt(Offset((restart.right + x.left) / 2, x.center.dy));
     await tester.pump();
-    expect(find.text('Volume 2 · Case 1'), findsOneWidget);
-    await tester.pumpAndSettle();
     final c = parseCase(BookCases.of(code)!.text);
+    expect(
+      find.text(
+        '${caseName(c, 0, lesson: false)}\n'
+        'App code ${code.substring(0, 3)}-${code.substring(3)}',
+      ),
+      findsOneWidget,
+    );
+    await tester.pumpAndSettle();
     for (var p = 0; p < c.people.length; p++) {
       await tapPerson(tester, c.people[p].id);
       await tapSquare(tester, c, c.solution![p]);
@@ -237,12 +253,17 @@ void main() {
     expect(find.byType(BookScreen), findsOneWidget);
   });
 
-  testWidgets('APP-UX-035 from an unsolved case with someone placed, "Book '
-      'code" asks first: Stay keeps the case, Leave goes to the page; with '
-      'nobody placed it goes at once', (tester) async {
+  // From 2026-12-09 to 2026-12-11 "Book code" in a case's menu left the case
+  // for the page, asking "Leave this case?" with someone placed. Since
+  // 2026-12-11 it opens the book icon's card (owner; APP-UX-039), and its
+  // button "Play a grid from a book" asks "Quit the current case?".
+  testWidgets('APP-UX-039 in a case, "Book code" opens the card; "Play a '
+      'grid from a book" asks first: No keeps the case, Yes goes to the page '
+      'in its place, the box ready', (tester) async {
     tallPhone(tester);
     final pack = casePacks['easy']!;
     final c = parseCase(pack.first);
+    final play = find.byKey(const ValueKey<String>('book-mark-play'));
     await tester.pumpWidget(
       MaterialApp(
         home: Builder(
@@ -263,30 +284,52 @@ void main() {
     await tapSquare(tester, c, c.solution![0]);
     await tester.pumpAndSettle();
     await chooseMenu(tester, words.bookCodeMenu);
-    expect(find.text(words.caseLeaveAsk), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey<String>('case-leave-no')));
+    // The card, not the page.
+    expect(find.byType(BookScreen), findsNothing);
+    expect(
+      find.byKey(const ValueKey<String>('book-mark-card')),
+      findsOneWidget,
+    );
+    await tester.tap(play);
     await tester.pumpAndSettle();
+    expect(find.text(words.bookQuitAsk), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey<String>('case-quit-no')));
+    await tester.pumpAndSettle();
+    // No: the card stays, over the case.
+    expect(find.text(words.bookQuitAsk), findsNothing);
+    expect(
+      find.byKey(const ValueKey<String>('book-mark-card')),
+      findsOneWidget,
+    );
     expect(find.byType(CaseScreen), findsOneWidget);
     expect(find.byType(BookScreen), findsNothing);
-    await chooseMenu(tester, words.bookCodeMenu);
-    await tester.tap(find.byKey(const ValueKey<String>('case-leave-yes')));
+    await tester.tap(play);
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey<String>('case-quit-yes')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey<String>('book-mark-card')), findsNothing);
     expect(find.byType(CaseScreen), findsNothing);
     expect(find.byType(BookScreen), findsOneWidget);
+    expect(tester.widget<TextField>(box).autofocus, isTrue);
     // The page took the case's place: back goes where the case came from.
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey<String>('start')), findsOneWidget);
-    // Nobody placed: no question.
+    // Nobody placed: the question still comes (owner, 2026-12-11: "which
+    // would ask you if you want to quit the current game").
     await tester.tap(find.byKey(const ValueKey<String>('start')));
     await tester.pumpAndSettle();
     await chooseMenu(tester, words.bookCodeMenu);
-    expect(find.text(words.caseLeaveAsk), findsNothing);
+    await tester.tap(play);
+    await tester.pumpAndSettle();
+    expect(find.text(words.bookQuitAsk), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey<String>('case-quit-yes')));
+    await tester.pumpAndSettle();
     expect(find.byType(BookScreen), findsOneWidget);
   });
 
-  testWidgets('APP-UX-035 from a book case, "Book code" goes back to the '
-      'page under it', (tester) async {
+  testWidgets('APP-UX-039 from a book case, "Play a grid from a book" goes '
+      'back to the page under it', (tester) async {
     await openBookPage(tester);
     final code = codeOf(1, 1);
     await tester.enterText(box, code);
@@ -294,6 +337,10 @@ void main() {
     await tester.tap(card(code));
     await tester.pumpAndSettle();
     await chooseMenu(tester, words.bookCodeMenu);
+    await tester.tap(find.byKey(const ValueKey<String>('book-mark-play')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey<String>('case-quit-yes')));
+    await tester.pumpAndSettle();
     expect(find.byType(CaseScreen), findsNothing);
     expect(find.byType(BookScreen), findsOneWidget);
     expect(find.text(code), findsOneWidget);

@@ -841,6 +841,15 @@ days later; nothing had noticed.
 
 ## The codes of the cases (2026-12-09)
 
+**No case title, and the game names a case as the book does** (owner, 2026-12-11: "remove
+these titles, and just use the Case number and the difficulty level and the App Code";
+APP-UX-039). The books print no title since 2026-12-05 (`test/book/book_titles_test.dart`)
+and head a case "Case 12", its level line and "App code 482-913"; nothing in the books
+changed that day. The game now names the same case "Case 26 · Easy" (its number in the
+game's level list, which is not its number in the book) with the same "App code 482-913",
+the books' own line `appCode` (`Wording.appCodeLine`); the book icon's card gives the
+book's "Volume 1 · Edition 1 · Case 48" beside it.
+
 Every case carries a 6-digit code, printed "App code 482-913" right-aligned on its heading
 line and with its solution, that opens it in the game's Book door (owner, the concept of
 2026-12-08 night and the rulings of 2026-12-09). The codes, the numbering of a book and

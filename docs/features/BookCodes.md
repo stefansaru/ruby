@@ -105,12 +105,16 @@ and draw codes closer than 3 apart, and a clean merge would not show it. There i
 
 The Book door stands last on the main page, under Christmas, in the main page's colours,
 with a bookshelf and the three stories' first finds until the owner's art exists. Its page
-has the box with the number pad: nothing under 6 digits; at 6, the card (empty map, title,
-"Volume 1 · Detective · Case 48", a tick once solved) or one line; under the empty box the
+has the box with the number pad: nothing under 6 digits; at 6, the card (empty map, the
+case's name "Case 26 · Easy", "Volume 1 · Detective · Case 48", "App code 482-913", a tick
+once solved; its title until 2026-12-11, APP-UX-039) or one line; under the empty box the
 last three opened. The case plays in its own story without changing the doors' mode;
-solved, only "Back". "Book code" in the three-dots menu leads to the page; from an
-unsolved case with someone placed it first asks "Leave this case? The people you placed
-will be lost." Ticks under `solved.books` by code; the last three under `book.recent`.
+solved, only "Back". "Book code" in the three-dots menu leads to the page; in a case it
+opens the book icon's card instead, whose button "Play a grid from a book" asks "Quit the
+current case?" and on Yes goes to the page in the case's place (owner, 2026-12-11;
+APP-UX-039; from 2026-12-09 it went to the page at once, asking "Leave this case? The
+people you placed will be lost." with someone placed). Ticks under `solved.books` by code;
+the last three under `book.recent`.
 
 What is typed: digits of any script by value; spaces, no-break spaces, hyphens, every
 dash, the minus, dots and slashes dropped; O and o read as 0, I, i, L and l as 1; any
@@ -127,7 +131,10 @@ never on a case of no book or a lesson. *Why by the text:* a reader who meets a 
 in a list should learn it is in the book as much as one who typed its code (owner,
 2026-12-09, TODO 285: "a book icon should appear at the top, in the area with the
 rectangle containing the per-location design"). The bar's line, the mode and the solved
-tick still follow the way the case was opened (`CaseScreen.book`, APP-UX-035).
+tick still follow the way the case was opened (`CaseScreen.book`, APP-UX-035). Since
+2026-12-11 the bar's line does not: it is the case's name and its app code however it was
+opened ("Case 26 · Easy" / "App code 482-913"; "Volume 1 · Case 48" for a case opened by
+its code until then; APP-UX-039).
 
 A tap opens a card on the drawn paper with an X: the title line **"Volume 1 · Edition 1 ·
 Case 48"** (the first place the case was printed, `BookEdition.volume` and `edition`,
@@ -135,7 +142,12 @@ Case 48"** (the first place the case was printed, `BookEdition.volume` and `edit
 Edition 1, Case 48. Find out more on our website."** and the underlined address
 **jini.solutions/ruby**, which opens `https://jini.solutions/ruby` in the browser
 (url_launcher, the About card's `openLink`); where nothing can open it the address stays
-and can be selected. Tooltip and screen-reader name: **"In the printed book"**. The words
+and can be selected. Since 2026-12-11 the card also says the case's name and its app
+code under the title line ("Case 26 · Easy", "App code 482-913") and ends with the button
+**"Play a grid from a book"**; the menu's "Book code" opens the same card during a case,
+and on a case of no book a card with the case's name, "This case is not in a printed
+book.", no code and no address (owner, 2026-12-11; APP-UX-039, docs/features/Screens.md).
+Tooltip and screen-reader name: **"In the printed book"**. The words
 `bookMarkButton`, `bookMarkTitle`, `bookMarkBody` and `bookEdition` ("Edition 1", said by
 no book yet) are in every language: **the English is PROPOSED copy** awaiting the owner,
 the other eight agent drafts nobody has read (TODO 142). The icon is the menu's bookshelf
