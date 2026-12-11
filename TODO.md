@@ -775,7 +775,37 @@ in docs/History.md). Every item named here says what is left.
   the book PDFs are rebuilt **later**, when the grids settle.
 - **The modern drafts (owner, 2026-12-11):** "I'll look first": the 106 tiles of
   `output/generated/modern/tiles/` (review sheets `output/scratch/more15/*_review.png`)
-  wait for the owner's word; nothing goes into assets/ before it.
+  wait for the owner's word; nothing goes into assets/ before it. Then: "had a look on
+  the modern one, I like it."
+- **A style guide for the drawings, then the art re-assessed against it (owner,
+  2026-12-11):** "Please define graphical rules that we should adhere to. My concern is
+  that the drawing that we have are inconsistent. We should think what are the correct
+  sprite drawing guidelines, e.g. resolution, size, level of detail, which objects can
+  overflow into neighboring squares, the fact that none have shadows, so based on these
+  guidelines, we can re-assess the artwork to make sure it follows a consistent style.
+  Some items are too pixelated (big pixels) while others have higher resolution. ... The
+  level of detail, I initially wanted something like input\farm_example less detailed, or
+  maybe more detailed like in input\heroes3_example. But it seems that we are somewhere in
+  between. Please help me to keep the level of detail more minimalistic like in the
+  farm_example, when in doubt. What would it take to regenerate everything in lower pixels
+  like in the farm_example? Do you think this would make sense? Maybe to include some small
+  animations too?" Measured the same day: today's drawings sit on grids of about 30 to
+  over 96 art pixels a square (`assets/art/sizes.json`); shrunk to 16 they turn to mush,
+  at 32 they stay readable (`output/scratch/more16/pixel_grids.png`; the farm pack at
+  four times, `farm_example_x4.png`). **Ruled by multiple choice:** one grid of **32 art
+  pixels a square** for every drawing; **farm-minimal** detail (flat fills, 3 to 4 shades a
+  material, a 1-pixel dark outline, no texture noise, one shared palette of about 48
+  colours, light from the top left); **tall things may rise a little** (a fixed list:
+  trees, lamps, wardrobes, bookcases, the fir tree, up to a third of a square into the
+  square above, never sideways); **no shadow in any drawing, the game draws one small soft
+  contact shadow** under every object; animations: **code-made ambience** (water and ice
+  shimmer, fire and candle flicker, lamp glow, chimney smoke), **a few frame animations**
+  (2 to 4 drawn frames: a fountain, a duck, a cat's tail, a flag) and **the pieces come
+  alive** (a blink or a gentle bob when idle); **heads and floors follow the same rules**;
+  the rollout **a written guide, then one pilot place (Home) redrawn** as AI drafts for the
+  owner's look on the phone, then place by place; **the modern drafts redrawn in the new
+  style** (their designs kept as the brief). The Vintage and historical places' art is
+  drawn straight to the guide.
 - **Historical places (owner, 2026-12-11, in words):** "we should have also historical
   places, such as Middle ages (Castle), Pyramid (pharohs, mummies, etc..), Roman empire
   (e.g. Ancient Rome), stuff like that." **Ruled by multiple choice the same day:** one
