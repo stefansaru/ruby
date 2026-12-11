@@ -292,6 +292,14 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
     _p,
   ), // not Stehlampe: GEN-060 reads "stehl"
   'plank bridge': DeNoun('Bohlenstege', _p),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts.
+  'park bench': DeNoun('Parkbänke', _p),
+  'waterfall': DeNoun('Wasserfälle', _p),
+  'bamboo': DeNoun('Bambusstauden', _p),
+  'long desk': DeNoun('Bürotische', _p),
+  'fallen pillar': DeNoun('Säulen', _p, adj: 'umgestürzt'),
+  'lifeboat': DeNoun('Rettungsboote', _p),
   'reading lamp': DeNoun('Tischlampen', _p),
   'candle': DeNoun('Kerzen', _p),
   'long bench': DeNoun('Bänke', _p, adj: 'lang'),
@@ -407,6 +415,13 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'footbridge': DeNoun('Holzbrücke', _f),
   // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
   'plank bridge': DeNoun('Bohlensteg', _m),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts.
+  'park bench': DeNoun('Parkbank', _f),
+  'waterfall': DeNoun('Wasserfall', _m),
+  'bamboo': DeNoun('Bambusstaude', _f),
+  'long desk': DeNoun('Bürotisch', _m),
+  'fallen pillar': DeNoun('Säule', _f, adj: 'umgestürzt'),
   'fallen tree': DeNoun('Baum', _m, adj: 'umgestürzt'),
   // One clump of reeds is one object (AddingALanguage.md): a singular.
   'reeds': DeNoun('Schilfbüschel', _n),

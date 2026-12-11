@@ -893,10 +893,13 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     'Winter Park',
     <String>['North Park', 'South Park'],
     <AreaSpec>[
-      AreaSpec('Snowy Lawn', 'nbdhla', indoor: false),
+      // The park bench on the Snowy Lawn and the Snowy Path, as in the Park
+      // (owner, 2026-12-11, by multiple choice: "the park bench in the
+      // Park").
+      AreaSpec('Snowy Lawn', 'nbdhla0', indoor: false),
       AreaSpec('Playground', 'nwlasgh', must: 'wsg', indoor: false),
       AreaSpec('Frozen Pond', 'deiqfm', must: 'eiq', indoor: false),
-      AreaSpec('Snowy Path', 'npbhla', indoor: false),
+      AreaSpec('Snowy Path', 'npbhla0', indoor: false),
       AreaSpec('Sledge Hill', 'fdbavxhu', must: 'f', indoor: false),
       // A reading lamp in the Cafe (TODO 328, night of 2026-12-10): its light
       // when it has no window (GEN-088).
@@ -941,6 +944,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`).
       KindSpec('r', 'reading lamp', sit: false),
+      // Drawn and placed nowhere until 2026-12-11 (owner, by multiple
+      // choice; docs/Art.md 12.64): a digit, the letters being all in use.
+      KindSpec('0', 'park bench', sit: true, shape: Shape.three),
     ],
     <String>[],
     christmas: true,

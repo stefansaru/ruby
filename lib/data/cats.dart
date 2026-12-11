@@ -662,6 +662,14 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'boat': true, 'canoe': true, 'footbridge': true, 'raft': true,
   // The plank bridge over a stream, as the footbridge (GEN-094).
   'plank bridge': true,
+  // The lifeboat, back on the Ship's Deck since 2026-12-11: as the boat.
+  'lifeboat': true,
+  // The objects drawn and placed on 2026-12-11 (owner, by multiple choice;
+  // an agent's reading, open for the owner): the park bench a seat as the
+  // bench; the long desk a furniture top as the desk (GEN-073); the bamboo
+  // a thicket of canes with no top, as the bush; the waterfall water
+  // ([waterKinds]).
+  'park bench': true, 'long desk': true, 'bamboo': false, 'waterfall': false,
   'air mattress': false, 'swim ring': false, 'duck': false,
   'reeds': false,
 };
@@ -698,6 +706,8 @@ const Set<String> waterKinds = <String>{
   'trough',
   'well',
   'ice hole',
+  // Placed in the Park's Pond and the Forest's Lake on 2026-12-11.
+  'waterfall',
 };
 
 /// How a Cats case writes [kind] (GEN-070, GEN-073): `sit` when a cat can

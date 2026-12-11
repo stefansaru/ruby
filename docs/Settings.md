@@ -687,9 +687,9 @@ Title words: Acorn, Mushroom, Owl, Trail, Fern, Pinecone, Moss, Birdhouse, Hollo
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Clearing | no | - | bush, rock, log, fence, picnic blanket, log pile, fallen tree |
+| Clearing | no | - | bush, rock, log, fence, picnic blanket, log pile, fallen tree, bamboo |
 | Pines | no | pine tree | rock, log, fence, log pile, fallen tree, pine tree |
-| Lake | no | - | rock, boat, canoe, raft, footbridge, reeds, duck |
+| Lake | no | - | rock, boat, canoe, raft, footbridge, reeds, duck, waterfall |
 | Cabin | yes | - | chair, table, rug, bed, long table, wardrobe, corner bench |
 | Path | no | - | bush, rock, log, fence, log pile, fallen tree |
 | Cave | yes | rock, big rock | rock, log, log pile, big rock, campfire, stalagmites |
@@ -720,6 +720,13 @@ Title words: Acorn, Mushroom, Owl, Trail, Fern, Pinecone, Moss, Birdhouse, Hollo
 | big rock | v | no | 2 in a line |
 | campfire | x | no | 1 |
 | stalagmites | y | no | 2 in a line |
+| waterfall | 0 | no | 1 |
+| bamboo | 1 | no | 2 in a line |
+
+**The objects drawn and placed on 2026-12-11** (owner, by multiple choice: "the waterfall
+in the Forest and the Park; the bamboo in the Park and the Forest"): the waterfall in the
+Lake, one to a room (a landmark, GEN-045), water that no cat stands on (GEN-081); the
+bamboo in the Clearing.
 
 **Arrangement (GEN-090 as amended, night of 2026-12-11):** a forest along its path: the Path the spine, the Pines and the Clearing the bulk (weight 3), the Lake a block at an end, the Cabin and the Cave with their doors onto the path. *From:* the audit, section 4.
 
@@ -735,7 +742,7 @@ Title words: Taxi, Newspaper, Tram, Alley, Rooftop, Briefcase, Pigeon, Signpost,
 | Shop | yes | shelf, clothes rack | shelf, table, bookcase, clothes rack, service counter |
 | Cafe | yes | table, counter, long table, corner counter | table, chair, counter, long table, corner counter, corner bench |
 | Square | no | - | bench, lamp, tree, bin, hedge, long bench, bus, corner bench, flower bed |
-| Bank | yes | service counter | table, chair, long bench, corner desk, service counter |
+| Bank | yes | service counter | table, chair, long bench, corner desk, service counter, long desk (code 0, 2 in a line, blocks; since 2026-12-11, owner: "the long desk in the offices") |
 | Park | no | tree, hedge, flower bed | bench, lamp, tree, bin, hedge, long bench, fence, picnic blanket, flower bed |
 
 | Object | Code | Can be on it | Squares |
@@ -992,7 +999,7 @@ Title words: Anchor, Porthole, Compass, Logbook, Lifebuoy, Rope, Gangway, Chart,
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Deck | no | - | chair, crate, barrel, long bench, corner bench, rope coil, anchor winch |
+| Deck | no | - | chair, crate, barrel, long bench, corner bench, rope coil, anchor winch, lifeboat |
 | Bridge | yes | - | chair, table, long bench, corner desk, corner bench |
 | Cabin | yes | bed | chair, bed, table, rug, wardrobe, long rug, corner desk |
 | Galley | yes | corner counter, kitchen worktop | chair, barrel, table, long table, corner counter, corner bench, kitchen worktop |
@@ -1026,8 +1033,16 @@ shouldn't show boats ... like rope"; "Yes, no boat on any deck"): the lifeboat l
 and the Bow, and so the Ship; a coil of rope (one can be on it, a cat too) and an anchor winch
 (it blocks, a cat too) stand there instead, drawn on `objects_deck` (docs/Art.md 12.42,
 12.43). Players read them as "rope" and "anchor" (Romanian "frânghie", "ancoră"); the ids keep
-the drawings' names. The Deck and the Bow have two long kinds since (the long bench, the
+the drawings' names. The Deck and the Bow had two long kinds since (the long bench, the
 corner bench).
+
+**The lifeboat back on the Deck** (owner, 2026-12-11, by multiple choice: "the lifeboat back
+on the Ship's Deck"): code q, two in a line, one can be on it (a cat too, as on the boat), a
+landmark. The Deck has three long kinds again; the Bow stays without it.
+
+**One ship's wheel per room** (owner, 2026-12-11, `input/4`, on a Bridge with two: "there
+shouldnt be 2 timone in the same room on the boat. The boats could have 'timone' though"):
+the ship's wheel is a landmark (GEN-045).
 
 **Arrangement (GEN-090 as amended, night of 2026-12-11):** a ship along its deck: the Deck the spine, outdoors and two wide, the Bridge and the Bow beside it; the Lower Deck, with no deck of its own, in two strips (the Hold 3, the Cabin and the Galley 2). *From:* the audit, section 10.
 
@@ -1079,7 +1094,7 @@ Title words: Room Key, Luggage Cart, Suite, Guestbook, Trolley, Towel, Minibar, 
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Lobby | yes | - | chair, sofa, plant, corner sofa, long sofa, long rug, piano, reception desk |
+| Lobby | yes | - | chair, sofa, plant, corner sofa, long sofa, long rug, piano, reception desk, long desk |
 | Suite | yes | bed | bed, chair, plant, wardrobe, long rug, corner desk |
 | Attic | yes | bed | bed, chair, sofa, table, wardrobe, long rug |
 | Bar | yes | counter, corner counter | chair, sofa, table, counter, corner counter, long sofa, piano, pool table |
@@ -1118,6 +1133,11 @@ Title words: Room Key, Luggage Cart, Suite, Guestbook, Trolley, Towel, Minibar, 
 | kitchen worktop | 0 | no | 2 in a line |
 | lane rope | 2 | no | 3 in a line |
 | reception desk | 3 | no | 2 in a line |
+| long desk | 6 | no | 2 in a line |
+
+The long desk in the Lobby, the hotel's office beside the reception desk, since 2026-12-11
+(owner, by multiple choice: "the long desk in the offices"; a desk top a cat climbs,
+GEN-073, and it stands with a chair, GEN-072).
 
 **Arrangement (GEN-090, night of 2026-12-11):** a hotel round its lobby: the Lobby (Ground Floor) a corridor touching every room, the Suite the largest room (weight 5), the Attic and the Bar 4, the Kitchen 3 and capped at six squares; the Garden and the Pool share the band along one side. Upstairs, with no lobby, the rooms stand side by side with doors in a chain. *From:* the audit, section 12.
 
@@ -1127,11 +1147,11 @@ Title words: Picnic, Kite, Duck, Bandstand, Ice Cream, Squirrel, Frisbee, Wateri
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Lawn | no | - | bench, tree, bush, hedge, long bench, fence, picnic blanket, flower bed |
+| Lawn | no | - | bench, tree, bush, hedge, long bench, fence, picnic blanket, flower bed, park bench, bamboo |
 | Playground | no | swing, slide, seesaw | bench, swing, long bench, fence, slide, seesaw, hedge |
-| Pond | no | - | boat, raft, footbridge, reeds, duck, rock |
-| Path | no | - | bench, bush, hedge, long bench, fence, flower bed |
-| Rose Garden | no | rose bush | bench, fountain, hedge, long bench, corner bench, flower bed, rose bush |
+| Pond | no | - | boat, raft, footbridge, reeds, duck, rock, waterfall |
+| Path | no | - | bench, bush, hedge, long bench, fence, flower bed, park bench |
+| Rose Garden | no | rose bush | bench, fountain, hedge, long bench, corner bench, flower bed, rose bush, bamboo |
 | Cafe | yes | table, counter, long table, corner counter | table, chair, counter, long table, corner counter, corner bench |
 
 | Object | Code | Can be on it | Squares |
@@ -1161,6 +1181,17 @@ Title words: Picnic, Kite, Duck, Bandstand, Ice Cream, Squirrel, Frisbee, Wateri
 | duck | v | no | 1 |
 | rock | x | no | 1 |
 | rose bush | y | no | 1 |
+| park bench | 1 | yes | 3 in a line |
+| waterfall | 2 | no | 1 |
+| bamboo | 3 | no | 2 in a line |
+
+**The objects drawn and placed on 2026-12-11** (owner, by multiple choice: "the park bench
+in the Park; the waterfall in the Forest and the Park; the bamboo in the Park and the
+Forest"): the park bench of green slats on the Lawn and the Path (and on Winter Park's
+Snowy Lawn and Snowy Path, code 0), the waterfall in the Pond (a landmark, GEN-045; water
+no cat stands on, GEN-081), the bamboo on the Lawn and in the Rose Garden. The park bench
+and the plain bench are "bench / park bench" in the languages whose names hold the same
+word (GEN-069, `waitingForTheOwner`), as the bench and the long bench are.
 
 **Arrangement (GEN-090 as amended, night of 2026-12-11):** a park along its path: the Path the spine, outdoors and one wide, the Lawn the bulk (weight 4), the Pond, the Playground and the Rose Garden blocks beside it, the Cafe with its door onto the path. Winter Park the same along its Snowy Path. *From:* the audit, section 13.
 
@@ -1172,8 +1203,8 @@ Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait,
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Hall | yes | - | statue, plant, long bench, long rug, display case, corner bench |
-| Gallery | yes | statue, vase, display case | statue, vase, long bench, long rug, display case, corner bench |
+| Hall | yes | - | statue, plant, long bench, long rug, display case, corner bench, fallen pillar |
+| Gallery | yes | statue, vase, display case | statue, vase, long bench, long rug, display case, corner bench, fallen pillar |
 | Dino Room | yes | skeleton | skeleton, plant, long bench, display case, corner bench |
 | Gift Shop | yes | display case | vase, plant, long bench, bookcase, display case, service counter |
 | Cafe | yes | table, counter, long table, corner counter | chair, table, plant, counter, long table, corner counter, corner bench |
@@ -1201,6 +1232,11 @@ Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait,
 | flower bed | w | no | 3 round a corner |
 | rose bush | i | no | 1 |
 | service counter | j | no | 2 in a line |
+| fallen pillar | r | yes | 3 in a line |
+
+The fallen pillar in the Hall and the Gallery since 2026-12-11 (owner, by multiple choice:
+"the fallen pillar in the Museum"): a stone column lying, drawn to be sat on like the
+fallen tree (docs/Art.md 12.11).
 
 ## Known rough edges (2026-11-24)
 

@@ -29,6 +29,10 @@ const Map<String, N> ptPlurals = <String, N>{
   'clothes rack': ('bengaleiros', 'mp'),
   'corner desk': ('secretárias de canto', 'fp'),
   'desk': ('secretárias', 'fp'),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts, Portugal's desk and waterfall.
+  'long desk': ('secretárias compridas', 'fp'),
+  'waterfall': ('cascatas', 'fp'),
   'fountain': ('fontes', 'fp'),
   'hedge': ('sebes', 'fp'),
   'lamp': ('candeeiros de rua', 'mp'),
@@ -66,6 +70,10 @@ const Map<String, N> ptObjects = <String, N>{
   'clothes rack': ('bengaleiro', 'm'),
   'corner desk': ('secretária de canto', 'f'),
   'desk': ('secretária', 'f'),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts, Portugal's desk and waterfall (the area "Cascata").
+  'long desk': ('secretária comprida', 'f'),
+  'waterfall': ('cascata', 'f'),
   'bin': ('caixote do lixo', 'm'),
   'raft': ('jangada', 'f'),
   'volleyball net': ('rede de voleibol', 'f'),

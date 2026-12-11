@@ -69,63 +69,59 @@ solution A=1:2:1 B=1:1:4 C=1:3:3 V=1:4:2
 case cat-tutorial-003
 title The Missing Fish in the Rose Garden
 setting park
-area A Playground
-area B Cafe
-area C Rose Garden
-kind s sit slide
-kind t block table
-kind c sit chair
+area A Rose Garden
+area B Path
+area C Playground
 kind y block rose bush
-climb t
+kind n sit bench
+kind w sit swing
 grid Park 4 4
-As1 A.. C.. Cy.
-As1 A.. C.. Cy.
-A.. A.. C.. C..
-B.. Bc. Bt. C..
-open Park 4 1 N door
-open Park 4 1 W window
-open Park 4 3 E window
+Bn. B.. Ay. A..
+B.. B.. A.. A..
+B.. A.. A.. Cw.
+Bn. C.. C.. C..
 person A Adam m
 person B Bea f
-person C Cora f
-silent V Viola f
-clue A is row 1
-clue A is on s
-clue B is col 4
-clue C is beside c
-solution A=1:1:1 B=1:3:4 C=1:4:3 V=1:2:2
+person C Carl m
+silent V Vanda f
+clue A is beside y
+clue B is row 1
+clue B is on n
+clue C is on w
+solution A=1:2:3 B=1:1:1 C=1:3:4 V=1:4:2
 ''',
   '''
 case cat-tutorial-004
-title The Missing Ball of Wool in the Square
+title The Missing Ball of Wool in the Cafe
 setting city
-area A Square
-area B Cafe
+area A Cafe
+area B Bank
 area C Park
-kind j sit corner bench
 kind k block counter
+kind y block bank teller counter
 kind e sit tree
-climb k
+climb k y
 grid City 4 4
-B.. Ce. A.. A..
-B.. C.. A.. Aj1
-B.. B.. Aj1 Aj1
-Bk2 Bk2 A.. A..
-open City 3 2 N door
-open City 1 1 N window
+A.. A.. Ak1 Ak1
+A.. A.. B.. B..
+B.. By2 By2 B..
+B.. C.. C.. Ce.
+open City 2 3 W door
+open City 4 1 E door
 open City 1 1 W window
+open City 1 2 N window
 open City 3 1 W window
+open City 3 2 S window
+open City 3 4 E window
 person A Adam m
 person B Bea f
-person C Cora f
-silent V Val m
-clue A is in A
-clue A is row 1
-clue B is on j
-clue C is col 2
-clue C is beside k
-extra B is col 4
-solution A=1:1:3 B=1:2:4 C=1:3:2 V=1:4:1
+person C Carl m
+silent V Victor m
+clue A is beside k
+clue B is beside y
+clue B is row 3
+clue C is on e
+solution A=1:1:2 B=1:3:1 C=1:4:4 V=1:2:3
 ''',
   '''
 case cat-tutorial-005
@@ -164,36 +160,36 @@ solution A=1:2:1 B=1:3:2 C=1:4:4 V=1:1:3
 ''',
   '''
 case cat-tutorial-006
-title The Missing Collar Bell in the Cabin
+title The Missing Collar Bell in the Bow
 setting ship
-area A Bow
-area B Cabin
-area C Hold
+area A Hold
+area B Bow
+area C Cabin
+kind k block crate
 kind y sit deckchair
 kind b sit bed
-kind k block crate
 climb k
 grid Ship 4 4
-A.. A.. A.. Bb1
-A.. Ay. A.. Bb1
-C.. Ck. B.. B..
-B.. B.. B.. B..
-open Ship 3 1 S door
-open Ship 3 3 N door
-open Ship 1 4 E window
-open Ship 2 4 W window
+A.. A.. By. B..
+A.. A.. C.. C..
+A.. Ak. A.. C..
+Cb1 Cb1 C.. C..
+open Ship 2 3 S door
+open Ship 2 4 N door
+open Ship 1 2 N window
+open Ship 3 1 W window
+open Ship 2 3 N window
 open Ship 4 1 W window
-open Ship 3 2 N window
+open Ship 4 3 S window
 person A Adam m
 person B Bea f
 person C Cora f
 silent V Vera f
-clue A is col 3
-clue A is beside y
+clue A is beside k
+clue A is col 1
 clue B is in B
-clue B is col 2
 clue C is beside b
-solution A=1:2:3 B=1:4:2 C=1:3:4 V=1:1:1
+solution A=1:3:1 B=1:1:4 C=1:4:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-007
@@ -435,59 +431,66 @@ solution A=1:4:1 B=1:3:3 C=1:1:2 V=1:2:4
 ''',
   '''
 case cat-tutorial-015
-title The Lost Toy Bird in the Rose Garden
+title The Lost Toy Bird in the Path
 setting park
-area A Playground
-area B Path
-area C Rose Garden
-kind s sit slide
-kind u block bush
-kind y block rose bush
+area A Cafe
+area B Playground
+area C Path
+kind k block counter
+kind w sit swing
+kind h block hedge
+climb k
 grid Park 4 4
-As1 As1 A.. A..
-Bu. Bu. A.. A..
-B.. B.. A.. Cy.
-B.. B.. B.. C..
+Bw. B.. C.. Ch2
+C.. C.. C.. Ch2
+Ak1 Ak1 A.. A..
+A.. A.. A.. A..
+open Park 3 3 N door
+open Park 3 1 N window
+open Park 4 1 S window
+open Park 4 2 S window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Val m
-clue A is in A
-clue B is beside s
-clue C is col 1
-clue C is beside u
-extra A is col 4
-solution A=1:2:4 B=1:1:3 C=1:3:1 V=1:4:2
+silent V Vicky f
+clue A is in C
+clue B is col 3
+clue B is beside k
+clue C is beside w
+extra A is row 2
+solution A=1:2:1 B=1:3:3 C=1:1:2 V=1:4:4
 ''',
   '''
 case cat-tutorial-016
-title The Lost Collar Bell in the Street
+title The Lost Collar Bell in the Shop
 setting city
-area A Square
-area B Bank
-area C Street
-kind e sit tree
-kind y block bank teller counter
-kind m block lamp
-climb y
+area A Shop
+area B Cafe
+area C Park
+kind s block shelf
+kind t block table
+kind c sit chair
+kind h block hedge
+climb s t
 grid City 4 4
-B.. By1 Ae. Ae.
-B.. By1 A.. A..
-C.. B.. A.. A..
-C.. C.. Cm. A..
-open City 3 2 S door
-open City 1 2 N window
-open City 2 1 W window
+B.. Bc. Bt. Ch1
+B.. B.. C.. Ch1
+B.. B.. C.. C..
+As. A.. C.. C..
+open City 4 2 N door
+open City 2 2 E door
+open City 4 1 S window
+open City 1 1 N window
+open City 1 3 E window
 open City 3 2 E window
-person A Anna f
+person A Adam m
 person B Ben m
 person C Carl m
 silent V Victor m
-clue A is row 4
-clue B is on y
-clue C is beside y
-clue C is row 1
-solution A=1:4:4 B=1:2:2 C=1:1:1 V=1:3:3
+clue A is col 4
+clue B is on t
+clue C is beside s
+solution A=1:3:4 B=1:1:3 C=1:4:2 V=1:2:1
 ''',
   '''
 case book-cat-01-01
@@ -518,37 +521,34 @@ solution A=1:3:4 B=1:4:2 C=1:2:1 V=1:1:3
 ''',
   '''
 case cat-tutorial-018
-title The Lost Cat Treat Bag in the Bridge
+title The Lost Cat Treat Bag in the Deck
 setting ship
 area A Bow
-area B Galley
-area C Bridge
-kind y sit deckchair
-kind e block corner counter
-kind x block ship wheel
-climb e
+area B Hold
+area C Deck
+kind l sit barrel
+kind k block crate
+kind a block anchor winch
+climb k
 grid Ship 4 4
-C.. Cx. B.. B..
-C.. Cx. B.. B..
-A.. C.. B.. Be1
-Ay. C.. Be1 Be1
-open Ship 3 3 W door
-open Ship 2 1 S door
-open Ship 1 4 E window
-open Ship 4 3 S window
-open Ship 1 1 N window
-open Ship 1 2 N window
+C.. Ca. C.. C..
+A.. B.. C.. B..
+A.. B.. B.. Bk.
+Al. Bk. B.. B..
+open Ship 2 2 E door
+open Ship 2 2 N window
+open Ship 3 2 W window
+open Ship 4 4 S window
 person A Adam m
 person B Ben m
 person C Cora f
-silent V Vanda f
+silent V Vera f
+clue A is beside k
 clue A is row 2
-clue A is beside e
 clue B is in C
-clue B is row 4
-clue C is beside x
-extra C is col 1
-solution A=1:2:4 B=1:4:2 C=1:1:1 V=1:3:3
+clue C is on l
+extra B is col 3
+solution A=1:2:4 B=1:1:3 C=1:4:1 V=1:3:2
 ''',
   '''
 case cat-tutorial-019
@@ -798,68 +798,67 @@ solution A=1:3:1 B=1:1:4 C=1:2:2 V=1:4:3
 case cat-tutorial-027
 title The Hidden Feather Toy in the Rose Garden
 setting park
-area A Cafe
-area B Rose Garden
-area C Playground
-kind t block table
-kind c sit chair
+area A Pond
+area B Cafe
+area C Rose Garden
+closed A
+kind b sit boat
+kind k block counter
 kind y block rose bush
-kind w sit swing
-climb t
+climb k
 grid Park 4 4
-B.. B.. Cw. C..
-At. B.. B.. By.
-Ac. By. B.. B..
-A.. A.. A.. A..
-open Park 4 4 N door
-open Park 2 1 W window
-open Park 4 2 N window
-open Park 4 3 N window
+A.. Ab1 Ab1 A..
+C.. C.. A.. B..
+Cy. C.. Bk2 Bk2
+B.. B.. B.. B..
+open Park 4 2 N door
+open Park 3 3 W window
+open Park 4 1 S window
+open Park 4 2 S window
 person A Anna f
-person B Bea f
-person C Carl m
-silent V Victor m
-clue A is beside c
-clue A is row 2
-clue B is on w
-clue C is row 3
-extra C is in B
-solution A=1:2:1 B=1:1:3 C=1:3:4 V=1:4:2
+person B Ben m
+person C Cora f
+silent V Vera f
+clue A is row 1
+clue B is beside y
+clue C is on k
+clue C is col 3
+solution A=1:1:2 B=1:2:1 C=1:3:3 V=1:4:4
 ''',
   '''
 case cat-tutorial-028
 title The Hidden Cat Treat Bag in the Bank
 setting city
-area A Park
-area B Shop
-area C Bank
-kind e sit tree
-kind p sit picnic blanket
-kind s block shelf
+area A Shop
+area B Bank
+area C Park
+kind d block clothes rack
+kind r block floor lamp
 kind y block bank teller counter
-climb s y
+kind e sit tree
+climb y
 grid City 4 4
-A.. B.. Bs. B..
-A.. A.. C.. B..
-Ae. A.. C.. Cy2
-A.. Ap1 Ap1 Cy2
-open City 2 3 E door
+B.. A.. Ar. A..
+By2 Ad1 Ad1 A..
+By2 Ce. C.. A..
+B.. C.. C.. A..
 open City 1 2 W door
+open City 4 4 W door
 open City 1 2 N window
-open City 2 4 E window
-open City 2 3 W window
-open City 4 4 E window
+open City 1 4 E window
+open City 3 4 W window
+open City 1 1 W window
+open City 3 1 W window
 person A Adam m
-person B Ben m
-person C Cora f
-silent V Vince m
+person B Bea f
+person C Carl m
+silent V Victor m
 clue A is beside e
-clue A is row 3
-clue B is col 4
-clue B is in C
-clue C is in B
-extra C is row 1
-solution A=1:3:2 B=1:4:4 C=1:1:3 V=1:2:1
+clue A is col 3
+clue B is row 1
+clue B is in B
+clue C is row 2
+solution A=1:3:3 B=1:1:1 C=1:2:4 V=1:4:2
 ''',
   '''
 case cat-tutorial-029
@@ -898,35 +897,34 @@ solution A=1:2:4 B=1:1:3 C=1:4:2 V=1:3:1
 ''',
   '''
 case cat-tutorial-030
-title The Hidden Sock in the Galley
+title The Hidden Sock in the Bow
 setting ship
-area A Cabin
-area B Hold
-area C Galley
-kind b sit bed
+area A Hold
+area B Bridge
+area C Bow
 kind l sit barrel
-kind i block kitchen worktop
-climb i
+kind x block ship wheel
+kind a block anchor winch
 grid Ship 4 4
-C.. Ci2 A.. A..
-C.. Ci2 B.. Ab1
-C.. Bl. B.. Ab1
-C.. C.. A.. A..
-open Ship 4 3 W door
-open Ship 2 3 N door
-open Ship 1 4 E window
-open Ship 2 4 E window
+A.. A.. Al. A..
+Bx. B.. C.. Ca.
+B.. C.. C.. Ca.
+B.. B.. C.. C..
+open Ship 2 2 N door
+open Ship 3 1 E door
 open Ship 1 1 N window
-open Ship 4 2 S window
+open Ship 1 2 N window
+open Ship 2 2 E window
+open Ship 3 1 W window
+open Ship 4 1 S window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Vlad m
-clue A is on i
-clue B is beside i
-clue B is row 1
-clue C is on b
-solution A=1:2:2 B=1:1:1 C=1:3:4 V=1:4:3
+silent V Vanda f
+clue A is on l
+clue B is row 2
+clue C is beside a
+solution A=1:1:3 B=1:2:2 C=1:4:4 V=1:3:1
 ''',
   '''
 case cat-tutorial-031
@@ -1181,54 +1179,55 @@ solution A=1:4:1 B=1:1:3 C=1:2:4 V=1:3:2
 ''',
   '''
 case cat-tutorial-039
-title The Little Sardine Tin in the Path
+title The Little Sardine Tin in the Lawn
 setting park
-area A Path
-area B Rose Garden
-area C Playground
-kind u block bush
-kind y block rose bush
-kind w sit swing
+area A Lawn
+area B Playground
+area C Path
+kind n sit bench
+kind g sit seesaw
 grid Park 4 4
-C.. C.. C.. B..
-A.. Cw. B.. By.
-Au. C.. B.. By.
-C.. Cw. B.. B..
+C.. Cn. C.. An.
+C.. C.. Cn. A..
+C.. B.. Bg1 Bg1
+B.. B.. B.. B..
 person A Adam m
 person B Ben m
-person C Carl m
-silent V Vanda f
-clue A is row 4
-clue A is beside y
-clue B is row 2
-clue B is in C
-clue C is row 3
-solution A=1:4:4 B=1:2:2 C=1:3:3 V=1:1:1
+person C Cora f
+silent V Vlad m
+clue A is in B
+clue A is col 1
+clue B is col 3
+clue B is beside n
+clue C is on g
+solution A=1:4:1 B=1:1:3 C=1:3:4 V=1:2:2
 ''',
   '''
 case cat-tutorial-040
 title The Secret Sock in the Street
 setting city
-area A Street
-area B Park
-area C Square
-kind a sit car
-kind h block hedge
-kind n sit bench
+area A Square
+area B Street
+area C Park
+kind i block bin
+kind m block lamp
+kind e sit tree
 grid City 4 4
-B.. Aa1 Aa1 A..
-B.. A.. A.. C..
-Bh2 B.. B.. C..
-Bh2 B.. B.. Cn.
-person A Anna f
+A.. Ai. C.. C..
+A.. B.. C.. Ce.
+Bm. B.. C.. Ce.
+B.. B.. C.. C..
+person A Adam m
 person B Bea f
-person C Carl m
-silent V Vlad m
-clue A is on a
-clue A is col 2
-clue B is col 1
-clue C is beside n
-solution A=1:1:2 B=1:2:1 C=1:3:4 V=1:4:3
+person C Cora f
+silent V Val m
+clue A is beside e
+clue A is row 1
+clue B is in B
+clue C is col 2
+clue C is beside m
+extra B is row 4
+solution A=1:1:4 B=1:4:1 C=1:3:2 V=1:2:3
 ''',
   '''
 case cat-tutorial-041
@@ -1264,38 +1263,38 @@ solution A=1:2:3 B=1:3:1 C=1:1:4 V=1:4:2
 ''',
   '''
 case cat-tutorial-042
-title The Forgotten Kitten in the Cabin
+title The Forgotten Kitten in the Bow
 setting ship
-area A Bridge
-area B Galley
-area C Cabin
+area A Hold
+area B Bow
+area C Bridge
+kind k block crate
+kind p sit rope coil
 kind x block ship wheel
-kind i block kitchen worktop
-kind b sit bed
-climb i
+climb k
 grid Ship 4 4
-Ax. B.. Bi1 Bi1
-A.. A.. A.. B..
-C.. A.. A.. Ax.
-C.. Cb2 Cb2 A..
-open Ship 2 4 W door
-open Ship 3 1 E door
+A.. A.. A.. Ak.
+A.. Ak. A.. A..
+C.. C.. B.. Bp.
+Cx. C.. C.. C..
+open Ship 3 1 N door
+open Ship 4 3 N door
 open Ship 1 1 N window
-open Ship 2 1 W window
 open Ship 1 2 N window
-open Ship 1 4 N window
+open Ship 2 3 S window
 open Ship 3 1 W window
-open Ship 4 1 W window
-person A Anna f
-person B Bea f
+open Ship 4 2 S window
+open Ship 4 4 S window
+person A Adam m
+person B Ben m
 person C Cora f
 silent V Vicky f
-clue A is beside i
-clue B is in C
-clue C is col 4
-clue C is beside x
-extra B is col 1
-solution A=1:1:2 B=1:3:1 C=1:4:4 V=1:2:3
+clue A is in C
+clue A is col 4
+clue B is beside x
+clue C is col 2
+clue C is beside k
+solution A=1:4:4 B=1:3:1 C=1:1:2 V=1:2:3
 ''',
   '''
 case cat-tutorial-043
@@ -1571,34 +1570,35 @@ solution A=1:4:1 B=1:1:4 C=1:2:2 V=1:3:3
 ''',
   '''
 case cat-tutorial-052
-title The Old Kitten in the Street
+title The Old Kitten in the Shop
 setting city
-area A Cafe
-area B Square
-area C Street
-kind t block table
-kind c sit chair
-kind h block hedge
+area A Shop
+area B Street
+area C Cafe
+kind d block clothes rack
 kind m block lamp
-climb t
+kind k block counter
+climb k
 grid City 4 4
-At. Ac. A.. A..
-A.. Cm. C.. C..
-A.. B.. B.. B..
-B.. Bh1 Bh1 B..
-open City 1 4 S door
-open City 1 1 N window
-open City 1 2 S window
+C.. C.. Ck2 Ck2
+B.. B.. A.. Ad1
+B.. Bm. A.. Ad1
+B.. B.. Bm. B..
+open City 1 2 S door
+open City 2 3 W door
+open City 2 4 E window
+open City 3 4 S window
+open City 1 2 N window
 open City 1 4 E window
 person A Anna f
-person B Bea f
-person C Cora f
+person B Ben m
+person C Carl m
 silent V Viola f
-clue A is col 2
-clue B is in A
-clue B is col 4
-clue C is in C
-solution A=1:3:2 B=1:1:4 C=1:2:3 V=1:4:1
+clue A is col 1
+clue A is beside m
+clue B is on k
+clue C is beside d
+solution A=1:3:1 B=1:1:4 C=1:2:3 V=1:4:2
 ''',
   '''
 case cat-tutorial-053
@@ -1637,32 +1637,35 @@ solution A=1:1:4 B=1:2:2 C=1:3:1 V=1:4:3
 ''',
   '''
 case cat-tutorial-054
-title The Old Ball of Wool in the Deck
+title The Old Ball of Wool in the Galley
 setting ship
-area A Hold
-area B Deck
-area C Bow
-kind l sit barrel
-kind y sit deckchair
+area A Cabin
+area B Bridge
+area C Galley
+kind b sit bed
+kind x block ship wheel
+kind i block kitchen worktop
+climb i
 grid Ship 4 4
-C.. C.. A.. B..
-C.. C.. Al. B..
-C.. Cy. B.. B..
-Cy. C.. By. B..
-open Ship 1 3 E door
-open Ship 1 3 W window
-open Ship 2 3 E window
+B.. Bx. A.. A..
+B.. Ci2 Ab1 A..
+C.. Ci2 Ab1 A..
+C.. C.. A.. A..
+open Ship 3 1 N door
+open Ship 4 3 W door
+open Ship 1 4 N window
+open Ship 1 4 E window
+open Ship 1 2 N window
+open Ship 4 1 W window
 person A Adam m
 person B Bea f
-person C Cora f
-silent V Vera f
-clue A is on y
-clue A is col 3
-clue B is beside y
-clue B is row 2
-clue C is in B
+person C Carl m
+silent V Val m
+clue A is on i
+clue B is in B
+clue C is beside b
 clue C is row 1
-solution A=1:4:3 B=1:2:2 C=1:1:4 V=1:3:1
+solution A=1:3:2 B=1:2:1 C=1:1:3 V=1:4:4
 ''',
   '''
 case cat-tutorial-055
@@ -1914,70 +1917,63 @@ solution A=1:1:3 B=1:2:2 C=1:3:1 V=1:4:4
 ''',
   '''
 case cat-tutorial-063
-title The Tiny Fish in the Lawn
+title The Tiny Fish in the Playground
 setting park
 area A Path
-area B Cafe
-area C Lawn
+area B Playground
+area C Cafe
 kind u block bush
-kind o block long table
-kind c sit chair
-kind p sit picnic blanket
-climb o
+kind g sit seesaw
+kind z block corner cafe counter
+climb z
 grid Park 4 4
-A.. Au. A.. A..
-A.. Au. B.. A..
-C.. C.. B.. Bo1
-Cp2 Cp2 Bc. Bo1
-open Park 2 3 N door
-open Park 2 3 W window
-open Park 3 3 W window
-open Park 3 4 N window
+B.. Bg1 B.. A..
+B.. Bg1 A.. Au.
+C.. C.. C.. Cz2
+C.. C.. Cz2 Cz2
+open Park 3 3 N door
+open Park 3 2 N window
+open Park 4 1 W window
+open Park 4 2 S window
 person A Adam m
 person B Bea f
-person C Cora f
-silent V Viola f
-clue A is beside o
-clue B is row 2
-clue B is beside u
-clue C is on p
-solution A=1:3:3 B=1:2:1 C=1:4:2 V=1:1:4
+person C Carl m
+silent V Vlad m
+clue A is beside u
+clue B is beside g
+clue C is col 3
+clue C is on z
+extra B is col 1
+solution A=1:1:4 B=1:2:1 C=1:4:3 V=1:3:2
 ''',
   '''
 case cat-tutorial-064
-title The Little Ball of Wool in the Cafe
+title The Little Ball of Wool in the Shop
 setting city
-area A Cafe
-area B Bank
-area C Shop
-kind o block long table
-kind c sit chair
-kind y block bank teller counter
-kind d block clothes rack
-climb o y
+area A Shop
+area B Park
+area C Square
+kind s block shelf
+kind h block hedge
+kind i block bin
+climb s
 grid City 4 4
-Ac. Ao1 A.. B..
-C.. Ao1 B.. B..
-Cd3 C.. B.. By2
-Cd3 C.. B.. By2
-open City 2 3 N door
-open City 4 2 E door
-open City 1 1 N window
-open City 2 4 E window
-open City 4 3 S window
+Ci. C.. C.. B..
+As. A.. A.. B..
+A.. A.. B.. B..
+A.. B.. Bh1 Bh1
+open City 2 3 E door
 open City 2 1 W window
-open City 4 2 S window
+open City 3 2 E window
+open City 3 2 S window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Vera f
-clue A is beside d
-clue A is col 1
-clue B is row 3
-clue B is beside y
-clue C is in A
-extra C is col 2
-solution A=1:2:1 B=1:3:3 C=1:1:2 V=1:4:4
+silent V Victor m
+clue A is row 4
+clue B is in C
+clue C is on s
+solution A=1:4:2 B=1:1:3 C=1:2:1 V=1:3:4
 ''',
   '''
 case cat-tutorial-065
@@ -2014,37 +2010,31 @@ solution A=1:2:2 B=1:4:4 C=1:3:1 V=1:1:3
 ''',
   '''
 case cat-tutorial-066
-title The Little Collar Bell in the Cabin
+title The Little Collar Bell in the Bow
 setting ship
-area A Galley
-area B Cabin
-area C Hold
-kind i block kitchen worktop
-kind b sit bed
-kind k block crate
-climb i k
+area A Deck
+area B Bridge
+area C Bow
+kind y sit deckchair
+kind x block ship wheel
 grid Ship 4 4
-C.. C.. Ck. C..
-Ck. C.. C.. Ai1
-Bb2 A.. A.. Ai1
-Bb2 B.. B.. A..
-open Ship 3 2 N door
-open Ship 4 3 E door
-open Ship 4 4 E window
-open Ship 3 1 W window
+A.. Cy. C.. C..
+A.. C.. B.. B..
+A.. B.. B.. Bx.
+Ay. B.. B.. B..
+open Ship 3 2 W door
+open Ship 2 4 E window
+open Ship 3 4 E window
 open Ship 4 2 S window
-open Ship 1 2 N window
-open Ship 1 3 N window
-person A Anna f
-person B Ben m
-person C Carl m
-silent V Vince m
-clue A is on b
-clue B is row 3
-clue B is on i
-clue C is beside k
-clue C is row 1
-solution A=1:4:1 B=1:3:4 C=1:1:2 V=1:2:3
+person A Adam m
+person B Bea f
+person C Cora f
+silent V Vera f
+clue A is on y
+clue B is row 4
+clue B is beside x
+clue C is beside y
+solution A=1:1:2 B=1:4:4 C=1:3:1 V=1:2:3
 ''',
   '''
 case cat-tutorial-067
@@ -2296,60 +2286,69 @@ solution A=1:4:2 B=1:2:3 C=1:1:1 V=1:3:4
 ''',
   '''
 case cat-tutorial-075
-title The Tiny Toy Bird in the Lawn
+title The Tiny Toy Bird in the Cafe
 setting park
-area A Rose Garden
-area B Lawn
-area C Path
-kind y block rose bush
+area A Lawn
+area B Cafe
+area C Playground
 kind u block bush
-kind n sit bench
+kind p sit picnic blanket
+kind k block counter
+kind w sit swing
+climb k
 grid Park 4 4
-A.. Ay. A.. Bu.
-B.. B.. B.. B..
-C.. C.. C.. C..
-Cn. C.. Cn. C..
-person A Adam m
-person B Ben m
-person C Carl m
-silent V Viola f
-clue A is beside u
-clue B is in A
-clue C is col 1
-clue C is beside n
-solution A=1:2:4 B=1:1:3 C=1:3:1 V=1:4:2
-''',
-  '''
-case cat-tutorial-076
-title The Tiny Collar Bell in the Cafe
-setting city
-area A Cafe
-area B Street
-area C Bank
-kind t block table
-kind c sit chair
-kind m block lamp
-kind y block bank teller counter
-climb t y
-grid City 4 4
-A.. A.. A.. B..
-At. Ac. A.. Bm.
-Cy1 Cy1 B.. Bm.
-C.. C.. B.. B..
-open City 1 3 E door
-open City 4 2 E door
-open City 1 2 N window
-open City 2 1 W window
-open City 3 1 W window
-open City 4 2 S window
+B.. B.. Bk2 Bk2
+C.. Cw. C.. C..
+A.. A.. A.. A..
+A.. Ap1 Ap1 Au.
+open Park 1 1 S door
+open Park 1 1 W window
+open Park 1 3 N window
+open Park 1 4 S window
 person A Adam m
 person B Bea f
 person C Cora f
-silent V Vlad m
-clue A is on t
-clue B is beside c
-clue C is col 4
-solution A=1:2:1 B=1:1:2 C=1:4:4 V=1:3:3
+silent V Vicky f
+clue A is beside w
+clue B is on k
+clue C is on p
+clue C is beside u
+solution A=1:2:1 B=1:1:4 C=1:4:3 V=1:3:2
+''',
+  '''
+case cat-tutorial-076
+title The Tiny Collar Bell in the Street
+setting city
+area A Street
+area B Shop
+area C Cafe
+kind a sit car
+kind s block shelf
+kind t block table
+kind c sit chair
+climb s t
+grid City 4 4
+C.. B.. Bs. B..
+C.. C.. B.. B..
+Cc. A.. A.. Bs.
+Ct. A.. Aa1 Aa1
+open City 2 2 S door
+open City 2 3 S door
+open City 1 2 N window
+open City 1 3 N window
+open City 3 4 S window
+open City 2 1 W window
+open City 3 1 E window
+open City 4 1 S window
+person A Anna f
+person B Bea f
+person C Cora f
+silent V Viola f
+clue A is beside c
+clue B is on s
+clue C is on a
+clue C is col 3
+solution A=1:2:1 B=1:3:4 C=1:4:3 V=1:1:2
 ''',
   '''
 case cat-tutorial-077
@@ -2389,35 +2388,36 @@ solution A=1:4:2 B=1:2:1 C=1:3:4 V=1:1:3
 ''',
   '''
 case cat-tutorial-078
-title The Tiny Cat Treat Bag in the Bridge
+title The Tiny Cat Treat Bag in the Hold
 setting ship
-area A Bow
+area A Galley
 area B Hold
-area C Bridge
+area C Bow
+kind i block kitchen worktop
+kind l sit barrel
 kind a block anchor winch
-kind k block crate
-kind x block ship wheel
-climb k
+climb i
 grid Ship 4 4
-Aa. A.. B.. B..
-A.. A.. Bk. B..
-A.. B.. B.. C..
-Cx. Cx. C.. C..
-open Ship 3 4 N door
-open Ship 3 2 W door
-open Ship 1 3 W window
-open Ship 1 4 N window
+B.. B.. Bl. Bl.
+Ai1 A.. B.. B..
+Ai1 A.. B.. B..
+A.. Ca. C.. C..
+open Ship 2 2 N door
+open Ship 3 3 S door
+open Ship 3 1 W window
 open Ship 4 1 S window
-open Ship 4 3 S window
+open Ship 1 1 W window
+open Ship 1 3 N window
+open Ship 1 4 N window
 person A Anna f
 person B Ben m
 person C Cora f
 silent V Vlad m
-clue A is beside a
-clue B is beside x
-clue C is in B
-clue C is row 3
-solution A=1:2:1 B=1:4:3 C=1:3:2 V=1:1:4
+clue A is on l
+clue B is row 3
+clue B is beside i
+clue C is beside a
+solution A=1:1:4 B=1:3:2 C=1:4:3 V=1:2:1
 ''',
   '''
 case cat-tutorial-079
@@ -2665,64 +2665,62 @@ solution A=1:4:1 B=1:3:3 C=1:1:4 V=1:2:2
 ''',
   '''
 case cat-tutorial-087
-title The Curious Feather Toy in the Cafe
+title The Curious Feather Toy in the Path
 setting park
-area A Playground
+area A Rose Garden
 area B Path
-area C Cafe
+area C Playground
+kind y block rose bush
+kind u block bush
 kind w sit swing
-kind n sit bench
-kind k block counter
-climb k
 grid Park 4 4
-Aw. Ck1 Ck1 C..
-A.. C.. C.. C..
-B.. Bn. B.. B..
-B.. Bn. B.. B..
-open Park 2 4 S door
-open Park 1 3 N window
-open Park 2 2 S window
-open Park 2 2 W window
+C.. B.. B.. Bu.
+Cw. Bu. B.. B..
+A.. A.. A.. A..
+A.. Ay. A.. Ay.
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
 silent V Vlad m
-clue A is in A
-clue B is row 4
-clue B is beside n
-clue C is on k
+clue A is col 4
+clue B is in B
+clue C is beside y
 clue C is col 2
-solution A=1:2:1 B=1:4:3 C=1:1:2 V=1:3:4
+extra B is col 3
+solution A=1:2:4 B=1:1:3 C=1:3:2 V=1:4:1
 ''',
   '''
 case cat-tutorial-088
-title The Curious Cat Treat Bag in the Square
+title The Curious Cat Treat Bag in the Park
 setting city
-area A Bank
-area B Street
-area C Square
+area A Park
+area B Shop
+area C Bank
+kind h block hedge
+kind s block shelf
 kind y block bank teller counter
-kind m block lamp
-climb y
+climb s y
 grid City 4 4
-B.. Bm. Bm. B..
-B.. B.. B.. A..
-A.. A.. A.. A..
-Ay1 Ay1 Cm. C..
-open City 2 4 N door
-open City 3 1 W window
-open City 3 2 N window
-open City 4 1 S window
+B.. Bs. B.. B..
+A.. C.. C.. C..
+Ah1 A.. C.. C..
+Ah1 A.. Cy2 Cy2
+open City 2 3 N door
+open City 2 2 S door
+open City 1 1 S window
+open City 1 3 N window
+open City 3 3 W window
+open City 4 3 S window
+open City 4 4 E window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
-silent V Vicky f
-clue A is in B
-clue B is on y
-clue C is col 1
-clue C is beside m
-extra A is row 2
-solution A=1:2:3 B=1:4:2 C=1:1:1 V=1:3:4
+silent V Val m
+clue A is col 4
+clue A is beside y
+clue B is on s
+clue C is in A
+solution A=1:3:4 B=1:1:2 C=1:2:1 V=1:4:3
 ''',
   '''
 case cat-tutorial-089
@@ -2760,32 +2758,37 @@ solution A=1:2:1 B=1:1:3 C=1:4:2 V=1:3:4
 ''',
   '''
 case cat-tutorial-090
-title The Curious Sock in the Bow
+title The Curious Sock in the Bridge
 setting ship
-area A Deck
-area B Bridge
-area C Bow
-kind p sit rope coil
+area A Bridge
+area B Hold
+area C Galley
 kind x block ship wheel
-kind a block anchor winch
+kind k block crate
+kind i block kitchen worktop
+climb k i
 grid Ship 4 4
-Bx. Bx. B.. B..
-A.. B.. B.. B..
-A.. C.. C.. C..
-Ap. Ca. Ca. C..
-open Ship 2 2 W door
-open Ship 1 1 S window
-open Ship 1 4 N window
+C.. Ax. A.. A..
+Ci1 C.. A.. B..
+Ci1 Bk. B.. B..
+B.. B.. B.. Bk.
+open Ship 2 3 W door
+open Ship 3 3 N door
 open Ship 1 4 E window
+open Ship 4 1 S window
+open Ship 4 1 W window
+open Ship 2 1 W window
 person A Adam m
 person B Bea f
-person C Cora f
-silent V Vlad m
-clue A is in C
-clue B is beside p
-clue C is col 2
-extra A is beside a
-solution A=1:4:4 B=1:3:1 C=1:2:2 V=1:1:3
+person C Carl m
+silent V Victor m
+clue A is row 2
+clue A is in A
+clue B is beside k
+clue B is col 4
+clue C is in C
+extra C is beside i
+solution A=1:2:3 B=1:3:4 C=1:1:1 V=1:4:2
 ''',
   '''
 case cat-tutorial-091
@@ -3030,60 +3033,59 @@ solution A=1:2:1 B=1:4:3 C=1:3:4 V=1:1:2
 case cat-tutorial-099
 title The Treasured Sardine Tin in the Rose Garden
 setting park
-area A Pond
-area B Rose Garden
+area A Rose Garden
+area B Path
 area C Playground
-closed A
-kind b sit boat
 kind y block rose bush
-kind w sit swing
+kind l sit long bench
+kind s sit slide
 grid Park 4 4
-Cw. C.. C.. C..
-By. C.. C.. Cw.
-B.. B.. Ab1 A..
-B.. B.. Ab1 A..
-person A Adam m
+Cs2 C.. A.. B..
+Cs2 C.. Ay. B..
+C.. C.. B.. B..
+B.. Bl1 Bl1 Bl1
+person A Anna f
 person B Bea f
 person C Carl m
-silent V Vera f
-clue A is beside y
-clue B is in B
-clue C is beside w
-clue C is col 4
-extra B is col 2
-solution A=1:3:1 B=1:4:2 C=1:1:4 V=1:2:3
+silent V Vicky f
+clue A is col 3
+clue B is in C
+clue B is row 3
+clue C is row 1
+clue C is on s
+extra A is in B
+solution A=1:4:3 B=1:3:2 C=1:1:1 V=1:2:4
 ''',
   '''
 case cat-tutorial-100
-title The Mysterious Sock in the Street
+title The Mysterious Sock in the Square
 setting city
 area A Square
-area B Cafe
+area B Shop
 area C Street
-kind n sit bench
-kind t block table
-kind c sit chair
-kind m block lamp
-climb t
+kind e sit tree
+kind s block shelf
+kind a sit car
+climb s
 grid City 4 4
-C.. C.. B.. Bt.
-C.. Cm. C.. Bc.
-An. A.. A.. A..
-A.. An. A.. A..
-open City 1 3 W door
-open City 1 4 N window
-open City 2 4 S window
+A.. A.. Ae. Ae.
+A.. A.. A.. C..
+Bs. B.. C.. C..
+B.. Ca1 Ca1 C..
+open City 3 2 E door
+open City 3 2 N window
+open City 4 1 S window
 person A Adam m
 person B Ben m
-person C Carl m
-silent V Viola f
-clue A is on n
-clue A is row 3
-clue B is in B
-clue C is in C
-clue C is col 3
-extra B is row 1
-solution A=1:3:1 B=1:1:4 C=1:2:3 V=1:4:2
+person C Cora f
+silent V Vlad m
+clue A is beside e
+clue A is col 2
+clue B is beside a
+clue B is row 3
+clue C is in A
+extra C is col 1
+solution A=1:1:2 B=1:3:3 C=1:2:1 V=1:4:4
 ''',
   '''
 case cat-tutorial-101
@@ -3124,33 +3126,31 @@ solution A=1:4:2 B=1:2:3 C=1:1:4 V=1:3:1
 case cat-tutorial-102
 title The Peculiar Kitten in the Bridge
 setting ship
-area A Cabin
-area B Bridge
-area C Hold
-kind b sit bed
+area A Deck
+area B Bow
+area C Bridge
+kind k block crate
+kind y sit deckchair
 kind x block ship wheel
-kind l sit barrel
+climb k
 grid Ship 4 4
-C.. C.. A.. Ab1
-C.. Cl. A.. Ab1
-Cl. Bx. A.. A..
-C.. B.. B.. A..
-open Ship 1 3 W door
-open Ship 4 2 W door
-open Ship 1 3 N window
-open Ship 4 4 S window
-open Ship 4 3 S window
-open Ship 2 1 W window
+A.. B.. By. B..
+A.. A.. A.. B..
+A.. Ak. Ak. B..
+Cx. C.. A.. B..
+open Ship 4 2 E door
 open Ship 4 1 W window
-person A Anna f
-person B Bea f
+open Ship 4 2 S window
+person A Adam m
+person B Ben m
 person C Carl m
-silent V Vanda f
-clue A is on l
-clue B is row 2
-clue B is beside b
-clue C is in B
-solution A=1:3:1 B=1:2:3 C=1:4:2 V=1:1:4
+silent V Vera f
+clue A is row 2
+clue A is beside k
+clue B is in A
+clue C is on y
+extra B is col 1
+solution A=1:2:2 B=1:3:1 C=1:1:3 V=1:4:4
 ''',
   '''
 case cat-tutorial-103
@@ -3407,63 +3407,65 @@ solution A=1:1:1 B=1:3:2 C=1:2:3 V=1:4:4
 ''',
   '''
 case cat-tutorial-111
-title The Precious Mouse in the Playground
+title The Precious Mouse in the Cafe
 setting park
-area A Playground
-area B Rose Garden
-area C Path
-kind s sit slide
+area A Rose Garden
+area B Cafe
+area C Lawn
 kind y block rose bush
-kind u block bush
+kind o block long table
+kind c sit chair
+kind p sit picnic blanket
+climb o
 grid Park 4 4
-B.. By. A.. As1
-B.. C.. A.. As1
-Cu. C.. A.. A..
-C.. Cu. C.. C..
-person A Anna f
+B.. Bo1 Bo1 B..
+Cp2 A.. Bc. B..
+Cp2 A.. Ay. A..
+C.. C.. A.. Ay.
+open Park 2 4 S door
+open Park 1 1 N window
+open Park 1 3 N window
+open Park 2 3 W window
+person A Adam m
 person B Ben m
 person C Carl m
-silent V Vicky f
-clue A is beside y
-clue B is on s
-clue C is col 2
-solution A=1:1:1 B=1:2:4 C=1:3:2 V=1:4:3
+silent V Vince m
+clue A is on o
+clue B is in A
+clue B is row 2
+clue C is row 4
+extra C is in C
+solution A=1:1:3 B=1:2:2 C=1:4:1 V=1:3:4
 ''',
   '''
 case cat-tutorial-112
-title The Precious Kitten in the Square
+title The Precious Kitten in the Street
 setting city
-area A Cafe
-area B Bank
-area C Square
-kind t block table
-kind c sit chair
-kind y block bank teller counter
-kind n sit bench
-climb t y
+area A Shop
+area B Park
+area C Street
+kind s block shelf
+kind e sit tree
+kind m block lamp
+climb s
 grid City 4 4
-Cn. C.. Ac. At.
-C.. Cn. C.. A..
-B.. B.. B.. B..
-B.. By1 By1 B..
-open City 3 4 N door
-open City 3 1 N door
-open City 1 3 S window
-open City 1 4 E window
-open City 3 4 E window
-open City 4 1 S window
-open City 4 4 E window
-person A Adam m
-person B Bea f
-person C Carl m
-silent V Vanda f
-clue A is beside n
-clue B is beside y
-clue B is row 4
+B.. Be. A.. As.
+B.. B.. A.. A..
+Be. B.. Cm. C..
+B.. Cm. C.. C..
+open City 2 4 S door
+open City 1 3 N window
+open City 2 4 E window
+person A Anna f
+person B Ben m
+person C Cora f
+silent V Vicky f
+clue A is on s
+clue B is col 2
 clue C is in A
-clue C is col 3
-extra A is row 2
-solution A=1:2:1 B=1:4:4 C=1:1:3 V=1:3:2
+extra B is beside e
+extra C is col 3
+solution A=1:1:4 B=1:3:2 C=1:2:3 V=1:4:1
 ''',
   '''
 case cat-tutorial-113
@@ -3500,37 +3502,37 @@ solution A=1:1:2 B=1:4:1 C=1:2:3 V=1:3:4
 ''',
   '''
 case cat-tutorial-114
-title The Precious Ball of Wool in the Galley
+title The Precious Ball of Wool in the Hold
 setting ship
-area A Deck
-area B Galley
-area C Hold
-kind a block anchor winch
-kind i block kitchen worktop
+area A Hold
+area B Cabin
+area C Deck
 kind k block crate
-climb i k
+kind b sit bed
+kind p sit rope coil
+climb k
 grid Ship 4 4
-Aa. A.. C.. Ck.
-A.. A.. C.. C..
-B.. Bi1 C.. C..
-B.. Bi1 Ck. C..
-open Ship 1 3 W door
-open Ship 3 1 N door
+C.. A.. Ak. A..
+C.. Cp. A.. A..
+C.. B.. Bb1 Bb1
+B.. B.. B.. B..
+open Ship 1 2 W door
+open Ship 3 2 W door
+open Ship 1 2 N window
+open Ship 2 4 E window
 open Ship 3 2 N window
 open Ship 4 1 S window
-open Ship 1 4 E window
-open Ship 2 3 W window
-open Ship 3 4 E window
-person A Anna f
-person B Bea f
+open Ship 4 4 E window
+person A Adam m
+person B Ben m
 person C Cora f
-silent V Vince m
-clue A is in B
-clue B is on i
-clue B is row 4
-clue C is on k
-extra A is beside i
-solution A=1:3:1 B=1:4:2 C=1:1:4 V=1:2:3
+silent V Val m
+clue A is in A
+clue B is beside k
+clue B is row 2
+clue C is on b
+extra A is row 1
+solution A=1:1:2 B=1:2:3 C=1:3:4 V=1:4:1
 ''',
   '''
 case cat-tutorial-115
@@ -3779,51 +3781,61 @@ solution A=1:2:1 B=1:1:2 C=1:4:3 V=1:3:4
 case cat-tutorial-123
 title The Favourite Fish in the Playground
 setting park
-area A Lawn
-area B Rose Garden
-area C Playground
-kind n sit bench
+area A Playground
+area B Lawn
+area C Rose Garden
+kind s sit slide
+kind p sit picnic blanket
 kind y block rose bush
-kind w sit swing
 grid Park 4 4
-C.. By. B.. By.
+C.. Cy. Cy. B..
 C.. C.. B.. B..
-C.. Cw. B.. B..
-An. A.. A.. B..
-person A Adam m
+C.. Bp2 Bp2 As1
+C.. A.. A.. As1
+person A Anna f
 person B Bea f
 person C Carl m
-silent V Vera f
-clue A is in C
-clue B is col 4
-clue C is beside w
-clue C is col 1
-extra A is col 2
-solution A=1:2:2 B=1:4:4 C=1:3:1 V=1:1:3
+silent V Viola f
+clue A is row 1
+clue B is on s
+clue C is on p
+clue C is col 3
+solution A=1:1:1 B=1:4:4 C=1:3:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-124
-title The Treasured Ball of Wool in the Park
+title The Treasured Ball of Wool in the Shop
 setting city
-area A Park
-area B Street
+area A Bank
+area B Shop
 area C Square
-kind e sit tree
-kind a sit car
+kind y block bank teller counter
+kind t block table
+kind c sit chair
+kind s block shelf
 kind h block hedge
+climb y t s
 grid City 4 4
-B.. B.. Ba1 Ba1
-C.. B.. B.. B..
-Ch2 C.. C.. C..
-Ch2 C.. A.. Ae.
-person A Adam m
-person B Bea f
-person C Carl m
-silent V Victor m
-clue A is on a
-clue B is beside e
-clue C is row 3
-solution A=1:1:4 B=1:4:3 C=1:3:2 V=1:2:1
+Ac. Ay1 Ay1 A..
+At. A.. A.. A..
+C.. C.. Ch2 B..
+C.. C.. Ch2 Bs.
+open City 3 4 N door
+open City 2 2 S door
+open City 1 1 N window
+open City 1 4 N window
+open City 2 1 W window
+open City 3 4 W window
+open City 4 4 E window
+person A Anna f
+person B Ben m
+person C Cora f
+silent V Vlad m
+clue A is on c
+clue B is beside s
+clue C is in C
+extra C is beside h
+solution A=1:1:1 B=1:3:4 C=1:4:2 V=1:2:3
 ''',
   '''
 case cat-tutorial-125
@@ -3860,38 +3872,33 @@ solution A=1:4:2 B=1:3:4 C=1:2:1 V=1:1:3
 ''',
   '''
 case cat-tutorial-126
-title The Treasured Collar Bell in the Bow
+title The Treasured Collar Bell in the Galley
 setting ship
-area A Bow
-area B Cabin
-area C Galley
-kind a block anchor winch
-kind b sit bed
+area A Deck
+area B Galley
+area C Bow
+kind l sit barrel
 kind i block kitchen worktop
+kind p sit rope coil
 climb i
 grid Ship 4 4
-Aa. C.. Ci2 Ci2
-A.. C.. C.. C..
-B.. Bb1 Bb1 B..
-B.. B.. B.. B..
-open Ship 3 4 N door
-open Ship 2 2 W door
-open Ship 3 1 N window
-open Ship 4 1 W window
+C.. C.. Al. A..
+C.. C.. A.. A..
+Cp. C.. B.. Bi1
+C.. Cp. B.. Bi1
+open Ship 3 3 N door
 open Ship 4 3 S window
-open Ship 1 2 N window
-open Ship 1 2 W window
-person A Adam m
-person B Bea f
-person C Cora f
-silent V Viola f
-clue A is in C
-clue B is beside b
-clue B is col 4
-clue C is beside i
-clue C is row 1
-extra A is col 3
-solution A=1:2:3 B=1:3:4 C=1:1:2 V=1:4:1
+open Ship 4 4 S window
+person A Anna f
+person B Ben m
+person C Carl m
+silent V Victor m
+clue A is row 3
+clue A is on i
+clue B is beside p
+clue C is beside l
+extra B is col 1
+solution A=1:3:4 B=1:4:1 C=1:2:3 V=1:1:2
 ''',
   '''
 case cat-tutorial-127
@@ -4144,60 +4151,69 @@ solution A=1:3:1 B=1:4:2 C=1:2:3 V=1:1:4
 ''',
   '''
 case cat-tutorial-135
-title The Favourite Toy Bird in the Lawn
+title The Favourite Toy Bird in the Rose Garden
 setting park
-area A Path
-area B Playground
-area C Lawn
-kind u block bush
-kind s sit slide
-kind h block hedge
+area A Playground
+area B Rose Garden
+area C Cafe
+kind w sit swing
+kind y block rose bush
+kind o block long table
+kind c sit chair
+climb o
 grid Park 4 4
-Au. A.. B.. B..
-A.. Au. B.. B..
-A.. Bs1 Bs1 B..
-C.. C.. Ch2 Ch2
-person A Adam m
-person B Ben m
-person C Cora f
-silent V Vanda f
-clue A is beside s
-clue A is col 3
-clue B is beside u
-clue C is in C
-solution A=1:2:3 B=1:1:2 C=1:4:1 V=1:3:4
+By. C.. C.. C..
+B.. C.. Co1 Co1
+A.. Aw. Aw. Cc.
+A.. A.. A.. A..
+open Park 2 2 W door
+open Park 1 2 W window
+open Park 2 2 S window
+open Park 2 4 E window
+person A Anna f
+person B Bea f
+person C Carl m
+silent V Victor m
+clue A is col 4
+clue A is in A
+clue B is col 1
+clue C is on o
+solution A=1:4:4 B=1:3:1 C=1:2:3 V=1:1:2
 ''',
   '''
 case cat-tutorial-136
-title The Favourite Collar Bell in the Square
+title The Favourite Collar Bell in the Shop
 setting city
-area A Square
-area B Cafe
-area C Park
-kind i block bin
+area A Cafe
+area B Shop
+area C Bank
 kind o block long table
 kind c sit chair
-kind h block hedge
-climb o
+kind s block shelf
+kind y block bank teller counter
+climb o s y
 grid City 4 4
-C.. C.. C.. Bo1
-Ch2 C.. B.. Bo1
-Ch2 B.. B.. Bc.
-C.. Ai. A.. A..
-open City 2 3 N door
-open City 1 4 N window
-open City 2 4 E window
-open City 3 4 E window
-person A Adam m
+B.. A.. Ac. Ao1
+Bs. A.. A.. Ao1
+B.. A.. C.. C..
+B.. B.. Cy2 Cy2
+open City 3 2 S door
+open City 3 3 N door
+open City 1 3 N window
+open City 1 4 E window
+open City 1 1 N window
+open City 4 1 S window
+open City 4 4 E window
+person A Anna f
 person B Bea f
 person C Carl m
-silent V Vicky f
-clue A is beside h
-clue B is col 3
-clue B is beside o
-clue C is in A
-extra A is col 1
-solution A=1:1:1 B=1:2:3 C=1:4:4 V=1:3:2
+silent V Val m
+clue A is on s
+clue B is col 4
+clue B is beside y
+clue C is beside c
+extra C is row 1
+solution A=1:2:1 B=1:3:4 C=1:1:2 V=1:4:3
 ''',
   '''
 case cat-tutorial-137
@@ -4233,38 +4249,36 @@ solution A=1:1:2 B=1:3:1 C=1:4:4 V=1:2:3
 ''',
   '''
 case cat-tutorial-138
-title The Favourite Cat Treat Bag in the Hold
+title The Favourite Cat Treat Bag in the Galley
 setting ship
-area A Bow
-area B Bridge
-area C Hold
-kind p sit rope coil
-kind x block ship wheel
-kind l sit barrel
+area A Cabin
+area B Deck
+area C Galley
+kind b sit bed
+kind k block crate
+kind i block kitchen worktop
+climb k i
 grid Ship 4 4
-C.. C.. Ap. A..
-Cl. C.. A.. Bx.
-C.. B.. Bx. B..
-C.. B.. B.. B..
-open Ship 3 2 W door
-open Ship 2 2 E door
-open Ship 2 4 E window
-open Ship 2 4 W window
-open Ship 4 4 S window
-open Ship 1 2 N window
-open Ship 2 1 W window
-open Ship 3 1 W window
-person A Adam m
-person B Bea f
+Bk. B.. B.. B..
+C.. C.. C.. B..
+Ci2 Ab1 Ab1 A..
+Ci2 A.. A.. A..
+open Ship 2 3 E door
+open Ship 3 4 N door
+open Ship 3 4 E window
+open Ship 4 4 E window
+open Ship 2 2 N window
+open Ship 4 1 S window
+person A Anna f
+person B Ben m
 person C Carl m
-silent V Vanda f
-clue A is in A
-clue B is beside x
-clue B is col 4
-clue C is row 1
-clue C is beside l
-extra A is beside p
-solution A=1:2:3 B=1:3:4 C=1:1:1 V=1:4:2
+silent V Vince m
+clue A is on k
+clue B is beside b
+clue B is col 3
+clue C is in B
+extra C is col 4
+solution A=1:1:1 B=1:4:3 C=1:2:4 V=1:3:2
 ''',
   '''
 case cat-tutorial-139
@@ -4523,62 +4537,69 @@ solution A=1:3:4 B=1:1:3 C=1:2:1 V=1:4:2
 ''',
   '''
 case cat-tutorial-147
-title The Beloved Feather Toy in the Path
+title The Beloved Feather Toy in the Cafe
 setting park
-area A Pond
-area B Lawn
-area C Path
-closed A
-kind d sit raft
-kind e sit tree
-kind h block hedge
+area A Cafe
+area B Playground
+area C Rose Garden
+kind t block table
+kind c sit chair
+kind s sit slide
+kind y block rose bush
+climb t
 grid Park 4 4
-A.. B.. B.. Be.
-A.. C.. C.. B..
-Ad1 C.. C.. Ch2
-Ad1 A.. C.. Ch2
-person A Anna f
-person B Ben m
+Cy. C.. C.. B..
+C.. Cy. B.. B..
+B.. B.. B.. A..
+Bs1 Bs1 At. Ac.
+open Park 3 4 W door
+open Park 3 4 N window
+open Park 4 3 W window
+person A Adam m
+person B Bea f
 person C Cora f
-silent V Val m
-clue A is beside e
-clue B is in A
-clue C is beside h
-clue C is row 3
-solution A=1:2:4 B=1:4:1 C=1:3:3 V=1:1:2
+silent V Vera f
+clue A is col 3
+clue A is in A
+clue B is beside c
+clue C is row 1
+extra C is in C
+solution A=1:4:3 B=1:3:4 C=1:1:2 V=1:2:1
 ''',
   '''
 case cat-tutorial-148
-title The Beloved Cat Treat Bag in the Bank
+title The Beloved Cat Treat Bag in the Cafe
 setting city
-area A Bank
-area B Shop
-area C Square
-kind y block bank teller counter
+area A Park
+area B Cafe
+area C Shop
+kind e sit tree
+kind t block table
+kind c sit chair
 kind d block clothes rack
-kind n sit bench
-climb y
+climb t
 grid City 4 4
-Cn. C.. A.. Ay1
-A.. A.. A.. Ay1
-B.. B.. B.. Bd2
-B.. B.. B.. Bd2
-open City 3 3 N door
-open City 1 3 W door
+A.. A.. Bt. Bc.
+C.. Ae. B.. B..
+C.. Cd1 Cd1 B..
+C.. C.. C.. B..
+open City 4 3 E door
+open City 2 1 N door
+open City 1 3 N window
 open City 1 4 E window
-open City 2 2 N window
-open City 4 1 S window
-open City 4 4 E window
-person A Adam m
+open City 2 4 E window
+open City 2 1 E window
+open City 3 1 W window
+open City 4 2 S window
+person A Anna f
 person B Ben m
 person C Cora f
-silent V Vanda f
-clue A is in C
-clue A is col 1
-clue B is beside d
-clue B is row 3
-clue C is on y
-solution A=1:1:1 B=1:3:3 C=1:2:4 V=1:4:2
+silent V Vicky f
+clue A is in B
+clue B is col 2
+clue C is on c
+extra A is beside t
+solution A=1:2:3 B=1:4:2 C=1:1:4 V=1:3:1
 ''',
   '''
 case cat-tutorial-149
@@ -4618,30 +4639,31 @@ solution A=1:2:2 B=1:4:3 C=1:1:4 V=1:3:1
 case cat-tutorial-150
 title The Beloved Sock in the Bow
 setting ship
-area A Deck
+area A Bow
 area B Bridge
-area C Bow
-kind n sit long bench
+area C Deck
+kind l sit barrel
 kind x block ship wheel
 kind a block anchor winch
 grid Ship 4 4
-Bx. B.. An1 A..
-B.. B.. An1 A..
-C.. A.. An1 A..
-Ca. C.. C.. A..
-open Ship 2 2 S door
-open Ship 1 1 N window
-open Ship 2 1 S window
+C.. Ca. C.. C..
+C.. C.. B.. Ca.
+A.. B.. Bx. B..
+A.. Al. B.. B..
+open Ship 2 3 N door
+open Ship 3 2 N window
+open Ship 3 2 W window
+open Ship 3 4 N window
 person A Adam m
 person B Ben m
-person C Carl m
-silent V Vicky f
-clue A is on n
-clue A is row 2
-clue B is col 2
-clue B is beside a
-clue C is in C
-solution A=1:2:3 B=1:4:2 C=1:3:1 V=1:1:4
+person C Cora f
+silent V Vince m
+clue A is beside l
+clue B is col 4
+clue C is beside a
+clue C is col 3
+extra B is in B
+solution A=1:4:1 B=1:3:4 C=1:1:3 V=1:2:2
 ''',
   '''
 case book-cat-02-11
@@ -4886,68 +4908,61 @@ solution A=1:4:2 B=1:1:1 C=1:2:4 V=1:3:3
 ''',
   '''
 case cat-tutorial-159
-title The Special Sardine Tin in the Cafe
+title The Lost Sardine Tin in the Rose Garden
 setting park
-area A Playground
-area B Cafe
-area C Lawn
-kind g sit seesaw
-kind t block table
-kind c sit chair
-kind h block hedge
-climb t
+area A Path
+area B Rose Garden
+area C Playground
+kind u block bush
+kind y block rose bush
+kind w sit swing
 grid Park 4 4
-A.. Ag1 B.. Bt.
-A.. Ag1 C.. Bc.
-A.. A.. Ch2 C..
-A.. A.. Ch2 C..
-open Park 1 3 S door
-open Park 1 3 N window
-open Park 2 4 S window
+A.. Au. A.. B..
+C.. A.. Au. By.
+C.. C.. B.. B..
+C.. Cw. B.. By.
 person A Adam m
 person B Ben m
 person C Cora f
 silent V Vlad m
-clue A is beside g
-clue A is row 1
-clue B is col 3
-clue C is in A
-clue C is row 4
-solution A=1:1:1 B=1:2:3 C=1:4:2 V=1:3:4
+clue A is in A
+clue A is col 1
+clue B is col 4
+clue C is in B
+extra C is col 3
+solution A=1:1:1 B=1:3:4 C=1:4:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-160
-title The Special Sock in the Street
+title The Special Sock in the Park
 setting city
-area A Bank
-area B Shop
-area C Street
-kind y block bank teller counter
-kind s block shelf
-kind m block lamp
-climb y s
+area A Park
+area B Street
+area C Cafe
+kind h block hedge
+kind a sit car
+kind o block long table
+kind c sit chair
+climb o
 grid City 4 4
-Bs. Bs. C.. Cm.
-B.. B.. B.. C..
-B.. A.. A.. A..
-B.. Ay1 Ay1 A..
-open City 2 3 N door
-open City 3 4 N door
-open City 3 4 E window
-open City 4 3 S window
-open City 1 1 W window
-open City 1 2 N window
-open City 1 2 E window
-person A Adam m
-person B Bea f
-person C Carl m
-silent V Vlad m
-clue A is on y
-clue B is beside m
-clue B is col 3
-clue C is beside s
-extra C is row 2
-solution A=1:4:2 B=1:1:3 C=1:2:1 V=1:3:4
+Ba2 B.. B.. Ah1
+Ba2 B.. B.. Ah1
+C.. C.. Co3 A..
+C.. Cc. Co3 A..
+open City 3 2 N door
+open City 3 3 N window
+open City 4 1 S window
+open City 4 1 W window
+person A Anna f
+person B Ben m
+person C Cora f
+silent V Vicky f
+clue A is beside c
+clue B is beside h
+clue C is on a
+clue C is row 2
+extra A is row 4
+solution A=1:4:3 B=1:3:4 C=1:2:1 V=1:1:2
 ''',
   '''
 case cat-tutorial-161
@@ -4987,35 +5002,36 @@ solution A=1:1:4 B=1:4:1 C=1:3:2 V=1:2:3
 case cat-tutorial-162
 title The Wonderful Kitten in the Bridge
 setting ship
-area A Deck
-area B Galley
-area C Bridge
-kind k block crate
-kind i block kitchen worktop
+area A Bridge
+area B Hold
+area C Galley
 kind x block ship wheel
-climb k i
+kind l sit barrel
+kind i block kitchen worktop
+climb i
 grid Ship 4 4
-C.. C.. Ak. Ak.
-Bi1 C.. A.. A..
-Bi1 Cx. A.. A..
-B.. B.. B.. B..
-open Ship 2 2 E door
-open Ship 4 3 N door
-open Ship 4 1 S window
+Ci1 C.. C.. A..
+Ci1 C.. A.. Ax.
+C.. C.. A.. B..
+C.. B.. B.. Bl.
+open Ship 3 3 W door
+open Ship 4 2 N door
+open Ship 1 4 N window
 open Ship 4 2 S window
-open Ship 4 3 S window
-open Ship 1 1 N window
-open Ship 3 2 E window
-person A Anna f
+open Ship 4 4 S window
+open Ship 1 3 N window
+open Ship 3 1 W window
+person A Adam m
 person B Ben m
 person C Cora f
-silent V Vanda f
-clue A is on i
-clue B is beside k
-clue C is on k
-clue C is col 4
-extra B is col 3
-solution A=1:3:1 B=1:2:3 C=1:1:4 V=1:4:2
+silent V Vlad m
+clue A is in A
+clue A is row 3
+clue B is beside i
+clue B is row 1
+clue C is in B
+extra C is col 4
+solution A=1:3:3 B=1:1:2 C=1:4:4 V=1:2:1
 ''',
   '''
 case cat-tutorial-163
@@ -5275,61 +5291,60 @@ case cat-tutorial-171
 title The Lucky Mouse in the Lawn
 setting park
 area A Lawn
-area B Path
-area C Pond
-closed C
-kind p sit picnic blanket
-kind l sit long bench
-kind v block duck
-grid Park 4 4
-B.. A.. Ap1 Ap1
-Bl2 B.. B.. A..
-Bl2 B.. C.. C..
-Bl2 B.. C.. Cv.
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Viola f
-clue A is beside l
-clue A is row 3
-clue B is in A
-clue C is beside p
-extra B is on p
-solution A=1:3:2 B=1:1:3 C=1:2:4 V=1:4:1
-''',
-  '''
-case cat-tutorial-172
-title The Lucky Kitten in the Park
-setting city
-area A Park
 area B Cafe
-area C Shop
-kind h block hedge
-kind t block table
+area C Rose Garden
+kind e sit tree
+kind o block long table
 kind c sit chair
-kind d block clothes rack
-climb t
-grid City 4 4
-C.. C.. Cd2 Cd2
-A.. Ah1 C.. C..
-A.. Ah1 A.. C..
-Bt. Bc. B.. C..
-open City 4 3 E door
-open City 1 1 S door
-open City 4 1 N window
-open City 4 1 W window
-open City 1 1 N window
-open City 1 4 E window
-open City 2 3 S window
+kind y block rose bush
+climb o
+grid Park 4 4
+Cy. Cy. C.. Bo1
+C.. A.. Bc. Bo1
+C.. A.. B.. B..
+C.. A.. Ae. A..
+open Park 3 4 S door
+open Park 1 4 N window
+open Park 1 4 E window
+open Park 3 3 S window
 person A Adam m
 person B Bea f
 person C Carl m
-silent V Val m
-clue A is in A
-clue B is on c
-clue C is row 1
-extra A is row 3
-solution A=1:3:3 B=1:4:2 C=1:1:1 V=1:2:4
+silent V Vince m
+clue A is row 1
+clue A is in B
+clue B is beside e
+clue C is beside y
+solution A=1:1:4 B=1:4:2 C=1:2:1 V=1:3:3
+''',
+  '''
+case cat-tutorial-172
+title The Lucky Kitten in the Square
+setting city
+area A Cafe
+area B Park
+area C Square
+kind k block counter
+kind e sit tree
+kind i block bin
+climb k
+grid City 4 4
+C.. C.. B.. Be.
+C.. Ci. B.. B..
+A.. A.. B.. B..
+Ak1 Ak1 B.. Be.
+open City 3 1 N door
+open City 3 2 N window
+open City 4 1 S window
+person A Adam m
+person B Bea f
+person C Cora f
+silent V Vince m
+clue A is row 1
+clue A is beside i
+clue B is beside k
+clue C is on e
+solution A=1:1:2 B=1:3:1 C=1:4:4 V=1:2:3
 ''',
   '''
 case cat-tutorial-173
@@ -5365,36 +5380,36 @@ solution A=1:3:1 B=1:4:3 C=1:1:4 V=1:2:2
 ''',
   '''
 case cat-tutorial-174
-title The Enchanted Ball of Wool in the Hold
+title The Lucky Ball of Wool in the Bow
 setting ship
 area A Bow
-area B Hold
+area B Cabin
 area C Bridge
-kind p sit rope coil
-kind k block crate
+kind a block anchor winch
+kind b sit bed
+kind c sit chair
 kind x block ship wheel
-climb k
 grid Ship 4 4
-A.. A.. A.. Ap.
-B.. A.. A.. A..
-Bk. B.. Cx. Cx.
-B.. C.. C.. C..
-open Ship 4 2 N door
-open Ship 2 1 E door
-open Ship 3 1 W window
-open Ship 3 2 N window
-open Ship 4 2 S window
-open Ship 4 4 S window
-person A Adam m
+B.. B.. Bb1 Bb1
+Bc. B.. B.. Cx.
+Aa. A.. B.. C..
+A.. Aa. A.. C..
+open Ship 3 4 W door
+open Ship 3 3 S door
+open Ship 1 2 N window
+open Ship 1 4 E window
+open Ship 2 2 S window
+open Ship 2 4 E window
+open Ship 4 4 W window
+person A Anna f
 person B Bea f
-person C Carl m
-silent V Vera f
-clue A is beside k
-clue A is row 4
-clue B is on p
-clue C is in B
-extra C is row 3
-solution A=1:4:1 B=1:1:4 C=1:3:2 V=1:2:3
+person C Cora f
+silent V Victor m
+clue A is in A
+clue B is row 4
+clue B is in C
+clue C is beside b
+solution A=1:3:2 B=1:4:4 C=1:2:3 V=1:1:1
 ''',
   '''
 case cat-tutorial-175
@@ -5643,34 +5658,30 @@ solution A=1:1:2 B=1:2:4 C=1:4:3 V=1:3:1
 ''',
   '''
 case cat-tutorial-183
-title The Enchanted Fish in the Rose Garden
+title The Enchanted Fish in the Path
 setting park
-area A Lawn
-area B Rose Garden
-area C Cafe
-kind p sit picnic blanket
+area A Rose Garden
+area B Pond
+area C Path
+closed B
 kind y block rose bush
-kind t block table
-kind c sit chair
-climb t
+kind x sit rock
+kind n sit bench
 grid Park 4 4
-Ap1 Ap1 A.. A..
-B.. A.. Cc. Ct.
-B.. C.. C.. C..
-By. C.. C.. C..
-open Park 3 2 N door
-open Park 2 3 W window
-open Park 3 4 E window
-open Park 4 3 S window
-person A Adam m
+A.. A.. A.. Ay.
+B.. A.. Ay. A..
+Bx. C.. Cn. C..
+Bx. B.. B.. C..
+person A Anna f
 person B Bea f
-person C Carl m
-silent V Vlad m
-clue A is in B
-clue A is row 2
-clue B is beside c
-clue C is on p
-solution A=1:2:1 B=1:3:3 C=1:1:2 V=1:4:4
+person C Cora f
+silent V Vanda f
+clue A is on n
+clue B is beside y
+clue C is in C
+extra B is row 2
+extra C is col 4
+solution A=1:3:3 B=1:2:2 C=1:4:4 V=1:1:1
 ''',
   '''
 case book-cat-02-12
@@ -5735,33 +5746,35 @@ solution A=1:1:2 B=1:4:1 C=1:3:3 V=1:2:4
 ''',
   '''
 case cat-tutorial-186
-title The Unlucky Collar Bell in the Bow
+title The Unlucky Collar Bell in the Deck
 setting ship
-area A Bow
+area A Deck
 area B Bridge
-area C Deck
-kind l sit barrel
+area C Hold
+kind a block anchor winch
 kind x block ship wheel
 kind k block crate
 climb k
 grid Ship 4 4
-B.. Al. A.. B..
-B.. B.. Bx. Bx.
-Ck. C.. C.. B..
-C.. Ck. C.. C..
-open Ship 3 4 S door
-open Ship 1 1 W window
-open Ship 2 1 W window
-open Ship 2 3 S window
+A.. A.. C.. Ck.
+A.. Aa. C.. C..
+A.. B.. Bx. C..
+A.. B.. B.. C..
+open Ship 1 3 W door
+open Ship 3 2 W door
+open Ship 4 2 S window
+open Ship 4 3 S window
+open Ship 1 4 N window
+open Ship 2 3 W window
+open Ship 4 4 S window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Val m
-clue A is row 2
-clue B is beside k
-clue C is on l
-extra B is row 4
-solution A=1:2:1 B=1:4:3 C=1:1:2 V=1:3:4
+silent V Vince m
+clue A is beside a
+clue B is on k
+clue C is row 3
+solution A=1:2:1 B=1:1:4 C=1:3:2 V=1:4:3
 ''',
   '''
 case cat-tutorial-187
@@ -6016,68 +6029,69 @@ solution A=1:4:2 B=1:2:3 C=1:1:1 V=1:3:4
 ''',
   '''
 case cat-tutorial-195
-title The Enchanted Toy Bird in the Lawn
+title The Enchanted Toy Bird in the Cafe
 setting park
-area A Path
+area A Rose Garden
 area B Cafe
-area C Lawn
-kind u block bush
-kind k block counter
+area C Playground
+kind y block rose bush
+kind t block table
+kind c sit chair
+kind w sit swing
 kind h block hedge
-climb k
+climb t
 grid Park 4 4
-Ch2 Ch2 C.. C..
-C.. C.. Bk1 Bk1
-B.. B.. B.. Au.
-B.. B.. B.. A..
-open Park 4 3 E door
-open Park 2 4 E window
-open Park 3 3 E window
-open Park 4 2 S window
+Ch1 B.. Bc. Bt.
+Ch1 C.. Cw. Ay.
+C.. C.. A.. A..
+C.. C.. A.. A..
+open Park 1 2 S door
+open Park 1 2 W window
+open Park 1 4 S window
 person A Adam m
 person B Bea f
-person C Carl m
-silent V Viola f
-clue A is beside k
-clue B is in C
-clue C is beside h
-clue C is col 1
-extra B is row 1
-solution A=1:3:3 B=1:1:4 C=1:2:1 V=1:4:2
+person C Cora f
+silent V Vince m
+clue A is col 1
+clue A is beside h
+clue B is beside t
+clue C is col 4
+extra C is in A
+solution A=1:3:1 B=1:1:3 C=1:4:4 V=1:2:2
 ''',
   '''
 case cat-tutorial-196
-title The Enchanted Collar Bell in the Square
+title The Enchanted Collar Bell in the Shop
 setting city
-area A Cafe
+area A Bank
 area B Shop
-area C Square
+area C Cafe
+kind y block bank teller counter
+kind s block shelf
 kind t block table
 kind c sit chair
-kind d block clothes rack
-kind e sit tree
-climb t
+climb y s t
 grid City 4 4
-A.. At. At. A..
-A.. Ac. Ac. A..
-B.. B.. Bd1 Bd1
-C.. Ce. C.. B..
-open City 3 1 N door
-open City 3 1 S door
+A.. Ay1 Ay1 A..
+C.. C.. Ct. A..
+C.. C.. Cc. A..
+Bs. B.. A.. A..
+open City 2 1 N door
+open City 4 2 E door
+open City 1 1 N window
 open City 1 1 W window
+open City 4 4 S window
+open City 4 1 W window
 open City 2 1 W window
-open City 3 2 S window
-open City 3 4 E window
-person A Adam m
+person A Anna f
 person B Ben m
 person C Cora f
-silent V Victor m
-clue A is row 3
-clue B is beside c
-clue C is on c
-clue C is col 3
-extra B is col 2
-solution A=1:3:1 B=1:1:2 C=1:2:3 V=1:4:4
+silent V Vera f
+clue A is beside s
+clue B is on c
+clue C is beside y
+clue C is col 4
+solution A=1:4:2 B=1:3:3 C=1:1:4 V=1:2:1
 ''',
   '''
 case cat-tutorial-197
@@ -6119,36 +6133,31 @@ solution A=1:2:1 B=1:1:2 C=1:4:3 V=1:3:4
 case cat-tutorial-198
 title The Enchanted Cat Treat Bag in the Galley
 setting ship
-area A Galley
-area B Bridge
+area A Bow
+area B Galley
 area C Deck
+kind a block anchor winch
 kind i block kitchen worktop
-kind x block ship wheel
-kind y sit deckchair
+kind q sit lifeboat
 climb i
 grid Ship 4 4
-C.. C.. B.. Bx.
-Cy. C.. B.. B..
-A.. C.. C.. B..
-A.. Ai1 Ai1 A..
-open Ship 2 3 S door
-open Ship 3 1 E door
-open Ship 4 1 S window
-open Ship 4 2 N window
-open Ship 4 4 S window
+B.. Bi1 Bi1 C..
+B.. B.. C.. Cq2
+B.. Aa. A.. Cq2
+A.. A.. A.. C..
+open Ship 2 2 E door
+open Ship 1 1 N window
 open Ship 1 3 N window
-open Ship 1 4 E window
-open Ship 2 4 E window
+open Ship 1 3 S window
 person A Adam m
-person B Bea f
-person C Cora f
+person B Ben m
+person C Carl m
 silent V Viola f
-clue A is on i
-clue B is col 2
-clue B is beside y
-clue C is in B
-extra C is col 4
-solution A=1:4:3 B=1:2:2 C=1:3:4 V=1:1:1
+clue A is on q
+clue B is beside i
+clue C is col 3
+clue C is beside a
+solution A=1:2:4 B=1:1:1 C=1:3:3 V=1:4:2
 ''',
   '''
 case cat-tutorial-199
@@ -6337,35 +6346,34 @@ title The Peculiar Ball of Wool in the Street
 setting city
 area A Street
 area B Shop
-area C Square
-area D Park
-kind m block lamp
-kind s block shelf
+area C Park
+area D Square
+kind a sit car
+kind d block clothes rack
 kind e sit tree
-kind w block flower bed
-climb s
+kind l sit long bench
 grid City 5 5
-C.. Ce. C.. B.. B..
-C.. Ce. C.. Bs. B..
-A.. A.. A.. Am. A..
-Dw1 Dw1 D.. D.. D..
-Dw1 D.. D.. D.. D..
+C.. C.. C.. Bd2 B..
+C.. Ce. Ce. Bd2 B..
+Aa1 Aa1 A.. A.. A..
+Dl3 Dl3 Dl3 D.. D..
+D.. D.. D.. D.. D..
 open City 2 5 S door
+open City 1 4 N window
 open City 1 5 E window
-open City 2 4 W window
-person A Adam m
+person A Anna f
 person B Bea f
 person C Cora f
 person D Dan m
-silent V Vanda f
-clue A is in D
-clue A is col 2
-clue B is beside e
-clue B is col 3
-clue C is in A
-clue D is col 5
-clue D is corner
-solution A=1:5:2 B=1:2:3 C=1:3:1 D=1:1:5 V=1:4:4
+silent V Vlad m
+clue A is in C
+clue B is on a
+clue C is corner
+clue D is col 1
+clue D is beside e
+extra A is col 3
+extra C is in D
+solution A=1:1:3 B=1:3:2 C=1:5:5 D=1:2:1 V=1:4:4
 ''',
   '''
 case cat-easy-005
@@ -6410,45 +6418,42 @@ solution A=1:3:4 B=1:4:5 C=1:5:1 D=1:2:2 V=1:1:3
 ''',
   '''
 case cat-easy-006
-title The Peculiar Collar Bell in the Deck
+title The Peculiar Collar Bell in the Galley
 setting ship
 area A Deck
-area B Galley
-area C Hold
-area D Cabin
+area B Hold
+area C Bow
+area D Galley
 kind a block anchor winch
-kind e block corner counter
 kind k block crate
-kind b sit bed
-climb e k
+kind h sit corner bench
+kind i block kitchen worktop
+climb k i
 grid Ship 5 5
-D.. Db2 C.. C.. C..
-D.. Db2 Ck. C.. C..
-A.. A.. Aa. A.. A..
-B.. B.. B.. B.. Be1
-B.. B.. B.. Be1 Be1
+Bk. B.. B.. Di2 Di2
+B.. B.. B.. D.. D..
+A.. A.. Aa. Aa. A..
+C.. C.. C.. Ch1 Ch1
+C.. C.. C.. Ch1 C..
 open Ship 2 1 S door
-open Ship 2 4 S door
-open Ship 4 4 N door
-open Ship 4 1 N window
-open Ship 4 5 N window
-open Ship 5 4 S window
-open Ship 1 5 E window
-open Ship 2 3 S window
+open Ship 2 5 S door
 open Ship 1 1 N window
-open Ship 2 1 W window
+open Ship 1 2 N window
+open Ship 1 4 N window
+open Ship 1 5 E window
 person A Adam m
 person B Ben m
 person C Carl m
 person D Dana f
-silent V Vlad m
-clue A is row 3
-clue B is on e
-clue B is row 4
-clue C is beside k
-clue C is col 4
-clue D is on b
-solution A=1:3:1 B=1:4:5 C=1:2:4 D=1:1:2 V=1:5:3
+silent V Victor m
+clue A is corner
+clue B is beside k
+clue B is row 1
+clue C is in B
+clue D is beside a
+extra A is col 1
+extra C is col 3
+solution A=1:5:1 B=1:1:2 C=1:2:3 D=1:3:5 V=1:4:4
 ''',
   '''
 case book-cat-01-06
@@ -6794,43 +6799,42 @@ solution A=1:4:3 B=1:3:1 C=1:5:4 D=1:6:5 E=1:2:6 V=1:1:2
 ''',
   '''
 case cat-easy-016
-title The Precious Collar Bell in the Cafe
+title The Precious Collar Bell in the Shop
 setting city
 area A Street
-area B Shop
-area C Cafe
-area D Square
+area B Cafe
+area C Square
+area D Shop
 kind m block lamp
-kind d block clothes rack
-kind t block table
+kind o block long table
 kind c sit chair
-climb t
+kind e sit tree
+kind s block shelf
+climb o s
 grid City 5 5
-D.. Dm. Dm. C.. Cc.
-D.. D.. D.. C.. Ct.
-Am. Am. A.. A.. A..
-Bd1 Bd1 B.. B.. B..
+C.. Ce. C.. D.. Ds.
+C.. Ce. C.. D.. D..
+A.. A.. Am. A.. A..
 B.. B.. B.. B.. B..
-open City 2 4 S door
-open City 4 5 N door
-open City 4 1 N window
-open City 5 1 S window
-open City 5 5 E window
-open City 1 4 W window
-open City 2 5 S window
-person A Anna f
+B.. B.. Bo1 Bo1 Bc.
+open City 2 5 S door
+open City 4 4 N door
+open City 4 1 W window
+open City 4 3 N window
+open City 5 2 S window
+open City 1 5 N window
+open City 2 4 W window
+person A Adam m
 person B Ben m
-person C Carl m
-person D Dana f
+person C Cora f
+person D Dan m
 silent V Vera f
-clue A is in D
-clue B is row 4
-clue C is beside m
-clue D is beside t
-clue D is col 4
-extra A is col 1
-extra C is col 3
-solution A=1:1:1 B=1:4:5 C=1:3:3 D=1:2:4 V=1:5:2
+clue A is on e
+clue B is on o
+clue B is beside c
+clue C is row 3
+clue D is beside s
+solution A=1:1:2 B=1:5:4 C=1:3:1 D=1:2:5 V=1:4:3
 ''',
   '''
 case cat-easy-017
@@ -6876,42 +6880,45 @@ solution A=1:4:4 B=1:3:5 C=1:2:3 D=1:1:1 V=1:5:2
 ''',
   '''
 case cat-easy-018
-title The Precious Cat Treat Bag in the Deck
+title The Precious Cat Treat Bag in the Hold
 setting ship
 area A Deck
-area B Bow
+area B Hold
 area C Galley
-area D Cabin
-kind a block anchor winch
-kind y sit deckchair
+area D Bridge
+kind l sit barrel
 kind e block corner counter
-kind b sit bed
+kind x block ship wheel
 climb e
 grid Ship 5 5
-B.. By. B.. D.. Db2
-B.. By. B.. D.. Db2
-A.. Aa. A.. A.. A..
+Bl. B.. B.. D.. Dx.
+Bl. B.. B.. D.. D..
+Al. A.. A.. A.. Al.
 C.. C.. C.. C.. Ce1
 C.. C.. C.. Ce1 Ce1
+open Ship 2 2 S door
 open Ship 2 4 S door
-open Ship 4 3 N door
-open Ship 4 2 N window
-open Ship 4 5 N window
-open Ship 5 5 E window
-open Ship 1 5 N window
+open Ship 4 2 N door
+open Ship 1 1 W window
+open Ship 1 3 N window
+open Ship 4 1 W window
+open Ship 4 4 N window
+open Ship 5 1 W window
+open Ship 1 5 E window
 open Ship 2 5 S window
 person A Anna f
 person B Bea f
-person C Carl m
-person D Dana f
+person C Cora f
+person D Dan m
 silent V Vlad m
+clue A is row 4
 clue A is beside e
-clue B is beside b
-clue B is row 2
-clue C is beside a
-clue D is in B
-extra D is on y
-solution A=1:5:3 B=1:2:4 C=1:3:1 D=1:1:2 V=1:4:5
+clue B is on l
+clue C is in A
+clue C is beside l
+clue D is beside x
+extra B is in B
+solution A=1:4:4 B=1:1:1 C=1:3:2 D=1:2:5 V=1:5:3
 ''',
   '''
 case cat-easy-019
@@ -7227,38 +7234,33 @@ case cat-easy-027
 title The Treasured Feather Toy in the Path
 setting park
 area A Path
-area B Cafe
-area C Pond
-area D Playground
-closed C
+area B Playground
+area C Lawn
+area D Pond
+closed D
 kind n sit bench
-kind k block counter
-kind x sit rock
-kind g sit seesaw
 kind w sit swing
-climb k
+kind 3 block bamboo
+kind b sit boat
 grid Park 5 5
-C.. C.. C.. Bk1 B..
-C.. Cx. Cx. Bk1 B..
-A.. A.. An. A.. A..
-D.. D.. D.. D.. Dg2
-Dw. D.. D.. D.. Dg2
-open Park 2 5 S door
-open Park 1 5 N window
-open Park 2 5 E window
+C31 C.. C.. Db2 D..
+C31 C.. C.. Db2 D..
+A.. A.. A.. A.. An.
+B.. Bw. B.. B.. B..
+B.. B.. B.. B.. Bw.
 person A Adam m
-person B Ben m
-person C Cora f
+person B Bea f
+person C Carl m
 person D Dan m
-silent V Viola f
-clue A is on n
-clue B is in B
-clue C is beside w
-clue C is row 5
-clue D is beside k
-clue D is row 2
-extra B is row 1
-solution A=1:3:3 B=1:1:4 C=1:5:2 D=1:2:5 V=1:4:1
+silent V Vera f
+clue A is beside n
+clue B is in C
+clue C is beside 3
+clue C is row 1
+clue D is corner
+clue D is col 1
+extra B is col 3
+solution A=1:3:4 B=1:2:3 C=1:1:2 D=1:5:1 V=1:4:5
 ''',
   '''
 case book-cat-02-15
@@ -7340,44 +7342,42 @@ solution A=1:2:2 B=1:4:1 C=1:1:3 D=1:3:5 V=1:5:4
 ''',
   '''
 case cat-easy-030
-title The Treasured Sock in the Bow
+title The Treasured Sock in the Bridge
 setting ship
 area A Deck
-area B Cabin
-area C Hold
-area D Bow
+area B Hold
+area C Bow
+area D Bridge
+kind a block anchor winch
 kind k block crate
-kind b sit bed
-kind l sit barrel
+kind h sit corner bench
+kind x block ship wheel
 climb k
 grid Ship 5 5
-Dl. D.. C.. C.. Ck.
-D.. D.. C.. Ck. C..
-A.. Ak. A.. Ak. A..
-Bb1 Bb1 B.. B.. B..
-B.. B.. B.. B.. B..
-open Ship 2 3 S door
-open Ship 4 5 N door
-open Ship 4 3 N window
-open Ship 4 4 N window
-open Ship 5 4 S window
+Dx. D.. Bk. Bk. B..
+D.. D.. B.. B.. B..
+Aa. A.. Aa. A.. A..
+C.. C.. Ch1 C.. C..
+C.. Ch1 Ch1 C.. C..
+open Ship 2 2 S door
+open Ship 2 4 S door
 open Ship 1 3 N window
-open Ship 1 5 N window
 open Ship 2 5 S window
+open Ship 1 1 N window
+open Ship 1 1 W window
 person A Anna f
 person B Ben m
 person C Carl m
-person D Dan m
-silent V Vince m
-clue A is beside k
-clue B is on b
-clue B is col 1
-clue C is in A
-clue C is col 3
-clue D is row 2
-clue D is in D
-extra A is in C
-solution A=1:1:4 B=1:4:1 C=1:3:3 D=1:2:2 V=1:5:5
+person D Dana f
+silent V Vlad m
+clue A is in B
+clue A is col 5
+clue B is on k
+clue B is col 4
+clue C is beside a
+clue D is beside h
+extra D is row 5
+solution A=1:2:5 B=1:1:4 C=1:3:2 D=1:5:1 V=1:4:3
 ''',
   '''
 case cat-easy-031
@@ -7530,7 +7530,7 @@ solution A=1:4:2 B=1:1:3 C=1:2:4 D=1:3:1 V=1:5:5
 ''',
   '''
 case cat-easy-035
-title The Favourite Toy Bird in the Garden
+title The Favourite Toy Bird in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -7682,75 +7682,81 @@ solution A=1:1:3 B=1:3:4 C=1:4:2 D=1:2:5 V=1:5:1
 ''',
   '''
 case cat-easy-039
-title The Lost Sardine Tin in the Rose Garden
+title The Favourite Sardine Tin in the Cafe
 setting park
-area A Pond
-area B Rose Garden
-area C Playground
-area D Lawn
-closed A
-kind x sit rock
-kind y block rose bush
-kind w sit swing
-kind l sit long bench
+area A Path
+area B Cafe
+area C Lawn
+area D Playground
+kind u block bush
+kind o block long table
+kind c sit chair
+kind n sit bench
+kind g sit seesaw
+climb o
 grid Park 5 5
-D.. D.. Dl1 By. B..
-D.. D.. Dl1 B.. B..
-D.. D.. Dl1 B.. B..
-A.. A.. A.. C.. Cw.
-A.. Ax. A.. C.. C..
+Cn. Cn. C.. Bc. Bo1
+C.. C.. C.. B.. Bo1
+Au. Au. A.. A.. A..
+Dg2 Dg2 D.. D.. D..
+D.. D.. Dn. D.. D..
+open Park 2 4 S door
+open Park 1 5 E window
+open Park 2 5 S window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
 person D Dan m
-silent V Vera f
-clue A is beside w
-clue B is corner
-clue C is in B
-clue C is row 2
-clue D is in A
-extra B is row 1
-solution A=1:4:4 B=1:1:1 C=1:2:5 D=1:5:2 V=1:3:3
+silent V Vanda f
+clue A is in A
+clue B is on o
+clue C is corner
+clue D is row 1
+clue D is beside o
+extra C is row 5
+solution A=1:3:3 B=1:2:5 C=1:5:1 D=1:1:4 V=1:4:2
 ''',
   '''
 case cat-easy-040
 title The Favourite Sock in the Street
 setting city
 area A Street
-area B Park
+area B Shop
 area C Cafe
-area D Bank
+area D Square
+kind a sit car
+kind s block shelf
+kind q block service counter
+kind o block long table
+kind c sit chair
 kind m block lamp
-kind e sit tree
-kind k block counter
-kind y block bank teller counter
-climb k y
+climb s q o
 grid City 5 5
-B.. B.. B.. Dy2 D..
-Be. B.. B.. Dy2 D..
-A.. Am. A.. Am. A..
-C.. C.. C.. C.. C..
-C.. C.. Ck1 Ck1 C..
-open City 2 5 S door
-open City 4 1 N door
-open City 4 4 N window
-open City 5 2 S window
-open City 5 5 S window
-open City 1 5 E window
-open City 2 4 S window
+D.. Dm. D.. Co3 Co3
+D.. Dm. D.. C.. Cc.
+Aa1 Aa1 A.. A.. A..
+B.. Bs. B.. B.. B..
+B.. B.. Bq2 Bq2 B..
+open City 2 4 S door
+open City 4 4 N door
+open City 4 1 N window
+open City 4 2 N window
+open City 5 4 S window
+open City 1 4 W window
+open City 2 5 S window
 person A Anna f
 person B Bea f
 person C Carl m
-person D Dan m
+person D Dana f
 silent V Vanda f
-clue A is beside y
+clue A is beside c
 clue A is row 2
-clue B is beside k
-clue B is col 3
-clue C is row 3
-clue D is in B
-extra D is col 2
-solution A=1:2:5 B=1:4:3 C=1:3:1 D=1:1:2 V=1:5:4
+clue B is beside m
+clue C is beside s
+clue C is col 1
+clue D is on a
+extra B is row 1
+solution A=1:2:4 B=1:1:3 C=1:4:1 D=1:3:2 V=1:5:5
 ''',
   '''
 case book-cat-02-18
@@ -7796,44 +7802,43 @@ solution A=1:5:2 B=1:4:5 C=1:3:3 D=1:6:1 E=1:1:6 V=1:2:4
 ''',
   '''
 case cat-easy-042
-title The Beloved Kitten in the Hold
+title The Beloved Kitten in the Galley
 setting ship
 area A Deck
-area B Cabin
-area C Galley
-area D Hold
-kind y sit deckchair
-kind b sit bed
+area B Galley
+area C Cabin
+area D Bow
+kind p sit rope coil
 kind i block kitchen worktop
-kind l sit barrel
+kind b sit bed
+kind c sit chair
 climb i
 grid Ship 5 5
-D.. D.. Dl. C.. Ci2
-D.. Dl. D.. C.. Ci2
-Ay. A.. A.. A.. A..
-B.. B.. B.. B.. Bb1
-B.. B.. B.. B.. Bb1
-open Ship 2 3 S door
+D.. Dp. D.. B.. Bi1
+Dp. D.. D.. B.. Bi1
+A.. Ap. A.. A.. A..
+Cb2 Cb2 C.. C.. C..
+C.. C.. Cc. C.. C..
 open Ship 2 4 S door
-open Ship 4 2 N door
+open Ship 4 4 N door
+open Ship 1 5 E window
+open Ship 2 4 W window
+open Ship 4 1 N window
 open Ship 4 3 N window
-open Ship 5 1 S window
-open Ship 5 5 S window
-open Ship 1 4 N window
-open Ship 2 5 S window
-open Ship 1 1 N window
-open Ship 2 1 S window
+open Ship 5 4 S window
 person A Anna f
-person B Bea f
-person C Cora f
+person B Ben m
+person C Carl m
 person D Dana f
-silent V Victor m
-clue A is beside i
-clue B is on b
-clue B is row 5
-clue C is on l
-clue D is beside y
-solution A=1:2:4 B=1:5:5 C=1:1:3 D=1:3:2 V=1:4:1
+silent V Vince m
+clue A is col 3
+clue A is beside p
+clue B is on i
+clue C is in A
+clue C is col 4
+clue D is beside c
+extra D is row 5
+solution A=1:1:3 B=1:2:5 C=1:3:4 D=1:5:2 V=1:4:1
 ''',
   '''
 case cat-easy-043
@@ -8134,75 +8139,77 @@ solution A=1:5:1 B=1:3:2 C=1:2:5 D=1:1:4 V=1:4:3
 ''',
   '''
 case cat-easy-051
-title The Special Mouse in the Cafe
+title The Special Mouse in the Lawn
 setting park
 area A Path
-area B Rose Garden
-area C Lawn
-area D Cafe
+area B Playground
+area C Rose Garden
+area D Lawn
 kind u block bush
+kind s sit slide
+kind n sit bench
 kind y block rose bush
-kind h block hedge
 kind e sit tree
-kind k block counter
-climb k
 grid Park 5 5
-Ce. C.. C.. Dk2 Dk2
-Ce. C.. C.. D.. D..
-Au. A.. A.. A.. A..
-B.. B.. B.. B.. B..
-Bh1 Bh1 By. B.. B..
-open Park 2 5 S door
-open Park 1 4 W window
-open Park 2 4 S window
+C.. Cy. D.. De. De.
+C.. C.. D.. D.. D..
+Au. A.. A.. Au. A..
+B.. B.. Bn. B.. B..
+B.. B.. Bs1 Bs1 B..
 person A Adam m
 person B Ben m
 person C Cora f
 person D Dan m
-silent V Viola f
-clue A is col 3
-clue B is beside h
-clue C is corner
-clue D is in A
-clue D is col 5
-extra A is in C
-extra C is row 1
-solution A=1:2:3 B=1:4:2 C=1:1:1 D=1:3:5 V=1:5:4
+silent V Victor m
+clue A is beside u
+clue B is beside e
+clue B is col 3
+clue C is in C
+clue D is col 2
+clue D is beside s
+extra C is col 1
+solution A=1:3:5 B=1:1:3 C=1:2:1 D=1:5:2 V=1:4:4
 ''',
   '''
 case cat-easy-052
-title The Special Kitten in the Shop
+title The Special Kitten in the Park
 setting city
 area A Street
-area B Shop
-area C Park
-area D Square
-kind a sit car
-kind s block shelf
-kind e sit tree
+area B Park
+area C Shop
+area D Cafe
 kind m block lamp
-climb s
+kind h block hedge
+kind d block clothes rack
+kind t block table
+kind c sit chair
+climb t
 grid City 5 5
-Ce. C.. Ce. B.. Bs.
-C.. C.. C.. B.. B..
-Aa1 Aa1 A.. A.. A..
-D.. D.. D.. De. D..
-D.. Dm. D.. D.. D..
+B.. B.. Bh1 Dt. Dc.
+B.. B.. Bh1 D.. D..
+A.. A.. A.. Am. A..
+Ct. Cd2 Cd2 C.. C..
+C.. C.. C.. C.. C..
 open City 2 5 S door
-open City 1 5 E window
-open City 2 4 W window
-person A Adam m
+open City 4 5 N door
+open City 4 1 N window
+open City 4 1 W window
+open City 5 3 S window
+open City 1 4 W window
+open City 1 5 N window
+person A Anna f
 person B Bea f
 person C Carl m
-person D Dana f
-silent V Viola f
-clue A is on a
-clue B is beside m
-clue C is in C
-clue C is col 2
-clue D is on s
-extra B is row 5
-solution A=1:3:1 B=1:5:3 C=1:2:2 D=1:1:5 V=1:4:4
+person D Dan m
+silent V Val m
+clue A is in D
+clue B is beside d
+clue B is col 4
+clue C is row 2
+clue C is beside h
+clue D is beside m
+extra A is beside t
+solution A=1:1:5 B=1:4:4 C=1:2:2 D=1:3:3 V=1:5:1
 ''',
   '''
 case cat-easy-053
@@ -8596,81 +8603,75 @@ solution A=1:1:3 B=1:5:1 C=1:6:2 D=1:2:6 E=1:3:4 V=1:4:5
 ''',
   '''
 case cat-easy-063
-title The Lucky Fish in the Lawn
+title The Lucky Fish in the Path
 setting park
 area A Path
-area B Lawn
-area C Playground
-area D Cafe
-kind u block bush
-kind w sit swing
+area B Playground
+area C Lawn
+area D Pond
+closed D
 kind n sit bench
-kind t block table
-kind c sit chair
-climb t
+kind s sit slide
+kind x sit rock
 grid Park 5 5
-Bu. B.. Bu. Dt. Dc.
-B.. B.. B.. D.. D..
-A.. A.. Au. A.. A..
-C.. C.. Cn. C.. C..
-C.. Cw. C.. Cw. C..
-open Park 2 4 S door
-open Park 1 4 N window
-open Park 2 5 S window
+Dx. D.. Cn. C.. Cn.
+D.. D.. C.. C.. C..
+A.. A.. An. An. A..
+B.. B.. B.. B.. B..
+B.. Bs1 Bs1 B.. B..
 person A Adam m
 person B Bea f
 person C Cora f
-person D Dan m
-silent V Vince m
-clue A is on c
-clue B is corner
-clue C is in D
-clue D is row 3
-extra B is in C
-extra C is row 2
-extra D is beside u
-solution A=1:1:5 B=1:5:1 C=1:2:4 D=1:3:2 V=1:4:3
+person D Dana f
+silent V Val m
+clue A is row 1
+clue A is beside n
+clue B is on s
+clue C is on n
+clue D is col 1
+extra C is in A
+extra D is in B
+solution A=1:1:4 B=1:5:2 C=1:3:3 D=1:4:1 V=1:2:5
 ''',
   '''
 case cat-easy-064
 title The Wonderful Ball of Wool in the Street
 setting city
 area A Street
-area B Cafe
-area C Bank
-area D Square
+area B Park
+area C Cafe
+area D Shop
 kind a sit car
-kind t block table
-kind c sit chair
-kind y block bank teller counter
 kind e sit tree
-climb t y
+kind o block long table
+kind c sit chair
+kind s block shelf
+climb o s
 grid City 5 5
-D.. D.. De. C.. Cy2
-De. D.. D.. C.. Cy2
-A.. Aa1 Aa1 A.. A..
-B.. B.. Bc. Bt. B..
-B.. B.. B.. B.. B..
+B.. Be. Be. D.. D..
+B.. B.. B.. D.. Ds.
+Aa1 Aa1 A.. A.. A..
+C.. C.. C.. C.. C..
+Co2 Co2 Cc. C.. C..
 open City 2 4 S door
-open City 4 1 N door
-open City 4 4 N window
-open City 4 5 E window
-open City 5 4 S window
+open City 4 4 N door
+open City 4 3 N window
+open City 4 5 N window
+open City 5 3 S window
 open City 1 5 N window
-open City 2 5 E window
-person A Adam m
+open City 2 5 S window
+person A Anna f
 person B Bea f
 person C Cora f
-person D Dana f
-silent V Vince m
+person D Dan m
+silent V Viola f
 clue A is beside a
-clue B is beside t
-clue B is col 5
-clue C is col 2
-clue C is beside e
-clue D is in D
-clue D is corner
-solution A=1:3:4 B=1:4:5 C=1:2:2 D=1:1:1 V=1:5:3
+clue B is in D
+clue C is on e
+clue D is beside c
+extra B is row 2
+extra D is row 5
+solution A=1:3:3 B=1:2:5 C=1:1:2 D=1:5:4 V=1:4:1
 ''',
   '''
 case cat-easy-065
@@ -9102,47 +9103,38 @@ solution A=1:5:2 B=1:4:6 C=1:2:1 D=1:6:3 E=1:1:4 V=1:3:5
 ''',
   '''
 case cat-easy-076
-title The Lucky Collar Bell in the Shop
+title The Lucky Collar Bell in the Park
 setting city
 area A Street
-area B Bank
-area C Cafe
-area D Shop
-kind m block lamp
-kind y block bank teller counter
-kind t block table
-kind c sit chair
-kind d block clothes rack
-climb y t
+area B Park
+area C Shop
+area D Square
+kind a sit car
+kind h block hedge
+kind s block shelf
+kind e sit tree
+climb s
 grid City 5 5
-D.. D.. Dd2 By1 By1
-D.. D.. Dd2 B.. B..
-A.. Am. A.. Am. A..
-C.. Cc. Ct. C.. C..
-C.. C.. C.. C.. C..
-open City 2 1 S door
+Bh2 Bh2 B.. C.. C..
+B.. B.. B.. Cs. C..
+A.. Aa1 Aa1 A.. A..
+D.. D.. D.. D.. D..
+D.. D.. D.. De. De.
 open City 2 5 S door
-open City 4 1 N door
-open City 1 5 N window
-open City 1 5 E window
-open City 4 1 W window
-open City 4 2 N window
-open City 5 3 S window
-open City 1 1 W window
-open City 2 2 S window
+open City 1 4 W window
+open City 2 4 W window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
-person D Dan m
-silent V Victor m
-clue A is in A
-clue B is col 3
-clue B is beside t
-clue C is in D
-clue C is corner
+person D Dana f
+silent V Vince m
+clue A is col 5
+clue A is beside s
+clue B is beside a
+clue C is on e
 clue D is in B
-extra D is beside y
-solution A=1:3:5 B=1:5:3 C=1:1:1 D=1:2:4 V=1:4:2
+extra D is col 3
+solution A=1:2:5 B=1:3:1 C=1:5:4 D=1:1:3 V=1:4:2
 ''',
   '''
 case cat-easy-077
@@ -9188,43 +9180,44 @@ solution A=1:1:1 B=1:3:2 C=1:5:3 D=1:2:4 V=1:4:5
 ''',
   '''
 case cat-easy-078
-title The Lucky Cat Treat Bag in the Galley
+title The Lucky Cat Treat Bag in the Deck
 setting ship
 area A Deck
 area B Bow
 area C Bridge
-area D Galley
-kind a block anchor winch
+area D Cabin
+kind q sit lifeboat
 kind y sit deckchair
 kind x block ship wheel
+kind t block table
 kind c sit chair
-kind i block kitchen worktop
-climb i
+kind b sit bed
+climb t
 grid Ship 5 5
-B.. B.. B.. Di1 D..
-B.. By. B.. Di1 D..
-A.. A.. Aa. Aa. A..
-Cx. C.. C.. Cc. C..
+By. B.. B.. Db2 D..
+B.. B.. B.. Db2 D..
+A.. A.. Aq1 Aq1 A..
+C.. Cc. Ct. C.. C..
 C.. Cx. C.. C.. C..
 open Ship 2 5 S door
-open Ship 4 5 N door
+open Ship 4 1 N door
 open Ship 4 1 W window
-open Ship 4 3 N window
+open Ship 4 4 N window
 open Ship 5 3 S window
-open Ship 1 4 N window
-open Ship 2 5 E window
-person A Adam m
+open Ship 1 4 W window
+open Ship 2 4 W window
+person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dana f
-silent V Val m
-clue A is beside a
-clue B is in D
-clue C is on y
-clue D is col 1
-extra B is on i
-extra D is corner
-solution A=1:3:5 B=1:1:4 C=1:2:2 D=1:5:1 V=1:4:3
+silent V Victor m
+clue A is beside t
+clue B is on b
+clue C is row 2
+clue C is beside b
+clue D is beside q
+extra A is beside x
+solution A=1:5:3 B=1:1:4 C=1:2:5 D=1:3:2 V=1:4:1
 ''',
   '''
 case book-cat-04-33
@@ -9539,32 +9532,30 @@ title The Enchanted Feather Toy in the Lawn
 setting park
 area A Path
 area B Playground
-area C Rose Garden
-area D Lawn
+area C Lawn
+area D Rose Garden
 kind u block bush
 kind w sit swing
-kind s sit slide
 kind y block rose bush
-kind n sit bench
 grid Park 5 5
-D.. D.. D.. C.. Cy.
-D.. Dn. D.. C.. C..
-A.. Au. Au. A.. A..
-B.. B.. B.. B.. Bs1
-Bw. B.. B.. B.. Bs1
+C.. C.. C.. D.. D..
+Cu. Cu. C.. Dy. D..
+Au. A.. A.. Au. A..
+B.. B.. B.. B.. Bw.
+B.. B.. B.. Bw. B..
 person A Adam m
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 person D Dana f
-silent V Vlad m
-clue A is beside y
-clue B is row 4
-clue B is on s
-clue C is row 3
-clue D is beside n
-extra C is beside u
-extra D is row 2
-solution A=1:1:4 B=1:4:5 C=1:3:1 D=1:2:3 V=1:5:2
+silent V Val m
+clue A is in A
+clue A is col 5
+clue B is beside w
+clue C is beside u
+clue D is corner
+clue D is in C
+extra C is col 3
+solution A=1:3:5 B=1:4:4 C=1:2:3 D=1:1:1 V=1:5:2
 ''',
   '''
 case book-cat-04-35
@@ -9654,43 +9645,41 @@ case cat-easy-090
 title The Unlucky Sock in the Bow
 setting ship
 area A Deck
-area B Bridge
-area C Bow
-area D Hold
+area B Cabin
+area C Hold
+area D Bow
 kind a block anchor winch
-kind x block ship wheel
+kind b sit bed
 kind t block table
 kind c sit chair
-kind p sit rope coil
-kind l sit barrel
-climb t
+kind k block crate
+kind y sit deckchair
+climb t k
 grid Ship 5 5
-C.. Cp. Dl. D.. D..
-C.. C.. D.. D.. Dl.
-A.. Aa. Aa. A.. A..
-Bx. B.. Bc. Bt. B..
-B.. B.. Bx. B.. B..
+D.. Dy. C.. C.. C..
+D.. D.. Ck. C.. Ck.
+A.. A.. Aa. A.. A..
+Bc. B.. B.. B.. Bb1
+Bt. B.. B.. B.. Bb1
 open Ship 2 4 S door
-open Ship 4 5 N door
-open Ship 4 1 N window
+open Ship 4 4 N door
 open Ship 4 1 W window
 open Ship 4 5 E window
+open Ship 5 3 S window
 open Ship 1 4 N window
 open Ship 1 5 N window
-open Ship 2 5 S window
-person A Adam m
-person B Ben m
-person C Carl m
-person D Dana f
-silent V Vlad m
-clue A is in A
-clue B is on c
-clue C is in D
-clue D is beside l
-clue D is col 5
-extra A is beside a
-extra C is row 2
-solution A=1:3:1 B=1:4:3 C=1:2:4 D=1:1:5 V=1:5:2
+open Ship 1 5 E window
+person A Anna f
+person B Bea f
+person C Cora f
+person D Dan m
+silent V Victor m
+clue A is beside t
+clue B is row 2
+clue B is beside k
+clue C is on c
+clue D is in A
+solution A=1:5:2 B=1:2:4 C=1:4:1 D=1:3:5 V=1:1:3
 ''',
   '''
 case cat-easy-091
@@ -10009,35 +9998,35 @@ solution A=1:4:3 B=1:3:1 C=1:1:4 D=1:2:5 V=1:5:2
 case cat-easy-099
 title The Lost Sardine Tin in the Lawn
 setting park
-area A Path
-area B Playground
-area C Pond
-area D Lawn
-closed C
-kind u block bush
-kind s sit slide
-kind n sit bench
+area A Pond
+area B Rose Garden
+area C Lawn
+area D Playground
+closed A
 kind v block duck
-kind e sit tree
+kind y block rose bush
+kind a sit fence
+kind w sit swing
 grid Park 5 5
-C.. C.. D.. D.. D..
-C.. Cv. D.. De. De.
-Au. Au. A.. A.. A..
-B.. B.. Bn. B.. B..
-B.. B.. B.. Bs1 Bs1
+C.. C.. C.. By. B..
+C.. C.. C.. By. B..
+Ca1 Ca1 Ca1 B.. B..
+A.. A.. A.. D.. D..
+A.. Av. Av. D.. Dw.
 person A Anna f
 person B Bea f
 person C Cora f
-person D Dana f
-silent V Val m
-clue A is in D
-clue B is beside u
-clue C is col 4
-clue C is on e
-clue D is corner
-extra A is col 5
-extra D is in B
-solution A=1:1:5 B=1:3:3 C=1:2:4 D=1:5:1 V=1:4:2
+person D Dan m
+silent V Vicky f
+clue A is in C
+clue B is corner
+clue C is on a
+clue C is col 3
+clue D is col 1
+clue D is beside a
+extra A is row 1
+extra B is col 5
+solution A=1:1:2 B=1:5:5 C=1:3:3 D=1:2:1 V=1:4:4
 ''',
   '''
 case cat-easy-100
@@ -10045,34 +10034,39 @@ title The Enchanted Sock in the Street
 setting city
 area A Street
 area B Bank
-area C Square
-area D Park
-kind m block lamp
+area C Cafe
+area D Square
+kind a sit car
 kind y block bank teller counter
-kind h block hedge
+kind c sit chair
+kind k block counter
 kind i block bin
-climb y
+climb y k
 grid City 5 5
-C.. C.. C.. B.. By1
-C.. Ch2 Ch2 B.. By1
-A.. A.. Am. A.. A..
-D.. D.. D.. Di. D..
-D.. D.. Dh3 Dh3 D..
-open City 2 4 S door
+D.. D.. D.. Ck3 Ck3
+Di. D.. Di. C.. C..
+A.. A.. Aa1 Aa1 A..
+B.. B.. By2 B.. B..
+B.. B.. By2 B.. Bc.
+open City 2 5 S door
+open City 4 2 N door
+open City 4 3 N window
+open City 4 5 N window
+open City 5 3 S window
 open City 1 5 N window
-open City 1 5 E window
+open City 2 4 S window
 person A Adam m
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 person D Dan m
-silent V Victor m
-clue A is beside y
-clue A is row 1
-clue B is col 3
-clue C is beside m
-clue D is in B
-extra D is row 2
-solution A=1:1:4 B=1:4:3 C=1:3:2 D=1:2:5 V=1:5:1
+silent V Vera f
+clue A is row 2
+clue B is beside a
+clue C is on c
+clue D is corner
+extra A is beside k
+extra D is col 1
+solution A=1:2:4 B=1:3:2 C=1:5:5 D=1:1:1 V=1:4:3
 ''',
   '''
 case book-cat-05-42
@@ -10119,47 +10113,49 @@ case cat-easy-102
 title The Magic Kitten in the Deck
 setting ship
 area A Deck
-area B Bridge
-area C Hold
-area D Bow
-area E Cabin
-kind y sit deckchair
-kind x block ship wheel
+area B Bow
+area C Bridge
+area D Cabin
+area E Hold
 kind k block crate
-kind j sit cargo pallet
-kind n sit long bench
+kind a block anchor winch
+kind x block ship wheel
 kind b sit bed
 climb k
 grid Ship 6 6
-Dn2 D.. D.. Cj1 Ck. C..
-Dn2 D.. D.. Cj1 C.. C..
-Dn2 D.. D.. C.. C.. C..
-A.. A.. A.. Ay. Ay. A..
-E.. Eb3 Eb3 B.. B.. B..
-E.. E.. E.. B.. Bx. B..
-open Ship 3 6 S door
-open Ship 5 1 N door
-open Ship 5 6 N door
-open Ship 5 5 N window
-open Ship 6 6 E window
+B.. Ba. B.. D.. Db1 Db1
+B.. B.. Ba. D.. D.. D..
+A.. Ak. A.. A.. A.. A..
+E.. E.. E.. C.. Cx. C..
+E.. E.. Ek. C.. C.. C..
+E.. Ek. E.. C.. C.. C..
+open Ship 2 4 S door
+open Ship 4 3 N door
+open Ship 4 4 N door
+open Ship 4 5 N window
+open Ship 4 6 E window
+open Ship 6 4 S window
+open Ship 1 4 W window
 open Ship 1 6 N window
-open Ship 2 6 E window
-open Ship 3 4 W window
-open Ship 5 1 W window
-open Ship 6 2 S window
+open Ship 2 4 W window
+open Ship 4 1 N window
+open Ship 4 1 W window
+open Ship 6 3 S window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dan m
 person E Eli m
-silent V Victor m
-clue A is on b
-clue B is in C
-clue C is beside y
-clue D is on j
-clue E is on k
-extra B is col 6
-solution A=1:5:2 B=1:3:6 C=1:4:3 D=1:2:4 E=1:1:5 V=1:6:1
+silent V Vera f
+clue A is beside a
+clue B is col 6
+clue B is beside x
+clue C is on b
+clue D is beside k
+clue E is corner
+extra D is col 3
+extra E is col 1
+solution A=1:2:2 B=1:4:6 C=1:1:5 D=1:3:3 E=1:6:1 V=1:5:4
 ''',
   '''
 case cat-easy-103
@@ -10513,94 +10509,90 @@ case cat-easy-111
 title The Vanishing Mouse in the Cafe
 setting park
 area A Path
-area B Cafe
-area C Playground
+area B Rose Garden
+area C Pond
 area D Lawn
-area E Rose Garden
+area E Cafe
 area F Stream
-closed F
+closed C F
 kind u block bush
+kind y block rose bush
+kind v block duck
+kind p sit picnic blanket
 kind t block table
 kind c sit chair
-kind s sit slide
-kind n sit bench
-kind m block flower bed
-kind y block rose bush
 kind 0 sit plank bridge
 climb t
 grid Park 6 6
-D.. D.. F.. Au. C.. C..
-Dm2 Dm2 F0. Au. Cn. C..
-Dm2 D.. F.. A.. C.. C..
-D.. D.. F0. A.. Cs1 Cs1
-E.. E.. F.. A.. B.. Bt.
-Ey. E.. F.. A.. B.. Bc.
-open Park 6 5 W door
-open Park 5 6 N window
-open Park 5 6 E window
-person A Anna f
+Dp1 D.. D.. D.. C.. Cv.
+Dp1 D.. D.. D.. C.. C..
+F0. F.. F.. F0. F.. F..
+A.. A.. Au. A.. A.. A..
+B.. B.. By. B.. E.. E..
+B.. B.. By. B.. Ec. Et.
+open Park 5 6 N door
+open Park 5 5 N window
+open Park 6 6 S window
+person A Adam m
 person B Bea f
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eva f
-silent V Val m
-clue A is row 4
-clue A is beside m
-clue B is col 4
-clue C is in F
-clue D is in B
-clue E is on t
-extra D is row 6
-solution A=1:4:1 B=1:3:4 C=1:2:3 D=1:6:5 E=1:5:6 V=1:1:2
+silent V Victor m
+clue A is row 6
+clue A is beside c
+clue B is in E
+clue C is beside u
+clue D is corner
+clue E is on 0
+extra B is col 5
+extra D is col 1
+solution A=1:6:6 B=1:5:5 C=1:4:2 D=1:1:1 E=1:3:4 V=1:2:3
 ''',
   '''
 case cat-easy-112
 title The Vanishing Kitten in the Cafe
 setting city
 area A Street
-area B Shop
+area B Park
 area C Bank
-area D Park
+area D Square
 area E Cafe
-kind m block lamp
-kind s block shelf
+kind a sit car
+kind w block flower bed
 kind y block bank teller counter
-kind z block safe
-kind h block hedge
+kind i block bin
 kind o block long table
 kind c sit chair
-climb s y z o
+climb y o
 grid City 6 6
-B.. B.. B.. Eo3 E.. E..
-B.. Bs. B.. Eo3 Ec. E..
-A.. A.. Am. Am. A.. A..
-Dh2 Dh2 D.. C.. C.. C..
-Dh2 D.. D.. Cz. Cy1 Cy1
-D.. D.. D.. C.. C.. C..
-open City 2 1 S door
-open City 2 6 S door
-open City 4 6 N door
-open City 1 1 N window
-open City 2 3 S window
-open City 4 4 N window
-open City 4 5 N window
+D.. Di. D.. E.. Eo4 Eo4
+D.. D.. D.. E.. E.. Ec.
+A.. A.. A.. A.. Aa1 Aa1
+B.. Bw2 B.. C.. C.. C..
+Bw2 Bw2 B.. C.. Cy3 Cy3
+B.. B.. B.. C.. C.. C..
+open City 2 4 S door
+open City 4 4 N door
+open City 4 6 N window
+open City 6 4 S window
 open City 6 6 S window
-open City 1 4 N window
-open City 2 4 S window
+open City 1 5 N window
+open City 1 6 E window
+open City 2 6 E window
 person A Anna f
-person B Ben m
-person C Carl m
-person D Dan m
-person E Eli m
-silent V Viola f
-clue A is in E
-clue B is on z
-clue C is col 1
-clue D is beside m
-clue E is on c
-extra A is col 6
-extra C is corner
-solution A=1:1:6 B=1:5:4 C=1:6:1 D=1:3:2 E=1:2:5 V=1:4:3
+person B Bea f
+person C Cora f
+person D Dana f
+person E Eva f
+silent V Val m
+clue A is on c
+clue B is beside y
+clue C is col 2
+clue D is corner
+clue E is on o
+extra D is row 6
+solution A=1:2:6 B=1:5:4 C=1:3:2 D=1:6:1 E=1:1:5 V=1:4:3
 ''',
   '''
 case book-cat-05-45
@@ -10645,51 +10637,55 @@ solution A=1:1:1 B=1:4:2 C=1:2:3 D=1:3:4 E=1:6:6 V=1:5:5
 ''',
   '''
 case cat-easy-114
-title The Vanishing Ball of Wool in the Galley
+title The Vanishing Ball of Wool in the Hold
 setting ship
 area A Deck
-area B Cabin
-area C Bow
+area B Bridge
+area C Hold
 area D Galley
-area E Hold
-kind p sit rope coil
-kind b sit bed
-kind l sit barrel
-kind i block kitchen worktop
+area E Bow
+kind q sit lifeboat
+kind x block ship wheel
 kind k block crate
-climb i k
+kind j sit cargo pallet
+kind i block kitchen worktop
+kind a block anchor winch
+climb k i
 grid Ship 6 6
-D.. D.. Di2 B.. Bb1 Bb1
-D.. D.. Di2 B.. B.. B..
-A.. A.. Ap. A.. A.. A..
-C.. C.. C.. E.. E.. E..
-C.. Cl. C.. Ek. E.. E..
-C.. Cl. C.. E.. Ek. E..
-open Ship 2 1 S door
-open Ship 2 5 S door
+E.. E.. Ea. Bx. B.. B..
+E.. E.. Ea. B.. B.. B..
+A.. A.. A.. A.. Aq1 Aq1
+C.. Cj2 C.. D.. D.. Di3
+C.. Cj2 C.. D.. D.. Di3
+C.. C.. Ck. D.. D.. D..
+open Ship 2 4 S door
+open Ship 4 3 N door
 open Ship 4 4 N door
-open Ship 1 4 N window
+open Ship 1 4 W window
 open Ship 1 6 N window
-open Ship 1 1 N window
-open Ship 2 2 S window
-open Ship 4 4 W window
-open Ship 4 5 N window
+open Ship 2 5 S window
+open Ship 4 1 W window
+open Ship 4 2 N window
+open Ship 5 1 W window
+open Ship 4 6 E window
 open Ship 6 5 S window
-person A Anna f
-person B Ben m
+open Ship 6 6 S window
+person A Adam m
+person B Bea f
 person C Carl m
 person D Dan m
 person E Eli m
-silent V Vera f
-clue A is in D
-clue B is on p
-clue C is on k
-clue C is row 5
-clue D is on l
-clue E is beside b
-clue E is col 6
-extra A is row 1
-solution A=1:1:1 B=1:3:3 C=1:5:4 D=1:6:2 E=1:2:6 V=1:4:5
+silent V Victor m
+clue A is corner
+clue B is on j
+clue B is row 4
+clue C is on q
+clue D is in C
+clue E is on k
+extra A is col 6
+extra D is beside j
+extra D is row 5
+solution A=1:1:6 B=1:4:2 C=1:3:5 D=1:5:1 E=1:6:3 V=1:2:4
 ''',
   '''
 case cat-easy-115
@@ -11042,84 +11038,87 @@ case cat-easy-123
 title The Moonlit Fish in the Path
 setting park
 area A Path
-area B Lawn
-area C Rose Garden
-area D Playground
-area E Pond
+area B Rose Garden
+area C Pond
+area D Lawn
+area E Playground
 area F Stream
-closed E F
+closed C F
 kind u block bush
-kind e sit tree
 kind y block rose bush
-kind w sit swing
-kind b sit boat
+kind 2 block waterfall
+kind e sit tree
+kind g sit seesaw
 kind 0 sit plank bridge
 grid Park 6 6
-B.. B.. Be. Be. D.. D..
-B.. B.. B.. B.. Dw. D..
-F0. F.. F.. F0. F.. F..
+D.. D.. D.. De. C.. C..
+D.. De. D.. D.. C.. C2.
+F0. F.. F0. F.. F.. F..
 A.. A.. A.. A.. Au. Au.
-C.. C.. C.. E.. Eb1 Eb1
-C.. C.. Cy. E.. E.. E..
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eli m
-silent V Viola f
-clue A is row 6
-clue B is on 0
-clue C is in C
-clue D is beside u
-clue E is corner
-extra C is beside y
-extra E is row 1
-solution A=1:6:2 B=1:3:1 C=1:5:3 D=1:4:4 E=1:1:6 V=1:2:5
-''',
-  '''
-case cat-easy-124
-title The Moonlit Ball of Wool in the Square
-setting city
-area A Street
-area B Park
-area C Square
-area D Bank
-area E Shop
-kind m block lamp
-kind w block flower bed
-kind y block bank teller counter
-kind d block clothes rack
-climb y
-grid City 6 6
-B.. B.. B.. D.. Dy2 D..
-B.. Bw1 Bw1 D.. Dy2 D..
-B.. Bw1 B.. D.. D.. D..
-A.. Am. A.. A.. Am. A..
-C.. C.. C.. E.. E.. E..
-Cm. C.. Cm. E.. Ed3 Ed3
-open City 3 6 S door
-open City 5 4 N door
-open City 1 5 N window
-open City 2 4 W window
-open City 3 4 W window
-open City 5 6 N window
-open City 6 4 S window
-open City 6 6 S window
+B.. B.. B.. E.. E.. E..
+B.. By. B.. E.. Eg1 Eg1
 person A Adam m
 person B Ben m
 person C Cora f
-person D Dan m
-person E Eli m
-silent V Val m
-clue A is col 2
-clue B is beside w
-clue B is row 2
-clue C is in A
+person D Dana f
+person E Eva f
+silent V Vera f
+clue A is beside e
+clue B is in F
+clue C is on g
+clue C is col 5
 clue D is corner
-clue E is col 4
-clue E is beside d
-extra A is in C
-solution A=1:5:2 B=1:2:1 C=1:4:3 D=1:1:6 E=1:6:4 V=1:3:5
+clue E is row 4
+extra A is row 2
+extra D is col 1
+solution A=1:2:4 B=1:3:3 C=1:6:5 D=1:1:1 E=1:4:2 V=1:5:6
+''',
+  '''
+case cat-easy-124
+title The Moonlit Ball of Wool in the Street
+setting city
+area A Street
+area B Square
+area C Park
+area D Shop
+area E Cafe
+kind a sit car
+kind e sit tree
+kind d block clothes rack
+kind r block floor lamp
+kind o block long table
+kind c sit chair
+climb o
+grid City 6 6
+C.. C.. C.. Eo3 Ec. E..
+C.. C.. Ce. Eo3 E.. E..
+Aa1 Aa1 A.. A.. A.. A..
+B.. B.. B.. D.. Dr. D..
+B.. Be. B.. D.. D.. D..
+B.. B.. Be. D.. Dd2 Dd2
+open City 2 5 S door
+open City 4 6 N door
+open City 4 6 E window
+open City 6 4 S window
+open City 6 4 W window
+open City 1 4 N window
+open City 1 4 W window
+open City 2 6 E window
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dan m
+person E Eva f
+silent V Vera f
+clue A is corner
+clue B is col 5
+clue C is in A
+clue C is col 6
+clue D is on o
+clue E is beside e
+clue E is row 6
+extra A is col 1
+solution A=1:1:1 B=1:5:5 C=1:3:6 D=1:2:4 E=1:6:2 V=1:4:3
 ''',
   '''
 case cat-easy-125
@@ -11618,46 +11617,48 @@ case cat-easy-136
 title The Last Collar Bell in the Bank
 setting city
 area A Street
-area B Shop
-area C Bank
+area B Bank
+area C Park
 area D Square
-area E Park
-kind a sit car
-kind s block shelf
-kind q block service counter
+area E Shop
+kind m block lamp
 kind y block bank teller counter
-kind i block bin
+kind r block floor lamp
 kind e sit tree
-climb s q y
+kind p sit picnic blanket
+kind d block clothes rack
+climb y
 grid City 6 6
-D.. D.. D.. Bq2 Bq2 B..
-D.. D.. Di. Bs. B.. B..
-D.. Di. D.. B.. B.. B..
-A.. A.. A.. A.. Aa1 Aa1
-E.. E.. E.. C.. C.. Cy3
-E.. E.. Ee. C.. C.. Cy3
-open City 3 4 S door
-open City 5 4 N door
+C.. C.. C.. B.. Br. B..
+C.. C.. C.. By1 By1 B..
+Cp2 Cp2 Ce. B.. B.. B..
+A.. Am. A.. A.. A.. A..
+D.. De. D.. E.. E.. E..
+De. D.. D.. E.. Ed3 Ed3
+open City 3 6 S door
+open City 5 5 N door
 open City 1 4 N window
-open City 1 4 W window
+open City 1 5 N window
 open City 3 5 S window
-open City 5 6 N window
-open City 6 4 S window
-open City 6 5 S window
+open City 5 4 N window
+open City 5 6 E window
+open City 6 6 S window
 person A Anna f
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dana f
-person E Eva f
-silent V Vicky f
-clue A is in B
-clue B is on e
-clue C is beside a
-clue D is beside i
-clue E is beside s
-extra A is beside q
-extra D is row 3
-solution A=1:1:6 B=1:6:3 C=1:4:4 D=1:3:1 E=1:2:5 V=1:5:2
+person E Eli m
+silent V Vera f
+clue A is beside r
+clue A is col 6
+clue B is in E
+clue C is beside m
+clue D is on p
+clue D is col 1
+clue E is row 5
+clue E is beside d
+extra B is col 4
+solution A=1:1:6 B=1:6:4 C=1:4:3 D=1:3:1 E=1:5:5 V=1:2:2
 ''',
   '''
 case cat-easy-137
@@ -11714,51 +11715,50 @@ case cat-easy-138
 title The Moonlit Cat Treat Bag in the Deck
 setting ship
 area A Deck
-area B Bow
-area C Galley
-area D Hold
+area B Hold
+area C Bow
+area D Cabin
 area E Bridge
-kind l sit barrel
-kind e block corner counter
-kind j sit cargo pallet
+kind a block anchor winch
+kind k block crate
+kind p sit rope coil
+kind b sit bed
 kind x block ship wheel
-climb e
+climb k
 grid Ship 6 6
-C.. Ce1 C.. Dl. D.. D..
-Ce1 Ce1 C.. D.. D.. Dj2
-C.. C.. C.. D.. D.. Dj2
-A.. A.. A.. Al. A.. Al.
-B.. B.. B.. E.. E.. Ex.
-B.. Bl. Bl. E.. E.. Ex.
-open Ship 3 1 S door
-open Ship 3 5 S door
-open Ship 5 5 N door
-open Ship 1 1 N window
-open Ship 1 3 N window
-open Ship 2 1 W window
-open Ship 1 4 N window
-open Ship 1 6 E window
-open Ship 3 4 S window
-open Ship 5 4 W window
-open Ship 5 6 N window
-open Ship 6 5 S window
+Cp. C.. Cp. E.. E.. E..
+C.. C.. C.. E.. Ex. E..
+Aa. A.. Aa. A.. A.. A..
+Bk. B.. B.. D.. Db1 Db1
+B.. Bk. B.. D.. D.. D..
+B.. B.. B.. D.. D.. D..
+open Ship 2 6 S door
+open Ship 4 2 N door
+open Ship 4 4 N door
+open Ship 4 1 N window
+open Ship 5 1 W window
+open Ship 6 3 S window
+open Ship 4 6 N window
+open Ship 5 6 E window
+open Ship 6 6 S window
+open Ship 1 4 W window
+open Ship 2 4 S window
+open Ship 2 5 S window
 person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
 person E Eva f
-silent V Vince m
-clue A is in B
-clue B is col 3
-clue B is beside e
-clue C is corner
-clue D is beside j
-clue D is col 6
-clue E is on l
-extra A is col 2
-extra C is col 1
-extra E is in A
-solution A=1:5:2 B=1:2:3 C=1:6:1 D=1:1:6 E=1:4:4 V=1:3:5
+silent V Vera f
+clue A is in C
+clue B is on p
+clue C is beside k
+clue C is col 3
+clue D is beside a
+clue E is col 6
+clue E is on b
+extra A is row 2
+solution A=1:2:2 B=1:1:1 C=1:5:3 D=1:3:4 E=1:4:6 V=1:6:5
 ''',
   '''
 case book-cat-07-62
@@ -12177,47 +12177,47 @@ title The Starlit Cat Treat Bag in the Cafe
 setting city
 area A Street
 area B Square
-area C Cafe
+area C Bank
 area D Park
-area E Bank
+area E Cafe
 kind a sit car
 kind u sit bus
-kind t block table
+kind y block bank teller counter
 kind c sit chair
 kind e sit tree
-kind y block bank teller counter
-climb t y
+kind k block counter
+climb y k
 grid City 6 6
-B.. B.. B.. C.. C.. C..
-Bu2 Bu2 Bu2 C.. C.. C..
-B.. B.. B.. Ct. Cc. C..
+B.. Bu2 B.. Cc. C.. C..
+B.. Bu2 B.. Cy3 Cy3 C..
+B.. Bu2 B.. C.. C.. C..
 A.. A.. Aa1 Aa1 A.. A..
-D.. De. D.. E.. Ey3 E..
-D.. D.. D.. E.. Ey3 E..
-open City 3 6 S door
-open City 5 6 N door
-open City 1 5 N window
+D.. D.. D.. E.. E.. Ek4
+De. De. D.. E.. E.. Ek4
+open City 3 5 S door
+open City 5 5 N door
+open City 1 4 N window
+open City 2 4 W window
 open City 2 6 E window
-open City 3 4 S window
-open City 5 4 W window
+open City 5 6 N window
 open City 6 4 S window
-open City 6 4 W window
+open City 6 6 E window
 person A Anna f
 person B Bea f
-person C Carl m
-person D Dan m
-person E Eva f
-silent V Vince m
-clue A is in B
+person C Cora f
+person D Dana f
+person E Eli m
+silent V Vicky f
+clue A is in E
 clue B is corner
-clue C is beside a
-clue D is on y
-clue D is row 6
-clue E is beside c
-clue E is col 6
-extra A is on u
-extra B is row 1
-solution A=1:2:3 B=1:1:1 C=1:4:2 D=1:6:5 E=1:3:6 V=1:5:4
+clue C is on a
+clue D is beside u
+clue D is row 3
+clue E is col 3
+clue E is beside e
+extra A is beside k
+extra B is col 6
+solution A=1:5:5 B=1:1:6 C=1:4:4 D=1:3:1 E=1:6:3 V=1:2:2
 ''',
   '''
 case cat-easy-149
@@ -12277,47 +12277,48 @@ case cat-easy-150
 title The Starlit Sock in the Bow
 setting ship
 area A Deck
-area B Galley
-area C Bow
-area D Hold
-area E Bridge
-kind k block crate
-kind i block kitchen worktop
+area B Cabin
+area C Bridge
+area D Bow
+area E Galley
 kind y sit deckchair
+kind b sit bed
 kind x block ship wheel
-climb k i
+kind p sit rope coil
+kind i block kitchen worktop
+climb i
 grid Ship 6 6
-C.. Cy. C.. D.. D.. D..
-C.. C.. C.. Dk. Dk. D..
-C.. C.. Cy. D.. D.. D..
-Ak. Ak. A.. A.. A.. A..
-Ex. E.. E.. B.. B.. Bi1
-E.. E.. Ex. B.. B.. Bi1
+D.. D.. Dp. B.. Bb1 Bb1
+D.. D.. Dp. B.. B.. B..
+D.. D.. D.. B.. B.. B..
+A.. A.. Ay. A.. Ay. A..
+C.. Cx. C.. E.. Ei2 Ei2
+C.. C.. C.. E.. E.. E..
 open Ship 3 6 S door
-open Ship 5 3 N door
-open Ship 5 5 N door
-open Ship 5 6 E window
-open Ship 6 6 S window
-open Ship 1 6 N window
+open Ship 5 1 N door
+open Ship 5 4 N door
+open Ship 1 5 N window
 open Ship 1 6 E window
-open Ship 3 5 S window
-open Ship 5 1 W window
+open Ship 2 6 E window
 open Ship 5 2 N window
-person A Anna f
-person B Ben m
+open Ship 6 3 S window
+open Ship 6 4 S window
+open Ship 6 6 S window
+person A Adam m
+person B Bea f
 person C Cora f
-person D Dana f
-person E Eva f
-silent V Victor m
-clue A is col 6
-clue A is beside k
-clue B is beside x
-clue B is corner
-clue C is beside i
+person D Dan m
+person E Eli m
+silent V Vicky f
+clue A is beside p
+clue A is row 3
+clue B is row 1
+clue B is beside b
+clue C is in C
+clue C is row 5
 clue D is on y
-clue E is on k
-extra E is row 4
-solution A=1:2:6 B=1:6:1 C=1:5:5 D=1:3:3 E=1:4:2 V=1:1:4
+clue E is beside x
+solution A=1:3:3 B=1:1:4 C=1:5:1 D=1:4:5 E=1:6:2 V=1:2:6
 ''',
   '''
 case cat-easy-151
@@ -12690,48 +12691,47 @@ solution A=1:2:5 B=1:4:6 C=1:3:4 D=1:5:2 E=1:1:1 V=1:6:3
 ''',
   '''
 case cat-easy-159
-title The Last Sardine Tin in the Cafe
+title The Lost Sardine Tin in the Path
 setting park
 area A Path
-area B Pond
-area C Cafe
-area D Playground
-area E Rose Garden
+area B Playground
+area C Lawn
+area D Pond
+area E Cafe
 area F Stream
-closed B F
-kind n sit bench
-kind v block duck
+closed D F
+kind u block bush
+kind g sit seesaw
+kind 3 block bamboo
+kind b sit boat
 kind t block table
 kind c sit chair
-kind g sit seesaw
-kind y block rose bush
 kind 0 sit plank bridge
 climb t
 grid Park 6 6
-B.. B.. Bv. Ey. E.. E..
-Bv. B.. B.. Ey. E.. E..
-F.. F.. F.. F0. F.. F0.
-A.. A.. An. A.. A.. An.
-D.. D.. Dg1 Dg1 C.. C..
-Dn. D.. D.. D.. Cc. Ct.
+C.. C.. C.. C.. Db3 D..
+C32 C32 C.. C.. Db3 D..
+F0. F.. F.. F0. F.. F..
+A.. Au. A.. A.. A.. A..
+B.. B.. B.. Bg1 E.. Ec.
+B.. B.. B.. Bg1 E.. Et.
 open Park 5 5 N door
-open Park 5 6 N window
-open Park 6 6 E window
+open Park 6 5 S window
+open Park 6 6 S window
 person A Adam m
 person B Bea f
 person C Carl m
 person D Dan m
-person E Eva f
-silent V Victor m
-clue A is in A
-clue A is beside n
-clue B is in E
-clue C is beside y
-clue C is row 1
-clue D is on n
-clue E is on 0
-extra B is row 2
-solution A=1:4:2 B=1:2:6 C=1:1:5 D=1:6:1 E=1:3:4 V=1:5:3
+person E Eli m
+silent V Vanda f
+clue A is beside u
+clue B is on c
+clue C is in C
+clue D is row 3
+clue E is beside 3
+clue E is row 2
+extra C is row 1
+solution A=1:4:1 B=1:5:6 C=1:1:2 D=1:3:4 E=1:2:3 V=1:6:5
 ''',
   '''
 case book-cat-08-73
@@ -12826,53 +12826,53 @@ solution A=1:3:2 B=1:6:6 C=1:1:3 D=1:4:4 E=1:2:1 V=1:5:5
 ''',
   '''
 case cat-easy-162
-title The Sleepy Kitten in the Bow
+title The Sleepy Kitten in the Bridge
 setting ship
 area A Deck
-area B Bow
-area C Hold
-area D Galley
-area E Cabin
+area B Bridge
+area C Cabin
+area D Bow
+area E Hold
 kind k block crate
-kind a block anchor winch
-kind l sit barrel
-kind i block kitchen worktop
+kind x block ship wheel
 kind b sit bed
-climb k i
+kind p sit rope coil
+kind l sit barrel
+climb k
 grid Ship 6 6
-B.. B.. B.. E.. Eb2 Eb2
-Ba. B.. Ba. E.. E.. E..
-Ak. A.. A.. A.. A.. Ak.
-D.. D.. Di1 Cl. C.. C..
-D.. D.. Di1 Cl. C.. C..
-D.. D.. D.. C.. C.. C..
-open Ship 2 4 S door
+Dp. D.. Dp. B.. B.. B..
+D.. D.. D.. Bx. B.. B..
+A.. A.. Ak. A.. Ak. A..
+El. E.. E.. Cb1 C.. C..
+E.. E.. E.. Cb1 C.. C..
+E.. E.. El. C.. C.. C..
+open Ship 2 6 S door
 open Ship 4 2 N door
-open Ship 4 5 N door
-open Ship 4 6 E window
+open Ship 4 6 N door
+open Ship 1 5 N window
+open Ship 2 4 S window
+open Ship 2 6 E window
+open Ship 4 4 N window
+open Ship 4 5 N window
 open Ship 5 6 E window
-open Ship 6 5 S window
-open Ship 4 1 W window
+open Ship 4 3 N window
 open Ship 5 1 W window
 open Ship 6 3 S window
-open Ship 1 4 W window
-open Ship 1 5 N window
-open Ship 2 4 W window
-person A Adam m
-person B Bea f
-person C Cora f
+person A Anna f
+person B Ben m
+person C Carl m
 person D Dana f
 person E Eva f
-silent V Vanda f
-clue A is in D
-clue B is beside b
-clue B is col 4
-clue C is on k
-clue D is beside i
-clue D is row 4
-clue E is on i
-extra A is row 6
-solution A=1:6:1 B=1:1:4 C=1:3:6 D=1:4:2 E=1:5:3 V=1:2:5
+silent V Val m
+clue A is on k
+clue B is col 3
+clue B is beside l
+clue C is beside b
+clue D is row 2
+clue D is beside p
+clue E is in C
+extra E is col 6
+solution A=1:3:5 B=1:5:3 C=1:6:4 D=1:2:1 E=1:4:6 V=1:1:2
 ''',
   '''
 case cat-easy-163
@@ -13233,96 +13233,90 @@ solution A=1:3:1 B=1:2:3 C=1:4:5 D=1:5:4 E=1:1:2 V=1:6:6
 ''',
   '''
 case cat-easy-171
-title The Shy Mouse in the Cafe
+title The Shy Mouse in the Path
 setting park
 area A Path
-area B Rose Garden
-area C Lawn
-area D Cafe
+area B Playground
+area C Rose Garden
+area D Lawn
 area E Pond
 area F Stream
 closed E F
-kind u block bush
+kind n sit bench
+kind s sit slide
 kind y block rose bush
-kind h block hedge
-kind m block flower bed
-kind t block table
-kind c sit chair
+kind p sit picnic blanket
+kind e sit tree
 kind b sit boat
 kind 0 sit plank bridge
-climb t
 grid Park 6 6
-E.. Eb3 F.. Au. B.. Bh1
-E.. Eb3 F.. A.. B.. Bh1
-C.. C.. F.. A.. B.. B..
-C.. C.. F0. A.. B.. By.
-C.. Cm2 F.. Au. D.. Dc.
-Cm2 Cm2 F0. A.. D.. Dt.
-open Park 6 5 W door
-open Park 5 6 N window
-open Park 6 5 S window
-person A Adam m
+D.. De. F.. A.. B.. Bs1
+D.. D.. F.. An. B.. Bs1
+D.. D.. F.. A.. B.. B..
+Dp2 Dp2 F0. A.. E.. E..
+C.. Cy. F.. A.. E.. E..
+C.. C.. F0. An. Eb3 Eb3
+person A Anna f
 person B Bea f
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eli m
 silent V Vera f
-clue A is row 1
-clue B is beside u
-clue C is in C
-clue C is row 5
-clue D is beside m
-clue E is on 0
-solution A=1:1:5 B=1:2:4 C=1:5:1 D=1:4:2 E=1:6:3 V=1:3:6
+clue A is row 5
+clue B is in E
+clue C is beside p
+clue C is col 1
+clue D is in F
+clue E is on s
+clue E is row 2
+solution A=1:5:4 B=1:6:5 C=1:3:1 D=1:4:3 E=1:2:6 V=1:1:2
 ''',
   '''
 case cat-easy-172
 title The Shy Kitten in the Street
 setting city
 area A Street
-area B Shop
+area B Bank
 area C Square
-area D Cafe
-area E Bank
-kind m block lamp
-kind s block shelf
-kind u sit bus
-kind o block long table
-kind c sit chair
+area D Shop
+area E Park
+kind a sit car
 kind y block bank teller counter
-climb s o y
+kind r block floor lamp
+kind u sit bus
+kind s block shelf
+kind e sit tree
+climb y s
 grid City 6 6
-B.. Bs. B.. E.. E.. Ey3
-Bs. B.. B.. E.. E.. Ey3
-A.. Am. A.. A.. A.. A..
-Cu1 Cu1 Cu1 D.. Do2 D..
-C.. C.. C.. Dc. Do2 D..
-C.. C.. C.. D.. D.. D..
-open City 2 3 S door
-open City 2 4 S door
-open City 4 4 N door
-open City 1 1 N window
-open City 2 1 W window
-open City 4 6 E window
-open City 5 6 E window
-open City 6 4 S window
+C.. C.. Cu3 By2 By2 B..
+C.. C.. Cu3 B.. B.. B..
+C.. C.. Cu3 B.. B.. Br.
+A.. A.. Aa1 Aa1 A.. A..
+Ee. Ee. E.. Ds. D.. D..
+E.. E.. E.. D.. D.. Ds.
+open City 3 5 S door
+open City 5 6 N door
 open City 1 6 N window
-open City 2 6 E window
+open City 1 6 E window
+open City 2 4 W window
+open City 5 5 N window
+open City 6 4 S window
+open City 6 6 E window
 person A Adam m
-person B Bea f
-person C Cora f
-person D Dan m
+person B Ben m
+person C Carl m
+person D Dana f
 person E Eli m
-silent V Vlad m
-clue A is corner
-clue B is beside m
-clue C is beside c
-clue D is beside u
-clue E is on u
-clue E is col 3
-extra A is row 1
-extra C is col 4
-solution A=1:1:6 B=1:3:1 C=1:6:4 D=1:5:2 E=1:4:3 V=1:2:5
+silent V Vicky f
+clue A is on u
+clue A is row 1
+clue B is beside r
+clue C is beside a
+clue D is col 1
+clue D is corner
+clue E is in E
+extra E is on e
+solution A=1:1:3 B=1:2:6 C=1:4:5 D=1:6:1 E=1:5:2 V=1:3:4
 ''',
   '''
 case book-cat-09-83
@@ -13367,55 +13361,54 @@ solution A=1:3:4 B=1:6:5 C=1:5:1 D=1:2:2 E=1:4:3 V=1:1:6
 ''',
   '''
 case cat-easy-174
-title The Cosy Ball of Wool in the Cabin
+title The Cosy Ball of Wool in the Deck
 setting ship
 area A Deck
-area B Galley
-area C Cabin
-area D Bow
-area E Hold
-kind p sit rope coil
-kind i block kitchen worktop
-kind b sit bed
-kind y sit deckchair
+area B Hold
+area C Galley
+area D Bridge
+area E Bow
+kind q sit lifeboat
 kind k block crate
-climb i k
+kind j sit cargo pallet
+kind i block kitchen worktop
+kind x block ship wheel
+kind l sit barrel
+climb k i
 grid Ship 6 6
-D.. D.. Dy. B.. B.. Bi1
-D.. D.. D.. B.. B.. Bi1
-A.. Ap. A.. A.. A.. Ap.
-C.. Cb2 Cb2 E.. E.. E..
-C.. C.. C.. Ek. E.. E..
-C.. C.. C.. E.. E.. Ek.
+El. E.. E.. C.. C.. Ci3
+E.. E.. E.. C.. C.. Ci3
+A.. Aq1 Aq1 A.. A.. A..
+B.. Bk. B.. D.. D.. D..
+B.. B.. B.. D.. D.. D..
+Bj2 Bj2 B.. D.. Dx. D..
 open Ship 2 5 S door
 open Ship 4 1 N door
-open Ship 4 5 N door
-open Ship 1 4 N window
-open Ship 1 4 W window
-open Ship 2 4 S window
+open Ship 4 6 N door
 open Ship 4 1 W window
+open Ship 4 3 N window
 open Ship 5 1 W window
-open Ship 6 2 S window
+open Ship 1 4 W window
+open Ship 1 6 N window
+open Ship 2 6 S window
 open Ship 4 4 N window
-open Ship 4 6 N window
 open Ship 5 6 E window
-person A Anna f
-person B Ben m
+open Ship 6 5 S window
+person A Adam m
+person B Bea f
 person C Cora f
 person D Dana f
 person E Eli m
-silent V Vlad m
-clue A is beside p
-clue B is beside b
-clue C is on b
-clue C is col 3
-clue D is col 5
-clue D is in E
-clue E is corner
-extra B is row 5
-extra D is beside k
-extra E is row 1
-solution A=1:3:1 B=1:5:2 C=1:4:3 D=1:6:5 E=1:1:6 V=1:2:4
+silent V Victor m
+clue A is beside q
+clue B is in E
+clue C is col 5
+clue D is beside l
+clue E is beside j
+clue E is col 1
+extra B is col 3
+extra C is in D
+solution A=1:3:4 B=1:2:3 C=1:4:5 D=1:1:2 E=1:5:1 V=1:6:6
 ''',
   '''
 case cat-easy-175
@@ -13773,94 +13766,94 @@ solution A=1:2:2 B=1:4:3 C=1:3:4 D=1:5:5 E=1:1:1 V=1:6:6
 ''',
   '''
 case cat-easy-183
-title The Missing Fish in the Path
+title The Missing Fish in the Playground
 setting park
 area A Path
-area B Lawn
+area B Playground
 area C Pond
 area D Cafe
 area E Rose Garden
 area F Stream
 closed C F
 kind n sit bench
-kind h block hedge
-kind q block reeds
-kind t block table
+kind w sit swing
+kind d sit raft
+kind o block long table
 kind c sit chair
 kind y block rose bush
 kind 0 sit plank bridge
-climb t
+climb o
 grid Park 6 6
-E.. E.. F0. A.. C.. Cq2
-Ey. E.. F.. An. Cq2 Cq2
-B.. B.. F0. A.. C.. C..
 B.. B.. F.. A.. C.. C..
-B.. B.. F.. A.. D.. Dc.
-Bh1 Bh1 F.. A.. D.. Dt.
+B.. Bw. F0. An. Cd1 Cd1
+B.. B.. F.. An. C.. C..
+Ey. Ey. F0. A.. C.. C..
+E.. E.. F.. A.. Dc. Do2
+E.. E.. F.. A.. D.. Do2
 open Park 6 5 W door
 open Park 5 5 W window
-open Park 5 6 E window
-person A Adam m
+open Park 6 6 E window
+person A Anna f
 person B Ben m
 person C Carl m
 person D Dana f
-person E Eli m
-silent V Val m
-clue A is row 5
-clue A is beside c
-clue B is on 0
-clue C is on n
-clue D is row 4
-clue E is in E
-clue E is col 2
-extra D is in B
-solution A=1:5:5 B=1:3:3 C=1:2:4 D=1:4:1 E=1:1:2 V=1:6:6
+person E Eva f
+silent V Vicky f
+clue A is in B
+clue B is on w
+clue C is in F
+clue D is on n
+clue E is on c
+extra A is row 1
+solution A=1:1:1 B=1:2:2 C=1:4:3 D=1:3:4 E=1:5:5 V=1:6:6
 ''',
   '''
 case cat-easy-184
-title The Dusty Ball of Wool in the Park
+title The Dusty Ball of Wool in the Cafe
 setting city
 area A Street
-area B Cafe
-area C Park
-area D Square
+area B Square
+area C Shop
+area D Cafe
 area E Bank
 kind m block lamp
+kind w block flower bed
+kind s block shelf
 kind x block corner cafe counter
-kind h block hedge
-kind e sit tree
 kind y block bank teller counter
-climb x y
+climb s x y
 grid City 6 6
-D.. D.. De. E.. E.. Ey3
-D.. D.. D.. E.. E.. Ey3
-A.. Am. A.. Am. A.. A..
-Ch2 Ch2 C.. B.. B.. B..
-C.. C.. C.. Bx1 Bx1 B..
-C.. C.. C.. Bx1 B.. B..
+E.. Ey3 E.. Cs. C.. C..
+E.. Ey3 E.. Cs. C.. C..
+A.. A.. A.. Am. A.. A..
+B.. B.. B.. Dx2 Dx2 D..
+Bw1 Bw1 B.. Dx2 D.. D..
+B.. Bw1 B.. D.. D.. D..
+open City 2 3 S door
 open City 2 5 S door
-open City 4 5 N door
-open City 4 4 N window
-open City 5 6 E window
-open City 6 4 S window
-open City 1 4 W window
+open City 4 6 N door
+open City 1 4 N window
 open City 1 5 N window
-open City 1 6 E window
+open City 4 6 E window
+open City 5 6 E window
+open City 6 6 S window
+open City 1 2 N window
+open City 1 3 N window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
 person D Dan m
-person E Eva f
-silent V Vicky f
-clue A is on e
-clue B is on x
-clue C is beside h
-clue C is col 2
-clue D is in D
-clue E is beside m
-extra B is col 4
-extra D is row 2
-solution A=1:1:3 B=1:6:4 C=1:5:2 D=1:2:1 E=1:3:5 V=1:4:6
+person E Eli m
+silent V Vlad m
+clue A is in B
+clue A is corner
+clue B is in D
+clue C is beside m
+clue D is beside x
+clue E is beside y
+clue E is row 1
+extra B is row 5
+solution A=1:6:1 B=1:5:4 C=1:3:5 D=1:4:6 E=1:1:3 V=1:2:2
 ''',
   '''
 case cat-easy-185
@@ -14300,90 +14293,92 @@ solution A=1:3:5 B=1:6:2 C=1:4:4 D=1:1:1 E=1:2:3 V=1:5:6
 ''',
   '''
 case cat-easy-195
-title The Missing Toy Bird in the Path
+title The Missing Toy Bird in the Lawn
 setting park
 area A Path
-area B Pond
-area C Rose Garden
-area D Lawn
-area E Playground
+area B Lawn
+area C Playground
+area D Rose Garden
+area E Pond
 area F Stream
-closed B F
+closed E F
 kind h block hedge
-kind v block duck
+kind e sit tree
+kind w sit swing
 kind y block rose bush
-kind p sit picnic blanket
-kind s sit slide
+kind b sit boat
 kind 0 sit plank bridge
 grid Park 6 6
-C.. Cy. D.. D.. D.. D..
-C.. C.. Dp2 Dp2 D.. D..
-F.. F.. F0. F.. F0. F..
-A.. A.. A.. A.. Ah1 Ah1
-E.. E.. E.. B.. B.. B..
-Es3 Es3 E.. Bv. Bv. B..
-person A Adam m
-person B Bea f
+D.. D.. F0. Ah1 E.. Eb2
+D.. Dy. F.. Ah1 E.. Eb2
+B.. B.. F.. A.. E.. E..
+B.. B.. F0. A.. C.. C..
+Be. Be. F.. A.. C.. Cw.
+B.. B.. F.. A.. Cw. C..
+person A Anna f
+person B Ben m
 person C Carl m
 person D Dan m
 person E Eli m
-silent V Vlad m
-clue A is beside h
-clue B is in E
-clue C is on p
-clue D is on 0
-clue E is on s
-clue E is col 2
-extra B is beside s
-extra B is row 5
-solution A=1:4:4 B=1:5:1 C=1:2:3 D=1:3:5 E=1:6:2 V=1:1:6
+silent V Val m
+clue A is row 3
+clue B is in A
+clue B is row 5
+clue C is beside w
+clue C is row 4
+clue D is in F
+clue E is beside y
+extra A is in B
+solution A=1:3:2 B=1:5:4 C=1:4:6 D=1:1:3 E=1:2:1 V=1:6:5
 ''',
   '''
 case cat-easy-196
-title The Twinkling Collar Bell in the Park
+title The Twinkling Collar Bell in the Cafe
 setting city
 area A Street
-area B Square
-area C Bank
-area D Park
+area B Bank
+area C Square
+area D Shop
 area E Cafe
-kind a sit car
-kind h block hedge
+kind m block lamp
 kind y block bank teller counter
+kind h block hedge
+kind d block clothes rack
+kind r block floor lamp
+kind o block long table
 kind c sit chair
-kind e sit tree
-kind k block counter
-climb y k
+climb y o
 grid City 6 6
-D.. D.. D.. E.. E.. E..
-De. D.. D.. E.. Ek4 Ek4
-A.. Aa1 Aa1 A.. A.. A..
-B.. B.. B.. C.. C.. C..
-B.. B.. B.. Cc. C.. C..
-B.. Bh2 Bh2 Cy3 Cy3 C..
-open City 2 4 S door
-open City 4 6 N door
-open City 4 5 N window
-open City 5 4 W window
+C.. C.. C.. Dr. D.. D..
+C.. C.. C.. D.. Dd3 Dd3
+C.. Ch2 Ch2 D.. D.. D..
+A.. A.. Am. A.. A.. A..
+B.. B.. By1 E.. Ec. Eo4
+B.. B.. By1 E.. E.. Eo4
+open City 3 6 S door
+open City 5 2 N door
+open City 5 4 N door
+open City 5 3 N window
+open City 6 1 S window
+open City 1 4 N window
+open City 2 4 W window
+open City 3 5 S window
+open City 5 6 E window
 open City 6 6 S window
-open City 1 4 W window
-open City 1 6 E window
-open City 2 6 S window
 person A Anna f
 person B Bea f
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eli m
-silent V Viola f
-clue A is in D
-clue B is col 2
-clue B is beside h
-clue C is on a
-clue D is on y
-clue E is on k
-clue E is col 5
-extra A is beside e
-solution A=1:1:1 B=1:5:2 C=1:3:3 D=1:6:4 E=1:2:5 V=1:4:6
+silent V Vanda f
+clue A is on o
+clue B is beside d
+clue C is on c
+clue D is row 4
+clue E is beside h
+extra B is beside r
+extra D is beside m
+solution A=1:6:6 B=1:2:4 C=1:5:5 D=1:4:2 E=1:3:1 V=1:1:3
 ''',
   '''
 case cat-easy-197
@@ -14706,52 +14701,51 @@ case cat-normal-004
 title The Magic Ball of Wool in the Bank
 setting city
 area A Street
-area B Cafe
-area C Bank
-area D Shop
+area B Bank
+area C Square
+area D Cafe
 area E Park
-kind m block lamp
-kind t block table
-kind c sit chair
+kind a sit car
 kind y block bank teller counter
-kind s block shelf
-kind w block flower bed
-climb t y s
+kind r block floor lamp
+kind n sit bench
+kind k block counter
+kind h block hedge
+climb y k
 grid City 6 6
-B.. Bc. B.. D.. D.. Ds.
-B.. Bt. B.. Ds. D.. D..
-Am. A.. A.. Am. A.. A..
-E.. E.. E.. C.. C.. C..
-E.. Ew2 Ew2 Cy1 Cy1 C..
-E.. Ew2 E.. C.. C.. Cc.
-open City 2 3 S door
-open City 2 6 S door
-open City 4 6 N door
-open City 1 1 W window
-open City 2 1 S window
-open City 4 4 W window
-open City 5 6 E window
+C.. C.. C.. B.. By2 By2
+Cn. C.. C.. B.. Br. B..
+C.. C.. Cn. B.. B.. B..
+A.. A.. Aa1 Aa1 A.. A..
+E.. Eh4 E.. D.. D.. D..
+E.. Eh4 E.. Dk3 Dk3 D..
+open City 3 5 S door
+open City 5 5 N door
+open City 1 4 W window
+open City 1 5 N window
+open City 2 4 W window
+open City 5 6 N window
 open City 6 4 W window
-open City 1 6 E window
-open City 2 5 S window
-person A Anna f
-person B Ben m
+open City 6 5 S window
+person A Adam m
+person B Bea f
 person C Carl m
 person D Dan m
-person E Eva f
-silent V Vince m
-clue A is areacorner
-clue B is line col y
-clue C only on c
-clue D is beside s
-clue E is beside y
-clue E is row 4
-extra A is line col w
-extra A is in E
-extra B is col 5
+person E Eli m
+silent V Vera f
+clue A offset C * -3
+clue B offset E 1 *
+clue B is line col h
+clue C is on y
+clue D only beside k
+clue D is line col r
+clue E with A
+extra A is in C
+extra A is col 3
 extra B is not border
-extra D is row 2
-solution A=1:6:3 B=1:3:5 C=1:1:2 D=1:2:6 E=1:4:4 V=1:5:1
+extra E is line col n
+extra E is beside n
+solution A=1:2:3 B=1:4:2 C=1:1:6 D=1:5:5 E=1:3:1 V=1:6:4
 ''',
   '''
 case cat-normal-005
@@ -14816,51 +14810,53 @@ case cat-normal-006
 title The Magic Collar Bell in the Deck
 setting ship
 area A Deck
-area B Bow
-area C Cabin
-area D Bridge
-area E Galley
+area B Bridge
+area C Galley
+area D Hold
+area E Bow
 kind p sit rope coil
-kind b sit bed
 kind x block ship wheel
 kind i block kitchen worktop
+kind c sit chair
+kind l sit barrel
 climb i
 grid Ship 6 6
-E.. E.. Ei2 Cb1 Cb1 C..
-E.. E.. Ei2 C.. C.. C..
-A.. A.. A.. Ap. A.. Ap.
-B.. Bp. B.. D.. D.. D..
-B.. B.. B.. Dx. D.. D..
-B.. Bp. B.. Dx. D.. D..
-open Ship 2 1 S door
+El. E.. E.. B.. B.. B..
+E.. E.. E.. B.. B.. Bx.
+A.. A.. A.. A.. A.. Ap.
+D.. Dl. D.. C.. Cc. Ci1
+D.. Dl. D.. C.. C.. Ci1
+D.. D.. D.. C.. C.. C..
 open Ship 2 5 S door
-open Ship 4 5 N door
-open Ship 1 6 E window
+open Ship 4 1 N door
+open Ship 4 4 N door
+open Ship 1 5 N window
 open Ship 2 4 S window
-open Ship 4 6 N window
+open Ship 2 4 W window
+open Ship 4 5 N window
+open Ship 5 6 E window
 open Ship 6 4 S window
-open Ship 6 5 S window
-open Ship 1 2 N window
-open Ship 2 2 S window
+open Ship 4 1 W window
+open Ship 4 2 N window
+open Ship 5 1 W window
 person A Adam m
 person B Bea f
-person C Cora f
-person D Dana f
-person E Eli m
-silent V Victor m
-clue A dir D -1 0
-clue B is beside p
-clue C is border
+person C Carl m
+person D Dan m
+person E Eva f
+silent V Val m
+clue A offset E -2 *
+clue B only beside x
 clue C is front door
-clue D is not beside x
-clue E dir A 0 1
-clue E is on i
-extra A is in B
-extra A is col 2
-extra B is in A
-extra D is line col p
-extra D is col 6
-solution A=1:5:2 B=1:3:5 C=1:2:1 D=1:6:6 E=1:1:3 V=1:4:4
+clue D dir A 1 -1
+clue D is corner
+clue E is line col l
+extra A is in E
+extra A is line row l
+extra C is line row i
+extra D is col 1
+extra E is front window
+solution A=1:1:3 B=1:2:5 C=1:4:4 D=1:6:1 E=1:3:2 V=1:5:6
 ''',
   '''
 case book-cat-01-10
@@ -15268,51 +15264,48 @@ solution A=1:6:4 B=1:5:3 C=1:3:1 D=1:4:2 E=1:2:6 V=1:1:5
 ''',
   '''
 case cat-normal-015
-title The Vanishing Toy Bird in the Lawn
+title The Vanishing Toy Bird in the Path
 setting park
 area A Path
-area B Cafe
-area C Playground
-area D Pond
-area E Lawn
+area B Pond
+area C Cafe
+area D Lawn
+area E Rose Garden
 area F Stream
-closed D F
-kind n sit bench
-kind o block long table
-kind c sit chair
-kind w sit swing
-kind v block duck
-kind m block flower bed
+closed B F
+kind u block bush
+kind q block reeds
+kind k block counter
+kind 3 block bamboo
+kind y block rose bush
 kind 0 sit plank bridge
-climb o
+climb k
 grid Park 6 6
-Dv. D.. F.. An. C.. C..
-D.. D.. F.. A.. Cw. C..
-E.. Em2 F0. A.. C.. C..
-Em2 Em2 F.. An. C.. Cw.
-E.. E.. F0. A.. Bc. Bo1
-E.. E.. F.. A.. B.. Bo1
+D.. D.. F.. Au. Bq1 Bq1
+D.. D.. F0. A.. Bq1 B..
+D.. D33 F.. A.. B.. B..
+D.. D33 F0. A.. B.. B..
+E.. E.. F.. Au. C.. Ck2
+Ey. E.. F.. A.. C.. Ck2
 open Park 6 5 W door
-open Park 5 5 N window
+open Park 5 5 W window
 open Park 6 5 S window
-person A Adam m
-person B Ben m
+person A Anna f
+person B Bea f
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eva f
-silent V Vera f
-clue A dir D -1 0
-clue A is on w
-clue B offset D * -2
-clue C is line row w
-clue D is not border
-clue E only beside m
-extra B is line col m
-extra B is line row o
-extra C is in A
-extra D only on 0
-extra E is line row c
-solution A=1:2:5 B=1:6:1 C=1:4:4 D=1:3:3 E=1:5:2 V=1:1:6
+silent V Viola f
+clue A offset E 1 *
+clue B only on k
+clue C is beside 3
+clue D is row 5
+clue E is line row 3
+extra A only on 0
+extra C is line row 0
+extra D is line col q
+extra E is col 4
+solution A=1:4:3 B=1:6:6 C=1:2:2 D=1:5:5 E=1:3:4 V=1:1:1
 ''',
   '''
 case book-cat-02-20
@@ -15413,62 +15406,59 @@ solution A=1:5:6 B=1:2:2 C=1:6:5 D=1:4:3 E=1:1:4 V=1:3:1
 ''',
   '''
 case cat-normal-018
-title The Vanishing Cat Treat Bag in the Hold
+title The Vanishing Cat Treat Bag in the Galley
 setting ship
 area A Deck
-area B Galley
+area B Bridge
 area C Hold
-area D Bridge
-area E Bow
-kind y sit deckchair
-kind i block kitchen worktop
+area D Bow
+area E Galley
 kind k block crate
-kind j sit cargo pallet
 kind x block ship wheel
-climb i k
+kind j sit cargo pallet
+kind h sit corner bench
+kind i block kitchen worktop
+climb k i
 grid Ship 6 6
-Ey. E.. E.. B.. B.. Bi1
-E.. E.. E.. B.. B.. Bi1
-A.. A.. A.. Ay. A.. Ay.
-C.. C.. C.. D.. D.. D..
-C.. Cj2 Cj2 D.. D.. Dx.
-C.. Ck. C.. D.. Dx. D..
-open Ship 2 5 S door
-open Ship 4 3 N door
+E.. Ei3 Ei3 B.. B.. Bx.
+E.. E.. E.. B.. B.. B..
+A.. Ak. A.. A.. A.. Ak.
+D.. D.. Dh2 C.. C.. C..
+D.. Dh2 Dh2 C.. Cj1 Cj1
+D.. D.. D.. Ck. C.. C..
+open Ship 2 3 S door
+open Ship 2 4 S door
 open Ship 4 5 N door
-open Ship 1 4 W window
-open Ship 1 5 N window
 open Ship 1 6 N window
-open Ship 4 1 N window
-open Ship 6 1 S window
-open Ship 6 1 W window
-open Ship 4 4 N window
+open Ship 1 6 E window
 open Ship 4 6 N window
 open Ship 6 4 S window
-person A Anna f
-person B Ben m
+open Ship 6 6 S window
+open Ship 1 3 N window
+open Ship 2 1 W window
+person A Adam m
+person B Bea f
 person C Carl m
 person D Dan m
 person E Eva f
-silent V Viola f
-clue A is not border
-clue A is beside k
-clue B is line col x
-clue B is front window
-clue C dir D 0 -1
-clue D offset A -2 *
-clue E with C
-clue E is beside y
-extra B is areacorner
-extra C is in E
-extra D is in A
-extra D is front door
-extra E is border
-solution A=1:5:2 B=1:4:6 C=1:1:3 D=1:3:5 E=1:2:1 V=1:6:4
+silent V Vicky f
+clue A offset D * -3
+clue B dir E 1 -1
+clue B only beside h
+clue C is line col h
+clue C is row 1
+clue D is beside x
+clue E is areacorner
+extra A is line col i
+extra A is line row k
+extra B is line row h
+extra E is in C
+extra E is row 4
+solution A=1:3:3 B=1:5:1 C=1:1:2 D=1:2:6 E=1:4:4 V=1:6:5
 ''',
   '''
 case cat-normal-019
-title The Last Sardine Tin in the Pier
+title The Last Sardine Tin in the Cafe
 setting beach
 area A Sea
 area B Pier
@@ -15847,91 +15837,87 @@ title The Last Feather Toy in the Path
 setting park
 area A Path
 area B Rose Garden
-area C Pond
-area D Playground
-area E Lawn
+area C Lawn
+area D Pond
+area E Playground
 area F Stream
-closed C F
-kind n sit bench
+closed D F
+kind h block hedge
 kind y block rose bush
+kind p sit picnic blanket
 kind v block duck
 kind w sit swing
-kind m block flower bed
 kind 0 sit plank bridge
 grid Park 6 6
-Em1 Em1 E.. E.. C.. C..
-E.. Em1 E.. E.. Cv. C..
-F0. F.. F.. F0. F.. F..
-An. An. A.. A.. A.. A..
-B.. B.. By. D.. Dw. D..
-B.. By. B.. D.. D.. D..
-person A Anna f
+D.. D.. F.. Ah1 E.. E..
+D.. Dv. F.. Ah1 Ew. E..
+C.. C.. F.. A.. Ew. E..
+C.. C.. F0. A.. B.. By.
+C.. C.. F.. A.. B.. B..
+Cp2 Cp2 F0. A.. B.. B..
+person A Adam m
 person B Ben m
 person C Cora f
 person D Dana f
-person E Eli m
-silent V Vlad m
-clue A offset C * -1
-clue B only beside m
-clue B is not border
-clue C is not in A
-clue D offset A -1 *
-clue E is line row w
-extra A is line row n
-extra C is in D
-extra C is areacorner
-extra D is row 3
-extra E is line col m
-solution A=1:4:5 B=1:2:3 C=1:6:6 D=1:3:1 E=1:5:2 V=1:1:4
+person E Eva f
+silent V Vicky f
+clue A is line col w
+clue B is line col v
+clue C is on 0
+clue D is row 4
+clue E is beside p
+extra A is border
+extra B is line col p
+extra D is not border
+extra D is line row 0
+solution A=1:1:5 B=1:3:2 C=1:6:3 D=1:4:4 E=1:5:1 V=1:2:6
 ''',
   '''
 case cat-normal-028
 title The Midnight Cat Treat Bag in the Square
 setting city
 area A Street
-area B Cafe
-area C Square
+area B Bank
+area C Shop
 area D Park
-area E Shop
-kind a sit car
-kind t block table
-kind c sit chair
+area E Square
+kind m block lamp
+kind y block bank teller counter
+kind d block clothes rack
 kind h block hedge
-kind s block shelf
-climb t s
+kind n sit bench
+climb y
 grid City 6 6
-D.. D.. D.. Es. E.. E..
-D.. Dh3 Dh3 Es. E.. E..
-Aa1 Aa1 A.. A.. A.. A..
-C.. C.. C.. B.. B.. B..
-Ch2 Ch2 C.. Bc. B.. B..
-C.. C.. C.. Bt. B.. B..
-open City 2 5 S door
-open City 4 5 N door
-open City 4 6 N window
-open City 4 6 E window
-open City 6 5 S window
-open City 1 4 N window
+En. E.. E.. C.. C.. C..
+En. E.. E.. Cd2 Cd2 C..
+A.. Am. A.. A.. Am. A..
+D.. D.. Dh3 B.. B.. B..
+D.. D.. Dh3 B.. B.. B..
+D.. D.. D.. B.. By1 By1
+open City 2 6 S door
+open City 4 4 N door
+open City 4 5 N window
+open City 5 6 E window
+open City 6 4 S window
 open City 1 5 N window
 open City 1 6 E window
-person A Adam m
+open City 2 4 W window
+person A Anna f
 person B Ben m
 person C Carl m
 person D Dana f
-person E Eva f
-silent V Vera f
-clue A is beside a
-clue B offset D 2 *
-clue C is line col a
-clue D only beside c
-clue E is front window
-extra B is beside h
-extra B is line row t
-extra C is areacorner
-extra C is in D
-extra D is line col c
-extra E only beside s
-solution A=1:3:3 B=1:6:2 C=1:2:1 D=1:4:4 E=1:1:5 V=1:5:6
+person E Eli m
+silent V Val m
+clue A dir C -1 1
+clue A is col 6
+clue B is on n
+clue C is beside h
+clue D only beside d
+clue D is areacorner
+clue E is row 3
+extra A is in B
+extra C is not border
+solution A=1:4:6 B=1:2:1 C=1:5:2 D=1:1:4 E=1:3:3 V=1:6:5
 ''',
   '''
 case cat-normal-029
@@ -16469,51 +16455,47 @@ case cat-normal-040
 title The Moonlit Sock in the Street
 setting city
 area A Street
-area B Shop
-area C Square
-area D Park
-area E Cafe
+area B Park
+area C Shop
+area D Bank
+area E Square
 kind a sit car
-kind d block clothes rack
-kind t block table
-kind j sit corner bench
 kind h block hedge
-kind c sit chair
-climb t
+kind d block clothes rack
+kind y block bank teller counter
+kind e sit tree
+climb y
 grid City 6 6
-Dh4 D.. D.. Ec. E.. E..
-Dh4 D.. D.. Et. E.. E..
+B.. Bh2 Bh2 C.. C.. C..
+B.. B.. Bh2 C.. C.. C..
+B.. B.. B.. Cd3 Cd3 C..
 A.. A.. Aa1 Aa1 A.. A..
-C.. C.. C.. B.. B.. B..
-Cj3 C.. C.. B.. B.. Bd2
-Cj3 Cj3 C.. B.. Bt. Bd2
-open City 2 6 S door
-open City 4 5 N door
-open City 4 4 N window
-open City 5 4 W window
+E.. Ee. E.. D.. D.. Dy4
+E.. E.. Ee. D.. D.. Dy4
+open City 3 6 S door
+open City 5 5 N door
+open City 1 5 N window
+open City 1 6 N window
+open City 3 4 W window
+open City 5 4 N window
 open City 6 4 S window
-open City 1 4 W window
-open City 1 6 E window
-open City 2 6 E window
+open City 6 6 S window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eva f
-silent V Val m
-clue A is on a
-clue B is in E
+silent V Viola f
+clue A only beside h
+clue B only beside a
 clue C is col 3
-clue C is in C
-clue D dir C 1 0
-clue D only beside t
-clue E is not border
-extra B is front window
-extra B is row 1
-extra C is areacorner
-extra D is in B
-extra E is in D
-solution A=1:3:4 B=1:1:6 C=1:4:3 D=1:5:5 E=1:2:2 V=1:6:1
+clue C is beside e
+clue D is on y
+clue E offset B -3 *
+extra A is line row h
+extra E is areacorner
+extra E is border
+solution A=1:2:2 B=1:4:5 C=1:5:3 D=1:6:6 E=1:1:4 V=1:3:1
 ''',
   '''
 case cat-normal-041
@@ -16573,58 +16555,53 @@ solution A=1:6:2 B=1:1:5 C=1:2:1 D=1:5:6 E=1:4:4 V=1:3:3
 ''',
   '''
 case cat-normal-042
-title The Starlit Kitten in the Hold
+title The Starlit Kitten in the Galley
 setting ship
 area A Deck
-area B Bridge
-area C Galley
-area D Hold
-area E Cabin
-kind p sit rope coil
-kind x block ship wheel
-kind i block kitchen worktop
+area B Hold
+area C Cabin
+area D Bow
+area E Galley
 kind l sit barrel
-kind j sit cargo pallet
+kind k block crate
 kind b sit bed
-climb i
+kind h sit corner bench
+kind i block kitchen worktop
+climb k i
 grid Ship 6 6
-C.. C.. C.. D.. D.. D..
-C.. C.. Ci1 Dl. D.. D..
-C.. C.. Ci1 D.. Dj2 Dj2
-Ap. A.. A.. A.. A.. A..
-Eb3 E.. E.. B.. Bx. B..
-Eb3 E.. E.. Bx. B.. B..
-open Ship 3 2 S door
-open Ship 3 4 S door
-open Ship 5 2 N door
-open Ship 5 6 N door
-open Ship 5 5 N window
-open Ship 6 6 S window
-open Ship 1 1 W window
-open Ship 1 2 N window
-open Ship 1 3 N window
-open Ship 1 6 N window
+Ei3 Ei3 E.. C.. Cb1 Cb1
+E.. E.. E.. C.. C.. C..
+A.. A.. A.. Al. A.. Al.
+D.. Dh2 Dh2 B.. B.. B..
+D.. D.. Dh2 B.. Bk. B..
+D.. D.. D.. Bk. B.. B..
+open Ship 2 3 S door
+open Ship 2 5 S door
+open Ship 4 5 N door
+open Ship 4 4 N window
+open Ship 5 6 E window
+open Ship 6 6 E window
+open Ship 1 5 N window
 open Ship 1 6 E window
-open Ship 3 6 S window
-open Ship 5 1 N window
-open Ship 6 3 S window
-person A Anna f
-person B Ben m
+open Ship 1 1 N window
+open Ship 1 2 N window
+person A Adam m
+person B Bea f
 person C Cora f
 person D Dan m
 person E Eva f
 silent V Vlad m
-clue A is front door
-clue B is corner
-clue C offset D * 1
-clue C is line row b
-clue D only on l
-clue E is line row x
-clue E is col 2
-extra A is line col j
-extra B is line col p
-extra C is line col x
-solution A=1:4:6 B=1:1:1 C=1:6:5 D=1:2:4 E=1:5:2 V=1:3:3
+clue A offset E 1 *
+clue A only beside h
+clue B is in C
+clue C is col 2
+clue C is beside i
+clue D is front window
+clue E is on l
+extra A is border
+extra B only on b
+extra D is line row k
+solution A=1:4:1 B=1:1:5 C=1:2:2 D=1:6:6 E=1:3:4 V=1:5:3
 ''',
   '''
 case cat-normal-043
@@ -17029,42 +17006,47 @@ case cat-normal-051
 title The Last Mouse in the Path
 setting park
 area A Path
-area B Rose Garden
-area C Playground
-area D Lawn
-area E Pond
+area B Cafe
+area C Lawn
+area D Pond
+area E Playground
 area F Stream
-closed E F
+closed D F
 kind u block bush
-kind y block rose bush
+kind o block long table
+kind c sit chair
+kind b sit boat
 kind s sit slide
-kind p sit picnic blanket
-kind v block duck
 kind 0 sit plank bridge
+climb o
 grid Park 6 6
-C.. C.. D.. D.. D.. D..
-Cs1 Cs1 D.. Dp2 Dp2 D..
-F.. F.. F0. F.. F0. F..
-A.. Au. A.. A.. A.. Au.
-Ev. E.. Ev. B.. B.. By.
-E.. E.. E.. B.. B.. B..
-person A Anna f
+C.. C.. F.. A.. D.. D..
+C.. Cu. F0. Au. Db2 Db2
+C.. Cu. F.. A.. D.. D..
+C.. C.. F0. Au. D.. D..
+E.. Es3 F.. A.. Bc. Bo1
+E.. Es3 F.. A.. B.. Bo1
+open Park 6 5 W door
+open Park 5 5 N window
+open Park 6 6 E window
+person A Adam m
 person B Ben m
 person C Cora f
 person D Dana f
-person E Eva f
-silent V Val m
-clue A is not on p
-clue B is on 0
-clue C dir A 1 1
-clue C dir B 1 -1
-clue D is row 2
-clue E is in D
-extra A is beside u
-extra C is areacorner
-extra D is in C
-extra E is line col v
-solution A=1:4:1 B=1:3:5 C=1:5:4 D=1:2:2 E=1:1:3 V=1:6:6
+person E Eli m
+silent V Viola f
+clue A dir D -1 -1
+clue B is beside u
+clue C is col 3
+clue D is line col c
+clue E offset B * -1
+clue E is corner
+extra A is in A
+extra A is not border
+extra B is in C
+extra B is line col u
+extra E is col 1
+solution A=1:3:4 B=1:4:2 C=1:2:3 D=1:6:5 E=1:1:1 V=1:5:6
 ''',
   '''
 case cat-normal-052
@@ -17073,47 +17055,51 @@ setting city
 area A Street
 area B Cafe
 area C Bank
-area D Square
-area E Park
+area D Park
+area E Shop
 kind m block lamp
-kind x block corner cafe counter
+kind t block table
+kind c sit chair
 kind y block bank teller counter
-kind e sit tree
-climb x y
+kind w block flower bed
+kind s block shelf
+climb t y s
 grid City 6 6
-D.. D.. D.. Bx1 Bx1 B..
-D.. D.. D.. Bx1 B.. B..
-D.. Dm. Dm. B.. B.. B..
-Am. A.. A.. A.. A.. A..
-E.. E.. Ee. C.. Cy2 C..
-E.. E.. E.. C.. Cy2 C..
-open City 3 4 S door
-open City 5 6 N door
-open City 1 4 N window
+D.. D.. D.. C.. C.. Cy1
+D.. Dw2 D.. C.. C.. Cy1
+Dw2 Dw2 D.. C.. C.. C..
+Am. A.. A.. Am. A.. A..
+B.. B.. Bt. E.. E.. E..
+B.. B.. Bc. Es. E.. Es.
+open City 3 6 S door
+open City 5 2 N door
+open City 5 5 N door
+open City 5 3 N window
+open City 6 1 W window
 open City 1 4 W window
 open City 1 6 E window
-open City 5 4 N window
-open City 6 4 S window
+open City 2 6 E window
+open City 5 6 E window
 open City 6 6 E window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dana f
-person E Eva f
-silent V Vince m
-clue A is beside m
-clue B offset E * 3
-clue B is border
-clue C is in D
+person E Eli m
+silent V Vera f
+clue A only beside m
+clue B is line col m
+clue B is line row t
+clue C is front window
+clue D offset C * 1
 clue D is areacorner
-clue D is not in C
-clue E offset C -2 *
-extra A is line row x
-extra B is in C
-extra C is col 1
-extra D is front door
-extra E is col 2
-solution A=1:2:3 B=1:6:5 C=1:3:1 D=1:4:6 E=1:1:2 V=1:5:4
+clue E dir A 1 -1
+extra A is front door
+extra C is line row y
+extra D is line col s
+extra E is line row s
+extra E is in B
+solution A=1:4:5 B=1:5:1 C=1:1:3 D=1:3:4 E=1:6:2 V=1:2:6
 ''',
   '''
 case book-cat-05-46
@@ -17163,55 +17149,57 @@ case cat-normal-054
 title The Last Ball of Wool in the Galley
 setting ship
 area A Deck
-area B Bridge
+area B Hold
 area C Bow
 area D Galley
-area E Cabin
+area E Bridge
+kind q sit lifeboat
+kind l sit barrel
+kind j sit cargo pallet
 kind p sit rope coil
-kind x block ship wheel
 kind e block corner counter
-kind b sit bed
+kind x block ship wheel
 climb e
 grid Ship 6 6
-C.. C.. Cp. E.. Eb2 Eb2
-C.. Cp. C.. E.. E.. E..
-Ap. A.. A.. A.. A.. A..
-B.. Bx. B.. D.. D.. D..
-B.. B.. Bx. De1 De1 D..
-B.. B.. B.. D.. De1 D..
-open Ship 2 5 S door
-open Ship 4 3 N door
-open Ship 4 5 N door
+C.. C.. C.. E.. Ex. E..
+C.. Cp. Cp. E.. E.. E..
+A.. Aq1 Aq1 A.. A.. A..
+B.. B.. B.. D.. D.. D..
+Bj2 Bj2 B.. De3 De3 D..
+B.. Bl. B.. D.. De3 D..
+open Ship 2 4 S door
+open Ship 4 1 N door
+open Ship 4 4 N door
 open Ship 4 1 W window
-open Ship 5 1 W window
-open Ship 6 1 W window
+open Ship 4 2 N window
+open Ship 6 2 S window
 open Ship 4 6 N window
 open Ship 5 6 E window
-open Ship 6 5 S window
-open Ship 1 4 W window
-open Ship 1 6 N window
-open Ship 2 4 W window
-person A Adam m
-person B Ben m
-person C Cora f
-person D Dan m
-person E Eli m
-silent V Victor m
-clue A is areacorner
-clue A is line row e
-clue B is on p
-clue B offset C -1 *
-clue C offset A * -1
-clue D is in D
-clue E is line col p
-clue E is front door
-extra A is beside e
-extra B is line col x
-extra C is not border
-extra C is row 3
-extra D only on e
-extra D is row 5
-solution A=1:6:6 B=1:2:2 C=1:3:5 D=1:5:4 E=1:4:3 V=1:1:1
+open Ship 6 4 S window
+open Ship 1 4 N window
+open Ship 1 6 E window
+open Ship 2 6 S window
+person A Anna f
+person B Bea f
+person C Carl m
+person D Dana f
+person E Eva f
+silent V Vera f
+clue A offset B * 1
+clue A is not beside x
+clue B is in A
+clue C is in C
+clue C is corner
+clue D dir E 0 -1
+clue D is line row l
+clue E alone
+clue E is line row j
+extra A is col 6
+extra B is line row q
+extra B is not border
+extra D only beside l
+extra E only on e
+solution A=1:2:6 B=1:3:5 C=1:1:1 D=1:6:3 E=1:5:4 V=1:4:2
 ''',
   '''
 case cat-normal-055
@@ -17616,100 +17604,102 @@ solution A=1:4:4 B=1:2:7 C=1:1:2 D=1:5:3 E=1:6:5 F=1:7:1 V=1:3:6
 ''',
   '''
 case cat-normal-063
-title The Shiny Fish in the Rose Garden
+title The Shiny Fish in the Playground
 setting park
 area A Path
-area B Pond
-area C Cafe
-area D Rose Garden
-area E Playground
+area B Playground
+area C Lawn
+area D Pond
+area E Cafe
 area F Stream
-closed B F
+closed D F
 kind u block bush
-kind v block duck
-kind o block long table
-kind c sit chair
-kind y block rose bush
-kind w sit swing
+kind g sit seesaw
+kind l sit long bench
+kind 2 block waterfall
+kind k block counter
 kind 0 sit plank bridge
-climb o
+climb k
 grid Park 6 6
-B.. B.. F.. A.. D.. D..
-Bv. B.. F.. A.. D.. D..
-B.. B.. F.. Au. D.. D..
-E.. E.. F0. A.. Dy. Dy.
-E.. Ew. F.. A.. C.. Cc.
-Ew. E.. F0. A.. Co1 Co1
-open Park 5 5 W door
-open Park 5 5 N window
-open Park 6 6 S window
+Cl2 Cl2 Cl2 C.. D.. D..
+C.. C.. C.. C.. D2. D..
+F.. F0. F.. F0. F.. F..
+Au. A.. A.. A.. A.. A..
+B.. B.. B.. B.. E.. E..
+Bg1 Bg1 B.. B.. Ek3 Ek3
+open Park 5 5 N door
+open Park 5 6 E window
+open Park 6 5 S window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dana f
 person E Eli m
-silent V Victor m
-clue A offset C * -1
-clue B is not in E
-clue C is line row u
-clue D offset B -2 *
-clue D is line col v
-clue E only beside u
-extra A is col 5
-extra B is in F
-extra D is areacorner
-solution A=1:1:5 B=1:6:3 C=1:3:6 D=1:4:1 E=1:2:4 V=1:5:2
+silent V Vicky f
+clue A dir B -1 1
+clue A is row 2
+clue B is not beside g
+clue C is line col 2
+clue D offset B 2 *
+clue D is col 3
+clue E is in E
+extra A is not border
+extra B is line col l
+extra B is col 2
+extra C is front door
+extra D is in B
+extra E only on k
+solution A=1:2:4 B=1:3:2 C=1:4:5 D=1:5:3 E=1:6:6 V=1:1:1
 ''',
   '''
 case cat-normal-064
-title The Runaway Ball of Wool in the Shop
+title The Runaway Ball of Wool in the Park
 setting city
 area A Street
-area B Square
-area C Bank
-area D Park
-area E Shop
+area B Cafe
+area C Square
+area D Bank
+area E Park
 kind m block lamp
+kind k block counter
+kind i block bin
 kind y block bank teller counter
 kind h block hedge
-kind s block shelf
-climb y s
+climb k y
 grid City 6 6
-B.. B.. B.. C.. C.. Cy1
-B.. B.. B.. C.. C.. Cy1
-B.. Bm. Bm. C.. C.. C..
-A.. A.. Am. Am. A.. A..
-D.. D.. Dh2 E.. Es. E..
-D.. D.. Dh2 Es. E.. E..
-open City 3 6 S door
-open City 5 6 N door
+Eh3 E.. E.. Dy2 D.. D..
+Eh3 E.. E.. Dy2 D.. D..
+A.. Am. A.. A.. Am. A..
+Ci. C.. C.. B.. B.. B..
+C.. C.. Ci. B.. B.. Bk1
+C.. C.. C.. B.. B.. Bk1
+open City 2 6 S door
+open City 4 4 N door
+open City 4 6 E window
+open City 5 4 W window
+open City 6 4 S window
 open City 1 5 N window
 open City 1 6 N window
-open City 3 4 W window
-open City 5 5 N window
-open City 6 4 W window
-open City 6 6 S window
+open City 1 6 E window
 person A Anna f
-person B Ben m
-person C Cora f
+person B Bea f
+person C Carl m
 person D Dan m
-person E Eli m
-silent V Vanda f
-clue A dir B -1 0
+person E Eva f
+silent V Vicky f
+clue A offset C * 3
+clue A is border
 clue B alone
-clue C is row 1
-clue C is corner
-clue D offset A -1 *
-clue D is in C
-clue E is not on s
-clue E is front window
-extra A is in A
-extra A is beside m
-extra B is in D
-extra B is col 2
-extra D is line row m
-extra E is border
-solution A=1:4:5 B=1:5:2 C=1:1:1 D=1:3:4 E=1:6:6 V=1:2:3
+clue C is line col i
+clue C is line row i
+clue D with A
+clue E only on k
+extra A is in D
+extra B only beside m
+extra B is not border
+extra D is row 2
+extra D is line col m
+solution A=1:1:4 B=1:3:3 C=1:5:1 D=1:2:5 E=1:6:6 V=1:4:2
 ''',
   '''
 case cat-normal-065
@@ -18191,49 +18181,49 @@ solution A=1:2:4 B=1:1:6 C=1:4:1 D=1:3:5 E=1:5:2 V=1:6:3
 ''',
   '''
 case cat-normal-075
-title The Dusty Toy Bird in the Path
+title The Dusty Toy Bird in the Cafe
 setting park
 area A Path
-area B Playground
+area B Lawn
 area C Cafe
 area D Pond
 area E Rose Garden
 area F Stream
 closed D F
-kind h block hedge
-kind w sit swing
-kind o block long table
+kind n sit bench
+kind u block bush
+kind t block table
 kind c sit chair
-kind q block reeds
+kind b sit boat
 kind y block rose bush
 kind 0 sit plank bridge
-climb o
+climb t
 grid Park 6 6
-B.. B.. Bw. E.. E.. E..
-Bw. B.. B.. E.. Ey. Ey.
-F0. F.. F.. F.. F0. F..
-A.. Ah1 Ah1 A.. A.. A..
-Dq3 Dq3 D.. D.. C.. Co2
-Dq3 D.. D.. D.. Cc. Co2
+B.. B.. B.. B.. Ey. E..
+B.. Bu. Bu. B.. E.. E..
+F.. F0. F.. F.. F.. F0.
+A.. An. A.. A.. A.. A..
+D.. D.. D.. D.. C.. C..
+D.. D.. Db1 Db1 Cc. Ct.
 open Park 5 5 N door
+open Park 5 5 W window
 open Park 5 6 N window
-open Park 5 6 E window
-person A Anna f
+person A Adam m
 person B Bea f
-person C Cora f
-person D Dan m
-person E Eva f
-silent V Vicky f
-clue A is line col w
-clue B is front window
-clue C offset B -2 *
-clue D is not on c
-clue E is line col h
-extra A is beside w
-extra C is in F
-extra D only beside h
-extra E is row 1
-solution A=1:2:3 B=1:5:6 C=1:3:1 D=1:4:4 E=1:1:2 V=1:6:5
+person C Carl m
+person D Dana f
+person E Eli m
+silent V Vlad m
+clue A dir E 1 -1
+clue B is line row b
+clue C is line col y
+clue D is row 1
+clue E dir D 1 -1
+extra A is line row n
+extra C is front door
+extra D is line col b
+extra E is in F
+solution A=1:4:1 B=1:6:6 C=1:5:5 D=1:1:3 E=1:3:2 V=1:2:4
 ''',
   '''
 case book-cat-06-57
@@ -18344,61 +18334,56 @@ solution A=1:4:1 B=1:2:3 C=1:1:4 D=1:3:6 E=1:6:5 V=1:5:2
 ''',
   '''
 case cat-normal-078
-title The Missing Cat Treat Bag in the Deck
+title The Missing Cat Treat Bag in the Bridge
 setting ship
 area A Deck
-area B Bridge
+area B Bow
 area C Galley
-area D Cabin
-area E Hold
+area D Bridge
+area E Cabin
+kind k block crate
 kind a block anchor winch
+kind i block kitchen worktop
 kind x block ship wheel
-kind e block corner counter
 kind b sit bed
-kind l sit barrel
-climb e
+climb k i
 grid Ship 6 6
-Ce1 Ce1 C.. El. E.. E..
-C.. Ce1 C.. E.. E.. El.
-C.. C.. C.. E.. E.. E..
-Aa. A.. Aa. A.. A.. A..
-D.. D.. Db2 B.. Bx. Bx.
-D.. D.. Db2 B.. B.. B..
-open Ship 3 2 S door
-open Ship 3 6 S door
+Ba. B.. B.. D.. Dx. D..
+B.. B.. B.. D.. D.. D..
+B.. Ba. B.. D.. D.. D..
+Ak. A.. A.. A.. Ak. A..
+Eb2 E.. E.. C.. C.. Ci1
+Eb2 E.. E.. C.. C.. Ci1
+open Ship 3 4 S door
 open Ship 5 2 N door
 open Ship 5 4 N door
 open Ship 5 6 E window
-open Ship 6 6 E window
-open Ship 1 1 N window
-open Ship 1 3 N window
-open Ship 3 3 S window
-open Ship 5 3 N window
-open Ship 6 2 S window
+open Ship 6 5 S window
 open Ship 1 4 N window
-open Ship 1 6 N window
-open Ship 3 4 S window
-person A Anna f
+open Ship 1 6 E window
+open Ship 2 4 W window
+open Ship 5 1 N window
+open Ship 6 1 S window
+person A Adam m
 person B Bea f
-person C Carl m
-person D Dana f
-person E Eva f
-silent V Val m
-clue A is col 5
-clue B is in E
-clue C dir E 0 1
-clue C is line row x
-clue D offset E * 2
-clue D is beside l
-clue E is in C
-clue E is not beside e
+person C Cora f
+person D Dan m
+person E Eli m
+silent V Vlad m
+clue A offset B * 3
+clue A is row 2
+clue B is line row a
+clue C is beside k
+clue D dir C 0 1
+clue D is col 3
+clue E only on i
+clue E is front window
 extra A is not border
-extra B is areacorner
-extra B is col 6
-extra C is line col a
-extra D is line row l
-extra E is border
-solution A=1:4:5 B=1:3:6 C=1:5:3 D=1:2:4 E=1:1:2 V=1:6:1
+extra B is in B
+extra B is row 3
+extra C is front door
+extra D is border
+solution A=1:2:4 B=1:3:1 C=1:4:2 D=1:1:3 E=1:5:6 V=1:6:5
 ''',
   '''
 case cat-normal-079
@@ -18793,98 +18778,96 @@ case cat-normal-087
 title The Missing Feather Toy in the Path
 setting park
 area A Path
-area B Lawn
-area C Cafe
-area D Rose Garden
-area E Pond
+area B Playground
+area C Pond
+area D Cafe
+area E Rose Garden
 area F Stream
-closed E F
-kind u block bush
-kind l sit long bench
-kind k block counter
-kind y block rose bush
+closed C F
+kind n sit bench
+kind s sit slide
 kind x sit rock
+kind t block table
+kind c sit chair
+kind y block rose bush
 kind 0 sit plank bridge
-climb k
+climb t
 grid Park 6 6
-B.. B.. B.. B.. E.. E..
-B.. Bl1 Bl1 Bl1 Ex. E..
-F.. F0. F.. F0. F.. F..
-A.. Au. A.. Au. A.. A..
-Dy. D.. Dy. D.. Ck2 C..
-D.. D.. D.. D.. Ck2 C..
-open Park 5 6 N door
-open Park 6 5 S window
-open Park 6 6 E window
-person A Anna f
+Ey. E.. F0. A.. C.. C..
+E.. E.. F.. A.. C.. C..
+E.. E.. F.. An. C.. C..
+B.. B.. F.. A.. Cx. Cx.
+B.. B.. F0. A.. D.. Dc.
+Bs1 Bs1 F.. A.. D.. Dt.
+open Park 6 5 W door
+open Park 5 5 N window
+open Park 5 6 E window
+person A Adam m
 person B Ben m
-person C Carl m
-person D Dan m
-person E Eva f
-silent V Vera f
-clue A is not on k
-clue B offset A -2 *
-clue B is col 3
-clue C is on l
-clue D is not border
+person C Cora f
+person D Dana f
+person E Eli m
+silent V Victor m
+clue A is beside y
+clue B dir C 1 0
+clue C is in C
+clue D is front door
+clue E dir A -1 1
 clue E is col 4
-extra A is beside k
-extra B is line col l
-extra C is line col u
-extra D is line row y
-extra D is areacorner
-solution A=1:6:6 B=1:4:3 C=1:2:2 D=1:5:5 E=1:3:4 V=1:1:1
+extra B is row 5
+extra B is not border
+extra E is areacorner
+solution A=1:2:1 B=1:5:3 C=1:4:6 D=1:6:5 E=1:1:4 V=1:3:2
 ''',
   '''
 case cat-normal-088
-title The Lost Cat Treat Bag in the Cafe
+title The Lost Cat Treat Bag in the Bank
 setting city
 area A Street
-area B Shop
-area C Park
-area D Cafe
-area E Square
-kind a sit car
-kind d block clothes rack
-kind s block shelf
-kind e sit tree
-kind o block long table
+area B Cafe
+area C Square
+area D Park
+area E Bank
+kind m block lamp
+kind t block table
 kind c sit chair
+kind w block flower bed
 kind h block hedge
-climb s o
+kind y block bank teller counter
+climb t y
 grid City 6 6
-C.. C.. Ce. Bd2 Bd2 B..
-C.. Ce. C.. B.. B.. B..
-C.. C.. C.. B.. B.. Bs.
-A.. Aa1 Aa1 A.. A.. A..
-E.. Eh4 Eh4 D.. D.. D..
-E.. E.. E.. Do3 Do3 Dc.
-open City 3 4 S door
-open City 5 5 N door
-open City 1 5 N window
-open City 1 6 E window
-open City 2 6 E window
+D.. D.. D.. E.. E.. E..
+Dh2 Dh2 D.. Ey3 Ey3 E..
+A.. A.. Am. A.. Am. A..
+C.. C.. C.. B.. B.. B..
+C.. C.. Cw1 Bc. Bt. B..
+C.. Cw1 Cw1 B.. B.. B..
+open City 2 6 S door
+open City 4 4 N door
+open City 4 4 W window
 open City 5 4 W window
-open City 5 6 N window
-open City 6 4 S window
+open City 6 6 S window
+open City 1 4 N window
+open City 1 6 N window
+open City 2 4 W window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-person D Dana f
-person E Eli m
-silent V Vanda f
-clue A alone
-clue A is front door
-clue B dir E 1 1
-clue C only on s
+person D Dan m
+person E Eva f
+silent V Vlad m
+clue A is not in C
+clue B with E
+clue C is beside t
 clue D is col 2
-clue E is line row a
-extra A is col 5
-extra B is line col h
-extra B only beside h
-extra D is beside e
-extra E is beside a
-solution A=1:5:5 B=1:6:3 C=1:3:6 D=1:1:2 E=1:4:1 V=1:2:4
+clue E is on y
+extra A is line row m
+extra A is areacorner
+extra B is in E
+extra B is front window
+extra C is border
+extra D is in C
+solution A=1:3:1 B=1:1:6 C=1:6:5 D=1:5:2 E=1:2:4 V=1:4:3
 ''',
   '''
 case book-cat-07-65
@@ -18937,51 +18920,53 @@ case cat-normal-090
 title The Cosy Sock in the Deck
 setting ship
 area A Deck
-area B Cabin
+area B Bridge
 area C Hold
 area D Bow
 area E Galley
-kind p sit rope coil
-kind b sit bed
 kind k block crate
-kind j sit cargo pallet
-kind h sit corner bench
+kind x block ship wheel
+kind l sit barrel
+kind a block anchor winch
 kind i block kitchen worktop
 climb k i
 grid Ship 6 6
-E.. Ei4 Ei4 B.. Bb1 Bb1
-E.. E.. E.. B.. B.. B..
-A.. Ap. Ap. A.. A.. A..
-D.. Dh3 Dh3 C.. C.. Cj2
-D.. D.. Dh3 C.. Ck. Cj2
-D.. D.. D.. C.. C.. C..
-open Ship 2 1 S door
-open Ship 2 6 S door
-open Ship 4 5 N door
-open Ship 1 4 N window
-open Ship 2 4 S window
-open Ship 4 4 N window
-open Ship 4 6 N window
-open Ship 6 4 W window
+B.. B.. B.. E.. E.. Ei1
+B.. B.. Bx. E.. E.. Ei1
+A.. A.. Ak. A.. Ak. A..
+Da. D.. D.. Cl. C.. C..
+D.. D.. D.. C.. C.. Cl.
+D.. Da. D.. C.. C.. C..
+open Ship 2 2 S door
+open Ship 2 4 S door
+open Ship 4 6 N door
+open Ship 1 1 W window
 open Ship 1 3 N window
-open Ship 2 1 W window
+open Ship 4 4 W window
+open Ship 5 4 W window
+open Ship 6 4 S window
+open Ship 1 6 N window
+open Ship 2 5 S window
 person A Anna f
-person B Bea f
-person C Cora f
-person D Dana f
+person B Ben m
+person C Carl m
+person D Dan m
 person E Eli m
-silent V Vlad m
-clue A is beside h
-clue B offset D 2 *
-clue B is col 3
-clue C is on k
-clue D is col 6
-clue E only beside i
-extra A is line row j
-extra B is line col h
-extra D is in B
-extra E is line col p
-solution A=1:4:1 B=1:3:3 C=1:5:5 D=1:1:6 E=1:2:2 V=1:6:4
+silent V Val m
+clue A is line col a
+clue A offset C -3 *
+clue B dir C -1 1
+clue B with C
+clue C is not beside k
+clue D is line col k
+clue D is line row x
+clue E is front door
+extra A is col 2
+extra B is in D
+extra C is corner
+extra C is line row a
+extra E is line col i
+solution A=1:3:2 B=1:5:3 C=1:6:1 D=1:2:5 E=1:4:6 V=1:1:4
 ''',
   '''
 case cat-normal-091
@@ -19380,104 +19365,100 @@ solution A=1:3:7 B=1:5:3 C=1:6:2 D=1:4:1 E=1:2:4 F=1:1:6 V=1:7:5
 ''',
   '''
 case cat-normal-099
-title The Lost Sardine Tin in the Cafe
+title The Hidden Sardine Tin in the Path
 setting park
 area A Path
-area B Rose Garden
+area B Playground
 area C Cafe
-area D Lawn
-area E Playground
+area D Pond
+area E Lawn
 area F Stream
-closed F
+closed D F
+kind n sit bench
+kind w sit swing
 kind h block hedge
-kind y block rose bush
-kind k block counter
-kind g sit seesaw
+kind t block table
+kind c sit chair
+kind v block duck
+kind u block bush
 kind 0 sit plank bridge
-climb k
+climb t
 grid Park 6 6
-D.. D.. F0. A.. B.. B..
-D.. D.. F.. Ah1 B.. By.
-D.. Dh3 F.. Ah1 B.. B..
-Dh3 Dh3 F.. A.. B.. By.
-Eg4 E.. F.. A.. C.. Ck2
-Eg4 E.. F0. A.. C.. Ck2
-open Park 5 5 W door
+E.. E.. E.. Eu. D.. D..
+Eu. E.. E.. E.. D.. Dv.
+F0. F.. F.. F0. F.. F..
+An. A.. A.. A.. An. A..
+B.. B.. Bh1 Bh1 C.. C..
+B.. B.. B.. Bw. Ct. Cc.
+open Park 5 6 N door
+open Park 5 5 N window
 open Park 5 6 E window
-open Park 6 5 S window
-person A Anna f
-person B Bea f
+person A Adam m
+person B Ben m
 person C Cora f
-person D Dan m
-person E Eli m
-silent V Vince m
-clue A is in E
-clue B offset C * 2
-clue C dir B -1 0
-clue C is corner
-clue D is beside h
+person D Dana f
+person E Eva f
+silent V Viola f
+clue A is in F
+clue B is line col u
+clue C is beside t
+clue C is line col n
+clue D dir C -1 -1
+clue D only beside n
 clue E is not border
-extra A is col 2
-extra B is line row k
-extra B is line row g
-extra C is line col h
-extra D is in A
-extra E is row 2
-solution A=1:5:2 B=1:6:3 C=1:1:1 D=1:4:4 E=1:2:5 V=1:3:6
+extra B is beside u
+extra E is col 3
+solution A=1:3:4 B=1:1:1 C=1:5:5 D=1:4:2 E=1:2:3 V=1:6:6
 ''',
   '''
 case cat-normal-100
-title The Dusty Sock in the Cafe
+title The Dusty Sock in the Park
 setting city
 area A Street
-area B Cafe
-area C Shop
+area B Shop
+area C Square
 area D Bank
-area E Square
-kind a sit car
-kind o block long table
-kind c sit chair
-kind s block shelf
-kind b block bookcase
+area E Park
+kind m block lamp
+kind d block clothes rack
+kind n sit bench
 kind y block bank teller counter
-kind w block flower bed
-climb o s b y
+kind e sit tree
+climb y
 grid City 6 6
-E.. Ew5 Ew5 C.. C.. C..
-E.. Ew5 E.. C.. C.. Cs.
-E.. E.. E.. Cb3 Cb3 C..
-A.. A.. Aa1 Aa1 A.. A..
-Dy4 D.. D.. B.. B.. B..
-Dy4 D.. D.. Bo2 Bo2 Bc.
+C.. C.. Cn. B.. B.. B..
+C.. C.. C.. Bd1 Bd1 B..
+C.. C.. Cn. B.. B.. B..
+Am. A.. A.. A.. A.. A..
+E.. Ee. E.. D.. D.. D..
+E.. Ee. E.. D.. Dy2 Dy2
 open City 3 6 S door
-open City 5 2 N door
-open City 5 6 N door
+open City 5 5 N door
+open City 1 4 W window
+open City 1 5 N window
+open City 3 4 W window
+open City 5 4 W window
 open City 5 6 E window
-open City 6 6 S window
-open City 1 4 N window
-open City 1 6 N window
-open City 1 6 E window
-open City 5 3 N window
-open City 6 1 S window
+open City 6 4 W window
 person A Adam m
 person B Bea f
-person C Carl m
-person D Dana f
-person E Eli m
-silent V Val m
-clue A is line row s
-clue A is border
-clue B dir E -1 1
-clue B only beside c
-clue C dir A 1 1
-clue C is col 4
-clue D is front door
-clue E is not beside b
-extra C is in C
-extra D is row 4
-extra E is areacorner
-extra E is line col a
-solution A=1:2:1 B=1:5:6 C=1:3:4 D=1:4:2 E=1:6:3 V=1:1:5
+person C Cora f
+person D Dan m
+person E Eva f
+silent V Vicky f
+clue A offset D -2 *
+clue A is line col m
+clue B with C
+clue C is line row y
+clue D is line col n
+clue E is corner
+extra A is in C
+extra B is row 5
+extra B is line col y
+extra C is front window
+extra D is not border
+extra E is line row n
+solution A=1:2:1 B=1:5:5 C=1:6:4 D=1:4:3 E=1:1:6 V=1:3:2
 ''',
   '''
 case cat-normal-101
@@ -19544,62 +19525,62 @@ case cat-normal-102
 title The Cheerful Kitten in the Cabin
 setting ship
 area A Deck
-area B Galley
-area C Cabin
-area D Hold
+area B Cabin
+area C Galley
+area D Bridge
 area E Bow
-area F Bridge
-kind l sit barrel
-kind a block anchor winch
-kind i block kitchen worktop
+area F Hold
+kind p sit rope coil
+kind q sit lifeboat
 kind b sit bed
-kind y sit deckchair
+kind i block kitchen worktop
 kind x block ship wheel
+kind l sit barrel
+kind j sit cargo pallet
 climb i
 grid Ship 7 7
-D.. Dl. D.. C.. C.. F.. Fx.
-D.. D.. D.. Cb2 C.. F.. F..
-D.. Dl. D.. Cb2 C.. F.. Fx.
-A.. A.. A.. Aa. A.. A.. A..
-A.. A.. A.. Al. A.. Al. A..
-E.. Ey. E.. E.. B.. Bi1 Bi1
-E.. Ey. E.. E.. B.. B.. B..
-open Ship 3 3 S door
-open Ship 3 5 S door
-open Ship 3 6 S door
-open Ship 6 5 N door
-open Ship 6 7 N window
-open Ship 7 5 W window
-open Ship 7 7 S window
+B.. B.. Bb2 Bb2 Dx. D.. D..
+B.. B.. B.. B.. D.. D.. D..
+A.. A.. A.. A.. A.. Aq1 Aq1
+A.. A.. A.. A.. A.. A.. Ap.
+E.. E.. F.. F.. F.. C.. Ci3
+E.. E.. F.. Fj4 F.. C.. Ci3
+Ep. E.. Fl. Fj4 F.. C.. C..
+open Ship 2 2 S door
+open Ship 2 5 S door
+open Ship 5 3 N door
+open Ship 5 6 N door
+open Ship 1 1 N window
 open Ship 1 4 N window
-open Ship 1 1 W window
-open Ship 1 2 N window
-open Ship 3 2 S window
-open Ship 1 6 N window
+open Ship 2 3 S window
+open Ship 6 7 E window
+open Ship 7 7 S window
+open Ship 1 5 N window
 open Ship 1 7 N window
-person A Adam m
-person B Bea f
-person C Cora f
+open Ship 5 5 N window
+open Ship 7 3 W window
+open Ship 7 5 S window
+person A Anna f
+person B Ben m
+person C Carl m
 person D Dana f
 person E Eli m
-person F Finn m
-silent V Vicky f
-clue A only on y
-clue B is row 1
-clue C only beside l
-clue C is in A
-clue D with B
-clue E offset C 1 *
-clue E is front door
-clue F is line col a
-extra B is front window
-extra B is line row l
-extra C is not border
-extra D is col 7
-extra D is line col i
-extra E is areacorner
-extra F is line row x
-solution A=1:7:2 B=1:1:6 C=1:5:3 D=1:2:7 E=1:6:5 F=1:3:4 V=1:4:1
+person F Faye f
+silent V Vera f
+clue A is on b
+clue B dir E -1 0
+clue B only beside j
+clue C alone
+clue D is line col l
+clue D is line row q
+clue E is col 1
+clue F is beside i
+extra B is line col x
+extra C is line col q
+extra C is in D
+extra E is corner
+extra F is not border
+solution A=1:1:4 B=1:6:5 C=1:2:7 D=1:3:3 E=1:7:1 F=1:5:6 V=1:4:2
 ''',
   '''
 case book-cat-07-68
@@ -20047,58 +20028,59 @@ solution A=1:1:5 B=1:4:4 C=1:3:2 D=1:6:6 E=1:7:7 F=1:5:3 V=1:2:1
 ''',
   '''
 case cat-normal-111
-title The Jolly Mouse in the Path
+title The Jolly Mouse in the Playground
 setting park
 area A Path
-area B Cafe
-area C Rose Garden
-area D Playground
-area E Pond
-area F Lawn
+area B Rose Garden
+area C Playground
+area D Cafe
+area E Lawn
+area F Pond
 area G Stream
-closed E G
-kind n sit bench
+closed F G
+kind u block bush
+kind y block rose bush
+kind 3 block bamboo
+kind g sit seesaw
 kind o block long table
 kind c sit chair
-kind y block rose bush
-kind s sit slide
-kind v block duck
-kind l sit long bench
+kind x sit rock
 kind 0 sit plank bridge
 climb o
 grid Park 7 7
-C.. C.. C.. Cy. E.. E.. Ev.
-C.. C.. C.. Cy. E.. Ev. E..
-G.. G0. G.. G0. G.. G.. G..
-A.. An. A.. An. A.. A.. A..
-F.. F.. F.. B.. B.. D.. D..
-F.. F.. F.. B.. Bc. Ds2 Ds2
-Fl3 Fl3 Fl3 Bo1 Bo1 D.. D..
-open Park 5 5 N door
-open Park 5 4 W window
-open Park 6 4 W window
-open Park 7 4 W window
-person A Adam m
+B.. By. G0. A.. E.. E.. Eu.
+B.. B.. G.. A.. E.. E.. E..
+B.. B31 G0. A.. E.. Eu. E..
+B.. B31 G.. A.. D.. Do3 Do3
+F.. F.. G.. A.. D.. D.. Dc.
+Fx. F.. G.. Au. C.. C.. Cg2
+F.. Fx. G.. Au. C.. C.. Cg2
+open Park 4 5 W door
+open Park 4 5 N window
+open Park 4 7 N window
+open Park 5 7 S window
+person A Anna f
 person B Bea f
-person C Cora f
-person D Dana f
-person E Eva f
-person F Faye f
-silent V Vera f
-clue A only beside c
-clue A is front window
-clue B dir A -1 1
-clue C is in D
-clue C is not border
-clue D with F
-clue E alone
-clue F is corner
-extra B is line col c
-extra B is line col o
-extra D is row 2
-extra E is on 0
+person C Carl m
+person D Dan m
+person E Eli m
+person F Finn m
+silent V Viola f
+clue A offset C -3 *
+clue A is col 7
+clue B dir D 1 0
+clue B only on 0
+clue C is line row g
+clue D is areacorner
+clue E is in A
+clue E is row 2
+clue F is border
+extra A is in D
+extra C is in F
+extra D is col 5
+extra D is line row u
 extra F is col 1
-solution A=1:6:4 B=1:4:5 C=1:5:6 D=1:2:3 E=1:3:2 F=1:1:1 V=1:7:7
+solution A=1:4:7 B=1:3:3 C=1:7:2 D=1:1:5 E=1:2:4 F=1:6:1 V=1:5:6
 ''',
   '''
 case book-cat-08-75
@@ -20215,60 +20197,60 @@ case cat-normal-114
 title The Lost Ball of Wool in the Bow
 setting ship
 area A Deck
-area B Galley
+area B Bow
 area C Bridge
-area D Bow
+area D Galley
 area E Cabin
 area F Hold
 kind y sit deckchair
-kind l sit barrel
-kind i block kitchen worktop
+kind k block crate
+kind n sit long bench
 kind x block ship wheel
+kind i block kitchen worktop
 kind b sit bed
-climb i
+climb k i
 grid Ship 7 7
-D.. D.. D.. D.. B.. B.. Bi1
-D.. Dy. D.. Dy. B.. B.. Bi1
-A.. Al. A.. A.. A.. Ay. A..
-Ay. A.. Al. A.. A.. A.. A..
-F.. F.. F.. C.. Cx. E.. Eb2
-F.. F.. Fl. C.. Cx. E.. Eb2
-F.. F.. Fl. C.. C.. E.. E..
-open Ship 2 5 S door
+B.. B.. B.. B.. D.. Di2 Di2
+Bn1 Bn1 Bn1 B.. D.. D.. D..
+A.. Ak. A.. A.. A.. A.. A..
+A.. A.. Ay. A.. A.. Ay. A..
+E.. E.. C.. C.. F.. F.. F..
+Eb3 E.. Cx. C.. F.. F.. F..
+Eb3 E.. C.. C.. Fk. F.. Fk.
+open Ship 2 7 S door
 open Ship 5 2 N door
 open Ship 5 4 N door
-open Ship 5 6 N door
-open Ship 1 5 W window
+open Ship 5 7 N door
+open Ship 5 3 N window
+open Ship 1 5 N window
+open Ship 1 6 N window
 open Ship 1 7 N window
-open Ship 2 7 E window
+open Ship 6 1 W window
+open Ship 7 2 S window
+open Ship 5 7 E window
 open Ship 7 5 S window
-open Ship 5 7 N window
 open Ship 7 7 S window
-open Ship 5 1 N window
-open Ship 5 1 W window
-open Ship 7 3 S window
 person A Anna f
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 person D Dana f
 person E Eli m
-person F Faye f
-silent V Vanda f
-clue A is beside x
-clue B dir E 0 -1
-clue B is row 7
-clue C is in B
-clue C is line col x
-clue D offset E -1 *
-clue D only beside i
-clue E only beside l
-clue F is in F
-extra A is line row x
-extra B is line row l
-extra E is line row y
-extra E is line col l
-extra F is not border
-solution A=1:6:4 B=1:7:1 C=1:1:5 D=1:2:6 E=1:3:3 F=1:5:2 V=1:4:7
+person F Finn m
+silent V Viola f
+clue A is in C
+clue B dir F 0 1
+clue B is front window
+clue C only beside b
+clue D is in B
+clue E is beside n
+clue E is col 2
+clue F only on y
+extra A is beside x
+extra A is line row b
+extra B is border
+extra C is areacorner
+extra D only on n
+solution A=1:6:4 B=1:7:7 C=1:5:1 D=1:2:3 E=1:1:2 F=1:4:6 V=1:3:5
 ''',
   '''
 case cat-normal-115
@@ -20728,116 +20710,114 @@ case cat-normal-123
 title The Forgotten Fish in the Rose Garden
 setting park
 area A Path
-area B Lawn
-area C Pond
-area D Rose Garden
-area E Playground
+area B Playground
+area C Rose Garden
+area D Lawn
+area E Pond
 area F Cafe
 area G Stream
-closed C G
+closed E G
 kind n sit bench
-kind m block flower bed
-kind v block duck
-kind y block rose bush
+kind w sit swing
 kind s sit slide
-kind o block long table
+kind y block rose bush
+kind a sit fence
+kind d sit raft
+kind t block table
 kind c sit chair
 kind 0 sit plank bridge
-climb o
+climb t
 grid Park 7 7
-D.. D.. D.. A.. G0. E.. E..
-Dy. Dy. D.. A.. G.. E.. Es2
-Fo3 Fc. F.. A.. G0. E.. Es2
-Fo3 F.. F.. An. G.. E.. E..
-B.. B.. Bm1 A.. G.. C.. C..
-B.. Bm1 Bm1 A.. G.. C.. C..
-B.. B.. B.. An. G.. Cv. Cv.
-open Park 3 3 E door
-open Park 3 1 W window
-open Park 3 3 N window
-open Park 4 2 S window
-person A Adam m
+B.. B.. G0. A.. D.. D.. D..
+Bs1 B.. G.. An. D.. D.. D..
+Bs1 Bw. G.. A.. Da2 Da2 Da2
+B.. B.. G0. A.. F.. F.. F..
+E.. E.. G.. An. F.. Ft. Fc.
+E.. Ed3 G.. A.. C.. C.. C..
+E.. Ed3 G.. A.. Cy. C.. Cy.
+open Park 4 5 W door
+open Park 4 5 N window
+open Park 4 7 E window
+open Park 5 7 S window
+person A Anna f
 person B Ben m
-person C Cora f
-person D Dana f
-person E Eli m
+person C Carl m
+person D Dan m
+person E Eva f
 person F Finn m
-silent V Victor m
-clue A offset D -3 *
-clue A is in A
-clue B offset D * -1
-clue C is in G
-clue D is line row m
+silent V Val m
+clue A offset F * 2
+clue B is in A
+clue C is row 1
+clue C is line col a
+clue D is col 3
 clue E is line row s
-clue F with B
-extra A is line col n
-extra B is line col o
-extra B is in B
-extra D is row 5
-extra D is line col y
-extra E is line row 0
-extra E is line row o
-extra F is row 7
-solution A=1:2:4 B=1:6:1 C=1:1:5 D=1:5:2 E=1:3:6 F=1:7:3 V=1:4:7
+clue E is row 2
+clue F is in C
+extra A only beside t
+extra A is line row n
+extra B is line row d
+extra E is not border
+extra F is line col y
+solution A=1:5:7 B=1:7:4 C=1:1:6 D=1:4:3 E=1:2:2 F=1:6:5 V=1:3:1
 ''',
   '''
 case cat-normal-124
 title The Hidden Ball of Wool in the Cafe
 setting city
 area A Street
-area B Cafe
-area C Bank
-area D Square
+area B Square
+area C Cafe
+area D Park
 area E Shop
-area F Park
+area F Bank
 kind a sit car
 kind i block bin
-kind k block counter
-kind y block bank teller counter
-kind n sit bench
-kind d block clothes rack
 kind h block hedge
+kind k block counter
+kind e sit tree
+kind d block clothes rack
+kind y block bank teller counter
 climb k y
 grid City 7 7
-F.. Fh5 Fh5 F.. C.. C.. C..
-F.. Fh5 F.. F.. Cy3 Cy3 C..
-A.. A.. Ai. Ai. A.. Aa1 A..
-A.. A.. A.. A.. A.. Aa1 A..
-D.. Dn. D.. E.. E.. B.. B..
-D.. D.. D.. Ed4 E.. Bk2 Bk2
-D.. D.. Dn. Ed4 E.. B.. B..
-open City 2 7 S door
+D.. D.. D.. De. Ed4 Ed4 E..
+D.. D.. D.. De. E.. E.. E..
+A.. A.. A.. Ai. A.. A.. A..
+Ai. Aa1 Aa1 A.. A.. A.. A..
+B.. B.. B.. C.. C.. F.. F..
+B.. B.. B.. C.. Ck3 Fy5 Fy5
+B.. Bh2 Bh2 C.. Ck3 F.. F..
+open City 2 5 S door
 open City 5 5 N door
-open City 5 7 N door
-open City 5 7 E window
-open City 6 7 E window
+open City 5 6 N door
+open City 5 4 W window
+open City 7 4 W window
 open City 1 5 N window
 open City 1 6 N window
-open City 2 5 W window
-open City 6 4 W window
-open City 7 4 S window
+open City 1 7 E window
+open City 5 7 E window
+open City 7 7 E window
 person A Adam m
 person B Ben m
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eva f
 person F Finn m
-silent V Vince m
-clue A is front door
-clue B is in F
-clue C offset B 3 *
-clue C is not in E
-clue D dir A 1 1
-clue D is border
-clue E only beside k
-clue F is corner
-extra A is line col y
-extra B is line col d
-extra C is areacorner
-extra D is row 6
-extra E is col 6
-extra F is col 1
-solution A=1:4:5 B=1:2:4 C=1:5:3 D=1:6:7 E=1:7:6 F=1:1:1 V=1:3:2
+silent V Vanda f
+clue A dir D 0 -1
+clue A is line row k
+clue B is corner
+clue C is line row y
+clue D is in B
+clue E only beside i
+clue E is on a
+clue F alone
+extra A is areacorner
+extra B is front window
+extra C is in C
+extra D is col 3
+extra F is on e
+solution A=1:7:1 B=1:1:7 C=1:6:5 D=1:5:3 E=1:4:2 F=1:2:4 V=1:3:6
 ''',
   '''
 case cat-normal-125
@@ -21464,62 +21444,61 @@ solution A=1:3:3 B=1:2:7 C=1:5:5 D=1:4:2 E=1:7:4 F=1:6:6 V=1:1:1
 ''',
   '''
 case cat-normal-136
-title The Lost Collar Bell in the Cafe
+title The Lost Collar Bell in the Square
 setting city
 area A Street
-area B Square
-area C Cafe
+area B Shop
+area C Bank
 area D Park
-area E Bank
-area F Shop
-kind a sit car
+area E Square
+area F Cafe
+kind u sit bus
 kind i block bin
-kind n sit bench
-kind t block table
-kind c sit chair
-kind h block hedge
+kind s block shelf
 kind y block bank teller counter
-kind d block clothes rack
-climb t y
+kind w block flower bed
+kind h block hedge
+kind k block counter
+climb s y k
 grid City 7 7
-D.. D.. D.. D.. Ey3 E.. E..
-D.. Dh2 Dh2 D.. Ey3 E.. E..
-Ai. A.. Aa1 A.. A.. A.. A..
-A.. A.. Aa1 A.. A.. A.. A..
-B.. B.. B.. Fd4 F.. C.. C..
-B.. B.. Bn. Fd4 F.. C.. C..
-Bn. B.. B.. F.. F.. Ct. Cc.
-open City 2 7 S door
-open City 5 5 N door
-open City 5 6 N door
-open City 5 7 E window
-open City 6 7 E window
-open City 1 5 W window
-open City 2 5 S window
-open City 2 6 S window
-open City 6 4 W window
-open City 7 5 S window
-person A Anna f
-person B Bea f
-person C Carl m
+Dw3 D.. D.. F.. F.. Bs. Bs.
+Dw3 Dw3 D.. Fk5 Fk5 B.. B..
+D.. D.. D.. F.. F.. B.. B..
+Au1 Au1 Au1 A.. A.. A.. A..
+A.. Ai. A.. A.. A.. A.. A..
+E.. E.. E.. E.. Cy2 Cy2 C..
+Eh4 Eh4 E.. E.. C.. C.. C..
+open City 3 4 S door
+open City 3 6 S door
+open City 6 7 N door
+open City 1 7 N window
+open City 3 7 E window
+open City 6 6 N window
+open City 7 5 W window
+open City 7 6 S window
+open City 1 5 N window
+open City 3 4 W window
+person A Adam m
+person B Ben m
+person C Cora f
 person D Dan m
-person E Eli m
-person F Finn m
-silent V Vanda f
-clue A offset D * 3
-clue A is row 2
-clue B is line row a
-clue B is line col n
-clue C is not border
-clue D is beside i
-clue E is in F
-clue F dir E -1 -1
-clue F is areacorner
-extra A is front window
-extra C is line row n
-extra E is row 7
-extra F is beside n
-solution A=1:2:5 B=1:4:1 C=1:6:6 D=1:3:2 E=1:7:4 F=1:5:3 V=1:1:7
+person E Eva f
+person F Faye f
+silent V Vicky f
+clue A offset B * 2
+clue A alone
+clue B only beside i
+clue C is in E
+clue D is beside h
+clue D is border
+clue E is line col h
+clue F is corner
+extra A is line col y
+extra B is line row i
+extra C is line row h
+extra E is beside w
+extra E is col 2
+solution A=1:2:5 B=1:5:3 C=1:7:4 D=1:6:1 E=1:3:2 F=1:1:7 V=1:4:6
 ''',
   '''
 case cat-normal-137
@@ -21589,66 +21568,63 @@ case cat-normal-138
 title The Little Cat Treat Bag in the Bridge
 setting ship
 area A Deck
-area B Bridge
-area C Bow
-area D Hold
-area E Galley
-area F Cabin
+area B Galley
+area C Hold
+area D Bridge
+area E Cabin
+area F Bow
+kind n sit long bench
 kind y sit deckchair
-kind k block crate
-kind x block ship wheel
-kind p sit rope coil
-kind j sit cargo pallet
 kind i block kitchen worktop
 kind l sit barrel
+kind x block ship wheel
 kind b sit bed
-climb k i
+kind r sit rug
+climb i
 grid Ship 7 7
-C.. C.. F.. Fb3 Dj1 D.. D..
-C.. Cp. F.. Fb3 Dj1 D.. D..
-C.. C.. F.. F.. D.. Dk. D..
-A.. A.. Ak. A.. A.. A.. Ak.
-Ay. A.. A.. A.. Ay. A.. A..
-E.. Ei2 Ei2 E.. B.. Bx. B..
-E.. E.. El. E.. B.. Bx. B..
+F.. F.. D.. D.. C.. C.. Cl.
+F.. Fl. D.. D.. C.. C.. C..
+F.. Fl. Dx. D.. C.. Cl. C..
+A.. A.. A.. A.. A.. A.. A..
+A.. Ay. An1 An1 An1 A.. A..
+E.. E.. E.. Eb3 Bi2 Bi2 B..
+Er. E.. E.. Eb3 B.. B.. B..
 open Ship 3 4 S door
 open Ship 3 5 S door
-open Ship 6 4 N door
+open Ship 6 1 N door
 open Ship 6 7 N door
-open Ship 6 6 N window
+open Ship 7 5 S window
 open Ship 7 7 S window
-open Ship 1 7 N window
-open Ship 2 7 E window
-open Ship 3 6 S window
+open Ship 1 6 N window
+open Ship 1 7 E window
+open Ship 3 7 S window
+open Ship 1 4 N window
+open Ship 3 3 S window
 open Ship 6 2 N window
 open Ship 6 3 N window
-open Ship 7 1 S window
-open Ship 1 3 W window
-open Ship 1 4 N window
+open Ship 6 4 N window
 person A Adam m
 person B Ben m
-person C Carl m
-person D Dana f
+person C Cora f
+person D Dan m
 person E Eva f
 person F Finn m
-silent V Victor m
-clue A is line row b
-clue B is line col i
-clue B is in F
-clue C offset E * 1
-clue C only beside k
-clue D is areacorner
-clue E is row 1
-clue F is on i
-clue F alone
-extra A is line row p
-extra A is line col y
-extra B is not border
-extra C is in A
-extra D is line col k
-extra D is in B
-extra E is in D
-solution A=1:2:1 B=1:3:3 C=1:4:6 D=1:7:7 E=1:1:5 F=1:6:2 V=1:5:4
+silent V Vanda f
+clue A is not beside l
+clue A is in F
+clue B with E
+clue B is line row x
+clue C is row 5
+clue C is line col i
+clue D is beside r
+clue E is col 5
+clue F is in E
+clue F offset D * 1
+extra B is beside l
+extra E is in C
+extra E is not border
+extra F is col 3
+solution A=1:1:1 B=1:3:7 C=1:5:6 D=1:7:2 E=1:2:5 F=1:6:3 V=1:4:4
 ''',
   '''
 case book-cat-09-84
@@ -22112,58 +22088,59 @@ solution A=1:4:4 B=1:7:6 C=1:3:3 D=1:2:2 E=1:5:7 F=1:1:1 V=1:6:5
 ''',
   '''
 case cat-normal-147
-title The Little Feather Toy in the Path
+title The Little Feather Toy in the Lawn
 setting park
 area A Path
-area B Rose Garden
-area C Pond
-area D Lawn
-area E Cafe
-area F Playground
+area B Cafe
+area C Rose Garden
+area D Playground
+area E Pond
+area F Lawn
 area G Stream
-closed C G
-kind n sit bench
-kind y block rose bush
-kind v block duck
-kind u block bush
-kind t block table
+closed E G
+kind h block hedge
+kind o block long table
 kind c sit chair
+kind y block rose bush
+kind 3 block bamboo
 kind w sit swing
+kind b sit boat
+kind l sit long bench
 kind 0 sit plank bridge
-climb t
+climb o
 grid Park 7 7
-D.. D.. D.. E.. E.. C.. C..
-Du. D.. D.. Ec. E.. C.. C..
-D.. Du. D.. Et. E.. C.. Cv.
-A.. A.. A.. A.. A.. An. A..
-G0. G.. G.. G0. G.. G.. G..
-B.. B.. B.. B.. F.. F.. F..
-By. B.. By. B.. Fw. F.. F..
-open Park 3 5 S door
-open Park 1 4 W window
-open Park 2 4 W window
-open Park 3 5 E window
+F.. Fl5 F.. A.. G0. C.. C..
+F.. Fl5 F.. A.. G.. C.. C33
+F.. Fl5 F.. A.. G0. Cy. C33
+B.. Bo2 Bc. A.. G.. C.. C..
+B.. Bo2 B.. A.. G.. Eb4 Eb4
+D.. D.. D.. Ah1 G.. E.. E..
+Dw. Dw. D.. Ah1 G.. E.. E..
+open Park 5 3 E door
+open Park 4 1 W window
+open Park 4 3 N window
+open Park 5 1 W window
 person A Adam m
-person B Bea f
-person C Carl m
-person D Dan m
-person E Eli m
+person B Ben m
+person C Cora f
+person D Dana f
+person E Eva f
 person F Faye f
-silent V Vanda f
-clue A is in B
-clue B is not border
-clue B alone
-clue C is row 2
-clue C is beside c
-clue D is line row n
-clue E dir A 1 0
-clue F is on 0
-extra A is row 6
-extra A is line col u
-extra B is beside u
-extra D only beside n
-extra E is beside w
-solution A=1:6:2 B=1:3:3 C=1:2:5 D=1:4:7 E=1:7:6 F=1:5:1 V=1:1:4
+silent V Val m
+clue A is on b
+clue B offset F * 3
+clue C only on l
+clue D is line col w
+clue E is not beside w
+clue F is row 4
+extra B is border
+extra B is line col b
+extra C is line row 3
+extra D is in D
+extra E only on 0
+extra F is line row o
+extra F is line row c
+solution A=1:5:6 B=1:1:7 C=1:2:2 D=1:6:1 E=1:3:5 F=1:4:4 V=1:7:3
 ''',
   '''
 case book-cat-10-94
@@ -22282,60 +22259,61 @@ title The Hidden Sock in the Hold
 setting ship
 area A Deck
 area B Cabin
-area C Galley
-area D Bridge
-area E Hold
+area C Hold
+area D Galley
+area E Bridge
 area F Bow
-kind a block anchor winch
+kind k block crate
+kind p sit rope coil
 kind b sit bed
 kind i block kitchen worktop
 kind x block ship wheel
-kind l sit barrel
-climb i
+kind y sit deckchair
+climb k i
 grid Ship 7 7
-Fa. F.. C.. C.. E.. E.. E..
-F.. F.. Ci2 C.. E.. E.. El.
-F.. Fa. Ci2 C.. El. E.. E..
-Aa. A.. A.. A.. A.. A.. A..
-A.. Aa. A.. A.. A.. A.. A..
-D.. Dx. D.. D.. Bb1 Bb1 B..
-Dx. D.. D.. D.. B.. B.. B..
-open Ship 3 4 S door
-open Ship 3 7 S door
-open Ship 6 3 N door
-open Ship 6 7 N door
-open Ship 7 5 S window
-open Ship 7 7 S window
-open Ship 1 3 W window
-open Ship 3 3 S window
-open Ship 6 1 W window
-open Ship 6 4 N window
-open Ship 7 2 S window
+E.. E.. E.. E.. B.. B.. Bb1
+E.. E.. E.. Ex. B.. B.. Bb1
+A.. A.. Ap. A.. A.. Ap. A..
+A.. A.. A.. A.. A.. Ak. Ak.
+F.. Fy. D.. D.. C.. Ck. C..
+F.. F.. Di2 D.. C.. C.. C..
+F.. Fy. Di2 D.. C.. Ck. C..
+open Ship 2 1 S door
+open Ship 2 5 S door
+open Ship 5 3 N door
+open Ship 5 5 N door
 open Ship 1 6 N window
-open Ship 1 7 N window
-open Ship 3 7 E window
-person A Anna f
-person B Bea f
-person C Carl m
-person D Dana f
-person E Eva f
+open Ship 2 7 E window
+open Ship 5 7 E window
+open Ship 6 7 E window
+open Ship 7 7 E window
+open Ship 5 3 W window
+open Ship 7 3 S window
+open Ship 1 2 N window
+open Ship 1 3 N window
+open Ship 2 4 S window
+person A Adam m
+person B Ben m
+person C Cora f
+person D Dan m
+person E Eli m
 person F Faye f
-silent V Val m
-clue A offset E * -2
+silent V Victor m
+clue A only beside i
 clue B is front window
-clue C with F
-clue D offset F -2 *
-clue D is in E
-clue E is corner
-clue F only on i
-extra A is row 5
-extra A is line col b
-extra B is line col x
-extra B is line row x
-extra C is beside i
-extra C is line row l
-extra D is border
-solution A=1:5:5 B=1:6:1 C=1:2:4 D=1:1:6 E=1:7:7 F=1:3:3 V=1:4:2
+clue C is line col k
+clue D is col 7
+clue D is line row y
+clue E is row 7
+clue E is on y
+clue F is beside p
+extra A is col 4
+extra B is line col p
+extra B is line row b
+extra C only beside b
+extra F is line row p
+extra F is not border
+solution A=1:6:4 B=1:1:3 C=1:2:6 D=1:5:7 E=1:7:2 F=1:3:5 V=1:4:1
 ''',
   '''
 case cat-normal-151
@@ -22786,109 +22764,110 @@ title The Old Sardine Tin in the Cafe
 setting park
 area A Path
 area B Lawn
-area C Playground
-area D Cafe
-area E Pond
-area F Rose Garden
+area C Pond
+area D Rose Garden
+area E Cafe
+area F Playground
 area G Stream
-closed E G
+closed C G
 kind n sit bench
-kind h block hedge
-kind e sit tree
-kind g sit seesaw
-kind t block table
-kind c sit chair
-kind d sit raft
+kind m block flower bed
+kind 2 block waterfall
 kind y block rose bush
+kind k block counter
+kind s sit slide
+kind w sit swing
 kind 0 sit plank bridge
-climb t
+climb k
 grid Park 7 7
-F.. F.. G.. An. E.. Ed3 E..
-Fy. F.. G0. A.. E.. Ed3 E..
-F.. Fy. G.. A.. Dt. Dc. D..
-F.. F.. G0. A.. D.. D.. D..
-C.. Cg2 G.. A.. Bh1 Bh1 B..
-C.. Cg2 G.. An. B.. B.. B..
-C.. C.. G.. A.. B.. B.. Be.
+Fw. F.. G.. A.. D.. D.. Dy.
+F.. F.. G0. An. D.. D.. D..
+F.. F.. G.. A.. E.. E.. E..
+Fs3 Fs3 G0. A.. E.. Ek2 Ek2
+C.. C.. G.. A.. B.. B.. B..
+C.. C.. G.. An. B.. Bm1 B..
+C.. C2. G.. A.. Bm1 Bm1 B..
 open Park 4 5 W door
-open Park 3 6 N window
-open Park 3 7 N window
-open Park 3 7 E window
+open Park 3 5 N window
+open Park 3 5 W window
+open Park 4 7 E window
 person A Anna f
-person B Ben m
-person C Cora f
-person D Dan m
+person B Bea f
+person C Carl m
+person D Dana f
 person E Eva f
 person F Faye f
-silent V Vicky f
-clue A is on t
-clue B is line row d
-clue C only beside y
-clue D is in C
-clue E offset A -1 *
-clue F is on e
-extra B is row 1
-extra C is line row 0
-extra D is col 1
-extra E is in G
-solution A=1:3:5 B=1:1:4 C=1:4:2 D=1:5:1 E=1:2:3 F=1:7:7 V=1:6:6
+silent V Vera f
+clue A is on n
+clue B is beside s
+clue C is row 4
+clue C is line col w
+clue D is not on 0
+clue E is not in B
+clue F offset D * -3
+extra D is line col m
+extra D is beside m
+extra E is col 5
+extra E is in D
+extra F is on 0
+solution A=1:6:4 B=1:3:2 C=1:4:1 D=1:5:6 E=1:1:5 F=1:2:3 V=1:7:7
 ''',
   '''
 case cat-normal-160
 title The Secret Sock in the Bank
 setting city
 area A Street
-area B Bank
-area C Cafe
-area D Shop
-area E Square
-area F Park
-kind a sit car
+area B Cafe
+area C Bank
+area D Park
+area E Shop
+area F Square
+kind m block lamp
 kind i block bin
-kind y block bank teller counter
 kind k block counter
-kind s block shelf
-kind h block hedge
+kind y block bank teller counter
 kind w block flower bed
-climb y k s
+kind s block shelf
+kind l sit long bench
+climb k y s
 grid City 7 7
-F.. Fw5 F.. F.. C.. C.. C..
-F.. Fw5 Fw5 F.. C.. Ck3 Ck3
-A.. Aa1 Aa1 A.. A.. A.. A..
-A.. Ai. A.. A.. A.. A.. A..
-E.. E.. E.. B.. B.. D.. D..
-Eh4 E.. E.. B.. By2 D.. D..
-Eh4 Eh4 E.. B.. By2 Ds. D..
-open City 2 5 S door
+F.. Fl4 Fl4 Fl4 C.. C.. C..
+F.. F.. F.. F.. Cy2 Cy2 C..
+A.. A.. A.. A.. A.. A.. A..
+Ai. A.. Am. Am. A.. A.. Ai.
+D.. D.. Dw3 B.. B.. E.. Es.
+D.. Dw3 Dw3 B.. B.. Es. E..
+D.. D.. D.. Bk1 Bk1 E.. E..
+open City 2 7 S door
 open City 5 5 N door
 open City 5 6 N door
-open City 5 4 N window
-open City 7 4 S window
-open City 1 6 N window
+open City 5 4 W window
+open City 7 5 S window
+open City 1 5 N window
+open City 1 7 E window
 open City 2 5 W window
-open City 2 7 E window
-open City 5 7 N window
-open City 5 7 E window
-person A Adam m
-person B Ben m
+open City 6 7 E window
+open City 7 6 S window
+person A Anna f
+person B Bea f
 person C Carl m
 person D Dan m
-person E Eva f
-person F Finn m
-silent V Vanda f
-clue A only beside s
-clue B with D
-clue C is col 1
-clue D is beside h
+person E Eli m
+person F Faye f
+silent V Vicky f
+clue A is on k
+clue A is col 5
+clue B is beside w
+clue C dir E 0 1
+clue C alone
+clue D is line row l
 clue E only beside k
-clue F offset C 3 *
-clue F is line col s
-extra B is col 3
-extra C is in F
-extra D is line row y
-extra E is areacorner
-extra F is not border
-solution A=1:7:7 B=1:5:3 C=1:1:1 D=1:6:2 E=1:2:5 F=1:4:6 V=1:3:4
+clue F is front door
+extra B is col 2
+extra C only beside y
+extra D is corner
+extra F is beside i
+solution A=1:7:5 B=1:5:2 C=1:2:7 D=1:1:1 E=1:6:4 F=1:4:6 V=1:3:3
 ''',
   '''
 case cat-normal-161
@@ -23505,58 +23484,58 @@ case cat-normal-172
 title The Quiet Kitten in the Square
 setting city
 area A Street
-area B Square
-area C Cafe
-area D Park
-area E Shop
-area F Bank
-kind u sit bus
-kind i block bin
-kind e sit tree
+area B Bank
+area C Square
+area D Shop
+area E Cafe
+area F Park
+kind m block lamp
+kind y block bank teller counter
+kind h block hedge
+kind s block shelf
 kind t block table
 kind c sit chair
-kind w block flower bed
-kind d block clothes rack
-kind y block bank teller counter
-climb t y
+kind e sit tree
+climb y s t
 grid City 7 7
-Dw2 Dw2 D.. D.. E.. E.. E..
-Dw2 D.. D.. D.. Ed3 Ed3 E..
-A.. Au1 Au1 Au1 A.. A.. A..
-A.. A.. A.. Ai. A.. A.. A..
-B.. B.. Be. C.. C.. F.. Fy4
-B.. B.. B.. Ct. C.. F.. Fy4
-B.. Be. B.. Cc. C.. F.. F..
-open City 2 7 S door
-open City 5 5 N door
-open City 5 6 N door
-open City 5 4 W window
-open City 7 5 S window
-open City 1 5 W window
-open City 2 5 S window
-open City 2 5 W window
-open City 5 7 N window
-open City 6 7 E window
+C.. C.. C.. B.. By1 E.. E..
+C.. C.. Ch2 B.. By1 Et. Ec.
+C.. C.. Ch2 B.. B.. E.. E..
+Am. A.. A.. A.. A.. A.. Am.
+A.. A.. A.. A.. A.. A.. A..
+F.. F.. F.. F.. D.. D.. D..
+Fe. Fe. F.. F.. Ds. D.. Ds.
+open City 3 5 S door
+open City 3 6 S door
+open City 6 6 N door
+open City 1 5 N window
+open City 3 4 W window
+open City 6 5 N window
+open City 6 7 N window
+open City 7 5 W window
+open City 1 7 E window
+open City 3 7 S window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
 person D Dana f
-person E Eva f
+person E Eli m
 person F Finn m
 silent V Vlad m
-clue A offset F 3 *
-clue A is col 1
-clue B is in C
-clue B is row 7
-clue C is beside e
-clue D is beside w
-clue E only beside t
-clue F is line col y
-extra A is areacorner
-extra C is line row t
-extra E is line col u
-extra F is in E
-solution A=1:4:1 B=1:7:5 C=1:6:3 D=1:2:2 E=1:5:4 F=1:1:7 V=1:3:6
+clue A offset B -2 *
+clue A is not beside h
+clue B is col 6
+clue C only beside s
+clue D only beside e
+clue E is line row t
+clue E with A
+clue F only on y
+extra A is line col m
+extra B is in A
+extra C is border
+extra D is line row s
+extra E is line col e
+solution A=1:3:1 B=1:5:6 C=1:6:7 D=1:7:3 E=1:2:2 F=1:1:5 V=1:4:4
 ''',
   '''
 case cat-normal-173
@@ -23626,60 +23605,61 @@ title The Tiny Ball of Wool in the Bridge
 setting ship
 area A Deck
 area B Hold
-area C Galley
-area D Bow
+area C Cabin
+area D Galley
 area E Bridge
-area F Cabin
+area F Bow
 kind h sit corner bench
-kind p sit rope coil
-kind l sit barrel
-kind e block corner counter
-kind y sit deckchair
-kind x block ship wheel
+kind k block crate
 kind b sit bed
-climb e
+kind i block kitchen worktop
+kind x block ship wheel
+kind a block anchor winch
+climb k i
 grid Ship 7 7
-C.. C.. Ce2 C.. E.. E.. E..
-C.. Ce2 Ce2 C.. Ex. E.. E..
-A.. Al. Ah1 A.. A.. A.. A..
-A.. Ah1 Ah1 Ap. A.. A.. A..
-D.. Dy. B.. Bl. B.. Fb3 F..
-Dy. D.. B.. B.. B.. Fb3 F..
-D.. D.. Bl. B.. B.. F.. F..
-open Ship 2 1 S door
-open Ship 2 6 S door
-open Ship 5 5 N door
-open Ship 5 7 N door
-open Ship 5 3 W window
-open Ship 5 4 N window
-open Ship 7 3 W window
-open Ship 1 1 W window
-open Ship 1 3 N window
-open Ship 2 3 S window
-open Ship 1 7 N window
-open Ship 2 7 E window
-open Ship 5 7 E window
-open Ship 7 7 E window
+F.. F.. B.. B.. B.. D.. D..
+F.. F.. B.. Bk. B.. D.. Di3
+Fa. Fa. B.. Bk. B.. D.. Di3
+Ah1 A.. A.. A.. A.. A.. A..
+Ah1 Ah1 A.. A.. A.. A.. A..
+Cb2 Cb2 C.. C.. E.. E.. E..
+C.. C.. C.. C.. E.. Ex. E..
+open Ship 3 3 S door
+open Ship 3 6 S door
+open Ship 6 4 N door
+open Ship 6 5 N door
+open Ship 1 3 W window
+open Ship 1 4 N window
+open Ship 2 3 W window
+open Ship 6 2 N window
+open Ship 7 1 W window
+open Ship 7 2 S window
+open Ship 1 7 E window
+open Ship 3 7 S window
+open Ship 6 7 N window
+open Ship 6 7 E window
 person A Adam m
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 person D Dana f
 person E Eva f
-person F Finn m
-silent V Vlad m
-clue A is corner
-clue B offset E 2 *
-clue B is on l
-clue C is beside h
-clue D is on b
-clue E is in C
-clue E is line col p
-clue F is front door
-extra A is line row l
-extra B is line col e
-extra C is line col y
-extra F is line col x
-solution A=1:7:7 B=1:3:2 C=1:4:1 D=1:6:6 E=1:1:4 F=1:5:5 V=1:2:3
+person F Faye f
+silent V Vanda f
+clue A is on k
+clue B with F
+clue C offset E -3 *
+clue C is corner
+clue D is front door
+clue E is col 7
+clue F is in E
+clue F is row 6
+extra B is line row x
+extra B is beside x
+extra C is row 1
+extra D is col 3
+extra E is in A
+extra F is not border
+solution A=1:2:4 B=1:7:5 C=1:1:1 D=1:3:3 E=1:4:7 F=1:6:6 V=1:5:2
 ''',
   '''
 case cat-normal-175
@@ -24134,118 +24114,117 @@ solution A=1:6:6 B=1:4:2 C=1:5:4 D=1:2:5 E=1:1:1 F=1:7:3 V=1:3:7
 ''',
   '''
 case cat-normal-183
-title The Precious Fish in the Lawn
+title The Precious Fish in the Path
 setting park
 area A Path
-area B Cafe
-area C Playground
-area D Rose Garden
-area E Pond
-area F Lawn
+area B Rose Garden
+area C Pond
+area D Cafe
+area E Lawn
+area F Playground
 area G Stream
-closed E G
+closed C G
 kind u block bush
+kind y block rose bush
+kind 2 block waterfall
 kind t block table
 kind c sit chair
-kind g sit seesaw
-kind w sit swing
-kind y block rose bush
-kind d sit raft
 kind a sit fence
+kind w sit swing
 kind 0 sit plank bridge
 climb t
 grid Park 7 7
-Cw. C.. Cg1 C.. Ed2 Ed2 E..
-C.. C.. Cg1 C.. E.. E.. E..
-G.. G0. G.. G0. G.. G.. G..
-A.. Au. A.. Au. A.. A.. A..
-Fa3 Fa3 Fa3 B.. B.. D.. D..
-F.. F.. F.. Bc. Bt. D.. Dy.
-F.. F.. F.. B.. B.. D.. Dy.
-open Park 5 5 N door
-open Park 5 4 W window
-open Park 7 4 S window
-open Park 7 5 S window
-person A Anna f
+C.. C.. C2. A.. G.. F.. F..
+C.. C.. C.. A.. G.. F.. F..
+D.. D.. D.. A.. G0. F.. Fw.
+Dt. Dc. D.. A.. G.. F.. Fw.
+E.. E.. E.. Au. G.. B.. B..
+E.. E.. E.. A.. G0. By. B..
+Ea1 Ea1 Ea1 Au. G.. By. B..
+open Park 4 3 E door
+open Park 3 1 N window
+open Park 3 1 W window
+open Park 3 2 N window
+person A Adam m
 person B Ben m
 person C Cora f
 person D Dan m
-person E Eva f
+person E Eli m
 person F Faye f
-silent V Vicky f
-clue A is line row d
-clue B is beside u
-clue C dir B -1 -1
-clue C is areacorner
-clue D is row 6
-clue E is line col w
-clue F only on 0
-extra A is line row w
-extra A is line col a
-extra B is not border
+silent V Val m
+clue A only on w
+clue B is on 0
+clue C offset F -3 *
+clue D is line col y
+clue E is front door
+clue F is line col t
 extra C is line col u
-extra D is line row c
-extra D is line row t
-extra E is line row y
-solution A=1:1:3 B=1:4:5 C=1:2:4 D=1:6:6 E=1:7:1 F=1:3:2 V=1:5:7
+extra C is not border
+extra D is in F
+extra D is areacorner
+extra F is line row u
+solution A=1:3:7 B=1:6:5 C=1:2:4 D=1:1:6 E=1:4:3 F=1:5:1 V=1:7:2
 ''',
   '''
 case cat-normal-184
-title The Curious Ball of Wool in the Shop
+title The Curious Ball of Wool in the Park
 setting city
 area A Street
-area B Bank
+area B Cafe
 area C Shop
 area D Park
-area E Cafe
-area F Square
-kind a sit car
+area E Square
+area F Bank
+kind m block lamp
+kind h block hedge
+kind o block long table
+kind c sit chair
+kind s block shelf
+kind e sit tree
 kind i block bin
 kind y block bank teller counter
-kind s block shelf
-kind w block flower bed
-kind t block table
-kind c sit chair
-kind u sit bus
-climb y s t
+climb o s y
 grid City 7 7
-D.. D.. D.. By2 B.. Et. Ec.
-Dw3 Dw3 D.. By2 B.. E.. E..
-D.. Dw3 D.. B.. B.. E.. E..
-A.. A.. A.. A.. A.. A.. Ai.
-A.. Aa1 Aa1 Ai. A.. A.. A..
-F.. F.. F.. F.. C.. C.. C..
-Fu4 Fu4 Fu4 F.. Cs. C.. C..
-open City 3 5 S door
-open City 3 6 S door
-open City 6 6 N door
-open City 1 4 W window
-open City 2 4 W window
-open City 6 5 W window
-open City 7 5 S window
+E.. E.. E.. Ei. C.. C.. C..
+E.. E.. E.. Ei. C.. Cs. Cs.
+Ah1 Ah1 A.. A.. A.. A.. A..
+A.. Am. A.. A.. A.. A.. A..
+D.. D.. De. B.. Bo2 Fy3 F..
+D.. D.. De. Bc. Bo2 Fy3 F..
+D.. D.. D.. B.. B.. F.. F..
+open City 2 5 S door
+open City 5 4 N door
+open City 5 7 N door
+open City 5 4 W window
+open City 7 4 W window
+open City 1 5 N window
+open City 1 6 N window
+open City 2 7 S window
+open City 5 7 E window
 open City 7 7 S window
-open City 1 7 N window
-open City 3 7 E window
 person A Anna f
 person B Ben m
 person C Carl m
 person D Dan m
 person E Eli m
 person F Faye f
-silent V Val m
-clue A offset E 3 *
-clue A is beside s
-clue B is front window
-clue B is beside w
-clue C is line row a
-clue D is line row w
-clue E is front door
-clue F is line col c
-extra C is border
-extra D is beside y
-extra E is row 4
-extra F is in C
-solution A=1:7:6 B=1:2:3 C=1:5:1 D=1:3:4 E=1:4:5 F=1:6:7 V=1:1:2
+silent V Vera f
+clue A is line col h
+clue A only beside e
+clue B with D
+clue C offset F -3 *
+clue C is front window
+clue D is row 1
+clue D is not beside i
+clue E is beside c
+clue F is in F
+extra B is row 2
+extra B is in E
+extra C is areacorner
+extra D is corner
+extra E is line col c
+extra F is line row c
+solution A=1:5:2 B=1:2:3 C=1:3:7 D=1:1:1 E=1:7:4 F=1:6:6 V=1:4:5
 ''',
   '''
 case book-cat-12-113
@@ -24301,63 +24280,60 @@ case cat-normal-186
 title The Little Collar Bell in the Hold
 setting ship
 area A Deck
-area B Bow
-area C Bridge
-area D Cabin
+area B Galley
+area C Bow
+area D Bridge
 area E Hold
-area F Galley
-kind h sit corner bench
-kind l sit barrel
+area F Cabin
 kind n sit long bench
-kind x block ship wheel
-kind b sit bed
-kind j sit cargo pallet
+kind k block crate
 kind i block kitchen worktop
-climb i
+kind t block table
+kind c sit chair
+kind y sit deckchair
+kind x block ship wheel
+kind l sit barrel
+kind b sit bed
+climb k i t
 grid Ship 7 7
-B.. Bn2 Bn2 Bn2 D.. D.. Db3
-B.. B.. B.. B.. D.. D.. Db3
-A.. A.. A.. Ah1 A.. A.. A..
-A.. A.. Ah1 Ah1 A.. A.. Al.
-E.. E.. E.. C.. C.. F.. F..
-E.. E.. E.. Cx. C.. Fi5 F..
-Ej4 Ej4 El. Cx. C.. Fi5 F..
+B.. B.. B.. Bi2 Dx. D.. D..
+Bc. Bt. B.. Bi2 D.. D.. D..
+A.. A.. A.. A.. Ak. A.. A..
+An1 An1 An1 A.. A.. Ak. A..
+C.. C.. E.. El. E.. F.. F..
+Cy. C.. E.. E.. E.. F.. Fb3
+C.. Cy. E.. E.. El. F.. Fb3
+open Ship 2 3 S door
 open Ship 2 6 S door
-open Ship 5 2 N door
 open Ship 5 5 N door
-open Ship 5 6 N door
+open Ship 5 7 N door
+open Ship 1 1 N window
+open Ship 1 2 N window
+open Ship 1 3 N window
+open Ship 1 5 N window
+open Ship 2 7 E window
+open Ship 5 4 N window
+open Ship 7 3 W window
 open Ship 7 4 S window
-open Ship 1 6 N window
-open Ship 1 7 E window
-open Ship 2 7 S window
-open Ship 5 1 W window
-open Ship 6 1 W window
-open Ship 7 1 S window
 open Ship 6 7 E window
-open Ship 7 7 S window
-person A Anna f
-person B Ben m
+open Ship 7 6 S window
+person A Adam m
+person B Bea f
 person C Carl m
 person D Dana f
 person E Eli m
-person F Faye f
-silent V Victor m
-clue A offset D * -3
-clue A is col 3
-clue B offset E * -1
-clue B is row 1
-clue C only beside h
-clue D is beside i
-clue E with C
-clue F is row 6
-extra A is line col h
-extra B is line row b
-extra C is line row l
-extra D is areacorner
-extra E is col 2
-extra E is line col j
-extra F is front window
-solution A=1:7:3 B=1:1:1 C=1:4:5 D=1:5:6 E=1:3:2 F=1:6:7 V=1:2:4
+person F Finn m
+silent V Vera f
+clue A only on k
+clue B is line col y
+clue C is on c
+clue D is on n
+clue E is not border
+clue F only on l
+extra B is line col t
+extra E is line row y
+extra E is line col k
+solution A=1:3:5 B=1:1:2 C=1:2:1 D=1:4:3 E=1:6:6 F=1:5:4 V=1:7:7
 ''',
   '''
 case cat-normal-187
@@ -24812,113 +24788,109 @@ case cat-normal-195
 title The Peculiar Toy Bird in the Path
 setting park
 area A Path
-area B Lawn
-area C Pond
-area D Playground
+area B Cafe
+area C Playground
+area D Pond
 area E Rose Garden
-area F Cafe
+area F Lawn
 area G Stream
-closed C G
-kind n sit bench
-kind b sit boat
-kind w sit swing
-kind y block rose bush
+closed D G
+kind u block bush
 kind k block counter
+kind s sit slide
+kind 2 block waterfall
+kind y block rose bush
 kind 0 sit plank bridge
 climb k
 grid Park 7 7
-Cb1 Cb1 C.. C.. Ey. E.. E..
-C.. C.. C.. C.. E.. E.. E..
-G.. G.. G.. G.. G0. G.. G0.
-A.. An. A.. A.. A.. A.. An.
-Bn. B.. B.. F.. F.. Dw. D..
-B.. B.. B.. F.. Fk2 D.. D..
-B.. B.. Bn. F.. Fk2 D.. D..
-open Park 5 5 N door
-open Park 5 5 E window
-open Park 6 5 E window
-open Park 7 4 W window
-person A Anna f
-person B Bea f
+E.. Ey. G.. A.. D.. D.. D..
+E.. E.. G.. Au. D.. D.. D2.
+E.. E.. G.. A.. Bk1 Bk1 B..
+Ey. E.. G.. A.. B.. B.. B..
+C.. C.. G0. A.. F.. F.. F..
+Cs2 C.. G.. Au. Fu. F.. Fu.
+Cs2 C.. G0. A.. F.. F.. F..
+open Park 4 5 W door
+open Park 3 6 N window
+open Park 3 7 E window
+open Park 4 7 E window
+person A Adam m
+person B Ben m
 person C Cora f
-person D Dan m
-person E Eli m
-person F Faye f
-silent V Vanda f
-clue A is not beside y
-clue A is line row b
-clue B is on n
-clue C is line col y
-clue D offset F -1 *
-clue D with F
-clue E is line row k
-clue F is line col b
-extra B is in A
-extra C is line col k
-extra D is in B
-extra E is in F
-extra F only beside n
-extra F is border
-solution A=1:1:7 B=1:4:2 C=1:3:5 D=1:5:3 E=1:7:4 F=1:6:1 V=1:2:6
+person D Dana f
+person E Eva f
+person F Finn m
+silent V Val m
+clue A dir E 0 -1
+clue A is not border
+clue B is front door
+clue C is col 3
+clue D is front window
+clue E is not in D
+clue F is row 7
+clue F is in A
+extra A is line row u
+extra D is row 3
+extra E is line row s
+extra E is col 6
+solution A=1:2:2 B=1:4:5 C=1:5:3 D=1:3:7 E=1:6:6 F=1:7:4 V=1:1:1
 ''',
   '''
 case cat-normal-196
 title The Tiny Collar Bell in the Bank
 setting city
 area A Street
-area B Park
-area C Shop
-area D Cafe
-area E Bank
-area F Square
-kind m block lamp
-kind w block flower bed
-kind s block shelf
-kind o block long table
-kind c sit chair
-kind y block bank teller counter
+area B Square
+area C Bank
+area D Park
+area E Shop
+area F Cafe
 kind u sit bus
-climb s o y
+kind i block bin
+kind h block hedge
+kind y block bank teller counter
+kind d block clothes rack
+kind k block counter
+climb y k
 grid City 7 7
-F.. Fu4 Fu4 Fu4 Do2 D.. D..
-F.. F.. F.. F.. Do2 Dc. D..
-A.. Am. Am. A.. A.. A.. A..
+Dh4 D.. D.. D.. E.. E.. Ed5
+Dh4 Dh4 D.. D.. E.. E.. Ed5
+A.. Ai. Au1 Au1 Au1 A.. A..
 A.. A.. A.. A.. A.. A.. A..
-B.. B.. Bw1 C.. C.. E.. E..
-B.. Bw1 Bw1 C.. Cs. E.. Ey3
-B.. B.. B.. Cs. C.. E.. Ey3
-open City 2 7 S door
-open City 5 4 N door
-open City 5 7 N door
-open City 5 5 N window
-open City 7 4 W window
+B.. B.. B.. F.. F.. C.. Cy3
+B.. B.. B.. F.. F.. C.. Cy3
+B.. Bh2 Bh2 Fk6 Fk6 C.. C..
+open City 2 6 S door
+open City 5 5 N door
+open City 5 6 N door
+open City 5 7 E window
+open City 7 7 S window
+open City 1 5 N window
 open City 1 5 W window
-open City 1 6 N window
-open City 2 7 E window
-open City 6 7 E window
-open City 7 6 S window
+open City 1 7 N window
+open City 6 4 W window
+open City 7 4 S window
 person A Adam m
 person B Ben m
-person C Cora f
-person D Dan m
+person C Carl m
+person D Dana f
 person E Eva f
-person F Finn m
-silent V Vera f
-clue A dir C 1 -1
-clue A is front window
-clue B is beside o
-clue C offset E 1 *
-clue C only beside s
-clue D is row 2
-clue E is line col y
-clue F is in B
-extra A is line row y
-extra C is not border
-extra D is line col m
-extra E is in A
-extra F is line row s
-extra F is beside w
-solution A=1:7:3 B=1:1:6 C=1:5:5 D=1:2:2 E=1:4:7 F=1:6:1 V=1:3:4
+person F Faye f
+silent V Victor m
+clue A dir E 1 1
+clue A is corner
+clue B dir D 1 1
+clue B is in E
+clue C is beside h
+clue D is col 4
+clue E is in F
+clue F only on u
+extra B only beside d
+extra C is line row y
+extra D is line row d
+extra E is not border
+extra E is col 5
+solution A=1:7:7 B=1:2:6 C=1:6:2 D=1:1:4 E=1:5:5 F=1:3:3 V=1:4:1
 ''',
   '''
 case cat-normal-197
@@ -25269,107 +25241,110 @@ area E Pond
 area F Rose Garden
 area G Stream
 closed E G
+kind u block bush
+kind e sit tree
 kind h block hedge
-kind n sit bench
-kind o block long table
+kind t block table
 kind c sit chair
 kind g sit seesaw
-kind d sit raft
+kind v block duck
 kind y block rose bush
 kind 0 sit plank bridge
-climb o
+climb t
 grid Park 7 7
-F.. Fh5 G.. A.. E.. E.. Ed4
-Fy. Fh5 G.. A.. E.. E.. Ed4
-F.. F.. G0. A.. C.. C.. C..
-F.. F.. G.. A.. Cc. Co2 Co2
-D.. D.. G0. Ah1 B.. B.. Bn.
-Dg3 D.. G.. Ah1 B.. B.. B..
-Dg3 D.. G.. A.. B.. B.. Bn.
-open Park 3 5 W door
-open Park 3 5 N window
+Fy. F.. G.. A.. E.. E.. E..
+F.. F.. G0. A.. E.. E.. Ev.
+F.. F.. G.. A.. Cc. Ct. C..
+Fy. F.. G.. A.. C.. C.. C..
+D.. D.. G0. Au. B.. B.. Bh1
+D.. D.. G.. Au. B.. B.. Bh1
+Dg2 Dg2 G.. A.. B.. B.. Be.
+open Park 4 5 W door
+open Park 3 6 N window
 open Park 3 7 E window
-open Park 4 7 S window
-person A Adam m
-person B Ben m scarf
-person C Cora f scarf
+open Park 4 5 S window
+person A Anna f
+person B Ben m hat
+person C Carl m hat
 person D Dana f
 person E Eli m scarf
-person F Finn m
-silent V Vanda f
-clue A is in F
-clue B offset E * -1
-clue B is row 5
-clue C notwith E
-clue D is line row n
-clue E is in C|D
-clue F only on 0
-clue * group scarf not border
-extra A is beside h
-extra B is in B|D
-extra C is col 4
-extra C is line row d
-extra D is in D
-extra D is line col h
-extra E is on o
-solution A=1:1:1 B=1:5:5 C=1:2:4 D=1:7:2 E=1:4:6 F=1:3:3 V=1:6:7
+person F Finn m hat,scarf
+silent V Victor m
+clue A is not beside 0
+clue B offset A 2 *
+clue C offset B * -3
+clue C is in D
+clue C is line row 0
+clue D is in A|B
+clue D is line row e
+clue D is areacorner
+clue E is col 3
+clue F is not front door
+extra A is in E|F
+extra B is in A|E
+extra F is in C|E
+extra F is line row y
+solution A=1:1:2 B=1:3:4 C=1:5:1 D=1:7:5 E=1:2:3 F=1:4:7 V=1:6:6
 ''',
   '''
 case cat-hard-004
-title The Missing Ball of Wool in the Cafe
+title The Missing Ball of Wool in the Street
 setting city
 area A Street
-area B Cafe
-area C Shop
-area D Square
-area E Bank
-area F Park
+area B Square
+area C Cafe
+area D Shop
+area E Park
+area F Bank
 kind a sit car
 kind m block lamp
+kind w block flower bed
 kind t block table
 kind c sit chair
-kind s block shelf
+kind d block clothes rack
 kind y block bank teller counter
-kind h block hedge
-climb t s y
+climb t y
 grid City 7 7
-F.. F.. F.. Fh3 Cs. C.. C..
-F.. F.. F.. Fh3 Cs. C.. C..
-Aa1 Aa1 Am. A.. A.. A.. A..
-A.. A.. A.. A.. A.. A.. A..
-D.. D.. Dm. B.. B.. E.. E..
-D.. Dm. D.. B.. B.. E.. Ey2
-D.. D.. D.. Bc. Bt. E.. Ey2
-open City 2 6 S door
-open City 5 4 N door
-open City 5 6 N door
-open City 5 4 W window
-open City 7 4 S window
-open City 1 6 N window
-open City 2 5 S window
-open City 2 7 E window
-open City 5 7 E window
-open City 7 6 S window
-person A Adam m hat,scarf
-person B Ben m glasses
-person C Carl m
-person D Dana f hat,glasses,scarf
-person E Eli m glasses
-person F Faye f hat
-silent V Vicky f
-clue A is in D
-clue B dir A 0 -1
-clue B is beside a
-clue C is beside y
-clue C is line row y
-clue D is row 1
-clue E is line col t
-clue F is on c
-extra A is line row m
-extra A only beside m
-extra D is line col m
-extra E only on s
-solution A=1:5:2 B=1:4:1 C=1:6:6 D=1:1:3 E=1:2:5 F=1:7:4 V=1:3:7
+Bw2 B.. B.. Cc. C.. F.. F..
+Bw2 Bw2 B.. Ct. C.. Fy5 Fy5
+B.. B.. B.. C.. C.. F.. F..
+A.. Am. A.. A.. A.. A.. A..
+A.. A.. Am. A.. A.. Aa1 Aa1
+E.. E.. Ew4 E.. D.. D.. D..
+E.. Ew4 Ew4 E.. D.. Dd3 Dd3
+open City 3 5 S door
+open City 3 6 S door
+open City 6 5 N door
+open City 1 5 N window
+open City 2 4 W window
+open City 6 5 W window
+open City 6 6 N window
+open City 6 7 N window
+open City 1 7 E window
+open City 3 7 S window
+person A Anna f hat,glasses
+person B Bea f glasses
+person C Carl m hat
+person D Dan m glasses,scarf
+person E Eli m
+person F Finn m scarf
+silent V Vince m
+clue A is in C|D
+clue B offset A 1 -1
+clue C only beside a
+clue D is line col m
+clue E dir A 0 1
+clue F is not border
+clue F is on y
+extra A is line col t
+extra B is row 4
+extra B is line col w
+extra C is front door
+extra D is in A|E
+extra D is col 2
+extra E is in A|F
+extra E is in B|F
+solution A=1:3:4 B=1:4:3 C=1:5:5 D=1:6:2 E=1:1:7 F=1:2:6 V=1:7:1
 ''',
   '''
 case book-cat-04-40
@@ -25425,62 +25400,61 @@ title The Silent Collar Bell in the Bridge
 setting ship
 area A Deck
 area B Bow
-area C Galley
-area D Cabin
-area E Bridge
-area F Hold
-kind h sit corner bench
+area C Hold
+area D Bridge
+area E Cabin
+area F Galley
+kind a block anchor winch
 kind y sit deckchair
-kind i block kitchen worktop
-kind b sit bed
+kind l sit barrel
+kind j sit cargo pallet
 kind x block ship wheel
-kind k block crate
-climb i k
+kind b sit bed
+kind i block kitchen worktop
+climb i
 grid Ship 7 7
-B.. B.. B.. By. D.. Db3 Db3
-B.. By. B.. B.. D.. D.. D..
-A.. A.. Ah1 Ah1 A.. A.. A..
-A.. A.. Ah1 A.. A.. A.. A..
-F.. Fk. F.. C.. Ci2 E.. E..
-F.. Fk. F.. C.. Ci2 Ex. E..
-F.. F.. F.. C.. C.. E.. Ex.
+B.. B.. By. B.. E.. Eb2 Eb2
+B.. By. B.. B.. E.. E.. E..
+Ay. A.. Aa. A.. A.. A.. A..
+Aa. A.. A.. A.. Ay. A.. A..
+Cj1 Cj1 C.. D.. D.. F.. F..
+C.. Cl. C.. D.. D.. Fi3 F..
+C.. C.. C.. D.. Dx. Fi3 F..
 open Ship 2 7 S door
-open Ship 5 1 N door
+open Ship 5 3 N door
 open Ship 5 4 N door
-open Ship 5 6 N door
-open Ship 5 5 N window
-open Ship 1 5 N window
-open Ship 1 7 E window
-open Ship 2 7 E window
-open Ship 6 7 E window
-open Ship 7 6 S window
-open Ship 5 2 N window
+open Ship 5 7 N door
+open Ship 5 1 W window
 open Ship 7 1 S window
 open Ship 7 3 S window
-person A Adam m
-person B Ben m
-person C Cora f glasses
-person D Dana f hat,glasses,scarf
-person E Eva f hat,glasses
-person F Faye f
-silent V Vera f
-clue A is not beside k
-clue A is line row x
-clue B only beside i
-clue C is not in B
-clue C is areacorner
-clue D is front door
-clue E is col 7
-clue E is beside x
-clue F with D
-clue * count 0 on b
-extra A is front window
-extra B is line col y
-extra C is in D
-extra D is row 4
-extra F is line col k
-extra F is beside h
-solution A=1:7:3 B=1:5:4 C=1:1:5 D=1:4:1 E=1:6:7 F=1:3:2 V=1:2:6
+open Ship 5 5 N window
+open Ship 1 6 N window
+open Ship 1 7 N window
+open Ship 2 6 S window
+open Ship 5 6 N window
+open Ship 5 7 E window
+person A Anna f hat,glasses,scarf
+person B Bea f hat,glasses
+person C Cora f
+person D Dana f hat
+person E Eli m hat,glasses,scarf
+person F Finn m hat
+silent V Vanda f
+clue A is beside b
+clue B is line col a
+clue C others m 1
+clue C is col 7
+clue D is beside x
+clue E is beside j
+clue F is col 4
+clue F is not beside y
+extra A is line col b
+extra B is line row y
+extra B is in B|C
+extra C is front door
+extra E is not border
+extra F is in A|B
+solution A=1:2:6 B=1:1:1 C=1:4:7 D=1:6:5 E=1:5:3 F=1:3:4 V=1:7:2
 ''',
   '''
 case cat-hard-007
@@ -25955,121 +25929,120 @@ solution A=1:4:4 B=1:1:5 C=1:6:1 D=1:7:7 E=1:3:6 F=1:2:3 V=1:5:2
 ''',
   '''
 case cat-hard-015
-title The Hidden Toy Bird in the Lawn
+title The Hidden Toy Bird in the Path
 setting park
 area A Path
-area B Playground
-area C Lawn
+area B Rose Garden
+area C Playground
 area D Pond
 area E Cafe
-area F Rose Garden
+area F Lawn
 area G Stream
 closed D G
 kind h block hedge
-kind s sit slide
-kind a sit fence
-kind x sit rock
-kind t block table
-kind c sit chair
 kind y block rose bush
+kind s sit slide
+kind q block reeds
+kind o block long table
+kind c sit chair
+kind m block flower bed
 kind 0 sit plank bridge
-climb t
+climb o
 grid Park 7 7
-D.. D.. D.. A.. G0. F.. Fy.
-D.. D.. Dx. A.. G.. F.. F..
-E.. Et. Ec. A.. G.. F.. F..
-E.. E.. E.. A.. G.. Fy. F..
-Ca3 Ca3 Ca3 Ah1 G.. B.. B..
-C.. C.. C.. Ah1 G0. Bs2 B..
-C.. C.. C.. A.. G.. Bs2 B..
-open Park 4 3 E door
-open Park 3 1 W window
-open Park 3 3 N window
-open Park 4 3 S window
+Dq3 Dq3 G.. A.. Cs2 Cs2 C..
+D.. Dq3 G.. A.. C.. C.. C..
+D.. D.. G.. A.. E.. E.. E..
+D.. D.. G.. Ah1 Ec. Eo4 Eo4
+B.. B.. G0. Ah1 F.. F.. Fm5
+By. B.. G.. A.. F.. Fm5 Fm5
+B.. B.. G0. A.. F.. F.. F..
+open Park 3 5 W door
+open Park 3 6 N window
+open Park 3 7 E window
+open Park 4 7 S window
 person A Anna f
-person B Bea f
-person C Carl m hat,glasses
-person D Dana f scarf
-person E Eva f
-person F Faye f hat
-silent V Vicky f
-clue A is not on c
-clue B is in A|B
-clue B diag F
-clue C is beside y
-clue D is on t
-clue E is line row h
-clue E is border
-clue F is beside h
-clue F is not front door
-extra A is areacorner
-extra A is in F|G
-extra B is line col y
-extra C is col 7
-extra E is in A|C
-solution A=1:1:5 B=1:5:6 C=1:2:7 D=1:3:2 E=1:6:1 F=1:7:4 V=1:4:3
+person B Ben m hat
+person C Cora f glasses
+person D Dan m hat
+person E Eli m scarf
+person F Finn m scarf
+silent V Val m
+clue A is on o
+clue B is border
+clue C dir E 1 0
+clue C is col 4
+clue D others scarf 1
+clue E offset A * -2
+clue E is line col s
+clue F is line row 0
+clue F others hat 1
+extra B is in A|G
+extra B is row 7
+extra C is beside h
+extra D is in B|G
+extra D is in B|E
+extra E is in C|E
+extra F is areacorner
+solution A=1:4:7 B=1:7:3 C=1:3:4 D=1:6:2 E=1:2:5 F=1:5:1 V=1:1:6
 ''',
   '''
 case cat-hard-016
-title The Quiet Collar Bell in the Shop
+title The Quiet Collar Bell in the Park
 setting city
 area A Street
 area B Square
-area C Park
-area D Bank
-area E Cafe
-area F Shop
-kind u sit bus
-kind i block bin
-kind j sit corner bench
+area C Cafe
+area D Park
+area E Shop
+area F Bank
+kind a sit car
+kind m block lamp
 kind h block hedge
+kind k block counter
+kind s block shelf
 kind y block bank teller counter
-kind t block table
-kind c sit chair
-kind d block clothes rack
-climb y t
+climb k s y
 grid City 7 7
-C.. C.. C.. C.. Et. Ec. E..
-C.. C.. Ch3 Ch3 E.. E.. E..
-A.. A.. Ai. Au1 Au1 Au1 A..
-A.. A.. A.. A.. A.. A.. A..
-B.. B.. B.. F.. F.. D.. D..
-B.. Bj2 B.. F.. Fd5 Dy4 Dy4
-Bj2 Bj2 B.. F.. Fd5 D.. D..
-open City 2 7 S door
-open City 5 4 N door
+Dh4 Dh4 D.. D.. E.. E.. Es.
+D.. Dh4 D.. D.. E.. Es. E..
+Am. A.. Aa1 Aa1 A.. A.. A..
+Am. A.. A.. A.. A.. A.. A..
+B.. Bh2 B.. C.. C.. F.. F..
+B.. Bh2 B.. Ck3 Ck3 F.. F..
+B.. B.. B.. C.. C.. Fy5 Fy5
+open City 2 5 S door
+open City 5 5 N door
 open City 5 7 N door
-open City 6 7 E window
-open City 7 6 S window
+open City 5 4 N window
+open City 7 5 S window
+open City 1 5 N window
 open City 1 5 W window
-open City 1 7 N window
 open City 2 6 S window
-open City 5 5 N window
-open City 6 4 W window
+open City 5 7 E window
+open City 7 7 E window
 person A Adam m
-person B Ben m hat
-person C Cora f hat,glasses,scarf
+person B Bea f
+person C Carl m
 person D Dan m glasses
-person E Eva f
-person F Finn m glasses,scarf
-silent V Vicky f
-clue A is not on j
-clue A with D
-clue A is row 7
-clue B alone
-clue C is front door
-clue C others f 1
-clue D is front window
-clue E is beside u
-clue F is line col h
-clue * count 1 on j
-extra B is in B
-extra B is row 6
-extra C is in A|D
-extra D is beside d
-extra E is line col u
-extra F is in C
-solution A=1:7:4 B=1:6:2 C=1:3:7 D=1:5:5 E=1:4:6 F=1:1:3 V=1:2:1
+person E Eli m hat
+person F Faye f hat
+silent V Vanda f
+clue A is beside m
+clue B dir E -1 0
+clue C with E
+clue C is line col h
+clue D only beside y
+clue E is not beside h
+clue F alonewith B
+clue F is areacorner
+clue F only on s
+clue * count 1 on a
+extra B is in B|E
+extra B is line row h
+extra C only beside h
+extra E is in B|D
+extra E is in B|C
+solution A=1:4:2 B=1:2:5 C=1:5:1 D=1:6:6 E=1:7:3 F=1:1:7 V=1:3:4
 ''',
   '''
 case cat-hard-017
@@ -26143,64 +26116,64 @@ case cat-hard-018
 title The Forgotten Cat Treat Bag in the Hold
 setting ship
 area A Deck
-area B Cabin
-area C Bow
-area D Hold
-area E Galley
-area F Bridge
-kind a block anchor winch
-kind b sit bed
-kind l sit barrel
-kind k block crate
-kind e block corner counter
+area B Galley
+area C Bridge
+area D Cabin
+area E Hold
+area F Bow
+kind n sit long bench
+kind i block kitchen worktop
 kind x block ship wheel
-climb k e
+kind b sit bed
+kind k block crate
+kind j sit cargo pallet
+kind y sit deckchair
+climb i k
 grid Ship 7 7
-C.. Cl. F.. F.. D.. D.. D..
-C.. Cl. Fx. F.. Dk. D.. D..
-C.. C.. F.. F.. Dk. D.. D..
+Db3 Db3 D.. D.. Bi2 B.. B..
+D.. D.. D.. D.. Bi2 B.. B..
+A.. A.. A.. An1 An1 An1 A..
 A.. A.. A.. A.. A.. A.. A..
-A.. A.. A.. Aa. A.. A.. Aa.
-E.. E.. E.. Ee2 B.. B.. Bb1
-E.. E.. Ee2 Ee2 B.. B.. Bb1
-open Ship 3 3 S door
-open Ship 3 6 S door
-open Ship 6 2 N door
-open Ship 6 5 N door
-open Ship 6 6 N window
-open Ship 7 7 E window
+F.. Fy. C.. C.. E.. E.. E..
+F.. F.. C.. C.. E.. E.. Ek.
+F.. Fy. Cx. C.. E.. Ej4 Ej4
+open Ship 2 3 S door
+open Ship 2 7 S door
+open Ship 5 4 N door
+open Ship 5 5 N door
 open Ship 1 6 N window
-open Ship 2 7 E window
-open Ship 3 5 S window
-open Ship 6 3 N window
-open Ship 7 1 S window
+open Ship 2 6 S window
+open Ship 6 3 W window
 open Ship 7 3 S window
-open Ship 1 3 W window
-open Ship 3 4 S window
-person A Adam m hat,glasses
-person B Bea f scarf
-person C Carl m hat
-person D Dana f hat,scarf
-person E Eli m
-person F Finn m
-silent V Victor m
-clue A is in E|F
-clue A is front window
-clue B is line row a
-clue C offset E 2 -2
-clue C alone
-clue D is col 4
-clue E is in C|D
-clue F dir E 1 0
-clue * count 1 on l
-extra A is border
-extra B is beside a
-extra C is in B|F
-extra D is on e
-extra E is row 1
-extra E is in B|D
-extra F only on l
-solution A=1:7:1 B=1:5:6 C=1:3:3 D=1:6:4 E=1:1:5 F=1:2:2 V=1:4:7
+open Ship 1 1 W window
+open Ship 1 3 N window
+open Ship 1 4 N window
+open Ship 5 7 N window
+open Ship 6 7 E window
+open Ship 7 7 E window
+person A Anna f hat
+person B Bea f
+person C Cora f glasses
+person D Dana f hat
+person E Eva f hat
+person F Faye f
+silent V Vanda f
+clue A is line col x
+clue B alonewith C D
+clue B is row 5
+clue C is row 7
+clue C is line col i
+clue D is not beside k
+clue E is line row n
+clue F notwith A
+clue F is front window
+clue * count 1 on b
+extra A is in A|B
+extra B is in B|E
+extra D is beside j
+extra E is line col b
+extra F is in D
+solution A=1:4:3 B=1:5:6 C=1:7:5 D=1:6:7 E=1:3:2 F=1:1:1 V=1:2:4
 ''',
   '''
 case cat-hard-019
@@ -26685,122 +26658,122 @@ solution A=1:6:4 B=1:5:2 C=1:3:3 D=1:2:6 E=1:4:1 F=1:7:5 V=1:1:7
 ''',
   '''
 case cat-hard-027
-title The Forgotten Feather Toy in the Rose Garden
+title The Forgotten Feather Toy in the Cafe
 setting park
 area A Path
-area B Playground
-area C Pond
-area D Lawn
-area E Cafe
+area B Lawn
+area C Cafe
+area D Pond
+area E Playground
 area F Rose Garden
 area G Stream
-closed C G
-kind n sit bench
-kind s sit slide
-kind v block duck
-kind h block hedge
+closed D G
 kind u block bush
+kind 1 sit park bench
 kind t block table
 kind c sit chair
+kind d sit raft
+kind w sit swing
 kind y block rose bush
 kind 0 sit plank bridge
 climb t
 grid Park 7 7
-D.. D.. D.. An. G.. Bs1 B..
-D.. Dh2 D.. A.. G.. Bs1 B..
-Du. Dh2 D.. An. G.. B.. B..
-E.. Et. E.. A.. G0. B.. B..
-E.. Ec. E.. A.. G.. Fy. F..
-C.. Cv. C.. A.. G.. F.. F..
-C.. C.. C.. A.. G0. Fy. F..
-open Park 5 3 E door
-open Park 4 1 W window
-open Park 5 1 S window
-open Park 5 2 S window
-person A Adam m scarf
-person B Bea f hat,scarf
-person C Carl m hat
-person D Dan m
-person E Eva f scarf
-person F Finn m hat
-silent V Vince m
-clue A is line row v
-clue B is not in A
-clue C is in B|G
-clue C is line row s
-clue C is row 2
-clue D is in A|F
-clue E is front door
-clue F is not areacorner
-extra A is in C|F
-extra B is line row y
-extra B is in E|G
-extra D only on n
-extra F is border
-extra F is beside h
-solution A=1:6:6 B=1:7:5 C=1:2:7 D=1:3:4 E=1:5:3 F=1:1:2 V=1:4:1
+B.. B.. B11 C.. C.. E.. Ew.
+B.. B.. B11 Cc. Ct. E.. E..
+B.. B.. B11 C.. C.. E.. Ew.
+A.. A.. A.. A.. Au. A.. Au.
+G.. G.. G.. G.. G0. G.. G0.
+D.. D.. D.. Dd2 F.. F.. F..
+D.. D.. D.. Dd2 F.. F.. Fy.
+open Park 3 4 S door
+open Park 1 4 W window
+open Park 2 5 E window
+open Park 3 4 W window
+person A Adam m hat
+person B Bea f glasses
+person C Cora f glasses,scarf
+person D Dan m hat,scarf
+person E Eli m hat,glasses
+person F Finn m hat,scarf
+silent V Vanda f
+clue A is line col w
+clue B with F
+clue C is beside y
+clue D only beside c
+clue D offset B * 2
+clue E is areacorner
+clue F is row 3
+extra A is in E|G
+extra B is line row c
+extra B is line row t
+extra D is line col c
+extra E is in A|F
+extra E is border
+extra F is not border
+extra F is in A|B
+solution A=1:5:7 B=1:2:2 C=1:7:6 D=1:1:4 E=1:4:1 F=1:3:3 V=1:6:5
 ''',
   '''
 case cat-hard-028
 title The Old Cat Treat Bag in the Bank
 setting city
 area A Street
-area B Bank
-area C Square
-area D Shop
-area E Park
-area F Cafe
+area B Park
+area C Cafe
+area D Square
+area E Shop
+area F Bank
 kind u sit bus
 kind i block bin
-kind y block bank teller counter
 kind w block flower bed
-kind d block clothes rack
-kind e sit tree
-kind k block counter
-climb y k
+kind t block table
+kind c sit chair
+kind m block lamp
+kind s block shelf
+kind y block bank teller counter
+climb t s y
 grid City 7 7
-E.. E.. Ee. E.. D.. D.. Dd4
-Ee. E.. E.. E.. D.. D.. Dd4
-A.. A.. A.. Ai. A.. A.. A..
-Au1 Au1 Au1 A.. A.. A.. A..
-Cw3 C.. C.. F.. F.. B.. B..
-Cw3 Cw3 C.. Fk5 F.. B.. By2
-C.. C.. C.. Fk5 F.. B.. By2
+D.. D.. D.. Dm. E.. E.. Es.
+D.. D.. D.. Dm. E.. E.. E..
+A.. Au1 Au1 Au1 A.. A.. A..
+A.. A.. A.. A.. A.. A.. Ai.
+B.. B.. B.. F.. F.. C.. Ct.
+Bw2 B.. B.. F.. Fy3 C.. Cc.
+Bw2 Bw2 B.. F.. Fy3 C.. C..
 open City 2 6 S door
-open City 5 4 N door
-open City 5 7 N door
+open City 5 5 N door
+open City 5 6 N door
 open City 6 7 E window
 open City 7 6 S window
 open City 1 6 N window
 open City 1 7 E window
-open City 2 7 S window
+open City 2 5 S window
 open City 5 4 W window
-open City 7 4 W window
-person A Adam m scarf
-person B Bea f hat
-person C Cora f glasses
-person D Dana f scarf
-person E Eli m hat,glasses,scarf
-person F Faye f scarf
-silent V Val m
-clue A is beside y
-clue B dir A 0 -1
-clue B is line row i
-clue C is col 3
-clue C is front window
-clue C is line row y
-clue D others f 1
-clue E is not on e
-clue F offset E * 3
-clue F is beside k
-clue * group hat border
-extra A is border
-extra B is line col u
-extra D is in A|F
-extra D is in A|E
-extra E is in E
-extra F is line row w
-solution A=1:5:7 B=1:3:1 C=1:7:3 D=1:4:6 E=1:1:2 F=1:6:5 V=1:2:4
+open City 6 4 W window
+person A Anna f glasses
+person B Ben m hat
+person C Carl m hat
+person D Dana f hat
+person E Eva f hat,scarf
+person F Finn m
+silent V Viola f
+clue A dir D 1 -1
+clue A is not in B
+clue A is in A|B
+clue B is line row t
+clue C is col 2
+clue D is not border
+clue E is not areacorner
+clue F is line col y
+clue F is in A
+clue * count 1 on u
+extra B is in B|D
+extra B is areacorner
+extra C is in D|E
+extra D is in E|F
+extra D is front door
+extra E is in C
+solution A=1:3:4 B=1:5:1 C=1:1:2 D=1:2:6 E=1:6:7 F=1:4:5 V=1:7:3
 ''',
   '''
 case cat-hard-029
@@ -26872,65 +26845,67 @@ solution A=1:1:2 B=1:4:7 C=1:7:5 D=1:3:4 E=1:6:3 F=1:5:1 V=1:2:6
 ''',
   '''
 case cat-hard-030
-title The Missing Sock in the Cabin
+title The Missing Sock in the Deck
 setting ship
 area A Deck
-area B Hold
-area C Bow
-area D Bridge
+area B Bridge
+area C Hold
+area D Galley
 area E Cabin
-area F Galley
-kind h sit corner bench
-kind p sit rope coil
+area F Bow
 kind l sit barrel
-kind j sit cargo pallet
-kind n sit long bench
+kind h sit corner bench
 kind x block ship wheel
-kind b sit bed
+kind j sit cargo pallet
 kind i block kitchen worktop
+kind b sit bed
+kind y sit deckchair
 climb i
 grid Ship 7 7
-F.. Fi5 Dx. D.. B.. Bl. B..
-F.. Fi5 D.. Dx. B.. B.. B..
-F.. F.. D.. D.. B.. Bj2 Bj2
+B.. Bx. B.. B.. Eb4 Eb4 E..
+B.. B.. B.. B.. E.. E.. E..
 A.. A.. A.. A.. A.. Ah1 Ah1
-Ap. A.. A.. A.. A.. A.. Ah1
-C.. C.. C.. C.. E.. E.. Eb4
-Cn3 Cn3 Cn3 C.. E.. E.. Eb4
-open Ship 3 2 S door
-open Ship 3 3 S door
-open Ship 3 5 S door
-open Ship 6 6 N door
-open Ship 1 5 N window
+Al. A.. A.. A.. A.. A.. Ah1
+F.. Fy. C.. Cj2 Cj2 D.. Di3
+F.. F.. C.. C.. C.. D.. Di3
+F.. F.. Cl. C.. C.. D.. D..
+open Ship 2 2 S door
+open Ship 2 5 S door
+open Ship 5 3 N door
+open Ship 5 6 N door
+open Ship 1 1 N window
+open Ship 1 3 N window
+open Ship 2 3 S window
+open Ship 5 3 W window
+open Ship 7 3 S window
+open Ship 7 3 W window
+open Ship 5 7 N window
+open Ship 7 7 S window
+open Ship 1 7 E window
 open Ship 2 7 E window
-open Ship 3 7 E window
-open Ship 1 4 N window
-open Ship 6 5 W window
-open Ship 6 7 E window
-open Ship 7 6 S window
-open Ship 1 1 W window
-open Ship 3 1 S window
-person A Anna f scarf
-person B Bea f
-person C Carl m hat
-person D Dana f glasses
-person E Eva f glasses,scarf
-person F Finn m hat
-silent V Vanda f
-clue A is col 3
-clue B is line col x
-clue C is on j
-clue D is beside p
-clue E is line row i
-clue F others scarf 1
-clue F is line col p
-clue * group scarf border
-extra A is in C|D
-extra A is in A|C
-extra B is line row x
-extra E is beside j
-extra F is in B|C
-solution A=1:7:3 B=1:1:4 C=1:3:6 D=1:5:2 E=1:2:7 F=1:6:1 V=1:4:5
+person A Adam m glasses,scarf
+person B Bea f hat
+person C Cora f hat
+person D Dan m scarf
+person E Eli m
+person F Faye f hat,glasses
+silent V Vlad m
+clue A offset B * 3
+clue A is not beside i
+clue B is in B|E
+clue B offset E * 1
+clue C is on b
+clue D is in A
+clue D notwith A
+clue D is line row l
+clue E is front window
+clue F is col 7
+clue * count 1 on h
+extra A is in B|D
+extra B is in B|F
+extra E is col 2
+extra F is on h
+solution A=1:7:6 B=1:2:3 C=1:1:5 D=1:4:4 E=1:5:2 F=1:3:7 V=1:6:1
 ''',
   '''
 case book-cat-06-60
@@ -27421,53 +27396,57 @@ case cat-hard-039
 title The Secret Sardine Tin in the Cafe
 setting park
 area A Path
-area B Cafe
-area C Lawn
-area D Playground
-area E Pond
-area F Rose Garden
+area B Pond
+area C Playground
+area D Cafe
+area E Rose Garden
+area F Lawn
 area G Stream
-closed E G
-kind n sit bench
-kind o block long table
-kind c sit chair
-kind e sit tree
-kind w sit swing
-kind s sit slide
+closed B G
+kind h block hedge
 kind v block duck
+kind w sit swing
+kind t block table
+kind c sit chair
 kind y block rose bush
+kind e sit tree
 kind 0 sit plank bridge
-climb o
+climb t
 grid Park 7 7
-C.. C.. C.. B.. Bc. E.. Ev.
-C.. Ce. C.. Bo1 Bo1 E.. Ev.
-Ce. C.. C.. B.. B.. E.. E..
-A.. An. A.. A.. An. A.. A..
-G.. G.. G.. G0. G.. G0. G..
-Ds2 Ds2 D.. D.. Fy. F.. F..
-D.. Dw. D.. D.. F.. Fy. F..
-open Park 3 4 S door
-open Park 1 4 W window
-open Park 1 5 N window
-open Park 3 5 E window
-person A Anna f hat
-person B Bea f
-person C Carl m scarf
-person D Dan m hat
-person E Eva f hat,glasses
-person F Faye f
-silent V Vlad m
-clue A only on e
-clue B is line col v
-clue C dir A 0 -1
-clue D dir B 1 0
-clue D is beside y x2
-clue E is in C|G
-clue F is on c
-extra C is beside w
-extra C is border
-extra E is on 0
-solution A=1:2:2 B=1:4:7 C=1:7:1 D=1:6:6 E=1:5:4 F=1:1:5 V=1:3:3
+Ey. E.. E.. E.. B.. B.. B..
+E.. E.. Ey. E.. B.. B.. Bv.
+G0. G.. G0. G.. G.. G.. G..
+A.. A.. A.. Ah1 Ah1 A.. A..
+C.. C.. D.. Dt. Fe. F.. F..
+Cw. C.. D.. Dc. F.. F.. F..
+C.. C.. D.. D.. F.. Fe. F..
+open Park 5 3 N door
+open Park 5 3 W window
+open Park 6 4 E window
+open Park 7 3 W window
+person A Adam m hat
+person B Ben m scarf
+person C Cora f hat,scarf
+person D Dana f hat,scarf
+person E Eli m hat,glasses
+person F Finn m scarf
+silent V Victor m
+clue A is beside y
+clue B dir E 1 1
+clue B is areacorner
+clue B only beside e
+clue C is not on w
+clue D is beside c
+clue E notwith A
+clue F is row 2
+clue F is not areacorner
+extra A is row 1
+extra C is line row h
+extra C is not border
+extra D is line row e
+extra E is col 1
+extra E is in A|G
+solution A=1:1:3 B=1:7:5 C=1:4:6 D=1:5:4 E=1:3:1 F=1:2:2 V=1:6:7
 ''',
   '''
 case book-cat-07-69
@@ -27592,63 +27571,65 @@ case cat-hard-042
 title The Runaway Kitten in the Bridge
 setting ship
 area A Deck
-area B Galley
-area C Bow
-area D Cabin
-area E Bridge
-area F Hold
-kind n sit long bench
-kind a block anchor winch
-kind i block kitchen worktop
-kind y sit deckchair
-kind b sit bed
+area B Hold
+area C Bridge
+area D Galley
+area E Cabin
+area F Bow
+kind q sit lifeboat
+kind p sit rope coil
+kind k block crate
 kind x block ship wheel
+kind i block kitchen worktop
+kind b sit bed
 kind l sit barrel
-climb i
+climb k i
 grid Ship 7 7
-C.. Cy. F.. F.. F.. Ex. E..
-C.. C.. F.. Fl. F.. Ex. E..
-C.. C.. F.. F.. Fl. E.. E..
-A.. A.. A.. A.. A.. A.. Aa.
-An1 An1 An1 A.. A.. A.. A..
-B.. Bi2 Bi2 B.. D.. D.. Db3
-B.. B.. B.. B.. D.. D.. Db3
-open Ship 3 4 S door
-open Ship 3 6 S door
-open Ship 6 4 N door
-open Ship 6 6 N door
-open Ship 6 1 W window
-open Ship 7 1 W window
-open Ship 7 4 S window
-open Ship 6 5 N window
-open Ship 6 7 N window
-open Ship 1 6 N window
-open Ship 3 7 E window
-open Ship 1 3 N window
+E.. E.. E.. Eb3 Cx. C.. C..
+E.. E.. E.. Eb3 C.. C.. C..
+A.. A.. A.. Ap. A.. A.. A..
+A.. Aq1 Aq1 A.. A.. Ap. A..
+F.. Fl. D.. D.. B.. B.. Bk.
+Fl. F.. D.. Di2 B.. B.. B..
+F.. F.. D.. Di2 B.. Bk. B..
+open Ship 2 1 S door
+open Ship 2 5 S door
+open Ship 5 4 N door
+open Ship 5 5 N door
+open Ship 5 7 N window
+open Ship 5 7 E window
+open Ship 6 7 E window
+open Ship 1 5 N window
+open Ship 2 7 S window
+open Ship 5 3 W window
+open Ship 7 3 S window
+open Ship 1 2 N window
 open Ship 1 4 N window
-open Ship 3 5 S window
-person A Adam m
-person B Ben m scarf
-person C Carl m glasses,scarf
-person D Dan m scarf
-person E Eva f glasses
+open Ship 2 2 S window
+person A Anna f hat
+person B Ben m
+person C Carl m
+person D Dan m hat,glasses
+person E Eva f
 person F Faye f
-silent V Vince m
-clue A is not beside i
-clue B dir E -1 -1
-clue C is beside l x2
-clue D is not areacorner
-clue D is line row i
-clue E alonewith B
-clue E is col 4
-clue F is beside x
-extra A is in A|B
+silent V Vanda f
+clue A notwith C
+clue B others any 1
+clue B is in F
+clue C offset B -2 1
+clue D is in C|D
+clue D is not in C
+clue E is line row l
+clue F is line col k
+clue F is in C|F
+clue F is not border
 extra A is areacorner
-extra B is in A|F
-extra B is line col n
-extra E is in A
-extra F is line col b
-solution A=1:7:1 B=1:4:2 C=1:2:5 D=1:6:6 E=1:5:4 F=1:1:7 V=1:3:3
+extra A is line row b
+extra B is line row i
+extra C is on q
+extra D only on i
+extra E is in E|F
+solution A=1:1:7 B=1:6:2 C=1:4:3 D=1:7:4 E=1:5:1 F=1:2:6 V=1:3:5
 ''',
   '''
 case cat-hard-043
@@ -28144,136 +28125,137 @@ solution A=1:2:6 B=1:6:5 C=1:4:3 D=1:5:1 E=1:1:7 F=1:3:2 V=1:7:4
 ''',
   '''
 case cat-hard-051
-title The Stray Mouse in the Path
+title The Stray Mouse in the Playground
 setting park
 area A Path
-area B Lawn
-area C Pond
-area D Cafe
-area E Playground
-area F Rose Garden
+area B Cafe
+area C Lawn
+area D Playground
+area E Rose Garden
+area F Pond
 area G Stream
-closed C G
+closed F G
 kind u block bush
-kind l sit long bench
-kind n sit bench
-kind q block reeds
-kind k block counter
-kind g sit seesaw
+kind o block long table
+kind c sit chair
+kind 1 sit park bench
+kind e sit tree
+kind s sit slide
 kind y block rose bush
-kind h block hedge
+kind d sit raft
 kind 0 sit plank bridge
-climb k
+climb o
 grid Park 8 8
-C.. C.. Cq2 C.. F.. F.. Fh5 Fh5
-C.. Cq2 Cq2 C.. F.. Fy. F.. F..
-G.. G.. G.. G.. G.. G0. G.. G0.
-Au. A.. A.. A.. A.. A.. A.. Au.
-B.. B.. B.. B.. D.. D.. E.. E..
-B.. Bn. Bl1 B.. D.. Dk3 E.. E..
-B.. B.. Bl1 B.. D.. Dk3 E.. E..
-B.. Bn. Bl1 B.. D.. D.. Eg4 Eg4
-open Park 5 6 N door
-open Park 6 5 W window
-open Park 7 5 W window
-open Park 8 5 S window
+Fd4 F.. G.. A.. E.. E.. E.. E..
+Fd4 F.. G.. Au. E.. Ey. Ey. E..
+F.. F.. G.. A.. B.. B.. B.. B..
+F.. F.. G.. A.. Bo1 Bo1 Bc. B..
+Ds3 Ds3 G.. A.. C.. C.. C.. C..
+D.. D.. G0. A.. C.. C.. C.. C..
+D.. D.. G.. A.. C.. C12 C12 C12
+D.. D.. G0. Au. C.. C.. Ce. Ce.
+open Park 3 5 W door
+open Park 3 5 N window
+open Park 3 6 N window
+open Park 3 8 N window
 person A Anna f
-person B Ben m hat
+person B Ben m
 person C Carl m
-person D Dana f glasses
-person E Eva f
-person F Finn m glasses,scarf
-person G Gus m scarf
+person D Dan m scarf
+person E Eli m hat,scarf
+person F Faye f hat
+person G Gus m
 silent V Vince m
-clue A is in A|C
-clue B dir E -1 1
-clue C is not border
-clue D diag B
-clue D only beside n
-clue E is in E
-clue F is not front window
-clue G alonewith D F
-clue G is col 1
-clue * count 0 on n
-extra A is line col q
-extra B is line col u
-extra B is in E|G
-extra C is in C|F
-extra D is col 3
-extra E is line row k
-extra E is line row n
-extra F is row 5
-extra F is areacorner
-extra G is line row l
-solution A=1:4:2 B=1:3:8 C=1:2:5 D=1:8:3 E=1:6:7 F=1:5:4 G=1:7:1 V=1:1:6
+clue A dir F 0 1
+clue A is line row c
+clue B offset E -3 -1
+clue C is in D
+clue D is not beside u
+clue E alone
+clue F with G
+clue G is col 6
+extra A is areacorner
+extra B is in B|D
+extra B is in A|D
+extra C is line col d
+extra C is line col s
+extra D is row 6
+extra D is in A|G
+extra E is line row e
+extra E is in D|G
+extra F is line row u
+extra F is beside y
+extra G is in C|E
+extra G is line col 1
+solution A=1:4:8 B=1:5:2 C=1:7:1 D=1:6:4 E=1:8:3 F=1:2:5 G=1:1:6 V=1:3:7
 ''',
   '''
 case cat-hard-052
-title The Stray Kitten in the Shop
+title The Stray Kitten in the Park
 setting city
 area A Street
-area B Bank
-area C Shop
-area D Park
-area E Cafe
+area B Cafe
+area C Park
+area D Bank
+area E Shop
 area F Square
-kind u sit bus
-kind i block bin
-kind y block bank teller counter
-kind s block shelf
-kind w block flower bed
+kind m block lamp
 kind t block table
 kind c sit chair
-climb y s t
+kind e sit tree
+kind l sit long bench
+kind y block bank teller counter
+kind s block shelf
+kind q block service counter
+kind h block hedge
+climb t y s q
 grid City 8 8
-F.. F.. F.. F.. F.. C.. Cs. C..
-F.. Fi. F.. Fi. F.. C.. Cs. C..
-A.. A.. A.. A.. A.. Ai. Ai. A..
-A.. Au1 Au1 Au1 A.. A.. A.. A..
-D.. D.. D.. E.. E.. E.. B.. B..
-D.. Dw3 Dw3 Ec. E.. E.. B.. B..
-D.. Dw3 D.. Et. E.. Ec. B.. B..
-D.. D.. D.. E.. E.. Et. By2 By2
-open City 2 8 S door
-open City 5 6 N door
-open City 5 8 N door
-open City 5 7 N window
-open City 6 8 E window
-open City 1 7 N window
+C.. C.. C.. E.. E.. E.. B.. B..
+Ce. C.. C.. E.. E.. E.. B.. B..
+Cl1 Cl1 Cl1 E.. E.. Es. B.. Bt.
+C.. C.. C.. E.. Eq3 Eq3 B.. Bc.
+A.. A.. A.. A.. A.. A.. A.. A..
+A.. A.. A.. Am. A.. Am. A.. A..
+F.. F.. Fh4 F.. F.. D.. D.. D..
+F.. Fm. Fh4 F.. F.. D.. Dy2 Dy2
+open City 4 4 S door
+open City 4 7 S door
+open City 7 8 N door
 open City 1 8 E window
-open City 2 7 S window
-open City 5 4 W window
-open City 7 4 W window
-open City 8 4 S window
-person A Anna f glasses
-person B Bea f hat,glasses,scarf
-person C Cora f
-person D Dan m hat,scarf
-person E Eva f scarf
-person F Faye f
-person G Gus m
-silent V Viola f
-clue A alonewith D
-clue A is beside u
-clue B is in D|F
-clue C is line col i
-clue C is in D
-clue D dir G 0 -1
-clue E others f 0
-clue E is not areacorner
-clue F offset D 2 *
-clue F offset B 1 3
-clue G is front window
-clue * count 2 on c
-extra A is line col w
-extra B is in C|D
-extra B is areacorner
-extra D is in A|B
-extra D is in A|F
-extra E is in C|E
-extra F is not border
-extra G is row 1
-solution A=1:3:3 B=1:5:1 C=1:8:2 D=1:4:5 E=1:2:7 F=1:6:4 G=1:1:8 V=1:7:6
+open City 4 8 S window
+open City 7 6 W window
+open City 7 8 E window
+open City 8 6 S window
+open City 1 4 W window
+open City 1 5 N window
+open City 4 5 S window
+person A Anna f hat
+person B Ben m
+person C Carl m hat
+person D Dan m hat
+person E Eva f glasses
+person F Faye f hat,scarf
+person G Gina f glasses
+silent V Vera f
+clue A is in A|F
+clue B is beside l
+clue C is beside q
+clue D is line row m
+clue E is line row t
+clue E only beside e
+clue F offset G 1 -2
+clue G is in A
+clue * group glasses border
+extra A is in A|B
+extra A is line col l
+extra B is line col h
+extra C is line col m
+extra D is in D
+extra F is areacorner
+extra F is front window
+extra G is front door
+extra G is line col y
+solution A=1:5:2 B=1:2:3 C=1:4:4 D=1:8:7 E=1:3:1 F=1:7:6 G=1:6:8 V=1:1:5
 ''',
   '''
 case cat-hard-053
@@ -28345,76 +28327,71 @@ solution A=1:7:3 B=1:3:8 C=1:4:7 D=1:5:1 E=1:2:5 F=1:6:6 G=1:1:2 V=1:8:4
 ''',
   '''
 case cat-hard-054
-title The Old Ball of Wool in the Galley
+title The Old Ball of Wool in the Bow
 setting ship
 area A Deck
-area B Bridge
-area C Hold
-area D Bow
-area E Galley
-area F Cabin
-kind n sit long bench
-kind l sit barrel
-kind x block ship wheel
+area B Galley
+area C Cabin
+area D Bridge
+area E Bow
+area F Hold
+kind q sit lifeboat
 kind k block crate
-kind p sit rope coil
-kind i block kitchen worktop
+kind y sit deckchair
+kind e block corner counter
+kind c sit chair
 kind b sit bed
-climb k i
+kind x block ship wheel
+kind p sit rope coil
+climb k e
 grid Ship 8 8
-D.. D.. D.. Fb4 F.. C.. C.. C..
-D.. D.. Dn2 Fb4 F.. Cl. C.. C..
-D.. D.. Dn2 F.. F.. C.. Ck. C..
-D.. Dp. Dn2 F.. F.. C.. C.. Ck.
-A.. A.. A.. A.. A.. Al. A.. A..
-A.. A.. A.. An1 An1 An1 A.. A..
-E.. E.. E.. Ei3 Bx. B.. B.. Bx.
-E.. E.. E.. Ei3 B.. B.. B.. B..
-open Ship 4 4 S door
-open Ship 4 7 S door
-open Ship 7 3 N door
-open Ship 7 7 N door
-open Ship 7 8 N window
-open Ship 7 8 E window
-open Ship 8 6 S window
-open Ship 1 8 N window
+Ep. E.. E.. F.. F.. F.. Cb3 C..
+E.. E.. E.. F.. F.. Fk. Cb3 C..
+E.. Ep. E.. Fk. F.. F.. C.. C..
+A.. A.. A.. A.. Ak. A.. A.. Ak.
+A.. Ay. Aq1 Aq1 A.. A.. A.. A..
+B.. Be2 B.. B.. D.. D.. D.. Dc.
+Be2 Be2 B.. B.. D.. D.. D.. D..
+B.. B.. B.. Bc. D.. Dx. D.. Dc.
+open Ship 3 6 S door
+open Ship 3 7 S door
+open Ship 6 1 N door
+open Ship 6 5 N door
+open Ship 6 3 N window
+open Ship 8 1 W window
+open Ship 8 4 S window
 open Ship 1 8 E window
-open Ship 4 6 S window
-open Ship 7 2 N window
-open Ship 7 4 N window
-open Ship 8 1 S window
+open Ship 3 8 S window
+open Ship 6 6 N window
+open Ship 7 8 E window
+open Ship 8 5 S window
 open Ship 1 4 N window
 open Ship 1 5 N window
-person A Anna f hat,glasses
+open Ship 3 4 W window
+person A Adam m hat,glasses
 person B Bea f
-person C Cora f hat,glasses,scarf
+person C Carl m
 person D Dana f
-person E Eva f scarf
-person F Faye f scarf
-person G Gus m hat
-silent V Vicky f
-clue A dir D -1 1
-clue B is not front door
-clue C is in A|F
-clue C others any 1
-clue D only beside n
-clue D dir E -1 1
-clue D only beside p
-clue E alonewith B
-clue F is line col b
-clue G dir D 1 0
-clue G is in C|E
-clue G is col 6
-clue * group glasses border
-extra A is line col x
-extra A is beside b
-extra B is line row i
-extra B is in E|F
-extra C is border
-extra E is line row x
-extra E is in E
-extra F is in A
-solution A=1:1:5 B=1:8:3 C=1:5:8 D=1:3:2 E=1:7:1 F=1:6:4 G=1:4:6 V=1:2:7
+person E Eli m
+person F Finn m glasses
+person G Gina f hat,glasses,scarf
+silent V Vlad m
+clue A is in B|E
+clue B is in C
+clue C is beside x
+clue D is line col b
+clue D is row 6
+clue E only on p
+clue F is col 3
+clue F only on q
+clue G offset C * -3
+extra A is line col q
+extra A is in B|D
+extra B is row 3
+extra C is row 8
+extra G is line col y
+extra G is line row k
+solution A=1:7:4 B=1:3:8 C=1:8:5 D=1:6:7 E=1:1:1 F=1:5:3 G=1:2:2 V=1:4:6
 ''',
   '''
 case cat-hard-055
@@ -28946,136 +28923,131 @@ solution A=1:4:4 B=1:2:5 C=1:7:2 D=1:8:6 E=1:6:1 F=1:1:7 G=1:3:8 V=1:5:3
 ''',
   '''
 case cat-hard-063
-title The Mysterious Fish in the Playground
+title The Mysterious Fish in the Rose Garden
 setting park
 area A Path
-area B Cafe
-area C Rose Garden
-area D Lawn
-area E Playground
-area F Pond
+area B Playground
+area C Cafe
+area D Pond
+area E Lawn
+area F Rose Garden
 area G Stream
-closed F G
-kind u block bush
+closed D G
+kind l sit long bench
+kind s sit slide
+kind w sit swing
 kind o block long table
 kind c sit chair
-kind y block rose bush
-kind e sit tree
-kind m block flower bed
-kind g sit seesaw
-kind d sit raft
 kind v block duck
+kind 3 block bamboo
+kind e sit tree
+kind y block rose bush
 kind 0 sit plank bridge
 climb o
 grid Park 8 8
-E.. E.. E.. A.. G.. F.. F.. F..
-Eg3 Eg3 E.. A.. G.. F.. F.. F..
-B.. Bc. B.. A.. G.. F.. F.. F..
-Bo1 Bo1 B.. Au. G.. Fv. Fd4 Fd4
-D.. De. D.. A.. G0. C.. C.. C..
-D.. D.. D.. Au. G.. C.. C.. Cy.
-Dm2 Dm2 D.. A.. G0. C.. C.. C..
-D.. Dm2 D.. A.. G.. C.. C.. Cy.
-open Park 3 3 E door
-open Park 3 1 W window
-open Park 3 3 N window
-open Park 4 1 S window
-person A Anna f
-person B Bea f hat
-person C Carl m
-person D Dan m
-person E Eva f glasses
-person F Finn m hat,glasses
+E.. E.. E.. Al1 G.. B.. B.. Bs2
+E.. Ee. E34 Al1 G.. B.. B.. Bs2
+E.. E.. E34 Al1 G.. B.. B.. B..
+E.. Ee. E.. A.. G.. Bw. B.. B..
+C.. C.. C.. A.. G.. F.. F.. F..
+Cc. Co3 Co3 A.. G0. F.. F.. F..
+D.. Dv. D.. A.. G.. F.. F.. Fy.
+D.. D.. Dv. A.. G0. F.. Fy. F..
+open Park 5 3 E door
+open Park 5 1 N window
+open Park 5 3 N window
+open Park 6 1 W window
+person A Anna f scarf
+person B Bea f hat,glasses
+person C Carl m scarf
+person D Dana f
+person E Eli m glasses,scarf
+person F Finn m hat
 person G Gus m scarf
-silent V Vlad m
-clue A dir G -1 1
-clue A is not areacorner
-clue B is beside m
-clue B only beside e
-clue C notwith D
-clue D with E
-clue E is row 2
-clue F is in F
-clue G dir F 1 -1
-clue * group glasses border
-extra A is in B|C
-extra C is in A|G
-extra C is in A|F
-extra D is in D|E
-extra D is in E|G
-extra E is line col o
-extra G only on 0
-solution A=1:5:7 B=1:6:2 C=1:3:4 D=1:1:3 E=1:2:1 F=1:4:8 G=1:7:5 V=1:8:6
+silent V Vera f
+clue A is col 8
+clue B is line row 3
+clue C with D
+clue C only beside e
+clue D is areacorner
+clue E is row 7
+clue F is front window
+clue G is border
+clue * group hat not border
+clue * count 1 on w
+extra A only beside y
+extra B is in B|F
+extra C is line col e
+extra D is line col c
+extra D is in A|E
+extra F is beside o
+extra G is line row y
+extra G is in F|G
+solution A=1:6:8 B=1:2:7 C=1:3:2 D=1:1:1 E=1:7:4 F=1:5:3 G=1:8:5 V=1:4:6
 ''',
   '''
 case cat-hard-064
 title The Little Ball of Wool in the Bank
 setting city
 area A Street
-area B Shop
-area C Bank
-area D Park
-area E Cafe
-area F Square
+area B Park
+area C Square
+area D Cafe
+area E Shop
+area F Bank
+kind u sit bus
 kind m block lamp
-kind a sit car
+kind h block hedge
+kind l sit long bench
+kind t block table
+kind c sit chair
+kind s block shelf
 kind d block clothes rack
 kind y block bank teller counter
-kind e sit tree
-kind p sit picnic blanket
-kind o block long table
-kind c sit chair
-kind h block hedge
-kind n sit bench
-climb y o
+climb t s y
 grid City 8 8
-Dp4 De. D.. B.. Bd2 Bd2 Eo5 Ec.
-Dp4 D.. D.. B.. B.. B.. Eo5 E..
-D.. D.. D.. B.. B.. B.. E.. E..
-Am. A.. A.. A.. A.. A.. Am. A..
-A.. A.. Aa1 Aa1 A.. A.. A.. A..
-Fn. F.. F.. F.. F.. C.. Cy3 Cy3
-Fn. F.. F.. F.. Fh6 C.. C.. C..
-F.. F.. F.. F.. Fh6 C.. C.. C..
-open City 3 5 S door
+B.. B.. B.. Dt. Dc. D.. F.. F..
+B.. Bh2 Bh2 D.. D.. D.. Fy5 F..
+B.. Bh2 B.. D.. D.. D.. Fy5 F..
+A.. A.. A.. A.. Au1 Au1 Au1 A..
+A.. A.. A.. Am. A.. A.. Am. A..
+C.. C.. C.. C.. C.. Ed4 Ed4 E..
+C.. C.. C.. C.. C.. Es. E.. E..
+C.. C.. Cl3 Cl3 Cl3 E.. E.. E..
+open City 3 4 S door
 open City 3 8 S door
-open City 6 6 N door
-open City 1 4 W window
-open City 1 6 N window
-open City 3 4 W window
-open City 6 7 N window
-open City 6 8 N window
-open City 6 8 E window
+open City 6 8 N door
+open City 1 4 N window
+open City 1 5 N window
+open City 2 4 W window
+open City 6 6 W window
+open City 7 8 E window
+open City 8 8 S window
 open City 1 8 N window
-open City 2 8 E window
-person A Adam m hat
-person B Bea f scarf
-person C Carl m
+open City 3 8 E window
+person A Adam m hat,glasses,scarf
+person B Ben m hat
+person C Carl m hat,glasses
 person D Dan m hat
-person E Eli m scarf
-person F Finn m hat,glasses
-person G Gina f glasses
-silent V Vicky f
-clue A others hat 1
-clue B is in B
-clue C dir E 1 1
-clue D is front door
-clue E is line col y
+person E Eli m hat
+person F Finn m glasses,scarf
+person G Gus m glasses,scarf
+silent V Viola f
+clue A is on l
+clue A is line col u
+clue B is in C|D
+clue B is areacorner
+clue C is beside u
+clue D is not in C
+clue E only beside h
 clue E is not areacorner
-clue F is beside p
-clue G is line col h
-clue * count 1 on n
-extra A is in A|F
-extra A is in A|E
-extra B is front window
-extra C is in C|D
-extra C is areacorner
-extra D is not border
-extra D is in A
-extra E is row 2
-extra F is col 2
-extra G is in B|F
-solution A=1:4:3 B=1:3:4 C=1:8:8 D=1:5:6 E=1:2:7 F=1:1:2 G=1:6:5 V=1:7:1
+clue F is line row d
+clue F is col 1
+clue G is on s
+extra B is in A|D
+extra C is front door
+extra D only on y
+solution A=1:8:5 B=1:3:4 C=1:4:8 D=1:2:7 E=1:1:2 F=1:6:1 G=1:7:6 V=1:5:3
 ''',
   '''
 case cat-hard-065
@@ -29737,62 +29709,65 @@ case cat-hard-075
 title The Curious Toy Bird in the Lawn
 setting park
 area A Path
-area B Lawn
+area B Pond
 area C Cafe
-area D Pond
+area D Rose Garden
 area E Playground
-area F Rose Garden
+area F Lawn
 area G Stream
-closed D G
-kind n sit bench
-kind p sit picnic blanket
-kind t block table
-kind c sit chair
+closed B G
+kind l sit long bench
 kind b sit boat
-kind g sit seesaw
+kind v block duck
+kind k block counter
 kind y block rose bush
+kind g sit seesaw
+kind n sit bench
+kind u block bush
+kind m block flower bed
 kind 0 sit plank bridge
-climb t
+climb k
 grid Park 8 8
-F.. F.. G0. A.. E.. E.. E.. E..
-Fy. F.. G.. A.. E.. Eg4 Eg4 E..
-F.. F.. G.. A.. C.. Cc. Ct. C..
-F.. Fy. G0. A.. C.. C.. C.. C..
-D.. D.. G.. A.. B.. B.. Bp2 Bp2
-D.. D.. G.. An. B.. B.. Bn. B..
-D.. D.. G.. A.. B.. B.. Bp1 B..
-Db3 Db3 G.. An. B.. B.. Bp1 B..
-open Park 4 5 W door
-open Park 3 5 W window
-open Park 3 8 N window
-open Park 3 8 E window
-person A Adam m
-person B Ben m hat,glasses
+F.. F.. F.. Fm5 Ck3 C.. Dy. D..
+F.. F.. Fm5 Fm5 Ck3 C.. Dy. D..
+Fu. F.. F.. F.. C.. C.. D.. D..
+A.. A.. A.. A.. A.. Al1 Al1 Al1
+G.. G.. G.. G.. G0. G.. G.. G0.
+B.. B.. B.. Bb2 En. E.. E.. E..
+B.. B.. B.. Bb2 En. E.. E.. Eg4
+Bv. Bv. B.. B.. E.. E.. E.. Eg4
+open Park 3 5 S door
+open Park 1 5 N window
+open Park 2 5 W window
+open Park 3 6 E window
+person A Adam m scarf
+person B Ben m
 person C Carl m hat
-person D Dana f scarf
-person E Eli m
-person F Faye f scarf
-person G Gina f hat
-silent V Vera f
-clue A is in B
-clue A is col 8
-clue B is not front door
-clue C is areacorner
-clue D is beside g
-clue E only beside y
-clue E is border
-clue F is row 7
-clue G dir D 0 -1
-clue G is beside p
+person D Dan m hat,glasses
+person E Eli m scarf
+person F Finn m hat
+person G Gus m hat
+silent V Vince m
+clue A is not in E
+clue B is in D|G
+clue C is not beside g
+clue C is line col y
+clue D dir C 0 1
+clue E diag F
+clue E alonewith G
+clue F is areacorner
+clue G others f 0
 extra A is line row n
-extra B is in D|G
 extra B is in B|G
-extra C is in D|F
-extra C is in C|D
-extra D is line col p
-extra F is line col n
-extra G is line col c
-solution A=1:6:8 B=1:4:3 C=1:8:2 D=1:1:7 E=1:3:1 F=1:7:4 G=1:5:6 V=1:2:5
+extra C is in D|E
+extra D is line row y
+extra D is in D|F
+extra E is beside u
+extra F is in A|E
+extra F is in A|D
+extra G is in E|F
+extra G is in A|F
+solution A=1:7:4 B=1:5:5 C=1:6:7 D=1:2:8 E=1:3:2 F=1:4:1 G=1:1:3 V=1:8:6
 ''',
   '''
 case cat-hard-076
@@ -29800,65 +29775,65 @@ title The Old Collar Bell in the Shop
 setting city
 area A Street
 area B Shop
-area C Bank
-area D Park
+area C Park
+area D Bank
 area E Square
 area F Cafe
-kind m block lamp
-kind s block shelf
+kind a sit car
+kind l sit long bench
 kind d block clothes rack
+kind r block floor lamp
+kind w block flower bed
 kind y block bank teller counter
-kind e sit tree
-kind h block hedge
-kind n sit bench
 kind x block corner cafe counter
-climb s y x
+climb y x
 grid City 8 8
-De. D.. D.. B.. B.. B.. F.. F..
-D.. Dh3 D.. Bd1 B.. B.. F.. F..
-D.. Dh3 D.. Bd1 B.. B.. Fx4 Fx4
-D.. D.. D.. Bs. B.. B.. F.. Fx4
-A.. A.. A.. Am. A.. A.. A.. A..
-A.. A.. A.. A.. Am. A.. A.. A..
-E.. E.. E.. E.. E.. C.. C.. Cy2
-E.. E.. E.. En. En. C.. C.. Cy2
-open City 4 6 S door
+C.. C.. Cw4 B.. Br. B.. F.. F..
+C.. Cw4 Cw4 B.. Bd3 B.. Fx7 Fx7
+C.. C.. C.. B.. Bd3 B.. F.. Fx7
+C.. C.. C.. B.. B.. B.. F.. F..
+A.. A.. A.. A.. A.. Aa1 A.. A..
+A.. Al2 Al2 Al2 A.. Aa1 A.. A..
+E.. E.. E.. Ew6 Ew6 D.. D.. D..
+E.. E.. E.. E.. Ew6 Dy5 Dy5 D..
+open City 4 5 S door
 open City 4 7 S door
-open City 7 7 N door
+open City 7 8 N door
 open City 1 5 N window
-open City 1 6 N window
-open City 4 4 W window
-open City 7 6 W window
-open City 7 8 N window
-open City 8 7 S window
-open City 1 7 N window
-open City 4 8 E window
-person A Adam m scarf
-person B Ben m hat,scarf
-person C Carl m hat
-person D Dan m
-person E Eva f hat
-person F Faye f
-person G Gina f scarf
-silent V Vlad m
-clue A is row 8
-clue B others f 0
-clue B only beside e
-clue C is in B|F
-clue C is line col y
-clue D is col 5
-clue D only beside n
-clue E is beside x
-clue F dir B 0 -1
-clue F is row 5
-clue G is row 4
-extra A is in A|C
-extra A is line row y
-extra C only on x
-extra E is col 7
-extra F is areacorner
-extra G is in B|E
-solution A=1:8:6 B=1:1:2 C=1:3:8 D=1:7:5 E=1:2:7 F=1:5:1 G=1:4:4 V=1:6:3
+open City 2 4 W window
+open City 3 4 W window
+open City 7 6 N window
+open City 7 7 N window
+open City 7 8 E window
+open City 1 8 N window
+open City 2 8 E window
+person A Adam m glasses
+person B Bea f glasses
+person C Cora f hat
+person D Dan m scarf
+person E Eli m
+person F Faye f hat
+person G Gina f hat,scarf
+silent V Victor m
+clue A offset E 3 1
+clue B is front door
+clue C is areacorner
+clue D is in B|D
+clue E offset G 3 -2
+clue E is line col a
+clue F is col 2
+clue G is not on a
+extra A is line row w
+extra A is in A|D
+extra B is line row a
+extra B is not border
+extra C is in E
+extra D is line row d
+extra E is line col y
+extra F is beside w
+extra G is in D|F
+extra G is in C|F
+solution A=1:7:7 B=1:5:5 C=1:8:1 D=1:2:4 E=1:4:6 F=1:3:2 G=1:1:8 V=1:6:3
 ''',
   '''
 case cat-hard-077
@@ -29943,70 +29918,67 @@ area C Galley
 area D Cabin
 area E Hold
 area F Bow
-kind n sit long bench
-kind y sit deckchair
+kind h sit corner bench
+kind k block crate
 kind x block ship wheel
-kind c sit chair
-kind i block kitchen worktop
+kind e block corner counter
 kind b sit bed
-kind o block reading lamp
-kind l sit barrel
 kind j sit cargo pallet
-climb i
+kind a block anchor winch
+kind l sit barrel
+climb k e
 grid Ship 8 8
-F.. F.. F.. E.. E.. E.. Ci2 Ci2
-Fn5 Fn5 Fn5 E.. Ej4 El. C.. C..
-F.. F.. F.. E.. Ej4 E.. C.. C..
-A.. A.. A.. A.. A.. A.. A.. A..
-A.. A.. A.. An1 An1 An1 A.. Ay.
-B.. Bc. B.. B.. D.. D.. D.. Db3
-B.. Bx. B.. B.. D.. Do. D.. Db3
-Bc. B.. Bx. B.. Do. D.. D.. D..
-open Ship 3 6 S door
-open Ship 3 8 S door
-open Ship 6 3 N door
-open Ship 6 7 N door
-open Ship 6 1 W window
-open Ship 6 4 N window
-open Ship 8 1 S window
-open Ship 1 8 E window
-open Ship 2 8 E window
-open Ship 6 6 N window
-open Ship 6 8 E window
+D.. Db3 Db3 D.. B.. B.. B.. B..
+D.. D.. D.. D.. B.. Bx. B.. B..
+A.. A.. Ah1 Ak. A.. A.. A.. A..
+A.. A.. Ah1 Ah1 A.. A.. A.. A..
+F.. F.. F.. C.. C.. E.. Ek. E..
+F.. F.. F.. C.. C.. E.. E.. E..
+F.. F.. F.. Ce2 Ce2 E.. E.. Ej4
+Fl. Fa. Fa. C.. Ce2 E.. E.. Ej4
+open Ship 2 1 S door
+open Ship 2 5 S door
+open Ship 5 5 N door
+open Ship 5 6 N door
+open Ship 1 7 N window
+open Ship 1 8 N window
+open Ship 2 8 S window
+open Ship 6 4 W window
+open Ship 7 4 W window
+open Ship 1 2 N window
+open Ship 1 3 N window
+open Ship 2 2 S window
+open Ship 5 8 E window
+open Ship 7 8 E window
 open Ship 8 7 S window
-open Ship 1 4 W window
-open Ship 2 4 W window
-open Ship 3 5 S window
-person A Anna f
-person B Ben m
-person C Cora f hat
-person D Dana f glasses
-person E Eli m glasses
-person F Finn m hat
-person G Gina f hat
-silent V Vicky f
-clue A is not beside y
-clue B only beside b
-clue C is in A|C
-clue C is beside n
-clue D others m 0
-clue E offset A 3 *
-clue E alone
-clue F is beside j
-clue G is in A|F
-clue * count 0 on n
-clue * group m border
-extra A is not border
-extra A is in A|E
-extra B is line row c
-extra C is front door
-extra D is in B|C
-extra D is in C|F
-extra E is border
-extra F is line col o
-extra G is in F
-extra G is line col c
-solution A=1:4:4 B=1:8:8 C=1:5:3 D=1:2:7 E=1:7:1 F=1:1:5 G=1:3:2 V=1:6:6
+person A Adam m glasses
+person B Bea f hat,glasses
+person C Carl m hat
+person D Dana f hat,glasses,scarf
+person E Eva f hat,glasses
+person F Finn m
+person G Gus m glasses,scarf
+silent V Viola f
+clue A is line col e
+clue A only beside x
+clue B notwith G
+clue C offset F 2 *
+clue C is in F
+clue D is line col h
+clue D is line row k
+clue E is on k
+clue F dir D -1 -1
+clue F is not beside h
+clue G is not beside j
+clue * group scarf not border
+clue * count 0 on j
+extra B is line row b
+extra B is in B|C
+extra C is col 2
+extra F is in A|E
+extra G is in D|E
+extra G is line col x
+solution A=1:2:5 B=1:1:8 C=1:6:2 D=1:5:3 E=1:3:4 F=1:4:1 G=1:7:6 V=1:8:7
 ''',
   '''
 case cat-hard-079
@@ -30535,132 +30507,134 @@ case cat-hard-087
 title The Peculiar Feather Toy in the Lawn
 setting park
 area A Path
-area B Lawn
-area C Cafe
-area D Pond
+area B Pond
+area C Lawn
+area D Cafe
 area E Playground
 area F Rose Garden
 area G Stream
-closed D G
-kind n sit bench
+closed B G
 kind h block hedge
+kind u block bush
+kind 2 block waterfall
 kind p sit picnic blanket
-kind o block long table
-kind c sit chair
-kind v block duck
-kind w sit swing
+kind k block counter
+kind r block reading lamp
 kind s sit slide
 kind y block rose bush
 kind 0 sit plank bridge
-climb o
+climb k
 grid Park 8 8
-Bn. B.. B.. B.. An. G.. Dv. D..
-B.. B.. Bh1 Bh1 A.. G.. D.. D..
-B.. Bp2 Bp2 B.. An. G.. Dv. D..
-B.. B.. B.. B.. A.. G.. D.. D..
-C.. C.. C.. C.. A.. G.. F.. F..
-C.. Cc. Co3 Co3 A.. G0. Fy. F..
-E.. E.. E.. E.. A.. G.. F.. F..
-E.. Es4 Es4 Ew. A.. G0. F.. Fy.
-open Park 5 4 E door
-open Park 5 1 N window
-open Park 5 2 N window
-open Park 6 3 S window
-person A Anna f hat,scarf
-person B Ben m glasses
+B.. B.. G.. A.. C.. Cu. C.. C..
+B.. B2. G.. Ah1 Cu. C.. C.. C..
+B.. B.. G.. Ah1 C.. C.. C.. Cp2
+B.. B.. G.. A.. C.. C.. C.. Cp2
+F.. F.. G0. A.. D.. Dr. Dk3 Dk3
+Fy. Fy. G.. A.. D.. D.. D.. D..
+F.. F.. G.. A.. E.. Es4 E.. E..
+F.. F.. G0. Au. E.. Es4 E.. E..
+open Park 5 5 W door
+open Park 5 8 N window
+open Park 5 8 E window
+open Park 6 8 S window
+person A Adam m
+person B Ben m scarf
 person C Carl m
 person D Dana f
-person E Eli m scarf
-person F Finn m hat,glasses
-person G Gina f glasses,scarf
-silent V Vera f
-clue A dir F 0 1
-clue B is beside p
-clue C is row 5
-clue D is line col o
-clue E offset F -1 *
-clue F is line row p
-clue G only on n
-clue * group m not border
-clue * count 0 on s
-extra A is in G
-extra B is line col p
-extra C is line col y
-extra D is in A|E
-extra E only beside n
-extra E is in A|G
-extra F is in B|D
-extra G is areacorner
-solution A=1:8:6 B=1:4:2 C=1:5:7 D=1:7:3 E=1:2:5 F=1:3:4 G=1:1:1 V=1:6:8
+person E Eli m hat,scarf
+person F Finn m hat,scarf
+person G Gina f scarf
+silent V Vlad m
+clue A is row 8
+clue B is col 7
+clue B others m 3
+clue C is areacorner
+clue D is in A|F
+clue E is front window
+clue F is line row 2
+clue G is line col y
+clue G is line row r
+clue * group f not border
+extra A is in E|G
+extra A is line row s
+extra B is in C|F
+extra C is in C
+extra D is in A|B
+extra D is not border
+extra E is in C|D
+extra E is line col k
+solution A=1:8:3 B=1:3:7 C=1:1:5 D=1:6:4 E=1:4:8 F=1:2:6 G=1:5:2 V=1:7:1
 ''',
   '''
 case cat-hard-088
 title The Precious Cat Treat Bag in the Cafe
 setting city
 area A Street
-area B Cafe
+area B Shop
 area C Bank
-area D Shop
-area E Square
-area F Park
+area D Square
+area E Park
+area F Cafe
 kind u sit bus
 kind i block bin
-kind o block long table
-kind c sit chair
+kind s block shelf
+kind q block service counter
 kind y block bank teller counter
-kind d block clothes rack
-kind t block table
-kind h block hedge
+kind m block lamp
 kind n sit bench
-kind e sit tree
 kind w block flower bed
-climb o y t
+kind k block counter
+kind t block table
+kind c sit chair
+climb s q y k t
 grid City 8 8
-En. E.. E.. Dd4 Dd4 D.. B.. Bc.
-E.. E.. Eh5 D.. Dt. D.. Bo2 Bo2
-E.. E.. Eh5 D.. D.. D.. B.. B..
-Ai. Au1 Au1 Au1 A.. Ai. A.. A..
-A.. A.. A.. A.. A.. A.. A.. A..
-F.. F.. F.. Fe. F.. C.. C.. C..
-F.. Fw6 Fe. F.. F.. C.. C.. Cy3
-F.. Fw6 Fw6 F.. F.. C.. C.. Cy3
-open City 3 5 S door
-open City 3 8 S door
-open City 6 8 N door
-open City 1 8 E window
-open City 3 8 E window
-open City 6 6 W window
-open City 6 7 N window
-open City 8 8 E window
-open City 1 4 W window
-open City 1 5 N window
-open City 3 4 W window
-person A Adam m
-person B Ben m
-person C Cora f glasses
-person D Dan m glasses
-person E Eva f glasses
-person F Finn m hat,glasses,scarf
-person G Gina f hat
-silent V Viola f
-clue A is in B
-clue B is not areacorner
-clue B is in B|F
-clue C is line col w
-clue D is beside w
-clue D is row 6
-clue E only beside n
-clue F is line col c
-clue F is line row u
+Ew4 Ew4 E.. E.. E.. C.. Cy3 Cy3
+E.. Ew4 E.. E.. E.. C.. C.. C..
+Au1 Au1 Au1 A.. A.. A.. A.. Ai.
+A.. A.. A.. A.. A.. A.. Ai. A..
+D.. D.. D.. F.. Fk5 F.. Bq2 B..
+D.. D.. Dm. F.. Fk5 F.. Bq2 B..
+D.. D.. D.. F.. Fc. Ft. Bs. B..
+D.. Dn. Dm. F.. F.. F.. B.. B..
+open City 2 6 S door
+open City 5 4 N door
+open City 5 8 N door
+open City 5 8 E window
+open City 8 8 S window
+open City 1 6 W window
+open City 1 7 N window
+open City 1 8 N window
+open City 5 6 N window
+open City 6 4 W window
+open City 7 4 W window
+person A Anna f glasses
+person B Ben m glasses,scarf
+person C Cora f scarf
+person D Dan m hat,glasses
+person E Eli m hat,glasses
+person F Faye f
+person G Gus m glasses,scarf
+silent V Victor m
+clue A is beside n
+clue A is col 1
+clue B dir G -1 -1
+clue B only beside k
+clue C is row 3
+clue D dir C 1 0
+clue D is not beside u
+clue D is not beside i
+clue E is not front window
+clue E is line col k
+clue F others glasses 1
+clue F is front door
 clue G is in B|C
-clue G is row 7
-extra A is beside o
-extra A is col 7
-extra B is line col e
-extra C is line col h
-extra C is line col u
-extra G is line row y
-solution A=1:3:7 B=1:8:4 C=1:1:3 D=1:6:2 E=1:2:1 F=1:4:8 G=1:7:6 V=1:5:5
+extra B is beside t
+extra C is not border
+extra C only on u
+extra E is in E|F
+extra F is col 8
+extra G is line row t
+solution A=1:8:1 B=1:6:6 C=1:3:2 D=1:4:4 E=1:2:5 F=1:5:8 G=1:7:7 V=1:1:3
 ''',
   '''
 case cat-hard-089
@@ -30736,68 +30710,68 @@ title The Little Sock in the Deck
 setting ship
 area A Deck
 area B Cabin
-area C Bow
+area C Galley
 area D Hold
-area E Galley
+area E Bow
 area F Bridge
-kind k block crate
 kind n sit long bench
-kind b sit bed
 kind l sit barrel
-kind i block kitchen worktop
+kind b sit bed
+kind e block corner counter
+kind a block anchor winch
 kind x block ship wheel
-climb k i
+kind c sit chair
+climb e
 grid Ship 8 8
-Ei4 Ei4 E.. E.. B.. B.. Bb2 Bb2
-E.. E.. E.. E.. B.. B.. B.. B..
-A.. An1 An1 An1 A.. A.. Ak. A..
-A.. A.. A.. A.. A.. A.. A.. A..
-C.. C.. Cn3 F.. F.. D.. D.. D..
-C.. C.. Cn3 F.. F.. D.. D.. Dk.
-C.. C.. Cn3 Fx. F.. D.. D.. D..
-C.. C.. C.. Fx. F.. Dl. D.. Dl.
-open Ship 2 1 S door
-open Ship 2 8 S door
-open Ship 5 5 N door
-open Ship 5 7 N door
-open Ship 1 5 N window
+F.. F.. F.. C.. C.. Dl. D.. D..
+F.. F.. F.. C.. Ce3 D.. D.. D..
+F.. Fx. Fc. Ce3 Ce3 D.. Dl. D..
+F.. Fc. F.. C.. C.. D.. D.. D..
+A.. Al. A.. A.. A.. A.. A.. A..
+A.. A.. Al. A.. An1 An1 An1 A..
+E.. Ea. E.. E.. Bb2 Bb2 B.. B..
+E.. E.. Ea. E.. B.. B.. B.. B..
+open Ship 4 3 S door
+open Ship 4 4 S door
+open Ship 4 7 S door
+open Ship 7 8 N door
+open Ship 7 5 W window
+open Ship 7 6 N window
+open Ship 8 5 W window
+open Ship 4 5 S window
 open Ship 1 6 N window
 open Ship 1 8 N window
-open Ship 5 8 E window
-open Ship 7 8 E window
-open Ship 8 8 E window
-open Ship 1 1 N window
-open Ship 1 2 N window
-open Ship 2 2 S window
-open Ship 6 4 W window
-open Ship 8 5 S window
-person A Anna f hat
+open Ship 4 8 E window
+open Ship 1 1 W window
+open Ship 1 3 N window
+open Ship 3 1 W window
+person A Adam m glasses
 person B Ben m
-person C Cora f hat
-person D Dan m
-person E Eva f
-person F Faye f
+person C Cora f
+person D Dana f
+person E Eli m scarf
+person F Faye f hat,scarf
 person G Gus m glasses
-silent V Vlad m
-clue A offset F 3 *
-clue A is areacorner
-clue B alone
-clue C is col 8
-clue D is corner
-clue E is in A|D
-clue F offset G 2 *
-clue F is line col b
-clue G others hat 1
-clue * count 0 on n
-extra A is col 3
-extra B is row 6
-extra B is not border
-extra C is in A|E
-extra D is in C|E
-extra E only beside l
-extra F is line row n
-extra G is row 3
-solution A=1:8:3 B=1:6:4 C=1:4:8 D=1:1:1 E=1:7:6 F=1:5:7 G=1:3:5 V=1:2:2
+silent V Vanda f
+clue A alone
+clue A is front window
+clue B only on e
+clue C offset G 3 -3
+clue D is in A
+clue E is beside b
+clue F offset B 1 2
+clue G is beside n
+clue * count 0 on l
+extra A is in E|F
+extra B is line row c
+extra C is line col x
+extra C is line col l
+extra D is line row l
+extra D is line row n
+extra F is in A|D
+extra F is row 4
+extra G is line col b
+solution A=1:1:3 B=1:3:4 C=1:8:2 D=1:6:1 E=1:7:7 F=1:4:6 G=1:5:5 V=1:2:8
 ''',
   '''
 case cat-hard-091
@@ -31343,131 +31317,128 @@ case cat-hard-099
 title The Peculiar Sardine Tin in the Cafe
 setting park
 area A Path
-area B Lawn
+area B Rose Garden
 area C Pond
-area D Cafe
-area E Playground
-area F Rose Garden
+area D Playground
+area E Cafe
+area F Lawn
 area G Stream
 closed C G
-kind h block hedge
 kind u block bush
-kind a sit fence
-kind q block reeds
-kind x sit rock
-kind t block table
-kind c sit chair
-kind g sit seesaw
 kind y block rose bush
+kind h block hedge
+kind d sit raft
+kind g sit seesaw
+kind n sit bench
+kind k block counter
+kind p sit picnic blanket
 kind 0 sit plank bridge
-climb t
+climb k
 grid Park 8 8
-B.. B.. B.. A.. G.. C.. C.. Cq3
-B.. B.. B.. A.. G.. C.. Cq3 Cq3
-Ba2 Ba2 Ba2 Ah1 G.. C.. C.. C..
-B.. B.. B.. Ah1 G.. C.. Cx. C..
-D.. Dt. D.. Au. G.. Fy. F.. F..
-D.. Dc. D.. A.. G0. F.. F.. F..
-E.. E.. Eg4 A.. G.. F.. F.. Fy.
-E.. E.. Eg4 A.. G0. F.. F.. F..
-open Park 6 3 E door
-open Park 5 1 W window
-open Park 5 3 E window
-open Park 6 1 S window
-person A Adam m
-person B Bea f scarf
-person C Cora f glasses,scarf
-person D Dana f hat,scarf
-person E Eva f glasses,scarf
-person F Faye f glasses
-person G Gina f scarf
-silent V Val m
-clue A is in B|E
-clue A is areacorner
-clue B is row 5
-clue C is beside a
-clue D others glasses 1
-clue D is border
-clue E is not in F
-clue F is line col h
-clue G is not in G
-clue * group glasses not border
-extra A is line row q
-extra B is in F
-extra C is line col t
-extra D is in B
-extra E is in F|G
-extra F is not border
-extra G is in C|E
-solution A=1:1:3 B=1:5:8 C=1:2:2 D=1:3:1 E=1:6:5 F=1:7:4 G=1:4:7 V=1:8:6
+F.. Fp5 Fp5 Au. G0. B.. B.. B..
+F.. F.. F.. A.. G.. B.. B.. B..
+F.. Fp6 Fp6 A.. G.. Bh1 Bh1 By.
+F.. F.. F.. Au. G.. B.. B.. B..
+E.. E.. E.. A.. G.. D.. D.. D..
+Ek4 Ek4 E.. A.. G.. D.. D.. Dn.
+C.. C.. C.. A.. G.. D.. Dg3 Dg3
+Cd2 Cd2 C.. A.. G0. D.. Dn. D..
+open Park 5 3 E door
+open Park 5 2 N window
+open Park 6 1 W window
+open Park 6 3 S window
+person A Adam m hat
+person B Ben m hat,glasses,scarf
+person C Cora f glasses
+person D Dana f scarf
+person E Eva f hat,glasses
+person F Faye f hat
+person G Gus m glasses
+silent V Vlad m
+clue A is in A|G
+clue B is line row 0
+clue C is beside y
+clue C offset D -3 2
+clue D is not beside h
+clue E is beside k
+clue F is col 1
+clue G is in C|D
+clue G dir D 1 0
+clue * count 1 on p
+extra A is in B|G
+extra B is line row n
+extra D is in D
+extra E is line col p
+extra F is in C|F
+extra F is line col d
+extra G is beside n
+solution A=1:1:5 B=1:8:4 C=1:2:8 D=1:5:6 E=1:6:3 F=1:4:1 G=1:7:7 V=1:3:2
 ''',
   '''
 case cat-hard-100
 title The Tiny Sock in the Bank
 setting city
 area A Street
-area B Square
-area C Park
+area B Park
+area C Cafe
 area D Shop
-area E Cafe
-area F Bank
-kind u sit bus
-kind i block bin
-kind e sit tree
-kind s block shelf
-kind q block service counter
+area E Bank
+area F Square
+kind m block lamp
+kind h block hedge
+kind w block flower bed
 kind o block long table
 kind c sit chair
+kind d block clothes rack
 kind y block bank teller counter
-climb s q o y
+climb o y
 grid City 8 8
-B.. B.. Bu2 D.. D.. D.. Fy5 Fy5
-B.. B.. Bu2 Ds. Ds. Dq3 F.. F..
-B.. B.. Bu2 D.. D.. Dq3 F.. F..
-B.. B.. B.. D.. D.. D.. F.. F..
-Au1 Au1 Au1 A.. A.. A.. A.. A..
-A.. A.. A.. A.. A.. A.. A.. Ai.
-Ce. C.. Ce. C.. C.. E.. Eo4 Eo4
-C.. C.. C.. C.. C.. E.. Ec. E..
-open City 4 4 S door
-open City 4 7 S door
-open City 7 6 N door
-open City 1 4 W window
-open City 1 6 N window
-open City 4 6 S window
-open City 7 8 N window
-open City 8 6 W window
+F.. Fw7 Fw7 F.. F.. D.. D.. Dd5
+F.. Fw7 F.. F.. F.. D.. D.. Dd5
+A.. A.. A.. A.. A.. A.. A.. Ah1
+A.. Ah2 Ah2 Am. A.. A.. A.. Ah1
+B.. B.. B.. C.. C.. C.. E.. E..
+B.. B.. B.. C.. C.. C.. E.. Ey6
+B.. Bw3 Bw3 C.. Co4 Co4 E.. Ey6
+B.. B.. Bw3 C.. Cc. C.. E.. E..
+open City 2 6 S door
+open City 5 6 N door
+open City 5 7 N door
+open City 5 4 W window
+open City 6 4 W window
+open City 7 4 W window
+open City 1 6 W window
+open City 1 8 N window
+open City 1 8 E window
+open City 5 8 E window
 open City 8 7 S window
-open City 1 7 N window
-open City 2 8 E window
-person A Adam m glasses
-person B Bea f
-person C Cora f
-person D Dana f
+person A Adam m
+person B Ben m glasses
+person C Cora f glasses
+person D Dana f glasses
 person E Eva f scarf
-person F Finn m scarf
-person G Gina f
-silent V Val m
-clue A dir G 0 -1
-clue A only beside s
-clue B is line row e
-clue B is not on o
-clue C is beside c
+person F Finn m
+person G Gus m
+silent V Vicky f
+clue A is beside o
+clue B is not front window
+clue C is line row y
 clue C is front window
-clue D dir F 0 -1
-clue D others scarf 1
-clue D is row 2
-clue E is not in D
+clue D others f 1
+clue D is col 1
+clue E dir B -1 -1
+clue F is row 2
 clue F is line col c
-clue F is areacorner
-clue G is line row i
-clue * group scarf not border
-extra A is line col s
-extra B only beside e
-extra E is in B|F
-extra E only on u
-extra G is not border
-solution A=1:1:4 B=1:7:2 C=1:8:6 D=1:2:1 E=1:3:3 F=1:4:7 G=1:6:5 V=1:5:8
+clue G is corner
+extra A is not border
+extra B is front door
+extra B is in A|D
+extra C is row 6
+extra D is in B
+extra E is in D|E
+extra E is in B|D
+extra G is in B|E
+solution A=1:7:4 B=1:4:7 C=1:6:3 D=1:5:1 E=1:1:6 F=1:2:5 G=1:8:8 V=1:3:2
 ''',
   '''
 case book-cat-09-90
@@ -31533,7 +31504,7 @@ solution A=1:8:3 B=1:3:8 C=1:7:4 D=1:1:6 E=1:5:5 F=1:2:7 G=1:4:2 V=1:6:1
 ''',
   '''
 case cat-hard-102
-title The Smallest Kitten in the Deck
+title The Smallest Kitten in the Cabin
 setting ship
 area A Bow
 area B Bridge
@@ -31541,62 +31512,59 @@ area C Deck
 area D Hold
 area E Galley
 area F Cabin
-kind p sit rope coil
+kind a block anchor winch
 kind x block ship wheel
-kind k block crate
+kind l sit barrel
+kind q sit lifeboat
 kind i block kitchen worktop
 kind b sit bed
-climb k i
+climb i
 grid Upper_Deck 4 4
-A.. B.. Ck. C..
-A.. B.. Bx. B..
-A.. Ap. Bx. B..
-Ap. A.. A.. B..
+C.. B.. B.. A..
+C.. C.. Bx. A..
+C.. Cq1 A.. A..
+C.. Cq1 Cl. Aa.
 grid Lower_Deck 4 4
-E.. E.. E.. Ei1
-Dk. Fb2 E.. Ei1
-D.. Fb2 F.. F..
-D.. F.. F.. F..
-open Upper_Deck 2 4 N door
-open Lower_Deck 3 3 N door
-open Lower_Deck 4 1 E door
-open Upper_Deck 1 2 N window
-open Upper_Deck 1 2 E window
-open Upper_Deck 2 2 S window
-open Lower_Deck 4 1 S window
-open Lower_Deck 1 1 N window
-open Lower_Deck 1 2 N window
-open Lower_Deck 3 4 E window
-open Lower_Deck 4 3 S window
+Fb3 Fb3 F.. F..
+D.. D.. Dl. D..
+E.. E.. E.. Ei2
+E.. El. E.. Ei2
+open Upper_Deck 1 2 S door
+open Lower_Deck 2 4 N door
+open Lower_Deck 3 1 N door
+open Upper_Deck 1 3 N window
+open Upper_Deck 2 3 W window
+open Lower_Deck 2 4 E window
+open Lower_Deck 4 1 W window
+open Lower_Deck 4 2 S window
+open Lower_Deck 1 1 W window
+open Lower_Deck 1 3 N window
 person A Adam m
-person B Ben m
-person C Carl m
+person B Bea f
+person C Cora f
 person D Dan m
 person E Eli m
 person F Faye f
-person G Gus m
-silent V Viola f
-clue A offset C 3 2
-clue B is line col i
-clue B is not front window
-clue C is corner
-clue D offset C * 3
-clue E offset F * 2
-clue F notwith C
-clue G alonewith E
-extra A is grid Upper_Deck
-extra A is in A|F
-extra C is col 1
-extra C is in A|E
-extra D is in B|E
-extra D is in B|C
-extra E is front door
-extra E is in E|F
-extra F is in B|D
-extra F is in C|D
-extra G is in E
-extra G is row 1
-solution A=1:4:3 B=2:4:4 C=1:1:1 D=1:3:4 E=2:2:3 F=2:3:1 G=2:1:2 V=1:2:2
+person G Gina f
+silent V Vanda f
+clue A is in A|E
+clue B is in C|F
+clue B is col 4
+clue C is in C|D
+clue D alone
+clue E is not front window
+clue E offset G 2 *
+clue F offset C -1 -2
+clue G is border
+extra A is line col a
+extra C only on l
+extra D is in B
+extra E is beside i
+extra F is beside q
+extra F is line row q
+extra G is in D|E
+extra G is areacorner
+solution A=1:2:4 B=2:1:4 C=1:4:3 D=1:1:2 E=2:4:3 F=1:3:1 G=2:2:1 V=2:3:2
 ''',
   '''
 case cat-hard-103
@@ -32091,126 +32059,124 @@ solution A=2:1:2 B=1:4:2 C=2:2:4 D=1:3:4 E=2:3:1 F=1:2:3 G=1:1:1 V=2:4:3
 ''',
   '''
 case cat-hard-111
-title The Missing Mouse in the Lawn
+title The Missing Mouse in the Cafe
 setting park
-area A Pond
-area B Playground
-area C Cafe
-area D Rose Garden
-area E Path
-area F Lawn
-closed A
-kind d sit raft
-kind w sit swing
-kind k block counter
+area A Cafe
+area B Rose Garden
+area C Playground
+area D Pond
+area E Lawn
+area F Path
+closed D
+kind t block table
+kind c sit chair
 kind y block rose bush
-kind u block bush
-climb k
+kind s sit slide
+kind b sit boat
+kind n sit bench
+climb t
 grid North_Park 4 4
-C.. C.. Ck2 Ck2
-B.. Bw. B.. C..
-A.. B.. A.. C..
-Ad1 Ad1 A.. A..
+Ac. A.. C.. C..
+At. Cs1 Cs1 C..
+B.. B.. By. B..
+B.. B.. B.. By.
 grid South_Park 4 4
-Fu. F.. Fu. E..
-F.. F.. F.. E..
-D.. D.. E.. E..
-Dy. D.. E.. Eu.
-open North_Park 1 1 S door
-open North_Park 1 1 N window
-open North_Park 1 3 S window
-open North_Park 1 4 N window
-person A Anna f
-person B Bea f
+E.. E.. Fn. F..
+En. E.. D.. D..
+E.. E.. Db2 Db2
+E.. En. D.. D..
+open North_Park 1 2 E door
+open North_Park 1 2 N window
+open North_Park 2 1 E window
+person A Adam m
+person B Ben m
 person C Cora f
-person D Dana f
-person E Eli m
+person D Dan m
+person E Eva f
 person F Faye f
 person G Gus m
-silent V Vanda f
-clue A is in B|C
-clue B only on d
-clue C dir F -1 0
-clue C offset E * 1
-clue D notwith A
-clue E is not border
-clue F is row 2
-clue G only on k
-clue * count 1 on w
-extra A is in A|B
-extra A is col 2
-extra C is in A|E
-extra D is in B|D
-extra D is in D|E
-extra E is col 3
-extra E is in E|F
-extra F is in F
-extra F is line col u
-solution A=1:2:2 B=1:4:1 C=2:1:4 D=2:4:2 E=2:3:3 F=2:2:1 G=1:1:3 V=1:3:4
+silent V Val m
+clue A is beside n
+clue B dir F -1 1
+clue B is corner
+clue C dir D 1 0
+clue D others m 1
+clue E is in A|D
+clue F samegrid E
+clue F is beside y x2
+clue G is col 1
+extra A is row 1
+extra B is in C|F
+extra C is in D|E
+extra C is not border
+extra D is in E|F
+extra D is in C|E
+extra E is beside c
+extra G is in E
+solution A=2:1:4 B=1:1:4 C=2:3:3 D=2:2:2 E=1:2:1 F=1:4:3 G=2:4:1 V=1:3:2
 ''',
   '''
 case cat-hard-112
-title The Missing Kitten in the Shop
+title The Missing Kitten in the Square
 setting city
-area A Square
-area B Cafe
-area C Bank
-area D Street
+area A Street
+area B Bank
+area C Cafe
+area D Square
 area E Park
 area F Shop
-kind h block hedge
+kind u sit bus
+kind y block bank teller counter
 kind t block table
 kind c sit chair
-kind y block bank teller counter
-kind m block lamp
-kind d block clothes rack
-climb t y
+kind h block hedge
+kind s block shelf
+climb y t s
 grid Old_Town 4 4
-Cy2 C.. C.. A..
-Cy2 C.. C.. Ah1
-B.. C.. A.. Ah1
-Bc. Bt. A.. A..
+A.. C.. Cc. Ct.
+A.. Au1 A.. B..
+A.. Au1 B.. By2
+A.. Au1 B.. By2
 grid New_Town 4 4
-D.. E.. E.. Eh3
-Dm. E.. E.. Eh3
-D.. F.. F.. E..
-F.. Fd4 Fd4 F..
-open Old_Town 3 1 E door
-open Old_Town 2 3 S door
-open New_Town 4 1 N door
-open Old_Town 3 1 W window
-open Old_Town 4 2 E window
-open Old_Town 1 1 N window
-open Old_Town 1 3 E window
-open Old_Town 2 3 E window
-open New_Town 3 2 W window
-open New_Town 4 2 S window
-open New_Town 4 4 E window
-person A Anna f
-person B Ben m
+D.. E.. Eh4 Eh4
+D.. D.. F.. E..
+Dh3 D.. Fs. F..
+Dh3 D.. F.. F..
+open Old_Town 1 2 W door
+open Old_Town 3 3 N door
+open New_Town 2 3 W door
+open Old_Town 2 4 W window
+open Old_Town 4 3 S window
+open Old_Town 4 3 W window
+open Old_Town 1 2 N window
+open Old_Town 1 4 E window
+open New_Town 2 3 E window
+open New_Town 3 4 N window
+open New_Town 4 4 S window
+person A Adam m
+person B Bea f
 person C Cora f
 person D Dana f
-person E Eli m
-person F Finn m
+person E Eva f
+person F Faye f
 person G Gina f
-silent V Vera f
-clue A is on y
-clue B offset F 1 -3
-clue C is border
-clue D is col 4
-clue E alonewith A
-clue F is not on t
-clue G is beside h
-clue * group m border
-extra B is corner
-extra C is in E
-extra D is in A|B
-extra E is col 2
-extra E is in C|E
-extra F is in E|F
-extra F is in D|E
-extra G is line col d
-solution A=1:2:1 B=2:4:1 C=2:1:2 D=1:4:4 E=1:1:2 F=2:3:4 G=2:2:3 V=1:3:3
+silent V Victor m
+clue A is not on s
+clue B is not beside t
+clue C offset F 2 1
+clue D dir E 0 1
+clue E offset B 2 *
+clue F is beside c
+clue G samegrid B
+clue G samepos A
+extra A is beside u
+extra B is in E
+extra C is beside y
+extra D is in A|F
+extra D is in D|F
+extra E is in F
+extra G is line col h
+solution A=1:2:1 B=2:1:2 C=1:3:3 D=2:4:4 E=2:3:3 F=1:1:2 G=2:2:1 V=1:4:4
 ''',
   '''
 case cat-hard-113
@@ -32285,63 +32251,67 @@ solution A=2:1:3 B=1:1:2 C=1:2:1 D=1:4:3 E=1:3:4 F=2:3:4 G=2:4:2 V=2:2:1
 case cat-hard-114
 title The Precious Ball of Wool in the Bow
 setting ship
-area A Deck
+area A Bridge
 area B Bow
-area C Bridge
-area D Galley
-area E Hold
-area F Cabin
-kind l sit barrel
+area C Deck
+area D Cabin
+area E Galley
+area F Hold
 kind x block ship wheel
-kind e block corner counter
-kind k block crate
+kind a block anchor winch
+kind n sit long bench
 kind b sit bed
-climb e k
+kind i block kitchen worktop
+kind k block crate
+climb i k
 grid Upper_Deck 4 4
-Bl. Cx. Cx. C..
-B.. C.. C.. C..
-A.. C.. C.. A..
-Al. A.. Al. A..
+C.. C.. A.. A..
+Cn1 C.. A.. Ax.
+Cn1 C.. Ba. B..
+Cn1 C.. B.. B..
 grid Lower_Deck 4 4
-Ek. E.. Fb2 Fb2
-F.. F.. F.. F..
-D.. D.. D.. De1
-D.. D.. De1 De1
-open Upper_Deck 3 2 S door
-open Lower_Deck 2 2 N door
-open Lower_Deck 3 2 N door
-open Upper_Deck 1 2 W window
-open Upper_Deck 2 2 W window
-open Upper_Deck 3 3 E window
+F.. F.. D.. Db2
+Fk. D.. D.. Db2
+Ei3 Ei3 E.. D..
+E.. E.. E.. E..
+open Upper_Deck 1 3 W door
+open Lower_Deck 1 3 W door
+open Lower_Deck 4 4 N door
+open Upper_Deck 1 3 N window
+open Upper_Deck 2 4 E window
+open Lower_Deck 1 4 E window
+open Lower_Deck 2 4 E window
 open Lower_Deck 4 1 W window
 open Lower_Deck 4 4 E window
-open Lower_Deck 1 1 N window
-open Lower_Deck 1 4 N window
-open Lower_Deck 1 4 E window
-person A Anna f
-person B Bea f
+open Lower_Deck 1 2 N window
+person A Adam m
+person B Ben m
 person C Cora f
 person D Dan m
-person E Eli m
+person E Eva f
 person F Faye f
 person G Gus m
-silent V Viola f
-clue A dir B 1 0
-clue A is in A|F
-clue B is not beside l
-clue C is row 3
-clue C is line col k
-clue D dir B 0 -1
-clue E only beside k
-clue F is not areacorner
-clue G offset D -2 -2
-extra A is in A|B
-extra B is row 2
-extra D is in C
-extra D is areacorner
-extra F is in E|F
-extra G is in B
-solution A=1:4:2 B=1:2:4 C=2:3:1 D=1:3:3 E=2:1:2 F=2:2:3 G=1:1:1 V=2:4:4
+silent V Vanda f
+clue A is col 2
+clue B is not in A
+clue B dir E -1 0
+clue C is in E
+clue C offset G * 2
+clue D alonewith F
+clue D is front door
+clue E notwith F
+clue F is in B|C
+clue G is front window
+extra A is in C|D
+extra A is not border
+extra B is beside a
+extra C is col 3
+extra D is in A|C
+extra E is in B|F
+extra E is grid Upper_Deck
+extra F is on n
+extra G is in C|E
+solution A=2:2:2 B=1:3:4 C=2:3:3 D=1:1:2 E=1:4:3 F=1:2:1 G=2:4:1 V=2:1:4
 ''',
   '''
 case cat-hard-115
@@ -32852,127 +32822,128 @@ solution A=2:3:1 B=1:1:1 C=2:2:4 D=1:4:3 E=1:2:2 F=2:4:2 G=1:3:4 V=2:1:3
 case cat-hard-123
 title The Special Fish in the Path
 setting park
-area A Lawn
+area A Playground
 area B Path
-area C Pond
+area C Lawn
 area D Cafe
-area E Rose Garden
-area F Playground
-closed C
-kind e sit tree
-kind n sit bench
+area E Pond
+area F Rose Garden
+closed E
+kind g sit seesaw
+kind u block bush
+kind 3 block bamboo
+kind k block counter
 kind b sit boat
-kind t block table
-kind c sit chair
 kind y block rose bush
-kind w sit swing
-climb t
+climb k
 grid North_Park 4 4
-B.. B.. C.. C..
-B.. B.. C.. Cb1
-B.. Bn. A.. Cb1
-A.. A.. Ae. C..
+C32 C.. C.. C..
+C32 C.. A.. A..
+B.. Bu. Bu. Ag1
+B.. B.. B.. Ag1
 grid South_Park 4 4
-Fw. Fw. F.. F..
-D.. D.. F.. F..
-Dc. Dt. D.. D..
-E.. E.. Ey. E..
-open South_Park 2 2 E door
-open South_Park 2 2 N window
-open South_Park 3 1 W window
-open South_Park 3 4 N window
+Dk3 Dk3 E.. E..
+D.. D.. Eb4 Eb4
+Fy. F.. Fy. F..
+F.. F.. F.. F..
+open South_Park 2 2 S door
+open South_Park 1 2 N window
+open South_Park 1 2 E window
 person A Anna f
-person B Bea f
-person C Cora f
-person D Dan m
-person E Eli m
-person F Finn m
-person G Gina f
-silent V Vlad m
-clue A is in F
-clue B is in B|F
-clue B offset F * 1
-clue C is in B|C
-clue D others any 1
-clue D offset A * -1
-clue E offset G 2 *
-clue F is border
-clue G is front window
-extra A is line row w
-extra B is grid North_Park
-extra C only on b
-extra D is grid South_Park
-extra E is in E
-extra E is line col w
-extra F is in A|F
-extra F is in A|D
-extra G is beside t
-solution A=2:1:4 B=1:1:2 C=1:2:4 D=2:3:3 E=2:4:1 F=1:4:1 G=2:2:2 V=1:3:3
-''',
-  '''
-case cat-hard-124
-title The Treasured Ball of Wool in the Cafe
-setting city
-area A Cafe
-area B Shop
-area C Bank
-area D Park
-area E Square
-area F Street
-kind t block table
-kind c sit chair
-kind s block shelf
-kind y block bank teller counter
-kind e sit tree
-kind m block lamp
-kind a sit car
-climb t s y
-grid Old_Town 4 4
-At. B.. B.. B..
-Ac. A.. B.. Bs.
-C.. A.. C.. C..
-C.. Cy1 Cy1 C..
-grid New_Town 4 4
-E.. E.. E.. E..
-F.. F.. Em. Em.
-Fa2 Fa2 D.. D..
-F.. F.. De. D..
-open Old_Town 2 3 W door
-open Old_Town 3 1 E door
-open Old_Town 1 1 W window
-open Old_Town 1 2 N window
-open Old_Town 1 4 E window
-open Old_Town 3 4 E window
-open Old_Town 4 1 S window
-person A Anna f
-person B Bea f
-person C Cora f
+person B Ben m
+person C Carl m
 person D Dana f
 person E Eli m
 person F Faye f
 person G Gus m
-silent V Vicky f
+silent V Vlad m
 clue A only beside y
-clue B is beside t
-clue C is line row a
-clue D alone
-clue E is corner
-clue F dir A 1 -1
-clue G dir A -1 0
-clue * count 1 on e
-extra D is in C|F
-extra D is col 2
-extra E is in A|E
-extra E is in B|E
-extra F is in C
-extra F is row 4
-extra G is in B|F
-extra G is in B|D
-solution A=1:3:3 B=1:2:1 C=2:3:4 D=2:2:2 E=2:1:1 F=1:4:2 G=1:1:4 V=2:4:3
+clue B dir C -1 1
+clue C others f 1
+clue D is not areacorner
+clue D offset F -2 2
+clue E is in A|C
+clue F alone
+clue G notwith A
+extra A is line row y
+extra B is in B|E
+extra B is in E|F
+extra C is in F
+extra D is in C|D
+extra E is on g
+extra F is beside u
+extra G is on k
+solution A=2:3:4 B=2:2:3 C=2:4:2 D=1:1:3 E=1:4:4 F=1:3:1 G=2:1:1 V=1:2:2
+''',
+  '''
+case cat-hard-124
+title The Treasured Ball of Wool in the Park
+setting city
+area A Street
+area B Square
+area C Shop
+area D Bank
+area E Cafe
+area F Park
+kind m block lamp
+kind s block shelf
+kind y block bank teller counter
+kind o block long table
+kind c sit chair
+kind h block hedge
+climb s y o
+grid Old_Town 4 4
+Bm. B.. B.. A..
+Bm. A.. A.. Am.
+B.. Cs. C.. A..
+C.. C.. C.. Cs.
+grid New_Town 4 4
+D.. Dy1 Fh3 F..
+D.. Dy1 Fh3 F..
+E.. Eo2 Ec. E..
+E.. Eo2 E.. E..
+open Old_Town 3 3 N door
+open New_Town 3 1 N door
+open New_Town 3 4 N door
+open Old_Town 4 1 N window
+open Old_Town 4 2 S window
+open Old_Town 4 4 S window
+open New_Town 1 1 N window
+open New_Town 1 2 E window
+open New_Town 3 1 W window
+open New_Town 3 4 E window
+open New_Town 4 1 W window
+person A Anna f
+person B Bea f
+person C Cora f
+person D Dan m
+person E Eva f
+person F Faye f
+person G Gus m
+silent V Vera f
+clue A is line row c
+clue B offset E -2 1
+clue C is in A|B
+clue D is beside o
+clue E is in B
+clue F offset D -2 -2
+clue G is not beside o
+extra A is line row o
+extra B is col 2
+extra B is line col s
+extra C is beside m
+extra C is in A|E
+extra D is line col h
+extra E is areacorner
+extra F is in D
+extra F is row 2
+extra G is in A|C
+extra G is in C|D
+solution A=2:3:4 B=1:1:2 C=1:2:3 D=2:4:3 E=1:3:1 F=2:2:1 G=1:4:4 V=2:1:2
 ''',
   '''
 case cat-hard-125
-title The Favourite Toy Bird in the Hall
+title The Favourite Toy Bird in the Library
 setting school
 area A Gym
 area B Canteen
@@ -33037,66 +33008,72 @@ solution A=1:2:4 B=2:1:4 C=2:2:2 D=2:3:1 E=1:3:1 F=1:1:2 G=2:4:3 V=1:4:3
 ''',
   '''
 case cat-hard-126
-title The Peculiar Collar Bell in the Galley
+title The Peculiar Collar Bell in the Bow
 setting ship
-area A Bow
+area A Bridge
 area B Deck
-area C Bridge
+area C Bow
 area D Hold
 area E Cabin
 area F Galley
-kind a block anchor winch
-kind l sit barrel
 kind x block ship wheel
+kind k block crate
+kind l sit barrel
 kind b sit bed
-kind i block kitchen worktop
-climb i
+kind e block corner counter
+climb k e
 grid Upper_Deck 4 4
-A.. C.. C.. Cx.
-Aa. A.. C.. B..
-A.. Aa. B.. B..
-A.. B.. B.. Bl.
+C.. Cl. B.. B..
+C.. B.. B.. Bk.
+A.. A.. B.. Bk.
+A.. Ax. A.. A..
 grid Lower_Deck 4 4
-E.. Eb1 Eb1 E..
-E.. F.. F.. E..
-Fi2 F.. F.. F..
-Fi2 D.. D.. Dl.
-open Upper_Deck 2 3 S door
-open Lower_Deck 3 4 N door
-open Lower_Deck 4 2 N door
-open Upper_Deck 1 2 S window
-open Upper_Deck 1 4 N window
-open Upper_Deck 2 3 E window
-open Lower_Deck 4 3 S window
+Eb1 Eb1 E.. E..
+D.. Dk. F.. F..
+D.. F.. F.. Fe2
+D.. F.. Fe2 Fe2
+open Upper_Deck 3 2 E door
+open Lower_Deck 2 4 N door
+open Lower_Deck 4 1 E door
+open Upper_Deck 3 1 W window
+open Upper_Deck 3 2 N window
+open Upper_Deck 4 1 S window
+open Lower_Deck 4 1 S window
 open Lower_Deck 1 1 W window
 open Lower_Deck 1 3 N window
 open Lower_Deck 3 4 E window
-person A Anna f
+open Lower_Deck 4 4 S window
+person A Adam m
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dan m
 person E Eli m
-person F Faye f
+person F Finn m
 person G Gina f
 silent V Victor m
-clue A dir B -1 -1
-clue A is row 2
-clue B others m 0
-clue C is not areacorner
-clue D is beside l
-clue E is front window
-clue E is in B
-clue F dir D 0 1
-clue G is areacorner
-extra A is in C|E
-extra B is line row i
-extra B is in A|F
-extra C is in A|D
-extra D is row 4
-extra F is beside b
-extra G is line col a
-extra G is in B|C
-solution A=2:2:1 B=2:3:2 C=1:3:1 D=2:4:3 E=1:2:4 F=2:1:4 G=1:1:2 V=1:4:3
+clue A others m 1
+clue B offset C 2 *
+clue B is not areacorner
+clue C is in C|E
+clue D is not on k
+clue E is in D|E
+clue F dir C 0 1
+clue G offset A -1 *
+clue G is on e
+clue * count 0 on k
+extra A is beside e
+extra A is front door
+extra B is grid Upper_Deck
+extra C is in A|C
+extra C is col 1
+extra D is grid Lower_Deck
+extra D is in C|F
+extra E is corner
+extra E is in B|E
+extra F is line row l
+extra F is in B|F
+extra G is front window
+solution A=2:4:2 B=1:4:3 C=1:2:1 D=2:2:3 E=2:1:1 F=1:1:4 G=2:3:4 V=1:3:2
 ''',
   '''
 case book-cat-10-100
@@ -33664,58 +33641,56 @@ case cat-hard-136
 title The Precious Collar Bell in the Street
 setting city
 area A Street
-area B Shop
-area C Bank
-area D Square
-area E Cafe
+area B Cafe
+area C Square
+area D Bank
+area E Shop
 area F Park
-kind m block lamp
-kind d block clothes rack
-kind y block bank teller counter
-kind h block hedge
+kind a sit car
 kind x block corner cafe counter
+kind j sit corner bench
+kind y block bank teller counter
+kind s block shelf
 kind e sit tree
-kind n sit bench
-climb y x
+climb x y s
 grid City 6 8
-F.. F.. F.. Fe. F.. C.. C.. C..
-Fn. F.. Fe. F.. F.. C.. Cy2 Cy2
-A.. Am. Am. A.. A.. A.. A.. A..
-Dh3 Dh3 D.. Ex4 E.. E.. B.. B..
-D.. Dh3 D.. Ex4 Ex4 E.. B.. B..
-D.. D.. D.. E.. E.. E.. Bd1 Bd1
-open City 2 6 S door
+F.. F.. F.. F.. Fe. D.. Dy4 Dy4
+F.. Fe. F.. F.. F.. D.. D.. D..
+A.. Aa1 Aa1 A.. A.. A.. A.. A..
+C.. Cj3 Cj3 B.. B.. B.. Es. E..
+C.. C.. Cj3 B.. B.. Bx2 E.. E..
+C.. C.. C.. B.. Bx2 Bx2 Es. E..
+open City 2 8 S door
 open City 4 6 N door
 open City 4 8 N door
-open City 5 8 E window
-open City 6 8 S window
-open City 1 7 N window
-open City 1 8 N window
-open City 2 8 E window
 open City 4 5 N window
-open City 5 4 W window
+open City 6 4 W window
 open City 6 5 S window
-person A Anna f hat
-person B Bea f hat
-person C Cora f scarf
-person D Dana f glasses
-person E Eli m scarf
-silent V Vince m
-clue A dir D 1 0
-clue A is in A|E
-clue B is col 6
-clue C others scarf 1
-clue C is line col n
-clue D is front door
-clue E is col 5
-extra A is in C|E
-extra B is in A|C
-extra B is not border
-extra C is in D|F
+open City 1 7 N window
+open City 1 8 E window
+open City 2 7 S window
+open City 4 8 E window
+open City 6 7 S window
+person A Adam m glasses
+person B Ben m hat
+person C Cora f glasses
+person D Dan m hat,glasses
+person E Eli m hat,glasses
+silent V Viola f
+clue A offset C * 1
+clue A is row 2
+clue B others glasses 1
+clue B offset A * 1
+clue C is col 2
+clue D is row 6
+clue D is line row x
+clue E is on s
+extra A is in B|F
+extra B is in C|F
+extra C is in A|C
+extra C is not border
 extra D is in B|C
-extra E is in A|F
-extra E is in E|F
-solution A=1:6:4 B=1:3:6 C=1:1:1 D=1:4:8 E=1:2:5 V=1:5:7
+solution A=1:2:3 B=1:1:4 C=1:3:2 D=1:6:1 E=1:4:7 V=1:5:8
 ''',
   '''
 case cat-hard-137
@@ -33781,62 +33756,63 @@ solution A=1:5:3 B=1:4:6 C=1:1:8 D=1:2:7 E=1:3:4 V=1:6:1
 ''',
   '''
 case cat-hard-138
-title The Wonderful Cat Treat Bag in the Cabin
+title The Wonderful Cat Treat Bag in the Deck
 setting ship
 area A Deck
-area B Hold
-area C Cabin
+area B Bridge
+area C Hold
 area D Galley
-area E Bridge
+area E Cabin
 area F Bow
-kind y sit deckchair
-kind k block crate
-kind j sit cargo pallet
-kind b sit bed
-kind i block kitchen worktop
+kind q sit lifeboat
 kind x block ship wheel
-kind n sit long bench
+kind k block crate
+kind i block kitchen worktop
+kind b sit bed
+kind p sit rope coil
 climb k i
 grid Ship 6 8
-C.. C.. C.. Cb2 E.. E.. E.. E..
-C.. C.. C.. Cb2 E.. Ex. Ex. E..
-Ay. A.. A.. A.. Ay. A.. A.. A..
-Fn4 Fn4 Fn4 B.. B.. B.. D.. D..
-F.. F.. F.. Bj1 Bj1 B.. D.. Di3
-F.. F.. F.. Bk. B.. B.. D.. Di3
-open Ship 2 3 S door
-open Ship 2 8 S door
-open Ship 4 6 N door
-open Ship 4 8 N door
-open Ship 4 4 N window
-open Ship 4 5 N window
-open Ship 6 6 S window
-open Ship 1 1 W window
-open Ship 1 2 N window
-open Ship 2 1 S window
-open Ship 5 8 E window
-open Ship 6 8 E window
-open Ship 1 6 N window
+Fp. F.. F.. C.. C.. C.. Di2 Di2
+F.. F.. F.. C.. C.. Ck. D.. D..
+F.. Fp. F.. Ck. C.. C.. D.. D..
+A.. Aq1 Aq1 A.. A.. A.. A.. A..
+B.. B.. B.. B.. E.. E.. E.. Eb3
+B.. B.. B.. Bx. E.. E.. E.. Eb3
+open Ship 3 5 S door
+open Ship 3 8 S door
+open Ship 5 1 N door
+open Ship 5 5 N door
+open Ship 5 3 N window
+open Ship 5 4 N window
+open Ship 6 1 S window
+open Ship 1 4 W window
+open Ship 2 4 W window
+open Ship 3 6 S window
 open Ship 1 8 E window
-open Ship 2 5 S window
-person A Adam m hat
-person B Bea f scarf
-person C Carl m hat,glasses,scarf
-person D Dan m scarf
-person E Eva f hat
-silent V Vanda f
-clue A is beside b
-clue B is line row j
-clue C is line col y
-clue D is col 7
-clue E is beside x
-clue E is col 8
-clue * count 1 on n
-clue * group f border
-extra B is in C|F
-extra C only beside j
-extra D is not border
-solution A=1:1:3 B=1:5:1 C=1:6:5 D=1:3:7 E=1:2:8 V=1:4:2
+open Ship 2 8 E window
+open Ship 5 6 N window
+open Ship 5 7 N window
+open Ship 6 8 S window
+person A Adam m glasses
+person B Bea f hat,scarf
+person C Carl m
+person D Dan m glasses
+person E Eva f
+silent V Vince m
+clue A is not in E
+clue B offset A * 1
+clue C only beside i
+clue D offset A -3 -1
+clue E is row 6
+clue E is line col k
+clue * count 1 on k
+clue * count 1 on b
+extra A only on q
+extra B is in C
+extra B is line col x
+extra D is in D|F
+extra D is in E|F
+solution A=1:4:3 B=1:3:4 C=1:2:7 D=1:1:2 E=1:6:6 V=1:5:8
 ''',
   '''
 case cat-hard-139
@@ -34289,54 +34265,50 @@ case cat-hard-147
 title The Lucky Feather Toy in the Cafe
 setting park
 area A Path
-area B Cafe
-area C Lawn
-area D Pond
-area E Playground
-area F Rose Garden
-area G Stream
-closed D G
+area B Rose Garden
+area C Pond
+area D Playground
+area E Lawn
+area F Cafe
+closed C
 kind u block bush
-kind o block long table
-kind c sit chair
-kind p sit picnic blanket
-kind n sit bench
-kind x sit rock
-kind s sit slide
 kind y block rose bush
-kind 0 sit plank bridge
-climb o
+kind h block hedge
+kind 2 block waterfall
+kind g sit seesaw
+kind 1 sit park bench
+kind k block counter
+climb k
 grid Park 6 8
-C.. Cn. C.. C.. Bo1 Bo1 E.. E..
-C.. Cp2 Cp2 C.. B.. Bc. Es3 Es3
-A.. A.. A.. A.. A.. A.. Au. Au.
-G.. G.. G.. G.. G0. G.. G0. G..
-D.. D.. D.. D.. F.. Fy. Fy. F..
-D.. Dx. D.. Dx. F.. F.. F.. F..
-open Park 2 5 S door
-open Park 1 5 W window
-open Park 2 6 E window
+C.. C2. F.. F.. E.. E.. E.. E13
+C.. C.. Fk4 F.. E.. E.. E.. E13
+C.. C.. Fk4 F.. E.. E.. E.. E13
+Au. Au. A.. A.. A.. A.. A.. A..
+D.. D.. D.. D.. Bh1 Bh1 By. B..
+Dg2 Dg2 D.. D.. B.. B.. B.. B..
+open Park 3 4 S door
+open Park 1 3 W window
+open Park 2 4 E window
+open Park 3 3 W window
 person A Anna f hat
-person B Ben m hat,scarf
-person C Carl m glasses
-person D Dana f hat
-person E Eva f
-silent V Vicky f
-clue A is line row x
-clue A is beside y
-clue B offset E 1 *
+person B Ben m hat
+person C Cora f glasses,scarf
+person D Dan m hat
+person E Eli m
+silent V Vanda f
+clue A is col 1
+clue A only beside g
+clue B offset D * 3
+clue B is row 3
 clue C is line col y
-clue D is col 8
-clue E offset B -1 -2
-clue E is border
-clue * count 1 on n
-extra B is in A
-extra B is line col p
-extra C is in E|G
+clue D dir C -1 -1
+clue E only on k
+clue * count 1 on g
+extra B is line row k
 extra C is not border
-extra D is in B|F
-extra E is in A|C
-solution A=1:6:6 B=1:3:3 C=1:4:7 D=1:5:8 E=1:2:1 V=1:1:2
+extra D is in E
+extra D is col 5
+solution A=1:5:1 B=1:3:8 C=1:4:7 D=1:1:5 E=1:2:3 V=1:6:2
 ''',
   '''
 case cat-hard-148
@@ -34344,57 +34316,57 @@ title The Lucky Cat Treat Bag in the Shop
 setting city
 area A Street
 area B Cafe
-area C Square
-area D Shop
-area E Park
-area F Bank
+area C Bank
+area D Square
+area E Shop
+area F Park
 kind a sit car
-kind i block bin
-kind t block table
+kind m block lamp
+kind k block counter
 kind c sit chair
-kind u sit bus
-kind s block shelf
-kind h block hedge
 kind y block bank teller counter
-climb t s y
+kind w block flower bed
+kind d block clothes rack
+kind h block hedge
+climb k y
 grid City 6 8
-E.. E.. E.. E.. Eh3 D.. Ds. D..
-E.. E.. E.. Eh3 Eh3 Ds. D.. D..
-Ai. A.. Aa1 Aa1 A.. A.. A.. A..
-C.. C.. Cu2 F.. F.. F.. B.. B..
-C.. C.. Cu2 Fy4 F.. F.. B.. Bc.
-C.. C.. Cu2 Fy4 F.. F.. B.. Bt.
+F.. F.. F.. Fh6 F.. C.. C.. C..
+F.. F.. F.. Fh6 F.. Cy3 Cy3 C..
+A.. A.. Am. Aa1 Aa1 A.. A.. A..
+D.. D.. D.. B.. B.. B.. E.. E..
+Dw4 Dw4 D.. B.. B.. Bk2 Ed5 E..
+Dw4 D.. D.. Bc. B.. Bk2 Ed5 E..
 open City 2 8 S door
-open City 4 5 N door
-open City 4 8 N door
-open City 4 7 N window
-open City 6 7 S window
+open City 4 6 N door
+open City 4 7 N door
+open City 4 4 N window
+open City 5 4 W window
+open City 6 4 S window
 open City 1 6 N window
 open City 1 8 E window
-open City 2 6 S window
-open City 4 4 W window
-open City 5 4 W window
-open City 6 4 W window
-person A Adam m glasses
-person B Bea f hat
-person C Carl m hat
+open City 2 6 W window
+open City 4 8 N window
+open City 5 8 E window
+person A Anna f
+person B Ben m hat
+person C Cora f hat,glasses
 person D Dan m hat
-person E Eva f hat,glasses
-silent V Vera f
-clue A only beside u
-clue B only beside c
-clue B is front door
-clue C is col 6
-clue D alonewith A
-clue D is not on u
-clue E is row 1
-clue * group glasses border
-extra A is line row y
-extra C is in A|F
-extra C is not border
-extra D is in A|C
-extra E is line col a
-solution A=1:6:2 B=1:4:8 C=1:3:6 D=1:5:1 E=1:1:4 V=1:2:3
+person E Eli m
+silent V Vince m
+clue A offset B -2 1
+clue B is not front window
+clue C offset E 3 *
+clue C is in C|D
+clue D is beside y
+clue E is col 2
+clue * count 0 on k
+clue * group f not border
+extra A is line row m
+extra B only beside k
+extra C is in A|D
+extra D is areacorner
+extra E is line row h
+solution A=1:3:6 B=1:5:5 C=1:4:3 D=1:2:8 E=1:1:2 V=1:6:4
 ''',
   '''
 case cat-hard-149
@@ -34459,7 +34431,7 @@ solution A=1:1:5 B=1:5:1 C=1:6:6 D=1:3:4 E=1:2:2 V=1:4:7
 ''',
   '''
 case cat-hard-150
-title The Treasured Sock in the Galley
+title The Treasured Sock in the Cabin
 setting ship
 area A Deck
 area B Bridge
@@ -34467,54 +34439,56 @@ area C Cabin
 area D Bow
 area E Hold
 area F Galley
-kind n sit long bench
+kind p sit rope coil
 kind x block ship wheel
 kind b sit bed
-kind h sit corner bench
+kind n sit long bench
 kind l sit barrel
 kind e block corner counter
 climb e
 grid Ship 6 8
-F.. F.. Fe4 C.. Cb2 E.. E.. El.
-F.. Fe4 Fe4 C.. Cb2 E.. E.. E..
-F.. F.. F.. C.. C.. El. E.. E..
-A.. An1 An1 An1 A.. A.. A.. A..
-D.. D.. Dh3 D.. B.. Bx. Bx. B..
-D.. Dh3 Dh3 D.. B.. B.. B.. B..
+F.. F.. F.. C.. C.. E.. E.. E..
+Fe3 Fe3 F.. C.. Cb1 El. E.. E..
+F.. Fe3 F.. C.. Cb1 E.. E.. El.
+A.. Ap. Ap. A.. A.. A.. A.. A..
+D.. D.. D.. D.. B.. Bx. B.. B..
+Dn2 Dn2 Dn2 D.. B.. B.. B.. B..
 open Ship 3 1 S door
-open Ship 3 5 S door
-open Ship 3 7 S door
+open Ship 3 4 S door
+open Ship 3 6 S door
 open Ship 5 5 N door
-open Ship 5 6 N window
 open Ship 5 7 N window
 open Ship 5 8 N window
-open Ship 3 4 S window
+open Ship 6 7 S window
+open Ship 3 5 S window
+open Ship 1 7 N window
 open Ship 1 8 N window
-open Ship 3 6 S window
-open Ship 3 8 E window
+open Ship 2 8 E window
 open Ship 1 1 W window
-open Ship 1 2 N window
-open Ship 3 1 W window
-person A Anna f hat,glasses
-person B Bea f scarf
-person C Carl m hat,scarf
-person D Dana f hat,scarf
-person E Eli m hat,scarf
-silent V Vanda f
-clue A offset C 3 1
-clue B with E
-clue B is not beside h
-clue C only beside l
-clue D is in C|D
-clue D alone
-clue D is line col n
-clue E only on h
-clue E is col 3
-extra A is front window
-extra A is line col l
-extra B is line row x
-extra C is col 7
-solution A=1:4:8 B=1:5:1 C=1:1:7 D=1:2:4 E=1:6:3 V=1:3:6
+open Ship 1 3 N window
+open Ship 3 2 S window
+person A Adam m glasses
+person B Ben m hat,scarf
+person C Carl m
+person D Dan m hat
+person E Eva f hat,scarf
+silent V Vicky f
+clue A only beside e
+clue B dir D 1 -1
+clue C is row 1
+clue C is line col x
+clue D others any 1
+clue D is front window
+clue E is not areacorner
+clue E is in D
+clue * group scarf border
+extra A is line row b
+extra A is line col p
+extra B is beside p
+extra B is line col e
+extra D is border
+extra E only on n
+solution A=1:3:3 B=1:4:1 C=1:1:6 D=1:2:8 E=1:6:2 V=1:5:4
 ''',
   '''
 case cat-hard-151
@@ -34967,111 +34941,109 @@ solution A=1:4:1 B=1:1:6 C=1:2:5 D=1:6:8 E=1:3:4 V=1:5:7
 ''',
   '''
 case cat-hard-159
-title The Wonderful Sardine Tin in the Cafe
+title The Little Sardine Tin in the Path
 setting park
 area A Path
-area B Lawn
+area B Playground
 area C Pond
-area D Playground
-area E Rose Garden
+area D Rose Garden
+area E Lawn
 area F Cafe
 area G Stream
 closed C G
 kind h block hedge
-kind n sit bench
-kind b sit boat
-kind x sit rock
 kind g sit seesaw
+kind 2 block waterfall
 kind y block rose bush
+kind u block bush
 kind o block long table
 kind c sit chair
 kind 0 sit plank bridge
 climb o
 grid Park 6 8
-Dg3 Dg3 Fo4 Fc. B.. B.. Bn. B..
-D.. D.. Fo4 F.. B.. Bn. B.. B..
+C.. C.. Fc. Fo3 E.. E.. Eu. E..
+C.. C2. F.. Fo3 E.. E.. Eu. E..
 Ah1 Ah1 A.. A.. A.. A.. A.. A..
-G0. G.. G0. G.. G.. G.. G.. G..
-E.. Ey. E.. E.. Cx. C.. C.. C..
-Ey. E.. E.. E.. C.. Cb2 Cb2 C..
-open Park 2 4 S door
-open Park 1 4 N window
-open Park 2 3 S window
-person A Anna f
-person B Bea f hat,glasses,scarf
-person C Cora f glasses
-person D Dana f glasses,scarf
-person E Eli m glasses
-silent V Vicky f
-clue A is front window
-clue B offset D * 2
-clue B is line row y
-clue C is line row g
-clue C is col 5
-clue D is in C|E
-clue E dir A 1 -1
-clue * count 1 on n
-extra A is line col 0
-extra B is in D|E
-extra D is line col g
-extra E is areacorner
-extra E is line col y
-solution A=1:3:3 B=1:5:4 C=1:1:5 D=1:6:2 E=1:4:1 V=1:2:6
+G.. G.. G.. G.. G0. G.. G0. G..
+D.. D.. D.. Dy. B.. B.. B.. B..
+D.. D.. D.. Dy. B.. B.. Bg2 Bg2
+open Park 2 3 S door
+open Park 1 3 N window
+open Park 1 3 W window
+person A Adam m
+person B Ben m glasses
+person C Carl m glasses,scarf
+person D Dan m hat,glasses,scarf
+person E Eva f hat,glasses,scarf
+silent V Vera f
+clue A is in C|D
+clue B is in G
+clue C is corner
+clue D dir C -1 1
+clue D is on c
+clue E is line col u
+extra A is col 2
+extra C is line row y
+extra E is in A|G
+solution A=1:5:2 B=1:4:5 C=1:6:1 D=1:1:3 E=1:3:7 V=1:2:4
 ''',
   '''
 case cat-hard-160
 title The Favourite Sock in the Bank
 setting city
 area A Street
-area B Shop
-area C Square
-area D Cafe
-area E Park
-area F Bank
+area B Park
+area C Shop
+area D Square
+area E Bank
+area F Cafe
+kind u sit bus
+kind h block hedge
 kind m block lamp
 kind d block clothes rack
-kind j sit corner bench
-kind k block counter
-kind w block flower bed
+kind r block floor lamp
+kind i block bin
 kind y block bank teller counter
-climb k y
+kind t block table
+kind c sit chair
+climb y t
 grid City 6 8
-E.. Ew4 Ew4 E.. E.. Dk3 D.. D..
-E.. Ew4 E.. E.. E.. Dk3 D.. D..
-A.. Am. A.. A.. A.. A.. Am. A..
-C.. C.. C.. B.. B.. B.. Fy5 F..
-C.. Cj2 C.. Bd1 B.. B.. Fy5 F..
-Cj2 Cj2 C.. Bd1 B.. B.. F.. F..
-open City 2 8 S door
-open City 4 6 N door
-open City 4 8 N door
-open City 4 4 W window
-open City 4 5 N window
-open City 5 4 W window
-open City 1 7 N window
-open City 2 6 S window
-open City 2 6 W window
-open City 5 8 E window
+B.. Bm. Bh2 C.. C.. Cr. F.. Ft.
+B.. B.. Bh2 C.. Cd3 Cd3 F.. Fc.
+B.. B.. B.. C.. C.. C.. F.. F..
+A.. A.. Au1 Au1 Au1 A.. A.. A..
+D.. D.. D.. D.. Dm. E.. E.. E..
+Dm. D.. D.. D.. Di. E.. Ey4 Ey4
+open City 3 6 S door
+open City 3 7 S door
+open City 5 7 N door
+open City 1 4 W window
+open City 1 5 N window
+open City 3 4 S window
+open City 5 8 N window
+open City 6 6 W window
 open City 6 7 S window
-person A Adam m scarf
-person B Bea f
-person C Carl m scarf
-person D Dana f hat
-person E Eli m hat,glasses
-silent V Vlad m
-clue A offset B 2 *
-clue A is areacorner
-clue B offset C -3 1
-clue C with E
-clue D only on y
-clue E is col 1
-extra A is in A|B
-extra B is row 1
-extra B is in A|E
-extra C is in C|E
-extra C is in C|D
-extra E is in B|C
-solution A=1:3:8 B=1:1:4 C=1:4:3 D=1:5:7 E=1:6:1 V=1:2:5
+open City 1 7 N window
+open City 3 8 S window
+person A Adam m glasses,scarf
+person B Bea f scarf
+person C Carl m glasses
+person D Dana f glasses
+person E Eli m glasses,scarf
+silent V Victor m
+clue A is line col m
+clue A is row 6
+clue B is not border
+clue C is beside u
+clue D diag E
+clue D is in B|E
+clue E is in B
+clue E is not beside m
+extra B is in A|F
+extra B is line col y
+extra D is in A|B
+extra E is row 3
+solution A=1:6:2 B=1:2:7 C=1:4:6 D=1:1:1 E=1:3:3 V=1:5:4
 ''',
   '''
 case book-cat-11-110
@@ -35138,61 +35110,62 @@ case cat-hard-162
 title The Old Kitten in the Deck
 setting ship
 area A Deck
-area B Cabin
-area C Hold
-area D Bridge
-area E Galley
-area F Bow
-kind l sit barrel
+area B Bow
+area C Bridge
+area D Cabin
+area E Hold
+area F Galley
+kind q sit lifeboat
+kind p sit rope coil
+kind x block ship wheel
 kind b sit bed
 kind k block crate
-kind x block ship wheel
-kind e block corner counter
-climb k e
+kind i block kitchen worktop
+climb k i
 grid Ship 6 8
-F.. Fl. F.. D.. D.. C.. Ck. C..
-F.. F.. F.. D.. Dx. C.. C.. C..
-F.. F.. Fl. D.. Dx. C.. Ck. C..
-A.. Al. A.. A.. A.. A.. A.. Al.
-E.. Ee2 E.. E.. B.. B.. Bb1 Bb1
-Ee2 Ee2 E.. E.. B.. B.. B.. B..
-open Ship 3 4 S door
-open Ship 3 6 S door
-open Ship 5 1 N door
-open Ship 5 6 N door
-open Ship 5 8 N window
-open Ship 6 6 S window
-open Ship 6 8 S window
-open Ship 1 8 N window
-open Ship 2 8 E window
-open Ship 3 8 E window
+E.. E.. E.. C.. C.. C.. Fi3 F..
+E.. E.. E.. C.. Cx. C.. Fi3 F..
+E.. Ek. Ek. C.. C.. C.. F.. F..
+A.. A.. A.. A.. A.. Aq1 Aq1 A..
+B.. B.. Bp. B.. D.. D.. Db2 Db2
+B.. B.. Bp. B.. D.. D.. D.. D..
+open Ship 3 1 S door
+open Ship 3 5 S door
+open Ship 3 8 S door
+open Ship 5 5 N door
 open Ship 1 4 N window
-open Ship 3 5 S window
-open Ship 5 1 W window
-open Ship 6 1 S window
-open Ship 6 2 S window
-person A Adam m
-person B Ben m scarf
-person C Cora f hat
-person D Dana f hat,scarf
-person E Eli m glasses,scarf
-silent V Vlad m
-clue A with E
-clue B is not beside b
-clue C is in C|E
-clue C is not beside e
-clue D is beside k
-clue D offset B -3 -1
-clue E is on l
-clue * count 0 on e
-extra A is in E|F
-extra A is in B|F
-extra B is line col k
-extra B is in A|C
-extra C is in B|E
-extra D is col 6
-extra E is line row k
-solution A=1:2:2 B=1:4:7 C=1:6:4 D=1:1:6 E=1:3:3 V=1:5:1
+open Ship 1 5 N window
+open Ship 5 5 W window
+open Ship 5 8 N window
+open Ship 6 5 S window
+open Ship 1 1 N window
+open Ship 1 3 N window
+open Ship 3 1 W window
+open Ship 1 8 E window
+open Ship 3 8 E window
+person A Adam m glasses,scarf
+person B Ben m hat,scarf
+person C Carl m scarf
+person D Dana f scarf
+person E Eva f
+silent V Vera f
+clue A alonewith C
+clue A is col 6
+clue B dir D -1 -1
+clue B is col 2
+clue C is not front window
+clue D offset E * -1
+clue E is line col x
+clue E is in A|E
+clue * count 1 on b
+clue * count 1 on k
+extra A is in D|E
+extra B is in E|F
+extra C is in B|D
+extra C is line col i
+extra D is line row i
+extra D is in C|F
+solution A=1:6:6 B=1:1:2 C=1:5:7 D=1:2:4 E=1:4:5 V=1:3:3
 ''',
   '''
 case cat-hard-163
@@ -35652,97 +35625,98 @@ case cat-hard-171
 title The Little Mouse in the Playground
 setting park
 area A Path
-area B Lawn
-area C Cafe
-area D Playground
+area B Cafe
+area C Playground
+area D Rose Garden
 area E Pond
-area F Rose Garden
+area F Lawn
 closed E
-kind l sit long bench
 kind u block bush
 kind t block table
 kind c sit chair
-kind s sit slide
-kind x sit rock
+kind g sit seesaw
 kind y block rose bush
+kind h block hedge
+kind x sit rock
+kind a sit fence
+kind e sit tree
 climb t
 grid Park 8 8
---- B.. B.. B.. C.. C.. E.. E..
-B.. B.. B.. Bl2 C.. Ct. E.. E..
-B.. B.. B.. Bl2 C.. Cc. E.. E..
-B.. B.. B.. Bl2 C.. C.. E.. Ex.
-B.. Bu. B.. B.. C.. C.. E.. Ex.
-A.. Al1 Al1 Al1 A.. A.. A.. A..
-D.. D.. D.. D.. Fy. F.. F.. F..
---- D.. Ds3 Ds3 F.. F.. F.. Fy.
-open Park 5 5 S door
-open Park 1 5 W window
-open Park 1 6 N window
-open Park 4 5 W window
+D.. D.. B.. B.. F.. Fa3 Fa3 Fa3
+Dy. D.. B.. B.. F.. F.. Fe. F..
+D.. D.. Bt. Bc. F.. F.. F.. F..
+Dh2 Dh2 B.. B.. F.. F.. F.. F..
+D.. D.. B.. B.. F.. F.. F.. Fe.
+A.. A.. Au. A.. A.. A.. Au. A..
+Ex. E.. E.. Ex. C.. Cg1 Cg1 ---
+--- E.. E.. E.. C.. C.. --- ---
+open Park 5 4 S door
+open Park 1 4 E window
+open Park 2 3 W window
+open Park 5 3 S window
 person A Anna f
-person B Ben m
-person C Cora f
-person D Dana f
+person B Bea f
+person C Carl m
+person D Dan m
 person E Eli m
-person F Faye f
+person F Finn m
 person G Gus m
-silent V Vera f
-clue A dir D 0 -1
-clue A is border
-clue B is beside l
-clue C is on s
-clue C is col 3
-clue D is in C|E
-clue E dir A 0 -1
-clue E is line col s
-clue F is not in D
-clue G only on t
-clue * count 0 on l
-extra A is front window
-extra B is in A
-extra D is in E|F
-extra E is in B
-extra F is in F
-extra F is col 7
-solution A=1:1:5 B=1:6:1 C=1:8:3 D=1:4:8 E=1:5:4 F=1:7:7 G=1:2:6 V=1:3:2
+silent V Vlad m
+clue A is not beside e
+clue A is in E|F
+clue B is col 2
+clue C is not beside x
+clue D is col 3
+clue D is line row y
+clue E is line row a
+clue F only on e
+clue G is on x
+extra A is in D|F
+extra B is not border
+extra C is border
+extra C is in B|C
+extra E is front window
+solution A=1:4:7 B=1:6:2 C=1:8:6 D=1:2:3 E=1:1:5 F=1:5:8 G=1:7:1 V=1:3:4
 ''',
   '''
 case cat-hard-172
 title The Little Kitten in the Square
 setting city
 area A Street
-area B Bank
-area C Shop
-area D Cafe
+area B Park
+area C Bank
+area D Shop
 area E Square
-area F Park
+area F Cafe
 kind m block lamp
 kind f sit fence
+kind h block hedge
 kind y block bank teller counter
 kind d block clothes rack
-kind k block counter
-kind w block flower bed
-climb y k
+kind t block table
+kind e sit tree
+kind c sit chair
+climb y t
 grid City 8 8
-F.. F.. F.. F.. Fw5 C.. Cd3 Cd3
-F.. F.. F.. Fw5 Fw5 C.. C.. C..
-Am. Am. A.. A.. A.. A.. A.. A..
-A.. A.. A.. A.. Af1 Af1 Af1 A..
-E.. Em. E.. B.. B.. B.. D.. D..
-E.. E.. E.. B.. B.. B.. Dk4 D..
-E.. E.. Em. B.. B.. B.. Dk4 D..
---- E.. E.. By2 By2 B.. D.. ---
-open City 2 8 S door
-open City 5 4 N door
-open City 5 8 N door
-open City 5 5 N window
-open City 5 6 N window
-open City 8 4 S window
-open City 1 7 N window
-open City 1 8 N window
-open City 2 6 S window
+--- --- B.. F.. F.. F.. Cy3 ---
+--- B.. Bh2 Ft. Ft. F.. Cy3 C..
+B.. B.. Bh2 Fc. Fc. F.. C.. C..
+Af1 Af1 Af1 A.. Am. A.. A.. A..
+A.. A.. A.. A.. A.. A.. A.. A..
+E.. E.. E.. E.. E.. D.. D.. D..
+E.. E.. E.. Em. Ee. Dt. D.. D..
+E.. E.. E.. E.. Em. Dd4 Dd4 D..
+open City 3 6 S door
+open City 3 8 S door
+open City 6 8 N door
+open City 1 7 E window
+open City 3 8 E window
+open City 6 6 W window
 open City 7 8 E window
-open City 8 7 S window
+open City 8 6 W window
+open City 1 4 W window
+open City 1 5 N window
+open City 3 5 S window
 person A Anna f
 person B Bea f
 person C Carl m
@@ -35750,26 +35724,29 @@ person D Dan m
 person E Eva f
 person F Finn m
 person G Gina f
-silent V Vicky f
-clue A dir D -1 -1
-clue A is col 3
-clue B only beside m
-clue B is row 6
-clue C is row 2
-clue D is beside f
-clue D offset E * 1
-clue E is line row y
-clue F is line row k
-clue F is in B
-clue G others m 0
-clue * count 0 on f
-extra A is in B|F
-extra C is in D|F
-extra D is line col d
-extra E is line col f
-extra F is beside y
-extra G is in D
-solution A=1:1:3 B=1:6:2 C=1:2:1 D=1:3:7 E=1:8:6 F=1:7:5 G=1:5:8 V=1:4:4
+silent V Vince m
+clue A offset B * -1
+clue B is not beside t
+clue C offset G -2 *
+clue D is border
+clue D alone
+clue E is beside c
+clue F dir B -1 -1
+clue F is beside d
+clue G is in D|F
+clue G is line col e
+clue * count 1 on f
+extra A is in A|B
+extra A is in A|E
+extra B is in A|D
+extra B is in C|D
+extra C is line col h
+extra C is in B|E
+extra D is in E
+extra E is row 2
+extra F is line row e
+extra G is line row h
+solution A=1:5:7 B=1:8:8 C=1:1:3 D=1:6:1 E=1:2:4 F=1:7:6 G=1:3:5 V=1:4:2
 ''',
   '''
 case cat-hard-173
@@ -35844,73 +35821,75 @@ solution A=1:5:7 B=1:4:6 C=1:8:8 D=1:2:2 E=1:1:4 F=1:3:5 G=1:6:1 V=1:7:3
 ''',
   '''
 case cat-hard-174
-title The Lucky Ball of Wool in the Bow
+title The Unlucky Ball of Wool in the Bow
 setting ship
 area A Deck
-area B Hold
-area C Galley
+area B Bridge
+area C Cabin
 area D Bow
-area E Bridge
-area F Cabin
-kind l sit barrel
+area E Galley
+area F Hold
+kind q sit lifeboat
 kind p sit rope coil
-kind j sit cargo pallet
-kind i block kitchen worktop
-kind n sit long bench
 kind x block ship wheel
 kind b sit bed
-climb i
+kind r sit rug
+kind a block anchor winch
+kind i block kitchen worktop
+kind l sit barrel
+kind k block crate
+climb i k
 grid Ship 8 8
-D.. D.. D.. B.. Bj1 Bl. F.. F..
-D.. D.. Dn3 B.. Bj1 B.. Fb4 F..
-D.. D.. Dn3 B.. B.. B.. Fb4 F..
-D.. D.. Dn3 Bl. B.. B.. F.. F..
-A.. A.. Ap. A.. A.. A.. A.. A..
-A.. A.. A.. A.. A.. Al. Ap. Al.
---- Ci2 Ci2 C.. E.. E.. Ex. Ex.
---- --- C.. C.. E.. E.. E.. ---
-open Ship 4 6 S door
-open Ship 4 7 S door
-open Ship 7 4 N door
-open Ship 7 5 N door
-open Ship 1 4 W window
-open Ship 2 4 W window
-open Ship 3 4 W window
-open Ship 7 2 N window
-open Ship 7 2 S window
-open Ship 7 8 N window
-open Ship 7 8 E window
-open Ship 7 8 S window
-open Ship 1 8 E window
-open Ship 2 8 E window
+--- D.. D.. D.. B.. B.. --- ---
+Da. D.. D.. Da. B.. Bx. B.. ---
+A.. A.. A.. Ap. A.. A.. A.. Ap.
+A.. A.. A.. A.. A.. A.. Aq1 Aq1
+Ei3 E.. E.. C.. C.. F.. F.. F..
+Ei3 E.. El. Cr. C.. F.. Fk. F..
+E.. E.. E.. C.. Cb2 F.. Fk. F..
+E.. E.. E.. C.. Cb2 F.. F.. F..
+open Ship 2 7 S door
+open Ship 5 3 N door
+open Ship 5 5 N door
+open Ship 5 6 N door
+open Ship 1 5 W window
+open Ship 2 5 S window
+open Ship 2 7 N window
+open Ship 8 5 S window
+open Ship 5 1 W window
+open Ship 5 2 N window
+open Ship 8 1 W window
+open Ship 5 8 N window
+open Ship 5 8 E window
+open Ship 6 8 E window
 person A Adam m
-person B Bea f
-person C Cora f
-person D Dan m
+person B Ben m
+person C Carl m
+person D Dana f
 person E Eli m
-person F Finn m
-person G Gina f
-silent V Val m
-clue A is line col n
-clue B others m 1
-clue C offset G 2 3
-clue D offset C -3 *
-clue E dir F 1 0
-clue E alone
-clue E is in B|C
-clue F is line row n
-clue F alonewith B
-clue G only beside p
-clue * count 0 on b
-extra A is in C
-extra B is beside b
-extra C is in E
-extra C is col 5
-extra D is in D|E
-extra D is areacorner
-extra F is in C|F
-extra G is line col i
-solution A=1:8:3 B=1:1:7 C=1:7:5 D=1:4:1 E=1:3:6 F=1:2:8 G=1:5:2 V=1:6:4
+person F Faye f
+person G Gus m
+silent V Vanda f
+clue A notwith B
+clue A is line col r
+clue B is not areacorner
+clue B is line col b
+clue C is col 2
+clue D only on k
+clue D is row 7
+clue E is in D
+clue E is not beside a
+clue F offset A -2 *
+clue F is in A|C
+clue G is front window
+clue * count 1 on p
+extra A is areacorner
+extra B is in A|D
+extra C is in D|F
+extra F is in A|E
+extra G is in E
+extra G is line col a
+solution A=1:5:4 B=1:4:5 C=1:2:2 D=1:7:7 E=1:1:3 F=1:3:8 G=1:8:1 V=1:6:6
 ''',
   '''
 case cat-hard-175
@@ -36433,129 +36412,125 @@ case cat-hard-183
 title The Vanishing Fish in the Rose Garden
 setting park
 area A Path
-area B Lawn
+area B Pond
 area C Playground
-area D Rose Garden
-area E Pond
-area F Cafe
-closed E
-kind h block hedge
-kind l sit long bench
-kind e sit tree
-kind g sit seesaw
-kind y block rose bush
-kind f block fountain
-kind v block duck
-kind o block long table
+area D Cafe
+area E Lawn
+area F Rose Garden
+closed B
+kind u block bush
+kind b sit boat
+kind w sit swing
+kind s sit slide
+kind t block table
 kind c sit chair
-climb o
+kind 3 block bamboo
+kind e sit tree
+kind y block rose bush
+climb t
 grid Park 8 8
-Dy. Dy. F.. F.. B.. B.. B.. B..
-D.. D.. F.. Fc. B.. Bl2 Be. B..
-D.. Df. F.. Fo4 B.. Bl2 Be. B..
-D.. D.. F.. Fo4 B.. Bl2 B.. B..
-D.. D.. F.. F.. B.. B.. B.. B..
-A.. A.. A.. A.. Ah1 Ah1 A.. A..
-Ev. E.. E.. Ev. Cg3 Cg3 C.. C..
---- E.. E.. E.. C.. C.. C.. ---
-open Park 5 3 S door
-open Park 1 3 N window
-open Park 2 4 E window
-open Park 3 4 E window
-person A Adam m
+--- B.. Bb1 B.. F.. F.. F.. ---
+B.. B.. Bb1 B.. Fy. F.. F.. F..
+A.. A.. A.. A.. Au. A.. A.. Au.
+E.. E.. E.. E.. D.. D.. C.. Cs2
+E.. E.. E33 E33 D.. Dt. C.. Cs2
+E.. Eu. E.. E.. D.. Dc. C.. Cw.
+E.. Ee. E.. Eu. D.. D.. C.. C..
+E.. E.. E34 E34 D.. D.. C.. C..
+open Park 4 6 N door
+open Park 4 6 E window
+open Park 6 5 W window
+open Park 8 5 S window
+person A Anna f
 person B Bea f
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eva f
-person F Faye f
+person F Finn m
 person G Gus m
-silent V Vanda f
-clue A notwith D
-clue B offset G * -2
-clue B only beside c
-clue B is on o
-clue C is border
-clue D offset B * 3
-clue D is row 8
-clue D others m 1
-clue E is in A|F
-clue E is line col f
-clue F is beside o
-clue G is line row c
-extra A is in C|D
-extra A is areacorner
-extra C is in C|E
-extra C is corner
-extra F is line row o
-extra G is line col g
-solution A=1:5:1 B=1:3:4 C=1:7:8 D=1:8:7 E=1:6:2 F=1:4:3 G=1:2:6 V=1:1:5
+silent V Vlad m
+clue A is col 2
+clue B is not in C
+clue B is line row 3
+clue C is in A
+clue C is line col u
+clue D is beside c
+clue E offset D -3 *
+clue F dir C 0 1
+clue G is col 7
+clue G is line row e
+extra A is in C|E
+extra A is not border
+extra B is areacorner
+extra D is col 6
+extra E only on b
+extra F is beside y
+solution A=1:4:2 B=1:8:1 C=1:3:4 D=1:5:6 E=1:2:3 F=1:1:5 G=1:7:7 V=1:6:8
 ''',
   '''
 case cat-hard-184
 title The Unlucky Ball of Wool in the Cafe
 setting city
 area A Street
-area B Bank
-area C Cafe
-area D Shop
-area E Park
-area F Square
+area B Cafe
+area C Shop
+area D Square
+area E Bank
+area F Park
 kind a sit car
 kind m block lamp
+kind x block corner cafe counter
+kind s block shelf
+kind e sit tree
 kind y block bank teller counter
 kind z block safe
-kind k block counter
-kind c sit chair
-kind s block shelf
-kind h block hedge
-kind u sit bus
-kind i block bin
-climb y z k s
+kind p sit picnic blanket
+climb x s y z
 grid City 8 8
---- --- E.. B.. By2 By2 D.. ---
---- E.. Eh4 B.. B.. B.. D.. Ds.
-E.. E.. Eh4 B.. B.. Bz. D.. Ds.
-Am. A.. A.. Am. A.. Aa1 A.. A..
-A.. A.. A.. A.. A.. Aa1 A.. A..
-F.. F.. F.. F.. Fu5 C.. C.. C..
-F.. F.. F.. F.. Fu5 C.. Ck3 Ck3
-F.. Fi. F.. F.. Fu5 C.. C.. Cc.
-open City 3 5 S door
-open City 3 7 S door
-open City 6 8 N door
-open City 1 4 N window
-open City 1 5 N window
-open City 3 4 S window
-open City 6 7 N window
+--- D.. D.. E.. E.. Ey3 Bx2 Bx2
+De. D.. D.. E.. E.. Ey3 Bx2 B..
+D.. D.. D.. E.. E.. E.. B.. B..
+D.. De. D.. E.. Ez. E.. B.. B..
+Aa1 Aa1 A.. Am. A.. A.. A.. A..
+A.. A.. Am. A.. A.. A.. A.. A..
+Fe. F.. F.. F.. F.. Cs. C.. ---
+Fp4 Fp4 F.. F.. F.. C.. --- ---
+open City 4 6 S door
+open City 4 7 S door
+open City 7 7 N door
+open City 1 8 E window
+open City 3 8 E window
+open City 7 7 E window
 open City 8 6 S window
-open City 8 6 W window
-open City 1 7 E window
-open City 3 8 S window
+open City 1 4 N window
+open City 1 4 W window
+open City 4 5 S window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-person D Dana f
-person E Eli m
-person F Faye f
+person D Dan m
+person E Eva f
+person F Finn m
 person G Gus m
-silent V Val m
-clue A offset C * -2
-clue B others m 2
-clue B is row 2
-clue C is line row i
-clue D only beside a
-clue E is line col h
-clue E is row 6
-clue F is areacorner
-clue G is beside z
-extra A is in B|E
-extra A is border
-extra B is in B
-extra C is beside k
-extra D is line col k
-extra F is in A|F
-extra F is in A|C
-solution A=1:1:6 B=1:2:4 C=1:8:8 D=1:4:7 E=1:6:3 F=1:5:1 G=1:3:5 V=1:7:2
+silent V Viola f
+clue A dir G 1 1
+clue A with B
+clue B is on z
+clue C is front door
+clue D is in C
+clue D is col 7
+clue E offset G * -1
+clue F is in A|F
+clue G is line col a
+clue G is line row e
+extra A is in E|F
+extra C is col 6
+extra E is in D|F
+extra E is corner
+extra F is in A|D
+extra F is areacorner
+extra G is in B|D
+solution A=1:3:4 B=1:4:5 C=1:5:6 D=1:7:7 E=1:8:1 F=1:6:8 G=1:2:2 V=1:1:3
 ''',
   '''
 case cat-hard-185
@@ -36632,69 +36607,73 @@ case cat-hard-186
 title The Wonderful Collar Bell in the Bow
 setting ship
 area A Deck
-area B Bridge
-area C Galley
-area D Bow
-area E Cabin
-area F Hold
-kind a block anchor winch
+area B Cabin
+area C Hold
+area D Bridge
+area E Bow
+area F Galley
+kind h sit corner bench
 kind p sit rope coil
-kind x block ship wheel
-kind e block corner counter
-kind n sit long bench
 kind b sit bed
-kind l sit barrel
+kind k block crate
 kind j sit cargo pallet
-climb e
+kind x block ship wheel
+kind y sit deckchair
+kind i block kitchen worktop
+kind t block table
+kind c sit chair
+climb k i t
 grid Ship 8 8
-F.. Fl. F.. C.. C.. C.. Eb3 ---
-F.. F.. F.. Ce1 C.. C.. Eb3 E..
-F.. Fj4 Fj4 Ce1 Ce1 C.. E.. E..
-A.. A.. A.. A.. A.. A.. Aa. A..
-A.. A.. Aa. Ap. Ap. A.. A.. A..
-D.. D.. Dn2 D.. B.. Bx. B.. B..
-D.. D.. Dn2 D.. B.. B.. B.. Bx.
-D.. D.. Dn2 D.. B.. B.. B.. ---
-open Ship 3 1 S door
-open Ship 3 6 S door
-open Ship 3 8 S door
-open Ship 6 8 N door
-open Ship 6 5 N window
+--- E.. E.. E.. Bb2 Bb2 --- ---
+Ey. E.. E.. E.. B.. B.. B.. ---
+Ap. A.. Ap. A.. Ah1 Ah1 A.. A..
+A.. A.. A.. A.. A.. Ah1 A.. A..
+F.. F.. Fi4 Dx. D.. C.. C.. C..
+F.. F.. Fi4 D.. D.. Ck. C.. C..
+F.. Fc. Ft. D.. D.. Ck. Cj3 Cj3
+F.. F.. F.. D.. D.. C.. C.. C..
+open Ship 2 7 S door
+open Ship 5 2 N door
+open Ship 5 5 N door
+open Ship 5 8 N door
+open Ship 1 6 N window
+open Ship 2 5 S window
+open Ship 2 7 E window
+open Ship 5 7 N window
 open Ship 7 8 E window
-open Ship 8 7 S window
-open Ship 1 4 N window
-open Ship 3 4 S window
-open Ship 1 7 E window
-open Ship 3 8 E window
-open Ship 1 1 N window
-open Ship 2 1 W window
-open Ship 3 3 S window
+open Ship 8 8 E window
+open Ship 8 5 S window
+open Ship 5 3 N window
+open Ship 8 1 S window
+open Ship 8 2 S window
 person A Adam m
 person B Ben m
-person C Cora f
+person C Carl m
 person D Dana f
-person E Eva f
-person F Faye f
+person E Eli m
+person F Finn m
 person G Gina f
-silent V Vlad m
-clue A is corner
-clue B only on n
-clue B is row 6
-clue C is on e
-clue D is front window
-clue D is row 5
-clue E is not front door
-clue E alonewith D
-clue F is line col b
-clue G is line row x
-extra A is in A|E
-extra C is line row j
-extra E is line row a
-extra F is in A|B
-extra F is in B|E
-extra G is line row n
-extra G is in D|E
-solution A=1:2:8 B=1:6:3 C=1:3:4 D=1:5:5 E=1:4:2 F=1:8:7 G=1:7:1 V=1:1:6
+silent V Victor m
+clue A only beside p
+clue B others any 1
+clue B is not border
+clue C dir E 1 1
+clue D is in E|F
+clue D is areacorner
+clue E is beside c
+clue E is border
+clue F is col 2
+clue F is not beside y
+clue G is in C|D
+clue G with B
+clue G is line col k
+extra A is row 4
+extra B is in B|C
+extra C is in D|F
+extra C is line col h
+extra D is in A|E
+extra F is line col c
+solution A=1:4:3 B=1:6:7 C=1:8:5 D=1:2:4 E=1:7:1 F=1:1:2 G=1:5:6 V=1:3:8
 ''',
   '''
 case book-cat-12-119
@@ -37231,66 +37210,64 @@ solution A=1:7:1 B=1:8:7 C=1:1:4 D=1:3:2 E=1:4:8 F=1:5:3 G=1:2:6 V=1:6:5
 ''',
   '''
 case cat-hard-195
-title The Magic Toy Bird in the Cafe
+title The Magic Toy Bird in the Lawn
 setting park
 area A Path
-area B Rose Garden
-area C Pond
-area D Cafe
-area E Playground
-area F Lawn
-closed C
-kind u block bush
-kind y block rose bush
+area B Cafe
+area C Rose Garden
+area D Lawn
+area E Pond
+area F Playground
+closed E
 kind n sit bench
-kind q block reeds
 kind z block corner cafe counter
-kind w sit swing
-kind h block hedge
-kind a sit fence
-kind e sit tree
+kind y block rose bush
+kind l sit long bench
+kind x sit rock
+kind 2 block waterfall
+kind g sit seesaw
 climb z
 grid Park 8 8
---- B.. By. B.. E.. E.. --- ---
-B.. B.. B.. Bn. Eh3 E.. Ew. ---
-B.. B.. B.. By. Eh3 E.. E.. E..
-A.. Au. A.. A.. Au. A.. A.. A..
-F.. Fn. F.. F.. D.. D.. C.. C..
-Fe. F.. F.. F.. Dz2 Dz2 Cq1 Cq1
-F.. F.. F.. F.. Dz2 D.. Cq1 C..
-F.. Fa4 Fa4 Fa4 D.. D.. C.. C..
-open Park 5 6 N door
-open Park 5 5 W window
-open Park 5 6 E window
-open Park 6 6 E window
+E2. E.. Bz1 B.. D.. D.. D.. Dl2
+E.. E.. Bz1 Bz1 D.. D.. D.. Dl2
+E.. E.. B.. B.. Dn. D.. D.. Dl2
+Ex. E.. B.. B.. D.. D.. D.. D..
+E.. E.. B.. B.. D.. D.. D.. Dn.
+An. A.. A.. An. A.. A.. A.. A..
+F.. Fg3 F.. F.. Cy. Cy. C.. C..
+--- Fg3 F.. F.. C.. C.. C.. ---
+open Park 5 3 S door
+open Park 1 3 W window
+open Park 1 4 E window
+open Park 4 3 W window
 person A Adam m
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dan m
 person E Eva f
 person F Finn m
 person G Gus m
-silent V Val m
-clue A is row 5
-clue A is not border
-clue B dir D 1 -1
-clue C is on z
-clue D is col 7
-clue E diag C
-clue E is row 6
-clue F is corner
-clue F is beside y
-clue G offset D -1 *
-clue * count 1 on n
-extra A is in E|F
-extra B is line col e
-extra B is in A|F
-extra C is col 5
-extra D is line col w
-extra E is in D
-extra G is in D|E
-extra G is in B|E
-solution A=1:5:3 B=1:8:1 C=1:7:5 D=1:4:7 E=1:6:6 F=1:1:2 G=1:3:8 V=1:2:4
+silent V Vera f
+clue A offset C * -3
+clue A others any 1
+clue B is not front window
+clue C only beside z
+clue D is in A
+clue D only beside n
+clue E is beside l
+clue F is row 2
+clue G is row 8
+clue * group f border
+extra A is beside g
+extra B is in D|F
+extra B is in B|D
+extra C is line col n
+extra E is line row z
+extra F is in A|D
+extra F is not border
+extra G is in B|F
+extra G is areacorner
+solution A=1:7:1 B=1:5:8 C=1:3:4 D=1:6:5 E=1:1:7 F=1:2:6 G=1:8:2 V=1:4:3
 ''',
   '''
 case book-cat-12-120
@@ -37428,69 +37405,73 @@ title The Midnight Cat Treat Bag in the Deck
 setting ship
 area A Deck
 area B Cabin
-area C Galley
-area D Bridge
-area E Bow
-area F Hold
-kind n sit long bench
-kind k block crate
+area C Bow
+area D Hold
+area E Bridge
+area F Galley
+kind h sit corner bench
 kind b sit bed
 kind t block table
 kind c sit chair
-kind i block kitchen worktop
+kind y sit deckchair
+kind k block crate
+kind j sit cargo pallet
 kind x block ship wheel
-kind h sit corner bench
-climb k t i
+kind i block kitchen worktop
+climb t k i
 grid Ship 8 8
-E.. Eh4 Eh4 C.. Ci3 Fk. F.. F..
-E.. Eh4 E.. C.. Ci3 Fk. F.. F..
-E.. E.. E.. C.. C.. F.. F.. F..
-A.. A.. A.. A.. A.. A.. A.. A..
-Ak. Ak. A.. A.. An1 An1 An1 A..
-D.. D.. D.. D.. B.. Bb2 Bb2 B..
-Dx. D.. D.. D.. B.. Bt. Bc. B..
---- D.. D.. Dx. B.. B.. B.. ---
-open Ship 3 5 S door
-open Ship 3 8 S door
-open Ship 6 3 N door
-open Ship 6 8 N door
-open Ship 6 7 N window
-open Ship 7 8 E window
-open Ship 7 8 S window
-open Ship 1 5 N window
-open Ship 2 4 W window
+--- --- Cy. D.. D.. D.. F.. Fi4
+--- C.. C.. Dj3 D.. D.. F.. Fi4
+C.. C.. Cy. Dj3 Dk. D.. F.. F..
+A.. A.. A.. Ah1 A.. A.. A.. A..
+A.. A.. Ah1 Ah1 A.. A.. A.. A..
+B.. Bb2 Bb2 B.. E.. Ec. Ex. E..
+B.. B.. B.. B.. E.. E.. E.. E..
+B.. Bt. Bc. B.. E.. E.. Ec. ---
+open Ship 3 6 S door
+open Ship 3 7 S door
+open Ship 6 1 N door
+open Ship 6 5 N door
 open Ship 6 1 W window
-open Ship 7 1 S window
-open Ship 8 2 S window
+open Ship 7 1 W window
+open Ship 8 1 W window
+open Ship 1 4 W window
+open Ship 1 6 N window
+open Ship 2 4 W window
+open Ship 6 6 N window
+open Ship 7 8 S window
+open Ship 8 7 E window
 open Ship 1 7 N window
-open Ship 1 8 N window
-open Ship 1 8 E window
-person A Adam m
+open Ship 3 8 E window
+person A Anna f
 person B Bea f
 person C Cora f
 person D Dan m
 person E Eva f
 person F Faye f
-person G Gus m
-silent V Victor m
-clue A is not in B
-clue B dir E 1 1
-clue B alonewith D
-clue C only beside b
-clue D is beside i
-clue E is row 2
-clue F is in A
-clue F diag E
-clue G only beside k
-extra A is line row c
-extra B is in C|D
-extra C is areacorner
-extra D is line row h
-extra E only beside h
-extra F is line col b
-extra G is line col k
-extra G is in A|B
-solution A=1:7:2 B=1:3:5 C=1:6:8 D=1:1:4 E=1:2:3 F=1:5:6 G=1:4:1 V=1:8:7
+person G Gina f
+silent V Vera f
+clue A with E
+clue B is row 7
+clue C offset A 1 3
+clue D is line col b
+clue D is not beside h
+clue E notwith G
+clue F only beside t
+clue F only on c
+clue G is on h
+clue * count 1 on i
+extra A is border
+extra A is in D|E
+extra B is in E|F
+extra B is beside c
+extra C is in C|F
+extra C is row 2
+extra D is in A|B
+extra E is areacorner
+extra E is beside k
+extra G is line col j
+solution A=1:1:5 B=1:7:7 C=1:2:8 D=1:4:2 E=1:3:6 F=1:8:3 G=1:5:4 V=1:6:1
 ''',
   '''
 case cat-hard-199
@@ -37772,60 +37753,61 @@ setting park
 area A Path
 area B Cafe
 area C Pond
-area D Rose Garden
+area D Playground
 area E Lawn
-area F Playground
+area F Rose Garden
 area G Stream
 closed C G
-kind u block bush
-kind z block corner cafe counter
-kind d sit raft
-kind y block rose bush
-kind h block hedge
 kind n sit bench
-kind p sit picnic blanket
+kind z block corner cafe counter
+kind x sit rock
 kind w sit swing
+kind g sit seesaw
+kind m block flower bed
+kind e sit tree
+kind y block rose bush
+kind 3 block bamboo
 kind 0 sit plank bridge
 climb z
 grid Park 8 8
-C.. C.. C.. C.. Fw. F.. F.. F..
-C.. C.. Cd2 Cd2 F.. F.. F.. Fw.
-G.. G.. G.. G.. G.. G0. G.. G0.
-Au. A.. A.. A.. A.. A.. Au. A..
-E.. E.. E.. E.. B.. Bz1 Dh3 Dh3
-E.. E.. En. E.. Bz1 Bz1 D.. D..
-E.. E.. E.. E.. B.. B.. D.. Dy.
-Ep4 Ep4 En. E.. B.. B.. D.. D..
-open Park 5 5 N door
-open Park 6 5 W window
-open Park 7 6 E window
-open Park 8 6 S window
-person A Anna f hat,glasses,scarf
-person B Ben m
-person C Cora f
-person D Dana f glasses
-person E Eli m
-person F Finn m
-person G Gus m scarf
-silent V Vanda f
-clue A diag G
-clue B offset A * 2
-clue C offset E * 1
-clue C is line row w
-clue D notwith F
-clue E with F
-clue E is beside p
-clue F is not sees y
-clue G is in D
-extra A is in A|B
-extra A is not sees z
-extra B only on 0
-extra C is not sees w
-extra D is in E|F
-extra E is line col p
-extra F is in A|E
-extra G is line col y
-solution A=1:4:4 B=1:3:6 C=1:2:3 D=1:1:5 E=1:7:2 F=1:5:1 G=1:8:8 V=1:6:7
+F.. F.. F.. Fy. C.. C.. C.. C..
+F34 F34 F.. F.. C.. Cx. Cx. C..
+G0. G.. G.. G0. G.. G.. G.. G..
+A.. A.. A.. An. An. A.. A.. A..
+D.. D.. B.. B.. E.. E.. E.. E..
+D.. D.. B.. B.. E.. E.. E.. Em3
+Dw. D.. Bz1 Bz1 E.. E.. Em3 Em3
+Dg2 Dg2 Bz1 B.. E.. E.. Ee. Ee.
+open Park 5 3 N door
+open Park 5 3 W window
+open Park 5 4 E window
+open Park 6 3 W window
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dana f hat
+person E Eva f
+person F Faye f glasses
+person G Gus m hat,glasses
+silent V Vince m
+clue A is not in G
+clue B is in A
+clue B is areacorner
+clue C is line col x
+clue C is row 6
+clue D is line row x
+clue E dir A 1 -1
+clue F dir C 0 -1
+clue G dist C 3
+clue G is in B|F
+extra A is in C|E
+extra A is col 7
+extra E is not sees m
+extra E is not sees 3
+extra F is in B|G
+extra F is not sees z
+extra G is not sees y
+solution A=1:5:7 B=1:4:8 C=1:6:6 D=1:2:3 E=1:8:5 F=1:3:1 G=1:7:4 V=1:1:2
 ''',
   '''
 case cat-expert-004
@@ -37833,67 +37815,67 @@ title The Peculiar Ball of Wool in the Square
 setting city
 area A Street
 area B Bank
-area C Shop
-area D Park
-area E Cafe
-area F Square
-kind u sit bus
+area C Cafe
+area D Shop
+area E Square
+area F Park
+kind a sit car
 kind m block lamp
 kind y block bank teller counter
+kind k block counter
+kind v block reading lamp
 kind s block shelf
-kind w block flower bed
-kind n sit bench
-kind o block long table
-kind c sit chair
-kind i block bin
-climb y s o
+kind h block hedge
+climb y k s
 grid City 8 8
-D.. D.. Dw3 Ec. E.. Ec. B.. B..
-Dn. Dw3 Dw3 Eo4 E.. E.. By2 B..
-D.. D.. D.. Eo4 E.. E.. By2 B..
-D.. D.. D.. E.. E.. E.. B.. B..
-Am. Au1 Au1 Au1 A.. A.. A.. A..
-A.. A.. A.. A.. A.. A.. A.. A..
-F.. F.. F.. F.. F.. C.. C.. C..
-F.. F.. Fi. F.. Fi. C.. Cs. C..
-open City 4 5 S door
-open City 4 8 S door
-open City 7 7 N door
-open City 1 8 N window
-open City 3 8 E window
-open City 7 6 N window
-open City 7 8 N window
-open City 8 6 S window
+E.. Eh4 Eh4 B.. B.. B.. D.. Ds.
+E.. E.. E.. B.. By2 B.. D.. Ds.
+E.. E.. E.. B.. By2 B.. D.. D..
+Aa1 A.. A.. A.. Am. A.. A.. A..
+Aa1 A.. A.. A.. A.. A.. A.. A..
+F.. F.. F.. F.. F.. C.. Cv. C..
+Fh5 Fh5 F.. F.. F.. Ck3 Ck3 C..
+F.. F.. F.. Fh6 Fh6 C.. C.. C..
+open City 3 4 S door
+open City 3 8 S door
+open City 6 6 N door
 open City 1 4 W window
+open City 1 6 N window
 open City 3 4 W window
-open City 4 6 S window
-person A Adam m hat
-person B Ben m glasses
-person C Cora f glasses,scarf
-person D Dan m scarf
-person E Eli m hat
-person F Finn m
-person G Gus m glasses,scarf
-silent V Vince m
-clue A is front door
-clue A is sees s
-clue B is row 3
-clue C offset E -1 *
-clue C is beside o
-clue D only beside s
-clue E others glasses 1
-clue F is sees i
-clue G alone
-clue * count 0 on u
-extra B is sees w
-extra C is line row w
-extra D is border
-extra E is in D
-extra E is not sees n
-extra F is line col w
-extra G is not sees m
-extra G is not sees y
-solution A=1:6:7 B=1:3:2 C=1:1:4 D=1:8:6 E=1:2:1 F=1:7:3 G=1:4:8 V=1:5:5
+open City 6 6 W window
+open City 6 8 E window
+open City 8 8 S window
+open City 1 8 N window
+open City 1 8 E window
+person A Adam m hat,glasses,scarf
+person B Ben m
+person C Cora f hat,glasses
+person D Dan m hat
+person E Eli m
+person F Finn m scarf
+person G Gus m hat,scarf
+silent V Vlad m
+clue A dist B 6
+clue A with E
+clue B is line row y
+clue C is in B|E
+clue D is front door
+clue E is not border
+clue E is sees v
+clue F alone
+clue F is beside h
+clue F is col 3
+clue G is in B|C
+clue * more B C
+extra A is in C|F
+extra B is col 6
+extra C is in A|B
+extra C is line row h
+extra D is sees m
+extra E is in D|F
+extra G is border
+extra G is sees k
+solution A=1:7:4 B=1:3:6 C=1:1:5 D=1:4:8 E=1:6:2 F=1:2:3 G=1:8:7 V=1:5:1
 ''',
   '''
 case cat-expert-005
@@ -37975,74 +37957,75 @@ case cat-expert-006
 title The Curious Collar Bell in the Bridge
 setting ship
 area A Deck
-area B Bow
-area C Hold
-area D Cabin
-area E Bridge
-area F Galley
+area B Galley
+area C Bridge
+area D Hold
+area E Bow
+area F Cabin
 kind n sit long bench
+kind a block anchor winch
+kind i block kitchen worktop
+kind g block long table
+kind c sit chair
+kind x block ship wheel
+kind l sit barrel
 kind p sit rope coil
 kind y sit deckchair
-kind l sit barrel
-kind f block ladder
 kind b sit bed
-kind x block ship wheel
-kind i block kitchen worktop
-kind c sit chair
 kind t block table
-climb i t
+climb i g t
 grid Ship 8 8
-B.. B.. B.. B.. E.. E.. Ex. E..
-By. By. B.. B.. Ex. E.. E.. E..
-A.. Ap. A.. A.. A.. A.. A.. Ap.
-A.. A.. A.. A.. An1 An1 An1 A..
-Fi4 F.. F.. D.. Db3 C.. C.. C..
-Fi4 F.. F.. D.. Db3 Cf2 Cl. C..
-F.. Ft. Fc. D.. D.. Cf2 C.. C..
-Fc. F.. F.. D.. D.. Cf2 C.. C..
-open Ship 2 6 S door
-open Ship 5 2 N door
-open Ship 5 4 N door
-open Ship 5 8 N door
-open Ship 5 7 N window
-open Ship 5 8 E window
-open Ship 8 8 S window
-open Ship 8 4 S window
-open Ship 1 5 W window
-open Ship 1 8 N window
-open Ship 2 5 S window
-open Ship 5 1 W window
-open Ship 7 1 W window
-open Ship 8 3 S window
-person A Anna f
-person B Bea f hat
-person C Cora f glasses
-person D Dan m
-person E Eva f hat,scarf
-person F Finn m hat,glasses,scarf
-person G Gina f hat,glasses
-silent V Vince m
-clue A only on i
-clue A is row 5
-clue B is line col l
-clue B dist E 6
-clue C is not border
-clue D is beside t
-clue E is in D
-clue F is not beside x
-clue G offset B -1 1
-clue * more A E
-clue * count 1 on b
-extra B is not sees f
-extra C is in E
-extra D is beside c
-extra E is line row c
-extra E is not sees b
+F.. F.. F.. C.. C.. D.. D.. D..
+Fc. Ft. Fb4 Cx. C.. D.. D.. D..
+F.. F.. Fb4 C.. C.. Dl. Dl. D..
+A.. An1 An1 An1 A.. A.. A.. A..
+A.. A.. A.. Aa. Aa. A.. A.. A..
+E.. E.. E.. E.. B.. B.. B.. B..
+Ep. E.. E.. E.. B.. B.. Bc. Bi2
+E.. E.. Ey. Ep. B.. Bg3 Bg3 Bi2
+open Ship 3 1 S door
+open Ship 3 5 S door
+open Ship 3 8 S door
+open Ship 6 6 N door
+open Ship 6 8 N window
+open Ship 6 8 E window
+open Ship 8 6 S window
+open Ship 1 5 N window
+open Ship 1 7 N window
+open Ship 1 8 E window
+open Ship 3 6 S window
+open Ship 1 2 N window
+open Ship 3 1 W window
+open Ship 3 3 S window
+person A Anna f scarf
+person B Ben m hat
+person C Cora f
+person D Dan m hat
+person E Eva f glasses
+person F Faye f hat,glasses
+person G Gina f
+silent V Vera f
+clue A is line row n
+clue A diag D
+clue A is line col g
+clue B is areacorner
+clue C dist B 7
+clue D is not sees g
+clue E only beside b
+clue E is line col t
+clue F dir D -1 0
+clue G is on i
+clue G alonewith C
+clue * more B C
+extra B is in A|D
+extra B is in A|C
+extra C only beside g
+extra C is row 8
+extra D is in B|E
+extra D is not sees y
 extra F is line col c
-extra F is in B|D
-extra G is border
-extra G is in A|C
-solution A=1:5:1 B=1:4:7 C=1:2:6 D=1:8:2 E=1:7:4 F=1:1:3 G=1:3:8 V=1:6:5
+extra F is in D|E
+solution A=1:4:6 B=1:5:1 C=1:8:5 D=1:6:4 E=1:3:2 F=1:1:7 G=1:7:8 V=1:2:3
 ''',
   '''
 case cat-expert-007
@@ -38608,129 +38591,132 @@ case cat-expert-015
 title The Treasured Toy Bird in the Lawn
 setting park
 area A Path
-area B Lawn
-area C Playground
-area D Rose Garden
-area E Cafe
+area B Rose Garden
+area C Lawn
+area D Cafe
+area E Playground
 area F Pond
 area G Stream
 closed F G
 kind n sit bench
-kind l sit long bench
-kind s sit slide
 kind y block rose bush
-kind o block long table
+kind u block bush
+kind a sit fence
+kind t block table
 kind c sit chair
-kind x sit rock
+kind s sit slide
+kind v block duck
 kind 0 sit plank bridge
-climb o
+climb t
 grid Park 8 8
-D.. D.. D.. Dy. An. G.. Fx. F..
-Dy. D.. D.. D.. A.. G.. Fx. F..
-E.. Eo3 Eo3 Ec. A.. G.. F.. F..
-E.. E.. E.. E.. A.. G.. F.. F..
-B.. Bn. B.. B.. A.. G.. Cs2 Cs2
-B.. B.. B.. Bl1 A.. G0. Cn. C..
-B.. B.. B.. Bl1 A.. G.. C.. C..
-B.. B.. B.. Bl1 An. G0. C.. C..
-open Park 4 4 E door
+E.. E.. E.. E.. A.. G.. F.. Fv.
+Es2 Es2 E.. E.. An. G.. Fv. F..
+D.. D.. D.. D.. A.. G.. F.. F..
+D.. Dc. Dt. D.. A.. G.. F.. F..
+C.. C.. C.. Cu. A.. G0. B.. By.
+C.. C.. Cu. C.. A.. G.. B.. B..
+Ca1 Ca1 Ca1 C.. An. G0. B.. B..
+C.. C.. C.. C.. A.. G.. By. B..
+open Park 3 4 E door
 open Park 3 3 N window
-open Park 3 4 E window
-open Park 4 3 S window
-person A Adam m glasses
-person B Ben m
-person C Cora f hat
+open Park 4 2 S window
+open Park 4 4 E window
+person A Adam m hat,glasses
+person B Ben m glasses
+person C Cora f hat,scarf
 person D Dan m
-person E Eli m
-person F Finn m
+person E Eva f scarf
+person F Faye f hat
 person G Gus m
-silent V Victor m
-clue A dir C -1 1
-clue B is on 0
-clue C is line col o
-clue D offset E * -1
-clue E is corner
-clue F is line row s
-clue F dist G 5
-clue G is col 2
-clue * count 1 on c
-extra A is line row x
-extra A is not border
-extra C is beside o
-extra D is not sees x
-extra D is in C|F
-extra E is in C|D
-extra F is line col y
-extra G is line row n
-solution A=1:2:5 B=1:6:6 C=1:4:3 D=1:7:7 E=1:8:8 F=1:5:1 G=1:1:2 V=1:3:4
+silent V Val m
+clue A dist G 4
+clue A is front door
+clue B is in B|E
+clue B is not areacorner
+clue C with A
+clue D is in B|C
+clue D is not border
+clue E is line row a
+clue F offset D -3 *
+clue G dir C -1 0
+extra B is not sees s
+extra C is in A|D
+extra D is beside u
+extra E is in B|G
+extra F is on n
+extra G is in A|E
+solution A=1:3:4 B=1:6:7 C=1:4:1 D=1:5:3 E=1:7:6 F=1:2:5 G=1:1:2 V=1:8:8
 ''',
   '''
 case cat-expert-016
-title The Mysterious Collar Bell in the Park
+title The Mysterious Collar Bell in the Shop
 setting city
 area A Street
 area B Shop
 area C Cafe
-area D Park
+area D Bank
 area E Square
-area F Bank
+area F Park
 kind u sit bus
-kind i block bin
-kind d block clothes rack
-kind s block shelf
-kind k block counter
-kind h block hedge
 kind m block lamp
+kind d block clothes rack
+kind o block long table
+kind c sit chair
 kind y block bank teller counter
-climb s k y
+kind r block floor lamp
+kind n sit bench
+kind j sit corner bench
+kind h block hedge
+climb o y
 grid City 8 8
-Dh5 D.. D.. B.. B.. B.. F.. F..
-Dh5 D.. D.. B.. Bs. Bd2 Fy6 Fy6
-D.. D.. D.. B.. B.. Bd2 F.. F..
-D.. Dh4 Dh4 B.. B.. B.. F.. F..
-Ai. A.. A.. A.. A.. A.. A.. A..
-A.. Au1 Au1 Au1 A.. A.. A.. A..
-E.. E.. E.. Em. Em. Ck3 C.. C..
-E.. E.. E.. E.. E.. Ck3 C.. C..
-open City 4 5 S door
-open City 4 7 S door
-open City 7 7 N door
-open City 1 4 N window
-open City 2 4 W window
-open City 4 4 S window
-open City 7 6 W window
+F.. F.. F.. F.. Fm. C.. C.. Co3
+F.. F.. Fh6 Fh6 F.. C.. Cc. Co3
+A.. A.. A.. Am. A.. A.. Am. A..
+A.. A.. A.. A.. Au1 Au1 Au1 A..
+E.. E.. E.. D.. D.. Dr. B.. B..
+E.. E.. Ej5 D.. D.. Dy4 B.. B..
+E.. Ej5 Ej5 D.. D.. Dy4 Bd2 B..
+En. E.. E.. D.. D.. D.. Bd2 B..
+open City 2 6 S door
+open City 5 4 N door
+open City 5 8 N door
 open City 7 8 E window
-open City 8 8 E window
+open City 8 8 S window
+open City 1 6 N window
 open City 1 8 E window
-open City 3 8 E window
-person A Anna f hat,glasses
-person B Ben m glasses,scarf
-person C Cora f
-person D Dan m hat
-person E Eva f
-person F Finn m hat,scarf
-person G Gina f
-silent V Vanda f
-clue A is line row h
-clue B is in E|F
-clue C dir F 1 1
-clue C is front window
-clue D is in D|F
-clue D is line row y
-clue E is not sees h
-clue E is not border
-clue F offset A 1 1
-clue G others m 0
-clue G is in C|D
-clue G is not areacorner
-clue * count 0 on u
-extra A is border
-extra A is not sees s
-extra B is beside y
-extra C is in C
-extra E is not sees i
-extra F is beside u
-solution A=1:4:1 B=1:1:8 C=1:7:6 D=1:2:3 E=1:3:4 F=1:5:2 G=1:8:7 V=1:6:5
+open City 2 7 S window
+open City 5 5 N window
+open City 6 4 W window
+open City 8 5 S window
+person A Anna f glasses
+person B Ben m hat
+person C Cora f scarf
+person D Dana f hat,scarf
+person E Eli m
+person F Finn m
+person G Gina f scarf
+silent V Val m
+clue A dist F 9
+clue A dir D 1 -1
+clue B only beside u
+clue B others f 1
+clue B is line col h
+clue C is row 7
+clue C is not sees u
+clue D is line row c
+clue E is not sees n
+clue F is in F
+clue F is not beside h
+clue G dir C -1 -1
+clue * count 1 on n
+extra A is not sees c
+extra C is in A|D
+extra D is in A|C
+extra E is corner
+extra E is col 1
+extra F is sees m
+extra G is in A
+solution A=1:5:7 B=1:4:4 C=1:7:6 D=1:2:8 E=1:8:1 F=1:1:2 G=1:3:3 V=1:6:5
 ''',
   '''
 case cat-expert-017
@@ -38812,74 +38798,71 @@ case cat-expert-018
 title The Beloved Cat Treat Bag in the Hold
 setting ship
 area A Deck
-area B Cabin
-area C Bow
-area D Bridge
-area E Galley
-area F Hold
-kind h sit corner bench
+area B Bow
+area C Hold
+area D Galley
+area E Cabin
+area F Bridge
+kind q sit lifeboat
 kind p sit rope coil
-kind b sit bed
-kind c sit chair
-kind a block anchor winch
-kind x block ship wheel
-kind i block kitchen worktop
 kind l sit barrel
-kind j sit cargo pallet
-climb i
+kind y sit deckchair
+kind e block corner counter
+kind b sit bed
+kind x block ship wheel
+kind s block corner desk
+kind c sit chair
+climb e s
 grid Ship 8 8
-C.. C.. C.. E.. E.. F.. F.. Fl.
-C.. C.. C.. E.. Ei3 F.. Fj4 Fj4
-C.. Ca. C.. E.. Ei3 F.. F.. F..
-Ca. C.. C.. E.. E.. F.. F.. Fl.
-A.. A.. A.. A.. Ap. A.. A.. Ah1
-A.. A.. A.. A.. A.. A.. Ah1 Ah1
-Dx. D.. D.. D.. B.. B.. Bb2 Bb2
-Dx. D.. D.. D.. Bc. B.. B.. B..
-open Ship 4 4 S door
-open Ship 4 7 S door
-open Ship 7 2 N door
-open Ship 7 5 N door
-open Ship 7 7 N window
+B.. B.. B.. B.. E.. E.. Eb3 Eb3
+By. B.. By. B.. E.. E.. E.. E..
+A.. A.. Al. A.. Ap. A.. A.. Aq1
+A.. A.. A.. A.. A.. A.. A.. Aq1
+Fs4 Fs4 F.. D.. D.. C.. C.. C..
+Fx. Fs4 Fc. D.. D.. C.. C.. C..
+F.. F.. F.. De2 D.. Cl. C.. C..
+F.. F.. F.. De2 De2 C.. C.. Cl.
+open Ship 2 7 S door
+open Ship 5 3 N door
+open Ship 5 4 N door
+open Ship 5 7 N door
+open Ship 5 6 N window
 open Ship 7 8 E window
-open Ship 8 8 E window
-open Ship 7 1 W window
-open Ship 7 3 N window
-open Ship 7 4 N window
-open Ship 1 4 N window
-open Ship 4 5 S window
-open Ship 1 6 N window
-open Ship 1 7 N window
-open Ship 4 8 S window
-person A Anna f
-person B Ben m hat
-person C Carl m hat
-person D Dan m glasses,scarf
-person E Eva f
-person F Faye f hat,scarf
-person G Gina f hat,scarf
-silent V Val m
-clue A is col 7
-clue B only on j
-clue C alonewith A
-clue D is line row h
-clue D is not sees h
-clue E is in D|E
-clue F alonewith B
-clue G is not beside a
-clue * group scarf not border
-clue * count 1 on c
-extra A is in A|B
-extra A is front window
-extra C is in B|E
-extra C is not sees i
-extra D is line col a
-extra E is border
-extra E is in E|F
-extra F is in F
-extra G is line row a
-extra G is line row l
-solution A=1:7:7 B=1:2:8 C=1:8:5 D=1:5:2 E=1:1:4 F=1:3:6 G=1:4:3 V=1:6:1
+open Ship 8 8 S window
+open Ship 5 5 N window
+open Ship 1 5 N window
+open Ship 1 8 N window
+open Ship 2 8 S window
+open Ship 5 2 N window
+open Ship 8 1 S window
+open Ship 8 3 S window
+person A Anna f glasses
+person B Bea f hat
+person C Carl m
+person D Dana f hat
+person E Eli m
+person F Finn m hat
+person G Gina f glasses
+silent V Vicky f
+clue A is on b
+clue A is sees q
+clue B is in F
+clue C is sees e
+clue C notwith E
+clue D dist F 4
+clue D is line row l
+clue E is front door
+clue E is line col l
+clue F offset C 3 *
+clue F is beside l
+clue G is in B|D
+clue G is col 2
+extra B only beside x
+extra B is border
+extra C is in A|F
+extra D is not sees s
+extra F is in C
+solution A=1:1:8 B=1:7:1 C=1:3:5 D=1:8:4 E=1:5:3 F=1:6:6 G=1:2:2 V=1:4:7
 ''',
   '''
 case cat-expert-019
@@ -39430,134 +39413,133 @@ title The Beloved Feather Toy in the Lawn
 setting park
 area A Path
 area B Cafe
-area C Playground
+area C Rose Garden
 area D Pond
-area E Rose Garden
-area F Lawn
+area E Lawn
+area F Playground
 area G Stream
 closed D G
-kind l sit long bench
+kind 1 sit park bench
 kind k block counter
-kind g sit seesaw
-kind w sit swing
-kind x sit rock
 kind y block rose bush
-kind n sit bench
+kind 3 block bamboo
+kind x sit rock
+kind m block flower bed
 kind u block bush
+kind s sit slide
+kind w sit swing
 kind 0 sit plank bridge
 climb k
 grid Park 8 8
-D.. Dx. Bk2 B.. F.. F.. F.. F..
-D.. Dx. Bk2 B.. F.. F.. F.. Fu.
-D.. D.. B.. B.. Fu. F.. F.. F..
-Al1 Al1 Al1 A.. A.. A.. A.. A..
-G0. G.. G0. G.. G.. G.. G.. G..
-Ey. Ey. E.. E.. C.. C.. C.. Cw.
-E.. E.. E.. E.. C.. Cg3 Cg3 C..
-E.. En. E.. E.. C.. C.. C.. C..
-open Park 3 4 S door
-open Park 1 3 N window
-open Park 1 3 W window
-open Park 3 3 S window
-person A Adam m
-person B Bea f hat
-person C Cora f hat,glasses
-person D Dana f
-person E Eva f glasses
-person F Faye f hat,glasses
-person G Gina f hat,glasses
-silent V Vanda f
-clue A is col 5
-clue A only beside u
-clue B is row 8
-clue B is line col g
-clue C is in D|G
-clue D offset B * -1
-clue E others m 0
-clue F is not border
-clue F is areacorner
-clue G alonewith B
-clue * count 0 on k
-extra C is not sees x
-extra D is in A|B
-extra E is beside n
-extra E is sees y
-extra F is in B|F
-extra G is border
-extra G is line col u
-solution A=1:2:5 B=1:8:7 C=1:5:1 D=1:4:6 E=1:7:2 F=1:3:3 G=1:6:8 V=1:1:4
+E.. E.. Em4 Em4 B.. B.. D.. D..
+E.. E.. E.. Em4 Bk2 Bk2 D.. Dx.
+Eu. E.. E.. E.. B.. B.. Dx. D..
+A.. A.. A11 A11 A11 A.. A.. A..
+G.. G.. G0. G.. G.. G.. G0. G..
+C.. C.. C33 C.. F.. F.. Fs5 Fs5
+C.. Cy. C33 C.. Fw. F.. F.. F..
+C.. C.. C.. C.. F.. F.. F.. F..
+open Park 3 6 S door
+open Park 1 6 N window
+open Park 2 5 W window
+open Park 2 6 E window
+person A Anna f
+person B Bea f hat,glasses
+person C Carl m
+person D Dan m glasses,scarf
+person E Eva f hat
+person F Faye f
+person G Gina f
+silent V Vlad m
+clue A is line col 0
+clue B only on k
+clue C is beside y
+clue D is corner
+clue E dist A 5
+clue E is col 6
+clue E is not front door
+clue F offset C * 2
+clue G is not in D
+clue * count 1 on s
+extra A is in A|D
+extra A is not sees 1
+extra C is line col y
+extra D is col 1
+extra F is in A|F
+extra F is not sees w
+extra G is in F|G
+extra G is in C|G
+solution A=1:3:7 B=1:2:5 C=1:8:2 D=1:1:1 E=1:7:6 F=1:4:4 G=1:5:3 V=1:6:8
 ''',
   '''
 case cat-expert-028
 title The Special Cat Treat Bag in the Bank
 setting city
 area A Street
-area B Shop
+area B Park
 area C Cafe
-area D Bank
-area E Park
-area F Square
+area D Square
+area E Shop
+area F Bank
 kind a sit car
 kind i block bin
 kind m block lamp
+kind h block hedge
+kind n sit bench
+kind o block long table
+kind c sit chair
 kind d block clothes rack
-kind r block floor lamp
-kind k block counter
 kind y block bank teller counter
-kind e sit tree
-kind w block flower bed
-climb k y
+kind z block safe
+kind t block table
+climb o y z t
 grid City 8 8
-E.. E.. E.. B.. Br. B.. D.. D..
-E.. E.. E.. B.. B.. B.. D.. D..
-E.. Ee. Ee. B.. B.. B.. Dy4 D..
-E.. E.. E.. B.. Bd2 Bd2 Dy4 D..
-A.. Aa1 Aa1 A.. A.. A.. A.. A..
-A.. Ai. A.. Am. Am. A.. A.. A..
-F.. F.. F.. F.. Fw5 C.. C.. C..
-F.. F.. F.. Fw5 Fw5 Ck3 Ck3 C..
-open City 4 4 S door
-open City 4 8 S door
-open City 7 8 N door
+B.. Bh2 B.. Fy6 Fy6 Fz. Co3 Cc.
+B.. Bh2 B.. F.. F.. F.. Co3 C..
+B.. B.. B.. F.. Fc. Ft. C.. C..
+B.. B.. Bn. F.. F.. F.. C.. C..
+A.. Aa1 A.. A.. A.. Ai. A.. Am.
+A.. Aa1 A.. A.. A.. A.. A.. A..
+D.. D.. Dh4 D.. D.. Ed5 E.. E..
+D.. Dh4 Dh4 D.. D.. Ed5 E.. E..
+open City 4 5 S door
+open City 4 7 S door
+open City 7 7 N door
+open City 1 7 N window
+open City 1 8 N window
+open City 7 8 N window
+open City 8 6 W window
+open City 8 8 S window
 open City 1 4 N window
 open City 1 5 N window
-open City 4 6 S window
-open City 7 6 N window
-open City 7 6 W window
-open City 7 7 N window
-open City 1 7 N window
-open City 4 8 E window
-person A Adam m hat,glasses
-person B Ben m hat
-person C Carl m scarf
-person D Dan m
-person E Eva f hat
-person F Finn m
-person G Gina f
-silent V Vlad m
-clue A is not in E
-clue B others hat 1
-clue B is row 3
-clue C offset E * -1
-clue D is not sees w
-clue D with E
-clue E is in A|F
-clue F is in B|E
-clue F is not sees e
-clue F is not areacorner
-clue G is front door
-clue * more E C
-clue * count 1 on a
-extra A is in B|C
-extra A is in B|F
-extra B is beside d
-extra C is line col i
-extra C is in E|F
-extra D is in A
-extra E is line col e
-extra E is not sees i
-extra G is in B|D
-solution A=1:1:6 B=1:3:5 C=1:8:2 D=1:6:7 E=1:5:3 F=1:2:1 G=1:4:8 V=1:7:4
+open City 1 6 N window
+person A Anna f hat
+person B Bea f glasses
+person C Cora f
+person D Dan m scarf
+person E Eli m scarf
+person F Finn m glasses
+person G Gina f glasses
+silent V Vicky f
+clue A only beside c
+clue B is not sees d
+clue C is line row a
+clue D is sees i
+clue D is beside a
+clue E dir G 1 1
+clue E with B
+clue F is border
+clue F is line row t
+clue G is sees h
+clue * more D F
+clue * count 0 on o
+extra A is line col y
+extra B is in A|D
+extra C only beside i
+extra C is not sees m
+extra E is in D|E
+extra G is line row z
+solution A=1:2:5 B=1:7:2 C=1:6:6 D=1:5:3 E=1:8:4 F=1:3:8 G=1:1:1 V=1:4:7
 ''',
   '''
 case cat-expert-029
@@ -39640,67 +39622,68 @@ area C Hold
 area D Galley
 area E Bow
 area F Bridge
-kind l sit barrel
-kind a block anchor winch
+kind h sit corner bench
 kind b sit bed
+kind t block table
+kind c sit chair
 kind k block crate
 kind i block kitchen worktop
 kind n sit long bench
 kind x block ship wheel
-kind s block corner desk
-kind c sit chair
-climb k i s
+climb t k i
 grid Ship 8 8
-F.. F.. F.. D.. D.. C.. Ck. Ck.
-F.. Fc. Fs4 Di2 D.. C.. C.. C..
-Fx. Fs4 Fs4 Di2 D.. Cl. C.. C..
-F.. F.. F.. D.. D.. C.. C.. C..
-A.. A.. Aa. A.. A.. A.. Aa. A..
-A.. Al. A.. A.. A.. Al. A.. A..
-E.. E.. E.. E.. B.. B.. Bb1 Bb1
-En3 En3 En3 E.. B.. B.. B.. B..
-open Ship 4 1 S door
-open Ship 4 5 S door
-open Ship 4 6 S door
-open Ship 7 5 N door
-open Ship 7 6 N window
-open Ship 7 8 E window
-open Ship 8 8 E window
+C.. C.. Ck. D.. D.. D.. F.. F..
+C.. C.. C.. D.. D.. Di3 F.. F..
+C.. Ck. C.. D.. D.. Di3 F.. Fx.
+A.. A.. A.. A.. Ah1 A.. A.. A..
+A.. A.. A.. A.. Ah1 Ah1 A.. A..
+E.. E.. E.. E.. B.. B.. B.. Bb2
+En4 En4 En4 E.. B.. Bt. B.. Bb2
+E.. E.. E.. E.. B.. Bc. B.. B..
+open Ship 3 3 S door
+open Ship 3 4 S door
+open Ship 3 7 S door
+open Ship 6 7 N door
+open Ship 6 5 N window
+open Ship 7 5 W window
+open Ship 8 8 S window
+open Ship 1 1 N window
+open Ship 1 1 W window
+open Ship 3 2 S window
+open Ship 1 4 N window
+open Ship 3 5 S window
 open Ship 1 8 N window
 open Ship 3 8 E window
-open Ship 4 8 E window
-open Ship 1 4 N window
-open Ship 1 1 W window
-open Ship 1 2 N window
-open Ship 4 1 W window
-person A Anna f scarf
-person B Bea f
-person C Cora f hat,glasses
-person D Dan m
+person A Anna f
+person B Ben m
+person C Cora f glasses
+person D Dan m hat
 person E Eli m glasses
-person F Faye f hat
-person G Gina f hat
-silent V Vera f
-clue A dir B -1 -1
-clue A only beside c
-clue B offset A * 3
-clue B is sees l
-clue C is in A|B
-clue D is in C
-clue D only beside l
-clue E is not beside i
-clue F is line col k
-clue G is in B|E
-clue G is corner
-clue * group glasses not border
-extra A is on s
-extra B is not sees k
-extra C is not border
-extra C is in A|C
-extra D is line row s
-extra E is in D
-extra F is sees a
-solution A=1:2:3 B=1:7:6 C=1:6:2 D=1:3:7 E=1:4:5 F=1:5:8 G=1:8:1 V=1:1:4
+person F Finn m hat,scarf
+person G Gus m hat,glasses
+silent V Victor m
+clue A dist C 6
+clue A is sees h
+clue A is not front window
+clue B is areacorner
+clue C dir E 0 -1
+clue C is sees t
+clue D is border
+clue D is in F
+clue E dir B 0 1
+clue F is row 2
+clue F is line col t
+clue G is in D|E
+clue G is col 3
+clue * count 1 on b
+extra B is in B|D
+extra B is in D|F
+extra C is front window
+extra D is row 1
+extra E is not sees n
+extra E is not sees k
+extra G is beside n
+solution A=1:5:1 B=1:3:4 C=1:7:5 D=1:1:7 E=1:6:8 F=1:2:6 G=1:8:3 V=1:4:2
 ''',
   '''
 case cat-expert-031
@@ -40261,131 +40244,136 @@ solution A=1:6:7 B=1:1:8 C=1:8:5 D=1:2:2 E=1:5:4 F=1:7:3 G=1:3:1 V=1:4:6
 ''',
   '''
 case cat-expert-039
-title The Favourite Sardine Tin in the Cafe
+title The Beloved Sardine Tin in the Cafe
 setting park
 area A Path
 area B Lawn
-area C Playground
-area D Cafe
-area E Rose Garden
-area F Pond
+area C Cafe
+area D Playground
+area E Pond
+area F Rose Garden
 area G Stream
-closed F G
+closed E G
 kind h block hedge
-kind p sit picnic blanket
-kind s sit slide
+kind u block bush
+kind 1 sit park bench
+kind t block table
+kind c sit chair
 kind w sit swing
-kind k block counter
+kind 2 block waterfall
 kind y block rose bush
-kind d sit raft
-kind v block duck
 kind 0 sit plank bridge
-climb k
+climb t
 grid Park 8 8
-E.. E.. D.. D.. B.. B.. B.. B..
-Ey. E.. Dk4 Dk4 B.. Bp2 B.. B..
-Ey. E.. D.. D.. B.. Bp2 B.. B..
-A.. Ah1 Ah1 A.. A.. A.. A.. A..
-G.. G.. G.. G.. G0. G.. G0. G..
-F.. F.. F.. F.. Cw. C.. C.. C..
-F.. Fv. F.. Fd5 Cs3 C.. C.. C..
-F.. F.. F.. Fd5 Cs3 C.. C.. C..
-open Park 3 4 S door
-open Park 1 4 N window
-open Park 1 4 E window
-open Park 3 3 S window
-person A Anna f hat
-person B Ben m glasses,scarf
-person C Carl m hat
-person D Dan m
-person E Eli m
-person F Faye f glasses,scarf
-person G Gus m scarf
-silent V Val m
-clue A is in B|F
-clue B is not sees s
-clue C dist A 10
-clue C is in A|F
-clue D dir G -1 0
-clue D offset F 2 -2
-clue E only beside s
-clue E is line row v
-clue F is not in F
-clue G is not sees d
-extra A is line col 0
-extra B is sees y
-extra C is in D|F
-extra D is in A|C
-extra F is in D|G
-extra F is line row y
-extra G is in A|G
-extra G is line col s
-solution A=1:1:7 B=1:3:2 C=1:8:4 D=1:4:1 E=1:7:6 F=1:2:3 G=1:5:5 V=1:6:8
+E.. E.. E.. E2. A.. G0. F.. F..
+E.. E.. E.. E.. A.. G.. F.. Fy.
+C.. C.. C.. C.. A.. G.. F.. F..
+Cc. Ct. C.. C.. Ah1 G.. F.. Fy.
+Bu. B.. B12 B.. Ah1 G.. D.. D..
+B.. B.. B12 B.. A.. G0. Dh3 D..
+B.. B.. B12 B.. A.. G.. Dh3 Dw.
+B.. B.. Bu. B.. Au. G.. D.. D..
+open Park 3 4 E door
+open Park 3 2 N window
+open Park 3 3 N window
+open Park 4 1 W window
+person A Adam m hat
+person B Bea f scarf
+person C Cora f hat
+person D Dana f glasses
+person E Eva f hat
+person F Faye f
+person G Gina f hat
+silent V Vicky f
+clue A dist E 2
+clue B offset F * 2
+clue B is row 4
+clue C is in B|G
+clue C is line col u
+clue D is beside y
+clue D is corner
+clue E is not sees 0
+clue F is in C|G
+clue G is line row h
+extra A is in G
+extra B is in C|D
+extra C is not sees 1
+extra E is in A|F
+extra E is sees u
+extra F is in A|C
+extra F is not border
+extra G is on 1
+solution A=1:6:6 B=1:4:4 C=1:8:1 D=1:1:8 E=1:7:5 F=1:3:2 G=1:5:3 V=1:2:7
 ''',
   '''
 case cat-expert-040
 title The Precious Sock in the Shop
 setting city
 area A Street
-area B Cafe
+area B Square
 area C Park
-area D Shop
-area E Square
-area F Bank
-kind u sit bus
+area D Cafe
+area E Bank
+area F Shop
+kind m block lamp
+kind h block hedge
+kind e sit tree
 kind i block bin
-kind x block corner cafe counter
 kind w block flower bed
-kind d block clothes rack
+kind k block counter
 kind y block bank teller counter
-kind c sit chair
-climb x y
+kind d block clothes rack
+climb k y
 grid City 8 8
-E.. E.. E.. E.. Ew5 D.. D.. D..
-E.. E.. E.. Ew5 Ew5 D.. Dd4 Dd4
-A.. A.. A.. A.. Ai. A.. A.. A..
-A.. A.. Au1 Au1 Au1 A.. A.. A..
-C.. C.. C.. B.. B.. B.. F.. F..
-C.. C.. C.. B.. Bx2 B.. Fy6 F..
-C.. C.. Cw3 B.. Bx2 Bx2 Fy6 F..
-C.. Cw3 Cw3 B.. B.. B.. F.. Fc.
+C.. C.. C.. C.. Cw3 E.. E.. Ey5
+C.. C.. C.. Cw3 Cw3 E.. E.. Ey5
+Am. A.. A.. A.. A.. A.. Ah1 Ah1
+A.. Ah2 Ah2 Am. A.. A.. A.. A..
+B.. B.. B.. F.. F.. F.. D.. D..
+B.. B.. Be. Fd6 F.. F.. D.. D..
+B.. Bi. B.. Fd6 F.. F.. D.. D..
+Be. B.. B.. F.. F.. F.. Dk4 Dk4
 open City 2 6 S door
-open City 5 6 N door
-open City 5 7 N door
-open City 5 5 N window
-open City 6 4 W window
-open City 8 4 S window
-open City 1 7 N window
-open City 1 8 N window
-open City 1 8 E window
-open City 5 8 E window
+open City 5 5 N door
+open City 5 8 N door
 open City 7 8 E window
-person A Adam m hat
-person B Bea f
-person C Cora f
-person D Dan m hat
-person E Eva f hat
-person F Faye f hat
-person G Gina f hat,scarf
+open City 8 7 S window
+open City 1 6 W window
+open City 1 7 N window
+open City 2 8 E window
+open City 5 6 N window
+open City 8 4 S window
+open City 8 6 S window
+person A Adam m hat,glasses
+person B Ben m scarf
+person C Cora f glasses
+person D Dan m
+person E Eva f hat,glasses,scarf
+person F Finn m hat
+person G Gus m hat,glasses
 silent V Val m
-clue A is not beside w
-clue B is line row c
-clue C diag A
-clue C is row 1
-clue D is front door
-clue D is in E|F
-clue E is not in E
-clue E is col 1
-clue F is beside c
-clue G only on x
-clue * count 1 on u
-extra A is in C|E
-extra A is line row d
-extra B is beside x
-extra C is sees w
-extra E is not sees x
-extra G is line col u
-solution A=1:2:2 B=1:8:6 C=1:1:3 D=1:5:7 E=1:3:1 F=1:7:8 G=1:6:5 V=1:4:4
+clue A is areacorner
+clue A is sees k
+clue B dist E 4
+clue C is not sees h
+clue D is row 6
+clue E only beside m
+clue F dir C 0 -1
+clue F is in A
+clue G alonewith B
+clue G is col 2
+clue * count 1 on e
+extra A is in C|D
+extra B is line col d
+extra B is in C|F
+extra C is not sees k
+extra C is line row e
+extra D is not sees e
+extra D is not sees d
+extra E is line col w
+extra F is sees h
+extra G is not sees m
+solution A=1:5:8 B=1:1:4 C=1:8:7 D=1:6:3 E=1:4:5 F=1:3:6 G=1:2:2 V=1:7:1
 ''',
   '''
 case cat-expert-041
@@ -40462,75 +40450,74 @@ solution A=1:3:3 B=1:2:5 C=1:7:4 D=1:8:1 E=1:1:6 F=1:5:8 G=1:6:2 V=1:4:7
 ''',
   '''
 case cat-expert-042
-title The Secret Kitten in the Bridge
+title The Secret Kitten in the Cabin
 setting ship
 area A Deck
 area B Bow
-area C Bridge
-area D Hold
-area E Cabin
-area F Galley
+area C Cabin
+area D Galley
+area E Bridge
+area F Hold
 kind h sit corner bench
-kind a block anchor winch
-kind x block ship wheel
-kind n sit long bench
 kind k block crate
-kind j sit cargo pallet
+kind n sit long bench
 kind b sit bed
 kind e block corner counter
-climb k e
+kind x block ship wheel
+kind s block corner desk
+kind c sit chair
+climb k e s
 grid Ship 8 8
-B.. Bh2 Bh2 B.. E.. Eb5 Eb5 E..
-B.. Bh2 B.. B.. E.. E.. E.. E..
-A.. Aa. A.. A.. Ah1 Ah1 A.. A..
-A.. A.. A.. A.. A.. Ah1 A.. A..
-D.. D.. D.. C.. C.. C.. F.. F..
-Dj4 D.. D.. C.. C.. C.. F.. F..
-Dj4 Dk. Dk. Cn3 Cn3 Cn3 F.. Fe6
-D.. D.. D.. Cx. C.. C.. Fe6 Fe6
-open Ship 2 8 S door
-open Ship 5 2 N door
-open Ship 5 5 N door
-open Ship 5 7 N door
-open Ship 5 6 N window
-open Ship 8 4 S window
-open Ship 5 3 N window
-open Ship 7 1 W window
-open Ship 8 1 S window
+B.. B.. B.. B.. D.. D.. D.. De4
+B.. Bn2 Bn2 Bn2 D.. D.. De4 De4
+A.. A.. Ah1 A.. A.. A.. A.. Ak.
+A.. Ah1 Ah1 A.. A.. A.. A.. A..
+E.. E.. E.. C.. Cb3 F.. F.. F..
+E.. Ex. E.. C.. Cb3 F.. F.. F..
+Es5 Ec. E.. C.. C.. F.. F.. F..
+Es5 Es5 E.. C.. C.. F.. Fk. Fk.
+open Ship 2 5 S door
+open Ship 5 1 N door
+open Ship 5 4 N door
+open Ship 5 8 N door
+open Ship 8 5 S window
+open Ship 1 5 N window
 open Ship 1 7 N window
-open Ship 1 8 N window
-open Ship 1 8 E window
+open Ship 2 8 S window
+open Ship 5 1 W window
+open Ship 6 1 W window
+open Ship 7 1 W window
+open Ship 5 6 N window
 open Ship 7 8 E window
 open Ship 8 7 S window
-person A Anna f
+person A Anna f hat,glasses,scarf
 person B Bea f hat
-person C Carl m hat
-person D Dan m hat,glasses
-person E Eli m
+person C Cora f glasses
+person D Dan m hat
+person E Eva f hat,glasses
 person F Faye f
-person G Gus m hat,scarf
-silent V Victor m
-clue A dir G 0 1
-clue A is on e
-clue B dist A 10
-clue C is line col h
-clue C is sees h
-clue C is not sees n
-clue D is sees k
-clue D is line row a
-clue E is not front window
-clue E is beside k
-clue F is areacorner
-clue F offset D * 3
-clue G alone
-extra A is col 8
-extra B is not border
-extra B is not sees j
-extra E is line col k
+person G Gina f
+silent V Vanda f
+clue A is in D|F
+clue B with D
+clue C others hat 1
+clue D dist C 7
+clue D offset B 1 2
+clue E is beside s
+clue F is in A|B
+clue G offset F -1 *
+clue G only beside k
+clue * count 1 on s
+extra A is line row b
+extra B is beside n
+extra C is not sees b
+extra C is not sees n
+extra D is line row e
+extra E is line col n
+extra F is not sees k
 extra F is in A|C
-extra G is in E|F
-extra G is not sees e
-solution A=1:8:8 B=1:2:4 C=1:7:5 D=1:3:3 E=1:6:2 F=1:5:6 G=1:1:7 V=1:4:1
+extra G is col 7
+solution A=1:6:6 B=1:1:2 C=1:5:8 D=1:2:4 E=1:8:3 F=1:4:5 G=1:3:7 V=1:7:1
 ''',
   '''
 case cat-expert-043
@@ -41082,132 +41069,133 @@ solution A=1:1:4 B=1:6:7 C=1:8:8 D=1:3:3 E=1:5:6 F=1:2:1 G=1:7:5 V=1:4:2
 ''',
   '''
 case cat-expert-051
-title The Forgotten Mouse in the Lawn
+title The Forgotten Mouse in the Path
 setting park
 area A Path
-area B Rose Garden
-area C Lawn
-area D Playground
-area E Cafe
-area F Pond
+area B Playground
+area C Cafe
+area D Lawn
+area E Pond
+area F Rose Garden
 area G Stream
-closed F G
-kind u block bush
-kind y block rose bush
-kind h block hedge
-kind p sit picnic blanket
+closed E G
+kind n sit bench
 kind g sit seesaw
-kind t block table
+kind o block long table
 kind c sit chair
-kind v block duck
+kind p sit picnic blanket
 kind b sit boat
+kind y block rose bush
+kind 3 block bamboo
 kind 0 sit plank bridge
-climb t
+climb o
 grid Park 8 8
-C.. Cp2 Cp2 A.. G.. B.. B.. B..
-C.. Cu. C.. A.. G0. B.. B.. By.
-C.. C.. Cu. A.. G.. Bh1 By. B..
-C.. C.. C.. Au. G0. Bh1 B.. B..
-E.. Ec. E.. A.. G.. F.. Fv. F..
-E.. Et. E.. A.. G.. F.. Fv. Fb4
-D.. Dg3 D.. A.. G.. F.. F.. Fb4
-D.. Dg3 D.. Au. G.. F.. F.. F..
-open Park 5 3 E door
-open Park 5 1 N window
-open Park 5 1 W window
-open Park 5 2 N window
-person A Adam m
-person B Ben m scarf
-person C Carl m glasses,scarf
-person D Dan m hat
-person E Eva f glasses
-person F Faye f scarf
-person G Gina f hat
-silent V Vera f
-clue A offset B 1 *
-clue B is sees h
-clue B notwith E
-clue C is in B|E
-clue C is sees c
-clue D notwith B
-clue E is in B|F
-clue F offset G -3 1
-clue F dist D 2
-clue G others m 0
-extra A is in C|G
-extra A is not sees 0
-extra B is beside h
-extra C is line col p
-extra D is on 0
-extra E is in E|F
-extra F is in A|E
-extra G is not sees y
-extra G is not sees c
-solution A=1:3:1 B=1:2:6 C=1:6:2 D=1:4:5 E=1:7:8 F=1:5:4 G=1:8:3 V=1:1:7
+F.. F.. G.. A.. Eb5 E.. E.. E..
+F.. F.. G.. A.. Eb5 E.. E.. E..
+Fy. F.. G0. A.. C.. C.. C.. C..
+F36 F36 G.. A.. Co2 Co2 Cc. C..
+B.. B.. G0. A.. Dp3 D.. D.. Dp4
+Bg1 Bg1 G.. An. Dp3 D.. D.. Dp4
+B.. B.. G.. A.. D.. D.. D.. Dn.
+B.. B.. G.. An. D.. D.. D.. D..
+open Park 3 5 W door
+open Park 3 5 N window
+open Park 3 8 N window
+open Park 4 8 E window
+person A Adam m hat,glasses
+person B Bea f glasses
+person C Carl m
+person D Dan m hat,glasses
+person E Eli m glasses,scarf
+person F Faye f hat,glasses
+person G Gina f glasses
+silent V Vince m
+clue A offset F -3 -1
+clue B is not in B
+clue B is not on n
+clue C is line row 0
+clue D offset G 3 1
+clue E is not sees g
+clue F is in C|G
+clue G is line col o
+clue * count 1 on n
+extra A is line row b
+extra A is in B|F
+extra B is in D|F
+extra C is in A
+extra D is on o
+extra E is in B|E
+extra F is on 0
+extra G is areacorner
+solution A=1:2:2 B=1:8:7 C=1:3:4 D=1:4:6 E=1:6:1 F=1:5:3 G=1:1:5 V=1:7:8
 ''',
   '''
 case cat-expert-052
 title The Forgotten Kitten in the Park
 setting city
 area A Street
-area B Park
+area B Shop
 area C Square
-area D Bank
+area D Park
 area E Cafe
-area F Shop
-kind u sit bus
+area F Bank
+kind a sit car
 kind i block bin
-kind h block hedge
+kind s block shelf
+kind b block bookcase
 kind w block flower bed
+kind k block counter
 kind y block bank teller counter
 kind t block table
 kind c sit chair
-kind d block clothes rack
-climb y t
+climb s b k y t
 grid City 8 8
-C.. C.. Cw3 C.. C.. E.. Et. Ec.
-C.. Cw3 Cw3 C.. C.. E.. E.. E..
-A.. A.. A.. A.. A.. A.. A.. A..
-Ai. Au1 Au1 Au1 A.. A.. A.. Ai.
-B.. B.. B.. Dy5 D.. Dy4 F.. F..
-B.. B.. B.. Dy5 D.. Dy4 F.. F..
-Bh2 Bh2 B.. D.. D.. D.. Fd6 Fd6
-B.. Bh2 B.. D.. D.. D.. F.. F..
+Dw4 Dw4 D.. D.. D.. E.. E.. E..
+Dw4 D.. D.. D.. D.. E.. Ek5 Ek5
+A.. A.. A.. A.. A.. A.. Ai. Ai.
+A.. Aa1 Aa1 A.. A.. A.. A.. A..
+C.. C.. C.. F.. F.. F.. Bs. B..
+Cw3 Cw3 C.. Fy6 F.. F.. B.. Bb2
+Cw3 C.. C.. Fy6 F.. Ft. B.. Bb2
+C.. C.. C.. F.. F.. Fc. B.. B..
 open City 2 6 S door
-open City 5 5 N door
-open City 5 7 N door
-open City 5 6 N window
-open City 7 4 W window
-open City 8 4 S window
+open City 5 6 N door
+open City 5 8 N door
+open City 5 8 E window
+open City 8 8 E window
 open City 1 6 W window
 open City 1 8 N window
-open City 2 6 W window
-open City 6 8 E window
-open City 8 8 E window
-person A Adam m hat
-person B Bea f hat
-person C Carl m hat
-person D Dan m
-person E Eva f scarf
-person F Faye f hat
-person G Gina f hat
-silent V Vlad m
-clue A alonewith F
-clue B is sees u
-clue B is line col w
-clue C is beside t
-clue D is front window
-clue E alone
-clue E is beside y x2
-clue F dist G 8
-clue G is line row h
-extra A is sees h
-extra C is line col d
-extra D is sees w
-extra D is in E
-extra F is line row y
-extra G is in E|F
-solution A=1:7:3 B=1:3:2 C=1:1:8 D=1:2:6 E=1:5:5 F=1:6:1 G=1:8:7 V=1:4:4
+open City 1 8 E window
+open City 5 5 N window
+open City 8 4 S window
+open City 8 5 S window
+person A Adam m
+person B Bea f hat,scarf
+person C Carl m hat,glasses
+person D Dan m glasses
+person E Eli m scarf
+person F Finn m scarf
+person G Gina f glasses
+silent V Vera f
+clue A dir G -1 0
+clue A is line col c
+clue B is in B|D
+clue B is line row t
+clue C dist F 8
+clue C is beside c
+clue D notwith B
+clue E is line row s
+clue E is not border
+clue F is not sees y
+clue G is col 3
+clue * count 1 on a
+clue * group f not border
+extra A is in B|E
+extra D is row 3
+extra E is in B|C
+extra F is in D
+extra G is in A|E
+solution A=1:2:6 B=1:7:7 C=1:8:5 D=1:3:1 E=1:5:2 F=1:1:4 G=1:4:3 V=1:6:8
 ''',
   '''
 case cat-expert-053
@@ -41287,70 +41275,71 @@ case cat-expert-054
 title The Special Ball of Wool in the Hold
 setting ship
 area A Deck
-area B Galley
-area C Hold
-area D Bridge
+area B Hold
+area C Bridge
+area D Galley
 area E Bow
 area F Cabin
 kind n sit long bench
-kind p sit rope coil
-kind e block corner counter
+kind a block anchor winch
 kind k block crate
-kind l sit barrel
 kind x block ship wheel
+kind i block kitchen worktop
+kind h sit corner bench
 kind b sit bed
-kind r sit rug
-climb e k
+kind c sit chair
+climb k i
 grid Ship 8 8
-F.. F.. Fb3 D.. D.. C.. Cl. Ck.
-F.. F.. Fb3 D.. D.. C.. C.. C..
-F.. Fr. F.. D.. Dx. C.. C.. Ck.
-F.. F.. F.. D.. Dx. C.. C.. C..
-A.. A.. A.. A.. An1 An1 An1 A..
-A.. A.. A.. A.. A.. A.. Ap. A..
-E.. Ep. E.. E.. B.. Be2 Be2 B..
-E.. E.. E.. Ep. B.. Be2 B.. B..
-open Ship 4 2 S door
-open Ship 4 4 S door
-open Ship 4 8 S door
-open Ship 7 8 N door
-open Ship 7 5 N window
-open Ship 7 8 E window
-open Ship 8 8 S window
-open Ship 1 6 N window
+E.. E.. Eh3 E.. C.. Cx. C.. C..
+E.. E.. Eh3 Eh3 C.. C.. C.. C..
+A.. A.. An1 An1 An1 A.. A.. A..
+Aa. A.. A.. A.. A.. A.. A.. Aa.
+F.. F.. F.. D.. D.. B.. B.. B..
+F.. F.. Fb4 D.. Di2 B.. B.. B..
+Fc. F.. Fb4 D.. Di2 Bk. B.. B..
+F.. F.. F.. D.. D.. B.. Bk. B..
+open Ship 2 8 S door
+open Ship 5 2 N door
+open Ship 5 5 N door
+open Ship 5 6 N door
+open Ship 5 8 E window
+open Ship 6 8 E window
+open Ship 8 8 E window
+open Ship 1 5 N window
 open Ship 1 8 N window
-open Ship 4 6 S window
-open Ship 1 4 N window
-open Ship 1 2 N window
-open Ship 2 1 W window
-open Ship 4 1 W window
-person A Adam m glasses
-person B Bea f scarf
-person C Cora f scarf
-person D Dan m glasses
-person E Eva f hat
-person F Faye f hat
-person G Gina f scarf
-silent V Val m
-clue A is areacorner
-clue B is beside r
-clue B is not beside b
-clue C alonewith B F
-clue D others any 1
-clue E dist F 3
-clue E others m 1
-clue F is line row r
-clue G only beside e
-clue G is line col k
-extra A is in D|F
-extra A is line row k
-extra C is not sees r
-extra C is in E|F
-extra D is in A|C
-extra D is in A|E
-extra E is not sees b
-extra F is in F
-solution A=1:1:5 B=1:4:2 C=1:2:1 D=1:6:7 E=1:5:4 F=1:3:3 G=1:7:8 V=1:8:6
+open Ship 2 5 W window
+open Ship 5 4 N window
+open Ship 5 1 N window
+open Ship 7 1 W window
+open Ship 8 2 S window
+person A Anna f hat,glasses
+person B Bea f hat
+person C Cora f
+person D Dan m
+person E Eli m glasses,scarf
+person F Finn m scarf
+person G Gus m scarf
+silent V Viola f
+clue A is beside c
+clue A is not sees b
+clue B offset F 2 *
+clue B is on i
+clue C dir B -1 1
+clue D is on n
+clue E is not areacorner
+clue F is in A|C
+clue F is sees k
+clue G is in B|D
+clue G is not beside k
+clue * count 1 on h
+clue * group m not border
+extra C is front window
+extra C is not sees h
+extra D is line col h
+extra E is not sees n
+extra E is not sees x
+extra G is in B|E
+solution A=1:8:1 B=1:6:5 C=1:1:8 D=1:3:4 E=1:2:3 F=1:4:6 G=1:5:7 V=1:7:2
 ''',
   '''
 case cat-expert-055
@@ -41903,135 +41892,137 @@ solution A=1:6:6 B=1:8:1 C=1:4:5 D=1:1:2 E=1:2:3 F=1:7:4 G=1:3:8 V=1:5:7
 ''',
   '''
 case cat-expert-063
-title The Enchanted Fish in the Lawn
+title The Enchanted Fish in the Playground
 setting park
 area A Path
-area B Playground
-area C Lawn
+area B Lawn
+area C Rose Garden
 area D Pond
-area E Rose Garden
-area F Cafe
+area E Cafe
+area F Playground
 area G Stream
 closed D G
-kind n sit bench
-kind g sit seesaw
-kind a sit fence
-kind u block bush
-kind v block duck
-kind y block rose bush
 kind h block hedge
+kind e sit tree
+kind y block rose bush
+kind b sit boat
+kind 2 block waterfall
 kind t block table
 kind c sit chair
+kind g sit seesaw
+kind w sit swing
 kind 0 sit plank bridge
 climb t
 grid Park 8 8
-D.. D.. D.. D.. A.. G.. E.. E..
-Dv. D.. D.. Dv. An. G.. E.. E..
-F.. F.. F.. F.. A.. G.. Eh3 Ey.
-F.. Fc. Ft. F.. An. G0. Eh3 E..
-C.. C.. C.. C.. A.. G.. Bg1 Bg1
-Ca2 Ca2 Ca2 C.. A.. G.. B.. B..
-C.. Cu. C.. C.. A.. G0. B.. B..
-C.. C.. Cu. C.. A.. G.. B.. B..
+D.. D.. Db3 D.. Ah1 G.. F.. F..
+D.. D2. Db3 D.. Ah1 G.. Fg4 Fg4
+E.. E.. E.. E.. A.. G0. F.. F..
+E.. E.. Ec. Et. A.. G.. F.. Fw.
+B.. B.. B.. B.. A.. G.. C.. C..
+B.. Be. B.. B.. A.. G0. C.. Cy.
+B.. B.. Bh2 Bh2 A.. G.. C.. Cy.
+B.. Be. Bh2 B.. A.. G.. C.. C..
 open Park 3 4 E door
-open Park 3 2 N window
 open Park 3 3 N window
-open Park 3 4 N window
-person A Anna f hat,glasses
-person B Bea f
-person C Carl m hat
-person D Dan m hat
-person E Eli m
-person F Faye f hat
-person G Gina f
-silent V Viola f
-clue A is not sees v
-clue B dir C 0 1
-clue B offset G -2 *
-clue B is beside a
-clue C is row 8
-clue D is line row h
+open Park 4 2 S window
+open Park 4 3 S window
+person A Adam m hat,glasses
+person B Ben m
+person C Cora f hat,glasses,scarf
+person D Dana f
+person E Eli m hat,scarf
+person F Finn m scarf
+person G Gus m
+silent V Vince m
+clue A notwith B
+clue A only beside h
+clue B is not sees y
+clue C offset A -1 1
+clue D diag B
+clue D only beside c
 clue E alone
-clue E is border
-clue F only beside n
-clue G is not front window
-clue * more C F
-extra A is in B|C
-extra A is line row a
-extra C is in C|E
-extra D is line row 0
-extra D is not sees n
-extra E is in F
-extra G is in E|G
-solution A=1:6:4 B=1:5:3 C=1:8:2 D=1:4:8 E=1:3:1 F=1:1:5 G=1:7:6 V=1:2:7
+clue F is line col w
+clue G is sees g
+extra A is in B|F
+extra B is in C|E
+extra B is not sees e
+extra C is in A
+extra D is line row w
+extra E is in E|G
+extra E is in A|G
+extra F is in F
+extra F is line row h
+extra G is not sees w
+extra G only beside g
+solution A=1:8:4 B=1:3:1 C=1:7:5 D=1:4:2 E=1:6:6 F=1:2:8 G=1:1:7 V=1:5:3
 ''',
   '''
 case cat-expert-064
 title The Wonderful Ball of Wool in the Cafe
 setting city
 area A Street
-area B Shop
-area C Cafe
+area B Bank
+area C Shop
 area D Park
-area E Bank
+area E Cafe
 area F Square
-kind a sit car
-kind m block lamp
+kind u sit bus
+kind y block bank teller counter
+kind z block safe
 kind s block shelf
 kind b block bookcase
-kind k block counter
 kind w block flower bed
-kind y block bank teller counter
-kind l sit long bench
-climb s b k y
+kind t block table
+kind c sit chair
+kind n sit bench
+kind h block hedge
+climb y z s b t
 grid City 8 8
-F.. Fl6 Fl6 Fl6 F.. C.. C.. C..
-F.. F.. F.. F.. F.. Ck3 Ck3 C..
-A.. A.. A.. Am. A.. A.. A.. A..
-A.. A.. A.. Aa1 Aa1 A.. Am. A..
-Dw4 Dw4 D.. B.. B.. B.. Ey5 E..
-D.. Dw4 D.. B.. Bs. Bs. Ey5 E..
-D.. D.. D.. B.. Bb2 Bb2 E.. E..
+D.. D.. Dw4 By2 Bz. B.. Et. Ec.
+D.. Dw4 Dw4 By2 B.. B.. E.. E..
 D.. D.. D.. B.. B.. B.. E.. E..
-open City 2 8 S door
-open City 5 6 N door
-open City 5 8 N door
-open City 5 4 N window
-open City 5 5 N window
-open City 7 4 W window
+A.. A.. A.. A.. A.. A.. A.. A..
+A.. Au1 Au1 Au1 A.. A.. A.. A..
+F.. F.. F.. F.. F.. C.. C.. C..
+Fh5 F.. F.. F.. F.. C.. Cb3 Cb3
+Fh5 F.. F.. Fn. F.. C.. Cs. C..
+open City 3 5 S door
+open City 3 7 S door
+open City 6 8 N door
+open City 1 5 N window
+open City 2 4 W window
+open City 3 4 S window
+open City 6 7 N window
+open City 8 6 S window
+open City 8 8 E window
 open City 1 7 N window
-open City 1 8 E window
-open City 2 8 E window
-open City 5 8 E window
-open City 8 8 S window
-person A Anna f hat,scarf
-person B Ben m hat,scarf
-person C Carl m scarf
-person D Dana f hat
-person E Eva f scarf
-person F Faye f scarf
-person G Gina f hat,scarf
-silent V Vicky f
-clue A is on l
-clue A is col 3
-clue B is line col l
-clue C dir G -1 0
-clue C is row 6
-clue D only beside k
-clue E dir F 1 1
-clue E is line col a
-clue F is not areacorner
-clue G alonewith E
-clue * group m not border
-extra B is sees b
-extra B is in C|D
-extra C is not border
-extra D is areacorner
-extra E is beside s
-extra F is in A|F
-extra G is line col k
-extra G is not sees m
-solution A=1:1:3 B=1:7:2 C=1:6:7 D=1:2:8 E=1:5:5 F=1:4:4 G=1:8:6 V=1:3:1
+open City 3 8 E window
+person A Adam m glasses
+person B Bea f glasses
+person C Carl m hat,glasses,scarf
+person D Dan m hat,glasses
+person E Eli m glasses
+person F Faye f
+person G Gina f
+silent V Val m
+clue A is col 1
+clue A is in F
+clue B dist G 4
+clue C is in A|B
+clue D is sees y
+clue E dist B 6
+clue E is beside n
+clue F only beside z
+clue G offset F * 3
+extra B is on b
+extra C is not sees u
+extra C is in B|C
+extra D is line row w
+extra E is line row n
+extra F is line row c
+extra G is sees b
+extra G is sees t
+solution A=1:6:1 B=1:7:8 C=1:3:5 D=1:2:6 E=1:8:3 F=1:1:4 G=1:4:7 V=1:5:2
 ''',
   '''
 case cat-expert-065
@@ -42104,73 +42095,73 @@ solution A=1:8:1 B=1:5:7 C=1:3:8 D=1:2:4 E=1:7:2 F=1:4:6 G=1:6:5 V=1:1:3
 ''',
   '''
 case cat-expert-066
-title The Beloved Collar Bell in the Cabin
+title The Beloved Collar Bell in the Deck
 setting ship
 area A Deck
 area B Bridge
-area C Hold
-area D Bow
-area E Galley
-area F Cabin
-kind h sit corner bench
-kind l sit barrel
+area C Cabin
+area D Galley
+area E Bow
+area F Hold
+kind k block crate
 kind x block ship wheel
-kind p sit rope coil
-kind e block corner counter
 kind b sit bed
-climb e
+kind r sit rug
+kind i block kitchen worktop
+kind l sit barrel
+kind p sit rope coil
+climb k i
 grid Ship 8 8
-D.. D.. D.. C.. C.. C.. F.. F..
-D.. Dp. D.. C.. Cl. Cl. F.. Fb3
-D.. D.. Dp. C.. C.. C.. F.. Fb3
-Al. Ah1 A.. A.. A.. A.. A.. A..
-A.. Ah1 Ah1 A.. A.. A.. Al. A..
-B.. B.. B.. B.. E.. E.. E.. Ee2
-B.. B.. B.. B.. E.. E.. Ee2 Ee2
-B.. Bx. Bx. B.. E.. E.. E.. E..
-open Ship 3 5 S door
-open Ship 3 7 S door
-open Ship 6 1 N door
-open Ship 6 6 N door
-open Ship 6 3 N window
+E.. E.. E.. Fl. Fk. F.. Cr. C..
+Ep. El. E.. F.. Fk. F.. C.. C..
+E.. E.. E.. F.. F.. Fl. Cb1 C..
+E.. El. E.. F.. F.. F.. Cb1 C..
+A.. A.. A.. A.. Ak. A.. A.. A..
+A.. A.. A.. A.. A.. A.. Ak. A..
+Bx. B.. B.. B.. Di2 D.. D.. D..
+B.. B.. B.. B.. Di2 D.. D.. D..
+open Ship 4 6 S door
+open Ship 4 8 S door
+open Ship 7 2 N door
+open Ship 7 8 N door
+open Ship 7 3 N window
 open Ship 8 1 W window
-open Ship 8 4 S window
-open Ship 1 5 N window
-open Ship 3 4 S window
-open Ship 3 4 W window
-open Ship 6 8 N window
+open Ship 8 3 S window
+open Ship 1 7 N window
+open Ship 3 8 E window
+open Ship 7 5 N window
 open Ship 8 5 S window
 open Ship 8 8 E window
-open Ship 1 8 N window
-open Ship 2 8 E window
-person A Anna f
-person B Bea f hat,glasses
-person C Cora f hat,scarf
-person D Dan m hat
-person E Eli m hat,glasses,scarf
-person F Faye f
-person G Gus m
-silent V Victor m
-clue A is in B|F
-clue A is row 3
-clue B is beside x
-clue C dist D 10
-clue D is not on l
-clue D is line row h
-clue E is not in B
-clue E is col 2
-clue F dir G -1 1
-clue F is col 6
-clue G is in A
-clue G is not front door
-clue * count 0 on p
-extra B is line col x
-extra C is in E
-extra D is beside l
-extra E is in D|F
-extra F is in C|D
-extra G is sees h
-solution A=1:3:7 B=1:7:3 C=1:8:8 D=1:5:1 E=1:1:2 F=1:2:6 G=1:4:4 V=1:6:5
+open Ship 1 4 W window
+open Ship 1 6 N window
+open Ship 4 4 W window
+person A Adam m scarf
+person B Ben m hat
+person C Cora f scarf
+person D Dan m
+person E Eli m glasses
+person F Finn m hat
+person G Gina f
+silent V Vicky f
+clue A is beside i
+clue B alonewith F
+clue B is line col k
+clue B is not front window
+clue C is corner
+clue D is row 4
+clue E is in C|D
+clue E others m 0
+clue F dist E 7
+clue G is not sees l
+clue G is in D|E
+extra C is front window
+extra D is sees l
+extra D is in C|F
+extra E is border
+extra F is in A|B
+extra F is line col i
+extra G is not sees k
+solution A=1:7:6 B=1:5:7 C=1:8:1 D=1:4:4 E=1:2:8 F=1:6:5 G=1:3:3 V=1:1:2
 ''',
   '''
 case cat-expert-067
@@ -42779,150 +42770,148 @@ case cat-expert-075
 title The Unlucky Toy Bird in the Path
 setting park
 area A Path
-area B Cafe
-area C Rose Garden
-area D Pond
+area B Pond
+area C Lawn
+area D Rose Garden
 area E Playground
-area F Lawn
+area F Cafe
 area G Stream
-closed D G
+closed B G
 kind l sit long bench
-kind t block table
-kind c sit chair
-kind y block rose bush
-kind d sit raft
-kind b sit boat
+kind 2 block waterfall
 kind x sit rock
-kind s sit slide
-kind n sit bench
-kind a sit fence
+kind m block flower bed
 kind e sit tree
-kind u block bush
+kind y block rose bush
+kind s sit slide
+kind o block long table
+kind c sit chair
 kind 0 sit plank bridge
-climb t
+climb o
 grid Park 9 9
-D.. D.. Dx. B.. B.. F.. F.. Fu. F..
-D.. D.. D.. B.. B.. F.. F.. F.. F..
-D.. D.. Dd2 Bc. Bt. Fa5 Fa5 Fa5 F..
-D.. D.. Dd2 B.. B.. F.. F.. F.. Fe.
-Db3 Db3 D.. B.. B.. Fe. F.. Fu. F..
-Al1 Al1 Al1 A.. A.. A.. A.. A.. A..
-G.. G.. G.. G.. G0. G.. G0. G.. G..
-Es4 E.. E.. E.. E.. C.. Cy. C.. C..
-Es4 E.. E.. E.. En. C.. Cy. C.. C..
-open Park 5 4 S door
-open Park 2 4 W window
-open Park 2 5 E window
-open Park 5 4 W window
-person A Adam m
-person B Bea f hat
-person C Cora f
-person D Dana f
-person E Eli m
-person F Finn m hat,scarf
-person G Gus m
-person H Hana f hat
-silent V Vera f
-clue A is beside u
-clue B dir C 1 0
-clue B is border
-clue C is front window
-clue D dir G -1 -1
-clue D is on l
-clue E diag F
-clue E is line col c
-clue F is in C|G
-clue G is not sees a
-clue H is corner
-extra A is line col y
-extra B is not sees l
-extra C is not sees b
-extra C is not sees t
-extra D is line col b
-extra E is in A|B
-extra F is not border
-extra F is in B|C
-extra G is line col t
-extra G is not sees n
-extra H is line col e
-solution A=1:1:7 B=1:5:1 C=1:2:6 D=1:6:2 E=1:4:4 F=1:8:8 G=1:7:5 H=1:9:9 V=1:3:3
+B.. B.. B.. Bx. B.. E.. E.. E.. E..
+B.. B.. Bx. B.. B2. Es3 Es3 E.. E..
+G.. G.. G.. G.. G.. G0. G.. G0. G..
+A.. A.. A.. A.. A.. Al1 Al1 Al1 A..
+C.. C.. C.. C.. F.. F.. D.. D.. Dy.
+C.. C.. C.. C.. Fc. F.. D.. D.. D..
+Ce. C.. Cm2 C.. Fo4 Fo4 D.. D.. Dy.
+C.. Cm2 Cm2 C.. F.. F.. D.. D.. D..
+C.. C.. C.. C.. F.. F.. D.. D.. D..
+open Park 5 5 N door
+open Park 6 5 W window
+open Park 7 5 W window
+open Park 8 6 E window
+person A Anna f
+person B Ben m
+person C Carl m glasses
+person D Dan m
+person E Eva f glasses,scarf
+person F Faye f glasses,scarf
+person G Gina f scarf
+person H Hugo m hat
+silent V Val m
+clue A dist F 4
+clue A only beside m
+clue B is col 8
+clue C is not border
+clue D is in D|F
+clue D is not in F
+clue E is sees m
+clue F dir B 0 -1
+clue G with E
+clue G is row 6
+clue H is line row 2
+clue H is not on s
+clue * more G B
+clue * count 1 on o
+extra A is not sees e
+extra B is not sees s
+extra B is not sees y
+extra C is in A|C
+extra C is in A|D
+extra D is line row m
+extra E is row 5
+extra F is line col 2
+extra F is beside c
+extra G is in B|C
+extra H is not sees 2
+solution A=1:9:3 B=1:3:8 C=1:4:4 D=1:8:7 E=1:5:2 F=1:7:5 G=1:6:1 H=1:2:9 V=1:1:6
 ''',
   '''
 case cat-expert-076
 title The Special Collar Bell in the Shop
 setting city
 area A Street
-area B Park
+area B Cafe
 area C Bank
-area D Square
-area E Shop
-area F Cafe
-kind u sit bus
-kind m block lamp
-kind e sit tree
+area D Shop
+area E Park
+area F Square
+kind a sit car
 kind i block bin
-kind y block bank teller counter
-kind t block table
+kind o block long table
 kind c sit chair
+kind t block table
+kind y block bank teller counter
 kind d block clothes rack
-kind k block counter
-climb y t k
+kind r block floor lamp
+kind e sit tree
+kind w block flower bed
+climb o t y
 grid City 9 9
-B.. B.. B.. F.. F.. F.. C.. Cy2 Cy2
-B.. B.. B.. F.. Fk4 F.. C.. Cc. Ct.
-B.. Be. B.. F.. Fk4 F.. C.. C.. C..
-B.. B.. Bi. F.. Ft. Fc. C.. C.. C..
-Be. Bi. B.. Fc. Ft. F.. C.. C.. C..
-A.. A.. A.. A.. A.. A.. A.. A.. A..
-A.. A.. Am. A.. Au1 Au1 Au1 A.. A..
-D.. D.. D.. D.. Dm. Ed3 E.. E.. E..
-D.. D.. D.. Dm. D.. Ed3 E.. E.. E..
+E.. E.. Ew5 Dd4 Dd4 D.. Bo2 Bc. B..
+E.. Ew5 Ew5 Dr. D.. Dr. Bo2 B.. B..
+E.. E.. E.. D.. D.. D.. Bc. B.. B..
+E.. Ee. E.. D.. D.. D.. Bt. B.. B..
+E.. E.. E.. D.. D.. D.. B.. B.. B..
+A.. A.. A.. Ai. Aa1 A.. A.. A.. Ai.
+A.. A.. A.. A.. Aa1 A.. A.. A.. A..
+F.. Fi. F.. F.. F.. C.. C.. C.. Cy3
+Fi. F.. F.. F.. F.. C.. C.. C.. Cy3
 open City 5 6 S door
-open City 5 7 S door
-open City 8 8 N door
-open City 1 9 N window
-open City 2 9 E window
-open City 5 9 E window
-open City 8 6 W window
+open City 5 8 S door
+open City 8 6 N door
+open City 1 7 N window
+open City 1 8 N window
+open City 3 9 E window
+open City 8 8 N window
 open City 9 6 S window
-open City 9 7 S window
+open City 9 9 E window
+open City 1 4 N window
 open City 1 4 W window
-open City 2 4 W window
-open City 5 4 S window
-person A Anna f scarf
-person B Ben m hat
-person C Carl m
-person D Dan m hat
-person E Eva f hat,glasses
-person F Finn m
-person G Gina f hat
-person H Hugo m hat,scarf
-silent V Vera f
-clue A dir D -1 0
-clue B is line col i
-clue B is beside m
-clue C offset G 1 3
-clue C others glasses 1
-clue D is not sees m
-clue E is col 1
-clue F offset D -2 1
-clue G others m 1
-clue H is line row y
-clue * count 1 on e
-extra A is in B
-extra A is not sees k
-extra B is line col m
-extra C is not sees e
-extra D is line row t
-extra D is in C|E
-extra E is in A|C
-extra F is not sees u
-extra F is line row k
-extra G is in B|F
-extra G is beside c
-extra H is not sees c
-extra H is in C|F
-solution A=1:3:2 B=1:9:3 C=1:6:9 D=1:4:7 E=1:7:1 F=1:2:8 G=1:5:6 H=1:1:5 V=1:8:4
+open City 1 6 N window
+person A Adam m glasses,scarf
+person B Bea f
+person C Cora f
+person D Dana f
+person E Eva f
+person F Finn m hat
+person G Gus m
+person H Hana f
+silent V Vicky f
+clue A is beside o
+clue B others m 1
+clue C is line row d
+clue C is col 1
+clue D notwith F
+clue E offset A * -3
+clue F is beside a
+clue F is not sees i
+clue G dir B 1 1
+clue G is line row e
+clue H alonewith E
+clue H is border
+extra A is line row o
+extra B is beside e
+extra B is line col w
+extra D is not sees d
+extra D is not sees y
+extra E is in A|F
+extra E is line col a
+extra G is in E|F
+extra H is in F
+solution A=1:2:8 B=1:3:2 C=1:1:1 D=1:5:9 E=1:8:5 F=1:7:6 G=1:4:3 H=1:9:4 V=1:6:7
 ''',
   '''
 case cat-expert-077
@@ -43008,77 +42997,83 @@ case cat-expert-078
 title The Magic Cat Treat Bag in the Bow
 setting ship
 area A Deck
-area B Bridge
-area C Bow
-area D Galley
+area B Hold
+area C Bridge
+area D Bow
 area E Cabin
-area F Hold
-kind n sit long bench
+area F Galley
 kind h sit corner bench
+kind p sit rope coil
+kind a block anchor winch
+kind k block crate
+kind j sit cargo pallet
 kind x block ship wheel
-kind l sit barrel
-kind e block corner counter
-kind b sit bed
-kind t block table
 kind c sit chair
-kind m block cargo net
-climb e t
+kind n sit long bench
+kind b sit bed
+kind i block kitchen worktop
+kind l sit barrel
+climb k i
 grid Ship 9 9
-D.. D.. D.. D.. De4 B.. B.. Bx. B..
-D.. D.. D.. De4 De4 B.. Bx. B.. B..
-A.. An1 An1 An1 Ah2 Ah2 A.. A.. A..
-A.. A.. A.. A.. Ah2 A.. A.. A.. A..
-C.. C.. C.. E.. E.. E.. F.. Fm6 F..
-C.. C.. Cl. Eb5 E.. E.. F.. Fm6 F..
-C.. Ch3 Ch3 Eb5 E.. E.. F.. Fm6 F..
-C.. C.. Ch3 Ec. E.. E.. F.. F.. F..
-C.. C.. C.. Et. E.. E.. F.. Fl. F..
-open Ship 2 1 S door
-open Ship 2 9 S door
-open Ship 5 6 N door
-open Ship 5 9 N door
-open Ship 1 8 N window
+D.. D.. D.. B.. Bk. B.. Fi5 F.. F..
+D.. Dn3 D.. Bj2 Bk. B.. Fi5 Fl. Fl.
+D.. Dn3 Dp. Bj2 B.. B.. F.. F.. F..
+D.. Dn3 D.. B.. B.. B.. F.. F.. F..
+D.. D.. D.. B.. B.. B.. F.. F.. F..
+A.. Ap. A.. A.. Aa. A.. Ah1 Ah1 A..
+A.. A.. A.. A.. A.. A.. Ah1 A.. A..
+C.. Cc. C.. Cc. C.. E.. E.. E.. Eb4
+C.. C.. C.. Cx. C.. E.. E.. Ec. Eb4
+open Ship 5 4 S door
+open Ship 5 9 S door
+open Ship 8 3 N door
+open Ship 8 8 N door
+open Ship 1 4 W window
+open Ship 2 4 W window
+open Ship 4 4 W window
+open Ship 8 4 N window
+open Ship 8 5 N window
+open Ship 9 1 W window
+open Ship 8 9 N window
+open Ship 9 6 S window
+open Ship 9 8 S window
 open Ship 1 9 E window
-open Ship 2 6 S window
-open Ship 1 3 N window
-open Ship 1 5 N window
-open Ship 2 2 S window
-open Ship 5 4 W window
-open Ship 8 4 W window
-open Ship 9 4 W window
-open Ship 5 7 N window
-open Ship 5 9 E window
-open Ship 9 7 S window
-person A Adam m hat,glasses,scarf
-person B Bea f
-person C Cora f glasses
-person D Dan m glasses
-person E Eli m hat,scarf
-person F Finn m glasses,scarf
-person G Gus m hat
-person H Hugo m
+open Ship 2 9 E window
+open Ship 3 9 E window
+person A Adam m
+person B Ben m hat,glasses,scarf
+person C Carl m hat,glasses,scarf
+person D Dan m
+person E Eva f glasses,scarf
+person F Faye f scarf
+person G Gina f
+person H Hana f glasses
 silent V Val m
-clue A dir B -1 0
-clue B is line col n
-clue B others hat 1
-clue C is beside e x2
-clue D is front window
-clue D dir A 1 1
-clue D is areacorner
-clue E offset F 2 1
-clue F is not sees h
-clue G is in F
-clue G is line row l
-clue H is in A|E
-clue * group hat border
-extra A is line row n
-extra B is in A|B
-extra E is row 9
-extra E is in D|F
-extra F is in B|F
-extra G is beside m
-extra H is sees c
-solution A=1:3:1 B=1:4:2 C=1:1:4 D=1:5:3 E=1:9:8 F=1:7:7 G=1:6:9 H=1:8:6 V=1:2:5
+clue A offset C 1 *
+clue A only beside k
+clue A is not on j
+clue B is front door
+clue C alone
+clue C is areacorner
+clue D is in B
+clue D is line row p
+clue E offset G * 2
+clue E is line col i
+clue E others f 1
+clue F is beside c
+clue F is row 8
+clue G is in C|D
+clue G others f 0
+clue H is not front door
+extra B is line row h
+extra B is not sees j
+extra C is not sees p
+extra D is not sees k
+extra F is not border
+extra G is line col a
+extra H is in D|F
+extra H is sees b
+solution A=1:2:6 B=1:7:3 C=1:1:1 D=1:3:4 E=1:5:7 F=1:8:8 G=1:9:5 H=1:4:9 V=1:6:2
 ''',
   '''
 case cat-expert-079
@@ -43693,146 +43688,144 @@ case cat-expert-087
 title The Magic Feather Toy in the Cafe
 setting park
 area A Path
-area B Playground
+area B Pond
 area C Lawn
-area D Rose Garden
-area E Cafe
-area F Pond
+area D Playground
+area E Rose Garden
+area F Cafe
 area G Stream
-closed F G
-kind u block bush
-kind s sit slide
-kind n sit bench
-kind l sit long bench
-kind y block rose bush
-kind h block hedge
-kind t block table
-kind c sit chair
+closed B G
+kind 1 sit park bench
 kind d sit raft
+kind v block duck
+kind p sit picnic blanket
+kind n sit bench
+kind s sit slide
+kind y block rose bush
+kind j sit corner bench
+kind k block counter
 kind 0 sit plank bridge
-climb t
+climb k
 grid Park 9 9
-D.. D.. D.. D.. A.. G.. F.. F.. Fd4
-D.. Dh3 Dy. D.. A.. G.. F.. F.. Fd4
-D.. Dh3 D.. D.. A.. G.. F.. Fd5 F..
-E.. E.. Et. E.. A.. G.. F.. Fd5 F..
-E.. E.. Ec. E.. A.. G.. F.. F.. F..
-C.. Cn. C.. C.. A.. G0. B.. B.. Bs1
-C.. C.. C.. C.. Au. G.. B.. Bn. Bs1
-Cl2 Cl2 Cl2 C.. A.. G0. B.. B.. B..
-Cn. C.. C.. C.. Au. G.. B.. B.. B..
-open Park 4 4 E door
-open Park 4 1 W window
-open Park 4 4 N window
-open Park 5 1 W window
+E.. E.. Ey. G.. A.. D.. D.. Ds4 Ds4
+E.. Ej5 Ej5 G0. A.. D.. D.. Dn. D..
+E.. E.. Ej5 G.. A.. D.. D.. D.. D..
+E.. E.. E.. G.. A.. F.. F.. Fk6 Fk6
+E.. E.. E.. G0. A11 F.. F.. F.. F..
+B.. B.. B.. G.. A11 C.. C.. C.. C..
+B.. B.. B.. G.. A11 Cn. Cp3 C.. C..
+B.. B.. Bd2 G.. A.. Cn. Cp3 C.. C..
+Bv. B.. Bd2 G.. A.. C.. C.. C.. C..
+open Park 4 6 W door
+open Park 4 8 N window
+open Park 5 6 W window
+open Park 5 9 E window
 person A Anna f
-person B Bea f hat,scarf
-person C Carl m glasses,scarf
-person D Dana f glasses
-person E Eli m glasses
-person F Faye f
-person G Gina f glasses
-person H Hugo m
-silent V Val m
-clue A dir E 0 1
-clue A is line row l
-clue B is in A|C
-clue B is line row t
-clue C is line row u
-clue D dir F -1 0
-clue D is line col d
-clue E is not beside n
-clue F is col 3
-clue G only beside h
-clue H dir A -1 0
-clue * group m not border
-extra A is not sees s
-extra C only beside n
-extra C is in B|G
-extra D is border
-extra E is line col l
-extra E is not sees t
-extra F is beside l
-extra G is col 1
-extra H only on d
-solution A=1:8:6 B=1:4:5 C=1:7:7 D=1:6:9 E=1:5:2 F=1:9:3 G=1:2:1 H=1:3:8 V=1:1:4
+person B Ben m hat
+person C Carl m scarf
+person D Dan m glasses
+person E Eva f hat
+person F Finn m scarf
+person G Gus m hat
+person H Hana f glasses
+silent V Vince m
+clue A dir H 1 1
+clue B is not beside n
+clue B is in B|C
+clue C dist A 4
+clue C is row 7
+clue D is in B
+clue E is sees s
+clue E is areacorner
+clue F is line row 1
+clue G only beside j
+clue H is line row 0
+clue * count 1 on n
+extra A is not sees n
+extra A is not sees 0
+extra B is not sees v
+extra C is beside p
+extra F is in F|G
+extra F is not sees k
+extra G is col 2
+extra H is in A
+solution A=1:9:8 B=1:6:7 C=1:7:6 D=1:8:3 E=1:3:9 F=1:5:4 G=1:1:2 H=1:2:5 V=1:4:1
 ''',
   '''
 case cat-expert-088
 title The Vanishing Cat Treat Bag in the Cafe
 setting city
 area A Street
-area B Park
-area C Shop
-area D Bank
-area E Square
+area B Square
+area C Bank
+area D Shop
+area E Park
 area F Cafe
-kind a sit car
-kind i block bin
+kind m block lamp
 kind h block hedge
-kind e sit tree
-kind d block clothes rack
-kind r block floor lamp
-kind t block table
+kind a sit car
+kind l sit long bench
 kind y block bank teller counter
-kind c sit chair
+kind d block clothes rack
+kind t block table
 kind w block flower bed
 kind n sit bench
 kind k block counter
-kind v block reading lamp
-climb t y k
+kind c sit chair
+climb y t k
 grid City 9 9
-B.. B.. B.. F.. F.. F.. Ct. C.. C..
-B.. B.. Be. F.. F.. Fv. C.. C.. Cd3
-B.. B.. B.. F.. Fv. Fk6 C.. C.. Cd3
-B.. Bh2 Bh2 F.. F.. Fk6 C.. C.. Cr.
-A.. A.. A.. A.. A.. A.. A.. Aa1 A..
-A.. A.. A.. Ai. A.. A.. Ai. Aa1 A..
-E.. E.. E.. En. E.. D.. D.. Dy4 Dy4
-E.. E.. Ew5 E.. E.. D.. Dc. D.. D..
-E.. E.. Ew5 Ew5 E.. D.. Dt. D.. D..
+B.. B.. B.. Cy5 Cy5 C.. F.. F.. F..
+B.. B.. B.. C.. C.. Cy4 Fk8 F.. F..
+B.. B.. B.. C.. C.. Cy4 Fk8 Fc. F..
+Bl3 Bl3 Bl3 C.. C.. C.. F.. F.. F..
+Aa2 Aa2 A.. A.. Ah1 Ah1 A.. Am. A..
+A.. A.. A.. Am. A.. A.. A.. A.. A..
+E.. Ew7 Ew7 E.. E.. D.. D.. Dd6 D..
+E.. E.. Ew7 E.. E.. D.. D.. Dd6 Dt.
+E.. En. E.. E.. E.. D.. D.. D.. D..
 open City 4 4 S door
 open City 4 7 S door
-open City 7 6 N door
-open City 1 8 N window
-open City 1 9 N window
-open City 2 9 E window
-open City 7 9 N window
-open City 8 9 E window
-open City 9 9 S window
-open City 1 4 N window
+open City 7 9 N door
+open City 1 5 N window
 open City 2 4 W window
 open City 4 6 S window
-person A Anna f scarf
-person B Ben m scarf
-person C Carl m glasses
-person D Dan m
-person E Eva f scarf
+open City 7 6 N window
+open City 7 8 N window
+open City 9 6 S window
+open City 1 9 N window
+open City 3 9 E window
+open City 4 9 S window
+person A Adam m hat
+person B Ben m
+person C Cora f scarf
+person D Dan m hat
+person E Eva f hat
 person F Faye f hat
-person G Gina f hat,glasses
-person H Hugo m scarf
-silent V Vlad m
-clue A is line row t
-clue B is on t
-clue C is in B|E
-clue C is line row w
-clue D is col 9
-clue D is not front window
-clue E is not beside v
-clue E others f 1
-clue F dist A 5
-clue F is sees k
-clue G is beside w
-clue H is row 2
-extra A is not sees i
-extra A is not sees w
-extra C is line col v
-extra E is not sees v
-extra F is line row h
-extra G only beside n
-extra H is in B|C
-extra H is line row e
-solution A=1:1:2 B=1:9:7 C=1:8:5 D=1:5:9 E=1:3:1 F=1:4:4 G=1:7:3 H=1:2:8 V=1:6:6
+person G Gina f hat
+person H Hana f hat,scarf
+silent V Vanda f
+clue A dist F 2
+clue A offset C * 3
+clue B is line row t
+clue C is not sees a
+clue D is beside l
+clue E is beside k
+clue E is areacorner
+clue F dir B -1 -1
+clue G alonewith F
+clue G is not beside m
+clue H is not sees c
+clue H is line row y
+clue * more A B
+extra A is line col y
+extra B is in D|F
+extra C is beside w
+extra C is line row d
+extra D is line col w
+extra F is sees h
+extra G is not sees k
+extra H is not border
+solution A=1:4:4 B=1:8:6 C=1:7:1 D=1:3:2 E=1:1:7 F=1:5:3 G=1:6:9 H=1:2:5 V=1:9:8
 ''',
   '''
 case cat-expert-089
@@ -43912,82 +43905,84 @@ solution A=1:7:6 B=1:3:9 C=1:5:7 D=1:2:5 E=1:8:1 F=1:6:4 G=1:9:3 H=1:4:8 V=1:1:2
 ''',
   '''
 case cat-expert-090
-title The Wonderful Sock in the Galley
+title The Wonderful Sock in the Deck
 setting ship
 area A Deck
 area B Hold
-area C Cabin
-area D Bridge
-area E Galley
-area F Bow
-kind p sit rope coil
+area C Bridge
+area D Bow
+area E Cabin
+area F Galley
 kind n sit long bench
-kind l sit barrel
+kind k block crate
 kind m block cargo net
-kind b sit bed
 kind x block ship wheel
 kind c sit chair
+kind l sit barrel
+kind p sit rope coil
+kind b sit bed
+kind o block reading lamp
 kind e block corner counter
-climb e
+climb k e
 grid Ship 9 9
-E.. E.. E.. E.. Ee4 C.. C.. C.. Cb3
-E.. E.. E.. Ee4 Ee4 C.. C.. C.. Cb3
-A.. A.. A.. A.. A.. A.. A.. Ap. A..
-A.. A.. Ap. A.. An1 An1 An1 A.. A..
-F.. F.. Fl. D.. D.. D.. B.. B.. Bl.
-F.. F.. F.. Dx. D.. D.. B.. B.. Bl.
-F.. Fn5 F.. Dx. D.. D.. B.. B.. B..
-F.. Fn5 F.. Dc. D.. D.. Bm2 Bm2 Bm2
-F.. Fn5 F.. D.. D.. D.. B.. B.. B..
-open Ship 2 2 S door
-open Ship 2 7 S door
-open Ship 5 4 N door
-open Ship 5 8 N door
-open Ship 5 9 N window
-open Ship 7 9 E window
-open Ship 9 9 E window
-open Ship 1 7 N window
+Dp. D.. D.. F.. F.. F.. Bm2 Bm2 Bm2
+D.. Dl. D.. F.. Fe4 F.. B.. B.. B..
+D.. D.. D.. F.. Fe4 Fe4 B.. Bk. B..
+Dl. D.. D.. Fl. F.. F.. B.. B.. B..
+A.. A.. A.. Ak. A.. A.. Ak. A.. A..
+A.. A.. A.. A.. An1 An1 An1 A.. A..
+E.. E.. E.. E.. E.. C.. C.. C.. C..
+Eb3 E.. E.. E.. E.. C.. Cx. C.. C..
+Eb3 E.. E.. Eo. E.. Cc. C.. C.. C..
+open Ship 4 5 S door
+open Ship 4 8 S door
+open Ship 7 2 N door
+open Ship 7 8 N door
+open Ship 1 9 N window
 open Ship 1 9 E window
-open Ship 2 6 S window
-open Ship 5 5 N window
-open Ship 8 4 W window
-open Ship 9 4 S window
-open Ship 1 2 N window
-open Ship 1 5 N window
-open Ship 2 5 S window
-person A Adam m scarf
-person B Ben m
-person C Cora f hat
-person D Dana f hat
-person E Eli m hat,glasses,scarf
-person F Finn m hat,scarf
-person G Gus m hat
-person H Hana f hat,glasses
-silent V Vicky f
-clue A is not sees n
-clue B dist D 5
-clue C is line row c
-clue D is in A|B
-clue E offset D * -2
-clue E only on l
-clue F dir D 0 -1
-clue G is col 8
-clue G is beside n
-clue H others f 1
-clue H is line col n
-clue * more A D
-extra A only beside m
-extra B is not sees m
-extra B is not sees e
-extra C is sees n
-extra C is in B|F
-extra D is in A|E
-extra D is sees p
-extra E is row 5
-extra F is sees c
-extra F is line row n
-extra H is in F
-solution A=1:7:7 B=1:2:9 C=1:8:1 D=1:3:5 E=1:5:3 F=1:9:4 G=1:4:8 H=1:6:2 V=1:1:6
+open Ship 2 9 E window
+open Ship 7 9 N window
+open Ship 9 6 S window
+open Ship 9 9 S window
+open Ship 7 3 N window
+open Ship 8 1 W window
+open Ship 9 1 W window
+open Ship 1 4 W window
+open Ship 3 4 W window
+open Ship 4 6 S window
+person A Anna f
+person B Bea f hat,scarf
+person C Cora f hat,scarf
+person D Dan m glasses
+person E Eli m
+person F Faye f
+person G Gina f scarf
+person H Hugo m hat
+silent V Victor m
+clue A dist B 8
+clue A is beside x
+clue B is not in D
+clue C others hat 1
+clue C is line row p
+clue D is sees n
+clue D notwith B
+clue E diag G
+clue F is row 5
+clue F is border
+clue G offset D * -2
+clue G with E
+clue G is row 7
+clue H is in A|B
+clue H is line row k
+extra A only beside c
+extra B is not sees n
+extra B is line col e
+extra C is not sees l
+extra D is in A|C
+extra E is sees b
+extra E is not sees o
+extra H is sees m
+solution A=1:9:7 B=1:2:6 C=1:1:5 D=1:6:4 E=1:8:3 F=1:5:1 G=1:7:2 H=1:3:9 V=1:4:8
 ''',
   '''
 case cat-expert-091
@@ -44599,146 +44594,150 @@ solution A=1:2:4 B=1:3:1 C=1:8:7 D=1:7:3 E=1:5:8 F=1:9:5 G=1:4:2 H=1:1:9 V=1:6:6
 ''',
   '''
 case cat-expert-099
-title The Shiny Sardine Tin in the Cafe
+title The Treasured Sardine Tin in the Lawn
 setting park
 area A Path
-area B Lawn
-area C Rose Garden
-area D Playground
-area E Cafe
+area B Playground
+area C Lawn
+area D Cafe
+area E Rose Garden
 area F Pond
 area G Stream
 closed F G
 kind n sit bench
-kind m block flower bed
-kind y block rose bush
-kind f block fountain
 kind g sit seesaw
-kind h block hedge
-kind o block long table
-kind c sit chair
+kind m block flower bed
+kind e sit tree
+kind z block corner cafe counter
+kind y block rose bush
+kind 3 block bamboo
+kind v block duck
 kind d sit raft
 kind 0 sit plank bridge
-climb o
+climb z
 grid Park 9 9
-Cf. C.. G0. An. B.. B.. B.. B.. B..
-C.. Cy. G.. A.. B.. B.. B.. B.. B..
-C.. C.. G.. A.. Bn. Bm1 B.. B.. B..
-C.. C.. G.. A.. Bm1 Bm1 B.. B.. Bn.
-Cy. C.. G0. A.. E.. Eo4 Eo4 E.. E..
-Fd5 F.. G.. A.. E.. Ec. E.. E.. E..
-Fd5 F.. G.. A.. Dh3 D.. Dn. D.. D..
-F.. F.. G.. A.. Dh3 D.. D.. D.. D..
-F.. F.. G.. An. D.. Dg2 Dg2 D.. D..
-open Park 6 5 W door
-open Park 5 5 N window
-open Park 5 7 N window
-open Park 6 8 S window
-person A Adam m glasses
-person B Ben m scarf
-person C Carl m scarf
+Fd5 F.. G.. A.. E.. E.. E.. Ey. E..
+Fd5 F.. G.. An. E.. E.. Ey. E.. E..
+Fv. F.. G.. A.. E.. E.. E34 E34 E..
+F.. F.. G.. A.. D.. D.. Dz3 D.. D..
+F.. F.. G.. A.. D.. D.. Dz3 Dz3 D..
+B.. B.. G0. A.. C.. Cm2 Cm2 C.. C..
+B.. B.. G.. A.. Ce. C.. Cm2 C.. C..
+Bg1 Bg1 G0. A.. C.. C.. C.. C.. C..
+B.. B.. G.. An. C.. C.. C.. C.. C..
+open Park 4 5 W door
+open Park 4 6 N window
+open Park 4 9 N window
+open Park 4 9 E window
+person A Anna f glasses
+person B Bea f glasses
+person C Carl m hat,glasses,scarf
 person D Dana f hat
-person E Eli m hat,scarf
-person F Finn m hat
-person G Gina f hat,glasses
-person H Hugo m
-silent V Vince m
-clue A diag C
-clue A is front door
-clue B is row 3
-clue C offset D * -3
-clue D alonewith B
-clue E is not sees h
-clue F only on g
-clue F is line col c
-clue G others m 2
-clue H is in G
-clue * group scarf not border
-extra B is beside m
-extra C is not sees m
-extra C is not sees o
-extra D is in B|G
-extra D is in B|C
-extra E is front window
-extra G is line col n
-extra G is in C|D
-solution A=1:6:4 B=1:3:7 C=1:4:2 D=1:1:5 E=1:7:8 F=1:9:6 G=1:8:9 H=1:5:3 V=1:2:1
+person E Eli m
+person F Faye f
+person G Gus m
+person H Hugo m hat,glasses
+silent V Vera f
+clue A dir B 0 -1
+clue A only on z
+clue B is not beside m
+clue C is row 1
+clue D is in E
+clue E is sees 3
+clue E is line row 3
+clue F offset A 3 *
+clue G others hat 1
+clue G is line row n
+clue H offset D * -3
+clue H is areacorner
+extra A is col 7
+extra B is in C|F
+extra B is in C|G
+extra C is in A|E
+extra D is line col e
+extra D is line row d
+extra E is beside 3
+extra F is in D|G
+extra F is in E|G
+extra G is not sees 3
+extra H is not sees m
+solution A=1:5:7 B=1:7:9 C=1:1:4 D=1:2:5 E=1:3:6 F=1:8:3 G=1:9:1 H=1:6:2 V=1:4:8
 ''',
   '''
 case cat-expert-100
 title The Lucky Sock in the Square
 setting city
 area A Street
-area B Cafe
-area C Bank
-area D Square
-area E Park
-area F Shop
-kind m block lamp
-kind f sit fence
+area B Park
+area C Shop
+area D Bank
+area E Square
+area F Cafe
+kind u sit bus
 kind i block bin
-kind k block counter
-kind t block table
-kind c sit chair
-kind y block bank teller counter
-kind n sit bench
-kind w block flower bed
+kind e sit tree
+kind p sit picnic blanket
 kind d block clothes rack
-kind s block shelf
-climb k t y s
+kind t block table
+kind y block bank teller counter
+kind r block floor lamp
+kind w block flower bed
+kind k block counter
+kind c sit chair
+climb t y k
 grid City 9 9
-E.. E.. E.. E.. E.. Cy4 Cy4 C.. C..
-E.. E.. E.. E.. Ew5 C.. C.. C.. C..
-Ei. E.. E.. Ew5 Ew5 C.. Cy3 Cy3 C..
-A.. A.. A.. A.. A.. A.. Af1 Af1 Af1
-Am. A.. Ai. A.. Am. A.. A.. A.. A..
-D.. Dn. D.. F.. F.. Fs. B.. B.. B..
-D.. D.. D.. F.. F.. F.. B.. B.. B..
-D.. D.. D.. F.. F.. Fd6 B.. Bc. Bk2
-Dn. D.. D.. F.. F.. Fd6 B.. Bt. Bk2
-open City 3 6 S door
-open City 6 4 N door
-open City 6 9 N door
-open City 6 8 N window
-open City 6 9 E window
-open City 7 9 E window
-open City 1 6 N window
-open City 1 9 E window
-open City 3 9 E window
-open City 6 6 N window
-open City 9 4 S window
-open City 9 6 S window
-person A Anna f
-person B Bea f scarf
-person C Carl m scarf
-person D Dana f
-person E Eva f hat,scarf
-person F Finn m
-person G Gus m hat,scarf
-person H Hana f
-silent V Vanda f
-clue A is in A|B
-clue A is areacorner
-clue B offset E * 2
-clue B others any 2
-clue C is beside d
-clue C is line row c
-clue D is line col d
-clue E is not in F
-clue F is not sees m
-clue F is col 2
-clue G is sees k
-clue H is sees n
-clue * count 0 on y
-extra A is not sees k
-extra B is not sees t
-extra D is line row i
-extra E is in A|C
-extra E is not sees i
-extra F is in A|D
-extra G is line row d
-extra H is row 6
-solution A=1:4:1 B=1:1:9 C=1:8:5 D=1:3:6 E=1:2:7 F=1:7:2 G=1:9:8 H=1:6:3 V=1:5:4
+B.. B.. B.. F.. F.. Fk6 C.. C.. C..
+Bp2 Bp2 B.. F.. F.. Fk6 C.. Ct. C..
+B.. Be. Be. F.. F.. Fc. C.. C.. Cd3
+B.. B.. B.. F.. F.. F.. Ct. C.. Cd3
+A.. A.. Ai. A.. A.. A.. A.. A.. A..
+Au1 Au1 Au1 A.. A.. A.. A.. A.. A..
+E.. E.. E.. E.. E.. Dy4 Dy4 D.. D..
+E.. E.. E.. Ew5 Ew5 D.. D.. D.. D..
+E.. E.. E.. E.. Ew5 D.. D.. D.. Dr.
+open City 4 4 S door
+open City 4 8 S door
+open City 7 8 N door
+open City 1 9 N window
+open City 2 9 E window
+open City 4 9 S window
+open City 7 9 N window
+open City 9 6 W window
+open City 9 7 S window
+open City 1 4 W window
+open City 2 4 W window
+open City 4 5 S window
+person A Anna f glasses
+person B Bea f
+person C Cora f
+person D Dana f scarf
+person E Eli m
+person F Faye f
+person G Gus m glasses
+person H Hugo m glasses
+silent V Vlad m
+clue A is corner
+clue A notwith F
+clue B is row 4
+clue C dist A 6
+clue D is in A|E
+clue D is areacorner
+clue E is beside r
+clue F is line row t
+clue G dist C 7
+clue G is front window
+clue H is in E|F
+extra A is line col p
+extra B is line col e
+extra C is not sees t
+extra C is in A|D
+extra D is not sees i
+extra F is row 2
+extra F is in C|E
+extra G is line row w
+extra H is in D|F
+extra H is not sees p
+solution A=1:1:1 B=1:4:3 C=1:6:2 D=1:7:5 E=1:8:9 F=1:2:7 G=1:9:6 H=1:3:4 V=1:5:8
 ''',
   '''
 case cat-expert-101
@@ -44822,79 +44821,79 @@ case cat-expert-102
 title The Mysterious Kitten in the Cabin
 setting ship
 area A Deck
-area B Bridge
-area C Hold
-area D Galley
-area E Bow
+area B Hold
+area C Galley
+area D Bow
+area E Bridge
 area F Cabin
 kind y sit deckchair
+kind h sit corner bench
 kind k block crate
-kind x block ship wheel
-kind f block ladder
 kind e block corner counter
-kind l sit barrel
 kind n sit long bench
-kind b sit bed
+kind x block ship wheel
 kind c sit chair
+kind b sit bed
 climb k e
 grid Ship 9 9
-E.. E.. E.. E.. E.. B.. B.. B.. B..
-En3 En3 En3 E.. E.. B.. Bx. B.. Bx.
-A.. A.. A.. Ak. A.. Ak. A.. A.. A..
-Ay. A.. A.. A.. A.. A.. A.. A.. Ay.
-Fb4 Fb4 F.. Dl. D.. D.. C.. C.. C..
-F.. F.. F.. De2 D.. D.. Cf1 C.. C..
-F.. Fc. F.. De2 De2 D.. Cf1 C.. Ck.
-Fc. F.. F.. D.. D.. D.. Cf1 C.. C..
-F.. F.. F.. D.. Dl. D.. C.. Ck. C..
-open Ship 2 8 S door
-open Ship 5 3 N door
-open Ship 5 5 N door
-open Ship 5 7 N door
-open Ship 1 6 W window
-open Ship 1 9 E window
-open Ship 2 6 W window
-open Ship 5 9 E window
-open Ship 6 9 E window
-open Ship 9 8 S window
-open Ship 5 4 N window
-open Ship 9 5 S window
-open Ship 5 1 W window
-open Ship 5 2 N window
-open Ship 9 1 W window
-person A Anna f
-person B Bea f
-person C Carl m glasses
-person D Dan m glasses,scarf
-person E Eli m hat,scarf
-person F Faye f
-person G Gus m scarf
-person H Hana f
-silent V Vicky f
-clue A is beside f
-clue B offset C * -3
-clue B is row 1
-clue C dist G 5
-clue D is line col f
-clue E dist F 2
-clue F is sees k
-clue F alonewith C
-clue G is front window
-clue H is col 2
-clue H with B
-extra A is line row f
-extra A is beside k
-extra B is beside n
-extra C is not sees k
-extra C is not sees n
-extra D is in C|E
-extra E is sees e
-extra E is line col e
-extra F is in A|D
-extra G is in C
-extra G is line col k
-extra H is in A|E
-solution A=1:7:8 B=1:1:3 C=1:8:6 D=1:9:7 E=1:4:5 F=1:5:4 G=1:6:9 H=1:2:2 V=1:3:1
+D.. D.. Dn3 F.. F.. F.. B.. B.. B..
+D.. D.. Dn3 Fb4 F.. Fb5 B.. B.. B..
+D.. D.. Dn3 Fb4 F.. Fb5 Bk. B.. B..
+D.. D.. D.. F.. F.. F.. B.. Bk. B..
+A.. A.. A.. A.. A.. A.. A.. A.. Ah1
+A.. A.. A.. A.. A.. Ay. A.. Ah1 Ah1
+E.. E.. E.. E.. E.. C.. C.. C.. C..
+E.. E.. Ec. Ex. Ec. C.. C.. Ce2 C..
+E.. E.. E.. E.. E.. C.. C.. Ce2 Ce2
+open Ship 4 5 S door
+open Ship 4 7 S door
+open Ship 7 1 N door
+open Ship 7 7 N door
+open Ship 1 9 N window
+open Ship 2 9 E window
+open Ship 4 9 E window
+open Ship 7 8 N window
+open Ship 8 9 E window
+open Ship 9 9 S window
+open Ship 7 2 N window
+open Ship 8 1 W window
+open Ship 9 4 S window
+open Ship 1 5 N window
+open Ship 1 6 N window
+open Ship 2 4 W window
+person A Adam m
+person B Bea f glasses
+person C Cora f hat,glasses
+person D Dana f scarf
+person E Eva f hat,glasses,scarf
+person F Finn m
+person G Gina f glasses
+person H Hugo m glasses
+silent V Victor m
+clue A is in C|D
+clue A is row 2
+clue B is beside y
+clue C others m 0
+clue D is in C|F
+clue D is not on b
+clue E only beside e
+clue F diag B
+clue F is in A|D
+clue G is in E
+clue H dir G 1 -1
+clue H only beside x
+clue * group hat border
+extra A is not sees b
+extra B is not sees k
+extra C is in B|D
+extra C is sees k
+extra D is in E|F
+extra E is col 7
+extra F is line row n
+extra G is areacorner
+extra G only beside c
+extra H only on c
+solution A=1:2:1 B=1:5:6 C=1:3:9 D=1:4:4 E=1:9:7 F=1:1:2 G=1:7:5 H=1:8:3 V=1:6:8
 ''',
   '''
 case cat-expert-103
@@ -45502,65 +45501,68 @@ title The Peculiar Mouse in the Path
 setting park
 area A Path
 area B Pond
-area C Playground
-area D Rose Garden
-area E Cafe
+area C Rose Garden
+area D Cafe
+area E Playground
 area F Lawn
 area G Stream
 closed B G
-kind u block bush
-kind d sit raft
-kind w sit swing
-kind l sit long bench
-kind y block rose bush
-kind k block counter
-kind e sit tree
 kind n sit bench
-kind a sit fence
+kind v block duck
+kind b sit boat
+kind y block rose bush
+kind h block hedge
+kind k block counter
+kind c sit chair
+kind w sit swing
+kind p sit picnic blanket
+kind u block bush
 kind 0 sit plank bridge
 climb k
 grid Park 9 9
-B.. B.. G.. Au. F.. Fa4 Fa4 Fa4 F..
-B.. B.. G.. A.. F.. F.. F.. F.. F..
-B.. Bd1 G.. A.. F.. F.. F.. F.. F..
-B.. Bd1 G.. A.. F.. Fn. F.. Fe. F..
-B.. B.. G.. A.. E.. E.. Ek3 E.. E..
-D.. D.. G0. A.. E.. E.. Ek3 E.. E..
-D.. Dy. G.. A.. C.. C.. C.. C.. Cw.
-D.. D.. G.. Au. C.. Cl2 Cl2 Cl2 C..
-Dy. D.. G0. A.. C.. C.. C.. C.. C..
-open Park 6 5 W door
-open Park 5 7 N window
-open Park 5 9 N window
-open Park 5 9 E window
-person A Anna f scarf
-person B Ben m glasses
-person C Cora f hat
-person D Dan m hat,glasses
-person E Eva f
+F.. F.. F.. F.. A.. G.. B.. Bb1 Bb1
+F.. Fp5 F.. Fu. A.. G.. B.. Bv. B..
+F.. Fp5 F.. Fu. A.. G.. B.. B.. B..
+F.. F.. Fp4 Fp4 A.. G.. B.. B.. B..
+D.. Dk3 Dk3 Dc. A.. G.. B.. Bv. B..
+D.. D.. D.. D.. A.. G0. E.. E.. Ew.
+Ch2 Ch2 C.. C.. An. G.. E.. E.. E..
+Cy. Ch2 C.. C.. A.. G.. E.. Ew. E..
+C.. C.. C.. C.. An. G0. E.. E.. E..
+open Park 6 4 E door
+open Park 5 2 N window
+open Park 5 3 N window
+open Park 6 3 S window
+person A Adam m hat
+person B Ben m hat
+person C Carl m hat
+person D Dan m scarf
+person E Eli m
 person F Faye f
-person G Gina f
-person H Hana f glasses
-silent V Vera f
-clue A offset C -3 *
-clue B is in G
-clue C is line col l
-clue C others f 1
-clue D is beside a
-clue E offset C * 3
-clue F is line row l
-clue G is line row 0
-clue H is sees k
-clue H is row 3
-extra A is in A
-extra C is not sees n
-extra D is row 1
-extra E is in E|F
-extra E is in B|F
-extra F is beside y
-extra G is in B|E
-extra G is not sees a
-solution A=1:2:4 B=1:9:3 C=1:5:6 D=1:1:5 E=1:4:9 F=1:8:2 G=1:6:8 H=1:3:7 V=1:7:1
+person G Gina f hat,glasses
+person H Hana f scarf
+silent V Viola f
+clue A offset F * 1
+clue A is in E|G
+clue B offset D * -1
+clue B is row 4
+clue C notwith G
+clue D dist C 7
+clue D is in C|G
+clue E is col 5
+clue F is not in C
+clue G is in G
+clue H is in A|D
+clue H is sees p
+clue * count 1 on w
+extra A is in D|E
+extra B is in B|F
+extra C is in E|F
+extra C is in F|G
+extra D is not sees k
+extra E is line row v
+extra F only on b
+solution A=1:6:9 B=1:4:3 C=1:3:1 D=1:7:4 E=1:2:5 F=1:1:8 G=1:9:6 H=1:5:2 V=1:8:7
 ''',
   '''
 case cat-expert-112
@@ -45568,76 +45570,78 @@ title The Peculiar Kitten in the Square
 setting city
 area A Street
 area B Bank
-area C Square
-area D Park
+area C Park
+area D Square
 area E Cafe
 area F Shop
-kind m block lamp
 kind a sit car
-kind i block bin
+kind m block lamp
 kind y block bank teller counter
+kind z block safe
 kind r block floor lamp
 kind h block hedge
-kind n sit bench
-kind t block table
+kind i block bin
+kind j sit corner bench
+kind o block long table
 kind c sit chair
-kind s block shelf
+kind d block clothes rack
 kind q block service counter
-climb y t s q
+climb y z o q
 grid City 9 9
-D.. D.. D.. D.. D.. E.. Et. Ec. E..
-D.. D.. D.. Dh4 Dh4 E.. E.. E.. E..
-A.. A.. A.. A.. A.. Aa1 Aa1 A.. Ai.
-Am. A.. A.. A.. A.. A.. A.. A.. A..
+Dj4 Dj4 D.. D.. D.. Eo5 E.. E.. E..
+D.. Dj4 D.. D.. D.. Eo5 Ec. E.. E..
+A.. A.. A.. A.. Am. Am. A.. A.. A..
+A.. A.. A.. Aa1 Aa1 A.. A.. A.. A..
 C.. C.. C.. F.. F.. F.. B.. Br. B..
-C.. Ch3 C.. F.. F.. F.. B.. B.. B..
-Ch3 Ch3 C.. Fq5 Fq5 F.. By2 B.. B..
-C.. C.. C.. F.. F.. Fs. By2 B.. B..
-Cn. C.. C.. Fs. F.. F.. B.. B.. Br.
+C.. C.. C.. Fd6 Fd6 F.. B.. B.. By2
+C.. Ci. C.. F.. Fq7 F.. B.. B.. By2
+C.. C.. Ch3 F.. Fq7 F.. Bz. B.. B..
+C.. Ch3 Ch3 F.. F.. F.. Br. B.. B..
 open City 2 8 S door
-open City 5 5 N door
-open City 5 7 N door
+open City 5 6 N door
+open City 5 9 N door
+open City 5 7 N window
 open City 6 9 E window
 open City 7 9 E window
-open City 9 9 E window
-open City 1 8 N window
-open City 1 9 E window
+open City 1 6 N window
+open City 1 9 N window
 open City 2 9 S window
-open City 5 6 N window
-open City 6 4 W window
-open City 9 6 S window
-person A Adam m
-person B Ben m hat,glasses
-person C Carl m hat
-person D Dan m
-person E Eli m
-person F Faye f scarf
+open City 5 5 N window
+open City 8 4 W window
+open City 9 4 S window
+person A Anna f
+person B Ben m scarf
+person C Carl m hat,glasses,scarf
+person D Dana f hat
+person E Eli m hat
+person F Finn m
 person G Gina f scarf
-person H Hana f scarf
-silent V Vicky f
-clue A offset B -1 *
-clue A others m 1
-clue B is beside y
-clue C is sees t
-clue C is line row t
-clue D alonewith C
-clue E is line row n
-clue F only beside q
-clue F diag G
-clue G is border
-clue H is col 2
-clue * count 1 on q
-clue * count 0 on c
-extra A is not sees s
-extra B is line row h
-extra D is front door
-extra D is not sees y
-extra E is in C|D
-extra F is sees s
-extra G is in A
-extra H is in A|D
-extra H is in A|C
-solution A=1:5:1 B=1:6:7 C=1:1:6 D=1:2:8 E=1:9:3 F=1:8:5 G=1:4:9 H=1:3:2 V=1:7:4
+person H Hugo m hat
+silent V Vanda f
+clue A dir H -1 -1
+clue A is in C|F
+clue B alonewith C
+clue B is line row a
+clue C is line col i
+clue D is sees d
+clue E offset A * -3
+clue E is not sees j
+clue F is in A|C
+clue G is corner
+clue H is in A|B
+clue H is line row d
+clue H is not sees r
+clue * count 0 on o
+extra A is not border
+extra B is beside a
+extra C is not sees h
+extra C is line col j
+extra D is row 8
+extra E is not sees d
+extra F is in C
+extra F is line col h
+extra G is in D|E
+solution A=1:5:4 B=1:4:6 C=1:3:2 D=1:8:5 E=1:9:1 F=1:7:3 G=1:1:9 H=1:6:7 V=1:2:8
 ''',
   '''
 case cat-expert-113
@@ -45702,61 +45706,59 @@ solution A=1:5:3 B=1:6:5 C=1:2:7 D=1:3:1 E=1:4:4 F=1:7:2 V=1:1:6
 ''',
   '''
 case cat-expert-114
-title The Vanishing Ball of Wool in the Bow
+title The Vanishing Ball of Wool in the Bridge
 setting ship
 rule liar
 area A Deck
 area B Cabin
-area C Bridge
-area D Hold
+area C Hold
+area D Bow
 area E Galley
-area F Bow
-kind a block anchor winch
-kind y sit deckchair
+area F Bridge
+kind q sit lifeboat
+kind l sit barrel
 kind b sit bed
-kind x block ship wheel
-kind k block crate
 kind i block kitchen worktop
-climb k i
+kind x block ship wheel
+climb i
 grid Ship 7 7
-B.. Bb1 Bb1 B.. E.. E.. Ei2
-B.. B.. B.. B.. E.. E.. Ei2
-A.. A.. A.. A.. A.. A.. A..
-Aa. Aa. Ay. A.. A.. A.. A..
-F.. F.. D.. D.. D.. C.. C..
-Fy. F.. D.. Dk. D.. C.. C..
-F.. F.. D.. Dk. D.. Cx. C..
-open Ship 2 2 S door
-open Ship 2 5 S door
-open Ship 5 5 N door
-open Ship 5 6 N door
-open Ship 1 2 N window
-open Ship 1 4 N window
-open Ship 2 3 S window
-open Ship 5 7 N window
-open Ship 7 6 S window
-open Ship 5 3 W window
-open Ship 6 3 W window
-open Ship 7 3 W window
-open Ship 1 5 N window
-open Ship 2 6 S window
+D.. D.. C.. Cl. C.. F.. F..
+D.. D.. C.. C.. C.. Fx. F..
+Dl. Dl. C.. Cl. C.. F.. F..
+A.. A.. A.. A.. Aq1 A.. Al.
+A.. A.. A.. A.. Aq1 A.. A..
+B.. Bb2 Bb2 B.. E.. E.. Ei3
+B.. B.. B.. B.. E.. E.. Ei3
+open Ship 3 3 S door
+open Ship 3 6 S door
+open Ship 6 1 N door
+open Ship 6 6 N door
+open Ship 6 2 N window
+open Ship 6 4 N window
+open Ship 7 4 S window
+open Ship 1 3 N window
+open Ship 1 3 W window
+open Ship 2 3 W window
+open Ship 6 5 N window
+open Ship 7 7 E window
+open Ship 1 7 N window
+open Ship 3 7 E window
 person A Adam m
 person B Ben m
-person C Cora f
-person D Dana f
+person C Carl m
+person D Dan m
 person E Eva f
 person F Finn m
 silent V Victor m
-clue A is sees k
-clue B is in E|F
-clue C is col 7
-clue C is front window
-clue D is corner
-clue E offset A * 3
-clue E is line row b
-clue E alonewith F
-clue F is on i
-solution A=1:6:3 B=1:5:2 C=1:4:7 D=1:7:1 E=1:1:6 F=1:2:5 V=1:3:4
+clue A is on i
+clue B is not sees l
+clue C is sees b
+clue D is in C
+clue E is front window
+clue F is beside b
+clue F only beside q
+clue * count 2 on l
+solution A=1:6:7 B=1:5:5 C=1:7:3 D=1:1:4 E=1:2:2 F=1:4:6 V=1:3:1
 ''',
   '''
 case cat-expert-115
@@ -46212,111 +46214,114 @@ solution A=1:1:7 B=1:7:3 C=1:6:5 D=1:4:2 E=1:3:1 F=1:2:6 V=1:5:4
 ''',
   '''
 case cat-expert-123
-title The Last Fish in the Rose Garden
+title The Last Fish in the Playground
 setting park
 rule liar
 area A Path
-area B Playground
-area C Lawn
-area D Pond
-area E Cafe
-area F Rose Garden
+area B Lawn
+area C Cafe
+area D Rose Garden
+area E Playground
+area F Pond
 area G Stream
-closed D G
+closed F G
 kind n sit bench
-kind w sit swing
-kind e sit tree
-kind b sit boat
-kind k block counter
+kind p sit picnic blanket
+kind o block long table
+kind c sit chair
 kind y block rose bush
+kind w sit swing
+kind 2 block waterfall
 kind 0 sit plank bridge
-climb k
+climb o
 grid Park 7 7
-F.. F.. G.. A.. D.. D.. D..
-F.. F.. G0. An. D.. Db1 Db1
-Fy. F.. G.. An. E.. E.. Ek2
-F.. Fy. G.. A.. E.. E.. Ek2
-Bw. B.. G.. A.. C.. C.. C..
-B.. B.. G0. A.. C.. Ce. C..
-Bw. B.. G.. A.. C.. C.. Ce.
-open Park 4 5 W door
-open Park 3 5 N window
-open Park 3 7 N window
-open Park 4 6 S window
+B.. B.. B.. Co2 Co2 E.. E..
+B.. B.. B.. Cc. C.. E.. E..
+Bp1 Bp1 B.. C.. C.. E.. Ew.
+An. A.. A.. A.. A.. A.. An.
+G0. G.. G0. G.. G.. G.. G..
+D.. D.. Dy. D.. F.. F.. F2.
+D.. D.. D.. Dy. F.. F.. F..
+open Park 3 5 S door
+open Park 1 4 N window
+open Park 1 5 E window
+open Park 2 4 W window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
 person D Dana f
-person E Eli m
-person F Finn m
-silent V Vicky f
-clue A is line row n
-clue B is in A|F
-clue C is sees y
-clue C is not border
-clue D is beside n
-clue D offset C * 3
-clue D is line row y
-clue E is row 6
-clue F is in A|B
+person E Eva f
+person F Faye f
+silent V Vlad m
+clue A is line col o
+clue B dir E 1 -1
+clue C is in D
+clue C is beside w
+clue D is not in C
+clue E only beside o
+clue F dir B -1 -1
+clue F is in B
 clue F is not areacorner
-clue * count 0 on e
-solution A=1:2:3 B=1:1:1 C=1:3:2 D=1:4:5 E=1:6:7 F=1:5:4 V=1:7:6
+solution A=1:6:4 B=1:5:3 C=1:3:6 D=1:4:7 E=1:2:5 F=1:1:2 V=1:7:1
 ''',
   '''
 case cat-expert-124
-title The Moonlit Ball of Wool in the Cafe
+title The Moonlit Ball of Wool in the Square
 setting city
 rule liar
 area A Street
 area B Square
 area C Shop
-area D Cafe
-area E Park
-area F Bank
-kind m block lamp
-kind h block hedge
-kind s block shelf
-kind o block long table
-kind c sit chair
+area D Park
+area E Bank
+area F Cafe
+kind u sit bus
 kind i block bin
+kind m block lamp
+kind d block clothes rack
+kind e sit tree
 kind y block bank teller counter
-climb s o y
+kind t block table
+kind c sit chair
+climb y t
 grid City 7 7
-B.. B.. B.. F.. Fy5 Cs. C..
-B.. B.. Bm. F.. Fy5 C.. C..
-Bh2 Bh2 B.. F.. F.. Cs. C..
-A.. Am. Ah1 A.. A.. A.. A..
-A.. A.. Ah1 A.. A.. A.. A..
-E.. E.. E.. Eh4 D.. Dc. D..
-E.. E.. Ei. Eh4 Do3 Do3 D..
-open City 3 4 S door
-open City 3 7 S door
-open City 6 7 N door
-open City 1 7 E window
-open City 3 6 S window
-open City 6 5 N window
+D.. De. D.. D.. E.. Ey3 E..
+D.. De. D.. D.. E.. Ey3 E..
+A.. Au1 Au1 Au1 A.. A.. Ai.
+A.. A.. A.. A.. A.. A.. A..
+B.. B.. B.. C.. C.. F.. F..
+B.. Bm. B.. C.. C.. Ft. Fc.
+B.. Bm. B.. Cd2 Cd2 F.. F..
+open City 2 5 S door
+open City 5 5 N door
+open City 5 7 N door
+open City 5 4 W window
 open City 7 5 S window
-open City 7 6 S window
-open City 1 4 N window
-open City 1 5 N window
+open City 1 6 N window
+open City 1 7 N window
+open City 2 7 S window
+open City 5 6 N window
+open City 6 7 E window
 person A Anna f
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dan m
-person E Eva f
+person E Eli m
 person F Finn m
-silent V Vanda f
-clue A is not beside m
-clue B is in F
-clue B is in B|C
+silent V Viola f
+clue A dist F 7
+clue A is col 4
+clue A others any 1
+clue B is not beside u
 clue C is beside c
-clue D is not sees y
-clue D with E
-clue D is row 2
-clue E is in D|F
-clue F offset A * 2
-solution A=1:5:1 B=1:1:2 C=1:7:6 D=1:2:5 E=1:3:4 F=1:6:3 V=1:4:7
+clue C dir E 0 1
+clue C is not areacorner
+clue D is line row c
+clue E is not sees y
+clue F is in B
+clue F others f 1
+clue * count 1 on t
+solution A=1:1:4 B=1:4:7 C=1:5:2 D=1:6:6 E=1:2:1 F=1:7:3 V=1:3:5
 ''',
   '''
 case cat-expert-125
@@ -46383,60 +46388,59 @@ title The Magic Collar Bell in the Galley
 setting ship
 rule liar
 area A Deck
-area B Cabin
-area C Hold
-area D Bow
-area E Galley
-area F Bridge
-kind n sit long bench
+area B Bow
+area C Galley
+area D Hold
+area E Bridge
+area F Cabin
+kind a block anchor winch
 kind p sit rope coil
-kind b sit bed
+kind h sit corner bench
+kind i block kitchen worktop
 kind k block crate
-kind j sit cargo pallet
-kind l sit barrel
-kind e block corner counter
 kind x block ship wheel
-climb k e
+kind b sit bed
+climb i k
 grid Ship 7 7
-E.. E.. E.. Ee4 B.. Bb2 Bb2
-E.. E.. Ee4 Ee4 B.. B.. B..
-A.. A.. A.. A.. A.. Ap. A..
-A.. A.. A.. An1 An1 An1 A..
-Dl. D.. F.. F.. C.. C.. C..
-Dl. D.. Fx. F.. C.. Cj3 C..
-D.. D.. F.. F.. C.. Cj3 Ck.
-open Ship 2 2 S door
-open Ship 2 5 S door
-open Ship 5 3 N door
-open Ship 5 7 N door
-open Ship 1 7 E window
-open Ship 2 7 S window
-open Ship 5 5 N window
+B.. B.. Bh1 B.. E.. E.. Ex.
+B.. Bh1 Bh1 B.. E.. E.. E..
+Ap. A.. A.. A.. Aa. A.. A..
+A.. A.. Ap. A.. A.. A.. Aa.
+F.. F.. Ci2 C.. D.. D.. D..
+F.. Fb3 Ci2 C.. Dk. D.. D..
+F.. Fb3 C.. C.. D.. D.. Dk.
+open Ship 2 7 S door
+open Ship 5 2 N door
+open Ship 5 4 N door
+open Ship 5 5 N door
+open Ship 7 3 S window
 open Ship 5 7 E window
-open Ship 7 6 S window
-open Ship 1 2 N window
-open Ship 1 4 N window
-open Ship 2 1 S window
-open Ship 6 3 W window
-open Ship 7 3 W window
-person A Adam m
-person B Ben m
+open Ship 6 7 E window
+open Ship 7 7 S window
+open Ship 1 5 N window
+open Ship 1 6 N window
+open Ship 1 7 N window
+open Ship 6 1 W window
+open Ship 7 1 W window
+person A Anna f
+person B Bea f
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eva f
-person F Faye f
-silent V Vince m
-clue A is row 7
-clue B is beside l
-clue C is front door
-clue C is sees k
-clue D is sees n
-clue D is sees p
-clue E with D
-clue F is in C
-clue F is line col j
-clue * group f border
-solution A=1:7:3 B=1:6:2 C=1:5:7 D=1:3:4 E=1:4:1 F=1:1:6 V=1:2:5
+person F Finn m
+silent V Vera f
+clue A offset E -2 *
+clue B only beside p
+clue B is col 4
+clue C dir F 0 -1
+clue D others f 0
+clue E alonewith A F
+clue E is line row k
+clue E is areacorner
+clue F is in B
+clue * group m not border
+clue * count 2 on h
+solution A=1:5:7 B=1:4:4 C=1:2:2 D=1:1:3 E=1:7:5 F=1:6:6 V=1:3:1
 ''',
   '''
 case cat-expert-127
@@ -46890,106 +46894,106 @@ title The Last Toy Bird in the Lawn
 setting park
 rule liar
 area A Path
-area B Rose Garden
-area C Cafe
-area D Playground
-area E Lawn
-area F Pond
+area B Pond
+area C Rose Garden
+area D Lawn
+area E Playground
+area F Cafe
 area G Stream
-closed F G
-kind u block bush
+closed B G
+kind n sit bench
+kind 2 block waterfall
 kind y block rose bush
-kind t block table
-kind c sit chair
-kind w sit swing
-kind v block duck
+kind 1 sit park bench
+kind s sit slide
+kind k block counter
 kind 0 sit plank bridge
-climb t
+climb k
 grid Park 7 7
-E.. E.. E.. Ct. Cc. D.. D..
-E.. Eu. E.. C.. C.. D.. D..
-Eu. E.. E.. C.. C.. D.. Dw.
-A.. Au. A.. A.. A.. A.. Au.
-G0. G.. G.. G0. G.. G.. G..
-By. B.. B.. B.. F.. Fv. F..
-B.. B.. By. B.. F.. F.. Fv.
-open Park 3 4 S door
-open Park 1 4 W window
-open Park 2 5 E window
-open Park 3 5 E window
+C.. C.. F.. F.. D.. D.. D11
+Cy. C.. Fk3 Fk3 D.. D.. D11
+Cy. C.. F.. F.. D.. D.. D11
+A.. An. A.. A.. An. A.. A..
+G.. G0. G.. G0. G.. G.. G..
+E.. E.. Es2 Es2 B.. B.. B2.
+E.. E.. E.. En. B.. B.. B..
+open Park 3 3 S door
+open Park 1 3 N window
+open Park 1 3 W window
+open Park 1 4 N window
 person A Anna f
 person B Bea f
 person C Carl m
 person D Dana f
 person E Eva f
 person F Finn m
-silent V Victor m
-clue A is in A|D
-clue B alonewith D
-clue C offset A -3 2
-clue D is col 3
-clue E is in E
-clue E is not in E
-clue F is front window
-clue * count 0 on w
-solution A=1:4:4 B=1:7:2 C=1:1:6 D=1:6:3 E=1:5:1 F=1:3:5 V=1:2:7
+silent V Val m
+clue A is not beside s
+clue B offset F 1 -2
+clue C offset A * -1
+clue C is row 3
+clue D only beside y
+clue E is beside n
+clue E is in C|D
+clue E others m 1
+clue F is line col s
+clue * count 0 on 1
+solution A=1:4:7 B=1:6:2 C=1:3:6 D=1:1:1 E=1:2:5 F=1:5:4 V=1:7:3
 ''',
   '''
 case cat-expert-136
-title The Vanishing Collar Bell in the Square
+title The Vanishing Collar Bell in the Bank
 setting city
 rule liar
 area A Street
-area B Park
-area C Square
-area D Bank
-area E Cafe
+area B Cafe
+area C Bank
+area D Park
+area E Square
 area F Shop
+kind a sit car
 kind m block lamp
-kind w block flower bed
+kind k block counter
 kind y block bank teller counter
-kind o block long table
-kind c sit chair
-kind d block clothes rack
-climb y o
+kind h block hedge
+kind n sit bench
+kind s block shelf
+climb k y s
 grid City 7 7
-C.. C.. Cw2 C.. Eo4 Eo4 E..
-C.. C.. Cw2 Cw2 Ec. E.. E..
-A.. A.. A.. Am. A.. A.. A..
-Am. A.. A.. A.. A.. A.. A..
-B.. B.. B.. Fd5 F.. D.. D..
-B.. B.. Bw1 Fd5 F.. Dy3 D..
-B.. Bw1 Bw1 F.. F.. Dy3 D..
-open City 2 7 S door
-open City 5 5 N door
-open City 5 6 N door
-open City 6 7 E window
-open City 7 7 E window
-open City 1 5 N window
-open City 1 6 N window
+D.. D.. Dh4 B.. B.. F.. F..
+D.. Dh4 Dh4 B.. Bk2 F.. Fs.
+D.. D.. D.. B.. Bk2 Fs. F..
+A.. A.. A.. A.. Am. A.. A..
+A.. Am. A.. A.. Aa1 Aa1 A..
+Eh5 E.. En. E.. C.. Cy3 C..
+Eh5 E.. E.. E.. C.. Cy3 C..
+open City 3 4 S door
+open City 3 7 S door
+open City 6 7 N door
+open City 1 4 W window
+open City 3 5 S window
+open City 6 6 N window
+open City 7 5 S window
+open City 7 7 S window
+open City 1 7 N window
 open City 1 7 E window
-open City 5 4 N window
-open City 7 4 W window
-person A Adam m
-person B Bea f
+person A Anna f
+person B Ben m
 person C Carl m
-person D Dan m
-person E Eli m
+person D Dana f
+person E Eva f
 person F Faye f
-silent V Victor m
-clue A is on o
-clue A is in A|D
-clue A notwith E
-clue B is sees w
-clue C is beside w
-clue C is line row o
-clue D is areacorner
-clue E is line col w
-clue E is not beside m
-clue F offset B -2 2
-clue F is col 6
-clue * more F E
-solution A=1:6:7 B=1:7:4 C=1:1:2 D=1:2:1 E=1:4:3 F=1:5:6 V=1:3:5
+silent V Vera f
+clue A is not beside n
+clue B offset C * -1
+clue B is line row m
+clue C is in B|C
+clue D is sees n
+clue E is on y
+clue E is row 3
+clue F is beside k
+clue * group f not border
+solution A=1:5:5 B=1:4:6 C=1:7:7 D=1:6:2 E=1:3:3 F=1:2:4 V=1:1:1
 ''',
   '''
 case cat-expert-137
@@ -47058,64 +47062,60 @@ title The Spare Cat Treat Bag in the Bridge
 setting ship
 rule liar
 area A Deck
-area B Galley
-area C Bridge
-area D Cabin
+area B Hold
+area C Cabin
+area D Bridge
 area E Bow
-area F Hold
-kind a block anchor winch
-kind n sit long bench
-kind i block kitchen worktop
-kind x block ship wheel
+area F Galley
+kind y sit deckchair
+kind h sit corner bench
+kind l sit barrel
 kind b sit bed
-kind p sit rope coil
-kind k block crate
-climb i k
+kind x block ship wheel
+kind i block kitchen worktop
+climb i
 grid Ship 7 7
-D.. D.. Db3 Db3 B.. Bi2 Bi2
-D.. D.. D.. D.. B.. B.. B..
-A.. A.. A.. An1 An1 An1 A..
-A.. A.. Aa. A.. A.. Aa. A..
-Ep. E.. Cx. C.. F.. Fk. F..
-E.. E.. C.. C.. F.. F.. F..
-E.. Ep. C.. Cx. F.. F.. Fk.
-open Ship 2 1 S door
-open Ship 2 7 S door
-open Ship 5 4 N door
-open Ship 5 7 N door
-open Ship 1 7 E window
-open Ship 2 6 S window
-open Ship 5 3 N window
-open Ship 7 3 S window
-open Ship 1 1 N window
-open Ship 1 3 N window
-open Ship 2 2 S window
-open Ship 5 5 N window
-open Ship 5 7 E window
-open Ship 7 7 S window
+F.. F.. D.. Dx. B.. B.. B..
+Fi3 F.. D.. D.. B.. Bl. B..
+Fi3 F.. D.. D.. B.. B.. Bl.
+A.. A.. Ah1 A.. A.. A.. A..
+Ay. A.. Ah1 Ah1 A.. Ay. A..
+E.. E.. El. El. Cb2 Cb2 C..
+E.. E.. E.. E.. C.. C.. C..
+open Ship 3 2 S door
+open Ship 3 4 S door
+open Ship 3 6 S door
+open Ship 6 7 N door
+open Ship 1 6 N window
+open Ship 1 7 N window
+open Ship 3 7 E window
+open Ship 6 6 N window
+open Ship 6 7 E window
+open Ship 7 5 S window
+open Ship 3 3 S window
+open Ship 1 2 N window
+open Ship 3 1 W window
 person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
-person E Eli m
+person E Eva f
 person F Faye f
-silent V Victor m
-clue A offset F * 3
-clue A alonewith B
-clue B is border
-clue C is not front door
-clue C is in B|C
-clue D offset E 3 *
-clue D is front door
-clue E is on k
-clue E is line row b
-clue E is not areacorner
-clue F others m 1
-solution A=1:5:6 B=1:7:5 C=1:6:4 D=1:4:7 E=1:1:2 F=1:2:3 V=1:3:1
+silent V Viola f
+clue A offset D 2 1
+clue A offset F 3 -2
+clue A is beside l
+clue B is sees b
+clue C is border
+clue D is in F
+clue E is front window
+clue F only beside y
+clue F others f 1
+solution A=1:7:4 B=1:6:7 C=1:1:5 D=1:5:3 E=1:3:1 F=1:4:6 V=1:2:2
 ''',
   '''
 case cat-expert-139
-title The Last Sardine Tin in the Sand
+title The Last Sardine Tin in the Pier
 setting beach
 rule liar
 area A Sea
@@ -47571,57 +47571,57 @@ solution A=1:3:1 B=1:6:3 C=1:2:2 D=1:1:4 E=1:5:5 F=1:7:7 V=1:4:6
 ''',
   '''
 case cat-expert-147
-title The Dusty Feather Toy in the Cafe
+title The Borrowed Feather Toy in the Path
 setting park
 rule liar
 area A Path
-area B Playground
-area C Cafe
-area D Pond
-area E Rose Garden
-area F Lawn
+area B Rose Garden
+area C Playground
+area D Lawn
+area E Pond
+area F Cafe
 area G Stream
-closed D G
-kind n sit bench
-kind w sit swing
-kind h block hedge
-kind o block long table
-kind c sit chair
-kind b sit boat
+closed E G
+kind u block bush
 kind y block rose bush
+kind 3 block bamboo
+kind g sit seesaw
 kind p sit picnic blanket
+kind v block duck
+kind t block table
+kind c sit chair
 kind 0 sit plank bridge
-climb o
+climb t
 grid Park 7 7
-Bw. B.. G.. A.. F.. F.. F..
-B.. Bh1 G.. A.. F.. F.. F..
-B.. Bh1 G.. An. F.. Fp4 Fp4
-B.. B.. G0. An. C.. Co2 C..
-E.. E.. G.. A.. C.. Co2 Cc.
-Ey. E.. G.. A.. D.. D.. Db3
-E.. Ey. G0. A.. D.. D.. Db3
-open Park 5 5 W door
-open Park 4 5 W window
-open Park 4 7 E window
-open Park 5 5 S window
+D.. D.. D.. F.. Ft. C.. Cg2
+D.. Dp3 D.. F.. Fc. C.. Cg2
+D.. Dp3 D.. F.. F.. C.. C..
+A.. A.. Au. A.. A.. A.. A..
+G0. G.. G0. G.. G.. G.. G..
+By. B.. B.. B.. E.. E.. E..
+B.. B.. B31 B31 E.. E.. Ev.
+open Park 3 4 S door
+open Park 1 5 N window
+open Park 2 5 E window
+open Park 3 5 E window
 person A Anna f
 person B Ben m
 person C Cora f
-person D Dana f
-person E Eli m
+person D Dan m
+person E Eva f
 person F Faye f
-silent V Vanda f
-clue A is in A|F
-clue B dist E 4
-clue B is sees p
-clue C is not beside o
-clue C is sees n
-clue D is not areacorner
-clue E is in B
-clue E is on n
-clue E only on n
-clue F is not beside p
-solution A=1:1:5 B=1:2:7 C=1:4:6 D=1:6:2 E=1:3:4 F=1:7:3 V=1:5:1
+silent V Vince m
+clue A alonewith F
+clue B offset D -2 *
+clue B is not sees 0
+clue B is in C|G
+clue C is in A
+clue D is col 6
+clue E is line row p
+clue E is areacorner
+clue F is line col 3
+clue * count 0 on t
+solution A=1:7:2 B=1:2:7 C=1:5:1 D=1:4:6 E=1:3:5 F=1:6:3 V=1:1:4
 ''',
   '''
 case cat-expert-148
@@ -47641,44 +47641,46 @@ kind o block long table
 kind c sit chair
 kind s block shelf
 kind y block bank teller counter
-kind h block hedge
+kind e sit tree
+kind p sit picnic blanket
 climb o s y
 grid City 7 7
 Bj1 Bj1 B.. E.. E.. Co2 Co2
-B.. Bj1 B.. Ey3 Ey3 C.. Cc.
-B.. B.. B.. E.. E.. C.. C..
+B.. Bj1 B.. Ey3 E.. C.. Cc.
+B.. B.. B.. Ey3 E.. C.. C..
 A.. Am. A.. Ai. A.. A.. A..
 A.. Am. A.. A.. A.. A.. A..
-F.. F.. Fh4 Fh4 Ds. D.. D..
-F.. F.. F.. F.. D.. D.. Ds.
+F.. Fp4 Fe. F.. Ds. D.. D..
+F.. Fp4 F.. F.. D.. D.. Ds.
 open City 3 5 S door
 open City 3 7 S door
-open City 6 7 N door
+open City 6 6 N door
 open City 1 7 E window
-open City 2 7 E window
+open City 3 6 S window
 open City 6 5 N window
-open City 6 7 E window
-open City 7 5 S window
+open City 6 5 W window
+open City 7 5 W window
 open City 1 4 W window
-open City 3 4 W window
+open City 2 4 W window
 person A Adam m
 person B Ben m
 person C Carl m
-person D Dan m
-person E Eva f
+person D Dana f
+person E Eli m
 person F Finn m
 silent V Vlad m
-clue A is line col h
-clue B is on y
-clue B is sees m
+clue A is beside s
+clue A with F
+clue A is border
+clue B alonewith C
 clue B is not sees s
-clue C dist F 4
-clue C is col 4
-clue D is not front door
-clue E alonewith B
-clue F only beside j
-clue * count 1 on j
-solution A=1:7:3 B=1:5:6 C=1:3:4 D=1:6:5 E=1:4:7 F=1:2:1 V=1:1:2
+clue B is not front window
+clue C is in C|D
+clue D only beside c
+clue E offset A -1 *
+clue E is not areacorner
+clue F dir B -1 0
+solution A=1:4:1 B=1:7:7 C=1:6:5 D=1:2:6 E=1:3:2 F=1:5:4 V=1:1:3
 ''',
   '''
 case cat-expert-149
@@ -47752,53 +47754,55 @@ area C Hold
 area D Galley
 area E Cabin
 area F Bow
-kind h sit corner bench
-kind x block ship wheel
 kind k block crate
-kind j sit cargo pallet
+kind a block anchor winch
+kind x block ship wheel
+kind l sit barrel
 kind i block kitchen worktop
 kind b sit bed
-kind l sit barrel
+kind r sit rug
 climb k i
 grid Ship 7 7
-Fl. F.. D.. Di3 C.. Cj2 Ck.
-F.. Fl. D.. Di3 C.. Cj2 C..
-F.. F.. D.. D.. C.. C.. C..
-A.. A.. A.. A.. A.. Ah1 A..
-A.. A.. A.. A.. Ah1 Ah1 A..
-E.. Eb4 Eb4 E.. B.. B.. B..
-E.. E.. E.. E.. Bx. B.. B..
+F.. Fl. Di1 Di1 C.. C.. C..
+F.. Fl. D.. D.. C.. C.. Cl.
+F.. F.. D.. D.. C.. Cl. C..
+A.. Aa. A.. A.. A.. Ak. A..
+Ak. A.. A.. A.. A.. A.. A..
+E.. Eb2 Eb2 E.. Bx. B.. B..
+E.. Er. E.. E.. B.. B.. B..
 open Ship 3 4 S door
-open Ship 3 5 S door
+open Ship 3 7 S door
 open Ship 6 4 N door
-open Ship 6 7 N door
-open Ship 6 5 N window
-open Ship 6 6 N window
-open Ship 1 5 N window
-open Ship 1 6 N window
+open Ship 6 6 N door
+open Ship 7 5 S window
+open Ship 7 7 S window
+open Ship 1 7 N window
+open Ship 3 5 S window
 open Ship 3 6 S window
-open Ship 1 3 N window
-open Ship 3 3 W window
-open Ship 6 2 N window
-open Ship 7 1 W window
-open Ship 7 4 S window
+open Ship 1 3 W window
+open Ship 1 4 N window
+open Ship 6 1 N window
+open Ship 6 1 W window
+open Ship 6 3 N window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eva f
-person F Finn m
-silent V Vicky f
+person F Faye f
+silent V Vlad m
 clue A is in F
-clue A is beside i
-clue B only beside k
-clue C is on l
-clue D is col 3
-clue E offset A 2 *
-clue E is line col j
-clue F offset D * -1
-clue * group f not border
-solution A=1:3:4 B=1:2:7 C=1:1:1 D=1:6:3 E=1:5:6 F=1:7:2 V=1:4:5
+clue A is not border
+clue B offset F * -2
+clue B is not sees l
+clue C is in C|E
+clue D with F
+clue E is on r
+clue E offset D 1 -2
+clue F is in A|F
+clue F is border
+clue * count 1 on l
+solution A=1:2:2 B=1:1:5 C=1:7:3 D=1:5:6 E=1:6:4 F=1:4:7 V=1:3:1
 ''',
   '''
 case cat-expert-151
@@ -48277,135 +48281,138 @@ solution A=1:5:2 B=1:1:4 C=1:6:7 D=1:3:8 E=1:7:1 F=1:4:5 G=1:8:3 V=1:2:6
 ''',
   '''
 case cat-expert-159
-title The Silver Sardine Tin in the Cafe
+title The Shiny Sardine Tin in the Cafe
 setting park
 rule notouch
 area A Path
-area B Pond
-area C Cafe
-area D Lawn
+area B Cafe
+area C Pond
+area D Playground
 area E Rose Garden
-area F Playground
+area F Lawn
 area G Stream
-closed B G
-kind a sit fence
-kind v block duck
-kind o block long table
-kind c sit chair
-kind h block hedge
+closed C G
 kind u block bush
-kind y block rose bush
+kind t block table
+kind c sit chair
+kind q block reeds
 kind w sit swing
+kind y block rose bush
+kind l sit long bench
+kind 3 block bamboo
 kind 0 sit plank bridge
-climb o
+climb t
 grid Park 8 8
-B.. Bv. B.. Bv. F.. Fw. F.. F..
-B.. B.. B.. B.. Fw. F.. F.. F..
-G.. G.. G.. G.. G0. G.. G.. G0.
-A.. A.. A.. A.. A.. Aa1 Aa1 Aa1
-D.. D.. D.. Dh3 C.. C.. E.. E..
-D.. D.. Dh3 Dh3 Cc. C.. E.. E..
-D.. Du. D.. D.. Co2 Co2 Ey. Ey.
-D.. D.. D.. D.. C.. C.. E.. E..
-open Park 5 5 N door
-open Park 5 6 N window
-open Park 7 5 W window
-open Park 8 5 W window
-person A Adam m
+F.. F.. F.. F.. A.. G.. C.. C..
+F.. F.. F.. F.. A.. G.. C.. Cq1
+Fl2 Fl2 Fl2 F.. A.. G.. Cq1 Cq1
+F.. F.. F33 F33 A.. G.. C.. C..
+Bt. Bc. Bt. B.. A.. G0. E.. Ey.
+Bc. B.. B.. B.. A.. G.. E.. Ey.
+D.. D.. D.. Dw. Au. G0. E.. E..
+D.. D.. D.. Dw. Au. G.. E.. E..
+open Park 5 4 E door
+open Park 5 3 N window
+open Park 6 1 S window
+open Park 6 4 E window
+person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dan m
-person E Eva f
-person F Faye f
-person G Gina f
-silent V Vlad m
-clue A is beside c
-clue B dir C -1 -1
-clue C is line col h
-clue D notwith C
-clue E is row 2
-clue F is not on a
-clue G is not sees a
-clue G is col 3
-extra A is line row h
-extra B is in A|F
-extra B is not sees o
-extra C is line row y
-extra D is in A|G
-extra E is line col o
-extra F only beside u
-extra G is not sees u
-solution A=1:6:6 B=1:4:1 C=1:7:4 D=1:3:8 E=1:2:5 F=1:8:2 G=1:5:3 V=1:1:7
+person E Eli m
+person F Finn m
+person G Gus m
+silent V Val m
+clue A is not sees q
+clue B is not sees l
+clue C offset A * 3
+clue C is in C|E
+clue D is not beside q
+clue E diag C
+clue F is sees 3
+clue G notwith E
+clue G is line col w
+clue * count 0 on l
+extra A is line row l
+extra B is in G
+extra C is sees y
+extra D is in F|G
+extra D is in D|F
+extra E is in B|F
+extra E is areacorner
+extra F is line row 3
+extra G is in B|E
+solution A=1:3:5 B=1:7:6 C=1:8:8 D=1:2:3 E=1:1:1 F=1:4:2 G=1:6:4 V=1:5:7
 ''',
   '''
 case cat-expert-160
-title The Moonlit Sock in the Bank
+title The Moonlit Sock in the Cafe
 setting city
 rule notouch
 area A Street
-area B Cafe
-area C Park
-area D Shop
-area E Bank
-area F Square
-kind a sit car
-kind l sit long bench
-kind k block counter
+area B Bank
+area C Square
+area D Park
+area E Cafe
+area F Shop
+kind m block lamp
+kind i block bin
+kind y block bank teller counter
 kind c sit chair
 kind w block flower bed
-kind m block lamp
-kind d block clothes rack
-kind y block bank teller counter
-kind r block floor lamp
-kind h block hedge
 kind e sit tree
-climb k y
+kind k block counter
+kind d block clothes rack
+kind t block table
+climb y k t
 grid City 8 8
-F.. F.. F.. F.. F.. Dd5 Dd5 D..
-Fe. Fh7 Fh7 F.. F.. D.. D.. D..
-Aa1 Aa1 A.. A.. A.. A.. A.. A..
-A.. A.. Al2 Al2 Al2 A.. A.. A..
-C.. C.. C.. E.. E.. E.. B.. B..
-C.. C.. C.. E.. E.. Er. B.. B..
-C.. Cm. Cw4 E.. Ey6 E.. Bk3 Bc.
-C.. Cw4 Cw4 E.. Ey6 E.. Bk3 B..
-open City 2 7 S door
-open City 5 6 N door
-open City 5 7 N door
-open City 6 8 E window
-open City 8 8 E window
-open City 1 6 W window
-open City 1 7 N window
-open City 2 6 W window
+D.. D.. D.. D.. Dw3 E.. Ek4 E..
+D.. D.. D.. Dw3 Dw3 E.. Ek4 E..
+A.. Am. Ai. A.. A.. A.. A.. A..
+A.. A.. A.. Am. A.. A.. A.. A..
+C.. C.. Cw2 B.. B.. Bc. Ft. F..
+C.. Cw2 Cw2 By1 B.. B.. F.. F..
+C.. C.. C.. By1 B.. Bc. Fd5 F..
+Ce. C.. C.. B.. B.. B.. Fd5 F..
+open City 2 6 S door
+open City 5 5 N door
+open City 5 8 N door
 open City 5 4 W window
-open City 7 4 W window
 open City 8 4 S window
+open City 8 4 W window
+open City 1 6 N window
+open City 1 8 E window
+open City 2 8 E window
+open City 5 8 E window
+open City 8 8 E window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Carl m
 person D Dan m
 person E Eva f
 person F Finn m
 person G Gina f
-silent V Vince m
-clue A is col 4
-clue B is line row e
-clue C is beside y
-clue D is line row w
-clue D is not sees m
-clue E is line col c
-clue F others m 1
-clue F dir A -1 0
-clue G is col 3
-clue G is in C|D
-extra A is in A
-extra B is in A|F
-extra C is line col d
-extra D is line row k
-extra E is in B
-extra E is areacorner
-extra F is sees k
-solution A=1:4:4 B=1:2:5 C=1:7:6 D=1:8:1 E=1:5:8 F=1:3:7 G=1:6:3 V=1:1:2
+silent V Viola f
+clue A is not border
+clue B only beside m
+clue C dir F -1 0
+clue D is front window
+clue E diag G
+clue E is in E|F
+clue F dist D 5
+clue F only on c
+clue G is in A|E
+extra A is not sees m
+extra A is in A|C
+extra B is row 4
+extra C is in B|D
+extra C is in D|E
+extra D is not sees e
+extra D is in B|F
+extra E is not sees k
+extra G is sees i
+extra G is row 3
+solution A=1:7:2 B=1:4:3 C=1:2:1 D=1:8:8 E=1:1:7 F=1:5:6 G=1:3:5 V=1:6:4
 ''',
   '''
 case cat-expert-161
@@ -48482,77 +48489,72 @@ solution A=1:5:6 B=1:1:2 C=1:3:5 D=1:7:1 E=1:8:4 F=1:6:8 G=1:2:7 V=1:4:3
 ''',
   '''
 case cat-expert-162
-title The Special Kitten in the Galley
+title The Special Kitten in the Deck
 setting ship
 rule notouch
 area A Deck
-area B Galley
-area C Bow
+area B Bow
+area C Bridge
 area D Cabin
-area E Bridge
-area F Hold
-kind h sit corner bench
+area E Hold
+area F Galley
 kind a block anchor winch
-kind e block corner counter
+kind p sit rope coil
+kind n sit long bench
+kind x block ship wheel
+kind b sit bed
+kind k block crate
+kind l sit barrel
+kind i block kitchen worktop
 kind t block table
 kind c sit chair
-kind b sit bed
-kind x block ship wheel
-kind k block crate
-kind j sit cargo pallet
-climb e t k
+climb k i t
 grid Ship 8 8
-C.. C.. C.. F.. F.. Fj5 E.. E..
-Ch3 Ch3 C.. F.. F.. Fj5 E.. Ex.
-Ch3 C.. C.. F.. Fk. F.. E.. Ex.
-Aa. Ah1 Ah1 A.. A.. A.. A.. A..
-A.. Ah1 A.. A.. Aa. A.. A.. A..
-B.. B.. B.. Be2 D.. D.. D.. D..
-B.. B.. Be2 Be2 Db4 D.. D.. D..
-B.. B.. Bc. Bt. Db4 Dt. Dc. D..
-open Ship 3 4 S door
-open Ship 3 7 S door
-open Ship 6 1 N door
-open Ship 6 8 N door
-open Ship 6 3 N window
-open Ship 7 1 W window
-open Ship 8 1 W window
-open Ship 6 5 N window
-open Ship 6 8 E window
+B.. B.. B.. B.. D.. Db2 Db2 D..
+Bn1 Bn1 Bn1 B.. D.. D.. D.. D..
+A.. Ap. A.. A.. A.. A.. A.. A..
+Ap. A.. Aa. A.. A.. A.. A.. Aa.
+Fi3 F.. F.. C.. C.. E.. E.. E..
+Fi3 F.. F.. C.. C.. Ek. E.. E..
+F.. F.. F.. C.. Cx. E.. E.. E..
+Fc. Ft. F.. C.. C.. Ek. E.. El.
+open Ship 2 6 S door
+open Ship 5 2 N door
+open Ship 5 5 N door
+open Ship 5 7 N door
+open Ship 8 4 S window
+open Ship 1 5 W window
+open Ship 1 7 N window
+open Ship 2 8 S window
+open Ship 5 6 N window
+open Ship 7 8 E window
 open Ship 8 6 S window
-open Ship 1 8 N window
-open Ship 1 8 E window
-open Ship 1 4 N window
-open Ship 1 6 N window
-open Ship 3 4 W window
-person A Anna f
-person B Ben m
+open Ship 5 3 N window
+open Ship 6 1 W window
+open Ship 8 1 W window
+person A Adam m
+person B Bea f
 person C Carl m
 person D Dan m
-person E Eli m
-person F Finn m
+person E Eva f
+person F Faye f
 person G Gus m
-silent V Vicky f
-clue A is on h
-clue B dir E -1 1
-clue C is line col a
-clue D others any 1
-clue D is beside c
-clue E dist G 4
-clue E is areacorner
-clue F alonewith B
-clue G is sees a
-clue G is front door
-extra A is line row j
-extra B only beside k
-extra B is line col t
-extra C is row 8
-extra D is in C|D
-extra E is in D|E
-extra F is not sees k
-extra F is not sees t
-extra G is row 5
-solution A=1:2:2 B=1:3:6 C=1:8:1 D=1:7:7 E=1:6:5 F=1:1:4 G=1:5:8 V=1:4:3
+silent V Victor m
+clue A is beside t
+clue B is in A
+clue B is sees x
+clue C dist D 8
+clue D is row 5
+clue D is in A|E
+clue E dir A -1 1
+clue F is on p
+clue G is line row t
+extra A is not sees a
+extra C is on n
+extra D is not sees b
+extra E is on b
+extra G is in B|C
+solution A=1:7:2 B=1:3:5 C=1:2:3 D=1:5:8 E=1:1:7 F=1:4:1 G=1:8:4 V=1:6:6
 ''',
   '''
 case cat-expert-163
@@ -49118,60 +49120,61 @@ title The Wonderful Mouse in the Cafe
 setting park
 rule notouch
 area A Path
-area B Pond
-area C Playground
-area D Cafe
-area E Lawn
-area F Rose Garden
+area B Cafe
+area C Lawn
+area D Playground
+area E Rose Garden
+area F Pond
 area G Stream
-closed B G
-kind u block bush
-kind x sit rock
-kind w sit swing
-kind t block table
-kind c sit chair
+closed F G
 kind n sit bench
+kind z block corner cafe counter
+kind m block flower bed
+kind u block bush
+kind g sit seesaw
 kind y block rose bush
+kind 3 block bamboo
+kind x sit rock
 kind 0 sit plank bridge
-climb t
+climb z
 grid Park 8 8
-F.. F.. G0. A.. C.. C.. C.. C..
-Fy. Fy. G.. A.. C.. Cw. C.. Cw.
-F.. F.. G0. A.. D.. D.. Dt. Dc.
-F.. F.. G.. Au. D.. D.. Dc. Dt.
-B.. B.. G.. A.. E.. E.. E.. E..
-Bx. B.. G.. Au. E.. E.. E.. E..
-B.. B.. G.. A.. E.. E.. E.. E..
-B.. Bx. G.. A.. En. E.. E.. En.
-open Park 3 5 W door
-open Park 3 5 N window
-open Park 3 6 N window
-open Park 4 7 S window
+C.. Cu. C.. C.. An. G.. D.. D..
+C.. C.. C.. C.. An. G0. D.. D..
+C.. C.. Cm2 C.. A.. G.. Dg3 Dg3
+C.. Cm2 Cm2 C.. A.. G0. D.. D..
+Bz1 Bz1 B.. B.. A.. G.. F.. F..
+B.. Bz1 B.. B.. A.. G.. F.. F..
+E.. E.. Ey. E.. A.. G.. F.. F..
+E.. E34 E34 E.. A.. G.. Fx. Fx.
+open Park 6 4 E door
+open Park 5 2 N window
+open Park 5 4 N window
+open Park 6 1 S window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-person D Dana f
-person E Eli m
+person D Dan m
+person E Eva f
 person F Faye f
 person G Gina f
-silent V Vanda f
-clue A offset D -1 *
-clue A is in A|F
-clue B dir E 0 1
-clue C is corner
-clue D notwith C
-clue E is in G
-clue F is not beside 0
-clue G offset B -1 *
-clue G is on t
-extra A is in A|E
-extra B is not sees y
-extra B is not sees 0
-extra C is in C|F
-extra D is not sees n
-extra D is not sees w
-extra F only on w
-solution A=1:7:4 B=1:5:5 C=1:1:1 D=1:8:2 E=1:3:3 F=1:2:6 G=1:4:8 V=1:6:7
+silent V Vera f
+clue A offset B 3 *
+clue A is on x
+clue B notwith C
+clue C dist F 6
+clue D is line row z
+clue E is beside y
+clue F dir B 0 -1
+clue F is not areacorner
+clue G is not border
+clue G is line row m
+extra B is beside z
+extra C is row 2
+extra C is in D|G
+extra D is in A|C
+extra F is in B|C
+extra G is in C|D
+solution A=1:8:8 B=1:5:3 C=1:2:6 D=1:6:5 E=1:7:2 F=1:3:1 G=1:4:7 V=1:1:4
 ''',
   '''
 case cat-expert-172
@@ -49179,70 +49182,70 @@ title The Wonderful Kitten in the Street
 setting city
 rule notouch
 area A Street
-area B Cafe
-area C Bank
-area D Shop
+area B Park
+area C Cafe
+area D Bank
 area E Square
-area F Park
-kind a sit car
+area F Shop
 kind m block lamp
-kind o block long table
+kind l sit long bench
+kind e sit tree
+kind p sit picnic blanket
+kind t block table
 kind c sit chair
 kind y block bank teller counter
-kind d block clothes rack
-kind r block floor lamp
 kind h block hedge
-kind e sit tree
-kind w block flower bed
-climb o y
+kind i block bin
+kind s block shelf
+kind b block bookcase
+climb t y s b
 grid City 8 8
-F.. Fw6 F.. F.. F.. C.. C.. C..
-Fw6 Fw6 F.. F.. F.. C.. Cy3 Cy3
-A.. Am. Am. A.. Aa1 A.. A.. A..
-A.. A.. A.. A.. Aa1 A.. A.. A..
-E.. E.. Eh5 D.. D.. D.. B.. B..
-E.. Eh5 Eh5 D.. D.. D.. B.. B..
-E.. Ee. E.. D.. Dr. D.. Bc. Bo2
-E.. E.. E.. D.. Dd4 Dd4 B.. Bo2
-open City 2 6 S door
-open City 5 6 N door
-open City 5 8 N door
-open City 5 8 E window
-open City 8 7 S window
-open City 1 7 N window
-open City 1 8 N window
-open City 2 7 S window
-open City 5 4 N window
-open City 6 4 W window
-open City 7 4 W window
-person A Adam m
+B.. B.. Bp2 Ct. Cc. C.. F.. F..
+B.. B.. Bp2 Ct. C.. C.. Fs. F..
+Be. B.. B.. Cc. C.. C.. F.. Fb5
+B.. B.. B.. C.. C.. C.. F.. Fb5
+A.. Al1 Al1 Al1 A.. Am. A.. A..
+A.. A.. Am. A.. A.. A.. A.. A..
+E.. E.. E.. E.. E.. D.. D.. Dy3
+E.. Eh4 Eh4 E.. Ei. D.. D.. Dy3
+open City 4 5 S door
+open City 4 7 S door
+open City 7 6 N door
+open City 1 4 N window
+open City 1 4 W window
+open City 4 4 S window
+open City 7 7 N window
+open City 8 6 W window
+open City 8 8 S window
+open City 1 8 E window
+open City 4 8 E window
+person A Anna f
 person B Bea f
-person C Cora f
-person D Dan m
+person C Carl m
+person D Dana f
 person E Eli m
-person F Faye f
-person G Gus m
-silent V Victor m
-clue A alonewith D
-clue B dir D 1 0
-clue B is not sees c
-clue C is row 2
-clue D offset G -2 -2
-clue E alonewith C
-clue E is line col r
-clue F is beside h
-clue G alone
-clue * count 0 on e
-extra A is in A
-extra B is in B|D
-extra C is in B|F
-extra D is not sees h
-extra D is in A|E
-extra E is in C|F
-extra F is line row h
-extra G is not sees y
-extra G is not sees a
-solution A=1:3:7 B=1:8:8 C=1:2:3 D=1:4:4 E=1:1:5 F=1:5:2 G=1:6:6 V=1:7:1
+person F Finn m
+person G Gina f
+silent V Viola f
+clue A is line col t
+clue B only beside b
+clue C is beside l
+clue D others any 1
+clue D dir G 1 0
+clue E dist G 6
+clue E is not in C
+clue F is corner
+clue F is front window
+clue G offset E 2 *
+extra A is not sees t
+extra A is not sees h
+extra B is col 7
+extra C is not sees c
+extra C is sees m
+extra D is not sees l
+extra E is in B|D
+extra G is in C
+solution A=1:5:4 B=1:4:7 C=1:6:2 D=1:7:6 E=1:1:1 F=1:8:8 G=1:3:5 V=1:2:3
 ''',
   '''
 case cat-expert-173
@@ -49326,71 +49329,70 @@ title The Cosy Ball of Wool in the Bridge
 setting ship
 rule notouch
 area A Deck
-area B Bridge
-area C Galley
-area D Cabin
-area E Bow
-area F Hold
-kind h sit corner bench
-kind x block ship wheel
-kind e block corner counter
-kind b sit bed
-kind n sit long bench
+area B Galley
+area C Bow
+area D Bridge
+area E Hold
+area F Cabin
+kind q sit lifeboat
 kind k block crate
-kind j sit cargo pallet
-climb e k
+kind e block corner counter
+kind y sit deckchair
+kind p sit rope coil
+kind x block ship wheel
+kind l sit barrel
+kind b sit bed
+climb k e
 grid Ship 8 8
-D.. D.. Db3 Db3 B.. B.. Bx. B..
-D.. D.. D.. D.. B.. B.. Bx. B..
-A.. A.. A.. A.. A.. A.. Ah1 A..
-A.. A.. A.. A.. A.. Ah1 Ah1 A..
-E.. E.. E.. C.. C.. F.. F.. F..
-E.. E.. E.. C.. C.. Fj5 Fj5 F..
-E.. E.. E.. Ce2 Ce2 F.. F.. Fk.
-En4 En4 En4 Ce2 C.. F.. F.. F..
-open Ship 2 1 S door
-open Ship 2 6 S door
-open Ship 5 5 N door
-open Ship 5 8 N door
-open Ship 1 6 N window
-open Ship 2 5 S window
-open Ship 2 7 S window
-open Ship 5 4 N window
-open Ship 8 4 S window
-open Ship 1 2 N window
-open Ship 2 1 W window
-open Ship 2 2 S window
-open Ship 5 6 N window
-open Ship 5 8 E window
-open Ship 8 8 S window
-person A Adam m
-person B Ben m
+C.. C.. C.. F.. Fb3 E.. E.. E..
+C.. Cy. C.. F.. Fb3 E.. E.. E..
+C.. C.. C.. F.. F.. E.. E.. El.
+C.. Cp. Cy. F.. F.. E.. El. Ek.
+A.. A.. A.. A.. A.. A.. Ak. A..
+A.. A.. A.. A.. A.. A.. Aq1 Aq1
+D.. D.. Dx. D.. B.. Be2 B.. B..
+D.. D.. D.. D.. B.. Be2 Be2 B..
+open Ship 4 5 S door
+open Ship 4 6 S door
+open Ship 7 4 N door
+open Ship 7 5 N door
+open Ship 7 6 N window
+open Ship 7 8 E window
+open Ship 8 6 S window
+open Ship 7 1 W window
+open Ship 8 1 W window
+open Ship 8 3 S window
+open Ship 1 7 N window
+open Ship 3 8 E window
+open Ship 4 7 S window
+open Ship 2 4 W window
+open Ship 4 4 S window
+person A Anna f
+person B Bea f
 person C Cora f
-person D Dan m
-person E Eva f
+person D Dana f
+person E Eli m
 person F Faye f
 person G Gus m
 silent V Victor m
-clue A others m 0
-clue A is not sees n
-clue B dist A 4
-clue B is in C
-clue C is line col b
-clue D is line col h
-clue E is corner
-clue E is line row x
-clue F is in D|F
-clue F alone
-clue G is row 3
-clue G is border
-clue * more C E
-extra A is not sees j
-extra B is on e
-extra C is in A|C
-extra C is not sees h
-extra D is on j
-extra F is line col n
-solution A=1:8:2 B=1:7:5 C=1:5:4 D=1:6:7 E=1:1:8 F=1:2:3 G=1:3:1 V=1:4:6
+clue A is sees b
+clue B is on e
+clue C is not sees x
+clue D dir G -1 -1
+clue D is front window
+clue E others any 1
+clue E is line row l
+clue F only beside q
+clue G offset F 1 -2
+extra A is front door
+extra B is row 8
+extra C is in C|E
+extra C is in E|F
+extra D is line row b
+extra E is not sees e
+extra F is not sees l
+extra G is in D|E
+solution A=1:4:5 B=1:8:7 C=1:1:8 D=1:2:3 E=1:3:1 F=1:6:6 G=1:7:4 V=1:5:2
 ''',
   '''
 case cat-expert-175
@@ -49958,65 +49960,66 @@ solution A=1:6:4 B=1:8:1 C=1:1:6 D=1:5:2 E=1:2:3 F=1:3:5 G=1:7:7 V=1:4:8
 ''',
   '''
 case cat-expert-183
-title The Hidden Fish in the Rose Garden
+title The Hidden Fish in the Lawn
 setting park
 rule notouch
 area A Path
 area B Playground
 area C Rose Garden
-area D Cafe
-area E Pond
+area D Pond
+area E Cafe
 area F Lawn
 area G Stream
-closed E G
-kind l sit long bench
+closed D G
+kind u block bush
 kind s sit slide
 kind w sit swing
 kind y block rose bush
-kind z block corner cafe counter
+kind v block duck
 kind x sit rock
-kind p sit picnic blanket
+kind o block long table
+kind c sit chair
+kind 1 sit park bench
 kind 0 sit plank bridge
-climb z
+climb o
 grid Park 8 8
-E.. E.. G.. Al1 C.. C.. C.. C..
-E.. E.. G.. Al1 Cy. C.. C.. Cy.
-E.. Ex. G.. Al1 D.. D.. D.. Dz3
-E.. Ex. G.. A.. D.. D.. Dz3 Dz3
-B.. Bw. G0. A.. F.. F.. F.. F..
-B.. B.. G.. A.. Fp5 F.. F.. F..
-Bs2 Bs2 G.. A.. Fp5 F.. F.. F..
-B.. B.. G0. A.. F.. F.. Fp4 Fp4
-open Park 4 5 W door
-open Park 3 5 N window
-open Park 3 6 N window
-open Park 4 8 E window
-person A Adam m
+C.. C.. C.. A.. G.. D.. D.. D..
+C.. Cy. C.. A.. G.. D.. D.. Dx.
+Eo2 E.. E.. A.. G.. D.. Dv. D..
+Eo2 Ec. E.. A.. G.. Dv. D.. D..
+F.. F.. F13 A.. G.. B.. B.. B..
+F.. F.. F13 Au. G0. Bw. B.. B..
+F.. F.. F13 A.. G.. B.. Bs1 B..
+F.. F.. F.. Au. G0. B.. Bs1 B..
+open Park 3 3 E door
+open Park 3 1 W window
+open Park 4 1 S window
+open Park 4 3 S window
+person A Anna f
 person B Ben m
-person C Cora f
-person D Dan m
+person C Carl m
+person D Dana f
 person E Eli m
 person F Faye f
 person G Gus m
-silent V Vera f
-clue A is not on x
-clue B offset C * -1
-clue B offset E * -2
-clue B is on p
-clue C dist A 9
-clue D only on x
-clue E is in A|C
-clue F is border
-clue G notwith E
-clue * count 1 on s
-extra A is on s
-extra C is not sees p
-extra C is not sees 0
-extra E is in C|E
-extra E is row 1
-extra F is in D|G
-extra G only on l
-solution A=1:7:1 B=1:6:5 C=1:3:6 D=1:4:2 E=1:1:7 F=1:8:3 G=1:2:4 V=1:5:8
+silent V Vince m
+clue A is front door
+clue B dist G 9
+clue B dir G 1 1
+clue C is on 0
+clue C is line row s
+clue D dir A -1 -1
+clue D is not beside y
+clue E is not sees 1
+clue F alone
+clue G others f 0
+extra B is on s
+extra D is border
+extra E is in D|F
+extra F is not sees o
+extra F is not sees y
+extra G is on o
+solution A=1:3:4 B=1:7:7 C=1:8:5 D=1:1:3 E=1:2:8 F=1:6:2 G=1:4:1 V=1:5:6
 ''',
   '''
 case cat-expert-184
@@ -50024,68 +50027,70 @@ title The Dusty Ball of Wool in the Shop
 setting city
 rule notouch
 area A Street
-area B Bank
-area C Park
+area B Square
+area C Shop
 area D Cafe
-area E Square
-area F Shop
+area E Park
+area F Bank
 kind u sit bus
-kind f sit fence
-kind y block bank teller counter
+kind i block bin
+kind w block flower bed
+kind s block shelf
 kind t block table
 kind c sit chair
-kind h block hedge
-kind n sit bench
-kind o block long table
-kind s block shelf
-kind q block service counter
-climb y t o s q
+kind e sit tree
+kind y block bank teller counter
+kind r block floor lamp
+climb s t y
 grid City 8 8
-C.. C.. C.. B.. B.. B.. Fs. F..
-Ch4 C.. C.. By3 B.. B.. F.. F..
-Ch4 C.. C.. By3 B.. B.. Fq7 F..
-Cn. C.. C.. B.. Bc. Bt. Fq7 F..
-A.. A.. A.. A.. Au1 Au1 Au1 A..
-A.. A.. A.. Af2 Af2 Af2 A.. A..
-E.. E.. Eu6 Eu6 Eu6 D.. D.. Do5
-E.. E.. E.. E.. E.. D.. Dc. Do5
-open City 4 4 S door
-open City 4 8 S door
-open City 7 7 N door
+B.. B.. B.. Fr. F.. F.. Cs. C..
+B.. B.. Bw2 F.. F.. F.. C.. C..
+B.. Bw2 Bw2 Fy3 Fy3 F.. C.. C..
+A.. Au1 Au1 Au1 A.. A.. Ai. A..
+A.. A.. A.. A.. A.. A.. A.. A..
+E.. Ee. E.. Ee. E.. D.. D.. D..
+E.. E.. E.. E.. Ei. Dt. D.. Dt.
+E.. E.. E.. E.. E.. Dc. D.. Dc.
+open City 3 6 S door
+open City 3 8 S door
+open City 6 8 N door
+open City 1 8 N window
+open City 3 8 E window
+open City 6 6 N window
+open City 7 8 E window
+open City 8 8 S window
+open City 1 4 N window
 open City 1 4 W window
 open City 1 6 N window
-open City 2 4 W window
-open City 7 6 W window
-open City 7 8 E window
-open City 8 8 E window
-open City 1 8 E window
-open City 4 8 E window
 person A Anna f
 person B Bea f
 person C Cora f
 person D Dana f
-person E Eva f
-person F Faye f
-person G Gina f
-silent V Vera f
-clue A is not sees s
-clue A is in D|F
-clue B dist F 3
-clue C is not sees o
-clue D is row 3
-clue E with B
-clue E is beside u
-clue F is beside c
-clue G only on n
-extra A is in F
-extra B is in A|E
-extra B is in A|B
-extra C is in E
-extra D is not sees h
-extra D is not sees t
-extra E is line row u
-extra F is row 8
-solution A=1:2:8 B=1:6:7 C=1:7:2 D=1:3:5 E=1:5:4 F=1:8:6 G=1:4:1 V=1:1:3
+person E Eli m
+person F Finn m
+person G Gus m
+silent V Vlad m
+clue A is beside y
+clue B is in A|B
+clue C is line row u
+clue D alonewith G
+clue D is sees s
+clue E is in A|D
+clue F is line row i
+clue G is sees t
+clue * count 1 on c
+extra A is not sees t
+extra B is beside u
+extra B is line col u
+extra C is sees u
+extra D is line row w
+extra E is col 6
+extra E is not sees i
+extra F is line col e
+extra F is in E
+extra G is not sees r
+extra G is line col t
+solution A=1:2:4 B=1:5:3 C=1:4:1 D=1:3:7 E=1:8:6 F=1:7:2 G=1:1:8 V=1:6:5
 ''',
   '''
 case cat-expert-185
@@ -50167,70 +50172,69 @@ title The Shiny Collar Bell in the Hold
 setting ship
 rule notouch
 area A Deck
-area B Cabin
-area C Hold
-area D Bridge
-area E Galley
-area F Bow
-kind h sit corner bench
+area B Bridge
+area C Galley
+area D Bow
+area E Hold
+area F Cabin
 kind k block crate
-kind b sit bed
-kind m block cargo net
+kind y sit deckchair
 kind x block ship wheel
 kind i block kitchen worktop
-kind l sit barrel
-climb k i
+kind h sit corner bench
+kind b sit bed
+kind t block table
+kind c sit chair
+climb k i t
 grid Ship 8 8
-B.. B.. Bb2 Bb2 Ei4 Ei4 E.. E..
-B.. B.. B.. B.. E.. E.. El. E..
-A.. A.. A.. A.. A.. Ah1 A.. A..
-Ak. A.. A.. A.. Ah1 Ah1 Ak. A..
-F.. F.. F.. C.. C.. C.. Dx. D..
-F.. F.. F.. C.. Cm3 C.. D.. D..
-F.. Fh5 Fh5 C.. Cm3 C.. D.. D..
-F.. F.. Fh5 Ck. Cm3 C.. D.. Dx.
-open Ship 2 2 S door
-open Ship 2 8 S door
-open Ship 5 4 N door
-open Ship 5 8 N door
-open Ship 1 1 N window
-open Ship 1 4 N window
-open Ship 2 3 S window
-open Ship 5 5 N window
-open Ship 5 6 N window
-open Ship 7 4 W window
-open Ship 5 7 N window
-open Ship 6 8 E window
-open Ship 1 5 N window
-open Ship 1 8 N window
+D.. D.. D.. Dh2 B.. B.. B.. B..
+D.. D.. Dh2 Dh2 B.. Bx. B.. B..
+A.. A.. A.. A.. A.. A.. A.. Ak.
+A.. Ak. A.. A.. A.. Ay. A.. A..
+F.. F.. F.. Ci1 C.. E.. E.. E..
+Fc. F.. Fb3 Ci1 C.. E.. Ek. E..
+Ft. F.. Fb3 C.. C.. Ek. E.. E..
+F.. F.. F.. C.. C.. E.. E.. E..
+open Ship 2 7 S door
+open Ship 5 1 N door
+open Ship 5 5 N door
+open Ship 5 7 N door
+open Ship 1 7 N window
 open Ship 2 5 S window
+open Ship 2 5 W window
+open Ship 8 4 S window
+open Ship 5 8 E window
+open Ship 6 8 E window
+open Ship 8 8 S window
+open Ship 5 2 N window
+open Ship 6 1 W window
+open Ship 8 1 S window
 person A Anna f
 person B Bea f
-person C Carl m
-person D Dan m
-person E Eli m
-person F Finn m
+person C Cora f
+person D Dana f
+person E Eva f
+person F Faye f
 person G Gus m
 silent V Vicky f
-clue A only beside m
-clue B is line row x
-clue B is line col i
-clue C is front door
-clue D dist C 3
-clue E is beside x
-clue F is areacorner
-clue G is on h
-extra A is not sees h
-extra B is row 5
-extra C is not sees k
-extra C is not border
-extra D is row 4
-extra D is not sees b
-extra E is line row h
-extra F is not sees i
-extra F is not sees l
-extra G is col 3
-solution A=1:6:4 B=1:5:6 C=1:2:2 D=1:4:1 E=1:7:8 F=1:1:5 G=1:8:3 V=1:3:7
+clue A dir F -1 1
+clue B is beside t
+clue C is border
+clue C only beside x
+clue D offset E 1 -3
+clue D is beside i
+clue E with G
+clue F is not sees c
+clue G others m 0
+extra A is not sees y
+extra A is not sees t
+extra B is sees b
+extra D is line row b
+extra E is in D|E
+extra F is in A|D
+extra F only beside k
+extra G is in E
+solution A=1:2:4 B=1:7:2 C=1:1:6 D=1:6:5 E=1:5:8 F=1:4:3 G=1:8:7 V=1:3:1
 ''',
   '''
 case cat-expert-187
@@ -50791,69 +50795,68 @@ solution A=1:5:1 B=1:2:4 C=1:7:8 D=1:3:2 E=1:6:6 F=1:1:7 G=1:8:3 V=1:4:5
 ''',
   '''
 case cat-expert-195
-title The Lost Toy Bird in the Path
+title The Lost Toy Bird in the Rose Garden
 setting park
 rule notouch
 area A Path
-area B Cafe
-area C Rose Garden
-area D Playground
+area B Rose Garden
+area C Cafe
+area D Pond
 area E Lawn
-area F Pond
+area F Playground
 area G Stream
-closed F G
-kind n sit bench
-kind o block long table
-kind c sit chair
+closed D G
+kind a sit fence
 kind y block rose bush
-kind f block fountain
-kind g sit seesaw
-kind p sit picnic blanket
-kind e sit tree
+kind t block table
+kind c sit chair
 kind x sit rock
-kind q block reeds
+kind 1 sit park bench
+kind e sit tree
+kind g sit seesaw
 kind 0 sit plank bridge
-climb o
+climb t
 grid Park 8 8
-D.. Dg2 Dg2 A.. G.. F.. F.. F..
-D.. D.. D.. An. G.. F.. F.. F..
-Bc. Bo1 Bo1 A.. G.. Fq4 Fq4 F..
-B.. B.. B.. A.. G.. Fq4 Fx. F..
-E.. E.. E.. A.. G.. C.. C.. C..
-E.. Ee. E.. A.. G0. C.. C.. C..
-E.. Ee. Ep3 An. G.. Cy. C.. C..
-E.. E.. Ep3 A.. G0. Cf. C.. Cy.
-open Park 4 3 E door
-open Park 3 1 N window
-open Park 3 3 E window
-open Park 4 2 S window
-person A Adam m
+E.. E.. E.. E.. Ct. C.. D.. D..
+Ee. E.. E.. E.. Cc. C.. D.. D..
+E12 E12 E12 E.. Cc. Ct. Dx. Dx.
+E.. E.. E.. Ee. C.. C.. D.. D..
+A.. Aa1 Aa1 Aa1 A.. A.. A.. A..
+G.. G.. G.. G.. G0. G.. G0. G..
+B.. B.. B.. By. F.. F.. F.. F..
+B.. By. B.. B.. F.. Fg3 Fg3 F..
+open Park 4 5 S door
+open Park 1 5 W window
+open Park 1 6 E window
+open Park 2 5 W window
+person A Anna f
 person B Bea f
 person C Cora f
 person D Dan m
-person E Eva f
+person E Eli m
 person F Faye f
-person G Gina f
+person G Gus m
 silent V Vera f
-clue A is line row p
-clue B dir E 0 -1
-clue C dist B 3
-clue D is line col n
-clue E alonewith B
-clue F notwith G
-clue G is on g
-extra A is in C|G
-extra A is not sees f
-extra B is not sees 0
-extra B is not sees g
-extra C is not sees c
-extra C is not sees n
-extra D is beside n
-extra D is not border
-extra E is sees y
-extra F is sees o
-extra F is in A|E
-solution A=1:8:5 B=1:6:6 C=1:4:7 D=1:3:4 E=1:7:8 F=1:5:2 G=1:1:3 V=1:2:1
+clue A dir G 1 -1
+clue A offset F 2 *
+clue B offset D 1 3
+clue B alone
+clue C notwith E
+clue D is not sees 0
+clue E is row 2
+clue F is line row t
+clue G is sees 1
+clue G is border
+clue * count 0 on c
+extra A is not sees 1
+extra B is not sees x
+extra C only on 0
+extra D is line col y
+extra D is line col 1
+extra E is beside t
+extra F is on x
+extra G is line col a
+solution A=1:5:1 B=1:8:5 C=1:6:7 D=1:7:2 E=1:2:6 F=1:3:8 G=1:1:3 V=1:4:4
 ''',
   '''
 case cat-expert-196
@@ -50871,26 +50874,27 @@ kind m block lamp
 kind e sit tree
 kind n sit bench
 kind y block bank teller counter
-kind k block counter
-kind j sit corner bench
+kind t block table
+kind c sit chair
+kind u sit bus
 kind s block shelf
 kind q block service counter
-climb y k s q
+climb y t s q
 grid City 8 8
-B.. B.. B.. Fs. Fq5 Fs. C.. Cy2
-Be. B.. Bn. F.. Fq5 F.. C.. Cy2
+B.. B.. B.. Fs. Fq4 Fs. C.. Cy2
+Be. B.. Bn. F.. Fq4 F.. C.. Cy2
 B.. B.. B.. F.. F.. F.. C.. C..
 B.. Be. B.. F.. F.. F.. C.. C..
 A.. A.. Am. A.. A.. A.. A.. A..
 A.. Aa1 Aa1 A.. Am. A.. A.. A..
-Ej4 E.. E.. E.. E.. Dk3 D.. D..
-Ej4 Ej4 E.. E.. E.. Dk3 D.. D..
+E.. E.. E.. E.. E.. D.. D.. D..
+E.. E.. Eu3 Eu3 Eu3 Dt. Dc. D..
 open City 4 6 S door
 open City 4 7 S door
-open City 7 8 N door
+open City 7 7 N door
 open City 1 7 N window
 open City 4 8 S window
-open City 7 7 N window
+open City 7 8 N window
 open City 8 6 S window
 open City 8 6 W window
 open City 1 4 N window
@@ -50904,25 +50908,23 @@ person E Eva f
 person F Finn m
 person G Gus m
 silent V Vanda f
-clue A offset D -3 *
-clue B is not sees a
-clue C dir B -1 -1
-clue C is beside n
-clue D is col 4
+clue A dir D -1 1
+clue A with B
+clue A is not sees s
+clue B is front window
+clue C alonewith G
+clue C is line row e
+clue D only on u
 clue E only beside q
-clue F dist E 3
-clue G is not beside m
-clue G is line col m
-clue G notwith E
-clue * more C D
-extra A is line row m
-extra B is front door
-extra B is col 8
-extra C is line row y
-extra D is in D|E
-extra E is on s
-extra F is not sees k
-extra F is not sees y
+clue F dir C 1 1
+clue G is line col u
+extra B is not sees n
+extra B is not sees u
+extra C is line row q
+extra E is border
+extra F is not sees q
+extra F is in C|F
+extra G is sees e
 solution A=1:5:5 B=1:6:8 C=1:2:2 D=1:8:4 E=1:1:6 F=1:3:7 G=1:4:3 V=1:7:1
 ''',
   '''
@@ -51000,77 +51002,76 @@ title The Old Cat Treat Bag in the Cabin
 setting ship
 rule notouch
 area A Deck
-area B Galley
-area C Cabin
+area B Cabin
+area C Hold
 area D Bow
 area E Bridge
-area F Hold
-kind h sit corner bench
-kind y sit deckchair
+area F Galley
+kind q sit lifeboat
 kind l sit barrel
-kind i block kitchen worktop
-kind b sit bed
-kind t block table
-kind c sit chair
-kind x block ship wheel
 kind k block crate
-kind j sit cargo pallet
-climb i t k
+kind b sit bed
+kind r sit rug
+kind n sit long bench
+kind x block ship wheel
+kind c sit chair
+kind i block kitchen worktop
+climb k i
 grid Ship 8 8
-Dh4 Dh4 D.. D.. B.. B.. B.. Bi2
-Dh4 D.. D.. D.. B.. B.. B.. Bi2
-A.. A.. Al. A.. A.. A.. Ah1 Ah1
-A.. A.. A.. Ay. A.. A.. A.. Ah1
-Eh5 Eh5 E.. C.. C.. F.. F.. Fj6
-Eh5 E.. E.. Cc. Ct. F.. Fk. Fj6
-E.. E.. E.. C.. Cb3 F.. F.. F..
-E.. Ex. E.. C.. Cb3 F.. F.. Fk.
-open Ship 2 6 S door
-open Ship 5 3 N door
-open Ship 5 5 N door
-open Ship 5 7 N door
-open Ship 1 5 W window
-open Ship 2 5 S window
-open Ship 2 8 S window
-open Ship 5 4 N window
-open Ship 5 1 N window
-open Ship 7 1 W window
+D.. D.. D.. C.. C.. C.. F.. F..
+Dn3 Dn3 Dn3 Cl. Cl. C.. F.. Fi4
+D.. D.. D.. C.. C.. C.. F.. Fi4
+Al. A.. A.. Al. A.. A.. A.. Ak.
+A.. Aq1 Aq1 A.. A.. A.. A.. A..
+B.. B.. B.. B.. Ec. E.. E.. E..
+Bb2 B.. Br. B.. E.. Ec. E.. E..
+Bb2 B.. B.. B.. E.. E.. E.. Ex.
+open Ship 3 6 S door
+open Ship 3 7 S door
+open Ship 6 4 N door
+open Ship 6 8 N door
+open Ship 6 1 N window
 open Ship 8 1 S window
-open Ship 5 6 N window
-open Ship 5 8 N window
-open Ship 6 8 E window
+open Ship 8 4 S window
+open Ship 1 4 N window
+open Ship 2 4 W window
+open Ship 3 5 S window
+open Ship 6 5 N window
+open Ship 7 8 E window
+open Ship 8 5 S window
+open Ship 1 8 N window
+open Ship 3 8 E window
 person A Adam m
 person B Bea f
 person C Cora f
-person D Dan m
+person D Dana f
 person E Eva f
-person F Finn m
-person G Gina f
-silent V Vera f
-clue A notwith C
-clue B is on t
-clue C is in A|F
-clue C is in A|D
-clue D is beside x
-clue E others any 1
-clue E dist C 5
-clue E offset G 3 *
-clue F is line col y
-clue G is not on y
-clue * count 2 on h
-clue * more C D
-extra A is row 1
-extra C is not sees t
-extra D is line col h
-extra F is in C|F
-extra F is line col c
-extra G is in D|E
-extra G is not sees h
-solution A=1:1:7 B=1:6:5 C=1:3:6 D=1:7:2 E=1:5:3 F=1:8:4 G=1:2:1 V=1:4:8
+person F Faye f
+person G Gus m
+silent V Vlad m
+clue A is col 7
+clue B is in C|D
+clue C dist D 4
+clue C alone
+clue D is beside b
+clue E is sees n
+clue E is line col r
+clue F dist C 8
+clue F is front window
+clue G is row 6
+extra A is in A|E
+extra A is not sees l
+extra B is in B|C
+extra B is not sees c
+extra C is col 5
+extra D is line row c
+extra F is not sees x
+extra G is sees l
+solution A=1:5:7 B=1:2:6 C=1:8:5 D=1:7:2 E=1:1:3 F=1:3:8 G=1:6:4 V=1:4:1
 ''',
   '''
 case cat-expert-199
-title The Lost Sardine Tin in the Sand
+title The Lost Sardine Tin in the Cafe
 setting beach
 rule notouch
 area A Pier
@@ -51372,75 +51373,78 @@ case cat-huge-003
 title The Moonlit Fish in the Lawn
 setting park
 area A Path
-area B Cafe
-area C Playground
-area D Pond
+area B Pond
+area C Cafe
+area D Lawn
 area E Rose Garden
-area F Lawn
+area F Playground
 area G Stream
-closed D G
+closed B G
 kind n sit bench
+kind h block hedge
+kind x sit rock
+kind k block counter
 kind t block table
 kind c sit chair
-kind w sit swing
-kind a sit fence
-kind x sit rock
-kind v block duck
+kind p sit picnic blanket
+kind e sit tree
+kind 1 sit park bench
 kind y block rose bush
-kind j sit corner bench
-kind m block flower bed
+kind l sit long bench
+kind s sit slide
 kind 0 sit plank bridge
-climb t
+climb k t
 grid Park 10 10
-C.. C.. Cn. C.. C.. E.. E.. E.. Ey. E..
-Cw. C.. C.. C.. C.. E.. E.. Ej2 E.. E..
-Ca1 Ca1 Ca1 C.. C.. E.. Ej2 Ej2 E.. E..
-G.. G.. G0. G.. G.. G.. G.. G0. G.. G..
-A.. A.. A.. A.. A.. A.. An. An. A.. A..
-F.. F.. F.. F.. F.. B.. B.. D.. D.. D..
-F.. Fm3 F.. F.. F.. Bt. B.. D.. Dv. D..
-Fm3 Fm3 F.. F.. F.. Bc. Bc. D.. Dv. D..
-F.. Fa4 Fa4 Fa4 F.. B.. Bt. D.. D.. D..
-Fn. F.. F.. F.. Fn. B.. B.. D.. D.. Dx.
-open Park 6 6 N door
-open Park 6 7 N window
+D.. D.. D.. D.. D.. C.. C.. E.. Ey. E..
+Dp3 D.. D.. D.. D.. C.. C.. En. E.. E..
+Dp3 D.. D.. D.. D.. C.. C.. Ey. E.. E..
+Dn. D.. D.. D.. D.. Ct. Ck2 E.. E.. E..
+De. D.. D.. Dn. D.. Cc. Ck2 E.. E.. E..
+D.. D.. D14 D14 D14 C.. C.. El5 El5 El5
+Ah1 Ah1 An. A.. A.. A.. A.. A.. A.. A..
+G.. G.. G.. G.. G.. G.. G0. G.. G0. G..
+Bx. B.. B.. B.. B.. F.. F.. F.. F.. F..
+B.. B.. B.. B.. Bx. Fs6 Fs6 F.. F.. F..
+open Park 6 7 S door
+open Park 2 6 W window
+open Park 3 7 E window
 open Park 6 7 E window
-open Park 9 7 E window
-person A Adam m
-person B Bea f
-person C Carl m
-person D Dan m hat
-person E Eli m scarf
-person F Finn m hat
-person G Gus m hat
-person H Hugo m glasses
+person A Adam m hat,scarf
+person B Bea f glasses,scarf
+person C Carl m scarf
+person D Dana f
+person E Eli m glasses
+person F Finn m hat,glasses
+person G Gus m glasses
+person H Hana f hat,glasses,scarf
 person I Ivan m scarf
-silent V Vicky f
-clue A dir D 1 -1
-clue A is not sees m
-clue B dist H 10
-clue C is sees n
-clue D is on c
-clue E others m 0
-clue F is not sees y
-clue F is line row j
-clue G is beside c
-clue H is not in F
-clue H is col 4
-clue I is line col a
-clue I is row 4
-clue * count 1 on t
-extra A is in D|F
-extra B is beside n
-extra B is in A|F
-extra C is in C|F
+silent V Victor m
+clue A only beside n
+clue B dist H 5
+clue B only beside l
+clue C is not sees s
+clue D offset C 1 -3
+clue E is line row h
+clue F offset E 2 *
+clue F is line col y
+clue G is in B|F
+clue G is in B|E
+clue H others m 0
+clue I is col 3
+clue * count 1 on 1
+extra A is line col h
+extra B is sees y
+extra C is in C|D
+extra C is not sees 1
+extra D is not sees c
+extra D is not sees k
+extra E is not sees h
 extra E is not border
-extra E is in A
-extra F is in D|E
-extra G is line row v
-extra G is col 6
-extra H is not sees n
-solution A=1:10:2 B=1:9:1 C=1:6:5 D=1:8:7 E=1:5:9 F=1:3:10 G=1:7:6 H=1:2:4 I=1:4:3 V=1:1:8
+extra F is in C|F
+extra H is on 0
+extra I is not sees e
+extra I is in D
+solution A=1:4:2 B=1:5:9 C=1:1:4 D=1:2:1 E=1:7:6 F=1:9:8 G=1:10:5 H=1:8:7 I=1:6:3 V=1:3:10
 ''',
   '''
 case cat-huge-004
@@ -51455,75 +51459,73 @@ area F Cafe
 kind m block lamp
 kind a sit car
 kind y block bank teller counter
+kind t block table
 kind c sit chair
-kind d block clothes rack
-kind r block floor lamp
+kind s block shelf
+kind q block service counter
 kind l sit long bench
-kind e sit tree
-kind h block hedge
+kind j sit corner bench
 kind i block bin
-kind x block corner cafe counter
-climb y x
+kind h block hedge
+kind k block counter
+climb y t s q k
 grid City 10 10
-E.. E.. E.. Ei. E.. E.. C.. Cr. Cr. C..
-E.. Ei. E.. E.. E.. E.. C.. C.. C.. C..
-E.. E.. E.. E.. Eh5 Eh5 Cd3 Cd3 C.. C..
+E.. E.. E.. E.. E.. E.. C.. Cq3 C.. C..
+E.. Eh6 E.. E.. Em. E.. C.. Cq3 C.. Cs.
+E.. Eh6 Em. E.. E.. E.. C.. C.. C.. Cs.
 Am. A.. A.. Aa1 A.. A.. A.. A.. A.. A..
 A.. A.. A.. Aa1 A.. A.. Am. A.. A.. A..
 D.. D.. D.. D.. F.. F.. F.. B.. B.. B..
-D.. De. D.. Dl4 Fx6 Fx6 F.. B.. B.. B..
-D.. D.. D.. Dl4 Fx6 F.. F.. B.. Bc. B..
-D.. D.. D.. Dl4 F.. F.. F.. B.. By2 By2
-D.. D.. D.. D.. F.. F.. F.. B.. Bc. B..
-open City 3 10 S door
+Dl4 Dl4 Dl4 D.. F.. F.. Fk7 B.. B.. B..
+D.. D.. D.. D.. F.. F.. Fk7 Bc. Bt. B..
+D.. Di. D.. Dj5 F.. F.. F.. B.. By2 By2
+D.. D.. Dj5 Dj5 F.. Fc. Ft. B.. B.. B..
+open City 3 8 S door
 open City 6 6 N door
-open City 6 8 N door
+open City 6 9 N door
 open City 6 10 E window
-open City 9 10 E window
+open City 8 10 E window
 open City 10 9 S window
-open City 1 7 N window
-open City 1 10 E window
-open City 2 10 E window
-open City 6 5 N window
-open City 6 5 W window
+open City 1 9 N window
+open City 2 7 W window
+open City 3 7 S window
+open City 6 7 N window
 open City 9 5 W window
-person A Adam m glasses
-person B Bea f glasses
-person C Cora f hat,glasses
-person D Dana f hat
-person E Eva f hat
-person F Faye f
-person G Gina f glasses
-person H Hana f
-person I Ida f glasses
-silent V Vlad m
-clue A is line row i
-clue A is col 6
-clue B dist C 4
-clue C is in D|E
-clue D dir G 1 -1
-clue E dist B 11
-clue E is in F
-clue F is line row m
-clue F is line col y
-clue G is row 5
-clue H only beside y
-clue I alone
-clue I is not areacorner
-clue I is front window
-clue * group hat not border
-extra B is not sees d
-extra B is line row d
-extra C is sees e
-extra C is line col e
-extra D is in D
-extra E is not sees l
-extra F is line col r
-extra G is not sees x
-extra G is sees m
-extra H is not sees c
-extra H is line row l
-solution A=1:1:6 B=1:3:1 C=1:6:2 D=1:7:3 E=1:8:7 F=1:4:9 G=1:5:4 H=1:9:8 I=1:2:10 V=1:10:5
+open City 10 5 W window
+person A Adam m hat,glasses
+person B Bea f hat
+person C Carl m glasses,scarf
+person D Dan m
+person E Eli m hat,glasses,scarf
+person F Faye f glasses,scarf
+person G Gus m
+person H Hana f hat,glasses
+person I Ivan m scarf
+silent V Vera f
+clue A dir E -1 1
+clue A is line col m
+clue B offset C * -1
+clue B is beside j x2
+clue C others m 1
+clue D is line row t
+clue E is areacorner
+clue F is line col c
+clue F with D
+clue G is line col y
+clue G is sees m
+clue H is beside c
+clue I is row 6
+clue * count 1 on s
+extra A is not sees i
+extra C is not sees l
+extra C is col 4
+extra D is in E|F
+extra D is border
+extra E is in A|E
+extra F is line row c
+extra H is line col q
+extra I is in A|D
+solution A=1:1:7 B=1:9:3 C=1:4:4 D=1:10:5 E=1:3:1 F=1:8:6 G=1:5:9 H=1:7:8 I=1:6:2 V=1:2:10
 ''',
   '''
 case cat-huge-005
@@ -51615,83 +51617,86 @@ case cat-huge-006
 title The Unlucky Collar Bell in the Cabin
 setting ship
 area A Deck
-area B Bow
+area B Bridge
 area C Hold
-area D Galley
-area E Bridge
-area F Cabin
+area D Bow
+area E Cabin
+area F Galley
 kind n sit long bench
-kind l sit barrel
 kind k block crate
-kind a block anchor winch
-kind h sit corner bench
-kind y sit deckchair
-kind f block ladder
-kind i block kitchen worktop
-kind c sit chair
 kind x block ship wheel
+kind s block corner desk
+kind c sit chair
+kind f block ladder
 kind b sit bed
-climb k i
+kind r sit rug
+kind i block kitchen worktop
+kind l sit barrel
+climb k s i
 grid Ship 10 10
-C.. C.. C.. Cf3 D.. D.. Di4 F.. F.. F..
-C.. C.. C.. Cf3 D.. D.. Di4 F.. F.. F..
-C.. C.. Ck. Cf3 D.. Dc. D.. F.. F.. Fb6
-C.. C.. C.. C.. D.. D.. D.. F.. F.. Fb6
-A.. A.. A.. A.. A.. A.. A.. A.. Al. A..
-A.. A.. Ak. A.. An1 An1 An1 Aa. Aa. A..
-Ba. B.. B.. B.. B.. Ex. E.. E.. E.. E..
-Bh2 Bh2 B.. By. B.. E.. E.. E.. E.. E..
-Bh2 B.. B.. B.. B.. E.. En5 En5 En5 Ex.
-B.. B.. B.. B.. B.. E.. E.. Ec. E.. E..
-open Ship 4 3 S door
-open Ship 4 7 S door
-open Ship 4 8 S door
-open Ship 7 10 N door
-open Ship 1 1 N window
-open Ship 1 2 N window
-open Ship 4 4 S window
-open Ship 1 6 N window
-open Ship 4 6 S window
-open Ship 7 8 N window
-open Ship 9 6 W window
-open Ship 10 9 S window
+D.. D.. D.. C.. C.. C.. C.. F.. F.. Fi7
+D.. D.. D.. Ck. C.. C.. C.. F.. F.. Fi7
+D.. Dn5 D.. C.. Cf4 C.. Ck. F.. Fl. F..
+D.. Dn5 D.. C.. Cf4 C.. C.. F.. F.. F..
+D.. Dn5 D.. C.. Cf4 C.. C.. F.. F.. F..
+A.. A.. A.. Ak. A.. A.. A.. A.. A.. A..
+A.. A.. A.. An2 An2 An2 A.. An1 An1 An1
+B.. B.. B.. B.. Bs3 E.. E.. E.. Eb6 Eb6
+B.. B.. B.. Bs3 Bs3 Er. E.. E.. E.. E..
+B.. B.. B.. Bc. Bx. E.. E.. E.. E.. E..
+open Ship 5 7 S door
+open Ship 5 8 S door
+open Ship 8 1 N door
+open Ship 8 7 N door
+open Ship 8 3 N window
+open Ship 10 1 S window
+open Ship 10 2 S window
+open Ship 1 4 W window
+open Ship 1 5 N window
+open Ship 5 5 S window
+open Ship 8 8 N window
+open Ship 8 10 N window
+open Ship 8 10 E window
 open Ship 1 10 N window
 open Ship 1 10 E window
 open Ship 2 10 E window
-person A Adam m hat,scarf
-person B Ben m
-person C Cora f hat,glasses
-person D Dan m hat,scarf
-person E Eli m glasses
-person F Faye f scarf
-person G Gina f glasses
-person H Hana f glasses
-person I Ida f glasses
-silent V Vera f
-clue A is line col x
-clue A is front window
-clue B is line col c
-clue C is in D|F
-clue D with F
-clue E is row 1
-clue F is col 5
-clue G only beside h
-clue H offset D 3 *
-clue H is on k
-clue I is areacorner
-clue * count 1 on b
-extra A is not sees b
-extra B is row 8
-extra C is on b
-extra D is in D
-extra E is line col n
-extra E is in B|F
-extra F is line row f
-extra F is not sees c
-extra G is not sees y
-extra G is not sees n
-extra I is row 5
-solution A=1:9:6 B=1:8:8 C=1:4:10 D=1:3:7 E=1:1:9 F=1:2:5 G=1:7:2 H=1:6:3 I=1:5:1 V=1:10:4
+person A Adam m
+person B Bea f scarf
+person C Cora f hat
+person D Dana f
+person E Eli m hat,scarf
+person F Finn m scarf
+person G Gus m glasses
+person H Hana f glasses,scarf
+person I Ivan m
+silent V Viola f
+clue A is line row r
+clue A alonewith H
+clue A is beside s
+clue B only on n
+clue C others f 1
+clue C is line row k
+clue D is sees k
+clue D is in C|F
+clue D is not sees f
+clue E is col 6
+clue F dir D 0 1
+clue F alonewith I
+clue F is front door
+clue G dist E 12
+clue G is col 9
+clue H is not border
+clue I is not areacorner
+extra B is in A|F
+extra B is not sees k
+extra C is in C|D
+extra E is not sees r
+extra G is not sees l
+extra H is not sees n
+extra H is in B|E
+extra I is sees i
+extra I is line col i
+solution A=1:9:3 B=1:7:5 C=1:3:4 D=1:2:7 E=1:1:6 F=1:5:8 G=1:10:9 H=1:8:2 I=1:4:10 V=1:6:1
 ''',
   '''
 case cat-huge-007
@@ -52355,156 +52360,162 @@ case cat-huge-015
 title The Last Toy Bird in the Path
 setting park
 area A Path
-area B Playground
-area C Pond
-area D Lawn
-area E Rose Garden
-area F Cafe
+area B Cafe
+area C Rose Garden
+area D Pond
+area E Playground
+area F Lawn
 area G Stream
-closed C G
-kind a sit fence
-kind s sit slide
-kind n sit bench
-kind d sit raft
-kind x sit rock
-kind b sit boat
-kind p sit picnic blanket
-kind h block hedge
+closed D G
+kind u block bush
+kind z block corner cafe counter
 kind y block rose bush
-kind t block table
-kind c sit chair
+kind b sit boat
+kind v block duck
+kind x sit rock
+kind w sit swing
+kind h block hedge
+kind p sit picnic blanket
+kind n sit bench
+kind m block flower bed
 kind 0 sit plank bridge
-climb t
+climb z
 grid Park 10 10
-E.. E.. E.. E.. Ey. B.. Bn. Bs2 Bs2 B..
-Ey. E.. E.. E.. E.. B.. B.. B.. B.. B..
-G.. G.. G0. G.. G.. G.. G0. G.. G.. G..
-A.. A.. A.. A.. A.. Aa1 Aa1 Aa1 A.. A..
-C.. C.. Cx. F.. F.. D.. D.. Dh7 Dh7 Dn.
-C.. Cx. Cd3 F.. F.. D.. D.. D.. Dp5 Dp5
-C.. Cb4 Cd3 F.. Fc. D.. D.. D.. D.. D..
-C.. Cb4 C.. F.. Ft. D.. D.. D.. D.. D..
-C.. C.. C.. Ft. F.. Da6 Da6 Da6 D.. D..
-C.. C.. C.. Fc. F.. D.. D.. D.. D.. Dn.
-open Park 5 4 N door
-open Park 6 4 W window
-open Park 8 4 W window
-open Park 10 5 S window
-person A Anna f
-person B Ben m
-person C Carl m glasses
-person D Dan m
-person E Eva f
-person F Finn m hat
-person G Gina f hat
-person H Hana f scarf
-person I Ida f
+F.. Fn. F.. F.. F.. F.. A.. G.. Cy. C..
+Fp4 Fp4 F.. Fn. F.. F.. A.. G.. C.. Cy.
+F.. F.. F.. Fm5 F.. F.. A.. G.. C.. C..
+F.. F.. Fm5 Fm5 F.. F.. Au. G.. C.. C..
+F.. F.. Fp6 Fp6 F.. F.. A.. G.. C.. C..
+Bz1 B.. B.. B.. B.. B.. Au. G0. E.. E..
+Bz1 Bz1 B.. B.. B.. B.. A.. G.. Eh3 Eh3
+Dv. D.. D.. Dx. D.. D.. A.. G0. E.. E..
+D.. D.. D.. D.. D.. Dx. A.. G.. E.. E..
+Db2 Db2 D.. D.. D.. D.. A.. G.. Ew. E..
+open Park 7 6 E door
+open Park 6 1 W window
+open Park 6 3 N window
+open Park 7 2 S window
+person A Adam m glasses
+person B Ben m scarf
+person C Carl m
+person D Dana f
+person E Eli m
+person F Finn m glasses
+person G Gina f
+person H Hana f
+person I Ivan m glasses,scarf
 silent V Vicky f
-clue A dist E 4
-clue A is in C
-clue B dist F 7
-clue C is on s
-clue D is row 10
-clue D alonewith F
-clue E only on x
-clue F is in C|D
-clue G dist B 9
-clue G is line row y
-clue H is in F|G
-clue H is line row a
-clue I is line col a
-clue * count 0 on t
-extra A is on b
-extra B is in A|F
-extra B is line col y
-extra D is not sees n
-extra F is in D|G
-extra F is row 6
-extra G is line col s
-extra I is in B|G
-extra I is not sees s
-solution A=1:8:2 B=1:4:1 C=1:1:9 D=1:10:10 E=1:5:3 F=1:6:6 G=1:2:8 H=1:9:5 I=1:3:7 V=1:7:4
+clue A others f 1
+clue A is in C|G
+clue B is front window
+clue C is not areacorner
+clue C is line col x
+clue D offset C 2 *
+clue D is col 2
+clue E is on p
+clue F is corner
+clue G is row 9
+clue H dir E -1 0
+clue I notwith G
+clue * group f not border
+extra A is beside y
+extra B is in B|E
+extra B is not sees b
+extra C is not sees z
+extra D is in B|F
+extra E is beside m
+extra F is in D|F
+extra G is line row x
+extra G is not sees w
+extra H is in C|E
+extra H is line row m
+extra I is on 0
+solution A=1:1:10 B=1:6:3 C=1:2:6 D=1:4:2 E=1:5:4 F=1:10:1 G=1:9:7 H=1:3:9 I=1:8:8 V=1:7:5
 ''',
   '''
 case cat-huge-016
 title The Enchanted Collar Bell in the Park
 setting city
 area A Street
-area B Square
+area B Shop
 area C Bank
-area D Park
-area E Cafe
-area F Shop
+area D Cafe
+area E Square
+area F Park
+kind u sit bus
 kind m block lamp
-kind f sit fence
 kind i block bin
-kind h block hedge
-kind y block bank teller counter
-kind z block safe
+kind d block clothes rack
+kind b block bookcase
 kind r block floor lamp
+kind y block bank teller counter
 kind t block table
 kind c sit chair
-kind d block clothes rack
-climb y z t
+kind o block long table
+kind j sit corner bench
+kind w block flower bed
+kind h block hedge
+climb b y t o
 grid City 10 10
-Bh2 B.. B.. B.. C.. C.. C.. F.. F.. F..
-Bh2 Bh2 B.. B.. C.. C.. Cz. F.. F.. F..
-B.. B.. B.. B.. Cr. C.. C.. F.. Fd6 Fd6
-B.. B.. B.. B.. C.. C.. Cy3 F.. F.. Ft.
-Bm. B.. B.. B.. C.. Cz. Cy3 F.. F.. F..
-Am. A.. A.. A.. A.. A.. Ai. A.. A.. A..
-A.. A.. A.. Af1 Af1 Af1 A.. Am. A.. A..
-D.. D.. D.. D.. D.. Dh5 Et. Ec. E.. E..
-Dh4 Dh4 D.. D.. D.. Dh5 Ec. Et. E.. E..
-D.. Dh4 D.. D.. D.. D.. E.. E.. E.. E..
-open City 5 5 S door
-open City 5 8 S door
-open City 8 9 N door
-open City 1 6 N window
-open City 4 5 W window
-open City 5 7 S window
-open City 8 7 N window
-open City 8 8 N window
-open City 8 10 N window
-open City 1 10 N window
-open City 3 10 E window
-open City 5 10 E window
-person A Adam m
-person B Ben m hat
-person C Carl m
-person D Dana f
-person E Eva f hat
-person F Faye f scarf
-person G Gus m
-person H Hana f
-person I Ida f glasses,scarf
-silent V Vanda f
-clue A is front window
-clue A is in F
+F.. F.. Fh9 F.. Fh8 F.. C.. C.. C.. C..
+F.. F.. Fh9 F.. Fh8 F.. Cy4 Cy4 Cc. C..
+F.. F.. F.. F.. F.. F.. C.. C.. Ct. C..
+A.. A.. A.. A.. A.. A.. A.. Au1 Au1 Au1
+A.. A.. A.. Am. Am. A.. A.. Ai. A.. A..
+E.. E.. E.. E.. D.. D.. D.. Bd2 Bd2 B..
+E.. E.. E.. E.. D.. D.. D.. B.. B.. Bb3
+E.. E.. E.. E.. D.. D.. D.. Br. B.. Bb3
+E.. Ew7 Ej6 E.. D.. D.. Do5 B.. B.. B..
+Ew7 Ew7 Ej6 Ej6 D.. Dc. Do5 B.. B.. B..
+open City 3 7 S door
+open City 6 6 N door
+open City 6 10 N door
+open City 6 8 N window
+open City 6 9 N window
+open City 10 10 E window
+open City 1 7 N window
+open City 2 7 W window
+open City 3 9 S window
+open City 6 7 N window
+open City 8 5 W window
+open City 10 5 S window
+person A Anna f hat
+person B Bea f
+person C Cora f hat
+person D Dan m
+person E Eva f scarf
+person F Faye f
+person G Gina f
+person H Hana f glasses,scarf
+person I Ida f hat
+silent V Vera f
+clue A is line col r
+clue A alone
+clue B is in C
 clue B is not sees t
-clue C dir D 1 0
-clue C is col 2
-clue D others f 0
-clue D is row 5
-clue D is in A|C
-clue E dist F 8
-clue F is line col i
-clue G is beside z
-clue G is not sees y
-clue H is line row d
-clue I is sees h
-clue I is line col f
-clue * group hat border
-extra B is line row h
-extra B is not sees r
-extra C is in A|D
-extra E is sees f
-extra E is in A|B
-extra F is in E|F
-extra G is not border
-extra H is in B|D
-extra I is in D|E
-solution A=1:1:10 B=1:10:9 C=1:6:2 D=1:5:5 E=1:7:1 F=1:9:7 G=1:2:6 H=1:3:3 I=1:8:4 V=1:4:8
+clue C alonewith D
+clue C is front window
+clue D is col 4
+clue E is not sees j
+clue F is line col c
+clue F notwith E
+clue G only beside c
+clue H alonewith G
+clue H is line row o
+clue I is in E|F
+clue I is areacorner
+clue * count 1 on u
+extra A is in B|C
+extra B is not sees y
+extra C is not sees c
+extra D is in C|F
+extra D is not border
+extra E is in E
+extra F is not sees h
+extra G is in A|D
+extra H is line row j
+extra I is sees w
+solution A=1:7:8 B=1:1:10 C=1:2:6 D=1:3:4 E=1:8:2 F=1:4:9 G=1:10:7 H=1:9:5 I=1:6:1 V=1:5:3
 ''',
   '''
 case cat-huge-017
@@ -52595,92 +52606,96 @@ solution A=1:4:1 B=1:6:2 C=1:3:4 D=1:9:7 E=1:8:6 F=1:1:3 G=1:7:10 H=1:5:5 I=1:2:
 ''',
   '''
 case cat-huge-018
-title The Starlit Cat Treat Bag in the Bow
+title The Last Cat Treat Bag in the Bridge
 setting ship
 area A Deck
-area B Bow
-area C Hold
-area D Galley
+area B Hold
+area C Galley
+area D Bow
 area E Cabin
 area F Bridge
-kind h sit corner bench
+kind q sit lifeboat
+kind k block crate
 kind a block anchor winch
 kind l sit barrel
-kind n sit long bench
-kind y sit deckchair
-kind k block crate
 kind f block ladder
-kind i block kitchen worktop
-kind g block long table
-kind c sit chair
+kind m block cargo net
+kind e block corner counter
+kind h sit corner bench
 kind b sit bed
+kind c sit chair
 kind x block ship wheel
-climb k i g
+kind s block corner desk
+climb k e s
 grid Ship 10 10
-Fc. F.. F.. D.. Di4 Di4 Cf3 Cf3 Cf3 C..
-F.. F.. F.. D.. D.. D.. C.. C.. Ck. C..
-F.. Fx. Fc. D.. D.. D.. C.. C.. C.. C..
-F.. F.. F.. D.. Dc. D.. Cl. C.. Ck. C..
-F.. F.. Fx. Dg5 Dg5 D.. C.. Cl. C.. C..
-A.. A.. Al. Aa. A.. A.. A.. A.. A.. Ah1
-A.. A.. Al. A.. A.. A.. A.. A.. Ah1 Ah1
-B.. B.. B.. Bn2 B.. E.. E.. E.. E.. E..
-B.. B.. B.. Bn2 B.. E.. E.. Ec. E.. Eb6
-By. B.. B.. Bn2 B.. E.. E.. E.. E.. Eb6
-open Ship 5 1 S door
-open Ship 5 6 S door
-open Ship 5 7 S door
-open Ship 8 7 N door
-open Ship 1 9 N window
-open Ship 1 10 N window
-open Ship 2 10 E window
+D.. Dl. D.. Bl. Bl. B.. B.. Fc. F.. F..
+D.. D.. D.. Bm3 Bm3 Bm3 B.. F.. F.. F..
+D.. D.. D.. B.. B.. Bf2 B.. Fc. F.. F..
+D.. D.. Dh5 B.. B.. Bf2 B.. Fs7 Fs7 F..
+D.. Dh5 Dh5 B.. B.. Bf2 B.. Fs7 F.. Fx.
+D.. D.. D.. B.. B.. B.. B.. F.. F.. F..
+A.. A.. A.. A.. A.. A.. Aa. Ak. A.. A..
+A.. Ak. A.. A.. Aa. A.. Aq1 Aq1 A.. A..
+C.. C.. C.. C.. Ce4 E.. E.. Eb6 Eb6 E..
+C.. C.. C.. Ce4 Ce4 E.. E.. Ec. E.. E..
+open Ship 6 6 S door
+open Ship 6 10 S door
+open Ship 9 4 N door
+open Ship 9 10 N door
 open Ship 1 5 N window
-open Ship 1 6 N window
-open Ship 8 10 N window
-open Ship 10 6 W window
-open Ship 10 10 E window
-open Ship 1 1 N window
-open Ship 3 1 W window
-open Ship 5 1 W window
-person A Anna f hat
-person B Bea f hat
-person C Cora f glasses,scarf
-person D Dan m scarf
-person E Eva f hat,glasses
-person F Faye f
-person G Gina f
-person H Hugo m hat,scarf
-person I Ivan m hat,scarf
-silent V Victor m
-clue A offset D 1 *
-clue A is not beside x
-clue B is sees a
-clue C only beside n
-clue D offset I -2 *
-clue D only beside k
-clue E dist D 6
-clue E is line col f
-clue F is line col n
-clue G is line col l
-clue G is line row c
-clue H is on l
-clue I is not sees n
-clue * count 1 on c
-extra A is in D|F
-extra B is not sees i
-extra B is row 6
-extra C is border
-extra D is line col h
-extra E is in B|E
-extra F is sees g
-extra G is sees l
-extra H is in A|B
+open Ship 4 4 W window
+open Ship 6 4 S window
+open Ship 9 1 W window
+open Ship 10 1 W window
+open Ship 10 2 S window
+open Ship 9 7 N window
+open Ship 10 7 S window
+open Ship 10 9 S window
+open Ship 1 10 E window
+open Ship 3 10 E window
+open Ship 4 10 E window
+person A Anna f
+person B Bea f scarf
+person C Cora f scarf
+person D Dan m glasses
+person E Eva f
+person F Faye f scarf
+person G Gus m hat,glasses,scarf
+person H Hana f glasses
+person I Ida f hat,scarf
+silent V Vlad m
+clue A others m 0
+clue A is on s
+clue B others f 1
+clue C offset D * -3
+clue C is sees m
+clue D notwith H
+clue E only beside b
+clue F dir H -1 0
+clue F is beside a
+clue F is sees k
+clue G is not beside h
+clue G is line row x
+clue H is line col k
+clue I dir B 0 1
+clue I is row 2
+clue * count 1 on l
+extra A is not sees x
+extra B is in B|D
+extra B is not sees h
+extra C is not sees e
+extra D is in A|F
+extra D is not sees s
+extra E is line row b
+extra G is in A|D
+extra H is not sees b
+extra H is not sees l
 extra I is in F
-solution A=1:4:6 B=1:6:10 C=1:10:5 D=1:3:9 E=1:8:8 F=1:2:4 G=1:9:7 H=1:7:3 I=1:5:2 V=1:1:1
+solution A=1:4:9 B=1:6:6 C=1:1:5 D=1:7:8 E=1:9:7 F=1:8:4 G=1:5:3 H=1:10:2 I=1:2:10 V=1:3:1
 ''',
   '''
 case cat-huge-019
-title The Silver Sardine Tin in the Pier
+title The Last Sardine Tin in the Sand
 setting beach
 area A Cafe
 area B Pier
@@ -53326,153 +53341,158 @@ case cat-huge-027
 title The Last Feather Toy in the Lawn
 setting park
 area A Path
-area B Cafe
-area C Rose Garden
+area B Rose Garden
+area C Cafe
 area D Playground
-area E Lawn
-area F Pond
+area E Pond
+area F Lawn
 area G Stream
-closed F G
-kind h block hedge
-kind z block corner cafe counter
+closed E G
+kind u block bush
 kind y block rose bush
-kind j sit corner bench
-kind n sit bench
+kind h block hedge
+kind o block long table
+kind c sit chair
 kind w sit swing
 kind s sit slide
+kind n sit bench
+kind 2 block waterfall
+kind x sit rock
+kind 3 block bamboo
 kind l sit long bench
-kind v block duck
-kind q block reeds
-kind d sit raft
 kind 0 sit plank bridge
-climb z
+climb o
 grid Park 10 10
-D.. D.. D.. B.. Bz2 E.. En. E.. El6 E..
-D.. Ds4 D.. Bz2 Bz2 E.. E.. E.. El6 E..
-D.. Ds4 D.. B.. B.. E.. E.. E.. El6 E..
-Dw. D.. Dw. B.. B.. E.. E.. Eh5 Eh5 E..
-Ah1 Ah1 A.. A.. A.. A.. A.. A.. A.. A..
-G.. G.. G.. G.. G.. G.. G0. G.. G.. G0.
-Fd8 Fv. F.. Fv. F.. C.. C.. C.. C.. C..
-Fd8 F.. F.. F.. F.. Cy. C.. C.. Cj3 Cj3
-F.. F.. F.. Fq7 F.. C.. Cy. C.. C.. Cj3
-F.. F.. F.. Fq7 Fq7 C.. Cn. C.. C.. C..
-open Park 4 5 S door
-open Park 1 4 W window
-open Park 2 5 E window
-open Park 3 4 W window
-person A Adam m
-person B Bea f
-person C Cora f hat
-person D Dana f
-person E Eva f hat,glasses,scarf
-person F Faye f hat
+E.. Ex. E.. G.. A.. D.. D.. Dw. D.. D..
+E.. E.. E.. G.. A.. D.. D.. D.. D.. Dn.
+E.. E2. E.. G.. A.. D.. D.. D.. Ds3 Ds3
+E.. Ex. E.. G.. A.. C.. C.. C.. Cc. Co2
+E.. E.. E.. G.. A.. C.. C.. C.. C.. Co2
+B.. B.. B.. G0. Au. F.. F.. F.. F.. Fl5
+Bh1 B.. B.. G.. A.. F.. F.. F.. F.. Fl5
+Bh1 B.. B.. G.. Au. F.. F.. F.. F.. Fl5
+B.. B.. By. G.. A.. F34 F.. F.. F.. F..
+B.. B.. By. G0. A.. F34 F.. F.. F.. F..
+open Park 4 6 W door
+open Park 4 9 N window
+open Park 4 10 N window
+open Park 5 7 S window
+person A Anna f
+person B Ben m hat,glasses,scarf
+person C Carl m hat,glasses,scarf
+person D Dana f glasses,scarf
+person E Eli m hat,scarf
+person F Faye f
 person G Gus m
-person H Hana f hat,glasses
-person I Ida f
-silent V Val m
-clue A dir C 1 1
-clue B is sees l
-clue C is beside y
-clue D dist F 10
-clue D only on j
-clue E others f 0
-clue F is beside h
-clue G is front door
-clue H dir A 1 -1
-clue I is on s
-extra A is line col j
-extra A is line col l
-extra B is in B
-extra C is not sees j
-extra C is not border
-extra D is row 8
-extra E is in A|G
-extra F is not sees n
-extra F is line row h
-extra H is in C
-extra H is sees n
-solution A=1:9:9 B=1:2:4 C=1:7:6 D=1:8:10 E=1:6:7 F=1:5:3 G=1:4:5 H=1:10:8 I=1:3:2 V=1:1:1
+person H Hana f hat
+person I Ivan m hat,glasses,scarf
+silent V Vince m
+clue A is line row 0
+clue B is line col n
+clue B is row 7
+clue C dir F 0 -1
+clue C is in A|G
+clue D others m 0
+clue E only beside w
+clue F is in A|B
+clue G only beside o
+clue H is sees n
+clue I dir A 1 -1
+clue I is not beside y
+clue I notwith A
+extra A is in F|G
+extra A is not sees 3
+extra C is border
+extra D is line col 2
+extra D is in E|G
+extra E is row 1
+extra F is sees u
+extra F is not sees c
+extra H is not sees w
+extra H is row 2
+solution A=1:6:8 B=1:7:10 C=1:10:4 D=1:4:2 E=1:1:7 F=1:3:5 G=1:5:9 H=1:2:6 I=1:9:1 V=1:8:3
 ''',
   '''
 case cat-huge-028
-title The Last Cat Treat Bag in the Cafe
+title The Last Cat Treat Bag in the Bank
 setting city
 area A Street
-area B Square
-area C Cafe
-area D Bank
-area E Shop
-area F Park
+area B Bank
+area C Park
+area D Shop
+area E Cafe
+area F Square
 kind u sit bus
 kind i block bin
-kind h block hedge
-kind m block lamp
-kind x block corner cafe counter
-kind c sit chair
 kind y block bank teller counter
-kind z block safe
+kind w block flower bed
+kind m block lamp
+kind s block shelf
 kind d block clothes rack
 kind t block table
+kind x block corner cafe counter
 kind e sit tree
-kind f sit fence
-climb x y z t
+kind n sit bench
+climb y s t x
 grid City 10 10
-B.. B.. B.. B.. C.. C.. C.. Et. E.. Ed5
-Bh2 B.. B.. B.. C.. Cx3 Cx3 E.. E.. Ed5
-Bh2 Bh2 Bm. B.. C.. Cx3 C.. E.. E.. E..
-Bm. B.. B.. B.. C.. C.. Cc. E.. E.. E..
-A.. A.. A.. Ai. A.. A.. Au1 Au1 Au1 A..
-A.. A.. A.. A.. A.. A.. Ai. A.. A.. A..
-F.. Ff6 Ff6 Ff6 F.. F.. D.. D.. D.. D..
-F.. F.. F.. Fe. F.. F.. D.. Dz. Dy4 Dy4
-F.. F.. F.. F.. F.. Fe. D.. D.. D.. D..
-F.. F.. F.. F.. F.. F.. D.. D.. D.. Dz.
+C.. C.. C.. C.. B.. B.. B.. E.. E.. E..
+C.. C.. C.. Cw3 By2 By2 B.. E.. E.. Ex5
+C.. C.. Cw3 Cw3 B.. B.. B.. E.. Ex5 Ex5
+Cm. C.. C.. C.. B.. B.. B.. E.. E.. E..
+A.. A.. A.. A.. A.. A.. A.. Ai. A.. A..
+Au1 Au1 Au1 A.. A.. Ai. A.. A.. A.. A..
+F.. F.. F.. F.. F.. F.. D.. D.. D.. D..
+F.. F.. Fe. F.. F.. Fn. Ds. Dt. Dd4 Dd4
+Fu6 Fu6 Fu6 Fn. F.. F.. D.. D.. D.. D..
+Fi. F.. F.. Fe. F.. F.. D.. D.. D.. D..
 open City 4 5 S door
 open City 4 10 S door
 open City 7 8 N door
+open City 1 5 N window
 open City 1 5 W window
-open City 1 7 N window
-open City 4 6 S window
-open City 7 10 N window
-open City 9 10 E window
+open City 1 6 N window
+open City 7 9 N window
+open City 9 7 W window
 open City 10 7 W window
-open City 1 9 N window
 open City 1 10 N window
-open City 3 10 E window
+open City 2 10 E window
+open City 4 10 E window
 person A Adam m
-person B Ben m hat,glasses
-person C Carl m hat,scarf
+person B Ben m
+person C Cora f hat,glasses
 person D Dan m hat
-person E Eli m hat
-person F Finn m glasses
-person G Gus m hat
-person H Hana f hat,glasses
-person I Ivan m glasses
-silent V Vlad m
-clue A only beside h
-clue B is beside x
-clue C is beside t
-clue D is sees f
-clue E is in A|C
-clue F dist G 7
-clue F only beside u
-clue G offset C * -1
-clue H is line row x
-clue I is col 1
-clue I is sees z
-clue * count 1 on y
-extra A is col 2
-extra B is line row t
-extra D is not sees e
-extra D only beside f
-extra E is not border
-extra E is line row i
-extra F is line col z
-extra G is line row e
-extra H is in B|C
-extra H is row 3
-solution A=1:4:2 B=1:1:6 C=1:2:8 D=1:7:5 E=1:6:3 F=1:5:10 G=1:9:7 H=1:3:4 I=1:10:1 V=1:8:9
+person E Eli m scarf
+person F Finn m scarf
+person G Gus m
+person H Hana f hat,glasses,scarf
+person I Ida f glasses
+silent V Vera f
+clue A offset E 2 -1
+clue A only on u
+clue B is beside u
+clue C dir I -1 1
+clue C is in A|E
+clue D is sees x
+clue D others m 1
+clue E is not beside u
+clue F others glasses 1
+clue F is row 7
+clue G offset A * -2
+clue H is line col d
+clue H is line row e
+clue I is on y
+clue I is col 6
+extra A is in A|B
+extra B is line col u
+extra B is not sees n
+extra C is not sees y
+extra D is in A|F
+extra E is not sees x
+extra E is in A|C
+extra F is in D|E
+extra G is not sees u
+extra G is in C|F
+solution A=1:6:3 B=1:8:2 C=1:1:8 D=1:5:10 E=1:4:4 F=1:7:7 G=1:3:1 H=1:10:9 I=1:2:6 V=1:9:5
 ''',
   '''
 case cat-huge-029
@@ -53565,87 +53585,88 @@ case cat-huge-030
 title The Magic Sock in the Deck
 setting ship
 area A Deck
-area B Cabin
-area C Hold
-area D Galley
-area E Bow
-area F Bridge
-kind y sit deckchair
-kind a block anchor winch
-kind p sit rope coil
-kind b sit bed
-kind t block table
-kind c sit chair
-kind k block crate
-kind j sit cargo pallet
-kind e block corner counter
+area B Galley
+area C Bow
+area D Hold
+area E Bridge
+area F Cabin
 kind n sit long bench
+kind p sit rope coil
+kind i block kitchen worktop
 kind l sit barrel
+kind k block crate
+kind m block cargo net
 kind x block ship wheel
-climb t k e
+kind h sit corner bench
+kind b sit bed
+kind s block corner desk
+kind c sit chair
+climb i k s
 grid Ship 10 10
-F.. F.. Fx. D.. D.. D.. C.. C.. C.. C..
-F.. F.. Fn5 D.. D.. De3 Cj2 C.. Ck. C..
-F.. F.. Fn5 D.. De3 De3 Cj2 C.. C.. C..
-F.. F.. Fn5 D.. D.. D.. C.. C.. C.. Ck.
-A.. A.. A.. Ay. A.. A.. A.. Aa. A.. A..
-A.. A.. A.. A.. Ap. A.. A.. Ay. A.. Aa.
-E.. E.. En4 En4 En4 B.. B.. B.. B.. B..
-E.. E.. E.. E.. E.. B.. Bc. Bt. B.. B..
-E.. E.. Ey. E.. El. Bb1 B.. B.. B.. B..
-E.. E.. El. E.. E.. Bb1 B.. Bt. Bc. B..
-open Ship 4 2 S door
-open Ship 4 5 S door
-open Ship 4 9 S door
-open Ship 7 9 N door
-open Ship 7 7 N window
-open Ship 7 10 N window
-open Ship 10 10 E window
-open Ship 1 8 N window
+C.. C.. C.. F.. F.. Fb7 D.. D.. D.. D..
+C.. C.. C.. F.. Fs8 Fb7 D.. Dl. D.. D..
+Cn4 C.. C.. Fs8 Fs8 Fc. Dk. D.. D.. Dm5
+Cn4 C.. C.. F.. F.. F.. D.. D.. Dk. Dm5
+Cn4 C.. C.. F.. F.. F.. D.. D.. D.. Dm5
+A.. A.. Ap. A.. A.. An1 An1 An1 A.. A..
+A.. A.. A.. Ap. A.. A.. A.. A.. A.. A..
+Ex. Eh6 Eh6 E.. E.. B.. Bi2 Bi2 B.. Bl.
+E.. E.. Eh6 E.. E.. Bi3 B.. B.. B.. B..
+E.. E.. E.. E.. E.. Bi3 B.. B.. B.. B..
+open Ship 5 4 S door
+open Ship 5 9 S door
+open Ship 8 5 N door
+open Ship 8 6 N door
+open Ship 8 9 N window
+open Ship 9 10 E window
+open Ship 10 10 S window
+open Ship 1 7 N window
+open Ship 1 9 N window
 open Ship 3 10 E window
-open Ship 4 8 S window
+open Ship 8 1 N window
+open Ship 8 1 W window
+open Ship 10 4 S window
 open Ship 1 4 N window
-open Ship 4 6 S window
-open Ship 1 1 W window
-open Ship 1 2 N window
-open Ship 4 1 S window
-person A Anna f glasses
-person B Ben m glasses,scarf
+open Ship 1 6 N window
+open Ship 5 4 W window
+person A Anna f hat
+person B Bea f hat
 person C Carl m glasses
-person D Dana f hat
-person E Eva f
-person F Finn m glasses
-person G Gus m
-person H Hugo m hat
-person I Ivan m scarf
-silent V Vicky f
-clue A is in F
-clue A is row 2
-clue B offset I * -2
-clue C is sees a
-clue C is line row l
-clue D only beside j
-clue E is line col x
-clue F is beside n
-clue G is line row e
-clue H is sees b
-clue I is beside a
-clue I others glasses 1
-clue * group f not border
-extra A is sees n
-extra B is line row y
-extra B is sees e
-extra D is sees k
-extra E is in D|E
-extra E is not sees n
-extra F is line row c
-extra F is not sees y
-extra G is in A|D
-extra G is line col y
-extra H is beside c
-extra H is row 9
-extra I is not sees k
-solution A=1:2:2 B=1:5:6 C=1:10:10 D=1:4:7 E=1:7:3 F=1:8:5 G=1:3:4 H=1:9:9 I=1:6:8 V=1:1:1
+person D Dan m scarf
+person E Eva f hat
+person F Faye f
+person G Gus m glasses,scarf
+person H Hugo m
+person I Ivan m hat
+silent V Victor m
+clue A is line row h
+clue B is line col n
+clue B is sees m
+clue C dist G 9
+clue C is front door
+clue D is col 4
+clue E others glasses 1
+clue F is sees i
+clue G offset I * 1
+clue H only on i
+clue H is line col k
+clue I is in A|D
+clue * group scarf not border
+clue * count 1 on c
+extra A is in A|E
+extra A is not border
+extra B is line col l
+extra C is not sees s
+extra D is in D|F
+extra D is not sees c
+extra E is in C|D
+extra E is not sees l
+extra F is not sees k
+extra F is sees l
+extra G is in C
+extra G is beside n
+extra I is sees x
+solution A=1:9:5 B=1:5:8 C=1:6:9 D=1:2:4 E=1:1:3 F=1:10:10 G=1:4:2 H=1:8:7 I=1:7:1 V=1:3:6
 ''',
   '''
 case cat-huge-031
@@ -54314,159 +54335,159 @@ solution A=1:3:6 B=1:10:1 C=1:2:10 D=1:1:9 E=1:5:5 F=1:8:8 G=1:9:2 H=1:7:7 I=1:6
 ''',
   '''
 case cat-huge-039
-title The Dusty Sardine Tin in the Cafe
+title The Silver Sardine Tin in the Cafe
 setting park
 area A Path
-area B Pond
-area C Lawn
-area D Cafe
-area E Playground
-area F Rose Garden
+area B Cafe
+area C Rose Garden
+area D Playground
+area E Lawn
+area F Pond
 area G Stream
-closed B G
-kind n sit bench
-kind x sit rock
-kind v block duck
-kind m block flower bed
-kind e sit tree
+closed F G
+kind h block hedge
 kind u block bush
 kind z block corner cafe counter
-kind c sit chair
-kind g sit seesaw
 kind y block rose bush
+kind n sit bench
+kind s sit slide
+kind p sit picnic blanket
+kind d sit raft
+kind v block duck
 kind 0 sit plank bridge
 climb z
 grid Park 10 10
-C.. C.. C.. C.. C.. D.. D.. E.. E.. E..
-C.. C.. C.. Ce. C.. D.. Dz2 E.. E.. En.
-C.. C.. C.. C.. C.. Dz2 Dz2 Eg3 Eg3 E..
-Cn. Cu. Cm1 C.. C.. D.. D.. E.. E.. E..
-C.. Cm1 Cm1 C.. C.. D.. D.. E.. E.. E..
-C.. Cu. C.. C.. C.. Dc. D.. E.. E.. En.
-A.. An. An. A.. A.. A.. A.. A.. A.. A..
-G.. G.. G.. G.. G.. G.. G0. G.. G0. G..
-B.. B.. B.. B.. B.. F.. F.. Fy. F.. F..
-B.. B.. B.. Bv. Bx. F.. F.. F.. Fy. F..
-open Park 6 7 S door
-open Park 1 6 W window
-open Park 2 7 E window
-open Park 6 7 E window
-person A Anna f hat
-person B Ben m
-person C Cora f hat
-person D Dana f hat,glasses
-person E Eli m
-person F Faye f glasses
-person G Gus m hat,scarf
-person H Hugo m glasses,scarf
-person I Ida f hat
-silent V Vince m
-clue A dir E -1 -1
-clue A is on e
-clue B dist G 6
-clue C is beside m
-clue C is beside u
-clue D is sees m
-clue E is in C|D
-clue F is in D|G
-clue G is line row m
-clue H is in B|F
-clue H is line col y
-clue I is beside n
-clue * group m not border
-extra B is col 2
-extra B is not sees e
-extra D is row 5
-extra E is in A|D
-extra F is on 0
-extra G is in B|C
-extra G is row 4
-extra I is in B|E
-extra I is not sees g
-solution A=1:2:4 B=1:7:2 C=1:6:3 D=1:5:1 E=1:3:6 F=1:8:7 G=1:4:5 H=1:9:9 I=1:1:10 V=1:10:8
+F.. F.. F.. F.. F.. C.. C.. C.. Cy. C..
+F.. Fd7 F.. Fv. F.. C.. C.. C.. C.. Cy.
+F.. Fd7 F.. F.. F.. C.. Cn. C.. C.. C..
+G.. G.. G.. G.. G.. G.. G.. G0. G.. G0.
+A.. Ah1 Ah1 A.. A.. A.. A.. Au. A.. A..
+D.. D.. D.. B.. B.. E.. E.. E.. E.. E..
+D.. D.. D.. B.. B.. E.. E.. Ep4 Ep4 E..
+D.. D.. D.. B.. B.. Eh6 E.. E.. E.. E..
+Dn. Ds3 Ds3 Bz2 Bz2 Eh6 E.. Ep5 E.. E..
+D.. D.. D.. Bz2 B.. E.. En. Ep5 E.. E..
+open Park 6 5 N door
+open Park 6 5 E window
+open Park 7 5 E window
+open Park 10 5 E window
+person A Adam m hat,scarf
+person B Bea f hat
+person C Carl m glasses,scarf
+person D Dan m
+person E Eli m hat,scarf
+person F Faye f hat
+person G Gina f scarf
+person H Hugo m
+person I Ida f
+silent V Val m
+clue A dist D 8
+clue B dir H 0 1
+clue B is corner
+clue C is on s
+clue D is beside y
+clue E others hat 1
+clue E is not sees n
+clue F offset G * -2
+clue F is beside h
+clue G notwith C
+clue H is line col z
+clue I is front window
+extra A is not sees s
+extra A is not sees y
+extra B is in C|D
+extra D is line row d
+extra E is not sees h
+extra F is in E|F
+extra G only on 0
+extra H is line col v
+extra H is not sees p
+extra I is col 5
+extra I is not border
+solution A=1:3:2 B=1:1:10 C=1:9:3 D=1:2:9 E=1:10:7 F=1:7:6 G=1:4:8 H=1:5:4 I=1:6:5 V=1:8:1
 ''',
   '''
 case cat-huge-040
 title The Vanishing Sock in the Shop
 setting city
 area A Street
-area B Park
+area B Cafe
 area C Square
-area D Cafe
-area E Bank
-area F Shop
-kind a sit car
-kind i block bin
+area D Park
+area E Shop
+area F Bank
+kind u sit bus
 kind h block hedge
-kind w block flower bed
-kind p sit picnic blanket
-kind j sit corner bench
-kind x block corner cafe counter
-kind t block table
+kind i block bin
+kind o block long table
 kind c sit chair
+kind l sit long bench
+kind n sit bench
+kind e sit tree
+kind d block clothes rack
+kind t block table
 kind y block bank teller counter
-kind r block floor lamp
 kind z block safe
-kind s block shelf
-kind b block bookcase
-climb x t y z s b
+climb o t y z
 grid City 10 10
-C.. C.. C.. C.. C.. Cj5 Ey8 E.. E.. E..
-C.. C.. Cj6 C.. Cj5 Cj5 Ey8 E.. E.. Er.
-C.. C.. Cj6 Cj6 C.. C.. Ez. E.. E.. E..
-A.. A.. Aa1 A.. A.. Ai. A.. A.. Ah2 Ah2
-A.. A.. Aa1 A.. A.. A.. A.. A.. Ah2 A..
-B.. B.. B.. B.. F.. F.. F.. D.. D.. D..
-B.. B.. B.. B.. F.. Fs. F.. D.. D.. D..
-B.. B.. Bp4 Bp4 F.. F.. F.. D.. D.. D..
-B.. B.. Bw3 B.. F.. F.. F.. Dx7 D.. Dc.
-B.. Bw3 Bw3 B.. Fb9 Fb9 Fs. Dx7 Dx7 Dt.
-open City 3 8 S door
-open City 6 5 N door
-open City 6 8 N door
-open City 6 10 N window
-open City 7 10 E window
+D.. D.. D.. De. Di. D.. E.. E.. E.. E..
+D.. D.. D.. De. D.. D.. Ed6 Ed6 E.. E..
+D.. Dl5 Dl5 Dl5 D.. D.. E.. E.. E.. Et.
+Ai. A.. A.. A.. A.. Au1 Au1 Au1 A.. A..
+A.. A.. Ah2 Ah2 Ai. A.. A.. A.. A.. A..
+C.. Cl4 C.. C.. Fy8 F.. F.. B.. B.. B..
+C.. Cl4 C.. Cn. Fy8 F.. F.. Bc. Bo3 B..
+C.. Cl4 C.. C.. F.. F.. Fy7 B.. Bo3 B..
+C.. C.. Cn. C.. F.. F.. Fy7 B.. B.. B..
+C.. C.. C.. C.. F.. F.. Fz. B.. B.. B..
+open City 3 9 S door
+open City 6 7 N door
+open City 6 10 N door
+open City 6 10 E window
 open City 8 10 E window
-open City 1 7 W window
-open City 2 7 W window
+open City 10 9 S window
+open City 1 8 N window
+open City 2 10 E window
 open City 3 7 W window
-open City 6 7 N window
-open City 9 5 W window
-open City 10 6 S window
-person A Anna f hat,scarf
-person B Bea f hat,glasses
-person C Cora f scarf
-person D Dana f hat
-person E Eli m hat
-person F Finn m glasses
-person G Gina f hat
+open City 6 5 N window
+open City 6 5 W window
+open City 7 5 W window
+person A Anna f hat,glasses
+person B Ben m hat
+person C Carl m glasses
+person D Dan m hat,glasses
+person E Eli m
+person F Faye f
+person G Gus m
 person H Hugo m
-person I Ivan m hat,glasses,scarf
-silent V Viola f
-clue A is row 2
-clue A is line col b
-clue B alone
-clue B is not sees y
-clue C dist A 7
-clue D others f 1
-clue E is row 7
-clue E is not border
-clue F is row 1
-clue G offset D -1 *
-clue G is beside x
-clue G alonewith E
-clue H is border
-clue H is row 5
-clue I is sees p
-clue I is line row s
-extra B is not sees h
-extra C is in B
-extra C is line col p
-extra D is beside w
-extra E is in D
-extra F is line col j
-extra I is col 4
-solution A=1:2:6 B=1:3:10 C=1:6:3 D=1:9:2 E=1:7:9 F=1:1:5 G=1:8:8 H=1:5:1 I=1:10:4 V=1:4:7
+person I Ivan m hat,glasses
+silent V Vera f
+clue A is not sees o
+clue B is line row n
+clue B is on l
+clue C alonewith I
+clue C is row 9
+clue D dir G 0 1
+clue E only beside u
+clue E is line col c
+clue F is beside d
+clue G diag D
+clue G only beside i
+clue H is row 3
+clue H is not beside l
+clue I is in C|F
+clue * count 1 on y
+extra A is row 10
+extra A is in B|D
+extra C is in F
+extra D is in A
+extra D is not sees h
+extra F is not sees t
+extra G is not sees u
+extra H is not sees e
+extra I is not sees y
+extra I is line row l
+solution A=1:10:10 B=1:7:2 C=1:9:6 D=1:4:7 E=1:5:8 F=1:2:9 G=1:1:4 H=1:3:3 I=1:6:5 V=1:8:1
 ''',
   '''
 case cat-huge-041
@@ -54557,81 +54578,84 @@ case cat-huge-042
 title The Favourite Kitten in the Bridge
 setting ship
 area A Deck
-area B Cabin
-area C Bridge
-area D Bow
-area E Hold
-area F Galley
-kind k block crate
-kind a block anchor winch
-kind l sit barrel
-kind b sit bed
-kind o block reading lamp
-kind x block ship wheel
+area B Galley
+area C Cabin
+area D Hold
+area E Bow
+area F Bridge
 kind h sit corner bench
-kind m block cargo net
+kind l sit barrel
+kind p sit rope coil
 kind e block corner counter
-climb k e
+kind b sit bed
+kind t block table
+kind c sit chair
+kind f block ladder
+kind k block crate
+kind n sit long bench
+kind x block ship wheel
+climb e t k
 grid Ship 10 10
-Em5 E.. E.. E.. C.. C.. C.. F.. F.. F..
-Em5 E.. E.. E.. C.. C.. Cx. F.. F.. F..
-Em5 E.. E.. E.. C.. Ch2 Ch2 F.. F.. Fe6
-E.. El. E.. E.. C.. C.. Ch2 F.. Fe6 Fe6
-Em4 Em4 Em4 E.. C.. C.. C.. F.. F.. F..
-Al. Aa. A.. A.. Al. A.. A.. A.. Ak. A..
-A.. A.. A.. Ak. A.. A.. A.. A.. A.. A..
-Dh3 Dh3 D.. D.. D.. Bb1 Bb1 B.. B.. B..
-Dh3 D.. D.. D.. D.. B.. Bo. B.. B.. B..
-Dl. D.. D.. D.. D.. B.. B.. B.. Bo. B..
-open Ship 5 4 S door
-open Ship 5 6 S door
-open Ship 5 8 S door
-open Ship 8 9 N door
-open Ship 8 7 N window
-open Ship 10 6 S window
+F.. F.. F.. C.. C.. C.. D.. D.. D.. D..
+F.. F.. F.. Cb3 C.. C.. D.. Dk. Dk. D..
+F.. Fn6 F.. Cb3 C.. Cc. D.. D.. D.. D..
+F.. Fn6 F.. C.. C.. Ct. D.. D.. D.. D..
+F.. Fn6 F.. C.. C.. Cc. Df4 Df4 Df4 D..
+F.. F.. Fx. C.. C.. Ct. D.. Dl. Dl. D..
+Al. A.. A.. A.. A.. Ah1 A.. A.. A.. A..
+A.. A.. Ap. A.. Ah1 Ah1 A.. A.. A.. A..
+E.. E.. E.. E.. E.. B.. B.. B.. B.. Be2
+E.. E.. En5 En5 En5 B.. B.. B.. Be2 Be2
+open Ship 6 2 S door
+open Ship 6 4 S door
+open Ship 6 7 S door
+open Ship 9 8 N door
+open Ship 9 6 W window
+open Ship 10 6 W window
 open Ship 10 10 S window
-open Ship 1 7 N window
-open Ship 5 5 S window
-open Ship 1 1 N window
-open Ship 1 4 N window
+open Ship 1 6 N window
+open Ship 6 6 S window
+open Ship 1 10 E window
+open Ship 4 10 E window
+open Ship 6 9 S window
+open Ship 1 1 W window
+open Ship 1 2 N window
 open Ship 5 1 W window
-open Ship 1 9 N window
-open Ship 1 10 N window
-open Ship 5 10 S window
-person A Anna f hat
-person B Ben m scarf
-person C Cora f
-person D Dana f hat
+person A Anna f glasses
+person B Bea f
+person C Carl m hat,glasses,scarf
+person D Dana f
 person E Eli m hat
-person F Finn m scarf
-person G Gus m hat,glasses
-person H Hana f hat,scarf
-person I Ivan m hat,glasses,scarf
-silent V Vicky f
-clue A offset C 3 *
-clue A is not sees o
-clue B others any 2
-clue C alonewith F I
-clue C is line col b
-clue D only beside l
-clue E is corner
-clue F is not sees l
-clue G is on h
-clue H is sees h
-clue H is row 10
-clue I is beside h
-clue * count 1 on h
-extra A is in A|C
-extra B is in D|F
-extra B is in C|D
-extra C is line col h
-extra D is front door
-extra E is in B|F
-extra F is not sees x
-extra F is in B|C
-extra G is row 8
-extra I is line col l
-solution A=1:7:8 B=1:9:3 C=1:4:6 D=1:6:4 E=1:1:10 F=1:5:7 G=1:8:2 H=1:10:1 I=1:3:5 V=1:2:9
+person F Faye f hat,scarf
+person G Gina f hat
+person H Hugo m
+person I Ida f glasses
+silent V Vlad m
+clue A is on n
+clue B offset H 1 -2
+clue B is in C
+clue C is corner
+clue D is not sees k
+clue D is beside f
+clue E is line col b
+clue F offset D 3 *
+clue F only beside p
+clue G is line row l
+clue H others any 3
+clue H is border
+clue I dir C 0 1
+extra A is line row c
+extra B is beside c
+extra C is in D|E
+extra D is line row t
+extra E is in A|E
+extra E is not sees h
+extra F is sees h
+extra G is sees l
+extra G is in D|F
+extra H is col 8
+extra I is in C|D
+solution A=1:5:2 B=1:2:6 C=1:10:1 D=1:4:7 E=1:9:4 F=1:7:3 G=1:6:10 H=1:1:8 I=1:3:9 V=1:8:5
 ''',
   '''
 case cat-huge-043
@@ -55284,156 +55308,155 @@ case cat-huge-051
 title The Beloved Mouse in the Path
 setting park
 area A Path
-area B Cafe
-area C Lawn
-area D Rose Garden
-area E Playground
-area F Pond
+area B Rose Garden
+area C Playground
+area D Pond
+area E Lawn
+area F Cafe
 area G Stream
-closed F G
-kind l sit long bench
-kind o block long table
-kind c sit chair
+closed D G
 kind n sit bench
-kind h block hedge
 kind y block rose bush
-kind w sit swing
+kind h block hedge
 kind s sit slide
 kind d sit raft
+kind q block reeds
+kind p sit picnic blanket
+kind u block bush
+kind o block long table
+kind c sit chair
 kind 0 sit plank bridge
 climb o
 grid Park 10 10
-E.. E.. E.. Ew. E.. Al1 G.. Fd6 F.. F..
-E.. Ew. E.. E.. E.. Al1 G.. Fd6 F.. F..
-E.. E.. E.. Es5 Es5 Al1 G.. F.. F.. F..
-B.. B.. Bo2 Bo2 B.. A.. G.. F.. F.. F..
-B.. B.. B.. Bc. B.. A.. G.. F.. Fd7 Fd7
-C.. C.. C.. Ch4 Ch4 A.. G0. D.. D.. D..
-C.. Cl3 Cl3 Cl3 Ch4 A.. G.. D.. D.. Dn.
-C.. C.. C.. C.. C.. A.. G.. D.. D.. D..
-C.. C.. C.. Cn. C.. A.. G.. Dn. Dy. D..
-C.. Cn. C.. C.. C.. A.. G0. Dy. D.. D..
-open Park 5 5 E door
+C.. C.. C.. C.. A.. G.. D.. Dq4 D.. D..
+C.. C.. Cn. C.. An. G.. Dq4 Dq4 Dd3 Dd3
+C.. Cs2 Cs2 C.. A.. G.. D.. D.. D.. D..
+Fo7 F.. F.. F.. A.. G.. D.. D.. D.. D..
+Fo7 Fc. F.. F.. A.. G.. D.. D.. D.. D..
+E.. E.. E.. Ep6 A.. G.. B.. B.. B.. B..
+E.. E.. E.. Ep6 A.. G0. B.. B.. By. B..
+E.. E.. E.. E.. An. G.. Bh1 Bh1 B.. By.
+Eu. Eu. E.. E.. A.. G0. B.. Bh1 B.. B..
+Ep5 Ep5 E.. E.. A.. G.. B.. B.. B.. B..
+open Park 4 4 E door
+open Park 4 1 W window
+open Park 4 3 N window
 open Park 4 4 N window
-open Park 4 5 E window
-open Park 5 1 W window
-person A Adam m scarf
-person B Bea f scarf
-person C Carl m glasses,scarf
-person D Dana f
-person E Eva f glasses,scarf
-person F Faye f hat,scarf
-person G Gus m hat
-person H Hugo m hat,glasses,scarf
-person I Ivan m glasses
-silent V Vanda f
-clue A dist H 6
-clue A is line col w
-clue B is in B
-clue C dir A -1 0
-clue C others hat 2
-clue C is areacorner
-clue D is not beside y
-clue E is front window
-clue F is row 7
-clue G is line row w
-clue G is border
-clue H dir C 0 -1
-clue I only on s
-clue * count 0 on w
-extra A is in C|D
-extra B is sees o
-extra B is line col l
-extra D only on 0
-extra E is sees c
-extra F is line col n
-extra G is in A|E
-extra H is in D
-solution A=1:9:4 B=1:4:2 C=1:6:10 D=1:10:7 E=1:5:1 F=1:7:8 G=1:1:6 H=1:8:9 I=1:3:5 V=1:2:3
+person A Adam m
+person B Ben m hat,glasses
+person C Cora f hat
+person D Dana f glasses
+person E Eva f hat,glasses
+person F Finn m hat
+person G Gus m glasses,scarf
+person H Hugo m
+person I Ida f glasses,scarf
+silent V Viola f
+clue A is line row q
+clue B is in A|F
+clue C only beside q
+clue D is line col h
+clue E is sees s
+clue F offset I * -2
+clue G is col 4
+clue G is line row c
+clue H dir E 0 1
+clue I is beside h
+clue * group f not border
+clue * count 0 on s
+extra A is line col p
+extra B is in A|E
+extra B is not sees o
+extra D is areacorner
+extra E is in F
+extra F is not sees h
+extra F is not sees s
+extra H is sees y
+extra I is line col q
+extra I is line row 0
+solution A=1:1:2 B=1:8:5 C=1:2:9 D=1:6:7 E=1:4:3 F=1:9:6 G=1:5:4 H=1:10:10 I=1:7:8 V=1:3:1
 ''',
   '''
 case cat-huge-052
 title The Beloved Kitten in the Park
 setting city
 area A Street
-area B Park
-area C Cafe
-area D Square
-area E Bank
+area B Square
+area C Park
+area D Bank
+area E Cafe
 area F Shop
-kind a sit car
 kind m block lamp
 kind h block hedge
-kind n sit bench
+kind j sit corner bench
+kind e sit tree
+kind w block flower bed
 kind i block bin
-kind x block corner cafe counter
-kind c sit chair
-kind l sit long bench
 kind y block bank teller counter
+kind c sit chair
 kind t block table
+kind d block clothes rack
 kind s block shelf
-kind q block service counter
-climb x y t s q
+climb y t s
 grid City 10 10
-B.. B.. B.. B.. C.. Cx4 C.. F.. Fq8 Fq8
-B.. Bh3 B.. B.. Cx4 Cx4 C.. F.. Fs. F..
-B.. Bh3 B.. B.. C.. C.. Cc. Fq7 Fq7 F..
-B.. Bi. Bn. Bh2 C.. C.. C.. F.. F.. F..
-B.. B.. Bn. Bh2 C.. C.. C.. F.. F.. F..
-A.. Aa1 Aa1 A.. A.. Am. A.. A.. A.. A..
-A.. A.. Am. A.. A.. A.. A.. A.. A.. A..
-D.. D.. D.. Dm. Dl5 D.. E.. E.. E.. E..
-D.. Dn. D.. D.. Dl5 D.. Ec. Ey6 E.. E..
-D.. D.. D.. D.. Dl5 D.. Et. Ey6 E.. E..
-open City 5 5 S door
-open City 5 9 S door
-open City 8 10 N door
-open City 1 7 N window
-open City 2 5 W window
-open City 5 6 S window
-open City 8 8 N window
-open City 8 10 E window
-open City 10 10 E window
+Ci. C.. Cw3 Cw3 C.. C.. Ec. Et. Ec. Et.
+C.. C.. Cw3 C.. C.. C.. E.. E.. E.. E..
+C.. C.. Ci. C.. C.. C.. E.. E.. E.. E..
+A.. Am. Ah1 A.. A.. A.. A.. A.. A.. A..
+A.. A.. Ah1 Ah1 A.. A.. A.. A.. Am. A..
+B.. B.. Bj2 Bj2 D.. D.. Dy4 F.. F.. F..
+B.. B.. Bj2 B.. D.. D.. Dy4 F.. F.. F..
+B.. B.. B.. B.. D.. D.. Dc. F.. Fd6 Fd6
+B.. B.. B.. B.. D.. D.. D.. F.. F.. Fs.
+B.. Be. B.. Be. D.. D.. Dc. Fd5 Fd5 F..
+open City 3 9 S door
+open City 6 6 N door
+open City 6 8 N door
+open City 6 5 W window
+open City 8 5 W window
+open City 10 5 W window
 open City 1 9 N window
+open City 1 10 N window
 open City 2 10 E window
-open City 5 8 S window
-person A Anna f scarf
-person B Ben m glasses,scarf
-person C Cora f
-person D Dan m hat
-person E Eli m hat,scarf
-person F Faye f hat
-person G Gus m glasses
-person H Hana f scarf
-person I Ivan m hat
-silent V Val m
-clue A is sees c
-clue B is line col m
-clue B alonewith G
-clue C dist B 10
-clue C notwith E
-clue D is sees s
-clue E dist H 8
-clue F dir C -1 0
-clue F is in D|F
-clue G is border
-clue G only beside h
-clue H is line col t
-clue I is in A
-clue I is col 5
-clue * group f not border
-extra A is line row l
-extra A is not sees y
-extra B is line col a
-extra C is beside l
-extra D is beside q
-extra E is line row m
-extra E is in A|E
-extra F is in C|F
-extra G is line row q
-extra H is not sees t
-extra H is not sees m
-solution A=1:9:8 B=1:1:3 C=1:8:6 D=1:2:10 E=1:7:2 F=1:5:9 G=1:3:1 H=1:4:7 I=1:6:5 V=1:10:4
+open City 6 10 N window
+open City 6 10 E window
+open City 10 9 S window
+person A Anna f hat
+person B Bea f hat
+person C Carl m glasses
+person D Dan m glasses
+person E Eva f hat
+person F Finn m hat,glasses
+person G Gina f scarf
+person H Hugo m hat
+person I Ivan m glasses
+silent V Vera f
+clue A dist E 5
+clue B alonewith E H
+clue C dist G 13
+clue D is areacorner
+clue E is row 9
+clue F is sees d
+clue G is in B|F
+clue H is line col y
+clue H is sees y
+clue I alonewith C
+clue * count 2 on j
+extra A is row 6
+extra A is in B|C
+extra B is line row d
+extra B is in C|D
+extra C is row 1
+extra C is in D|E
+extra D is sees i
+extra E is line row s
+extra E is not sees s
+extra F is in A
+extra F is not sees m
+extra G is on j
+extra I is line col d
+extra I is not sees d
+solution A=1:6:4 B=1:10:5 C=1:1:10 D=1:3:1 E=1:9:6 F=1:4:8 G=1:7:3 H=1:8:7 I=1:2:9 V=1:5:2
 ''',
   '''
 case cat-huge-053
@@ -55522,87 +55545,82 @@ case cat-huge-054
 title The Last Ball of Wool in the Bow
 setting ship
 area A Deck
-area B Cabin
-area C Galley
+area B Galley
+area C Hold
 area D Bridge
-area E Hold
+area E Cabin
 area F Bow
-kind h sit corner bench
-kind k block crate
+kind q sit lifeboat
 kind a block anchor winch
-kind b sit bed
 kind e block corner counter
+kind k block crate
+kind f block ladder
 kind l sit barrel
 kind x block ship wheel
-kind t block table
+kind s block corner desk
 kind c sit chair
-kind f block ladder
-kind m block cargo net
-kind y sit deckchair
-climb k e t
+kind b sit bed
+kind p sit rope coil
+climb e k s
 grid Ship 10 10
-F.. Fh6 Fh6 E.. E.. Ef4 El. C.. C.. C..
-F.. Fh6 F.. E.. E.. Ef4 E.. C.. C.. Cl.
-F.. F.. Fy. E.. E.. Ef4 E.. C.. C.. C..
-F.. F.. Fl. E.. Ek. Em5 E.. C.. C.. Ce3
-F.. Fy. F.. E.. E.. Em5 E.. C.. Ce3 Ce3
-F.. F.. F.. E.. E.. Em5 E.. C.. C.. C..
-A.. Aa. A.. Ah1 A.. A.. Ak. A.. A.. A..
-A.. A.. Ah1 Ah1 A.. A.. A.. A.. A.. A..
-B.. B.. B.. B.. Bb2 D.. Dx. D.. Dx. Dt.
-B.. B.. B.. B.. Bb2 D.. D.. D.. D.. Dc.
-open Ship 6 5 S door
-open Ship 6 10 S door
-open Ship 9 2 N door
-open Ship 9 8 N door
-open Ship 9 1 W window
-open Ship 10 1 S window
-open Ship 10 4 S window
-open Ship 1 10 E window
-open Ship 4 10 E window
-open Ship 5 10 E window
-open Ship 9 9 N window
-open Ship 10 7 S window
-open Ship 10 10 S window
-open Ship 1 5 N window
-open Ship 2 4 W window
-open Ship 4 4 W window
-person A Anna f hat
-person B Bea f scarf
-person C Cora f glasses,scarf
-person D Dan m
-person E Eli m
-person F Finn m glasses
-person G Gina f glasses,scarf
-person H Hugo m
-person I Ida f
-silent V Vicky f
-clue A is not beside t
-clue B with I
-clue B is beside y
-clue B is line row k
-clue C dist A 11
-clue C is col 7
-clue D is in B|C
-clue D is not sees b
-clue E is beside k
-clue F dir C -1 1
-clue G is line row e
-clue H others hat 1
-clue H only on l
-clue I is row 6
-clue * count 0 on h
-extra A is line row f
-extra A is in A|C
-extra C is in A|D
-extra D is in B
-extra E is sees h
-extra F is in C|E
-extra G is line col h
-extra G is not sees y
-extra H is not sees k
-extra I is line col y
-solution A=1:1:9 B=1:4:2 C=1:10:7 D=1:9:5 E=1:7:6 F=1:3:8 G=1:5:4 H=1:2:10 I=1:6:3 V=1:8:1
+E.. E.. E.. E.. Eb5 B.. B.. B.. B.. Be2
+E.. E.. E.. E.. Eb5 B.. B.. B.. Be2 Be2
+A.. A.. Aa. A.. A.. A.. A.. A.. A.. A..
+A.. A.. Aa. A.. A.. A.. Aq1 Aq1 A.. A..
+Fl. Fl. Fp. Dx. D.. D.. C.. Cl. C.. C..
+F.. F.. F.. D.. D.. D.. C.. C.. C.. C..
+F.. F.. F.. Ds4 D.. D.. C.. Cf3 C.. Cl.
+F.. F.. F.. Ds4 Ds4 Dc. C.. Cf3 C.. Ck.
+F.. F.. F.. Dc. D.. D.. C.. Cf3 Ck. C..
+F.. F.. Fp. D.. D.. D.. C.. C.. C.. C..
+open Ship 2 2 S door
+open Ship 2 7 S door
+open Ship 5 6 N door
+open Ship 5 10 N door
+open Ship 1 7 N window
+open Ship 1 9 N window
+open Ship 2 9 S window
+open Ship 5 8 N window
+open Ship 8 10 E window
+open Ship 10 8 S window
+open Ship 5 5 N window
+open Ship 6 4 W window
+open Ship 8 4 W window
+open Ship 1 3 N window
+open Ship 2 1 W window
+open Ship 2 5 S window
+person A Adam m hat,glasses
+person B Ben m
+person C Cora f
+person D Dan m hat
+person E Eli m glasses
+person F Finn m scarf
+person G Gus m glasses
+person H Hugo m scarf
+person I Ida f hat
+silent V Vlad m
+clue A offset B -2 *
+clue A is beside p
+clue B is line col l
+clue C dist D 5
+clue C is line row a
+clue C is not sees a
+clue D with C
+clue E is areacorner
+clue F is not sees e
+clue G is beside k
+clue H is col 5
+clue H is not front window
+clue I is on c
+extra A is not border
+extra B is in C|F
+extra B is not sees k
+extra D is sees a
+extra E is in C|E
+extra F is beside f
+extra G is line row c
+extra H is sees s
+solution A=1:5:2 B=1:7:1 C=1:4:10 D=1:3:6 E=1:10:7 F=1:6:8 G=1:8:9 H=1:1:5 I=1:9:4 V=1:2:3
 ''',
   '''
 case cat-huge-055
@@ -56274,161 +56292,159 @@ solution A=1:6:8 B=1:4:6 C=1:9:7 D=1:5:5 E=1:10:1 F=1:7:9 G=1:8:10 H=1:3:4 I=1:1
 ''',
   '''
 case cat-huge-063
-title The Missing Fish in the Cafe
+title The Missing Fish in the Lawn
 setting park
 area A Path
-area B Rose Garden
-area C Lawn
+area B Lawn
+area C Rose Garden
 area D Pond
-area E Cafe
-area F Playground
+area E Playground
+area F Cafe
 area G Stream
 closed D G
-kind h block hedge
+kind 1 sit park bench
+kind p sit picnic blanket
+kind l sit long bench
 kind n sit bench
 kind y block rose bush
-kind u block bush
-kind p sit picnic blanket
-kind a sit fence
+kind h block hedge
+kind d sit raft
 kind v block duck
-kind x sit rock
-kind o block long table
+kind g sit seesaw
+kind z block corner cafe counter
 kind c sit chair
-kind w sit swing
 kind 0 sit plank bridge
-climb o
+climb z
 grid Park 10 10
-D.. D.. Dx. E.. E.. C.. C.. C.. C.. C..
-D.. D.. D.. E.. E.. C.. C.. C.. C.. C..
-D.. D.. D.. E.. E.. Cp2 C.. Ca3 Ca3 Ca3
-Dx. Dv. D.. Eo4 E.. Cp2 C.. C.. C.. C..
-Dv. D.. D.. Eo4 Ec. C.. C.. C.. Cu. C..
-D.. D.. D.. E.. E.. C.. C.. C.. C.. Cu.
-A.. A.. A.. An. A.. A.. A.. A.. Ah1 Ah1
-G.. G0. G.. G.. G.. G.. G.. G.. G0. G..
-F.. Fn. F.. F.. Fw. B.. B.. B.. By. B..
-F.. F.. F.. F.. Fw. B.. B.. B.. By. B..
+D.. Dv. D.. F.. Fc. B.. Bn. B.. B12 B..
+D.. D.. Dv. F.. F.. B.. B.. B.. B12 B..
+D.. D.. D.. F.. F.. B.. B.. Bn. B12 Bp3
+D.. D.. D.. F.. Fz8 B.. B.. B.. B.. Bp3
+D.. D.. D.. Fz8 Fz8 B.. B.. B.. B.. B..
+Dd6 Dd6 D.. F.. F.. B.. B.. Bl4 Bl4 Bl4
+A.. A11 A11 A11 A.. A.. A.. A.. A.. A..
+G.. G.. G.. G0. G.. G0. G.. G.. G.. G..
+E.. E.. E.. E.. E.. C.. Cy. C.. Ch5 Ch5
+E.. Eg7 Eg7 E.. E.. C.. C.. C.. C.. C..
 open Park 6 5 S door
-open Park 1 5 N window
-open Park 1 5 E window
-open Park 6 5 E window
-person A Adam m
-person B Bea f scarf
-person C Cora f hat,glasses
-person D Dana f hat,glasses
-person E Eli m hat
-person F Faye f
-person G Gus m hat,glasses,scarf
-person H Hugo m
-person I Ivan m hat
-silent V Vince m
-clue A dir C 1 -1
-clue A is beside a
-clue B is not on x
-clue C others f 1
-clue D is row 4
-clue E is in D|G
-clue F only beside c
-clue G dir H 0 1
-clue G is col 2
-clue H alone
-clue I is row 3
-clue * count 1 on p
-clue * count 0 on n
-extra A is not sees p
-extra B is line row u
-extra B is in C
-extra C is line col a
-extra C is in C|D
-extra D is in E|F
-extra E is in G
-extra F is not sees o
-extra G is in C|F
-extra H is not sees w
-extra H is not sees y
-extra I is line row a
-extra I is in B|C
-solution A=1:2:8 B=1:5:7 C=1:1:10 D=1:4:4 E=1:8:9 F=1:6:5 G=1:10:2 H=1:7:1 I=1:3:6 V=1:9:3
+open Park 2 4 W window
+open Park 3 5 E window
+open Park 4 4 W window
+person A Anna f
+person B Ben m hat,scarf
+person C Carl m hat
+person D Dan m glasses,scarf
+person E Eva f
+person F Finn m
+person G Gina f
+person H Hana f scarf
+person I Ivan m hat,scarf
+silent V Vlad m
+clue A is sees v
+clue B is on d
+clue B is not areacorner
+clue C is row 3
+clue D is in E
+clue E only beside 1
+clue F dist H 7
+clue F is line row 1
+clue G alone
+clue H is not sees n
+clue I is col 10
+clue * count 1 on c
+extra A is sees z
+extra C is beside n
+extra D is beside g
+extra D is line col d
+extra E is beside p
+extra F is not sees z
+extra G is in G
+extra H is not sees v
+extra H is not sees l
+extra I is line row z
+solution A=1:2:4 B=1:6:2 C=1:3:7 D=1:10:1 E=1:4:9 F=1:7:8 G=1:8:6 H=1:9:3 I=1:5:10 V=1:1:5
 ''',
   '''
 case cat-huge-064
 title The Runaway Ball of Wool in the Bank
 setting city
 area A Street
-area B Shop
+area B Cafe
 area C Bank
-area D Square
-area E Cafe
+area D Shop
+area E Square
 area F Park
-kind m block lamp
+kind u sit bus
 kind h block hedge
-kind i block bin
-kind d block clothes rack
-kind t block table
-kind y block bank teller counter
+kind m block lamp
+kind x block corner cafe counter
 kind c sit chair
-kind l sit long bench
+kind y block bank teller counter
+kind s block shelf
+kind q block service counter
+kind t block table
 kind e sit tree
-kind k block counter
-kind w block flower bed
-climb t y k
+kind n sit bench
+climb x y s q t
 grid City 10 10
-F.. Fw7 F.. F.. F.. F.. Cy4 Cy4 C.. Cc.
-Fw7 Fw7 F.. F.. Fm. F.. C.. C.. C.. Ct.
-A.. A.. Ai. A.. A.. A.. Am. A.. A.. A..
-A.. A.. A.. Ah1 Ah1 A.. A.. A.. A.. A..
-D.. Di. D.. D.. B.. B.. Bd2 Et. Ec. E..
-D.. Di. D.. D.. B.. B.. Bd2 E.. E.. E..
-D.. Dm. D.. D.. Bt. B.. B.. Ek6 E.. E..
-De. D.. D.. De. B.. Bd3 Bd3 Ek6 E.. E..
-D.. D.. D.. D.. B.. B.. B.. Et. Ec. E..
-D.. Dl5 Dl5 Dl5 B.. B.. B.. E.. E.. E..
-open City 2 9 S door
-open City 5 6 N door
-open City 5 10 N door
-open City 5 7 N window
-open City 9 5 W window
-open City 10 7 S window
-open City 1 7 N window
-open City 1 9 N window
-open City 2 7 W window
+F.. Fn. F.. Fh7 Fh7 F.. C.. Cy4 C.. C..
+F.. F.. F.. F.. Fh7 F.. C.. Cy4 C.. C..
+Ah2 Am. A.. A.. A.. A.. Au1 Au1 Au1 A..
+Ah2 A.. A.. A.. A.. A.. A.. A.. A.. A..
+E.. E.. E.. E.. Ds. D.. D.. B.. Bx3 B..
+E.. E.. E.. E.. D.. D.. D.. Bx3 Bx3 B..
+E.. E.. Eu6 E.. D.. D.. D.. B.. B.. B..
+E.. Ee. Eu6 E.. Ds. D.. D.. B.. B.. B..
+E.. E.. Eu6 E.. Dt. Dq5 D.. B.. B.. B..
+E.. Ee. E.. E.. D.. Dq5 D.. Bc. B.. B..
+open City 2 10 S door
+open City 5 7 N door
+open City 5 8 N door
 open City 5 10 E window
-open City 8 10 E window
-open City 10 10 E window
-person A Adam m scarf
+open City 9 10 E window
+open City 10 9 S window
+open City 1 7 W window
+open City 1 9 N window
+open City 2 10 E window
+open City 5 5 N window
+open City 5 6 N window
+open City 10 7 S window
+person A Adam m
 person B Bea f scarf
-person C Carl m hat,glasses
-person D Dan m
-person E Eva f
+person C Carl m
+person D Dana f glasses
+person E Eli m
 person F Faye f
-person G Gus m hat,scarf
-person H Hugo m
-person I Ida f glasses
-silent V Val m
-clue A only beside k
-clue B is beside h
-clue C is line col m
-clue D dist G 10
-clue D is beside c
-clue E is line row k
-clue F is in F
-clue G offset B -2 *
-clue H is on l
-clue I is front window
-clue * more D E
-extra A is line col y
-extra B is line row h
-extra C only beside d
-extra C is line row t
-extra D is in E
-extra E is in D|F
-extra F is not sees t
-extra F is beside m
-extra G is line col i
-extra G is sees m
-extra H is not sees e
-extra I is line col h
-solution A=1:6:8 B=1:4:6 C=1:7:7 D=1:5:10 E=1:8:1 F=1:1:5 G=1:2:3 H=1:10:2 I=1:9:4 V=1:3:9
+person G Gus m glasses
+person H Hana f hat
+person I Ida f glasses,scarf
+silent V Vlad m
+clue A is on y
+clue A others f 1
+clue B is col 10
+clue B is sees u
+clue C with I
+clue C is row 5
+clue D only beside s
+clue D alone
+clue E is not sees u
+clue E is line row s
+clue F is not sees e
+clue G is row 6
+clue G notwith C
+clue H is areacorner
+clue I offset D 1 *
+clue I is col 4
+clue * group m not border
+extra C is in E|F
+extra D only beside q
+extra E is not sees q
+extra F is not sees h
+extra F is not sees x
+extra G is in B|F
+extra H is line col u
+extra I is line row q
+solution A=1:2:8 B=1:3:10 C=1:5:2 D=1:9:5 E=1:8:3 F=1:7:1 G=1:6:9 H=1:1:7 I=1:10:4 V=1:4:6
 ''',
   '''
 case cat-huge-065
@@ -56519,86 +56535,89 @@ case cat-huge-066
 title The Last Collar Bell in the Hold
 setting ship
 area A Deck
-area B Bridge
+area B Galley
 area C Bow
 area D Cabin
-area E Hold
-area F Galley
-kind n sit long bench
+area E Bridge
+area F Hold
 kind a block anchor winch
 kind k block crate
-kind x block ship wheel
+kind p sit rope coil
+kind e block corner counter
 kind c sit chair
 kind l sit barrel
-kind p sit rope coil
 kind b sit bed
-kind o block reading lamp
 kind t block table
-kind j sit cargo pallet
-kind e block corner counter
-climb k t e
+kind o block reading lamp
+kind x block ship wheel
+kind h sit corner bench
+kind f block ladder
+climb k e t
 grid Ship 10 10
-C.. C.. C.. F.. F.. F.. E.. E.. E.. E..
-C.. C.. C.. Fc. F.. F.. E.. E.. Ek. E..
-C.. Cp. C.. Ft. Fe5 Fe5 E.. Ek. E.. E..
-C.. Cl. Cl. F.. Fe5 F.. E.. E.. Ej4 Ej4
-A.. A.. A.. A.. An1 An1 An1 A.. A.. A..
-Aa. A.. A.. A.. A.. A.. Aa. A.. A.. Ak.
-D.. D.. D.. D.. D.. Bc. B.. B.. B.. B..
-D.. D.. D.. D.. Db2 B.. B.. B.. B.. B..
-Db3 D.. D.. D.. Db2 B.. B.. B.. B.. B..
-Db3 Dt. Dc. Do. Do. Bx. B.. B.. Bx. Bc.
-open Ship 4 4 S door
-open Ship 4 8 S door
-open Ship 7 4 N door
+C.. C.. C.. Fl. F.. Fl. F.. E.. E.. E..
+C.. Cl. C.. F.. F.. F.. Ff4 Eh3 E.. E..
+C.. C.. C.. F.. F.. F.. Ff4 Eh3 Eh3 E..
+Cp. C.. Cp. F.. F.. F.. Ff4 E.. E.. Ex.
+A.. Ap. Ak. A.. A.. A.. Ak. A.. A.. Aa.
+A.. A.. Aa. A.. A.. A.. A.. A.. A.. A..
+Bc. B.. B.. B.. B.. D.. D.. D.. D.. D..
+B.. B.. Be1 B.. B.. Db2 Dt. Dc. D.. D..
+B.. Be1 Be1 B.. B.. Db2 D.. D.. D.. D..
+B.. Bc. B.. B.. B.. D.. Do. D.. Dt. Dc.
+open Ship 4 5 S door
+open Ship 4 9 S door
+open Ship 7 5 N door
 open Ship 7 9 N door
+open Ship 7 4 N window
+open Ship 9 1 W window
+open Ship 10 5 S window
 open Ship 7 7 N window
+open Ship 7 10 E window
 open Ship 10 6 S window
-open Ship 10 8 S window
-open Ship 7 1 N window
-open Ship 8 1 W window
-open Ship 10 4 S window
-open Ship 1 8 N window
-open Ship 2 10 E window
-open Ship 4 7 S window
-open Ship 1 5 N window
-open Ship 3 4 W window
+open Ship 1 9 N window
+open Ship 1 10 N window
+open Ship 3 10 E window
+open Ship 1 4 W window
+open Ship 2 4 W window
 open Ship 4 4 W window
-person A Anna f scarf
-person B Ben m
+person A Adam m scarf
+person B Ben m scarf
 person C Cora f
-person D Dan m
-person E Eli m scarf
-person F Faye f hat
-person G Gus m scarf
-person H Hana f hat,scarf
-person I Ida f
-silent V Vera f
-clue A is in A|E
-clue B is in C|E
-clue B dist D 3
-clue C is line row t
-clue C is col 1
-clue D only on n
-clue E only beside k
-clue F is beside x
-clue G dist A 5
-clue G is line row b
-clue G alonewith I
-clue H others hat 1
-clue H is front window
-clue I is in A|D
-clue * count 0 on j
-extra A is line col e
-extra B is line row j
-extra D is not sees a
-extra E is not sees n
-extra E is in D|E
-extra F is line col k
-extra H is not sees o
-extra I is sees t
-extra I is in B|D
-solution A=1:6:6 B=1:4:7 C=1:3:1 D=1:5:5 E=1:2:10 F=1:9:9 G=1:8:3 H=1:10:8 I=1:7:4 V=1:1:2
+person D Dana f hat
+person E Eli m glasses
+person F Faye f
+person G Gus m hat,scarf
+person H Hana f
+person I Ivan m glasses
+silent V Victor m
+clue A is line row k
+clue B is not sees c
+clue C dist G 13
+clue D diag C
+clue D is line row p
+clue E is sees e
+clue F others hat 1
+clue F is front window
+clue G is sees f
+clue H is line col h
+clue H is sees a
+clue H is line col t
+clue I is col 1
+clue * count 0 on c
+clue * more F A
+extra A only beside k
+extra A is line col c
+extra B is not sees o
+extra B is not border
+extra C is not sees t
+extra C is not sees e
+extra D is row 4
+extra E is beside c
+extra F is border
+extra G is in C
+extra G is sees p
+extra I is line row c
+solution A=1:5:8 B=1:3:5 C=1:8:10 D=1:4:6 E=1:7:2 F=1:1:4 G=1:2:3 H=1:6:9 I=1:10:1 V=1:9:7
 ''',
   '''
 case cat-huge-067
@@ -57296,166 +57315,169 @@ case cat-huge-075
 title The Borrowed Toy Bird in the Lawn
 setting park
 area A Path
-area B Playground
-area C Lawn
-area D Rose Garden
-area E Pond
-area F Cafe
+area B Pond
+area C Cafe
+area D Playground
+area E Lawn
+area F Rose Garden
 area G Stream
-closed E G
-kind n sit bench
-kind w sit swing
-kind h block hedge
-kind m block flower bed
-kind y block rose bush
-kind l sit long bench
+closed B G
+kind 1 sit park bench
 kind b sit boat
+kind v block duck
 kind t block table
 kind c sit chair
-kind r block reading lamp
+kind o block long table
+kind w sit swing
+kind h block hedge
+kind s sit slide
+kind p sit picnic blanket
+kind e sit tree
+kind l sit long bench
+kind y block rose bush
 kind 0 sit plank bridge
-climb t
+climb t o
 grid Park 11 11
-C.. C.. C.. C.. C.. C.. Fc. Ft. D.. D.. D..
-C.. Ch1 C.. C.. C.. C.. Fc. F.. D.. D.. D..
-Ch1 Ch1 C.. C.. C.. C.. Ft. F.. D.. D.. D..
-C.. C.. C.. C.. Cn. C.. F.. F.. D.. D.. D..
-C.. C.. C.. C.. C.. Ch2 F.. F.. D.. D.. Dy.
-C.. C.. Cn. Cm3 Ch2 Ch2 F.. Fr. D.. Dy. D..
-C.. C.. C.. Cm3 Cm3 C.. F.. F.. Dl4 Dl4 Dl4
-A.. A.. A.. A.. A.. A.. A.. An. A.. An. A..
-G.. G0. G.. G.. G0. G.. G.. G.. G.. G.. G..
-B.. B.. B.. B.. B.. Bw. E.. E.. E.. E.. E..
-Bw. B.. B.. B.. B.. B.. Eb5 Eb5 E.. E.. E..
-open Park 7 7 S door
-open Park 1 7 N window
-open Park 2 7 W window
-open Park 2 8 E window
+E.. E.. Eh7 E.. E.. E.. El8 A.. G.. B.. B..
+E.. E.. Eh7 Eh7 E.. Ee. El8 A.. G.. Bb2 Bb2
+E.. Ep9 E.. E.. E.. E.. El8 A.. G.. B.. B..
+E.. Ep9 E.. E.. E.. E.. E.. A.. G.. B.. B..
+E.. E.. E.. E.. E.. E.. Ep6 A11 G.. Bv. B..
+E.. E.. E.. E.. E.. E.. Ep6 A11 G.. B.. B..
+C.. C.. C.. C.. Co3 Co3 C.. A11 G0. F.. F..
+C.. Cc. Ct. C.. C.. Cc. C.. A.. G.. F.. Fy.
+D.. Ds5 Dw. Dw. D.. D.. D.. A.. G.. F.. F..
+D.. Ds5 D.. D.. D.. D.. Dh4 A.. G0. F.. Fy.
+D.. D.. D.. D.. D.. Dh4 Dh4 A.. G.. F.. F..
+open Park 8 7 E door
+open Park 7 4 N window
+open Park 7 7 E window
+open Park 8 6 S window
 person A Anna f
-person B Ben m hat,glasses
-person C Carl m hat,glasses
-person D Dan m hat
-person E Eli m hat,glasses
-person F Finn m hat
-person G Gina f
-person H Hugo m hat,glasses
-person I Ivan m scarf
-person J Jack m
-silent V Vicky f
-clue A is on n
-clue B is line row t
-clue B is col 11
-clue C notwith A
-clue C is not beside c
-clue C is line row h
-clue D is beside r
-clue E is not beside w
-clue E is not on w
-clue F is not border
-clue F is sees m
-clue G is line col y
-clue H with B
-clue I dist H 5
-clue I is line row c
-clue J is on 0
-clue * more C D
-clue * count 1 on w
-extra A is in C|G
-extra D is line row m
-extra E is not sees y
-extra F is not sees n
-extra G is in A
-extra H is in D
-extra I is not sees t
-solution A=1:6:3 B=1:1:11 C=1:5:7 D=1:7:8 E=1:10:2 F=1:3:4 G=1:8:10 H=1:4:9 I=1:2:6 J=1:9:5 V=1:11:1
+person B Bea f
+person C Cora f glasses
+person D Dana f glasses
+person E Eli m
+person F Finn m
+person G Gus m hat
+person H Hugo m scarf
+person I Ida f
+person J Jack m hat
+silent V Viola f
+clue A is not sees y
+clue B is sees h
+clue B is line col o
+clue C is col 3
+clue D is sees s
+clue E is not beside y
+clue E is corner
+clue F is row 3
+clue G is not border
+clue H dist I 4
+clue H is on o
+clue I is not sees h
+clue J others m 0
+clue J dir C -1 0
+clue J is not on 1
+extra A is in D|G
+extra A is not sees s
+extra B is in B|E
+extra C is in A|E
+extra D only beside s
+extra F is line col h
+extra F is sees l
+extra G is beside y
+extra I is in D|E
+extra I is in E|F
+solution A=1:10:9 B=1:2:6 C=1:6:3 D=1:11:2 E=1:1:1 F=1:3:4 G=1:8:10 H=1:7:5 I=1:5:7 J=1:4:8 V=1:9:11
 ''',
   '''
 case cat-huge-076
-title The Last Collar Bell in the Square
+title The Last Collar Bell in the Shop
 setting city
 area A Street
-area B Shop
-area C Cafe
-area D Square
-area E Bank
+area B Cafe
+area C Bank
+area D Shop
+area E Square
 area F Park
 kind a sit car
+kind l sit long bench
 kind i block bin
-kind h block hedge
-kind s block shelf
-kind b block bookcase
-kind x block corner cafe counter
+kind t block table
 kind c sit chair
-kind v block reading lamp
-kind m block lamp
+kind o block long table
 kind y block bank teller counter
+kind d block clothes rack
 kind r block floor lamp
-kind e sit tree
-kind f sit fence
+kind w block flower bed
+kind m block lamp
 kind n sit bench
-climb s b x y
+kind h block hedge
+climb t o y
 grid City 11 11
-F.. F.. F.. F.. F.. F.. Cx4 Cx4 C.. C.. C..
-F.. Fe. F.. Fn. F.. F.. Cc. Cx4 C.. C.. Cc.
-F.. F.. F.. F.. F.. F.. C.. C.. C.. Cv. C..
-Fe. F.. Ff8 Ff8 Ff8 F.. C.. C.. C.. C.. C..
-A.. Ah2 Aa1 A.. A.. A.. A.. A.. A.. A.. Ai.
-Ah2 Ah2 Aa1 A.. A.. A.. A.. Ai. A.. A.. A..
-D.. D.. D.. D.. D.. B.. B.. Bb3 E.. Er. E..
-D.. D.. D.. D.. D.. B.. B.. Bb3 E.. E.. E..
-D.. D.. Dh6 Dh6 D.. B.. B.. Bs. E.. E.. E..
-Dm. D.. D.. D.. D.. B.. B.. B.. Ey7 Ey7 E..
-D.. Dh5 Dh5 Dm. D.. B.. B.. B.. E.. E.. E..
-open City 4 9 S door
-open City 7 7 N door
-open City 7 9 N door
-open City 8 6 W window
-open City 9 6 W window
-open City 11 7 S window
+E.. E.. E.. E.. E.. D.. D.. D.. B.. B.. Bo3
+E.. E.. E.. E.. Em. Dr. D.. D.. B.. Bc. Bo3
+E.. Em. En. E.. E.. Dd6 Dr. D.. B.. B.. B..
+Ew7 E.. E.. E.. E.. Dd6 D.. D.. B.. B.. B..
+Ew7 Ew7 Ei. E.. En. D.. D.. D.. B.. B.. Bt.
+E.. E.. E.. E.. Ei. D.. D.. D.. B.. B.. Bc.
+A.. A.. A.. A.. A.. A.. A.. Ai. A.. A.. A..
+A.. A.. Al2 Al2 Al2 A.. A.. Aa1 Aa1 A.. A..
+F.. F.. Fn. F.. Fh9 Fh9 C.. C.. C.. Cy4 Cy4
+F.. F.. F.. F.. F.. F.. C.. Cy5 Cy5 C.. C..
+F.. F.. F.. F.. Fh8 Fh8 C.. C.. C.. C.. Cc.
+open City 6 7 S door
+open City 6 9 S door
+open City 9 7 N door
 open City 1 9 N window
 open City 1 11 N window
-open City 4 7 W window
-open City 7 10 N window
-open City 8 11 E window
-open City 11 10 S window
-person A Adam m hat
-person B Ben m glasses
-person C Cora f hat
-person D Dana f hat
-person E Eva f scarf
-person F Finn m
-person G Gus m glasses,scarf
-person H Hana f glasses
+open City 6 10 S window
+open City 9 10 N window
+open City 9 11 N window
+open City 11 11 S window
+open City 1 8 N window
+open City 2 6 W window
+open City 5 6 W window
+person A Anna f hat,scarf
+person B Ben m glasses,scarf
+person C Carl m
+person D Dana f
+person E Eli m glasses
+person F Finn m hat
+person G Gina f
+person H Hana f
 person I Ivan m
 person J Jack m hat,glasses,scarf
-silent V Val m
-clue A is beside a
-clue B is col 3
-clue B others glasses 1
-clue C is not beside x
-clue D is areacorner
-clue E offset H * 3
-clue F with C
-clue F offset A * -2
-clue G only beside f
-clue H only on x
-clue I is row 9
-clue I others scarf 1
-clue J others hat 1
-clue J is sees b
-clue * group scarf not border
-extra B is in F
-extra C only beside h
-extra D is not sees c
-extra D is in A|C
-extra E is not sees y
-extra E is not sees f
-extra F is not sees n
-extra G is row 4
-extra H is border
-extra I is not sees m
-extra J is front window
-solution A=1:5:4 B=1:2:3 C=1:11:1 D=1:6:11 E=1:10:10 F=1:7:2 G=1:4:6 H=1:1:7 I=1:9:9 J=1:8:5 V=1:3:8
+silent V Victor m
+clue A is not front door
+clue B is not beside n
+clue B is line col l
+clue C is line col a
+clue D is in C|E
+clue E others scarf 1
+clue E is not sees d
+clue F is beside o
+clue G with E
+clue H dir A 0 1
+clue H dist B 7
+clue H is row 11
+clue I alonewith A H
+clue I is areacorner
+clue J only beside r
+clue J is line row w
+clue * group hat not border
+extra A is row 10
+extra A is in F
+extra B is not sees l
+extra C is not sees r
+extra C is not sees o
+extra D is in E|F
+extra E is not sees i
+extra F is line row m
+extra G is in C|D
+extra I is row 9
+solution A=1:10:2 B=1:5:5 C=1:7:9 D=1:3:3 E=1:1:8 F=1:2:10 G=1:6:6 H=1:11:4 I=1:9:1 J=1:4:7 V=1:8:11
 ''',
   '''
 case cat-huge-077
@@ -57556,104 +57578,97 @@ solution A=1:9:4 B=1:10:10 C=1:5:9 D=1:8:7 E=1:11:2 F=1:4:3 G=1:7:6 H=1:1:1 I=1:
 ''',
   '''
 case cat-huge-078
-title The Secret Cat Treat Bag in the Bow
+title The Secret Cat Treat Bag in the Bridge
 setting ship
 area A Deck
-area B Galley
-area C Cabin
+area B Bow
+area C Galley
 area D Hold
-area E Bridge
-area F Bow
-kind n sit long bench
-kind y sit deckchair
-kind a block anchor winch
+area E Cabin
+area F Bridge
+kind h sit corner bench
 kind p sit rope coil
+kind a block anchor winch
+kind y sit deckchair
 kind e block corner counter
-kind t block table
+kind g block long table
 kind c sit chair
+kind k block crate
+kind j sit cargo pallet
+kind f block ladder
 kind b sit bed
 kind r sit rug
-kind o block reading lamp
-kind k block crate
-kind f block ladder
-kind l sit barrel
 kind x block ship wheel
-kind s block corner desk
-kind h sit corner bench
-climb e t k s
+kind n sit long bench
+climb e g k
 grid Ship 11 11
-E.. Es7 Es7 E.. E.. E.. Be2 Be2 B.. B.. B..
-E.. Es7 E.. E.. E.. E.. B.. Be2 B.. B.. B..
-E.. Ec. E.. E.. E.. Ex. B.. B.. B.. Bc. Bt.
-A.. A.. Ap. A.. A.. A.. A.. An1 An1 An1 Aa.
-Aa. A.. A.. A.. Ay. A.. A.. A.. A.. A.. A..
-F.. Fh8 Fh8 C.. Cr. C.. D.. Df6 Df6 Df6 Dl.
-F.. Fh8 F.. C.. C.. C.. D.. D.. D.. D.. Dk.
-F.. Fy. F.. Cb4 C.. Co. D.. D.. D.. D.. D..
-F.. F.. Fp. Cb4 C.. Cb3 D.. D.. D.. Dl. D..
-F.. F.. F.. C.. C.. Cb3 Df5 Df5 Df5 Dk. D..
-F.. F.. Fy. C.. C.. C.. D.. D.. D.. D.. D..
-open Ship 3 5 S door
-open Ship 3 7 S door
-open Ship 6 4 N door
-open Ship 6 7 N door
+B.. B.. B.. B.. B.. By. E.. E.. E.. E.. E..
+B.. B.. B.. B.. B.. B.. Eb7 E.. E.. Er. E..
+B.. B.. By. Ba. B.. Ba. Eb7 E.. E.. E.. Er.
+A.. Ah2 Ah2 A.. A.. Ah1 Ah1 A.. A.. A.. A..
+A.. Ah2 A.. A.. A.. A.. Ah1 Ap. A.. A.. A..
+D.. D.. D.. D.. D.. C.. C.. C.. F.. F.. F..
+D.. D.. D.. D.. Dk. C.. C.. C.. F.. F.. Fx.
+D.. D.. Df6 Df6 Df6 C.. C.. C.. Fn8 F.. F..
+D.. D.. D.. D.. D.. Cc. Ce3 Ce3 Fn8 F.. F..
+D.. D.. D.. D.. D.. Cg4 Ce3 C.. Fn8 F.. F..
+D.. D.. Dj5 Dj5 D.. Cg4 C.. C.. F.. F.. F..
+open Ship 3 9 S door
+open Ship 6 5 N door
+open Ship 6 6 N door
+open Ship 6 10 N door
+open Ship 6 7 N window
+open Ship 11 8 S window
+open Ship 6 1 W window
+open Ship 6 3 N window
+open Ship 10 1 W window
 open Ship 1 8 N window
+open Ship 1 10 N window
 open Ship 1 11 E window
-open Ship 3 8 S window
-open Ship 6 6 N window
-open Ship 8 4 W window
-open Ship 9 4 W window
 open Ship 6 9 N window
 open Ship 6 11 E window
-open Ship 11 9 S window
-open Ship 1 1 W window
-open Ship 1 2 N window
-open Ship 3 2 S window
-person A Adam m hat
-person B Bea f hat,glasses,scarf
-person C Carl m hat,glasses
-person D Dana f hat
-person E Eva f scarf
-person F Finn m hat,scarf
-person G Gina f
-person H Hugo m hat,scarf
-person I Ida f scarf
-person J Jade f glasses,scarf
-silent V Val m
-clue A offset J * 3
-clue B dir F 0 -1
-clue B is sees n
-clue C is on b
-clue C is line col x
-clue D dir J -1 0
-clue E is beside y
-clue E alonewith H
-clue F is areacorner
-clue F with A
-clue G dist C 7
-clue H is beside h
-clue I is in D
-clue I is border
-clue J is line col c
-clue * count 0 on e
-extra A is not sees f
-extra A is not sees c
-extra B is sees e
-extra D is not sees a
-extra D is in A|B
-extra E is not border
-extra F is not sees b
-extra G is not sees h
-extra G is not sees t
-extra H is col 1
-extra I is not sees k
-extra J is in D|E
-extra J is not sees l
-solution A=1:4:5 B=1:3:8 C=1:10:6 D=1:1:9 E=1:8:3 F=1:5:11 G=1:7:10 H=1:6:1 I=1:11:7 J=1:2:2 V=1:9:4
+open Ship 8 11 E window
+person A Anna f hat
+person B Ben m glasses
+person C Carl m
+person D Dan m
+person E Eva f hat,glasses
+person F Finn m hat,glasses
+person G Gina f hat,glasses,scarf
+person H Hugo m
+person I Ida f glasses,scarf
+person J Jade f hat,glasses,scarf
+silent V Vanda f
+clue A only on y
+clue B dir D 1 1
+clue C dir F 1 0
+clue C is col 5
+clue D dir C 1 0
+clue E is front window
+clue F is on h
+clue F is col 2
+clue G is on j
+clue H is not sees f
+clue I is in C|F
+clue I is row 6
+clue J alonewith B H
+clue J is beside x
+clue * more D E
+clue * count 0 on n
+extra B is line row e
+extra C is in A|F
+extra D is in C|D
+extra D is in A|D
+extra E is col 8
+extra H is row 7
+extra H is in F
+extra I is sees h
+extra J is col 11
+solution A=1:3:3 B=1:10:10 C=1:5:5 D=1:9:1 E=1:1:8 F=1:4:2 G=1:11:4 H=1:7:9 I=1:6:7 J=1:8:11 V=1:2:6
 ''',
   '''
 case cat-huge-079
-title The Hidden Sardine Tin in the Cafe
+title The Silver Sardine Tin in the Pier
 setting beach
 area A Sea
 area B Rocks
@@ -58371,168 +58386,167 @@ case cat-huge-087
 title The Hidden Feather Toy in the Lawn
 setting park
 area A Path
-area B Playground
-area C Rose Garden
-area D Pond
-area E Cafe
-area F Lawn
+area B Lawn
+area C Pond
+area D Playground
+area E Rose Garden
+area F Cafe
 area G Stream
-closed D G
+closed C G
 kind l sit long bench
-kind s sit slide
+kind a sit fence
+kind p sit picnic blanket
+kind n sit bench
+kind v block duck
+kind g sit seesaw
 kind w sit swing
 kind y block rose bush
-kind h block hedge
-kind b sit boat
-kind v block duck
-kind k block counter
+kind 3 block bamboo
+kind t block table
 kind c sit chair
-kind m block flower bed
-kind p sit picnic blanket
-kind a sit fence
-kind e sit tree
+kind k block counter
 kind 0 sit plank bridge
-climb k
+climb t k
 grid Park 11 11
-F.. F.. Fa8 Fa8 Fa8 F.. E.. E.. C.. C.. C..
-Fm6 Fm6 F.. F.. F.. F.. E.. E.. C.. C.. C..
-F.. Fm6 F.. F.. F.. Fe. E.. E.. C.. C.. C..
-F.. F.. F.. F.. Fp9 Fp9 Ec. E.. Ch3 Ch3 C..
-F.. Fp7 F.. F.. F.. Fe. E.. Ek5 Cy. Ch3 Cy.
-F.. Fp7 F.. F.. F.. F.. E.. Ek5 C.. C.. C..
-A.. A.. A.. Al1 Al1 Al1 A.. A.. A.. A.. A..
-G0. G.. G.. G.. G0. G.. G.. G.. G.. G.. G..
-Bw. B.. B.. B.. B.. B.. D.. Dv. D.. D.. D..
-Bs2 Bs2 Bw. B.. B.. B.. D.. D.. D.. D.. D..
-B.. B.. B.. B.. B.. B.. Db4 Db4 Dv. D.. D..
-open Park 6 7 S door
-open Park 2 7 W window
-open Park 4 8 E window
-open Park 6 7 W window
-person A Adam m hat
-person B Bea f scarf
-person C Carl m scarf
-person D Dana f
-person E Eli m hat,scarf
-person F Finn m
-person G Gus m
-person H Hana f hat
-person I Ida f glasses,scarf
-person J Jack m glasses
-silent V Viola f
-clue A is sees m
-clue A is line row k
-clue B is line row e
-clue C alonewith F I
-clue C is border
-clue D is in G
-clue E is beside s
-clue F is line row a
-clue G is not sees m
-clue H offset G -3 -3
-clue I is areacorner
-clue J is col 7
-clue * count 0 on w
-clue * count 1 on l
-extra A is col 1
-extra B is in D|E
-extra C is col 11
-extra E is line col p
-extra F is in B|C
-extra F is not sees y
-extra G is not sees p
-extra G is not sees v
-extra H is not sees l
-extra H is not sees w
-extra I is in C|E
-extra J is not sees c
-solution A=1:5:1 B=1:3:8 C=1:2:11 D=1:8:5 E=1:9:2 F=1:1:10 G=1:7:6 H=1:4:3 I=1:6:9 J=1:11:7 V=1:10:4
+Ey. E.. E.. E.. E.. E.. C.. Cv. C.. C.. C..
+E.. E.. E.. E.. E38 E38 C.. C.. C.. C.. Cv.
+G.. G.. G0. G.. G0. G.. G.. G.. G.. G.. G..
+Al1 Al1 Al1 A.. A.. A.. A.. A.. A.. A.. A..
+D.. D.. D.. F.. F.. B.. Bp4 B.. B.. Bl5 B..
+D.. D.. D.. Fc. F.. B.. Bp4 B.. B.. Bl5 B..
+D.. Dw. D.. Ft. F.. B.. B.. B.. B.. Bl5 B..
+D.. D.. Dg6 F.. Fk9 B.. B.. B.. B.. B.. B..
+Dl7 Dw. Dg6 F.. Fk9 B.. B.. B.. B.. Bn. B..
+Dl7 D.. D.. F.. F.. B.. Bp3 Ba2 Ba2 Ba2 B..
+Dl7 D.. D.. F.. F.. B.. Bp3 B.. B.. B.. B..
+open Park 5 5 N door
+open Park 5 4 N window
+open Park 7 4 W window
+open Park 11 5 E window
+person A Adam m
+person B Bea f
+person C Cora f glasses,scarf
+person D Dan m
+person E Eli m glasses,scarf
+person F Faye f hat,glasses
+person G Gina f
+person H Hana f hat,glasses,scarf
+person I Ida f hat,glasses
+person J Jade f hat,glasses
+silent V Vlad m
+clue A is not border
+clue A only beside a
+clue B is col 1
+clue B is sees l
+clue C offset D -3 *
+clue C is col 6
+clue D is line col v
+clue E is line col p
+clue F is row 6
+clue F only beside l
+clue G only beside k
+clue H is row 10
+clue I offset G * 1
+clue J others m 2
+extra A is not sees p
+extra B is not sees w
+extra C is not sees l
+extra D is in A|G
+extra E is line row w
+extra G is line row k
+extra H is not sees k
+extra H is in D|F
+extra I is in G
+extra J is sees p
+extra J is not sees a
+solution A=1:9:10 B=1:5:1 C=1:1:6 D=1:4:8 E=1:7:7 F=1:6:9 G=1:8:4 H=1:10:3 I=1:3:5 J=1:11:11 V=1:2:2
 ''',
   '''
 case cat-huge-088
-title The Forgotten Cat Treat Bag in the Cafe
+title The Forgotten Cat Treat Bag in the Park
 setting city
 area A Street
 area B Square
-area C Park
-area D Cafe
-area E Bank
+area C Cafe
+area D Bank
+area E Park
 area F Shop
-kind a sit car
-kind u sit bus
 kind m block lamp
-kind e sit tree
-kind n sit bench
 kind h block hedge
-kind t block table
+kind i block bin
+kind w block flower bed
+kind n sit bench
+kind x block corner cafe counter
 kind c sit chair
-kind o block long table
-kind v block reading lamp
 kind y block bank teller counter
-kind s block shelf
-kind q block service counter
 kind r block floor lamp
-climb t o y s q
+kind s block shelf
+kind b block bookcase
+climb x y s b
 grid City 11 11
-B.. B.. B.. Bh4 B.. Do6 Dc. D.. F.. F.. F..
-B.. B.. Bu3 Bh4 B.. Do6 Dv. D.. F.. F.. F..
-B.. B.. Bu3 B.. B.. Dv. D.. D.. Fr. Fq8 Fq8
-B.. Bn. Bu3 Be. Be. D.. D.. D.. F.. F.. Fs.
-B.. B.. B.. B.. B.. D.. D.. D.. F.. F.. Fs.
-B.. Bn. B.. B.. B.. Dc. Dt. D.. F.. F.. F..
-B.. B.. B.. B.. B.. D.. D.. D.. F.. Fr. F..
-A.. A.. A.. Am. A.. Am. A.. Au2 Au2 Au2 A..
-A.. A.. A.. A.. A.. A.. A.. A.. A.. Aa1 Aa1
-C.. C.. C.. C.. Cn. C.. E.. E.. E.. E.. E..
-C.. C.. Ch5 Ch5 C.. C.. E.. E.. Ey7 Ey7 E..
-open City 7 7 S door
-open City 7 11 S door
-open City 10 8 N door
-open City 1 7 N window
-open City 3 6 W window
-open City 5 6 W window
-open City 10 7 W window
-open City 10 10 N window
-open City 10 11 E window
-open City 1 10 N window
+Bh2 B.. B.. B.. B.. F.. F.. F.. C.. C.. C..
+Bh2 B.. B.. Bw3 Bw3 Fs. F.. F.. C.. C.. C..
+B.. B.. B.. Bi. Bw3 F.. F.. F.. C.. C.. Cc.
+B.. B.. Bi. B.. B.. F.. F.. F.. Cx4 C.. C..
+B.. Bn. B.. B.. B.. Fs. Fb7 Fb7 Cx4 Cx4 C..
+B.. B.. B.. B.. B.. F.. F.. F.. C.. C.. C..
+A.. Am. A.. A.. A.. A.. A.. A.. Am. A.. A..
+A.. Ai. A.. A.. A.. Ah1 Ah1 A.. A.. A.. A..
+E.. E.. E.. Ei. E.. E.. D.. D.. D.. D.. D..
+E.. E.. Ei. E.. Ew6 Ew6 D.. Dy5 Dy5 D.. D..
+E.. E.. E.. E.. Ew6 E.. D.. D.. D.. Dr. Dr.
+open City 6 6 S door
+open City 6 11 S door
+open City 9 8 N door
 open City 1 11 N window
-open City 7 10 S window
-person A Adam m
-person B Ben m glasses,scarf
-person C Cora f hat
-person D Dana f
-person E Eva f hat,glasses
-person F Faye f glasses,scarf
-person G Gus m glasses
-person H Hugo m hat
-person I Ida f hat
+open City 4 11 E window
+open City 6 10 S window
+open City 9 9 N window
+open City 11 7 S window
+open City 11 10 S window
+open City 1 8 N window
+open City 2 6 W window
+open City 3 6 W window
+person A Adam m hat,scarf
+person B Bea f hat
+person C Carl m glasses,scarf
+person D Dan m glasses
+person E Eva f
+person F Faye f glasses
+person G Gina f hat
+person H Hugo m glasses
+person I Ivan m hat,glasses
 person J Jack m glasses
-silent V Vanda f
-clue A dist G 6
-clue A is in C
-clue B is beside n x2
-clue C is corner
-clue D is line row u
-clue E is sees m
-clue F is beside y
-clue G is in A|E
-clue G is col 3
-clue H is beside h
-clue I is line row r
-clue I only beside r
-clue J alonewith D
-clue J is areacorner
-extra A is col 6
-extra C is in B|E
-extra D is sees v
-extra D is in D|E
-extra E is line col h
-extra F is line col r
-extra H is in B|F
-extra H is line col n
-extra I is line col y
-extra J is not sees a
-solution A=1:11:6 B=1:5:2 C=1:1:1 D=1:4:7 E=1:9:4 F=1:10:9 G=1:8:3 H=1:2:5 I=1:3:10 J=1:7:8 V=1:6:11
+silent V Vlad m
+clue A alonewith D
+clue A is beside n
+clue B is beside y
+clue B is line col h
+clue C with B
+clue C is not border
+clue D dir H 0 1
+clue E is in A|E
+clue F dist I 11
+clue G only beside c
+clue H others any 1
+clue I offset H -2 2
+clue I others m 1
+clue J is row 4
+extra A is line col i
+extra C is not sees c
+extra D is not sees s
+extra D is not sees r
+extra E is in A|D
+extra E is col 3
+extra F is not sees n
+extra F is not sees x
+extra G is border
+extra H is line row m
+extra H is line col w
+extra I is line row x
+extra J is in B|F
+extra J is in C|F
+solution A=1:6:2 B=1:10:7 C=1:9:10 D=1:1:5 E=1:8:3 F=1:11:1 G=1:2:11 H=1:7:4 I=1:5:6 J=1:4:8 V=1:3:9
 ''',
   '''
 case cat-huge-089
@@ -58633,94 +58647,93 @@ case cat-huge-090
 title The Odd Sock in the Galley
 setting ship
 area A Deck
-area B Hold
-area C Bridge
+area B Bridge
+area C Galley
 area D Cabin
-area E Galley
-area F Bow
-kind h sit corner bench
+area E Bow
+area F Hold
+kind n sit long bench
+kind a block anchor winch
 kind y sit deckchair
 kind l sit barrel
-kind p sit rope coil
-kind m block cargo net
 kind x block ship wheel
+kind s block corner desk
+kind c sit chair
+kind e block corner counter
 kind b sit bed
 kind o block reading lamp
-kind e block corner counter
-kind i block kitchen worktop
-kind n sit long bench
-climb e i
+kind h sit corner bench
+kind f block ladder
+kind k block crate
+climb s e k
 grid Ship 11 11
-E.. Ei7 Ei7 E.. E.. E.. C.. C.. C.. C.. C..
-E.. E.. E.. E.. Ee6 E.. C.. C.. C.. C.. C..
-E.. El. E.. E.. Ee6 Ee6 Cx. C.. C.. Cx. C..
-A.. A.. A.. A.. A.. Ah1 A.. A.. A.. Al. Al.
-A.. A.. Ay. A.. Ah1 Ah1 A.. A.. A.. Ap. A..
-F.. F.. Fn8 D.. D.. D.. Bl. B.. B.. B.. B..
-F.. F.. Fn8 D.. D.. D.. B.. B.. B.. B.. B..
-F.. F.. Fn8 D.. D.. D.. Bm2 B.. B.. Bm3 B..
-F.. F.. F.. Db4 Do. Db5 Bm2 B.. B.. Bm3 B..
-F.. Fl. F.. Db4 D.. Db5 Bm2 B.. B.. Bm3 B..
-F.. F.. F.. D.. D.. Do. B.. B.. B.. B.. Bl.
-open Ship 3 4 S door
-open Ship 3 8 S door
-open Ship 6 4 N door
-open Ship 6 11 N door
+B.. B.. B.. Bx. B.. Bc. D.. D.. D.. D.. Db4
+B.. B.. B.. B.. Bs2 Bs2 D.. D.. D.. D.. Db4
+B.. B.. B.. B.. Bs2 B.. D.. D.. D.. D.. Do.
+A.. An1 An1 An1 A.. A.. A.. Ay. Aa. A.. Aa.
+A.. A.. A.. A.. A.. A.. Al. A.. A.. A.. A..
+Eh5 E.. E.. F.. F.. F.. F.. F.. C.. C.. C..
+Eh5 Eh5 E.. F.. F.. F.. F.. Fk. C.. Cc. C..
+E.. E.. E.. F.. F.. F.. F.. Fl. C.. C.. C..
+E.. E.. E.. F.. F.. Fk. F.. F.. Ce3 C.. Cc.
+E.. E.. E.. F.. Fl. F.. F.. F.. Ce3 Ce3 C..
+E.. E.. Ey. Ff6 Ff6 Ff6 F.. F.. C.. C.. C..
+open Ship 3 1 S door
+open Ship 3 10 S door
+open Ship 6 8 N door
+open Ship 6 10 N door
+open Ship 1 3 N window
+open Ship 1 5 N window
+open Ship 3 2 S window
 open Ship 6 9 N window
-open Ship 6 10 N window
-open Ship 11 9 S window
-open Ship 1 10 N window
-open Ship 1 11 N window
-open Ship 2 11 E window
-open Ship 7 4 W window
-open Ship 8 4 W window
+open Ship 7 11 E window
+open Ship 10 11 E window
+open Ship 1 8 N window
+open Ship 1 11 E window
+open Ship 3 9 S window
+open Ship 6 5 N window
+open Ship 10 4 W window
 open Ship 11 4 S window
-open Ship 1 1 W window
-open Ship 1 4 N window
-open Ship 1 6 N window
-person A Anna f scarf
-person B Bea f
-person C Carl m
-person D Dan m scarf
-person E Eli m
-person F Faye f hat,glasses
-person G Gina f hat,glasses
-person H Hana f hat,glasses
+person A Anna f glasses
+person B Bea f glasses
+person C Carl m hat,scarf
+person D Dan m
+person E Eli m hat,glasses
+person F Finn m hat,scarf
+person G Gina f hat
+person H Hana f hat
 person I Ida f
-person J Jade f
-silent V Victor m
-clue A offset H * 1
-clue A is line row b
-clue B is sees b
-clue B is not sees n
-clue C dist J 9
-clue C only beside i
-clue D is not border
-clue D is not sees m
-clue E is line col b
-clue F is row 2
-clue G is in A|E
-clue H is areacorner
-clue I is sees h
-clue I with E
-clue J alone
-clue * count 0 on l
-clue * count 0 on h
-extra A is in B
-extra B is not sees e
-extra C is border
-extra D is col 9
-extra E is not sees y
-extra E is in A|C
+person J Jade f hat
+silent V Viola f
+clue A is beside b
+clue A is line row x
+clue B others scarf 2
+clue B is line row l
+clue C is front window
+clue D is row 5
+clue D is sees e
+clue E is in B|C
+clue F is line row c
+clue G is in C|E
+clue G is not in C
+clue H is sees l
+clue H is col 2
+clue I is col 4
+clue I is not beside x
+clue J only beside y
+clue * count 1 on h
+extra B only beside k
+extra C is in C|F
+extra C is in A|F
+extra E is not sees a
+extra E is line col a
+extra F is not sees f
 extra F is line row e
-extra F is not sees i
-extra G is in B|E
-extra G is beside l
-extra H is not sees x
-extra H is line col l
-extra I is sees l
-extra J is in F
-solution A=1:10:8 B=1:6:6 C=1:1:1 D=1:7:9 E=1:4:4 F=1:2:11 G=1:3:3 H=1:11:7 I=1:5:10 J=1:9:2 V=1:8:5
+extra G is not sees y
+extra I is not sees n
+extra J is not sees k
+extra J is not sees h
+solution A=1:1:10 B=1:8:6 C=1:6:5 D=1:5:9 E=1:11:11 F=1:9:8 G=1:7:1 H=1:10:2 I=1:3:4 J=1:4:7 V=1:2:3
 ''',
   '''
 case cat-huge-091
@@ -59432,168 +59445,166 @@ solution A=1:8:1 B=1:11:4 C=1:7:10 D=1:6:3 E=1:3:6 F=1:2:5 G=1:9:7 H=1:10:2 I=1:
 ''',
   '''
 case cat-huge-099
-title The Lost Sardine Tin in the Path
+title The Hidden Sardine Tin in the Cafe
 setting park
 area A Path
-area B Lawn
-area C Cafe
+area B Cafe
+area C Playground
 area D Rose Garden
-area E Playground
+area E Lawn
 area F Pond
 area G Stream
 closed F G
-kind h block hedge
-kind u block bush
-kind a sit fence
 kind n sit bench
-kind p sit picnic blanket
-kind z block corner cafe counter
+kind k block counter
+kind c sit chair
+kind w sit swing
+kind l sit long bench
 kind y block rose bush
-kind j sit corner bench
-kind f block fountain
-kind g sit seesaw
-kind x sit rock
-kind b sit boat
-kind d sit raft
+kind 3 block bamboo
+kind q block reeds
+kind v block duck
 kind 0 sit plank bridge
-climb z
+climb k
 grid Park 11 11
-E.. E.. E.. Eh7 Eh7 A.. G.. F.. F.. F.. F..
-E.. E.. E.. E.. E.. Au. G.. F.. F.. Fda Fda
-E.. E.. Eg6 Eg6 E.. Ah1 G.. F.. F.. F.. F..
-C.. C.. Cz4 Cz4 C.. Ah1 G.. Fd9 Fd9 F.. Fx.
-C.. C.. Cz4 C.. C.. A.. G.. F.. Fb8 Fx. F..
-B.. Bp3 Bp3 B.. B.. A.. G.. F.. Fb8 F.. F..
-B.. B.. B.. B.. B.. A.. G.. D.. D.. D.. D..
-B.. B.. B.. B.. Bn. A.. G.. D.. Df. D.. D..
-B.. Ba2 Ba2 Ba2 B.. A.. G0. D.. D.. D.. Dy.
-B.. B.. B.. Bn. B.. A.. G.. Dj5 Dj5 D.. D..
-B.. B.. B.. B.. B.. A.. G0. Dj5 Dy. D.. D..
-open Park 5 5 E door
-open Park 4 3 N window
-open Park 4 4 N window
-open Park 4 5 N window
+El5 E.. E.. E.. E.. E.. An. G0. C.. C.. C..
+El5 E.. E.. E.. E.. E.. A.. G.. C.. C.. C..
+El5 E.. E34 E.. E.. E.. A.. G0. C.. C.. C..
+E.. E.. E34 E.. E.. E.. A.. G.. C.. C.. C..
+E.. E.. E.. E.. E.. E.. A.. G.. C.. C.. Cw.
+E.. E.. El6 El6 El6 E.. A.. G.. Cl2 Cl2 Cl2
+B.. B.. B.. B.. B.. B.. A.. G.. F.. Fq7 F..
+Bc. B.. Bc. Bk1 Bk1 B.. A.. G.. F.. Fq7 Fq7
+D.. D.. D.. D.. D33 Dy. A.. G.. F.. F.. F..
+D.. D.. D.. D.. D33 Dy. An. G.. F.. Fv. F..
+D.. D.. D.. Dn. D.. D.. A.. G.. Fv. F.. F..
+open Park 7 6 E door
+open Park 7 4 N window
+open Park 8 1 W window
+open Park 8 2 S window
 person A Anna f hat
-person B Ben m hat,glasses,scarf
-person C Cora f glasses
-person D Dan m hat,glasses
-person E Eli m
-person F Faye f
-person G Gus m glasses,scarf
-person H Hugo m
-person I Ida f
-person J Jade f glasses
-silent V Vince m
-clue A dir B 0 1
-clue B dir I -1 -1
-clue C is beside z
-clue C is line col g
-clue D is in A|F
-clue E only on j
-clue F is in B|G
-clue F is row 7
-clue G is col 2
-clue G is in A|C
-clue H is line row y
-clue I is sees y
-clue I only beside f
-clue J is in E
-clue J is not sees z
-clue * count 1 on g
-extra A is not sees j
-extra A is in B|D
-extra B is in A
-extra D only on d
-extra E is not sees f
-extra F is not sees a
-extra H is on 0
-extra J is border
-solution A=1:8:11 B=1:6:6 C=1:5:4 D=1:2:10 E=1:10:8 F=1:7:5 G=1:4:2 H=1:11:7 I=1:9:9 J=1:1:1 V=1:3:3
+person B Ben m glasses
+person C Cora f hat,scarf
+person D Dan m hat
+person E Eli m scarf
+person F Finn m hat,glasses
+person G Gina f hat
+person H Hana f hat,scarf
+person I Ivan m
+person J Jade f hat,glasses
+silent V Vera f
+clue A only beside y
+clue B is col 3
+clue C dir J 0 1
+clue D only on w
+clue E offset H * 3
+clue E is row 8
+clue F is not beside w
+clue G dist F 7
+clue G is not in A
+clue H is row 9
+clue I alonewith D F
+clue I is on l
+clue J is line row n
+clue J is areacorner
+extra B is line row v
+extra C is in G
+extra E is not sees c
+extra F is in A|C
+extra F is in B|C
+extra G is not sees 3
+extra H is in D
+extra H is not border
+extra I is in C|F
+extra J is in C|E
+solution A=1:11:6 B=1:10:3 C=1:3:8 D=1:5:11 E=1:8:7 F=1:4:9 G=1:7:5 H=1:9:4 I=1:6:10 J=1:1:1 V=1:2:2
 ''',
   '''
 case cat-huge-100
-title The Spare Sock in the Street
+title The Spare Sock in the Square
 setting city
 area A Street
-area B Shop
-area C Bank
-area D Park
+area B Cafe
+area C Park
+area D Bank
 area E Square
-area F Cafe
-kind u sit bus
-kind h block hedge
-kind s block shelf
-kind d block clothes rack
-kind y block bank teller counter
-kind r block floor lamp
-kind m block lamp
-kind p sit picnic blanket
-kind j sit corner bench
-kind i block bin
+area F Shop
+kind a sit car
+kind f sit fence
 kind x block corner cafe counter
-kind o block long table
+kind t block table
 kind c sit chair
-climb s y x o
+kind w block flower bed
+kind n sit bench
+kind m block lamp
+kind y block bank teller counter
+kind g block corner desk
+kind e sit tree
+kind s block shelf
+kind b block bookcase
+climb x t y g s b
 grid City 11 11
-E.. E.. E.. E.. E.. Ej8 C.. Cr. C.. C.. C..
-E.. Ei. E.. E.. Ej8 Ej8 C.. C.. Cy4 C.. C..
-Ei. E.. E.. E.. E.. E.. C.. C.. Cy4 C.. Cr.
-A.. Au1 Au1 Au1 A.. A.. A.. A.. A.. A.. A..
-A.. A.. A.. A.. A.. Ah2 Ah2 A.. A.. A.. A..
-D.. D.. D.. D.. Dh5 Bs. B.. B.. F.. F.. F..
-D.. D.. D.. Dh5 Dh5 B.. B.. Bd3 Fx9 F.. F..
-D.. D.. Dm. D.. D.. B.. Bs. Bd3 Fx9 Fx9 F..
-Dm. D.. D.. D.. D.. B.. B.. B.. F.. F.. Fc.
-Dp7 Dp7 Dh6 Dh6 D.. B.. B.. B.. F.. F.. Foa
-D.. D.. Dh6 D.. D.. B.. B.. B.. F.. F.. Foa
-open City 3 8 S door
-open City 6 8 N door
-open City 6 9 N door
-open City 6 6 W window
-open City 7 6 W window
-open City 11 7 S window
-open City 1 9 N window
-open City 1 10 N window
-open City 3 10 S window
-open City 7 11 E window
-open City 8 11 E window
-open City 9 11 E window
-person A Anna f hat
-person B Bea f hat,glasses
-person C Carl m hat,scarf
-person D Dan m
-person E Eli m
-person F Faye f
-person G Gus m glasses
-person H Hana f
-person I Ivan m scarf
-person J Jade f
-silent V Vera f
-clue A offset D * -2
-clue A is col 7
-clue B is areacorner
-clue C dist F 2
-clue D is row 7
-clue E is sees m
-clue F is in C|D
-clue F is line col i
-clue G is beside p
-clue H is in E
-clue H is not areacorner
-clue I is on x
-clue J only on u
-extra A is not sees h
-extra B is sees r
-extra C is line col h
-extra C is not border
-extra D is in A|F
-extra D is not sees c
-extra E is sees h
-extra F is line col p
-extra G is line row h
-extra H is sees i
-extra I is line row s
-solution A=1:10:7 B=1:1:11 C=1:5:3 D=1:7:9 E=1:9:5 F=1:6:2 G=1:11:1 H=1:2:6 I=1:8:10 J=1:4:4 V=1:3:8
+Cm. C.. C.. Cw4 Cw4 B.. B.. B.. F.. F.. F..
+C.. C.. C.. C.. Cw4 B.. Bx3 Bx3 Fs. F.. F..
+C.. C.. C.. Cm. C.. Bc. Bx3 B.. F.. Fs. F..
+C.. C.. C.. Cn. C.. Bt. B.. B.. F.. Fb8 F..
+C.. Cn. C.. C.. C.. B.. B.. B.. F.. Fb8 F..
+A.. A.. Af2 Af2 Af2 A.. A.. A.. A.. A.. A..
+Aa1 Aa1 A.. A.. A.. A.. A.. A.. A.. A.. A..
+E.. E.. E.. E.. E.. E.. D.. D.. D.. D.. D..
+E.. E.. E.. E.. Ew7 Ew7 D.. D.. Dy5 Dy5 D..
+Ee. E.. E.. E.. E.. Ew7 Dg6 Dg6 D.. D.. D..
+E.. E.. Ee. E.. E.. E.. Dc. Dg6 D.. D.. D..
+open City 5 7 S door
+open City 5 9 S door
+open City 8 9 N door
+open City 1 6 N window
+open City 3 6 W window
+open City 5 8 S window
+open City 8 7 N window
+open City 8 11 N window
+open City 10 7 W window
+open City 1 11 E window
+open City 3 11 E window
+open City 5 10 S window
+person A Adam m
+person B Ben m scarf
+person C Carl m glasses,scarf
+person D Dan m hat
+person E Eva f hat,scarf
+person F Faye f hat,glasses,scarf
+person G Gus m hat
+person H Hugo m hat,glasses
+person I Ida f glasses
+person J Jade f glasses
+silent V Vince m
+clue A is on f
+clue B others m 0
+clue B is row 2
+clue C dir F 1 0
+clue C is in E|F
+clue C dir E 1 1
+clue D is not sees a
+clue D is line col c
+clue D is line col w
+clue E is border
+clue F offset J * 1
+clue F only beside e
+clue G is on y
+clue G is col 9
+clue H is beside y
+clue I is sees x
+clue I is line row s
+clue J is not on n
+clue J is not sees m
+extra B is not sees x
+extra E is line row b
+extra E is in C
+extra F is line row g
+extra H is col 10
+extra I is not sees t
+extra J is not sees e
+solution A=1:6:4 B=1:2:11 C=1:11:5 D=1:1:6 E=1:5:1 F=1:10:3 G=1:9:9 H=1:8:10 I=1:3:8 J=1:4:2 V=1:7:7
 ''',
   '''
 case cat-huge-101
@@ -59693,90 +59704,94 @@ case cat-huge-102
 title The Enchanted Kitten in the Cabin
 setting ship
 area A Deck
-area B Galley
-area C Cabin
-area D Hold
-area E Bow
-area F Bridge
+area B Bow
+area C Hold
+area D Bridge
+area E Cabin
+area F Galley
 kind h sit corner bench
-kind y sit deckchair
 kind p sit rope coil
-kind e block corner counter
-kind b sit bed
-kind o block reading lamp
-kind k block crate
-kind j sit cargo pallet
-kind l sit barrel
 kind n sit long bench
+kind l sit barrel
+kind j sit cargo pallet
+kind f block ladder
+kind m block cargo net
 kind x block ship wheel
 kind t block table
 kind c sit chair
-climb e k t
+kind b sit bed
+kind o block reading lamp
+kind i block kitchen worktop
+kind e block corner counter
+climb t i e
 grid Ship 11 11
-En6 En6 En6 E.. E.. E.. B.. B.. Be2 Be2 B..
-E.. E.. E.. E.. E.. E.. B.. B.. B.. Be2 B..
-A.. A.. A.. A.. Ay. A.. Ap. Ah1 A.. A.. Ap.
-A.. A.. A.. Ay. A.. A.. Ah1 Ah1 A.. A.. A..
-Dj5 Dj5 D.. D.. D.. C.. C.. C.. F.. F.. F..
-D.. D.. D.. D.. Dl. C.. C.. C.. F.. Ft. Fc.
-D.. Dl. D.. D.. D.. C.. C.. Co. F.. F.. F..
-D.. D.. D.. D.. Dk. C.. C.. C.. F.. Fx. Fc.
-D.. D.. Dk. D.. D.. C.. C.. C.. F.. F.. Ft.
-D.. D.. D.. D.. Dj4 Cb3 Co. C.. F.. F.. F..
-D.. D.. D.. D.. Dj4 Cb3 C.. C.. Fx. F.. F..
-open Ship 2 9 S door
-open Ship 5 3 N door
-open Ship 5 6 N door
-open Ship 5 10 N door
+Cj4 C.. Cl. C.. Cj3 D.. Dn7 D.. F.. F.. Fi9
+Cj4 Cm6 Cf5 C.. Cj3 D.. Dn7 D.. F.. F.. Fi9
+C.. Cm6 Cf5 C.. C.. D.. Dn7 D.. F.. Fea F..
+C.. Cm6 Cf5 C.. C.. D.. D.. D.. Fea Fea F..
+C.. C.. C.. C.. C.. Dx. D.. D.. F.. F.. F..
+C.. C.. C.. C.. C.. Dt. Dc. D.. F.. F.. F..
+C.. C.. C.. Cl. C.. D.. D.. D.. Ft. Fc. F..
+A.. A.. A.. A.. A.. A.. Ah1 A.. A.. A.. A..
+Ap. A.. Ap. A.. A.. A.. Ah1 Ah1 A.. A.. A..
+B.. B.. B.. B.. B.. B.. E.. E.. Eb8 Eb8 E..
+B.. B.. Bn2 Bn2 Bn2 B.. Eo. E.. E.. E.. E..
+open Ship 7 1 S door
+open Ship 7 6 S door
+open Ship 7 11 S door
+open Ship 10 11 N door
+open Ship 1 4 N window
+open Ship 5 1 W window
+open Ship 7 4 S window
 open Ship 1 7 N window
-open Ship 1 8 N window
-open Ship 1 9 N window
-open Ship 5 8 N window
-open Ship 11 6 S window
-open Ship 5 1 N window
-open Ship 5 5 N window
-open Ship 8 1 W window
+open Ship 7 8 S window
+open Ship 10 9 N window
+open Ship 10 11 E window
+open Ship 11 10 S window
+open Ship 1 11 N window
+open Ship 4 11 E window
 open Ship 6 11 E window
-open Ship 8 11 E window
-open Ship 11 11 S window
-person A Adam m glasses
-person B Ben m glasses
-person C Carl m scarf
-person D Dan m hat,scarf
-person E Eli m glasses
-person F Faye f hat
-person G Gus m hat,scarf
-person H Hana f scarf
-person I Ida f hat
-person J Jack m scarf
-silent V Vince m
-clue A offset G 2 -1
-clue A only beside b
-clue B is in B|E
-clue C is col 4
-clue C is line row t
-clue D is line row o
-clue E is row 8
-clue F is on p
-clue G others glasses 1
-clue H is line row l
-clue H alonewith C D
-clue I diag D
-clue I is sees b
-clue J is not in B
-clue J is not in A
-clue J is not sees n
-clue * count 0 on n
-extra B is col 10
-extra D is in D|F
-extra D is not sees x
-extra E is not sees l
-extra E is not sees t
-extra G is in B|C
-extra G is not sees h
-extra H is not sees j
-extra I is in C|E
-solution A=1:11:7 B=1:1:10 C=1:6:4 D=1:10:1 E=1:8:9 F=1:3:11 G=1:9:8 H=1:7:3 I=1:5:6 J=1:2:5 V=1:4:2
+person A Adam m glasses,scarf
+person B Ben m scarf
+person C Carl m hat,glasses
+person D Dana f hat,scarf
+person E Eva f scarf
+person F Faye f scarf
+person G Gus m
+person H Hana f glasses,scarf
+person I Ida f hat,scarf
+person J Jade f hat,glasses
+silent V Vanda f
+clue A dir I 1 -1
+clue B is beside x
+clue C dir B 1 -1
+clue D offset C -3 3
+clue D is line row j
+clue E alone
+clue F is sees p
+clue F is not border
+clue G is on n
+clue H is line row i
+clue I is line col l
+clue I with C
+clue J alonewith H
+clue J is col 9
+clue * group m not border
+clue * count 0 on t
+extra A is in B
+extra B is line col x
+extra C is not sees l
+extra C is line col j
+extra D is line col h
+extra E is in E
+extra E is sees i
+extra F is line row h
+extra G is line row m
+extra H is border
+extra H is line col b
+extra I is beside l
+extra J is in B|F
+solution A=1:10:2 B=1:4:6 C=1:5:5 D=1:2:8 E=1:11:11 F=1:9:4 G=1:3:7 H=1:1:10 I=1:7:3 J=1:6:9 V=1:8:1
 ''',
   '''
 case cat-huge-103
@@ -60126,7 +60141,7 @@ solution A=1:4:6 B=1:3:9 C=1:2:3 D=1:9:7 E=1:7:2 F=1:5:11 G=1:1:4 H=1:10:5 I=1:6
 ''',
   '''
 case cat-huge-107
-title The Forgotten Feather Toy in the Kitchen
+title The Forgotten Feather Toy in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -60484,171 +60499,169 @@ solution A=1:2:4 B=1:4:9 C=1:9:8 D=1:6:11 E=1:11:10 F=1:8:3 G=1:7:7 H=1:10:6 I=1
 ''',
   '''
 case cat-huge-111
-title The Magic Mouse in the Lawn
+title The Magic Mouse in the Cafe
 setting park
 area A Path
-area B Rose Garden
-area C Playground
+area B Playground
+area C Lawn
 area D Cafe
-area E Lawn
+area E Rose Garden
 area F Pond
 area G Stream
 closed F G
-kind u block bush
-kind y block rose bush
-kind h block hedge
-kind s sit slide
+kind l sit long bench
 kind w sit swing
-kind o block long table
+kind h block hedge
+kind u block bush
+kind t block table
 kind c sit chair
-kind p sit picnic blanket
+kind y block rose bush
+kind 3 block bamboo
 kind n sit bench
-kind e sit tree
-kind b sit boat
-kind v block duck
+kind d sit raft
 kind 0 sit plank bridge
-climb o
+climb t
 grid Park 11 11
-Fv. F.. G.. A.. C.. C.. C.. C.. C.. C.. C..
-F.. Fb6 G.. A.. C.. C.. C.. C.. Cw. C.. C..
-F.. Fb6 G.. A.. Cs2 Cs2 Cw. C.. C.. C.. C..
-F.. F.. G.. Au. D.. D.. D.. D.. D.. Do3 Dc.
-F.. F.. G.. A.. D.. D.. D.. D.. D.. Do3 D..
+F.. F.. G.. A.. Ey. E.. E35 E.. E.. En. E..
+F.. F.. G.. A.. En. Ey. E35 E.. E.. E.. E..
 F.. F.. G.. A.. E.. E.. E.. E.. E.. E.. E..
-By. B.. G.. A.. En. E.. Ee. E.. E.. E.. E..
-B.. B.. G0. A.. E.. Ee. E.. E.. E.. E.. E..
-B.. B.. G.. Au. Ep5 E.. E.. E.. E.. E.. E..
-B.. Bh1 G0. A.. Ep5 E.. E.. E.. E.. Ep4 E..
-B.. Bh1 G.. A.. E.. En. E.. E.. E.. Ep4 E..
-open Park 5 5 W door
-open Park 4 8 N window
-open Park 4 10 N window
-open Park 5 6 S window
-person A Anna f hat
-person B Ben m glasses
+F.. F.. G.. A.. D.. D.. D.. D.. D.. D.. D..
+F.. F.. G.. A.. D.. D.. Dc. Dt. Dt. Dc. D..
+Fd6 Fd6 G.. A.. C.. C.. C.. C.. C.. C.. C..
+B.. B.. G.. A.. Cl4 Cl4 Cl4 C.. C.. C.. C..
+B.. B.. G.. A.. C.. C.. Ch2 C.. C.. C.. C..
+B.. B.. G0. Al1 C.. C.. Ch2 Ch2 C.. C.. C..
+Bw. Bw. G.. Al1 Cu. C.. C.. C.. C.. C.. Ch3
+B.. B.. G0. Al1 C.. Cu. C.. C.. C.. Ch3 Ch3
+open Park 4 5 W door
+open Park 4 9 N window
+open Park 5 5 W window
+open Park 5 11 E window
+person A Adam m
+person B Bea f
 person C Carl m
-person D Dan m
-person E Eva f hat,scarf
+person D Dana f hat,scarf
+person E Eli m hat,scarf
 person F Finn m
 person G Gina f
-person H Hugo m
-person I Ivan m
-person J Jack m hat,glasses
-silent V Vera f
-clue A is on n
-clue B offset I * -3
-clue B is in E|G
-clue C is in D|G
-clue D is line col y
-clue E is in B
-clue F is sees o
-clue G dist A 2
-clue G only beside u
-clue H is col 8
-clue H is not front window
-clue I is row 1
-clue I is beside w
-clue J is in D
-clue * group hat not border
-clue * count 0 on c
-extra B is not sees p
-extra C is not sees e
-extra C is not border
-extra D is beside h
-extra E is line col b
-extra F is in C|F
-extra G is not sees o
-extra H is in C|D
-extra J is line col e
-extra J is line col w
-solution A=1:7:5 B=1:6:6 C=1:10:3 D=1:11:1 E=1:9:2 F=1:3:10 G=1:8:4 H=1:2:8 I=1:1:9 J=1:4:7 V=1:5:11
+person H Hugo m scarf
+person I Ivan m glasses
+person J Jade f hat
+silent V Vince m
+clue A is not sees w
+clue B is corner
+clue C is on t
+clue D alonewith C
+clue E is in A|E
+clue F is sees n
+clue F is line col c
+clue G only on l
+clue G is line col u
+clue H dir E -1 0
+clue I only beside 3
+clue J dir F 1 0
+clue J is beside n
+clue * count 0 on w
+extra A is line row l
+extra A is in F|G
+extra D is not sees y
+extra D is not sees 0
+extra E is line row h
+extra E is not border
+extra H is not sees 3
+extra H is not sees c
+extra I is border
+extra J is line col n
+solution A=1:9:3 B=1:11:1 C=1:5:9 D=1:4:11 E=1:8:4 F=1:2:10 G=1:7:6 H=1:6:2 I=1:1:8 J=1:3:5 V=1:10:7
 ''',
   '''
 case cat-huge-112
-title The Magic Kitten in the Square
+title The Magic Kitten in the Shop
 setting city
 area A Street
-area B Bank
-area C Shop
-area D Cafe
-area E Square
-area F Park
+area B Park
+area C Square
+area D Bank
+area E Shop
+area F Cafe
 kind a sit car
+kind i block bin
 kind m block lamp
-kind l sit long bench
+kind w block flower bed
+kind j sit corner bench
+kind n sit bench
 kind y block bank teller counter
 kind c sit chair
 kind d block clothes rack
-kind r block floor lamp
+kind b block bookcase
 kind x block corner cafe counter
 kind v block reading lamp
-kind j sit corner bench
-kind i block bin
-kind w block flower bed
-kind e sit tree
-climb y x
+climb y b x
 grid City 11 11
-E.. E.. E.. Ej6 Ej6 D.. D.. Dv. B.. B.. B..
-E.. E.. E.. E.. Ej6 D.. D.. D.. B.. B.. Bc.
-E.. Ew7 Ew7 E.. E.. Dv. D.. D.. B.. B.. B..
-E.. Ew7 E.. E.. E.. D.. Dx5 Dx5 By3 By3 B..
-E.. E.. E.. E.. Ei. D.. D.. Dx5 B.. B.. Bc.
-A.. A.. Am. A.. A.. A.. A.. A.. A.. A.. A..
-Al2 Al2 Al2 A.. A.. A.. Aa1 Aa1 A.. A.. A..
-F.. F.. F.. Fw8 Fw8 F.. C.. Cr. C.. Cd4 C..
-F.. F.. F.. F.. Fw8 F.. C.. C.. C.. Cd4 Cr.
-F.. F.. F.. F.. F.. Fe. C.. C.. C.. C.. C..
-F.. F.. F.. Fm. F.. F.. C.. C.. C.. C.. C..
-open City 5 6 S door
-open City 5 9 S door
-open City 8 11 N door
-open City 1 11 N window
-open City 1 11 E window
-open City 5 11 S window
-open City 8 10 N window
-open City 10 11 E window
-open City 11 7 S window
+B.. B.. B.. B.. B.. Fv. F.. F.. D.. D.. D..
+Bm. B.. B.. B.. B.. F.. F.. F.. D.. D.. D..
+Bw2 Bw2 B.. B.. B.. F.. F.. F.. Dc. D.. D..
+Bw2 B.. B.. B.. Bi. Fx8 Fx8 F.. D.. Dy4 Dy4
+B.. B.. B.. B.. B.. Fx8 F.. F.. D.. D.. D..
+B.. B.. Bi. B.. B.. F.. Fv. F.. Dy5 Dy5 D..
+A.. A.. A.. A.. A.. A.. A.. A.. Ai. A.. A..
+Aa1 Aa1 A.. A.. A.. A.. Am. A.. A.. A.. A..
+Cn. C.. C.. C.. C.. C.. Eb7 Eb7 E.. E.. E..
+C.. Cj3 C.. C.. C.. C.. E.. Ed6 E.. E.. E..
+Cj3 Cj3 Cn. C.. C.. C.. E.. Ed6 E.. E.. E..
+open City 6 8 S door
+open City 6 11 S door
+open City 9 9 N door
+open City 1 10 N window
+open City 3 11 E window
+open City 6 10 S window
+open City 9 7 N window
+open City 9 11 N window
+open City 11 11 S window
 open City 1 7 N window
-open City 2 6 W window
-open City 5 7 S window
-person A Anna f hat
-person B Ben m hat
-person C Cora f hat,glasses
-person D Dan m
-person E Eva f
-person F Faye f hat
-person G Gus m hat,scarf
-person H Hana f glasses,scarf
-person I Ivan m scarf
-person J Jade f scarf
-silent V Vanda f
-clue A with J
-clue B dir D 1 0
-clue B is col 3
-clue B is not in F
-clue C offset A * 1
-clue C is beside c
-clue D dir C -1 0
-clue D only beside v
-clue E offset D * -3
-clue F is line col l
-clue F is areacorner
-clue G is line row e
-clue H others any 1
-clue H is in E
-clue H is sees w
-clue I is row 11
-clue I is line col c
-clue J only on l
-extra A is in A
-extra A is sees m
-extra C is line col y
-extra D is line row v
-extra E is in F
-extra F is not sees i
-extra G is line col a
-extra J is not border
-solution A=1:6:9 B=1:4:3 C=1:2:10 D=1:1:7 E=1:9:4 F=1:8:1 G=1:10:8 H=1:3:5 I=1:11:11 J=1:7:2 V=1:5:6
+open City 4 6 W window
+open City 5 6 W window
+person A Anna f hat,glasses
+person B Ben m scarf
+person C Cora f hat,glasses,scarf
+person D Dana f
+person E Eva f glasses
+person F Finn m scarf
+person G Gus m
+person H Hugo m
+person I Ivan m hat
+person J Jade f
+silent V Vera f
+clue A is not sees m
+clue A is col 4
+clue B is beside d
+clue C is in B|D
+clue C is not in B
+clue D is line row v
+clue D is line col a
+clue E alonewith J
+clue F dist E 11
+clue G is in D
+clue H offset G * 2
+clue H is beside y
+clue I is in B
+clue I is beside m
+clue J is line col n
+clue * more E F
+clue * count 1 on c
+extra A is not sees j
+extra B is line col b
+extra C only on y
+extra D is line col m
+extra E is in C|F
+extra F is not sees n
+extra F is not sees v
+extra G is line col i
+extra G is line row w
+extra H is row 5
+extra J is in C|D
+extra J is col 3
+solution A=1:7:4 B=1:10:7 C=1:4:10 D=1:6:1 E=1:11:6 F=1:1:5 G=1:3:9 H=1:5:11 I=1:2:2 J=1:9:3 V=1:8:8
 ''',
   '''
 case cat-huge-113
@@ -60750,92 +60763,90 @@ case cat-huge-114
 title The Lost Ball of Wool in the Bridge
 setting ship
 area A Deck
-area B Cabin
-area C Bow
-area D Bridge
-area E Galley
-area F Hold
-kind n sit long bench
-kind k block crate
-kind l sit barrel
-kind b sit bed
-kind c sit chair
-kind d sit long rug
-kind y sit deckchair
-kind a block anchor winch
-kind x block ship wheel
+area B Hold
+area C Galley
+area D Cabin
+area E Bow
+area F Bridge
 kind h sit corner bench
-kind e block corner counter
-kind j sit cargo pallet
-climb k e
+kind a block anchor winch
+kind l sit barrel
+kind m block cargo net
+kind k block crate
+kind i block kitchen worktop
+kind t block table
+kind c sit chair
+kind b sit bed
+kind o block reading lamp
+kind y sit deckchair
+kind x block ship wheel
+climb k i t
 grid Ship 11 11
-Cn4 Cn4 Cn4 E.. E.. E.. F.. F.. Fl. F.. F..
-C.. C.. C.. E.. E.. El. F.. F.. F.. Fk. F..
-C.. Ca. C.. E.. E.. Ec. F.. F.. F.. Fj7 Fk.
-Cy. C.. C.. Ee6 Ee6 E.. Fj8 F.. F.. Fj7 F..
-C.. C.. C.. Ee6 E.. E.. Fj8 Fl. F.. F.. F..
-A.. Ak. A.. Al. A.. A.. A.. Al. A.. A.. Ak.
-A.. A.. A.. An1 An1 An1 A.. A.. A.. A.. A..
-D.. D.. D.. D.. D.. D.. B.. Bd3 Bd3 Bd3 B..
-Dc. D.. D.. D.. D.. Dh5 B.. B.. B.. Bc. Bb2
-D.. D.. D.. Dx. Dh5 Dh5 B.. Bc. B.. B.. Bb2
-D.. D.. D.. D.. Dx. D.. B.. B.. B.. B.. B..
-open Ship 5 6 S door
-open Ship 5 10 S door
-open Ship 8 2 N door
-open Ship 8 11 N door
-open Ship 8 10 N window
-open Ship 11 7 S window
-open Ship 11 11 S window
-open Ship 8 5 N window
-open Ship 11 1 S window
+E.. E.. E.. E.. Ea. E.. C.. C.. Ci3 Ci3 C..
+E.. E.. E.. Ea. E.. E.. C.. C.. Cl. C.. C..
+E.. E.. Ey. E.. Ey. E.. C.. C.. C.. Cc. Ct.
+E.. El. El. E.. E.. E.. C.. C.. C.. C.. C..
+A.. A.. A.. A.. Ah1 Ah1 A.. A.. Aa. A.. A..
+A.. A.. A.. A.. Ah1 A.. A.. A.. A.. A.. Aa.
+B.. B.. B.. Bk. B.. D.. Db5 Db5 Fx. F.. F..
+B.. B.. B.. B.. Bl. D.. Do. D.. F.. Fh6 Fh6
+B.. B.. B.. B.. B.. D.. D.. D.. F.. F.. Fh6
+B.. B.. Bl. B.. B.. Db4 D.. D.. F.. F.. F..
+B.. B.. Bm2 Bm2 Bm2 Db4 D.. D.. F.. F.. F..
+open Ship 4 11 S door
+open Ship 7 2 N door
+open Ship 7 6 N door
+open Ship 7 10 N door
+open Ship 7 4 N window
+open Ship 10 1 W window
 open Ship 11 5 S window
-open Ship 1 5 N window
-open Ship 1 6 N window
-open Ship 5 4 S window
-open Ship 1 8 N window
-open Ship 1 11 E window
-open Ship 2 11 E window
-person A Adam m glasses
-person B Bea f hat,glasses
-person C Carl m scarf
-person D Dana f glasses
-person E Eva f
-person F Faye f glasses,scarf
-person G Gus m glasses
+open Ship 1 10 N window
+open Ship 2 7 W window
+open Ship 4 11 E window
+open Ship 7 7 N window
+open Ship 11 8 S window
+open Ship 8 11 E window
+open Ship 9 11 E window
+open Ship 10 11 E window
+person A Anna f
+person B Bea f hat
+person C Carl m glasses
+person D Dana f scarf
+person E Eli m scarf
+person F Faye f glasses
+person G Gina f scarf
 person H Hana f scarf
-person I Ida f
-person J Jack m hat
+person I Ivan m
+person J Jack m glasses
 silent V Vlad m
-clue A with B
-clue A is row 11
-clue B offset E * 1
-clue C dir I 1 0
-clue C is line col l
-clue C is not beside c
-clue D only on h
-clue E alonewith G
-clue F is not areacorner
-clue F is on n
-clue G is on l
-clue H is sees l
-clue I only on c
-clue J offset D -3 *
-clue J is beside l
-clue * count 1 on j
-extra A is front window
-extra B is in A|B
-extra B is not sees l
-extra D is row 10
-extra E is in D|F
-extra E is line col c
-extra F is not sees h
-extra G is in F
-extra H is not sees c
-extra H is not sees j
-extra I is in D|E
-extra J is in A|C
-solution A=1:11:7 B=1:9:11 C=1:8:9 D=1:10:5 E=1:4:10 F=1:1:2 G=1:5:8 H=1:6:3 I=1:3:6 J=1:7:4 V=1:2:1
+clue A with G
+clue A others glasses 1
+clue B is sees m
+clue B is line row o
+clue C is not sees b
+clue C is line row l
+clue D dist A 8
+clue D is line col l
+clue E is not sees t
+clue F dir E 1 0
+clue F only on t
+clue G is in B|D
+clue H is line col m
+clue H is in B|F
+clue I dir E 1 -1
+clue I is in A
+clue I is line col a
+clue J is beside a
+clue J is col 5
+extra A is not sees x
+extra C is in D|E
+extra D is in A|C
+extra E is not sees i
+extra E is line row a
+extra G is line col o
+extra G is beside b
+extra H is sees l
+solution A=1:7:8 B=1:8:4 C=1:10:6 D=1:5:2 E=1:1:10 F=1:3:11 G=1:11:7 H=1:9:3 I=1:6:9 J=1:2:5 V=1:4:1
 ''',
   '''
 case cat-huge-115
@@ -61559,70 +61570,73 @@ area E Cafe
 area F Pond
 area G Stream
 closed F G
-kind l sit long bench
+kind h block hedge
 kind g sit seesaw
-kind w sit swing
-kind a sit fence
+kind n sit bench
+kind s sit slide
 kind p sit picnic blanket
 kind y block rose bush
-kind n sit bench
-kind z block corner cafe counter
+kind o block long table
+kind c sit chair
 kind v block duck
+kind x sit rock
 kind q block reeds
 kind 0 sit plank bridge
-climb z
+climb o
 grid Park 11 11
-F.. F.. F.. F.. F.. F.. B.. B.. B.. B.. B..
-F.. F.. F.. F.. F.. Fq8 B.. B.. Bg2 B.. B..
-Fv. F.. F.. F.. Fq8 Fq8 Bw. B.. Bg2 B.. B..
-F.. F.. F.. Fv. F.. F.. B.. B.. B.. B.. Bw.
-G.. G.. G.. G.. G.. G.. G.. G.. G0. G.. G0.
-A.. A.. A.. A.. A.. A.. A.. A.. Al1 Al1 Al1
-D.. D.. D.. E.. E.. Cp5 Cp5 C.. C.. C.. C..
-Dn. D.. Dy. E.. E.. C.. C.. C.. C.. C.. C..
-D.. Dy. D.. Ez7 Ez7 Ca3 Ca3 Ca3 C.. C.. C..
-D.. D.. D.. E.. Ez7 C.. C.. C.. C.. C.. C..
-D.. D.. D.. E.. E.. C.. Ca4 Ca4 Ca4 Cp6 Cp6
+F.. F.. Fx. F.. Fq9 Fv. B.. B.. B.. Bs3 Bs3
+F.. F.. F.. F.. Fq9 Fq9 B.. B.. B.. B.. B..
+F.. F.. F.. F.. Fv. F.. B.. B.. B.. B.. Bg2
+F.. F.. Fx. F.. F.. F.. B.. B.. Bn. B.. Bg2
+G.. G.. G.. G.. G.. G.. G0. G.. G0. G.. G..
+A.. A.. A.. A.. A.. A.. A.. A.. Ah1 Ah1 A..
+Dy. D.. D.. E.. E.. C.. C.. C.. C.. C.. C..
+D.. D.. Dh7 E.. E.. C.. C.. C.. C.. C.. C..
+D.. D.. Dh7 Eo8 E.. C.. C.. C.. Cn. C.. Ch5
+D.. D.. D.. Eo8 E.. Cp6 Cp6 C.. C.. Cn. Ch5
+D.. D.. D.. Ec. E.. Ch4 Ch4 C.. C.. C.. C..
 open Park 7 5 N door
-open Park 7 4 N window
 open Park 8 5 E window
-open Park 10 5 E window
-person A Adam m scarf
-person B Ben m glasses,scarf
-person C Carl m glasses
-person D Dan m hat
+open Park 9 4 W window
+open Park 11 4 S window
+person A Anna f
+person B Bea f hat
+person C Cora f hat,glasses
+person D Dan m glasses,scarf
 person E Eva f
-person F Faye f glasses,scarf
-person G Gina f
-person H Hana f hat,glasses,scarf
-person I Ivan m
-person J Jack m scarf
-silent V Vera f
-clue A is row 2
-clue B dir F 0 -1
-clue C is beside p
-clue D offset B * 3
-clue D only beside z
-clue E dist G 6
-clue E is areacorner
-clue F is border
-clue G is col 7
-clue H is front door
-clue I is line col p
-clue J is line row z
-clue * count 0 on g
-extra A is beside g
-extra B is not sees z
-extra B is not sees n
-extra C is beside a
-extra D is not border
-extra E is not sees p
-extra F is sees g
-extra G is line row q
-extra I is in B|D
-extra I is line col l
-extra J is sees y
-solution A=1:2:8 B=1:6:1 C=1:8:6 D=1:10:4 E=1:5:11 F=1:1:9 G=1:3:7 H=1:7:5 I=1:4:10 J=1:9:3 V=1:11:2
+person F Faye f
+person G Gina f hat
+person H Hana f
+person I Ivan m hat
+person J Jade f glasses
+silent V Vicky f
+clue A is col 7
+clue A is sees g
+clue B is beside p
+clue B alonewith E
+clue C dir J 0 -1
+clue D is line row h
+clue D only beside y
+clue E dir B -1 -1
+clue F is line col q
+clue G notwith B
+clue H others m 1
+clue I only on s
+clue I is not sees g
+clue J is in C|F
+clue * count 0 on o
+clue * count 0 on c
+extra C is sees h
+extra C is not sees y
+extra E is not sees x
+extra E is not sees 0
+extra F is in D|E
+extra G is not sees n
+extra G is not sees o
+extra H is in A|B
+extra H is line col h
+extra J is in E|F
+solution A=1:3:7 B=1:10:8 C=1:6:2 D=1:8:1 E=1:9:6 F=1:11:5 G=1:5:9 H=1:2:11 I=1:1:10 J=1:4:3 V=1:7:4
 ''',
   '''
 case cat-huge-124
@@ -61631,86 +61645,86 @@ setting city
 area A Street
 area B Shop
 area C Park
-area D Cafe
+area D Bank
 area E Square
-area F Bank
-kind u sit bus
-kind m block lamp
-kind d block clothes rack
-kind r block floor lamp
-kind t block table
-kind h block hedge
-kind n sit bench
+area F Cafe
+kind a sit car
 kind l sit long bench
-kind c sit chair
-kind k block counter
-kind w block flower bed
 kind i block bin
+kind s block shelf
+kind b block bookcase
+kind q block service counter
+kind t block table
+kind e sit tree
+kind f sit fence
 kind y block bank teller counter
-climb t k y
+kind c sit chair
+kind j sit corner bench
+kind x block corner cafe counter
+climb s b q t y x
 grid City 11 11
-Em. E.. E.. Ei. E.. E.. D.. Dt. D.. D.. D..
-Ew6 Ew6 E.. E.. E.. E.. D.. Dc. D.. D.. D..
-E.. Ew6 E.. E.. E.. E.. Dk5 Dk5 D.. D.. D..
-A.. A.. Am. A.. Au1 Au1 Au1 A.. A.. A.. A..
-A.. A.. A.. A.. A.. A.. A.. Am. A.. A.. A..
-C.. C.. C.. C.. Cl4 Fr. F.. F.. B.. B.. B..
-C.. C.. C.. C.. Cl4 Fc. Ft. F.. B.. B.. B..
-C.. C.. Ch3 C.. Cl4 F.. F.. F.. B.. Br. B..
-C.. C.. Ch3 Ch3 C.. F.. F.. Fy7 B.. Bd2 Bd2
-C.. C.. C.. C.. C.. F.. F.. Fy7 B.. Bt. Bt.
-C.. C.. C.. C.. Cn. F.. F.. F.. B.. B.. Br.
-open City 3 11 S door
-open City 6 7 N door
-open City 6 10 N door
-open City 6 9 N window
-open City 7 11 E window
-open City 11 11 S window
-open City 1 10 N window
-open City 1 11 E window
-open City 3 11 E window
+E.. E.. E.. Ej8 Ej8 E.. Dc. D.. D.. D.. D..
+E.. E.. E.. Ej8 E.. E.. D.. D.. Dy7 Dy7 D..
+A.. Aa1 Aa1 A.. A.. A.. A.. A.. A.. A.. A..
+A.. A.. A.. Al2 Al2 Al2 A.. A.. A.. A.. Ai.
+C.. C.. C.. C.. C.. B.. B.. Bt. F.. F.. Fc.
+C.. C.. C.. C.. C.. B.. B.. B.. F.. F.. F..
+Cl5 C.. C.. Ci. C.. B.. Bb3 Bb3 Fx9 Fx9 Fc.
+Cl5 C.. C.. Ci. C.. Bq4 Bs. B.. Fx9 F.. F..
+Cl5 Ce. C.. C.. C.. Bq4 B.. Bs. F.. F.. F..
+Cf6 Cf6 Cf6 C.. Ce. B.. B.. B.. F.. F.. F..
+C.. C.. C.. C.. C.. B.. B.. B.. F.. F.. F..
+open City 2 7 S door
+open City 5 7 N door
+open City 5 10 N door
+open City 5 6 W window
 open City 6 6 W window
-open City 7 6 W window
-open City 10 6 W window
+open City 11 7 S window
+open City 1 8 N window
+open City 1 11 E window
+open City 2 8 S window
+open City 5 11 N window
+open City 5 11 E window
+open City 9 11 E window
 person A Anna f
-person B Ben m glasses
-person C Carl m hat,glasses
+person B Ben m
+person C Cora f glasses
 person D Dan m
 person E Eva f hat,scarf
-person F Faye f hat,scarf
-person G Gina f glasses
-person H Hugo m hat
-person I Ivan m scarf
-person J Jack m glasses
-silent V Vince m
-clue A dist J 8
-clue B is line col u
-clue C is beside k
-clue D is sees w
-clue D is not beside w
-clue E is row 8
-clue F dist B 5
-clue F is line row l
-clue F is line col y
-clue G only beside d
-clue H is beside h
-clue I is in B
-clue I with A
-clue J notwith G
-extra A is line col r
-extra A is line col t
-extra B is beside u
-extra C is row 2
-extra D is line col c
-extra E is not sees r
-extra E is not sees n
-extra G only beside r
-extra H is not sees y
-extra H is not sees l
-extra I is not sees t
-extra J is sees m
-extra J is row 4
-solution A=1:6:10 B=1:5:5 C=1:2:7 D=1:3:6 E=1:8:1 F=1:7:8 G=1:10:11 H=1:9:2 I=1:11:9 J=1:4:4 V=1:1:3
+person F Faye f
+person G Gina f
+person H Hana f scarf
+person I Ivan m
+person J Jade f glasses
+silent V Vlad m
+clue A is in F
+clue B offset C -1 -2
+clue B is beside q
+clue C offset F -1 1
+clue C is beside s
+clue D dir E 1 -1
+clue D only beside e
+clue E is not areacorner
+clue F is not sees c
+clue G is in D
+clue G is line col y
+clue H offset B * -3
+clue H is row 6
+clue I is beside j x2
+clue J is line col l
+clue J is line row l
+clue * count 0 on f
+extra A is row 11
+extra A is areacorner
+extra B is line row x
+extra C is line row i
+extra D is sees f
+extra E is not sees l
+extra E is front door
+extra F is in B
+extra H is line col f
+extra J is not sees b
+solution A=1:11:11 B=1:7:6 C=1:8:8 D=1:10:4 E=1:5:10 F=1:9:7 G=1:1:9 H=1:6:3 I=1:2:5 J=1:4:1 V=1:3:2
 ''',
   '''
 case cat-huge-125
@@ -61808,92 +61822,92 @@ case cat-huge-126
 title The Silent Collar Bell in the Galley
 setting ship
 area A Deck
-area B Bridge
-area C Hold
+area B Cabin
+area C Bridge
 area D Galley
-area E Cabin
-area F Bow
-kind h sit corner bench
+area E Bow
+area F Hold
 kind a block anchor winch
-kind x block ship wheel
 kind n sit long bench
 kind l sit barrel
-kind m block cargo net
-kind k block crate
-kind e block corner counter
 kind b sit bed
+kind t block table
 kind c sit chair
-kind r sit rug
+kind x block ship wheel
+kind e block corner counter
 kind y sit deckchair
-climb k e
+kind p sit rope coil
+kind k block crate
+kind j sit cargo pallet
+climb t e k
 grid Ship 11 11
-E.. E.. E.. Eb7 Eb7 E.. B.. B.. B.. B.. B..
-Er. E.. Ec. E.. E.. E.. Bx. B.. B.. Bh3 Bh3
-Er. E.. E.. E.. E.. E.. B.. B.. B.. B.. Bh3
-E.. E.. E.. E.. E.. E.. B.. Bn4 Bn4 Bn4 B..
-A.. A.. A.. A.. Aa. Ah2 Ah2 A.. Ah1 Ah1 A..
-A.. A.. A.. A.. A.. Ah2 A.. A.. Ah1 A.. A..
-F.. F.. F.. D.. D.. D.. C.. C.. C.. Cm5 Cl.
-Fy. F.. Fy. De6 De6 D.. C.. Cl. C.. Cm5 C..
-F.. Fn8 F.. Dl. De6 D.. C.. Ck. C.. Cm5 C..
-F.. Fn8 F.. D.. Dl. D.. C.. Ck. C.. C.. C..
-F.. Fn8 F.. D.. D.. D.. C.. C.. C.. C.. C..
-open Ship 4 2 S door
+B.. B.. B.. B.. B.. B.. D.. D.. D.. D.. D..
+Bb2 B.. B.. B.. B.. B.. D.. D.. D.. Dt. Dc.
+Bb2 Bt. Bc. Bt. B.. B.. D.. De4 De4 D.. D..
+B.. B.. B.. Bc. B.. B.. D.. De4 D.. D.. D..
+A.. A.. A.. Aa. A.. A.. A.. A.. A.. A.. A..
+A.. A.. Al. Aa. A.. A.. A.. An1 An1 An1 A..
+E.. E.. E.. F.. F.. F.. F.. Fj6 C.. C.. C..
+En5 En5 En5 Fj7 F.. F.. F.. Fj6 C.. C.. C..
+E.. E.. Ey. Fj7 F.. F.. F.. F.. C.. C.. C..
+Ep. E.. E.. F.. Fl. F.. F.. F.. C.. Cx. C..
+E.. E.. E.. Fl. Fk. F.. Fk. F.. Cn3 Cn3 Cn3
+open Ship 4 5 S door
 open Ship 4 11 S door
 open Ship 7 5 N door
-open Ship 7 7 N door
-open Ship 1 11 N window
-open Ship 4 7 S window
-open Ship 4 11 E window
-open Ship 7 11 N window
-open Ship 7 11 E window
-open Ship 11 7 S window
-open Ship 7 6 N window
-open Ship 8 4 W window
-open Ship 9 4 W window
+open Ship 7 11 N door
 open Ship 1 1 N window
-open Ship 1 1 W window
-open Ship 1 4 N window
-person A Adam m glasses,scarf
-person B Ben m glasses
-person C Carl m hat
-person D Dana f hat,glasses
+open Ship 1 3 N window
+open Ship 4 2 S window
+open Ship 7 9 N window
+open Ship 7 10 N window
+open Ship 7 11 E window
+open Ship 1 8 N window
+open Ship 1 9 N window
+open Ship 4 9 S window
+open Ship 7 4 W window
+open Ship 8 4 W window
+open Ship 11 7 S window
+person A Anna f glasses
+person B Ben m
+person C Cora f
+person D Dana f
 person E Eli m hat
-person F Faye f
-person G Gus m
-person H Hugo m glasses
-person I Ivan m
-person J Jade f
-silent V Vince m
-clue A is sees x
-clue B is in C|D
-clue C is front window
-clue D is col 8
-clue D is beside x
-clue E only beside k
-clue F is in F
-clue F is line col r
-clue G dir I 0 1
-clue G is beside y
-clue H only beside e
-clue H offset B -3 *
-clue I dist G 6
-clue J is beside h
-clue * more C E
-extra A is not sees n
-extra A is in B
-extra B is line col m
-extra C is sees h
-extra E is not sees h
-extra E is not sees m
-extra F is line row l
-extra G is not border
-extra H is line row m
-extra I is in A|E
-extra I is line row n
-extra J is row 6
-extra J is line col l
-solution A=1:3:7 B=1:11:10 C=1:1:11 D=1:2:8 E=1:10:9 F=1:7:1 G=1:9:3 H=1:8:6 I=1:4:2 J=1:6:5 V=1:5:4
+person F Finn m glasses
+person G Gus m scarf
+person H Hugo m
+person I Ivan m hat
+person J Jack m glasses
+silent V Vanda f
+clue A with B
+clue A is front door
+clue B is line row x
+clue B is beside j
+clue C is in C|E
+clue D dir A 1 -1
+clue D dir C 1 1
+clue E is corner
+clue F is on j
+clue G is sees e
+clue G is row 4
+clue H offset I 1 -2
+clue H is line row n
+clue I is not on y
+clue J is in D
+clue * count 1 on t
+extra A is not sees e
+extra C is in D|E
+extra C is not sees j
+extra D is sees y
+extra E is line col b
+extra F is line col n
+extra G is sees n
+extra H is not sees y
+extra I is in A|C
+extra I is not sees l
+extra J is col 10
+extra J is line row b
+solution A=1:7:5 B=1:10:4 C=1:9:2 D=1:11:3 E=1:1:1 F=1:8:8 G=1:4:11 H=1:6:7 I=1:5:9 J=1:2:10 V=1:3:6
 ''',
   '''
 case cat-huge-127
@@ -62606,176 +62620,186 @@ case cat-huge-135
 title The Old Toy Bird in the Playground
 setting park
 area A Path
-area B Cafe
-area C Playground
-area D Rose Garden
-area E Pond
+area B Playground
+area C Pond
+area D Cafe
+area E Rose Garden
 area F Lawn
 area G Stream
-closed E G
-kind u block bush
-kind h block hedge
-kind o block long table
-kind c sit chair
-kind r block reading lamp
-kind s sit slide
+closed C G
+kind 1 sit park bench
 kind w sit swing
-kind y block rose bush
-kind m block flower bed
-kind n sit bench
+kind a sit fence
+kind b sit boat
+kind 2 block waterfall
 kind d sit raft
-kind x sit rock
+kind v block duck
+kind t block table
+kind c sit chair
+kind k block counter
+kind y block rose bush
+kind n sit bench
+kind j sit corner bench
+kind 3 block bamboo
+kind u block bush
+kind e sit tree
 kind 0 sit plank bridge
-climb o
+climb t k
 grid Park 12 12
-E.. E.. E.. E.. G.. A.. D.. D.. D.. Dy. D.. D..
-E.. E.. Ex. Ed6 G.. Au. D.. Dm5 D.. Dn. D.. D..
-Ex. E.. E.. Ed6 G.. A.. D.. Dm5 Dm5 D.. D.. D..
-E.. E.. E.. E.. G.. A.. D.. Dy. D.. D.. D.. D..
-E.. E.. E.. E.. G.. A.. B.. B.. B.. Bc. Bo2 Bo2
-E.. E.. Ed7 Ed7 G.. A.. B.. B.. Br. B.. B.. B..
-C.. C.. C.. C.. G0. Ah1 Fn. F.. F.. F.. F.. F..
-C.. C.. C.. Cs3 G.. Ah1 Fm8 Fm8 F.. F.. F.. F..
-C.. Cw. C.. Cs3 G.. A.. Fm8 F.. F.. Fm9 Fm9 Fn.
-Cw. C.. C.. C.. G0. A.. F.. F.. F.. F.. Fm9 F..
-C.. C.. C.. Ch4 G.. A.. F.. F.. F.. F.. F.. F..
-C.. C.. Ch4 Ch4 G.. A.. F.. F.. F.. F.. F.. F..
-open Park 6 7 W door
-open Park 5 8 N window
-open Park 5 9 N window
-open Park 6 7 S window
-person A Anna f hat,glasses,scarf
-person B Bea f hat,glasses
-person C Cora f hat,scarf
-person D Dan m hat
-person E Eli m glasses
-person F Faye f hat,glasses
-person G Gina f glasses
-person H Hana f hat,scarf
-person I Ivan m hat
-person J Jack m hat,glasses,scarf
+Cb3 Cb3 C.. C.. D.. D.. F.. F.. F.. F.. F.. F..
+C2. C.. C.. Cd4 D.. D.. F.. F.. F.. F.. F3b F3b
+C.. C.. C.. Cd4 Dk6 Dk6 F.. F.. F.. F38 F19 F..
+C.. C.. C.. Cv. D.. Dt. F.. F1a F.. F38 F19 F..
+C.. C.. C.. C.. D.. Dc. F.. F1a F.. F.. F19 F..
+C.. C.. C.. C.. D.. D.. Fu. F1a F.. Fe. F.. F..
+C.. C.. Cd5 Cd5 D.. D.. F.. F.. F.. Fu. F.. F..
+A.. A11 A11 A11 A.. A.. A.. A.. A.. A.. A.. A..
+G.. G0. G.. G.. G.. G.. G.. G0. G.. G.. G.. G..
+E.. E.. E.. E.. E.. Ey. B.. B.. B.. B.. B.. B..
+E.. Ej7 E.. E.. E.. E.. B.. Ba2 Ba2 Ba2 B.. Bw.
+Ey. Ej7 Ej7 E.. E.. En. Bw. B.. B.. B.. B.. B..
+open Park 7 5 S door
+open Park 1 6 N window
+open Park 2 5 W window
+open Park 6 6 E window
+person A Adam m scarf
+person B Ben m scarf
+person C Carl m
+person D Dana f hat,glasses,scarf
+person E Eli m glasses,scarf
+person F Finn m glasses,scarf
+person G Gus m scarf
+person H Hana f scarf
+person I Ida f
+person J Jade f hat,scarf
 person K Kira f glasses
-silent V Vince m
-clue A is line row m
-clue B is in A|F
-clue C alonewith E J
-clue D is beside m
-clue E is line col d
-clue F diag C
-clue F is line row 0
-clue G is beside u
-clue H only on x
-clue I is line col o
-clue J is line row h
-clue J is beside w
-clue K is row 2
-clue K is line col n
-clue * count 0 on c
-extra A is in D|G
-extra B is in C|F
-extra C is not sees r
-extra C is not sees u
-extra D is in C|D
-extra D is not sees n
-extra E is sees h
-extra E is line row n
-extra F is not sees s
-extra I is in B|E
-solution A=1:10:5 B=1:12:10 C=1:11:3 D=1:4:9 E=1:9:4 F=1:7:7 G=1:1:6 H=1:3:1 I=1:6:11 J=1:8:2 K=1:2:12 V=1:5:8
+silent V Viola f
+clue A others f 0
+clue A is line row y
+clue B is in B|C
+clue C dist D 9
+clue C is in G
+clue D is not on e
+clue E is in D|E
+clue F is not sees 2
+clue F is on b
+clue G is line col d
+clue G is not sees y
+clue H is in A|G
+clue I is line col a
+clue J is on a
+clue K dist J 6
+clue K offset E 3 *
+clue * count 1 on c
+extra A is in A|E
+extra B is in C
+extra B is line col 1
+extra D is in E|F
+extra D is line row 3
+extra E is line row 1
+extra G is line row w
+extra H is line col u
+extra I is in B|F
+extra I is not sees u
+extra K is not sees 0
+solution A=1:10:1 B=1:7:3 C=1:9:8 D=1:4:12 E=1:3:5 F=1:1:2 G=1:12:4 H=1:8:7 I=1:2:9 J=1:11:10 K=1:6:11 V=1:5:6
 ''',
   '''
 case cat-huge-136
-title The Quiet Collar Bell in the Street
+title The Quiet Collar Bell in the Square
 setting city
 area A Street
-area B Square
-area C Shop
+area B Shop
+area C Square
 area D Park
 area E Cafe
 area F Bank
+kind m block lamp
 kind a sit car
 kind f sit fence
-kind m block lamp
-kind h block hedge
+kind s block shelf
+kind r block floor lamp
+kind t block table
+kind q block service counter
+kind j sit corner bench
 kind n sit bench
 kind w block flower bed
-kind d block clothes rack
-kind b block bookcase
-kind s block shelf
+kind i block bin
 kind e sit tree
 kind x block corner cafe counter
-kind c sit chair
 kind y block bank teller counter
-kind t block table
-climb b s x y t
+kind c sit chair
+kind g block corner desk
+kind z block safe
+climb s t q x y g z
 grid City 12 12
-Bw5 Bw5 B.. B.. B.. Cb8 Cs. C.. C.. F.. Fyb F..
-Bw5 B.. B.. B.. B.. Cb8 C.. C.. C.. F.. Fyb F..
-B.. B.. B.. B.. Bn. Cd6 C.. C.. C.. Fc. F.. F..
-B.. Bh3 Bh3 B.. Bn. Cd6 C.. C.. C.. Ft. F.. F..
-B.. B.. B.. B.. B.. C.. C.. C.. C.. F.. F.. F..
-B.. B.. B.. B.. Bh4 C.. Cb7 Cb7 C.. F.. F.. F..
-B.. B.. B.. B.. Bh4 C.. C.. C.. C.. Fyc Fyc F..
-Af2 Af2 Af2 Am. A.. A.. A.. A.. A.. Am. A.. A..
-A.. A.. A.. A.. Aa1 Aa1 A.. A.. A.. A.. A.. A..
-D.. D.. D.. D.. D.. D.. D.. E.. E.. E.. E.. Ec.
-D.. De. D.. D.. Dw9 Dw9 D.. E.. Exa E.. E.. E..
-D.. D.. D.. D.. De. Dw9 D.. E.. Exa Exa Ec. E..
-open City 7 8 S door
-open City 7 12 S door
-open City 10 9 N door
-open City 1 6 W window
-open City 4 6 W window
-open City 7 9 S window
-open City 10 8 W window
-open City 10 12 E window
-open City 12 8 W window
-open City 1 12 E window
-open City 5 12 E window
-open City 7 11 S window
-person A Anna f scarf
-person B Ben m hat
-person C Carl m hat,glasses
-person D Dan m scarf
-person E Eli m hat,glasses
-person F Finn m glasses,scarf
-person G Gina f hat
-person H Hugo m glasses,scarf
-person I Ida f hat
-person J Jade f hat
-person K Karl m hat,scarf
-silent V Vince m
-clue A dir H 1 -1
-clue A is in B
-clue B dist G 6
-clue B is in D|F
-clue C is in A|D
-clue D is front window
-clue E is col 4
-clue E is sees c
-clue F is not sees y
-clue G is on f
-clue G is areacorner
-clue H is line col y
-clue H is not beside y
-clue I dir F 1 -1
-clue I is not sees s
-clue J is in D|E
-clue J is col 9
-clue K is beside w
-clue * count 1 on a
+Ci. Cw6 Cj4 Cj4 C.. F.. F.. F.. F.. B.. B.. B..
+Cw6 Cw6 Cj4 C.. C.. Fy9 Fy9 F.. F.. B.. Bq3 Bq3
+C.. C.. C.. C.. C.. Fc. F.. F.. F.. B.. B.. B..
+C.. Ci. Cw5 Cw5 C.. F.. Fz. F.. F.. Br. B.. B..
+C.. C.. Cw5 C.. C.. F.. F.. F.. F.. Bs. B.. B..
+C.. C.. C.. C.. C.. Fyb Fyb F.. Fc. B.. B.. Bt.
+C.. C.. C.. C.. C.. F.. F.. Fga Fga Bt. B.. B..
+C.. C.. Cn. C.. Cn. F.. F.. Fga F.. Br. B.. Bs.
+A.. A.. A.. A.. Am. A.. A.. A.. A.. A.. A.. A..
+Af2 Af2 Af2 A.. Aa1 Aa1 A.. A.. A.. A.. Am. A..
+D.. D.. D.. D.. D.. D.. D.. E.. E.. E.. Ex8 Ex8
+D.. D.. De. D.. Df7 Df7 Df7 E.. E.. E.. E.. Ex8
+open City 8 7 S door
+open City 8 11 S door
+open City 11 8 N door
+open City 1 11 N window
+open City 3 12 E window
+open City 8 12 S window
+open City 11 11 N window
+open City 12 8 S window
+open City 12 9 S window
+open City 1 7 N window
+open City 2 6 W window
+open City 3 6 W window
+person A Adam m glasses
+person B Ben m hat,glasses
+person C Carl m glasses,scarf
+person D Dana f glasses
+person E Eva f glasses
+person F Faye f glasses
+person G Gina f
+person H Hana f hat,scarf
+person I Ivan m glasses,scarf
+person J Jade f
+person K Karl m scarf
+silent V Vanda f
+clue A is line row w
+clue A is col 1
+clue B is beside z
+clue C is not sees n
+clue D is in E|F
+clue E is beside n
+clue F dir J 0 -1
+clue F is line col s
+clue F is row 9
+clue G others hat 1
+clue G is in B|D
+clue H is line col c
+clue I dist C 10
+clue I only beside t
+clue I is not sees q
+clue J is not beside s
+clue K only beside j
+clue * count 0 on e
 clue * count 0 on c
-extra A is line col h
-extra B is border
-extra C is in A|C
-extra D is in F
-extra F is not sees b
-extra F is not sees f
-extra H is not sees m
-extra I is not sees d
-extra J is line row e
-extra K is line row b
-solution A=1:5:5 B=1:12:3 C=1:9:6 D=1:7:11 E=1:10:4 F=1:3:12 G=1:8:1 H=1:4:10 I=1:6:8 J=1:11:9 K=1:2:2 V=1:1:7
+extra B is col 7
+extra C is beside w
+extra C is not sees j
+extra D is beside g
+extra E is line row s
+extra G is in A|D
+extra H is in D|F
+extra H is line row x
+extra J is in B|C
+extra J is not sees s
+extra K is line col n
+solution A=1:4:1 B=1:3:7 C=1:5:4 D=1:6:8 E=1:8:2 F=1:9:10 G=1:11:3 H=1:12:6 I=1:7:12 J=1:2:11 K=1:1:5 V=1:10:9
 ''',
   '''
 case cat-huge-137
@@ -62874,102 +62898,101 @@ solution A=1:5:8 B=1:2:2 C=1:10:1 D=1:4:12 E=1:11:10 F=1:7:6 G=1:9:11 H=1:1:5 I=
 ''',
   '''
 case cat-huge-138
-title The Mysterious Cat Treat Bag in the Bridge
+title The Mysterious Cat Treat Bag in the Cabin
 setting ship
 area A Deck
-area B Bridge
-area C Cabin
-area D Hold
-area E Bow
-area F Galley
+area B Cabin
+area C Bow
+area D Bridge
+area E Galley
+area F Hold
 kind n sit long bench
-kind p sit rope coil
-kind l sit barrel
-kind x block ship wheel
-kind c sit chair
-kind b sit bed
-kind t block table
-kind r sit rug
-kind j sit cargo pallet
+kind a block anchor winch
 kind k block crate
-kind h sit corner bench
-kind i block kitchen worktop
-climb t k i
+kind b sit bed
+kind s block corner desk
+kind c sit chair
+kind y sit deckchair
+kind x block ship wheel
+kind e block corner counter
+kind j sit cargo pallet
+kind l sit barrel
+kind f block ladder
+climb k s e
 grid Ship 12 12
-D.. D.. D.. D.. D.. C.. C.. C.. C.. F.. Fi7 Fi7
-D.. D.. D.. Dl. D.. C.. C.. C.. C.. Fi6 F.. F..
-D.. D.. D.. D.. D.. Cr. C.. C.. Cb2 Fi6 F.. F..
-Dj4 Dj4 D.. D.. D.. C.. C.. C.. Cb2 F.. F.. F..
-D.. D.. Dl. D.. D.. Cc. C.. C.. C.. F.. Fc. F..
-D.. Dj3 Dj3 Dk. D.. Ct. Cc. Ct. C.. F.. F.. Fc.
-A.. A.. An1 An1 An1 A.. A.. A.. A.. A.. A.. A..
-Al. A.. A.. Al. A.. A.. A.. A.. A.. A.. Ap. A..
-Eh5 Eh5 E.. E.. E.. E.. B.. B.. B.. B.. B.. B..
-E.. Eh5 E.. El. E.. E.. B.. Bx. Bc. B.. B.. B..
-E.. E.. E.. E.. E.. E.. B.. B.. B.. B.. B.. B..
-E.. E.. E.. E.. E.. El. Bx. Bc. B.. B.. B.. B..
-open Ship 6 1 S door
-open Ship 6 9 S door
-open Ship 6 11 S door
-open Ship 9 7 N door
-open Ship 9 12 N window
-open Ship 9 12 E window
+C.. C.. C.. C.. F.. F.. F.. F.. F.. E.. E.. E..
+C.. C.. C.. C.. F.. F.. Ffa F.. F.. E.. E.. Ee6
+C.. C.. Cn4 C.. F.. F.. Ffa F.. F.. E.. Ee6 Ee6
+C.. Cy. Cn4 C.. Fj8 Fj8 Ffa F.. F.. E.. E.. E..
+C.. C.. Cn4 C.. F.. F.. Fj9 Fj9 Fl. E.. Ee7 Ee7
+C.. C.. C.. Ca. F.. F.. F.. F.. F.. E.. Ee7 E..
+C.. C.. Cy. C.. F.. F.. Fk. Fk. Fl. E.. E.. E..
+A.. A.. A.. A.. A.. Ak. A.. A.. A.. A.. A.. A..
+A.. Aa. A.. A.. An1 An1 An1 Aa. A.. A.. A.. A..
+B.. B.. B.. B.. B.. Bb2 D.. D.. D.. D.. Dc. D..
+B.. Bs3 B.. B.. B.. Bb2 Dn5 Dn5 Dn5 D.. D.. Dx.
+Bs3 Bs3 Bc. B.. B.. B.. D.. D.. D.. D.. D.. D..
+open Ship 7 5 S door
+open Ship 7 10 S door
+open Ship 10 3 N door
+open Ship 10 12 N door
+open Ship 10 4 N window
+open Ship 12 1 W window
+open Ship 12 3 S window
+open Ship 10 10 N window
+open Ship 10 12 E window
 open Ship 12 11 S window
-open Ship 1 6 N window
-open Ship 1 7 N window
-open Ship 1 2 N window
-open Ship 2 1 W window
-open Ship 4 1 W window
+open Ship 1 10 N window
 open Ship 1 12 E window
-open Ship 3 12 E window
-open Ship 4 12 E window
-person A Adam m
-person B Bea f glasses
-person C Cora f
-person D Dana f hat,glasses,scarf
-person E Eva f glasses
-person F Faye f scarf
-person G Gina f
-person H Hana f
-person I Ida f hat,glasses
-person J Jack m hat
-person K Karl m scarf
-silent V Victor m
-clue A is sees t
-clue B only beside x
-clue C dir A -1 0
-clue C is not beside i
-clue D is beside l
-clue D is in B|E
-clue E dir F 1 1
+open Ship 5 12 E window
+open Ship 1 8 N window
+open Ship 1 9 N window
+open Ship 7 5 W window
+person A Adam m glasses
+person B Bea f hat
+person C Cora f glasses,scarf
+person D Dan m glasses,scarf
+person E Eli m hat
+person F Finn m hat,glasses
+person G Gus m
+person H Hugo m scarf
+person I Ivan m scarf
+person J Jade f
+person K Kira f
+silent V Vicky f
+clue A only beside y
+clue B is not on c
+clue C is sees n
+clue C is line col e
+clue D is line col n
+clue D is not sees k
+clue E is row 6
 clue E is border
-clue F is line row n
-clue G dir H -1 -1
-clue G is line row l
-clue G is line col l
-clue H offset C 1 1
-clue H alonewith C K
-clue I with G
-clue I is sees j
-clue J is areacorner
-clue K is beside i
-clue * group hat not border
+clue F is line row b
+clue G alonewith B H
+clue G is on k
+clue H offset K * 2
+clue H is front window
+clue I is line col y
+clue J is not on j
+clue K with D
 clue * count 1 on l
-extra A is line row j
-extra A is line col x
-extra B is line col c
-extra B is line col t
-extra C is not sees n
-extra D is line row c
-extra E is beside c
-extra F is front door
-extra F is not sees p
-extra H is not sees t
-extra I is not sees l
-extra J is line col r
-extra J is in D|E
-extra K is col 10
-solution A=1:6:7 B=1:11:8 C=1:4:11 D=1:10:5 E=1:12:9 F=1:7:1 G=1:2:3 H=1:5:12 I=1:3:2 J=1:9:6 K=1:1:10 V=1:8:4
+clue * more A E
+extra A is line row y
+extra A is line col s
+extra B is beside j
+extra B is line row n
+extra D is not sees f
+extra F is sees b
+extra F is not sees s
+extra G is in D|F
+extra H is row 1
+extra I is col 2
+extra I is not sees b
+extra J is in A|C
+extra K is not sees l
+extra K is not sees c
+solution A=1:4:1 B=1:5:9 C=1:11:11 D=1:9:3 E=1:6:12 F=1:10:5 G=1:7:7 H=1:1:8 I=1:2:2 J=1:3:4 K=1:8:6 V=1:12:10
 ''',
   '''
 case cat-huge-139
@@ -63740,83 +63763,89 @@ case cat-huge-147
 title The Curious Feather Toy in the Lawn
 setting park
 area A Path
-area B Lawn
-area C Pond
-area D Cafe
+area B Pond
+area C Lawn
+area D Playground
 area E Rose Garden
-area F Playground
+area F Cafe
 area G Stream
-closed C G
+closed B G
+kind 1 sit park bench
+kind n sit bench
+kind b sit boat
+kind v block duck
 kind h block hedge
 kind u block bush
-kind m block flower bed
-kind p sit picnic blanket
-kind v block duck
+kind g sit seesaw
+kind w sit swing
+kind l sit long bench
+kind y block rose bush
+kind 3 block bamboo
 kind o block long table
 kind c sit chair
-kind r block reading lamp
-kind y block rose bush
-kind j sit corner bench
-kind w sit swing
 kind 0 sit plank bridge
 climb o
 grid Park 12 12
-B.. B.. B.. B.. B.. B.. B.. B.. A.. G.. Cv. C..
-B.. B.. B.. B.. B.. B.. B.. B.. A.. G.. C.. C..
-B.. Bh3 Bh3 B.. B.. B.. B.. B.. A.. G.. Cv. C..
-B.. Bm4 Bm4 Bh5 Bh5 B.. B.. B.. A.. G.. C.. C..
-B.. Bm4 B.. Bu. Bp6 Bp6 B.. B.. A.. G.. C.. C..
-Bu. B.. B.. B.. B.. B.. Bp7 Bp7 Ah2 G.. C.. C..
-D.. D.. D.. Dr. D.. D.. D.. D.. Ah2 G0. F.. Fw.
-D.. Dr. D.. Do8 Do8 Dc. D.. D.. A.. G.. F.. F..
-E.. E.. E.. E.. E.. E.. E.. Eja A.. G0. F.. F..
-E.. E.. E.. E.. Em9 Em9 Eja Eja A.. G.. F.. Fw.
-E.. E.. E.. E.. E.. Em9 E.. E.. Ah1 G.. F.. F..
-Ey. E.. E.. E.. E.. Ey. E.. E.. Ah1 G.. F.. F..
-open Park 8 8 E door
-open Park 7 1 W window
-open Park 7 5 N window
-open Park 8 1 S window
-person A Adam m hat
-person B Ben m hat,glasses,scarf
-person C Cora f scarf
-person D Dana f
-person E Eva f
-person F Faye f hat
-person G Gina f hat,glasses
-person H Hana f
-person I Ida f
-person J Jade f glasses
-person K Karl m hat
-silent V Vicky f
-clue A is not on 0
-clue B dir J -1 -1
-clue B is beside m
-clue B with I
-clue C is sees h
-clue C is col 7
-clue D is on c
-clue E is row 6
-clue F is in B|F
-clue F is not beside h
-clue G is line row j
-clue H offset F -1 *
-clue H is col 5
-clue I offset E * -2
-clue J is border
-clue K is line row w
-clue K is in F
-extra A is beside h
-extra A is line row m
-extra E is beside u
+B.. B.. G.. A.. C.. C.. Ch4 C.. C16 C.. C.. C..
+B.. B.. G.. A.. C.. C.. Ch4 Ch4 C16 Cn. C.. C..
+Bv. B.. G.. A11 Cu. C.. C.. C.. C16 Ch3 Ch3 C..
+B.. B.. G.. A11 C.. Cn. C.. C.. C.. C.. Cu. C15
+B.. Bb2 G.. A11 C.. C.. C.. C.. C.. C.. C.. C15
+B.. Bb2 G.. A.. C.. C.. C.. C.. C.. C.. C.. C15
+E.. Ey. G.. A.. F.. F.. Fc. F.. F.. F.. Fc. Fob
+E.. E.. G.. A.. F.. F.. F.. F.. F.. F.. F.. Fob
+E3a E.. G0. A.. D.. D.. Dw. D.. D.. D.. D.. D..
+E3a E.. G.. A.. D.. Dl9 D.. D.. D.. Dw. D.. Dg7
+E.. E.. G.. An. D.. Dl9 D.. D.. Dh8 Dh8 D.. Dg7
+E.. E.. G0. A.. D.. Dl9 D.. D.. D.. D.. D.. D..
+open Park 7 5 W door
+open Park 7 10 N window
+open Park 8 6 S window
+open Park 8 7 S window
+person A Adam m glasses,scarf
+person B Ben m
+person C Carl m hat,glasses
+person D Dana f glasses,scarf
+person E Eva f hat
+person F Faye f hat,glasses,scarf
+person G Gina f
+person H Hugo m
+person I Ivan m hat,glasses,scarf
+person J Jack m glasses
+person K Kira f
+silent V Val m
+clue A with J
+clue B others f 2
+clue B is front window
+clue C others m 1
+clue C is line row g
+clue D is sees 1
+clue E others m 0
+clue F dist J 2
+clue F is on n
+clue G is line col u
+clue H only beside h
+clue I is line row w
+clue I is line row l
+clue J is col 5
+clue K is beside c
+clue K is sees w
+clue * count 1 on 1
+extra A is in C|E
+extra B is not sees w
+extra C is not sees g
+extra D is in A|G
+extra D is not border
+extra E is in C|G
 extra F is in B|C
-extra G is in F|G
-extra H is in B
-extra I is not sees 0
-extra I is not sees p
-extra J is not sees u
+extra G is not sees l
+extra G is in C|D
+extra H is line row v
+extra H is sees u
+extra I is in D|E
 extra J is not sees h
-solution A=1:10:9 B=1:5:1 C=1:4:7 D=1:8:6 E=1:6:4 F=1:3:8 G=1:9:10 H=1:2:5 I=1:1:2 J=1:12:3 K=1:7:11 V=1:11:12
+extra J is not sees c
+solution A=1:2:12 B=1:6:10 C=1:11:1 D=1:9:4 E=1:12:3 F=1:4:6 G=1:1:11 H=1:3:9 I=1:10:2 J=1:5:5 K=1:8:7 V=1:7:8
 ''',
   '''
 case cat-huge-148
@@ -63824,94 +63853,96 @@ title The Peculiar Cat Treat Bag in the Park
 setting city
 area A Street
 area B Square
-area C Cafe
+area C Park
 area D Shop
-area E Bank
-area F Park
-kind a sit car
-kind m block lamp
-kind l sit long bench
-kind j sit corner bench
+area E Cafe
+area F Bank
+kind u sit bus
 kind i block bin
 kind h block hedge
+kind e sit tree
+kind j sit corner bench
 kind w block flower bed
-kind t block table
-kind c sit chair
+kind p sit picnic blanket
 kind d block clothes rack
-kind r block floor lamp
+kind q block service counter
+kind t block table
+kind k block counter
 kind y block bank teller counter
 kind g block corner desk
-kind e sit tree
-climb t y g
+kind c sit chair
+kind z block safe
+kind 0 block long desk
+climb q t k y g z 0
 grid City 12 12
-F.. F.. F.. F.. F.. F.. Fe. D.. D.. D.. Dr. Dd7
-F.. Fwb F.. F.. F.. F.. F.. D.. D.. D.. D.. Dd7
-Fwb Fwb F.. Fe. F.. F.. F.. D.. D.. D.. D.. D..
-A.. A.. A.. A.. Al2 Al2 Al2 A.. A.. A.. A.. A..
-A.. A.. A.. Am. A.. A.. A.. Aa1 Aa1 A.. A.. Am.
-B.. B.. Bj3 Bj3 B.. E.. E.. Ey9 E.. C.. C.. C..
-B.. B.. Bj3 B.. B.. E.. E.. Ey9 E.. C.. C.. Cj6
-B.. Bw5 B.. B.. B.. Ey8 E.. Ega Ega Ct. Cj6 Cj6
-Bw5 Bw5 B.. B.. B.. Ey8 E.. Ec. Ega Cc. C.. C..
-B.. Bh4 Bh4 B.. B.. E.. E.. E.. E.. C.. C.. C..
-B.. B.. B.. B.. B.. E.. E.. E.. E.. C.. C.. C..
-Bi. B.. Bi. B.. B.. E.. E.. E.. E.. C.. C.. C..
-open City 3 12 S door
-open City 6 6 N door
-open City 6 10 N door
-open City 7 12 E window
+C.. C.. Ci. C.. C.. C.. C.. Eka Eka E.. E.. E..
+C.. Ce. C.. Ci. Cp6 Cp6 C.. E.. E.. E.. E.. E..
+A.. A.. A.. A.. A.. A.. Ah2 A.. A.. A.. A.. Ai.
+A.. A.. A.. A.. A.. A.. Ah2 Au1 Au1 Au1 Ai. A..
+B.. Bu3 Bu3 Bu3 B.. F.. F.. F.. F.. D.. D.. D..
+B.. B.. B.. B.. B.. F.. F0d Fc. F.. D.. D.. D..
+B.. B.. B.. Be. B.. F.. F0d F.. F.. Dd7 Dd7 D..
+B.. B.. B.. B.. B.. F.. F.. F.. F.. D.. D.. D..
+B.. B.. Bw5 Bw5 B.. F.. Fz. Fgc F.. D.. D.. D..
+Bj4 Bj4 Bw5 B.. B.. F.. F.. Fgc Fgc Dt. D.. D..
+Bj4 B.. B.. Be. B.. F.. Fyb Fc. F.. D.. D.. Dq8
+B.. B.. B.. B.. B.. F.. Fyb F.. F.. Dd9 Dd9 Dq8
+open City 2 11 S door
+open City 5 6 N door
+open City 5 12 N door
+open City 5 11 N window
 open City 9 12 E window
-open City 12 12 E window
-open City 1 8 N window
+open City 10 12 E window
+open City 1 11 N window
+open City 1 12 N window
 open City 2 8 W window
-open City 3 11 S window
-open City 6 7 N window
-open City 10 6 W window
-open City 12 8 S window
-person A Anna f hat
-person B Bea f hat,glasses
-person C Carl m
-person D Dana f
-person E Eli m hat,glasses
-person F Faye f scarf
-person G Gus m hat
+open City 5 8 N window
+open City 9 6 W window
+open City 12 9 S window
+person A Adam m
+person B Bea f hat
+person C Carl m scarf
+person D Dan m hat
+person E Eva f
+person F Finn m hat,glasses,scarf
+person G Gus m glasses
 person H Hana f
-person I Ivan m
-person J Jack m hat,glasses
-person K Kira f hat
-silent V Vera f
-clue A is col 9
-clue B dir E -1 1
-clue B only beside g
-clue C is beside i
-clue D is sees t
-clue E dir K 0 -1
-clue F is row 7
-clue G offset D -2 *
-clue G with B
-clue G is not beside y
-clue H is col 4
-clue I is col 12
-clue I with F
-clue J is in F
-clue J is not sees w
-clue J is not beside e
-clue K is in A|B
-clue K is not sees m
-clue * group hat not border
-extra A is not sees r
-extra A is not sees g
-extra B is not sees h
-extra C is sees h
-extra D is line row y
-extra D is not sees j
-extra E is in B|D
-extra E is in B|E
-extra F is line col c
-extra H is in E|F
-extra I is not sees l
-extra K is not sees a
-solution A=1:2:9 B=1:9:8 C=1:12:2 D=1:8:11 E=1:11:3 F=1:7:10 G=1:6:6 H=1:1:4 I=1:10:12 J=1:3:7 K=1:4:5 V=1:5:1
+person I Ida f hat
+person J Jade f hat,scarf
+person K Kira f
+silent V Vanda f
+clue A offset G -1 *
+clue B is sees e
+clue C dist J 7
+clue C is in C
+clue D notwith I
+clue E offset K 1 -3
+clue E alonewith F K
+clue F is not border
+clue G is line col p
+clue G is line row q
+clue H is in E|F
+clue H is line row j
+clue I is front window
+clue I is line col c
+clue J only on 0
+clue K dist A 13
+extra A is not sees u
+extra A is not sees h
+extra B is not sees j
+extra B is not sees w
+extra C is not sees e
+extra D is line col i
+extra D is not sees t
+extra E is in B
+extra F is sees w
+extra F is not sees z
+extra G is sees y
+extra H is not sees y
+extra I is line row i
+extra K is in B|E
+extra K is in B|C
+solution A=1:11:11 B=1:1:2 C=1:2:5 D=1:9:12 E=1:6:1 F=1:8:3 G=1:12:6 H=1:10:9 I=1:4:8 J=1:7:7 K=1:5:4 V=1:3:10
 ''',
   '''
 case cat-huge-149
@@ -64018,96 +64049,95 @@ case cat-huge-150
 title The Missing Sock in the Bow
 setting ship
 area A Deck
-area B Galley
+area B Bow
 area C Cabin
-area D Bow
-area E Hold
-area F Bridge
-kind n sit long bench
+area D Hold
+area E Bridge
+area F Galley
+kind p sit rope coil
+kind a block anchor winch
 kind l sit barrel
-kind e block corner counter
-kind b sit bed
-kind w block wardrobe
-kind c sit chair
-kind t block table
 kind h sit corner bench
+kind b sit bed
+kind c sit chair
 kind f block ladder
+kind k block crate
 kind m block cargo net
 kind x block ship wheel
-kind s block corner desk
-climb e w t s
+kind e block corner counter
+kind g block long table
+climb k e g
 grid Ship 12 12
-E.. El. E.. E.. E.. C.. C.. C.. Cb3 F.. F.. F..
-E.. E.. E.. E.. E.. C.. C.. C.. Cb3 Fx. F.. F..
-El. E.. E.. E.. E.. C.. C.. C.. C.. Fs8 Fs8 F..
-E.. E.. E.. E.. E.. C.. Cw4 Cw4 Ct. F.. Fs8 F..
-E.. E.. E.. Ef6 E.. Cc. C.. C.. Cc. Fx. Fc. Fc.
-E.. E.. E.. Ef6 E.. C.. C.. C.. C.. F.. F.. F..
-E.. E.. E.. Ef6 E.. C.. C.. C.. C.. F.. F.. F..
-E.. E.. Em7 Em7 Em7 C.. C.. C.. C.. F.. F.. F..
-A.. An1 An1 An1 A.. Al. A.. A.. A.. A.. A.. A..
-A.. A.. Al. A.. A.. A.. A.. A.. A.. A.. A.. A..
-D.. D.. D.. Dh5 D.. D.. Be2 Be2 B.. B.. B.. B..
-D.. D.. D.. Dh5 Dh5 D.. Be2 B.. B.. B.. B.. B..
-open Ship 8 1 S door
-open Ship 8 9 S door
-open Ship 8 10 S door
-open Ship 11 10 N door
-open Ship 11 9 N window
-open Ship 11 12 N window
-open Ship 11 12 E window
-open Ship 1 6 N window
-open Ship 1 8 N window
-open Ship 1 5 N window
-open Ship 4 1 W window
+B.. B.. Ba. B.. Bl. B.. E.. E.. E.. E.. Eh6 Eh6
+Bl. B.. B.. Bh1 B.. B.. E.. E.. E.. E.. E.. Eh6
+B.. B.. B.. Bh1 Bh1 B.. E.. E.. Ex. E.. E.. E..
+A.. A.. A.. A.. A.. A.. A.. A.. Al. A.. A.. A..
+A.. Ap. Ap. A.. A.. A.. A.. Al. A.. Aa. Aa. A..
+F.. Fc. Fc. Fg8 C.. C.. Cb2 D.. D.. D.. D.. D..
+Fg9 Fg9 F.. Fg8 C.. C.. Cb2 D.. Dm5 Dm5 Dm5 D..
+F.. F.. F.. F.. C.. C.. Cc. D.. D.. D.. D.. D..
+Fe7 Fe7 F.. F.. C.. C.. C.. Df3 Dl. D.. D.. D..
+F.. Fe7 F.. F.. C.. Cc. C.. Df3 D.. D.. Dm4 D..
+F.. F.. F.. F.. C.. C.. C.. Df3 D.. D.. Dm4 D..
+F.. F.. F.. F.. C.. C.. C.. D.. D.. D.. Dm4 Dk.
+open Ship 3 10 S door
+open Ship 6 1 N door
+open Ship 6 6 N door
+open Ship 6 9 N door
+open Ship 6 5 N window
+open Ship 12 6 S window
+open Ship 7 12 E window
+open Ship 8 12 E window
+open Ship 10 12 E window
+open Ship 1 9 N window
+open Ship 2 12 E window
+open Ship 3 7 W window
+open Ship 6 2 N window
 open Ship 8 1 W window
-open Ship 1 11 N window
-open Ship 1 12 N window
-open Ship 6 12 E window
-person A Anna f hat,glasses,scarf
-person B Ben m hat
-person C Cora f hat,glasses,scarf
-person D Dan m hat
-person E Eva f glasses
+open Ship 10 1 W window
+person A Anna f
+person B Ben m scarf
+person C Carl m
+person D Dan m glasses
+person E Eva f hat
 person F Faye f hat
-person G Gina f
-person H Hana f
-person I Ivan m hat,glasses,scarf
-person J Jack m hat
-person K Karl m
-silent V Vince m
-clue A is in D
-clue B is line row f
-clue B is not sees c
-clue C is col 9
-clue D notwith C
-clue E dir H -1 -1
-clue E is sees c
-clue F offset B * -3
-clue F is line row x
-clue F is in A|C
-clue G only on n
-clue H is front window
-clue I others f 1
-clue I is col 3
-clue J is corner
-clue K is on l
-clue * count 1 on t
-extra A is sees h
-extra A is not border
-extra B is not sees f
-extra C is not sees t
-extra C is in B|C
-extra D is not sees s
-extra D is not sees n
-extra E is not sees e
-extra G is line col m
-extra H is not sees w
-extra H is not sees m
-extra I is in A|B
-extra J is row 12
-extra K is in C|E
-solution A=1:11:6 B=1:7:10 C=1:4:9 D=1:8:11 E=1:5:8 F=1:2:7 G=1:9:4 H=1:6:12 I=1:10:3 J=1:12:1 K=1:1:2 V=1:3:5
+person G Gina f hat
+person H Hugo m
+person I Ivan m scarf
+person J Jack m scarf
+person K Karl m hat
+silent V Vicky f
+clue A is not sees g
+clue B dir E -1 0
+clue C offset G * 1
+clue C is in A|D
+clue D is beside c
+clue E is in B|C
+clue E is line row k
+clue F is row 10
+clue G is areacorner
+clue G is in D|F
+clue H is beside h x2
+clue I others any 1
+clue I only beside l
+clue J with H
+clue K alonewith A F
+clue K is front window
+clue K only beside e
+clue * count 0 on b
+clue * count 1 on e
+extra A is in E|F
+extra A is in C|F
+extra B is not sees c
+extra B is not sees h
+extra C is not sees p
+extra D is line row l
+extra F is in F
+extra G is in B|D
+extra I is in A
+extra J is in D|E
+extra J is not sees f
+solution A=1:11:3 B=1:3:4 C=1:4:9 D=1:9:6 E=1:12:5 F=1:10:2 G=1:6:8 H=1:2:11 I=1:5:7 J=1:1:10 K=1:8:1 V=1:7:12
 ''',
   '''
 case cat-huge-151
@@ -64881,183 +64911,187 @@ case cat-huge-159
 title The Little Sardine Tin in the Cafe
 setting park
 area A Path
-area B Playground
-area C Lawn
-area D Cafe
+area B Lawn
+area C Cafe
+area D Playground
 area E Rose Garden
 area F Pond
 area G Stream
 closed F G
-kind n sit bench
-kind s sit slide
-kind w sit swing
 kind h block hedge
-kind u block bush
-kind m block flower bed
+kind n sit bench
 kind l sit long bench
+kind e sit tree
+kind 3 block bamboo
 kind k block counter
-kind t block table
 kind c sit chair
+kind g sit seesaw
+kind w sit swing
 kind y block rose bush
-kind j sit corner bench
-kind q block reeds
+kind m block flower bed
+kind b sit boat
+kind v block duck
 kind 0 sit plank bridge
-climb k t
+climb k
 grid Park 12 12
-C.. C.. Cu. C.. Ch2 C.. C.. C.. A.. G0. B.. Bs1
-C.. C.. C.. Ch2 Ch2 C.. C.. C.. A.. G.. B.. Bs1
-C.. C.. C.. C.. Cl4 Cl4 Cl4 C.. An. G.. B.. Bw.
-C.. C.. C.. C.. C.. C.. C.. C.. A.. G.. B.. B..
-Cm3 Cm3 C.. C.. C.. C.. C.. C.. A.. G0. Bw. B..
-C.. Cm3 Cu. C.. C.. C.. C.. C.. A.. G.. B.. B..
-D.. D.. D.. Dc. Dt. D.. D.. D.. A.. G.. F.. F..
-D.. D.. D.. Dk5 Dk5 Dt. Dc. D.. A.. G.. F.. F..
-E.. E.. Ej7 Ej7 E.. E.. E.. Ej6 A.. G.. F.. F..
-Eh8 E.. Ej7 E.. E.. E.. Ej6 Ej6 A.. G.. F.. F..
-Eh8 E.. E.. E.. E.. E.. E.. E.. An. G.. Fq9 Fq9
-E.. E.. E.. Ey. E.. E.. E.. Ey. A.. G.. Fq9 F..
-open Park 8 8 E door
-open Park 7 5 N window
-open Park 8 2 S window
-open Park 8 4 S window
-person A Adam m hat,scarf
-person B Ben m
-person C Carl m
-person D Dana f
-person E Eli m
-person F Faye f hat,scarf
-person G Gus m
-person H Hana f glasses
-person I Ida f
-person J Jack m glasses,scarf
-person K Karl m hat
-silent V Viola f
-clue A is in C|G
-clue B is sees h
-clue C is not sees w
-clue D with F
-clue D is line col j
-clue E dir F 1 -1
-clue F dist C 13
-clue F with J
-clue G offset K -1 1
-clue G is col 7
-clue H is line col y
-clue H is not areacorner
-clue I is in B|G
-clue I is row 6
-clue J is beside h
-clue J is row 11
-clue K others f 0
-clue * group hat not border
-clue * count 0 on s
-extra A is in A|G
-extra B is not sees l
-extra B is not sees u
-extra C is line col n
-extra D is in B|E
-extra E is in C|E
-extra E is not sees t
-extra F is in E
-extra G is in D|F
-extra H is not sees m
-extra K is in D
-extra K is not border
-solution A=1:5:10 B=1:3:5 C=1:2:9 D=1:10:4 E=1:12:1 F=1:9:3 G=1:7:7 H=1:4:8 I=1:6:12 J=1:11:2 K=1:8:6 V=1:1:11
+E.. E.. E.. E.. E.. E.. E.. An. G.. F.. F.. F..
+Ey. E.. E.. Em9 E.. E.. E.. A.. G.. F.. Fba F..
+E.. E.. Em9 Em9 E.. Em8 Em8 A.. G.. F.. Fba F..
+E.. Ey. E.. E.. E.. Em8 E.. An. G.. F.. F.. Fv.
+C.. C.. C.. C.. Cc. C.. C.. A.. G.. Fv. F.. F..
+Cc. C.. C.. C.. C.. Ck6 Ck6 A.. G.. F.. F.. F..
+B.. B.. B.. B.. B35 B35 B.. A.. G0. D.. Dw. D..
+B.. B.. B.. B.. B.. B.. B.. A.. G.. Dg7 Dg7 D..
+B.. B.. B.. B.. B.. B.. Bl4 Ah1 G.. D.. D.. D..
+B.. B.. B.. B.. B.. Be. Bl4 Ah1 G0. D.. D.. D..
+B.. B.. B.. B.. B33 B33 Bl4 A.. G.. Dw. D.. Dn.
+B.. B.. Be. Bl2 Bl2 Bl2 B.. A.. G.. D.. D.. D..
+open Park 5 7 E door
+open Park 5 3 N window
+open Park 6 1 S window
+open Park 6 7 E window
+person A Adam m
+person B Ben m hat
+person C Carl m scarf
+person D Dan m glasses
+person E Eva f hat,scarf
+person F Faye f hat
+person G Gus m hat
+person H Hugo m hat,glasses,scarf
+person I Ivan m hat
+person J Jack m
+person K Kira f scarf
+silent V Vanda f
+clue A offset D * -2
+clue B is line row k
+clue B is line col l
+clue C is not border
+clue D is not in A
+clue E only beside y
+clue E with C
+clue E is col 1
+clue F offset D -2 -1
+clue G is in B|C
+clue G is line col e
+clue H is row 2
+clue H is beside m x2
+clue I is line col c
+clue I is not beside m
+clue J is on n
+clue K offset F -2 -2
+clue K is sees c
+clue * count 0 on l
+extra A is not sees w
+extra A is not sees c
+extra C is in E
+extra C is line row y
+extra D is not sees y
+extra D is not sees m
+extra F is beside g
+extra F is sees w
+extra G is in B|E
+extra I is not sees k
+extra J is border
+extra K is not sees 3
+solution A=1:10:9 B=1:6:4 C=1:4:7 D=1:9:11 E=1:3:1 F=1:7:10 G=1:8:6 H=1:2:3 I=1:1:5 J=1:11:12 K=1:5:8 V=1:12:2
 ''',
   '''
 case cat-huge-160
 title The Lost Sock in the Bank
 setting city
 area A Street
-area B Bank
-area C Park
-area D Cafe
-area E Square
-area F Shop
+area B Park
+area C Square
+area D Shop
+area E Cafe
+area F Bank
+kind a sit car
+kind u sit bus
 kind m block lamp
-kind h block hedge
-kind i block bin
-kind y block bank teller counter
-kind r block floor lamp
 kind w block flower bed
-kind n sit bench
+kind e sit tree
+kind i block bin
+kind h block hedge
+kind s block shelf
+kind q block service counter
+kind r block floor lamp
 kind t block table
 kind c sit chair
-kind j sit corner bench
-kind u sit bus
-kind d block clothes rack
-kind q block service counter
-climb y t q
+kind y block bank teller counter
+kind 0 block long desk
+kind z block safe
+climb s q t y 0 z
 grid City 12 12
-C.. C.. C.. C.. C.. B.. B.. B.. B.. F.. F.. Fd8
-C.. C.. C.. C.. Cm. B.. By2 By2 B.. F.. Fq9 Fd8
-Cn. C.. C.. C.. C.. B.. B.. B.. B.. F.. Fq9 F..
-C.. Cw4 C.. C.. C.. B.. B.. B.. B.. F.. F.. F..
-Cw4 Cw4 C.. C.. C.. B.. Br. B.. B.. F.. Fr. F..
-C.. C.. C.. C.. Cn. By3 By3 B.. B.. F.. F.. F..
-A.. A.. A.. A.. Am. A.. A.. A.. A.. A.. A.. A..
-Ah1 Ah1 A.. Ai. A.. A.. A.. Am. A.. A.. A.. A..
-E.. Ew6 Ew6 E.. E.. E.. E.. D.. Dj5 Dj5 D.. D..
-E.. Ew6 Eu7 E.. E.. E.. E.. D.. D.. Dj5 D.. D..
-E.. E.. Eu7 E.. E.. E.. E.. D.. D.. D.. Dt. D..
-E.. Em. Eu7 Em. E.. E.. E.. D.. D.. D.. Dc. D..
-open City 6 8 S door
-open City 6 11 S door
-open City 9 12 N door
-open City 1 7 N window
-open City 3 6 W window
-open City 5 6 W window
-open City 9 12 E window
-open City 10 8 W window
-open City 12 10 S window
+B.. B.. B.. B.. B.. Fc. Fy8 Fy8 Fz. D.. D.. D..
+B.. B.. Bi. Bw3 Bw3 Fz. F.. F.. F.. D.. D.. D..
+B.. B.. B.. B.. Bw3 F.. Fy7 F.. F.. Ds. Dq6 D..
+B.. Be. Be. B.. Bm. F.. Fy7 F.. F.. D.. Dq6 D..
+B.. B.. Bi. B.. B.. F.. F.. F.. F.. Dr. D.. D..
+B.. B.. B.. Bw4 B.. F.. F.. F09 F.. D.. D.. D..
+B.. B.. B.. Bw4 Bw4 F.. F.. F09 F.. D.. D.. Ds.
+B.. B.. B.. B.. B.. F.. F.. Fc. F.. D.. D.. D..
+A.. Am. A.. Aa1 Aa1 A.. A.. Au2 Au2 Au2 A.. A..
+A.. A.. A.. A.. A.. A.. A.. Am. A.. A.. A.. A..
+C.. C.. C.. C.. Ch5 C.. C.. Et. E.. E.. E.. E..
+C.. C.. Cm. C.. Ch5 Ch5 C.. Ec. Ec. Et. E.. E..
+open City 8 7 S door
+open City 8 11 S door
+open City 11 11 N door
 open City 1 12 E window
-open City 4 12 E window
-open City 6 10 S window
-person A Anna f
-person B Bea f
-person C Carl m glasses
-person D Dan m hat,scarf
-person E Eva f hat
-person F Faye f
-person G Gina f scarf
-person H Hana f glasses,scarf
-person I Ivan m hat,glasses,scarf
-person J Jack m hat,glasses,scarf
-person K Kira f hat
+open City 6 12 E window
+open City 8 10 S window
+open City 11 9 N window
+open City 12 8 S window
+open City 12 10 S window
+open City 1 6 W window
+open City 1 7 N window
+open City 5 6 W window
+person A Adam m hat
+person B Ben m scarf
+person C Carl m
+person D Dan m glasses,scarf
+person E Eli m
+person F Faye f scarf
+person G Gus m hat,scarf
+person H Hugo m glasses
+person I Ida f scarf
+person J Jack m glasses
+person K Karl m hat
 silent V Vince m
-clue A only beside t
-clue B is line col i
-clue C is not border
-clue D only on y
-clue D is row 2
-clue E only beside n
-clue F only beside m
-clue G with C
-clue G is line col j
-clue G is row 8
-clue H dir B -1 1
-clue H is line col m
-clue I is areacorner
-clue J is sees u
-clue K offset I * -3
-clue K is col 3
-clue * count 1 on c
-extra A is line col q
-extra B is in C|E
-extra B is not sees n
-extra C is in A|E
-extra C is line row m
-extra E is line col n
-extra E is sees w
-extra F is line row t
-extra H is in B|D
-extra I is not sees m
-extra I is in A|B
-extra J is sees j
-extra J is in B|E
-extra K is not sees i
-solution A=1:12:11 B=1:5:4 C=1:7:9 D=1:2:7 E=1:4:1 F=1:11:2 G=1:8:10 H=1:3:8 I=1:1:6 J=1:10:5 K=1:6:3 V=1:9:12
+clue A only beside y
+clue B is col 6
+clue B is not sees a
+clue C others glasses 2
+clue C is not sees s
+clue D dist I 16
+clue D is row 12
+clue E offset F -3 *
+clue F is beside w
+clue F others m 2
+clue F is line row w
+clue G is sees w
+clue G is not sees i
+clue H is line row z
+clue I is front window
+clue J is row 7
+clue K is in C
+clue K is sees m
+clue * count 0 on s
+extra A is line col t
+extra A is line row q
+extra B is not sees h
+extra C is line row r
+extra D is line row t
+extra E is not sees u
+extra E is in B|D
+extra G is not border
+extra H is not sees w
+extra H is not sees 0
+extra I is in B|F
+extra I is sees c
+extra J is not sees y
+extra K is beside m
+solution A=1:4:8 B=1:10:6 C=1:5:11 D=1:12:2 E=1:3:1 F=1:6:5 G=1:8:4 H=1:2:12 I=1:1:7 J=1:7:10 K=1:11:3 V=1:9:9
 ''',
   '''
 case cat-huge-161
@@ -65161,98 +65195,96 @@ case cat-huge-162
 title The Last Kitten in the Galley
 setting ship
 area A Deck
-area B Cabin
+area B Bow
 area C Bridge
 area D Galley
-area E Bow
+area E Cabin
 area F Hold
 kind n sit long bench
-kind h sit corner bench
+kind p sit rope coil
+kind l sit barrel
+kind a block anchor winch
+kind y sit deckchair
+kind x block ship wheel
+kind s block corner desk
+kind c sit chair
+kind i block kitchen worktop
 kind b sit bed
 kind t block table
-kind c sit chair
-kind r sit rug
-kind x block ship wheel
-kind e block corner counter
-kind l sit barrel
-kind y sit deckchair
-kind p sit rope coil
 kind m block cargo net
-kind j sit cargo pallet
-climb t e
+kind k block crate
+climb s i t k
 grid Ship 12 12
-E.. E.. E.. E.. F.. F.. F.. F.. F.. Cn4 Cn4 Cn4
-Ey. E.. Ep. E.. F.. F.. F.. F.. F.. Cx. C.. C..
-Ep. E.. E.. E.. Fm9 Fl. F.. Fm7 F.. C.. C.. C..
-E.. E.. E.. E.. Fm9 F.. Fj8 Fm7 F.. C.. C.. C..
-E.. El. Eh6 Eh6 Fm9 F.. Fj8 Fm7 F.. Cx. C.. C..
-E.. E.. E.. Eh6 F.. F.. F.. F.. F.. Ct. Cc. C..
-E.. El. E.. Ey. F.. Fl. F.. F.. F.. C.. C.. C..
-A.. A.. An1 An1 An1 A.. A.. A.. A.. Ah2 A.. A..
-A.. A.. A.. A.. A.. A.. A.. A.. A.. Ah2 Ah2 A..
-Bb3 Bb3 B.. B.. B.. B.. D.. Dl. D.. D.. D.. D..
-B.. B.. Bc. B.. B.. B.. D.. D.. D.. De5 D.. D..
-Br. B.. Bt. B.. B.. B.. D.. D.. De5 De5 Dl. D..
-open Ship 7 8 S door
-open Ship 7 11 S door
-open Ship 10 4 N door
-open Ship 10 12 N door
-open Ship 10 1 N window
-open Ship 10 6 N window
-open Ship 11 1 W window
-open Ship 1 12 E window
+F.. F.. F.. F.. F.. C.. C.. C.. C.. E.. E.. E..
+Fk. Fl. F.. F.. F.. C.. Cc. C.. Cx. E.. E.. E..
+F.. F.. F.. F.. F.. C.. C.. C.. C.. E.. E.. E..
+Fl. F.. F.. F.. F.. C.. C.. C.. C.. E.. E.. Eb5
+F.. Fm6 Fm6 Fm6 F.. C.. Cs3 Cs3 C.. E.. E.. Eb5
+F.. Fk. F.. F.. F.. Cc. Cs3 C.. C.. E.. Et. Ec.
+A.. Aa. Al. A.. A.. A.. A.. A.. Ap. A.. A.. A..
+A.. A.. An1 An1 An1 A.. A.. A.. A.. A.. A.. A..
+B.. B.. B.. B.. By. B.. D.. Di4 Di4 D.. D.. D..
+By. B.. B.. B.. B.. B.. D.. D.. D.. D.. D.. D..
+B.. B.. B.. B.. B.. B.. D.. Dl. D.. D.. D.. Dc.
+Bl. B.. Bn2 Bn2 Bn2 B.. D.. D.. D.. D.. Dc. D..
+open Ship 6 4 S door
+open Ship 6 8 S door
+open Ship 6 10 S door
+open Ship 9 10 N door
+open Ship 1 7 N window
+open Ship 6 7 S window
+open Ship 9 11 N window
+open Ship 10 7 W window
+open Ship 12 7 W window
+open Ship 1 12 N window
+open Ship 4 12 E window
 open Ship 5 12 E window
-open Ship 7 12 E window
-open Ship 10 8 N window
-open Ship 10 10 N window
-open Ship 12 7 S window
-open Ship 1 5 N window
-open Ship 3 5 W window
-open Ship 7 7 S window
-person A Adam m hat,scarf
-person B Ben m hat
-person C Cora f hat,glasses
+open Ship 1 3 N window
+open Ship 3 1 W window
+open Ship 5 1 W window
+person A Adam m
+person B Bea f hat
+person C Cora f glasses
 person D Dan m
-person E Eli m glasses
+person E Eva f hat
 person F Faye f glasses
-person G Gus m
-person H Hugo m glasses,scarf
-person I Ivan m
-person J Jack m hat,glasses
-person K Kira f hat
-silent V Viola f
-clue A is on l
-clue B is in A|D
-clue C offset F * -1
-clue C is sees t
-clue C is line col b
-clue D is col 11
-clue E is in D|E
-clue F dir E -1 1
-clue G dist B 11
-clue G is in E
-clue H others glasses 1
-clue H is beside e
-clue I is col 9
-clue J is not in F
-clue K dist F 5
-clue K is line row t
-clue * count 2 on n
-extra A is in F
-extra B is not border
-extra B is in A|B
-extra D is in C|E
-extra D is not sees n
-extra E is line col p
-extra F is line row m
-extra F is sees p
-extra G is line col n
-extra H is sees l
-extra I is line row j
-extra J is not sees x
-extra J is not sees b
-extra K is not sees y
-solution A=1:3:6 B=1:9:8 C=1:12:2 D=1:1:11 E=1:7:1 F=1:5:3 G=1:2:4 H=1:10:10 I=1:4:9 J=1:11:12 K=1:6:7 V=1:8:5
+person G Gina f hat,scarf
+person H Hugo m glasses
+person I Ida f hat,scarf
+person J Jack m hat
+person K Kira f
+silent V Victor m
+clue A offset G * -3
+clue A is beside l
+clue B is on b
+clue C is border
+clue D others any 2
+clue D only on s
+clue E dist H 10
+clue F is row 10
+clue G dir I 1 1
+clue G only on n
+clue H dist D 9
+clue H is in D|F
+clue I is in A|D
+clue J is in D
+clue K others scarf 1
+clue K is line col l
+clue * count 1 on t
+extra A is in B|F
+extra C is sees c
+extra C is not sees l
+extra D is line row b
+extra E is in C|F
+extra E is line col i
+extra F is beside y
+extra G is sees l
+extra H is not sees n
+extra I is line col n
+extra J is not sees c
+extra J is not sees y
+extra K is line col a
+solution A=1:2:1 B=1:4:12 C=1:1:6 D=1:5:7 E=1:3:8 F=1:10:5 G=1:12:4 H=1:11:10 I=1:7:3 J=1:9:9 K=1:8:2 V=1:6:11
 ''',
   '''
 case cat-huge-163
@@ -66019,182 +66051,179 @@ solution A=1:3:2 B=1:9:9 C=1:12:5 D=1:6:4 E=1:7:1 F=1:10:3 G=1:2:10 H=1:5:11 I=1
 ''',
   '''
 case cat-huge-171
-title The Sleepy Mouse in the Path
+title The Sleepy Mouse in the Playground
 setting park
 area A Path
-area B Rose Garden
-area C Lawn
-area D Playground
-area E Cafe
-area F Pond
+area B Lawn
+area C Pond
+area D Rose Garden
+area E Playground
+area F Cafe
 area G Stream
-closed F G
-kind u block bush
+closed C G
+kind 1 sit park bench
 kind h block hedge
-kind y block rose bush
+kind p sit picnic blanket
+kind l sit long bench
 kind n sit bench
-kind a sit fence
-kind e sit tree
-kind g sit seesaw
-kind w sit swing
-kind z block corner cafe counter
 kind d sit raft
-kind b sit boat
-kind q block reeds
+kind x sit rock
+kind 2 block waterfall
+kind y block rose bush
+kind m block flower bed
+kind w sit swing
+kind t block table
+kind c sit chair
 kind 0 sit plank bridge
-climb z
+climb t
 grid Park 12 12
-D.. D.. Dg5 D.. D.. A.. G.. Fda Fda F.. F.. F..
-D.. D.. Dg5 D.. D.. A.. G.. F.. F.. F.. F.. F..
-Dw. D.. D.. D.. Dw. A.. G.. F.. F.. F.. F.. Fq9
-D.. D.. D.. D.. D.. A.. G.. F.. Fd7 F.. Fq9 Fq9
-E.. E.. Ez6 Ez6 E.. A.. G.. Fb8 Fd7 F.. F.. F..
-E.. E.. Ez6 E.. E.. A.. G.. Fb8 F.. F.. F.. F..
-Ce. C.. C.. C.. Ce. Au. G.. B.. B.. B.. B.. B..
-C.. C.. C.. C.. C.. Ah1 G0. B.. B.. Bn. By. By.
-C.. C.. C.. C.. C.. Ah1 G.. B.. B.. B.. B.. B..
-Cu. C.. C.. C.. C.. A.. G0. B.. B.. B.. B.. B..
-C.. C.. C.. C.. C.. A.. G.. B.. B.. B.. B.. B..
-Cu. Ca4 Ca4 Ca4 C.. A.. G.. Bh3 Bh3 B.. Bh2 Bh2
-open Park 5 5 E door
-open Park 5 1 N window
-open Park 5 5 N window
-open Park 6 3 S window
-person A Anna f hat,glasses,scarf
-person B Bea f glasses
-person C Cora f scarf
-person D Dan m
-person E Eva f
-person F Faye f hat
-person G Gina f hat
-person H Hana f hat,scarf
-person I Ida f glasses
-person J Jade f scarf
-person K Kira f glasses
-silent V Vera f
-clue A is row 10
-clue B is not in G
-clue C is beside u
-clue D is in B|C
-clue E is not areacorner
-clue E is col 1
-clue F is beside z
-clue G alonewith I K
-clue H diag B
-clue H others scarf 1
-clue H is not on d
-clue I only beside y
-clue J offset B 1 3
-clue K offset I -2 -1
-clue * count 0 on g
-extra A is in B|G
-extra A is not sees n
-extra B is in A|G
-extra C is border
-extra D is sees z
-extra E is in D
-extra F is row 6
-extra G is not sees q
-extra G is not sees 0
-extra I is col 11
-extra J is in B|F
-extra J is not sees h
-extra K is not sees e
-extra K is not sees y
-solution A=1:10:7 B=1:3:6 C=1:12:2 D=1:8:3 E=1:2:1 F=1:6:4 G=1:11:12 H=1:5:8 I=1:9:11 J=1:4:9 K=1:7:10 V=1:1:5
+C.. C.. C.. C.. C.. C.. E.. E.. E.. E.. E.. E..
+C.. C.. C.. Cx. C.. C.. Ew. E.. E.. E.. E.. E..
+C.. C2. C.. Cd6 Cd6 C.. E.. E.. El8 El8 El8 E..
+Cx. C.. C.. C.. C.. C.. E.. E.. E.. E.. E.. Ew.
+G.. G.. G.. G.. G.. G.. G.. G.. G0. G.. G.. G0.
+A11 A11 A11 A.. A.. A.. A.. A.. A.. A.. A.. A..
+Bp5 Bp5 B.. Bp3 Bl4 B.. F.. F.. D.. D.. D.. D..
+Bn. B.. B.. Bp3 Bl4 B.. F.. F.. D.. Dn. D.. D..
+B.. B.. B.. B.. Bl4 B.. Fc. F.. D.. D.. D.. D..
+B.. B.. B.. B.. B.. Bh2 Ft. F.. D.. D.. D.. Dm7
+B.. B.. B.. B.. B.. Bh2 Ft. Fc. D.. Dn. Dm7 Dm7
+B.. B.. B.. B.. B.. B.. F.. F.. D.. D.. Dy. Dy.
+open Park 7 7 N door
+open Park 7 8 N window
+open Park 9 8 E window
+open Park 12 7 W window
+person A Adam m hat,glasses
+person B Bea f
+person C Carl m hat
+person D Dan m scarf
+person E Eli m hat
+person F Finn m hat,glasses,scarf
+person G Gina f hat,glasses
+person H Hana f hat,glasses
+person I Ivan m hat
+person J Jack m scarf
+person K Karl m glasses
+silent V Vince m
+clue A only on x
+clue B is front window
+clue C is front door
+clue D is areacorner
+clue E is line row l
+clue F is in A|G
+clue F is line col n
+clue G is line col y
+clue H others m 0
+clue H is row 10
+clue I is col 2
+clue J is not sees n
+clue K dir E 1 1
+clue K is col 10
+clue * count 1 on c
+extra B is in A|B
+extra D is not sees w
+extra D is not sees p
+extra E is in C
+extra G is in C|E
+extra H is not border
+extra I is in B
+extra I is line col p
+extra J is sees l
+extra K is in D|E
+solution A=1:2:4 B=1:12:6 C=1:7:7 D=1:5:12 E=1:3:5 F=1:6:1 G=1:1:11 H=1:10:9 I=1:8:2 J=1:9:3 K=1:4:10 V=1:11:8
 ''',
   '''
 case cat-huge-172
 title The Sleepy Kitten in the Street
 setting city
 area A Street
-area B Cafe
-area C Park
-area D Shop
-area E Bank
-area F Square
-kind a sit car
-kind m block lamp
-kind l sit long bench
-kind t block table
-kind c sit chair
-kind x block corner cafe counter
+area B Bank
+area C Shop
+area D Square
+area E Cafe
+area F Park
+kind u sit bus
+kind i block bin
 kind h block hedge
-kind w block flower bed
-kind d block clothes rack
-kind s block shelf
 kind y block bank teller counter
 kind r block floor lamp
-kind j sit corner bench
-climb t x s y
+kind d block clothes rack
+kind t block table
+kind b block bookcase
+kind w block flower bed
+kind e sit tree
+kind n sit bench
+kind c sit chair
+climb y t b
 grid City 12 12
-C.. C.. C.. C.. C.. E.. Er. E.. E.. B.. B.. B..
-C.. C.. C.. C.. C.. E.. E.. E.. E.. B.. B.. B..
-Ch4 Ch4 C.. C.. Cm. E.. E.. E.. E.. Bc. B.. B..
-C.. C.. C.. C.. C.. Ey8 E.. El9 E.. Bt. B.. B..
-Cm. Cw5 Cw5 C.. C.. Ey8 E.. El9 E.. B.. Bx3 Bx3
-C.. C.. Cw5 C.. C.. E.. E.. El9 E.. B.. Bx3 B..
-A.. A.. A.. A.. A.. Aa1 A.. A.. A.. A.. Am. A..
-A.. A.. Al2 Al2 Al2 Aa1 A.. A.. A.. A.. A.. Am.
-F.. Fha F.. F.. F.. F.. F.. D.. Dd7 Dd7 D.. D..
-F.. Fha F.. Fm. F.. F.. F.. D.. Dt. D.. Dt. Dd6
-F.. F.. F.. F.. F.. Fjb Fjb D.. D.. D.. D.. Dd6
-F.. Fm. F.. F.. F.. F.. Fjb D.. D.. D.. Ds. D..
-open City 6 7 S door
-open City 6 10 S door
-open City 9 11 N door
-open City 1 12 E window
-open City 5 12 E window
-open City 6 11 S window
-open City 9 12 E window
-open City 12 8 S window
-open City 12 8 W window
-open City 1 9 N window
+D.. D.. D.. D.. D.. B.. B.. B.. B.. E.. E.. E..
+D.. D.. D.. De. D.. B.. B.. B.. B.. E.. Ec. Et.
+D.. D.. D.. D.. D.. B.. Br. B.. By3 E.. Et. E..
+De. Dn. Dw7 Dw7 D.. B.. B.. B.. By3 E.. Ec. E..
+D.. D.. Dw7 D.. D.. B.. B.. B.. Br. E.. E.. E..
+Ai. A.. A.. Au1 Au1 Au1 A.. A.. A.. A.. A.. A..
+A.. A.. A.. A.. A.. A.. A.. A.. A.. A.. Ah2 Ah2
+F.. F.. F.. F.. F.. F.. F.. C.. C.. C.. C.. C..
+F.. F.. F.. F.. F.. F.. F.. C.. C.. Cb6 C.. Ct.
+F.. Fe. F.. F.. Fi. F.. Fh8 C.. C.. Cb6 C.. C..
+F.. F.. Fh9 Fh9 F.. F.. Fh8 C.. C.. C.. Ct. Cd4
+F.. Fn. F.. Fh9 Fn. F.. F.. C.. Cd5 Cd5 C.. Cd4
+open City 5 7 S door
+open City 5 11 S door
+open City 8 10 N door
+open City 1 7 N window
+open City 3 6 W window
 open City 5 6 W window
-open City 6 9 S window
-person A Anna f glasses
-person B Ben m
-person C Carl m hat,scarf
-person D Dana f
-person E Eva f glasses
-person F Finn m scarf
-person G Gina f
-person H Hugo m scarf
-person I Ivan m
-person J Jack m glasses
-person K Kira f hat,glasses
+open City 8 9 N window
+open City 9 8 W window
+open City 12 8 S window
+open City 1 10 N window
+open City 3 12 E window
+open City 5 10 S window
+person A Anna f
+person B Ben m hat
+person C Carl m hat,glasses
+person D Dan m hat,glasses
+person E Eli m
+person F Faye f hat
+person G Gus m scarf
+person H Hugo m hat,glasses
+person I Ivan m hat,glasses,scarf
+person J Jack m
+person K Kira f hat
 silent V Victor m
-clue A is sees a
-clue A is beside l
-clue B only beside d
-clue C is front window
-clue D offset K -2 2
-clue E is in B|D
-clue F is not border
-clue G is in A|E
-clue H only beside x
-clue I is on y
-clue J offset H * -3
-clue J is beside a
-clue K dir I 1 0
-clue K is col 3
-clue * group glasses not border
-extra A is line col m
-extra B is line row m
-extra B is line col d
-extra C is not sees j
-extra C is not sees d
-extra D is in F
-extra D is line row h
-extra E is line row d
-extra F is beside h
-extra F is in C|D
-extra G is row 3
-extra G is not sees y
-extra H is beside t
-extra J is not sees l
+clue A others m 0
+clue A only beside t
+clue A is col 11
+clue B is not beside h
+clue B is row 12
+clue C is col 4
+clue D dir H 1 1
+clue D is in A|C
+clue E is sees c
+clue F is line col t
+clue F is line row n
+clue G dir K 1 1
+clue G is beside i
+clue H is line col r
+clue I is line row w
+clue J offset F * -3
+clue J is sees h
+clue K is line row t
+clue K is line col n
+extra B is in E|F
+extra C is not sees r
+extra C is not sees u
+extra D is not sees t
+extra E is not sees h
+extra F is in B|E
+extra G is line row h
+extra H is sees r
+extra H is in B|F
+extra I is line col i
+extra J is not sees n
 extra K is in A|F
-solution A=1:7:4 B=1:12:12 C=1:6:11 D=1:9:5 E=1:10:8 F=1:2:2 G=1:3:9 H=1:5:10 I=1:4:6 J=1:8:7 K=1:11:3 V=1:1:1
+solution A=1:10:11 B=1:12:6 C=1:8:4 D=1:6:8 E=1:2:10 F=1:4:12 G=1:11:5 H=1:1:7 I=1:5:1 J=1:7:9 K=1:9:2 V=1:3:3
 ''',
   '''
 case cat-huge-173
@@ -66300,100 +66329,99 @@ case cat-huge-174
 title The Tiny Ball of Wool in the Cabin
 setting ship
 area A Deck
-area B Cabin
-area C Galley
-area D Hold
-area E Bow
-area F Bridge
-kind y sit deckchair
-kind h sit corner bench
-kind k block crate
+area B Hold
+area C Bridge
+area D Bow
+area E Galley
+area F Cabin
+kind q sit lifeboat
 kind l sit barrel
-kind b sit bed
-kind r sit rug
-kind c sit chair
-kind i block kitchen worktop
-kind t block table
+kind p sit rope coil
+kind k block crate
 kind f block ladder
 kind m block cargo net
 kind j sit cargo pallet
-kind p sit rope coil
-kind a block anchor winch
 kind x block ship wheel
+kind h sit corner bench
 kind n sit long bench
-climb k i t
+kind y sit deckchair
+kind e block corner counter
+kind g block long table
+kind c sit chair
+kind b sit bed
+climb k e g
 grid Ship 12 12
-D.. D.. D.. D.. D.. C.. C.. C.. C.. F.. F.. F..
-D.. D.. D.. D.. D.. C.. C.. C.. C.. F.. F.. Fx.
-Dj7 Dj7 D.. Df5 D.. Ci3 C.. C.. C.. F.. Fn9 F..
-D.. Dm6 Dk. Df5 D.. Ci3 Cc. C.. Ch4 F.. Fn9 F..
-D.. Dm6 D.. Df5 D.. C.. Ct. Ch4 Ch4 F.. Fn9 F..
-D.. Dm6 D.. D.. Dk. C.. C.. Cc. Ct. F.. Fx. F..
-A.. A.. A.. A.. Al. A.. A.. A.. Ah1 A.. A.. A..
-A.. A.. A.. Ak. Ay. A.. A.. Ah1 Ah1 A.. Ay. A..
-Ep. Eh8 Eh8 E.. E.. E.. B.. B.. B.. B.. Bb2 Bb2
-E.. Eh8 Ey. E.. E.. Ea. B.. B.. Bc. B.. B.. B..
-E.. E.. E.. E.. E.. E.. B.. B.. Br. B.. B.. B..
-E.. E.. E.. E.. E.. E.. Bc. B.. B.. Br. B.. B..
-open Ship 6 4 S door
-open Ship 6 7 S door
-open Ship 6 10 S door
-open Ship 9 10 N door
-open Ship 9 7 W window
-open Ship 9 12 N window
-open Ship 12 7 S window
-open Ship 1 7 N window
-open Ship 6 9 S window
-open Ship 1 2 N window
-open Ship 1 3 N window
-open Ship 2 1 W window
-open Ship 1 11 N window
-open Ship 1 12 N window
-open Ship 6 12 E window
-person A Adam m
-person B Ben m
-person C Carl m hat
-person D Dan m hat,glasses
-person E Eva f
-person F Finn m
-person G Gus m
-person H Hana f glasses
-person I Ida f glasses,scarf
-person J Jack m hat,scarf
-person K Karl m
-silent V Val m
-clue A is on n
-clue B is line col a
-clue C dir A 0 1
-clue C is line row k
-clue D is not on h
-clue D is not border
-clue E offset H -3 *
-clue F is beside f
-clue F is line row j
-clue G others m 2
-clue H is line row b
-clue I is in C|F
-clue I is col 8
-clue J with C
-clue K only on t
-clue K dist E 3
-clue * group scarf border
-clue * count 1 on h
-extra A is line row i
-extra B is not sees b
-extra B is in E|F
-extra C is not sees n
-extra D is not sees j
-extra E is in D
-extra E is line col y
-extra G is line row a
-extra G is line row y
-extra H is line col t
-extra I is not sees t
-extra J is not sees x
-extra J is not sees y
-solution A=1:4:11 B=1:12:6 C=1:8:12 D=1:11:4 E=1:6:5 F=1:3:3 G=1:10:2 H=1:9:9 I=1:1:8 J=1:7:1 K=1:5:7 V=1:2:10
+Dp. D.. D.. Dn6 B.. B.. B.. B.. B.. Fbb Fbb F..
+Dn7 Dy. D.. Dn6 B.. B.. B.. Bj4 Bj4 F.. Fc. Fba
+Dn7 D.. D.. Dn6 B.. Bm3 Bm3 Bm3 B.. F.. F.. Fba
+Dn7 D.. D.. D.. B.. B.. B.. B.. B.. F.. F.. F..
+D.. Dy. D.. D.. Bf2 Bf2 Bf2 B.. B.. F.. F.. F..
+D.. D.. D.. D.. B.. B.. Bk. B.. B.. F.. F.. F..
+D.. D.. D.. D.. B.. B.. Bk. B.. B.. F.. F.. Fc.
+A.. A.. A.. Ap. A.. A.. A.. Ap. A.. A.. A.. A..
+A.. A.. A.. A.. A.. Aq1 Aq1 Al. Al. A.. A.. A..
+Cx. C.. Ch5 Ch5 C.. C.. E.. E.. E.. E.. E.. E..
+C.. C.. Ch5 C.. C.. C.. E.. E.. E.. E.. E.. Ee8
+C.. C.. C.. C.. C.. C.. Ec. Eg9 Eg9 E.. Ee8 Ee8
+open Ship 7 9 S door
+open Ship 7 11 S door
+open Ship 10 2 N door
+open Ship 10 10 N door
+open Ship 1 6 N window
+open Ship 4 5 W window
+open Ship 7 5 S window
+open Ship 10 1 N window
+open Ship 10 5 N window
+open Ship 12 1 W window
+open Ship 10 11 N window
+open Ship 11 12 E window
+open Ship 12 12 E window
+open Ship 1 10 N window
+open Ship 3 12 E window
+open Ship 5 12 E window
+person A Adam m hat
+person B Ben m glasses
+person C Carl m
+person D Dan m scarf
+person E Eli m glasses,scarf
+person F Finn m hat,glasses
+person G Gina f scarf
+person H Hana f
+person I Ida f hat,scarf
+person J Jade f
+person K Kira f hat,scarf
+silent V Vince m
+clue A is on p
+clue B is line row p
+clue C is col 6
+clue D others hat 1
+clue E only beside l
+clue F only beside b
+clue G offset F -1 -3
+clue G is not on j
+clue H dist F 14
+clue I with C
+clue I is row 6
+clue J is beside h
+clue K dist B 14
+clue * count 1 on n
+extra A is in A|E
+extra B is in D|E
+extra C is not sees j
+extra C is not sees h
+extra D is line col e
+extra D is in D|F
+extra E is line row q
+extra E is not sees p
+extra F is col 12
+extra G is not sees x
+extra H is in A|C
+extra H is row 11
+extra I is beside k
+extra J is line col h
+extra K is areacorner
+extra K is not sees k
+solution A=1:8:4 B=1:1:2 C=1:7:6 D=1:5:11 E=1:9:10 F=1:4:12 G=1:3:9 H=1:11:5 I=1:6:8 J=1:12:3 K=1:10:7 V=1:2:1
 ''',
   '''
 case cat-huge-175
@@ -67154,182 +67182,190 @@ solution A=1:5:1 B=1:1:5 C=1:7:11 D=1:2:9 E=1:4:4 F=1:9:12 G=1:12:7 H=1:10:8 I=1
 ''',
   '''
 case cat-huge-183
-title The Favourite Fish in the Rose Garden
+title The Favourite Fish in the Lawn
 setting park
 area A Path
-area B Lawn
-area C Cafe
-area D Rose Garden
-area E Pond
-area F Playground
+area B Rose Garden
+area C Lawn
+area D Cafe
+area E Playground
+area F Pond
 area G Stream
-closed E G
-kind l sit long bench
-kind h block hedge
-kind p sit picnic blanket
-kind u block bush
-kind t block table
-kind c sit chair
+closed F G
+kind a sit fence
 kind y block rose bush
 kind j sit corner bench
-kind b sit boat
-kind x sit rock
-kind v block duck
-kind g sit seesaw
-kind a sit fence
+kind f block fountain
+kind p sit picnic blanket
+kind m block flower bed
+kind u block bush
+kind l sit long bench
+kind t block table
+kind c sit chair
+kind s sit slide
 kind n sit bench
+kind w sit swing
+kind d sit raft
+kind b sit boat
+kind 2 block waterfall
+kind v block duck
 kind 0 sit plank bridge
 climb t
 grid Park 12 12
-F.. Fn. F.. Faa Faa Faa Dj7 Dj7 Dh6 D.. D.. Dy.
-F.. F.. F.. F.. F.. F.. Dj7 Dh6 Dh6 D.. Dy. D..
-F.. Fn. F.. F.. F.. F.. D.. D.. D.. D.. D.. D..
-Fg9 Fg9 F.. F.. F.. F.. D.. D.. D.. D.. D.. D..
-G0. G.. G.. G.. G.. G.. G.. G.. G.. G0. G.. G..
-A.. A.. A.. A.. A.. A.. A.. A.. A.. Al1 Al1 Al1
-Ex. E.. E.. E.. C.. Ct. B.. B.. B.. B.. Bh4 Bp3
-E.. E.. E.. Ev. C.. Cc. B.. B.. B.. B.. Bh4 Bp3
-E.. E.. E.. E.. Cc. Ct. B.. B.. B.. B.. B.. Bh2
-E.. Ex. E.. Eb8 C.. C.. Bp5 Bp5 Bu. B.. B.. Bh2
-E.. Ev. E.. Eb8 C.. C.. B.. B.. B.. B.. B.. Bu.
-E.. E.. E.. E.. C.. C.. B.. B.. B.. B.. B.. B..
-open Park 7 5 N door
-open Park 7 6 N window
-open Park 9 6 E window
-open Park 12 5 W window
-person A Adam m
-person B Bea f hat
-person C Cora f
-person D Dan m
-person E Eva f glasses
-person F Faye f scarf
-person G Gus m glasses,scarf
-person H Hana f
-person I Ida f hat,glasses
-person J Jack m scarf
-person K Karl m hat,scarf
-silent V Vince m
-clue A only on c
-clue B is sees y
-clue C is not beside h
-clue C is col 8
-clue D offset H 3 -3
-clue E alonewith B C
-clue E is not sees y
-clue E is border
-clue F is on b
-clue G is line row h
-clue G is sees g
-clue H with A
-clue I notwith C
-clue J is line col l
-clue K is col 9
-clue K is not sees t
-extra B is line col u
-extra C is not sees l
-extra D is in B|E
-extra D is row 10
-extra H is not sees j
-extra H is not sees p
-extra I is in A|B
-extra I is in A|G
-extra J is in D|G
-extra K is in B
-solution A=1:8:6 B=1:3:12 C=1:4:8 D=1:10:2 E=1:1:7 F=1:11:4 G=1:2:1 H=1:7:5 I=1:6:3 J=1:5:10 K=1:12:9 V=1:9:11
+B.. By. B.. B.. B.. Bj2 F.. F.. F.. F.. Fv. F..
+B.. B.. B.. B.. Bj2 Bj2 F.. Fd9 F.. F.. F.. Fb8
+B.. B.. B.. B.. B.. B.. F.. Fd9 F.. F.. F2. Fb8
+B.. By. B.. B.. Bf. B.. F.. F.. F.. F.. Fd7 Fd7
+G0. G.. G0. G.. G.. G.. G.. G.. G.. G.. G.. G..
+A.. Aa1 Aa1 Aa1 A.. A.. A.. A.. A.. A.. A.. A..
+C.. C.. C.. C.. C.. C.. D.. D.. E.. E.. E.. Ew.
+C.. Cu. C.. C.. C.. C.. Dt. D.. E.. E.. E.. Ew.
+C.. C.. C.. C.. C.. C.. Dc. D.. E.. E.. E.. Es6
+Cp3 Cl5 C.. Cm4 Cm4 C.. D.. Dc. E.. E.. E.. Es6
+Cp3 Cl5 C.. C.. Cm4 C.. D.. Dt. E.. E.. E.. E..
+C.. Cl5 C.. C.. C.. Cu. D.. D.. En. E.. E.. E..
+open Park 7 8 N door
+open Park 7 8 E window
+open Park 9 8 E window
+open Park 12 8 E window
+person A Anna f hat,scarf
+person B Ben m hat
+person C Carl m hat,glasses
+person D Dana f scarf
+person E Eli m glasses
+person F Faye f glasses
+person G Gus m hat,glasses
+person H Hugo m hat,glasses
+person I Ivan m hat,glasses
+person J Jade f
+person K Kira f
+silent V Vlad m
+clue A offset G -1 -1
+clue B alonewith H
+clue B only beside y
+clue C dir A -1 0
+clue C is col 5
+clue D is line row s
+clue E is not sees d
+clue F is areacorner
+clue G is front window
+clue H only on j
+clue I is on d
+clue J with K
+clue J only beside n
+clue K is not sees n
+clue * count 1 on l
+extra A is col 7
+extra A is not sees a
+extra B is line row y
+extra C is not sees j
+extra D is col 2
+extra E is not sees s
+extra E is not sees 0
+extra F is in C|G
+extra F is not sees l
+extra G is line col c
+extra G is not sees w
+extra H is not sees y
+extra I is not sees b
+extra K is in E|F
+solution A=1:8:7 B=1:1:3 C=1:6:5 D=1:10:2 E=1:12:4 F=1:5:1 G=1:9:8 H=1:2:6 I=1:4:11 J=1:11:9 K=1:7:10 V=1:3:12
 ''',
   '''
 case cat-huge-184
-title The Curious Ball of Wool in the Square
+title The Curious Ball of Wool in the Shop
 setting city
 area A Street
-area B Bank
+area B Square
 area C Shop
-area D Square
+area D Bank
 area E Park
 area F Cafe
 kind u sit bus
-kind h block hedge
+kind i block bin
+kind f sit fence
+kind j sit corner bench
+kind e sit tree
+kind s block shelf
+kind b block bookcase
 kind y block bank teller counter
 kind g block corner desk
 kind c sit chair
-kind s block shelf
-kind d block clothes rack
-kind t block table
-kind b block bookcase
+kind r block floor lamp
+kind h block hedge
 kind n sit bench
-kind m block lamp
-kind i block bin
-kind e sit tree
-kind x block corner cafe counter
 kind k block counter
-climb y g s t b x k
+kind v block reading lamp
+kind t block table
+kind o block long table
+climb s b y g k t o
 grid City 12 12
-D.. D.. D.. D.. D.. F.. F.. F.. F.. B.. By3 B..
-D.. D.. D.. Dn. D.. F.. F.. F.. Fk9 B.. By3 B..
-Dm. D.. D.. D.. D.. F.. F.. Ft. Fk9 Bc. B.. B..
-D.. D.. D.. Dh7 D.. F.. F.. Fc. F.. Bg4 Bg4 B..
-D.. D.. D.. Dh7 Dh7 F.. F.. Fx8 F.. Bg4 B.. B..
-Di. Dn. D.. Dm. D.. F.. Fx8 Fx8 F.. B.. B.. B..
-A.. A.. A.. A.. A.. A.. Au1 Au1 Au1 A.. A.. A..
-A.. A.. A.. A.. A.. A.. A.. A.. A.. Ah2 Ah2 A..
-E.. E.. E.. E.. E.. E.. E.. C.. Ct. C.. C.. C..
-E.. Em. E.. E.. E.. E.. En. C.. C.. C.. C.. Cs.
-E.. E.. E.. E.. E.. E.. Ee. C.. C.. Cd5 Cb6 Cb6
-E.. E.. E.. E.. En. Ee. Em. C.. C.. Cd5 C.. C..
-open City 6 6 S door
+Be. B.. B.. B.. B.. F.. F.. F.. F.. C.. C.. C..
+B.. B.. B.. B.. B.. Fc. F.. F.. F.. C.. C.. C..
+B.. B.. B.. Bj4 Bj4 Ft. F.. F.. F.. Cs. C.. C..
+B.. B.. B.. B.. Bj4 Fv. F.. F.. F.. Cs. C.. C..
+B.. B.. B.. Bj3 B.. F.. Fob Fc. Fka C.. C.. C..
+B.. Be. B.. Bj3 Bj3 F.. Fob F.. Fka C.. Cb5 Cb5
+Au1 Au1 Au1 A.. A.. A.. A.. A.. A.. A.. A.. A..
+A.. A.. Af2 Af2 Af2 A.. A.. A.. Ai. A.. A.. A..
+E.. E.. E.. E.. E.. E.. E.. D.. Dg7 Dg7 D.. Dy6
+E.. E.. E.. E.. E.. E.. E.. D.. Dc. Dg7 Dr. Dy6
+E.. E.. E.. E.. E.. Eh8 Eh8 D.. D.. D.. D.. D..
+Eh9 Eh9 En. E.. En. E.. E.. D.. D.. D.. D.. D..
+open City 6 8 S door
 open City 6 10 S door
-open City 9 8 N door
+open City 9 11 N door
 open City 1 11 N window
+open City 1 12 N window
 open City 3 12 E window
-open City 5 12 E window
-open City 9 12 E window
-open City 11 8 W window
-open City 11 12 E window
-open City 1 7 N window
-open City 3 6 W window
-open City 6 7 S window
-person A Anna f
-person B Bea f scarf
-person C Cora f scarf
-person D Dan m glasses
-person E Eva f hat
-person F Faye f hat
-person G Gus m scarf
-person H Hugo m glasses
-person I Ida f scarf
-person J Jack m
-person K Kira f hat,glasses
-silent V Vince m
-clue A dir E 1 0
-clue A is col 1
-clue B dist I 3
-clue B only on u
-clue C is front door
-clue D is areacorner
-clue E is beside m
-clue F is on g
-clue G is line row e
-clue H is beside d
-clue I is in F
-clue J offset H -2 *
-clue J is sees d
-clue J others scarf 1
-clue K is row 3
-clue K is not beside n
-extra A is in A|E
-extra B is line col x
-extra C is line col t
-extra D is in D
-extra D is row 1
-extra E is line row x
-extra F is line row c
-extra G is sees e
-extra G is in D|E
-extra H is line row n
-extra H is not sees b
-extra I is row 5
-extra K is not sees y
-solution A=1:8:1 B=1:7:7 C=1:9:8 D=1:1:5 E=1:6:3 F=1:4:11 G=1:11:4 H=1:12:9 I=1:5:6 J=1:10:10 K=1:3:2 V=1:2:12
+open City 9 12 N window
+open City 10 12 E window
+open City 12 12 E window
+open City 1 8 N window
+open City 2 6 W window
+open City 6 6 W window
+person A Anna f hat
+person B Ben m
+person C Cora f
+person D Dan m
+person E Eli m glasses
+person F Finn m glasses
+person G Gina f
+person H Hana f
+person I Ivan m
+person J Jack m hat
+person K Kira f hat
+silent V Victor m
+clue A is beside g
+clue B with E
+clue B only beside u
+clue B is col 1
+clue C is sees t
+clue C alonewith H I
+clue D dist E 12
+clue E is line col e
+clue F is beside c
+clue G is line row s
+clue G is col 4
+clue H offset C 3 1
+clue I notwith E
+clue J is line row j
+clue K dist B 4
+clue * count 0 on s
+extra A is line col g
+extra C is beside t
+extra D is in B|C
+extra D is col 11
+extra E is in A
+extra E is not sees f
+extra F is line col k
+extra H is line col h
+extra I is not sees v
+extra I is in C|F
+extra J only on b
+extra K is line col u
+extra K is in E|F
+solution A=1:11:10 B=1:8:1 C=1:2:6 D=1:4:11 E=1:7:2 F=1:9:9 G=1:3:4 H=1:5:7 I=1:1:8 J=1:6:12 K=1:10:3 V=1:12:5
 ''',
   '''
 case cat-huge-185
@@ -67435,97 +67471,94 @@ case cat-huge-186
 title The Forgotten Collar Bell in the Hold
 setting ship
 area A Deck
-area B Cabin
-area C Bow
-area D Bridge
-area E Galley
-area F Hold
+area B Hold
+area C Bridge
+area D Galley
+area E Bow
+area F Cabin
 kind h sit corner bench
-kind y sit deckchair
-kind a block anchor winch
-kind b sit bed
-kind c sit chair
-kind n sit long bench
 kind l sit barrel
-kind p sit rope coil
-kind x block ship wheel
-kind i block kitchen worktop
-kind g block long table
 kind f block ladder
-kind j sit cargo pallet
 kind k block crate
-climb i g k
+kind x block ship wheel
+kind n sit long bench
+kind t block table
+kind c sit chair
+kind e block corner counter
+kind p sit rope coil
+kind b sit bed
+kind r sit rug
+climb k t e
 grid Ship 12 12
-Dn6 Dc. D.. D.. D.. Dc. Bb3 Bb3 B.. B.. B.. B..
-Dn6 D.. D.. D.. D.. D.. B.. B.. B.. B.. B.. Bb2
-Dn6 D.. D.. Dx. D.. D.. Bc. B.. B.. B.. Bc. Bb2
-A.. A.. Ah1 Ah1 A.. A.. A.. A.. Ay. Aa. A.. A..
-A.. A.. A.. Ah1 A.. Aa. Ay. A.. A.. A.. A.. A..
-C.. C.. C.. C.. E.. Ei7 Ei7 F.. F.. F.. F.. F..
-C.. C.. C.. C.. E.. E.. E.. F.. F.. Fk. Fl. F..
-Cn5 Cn5 Cn5 Cl. E.. E.. E.. F.. F.. F.. Fl. F..
-C.. C.. C.. Cp. E.. E.. E.. F.. F.. F.. F.. Fja
-C.. C.. C.. C.. E.. E.. E.. F.. F.. F.. F.. Fja
-Cn4 Cn4 Cn4 Cl. Ec. Eg8 E.. F.. F.. F.. F.. F..
-C.. C.. C.. C.. E.. Eg8 E.. F.. Ff9 Ff9 Ff9 F..
-open Ship 3 5 S door
-open Ship 3 8 S door
-open Ship 6 5 N door
-open Ship 6 11 N door
-open Ship 1 11 N window
-open Ship 3 7 S window
-open Ship 3 12 E window
-open Ship 1 3 N window
-open Ship 2 1 W window
-open Ship 3 6 S window
-open Ship 6 5 W window
-open Ship 6 7 N window
-open Ship 11 5 W window
-open Ship 6 12 N window
-open Ship 6 12 E window
-open Ship 7 12 E window
-person A Adam m hat,scarf
-person B Bea f
-person C Cora f glasses,scarf
-person D Dan m hat
-person E Eli m scarf
-person F Faye f
-person G Gus m
-person H Hugo m
-person I Ida f glasses
-person J Jack m scarf
-person K Kira f hat
-silent V Vlad m
-clue A is not beside k
-clue A is sees k
-clue B is not beside c
-clue B is col 5
-clue C is beside p
-clue D offset C * 2
-clue E is row 5
-clue F is beside j
-clue G is line col k
-clue G is not border
-clue H dir I 1 0
-clue H is line col c
-clue I is sees j
-clue J is line row x
-clue J only beside n
-clue K alonewith E
-clue K is sees c
-clue * count 0 on n
-extra A is line row l
-extra B is not sees x
-extra C is line row j
-extra D is sees i
-extra E is not sees c
-extra E is not sees l
-extra F is not sees f
-extra G is in A|B
-extra H is not sees p
-extra I is sees f
-extra K is line row h
-solution A=1:7:8 B=1:6:5 C=1:10:4 D=1:12:6 E=1:5:1 F=1:8:12 G=1:2:10 H=1:11:11 I=1:9:9 J=1:3:2 K=1:4:7 V=1:1:3
+F.. F.. F.. Fc. D.. D.. D.. B.. Bl. B.. B.. B..
+F.. F.. Fc. Fb8 D.. D.. D.. Bk. B.. B.. B.. B..
+Fr. F.. F.. Fb8 D.. Dc. D.. B.. B.. B.. B.. B..
+Fr. F.. F.. F.. Dt. D.. De5 B.. B.. B.. B.. B..
+Fb7 F.. F.. F.. Dc. De5 De5 Bf3 Bf3 Bf3 B.. B..
+Fb7 F.. F.. F.. D.. D.. D.. Bk. B.. B.. B.. B..
+F.. F.. F.. F.. D.. D.. D.. B.. B.. Bl. B.. B..
+A.. A.. A.. A.. A.. A.. Ah2 Ah2 A.. Ah1 A.. A..
+A.. A.. A.. A.. A.. Al. Ah2 A.. A.. Ah1 Ah1 A..
+E.. E.. Eh6 Eh6 E.. E.. C.. C.. C.. C.. Ct. Cc.
+E.. E.. Eh6 Ep. E.. E.. C.. C.. C.. C.. C.. C..
+E.. E.. E.. Ep. E.. E.. Cx. Cn4 Cn4 Cn4 C.. C..
+open Ship 7 3 S door
+open Ship 7 5 S door
+open Ship 7 9 S door
+open Ship 10 8 N door
+open Ship 1 12 E window
+open Ship 2 12 E window
+open Ship 5 12 E window
+open Ship 10 10 N window
+open Ship 11 12 E window
+open Ship 12 10 S window
+open Ship 1 5 N window
+open Ship 1 6 N window
+open Ship 1 2 N window
+open Ship 1 4 N window
+open Ship 3 1 W window
+person A Anna f
+person B Bea f scarf
+person C Carl m hat,glasses
+person D Dana f
+person E Eli m glasses,scarf
+person F Finn m glasses,scarf
+person G Gina f glasses
+person H Hugo m glasses
+person I Ivan m hat
+person J Jack m
+person K Kira f
+silent V Victor m
+clue A is line col f
+clue B is line row r
+clue C is sees c
+clue C is sees r
+clue D is beside t
+clue E dist B 9
+clue E only beside b
+clue F is beside k
+clue F others hat 1
+clue F is not beside l
+clue G is sees l
+clue G is line col x
+clue H is col 5
+clue I is not on l
+clue J alonewith C E
+clue K only on k
+clue * group hat not border
+clue * count 1 on n
+extra A is in C|D
+extra A is line col l
+extra B is not sees c
+extra B is not sees k
+extra C is line col c
+extra D is on c
+extra E is line col b
+extra H is sees p
+extra I is beside f
+extra J is not sees h
+extra J is not sees b
+solution A=1:12:10 B=1:3:6 C=1:4:3 D=1:10:12 E=1:7:1 F=1:6:9 G=1:9:7 H=1:11:5 I=1:5:11 J=1:1:2 K=1:2:8 V=1:8:4
 ''',
   '''
 case cat-huge-187
@@ -68280,187 +68313,187 @@ solution A=1:10:8 B=1:11:3 C=1:12:9 D=1:1:7 E=1:2:6 F=1:7:11 G=1:6:2 H=1:9:12 I=
 ''',
   '''
 case cat-huge-195
-title The Precious Toy Bird in the Lawn
+title The Precious Toy Bird in the Rose Garden
 setting park
 area A Path
 area B Playground
-area C Pond
-area D Rose Garden
-area E Lawn
-area F Cafe
+area C Cafe
+area D Lawn
+area E Pond
+area F Rose Garden
 area G Stream
-closed C G
-kind a sit fence
+closed E G
 kind u block bush
 kind s sit slide
-kind w sit swing
+kind n sit bench
+kind o block long table
+kind c sit chair
+kind t block table
+kind h block hedge
+kind 1 sit park bench
 kind b sit boat
-kind d sit raft
 kind v block duck
 kind x sit rock
 kind y block rose bush
-kind h block hedge
-kind f block fountain
-kind m block flower bed
-kind n sit bench
-kind t block table
-kind c sit chair
+kind 3 block bamboo
 kind 0 sit plank bridge
-climb t
+climb o t
 grid Park 12 12
-Dy. D.. D.. D.. D.. D.. B.. Bs2 Bs2 B.. B.. B..
-Df. D.. Dh5 Dh5 D.. D.. Bw. B.. B.. B.. B.. B..
-G.. G.. G.. G.. G.. G.. G.. G.. G.. G0. G.. G0.
-A.. A.. Au. A.. A.. A.. Aa1 Aa1 Aa1 A.. A.. A..
-Cx. C.. C.. C.. F.. F.. E.. Eu. E.. E.. E.. E..
-C.. C.. C.. C.. F.. F.. E.. E.. E.. E.. E.. E..
-C.. Cd4 C.. Cv. F.. F.. E.. E.. E.. E.. E.. E..
-Cx. Cd4 C.. C.. F.. F.. E.. E.. Em6 Em6 E.. Eu.
-C.. Cv. C.. C.. Ft. Ft. E.. E.. En. Em6 E.. E..
-C.. C.. Cb3 Cb3 Fc. Fc. E.. E.. E.. En. E.. E..
-C.. C.. C.. C.. F.. F.. E.. E.. E.. E.. E.. E..
-C.. C.. C.. C.. F.. F.. Ea7 Ea7 Ea7 E.. E.. E..
-open Park 5 6 N door
-open Park 5 5 W window
-open Park 5 6 E window
-open Park 6 5 W window
-person A Anna f
+D.. Dh6 D14 D.. D.. D.. D.. D.. A.. G0. B.. Bn.
+D.. Dh6 D14 D.. D.. D.. D.. D.. Au. G.. B.. B..
+D.. D.. D14 D.. D.. D.. D.. D15 A.. G.. Bs1 Bs1
+D.. Dh3 D.. D.. D.. D.. D.. D15 A.. G.. B.. B..
+Dh3 Dh3 D.. D.. D.. D.. D.. D15 A.. G0. B.. B..
+D.. D.. D.. D.. D.. D.. D.. D.. A.. G.. B.. B..
+C.. C.. C.. C.. C.. Cc. Co2 Co2 A.. G.. F.. F..
+C.. C.. C.. Cc. Ct. C.. C.. C.. A.. G.. F.. Fy.
+E.. E.. E.. Ev. E.. E.. E.. E.. A.. G.. F.. F..
+E.. E.. E.. E.. E.. E.. E.. E.. Au. G.. F.. F..
+E.. E.. E.. E.. E.. Ex. E.. E.. A.. G.. F38 F38
+Eb7 Eb7 E.. E.. Ev. E.. Ex. E.. A.. G.. F.. F..
+open Park 8 8 E door
+open Park 7 4 N window
+open Park 7 8 N window
+open Park 8 1 S window
+person A Adam m
 person B Ben m
 person C Cora f hat,glasses,scarf
-person D Dana f scarf
-person E Eva f glasses
-person F Finn m scarf
-person G Gus m
-person H Hugo m hat,glasses
-person I Ivan m glasses
-person J Jade f
-person K Karl m hat,glasses
-silent V Vanda f
-clue A is not beside h
-clue A is row 1
-clue B is line col f
-clue C dir K -1 1
-clue D dir C 1 -1
-clue E dist C 5
-clue F is beside m x2
-clue G others m 0
-clue G is line col n
-clue H is in D|G
-clue I is not border
-clue J is sees x
-clue K dist I 7
-clue K is sees t
-extra A is not sees w
-extra B is in C|E
-extra C is not sees m
-extra C is not sees f
-extra D is not sees s
-extra D is not sees c
-extra E is not sees t
-extra E is line row u
-extra G is in B|C
-extra H is in A|G
-extra I is in E
-extra I is sees u
-extra J is not sees u
-extra K is line row v
-solution A=1:1:11 B=1:5:1 C=1:6:7 D=1:10:3 E=1:4:4 F=1:9:9 G=1:2:10 H=1:3:12 I=1:11:8 J=1:8:2 K=1:7:5 V=1:12:6
+person D Dana f hat
+person E Eli m glasses
+person F Faye f
+person G Gina f scarf
+person H Hana f hat,scarf
+person I Ivan m
+person J Jade f hat,glasses,scarf
+person K Kira f glasses,scarf
+silent V Vicky f
+clue A is not on 0
+clue B dir I 0 -1
+clue C is line col 1
+clue D is border
+clue E others f 3
+clue E is col 5
+clue F dist J 10
+clue G is beside c
+clue H dist K 5
+clue H offset I -3 -2
+clue H with D
+clue I is not beside t
+clue J is corner
+clue K is line col 3
+clue * count 0 on o
+extra A is not sees n
+extra A is line col y
+extra B is in A
+extra C is line row y
+extra D is in C|D
+extra D is in D|G
+extra E is not sees 1
+extra F is row 3
+extra F is in D|F
+extra G is line col c
+extra I is in F|G
+extra I is in C|G
+extra J is row 12
+extra K is line row h
+solution A=1:10:12 B=1:9:9 C=1:8:3 D=1:1:7 E=1:6:5 F=1:3:2 G=1:7:4 H=1:2:8 I=1:5:10 J=1:12:1 K=1:4:11 V=1:11:6
 ''',
   '''
 case cat-huge-196
 title The Old Collar Bell in the Bank
 setting city
 area A Street
-area B Bank
-area C Shop
-area D Square
-area E Cafe
+area B Square
+area C Cafe
+area D Shop
+area E Bank
 area F Park
 kind m block lamp
-kind l sit long bench
+kind a sit car
+kind h block hedge
+kind u sit bus
 kind i block bin
+kind n sit bench
+kind j sit corner bench
+kind k block counter
+kind c sit chair
+kind v block reading lamp
+kind s block shelf
+kind q block service counter
 kind y block bank teller counter
 kind r block floor lamp
-kind s block shelf
-kind d block clothes rack
+kind g block corner desk
 kind w block flower bed
-kind n sit bench
-kind o block long table
-kind c sit chair
-kind k block counter
-kind e sit tree
 kind p sit picnic blanket
-climb y s o k
+climb k s q y g
 grid City 12 12
-F.. F.. Fe. Fpb Fpb F.. F.. C.. C.. Cs. Cd4 Cd4
-Fpc F.. F.. F.. Fe. F.. F.. C.. C.. Cs. C.. C..
-Fpc F.. F.. F.. F.. F.. F.. C.. C.. C.. C.. C..
-A.. A.. A.. Ai. Ai. A.. A.. A.. Am. Am. A.. A..
-A.. A.. A.. A.. A.. Al1 Al1 Al1 A.. A.. A.. A..
-D.. D.. D.. Dw7 D.. E.. E.. E.. E.. B.. B.. B..
-Dn. D.. Dw7 Dw7 D.. E.. E.. E.. Ec. Bl3 Bl3 Bl3
-D.. D.. D.. D.. D.. E.. E.. Eo8 Eo8 B.. B.. By2
-D.. D.. D.. Dl6 D.. Eoa Eoa Ec. E.. B.. B.. By2
-D.. Di. Dw5 Dl6 D.. Ek9 Ek9 E.. E.. B.. B.. B..
-D.. Dw5 Dw5 Dl6 D.. E.. E.. E.. E.. B.. B.. B..
-D.. D.. D.. D.. Dn. E.. E.. E.. E.. B.. B.. Br.
-open City 3 12 S door
-open City 6 9 N door
-open City 6 11 N door
-open City 6 12 E window
-open City 8 12 E window
-open City 12 10 S window
-open City 1 8 W window
-open City 1 12 E window
-open City 3 11 S window
-open City 6 8 N window
-open City 9 6 W window
-open City 10 6 W window
-person A Anna f scarf
-person B Ben m scarf
-person C Cora f
-person D Dana f hat,scarf
-person E Eva f hat
+B.. Bn. B.. B.. B.. E.. E.. E.. E.. C.. C.. C..
+B.. B.. B.. B.. B.. E.. E.. E.. E.. C.. C.. C..
+Bi. B.. B.. B.. B.. E.. Eg9 E.. E.. C.. Cv. Cc.
+B.. B.. B.. Bj4 Bj4 Eg9 Eg9 Ec. E.. C.. C.. C..
+B.. B.. B.. B.. Bj4 Ey7 Ey7 E.. E.. Cv. C.. C..
+B.. Bu3 B.. Bi. B.. Er. E.. E.. Er. Cc. C.. Ck5
+B.. Bu3 B.. B.. B.. E.. E.. E.. E.. C.. C.. Ck5
+B.. Bu3 B.. B.. Bn. E.. Ey8 Ey8 E.. C.. C.. C..
+A.. A.. Am. A.. A.. A.. A.. A.. A.. A.. A.. A..
+A.. A.. A.. Am. A.. A.. Ah2 Ah2 A.. A.. Aa1 Aa1
+F.. F.. F.. Fwa Fwa F.. F.. D.. D.. D.. D.. D..
+F.. Fpb Fpb Fwa F.. F.. F.. D.. Dq6 Dq6 D.. Ds.
+open City 8 9 S door
+open City 8 11 S door
+open City 11 9 N door
+open City 1 10 N window
+open City 3 12 E window
+open City 8 12 S window
+open City 11 10 N window
+open City 11 12 N window
+open City 12 8 W window
+open City 1 6 N window
+open City 1 8 N window
+open City 2 6 W window
+person A Anna f glasses
+person B Bea f hat,scarf
+person C Cora f hat
+person D Dan m
+person E Eli m hat,scarf
 person F Finn m
-person G Gus m scarf
-person H Hana f hat,glasses
-person I Ivan m glasses
-person J Jade f hat,glasses
-person K Kira f glasses
-silent V Victor m
-clue A dir J 1 0
-clue A is line col i
-clue B is line row n
-clue C is row 9
-clue D offset J 3 *
-clue D only beside r
-clue D alonewith I K
-clue E offset F * -3
-clue E is line col l
-clue F is sees i
-clue G is col 5
-clue H is not sees s
-clue H is not areacorner
-clue I is line col d
-clue J dir I 1 -1
-clue J is beside c
-clue K is not sees n
-clue * count 0 on p
-clue * count 0 on e
-extra A is in D
-extra B is in E
-extra B is not sees l
-extra C is not sees y
-extra C is in B|D
-extra E is row 2
-extra F is line col k
-extra G is sees l
-extra H is not sees e
-extra I is row 6
-extra J is col 8
-extra K is not sees c
-extra K is line row l
-solution A=1:12:2 B=1:7:6 C=1:9:3 D=1:11:12 E=1:2:4 F=1:4:7 G=1:5:5 H=1:3:9 I=1:6:11 J=1:8:8 K=1:10:10 V=1:1:1
+person G Gus m
+person H Hugo m
+person I Ivan m glasses,scarf
+person J Jack m glasses
+person K Kira f hat,glasses
+silent V Vera f
+clue A is not sees h
+clue B is beside u
+clue C is border
+clue D is line row k
+clue D is not sees i
+clue E is sees a
+clue E alonewith A H
+clue F dir G 1 -1
+clue G others m 2
+clue G only beside j
+clue H dist F 8
+clue I is row 10
+clue J alone
+clue J is sees r
+clue K is line col u
+clue K is row 5
+clue * count 1 on k
+extra A is in C|D
+extra A is not sees w
+extra B is row 8
+extra C is not sees u
+extra C is not sees k
+extra D is not sees j
+extra E is in C|F
+extra F is in B|F
+extra G is line col w
+extra H is line col v
+extra H is line col q
+extra I is line col r
+extra J is in D
+solution A=1:1:11 B=1:8:1 C=1:12:7 D=1:7:3 E=1:6:12 F=1:4:4 G=1:3:5 H=1:2:10 I=1:10:6 J=1:11:9 K=1:5:2 V=1:9:8
 ''',
   '''
 case cat-huge-197
@@ -68563,96 +68596,103 @@ solution A=1:3:1 B=1:11:2 C=1:2:6 D=1:12:11 E=1:8:8 F=1:10:3 G=1:5:9 H=1:9:5 I=1
 ''',
   '''
 case cat-huge-198
-title The Special Cat Treat Bag in the Cabin
+title The Special Cat Treat Bag in the Deck
 setting ship
 area A Deck
-area B Cabin
-area C Bow
-area D Hold
+area B Hold
+area C Bridge
+area D Bow
 area E Galley
-area F Bridge
-kind y sit deckchair
-kind p sit rope coil
+area F Cabin
+kind q sit lifeboat
 kind k block crate
-kind b sit bed
-kind t block table
-kind c sit chair
-kind n sit long bench
+kind y sit deckchair
+kind l sit barrel
 kind f block ladder
 kind j sit cargo pallet
-kind i block kitchen worktop
 kind x block ship wheel
-climb k t i
+kind s block corner desk
+kind c sit chair
+kind t block table
+kind h sit corner bench
+kind p sit rope coil
+kind i block kitchen worktop
+kind b sit bed
+climb k s t i
 grid Ship 12 12
-C.. C.. C.. C.. F.. F.. F.. D.. D.. Dj5 D.. D..
-Cy. Cn3 Cn3 Cn3 Fx. F.. F.. D.. D.. Dj5 D.. D..
-Cp. C.. C.. C.. F.. F.. F.. D.. D.. D.. D.. D..
-C.. Cn2 Cn2 Cn2 F.. Fn8 F.. Df4 D.. Dk. D.. Dk.
-C.. C.. C.. C.. F.. Fn8 Ft. Df4 D.. D.. D.. D..
-C.. C.. C.. C.. F.. Fn8 Fc. Df4 D.. D.. D.. D..
-C.. C.. C.. C.. F.. F.. Fx. D.. D.. D.. D.. D..
-A.. A.. A.. A.. A.. A.. A.. A.. Ap. A.. Ak. Ap.
-A.. A.. A.. Ay. A.. Ak. A.. A.. A.. A.. A.. Ay.
-E.. Ei6 Ei6 Ec. E.. E.. B.. B.. B.. B.. B.. B..
-Ei7 E.. E.. E.. E.. Ec. B.. B.. Bt. Bc. B.. Bb1
-Ei7 E.. E.. E.. E.. E.. B.. B.. B.. B.. B.. Bb1
-open Ship 7 5 S door
-open Ship 7 10 S door
-open Ship 10 1 N door
-open Ship 10 10 N door
-open Ship 10 9 N window
-open Ship 11 12 E window
+C.. C.. Cc. C.. C.. C.. E.. E.. Ei6 Ei6 E.. E..
+Cs4 Cs4 Ct. C.. C.. C.. E.. E.. E.. E.. E.. E..
+C.. Cs4 C.. C.. C.. C.. Ei7 Ec. E.. E.. E.. E..
+Cx. Cc. C.. C.. C.. C.. Ei7 Ec. E.. E.. E.. E..
+A.. A.. A.. Ak. A.. A.. A.. Ak. A.. A.. Aq1 Aq1
+A.. A.. Ay. A.. Ay. A.. A.. A.. A.. A.. A.. A..
+Dp. D.. Dy. D.. B.. B.. B.. B.. B.. F.. F.. F..
+D.. D.. D.. D.. Bl. B.. B.. B.. B.. F.. Ft. F..
+Dl. D.. Dp. D.. B.. Bf2 B.. B.. B.. F.. Fc. F..
+D.. D.. Dh5 Dh5 B.. Bf2 B.. B.. B.. F.. F.. F..
+D.. D.. D.. Dh5 B.. Bf2 B.. B.. Bj3 F.. F.. Fb8
+D.. D.. D.. D.. B.. Bl. B.. B.. Bj3 Fc. F.. Fb8
+open Ship 4 6 S door
+open Ship 4 9 S door
+open Ship 7 9 N door
+open Ship 7 12 N door
+open Ship 7 6 N window
+open Ship 8 5 W window
 open Ship 12 8 S window
-open Ship 1 8 N window
-open Ship 3 12 E window
-open Ship 7 11 S window
-open Ship 10 2 N window
-open Ship 10 6 N window
-open Ship 12 5 S window
-open Ship 1 5 N window
-open Ship 2 5 W window
-open Ship 5 5 W window
-person A Adam m hat
-person B Ben m
-person C Cora f hat,scarf
-person D Dan m
-person E Eli m scarf
-person F Faye f hat
-person G Gus m glasses,scarf
-person H Hana f
-person I Ivan m hat,scarf
-person J Jade f hat,glasses
-person K Kira f hat,scarf
-silent V Vera f
-clue A is in A|C
-clue A is line col p
-clue B only beside f
-clue C is beside i
-clue D only on b
-clue D is not areacorner
-clue E is on j
-clue F is in C|D
-clue G dist B 7
-clue G is row 9
-clue G is not beside k
-clue H offset F * 2
-clue H is border
-clue I is in A|D
-clue J dist I 10
-clue J is col 3
-clue J is beside n
-clue K is beside t
-clue * count 0 on c
-extra A is not sees t
-extra B is col 8
-extra C is col 2
-extra F is line col c
-extra F is in C|E
-extra H is not sees k
-extra I is not sees f
-extra I is line col k
-extra K is in E|F
-solution A=1:8:1 B=1:3:8 C=1:12:2 D=1:11:12 E=1:2:10 F=1:6:4 G=1:9:9 H=1:1:6 I=1:7:11 J=1:5:3 K=1:4:7 V=1:10:5
+open Ship 1 1 N window
+open Ship 1 2 N window
+open Ship 4 1 S window
+open Ship 1 7 N window
+open Ship 1 12 E window
+open Ship 4 12 S window
+open Ship 7 12 E window
+open Ship 8 12 E window
+open Ship 12 10 S window
+person A Adam m glasses,scarf
+person B Ben m hat
+person C Cora f scarf
+person D Dana f
+person E Eva f hat
+person F Finn m hat,glasses
+person G Gina f
+person H Hugo m
+person I Ida f glasses
+person J Jack m
+person K Karl m
+silent V Viola f
+clue A is sees q
+clue B is line col q
+clue C is line col b
+clue C is line row i
+clue D only beside y
+clue D is beside p
+clue E is on l
+clue F is row 4
+clue F is beside c
+clue G is front door
+clue H offset K -1 *
+clue H is beside f
+clue I is in B
+clue J is line row s
+clue K is border
+clue * count 1 on h
+extra A is row 5
+extra A is not sees j
+extra B is not sees y
+extra B is not sees t
+extra C is front window
+extra E is in B|E
+extra F is line row c
+extra G is not sees k
+extra G is sees i
+extra H is line row f
+extra I is not border
+extra I is line row l
+extra J is line col l
+extra J is sees s
+extra K is not sees s
+extra K is in B|C
+solution A=1:5:10 B=1:2:11 C=1:1:12 D=1:7:2 E=1:8:5 F=1:4:3 G=1:6:9 H=1:11:7 I=1:9:8 J=1:3:1 K=1:12:6 V=1:10:4
 ''',
   '''
 case cat-huge-199

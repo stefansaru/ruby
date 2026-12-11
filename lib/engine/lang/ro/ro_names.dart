@@ -163,6 +163,14 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': RoNoun('p', 'lampadare', 'lampadarele'),
   'plank bridge': RoNoun('p', 'punți', 'punțile'),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts. Not "de parc": it reads as the stream's "pârâu" (GEN-069).
+  'park bench': RoNoun('p', 'bănci cu șipci', 'băncile cu șipci'),
+  'waterfall': RoNoun('p', 'cascade', 'cascadele'),
+  'bamboo': RoNoun('p', 'tufe de bambus', 'tufele de bambus'),
+  'long desk': RoNoun('p', 'birouri lungi', 'birourile lungi'),
+  'fallen pillar': RoNoun('p', 'coloane căzute', 'coloanele căzute'),
+  'lifeboat': RoNoun('p', 'bărci de salvare', 'bărcile de salvare'),
   'reading lamp': RoNoun('p', 'veioze', 'veiozele'),
   'candle': RoNoun('p', 'lumânări', 'lumânările'),
   'long bench': RoNoun('p', 'bănci lungi', 'băncile lungi'),
@@ -274,6 +282,13 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'footbridge': RoNoun('n', 'podeț', 'podețul'),
   // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
   'plank bridge': RoNoun('f', 'punte', 'puntea'),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts. Not "de parc": it reads as the stream's "pârâu" (GEN-069).
+  'park bench': RoNoun('f', 'bancă cu șipci', 'banca cu șipci'),
+  'waterfall': RoNoun('f', 'cascadă', 'cascada'),
+  'bamboo': RoNoun('f', 'tufă de bambus', 'tufa de bambus'),
+  'long desk': RoNoun('n', 'birou lung', 'biroul lung'),
+  'fallen pillar': RoNoun('f', 'coloană căzută', 'coloana căzută'),
   'fallen tree': RoNoun('m', 'copac căzut', 'copacul căzut'),
   // One clump of reeds is one object: a singular noun.
   'reeds': RoNoun('n', 'stufăriș', 'stufărișul'),

@@ -708,12 +708,10 @@ in docs/History.md). Every item named here says what is left.
 
 **Now:**
 
-- **Place the drawn but unused objects (owner, 2026-12-11, by multiple choice):** the
-  park bench in the Park; the waterfall in the Forest and the Park; the bamboo in the Park
-  and the Forest; the tram on the City's streets; the fallen pillar in the Museum; the long
-  desk in the offices; the lifeboat back on the Ship's Deck. The coal heap: "Not sure".
-  (Drawings: docs/Art.md 12.64; the removal of the unused art is done.) Waits on the
-  ruling of the period below: a tram and a lifeboat must fit it.
+- **The tram and the coal heap, still placed nowhere** (what is left of "Place the drawn but
+  unused objects", owner, 2026-12-11, by multiple choice; the rest is done, DONE.md section
+  18): the tram on the City's streets waits on the period below (an old-fashioned tram
+  drawing, its lying drawing never cut, docs/Art.md 12.64); the coal heap: "Not sure".
 - **Modern objects, a period for the game (owner, 2026-12-11, in words):** "Let's think of
   modernizing the interiors. Let's use contemporary objects, not old cars, old trains etc..
   It looks weird. Let's refactor the whole game to look contemporary. ... the wooden crates
@@ -726,8 +724,6 @@ in docs/History.md). Every item named here says what is left.
   and candles; a Museum may show old things as exhibits) and **"Audit first, then ask"**
   (every kind and room against the period with a proposed modern replacement, on a page
   for the owner to approve before any drawing).
-- **One ship's wheel per room (owner, 2026-12-11, input/4):** "there shouldnt be 2 timone in
-  the same room on the boat. The boats could have 'timone' though."
 - **The lighting on every level (owner, 2026-12-11):** "I think that some existing levels
   were not updated with the new lighting effects. Please refactor all levels." Most
   likely the 360 frozen book cases (GEN-085), whose text predates the windows and the

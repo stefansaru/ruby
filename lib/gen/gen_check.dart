@@ -579,7 +579,13 @@ String? misshapenObject(CaseDef c) {
     if (group.any((int x) => c.cells[x].area != first.area)) {
       return 'the $where lies across two areas';
     }
-    if (spec.once && !seen.add((first.area, first.kind))) {
+    // The frozen book cases (GEN-085, ids `book-...`) keep the objects they
+    // were printed with until the owner asks for a freeze again: two ship's
+    // wheels on one Bridge stand in some, from before the wheel became a
+    // landmark (2026-12-11, [landmarksAfterBooks]).
+    final frozen =
+        c.id.startsWith('book-') && landmarksAfterBooks.contains(kind.name);
+    if (spec.once && !frozen && !seen.add((first.area, first.kind))) {
       return 'the ${c.areas[first.area].name} has two of the ${kind.name}';
     }
   }

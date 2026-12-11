@@ -92,6 +92,9 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'bed / flower bed',
     'bench / corner bench',
     'bench / long bench',
+    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
+    // more bench, as the long bench.
+    'bench / park bench',
     'big rock / rock',
     'cat tree / tree',
     'corner counter / counter',
@@ -119,6 +122,9 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'bed / flower bed',
     'bench / corner bench',
     'bench / long bench',
+    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
+    // more bench, as the long bench.
+    'bench / park bench',
     'big rock / rock',
     'cat tree / tree',
     'chair / sunbed',
@@ -155,6 +161,9 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'basket / cat bed',
     'bench / corner bench',
     'bench / long bench',
+    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
+    // more bench, as the long bench.
+    'bench / park bench',
     'big rock / rock',
     'cat tree / tree',
     'corner counter / counter',
@@ -181,6 +190,9 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'bar counter / counter',
     'bench / corner bench',
     'bench / long bench',
+    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
+    // more bench, as the long bench.
+    'bench / park bench',
     'corner counter / counter',
     'corner desk / desk',
     'crate / feed bin',
@@ -208,6 +220,9 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'beach grass / dune',
     'bench / corner bench',
     'bench / long bench',
+    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
+    // more bench, as the long bench.
+    'bench / park bench',
     // "barranco de neve" and "torre para gatos" since 2026-12-06 (ChatGPT +
     // Gemini (second opinion)): no longer alike "banco" and "árvore".
     'bench / window seat',
@@ -233,6 +248,9 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'beach grass / dune',
     'bench / corner bench',
     'bench / long bench',
+    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
+    // more bench, as the long bench.
+    'bench / park bench',
     // As Brazil's (2026-12-06, ChatGPT + Gemini (second opinion)).
     'bench / window seat',
     'bin / crate',
@@ -255,6 +273,9 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'basket / bin',
     'bench / corner bench',
     'bench / long bench',
+    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
+    // more bench, as the long bench.
+    'bench / park bench',
     'big rock / rock',
     'bookshelf / shelf',
     'cat tree / tree',
@@ -282,6 +303,9 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'bed / cat bed',
     'bench / corner bench',
     'bench / long bench',
+    // The park bench, placed on 2026-12-11 (owner, by multiple choice): one
+    // more bench, as the long bench.
+    'bench / park bench',
     'bench / window seat',
     'big rock / rock',
     // 'cardboard box / crate' left on 2026-12-08: the crate is "cajón de

@@ -221,6 +221,9 @@ const Set<String> climbKinds = <String>{
   'washstand', //
   'larder shelves', 'sweet jar shelf', 'toy shelf', //
   'safe', 'flower stall', //
+  // The long desk, placed on 2026-12-11 (owner, by multiple choice: "the
+  // long desk in the offices"): a desk top, as the corner desk.
+  'long desk', //
 };
 
 /// Objects with a back that the grid turns to the nearer wall of their
@@ -569,6 +572,8 @@ const Map<String, List<String>> furnitureGroups = <String, List<String>>{
   'long table': <String>['chair', 'stool'],
   'desk': <String>['chair'],
   'corner desk': <String>['chair'],
+  // The long desk, placed on 2026-12-11: the same furniture as the desk.
+  'long desk': <String>['chair'],
   'sofa': <String>['rug', 'armchair'],
   'long sofa': <String>['rug', 'armchair'],
   'corner sofa': <String>['rug', 'armchair'],
@@ -654,7 +659,20 @@ const Set<String> landmarks = <String>{
   // slope one lift; the toboggan is a vehicle and the ice sculpture the
   // rink's one carving (in play since 2026-12-03, GEN-064).
   'clock', 'ski lift', 'toboggan', 'ice sculpture', //
+  // The ship's wheel (owner, 2026-12-11, input/4, on the Ship's Bridge with
+  // two: "there shouldnt be 2 timone in the same room on the boat. The boats
+  // could have 'timone' though"). The waterfall, placed the same day, is
+  // what the plan of the waiting objects made it (docs/Art.md 12.11): one
+  // to a pond or a lake.
+  'ship wheel', 'waterfall', //
 };
+
+/// The landmarks named after the books' cases were frozen (GEN-085): the
+/// frozen book cases keep what they were printed with, two ship's wheels on
+/// one Bridge in some, until the owner's next freeze (TODO, "Re-freeze them
+/// now"), when this set empties. The generator lays one of each in a room
+/// in every case it makes (GEN-045).
+const Set<String> landmarksAfterBooks = <String>{'ship wheel', 'waterfall'};
 
 /// The train's own objects (owner, 2026-12-03, problems 52 and 60: "no
 /// sofa, double bed, rugs or long wooden bench in the train"), drawn the
@@ -935,9 +953,12 @@ const List<SettingDef> settings = <SettingDef>[
     'Forest',
     <String>['East Woods', 'West Woods'],
     <AreaSpec>[
-      AreaSpec('Clearing', 'lkufgpn', indoor: false),
+      // The bamboo in the Clearing and the waterfall in the Lake (owner,
+      // 2026-12-11, by multiple choice: "the waterfall in the Forest and the
+      // Park; the bamboo in the Park and the Forest").
+      AreaSpec('Clearing', 'lkufgpn1', indoor: false),
       AreaSpec('Pines', 'lkgnfe', must: 'e', indoor: false),
-      AreaSpec('Lake', 'bkaijsq', indoor: false),
+      AreaSpec('Lake', 'bkaijsq0', indoor: false),
       // A candle in the Cabin and the Cave (TODO 328, night of 2026-12-10):
       // their light when they have no window (GEN-088).
       AreaSpec('Cabin', 'ctrdomwh'),
@@ -979,6 +1000,12 @@ const List<SettingDef> settings = <SettingDef>[
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`).
       KindSpec('h', 'candle', sit: false),
+      // Drawn and placed nowhere until 2026-12-11 (owner, by multiple
+      // choice; docs/Art.md 12.64): digits, the letters being all in use.
+      // The waterfall a rock cliff with its pool, one square; the bamboo a
+      // clump of canes, two. Both block.
+      KindSpec('0', 'waterfall', sit: false),
+      KindSpec('1', 'bamboo', sit: false, shape: Shape.two),
     ],
     <String>[
       'Acorn',
@@ -1032,7 +1059,9 @@ const List<SettingDef> settings = <SettingDef>[
       AreaSpec('Square', 'nmeihlwju', indoor: false),
       // The reception desk left the Bank for the teller counter (owner,
       // 2026-12-05, "Remove the desk").
-      AreaSpec('Bank', 'tclgyzr', must: 'y'),
+      // The long desk in the Bank, the City's office (owner, 2026-12-11, by
+      // multiple choice: "the long desk in the offices").
+      AreaSpec('Bank', 'tclgyzr0', must: 'y'),
       AreaSpec('Park', 'neimhlwpf', must: 'ehw', indoor: false),
     ],
     <KindSpec>[
@@ -1071,6 +1100,9 @@ const List<SettingDef> settings = <SettingDef>[
       // the street lamp outdoors.
       KindSpec('r', 'floor lamp', sit: false),
       KindSpec('v', 'reading lamp', sit: false),
+      // Drawn and placed nowhere until 2026-12-11 (owner, by multiple
+      // choice; docs/Art.md 12.64): a digit, the letters being all in use.
+      KindSpec('0', 'long desk', sit: false, shape: Shape.two),
     ],
     <String>[
       'Taxi',
@@ -1350,11 +1382,13 @@ const List<SettingDef> settings = <SettingDef>[
       // think we shouldn't show boats ... like rope"; "Yes, no boat on any
       // deck"): the lifeboat left the Deck and the Bow and the ship; the
       // rope and the anchor (drawn on objects_deck, docs/Art.md 12.42, 12.43)
-      // stand there instead.
+      // stand there instead. The lifeboat is back on the Deck since
+      // 2026-12-11 (owner, by multiple choice: "the lifeboat back on the
+      // Ship's Deck"); the Bow stays without it.
       // No indoor dining chair on the open deck (room audit, owner
       // 2026-12-05); a deckchair since its drawing came the same day
       // (input/new26), and the ship's wheel as the Bridge's must.
-      AreaSpec('Deck', 'lknhpay', indoor: false, grid: 0),
+      AreaSpec('Deck', 'lknhpayq', indoor: false, grid: 0),
       AreaSpec('Bridge', 'ctsnhx', must: 'x', grid: 0),
       // A reading lamp in the Cabin (TODO 328, night of 2026-12-10): its light
       // when it has no window (GEN-088).
@@ -1395,6 +1429,9 @@ const List<SettingDef> settings = <SettingDef>[
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`).
       KindSpec('o', 'reading lamp', sit: false),
+      // Back on the Deck since 2026-12-11 (owner, by multiple choice), on a
+      // free letter; it left the ship on 2026-12-04 (problem 79).
+      KindSpec('q', 'lifeboat', sit: true, shape: Shape.two),
     ],
     <String>[
       'Anchor',
@@ -1499,7 +1536,10 @@ const List<SettingDef> settings = <SettingDef>[
       // A floor lamp in the Lobby and the Attic, a reading lamp in the Suite,
       // a candle on the Bar's tables (TODO 328, night of 2026-12-10): their
       // light when they have no window (GEN-088).
-      AreaSpec('Lobby', 'opcflja3d', grid: 0),
+      // The long desk in the Lobby, the hotel's office beside its reception
+      // (owner, 2026-12-11, by multiple choice: "the long desk in the
+      // offices").
+      AreaSpec('Lobby', 'opcflja3d6', grid: 0),
       AreaSpec('Suite', 'bcpwqak', must: 'b', grid: 1),
       AreaSpec('Attic', 'bctwoad', must: 'b', grid: 1),
       // The bar counter in place of the bakery counter and the kitchen L
@@ -1547,6 +1587,9 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('d', 'floor lamp', sit: false),
       KindSpec('k', 'reading lamp', sit: false),
       KindSpec('5', 'candle', sit: false),
+      // Drawn and placed nowhere until 2026-12-11 (owner, by multiple
+      // choice; docs/Art.md 12.64).
+      KindSpec('6', 'long desk', sit: false, shape: Shape.two),
     ],
     <String>[
       'Room Key',
@@ -1575,11 +1618,14 @@ const List<SettingDef> settings = <SettingDef>[
     'Park',
     <String>['North Park', 'South Park'],
     <AreaSpec>[
-      AreaSpec('Lawn', 'enuhlpma', indoor: false),
+      // The park bench on the Lawn and the Path, the waterfall in the Pond,
+      // the bamboo on the Lawn and in the Rose Garden (owner, 2026-12-11, by
+      // multiple choice).
+      AreaSpec('Lawn', 'enuhlpma13', indoor: false),
       AreaSpec('Playground', 'wnsglah', must: 'wsg', indoor: false),
-      AreaSpec('Pond', 'bdiqvx', indoor: false),
-      AreaSpec('Path', 'nuhlam', indoor: false),
-      AreaSpec('Rose Garden', 'fnhmljy', must: 'y', indoor: false),
+      AreaSpec('Pond', 'bdiqvx2', indoor: false),
+      AreaSpec('Path', 'nuhlam1', indoor: false),
+      AreaSpec('Rose Garden', 'fnhmljy3', must: 'y', indoor: false),
       // A reading lamp in the Cafe (TODO 328, night of 2026-12-10): its light
       // when it has no window (GEN-088).
       AreaSpec('Cafe', 'tckzojr', must: 'tokz'),
@@ -1622,6 +1668,13 @@ const List<SettingDef> settings = <SettingDef>[
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`).
       KindSpec('r', 'reading lamp', sit: false),
+      // Drawn and placed nowhere until 2026-12-11 (owner, by multiple
+      // choice; docs/Art.md 12.64): digits, the letters being all in use.
+      // The park bench of green slats, three squares, one sits on it; the
+      // waterfall one square and the bamboo two, both block.
+      KindSpec('1', 'park bench', sit: true, shape: Shape.three),
+      KindSpec('2', 'waterfall', sit: false),
+      KindSpec('3', 'bamboo', sit: false, shape: Shape.two),
     ],
     <String>[
       'Picnic',
@@ -1663,8 +1716,10 @@ const List<SettingDef> settings = <SettingDef>[
       // (TODO 328, night of 2026-12-10): their light when they have no
       // window (GEN-088). The Gallery and the Dino Room show their exhibits
       // and get no lamp.
-      AreaSpec('Hall', 'upleadm'),
-      AreaSpec('Gallery', 'vuldea', must: 'uvd'),
+      // The fallen pillar in the Hall and the Gallery (owner, 2026-12-11, by
+      // multiple choice: "the fallen pillar in the Museum").
+      AreaSpec('Hall', 'upleadmr'),
+      AreaSpec('Gallery', 'vuldear', must: 'uvd'),
       AreaSpec('Dino Room', 'odlep', must: 'o'),
       AreaSpec('Gift Shop', 'vbdlpjxm', must: 'd', grid: 0),
       AreaSpec('Cafe', 'ctpkygeq', must: 'tgky', grid: 0),
@@ -1700,6 +1755,10 @@ const List<SettingDef> settings = <SettingDef>[
       // 2026-12-10): light kinds (`lightKinds`).
       KindSpec('m', 'floor lamp', sit: false),
       KindSpec('q', 'reading lamp', sit: false),
+      // Drawn and placed nowhere until 2026-12-11 (owner, by multiple
+      // choice; docs/Art.md 12.64): a stone column lying, three squares,
+      // drawn to be sat on like the fallen tree (docs/Art.md 12.11).
+      KindSpec('r', 'fallen pillar', sit: true, shape: Shape.three),
     ],
     <String>[
       'Painting',

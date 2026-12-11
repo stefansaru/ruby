@@ -155,6 +155,14 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': EsNoun.fp('lámparas de pie'),
   'plank bridge': EsNoun.fp('pasarelas'),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts. Not "del parque": the Playground is a "Parque infantil".
+  'park bench': EsNoun.mp('bancos de listones'),
+  'waterfall': EsNoun.fp('cascadas'),
+  'bamboo': EsNoun.mp('bambúes'),
+  'long desk': EsNoun.mp('escritorios largos'),
+  'fallen pillar': EsNoun.fp('columnas caídas'),
+  'lifeboat': EsNoun.mp('botes salvavidas'),
   'reading lamp': EsNoun.fp('lámparas de lectura'),
   'candle': EsNoun.fp('velas'),
   'long bench': EsNoun.mp('bancos largos'),
@@ -359,6 +367,13 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'footbridge': EsNoun.m('puente'),
   // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
   'plank bridge': EsNoun.f('pasarela'),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts. Not "del parque": the Playground is a "Parque infantil".
+  'park bench': EsNoun.m('banco de listones'),
+  'waterfall': EsNoun.f('cascada'),
+  'bamboo': EsNoun.m('bambú'),
+  'long desk': EsNoun.m('escritorio largo'),
+  'fallen pillar': EsNoun.f('columna caída'),
   'fountain': EsNoun.f('fuente'),
   'hammock': EsNoun.f('hamaca'),
   'hay bale': EsNoun.f('paca de heno'),

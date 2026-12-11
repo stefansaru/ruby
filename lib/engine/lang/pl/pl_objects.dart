@@ -270,6 +270,42 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     'lampach stojących',
   ),
   'plank bridge': Thing(G.pn, 'mostki', 'mostków', 'mostki', 'na', 'mostkach'),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts.
+  'park bench': Thing(
+    G.pn,
+    'ławki parkowe',
+    'ławek parkowych',
+    'ławki parkowe',
+    null,
+    'ławkach parkowych',
+  ),
+  'waterfall': Thing(
+    G.pn,
+    'wodospady',
+    'wodospadów',
+    'wodospady',
+    null,
+    'wodospadach',
+  ),
+  'bamboo': Thing(G.pn, 'bambusy', 'bambusów', 'bambusy', null, 'bambusach'),
+  'long desk': Thing(
+    G.pn,
+    'długie biurka',
+    'długich biurek',
+    'długie biurka',
+    null,
+    'długich biurkach',
+  ),
+  'fallen pillar': Thing(
+    G.pn,
+    'przewrócone kolumny',
+    'przewróconych kolumn',
+    'przewrócone kolumny',
+    null,
+    'przewróconych kolumnach',
+  ),
+  'lifeboat': Thing(G.pn, 'szalupy', 'szalup', 'szalupy', null, 'szalupach'),
   'reading lamp': Thing(
     G.pn,
     'lampki nocne',
@@ -669,6 +705,27 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'footbridge': Thing(G.f, 'kładka', 'kładki', 'kładkę', 'na', 'kładce'),
   // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
   'plank bridge': Thing(G.m, 'mostek', 'mostku', 'mostek', 'na', 'mostku'),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts.
+  'park bench': Thing(
+    G.f,
+    'ławka parkowa',
+    'ławki parkowej',
+    'ławkę parkową',
+    'na',
+    'ławce parkowej',
+  ),
+  'waterfall': Thing(G.m, 'wodospad', 'wodospadu', 'wodospad'),
+  'bamboo': Thing(G.m, 'bambus', 'bambusa', 'bambus'),
+  'long desk': Thing(G.n, 'długie biurko', 'długiego biurka', 'długie biurko'),
+  'fallen pillar': Thing(
+    G.f,
+    'przewrócona kolumna',
+    'przewróconej kolumny',
+    'przewróconą kolumnę',
+    'na',
+    'przewróconej kolumnie',
+  ),
   'fallen tree': Thing(
     G.n,
     'powalone drzewo',

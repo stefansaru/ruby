@@ -290,6 +290,14 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': FrNoun('lampes sur pied', _fp),
   'plank bridge': FrNoun('petits ponts', _mp),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts.
+  'park bench': FrNoun('bancs publics', _mp),
+  'waterfall': FrNoun('cascades', _fp),
+  'bamboo': FrNoun('bambous', _mp),
+  'long desk': FrNoun('longs bureaux', _mp),
+  'fallen pillar': FrNoun('colonnes tombées', _fp),
+  'lifeboat': FrNoun('canots', _mp),
   'reading lamp': FrNoun('lampes de lecture', _fp),
   'candle': FrNoun('bougies', _fp),
   'long bench': FrNoun('longs bancs', _mp),
@@ -408,6 +416,13 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'footbridge': FrNoun('passerelle', _f),
   // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
   'plank bridge': FrNoun('petit pont', _m),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts.
+  'park bench': FrNoun('banc public', _m),
+  'waterfall': FrNoun('cascade', _f),
+  'bamboo': FrNoun('bambou', _m),
+  'long desk': FrNoun('long bureau', _m),
+  'fallen pillar': FrNoun('colonne tombée', _f),
   'fallen tree': FrNoun('arbre couché', _m),
   // One clump of reeds is one object; French says it in the plural too.
   'reeds': FrNoun('roseaux', _mp),
