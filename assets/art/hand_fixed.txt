@@ -30,3 +30,28 @@ wide/fallen_pillar_h1.png
 wide/fallen_pillar_h2.png
 wide/fallen_pillar_v1.png
 wide/fallen_pillar_v2.png
+# The audit of every drawing (2026-12-11, evening; docs/Art.md 12.68): hand fixes,
+# output/scratch/more29/tools/fixes.py.
+christmas/lost_star.png
+objects/campfire.png
+objects/mat.png
+objects/mat_2.png
+objects/pine_tree_2.png
+objects/round_rug.png
+objects/round_rug_2.png
+objects/tent.png
+objects/vase_2.png
+vintage/wide/mail_sacks_v2.png
+wide/air_mattress.png
+wide/air_mattress_h1.png
+wide/air_mattress_h2.png
+wide/air_mattress_v1.png
+wide/air_mattress_v2.png
+wide/clothes_rack_v1.png
+wide/fallen_tree.png
+wide/fallen_tree_h1.png
+wide/fence.png
+wide/fence_h1.png
+wide/fence_h2.png
+wide/hedge_v1.png
+wide/hedge_v2.png

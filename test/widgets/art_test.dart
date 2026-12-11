@@ -195,7 +195,9 @@ void main() {
     // list: the packs use the first eleven pairs, Anna and Adam to Kira
     // and Karl. The heads of the other eleven pairs are drawn and wait.
     expect(names.length, 22);
-    // 44 suspects, the eight victims and the one head of a broken bundle.
+    // 44 suspects and the eight people of the V-names (the old victim head,
+    // unused since GEN-059, was taken out on 2026-12-11: owner, "Victim we
+    // don't use any more").
     // Beside them, since the Detective redraw went in as drafts (2026-12-11,
     // docs/Art.md 12.67), a head's blink frame `<name>_blink.png` (docs/
     // ArtStyle.md 11): a frame of its head, not a head of its own.
@@ -204,7 +206,7 @@ void main() {
         f.uri.pathSegments.last,
     ];
     final blinks = files.where((String f) => f.endsWith('_blink.png'));
-    expect(files.length - blinks.length, 53);
+    expect(files.length - blinks.length, 52);
     for (final b in blinks) {
       expect(files, contains(b.replaceAll('_blink.png', '.png')), reason: b);
     }
@@ -217,8 +219,7 @@ void main() {
         expect(exists(key), isTrue, reason: key);
       }
     }
-    // The one head a victim and a mouse have until theirs are drawn.
-    expect(exists('people_heads/victim'), isTrue);
+    // The one head a mouse has until its own is drawn (the cats' mouse).
     expect(exists('cats_heads/victim'), isTrue);
     for (final m in christmasCast) {
       final key =

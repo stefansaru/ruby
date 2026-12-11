@@ -957,6 +957,36 @@ in docs/History.md). Every item named here says what is left.
     **Left:** `table_tops.dart` to list the new tops (a counter's own tops: the card
     terminal and the cash register; plates in cafes and dining rooms), and the blink frames
     swapped in by the view.
+- **The audit of every drawing (owner, 2026-12-11, evening, in words):** "while this is
+  going on, please use a subagent to audit the objects, how they look like, whether they
+  have easy recognizable shapes, colors and pixels. The subagent findings can be looped
+  together with another subagent that validates manual pixel changes performed by the
+  first subagent. Please ensure visual quality, easy recognizable shapes and homogenous
+  style across all objects, Some hedges for instance i noticed that they fill only half
+  of the square, leaving room (theoretically) for people to be there. This is one kind of
+  finding that could come out of the first agent and would need to be fixed by the second
+  agent. Please have one more look on the objects and people faces etc.. The artwork at
+  the top looks fine for the moment". The loop: an auditor finds and fixes by hand pixel
+  work, a second subagent validates each change, back and forth until it passes. Scope:
+  the objects, wide pieces, heads, finds, tops and life frames of the board; not the
+  screens' top artwork. The drawings the second review's art agent is redrawing are left
+  to it. Refined the same evening: contours first; fill not edge to edge; leave out what
+  is under work; the fill rule by multiple choice (docs/Art.md 12.68: walls edge to edge,
+  rugs and mats most of the square, counters open).
+  - **Done (agent, 2026-12-11, first pass of the auditor; awaiting the validator):** 974
+    files measured, 623 on silhouette contact sheets; 23 drawings fixed by hand (the
+    standing hedge full width, the fence taller, the round rug a circle, the mat taller
+    with its fringe, the air mattress lying seen from above, the second vase, the second
+    pine's trunk, two cutter's lines, specks, the Christmas star's rim). docs/Art.md 12.68.
+    The heads (owner, the same evening): style C and one head template chosen on the
+    options sheet (docs/ArtStyle.md 13.1); `people_heads/victim` deleted. A first redraw
+    by rule was rejected by the validator; **left:** every head, the Christmas cast and
+    the looks drawn again from AI sheets (ChatGPT and Gemini) at 29 x 29 (owner: "I think
+    29 pix, but might need to regenerate all of them using chatgpt and gemini").
+    **Left:** the redraws it lists (edge-on whiteboard and volleyball net, control
+    console, clothes rack standing, safe, second washstand, sunbed, park bench, the Vintage
+    corner views, the roll cage, the other modes' 80-pixel drawings and old heads); rule
+    (c) for counters and desks, the owner's.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

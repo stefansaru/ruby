@@ -966,7 +966,7 @@
     128,
     128
    ],
-   "bytes_after": 3058,
+   "bytes_after": 6053,
    "bytes_before": 20394,
    "group": "find",
    "how": "down",
@@ -2798,7 +2798,7 @@
     80,
     80
    ],
-   "bytes_after": 593,
+   "bytes_after": 583,
    "bytes_before": 2880,
    "group": "board",
    "how": "grid32",
@@ -4405,7 +4405,7 @@
     80,
     80
    ],
-   "bytes_after": 177,
+   "bytes_after": 195,
    "bytes_before": 2352,
    "group": "board",
    "how": "grid32",
@@ -4431,7 +4431,7 @@
     55,
     55
    ],
-   "bytes_after": 177,
+   "bytes_after": 195,
    "bytes_before": 1412,
    "group": "board",
    "how": "grid32",
@@ -4683,7 +4683,7 @@
     80,
     80
    ],
-   "bytes_after": 964,
+   "bytes_after": 969,
    "bytes_before": 2761,
    "group": "board",
    "how": "grid32",
@@ -5098,7 +5098,7 @@
     80,
     80
    ],
-   "bytes_after": 343,
+   "bytes_after": 415,
    "bytes_before": 2494,
    "group": "board",
    "how": "grid32",
@@ -5124,7 +5124,7 @@
     80,
     80
    ],
-   "bytes_after": 702,
+   "bytes_after": 572,
    "bytes_before": 3141,
    "group": "board",
    "how": "grid32",
@@ -6537,7 +6537,7 @@
     80,
     80
    ],
-   "bytes_after": 495,
+   "bytes_after": 491,
    "bytes_before": 2136,
    "group": "board",
    "how": "grid32",
@@ -6937,7 +6937,7 @@
     80,
     80
    ],
-   "bytes_after": 271,
+   "bytes_after": 468,
    "bytes_before": 1872,
    "group": "board",
    "how": "grid32",
@@ -9016,30 +9016,6 @@
     1
    ],
    "sure": 0.56
-  },
-  "people_heads/victim.png": {
-   "before": [
-    128,
-    128
-   ],
-   "bytes_after": 2366,
-   "bytes_before": 9455,
-   "group": "face",
-   "how": "down",
-   "measured": 80.9,
-   "per_square": 80,
-   "phone_changed": 0.0,
-   "phone_diff": 0.0058,
-   "rebuild_error": null,
-   "size": [
-    80,
-    80
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": 0.52
   },
   "people_heads/victor.png": {
    "before": [
@@ -12377,7 +12353,7 @@
     54,
     108
    ],
-   "bytes_after": 2042,
+   "bytes_after": 2015,
    "bytes_before": 3576,
    "copy_of": "wide/mail_sacks_v2.png",
    "group": "board",
@@ -12766,7 +12742,7 @@
     160,
     80
    ],
-   "bytes_after": 784,
+   "bytes_after": 811,
    "bytes_before": 5514,
    "group": "board",
    "how": "grid32",
@@ -12792,7 +12768,7 @@
     160,
     80
    ],
-   "bytes_after": 784,
+   "bytes_after": 811,
    "bytes_before": 5514,
    "copy_of": "wide/air_mattress.png",
    "group": "board",
@@ -12819,7 +12795,7 @@
     90,
     45
    ],
-   "bytes_after": 545,
+   "bytes_after": 625,
    "bytes_before": 2052,
    "group": "board",
    "how": "grid32",
@@ -12871,7 +12847,7 @@
     44,
     88
    ],
-   "bytes_after": 582,
+   "bytes_after": 583,
    "bytes_before": 2331,
    "group": "board",
    "how": "grid32",
@@ -18222,7 +18198,7 @@
     240,
     80
    ],
-   "bytes_after": 1491,
+   "bytes_after": 1437,
    "bytes_before": 6501,
    "group": "board",
    "how": "grid32",
@@ -18248,7 +18224,7 @@
     240,
     80
    ],
-   "bytes_after": 1491,
+   "bytes_after": 1437,
    "bytes_before": 6501,
    "copy_of": "wide/fallen_tree.png",
    "group": "board",
@@ -18474,7 +18450,7 @@
     240,
     80
    ],
-   "bytes_after": 435,
+   "bytes_after": 457,
    "bytes_before": 7051,
    "group": "board",
    "how": "grid32",
@@ -18500,7 +18476,7 @@
     240,
     80
    ],
-   "bytes_after": 435,
+   "bytes_after": 457,
    "bytes_before": 7051,
    "copy_of": "wide/fence.png",
    "group": "board",
@@ -18527,7 +18503,7 @@
     240,
     80
    ],
-   "bytes_after": 1382,
+   "bytes_after": 1249,
    "bytes_before": 9613,
    "group": "board",
    "how": "grid32",
@@ -19576,7 +19552,7 @@
     47,
     94
    ],
-   "bytes_after": 609,
+   "bytes_after": 501,
    "bytes_before": 2887,
    "group": "board",
    "how": "grid32",
@@ -19602,7 +19578,7 @@
     47,
     94
    ],
-   "bytes_after": 744,
+   "bytes_after": 469,
    "bytes_before": 2905,
    "group": "board",
    "how": "grid32",

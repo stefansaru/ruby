@@ -2626,3 +2626,17 @@ phone; committed and pushed.
   screen); the door and window at 21 x 21 (the board's pixel in the view's 0.66 box); the
   waterfall's three frames; the bee's dark stripe. docs/Art.md 12.67, docs/ArtStyle.md 8
   and 18. Review sheets `output/scratch/more24/pr_*.png`.
+- **The audit of every drawing, first pass (owner, 2026-12-11, evening; TODO.md "The audit
+  of every drawing"):** 974 files measured and 623 laid on silhouette contact sheets; the
+  Detective drafts clean as pixels, the other modes' 80-pixel drawings the old style. The
+  owner's fill rule recorded (walls edge to edge, rugs and mats most of the square,
+  counters open). 23 drawings touched up by hand (`output/scratch/more29/tools/fixes.py`,
+  before and after in `output/scratch/more29/fixes/`, all in `hand_fixed.txt`): the
+  standing hedge full width, the fence taller, the round rug a circle from above, the mat
+  taller with its fringe, the air mattress lying seen from above, the second vase, the
+  second pine's trunk, two leftover grid lines, ink specks, the Christmas star's cream rim.
+  The redraws it needs listed for the owner. docs/Art.md 12.68.
+  - The heads (owner, the same evening: "The eyes look odd for almost all of them"): three
+    face styles shown, C and one head template chosen (docs/ArtStyle.md 13.1);
+    `people_heads/victim.png` deleted (the art test counts 52 heads). The heads themselves
+    are being drawn again from AI sheets (a first redraw by rule was rejected).

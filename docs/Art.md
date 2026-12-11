@@ -4810,3 +4810,102 @@ old beside new). 14 pictures, all Gemini, 1.73 USD (ledger 15.78 -> 17.51, `--ca
 only), nor swap the blinks in; the other modes' places and the Vintage strip are not
 redrawn; the beach grass standing is weak (small tufts) and the hand-made hedge corners
 show their join.
+
+### 12.68 The audit of every drawing (2026-12-11, evening; owner)
+
+**Asked.** The owner, in words (TODO.md, "The audit of every drawing"): "please use a
+subagent to audit the objects, how they look like, whether they have easy recognizable
+shapes, colors and pixels ... Please ensure visual quality, easy recognizable shapes and
+homogenous style across all objects, Some hedges for instance i noticed that they fill only
+half of the square, leaving room (theoretically) for people to be there ... Please have one
+more look on the objects and people faces etc.. The artwork at the top looks fine for the
+moment". The same evening, three refinements: **contours first** ("ensure that the contour
+of the objects are recognizable"); **fill is not edge to edge** ("It's ok for some shapes
+like counter tops for instance to fill only 80-90% for instance of the space"); **leave out
+what is under work** ("The image audit could leave out for now the images under work or
+subject to change").
+
+**The fill rule (owner, 2026-12-11, by multiple choice).** *Why:* a square that looks half
+empty reads as a square a person could stand on, the owner's hedge.
+
+- (a) **Things that act like a wall** (hedges, fences, walls, rock walls and similar
+  barriers) **fill their squares edge to edge**, a long one continuous across its squares.
+- (b) **Things people can be on**, "Depends on object": rugs and mats fill most of the
+  square, stools and chairs smaller, sofas and beds as now; only clear outliers are fixed.
+- (c) **Counters, desks and other furniture: open** ("85-90%"; the owner wants visual
+  options first, and maybe people behind counters). Not changed; measured and listed.
+
+**How it was audited** (agent; scripts and pictures in the worktree's
+`output/scratch/more29/`: `tools/`, `audit/`, `fixes/`, `boards/`): 974 files measured
+(colours, colours off the palette, half-transparent pixels, the ink share of the outline,
+detached specks, fill of each square, halos, leftover grid lines), 623 on contact sheets
+with each drawing's filled black silhouette beside it (the contour test: named from the
+outline alone?), and real boards rendered. Left out of the fixes: the files another agent
+is redrawing (door, window, rose and flower bush, tops, stool, deckchair, rope coil, driver
+and train seat, reeds, the hedge corners, candle, fountain) and those under work (every
+table, counter and desk kind with a blank, the plank bridge, the boats, the berry bush, the
+waterfall, the life frames).
+
+**What it found, in short.** The 32-grid drafts of the Detective places are clean as pixels
+(no colour off the palette, no half-transparent pixel, the outline ink) — what remains is
+shape, view and fill. The other modes' 80-pixel drawings (Cats, Christmas, the finds, the
+people's heads but the four redrawn, all cats, the Christmas cast) are the old style (no ink
+outline, 100 to 200+ colours, corner views) and wait for their redraw to the guide.
+
+**The hand fixes** (every one by `output/scratch/more29/tools/fixes.py`, a function per
+fix with its reason; before and after at 1x and 4x in `output/scratch/more29/fixes/`; all
+23 files added to `hand_fixed.txt`; canvases unchanged, `sizes.json` bytes updated). They
+are touch-ups of drafts, not final art:
+
+| Files | Was | Now |
+|---|---|---|
+| `wide/hedge_v1`, `_v2` | the standing hedge 18 of 32 pixels wide (0.52 of each square): the owner's example | drawn again by hand full width (0.93), from the lying hedge's pixels: its top face light down the two squares, its front with the lying hedge's two leaf clumps at the bottom end, leafy steps in the outline; `_v2` in the lying second's colours (rule (a)) |
+| `wide/fence`, `_h1`, `_h2` | pickets 19 (or 24) rows high, half the square (0.46) | the pickets taller (rows 2 to 30, 0.71 and 0.77), plain picket rows repeated, posts, rails and tips kept (rule (a)); the white fence's single-pixel specks merged into their pickets |
+| `objects/round_rug`, `_2` | a squashed ellipse (a 3/4 view), 0.42 of the square | a circle 28 across seen straight from above, the old rings read along its middle, the ink outline, a lit arc top left (0.60; rule (b), ArtStyle.md 3) |
+| `objects/mat`, `_2` | a plain box lid, 17 rows (0.46), no fringe | 27 rows (0.68), the guide's fringe as ink tassels at its short ends (rule (b), ArtStyle.md 8) |
+| `wide/air_mattress`, `_h1`, `_h2`, `_v1`, `_v2` | lying: small (0.34) and in a 3/4 view; standing: from above, 7 rows off centre | lying = the standing one mirrored on the diagonal (pillow left, lit edge top), 0.78 each square; standing centred (rule (b)) |
+| `objects/vase_2` | a 7 x 8 blob, unreadable | the first vase's silhouette and shading glazed red (a small thing is 12 to 20 pixels, ArtStyle.md 2) |
+| `objects/pine_tree_2` | its trunk in the red ramp (read as a red pot) | the trunk in the wood ramp |
+| `wide/fallen_tree`, `_h1` | a cutter's grid line through the drawing | cleared |
+| `vintage/wide/mail_sacks_v2` | a cutter's grid line down its left | cleared |
+| `objects/campfire`, `tent`, `wide/clothes_rack_v1` | detached specks of ink | cleared |
+| `christmas/lost_star` | a cream sticker rim 4 pixels wide round the star (from a white sheet) | cleared to the star's own outline |
+
+**Needs a redraw (listed for the owner; not pixel work):** the standing whiteboard and
+volleyball net (seen edge-on they are a bare pole; unnamable from the outline), the control
+console lying and standing (a slanted corner view, dark mush), the standing clothes rack
+(reads as a feather), the safe and its second (a corner view with a side face), the second
+washstand (a tilted wall basin, unnamable), the sunbed (reads as a fridge), the park bench
+(a corner view), the Vintage crate, trunk, suitcase and serving trolley (corner views), the
+roll cage of parcels (`wide/mail_sacks`, two separate cages with a gap, not one long
+object), the larder shelves of the other modes (one square of drawing in a two-square
+canvas); and all the 80-pixel drawings of the other modes, to the guide. The heads, found
+mixed (four at 48 pixels filling the square, 49 at 80 pixels, smaller and softer), are drawn
+again below.
+
+**The heads (owner, 2026-12-11, the same evening).** On all 53 people's heads at board size:
+"Lena has red eye on the left. Victim we don't use any more. Eli looks off, Zak has a goatee
+but I don't quite understand. The eyes look odd for almost all of them. Please give them a
+uniform style of the eyes, and clearly recognizable shapes for nose and mouth areas"; "Eli: A
+teenager is fine"; then "Please ensure uniform head styles and eye position so they fit the
+glasses/eyewear/hats/scarf". Three face styles were shown on one sheet. The owner chose C, the
+template ("Looks good, but please check every character ... some of the characters ... have
+weird ears") and the scarves moved down (docs/ArtStyle.md 13.1).
+
+- `people_heads/victim.png` deleted (unused since GEN-059; `cats_heads/victim` stays, the
+  cats' mouse). The art test counts 52 heads.
+- **A first redraw by rule** (`output/scratch/more29/tools/heads.py`, sheets
+  `heads_after.png`, `cast_after.png`; the files kept in `output/scratch/more29/heads_v1_files/`,
+  not in `assets/art`): every head brought to 29 x 29 with its hair from the drawing in use
+  and its face drawn again on the template's rows; the looks at 29. **Rejected by the
+  validator** (51 of 52 heads: faces, or the collar lost in the reduction; 7 of the cast; 22
+  of 26 looks: hats too small or plain, glasses lopsided, scarves read as collars with no
+  knot). The owner then: "I think 29 pix, but might need to regenerate all of them using
+  chatgpt and gemini". **In progress:** every head, the cast and the looks drawn again from
+  AI sheets (ChatGPT and Gemini) to the template, reduced to 29 and touched up by hand.
+
+**Listed for rule (c) (not changed):** every counter, desk and table measured per square
+(the worktree's `output/scratch/more29/audit/fill_table.md`): the counters lying 0.54 to 0.71
+of each square, standing 0.53 to 0.57; the long table 0.59, the long desk 0.50 to 0.58, the
+piano 0.42 to 0.44 (about 1.5 squares by design), the small table 0.37, the dining table
+0.36, the school desk 0.44.
