@@ -4895,8 +4895,7 @@ of the frames). The drawings they replaced: `output/pr2/before/`.
     and an orange edge; `candle.png` is now the first frame (the redraw's candle had lost its
     flame when its glow was cropped, 12.67: only the wick's ink was left).
     `objects/fountain_f1`..`f3`, the fountain of `fountain.png` (unchanged) with its jet's crest
-    at three heights and its drops falling out and down. The second variants (`candle_2`, the
-    candelabra, and `fountain_2`) have no frames yet and keep the code's flicker.
+    at three heights and its drops falling out and down. The second variants' frames: 12.69.
 
 `assets/art/sizes.json` has a row for each (`"how": "grid32"`, the door `"grid32_wall"`, a note
 naming this section; the rose bush's rows taken out). **Left to the code** (the board's and the
@@ -4910,3 +4909,44 @@ plank bridges are drawn off the square's middle (the owner's "off-center"); the 
 shade on the bedside table is small and dark; the bunk berth's ladder and the platform's trunk
 stack are dense and dark against the farm pack's flat look; the bunk
 (`objects/bunk.png`) is still an 80-pixel drawing.
+
+### 12.69 The owner's rulings on 12.68's sheets (2026-12-11, night; owner)
+
+On the sheets of 12.68 (`output/scratch/more27/`) the owner kept the flower bush (pink and white
+as drawn) and the tops' place (the foot line), and asked for the five changes below, drawn by
+hand in the same way (`output/pr2/`: `door.py`, `berry_bush.py`, `anim2.py`, `deck_hatch.py`;
+review sheets `output/scratch/more32/`, the door closed beside open on walls across and running
+down, at the board's size and enlarged). Drafts until the owner's verdict.
+
+1. **The open door at 60 degrees** (owner: "It looks like shit. Please draw wider, 60
+   degrees"). A 60-degree leaf as long as the doorway is wide reaches 0.87 of its length past the
+   wall; the closed door's 21 x 21 canvas holds 10 rows on each side, so the first try's leaf was
+   a stub. **`objects/door_open.png` is now 32 x 32, one board square, and the view lays it in a
+   box of ONE square centred on the wall's middle** (door.png keeps its 21 x 21 in 0.66 of a
+   square; both are then the board's art pixel), turned a quarter for a wall that runs down as
+   before. The wall runs between rows 15 and 16; the posts as the closed door's (ink, wood, ink,
+   7 rows over the wall), 18 pixels apart with the doorway clear between them; the leaf three
+   pixels thick seen from above, hung on the left post, 14 rows down and 8 across (60 degrees,
+   16 pixels long, the doorway's width), its free edge a darker step, the handle near it.
+   `sizes.json`: `"grid32_wall"`, 32 x 32. **The view must change**: the open door's box is one
+   square, not 0.66 (or, for both: a box of width/32 of a square, which gives 0.66 for 21 and 1
+   for 32), and the wall is not drawn in the doorway.
+2. **The berry bush's berries round** (on the sheet the plus-shaped dots read as flowers beside
+   the flower bush): `objects/bush.png` and `_2` keep their leaves; the old berries painted over
+   with the leaf colour round them and five clusters of three round 4 x 4 berries laid on the
+   dome, each lit at its top left, a darker lower edge, the leaves' darkest green round it; red,
+   and blue in the second.
+3. **The second candle's and fountain's frames**: `objects/candle_2_f1`..`f3` (the candelabra
+   with three small flames, each frame leaning each flame its own way so they never move
+   together; `candle_2.png` is now f1, its flames had been cropped with the glow like the
+   candle's) and `objects/fountain_2_f1`..`f3` (the round basin's jet at three heights, its drops
+   falling out, a ring of light moving out on the pool).
+4. **The deck hatch in place of the rope coil** (owner: "The rope still looks like shit. Maybe we
+   can draw something else instead?", then the deck hatch by multiple choice; people stand on
+   it): `objects/deck_hatch.png` and `_2`, on the rope coil's 32 x 42 canvas (the rise unused),
+   straight from above like everything flat: a square hatch 26 x 24 set in the deck, an iron rim
+   with a bolt at each corner, four planks across with their seams and staggered joints, two iron
+   straps with rivets, an iron ring handle on the middle; dark oak, and painted teal in the second.
+   Readable on the deck, wood and metal floors (`4_deck_hatch_*.png`). `rope_coil.png` and `_2`
+   deleted; the kind's rename is the rules' (until it lands the art test lists "rope coil" as
+   awaited, like the rose bush).

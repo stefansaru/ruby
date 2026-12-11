@@ -1028,6 +1028,12 @@ in docs/History.md). Every item named here says what is left.
     given its flame back) and the fountain's three jets (`fountain_f1`..`f3`). Review sheets
     `output/scratch/more27/`. Left to the code: the view lays the tops by the new contract,
     draws `door_open` for an open door, and the rename to "flower bush".
+  - [x] **Done 2026-12-11, night (the owner's rulings on the sheets, docs/Art.md 12.69):** the
+    open door redrawn at 60 degrees on a 32 x 32 canvas laid in one square (the view's box for
+    it to change from 0.66 to 1); the berry bush's berries round; `candle_2_f1`..`f3` and
+    `fountain_2_f1`..`f3`; the deck hatch (`deck_hatch.png`, `_2`) in place of the rope coil.
+    Sheets `output/scratch/more32/`. The art test awaits "rope coil" and "rose bush" until the
+    renames land.
 - **The sounds reworked (owner, 2026-12-11, evening, in words):** "also i think the sounds need
   some improvement ... sounds are not realtime. They sound a bit off after the objects appear
   when the grid is started. Please try to sync the beep in the audio with what is seen on the
@@ -1042,6 +1048,14 @@ in docs/History.md). Every item named here says what is left.
   trumpet-like call instead of the hollow thud; (c) every one of the 27 sounds made again as one
   family: retro, low-bit, soft, soothing beeps (taps, clicks, placing a person, every UI
   interaction), docs/Sound.md to say how they are made; heard on the phone by the owner.
+- **The Train as a Train Station (owner, 2026-12-11, night, in words):** "I don't like how
+  "Train" looks. It's kinda shitty. Perhaps we should go for "Train station" in which to have
+  trains like vertical sauseges 1 square wide and long with cars separate and with railroad
+  tracks design and platforms and station buildings and such. I think it would make the train
+  setup less shitty this way. The engine themselves can be represented visually so the player
+  undersstands what is actually going on. Please explore this concept". To explore and propose
+  (questions to the owner): the concept `output/concepts/train_station_2026-12-11.md` (agent
+  draft); nothing built.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

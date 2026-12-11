@@ -66,8 +66,10 @@ bool hasUpright(CaseDef c) => c.cells.any(
 /// 2026-12-11, evening: the rose bush is renamed the flower bush (owner);
 /// its drawing is `objects/flower_bush.png` (docs/Art.md 12.68) and the
 /// rose bush's files are gone, so the old name waits here until the kind's
-/// rename lands. Take it out with the rename.
-const Set<String> awaited = <String>{'rose bush'};
+/// rename lands. Take it out with the rename. The same for the rope coil,
+/// replaced on the ships by the deck hatch (owner, 2026-12-11;
+/// `objects/deck_hatch.png`, docs/Art.md 12.69).
+const Set<String> awaited = <String>{'rose bush', 'rope coil'};
 
 /// The names that are straight or round a corner (GEN-046 as amended on
 /// 2026-12-01) and whose corner form has no drawing yet

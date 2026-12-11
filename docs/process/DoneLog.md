@@ -2640,3 +2640,9 @@ phone; committed and pushed.
   `candle.png` given its flame back) and the fountain's three jets (`fountain_f1`..`f3`).
   `sizes.json` rows for each. docs/Art.md 12.68, docs/ArtStyle.md 1.1, 7, 8, 11. Review sheets
   `output/scratch/more27/`.
+- **The owner's rulings on the second phone review's drawings (2026-12-11, night):** the open
+  door at 60 degrees on a canvas of one square (`objects/door_open.png` 32 x 32, laid in one
+  square; the view's box to change); the berry bush's berries round; frames for the candelabra
+  (`candle_2_f1`..`f3`, `candle_2.png` given its flames back) and the round fountain
+  (`fountain_2_f1`..`f3`); the deck hatch (`deck_hatch.png`, `_2`) in place of the rope coil,
+  `rope_coil*.png` deleted. docs/Art.md 12.69. Review sheets `output/scratch/more32/`.
