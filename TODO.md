@@ -856,6 +856,19 @@ in docs/History.md). Every item named here says what is left.
   multiple choice: "Shaped, lit by sources"**: the game makes each shadow from the
   drawing's own outline, flattened and offset away from the nearest light source (lamp,
   window, fireplace), soft and faint; computed, no extra drawings.
+- **Pilot round 3's verdict (owner, 2026-12-11, on `output/scratch/more19/home_pilot_r3.png`):**
+  "The bee should have a dark stripe in the middle, the rest looks fine. The round 3
+  vertical bookcase is hard to understand what it is. Let's think of something else
+  instead, maybe a different long object veritcally"; "shadows look fine. The chair looks
+  horrible, perhaps we can think of something else? the rain and snow are fine"; by
+  multiple choice: the amounts of small life and weather **both OK** (one creature an
+  outdoor area, three a board; Christmas snow in about two cases of three, Detective and
+  Cats one in five, spells of 6 to 12 s); **heads reflect too** on ice. Then by multiple
+  choice: the chair becomes **"A stool instead"** (the kind "chair" gives way to a round
+  stool, simple and readable from above; where a place lists both, they merge into the
+  stool); the bookcase is **never stood up** ("Never stand it": laid lying along a wall
+  only; where a room needs a vertical long object it takes another kind). Left for the
+  redraw: the bee's dark middle stripe.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

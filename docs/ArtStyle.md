@@ -12,7 +12,10 @@ history of every sheet; this file says how a drawing must look from now on. The 
 pilot is AI drafts under `output/` for the owner's look (round 1, then round 2 to the owner's
 rulings on round 1: "a bit richer", the palette widened by the colours the heads were missing,
 heads on 48 pixels with a drawn blink, textured code floors, one view, magenta sheets, every
-drawing touched up by hand; section 18). Section 17 lists what the view must change before the
+drawing touched up by hand; section 18; then round 3 to the owner's verdict on round 2: the chair's
+view, the basin without its towel, bigger roses, the piano without its stool, the long bench back to
+its old form, the standing wardrobe and bookcase turned, heads drawn last, shadows shaped like their
+objects and lit by the light sources, small life, floats that bob, reflections and weather). Section 17 lists what the view must change before the
 first drawing to this guide goes into `assets/art`.
 
 The owner's problem, in his words (2026-12-11): "the drawings that we have are inconsistent
@@ -50,8 +53,8 @@ median of 131 to 212 colours a drawing (`output/concepts/art_audit_2026-12-11.md
 ## 2. Placement inside the canvas
 
 - **Every object stands on its squares' bottom**: its lowest pixel on row 31 of the square or
-  row 30 (one pixel left for the contact shadow's lip, section 9). *Why:* in a front-and-above
-  view a thing stands where its feet are; the contact shadow sits under the feet.
+  row 30 (one pixel left under the feet, section 10). *Why:* in a front-and-above
+  view a thing stands where its feet are; its shadow starts at the feet (section 10).
 - **Side margins: at least 1 pixel each side; top margin at least 2 pixels** unless the kind is
   on the overflow list (section 8). *Why:* two drawings in neighbouring squares must not touch,
   or they read as one object.
@@ -86,9 +89,15 @@ them (12.61) is kept as a number.
   part of what reads as inconsistent. **One view everywhere** (owner, 2026-12-11, on round 1,
   where the chair, the small table, the crate and the cardboard box still came from a corner):
   in round 2 they are drawn front-and-above. A thing that faces a side (the chair, Back.left in
-  `drawnBacks`) is the same camera with the thing turned: the chair's ladder back stands upright
-  along its left edge, its seat a flat rectangle, its legs straight down, so the view can still
-  mirror it to put its back on a wall.
+  `drawnBacks`) is the same camera with the thing turned, so the view can still mirror it to put
+  its back on a wall. **Its back is then seen EDGE-ON** (owner, 2026-12-11, on round 2's chair:
+  "wrong perspective, looks off": round 2 drew the ladder back seen flat, a side view's back on a
+  front view's seat): the backrest, a slab running front to back along the chair's left side,
+  shows as a narrow upright strip (its top edge lit, its near end a darker block at the strip's
+  foot); the seat a flat rectangle seen from above with a thin front band and a rail under it; the
+  two near legs straight to the floor, the far two as short dark stubs just inside them. No rails
+  of a ladder back are seen on a turned chair. *Why:* that is what the one camera sees of a turned
+  chair, and it matches the turned sofa (its backrest a strip along one side) and the small table.
 - **Straight from above**: what lies flat (rugs, mats, blankets, towels, a ladder on the
   floor, ice holes) and the bed (docs/Art.md section 1, 2026-12-01).
 - **A standing long object** (the `_v` drawings) is the same object turned a quarter and seen
@@ -96,7 +105,12 @@ them (12.61) is kept as a number.
   away from its back; a sofa standing shows its backrest along one side and its seats facing
   the room. Its back is on the side the facing table says (`drawnBacks`, APP-UX-016, docs/Art.md
   12.23). *Why:* the view mirrors a backed drawing to put its back on the wall; a drawing whose
-  back is not on a side cannot be mirrored.
+  back is not on a side cannot be mirrored. **The standing wardrobe and bookcase too** (owner,
+  2026-12-11, by multiple choice on round 2, which drew them as tall front views): the top a long
+  block running down the two squares, the doors (or the shelves with their book blocks) as a strip
+  on the side away from the wall, the end panel toward us at the bottom; drawn with the back on the
+  LEFT like the other backed drawings (to add to `drawnBacks`: `wide/wardrobe_v1`, `_v2`,
+  `wide/bookcase_v1`, `_v2`, Back.left; the main session's).
 - **A corner object** is named by its empty quarter (`ne` = top right empty); its backs, if any,
   along its outer edges (12.23).
 
@@ -209,7 +223,7 @@ make it read as made (a handle, a knob, a seam); leave out everything that is te
 | a wardrobe's door split and two 1-pixel knobs | wood grain, panels' bevels |
 | a sofa's cushion split (one line), its armrests | fabric weave, buttons, stitching |
 | a tree's 3 to 5 round leaf clumps, its trunk | single leaves, speckled pixel noise |
-| roses, apples, tulips as single 2-pixel dots of colour | petals |
+| apples, tulips as single 2-pixel dots of colour; **roses as few BIG blooms, 5 x 5 pixels** (a round bloom lit at its top left, a dark curl inside, a shade at its bottom right; five or six on a bush) | petals, small red dots for roses |
 | a kitchen worktop's hob (4 dark dots) and one thing on it | knobs, a full set of utensils |
 | a car's windows, two wheels, its lights | badges, handles, reflections |
 | checks and stripes of 4 pixels | fine checks that become noise |
@@ -218,7 +232,9 @@ make it read as made (a handle, a knob, a seam); leave out everything that is te
 
 *Why:* the owner, 2026-12-11: "more minimalistic like in the farm_example, when in doubt"; and
 docs/Art.md section 1, "an object must be nameable at a glance": detail that does not tell
-the kind is noise at phone size. Crowded tops (docs/Art.md 12.38) stay forbidden: one or two
+the kind is noise at phone size. The roses are the exception that proves it (owner, 2026-12-11, on
+round 2: "rose bush should have bigger roses, easier to understand what species of flower is
+there"): where the kind IS the flower, the flower is drawn big enough to be named. Crowded tops (docs/Art.md 12.38) stay forbidden: one or two
 big things on a top, not many small ones; the tops laid on blank tables by the view (12.62) are
 small drawings of their own.
 
@@ -230,14 +246,15 @@ Clues name kinds ("beside a small table"), so each kind must be told from its ne
 
 | Family | Members | The feature to keep |
 |---|---|---|
-| benches | long bench, park bench, garden bench, corner bench, window seat | long bench: ONE bench, a single seat board a third deep with a low back rail on short posts, straight wooden legs, no arm-ends (owner, 2026-12-11: "redrawn as one bench", not round 1's two planks); park bench: a backrest and iron arm-ends; garden bench: one square, a backrest, painted; corner bench: the L; window seat: a cushion against a wall's window |
+| benches | long bench, park bench, garden bench, corner bench, window seat | long bench: the form of the drawing in use (`assets/art/wide/long_bench_*.png`; owner, 2026-12-11, on round 2: "The long wooden bench in the hall looked better before"): a thin back rail on three posts (the ends and the middle) over a thicker seat board, three short legs, straight ends, plain honey wood; standing, the seat a long strip with the rail along its right side; no arm-ends; park bench: a backrest and iron arm-ends; garden bench: one square, a backrest, painted; corner bench: the L; window seat: a cushion against a wall's window |
 | tables | small table, dining table, long table, school desk, long desk, corner desk, work table, wrapping table, seat pair table, pool table | small table: one square, bare top; dining table: a cloth; long table: plates in a row; school desk: a slanted top and a chair joined; long and corner desk: a screen; work table: tools; wrapping table: a paper roll and ribbon; seat pair table: two seats; pool table: green felt and pockets |
-| sofas and seats | two-seat sofa, long sofa, corner sofa, armchair, chair, stool, train seat, driver seat, camp chair, deckchair, sunbed | two-seat: 2 cushions; long: 3; corner: the L; armchair: 1 cushion and high arms; chair: a ladder back; stool: no back; train seat: a headrest cloth; deckchair: striped canvas; sunbed: flat and long |
+| sofas and seats | two-seat sofa, long sofa, corner sofa, armchair, chair, stool, train seat, driver seat, camp chair, deckchair, sunbed | two-seat: 2 cushions; long: 3; corner: the L; (the piano is drawn WITHOUT its stool: owner, 2026-12-11, "the piano chair is almost invisible, let's remove it altogether"); armchair: 1 cushion and high arms; chair: a ladder back; stool: no back; train seat: a headrest cloth; deckchair: striped canvas; sunbed: flat and long |
 | counters | sales counter, shop counter, service counter, serving counter, bank teller counter, bar counter, coffee bar, reception desk, toy counter, praline counter, pastry case, display case, corner counter, corner cafe counter, kitchen worktop | the thing on top decides: a till (sales), goods (shop), a bell (service), trays (serving), a glass screen (bank), stools (bar), a coffee machine (coffee bar), a screen and a bell (reception), toys, pralines, cakes under glass, a jewel under glass; the worktop's hob |
-| shelves and cupboards | shelf, bookshelf, bookcase, toy shelf, sweet jar shelf, larder shelves, luggage rack, wardrobe, safe | the contents: blocks of books (bookshelf, bookcase), toys, jars, food tins, suitcases; wardrobe: closed doors; safe: a round dial; shelf: a box and one thing |
+| shelves and cupboards | shelf, bookshelf, bookcase, toy shelf, sweet jar shelf, larder shelves, luggage rack, wardrobe, safe | the contents: blocks of books (bookshelf, bookcase), toys, jars, food tins, suitcases; wardrobe: closed doors; safe: a round dial; shelf: a box and one thing; standing (`_v`), the wardrobe and bookcase are turned (section 3), the doors or the books a strip along the side |
+| basins | washstand, sink, kitchen sink | the washstand a white basin on one pedestal with a tap, nothing hung on it (owner, 2026-12-11: "no towel on its right") |
 | lamps and lights | floor lamp, reading lamp, street lamp, lantern, candle | floor lamp: a pole and a shade at the top; reading lamp: on a bedside table; street lamp: a post with a lantern head, outdoors; lantern: hangs or stands, a handle; candle: a stick and a flame. **A lampshade is a trapezoid, wider at the bottom, with its warm-yellow lit edge; never a round cream blob**: in the pilot a shade drawn round read as a HEAD next to the pieces (output/scratch/more17/style_one_B_review.png) |
 | boxes | crate, cardboard box, trunk, suitcase, cargo pallet, barrel, feed bin, bin | crate: slats; cardboard box: open flaps; trunk: a domed lid and straps; suitcase: a handle and wheels; pallet: low slats with goods; barrel: hoops; feed bin: a lid and a scoop; bin: a pedal lid |
-| plants | plant, planter, bush, rose bush, hedge, flower bed, tree, apple tree, pine tree, fir tree, palm, bamboo, reeds, beach grass | pot or soil (plant, planter, flower bed); dots of colour (rose bush red, apple tree red on a trunk, flower bed in rows); the outline of the crown (round tree, cone pine, cone fir with snow or baubles, fan palm); stalks (bamboo, reeds, beach grass) |
+| plants | plant, planter, bush, rose bush, hedge, flower bed, tree, apple tree, pine tree, fir tree, palm, bamboo, reeds, beach grass | pot or soil (plant, planter, flower bed); dots of colour (apple tree red on a trunk, flower bed in rows); the rose bush on the ground with five or six big 5 x 5 roses (section 7), never in a pot (that is a plant); the outline of the crown (round tree, cone pine, cone fir with snow or baubles, fan palm); stalks (bamboo, reeds, beach grass) |
 | rugs and flat things | round rug, long rug, mat, picnic blanket, towel, air mattress | round rug: rings; long rug: a border; mat: plain with a fringe; picnic blanket: 4-pixel checks and a basket; towel: stripes; air mattress: puffed tubes |
 | rocks | small rock, big rock, rock pool, stalagmites, dune, snow pile, snow bank | size and colour; rock pool: water inside; stalagmites: points up |
 
@@ -263,29 +280,74 @@ Every other kind stays wholly in its squares. The list is **approved as listed**
 
 **The drawing order on the board** (owner, 2026-12-11, on round 1's mock board: "please draw
 objects in order - first floor, then grid lines, then objects from top to bottom, so objects
-below appear on top of objects above"): the floor; then the grid lines and the walls; then
-everything standing on the board from the top row down, an object or a head by the row its
-bottom stands on, and in one row the objects first, then the heads (a person stands in front of
-the thing in their square); the room names last; the player's marks over all. *Why:* a thing
-lower on the board is nearer the camera and covers what stands behind it; it is the order of
-the farm pack and of any top-down game. A rise therefore covers the floor of the square above
-and may cover the lower edge of a head standing there (in round 2's mock board the plant covers
-Adam's chin, the wardrobe Carl's): **an open question for the owner** (section 18), as round 1's
-guide had the pieces drawn last, over every rise, so that a rise never hides a piece.
+below appear on top of objects above"; and on round 2, by multiple choice: **heads drawn last**):
 
-## 10. No shadow in a drawing; the game's contact shadow
+1. the floors (and on ice and water the reflections, section 11);
+2. the grid lines and the walls (the windows in them);
+3. the shadows of every standing object, one layer (section 10);
+4. the objects, row by row from the top, each by the row its bottom stands on (in one row from
+   the left);
+5. **every head** (and its look), after all the objects;
+6. the room names; the player's marks over all.
+
+*Why:* a thing lower on the board is nearer the camera and covers what stands behind it (the farm
+pack's order, any top-down game's). The heads come last so that **a rise never hides a person**:
+in round 2's mock board, which drew each head with its row, the plant's rise covered Adam's chin
+and the wardrobe Carl's (output/scratch/more18/home_pilot_r2.png); the pieces are what the player
+reads first. The cost: a head may cover the top of a tall thing in the square below it, which is
+the lesser evil (the thing is still named by its square).
+
+## 10. No shadow in a drawing; the game's shadow, shaped and lit
 
 - **No shadow in any drawing**: no ground shadow, no cast shadow, no glow (owner, 2026-12-11).
   *Why:* a drawn shadow points one way per sheet and lies on the floor of the sheet it was
   drawn on; the cutters have been removing them by hand (docs/Art.md 12.61).
-- **The game draws one contact shadow under every standing object**: an ellipse of ink
-  `#1c0f1a` at 25% opacity, as wide as 0.8 of the drawing's bottom row, 0.14 of a square tall,
-  centred on the bottom row and reaching 0.04 of a square below it; hard-edged on the art
-  pixel (drawn on the 32 grid, no blur). None under flat things (rugs, mats, blankets, ice
-  holes, the plank bridge), none under a head. *Why:* one shadow, the same for every object,
-  grounds the drawings without breaking the palette; under flat things it would lift them.
+- **The game makes each shadow from the drawing's own outline, flattened and pushed away from the
+  nearest light** (owner, 2026-12-11, on round 2: "is it possible to use the shadow in the same
+  shape as the object and to take into consideration the lightsources too", ruled by multiple
+  choice "Shaped, lit by sources"). It replaces round 2's contact ellipse. None under flat things
+  (rugs, mats, blankets, ice holes, the plank bridge), none under a head, none on ice or water
+  (the reflection takes its place, section 11). *Why:* a shadow of the object's own shape and of
+  the room's light grounds a drawing the way the eye expects; one rule, made by code, keeps every
+  drawing free of drawn shadows. Demonstrated in `output/scratch/more19/home_pilot_r3.png` and,
+  step by step, `shadow_steps.png` (`output/prompts_style/mock_board_r3.py`, `shadow()`).
+
+**10.1 The light sources.** Per room (an area): its **windows** (each a point at the middle of the
+window in its outer wall: the game already places them, GEN-087) and its **lamps** (floor lamp,
+reading lamp, table lamp, candle, lantern, the fireplace, the stove's fire, the fir tree's lights:
+each a point at its light, e.g. the floor lamp's shade at 16, -4 art pixels from its square's top
+left, the reading lamp's at 16, 12). A source lights only its own room (walls stop it). **Outdoors,
+and in a room with no source**, the light comes from the top left: the shadow goes along
+SUN = (0.55, 0.835) (right and down).
+
+**10.2 The algorithm** (art pixels; the board is N x 32 by N x 32; done once per board, the shadows
+do not move):
+
+1. M = the drawing's opaque pixels, as the view lays it (mirrored if it is mirrored); yb = its
+   lowest opaque row (where it stands); B = the middle of that row on the board.
+2. The nearest source of the room to B; u = the unit vector from it to B; the push k = 4.
+   Outdoors or with no source: u = SUN, k = 3.
+3. Every pixel (x, y) of M, at height t = yb - y above the foot (tmax = the drawing's height), goes
+   to **(x + 8 (t / tmax) u.x + k u.x, yb - 0.5 t + k u.y)**, rounded to the art pixel: the outline
+   flattened to half its height over the object's own foot, its tip leaning up to 8 pixels away from
+   the light's side, the whole pushed k pixels away from the light. So the shadow peeks out on the
+   side away from the light (a window on the left: on the right).
+4. Alpha: **0.34 x (1 - 0.45 t / tmax)** of ink `#1c0f1a`, darkest at the foot, fading to the tip
+   (where two pixels of one shadow land on one spot, the larger).
+5. Soft on the art pixel: a shadow pixel with an empty 4-neighbour takes 0.6 of its alpha. No
+   blur: whole art pixels, two or three alpha steps.
+6. Clipped to the object's room (a shadow never crosses a wall).
+7. All shadows go into one layer (the larger alpha where two overlap, so overlaps do not double),
+   drawn over the floors and walls and under every object (section 9).
+
+*Why these numbers:* a shadow thrown the full height of a tall thing (tried first) fell into the
+square below, mostly another room, and was clipped away; flattened onto its own foot and pushed
+4 pixels, it shows beside the thing in its own square. At 0.34 it reads on the light floors and
+stays under the 0.40 where the wood floor's planks start to vanish under it. The lean is capped (8
+pixels) because a two-square wardrobe lit from the side otherwise threw a long diagonal across the
+room.
 - Today's light and shade of the rooms (APP-UX-037: 8%, 20%, 32%, the wall shadows) stays: it
-  is the view's, over the floors, under the drawings.
+  is the view's, over the floors, under the drawings and their shadows.
 
 ## 11. Animations
 
@@ -304,10 +366,83 @@ guide had the pieces drawn last, over every rise, so that a rise never hides a p
 | Kind | Frames | Timing |
 |---|---|---|
 | fountain | 4 (the jet's crest moves) | 160 ms each, looping |
-| duck | 2 (head down to drink, up) | 600 ms each, a dip every 4 to 8 s |
+| duck | 2 (`duck_f1` swimming, `duck_f2` head dipped to drink; round 3) | 600 ms each, a dip every 4 to 8 s; it also bobs (below) |
 | a cat's tail (the cat on the cat bed, the cat tree) | 3 (tail flick) | 180 ms each, every 4 to 8 s |
 | a flag (on a stall's or a ship's pole) | 3 (waving) | 200 ms each, looping |
 | waterfall | 3 (the white lines move down) | 150 ms each, looping |
+
+**Floats bob** (owner, 2026-12-11: "things like boats, canoes, ducks, as well as other floating
+things could have a small animation like in input/farm_example"): every thing that floats (boat,
+canoe, rowing boat, pedal boat, raft, duck, swim ring, air mattress, lifeboat) moves **1 art pixel
+up and down**, a sine of period **2.4 s**, each its own phase (a fixed hash of its square), always
+(not only when idle); its wavy reflection (below) moves with it. The duck also has its drawn dip
+frame (above, 2 frames: `duck_f1`, `duck_f2`). A float's drawing sits with its base 6 art pixels up
+its square (the water line), so the bob never leaves the square. Code, no frames.
+
+**Small life round the outdoor plants** (owner, same day: "For the plants outdoors we could use like
+birds, insects, snails, stuff like that"): few-frame sprites on the board's pixel (a 32 x 32 canvas,
+the creature drawn small at its foot; round 3 drew them, `output/generated/style3/tiles/`):
+
+| Creature | Size (art px) | Frames | Where and how | Timing |
+|---|---|---|---|---|
+| sparrow | 14 x 11 | 3: sitting, wings up, wings down | sits on a tree's or a hedge's crown top; hops 1 px now and then, flaps (f2, f3, f2, f3, f1) before it hops | a hop every 6 to 12 s; a flap 4 x 100 ms |
+| butterfly | 12 x 9 | 2: open, closed | flies a slow figure-eight round a flowering plant (rose bush, flower bed, flower stall), about 11 x 6 px | wings 120 ms a frame; a loop in 4 s |
+| bee | 11 x 9 | 2: wings up, down | hovers beside the flowers of a flowering plant, a 1-pixel jitter | wings 80 to 100 ms; jitter every frame |
+| snail | 15 x 9 | 2: drawn in, stretched | creeps along the foot of a hedge, a fence or a plant, one pixel at a time, and turns back at its square's edge | 1 px every 0.8 s, the frames in turn |
+
+- At most **one creature per outdoor area at a time and three on the board**; each appears for
+  8 to 20 s then leaves (the bird flies off its square's edge, the snail fades), a new one after
+  10 to 30 s; never on a square with a head, never over a clue mark. Only on outdoor places and
+  only near their plants (Garden, Park, Farm, Woods... not on a Beach's sand for the snail).
+- **Under the Motion switch** like everything here: off, no creature is drawn at all.
+- *Why:* the owner asked for life round the plants; few frames and few creatures keep the board
+  quiet, and they never stand where the player reads.
+
+Demonstrated in `output/scratch/more19/life.gif` (a garden corner: the sparrow, the butterfly
+and the bee at the rose bush, the snail, the duck and the swim ring bobbing with their reflections).
+
+**Reflections on ice and water** (owner, 2026-12-11: "maybe on the ice we can get a reflection of
+the object placed on top of it?", ruled by multiple choice: ice and water). Code-made, no drawing:
+
+- **On ice**: every object standing on an ice square gets the drawing **flipped top to bottom about
+  its lowest row**, laid just under it, alpha **0.30** at the foot fading to 0 over **16 art
+  pixels**, clipped to the ice squares; still. No shadow on ice (it replaces it). Heads get none
+  (a head is a portrait, not a body standing on the floor).
+- **On water**: every float gets the same flipped copy, alpha **0.30** fading over **12 pixels**,
+  each row shifted sideways by round(1 x sin(2 pi (row / 5 + time / 1.2 s))) art pixels, and every
+  third row left out (the ripple); clipped to the water squares; it bobs with its float.
+- Drawn with the floors (section 9, step 1), before the shadows and the objects.
+- *Why:* still for ice and wavy for water is what tells the two floors apart at a glance; 0.30
+  reads without looking like a second object. `output/scratch/more19/ice_reflection.png`.
+
+**Weather, by mode, now and then** (owner, 2026-12-11: "maybe ocasional rain effects or snow
+effects for outdoor areas?", ruled by multiple choice: by mode, now and then; the floors change a
+little; under the Motion switch, no new entry):
+
+| Mode | What | How often | How long |
+|---|---|---|---|
+| Christmas | gentle snow | often: in about two cases of three, from the case's start | the whole case, in spells of 20 to 40 s with 10 to 20 s of calm |
+| Detective, Cats | a light shower, or light snow on a place whose period or setting is wintry | about one case in five (a fixed hash of the case id, so a case always has the same weather) | a few seconds at a time: spells of 6 to 12 s, every 40 to 90 s |
+
+- **Outdoor areas only**: the particles are clipped to the outdoor squares (an area the place marks
+  as open air, APP-UX-037's 8% level); the rooms of a house stay dry.
+- **Rain**: streaks of 2 x 4 art pixels (a 1-pixel line leaning one pixel right over 3 down), the
+  water ramp's `#aee6f5` at alpha 0.70, **8 per square** at once, falling **6 art pixels a frame
+  of 80 ms** (about 2 squares a second), from fixed hashed starts. The outdoor floors **darken by
+  10%** while it rains (in over 1 s, out over 3 s after), and **puddle glints**: about one 2 x 1
+  pixel of `#dff6fb` per square, each lit for one frame, at fixed hashed places, about one every
+  1.2 s per square.
+- **Snow**: flakes of 1 x 1 (70%) and 2 x 2 (30%) pixels, `#ffffff` at alpha 0.86, **5 per
+  square**, falling **1 art pixel a frame of 100 ms** with a sideways sway of 1.5 pixels (a sine of
+  period 2 s, each flake its own phase). A **light dusting** of single white pixels on the outdoor
+  floors, at fixed hashed places, growing to **4%** of the floor's pixels over the first 8 s of a
+  fall and melting over 8 s after it. Never on the drawings (only the floors).
+- Drawn over the objects and the heads but under the room names and the player's marks, at the
+  same art pixel as the board (whole pixels, no blur). The Motion switch off: no weather at all,
+  no darkening, no dusting.
+- *Why:* now and then, outdoors only and a little: the owner's ruling; the weather is mood, not
+  information, so it must never hide a piece or a mark (thin, sparse particles; the marks drawn
+  over it). `output/scratch/more19/weather_rain.gif`, `weather_snow.gif`.
 
 **The pieces come alive**: a head **blinks** (a second drawn frame per head, `<name>_blink.png`,
 on the same 48 canvas, the eyes closed as a lid line on the skin, everything else the same
@@ -486,6 +621,18 @@ a transparent dark glow and at its own size in each cell (the fit handles both).
 Gemini drew all eight sheets at the first try but one (9 pictures, no OpenAI needed); it drew the
 L-shaped corner sofa the wrong way round in both tries of the corner sheet (fixed by a flip),
 and it still draws book spines and plank grain when the words forbid them (merged by hand).
+**Round 3** (2026-12-11): a turned object is the models' weak spot. Asked for a turned chair, a
+turned wardrobe and bookcase with a flat BLOCKING in picture 1 (`round3.py`: plain colour shapes
+giving the view and the proportions; round 1 and 2 had only words and drew front views), Gemini
+drew the wardrobe and bookcase in a slanted corner view twice, even when told "every edge
+horizontal or vertical", and the chair once in a corner view, once as a pure side profile; OpenAI,
+third try, followed the blocking exactly (the wardrobe and bookcase taken from it, on its
+transparent dark glow as before). **For a turned object: give a blocking, and go to OpenAI after
+two Gemini failures as the rule says**; a chair at 32 pixels is quicker drawn by hand from the
+blocking (`fixes3/_chair.py`). Gemini kept the bench's form from a picture of the drawing in use
+at the first try (the right reference beats any words), and drew good roses and small animals that
+the reduction then turned to mush below about 14 pixels (the rose bush and the derived frames
+redrawn by hand).
 
 ## 16. Review steps
 
@@ -512,7 +659,10 @@ Not done here (the guide only). Before the first drawing to this guide goes into
 the view lays a drawing on its squares at a whole number of device pixels an art pixel (no
 0.88 or (n - 0.1) by 0.95 fit) and knows the canvas taller than its squares (the rise), drawing
 in the owner's order (section 9: floor, grid and walls, then objects and heads by row, the room
-names last); lays a 48-pixel head on one square and swaps in its blink frame (sections 11, 13); draws the contact shadow (section 10);
+names last); lays a 48-pixel head on one square and swaps in its blink frame (sections 11, 13); draws the heads after all the objects (section 9); makes the shaped, lit shadows (section 10.2:
+it needs each room's windows and lamps as points); draws the reflections, the bob of floats, the
+small life and the weather of section 11 under the Motion switch; mirrors the turned wardrobe and
+bookcase (`drawnBacks`, section 3);
 `tool/normalise_art.py` and `sizes.json` know 32 as the target and the rise; `test/widgets/
 art_test.dart` checks the 32 grid, the palette and opaque pixels. Today's drawings and the new
 ones can live side by side during the rollout only if the view keeps the old fit for 80-pixel
@@ -545,14 +695,45 @@ owner's draw order, squares of 96), `home_pilot_r2_phone.png` (round 2 and today
 `touchup_before_after.png` (every drawing before and after its touch-up, the heads beside their
 blink frames), `palette_test_r2.png`, `palette_r2.png`, `floors_3x3.png` (the seam check).
 
-**Open questions for the owner (round 2):** (1) the draw order lets a rise cover the chin of a
-head in the square above (section 9): keep, or draw heads last as round 1's guide said? (2) the
-48-pixel head is whole only on squares of a multiple of 96 device pixels (section 13): allow
-those sizes only, or accept 2.67 on squares of 128? (3) a standing two-square wardrobe and
-bookcase came as tall fronts, not as the turned object of section 3 (as in round 1): accept for
-those two kinds (they stand against a wall), or redraw turned? (4) the long bench now has a back
-rail (as ruled); it must still be told from the park bench (iron arm-ends) and the corner bench
-(the L): look at `r2_long3_h_review.png`.
+**Round 2's open questions, answered by the owner (2026-12-11):** (1) heads drawn last (section
+9); (2) the square sizes for the 48-pixel head: still open; (3) the standing wardrobe and bookcase
+redrawn turned (section 3); (4) the long bench back to the form of the drawing in use (section 8).
+The code floors' texture: "just right", kept.
+
+**Round 3 (2026-12-11, to the owner's verdict on round 2).** 22 tiles in
+`output/generated/style3/tiles/` (the cuts in `.../style3/raw/`, the sheets in
+`output/generated/style3/`; scripts `output/prompts_style/round3.py`, `gen3.sh`, `touch3.py`, fixes
+in `output/prompts_style/fixes3/`, log `fixes3/LOG.md`, every drawing with its own fix):
+
+| Drawing | What changed | From |
+|---|---|---|
+| chair, chair_2 | turned to face right with the back seen edge-on (section 3) | drawn by hand on try 2's proportions and colours (Gemini: try 1 corner view, try 2 side profile) |
+| washstand | the towel and its rail removed | round 2's tile, by hand |
+| rose_bush | five leaf clumps and six big 5 x 5 roses, on the ground | drawn by hand after try 1's design (try 2 put it in a pot) |
+| piano_h1, piano_v1 | the stool removed | round 2's tiles, by hand |
+| long_bench_h1, long_bench_v1 | back to the drawing in use's form, in the palette | Gemini try 1 (picture 1: the drawing in use on the grid) |
+| wardrobe_v1, bookcase_v1 | turned (section 3) | OpenAI try 3 (Gemini tries 1 and 2: corner views) |
+| bird (3 frames), butterfly, bee, snail, duck (2 each), swim ring | new: small life and floats (section 11) | Gemini try 2 (try 1 returned no picture); the second frames drawn by hand from the first |
+
+Pictures: 8 (Gemini 7, one answered with no picture and cost nothing; OpenAI 1), **0.85 USD** by the
+ledger (6.89 before, 7.74 after; held under 4 USD by `--cap 10.85`). Measured: all 22 on their grid,
+5 to 17 colours, every colour from the palette, no half-transparent pixel. Review pictures in
+`output/scratch/more19/`: `home_pilot_r3.png` (round 2 | round 3 | round 3 with its light sources
+circled; heads last, the turned wardrobe and bookcase, the shaped lit shadows),
+`home_pilot_r3_phone.png`, `shadow_steps.png` (the algorithm of 10.2 step by step on three
+objects), `r3_one_review.png`, `r3_long2_v_review.png`, `r3_piano_h_review.png`,
+`r3_bench_review.png`, `r3_life_review.png` (today, round 2, round 3 on their squares),
+`touchup_before_after_r3.png`, `life.gif`, `weather_rain.gif`, `weather_snow.gif`,
+`ice_reflection.png` (`output/prompts_style/mock_board_r3.py`, `anim_r3.py`, `review_r3.py`).
+
+**Open questions for the owner (round 3):** (1) the turned chair: its back seen edge-on as a strip
+(the one camera) reads less as "a chair" than a back seen flat; keep, or draw chairs facing the
+camera (back at the top, a ladder seen flat) and let the view not turn them? (2) the shadow's
+strength (0.34) and push (4 pixels): right on the phone? (3) a head on ice: no reflection (it is a
+portrait), agreed? (4) small life: at most one creature an outdoor area and three on the board, a
+few seconds each: too much or too little? (5) the weather's rates (Christmas snow in about two cases
+of three; Detective and Cats one case in five, spells of 6 to 12 s): as ruled in words, the numbers
+are the agent's. (6) still open from round 2: the square sizes for the 48-pixel head.
 
 ## 19. Checklist for one drawing
 
@@ -563,7 +744,7 @@ rail (as ruled); it must still be told from the park bench (iron arm-ends) and t
 - [ ] palette colours only (an object: the material ramps only); at most 24 (a head 28, a floor 8); no half-transparent pixel
 - [ ] 4 to 5 steps a material, light from the top left; a little inner detail; no gradient, dithering, texture, glow
 - [ ] touched up by hand: looked at enlarged, read as a grid, its fix script and log (15.6); a head has its blink frame
-- [ ] no shadow drawn
+- [ ] no shadow drawn (the game makes it from the outline, section 10)
 - [ ] the parts that name it, nothing more (section 7); told apart from its family (section 8)
 - [ ] a backed kind has its back where `drawnBacks` says
 - [ ] the period's materials (section 14); named like the file it replaces, in its period folder
