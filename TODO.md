@@ -1028,6 +1028,11 @@ in docs/History.md). Every item named here says what is left.
     (drawings renamed; the area key "Rose Garden" kept); a **counter never against its
     room's bottom wall** (GEN-098, Easy 81). Left: the open door's drawing (art agent);
     until then open and closed doors look the same on the board.
+  - **Ruled on the rules branch's questions the same evening:** "More door clues" (the
+    generator favours "see" statements whose truth turns on a door, open or closed: only
+    82 did, mostly on an open one); lesson 11's new line approved ("A wall stops the
+    view, unless it has a window or an open door there."); corner counters stay out of
+    GEN-098; the flower bush's names in the other languages kept as drafts (TODO 142).
 - **The audit of every drawing (owner, 2026-12-11, evening, in words):** "while this is
   going on, please use a subagent to audit the objects, how they look like, whether they
   have easy recognizable shapes, colors and pixels. The subagent findings can be looped
