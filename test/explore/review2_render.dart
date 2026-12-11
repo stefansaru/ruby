@@ -45,13 +45,28 @@ void main() {
     for (final w in want) {
       final [tier, n] = w.split(':');
       // `id:<case id>` names a case by its id, in any pack.
+      // `christmas-<level>:<n>` and `cat-<level>:<n>` name a case of those
+      // packs by its place in the level's list, as the case list shows it.
       final c = tier == 'id'
           ? <CaseDef>[
-              for (final pack in casePacks.values)
+              for (final pack in <List<String>>[
+                ...casePacks.values,
+                christmasPackCases,
+                catPackCases,
+              ])
                 for (final text in pack)
                   if (text.contains('case $n\n')) parseCase(text),
             ].first
+          : tier.startsWith('christmas-')
+          ? parseCase(christmasPacks[tier.substring(10)]![int.parse(n) - 1])
+          : tier.startsWith('cat-')
+          ? parseCase(catPacks[tier.substring(4)]![int.parse(n) - 1])
           : parseCase(casePacks[tier]![int.parse(n) - 1]);
+      final mode = tier.startsWith('christmas') || c.id.contains('christmas')
+          ? Mode.christmas
+          : tier.startsWith('cat') || c.id.contains('cat-')
+          ? Mode.cat
+          : Mode.detective;
       notes.writeln('== $tier ${n.padLeft(3, '0')} ${c.id} ${c.setting}');
       for (var g = 0; g < c.grids.length; g++) {
         notes.writeln('grid $g ${c.grids[g].name}');
@@ -63,19 +78,37 @@ void main() {
         notes.writeln('  kind ${k.name}');
       }
       final s = CaseSession(c);
+      // RUBY_SWAP=<row>:<col>:<row>:<col> (from 1): the two people
+      // standing there in the solution swap squares, both then wrong (the
+      // X of a wrong piece, the emulator audit of 2026-12-12).
+      final swap = (Platform.environment['RUBY_SWAP'] ?? '')
+          .split(':')
+          .where((String v) => v.isNotEmpty)
+          .map(int.parse)
+          .toList();
+      final at = <int>[...c.solution!];
+      if (swap.length == 4) {
+        int square(int r, int k) => c.grids.first.cellAt[r - 1][k - 1];
+        final a = at.indexOf(square(swap[0], swap[1]));
+        final b = at.indexOf(square(swap[2], swap[3]));
+        if (a >= 0 && b >= 0) {
+          final keep = at[a];
+          at[a] = at[b];
+          at[b] = keep;
+        } else if (a >= 0) {
+          // Nobody there: the first moves to it alone.
+          at[a] = square(swap[2], swap[3]);
+        }
+      }
       for (var p = 0; p < c.people.length; p++) {
-        s.place(p, c.solution![p]);
+        s.place(p, at[p]);
       }
       for (var g = 0; g < c.grids.length; g++) {
         // RUBY_GIF=<frames>: that many moments 0.1 s apart instead of the
         // still and the alive picture, from RUBY_T0 (else the first visit
         // of a creature, else 10 s), for the GIFs.
         final gif = int.tryParse(Platform.environment['RUBY_GIF'] ?? '');
-        final visits = LifePlan.of(
-          c,
-          g,
-          WeatherPlan.of(c, Mode.detective),
-        ).visits;
+        final visits = LifePlan.of(c, g, WeatherPlan.of(c, mode)).visits;
         final t0 =
             double.tryParse(Platform.environment['RUBY_T0'] ?? '') ??
             (visits.isEmpty
@@ -104,7 +137,7 @@ void main() {
                             session: s,
                             gridIndex: g,
                             onTapCell: (_) {},
-                            mode: Mode.detective,
+                            mode: mode,
                             life: t == null ? null : ValueNotifier<double>(t),
                           ),
                         ),

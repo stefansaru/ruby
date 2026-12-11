@@ -58,7 +58,11 @@ A top (`assets/art/tops/<name>.png`: the teapot, the screen, the till... that th
 blank table or counter, docs/Art.md 12.62, 12.67) follows the same grid as every other drawing:
 
 - **The canvas is exactly one board square: 32 x 32 art pixels, laid by the view at one square,
-  so its art pixel is the board's.** Never scaled down by the view.
+  so its art pixel is the board's.** Never scaled down by the view, but for one case: since the
+  emulator audit of 2026-12-12 (a cake wider than its bar), a table takes the first of its room's
+  tops that is no wider than its face and stands clear of its squares and of an area's name; only
+  when none does is one drawn smaller, by a whole number of device pixels an art pixel
+  (docs/features/BoardLife.md 12). A top never crosses its table's squares (it is cut there).
 - **The thing is drawn at its real size on that grid**: most 12 to 22 pixels across (a card
   terminal 12, a monitor with its keyboard 22), front and above like everything else (section 3),
   so a monitor shows its screen and stand, a teapot its spout, handle and lid.
@@ -313,15 +317,22 @@ below appear on top of objects above"; and on round 2, by multiple choice: **hea
 3. the shadows of every standing object, one layer (section 10);
 4. the objects, row by row from the top, each by the row its bottom stands on (in one row from
    the left);
-5. **every head** (and its look), after all the objects;
-6. the room names; the player's marks over all.
+5. the doors and windows (since 2026-12-12);
+6. **every head** (and its look), after all the objects and the openings;
+7. the room names (faint over a head they cannot leave); the player's marks; the X of a piece on a
+   wrong square over all.
 
 *Why:* a thing lower on the board is nearer the camera and covers what stands behind it (the farm
 pack's order, any top-down game's). The heads come last so that **a rise never hides a person**:
 in round 2's mock board, which drew each head with its row, the plant's rise covered Adam's chin
 and the wardrobe Carl's (output/scratch/more18/home_pilot_r2.png); the pieces are what the player
 reads first. The cost: a head may cover the top of a tall thing in the square below it, which is
-the lesser evil (the thing is still named by its square).
+the lesser evil (the thing is still named by its square). **The doors and windows go before the
+heads** since the emulator audit of 2026-12-12 (an open door's leaf drawn over Ginger's head on
+Christmas Easy 5, a window frame over Ben's chin on Normal 98): until then they were drawn over
+the people. **The X of a wrong piece is drawn last** (the same audit: it was hidden behind the
+front of the counter its person stood behind, on Normal 10), and **a room name over a head it
+cannot leave is drawn at 45%** (Anna under "Woods"; docs/features/BoardLife.md 12).
 
 ## 10. No shadow in a drawing; the game's shadow, shaped and lit
 
@@ -390,7 +401,7 @@ room.
 | train sway (2026-12-11, owner: "perhaps gentler" than a boat; the second phone review: "trains should have less bobbing") | the cars of a train, whole | each car moves across the track, at most 0.4 of a pixel, each a little behind the one before | a sine of 5 s |
 | falling water (2026-12-11, until the waterfall's frames are drawn) | the waterfall | a lit streak moves down its own water pixels | 4 states, 150 ms each |
 | ice glint | ice floor, ice hole, ice sculpture | a 3-pixel diagonal of `#ffffff` crosses the square | once every 6 to 9 s, 400 ms |
-| fire and candle flicker | fireplace, campfire, candle, lantern, stove, bread oven | its drawn frames (below) where they exist, else the flame's pixels cycle brass light -> red light -> brass base (a palette swap of the flame's own pixels); its light glides between 0.90 and 1.06 of itself (the second phone review: "flicker effect on the light") | 3 states, 120 to 200 ms each at random; the light a new level every 30 to 210 ms, eased |
+| fire and candle flicker | fireplace, campfire, candle, lantern, stove, bread oven | its drawn frames (below) where they exist, else the flame's pixels cycle brass light -> red light -> brass base (a palette swap of the flame's own pixels); its light glides between 0.84 and 1.10 of itself (the second phone review: "flicker effect on the light"; 0.90 to 1.06 until the emulator audit of 2026-12-12: "subtle") | 3 states, 80 to 240 ms each, unevenly, always another state than the last (since 2026-12-12; 120 to 200 ms, the same again one time in three, before); the light a new level every 30 to 210 ms, eased |
 | lamp glow | floor lamp, reading lamp, street lamp, lantern, the fir tree's lights | the light of APP-UX-037 breathes by plus or minus 3% | 3 s a breath |
 | chimney smoke | chimney, fireplace (outdoors), the sleigh shed's stove | 2 x 2 grey puffs rise 8 art pixels and fade | a puff every 1.5 s, each lives 2 s |
 
@@ -399,7 +410,7 @@ room.
 | Kind | Frames | Timing |
 |---|---|---|
 | fountain | 3 (`fountain_f1`..`f3`, `fountain_2_f1`..`f3`: the jet's crest at three heights, its drops falling; 2026-12-11) | 160 ms each, looping |
-| candle, candelabra (and any flame) | 3 (`candle_f1`..`f3`, `candle_2_f1`..`f3`: the flame upright, leaning left and short, leaning right and tall, each with a pale core; owner, 2026-12-11: "the flame should have 2-3 frames that change randomly and look like fire") | at random, 40 to 200 ms each, unevenly |
+| candle, candelabra (and any flame) | 3 (`candle_f1`..`f3`, `candle_2_f1`..`f3`: the flame upright, leaning left and short, leaning right and tall, each with a pale core; owner, 2026-12-11: "the flame should have 2-3 frames that change randomly and look like fire") | at random, 80 to 240 ms each, unevenly, never the same frame twice running (since the emulator audit of 2026-12-12; 40 to 200 ms, a third of the changes to the same frame, before) |
 | duck | 2 (`duck_f1` swimming, `duck_f2` head dipped to drink; round 3) | 600 ms each, a dip every 4 to 8 s; it also bobs (below) |
 | a cat's tail (the cat on the cat bed, the cat tree) | 3 (tail flick) | 180 ms each, every 4 to 8 s |
 | a flag (on a stall's or a ship's pole) | 3 (waving) | 200 ms each, looping |
@@ -419,10 +430,10 @@ the creature drawn small at its foot; round 3 drew them, `output/generated/style
 
 | Creature | Size (art px) | Frames | Where and how | Timing |
 |---|---|---|---|---|
-| sparrow | 14 x 11 | 3: sitting, wings up, wings down | sits on a tree's or a hedge's crown top; hops 1 px now and then, flaps (f2, f3, f2, f3, f1) before it hops | a hop every 6 to 12 s; a flap 4 x 100 ms |
+| sparrow | 14 x 11 | 3: sitting, wings up, wings down | sits on a tree's or a hedge's crown top; hops 1 px now and then, flaps (f2, f3, f2, f3, f1) before it hops; flies in and off flapping, from or to either side by the visit, facing the way it flies | a hop every 6 to 12 s; a flap 4 x 100 ms; a flight 1.2 s over 30 px (since 2026-12-12; 0.6 s over 18 before, unseen in the audit) |
 | butterfly | 12 x 9 | 2: open, closed | flies a slow figure-eight round a flowering plant (flower bush, flower bed, flower stall), about 11 x 6 px | wings 120 ms a frame; a loop in 4 s |
 | bee | 11 x 9 | 2: wings up, down | hovers beside the flowers of a flowering plant, a 1-pixel jitter | wings 80 to 100 ms; jitter every frame |
-| snail | 15 x 9 | 2: drawn in, stretched | creeps along the foot of a hedge, a fence or a plant, one pixel at a time, and turns back at its square's edge | 1 px every 0.8 s, the frames in turn |
+| snail | 15 x 9 | 2: drawn in, stretched | creeps on a free square (never on a plant or an object): beside a hedge, a fence or a plant, or on the grass; on a hard floor (stone, concrete, path, gravel, paving, cobble) only in a shower and up to 3 s after it (since the emulator audit of 2026-12-12); one pixel at a time, and turns back at its square's edge | 1 px every 0.8 s, the frames in turn |
 
 - At most **one creature per outdoor area at a time and three on the board**; each appears for
   8 to 20 s then leaves (the bird flies off its square's edge, the snail fades), a new one after

@@ -62,6 +62,20 @@ double artPixelOf(double cell, double dpr) {
   return exact;
 }
 
+/// The art pixel of a top drawn [share] of its size at most (under 1: it is
+/// wider than its table's face), from the board's art pixel [p] on a
+/// screen of [dpr]: a whole number of device pixels fewer where [p] is one
+/// (at least one device pixel), so that the top stays on the device's
+/// pixel grid; else [p] times [share] (the emulator audit of 2026-12-12: a
+/// cake wider than its bar). [p] itself where [share] is 1 or more.
+double shrunkPixel(double p, double dpr, double share) {
+  if (share >= 1) return p;
+  final device = p * dpr;
+  final whole = device.roundToDouble();
+  if ((device - whole).abs() > 1e-6) return p * share;
+  return math.max(1.0, (whole * share).floorToDouble()) / dpr;
+}
+
 /// How far a counter where staff stand is drawn below its place, how far
 /// the head of whoever stands behind it is lifted, and from how far down
 /// its square the counter is drawn again over that head, as shares of a
@@ -120,7 +134,16 @@ class BoardObjects {
     this.art, {
     required this.wallShare,
     this.dpr = 1,
+    this.labels = const <Rect>[],
   });
+
+  /// The boxes of the area names' tabs on this grid, in squares from the
+  /// grid's top left (a box from 0.5 to 2 across is half a square in from
+  /// the first column to the end of the second): a top on a table keeps out
+  /// of them where it can ([_topRects]; the emulator audit of 2026-12-12, a
+  /// plate hidden under "Restaurant" on Normal 94). Laid without people,
+  /// so that a top never moves as a piece is placed.
+  final List<Rect> labels;
 
   final CaseDef c;
   final GridGeometry g;
@@ -223,9 +246,9 @@ class BoardObjects {
   /// table of its room taking the n-th top of the room's list round and
   /// round (the first preferred) among those drawn. None for a table whose
   /// room's tops are none of them drawn: that table keeps its own drawing.
-  late final Map<int, List<ui.Image>> _tops = () {
+  late final Map<int, List<List<ui.Image>>> _tops = () {
     final art = this.art;
-    final out = <int, List<ui.Image>>{};
+    final out = <int, List<List<ui.Image>>>{};
     if (art == null) return out;
     final seen = <int, int>{};
     for (final group in objectsOf(c)) {
@@ -248,8 +271,15 @@ class BoardObjects {
       ];
       final count = group.length > 1 && lieOf(cells).corner ? 1 : group.length;
       final n = seen[first.area] = (seen[first.area] ?? -1) + 1;
-      out[group.first] = <ui.Image>[
-        for (var i = 0; i < count; i++) drawn[(n + i) % drawn.length],
+      // Each place its own top first, then the room's others in their
+      // order: one too wide for the table's face gives way to the next
+      // that fits ([_topRects]; the emulator audit of 2026-12-12).
+      out[group.first] = <List<ui.Image>>[
+        for (var i = 0; i < count; i++)
+          <ui.Image>[
+            for (var k = 0; k < drawn.length; k++)
+              drawn[(n + i + k) % drawn.length],
+          ],
       ];
       seen[first.area] = n + count - 1;
     }
@@ -266,14 +296,30 @@ class BoardObjects {
   /// one square, at the board's art pixel, any other at [topShare] of a
   /// square (the second phone review of 2026-12-11: "in a weird position
   /// at the bottom of the countertop", "drawn too small").
+  ///
+  /// Since the emulator audit of 2026-12-12 (tops over the wall into the
+  /// room above, a cake wider than its bar, a plate under a name):
+  ///
+  /// - a top steps down towards the face's front edge (its foot never past
+  ///   it) until it is under the top of its table's squares and out of the
+  ///   box of an area's name ([labels]), then aside along its part out of
+  ///   a name's box; what still rises past the squares is cut by
+  ///   [paintLayout];
+  /// - each place takes the first of its tops (its own, then the room's
+  ///   others) that is no wider than its part of the face and stands clear
+  ///   so; else, of all of them, each no wider than the part (drawn
+  ///   smaller where need be, its art pixel a whole number of device pixels
+  ///   fewer, [shrunkPixel], so it stays on the board's pixel grid), the
+  ///   one least hidden (cut, or under a name).
   List<(ui.Image, Rect)> _topRects(
-    List<ui.Image> tops,
+    List<List<ui.Image>> tops,
     ui.Image image,
     Offset centre,
     Size size,
     int turns,
     bool flipX,
     bool flipY,
+    List<int> group,
   ) {
     final seen = art?.figureBox(image) ?? const Rect.fromLTRB(0, 0, 1, 1);
     final face =
@@ -282,9 +328,41 @@ class BoardObjects {
     // Along the face's longer side, in the drawing's own frame.
     final along = face.width * size.width >= face.height * size.height;
     final p = artPixelOf(g.cell, dpr);
+    // A point of the drawing (shares of its canvas) on the board.
+    Offset on(double u, double v) {
+      var d = Offset((u - 0.5) * size.width, (v - 0.5) * size.height);
+      if (flipX) d = Offset(-d.dx, d.dy);
+      if (flipY) d = Offset(d.dx, -d.dy);
+      for (var k = 0; k < turns % 4; k++) {
+        d = Offset(-d.dy, d.dx);
+      }
+      return centre + d;
+    }
+
+    // The table's own squares, and the names' boxes on this grid.
+    var squares = g.rectOf(c.cells[group.first].row, c.cells[group.first].col);
+    for (final i in group) {
+      squares = squares.expandToInclude(
+        g.rectOf(c.cells[i].row, c.cells[i].col),
+      );
+    }
+    final origin = g.rectOf(0, 0).topLeft;
+    final names = <Rect>[
+      for (final l in labels)
+        Rect.fromLTRB(
+          origin.dx + l.left * g.cell,
+          origin.dy + l.top * g.cell,
+          origin.dx + l.right * g.cell,
+          origin.dy + l.bottom * g.cell,
+        ),
+    ];
+    double sideOf(ui.Image top) =>
+        top.width == gridArt ? gridArt * p : g.cell * topShare;
+    Rect bodyOf(ui.Image top) =>
+        art?.figureBox(top) ?? const Rect.fromLTRB(0, 0, 1, 1);
     final out = <(ui.Image, Rect)>[];
-    for (var i = 0; i < tops.length; i++) {
-      final n = tops.length;
+    final n = tops.length;
+    for (var i = 0; i < n; i++) {
       final part = along
           ? Rect.fromLTRB(
               face.left + face.width * i / n,
@@ -298,30 +376,92 @@ class BoardObjects {
               face.right,
               face.top + face.height * (i + 1) / n,
             );
-      var d = Offset(
-        (part.center.dx - 0.5) * size.width,
-        (part.top + part.height * 0.8 - 0.5) * size.height,
+      // The part on the board, whichever way the table is turned.
+      final shown = Rect.fromPoints(
+        on(part.left, part.top),
+        on(part.right, part.bottom),
       );
-      if (flipX) d = Offset(-d.dx, d.dy);
-      if (flipY) d = Offset(d.dx, -d.dy);
-      for (var k = 0; k < turns % 4; k++) {
-        d = Offset(-d.dy, d.dx);
+      final foot = on(part.center.dx, part.top + part.height * 0.8);
+      // A top [t] at [side]: laid on the face, stepped down towards its
+      // front edge (never past it) out of a name's box and below the top
+      // of the table's squares, then aside along its part out of a name's
+      // box; with the share of it then still hidden by either.
+      (Rect, double) place(ui.Image t, double side) {
+        final body = bodyOf(t);
+        var at = Rect.fromLTWH(
+          foot.dx - body.center.dx * side,
+          foot.dy - body.bottom * side,
+          side,
+          side,
+        );
+        // The visible part of the top on the board.
+        Rect visible(Rect r) => Rect.fromLTRB(
+          r.left + body.left * side,
+          r.top + body.top * side,
+          r.left + body.right * side,
+          r.top + body.bottom * side,
+        );
+        final room = math.max(0.0, shown.bottom - foot.dy);
+        final v = visible(at);
+        var down = math.max(0.0, squares.top - v.top);
+        for (final l in names) {
+          if (l.overlaps(v.translate(0, down))) {
+            down = math.max(down, l.bottom - v.top);
+          }
+        }
+        at = at.translate(0, math.min(down, room));
+        for (final l in names) {
+          final w = visible(at);
+          if (!l.overlaps(w)) continue;
+          if (l.right + w.width <= shown.right) {
+            at = at.translate(l.right - w.left, 0);
+          } else if (l.left - w.width >= shown.left) {
+            at = at.translate(l.left - w.right, 0);
+          }
+        }
+        // How much of it is hidden: cut above the squares or under a name.
+        final w = visible(at);
+        var hidden = math.max(0.0, squares.top - w.top) * w.width;
+        for (final l in names) {
+          final o = l.intersect(w);
+          if (o.width > 0.01 && o.height > 0.01) hidden += o.width * o.height;
+        }
+        return (at, hidden / math.max(1e-9, w.width * w.height));
       }
-      final top = tops[i];
-      final side = top.width == gridArt ? gridArt * p : g.cell * topShare;
-      final body = art?.figureBox(top) ?? const Rect.fromLTRB(0, 0, 1, 1);
-      final foot = centre + d;
-      out.add((
-        top,
-        _snap(
-          Rect.fromLTWH(
-            foot.dx - body.center.dx * side,
-            foot.dy - body.bottom * side,
-            side,
-            side,
-          ),
-        ),
-      ));
+
+      // How large [t] may be drawn across its part: its own size, or
+      // smaller on whole device pixels ([shrunkPixel]) when it is wider.
+      double sizeOf(ui.Image t) {
+        final side = sideOf(t);
+        final needed = bodyOf(t).width * side;
+        if (needed <= shown.width + 0.01 || t.width != gridArt) return side;
+        return gridArt * shrunkPixel(p, dpr, shown.width / needed);
+      }
+
+      // The first top that fits across at its own size and stands clear;
+      // else, of all drawn no wider than the part (smaller where need be),
+      // the one least hidden, the first of those alike.
+      bool across(ui.Image t) =>
+          bodyOf(t).width * sideOf(t) <= shown.width + 0.01;
+      (ui.Image, Rect)? chosen;
+      for (final t in tops[i].where(across)) {
+        final (at, hidden) = place(t, sideOf(t));
+        if (hidden < 0.001) {
+          chosen = (t, at);
+          break;
+        }
+      }
+      if (chosen == null) {
+        var least = double.infinity;
+        for (final t in tops[i]) {
+          final (at, hidden) = place(t, sizeOf(t));
+          if (hidden < least - 0.001) {
+            least = hidden;
+            chosen = (t, at);
+          }
+        }
+      }
+      out.add((chosen!.$1, _snap(chosen.$2)));
     }
     return out;
   }
@@ -428,7 +568,16 @@ class BoardObjects {
         kind: name,
         tops: blank == null || top == null
             ? const <(ui.Image, Rect)>[]
-            : _topRects(top, single, dest.center, dest.size, 0, turn, false),
+            : _topRects(
+                top,
+                single,
+                dest.center,
+                dest.size,
+                0,
+                turn,
+                false,
+                group,
+              ),
       );
     }
     // A long object on one square only (a hand-written case may have one;
@@ -567,6 +716,7 @@ class BoardObjects {
               long.turns,
               long.flipX,
               long.flipY,
+              group,
             ),
     );
   }
@@ -580,13 +730,26 @@ class BoardObjects {
     if (lowCounter(l.group)) canvas.translate(0, g.cell * behindDrop);
     // The blank table, then its tops over it, upright.
     _paintTurned(canvas, l, with_);
-    for (final (top, at) in l.tops) {
-      canvas.drawImageRect(
-        top,
-        Rect.fromLTWH(0, 0, top.width.toDouble(), top.height.toDouble()),
-        at,
-        with_ ?? paint,
-      );
+    if (l.tops.isNotEmpty) {
+      // Each top on its table's own squares only: never over the wall into
+      // the room above (the emulator audit of 2026-12-12), whatever rise
+      // the table's drawing has.
+      final own = Path();
+      for (final i in l.group) {
+        own.addRect(g.rectOf(c.cells[i].row, c.cells[i].col));
+      }
+      canvas
+        ..save()
+        ..clipPath(own);
+      for (final (top, at) in l.tops) {
+        canvas.drawImageRect(
+          top,
+          Rect.fromLTWH(0, 0, top.width.toDouble(), top.height.toDouble()),
+          at,
+          with_ ?? paint,
+        );
+      }
+      canvas.restore();
     }
     canvas.restore();
   }

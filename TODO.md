@@ -1310,6 +1310,20 @@ in docs/History.md). Every item named here says what is left.
   on top of a bush, with see-through bodies; (7) area labels and window frames over heads;
   the L corner bench's tall arm reads as a standing plank (art); (8) the candle's flicker
   subtle; no flying bird seen.
+  - **Done (2026-12-12, the board view; docs/features/BoardLife.md 12, pictures
+    `output/scratch/more40/`):** (1) and the window of (7): doors and windows drawn before
+    every head; (2) the X of a wrong piece drawn last, over everything; (7) a name over a head
+    it cannot leave drawn at 45% (the agent's choice: moving it would set it mid-area or beside
+    another name); (4) and (5): a top cut at its table's own squares, stepped down out of a
+    name's box and under its squares' top, the room's next top taken when one is too wide or
+    too tall, else the least hidden drawn smaller on whole device pixels; (6) snails only on
+    free squares (beside a plant, never on it), on a hard floor only in a shower and up to
+    3 s after; (8) the flame's light 0.84 to 1.10, its frames 80 to 240 ms and always another
+    frame; the sparrow flies in and off over 1.2 s from either side, facing its way. **Left:**
+    the snail's see-through body is the drawing's (its body in the gravel's taupes, art); (3)
+    and the corner bench are art; **to rule (owner):** on a counter lying down the board (Easy
+    70) every top is wider than its narrow face and is drawn at about half its pixel: a top
+    drawn for narrow faces, or a little overhang allowed?
 - **The new sounds (merged 2026-12-12 as 3425200; `output/scratch/sounds/`), ruled by
   multiple choice:** the Detective call `detective_sting` (four notes) kept; if the board's
   clicks still feel late on the phone, the code may ask for each a frame or two early; the
