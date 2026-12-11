@@ -44,6 +44,20 @@ The Romanian statements and the glossary's card said "behind" a counter as "dup�
 ("Bea era după tejghea"; agent draft of 2026-12-11, GEN-099). The owner, the same night
 (batch 8): "în spatele tejghelei" everywhere, statements and card, with the genitive
 (`roBehindGenitives`).
+### 2026-12-11, night: the walk of a wrong placement (2026-12-01 to 2026-12-11)
+
+When a piece stood on a square that broke none of its own statements and shared no line
+with anybody placed right (reason (c), docs/features/Hints.md), the hint took the piece
+off in thought and walked the solver's steps that rule that square out, from the people
+placed right, until one took it away; from 2026-12-09 (R11 a, campaign D F08) the walk
+opened "This square breaks none of **Cora**'s statements; here is why it is still
+wrong:", and it closed "So this square is not one of those left for **Cora**." A step of
+that walk could say where somebody not yet placed stands ("**Ben** is on **column 2,
+row 3**, so ..."; TODO 130). The owner, the night of 2026-12-11 by multiple choice
+(batch 1): "a hint about a wrong placement says only that other statements rule the
+square out, never another person's square". Since then the hint says "This square
+doesn't fit: other statements rule it out." and the take-off line, with no marks
+(`Wording.hintRuledOut`; `hintBreaksNone` and `hintNotAmong` left every language).
 
 ### 2026-12-11: the printed books' cases frozen in the app (2026-12-09 to 2026-12-11)
 

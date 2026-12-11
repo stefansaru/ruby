@@ -209,15 +209,8 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
   }
 
   @override
-  String hintNotAmong(CaseDef c, int person, Mode mode) =>
-      'So this square is not one of those left for '
-      '${piece(c, person, mode)}.';
-
-  /// Owner, 2026-12-09, R11 a.
-  @override
-  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
-      "This square breaks none of ${piece(c, person, mode)}'s statements; "
-      'here is why it is still wrong:';
+  String hintRuledOut(CaseDef c, int person, Mode mode) =>
+      "This square doesn't fit: other statements rule it out.";
 
   /// "Only **Frosty** can still be on a **log**." (owner, 2026-12-09, R12 a.)
   @override

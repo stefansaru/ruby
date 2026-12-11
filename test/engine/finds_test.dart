@@ -158,8 +158,10 @@ void main() {
         (CaseDef c) =>
             findOf(c).key == 'ruby' &&
             c.people.length > 4 &&
-            List<int>.generate(c.kinds.length, (k) => k)
-                .any((int k) => oneVehicle(c, k)),
+            List<int>.generate(
+              c.kinds.length,
+              (k) => k,
+            ).any((int k) => oneVehicle(c, k)),
       );
       final rug = List<int>.generate(
         c.kinds.length,
@@ -250,7 +252,6 @@ void main() {
           final hint = <String>[
             words.hintOneLeft(c, v, mode),
             words.hintOnlyLeft(c, v, mode),
-            words.hintNotAmong(c, v, mode),
           ].map(plain).toList();
           final wrong = plain(words.hintTakeOff(c, v, mode));
           // A thing has no name of somebody anywhere; nor, since

@@ -109,7 +109,7 @@ The members of `Wording`, by group:
 - **a case:** `clue` (a statement), `rules` (plain sentences, shown behind a lightbulb; `ruleLine`, which put "Rule: " before each, was removed on 2026-12-05, owner, problem 86, APP-UX-027), `silentLine` (`victimLine` until 2026-12-02), `solvedLine`,
   `pieceTitle`, `traitsNote`, `howToPlay` (the books);
 - **hints** (the walk on the grid, 2026-12-01): `step`, `hintTaken`, `hintOneLeft`,
-  `hintOnlyLeft`, `hintWrongStatement`, `hintWrongClash`, `hintNotAmong`, `hintTakeOff`,
+  `hintOnlyLeft`, `hintWrongStatement`, `hintWrongClash`, `hintRuledOut`, `hintTakeOff`,
   `hintStepOf`, `hintLastButton`, `hintPreviousButton`, `wrongSquare` (the line of a piece
   on a wrong square, 2026-12-02);
 - **the glossary:** `termTitle`, `termText`, `glossaryLabel`, the words of an object's

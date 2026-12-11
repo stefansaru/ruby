@@ -90,7 +90,7 @@ Read this if you saw an earlier version of this guide or of `words.dart`.
   | `hintOnlyLeft(c, person, mode)` | "Only this square is left for **Cora**." |
   | `hintWrongStatement(c, person, clue, mode)` | "**Cora** said: She was beside a **boat**. This square does not fit that statement." (the first sentence is what `step` says of that statement) |
   | `hintWrongClash(c, person, other, clash, mode)` | `Clash.row`: "**Ben** is already in this row, so **Cora** cannot be."; `Clash.column`: "... in this column ..."; `Clash.touch`: "**Ben** is on a square next to this one, and no two were next to each other." |
-  | `hintNotAmong(c, person, mode)` | "So this square is not one of those left for **Cora**." |
+  | `hintRuledOut(c, person, mode)` | "This square doesn't fit: other statements rule it out." |
   | `hintTakeOff(c, person, mode)` | "Take **Cora** off this square and place her elsewhere." ("him"; "it" for a thing in the silent place) |
 
   `step` is unchanged in what it is, but two of its sentences read differently:
@@ -159,7 +159,7 @@ help; no gore, no slang.
 | `lib/engine/lang/xx/xx.dart` | Starts as a stub (the six are written). Becomes `class WordingXx extends WordingBase with ...`. Holds `language`, `ready`, and the terminology table as a comment at the top. |
 | `lib/engine/lang/xx/xx_names.dart` | Your noun type and the tables: objects, areas, grids, places, looks, finds, lost things, door and window, title nouns and adjectives. |
 | `lib/engine/lang/xx/xx_statements.dart` | `clue`, `rules`. |
-| `lib/engine/lang/xx/xx_story.dart` | `silentLine`, `solvedLine`, `pieceTitle`, `traitsNote`, `howToPlay`, and the hints: `step`, `hintTaken`, `hintOneLeft`, `hintOnlyLeft`, `hintWrongStatement`, `hintWrongClash`, `hintNotAmong`, `hintTakeOff`, `hintStepOf` (`hintLastButton` is a screen label). |
+| `lib/engine/lang/xx/xx_story.dart` | `silentLine`, `solvedLine`, `pieceTitle`, `traitsNote`, `howToPlay`, and the hints: `step`, `hintTaken`, `hintOneLeft`, `hintOnlyLeft`, `hintWrongStatement`, `hintWrongClash`, `hintRuledOut`, `hintTakeOff`, `hintStepOf` (`hintLastButton` is a screen label). |
 | `lib/engine/lang/xx/xx_ui.dart` | Every label, button and notice; `lessonWord`; `squareName` may live here or with the statements. |
 | `lib/engine/lang/xx/xx_glossary.dart` | `termTitle`, `termText`. |
 | `lib/engine/lang/xx/xx_lessons.dart` | The lesson table. |
@@ -462,7 +462,7 @@ The analyser lists every member still missing as soon as your class no longer ex
 - `hintWrongStatement(...)`: Why [person] is on a wrong square: statement [clue] of theirs (an index into the case's clues) is not true there.
 - `hintWrongClash(...)`: Why [person] is on a wrong square: [other], who is placed right, is in the same row or column, or touches them in a no-touch case.
 - `wrongSquare(...)`: The line on the card of a piece on a wrong square: "Wrong square: " and the first reason a hint would give, the square as the subject ("Wrong square: this square is not in row 3."; APP-GAM-015, 2026-12-03).
-- `hintNotAmong(...)`: After the steps that ruled the square out: "So this square is not one of those left for **Cora**.".
+- `hintRuledOut(...)`: A wrong placement that breaks none of the person's statements and clashes with nobody: "This square doesn't fit: other statements rule it out." (2026-12-11, TODO 130).
 - `hintTakeOff(...)`: What ends every hint about a wrong placement: "Take **Cora** off this square and place her elsewhere.".
 - `hintStepOf(...)`: "Step 2 of 5" in the bar of a hint.
 - `hintLastButton`: The button in the bar of a long hint that goes straight to its last step: "Last step".
@@ -552,7 +552,7 @@ New in the fifth round: `soundLabel` ("Sound", a checked menu entry; keep it sho
 All are built from the case, the person and the story, so your code can make them
 agree; none is a table of strings.
 
-- `hintOneLeft`, `hintOnlyLeft`, `hintNotAmong` name the piece: a person ("**Cora**"), a
+- `hintOneLeft`, `hintOnlyLeft` name the piece: a person ("**Cora**"), a
   cat, or a thing with its article ("the **wallet**", "the **star**"). English has
   `piece(c, p, mode)` for it; yours needs the same with the case your preposition asks
   for ("for Cora", "pour Cora", "dla Cory").

@@ -239,15 +239,8 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
   }
 
   @override
-  String hintNotAmong(CaseDef c, int person, Mode mode) =>
-      'Así que esta casilla no es una de las que quedan para '
-      '${piece(c, person, mode)}.';
-
-  /// R11 a (owner, 2026-12-09); agent draft.
-  @override
-  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
-      'Esta casilla no contradice ninguna declaración '
-      '${piece(c, person, mode, de: true)}. Aun así, hay que descartarla:';
+  String hintRuledOut(CaseDef c, int person, Mode mode) =>
+      'Esta casilla no encaja: otras declaraciones la descartan.';
 
   /// "Ya solo **Frosty** puede estar sobre un **tronco**." (R12 a,
   /// owner, 2026-12-09; agent draft.)

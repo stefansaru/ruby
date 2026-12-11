@@ -289,16 +289,8 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   }
 
   @override
-  String hintNotAmong(CaseDef c, int person, Mode mode) =>
-      'Portanto, este quadrado não é um dos que sobram '
-      '${quem(c, person, mode, prep: 'para')}.';
-
-  /// R11 a (owner, 2026-12-09); agent draft.
-  @override
-  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
-      'Este quadrado não contraria nenhuma afirmação '
-      '${quem(c, person, mode, prep: 'de')}. Mesmo assim, está errado. Veja '
-      'por quê:';
+  String hintRuledOut(CaseDef c, int person, Mode mode) =>
+      'Este quadrado não serve: outras afirmações o descartam.';
 
   /// "Só **Frosty** ainda pode estar em um **tronco**." (R12 a, owner,
   /// 2026-12-09; agent draft.)

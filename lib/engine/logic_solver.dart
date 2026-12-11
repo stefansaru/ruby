@@ -196,7 +196,7 @@ LogicResult solveLogic(
   LogicResult? winner;
   int? winnerLie;
   final steps = <LogicStep>[];
-  for (final lie in c.statements) {
+  for (final lie in liarCandidates(c, fixed)) {
     final clues = List<Clue>.of(c.clues);
     clues[lie] = negate(clues[lie]);
     final r = _Solver(c, clues, Technique.whatIf, fixed).run();
@@ -230,6 +230,52 @@ LogicResult solveLogic(
     pos: winner.pos,
     lie: winnerLie,
   );
+}
+
+/// The statements of the liar case [c] that may be its lie, with the
+/// people of [fixed] where they stand (owner, 2026-12-11, night, batch 1,
+/// TODO 133: "the liar split uses the people placed"). A statement their
+/// squares break is the lie: when there is one, it is the only one tried.
+/// A statement their squares make true is not the lie: it is not tried.
+/// With nobody placed, every statement, so the packs, solved from the
+/// empty board (GEN-014), are what they were. Before, the split tried
+/// every statement from every board, and from some boards an assumption
+/// neither solved nor ran into a contradiction: the hint then had no
+/// steps to tell ("Only this square is left for **Vixen**.").
+List<int> liarCandidates(CaseDef c, Map<int, int> fixed) {
+  final all = c.statements;
+  if (fixed.isEmpty) return all;
+  final broken = <int>[
+    for (final i in all)
+      if (brokenBy(c, c.clues[i], fixed)) i,
+  ];
+  if (broken.isNotEmpty) return broken;
+  return <int>[
+    for (final i in all)
+      if (!brokenBy(c, negate(c.clues[i]), fixed)) i,
+  ];
+}
+
+/// True when [clue] cannot hold with the people of [fixed] where they
+/// stand: a piece of it about them alone fails (a square of one of them,
+/// a pair of them, or a count over people all of them placed).
+bool brokenBy(CaseDef c, Clue clue, Map<int, int> fixed) {
+  final a = Atoms(c, <Clue>[clue], rules: false);
+  for (final x in a.unary) {
+    final at = fixed[x.person];
+    if (at != null && !x.test.test(c, at)) return true;
+  }
+  for (final x in a.binary) {
+    final at = fixed[x.p];
+    final other = fixed[x.q];
+    if (at != null && other != null && !x.ok(at, other)) return true;
+  }
+  for (final x in a.counts) {
+    if (!x.people.every(fixed.containsKey)) continue;
+    final n = x.people.where((int q) => x.test.test(c, fixed[q]!)).length;
+    if (n != x.n) return true;
+  }
+  return false;
 }
 
 /// The liar case [c], whose false statement is [lie], solved again for a

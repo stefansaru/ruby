@@ -794,8 +794,8 @@ List<Saying> catalogue() {
       (w, x) => w.hintWrongClash(x, 0, x.silent, Clash.column, t.mode),
     );
     hint(
-      'a wrong placement of the silent one: the steps ruled the square out',
-      (w, x) => w.hintNotAmong(x, x.silent, t.mode),
+      'a wrong placement of the silent one: other statements rule it out',
+      (w, x) => w.hintRuledOut(x, x.silent, t.mode),
     );
     hint(
       'a wrong placement of the silent one: take it off',
@@ -971,15 +971,9 @@ List<Saying> catalogue() {
         );
       }
       hint(
-        'a wrong placement, $who: the steps ruled the square out',
-        (Wording w) => w.hintNotAmong(d, person, mode),
-        on: (Wording w, CaseDef r) => w.hintNotAmong(r, person, mode),
-      );
-      // R11 a (2026-12-09): before the steps of a bare "Wrong square.".
-      hint(
-        'a wrong placement, $who: none of their statements is broken',
-        (Wording w) => w.hintBreaksNone(d, person, mode),
-        on: (Wording w, CaseDef r) => w.hintBreaksNone(r, person, mode),
+        'a wrong placement, $who: other statements rule it out',
+        (Wording w) => w.hintRuledOut(d, person, mode),
+        on: (Wording w, CaseDef r) => w.hintRuledOut(r, person, mode),
       );
       // R12 a (2026-12-09): the premise of a counting step.
       for (final kind in <int>[0, 1]) {

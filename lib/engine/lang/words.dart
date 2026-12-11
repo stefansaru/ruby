@@ -439,14 +439,12 @@ abstract class Wording {
     Mode mode,
   );
 
-  /// After the steps that ruled the square out: "So this square is not
-  /// one of those left for **Cora**."
-  String hintNotAmong(CaseDef c, int person, Mode mode);
-
-  /// The first step of the hint on a square whose card says only "Wrong
-  /// square.": "This square breaks none of **Cora**'s statements; here is
-  /// why it is still wrong:" (owner, 2026-12-09, R11 a).
-  String hintBreaksNone(CaseDef c, int person, Mode mode);
+  /// A wrong placement that breaks none of the person's own statements
+  /// and shares no line with anybody placed right: "This square doesn't
+  /// fit: other statements rule it out." Nothing more: the steps that
+  /// rule it out could give away the square of somebody not yet placed
+  /// (owner, 2026-12-11, night, batch 1, TODO 130).
+  String hintRuledOut(CaseDef c, int person, Mode mode);
 
   /// What a counting step rests on: "Only **Frosty** can still be on a
   /// **log**.", "Only **Ben** and **Cora** can still be on a **chair**."

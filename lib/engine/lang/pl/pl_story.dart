@@ -265,16 +265,8 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
   }
 
   @override
-  String hintNotAmong(CaseDef c, int person, Mode mode) =>
-      'Czyli to pole nie jest jednym z tych, które zostały dla '
-      '${piece(c, person, mode, kase: Case.gen)}.';
-
-  /// R11 a (owner, 2026-12-09); agent draft.
-  @override
-  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
-      'To pole nie przeczy żadnej wypowiedzi '
-      '${piece(c, person, mode, kase: Case.gen)}, ale i tak odpada. Oto '
-      'dlaczego:';
+  String hintRuledOut(CaseDef c, int person, Mode mode) =>
+      'To pole nie pasuje: wykluczają je inne wypowiedzi.';
 
   /// "Tylko **Frosty** może jeszcze być na **pniu**." (R12 a, owner,
   /// 2026-12-09; agent draft.)

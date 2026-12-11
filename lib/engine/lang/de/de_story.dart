@@ -212,15 +212,8 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
   }
 
   @override
-  String hintNotAmong(CaseDef c, int person, Mode mode) =>
-      'Also gehört dieses Feld nicht zu denen, die '
-      '${pieceFuer(c, person, mode)} übrig sind.';
-
-  /// R11 a (owner, 2026-12-09); agent draft.
-  @override
-  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
-      'Dieses Feld widerspricht keiner Aussage von '
-      '${piece(c, person, mode, k: DeCase.dat)}. Trotzdem scheidet es aus:';
+  String hintRuledOut(CaseDef c, int person, Mode mode) =>
+      'Dieses Feld passt nicht: Andere Aussagen schließen es aus.';
 
   /// "Nur **Frosty** kann noch auf einem **Baumstamm** sein." (R12 a,
   /// owner, 2026-12-09; agent draft.)
