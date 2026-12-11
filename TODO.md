@@ -1147,6 +1147,10 @@ in docs/History.md). Every item named here says what is left.
     `fountain_2_f1`..`f3`; the deck hatch (`deck_hatch.png`, `_2`) in place of the rope coil.
     Sheets `output/scratch/more32/`. The art test awaits "rope coil" and "rose bush" until the
     renames land.
+  - [x] **Done 2026-12-11, night (the rulings on more32, docs/Art.md 12.71):** the open door at
+    60 degrees approved; the deck hatch in metal grey with a big bar handle; the berry bush with
+    pointed leaves, many small berries and hanging bunches; the candelabra in light brass. Sheets
+    `output/scratch/more34/`.
 - **The sounds reworked (owner, 2026-12-11, evening, in words):** "also i think the sounds need
   some improvement ... sounds are not realtime. They sound a bit off after the objects appear
   when the grid is started. Please try to sync the beep in the audio with what is seen on the

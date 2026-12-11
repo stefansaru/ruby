@@ -2714,3 +2714,7 @@ phone; committed and pushed.
     face styles shown, C and one head template chosen (docs/ArtStyle.md 13.1);
     `people_heads/victim.png` deleted (the art test counts 52 heads). The heads themselves
     are being drawn again from AI sheets (a first redraw by rule was rejected).
+- **The owner's rulings on the sheets of 12.69 (2026-12-11, night):** the deck hatch in metal
+  grey with a big bar handle; the berry bush drawn again with pointed jagged leaves, many small
+  berries and hanging bunches; the candelabra (`candle_2.png` and its three frames) in light
+  brass. docs/Art.md 12.71. Review sheets `output/scratch/more34/`.
