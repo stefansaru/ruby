@@ -1,7 +1,7 @@
 # APP-UX-038 — The Board Drawn to the Style Guide: Objects Row by Row and Heads Last, Shadows Shaped and Lit, Reflections on Ice and Water, Floats, Flames, Creatures and Weather, Still With Reduced Motion
 
 **Tags:** UX, Look, Grid, Art, Motion
-**Status:** 🟡 Built, not judged on a phone (2026-12-11; every rule below ruled by the owner that day, the numbers the style guide's)
+**Status:** 🟡 Built, not judged on a phone (2026-12-11; every rule below ruled by the owner that day, the numbers the style guide's; point 7 added the same evening from the second phone review)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
 **NORM Sources:** (derived; no normative register exists yet)
 
@@ -24,9 +24,9 @@ whole account in [features/BoardLife.md](../../../features/BoardLife.md)):
    and water.
 4. **Reflections** (owner, by multiple choice: "ice and water"; on round 3, "heads reflect too"): a
    still flipped copy at 0.30 fading over 16 art pixels under every object and drawn piece on ice; a
-   wavy one over 12 under every float and piece on water.
-5. **What moves**: floats bob 1 art pixel over 2.4 s; flames flicker by their own pixels; water
-   shimmers; ice glints; lamps breathe 3%; chimneys smoke; drawn frames play by the guide's timings;
+   wavy, darker one at 0.45 over 16 under every float (from its water line) and piece on water (point 7).
+5. **What moves**: floats bob 1 art pixel over 2.4 s; flames flicker by their own pixels; calm
+   waves drift and sway on the water (point 7); ice glints; lamps breathe 3%; chimneys smoke; drawn frames play by the guide's timings;
    a sparrow, a butterfly, a bee or a snail visits the plants outdoors (at most one an area and three
    a board, never on a square with a head or a hint's mark); rain or snow falls now and then on the
    areas in the open only, by mode (Christmas snow in about two cases of three; Detective and Cats one
@@ -35,6 +35,24 @@ whole account in [features/BoardLife.md](../../../features/BoardLife.md)):
 6. **The Motion switch** (APP-UX-020: the phone's reduced motion; "no new entry"): with it, nothing
    of 5 moves or shows. The tests' boards are still unless a test gives the grid its seconds
    (`BoardLife.allowed`, turned on by the app's `main` only).
+7. **The second phone review** (owner, 2026-12-11, evening; TODO.md "The second phone review";
+   features/BoardLife.md section 10): the water's waves sway left and right ("perhaps the wave
+   should move slightly left and right, please research better water effects"), arcs over still
+   streaks, with a lit shore and soft glints, never a blink; a float's reflection starts at its
+   water line, darker, 0.45 over 16 ("objects (boat) should have a reflection in the water"); a
+   bird faces the way it flies ("bird should not fly backwards"); a snail anywhere on the grass
+   outdoors and, after a shower, on stone, concrete or paving outdoors; a drawing's frames
+   `<name>_f1`... play when they exist, a flame's at random and unevenly ("2-3 frames that change
+   randomly"), a fountain's in order, and a flame's light flickers gently ("flicker effect on the
+   light"); the tops of a blank table stand on its top face at one square, at the board's art
+   pixel, one a square of a straight table ("the same pixel size as the rest of the drawing";
+   "under the table"); a diving board's foot square paved ("no ground underneath"); the plank
+   bridge centred ("off-center"); a gravel path and a forest floor of moss and needles painted by
+   code ("The path tiles look a bit odd"; "the floor on the Evergreens looks weird"); a train's
+   cars sway 0.4 of a pixel over 5 s ("trains should have less bobbing"); a shadow starts at the
+   foot of what casts it, the push growing with the height ("It should start from the tree
+   trunk"), and a cornered thing casts each arm from its own foot ("the shadow of the hedge looks
+   off").
 
 ## Why
 The owner's rulings of 2026-12-11 on the style guide and its pilot (TODO.md: "A style guide for the
@@ -51,6 +69,7 @@ and snow are fine", the amounts "both OK").
 - [x] Weather seeded by the case, at the guide's rates, only on the squares in the open (`test/widgets/board_life_test.dart`)
 - [x] With motion off no creature, no bob, no weather; the clock does not start with reduced motion or in a test (`test/widgets/board_life_test.dart`)
 - [x] Pictures: `output/scratch/more21/board_life/` (`test/widgets/board_life_shots_test.dart`)
+- [x] The second phone review's points (7): `test/widgets/board_review2_test.dart`, `test/widgets/board_ground_test.dart`; pictures and GIFs `output/scratch/more26/`
 - [ ] Judged on a phone by the owner, and the cost on a low-end phone looked at
 
 ## Implementation

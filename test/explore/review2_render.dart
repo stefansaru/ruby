@@ -3,6 +3,7 @@
 //   RUBY_SHOTS=... flutter test test/explore/review2_render.dart
 // Not a gate (no _test suffix).
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -10,13 +11,13 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
-import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/board_life.dart';
 import 'package:ruby/widgets/case_grid.dart';
 
 import '../support/fonts.dart';
@@ -58,7 +59,25 @@ void main() {
         s.place(p, c.solution![p]);
       }
       for (var g = 0; g < c.grids.length; g++) {
-        for (final t in <double?>[null, 3.0]) {
+        // RUBY_GIF=<frames>: that many moments 0.1 s apart instead of the
+        // still and the alive picture, from RUBY_T0 (else the first visit
+        // of a creature, else 10 s), for the GIFs.
+        final gif = int.tryParse(Platform.environment['RUBY_GIF'] ?? '');
+        final visits = LifePlan.of(
+          c,
+          g,
+          WeatherPlan.of(c, Mode.detective),
+        ).visits;
+        final t0 =
+            double.tryParse(Platform.environment['RUBY_T0'] ?? '') ??
+            (visits.isEmpty
+                ? 10.0
+                : visits.map((v) => v.$2).reduce(math.min) - 0.3);
+        final times = gif == null
+            ? <double?>[null, 3.0]
+            : <double?>[for (var n = 0; n < gif; n++) t0 + n * 0.1];
+        for (var k = 0; k < times.length; k++) {
+          final t = times[k];
           await tester.pumpWidget(
             MaterialApp(
               key: ValueKey<int>(shot++),
@@ -93,11 +112,16 @@ void main() {
             final b =
                 _boundary.currentContext!.findRenderObject()!
                     as RenderRepaintBoundary;
-            final image = await b.toImage(pixelRatio: 2);
+            final image = await b.toImage(pixelRatio: gif == null ? 2 : 1);
             final bytes = await image.toByteData(
               format: ui.ImageByteFormat.png,
             );
-            File('$dir/${tier}_${n}_g${g}_${t == null ? 'still' : 'alive'}.png')
+            final name = gif != null
+                ? 'f${k.toString().padLeft(3, '0')}'
+                : t == null
+                ? 'still'
+                : 'alive';
+            File('$dir/${tier}_${n}_g${g}_$name.png')
               ..createSync(recursive: true)
               ..writeAsBytesSync(bytes!.buffer.asUint8List());
           });

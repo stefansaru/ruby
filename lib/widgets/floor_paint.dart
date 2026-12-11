@@ -27,6 +27,7 @@ import 'package:flutter/painting.dart';
 
 import '../data/christmas.dart' show floorOf;
 import '../engine/model.dart';
+import '../engine/objects.dart';
 import 'board_life.dart' show gridArt, mix, stableHash, unitOf;
 
 /// The palette's colours the floors are painted in (docs/ArtStyle.md 5),
@@ -38,6 +39,7 @@ abstract final class FloorInk {
   static const int taupe3 = 0xE3D9CC;
   static const int grey2 = 0xC2BCBF;
   static const int white = 0xFFFFFF;
+  static const int wood2 = 0x7C3F26;
   static const int wood3 = 0xAD6534;
   static const int wood4 = 0xC47F45;
   static const int wood5 = 0xD99A5B;
@@ -56,6 +58,7 @@ abstract final class FloorInk {
   static const int brick1 = 0x7A2E1A;
   static const int brick2 = 0xB85A2C;
   static const int brick3 = 0xD27A45;
+  static const int green1 = 0x215C2F;
   static const int green2 = 0x2C7A34;
   static const int green3 = 0x56AD3F;
   static const int green4 = 0xA3D65E;
@@ -87,16 +90,19 @@ const Set<String> codeFloors = <String>{
   'snow',
   'ice',
   'water',
+  // Since the second phone review of 2026-12-11 (owner: "The path tiles
+  // look a bit odd"; "the floor on the Evergreens looks weird, it can be
+  // improved"): a gravel path and a forest floor of moss and needles.
+  'path',
+  'forest',
 };
 
 /// The floors that keep their AI drawing (docs/ArtStyle.md 12: "organic
 /// ones may stay AI"): laid square by square, mirrored by column and by
 /// row ([stitchFlips]).
 const Set<String> stitchedFloors = <String>{
-  'path',
   'snowy_path',
   'cobble',
-  'forest',
   'snowy_forest',
   'rock',
 };
@@ -197,11 +203,184 @@ int floorPixel(String floor, int x, int y, FloorArea area) {
     case 'ice':
       return _ice(lx, ly, s);
     case 'water':
-      // Plain: its texture is the waves drawn over it, moving
-      // ([paintWaves]); a speck on it read as dirt (2026-12-11).
-      return FloorInk.water2;
+      // Its texture is the waves drawn over it, moving ([paintWaves]); a
+      // speck on it read as dirt (2026-12-11). Since the second phone
+      // review of that day ("please research better water effects"): a
+      // few long, faint streaks of a lighter blue lie still under the
+      // waves and give the water a depth.
+      return _water(lx, ly, s);
+    case 'path':
+      return _gravel(lx, ly, s);
+    case 'forest':
+      return _forest(lx, ly, s);
   }
   return FloorInk.grey2;
+}
+
+/// The water's still streaks: a lighter blue a step from its base, in
+/// broken lines two rows deep, level, about one cell of 16 by 9
+/// in three (the agent's, 2026-12-11, after the pixel-art ponds that show
+/// their depth in two or three bands of blue).
+int _water(int u, int v, int s) {
+  final cell = _h(s, u ~/ 16, v ~/ 9, 40);
+  if (cell % 3 == 0) {
+    final start = (cell >> 4) % 6;
+    final length = 6 + (cell >> 8) % 8;
+    final at = u % 16 - start;
+    final row = (4 + (cell >> 12) % 3) % 9;
+    if (v % 9 == row && at >= 0 && at < length) return waterMid;
+    if (v % 9 == row + 1 && at >= 2 && at < length - 2) return waterMid;
+  }
+  return FloorInk.water2;
+}
+
+/// The lighter blue of the water's streaks and its shore (a fifth of the
+/// way from its base to its light, `#53aedc`).
+const int waterMid = 0x53AEDC;
+
+/// The pebbles of the gravel path, rows of [_pebbleCell] wide: 0 the
+/// ground, 1 lit, 2 the pebble's body, 3 its shaded foot. Two shapes: a
+/// round one of 3 by 3 and a long one of 4 by 2.
+const List<List<String>> _pebbles = <List<String>>[
+  <String>['.11.', '1223', '.33.'],
+  <String>['112.', '2233'],
+];
+const int _pebbleCell = 7;
+
+/// A gravel path: a pale taupe ground of rounded pebbles, each lit on its
+/// top and shaded at its foot, in about six cells of 7 by 6 in ten,
+/// staggered row by row, with a speck here and there. A path, not sand:
+/// grey-taupe and pebbled (owner, the second phone review of 2026-12-11:
+/// "The path tiles look a bit odd"; it was an AI drawing laid square by
+/// square).
+int _gravel(int lx, int ly, int s) {
+  final row = ly ~/ 6;
+  final shift = row.isOdd ? 3 : 0;
+  final col = (lx + shift) ~/ _pebbleCell;
+  final cx = (lx + shift) % _pebbleCell;
+  final cy = ly % 6;
+  final h = _h(s, col, row, 41);
+  if (h % 10 < 6) {
+    final shape = _pebbles[(h >> 4) % _pebbles.length];
+    final dx = cx - (h >> 6) % 3;
+    final dy = cy - (h >> 8) % 3;
+    if (dy >= 0 && dy < shape.length && dx >= 0 && dx < 4) {
+      final light = (h >> 10) % 3 == 0 ? FloorInk.grey2 : FloorInk.taupe3;
+      switch (shape[dy][dx]) {
+        case '1':
+          return light == FloorInk.grey2 ? FloorInk.taupe3 : FloorInk.cream;
+        case '2':
+          return light;
+        case '3':
+          return FloorInk.taupe1;
+      }
+    }
+  }
+  final speck = _h(s, lx, ly, 42) % 1000;
+  if (speck < 14) return FloorInk.taupe1;
+  if (speck < 24) return FloorInk.taupe3;
+  return FloorInk.taupe2;
+}
+
+/// A forest floor: the darkest leaf green but one for its ground, soft
+/// patches of moss a step lighter (blobs from a coarse hash, eased and
+/// dithered at their edge, so they have no square corners), and fallen
+/// needles, short slanted strokes of brown, in about one cell of 8 in
+/// three (owner, the second phone review of 2026-12-11: "the
+/// floor on the Evergreens looks weird, it can be improved"; it was a
+/// camouflage of blotches).
+int _forest(int lx, int ly, int s) {
+  final h = _h(s, lx ~/ 8, ly ~/ 8, 43);
+  if (h % 3 == 0) {
+    final down = (h >> 3).isEven;
+    final sx = 1 + (h >> 4) % 4;
+    final sy = 1 + (h >> 6) % 4;
+    final i = lx % 8 - sx;
+    final y = ly % 8;
+    if (i >= 0 && i < 3 && y == (down ? sy + i ~/ 2 : sy + 1 - i ~/ 2)) {
+      return (h >> 9) % 3 == 0 ? FloorInk.wood2 : FloorInk.pine0;
+    }
+  }
+  // Moss: a smooth field of the hashes at the corners of cells of 7, its
+  // edge dithered.
+  double at(int i, int j) => unitOf(_h(s, i, j, 44));
+  final gx = lx / 7;
+  final gy = ly / 7;
+  final i = gx.floor();
+  final j = gy.floor();
+  double ease(double f) => f * f * (3 - 2 * f);
+  final fx = ease(gx - i);
+  final fy = ease(gy - j);
+  final top = at(i, j) + (at(i + 1, j) - at(i, j)) * fx;
+  final bottom = at(i, j + 1) + (at(i + 1, j + 1) - at(i, j + 1)) * fx;
+  final moss = top + (bottom - top) * fy;
+  if (moss > 0.64 || (moss > 0.58 && (lx + ly).isEven)) {
+    return _h(s, lx, ly, 45) % 1000 < 30 ? FloorInk.green3 : FloorInk.green2;
+  }
+  return _h(s, lx, ly, 46) % 1000 < 20 ? FloorInk.green2 : FloorInk.green1;
+}
+
+/// The pool-side paving under the foot of a diving board (owner, the
+/// second phone review of 2026-12-11: "the jumping ramp makes no sense
+/// because it has no ground underneath"; ruled the same evening: its foot
+/// square paved, the board over the water): pale slabs of 8 with a grout
+/// line, and a coping of the darker taupe along each side that meets the
+/// water ([wet]: north, east, south, west).
+int pavingPixel(int x, int y, int s, (bool, bool, bool, bool) wet) {
+  final (north, east, south, west) = wet;
+  if ((north && y < 2) ||
+      (south && y > 29) ||
+      (west && x < 2) ||
+      (east && x > 29)) {
+    return (north && y == 0) ||
+            (south && y == 31) ||
+            (west && x == 0) ||
+            (east && x == 31)
+        ? FloorInk.taupe0
+        : FloorInk.taupe1;
+  }
+  if (x % 8 == 7 || y % 8 == 7) return FloorInk.taupe2;
+  return _h(s, x, y, 47) % 1000 < 20 ? FloorInk.taupe2 : FloorInk.taupe3;
+}
+
+/// The squares of grid [gridIndex] of [c] paved for a diving board: for
+/// each diving board on water, the end of it farther from the middle of
+/// its water (its foot; on a tie, its last square). The board's other
+/// squares stay water: it reaches out over the pool.
+Set<int> pavedSquares(CaseDef c, int gridIndex) {
+  final out = <int>{};
+  for (final group in objectsOf(c)) {
+    final first = c.cells[group.first];
+    if (first.grid != gridIndex) continue;
+    if (c.kinds[first.kind].name != 'diving board') continue;
+    if (floorOf(c.areas[first.area].name, c.setting) != 'water') continue;
+    var rows = 0.0;
+    var cols = 0.0;
+    var n = 0;
+    for (final x in c.cells) {
+      if (x.grid == gridIndex && x.area == first.area) {
+        rows += x.row;
+        cols += x.col;
+        n++;
+      }
+    }
+    final mid = (rows / n, cols / n);
+    double away(int i) {
+      final x = c.cells[i];
+      return math.pow(x.row - mid.$1, 2) + math.pow(x.col - mid.$2, 2) * 1.0;
+    }
+
+    final ends = <int>[...group]
+      ..sort((int a, int b) {
+        final x = c.cells[a];
+        final y = c.cells[b];
+        return x.row != y.row ? x.row - y.row : x.col - y.col;
+      });
+    final head = ends.first;
+    final tail = ends.last;
+    out.add(away(head) > away(tail) ? head : tail);
+  }
+  return out;
 }
 
 /// Planks [pitch] pixels deep with a dark seam under each, of a length
@@ -504,6 +683,7 @@ class PaintedFloors {
     final w = grid.cols * gridArt;
     final h = grid.rows * gridArt;
     final areas = floorAreas(c, gridIndex);
+    final paved = pavedSquares(c, gridIndex);
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
     final points = <int, List<double>>{};
@@ -514,6 +694,18 @@ class PaintedFloors {
       if (floor == null || !codeFloors.contains(floor)) continue;
       any = true;
       final area = areas[x.area]!;
+      // A paved square: its sides that meet the water.
+      bool wet(Side side) {
+        final n = c.neighbor(x.index, side);
+        return n >= 0 &&
+            c.cells[n].area == x.area &&
+            !paved.contains(n) &&
+            !c.isWall(x.index, side);
+      }
+
+      final sides = paved.contains(x.index)
+          ? (wet(Side.north), wet(Side.east), wet(Side.south), wet(Side.west))
+          : null;
       // The most common colour fills the square; the rest go as points.
       final x0 = x.col * gridArt;
       final y0 = x.row * gridArt;
@@ -521,7 +713,9 @@ class PaintedFloors {
       final colours = Int32List(gridArt * gridArt);
       for (var y = 0; y < gridArt; y++) {
         for (var k = 0; k < gridArt; k++) {
-          final colour = floorPixel(floor, x0 + k, y0 + y, area);
+          final colour = sides != null
+              ? pavingPixel(k, y, area.seed, sides)
+              : floorPixel(floor, x0 + k, y0 + y, area);
           colours[y * gridArt + k] = colour;
           counts[colour] = (counts[colour] ?? 0) + 1;
         }
@@ -575,75 +769,235 @@ class PaintedFloors {
 }
 
 /// One wave on the water at a moment: where its crest starts, in art
-/// pixels of the grid (fractional: it drifts smoothly), and how long it
+/// pixels of the grid (fractional: it moves smoothly), and how long it
 /// is.
 typedef Wave = ({double x, double y, int length});
 
 /// How fast the waves drift, in art pixels a second: the slowest and the
-/// fastest (a square crossed in 32 to 64 s: calm water).
-const double waveSlowest = 0.5;
-const double waveFastest = 1.0;
+/// fastest (a square crossed in 2 to 3 minutes: calm water; 32 to 64 s
+/// until the second phone review of 2026-12-11, when the sway took the
+/// motion's lead).
+const double waveSlowest = 0.2;
+const double waveFastest = 0.3;
+
+/// How far a wave sways left and right of its drifting place, in art
+/// pixels: 1 to [swayMost], on a sine of 3.5 to 6 s of its own (owner, the
+/// second phone review of 2026-12-11: "perhaps the wave should move
+/// slightly left and right").
+const double swayMost = 1.8;
 
 /// The waves on the water area [area] at [t] seconds (null: the board is
-/// still; the waves lie where they are at 0): about two a square, each a
-/// crest of 4 to 6 pixels, drifting to the right at its own slow speed and
-/// rising and falling half a pixel on a slow sine of its own (owner,
-/// 2026-12-11: "calm waves motion"; never a blink). A wave leaves the
-/// area's box on the right and comes back on the left, outside the box,
-/// so none appears or vanishes in the open water.
+/// still; the waves lie where they are at 0): about two a square, spread
+/// over the area (each in its own cell of 16 by 16), each an arc of 6 to
+/// 8 pixels, swaying left and right by 1 to [swayMost] pixels on a slow
+/// sine of its own, drifting right very slowly, and rising and falling
+/// half a pixel (owner, 2026-12-11: "calm waves motion", never a blink;
+/// the second phone review of that day: "perhaps the wave should move
+/// slightly left and right, please research better water effects"). A
+/// wave leaves the area's box on the right and comes back on the left,
+/// outside the box, so none appears or vanishes in the open water.
 List<Wave> wavesOf(FloorArea area, int squares, double? t) {
   final time = t ?? 0;
   final n = math.max(1, squares * 2);
+  final across = math.max(1, area.width ~/ 16);
+  final down = math.max(1, area.height ~/ 16);
+  final cells = across * down;
   return <Wave>[
     for (var i = 0; i < n; i++)
       () {
-        final length = 4 + _h(area.seed, i, 30) % 3;
+        final length = 6 + _h(area.seed, i, 30) % 3;
         final span = area.width + length + 2;
         final speed =
             waveSlowest +
             (waveFastest - waveSlowest) * unitOf(_h(area.seed, i, 31));
-        final start = unitOf(_h(area.seed, i, 32)) * span;
-        final x = (start + speed * time) % span - length - 1;
-        final row = 3 + _h(area.seed, i, 33) % math.max(1, area.height - 6);
+        // Its cell: the cells dealt out evenly, so no two waves bunch.
+        final cell = (i * cells) ~/ n + _h(area.seed, i, 36) % 2;
+        final cx = (cell % cells) % across;
+        final cy = (cell % cells) ~/ across;
+        final start = cx * 16 + 1 + unitOf(_h(area.seed, i, 32)) * 6;
         final phase = unitOf(_h(area.seed, i, 34)) * 2 * math.pi;
+        final swing = 1 + (swayMost - 1) * unitOf(_h(area.seed, i, 37));
+        final beat = 3.5 + 2.5 * unitOf(_h(area.seed, i, 38));
+        final sway = swing * math.sin(2 * math.pi * time / beat + phase);
+        final x =
+            (start + length + 1 + speed * time + sway) % span - length - 1;
+        final row = cy * 16 + 3 + _h(area.seed, i, 33) % 10;
         final period = 4 + 2 * unitOf(_h(area.seed, i, 35));
-        final y = row + 0.5 * math.sin(2 * math.pi * time / period + phase);
+        final y =
+            math.min(row, area.height - 3) +
+            0.5 * math.sin(2 * math.pi * time / period + phase);
         return (x: area.left + x, y: area.top + y, length: length);
       }(),
   ];
 }
 
-/// The waves of every water area of a grid at [t]: each a light crest
-/// over a shorter dark trough, on the board's art pixel, clipped to its
-/// area ([areaPaths]). [origin] is the top left of the grid's squares on
-/// the canvas and [p] the size of an art pixel.
+/// The glints on a water area at [t]: in each square of it now and then
+/// (a cycle of 3 to 6 s), a white pixel that brightens and fades over 1.2
+/// s at a place of that cycle's own, with its two neighbours at half (the
+/// sparkle the sun makes on calm water, the main motion of a still pond in
+/// pixel art; never a blink: it rises and falls smoothly). As (x, y,
+/// strength 0 to 1), in art pixels of the grid; none when still.
+List<(double, double, double)> glintsOf(
+  Iterable<(int, int)> squares,
+  int seed,
+  double? t,
+) {
+  if (t == null) return const <(double, double, double)>[];
+  final out = <(double, double, double)>[];
+  for (final (row, col) in squares) {
+    final h = _h(seed, row, col, 50);
+    final cycle = 3 + 3 * unitOf(h);
+    final shifted = t + unitOf(_h(seed, row, col, 51)) * cycle;
+    final local = shifted % cycle;
+    if (local >= 1.2) continue;
+    final n = (shifted / cycle).floor();
+    final x = 4 + _h(seed, row * 64 + col, n, 52) % 24;
+    final y = 4 + _h(seed, row * 64 + col, n, 53) % 24;
+    out.add((
+      col * gridArt + x.toDouble(),
+      row * gridArt + y.toDouble(),
+      math.sin(math.pi * local / 1.2),
+    ));
+  }
+  return out;
+}
+
+/// The shore of the water: for each water square, its sides that meet
+/// something not its water (another area, a wall, the board's edge), as
+/// rectangles in art pixels of the grid: the rim one pixel in (lit, still)
+/// and a broken second line three pixels in (breathing slowly). Made once
+/// per grid.
+typedef Shore = ({List<Rect> rim, List<Rect> inner});
+
+/// The water of a grid at [t] (docs/features/BoardLife.md 10; the second
+/// phone review of 2026-12-11): its shore's rim, lit and still, with a
+/// broken line inside it that breathes over 6 s; its waves, each an arc
+/// (a light crest whose ends dip a pixel, a darker line under its
+/// middle), swaying; and its glints. On the board's art pixel, each area
+/// clipped to its path ([areaPaths]). [origin] is the top left of the
+/// grid's squares on the canvas and [p] the size of an art pixel.
 void paintWaves(
   Canvas canvas,
   double? t,
   Map<int, (FloorArea, int)> water,
   Map<int, Path> areaPaths,
   Offset origin,
-  double p,
-) {
+  double p, {
+  Shore? shore,
+  Map<int, List<(int, int)>> squares = const <int, List<(int, int)>>{},
+}) {
   if (water.isEmpty) return;
+  Rect onBoard(Rect r) => Rect.fromLTWH(
+    origin.dx + r.left * p,
+    origin.dy + r.top * p,
+    r.width * p,
+    r.height * p,
+  );
   final crest = Paint()..color = const Color(0xFF000000 | FloorInk.water3);
-  final trough = Paint()..color = const Color(0xFF000000 | FloorInk.water1);
-  for (final MapEntry(key: area, value: (box, squares)) in water.entries) {
+  final end = Paint()..color = const Color(0xFF86CDEA);
+  final trough = Paint()..color = const Color(0xFF2E7DB0);
+  if (shore != null) {
+    final rim = Paint()..color = const Color(0xFF000000 | waterMid);
+    for (final r in shore.rim) {
+      canvas.drawRect(onBoard(r), rim);
+    }
+    final breath = t == null ? 0.5 : 0.5 + 0.5 * math.sin(2 * math.pi * t / 6);
+    final inner = Paint()
+      ..color = const Color(0xFF000000 | waterMid)
+          .withValues(alpha: 0.35 + 0.5 * breath);
+    for (final r in shore.inner) {
+      canvas.drawRect(onBoard(r), inner);
+    }
+  }
+  for (final MapEntry(key: area, value: (box, count)) in water.entries) {
     final path = areaPaths[area];
     if (path == null) continue;
     canvas
       ..save()
       ..clipPath(path);
-    for (final w in wavesOf(box, squares, t)) {
+    for (final w in wavesOf(box, count, t)) {
       final left = origin.dx + w.x * p;
       final top = origin.dy + w.y * p;
+      final l = w.length;
       canvas
-        ..drawRect(Rect.fromLTWH(left, top, w.length * p, p), crest)
+        ..drawRect(Rect.fromLTWH(left, top + p, p, p), end)
+        ..drawRect(Rect.fromLTWH(left + p, top, (l - 2) * p, p), crest)
+        ..drawRect(Rect.fromLTWH(left + (l - 1) * p, top + p, p, p), end)
         ..drawRect(
-          Rect.fromLTWH(left + p, top + p, (w.length - 2) * p, p),
+          Rect.fromLTWH(left + 2 * p, top + p, (l - 4) * p, p),
           trough,
+        );
+    }
+    for (final (x, y, a) in glintsOf(
+      squares[area] ?? const <(int, int)>[],
+      box.seed,
+      t,
+    )) {
+      final at = Offset(origin.dx + x * p, origin.dy + y * p);
+      canvas
+        ..drawRect(
+          Rect.fromLTWH(at.dx - p, at.dy, 3 * p, p),
+          Paint()
+            ..color = const Color(0xFF000000 | FloorInk.water3)
+                .withValues(alpha: 0.5 * a),
+        )
+        ..drawRect(
+          Rect.fromLTWH(at.dx, at.dy, p, p),
+          Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: a),
         );
     }
     canvas.restore();
   }
+}
+
+/// The shore of the water squares [wet] of grid [gridIndex] of [c]
+/// ([Shore]): a side is shore where the next square is not of the same
+/// area or is paved ([paved]), or a wall stands there, or the board ends.
+Shore shoreOf(CaseDef c, int gridIndex, Set<int> wet, Set<int> paved) {
+  final rim = <Rect>[];
+  final inner = <Rect>[];
+  for (final i in wet) {
+    final x = c.cells[i];
+    final left = x.col * gridArt.toDouble();
+    final top = x.row * gridArt.toDouble();
+    for (final side in Side.values) {
+      final n = c.neighbor(i, side);
+      final open =
+          n >= 0 &&
+          c.cells[n].area == x.area &&
+          !paved.contains(n) &&
+          !c.isWall(i, side);
+      if (open) continue;
+      // The broken inner line: pieces of 3 to 5 at places of the square's
+      // own, about half its side.
+      final pieces = <(double, double)>[
+        for (var k = 0; k < 4; k++)
+          if (mix(i * 4 + side.index, k) % 3 != 0)
+            (k * 8 + 1.0 + mix(i, k + 9) % 3, 3.0 + mix(i, k + 17) % 3),
+      ];
+      switch (side) {
+        case Side.north:
+          rim.add(Rect.fromLTWH(left, top, 32, 1));
+          for (final (a, l) in pieces) {
+            inner.add(Rect.fromLTWH(left + a, top + 3, l, 1));
+          }
+        case Side.south:
+          rim.add(Rect.fromLTWH(left, top + 31, 32, 1));
+          for (final (a, l) in pieces) {
+            inner.add(Rect.fromLTWH(left + a, top + 28, l, 1));
+          }
+        case Side.west:
+          rim.add(Rect.fromLTWH(left, top, 1, 32));
+          for (final (a, l) in pieces) {
+            inner.add(Rect.fromLTWH(left + 3, top + a, 1, l));
+          }
+        case Side.east:
+          rim.add(Rect.fromLTWH(left + 31, top, 1, 32));
+          for (final (a, l) in pieces) {
+            inner.add(Rect.fromLTWH(left + 28, top + a, 1, l));
+          }
+      }
+    }
+  }
+  return (rim: rim, inner: inner);
 }
