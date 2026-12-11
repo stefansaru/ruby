@@ -14,7 +14,7 @@ import 'package:ruby/gen/gen_config.dart';
 import 'package:ruby/gen/gen_layout.dart';
 import 'package:ruby/gen/gen_scene.dart';
 
-/// Every case of every pack but the frozen book cases (GEN-085).
+/// Every case of every pack, the books' among them (GEN-085, 2026-12-11).
 Iterable<CaseDef> generated() sync* {
   for (final pack in <Iterable<String>>[
     ...casePacks.values,
@@ -22,8 +22,7 @@ Iterable<CaseDef> generated() sync* {
     christmasPackCases,
   ]) {
     for (final text in pack) {
-      final c = parseCase(text);
-      if (!c.id.startsWith('book-')) yield c;
+      yield parseCase(text);
     }
   }
 }

@@ -1,53 +1,20 @@
-// The database of book codes, the drawing of a code and the freeze
-// (GEN-082, GEN-083; docs/features/BookCodes.md), on small databases made
-// here. Only the tests seed the source of chance.
+// The database of book codes, the drawing of a code and the numbering of a
+// book (GEN-082, GEN-083; docs/features/BookCodes.md), on small databases
+// made here. Only the tests seed the source of chance.
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/books/books.dart';
 import 'package:ruby/gen/book_codes.dart';
 
-/// A case text of the book format whose hash is its own.
-String caseText(String id, {String extra = ''}) =>
-    'case $id\ntitle The Test\ngrid Home 5 4\n$extra';
+/// The slot of case [number] of the Detective book's first chapter.
+String slot(int number) => 'book-detective-01-${'$number'.padLeft(2, '0')}';
 
-CaseToFreeze freezeCase(int number, {String extra = ''}) => CaseToFreeze(
-  number: number,
-  tier: 'easy',
-  text: caseText(
-    'book-detective-01-${'$number'.padLeft(2, '0')}',
-    extra: extra,
-  ),
-);
+/// Case [number] printed as case [at] (its own number when not given).
+BookPlace place(int number, {int? at}) =>
+    (number: at ?? number, id: slot(number));
 
 void main() {
-  group('GEN-082 SHA-256', () {
-    test('the standard vectors', () {
-      expect(
-        sha256Hex(''),
-        'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-      );
-      expect(
-        sha256Hex('abc'),
-        'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
-      );
-      expect(
-        sha256Hex('abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq'),
-        '248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1',
-      );
-      expect(
-        sha256Hex('a' * 1000),
-        '41edece42d63e8d9bf515a9ba6932e1c20cbc9f5a5d134645adb5db1b9737ea3',
-      );
-    });
-
-    test('the bytes as stored: white space and accents count', () {
-      expect(sha256Hex('a\n'), isNot(sha256Hex('a')));
-      expect(sha256Hex('é'), isNot(sha256Hex('e')));
-      expect(sha256Hex('é').length, 64);
-    });
-  });
-
   group('GEN-082 the drawing rule', () {
     test('patterns: one digit six times, 123456 and 654321', () {
       expect(isExcludedBookCode('000000'), isTrue);
@@ -124,30 +91,45 @@ void main() {
   });
 
   group('GEN-082 the database', () {
-    BookCodeDb sample() {
-      final made = freezeEdition(
-        const BookCodeDb(),
-        volume: 1,
-        edition: 1,
-        mode: 'detective',
-        cases: <CaseToFreeze>[freezeCase(1), freezeCase(2), freezeCase(3)],
-        random: math.Random(99),
-        today: '2026-12-09',
-        draft: true,
-      );
-      return made.db;
-    }
+    BookCodeDb sample() => numberEdition(
+      const BookCodeDb(),
+      volume: 1,
+      edition: 1,
+      mode: 'detective',
+      places: <BookPlace>[place(1), place(2), place(3)],
+      random: math.Random(99),
+      today: '2026-12-11',
+    ).db;
+
+    /// [db] with every record final, as the owner's freeze at the release
+    /// would leave it.
+    BookCodeDb finalOf(BookCodeDb db) => BookCodeDb(
+      books: <BookRecord>[
+        for (final b in db.books)
+          BookRecord(
+            volume: b.volume,
+            edition: b.edition,
+            mode: b.mode,
+            day: b.day,
+          ),
+      ],
+      codes: <CodeRecord>[
+        for (final c in db.codes)
+          CodeRecord(code: c.code, id: c.id, mode: c.mode, issued: c.issued),
+      ],
+      withdrawn: db.withdrawn,
+      appearances: db.appearances,
+    );
 
     test('written and read back the same, codes as strings with their '
         'leading zeros', () {
-      final db = BookCodeDb(
-        books: const <BookRecord>[
+      const db = BookCodeDb(
+        books: <BookRecord>[
           BookRecord(
             volume: 1,
             edition: 1,
             mode: 'detective',
-            cases: 'vol001_ed001.dart',
-            frozen: '2026-12-09',
+            day: '2026-12-11',
           ),
         ],
         codes: <CodeRecord>[
@@ -155,16 +137,16 @@ void main() {
             code: '007042',
             id: 'book-detective-01-01',
             mode: 'detective',
-            sha256: sha256Hex('x'),
             issued: '2026-12-09',
           ),
         ],
-        appearances: const <Appearance>[
+        appearances: <Appearance>[
           Appearance(volume: 1, edition: 1, number: 1, code: '007042'),
         ],
       );
       final text = db.encode();
       expect(text, contains('"code":"007042"'));
+      expect(text, contains('"format": 2'));
       final back = BookCodeDb.parse(text);
       expect(back.encode(), text);
       expect(back.codes.single, db.codes.single);
@@ -174,13 +156,26 @@ void main() {
       expect(back.books.single.hashCode, db.books.single.hashCode);
       expect(back.appearances.single.hashCode, db.appearances.single.hashCode);
       expect(dbProblems(back), isEmpty);
-      expect(
-        back.baseline(),
-        '007042 book-detective-01-01 ${sha256Hex('x')} '
-        'final\n',
-      );
+      expect(back.baseline(), '007042 book-detective-01-01 final\n');
       expect(renderBookCodesDart(back), contains("code: '007042'"));
       expect(const BookCodeDb().encode(), contains('"codes": []'));
+    });
+
+    test('a database of format 1 (a code to a frozen text, 2026-12-09 to '
+        '2026-12-11) still reads, for the check against an older commit', () {
+      final old = BookCodeDb.parse(
+        '{"format": 1, "minDistance": 3, "reserved": ["482913"], '
+        '"books": [{"volume":1,"edition":1,"mode":"detective",'
+        '"cases":"vol001_ed001.dart","frozen":"2026-12-10","draft":true}], '
+        '"codes": [{"code":"405641","id":"book-detective-01-03",'
+        '"mode":"detective","sha256":"e73a","issued":"2026-12-09",'
+        '"draft":true}], "withdrawn": [], "appearances": '
+        '[{"volume":1,"edition":1,"case":3,"code":"405641"}]}',
+      );
+      expect(old.format, 1);
+      expect(old.books.single.day, '2026-12-10');
+      expect(old.codes.single.id, 'book-detective-01-03');
+      expect(dbProblems(old), <String>['format 1 is not 2']);
     });
 
     test('a file that is not the database is refused', () {
@@ -212,11 +207,10 @@ void main() {
             withdrawn: withdrawn ?? db.withdrawn,
             appearances: db.appearances,
           );
-      CodeRecord recode(String code, {String? sha}) => CodeRecord(
+      CodeRecord recode(String code, {String? id}) => CodeRecord(
         code: code,
-        id: r.id,
+        id: id ?? r.id,
         mode: r.mode,
-        sha256: sha ?? r.sha256,
         issued: r.issued,
       );
       String near(String c) =>
@@ -253,7 +247,7 @@ void main() {
         dbProblems(
           withCodes(<CodeRecord>[
             ...db.codes,
-            recode('${r.code}9', sha: sha256Hex('other')),
+            recode('${r.code}9', id: slot(9)),
           ]),
         ),
         containsAll(<String>[
@@ -262,30 +256,29 @@ void main() {
         ]),
       );
       expect(
-        dbProblems(
-          withCodes(<CodeRecord>[
-            recode(r.code, sha: 'nothex'),
-            ...db.codes.skip(1),
-          ]),
-        ),
-        contains('${r.code}: the hash is not SHA-256 hex'),
+        dbProblems(withCodes(<CodeRecord>[...db.codes, recode('999990')])),
+        contains('999990: ${r.id} has two codes'),
       );
       expect(
-        dbProblems(withCodes(<CodeRecord>[...db.codes, recode('999990')])),
-        contains('999990: a case with two codes'),
+        dbProblems(
+          withCodes(<CodeRecord>[
+            ...db.codes,
+            recode('999990', id: 'book-cat-01-01'),
+          ]),
+        ),
+        contains('999990: book-cat-01-01 is no slot of the detective book'),
       );
       final odd = BookCodeDb(
-        format: 2,
+        format: 1,
         minDistance: 2,
         reserved: const <String>[],
         books: <BookRecord>[...db.books, db.books.first],
         codes: <CodeRecord>[
           ...db.codes,
-          CodeRecord(
+          const CodeRecord(
             code: '999990',
-            id: 'x',
+            id: 'book-cat-01-01',
             mode: 'cat',
-            sha256: sha256Hex('cat'),
             issued: '2026-12-09',
           ),
         ],
@@ -299,7 +292,7 @@ void main() {
       expect(
         dbProblems(odd),
         containsAll(<String>[
-          'format 2 is not 1',
+          'format 1 is not 2',
           'minDistance 2 is not 3',
           '482913 is not reserved',
           'volume 1 edition 1: listed twice',
@@ -312,37 +305,22 @@ void main() {
     });
 
     test('the check against the previous commit: nothing final changes, a '
-        'draft code goes only by being withdrawn', () {
+        'draft code goes only by being withdrawn and never opens another '
+        'slot', () {
       final draft = sample();
       expect(issuedChanges(draft, draft), isEmpty);
-      // Approved: final, the same codes.
-      final approved = freezeEdition(
-        draft,
-        volume: 1,
-        edition: 1,
-        mode: 'detective',
-        cases: <CaseToFreeze>[freezeCase(1), freezeCase(2), freezeCase(3)],
-        random: math.Random(1),
-        today: '2027-01-10',
-        draft: false,
-      ).db;
+      // The owner's freeze at the release: final, the same codes.
+      final approved = finalOf(draft);
       expect(issuedChanges(draft, approved), isEmpty);
-      expect(
-        approved.codes.map((CodeRecord c) => c.code),
-        draft.codes.map((CodeRecord c) => c.code),
-      );
-      expect(approved.codes.every((CodeRecord c) => !c.draft), isTrue);
-      expect(approved.books.single.draft, isFalse);
       // A final record removed or changed, a final book changed, a printed
       // place of a final book gone, a withdrawn code given back.
       final changed = BookCodeDb(
-        books: <BookRecord>[
-          const BookRecord(
+        books: const <BookRecord>[
+          BookRecord(
             volume: 1,
             edition: 1,
             mode: 'detective',
-            cases: 'vol001_ed001.dart',
-            frozen: '2027-01-11',
+            day: '2027-01-11',
           ),
         ],
         codes: approved.codes.skip(1).toList(),
@@ -374,94 +352,105 @@ void main() {
       expect(issuedChanges(draft, dropped), <String>[
         '${draft.codes.first.code}: a draft code was dropped, not withdrawn',
       ]);
+      // A draft code moved to another slot.
+      final first = draft.codes.first;
+      final moved = BookCodeDb(
+        books: draft.books,
+        codes: <CodeRecord>[
+          CodeRecord(
+            code: first.code,
+            id: slot(9),
+            mode: first.mode,
+            issued: first.issued,
+            draft: true,
+          ),
+          ...draft.codes.skip(1),
+        ],
+        appearances: draft.appearances,
+      );
+      expect(issuedChanges(draft, moved), <String>[
+        '${first.code}: a code now opens another slot',
+      ]);
     });
 
     test('the baseline: a final line may never go, a draft line may', () {
-      const before = '111 a h final\n222 b h draft\n';
+      const before = '111 a final\n222 b draft\n';
       expect(baselineChanges(before, before), isEmpty);
-      expect(baselineChanges(before, '111 a h final\n'), isEmpty);
-      expect(baselineChanges(before, '222 b h draft\n'), <String>[
-        '111 a h final',
-      ]);
-      expect(baselineChanges(before, '111 a x final\n'), <String>[
-        '111 a h final',
-      ]);
+      expect(baselineChanges(before, '111 a final\n'), isEmpty);
+      expect(baselineChanges(before, '222 b draft\n'), <String>['111 a final']);
+      expect(baselineChanges(before, '111 x final\n'), <String>['111 a final']);
     });
   });
 
-  group('GEN-083 the freeze', () {
-    test('each case gets a code; frozen again, an unchanged case keeps its '
-        'code and a changed one gets a new code, the old one withdrawn', () {
-      final first = freezeEdition(
+  group('GEN-082 the numbering', () {
+    test('each slot gets a code; numbered again, a slot keeps its code '
+        'under any number, and a slot gone from the book has its code '
+        'withdrawn', () {
+      final first = numberEdition(
         const BookCodeDb(),
         volume: 1,
         edition: 1,
         mode: 'detective',
-        cases: <CaseToFreeze>[freezeCase(1), freezeCase(2)],
+        places: <BookPlace>[place(1), place(2), place(3)],
         random: math.Random(5),
-        today: '2026-12-09',
-        draft: true,
+        today: '2026-12-11',
       );
-      expect(first.drawn, hasLength(2));
+      expect(first.drawn, hasLength(3));
       expect(first.withdrawn, isEmpty);
       expect(first.warning, isNull);
       expect(dbProblems(first.db), isEmpty);
-      final again = freezeEdition(
+      expect(first.db.codes.every((CodeRecord c) => c.draft), isTrue);
+      expect(first.db.books.single.draft, isTrue);
+      final again = numberEdition(
         first.db,
         volume: 1,
         edition: 1,
         mode: 'detective',
-        cases: <CaseToFreeze>[
-          freezeCase(1),
-          freezeCase(2, extra: 'x\n'),
-        ],
+        places: <BookPlace>[place(2, at: 1), place(1, at: 2), place(4, at: 3)],
         random: math.Random(6),
-        today: '2026-12-10',
-        draft: true,
+        today: '2026-12-12',
       );
       expect(again.drawn, hasLength(1));
-      expect(again.withdrawn, <String>[first.drawn[1]]);
+      expect(again.withdrawn, <String>[first.drawn[2]]);
       expect(again.db.record(first.drawn[0]), first.db.record(first.drawn[0]));
-      expect(again.db.record(first.drawn[1]), isNull);
-      expect(again.db.withdrawn, <String>[first.drawn[1]]);
-      expect(again.db.taken, containsAll(<String>[...first.drawn]));
+      expect(
+        again.db.appearances
+            .where((Appearance a) => a.code == first.drawn[0])
+            .single
+            .number,
+        2,
+      );
+      // In page order in the file.
+      expect(again.db.appearances.map((Appearance a) => a.number), <int>[
+        1,
+        2,
+        3,
+      ]);
+      expect(again.db.record(first.drawn[2]), isNull);
+      expect(again.db.withdrawn, <String>[first.drawn[2]]);
+      expect(again.db.books.single.day, '2026-12-12');
       expect(dbProblems(again.db), isEmpty);
       expect(issuedChanges(first.db, again.db), isEmpty);
-      expect(
-        codeFault(again.drawn.single, <String>{first.drawn[1]}, <String>[]),
-        isNull,
-      );
     });
 
-    test('a reprint in a new edition keeps the code of an unchanged case, '
-        'even under another number; the card names the first edition', () {
-      final first = freezeEdition(
+    test('a new edition prints a slot under the code it has', () {
+      final first = numberEdition(
         const BookCodeDb(),
         volume: 1,
         edition: 1,
         mode: 'detective',
-        cases: <CaseToFreeze>[freezeCase(1), freezeCase(2)],
+        places: <BookPlace>[place(1), place(2)],
         random: math.Random(7),
-        today: '2026-12-09',
-        draft: false,
+        today: '2026-12-11',
       );
-      final moved = CaseToFreeze(
-        number: 5,
-        tier: 'easy',
-        text: freezeCase(2).text,
-      );
-      final second = freezeEdition(
+      final second = numberEdition(
         first.db,
         volume: 1,
         edition: 2,
         mode: 'detective',
-        cases: <CaseToFreeze>[
-          freezeCase(1, extra: 'y\n'),
-          moved,
-        ],
+        places: <BookPlace>[place(2, at: 5), place(3, at: 6)],
         random: math.Random(8),
         today: '2027-02-01',
-        draft: false,
       );
       expect(second.drawn, hasLength(1));
       expect(
@@ -475,169 +464,101 @@ void main() {
       expect(second.db.books.map((BookRecord b) => b.edition), <int>[1, 2]);
     });
 
-    test('a final edition is never frozen again; nothing frozen from no '
-        'case or a number twice', () {
-      final first = freezeEdition(
+    test('a final edition is never numbered again; nothing numbered from no '
+        'place, a number twice or a slot twice', () {
+      final first = numberEdition(
         const BookCodeDb(),
         volume: 2,
         edition: 1,
         mode: 'cat',
-        cases: <CaseToFreeze>[freezeCase(1)],
+        places: <BookPlace>[(number: 1, id: 'book-cat-01-01')],
         random: math.Random(9),
-        today: '2026-12-09',
-        draft: false,
+        today: '2026-12-11',
+      ).db;
+      final done = BookCodeDb(
+        books: <BookRecord>[
+          for (final b in first.books)
+            BookRecord(
+              volume: b.volume,
+              edition: b.edition,
+              mode: b.mode,
+              day: b.day,
+            ),
+        ],
+        codes: first.codes,
+        appearances: first.appearances,
       );
-      Freeze again(List<CaseToFreeze> cases, {int edition = 1}) =>
-          freezeEdition(
-            first.db,
+      Numbering again(List<BookPlace> places, {int edition = 1}) =>
+          numberEdition(
+            done,
             volume: 2,
             edition: edition,
             mode: 'cat',
-            cases: cases,
+            places: places,
             random: math.Random(10),
-            today: '2026-12-10',
-            draft: true,
+            today: '2026-12-12',
           );
-      expect(() => again(<CaseToFreeze>[freezeCase(1)]), throwsStateError);
+      const one = (number: 1, id: 'book-cat-01-01');
+      expect(() => again(<BookPlace>[one]), throwsStateError);
+      expect(() => again(const <BookPlace>[], edition: 2), throwsArgumentError);
       expect(
-        () => again(const <CaseToFreeze>[], edition: 2),
+        () => again(<BookPlace>[
+          one,
+          (number: 1, id: 'book-cat-01-02'),
+        ], edition: 2),
         throwsArgumentError,
       );
       expect(
-        () => again(<CaseToFreeze>[freezeCase(1), freezeCase(1)], edition: 2),
+        () => again(<BookPlace>[one, (number: 2, id: one.id)], edition: 2),
         throwsArgumentError,
       );
     });
 
-    test('the freeze warns when less than the share is free', () {
-      final made = freezeEdition(
+    test('the numbering warns when less than the share is free', () {
+      final made = numberEdition(
         const BookCodeDb(),
         volume: 1,
         edition: 1,
         mode: 'detective',
-        cases: <CaseToFreeze>[freezeCase(1)],
+        places: <BookPlace>[place(1)],
         random: math.Random(11),
-        today: '2026-12-09',
-        draft: true,
+        today: '2026-12-11',
         warnBelow: 1.01,
       );
       expect(made.warning, contains('7 digits'));
       expect(freeWarning, 0.2);
     });
-
-    test('a case to freeze knows its id and size; the frozen file holds it '
-        'as stored, and says whether it is a draft', () {
-      final c = freezeCase(48);
-      expect(c.id, 'book-detective-01-48');
-      expect(c.size, '5x4');
-      expect(frozenFileName(1, 1), 'vol001_ed001.dart');
-      expect(frozenListName(12, 3), 'vol012Ed003');
-      final draft = renderFrozenCases(
-        volume: 1,
-        edition: 1,
-        mode: 'detective',
-        cases: <CaseToFreeze>[c],
-        draft: true,
-      );
-      expect(draft, startsWith('// FROZEN by '));
-      expect(draft, contains('DRAFT of edition 1'));
-      expect(draft, contains("sha256: '${sha256Hex(c.text)}'"));
-      expect(draft, contains("text: '''\n${c.text}''',"));
-      final done = renderFrozenCases(
-        volume: 1,
-        edition: 1,
-        mode: 'detective',
-        cases: <CaseToFreeze>[c],
-        draft: false,
-      );
-      expect(done, contains('Final: never written again.'));
-      for (final bad in <String>[
-        "x'''y\n",
-        'a\$b\n',
-        'a\\b\n',
-        'x',
-      ]) {
-        expect(
-          () => renderFrozenCases(
-            volume: 1,
-            edition: 1,
-            mode: 'detective',
-            cases: <CaseToFreeze>[
-              CaseToFreeze(number: 1, tier: 'easy', text: 'case a\n$bad'),
-            ],
-            draft: true,
-          ),
-          throwsArgumentError,
-          reason: bad,
-        );
-      }
-    });
   });
 
-  group('GEN-083 the frozen sweep', () {
-    test('a frozen case is held to its hash, its parse, its one solution and '
-        'the logic solver', () {
-      final real = bookEditions.first.cases.first;
-      expect(frozenFault(real.text, real.sha256), isNull);
-      expect(frozenFault(real.text, sha256Hex('x')), contains('not the one'));
-      String keep(String t) => t;
-      String? fault(String Function(String) edit) {
-        final t = edit(real.text);
-        return frozenFault(t, sha256Hex(t));
-      }
-
-      expect(fault(keep), isNull);
-      expect(
-        fault((t) => t.replaceFirst('grid ', 'grod ')),
-        contains('no longer parses'),
-      );
-      expect(
-        fault((t) => t.replaceFirst(RegExp('solution .*\n'), '')),
-        'has no stated solution',
-      );
-      // Every statement taken away: more than one solution.
-      expect(
-        fault((t) => t.replaceAll(RegExp('clue .*\n'), '')),
-        'no longer has exactly its stated solution',
-      );
-    });
-
-    test('the registry, the frozen cases and the database agree; a fault is '
+  group('GEN-083 the books against the packs', () {
+    test('the registry, the packs and the database agree; a fault is '
         'named', () {
       final db = BookCodeDb.parse(bookCodesJsonForTest);
-      expect(sweepFrozen(db, const <BookEdition>[]), isNotEmpty);
+      expect(bookProblems(db, bookEditions), isEmpty);
+      expect(bookProblems(db, const <BookEdition>[]), isNotEmpty);
       final e = bookEditions.first;
       final one = BookEdition(
         volume: e.volume,
         edition: e.edition,
         mode: 'cat',
-        cases: <FrozenBookCase>[
+        cases: <PrintedCase>[
           e.cases.first,
-          FrozenBookCase(
-            number: 99,
-            id: 'x',
-            tier: 'easy',
-            size: '4x4',
-            sha256: sha256Hex('x'),
-            text: 'x',
-          ),
+          const PrintedCase(number: 99, id: 'x', tier: 'easy', text: 'x'),
         ],
         draft: e.draft,
       );
-      final faults = sweepFrozen(db, <BookEdition>[one]);
+      final faults = bookProblems(db, <BookEdition>[one]);
       expect(
         faults,
         containsAll(<String>[
           'volume 1 edition 1: the registry and the database disagree',
-          'volume 1 edition 1 case 99: not the case its code records',
+          'volume 1 edition 1: 2 cases in the packs, 120 codes',
+          'volume 1 edition 1 case 99: not the slot its code records',
+          'volume 1 edition 1 case 99: x is not of its story',
         ]),
       );
       expect(
-        faults,
-        contains(startsWith('volume 1 edition 1 case 99: no longer parses')),
-      );
-      expect(
-        sweepFrozen(db, <BookEdition>[
+        bookProblems(db, <BookEdition>[
           one,
           const BookEdition(volume: 9, edition: 1, mode: 'cat', cases: []),
         ]),
@@ -657,27 +578,9 @@ void main() {
 }
 
 /// The database as the app's generated file has it, written back as JSON:
-/// the sweep is run on the real frozen books without reading a file.
+/// the books are held to it without reading a file.
 String get bookCodesJsonForTest {
-  final codes = <CodeRecord>[
-    for (final e in bookEditions)
-      for (final c in e.cases)
-        CodeRecord(
-          code: bookAppearances
-              .firstWhere(
-                (BookAppearance a) =>
-                    a.volume == e.volume &&
-                    a.edition == e.edition &&
-                    a.number == c.number,
-              )
-              .code,
-          id: c.id,
-          mode: e.mode,
-          sha256: c.sha256,
-          issued: '2026-12-09',
-          draft: e.draft,
-        ),
-  ];
+  final idOf = <String, String>{for (final e in bookCodeEntries) e.code: e.id};
   return BookCodeDb(
     books: <BookRecord>[
       for (final e in bookEditions)
@@ -685,12 +588,20 @@ String get bookCodesJsonForTest {
           volume: e.volume,
           edition: e.edition,
           mode: e.mode,
-          cases: frozenFileName(e.volume, e.edition),
-          frozen: '2026-12-09',
+          day: '2026-12-11',
           draft: e.draft,
         ),
     ],
-    codes: codes,
+    codes: <CodeRecord>[
+      for (final e in bookCodeEntries)
+        CodeRecord(
+          code: e.code,
+          id: idOf[e.code]!,
+          mode: e.mode,
+          issued: '2026-12-09',
+          draft: true,
+        ),
+    ],
     appearances: <Appearance>[
       for (final a in bookAppearances)
         Appearance(

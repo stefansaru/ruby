@@ -472,7 +472,7 @@ Items added after the sections above were full; numbered on from 133.
     - **English found by the translators and while moving the text** (106, 144): "He had exactly 1 other in his area." (no noun); "He was on the Upstairs grid"; "Counting the star, exactly **1** was in the **Kitchen**." (no noun); "Every man was **not** in the Kitchen." (reads as "not every man"; the translations say "No man"); "Exactly **0** people were ..." (never drawn today); the books' How to play "A dark object blocks its square; a light one can be stood on" (untrue since the drawings were made lighter on 2026-12-06, item 262); a kitten's card showing looks ("Vlad (glasses)"); "No two people were next to each other" binding the wallet too, in a case about a thing.
     - **The books' own copy** (`tool/make_book.py`): "Try ideas here", the running head "RUBY DETECTIVE SUDOKU Â· <mode> Â· <place>", the title page, "2 squares" under a long object, the tips, the Christmas titles that repeat their adjective (153, 201).
 
-270. [ ] **Book codes: what is left** (built 2026-12-09, docs/features/BookCodes.md; GEN-082, GEN-083, APP-UX-035, APP-L10N-005). The Book door, its page, the menu's "Book code", the database of codes and the frozen books are in the game; the 180 codes of volumes 1 to 3, edition 1, are DRAFTS. Left: (a) the final freeze, `dart run tool/freeze_book.dart --book=all --final` on an up-to-date main, once the owner approves the final PDFs, and a draft freeze again before that whenever the books' cases are made again; (b) the code printed by `tool/make_book.py` (right-aligned on the heading line, and with the solution) and checked by `tool/book_html_check.py` against `book_codes.json`; (c) the "meaning print" of the frozen sweep; (d) the owner's art for the Book door and the menu entry (a bookshelf and three finds stand in); (e) the English points ChatGPT raised (`output/translation/ai/book_codes_copy_chatgpt.md`): the code is printed on the heading line, not "under a case"; "might be a typo"; "the game doesn't recognise"; "placements won't be saved"; and "The people you placed" in a Cats case; (f) seen on a phone, and ten codes typed from a printed proof. **(owner: (a) the approval, (d), (e); agent: the rest)**
+270. [ ] **Book codes: what is left** (built 2026-12-09, docs/features/BookCodes.md; GEN-082, GEN-083, APP-UX-035, APP-L10N-005). The Book door, its page, the menu's "Book code", the database of codes and the frozen books are in the game; the 180 codes of volumes 1 to 3, edition 1, are DRAFTS. Left: (a) the freeze at the release, to be designed when the owner announces it (TODO 343 (c); since 2026-12-11 nothing is frozen: the books' cases are made with the packs and a code names its slot, GEN-085; `tool/freeze_book.dart --final` is gone with the frozen files); (b) the code printed by `tool/make_book.py` (right-aligned on the heading line, and with the solution) and checked by `tool/book_html_check.py` against `book_codes.json`; (c) the "meaning print" of the frozen sweep (dropped with the sweep on 2026-12-11; back with the freeze, if it holds texts); (d) the owner's art for the Book door and the menu entry (a bookshelf and three finds stand in); (e) the English points ChatGPT raised (`output/translation/ai/book_codes_copy_chatgpt.md`): the code is printed on the heading line, not "under a case"; "might be a typo"; "the game doesn't recognise"; "placements won't be saved"; and "The people you placed" in a Cats case; (f) seen on a phone, and ten codes typed from a printed proof. **(owner: (a) the approval, (d), (e); agent: the rest)**
 
 ## 13. The rulings of 2026-12-09 (the campaign report, input 7 and 8, the books)
 
@@ -693,6 +693,15 @@ subagents in parallel.
     buildings stand in both strips, and a stream between them would part their doors):
     say whether it should get one some other way; (c) the plank bridges are AI-drawn
     drafts (docs/Art.md 12.63), judged on the phone.
+343. [ ] **(owner) The books after the unfreezing (agent, 2026-12-11, from 342):** (a) a
+    book code now names a book slot and keeps it through every regeneration (the agent's
+    reading of "no need to freeze anything": drawing 360 new codes a regeneration would
+    spend the ~3 400 that fit in about ten); confirm, or say how codes should follow the
+    cases until the release. (b) The PDFs already in `output/` were printed from the frozen
+    cases: their codes still open their slots, but on the new grids; make the books again
+    (`make_book_cases.dart`, the pictures, `--order-only`, `number_book.dart`, the PDFs)
+    before showing them to anyone. (c) What the freeze at the release holds (the texts, the
+    codes, or both) and its tool: to rule on when the owner announces the release.
 
 ## Parked (do not start without an owner ruling)
 
@@ -733,6 +742,9 @@ in docs/History.md). Every item named here says what is left.
   likely the 360 frozen book cases (GEN-085), whose text predates the windows and the
   shade. **Ruled by multiple choice: "Re-freeze them now"** (the books are drafts, not for
   sale: the book cases made again with today's rules, new book codes, the books rebuilt).
+  Overtaken the same day by "no need to freeze anything" (342): the book cases are made
+  with every rule on each regeneration; the codes kept per slot rather than drawn new
+  (343 (a)); the books themselves not yet rebuilt (343 (b)).
 - **The narrowed objects redrawn (owner, 2026-12-11, input/5):** "Objects that have been
   narrowed down look weird. They will have to get regenerated." (The sixteen kinds drawn
   narrower on the night of 2026-12-10, TODO 332, docs/Art.md 12.61.) **Ruled by multiple

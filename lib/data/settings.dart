@@ -457,23 +457,6 @@ const Set<String> glassRooms = <String>{'Greenhouse'};
 const int wallPerGlassWindow = 2;
 const int glassWindowsAtMost = 6;
 
-/// Kinds a room still lists for the cases frozen in the books (GEN-085:
-/// an object must stand in a room that lists it) but that the generator no
-/// longer lays there: place id -> room -> kind names. The clothes rack of
-/// both trains' First Class since the night of 2026-12-10 (owner: "the
-/// clothing rack makes less sense for a train"; the Luggage Car's baggage
-/// serves). A kind leaves this map and the room's list together, at the
-/// books' next freeze.
-const Map<String, Map<String, Set<String>>> retiredKinds =
-    <String, Map<String, Set<String>>>{
-      'train': <String, Set<String>>{
-        'First Class': <String>{'clothes rack'},
-      },
-      'snowtrain': <String, Set<String>>{
-        'First Class': <String>{'clothes rack'},
-      },
-    };
-
 /// Rooms half open to the sky, shaded between the outdoors and a room
 /// indoors (APP-UX-037; owner, 2026-12-10, evening: "light the balconies at
 /// 'B' level ... rather than 'C' (interior, current)", and by multiple
@@ -1278,11 +1261,11 @@ const List<SettingDef> settings = <SettingDef>[
       // and with the seat pair table; the Luggage Car without the coat
       // rail and the trunk (the trunk stack carries the look).
       AreaSpec('Engine', 'cpiq', must: 'i', grid: 0),
-      // First Class still lists the clothes rack for the frozen book cases
-      // that hold one (GEN-085), but the generator lays none since the
-      // night of 2026-12-10 ([retiredKinds]; owner: "the clothing rack
-      // makes less sense for a train").
-      AreaSpec('First Class', 'ctlhyz', must: 'cy'),
+      // No clothes rack in First Class since the night of 2026-12-10
+      // (owner: "the clothing rack makes less sense for a train"; the
+      // Luggage Car's baggage serves); listed for the books' frozen cases
+      // until they were made again with the packs (2026-12-11, GEN-085).
+      AreaSpec('First Class', 'ctlyz', must: 'cy'),
       AreaSpec('Second Class', 'clyz', must: 'cy'),
       // A candle on the Dining Car's tables, a reading lamp in the Sleeper
       // (TODO 328, night of 2026-12-10): their light when they have no
@@ -1315,7 +1298,6 @@ const List<SettingDef> settings = <SettingDef>[
       KindSpec('u', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('v', 'rock', sit: false),
       KindSpec('d', 'ladder', sit: false, shape: Shape.three),
-      KindSpec('h', 'clothes rack', sit: false, shape: Shape.two),
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): light kinds (`lightKinds`). The place's lamp (j) is
       // the street lamp of the Platform.

@@ -2,9 +2,9 @@
 //
 // The huge pack. Each entry is one case in the text format of
 // docs/Levels.md, with its certified solution. The slots and seeds that
-// produce this file are in lib/gen/gen_campaign.dart; the
-// cases whose id starts with "book-" are the printed books' own,
-// frozen in lib/data/books/ (GEN-085).
+// produce this file are in lib/gen/gen_campaign.dart and, for the cases
+// whose id starts with "book-", the printed books' own, in lib/gen/gen_book.dart
+// (GEN-085).
 
 const List<String> hugeCases = <String>[
   '''
@@ -9149,7 +9149,7 @@ solution A=1:2:5 B=1:4:10 C=1:3:8 D=1:10:9 E=1:7:3 F=1:9:4 G=1:6:7 H=1:11:1 I=1:
 ''',
   '''
 case huge-112
-title The Secret Wallet in the Street
+title The Secret Wallet in the Square
 setting city
 area A Street
 area B Park
@@ -12517,7 +12517,7 @@ solution A=1:4:1 B=1:1:9 C=1:7:11 D=1:8:6 E=1:2:12 F=1:10:10 G=1:9:3 H=1:12:7 I=
 ''',
   '''
 case huge-150
-title The Missing Piggy Bank in the Library
+title The Missing Piggy Bank in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -16397,7 +16397,7 @@ solution A=1:8:1 B=1:7:7 C=1:5:6 D=1:12:4 E=1:11:11 F=1:9:5 G=1:10:12 H=1:4:10 I
 ''',
   '''
 case huge-192
-title The Precious Wallet in the Gallery
+title The Precious Wallet in the Cafe
 setting museum
 area A Garden
 area B Hall
@@ -17232,3 +17232,7 @@ extra K is in B|C
 solution A=1:6:5 B=1:11:10 C=1:8:11 D=1:9:4 E=1:5:1 F=1:12:12 G=1:2:6 H=1:7:7 I=1:3:9 J=1:10:2 K=1:4:3 V=1:1:8
 ''',
 ];
+
+/// The level of each book case of the pack (GEN-085).
+const Map<String, String> hugeBookLevels = <String, String>{
+};

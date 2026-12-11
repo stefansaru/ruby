@@ -1,6 +1,6 @@
 // The big backed objects stand with their back on a wall (GEN-079 as
-// amended on the night of 2026-12-10), on every case the generator made;
-// the frozen book cases (GEN-085) are from before and are left out.
+// amended on the night of 2026-12-10), on every case the generator made,
+// the books' too since 2026-12-11 (GEN-085).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/settings.dart';
@@ -21,7 +21,6 @@ void main() {
     ]) {
       for (final text in pack) {
         final c = parseCase(text);
-        if (c.id.startsWith('book-')) continue;
         for (final group in objectsOf(c)) {
           final first = c.cells[group.first];
           final name = c.kinds[first.kind].name;

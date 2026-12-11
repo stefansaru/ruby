@@ -2,14 +2,14 @@
 //
 // The expert pack. Each entry is one case in the text format of
 // docs/Levels.md, with its certified solution. The slots and seeds that
-// produce this file are in lib/gen/gen_campaign.dart; the
-// cases whose id starts with "book-" are the printed books' own,
-// frozen in lib/data/books/ (GEN-085).
+// produce this file are in lib/gen/gen_campaign.dart and, for the cases
+// whose id starts with "book-", the printed books' own, in lib/gen/gen_book.dart
+// (GEN-085).
 
 const List<String> expertCases = <String>[
   '''
 case expert-001
-title The Tiny Ruby in the Bathroom
+title The Tiny Ruby in the Kitchen
 setting home
 area A Garden
 area B Hall
@@ -938,7 +938,7 @@ solution A=1:7:3 B=1:8:1 C=1:5:2 D=1:4:4 E=1:1:8 F=1:2:7 G=1:6:5 V=1:3:6
 ''',
   '''
 case expert-015
-title The Tiny Pocket Watch in the Cabin
+title The Tiny Pocket Watch in the Cave
 setting forest
 area A Path
 area B Cabin
@@ -3118,7 +3118,7 @@ solution A=1:1:6 B=1:3:1 C=1:2:5 D=1:7:2 E=1:5:7 F=1:8:3 G=1:6:4 V=1:4:8
 ''',
   '''
 case expert-048
-title The Mysterious Diamond Ring in the Hall
+title The Mysterious Diamond Ring in the Garden
 setting museum
 area A Garden
 area B Hall
@@ -13151,3 +13151,7 @@ extra G is sees h
 solution A=1:8:8 B=1:5:4 C=1:4:6 D=1:3:2 E=1:1:7 F=1:6:1 G=1:7:3 V=1:2:5
 ''',
 ];
+
+/// The level of each book case of the pack (GEN-085).
+const Map<String, String> expertBookLevels = <String, String>{
+};

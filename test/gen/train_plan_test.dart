@@ -1,6 +1,6 @@
 // A train is a row of cars from the engine with the outdoors beside it
 // (GEN-092): the layout over many seeds and shapes, and every generated
-// case of a train place (the frozen book cases, GEN-085, left out).
+// case of a train place (the books' too since 2026-12-11, GEN-085).
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -140,7 +140,6 @@ void main() {
       ]) {
         for (final text in pack) {
           final c = parseCase(text);
-          if (c.id.startsWith('book-')) continue;
           final place = findSetting(c.setting)!;
           final layout = place.layout;
           if (layout is! TrainLayout) continue;

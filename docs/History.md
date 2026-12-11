@@ -3,6 +3,27 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-11
+
+### 2026-12-11: the printed books' cases frozen in the app (2026-12-09 to 2026-12-11)
+
+From 2026-12-09 the cases of each printed book were frozen into
+`lib/data/books/vol001_ed001.dart` to `vol003_ed001.dart` by `tool/freeze_book.dart`, each
+with the SHA-256 of its text; a code named that hash, and a case whose text changed got a
+new code, the old one withdrawn (GEN-082, GEN-083; the concept v4 of 2026-12-08 night:
+"frozen data per volume and edition"; *why:* a printed code had to open the same case for
+as long as the app exists). The packs carried the frozen texts byte for byte (GEN-085), and
+every newer rule exempted them: the extras of GEN-062 (10 frozen cases had extras that gave
+the square away), the windows of GEN-087, the lamps of GEN-088, the backed objects of
+GEN-079, the plans of GEN-090 to GEN-093, the stream of GEN-094; the trains' First Class
+listed the clothes rack only for them (`retiredKinds`). A frozen sweep held them to the
+engine, not to the generator's rules. 295 draft codes were withdrawn on the way (2026-12-09
+and 2026-12-10). On 2026-12-11 the owner: "We should have an homogenous set of grids for
+both the books and the app, so it's ok to keep working on them, no need to freeze
+anything. I will tell you when the release happens, so that we can consider that thing
+too." The book slots are made with the packs since, and a code names its slot
+(docs/features/BookCodes.md).
+
 ## 2026-12-10
 
 ### 2026-12-10: every rule of a mode on its door (2026-12-08 to the afternoon of 2026-12-10)

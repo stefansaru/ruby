@@ -95,8 +95,8 @@ appears in the books as well, and also on the book covers"). A batch made with
 `--reuse-pictures` keeps older pictures, so after a change of the grid's look the batch
 runs without it. Since the evening of 2026-12-10 the shade has three levels (8% in the
 open, 20% under half a roof, 32% indoors) and every generated room its windows (GEN-087);
-the frozen book cases keep the text they were printed with, windows and all, until the
-owner asks for a freeze again, so their pictures show the new shade on the old windows.
+since 2026-12-11 the books' cases too, made with the packs (GEN-085; until then they were
+frozen and showed the new shade on their old windows).
 
 ### The cover and KDP's settings (TODO 306 to 309, 2026-12-10)
 
@@ -164,7 +164,7 @@ and Gemini.
   every page and the spreads' right page gives both grids the whole height); the smallest
   grid square 13.2 mm (Etsy Letter 8x8; 14.3 on KDP A4), map and practice grid alike,
   none under the 10 mm floor, which `check_pdf` measures on both grids of every page.
-  The frozen books hold 4x4 to 8x8 only. Etsy files 18.2 to 18.9 MB in all ten
+  The books hold 4x4 to 8x8 only. Etsy files 18.2 to 18.9 MB in all ten
   languages, KDP 111 to 116 MB. Nothing in the layout had to change.
 
 ## The owner's requests of 2026-12-10 (TODO 295 to 300)
@@ -344,11 +344,11 @@ docs/History.md ("The pages of a book before the afternoon of 2026-12-09").
    few more spreads for it), and **the order is computed once from that union**
    (`page_order`) and written to **`output/book/order/<book>.txt`**: a header line "# page
    order, union of 6x6 spreads over: de,en-GB,..." and then one generator case id a line
-   (`book-detective-03-11`) in page order, for `tool/freeze_book.dart` to number the frozen
-   cases the same way. Where only one language is built, the union is that language and
-   the header says so. Every book of a batch is checked against the file (a book whose
-   cases are not in its order fails), and a batch fails on a case without a code (not
-   frozen as printed). `py -3 tool/make_book.py --order-only` writes the files from the
+   (`book-detective-03-11`) in page order, for `tool/number_book.dart` to number the
+   cases the same way (`tool/freeze_book.dart` until 2026-12-11). Where only one language
+   is built, the union is that language and the header says so. Every book of a batch is
+   checked against the file (a book whose cases are not in its order fails), and a batch
+   fails on a case without a code (not the app's case, or not numbered). `py -3 tool/make_book.py --order-only` writes the files from the
    book.json present, lays nothing out and needs no code ("How it is made"); a full run
    computes the order with the same function on the same inputs. *Why the union and not
    the first language:* the order follows which cases are spreads, and a spread cannot be
@@ -771,10 +771,14 @@ every case jumps to its solution and back, and the contents jump to the chapters
 
 ## Which cases
 
-A book has **its own cases**, made by the same generator with seeds no pack uses
-(`lib/gen/gen_book.dart`), and checked like every shipped case. *Why (proposed
-2026-11-26, not yet ruled on by the owner):* a book that repeats the free cases of the app
-gives a buyer nothing new.
+A book has **its own slots**, with seeds no other slot uses (`lib/gen/gen_book.dart`).
+*Why (proposed 2026-11-26, not yet ruled on by the owner):* a book that repeats the free
+cases of the app gives a buyer nothing new. Since 2026-12-09 those cases also stand in the
+app's packs (GEN-085: "We should include all the book levels in the app"), and since
+2026-12-11 the generator makes them with the packs, under every rule of the day, and the
+book tool takes them from there (owner: "We should have an homogenous set of grids for both
+the books and the app, so it's ok to keep working on them, no need to freeze anything. I
+will tell you when the release happens"): the books and the app show the same grids.
 
 | Book | Chapters | Cases | Levels |
 |---|---|---|---|
@@ -824,19 +828,20 @@ days later; nothing had noticed.
 
 Every case carries a 6-digit code, printed "App code 482-913" right-aligned on its heading
 line and with its solution, that opens it in the game's Book door (owner, the concept of
-2026-12-08 night and the rulings of 2026-12-09). The codes, the freezing of a book into
-the game and the checks are in [BookCodes.md](BookCodes.md) (GEN-082, GEN-083,
-APP-UX-035, APP-L10N-005). `book.json` gives each case its `code` ("482-913"), taken from
-the frozen case with the same text, and `words.lines` the lines `appCode` ("App code
-{code}") and `stuckCode` ("Stuck? In the game, open the Book door ..."). The codes of
-2026-12-09 are DRAFTS: a case changed before the owner approves the final PDFs is frozen
-again and gets a new code (`dart run tool/freeze_book.dart --book=all --draft`); a case
-not frozen as it is printed has no code (`code` null in book.json; until the evening of
-2026-12-09 `book_test.dart` failed on it, now it names such cases), so a stale code is
-never printed, and a batch of PDFs with a case without a code fails (`make_one`). The
-frozen cases are numbered in the books' page order, read from
+2026-12-08 night and the rulings of 2026-12-09). The codes, the numbering of a book and
+the checks are in [BookCodes.md](BookCodes.md) (GEN-082, GEN-083, GEN-085, APP-UX-035,
+APP-L10N-005). `book.json` gives each case its `code` ("482-913"), the code of the app's
+book case with the same text, and `words.lines` the lines `appCode` ("App code {code}")
+and `stuckApp`. The codes are DRAFTS until the owner's freeze at the release, and since
+2026-12-11 **a code names a book slot**: the slot's case is made again with the packs on
+every regeneration and keeps its code (owner, 2026-12-11: "no need to freeze anything").
+A case that is not the app's (a book made from older packs) or not numbered has no code
+(`code` null in book.json; `book_test.dart` names such cases), so a code is never printed
+beside a grid the app would not open with it, and a batch of PDFs with a case without a
+code fails (`make_one`). The cases are numbered in the books' page order, read from
 `output/book/order/<book>.txt` ("The owner's layout requests of 2026-12-09, afternoon",
-item 2; the freeze tool's reading of it is TODO 287's).
+item 2; TODO 287). Until 2026-12-11 the cases were frozen into the game
+(`tool/freeze_book.dart`) and a changed case got a new code.
 
 ## How it is made
 
@@ -858,14 +863,19 @@ RUBY_BOOK=output/book RUBY_BOOK_LANGS=ro flutter test test/book/book_test.dart  
 py -3 tool/make_book.py --lang ro                                       pages -> output/<stamp>/ro/
 ```
 
-**Since 2026-12-09 the freeze stands between the words and the pages** (owner: the frozen
-cases are numbered in page order, and the PDFs print the codes): the build is the cases,
-then the pictures and words of all languages (a case not yet frozen gets no code), then
+**Since 2026-12-09 the numbering stands between the words and the pages** (owner: the
+cases are numbered in page order, and the PDFs print the codes; the freeze until
+2026-12-11): the build is the cases, then the pictures and words of all languages (a case
+not yet numbered gets no code), then
 
 ```
 py -3 tool/make_book.py --order-only          output/book/order/<book>.txt, nothing laid out
-dart run tool/freeze_book.dart --book=all --draft   the freeze, numbered from those files (TODO 287)
+dart run tool/number_book.dart --book=all     numbered from those files (TODO 287); a new slot gets a code
 ```
+
+A slot keeps its code, so after a regeneration of the packs alone the numbering changes
+nothing unless the page order moved; the cases must be taken from the packs again
+(`make_book_cases.dart`) before the pictures.
 
 then the pictures and words again with `RUBY_BOOK_REUSE` (the codes into book.json, a
 minute or two), then `py -3 tool/make_book.py` for the PDFs. `--order-only` reads every
@@ -874,10 +884,11 @@ spreads by the union over those languages, computes the page order once and writ
 full run computes it with the same function on the same inputs and checks every book
 against the file.
 
-1. `tool/make_book_cases.dart` generates the cases as text. A book whose file exists is
-   kept; `--force` makes it again, and is needed after every change to the generator
-   or the rules (2026-12-01: kept files had stopped parsing). **The same 60 cases in
-   every language** (owner, 2026-12-08): the cases are made once, before any language.
+1. `tool/make_book_cases.dart` writes the cases as text: since 2026-12-11 it takes them
+   from the packs, the book's slots in the book's own order (GEN-085), and always writes
+   (`--force` changes nothing). Until then it made them itself and kept a file that
+   existed (2026-12-01: kept files had stopped parsing). **The same 120 cases in every
+   language** (owner, 2026-12-08): the cases are taken once, before any language.
 2. `test/book/book_test.dart` draws, for each language (`RUBY_BOOK_LANGS`, a comma list
    of codes in any case; every language of the menu when it is empty), every map with the
    game's own `CaseGrid` (nobody placed, so no crosses and no ring), every solved map with

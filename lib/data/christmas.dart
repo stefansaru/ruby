@@ -833,10 +833,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // cast no reindeer and no Frosty, until the outside came on the night
       // of 2026-12-10 (GEN-092): they stand on the platform and the field.
       AreaSpec('Engine', 'cpiq', must: 'i', grid: 0),
-      // First Class still lists the clothes rack for the frozen book cases
-      // (GEN-085); the generator lays none since the night of 2026-12-10
-      // (`retiredKinds`, settings.dart).
-      AreaSpec('First Class', 'ctlshyz', must: 'cy'),
+      // No clothes rack in First Class since the night of 2026-12-10, as
+      // in the Train (settings.dart).
+      AreaSpec('First Class', 'ctlsyz', must: 'cy'),
       AreaSpec('Second Class', 'clyz', must: 'cy'),
       AreaSpec('Dining Car', 'ctsgyrbf', must: 'tgr'),
       // A reading lamp in the Sleeper (TODO 328, night of 2026-12-10): its
@@ -862,7 +861,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
       KindSpec('v', 'sack', sit: false),
       KindSpec('d', 'ladder', sit: false, shape: Shape.three),
-      KindSpec('h', 'clothes rack', sit: false, shape: Shape.two),
       // The outside's kinds (GEN-092), drawn for other Christmas places.
       KindSpec('j', 'lantern', sit: false),
       KindSpec('8', 'clock', sit: false),

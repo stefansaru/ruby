@@ -1,8 +1,7 @@
 // Every room indoors has its windows (GEN-087), a window seat's window is
 // in its wall (GEN-080 as amended on 2026-12-10) and a room with no window
-// keeps a lamp (GEN-088), on every case the generator made. The frozen
-// book cases (GEN-085) keep the text they were printed with and are left
-// out: they are from before the rules.
+// keeps a lamp (GEN-088), on every case the generator made, the books'
+// too since they are made with the packs (2026-12-11, GEN-085).
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -20,8 +19,7 @@ Iterable<CaseDef> generated() sync* {
     christmasPackCases,
   ]) {
     for (final text in pack) {
-      final c = parseCase(text);
-      if (!c.id.startsWith('book-')) yield c;
+      yield parseCase(text);
     }
   }
 }

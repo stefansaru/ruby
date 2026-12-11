@@ -2,7 +2,6 @@
 // 2026-12-10: "the bathroom should be the smaller room, and the livingroom
 // the bigger room").
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ruby/data/books/books.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/christmas.dart' show findSetting;
 import 'package:ruby/data/layout.dart';
@@ -100,9 +99,8 @@ void main() {
     final texts = <String>[
       for (final pack in casePacks.values) ...pack,
       ...catPackCases,
+      // The books' cases among them (GEN-085, 2026-12-11).
       ...christmasPackCases,
-      for (final e in bookEditions)
-        for (final b in e.cases) b.text,
     ];
     for (final text in texts) {
       final c = parseCase(text);

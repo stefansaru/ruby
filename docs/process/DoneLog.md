@@ -2470,3 +2470,14 @@ phone; committed and pushed.
   whole figures of the cats and the Christmas cast, the un-numbered overlays, the second
   ruby, the gun, the lock mark (docs/Art.md 12.64); the eight drawn but unplaced objects
   kept for the owner to place.
+- **The books' cases unfrozen (342, 2026-12-11):** owner: "We should have an homogenous
+  set of grids for both the books and the app, so it's ok to keep working on them, no
+  need to freeze anything. I will tell you when the release happens". The 360 book slots
+  are made by the generator with the packs, in the places the frozen cases held, under
+  every rule (GEN-085 amended); `make_book_cases.dart` takes the books' cases from the
+  packs; a book code names its slot and keeps it (GEN-082 and GEN-083 amended,
+  `book_codes.json` format 2, no hash; `tool/freeze_book.dart` became
+  `tool/number_book.dart`, no `--final`). Gone: `vol001_ed001.dart` to `vol003_ed001.dart`,
+  the frozen sweep, SHA-256, the `book-` exemptions of GEN-062 and of the window, lamp,
+  wall, plan and stream tests, and the trains' clothes rack with `retiredKinds`. Every
+  pack made again; the codes kept, the printed PDFs of before now older than the app.

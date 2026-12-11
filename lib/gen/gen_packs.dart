@@ -1,26 +1,22 @@
-/// The frozen cases of the printed books among the game's packs (GEN-085;
-/// owner, 2026-12-09: "We should include all the book levels in the app",
-/// ruled "each book level is one of the 200 of its difficulty level in its
-/// mode"). A pack of two hundred holds the book's cases of that level,
-/// spread evenly through it, and the generator's cases in the slots left;
-/// a book case keeps its text byte for byte (its code is found by the
-/// SHA-256 of that text) and its id, so one solved tick serves the list and
-/// the Book door alike.
+/// The printed books' cases among the game's packs (GEN-085; owner,
+/// 2026-12-09: "We should include all the book levels in the app", ruled
+/// "each book level is one of the 200 of its difficulty level in its
+/// mode"). A pack of two hundred holds the book's slots of that level,
+/// spread evenly through it, and the pack's own slots in the places left.
+///
+/// Since 2026-12-11 a book's slot is made by the generator like any other,
+/// with today's rules, on every regeneration (owner: "We should have an
+/// homogenous set of grids for both the books and the app, so it's ok to
+/// keep working on them, no need to freeze anything. I will tell you when
+/// the release happens"): the book tool takes its cases from the packs, so
+/// the printed books and the app show the same grids. Until then the book
+/// cases were frozen text that the packs carried as it was printed.
 library;
 
-import '../data/books/books.dart';
+import '../data/books/book_codes.dart';
+import 'gen_book.dart' show bookCampaign, books;
 import 'gen_campaign.dart' show catPack, christmasPack;
 import 'gen_config.dart';
-
-/// One place of a pack: a slot the generator fills, or a frozen book case
-/// put there as it is.
-class PackEntry {
-  const PackEntry.slot(GenConfig this.slot) : frozen = null;
-  const PackEntry.frozen(FrozenBookCase this.frozen) : slot = null;
-
-  final GenConfig? slot;
-  final FrozenBookCase? frozen;
-}
 
 /// The story the pack [name] belongs to: a Detective level's pack is named
 /// by its level, the other two by their mode.
@@ -30,64 +26,78 @@ String packMode(String name) => name == christmasPack
     ? catPack
     : 'detective';
 
-/// The frozen book cases that belong in the pack [name], in the order of
-/// their books (volume, edition, number): every edition of every volume
-/// told in the pack's story, each case once (two editions may share one).
-List<FrozenBookCase> frozenFor(String name) {
+/// The printed number of every book slot that has a code, by its id
+/// (`book-cat-03-11` -> 26): the page order the books were numbered in
+/// (GEN-082), read from the codes the app knows.
+final Map<String, int> _printedNumber = () {
+  final number = <String, int>{
+    for (final a in bookAppearances) a.code: a.number,
+  };
+  return <String, int>{
+    for (final e in bookCodeEntries)
+      if (number[e.code] case final int n) e.id: n,
+  };
+}();
+
+/// The book slots that belong in the pack [name]: its story's book, and
+/// for a Detective level only that level's, in the order the book prints
+/// them (a slot with no code yet after those, in the book's own order), so
+/// that a slot keeps its place in the pack from one regeneration to the
+/// next.
+List<GenConfig> bookSlotsFor(String name) {
   final mode = packMode(name);
-  final tier = Tier.values.map((Tier t) => t.name).contains(name)
-      ? name
-      : null;
-  final seen = <String>{};
-  return <FrozenBookCase>[
-    for (final e in bookEditions)
-      if (e.mode == mode)
-        for (final c in e.cases)
-          if ((tier == null || c.tier == tier) && seen.add(c.sha256)) c,
+  if (!books.contains(mode)) return const <GenConfig>[];
+  final tier = Tier.values.map((Tier t) => t.name).contains(name) ? name : null;
+  final plan = bookCampaign(mode);
+  final mine = <GenConfig>[
+    for (final s in plan)
+      if (tier == null || s.tier.name == tier) s,
   ];
+  int at(GenConfig s) => _printedNumber[s.id] ?? 100000 + plan.indexOf(s);
+  return mine..sort((GenConfig a, GenConfig b) => at(a) - at(b));
 }
 
-/// A pack laid out: [slots] (the generator's, in pack order) with
-/// the book cases of [frozen] spread evenly through the run of their level,
-/// each taking the place of a slot, which is not generated. The pack keeps
+/// A pack laid out: [slots] (the pack's own, in pack order) with the book
+/// slots of [book] spread evenly through the run of their level, each
+/// taking the place of one of [slots], which is not made. The pack keeps
 /// the length of [slots]; the slot ids left out leave gaps in the numbering
 /// ("easy-004" may follow "easy-002"), which nothing reads. Within a level's
-/// run the book cases keep their books' order, so a reader of the list
-/// meets the book's chapters in turn.
-List<PackEntry> layOut(List<GenConfig> slots, List<FrozenBookCase> frozen) {
-  final out = List<PackEntry?>.filled(slots.length, null);
+/// run the book slots keep [book]'s order, so a reader of the list meets
+/// the book's chapters in turn.
+List<GenConfig> layOut(List<GenConfig> slots, List<GenConfig> book) {
+  final out = List<GenConfig?>.filled(slots.length, null);
   for (final tier in Tier.values) {
     final run = <int>[
       for (var i = 0; i < slots.length; i++)
         if (slots[i].tier == tier) i,
     ];
-    final books = frozen
-        .where((FrozenBookCase c) => c.tier == tier.name)
-        .toList();
-    if (books.length > run.length) {
+    final mine = book.where((GenConfig c) => c.tier == tier).toList();
+    if (mine.length > run.length) {
       throw StateError(
-        '${books.length} book cases of ${tier.name} for ${run.length} slots',
+        '${mine.length} book slots of ${tier.name} for ${run.length} slots',
       );
     }
-    for (var k = 0; k < books.length; k++) {
-      // The k-th of n book cases sits at the middle of the k-th n-th of
-      // the run: evenly spread, never two in one slot (n <= run).
-      final at = run[((2 * k + 1) * run.length) ~/ (2 * books.length)];
-      out[at] = PackEntry.frozen(books[k]);
+    for (var k = 0; k < mine.length; k++) {
+      // The k-th of n book slots sits at the middle of the k-th n-th of
+      // the run: evenly spread, never two in one place (n <= run).
+      final at = run[((2 * k + 1) * run.length) ~/ (2 * mine.length)];
+      out[at] = mine[k];
     }
   }
   for (var i = 0; i < slots.length; i++) {
-    out[i] ??= PackEntry.slot(slots[i]);
+    out[i] ??= slots[i];
   }
-  return out.cast<PackEntry>();
+  return out.cast<GenConfig>();
 }
 
-/// The pack as a Dart source file, a frozen case's text as it is, a made
-/// case's as [written] gives it (`writeCase`), in [entries]' order. The
-/// same header as `renderNamedPack`.
+/// The pack as a Dart source file, each case as [written] gives it
+/// (`writeCase`), in [entries]' order, and the level of each of its book
+/// cases (`<name>BookLevels`): a book case's id does not say its level
+/// ("book-cat-03-11"), and the app sorts the Cats and Christmas packs by
+/// level.
 String renderLaidOutPack(
   String name,
-  List<PackEntry> entries,
+  List<GenConfig> entries,
   Map<GenConfig, String> written,
 ) {
   final b = StringBuffer()
@@ -104,20 +114,34 @@ String renderLaidOutPack(
       '// docs/Levels.md, with its certified solution. The slots '
       'and seeds that',
     )
-    ..writeln('// produce this file are in lib/gen/gen_campaign.dart; the')
     ..writeln(
-      '// cases whose id starts with "book-" are the printed books\' own,',
+      '// produce this file are in lib/gen/gen_campaign.dart and, for the '
+      'cases',
     )
-    ..writeln('// frozen in lib/data/books/ (GEN-085).')
+    ..writeln(
+      '// whose id starts with "book-", the printed books\' own, in '
+      'lib/gen/gen_book.dart',
+    )
+    ..writeln('// (GEN-085).')
     ..writeln()
     ..writeln('const List<String> ${name}Cases = <String>[');
   for (final e in entries) {
-    final text = e.frozen?.text ?? written[e.slot!]!;
+    final text = written[e]!;
     b
       ..writeln("  '''")
       ..write(text)
       ..writeln("''',");
   }
-  b.writeln('];');
+  b
+    ..writeln('];')
+    ..writeln()
+    ..writeln('/// The level of each book case of the pack (GEN-085).')
+    ..writeln(
+      'const Map<String, String> ${name}BookLevels = <String, String>{',
+    );
+  for (final e in entries) {
+    if (e.id.startsWith('book-')) b.writeln("  '${e.id}': '${e.tier.name}',");
+  }
+  b.writeln('};');
   return b.toString();
 }

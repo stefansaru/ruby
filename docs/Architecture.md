@@ -127,7 +127,7 @@ to pick the shape, setting and title of a case made on request (GEN-016, GEN-037
 - `title_words.dart`: hand-written. The adjectives of the titles; the order is part of the packs.
 - `cases_<tier>.dart`, `cases_cat.dart` and `cases_christmas.dart`: generated, with a header that says so. Never edited by hand.
 - `cases.dart`: hand-written index of the packs.
-- `books/` (2026-12-09, docs/features/BookCodes.md): the printed books frozen into the game. `book_codes.json` is the record of every book code ever issued; `book_codes.dart` is generated from it; `vol<vvv>_ed<eee>.dart` hold the frozen cases of one volume and edition (FROZEN, written by `tool/freeze_book.dart` only); `books.dart` (hand-written) lists the volumes and editions; `book_case.dart` their shapes (GEN-082, GEN-083).
+- `books/` (2026-12-09, docs/features/BookCodes.md): the printed books in the game. `book_codes.json` is the record of every book code ever issued, each naming a book slot; `book_codes.dart` is generated from it; `books.dart` (hand-written, imports `../cases.dart`) lists the volumes and editions and finds their cases in the packs by the codes; `book_case.dart` their shapes (GEN-082, GEN-083, GEN-085). Until 2026-12-11 `vol<vvv>_ed<eee>.dart` held the books' frozen cases (written by `tool/freeze_book.dart`); since then the generator makes the books' cases with the packs, and each pack lists the level of its book cases (`<pack>BookLevels`).
 
 Packs are source and not assets so that a broken case fails to compile or fails a
 test instead of failing on a phone.
@@ -142,14 +142,14 @@ the data.
 | Command | What it does |
 |---|---|
 | `dart run tool/generate_cases.dart` | Builds every pack. `--only=<tier>`, `--dry-run` (compare with disk, exit 1 on a difference), `--probe=N` (first N slots, funnel only), `--verbose` (a line per slot). |
-| `dart run tool/check_cases.dart` | Runs `checkShipped` over every stored case, and the frozen sweep over the frozen books with their codes (since 2026-12-09); exit 1 on any failure. |
-| `dart run tool/freeze_book.dart --book=<book or all> (--draft or --final)` | Freezes a printed book into the game and draws its codes (docs/features/BookCodes.md); `--check` holds the codes to the last two commits. |
+| `dart run tool/check_cases.dart` | Runs `checkShipped` over every stored case (the books' among them), and holds the book codes sound and every printed place to a case of the packs (since 2026-12-09; the frozen sweep until 2026-12-11); exit 1 on any failure. |
+| `dart run tool/number_book.dart --book=<book or all>` | Numbers a printed book in its page order and draws codes for new slots (docs/features/BookCodes.md); `--check` holds the codes to the last two commits. `tool/freeze_book.dart` until 2026-12-11. |
 | `dart run tool/show_case.dart <tier> <n> [--answer]` | Prints a case as a player reads it; with `--answer`, the answer and the solver's steps. |
 | `dart run tool/bench_gen.dart [--n=N]` | Times a sample of slots from every tier. |
 | `dart run tool/try_slot.dart <tier> <slot> <offset>` | Tries one slot with its seed moved on (also a Christmas slot, or a case made on request): a look at one slot. No longer needed to find a seed that finishes: since 2026-12-03 every slot uses its own seed and a count of squares per draw bounds the search (GEN-067). |
 | `dart run tool/list_sentences.dart [--words]` | Lists every kind of sentence the shipped cases say, in English (UK), for translators. |
 | `dart run tool/write_review.dart <code>\|all` | Writes the review prompt of a language to `output/translation/` (`template <code>`: the lesson table of a new language). |
-| `dart run tool/make_book_cases.dart [--only=<book>] [--force]` | Generates the cases of the printed books into `output/book/cases/`. |
+| `dart run tool/make_book_cases.dart [--only=<book>]` | Writes the cases of the printed books into `output/book/cases/`, taken from the packs since 2026-12-11 (it made them itself before; `--force` is still read and changes nothing). |
 | `py -3 tool/make_book.py` | Lays out the printed books from `output/book/` in HTML and has headless Chrome print them, per language (`--lang`); `--proof` the key pages only; see [features/Books.md](features/Books.md). |
 | `py -3 tool/make_books.py` | Makes the books end to end in every language of the menu (or `--lang`): the cases, the pictures and words, the pages (2026-12-08, APP-L10N-004). |
 | `py -3 tool/write_lessons.py` | Writes `lib/lessons/lessons.dart` from `tool/lessons.txt`. |
