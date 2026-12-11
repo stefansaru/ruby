@@ -1,7 +1,8 @@
 # Sound
 
 Sound effects for the game. Written on 2026-12-01. **Since 2026-12-11 every clip is
-made by code, as one family, by `tool/make_sounds.py` (section 9); sections 1 to 6 tell how
+made by code, as one family, by `tool/make_sounds.py` (section 9; softer and more
+"digital vintage" since 2026-12-12); sections 1 to 6 tell how
 the first files were made, by the owner with ElevenLabs, and stand as history.** The game knows 30
 effects (27, and since 2026-12-04 three for the motions of APP-UX-020, `door_land`,
 `board_land` and `sparkle`, whose files the owner made on 2026-12-04, `input/new23`, converted to `assets/sounds/` the same day) and has a "Sound" switch (section 7); the owner's files for all twenty-seven
@@ -283,7 +284,7 @@ with its reason:
   alone; `--check` prints each file's first and last sample. A test holds every file's
   edges within 1% of full scale.
 
-## 9. The sounds made by code (2026-12-11, night)
+## 9. The sounds made by code (2026-12-11, night; softer on 2026-12-12)
 
 Owner, 2026-12-11, evening: "also i think the sounds need some improvement ... sounds are
 not realtime. They sound a bit off after the objects appear when the grid is started.
@@ -296,119 +297,136 @@ sounds, for clicking, taps, character placement, every interaction with the UI s
 a soft retro beep that is satisfactory, and pleasant" (TODO "The sounds reworked"; written
 as WP-001 for the Mac, done on the PC).
 
+Owner, 2026-12-12, after hearing the first family made by code: keep the four-note
+Detective call (the three-note alternative dropped), and for the whole family: **"Make
+them more soft digital vintage"**. The family of 2026-12-11 (smooth envelopes, -15 dBFS,
+bells that rang) is the second round in the comparison folder; what follows is the third.
+
 ### How they are made
 
     py -3 tool/make_sounds.py                  # writes the 30 clips into assets/sounds/
     py -3 tool/make_sounds.py --out DIR        # into another folder
-    py -3 tool/make_sounds.py --extras DIR     # the alternatives (not in the game) into DIR
     py -3 tool/make_sounds.py --measure DIR    # the table below, for any folder of clips
 
 Python 3 and its standard library only (`wave`, `math`, `struct`; no numpy, no ffmpeg), so
-any machine can run it; the same run writes the same bytes, in two seconds. Reason: a
+any machine can run it; the same run writes the same bytes, in about a second. Reason: a
 family only comes out when every clip is built from the same pieces, and a clip made by
-code can be changed by one line and made again, which a generated recording cannot.
+code can be changed by one line and made again, which a generated recording cannot. No
+ElevenLabs sound is in the game any more, so its terms no longer apply (docs/Licences.md).
 
-- **The pieces**: a triangle in sixteen steps (the old consoles' soft voice; the "low bit"
-  of the owner's words), a pulse wave of 50% or 25% with its edges rounded by a low-pass
-  filter (2.5 to 4.5 kHz), and a triangle with one quiet inharmonic partial for bells. No
-  noise. Synthesised at four times 22 050 Hz, filtered and thinned, so the high notes do
-  not fold back as hiss.
-- **The envelope**: an attack of 2 ms (6 ms for the bugle), then a level that holds or falls
-  away, then a half-cosine release: soft, no click at either end.
+Since 2026-12-12 every clip is an early handheld's or home computer's sound chip played
+gently (owner: "more soft digital vintage"):
+
+- **Two voices only**: a triangle in sixteen steps, and a square (50%, or a narrow 25%
+  pulse for the Cats' door and the Detective's bugle). No noise, no bell partials, nothing
+  that rings long.
+- **The chip's own rate and depth**: every clip is worked out at 11 025 Hz in 6-bit
+  samples (64 levels over full scale), each sample held twice into the game's 22 050 Hz
+  file. That is the low-bit grain: a quiet tail falls to a few levels and is heard as a
+  small digital buzz. A low-pass at about 3.2 kHz before the chip's rate (2.8 kHz for the
+  bugle) and a gentle one at 6 kHz after the holding: little treble.
+- **Stepped envelopes**: the volume changes once a frame (120 a second) in sixteen levels,
+  as a 4-bit volume register; a note's tail falls in audible steps, not smoothly. Only the
+  first 1.5 ms of a note are a smooth ramp, so nothing starts on a click.
+- **Arpeggio steps, no glides**: a sweep up or down (zoom, the magnifying glass, the doors'
+  pop) is three or four notes of the chord, 20 to 45 ms each. The bugle's scoop is one
+  step: its first 15 ms a little under the note.
 - **The pitches**: one scale, C major, mostly C5 to G6. Up means good, forward, open, on;
-  down means back, close, off (section 2, kept). Glides move in steps, as the old chips
-  did.
-- **One loudness**: the loudest 50 ms of every clip at -15 dBFS RMS, no peak above -3 dBFS.
-  `door_land` alone is set by its peak, 0.56 of full scale, because three of its pops may
-  meet on one sample at 0.5 each (section 8; `sound_pacing_test`: between 0.8 and 0.9). The
-  game's own volumes (`Sfx.volume`: `right` 0.8, `door_land` and `board_land` 0.5) are
-  unchanged.
+  down means back, close, off (section 2, kept).
+- **Quiet, one loudness**: the loudest 50 ms of every clip at -18 dBFS RMS (-15 on
+  2026-12-11), no peak above -6 dBFS (-3 before). `door_land` alone is set by its peak,
+  0.56 of full scale, because three of its pops may meet on one sample at 0.5 each
+  (section 8; `sound_pacing_test`: between 0.8 and 0.9); the game plays it at 0.5, so it is
+  heard at about -11 dBFS peak. The game's own volumes (`Sfx.volume`: `right` 0.8,
+  `door_land` and `board_land` 0.5) are unchanged.
 - **The format**: 22 050 Hz, mono, 16 bit, as before; first and last sample at zero.
 
-### The head of every clip (measured 2026-12-11)
+### The head of every clip
 
 "Head" is the silence before the first sample above -40 dBFS; "onset" is the first sample
-within 12 dB of the clip's own peak, where the ear hears it start. Before, the ElevenLabs
-files as cleaned on 2026-12-05 (kept in `output/scratch/sounds/old/`); after, the new ones.
+within 12 dB of the clip's own peak, where the ear hears it start, both in ms. Before: the
+ElevenLabs files as cleaned on 2026-12-05 (`output/scratch/sounds/old/`); 12-11: the first
+family made by code (`new/`); 12-12: the clips in the game now (`new2/`).
 
-| Clip | Head before (ms) | Onset before (ms) | Head after (ms) | Onset after (ms) |
-|---|---|---|---|---|
-| `board_land` | 0.5 | 1.8 | 0.1 | 0.7 |
-| `button` | 1.2 | 2.3 | 0.1 | 0.6 |
-| `case_solved` | 7.8 | 12.8 | 0.2 | 0.9 |
-| `cat_meow` | 22.1 | 40.5 | 0.2 | 0.6 |
-| `christmas_bell` | 3.3 | 65.4 | 0.3 | 1.0 |
-| `detective_sting` | 1.2 | 4.5 | 0.5 | 2.8 |
-| `door_land` | 0.7 | 2.2 | 0.1 | 1.0 |
-| `error_blocked` | 2.1 | 3.5 | 0.1 | 2.0 |
-| `hint_one_left` | 1.1 | 5.9 | 0.3 | 0.9 |
-| `hint_open` | 1.5 | 7.2 | 0.3 | 0.7 |
-| `hint_step` | 0.6 | 1.7 | 0.1 | 0.5 |
-| `language_switch` | 0.5 | 2.8 | 0.1 | 0.7 |
-| `lesson_next` | 1.5 | 171.1 | 0.2 | 0.8 |
-| `lift` | 0.9 | 2.5 | 0.2 | 0.7 |
-| `magnifier_out` | 2.2 | 11.2 | 0.2 | 0.6 |
-| `magnifier_pop` | 2.1 | 4.6 | 0.1 | 0.6 |
-| `menu_close` | 1.3 | 52.1 | 0.4 | 0.6 |
-| `menu_open` | 1.4 | 7.8 | 0.1 | 0.7 |
-| `place` | 1.0 | 4.5 | 0.2 | 0.6 |
-| `random_ready` | 0.9 | 3.5 | 0.1 | 1.3 |
-| `random_start` | 1.8 | 14.6 | 0.1 | 0.7 |
-| `right` | 0.6 | 2.0 | 0.2 | 0.6 |
-| `sparkle` | 1.5 | 28.8 | 0.3 | 1.0 |
-| `tap` | 0.5 | 1.5 | 0.1 | 0.6 |
-| `target_found` | 1.5 | 5.9 | 0.2 | 1.8 |
-| `toggle_off` | 0.7 | 3.6 | 0.2 | 0.7 |
-| `toggle_on` | 0.8 | 1.9 | 0.2 | 0.6 |
-| `wrong` | 0.5 | 2.2 | 0.1 | 1.6 |
-| `zoom_in` | 2.1 | 15.8 | 0.1 | 0.8 |
-| `zoom_out` | 2.9 | 34.3 | 0.3 | 0.9 |
+| Clip | Head before | Onset before | Head 12-11 | Onset 12-11 | Head 12-12 | Onset 12-12 |
+|---|---|---|---|---|---|---|
+| `board_land` | 0.5 | 1.8 | 0.1 | 0.7 | 0.3 | 0.7 |
+| `button` | 1.2 | 2.3 | 0.1 | 0.6 | 0.2 | 0.4 |
+| `case_solved` | 7.8 | 12.8 | 0.2 | 0.9 | 0.3 | 0.5 |
+| `cat_meow` | 22.1 | 40.5 | 0.2 | 0.6 | 0.5 | 0.5 |
+| `christmas_bell` | 3.3 | 65.4 | 0.3 | 1.0 | 0.3 | 0.7 |
+| `detective_sting` | 1.2 | 4.5 | 0.5 | 2.8 | 0.4 | 0.8 |
+| `door_land` | 0.7 | 2.2 | 0.1 | 1.0 | 0.1 | 1.0 |
+| `error_blocked` | 2.1 | 3.5 | 0.1 | 2.0 | 0.2 | 0.5 |
+| `hint_one_left` | 1.1 | 5.9 | 0.3 | 0.9 | 0.4 | 0.5 |
+| `hint_open` | 1.5 | 7.2 | 0.3 | 0.7 | 0.3 | 0.5 |
+| `hint_step` | 0.6 | 1.7 | 0.1 | 0.5 | 0.4 | 0.5 |
+| `language_switch` | 0.5 | 2.8 | 0.1 | 0.7 | 0.5 | 0.6 |
+| `lesson_next` | 1.5 | 171.1 | 0.2 | 0.8 | 0.5 | 0.7 |
+| `lift` | 0.9 | 2.5 | 0.2 | 0.7 | 0.3 | 0.6 |
+| `magnifier_out` | 2.2 | 11.2 | 0.2 | 0.6 | 0.3 | 0.6 |
+| `magnifier_pop` | 2.1 | 4.6 | 0.1 | 0.6 | 0.5 | 0.5 |
+| `menu_close` | 1.3 | 52.1 | 0.4 | 0.6 | 0.5 | 0.5 |
+| `menu_open` | 1.4 | 7.8 | 0.1 | 0.7 | 0.5 | 0.6 |
+| `place` | 1.0 | 4.5 | 0.2 | 0.6 | 0.3 | 0.5 |
+| `random_ready` | 0.9 | 3.5 | 0.1 | 1.3 | 0.3 | 0.5 |
+| `random_start` | 1.8 | 14.6 | 0.1 | 0.7 | 0.2 | 0.6 |
+| `right` | 0.6 | 2.0 | 0.2 | 0.6 | 0.5 | 0.5 |
+| `sparkle` | 1.5 | 28.8 | 0.3 | 1.0 | 0.5 | 0.6 |
+| `tap` | 0.5 | 1.5 | 0.1 | 0.6 | 0.5 | 0.6 |
+| `target_found` | 1.5 | 5.9 | 0.2 | 1.8 | 0.6 | 0.8 |
+| `toggle_off` | 0.7 | 3.6 | 0.2 | 0.7 | 0.3 | 0.6 |
+| `toggle_on` | 0.8 | 1.9 | 0.2 | 0.6 | 0.3 | 0.5 |
+| `wrong` | 0.5 | 2.2 | 0.1 | 1.6 | 0.2 | 1.5 |
+| `zoom_in` | 2.1 | 15.8 | 0.1 | 0.8 | 0.6 | 0.7 |
+| `zoom_out` | 2.9 | 34.3 | 0.3 | 0.9 | 0.4 | 0.5 |
 
 What it shows: the old files had almost no head silence (the cleaning of 2026-12-05 and
 `tool/convert_sounds.py` had cut it); the late ones were late by their shape, a slow swell
 (`lesson_next` 171 ms, `christmas_bell` 65 ms, `menu_close` 52 ms, `cat_meow` 41 ms). Every
-new clip is heard within 3 ms. `board_land`, the click of the objects landing (the owner's
-"a bit off after the objects appear"), was already heard within 2 ms of its start: if it
-still sounds late on the phone, the lag is in the playing (the phone's audio output, or
-the frame the game asks for it in), not in the file, and can only be fixed in the game's
-code (a question for the owner, not done here).
+clip made by code is heard within 2 ms. `board_land`, the click of the objects landing (the
+owner's "a bit off after the objects appear"), was already heard within 2 ms of its start:
+if it still sounds late on the phone, the lag is in the playing (the phone's audio output,
+or the frame the game asks for it in), not in the file, and can only be fixed in the
+game's code (a question for the owner, not done here).
 
-### The clips
+### The clips (2026-12-12)
 
 Length is the file's; peak and RMS (the loudest 50 ms) in dBFS. When each plays: section 7.
+"Tri" is the triangle, "sq" the square.
 
 | Clip | Length (ms) | Peak | RMS | What it is |
 |---|---|---|---|---|
-| `tap` | 45 | -6.4 | -15.0 | one soft triangle blip, G5 |
-| `button` | 40 | -9.7 | -15.0 | one rounded pulse click, C5 |
-| `place` | 180 | -13.8 | -15.0 | placing a person: two-note pulse blip up a fourth, G5 C6 |
-| `lift` | 150 | -12.8 | -15.0 | the same two notes down, C6 G5 |
-| `right` | 320 | -11.0 | -15.0 | two triangle notes up a fifth, G5 D6, the second rings |
-| `wrong` | 300 | -9.3 | -15.0 | a low soft "uh-uh": A3 then G3, triangle |
-| `hint_open` | 250 | -9.3 | -15.0 | one high ping, E6 |
-| `hint_step` | 35 | -6.0 | -15.0 | a dry tick, C6 |
-| `hint_one_left` | 380 | -11.1 | -15.0 | four notes running up, C6 D6 E6 G6 |
-| `magnifier_pop` | 160 | -9.4 | -15.0 | a chirp up an octave in six steps |
-| `magnifier_out` | 160 | -10.0 | -15.0 | the same chirp down |
-| `target_found` | 950 | -6.3 | -15.0 | C5 E5 G5 C6 one after another, held together as a chord |
-| `case_solved` | 1250 | -9.9 | -15.0 | a quick rising arpeggio C5 to E6 on a narrow pulse, then G6 held over C5 and E5 |
-| `menu_open` | 130 | -10.7 | -15.0 | two quick notes up, E5 A5 |
-| `menu_close` | 130 | -10.9 | -15.0 | two quick notes down, A5 E5 |
-| `toggle_on` | 130 | -13.6 | -15.0 | pulse, C5 then C6 |
-| `toggle_off` | 130 | -12.7 | -15.0 | pulse, C6 then C5 |
-| `zoom_in` | 180 | -9.8 | -15.0 | a glide up an octave in eight steps |
-| `zoom_out` | 180 | -10.3 | -15.0 | the same glide down |
-| `random_start` | 653 | -6.5 | -15.0 | a die rolling: eight blips of the scale, slowing (the noise rattle gone) |
-| `random_ready` | 300 | -7.0 | -15.0 | one clear ping, C6 over C5 |
-| `error_blocked` | 120 | -7.1 | -15.0 | a soft low bonk, E3 falling to C3 (the pitchless thud gone) |
-| `lesson_next` | 170 | -7.7 | -15.0 | a page turned: a little run up, then a blip (the noise swish gone) |
-| `language_switch` | 320 | -10.9 | -15.0 | up, down, up: E5 A5 G5 C6 |
-| `cat_meow` | 420 | -13.7 | -15.0 | the Cats' door: a playful glide up and down on a narrow pulse, G5 D6 A5 |
-| `christmas_bell` | 780 | -7.7 | -15.0 | the Christmas door: a small chime, G6 E6 C6 G6, bell-like |
-| `detective_sting` | 708 | -12.1 | -15.0 | the Detective's door: a soft bugle call up the chord, G4 C5 E5 G5, the last held with a little vibrato; each note scoops up into its pitch like a lip on a mouthpiece (the "hollow thud" gone) |
-| `door_land` | 340 | -5.0 | -14.2 | a soft low pop with a tiny bounce, over in 120 ms; silence to 340 ms |
-| `board_land` | 272 | -5.6 | -15.0 | a tiny soft pop, E6 dropping to C6, and a faint echo at 120 ms; silence to 272 ms |
-| `sparkle` | 455 | -5.9 | -15.0 | six high bells scattered upwards |
+| `tap` | 40 | -9.4 | -18.0 | one tri blip, G5 |
+| `button` | 35 | -13.2 | -18.2 | one sq click, C5 |
+| `place` | 160 | -16.1 | -18.0 | placing a person: two sq notes up a fourth, G5 C6 |
+| `lift` | 140 | -16.1 | -18.0 | the same down, C6 G5 |
+| `right` | 270 | -14.5 | -18.0 | tri G5 then D6, a fifth up |
+| `wrong` | 270 | -13.2 | -18.0 | a low soft "uh-uh", tri A3 then G3 |
+| `hint_open` | 180 | -12.0 | -18.0 | one tri ping, E6 |
+| `hint_step` | 30 | -10.1 | -18.0 | a dry tri tick, C6 |
+| `hint_one_left` | 300 | -14.5 | -18.0 | four notes running up, C6 D6 E6 G6 |
+| `magnifier_pop` | 160 | -13.3 | -18.1 | arpeggio up an octave, G5 B5 D6 G6 |
+| `magnifier_out` | 160 | -13.2 | -18.0 | the same down |
+| `target_found` | 950 | -12.1 | -18.1 | tri C5 E5 G5, then C6 over E5 stepping away |
+| `case_solved` | 1150 | -13.2 | -17.0 | sq arpeggio C5 E5 G5 C6 E6, then sq C6 over tri E5 stepping away |
+| `menu_open` | 115 | -13.2 | -18.0 | two quick tri notes up, E5 A5 |
+| `menu_close` | 115 | -13.2 | -18.0 | the same down |
+| `toggle_on` | 115 | -18.1 | -18.9 | sq C5 then C6 |
+| `toggle_off` | 115 | -16.1 | -17.9 | sq C6 then C5 |
+| `zoom_in` | 185 | -13.2 | -18.0 | up the chord, C5 E5 G5 C6 |
+| `zoom_out` | 185 | -13.2 | -18.0 | down the chord, C6 G5 E5 C5 |
+| `random_start` | 648 | -9.3 | -18.0 | a die rolling: eight tri blips of the scale, slowing |
+| `random_ready` | 220 | -11.0 | -18.0 | one tri ping C6 over a quiet sq C5 |
+| `error_blocked` | 120 | -13.2 | -18.0 | a soft low bonk, tri E3 then C3 |
+| `lesson_next` | 155 | -11.1 | -17.9 | a page turned: E5 G5 A5 quick, then C6 |
+| `language_switch` | 285 | -14.5 | -18.0 | up, down, up: E5 A5 G5 C6 |
+| `cat_meow` | 370 | -16.1 | -17.9 | the Cats' door: narrow pulse G5 B5 D6, back B5 A5 |
+| `christmas_bell` | 500 | -11.1 | -18.0 | the Christmas door: a small chime of short tri notes, E6 C6 G5 C6 |
+| `detective_sting` | 720 | -14.5 | -18.0 | the Detective's door (the owner's choice, 2026-12-12): a soft bugle call G4 C5 E5 G5 on the narrow pulse over a tri octave below, the last held with a stepped vibrato |
+| `door_land` | 340 | -5.0 | -10.4 | a soft low pop G4 then C4, a tiny C5 bounce, over in 120 ms; silence to 340 ms; played at 0.5 |
+| `board_land` | 270 | -11.1 | -17.9 | a tiny pop E6 then C6, a faint echo at 110 ms; silence to 270 ms; played at 0.5 |
+| `sparkle` | 320 | -9.3 | -18.0 | six short tri blips scattered upwards, G5 to C7 |
 
 **Why some clips end in silence.** The game counts a clip as ringing for its length and
 60 ms (`AudioSounds.marginMs`), and its tests hold the pacing to the files' lengths
@@ -416,17 +434,14 @@ Length is the file's; peak and RMS (the loudest 50 ms) in dBFS. When each plays:
 player only if a door's clip lasts over 300 ms; the sixteen players of `board_land` stay
 busy when it lasts over 230 ms, and keep up with the closest landings when it lasts under
 about 350 ms; `target_found` and `case_solved` are still ringing 900 ms on (over 840 ms),
-`place` is not; `tap` is under 140 ms. The new clips keep to all of it; the Dart code is
+`place` is not; `tap` is under 140 ms. The clips keep to all of it; the Dart code is
 unchanged.
 
-**An alternative Detective call** is made by `--extras`: `detective_sting_b`, "ta-ta-taa",
-G4 G4 C5, the last held. Not in the game; it is beside the others in
-`output/scratch/sounds/new/` for the owner to choose.
-
 A test holds the clips to this (`test/services/sound_clips_test.dart`): every clip sounds
-within 5 ms, its loudest 50 ms within 1.5 dB of -15 dBFS, no peak above -3 dBFS, and every
-effect has its maker in the script. Not heard by the owner yet; the old and the new side by
-side in `output/scratch/sounds/` (old/, new/, README.md).
+within 5 ms, its loudest 50 ms within 1.5 dB of -18 dBFS, no peak above -6 dBFS (the door
+pop at 0.56), and every effect has its maker in the script. The three rounds side by side
+for the owner in `output/scratch/sounds/` (`old/`, `new/`, `new2/`, README.md). Not heard on
+a phone yet.
 
 `tool/convert_sounds.py` and `tool/clean_sounds.py` (sections 7 and 8) stay for a file that
 comes from outside; running `tool/make_sounds.py` after them writes over what they wrote.
