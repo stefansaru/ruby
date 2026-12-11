@@ -226,7 +226,8 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
       for (final q in people) piece(c, q, mode),
     ], 'and');
     return 'Only $who can still be '
-        '${term('on', objectPrep(c, kind, mode))} ${aObject(c, kind)}.';
+        '${term(onTerm(c, kind), objectPrep(c, kind, mode))} '
+        '${aObject(c, kind)}.';
   }
 
   /// "**Column 6, row 2** is beside a **seat with a table**, so **Anna**
@@ -252,7 +253,8 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) =>
       'The **${objectName(c, kind)}** stands on '
-      '**${square(c, cell)}**, and **on** is not **beside**.';
+      '**${square(c, cell)}**, and **${c.kinds[kind].behind ? 'behind' : 'on'}** '
+      'is not **beside**.';
 
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {

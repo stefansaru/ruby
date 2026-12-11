@@ -409,7 +409,7 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'candle': EsNoun.f('vela'),
   'lifeboat': EsNoun.m('bote salvavidas'),
   // The Ship's deck things (2026-12-04): agent draft (TODO 142); "el ancla".
-  'rope coil': EsNoun.f('cuerda'),
+  'deck hatch': EsNoun.f('escotilla'),
   'anchor winch': EsNoun.fa('ancla'),
   'locker': EsNoun.f('taquilla'),
   'log': EsNoun.m('tronco'),

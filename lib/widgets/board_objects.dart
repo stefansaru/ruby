@@ -62,6 +62,14 @@ double artPixelOf(double cell, double dpr) {
   return exact;
 }
 
+/// How far a counter where staff stand is drawn below its place, how far
+/// the head of whoever stands behind it is lifted, and from how far down
+/// its square the counter is drawn again over that head, as shares of a
+/// square (GEN-099; owner, 2026-12-11, "Behind: on its square").
+const double behindDrop = 0.15;
+const double behindLift = 0.15;
+const double behindFront = 0.62;
+
 /// One object as it is laid on the board: its drawing, the middle and size
 /// of the drawing before it is turned, its quarter turns and mirrors, what
 /// it may not leave (its own squares; null for none) and the box it covers
@@ -124,6 +132,15 @@ class BoardObjects {
 
   /// Device pixels to a logical pixel ([artPixelOf]).
   final double dpr;
+
+  /// Whether [group] is a counter where staff stand lying across one row:
+  /// it sits lower in its squares, the head of whoever is behind it over
+  /// its top (GEN-099; owner, 2026-12-11, on
+  /// output/scratch/more30/counter_options.png: "Behind: on its square").
+  /// One standing or turning a corner shows the head over it, as a bed.
+  bool lowCounter(List<int> group) =>
+      c.kinds[c.cells[group.first].kind].behind &&
+      group.every((int x) => c.cells[x].row == c.cells[group.first].row);
 
   /// The squares of the object each square is part of.
   late final Map<int, List<int>> groups = <int, List<int>>{
@@ -560,6 +577,7 @@ class BoardObjects {
     canvas.save();
     final clip = l.clip;
     if (clip != null) canvas.clipPath(clip);
+    if (lowCounter(l.group)) canvas.translate(0, g.cell * behindDrop);
     // The blank table, then its tops over it, upright.
     _paintTurned(canvas, l, with_);
     for (final (top, at) in l.tops) {

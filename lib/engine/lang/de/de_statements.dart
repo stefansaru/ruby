@@ -154,6 +154,14 @@ mixin DeStatements on WordingBase, DeCommon {
       deInKinds.contains(c.kinds[kind].name) ||
       (insideVehicle(c, kind, mode) && c.kinds[kind].name != 'toboggan');
 
+  /// "auf", "in", or "hinter" a counter where staff stand (GEN-099; agent
+  /// draft, TODO 142: "hinter dem Verkaufstresen"), with the dative.
+  String objectPrep(CaseDef c, int kind, Mode mode) => c.kinds[kind].behind
+      ? 'hinter'
+      : isIn(c, kind, mode)
+      ? 'in'
+      : 'auf';
+
   /// "in der **Küche**", "im **Garten**", "auf der **Terrasse**", with the
   /// preposition linked to the glossary and the name to its area (owner,
   /// 2026-12-07, problem 111).
@@ -225,7 +233,7 @@ mixin DeStatements on WordingBase, DeCommon {
         }
         return DePhrase(be, '$not${joined(places, 'oder')}');
       case OnKind(:final int kind):
-        final prep = term('on', isIn(c, kind, mode) ? 'in' : 'auf');
+        final prep = term(onTerm(c, kind), objectPrep(c, kind, mode));
         if (neg && onlyOne(c, kind)) {
           return DePhrase(be, '**nicht** ${atObject(c, kind, prep)}');
         }
@@ -335,7 +343,11 @@ mixin DeStatements on WordingBase, DeCommon {
           '${aObject(c, k, DeCase.acc)} in $line',
           butVerb: onIt ? (plural ? 'waren' : 'war') : '',
           butRest: onIt
-              ? '**nicht** ${isIn(c, k, mode) ? 'darin' : 'darauf'}'
+              ? '**nicht** ${switch (objectPrep(c, k, mode)) {
+                  'hinter' => 'dahinter',
+                  'in' => 'darin',
+                  _ => 'darauf',
+                }}'
               : '',
         );
     }

@@ -181,6 +181,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
       ObjectUse.tractorSeat => '$who só podem estar no banco de trás.',
       ObjectUse.getIn => '$who podem estar dentro.',
       ObjectUse.standOn => '$who podem ficar em cima.',
+      ObjectUse.standBehind => '$who podem ficar atrás.',
       ObjectUse.nobody => 'Ninguém pode estar aqui.',
       // A kind a cat is in says so (the English "Cats can be in it.",
       // owner, 2026-12-08; [ptInKinds]).

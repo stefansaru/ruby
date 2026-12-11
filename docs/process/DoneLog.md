@@ -2718,3 +2718,30 @@ phone; committed and pushed.
   grey with a big bar handle; the berry bush drawn again with pointed jagged leaves, many small
   berries and hanging bunches; the candelabra (`candle_2.png` and its three frames) in light
   brass. docs/Art.md 12.71. Review sheets `output/scratch/more34/`.
+- **More door clues, people behind the counters where staff stand, the deck hatch (owner,
+  2026-12-11, evening, TODO.md "The second phone review" and "The audit of every
+  drawing"):** where the tier tells of seeing (Expert and Very hard) and the case has a door,
+  the generator takes first two true "see" statements whose truth turns on a door, open or
+  closed, draws the others more often and judges the two last when dropping what is not
+  needed (GEN-097 as amended; `seeHinges`, `clueHinges`, `doorBoost`): such statements went
+  from 82 in all the packs to 456, and the Expert and Very hard cases with a door that have
+  one among their own statements from 47 of 1127 (4%) to 387 of 1139 (34%; 27% to 45% at
+  each level of each mode, 6 to 17 of them on a closed door). The counters where staff stand
+  (`behindKinds`: shop, sales, service, bar, bank teller, praline and toy counters, the
+  reception desk, the coffee bar, the corner café counter) are a third kind class, `behind`
+  in the case text (GEN-099; `ObjectKind.behind`): one can be on their square, behind them,
+  in Detective and Christmas; Cats keeps them as furniture tops a cat climbs. The rules read
+  them as any kind one is on; the wording says "behind" in ten languages ("She was behind
+  the sales counter.", "Nobody was behind the bar counter.", "... but was not behind it.";
+  the card "People can stand behind it."; the nine other languages agent drafts); a new
+  glossary term `behind` with its picture; `behindFault` in `checkShipped`. The board draws
+  a counter lying across one row lower in its square, lifts the head behind it and draws the
+  counter's front again over its chin (`behindDrop`, `behindLift`, `behindFront`,
+  `BoardObjects.lowCounter`). The rope coil is the **deck hatch** on both ships and the Pier
+  (owner: "The rope still looks like shit. Maybe we can draw something else instead?", then
+  by multiple choice): data, cat table, the flat things of the board, names in every
+  language ("hatch" in English sentences), the prompt, `sizes.json`, the drawings `git mv`ed
+  to `objects/deck_hatch*.png` (still the rope's until the art agent draws the hatch). Every
+  pack made again (1565 of 3600 cases changed), book cases rewritten; tests
+  `test/gen/behind_test.dart`, `test/gen/doors_test.dart`. Pictures and statements in
+  `output/scratch/more31/`.

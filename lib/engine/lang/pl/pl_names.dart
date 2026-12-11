@@ -193,12 +193,22 @@ mixin PlNames on WordingBase {
   /// (GEN-078; owner, 2026-12-05; agent draft, TODO 142). Polish has no
   /// article, so the one object of its kind needs nothing (GEN-074).
   String onPrep(CaseDef c, int kind, Mode mode) {
+    // "za ladą": a counter where staff stand (GEN-099).
+    if (c.kinds[kind].behind) return 'za';
     // owner, 2026-12-06 (review walkthrough), GEN-078 exception for
     // Polish: one sits "na sankach", so the vehicles of [plOnVehicles]
     // keep their own "na" for everyone (TODO 260 b).
     if (plOnVehicles.contains(c.kinds[kind].name)) return 'na';
     if (isVehicle(c, kind)) return insideVehicle(c, kind, mode) ? 'w' : 'na';
     return objectOf(c, kind).prep ?? 'na';
+  }
+
+  /// Object [kind] as it stands after [onPrep]: "krześle" after "na",
+  /// "ladą" after "za" ([plBehind], GEN-099); null for one nobody is on.
+  String? onForm(CaseDef c, int kind) {
+    final o = objectOf(c, kind);
+    if (c.kinds[kind].behind) return plBehind[c.kinds[kind].name] ?? o.nom;
+    return o.loc;
   }
 
   /// "w **kuchni**", "na **pokładzie**": in area [a], the preposition with

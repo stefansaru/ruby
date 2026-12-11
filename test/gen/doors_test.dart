@@ -10,6 +10,7 @@ import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/glossary.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/gen/gen_check.dart';
+import 'package:ruby/gen/gen_clues.dart' show clueHinges, seeHinges;
 import 'package:ruby/gen/gen_scene.dart';
 
 import '../support/oracle.dart';
@@ -182,6 +183,97 @@ void main() {
     expect(doors, greaterThan(1000));
     expect(shut / doors, inInclusiveRange(1 / 3, 1 / 2));
     expect(hinge, greaterThan(20));
+  });
+
+  test('GEN-097 seeHinges names the door a statement about seeing turns '
+      'on, open or closed, and no window', () {
+    final open = parseCase(scene(door: 'door'));
+    final shut = parseCase(scene(door: 'door closed'));
+    expect(seeHinges(open, 0, 0), <Opening>[open.openings.first]);
+    expect(seeHinges(shut, 0, 0), <Opening>[shut.openings.first]);
+    // Through the window, nothing turns on a door.
+    expect(seeHinges(open, 3, 0), isEmpty);
+    final pos = <int>[0, 8];
+    expect(clueHinges(shut, pos, const Is(0, Not(Sees(0)))), hasLength(1));
+    expect(clueHinges(shut, pos, const Is(0, InRow(0))), isEmpty);
+    expect(clueHinges(shut, pos, const Alone(0)), isEmpty);
+  });
+
+  test('GEN-097 more door clues: about a third of the Expert and Very hard '
+      'cases with a door have a statement about seeing that turns on a door, '
+      'a quarter or more at each level of each mode, some on a closed door '
+      'and more on an open one', () {
+    // The doors one statement about seeing, said from square [at], turns
+    // on: each door that, flipped alone, changes its truth. Worked out here
+    // on its own, not with the generator's `seeHinges`.
+    List<Opening> hinges(CaseDef c, int at, Sees sees) {
+      final now = sees.test(c, at);
+      return <Opening>[
+        for (var d = 0; d < c.openings.length; d++)
+          if (c.openings[d].isDoor &&
+              sees.test(
+                    c.copyWith(
+                      openings: <Opening>[
+                        for (var e = 0; e < c.openings.length; e++)
+                          if (e == d)
+                            c.openings[e].withClosed(!c.openings[e].closed)
+                          else
+                            c.openings[e],
+                      ],
+                    ),
+                    at,
+                  ) !=
+                  now)
+            c.openings[d],
+      ];
+    }
+
+    var allDoor = 0;
+    var allClue = 0;
+    for (final (mode, packs) in <(String, Map<String, List<String>>)>[
+      ('detective', casePacks),
+      ('christmas', christmasPacks),
+      ('cats', catPacks),
+    ]) {
+      for (final level in <String>['expert', 'huge']) {
+        var withDoor = 0;
+        var withClue = 0;
+        var onClosed = 0;
+        var onOpen = 0;
+        for (final text in packs[level]!) {
+          final c = parseCase(text);
+          if (!c.openings.any((Opening o) => o.isDoor)) continue;
+          withDoor++;
+          final doors = <Opening>[
+            for (final clue in c.clues)
+              if (clue is Is)
+                if (clue.test case Sees() || Not(inner: Sees()))
+                  ...hinges(
+                    c,
+                    c.solution![clue.subject],
+                    (clue.test is Not ? (clue.test as Not).inner : clue.test)
+                        as Sees,
+                  ),
+          ];
+          if (doors.isEmpty) continue;
+          withClue++;
+          if (doors.any((Opening o) => o.closed)) onClosed++;
+          if (doors.any((Opening o) => !o.closed)) onOpen++;
+        }
+        expect(withDoor, greaterThan(100), reason: '$mode $level');
+        expect(
+          withClue * 4,
+          greaterThanOrEqualTo(withDoor),
+          reason: '$mode $level: $withClue of $withDoor',
+        );
+        expect(onClosed, greaterThanOrEqualTo(5), reason: '$mode $level');
+        expect(onOpen, greaterThan(onClosed), reason: '$mode $level');
+        allDoor += withDoor;
+        allClue += withClue;
+      }
+    }
+    // Before the ruling: 47 of 1127.
+    expect(allClue * 10, greaterThanOrEqualTo(allDoor * 3));
   });
 
   test('GEN-098 a counter is never laid across its bottom wall with the room '

@@ -81,7 +81,7 @@ Shaped from the drawing, flattened, leaning away from the nearest light of its r
   at **0.34**. Where two shadows overlap they never pass 0.34 (the layer's alpha), the guide's
   "the larger alpha" up to that cap.
 - None under a flat thing (`flatKinds`: rugs, mats, blankets, towels, the air mattress, ice holes,
-  the plank bridge, lane ropes, skylights, rock pools, cargo nets, footbridges, and the rope coil,
+  the plank bridge, lane ropes, skylights, rock pools, cargo nets, footbridges, and the deck hatch (the rope coil until 2026-12-11),
   drawn from straight above: the agent's, its shadow read as a blot), none under a head, none on
   ice or water (the reflection takes its place), none on a printed page, none while the board is
   being drawn (APP-UX-020: the objects are still flying in).

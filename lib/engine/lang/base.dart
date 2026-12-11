@@ -71,6 +71,10 @@ enum ObjectUse {
   /// "People can stand on it."
   standOn,
 
+  /// "People can stand behind it." (a counter where staff stand,
+  /// `ObjectKind.behind`; GEN-099, owner 2026-12-11).
+  standBehind,
+
   /// "People can be in it." (an object one is in and not a vehicle: the
   /// bathtub, [inObjectKinds]; owner, 2026-12-07, problem 118).
   getIn,
@@ -313,6 +317,8 @@ abstract class WordingBase extends Wording {
     if (!vehicle) {
       final use = !c.kinds[kind].canOccupy
           ? ObjectUse.nobody
+          : c.kinds[kind].behind
+          ? ObjectUse.standBehind
           : inObjectKinds.contains(c.kinds[kind].name)
           ? ObjectUse.getIn
           : ObjectUse.standOn;
@@ -358,6 +364,10 @@ abstract class WordingBase extends Wording {
 
   /// [words] as a link to glossary term [id] (marks.dart).
   String term(String id, String words) => link(id, words);
+
+  /// The glossary term of being on an object of [kind] of [c]: "behind"
+  /// for a counter where staff stand (GEN-099), "on" for any other.
+  String onTerm(CaseDef c, int kind) => c.kinds[kind].behind ? 'behind' : 'on';
 
   /// [words], which name object [kind], as a link to that object's card.
   /// The id carries the English name: it is the key of the card.

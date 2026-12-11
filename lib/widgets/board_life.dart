@@ -96,7 +96,7 @@ const Set<String> flatKinds = <String>{
   'footbridge',
   // Drawn from straight above like a rug (the agent's, 2026-12-11: its
   // shadow read as a blot beside it).
-  'rope coil',
+  'deck hatch',
 };
 
 /// What has a flame that flickers (a palette swap of its own pixels).

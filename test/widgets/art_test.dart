@@ -69,7 +69,7 @@ bool hasUpright(CaseDef c) => c.cells.any(
 /// rename lands. Take it out with the rename. The same for the rope coil,
 /// replaced on the ships by the deck hatch (owner, 2026-12-11;
 /// `objects/deck_hatch.png`, docs/Art.md 12.69).
-const Set<String> awaited = <String>{'rope coil'};
+const Set<String> awaited = <String>{};
 
 /// The names that are straight or round a corner (GEN-046 as amended on
 /// 2026-12-01) and whose corner form has no drawing yet

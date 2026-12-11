@@ -116,7 +116,10 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
     if (at.kind >= 0) {
       final n = objectNoun(c, at.kind);
       final onTop = isVehicle(c, at.kind) && !insideVehicle(c, at.kind, mode);
-      on = onTop
+      // "atrás do balcão" (GEN-099).
+      on = c.kinds[at.kind].behind
+          ? 'atrás ${contrair('de', artigo(n))} ${n.$1} '
+          : onTop
           ? 'em cima ${contrair('de', artigo(n))} ${n.$1} '
           : '${contrair('em', artigo(n))} ${n.$1} ';
     }
@@ -360,10 +363,11 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
       phrase(c, OnKind(kind), Dono.ele, now: true, mode: mode),
     );
     final n = objectNoun(c, kind);
-    final nele = contrair(
-      'em',
-      '${isFem(n) ? 'ela' : 'ele'}${isPlural(n) ? 's' : ''}',
-    );
+    final ele = '${isFem(n) ? 'ela' : 'ele'}${isPlural(n) ? 's' : ''}';
+    // "estar **atrás dele**" (GEN-099).
+    final nele = c.kinds[kind].behind
+        ? 'atrás ${contrair('de', ele)}'
+        : contrair('em', ele);
     return 'O quadrado **${square(c, cell)}** $what: estar **$nele** não '
         'é estar **ao lado**.';
   }

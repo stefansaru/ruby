@@ -416,7 +416,7 @@ const Map<String, N> brObjects = <String, N>{
   'barrel': ('barril', 'm'),
   'lifeboat': ('bote salva-vidas', 'm'),
   // The Ship's deck things (2026-12-04): agent draft (TODO 142).
-  'rope coil': ('corda', 'f'),
+  'deck hatch': ('escotilha', 'f'),
   'anchor winch': ('âncora', 'f'),
   'tent': ('barraca', 'f'),
   'pool table': ('mesa de sinuca', 'f'),

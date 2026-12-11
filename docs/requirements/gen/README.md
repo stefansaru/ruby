@@ -115,3 +115,4 @@ Conventions:
 | [GEN-096](GEN-096.md) | No two areas of water side by side |
 | [GEN-097](GEN-097.md) | A door is open or closed: a closed door stops the view |
 | [GEN-098](GEN-098.md) | A counter never shows the player its back |
+| [GEN-099](GEN-099.md) | A person can stand behind a counter where staff stand |

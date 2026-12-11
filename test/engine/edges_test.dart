@@ -39,7 +39,10 @@ void main() {
         swap('setting home\n', 'setting home\nrule sideways\n'),
         'unknown rule',
       );
-      refused(swap('kind c sit stool', 'kind c sit'), 'kind <code> sit|block');
+      refused(
+        swap('kind c sit stool', 'kind c sit'),
+        'kind <code> sit|behind|block',
+      );
       refused(
         swap('kind t block small table', 'kind c block small table'),
         'defined twice',

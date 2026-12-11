@@ -66,7 +66,10 @@ mixin ItStory on WordingBase, ItNames, ItCommon {
     var on = '';
     if (at.kind >= 0) {
       final o = objectOf(c, at.kind);
-      on = '${o.withPre(onWord(c, at.kind, mode))} ';
+      // "dietro al bancone" (GEN-099).
+      on = c.kinds[at.kind].behind
+          ? 'dietro ${o.withPre('a')} '
+          : '${o.withPre(onWord(c, at.kind, mode))} ';
     }
     return '**$finder** ${f.didIt} $on${inArea(c, at.area)}.';
   }
@@ -309,7 +312,10 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
     final n = objectOf(c, kind);
     // "Nella casella ... c'è la **sedia**: stare **sulla** sedia non è
     // stare **accanto** alla sedia." (ChatGPT review, 2026-12-07.)
-    final onPre = n.pre(onWord(c, kind, mode)).trim();
+    // "stare **dietro al** bancone" (GEN-099).
+    final onPre = c.kinds[kind].behind
+        ? 'dietro ${n.pre('a').trim()}'
+        : n.pre(onWord(c, kind, mode)).trim();
     final besidePre = n.pre('a');
     return "Nella casella **${square(c, cell)}** c'è ${n.art}**${n.word}**: "
         'stare **$onPre**${onPre.endsWith("'") ? '' : ' '}${n.word} non è '

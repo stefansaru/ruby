@@ -3500,6 +3500,12 @@ joined to the list by that module's `SHEETS`, `prompts` and `notes`.
 |---|---|---|---|---|---|
 | 15 | `objects_deck` | 2 x 2, 1:1 | rope coil v1, v2; anchor winch v1, v2 | objects_indoor (crate, barrel), objects_long_45 (cargo pallet, cargo net), objects_long_12 (ladder), objects_sit | `objects/rope_coil.png`, `_2`; `objects/anchor_winch.png`, `_2` |
 
+**Since 2026-12-11 the deck hatch** takes the rope coil's place on both ships (owner: "The
+rope still looks like shit. Maybe we can draw something else instead?", then by multiple
+choice the deck hatch): the files moved to `objects/deck_hatch.png` and `_2`, holding the
+rope's drawings until the deck hatch is drawn (prompt in `tool/write_sprite_prompts.py`).
+What follows is the rope coil as it was drawn.
+
 **Drawn as**: the rope coil a FLAT spiral of thick twisted hemp rope, its loose end lying
 out, light and low with a plain middle (an object to be on, 12.3); variant 2 cream rope
 with a blue marker strand. The winch a heavy iron drum between two side frames on a low

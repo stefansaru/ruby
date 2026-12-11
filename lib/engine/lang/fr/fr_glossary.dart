@@ -54,6 +54,15 @@ frGlossary = <String, (String, String)>{
         "objets : un tabouret, un lit, un tapis. D'autres, comme une "
         'table, remplissent leur case et personne ne peut y être.',
   ),
+  // A counter where staff stand (GEN-099; owner, 2026-12-11: agent draft, TODO 142).
+  'behind': (
+    'Derrière',
+    "Certains comptoirs, comme celui d'une boutique, d'un bar ou "
+        "d'une banque, ont de la place derrière pour qui sert. Qui se "
+        "tient sur la case d'un tel comptoir est **derrière** lui. Les "
+        'cases devant ne comptent pas, et qui est derrière un long '
+        "comptoir n'est pas **à côté** de lui.",
+  ),
   'beside': (
     'À côté',
     "**À côté** d'un objet veut dire sur la case juste au-dessus, en "

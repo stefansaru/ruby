@@ -386,8 +386,10 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'stove': RoNoun('f', 'sobă', 'soba'),
   'barrel': RoNoun('n', 'butoi', 'butoiul'),
   'lifeboat': RoNoun('f', 'barcă de salvare', 'barca de salvare'),
-  // The Ship's deck things (owner, 2026-12-04: "frânghie" / "ancoră").
-  'rope coil': RoNoun('f', 'frânghie', 'frânghia'),
+  // The Ship's deck things (owner, 2026-12-04: "frânghie" / "ancoră"); the
+  // deck hatch, "trapă", in place of the rope since 2026-12-11 (agent
+  // draft, TODO 142).
+  'deck hatch': RoNoun('f', 'trapă', 'trapa'),
   'anchor winch': RoNoun('f', 'ancoră', 'ancora'),
   'tent': RoNoun('n', 'cort', 'cortul'),
   'pool table': RoNoun('f', 'masă de biliard', 'masa de biliard'),

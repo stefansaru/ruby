@@ -192,7 +192,7 @@ class Names {
             'bookcase' => 'tall bookcase',
             'bush' => 'berry bush',
             // The Ship's deck things (owner, 2026-12-04, problem 79).
-            'rope coil' => 'rope',
+            'deck hatch' => 'hatch',
             'anchor winch' => 'anchor',
             // "Toy rack" (owner, 2026-12-06, TODO 261).
             'drying rack' => 'toy rack',
@@ -221,7 +221,8 @@ class Names {
             'clock' => 'street clock',
             _ => name,
           };
-          if (t[2] == 'sit') sit.add(t[1]);
+          if (t[2] != 'block') sit.add(t[1]);
+          if (t[2] == 'behind') behind.add(t[1]);
         case 'grid':
           grids.add(t[1].replaceAll('_', ' '));
         case 'person' || 'silent' || 'victim':
@@ -260,6 +261,9 @@ class Names {
 
   /// The codes of the objects one can be on.
   final Set<String> sit = <String>{};
+
+  /// The codes of the counters one stands behind (GEN-099).
+  final Set<String> behind = <String>{};
   final Map<String, String> person = <String, String>{};
   final Map<String, bool> male = <String, bool>{};
   final List<String> grids = <String>[];
@@ -308,7 +312,13 @@ String _an(String noun, {bool denied = false}) {
           (_vehicles.contains(n.kind[t[1]]) && !n.cats) ||
           n.kind[t[1]] == 'bathtub' ||
           n.kind[t[1]] == 'tent';
-      return (<String>['${inside ? 'in' : 'on'} ${n.an(t[1])}'], false);
+      // Behind a counter where staff stand (GEN-099).
+      final prep = n.behind.contains(t[1])
+          ? 'behind'
+          : inside
+          ? 'in'
+          : 'on';
+      return (<String>['$prep ${n.an(t[1])}'], false);
     case 'beside':
       if (t.length == 3) {
         final sides = int.parse(t[2].substring(1));
@@ -374,7 +384,7 @@ List<String> faults(
                     .replaceAll(RegExp('; $thing [^.]*'), '')
                     .replaceAll(', and $thing too,', ''))
           .replaceAll(
-            RegExp(', but (was|were) not (on|in) (it|them)'),
+            RegExp(', but (was|were) not (on|in|behind) (it|them)'),
             ', but w',
           );
   void must(String phrase) {

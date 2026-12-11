@@ -34,6 +34,14 @@ brGlossary = <String, (String, String)>{
     // ficar alguém: uma cadeira" read awkwardly.
     'Estar **em** um objeto quer dizer estar no quadrado dele. Dá para ficar em um banquinho, em uma cama ou em um tapete. Outros objetos, como uma mesa, ocupam o quadrado inteiro. Ninguém pode ficar nesse quadrado.',
   ),
+  // A counter where staff stand (GEN-099; owner, 2026-12-11: agent draft, TODO 142).
+  'behind': (
+    'Atrás de',
+    'Alguns balcões, como o de uma loja, de um bar ou de um banco, '
+        'têm lugar atrás para quem atende. Quem está no quadrado de um '
+        'deles está **atrás** dele. Os quadrados da frente não contam, e '
+        'quem está atrás de um balcão comprido não está **ao lado** dele.',
+  ),
   'beside': (
     'Ao lado de',
     '**Ao lado de** um objeto quer dizer no quadrado logo acima, abaixo, à esquerda ou à direita dele, na mesma área. Um quadrado na diagonal não conta. Um quadrado do outro lado de uma parede também não conta. Quem está **em** um objeto comprido está nele, não ao lado dele.',
@@ -210,6 +218,14 @@ ptGlossary = <String, (String, String)>{
   'on': (
     'Num objeto',
     'Estar **num** objeto quer dizer estar no quadrado dele. Em alguns objetos pode ficar alguém: um banquinho, uma cama, um tapete. Outros, como uma mesa, ocupam o quadrado inteiro e ninguém pode ficar ali.',
+  ),
+  // A counter where staff stand (GEN-099; owner, 2026-12-11: agent draft, TODO 142).
+  'behind': (
+    'Atrás de',
+    'Alguns balcões, como o de uma loja, de um bar ou de um banco, '
+        'têm lugar atrás para quem atende. Quem está no quadrado de um '
+        'deles está **atrás** dele. Os quadrados da frente não contam, e '
+        'quem está atrás de um balcão comprido não está **ao lado** dele.',
   ),
   'beside': (
     'Ao lado de',

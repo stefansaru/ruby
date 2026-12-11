@@ -1373,7 +1373,7 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'barrel': Thing(G.f, 'beczka', 'beczki', 'beczkę', 'na', 'beczce'),
   'lifeboat': Thing(G.f, 'szalupa', 'szalupy', 'szalupę', 'w', 'szalupie'),
   // The Ship's deck things (2026-12-04): agent draft (TODO 142).
-  'rope coil': Thing(G.f, 'lina', 'liny', 'linę', 'na', 'linie'),
+  'deck hatch': Thing(G.m, 'luk', 'luku', 'luk', 'na', 'luku'),
   'anchor winch': Thing(G.f, 'kotwica', 'kotwicy', 'kotwicę'),
   'tent': Thing(G.m, 'namiot', 'namiotu', 'namiot', 'w', 'namiocie'),
   'pool table': Thing(
@@ -1495,6 +1495,22 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'stojak na narty',
   ),
   'steps': Thing(G.pn, 'schodki', 'schodków', 'schodki', 'na', 'schodkach'),
+};
+
+/// The counters where staff stand, after "za" (the instrumental): "za
+/// **ladą sprzedażową**" (GEN-099; owner, 2026-12-11, "behind the
+/// counter"; agent draft, TODO 142).
+const Map<String, String> plBehind = <String, String>{
+  'shop counter': 'kasą',
+  'sales counter': 'ladą sprzedażową',
+  'service counter': 'okienkiem',
+  'bar counter': 'ladą barową',
+  'bank teller counter': 'stanowiskiem kasjera',
+  'reception desk': 'ladą recepcyjną',
+  'coffee bar': 'ladą z ekspresem',
+  'corner cafe counter': 'narożnym barem',
+  'praline counter': 'ladą z pralinkami',
+  'toy counter': 'ladą z pluszakami',
 };
 
 /// Door and window: the name, and the form after "przed". "drzwi" is

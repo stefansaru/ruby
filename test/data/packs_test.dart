@@ -395,7 +395,9 @@ void main() {
             (KindSpec s) => s.code == k.code,
           );
           expect(spec.name, k.name);
-          expect(spec.sit, k.canOccupy);
+          // A counter where staff stand is one to be behind (GEN-099).
+          expect(spec.sit || k.behind, k.canOccupy);
+          expect(k.behind, behindKinds.contains(k.name));
         }
       }
     }

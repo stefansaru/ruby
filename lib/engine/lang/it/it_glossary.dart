@@ -31,6 +31,15 @@ itGlossary = <String, (String, String)>{
         'esempio, su uno sgabello, su un letto o su un tappeto. Altri oggetti, '
         'come un tavolo, occupano la loro casella e lì non può stare nessuno.',
   ),
+  // A counter where staff stand (GEN-099; owner, 2026-12-11: agent draft, TODO 142).
+  'behind': (
+    'Dietro',
+    'Alcuni banconi, come quello di un negozio, di un bar o di una '
+        'banca, hanno posto dietro per chi serve. Chi sta sulla casella '
+        'di uno di essi è **dietro** al bancone. Le caselle davanti non '
+        'contano, e chi sta dietro a un bancone lungo non è **accanto** a '
+        'esso.',
+  ),
   'beside': (
     'Accanto a',
     '**Accanto a** un oggetto vuol dire in una casella subito sopra, sotto, '

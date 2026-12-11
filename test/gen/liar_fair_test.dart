@@ -22,7 +22,7 @@ area C Hold
 area D Bow
 area E Galley
 area F Cabin
-kind p sit rope coil
+kind p sit deck hatch
 kind x block ship wheel
 kind t block small table
 kind c sit stool

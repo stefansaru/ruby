@@ -96,7 +96,7 @@ has no italic, and a slant laid on it by the engine is hard to read (the agent's
 Thirty (28 until 2026-12-02, 27 until 2026-12-01; the list is `glossary` in
 `lib/engine/glossary.dart`):
 
-Row and column; grid; area; in; on; beside; on exactly N sides; in front of; edge; corner of the grid;
+Row and column; grid; area; in; on; behind (2026-12-11); beside; on exactly N sides; in front of; edge; corner of the grid;
 corner of an area; in the row, in the column; see; above, below; left, right; above and to
 the right; exactly N rows or columns; diagonal; steps; same area; alone; alone with;
 others in the area; the only one; two grids (id `twogrids`, `grid` until 2026-12-02);
@@ -111,6 +111,15 @@ its wall" until 2026-12-09: the owner's ruling R07, one word for where an area's
 "on a tag", in the glossary, lesson 1 and the books; "Same area" says it too.) Its
 picture is a Kitchen and a Garden with the Kitchen lit and two Garden squares next to the
 wall crossed.
+
+**Behind** (id `behind`, 2026-12-11, GEN-099; owner: "behind the counter") reads: "Some
+counters, like a shop's, a bar's or a bank's, have room behind them for whoever serves
+there. Someone on the square of such a counter is **behind** it. The squares in front of it
+do not count, and someone behind a long counter is not **beside** it." (proposed copy; the
+nine other languages agent drafts). Its picture: a Shop with a sales counter of two
+squares, both lit, the two squares in front of it crossed. A statement about such a counter
+links "behind" to it; "on" keeps its card for every other object (`termsOfClue` reads
+the case).
 
 **Grid** (id `grid`, 2026-12-02) and **Area** (id `area`) carry the owner's copy (above).
 The grid's picture: Ben on column 2, row 2 and "She was on the edge of the grid." lit on

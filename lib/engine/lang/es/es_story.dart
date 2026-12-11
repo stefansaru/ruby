@@ -83,7 +83,10 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
       final inside =
           esInKinds.contains(c.kinds[at.kind].name) ||
           insideVehicle(c, at.kind, mode);
-      on = '${inside ? 'en' : 'sobre'} ${o.el} ${o.word} ';
+      // "detrás del mostrador" (GEN-099).
+      on = c.kinds[at.kind].behind
+          ? 'detrás ${esDe('${o.el} ${o.word}')} '
+          : '${inside ? 'en' : 'sobre'} ${o.el} ${o.word} ';
     }
     return '**$taker** ${f.did} $what $on${inArea(c, at.area)}.';
   }
@@ -317,6 +320,11 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
         (esInKinds.contains(c.kinds[kind].name) || insideVehicle(c, kind, mode))
         ? 'en'
         : 'sobre';
+    if (c.kinds[kind].behind) {
+      // "estar **detrás de** él" (GEN-099).
+      return 'La casilla **${square(c, cell)}** $what: estar **detrás de** '
+          '$it no es estar **junto a** $it.';
+    }
     return 'La casilla **${square(c, cell)}** $what: estar **$on** $it no '
         'es estar **junto a** $it.';
   }

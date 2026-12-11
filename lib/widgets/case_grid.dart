@@ -1336,6 +1336,10 @@ class _GridPainter extends CustomPainter {
       // too (owner, 2026-12-03, problem 47).
       // In a swaying train car, with it.
       var centre = square.center + (sway[x.area] ?? Offset.zero);
+      // Behind a counter where staff stand, the head over its top (GEN-099).
+      final behind =
+          x.kind >= 0 && _things.lowCounter(_things.groups[x.index]!);
+      if (behind) centre = centre.translate(0, -cell * behindLift);
       final share = drawn ? headShare : discShare;
       var radius = cell * share / 2;
       // Under the glass only what its ring holds: nothing of the piece may
@@ -1408,6 +1412,27 @@ class _GridPainter extends CustomPainter {
         face: _letters,
         square: square,
       );
+      // The counter's front again, over the chin of the head behind it: the
+      // lower part of its square only, so the face shows over its top.
+      final front = behind && !underGlass
+          ? _things.layout(_things.groups[x.index]!, t: t)
+          : null;
+      if (front != null) {
+        final by = sway[x.area] ?? Offset.zero;
+        canvas
+          ..save()
+          ..clipRect(
+            Rect.fromLTRB(
+              square.left,
+              square.top + cell * behindFront,
+              square.right,
+              square.bottom,
+            ).shift(by),
+          )
+          ..translate(by.dx, by.dy);
+        _things.paintLayout(canvas, front);
+        canvas.restore();
+      }
       if (underGlass) canvas.restore();
       if (drop != null) {
         canvas.restore();

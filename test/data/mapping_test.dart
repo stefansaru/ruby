@@ -79,9 +79,10 @@ void main() {
       // alone since 2026-12-11 (owner, by multiple choice: "the lifeboat
       // back on the Ship's Deck"); the Bow keeps the rope and the anchor.
       expect(areasOf('lifeboat'), <String>{'Deck'});
-      // The Pier has the rope coil and the barrel for an indoor stool and
+      // The Pier has the deck hatch (the rope coil until 2026-12-11) and the
+      // barrel for an indoor stool and
       // table since the room audit (owner, 2026-12-05, "Approve all").
-      expect(areasOf('rope coil'), <String>{'Deck', 'Bow', 'Pier'});
+      expect(areasOf('deck hatch'), <String>{'Deck', 'Bow', 'Pier'});
       expect(areasOf('anchor winch'), <String>{'Deck', 'Bow'});
       expect(areasOf('car'), <String>{'Garage', 'Street'});
       // A campfire also burns in the Cave (the room audit, 2026-12-01).

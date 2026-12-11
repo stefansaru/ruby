@@ -445,11 +445,10 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'reading lamp': ItNoun.f('lampada da comodino'),
   'candle': ItNoun.f('candela'),
   'lifeboat': ItNoun.f('scialuppa'),
-  // The Ship's deck things (owner, 2026-12-04, problem 79): "rope" and
-  // "anchor" in English.
-  // "corda", as the English "rope": "cima" read as a summit to a child
-  // (ChatGPT review, 2026-12-07, second round).
-  'rope coil': ItNoun.f('corda'),
+  // The Ship's deck things (owner, 2026-12-04, problem 79): "hatch" and
+  // "anchor" in English. The deck hatch in place of the coil of rope
+  // ("corda") since 2026-12-11: agent draft (TODO 142).
+  'deck hatch': ItNoun.m('boccaporto'),
   'anchor winch': ItNoun.f('ancora'),
   'locker': ItNoun.m('armadietto'),
   'log': ItNoun.m('ceppo'),

@@ -286,6 +286,64 @@ String? lieGivenAway(CaseDef c) {
       "case's own rule or a statement about everyone";
 }
 
+/// The doors whose state a "see" of object [kind] from [cell] turns on
+/// (GEN-097 as amended on 2026-12-11; owner: "More door clues"): each door
+/// that, open instead of closed or closed instead of open and every other
+/// opening as it is, would make the statement change from true to false
+/// or back. Only a door the view meets as the case stands can be one: the
+/// doors up to the first wall that stops it, a closed door among them.
+List<Opening> seeHinges(CaseDef c, int cell, int kind) {
+  final met = <Opening>[];
+  final now = _seesWith(c, cell, kind, null, met);
+  return <Opening>[
+    for (final d in met)
+      if (_seesWith(c, cell, kind, d, null) != now) d,
+  ];
+}
+
+/// [Sees.test] with the door [flip] in the other state; the doors the view
+/// meets go into [met] when it is given.
+bool _seesWith(
+  CaseDef c,
+  int cell,
+  int kind,
+  Opening? flip,
+  List<Opening>? met,
+) {
+  var seen = false;
+  for (final s in Side.values) {
+    var at = cell;
+    while (true) {
+      final next = c.neighbor(at, s);
+      if (next < 0) break;
+      if (c.isWall(at, s)) {
+        final o = c.openingAt(at, s);
+        if (o == null) break;
+        if (o.isDoor) met?.add(o);
+        if (identical(o, flip) ? !o.closed : o.closed) break;
+      }
+      final k = c.cells[next].kind;
+      if (k >= 0 && !c.sameObject(cell, next)) {
+        if (k == kind) seen = true;
+        break;
+      }
+      at = next;
+    }
+    if (seen && met == null) return true;
+  }
+  return seen;
+}
+
+/// The doors [clue], a statement about seeing, turns on in placement [pos]
+/// ([seeHinges]); empty for any other statement.
+List<Opening> clueHinges(CaseDef c, List<int> pos, Clue clue) {
+  if (clue is! Is) return const <Opening>[];
+  final test = clue.test;
+  final inner = test is Not ? test.inner : test;
+  if (inner is! Sees) return const <Opening>[];
+  return seeHinges(c, pos[clue.subject], inner.kind);
+}
+
 class Candidate {
   Candidate(this.clue, this.family);
   final Clue clue;
@@ -606,12 +664,18 @@ List<Candidate>? chooseClues(
   final boostLooks = cfg.lost != null && cfg.tier.index >= Tier.hard.index;
   int lookBoost(Candidate x) => boostLooks && countsLook(x.clue) ? 2 : 1;
 
+  // A statement about seeing that turns on a door is drawn three times as
+  // often, six times on a closed door, the rarer (GEN-097 as amended on
+  // 2026-12-11, "More door clues"); filled below.
+  final doorBoost = Map<Candidate, int>.identity();
+
   // A kind of statement the case already has is drawn less often, so the
   // statements come out mixed (GEN-025).
   int weightOf(Candidate x) =>
       x.family.weight *
       6 *
-      lookBoost(x) ~/
+      lookBoost(x) *
+      (doorBoost[x] ?? 1) ~/
       (1 + (sortUses[x.family.sort] ?? 0));
 
   Candidate? draw(List<Candidate> from, int Function(Candidate) weight) {
@@ -633,6 +697,45 @@ List<Candidate>? chooseClues(
     final lie = _drawLie(c, pos, rnd.nextInt(n - 1), rnd);
     if (lie == null) return null;
     take(lie);
+  }
+  // More door clues (GEN-097 as amended on 2026-12-11; owner: "More door
+  // clues", when 82 statements of all the packs turned on a door): where
+  // the tier tells of seeing and the case has a door, two statements about
+  // seeing whose truth turns on a door go in next, each on a closed door
+  // or on an open one by a toss when both are there; they are the last
+  // judged when the statements not needed are dropped, and the others are
+  // drawn more often too ([doorBoost]). Measured at Expert on 2026-12-11:
+  // one taken first kept such a statement in 58 of 186 cases with a door,
+  // two in 63, nine and seventeen of them on a closed door.
+  final doorClues = <Candidate>[];
+  if (Family.sees.since.index <= cfg.tier.index &&
+      c.openings.any((Opening o) => o.isDoor)) {
+    final open = <Candidate>[];
+    final shut = <Candidate>[];
+    for (final x in pool) {
+      if (x.family != Family.sees) continue;
+      final doors = clueHinges(c, pos, x.clue);
+      if (doors.isEmpty) continue;
+      final closed = doors.any((Opening o) => o.closed);
+      doorBoost[x] = closed ? 6 : 3;
+      if (!allowed(x)) continue;
+      (closed ? shut : open).add(x);
+    }
+    for (var i = 0; i < 2; i++) {
+      final from = <Candidate>[
+        for (final x
+            in open.isEmpty
+                ? shut
+                : shut.isEmpty
+                ? open
+                : (rnd.nextBool() ? shut : open))
+          if (allowed(x)) x,
+      ];
+      if (from.isEmpty) break;
+      final x = from[rnd.nextInt(from.length)];
+      take(x);
+      doorClues.add(x);
+    }
   }
   // Everyone says one thing.
   for (var p = 0; p < n; p++) {
@@ -724,10 +827,17 @@ List<Candidate>? chooseClues(
     take(x);
   }
 
-  // Drop what is not needed, keeping one statement per suspect.
+  // Drop what is not needed, keeping one statement per suspect. The door
+  // statements are judged last, once the others it makes needless are gone
+  // (GEN-097 as amended): each stays unless the case is still unique
+  // without it, as every statement of a shipped case is needed.
   int speaks(int p) =>
       chosen.where((Candidate x) => x.clue.subject == p).length;
-  for (final x in List<Candidate>.of(chosen)..shuffle(rnd)) {
+  final dropOrder = List<Candidate>.of(chosen)..shuffle(rnd);
+  for (final x in doorClues) {
+    if (dropOrder.remove(x)) dropOrder.add(x);
+  }
+  for (final x in dropOrder) {
     final s = x.clue.subject;
     if (s != null && speaks(s) <= 1) continue;
     final without = List<Candidate>.of(chosen)..remove(x);

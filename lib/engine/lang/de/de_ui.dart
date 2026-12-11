@@ -120,6 +120,7 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
       // under the owner's permission, 2026-12-08, a tester's question;
       // "darauf stehen" until then), as the English "be" of the others.
       ObjectUse.standOn => '$who können darauf sein.',
+      ObjectUse.standBehind => '$who können dahinter stehen.',
       ObjectUse.nobody => 'Hier kann niemand sein.',
       // A kind a cat is in says so (the English "Cats can be in it.",
       // owner, 2026-12-08; [deInKinds]).

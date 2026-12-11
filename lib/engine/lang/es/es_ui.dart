@@ -134,6 +134,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
       // 2026-12-07; "meterse dentro" until then).
       ObjectUse.getIn => '$who pueden estar dentro.',
       ObjectUse.standOn => '$who pueden ponerse encima.',
+      ObjectUse.standBehind => '$who pueden ponerse detrás.',
       ObjectUse.nobody => 'Nadie puede estar aquí.',
       // A kind a cat is in says so here too: a cardboard box the case lets
       // cats climb is still "en la caja de cartón" in the statements (owner's

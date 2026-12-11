@@ -114,8 +114,19 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    straight or bent; a name still means one thing everywhere (to be on, or blocks).
    *Why:* straight fences alone, turned to stand, "look like railroad tracks" (owner).
    A bed is two usable
-   squares and a person on it stands on one of them; each square of a counter is
-   blocked. **Someone on a long object is on it and is not beside it** (GEN-047,
+   squares and a person on it stands on one of them; each square of a kitchen worktop or
+   a serving counter is blocked. **Behind a counter** (GEN-099, 2026-12-11): the
+   counters where staff stand (the shop, sales, service, bar, bank teller, praline and toy
+   counters, the reception desk, the coffee bar and the corner café counter;
+   `behindKinds`) hold a person or a Christmas character on each of their squares, and
+   whoever stands there is **behind** it: "Bea is behind the sales counter.", "Nobody is
+   behind the bar counter." Every rule reads it as being on the object, only the word
+   changes; the board draws the counter low in its square with the head over its top.
+   In a Cats case they stay furniture tops a cat climbs (GEN-073): a cat is **on** them.
+   *Why:* the owner, 2026-12-11: "Counters should have space for people to be behind
+   them or in front too if it's a bank counter", then by multiple choice "Only some
+   counters", the counters where staff stand, worded "behind the counter"; "worktops
+   and serving counters stay blocked". Until that day every counter blocked its squares. **Someone on a long object is on it and is not beside it** (GEN-047,
    2026-12-01): for them the other squares of that same object do not count for
    "beside", for "see" and for "in his row". Another object of the same kind counts as
    always, and for anyone not on it the object counts square by square: "a counter on
@@ -208,6 +219,7 @@ Each word below means exactly this, everywhere in the game.
 | **beside** an object | The object is directly above, below, left or right of the person's square **and in the same area**. Diagonals do not count. An object across a wall does not count. A person on a stool can be beside another stool. Someone on a long object is on it, not beside it: its other squares do not count for them (GEN-047). Being beside one does not rule out being beside more. |
 | **in** an area | The person's own square belongs to that area. The walls show where an area ends. |
 | **on** an object | The person's own square holds that object. Only objects you can be on. A person or a Christmas character on a vehicle (car, bus, tractor, boat, canoe, lifeboat, rickshaw, wagon, sleigh, toboggan) is said to be **in** it, "She was in the car." / "Era în mașină."; a cat is **on** it, "She was on the car." (owner, 2026-12-05, GEN-078: people sit inside a vehicle, a cat on top). The meaning is the same. |
+| **behind** a counter | The person's own square holds a counter where staff stand (GEN-099, 2026-12-11): the same meaning as **on**, said "behind". The squares in front of the counter are not behind it: whoever stands there is **beside** it. Someone behind a long counter is behind it and not beside it: its other squares do not count for them (GEN-047), nor for "see" or "in her row". The counter on one's own square stops nobody's view but blocks everyone else's. **In front of** speaks only of doors and windows, never of a counter. "On exactly N sides" counts the counter's squares round the person's square as for any object. |
 | **in front of** a door or window | The door or window is on one side of the person's square. Both squares that share the door are in front of it. Every door counts, open or closed (GEN-097, 2026-12-11). |
 | **edge** of the grid | The square has at least one side on the outline of its grid (including the outline around a cut corner). |
 | **corner of the grid** | The square has an outline side above or below it **and** an outline side left or right of it. On a plain rectangle these are the four corners; an irregular grid has more. |

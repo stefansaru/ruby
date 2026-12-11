@@ -72,10 +72,11 @@ const Map<String, String> enObjects = <String, String>{
   // "Toy rack" instead of "Drying rack"); the id keeps the drawing's name.
   'drying rack': 'toy rack',
   'bush': 'berry bush',
-  // The Ship's deck things (owner, 2026-12-04, problem 79): a coil of rope
-  // and an anchor winch, read as "rope" and "anchor"; the ids keep the
-  // drawings' names.
-  'rope coil': 'rope',
+  // The Ship's deck things (owner, 2026-12-04, problem 79): an anchor
+  // winch read as "anchor", the id keeping the drawing's name; and the deck
+  // hatch, read as "hatch", in place of the coil of rope ("rope") since
+  // 2026-12-11 (owner: "Maybe we can draw something else instead?").
+  'deck hatch': 'hatch',
   'anchor winch': 'anchor',
   // Problem 80 (owner, 2026-12-04, "Rename the object"; "Approve all"): no
   // object shares a word with an area of its place. The kitchen worktop

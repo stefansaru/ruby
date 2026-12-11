@@ -60,6 +60,14 @@ plGlossary = <String, (String, String)>{
         'dywanie. Inne, jak stół, zajmują całe pole i nikt nie może tam '
         'być.',
   ),
+  // A counter where staff stand (GEN-099; owner, 2026-12-11: agent draft, TODO 142).
+  'behind': (
+    'Za',
+    'Niektóre lady, na przykład w sklepie, w barze czy w banku, mają '
+        'za sobą miejsce dla obsługi. Kto stoi na polu takiej lady, jest '
+        '**za** nią. Pola przed nią się nie liczą, a kto stoi za długą '
+        'ladą, nie jest **obok** niej.',
+  ),
   'beside': (
     'Obok',
     '**Obok** znaczy: na polu tuż nad obiektem, tuż pod nim, tuż z jego '
