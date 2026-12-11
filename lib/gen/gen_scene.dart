@@ -594,7 +594,10 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
                     .length,
           );
     final fits =
-        rows >= 5 && cols >= 5 && mustOut <= houseBandDepth(rows, cols);
+        rows >= 5 &&
+        cols >= 5 &&
+        (layout is House && !layout.band ||
+            mustOut <= houseBandDepth(rows, cols));
     final plan = layout is House && !fits ? const OpenAir() : layout;
     switch (plan) {
       case OpenAir():
@@ -1197,7 +1200,13 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
   List<Opening>? planned;
   if (layout is! OpenAir) {
     planned = <Opening>[];
-    final indoor = <bool>[for (final s in areaSpecs) s.indoor];
+    // In a town the street, outdoors, is the root of the doors: every
+    // building has its own door onto it and no door joins two buildings
+    // or opens elsewhere (GEN-091 as amended on 2026-12-11).
+    final town = layout is House && !layout.band ? layout : null;
+    final indoor = <bool>[
+      for (final s in areaSpecs) s.indoor || s.name == town?.spine,
+    ];
     final spine = layout is House ? layout.spine : null;
     // A train's door outside: from a car that is not the Engine, onto the
     // Platform and nothing else (GEN-092).
@@ -1212,9 +1221,12 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         exitFrom: train == null
             ? null
             : (int a) => scene.areas[a].name != train.engine,
-        exitTo: train == null
+        exitTo: town != null
+            ? (int a) => false
+            : train == null
             ? null
             : (int a) => scene.areas[a].name == train.platform,
+        chain: town == null,
       );
       if (doors == null) return null;
       planned.addAll(doors);

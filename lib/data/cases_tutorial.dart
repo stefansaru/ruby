@@ -99,33 +99,32 @@ solution A=1:1:1 B=1:2:4 C=1:4:2 V=1:3:3
 ''',
   '''
 case tutorial-004
-title The Missing Crown in the Bank
+title The Missing Crown in the Park
 setting city
 area A Bank
-area B Shop
-area C Park
+area B Park
+area C Square
 kind y block bank teller counter
-kind s block shelf
-kind h block hedge
+kind w block flower bed
+kind m block lamp
 grid City 4 4
-B.. B.. B.. C..
-B.. B.. Bs. C..
-A.. Ay1 Ch2 Ch2
-A.. Ay1 A.. C..
-open City 3 2 E window
-open City 4 3 E window
-open City 1 2 N window
-open City 2 1 W window
-person A Adam m
+B.. Cm. C.. A..
+B.. Bw2 Bw2 A..
+B.. Bw2 A.. Ay1
+B.. B.. A.. Ay1
+open City 1 4 W window
+open City 2 4 E window
+open City 4 4 E window
+person A Anna f
 person B Ben m
 person C Cora f
-silent V Vince m
-clue A is in A
-clue B is beside h
-clue C is beside s
-clue C is col 2
-extra A is col 1
-solution A=1:3:1 B=1:4:4 C=1:2:2 V=1:1:3
+silent V Viola f
+clue A is beside w
+clue B is in B
+clue B is row 1
+clue C is col 3
+extra C is beside y
+solution A=1:4:2 B=1:1:1 C=1:3:3 V=1:2:4
 ''',
   '''
 case tutorial-005
@@ -469,32 +468,30 @@ solution A=1:3:1 B=1:4:3 C=1:2:4 V=1:1:2
 case tutorial-016
 title The Lost Painting in the Square
 setting city
-area A Cafe
-area B Square
-area C Shop
-kind k block counter
-kind m block lamp
-kind d block clothes rack
+area A Park
+area B Shop
+area C Square
+kind h block hedge
+kind s block shelf
+kind e block tree
 grid City 4 4
-A.. Bm. B.. B..
-Ak1 A.. C.. C..
-Ak1 A.. Cd2 Cd2
-A.. A.. A.. C..
-open City 1 1 W window
-open City 2 1 W window
-open City 3 1 W window
-open City 2 3 N window
-open City 2 4 N window
-person A Adam m
+C.. C.. Bs. B..
+Ce. C.. B.. B..
+A.. A.. Ah1 A..
+A.. A.. Ah1 Ah1
+open City 1 4 E window
+open City 2 3 S window
+person A Anna f
 person B Bea f
 person C Cora f
-silent V Vanda f
+silent V Vince m
 clue A is in B
-clue A is col 4
-clue B is beside d
-clue C is col 1
-extra B is row 2
-solution A=1:1:4 B=1:2:3 C=1:4:1 V=1:3:2
+clue B is beside s
+clue B is row 1
+clue C is beside h
+clue C is row 3
+extra A is row 2
+solution A=1:2:3 B=1:1:4 C=1:3:2 V=1:4:1
 ''',
   '''
 case book-detective-01-01
@@ -821,34 +818,33 @@ solution A=1:2:1 B=1:1:3 C=1:4:4 V=1:3:2
 ''',
   '''
 case tutorial-028
-title The Hidden Diamond Ring in the Cafe
+title The Hidden Diamond Ring in the Shop
 setting city
 area A Shop
-area B Square
-area C Cafe
+area B Street
+area C Square
 kind s block shelf
-kind n sit bench
-kind t block table
-kind c sit chair
+kind m block lamp
+kind e block tree
 grid City 4 4
-As. A.. B.. B..
-A.. A.. Bn. Ct.
-As. C.. C.. Cc.
-A.. C.. C.. C..
-open City 1 1 W window
-open City 2 1 W window
-open City 2 2 E window
-open City 2 4 N window
-open City 2 4 W window
-open City 4 4 E window
-person A Adam m
+C.. As. As. A..
+C.. Ce. A.. A..
+C.. C.. A.. A..
+B.. Bm. B.. B..
+open City 3 3 S door
+open City 1 3 N window
+open City 1 4 N window
+open City 3 3 W window
+person A Anna f
 person B Ben m
 person C Cora f
-silent V Vicky f
-clue A is beside t
-clue B is col 1
-clue C is on n
-solution A=1:3:4 B=1:4:1 C=1:2:3 V=1:1:2
+silent V Vanda f
+clue A is col 1
+clue A is beside e
+clue B is beside s
+clue C is in B
+extra C is beside m
+solution A=1:2:1 B=1:1:4 C=1:4:3 V=1:3:2
 ''',
   '''
 case tutorial-029
@@ -1179,30 +1175,30 @@ solution A=1:1:3 B=1:2:1 C=1:4:4 V=1:3:2
 case tutorial-040
 title The Secret Piggy Bank in the Street
 setting city
-area A Square
+area A Cafe
 area B Street
-area C Bank
-kind m block lamp
+area C Park
+kind o block long table
+kind c sit chair
 kind a sit car
-kind y block bank teller counter
+kind h block hedge
 grid City 4 4
-C.. Cy2 B.. Ba1
-C.. Cy2 B.. Ba1
-C.. Am. A.. A..
-C.. A.. A.. A..
+A.. A.. B.. Ba2
+Ac. A.. B.. Ba2
+Ao1 C.. C.. C..
+Ao1 C.. Ch3 Ch3
+open City 2 2 E door
 open City 1 2 N window
-open City 2 1 W window
+open City 3 1 E window
 open City 4 1 W window
 person A Anna f
 person B Bea f
 person C Cora f
-silent V Val m
-clue A is beside y
-clue B is row 3
-clue C is row 1
-clue C is on a
-extra B is in A
-solution A=1:2:1 B=1:3:3 C=1:1:4 V=1:4:2
+silent V Vlad m
+clue A is on c
+clue B is beside a
+clue C is col 4
+solution A=1:2:1 B=1:1:3 C=1:3:4 V=1:4:2
 ''',
   '''
 case tutorial-041
@@ -1533,33 +1529,34 @@ solution A=1:3:1 B=1:2:4 C=1:4:3 V=1:1:2
 ''',
   '''
 case tutorial-052
-title The Old Wallet in the Park
+title The Old Wallet in the Street
 setting city
 area A Park
-area B Shop
+area B Street
 area C Bank
 kind h block hedge
-kind d block clothes rack
+kind m block lamp
 kind y block bank teller counter
+kind r block floor lamp
 grid City 4 4
-C.. Cy3 Cy3 B..
-C.. Ah1 A.. B..
-C.. Ah1 B.. Bd2
-C.. A.. B.. Bd2
-open City 2 4 E window
-open City 3 3 N window
-open City 4 4 E window
-open City 1 3 N window
-open City 3 1 E window
-open City 3 1 W window
+C.. C.. B.. B..
+Cr. Cy2 Bm. B..
+C.. Cy2 A.. A..
+C.. C.. Ah1 Ah1
+open City 1 2 E door
+open City 1 2 N window
+open City 2 2 E window
+open City 4 2 S window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
-silent V Vanda f
-clue A is in A
-clue B is col 4
-clue C is beside y
-solution A=1:4:2 B=1:2:4 C=1:1:1 V=1:3:3
+silent V Vince m
+clue A is beside y
+clue A is row 1
+clue B is beside h
+clue C is in B
+extra C is beside m
+solution A=1:1:2 B=1:3:3 C=1:2:4 V=1:4:1
 ''',
   '''
 case tutorial-053
@@ -1887,33 +1884,32 @@ solution A=1:1:1 B=1:4:2 C=1:3:4 V=1:2:3
 ''',
   '''
 case tutorial-064
-title The Little Crown in the Park
+title The Little Crown in the Cafe
 setting city
-area A Shop
-area B Park
-area C Street
-kind s block shelf
-kind q block service counter
+area A Park
+area B Street
+area C Cafe
 kind e block tree
 kind m block lamp
+kind k block counter
 grid City 4 4
-C.. C.. Be. B..
-C.. Cm. Aq1 Aq1
-Cm. A.. As. A..
-C.. A.. A.. A..
-open City 2 4 N window
-open City 3 2 N window
-open City 4 2 S window
-person A Adam m
+A.. A.. Ae. A..
+C.. B.. B.. A..
+C.. B.. B.. Bm.
+Ck1 Ck1 Bm. B..
+open City 2 1 E door
+open City 3 1 E window
+open City 3 1 W window
+open City 4 1 S window
+person A Anna f
 person B Bea f
-person C Carl m
-silent V Victor m
-clue A is col 3
-clue B is in C
-clue C is beside e
-extra B is beside m
-extra B is col 1
-solution A=1:4:3 B=1:2:1 C=1:1:4 V=1:3:2
+person C Cora f
+silent V Vanda f
+clue A is beside k
+clue B is in A
+clue C is row 4
+extra B is beside e
+solution A=1:3:1 B=1:1:2 C=1:4:4 V=1:2:3
 ''',
   '''
 case tutorial-065
@@ -2249,31 +2245,33 @@ solution A=1:4:4 B=1:3:3 C=1:2:2 V=1:1:1
 case tutorial-076
 title The Tiny Painting in the Park
 setting city
-area A Shop
-area B Cafe
+area A Bank
+area B Shop
 area C Park
+kind y block bank teller counter
 kind d block clothes rack
-kind o block long table
-kind c sit chair
-kind h block hedge
+kind e block tree
 grid City 4 4
-Ad1 Ad1 A.. Ch3
-A.. A.. C.. Ch3
-B.. Bc. B.. C..
-Bo2 Bo2 B.. C..
-open City 1 1 W window
-open City 2 2 E window
-open City 3 1 W window
-open City 4 2 S window
-person A Adam m
-person B Bea f
+B.. B.. B.. B..
+A.. A.. B.. Bd2
+A.. A.. B.. Bd2
+Ay1 Ay1 Ce. C..
+open City 2 2 E door
+open City 4 1 S window
+open City 4 1 W window
+open City 1 2 N window
+open City 2 4 E window
+open City 3 3 S window
+person A Anna f
+person B Ben m
 person C Cora f
-silent V Vanda f
-clue A is row 1
+silent V Victor m
+clue A is beside y
+clue A is col 2
 clue B is in C
-clue C is beside c
-extra B is col 4
-solution A=1:1:3 B=1:4:4 C=1:3:1 V=1:2:2
+clue C is beside d
+extra C is col 3
+solution A=1:3:2 B=1:4:4 C=1:2:3 V=1:1:1
 ''',
   '''
 case tutorial-077
@@ -2601,32 +2599,29 @@ solution A=1:1:2 B=1:2:3 C=1:3:1 V=1:4:4
 case tutorial-088
 title The Curious Diamond Ring in the Park
 setting city
-area A Cafe
-area B Shop
-area C Park
-kind o block long table
-kind c sit chair
-kind s block shelf
+area A Park
+area B Square
+area C Shop
 kind e block tree
+kind m block lamp
+kind s block shelf
 grid City 4 4
-A.. A.. C.. Ce.
-A.. Ao1 B.. C..
-Ac. Ao1 Bs. B..
-A.. A.. B.. B..
-open City 1 1 W window
-open City 1 2 N window
-open City 4 1 S window
-open City 2 3 E window
-open City 3 4 E window
+A.. A.. A.. Ae.
+Bm. B.. B.. B..
+B.. C.. C.. Bm.
+Cs. Cs. C.. C..
+open City 3 3 N window
+open City 4 1 W window
+open City 4 3 S window
 person A Anna f
-person B Bea f
-person C Carl m
-silent V Vicky f
-clue A is col 2
-clue B is in C
-clue C is row 3
-clue C is beside s
-solution A=1:4:2 B=1:1:3 C=1:3:4 V=1:2:1
+person B Ben m
+person C Cora f
+silent V Vlad m
+clue A is col 1
+clue B is beside e
+clue C is in C
+extra C is row 4
+solution A=1:3:1 B=1:1:3 C=1:4:4 V=1:2:2
 ''',
   '''
 case tutorial-089
@@ -2954,35 +2949,37 @@ solution A=1:2:1 B=1:1:3 C=1:4:4 V=1:3:2
 ''',
   '''
 case tutorial-100
-title The Mysterious Piggy Bank in the Park
+title The Mysterious Piggy Bank in the Shop
 setting city
-area A Park
-area B Shop
-area C Cafe
-kind h block hedge
+area A Shop
+area B Cafe
+area C Bank
 kind s block shelf
 kind t block table
 kind c sit chair
+kind y block bank teller counter
 grid City 4 4
-Bs. B.. B.. Bs.
-A.. B.. B.. C..
-A.. Ah1 A.. Ct.
-A.. Ah1 A.. Cc.
-open City 1 1 S window
+B.. Bc. Bt. C..
+B.. B.. C.. C..
+B.. B.. C.. Cy1
+A.. As. C.. Cy1
+open City 3 3 W door
+open City 4 1 N door
+open City 4 1 S window
 open City 1 1 W window
-open City 2 3 S window
+open City 2 1 W window
+open City 1 4 N window
 open City 3 4 E window
-open City 4 4 S window
 person A Adam m
-person B Ben m
-person C Cora f
-silent V Viola f
-clue A is col 3
-clue A is beside s
-clue B is beside h
-clue C is on c
+person B Bea f
+person C Carl m
+silent V Vanda f
+clue A is col 1
+clue A is beside c
+clue B is in B
+clue C is col 4
 extra B is row 3
-solution A=1:1:3 B=1:3:1 C=1:4:4 V=1:2:2
+solution A=1:1:1 B=1:3:2 C=1:2:4 V=1:4:3
 ''',
   '''
 case tutorial-101
@@ -3320,34 +3317,32 @@ solution A=1:4:4 B=1:2:1 C=1:1:2 V=1:3:3
 ''',
   '''
 case tutorial-112
-title The Precious Wallet in the Park
+title The Precious Wallet in the Shop
 setting city
-area A Shop
-area B Bank
-area C Park
-kind d block clothes rack
-kind y block bank teller counter
+area A Park
+area B Street
+area C Shop
 kind e block tree
+kind u sit bus
+kind d block clothes rack
 grid City 4 4
-By2 C.. Ce. Ad1
-By2 C.. A.. Ad1
-B.. C.. C.. A..
-B.. C.. A.. A..
-open City 1 4 W window
-open City 2 3 W window
-open City 2 4 E window
-open City 1 1 E window
-open City 2 1 W window
-open City 3 1 E window
-person A Anna f
-person B Ben m
+Cd2 C.. A.. B..
+Cd2 A.. Ae. Bu1
+C.. B.. B.. Bu1
+C.. B.. B.. Bu1
+open City 4 1 E door
+open City 1 1 W window
+open City 1 2 E window
+open City 4 1 S window
+person A Adam m
+person B Bea f
 person C Carl m
-silent V Vera f
-clue A is col 4
+silent V Vanda f
 clue A is beside d
-clue B is in B
-clue C is beside e
-solution A=1:3:4 B=1:4:1 C=1:1:2 V=1:2:3
+clue B is row 2
+clue C is beside u
+clue C is row 1
+solution A=1:3:1 B=1:2:2 C=1:1:4 V=1:4:3
 ''',
   '''
 case tutorial-113
@@ -3677,32 +3672,32 @@ solution A=1:1:1 B=1:4:4 C=1:2:3 V=1:3:2
 ''',
   '''
 case tutorial-124
-title The Treasured Crown in the Park
+title The Treasured Crown in the Cafe
 setting city
-area A Square
-area B Cafe
-area C Park
-kind i block bin
-kind o block long table
+area A Cafe
+area B Square
+area C Street
+kind t block table
 kind c sit chair
-kind w block flower bed
+kind e block tree
+kind m block lamp
 grid City 4 4
-Bo1 Bo1 Bc. B..
-Cw2 Cw2 C.. B..
-Cw2 C.. C.. A..
-C.. C.. A.. Ai.
-open City 1 1 S window
-open City 1 2 N window
-open City 1 3 N window
-person A Anna f
+A.. A.. B.. Be.
+At. A.. A.. B..
+Ac. Cm. B.. B..
+A.. C.. B.. B..
+open City 4 1 E door
+open City 1 1 N window
+open City 1 2 E window
+open City 4 1 W window
+person A Adam m
 person B Ben m
 person C Carl m
 silent V Victor m
 clue A is in C
 clue B is on c
-clue C is col 1
-extra A is beside w
-solution A=1:3:2 B=1:1:3 C=1:4:1 V=1:2:4
+clue C is row 1
+solution A=1:4:2 B=1:3:1 C=1:1:3 V=1:2:4
 ''',
   '''
 case tutorial-125
@@ -4038,28 +4033,30 @@ case tutorial-136
 title The Favourite Painting in the Park
 setting city
 area A Square
-area B Park
-area C Cafe
-kind n sit bench
-kind h block hedge
-kind k block counter
+area B Cafe
+area C Park
+kind e block tree
+kind t block table
+kind c sit chair
 grid City 4 4
-Bh1 An. A.. A..
-Bh1 A.. A.. C..
-B.. Ck2 C.. C..
-B.. Ck2 C.. C..
-open City 2 4 E window
-open City 3 2 W window
-open City 3 3 N window
-person A Adam m
-person B Bea f
+Bt. B.. C.. A..
+Bc. B.. Ce. A..
+B.. B.. Ae. A..
+B.. B.. A.. Ae.
+open City 1 2 E window
+open City 3 2 E window
+open City 4 2 E window
+person A Anna f
+person B Ben m
 person C Cora f
-silent V Vince m
-clue A is beside n
+silent V Vera f
+clue A is beside t
+clue A is col 2
+clue B is in B
 clue B is row 3
-clue B is beside k
-clue C is in B
-solution A=1:2:2 B=1:3:3 C=1:4:1 V=1:1:4
+clue C is beside e
+extra C is in A
+solution A=1:1:2 B=1:3:1 C=1:4:3 V=1:2:4
 ''',
   '''
 case tutorial-137
@@ -4393,31 +4390,25 @@ solution A=1:3:2 B=1:4:1 C=1:2:4 V=1:1:3
 case tutorial-148
 title The Beloved Diamond Ring in the Square
 setting city
-area A Cafe
-area B Square
-area C Street
-kind o block long table
-kind c sit chair
-kind i block bin
+area A Square
+area B Street
+area C Park
+kind m block lamp
 kind a sit car
+kind w block flower bed
 grid City 4 4
-C.. C.. B.. Bi.
-Ca2 C.. B.. Ao1
-Ca2 A.. Ac. Ao1
-C.. A.. A.. A..
-open City 2 4 W window
-open City 3 4 E window
-open City 4 4 E window
+B.. B.. B.. A..
+C.. Ba1 Ba1 A..
+Cw2 Cw2 C.. Am.
+C.. Cw2 C.. C..
 person A Anna f
-person B Bea f
-person C Cora f
-silent V Val m
-clue A is row 2
-clue A is in B
-clue B is beside a
-clue C is beside o
-extra B is col 1
-solution A=1:2:3 B=1:1:1 C=1:4:4 V=1:3:2
+person B Ben m
+person C Carl m
+silent V Victor m
+clue A is beside a
+clue B is in A
+clue C is row 3
+solution A=1:1:2 B=1:2:4 C=1:3:3 V=1:4:1
 ''',
   '''
 case tutorial-149
@@ -4743,32 +4734,35 @@ solution A=1:2:2 B=1:4:4 C=1:1:3 V=1:3:1
 ''',
   '''
 case tutorial-160
-title The Special Piggy Bank in the Square
+title The Special Piggy Bank in the Street
 setting city
-area A Cafe
-area B Square
-area C Park
-kind t block table
-kind c sit chair
-kind n sit bench
-kind e block tree
+area A Shop
+area B Street
+area C Bank
+kind s block shelf
+kind m block lamp
+kind y block bank teller counter
 grid City 4 4
-A.. A.. Ac. At.
-A.. At. Ac. B..
-C.. Ce. A.. B..
-C.. C.. B.. Bn.
-open City 1 1 W window
-open City 1 4 S window
-open City 3 3 S window
+A.. A.. B.. B..
+A.. A.. C.. Bm.
+As. A.. C.. C..
+C.. C.. Cy1 Cy1
+open City 1 2 E door
+open City 2 3 N door
+open City 1 1 N window
+open City 3 1 W window
+open City 3 4 E window
+open City 4 1 S window
+open City 4 4 S window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
 silent V Vera f
-clue A is beside e
-clue B is on c
-clue B is row 1
-clue C is beside n
-solution A=1:4:2 B=1:1:3 C=1:3:4 V=1:2:1
+clue A is col 4
+clue B is beside y
+clue B is col 3
+clue C is beside s
+solution A=1:1:4 B=1:3:3 C=1:2:1 V=1:4:2
 ''',
   '''
 case tutorial-161
@@ -5096,31 +5090,34 @@ solution A=1:2:1 B=1:4:2 C=1:1:3 V=1:3:4
 ''',
   '''
 case tutorial-172
-title The Lucky Wallet in the Square
+title The Lucky Wallet in the Park
 setting city
-area A Park
-area B Shop
-area C Square
-kind h block hedge
+area A Cafe
+area B Park
+area C Shop
+kind t block table
+kind c sit chair
+kind e block tree
 kind s block shelf
-kind n sit bench
+kind b block bookcase
 grid City 4 4
-A.. C.. Cn. C..
-Ah1 A.. B.. Bs.
-Ah1 A.. Bs. B..
-A.. A.. B.. B..
-open City 2 3 N window
-open City 2 4 N window
-open City 4 4 S window
-person A Anna f
-person B Ben m
-person C Carl m
-silent V Vince m
-clue A is in B
-clue B is col 1
-clue C is on n
-extra A is col 4
-solution A=1:3:4 B=1:4:1 C=1:1:3 V=1:2:2
+Cs. C.. C.. A..
+B.. C.. C.. Ac.
+Be. B.. C.. At.
+B.. B.. Cb1 Cb1
+open City 1 4 W door
+open City 1 4 E window
+open City 1 1 N window
+open City 1 3 N window
+open City 2 2 S window
+person A Adam m
+person B Bea f
+person C Cora f
+silent V Vicky f
+clue A is beside s
+clue B is row 4
+clue C is on c
+solution A=1:1:2 B=1:4:1 C=1:2:4 V=1:3:3
 ''',
   '''
 case tutorial-173
@@ -5815,31 +5812,36 @@ solution A=1:4:4 B=1:2:2 C=1:3:1 V=1:1:3
 ''',
   '''
 case tutorial-196
-title The Enchanted Painting in the Square
+title The Enchanted Painting in the Street
 setting city
-area A Park
-area B Bank
-area C Square
-kind h block hedge
-kind y block bank teller counter
+area A Shop
+area B Cafe
+area C Street
+kind d block clothes rack
+kind k block counter
 kind m block lamp
 grid City 4 4
-B.. B.. Ah1 Ah1
-By2 By2 B.. A..
-B.. C.. Cm. A..
-C.. C.. Cm. C..
-open City 1 1 N window
-open City 2 3 N window
-open City 3 1 E window
-person A Anna f
+A.. Bk2 Bk2 B..
+A.. A.. B.. B..
+A.. A.. C.. B..
+Ad1 Ad1 C.. Cm.
+open City 3 2 E door
+open City 3 4 W door
+open City 2 1 W window
+open City 4 1 W window
+open City 4 2 E window
+open City 1 2 N window
+open City 2 3 S window
+open City 3 4 E window
+person A Adam m
 person B Bea f
-person C Carl m
+person C Cora f
 silent V Vicky f
-clue A is col 3
-clue B is beside m
-clue C is in A
-extra B is row 4
-solution A=1:2:3 B=1:4:2 C=1:3:4 V=1:1:1
+clue A is beside d
+clue A is col 2
+clue B is beside k
+clue C is in C
+solution A=1:3:2 B=1:1:4 C=1:4:3 V=1:2:1
 ''',
   '''
 case tutorial-197

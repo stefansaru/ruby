@@ -420,6 +420,21 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     ],
     <String>[],
     christmas: true,
+    // A village along its lane (GEN-090 as amended on 2026-12-11; the
+    // Christmas audit, section 4).
+    layout: House(
+      spine: 'Snowy Lane',
+      band: false,
+      spineWidth: 2,
+      weights: <String, int>{
+        'Market': 3,
+        'Square': 3,
+        'Ice Rink': 2,
+        'Bakery': 2,
+        'Post Office': 2,
+        'Inn': 2,
+      },
+    ),
   ),
   SettingDef(
     'wintertown',
@@ -564,6 +579,21 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     ],
     <String>[],
     christmas: true,
+    // A city along its avenue (GEN-090 as amended on 2026-12-11; the
+    // Christmas audit, section 6).
+    layout: House(
+      spine: 'Avenue',
+      band: false,
+      spineWidth: 2,
+      weights: <String, int>{
+        'Skating Rink': 3,
+        'Department Store': 3,
+        'Station Hall': 3,
+        'Coffee House': 2,
+        'Rooftop Garden': 2,
+        'Bus Stop': 2,
+      },
+    ),
   ),
   SettingDef(
     'ski',

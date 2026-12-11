@@ -277,6 +277,21 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('s', 'reading lamp', sit: false),
     ],
     <String>[],
+    // A town along its boulevard (GEN-090 as amended on 2026-12-11; the
+    // audit, section 16).
+    layout: House(
+      spine: 'Boulevard',
+      band: false,
+      spineWidth: 2,
+      weights: <String, int>{
+        'Plaza': 3,
+        'Terrace': 2,
+        'Bakery': 2,
+        'Bistro': 2,
+        'Bookshop': 2,
+        'Kiosk Corner': 2,
+      },
+    ),
   ),
   SettingDef(
     'flats',

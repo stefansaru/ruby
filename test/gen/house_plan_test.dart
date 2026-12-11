@@ -329,7 +329,7 @@ void main() {
               outsideDoors++;
             }
           }
-          if (inside.isNotEmpty) {
+          if (inside.isNotEmpty && layout.band) {
             expect(
               joined[inside.first],
               inside,
@@ -339,11 +339,36 @@ void main() {
           final outside = areas.where(
             (a) => !spec(a).indoor && !waterRooms.contains(c.areas[a].name),
           );
-          expect(
-            outsideDoors,
-            outside.isEmpty || inside.isEmpty ? 0 : 1,
-            reason: '${c.id} grid $g: doors to the outside',
-          );
+          if (layout.band) {
+            expect(
+              outsideDoors,
+              outside.isEmpty || inside.isEmpty ? 0 : 1,
+              reason: '${c.id} grid $g: doors to the outside',
+            );
+          } else {
+            // A town: every building its own door onto the street, none
+            // between buildings (GEN-091 as amended on 2026-12-11).
+            final street = areas.where((a) => c.areas[a].name == layout.spine);
+            for (final a in inside) {
+              final mine = c.openings.where(
+                (o) =>
+                    o.isDoor &&
+                    c.cells[o.cell].grid == g &&
+                    (c.cells[o.cell].area == a ||
+                        c.cells[c.neighbor(o.cell, o.side)].area == a),
+              );
+              expect(mine.length, 1, reason: '${c.id} grid $g: doors of $a');
+              final o = mine.single;
+              final other = c.cells[o.cell].area == a
+                  ? c.cells[c.neighbor(o.cell, o.side)].area
+                  : c.cells[o.cell].area;
+              expect(
+                street.contains(other),
+                isTrue,
+                reason: '${c.id} grid $g: a door not onto the street',
+              );
+            }
+          }
         }
       }
     }

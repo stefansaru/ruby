@@ -585,7 +585,7 @@ along one side; the Hall (Downstairs) or the Landing (Upstairs) a corridor one s
 touching every room; the rooms rectangles (or an L) on its two sides, the Living Room the
 largest (weight 3), Kitchen, Bedroom and Garage 2, the Bathroom 1, the Garage capped at six
 squares; a door from every room to the hall and one from the house to the garden (GEN-091).
-The same plan serves the cats' Home and Grandma's House, and since the night of 2026-12-11 the Apartment Building (spine Stairwell; Living Room 3, Bedroom and Cellar 2, Laundry 1 capped at four) and the Cat Cafe (spine Hall; Cafe Room 6, Play Room 4, Kitchen, Reading Nook and Nap Room 3), from the audit's sections 17 and 18. *Why:* the owner, 2026-12-10,
+The same plan serves the cats' Home and Grandma's House, and since the night of 2026-12-11 the Apartment Building (spine Stairwell; Living Room 3, Bedroom and Cellar 2, Laundry 1 capped at four) and the Cat Cafe (spine Hall; Cafe Room 6, Play Room 4, Kitchen, Reading Nook and Nap Room 3), from the audit's sections 17 and 18. The towns (the City, Paris, the Village, Winter City) take the town variant of the same plan the same night: the street as the spine, outdoors, the squares and parks beside it (GEN-090 as amended). *Why:* the owner, 2026-12-10,
 evening: rooms "rectangular, preferably, or L-shaped", "the Hall should connect rooms",
 "the garage is still too big. The bedroom and bathroom could be larger"; ruled "a Hall
 downstairs and a Landing upstairs".
@@ -758,6 +758,8 @@ Title words: Taxi, Newspaper, Tram, Alley, Rooftop, Briefcase, Pigeon, Signpost,
 | corner bench | j | yes | 3 round a corner |
 | flower bed | w | no | 3 round a corner |
 | service counter | q | no | 2 in a line |
+
+**Arrangement (GEN-090 as amended, night of 2026-12-11):** a town along its street: the Street the spine, outdoors, two squares wide from seven deep; the Shop, the Cafe and the Bank rectangles on its two sides, each with its own door onto the street (GEN-091); the Square and the Park (weight 3) blocks at the ends of the rows, on the grid's edge. *From:* the audit, section 5.
 
 ### Farm — grids: Farmyard, Fields
 
@@ -1607,3 +1609,6 @@ these places, and that the generator makes a sound case in each.
 Others that could be swapped in: Venice canals, Tokyo street, castle, Wild West town, zoo,
 airport, hospital, theatre, restaurant kitchen, film studio, lighthouse, pirate island,
 space station, vineyard at harvest.
+
+**Arrangement (GEN-090 as amended, night of 2026-12-11):** a village along its lane: the Snowy Lane the spine, outdoors, two squares wide from seven deep; the Bakery, the Post Office and the Inn rectangles on its sides, each with its own door onto the lane (GEN-091); the Market and the Square (weight 3) and the Ice Rink blocks at the ends of the rows, on the grid's edge. Winter City takes the same plan along its Avenue (the Skating Rink, the Department Store and the Station Hall weight 3). *From:* the Christmas audit, sections 4 and 6.
+

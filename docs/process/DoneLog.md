@@ -2418,3 +2418,11 @@ phone; committed and pushed.
   that must stand outdoors deeper than the band (35 Christmas slots made no case):
   such grids grow free (`fits` in drawScene, GEN-090 amended). `GenConfig.copyWith`
   takes a layout.
+- **The towns (331, night of 2026-12-11):** the City, Paris, the Village and Winter City as a
+  town: the street the spine, outdoors and two wide, the shops on both sides each with its
+  own door onto it, the squares and parks at the ends of the rows (`House(band: false)`,
+  GEN-090 and GEN-091 amended); pictures `output/scratch/more11/`; every pack made again.
+  Found on the way: a building with no bare wall to the street was joined through its
+  neighbour (now the scene is drawn again, `planDoors(chain: false)`); Winter City at
+  8 x 8 made no case while the Bus Stop (weight 1) had no room for its bus (weight 2,
+  the Kiosk Corner likewise).

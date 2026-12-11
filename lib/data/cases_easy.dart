@@ -118,38 +118,36 @@ solution A=1:3:1 B=1:1:3 C=1:2:2 D=1:5:5 V=1:4:4
 case easy-004
 title The Peculiar Crown in the Street
 setting city
-area A Shop
-area B Bank
-area C Street
+area A Street
+area B Shop
+area C Park
 area D Square
+kind m block lamp
 kind s block shelf
-kind y block bank teller counter
-kind r block floor lamp
-kind a sit car
-kind h block hedge
+kind e block tree
+kind n sit bench
+kind i block bin
 grid City 5 5
-C.. C.. B.. Br. B..
-Ca2 Ca2 B.. Br. B..
-C.. Dh3 B.. By1 B..
-C.. Dh3 B.. By1 B..
-D.. D.. A.. A.. As.
-open City 5 4 S window
-open City 5 5 E window
-open City 1 3 W window
-open City 1 5 E window
-open City 3 3 W window
-person A Anna f
-person B Bea f
-person C Carl m
-person D Dana f
-silent V Vanda f
-clue A is row 4
-clue A is in C
-clue B is beside r
-clue B is col 5
-clue C is on a
-clue D is beside s
-solution A=1:4:1 B=1:1:5 C=1:2:2 D=1:5:4 V=1:3:3
+C.. Ce. C.. B.. B..
+C.. C.. C.. B.. Bs.
+A.. A.. Am. A.. A..
+D.. D.. D.. Dn. Di.
+D.. D.. D.. Dn. D..
+open City 2 4 S door
+open City 1 4 N window
+open City 2 5 S window
+person A Adam m
+person B Ben m
+person C Cora f
+person D Dan m
+silent V Vicky f
+clue A is in B
+clue B is row 4
+clue C is beside m
+clue D is beside e
+clue D is col 3
+extra A is beside s
+solution A=1:2:4 B=1:4:1 C=1:3:2 D=1:1:3 V=1:5:5
 ''',
   '''
 case easy-005
@@ -575,37 +573,40 @@ solution A=1:4:1 B=1:6:5 C=1:5:6 D=1:2:3 E=1:1:4 V=1:3:2
 case easy-016
 title The Precious Painting in the Bank
 setting city
-area A Bank
+area A Street
 area B Shop
-area C Park
-area D Street
-kind y block bank teller counter
+area C Bank
+area D Square
+kind a sit car
+kind d block clothes rack
 kind s block shelf
-kind h block hedge
+kind y block bank teller counter
 kind i block bin
-kind m block lamp
 grid City 5 5
-D.. Dm. A.. A.. A..
-D.. C.. A.. Ay1 Ay1
-Ch2 C.. Bs. B.. A..
-Ch2 C.. C.. C.. A..
-C.. C.. C.. Ci. A..
+D.. D.. Di. Cy3 Cy3
+D.. D.. Di. C.. C..
+Aa1 Aa1 A.. A.. A..
+B.. B.. B.. B.. B..
+Bs. B.. Bd2 Bd2 B..
+open City 2 4 S door
+open City 4 5 N door
+open City 4 1 N window
+open City 4 1 W window
+open City 5 3 S window
+open City 1 4 W window
 open City 1 5 N window
-open City 2 3 W window
-open City 5 5 E window
-open City 3 3 W window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dan m
-silent V Vlad m
+person D Dana f
+silent V Vanda f
+clue A is row 2
 clue A is beside i
-clue B is in A
-clue C is beside y
-clue C is row 3
-clue D is beside m
-extra B is col 3
-solution A=1:4:4 B=1:2:3 C=1:3:5 D=1:1:1 V=1:5:2
+clue B is beside a
+clue C is corner
+clue D is in D
+extra D is col 1
+solution A=1:2:2 B=1:3:3 C=1:5:5 D=1:1:1 V=1:4:4
 ''',
   '''
 case easy-017
@@ -1456,38 +1457,39 @@ case easy-040
 title The Favourite Piggy Bank in the Street
 setting city
 area A Street
-area B Park
-area C Bank
-area D Shop
-kind m block lamp
-kind e block tree
+area B Shop
+area C Park
+area D Bank
+kind a sit car
+kind d block clothes rack
+kind h block hedge
 kind y block bank teller counter
-kind t block table
-kind c sit chair
-kind s block shelf
 grid City 5 5
-Ds. D.. D.. C.. C..
-D.. D.. Ds. C.. C..
-D.. A.. Ct. C.. C..
-A.. Am. Cc. C.. C..
-Be. B.. B.. Cy1 Cy1
-open City 2 5 E window
-open City 3 3 W window
-open City 4 3 S window
-open City 1 1 N window
-open City 1 3 N window
-open City 3 1 W window
+C.. C.. C.. Dy4 D..
+Ch3 Ch3 C.. Dy4 D..
+A.. Aa1 Aa1 A.. A..
+B.. B.. B.. Bd2 B..
+B.. B.. B.. Bd2 B..
+open City 2 5 S door
+open City 4 1 N door
+open City 4 3 N window
+open City 4 5 N window
+open City 5 3 S window
+open City 1 5 E window
+open City 2 4 S window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dan m
-silent V Vicky f
-clue A is beside m
-clue B is col 3
-clue C is corner
-clue D is col 2
-clue D is beside s
-solution A=1:4:1 B=1:5:3 C=1:1:5 D=1:2:2 V=1:3:4
+person D Dana f
+silent V Viola f
+clue A is beside h
+clue A is col 2
+clue B is in C
+clue C is beside d
+clue C is row 5
+clue D is col 4
+extra B is col 3
+solution A=1:1:2 B=1:2:3 C=1:5:5 D=1:3:4 V=1:4:1
 ''',
   '''
 case book-detective-02-18
@@ -1889,41 +1891,41 @@ solution A=1:5:1 B=1:3:5 C=1:2:4 D=1:1:3 V=1:4:2
 ''',
   '''
 case easy-052
-title The Special Wallet in the Shop
+title The Special Wallet in the Square
 setting city
-area A Shop
-area B Square
-area C Cafe
-area D Street
-kind s block shelf
-kind n sit bench
+area A Street
+area B Cafe
+area C Shop
+area D Square
+kind a sit car
 kind t block table
 kind c sit chair
-kind m block lamp
+kind s block shelf
 kind i block bin
 grid City 5 5
-D.. D.. D.. Dm. Ct.
-D.. D.. Di. C.. Cc.
-D.. D.. Dm. C.. C..
-Bn. D.. D.. A.. As.
-B.. B.. B.. B.. A..
-open City 4 4 W window
-open City 4 5 E window
+Di. D.. D.. C.. C..
+D.. D.. D.. Cs. C..
+Aa1 Aa1 A.. A.. A..
+B.. Bc. Bt. B.. B..
+Bc. Bt. B.. B.. B..
+open City 2 5 S door
+open City 4 5 N door
+open City 4 2 N window
+open City 4 3 N window
+open City 5 1 S window
 open City 1 5 E window
-open City 2 4 W window
-person A Adam m
-person B Ben m
-person C Carl m
+open City 2 5 E window
+person A Anna f
+person B Bea f
+person C Cora f
 person D Dana f
 silent V Vanda f
-clue A is on n
-clue B is beside m
+clue A is on a
+clue B is beside s
 clue C is in C
-clue D is col 5
+clue C is row 2
 clue D is beside c
-extra B is col 3
-extra C is col 4
-solution A=1:4:1 B=1:1:3 C=1:2:4 D=1:3:5 V=1:5:2
+solution A=1:3:2 B=1:1:4 C=1:2:5 D=1:4:1 V=1:5:3
 ''',
   '''
 case easy-053
@@ -2346,37 +2348,37 @@ solution A=1:1:5 B=1:2:1 C=1:4:3 D=1:5:4 V=1:3:2
 case easy-064
 title The Wonderful Crown in the Street
 setting city
-area A Park
-area B Street
-area C Bank
-area D Square
-kind e block tree
+area A Street
+area B Square
+area C Park
+area D Cafe
 kind m block lamp
-kind y block bank teller counter
-kind r block floor lamp
-kind l sit long bench
+kind h block hedge
+kind e block tree
+kind i block bin
+kind k block counter
 grid City 5 5
-B.. B.. Bm. Bm. C..
-A.. A.. B.. C.. C..
-Ae. A.. Dl2 C.. Cy1
-D.. D.. Dl2 Cr. Cy1
-D.. D.. Dl2 D.. C..
+B.. B.. Bh1 D.. Dk2
+B.. B.. Bh1 D.. Dk2
+Am. A.. A.. A.. Am.
+C.. Ci. C.. C.. C..
+C.. Ce. Ce. C.. C..
+open City 2 4 S door
+open City 1 4 W window
 open City 1 5 N window
-open City 2 5 E window
-open City 4 4 S window
-person A Adam m
+person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
-silent V Vicky f
-clue A is beside m
-clue B is col 5
-clue C is in D
-clue D is on l
-clue D is row 5
-extra B is beside y
-extra C is row 4
-solution A=1:1:2 B=1:2:5 C=1:4:1 D=1:5:3 V=1:3:4
+silent V Victor m
+clue A is beside i
+clue B is in B
+clue C is row 2
+clue C is beside h
+clue D is in A
+extra B is row 1
+extra D is beside m
+solution A=1:4:3 B=1:1:1 C=1:2:2 D=1:3:4 V=1:5:5
 ''',
   '''
 case easy-065
@@ -2795,42 +2797,37 @@ solution A=1:3:1 B=1:5:2 C=1:6:3 D=1:1:6 E=1:4:4 V=1:2:5
 ''',
   '''
 case easy-076
-title The Lucky Painting in the Cafe
+title The Lucky Painting in the Bank
 setting city
-area A Shop
-area B Cafe
-area C Street
-area D Bank
-kind s block shelf
-kind t block table
-kind c sit chair
-kind a sit car
-kind i block bin
+area A Street
+area B Park
+area C Bank
+area D Square
+kind m block lamp
+kind h block hedge
 kind y block bank teller counter
-kind z block safe
-kind r block floor lamp
+kind e block tree
 grid City 5 5
-Dy2 C.. C.. Ci. C..
-Dy2 Dz. Ca1 C.. C..
-D.. D.. Ca1 C.. Bt.
-D.. D.. Dr. D.. Bc.
-As. A.. D.. D.. D..
-open City 5 2 S window
-open City 3 5 N window
-open City 2 2 N window
-open City 4 3 N window
-open City 4 4 N window
-person A Adam m
+B.. Bh1 B.. C.. Cy2
+B.. Bh1 B.. C.. Cy2
+Am. A.. A.. A.. A..
+D.. D.. D.. D.. De.
+D.. D.. D.. D.. De.
+open City 2 4 S door
+open City 1 5 E window
+open City 2 5 S window
+person A Anna f
 person B Ben m
 person C Cora f
-person D Dana f
-silent V Victor m
-clue A is in B
-clue B is beside y
-clue C is in C
-clue D is on a
-extra C is row 1
-solution A=1:4:5 B=1:3:1 C=1:1:2 D=1:2:3 V=1:5:4
+person D Dan m
+silent V Val m
+clue A is corner
+clue B is beside e
+clue B is row 5
+clue C is col 5
+clue D is beside h
+extra D is col 3
+solution A=1:1:1 B=1:5:4 C=1:3:5 D=1:2:3 V=1:4:2
 ''',
   '''
 case easy-077
@@ -3718,34 +3715,40 @@ solution A=1:3:3 B=1:1:5 C=1:2:4 D=1:4:1 V=1:5:2
 case easy-100
 title The Enchanted Piggy Bank in the Street
 setting city
-area A Park
+area A Street
 area B Square
-area C Bank
-area D Street
+area C Shop
+area D Bank
+kind a sit car
 kind e block tree
+kind d block clothes rack
 kind y block bank teller counter
-kind c sit chair
-kind m block lamp
 grid City 5 5
-Dm. D.. B.. Be. B..
-D.. D.. B.. B.. B..
-D.. D.. C.. C.. Cc.
-A.. C.. C.. Cy1 Cy1
-Ae. C.. C.. C.. C..
-open City 3 5 N window
-open City 4 2 N window
-open City 5 4 S window
-person A Anna f
+B.. Be. B.. Dy3 Dy3
+B.. B.. B.. D.. D..
+A.. A.. Aa1 Aa1 A..
+Cd2 Cd2 C.. C.. C..
+C.. C.. C.. C.. C..
+open City 2 5 S door
+open City 4 5 N door
+open City 4 1 N window
+open City 4 1 W window
+open City 5 1 S window
+open City 1 5 N window
+open City 1 5 E window
+person A Adam m
 person B Bea f
 person C Carl m
-person D Dan m
-silent V Vera f
-clue A is on c
-clue B is row 1
-clue B is in B
-clue C is beside e
-clue D is in A
-solution A=1:3:5 B=1:1:3 C=1:2:4 D=1:4:1 V=1:5:2
+person D Dana f
+silent V Victor m
+clue A is beside a
+clue B is beside d
+clue B is row 5
+clue C is in B
+clue D is beside e
+clue D is col 1
+extra C is row 2
+solution A=1:3:5 B=1:5:2 C=1:2:3 D=1:1:1 V=1:4:4
 ''',
   '''
 case book-detective-05-42
@@ -4239,44 +4242,48 @@ solution A=1:3:1 B=1:2:4 C=1:6:2 D=1:4:6 E=1:1:5 V=1:5:3
 case easy-112
 title The Vanishing Wallet in the Park
 setting city
-area A Square
-area B Street
-area C Shop
-area D Park
-area E Cafe
-kind l sit long bench
+area A Street
+area B Shop
+area C Park
+area D Cafe
+area E Bank
 kind a sit car
-kind d block clothes rack
-kind h block hedge
-kind x block corner cafe counter
+kind s block shelf
+kind w block flower bed
+kind o block long table
+kind c sit chair
+kind y block bank teller counter
 grid City 6 6
-C.. Cd3 Cd3 C.. C.. E..
-C.. C.. E.. Ex5 Ex5 E..
-C.. B.. Ba2 Ex5 E.. E..
-Dh4 B.. Ba2 A.. A.. A..
-Dh4 D.. B.. A.. A.. A..
-D.. D.. D.. Al1 Al1 Al1
-open City 1 1 N window
-open City 1 2 N window
-open City 1 3 N window
-open City 1 6 N window
-open City 2 3 S window
-open City 3 6 S window
-person A Anna f
-person B Ben m
+C.. C.. Cw2 D.. Do3 Do3
+C.. Cw2 Cw2 D.. D.. Dc.
+C.. C.. C.. D.. D.. D..
+A.. A.. Aa1 Aa1 A.. A..
+E.. E.. Ey4 Bs. Bs. B..
+E.. E.. Ey4 B.. B.. B..
+open City 3 6 S door
+open City 5 2 N door
+open City 5 6 N door
+open City 5 4 N window
+open City 6 6 S window
+open City 1 5 N window
+open City 1 6 E window
+open City 2 4 W window
+open City 5 1 W window
+open City 5 3 N window
+person A Adam m
+person B Bea f
 person C Carl m
-person D Dan m
-person E Eva f
-silent V Vicky f
-clue A is beside x
-clue B is on a
-clue C is on l
-clue C is col 4
-clue D is in C
-clue E is beside d
-clue E is col 2
-extra D is row 1
-solution A=1:3:5 B=1:4:3 C=1:6:4 D=1:1:1 E=1:2:2 V=1:5:6
+person D Dana f
+person E Eli m
+silent V Val m
+clue A is in D
+clue B is on c
+clue C is beside o
+clue D is on a
+clue E is beside y
+clue E is row 5
+extra A is row 3
+solution A=1:3:5 B=1:2:6 C=1:1:4 D=1:4:3 E=1:5:2 V=1:6:1
 ''',
   '''
 case book-detective-05-45
@@ -4772,47 +4779,46 @@ solution A=1:6:1 B=1:1:6 C=1:3:4 D=1:4:5 E=1:2:3 V=1:5:2
 case easy-124
 title The Midnight Crown in the Square
 setting city
-area A Square
-area B Cafe
-area C Bank
-area D Street
-area E Shop
-kind n sit bench
+area A Street
+area B Park
+area C Cafe
+area D Square
+area E Bank
 kind m block lamp
-kind x block corner cafe counter
-kind y block bank teller counter
+kind h block hedge
+kind o block long table
 kind c sit chair
-kind s block shelf
+kind i block bin
+kind y block bank teller counter
 grid City 6 6
-C.. C.. C.. C.. C.. D..
-Cy2 C.. Cc. Es. E.. Dm.
-Cy2 C.. B.. B.. A.. Am.
-Bx1 Bx1 B.. B.. A.. An.
-B.. Bx1 B.. A.. An. A..
-B.. B.. B.. A.. A.. A..
-open City 4 1 W window
-open City 4 4 E window
-open City 4 4 S window
-open City 1 1 W window
+D.. Di. Di. E.. E.. Ey3
+D.. D.. D.. E.. E.. Ey3
+A.. A.. A.. Am. A.. Am.
+B.. B.. B.. C.. C.. Co2
+B.. Bh1 B.. C.. C.. Co2
+B.. Bh1 B.. C.. C.. Cc.
+open City 2 5 S door
+open City 4 5 N door
+open City 4 4 W window
+open City 4 6 N window
+open City 6 6 S window
 open City 1 4 N window
+open City 1 4 W window
 open City 1 5 N window
-open City 2 5 S window
 person A Adam m
 person B Bea f
-person C Carl m
+person C Cora f
 person D Dana f
-person E Eli m
-silent V Vince m
-clue A is in A
-clue B is beside c
-clue C is col 1
-clue D is in C
-clue D is col 4
-clue E is on n
-clue E is row 5
-extra A is beside m
-extra C is in B
-solution A=1:4:6 B=1:2:2 C=1:6:1 D=1:1:4 E=1:5:5 V=1:3:3
+person E Eva f
+silent V Viola f
+clue A is beside h
+clue B is beside m
+clue C is col 2
+clue D is on c
+clue E is row 2
+clue E is beside y
+extra A is col 1
+solution A=1:5:1 B=1:3:3 C=1:4:2 D=1:6:6 E=1:2:5 V=1:1:4
 ''',
   '''
 case easy-125
@@ -5291,43 +5297,48 @@ case easy-136
 title The Moonlit Painting in the Street
 setting city
 area A Street
-area B Park
-area C Square
+area B Shop
+area C Cafe
 area D Bank
-area E Shop
+area E Park
 kind m block lamp
-kind h block hedge
+kind d block clothes rack
+kind o block long table
+kind c sit chair
 kind y block bank teller counter
-kind z block safe
-kind s block shelf
+kind e block tree
 grid City 6 6
-Ch2 Ch2 C.. C.. C.. C..
-Dy3 D.. C.. Cm. C.. Am.
-Dy3 Dz. Bh1 Bh1 E.. A..
-D.. B.. B.. B.. E.. E..
-D.. D.. D.. B.. Es. E..
-D.. Dz. D.. B.. Es. E..
-open City 2 1 W window
-open City 4 1 E window
-open City 5 1 W window
-open City 4 5 W window
-open City 4 6 N window
-open City 6 6 S window
+B.. B.. Bd1 D.. D.. Dy3
+B.. B.. Bd1 D.. D.. Dy3
+A.. A.. Am. Am. A.. A..
+E.. E.. E.. Cc. Co2 C..
+E.. E.. E.. C.. Co2 C..
+Ee. Ee. E.. C.. C.. C..
+open City 2 2 S door
+open City 2 5 S door
+open City 4 6 N door
+open City 1 2 N window
+open City 2 1 S window
+open City 4 4 N window
+open City 4 5 N window
+open City 6 5 S window
+open City 1 6 N window
+open City 1 6 E window
 person A Adam m
-person B Bea f
-person C Carl m
-person D Dan m
+person B Ben m
+person C Cora f
+person D Dana f
 person E Eli m
-silent V Victor m
-clue A is in B
-clue A is row 6
-clue B is beside h
-clue C is row 2
-clue D is col 6
-clue D is in C
-clue E is row 3
-extra B is row 4
-solution A=1:6:4 B=1:4:3 C=1:2:2 D=1:1:6 E=1:3:5 V=1:5:1
+silent V Vlad m
+clue A is on c
+clue B is in D
+clue C is row 5
+clue C is beside e
+clue D is in A
+clue E is row 1
+clue E is beside d
+extra B is row 2
+solution A=1:4:4 B=1:2:5 C=1:5:1 D=1:3:6 E=1:1:2 V=1:6:3
 ''',
   '''
 case easy-137
@@ -5822,47 +5833,49 @@ solution A=1:2:3 B=1:3:1 C=1:4:4 D=1:6:2 E=1:1:5 V=1:5:6
 case easy-148
 title The Starlit Diamond Ring in the Cafe
 setting city
-area A Bank
-area B Street
+area A Street
+area B Shop
 area C Cafe
-area D Park
-area E Square
-kind y block bank teller counter
-kind m block lamp
-kind t block table
+area D Bank
+area E Park
+kind a sit car
+kind d block clothes rack
+kind k block counter
 kind c sit chair
+kind y block bank teller counter
 kind w block flower bed
-kind h block hedge
-kind e block tree
 grid City 6 6
-B.. B.. A.. A.. A.. A..
-B.. Bm. A.. Ay1 D.. Dm.
-E.. Ee. A.. Ay1 D.. D..
-E.. E.. E.. A.. D.. D..
-E.. Eh3 Eh3 D.. Dw2 D..
-C.. Cc. Ct. Dw2 Dw2 D..
-open City 1 3 N window
-open City 1 3 W window
-open City 1 6 E window
-open City 6 1 W window
-open City 6 3 E window
+D.. D.. D.. B.. B.. B..
+Dy4 Dy4 D.. B.. Bd2 Bd2
+A.. A.. A.. A.. Aa1 Aa1
+E.. E.. E.. C.. C.. Cc.
+E.. E.. Ew5 Ck3 Ck3 C..
+E.. Ew5 Ew5 C.. C.. C..
+open City 2 3 S door
+open City 2 4 S door
+open City 4 4 N door
+open City 1 5 N window
+open City 1 6 N window
+open City 4 5 N window
+open City 4 6 E window
+open City 6 6 E window
+open City 1 1 W window
+open City 2 1 S window
 person A Anna f
 person B Bea f
 person C Cora f
 person D Dan m
 person E Eli m
-silent V Val m
-clue A is in E
-clue B is corner
-clue C is beside m
-clue D is in C
-clue D is col 1
-clue E is row 3
-extra A is beside h
-extra A is row 4
-extra B is row 1
-extra C is in D
-solution A=1:4:2 B=1:1:6 C=1:2:5 D=1:6:1 E=1:3:3 V=1:5:4
+silent V Vince m
+clue A is in D
+clue B is col 2
+clue C is beside a
+clue D is beside c
+clue E is col 6
+clue E is in B
+extra A is beside y
+extra B is in E
+solution A=1:2:3 B=1:5:2 C=1:3:4 D=1:4:5 E=1:1:6 V=1:6:1
 ''',
   '''
 case easy-149
@@ -6860,43 +6873,46 @@ case easy-172
 title The Borrowed Wallet in the Street
 setting city
 area A Street
-area B Cafe
-area C Park
-area D Square
-area E Shop
+area B Square
+area C Shop
+area D Cafe
+area E Park
 kind m block lamp
-kind o block long table
-kind c sit chair
-kind e block tree
-kind u sit bus
+kind w block flower bed
 kind d block clothes rack
+kind r block floor lamp
+kind t block table
+kind c sit chair
+kind h block hedge
 grid City 6 6
-B.. B.. Bc. Bo1 Bo1 B..
-B.. Du2 Du2 Du2 D.. D..
-A.. D.. D.. D.. D.. D..
-Am. De. De. D.. D.. D..
-A.. A.. E.. E.. D.. D..
-C.. Ce. E.. Ed3 Ed3 D..
-open City 1 1 W window
-open City 1 3 N window
-open City 1 4 S window
-open City 5 3 N window
-open City 6 3 W window
-open City 6 5 N window
+B.. B.. B.. C.. C.. Cr.
+Bw1 B.. B.. C.. C.. C..
+Bw1 Bw1 B.. Cd2 Cd2 C..
+A.. A.. A.. Am. A.. A..
+E.. E.. Eh3 D.. D.. Dt.
+E.. E.. Eh3 D.. D.. Dc.
+open City 3 6 S door
+open City 5 5 N door
+open City 1 4 N window
+open City 1 4 W window
+open City 3 5 S window
+open City 5 4 W window
+open City 6 4 S window
+open City 6 4 W window
 person A Anna f
 person B Ben m
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eva f
-silent V Vicky f
-clue A is col 4
-clue A is in E
-clue B is row 4
-clue C is beside d
-clue D is in A
-clue E is beside o
-extra D is col 1
-solution A=1:5:4 B=1:4:5 C=1:6:3 D=1:3:1 E=1:1:6 V=1:2:2
+silent V Vanda f
+clue A is beside c
+clue B is beside h
+clue C is col 4
+clue D is beside m
+clue E is corner
+extra C is in C
+extra E is col 1
+solution A=1:6:5 B=1:5:2 C=1:2:4 D=1:4:3 E=1:1:1 V=1:3:6
 ''',
   '''
 case book-detective-09-83
@@ -7381,49 +7397,48 @@ solution A=1:5:4 B=1:1:1 C=1:4:3 D=1:6:2 E=1:2:6 V=1:3:5
 ''',
   '''
 case easy-184
-title The Shiny Crown in the Cafe
+title The Shiny Crown in the Bank
 setting city
-area A Cafe
-area B Park
-area C Shop
-area D Square
-area E Street
-kind o block long table
-kind c sit chair
-kind h block hedge
-kind s block shelf
-kind l sit long bench
-kind m block lamp
+area A Street
+area B Bank
+area C Square
+area D Park
+area E Shop
 kind a sit car
-kind i block bin
+kind y block bank teller counter
+kind r block floor lamp
+kind e block tree
+kind s block shelf
 grid City 6 6
-Cs. C.. E.. E.. E.. E..
-C.. D.. D.. E.. Ei. E..
-C.. Dl3 D.. Ea4 Ea4 E..
-D.. Dl3 D.. D.. A.. Ao1
-Dm. Dl3 Bh2 B.. A.. Ao1
-D.. B.. Bh2 B.. A.. Ac.
-open City 4 6 N window
+C.. C.. C.. Br. B.. B..
+C.. C.. C.. B.. B.. By2
+Ce. Ce. C.. B.. B.. By2
+A.. A.. A.. A.. Aa1 Aa1
+De. D.. D.. E.. E.. Es.
+De. D.. D.. E.. E.. E..
+open City 3 4 S door
+open City 5 4 N door
+open City 1 5 N window
+open City 2 4 W window
+open City 3 5 S window
+open City 5 5 N window
 open City 5 6 E window
-open City 6 6 S window
-open City 1 1 N window
-open City 1 1 W window
-open City 3 1 W window
-person A Adam m
+open City 6 5 S window
+person A Anna f
 person B Bea f
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eva f
-silent V Vicky f
-clue A is on c
-clue B is row 3
-clue B is in C
-clue C is beside i
-clue D is beside m
-clue E is beside o
-extra C is row 2
-extra E is col 5
-solution A=1:6:6 B=1:3:1 C=1:2:4 D=1:5:2 E=1:4:5 V=1:1:3
+silent V Vera f
+clue A is col 6
+clue B is beside a
+clue C is beside r
+clue D is col 1
+clue E is col 2
+extra A is corner
+extra D is in C
+extra E is in D
+solution A=1:6:6 B=1:4:4 C=1:1:5 D=1:2:1 E=1:5:2 V=1:3:3
 ''',
   '''
 case easy-185
@@ -7899,46 +7914,46 @@ solution A=1:3:4 B=1:5:1 C=1:2:2 D=1:1:6 E=1:6:3 V=1:4:5
 case easy-196
 title The Splendid Painting in the Park
 setting city
-area A Shop
-area B Cafe
-area C Park
-area D Square
+area A Street
+area B Park
+area C Square
+area D Shop
 area E Bank
-kind s block shelf
-kind t block table
-kind c sit chair
+kind a sit car
+kind w block flower bed
 kind e block tree
-kind n sit bench
+kind s block shelf
 kind y block bank teller counter
-kind z block safe
 grid City 6 6
-B.. B.. B.. B.. Dn. D..
-B.. B.. B.. B.. D.. D..
-B.. Bt. Bc. E.. E.. Dn.
-E.. E.. Ez. E.. D.. D..
-E.. Ey1 Ce. C.. C.. C..
-E.. Ey1 E.. A.. As. A..
-open City 6 4 S window
-open City 6 5 S window
-open City 1 1 W window
-open City 1 2 N window
-open City 3 1 W window
+Bw2 Bw2 B.. Ds. D.. D..
+Bw2 B.. B.. D.. D.. D..
+B.. B.. B.. D.. D.. Ds.
+A.. A.. A.. A.. Aa1 Aa1
+Ce. Ce. C.. E.. E.. Ey3
+C.. C.. C.. E.. E.. Ey3
+open City 3 4 S door
+open City 5 4 N door
+open City 1 5 N window
+open City 1 6 E window
 open City 3 5 S window
-open City 4 4 E window
-open City 6 1 S window
+open City 5 6 N window
+open City 6 4 S window
+open City 6 6 S window
 person A Anna f
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dana f
-person E Eva f
+person E Eli m
 silent V Vera f
 clue A is in C
-clue B is on c
-clue C is in A
-clue D is beside n
-clue D is row 1
-clue E is beside z
-solution A=1:5:5 B=1:3:3 C=1:6:4 D=1:1:6 E=1:4:2 V=1:2:1
+clue A is row 5
+clue B is corner
+clue C is beside e
+clue D is on a
+clue E is col 2
+clue E is beside w
+extra C is row 6
+solution A=1:5:3 B=1:1:6 C=1:6:1 D=1:4:5 E=1:2:2 V=1:3:4
 ''',
   '''
 case easy-197

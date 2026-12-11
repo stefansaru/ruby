@@ -1039,6 +1039,20 @@ const List<SettingDef> settings = <SettingDef>[
       'Pavement',
       'Clocktower',
     ],
+    // A town along its street (GEN-090 as amended on 2026-12-11; the audit of
+    // 2026-12-10, section 5): the Square and the Park blocks beside it.
+    layout: House(
+      spine: 'Street',
+      band: false,
+      spineWidth: 2,
+      weights: <String, int>{
+        'Square': 3,
+        'Park': 3,
+        'Shop': 2,
+        'Cafe': 2,
+        'Bank': 2,
+      },
+    ),
   ),
   SettingDef(
     'farm',

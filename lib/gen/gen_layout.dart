@@ -163,14 +163,16 @@ List<AreaSpec>? layoutHouse({
     );
     if (out >= 0) chosen[out] = pool[spineIndex];
   }
+  // A town ([House.band] false) has no band: its areas outdoors stand
+  // beside the street like the buildings.
   final outdoor = <AreaSpec>[
     for (final s in chosen)
-      if (!s.indoor) s,
+      if (!s.indoor && plan.band) s,
   ];
   final spine = chosen.where((AreaSpec s) => s.name == plan.spine).toList();
   final rooms = <AreaSpec>[
     for (final s in chosen)
-      if (s.indoor && s.name != plan.spine) s,
+      if (s.name != plan.spine && (s.indoor || !plan.band)) s,
   ];
   // The order the areas take their indices: outdoors, spine, rooms.
   final order = <AreaSpec>[...outdoor, ...spine, ...rooms];
@@ -279,7 +281,19 @@ List<AreaSpec>? layoutHouse({
   // A strip of rooms side by side along the box: `from` to `to` across,
   // the whole length along, cut by weight. False when a room would be
   // thinner than a square.
+  // In a town the areas outdoors of a row stand at its ends, where they
+  // reach the grid's edge (GEN-054); a third one in the middle cannot, and
+  // the scene is drawn again.
+  List<AreaSpec> ends(List<AreaSpec> who) {
+    if (plan.band) return who;
+    final out = who.where((AreaSpec s) => !s.indoor).toList();
+    final inn = who.where((AreaSpec s) => s.indoor).toList();
+    if (out.isEmpty) return who;
+    return <AreaSpec>[out.first, ...inn, ...out.skip(1)];
+  }
+
   bool strip(List<AreaSpec> who, int from, int to) {
+    who = ends(who);
     if (who.isEmpty) return true;
     final shares = apportion(<int>[for (final s in who) weightOf(s)], along);
     if (shares == null) return false;
@@ -365,19 +379,22 @@ List<AreaSpec>? layoutHouse({
   }
   // The spine's line: an interior line leaving two squares each side
   // where the box allows, one otherwise.
+  // A street is two squares wide on a grid deep enough ([House.spineWidth]).
+  final spineWide = across >= 7 ? plan.spineWidth : 1;
+  final margin = across >= 5 ? 2 : 1;
   final lines = <int>[
-    if (across >= 5)
-      for (var a = 2; a <= across - 3; a++) a
-    else
-      for (var a = 1; a <= across - 2; a++) a,
+    for (var a = margin; a <= across - spineWide - margin; a++) a,
   ];
+  if (lines.isEmpty) return null;
   final line = lines[rnd.nextInt(lines.length)];
-  for (var l = 0; l < along; l++) {
-    put(line, l, spine.single);
+  for (var w = 0; w < spineWide; w++) {
+    for (var l = 0; l < along; l++) {
+      put(line + w, l, spine.single);
+    }
   }
   // The rooms on the two sides: the deeper side takes the first and the
   // larger share; which side is "first" is drawn.
-  final sides = <(int, int)>[(0, line - 1), (line + 1, across - 1)];
+  final sides = <(int, int)>[(0, line - 1), (line + spineWide, across - 1)];
   final deeper = (sides[1].$2 - sides[1].$1) > (sides[0].$2 - sides[0].$1)
       ? 1
       : 0;
@@ -790,6 +807,7 @@ List<Opening>? planDoors(
   Random rnd, {
   bool Function(int area)? exitFrom,
   bool Function(int area)? exitTo,
+  bool chain = true,
 }) {
   final areas = <int>{
     for (final x in c.cells)
@@ -836,7 +854,13 @@ List<Opening>? planDoors(
     // The next room: one that shares a bare wall with the spine first,
     // else with any room joined already.
     var found = false;
-    for (final from in <int>[root, ...joined.where((int a) => a != root)]) {
+    // In a town ([chain] false) every building opens onto the street and
+    // onto nothing else: one that shares no bare wall with it is not joined
+    // through a neighbour, and the scene is drawn again.
+    for (final from in <int>[
+      root,
+      if (chain) ...joined.where((int a) => a != root),
+    ]) {
       for (final a in waiting) {
         final d = door(a, from);
         if (d == null) continue;

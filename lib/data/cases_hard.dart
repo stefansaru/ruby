@@ -179,61 +179,57 @@ solution A=1:4:1 B=1:3:3 C=1:5:5 D=1:7:6 E=1:6:7 F=1:1:2 V=1:2:4
 case hard-004
 title The Glittering Crown in the Square
 setting city
-area A Shop
-area B Bank
-area C Street
-area D Square
+area A Street
+area B Square
+area C Shop
+area D Park
 area E Cafe
-area F Park
-kind s block shelf
-kind b block bookcase
+area F Bank
+kind u sit bus
+kind m block lamp
+kind l sit long bench
+kind d block clothes rack
+kind w block flower bed
+kind k block counter
 kind y block bank teller counter
-kind a sit car
-kind h block hedge
-kind e block tree
-kind t block table
-kind c sit chair
 grid City 7 7
-Et. E.. Et. Ec. D.. B.. B..
-Ec. E.. D.. E.. D.. D.. B..
-E.. E.. D.. D.. D.. D.. By2
-C.. C.. D.. D.. De. D.. By2
-Ca3 C.. C.. Dh4 Dh4 F.. F..
-Ca3 C.. A.. A.. A.. Ab1 Fe.
-As. As. A.. A.. A.. Ab1 A..
-open City 6 6 N window
-open City 7 1 N window
-open City 7 1 S window
-open City 1 6 S window
-open City 1 6 W window
-open City 4 7 W window
-open City 1 3 S window
-open City 2 4 E window
-open City 2 4 W window
-person A Adam m hat
-person B Bea f glasses
-person C Carl m hat,scarf
-person D Dana f scarf
+D.. D.. Dw4 Dw4 E.. E.. E..
+D.. D.. D.. Dw4 Ek5 Ek5 E..
+A.. A.. A.. Au1 Au1 Au1 A..
+A.. A.. A.. A.. A.. Am. A..
+B.. B.. Bl2 F.. F.. C.. C..
+B.. B.. Bl2 F.. F.. C.. Cd3
+B.. B.. Bl2 Fy6 Fy6 C.. Cd3
+open City 2 7 S door
+open City 5 4 N door
+open City 5 7 N door
+open City 5 7 E window
+open City 7 6 S window
+open City 1 5 W window
+open City 1 7 E window
+open City 2 7 E window
+open City 6 4 W window
+open City 7 4 W window
+person A Anna f
+person B Bea f scarf
+person C Carl m
+person D Dan m
 person E Eli m hat
-person F Finn m glasses
-silent V Vera f
-clue A others hat 1
-clue B dir C 0 -1
-clue B only beside e
-clue C is not beside t
-clue D is line row a
-clue D is areacorner
-clue E is in A|F
-clue F is row 1
-clue F is on c
-extra A is in D|E
-extra A is line col t
-extra B is in A|D
-extra C is front window
-extra C is in D|F
-extra D is in A|C
-extra E is beside b
-solution A=1:4:3 B=1:3:5 C=1:2:6 D=1:6:2 E=1:7:7 F=1:1:4 V=1:5:1
+person F Faye f glasses
+silent V Val m
+clue A is not border
+clue B offset A -3 *
+clue B is in E
+clue C only beside y
+clue D is beside l
+clue E is in C
+clue E is line row d
+clue F others scarf 1
+extra A is in A
+extra A is line col l
+extra B is line col u
+extra F is beside k
+solution A=1:4:3 B=1:1:5 C=1:6:4 D=1:5:2 E=1:7:6 F=1:2:7 V=1:3:1
 ''',
   '''
 case book-detective-04-40
@@ -864,61 +860,58 @@ solution A=1:3:1 B=1:4:3 C=1:2:2 D=1:7:4 E=1:1:6 F=1:5:7 V=1:6:5
 case hard-016
 title The Missing Painting in the Park
 setting city
-area A Shop
-area B Bank
-area C Street
+area A Street
+area B Square
+area C Bank
 area D Cafe
 area E Park
-area F Square
-kind s block shelf
-kind y block bank teller counter
-kind c sit chair
-kind t block table
-kind a sit car
+area F Shop
+kind u sit bus
 kind h block hedge
-kind n sit bench
-kind m block lamp
+kind y block bank teller counter
+kind k block counter
+kind s block shelf
 grid City 7 7
-E.. E.. Fn. F.. C.. C.. A..
-E.. Eh3 Em. C.. Ca2 Ca2 As.
-En. Eh3 E.. E.. E.. A.. A..
-E.. E.. D.. E.. E.. E.. E..
-E.. Dc. Dt. Bc. B.. B.. B..
-B.. B.. B.. B.. B.. B.. B..
-B.. B.. Bt. Bc. By1 By1 B..
-open City 2 7 E window
-open City 2 7 W window
-open City 3 6 S window
-open City 5 6 N window
-open City 5 7 E window
-open City 7 4 S window
-open City 4 3 W window
-open City 5 2 W window
-person A Adam m
-person B Bea f hat,glasses
-person C Carl m hat
-person D Dana f scarf
-person E Eli m hat,glasses
-person F Finn m hat,glasses
-silent V Victor m
-clue A others glasses 1
-clue B alonewith D F
-clue C dir B 0 -1
-clue D is in A|B
-clue E is beside h
-clue F is line col c
-clue * group m border
-extra A is in A|E
-extra A is in E|F
-extra B is in B|F
-extra B is in B|E
-extra C is in C|D
-extra C is in C|E
-extra D is line col n
-extra E is row 3
-extra F is in B
-extra F is line col h
-solution A=1:4:7 B=1:5:6 C=1:1:5 D=1:6:3 E=1:3:1 F=1:7:2 V=1:2:4
+B.. B.. B.. C.. C.. F.. F..
+B.. B.. B.. C.. Cy3 Fs. F..
+B.. Bh2 Bh2 C.. Cy3 F.. F..
+A.. A.. A.. A.. A.. A.. A..
+A.. A.. A.. Au1 Au1 Au1 A..
+E.. E.. E.. Eh5 D.. D.. D..
+E.. E.. Eh5 Eh5 D.. Dk4 Dk4
+open City 3 4 S door
+open City 3 7 S door
+open City 6 7 N door
+open City 1 4 W window
+open City 2 4 W window
+open City 6 6 N window
+open City 6 7 E window
+open City 7 7 E window
+open City 1 6 N window
+open City 1 7 N window
+person A Adam m scarf
+person B Bea f glasses
+person C Carl m
+person D Dana f
+person E Eva f
+person F Finn m hat
+silent V Vicky f
+clue A is row 1
+clue B alonewith E
+clue C is front window
+clue D is in A
+clue E dir B 0 1
+clue E is line col u
+clue F is col 4
+clue * count 1 on u
+extra A is line col k
+extra B is in D
+extra C is in B|D
+extra C is in A|B
+extra D is col 2
+extra E is in D|E
+extra F is in A|F
+solution A=1:1:7 B=1:7:5 C=1:2:3 D=1:4:2 E=1:6:6 F=1:5:4 V=1:3:1
 ''',
   '''
 case hard-017
@@ -1541,62 +1534,60 @@ solution A=1:7:6 B=1:1:3 C=1:6:2 D=1:3:7 E=1:2:4 F=1:5:1 V=1:4:5
 ''',
   '''
 case hard-028
-title The Dazzling Diamond Ring in the Cafe
+title The Dazzling Diamond Ring in the Bank
 setting city
-area A Shop
-area B Square
-area C Cafe
-area D Street
-area E Bank
-area F Park
-kind d block clothes rack
-kind n sit bench
-kind t block table
-kind c sit chair
+area A Street
+area B Shop
+area C Square
+area D Park
+area E Cafe
+area F Bank
 kind u sit bus
-kind i block bin
-kind y block bank teller counter
+kind m block lamp
+kind d block clothes rack
 kind h block hedge
+kind k block counter
+kind y block bank teller counter
 grid City 7 7
-Ey3 Ey3 E.. E.. B.. B.. F..
-E.. E.. E.. B.. B.. Bn. Fh4
-A.. Ad1 A.. Bn. B.. B.. Fh4
-A.. Ad1 A.. D.. D.. D.. F..
-C.. C.. C.. Du2 Du2 Du2 F..
-Ct. Cc. Cc. D.. Di. D.. D..
-C.. C.. Ct. Di. D.. D.. D..
-open City 4 3 E window
-open City 5 1 W window
-open City 7 1 S window
-open City 7 3 E window
-open City 1 2 N window
-open City 1 4 N window
-open City 1 4 S window
-person A Adam m glasses
-person B Bea f glasses
-person C Carl m
-person D Dan m scarf
-person E Eva f hat,glasses
+C.. C.. C.. Bd2 Bd2 Fy6 Fy6
+C.. C.. C.. B.. B.. F.. F..
+Ch3 Ch3 C.. B.. B.. F.. F..
+A.. A.. A.. A.. A.. A.. A..
+A.. Au1 Au1 Au1 A.. A.. Am.
+D.. D.. Dh4 Dh4 E.. Ek5 E..
+D.. D.. Dh4 D.. E.. Ek5 E..
+open City 3 4 S door
+open City 3 7 S door
+open City 6 5 N door
+open City 1 4 W window
+open City 3 4 W window
+open City 6 7 N window
+open City 6 7 E window
+open City 7 7 S window
+open City 1 7 E window
+open City 3 7 E window
+person A Adam m scarf
+person B Ben m
+person C Cora f
+person D Dan m
+person E Eva f
 person F Faye f
-silent V Vicky f
-clue A dir C 0 -1
-clue B is not border
-clue C is line row t
-clue D is line row y
-clue E is line row c
-clue E others f 1
-clue F diag A
-clue F is col 6
-extra A is line row d
-extra A is line row n
-extra B is line col y
-extra B is in A|C
-extra C is in D|E
-extra C is border
-extra D is in C|E
-extra E is beside i
-extra F is beside u
-solution A=1:3:5 B=1:5:2 C=1:7:7 D=1:1:3 E=1:6:4 F=1:4:6 V=1:2:1
+silent V Vera f
+clue A is line row y
+clue B offset E * 3
+clue B is in D
+clue C notwith F
+clue D offset C * 2
+clue D is beside d
+clue E is not beside k
+clue F is in C|F
+clue F is line col k
+extra A is line col u
+extra B only beside h
+extra C is in A
+extra E is in B|D
+extra E is col 1
+solution A=1:1:2 B=1:7:4 C=1:5:3 D=1:2:5 E=1:6:1 F=1:3:6 V=1:4:7
 ''',
   '''
 case hard-029
@@ -2900,64 +2891,67 @@ solution A=1:2:6 B=1:4:7 C=1:3:8 D=1:7:5 E=1:8:4 F=1:1:3 G=1:6:2 V=1:5:1
 case hard-052
 title The Little Wallet in the Shop
 setting city
-area A Cafe
-area B Street
+area A Street
+area B Cafe
 area C Shop
-area D Square
+area D Park
 area E Bank
-area F Park
-kind t block table
-kind c sit chair
+area F Square
+kind u sit bus
 kind m block lamp
-kind l sit long bench
+kind x block corner cafe counter
 kind d block clothes rack
+kind w block flower bed
+kind y block bank teller counter
 kind h block hedge
 kind i block bin
-kind y block bank teller counter
-kind w block flower bed
 grid City 8 8
-F.. Di. D.. D.. Dh3 Ey4 E.. Cd2
-F.. D.. D.. D.. Dh3 Ey4 E.. Cd2
-F.. F.. D.. D.. E.. E.. E.. C..
-F.. F.. Fi. Fw5 E.. B.. C.. C..
-F.. F.. Fw5 Fw5 B.. B.. B.. Bl1
-At. A.. A.. At. Bm. B.. B.. Bl1
-Ac. A.. A.. Ac. A.. Bm. B.. Bl1
-A.. A.. A.. A.. A.. B.. B.. B..
-open City 6 4 N window
-open City 8 1 S window
-open City 8 5 S window
-open City 1 8 E window
-open City 3 8 E window
-open City 2 6 W window
-open City 3 5 W window
-open City 4 5 E window
-person A Adam m hat
-person B Bea f glasses,scarf
-person C Carl m glasses
-person D Dana f hat,scarf
-person E Eva f hat
-person F Faye f hat,glasses
-person G Gus m hat
-silent V Vanda f
-clue A dir B -1 1
-clue A others scarf 1
-clue B is not beside d
-clue C is line col c
-clue D is col 2
-clue D is border
-clue E diag B
-clue F dir B 0 -1
-clue F is line col y
-clue F others m 0
-clue G is in F
-clue G is row 1
-extra A is in B|D
-extra B is in B
-extra C is row 2
-extra E is line row w
-extra E is line col h
-solution A=1:5:8 B=1:6:7 C=1:2:4 D=1:8:2 E=1:4:5 F=1:3:6 G=1:1:1 V=1:7:3
+D.. D.. D.. B.. B.. B.. E.. E..
+D.. D.. D.. B.. B.. B.. E.. E..
+D.. Dw4 D.. Bx2 B.. B.. E.. Ey5
+Dw4 Dw4 D.. Bx2 Bx2 B.. E.. Ey5
+A.. A.. Au1 Au1 Au1 A.. A.. A..
+A.. A.. A.. A.. Am. A.. A.. A..
+F.. Fh6 Fh6 F.. F.. C.. C.. Cd3
+F.. F.. F.. Fi. F.. C.. C.. Cd3
+open City 4 6 S door
+open City 4 7 S door
+open City 7 6 N door
+open City 1 4 W window
+open City 1 5 N window
+open City 4 4 S window
+open City 7 7 N window
+open City 7 8 N window
+open City 8 7 S window
+open City 2 8 E window
+open City 4 8 E window
+person A Adam m hat,glasses
+person B Ben m hat
+person C Carl m scarf
+person D Dana f glasses,scarf
+person E Eli m hat
+person F Faye f hat
+person G Gina f scarf
+silent V Vera f
+clue A dir B 0 1
+clue B offset G -1 *
+clue B others m 0
+clue C is on u
+clue D only beside h
+clue D is line row i
+clue E is beside w
+clue E is line row x
+clue F others f 1
+clue G alone
+clue G is in E
+clue G is line row w
+extra A is line col d
+extra B is in B|C
+extra C is line col x
+extra E is line col u
+extra F is in E|F
+extra F is line col m
+solution A=1:6:8 B=1:2:6 C=1:5:4 D=1:8:2 E=1:4:3 F=1:7:5 G=1:3:7 V=1:1:1
 ''',
   '''
 case hard-053
@@ -3680,65 +3674,68 @@ solution A=1:2:8 B=1:8:5 C=1:1:1 D=1:7:3 E=1:3:2 F=1:5:4 G=1:6:7 V=1:4:6
 case hard-064
 title The Dusty Crown in the Bank
 setting city
-area A Bank
-area B Shop
-area C Cafe
-area D Street
-area E Park
-area F Square
-kind y block bank teller counter
-kind z block safe
-kind d block clothes rack
-kind t block table
-kind c sit chair
-kind o block long table
+area A Street
+area B Cafe
+area C Park
+area D Square
+area E Shop
+area F Bank
 kind u sit bus
 kind i block bin
-kind w block flower bed
-kind j sit corner bench
+kind k block counter
+kind h block hedge
+kind e block tree
+kind l sit long bench
+kind d block clothes rack
+kind y block bank teller counter
 grid City 8 8
-C.. Ct. C.. F.. F.. F.. F.. F..
-C.. Cc. C.. F.. Fj6 F.. F.. F..
-C.. Cc. Co3 Fj6 Fj6 F.. Fi. F..
-B.. Bd2 Co3 C.. D.. D.. D.. D..
-B.. Bd2 C.. C.. D.. D.. Di. D..
-B.. E.. E.. A.. D.. Du4 Du4 Du4
-E.. Ew5 Ew5 A.. A.. Ay1 Ay1 A..
-E.. Ew5 E.. E.. A.. A.. A.. Az.
-open City 7 4 S window
-open City 7 6 N window
-open City 8 5 W window
-open City 5 2 S window
-open City 6 1 E window
-open City 1 3 N window
-open City 3 1 W window
-open City 5 4 E window
-person A Adam m hat,scarf
-person B Ben m hat
-person C Carl m scarf
-person D Dana f
-person E Eva f scarf
-person F Finn m hat,scarf
-person G Gina f glasses
-silent V Val m
-clue A is front window
-clue A only on u
-clue B is row 3
-clue C is line col i
-clue D others m 1
-clue D is in D|E
-clue E offset A 2 *
-clue F offset C * -3
-clue F is line row w
-clue G is beside j
-extra B is in C|E
-extra C is beside i
-extra C is line col u
-extra D is in A|D
-extra E is in E
-extra E is border
-extra F is line col j
-solution A=1:6:6 B=1:3:2 C=1:2:7 D=1:4:8 E=1:8:1 F=1:7:4 G=1:1:5 V=1:5:3
+C.. Ch3 Ch3 F.. F.. F.. B.. B..
+C.. Ch3 C.. Fy6 F.. F.. Bk2 Bk2
+C.. C.. C.. Fy6 F.. F.. B.. B..
+A.. A.. Au1 Au1 Au1 A.. A.. Ai.
+A.. A.. A.. A.. A.. Ai. A.. A..
+D.. D.. D.. D.. D.. E.. E.. E..
+D.. D.. D.. D.. De. E.. E.. E..
+Dl4 Dl4 Dl4 D.. D.. E.. Ed5 Ed5
+open City 3 6 S door
+open City 3 7 S door
+open City 6 8 N door
+open City 1 8 E window
+open City 3 8 S window
+open City 6 7 N window
+open City 7 6 W window
+open City 7 8 E window
+open City 1 4 N window
+open City 1 4 W window
+open City 2 4 W window
+person A Adam m hat,glasses
+person B Ben m hat,glasses
+person C Cora f hat
+person D Dan m hat,glasses
+person E Eli m scarf
+person F Faye f
+person G Gina f hat,scarf
+silent V Vicky f
+clue A notwith B
+clue B offset A * -1
+clue B only on u
+clue C is line row k
+clue D offset C * 1
+clue D is beside d
+clue E is line col h
+clue F others glasses 1
+clue G alonewith D
+clue G is front window
+clue * group scarf not border
+extra A is line col y
+extra A is not border
+extra C is in B|F
+extra D is line col i
+extra E is beside h
+extra F is line col d
+extra F is beside i
+extra G is in E
+solution A=1:7:4 B=1:4:3 C=1:2:5 D=1:8:6 E=1:3:2 F=1:5:8 G=1:6:7 V=1:1:1
 ''',
   '''
 case hard-065
@@ -4438,62 +4435,69 @@ solution A=1:2:3 B=1:7:2 C=1:5:7 D=1:3:4 E=1:6:6 F=1:4:5 G=1:1:8 V=1:8:1
 case hard-076
 title The Little Painting in the Shop
 setting city
-area A Cafe
-area B Bank
-area C Shop
-area D Street
-area E Park
-area F Square
+area A Street
+area B Shop
+area C Cafe
+area D Square
+area E Bank
+area F Park
+kind m block lamp
+kind u sit bus
+kind d block clothes rack
 kind t block table
 kind c sit chair
-kind j sit corner bench
+kind l sit long bench
 kind y block bank teller counter
-kind s block shelf
-kind a sit car
-kind i block bin
-kind w block flower bed
 kind e block tree
-kind m block lamp
+kind p sit picnic blanket
 grid City 8 8
-E.. E.. E.. E.. E.. A.. A.. A..
-Ee. E.. E.. E.. Ew4 A.. A.. A..
-E.. E.. Ee. Ew4 Ew4 A.. A.. A..
-F.. E.. E.. E.. E.. Aj1 At. Ac.
-F.. E.. E.. E.. Aj1 Aj1 A.. C..
-F.. E.. E.. D.. Da3 B.. A.. C..
-F.. Fm. D.. D.. Da3 B.. By2 Cs.
-D.. Di. D.. D.. D.. D.. By2 B..
+D.. Dl3 D.. E.. Ec. E.. B.. B..
+D.. Dl3 D.. E.. E.. E.. B.. Bd2
+D.. Dl3 D.. Ey4 Ey4 E.. B.. Bd2
+D.. D.. D.. E.. Ec. E.. B.. B..
+A.. A.. Am. A.. Au1 Au1 Au1 A..
+A.. A.. A.. A.. A.. A.. A.. Am.
+F.. F.. F.. F.. F.. C.. C.. C..
+F.. Fe. F.. Fp5 Fp5 C.. Ct. Cc.
+open City 4 4 S door
+open City 4 8 S door
+open City 7 6 N door
 open City 1 7 N window
-open City 1 8 N window
-open City 5 5 W window
-open City 7 6 S window
-open City 8 7 W window
-open City 6 8 E window
-person A Adam m hat,glasses,scarf
-person B Bea f
-person C Carl m hat
-person D Dan m
-person E Eli m hat,glasses
-person F Faye f
-person G Gina f
-silent V Vera f
-clue A is line row t
-clue B is line row w
-clue B is border
-clue C dir F 1 0
-clue C is line col e
-clue D is line col c
-clue E is row 7
-clue E only beside a
-clue F alonewith B C
-clue F is line row e
-clue G is col 7
-extra A is beside t
-extra B is row 3
-extra C is in E|F
-extra D is corner
-extra F is in C|E
-solution A=1:4:6 B=1:3:1 C=1:5:3 D=1:8:8 E=1:7:4 F=1:2:2 G=1:1:7 V=1:6:5
+open City 1 8 E window
+open City 7 8 N window
+open City 8 6 S window
+open City 8 8 E window
+open City 1 4 N window
+open City 1 6 N window
+open City 4 6 S window
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dana f glasses
+person E Eva f
+person F Finn m glasses
+person G Gina f hat,glasses
+silent V Vicky f
+clue A dir C 0 1
+clue A is col 4
+clue B is row 7
+clue C alone
+clue D is in B|F
+clue D diag B
+clue E is corner
+clue F is line row y
+clue G is col 8
+clue G is line row l
+clue * count 1 on u
+extra A is in A|C
+extra B is in D|F
+extra B is not border
+extra C is areacorner
+extra C is in D|E
+extra D is in A|B
+extra E is in C|F
+extra F is line col u
+solution A=1:6:4 B=1:7:2 C=1:4:3 D=1:2:7 E=1:8:1 F=1:3:6 G=1:1:8 V=1:5:5
 ''',
   '''
 case hard-077
@@ -5203,65 +5207,70 @@ solution A=1:4:6 B=1:8:4 C=1:1:7 D=1:7:1 E=1:3:2 F=1:2:8 G=1:5:5 V=1:6:3
 case hard-088
 title The Secret Diamond Ring in the Cafe
 setting city
-area A Bank
-area B Street
-area C Shop
-area D Park
-area E Square
-area F Cafe
-kind y block bank teller counter
+area A Street
+area B Square
+area C Park
+area D Cafe
+area E Bank
+area F Shop
 kind m block lamp
 kind h block hedge
-kind i block bin
-kind s block shelf
 kind w block flower bed
-kind n sit bench
+kind e block tree
+kind p sit picnic blanket
 kind t block table
 kind c sit chair
+kind y block bank teller counter
+kind d block clothes rack
+kind b block bookcase
 grid City 8 8
-Bi. B.. B.. B.. B.. B.. A.. A..
-Bm. B.. B.. Bm. Bh2 A.. Ay1 Ay1
-D.. D.. D.. B.. Bh2 B.. B.. A..
-D.. D.. Dn. Em. B.. B.. B.. Fc.
-D.. D.. D.. E.. E.. Em. F.. Ft.
-Cs. D.. D.. D.. E.. F.. Fc. F..
-C.. D.. Dw3 Dw3 E.. F.. Ft. F..
-C.. D.. D.. Dw3 E.. F.. F.. F..
-open City 1 8 N window
-open City 2 6 W window
-open City 2 8 E window
-open City 6 1 E window
-open City 8 1 E window
-open City 4 8 W window
-open City 6 6 N window
-open City 8 6 S window
-person A Adam m scarf
-person B Bea f hat,scarf
-person C Cora f hat,scarf
-person D Dan m hat,scarf
-person E Eva f
-person F Faye f hat
-person G Gina f glasses,scarf
-silent V Victor m
-clue A dir B 1 0
-clue B is line row h
-clue C is beside t
-clue D is beside i
-clue E others scarf 2
-clue E is line col y
-clue F dir G 1 0
-clue F is in B|D
-clue F is row 6
-clue G is line col t
-clue G others any 1
-extra A is in E|F
-extra A is line col h
-extra B is in B
-extra B is line row y
-extra C is row 7
-extra E is in B|C
-extra G is in B|F
-solution A=1:8:5 B=1:2:3 C=1:7:6 D=1:1:2 E=1:3:7 F=1:6:4 G=1:4:8 V=1:5:1
+C.. Cp3 Cp3 Ce. C.. E.. Ey4 E..
+C.. C.. C.. C.. C.. E.. Ey4 E..
+Am. A.. Ah1 Ah1 A.. A.. A.. A..
+A.. A.. A.. Ah1 A.. A.. A.. A..
+Be. B.. B.. F.. F.. F.. D.. D..
+Bw2 B.. B.. F.. F.. F.. D.. D..
+Bw2 Bw2 B.. Fd5 F.. F.. D.. D..
+B.. B.. B.. Fd5 Fb6 Fb6 Dc. Dt.
+open City 2 6 S door
+open City 5 6 N door
+open City 5 8 N door
+open City 5 7 N window
+open City 8 7 S window
+open City 1 7 N window
+open City 1 8 E window
+open City 2 8 S window
+open City 5 5 N window
+open City 7 4 W window
+open City 8 4 S window
+person A Adam m hat
+person B Ben m hat,scarf
+person C Carl m hat
+person D Dana f
+person E Eli m
+person F Faye f glasses
+person G Gina f hat
+silent V Vicky f
+clue A dir B -1 -1
+clue A offset E * -1
+clue A is corner
+clue B is front window
+clue C others hat 1
+clue C is row 3
+clue C only beside h
+clue D only beside t
+clue E notwith C
+clue F is in C|E
+clue G offset F * 1
+clue G is line row w
+extra B is in A
+extra B is not border
+extra E is in A|B
+extra E is line col p
+extra F is beside p
+extra F is row 2
+extra G is beside d
+solution A=1:1:1 B=1:4:7 C=1:3:5 D=1:7:8 E=1:8:2 F=1:2:3 G=1:6:4 V=1:5:6
 ''',
   '''
 case hard-089
@@ -5965,64 +5974,68 @@ solution A=1:8:8 B=1:1:4 C=1:3:6 D=1:6:7 E=1:2:1 F=1:4:5 G=1:5:2 V=1:7:3
 ''',
   '''
 case hard-100
-title The Tiny Piggy Bank in the Square
+title The Tiny Piggy Bank in the Street
 setting city
 area A Street
-area B Park
-area C Cafe
-area D Bank
-area E Shop
-area F Square
+area B Square
+area C Shop
+area D Park
+area E Cafe
+area F Bank
 kind m block lamp
-kind a sit car
-kind i block bin
-kind e block tree
-kind k block counter
-kind y block bank teller counter
-kind s block shelf
-kind q block service counter
 kind l sit long bench
-kind n sit bench
+kind s block shelf
+kind b block bookcase
+kind w block flower bed
+kind t block table
+kind c sit chair
+kind y block bank teller counter
+kind z block safe
 grid City 8 8
-B.. D.. D.. C.. C.. E.. Eq4 Eq4
-Be. Dy3 Dy3 C.. Ck2 E.. E.. E..
-D.. D.. D.. C.. Ck2 Es. E.. E..
-D.. D.. A.. F.. F.. Fl5 F.. E..
-D.. A.. Ai. Am. Fn. Fl5 F.. F..
-A.. A.. Ai. A.. F.. Fl5 F.. F..
-A.. A.. A.. A.. A.. F.. Fn. F..
-A.. Aa1 Aa1 Am. A.. A.. F.. F..
-open City 1 4 N window
-open City 1 2 W window
-open City 3 1 N window
-open City 5 1 W window
-open City 1 6 N window
+B.. B.. B.. C.. C.. C.. F.. Fy4
+B.. B.. Bl1 C.. C.. Cb2 F.. Fy4
+B.. B.. Bl1 C.. Cs. Cb2 F.. F..
+B.. B.. Bl1 C.. C.. C.. F.. Fz.
+A.. A.. A.. A.. A.. A.. A.. A..
+A.. A.. A.. A.. Am. A.. Am. A..
+D.. D.. Dw3 D.. D.. E.. Ec. E..
+D.. D.. Dw3 Dw3 D.. E.. Et. E..
+open City 4 5 S door
+open City 4 7 S door
+open City 7 8 N door
+open City 1 5 N window
+open City 2 4 W window
+open City 4 4 W window
+open City 7 6 W window
+open City 8 6 W window
+open City 8 8 E window
 open City 1 8 N window
 open City 3 8 E window
-person A Anna f
-person B Bea f hat,scarf
-person C Cora f
-person D Dan m hat,scarf
-person E Eva f hat,glasses
-person F Faye f hat,glasses
-person G Gus m scarf
-silent V Victor m
-clue A only on n
-clue B offset C -3 *
-clue C offset G -3 *
-clue D is in B
-clue E only beside l
-clue F is in C|E
-clue F is in D|E
-clue G is beside m
-extra B is in A|C
-extra B is in C|D
-extra C is in F
-extra C is line row m
-extra E is row 4
-extra F is row 3
-extra G is row 8
-solution A=1:7:7 B=1:2:4 C=1:5:6 D=1:1:1 E=1:4:5 F=1:3:8 G=1:8:3 V=1:6:2
+person A Adam m
+person B Ben m hat,scarf
+person C Carl m glasses
+person D Dana f scarf
+person E Eva f scarf
+person F Finn m hat,glasses,scarf
+person G Gina f hat,glasses
+silent V Vera f
+clue A is line col t
+clue B is line row y
+clue B is col 1
+clue C dir F -1 1
+clue C is row 1
+clue D is beside w x2
+clue E is in A|F
+clue F is in A
+clue F diag A
+clue G others f 1
+extra A is line row l
+extra C is areacorner
+extra E is line col z
+extra E is in A|D
+extra F is front door
+extra G is beside w
+solution A=1:3:7 B=1:2:1 C=1:1:6 D=1:7:4 E=1:6:8 F=1:5:5 G=1:8:2 V=1:4:3
 ''',
   '''
 case book-detective-09-90
@@ -6683,66 +6696,66 @@ solution A=1:3:2 B=1:4:4 C=1:2:1 D=2:2:1 E=1:1:3 F=2:3:3 G=2:4:4 V=2:1:2
 ''',
   '''
 case hard-112
-title The Treasured Wallet in the Shop
+title The Treasured Wallet in the Square
 setting city
-area A Shop
+area A Bank
 area B Street
-area C Bank
+area C Shop
 area D Park
-area E Cafe
-area F Square
-kind s block shelf
-kind m block lamp
+area E Square
+area F Cafe
 kind y block bank teller counter
-kind e block tree
-kind x block corner cafe counter
+kind m block lamp
+kind s block shelf
 kind h block hedge
+kind k block counter
 grid Old_Town 4 4
-B.. Bm. B.. B..
-B.. B.. C.. A..
-C.. C.. C.. A..
-C.. Cy1 Cy1 As.
+A.. A.. B.. B..
+A.. A.. B.. Bm.
+Ay1 Ay1 B.. B..
+A.. A.. C.. Cs.
 grid New_Town 4 4
-E.. E.. De. D..
-E.. E.. D.. D..
-Ex2 E.. Fh3 F..
-Ex2 Ex2 Fh3 F..
-open Old_Town 2 4 E window
-open Old_Town 4 4 E window
-open Old_Town 3 1 N window
+E.. E.. E.. E..
+Dh2 E.. Em. E..
+Dh2 D.. Em. F..
+D.. Fk3 Fk3 F..
+open Old_Town 1 2 E door
+open Old_Town 4 3 N door
+open Old_Town 1 1 W window
+open Old_Town 2 1 W window
 open Old_Town 4 1 S window
-open Old_Town 4 1 W window
-open New_Town 1 2 N window
-open New_Town 2 1 W window
-open New_Town 4 2 S window
-person A Anna f
-person B Bea f
-person C Cora f
-person D Dan m
+open Old_Town 4 3 S window
+open Old_Town 4 4 S window
+open New_Town 3 4 N window
+open New_Town 4 2 W window
+open New_Town 4 4 S window
+person A Adam m
+person B Ben m
+person C Carl m
+person D Dana f
 person E Eli m
 person F Finn m
 person G Gus m
-silent V Vince m
-clue A is not in C
-clue B is in C|F
-clue C is row 2
-clue D offset G -2 *
-clue E is in C
-clue F offset B * -1
-clue G is in E
-clue G offset C 1 *
-extra A is line row h
-extra A is in B|F
-extra B is beside y
-extra B is line col y
-extra C is in D|F
-extra D is row 1
-extra D is in E|F
-extra E is border
-extra F is not border
-extra F is in B|D
-extra G only beside x
-solution A=2:4:4 B=1:3:3 C=2:2:3 D=2:1:1 E=1:4:1 F=1:2:2 G=2:3:2 V=1:1:4
+silent V Viola f
+clue A offset B -1 *
+clue A is border
+clue B is not beside h
+clue C is in E|F
+clue D dir E 0 -1
+clue D offset G -1 *
+clue E is in B
+clue F samepos G
+clue G is in A|C
+extra A is in D|E
+extra B is line row h
+extra B is row 2
+extra C is in F
+extra D is grid Old_Town
+extra E is beside m
+extra E is areacorner
+extra F is line col h
+extra G is corner
+solution A=2:1:3 B=2:2:2 C=2:3:4 D=1:3:3 E=1:1:4 F=2:4:1 G=1:4:1 V=1:2:2
 ''',
   '''
 case hard-113
@@ -7419,61 +7432,65 @@ solution A=2:4:1 B=2:3:3 C=2:1:4 D=1:2:2 E=1:3:1 F=1:4:4 G=1:1:3 V=2:2:2
 ''',
   '''
 case hard-124
-title The Old Crown in the Cafe
+title The Old Crown in the Park
 setting city
-area A Bank
-area B Street
-area C Cafe
-area D Shop
-area E Square
-area F Park
-kind y block bank teller counter
-kind a sit car
-kind t block table
-kind c sit chair
-kind d block clothes rack
+area A Street
+area B Cafe
+area C Shop
+area D Bank
+area E Park
+area F Square
 kind m block lamp
+kind o block long table
+kind c sit chair
+kind s block shelf
+kind y block bank teller counter
 kind e block tree
 grid Old_Town 4 4
-A.. Ct. Cc. C..
-A.. C.. C.. C..
-Ay1 B.. B.. B..
-Ay1 Ba2 Ba2 B..
+A.. B.. Bc. Bo1
+Am. B.. B.. Bo1
+A.. A.. Am. Cs.
+A.. A.. A.. C..
 grid New_Town 4 4
-E.. E.. D.. Dd3
-Em. Em. D.. Dd3
-E.. D.. D.. F..
-E.. E.. Fe. F..
-open Old_Town 2 1 W window
-open Old_Town 3 1 E window
+F.. F.. F.. Fe.
+E.. E.. F.. D..
+E.. E.. Fe. Dy2
+Ee. E.. D.. Dy2
+open Old_Town 2 2 S door
+open Old_Town 4 4 W door
+open Old_Town 1 2 N window
 open Old_Town 1 3 N window
-open Old_Town 2 4 S window
-open New_Town 1 4 N window
-open New_Town 1 4 E window
-open New_Town 3 2 W window
-person A Anna f
+open Old_Town 1 4 E window
+open Old_Town 3 4 E window
+open Old_Town 4 4 E window
+open New_Town 2 4 E window
+open New_Town 4 3 N window
+open New_Town 4 4 E window
+person A Adam m
 person B Bea f
 person C Carl m
 person D Dana f
-person E Eli m
-person F Finn m
-person G Gus m
-silent V Vicky f
-clue A dir G 1 0
-clue B diag D
-clue C is not in B
-clue D is in B|D
-clue E is beside t
-clue F samepos A
-clue G is line col t
-extra A is line row y
-extra B is in E
-extra C is in A
+person E Eva f
+person F Faye f
+person G Gina f
+silent V Victor m
+clue A only beside e
+clue B diag G
+clue C is front window
+clue D is line row y
+clue E dir D -1 0
+clue F is on c
+clue G is in A|E
+extra A is in D|E
+extra B is in B|D
+extra B is in B|F
+extra C is col 4
 extra D is line col e
-extra F is areacorner
-extra F is in B|F
-extra G is in B
-solution A=1:4:4 B=2:1:2 C=1:2:1 D=2:2:3 E=1:1:3 F=2:4:4 G=1:3:2 V=2:3:1
+extra E is in F
+extra E is line row e
+extra G is in A|C
+extra G is border
+solution A=2:3:1 B=1:2:2 C=1:4:4 D=2:4:3 E=2:1:2 F=1:1:3 G=1:3:1 V=2:2:4
 ''',
   '''
 case hard-125
@@ -8137,52 +8154,57 @@ solution A=1:7:3 B=1:5:6 C=1:6:1 D=1:4:7 E=1:1:4 F=1:3:5 V=1:2:2
 case hard-136
 title The Treasured Painting in the Street
 setting city
-area A Shop
-area B Square
-area C Bank
-area D Park
-area E Street
-area F Cafe
-kind s block shelf
-kind h block hedge
-kind y block bank teller counter
-kind e block tree
+area A Street
+area B Bank
+area C Cafe
+area D Shop
+area E Park
+area F Square
 kind m block lamp
+kind y block bank teller counter
 kind o block long table
 kind c sit chair
-kind k block counter
-kind v block reading lamp
-kind t block table
+kind d block clothes rack
+kind h block hedge
+kind n sit bench
+kind e block tree
 grid City 6 8
-F.. F.. F.. Em. E.. Em. D.. De.
-Fv. F.. F.. Fc. E.. E.. C.. Cy2
-F.. F.. F.. Ft. F.. As. C.. Cy2
-F.. Fc. F.. F.. A.. A.. C.. C..
-F.. Fo3 Fo3 F.. A.. As. A.. C..
-F.. F.. Fk4 Fk4 Bh1 Bh1 B.. B..
-open City 5 7 S window
-open City 2 7 W window
-open City 4 8 E window
-open City 1 1 N window
-open City 2 4 N window
-open City 3 1 W window
-person A Anna f
-person B Ben m hat
-person C Cora f hat
-person D Dan m hat
-person E Eli m
-silent V Vlad m
-clue A dir E 1 0
-clue B only beside m
-clue C is beside o
-clue D is not beside t
-clue D is line col t
-clue E is beside t
+F.. Fe. F.. F.. F.. Cc. Co2 C..
+F.. F.. Fh5 Fh5 F.. C.. Co2 C..
+A.. A.. Am. A.. A.. A.. Am. A..
+E.. En. E.. B.. B.. B.. D.. D..
+Eh4 E.. E.. B.. B.. B.. D.. Dd3
+Eh4 E.. E.. B.. By1 By1 D.. Dd3
+open City 2 8 S door
+open City 4 4 N door
+open City 4 8 N door
+open City 4 6 N window
+open City 6 4 S window
+open City 6 4 W window
+open City 1 7 N window
+open City 1 8 E window
+open City 2 8 E window
+open City 5 8 E window
+open City 6 8 E window
+person A Anna f hat
+person B Ben m
+person C Carl m glasses,scarf
+person D Dana f
+person E Eva f hat
+silent V Vicky f
+clue A dir E 1 1
+clue B is line row h
+clue C is front door
+clue D is not beside h
+clue D with B
+clue D is line row y
+clue E only on c
 extra A is in C|D
-extra A is in A|C
-extra C is col 2
-extra E is line row t
-solution A=1:4:8 B=1:1:5 C=1:6:2 D=1:5:4 E=1:3:3 V=1:2:7
+extra A is line row n
+extra B is line col e
+extra B is in B|E
+extra C only beside m
+solution A=1:4:7 B=1:5:2 C=1:3:4 D=1:6:3 E=1:1:6 V=1:2:8
 ''',
   '''
 case hard-137
@@ -8779,56 +8801,62 @@ solution A=1:3:8 B=1:2:5 C=1:5:7 D=1:6:2 E=1:1:1 V=1:4:6
 ''',
   '''
 case hard-148
-title The Mysterious Diamond Ring in the Park
+title The Mysterious Diamond Ring in the Shop
 setting city
-area A Cafe
+area A Street
 area B Bank
-area C Park
-area D Street
-area E Square
-area F Shop
-kind x block corner cafe counter
-kind y block bank teller counter
-kind w block flower bed
-kind i block bin
+area C Shop
+area D Square
+area E Park
+area F Cafe
 kind m block lamp
+kind y block bank teller counter
+kind t block table
+kind c sit chair
+kind s block shelf
 kind e block tree
-kind d block clothes rack
-kind r block floor lamp
+kind h block hedge
+kind i block bin
+kind k block counter
 grid City 6 8
-Fd4 C.. C.. Cw3 Cw3 Ci. C.. B..
-Fd4 C.. C.. Cw3 C.. C.. C.. B..
-F.. F.. C.. Ci. C.. By2 By2 B..
-F.. F.. A.. Ax1 B.. B.. B.. B..
-F.. F.. Ax1 Ax1 A.. A.. E.. Ee.
-Fr. F.. F.. A.. A.. A.. Dm. D..
-open City 4 3 N window
-open City 6 6 S window
-open City 1 8 W window
-open City 2 8 E window
-open City 4 8 S window
-open City 1 1 W window
-open City 3 2 E window
-open City 6 1 S window
-person A Adam m scarf
-person B Bea f hat,glasses,scarf
-person C Cora f hat
-person D Dan m scarf
-person E Eva f glasses,scarf
+De. D.. D.. B.. B.. B.. F.. Fk3
+D.. D.. D.. Bc. B.. By1 F.. Fk3
+D.. De. D.. Bt. B.. By1 F.. F..
+A.. A.. Am. Am. A.. A.. A.. A..
+E.. E.. E.. E.. Ei. C.. C.. C..
+E.. Eh2 Eh2 E.. E.. Cs. C.. C..
+open City 3 5 S door
+open City 3 8 S door
+open City 5 8 N door
+open City 1 4 W window
+open City 1 5 N window
+open City 1 6 N window
+open City 5 6 N window
+open City 5 6 W window
+open City 5 7 N window
+open City 1 7 N window
+open City 3 7 S window
+person A Adam m hat,glasses
+person B Ben m hat,glasses
+person C Carl m
+person D Dana f glasses
+person E Eva f hat
 silent V Vera f
-clue A is line row i
-clue B is in D|E
-clue C diag A
-clue D is in F
-clue D is col 3
-clue E with A
-clue E with C
-extra A is in C|F
-extra A is in B|C
-extra C is beside i
-extra C is line col y
-extra E is line row w
-solution A=1:3:5 B=1:5:7 C=1:2:6 D=1:6:3 E=1:1:2 V=1:4:1
+clue A others hat 1
+clue A is col 4
+clue B is line col m
+clue C is areacorner
+clue D is border
+clue E offset D * 3
+clue E is in C|F
+extra A is in C|E
+extra B is line row i
+extra C is col 1
+extra C is in A|D
+extra D is front window
+extra D is in B|C
+extra E is beside k
+solution A=1:6:4 B=1:5:3 C=1:4:1 D=1:1:5 E=1:3:8 V=1:2:7
 ''',
   '''
 case hard-149
@@ -9426,56 +9454,59 @@ solution A=1:6:2 B=1:2:5 C=1:5:3 D=1:3:7 E=1:4:6 V=1:1:8
 ''',
   '''
 case hard-160
-title The Favourite Piggy Bank in the Cafe
+title The Favourite Piggy Bank in the Bank
 setting city
 area A Street
-area B Park
-area C Bank
-area D Shop
+area B Bank
+area C Square
+area D Park
 area E Cafe
-area F Square
-kind m block lamp
-kind h block hedge
-kind e block tree
+area F Shop
+kind u sit bus
 kind y block bank teller counter
 kind z block safe
-kind c sit chair
+kind i block bin
+kind w block flower bed
+kind k block counter
 kind s block shelf
-kind o block long table
 grid City 6 8
-B.. B.. B.. C.. C.. C.. Cc. Cy2
-B.. Be. B.. Cz. C.. C.. C.. Cy2
-Be. C.. C.. C.. Ah1 A.. F.. Cz.
-D.. C.. A.. A.. Ah1 A.. Fe. F..
-D.. Eo3 Eo3 Ec. A.. F.. F.. F..
-D.. Ds. D.. E.. Am. F.. Fe. F..
+C.. C.. Ci. B.. B.. B.. F.. F..
+C.. C.. C.. B.. By2 By2 F.. Fs.
+C.. C.. Ci. Bz. B.. B.. Fs. F..
+Au1 Au1 Au1 A.. A.. A.. A.. A..
+D.. D.. Dw3 Dw3 D.. E.. E.. E..
+D.. D.. Dw3 D.. D.. E.. Ek4 Ek4
+open City 3 5 S door
+open City 3 8 S door
+open City 5 8 N door
 open City 1 4 N window
-open City 1 6 N window
-open City 1 7 N window
-open City 4 1 N window
-open City 6 1 S window
-open City 5 4 N window
-open City 5 4 E window
-person A Anna f hat,scarf
-person B Bea f glasses,scarf
-person C Carl m glasses
-person D Dan m scarf
-person E Eli m hat
-silent V Vlad m
-clue A only beside z
-clue B is line row m
-clue C is line col c
-clue D offset B -2 *
-clue E alonewith B
-clue * group scarf border
-extra A is col 4
-extra B only beside s
-extra C is row 3
-extra D is in A|F
-extra D is row 4
-extra E is in C|D
-extra E is in B|D
-solution A=1:1:4 B=1:6:3 C=1:3:7 D=1:4:8 E=1:5:1 V=1:2:6
+open City 2 4 W window
+open City 3 6 S window
+open City 5 6 N window
+open City 5 7 N window
+open City 6 8 E window
+open City 1 8 E window
+open City 2 8 E window
+person A Adam m
+person B Bea f
+person C Cora f
+person D Dan m
+person E Eli m
+silent V Vera f
+clue A dir C -1 -1
+clue A is row 3
+clue A is not beside i
+clue B is in B|D
+clue B is line row s
+clue B alone
+clue C others any 1
+clue D is on u
+clue E is front window
+clue E is beside k
+extra C is in E|F
+extra C is in D|E
+extra D is not border
+solution A=1:3:1 B=1:2:4 C=1:6:6 D=1:4:3 E=1:5:7 V=1:1:2
 ''',
   '''
 case book-detective-11-110
@@ -10101,67 +10132,68 @@ solution A=1:4:5 B=1:6:7 C=1:2:8 D=1:7:2 E=1:1:1 F=1:8:4 G=1:3:3 V=1:5:6
 case hard-172
 title The Unlucky Wallet in the Street
 setting city
-area A Cafe
-area B Bank
-area C Street
-area D Park
-area E Shop
-area F Square
-kind t block table
-kind c sit chair
-kind y block bank teller counter
-kind a sit car
+area A Street
+area B Square
+area C Bank
+area D Shop
+area E Cafe
+area F Park
+kind u sit bus
+kind i block bin
 kind e block tree
+kind y block bank teller counter
+kind r block floor lamp
 kind s block shelf
-kind d block clothes rack
-kind m block lamp
-kind h block hedge
+kind x block corner cafe counter
+kind w block flower bed
 grid City 8 8
-At. A.. C.. C.. C.. De. D.. D..
-Ac. A.. C.. Ca2 C.. C.. F.. D..
-A.. A.. A.. Ca2 C.. Fm. F.. D..
-A.. A.. A.. C.. C.. F.. F.. D..
-Ac. A.. A.. B.. B.. B.. F.. Fh4
-At. E.. Ed3 Ed3 B.. B.. F.. Fh4
---- E.. E.. Es. Bc. By1 F.. F..
---- --- E.. E.. B.. By1 Fm. ---
-open City 1 2 E window
-open City 2 2 E window
-open City 3 3 E window
-open City 5 5 N window
-open City 6 6 E window
-open City 8 6 E window
-open City 7 2 S window
-open City 8 4 S window
-person A Anna f
+--- B.. B.. C.. C.. C.. E.. E..
+B.. Be. B.. C.. C.. C.. E.. Ex3
+B.. B.. Be. C.. Cr. Cy2 Ex3 Ex3
+B.. B.. B.. C.. C.. Cy2 E.. E..
+Au1 Au1 Au1 A.. A.. Ai. Ai. A..
+A.. A.. A.. A.. A.. A.. A.. A..
+F.. F.. F.. F.. Fw4 Ds. Ds. D..
+--- F.. F.. Fw4 Fw4 D.. D.. D..
+open City 4 4 S door
+open City 4 8 S door
+open City 7 8 N door
+open City 1 4 N window
+open City 2 4 W window
+open City 4 4 W window
+open City 7 6 W window
+open City 8 6 S window
+open City 8 8 E window
+open City 1 8 N window
+open City 4 7 S window
+person A Adam m
 person B Bea f
-person C Carl m
-person D Dan m
-person E Eli m
-person F Finn m
-person G Gina f
-silent V Vince m
-clue A others any 2
-clue B is in A|E
-clue B dir A 0 1
-clue B is line row a
-clue C dir F 1 0
-clue D is line row e
-clue E alonewith C
-clue E is line col e
-clue F is front window
-clue G dir A 0 -1
-clue * count 0 on c
-extra A is row 2
-extra A is in A|D
-extra C is in B
-extra C is beside c
-extra D is in C|E
-extra E is in B|E
-extra F is line row d
-extra G is in A|F
-extra G is border
-solution A=1:2:2 B=1:3:3 C=1:8:5 D=1:1:4 E=1:5:6 F=1:6:7 G=1:4:1 V=1:7:8
+person C Cora f
+person D Dana f
+person E Eva f
+person F Faye f
+person G Gus m
+silent V Viola f
+clue A offset D 1 *
+clue B only beside x
+clue B is front window
+clue C is not beside x
+clue D is corner
+clue E dir B 0 -1
+clue E is line col x
+clue F is in C|F
+clue F is col 3
+clue F dir C 0 1
+clue G is in A|E
+clue * count 1 on u
+extra A is row 3
+extra A is not border
+extra C is on u
+extra D is beside e
+extra E is in D|F
+extra G is in A|D
+extra G is line col s
+solution A=1:3:4 B=1:1:8 C=1:5:2 D=1:2:1 E=1:8:7 F=1:7:3 G=1:6:6 V=1:4:5
 ''',
   '''
 case hard-173
@@ -10873,67 +10905,70 @@ solution A=1:5:6 B=1:3:5 C=1:6:3 D=1:7:8 E=1:4:4 F=1:1:1 G=1:2:2 V=1:8:7
 ''',
   '''
 case hard-184
-title The Precious Crown in the Park
+title The Precious Crown in the Shop
 setting city
-area A Square
-area B Shop
+area A Street
+area B Square
 area C Park
 area D Cafe
-area E Street
+area E Shop
 area F Bank
-kind n sit bench
-kind s block shelf
+kind u sit bus
+kind i block bin
+kind e block tree
 kind h block hedge
 kind t block table
 kind c sit chair
-kind m block lamp
-kind f block fence
+kind d block clothes rack
 kind y block bank teller counter
-kind l sit long bench
-kind r block floor lamp
 grid City 8 8
-D.. Dc. Dt. E.. E.. Em. E.. E..
-D.. D.. Ch1 Ch1 C.. E.. E.. E..
-D.. D.. D.. C.. C.. E.. E.. E..
-A.. A.. Fy4 Ef2 Ef2 Ef2 E.. E..
-An. An. Fy4 Fr. Bs. Eh3 Eh3 E..
-A.. Fl5 F.. F.. B.. E.. E.. E..
-A.. Fl5 F.. F.. F.. F.. F.. Em.
---- Fl5 F.. F.. F.. F.. F.. ---
-open City 6 5 E window
-open City 1 3 N window
-open City 1 3 S window
-open City 3 3 N window
-open City 6 2 N window
-open City 8 2 S window
-open City 8 7 S window
+--- C.. C.. Ch2 C.. E.. E.. E..
+C.. Ce. C.. Ch2 C.. Ed3 Ed3 E..
+A.. A.. Ai. A.. A.. A.. A.. A..
+A.. A.. Au1 Au1 Au1 A.. A.. A..
+B.. B.. B.. D.. D.. D.. F.. Fc.
+B.. B.. B.. D.. D.. D.. F.. F..
+Bi. B.. B.. Dt. Dc. D.. F.. F..
+--- Bi. B.. D.. Dt. Dc. Fy4 Fy4
+open City 2 8 S door
+open City 5 6 N door
+open City 5 7 N door
+open City 5 4 W window
+open City 7 4 W window
+open City 8 5 S window
+open City 1 6 N window
+open City 1 8 E window
+open City 2 7 S window
+open City 5 8 N window
+open City 5 8 E window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
 person D Dana f
 person E Eva f
-person F Faye f
+person F Finn m
 person G Gus m
-silent V Val m
-clue A alonewith D G
-clue B offset E * 1
-clue B with E
-clue C is line col h
-clue D is not border
-clue D is line col m
-clue E is in B|D
-clue F is not beside h
-clue G only beside y
-clue * count 0 on c
-extra A is col 4
-extra B is in C|D
-extra C is in E
-extra C is beside h
-extra D is line row l
-extra E is beside c
-extra F is in C|F
-extra F is areacorner
-solution A=1:8:4 B=1:2:2 C=1:4:7 D=1:7:6 E=1:1:1 F=1:3:5 G=1:6:3 V=1:5:8
+silent V Victor m
+clue A is not beside d
+clue B alonewith E
+clue B only beside c
+clue C is col 3
+clue C is border
+clue D is beside i
+clue E dir G 0 1
+clue F offset D -2 *
+clue F is line col e
+clue G others any 1
+clue G is line col h
+extra A is in B|D
+extra A is line col d
+extra B is in B|F
+extra D is in B|E
+extra E is col 8
+extra E is in C|F
+extra F is in A|C
+extra G is in A|F
+solution A=1:8:6 B=1:5:7 C=1:1:3 D=1:6:1 E=1:7:8 F=1:4:2 G=1:3:4 V=1:2:5
 ''',
   '''
 case hard-185

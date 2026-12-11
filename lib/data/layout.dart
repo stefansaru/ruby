@@ -35,10 +35,24 @@ class House extends Layout {
     this.spine = 'Hall',
     this.weights = const <String, int>{},
     this.caps = const <String, int>{},
+    this.band = true,
+    this.spineWidth = 1,
   });
   final String spine;
   final Map<String, int> weights;
   final Map<String, int> caps;
+
+  /// Whether the areas outdoors form a band along one side of the grid
+  /// (a house and its garden). False for a town (night of 2026-12-11): the
+  /// spine is the street, outdoors, and the squares and parks are
+  /// rectangles beside it like the buildings, at the ends of the rows so
+  /// that they reach the grid's edge (GEN-054); every building has its own
+  /// door onto the street and none joins another (GEN-091).
+  final bool band;
+
+  /// How wide the spine is on a grid seven deep or more: one square (a
+  /// corridor) or two (a street).
+  final int spineWidth;
 }
 
 /// A train: the cars are rectangles of equal depth in a row along the
