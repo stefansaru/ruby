@@ -87,7 +87,7 @@ checks it is mid-package first: `git branch --show-current` starts with `mac/` a
 
 ## Setting up the Mac (once)
 
-1. Install Flutter **3.41.4** exactly (the PC's version; `flutter --version` must say so; the
+1. Install Flutter **3.47.0** exactly (the PC's and CI's version, .github/workflows/dart.yml; `flutter --version` must say so; the
    gates compare formatting and analysis, which change between versions), Git, the GitHub CLI
    (`gh auth login`), Python 3 from Homebrew (`/opt/homebrew/bin/python3`) with Pillow
    (`python3 -m pip install pillow`), and Claude Code.

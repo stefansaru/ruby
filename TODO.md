@@ -1161,7 +1161,16 @@ in docs/History.md). Every item named here says what is left.
   trumpet-like call instead of the hollow thud; (c) every one of the 27 sounds made again as one
   family: retro, low-bit, soft, soothing beeps (taps, clicks, placing a person, every UI
   interaction), docs/Sound.md to say how they are made; heard on the phone by the owner.
-  Sent to the Mac as **WP-001** in `TODO2.md` (2026-12-11, night).
+  Sent to the Mac as **WP-001** in `TODO2.md` (2026-12-11, night), then taken back the same
+  night (owner: "for now, the mac is busy backing up the iphone which ran out of space. We can
+  leave only the task to build on ios for now"): the sounds are the PC's again.
+- **The owner's answers to the open questions, batch 1 (2026-12-11, night, multiple
+  choice):** item 8: "corner of the grid" keeps counting the squares round a cut corner, as
+  today (closed); item 104: Very hard **stops at 12 x 12** (no 13 to 15; B, C, D not
+  applied); item 130: a hint about a wrong placement says only that other statements rule
+  the square out, never another person's square; item 133: fix the engine (the liar split
+  uses the people placed), the packs unchanged. The split of the work (2026-12-11, night):
+  the Mac takes only WP-003 (the iPhone and web builds); art stays on the PC.
 - **Two computers (owner, 2026-12-11, night, in words):** "I think we could use a protocol to
   combine both computers. You coud provide workpackages in TODO2.md, basically taking from
   todo and putting in todo2, then the remote agent puts from todo2 into done2. They could be

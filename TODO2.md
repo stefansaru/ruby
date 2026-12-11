@@ -5,4 +5,4 @@ package: its file, its state (the PR's label), its PR.
 
 | Package | Title | State | PR |
 |---|---|---|---|
-| [WP-001](work/WP-001.md) | The sounds reworked | open | |
+| [WP-003](work/WP-003.md) | The first iPhone and web builds | open | |
