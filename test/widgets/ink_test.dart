@@ -314,14 +314,20 @@ void main() {
         while (!darkAt(i)) {
           i++;
         }
-        while (darkAt(i)) {
-          i++;
+        // A pale row inside the digit (CI's Linux renderer draws the foot
+        // of the "1" apart from its stem, 2026-12-11: gaps [0.25, 3.5, 4.0,
+        // 3.5]) is not the gap: a light run thinner than one logical pixel
+        // belongs to the digit.
+        while (true) {
+          while (darkAt(i)) {
+            i++;
+          }
+          final from = i;
+          while (!darkAt(i)) {
+            i++;
+          }
+          if (i - from >= scale) return (i - from) / scale;
         }
-        final from = i;
-        while (!darkAt(i)) {
-          i++;
-        }
-        return (i - from) / scale;
       }
 
       final m = g.margin;
