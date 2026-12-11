@@ -1177,6 +1177,14 @@ in docs/History.md). Every item named here says what is left.
   Sent to the Mac as **WP-001** in `TODO2.md` (2026-12-11, night), then taken back the same
   night (owner: "for now, the mac is busy backing up the iphone which ran out of space. We can
   leave only the task to build on ios for now"): the sounds are the PC's again.
+  - [x] **Done 2026-12-11, night, on the PC (WP-001):** all 30 clips made again by code as one
+    family (`tool/make_sounds.py`, standard library only: stepped triangle and rounded pulse,
+    soft envelopes, C major, no noise), one loudness (-15 dBFS RMS over the loudest 50 ms);
+    the Detective's door a soft four-note bugle call (a second call, "ta-ta-taa", beside it
+    for the owner to choose). Every clip heard within 3 ms; the old ones had almost no head
+    silence (`board_land` 0.5 ms), so a board click still late on the phone is in the
+    playing, not the file (a question for the owner). docs/Sound.md section 9; old and new
+    side by side in `output/scratch/sounds/`. Not heard on the phone yet.
 - **The owner's answers to the open questions, batch 1 (2026-12-11, night, multiple
   choice):** item 8: "corner of the grid" keeps counting the squares round a cut corner, as
   today (closed); item 104: Very hard **stops at 12 x 12** (no 13 to 15; B, C, D not
