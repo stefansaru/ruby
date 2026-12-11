@@ -1262,6 +1262,10 @@ in docs/History.md). Every item named here says what is left.
   on top of a bush, with see-through bodies; (7) area labels and window frames over heads;
   the L corner bench's tall arm reads as a standing plank (art); (8) the candle's flicker
   subtle; no flying bird seen.
+- **The new sounds (merged 2026-12-12 as 3425200; `output/scratch/sounds/`), ruled by
+  multiple choice:** the Detective call `detective_sting` (four notes) kept; if the board's
+  clicks still feel late on the phone, the code may ask for each a frame or two early; the
+  family overall: "Make them more soft digital vintage" (retuned by the sound agent).
 - **Two computers (owner, 2026-12-11, night, in words):** "I think we could use a protocol to
   combine both computers. You coud provide workpackages in TODO2.md, basically taking from
   todo and putting in todo2, then the remote agent puts from todo2 into done2. They could be
