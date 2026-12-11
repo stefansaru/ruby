@@ -551,6 +551,71 @@ cannot do it; motion must never compete with the puzzle, hence idle-only bobs an
   ruby in the red ramp with a 1-pixel `#ffffff` glint.
 - Cats' heads and the Christmas cast follow the same rules.
 
+**13.1 The head template and face style C (owner, 2026-12-11, evening).** This section
+replaces the 48 canvas above for every head: **a head is 29 x 29**, the board's own pixel on a
+head shown at 0.9 of a 32-pixel square (the view lays any head file over its tile). The
+looks (`overlays/`) are drawn at 29 x 29 too. The owner on the options sheet: style "C but please
+check that frosty's eyes are off-centered"; the template: "Looks good, but please check every
+character"; the scarves moved down; the hats: "the hat looks a bit small for adam's head",
+so every hat covers the whole width (x 0 to 28), its crown from row 0, its brim's foot on
+row 11, in its own ink outline.
+
+**Style C, on the template's rows:** a lid line of 3 pixels in the skin's darkest step
+(row 14); under it a white at the outer side and a 2 x 2 iris (rows 15 and 16): a white
+catchlight at its top left, the pupil in ink at its top right, the eye's colour below; brows
+of 3 pixels in the hair's colour on row 12; the nose an L of shade (x 15 on row 17, x 14 and
+15 on row 18: its side and underside, lit from the top left); the mouth a 3-pixel lip line
+(row 20) over a 3-pixel lower lip (row 21) in two lip tones of the skin, nothing below; the
+ears one rounded C (skin rows 15 to 18 with a shade on 16 and 17, in an ink frame, its
+corners open), mirrored, on both sides. A blink frame per head is the same pixels with the
+eyes shut: the lid line on row 16, skin above. Four skin tones, each with its shade, lips
+and lid (`output/scratch/more29/tools/heads.py`, `SKIN`).
+
+The rows in other canvas sizes, for a drawing that keeps one: The owner, on all 53 people's heads at board size: "The eyes look odd
+for almost all of them. Please give them a uniform style of the eyes, and clearly
+recognizable shapes for nose and mouth areas"; then: "Please ensure uniform head styles and
+eye position so they fit the glasses/eyewear/hats/scarf as well as think of the people /
+character heads from other storylines like historical, or storyline (christmas) to have some
+kind of consistent style for these with clearly recognizable face shapes." **Every human
+head, of every cast to come, follows one template.** That covers the people, the Christmas
+cast and the historical places to come (Rome, Egypt, the castle). Snow folk follow it too.
+Animals (cats, reindeer, mice) keep their own shape but take the same outline and eye style.
+The rows are those the looks already assume (`overlays/`, laid over the whole head canvas):
+
+| Line | Board head (29 px, 0.9 of a square) | 48 canvas | 80 canvas (today's heads, looks) |
+|---|---|---|---|
+| hair top | 1 to 4 | 2 to 7 | 3 to 11 |
+| hat brim (a hat's lower edge) | 9 to 11 | 15 to 19 | 25 to 31 |
+| brows | 12 | 20 | 33 |
+| lid line | 14 | 23 | 39 |
+| eyes (2 rows) | 15 to 16, x 10-11 and 17-18 | 25 to 27, x 16-19 and 28-31 | 41 to 46, x 28-31 and 47-50 |
+| glasses | 14 to 18 | 23 to 30 | 38 to 52 |
+| nose | 17 to 18, at x 14 | 28 to 31, at x 23-24 | 47 to 52, at x 39-40 |
+| mouth | 20 | 33 | 55 |
+| chin | 22 | 36 to 37 | 61 |
+| scarf top | 21 (it was 19, over the mouth: moved down 2) | 35 | 61 (it was 55) |
+| collar foot | 28 | 47 | 79 |
+
+- **One head size.** Every head with its collar is 27 rows of 29 high, its foot on the last
+  row but one. *Why:* the four 48-pixel heads of the redraw filled their square where the 49
+  80-pixel heads left a margin. On one board they looked like two casts.
+- **The face shape tells the person.** Round, long or square, older (cheek lines beside the
+  mouth, a lower jaw), younger (smaller nose, freckles at most). These shapes live in the
+  silhouette and the jaw, never in moved eyes. A beard or moustache is drawn round the mouth
+  line: a goatee is a moustache line and a chin patch joined at the mouth's corners. *Why:*
+  the eyes and mouth must stay on their rows for the looks to fit with no nudging per head.
+- **The face style: C**, chosen from three options (A dot eyes, B line eyes with brows, C the
+  guide's eye made small; the audit's `output/scratch/more29/face_styles.png`). Animals and
+  snow folk keep their own drawing and take only style C's eyes on the eye rows, centred.
+- **The collar band** on rows 25 to 27 in the person's colour, under the neck. *Why:* the
+  validator found the first redraw's heads without one (the old collars lost in the
+  reduction), and a collar is what tells the head from a floating mask.
+- **Status (2026-12-11, night):** a first redraw by rule from the old drawings was rejected
+  by the validator (faces, lost collars, lopsided glasses, scarves without a knot); the
+  owner: "I think 29 pix, but might need to regenerate all of them using chatgpt and
+  gemini". The heads are being drawn again from AI sheets to this section (docs/Art.md
+  12.70); none of the 29-pixel heads is in `assets/art` yet.
+
 ## 14. Periods and era looks
 
 A drawing belongs to a period folder when its look depends on the period

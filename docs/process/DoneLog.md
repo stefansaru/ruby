@@ -2700,3 +2700,17 @@ phone; committed and pushed.
   from its own foot (Normal 98's hedge). APP-UX-038 point 7, docs/features/BoardLife.md 10,
   docs/ArtStyle.md 10.2, 11, 12 and 18. Tests: `test/widgets/board_review2_test.dart`,
   `board_ground_test.dart`. Pictures and GIFs: `output/scratch/more26/`.
+- **The audit of every drawing, first pass (owner, 2026-12-11, evening; TODO.md "The audit
+  of every drawing"):** 974 files measured and 623 laid on silhouette contact sheets; the
+  Detective drafts clean as pixels, the other modes' 80-pixel drawings the old style. The
+  owner's fill rule recorded (walls edge to edge, rugs and mats most of the square,
+  counters open). 23 drawings touched up by hand (`output/scratch/more29/tools/fixes.py`,
+  before and after in `output/scratch/more29/fixes/`, all in `hand_fixed.txt`): the
+  standing hedge full width, the fence taller, the round rug a circle from above, the mat
+  taller with its fringe, the air mattress lying seen from above, the second vase, the
+  second pine's trunk, two leftover grid lines, ink specks, the Christmas star's cream rim.
+  The redraws it needs listed for the owner. docs/Art.md 12.68.
+  - The heads (owner, the same evening: "The eyes look odd for almost all of them"): three
+    face styles shown, C and one head template chosen (docs/ArtStyle.md 13.1);
+    `people_heads/victim.png` deleted (the art test counts 52 heads). The heads themselves
+    are being drawn again from AI sheets (a first redraw by rule was rejected).

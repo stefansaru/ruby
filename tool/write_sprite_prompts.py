@@ -1427,8 +1427,9 @@ def head_rows():
 # `_victims` of lib/gen/gen_scene.dart has a head of its own, drawn like
 # everybody else's: eyes open, alive, nothing that marks a victim. The game
 # marks the victim by its ring and its card. The lilac head of the first
-# sheet is retired; the cutter still cuts it to people_heads/victim.png for
-# code that looks for it. Rows as in HEADS_WOMEN, with "woman" or "man";
+# sheet is retired; its file people_heads/victim.png was deleted on
+# 2026-12-11 (owner: "Victim we don't use any more"). Rows as in
+# HEADS_WOMEN, with "woman" or "man";
 # the order is that of the cells: her, him, her, him, as in `_victims`.
 HEADS_VICTIMS = [
     ("Vera", "woman", "pale", "a PLATINUM-BLONDE bob, almost white, with one bright PINK "
