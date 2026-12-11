@@ -153,7 +153,6 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     'siatkach ładunkowych',
   ),
   'cart': Thing(G.pn, 'wózki', 'wózków', 'wózki', null, 'wózkach'),
-  'chair': Thing(G.pn, 'krzesła', 'krzeseł', 'krzesła', null, 'krzesłach'),
   'chimney': Thing(G.pn, 'kominy', 'kominów', 'kominy', null, 'kominach'),
   'clothes rack': Thing(
     G.pn,
@@ -635,7 +634,6 @@ const Map<String, Thing> plPlurals = <String, Thing>{
 // The furniture tops a cat sits on (GEN-073, 2026-12-05) say where with
 // "na" and the locative: "na stole" (agent draft, TODO 142).
 const Map<String, Thing> plObjects = <String, Thing>{
-  'chair': Thing(G.n, 'krzesło', 'krzesła', 'krzesło', 'na', 'krześle'),
   'bed': Thing(G.n, 'łóżko', 'łóżka', 'łóżko', 'na', 'łóżku'),
   // agent draft 2026-12-11 (owner: no vague object names)
   'round rug': Thing(

@@ -30,7 +30,7 @@ String home(int plants) =>
     'title The Quiet Kitchen\n'
     'setting home\n'
     'area K Kitchen\narea G Garden\n'
-    'kind c sit chair\nkind t block small table\nkind p block plant\n'
+    'kind c sit stool\nkind t block small table\nkind p block plant\n'
     'grid Home 4 4\n'
     'Kc. Kt. K.. G..\n'
     'K.. K.. K.. G..\n'

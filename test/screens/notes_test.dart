@@ -320,7 +320,7 @@ void main() {
       }
       await setXMode(tester, on: false);
 
-      // A tap is unchanged: on a chair nothing to place yet is refused or
+      // A tap is unchanged: on a stool nothing to place yet is refused or
       // placed as before; on a table the notice. No card either way.
       await tester.tapAt(from);
       await tester.pump();

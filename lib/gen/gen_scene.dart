@@ -827,7 +827,8 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
             if (placed + shape.squares > most) continue;
             final ways = <List<(int, int)>>[
               for (final w in _lies[shape]!)
-                // A fence lies only across (GEN-046 as amended).
+                // A fence or a bookcase lies only across (GEN-046 as
+                // amended; the bookcase since 2026-12-11).
                 if (!acrossOnly.contains(kind.name) ||
                     w.every(((int, int) d) => d.$1 == 0))
                   w,

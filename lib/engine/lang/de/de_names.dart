@@ -263,7 +263,6 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'cardboard box': DeNoun('Kartons', _p),
   'cargo net': DeNoun('Frachtnetze', _p),
   'cart': DeNoun('Handkarren', _p),
-  'chair': DeNoun('Stühle', _p),
   'chimney': DeNoun('Schornsteine', _p),
   'clothes rack': DeNoun('Kleiderständer', _p),
   'corner bench': DeNoun('Eckbänke', _p),
@@ -369,7 +368,6 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
 /// "Esstisch"): one word is one thing, and no name holds another's word
 /// (GEN-069).
 const Map<String, DeNoun> deObjects = <String, DeNoun>{
-  'chair': DeNoun('Stuhl', _m),
   'bed': DeNoun('Bett', _n),
   // agent draft 2026-12-11 (owner: no vague object names)
   'round rug': DeNoun('Teppich', _m, adj: 'rund'),

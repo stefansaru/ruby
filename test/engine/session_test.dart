@@ -427,17 +427,17 @@ void main() {
     final group = c.clues[6];
     final more = c.clues[7];
 
-    test("GEN-036 the owner's case: the only one beside a chair is "
+    test("GEN-036 the owner's case: the only one beside a stool is "
         'ticked, then crossed', () {
       final s = CaseSession(played);
       expect(s.markOf(only), ClueMark.open, reason: 'Cora not placed');
-      // Cora beside the Kitchen chair, nobody else placed.
+      // Cora beside the Kitchen stool, nobody else placed.
       s.place(2, at(c, 2, 2));
       expect(s.markOf(only), ClueMark.met);
-      // Ben placed, not beside a chair: still met.
+      // Ben placed, not beside a stool: still met.
       s.place(1, at(c, 4, 1));
       expect(s.markOf(only), ClueMark.met);
-      // Anna beside the Garden chair: the tick turns into a cross.
+      // Anna beside the Garden stool: the tick turns into a cross.
       s.place(0, at(c, 3, 4));
       expect(s.markOf(only), ClueMark.broken);
       // Anna lifted: a tick again.

@@ -34,7 +34,7 @@ kind y block dune
 kind k block small rock
 kind i sit picnic blanket
 kind n block sales counter
-kind c sit chair
+kind c sit stool
 grid Beach 7 7
 A.. A.. F.. F.. F.. E.. E..
 A.. Aq. F.. Fc. F.. E.. E..

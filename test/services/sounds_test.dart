@@ -100,7 +100,7 @@ void main() {
       assets: <String>[
         'assets/sounds/place.mp3',
         'assets/sounds/README.txt',
-        'assets/art/objects/chair.png',
+        'assets/art/objects/stool.png',
         'assets/sounds/not_an_effect.wav',
       ],
     );

@@ -139,7 +139,7 @@ clue A is in K''',
     scene:
         '''
 area K Kitchen
-kind c sit chair
+kind c sit stool
 kind t block small table
 grid Home 4 4
 K.. K.. K.. K..
@@ -363,7 +363,7 @@ clue A others any 1''',
     scene:
         '''
 area K Kitchen
-kind c sit chair
+kind c sit stool
 grid Home 4 4
 K.. Kc. K.. K..
 K.. K.. K.. Kc.

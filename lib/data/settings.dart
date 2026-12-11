@@ -241,7 +241,9 @@ const Set<String> climbKinds = <String>{
 /// ([mountedKinds]).
 const Set<String> backedKinds = <String>{
   'bed', 'bunk', 'two-seat sofa', 'long sofa', 'piano', 'bathtub', //
-  'kitchen worktop', 'chair', 'train seat', 'garden bench', //
+  // No chair since 2026-12-11: the stool that took its place is round and
+  // has no back (owner, by multiple choice: "A stool instead").
+  'kitchen worktop', 'train seat', 'garden bench', //
   // The train's, drawn on 2026-12-03 (input/new17): the berth's back is
   // the carriage wall, the paired seats' the window.
   'bunk berth', 'seat pair table', //
@@ -263,7 +265,14 @@ const Set<String> backedKinds = <String>{
 /// garden, park and snowy yard with a fence also lists, makes the upright
 /// and cornered runs, and where no hedge fits (a Pier, a Street, a Jetty,
 /// a Bus Stop, an Alley) the fence only lies across.
-const Set<String> acrossOnly = <String>{'fence'};
+///
+/// The bookcase since 2026-12-11 (owner, after the style pilot, of the
+/// bookcase standing up and down: "The round 3 vertical bookcase is hard to
+/// understand what it is. Let's think of something else instead, maybe a
+/// different long object veritcally"; ruled by multiple choice "Never stand
+/// it"): it lies across only, and a room that needs a long object up and
+/// down takes another long kind it lists.
+const Set<String> acrossOnly = <String>{'fence', 'bookcase'};
 
 /// Long objects with one end fixed to the edge of their area, and the
 /// other end free inside it (GEN-050; owner, 2026-12-01, of a diving board
@@ -544,7 +553,10 @@ bool plankSpans(int r, int k, bool Function(int row, int col) land) =>
 /// three tables in the Cafe; "I would like the room to be more visually
 /// varied and more naturally looking"; ruling "Furniture groups"): a
 /// table gets a chair or a stool beside it, a desk a chair, a sofa a rug
-/// or an armchair. The key is the kind that heads the group, the value the
+/// or an armchair. The chair gave way to the stool on 2026-12-11 (owner,
+/// after the style pilot: "The chair looks horrible", ruled "A stool
+/// instead"): the stool is now the partner of tables and desks alike. The
+/// key is the kind that heads the group, the value the
 /// kinds of one square that may stand beside it, in order. Where a room
 /// lists the head and one of its partners, the head is laid only with a
 /// partner on a free square beside it (orthogonally, in the same room);
@@ -553,12 +565,12 @@ bool plankSpans(int r, int k, bool Function(int row, int col) land) =>
 /// and the long and corner sofas are the same furniture (agent reading of
 /// the ruling, 2026-12-05).
 const Map<String, List<String>> furnitureGroups = <String, List<String>>{
-  'small table': <String>['chair', 'stool'],
-  'long table': <String>['chair', 'stool'],
-  'school desk': <String>['chair'],
-  'corner desk': <String>['chair'],
+  'small table': <String>['stool'],
+  'long table': <String>['stool'],
+  'school desk': <String>['stool'],
+  'corner desk': <String>['stool'],
   // The long desk, placed on 2026-12-11: the same furniture as the desk.
-  'long desk': <String>['chair'],
+  'long desk': <String>['stool'],
   'two-seat sofa': <String>['round rug', 'armchair'],
   'long sofa': <String>['round rug', 'armchair'],
   'corner sofa': <String>['round rug', 'armchair'],
@@ -799,7 +811,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       AreaSpec('Garage', 'av578', must: 'a', grid: 0),
     ],
     <KindSpec>[
-      KindSpec('c', 'chair', sit: true),
+      KindSpec('c', 'stool', sit: true),
       KindSpec('b', 'bed', sit: true, shape: Shape.two),
       KindSpec('r', 'round rug', sit: true),
       KindSpec('t', 'small table', sit: false),
@@ -903,7 +915,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('u', 'umbrella', sit: false),
       KindSpec('p', 'palm', sit: false),
       KindSpec('k', 'small rock', sit: false),
-      KindSpec('c', 'chair', sit: true),
+      KindSpec('c', 'stool', sit: true),
       KindSpec('t', 'small table', sit: false),
       KindSpec('n', 'sales counter', sit: false, shape: Shape.two),
       KindSpec('f', 'fence', sit: false, shape: Shape.three),
@@ -978,7 +990,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('k', 'small rock', sit: false),
       KindSpec('l', 'log', sit: true),
       KindSpec('b', 'boat', sit: true, shape: Shape.two),
-      KindSpec('c', 'chair', sit: true),
+      KindSpec('c', 'stool', sit: true),
       KindSpec('t', 'small table', sit: false),
       KindSpec('r', 'round rug', sit: true),
       KindSpec('f', 'fence', sit: false, shape: Shape.three),
@@ -1073,7 +1085,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('e', 'tree', sit: false),
       KindSpec('s', 'shelf', sit: false),
       KindSpec('t', 'small table', sit: false),
-      KindSpec('c', 'chair', sit: true),
+      KindSpec('c', 'stool', sit: true),
       KindSpec('i', 'bin', sit: false),
       KindSpec('k', 'sales counter', sit: false, shape: Shape.two),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
@@ -1160,7 +1172,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('a', 'tractor', sit: true, shape: Shape.two),
       KindSpec('o', 'cow', sit: false),
       KindSpec('g', 'pig', sit: false),
-      KindSpec('c', 'chair', sit: true),
+      KindSpec('c', 'stool', sit: true),
       KindSpec('t', 'small table', sit: false),
       KindSpec('b', 'bed', sit: true, shape: Shape.two),
       KindSpec('k', 'small rock', sit: false),
@@ -1238,7 +1250,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
     ],
     <KindSpec>[
       KindSpec('d', 'school desk', sit: false),
-      KindSpec('c', 'chair', sit: true),
+      KindSpec('c', 'stool', sit: true),
       KindSpec('m', 'mat', sit: true),
       KindSpec('n', 'garden bench', sit: true),
       KindSpec('e', 'tree', sit: false),
@@ -1399,7 +1411,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       AreaSpec('Bow', 'lnhpay', indoor: false, grid: 0),
     ],
     <KindSpec>[
-      KindSpec('c', 'chair', sit: true),
+      KindSpec('c', 'stool', sit: true),
       KindSpec('b', 'bed', sit: true, shape: Shape.two),
       KindSpec('k', 'crate', sit: false),
       KindSpec('l', 'barrel', sit: false),
@@ -1488,7 +1500,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('f', 'campfire', sit: false),
       KindSpec('k', 'small rock', sit: false),
       KindSpec('t', 'small table', sit: false),
-      KindSpec('c', 'chair', sit: true),
+      KindSpec('c', 'stool', sit: true),
       KindSpec('o', 'long table', sit: false, shape: Shape.two),
       KindSpec('u', 'long bench', sit: true, shape: Shape.three),
       KindSpec('a', 'boat', sit: true, shape: Shape.two),
@@ -1552,7 +1564,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
     ],
     <KindSpec>[
       KindSpec('b', 'bed', sit: true, shape: Shape.two),
-      KindSpec('c', 'chair', sit: true),
+      KindSpec('c', 'stool', sit: true),
       KindSpec('o', 'two-seat sofa', sit: true, shape: Shape.two),
       KindSpec('t', 'small table', sit: false),
       KindSpec('p', 'plant', sit: false),
@@ -1645,7 +1657,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('w', 'swing', sit: true),
       KindSpec('b', 'boat', sit: true, shape: Shape.two),
       KindSpec('t', 'small table', sit: false),
-      KindSpec('c', 'chair', sit: true),
+      KindSpec('c', 'stool', sit: true),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('l', 'long bench', sit: true, shape: Shape.three),
       KindSpec('k', 'sales counter', sit: false, shape: Shape.two),
@@ -1731,7 +1743,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('u', 'statue', sit: false),
       KindSpec('v', 'vase', sit: false),
       KindSpec('o', 'skeleton', sit: false),
-      KindSpec('c', 'chair', sit: true),
+      KindSpec('c', 'stool', sit: true),
       KindSpec('t', 'small table', sit: false),
       KindSpec('p', 'plant', sit: false),
       KindSpec('k', 'sales counter', sit: false, shape: Shape.two),

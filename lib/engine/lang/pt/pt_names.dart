@@ -112,7 +112,6 @@ const Map<String, N> brPlurals = <String, N>{
   'cardboard box': ('caixas de papelão', 'fp'),
   'cargo net': ('redes de carga', 'fp'),
   'cart': ('carrinhos', 'mp'),
-  'chair': ('cadeiras', 'fp'),
   'chimney': ('chaminés', 'fp'),
   'clothes rack': ('araras de roupas', 'fp'),
   'corner bench': ('bancos de canto', 'mp'),
@@ -210,7 +209,6 @@ const Map<String, N> brPlurals = <String, N>{
 };
 
 const Map<String, N> brObjects = <String, N>{
-  'chair': ('cadeira', 'f'),
   'bed': ('cama', 'f'),
   // agent draft 2026-12-11 (owner: no vague object names)
   'round rug': ('tapete redondo', 'm'),

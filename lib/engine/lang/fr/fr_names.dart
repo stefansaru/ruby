@@ -264,7 +264,6 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'cardboard box': FrNoun('cartons', _mp),
   'cargo net': FrNoun('filets de chargement', _mp),
   'cart': FrNoun('charrettes', _fp),
-  'chair': FrNoun('chaises', _fp),
   'chimney': FrNoun('conduits de cheminée', _mp),
   'clothes rack': FrNoun('portants à vêtements', _mp),
   'corner bench': FrNoun("bancs d'angle", _mp),
@@ -363,7 +362,6 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
 /// Objects (`NameKind.object`). Short where it can be: with no drawing an
 /// object's name is written on its square.
 const Map<String, FrNoun> frObjects = <String, FrNoun>{
-  'chair': FrNoun('chaise', _f),
   'bed': FrNoun('lit', _m),
   // agent draft 2026-12-11 (owner: no vague object names)
   'round rug': FrNoun('tapis rond', _m),

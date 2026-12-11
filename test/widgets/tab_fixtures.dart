@@ -73,7 +73,7 @@ area C Rose Garden
 area D Lawn
 area E Path
 kind k block sales counter
-kind c sit chair
+kind c sit stool
 kind s sit slide
 kind w sit swing
 kind y block rose bush
@@ -109,7 +109,7 @@ area L Living Room
 area B Bedroom
 area E Roof Terrace
 kind u sit sunbed
-kind c sit chair
+kind c sit stool
 grid Apartment_Building 5 5
 S.. S.. L.. L.. Eu.
 S.. L.. L.. L.. E..
@@ -142,10 +142,8 @@ AreaTab tabOf(CaseDef c, GridGeometry g, String name) => areaTabs(
 /// the grids of a case side by side, as on the case screen.
 const double boardWidth = 395;
 
-GridGeometry phoneGeometry(CaseDef c, int grid) => GridGeometry(
-  c.grids[grid],
-  Size(boardWidth / c.grids.length, boardWidth),
-);
+GridGeometry phoneGeometry(CaseDef c, int grid) =>
+    GridGeometry(c.grids[grid], Size(boardWidth / c.grids.length, boardWidth));
 
 /// Every tab of every pack case in [language], counted by how it is set
 /// (flat, vertical, cut), how many of the flat ones stand on the bottom of

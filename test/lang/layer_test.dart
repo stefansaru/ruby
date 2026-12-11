@@ -404,11 +404,11 @@ silent V Vera f''');
     }
     // The plain sentence is the marked one without its links.
     final c = parseCase(starterCase);
-    // The case has one chair: "the chair" (GEN-074, 2026-12-05).
-    expect(describeClue(c, c.clues.first), 'She was on the **chair**.');
+    // The case has one stool: "the stool" (GEN-074, 2026-12-05).
+    expect(describeClue(c, c.clues.first), 'She was on the **stool**.');
     expect(
       words.clue(c, c.clues.first, Mode.detective),
-      'She was [[on|on]] the **[[obj:sit:chair|chair]]**.',
+      'She was [[on|on]] the **[[obj:sit:stool|stool]]**.',
     );
   });
 }

@@ -38,17 +38,17 @@ solution A=1:1:2 B=1:2:1 E=1:3:4 V=1:4:3
 ''';
 
 /// A home of four by four: two long benches lying across in the area
-/// [benches] is in ("Hall" indoors or "Garden" outdoors), three chairs side
+/// [benches] is in ("Hall" indoors or "Garden" outdoors), three stools side
 /// by side along the bottom in the other.
-String twoBenches(String benches, String chairs) =>
+String twoBenches(String benches, String stools) =>
     '''
 case test-variants
 title The Two Benches
 setting home
 area H $benches
-area G $chairs
+area G $stools
 kind i sit long bench
-kind c sit chair
+kind c sit stool
 grid Home 4 4
 Hi1 Hi1 Hi1 G..
 H.. H.. H.. G..
@@ -83,14 +83,14 @@ void main() {
     final c = parseCase(twoBenches('Hall', 'Garden'));
     int at(int r, int k) => c.grids.first.cellAt[r - 1][k - 1];
     final v = variantsOf(c);
-    // Until 2026-12-02 the third chair came between two of both drawings.
+    // Until 2026-12-02 the third stool came between two of both drawings.
     expect(<int?>[v[at(4, 1)], v[at(4, 2)], v[at(4, 3)]], <int>[0, 1, 0]);
   });
 
   test('APP-UX-013 a one-square kind drawn three times takes all three in '
       'a room, and touching ones still differ (TODO 228)', () {
     expect(drawingsOfOne('control desk'), 3);
-    expect(drawingsOfOne('chair'), 2);
+    expect(drawingsOfOne('stool'), 2);
     final c = parseCase(threeDesks);
     int at(int r, int k) => c.grids.first.cellAt[r - 1][k - 1];
     final v = variantsOf(c);

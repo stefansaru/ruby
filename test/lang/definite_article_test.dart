@@ -14,14 +14,14 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/objects.dart';
 import 'package:ruby/engine/story.dart';
 
-/// Two chairs, one rug, one sofa of two squares, one car of two squares.
+/// Two stools, one rug, one sofa of two squares, one car of two squares.
 const String _home = '''
 case test-the
 title The Quiet Kitchen
 setting home
 area K Kitchen
 area G Garden
-kind c sit chair
+kind c sit stool
 kind r sit round rug
 kind s sit two-seat sofa
 kind b sit car
@@ -61,7 +61,7 @@ String plain(String s) => stripLinks(s).replaceAll('**', '');
 void main() {
   final c = parseCase(_home);
   int kind(String name) => c.kinds.indexWhere((ObjectKind k) => k.name == name);
-  final chair = kind('chair');
+  final stool = kind('stool');
   final rug = kind('round rug');
   final sofa = kind('two-seat sofa');
   final car = kind('car');
@@ -74,8 +74,8 @@ void main() {
       plain(w.clue(c, clue, mode));
 
   group('GEN-074 the one object of its kind', () {
-    test('GEN-074 a multi-square object counts once; two chairs are two', () {
-      expect(objectCount(c, chair), 2);
+    test('GEN-074 a multi-square object counts once; two stools are two', () {
+      expect(objectCount(c, stool), 2);
       expect(objectCount(c, rug), 1);
       expect(objectCount(c, sofa), 1);
       expect(objectCount(c, car), 1);
@@ -84,7 +84,7 @@ void main() {
 
     test('GEN-074 English says "the" for the one, "a" for two or more', () {
       expect(say(en, Is(anna, OnKind(rug))), 'She was on the round rug.');
-      expect(say(en, Is(anna, OnKind(chair))), 'She was on a chair.');
+      expect(say(en, Is(anna, OnKind(stool))), 'She was on a stool.');
       expect(
         say(en, Is(anna, BesideKind(sofa))),
         'She was beside the two-seat sofa.',
@@ -113,7 +113,7 @@ void main() {
       // after "pe" and "lângă".
       expect(say(ro, Is(anna, BesideKind(car))), 'Era lângă mașină.');
       expect(say(ro, Is(anna, OnKind(rug))), 'Era pe covorul rotund.');
-      expect(say(ro, Is(anna, OnKind(chair))), 'Era pe un scaun.');
+      expect(say(ro, Is(anna, OnKind(stool))), 'Era pe un taburet.');
       expect(
         say(ro, Is(anna, BesideKind(sofa))),
         'Era lângă canapeaua de două locuri.',
@@ -274,7 +274,7 @@ void main() {
       expect(en.objectUseLines(c, car, Mode.detective), <String>[
         'People can be inside it, in the front or the back.',
       ]);
-      expect(en.objectUseLines(c, chair, Mode.detective), <String>[
+      expect(en.objectUseLines(c, stool, Mode.detective), <String>[
         'People can stand on it.',
       ]);
       expect(en.objectUseLines(c, table, Mode.detective), <String>[

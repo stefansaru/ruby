@@ -118,7 +118,7 @@ class Names {
       // A row of a grid: "Kc. Ld1 B..", an area, a kind and an instance per
       // square. The witness counts the objects of each kind itself: the
       // squares of one instance are one object, "." is an object alone
-      // (GEN-074: one alone is "the chair").
+      // (GEN-074: one alone is "the stool").
       if (grids.isNotEmpty &&
           !_keywords.contains(t[0]) &&
           t.every((String x) => x.length == 3)) {
@@ -249,7 +249,7 @@ class Names {
   /// person in it (GEN-078).
   bool cats = false;
 
-  /// "the chair" when the case has one, else "a chair" (GEN-074).
+  /// "the stool" when the case has one, else "a stool" (GEN-074).
   String an(String code, {bool denied = false}) => objects[code] == 1
       ? 'the ${kind[code]}'
       : _an(kind[code]!, denied: denied);
@@ -271,7 +271,7 @@ const Set<String> _vehicles = <String>{
   'wagon', 'sleigh', 'toboggan',
 };
 
-/// "a chair", "an armchair"; and for the objects whose name is a plural,
+/// "a stool", "an armchair"; and for the objects whose name is a plural,
 /// "some reeds", or "any reeds" after "not" (2026-12-01; the mail bags
 /// since 2026-12-04). The witness keeps its own list of such names.
 String _an(String noun, {bool denied = false}) {
@@ -422,7 +422,7 @@ List<String> faults(
       case 'count':
         final count = int.parse(t[2]);
         if (count == 0 && thing != null && t[3] != 'not') {
-          // "No one was on a chair, and the ruby wasn't there either."
+          // "No one was on a stool, and the ruby wasn't there either."
           // (owner, 2026-12-08, the en-US book review); "No cat" for the
           // cats (owner, 2026-12-09, R29).
           must(story.one == 'cat' ? 'No cat ' : 'No one ');
@@ -743,7 +743,7 @@ void _checkerTest() {
     final n = Names('''
 area K Kitchen
 area G Garden
-kind c sit chair
+kind c sit stool
 kind t block small table
 person A Anna f
 person B Ben m
@@ -779,11 +779,11 @@ silent V Vera f
     wrong('A is col 3', 'She was in column 2.');
     wrong('A is col 3', 'She was in column C.');
     wrong('A is row 3', 'She was in row 2.');
-    wrong('A is on c', 'She was beside a chair.');
-    wrong('A is beside t', 'She was beside a chair.');
+    wrong('A is on c', 'She was beside a stool.');
+    wrong('A is beside t', 'She was beside a stool.');
     right('* more K G', 'More people were in the Kitchen than in the Garden.');
     wrong('* more G K', 'More people were in the Kitchen than in the Garden.');
-    wrong('* count 2 on c', 'Exactly 3 people were on a chair.');
+    wrong('* count 2 on c', 'Exactly 3 people were on a stool.');
     right('A others m 0', 'She had no other man in her area.');
     wrong('A others m 1', 'She had no other man in her area.');
     wrong('A others f 2', 'She had exactly 2 other men in her area.');
@@ -812,49 +812,49 @@ silent V Vera f
     story(
       Story.cats,
       '* count 2 on c',
-      'Counting the mouse, exactly 2 were on a chair.',
+      'Counting the mouse, exactly 2 were on a stool.',
     );
     story(
       Story.cats,
       '* count 2 on c',
-      'Exactly 2 cats were on a chair.',
+      'Exactly 2 cats were on a stool.',
       ok: false,
     );
     story(
       Story.cats,
       'A is line row c',
-      'She had a chair in her row, but was not on it.',
+      'She had a stool in her row, but was not on it.',
     );
     story(
       Story.cats,
       'A is line row c',
-      'She had a chair in her row.',
+      'She had a stool in her row.',
       ok: false,
     );
     story(Story.cats, 'A is line row t', 'She had a small table in her row.');
-    story(Story.cats, '* group f on c', 'Every female was on a chair.');
-    story(Story.christmas, '* group m on c', 'Every boy was on a chair.');
+    story(Story.cats, '* group f on c', 'Every female was on a stool.');
+    story(Story.christmas, '* group m on c', 'Every boy was on a stool.');
     story(
       Story.christmas,
       '* group m on c',
-      'Every man was on a chair.',
+      'Every man was on a stool.',
       ok: false,
     );
     story(
       Story.christmas,
       '* count 2 on c',
-      'Counting the star, exactly 2 were on a chair.',
+      'Counting the star, exactly 2 were on a stool.',
     );
     story(
       Story.christmas,
       'A only on c',
-      'She was the only character who was on a chair; the star was not on a '
-          'chair.',
+      'She was the only character who was on a stool; the star was not on a '
+          'stool.',
     );
     story(
       Story.christmas,
       'A only on c',
-      'She was the only person who was on a chair.',
+      'She was the only person who was on a stool.',
       ok: false,
     );
   });

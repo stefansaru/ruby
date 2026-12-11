@@ -51,7 +51,7 @@ frGlossary = <String, (String, String)>{
   'on': (
     'Sur',
     '**Sur** un objet veut dire sur sa case. On peut être sur certains '
-        "objets : une chaise, un lit, un tapis. D'autres, comme une "
+        "objets : un tabouret, un lit, un tapis. D'autres, comme une "
         'table, remplissent leur case et personne ne peut y être.',
   ),
   'beside': (
@@ -239,7 +239,7 @@ const String frOnCats =
     // bibliothèque » could be the small one (ChatGPT review, 2026-12-07).
     // « Être dans ..., c'est comme être dessus » follows the English "Being
     // in ... counts as being on it" (owner, 2026-12-08).
-    "d'objets : une chaise, une bibliothèque haute, un arbre. Être **dans** "
+    "d'objets : un tabouret, une bibliothèque haute, un arbre. Être **dans** "
     'un arbre, un '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     "carton ou un panier, c'est comme être dessus. D'autres, comme une "

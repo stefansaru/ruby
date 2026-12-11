@@ -271,7 +271,7 @@ area K Kitchen
 area H Hall
 area B Bedroom
 area T Bathroom
-kind c sit chair
+kind c sit stool
 kind t block small table
 grid Downstairs 3 3
 K.. K.. H..

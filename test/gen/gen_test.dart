@@ -313,9 +313,10 @@ void main() {
     // A hedge covers two squares in a line or three round a corner;
     // nothing else has two shapes. A fence runs straight, and only across
     // (GEN-046 as amended on 2026-12-03; owner: "Hedge instead"): until
-    // then it turned corners too.
+    // then it turned corners too. The bookcase lies only across since
+    // 2026-12-11 (owner: "Never stand it").
     expect(objectShapes('fence'), <Shape>[Shape.three]);
-    expect(acrossOnly, <String>{'fence'});
+    expect(acrossOnly, <String>{'fence', 'bookcase'});
     expect(objectShapes('hedge'), <Shape>[Shape.two, Shape.ell]);
     expect(
       <String>{
@@ -327,7 +328,7 @@ void main() {
     );
     expect(objectSquareCounts('fence'), <int>[3]);
     expect(objectSquareCounts('hedge'), <int>[2, 3]);
-    expect(objectSquareCounts('chair'), <int>[1]);
+    expect(objectSquareCounts('stool'), <int>[1]);
     expect(objectSquareCounts('bed'), <int>[2]);
     expect(objectSquares('hedge'), 3);
     expect(objectSquares('no such thing'), 1);
@@ -846,7 +847,7 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
           }
           if (long.isNotEmpty) withLong++;
           kinds.forEach((int area, Set<int> mine) {
-            // A partner laid with a head of its furniture group (a chair
+            // A partner laid with a head of its furniture group (a stool
             // with a table, GEN-072, 2026-12-05) comes beyond the area's
             // few kinds.
             final names = <String>{for (final k in mine) scene.kinds[k].name};

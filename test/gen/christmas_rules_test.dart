@@ -369,15 +369,15 @@ void main() {
         'wagon', 'sleigh', 'toboggan',
       });
       const sleighKind = KindSpec('s', 'sleigh', sit: true);
-      const chair = KindSpec('c', 'chair', sit: true);
+      const stool = KindSpec('c', 'stool', sit: true);
       for (final m in christmasCast) {
         expect(
           m.mayBeOn(sleighKind),
           m.stays == Stays.anywhere,
           reason: m.name,
         );
-        // A chair keeps only the reindeer off (problem 106).
-        expect(m.mayBeOn(chair), m.stays != Stays.animalPlaces, reason: m.name);
+        // A stool keeps only the reindeer off (problem 106).
+        expect(m.mayBeOn(stool), m.stays != Stays.animalPlaces, reason: m.name);
       }
       Person cast(String id) {
         final m = christmasCast.firstWhere((CastMember m) => m.id == id);
@@ -398,25 +398,25 @@ void main() {
       const yard = <AreaSpec>[AreaSpec('Square', 'x', indoor: false)];
       // Outdoors only, but a sleigh: both rules are written, with no room.
       final rules = christmasBarred(people, yard, <KindSpec>[
-        chair,
+        stool,
         sleighKind,
       ]);
       expect(rules, hasLength(2));
       for (final r in rules) {
         expect(r.areas, isEmpty);
       }
-      // The reindeer off the chair and the sleigh, Frosty off the sleigh.
+      // The reindeer off the stool and the sleigh, Frosty off the sleigh.
       expect(rules[0].kinds, <int>[0, 1]);
       expect(rules[1].kinds, <int>[1]);
-      final chairOnly = christmasBarred(people, yard, <KindSpec>[chair]);
-      expect(chairOnly, hasLength(1));
-      expect(chairOnly.single.rule, BarredRule.animals);
-      // Without a reindeer, a chair keeps nobody off.
+      final stoolOnly = christmasBarred(people, yard, <KindSpec>[stool]);
+      expect(stoolOnly, hasLength(1));
+      expect(stoolOnly.single.rule, BarredRule.animals);
+      // Without a reindeer, a stool keeps nobody off.
       expect(
         christmasBarred(
           <Person>[cast('S'), cast('F'), lost],
           yard,
-          <KindSpec>[chair],
+          <KindSpec>[stool],
         ),
         isEmpty,
       );
@@ -425,7 +425,12 @@ void main() {
     test('GEN-071 a reindeer stands only on ground-like things (problem '
         '106, "Ground-like things only")', () {
       expect(reindeerGround, <String>{
-        'round rug', 'long rug', 'hay bale', 'log', 'fallen tree', 'footbridge', //
+        'round rug',
+        'long rug',
+        'hay bale',
+        'log',
+        'fallen tree',
+        'footbridge', //
       });
       final reindeer = christmasCast.firstWhere((m) => m.name == 'Dasher');
       final frosty = christmasCast.firstWhere((m) => m.name == 'Frosty');
@@ -442,12 +447,13 @@ void main() {
         expect(santa.mayBeOn(k), isTrue, reason: k.name);
       }
       // The owner's list: each a sit-on thing of some Christmas place, and
-      // the chair of problem 106 not among them.
+      // the seat of problem 106 (a chair then, the stool since 2026-12-11)
+      // not among them.
       for (final name in reindeerGround) {
         expect(names[name]?.sit, isTrue, reason: name);
       }
       for (final name in <String>[
-        'chair', 'stool', 'armchair', 'garden bench', 'corner bench', //
+        'stool', 'armchair', 'garden bench', 'corner bench', //
         'long bench', 'two-seat sofa', 'bed', 'coffee sacks', 'sleigh',
       ]) {
         expect(reindeer.mayBeOn(names[name]!), isFalse, reason: name);

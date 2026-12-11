@@ -111,7 +111,7 @@ person T Tinsel m
 silent ? Star m''';
 
 const String _kinds = '''
-kind c sit chair
+kind c sit stool
 kind a sit armchair
 kind t block table
 kind l block long table''';
@@ -310,7 +310,7 @@ String formOf(CaseDef c, Clue clue) {
 // ---------------------------------------------------------------------
 
 /// Every square test, on the kinds and areas of the catalogue's case:
-/// chair (0) and armchair (1) can be stood on, table (2) and long table
+/// stool (0) and armchair (1) can be stood on, table (2) and long table
 /// (3) block.
 List<CellTest> catalogueTests({required bool two}) => <CellTest>[
   const InArea(<int>{0}),

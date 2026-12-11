@@ -10,8 +10,10 @@ enum Back { left, right }
 
 /// Where the back is in each drawing of an object with a back
 /// ([backedKinds]): the headboard of a bed, the backrest of a sofa, a
-/// chair, a seat or a bench, the body of a piano, the taps of a bath, the
-/// splashback of a worktop; and the window of a window seat standing
+/// seat or a bench, the body of a piano, the taps of a bath, the
+/// splashback of a worktop (the chair's two drawings went with the chair
+/// on 2026-12-11: the round stool that took its place has no back); and
+/// the window of a window seat standing
 /// ([windowSeatKinds], GEN-080), which turns to its outer wall instead of
 /// the nearer one. By the drawing's name under `assets/art/`.
 ///
@@ -53,8 +55,6 @@ const Map<String, Back> drawnBacks = <String, Back>{
   'wide/window_seat_v1': Back.left,
   'wide/window_seat_v2': Back.left,
   'objects/bunk': Back.right,
-  'objects/chair': Back.left,
-  'objects/chair_2': Back.left,
   'objects/train_seat': Back.left,
   'objects/train_seat_2': Back.right,
   'objects/garden_bench': Back.right,

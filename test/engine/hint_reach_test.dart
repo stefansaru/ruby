@@ -72,7 +72,7 @@ area E Clearing
 kind v block big rock
 kind l sit log
 kind f block fence
-kind c sit chair
+kind c sit stool
 kind e block pine tree
 kind u block bush
 grid Forest 6 6

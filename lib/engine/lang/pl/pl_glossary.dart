@@ -56,7 +56,7 @@ plGlossary = <String, (String, String)>{
   'on': (
     'Na obiekcie',
     '**Na** obiekcie (albo **w** nim: w aucie, w łódce) znaczy: na jego '
-        'polu. Na niektórych obiektach ktoś może być: na krześle, łóżku, '
+        'polu. Na niektórych obiektach ktoś może być: na stołku, łóżku, '
         'dywanie. Inne, jak stół, zajmują całe pole i nikt nie może tam '
         'być.',
   ),
@@ -255,7 +255,7 @@ const String plOnCats =
     '**Na** obiekcie znaczy: na polu, które ten obiekt zajmuje. Kot może '
     // "liczy się tak, jakby był na tym obiekcie", the English "counts as
     // being on it" (owner, 2026-12-08).
-    'być na krześle, na wysokiej biblioteczce albo na drzewie. Kot **w** '
+    'być na stołku, na wysokiej biblioteczce albo na drzewie. Kot **w** '
     'kartonie lub **w** koszyku liczy się tak, jakby był na tym obiekcie. Inne, jak '
     'kominek, zajmują całe pole i żaden kot nie może tam być. Koty nie '
     'wchodzą do wody.';

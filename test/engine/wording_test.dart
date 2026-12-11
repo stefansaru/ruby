@@ -13,7 +13,7 @@ void main() {
     expect(say('A is in K'), 'She was in the **Kitchen**.');
     expect(say('A is in K|G'), 'She was in the **Kitchen** or the **Garden**.');
     expect(say('B is not in H'), 'He was **not** in the **Hall**.');
-    expect(say('A is on c'), 'She was on a **chair**.');
+    expect(say('A is on c'), 'She was on a **stool**.');
     expect(say('B is beside e'), 'He was beside a **tree**.');
     expect(
       say('B is not beside t'),
@@ -58,8 +58,8 @@ void main() {
     );
     expect(
       say('A only on c'),
-      'She was the **only** person who was on a **chair**; the ruby was '
-      '**not** on a **chair**.',
+      'She was the **only** person who was on a **stool**; the ruby was '
+      '**not** on a **stool**.',
     );
     expect(
       say('D allothers border'),
@@ -68,11 +68,11 @@ void main() {
     );
     expect(
       say('* count 2 on c'),
-      'Counting the ruby, exactly **2** were on a **chair**.',
+      'Counting the ruby, exactly **2** were on a **stool**.',
     );
     expect(
       say('* count 1 on c'),
-      'Counting the ruby, exactly **1** was on a **chair**.',
+      'Counting the ruby, exactly **1** was on a **stool**.',
     );
     expect(
       say('* more G K'),
@@ -81,7 +81,7 @@ void main() {
     );
     expect(
       say('* group hat on c'),
-      'Everyone **with** a **hat** was on a **chair**.',
+      'Everyone **with** a **hat** was on a **stool**.',
     );
     expect(
       say('* group f not border'),
@@ -91,7 +91,7 @@ void main() {
     // number, and a denied group starts with "Nobody".
     expect(
       say('* count 0 on c'),
-      "**No one** was on a **chair**, and the ruby wasn't there either.",
+      "**No one** was on a **stool**, and the ruby wasn't there either.",
     );
     expect(
       say('* group hat not border'),

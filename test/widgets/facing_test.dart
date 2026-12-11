@@ -165,8 +165,14 @@ void main() {
       ]),
     );
     expect(nearerWall(c, groupOf(c, 'train seat')), Back.left);
-    expect(mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat'), isFalse);
-    expect(mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat_2'), isTrue);
+    expect(
+      mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat'),
+      isFalse,
+    );
+    expect(
+      mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat_2'),
+      isTrue,
+    );
     // A seat between two area borders, as near each (Second Class on its
     // left, First Class on its right): drawn as it is.
     c = parseCase(
@@ -179,8 +185,14 @@ void main() {
       ], 'area C Second Class'),
     );
     expect(nearerWall(c, groupOf(c, 'train seat')), isNull);
-    expect(mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat'), isFalse);
-    expect(mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat_2'), isFalse);
+    expect(
+      mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat'),
+      isFalse,
+    );
+    expect(
+      mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat_2'),
+      isFalse,
+    );
     // A bed lying down at column 3, the Sleeper's wall on its right: the
     // drawing of a bed down is a front view, which no mirror turns.
     c = parseCase(
@@ -230,7 +242,10 @@ void main() {
     // column, an area border on its left on one row and the grid's edge
     // on its right on both.
     expect(
-      nearerWall(parseCase(couchEdge), groupOf(parseCase(couchEdge), 'two-seat sofa')),
+      nearerWall(
+        parseCase(couchEdge),
+        groupOf(parseCase(couchEdge), 'two-seat sofa'),
+      ),
       Back.right,
     );
     var c = parseCase(
@@ -388,7 +403,12 @@ silent V Victor m
     );
     // Not a window seat, or a drawing with no band: not moved.
     expect(
-      windowSeatShift(right, groupOf(right, 'two-seat sofa'), 'wide/two-seat_sofa_h1', wall),
+      windowSeatShift(
+        right,
+        groupOf(right, 'two-seat sofa'),
+        'wide/two-seat_sofa_h1',
+        wall,
+      ),
       isNull,
     );
     expect(windowSeatShift(right, r, 'wide/window_seat', wall), isNull);
@@ -586,7 +606,7 @@ silent V Victor m
       'couch_edge': couchEdge,
       'bed': pick(casePacks['normal']!, 'bed'),
       'two-seat sofa': pick(casePacks['hard']!, 'long sofa'),
-      'chair': pick(casePacks['easy']!, 'chair'),
+      // No chair since 2026-12-11: the stool in its place has no back.
       // APP-UX-013: the long bench drawn 0.45 of a square deep (2026-12-06).
       'long_bench': pick(casePacks['normal']!, 'long bench'),
       // GEN-080: a Cats case with a window seat standing on an outer wall

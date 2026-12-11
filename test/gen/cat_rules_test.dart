@@ -121,7 +121,7 @@ void main() {
         'a bathtub', () {
       for (final yes in <String>[
         'tree', 'cat tree', 'bookcase', 'cardboard box', 'boat', 'raft', //
-        'footbridge', 'chair', 'bed',
+        'footbridge', 'stool', 'bed',
         // Since 2026-12-05 (GEN-073 and the vehicles ruling).
         'small table', 'sales counter', 'bus',
         // Owner, 2026-12-07, problem 122: "I think they should be able to
@@ -149,8 +149,9 @@ void main() {
       // bench and the desk. Thirteen more with the Steam Train and the
       // Grand Hotel in Cats mode (2026-12-11): the train's seats, berths,
       // sacks, suitcase, luggage rack, pine tree and fallen tree, and four
-      // furniture tops.
-      expect(catCanBeOn.values.where((bool b) => b).length, 96);
+      // furniture tops. One fewer since 2026-12-11: the chair's row went
+      // with the chair (owner: "A stool instead"; the stool keeps its own).
+      expect(catCanBeOn.values.where((bool b) => b).length, 95);
       // The statue is a cat's seat, not a furniture top: a Cats case writes
       // it `sit`; people keep it blocked.
       final statue = catSettings

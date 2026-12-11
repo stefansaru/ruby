@@ -336,7 +336,7 @@ void main() {
             child: Column(
               children: <Widget>[
                 ObjectCard(name: 'fence', sit: false, mode: Mode.cat),
-                ObjectCard(name: 'chair', sit: true),
+                ObjectCard(name: 'stool', sit: true),
               ],
             ),
           ),
@@ -346,11 +346,11 @@ void main() {
       final fence = tester.getRect(
         find.byKey(const ValueKey<String>('object-fence-drawing-0')),
       );
-      final chair = tester.getRect(
-        find.byKey(const ValueKey<String>('object-chair-drawing-0')),
+      final stool = tester.getRect(
+        find.byKey(const ValueKey<String>('object-stool-drawing-0')),
       );
-      expect(fence.height, chair.height);
-      expect(fence.width, greaterThan(2 * chair.width));
+      expect(fence.height, stool.height);
+      expect(fence.width, greaterThan(2 * stool.width));
       expect(fence.width, lessThanOrEqualTo(objectDrawingMostWidth));
     });
   });
@@ -438,7 +438,10 @@ void main() {
         await _save(tester, dir, '${name}_5_glossary_long');
         await _type(
           tester,
-          words.name(NameKind.object, 'two-seat sofa').substring(0, 3).toUpperCase(),
+          words
+              .name(NameKind.object, 'two-seat sofa')
+              .substring(0, 3)
+              .toUpperCase(),
         );
         await _save(tester, dir, '${name}_6_glossary_search');
         Navigator.of(tester.element(find.byType(GlossaryScreen))).pop();

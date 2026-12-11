@@ -86,7 +86,7 @@ void main() {
       'solution A=1:2:1 B=1:1:4 C=1:3:5 D=1:4:3 E=1:5:2',
     ]);
     final s = CaseSession(c);
-    // Anna on her chair and Ben in the Garden: their rows and columns are
+    // Anna on her stool and Ben in the Garden: their rows and columns are
     // crossed.
     s
       ..place(0, c.solution![0])
@@ -249,7 +249,7 @@ void main() {
       expect(into.height, closeTo(g.cell * headShare, 1e-6));
       if (c.cells[c.solution![p]].kind >= 0) onObject++;
     }
-    // Anna and Cora stand on chairs.
+    // Anna and Cora stand on stools.
     expect(onObject, 2);
   });
 }

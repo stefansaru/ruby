@@ -2573,7 +2573,7 @@ where it is at the top (a front view), no mirror moves it.
 | piano | body top (h, keyboard to the front); body left, keys and stool right (v1, v2) | v only | backed |
 | bathtub | taps left (h1, h2); top (v1, v2) | h only | backed: taps go to a wall |
 | kitchen worktop | splashback top (h, front views); left, doors right (v1, v2) | v only | backed |
-| chair | backrest left, facing right (both drawings) | yes | backed |
+| chair | backrest left, facing right (both drawings); gone since 2026-12-11 with the kind (owner: "A stool instead"; the round stool has no back) | - | - |
 | train seat | blue: back left, facing right; red (`train_seat_2`): back right, facing left | yes | backed |
 | garden bench | green: back right, facing down left; orange (`garden_bench_2`): back left, facing down right | yes | backed |
 | armchair | front views, back at the top (both) | no | not backed: cannot be fixed by mirroring |

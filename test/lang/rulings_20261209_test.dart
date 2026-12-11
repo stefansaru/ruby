@@ -144,7 +144,7 @@ void main() {
     expect(en.objectSits('car'), 'Someone can be in it.');
     expect(en.objectSits('canoe'), 'Someone can be in it.');
     expect(en.objectSits('tent'), 'Someone can be in it.');
-    expect(en.objectSits('chair'), 'Someone can be on it.');
+    expect(en.objectSits('stool'), 'Someone can be on it.');
     expect(en.objectSits('car', mode: Mode.cat), 'A cat can be on it.');
     expect(wordings[Language.de]!.objectSits('car'), 'Jemand kann darin sein.');
     expect(ro.objectSits('car'), 'Se poate sta în ea.');

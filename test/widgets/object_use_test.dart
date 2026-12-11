@@ -17,7 +17,7 @@ case usecard
 title Use card
 setting home
 area L Living Room
-kind a sit chair
+kind a sit stool
 kind b block small table
 grid Home 4 4
 La. Lb. L.. L..

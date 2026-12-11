@@ -53,7 +53,7 @@ void main() {
     final cafe = parseCase(
       _cafe
           .replaceFirst('area N Nap Room', 'area N Cafe Room')
-          .replaceFirst('kind b sit cat bed', 'kind b sit chair'),
+          .replaceFirst('kind b sit cat bed', 'kind b sit stool'),
     );
     expect(ro.name(NameKind.area, 'Cafe Room'), 'Cafenea');
     expect(_plain(ro.clue(cafe, cafe.clues[0], Mode.cat)), 'Era în cafenea.');
@@ -66,7 +66,10 @@ void main() {
   test('the Spanish tabs say the room: "Sala de siesta", "Sala de juegos"', () {
     expect(es.name(NameKind.area, 'Nap Room'), 'Sala de siesta');
     expect(es.name(NameKind.area, 'Play Room'), 'Sala de juegos');
-    expect(_plain(es.clue(c, c.clues[0], Mode.cat)), contains('Sala de siesta'));
+    expect(
+      _plain(es.clue(c, c.clues[0], Mode.cat)),
+      contains('Sala de siesta'),
+    );
   });
 
   test('no language names a room by the word of what is done or kept '

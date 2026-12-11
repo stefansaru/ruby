@@ -17,7 +17,7 @@ import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/term_picture.dart';
 
-/// A small case of [setting] with two chairs and a window.
+/// A small case of [setting] with two stools and a window.
 String _case(String setting) =>
     '''
 case test-period-$setting
@@ -25,7 +25,7 @@ title The Period
 setting $setting
 area K Kitchen
 area G Garden
-kind c sit chair
+kind c sit stool
 grid Home 3 3
 Kc. K.. G..
 K.. K.. G..
@@ -145,8 +145,8 @@ void main() {
       final grass = floorOf('Field', 'camp');
       final parlour = floorOf('Parlour', 'cabin');
       final art = Art(<String, ui.Image>{
-        'objects/chair': shared,
-        'storybook/objects/chair': story,
+        'objects/stool': shared,
+        'storybook/objects/stool': story,
         'vintage/objects/car': vintage,
         'wide/bed': wide,
         'floors/$grass': floor,
@@ -157,11 +157,11 @@ void main() {
         'storybook/tops/teapot': story,
       });
       // The override wins for its period and not for another.
-      expect(art.object('chair', 0, Period.storybook), same(story));
-      expect(art.object('chair', 0, Period.today), same(shared));
-      expect(art.object('chair', 0, Period.vintage), same(shared));
+      expect(art.object('stool', 0, Period.storybook), same(story));
+      expect(art.object('stool', 0, Period.today), same(shared));
+      expect(art.object('stool', 0, Period.vintage), same(shared));
       // No period asked: the shared drawing only, as before.
-      expect(art.object('chair'), same(shared));
+      expect(art.object('stool'), same(shared));
       expect(art.object('car'), isNull);
       expect(art.object('car', 0, Period.today), isNull);
       expect(art.object('car', 0, Period.vintage), same(vintage));
@@ -174,7 +174,7 @@ void main() {
       expect(art.top('teapot', Period.storybook), same(story));
       expect(art.top('teapot', Period.today), same(shared));
       // A name keeps its shared form whichever folder its drawing is in.
-      expect(art.objectName('chair', 1, Period.storybook), 'objects/chair');
+      expect(art.objectName('stool', 1, Period.storybook), 'objects/stool');
       // A floor follows the place's period.
       expect(art.floor('Field', 'camp'), same(floor));
       expect(art.floor('Parlour', 'cabin'), same(storyFloor));
@@ -193,8 +193,8 @@ void main() {
         ),
       ))!;
       Art.loaded.value = Art(<String, ui.Image>{
-        'objects/chair': shared,
-        'storybook/objects/chair': story,
+        'objects/stool': shared,
+        'storybook/objects/stool': story,
         'objects/window': window,
       });
       final everyday = parseCase(_case('home'));
@@ -214,15 +214,15 @@ void main() {
       expect(drawn, isNot(contains(same(shared))));
       expect(drawn, contains(same(window)));
 
-      // The object's card shows what the board shows (the two chairs may be
+      // The object's card shows what the board shows (the two stools may be
       // one drawing mirrored).
       final art = Art.loaded.value!;
       expect(
-        drawingsOfObject(art, 'chair', christmas).map((d) => d.image).toSet(),
+        drawingsOfObject(art, 'stool', christmas).map((d) => d.image).toSet(),
         <ui.Image>{story},
       );
       expect(
-        drawingsOfObject(art, 'chair', everyday).map((d) => d.image).toSet(),
+        drawingsOfObject(art, 'stool', everyday).map((d) => d.image).toSet(),
         <ui.Image>{shared},
       );
     },

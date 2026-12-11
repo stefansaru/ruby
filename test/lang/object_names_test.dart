@@ -89,7 +89,6 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'bed / cat bed',
     'bed / flower bed',
     'cat tree / tree',
-    'chair / sunbed',
     'fallen tree / tree',
     'log / log pile',
     'pine tree / tree',
@@ -145,7 +144,6 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'sleigh / toboggan',
     // The owner's own names, the overlap allowed (2026-12-06, TODO 261).
     'bank teller counter / service counter',
-    'camp chair / chair',
     'drying rack / shelf',
   },
   'es': <String>{

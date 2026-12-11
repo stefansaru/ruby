@@ -30,17 +30,17 @@ const Map<String, String> ptptLessons = <String, String>{
   // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
   "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.":
       'Descobre o quadrado de cada um. Exatamente um deles estava sozinho com {V} numa [[area|área]]: é {culprit:g}.',
-  '{A} was on a chair':
+  '{A} was on a stool':
   // ChatGPT review, 2026-12-07: the one chair (GEN-074).
-      '{A:S} estava na cadeira',
-  '**On** an object means being on the square that holds it. This scene has one chair, in the Kitchen.':
+      '{A:S} estava no banquinho',
+  '**On** an object means being on the square that holds it. This scene has one stool, in the Kitchen.':
   // ChatGPT + Gemini (second opinion), 2026-12-06: "esta cena" read as a
   // film's.
-      'Estar **num** objeto quer dizer estar no quadrado onde ele fica. Aqui só há uma cadeira, na Cozinha.',
+      'Estar **num** objeto quer dizer estar no quadrado onde ele fica. Aqui só há um banquinho, na Cozinha.',
   'Place {A}':
       'Coloca {A}',
-  "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the chair.":
-      'A carta {A:de} tem a moldura grossa: o próximo quadrado em que tocares será {A:de}. Toca na cadeira.',
+  "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the stool.":
+      'A carta {A:de} tem a moldura grossa: o próximo quadrado em que tocares será {A:de}. Toca no banquinho.',
   'Place {B}':
       'Coloca {B}',
   'Place {C}':
@@ -207,17 +207,17 @@ const Map<String, String> ptptLessons = <String, String>{
   '{C} was in a corner. {A} was one row below {C} and to the left of {C}. So {C} is not in the bottom row, nor in column 1.':
       '{C:S} estava num canto. {A:S} estava uma linha abaixo e à esquerda {C:de}. Então {C} não está na última linha, nem na coluna 1.',
   // ---- lesson-07 ----
-  '{B} was the **only** {one} on a chair: nobody else, not even {V}, was on one.':
-      '{B:S} era {B:co} **{B:cunico}** {B:cone} que estava numa cadeira: mais ninguém, nem sequer {V}, estava numa.',
-  '{B} was **not** in the Garden. That rules out the chair in the Garden.':
-      '{B:S} **não** estava no Jardim. Isso exclui a cadeira do Jardim.',
+  '{B} was the **only** {one} on a stool: nobody else, not even {V}, was on one.':
+      '{B:S} era {B:co} **{B:cunico}** {B:cone} que estava num banquinho: mais ninguém, nem sequer {V}, estava num.',
+  '{B} was **not** in the Garden. That rules out the stool in the Garden.':
+      '{B:S} **não** estava no Jardim. Isso exclui o banquinho do Jardim.',
   '{C} had a fireplace **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only fireplace is in row 1.':
   // ChatGPT review, 2026-12-07: the one table (GEN-074).
       '{C:S} tinha a lareira **na linha**: algures na mesma linha, a qualquer distância. As paredes não importam. A única lareira fica na linha 1.',
-  "Column 1 is {C}'s. Row 3 and column 4 are {B}'s. The chair is out too: only {B} was on a chair.":
+  "Column 1 is {C}'s. Row 3 and column 4 are {B}'s. The stool is out too: only {B} was on a stool.":
   // ChatGPT + Gemini (second opinion), 2026-12-06: "está fora" read as
   // outside the room.
-      'A coluna 1 é {C:de}. A linha 3 e a coluna 4 são {B:de}. A cadeira também não serve: só {B} estava numa cadeira.',
+      'A coluna 1 é {C:de}. A linha 3 e a coluna 4 são {B:de}. O banquinho também não serve: só {B} estava num banquinho.',
   // ---- lesson-08 ----
   '**Exactly 1 other**: count everyone in the [[area|area]] except the one speaking, {V} included.':
   // ChatGPT + Gemini (second opinion), 2026-12-06 (Gemini's text): {V}
@@ -242,14 +242,14 @@ const Map<String, String> ptptLessons = <String, String>{
   // ChatGPT review, 2026-12-07: "sozinho com mais alguém", somebody else.
       '{TheV} está na mesma [[area|área]] que exatamente {one:um} {one}. Por isso, {V} nunca está na área de quem estava sozinho ou sozinho com mais alguém.',
   // ---- lesson-09 ----
-  'Only {B} wears glasses, so {B} was on a chair. {B} was in the Bar, and the Bar has one chair.':
-      'Só {B} usa óculos, por isso {B} estava numa cadeira. {B:S} estava no Bar, e o Bar só tem uma cadeira.',
-  'Tap the chair in the Bar.':
-      'Toca na cadeira do Bar.',
+  'Only {B} wears glasses, so {B} was on a stool. {B} was in the Bar, and the Bar has one stool.':
+      'Só {B} usa óculos, por isso {B} estava num banquinho. {B:S} estava no Bar, e o Bar só tem um banquinho.',
+  'Tap the stool in the Bar.':
+      'Toca no banquinho do Bar.',
   "{A} and {D} wear hats, so both were on the edge. {A} was in a corner too, and column 5 is {B}'s. Two corners are left.":
       '{A:S} e {D} usam chapéu, por isso estavam na borda. {A:S} também estava num canto, e a coluna 5 é {B:de}. Sobram dois cantos.',
-  "Exactly **2** were on a chair, {V} counted too. {B} is on one. The Lobby chair is in {B}'s row, so someone, or {V}, was on the Garden chair.":
-      'Contando {V}, havia exatamente **2** numa cadeira. {B:S} está numa. A cadeira do Átrio fica na linha {B:de}, por isso alguém, ou {V}, estava na cadeira do Jardim.',
+  "Exactly **2** were on a stool, {V} counted too. {B} is on one. The Lobby stool is in {B}'s row, so someone, or {V}, was on the Garden stool.":
+      'Contando {V}, havia exatamente **2** num banquinho. {B:S} está num. O banquinho do Átrio fica na linha {B:de}, por isso alguém, ou {V}, estava no banquinho do Jardim.',
   '{TheV} never counts in a statement about {men} or {women}. {B} is in the Bar, so the {man} with {C} in the Garden is {D}.':
       '{TheV} nunca conta numa afirmação sobre {men} ou {women}. {B:S} está no Bar, por isso o {man} que está {C:com} no Jardim é {D}.',
   // ---- lesson-10 ----
@@ -316,20 +316,20 @@ const Map<String, String> ptptLessons = <String, String>{
   // ChatGPT review, 2026-12-07: the squares named.
       'Quadrados riscados à volta',
   // ---- lesson-13 ----
-  '{A} says: in row 1, and on a chair. Row 1 has no chair. One of the two is the lie.':
+  '{A} says: in row 1, and on a stool. Row 1 has no stool. One of the two is the lie.':
   // ChatGPT + Gemini (second opinion), 2026-12-06 (Gemini's text): not the
   // telegraphic "diz: na linha 1, e".
-      '{A:S} diz que estava na linha 1 e que estava numa cadeira. A linha 1 não tem cadeira. Uma das duas é a mentira.',
-  "The chairs: one is in {C}'s row and the other in {B}'s row. {A} was on neither. So 'on a chair' is the lie.":
+      '{A:S} diz que estava na linha 1 e que estava num banquinho. A linha 1 não tem banquinho. Uma das duas é a mentira.',
+  "The stools: one is in {C}'s row and the other in {B}'s row. {A} was on neither. So 'on a stool' is the lie.":
   // ChatGPT + Gemini review, 2026-12-06: "Por isso" and Portugal's « ».
-      'As cadeiras: uma fica na linha {C:de} e a outra na linha {B:de}. {A:S} não estava em nenhuma. Por isso, «numa cadeira» é a mentira.',
+      'Os banquinhos: um fica na linha {C:de} e o outro na linha {B:de}. {A:S} não estava em nenhum. Por isso, «num banquinho» é a mentira.',
   'In the Hall, in a corner of the [[grid|grid]].':
       'Na Entrada, num canto da [[grid|grelha]].',
   'Start with whoever has the fewest possible squares. Read every word again. Look along rows and columns. Or ask for a hint.':
       'Começa por quem tem menos quadrados possíveis. Lê outra vez cada palavra. Olha para as linhas e as colunas. Ou pede uma pista.',
   // ---- lesson-14 (agent draft, 2026-12-02) ----
-  '{A} was on a chair and {B} on a round rug. All three chairs and both round rugs are in columns 1 and 2.':
-      '{A:S} estava numa cadeira e {B} num tapete redondo. As três cadeiras e os dois tapetes redondos ficam todos nas colunas 1 e 2.',
+  '{A} was on a stool and {B} on a round rug. All three stools and both round rugs are in columns 1 and 2.':
+      '{A:S} estava num banquinho e {B} num tapete redondo. Os três banquinhos e os dois tapetes redondos ficam todos nas colunas 1 e 2.',
   'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
   // ChatGPT + Gemini review, 2026-12-06: Por isso, as the other lessons here.
   // ChatGPT review, 2026-12-07: there is no rug there for {B}.
@@ -342,12 +342,12 @@ const Map<String, String> ptptLessons = <String, String>{
   '{C} was on the round rug. It is in the Bedroom, so {C} was in the Bedroom.':
   // ChatGPT + Gemini review, 2026-12-06: Ele read as a person.
       '{C:S} estava no tapete redondo. O tapete redondo fica no Quarto, por isso {C} estava no Quarto.',
-  '{A} was on a chair. The two chairs are in different rows and different columns.':
-      '{A:S} estava numa cadeira. As duas cadeiras ficam em linhas diferentes e em colunas diferentes.',
-  "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can be on them.":
+  '{A} was on a stool. The two stools are in different rows and different columns.':
+      '{A:S} estava num banquinho. Os dois banquinhos ficam em linhas diferentes e em colunas diferentes.',
+  "Picture the stools as two corners of a rectangle. The other two corners share a row or a column with both stools. Whichever stool is {A}'s, nobody else can be on them.":
   // ChatGPT + Gemini (second opinion), 2026-12-06: each corner in the row
   // of one chair and the column of the other, as Brazil.
-      'Imagina as cadeiras como dois cantos de um retângulo. Cada um dos outros dois cantos fica na linha de uma cadeira e na coluna da outra. Seja qual for a cadeira {A:de}, mais ninguém pode ficar nesses dois cantos.',
+      'Imagina os banquinhos como dois cantos de um retângulo. Cada um dos outros dois cantos fica na linha de um banquinho e na coluna do outro. Seja qual for o banquinho {A:de}, mais ninguém pode ficar nesses dois cantos.',
   '{B} was on a two-seat sofa':
       '{B:S} estava num sofá de dois lugares',
   '{D} was in a corner':

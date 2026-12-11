@@ -32,7 +32,7 @@ brGlossary = <String, (String, String)>{
     'Em um objeto',
     // ChatGPT + Gemini (second opinion), 2026-12-06: the inverted "pode
     // ficar alguém: uma cadeira" read awkwardly.
-    'Estar **em** um objeto quer dizer estar no quadrado dele. Dá para ficar em uma cadeira, em uma cama ou em um tapete. Outros objetos, como uma mesa, ocupam o quadrado inteiro. Ninguém pode ficar nesse quadrado.',
+    'Estar **em** um objeto quer dizer estar no quadrado dele. Dá para ficar em um banquinho, em uma cama ou em um tapete. Outros objetos, como uma mesa, ocupam o quadrado inteiro. Ninguém pode ficar nesse quadrado.',
   ),
   'beside': (
     'Ao lado de',
@@ -195,7 +195,7 @@ ptGlossary = <String, (String, String)>{
   ),
   'on': (
     'Num objeto',
-    'Estar **num** objeto quer dizer estar no quadrado dele. Em alguns objetos pode ficar alguém: uma cadeira, uma cama, um tapete. Outros, como uma mesa, ocupam o quadrado inteiro e ninguém pode ficar ali.',
+    'Estar **num** objeto quer dizer estar no quadrado dele. Em alguns objetos pode ficar alguém: um banquinho, uma cama, um tapete. Outros, como uma mesa, ocupam o quadrado inteiro e ninguém pode ficar ali.',
   ),
   'beside': (
     'Ao lado de',
@@ -301,14 +301,14 @@ const String brOnCats =
     // shelf (ChatGPT review, 2026-12-07).
     // "Estar em ... também conta como estar no objeto", the English "Being in
     // ... counts as being on it" (owner, 2026-12-08).
-    'ficar em muitos objetos: uma cadeira, uma estante alta, uma árvore. Estar '
+    'ficar em muitos objetos: um banquinho, uma estante alta, uma árvore. Estar '
     '**em** uma árvore, uma caixa ou um cesto também conta como estar no objeto. '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     'Outros, como uma lareira, ocupam o quadrado inteiro e nenhum gato pode '
     'ficar ali. Os gatos não entram na água.';
 const String ptOnCats =
     'Estar **num** objeto quer dizer estar no quadrado dele. Um gato pode '
-    'ficar em muitos objetos: uma cadeira, uma estante alta, uma árvore. Estar '
+    'ficar em muitos objetos: um banquinho, uma estante alta, uma árvore. Estar '
     '**numa** árvore, numa caixa ou num cesto também conta como estar no objeto. '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     'Outros, como uma lareira, ocupam o quadrado inteiro e nenhum gato pode '

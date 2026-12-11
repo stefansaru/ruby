@@ -137,7 +137,6 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'cardboard box': RoNoun('p', 'cutii de carton', 'cutiile de carton'),
   'cargo net': RoNoun('p', 'plase de marfă', 'plasele de marfă'),
   'cart': RoNoun('p', 'cărucioare', 'cărucioarele'),
-  'chair': RoNoun('p', 'scaune', 'scaunele'),
   'chimney': RoNoun('p', 'hornuri', 'hornurile'),
   'clothes rack': RoNoun('p', 'cuiere', 'cuierele'),
   'corner bench': RoNoun('p', 'bănci de colț', 'băncile de colț'),
@@ -243,7 +242,6 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
 };
 
 const Map<String, RoNoun> roObjects = <String, RoNoun>{
-  'chair': RoNoun('n', 'scaun', 'scaunul'),
   'bed': RoNoun('n', 'pat', 'patul'),
   // agent draft 2026-12-11 (owner: no vague object names)
   'round rug': RoNoun('n', 'covor rotund', 'covorul rotund'),

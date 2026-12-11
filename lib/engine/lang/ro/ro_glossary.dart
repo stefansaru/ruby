@@ -63,7 +63,7 @@ roGlossary = <String, (String, String)>{
     // The list with its "pe" (ChatGPT review + agent, 2026-12-07; "Pe
     // unele obiecte se poate sta: un scaun, ..." until then).
     '**Pe** un obiect înseamnă pe căsuța lui. Se poate sta, de exemplu, pe '
-        'un scaun, pe un pat sau pe un covor. Alte obiecte, cum ar fi o masă, '
+        'un taburet, pe un pat sau pe un covor. Alte obiecte, cum ar fi o masă, '
         'ocupă toată căsuța și nimeni nu poate sta acolo.',
   ),
   // "aflată chiar deasupra, dedesubt, la stânga sau la dreapta" here and
@@ -256,7 +256,7 @@ const String roOnCats =
     '**Pe** un obiect înseamnă pe căsuța lui. O pisică poate sta pe multe '
     // "Dacă o pisică este în ..., se socotește că este pe" follows the
     // English "Being in ... counts as being on it" (owner, 2026-12-08).
-    'obiecte: un scaun, o bibliotecă înaltă, un copac. Dacă o pisică este '
+    'obiecte: un taburet, o bibliotecă înaltă, un copac. Dacă o pisică este '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     '**în** copac, în cutie sau în coș, se socotește că este „pe” obiect. '
     'Altele, cum este un '

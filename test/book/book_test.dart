@@ -93,7 +93,7 @@ void main() {
   });
 
   test("APP-L10N-004 the books' own pictures of three words (2026-12-09): the "
-      'chairs of a statement about everyone crossed out and the rest open; '
+      'stools of a statement about everyone crossed out and the rest open; '
       'under no touching the squares next to Ben and the find crossed out '
       'and four left to Anna; Ben off the row his false statement names', () {
     for (final mode in Mode.values) {
@@ -783,19 +783,19 @@ Map<String, BookPicture> bookPictures(Mode mode) {
     mode: mode,
   );
 
-  // Statements about everyone: "No one was on a chair, and the ruby wasn't
-  // there either." Nobody is placed; the chairs are crossed out and every
+  // Statements about everyone: "No one was on a stool, and the ruby wasn't
+  // there either." Nobody is placed; the stools are crossed out and every
   // other square is open to everyone.
   final general = scene('general', '''
 area K Kitchen
 area G Garden
-kind c sit chair
+kind c sit stool
 grid Home 4 4
 K.. Kc. G.. G..
 K.. K.. G.. G..
 K.. K.. G.. Gc.
 Kc. K.. G.. G..''', 'clue * count 0 on c');
-  final chairs = <int>{
+  final stools = <int>{
     for (final Cell x in general.cells)
       if (x.kind >= 0) x.index,
   };
@@ -833,9 +833,9 @@ K.. K.. K.. K..''', 'rule liar\nclue A is col 1\nclue B is row 4');
         general,
         yes: <int>{
           for (final Cell x in general.cells)
-            if (!chairs.contains(x.index)) x.index,
+            if (!stools.contains(x.index)) x.index,
         },
-        no: chairs,
+        no: stools,
       ),
       example: stripLinks(
         words.clue(told(general), general.clues.single, mode),

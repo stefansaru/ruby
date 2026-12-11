@@ -20,7 +20,7 @@ setting home
 area K Kitchen
 area G Garden
 area H Hall
-kind c sit chair
+kind c sit stool
 kind l block street lamp
 kind n block lantern
 kind w sit window seat
@@ -126,15 +126,12 @@ void main() {
   });
 
   test('APP-UX-037 a lamp indoors and a lantern outdoors are lights (the '
-      'painter tells them apart by their shade); a chair is not', () {
+      'painter tells them apart by their shade); a stool is not', () {
     final c = parseCase(_lit);
     final light = GridLight.of(c);
     expect(light.lights, hasLength(2));
     // A list compares by identity: as text.
-    expect(
-      light.lights.map((g) => g.join(' ')),
-      contains('${at(c, 1, 2)}'),
-    );
+    expect(light.lights.map((g) => g.join(' ')), contains('${at(c, 1, 2)}'));
     final lantern = light.lights.firstWhere((g) => g.first != at(c, 1, 2));
     expect(c.areas[c.cells[lantern.first].area].name, 'Garden');
     expect(light.levels[c.cells[lantern.first].area], Shade.open);
@@ -142,7 +139,7 @@ void main() {
     expect(lightKinds, contains('lantern'));
     // The lit Christmas tree (owner, 2026-12-10, evening).
     expect(lightKinds, contains('fir tree'));
-    expect(lightKinds, isNot(contains('chair')));
+    expect(lightKinds, isNot(contains('stool')));
   });
 
   test('APP-UX-037 a window lets the day in from the wall between a room and '

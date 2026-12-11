@@ -258,7 +258,7 @@ void main() {
     expect(find.byKey(const ValueKey<String>('message')), findsNothing);
     expect(find.byKey(const ValueKey<String>('hint-bar')), findsNothing);
     expect(find.text('1 / ${lessons.first.walk.length}'), findsOneWidget);
-    // On to the first step that waits (place Anna on the chair).
+    // On to the first step that waits (place Anna on the stool).
     while (_overlay(tester)!.onNext != null) {
       await _doStep(tester);
     }

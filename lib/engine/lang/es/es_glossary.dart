@@ -27,7 +27,7 @@ esGlossary = <String, (String, String)>{
   'on': (
     'Sobre',
     '**Sobre** un objeto quiere decir en su casilla. Sobre algunos objetos '
-        'se puede estar: una silla, una cama, una alfombra. Otros, como una '
+        'se puede estar: un taburete, una cama, una alfombra. Otros, como una '
         'mesa, ocupan su casilla y ahí no puede estar nadie.',
   ),
   'beside': (
@@ -236,7 +236,7 @@ const String esOnCats =
     '**Sobre** un objeto quiere decir en su casilla. Un gato puede estar '
     // "estantería alta", the tall bookcase's whole name: "una estantería"
     // could be the small one (ChatGPT review, 2026-12-07).
-    'sobre muchos objetos: una silla, una estantería alta, un árbol. Estar **en** '
+    'sobre muchos objetos: un taburete, una estantería alta, un árbol. Estar **en** '
     'un árbol, una caja o una cesta cuenta como estar sobre ese objeto. '
     // owner, 2026-12-06 (review walkthrough): a fireplace, not a table.
     'Otros, como una chimenea, ocupan su casilla y ahí no puede estar ningún gato. Los '

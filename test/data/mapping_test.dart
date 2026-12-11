@@ -79,7 +79,7 @@ void main() {
       // alone since 2026-12-11 (owner, by multiple choice: "the lifeboat
       // back on the Ship's Deck"); the Bow keeps the rope and the anchor.
       expect(areasOf('lifeboat'), <String>{'Deck'});
-      // The Pier has the rope coil and the barrel for an indoor chair and
+      // The Pier has the rope coil and the barrel for an indoor stool and
       // table since the room audit (owner, 2026-12-05, "Approve all").
       expect(areasOf('rope coil'), <String>{'Deck', 'Bow', 'Pier'});
       expect(areasOf('anchor winch'), <String>{'Deck', 'Bow'});
@@ -399,7 +399,7 @@ void main() {
       for (final (place, area, kind) in const <(String, String, String)>[
         ('ship', 'Hold', 'wardrobe'), ('ship', 'Hold', 'canoe'), //
         ('train', 'Luggage Car', 'wardrobe'), ('hotel', 'Pool', 'surfboard'),
-        ('forest', 'Cave', 'fallen tree'), ('school', 'Gym', 'chair'),
+        ('forest', 'Cave', 'fallen tree'), ('school', 'Gym', 'stool'),
         ('workshop', 'Toy Bench', 'corner desk'),
         ('workshop', 'Paint Room', 'corner desk'),
         ('workshop', 'Mail Room', 'corner desk'),
@@ -570,7 +570,7 @@ void main() {
         isTrue,
       );
       expect(onlyFirstDrawing('hedge', home, room(home, 'Garden')), isFalse);
-      expect(onlyFirstDrawing('chair', home, room(home, 'Hall')), isFalse);
+      expect(onlyFirstDrawing('stool', home, room(home, 'Hall')), isFalse);
     });
 
     test('GEN-048 the names of the room audit: a Christmas tree, a Suite and '

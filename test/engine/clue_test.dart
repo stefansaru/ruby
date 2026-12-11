@@ -24,7 +24,7 @@ void main() {
       expect(c.check(shared), contains('share a line'));
     });
 
-    test('GEN-002 a blocking object cannot hold a person, a chair can', () {
+    test('GEN-002 a blocking object cannot hold a person, a stool can', () {
       expect(c.canOccupy(at(c, 1, 3)), isFalse);
       expect(c.canOccupy(at(c, 2, 1)), isTrue);
       expect(c.canOccupy(at(c, 1, 1)), isTrue);
@@ -92,11 +92,11 @@ void main() {
     });
 
     test('seeing stops at walls without an opening and at objects', () {
-      final chair = Sees(kind('c'));
-      // West through the door, along the Kitchen row to the chair.
-      expect(chair.test(c, at(c, 2, 4)), isTrue);
-      // The Kitchen chair is right above, behind a wall with no opening.
-      expect(chair.test(c, at(c, 3, 1)), isFalse);
+      final stool = Sees(kind('c'));
+      // West through the door, along the Kitchen row to the stool.
+      expect(stool.test(c, at(c, 2, 4)), isTrue);
+      // The Kitchen stool is right above, behind a wall with no opening.
+      expect(stool.test(c, at(c, 3, 1)), isFalse);
       // The table hides nothing here but is itself seen.
       expect(Sees(kind('t')).test(c, at(c, 1, 1)), isTrue);
       expect(Sees(kind('e')).test(c, at(c, 3, 5)), isTrue);

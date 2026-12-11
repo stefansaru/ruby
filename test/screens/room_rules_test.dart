@@ -80,7 +80,14 @@ void main() {
     var index = -1;
     for (var i = 0; i < pack.length && index < 0; i++) {
       final c = parseCase(pack[i]);
-      if (c.grids.length != 1 || c.barred.isEmpty || c.liar) continue;
+      // A rule that names a room: since the packs made again on 2026-12-11
+      // (the stool in place of the chair) the first such case's first rule
+      // may name objects only.
+      if (c.grids.length != 1 ||
+          !c.barred.any((b) => b.areas.isNotEmpty) ||
+          c.liar) {
+        continue;
+      }
       final kept = <int>{for (final b in c.barred) ...b.people};
       if (kept.length < c.people.length - 1) index = i;
     }
@@ -94,7 +101,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final (geometry, _) = gridOnScreen(tester, c, 0);
-    final rule = c.barred.first;
+    final rule = c.barred.firstWhere((b) => b.areas.isNotEmpty);
     final barredTab = areaTabs(
       c,
       geometry,

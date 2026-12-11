@@ -40,7 +40,7 @@ area K Bathroom
 area G Garden
 kind z sit bathtub
 kind s sit sleigh
-kind c sit chair
+kind c sit stool
 grid Home 4 4
 Kz1 Kz1 Kc. G..
 K.. K.. K.. G..

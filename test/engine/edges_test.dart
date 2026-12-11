@@ -39,7 +39,7 @@ void main() {
         swap('setting home\n', 'setting home\nrule sideways\n'),
         'unknown rule',
       );
-      refused(swap('kind c sit chair', 'kind c sit'), 'kind <code> sit|block');
+      refused(swap('kind c sit stool', 'kind c sit'), 'kind <code> sit|block');
       refused(
         swap('kind t block small table', 'kind c block small table'),
         'defined twice',
@@ -119,7 +119,7 @@ victim V Vera f
         said[0],
         contains('did **not** have a **small table** on exactly **2**'),
       );
-      expect(said[1], contains('had **no** chair in his **row**'));
+      expect(said[1], contains('had **no** stool in his **row**'));
     });
 
     test('GEN-011 a negated clue has a sentence but is never stored', () {

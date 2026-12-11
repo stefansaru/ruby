@@ -21,7 +21,6 @@ import 'package:ruby/widgets/clue_text.dart';
 import 'package:ruby/widgets/spotlight.dart';
 import 'package:ruby/widgets/term_picture.dart';
 
-
 /// The leaves of the text [finder] draws, each with its style.
 List<TextSpan> leaves(WidgetTester tester, Finder finder) {
   final rich = tester.widget<RichText>(
@@ -101,7 +100,7 @@ void main() {
     expect(areaSquares(c, '${areaLink}99'), isEmpty);
     expect(areaSquares(c, '${areaLink}x'), isEmpty);
     expect(objectSquares(c, areaLinkOf(0)), isEmpty);
-    expect(areaOfLink('obj:sit:chair'), isNull);
+    expect(areaOfLink('obj:sit:stool'), isNull);
   });
 
   testWidgets('APP-UX-004 a tap on an area of a rule line lights its squares '
@@ -241,7 +240,7 @@ void main() {
     tester,
   ) async {
     const marked =
-        'She was [[beside|beside]] a **[[obj:sit:chair|chair]]** in '
+        'She was [[beside|beside]] a **[[obj:sit:stool|stool]]** in '
         'the **Kitchen**, [[${areaLink}0|Hall]].';
     Future<List<TextSpan>> show(ValueChanged<String>? onTerm) async {
       await tester.pumpWidget(
@@ -261,11 +260,7 @@ void main() {
         if (s.style?.background != null) s.text!,
     ];
     // Each with one space either side inside its shade (problem 117).
-    expect(shaded, <String>[
-      ' beside ',
-      ' chair ',
-      ' Hall ',
-    ]);
+    expect(shaded, <String>[' beside ', ' stool ', ' Hall ']);
     for (final s in spans) {
       if (s.style?.background == null) continue;
       expect(
@@ -313,10 +308,7 @@ void main() {
     }
 
     // The ordinary spaces kept; the full stop right after "baie"'s shade.
-    expect(
-      await show(tapped.add),
-      'Era  în   baie . Ana  lângă ',
-    );
+    expect(await show(tapped.add), 'Era  în   baie . Ana  lângă ');
     // Every padding space belongs to its word's shade and tap.
     for (final s in leaves(tester, find.byKey(const Key('t')))) {
       if (!s.text!.contains(' ')) continue;

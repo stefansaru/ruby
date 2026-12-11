@@ -44,7 +44,7 @@ deGlossary = <String, (String, String)>{
   'on': (
     'Auf',
     '**Auf** einem Gegenstand heißt: auf seinem Feld. Auf manchen '
-        'Gegenständen kann jemand sein, zum Beispiel auf einem Stuhl, einem '
+        'Gegenständen kann jemand sein, zum Beispiel auf einem Hocker, einem '
         'Bett oder einem Teppich. Andere, wie ein Tisch, füllen ihr Feld, und niemand kann '
         'dort sein.',
   ),
@@ -198,7 +198,7 @@ deGlossary = <String, (String, String)>{
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
 const String deOnCats =
     '**Auf** einem Gegenstand heißt: auf seinem Feld. Eine Katze kann auf '
-    'vielen Gegenständen sein, zum Beispiel auf einem Stuhl, einem hohen '
+    'vielen Gegenständen sein, zum Beispiel auf einem Hocker, einem hohen '
     'Bücherregal oder einem Baum. Ist sie **in** einem Baum, einem Karton '
     'oder einem Korb, zählt das ebenfalls als „auf“. Andere, wie ein Kamin, '
     'füllen ihr Feld, und keine Katze kann '

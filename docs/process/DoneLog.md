@@ -2532,3 +2532,21 @@ phone; committed and pushed.
   suitcase, trunk, serving trolley, dining table, crate, barrel, trunk stack, mail sacks,
   reception desk) with their `sizes.json` rows. Every pack made again (Detective and Cats
   wholly; three Christmas titles, whose readings follow the packs before them).
+- **The stool in place of the chair; the bookcase never stands (owner, 2026-12-11, by
+  multiple choice on pilot round 3's verdict, "A stool instead" and "Never stand it"):**
+  the kind `chair` is gone. In every place that listed only the chair it is now the
+  `stool`, on the chair's code; where a place listed both (the Flower Market, the
+  Workshop, Winter Town, Winter City, the Ski Resort; and the waiting Arena, Cairo, India,
+  London) the chair's code left its rooms for the stool's. The stool is the partner of
+  tables and desks (`furnitureGroups`), left `backedKinds` (no back) and the cat table
+  keeps its one row. `objects/chair.png` and `chair_2.png` removed with their
+  `sizes.json` rows and `drawnBacks` entries; the stool's two drawings serve. The chair's
+  words dropped in every language (each had a stool already); the lessons' boards and 22
+  English lesson lines say stool, `lessons.dart` written again, and every language's
+  lesson table and glossary re-keyed and reworded to its stool (de "Hocker", fr
+  "tabouret", es "taburete", it "sgabello", pl "stołek", pt "banquinho", ro "taburet";
+  agent drafts). The bookcase joined the fence in `acrossOnly` (GEN-046): it lies only
+  across, the check refuses a standing one, and `wide/bookcase_v1.png`, `_v2.png` went
+  with their `sizes.json` rows. docs/Settings.md (the dated rule, the place tables),
+  docs/GameRules.md (the examples), GEN-046. Every pack made again
+  (`output/progress/stool_bookcase_generate.log`).

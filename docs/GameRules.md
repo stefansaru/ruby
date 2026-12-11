@@ -33,7 +33,7 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    column of the same grid, and never share a square. *Why:* this is the rule that makes it a
    sudoku-like puzzle; every other deduction leans on it.
 2. **Where a person can be.** A bare square can hold a person. A square with an object can
-   hold a person only if the object is one you can be on (chair, bed, rug, boat). Objects
+   hold a person only if the object is one you can be on (stool, bed, rug, boat). Objects
    that block (table, shelf, tree) leave their square unusable. Each setting says which is
    which (`docs/Settings.md`). Every kind of area can hold people, water included.
    **In Christmas mode** (owner, 2026-12-05, GEN-071) the rules keep some of the cast
@@ -44,7 +44,7 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    cast out of one of its rooms or off one of its objects, and a hint that rests on it says
    it. Since 2026-12-05 (problem 102) the line names the case's own areas and objects, the
    shorter of the barred list and the open one: "Reindeer stay only in the Paddock.",
-   "Reindeer don't go in the Kitchen, never on the chair or the sleigh.", "Frosty doesn't
+   "Reindeer don't go in the Kitchen, never on the stool or the sleigh.", "Frosty doesn't
    go in the Kitchen." (until then "Reindeer stay out of houses, shops and halls.",
    "Frosty never goes indoors."). Since 2026-12-07 (problem 116, "Drop objects outside the
    area") an object whose every square lies in a barred area is not named: the areas keep
@@ -205,7 +205,7 @@ Each word below means exactly this, everywhere in the game.
 
 | Word | Meaning |
 |---|---|
-| **beside** an object | The object is directly above, below, left or right of the person's square **and in the same area**. Diagonals do not count. An object across a wall does not count. A person on a chair can be beside another chair. Someone on a long object is on it, not beside it: its other squares do not count for them (GEN-047). Being beside one does not rule out being beside more. |
+| **beside** an object | The object is directly above, below, left or right of the person's square **and in the same area**. Diagonals do not count. An object across a wall does not count. A person on a stool can be beside another stool. Someone on a long object is on it, not beside it: its other squares do not count for them (GEN-047). Being beside one does not rule out being beside more. |
 | **in** an area | The person's own square belongs to that area. The walls show where an area ends. |
 | **on** an object | The person's own square holds that object. Only objects you can be on. A person or a Christmas character on a vehicle (car, bus, tractor, boat, canoe, lifeboat, rickshaw, wagon, sleigh, toboggan) is said to be **in** it, "She was in the car." / "Era în mașină."; a cat is **on** it, "She was on the car." (owner, 2026-12-05, GEN-078: people sit inside a vehicle, a cat on top). The meaning is the same. |
 | **in front of** a door or window | The door or window is on one side of the person's square. Both squares that share the door are in front of it. |
@@ -232,7 +232,7 @@ Each word below means exactly this, everywhere in the game.
 Two people on the same grid are never in the same row or column, so no statement says so.
 
 **"a" or "the" (owner, 2026-12-05, problem 92; GEN-074).** A sentence names an object with
-"a" ("a **chair**", Romanian "un **scaun**") when the case has two or more of its kind, and
+"a" ("a **stool**", Romanian "un **taburet**") when the case has two or more of its kind, and
 with "the" when it has one ("She was on the **rug**.", "Era pe **covor**."; a bed of two
 squares is one): "a rug" when there is one sent the player looking for another. The
 sentences of the catalogue below are of a case with several of each. A denied possession
@@ -257,8 +257,8 @@ Any test can be turned round with `not` (`is not beside t`); the sentence then r
 | In an area | `A is in K` | She was in the **Kitchen**. | tutorial | G |
 | Not in an area | `A is not in K` | She was **not** in the **Kitchen**. | normal | G |
 | In one of several areas | `A is in K\|G` | She was in the **Kitchen** or the **Garden**. | hard | G |
-| On an object | `A is on c` | She was on a **chair**. | tutorial | G |
-| Not on an object | `A is not on c` | She was **not** on a **chair**. | normal | G |
+| On an object | `A is on c` | She was on a **stool**. | tutorial | G |
+| Not on an object | `A is not on c` | She was **not** on a **stool**. | normal | G |
 | Beside an object | `A is beside t` | She was beside a **table**. | tutorial | G |
 | Not beside an object | `A is not beside t` | She was **not** beside a **table**. | normal | G |
 | Object on exactly N sides | `A is beside t x2` | She had a **table** on exactly **2** sides. | hard (2 and, since 2026-12-11, 3: TODO 340; never 1, which reads as "beside") | G (sharpened) |
@@ -315,8 +315,8 @@ for columns; `*` leaves an axis free and 0 is refused because it is impossible.
 | Exactly N other men / women | `A others f 1` | She had exactly **1** other woman in her area. | hard | N (sharpened) |
 | No other man / woman | `A others m 0` | She had **no** other man in her area. | hard | G |
 | Exactly N others with a trait | `A others hat 1` | She had exactly **1** other person with a **hat** in her area. | hard | N |
-| The only one | `A only on c` | She was the **only** person who was on a **chair**; the ruby was **not** on a **chair**. | normal | G |
-| Everyone except | `A allothers on c` | **Everyone except** her, and the ruby too, was on a **chair**. Denied (`A allothers not in K`): **Nobody except** her was in the **Kitchen**, and neither was the ruby. (owner, 2026-12-08: "Everyone except her, and the ruby too, were not in ..." until then; the same meaning: she was there, nobody else and not the ruby) | hard (on, beside; since 2026-12-11, TODO 340: none true in the packs yet) | G |
+| The only one | `A only on c` | She was the **only** person who was on a **stool**; the ruby was **not** on a **stool**. | normal | G |
+| Everyone except | `A allothers on c` | **Everyone except** her, and the ruby too, was on a **stool**. Denied (`A allothers not in K`): **Nobody except** her was in the **Kitchen**, and neither was the ruby. (owner, 2026-12-08: "Everyone except her, and the ruby too, were not in ..." until then; the same meaning: she was there, nobody else and not the ruby) | hard (on, beside; since 2026-12-11, TODO 340: none true in the packs yet) | G |
 
 The generator never gives a company statement to someone standing in the silent piece's
 area: it would name the finder outright (GEN-021). When the silent piece is a thing, the
@@ -327,7 +327,7 @@ sentences that count it name it (section 2, rule 7): "Counting the ruby, she had
 
 | Clue | Notation | Sentence shown | Tier | Source |
 |---|---|---|---|---|
-| Exactly N people | `* count 2 on c` | Counting the ruby, exactly **2** were on a **chair**. Zero (`* count 0 on c`): **No one** was on a **chair**, and the ruby wasn't there either. (owner, 2026-12-08, the en-US book review; "Counting the ruby, exactly 0 were ..." until then) | hard | G |
+| Exactly N people | `* count 2 on c` | Counting the ruby, exactly **2** were on a **stool**. Zero (`* count 0 on c`): **No one** was on a **stool**, and the ruby wasn't there either. (owner, 2026-12-08, the en-US book review; "Counting the ruby, exactly 0 were ..." until then) | hard | G |
 | More in one area | `* more K G` | Count the people and the ruby. The total in the **Kitchen** was **greater** than the total in the **Garden**. (owner, 2026-12-08, the en-US book review: two sentences say what is counted; "Counting the ruby, **more** were in the **Kitchen** than in the **Garden**." until then) | expert | N |
 | Everyone of a kind | `* group hat border` | Everyone **with** a **hat** was on the **edge** of the grid. Denied (`* group hat not border`): **Nobody** wearing a **hat** was on the **edge** of the grid; "No **man** was ...". (owner, 2026-12-08, the en-US book review; "Everyone with a hat was **not** on ..." until then) | hard | G (by trait: N) |
 
@@ -429,7 +429,7 @@ is built.
   naming the part. Objects of two and three squares exist since 2026-12-01 (section 2,
   rule 3), but every square of one object is alike: all can hold a person or none can.
   Objects of more than three squares are refused by the parser.
-- **"Someone who..." clues.** "He was left of someone on a chair." Design: a relation whose
+- **"Someone who..." clues.** "He was left of someone on a stool." Design: a relation whose
   other person is "anyone passing this test".
 - **Two-time-slot timeline.** The same scene at 9 pm and 10 pm, each person moving at most
   one area. Design: two placements linked by a movement rule.

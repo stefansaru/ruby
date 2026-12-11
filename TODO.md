@@ -867,8 +867,9 @@ in docs/History.md). Every item named here says what is left.
   choice: the chair becomes **"A stool instead"** (the kind "chair" gives way to a round
   stool, simple and readable from above; where a place lists both, they merge into the
   stool); the bookcase is **never stood up** ("Never stand it": laid lying along a wall
-  only; where a room needs a vertical long object it takes another kind). Left for the
-  redraw: the bee's dark middle stripe.
+  only; where a room needs a vertical long object it takes another kind). **Done
+  2026-12-11** (docs/process/DoneLog.md): the stool in place of the chair, and the
+  bookcase lying only across. Left for the redraw: the bee's dark middle stripe.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

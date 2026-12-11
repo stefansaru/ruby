@@ -4,7 +4,7 @@ setting home
 area K Kitchen
 area G Garden
 area H Hall
-kind c sit chair
+kind c sit stool
 kind t block fireplace
 kind e block rose bush
 grid Home 4 4
@@ -159,7 +159,7 @@ setting home
 area K Kitchen
 area L Living Room
 area G Garden
-kind c sit chair
+kind c sit stool
 kind t block fireplace
 kind r sit round rug
 grid Home 4 4
@@ -214,7 +214,7 @@ area L Lobby
 area B Bar
 area G Garden
 area R Restaurant
-kind c sit chair
+kind c sit stool
 grid Hotel 5 5
 L.. L.. L.. B.. B..
 L.. Lc. L.. B.. Bc.
@@ -331,7 +331,7 @@ rule liar
 area K Kitchen
 area G Garden
 area H Hall
-kind c sit chair
+kind c sit stool
 kind t block fireplace
 kind e block rose bush
 grid Home 4 4
@@ -358,7 +358,7 @@ area L Living Room
 area K Kitchen
 area B Bedroom
 area G Garden
-kind c sit chair
+kind c sit stool
 kind r sit round rug
 kind e block rose bush
 kind t block fireplace
@@ -387,7 +387,7 @@ area K Kitchen
 area L Living Room
 area B Bedroom
 area G Garden
-kind c sit chair
+kind c sit stool
 kind d sit two-seat sofa
 kind r sit round rug
 kind p block plant

@@ -21,7 +21,7 @@ area Y Yard
 area F Field
 kind a sit tractor
 kind b sit bed
-kind c sit chair
+kind c sit stool
 kind s sit two-seat sofa
 grid Farm 4 4
 H.. Hb1 Hc. Ha.
@@ -78,7 +78,10 @@ void main() {
     for (final on in <String>['C3', 'C4', 'D4']) {
       expect(sofa.test(c, at(on)), isFalse, reason: on);
     }
-    expect(BesideKind(kind('two-seat sofa'), exactly: 2).test(c, at('D3')), isTrue);
+    expect(
+      BesideKind(kind('two-seat sofa'), exactly: 2).test(c, at('D3')),
+      isTrue,
+    );
   });
 
   test('GEN-047 someone on an object does not see it or have it in their '
@@ -86,10 +89,10 @@ void main() {
     final seesTractor = Sees(kind('tractor'));
     final seesBed = Sees(kind('bed'));
     // On the bed's B2: the bed is not seen. Looking down through no door:
-    // nothing. On B1, looking right, the chair is the first object.
+    // nothing. On B1, looking right, the stool is the first object.
     expect(seesBed.test(c, at('B1')), isFalse);
     expect(seesBed.test(c, at('B2')), isFalse);
-    expect(Sees(kind('chair')).test(c, at('B1')), isTrue);
+    expect(Sees(kind('stool')).test(c, at('B1')), isTrue);
     // From the bed's top the view down passes over the bed itself; a wall
     // without an opening then stops it.
     expect(seesTractor.test(c, at('B1')), isFalse);
@@ -118,7 +121,7 @@ setting home
 area A Hall
 area B Kitchen
 kind r sit round rug
-kind c sit chair
+kind c sit stool
 grid Home 3 3
 Ar. A.. B..
 Ar. Ac. B..
@@ -145,15 +148,15 @@ solution A=1:3:3 B=1:1:2 V=1:2:1
     expect(row.test(h, sq('C3')), isFalse);
     expect(row.test(h, sq('A3')), isTrue);
     expect(row.test(h, sq('B1')), isTrue);
-    // The chair's own: on the chair, no chair in the row.
-    expect(LineHas(k('chair'), row: true).test(h, sq('B2')), isFalse);
-    expect(LineHas(k('chair'), row: true).test(h, sq('A2')), isTrue);
+    // The stool's own: on the stool, no stool in the row.
+    expect(LineHas(k('stool'), row: true).test(h, sq('B2')), isFalse);
+    expect(LineHas(k('stool'), row: true).test(h, sq('A2')), isTrue);
     // The second witness agrees on every square.
     final oracle = Oracle(rugs);
     for (final (line, test) in <(String, CellTest)>[
       ('line col r', column),
       ('line row r', row),
-      ('line row c', LineHas(k('chair'), row: true)),
+      ('line row c', LineHas(k('stool'), row: true)),
     ]) {
       final asked = oracle.squareTest(line.split(' '));
       for (final x in h.cells) {

@@ -501,7 +501,6 @@ const Map<String, Map<String, String>>
 differentWords = <String, Map<String, String>>{
   // German (agent draft, 2026-12-07).
   'de': <String, String>{
-    'cabin|Parlour / chair': '"Stube" (parlour) and "Stuhl" (chair): two words',
     'flowers|Canal / canoe': '"Kanal" and "Kanu": two words',
   },
   'en-GB': <String, String>{
@@ -509,7 +508,6 @@ differentWords = <String, Map<String, String>>{
     'flowers|Canal / canoe': '"canal" and "canoe": two words',
     'flowers|Canal Side / canoe': '"canal" and "canoe": two words',
     'paris|Plaza / plant': '"plaza" and "plant": two words',
-    'ski|Chalet / chair': '"chalet" and "chair": two words',
     'wintercity|Bus Stop / stool': '"stop" and "stool": two words',
     'wintercity|Bus Stop / stove': '"stop" and "stove": two words',
     'wintercity|Department Store / stool': '"store" and "stool": two words',
@@ -521,7 +519,6 @@ differentWords = <String, Map<String, String>>{
     'flowers|Canal / canoe': '"canal" and "canoe": two words',
     'flowers|Canal Side / canoe': '"canal" and "canoe": two words',
     'paris|Plaza / plant': '"plaza" and "plant": two words',
-    'ski|Chalet / chair': '"chalet" and "chair": two words',
     'snowtrain|Luggage Car / serving trolley': '"car" and "cart": two words',
     'train|Luggage Car / serving trolley': '"car" and "cart": two words',
     'wintercity|Bus Stop / stool': '"stop" and "stool": two words',
@@ -532,21 +529,16 @@ differentWords = <String, Map<String, String>>{
     'workshop|Store Room / stool': '"store" and "stool": two words',
   },
   'fr': <String, String>{
-    'camp|Field / chair': '"champ" and "chaise": two words',
     'wintercity|Department Store / coffee sacks':
         '"grand" and "grains": two words',
     'city|Bank / garden bench': '"banque" and "banc": two words',
     'city|Bank / corner bench': '"banque" and "banc": two words',
     'city|Bank / long bench': '"banque" and "banc": two words',
     'farm_cat|Field / cat bed': '"champ" and "chat": two words',
-    'farm_cat|Field / chair': '"champ" and "chaise": two words',
-    'farm|Field / chair': '"champ" and "chaise": two words',
     'flowers|Canal / canoe': '"canal" and "canoë": two words',
     'flowers|Canal / duck': 'canal (canal) and canard (duck): two words',
     'forest|Cave / big rock': '"grotte" and "gros": two words',
     'paris|Plaza / plant': '"place" and "plante": two words',
-    'wintertown|Carol Hall / chair':
-        '"chant" and "chaise": two words (ChatGPT + Gemini review, 2026-12-06)',
   },
   // Italian (2026-12-07, agent draft, TODO 142).
   'it': <String, String>{

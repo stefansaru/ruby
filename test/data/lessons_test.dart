@@ -156,7 +156,7 @@ void main() {
   });
 
   test('APP-GAM-008 lesson 15 needs crossing squares (intersection): the '
-      'two corners of the chairs and the corner the sofas line up with', () {
+      'two corners of the stools and the corner the sofas line up with', () {
     expect(solved(15, Technique.lastInLine).solved, isFalse);
     final r = solved(15, Technique.intersection);
     expect(r.solved, isTrue);
@@ -181,7 +181,7 @@ void main() {
           .every((s) => s.line == null),
       isTrue,
     );
-    // Alma's two chairs rule out the other two corners for Otto (the
+    // Alma's two stools rule out the other two corners for Otto (the
     // corner) and Viktor; Leo's three sofa squares rule out the corner of
     // row 1 and column 5.
     expect(crossing['Alma'], <String>{'A5', 'B2'});
@@ -436,7 +436,11 @@ void main() {
       final c = parseCase(l.text);
       for (final k in c.kinds) {
         if (k.canOccupy) continue;
-        expect(catCanBeOn[k.name] ?? false, isFalse, reason: '${c.id} ${k.name}');
+        expect(
+          catCanBeOn[k.name] ?? false,
+          isFalse,
+          reason: '${c.id} ${k.name}',
+        );
       }
       for (final s in l.steps) {
         expect(

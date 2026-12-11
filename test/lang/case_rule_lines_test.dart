@@ -31,14 +31,14 @@ String cabin(String barred) =>
     '$barred\n'
     'clue B is row 2\nclue J is in A\nclue M is beside j\n';
 
-/// A Cats case at home: a chair, a rug, a table, a shelf, a stove, a
+/// A Cats case at home: a stool, a rug, a table, a shelf, a stove, a
 /// fireplace. [climb] the kinds cats may sit on although they block.
 String home({String climb = 't h', String kinds = ''}) =>
     'case cat-test-001\n'
     'title The Quiet Kitchen\n'
     'setting home\n'
     'area K Kitchen\narea G Garden\n'
-    'kind c sit chair\nkind r sit round rug\nkind t block small table\n'
+    'kind c sit stool\nkind r sit round rug\nkind t block small table\n'
     'kind h block shelf\n$kinds'
     'grid Home 4 4\n'
     'Kc. Kr. Kt. G..\n'

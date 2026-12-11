@@ -2868,52 +2868,6 @@
    ],
    "sure": 0.56
   },
-  "objects/chair.png": {
-   "before": [
-    128,
-    128
-   ],
-   "bytes_after": 2598,
-   "bytes_before": 14408,
-   "group": "board",
-   "how": "down",
-   "measured": 89.9,
-   "per_square": 80,
-   "phone_changed": 0.0,
-   "phone_diff": 0.0088,
-   "rebuild_error": null,
-   "size": [
-    80,
-    80
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": 0.51
-  },
-  "objects/chair_2.png": {
-   "before": [
-    128,
-    128
-   ],
-   "group": "board",
-   "how": "down",
-   "measured": 139.98440922083225,
-   "per_square": 80,
-   "phone_changed": 0.004,
-   "phone_diff": 0.0205,
-   "rebuild_error": null,
-   "size": [
-    80,
-    80
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": 0.5
-  },
   "objects/chimney.png": {
    "before": [
     128,
@@ -11925,54 +11879,6 @@
    "squares": [
     2,
     1
-   ],
-   "sure": 0.61
-  },
-  "wide/bookcase_v1.png": {
-   "before": [
-    128,
-    256
-   ],
-   "bytes_after": 6287,
-   "bytes_before": 46288,
-   "group": "board",
-   "how": "down",
-   "measured": 110.5,
-   "per_square": 80,
-   "phone_changed": 0.0,
-   "phone_diff": 0.0236,
-   "rebuild_error": null,
-   "size": [
-    80,
-    160
-   ],
-   "squares": [
-    1,
-    2
-   ],
-   "sure": 0.62
-  },
-  "wide/bookcase_v2.png": {
-   "before": [
-    128,
-    256
-   ],
-   "bytes_after": 6956,
-   "bytes_before": 49067,
-   "group": "board",
-   "how": "down",
-   "measured": 110.0,
-   "per_square": 80,
-   "phone_changed": 0.0,
-   "phone_diff": 0.0271,
-   "rebuild_error": null,
-   "size": [
-    80,
-    160
-   ],
-   "squares": [
-    1,
-    2
    ],
    "sure": 0.61
   },

@@ -25,7 +25,7 @@ area F Cabin
 kind p sit rope coil
 kind x block ship wheel
 kind t block small table
-kind c sit chair
+kind c sit stool
 kind l sit barrel
 kind j sit cargo pallet
 kind i block kitchen worktop
@@ -64,10 +64,7 @@ void main() {
     final c = parseCase(_givenAway);
     expect(lieGivenAway(c), isNotNull);
     // Without the statement about everyone the lie has a placement.
-    expect(
-      lieGivenAway(c.copyWith(clues: c.clues.take(7).toList())),
-      isNull,
-    );
+    expect(lieGivenAway(c.copyWith(clues: c.clues.take(7).toList())), isNull);
     // A case with no liar rule is never judged by it.
     expect(lieGivenAway(c.copyWith(liar: false)), isNull);
   });

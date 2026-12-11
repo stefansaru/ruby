@@ -355,7 +355,7 @@ void main() {
     expect(art.count, 0);
     expect(art.floor('Kitchen'), isNull);
     expect(art.floor('Nowhere'), isNull);
-    expect(art.object('chair'), isNull);
+    expect(art.object('stool'), isNull);
     expect(art.wide('bed'), isNull);
     expect(art.long('bed', Lie.h, 0), isNull);
     expect(artName('hay bale'), 'hay_bale');
@@ -723,7 +723,7 @@ void main() {
     // exist. With two hats A and C share one and B has the other.
     // Two distinct images, whichever (the people's figures served until
     // they were taken out on 2026-12-11).
-    final one = art.object('chair')!;
+    final one = art.object('crate')!;
     final two = art.object('small table')!;
     final series = Art(<String, ui.Image>{
       'overlays/hat_01': one,
@@ -932,7 +932,7 @@ void main() {
     await tester.runAsync(Art.load);
     final art = Art.loaded.value!;
     // Stand-ins: two different drawings of the game.
-    final one = art.object('chair')!;
+    final one = art.object('crate')!;
     final two = art.object('stool')!;
     final both = Art(<String, ui.Image>{
       'objects/hay_bale': one,
@@ -961,7 +961,7 @@ void main() {
     expect(desks.toSet().length, 3);
     expect(art.objectName('control desk', 2), 'objects/control_desk_3');
     // Stand-ins: a kind with a third drawing, and one with two.
-    final one = art.object('chair')!;
+    final one = art.object('crate')!;
     final two = art.object('stool')!;
     final three = art.object('small table')!;
     final some = Art(<String, ui.Image>{
@@ -1025,7 +1025,7 @@ void main() {
     expect(things, hasLength(19));
     // Some drawing that is no find (a person's whole figure until those
     // were taken out on 2026-12-11).
-    final victim = art.object('chair');
+    final victim = art.object('crate');
     for (final (mode, find) in things) {
       // Drawn or not, it is never somebody else's drawing, and the others
       // keep their own.

@@ -43,7 +43,9 @@ void main() {
   group('GEN-073 the case text', () {
     test('GEN-073 a climb line lets a piece stand on a kind that blocks', () {
       final c = parseCase(barn());
-      final table = c.kinds.indexWhere((ObjectKind k) => k.name == 'small table');
+      final table = c.kinds.indexWhere(
+        (ObjectKind k) => k.name == 'small table',
+      );
       expect(c.kinds[table].canOccupy, isFalse);
       expect(c.climb, contains(table));
       expect(c.canBeOnKind(table), isTrue);
@@ -172,14 +174,19 @@ void main() {
         'bookcases, wardrobes, chests, boxes, crates, stalls; never a '
         'stove, a fireplace, a plant, a tree or a vehicle', () {
       for (final yes in <String>[
-        'small table', 'school desk', 'sales counter', 'shelf', 'bookcase', 'wardrobe', //
+        'small table',
+        'school desk',
+        'sales counter',
+        'shelf',
+        'bookcase',
+        'wardrobe', //
         'trunk', 'cardboard box', 'crate', 'stall',
       ]) {
         expect(climbKinds, contains(yes), reason: yes);
       }
       for (final no in <String>[
         'stove', 'fireplace', 'plant', 'tree', 'fir tree', 'car', 'bus', //
-        'tractor', 'boat', 'bathtub', 'fountain', 'chair', 'two-seat sofa',
+        'tractor', 'boat', 'bathtub', 'fountain', 'stool', 'two-seat sofa',
       ]) {
         expect(climbKinds, isNot(contains(no)), reason: no);
       }

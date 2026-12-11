@@ -206,10 +206,7 @@ void _checkWalk(CaseDef c, List<int> pos, Hint h, HintWalk walk) {
         if (tests.any((CellTest t) => !t.test(c, x))) x,
     };
   }
-  final covered = <int>{
-    ...taken,
-    for (final i in told) ...outOf[i]!,
-  };
+  final covered = <int>{...taken, for (final i in told) ...outOf[i]!};
   outOf.forEach((int i, Set<int> out) {
     if (told.contains(i)) {
       // Told: it takes something, and something the others do not.
@@ -482,7 +479,7 @@ void main() {
 
   test('APP-GAM-006 the three reasons on a small board, word for word', () {
     final c = parseCase(starterCase);
-    // (a) Anna says she was on a chair; the square is no chair.
+    // (a) Anna says she was on a stool; the square is no stool.
     var s = CaseSession(c)..place(0, at(c, 1, 2));
     var walk = hintWalk(c, s.pos, s.hint()!);
     expect(walk.reason, WrongReason.statement);
@@ -495,7 +492,7 @@ void main() {
     );
     expect(
       walk.steps.first.text,
-      startsWith('**Anna** said: She was on the **chair**. This square does'),
+      startsWith('**Anna** said: She was on the **stool**. This square does'),
     );
     expect(walk.steps.first.text, endsWith('not fit that statement.'));
     expect(walk.steps.first.objects, <int>{at(c, 2, 2)});

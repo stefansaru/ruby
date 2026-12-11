@@ -105,7 +105,7 @@ title Codes
 setting home
 area K Kitchen
 area G Garden
-kind c sit chair
+kind c sit stool
 grid Home 3 3
 K.. Kc. G..
 K.. K.. G..
@@ -140,7 +140,7 @@ void main() {
 
     test('a kind coded "." or "-", an area coded "-" or "|"', () {
       for (final (String from, String to) in <(String, String)>[
-        ('kind c sit chair', 'kind . sit chair'),
+        ('kind c sit stool', 'kind . sit stool'),
         ('Kc.', 'K-.'),
         ('G..', '-..'),
         ('G..', '|..'),

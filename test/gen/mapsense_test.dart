@@ -199,9 +199,9 @@ void main() {
         'K.. C.. C.. K..',
         'K.. K.. K.. K..',
       ];
-      final three = forest(rows, kinds: 'kind c sit chair');
+      final three = forest(rows, kinds: 'kind c sit stool');
       expect(kindsPerRoom, 2);
-      expect(crowdedKind(parseCase(three)), 'the Cabin holds 3 of the chair');
+      expect(crowdedKind(parseCase(three)), 'the Cabin holds 3 of the stool');
       expect(checkShipped(three, Tier.tutorial), contains('holds 3'));
       // Two are fine, and so are two touching one-square objects: their
       // two drawings tell them apart (APP-UX-013).
@@ -210,14 +210,14 @@ void main() {
         'K.. C.. C.. K..',
         'K.. C.. C.. K..',
         'K.. K.. K.. K..',
-      ], kinds: 'kind c sit chair');
-      expect(crowdedKind(parseCase(two)), 'the Cabin holds 3 of the chair');
+      ], kinds: 'kind c sit stool');
+      expect(crowdedKind(parseCase(two)), 'the Cabin holds 3 of the stool');
       final pair = forest(<String>[
         'K.. C.. Kc. Kc.',
         'K.. C.. C.. K..',
         'K.. C.. C.. K..',
         'K.. K.. K.. K..',
-      ], kinds: 'kind c sit chair');
+      ], kinds: 'kind c sit stool');
       expect(crowdedKind(parseCase(pair)), isNull);
     });
 

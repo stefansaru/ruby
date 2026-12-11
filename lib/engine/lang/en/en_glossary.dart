@@ -47,7 +47,7 @@ enGlossary = <String, (String, String)>{
   'on': (
     'On',
     '**On** an object means on its square. Some objects can hold someone: '
-        'a chair, a bed, a rug. Others, like a table, fill their square and '
+        'a stool, a bed, a rug. Others, like a table, fill their square and '
         'nobody can be there.',
   ),
   'beside': (
@@ -207,7 +207,7 @@ enGlossary = <String, (String, String)>{
 /// tall one, and "In a tree ... counts as on it" lacked its verb).
 const String enOnCats =
     '**On** an object means on its square. A cat can be on many objects: a '
-    'chair, a tall bookcase, a tree. Being **in** a tree, a box or a basket '
+    'stool, a tall bookcase, a tree. Being **in** a tree, a box or a basket '
     'counts as being on it. Others, like a fireplace, fill their square and no cat can be there. '
     "Cats don't go in the water.";
 

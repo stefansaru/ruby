@@ -14,11 +14,11 @@ import 'package:ruby/gen/gen_config.dart';
 import 'package:ruby/gen/gen_scene.dart';
 
 /// A Cafe of the City with one table at row 1, column 1 and, with
-/// [chair], a chair beside it.
-String cafe({String room = 'Cafe', String chair = 'A..'}) =>
+/// [stool], a stool beside it.
+String cafe({String room = 'Cafe', String stool = 'A..'}) =>
     'case easy-001\ntitle The Peculiar Ruby in the $room\nsetting city\n'
-    'area A $room\nkind t block small table\nkind c sit chair\n'
-    'grid City 3 3\nAt. $chair A..\nA.. A.. A..\nA.. A.. A..\n'
+    'area A $room\nkind t block small table\nkind c sit stool\n'
+    'grid City 3 3\nAt. $stool A..\nA.. A.. A..\nA.. A.. A..\n'
     'person A Anna f\nperson B Ben m\nsilent V Vera f\n';
 
 void main() {
@@ -32,8 +32,8 @@ void main() {
       furnitureGroups.keys,
       containsAll(<String>['small table', 'school desk', 'two-seat sofa']),
     );
-    expect(furnitureGroups['small table'], <String>['chair', 'stool']);
-    expect(furnitureGroups['school desk'], <String>['chair']);
+    expect(furnitureGroups['small table'], <String>['stool']);
+    expect(furnitureGroups['school desk'], <String>['stool']);
     expect(furnitureGroups['two-seat sofa'], <String>['round rug', 'armchair']);
     for (final e in furnitureGroups.entries) {
       expect(kinds, contains(e.key));
@@ -47,15 +47,15 @@ void main() {
       'only in a room that lists one', () {
     expect(
       ungroupedHead(parseCase(cafe())),
-      contains('has no chair beside it'),
+      contains('has no stool beside it'),
     );
-    expect(ungroupedHead(parseCase(cafe(chair: 'Ac.'))), isNull);
-    // The Shop lists the table and neither a chair nor a stool.
+    expect(ungroupedHead(parseCase(cafe(stool: 'Ac.'))), isNull);
+    // The Shop lists the table and no stool.
     expect(ungroupedHead(parseCase(cafe(room: 'Shop'))), isNull);
-    // A chair in another room is not beside it in the same room.
+    // A stool in another room is not beside it in the same room.
     final split = parseCase(
       'case easy-001\ntitle The Peculiar Ruby in the Bank\nsetting city\n'
-      'area A Cafe\narea B Bank\nkind t block small table\nkind c sit chair\n'
+      'area A Cafe\narea B Bank\nkind t block small table\nkind c sit stool\n'
       'grid City 3 3\nAt. Bc. B..\nA.. A.. B..\nA.. A.. B..\n'
       'person A Anna f\nperson B Ben m\nsilent V Vera f\n',
     );

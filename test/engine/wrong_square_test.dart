@@ -29,12 +29,12 @@ void main() {
 
   test('APP-GAM-015 the line of a wrong square, word for word, in English', () {
     final c = parseCase(starterCase);
-    // Anna said she was on a chair; the square is no chair. Said of the
+    // Anna said she was on a stool; the square is no stool. Said of the
     // square since 2026-12-03 (GEN-041, audit B6).
     var s = CaseSession(c)..place(0, at(c, 1, 2));
     expect(
       noticeWrongSquare(c, s.pos, 0),
-      'Wrong square: this square has no chair.',
+      'Wrong square: this square has no stool.',
     );
     // Ben is beside the table, but in the row Anna stands in, right.
     s = CaseSession(c)
@@ -149,7 +149,12 @@ void main() {
             if (why.reason == WrongReason.walk) shorts.add(line);
             // Every line begins with the head, the short one without its
             // full stop ("Wrong square.", owner 2026-12-08, input/3).
-            final short = words.wrongSquare(c, p, const WrongWhy.unsaid(), mode);
+            final short = words.wrongSquare(
+              c,
+              p,
+              const WrongWhy.unsaid(),
+              mode,
+            );
             expect(short, isNot(contains(':')), reason: where);
             final head = short.substring(0, short.length - 1);
             expect(line, startsWith(head), reason: where);

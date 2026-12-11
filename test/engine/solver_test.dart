@@ -62,7 +62,7 @@ void main() {
     });
 
     test('GEN-011 with one liar exactly one statement is false', () {
-      // Anna says she was in the Garden; she was on the Kitchen chair.
+      // Anna says she was in the Garden; she was on the Kitchen stool.
       final c = board(<String>[
         'rule liar',
         'clue A is in G',
@@ -133,7 +133,7 @@ void main() {
       final r = solveLogic(c);
       expect(r.solved, isFalse);
       expect(r.contradiction, isFalse);
-      // What it did decide is right: Anna is on the Kitchen chair.
+      // What it did decide is right: Anna is on the Kitchen stool.
       expect(r.pos[0], at(c, 2, 1));
     });
 

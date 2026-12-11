@@ -12,7 +12,7 @@ setting home
 area G Garden
 area K Kitchen
 area P Pond
-kind c sit chair
+kind c sit stool
 kind t block small table
 kind r block tree
 grid Home 4 4
@@ -40,7 +40,7 @@ setting home
 area K Kitchen
 area G Garden
 area H Hall
-kind c sit chair
+kind c sit stool
 kind t block small table
 kind e block tree
 grid Home 5 5
@@ -65,7 +65,7 @@ CaseDef board([List<String> lines = const <String>[]]) =>
 /// The square at a 1-based row and column of the first grid.
 int at(CaseDef c, int row, int col) => c.grids.first.cellAt[row - 1][col - 1];
 
-/// Anna on the Kitchen chair, Ben and Cora in the Garden, Dan with the
+/// Anna on the Kitchen stool, Ben and Cora in the Garden, Dan with the
 /// silent piece Eva in the Hall. Dan is the answer.
 List<int> boardPlacement(CaseDef c) => <int>[
   at(c, 2, 1),

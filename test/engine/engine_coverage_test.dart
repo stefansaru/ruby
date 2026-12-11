@@ -23,7 +23,7 @@ void main() {
   tearDown(dropTestWordings);
 
   group('the lesson checker', () {
-    // Lesson 1: Anna on the chair B2, Ben D1, Cora C4, Vera A3; a table
+    // Lesson 1: Anna on the stool B2, Ben D1, Cora C4, Vera A3; a table
     // blocks B4.
     final good = lessons.first;
     List<String> problems(List<LessonStep> steps, {String? text}) =>

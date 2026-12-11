@@ -193,7 +193,7 @@ something that got lost.
 
 **The rules of the genre, in five lines.**
 1. One person in each row and in each column of the grid, never two.
-2. Some objects can be stood on (a chair, a rug); others block their
+2. Some objects can be stood on (a stool, a rug); others block their
    square (a table, a tree).
 3. Every statement is true (unless a case says exactly one is false).
 4. Every word of a statement has ONE meaning: "beside" is directly above,
@@ -1467,7 +1467,7 @@ You are a native-speaker editor of games for children and families, asked to rev
 
 A cosy mystery logic puzzle: something was lost. People stand on a grid of squares split into named areas (rooms). Each person makes a statement about where they stood ("I was beside a table", "I was in row 3"). The player places everyone; exactly one person was in the same area as the lost thing (a ruby, a wallet...), and that one found it. The same cases are also told as cats looking for a hidden mouse (cat mode), and a Christmas pack has a fixed cast of characters looking for something that got lost.
 
-Rules of the genre: one person in each row and each column; some objects can be stood on (a chair, a rug), others block their square (a table, a tree); every statement is true (unless a case says exactly one is false).
+Rules of the genre: one person in each row and each column; some objects can be stood on (a stool, a rug), others block their square (a table, a tree); every statement is true (unless a case says exactly one is false).
 
 ## The audience and the tone
 

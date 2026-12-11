@@ -27,14 +27,14 @@ const Map<String, String> itLessons = <String, String>{
   // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
   "Find everyone's square. Exactly one of them was alone in an [[area|area]] with {V}: that is {culprit}.":
       'Trova la casella di ognuno. Esattamente uno di loro era da solo con {V} nella stessa [[area|zona]]: è {culprit}.',
-  '{A} was on a chair':
-      '{A} era su una sedia',
-  '**On** an object means being on the square that holds it. This scene has one chair, in the Kitchen.':
-      "**Su** un oggetto vuol dire nella casella dove si trova quell'oggetto. Qui c'è una sola sedia, nella Cucina.",
+  '{A} was on a stool':
+      '{A} era su uno sgabello',
+  '**On** an object means being on the square that holds it. This scene has one stool, in the Kitchen.':
+      "**Su** un oggetto vuol dire nella casella dove si trova quell'oggetto. Qui c'è un solo sgabello, nella Cucina.",
   'Place {A}':
       'Posiziona {A}',
-  "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the chair.":
-      'La scheda di {A} ha il bordo spesso: quando tocchi una casella, ci posizioni {A}. Tocca la sedia.',
+  "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the stool.":
+      'La scheda di {A} ha il bordo spesso: quando tocchi una casella, ci posizioni {A}. Tocca lo sgabello.',
   // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
   'At most one per row and column':
       'Al massimo uno per riga e per colonna',
@@ -138,8 +138,8 @@ const Map<String, String> itLessons = <String, String>{
       'Su, accanto a e oggetti che bloccano',
   'Two kinds of objects':
       'Due tipi di oggetti',
-  'Some objects can hold a {one}: a bed, a round rug, a chair. Others block their square: a fireplace, a potted plant. No {one} can be there.':
-      'Su alcuni oggetti si può stare: un letto, un tappeto rotondo, una sedia. Altri bloccano la loro casella: un camino, una pianta in vaso. Lì non può stare nessuno.',
+  'Some objects can hold a {one}: a bed, a round rug, a stool. Others block their square: a fireplace, a potted plant. No {one} can be there.':
+      'Su alcuni oggetti si può stare: un letto, un tappeto rotondo, uno sgabello. Altri bloccano la loro casella: un camino, una pianta in vaso. Lì non può stare nessuno.',
   'A wide object':
       'Un oggetto largo',
   'The bed covers two squares. Whoever is **on** the bed is on one of them.':
@@ -319,10 +319,10 @@ const Map<String, String> itLessons = <String, String>{
       "Non, o, l'unico e oggetti nella stessa riga",
   'The only one':
       "L'unico",
-  '{B} was the **only** {one} on a chair: nobody else, not even {V}, was on one.':
-      '{B} era **{unico:B}** su una sedia: nessun altro, nemmeno {V}, era su una sedia.',
-  '{B} was **not** in the Garden. That rules out the chair in the Garden.':
-      '{B} **non** era nel Giardino. Questo esclude la sedia del Giardino.',
+  '{B} was the **only** {one} on a stool: nobody else, not even {V}, was on one.':
+      '{B} era **{unico:B}** su uno sgabello: nessun altro, nemmeno {V}, era su uno sgabello.',
+  '{B} was **not** in the Garden. That rules out the stool in the Garden.':
+      '{B} **non** era nel Giardino. Questo esclude lo sgabello del Giardino.',
   'In the same row':
       'Nella stessa riga',
   '{C} had a fireplace **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only fireplace is in row 1.':
@@ -339,10 +339,10 @@ const Map<String, String> itLessons = <String, String>{
       "Una di queste è nella colonna di {C}. L'altra è accanto al camino, e {A} **non** era accanto a nessun camino.",
   'So the Garden':
       'Allora il Giardino',
-  "Column 1 is {C}'s. Row 3 and column 4 are {B}'s. The chair is out too: only {B} was on a chair.":
-      'La colonna 1 è di {C}. La riga 3 e la colonna 4 sono di {B}. Anche la sedia è esclusa: solo {B} era su una sedia.',
-  'Without the chair, one square of the Garden is left.':
-      'Senza la sedia, resta una sola casella del Giardino.',
+  "Column 1 is {C}'s. Row 3 and column 4 are {B}'s. The stool is out too: only {B} was on a stool.":
+      'La colonna 1 è di {C}. La riga 3 e la colonna 4 sono di {B}. Anche lo sgabello è escluso: solo {B} era su uno sgabello.',
+  'Without the stool, one square of the Garden is left.':
+      'Senza lo sgabello, resta una sola casella del Giardino.',
   'Row 2 and column 2 are left.':
       'Restano la riga 2 e la colonna 2.',
   // ---- lesson-08 ----
@@ -409,22 +409,22 @@ const Map<String, String> itLessons = <String, String>{
       'Queste dichiarazioni non le dice nessuno e sono sempre vere. Riguardano tutto il gruppo, non uno solo.',
   'Everyone with glasses':
       'Tutti quelli con gli occhiali',
-  'Only {B} wears glasses, so {B} was on a chair. {B} was in the Bar, and the Bar has one chair.':
-      'Solo {B} porta gli occhiali, quindi {B} era su una sedia. {B} era al Bar, e il Bar ha una sola sedia.',
-  'Tap the chair in the Bar.':
-      'Tocca la sedia del Bar.',
+  'Only {B} wears glasses, so {B} was on a stool. {B} was in the Bar, and the Bar has one stool.':
+      'Solo {B} porta gli occhiali, quindi {B} era su uno sgabello. {B} era al Bar, e il Bar ha un solo sgabello.',
+  'Tap the stool in the Bar.':
+      'Tocca lo sgabello del Bar.',
   'Everyone with a hat':
       'Tutti quelli con il cappello',
   "{A} and {D} wear hats, so both were on the edge. {A} was in a corner too, and column 5 is {B}'s. Two corners are left.":
       '{A} e {D} portano il cappello, quindi tutti e due erano sul bordo. {A} era anche in un angolo, e la colonna 5 è di {B}. Restano due angoli.',
   '{D} was in row 5, so the bottom corner is out.':
       "{D} era nella riga 5, quindi l'angolo in basso è escluso.",
-  'Two on a chair':
-      'Due sulle sedie',
-  "Exactly **2** were on a chair, {V} counted too. {B} is on one. The Lobby chair is in {B}'s row, so someone, or {V}, was on the Garden chair.":
-      "Esattamente **2** erano su una sedia, contando anche {V}. {B} è su una. La sedia dell'Atrio è nella riga di {B}, quindi qualcuno, oppure {V}, era sulla sedia del Giardino.",
-  "The Garden chair is in column 3, and column 3 is {C}'s.":
-      'La sedia del Giardino è nella colonna 3, e la colonna 3 è di {C}.',
+  'Two on a stool':
+      'Due sugli sgabelli',
+  "Exactly **2** were on a stool, {V} counted too. {B} is on one. The Lobby stool is in {B}'s row, so someone, or {V}, was on the Garden stool.":
+      "Esattamente **2** erano su uno sgabello, contando anche {V}. {B} è su uno. Lo sgabello dell'Atrio è nella riga di {B}, quindi qualcuno, oppure {V}, era sullo sgabello del Giardino.",
+  "The Garden stool is in column 3, and column 3 is {C}'s.":
+      'Lo sgabello del Giardino è nella colonna 3, e la colonna 3 è di {C}.',
   'Exactly 1 other {man}':
       'Esattamente 1 altro {man}',
   '{TheV} never counts in a statement about {men} or {women}. {B} is in the Bar, so the {man} with {C} in the Garden is {D}.':
@@ -544,8 +544,8 @@ const Map<String, String> itLessons = <String, String>{
       'La regola di questo caso: esattamente **una** dichiarazione è falsa. Tutte le altre sono vere.',
   'Two that cannot both be true':
       'Una delle due è falsa',
-  '{A} says: in row 1, and on a chair. Row 1 has no chair. One of the two is the lie.':
-      "{A} dice che era nella riga 1 e che era su una sedia. Nella riga 1 non c'è nessuna sedia. Una delle due dichiarazioni è falsa.",
+  '{A} says: in row 1, and on a stool. Row 1 has no stool. One of the two is the lie.':
+      "{A} dice che era nella riga 1 e che era su uno sgabello. Nella riga 1 non c'è nessuno sgabello. Una delle due dichiarazioni è falsa.",
   'So the others are true':
       'Quindi le altre sono vere',
   "There is only one lie, and it is one of {A}'s. Everything {B} and {C} say is true.":
@@ -556,8 +556,8 @@ const Map<String, String> itLessons = <String, String>{
       'Accanto a un cespuglio di rose, nella riga 2.',
   'Which one is the lie?':
       'Qual è la bugia?',
-  "The chairs: one is in {C}'s row and the other in {B}'s row. {A} was on neither. So 'on a chair' is the lie.":
-      "Le sedie: una è nella riga di {C} e l'altra nella riga di {B}. {A} non era su nessuna delle due. Quindi la bugia è «su una sedia».",
+  "The stools: one is in {C}'s row and the other in {B}'s row. {A} was on neither. So 'on a stool' is the lie.":
+      "Gli sgabelli: uno è nella riga di {C} e l'altro nella riga di {B}. {A} non era su nessuno dei due. Quindi la bugia è «su uno sgabello».",
   "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a rose bush blocks the square in column 4.":
       'Quindi è vero quello che dice {A}: «nella riga 1». Le colonne 1 e 3 sono occupate e un cespuglio di rose blocca la casella nella colonna 4.',
   'Row 3 and column 4 are left.':
@@ -571,10 +571,10 @@ const Map<String, String> itLessons = <String, String>{
       'Due in due colonne',
   'Two who fill two columns, and a row only one can reach':
       'Due in due colonne e una riga con una sola scelta',
-  'Chairs and round rugs':
-      'Sedie e tappeti rotondi',
-  '{A} was on a chair and {B} on a round rug. All three chairs and both round rugs are in columns 1 and 2.':
-      '{A} era su una sedia e {B} su un tappeto rotondo. Tutte e tre le sedie e tutti e due i tappeti rotondi sono nelle colonne 1 e 2.',
+  'Stools and round rugs':
+      'Sgabelli e tappeti rotondi',
+  '{A} was on a stool and {B} on a round rug. All three stools and both round rugs are in columns 1 and 2.':
+      '{A} era su uno sgabello e {B} su un tappeto rotondo. Tutti e tre gli sgabelli e tutti e due i tappeti rotondi sono nelle colonne 1 e 2.',
   'Two {ones}, two columns':
       'Due {ones}, due colonne',
   'Whichever squares they take, {A} and {B} fill columns 1 and 2 between them, one each. Nobody else can be in those two columns.':
@@ -583,8 +583,8 @@ const Map<String, String> itLessons = <String, String>{
       'Solo uno può stare nella riga 4',
   'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
       "In ogni riga c'è qualcuno. Nella riga 4, una pianta in vaso e due cespugli di rose lasciano due caselle, tutte e due nelle colonne 1 e 2. Quindi è {A} o {B}, e lì {B} non ha nessun tappeto rotondo. È {A}.",
-  'The chair in row 4.':
-      'La sedia nella riga 4.',
+  'The stool in row 4.':
+      'Lo sgabello nella riga 4.',
   "Column 2 is {A}'s now. {B} takes the round rug in column 1.":
       'Ora la colonna 2 è di {A}. {B} prende il tappeto rotondo nella colonna 1.',
   'One free square':
@@ -612,14 +612,14 @@ const Map<String, String> itLessons = <String, String>{
       "Caselle d'incrocio: dove nessun altro può stare",
   '{C} was on the round rug. It is in the Bedroom, so {C} was in the Bedroom.':
       '{C} era sul tappeto rotondo. Il tappeto rotondo è nella Camera, quindi {C} era nella Camera.',
-  'Two chairs':
-      'Due sedie',
-  '{A} was on a chair. The two chairs are in different rows and different columns.':
-      '{A} era su una sedia. Le due sedie sono in righe diverse e in colonne diverse.',
+  'Two stools':
+      'Due sgabelli',
+  '{A} was on a stool. The two stools are in different rows and different columns.':
+      '{A} era su uno sgabello. I due sgabelli sono in righe diverse e in colonne diverse.',
   'Crossing squares':
       "Caselle d'incrocio",
-  "Picture the chairs as two corners of a rectangle. The other two corners share a row or a column with both chairs. Whichever chair is {A}'s, nobody else can be on them.":
-      "Immagina un rettangolo con le sedie in due angoli opposti. Ciascuno degli altri due angoli è nella stessa riga di una sedia e nella stessa colonna dell'altra. Qualunque sia la sedia di {A}, nessun altro può stare in quegli angoli.",
+  "Picture the stools as two corners of a rectangle. The other two corners share a row or a column with both stools. Whichever stool is {A}'s, nobody else can be on them.":
+      "Immagina un rettangolo con gli sgabelli in due angoli opposti. Ciascuno degli altri due angoli è nella stessa riga di uno sgabello e nella stessa colonna dell'altro. Qualunque sia lo sgabello di {A}, nessun altro può stare in quegli angoli.",
   '{B} was on a two-seat sofa':
       '{B} era su un divano a due posti',
   "One two-seat sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.":
@@ -634,8 +634,8 @@ const Map<String, String> itLessons = <String, String>{
       "{D} era in un angolo. Una pianta in vaso ne occupa uno, e anche le due caselle d'incrocio che hai trovato sono angoli.",
   'Tap the corner that is left.':
       "Tocca l'angolo che resta.",
-  "The chair in row 5 is in {D}'s row.":
-      'La sedia nella riga 5 è nella riga di {D}.',
+  "The stool in row 5 is in {D}'s row.":
+      'Lo sgabello nella riga 5 è nella riga di {D}.',
   "Column 5 is {D}'s, so {B} is on the two-seat sofa in row 1, on the square that is left.":
       'La colonna 5 è di {D}, quindi {B} è sul divano a due posti della riga 1, nella casella che resta.',
   'Squares nobody else can take':

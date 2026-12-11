@@ -76,7 +76,9 @@ void main() {
         expect(
           find.byKey(
             ValueKey<String>(
-              mode == Mode.christmas ? 'object-fireplace' : 'object-chair',
+              // The bed since 2026-12-11: the chair, near the top of the
+              // list, gave way to the stool, built only when scrolled to.
+              mode == Mode.christmas ? 'object-fireplace' : 'object-bed',
             ),
           ),
           findsOneWidget,

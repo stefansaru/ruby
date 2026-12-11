@@ -165,14 +165,14 @@ void main() {
       }
     }
 
-    // Cafes with their tables and chairs.
+    // Cafes with their tables and stools.
     Progress.setMode(Mode.detective);
     var cafes = 0;
     for (final tier in <String>['normal', 'expert', 'huge']) {
       final p = casePacks[tier]!;
       for (var i = 0; i < p.length && cafes < 3; i++) {
         final c = parseCase(p[i]);
-        // A cafe with a table in it, and so its chair or stool.
+        // A cafe with a table in it, and so its stool.
         if (c.grids.length != 1 ||
             !c.cells.any(
               (Cell x) =>
