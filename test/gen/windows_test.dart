@@ -3,6 +3,8 @@
 // keeps a lamp (GEN-088), on every case the generator made. The frozen
 // book cases (GEN-085) keep the text they were printed with and are left
 // out: they are from before the rules.
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/christmas.dart';
@@ -93,7 +95,11 @@ void main() {
       for (final o in c.openings) {
         if (o.isDoor) continue;
         final a = c.cells[o.cell].area;
-        expect(indoor[a], isTrue, reason: '${c.id}: a window of an outdoor room');
+        expect(
+          indoor[a],
+          isTrue,
+          reason: '${c.id}: a window of an outdoor room',
+        );
         expect(
           walls[a],
           contains((o.cell, o.side)),
@@ -110,20 +116,36 @@ void main() {
         final a = c.cells[g.first].area;
         windows[a] = (windows[a] ?? 0) + 1;
       }
+      // The doors take their pieces of wall first; a window goes only on a
+      // piece no door holds (christmas-huge-164, 2026-12-11: a Hall whose
+      // one piece of outer wall is its door outside has no window).
+      final doorPieces = <(int, Side)>{
+        for (final o in c.openings)
+          if (o.isDoor) ...<(int, Side)>[
+            (o.cell, o.side),
+            if (c.neighbor(o.cell, o.side) >= 0)
+              (c.neighbor(o.cell, o.side), Side.values[(o.side.index + 2) % 4]),
+          ],
+      };
       for (var a = 0; a < c.areas.length; a++) {
         if (!indoor[a]) continue;
         final pieces = walls[a]?.length ?? 0;
+        final free =
+            walls[a]?.where((p) => !doorPieces.contains(p)).length ?? 0;
         // A room of glass has twice the windows (GEN-087 as amended on
         // 2026-12-11).
         final glass = glassRooms.contains(c.areas[a].name);
         final per = glass ? wallPerGlassWindow : wallPerWindow;
         final most = glass ? glassWindowsAtMost : windowsAtMost;
-        final due = pieces == 0 ? 0 : (pieces / per).ceil().clamp(1, most);
+        final due = pieces == 0
+            ? 0
+            : min((pieces / per).ceil().clamp(1, most), free);
         if (glass && due > 1) glassRoomsSeen++;
         expect(
           windows[a] ?? 0,
           due,
-          reason: '${c.id}: the ${c.areas[a].name} has $pieces pieces of '
+          reason:
+              '${c.id}: the ${c.areas[a].name} has $pieces pieces of '
               'outer wall',
         );
         rooms++;
@@ -151,9 +173,7 @@ void main() {
       for (final wall in walls) {
         expect(windows, contains(wall), reason: c.id);
         expect(
-          c.openings.where(
-            (Opening o) => o.isDoor && (o.cell, o.side) == wall,
-          ),
+          c.openings.where((Opening o) => o.isDoor && (o.cell, o.side) == wall),
           isEmpty,
         );
       }
@@ -186,8 +206,7 @@ void main() {
         inner++;
         final mine = c.cells.where((Cell x) => x.area == a);
         final hasLight = mine.any(
-          (Cell x) =>
-              x.kind >= 0 && lightKinds.contains(c.kinds[x.kind].name),
+          (Cell x) => x.kind >= 0 && lightKinds.contains(c.kinds[x.kind].name),
         );
         if (hasLight) {
           lit++;
@@ -198,7 +217,8 @@ void main() {
         expect(
           mine.where((Cell x) => !taken.contains(x.index)),
           isEmpty,
-          reason: '${c.id}: the ${c.areas[a].name} has an empty square and '
+          reason:
+              '${c.id}: the ${c.areas[a].name} has an empty square and '
               'no light',
         );
       }

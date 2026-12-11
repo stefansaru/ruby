@@ -172,11 +172,6 @@ docs/strategy/Monetisation.md has the model and the evidence.
     sounds for a paid app (from item 138). Screenshots for the internal test exist
     (`output/play/screenshots/`, docs/process/Releases.md). **(owner)**
 53. [ ] Manual test plan run on real devices. **(device)** **(gate)**
-55. [ ] CI on GitHub: confirm the workflow in `.github/workflows/dart.yml` runs green
-    on the first push. Since 2026-12-10 the workflow runs all five gates (TODO 13, done
-    offline in a worktree, not pushed): watch the first run after the push; gate 5 reads
-    the `coverage/lcov.info` of gate 2 on the runner, and the `fetch-depth: 2` checkout
-    stays for the book codes (GEN-082).
 
 ## 9. Modes and copy (added 2026-11-25)
 
@@ -703,16 +698,6 @@ subagents in parallel.
     2100 meanwhile (`test/architecture_test.dart`, the `known` bound). Split it into the
     pictures (`class Pictures`), the pages and the command line, each under 2000, with the
     output byte for byte the same (compare one book's PDF before and after).
-337. [ ] **The lamps in the five full places (agent, night of 2026-12-10, from 328):** Home,
-    the cats' Home, the Apartment Building, Grandma's House and the Village have used every
-    one of the 36 kind codes (a kind's code is one character, `KindSpec.code`), so their
-    dark rooms (Living Room, Bedroom, Hall, Landing, Stairwell, Cellar, Post Office, Bakery)
-    list no floor lamp, table lamp or candle yet. Either the code alphabet grows (capital
-    letters: the case text takes any character but `.`, docs/Levels.md; a decision for the
-    owner), or a kind leaves each of those places to free a code. Then the rooms list a
-    light and the packs are made again. **Owner, 2026-12-11 morning, by multiple choice:
-    "Allow capital letters"**: a kind code may be any character but `.` and the area
-    letters.
 338. [ ] **The footbridges nearly gone (agent, morning of 2026-12-11, from 331):** the plans
     of the night lay the ponds of the Park, Winter Park, the Forest and the Stable as
     rectangles, and a footbridge (three squares, land to land over water, GEN-053) cannot
@@ -720,14 +705,6 @@ subagents in parallel.
     10 x 10 only the Farm (2) and the cats' Farm (1) draw one. **Owner, 2026-12-11
     morning, by multiple choice: "Give ponds a narrow neck"**: a planned pond or lake gets
     a channel one square wide so a footbridge fits; packs made again.
-339. [ ] **The extras that give a square away (owner, 2026-12-11 morning, by multiple
-    choice: "Fix it"):** an extra statement that, with the Christmas rules, names its
-    speaker's square outright (GEN-062; 153 Christmas cases with a barred room, found by
-    the hints round of the night) is dropped; the packs are made again.
-340. [ ] **The five clue families never drawn (owner, 2026-12-11 morning, by multiple
-    choice: "Add at Hard and up"):** everyone-except, two-axis offset, beside by three, not
-    the front door or a window, not an area corner, drawn from Hard up at the weights
-    proposed in docs/testing/ClueCensus.md; the packs are made again.
 
 ## Parked (do not start without an owner ruling)
 

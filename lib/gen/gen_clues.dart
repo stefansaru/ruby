@@ -30,6 +30,10 @@ enum Family {
   areaCorner(Tier.normal, 1),
   line(Tier.normal, 2),
   only(Tier.normal, 2),
+  // "Everyone except her was on a chair": `only` read backwards, weight 1
+  // so the two do not crowd the counting tier (TODO 340, owner 2026-12-11,
+  // by multiple choice: "Add at Hard and up"; docs/testing/ClueCensus.md).
+  allOthers(Tier.hard, 1),
   aloneWith(Tier.hard, 2),
   others(Tier.hard, 3),
   diagonal(Tier.hard, 2),
@@ -209,22 +213,45 @@ String? extraUseless(CaseDef c, Clue extra, Iterable<Clue> others) {
 /// stay"): the first that adds nothing beside its speaker's statements on
 /// the card, their other extras and the case's rules goes, and so on until
 /// none does. No random call: the other extras stay as drawn.
+///
+/// And no speaker's extras, all opened, give their square away with the
+/// case's rules counted (GEN-062 as amended on 2026-12-11; owner, by
+/// multiple choice: "Fix it"): where the card and the rules leave a speaker
+/// two squares or more but the card, all their extras and the rules leave
+/// one, their last extra goes, and the extras are judged again. A Christmas
+/// rule that keeps a reindeer out of a room could take the one other square
+/// (153 suspects in the packs of 2026-12-10).
 List<Clue> dropUselessExtras(CaseDef c, List<Clue> extras) {
   final out = List<Clue>.of(extras);
-  for (var i = 0; i < out.length;) {
-    final others = <Clue>[
-      ...c.clues,
-      for (var j = 0; j < out.length; j++)
-        if (j != i) out[j],
-    ];
-    if (extraUseless(c, out[i], others) != null) {
-      out.removeAt(i);
-      i = 0;
-    } else {
-      i++;
+  while (true) {
+    for (var i = 0; i < out.length;) {
+      final others = <Clue>[
+        ...c.clues,
+        for (var j = 0; j < out.length; j++)
+          if (j != i) out[j],
+      ];
+      if (extraUseless(c, out[i], others) != null) {
+        out.removeAt(i);
+        i = 0;
+      } else {
+        i++;
+      }
     }
+    final given = _speakerGivenAway(c, out);
+    if (given == null) return out;
+    out.removeAt(out.lastIndexWhere((Clue x) => x.subject == given));
   }
-  return out;
+}
+
+/// The first speaker whose card and the case's rules leave two squares or
+/// more and whose card, [extras] and the rules leave one; null when none.
+int? _speakerGivenAway(CaseDef c, List<Clue> extras) {
+  for (var p = 0; p < c.people.length; p++) {
+    if (p == c.silent || !extras.any((Clue x) => x.subject == p)) continue;
+    if (_ownSquares(c, p, c.clues).length < 2) continue;
+    if (_ownSquares(c, p, <Clue>[...c.clues, ...extras]).length < 2) return p;
+  }
+  return null;
 }
 
 /// Why the liar case [c] gives its lie away at a glance, or null when it
@@ -285,6 +312,13 @@ List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
     }
   }
 
+  // A statement of a family older than its tier: the five drawn since
+  // 2026-12-11 (TODO 340; owner, by multiple choice: "Add at Hard and up")
+  // join their families from Hard only.
+  void addFrom(Tier since, Family f, Clue clue) {
+    if (since.index <= tier.index) add(f, clue);
+  }
+
   final n = c.people.length;
   final silent = c.silent;
   final silentArea = c.cells[pos[silent]].area;
@@ -325,11 +359,17 @@ List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
         add(Family.on, Is(p, OnKind(k)));
         add(Family.notTest, Is(p, Not(OnKind(k))));
         add(Family.only, OnlyOne(p, OnKind(k)));
+        add(Family.allOthers, AllOthers(p, OnKind(k)));
       }
       add(Family.beside, Is(p, BesideKind(k)));
       add(Family.notTest, Is(p, Not(BesideKind(k))));
       add(Family.besideExactly, Is(p, BesideKind(k, exactly: 2)));
+      // On exactly three sides: rare geometry, variety at no cost. Not
+      // "exactly one side", which would read as "beside" with a number in it
+      // (docs/testing/ClueCensus.md, TODO 340).
+      add(Family.besideExactly, Is(p, BesideKind(k, exactly: 3)));
       add(Family.only, OnlyOne(p, BesideKind(k)));
+      add(Family.allOthers, AllOthers(p, BesideKind(k)));
       add(Family.line, Is(p, LineHas(k, row: true)));
       add(Family.line, Is(p, LineHas(k, row: false)));
       add(Family.sees, Is(p, Sees(k)));
@@ -343,6 +383,20 @@ List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
     add(Family.areaCorner, Is(p, const AreaCorner()));
     if (hasDoor) add(Family.front, Is(p, const FrontOf(door: true)));
     if (hasWindow) add(Family.front, Is(p, const FrontOf(door: false)));
+    // Not in front of a door or a window, not in an area's corner, in the
+    // `not` family's share (TODO 340). Not "not in a grid's corner": it
+    // rules out four squares and reads as filler.
+    if (hasDoor) {
+      addFrom(Tier.hard, Family.notTest, Is(p, const Not(FrontOf(door: true))));
+    }
+    if (hasWindow) {
+      addFrom(
+        Tier.hard,
+        Family.notTest,
+        Is(p, const Not(FrontOf(door: false))),
+      );
+    }
+    addFrom(Tier.hard, Family.notTest, Is(p, const Not(AreaCorner())));
     if (multi) add(Family.grid, Is(p, InGrid(cell.grid)));
 
     // Statements about company never mention the silent piece's area: they
@@ -386,6 +440,16 @@ List<Candidate> listCandidates(CaseDef c, List<int> pos, Tier tier) {
       );
       if (dr.abs() <= 3) add(Family.offset, Rel(p, q, RelKind.offset, a: dr));
       if (dc.abs() <= 3) add(Family.offset, Rel(p, q, RelKind.offset, b: dc));
+      // Both axes at once, each within three: "two rows above and one
+      // column left of Ben" (TODO 340), in the offset family so the cap on
+      // relative statements counts it (GEN-025).
+      if (dr != 0 && dc != 0 && dr.abs() <= 3 && dc.abs() <= 3) {
+        addFrom(
+          Tier.hard,
+          Family.offset,
+          Rel(p, q, RelKind.offset, a: dr, b: dc),
+        );
+      }
       add(Family.diagonal, Rel(p, q, RelKind.diagonal));
       add(Family.distance, Rel(p, q, RelKind.distance, a: dr.abs() + dc.abs()));
     }

@@ -427,8 +427,9 @@ WindowWall? windowWall(
 /// bistros and hotel rooms, the candle for cabins, caves, barns, attics and
 /// the Christmas rooms with no lantern or fireplace. Each one square, it
 /// blocks (`sit: false`). A room lists one of them at most, and only where
-/// it has no light; five places (home, home_cat, flats, grandma, village)
-/// have no kind code free and list none yet.
+/// it has no light; the five places whose 36 letters and digits were taken
+/// (home, home_cat, flats, grandma, village) list theirs on capital codes
+/// since 2026-12-11 (TODO 337).
 const Set<String> lightKinds = <String>{
   'lamp',
   'lantern',
@@ -742,15 +743,19 @@ const List<SettingDef> settings = <SettingDef>[
     <String>['Downstairs', 'Upstairs'],
     <AreaSpec>[
       AreaSpec('Kitchen', 'ctspln1k', must: 'nk', grid: 0),
-      AreaSpec('Bedroom', 'brcowu0', must: 'b', grid: 1),
+      // A reading lamp in the Bedroom, a floor lamp in the Living Room, the
+      // Hall and the Landing (TODO 337, 2026-12-11: capital codes, owner by
+      // multiple choice "Allow capital letters"): their light when they
+      // have no window (GEN-088).
+      AreaSpec('Bedroom', 'brcowu0Y', must: 'b', grid: 1),
       AreaSpec('Bathroom', 'rpzu96', must: 'z', grid: 1),
-      AreaSpec('Living Room', 'crtplofdgyu', must: 'dfg', grid: 0),
+      AreaSpec('Living Room', 'crtplofdgyuZ', must: 'dfg', grid: 0),
       // The Hall is Downstairs and joins the rooms (the spine of the house
       // plan, GEN-090); the Landing is its Upstairs twin (owner, 2026-12-10,
       // night: "a Hall downstairs and a Landing upstairs"). Until then one
       // Hall stood Upstairs only.
-      AreaSpec('Hall', 'rpouwxiq', grid: 0),
-      AreaSpec('Landing', 'rpouwxiq', grid: 1, onlyWithGrids: true),
+      AreaSpec('Hall', 'rpouwxiqZ', grid: 0),
+      AreaSpec('Landing', 'rpouwxiqZ', grid: 1, onlyWithGrids: true),
       AreaSpec('Garden', 'epcth2mji34', must: 'e43ph2', indoor: false, grid: 0),
       // The bin and the paint pot left the Garage to free two codes for the
       // Bathroom (owner, 2026-12-05, "Swap out small props"); the cardboard
@@ -805,6 +810,10 @@ const List<SettingDef> settings = <SettingDef>[
       // owner, "Approve all"; the sheets "Cut all"):
       // the Bathroom's long kind in place of the wardrobe.
       KindSpec('9', 'vanity unit', sit: false, shape: Shape.two),
+      // The lamps, on capital codes: the 36 letters and digits were all
+      // taken (TODO 337, 2026-12-11).
+      KindSpec('Z', 'floor lamp', sit: false),
+      KindSpec('Y', 'reading lamp', sit: false),
     ],
     <String>[
       'Teacup',

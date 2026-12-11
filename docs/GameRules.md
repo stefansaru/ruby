@@ -261,14 +261,14 @@ Any test can be turned round with `not` (`is not beside t`); the sentence then r
 | Not on an object | `A is not on c` | She was **not** on a **chair**. | normal | G |
 | Beside an object | `A is beside t` | She was beside a **table**. | tutorial | G |
 | Not beside an object | `A is not beside t` | She was **not** beside a **table**. | normal | G |
-| Object on exactly N sides | `A is beside t x2` | She had a **table** on exactly **2** sides. | hard | G (sharpened) |
+| Object on exactly N sides | `A is beside t x2` | She had a **table** on exactly **2** sides. | hard (2 and, since 2026-12-11, 3: TODO 340; never 1, which reads as "beside") | G (sharpened) |
 | In a row | `A is row 2` | She was in **row 2**. | tutorial | G |
 | In a column | `A is col 3` | She was in **column 3**. | tutorial | G |
 | Corner of the grid | `A is corner` | She was in a **corner** of the grid. | easy | G |
 | Edge of the grid | `A is border` | She was on the **edge** of the grid. | normal | G |
 | Not on the edge | `A is not border` | She was **not** on the **edge** of the grid. | normal | G |
-| Corner of her area | `A is areacorner` | She was in a **corner** of her area. | normal | G |
-| In front of a door / window | `A is front door` | She was in front of a **door**. | normal | G |
+| Corner of her area | `A is areacorner` | She was in a **corner** of her area. | normal (denied, `A is not areacorner`, from hard since 2026-12-11, TODO 340) | G |
+| In front of a door / window | `A is front door` | She was in front of a **door**. | normal (denied, `A is not front door`, from hard since 2026-12-11, TODO 340) | G |
 | Object in her row / column, and she was not on one (GEN-066, owner 2026-12-03: "Not on it; say so") | `A is line row t` | She had a **table** in her **row**. / He had a **rug** in his **column**, but was not on it. | normal | G |
 | Can see an object | `A is sees t` | She could **see** a **table**. | expert | N |
 | Cannot see an object | `A is not sees t` | She could **not** **see** a **table**. | expert | N |
@@ -293,7 +293,7 @@ exactly 2 sides (GEN-046).
 | Both directions | `A dir B -1 1` | She was **above** and to the **right** of **Ben**. | normal | G (reworded) |
 | Exactly N rows | `A offset B -2 *` | She was exactly **2 rows above** **Ben**. | normal | G |
 | Exactly N columns | `A offset B * 1` | She was exactly **1 column to the right** of **Ben**. | normal | G |
-| Exact rows and columns | `A offset B 2 -1` | She was exactly **2 rows below** and **1 column to the left** of **Ben**. | - | G |
+| Exact rows and columns | `A offset B 2 -1` | She was exactly **2 rows below** and **1 column to the left** of **Ben**. | hard (each within three; since 2026-12-11, TODO 340) | G |
 | Same area | `A with B` | She was in the **same area** as **Ben**. | normal | G |
 | Not same area | `A notwith B` | She was **not** in the same area as **Ben**. | hard | G |
 | Same diagonal | `A diag B` | She was on the same **diagonal** as **Ben**. | hard | G |
@@ -316,7 +316,7 @@ for columns; `*` leaves an axis free and 0 is refused because it is impossible.
 | No other man / woman | `A others m 0` | She had **no** other man in her area. | hard | G |
 | Exactly N others with a trait | `A others hat 1` | She had exactly **1** other person with a **hat** in her area. | hard | N |
 | The only one | `A only on c` | She was the **only** person who was on a **chair**; the ruby was **not** on a **chair**. | normal | G |
-| Everyone except | `A allothers on c` | **Everyone except** her, and the ruby too, was on a **chair**. Denied (`A allothers not in K`): **Nobody except** her was in the **Kitchen**, and neither was the ruby. (owner, 2026-12-08: "Everyone except her, and the ruby too, were not in ..." until then; the same meaning: she was there, nobody else and not the ruby) | - | G |
+| Everyone except | `A allothers on c` | **Everyone except** her, and the ruby too, was on a **chair**. Denied (`A allothers not in K`): **Nobody except** her was in the **Kitchen**, and neither was the ruby. (owner, 2026-12-08: "Everyone except her, and the ruby too, were not in ..." until then; the same meaning: she was there, nobody else and not the ruby) | hard (on, beside; since 2026-12-11, TODO 340: none true in the packs yet) | G |
 
 The generator never gives a company statement to someone standing in the silent piece's
 area: it would name the finder outright (GEN-021). When the silent piece is a thing, the

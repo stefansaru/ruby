@@ -146,8 +146,10 @@ void main() {
         final book = c.id.startsWith('book-');
         final level = book
             ? catPacks.entries
-                  .firstWhere((MapEntry<String, List<String>> e) =>
-                      e.value.contains(text))
+                  .firstWhere(
+                    (MapEntry<String, List<String>> e) =>
+                        e.value.contains(text),
+                  )
                   .key
             : c.id.split('-')[1];
         if (!book) {
@@ -293,7 +295,8 @@ void main() {
         expect(codes.intersection(waiting), isEmpty, reason: s.id);
         expect(
           codes.length + waiting.length,
-          lessThanOrEqualTo(36),
+          // Letters of both cases and digits since 2026-12-11 (TODO 337).
+          lessThanOrEqualTo(62),
           reason: s.id,
         );
         for (final k in s.awaited) {

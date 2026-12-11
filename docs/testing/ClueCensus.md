@@ -108,6 +108,19 @@ And the rest, by clue word (the full lists are what the tool prints):
   and `not border`.
 - `allothers`: every test.
 
+## Ruled (2026-12-11, morning; TODO 340)
+
+The owner, by multiple choice: "Add at Hard and up". Built in `listCandidates`
+(`lib/gen/gen_clues.dart`), every one from Hard (the two-axis offsets too, a tier lower
+than proposed below): `Family.allOthers` (weight 1; on and beside a kind), `beside x3` in
+`besideExactly`, `not front door`, `not front window` and `not areacorner` in `notTest`,
+the offsets on both axes (each within three) in `offset`. In the packs made that morning:
+176 `not front`, 211 `not areacorner`, 380 two-axis offsets; **no `allothers` and no
+`beside x3`**: of the 600 Hard, Expert and Very hard cases, neither is true in any (every
+other person on one kind does not happen; three of one kind round a square is ruled out by
+GEN-056 nearly everywhere). They stay in the pool, harmless, for a scene that makes them
+true.
+
 ## Proposed weights (for the owner; nothing changed on 2026-12-10)
 
 Each would change the packs (GEN-016: a new candidate in the pool changes every draw), so

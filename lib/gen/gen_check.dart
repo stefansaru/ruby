@@ -140,6 +140,12 @@ String? checkShipped(String text, Tier tier) {
     ]);
     if (useless != null) return 'the extra "${clueNotation(c, x)}" $useless';
   }
+  // Nor do a speaker's extras together, with the case's rules, give the
+  // square away (GEN-062 as amended on 2026-12-11). The frozen book cases
+  // (GEN-085, ids `book-...`) keep the text they were printed with until
+  // the owner asks for a freeze again, as they keep their windows.
+  final named = c.id.startsWith('book-') ? null : extrasNameSquare(c);
+  if (named != null) return named;
   // A liar case does not give its lie away at a glance (GEN-084).
   final given = lieGivenAway(c);
   if (given != null) return given;

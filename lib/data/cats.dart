@@ -25,17 +25,20 @@ const List<SettingDef> catPlaces = <SettingDef>[
     <String>['Downstairs', 'Upstairs'],
     <AreaSpec>[
       AreaSpec('Kitchen', 'ctsln1kx', must: 'nk', grid: 0),
-      AreaSpec('Bedroom', 'cbrowu03', must: 'b', grid: 1),
+      // A reading lamp in the Bedroom, a floor lamp in the Living Room, the
+      // Hall and the Landing, on capital codes (TODO 337, 2026-12-11): their
+      // light when they have no window (GEN-088).
+      AreaSpec('Bedroom', 'cbrowu03Y', must: 'b', grid: 1),
       // The vanity unit in place of the wardrobe (input/new26; room audit,
       // owner 2026-12-05), with the code the ladder left (owner,
       // 2026-12-05, "Swap out small props"). The washstand has no code: one
       // more would have to go.
       AreaSpec('Bathroom', 'rpvuz', must: 'z', grid: 1),
-      AreaSpec('Living Room', 'crtplofdguy467', must: 'fdg', grid: 0),
+      AreaSpec('Living Room', 'crtplofdguy467Z', must: 'fdg', grid: 0),
       // The Hall Downstairs, the spine of the house plan (GEN-090); the
       // Landing its Upstairs twin (owner, 2026-12-10, night).
-      AreaSpec('Hall', 'rpoiwuq8', grid: 0),
-      AreaSpec('Landing', 'rpoiwuq8', grid: 1, onlyWithGrids: true),
+      AreaSpec('Hall', 'rpoiwuq8Z', grid: 0),
+      AreaSpec('Landing', 'rpoiwuq8Z', grid: 1, onlyWithGrids: true),
       AreaSpec('Garden', 'ctpehijm2', must: 'peh2', indoor: false, grid: 0),
       // Without the ladder (2026-12-05) a cat tree keeps the Garage's three
       // long kinds (a long bench left a slot of the Cats pack with no case).
@@ -84,6 +87,10 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
       KindSpec('6', 'cat tree', sit: false, shape: Shape.two),
       KindSpec('7', 'window seat', sit: true, shape: Shape.two),
+      // The lamps, on capital codes: the 36 letters and digits were all
+      // taken (TODO 337, 2026-12-11).
+      KindSpec('Z', 'floor lamp', sit: false),
+      KindSpec('Y', 'reading lamp', sit: false),
     ],
     <String>[],
     // A house round its hall (GEN-090; owner, 2026-12-10, night): the
@@ -311,13 +318,16 @@ const List<SettingDef> catPlaces = <SettingDef>[
     'Apartment Building',
     <String>['Lower Floors', 'Upper Floors'],
     <AreaSpec>[
-      AreaSpec('Stairwell', 'pbrfgj'),
-      AreaSpec('Living Room', 'stroqvfkmx', must: 'soq'),
-      AreaSpec('Bedroom', 'ecpzf0vy', must: 'e'),
+      // A floor lamp in the Stairwell and the Living Room, a reading lamp in
+      // the Bedroom, a candle in the Cellar, on capital codes (TODO 337,
+      // 2026-12-11): their light when they have no window (GEN-088).
+      AreaSpec('Stairwell', 'pbrfgjZ'),
+      AreaSpec('Living Room', 'stroqvfkmxZ', must: 'soq'),
+      AreaSpec('Bedroom', 'ecpzf0vyY', must: 'e'),
       AreaSpec('Laundry', 'w13gz2', must: 'w'),
       AreaSpec('Roof Terrace', 'ucp45g', indoor: false, grid: 1),
       AreaSpec('Courtyard', 'naib6g74', indoor: false, grid: 0),
-      AreaSpec('Cellar', 'dlh89z', grid: 0),
+      AreaSpec('Cellar', 'dlh89zX', grid: 0),
     ],
     <KindSpec>[
       KindSpec('p', 'plant', sit: false),
@@ -358,6 +368,11 @@ const List<SettingDef> catPlaces = <SettingDef>[
       // Drawn in every way it lies on 2026-12-03 (docs/Art.md 12.27).
       KindSpec('m', 'cat tree', sit: false, shape: Shape.two),
       KindSpec('x', 'window seat', sit: true, shape: Shape.two),
+      // The lamps, on capital codes: the 36 letters and digits were all
+      // taken (TODO 337, 2026-12-11).
+      KindSpec('Z', 'floor lamp', sit: false),
+      KindSpec('Y', 'reading lamp', sit: false),
+      KindSpec('X', 'candle', sit: false),
     ],
     <String>[],
     // Flats round their stairwell (GEN-090; the audit, section 17): the

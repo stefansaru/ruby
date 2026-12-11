@@ -156,8 +156,10 @@ void main() {
     final first = c.grids.first.cellAt[0][0];
     if (c.canOccupy(first)) {
       // Low in the corner square: its top band may hold the first area's
-      // name, and a tap there opens the area's card (APP-UX-026).
-      final low = box.topLeft + Offset(3, bare.cell - 3);
+      // name, and a tap there opens the area's card (APP-UX-026). Away from
+      // its edges too, where a window or a door of the outline may stand
+      // (every room has its windows since 2026-12-10, GEN-087).
+      final low = box.topLeft + Offset(bare.cell / 2, bare.cell * 0.7);
       await tester.tapAt(low);
       await tester.pumpAndSettle();
       expect(

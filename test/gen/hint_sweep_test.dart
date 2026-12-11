@@ -14,6 +14,7 @@ import 'package:ruby/engine/exact_solver.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/gen/gen_check.dart';
+import 'package:ruby/gen/gen_clues.dart' show dropUselessExtras;
 
 /// Every case of every pack of every mode.
 List<String> everyCase() => <String>[
@@ -78,13 +79,34 @@ void main() {
       expect(extrasNameSquare(parseCase(named)), isNull);
     });
 
-    test("GEN-062 GEN-071 over every shipped case, how many suspects' "
-        "extras with the card and the case's rules leave one square: only "
-        'in Christmas cases, whose rules keep the cast out of rooms (153 on '
-        '2026-12-10; not yet a rule of checkShipped, see TODO 186)', () {
+    test('GEN-062 the generator lets the last extra of a speaker go when '
+        "their extras, with the card and the case's rules, leave one "
+        'square; the others stay as drawn', () {
+      final c = parseCase(farm());
+      final cols = <Clue>[
+        for (final k in <int>[0, 2, 3]) Is(0, Not(InCol(k))),
+      ];
+      final kept = dropUselessExtras(c, cols);
+      expect(kept, hasLength(2));
+      expect(kept[0], same(cols[0]));
+      expect(kept[1], same(cols[1]));
+      // Two of them leave Anna two squares of row 1: nothing goes.
+      expect(dropUselessExtras(c, cols.take(2).toList()), hasLength(2));
+    });
+
+    test("GEN-062 GEN-071 over every shipped case, no suspect's extras with "
+        "the card and the case's rules leave one square (153 on 2026-12-10, "
+        'all Christmas; enforced since 2026-12-11)', () {
       final named = <String>[];
+      var frozen = 0;
       for (final text in everyCase()) {
         final c = parseCase(text);
+        // The frozen book cases keep their printed text (GEN-085) until
+        // the next freeze; they are counted below, not held.
+        if (c.id.startsWith('book-')) {
+          if (extrasNameSquare(c) != null) frozen++;
+          continue;
+        }
         final fault = extrasNameSquare(c);
         if (fault == null) continue;
         named.add('${c.id}: $fault');
@@ -94,11 +116,9 @@ void main() {
         expect(c.barred, isNotEmpty, reason: named.last);
         expect(titleModeOf(c.id), Mode.christmas, reason: named.last);
       }
+      expect(named, isEmpty, reason: named.take(5).join('\n'));
       // ignore: avoid_print
-      print(
-        'extras naming the square with the rules: ${named.length}\n'
-        '${named.take(5).join('\n')}',
-      );
+      print('frozen book cases whose extras name the square: $frozen');
     });
   });
 

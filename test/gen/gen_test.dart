@@ -693,7 +693,9 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
 
   test('GEN-046 every area of the places in the packs lists three long or '
       'cornered objects, and every kind has a code of its own', () {
-    final code = RegExp(r'^[a-z0-9]$');
+    // A capital letter too since 2026-12-11 (TODO 337: the lamps of the
+    // five places whose 36 letters and digits were all taken).
+    final code = RegExp(r'^[a-zA-Z0-9]$');
     final sit = <String, bool>{};
     for (final s in allSettings) {
       final codes = <String>{};
@@ -755,10 +757,11 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
     };
     var areas = 0;
     for (final s in inPacks) {
-      // One code each, and with the awaited ones (GEN-064) 36 at most.
+      // One code each, and with the awaited ones (GEN-064) 62 at most:
+      // letters of both cases and digits since 2026-12-11 (TODO 337).
       expect(
         s.kinds.length + s.awaited.length,
-        lessThanOrEqualTo(36),
+        lessThanOrEqualTo(62),
         reason: s.id,
       );
       for (final a in s.areas) {

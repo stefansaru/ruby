@@ -2442,3 +2442,15 @@ phone; committed and pushed.
   GEN-062 extras dropped (339); the five clue families from Hard up (340); the Snow
   Train's Frosty and reindeer outside, and the clothes rack listed until the next book
   freeze, both accepted. The build of the morning installed on the phone.
+- **CI's one red test (55, morning of 2026-12-11):** read with `gh` (installed and signed
+  in that morning): only `ink_test.dart`, the gap round the grid numbers, where Linux
+  draws the foot of the "1" apart from its stem; the measure now skips a pale row thinner
+  than a logical pixel (fb4383b).
+- **The generator batch of the rulings (337, 339, 340, morning of 2026-12-11):** a kind
+  code may be a capital letter; the five full places list their lamps (`Z` floor lamp,
+  `Y` reading lamp, `X` candle) in the rooms the night named. A speaker's extras never
+  give the square away with the case's rules (GEN-062 enforced: `dropUselessExtras` lets
+  the last one go, `checkShipped` asks `extrasNameSquare`). Five statement forms join the
+  pool from Hard: 176 `not front`, 211 `not areacorner`, 380 two-axis offsets in the
+  packs; `allothers` and `beside x3` are true in no Hard case and so never drawn. Every
+  pack made again.

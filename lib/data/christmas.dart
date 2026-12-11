@@ -378,8 +378,11 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // long table and the kitchen corner counter, the bread rack in place
       // of the pantry shelf. The Post Office has the mail sacks for Santa's
       // toy sack, the Inn the bar counter for the bakery counter.
-      AreaSpec('Bakery', 'tcsouz6', must: 'ouz'),
-      AreaSpec('Post Office', 'd3we65', must: 'e'),
+      // A floor lamp in the Bakery and the Post Office, on a capital code
+      // (TODO 337, 2026-12-11): their light when they have no window
+      // (GEN-088). The Inn has its fireplace.
+      AreaSpec('Bakery', 'tcsouz6Z', must: 'ouz'),
+      AreaSpec('Post Office', 'd3we65Z', must: 'e'),
       AreaSpec('Ice Rink', 'jn892', indoor: false),
       AreaSpec('Snowy Lane', 'nlgpi047j', indoor: false),
       // The pool table left the Inn on 2026-12-02 to free a code for the
@@ -430,6 +433,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('9', 'ice sculpture', sit: false, shape: Shape.two),
       // Drawn lying on 2026-12-03 (input/new17), out of `awaited`.
       KindSpec('2', 'toboggan', sit: true, shape: Shape.two),
+      // The floor lamp, on a capital code: the 36 letters and digits were
+      // all taken (TODO 337, 2026-12-11).
+      KindSpec('Z', 'floor lamp', sit: false),
     ],
     <String>[],
     christmas: true,
@@ -718,7 +724,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     <String>['Downstairs', 'Upstairs'],
     <AreaSpec>[
       AreaSpec('Kitchen', 'ctspln1k', must: 'nk', grid: 0),
-      AreaSpec('Bedroom', 'cbrowu0', must: 'b', grid: 1),
+      // A reading lamp in the Bedroom, a floor lamp in the Hall and the
+      // Landing, on capital codes (TODO 337, 2026-12-11): their light when
+      // they have no window (GEN-088). The Living Room has its fireplace.
+      AreaSpec('Bedroom', 'cbrowu0Y', must: 'b', grid: 1),
       // The vanity unit in place of the wardrobe and a washstand (input/new26;
       // room audit, owner 2026-12-05), with the codes the bin and the paint
       // pot left (owner, 2026-12-05, "Swap out small props"); a sledge keeps
@@ -727,8 +736,8 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       AreaSpec('Living Room', 'erm2tlofdguy', must: 'fdg', grid: 0),
       // The Hall Downstairs, the spine of the house plan (GEN-090); the
       // Landing its Upstairs twin (owner, 2026-12-10, night).
-      AreaSpec('Hall', 'rpoiwuxq', grid: 0),
-      AreaSpec('Landing', 'rpoiwuxq', grid: 1, onlyWithGrids: true),
+      AreaSpec('Hall', 'rpoiwuxqZ', grid: 0),
+      AreaSpec('Landing', 'rpoiwuxqZ', grid: 1, onlyWithGrids: true),
       AreaSpec('Snowy Garden', 'c348hij', indoor: false, grid: 0),
       AreaSpec('Garage', 'av589', must: 'a', grid: 0, animals: true),
     ],
@@ -775,6 +784,10 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('7', 'vanity unit', sit: false, shape: Shape.two),
       // Drawn lying on 2026-12-02 night (docs/Art.md 12.25).
       KindSpec('9', 'tool bench', sit: false, shape: Shape.two),
+      // The lamps, on capital codes: the 36 letters and digits were all
+      // taken (TODO 337, 2026-12-11).
+      KindSpec('Z', 'floor lamp', sit: false),
+      KindSpec('Y', 'reading lamp', sit: false),
     ],
     <String>[],
     // A house round its hall (GEN-090; owner, 2026-12-10, night): the
