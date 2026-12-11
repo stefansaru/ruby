@@ -212,6 +212,14 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': ItNoun.fp('lampade a stelo'),
   'plank bridge': ItNoun.fp('passerelle'),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts. Not "del parco": the Playground is a "Parco giochi".
+  'park bench': ItNoun.fp('panche a doghe'),
+  'waterfall': ItNoun.fp('cascate'),
+  'bamboo': ItNoun.mp('bambù'),
+  'long desk': ItNoun.fp('scrivanie lunghe'),
+  'fallen pillar': ItNoun.fp('colonne cadute'),
+  'lifeboat': ItNoun.fp('scialuppe'),
   'reading lamp': ItNoun.fp('lampade da comodino'),
   'candle': ItNoun.fp('candele'),
   'long bench': ItNoun.fp('panchine lunghe'),
@@ -393,6 +401,13 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'footbridge': ItNoun.m('ponticello'),
   // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
   'plank bridge': ItNoun.f('passerella'),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts. Not "del parco": the Playground is a "Parco giochi".
+  'park bench': ItNoun.f('panca a doghe'),
+  'waterfall': ItNoun.f('cascata'),
+  'bamboo': ItNoun.m('bambù'),
+  'long desk': ItNoun.f('scrivania lunga'),
+  'fallen pillar': ItNoun.f('colonna caduta'),
   'fountain': ItNoun.f('fontana'),
   'hammock': ItNoun.f('amaca'),
   'hay bale': ItNoun.f('balla di fieno'),

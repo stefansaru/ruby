@@ -138,6 +138,14 @@ const Map<String, N> brPlurals = <String, N>{
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': ('luminárias de chão', 'fp'),
   'plank bridge': ('pinguelas', 'fp'),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts. Not "de praça" or "de jardim": rooms of the parks' plans.
+  'park bench': ('bancos de ripas', 'mp'),
+  'waterfall': ('cachoeiras', 'fp'),
+  'bamboo': ('bambus', 'mp'),
+  'long desk': ('escrivaninhas compridas', 'fp'),
+  'fallen pillar': ('colunas caídas', 'fp'),
+  'lifeboat': ('botes salva-vidas', 'mp'),
   'reading lamp': ('abajures', 'mp'),
   'candle': ('velas', 'fp'),
   'long bench': ('bancos compridos', 'mp'),
@@ -251,6 +259,13 @@ const Map<String, N> brObjects = <String, N>{
   'footbridge': ('ponte', 'f'),
   // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
   'plank bridge': ('pinguela', 'f'),
+  // The objects placed on 2026-12-11 (owner, by multiple choice): agent
+  // drafts. Not "de praça" or "de jardim": rooms of the parks' plans.
+  'park bench': ('banco de ripas', 'm'),
+  'waterfall': ('cachoeira', 'f'),
+  'bamboo': ('bambu', 'm'),
+  'long desk': ('escrivaninha comprida', 'f'),
+  'fallen pillar': ('coluna caída', 'f'),
   'fallen tree': ('árvore caída', 'f'),
   // One clump of reeds is one object: a singular noun.
   'reeds': ('juncal', 'm'),

@@ -144,7 +144,10 @@ void main() {
         expect(catCanBeOn[no], isFalse, reason: no);
       }
       // The plank bridge since 2026-12-11 (GEN-094), as the footbridge.
-      expect(catCanBeOn.values.where((bool b) => b).length, 80);
+      // The lifeboat, the park bench and the long desk since they were
+      // placed on 2026-12-11 (owner, by multiple choice), as the boat, the
+      // bench and the desk.
+      expect(catCanBeOn.values.where((bool b) => b).length, 83);
       // The statue is a cat's seat, not a furniture top: a Cats case writes
       // it `sit`; people keep it blocked.
       final statue = catSettings

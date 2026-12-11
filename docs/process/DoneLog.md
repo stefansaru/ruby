@@ -2481,3 +2481,13 @@ phone; committed and pushed.
   the frozen sweep, SHA-256, the `book-` exemptions of GEN-062 and of the window, lamp,
   wall, plan and stream tests, and the trains' clothes rack with `retiredKinds`. Every
   pack made again; the codes kept, the printed PDFs of before now older than the app.
+- **One ship's wheel per room, and the drawn objects placed (owner, 2026-12-11):** the
+  ship's wheel and the waterfall are landmarks (GEN-045). Placed by the owner's multiple
+  choice, each on a free code: the park bench (Park Lawn and Path, `1`; Winter Park's
+  Snowy Lawn and Snowy Path, `0`), the waterfall (Park Pond `2`, Forest Lake `0`), the
+  bamboo (Park Lawn and Rose Garden `3`, Forest Clearing `1`), the fallen pillar (Museum
+  Hall and Gallery, `r`), the long desk (City Bank `0`, Hotel Lobby `6`), the lifeboat
+  back on the Ship's Deck (`q`). The cat table and the water kinds take them (GEN-070,
+  GEN-081), the long desk is a desk top with a chair (GEN-073, GEN-072); names in every
+  language are agent drafts; "bench / park bench" waits for the owner (GEN-069). The
+  tram and the coal heap stay unplaced. Every pack made again.

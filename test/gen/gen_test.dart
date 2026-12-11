@@ -755,8 +755,10 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
       'Engine', 'First Class', 'Second Class', 'Sleeper', //
       // The Ship's open decks without the lifeboat (owner, 2026-12-04,
       // problem 79: "Yes, no boat on any deck"): the long bench and the
-      // corner bench; the rope and the anchor are one square each.
-      'Deck', 'Bow', //
+      // corner bench; the rope and the anchor are one square each. The
+      // Deck has the lifeboat again since 2026-12-11 (owner, by multiple
+      // choice) and three long kinds; the Bow waits still.
+      'Bow', //
     };
     var areas = 0;
     for (final s in inPacks) {

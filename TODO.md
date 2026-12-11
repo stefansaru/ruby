@@ -717,12 +717,10 @@ in docs/History.md). Every item named here says what is left.
 
 **Now:**
 
-- **Place the drawn but unused objects (owner, 2026-12-11, by multiple choice):** the
-  park bench in the Park; the waterfall in the Forest and the Park; the bamboo in the Park
-  and the Forest; the tram on the City's streets; the fallen pillar in the Museum; the long
-  desk in the offices; the lifeboat back on the Ship's Deck. The coal heap: "Not sure".
-  (Drawings: docs/Art.md 12.64; the removal of the unused art is done.) Waits on the
-  ruling of the period below: a tram and a lifeboat must fit it.
+- **The tram and the coal heap, still placed nowhere** (what is left of "Place the drawn but
+  unused objects", owner, 2026-12-11, by multiple choice; the rest is done, DONE.md section
+  18): the tram on the City's streets waits on the period below (an old-fashioned tram
+  drawing, its lying drawing never cut, docs/Art.md 12.64); the coal heap: "Not sure".
 - **Modern objects, a period for the game (owner, 2026-12-11, in words):** "Let's think of
   modernizing the interiors. Let's use contemporary objects, not old cars, old trains etc..
   It looks weird. Let's refactor the whole game to look contemporary. ... the wooden crates
@@ -734,9 +732,84 @@ in docs/History.md). Every item named here says what is left.
   boxes, modern sofas, laptops; Christmas stays a timeless storybook of sleighs, lanterns
   and candles; a Museum may show old things as exhibits) and **"Audit first, then ask"**
   (every kind and room against the period with a proposed modern replacement, on a page
-  for the owner to approve before any drawing).
-- **One ship's wheel per room (owner, 2026-12-11, input/4):** "there shouldnt be 2 timone in
-  the same room on the boat. The boats could have 'timone' though."
+  for the owner to approve before any drawing). **The audit**
+  (`output/concepts/period_audit_2026-12-11.md`, drawings `output/scratch/more14/`),
+  **approved by multiple choice the same day:** the car a modern hatchback; crates
+  cardboard boxes (the Christmas workshop keeps crates); the suitcase, trunks and trunk
+  stack wheeled hard-shell cases, the mail sacks a roll cage of parcels; modern tills and
+  screens on the counters, the bank's, the shop's, the service counter and the reception
+  desk; a built-in bath and a wall basin; a whiteboard and modern school desks (the
+  Christmas School keeps chalk); a pedal boat for the log raft; a modern trolley, train
+  table and safe; the heritage street lamp kept; a modern newsstand for the green kiosk
+  (Paris may keep its own); a modern tram; the coal heap retired.
+- **The art sorted by period, to reuse it (owner, 2026-12-11, in words):** "Put the artwork
+  into categories based on temporal range. Please investigate ways to organize this
+  artwork, so that we can reuse generated artwork in its specific temporal range. Ask me
+  any clarifications". To investigate and propose, with questions to the owner.
+  **Ruled by multiple choice the same day:** three periods, **Today** (2010s to 2020s, the
+  everyday places), **Storybook** (Christmas, timeless) and **Vintage** (about 1900 to
+  1970: the old drawings, archived for future historic levels, not deleted); **a folder
+  per period** (`assets/art/<period>/objects/car.png` overrides the shared
+  `assets/art/objects/car.png`; what no period changes, a tree or a rock, lives once in
+  the shared folders); **a period fixed per place** (`SettingDef.period`; the sentences
+  keep the kind's one name, only its picture follows the period). Each drawing round
+  names its period in the prompt and lands in that folder.
+- **Modes, periods, places, areas and objects as one model (owner, 2026-12-11, in
+  words):** "can we corelate game modes with time periods with areas with objects with
+  other details perhaps? Is there a way or means to define this? If so than we can define
+  each location in corelation to its timeperiod and provide an unqiue experience to the
+  users. We could potentially have different grids from different time periods somehow in
+  the same difficulty tabs. Please let's clarify this concept. Please open subagents to
+  clarify and analyze this, then to carry out remaining subtasks." The concept:
+  `output/concepts/period_model_2026-12-11.md` (subagent). **Ruled by multiple choice the
+  same day:** a place in a second period is **a copy with a base** (as the winter places);
+  Vintage grids join the tabs by **plain rotation**; **Detective and Cats** get Vintage
+  places (Christmas stays Storybook); the first ones are **the Steam Train, the Ocean
+  Liner and the Grand Hotel**, whose old drawings exist. **And:** a Vintage place may
+  change **its floors, table tops, light and place strip** besides its pictures (people's
+  heads, finds and titles stay); it has **a name of its own** ("Steam Train"); **the
+  books take Vintage chapters**; the case list does **not** mark the period (the place
+  says it).
+- **Book codes and the books (owner, 2026-12-11, by multiple choice):** a code names its
+  **book slot** (kept, as built in 342; the book and the app built from the same packs);
+  the book PDFs are rebuilt **later**, when the grids settle.
+- **The modern drafts (owner, 2026-12-11):** "I'll look first": the 106 tiles of
+  `output/generated/modern/tiles/` (review sheets `output/scratch/more15/*_review.png`)
+  wait for the owner's word; nothing goes into assets/ before it.
+- **No vague object names (owner, 2026-12-11, in words, on "bench" beside "park
+  bench"):** "When two objects such as bench and 'park bench' exist, please rename
+  'bench' to 'somethingsomething_bench' e.g. 'garden_bench' in order to avoid having
+  vague objects." **Scope ruled by multiple choice: "Same-thing pairs"**: bench → garden
+  bench, table → small table, counter → sales counter, sofa → two-seat sofa, desk →
+  school desk, rug → round rug, lamp → street lamp, seat → train seat, rock → small rock;
+  tree, bush, chair, shelf and bed keep their names (a cat bed or a flower bed is another
+  thing). Each in every language, the drawings' files renamed with them.
+- **Historical places (owner, 2026-12-11, in words):** "we should have also historical
+  places, such as Middle ages (Castle), Pyramid (pharohs, mummies, etc..), Roman empire
+  (e.g. Ancient Rome), stuff like that." **Ruled by multiple choice the same day:** one
+  period per era (Medieval, Ancient Egypt, Ancient Rome, each its own art folder); the
+  first places the Castle, the Pyramid and Ancient Rome, and "Please investigate any other
+  fun concepts to explore from history"; Detective and Cats (Christmas stays Storybook);
+  started after the name clean-up and the Vintage places, one historical place as a
+  pilot first. The concept: `output/concepts/historical_places_2026-12-11.md`
+  (subagent). **Ruled by multiple choice:** every head redrawn for every era, with era
+  hats, and "we need something else for glasses, in e.g. ancient rome or ancient egypt.
+  what should we use? or omit completely things related to glasses", settled by
+  multiple choice: **an era look instead of glasses**, named in the sentences (Rome a
+  laurel wreath, Egypt a broad collar necklace, the Middle Ages a flower crown); objects
+  shared across eras get **a name per era** ("Roman chariot", "Egyptian chariot"); **no
+  title words** of their own (as Vintage); **the Castle is the pilot**; two-grid cases
+  take **period words** for their grids (Keep / Bailey, Domus / Forum); the waiting Cairo
+  Bazaar **stays a modern place** of its own; later eras of other cultures (Japan, China,
+  the Maya) get **an agent pass, then a reader from the culture** before release; lost
+  things: swap only the misfits per era; the mummy a painted, closed mummy case; the
+  Pyramid's chambers without windows, lit by oil lamps (an amendment to GEN-087).
+- **No freezing: one set of grids for the books and the app (owner, 2026-12-11):** "We
+  should have an homogenous set of grids for both the books and the app,so it's ok to keep
+  working on them, no need to freeze anything. I will tell you when the release happens,
+  so that we can consider that thing too". This replaces the ruling "Re-freeze them now"
+  of the same morning: the book cases are made with the packs, as every other case, until
+  the owner announces a release.
 - **The lighting on every level (owner, 2026-12-11):** "I think that some existing levels
   were not updated with the new lighting effects. Please refactor all levels." Most
   likely the 360 frozen book cases (GEN-085), whose text predates the windows and the

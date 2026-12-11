@@ -65,8 +65,8 @@ void main() {
     test('GEN-029 boats are on water, cars on roads, beds indoors', () {
       const water = <String>{'Lake', 'Sea', 'Pond'};
       // A boat may also lie pulled up on the Sand, a canoe on the Rocks or
-      // stowed in the Hold, a lifeboat at the Bow (the plan of the long
-      // objects, 2026-12-01); none is ever among trees or in a room.
+      // stowed in the Hold (the plan of the long objects, 2026-12-01); none
+      // is ever among trees or in a room.
       expect(<String>{...water, 'Sand'}.containsAll(areasOf('boat')), isTrue);
       expect(
         <String>{...water, 'Rocks', 'Hold'}.containsAll(areasOf('canoe')),
@@ -74,9 +74,11 @@ void main() {
       );
       expect(water.containsAll(areasOf('raft')), isTrue);
       // No boat on a ship's deck (owner, 2026-12-04, problem 79: "Yes, no
-      // boat on any deck"): the lifeboat is gone; a rope and an anchor stand
-      // on the open decks instead.
-      expect(areasOf('lifeboat'), isEmpty);
+      // boat on any deck"): the lifeboat was gone and a rope and an anchor
+      // stood on the open decks instead. The lifeboat is back on the Deck
+      // alone since 2026-12-11 (owner, by multiple choice: "the lifeboat
+      // back on the Ship's Deck"); the Bow keeps the rope and the anchor.
+      expect(areasOf('lifeboat'), <String>{'Deck'});
       // The Pier has the rope coil and the barrel for an indoor chair and
       // table since the room audit (owner, 2026-12-05, "Approve all").
       expect(areasOf('rope coil'), <String>{'Deck', 'Bow', 'Pier'});
@@ -302,10 +304,12 @@ void main() {
         'snowtrain First Class', 'snowtrain Second Class',
         'snowtrain Sleeper', //
         // No boat on a ship's deck (owner, 2026-12-04, problem 79): the
-        // lifeboat left the Deck and the Bow, which keep the long bench and
+        // lifeboat left the Deck and the Bow, which kept the long bench and
         // the corner bench as their long kinds; the rope and the anchor
-        // came as one-square things (docs/Art.md 12.42).
-        'ship Deck', 'ship Bow', //
+        // came as one-square things (docs/Art.md 12.42). The lifeboat is
+        // back on the Deck since 2026-12-11 (owner, by multiple choice), its
+        // third long kind; the Bow stays short.
+        'ship Bow', //
         ...streams,
       };
       // A stream holds its plank bridges and nothing else (GEN-094,
