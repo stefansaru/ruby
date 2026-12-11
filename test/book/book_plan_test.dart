@@ -71,10 +71,11 @@ void main() {
       'museum', //
     ]);
     // The cat book visits the cats' own places, as the Cats pack does
-    // (owner, 2026-12-03, TODO 215; GEN-061); it has a Ship chapter and no
-    // Train or Hotel, so the Ocean Liner alone takes a chapter there.
+    // (owner, 2026-12-03, TODO 215; GEN-061); no Vintage place is a Cats
+    // place (owner, 2026-12-11: "We shouldn't have cats neither in the Ocean
+    // Liner, nor the train, nor the hotel"), so it keeps its own twelve.
     expect(ids(bookSettings('cat')), <String>[
-      'home_cat', 'farm_cat', 'park', 'city', 'school', 'ship_vintage', //
+      'home_cat', 'farm_cat', 'park', 'city', 'school', 'ship', //
       'beach', 'flowers', 'paris', 'flats', 'catcafe', 'rooftops', //
     ]);
     for (final book in <String>['detective', 'cat']) {

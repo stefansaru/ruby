@@ -56,7 +56,7 @@ void main() {
   ];
 
   test('GEN-095 the copies are the three Vintage places, each of its base, in '
-      'Detective and Cats after the twelve of today', () {
+      'Detective after the twelve of today, and none in Cats', () {
     expect(copies, vintagePlaces);
     expect(
       <String, String>{for (final s in copies) s.id: s.base!},
@@ -78,7 +78,10 @@ void main() {
       ],
     );
     expect(settings.skip(12), vintagePlaces);
-    expect(catSettings.skip(12), vintagePlaces);
+    // No Vintage place in Cats mode (owner, 2026-12-11: "We shouldn't have
+    // cats neither in the Ocean Liner, nor the train, nor the hotel").
+    expect(catSettings, hasLength(12));
+    expect(catSettings.where((SettingDef s) => s.base != null), isEmpty);
     for (final s in copies) {
       expect(baseOf(s.id), s.base);
       expect(periodOf(s.id), Period.vintage, reason: s.id);

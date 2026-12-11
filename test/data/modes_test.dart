@@ -40,10 +40,11 @@ void main() {
         'Home', 'Farm', 'Park', 'City', 'School', 'Ship', 'Beach', //
         'Flower Market', 'Paris', 'Apartment Building', //
         'Cat Cafe', 'Rooftops', //
-        'Steam Train', 'Ocean Liner', 'Grand Hotel', //
+        // No Vintage place in Cats mode (owner, 2026-12-11: "We shouldn't
+        // have cats neither in the Ocean Liner, nor the train, nor the
+        // hotel").
       ]);
       expect(todaySettings, settings.take(12));
-      expect(catTodaySettings, catSettings.take(12));
       expect(christmasSettings.map((SettingDef s) => s.name), <String>[
         'Cabin', 'Workshop', 'Stable', 'Village', 'Winter Town', //
         'Winter City', 'Ski Slope', 'Frozen Lake', "Grandma's House", //
@@ -223,9 +224,9 @@ void main() {
       final cafe = catSettings.firstWhere((SettingDef s) => s.id == 'catcafe');
       // While the Nap Room waited (until 2026-12-03) the Cat Cafe had two
       // rooms upstairs, too few for a grid of four by four, and slot 59 of
-      // the hard level went to the Rooftops. Since the fifteen places of
-      // 2026-12-11 the Cat Cafe's turn in the hard level's two grids of four
-      // by four is slot 116.
+      // the hard level went to the Rooftops. (Slot 116 for the few hours of
+      // 2026-12-11 when Cats had fifteen places; 59 again since the Vintage
+      // places left Cats mode.)
       final before = SettingDef(
         cafe.id,
         cafe.name,
@@ -239,8 +240,7 @@ void main() {
       );
       expect(holdsShape(before, const <(int, int)>[(4, 4), (4, 4)]), isFalse);
       expect(holdsShape(before, const <(int, int)>[(8, 8)]), isTrue);
-      expect(catSlot(Tier.hard, 116, reseed: 0).setting, 'catcafe');
-      expect(catSlot(Tier.hard, 116, reseed: 0).grids, hasLength(2));
+      expect(catSlot(Tier.hard, 59, reseed: 0).setting, 'catcafe');
       // Every place of every mode holds two grids today.
       for (final s in <SettingDef>[
         ...settings,

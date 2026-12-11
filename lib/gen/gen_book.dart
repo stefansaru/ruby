@@ -154,11 +154,11 @@ const int bookChapters = 12;
 /// The Vintage places take their bases' chapters (owner, 2026-12-11, by
 /// multiple choice: "Replace three chapters"): the books keep twelve
 /// chapters, and the Train, the Ship and the Hotel step out for the Steam
-/// Train, the Ocean Liner and the Grand Hotel, in the Detective and the
-/// Cats books. The Cats book has a Ship chapter and no Train or Hotel, so
-/// only the Ocean Liner enters it. A chapter's slots keep their ids, and
-/// so their codes (GEN-082): a code names its slot, whatever the slot's
-/// place.
+/// Train, the Ocean Liner and the Grand Hotel in the Detective book. The
+/// Cats book keeps its own twelve: no Vintage place is a Cats place (owner,
+/// the same day: "We shouldn't have cats neither in the Ocean Liner, nor
+/// the train, nor the hotel"). A chapter's slots keep their ids, and so
+/// their codes (GEN-082): a code names its slot, whatever the slot's place.
 List<SettingDef> bookSettings(String book) {
   switch (book) {
     case 'detective':
@@ -167,7 +167,7 @@ List<SettingDef> bookSettings(String book) {
     // TODO 215; GEN-061): until then the cat book went round the Detective
     // places in another order.
     case 'cat':
-      return _withTwins(catTodaySettings);
+      return catSettings;
     case 'christmas':
       return <SettingDef>[
         for (var i = 0; i < bookChapters; i++)

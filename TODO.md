@@ -856,6 +856,25 @@ in docs/History.md). Every item named here says what is left.
   multiple choice: "Shaped, lit by sources"**: the game makes each shadow from the
   drawing's own outline, flattened and offset away from the nearest light source (lamp,
   window, fireplace), soft and faint; computed, no extra drawings.
+- **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
+  canoes, ducks, as well as other floating things could have a small animation like in
+  input\farm_example. For the plants outdoors we could use like birds, insects, snails,
+  stuff like that small animations". To add to the guide's animation list: a gentle bob
+  for every floating thing (boat, canoe, raft or pedal boat, duck, swim ring, air
+  mattress, lifeboat), and small life round the outdoor plants (a bird, a butterfly or
+  bee, a snail), drawn as few-frame sprites, cosy, obeying the Motion switch.
+- **Reflections on ice, weather outdoors (owner, 2026-12-11, in words):** "maybe on the
+  ice we can get a reflection of the object placed on top of it? maybe ocasional rain
+  effects or snow effects for outdoor areas?" To investigate and propose (questions to the
+  owner): a faint mirrored copy of each object below it on an ice floor (code-made, no
+  drawings); now and then light rain or snow falling over the areas outdoors only, by
+  mode and period (snow at Christmas), obeying the Motion switch. **Ruled by multiple
+  choice the same day:** reflections on **ice and water** (a faint flipped copy under
+  objects on ice, a wavier one under boats, ducks and floats on water); weather **by mode,
+  now and then** (Christmas: gentle snow often; Detective and Cats: a light shower or snow
+  now and then, about one case in five, a few seconds at a time); outdoor floors **change
+  a little** (rain darkens them slightly with small puddle glints, snow leaves a light
+  dusting while it falls); weather is turned off **by the Motion switch**, no new entry.
 - **The Vintage places, after they were built (owner, 2026-12-11):** "Maybe i was wrong. We
   shouldn't have cats neither in the Ocean Liner, nor the train, nor the hotel": **no
   Vintage place in Cats mode** (the Cats pack and the Cats book keep their own places; the

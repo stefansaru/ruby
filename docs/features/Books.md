@@ -783,18 +783,18 @@ will tell you when the release happens"): the books and the app show the same gr
 | Book | Chapters | Cases | Levels |
 |---|---|---|---|
 | Detective | the 12 everyday places; since 2026-12-11 the Steam Train, the Ocean Liner and the Grand Hotel in the chapters of the Train, the Ship and the Hotel | 60 | 2 very easy chapters (4x4, one 5x5), 3 easy (5x5, 6x6), 3 normal (6x6, 7x7), 2 hard (7x7, 8x8), 2 expert (8x8, 9x9, one "no touching", one liar) |
-| Cats and mouse | the cats' own twelve places (`catSettings`, since 2026-12-03); since 2026-12-11 the Ocean Liner in the Ship's chapter | 60 | the same plan, other cases |
+| Cats and mouse | the cats' own twelve places (`catSettings`, since 2026-12-03; no Vintage place, 2026-12-11) | 60 | the same plan, other cases |
 
 **The Vintage places take three chapters (owner, 2026-12-11, by multiple choice: "Replace
 three chapters").** The books keep twelve chapters. The Train, the Ship and the Hotel step
 out, and their Vintage twins (GEN-095, docs/Settings.md, "The Vintage places") take their
 chapters, in the same place in the book: the Detective book's chapters 7, 8 and 10 are the
-Steam Train, the Ocean Liner and the Grand Hotel; the Cats book's chapter 6 is the Ocean
-Liner. The Cats book has no Train or Hotel chapter, so the Steam Train and the Grand Hotel
-take none there (a question for the owner). `bookSettings` (`lib/gen/gen_book.dart`) builds
-each list from the mode's twelve places of today (`todaySettings`, `catTodaySettings`), each
-place with a twin (`vintageTwins`) in its twin's stead; the packs' own rotation goes round
-all fifteen. *The codes:* a book slot's id (`book-detective-07-61`) names its book, chapter
+Steam Train, the Ocean Liner and the Grand Hotel. The Cats book keeps its own twelve: no
+Vintage place is a Cats place (owner, the same day: "We shouldn't have cats neither in the
+Ocean Liner, nor the train, nor the hotel"; for a few hours the Ocean Liner had taken the
+Cats book's chapter 6). `bookSettings` (`lib/gen/gen_book.dart`) builds the Detective list
+from its twelve places of today (`todaySettings`), each place with a twin (`vintageTwins`)
+in its twin's stead; the Detective packs' own rotation goes round all fifteen. *The codes:* a book slot's id (`book-detective-07-61`) names its book, chapter
 and number, never its place, so every slot keeps its id and its code (GEN-082: a code names
 its slot); only the case behind it is made again, in its new place, as on every
 regeneration. A chapter whose copy has no strip of its own is headed by its base's

@@ -544,25 +544,15 @@ const List<String> catSharedPlaces = <String>[
 
 /// The places of Cats mode, in the order the pack gives them turns
 /// (GEN-061): the Home and the Farm, the five Detective places, the three
-/// that waited, the two new; then, since 2026-12-11, the three Vintage
-/// places as the Detective mode has them (`vintagePlaces`; owner, by
-/// multiple choice: "Detective and Cats" get Vintage places, "plain
-/// rotation"), fifteen in all.
+/// that waited, the two new: twelve. No Vintage place (owner, 2026-12-11:
+/// "We shouldn't have cats neither in the Ocean Liner, nor the train, nor
+/// the hotel"; they joined Cats mode the same day for a few hours).
 final List<SettingDef> catSettings = <SettingDef>[
   catPlaces[0],
   catPlaces[1],
   for (final String id in catSharedPlaces)
     settings.firstWhere((SettingDef s) => s.id == id),
   ...catPlaces.skip(2),
-  ...vintagePlaces,
-];
-
-/// The twelve places of today in Cats mode ([catSettings] without the
-/// Vintage places): the Cats book's chapters, but where a Vintage twin
-/// takes a place's chapter (`bookSettings`, gen_book.dart).
-final List<SettingDef> catTodaySettings = <SettingDef>[
-  for (final s in catSettings)
-    if (s.base == null) s,
 ];
 
 /// The cat table (GEN-070): for every kind that stands in a place of Cats

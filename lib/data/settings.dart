@@ -760,9 +760,10 @@ class SettingDef {
 /// The places of Detective mode, in the order its packs give them turns
 /// (GEN-061): the twelve of today ([todaySettings]), then the three Vintage
 /// copies of 2026-12-11 (`vintagePlaces`, vintage.dart; owner, by multiple
-/// choice: "plain rotation"), fifteen in all. Five of the twelve and the
-/// three Vintage places are Cats places too, as they are (`catSettings` in
-/// cats.dart).
+/// choice: "plain rotation"), fifteen in all. Five of the twelve are Cats
+/// places too, as they are (`catSettings` in cats.dart); the Vintage places
+/// are not (owner, 2026-12-11: "We shouldn't have cats neither in the
+/// Ocean Liner, nor the train, nor the hotel").
 final List<SettingDef> settings = <SettingDef>[
   ...todaySettings,
   ...vintagePlaces,

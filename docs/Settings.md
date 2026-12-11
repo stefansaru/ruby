@@ -1256,7 +1256,8 @@ The owner, 2026-12-11, by multiple choice on the concept
 `output/concepts/period_model_2026-12-11.md`: a place in a second period is **a copy with
 a base** (GEN-095), as the winter places are copies; Vintage grids join the difficulty tabs
 by **plain rotation**; **Detective and Cats** get Vintage places (Christmas stays
-Storybook); the first are **the Steam Train, the Ocean Liner and the Grand Hotel**, copies
+Storybook; **amended the same day: Detective only**, the owner: "We shouldn't have cats
+neither in the Ocean Liner, nor the train, nor the hotel"); the first are **the Steam Train, the Ocean Liner and the Grand Hotel**, copies
 of the Train, the Ship and the Hotel, each with **a name of its own**; a Vintage place may
 change its floors, table tops, light and place strip besides its pictures, and keeps the
 people's heads, the finds and the title words of its mode (no title words of its own, so
