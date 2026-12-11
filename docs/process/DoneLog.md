@@ -2638,5 +2638,8 @@ phone; committed and pushed.
   The redraws it needs listed for the owner. docs/Art.md 12.68.
   - The heads (owner, the same evening: "The eyes look odd for almost all of them"): three
     face styles shown, C and one head template chosen (docs/ArtStyle.md 13.1);
-    `people_heads/victim.png` deleted (the art test counts 52 heads). The heads themselves
-    are being drawn again from AI sheets (a first redraw by rule was rejected).
+    `people_heads/victim.png` deleted (the art test counts 52 heads). After a first redraw
+    by rule was rejected, all 52 heads and blinks, the Christmas cast and the looks were
+    drawn again from AI sheets (ChatGPT and Gemini, 0.92 USD) at 29 x 29 and touched up to
+    the template; 22 faces put back on their own skin tones (v3); the cats keep their
+    80-pixel looks (`overlays/cats/`, `Art.looks(cat:)`). docs/Art.md 12.68.
