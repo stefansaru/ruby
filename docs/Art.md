@@ -4651,3 +4651,49 @@ left `sizes.json`. Kept, as drawn but placed nowhere, for the owner to place: in
 the bamboo, the coal heap, the fallen pillar, the lifeboat, the long desk (with its blank,
 12.62), the park bench and the tram; in `objects/` the waterfall. `ui/stamp_red` and
 `ui/mark_star` wait on TODO 149.
+
+### 12.65 The art per period: a folder per period over the shared drawings (2026-12-11; owner)
+
+The owner, 2026-12-11, by multiple choice (TODO.md, "Modern objects, a period for the
+game"; APP-AST-006): three periods, **Today** (the 2010s and 2020s: the everyday Detective
+and Cats places), **Storybook** (timeless: the Christmas places) and **Vintage** (about 1900
+to 1970: an archive of the old drawings, kept for historic levels to come); a FOLDER PER
+PERIOD; what no period changes drawn once, in the shared folders; ONE fixed period per
+place. *Why:* the redraws of today's round must not throw away the old drawings, and
+Christmas keeps its sleighs and lanterns whatever the everyday places become.
+
+**The folders.** `assets/art/today/`, `assets/art/storybook/`, `assets/art/vintage/`, each
+with `objects/`, `wide/`, `floors/` and `tops/`, listed one by one in `pubspec.yaml` (a
+folder of assets is not read into its folders). Until its first drawing each holds a
+README.md only, since git keeps no empty folder and Flutter fails on a listed folder that
+is missing; the game reads the .png files alone. Another folder (`things/`, say) is added
+the same way, with its pubspec line, when a period needs it; the finds are not looked up
+by place today.
+
+**The fallback.** `lib/data/periods.dart` gives each place its period (`placePeriods`,
+`periodOf`; an id that is no place's, a glossary picture, is Today). `Art.inPeriod(key,
+period)` answers `<period>/<key>` where it is drawn, else the shared `<key>`; with no
+period, the shared drawing only. The board (`CaseGrid`), the drawings on an object's card
+(`drawingsOfObject`) and the books' maps (drawn by `CaseGrid`) pass their case's period
+to `Art.object`, `Art.objectName`, `Art.wide`, `Art.long` and the doors and windows;
+`Art.floor` and `Art.plankBridge` take it from the place; `Art.top` takes it for the tops
+that nothing lays yet (12.62). The override is per file: a period that redraws
+`wide/bed_h1` and not `wide/bed_h2` shows its own first bed and the shared second, so a
+round redraws a whole series. A drawing's name stays the shared one whichever folder it
+comes from (`LongArt.name`, `objectName`), so the facing and the window seats (APP-UX-016)
+read a period's drawing as they read the shared one: a period drawing faces as the shared
+drawing of its name.
+
+**One name in every period.** A kind keeps its name; only its picture follows the period
+(a Today `crate` may be drawn as a cardboard box, under `today/objects/crate.png`,
+and is still a crate to the rules and the statements). The generator never reads a
+period: a period drawing changes no pack (checked on 2026-12-11, `generate_cases.dart
+--dry-run`, every pack unchanged).
+
+**How a drawing round names its period.** A round says its period in its prompt file and
+its progress note ("period: today"), and its cut writes to `assets/art/<period>/<folder>/`
+under the shared name; `sizes.json` takes the file under that path. A drawing that is the
+same in every period goes to the shared folder, as before. A shared drawing is moved into
+a period folder only when another period draws its own (the old crate to
+`vintage/objects/crate.png` when Today's box arrives, if the owner keeps it for the
+archive). No drawing was moved or made on 2026-12-11: the mechanism only.

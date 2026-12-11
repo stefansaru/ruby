@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 
+import '../data/periods.dart';
 import '../data/settings.dart'
     show WindowWall, plankBridgeKinds, windowSeatKinds;
 import '../engine/model.dart';
@@ -782,6 +783,10 @@ class _GridPainter extends CustomPainter {
   /// Which drawing each object is shown with, by its first square.
   late final Map<int, int> _variants = variantsOf(session.c);
 
+  /// The period of the case's place, whose drawings win over the shared
+  /// ones (docs/Art.md 12.65).
+  late final Period _period = periodOf(session.c.setting);
+
   /// The squares indoors, the wall shadows and the lights (APP-UX-037).
   late final GridLight _light = GridLight.of(session.c);
 
@@ -804,6 +809,7 @@ class _GridPainter extends CustomPainter {
         mirror: mirrorAlong(session.c, group),
         // Its back to the nearer wall (APP-UX-016).
         back: (String d) => mirrorBack(session.c, group, d),
+        period: _period,
       );
       if (long == null) return false;
       // Drawn once, from its first square, over all of them.
@@ -881,13 +887,13 @@ class _GridPainter extends CustomPainter {
       _image(canvas, plank, rect);
       return true;
     }
-    final single = art?.object(name, _variants[group.first]!);
+    final single = art?.object(name, _variants[group.first]!, _period);
     if (single != null) {
       // Its back to the nearer wall (APP-UX-016): mirrored about the square.
       final turn = mirrorBack(
         session.c,
         group,
-        art!.objectName(name, _variants[group.first]!),
+        art!.objectName(name, _variants[group.first]!, _period),
       );
       canvas
         ..save()
@@ -909,7 +915,7 @@ class _GridPainter extends CustomPainter {
   /// the generator never does): its whole drawing, small.
   bool _wide(Canvas canvas, String name, Rect rect) {
     final cell = g.cell;
-    final wide = art?.wide(name);
+    final wide = art?.wide(name, _period);
     if (wide == null) return false;
     _image(
       canvas,
@@ -1041,7 +1047,7 @@ class _GridPainter extends CustomPainter {
       };
       a += inward;
       b += inward;
-      final bar = art?.object(o.isDoor ? 'door' : 'window');
+      final bar = art?.object(o.isDoor ? 'door' : 'window', 0, _period);
       if (bar != null) {
         // The drawing lies left to right; turn it for a wall that runs down.
         final middle = Offset.lerp(a, b, 0.5)!;

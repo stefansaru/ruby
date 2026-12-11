@@ -214,6 +214,7 @@ The game carries no ads (owner ruling 2026-11-25). Replaced by APP-PAY-001 (itse
 | [APP-AST-003](app_requirements/ast/APP-AST-003.md) | Portraits Are Cosmetic Unless a Clue Says Otherwise | Assets, Art, Rules | ❌ Pending |
 | [APP-AST-004](app_requirements/ast/APP-AST-004.md) | Floors Are Light, the Victim Lies Down, Tokens Leave Room for the Letter | Assets, Art | 🟡 Stopgaps |
 | [APP-AST-005](app_requirements/ast/APP-AST-005.md) | The App Icon Reads When Small: a Question Mark and a Ruby | Assets, Art, Store | 🟡 Built, not judged |
+| [APP-AST-006](app_requirements/ast/APP-AST-006.md) | The Art Comes in Periods: a Folder per Period over the Shared Drawings | Assets, Art, Grid | 🟡 Built, no period drawing yet |
 
 ### App — Quality
 

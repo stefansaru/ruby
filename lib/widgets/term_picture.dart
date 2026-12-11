@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../data/cats.dart';
 import '../data/christmas.dart';
+import '../data/periods.dart';
 import '../data/settings.dart';
 import '../engine/glossary.dart';
 import '../engine/model.dart';
@@ -304,7 +305,7 @@ class _PicturePainter extends CustomPainter {
   };
 
   void _object(Canvas canvas, ObjectKind kind, Rect r) {
-    final image = art?.object(kind.name);
+    final image = art?.object(kind.name, 0, periodOf(picture.c.setting));
     final box = r.deflate(r.width * 0.1);
     if (image != null) {
       canvas.drawImageRect(
@@ -562,6 +563,8 @@ List<ShownDrawing> drawingsOfObject(Art? art, String name, [CaseDef? c]) {
       image == null ? null : ShownDrawing(image);
 
   if (c != null) {
+    // The drawings of the case's period, as its grid shows them.
+    final period = periodOf(c.setting);
     final variants = variantsOf(c);
     for (final group in objectsOf(c)) {
       final first = c.cells[group.first];
@@ -579,18 +582,23 @@ List<ShownDrawing> drawingsOfObject(Art? art, String name, [CaseDef? c]) {
               variant,
               mirror: mirrorAlong(c, group),
               back: (String d) => mirrorBack(c, group, d),
+              period: period,
             ),
           ),
         );
       } else {
-        final image = art.object(name, variant);
+        final image = art.object(name, variant, period);
         add(
           image == null
-              ? plain(art.wide(name))
+              ? plain(art.wide(name, period))
               : ShownDrawing(
                   image,
                   // Its back to the nearer wall (APP-UX-016).
-                  flipX: mirrorBack(c, group, art.objectName(name, variant)),
+                  flipX: mirrorBack(
+                    c,
+                    group,
+                    art.objectName(name, variant, period),
+                  ),
                 ),
         );
       }

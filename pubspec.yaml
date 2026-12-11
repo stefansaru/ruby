@@ -98,6 +98,23 @@ flutter:
     # The strip of each place on the case screen's bar (owner, 2026-12-04,
     # "Case screen only, per place"; docs/Art.md 12.41, 12.43b).
     - assets/art/ui/place_tops/
+    # The drawings of one period (owner, 2026-12-11; docs/Art.md 12.65,
+    # lib/data/periods.dart): `<period>/objects/car.png` wins over the shared
+    # `objects/car.png` for a place of that period. One line per folder: a
+    # folder of assets is not read into its folders. Each holds a README.md
+    # until its first drawing, since git keeps no empty folder.
+    - assets/art/today/objects/
+    - assets/art/today/wide/
+    - assets/art/today/floors/
+    - assets/art/today/tops/
+    - assets/art/storybook/objects/
+    - assets/art/storybook/wide/
+    - assets/art/storybook/floors/
+    - assets/art/storybook/tops/
+    - assets/art/vintage/objects/
+    - assets/art/vintage/wide/
+    - assets/art/vintage/floors/
+    - assets/art/vintage/tops/
     # The title animation, `splash.mp4`, made by the owner with Google Flow
     # (APP-UX-021, output/prompts/splash_prompt.md). Played when it is
     # there; without it the main page shows at once.

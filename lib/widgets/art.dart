@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../data/christmas.dart';
+import '../data/periods.dart';
 import '../data/settings.dart';
 import '../engine/model.dart';
 import '../engine/objects.dart';
@@ -321,10 +322,24 @@ class Art {
     return ui_('paper');
   }
 
+  /// The drawing [key] (`objects/car`) as a place of [period] has it: its
+  /// period's own, `<period>/<key>` (`vintage/objects/car`), where that is
+  /// drawn, else the shared one (owner, 2026-12-11: a folder per period,
+  /// what no period changes drawn once; docs/Art.md 12.65). [period] null
+  /// asks for the shared drawing only.
+  ui.Image? inPeriod(String key, Period? period) =>
+      (period == null ? null : _images['${period.name}/$key']) ?? _images[key];
+
+  /// Whether [inPeriod] finds a drawing for [key].
+  bool _drawnIn(String key, Period? period) => inPeriod(key, period) != null;
+
   /// The floor of an area, by the area's name and the id of its place
-  /// ([setting]: the Camp's Field is grass, the Farm's soil).
-  ui.Image? floor(String area, [String? setting]) =>
-      _images['floors/${floorOf(area, setting)}'];
+  /// ([setting]: the Camp's Field is grass, the Farm's soil); the drawing
+  /// of the place's period where there is one ([periodOf]).
+  ui.Image? floor(String area, [String? setting]) => inPeriod(
+    'floors/${floorOf(area, setting)}',
+    setting == null ? null : periodOf(setting),
+  );
 
   /// How many times the floor of [area] is repeated along a square's side.
   int floorRepeat(String area, [String? setting]) =>
@@ -335,15 +350,23 @@ class Art {
   /// the same kind side by side ... drawn in different variants so they
   /// read as two things"; APP-UX-013); where it is not drawn, the one
   /// drawing there is. The glossary and the books' lists show variant 0.
-  ui.Image? object(String kind, [int variant = 0]) =>
-      _images[objectName(kind, variant)];
+  /// [period]: the period of the place it stands in, whose own drawing
+  /// wins ([inPeriod]); null for the shared drawing only.
+  ui.Image? object(String kind, [int variant = 0, Period? period]) =>
+      inPeriod(objectName(kind, variant, period), period);
 
   /// The drawing of the plank bridge on [cell] of [c] (GEN-094): the one
   /// that runs left to right where its banks are left and right of it (the
   /// stream runs down), else the one that runs top to bottom; the snowy
-  /// pair where its water is ice. Null when the drawing is not there.
+  /// pair where its water is ice. Null when the drawing is not there. The
+  /// period's own where the case's place has one ([inPeriod]).
   ui.Image? plankBridge(CaseDef c, int cell) =>
-      _images[plankBridgeName(c, cell)];
+      inPeriod(plankBridgeName(c, cell), periodOf(c.setting));
+
+  /// A thing laid on a blank table (`tops/<name>`, `table_tops.dart`), the
+  /// period's own where [period] has one. Nothing draws it yet.
+  ui.Image? top(String name, [Period? period]) =>
+      inPeriod('tops/$name', period);
 
   /// The name of the drawing [plankBridge] shows.
   String plankBridgeName(CaseDef c, int cell) {
@@ -361,20 +384,23 @@ class Art {
   /// `_3` for variant 2, [oneSquareDrawings]), else, as before 2026-12-04,
   /// `objects/<name>_2` for an odd variant where it is drawn, else
   /// `objects/<name>`. Which way it faces depends on it (APP-UX-016).
-  String objectName(String kind, [int variant = 0]) {
+  /// The name is the shared one, without the period's folder, whichever
+  /// folder [period] finds it in: a period's drawing faces as the shared
+  /// one of its name does.
+  String objectName(String kind, [int variant = 0, Period? period]) {
     final name = 'objects/${artName(kind)}';
     if (variant <= 0) return name;
     final own = '${name}_${variant + 1}';
-    if (_images.containsKey(own)) return own;
-    return variant.isOdd && _images.containsKey('${name}_2')
-        ? '${name}_2'
-        : name;
+    if (_drawnIn(own, period)) return own;
+    return variant.isOdd && _drawnIn('${name}_2', period) ? '${name}_2' : name;
   }
 
   /// The first drawing of a long object, lying left to right; of a
   /// cornered one, with its empty quarter at the top right. What the
   /// glossary shows, and what [long] turns when a way has no drawing.
-  ui.Image? wide(String kind) => _images['wide/${artName(kind)}'];
+  /// [period] as for [object].
+  ui.Image? wide(String kind, [Period? period]) =>
+      inPeriod('wide/${artName(kind)}', period);
 
   /// The drawing of the long or cornered object [kind] lying [way]
   /// (owner, 2026-12-01: "differentiate between horizontal and vertical";
@@ -396,18 +422,22 @@ class Art {
   /// left to right to turn its back to the nearer wall. Only a drawing
   /// laid unturned is asked. No kind is both mounted and backed; were one
   /// both, the two mirrors would undo each other across.
+  ///
+  /// [period] as for [object]: each drawing is the period's own where it
+  /// has one ([inPeriod]); [LongArt.name] is the shared name either way.
   LongArt? long(
     String kind,
     Lie way,
     int pick, {
     bool mirror = false,
     bool Function(String drawing)? back,
+    Period? period,
   }) {
     final base = 'wide/${artName(kind)}';
     final own = <String>[];
     for (var n = 1; ; n++) {
       final name = '${base}_${way.name}$n';
-      if (!_images.containsKey(name)) break;
+      if (!_drawnIn(name, period)) break;
       own.add(name);
     }
     final flip = mirror && !way.corner;
@@ -416,7 +446,7 @@ class Art {
       final name = own[pick.abs() % own.length];
       final turn = !way.corner && (back?.call(name) ?? false);
       return LongArt(
-        _images[name]!,
+        inPeriod(name, period)!,
         0,
         flipX: (flip && !down) != turn,
         flipY: flip && down,
@@ -430,7 +460,7 @@ class Art {
     if (objectShapes(kind).length > 1 && way.corner != cornerFirst(kind)) {
       return null;
     }
-    final first = _images[base];
+    final first = inPeriod(base, period);
     // The first drawing lies across, so its length is its width.
     return first == null
         ? null
