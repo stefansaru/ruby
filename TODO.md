@@ -957,6 +957,20 @@ in docs/History.md). Every item named here says what is left.
     **Left:** `table_tops.dart` to list the new tops (a counter's own tops: the card
     terminal and the cash register; plates in cafes and dining rooms), and the blink frames
     swapped in by the view.
+- **The second phone review (owner, 2026-12-11, evening, in words; build f14b534):** (the
+  owner's words are in the main checkout's copy of this bullet; this branch adds only its
+  Done line, to be merged under it)
+  - **Done 2026-12-11** (worktree branch `worktree-agent-a9853c7f2e0383950`,
+    docs/process/DoneLog.md; every pack made again): **open and closed doors** (GEN-097: a
+    closed door stops the view like its wall, an open one and a window let it through, "in
+    front of" every door; the text's `closed` word, the generator about two doors in five
+    closed, the glossary's "see" and lesson 11's line in ten languages); **long-pressing a
+    door or a window** opens its card (terms `opendoor`, `closeddoor`, `window`), and the
+    books list the three beside the objects; the board shows `objects/door_open` for an
+    open door once that drawing is there; the **rose bush is the flower bush** everywhere
+    (drawings renamed; the area key "Rose Garden" kept); a **counter never against its
+    room's bottom wall** (GEN-098, Easy 81). Left: the open door's drawing (art agent);
+    until then open and closed doors look the same on the board.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

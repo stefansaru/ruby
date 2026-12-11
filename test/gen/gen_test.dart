@@ -456,7 +456,7 @@ solution A=1:1:1 V=1:2:4
     expect(kinds('forest', 'Pines'), isNot(contains('bush')));
     expect(kinds('forest', 'Pines'), isNot(contains('tree')));
     expect(must('stable', 'Pine Wood'), <String>{'pine tree'});
-    expect(must('park', 'Rose Garden'), <String>{'rose bush'});
+    expect(must('park', 'Rose Garden'), <String>{'flower bush'});
     expect(kinds('park', 'Rose Garden'), isNot(contains('bush')));
     expect(must('farm', 'Orchard'), <String>{'apple tree'});
     expect(must('beach', 'Dunes'), <String>{'dune'});

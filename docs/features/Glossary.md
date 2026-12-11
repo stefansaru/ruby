@@ -308,6 +308,19 @@ looking at, and a blocking square takes no cross, so the press was free there; a
 is a square where the player wants their cross. Which squares open a card: `objectLinkAt` in
 `lib/engine/glossary.dart`.
 
+**A long press on a door or a window opens its card** (owner, 2026-12-11, the second phone
+review: "longpressing on the doors and windows should explain what they are"; GEN-097). A
+door or window sits on a square's side, so the press is on the square: on a square with no
+object and a door or window on one of its sides, the long press opens the card of the door
+(before a window, sides in the order north, east, south, west), else of the window; an
+object on the square opens the object's card as before (`openingLinkAt`). The cards are
+three terms with no picture and no statement that says them (`opendoor`, `closeddoor`,
+`window`), so they are in the glossary's list too. Proposed copy, English: "A door sits on
+one side of a square, in a wall. Whoever stands on that square is in front of it. It is
+open: you can see through it." / "... It is closed: it stops the view like the wall." /
+"A window sits on one side of a square, in a wall. Whoever stands on that square is in
+front of it. You can see through it." The other nine languages are agent drafts.
+
 *Why made and not written:* the drawn places have 88 objects in the twelve everyday places and 54 in the four
 Christmas places (counted in `lib/data/settings.dart` and `christmas.dart` on 2026-12-02,
 after the bookshelf and the kitchen worktop joined), and each says the same two

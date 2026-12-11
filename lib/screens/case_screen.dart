@@ -1003,14 +1003,14 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// object, with every object of its kind lit (owner, 2026-12-04: "when
   /// longpressing on any cell of the grid we should describe what the
   /// object in that cell is, if there is an object, if not then nothing
-  /// should happen"; APP-UX-004). On a square with no object it does
-  /// nothing, except in X mode, where the press held is the start of a
-  /// stroke as a touch is ([_startStroke]): a slow drag paints too. Not
-  /// while a walkthrough leads: no step asks for it. Until 2026-12-04 a
-  /// long press put the player's cross (docs/History.md).
+  /// should happen"; APP-UX-004); on one with none, of its door or window
+  /// (owner, 2026-12-11). Else nothing, except in X mode, where the press
+  /// held is the start of a stroke as a touch is ([_startStroke]): a slow
+  /// drag paints too. Not while a walkthrough leads: no step asks for it.
+  /// Until 2026-12-04 a long press put the player's cross (docs/History.md).
   void _noteCell(int cell) {
     if (_step != null) return;
-    final object = objectLinkAt(c, cell);
+    final object = objectLinkAt(c, cell) ?? openingLinkAt(c, cell);
     if (object != null) {
       session.endNotes();
       setState(_clearMessage);

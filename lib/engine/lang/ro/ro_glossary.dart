@@ -122,8 +122,9 @@ roGlossary = <String, (String, String)>{
     'A vedea',
     'Privește drept în sus, în jos, la stânga și la dreapta. **Vezi** '
         'primul obiect din fiecare direcție. Orice obiect ascunde ce este '
+        // "o fereastră sau o ușă deschisă" (GEN-097, 2026-12-11).
         'în spatele lui. Un perete oprește privirea, dacă nu are chiar '
-        'acolo o ușă sau o fereastră.',
+        'acolo o fereastră sau o ușă deschisă.',
   ),
   // "Mai sus decât", with no "pe un rând" (owner, 2026-12-03, problem
   // 59: "pe un rând mai sus" read as "exactly one row up").
@@ -247,6 +248,23 @@ roGlossary = <String, (String, String)>{
     'O regulă pe care o au unele cazuri: exact **o** afirmație este falsă, '
         'iar toate celelalte sunt adevărate. Afirmațiile pe care nu le spune '
         'nimeni sunt mereu adevărate.',
+  ),
+  // Door and window cards (2026-12-11, GEN-097): agent draft.
+  'opendoor': (
+    'Ușă deschisă',
+    'O ușă se află pe o latură a unei căsuțe, într-un perete. Cine stă pe '
+        'acea căsuță este în fața ei. Este deschisă: poți vedea prin ea.',
+  ),
+  'closeddoor': (
+    'Ușă închisă',
+    'O ușă se află pe o latură a unei căsuțe, într-un perete. Cine stă pe '
+        'acea căsuță este în fața ei. Este închisă: oprește privirea ca '
+        'peretele.',
+  ),
+  'window': (
+    'Fereastră',
+    'O fereastră se află pe o latură a unei căsuțe, într-un perete. Cine stă '
+        'pe acea căsuță este în fața ei. Poți vedea prin ea.',
   ),
 };
 

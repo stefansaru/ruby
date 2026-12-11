@@ -65,7 +65,7 @@ in `open` and `solution` lines and never used letters.)
 | `seat` | `seat <kind> [<kind> ...]` | Optional, at most once. The `sit` kinds whose objects hold a piece only on their seat at the back (GEN-077, owner 2026-12-05, "People seat, cats both"): the tractor (`backSeatKinds`). Lying across, the seat is the object's right square; standing, its top square (the drawings put the engine at the left and at the bottom and are never mirrored); the other square holds no piece. Every Detective and Christmas case with a tractor has it, no Cats case (a cat is on either square; `seatRuleFault`). `writeCase` writes it after the `climb` line. *Why a line:* which kind is a tractor is data, and the engine reads none (GEN-023). |
 | `kind` | `kind <code> sit\|block <name>` | An object kind. The code is one character: a lower-case letter, or a digit in a place that has more than twenty-six kinds (2026-12-01), or a capital letter in a place that has more than thirty-six (2026-12-11, TODO 337, owner by multiple choice "Allow capital letters": the lamps of Home, the cats' Home, the Apartment Building, Grandma's House and the Village, coded `Z` floor lamp, `Y` reading lamp, `X` candle). The parser takes any character, and `.` would read as "no object"; a kind code is read only where a kind is expected, so a capital never reads as a person or an area. `sit`: a person can be on it. `block`: it makes its square unusable. |
 | `grid` | `grid <name> <rows> <cols>` then one line per row | The name is one word; use `_` for a space (`Ground_Floor`). Sides are 1 to 26. Areas and kinds must be defined above the grid that uses them. |
-| `open` | `open <grid name> <row> <col> N\|E\|S\|W door\|window` | A door or window on that side of that square. Rows and columns count from 1. That side must be a wall: the outline of the grid or the border between two areas. |
+| `open` | `open <grid name> <row> <col> N\|E\|S\|W door\|window [closed]` | A door or window on that side of that square. Rows and columns count from 1. That side must be a wall: the outline of the grid or the border between two areas. A seventh word `closed` makes a closed door, which stops the view like the wall (GEN-097, owner 2026-12-11); a door without it is open, so a text written before that day reads as it was meant (every door then let the view through). A window is never closed. |
 | `person` | `person <id> <name> m\|f [trait,trait]` | A suspect. One-character id. `_` in a name becomes a space. Traits are a comma-separated list with no spaces. Nothing may follow the traits. The parser takes any word; a shipped case has only the three looks of the game (`allLooks`: `hat`, `glasses`, `scarf`, the same in every mode since the evening of 2026-12-01; checked by `checkShipped`). |
 | `silent` | `silent <id> <name> m\|f` | The keyword since 2026-12-02 (GEN-059); `victim`, the keyword before, is still read until every pack and lesson is written again. Exactly one per case. It has no look: the parser refuses traits on it (GEN-059). Shipped cases: id V, listed last (GEN-030, checked by `checkShipped`, not the parser). In a case with a `lost` line the id is `?`, and nobody else of any case has that letter (GEN-042; the parser refuses both). The piece `?` is a thing: no statement about men, women or a look counts it. |
 | `clue` | `clue <id> ...` or `clue * ...` | A statement by that person, or a general clue. The notation for every clue is in the catalogue in `docs/GameRules.md` section 5. |
@@ -384,7 +384,18 @@ the packs with the change that caused them.
   outer wall, the grid's outline or a wall to a room outdoors, at most three a room; a
   window seat's window is written into its wall as window lines (GEN-080). A room with
   no outer wall gets no window and a lamp instead, where its place lists one (GEN-088).
-  Until 2026-12-10 a window was kept like a door, only when a clue used it.
+  Until 2026-12-10 a window was kept like a door, only when a clue used it. Each door
+  is open or closed (GEN-097, owner 2026-12-11: "you can see through it if it's open
+  only"): about two in five closed, by a hash of the case's id and the door's place
+  (`doorClosed`), with no random call; a closed door stops the view like its wall.
+  Measured on the packs of 2026-12-11: 3784 of 9339 doors closed (41%), and 82
+  statements about seeing true or false only by the state of a door.
+- **Counters face the room.** A counter with a working front (`counterKinds`: the
+  serving, sales, service, shop, bank teller, bar, praline and toy counters, the coffee
+  bar, the reception desk, the kitchen worktop) is never laid across its room's bottom
+  wall with the room above it, where the board would show its back (GEN-098; owner,
+  2026-12-11, Easy 81: "the serving countertop seen from behind makes little sense");
+  it takes another place in the room.
 - **Titles** come from the setting (GEN-033, `docs/Settings.md`). Since 2026-12-05 no
   screen and no book shows them (owner: "please remove the level titles"; APP-UX-025);
   the generator still makes them and the packs keep them.
@@ -530,7 +541,7 @@ things are drawn (`drawnLostThings` is 10 in `lib/engine/model.dart`).
   hand-written and are not held to it.
 - **The lists of 39 areas changed and nine objects are new** (the room audit,
   `output/room_audit_2026-12-01.md`, approved whole by the owner): pine tree, apple tree,
-  rose bush, dune, duck, swim ring, beach ball, paint pot, and the big rock of two
+  flower bush, dune, duck, swim ring, beach ball, paint pot, and the big rock of two
   squares. The Hotel's "Room 1" and "Room 2" are "Suite" and "Attic"; the Dunes have the
   sand floor.
 - **No new kind code was needed.** The audit feared the Cabin would use all thirty-six

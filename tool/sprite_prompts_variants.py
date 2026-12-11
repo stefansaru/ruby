@@ -68,8 +68,8 @@ VARIANTS = {
     "plant": ("a leafy pot plant with long pointed leaves in a terracotta pot",
               "a bushy FERN with arching feathery fronds in a glazed DARK-BLUE pot of the "
               "same size"),
-    "rose bush": ("a low round green bush covered in large PINK and RED roses",
-                  "the same low round rose bush with large YELLOW and PEACH roses on "
+    "flower bush": ("a low round green bush covered in large PINK and RED roses",
+                  "the same low round flower bush with large YELLOW and PEACH roses on "
                   "slightly darker leaves"),
     "bush": ("a thick round bright-green bush with small red berries",
              "the same thick round bush in a DARKER green with small BLUE-PURPLE berries"),
@@ -229,7 +229,7 @@ BOOKSHELF_ROOMS = ["Library", "Hall", "Classroom", "Study"]
 VARIANT_SHEETS = {
     "objects_variants_1": ("furniture", ["bookshelf", "bookshelf_2", "chair", "table",
                                          "shelf", "stool", "armchair", "desk"]),
-    "objects_variants_2": ("plants and trees", ["pine tree", "tree", "plant", "rose bush",
+    "objects_variants_2": ("plants and trees", ["pine tree", "tree", "plant", "flower bush",
                                                 "bush", "apple tree", "fir tree", "palm"]),
     # The dune is drawn again, both variants, on a sheet of its own (REDRAWS,
     # problem 28): its cell here is left empty so that it is not drawn twice.

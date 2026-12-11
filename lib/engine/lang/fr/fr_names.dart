@@ -312,7 +312,7 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'plant': FrNoun('plantes en pot', _fp),
   'planter': FrNoun('jardinières', _fp),
   'rock pool': FrNoun('mares rocheuses', _fp),
-  'rose bush': FrNoun('rosiers', _mp),
+  'flower bush': FrNoun('arbustes à fleurs', _mp),
   'safe': FrNoun('coffres-forts', _mp),
   'scratching post': FrNoun('griffoirs', _mp),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -378,7 +378,7 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'sales counter': FrNoun('comptoir de vente', _m),
   'corner counter': FrNoun("comptoir d'angle", _m),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
-  // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). Agent draft.
+  // bookshelf / wide bookcase, flower bush / berry bush; GEN-069). Agent draft.
   // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
   // standing up, "Every language"); "wide" until then. Agent draft.
   'bookcase': FrNoun('bibliothèque haute', _f),
@@ -403,7 +403,7 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'corner bench': FrNoun("banc d'angle", _m),
   // ChatGPT + Gemini (second opinion), 2026-12-06 ("parterre" until then).
   'flower bed': FrNoun('parterre de fleurs', _m),
-  'rose bush': FrNoun('rosier', _m),
+  'flower bush': FrNoun('arbuste à fleurs', _m),
   'apple tree': FrNoun('pommier', _m),
   // Not "caisse" alone: that is also the shop counter, a cash desk (Gemini
   // review + agent, 2026-12-06).

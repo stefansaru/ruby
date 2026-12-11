@@ -95,8 +95,9 @@ deGlossary = <String, (String, String)>{
     'Sehen',
     'Schau gerade nach oben, unten, links und rechts. Du **siehst** den '
         'ersten Gegenstand in jeder Richtung. Jeder Gegenstand verdeckt, was '
+        // "ein Fenster oder eine offene Tür" (GEN-097, 2026-12-11).
         'hinter ihm ist. Eine Wand versperrt die Sicht, außer sie hat genau '
-        'dort eine Tür oder ein Fenster.',
+        'dort ein Fenster oder eine offene Tür.',
   ),
   'above': (
     'Weiter oben/unten',
@@ -192,6 +193,24 @@ deGlossary = <String, (String, String)>{
     'Eine falsche Aussage',
     'In manchen Fällen gilt: Genau **eine** Aussage ist falsch, und alle '
         'anderen sind wahr. Aussagen ohne Sprecher sind immer wahr.',
+  ),
+  // Door and window cards (2026-12-11, GEN-097): agent draft.
+  'opendoor': (
+    'Offene Tür',
+    'Eine Tür liegt an einer Seite eines Feldes, in einer Wand. Wer auf '
+        'diesem Feld steht, ist vor ihr. Sie ist offen: Man kann durch sie '
+        'hindurchsehen.',
+  ),
+  'closeddoor': (
+    'Geschlossene Tür',
+    'Eine Tür liegt an einer Seite eines Feldes, in einer Wand. Wer auf '
+        'diesem Feld steht, ist vor ihr. Sie ist geschlossen: Sie versperrt '
+        'die Sicht wie die Wand.',
+  ),
+  'window': (
+    'Fenster',
+    'Ein Fenster liegt an einer Seite eines Feldes, in einer Wand. Wer auf '
+        'diesem Feld steht, ist vor ihm. Man kann durch es hindurchsehen.',
   ),
 };
 

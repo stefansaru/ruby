@@ -40,8 +40,8 @@ String mirrored(String text, {required bool columns}) {
         const down = <String, String>{'N': 'S', 'S': 'N'};
         out.add(
           columns
-              ? 'open ${t[1]} $row ${cols + 1 - col} ${across[t[4]] ?? t[4]} ${t[5]}'
-              : 'open ${t[1]} ${rows + 1 - row} $col ${down[t[4]] ?? t[4]} ${t[5]}',
+              ? 'open ${t[1]} $row ${cols + 1 - col} ${across[t[4]] ?? t[4]} ${t.skip(5).join(' ')}'
+              : 'open ${t[1]} ${rows + 1 - row} $col ${down[t[4]] ?? t[4]} ${t.skip(5).join(' ')}',
         );
       case 'clue' || 'extra':
         // Row and column numbers mean the speaker's own grid; the grids

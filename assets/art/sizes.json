@@ -5041,7 +5041,7 @@
    ],
    "sure": null
   },
-  "objects/rose_bush.png": {
+  "objects/flower_bush.png": {
    "before": [
     80,
     80
@@ -5067,7 +5067,7 @@
    ],
    "sure": null
   },
-  "objects/rose_bush_2.png": {
+  "objects/flower_bush_2.png": {
    "before": [
     80,
     80

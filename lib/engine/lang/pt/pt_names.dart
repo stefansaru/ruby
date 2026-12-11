@@ -161,7 +161,7 @@ const Map<String, N> brPlurals = <String, N>{
   'planter': ('floreiras', 'fp'),
   'reeds': ('juncais', 'mp'),
   'rock pool': ('poças de maré', 'fp'),
-  'rose bush': ('roseiras', 'fp'),
+  'flower bush': ('arbustos floridos', 'mp'),
   'safe': ('cofres', 'mp'),
   'scratching post': ('arranhadores', 'mp'),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -225,7 +225,7 @@ const Map<String, N> brObjects = <String, N>{
   'sales counter': ('balcão de vendas', 'm'),
   'corner counter': ('balcão de canto', 'm'),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
-  // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). Agent draft.
+  // bookshelf / wide bookcase, flower bush / berry bush; GEN-069). Agent draft.
   // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
   // standing up, "Every language"); "wide" until then. Agent draft.
   'bookcase': ('estante alta', 'f'),
@@ -249,7 +249,7 @@ const Map<String, N> brObjects = <String, N>{
   'corner desk': ('escrivaninha de canto', 'f'),
   'corner bench': ('banco de canto', 'm'),
   'flower bed': ('canteiro', 'm'),
-  'rose bush': ('roseira', 'f'),
+  'flower bush': ('arbusto florido', 'm'),
   'apple tree': ('macieira', 'f'),
   'crate': ('caixote', 'm'),
   'bin': ('lixeira', 'f'),

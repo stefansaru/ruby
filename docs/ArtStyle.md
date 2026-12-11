@@ -67,7 +67,7 @@ median of 131 to 212 colours a drawing (`output/concepts/art_audit_2026-12-11.md
 | small thing | 12 to 20 | 12 to 20 | a vase, a cardboard box, a bin, a basket, the things to find |
 | seat | 18 to 26 | 22 to 28 | chair, stool, armchair, camp chair, driver seat |
 | furniture | 24 to 30 | 22 to 30 | small table, shelf, washstand, stove, safe, cat tree |
-| plant, tree | 22 to 30 | 26 to 32, a tree up to 42 | plant, rose bush, tree, apple tree, fir tree |
+| plant, tree | 22 to 30 | 26 to 32, a tree up to 42 | plant, flower bush, tree, apple tree, fir tree |
 | flat on the floor | 26 to 30 | 18 to 28 | round rug, mat, ice hole, towel |
 | long furniture sat or stood at | the length less 2 | 14 to 16 deep (half a square) | long table, kitchen worktop, counters, desks (owner, 2026-12-10, docs/Art.md 12.61) |
 | long furniture against a wall | the length less 2 | 24 to 30 | sofa, bed, piano, wardrobe, bookcase |
@@ -235,7 +235,7 @@ make it read as made (a handle, a knob, a seam); leave out everything that is te
 *Why:* the owner, 2026-12-11: "more minimalistic like in the farm_example, when in doubt"; and
 docs/Art.md section 1, "an object must be nameable at a glance": detail that does not tell
 the kind is noise at phone size. The roses are the exception that proves it (owner, 2026-12-11, on
-round 2: "rose bush should have bigger roses, easier to understand what species of flower is
+round 2: "flower bush should have bigger roses, easier to understand what species of flower is
 there"): where the kind IS the flower, the flower is drawn big enough to be named. Crowded tops (docs/Art.md 12.38) stay forbidden: one or two
 big things on a top, not many small ones; the tops laid on blank tables by the view (12.62) are
 small drawings of their own.
@@ -256,7 +256,7 @@ Clues name kinds ("beside a small table"), so each kind must be told from its ne
 | basins | washstand, sink, kitchen sink | the washstand a white basin on one pedestal with a tap, nothing hung on it (owner, 2026-12-11: "no towel on its right") |
 | lamps and lights | floor lamp, reading lamp, street lamp, lantern, candle | floor lamp: a pole and a shade at the top; reading lamp: on a bedside table; street lamp: a post with a lantern head, outdoors; lantern: hangs or stands, a handle; candle: a stick and a flame. **A lampshade is a trapezoid, wider at the bottom, with its warm-yellow lit edge; never a round cream blob**: in the pilot a shade drawn round read as a HEAD next to the pieces (output/scratch/more17/style_one_B_review.png) |
 | boxes | crate, cardboard box, trunk, suitcase, cargo pallet, barrel, feed bin, bin | crate: slats; cardboard box: open flaps; trunk: a domed lid and straps; suitcase: a handle and wheels; pallet: low slats with goods; barrel: hoops; feed bin: a lid and a scoop; bin: a pedal lid |
-| plants | plant, planter, bush, rose bush, hedge, flower bed, tree, apple tree, pine tree, fir tree, palm, bamboo, reeds, beach grass | pot or soil (plant, planter, flower bed); dots of colour (apple tree red on a trunk, flower bed in rows); the rose bush on the ground with five or six big 5 x 5 roses (section 7), never in a pot (that is a plant); the bush (the BERRY bush, its English name) a dark dome with clusters of three round 3 x 3 berries (red, or blue in its second drawing), never without them (owner, 2026-12-11, on the phone: "The berry bush has no visible berries. I can't tell what the plants bushes are"); the hedge a clipped box (a flat top, a straight front); the outline of the crown (round tree, cone pine, cone fir with snow or baubles, fan palm); stalks (bamboo; reeds with big brown cattail heads in a water patch; beach grass as tufts of blades on sand) |
+| plants | plant, planter, bush, flower bush, hedge, flower bed, tree, apple tree, pine tree, fir tree, palm, bamboo, reeds, beach grass | pot or soil (plant, planter, flower bed); dots of colour (apple tree red on a trunk, flower bed in rows); the flower bush on the ground with five or six big 5 x 5 roses (section 7), never in a pot (that is a plant); the bush (the BERRY bush, its English name) a dark dome with clusters of three round 3 x 3 berries (red, or blue in its second drawing), never without them (owner, 2026-12-11, on the phone: "The berry bush has no visible berries. I can't tell what the plants bushes are"); the hedge a clipped box (a flat top, a straight front); the outline of the crown (round tree, cone pine, cone fir with snow or baubles, fan palm); stalks (bamboo; reeds with big brown cattail heads in a water patch; beach grass as tufts of blades on sand) |
 | rugs and flat things | round rug, long rug, mat, picnic blanket, towel, air mattress | round rug: rings; long rug: a border; mat: plain with a fringe; picnic blanket: 4-pixel checks and a basket; towel: stripes; air mattress: puffed tubes |
 | rocks | small rock, big rock, rock pool, stalagmites, dune, snow pile, snow bank | size and colour; rock pool: water inside; stalagmites: points up |
 
@@ -390,7 +390,7 @@ the creature drawn small at its foot; round 3 drew them, `output/generated/style
 | Creature | Size (art px) | Frames | Where and how | Timing |
 |---|---|---|---|---|
 | sparrow | 14 x 11 | 3: sitting, wings up, wings down | sits on a tree's or a hedge's crown top; hops 1 px now and then, flaps (f2, f3, f2, f3, f1) before it hops | a hop every 6 to 12 s; a flap 4 x 100 ms |
-| butterfly | 12 x 9 | 2: open, closed | flies a slow figure-eight round a flowering plant (rose bush, flower bed, flower stall), about 11 x 6 px | wings 120 ms a frame; a loop in 4 s |
+| butterfly | 12 x 9 | 2: open, closed | flies a slow figure-eight round a flowering plant (flower bush, flower bed, flower stall), about 11 x 6 px | wings 120 ms a frame; a loop in 4 s |
 | bee | 11 x 9 | 2: wings up, down | hovers beside the flowers of a flowering plant, a 1-pixel jitter | wings 80 to 100 ms; jitter every frame |
 | snail | 15 x 9 | 2: drawn in, stretched | creeps along the foot of a hedge, a fence or a plant, one pixel at a time, and turns back at its square's edge | 1 px every 0.8 s, the frames in turn |
 
@@ -403,7 +403,7 @@ the creature drawn small at its foot; round 3 drew them, `output/generated/style
   quiet, and they never stand where the player reads.
 
 Demonstrated in `output/scratch/more19/life.gif` (a garden corner: the sparrow, the butterfly
-and the bee at the rose bush, the snail, the duck and the swim ring bobbing with their reflections).
+and the bee at the flower bush, the snail, the duck and the swim ring bobbing with their reflections).
 
 **Reflections on ice and water** (owner, 2026-12-11: "maybe on the ice we can get a reflection of
 the object placed on top of it?", ruled by multiple choice: ice and water). Code-made, no drawing:
@@ -644,7 +644,7 @@ transparent dark glow as before). **For a turned object: give a blocking, and go
 two Gemini failures as the rule says**; a chair at 32 pixels is quicker drawn by hand from the
 blocking (`fixes3/_chair.py`). Gemini kept the bench's form from a picture of the drawing in use
 at the first try (the right reference beats any words), and drew good roses and small animals that
-the reduction then turned to mush below about 14 pixels (the rose bush and the derived frames
+the reduction then turned to mush below about 14 pixels (the flower bush and the derived frames
 redrawn by hand).
 
 ## 16. Review steps
@@ -731,7 +731,7 @@ in `output/prompts_style/fixes3/`, log `fixes3/LOG.md`, every drawing with its o
 |---|---|---|
 | chair, chair_2 | turned to face right with the back seen edge-on (section 3) | drawn by hand on try 2's proportions and colours (Gemini: try 1 corner view, try 2 side profile) |
 | washstand | the towel and its rail removed | round 2's tile, by hand |
-| rose_bush | five leaf clumps and six big 5 x 5 roses, on the ground | drawn by hand after try 1's design (try 2 put it in a pot) |
+| flower_bush | five leaf clumps and six big 5 x 5 roses, on the ground | drawn by hand after try 1's design (try 2 put it in a pot) |
 | piano_h1, piano_v1 | the stool removed | round 2's tiles, by hand |
 | long_bench_h1, long_bench_v1 | back to the drawing in use's form, in the palette | Gemini try 1 (picture 1: the drawing in use on the grid) |
 | wardrobe_v1, bookcase_v1 | turned (section 3) | OpenAI try 3 (Gemini tries 1 and 2: corner views) |

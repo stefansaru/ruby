@@ -679,6 +679,34 @@ void main() {
                                 )
                                 .toList(),
                     },
+                  // The doors and the window beside the objects (owner,
+                  // 2026-12-11: "the doors and windows should be explained
+                  // in the books as objects too"; open and closed doors,
+                  // GEN-097), in a place with a room indoors.
+                  if (setting.areas.any((AreaSpec a) => a.indoor))
+                    for (final (String id, String drawing)
+                        in <(String, String)>[
+                          (
+                            'opendoor',
+                            art.object('door open') != null
+                                ? 'door_open'
+                                : 'door',
+                          ),
+                          ('closeddoor', 'door'),
+                          ('window', 'window'),
+                        ])
+                      <String, Object?>{
+                        'name': id,
+                        'said': termOf(id).title,
+                        'on': false,
+                        'opening': true,
+                        'squares': <int>[1],
+                        'squaresNote': '',
+                        'art': art.object(drawing.replaceAll('_', ' ')) != null
+                            ? 'objects/$drawing'
+                            : null,
+                        'more': <String>[],
+                      },
                 ],
               },
           ],

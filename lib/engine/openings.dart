@@ -8,7 +8,9 @@ import 'model.dart';
 /// every room indoors got its windows for the daylight, GEN-087; the owner:
 /// windows stay clues, and the window seat counts as one), and the doors
 /// that [clues] need: when a clue says "in front of a door", or is about
-/// what someone can see, because openings let people see through walls.
+/// what someone can see, because a window or an open door lets people see
+/// through a wall (a closed one stops the view, GEN-097, and is kept with
+/// the open ones, so that the player sees where the view stops).
 /// A door no clue needs is left off the map.
 ///
 /// Both switches list every type and have no default, so a new clue or

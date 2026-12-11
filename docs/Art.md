@@ -1529,10 +1529,10 @@ we should generate separately the vertical objects").
   for `tree` (round leafy crown), for `fir tree` (decorated, in a tub) or for
   `bush` (low, round, berries).
 - **Seven more**, proposed by the room audit of that day and approved by the
-  owner on 2026-12-01: apple tree, rose bush, dune, duck, swim ring (the only
+  owner on 2026-12-01: apple tree, flower bush, dune, duck, swim ring (the only
   one a person can be on), beach ball, paint pot. All eight are on one sheet
   of 4 x 2 cells, `objects_nature` (`NATURE_OBJECTS`), cut to
-  `assets/art/objects/pine_tree.png`, `apple_tree.png`, `rose_bush.png`,
+  `assets/art/objects/pine_tree.png`, `apple_tree.png`, `flower_bush.png`,
   `dune.png`, `duck.png`, `swim_ring.png`, `beach_ball.png`, `paint_pot.png`.
 - **The shelf is drawn again** (audit, approved 2026-12-01): a plain shelf
   unit of boxes, jars and tins. Reason: it was drawn full of books, the same
@@ -1587,7 +1587,7 @@ sheets in `output/shots/art_round3/`.
 | scarves on mannequins | `overlays_5` | `overlays/scarf_02` ... `scarf_07` | - |
 | fence sheet | `objects_long_26` | `wide/fence_` ne1 ... sw2 | - |
 | hedge sheet (a JPEG) | `objects_long_27` | `wide/hedge_` ne1 ... sw2 | - |
-| objects (4 x 2) | `objects_nature` | `objects/` pine_tree, apple_tree, rose_bush, dune, duck, swim_ring, beach_ball, paint_pot | - |
+| objects (4 x 2) | `objects_nature` | `objects/` pine_tree, apple_tree, flower_bush, dune, duck, swim_ring, beach_ball, paint_pot | - |
 | object sheet (3 x 3) | `objects_long_25` | `wide/` fence_v1, fence_v2, long_bench_v1, long_bench_v2; long_sofa_h2, log_pile_h1, log_pile_h2 and log_pile.png replaced | the last three are still short |
 | store shelf | `objects_shelf` | `objects/shelf.png` (replaced) | - |
 | rug and wardrobe | `objects_long_10` | `wide/` long_rug, wardrobe: .png, _h1, _v1, _h2, _v2 | - |
@@ -2173,7 +2173,7 @@ black grid, and each with the sheets that hold variant 1 attached:
 |---|---|---|---|
 | `objects_long_40` | 2 x 2, 1:1 | service counter h1, v1, h2, v2 | objects_long_18, _13, _3 |
 | `objects_variants_1` | 4 x 2, 16:9 | bookshelf, bookshelf_2, chair, table, shelf, stool, armchair, desk | objects_indoor, objects_sit, objects_shelf, christmas_objects |
-| `objects_variants_2` | 4 x 2, 16:9 | pine tree, tree, plant, rose bush, bush, apple tree, fir tree, palm | objects_nature, objects_outdoor, objects_indoor, christmas_objects |
+| `objects_variants_2` | 4 x 2, 16:9 | pine tree, tree, plant, flower bush, bush, apple tree, fir tree, palm | objects_nature, objects_outdoor, objects_indoor, christmas_objects |
 | `objects_variants_3` | 4 x 2, 16:9 | rock, hay bale, ice hole, campfire, fountain, lamp, postbox, the last cell empty (the dune moved to `objects_dune`, 12.15) | objects_outdoor, objects_sit, christmas_objects, places_objects_2 |
 | `objects_variants_4` | 4 x 2, 16:9 | crate, barrel, bin, paint pot, suitcase, trunk, vase, statue | objects_indoor, objects_nature |
 | `objects_variants_5` | 4 x 2, 16:9 | sack, sledge, stall, lantern, stove, workbench, fireplace, the last cell empty (the snow pile moved to `objects_snow_pile`, 12.15) | christmas_objects |
@@ -4773,7 +4773,7 @@ old beside new). 14 pictures, all Gemini, 1.73 USD (ledger 15.78 -> 17.51, `--ca
    blueberries), drawn by hand on Gemini's leaves; the hedge is a clipped box (its two
    lying, two standing and four corner drawings; the corners turned the wrong way by the
    model made by hand from the straight ones); the reeds have big brown cattails in a
-   water patch; the beach grass is tufts of blades on sand. The rose bush (big roses),
+   water patch; the beach grass is tufts of blades on sand. The flower bush (big roses),
    the plant (a pot), the flower bed and the bamboo were told apart already.
 3. **Boats** ("regenerate the boats without the paddles"): the boat, canoe and lifeboat,
    lying and standing, two variants each, from straight above with no oar or paddle.

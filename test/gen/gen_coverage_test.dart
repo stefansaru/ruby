@@ -118,8 +118,8 @@ void main() {
     // the Kitchen (B1) and the Garden (C1).
     final text = lessons.first.text
         .replaceFirst(
-          'kind e block rose bush',
-          'kind e block rose bush\nkind h block hedge',
+          'kind e block flower bush',
+          'kind e block flower bush\nkind h block hedge',
         )
         .replaceFirst('K.. K.. G.. G..\nK.. Kc.', 'K.. Kh1 Gh1 G..\nK.. Kc.');
     final c = parseCase(text);

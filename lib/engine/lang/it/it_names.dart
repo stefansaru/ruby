@@ -235,7 +235,7 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'planter': ItNoun.fp('fioriere'),
   'reeds': ItNoun.mp('canneti'),
   'rock pool': ItNoun.fp('pozze tra le rocce'),
-  'rose bush': ItNoun.mp('cespugli di rose'),
+  'flower bush': ItNoun.mp('cespugli fioriti'),
   'safe': ItNoun.fp('casseforti'),
   'scratching post': ItNoun.mp('tiragraffi'),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -484,7 +484,7 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'rickshaw': ItNoun.m('risciò'),
   // agent draft 2026-12-11 (owner: no vague object names)
   'small rock': ItNoun.f('piccola roccia'),
-  'rose bush': ItNoun.m('cespuglio di rose'),
+  'flower bush': ItNoun.m('cespuglio fiorito'),
   // agent draft 2026-12-11 (owner: no vague object names)
   'round rug': ItNoun.m('tappeto rotondo'),
   'sack': ItNoun.m('sacco'),

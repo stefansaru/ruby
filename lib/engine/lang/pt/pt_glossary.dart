@@ -68,7 +68,7 @@ brGlossary = <String, (String, String)>{
   ),
   'see': (
     'Ver',
-    'Olhe em linha reta para cima, para baixo, para a esquerda e para a direita. Você **vê** o primeiro objeto em cada direção. Qualquer objeto esconde o que está atrás dele. Uma parede barra a visão, a não ser que tenha uma porta ou uma janela bem ali.',
+    'Olhe em linha reta para cima, para baixo, para a esquerda e para a direita. Você **vê** o primeiro objeto em cada direção. Qualquer objeto esconde o que está atrás dele. Uma parede barra a visão, a não ser que tenha uma janela ou uma porta aberta bem ali.',
   ),
   'above': (
     'Acima, abaixo',
@@ -172,6 +172,20 @@ brGlossary = <String, (String, String)>{
     'Uma afirmação falsa',  // owner, 2026-12-08: a statement, not a person
     'Uma regra de alguns casos: exatamente **uma** afirmação é falsa e todas as outras são verdadeiras. As afirmações que ninguém diz são sempre verdadeiras.',
   ),
+  // Door and window cards (2026-12-11, GEN-097): agent draft; Portugal
+  // says "num" and "numa" (below).
+  'opendoor': (
+    'Porta aberta',
+    'Uma porta fica em um dos lados de um quadrado, em uma parede. Quem está nesse quadrado está em frente à porta. Ela está aberta: dá para ver através dela.',
+  ),
+  'closeddoor': (
+    'Porta fechada',
+    'Uma porta fica em um dos lados de um quadrado, em uma parede. Quem está nesse quadrado está em frente à porta. Ela está fechada: barra a visão como a parede.',
+  ),
+  'window': (
+    'Janela',
+    'Uma janela fica em um dos lados de um quadrado, em uma parede. Quem está nesse quadrado está em frente à janela. Dá para ver através dela.',
+  ),
 };
 
 /// What Portugal reads differently.
@@ -234,7 +248,7 @@ ptGlossary = <String, (String, String)>{
     'Ver',
     // ChatGPT + Gemini (second opinion), 2026-12-06: "em linha reta", not
     // "a direito".
-    'Olha em linha reta para cima, para baixo, para a esquerda e para a direita. **Vês** o primeiro objeto em cada direção. Qualquer objeto esconde o que está atrás dele. Uma parede tapa a vista, a não ser que tenha uma porta ou uma janela mesmo ali.',
+    'Olha em linha reta para cima, para baixo, para a esquerda e para a direita. **Vês** o primeiro objeto em cada direção. Qualquer objeto esconde o que está atrás dele. Uma parede tapa a vista, a não ser que tenha uma janela ou uma porta aberta mesmo ali.',
   ),
   'above': (
     'Acima, abaixo',
@@ -288,6 +302,19 @@ ptGlossary = <String, (String, String)>{
   'notouch': (
     'Sem vizinhos',
     'Uma regra de alguns casos: ninguém fica num quadrado vizinho do de outro, **nem na diagonal**.',
+  ),
+  // Door and window cards (2026-12-11, GEN-097): agent draft.
+  'opendoor': (
+    'Porta aberta',
+    'Uma porta fica num dos lados de um quadrado, numa parede. Quem está nesse quadrado está em frente à porta. Está aberta: vê-se através dela.',
+  ),
+  'closeddoor': (
+    'Porta fechada',
+    'Uma porta fica num dos lados de um quadrado, numa parede. Quem está nesse quadrado está em frente à porta. Está fechada: tapa a vista como a parede.',
+  ),
+  'window': (
+    'Janela',
+    'Uma janela fica num dos lados de um quadrado, numa parede. Quem está nesse quadrado está em frente à janela. Vê-se através dela.',
   ),
 };
 

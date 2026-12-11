@@ -85,8 +85,9 @@ esGlossary = <String, (String, String)>{
     'Ver',
     'Mira en línea recta hacia arriba, hacia abajo, a la izquierda y a la '
         'derecha. **Ves** el primer objeto que hay en cada dirección. '
+        // "una ventana o una puerta abierta" (GEN-097, 2026-12-11).
         'Cualquier objeto tapa lo que tiene detrás. Una pared corta la '
-        'vista, salvo que tenga una puerta o una ventana justo ahí.',
+        'vista, salvo que tenga una ventana o una puerta abierta justo ahí.',
   ),
   'above': (
     'Más arriba, más abajo',
@@ -226,6 +227,24 @@ esGlossary = <String, (String, String)>{
         // term ("Las declaraciones que no son de nadie" until then).
         'es falsa y todas las demás son verdaderas. Las declaraciones '
         'generales siempre son verdaderas.',
+  ),
+  // Door and window cards (2026-12-11, GEN-097): agent draft.
+  'opendoor': (
+    'Puerta abierta',
+    'Una puerta está en un lado de una casilla, en una pared. Quien está en '
+        'esa casilla está delante de ella. Está abierta: se puede ver a '
+        'través de ella.',
+  ),
+  'closeddoor': (
+    'Puerta cerrada',
+    'Una puerta está en un lado de una casilla, en una pared. Quien está en '
+        'esa casilla está delante de ella. Está cerrada: corta la vista como '
+        'la pared.',
+  ),
+  'window': (
+    'Ventana',
+    'Una ventana está en un lado de una casilla, en una pared. Quien está en '
+        'esa casilla está delante de ella. Se puede ver a través de ella.',
   ),
 };
 

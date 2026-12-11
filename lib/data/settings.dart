@@ -337,6 +337,36 @@ const Set<String> wallBackedKinds = <String>{
   'control console', //
 };
 
+/// Counters with a working front and a back (GEN-098; owner, 2026-12-11,
+/// on Detective Easy 81: "the serving countertop seen from behind makes
+/// little sense, perhaps on the bottom of the room we can find something
+/// else to put, like a table for the cafeteria"). The board looks down
+/// the grid, so a counter lying across against its room's bottom wall
+/// shows the player its back; it is never laid there. The corner counters
+/// turn round a corner and are not in the list: an L has a front either
+/// way.
+const Set<String> counterKinds = <String>{
+  'serving counter', 'sales counter', 'service counter', 'shop counter', //
+  'bank teller counter', 'bar counter', 'coffee bar', 'praline counter', //
+  'toy counter', 'reception desk', 'kitchen worktop', //
+};
+
+/// Whether a counter on [squares] (row, column) stands against its room's
+/// bottom wall with the room above it (GEN-098): it lies in one row, the
+/// square below each of its squares is outside its area ([outside]: off
+/// the grid or another area), and the square above at least one of them
+/// is inside. A counter in a room one row deep has a wall above too and is
+/// not refused.
+bool counterOnBottomWall(
+  List<(int, int)> squares,
+  bool Function(int row, int col) outside,
+) {
+  final row = squares.first.$1;
+  if (squares.any(((int, int) s) => s.$1 != row)) return false;
+  return squares.every(((int, int) s) => outside(s.$1 + 1, s.$2)) &&
+      squares.any(((int, int) s) => !outside(s.$1 - 1, s.$2));
+}
+
 /// Whether a cornered object on [squares] (row, column; three squares of a
 /// two-by-two block) has at least one of its two backs along its area's
 /// edge (GEN-079). [inArea] says whether a square lies in the object's own
@@ -854,7 +884,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('0', 'corner desk', sit: false, shape: Shape.ell),
       KindSpec('1', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('2', 'flower bed', sit: false, shape: Shape.ell),
-      KindSpec('3', 'rose bush', sit: false),
+      KindSpec('3', 'flower bush', sit: false),
       KindSpec('4', 'apple tree', sit: false),
       KindSpec('5', 'crate', sit: false),
       // The codes of the bin and the paint pot since 2026-12-05 (owner,
@@ -1601,7 +1631,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('y', 'flower bed', sit: false, shape: Shape.ell),
       KindSpec('u', 'swim ring', sit: true),
       KindSpec('z', 'beach ball', sit: false),
-      KindSpec('1', 'rose bush', sit: false),
+      KindSpec('1', 'flower bush', sit: false),
       KindSpec('0', 'kitchen worktop', sit: false, shape: Shape.two),
       KindSpec('2', 'lane rope', sit: false, shape: Shape.three),
       // Drawn on 2026-12-03 (input/new17), in place of the service counter
@@ -1687,7 +1717,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('q', 'reeds', sit: false, shape: Shape.ell),
       KindSpec('v', 'duck', sit: false),
       KindSpec('x', 'small rock', sit: false),
-      KindSpec('y', 'rose bush', sit: false),
+      KindSpec('y', 'flower bush', sit: false),
       // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
       // owner, "Approve all"; the sheets "Cut all"):
       // the Cafe's counter in place of the kitchen corner counter.
@@ -1770,7 +1800,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('d', 'display case', sit: false, shape: Shape.two),
       KindSpec('e', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('w', 'flower bed', sit: false, shape: Shape.ell),
-      KindSpec('i', 'rose bush', sit: false),
+      KindSpec('i', 'flower bush', sit: false),
       KindSpec('j', 'service counter', sit: false, shape: Shape.two),
       // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
       // owner, "Approve all"; the sheets "Cut all"):
