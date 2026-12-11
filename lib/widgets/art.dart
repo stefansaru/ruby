@@ -71,7 +71,7 @@ class Art {
 
   /// The frames the game made of some drawings by changing their own
   /// colours (docs/ArtStyle.md 11; `life_frames.dart`): a flame's three
-  /// states, the water floor's two. The first is the drawing itself.
+  /// states, the waterfall's four. The first is the drawing itself.
   final Map<ui.Image, List<ui.Image>> _frames;
 
   /// The frames of [image] ([_frames]), or null when it has none.
@@ -89,15 +89,17 @@ class Art {
 
   /// Whether the drawing [key] gets frames of its own colours, and which:
   /// 'flame' for a fire kind's drawing (`objects/candle`, `_2`, in any
-  /// period's folder), 'water' for the water floor; null for none.
+  /// period's folder), 'falls' for the waterfall's; null for none. The
+  /// water floor has none since 2026-12-11 (owner: "There is no need to
+  /// blink the water"; calm waves drift on it, `floor_paint.dart`).
   static String? framesKind(String key) {
     final parts = key.split('/');
     if (parts.length < 2) return null;
     final folder = parts[parts.length - 2];
     final name = parts.last;
-    if (folder == 'floors') return name == 'water' ? 'water' : null;
     if (folder != 'objects') return null;
     final base = name.replaceFirst(RegExp(r'_\d+$'), '');
+    if (base == 'waterfall') return 'falls';
     return fireArt.contains(base) ? 'flame' : null;
   }
 
@@ -200,7 +202,7 @@ class Art {
   ) async {
     final out = <ui.Image, ui.Rect>{};
     for (final MapEntry(key: key, value: image) in images.entries) {
-      if (!isFindDrawing(key)) continue;
+      if (!isFindDrawing(key) && !key.endsWith(blankSuffix)) continue;
       final data = await image.toByteData(
         format: ui.ImageByteFormat.rawStraightRgba,
       );
@@ -221,7 +223,7 @@ class Art {
     return out;
   }
 
-  /// The frames of the flames and the water ([framesOf]), made once at
+  /// The frames of the flames and the waterfall ([framesOf]), made once at
   /// load: a dozen small drawings.
   static Future<Map<ui.Image, List<ui.Image>>> _framesOf(
     Map<String, ui.Image> images,
@@ -237,10 +239,7 @@ class Art {
       final rgba = data.buffer.asUint8List();
       final made = kind == 'flame'
           ? flameFrames(rgba)
-          : switch (shimmerFrame(rgba)) {
-              final Uint8List second => <Uint8List>[rgba, second],
-              null => null,
-            };
+          : fallFrames(rgba, image.width);
       if (made == null) continue;
       out[image] = <ui.Image>[
         image,
@@ -441,9 +440,37 @@ class Art {
       inPeriod(plankBridgeName(c, cell), periodOf(c.setting));
 
   /// A thing laid on a blank table (`tops/<name>`, `table_tops.dart`), the
-  /// period's own where [period] has one. Nothing draws it yet.
+  /// period's own where [period] has one. The board lays it on the blank
+  /// drawing of a table kind ([blank], [longBlank]; TODO 332, owner
+  /// 2026-12-11: "leave the table empty and generate the plates to be
+  /// placed on top of the generic table").
   ui.Image? top(String name, [Period? period]) =>
       inPeriod('tops/$name', period);
+
+  /// What ends the name of a blank table's drawing.
+  static const String blankSuffix = '_blank';
+
+  /// The blank drawing of the one-square table kind [kind]
+  /// (`objects/<name>_blank`), the period's own where it has one; null
+  /// when it is not drawn.
+  ui.Image? blank(String kind, [Period? period]) =>
+      inPeriod('objects/${artName(kind)}$blankSuffix', period);
+
+  /// The blank drawing of the long or cornered table kind [kind] lying
+  /// [way]: its own for the way (`wide/<name>_<way>1_blank`) laid as it is,
+  /// else the first way's (`_h1_blank` lying across, `_ne1_blank` with its
+  /// empty quarter top right) turned to it, as [long] turns a first
+  /// drawing. Null when neither is drawn.
+  LongArt? longBlank(String kind, Lie way, [Period? period]) {
+    final base = 'wide/${artName(kind)}';
+    final own = '${base}_${way.name}1$blankSuffix';
+    if (_drawnIn(own, period)) {
+      return LongArt(inPeriod(own, period)!, 0, name: own);
+    }
+    final first = '${base}_${way.corner ? 'ne' : 'h'}1$blankSuffix';
+    final image = inPeriod(first, period);
+    return image == null ? null : LongArt(image, way.turns, name: first);
+  }
 
   /// The name of the drawing [plankBridge] shows.
   String plankBridgeName(CaseDef c, int cell) {

@@ -12,6 +12,7 @@ import 'package:ruby/engine/wording.dart';
 import 'package:ruby/theme/palette.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/case_grid.dart';
+import 'package:ruby/widgets/floor_paint.dart';
 
 import '../engine/fixtures.dart';
 
@@ -94,8 +95,11 @@ void main() {
     final calls = _calls(tester);
     final g = GridGeometry(c.grids.first, _box);
 
+    // The floors: a drawing a square, or one picture of the floors painted
+    // by code (owner, 2026-12-11).
     final floors = _drawing(calls, <ui.Image>{
       for (final a in c.areas) art.floor(a.name, c.setting)!,
+      if (PaintedFloors.of(c, 0).image case final ui.Image painted) painted,
     });
     final grid = <int>[
       for (var i = 0; i < calls.length; i++)

@@ -355,7 +355,9 @@ room.
 
 | Effect | On | How | Timing |
 |---|---|---|---|
-| water shimmer | the water floor, the fountain's basin, the rock pool | the water ramp's light pixels swap with its base pixels in a fixed pattern | 2 states, 700 ms each |
+| calm waves (since 2026-12-11; a shimmer of 2 swapped states until then, which the owner saw blink: "There is no need to blink the water, we should show some kind of calm waves motion") | every water floor | about two crests a square (`#aee6f5` over a `#1f5a8a` trough, 4 to 6 pixels) drifting right, sub-pixel smooth, never appearing or vanishing in open water (features/BoardLife.md 9) | 0.5 to 1 pixel a second; a half-pixel rise on a 4 to 6 s sine |
+| train sway (2026-12-11, owner: "perhaps gentler" than a boat) | the cars of a train, whole | each car moves across the track, at most 1 pixel, each a little behind the one before | a sine of 4 s |
+| falling water (2026-12-11, until the waterfall's frames are drawn) | the waterfall | a lit streak moves down its own water pixels | 4 states, 150 ms each |
 | ice glint | ice floor, ice hole, ice sculpture | a 3-pixel diagonal of `#ffffff` crosses the square | once every 6 to 9 s, 400 ms |
 | fire and candle flicker | fireplace, campfire, candle, lantern, stove, bread oven | the flame's pixels cycle brass light -> red light -> brass base (a palette swap of the flame's own pixels) | 3 states, 120 to 200 ms each at random |
 | lamp glow | floor lamp, reading lamp, street lamp, lantern, the fir tree's lights | the light of APP-UX-037 breathes by plus or minus 3% | 3 s a breath |
@@ -477,6 +479,15 @@ cannot do it; motion must never compete with the puzzle, hence idle-only bobs an
   meadow, straw: AI-drawn and reduced, then checked for seams by tiling 3 x 3. *Why:* the
   pilot's AI floors came at 9 to 11 tiles a cell, a pitch that does not divide 32; reduced,
   their joints fell unevenly (output/scratch/more17/style_floors_review.png, first version).
+- **On the board a floor is painted per area, not tiled per square** (owner, 2026-12-11, on the
+  phone: "Perhaps we could use a single image for flooring, that spans across the relevant
+  tiles. If we put one tile per square it would look kind of weird"; ruled by multiple choice:
+  painted by code per area). The view paints 17 floors by code as one continuous texture across
+  each area, seeded by the case, in this palette: the recipes above, widened so that nothing
+  repeats at the square (planks of random lengths along the area's longer side, joints from half
+  a tile in). Path, snowy path, cobble, forest, snowy forest and rock keep their drawing,
+  mirrored by row and column. The pitch rule above stays for any floor drawn as a tile.
+  features/BoardLife.md 9.
 
 ## 13. Heads, looks and things to find
 

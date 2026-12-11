@@ -14,6 +14,7 @@ import '../theme/faces.dart';
 import '../theme/palette.dart';
 import 'area_tabs.dart';
 import 'art.dart';
+import 'board_ground.dart';
 import 'board_life.dart';
 import 'board_motion.dart';
 import 'board_objects.dart';
@@ -689,6 +690,10 @@ class _GridPainter extends CustomPainter {
   late final Path _water = floorPath(session.c, gridIndex, g, 'water');
   late final Path _ice = floorPath(session.c, gridIndex, g, 'ice');
 
+  /// The floors, the calm waves and the sway of a train's cars
+  /// (`board_ground.dart`; owner, 2026-12-11).
+  late final BoardGround _ground = BoardGround(session.c, gridIndex, g, art);
+
   /// How far the object [group] is lifted at [t]: a float on water bobs.
   int _bob(List<int> group, double? t) {
     final first = session.c.cells[group.first];
@@ -952,7 +957,7 @@ class _GridPainter extends CustomPainter {
   /// the grid is set inward so that nothing of it reaches past the wall
   /// into the margin of the numbers (owner, 2026-12-02: a window covered
   /// the row number 4), and clipped at the wall's outer edge.
-  void _openings(Canvas canvas) {
+  void _openings(Canvas canvas, [Map<int, Offset> sway = const {}]) {
     final c = session.c;
     final cell = g.cell;
     final grid = g.grid;
@@ -999,8 +1004,14 @@ class _GridPainter extends CustomPainter {
         Side.east when x.col == grid.cols - 1 => Offset(-half, 0),
         _ => Offset.zero,
       };
-      a += inward;
-      b += inward;
+      // On a swaying train car's wall, with the car.
+      final across = c.neighbor(o.cell, o.side);
+      final shift =
+          sway[x.area] ??
+          (across >= 0 ? sway[c.cells[across].area] : null) ??
+          Offset.zero;
+      a += inward + shift;
+      b += inward + shift;
       final bar = art?.object(o.isDoor ? 'door' : 'window', 0, _things.period);
       if (bar != null) {
         // The drawing lies left to right; turn it for a wall that runs down.
@@ -1136,37 +1147,21 @@ class _GridPainter extends CustomPainter {
     // The numbers of the columns and rows, small, on all four sides.
     if (g.numbers) _numbers(canvas);
 
-    // The floor tiles; water shimmers while the board lives.
-    for (final x in c.cells) {
-      if (x.grid != gridIndex) continue;
-      final rect = g.rectOf(x.row, x.col);
-      var floor = art?.floor(c.areas[x.area].name, c.setting);
-      if (floor == null) {
-        canvas.drawRect(rect, Paint()..color = areaColor(x.area));
-      } else {
-        final frames = t == null ? null : art!.framesOf(floor);
-        if (frames != null) floor = frames[shimmerAt(t) % frames.length];
-        // A floor of large tiles is drawn smaller, several times over, so
-        // its tiles are not taken for squares of the game.
-        final n = art!.floorRepeat(c.areas[x.area].name, c.setting);
-        final part = cell / n;
-        for (var i = 0; i < n * n; i++) {
-          _image(
-            canvas,
-            floor,
-            Rect.fromLTWH(
-              rect.left + (i % n) * part,
-              rect.top + (i ~/ n) * part,
-              part,
-              part,
-            ),
-          );
-        }
-      }
-    }
     final board = g
         .rectOf(0, 0)
         .expandToInclude(g.rectOf(g.grid.rows - 1, g.grid.cols - 1));
+    // The cars of a train sway together, the outdoors beside them still
+    // (owner, 2026-12-11): their floors, lines, walls, shadows, objects
+    // and people move with them.
+    final sway = _ground.swayAt(t);
+
+    // The floors: each area's painted by code as one texture across its
+    // squares (owner, 2026-12-11), the organic ones a drawing a square;
+    // calm waves drift on the water, at rest on a still board ("no need
+    // to blink the water").
+    _ground
+      ..paintFloors(canvas, board, sway)
+      ..paintWater(canvas, board, t);
     // The weather on the floors in the open, the ice's glint, and the
     // reflections on ice and water (docs/ArtStyle.md 11), under the lines.
     paintWeatherFloors(canvas, _weather, t, _open, _rectAt, cell);
@@ -1175,29 +1170,43 @@ class _GridPainter extends CustomPainter {
     // The thin dark grey lines between the squares, over every tile.
     for (final x in c.cells) {
       if (x.grid != gridIndex) continue;
-      canvas.drawRect(g.rectOf(x.row, x.col), thin);
+      canvas.drawRect(
+        g.rectOf(x.row, x.col).shift(sway[x.area] ?? Offset.zero),
+        thin,
+      );
     }
-    // The thick walls, over the grid lines and under the objects.
+    // The thick walls, over the grid lines and under the objects. A wall
+    // between a swaying car and the still outdoors goes with the car.
     for (final x in c.cells) {
       if (x.grid != gridIndex) continue;
       final rect = g.rectOf(x.row, x.col);
+      final by = sway[x.area];
       for (final side in Side.values) {
         if (!c.isWall(x.index, side)) continue;
+        if (by == null && sway.isNotEmpty) {
+          final n = c.neighbor(x.index, side);
+          if (n >= 0 && sway.containsKey(c.cells[n].area)) continue;
+        }
         final (a, b) = _edge(rect, side);
-        canvas.drawLine(a, b, wall);
+        final shift = by ?? Offset.zero;
+        canvas.drawLine(a + shift, b + shift, wall);
       }
     }
     // The shadows of every standing object, one layer over the floors and
     // walls and under every object (docs/ArtStyle.md 10), once drawn.
     final shadows = drawn ? _cast!.shadows : null;
     if (shadows != null) {
-      canvas.drawImageRect(
-        shadows,
-        Offset.zero & _cast!.size,
-        board,
-        Paint()
-          ..filterQuality = artFilter
-          ..color = const Color.fromRGBO(0, 0, 0, shadowAlpha),
+      _ground.swaying(
+        canvas,
+        sway,
+        (_) => canvas.drawImageRect(
+          shadows,
+          Offset.zero & _cast!.size,
+          board,
+          Paint()
+            ..filterQuality = artFilter
+            ..color = const Color.fromRGBO(0, 0, 0, shadowAlpha),
+        ),
       );
     }
     // The objects, row by row from the top: a lower one over a higher one
@@ -1238,11 +1247,13 @@ class _GridPainter extends CustomPainter {
           }
           continue;
         }
-        // A float bobs (docs/ArtStyle.md 11).
+        // A float bobs (docs/ArtStyle.md 11); a train car's things sway
+        // with it.
         final lift = _bob(group, t) * cell / gridArt;
+        final by = sway[first.area] ?? Offset.zero;
         canvas
           ..save()
-          ..translate(0, -lift);
+          ..translate(by.dx, by.dy - lift);
         _things.paintLayout(canvas, layout);
         canvas.restore();
         if (!moving && _smokes(group)) {
@@ -1316,7 +1327,8 @@ class _GridPainter extends CustomPainter {
       // In the middle of its square (owner, 2026-12-01, problem 30: the
       // discs stood low). A drawn piece is 90% of the square, on an object
       // too (owner, 2026-12-03, problem 47).
-      var centre = square.center;
+      // In a swaying train car, with it.
+      var centre = square.center + (sway[x.area] ?? Offset.zero);
       final share = drawn ? headShare : discShare;
       var radius = cell * share / 2;
       // Under the glass only what its ring holds: nothing of the piece may
@@ -1443,7 +1455,7 @@ class _GridPainter extends CustomPainter {
     // Doors and windows on the walls, under the names (owner, 2026-12-10:
     // "The area label should appear on top of the windows"; from
     // 2026-12-02 until then they lay over the tabs).
-    _openings(canvas);
+    _openings(canvas, sway);
 
     // The names of the areas, over everything above: a piece, a find, the
     // glass, a lit outline, a door or a window never covers one (tutorial
