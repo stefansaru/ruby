@@ -183,6 +183,7 @@ LOOKS = {
     "suitcase": "a brown leather SUITCASE standing upright, with a handle on top and two buckled straps",
     "crate": "a wooden CRATE with crossed planks",
     "barrel": "a wooden BARREL with two metal hoops",
+    "deck hatch": "a square wooden DECK HATCH seen from straight above: a raised frame of dark planks, a lighter plank lid with iron corner plates and a ring handle, lying flat on the deck",
     "vase": "a large blue-and-white VASE on a small plinth",
     "statue": "a grey stone STATUE: a simple bust on a pedestal",
     "skeleton": "a small museum DINOSAUR SKELETON on a low stand, cream bones, friendly not scary",

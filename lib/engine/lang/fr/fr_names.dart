@@ -511,7 +511,7 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'barrel': FrNoun('tonneau', _m),
   'lifeboat': FrNoun('canot', _m),
   // The Ship's deck things (2026-12-04): agent draft (TODO 142).
-  'rope coil': FrNoun('corde', _f),
+  'deck hatch': FrNoun('écoutille', _f),
   'anchor winch': FrNoun('ancre', _f),
   'tent': FrNoun('tente', _f),
   'pool table': FrNoun('billard', _m),

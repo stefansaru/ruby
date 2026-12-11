@@ -183,6 +183,7 @@ mixin FrUi on WordingBase, FrCommon {
       // (ChatGPT review, 2026-12-07; « se mettre dedans » until then).
       ObjectUse.getIn => '$who peuvent être dedans.',
       ObjectUse.standOn => '$who peuvent se tenir dessus.',
+      ObjectUse.standBehind => '$who peuvent se tenir derrière.',
       ObjectUse.nobody => 'Personne ne peut être ici.',
       // A kind a cat is in says so here too: a cardboard box the case lets
       // cats climb is still « dans le carton » in the statements and the

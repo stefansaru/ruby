@@ -59,10 +59,25 @@ class Person {
 /// A kind of object ("chair", "tree"). A person can stand on a square
 /// holding an object only when [canOccupy] is true.
 class ObjectKind {
-  const ObjectKind(this.code, this.name, {required this.canOccupy});
+  const ObjectKind(
+    this.code,
+    this.name, {
+    required this.canOccupy,
+    this.behind = false,
+  }) : assert(canOccupy || !behind, 'one stands behind a kind one can be at');
   final String code;
   final String name;
   final bool canOccupy;
+
+  /// A counter where staff stand (GEN-099; owner, 2026-12-11: "Counters
+  /// should have space for people to be behind them", then by multiple
+  /// choice "Only some counters", worded "behind the counter"): whoever is
+  /// on one of its squares stands behind it, and a statement says "behind
+  /// the sales counter" where it says "on the stool" of a kind one sits on.
+  /// Every rule reads it as any kind one can be on ([canOccupy] is true):
+  /// only the wording and the drawing tell it apart. The case text writes
+  /// it `behind` in place of `sit` (docs/Levels.md).
+  final bool behind;
 }
 
 class AreaDef {

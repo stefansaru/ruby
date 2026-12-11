@@ -112,6 +112,7 @@ mixin EnUi on WordingBase, EnCommon {
       ObjectUse.tractorSeat => '$who can only be on the seat at the back.',
       ObjectUse.getIn => '$who can be in it.',
       ObjectUse.standOn => '$who can stand on it.',
+      ObjectUse.standBehind => '$who can stand behind it.',
       ObjectUse.nobody => 'Nobody can be here.',
       // A kind a cat is in says so (owner, 2026-12-08, the walkthrough of
       // the open decisions: "Cats can be in it." for the cardboard box, the

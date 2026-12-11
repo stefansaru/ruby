@@ -150,6 +150,24 @@ $_people2
 clue A is on c''',
     no: <String>['C3'],
   ),
+  // A counter where staff stand (GEN-099; owner, 2026-12-11: "behind the
+  // counter"): its own squares are behind it; the squares in front of it
+  // are not.
+  Term(
+    'behind',
+    scene:
+        '''
+area S Shop
+kind q behind sales counter
+grid Home 4 4
+S.. S.. S.. S..
+S.. Sqa Sqa S..
+S.. S.. S.. S..
+S.. S.. S.. S..
+$_people2
+clue A is on q''',
+    no: <String>['B3', 'C3'],
+  ),
   Term(
     'beside',
     scene:
@@ -652,8 +670,10 @@ List<String> termsOfClue(Clue clue, [CaseDef? c]) {
         test(inner);
       case InArea():
         add('in');
-      case OnKind():
-        add('on');
+      // "behind the sales counter" for a counter where staff stand
+      // (GEN-099); with no case, "on".
+      case OnKind(:final int kind):
+        add(c != null && c.kinds[kind].behind ? 'behind' : 'on');
       case BesideKind(:final int? exactly):
         add(exactly == null ? 'beside' : 'sides');
       case FrontOf():

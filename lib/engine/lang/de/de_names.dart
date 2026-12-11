@@ -503,8 +503,9 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'stove': DeNoun('Ofen', _m),
   'barrel': DeNoun('Fass', _n),
   'lifeboat': DeNoun('Rettungsboot', _n),
-  // The Ship's deck things, "rope" and "anchor" in English (problem 79).
-  'rope coil': DeNoun('Seil', _n),
+  // The Ship's deck things, "hatch" (the deck hatch, in place of the coil
+  // of rope since 2026-12-11) and "anchor" in English (problem 79).
+  'deck hatch': DeNoun('Luke', _f),
   'anchor winch': DeNoun('Anker', _m),
   'tent': DeNoun('Zelt', _n),
   'pool table': DeNoun('Billardtisch', _m),

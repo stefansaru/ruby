@@ -48,6 +48,15 @@ deGlossary = <String, (String, String)>{
         'Bett oder einem Teppich. Andere, wie ein Tisch, füllen ihr Feld, und niemand kann '
         'dort sein.',
   ),
+  // A counter where staff stand (GEN-099; owner, 2026-12-11: agent draft, TODO 142).
+  'behind': (
+    'Hinter',
+    'Manche Theken, etwa in einem Laden, an einer Bar oder in einer '
+        'Bank, haben dahinter Platz für die, die dort bedienen. Wer auf '
+        'dem Feld einer solchen Theke steht, ist **hinter** ihr. Die '
+        'Felder davor zählen nicht, und wer hinter einer langen Theke '
+        'steht, ist nicht **neben** ihr.',
+  ),
   'beside': (
     'Neben',
     '**Neben** heißt: auf einem Feld direkt über, unter, links oder rechts '

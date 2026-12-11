@@ -119,7 +119,9 @@ the offsets on both axes (each within three) in `offset`. In the packs made that
 `beside x3`**: of the 600 Hard, Expert and Very hard cases, neither is true in any (every
 other person on one kind does not happen; three of one kind round a square is ruled out by
 GEN-056 nearly everywhere). They stay in the pool, harmless, for a scene that makes them
-true.
+true. `beside x3` is drawn since the packs of the evening of 2026-12-11 (the draws moved
+with GEN-097's door statements and GEN-099): one Very hard case says someone had a hedge
+on exactly three sides.
 
 ## Proposed weights (for the owner; nothing changed on 2026-12-10)
 

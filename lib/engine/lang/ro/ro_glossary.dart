@@ -68,6 +68,15 @@ roGlossary = <String, (String, String)>{
   ),
   // "aflată chiar deasupra, dedesubt, la stânga sau la dreapta" here and
   // in 'sides': Gemini review + agent, 2026-12-06.
+  // A counter where staff stand (GEN-099; owner, 2026-12-11: agent draft, TODO 142).
+  'behind': (
+    'După',
+    'Unele tejghele, ca aceea dintr-un magazin, de la un bar sau '
+        'dintr-o bancă, au loc în spate pentru cine servește. Cine stă în '
+        'căsuța unei astfel de tejghele este **după** ea. Căsuțele din '
+        'fața ei nu contează, iar cine e după o tejghea lungă nu e '
+        '**lângă** ea.',
+  ),
   'beside': (
     'Lângă',
     '**Lângă** înseamnă pe căsuța aflată chiar deasupra, dedesubt, la '

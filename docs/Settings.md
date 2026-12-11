@@ -1038,16 +1038,22 @@ second and third drawing in turn, and touching ones differ.
 
 ### Ship — grids: Upper Deck, Lower Deck
 
+The deck hatch took the rope coil's place on the Deck, the Bow and the Beach's Pier on
+2026-12-11, and in the Ocean Liner (its copy): the owner, "The rope still looks like shit.
+Maybe we can draw something else instead?", then by multiple choice the deck hatch. One can
+be on it ("Bea is on the hatch."), as on the rope; its drawings `objects/deck_hatch.png` and
+`_2` hold the rope's until the new ones are drawn.
+
 Title words: Anchor, Porthole, Compass, Logbook, Lifebuoy, Rope, Gangway, Chart, Hammock, Spyglass, Sail, Cargo.
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Deck | no | - | stool, crate, barrel, long bench, corner bench, rope coil, anchor winch, lifeboat |
+| Deck | no | - | stool, crate, barrel, long bench, corner bench, deck hatch, anchor winch, lifeboat |
 | Bridge | yes | - | stool, table, long bench, corner desk, corner bench |
 | Cabin | yes | bed | stool, bed, table, rug, wardrobe, long rug, corner desk |
 | Galley | yes | corner counter, kitchen worktop | stool, barrel, table, long table, corner counter, corner bench, kitchen worktop |
 | Hold | yes | crate, barrel | crate, barrel, ladder, cargo pallet, cargo net |
-| Bow | no | - | stool, barrel, long bench, corner bench, rope coil, anchor winch |
+| Bow | no | - | stool, barrel, long bench, corner bench, deck hatch, anchor winch |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -1055,7 +1061,7 @@ Title words: Anchor, Porthole, Compass, Logbook, Lifebuoy, Rope, Gangway, Chart,
 | bed | b | yes | 2 in a line |
 | crate | k | no | 1 |
 | barrel | l | no | 1 |
-| rope coil | p | yes | 1 |
+| deck hatch | p | yes | 1 |
 | anchor winch | a | no | 1 |
 | table | t | no | 1 |
 | rug | r | yes | 1 |

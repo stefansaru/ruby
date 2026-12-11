@@ -89,8 +89,8 @@ mixin PlStatements on WordingBase, PlNames {
         return '$be ${joined(<String>[for (final int a in areas) '${term('in', areaOf(c, a).prep)} ${boldArea(c, a)}'], neg ? 'ani' : 'albo')}';
       case OnKind(:final int kind):
         final o = objectOf(c, kind);
-        return '$be ${term('on', onPrep(c, kind, mode))} '
-            '**${objectMark(c.kinds[kind], o.loc ?? o.nom)}**';
+        return '$be ${term(onTerm(c, kind), onPrep(c, kind, mode))} '
+            '**${objectMark(c.kinds[kind], onForm(c, kind) ?? o.nom)}**';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
           return '$be ${term('beside', 'obok')} '
@@ -131,7 +131,8 @@ mixin PlStatements on WordingBase, PlNames {
             : 'swojej **${term('line', 'kolumnie')}**';
         final o = objectOf(c, k);
         final notOn = !neg && c.canBeOnKind(k)
-            ? ', ale **nie** ${byl(g)} ${onPrep(c, k, mode)} ${onIt(o.g)}'
+            ? ', ale **nie** ${byl(g)} ${onPrep(c, k, mode)} '
+                  '${c.kinds[k].behind ? behindIt(o.g) : onIt(o.g)}'
             : '';
         // Denied, the object plain (its link kept): "Nie miała krzesła w
         // swojej **kolumnie**.", as the English "She had **no** chair in
@@ -156,6 +157,13 @@ mixin PlStatements on WordingBase, PlNames {
   String onIt(G g) => switch (g) {
     G.f => 'niej',
     G.pv || G.pn => 'nich',
+    _ => 'nim',
+  };
+
+  /// "nią", "nimi", "nim" after "za" (GEN-099).
+  String behindIt(G g) => switch (g) {
+    G.f => 'nią',
+    G.pv || G.pn => 'nimi',
     _ => 'nim',
   };
 

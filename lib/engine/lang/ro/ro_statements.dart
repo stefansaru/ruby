@@ -111,6 +111,14 @@ mixin RoCommon on WordingBase, RoNames {
           !roOnVehicles.contains(c.kinds[kind].name));
   bool cats(CaseDef c, Mode mode) => mode == Mode.cat && c.lost == null;
 
+  /// "pe", "în", or "după" a counter where staff stand ("după tejghea",
+  /// GEN-099; agent draft, TODO 142), with the accusative as "pe".
+  String roOnPrep(CaseDef c, int kind, Mode mode) => c.kinds[kind].behind
+      ? 'după'
+      : roIn(c, kind, mode)
+      ? 'în'
+      : 'pe';
+
   RoNoun objectNoun(CaseDef c, int kind) {
     final key = c.kinds[kind].name;
     return roObjects[key] ?? RoNoun('n', key, key);
@@ -279,7 +287,8 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
           final into = n.un == 'o' ? 'într-o' : 'într-un';
           return '$be ${term('on', into)} $noun';
         }
-        return '$be ${term('on', 'pe')} ${anObject(c, kind, none: neg)}';
+        return '$be ${term(onTerm(c, kind), roOnPrep(c, kind, mode))} '
+            '${anObject(c, kind, none: neg)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
           return '$be ${term('beside', 'lângă')} ${anObject(c, kind, none: neg)}';
@@ -335,7 +344,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         final n = objectNoun(c, k);
         final notOn = !neg && !now && c.canBeOnKind(k)
             ? ', dar **nu** ${plural ? 'erau' : 'era'} '
-                  '${roIn(c, k, mode) ? 'în' : 'pe'} '
+                  '${roOnPrep(c, k, mode)} '
                   '${n.it}'
             : '';
         return '$had ${anObject(c, k, none: neg, prep: false, have: true)} pe $line$notOn';

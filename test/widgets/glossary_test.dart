@@ -169,7 +169,7 @@ void main() {
   testWidgets('a tap on a linked word of a statement opens its term, and a '
       'tap beside it still selects the card', (WidgetTester tester) async {
     // The first very easy case with someone beside something whose name
-    // the player reads as the data has it (not "rope" for the rope coil;
+    // the player reads as the data has it (not "hatch" for the deck hatch;
     // since 2026-12-05 a Pier has one).
     final pack = casePacks['tutorial']!;
     final index = pack.indexWhere((String text) {

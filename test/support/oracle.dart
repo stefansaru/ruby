@@ -54,7 +54,8 @@ class Oracle {
           if (t[1] == 'liar') liar = true;
           if (t[1] == 'notouch') noTouch = true;
         case 'kind':
-          sit[t[1]] = t[2] == 'sit';
+          // A counter one stands behind (GEN-099) is one to be on.
+          sit[t[1]] = t[2] != 'block';
         // "closed W": the bare floor of area W holds no piece (GEN-070).
         case 'closed':
           closed.addAll(t.sublist(1));

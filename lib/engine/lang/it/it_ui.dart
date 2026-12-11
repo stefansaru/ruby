@@ -118,6 +118,7 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
       ObjectUse.tractorSeat => '$who possono stare solo sul sedile posteriore.',
       ObjectUse.getIn => '$who possono starci dentro.',
       ObjectUse.standOn => '$who possono starci sopra.',
+      ObjectUse.standBehind => '$who possono starci dietro.',
       ObjectUse.nobody => 'Nessuno può stare qui.',
       // A kind a cat is in says so (the English "Cats can be in it.",
       // owner, 2026-12-08; [itInKinds]).

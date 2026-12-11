@@ -397,7 +397,7 @@ silent V Vera f''');
     // The glossary's terms are all said by some statement of the list.
     final said = <String>{
       for (final s in catalogue())
-        if (s.clue != null) ...termsOfClue(s.clue!),
+        if (s.clue != null) ...termsOfClue(s.clue!, s.c),
     };
     for (final term in glossary) {
       if (term.linked) expect(said, contains(term.id));

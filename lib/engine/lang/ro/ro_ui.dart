@@ -160,6 +160,13 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
         '$who pot fi $inIt $it, în față, la mijloc sau în spate.',
       ObjectUse.tractorSeat => '$who pot sta doar pe scaunul din spate.',
       ObjectUse.getIn => '$who pot fi în $it.',
+      // "în spatele lui", "în spatele ei" (GEN-099; agent draft, TODO 142).
+      ObjectUse.standBehind =>
+        '$who pot sta în spatele ${switch (it) {
+          'ea' => 'ei',
+          'el' => 'lui',
+          _ => 'lor',
+        }}.',
       ObjectUse.standOn => '$who pot sta pe $it.',
       ObjectUse.nobody => 'Nimeni nu poate fi aici.',
       // A kind a cat is in: "Pisicile pot fi în el." (the English "Cats can

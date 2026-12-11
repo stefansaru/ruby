@@ -4989,7 +4989,7 @@
    ],
    "sure": null
   },
-  "objects/rope_coil.png": {
+  "objects/deck_hatch.png": {
    "before": [
     56,
     56
@@ -5015,7 +5015,7 @@
    ],
    "sure": null
   },
-  "objects/rope_coil_2.png": {
+  "objects/deck_hatch_2.png": {
    "before": [
     57,
     57

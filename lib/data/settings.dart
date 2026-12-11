@@ -351,6 +351,26 @@ const Set<String> counterKinds = <String>{
   'toy counter', 'reception desk', 'kitchen worktop', //
 };
 
+/// The counters where staff stand, which a person can be at, behind them
+/// (GEN-099; owner, 2026-12-11: "Counters should have space for people to
+/// be behind them or in front too if it's a bank counter", then by multiple
+/// choice "Only some counters": "the counters where staff stand (shop,
+/// sales, bar, bank teller, reception, café counters)", worded "behind the
+/// counter"). In a Detective or Christmas case each is a `behind` kind
+/// (`ObjectKind.behind`): someone may stand on its square, and is behind
+/// it. The service counter is the post office's and the shops' counter,
+/// staff behind it too; the café's two are the coffee bar and the corner
+/// café counter; the praline and toy counters are the sweet shop's and the
+/// toy shop's. Not the serving counter of a canteen or the kitchen worktop
+/// (the owner: "worktops and serving counters stay blocked"), nor the
+/// kitchen's corner counter or the pastry case. A Cats case keeps them as
+/// furniture tops a cat climbs ([climbKinds], GEN-073): a cat is on them.
+const Set<String> behindKinds = <String>{
+  'shop counter', 'sales counter', 'service counter', 'bar counter', //
+  'bank teller counter', 'reception desk', 'coffee bar', //
+  'corner cafe counter', 'praline counter', 'toy counter', //
+};
+
 /// Whether a counter on [squares] (row, column) stands against its room's
 /// bottom wall with the room above it (GEN-098): it lies in one row, the
 /// square below each of its squares is outside its area ([outside]: off
@@ -978,7 +998,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('g', 'rock pool', sit: false, shape: Shape.two),
       KindSpec('z', 'beach grass', sit: false, shape: Shape.two),
       // The Ship's drawings, on the Pier since 2026-12-05 (room audit).
-      KindSpec('0', 'rope coil', sit: true),
+      KindSpec('0', 'deck hatch', sit: true),
       KindSpec('1', 'barrel', sit: false),
       // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
       // owner, "Approve all"; the sheets "Cut all"):
@@ -1459,11 +1479,13 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('b', 'bed', sit: true, shape: Shape.two),
       KindSpec('k', 'crate', sit: false),
       KindSpec('l', 'barrel', sit: false),
-      // A coil of rope lying flat (one can be on it) and an anchor winch
-      // (it blocks); players read them as "rope" and "anchor" (owner,
-      // 2026-12-04); the ids keep the drawings' names, `objects/rope_coil`
-      // and `objects/anchor_winch`.
-      KindSpec('p', 'rope coil', sit: true),
+      // A deck hatch (one can be on it) and an anchor winch (it blocks);
+      // players read the winch as "anchor" (owner, 2026-12-04; the id keeps
+      // the drawing's name, `objects/anchor_winch`). The deck hatch took
+      // the place of the coil of rope ("rope") on 2026-12-11, on both ships
+      // (owner: "The rope still looks like shit. Maybe we can draw something
+      // else instead?", then by multiple choice the deck hatch).
+      KindSpec('p', 'deck hatch', sit: true),
       KindSpec('a', 'anchor winch', sit: false),
       KindSpec('t', 'small table', sit: false),
       KindSpec('r', 'round rug', sit: true),

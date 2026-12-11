@@ -50,6 +50,15 @@ enGlossary = <String, (String, String)>{
         'a stool, a bed, a rug. Others, like a table, fill their square and '
         'nobody can be there.',
   ),
+  // A counter where staff stand (GEN-099; owner, 2026-12-11).
+  'behind': (
+    'Behind',
+    "Some counters, like a shop's, a bar's or a bank's, have room "
+        'behind them for whoever serves there. Someone on the square of '
+        'such a counter is **behind** it. The squares in front of it do '
+        'not count, and someone behind a long counter is not **beside** '
+        'it.',
+  ),
   'beside': (
     'Beside',
     '**Beside** means the square directly above, below, left or right of '

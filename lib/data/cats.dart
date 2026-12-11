@@ -578,8 +578,9 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'cat bed': true, 'corner bench': true, 'corner sofa': true,
   'hay bale': true, 'long bench': true, 'long rug': true,
   'long sofa': true, 'mat': true, 'picnic blanket': true, 'round rug': true,
-  // The Ship's coil of rope (2026-12-04): a cat curls up on it.
-  'rope coil': true,
+  // The Ship's deck hatch (the coil of rope from 2026-12-04 until the owner
+  // swapped it on 2026-12-11): a cat lies on it.
+  'deck hatch': true,
   'seesaw': true,
   'slide': true,
   'two-seat sofa': true,

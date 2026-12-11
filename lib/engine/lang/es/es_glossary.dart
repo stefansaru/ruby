@@ -30,6 +30,15 @@ esGlossary = <String, (String, String)>{
         'se puede estar: un taburete, una cama, una alfombra. Otros, como una '
         'mesa, ocupan su casilla y ahí no puede estar nadie.',
   ),
+  // A counter where staff stand (GEN-099; owner, 2026-12-11: agent draft, TODO 142).
+  'behind': (
+    'Detrás',
+    'Algunos mostradores, como el de una tienda, un bar o un banco, '
+        'tienen sitio detrás para quien atiende. Quien está en la casilla '
+        'de uno de ellos está **detrás** de él. Las casillas de delante '
+        'no cuentan, y quien está detrás de un mostrador largo no está '
+        '**junto** a él.',
+  ),
   'beside': (
     'Junto a',
     // ChatGPT + Gemini (second opinion), 2026-12-06: "una casilla", not

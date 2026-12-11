@@ -217,12 +217,15 @@ mixin FrStatements on WordingBase, FrCommon {
           };
           return '$holds ${denied ? deObject(c, kind) : aObject(c, kind)}';
         }
-        final on =
-            (frInKinds.contains(c.kinds[kind].name) ||
-                insideVehicle(c, kind, mode))
+        // "derrière le **comptoir**": a counter where staff stand
+        // (GEN-099; agent draft, TODO 142).
+        final on = c.kinds[kind].behind
+            ? 'derrière'
+            : (frInKinds.contains(c.kinds[kind].name) ||
+                  insideVehicle(c, kind, mode))
             ? 'dans'
             : 'sur';
-        return '$be ${term('on', on)} ${aObject(c, kind)}';
+        return '$be ${term(onTerm(c, kind), on)} ${aObject(c, kind)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
           return '$be ${term('beside', 'à côté')} ${besideObject(c, kind)}';
@@ -263,8 +266,9 @@ mixin FrStatements on WordingBase, FrCommon {
         // 54): "Il avait un tapis dans sa colonne, mais n'était pas
         // dessus." Not of a square, and not of an object that blocks.
         final line = term('line', row ? 'ligne' : 'colonne');
-        final on =
-            (frInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode))
+        final on = c.kinds[k].behind
+            ? 'derrière'
+            : (frInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode))
             ? 'dedans'
             : 'dessus';
         final notOn = !denied && !now && c.canBeOnKind(k)

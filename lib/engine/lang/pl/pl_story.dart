@@ -83,7 +83,7 @@ mixin PlStory on WordingBase, PlNames {
     final at = c.cells[pos[c.silent]];
     final find = findOf(c, mode);
     var on = '';
-    final loc = at.kind < 0 ? null : objectOf(c, at.kind).loc;
+    final loc = at.kind < 0 ? null : onForm(c, at.kind);
     // The object first, where the thing lay: "znalazła rubin na krześle
     // w kuchni" (owner, 2026-12-06 (review walkthrough); until then "w
     // kuchni, na krześle"; "zabrała rubin z krzesła" until 2026-12-07,
@@ -91,8 +91,8 @@ mixin PlStory on WordingBase, PlNames {
     if (loc != null) {
       // [onPrep] knows the vehicles and the toboggan's own "na" (owner,
       // 2026-12-06 (review walkthrough), GEN-078 exception for Polish).
-      final inside = onPrep(c, at.kind, mode) == 'w';
-      on = '${inside ? 'w' : 'na'} $loc ';
+      // "za ladą" (GEN-099).
+      on = '${onPrep(c, at.kind, mode)} $loc ';
     }
     return plTie(
       '**${personName(who)}** ${findDid(find, g)} ${findNoun(find).acc} '
@@ -320,7 +320,12 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
     // "Być **w** pojeździe ..." (exploratory play, 2026-12-07: "Być **na**
     // obiekcie" about the car of "obok **auta**").
     final inside = isVehicle(c, kind) && onPrep(c, kind, mode) == 'w';
-    final where = inside ? '**w** pojeździe' : '**na** obiekcie';
+    // "Być **za** obiektem": a counter where staff stand (GEN-099).
+    final where = c.kinds[kind].behind
+        ? '**za** obiektem'
+        : inside
+        ? '**w** pojeździe'
+        : '**na** obiekcie';
     return plTie(
       '**${capital(square(c, cell))}**: ${squareIs(c, OnKind(kind))}. Być '
       '$where to nie to samo co być **obok** niego.',

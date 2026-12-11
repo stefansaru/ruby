@@ -1028,6 +1028,15 @@ in docs/History.md). Every item named here says what is left.
     (drawings renamed; the area key "Rose Garden" kept); a **counter never against its
     room's bottom wall** (GEN-098, Easy 81). Left: the open door's drawing (art agent);
     until then open and closed doors look the same on the board.
+  - **Done 2026-12-11** (rules branch `worktree-agent-aea319d12df4c2804`,
+    docs/process/DoneLog.md; every pack made again): **more door clues** (GEN-097 as
+    amended: from Expert on, two "see" statements turning on a door, open or closed, go in
+    first and are the last judged for dropping; 387 of 1139 Expert and Very hard cases with
+    a door keep one, 34%, against 4% before);
+    **people behind the counters where staff stand** (GEN-099: `behind` in the case text,
+    "She was behind the sales counter." in ten languages, the glossary's "Behind", the
+    counter drawn low with the head over it when it lies across); the **deck hatch** in
+    place of the rope coil on both ships (drawings renamed, to be drawn by the art agent).
   - **Ruled on the rules branch's questions the same evening:** "More door clues" (the
     generator favours "see" statements whose truth turns on a door, open or closed: only
     82 did, mostly on an open one); lesson 11's new line approved ("A wall stops the
