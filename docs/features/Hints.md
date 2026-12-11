@@ -165,7 +165,7 @@ the player taps it.
    rests on the earlier one, 2026-12-02). Over the packs of 2026-12-09, walks that
    tell one statement twice went from 434 to 295 of 12,720.
    **A square that breaks none of the person's statements** (the card's bare "Wrong
-   square.") is told only "This square doesn't fit: other statements rule it out."
+   square.") is told only "This square does not fit: other statements rule it out."
    since 2026-12-11, night (TODO 130; see "A wrong placement").
    Earlier (2026-12-01): a row or column that only one person can still be in
    was told after the one step that took each other person's last square in it. *Why:* "The Wrong Parasol" (problem 29) said "Row 1 must hold
@@ -229,7 +229,7 @@ the first reason that applies, in this order:
 - **(b) Somebody placed right takes the row or the column, or touches** in a
   no-touch case: "**Ben** is already in this row, so **Cora** cannot be."
 - **(c) The square fits what they said and is still not theirs.** The hint says
-  only "This square doesn't fit: other statements rule it out." (owner,
+  only "This square does not fit: other statements rule it out." (owner,
   2026-12-11, night, batch 1, TODO 130: "a hint about a wrong placement says only
   that other statements rule the square out, never another person's square"; the
   same line for the find, which makes no statements). *Why:* from 2026-12-01 to

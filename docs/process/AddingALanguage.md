@@ -90,7 +90,7 @@ Read this if you saw an earlier version of this guide or of `words.dart`.
   | `hintOnlyLeft(c, person, mode)` | "Only this square is left for **Cora**." |
   | `hintWrongStatement(c, person, clue, mode)` | "**Cora** said: She was beside a **boat**. This square does not fit that statement." (the first sentence is what `step` says of that statement) |
   | `hintWrongClash(c, person, other, clash, mode)` | `Clash.row`: "**Ben** is already in this row, so **Cora** cannot be."; `Clash.column`: "... in this column ..."; `Clash.touch`: "**Ben** is on a square next to this one, and no two were next to each other." |
-  | `hintRuledOut(c, person, mode)` | "This square doesn't fit: other statements rule it out." |
+  | `hintRuledOut(c, person, mode)` | "This square does not fit: other statements rule it out." |
   | `hintTakeOff(c, person, mode)` | "Take **Cora** off this square and place her elsewhere." ("him"; "it" for a thing in the silent place) |
 
   `step` is unchanged in what it is, but two of its sentences read differently:
@@ -462,7 +462,7 @@ The analyser lists every member still missing as soon as your class no longer ex
 - `hintWrongStatement(...)`: Why [person] is on a wrong square: statement [clue] of theirs (an index into the case's clues) is not true there.
 - `hintWrongClash(...)`: Why [person] is on a wrong square: [other], who is placed right, is in the same row or column, or touches them in a no-touch case.
 - `wrongSquare(...)`: The line on the card of a piece on a wrong square: "Wrong square: " and the first reason a hint would give, the square as the subject ("Wrong square: this square is not in row 3."; APP-GAM-015, 2026-12-03).
-- `hintRuledOut(...)`: A wrong placement that breaks none of the person's statements and clashes with nobody: "This square doesn't fit: other statements rule it out." (2026-12-11, TODO 130).
+- `hintRuledOut(...)`: A wrong placement that breaks none of the person's statements and clashes with nobody: "This square does not fit: other statements rule it out." (2026-12-11, TODO 130).
 - `hintTakeOff(...)`: What ends every hint about a wrong placement: "Take **Cora** off this square and place her elsewhere.".
 - `hintStepOf(...)`: "Step 2 of 5" in the bar of a hint.
 - `hintLastButton`: The button in the bar of a long hint that goes straight to its last step: "Last step".

@@ -56,7 +56,7 @@ that walk could say where somebody not yet placed stands ("**Ben** is on **colum
 row 3**, so ..."; TODO 130). The owner, the night of 2026-12-11 by multiple choice
 (batch 1): "a hint about a wrong placement says only that other statements rule the
 square out, never another person's square". Since then the hint says "This square
-doesn't fit: other statements rule it out." and the take-off line, with no marks
+does not fit: other statements rule it out." and the take-off line, with no marks
 (`Wording.hintRuledOut`; `hintBreaksNone` and `hintNotAmong` left every language).
 
 ### 2026-12-11: the printed books' cases frozen in the app (2026-12-09 to 2026-12-11)

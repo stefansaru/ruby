@@ -1325,6 +1325,10 @@ in docs/History.md). Every item named here says what is left.
   display it's ok to have two objects, but defined better with contour, the coffe cups should
   be clearly defined with contour especially the holder where you put the finger in. Look again
   at tiny farm, how minimalistic it is and aim for something like that".
+- **Rules round 3 merged (2026-12-12, 50928ba with the hint fixes 3eb857e), ruled:** the
+  refurnished lessons OK as done (lesson 2 on the farm, the new rooms, the Christmas cast by
+  gender); the wrong-placement hint reads "This square does not fit: other statements rule it
+  out." (not "doesn't"); the Romanian genitives for "behind" correct.
 - **Two computers (owner, 2026-12-11, night, in words):** "I think we could use a protocol to
   combine both computers. You coud provide workpackages in TODO2.md, basically taking from
   todo and putting in todo2, then the remote agent puts from todo2 into done2. They could be
@@ -1390,6 +1394,9 @@ in docs/History.md). Every item named here says what is left.
     console, clothes rack standing, safe, second washstand, sunbed, park bench, the Vintage
     corner views, the roll cage, the other modes' 80-pixel drawings and old heads); rule
     (c) for counters and desks, the owner's.
+- **The board fixes of the emulator audit (2026-12-12, 299b470), ruled:** standing (narrow)
+  counters get their own small tops at full pixel size ("Small items for them"; drawn by the
+  art agent, picked by the view); the snail's body recoloured (art).
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

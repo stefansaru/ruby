@@ -114,14 +114,18 @@ void main() {
 
   test('an object that lies across two areas is refused', () {
     // Lesson 1 with a hedge (two squares at home) over the wall between
-    // the Kitchen (B1) and the Garden (C1).
+    // the Hall (B3) and the Garden (C3). Redone 2026-12-12: the
+    // lessons were refurnished (TODO batch 2), and the old board text this
+    // replaced was gone, so the hedge was never laid and nothing was refused.
+    const before = 'H.. H.. G.. G..';
+    expect(lessons.first.text, contains(before));
     final text = lessons.first.text
         .replaceFirst(
-          'kind e block flower bush',
-          'kind e block flower bush\nkind h block hedge',
+          'kind 3 block flower bush',
+          'kind 3 block flower bush\nkind h block hedge',
         )
-        .replaceFirst('K.. K.. G.. G..\nK.. Kc.', 'K.. Kh1 Gh1 G..\nK.. Kc.');
+        .replaceFirst(before, 'H.. Hh1 Gh1 G..');
     final c = parseCase(text);
-    expect(misshapenObject(c), 'the hedge at B1 lies across two areas');
+    expect(misshapenObject(c), 'the hedge at B3 lies across two areas');
   });
 }
