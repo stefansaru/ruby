@@ -870,6 +870,54 @@ in docs/History.md). Every item named here says what is left.
   only; where a room needs a vertical long object it takes another kind). **Done
   2026-12-11** (docs/process/DoneLog.md): the stool in place of the chair, and the
   bookcase lying only across. Left for the redraw: the bee's dark middle stripe.
+- **The phone review of the Detective redraw and the new board (owner, 2026-12-11, in
+  words; preview build on 39148a8 with the redrawn art):**
+  - Water: "Detective case 26 Easy, seems to blink the water. There is no need to blink
+    the water, we should show some kind of calm waves motion."
+  - "The boat looks weird and can be improved." "The paddles in the boat look barely
+    visible, perhaps we should regenerate the boats without the paddles."
+  - "Adam looks like a stereotypical girl, which makes no sense."
+  - "The animals look ok. The berry bush has no visible berries. I can't tell what the
+    plants bushes are."
+  - Floors: "Perhaps we could use a single image for flooring, that spans across the
+    relevant tiles. If we put one tile per square it would look kind of weird I guess. We
+    should have like this sandy backgorund (as in playground for instance) but a bigger
+    picture that can be put behind the objects on the flooring tiles."
+  - "I like the weather effects."
+  - Titles: "In the Detective case 'The lost pocket watch in the cafe' please remove these
+    titles, and just use the Case number and the difficulty level and the App Code."
+  - Book code: "When clicking book code from the menu, during a game, we should show the
+    same window as when you click the book icon. In that window we should show the App
+    code too. We should have a button 'Play a grid from a book' which would ask you if you
+    want to quit the current game. If so, then navigate to the page where you input the
+    book code."
+  - "the chairs on the deck look weird. they should have a horizontal line between the
+    back area and the seat area." (the deckchairs)
+  - "The counter has too many details. The counter should be generic as we discussed
+    earlier in order to be able to place any objects on it. In this case a cashier device,
+    or a PoS device for payment."
+  - "The farm looks pretty good, except for the blinking water effect. Notice how the
+    windows and doors have not been pixleated. We should probably address those too."
+  - "Detective Case 70 Easy has linear rooms which look a bit off, perhaps we should have
+    a vertical room too, for variety."
+  - "Ocean liner looks ok. The vintage train seems ok, perhaps the train area that is
+    linear could bob, similar to how a boat bobs, perhaps gentler."
+  - "In Case 86 Easy we should have an animation for the waterfall."
+  - "In case 108 Easy the cave should have no door and no window. The rest looks good."
+  - "The stream should not be adjacent to lake, in general water masses should not be
+    adjacent to each other."
+  - "Camp looks good, the museum table on Case 132, has illegible plates, perhaps we can
+    leave the table empty and generate the plates to be placed on top of the generic
+    table."
+  - "Please help me clarify implement and test these things so far, before moving on to
+    the next topics".
+  - **Settled by multiple choice the same day:** the titles go **everywhere** (app list,
+    case screen, solved card, books): "Case 26 · Easy", plus the App code where the case
+    is in a book; the title words retired. The floors are **painted by code per area**:
+    one continuous, non-repeating texture across the area's squares, seeded by the case,
+    in the palette. The train: **the whole train cars sway at once**, gently, slower than
+    a boat. **Every natural space** (caves, grottos, tents) has no door and no window,
+    lit by a candle or a lantern.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,
