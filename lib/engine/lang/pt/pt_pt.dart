@@ -166,12 +166,11 @@ class WordingPtPt extends WordingPtBr {
   String get testeCadaUma =>
       'experimenta uma de cada vez, como se só ela fosse falsa';
 
-  /// R11 a (owner, 2026-12-09); agent draft, ChatGPT's wording.
+  /// TODO 130 (owner, 2026-12-11, night); agent draft, the clitic after
+  /// the verb as in Portugal.
   @override
-  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
-      'Este quadrado não contraria nenhuma afirmação '
-      '${quem(c, person, mode, prep: 'de')}. Ainda assim, está errado. Eis '
-      'porquê:';
+  String hintRuledOut(CaseDef c, int person, Mode mode) =>
+      'Este quadrado não serve: outras afirmações excluem-no.';
 
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) =>

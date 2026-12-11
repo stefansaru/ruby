@@ -438,35 +438,26 @@ void main() {
           expect(walk.steps, hasLength(2), reason: why);
         } else {
           expect(reason, WrongReason.walk, reason: why);
-          // The card said only "Wrong square.": the walk opens by saying
-          // that none of their statements is broken (owner, 2026-12-09,
-          // R11 a); the find says nothing, so its walk does not.
-          if (p != c.silent && walk.steps.length > 1) {
+          // The card said only "Wrong square.": the hint says only that
+          // other statements rule the square out, and then to take them
+          // off (owner, 2026-12-11, night, batch 1, TODO 130): no step of
+          // the solver, which could name the square of somebody not yet
+          // placed, and nothing taken away.
+          // A rule of the case that bars the room names nobody's square:
+          // it is said in place of the line (GEN-071).
+          expect(walk.steps, hasLength(2), reason: why);
+          if (c.barredFrom(p, at)) {
+            expect(barredOfIndex(first.clue!), greaterThanOrEqualTo(0));
+          } else {
             expect(
               first.marked,
-              words.hintBreaksNone(c, p, Mode.detective),
+              words.hintRuledOut(c, p, Mode.detective),
               reason: why,
             );
-            expect(first.removed, isEmpty, reason: why);
+            expect(first.cause, WalkCause.words, reason: why);
           }
-          // Some step takes the very square away, and the step after
-          // says so.
-          final at_ = walk.steps.indexWhere(
-            (WalkStep s) => s.removed.contains(at),
-          );
-          expect(at_, greaterThanOrEqualTo(0), reason: why);
-          expect(
-            walk.steps[at_ + 1].text,
-            words.hintNotAmong(c, p, Mode.detective),
-            reason: why,
-          );
-          expect(walk.steps, hasLength(at_ + 3), reason: why);
-          // Its steps chain like those of any walk.
-          var marks = walk.start;
-          for (final step in walk.steps.take(at_ + 1)) {
-            expect(step.before, marks, reason: why);
-            marks = step.left;
-          }
+          expect(first.removed, isEmpty, reason: why);
+          expect(walk.start, isEmpty, reason: why);
         }
       }
     }
@@ -513,18 +504,17 @@ void main() {
     expect(walk.steps.first.lines, <(int, bool, int)>[(0, true, 1)]);
 
     // (c) The ruby (Dan in the case text), which says nothing, on a free
-    // square that is not its own: the steps of the walk rule it out.
+    // square that is not its own: other statements rule it out, and that
+    // is all the hint says (owner, 2026-12-11, night, batch 1, TODO 130).
     s = CaseSession(c)..place(3, at(c, 1, 2));
     walk = hintWalk(c, s.pos, s.hint()!);
     expect(walk.reason, WrongReason.walk);
-    expect(walk.steps.length, greaterThanOrEqualTo(3));
     expect(
-      walk.steps[walk.steps.length - 2].text,
-      'So this square is not one of those left for the **ruby**.',
-    );
-    expect(
-      walk.steps.last.text,
-      'Take the **ruby** off this square and place it elsewhere.',
+      <String>[for (final step in walk.steps) step.text],
+      <String>[
+        "This square doesn't fit: other statements rule it out.",
+        'Take the **ruby** off this square and place it elsewhere.',
+      ],
     );
   });
 

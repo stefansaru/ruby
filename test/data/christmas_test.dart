@@ -689,7 +689,7 @@ void main() {
           card,
           solved,
           ...hint.map(plain),
-          plain(words.hintNotAmong(c, c.silent, Mode.christmas)),
+          plain(words.hintRuledOut(c, c.silent, Mode.christmas)),
           plain(words.hintOnlyLeft(c, c.silent, Mode.christmas)),
           plain(
             describeStep(

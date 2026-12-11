@@ -454,7 +454,7 @@ victim V Vera f
               ..add(words.hintTaken(c, p, mode))
               ..add(words.hintOneLeft(c, p, mode))
               ..add(words.hintOnlyLeft(c, p, mode))
-              ..add(words.hintNotAmong(c, p, mode))
+              ..add(words.hintRuledOut(c, p, mode))
               ..add(words.hintTakeOff(c, p, mode));
             for (final clash in Clash.values) {
               said.add(words.hintWrongClash(c, p, (p + 1) % 4, clash, mode));

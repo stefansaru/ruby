@@ -165,8 +165,8 @@ the player taps it.
    rests on the earlier one, 2026-12-02). Over the packs of 2026-12-09, walks that
    tell one statement twice went from 434 to 295 of 12,720.
    **A square that breaks none of the person's statements** (the card's bare "Wrong
-   square.") gets a walk that opens "This square breaks none of **Cora**'s
-   statements; here is why it is still wrong:" (owner, 2026-12-09, R11 a).
+   square.") is told only "This square doesn't fit: other statements rule it out."
+   since 2026-12-11, night (TODO 130; see "A wrong placement").
    Earlier (2026-12-01): a row or column that only one person can still be in
    was told after the one step that took each other person's last square in it. *Why:* "The Wrong Parasol" (problem 29) said "Row 1 must hold
    someone, and only **Bea** can still be there" while row 1 looked open to the
@@ -228,12 +228,21 @@ the first reason that applies, in this order:
   case: there a statement that fails may be the lie.
 - **(b) Somebody placed right takes the row or the column, or touches** in a
   no-touch case: "**Ben** is already in this row, so **Cora** cannot be."
-- **(c) The square fits what they said and is still not theirs.** The hint takes
-  the piece off in thought and tells, from the people who are placed right, only
-  the steps that this very square rests on, until a step takes it away; then "So
-  this square is not one of those left for **Cora**." (Since 2026-12-02 without
-  the person's own statements and the taken rows first: they never rule this
-  square out. Wrong-square walks over 12 steps fell from 137 to 62 in the sweep.)
+- **(c) The square fits what they said and is still not theirs.** The hint says
+  only "This square doesn't fit: other statements rule it out." (owner,
+  2026-12-11, night, batch 1, TODO 130: "a hint about a wrong placement says only
+  that other statements rule the square out, never another person's square"; the
+  same line for the find, which makes no statements). *Why:* from 2026-12-01 to
+  that night the hint walked the solver's steps that rule the square out, and one
+  of them could say where somebody not yet placed stands ("**Ben** is on
+  **column 2, row 3**, so ..."): a hint about one piece gave away another's
+  square. The walk opened, from 2026-12-09, "This square breaks none of
+  **Cora**'s statements; here is why it is still wrong:" and closed "So this square
+  is not one of those left for **Cora**." (docs/History.md). No marks: the card's
+  bare "Wrong square." and this line are the whole reason. One exception: a
+  rule of the case that keeps them out of that room or off its object (GEN-071,
+  "Reindeer stay only in the Yard.") is said in its place, with its rooms lit: it
+  names nobody's square.
 
 It always ends with its own last step: "Take **Cora** off this square and place
 her elsewhere." The hint lifts nobody.
@@ -285,8 +294,9 @@ her elsewhere." The hint lifts nobody.
    ("Reindeer stay out of houses, shops and halls.") named no room of the
    case, and a lit area the hint does not name misleads. The objects the
    line names ("never on the chair") are not ringed: not asked. The rule is a piece of the solver
-   like a statement about one person (cited by its own index, -3 and on), so a
-   wrong placement in a barred room is walked to that step. *Why:* the owner
+   like a statement about one person (cited by its own index, -3 and on). A wrong
+   placement in a barred room is told that rule alone (reason (c); until 2026-12-11,
+   night, walked to that step). *Why:* the owner
    asked for the rules to be shown; a hint that took squares away for a reason
    it did not say would read as a guess.
 
@@ -308,7 +318,7 @@ her elsewhere." The hint lifts nobody.
   `taken`, `solver`, `fallback`); `WrongReason` which of the three reasons a
   wrong placement was given (`statement`, `clash`, `walk`).
 - The sentences are members of `Wording` (`step`, `hintTaken`, `hintOneLeft`,
-  `hintOnlyLeft`, `hintWrongStatement`, `hintWrongClash`, `hintNotAmong`,
+  `hintOnlyLeft`, `hintWrongStatement`, `hintWrongClash`, `hintRuledOut`,
   `hintTakeOff`, `hintStepOf`, `hintLastButton`, `hintPreviousButton`); English in `lib/engine/lang/en/en_story.dart`.
 - `GridMarks` and `CaseGrid.marks` in `lib/widgets/case_grid.dart` draw the
   marks and what a step lights; `_hint`, `_nextHint`, `_previousHint`, `_marks` and `_hintBar` in
@@ -316,14 +326,19 @@ her elsewhere." The hint lifts nobody.
 - **When the solver's steps do not leave one square** the walk ends with a step
   that takes the rest away without a reason, "Only this square is left for
   **Cora**." (`WalkCause.fallback`). It exists so that a hand-written case that
-  needs guessing still gets help. **It can also happen in a shipped case with a
-  liar**: such a case is solved by logic from the empty board (GEN-014), but with
-  some people already placed the solver's test of each statement as the lie can
-  come to no end, and `CaseSession.hint` then names the next person from the stated
-  answer with no steps (that way out is older than the walk). One walk in 8540 is
-  of this kind today; a test counts them and allows one in a thousand (TODO 133).
-  In such a walk no statement of the person is told as a reason either: any of
-  them may be the false one.
+  needs guessing still gets help. **It happened in a shipped case with a liar**
+  until 2026-12-11, night: such a case is solved by logic from the empty board
+  (GEN-014), but with some people already placed the solver's test of each
+  statement as the lie could come to no end, and `CaseSession.hint` then named the
+  next person from the stated answer with no steps (`christmas-expert-077` of the
+  packs of 2026-12-01, at its fourth hint; one walk in 8540). Since that night the
+  split uses the people placed (owner, batch 1, TODO 133; GEN-026,
+  `liarCandidates`): a statement their squares break is the lie and the only one
+  tried, one they make true is not tried. That walk keeps its reasons
+  (`test/engine/liar_split_test.dart`), and no correct board of the liar cases of
+  the packs of 2026-12-11 stops (5544 tried). The session's way out stays, for a
+  hand-written case; the walk test still counts such walks and allows one in a
+  thousand.
 
 <!-- NUMBERS --> After the hint order round of 2026-12-02 (GEN-052): the campaign
 sweep's 47,248 walks have 0 steps resting on something not shown (before: 1296 and
@@ -378,9 +393,6 @@ See [Tutorial.md](Tutorial.md).
 - **A statement can come back** later in a walk (948 walks in the sweep), when a
   step in between rests on what it showed the first time: told once, the later
   step would use something not yet shown.
-- **Reason (c) of a wrong placement can say where somebody not yet placed
-  stands**, when the reasoning that rules the square out needs it ("**Ben** is
-  on **column 2, row 3**, so ..."). TODO 130.
 - **The name of the technique is not said**, and a counting step is told by its
   statement only: the marks show what goes. (A group and a dead end say who and
   why since 2026-12-02.)
@@ -495,8 +507,8 @@ X mode can draw it by hand today.
 **4. The rest of item 25's list.** Item 108 (lesson 2 and the menu) was merged into 269 on
 2026-12-08 and the hint part is done; item 129 (long walks) was closed by the owner on
 2026-12-02 ("Leave them long"); item 130 (a wrong-square walk can name where somebody not
-yet placed stands) waits for the owner's choice between "say only that other statements rule
-the square out" and "stop at the first such step". With those, item 25 would close when the
+yet placed stands) was ruled on 2026-12-11, night: "say only that other statements rule the
+square out" (built that night, "A wrong placement" above). With those, item 25 would close when the
 owner rules on 1 to 3 above.
 
 *Order of building, if approved:* 1 (a label, half a day), 3 (a day, engine first), 2 (the

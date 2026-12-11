@@ -217,16 +217,8 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
   }
 
   @override
-  String hintNotAmong(CaseDef c, int person, Mode mode) =>
-      'Deci această căsuță nu este printre cele rămase pentru '
-      '${piece(c, person, mode, bare: true)}.';
-
-  /// R11 a (owner, 2026-12-09); agent draft.
-  @override
-  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
-      'Această căsuță nu contrazice nicio afirmație făcută de '
-      '${piece(c, person, mode, bare: true)}; iată de ce este totuși '
-      'greșită:';
+  String hintRuledOut(CaseDef c, int person, Mode mode) =>
+      'Această căsuță nu se potrivește: alte afirmații o exclud.';
 
   /// "Doar **Frosty** mai poate fi pe un **buștean**." (R12 a, owner,
   /// 2026-12-09; agent draft.)

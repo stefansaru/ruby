@@ -231,16 +231,8 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
   }
 
   @override
-  String hintNotAmong(CaseDef c, int person, Mode mode) =>
-      'Quindi questa casella non è tra quelle che restano '
-      '${piece(c, person, mode, prep: 'per')}.';
-
-  /// R11 a (owner, 2026-12-09); agent draft.
-  @override
-  String hintBreaksNone(CaseDef c, int person, Mode mode) =>
-      'Questa casella non contraddice nessuna dichiarazione '
-      '${piece(c, person, mode, prep: 'di')}; ecco perché è comunque '
-      'sbagliata:';
+  String hintRuledOut(CaseDef c, int person, Mode mode) =>
+      'Questa casella non va bene: altre dichiarazioni la escludono.';
 
   /// "Solo **Frosty** può ancora stare su un **tronco**." (R12 a, owner,
   /// 2026-12-09; agent draft.)

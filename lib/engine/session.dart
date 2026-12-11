@@ -673,9 +673,11 @@ class CaseSession {
       );
     }
     // The solver cannot go on from here. That never happens from the empty
-    // board of a shipped case (GEN-014), but does from some boards of a
-    // liar case (TODO 133): name the next person from the stated answer so
-    // the player is not left without help.
+    // board of a shipped case (GEN-014), and did from some boards of a
+    // liar case until the split used the people placed (TODO 133,
+    // `liarCandidates`; none of the packs of 2026-12-11): name the next
+    // person from the stated answer so the player is never left without
+    // help.
     final p = nextWaiting;
     return Hint(p, answer[p], wrong: false);
   }

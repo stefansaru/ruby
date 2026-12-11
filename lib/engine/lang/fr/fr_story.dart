@@ -273,17 +273,8 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
   }
 
   @override
-  String hintNotAmong(CaseDef c, int person, Mode mode) => frTypo(
-    'Cette case ne fait donc pas partie de celles qui restent pour '
-    '${piece(c, person, mode)}.',
-  );
-
-  /// R11 a (owner, 2026-12-09); agent draft.
-  @override
-  String hintBreaksNone(CaseDef c, int person, Mode mode) => frTypo(
-    'Cette case ne contredit aucune déclaration ${pieceDe(c, person, mode)} ; '
-    "voici pourquoi il faut quand même l'écarter :",
-  );
+  String hintRuledOut(CaseDef c, int person, Mode mode) =>
+      frTypo("Cette case ne convient pas : d'autres déclarations l'excluent.");
 
   /// « Il n'y a plus que **Frosty** qui puisse être sur une **bûche**. »
   /// (R12 a, owner, 2026-12-09; agent draft.)

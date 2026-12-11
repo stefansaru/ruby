@@ -62,24 +62,6 @@ class WalkStep {
     this.premise,
   }) : marked = text;
 
-  /// This step with [spot] ringed.
-  WalkStep withSpot(int? spot) => WalkStep(
-    text: marked,
-    cause: cause,
-    before: before,
-    removed: removed,
-    clue: clue,
-    lines: lines,
-    objects: objects,
-    others: others,
-    gone: gone,
-    squares: squares,
-    areas: areas,
-    spot: spot,
-    technique: technique,
-    premise: premise,
-  );
-
   /// This step saying [text] instead (GEN-068: the squares it takes named).
   WalkStep withText(String text) => WalkStep(
     text: text,
@@ -292,54 +274,39 @@ HintWalk _wrong(CaseDef c, Map<int, int> fixed, Hint hint, Mode mode) {
       break;
   }
 
-  // (c) The square fits what they said. Take them off in thought and walk
-  // from the board that is left, until a step rules this square out.
-  final solving = solveLogic(c, fixed: fixed);
-  var steps = solving.steps;
-  final lie = solving.lie;
-  if (lie != null) {
-    // The false statement held back: told last (R10 b).
-    steps = solveLieLast(c, lie, fixed: fixed)?.steps ?? steps;
-  }
-  var until = steps.length;
-  for (var i = 0; i < steps.length; i++) {
-    if (steps[i].removed.contains((p, at))) {
-      until = i + 1;
-      break;
-    }
-  }
-  final walk = _Walk(
-    c,
-    fixed,
-    p,
-    mode,
-    solving.lie,
-  ).tell(steps.sublist(0, until), stopAt: at);
-  // The solver could not rule the square out from this board (a liar
-  // case it cannot go on from): nothing is claimed, only the instruction
-  // is given.
-  if (walk.steps.isEmpty || walk.steps.last.left.contains(at)) {
-    return told(WrongReason.walk, const <WalkStep>[]);
+  // (c) The square fits what they said and nobody placed right is in the
+  // way: the hint says only that other statements rule it out (owner,
+  // 2026-12-11, night, batch 1, TODO 130). Until then it walked the
+  // solver's steps that rule the square out, and one of them could name
+  // the square of somebody not yet placed ("**Ben** is on **column 2,
+  // row 3**, so ..."): a hint about a wrong placement gave away a square
+  // the player had not asked about. A rule of the case that keeps them out
+  // of the square's room, or off its object (GEN-071), names nobody's
+  // square: it is said, with its rooms lit, as the solver's step on it was.
+  var rule = c.barredRuleOf(p, c.cells[at].area);
+  if (rule < 0) rule = c.barredKindRuleOf(p, at);
+  if (rule >= 0) {
+    return told(WrongReason.walk, <WalkStep>[
+      WalkStep(
+        text: markedStep(
+          c,
+          LogicStep(Technique.clue, person: p, clue: barredRuleIndex(rule)),
+          mode: mode,
+        ),
+        cause: WalkCause.solver,
+        clue: barredRuleIndex(rule),
+        spot: at,
+        areas: barredLine(c, c.barred[rule]).areas.toSet(),
+      ),
+    ]);
   }
   return told(WrongReason.walk, <WalkStep>[
-    // The card said only "Wrong square.": the hint says first that none of
-    // the person's own statements is broken (owner, 2026-12-09, R11 a).
-    // The find makes no statements: nothing to say of it.
-    if (p != c.silent)
-      WalkStep(
-        text: words.hintBreaksNone(c, p, mode),
-        cause: WalkCause.words,
-        before: walk.start,
-        spot: at,
-      ),
-    for (final s in walk.steps) s.withSpot(at),
     WalkStep(
-      text: words.hintNotAmong(c, p, mode),
+      text: words.hintRuledOut(c, p, mode),
       cause: WalkCause.words,
-      before: walk.steps.isEmpty ? walk.start : walk.steps.last.left,
       spot: at,
     ),
-  ], walk.start);
+  ]);
 }
 
 /// Builds the steps of one walk.
@@ -442,12 +409,10 @@ class _Walk {
     return true;
   }
 
-  /// The walk from the solver's [steps]. With [cell] it ends when only
-  /// that square is left; with [stopAt] it ends with the step that takes
-  /// that square away, and tells only what that square rests on.
-  HintWalk tell(List<LogicStep> steps, {int? cell, int? stopAt}) {
+  /// The walk from the solver's [steps]: it ends when only [cell] is
+  /// left.
+  HintWalk tell(List<LogicStep> steps, {required int cell}) {
     final start = Set<int>.of(marks);
-    bool done() => stopAt != null && !marks.contains(stopAt);
 
     // In a liar case the false statement is named last (owner,
     // 2026-12-09, R10 b; at the first step until then): the walk first
@@ -472,10 +437,8 @@ class _Walk {
     final trusted = !c.liar || false_ != null;
 
     // 1. Their own statements about a square, in the order of their card,
-    // and 2. the rows and columns of the people already placed. Not in
-    // the walk of a wrong placement, which tells only what rules its
-    // square out (2026-12-02, GEN-052).
-    if (stopAt == null) {
+    // and 2. the rows and columns of the people already placed.
+    {
       final own = <UnaryAtom>[
         for (final a in Atoms(c, clues, rules: false).unary)
           if (trusted &&
@@ -509,7 +472,9 @@ class _Walk {
       for (var i = 0; i < own.length; i++) {
         final cover = <int>{...taken};
         for (var j = 0; j < own.length; j++) {
-          if (j != i && !skipped.contains(own[j])) cover.addAll(takesOf[own[j]]!);
+          if (j != i && !skipped.contains(own[j])) {
+            cover.addAll(takesOf[own[j]]!);
+          }
         }
         if (cover.containsAll(takesOf[own[i]]!)) skipped.add(own[i]);
       }
@@ -554,11 +519,8 @@ class _Walk {
     bool known(int k) => told.contains(k) || sup.free(k);
     final needed = <int>{};
     final work = <int>[
-      if (stopAt != null)
-        _key(p, stopAt)
-      else if (cell != null)
-        for (final x in marks)
-          if (x != cell) _key(p, x),
+      for (final x in marks)
+        if (x != cell) _key(p, x),
     ];
     while (work.isNotEmpty) {
       final k = work.removeLast();
@@ -680,7 +642,6 @@ class _Walk {
     }
 
     for (final u in toTell) {
-      if (done()) break;
       if (merged.contains(u)) continue;
       final (i0, j0) = units[u];
       final run = <LogicStep>[
@@ -850,7 +811,7 @@ class _Walk {
       }
     }
 
-    if (cell != null) {
+    {
       assert(marks.contains(cell), 'a walk never rules out the answer');
       marks.add(cell);
       if (marks.length > 1) {
@@ -889,11 +850,11 @@ class _Walk {
     }
     return HintWalk(
       person: p,
-      cell: cell ?? stopAt!,
+      cell: cell,
       wrong: false,
       start: start,
       steps: <WalkStep>[for (final s in oncePerSentence(out)) _explain(s)],
-      closing: cell == null ? '' : words.hintOneLeft(c, p, mode),
+      closing: words.hintOneLeft(c, p, mode),
     );
   }
 
