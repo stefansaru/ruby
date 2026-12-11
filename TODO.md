@@ -1240,6 +1240,20 @@ in docs/History.md). Every item named here says what is left.
   the AI cross-review of the languages (batch 4); item 245(a): **the release key backed up**
   by the owner ("Ok. please mark it done. I've backed them up"; done); item 1: the owner
   plays about 20 cases after tonight's build is on the phone.
+- **The emulator audit of build 309ad73 (2026-12-12, night; `output/scratch/more36/`),
+  installed on the owner's phone the same night:** no crash, no error; passed: waves,
+  reflections, fountain, rain, flower bush, gravel, stool, diving board, forest floor,
+  door and window cards, plates on Normal 98, engine chairs, the sway, reeds, plank
+  bridges, deckchairs, deck hatch, galley tops, the apple tree's shadow, Easy 81's
+  counter, open and closed doors, behind the counter, the heads, the case name and the
+  book code card. **To fix:** (1) an open door's plank drawn over a head (Christmas Easy 5
+  R3C5); (2) the wrong-piece X hidden behind a counter's front (Normal 10); (3) hedge tops
+  the grass's green, so a hedge reads as an outline (art); (4) a top hidden under an area
+  label (Normal 94); (5) tops crossing the wall into the room above and wider than their
+  counter (Christmas Easy 5, Easy 1, the bar teapot); (6) snails on gravel in dry weather,
+  on top of a bush, with see-through bodies; (7) area labels and window frames over heads;
+  the L corner bench's tall arm reads as a standing plank (art); (8) the candle's flicker
+  subtle; no flying bird seen.
 - **Two computers (owner, 2026-12-11, night, in words):** "I think we could use a protocol to
   combine both computers. You coud provide workpackages in TODO2.md, basically taking from
   todo and putting in todo2, then the remote agent puts from todo2 into done2. They could be
