@@ -621,6 +621,18 @@ evening: rooms "rectangular, preferably, or L-shaped", "the Hall should connect 
 "the garage is still too big. The bedroom and bathroom could be larger"; ruled "a Hall
 downstairs and a Landing upstairs".
 
+**Variety in the house plan (GEN-090 as amended, 2026-12-11):** a house with a band outdoors
+draws one of three plans round its spine: the corridor through the middle with the rooms on
+its two sides (as before), the spine along an outer wall with three rooms or fewer side by
+side beside it, each running the depth of the house, or one room across the whole depth of
+the house at one end with the spine running from it and the other rooms round the spine. A
+plan that does not fit gives way to the corridor; the towns keep their street through the
+middle. *Why:* the owner, 2026-12-11, of `easy-070` (the Hotel, every room a band along
+the lobby): "Detective Case 70 Easy has linear rooms which look a bit off, perhaps we should
+have a vertical room too, for variety." Measured on the packs: the house grids of two rooms
+or more whose every room ran the house's whole length were 63 of 946 (6.7%) before; after,
+see docs/process/DoneLog.md (2026-12-11, more22).
+
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
 | Kitchen | yes | corner counter, kitchen worktop | stool, table, shelf, plant, long table, corner counter, corner bench, kitchen worktop |
@@ -759,9 +771,9 @@ in the Forest and the Park; the bamboo in the Park and the Forest"): the waterfa
 Lake, one to a room (a landmark, GEN-045), water that no cat stands on (GEN-081); the
 bamboo in the Clearing.
 
-**Arrangement (GEN-090 as amended, night of 2026-12-11):** a forest along its path: the Path the spine, the Pines and the Clearing the bulk (weight 3), the Lake a block at an end, the Cabin and the Cave with their doors onto the path. *From:* the audit, section 4.
+**Arrangement (GEN-090 as amended, night of 2026-12-11):** a forest along its path: the Path the spine, the Pines and the Clearing the bulk (weight 3), the Lake a block at an end, the Cabin with its door onto the path. *From:* the audit, section 4. **The Cave is a natural space** (`naturalRooms`, 2026-12-11): no door and no window, entered from the open air, lit by its candle wherever it lies (GEN-087, GEN-088, GEN-091 as amended). *Why:* the owner, 2026-12-11: "In case 108 Easy the cave should have no door and no window", then by multiple choice every natural space (caves, grottos, tents) so, lit by a candle or a lantern.
 
-**The stream (GEN-094, 2026-12-11):** a Stream one square wide beside the path, the Cabin and the Cave on the path's side, crossed by two plank bridges.
+**The stream (GEN-094, 2026-12-11):** a Stream one square wide beside the path, the Cabin and the Cave on the path's side, crossed by two plank bridges, and never beside the Lake (GEN-096: where every line between the strips is beside it, the Lake changes places with an area of the open air away from the stream).
 
 ### City — grids: Old Town, New Town
 
@@ -847,7 +859,7 @@ Title words: Scarecrow, Pitchfork, Rooster, Haystack, Milk Pail, Horseshoe, Whee
 
 **Arrangement (GEN-090 as amended, night of 2026-12-11):** a farmstead round its yard: the Yard the spine, outdoors and two wide, the Barn (weight 3) and the House beside it with their doors onto it (GEN-091); the Fields grid, with no yard, in two strips of blocks (Field 3, Orchard and Pond 2). The cats' Farm the same. *From:* the audit, section 6.
 
-**The stream (GEN-094, 2026-12-11):** a Stream one square wide across the Fields (on one grid, between the yard and the fields), crossed by two plank bridges. The cats' Farm the same.
+**The stream (GEN-094, 2026-12-11):** a Stream one square wide across the Fields (on one grid, between the yard and the fields), crossed by two plank bridges, never beside the Pond (GEN-096, 2026-12-11). The cats' Farm the same.
 
 ### School — grids: Ground Floor, First Floor
 
@@ -1226,7 +1238,7 @@ word (GEN-069, `waitingForTheOwner`), as the bench and the long bench are.
 
 **Arrangement (GEN-090 as amended, night of 2026-12-11):** a park along its path: the Path the spine, outdoors and one wide, the Lawn the bulk (weight 4), the Pond, the Playground and the Rose Garden blocks beside it, the Cafe with its door onto the path. Winter Park the same along its Snowy Path. *From:* the audit, section 13.
 
-**The stream (GEN-094, 2026-12-11):** a Stream one square wide, a whole row or column beside the path or between the strips, with every room indoors on one side, crossed by two plank bridges (Winter Park: a Frozen Stream).
+**The stream (GEN-094, 2026-12-11):** a Stream one square wide, a whole row or column beside the path or between the strips, with every room indoors on one side, crossed by two plank bridges (Winter Park: a Frozen Stream), never beside the Pond or the Frozen Pond (GEN-096, 2026-12-11).
 
 ### Museum — grids: Ground Floor, First Floor
 

@@ -463,6 +463,19 @@ const Set<String> lightKinds = <String>{
 const int wallPerWindow = 4;
 const int windowsAtMost = 3;
 
+/// Natural spaces: rooms indoors that no one built, with no door and no
+/// window (GEN-087, GEN-091 as amended on 2026-12-11; owner, 2026-12-11, of
+/// `easy-108`: "In case 108 Easy the cave should have no door and no
+/// window", then by multiple choice "Every natural space (caves, grottos,
+/// tents) has no door and no window, lit by a candle or a lantern"). One is
+/// entered from the open air as a room with no opening: no door joins it to
+/// a building or to the outdoors, no window is set in its walls, and it
+/// keeps a light of its own (GEN-088) whether or not it touches the open
+/// air. A name, so it means the same in every place; the Grotto and the
+/// Tent are in no place yet (the Camp's Tents are an area outdoors, which
+/// has no door or window anyway).
+const Set<String> naturalRooms = <String>{'Cave', 'Grotto', 'Tent'};
+
 /// Rooms of glass (owner, 2026-12-10, evening, on `more4/flowers-3`: "the
 /// greenhouse should have more windows"; built on the night of
 /// 2026-12-11, GEN-087 amended): a window for every [wallPerGlassWindow]
@@ -1037,7 +1050,8 @@ const List<SettingDef> todaySettings = <SettingDef>[
     ],
     // A forest along its path (GEN-090 as amended on 2026-12-11; the audit,
     // section 4): the Pines and the Clearing the bulk, the Lake a block at an
-    // end, the Cabin and the Cave with their doors onto the path.
+    // end, the Cabin with its door onto the path. The Cave has no door
+    // (`naturalRooms`, owner, 2026-12-11).
     layout: House(
       spine: 'Path',
       band: false,

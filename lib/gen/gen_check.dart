@@ -46,6 +46,8 @@ String? checkShipped(String text, Tier tier) {
       looseBridge(c) ??
       shutOutdoors(c) ??
       smallWater(c) ??
+      waterBesideWater(c) ??
+      naturalOpening(c) ??
       crowdedKind(c) ??
       uprightFence(c) ??
       misplacedGrid(c) ??
@@ -816,6 +818,42 @@ String? smallWater(CaseDef c) {
     final size = c.cells.where((Cell x) => x.area == a).length;
     if (size < waterRoomMin) {
       return 'the ${c.areas[a].name} is $size squares of water';
+    }
+  }
+  return null;
+}
+
+/// Null when no two areas of water of [c] ([waterRooms]) share a side
+/// (GEN-096; owner, 2026-12-11: "The stream should not be adjacent to lake,
+/// in general water masses should not be adjacent to each other"),
+/// otherwise the first two that do.
+String? waterBesideWater(CaseDef c) {
+  for (final x in c.cells) {
+    final mine = c.areas[x.area].name;
+    if (!waterRooms.contains(mine)) continue;
+    for (final s in Side.values) {
+      final n = c.neighbor(x.index, s);
+      if (n < 0) continue;
+      final y = c.cells[n];
+      if (y.area != x.area && waterRooms.contains(c.areas[y.area].name)) {
+        return 'the $mine at ${c.cellLabel(x.index)} lies beside the '
+            '${c.areas[y.area].name}';
+      }
+    }
+  }
+  return null;
+}
+
+/// Null when no opening of [c] is in a wall of a natural space
+/// ([naturalRooms]: a cave; GEN-087 and GEN-091 as amended on 2026-12-11),
+/// otherwise the first that is.
+String? naturalOpening(CaseDef c) {
+  bool natural(int cell) =>
+      cell >= 0 && naturalRooms.contains(c.areas[c.cells[cell].area].name);
+  for (final o in c.openings) {
+    if (natural(o.cell) || natural(c.neighbor(o.cell, o.side))) {
+      return 'a ${o.isDoor ? 'door' : 'window'} at ${c.cellLabel(o.cell)} in '
+          'the wall of a natural space';
     }
   }
   return null;

@@ -12,7 +12,8 @@ library;
 import 'dart:math';
 
 import '../data/layout.dart';
-import '../data/settings.dart' show AreaSpec, waterRooms;
+import '../data/settings.dart'
+    show AreaSpec, naturalRooms, waterRoomMin, waterRooms;
 import '../engine/model.dart';
 
 /// The four neighbours of a square, above, below, left, right.
@@ -137,9 +138,16 @@ int houseBandDepth(int rows, int cols) => min(rows, cols) >= 9 ? 2 : 1;
 /// and returns the specs in that order; null when the plan does not fit
 /// (the caller draws again).
 ///
+/// A house with a band outdoors varies the plan round its spine (GEN-090 as
+/// amended on 2026-12-11): the corridor through the middle, the spine along
+/// an outer wall with the rooms beside it, or a room across the house at
+/// one end.
+///
 /// Random calls, in order: the band's side (when an area outdoors is
-/// drawn), the spine's line (when a spine is drawn), the side of the spine
-/// the first room takes. Nothing else is random: the sizes follow the
+/// drawn); when a corridor is drawn in a house with a band, the variant,
+/// then the end room and its end (an end room) or the wall (the spine
+/// along a wall); the spine's line, the side of the spine the first room
+/// takes (the corridor). Nothing else is random: the sizes follow the
 /// weights.
 List<AreaSpec>? layoutHouse({
   required House plan,
@@ -292,10 +300,18 @@ List<AreaSpec>? layoutHouse({
     return <AreaSpec>[out.first, ...inn, ...out.skip(1)];
   }
 
-  bool strip(List<AreaSpec> who, int from, int to) {
+  // Whether a capped room alone in its strip must keep to its cap: in the
+  // variants of the plan (GEN-090 as amended on 2026-12-11), not in the
+  // corridor, where alone on its side it fills the strip.
+  var keepCaps = false;
+
+  // [l0] and [l1] bound the strip along the box (the whole length when not
+  // given: an end room takes the rest, GEN-090 as amended on 2026-12-11).
+  bool strip(List<AreaSpec> who, int from, int to, {int l0 = 0, int? l1}) {
     who = ends(who);
     if (who.isEmpty) return true;
-    final shares = apportion(<int>[for (final s in who) weightOf(s)], along);
+    final length = (l1 ?? along) - l0;
+    final shares = apportion(<int>[for (final s in who) weightOf(s)], length);
     if (shares == null) return false;
     final depth = to - from + 1;
     // A capped room gives its spare length to its neighbour (a garage for
@@ -309,8 +325,13 @@ List<AreaSpec>? layoutHouse({
         shares[i] = most;
         shares[i + 1 < who.length ? i + 1 : i - 1] += spare;
       }
+      // In a variant of the plan a capped room alone in its strip does not
+      // fill it past its cap: the variant gives way to the corridor.
+      if (keepCaps && who.length == 1 && shares[i] * depth > cap) {
+        return false;
+      }
     }
-    var l = 0;
+    var l = l0;
     for (var i = 0; i < who.length; i++) {
       for (var j = 0; j < shares[i]; j++, l++) {
         for (var a = from; a <= to; a++) {
@@ -382,40 +403,147 @@ List<AreaSpec>? layoutHouse({
   // A street is two squares wide on a grid deep enough ([House.spineWidth]).
   final spineWide = across >= 7 ? plan.spineWidth : 1;
   final margin = across >= 5 ? 2 : 1;
-  final lines = <int>[
-    for (var a = margin; a <= across - spineWide - margin; a++) a,
-  ];
-  if (lines.isEmpty) return null;
-  final line = lines[rnd.nextInt(lines.length)];
-  for (var w = 0; w < spineWide; w++) {
-    for (var l = 0; l < along; l++) {
-      put(line + w, l, spine.single);
+  void spineAt(int line, int l0, int l1) {
+    for (var w = 0; w < spineWide; w++) {
+      for (var l = l0; l < l1; l++) {
+        put(line + w, l, spine.single);
+      }
     }
   }
-  // The rooms on the two sides: the deeper side takes the first and the
-  // larger share; which side is "first" is drawn.
-  final sides = <(int, int)>[(0, line - 1), (line + spineWide, across - 1)];
-  final deeper = (sides[1].$2 - sides[1].$1) > (sides[0].$2 - sides[0].$1)
-      ? 1
-      : 0;
-  final flip = rnd.nextInt(2) == 1;
-  final byWeight = List<AreaSpec>.of(rooms)
-    ..sort((AreaSpec a, AreaSpec b) => weightOf(b).compareTo(weightOf(a)));
-  final sideA = <AreaSpec>[];
-  final sideB = <AreaSpec>[];
-  for (var i = 0; i < byWeight.length; i++) {
-    (i.isEven ? sideA : sideB).add(byWeight[i]);
+
+  // The corridor: the spine on an interior line along [l0, l1), the rooms
+  // [who] on its two sides. False when the box has no such line or a room
+  // would be thinner than a square.
+  bool corridor(List<AreaSpec> who, int l0, int l1) {
+    final lines = <int>[
+      for (var a = margin; a <= across - spineWide - margin; a++) a,
+    ];
+    if (lines.isEmpty) return false;
+    final line = lines[rnd.nextInt(lines.length)];
+    spineAt(line, l0, l1);
+    // The rooms on the two sides: the deeper side takes the first and the
+    // larger share; which side is "first" is drawn.
+    final sides = <(int, int)>[(0, line - 1), (line + spineWide, across - 1)];
+    final deeper = (sides[1].$2 - sides[1].$1) > (sides[0].$2 - sides[0].$1)
+        ? 1
+        : 0;
+    final flip = rnd.nextInt(2) == 1;
+    final byWeight = List<AreaSpec>.of(who)
+      ..sort((AreaSpec a, AreaSpec b) => weightOf(b).compareTo(weightOf(a)));
+    final sideA = <AreaSpec>[];
+    final sideB = <AreaSpec>[];
+    for (var i = 0; i < byWeight.length; i++) {
+      (i.isEven ? sideA : sideB).add(byWeight[i]);
+    }
+    // The heaviest rooms go to the deeper side; the draw decides the order
+    // of the rooms within each side.
+    final heavy = deeper == 0 ? sides[0] : sides[1];
+    final light = deeper == 0 ? sides[1] : sides[0];
+    if (flip) {
+      sideA.setAll(0, sideA.reversed.toList());
+      sideB.setAll(0, sideB.reversed.toList());
+    }
+    return strip(sideA, heavy.$1, heavy.$2, l0: l0, l1: l1) &&
+        strip(sideB, light.$1, light.$2, l0: l0, l1: l1);
   }
-  // The heaviest rooms go to the deeper side; the draw decides the order
-  // of the rooms within each side.
-  final heavy = deeper == 0 ? sides[0] : sides[1];
-  final light = deeper == 0 ? sides[1] : sides[0];
-  if (flip) {
-    sideA.setAll(0, sideA.reversed.toList());
-    sideB.setAll(0, sideB.reversed.toList());
+
+  // The spine along an outer wall of the box (the first line or the last,
+  // drawn), the rooms [who] in one strip on its other side, cut along by
+  // weight: each room runs the depth of the house (GEN-090 as amended on
+  // 2026-12-11).
+  bool alongWall(List<AreaSpec> who, int l0, int l1) {
+    if (across - spineWide < 2) return false;
+    final first = rnd.nextInt(2) == 0;
+    final line = first ? 0 : across - spineWide;
+    spineAt(line, l0, l1);
+    return first
+        ? strip(who, spineWide, across - 1, l0: l0, l1: l1)
+        : strip(who, 0, across - spineWide - 1, l0: l0, l1: l1);
   }
-  if (!strip(sideA, heavy.$1, heavy.$2)) return null;
-  if (!strip(sideB, light.$1, light.$2)) return null;
+
+  // One room (drawn) across the whole depth of the box at one end (drawn),
+  // about its share of the length by weight and two squares at least; the
+  // spine runs from it along the rest, the other rooms round the spine as
+  // a corridor, or in one strip along it when one room is left (GEN-090 as
+  // amended on 2026-12-11).
+  bool endRoom() {
+    final end = rooms[rnd.nextInt(rooms.length)];
+    final atStart = rnd.nextInt(2) == 0;
+    final total = rooms.fold<int>(0, (int n, AreaSpec s) => n + weightOf(s));
+    final w = max(2, (along * weightOf(end) / total).round());
+    final cap = plan.caps[end.name];
+    if (along - w < 3 || cap != null && w * across > cap) return false;
+    final from = atStart ? 0 : along - w;
+    for (var l = from; l < from + w; l++) {
+      for (var a = 0; a < across; a++) {
+        put(a, l, end);
+      }
+    }
+    final rest = <AreaSpec>[
+      for (final s in rooms)
+        if (s != end) s,
+    ];
+    final l0 = atStart ? w : 0;
+    final l1 = atStart ? along : along - w;
+    return rest.length >= 2 ? corridor(rest, l0, l1) : alongWall(rest, l0, l1);
+  }
+
+  // A house (with a band outdoors) varies its plan, so that its rooms are
+  // not always strips parallel to the spine (owner, 2026-12-11, of
+  // `easy-070`: "Detective Case 70 Easy has linear rooms which look a bit
+  // off, perhaps we should have a vertical room too, for variety"): one
+  // draw in three the classic corridor, one the spine along a wall with
+  // three rooms or fewer beside it, one a room across the house at an end.
+  // A variant that does not fit gives way to the corridor. A town keeps its
+  // street through the middle.
+  if (plan.band) {
+    final variant = rnd.nextInt(3);
+    keepCaps = true;
+    final laid = switch (variant) {
+      1 when rooms.length <= 3 => alongWall(rooms, 0, along),
+      2 => endRoom(),
+      _ => false,
+    };
+    // A cut corner of an irregular grid may eat the squares of a spine
+    // along a wall that a room touched it by: such a variant gives way to
+    // the corridor too.
+    bool touchesAll() {
+      final hall = indexOf(spine.single);
+      for (final s in rooms) {
+        final a = indexOf(s);
+        var met = false;
+        for (var r = 0; r < rows && !met; r++) {
+          for (var k = 0; k < cols && !met; k++) {
+            if (areaOf[r][k] != a) continue;
+            for (final (dr, dk) in steps) {
+              if (open(r + dr, k + dk) && areaOf[r + dr][k + dk] == hall) {
+                met = true;
+              }
+            }
+          }
+        }
+        if (!met) return false;
+      }
+      return true;
+    }
+
+    keepCaps = false;
+    if (laid && touchesAll()) {
+      final out = done();
+      if (out != null) return out;
+    }
+    if (variant != 0) {
+      // Clear the box for the corridor.
+      for (var a = 0; a < across; a++) {
+        for (var l = 0; l < along; l++) {
+          final r = alongRows ? r0 + a : r0 + l;
+          final k = alongRows ? k0 + l : k0 + a;
+          if (open(r, k)) areaOf[r][k] = -1;
+        }
+      }
+    }
+  }
+  if (!corridor(rooms, 0, along)) return null;
   return done();
 }
 
@@ -492,13 +620,76 @@ List<AreaSpec>? layoutHouseWithStream({
     return sides.length < 2;
   }
 
-  final fit = <int>[
+  // No other water on either bank of the stream (GEN-096; owner,
+  // 2026-12-11: "The stream should not be adjacent to lake, in general
+  // water masses should not be adjacent to each other"): the lines beside
+  // it hold no square of a pond or a lake.
+  final open = <int>[
     for (var s = 1; s < lines; s++)
       if (Iterable<int>.generate(along)
               .every((l) => at(s - 1, l) != at(s, l)) &&
           joined(s))
         s,
   ];
+  // The areas by index; a pond may change places with an area of the open
+  // air below.
+  final specs = List<AreaSpec>.of(laid);
+  bool wet(int a) =>
+      a >= first &&
+      a < first + specs.length &&
+      waterRooms.contains(specs[a - first].name);
+  Set<int> beside(int s) => <int>{
+    for (var l = 0; l < along; l++) ...<int>[at(s - 1, l), at(s, l)],
+  };
+  var fit = <int>[
+    for (final s in open)
+      if (!beside(s).any(wet)) s,
+  ];
+  if (fit.isEmpty) {
+    // No dry line: the pond moves. On the first line no area crosses, each
+    // area of water beside it changes places with the first area of the
+    // open air (not water, not the spine) of four squares or more (GEN-055)
+    // that lies away from the line. No random call.
+    final size = <int, int>{};
+    for (final row in temp) {
+      for (final a in row) {
+        size[a] = (size[a] ?? 0) + 1;
+      }
+    }
+    for (final s in open) {
+      final near = beside(s);
+      final trial = List<AreaSpec>.of(specs);
+      var moved = true;
+      for (var i = 0; i < trial.length && moved; i++) {
+        if (!waterRooms.contains(trial[i].name) || !near.contains(first + i)) {
+          continue;
+        }
+        var j = -1;
+        for (var t = 0; t < trial.length && j < 0; t++) {
+          final o = trial[t];
+          if (!o.indoor &&
+              !waterRooms.contains(o.name) &&
+              o.name != plan.spine &&
+              !near.contains(first + t) &&
+              (size[first + t] ?? 0) >= waterRoomMin) {
+            j = t;
+          }
+        }
+        if (j < 0) {
+          moved = false;
+        } else {
+          final water = trial[i];
+          trial[i] = trial[j];
+          trial[j] = water;
+        }
+      }
+      if (moved) {
+        specs.setAll(0, trial);
+        fit = <int>[s];
+        break;
+      }
+    }
+  }
   if (fit.isEmpty) return null;
   final s = fit[rnd.nextInt(fit.length)];
   final water = first + laid.length;
@@ -513,7 +704,7 @@ List<AreaSpec>? layoutHouseWithStream({
       areaOf[r][k] = asRow ? temp[from][k] : temp[r][from];
     }
   }
-  return <AreaSpec>[...laid, stream];
+  return <AreaSpec>[...specs, stream];
 }
 
 /// Lays the areas of a [TrainLayout] place on one grid (GEN-092): the cars
@@ -910,9 +1101,12 @@ List<Opening>? planDoors(
     for (final x in c.cells)
       if (x.grid == gridIndex) x.area,
   };
+  // A natural space (a cave, [naturalRooms]) is joined by no door: it is
+  // entered from the open air as a room with no opening (GEN-091 as amended
+  // on 2026-12-11).
   final inside = <int>[
     for (final a in areas)
-      if (indoor[a]) a,
+      if (indoor[a] && !naturalRooms.contains(c.areas[a].name)) a,
   ];
   if (inside.isEmpty) return const <Opening>[];
   // The bare pieces of wall between two areas: (from square, side).

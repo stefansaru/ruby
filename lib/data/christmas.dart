@@ -1171,8 +1171,11 @@ String? baseOf(String id) => _baseOf[id];
 /// Whether a door may stand between areas [a] and [b] (GEN-044): a door
 /// belongs to a building, so one side at least is indoors, and it never
 /// opens onto water. (Owner, 2026-11-29: a door between the rocks and the
-/// sea makes no sense.)
+/// sea makes no sense.) Never into a natural space ([naturalRooms]: a cave
+/// has no door; owner, 2026-12-11).
 bool doorFits(AreaSpec a, AreaSpec b) =>
     (a.indoor || b.indoor) &&
     floorOf(a.name) != 'water' &&
-    floorOf(b.name) != 'water';
+    floorOf(b.name) != 'water' &&
+    !naturalRooms.contains(a.name) &&
+    !naturalRooms.contains(b.name);

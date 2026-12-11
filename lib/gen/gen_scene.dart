@@ -272,6 +272,33 @@ bool _shutIn(
   return false;
 }
 
+/// Whether two areas of water ([waterRooms]) of one grid share a side
+/// (GEN-096; owner, 2026-12-11: "water masses should not be adjacent to
+/// each other"). [has] says where the grid has a square, [areaOf] the area
+/// of each (an index into [specs]).
+bool _waterTouches(
+  List<List<bool>> has,
+  List<List<int>> areaOf,
+  List<AreaSpec> specs,
+) {
+  final rows = has.length;
+  final cols = has.first.length;
+  bool wet(int r, int k) =>
+      has[r][k] && waterRooms.contains(specs[areaOf[r][k]].name);
+  for (var r = 0; r < rows; r++) {
+    for (var k = 0; k < cols; k++) {
+      if (!wet(r, k)) continue;
+      if (r + 1 < rows && wet(r + 1, k) && areaOf[r + 1][k] != areaOf[r][k]) {
+        return true;
+      }
+      if (k + 1 < cols && wet(r, k + 1) && areaOf[r][k + 1] != areaOf[r][k]) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 /// How many turns of title adjectives a mode's pack counts: a hundred and
 /// twenty, one for each run of ten cases of its six levels of two hundred
 /// (sixty while a level had a hundred, until 2026-12-09). A noun with fewer
@@ -745,6 +772,10 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       }
     }
     if (_shutIn(has, areaOf, areaSpecs)) return null;
+    // No two areas of water share a side (GEN-096): a scene grown free, or
+    // laid by a plan, with a pond beside a stream is drawn again. No random
+    // call.
+    if (_waterTouches(has, areaOf, areaSpecs)) return null;
 
     // Objects: about a quarter of each area.
     final kindAt = List<List<int>>.generate(
@@ -1097,10 +1128,12 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         return false;
       }
 
+      // A natural space has no window at all (GEN-087 as amended on
+      // 2026-12-11), so it keeps its candle or lantern wherever it lies.
       if (spec.indoor &&
           !lightKinds.contains(shown?.name) &&
           listed.any((KindSpec k) => lightKinds.contains(k.name)) &&
-          !outerWall()) {
+          (naturalRooms.contains(spec.name) || !outerWall())) {
         for (final kind in listed.where(
           (KindSpec k) => lightKinds.contains(k.name),
         )) {
@@ -1462,7 +1495,11 @@ List<Opening> _drawOpenings(
   for (final cell in c.cells) {
     for (final side in Side.values) {
       final other = c.neighbor(cell.index, side);
-      if (specs[cell.area].indoor && outside(other)) {
+      // A natural space (a cave, [naturalRooms]) has no window (GEN-087 as
+      // amended on 2026-12-11); no door either, by [doorFits] and the plan.
+      if (specs[cell.area].indoor &&
+          !naturalRooms.contains(specs[cell.area].name) &&
+          outside(other)) {
         walls.putIfAbsent(cell.area, () => <(int, Side)>[]).add((
           cell.index,
           side,
