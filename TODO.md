@@ -1229,6 +1229,17 @@ in docs/History.md). Every item named here says what is left.
   the dead end's chain up to six squares); **a long press on a person's card** shows every
   square they can still be on; item 310: the Grid card's line approved ("No two people share
   a row or a column, and the lost thing has a row and a column of its own.", per mode).
+- **Batch 10 (2026-12-11, night, multiple choice):** item 156: move both decisions into the
+  engine, a test each; item 157, asked again on `output/scratch/more37/rules_group.png`:
+  **the case rules as their own group** under a "Case rules" heading above the people's
+  "Statements" (new headings in every language); item 318 closed (ArtStyle 9 does it); item
+  233: the crowded drawings (the long desks, `service_counter_v2`, `display_case_h2`, the
+  train's dining tables) redrawn simpler with tonight's redraws.
+- **Batch 11 (2026-12-11, night, multiple choice):** item 162 confirmed (the pantry shelf
+  stays in the kitchens and the Bakery too; closed); item 235: the alike names folded into
+  the AI cross-review of the languages (batch 4); item 245(a): **the release key backed up**
+  by the owner ("Ok. please mark it done. I've backed them up"; done); item 1: the owner
+  plays about 20 cases after tonight's build is on the phone.
 - **Two computers (owner, 2026-12-11, night, in words):** "I think we could use a protocol to
   combine both computers. You coud provide workpackages in TODO2.md, basically taking from
   todo and putting in todo2, then the remote agent puts from todo2 into done2. They could be
