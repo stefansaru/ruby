@@ -41,6 +41,7 @@ String? checkShipped(String text, Tier tier) {
       bareRoom(c) ??
       looseMount(c) ??
       looseBack(c) ??
+      counterBackShown(c) ??
       looseWindowSeat(c) ??
       dryPier(c) ??
       looseBridge(c) ??
@@ -598,6 +599,31 @@ String? looseMount(CaseDef c) {
     if (mountEndOf(c, group) == null) {
       return 'the ${kind.name} at ${c.cellLabel(first.index)} has no end '
           'on the edge of the ${c.areas[first.area].name}, or both';
+    }
+  }
+  return null;
+}
+
+/// Null when no counter of [c] ([counterKinds]) lies across its room's
+/// bottom wall with the room above it, showing the player its back
+/// (GEN-098); otherwise the first that does.
+String? counterBackShown(CaseDef c) {
+  for (final group in objectsOf(c)) {
+    final first = c.cells[group.first];
+    final kind = c.kinds[first.kind];
+    if (!counterKinds.contains(kind.name)) continue;
+    final grid = c.grids[first.grid];
+    final onBottom = counterOnBottomWall(
+      <(int, int)>[for (final x in group) (c.cells[x].row, c.cells[x].col)],
+      (int r, int k) {
+        if (r < 0 || k < 0 || r >= grid.rows || k >= grid.cols) return true;
+        final at = grid.cellAt[r][k];
+        return at < 0 || c.cells[at].area != first.area;
+      },
+    );
+    if (onBottom) {
+      return 'the ${kind.name} at ${c.cellLabel(first.index)} shows its back '
+          'from the bottom wall of the ${c.areas[first.area].name}';
     }
   }
   return null;

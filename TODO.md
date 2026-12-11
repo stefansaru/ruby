@@ -1017,6 +1017,17 @@ in docs/History.md). Every item named here says what is left.
     closed doors** as a rule: a closed door stops the view like a wall, an open one (drawn
     open at about 45 degrees) lets it through; windows always let it through. Engine,
     solver, wording, glossary, books and every pack.
+  - **Done 2026-12-11** (worktree branch `worktree-agent-a9853c7f2e0383950`,
+    docs/process/DoneLog.md; every pack made again): **open and closed doors** (GEN-097: a
+    closed door stops the view like its wall, an open one and a window let it through, "in
+    front of" every door; the text's `closed` word, the generator about two doors in five
+    closed, the glossary's "see" and lesson 11's line in ten languages); **long-pressing a
+    door or a window** opens its card (terms `opendoor`, `closeddoor`, `window`), and the
+    books list the three beside the objects; the board shows `objects/door_open` for an
+    open door once that drawing is there; the **rose bush is the flower bush** everywhere
+    (drawings renamed; the area key "Rose Garden" kept); a **counter never against its
+    room's bottom wall** (GEN-098, Easy 81). Left: the open door's drawing (art agent);
+    until then open and closed doors look the same on the board.
 - **The audit of every drawing (owner, 2026-12-11, evening, in words):** "while this is
   going on, please use a subagent to audit the objects, how they look like, whether they
   have easy recognizable shapes, colors and pixels. The subagent findings can be looped

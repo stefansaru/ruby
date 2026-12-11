@@ -66,10 +66,10 @@ a "must have" set (`AreaSpec.must`; 66 until the Bank gave up its counter, below
 name says enough (Hall, Path, Sand, Lake), and 39 lists changed. What changed, in short:
 
 - **The Pines and the Pine Wood hold pine trees** and no leafy tree or berry bush; the
-  Rose Garden holds rose bushes, the Orchard apple trees, the Dunes dunes (and have the
+  Rose Garden holds flower bushes, the Orchard apple trees, the Dunes dunes (and have the
   sand floor), the Paint Room paint pots. A Bedroom, a Suite, a Sleeper and a ship's Cabin
   always show a bed, a Garage a car, a Playground a swing, a slide or a seesaw.
-- **Nine objects are new**: pine tree, apple tree, rose bush, dune, duck, beach ball, paint
+- **Nine objects are new**: pine tree, apple tree, flower bush, dune, duck, beach ball, paint
   pot (they block), swim ring (a person can be on it), and the big rock of two squares.
   None is a landmark. All nine were drawn and cut the same day (`objects_nature` and
   `objects_long_28`, `docs/Art.md` sections 12.9 and 12.11).
@@ -641,7 +641,7 @@ see docs/process/DoneLog.md (2026-12-11, more22).
 | Living Room | yes | corner sofa, sofa, long sofa | stool, rug, table, plant, long table, bookcase, corner sofa, sofa, long sofa, long rug, piano |
 | Hall | yes | - | rug, plant, bookcase, long bench, wardrobe, long rug, clothes rack, bookshelf |
 | Landing (Upstairs, two-grid cases only; the Hall's twin, night of 2026-12-10) | yes | - | the Hall's |
-| Garden | no | plant, tree, hedge, flower bed, rose bush, apple tree | stool, table, plant, tree, hedge, long bench, fence, picnic blanket, flower bed, rose bush, apple tree |
+| Garden | no | plant, tree, hedge, flower bed, flower bush, apple tree | stool, table, plant, tree, hedge, long bench, fence, picnic blanket, flower bed, flower bush, apple tree |
 | Garage | yes | car | car, ladder, crate, bin, paint pot, tool bench |
 
 | Object | Code | Can be on it | Squares |
@@ -673,7 +673,7 @@ see docs/process/DoneLog.md (2026-12-11, more22).
 | corner desk | 0 | no | 3 round a corner |
 | corner bench | 1 | yes | 3 round a corner |
 | flower bed | 2 | no | 3 round a corner |
-| rose bush | 3 | no | 1 |
+| flower bush | 3 | no | 1 |
 | apple tree | 4 | no | 1 |
 | crate | 5 | no | 1 |
 | bin | 6 | no | 1 |
@@ -1143,7 +1143,7 @@ Title words: Room Key, Luggage Cart, Suite, Guestbook, Trolley, Towel, Minibar, 
 | Bar | yes | counter, corner counter | stool, sofa, table, counter, corner counter, long sofa, piano, pool table |
 | Pool | no | air mattress, diving board, swim ring | air mattress, diving board, swim ring, beach ball, lane rope |
 | Kitchen | yes | corner counter, kitchen worktop | stool, table, corner counter, long table, corner bench, kitchen worktop |
-| Garden | no | plant, tree, hedge, flower bed, rose bush | stool, plant, tree, hedge, long bench, picnic blanket, flower bed, rose bush |
+| Garden | no | plant, tree, hedge, flower bed, flower bush | stool, plant, tree, hedge, long bench, picnic blanket, flower bed, flower bush |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -1172,7 +1172,7 @@ Title words: Room Key, Luggage Cart, Suite, Guestbook, Trolley, Towel, Minibar, 
 | flower bed | y | no | 3 round a corner |
 | swim ring | u | yes | 1 |
 | beach ball | z | no | 1 |
-| rose bush | 1 | no | 1 |
+| flower bush | 1 | no | 1 |
 | kitchen worktop | 0 | no | 2 in a line |
 | lane rope | 2 | no | 3 in a line |
 | reception desk | 3 | no | 2 in a line |
@@ -1194,7 +1194,7 @@ Title words: Picnic, Kite, Duck, Bandstand, Ice Cream, Squirrel, Frisbee, Wateri
 | Playground | no | swing, slide, seesaw | bench, swing, long bench, fence, slide, seesaw, hedge |
 | Pond | no | - | boat, raft, footbridge, reeds, duck, rock, waterfall |
 | Path | no | - | bench, bush, hedge, long bench, fence, flower bed, park bench |
-| Rose Garden | no | rose bush | bench, fountain, hedge, long bench, corner bench, flower bed, rose bush, bamboo |
+| Rose Garden | no | flower bush | bench, fountain, hedge, long bench, corner bench, flower bed, flower bush, bamboo |
 | Cafe | yes | table, counter, long table, corner counter | table, stool, counter, long table, corner counter, corner bench |
 
 | Object | Code | Can be on it | Squares |
@@ -1223,7 +1223,7 @@ Title words: Picnic, Kite, Duck, Bandstand, Ice Cream, Squirrel, Frisbee, Wateri
 | reeds | q | no | 3 round a corner |
 | duck | v | no | 1 |
 | rock | x | no | 1 |
-| rose bush | y | no | 1 |
+| flower bush | y | no | 1 |
 | park bench | 1 | yes | 3 in a line |
 | waterfall | 2 | no | 1 |
 | bamboo | 3 | no | 2 in a line |
@@ -1251,7 +1251,7 @@ Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait,
 | Dino Room | yes | skeleton | skeleton, plant, long bench, display case, corner bench |
 | Gift Shop | yes | display case | vase, plant, long bench, bookcase, display case, service counter |
 | Cafe | yes | table, counter, long table, corner counter | stool, table, plant, counter, long table, corner counter, corner bench |
-| Garden | no | plant, hedge, flower bed, rose bush | bench, statue, plant, long bench, hedge, fence, flower bed, rose bush |
+| Garden | no | plant, hedge, flower bed, flower bush | bench, statue, plant, long bench, hedge, fence, flower bed, flower bush |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -1273,7 +1273,7 @@ Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait,
 | display case | d | no | 2 in a line |
 | corner bench | e | yes | 3 round a corner |
 | flower bed | w | no | 3 round a corner |
-| rose bush | i | no | 1 |
+| flower bush | i | no | 1 |
 | service counter | j | no | 2 in a line |
 | fallen pillar | r | yes | 3 in a line |
 

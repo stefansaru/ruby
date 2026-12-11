@@ -643,7 +643,7 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'flower bed': false, 'food bowl': false, 'fountain': false, 'hedge': false,
   'ladder': false, 'street lamp': false,
   'palm': false, 'pig': false, 'plant': false,
-  'planter': false, 'rock pool': false, 'rose bush': false,
+  'planter': false, 'rock pool': false, 'flower bush': false,
   'scratching post': false,
   'skylight': false,
   'trough': false, 'umbrella': false,

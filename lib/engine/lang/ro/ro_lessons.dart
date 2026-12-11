@@ -53,14 +53,14 @@ const Map<String, String> roLessons = <String, String>{
       'Căsuțele au nume',
   'Columns and rows have numbers: columns from the left, rows from the top. {A} is on **{sq:B2}**.':
       'Coloanele și rândurile au numere: coloanele de la stânga, rândurile de sus. {A} este pe **{sq:B2}**.',
-  'Beside the rose bush':
-      'Lângă tufa de trandafiri',
-  '**Beside** means directly above, below, left or right, in the [[samearea|same area]]. Three squares are beside the rose bush.':
-      '**Lângă** înseamnă chiar deasupra, dedesubt, la stânga sau la dreapta, în [[samearea|aceeași zonă]]. Trei căsuțe sunt lângă tufa de trandafiri.',
+  'Beside the flower bush':
+      'Lângă tufa cu flori',
+  '**Beside** means directly above, below, left or right, in the [[samearea|same area]]. Three squares are beside the flower bush.':
+      '**Lângă** înseamnă chiar deasupra, dedesubt, la stânga sau la dreapta, în [[samearea|aceeași zonă]]. Trei căsuțe sunt lângă tufa cu flori.',
   'Place {B}':
       'Pune{B:lpe}',
-  '{B} was beside a rose bush and in **row 1**. Only one of the three squares is in row 1.':
-      '{B} era lângă o tufă de trandafiri și pe **rândul 1**. Doar una dintre cele trei căsuțe este pe rândul 1.',
+  '{B} was beside a flower bush and in **row 1**. Only one of the three squares is in row 1.':
+      '{B} era lângă o tufă cu flori și pe **rândul 1**. Doar una dintre cele trei căsuțe este pe rândul 1.',
   'Place {C}':
       'Pune{C:lpe}',
   '{C} was in the Hall, in column 3. The Hall has one square in column 3.':
@@ -542,8 +542,8 @@ const Map<String, String> roLessons = <String, String>{
       '**Vezi** o fântână dacă te uiți drept în sus, în jos, la stânga sau la dreapta și primul obiect pe care îl întâlnești este o fântână. De pe aceste două căsuțe se vede o fântână.',
   'What stops the view':
       'Ce oprește privirea',
-  'A wall stops the view, unless it has a door or window there. Any object stops it too: from these two squares, a wall or a bin hides the fountain. {Ones} do not.':
-      'Un perete oprește privirea, dacă nu are acolo o ușă sau o fereastră. Și orice obiect o oprește: de pe aceste două căsuțe, un perete sau un coș de gunoi ascunde fântâna. {Ones:le} nu o opresc.',
+  'A wall stops the view, unless it has a window or an open door there. Any object stops it too: from these two squares, a wall or a bin hides the fountain. {Ones} do not.':
+      'Un perete oprește privirea, dacă nu are acolo o fereastră sau o ușă deschisă. Și orice obiect o oprește: de pe aceste două căsuțe, un perete sau un coș de gunoi ascunde fântâna. {Ones:le} nu o opresc.',
   'Where {A} was':
       'Unde era {A}',
   // "Mai la stânga decât", with no "pe o coloană" (owner, 2026-12-03,
@@ -622,15 +622,15 @@ const Map<String, String> roLessons = <String, String>{
       'Este o singură minciună și este una dintre afirmațiile {A:gen}. Tot ce spun {B} și {C} este adevărat.',
   'In the Hall, in a corner of the [[grid|grid]].':
       'În hol, într-un colț al [[grid|grilei]].',
-  'Beside a rose bush, in row 2.':
-      'Lângă o tufă de trandafiri, pe rândul 2.',
+  'Beside a flower bush, in row 2.':
+      'Lângă o tufă cu flori, pe rândul 2.',
   'Which one is the lie?':
       'Care este minciuna?',
   "The stools: one is in {C}'s row and the other in {B}'s row. {A} was on neither. So 'on a stool' is the lie.":
       'Un taburet este pe rândul {C:gen}, iar celălalt pe rândul {B:gen}. {A} nu era pe niciunul. Deci „pe un taburet” este minciuna.',
   // owner, 2026-12-06 (review walkthrough): the English changed.
-  "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a rose bush blocks the square in column 4.":
-      'Deci afirmația {A:gen}, „pe rândul 1”, este adevărată. Coloanele 1 și 3 sunt ocupate, iar o tufă de trandafiri blochează căsuța de pe coloana 4.',
+  "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a flower bush blocks the square in column 4.":
+      'Deci afirmația {A:gen}, „pe rândul 1”, este adevărată. Coloanele 1 și 3 sunt ocupate, iar o tufă cu flori blochează căsuța de pe coloana 4.',
   'Row 3 and column 4 are left.':
       'Au rămas rândul 3 și coloana 4.',
   'When you are stuck':
@@ -655,9 +655,9 @@ const Map<String, String> roLessons = <String, String>{
       'Oricare ar fi căsuțele lor, {A} și {B} ocupă coloanele 1 și 2, fiecare pe altă coloană. Nimeni altcineva nu poate sta pe aceste două coloane.',
   'Only one can reach row 4':
       'Doar unul ajunge la rândul 4',
-  'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
+  'Every row holds someone. In row 4, a potted plant and two flower bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
       // owner, 2026-12-06 (review walkthrough).
-      'Pe fiecare rând este cineva. Pe rândul 4, o plantă în ghiveci și două tufe de trandafiri lasă două căsuțe, amândouă pe coloanele 1 și 2. Deci este {A} sau {B}, iar {B} nu are niciun covor rotund acolo. Este {A}.',
+      'Pe fiecare rând este cineva. Pe rândul 4, o plantă în ghiveci și două tufe cu flori lasă două căsuțe, amândouă pe coloanele 1 și 2. Deci este {A} sau {B}, iar {B} nu are niciun covor rotund acolo. Este {A}.',
   'The stool in row 4.':
       'Taburetul de pe rândul 4.',
   "Column 2 is {A}'s now. {B} takes the round rug in column 1.":
@@ -667,10 +667,10 @@ const Map<String, String> roLessons = <String, String>{
       'O singură căsuță liberă',
   'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
       'Și pe rândul 2 trebuie să fie cineva. Coloanele 1 și 2 sunt deja ocupate, iar șemineul și o plantă în ghiveci blochează alte două căsuțe. Mai rămâne una singură. Acolo se află cineva sau {V}, chiar dacă nu știi încă cine sau ce se află acolo. Așadar, nimeni altcineva nu poate fi în coloana 5.',
-  'Beside a rose bush':
-      'Lângă o tufă de trandafiri',
-  "{D} was beside a rose bush. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.":
-      '{D} era lângă o tufă de trandafiri. În grădină, patru căsuțe sunt lângă o tufă de trandafiri. Rândul 3 este al {B:gen}, iar coloana 5 nu mai e bună.',
+  'Beside a flower bush':
+      'Lângă o tufă cu flori',
+  "{D} was beside a flower bush. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.":
+      '{D} era lângă o tufă cu flori. În grădină, patru căsuțe sunt lângă o tufă cu flori. Rândul 3 este al {B:gen}, iar coloana 5 nu mai e bună.',
   'One of the four is left.':
       'A rămas una dintre cele patru.',
   '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the fireplace, and {C} was not beside a fireplace.':

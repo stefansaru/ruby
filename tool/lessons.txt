@@ -6,7 +6,7 @@ area G Garden
 area H Hall
 kind c sit stool
 kind t block fireplace
-kind e block rose bush
+kind e block flower bush
 grid Home 4 4
 K.. K.. G.. G..
 K.. Kc. G.. Ge.
@@ -333,7 +333,7 @@ area G Garden
 area H Hall
 kind c sit stool
 kind t block fireplace
-kind e block rose bush
+kind e block flower bush
 grid Home 4 4
 K.. K.. G.. Ge.
 K.. Kc. G.. Ge.
@@ -360,7 +360,7 @@ area B Bedroom
 area G Garden
 kind c sit stool
 kind r sit round rug
-kind e block rose bush
+kind e block flower bush
 kind t block fireplace
 kind p block plant
 grid Home 5 5

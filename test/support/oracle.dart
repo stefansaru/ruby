@@ -98,6 +98,11 @@ class Oracle {
           final (dr, dk) = _step[t[4]]!;
           // An opening belongs to both squares it joins.
           openings.add(((g, r, k), (g, r + dr, k + dk), t[5] == 'door'));
+          // "A closed door stops the view like the wall around it"
+          // (GEN-097): written as a seventh word.
+          if (t.length > 6 && t[6] == 'closed') {
+            shut.add(((g, r, k), (g, r + dr, k + dk)));
+          }
         // `silent` is the line of what the case is about; `victim` its
         // keyword until 2026-12-02, still in texts not yet written again.
         case 'person' || 'silent' || 'victim':
@@ -161,6 +166,9 @@ class Oracle {
   final List<String> gridNames = <String>[];
   final List<List<List<OracleSquare?>>> grids = <List<List<OracleSquare?>>>[];
   final List<(Sq, Sq, bool)> openings = <(Sq, Sq, bool)>[];
+
+  /// The closed doors, by the two squares each joins (GEN-097).
+  final List<(Sq, Sq)> shut = <(Sq, Sq)>[];
   final List<OraclePerson> people = <OraclePerson>[];
   final List<String> clueLines = <String>[];
   final List<String> extraLines = <String>[];
@@ -233,6 +241,14 @@ class Oracle {
       ((Sq, Sq, bool) o) =>
           (door == null || o.$3 == door) &&
           ((o.$1 == s && o.$2 == n) || (o.$1 == n && o.$2 == s)),
+    );
+  }
+
+  /// "A closed door stops the view like the wall around it" (GEN-097).
+  bool _shut(Sq s, (int, int) d) {
+    final n = _next(s, d);
+    return shut.any(
+      ((Sq, Sq) o) => (o.$1 == s && o.$2 == n) || (o.$1 == n && o.$2 == s),
     );
   }
 
@@ -332,13 +348,16 @@ class Oracle {
       case 'sees':
         // "Looking straight up, down, left or right, the first object met
         // is of that kind. Any object stops the view behind it. A wall
-        // stops the view unless it has a door or window at that point.
-        // The object on the person's own square does not count."
+        // stops the view unless it has a window or an open door at that
+        // point (GEN-097). The object on the person's own square does not
+        // count."
         return (Sq s) => _four.any(((int, int) d) {
           var here = s;
           while (true) {
             if (_outline(here, d)) return false;
-            if (_wall(here, d) && !_opening(here, d)) return false;
+            if (_wall(here, d) && (!_opening(here, d) || _shut(here, d))) {
+              return false;
+            }
             here = _next(here, d);
             final kind = at(here)!.kind;
             // The person looks over the object they are on.

@@ -439,12 +439,22 @@ class _Parser {
   }
 
   void _opening(List<String> t) {
-    if (t.length != 6) fail('open <grid> <row> <col> N|E|S|W door|window');
+    // A seventh word "closed" makes a closed door (GEN-097); a door without
+    // it is open, as every door was until 2026-12-11.
+    if (t.length != 6 && !(t.length == 7 && t[6] == 'closed')) {
+      fail('open <grid> <row> <col> N|E|S|W door|window [closed]');
+    }
     final cell = _cell(_gridIndex(t[1]), number(t[2]), number(t[3]));
     final side = 'NESW'.indexOf(t[4]);
     if (side < 0 || t[4].length != 1) fail('side is N, E, S or W');
     if (t[5] != 'door' && t[5] != 'window') fail('door or window');
-    final opening = Opening(cell, Side.values[side], isDoor: t[5] == 'door');
+    if (t.length == 7 && t[5] != 'door') fail('only a door is closed');
+    final opening = Opening(
+      cell,
+      Side.values[side],
+      isDoor: t[5] == 'door',
+      closed: t.length == 7,
+    );
     if (openings.any(
       (Opening o) => o.cell == opening.cell && o.side == opening.side,
     )) {
@@ -927,7 +937,8 @@ String writeCase(CaseDef c) {
     final x = c.cells[o.cell];
     b.writeln(
       'open ${c.grids[x.grid].name} ${x.row + 1} ${x.col + 1} '
-      '${'NESW'[o.side.index]} ${o.isDoor ? 'door' : 'window'}',
+      '${'NESW'[o.side.index]} ${o.isDoor ? 'door' : 'window'}'
+      '${o.closed ? ' closed' : ''}',
     );
   }
   for (final p in c.people) {

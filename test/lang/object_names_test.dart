@@ -1,9 +1,9 @@
 // GEN-069: no two object names one could take for the other (owner,
 // 2026-12-04, problems 73 and 77: "I think bookshelf and bookcase are
-// ambiguous"; in Romanian the rose bush was "trandafir" and the plain bush
+// ambiguous"; in Romanian the flower bush was "trandafir" and the plain bush
 // "tufiș", and "the cat was beside a bush" was read as either). Within a
 // language, two kinds of one place never have the same name, and neither
-// name holds the other's words in a row ("bush" in "rose bush").
+// name holds the other's words in a row ("bush" in "flower bush").
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
@@ -20,7 +20,7 @@ List<String> wordsOf(String name) => name
     .toList();
 
 /// True when the words of [inner] stand, in a row, among the words of
-/// [outer]: "bush" in "rose bush", not "estante" in "estantería".
+/// [outer]: "bush" in "flower bush", not "estante" in "estantería".
 bool holds(List<String> outer, List<String> inner) {
   if (inner.isEmpty || inner.length > outer.length) return false;
   for (var i = 0; i + inner.length <= outer.length; i++) {
@@ -164,7 +164,7 @@ void main() {
   tearDown(dropTestWordings);
 
   test('GEN-069 the check sees a name inside another, word by word', () {
-    expect(holds(wordsOf('rose bush'), wordsOf('bush')), isTrue);
+    expect(holds(wordsOf('flower bush'), wordsOf('bush')), isTrue);
     expect(holds(wordsOf('small bookshelf'), wordsOf('bookcase')), isFalse);
     expect(holds(wordsOf('estantería pequeña'), wordsOf('estante')), isFalse);
     expect(holds(wordsOf('Pasăre de jucărie'), wordsOf('pasăre')), isTrue);
@@ -176,7 +176,7 @@ void main() {
       final w = speak(language);
       for (final (String a, String b) in <(String, String)>[
         ('bookshelf', 'bookcase'),
-        ('bush', 'rose bush'),
+        ('bush', 'flower bush'),
       ]) {
         final x = wordsOf(w.name(NameKind.object, a));
         final y = wordsOf(w.name(NameKind.object, b));

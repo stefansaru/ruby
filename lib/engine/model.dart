@@ -159,12 +159,28 @@ class Cell {
   final String instance;
 }
 
-/// A door or window on one side of a square.
+/// A door or window on one side of a square. A door is open or closed
+/// (GEN-097; owner, 2026-12-11: "you can see through it if it's open
+/// only"): a window and an open door let the view through their wall, a
+/// closed door stops it as the wall does. Whoever stands on either side of
+/// any of them is in front of it.
 class Opening {
-  const Opening(this.cell, this.side, {required this.isDoor});
+  const Opening(
+    this.cell,
+    this.side, {
+    required this.isDoor,
+    this.closed = false,
+  }) : assert(isDoor || !closed, 'a window is never closed');
   final int cell;
   final Side side;
   final bool isDoor;
+
+  /// A closed door (GEN-097). Never true of a window.
+  final bool closed;
+
+  /// The same door, [closed] or open; a window stays as it is.
+  Opening withClosed(bool closed) =>
+      Opening(cell, side, isDoor: isDoor, closed: isDoor && closed);
 }
 
 /// "C" for the third column, in the notation of the tools and of lesson
@@ -559,6 +575,16 @@ class CaseDef {
   bool isWall(int cell, Side side) {
     final n = neighbor(cell, side);
     return n < 0 || cells[n].area != cells[cell].area;
+  }
+
+  /// The view passes from [cell] across its [side] (GEN-097): no wall is
+  /// there, or the wall has a window or an open door just there. The
+  /// outline of the grid stops it always.
+  bool viewPasses(int cell, Side side) {
+    if (neighbor(cell, side) < 0) return false;
+    if (!isWall(cell, side)) return true;
+    final o = openingAt(cell, side);
+    return o != null && !o.closed;
   }
 
   /// The opening on this side of this square, seen from either side.

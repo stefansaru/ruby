@@ -398,13 +398,13 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     null,
     'skalnych jeziorkach',
   ),
-  'rose bush': Thing(
+  'flower bush': Thing(
     G.pn,
-    'krzewy róż',
-    'krzewów róż',
-    'krzewy róż',
+    'krzewy z kwiatami',
+    'krzewów z kwiatami',
+    'krzewy z kwiatami',
     null,
-    'krzewach róż',
+    'krzewach z kwiatami',
   ),
   'safe': Thing(G.pn, 'sejfy', 'sejfów', 'sejfy', null, 'sejfach'),
   'scratching post': Thing(
@@ -690,7 +690,7 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'narożnej ladzie',
   ),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
-  // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). Agent draft.
+  // bookshelf / wide bookcase, flower bush / berry bush; GEN-069). Agent draft.
   // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
   // standing up, "Every language"); "wide" until then. Agent draft.
   'bookcase': Thing(
@@ -787,7 +787,12 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'narożnej ławce',
   ),
   'flower bed': Thing(G.m, 'klomb', 'klombu', 'klomb'),
-  'rose bush': Thing(G.m, 'krzew róży', 'krzewu róży', 'krzew róży'),
+  'flower bush': Thing(
+    G.m,
+    'krzew z kwiatami',
+    'krzewu z kwiatami',
+    'krzew z kwiatami',
+  ),
   'apple tree': Thing(G.f, 'jabłoń', 'jabłoni', 'jabłoń', 'na', 'jabłoni'),
   'crate': Thing(G.f, 'skrzynia', 'skrzyni', 'skrzynię', 'na', 'skrzyni'),
   'bin': Thing(G.m, 'kosz', 'kosza', 'kosz'),

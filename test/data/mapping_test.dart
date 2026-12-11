@@ -587,7 +587,7 @@ void main() {
         expect(w.name(NameKind.area, 'Suite'), 'Suite');
         expect(w.forms(NameKind.area, 'Attic')['in'], 'in the Attic');
         for (final name in <String>[
-          'rose bush', 'dune', 'duck', 'beach ball', 'big rock', //
+          'flower bush', 'dune', 'duck', 'beach ball', 'big rock', //
         ]) {
           expect(w.name(NameKind.object, name), name);
         }

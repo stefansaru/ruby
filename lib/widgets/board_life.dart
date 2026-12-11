@@ -128,7 +128,7 @@ const Set<String> crownKinds = <String>{
 
 /// Where a butterfly or a bee visits: a flowering plant.
 const Set<String> flowerKinds = <String>{
-  'rose bush',
+  'flower bush',
   'flower bed',
   'flower stall',
 };
@@ -140,7 +140,7 @@ const Set<String> snailKinds = <String>{
   'plant',
   'planter',
   'bush',
-  'rose bush',
+  'flower bush',
   'flower bed',
 };
 

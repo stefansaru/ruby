@@ -149,12 +149,13 @@ class GridLight {
       }
     }
     daylight.addAll(seats);
-    // A door joins the rooms on its two sides for the light.
+    // An open door joins the rooms on its two sides for the light; a closed
+    // one does not (GEN-097).
     final through = <int, Set<int>>{
       for (var a = 0; a < c.areas.length; a++) a: <int>{a},
     };
     for (final o in c.openings) {
-      if (!o.isDoor) continue;
+      if (!o.isDoor || o.closed) continue;
       final n = c.neighbor(o.cell, o.side);
       if (n < 0) continue;
       final a = c.cells[o.cell].area;

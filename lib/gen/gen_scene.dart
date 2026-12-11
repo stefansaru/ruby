@@ -932,6 +932,24 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
                   squares.every((s) => outside(s.$1, s.$2 + 1));
             }
 
+            // A counter never shows the player its back: never across its
+            // room's bottom wall (GEN-098); it takes another place.
+            bool front(List<(int, int)> w) =>
+                !counterKinds.contains(kind.name) ||
+                !counterOnBottomWall(
+                  <(int, int)>[
+                    (r, k),
+                    for (final (dr, dc) in w) (r + dr, k + dc),
+                  ],
+                  (int rr, int kk) =>
+                      rr < 0 ||
+                      kk < 0 ||
+                      rr >= rows ||
+                      kk >= cols ||
+                      !has[rr][kk] ||
+                      areaOf[rr][kk] != first + a,
+                );
+
             // A window seat has its window on an outer wall of its room
             // indoors (GEN-080): above it lying across, left or right of it
             // standing. Never in a room outdoors.
@@ -1000,6 +1018,7 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
                   mounts(w) &&
                   backs(w) &&
                   backOnWall(w) &&
+                  front(w) &&
                   window(w) &&
                   crosses(w) &&
                   apart(w),
@@ -1342,7 +1361,12 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       planned.addAll(doors);
     }
   }
-  final openings = _drawOpenings(scene, areaSpecs, rnd, planned: planned);
+  // Each door open or closed (GEN-097), by a hash of the case and the
+  // door's place: no random call, so the rest of the draw falls as it did.
+  final openings = <Opening>[
+    for (final o in _drawOpenings(scene, areaSpecs, rnd, planned: planned))
+      o.withClosed(doorClosed(scene.id, o.cell, o.side)),
+  ];
   final solution = _drawPlacement(scene, rnd);
   if (solution == null) return null;
   return CaseDef(
@@ -1483,6 +1507,24 @@ List<Person> _christmasPeople(
 /// where no window took the wall. Until that evening a room had one
 /// window at most, with a 45% chance, on the outline only, and kept it
 /// only when a clue used it.
+/// Of every hundred doors, about how many are closed (GEN-097; owner,
+/// 2026-12-11, open and closed doors: "you can see through it if it's open
+/// only"). Two in five: enough closed doors that the rule matters, enough
+/// open ones that a statement still sees through a door.
+const int closedDoorPercent = 40;
+
+/// Whether the door on [side] of [cell] in the case [id] is closed
+/// (GEN-097): an FNV-1a hash of the three, under [closedDoorPercent]. Not
+/// a draw of the case's random numbers, so adding the rule moved no other
+/// choice of a draw.
+bool doorClosed(String id, int cell, Side side) {
+  var h = 0x811c9dc5;
+  for (final unit in '$id/$cell/${side.index}'.codeUnits) {
+    h = ((h ^ unit) * 0x01000193) & 0xffffffff;
+  }
+  return h % 100 < closedDoorPercent;
+}
+
 List<Opening> _drawOpenings(
   CaseDef c,
   List<AreaSpec> specs,

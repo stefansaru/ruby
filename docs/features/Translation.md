@@ -620,8 +620,8 @@ problems of that day); every language says the same:
 
 - **No two object names one could take for the other** (GEN-069; owner, problems 73
   and 77: "I think bookshelf and bookcase are ambiguous. Maybe use "small bookshelf" and
-  "wide bookcase" or similar"; in Romanian the rose bush was "trandafir" and the plain
-  bush "tufiș", and "the cat was beside a bush" was read as the rose bush). Ruling by
+  "wide bookcase" or similar"; in Romanian the flower bush was "trandafir" and the plain
+  bush "tufiș", and "the cat was beside a bush" was read as the flower bush). Ruling by
   multiple choice, "Rename, all languages". The kinds keep their ids; only the names
   change:
 
@@ -630,7 +630,7 @@ problems of that day); every language says the same:
   | bookshelf | small bookshelf | raft mic de cărți | estantería pequeña | petite bibliothèque | mała półka na książki | estante pequena |
   | bookcase | wide bookcase | dulap lat cu cărți | estantería ancha | bibliothèque large | szeroka biblioteczka | estante larga |
   | bush | berry bush | tufiș cu boabe | arbusto de bayas | buisson à baies | krzak z jagodami | arbusto de bagas |
-  | rose bush | rose bush | tufă de trandafiri | rosal | rosier | krzew róży | roseira |
+  | flower bush | flower bush | tufă de trandafiri | rosal | rosier | krzew róży | roseira |
 
   The plain bush is drawn with red berries. All but English and Romanian are agent
   drafts (TODO 142). **Since 2026-12-07** the bookcase is "tall" in every language
@@ -995,7 +995,7 @@ solved line; Santa and Mrs Claus local ("Babbo Natale", "Mamma Natale").
 `it_part3_chatgpt.md` (about 200 rows, "needs fixes" in all three). About 148 applied (among
 them "quelli **con** il cappello", "Dichiarazione di **Anna**:", "in questa casella non c'è
 nessuna sedia", the grid name in «», the snow globe "sfera di neve" (not a snowball), the toy
-drum "tamburo giocattolo" (not a tambourine), the rose bush "cespuglio di rose", the glossary
+drum "tamburo giocattolo" (not a tambourine), the flower bush "cespuglio di rose", the glossary
 and most lesson lines); 52 not applied and 12 notes on the English are in
 `output/translation/ai/it_owner_list.md` (TODO 265).
 

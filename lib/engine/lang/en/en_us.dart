@@ -146,10 +146,10 @@ const Map<String, String> usLessons = <String, String>{
       'above, below, left and right of that square hold a trash can, in the '
       '[[samearea|same area]]. Only one square has a trash can above and a '
       'trash can below.',
-  'A wall stops the view, unless it has a door or window there. Any object '
+  'A wall stops the view, unless it has a window or an open door there. Any object '
           'stops it too: from these two squares, a wall or a bin hides the '
           'fountain. {Ones} do not.':
-      'A wall stops the view, unless it has a door or window there. Any object '
+      'A wall stops the view, unless it has a window or an open door there. Any object '
       'stops it too: from these two squares, a wall or a trash can hides the '
       'fountain. {Ones} do not.',
 };

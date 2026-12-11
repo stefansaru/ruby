@@ -118,7 +118,7 @@ Shaped from the drawing, flattened, leaning away from the nearest light of its r
 | weather | the areas in the open | below |
 
 **Creatures** (`LifePlan`): a sparrow on a tree's or a hedge's crown, a butterfly and a bee at a
-flowering plant (rose bush, flower bed, flower stall), a snail at the foot of a hedge, a fence or a
+flowering plant (flower bush, flower bed, flower stall), a snail at the foot of a hedge, a fence or a
 plant (not on sand). At most one an area and three a board: the areas with plants are dealt round
 three slots, each showing one creature at a time for 8 to 20 s and then none for 10 to 30 s. The
 sparrow hops and flaps now and then and flies off; the butterfly flies its figure of eight; the bee

@@ -177,7 +177,7 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'plant': EsNoun.fp('plantas en maceta'),
   'planter': EsNoun.fp('jardineras'),
   'rock pool': EsNoun.fp('charcas entre rocas'),
-  'rose bush': EsNoun.mp('rosales'),
+  'flower bush': EsNoun.mp('arbustos de flores'),
   'safe': EsNoun.fp('cajas fuertes'),
   'scratching post': EsNoun.mp('rascadores'),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -243,7 +243,7 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'blackboard': EsNoun.f('pizarra'),
   'boat': EsNoun.f('barca'),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
-  // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). Agent draft.
+  // bookshelf / wide bookcase, flower bush / berry bush; GEN-069). Agent draft.
   // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
   // standing up, "Every language"); "wide" until then. Agent draft.
   'bookcase': EsNoun.f('estantería alta'),
@@ -442,7 +442,7 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'rickshaw': EsNoun.m('rickshaw'),
   // agent draft 2026-12-11 (owner: no vague object names)
   'small rock': EsNoun.f('roca pequeña'),
-  'rose bush': EsNoun.m('rosal'),
+  'flower bush': EsNoun.m('arbusto de flores'),
   // agent draft 2026-12-11 (owner: no vague object names)
   'round rug': EsNoun.f('alfombra redonda'),
   'sack': EsNoun.m('saco'),
