@@ -1013,6 +1013,10 @@ in docs/History.md). Every item named here says what is left.
     (the apple tree) and each arm of an L from its own (the hedge). Waiting: the art agent's
     `candle_f1..f3`, `fountain_f1..f3`, the tops redrawn at their real size, the hedge's corner
     pieces; the owner's look on the phone. docs/features/BoardLife.md 10.
+  - **Done 2026-12-11 (the rulings on those pictures):** waves born small that travel one
+    way and fade, no glints; the forest floor two steps lighter; paving for path floors in
+    built places, gravel in nature; the tops one a square, kept. BoardLife.md 11, pictures
+    `output/scratch/more33/`.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

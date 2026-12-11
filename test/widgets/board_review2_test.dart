@@ -1,6 +1,6 @@
 // The owner's second phone review of 2026-12-11 (TODO.md, "The second phone
-// review"; docs/features/BoardLife.md, section 10): the water's sway, rim and
-// glints, the floats' reflections, the bird facing its way, the snails on
+// review"; docs/features/BoardLife.md, sections 10 and 11): the waves' lives,
+// the shore, the floats' reflections, the bird facing its way, the snails on
 // the grass and after rain, the drawn frames of a flame at random, the
 // flicker of a flame's light, the tops at their real size on the top of
 // their table, the diving board's paved foot, the plank bridge centred, the
@@ -88,47 +88,65 @@ solution A=1:1:3 B=1:3:2 D=1:2:1
 ''';
 
 void main() {
-  test('APP-UX-038 the waves sway left and right, a little, smoothly, and '
-      'drift on very slowly; the glints rise and fade, never blink', () {
+  test('APP-UX-038 a wave is born small, grows, travels one way a few '
+      'pixels and shrinks and fades at the end of its travel, never turning '
+      'back; then it is born again elsewhere, the waves out of step', () {
     const area = FloorArea(0, 32, 96, 64, 4242);
-    var swayed = false;
-    for (var t = 0.0; t < 30; t += 0.04) {
-      final now = wavesOf(area, 6, t);
-      final next = wavesOf(area, 6, t + 0.04);
-      for (var i = 0; i < now.length; i++) {
-        final dx = next[i].x - now[i].x;
-        if (dx < 0 && dx > -1) swayed = true;
-        // Never a jump in the open water: a step is a small part of a
-        // pixel, unless the wave goes round outside the box.
-        if (dx.abs() > 1) {
-          expect(now[i].x, greaterThanOrEqualTo(area.left + area.width - 2));
-        } else {
-          expect(dx.abs(), lessThan(0.2), reason: 'smooth');
+    final n = waveCount(6);
+    var lives = 0;
+    final bothWays = <double>{};
+    for (var i = 0; i < n; i++) {
+      Wave? last;
+      double? way;
+      double? start;
+      for (var t = 0.0; t < 40; t += 0.04) {
+        final w = waveAt(area, 6, i, t);
+        if (w == null) {
+          if (last != null) {
+            // It ended small and faint.
+            expect(last.length, lessThan(1.6), reason: 'wave $i at $t');
+            expect(last.alpha, lessThan(0.25));
+            lives++;
+          }
+          last = null;
+          way = null;
+          continue;
         }
-        expect((next[i].y - now[i].y).abs(), lessThan(0.05));
+        expect(w.alpha, inInclusiveRange(0, 1));
+        if (last == null) {
+          // Born small and faint.
+          if (t > 0) {
+            expect(w.length, lessThan(1.6), reason: 'wave $i at $t');
+            expect(w.alpha, lessThan(0.25));
+          }
+          start = w.x + w.length / 2;
+        } else {
+          final moved = (w.x + w.length / 2) - (last.x + last.length / 2);
+          expect(moved.abs(), lessThan(0.15), reason: 'smooth');
+          expect((w.length - last.length).abs(), lessThan(0.4));
+          if (moved.abs() > 1e-9) {
+            final now = moved.sign;
+            // Never back the other way within a life.
+            if (way != null) expect(now, way, reason: 'wave $i at $t');
+            way = now;
+            bothWays.add(now);
+          }
+          expect(
+            ((w.x + w.length / 2) - start!).abs(),
+            lessThanOrEqualTo(waveTravelMost / 2 + 0.01 + waveTravelMost / 2),
+          );
+        }
+        last = w;
       }
     }
-    expect(swayed, isTrue, reason: 'back to the left now and then');
-    expect(waveFastest, lessThanOrEqualTo(0.3));
-    // The glints: none still; when shown, they rise and fall smoothly.
-    const squares = <(int, int)>[(1, 0), (1, 1), (1, 2)];
-    expect(glintsOf(squares, 7, null), isEmpty);
-    var seen = 0;
-    for (var t = 0.0; t < 20; t += 0.04) {
-      final now = <(double, double), double>{
-        for (final (x, y, a) in glintsOf(squares, 7, t)) (x, y): a,
-      };
-      final next = <(double, double), double>{
-        for (final (x, y, a) in glintsOf(squares, 7, t + 0.04)) (x, y): a,
-      };
-      for (final MapEntry(key: at, value: a) in now.entries) {
-        seen++;
-        expect(a, inInclusiveRange(0, 1));
-        // From one frame to the next: at most a little brighter or dimmer.
-        expect(((next[at] ?? 0) - a).abs(), lessThan(0.15), reason: '$t');
-      }
-    }
-    expect(seen, greaterThan(0));
+    expect(lives, greaterThan(n), reason: 'born again');
+    expect(bothWays, <double>{-1, 1}, reason: 'some go left, some right');
+    // At any moment some are seen, not all at the same stage.
+    final seen = wavesOf(area, 6, 17.3);
+    expect(seen.length, inInclusiveRange(1, n));
+    expect(seen.map((Wave w) => w.length).toSet().length, greaterThan(1));
+    // Still: every wave at the middle of its life, full.
+    expect(wavesOf(area, 6, null), hasLength(n));
   });
 
   test('APP-UX-038 the water has still streaks, level, and a shore all round '
@@ -506,7 +524,20 @@ solution A=1:3:1 B=1:2:3 D=1:1:2
       for (var y = 0; y < 64; y++)
         for (var x = 0; x < 64; x++) floorPixel('forest', x, y, area),
     };
-    expect(forest, containsAll(<int>[FloorInk.green1, FloorInk.green2]));
+    // Two steps lighter than first painted (owner, the same evening).
+    expect(forest, containsAll(<int>[FloorInk.green2, FloorInk.green3]));
+    expect(forest.contains(FloorInk.green1), isFalse);
+    // Paving in the built places, gravel in nature.
+    expect(pathOf('london'), pavedPath);
+    expect(pathOf('school'), pavedPath);
+    expect(pathOf('park'), 'path');
+    expect(pathOf('farm'), 'path');
+    final paving = <int>{
+      for (var y = 0; y < 64; y++)
+        for (var x = 0; x < 64; x++) floorPixel(pavedPath, x, y, area),
+    };
+    expect(paving, containsAll(<int>[FloorInk.taupe1, FloorInk.taupe2]));
+    expect(paving.length, lessThanOrEqualTo(8));
     expect(
       forest.intersection(<int>{FloorInk.wood2, FloorInk.pine0}),
       isNotEmpty,

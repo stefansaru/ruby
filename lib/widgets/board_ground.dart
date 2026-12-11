@@ -190,8 +190,9 @@ class BoardGround {
     });
   }
 
-  /// The water at [t] (at rest when still): its shore, its swaying waves
-  /// and its glints (`paintWaves`); only with the art loaded.
+  /// The water at [t] (at rest when still): its shore and its waves, each
+  /// born, travelling one way and fading (`paintWaves`); only with the art
+  /// loaded.
   void paintWater(Canvas canvas, Rect board, double? t) {
     if (art == null) return;
     paintWaves(
@@ -202,7 +203,6 @@ class BoardGround {
       board.topLeft,
       g.cell / gridArt,
       shore: shore,
-      squares: wet,
     );
   }
 

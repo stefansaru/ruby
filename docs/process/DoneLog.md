@@ -2640,3 +2640,8 @@ phone; committed and pushed.
   from its own foot (Normal 98's hedge). APP-UX-038 point 7, docs/features/BoardLife.md 10,
   docs/ArtStyle.md 10.2, 11, 12 and 18. Tests: `test/widgets/board_review2_test.dart`,
   `board_ground_test.dart`. Pictures and GIFs: `output/scratch/more26/`.
+- **The rulings on the second review's pictures (owner, 2026-12-11, late evening):** waves that
+  live (born small, travel a few pixels one way, shrink and fade, born again elsewhere; no
+  glints), the forest floor two steps lighter, stone paving for path floors in built places
+  (school, Flower Market, Paris, Cairo, Indian Street, London), gravel in nature. BoardLife.md
+  11; GIFs `output/scratch/more33/`.
