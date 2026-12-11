@@ -1028,6 +1028,21 @@ in docs/History.md). Every item named here says what is left.
     (drawings renamed; the area key "Rose Garden" kept); a **counter never against its
     room's bottom wall** (GEN-098, Easy 81). Left: the open door's drawing (art agent);
     until then open and closed doors look the same on the board.
+  - **Ruled on the art branch's sheets (`output/scratch/more27/`) the same evening:** the
+    open door at 40 degrees: "It looks like shit. Please draw wider, 60 degrees"; the
+    flower bush pink and white as drawn; the tops' place on the table right as drawn; the
+    berry bush's berries drawn round (they read as flowers); frames for `candle_2` and
+    `fountain_2` too; "The rope still looks like shit. Maybe we can draw something else
+    instead?", then by multiple choice the **deck hatch** in place of the rope coil on
+    both ships (a kind one can be on: "Bea is on the hatch"; renamed in every language,
+    packs remade).
+  - **Ruled on the board branch's pictures (`output/scratch/more26/`) the same evening:**
+    the forest floor lighter (the dark pine disappeared on it); gravel for paths in nature,
+    **stone paving in towns** and stations; one table top per square as made; the water:
+    "short waves are okay perhaps but make them appear and dissapear. so they go left and
+    right. when these reach their rightmost point they should dissappear rather than
+    starting to go the other way around left. similar when they go left. they should
+    appear gradually small move and then dissappear. Let's see how this looks".
   - **Ruled on the rules branch's questions the same evening:** "More door clues" (the
     generator favours "see" statements whose truth turns on a door, open or closed: only
     82 did, mostly on an open one); lesson 11's new line approved ("A wall stops the
@@ -1087,6 +1102,16 @@ in docs/History.md). Every item named here says what is left.
     hair, sitting low, with no outline; the ears flat blocks at uneven heights; a pink
     pixel under the lips; the eyes on uneven rows; skin in the hairline: all sent to the
     auditor for every head, every hat wider than the widest head).
+  - The validator's verdict (`output/scratch/more29/validation.md`): the 23 objects and
+    wide pieces pass; 51 of the 52 heads, 7 of the Christmas cast and 22 of the 26 looks
+    rejected, mostly for features lost on the 29 px canvas (Anna's afro, Otto's
+    moustache, Mia's beads, the collars, the elves' ears). Asked on
+    `output/scratch/more29/head_size_48_vs_29.png`, the owner: "I think 29 pix, but might
+    need to regenerate all of them using chatgpt and gemini". So heads stay on the board's
+    own pixel (29 px), and every head, the Christmas cast's faces and the looks are drawn
+    again from AI sheets (ChatGPT and Gemini, the better of the two per head), reduced to
+    29 px and touched up by hand to the template and style C, each person keeping their
+    identity (hair, beard, collar colour); validated again before merging.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,
