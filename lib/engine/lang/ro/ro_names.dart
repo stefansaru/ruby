@@ -229,6 +229,17 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'wardrobe': RoNoun('p', 'șifoniere', 'șifonierele'),
   'washer': RoNoun('p', 'mașini de spălat', 'mașinile de spălat'),
   'washing line': RoNoun('p', 'frânghii de rufe', 'frânghiile de rufe'),
+  // The kinds the Steam Train and the Grand Hotel bring to Cats mode
+  // (2026-12-11; agent draft, TODO 142).
+  'dining table': RoNoun('p', 'mese de restaurant', 'mesele de restaurant'),
+  'trunk stack': RoNoun('p', 'stive de cufere', 'stivele de cufere'),
+  'bar counter': RoNoun('p', 'tejghele de bar', 'tejghelele de bar'),
+  'pool table': RoNoun('p', 'mese de biliard', 'mesele de biliard'),
+  'serving trolley': RoNoun('p', 'cărucioare de servire', 'cărucioarele de servire'),
+  'coal heap': RoNoun('p', 'grămezi de cărbune', 'grămezile de cărbune'),
+  'diving board': RoNoun('p', 'trambuline', 'trambulinele'),
+  'lane rope': RoNoun('p', 'frânghii de culoar', 'frânghiile de culoar'),
+  'reception desk': RoNoun('p', 'birouri de recepție', 'birourile de recepție'),
 };
 
 const Map<String, RoNoun> roObjects = <String, RoNoun>{
@@ -970,6 +981,10 @@ const Map<String, String> roPlaces = <String, String>{
   'frozenlake': 'Lac înghețat',
   // 2026-12-02, the places of the three modes (draft, TODO 142).
   'snowtrain': 'Trenul zăpezii',
+  // The Vintage places (2026-12-11; agent draft, TODO 142).
+  'train_vintage': 'Tren cu aburi',
+  'ship_vintage': 'Transatlantic',
+  'hotel_vintage': 'Marele Hotel',
   'winterpark': 'Parc de iarnă',
   // owner, 2026-12-06 (review walkthrough).
   'school_xmas': 'Școală: Crăciun',

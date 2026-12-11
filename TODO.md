@@ -720,7 +720,9 @@ in docs/History.md). Every item named here says what is left.
 - **The tram and the coal heap, still placed nowhere** (what is left of "Place the drawn but
   unused objects", owner, 2026-12-11, by multiple choice; the rest is done, DONE.md section
   18): the tram on the City's streets waits on the period below (an old-fashioned tram
-  drawing, its lying drawing never cut, docs/Art.md 12.64); the coal heap: "Not sure".
+  drawing, its lying drawing never cut, docs/Art.md 12.64); the coal heap: "Not sure"; it
+  stands in the Steam Train's Engine since 2026-12-11 (the Vintage places, below), in no
+  place of today.
 - **Modern objects, a period for the game (owner, 2026-12-11, in words):** "Let's think of
   modernizing the interiors. Let's use contemporary objects, not old cars, old trains etc..
   It looks weird. Let's refactor the whole game to look contemporary. ... the wooden crates
@@ -769,7 +771,14 @@ in docs/History.md). Every item named here says what is left.
   change **its floors, table tops, light and place strip** besides its pictures (people's
   heads, finds and titles stay); it has **a name of its own** ("Steam Train"); **the
   books take Vintage chapters**; the case list does **not** mark the period (the place
-  says it).
+  says it). **Built 2026-12-11** (GEN-095; `lib/data/vintage.dart`, docs/Settings.md "The
+  Vintage places"): the three as copies of their bases (`periodCopy`, `SettingDef.base`),
+  named in every language (agent drafts), Vintage in `periods.dart`, after the twelve of
+  today in Detective and Cats (fifteen each), the old drawings they use copied into
+  `assets/art/vintage/`; every pack made again. **What is left:** their own place strips
+  (they show their bases'), Vintage floors, table tops and light (none chosen yet), and
+  the owner's word on the questions of DONE.md section 18 (the Steam Train and the Grand
+  Hotel in Cats; the cat table's rows for the train's and hotel's kinds).
 - **Book codes and the books (owner, 2026-12-11, by multiple choice):** a code names its
   **book slot** (kept, as built in 342; the book and the app built from the same packs);
   the book PDFs are rebuilt **later**, when the grids settle.
@@ -833,14 +842,30 @@ in docs/History.md). Every item named here says what is left.
   Christmas), place by place, with **a review picture per place** (an old/new board like
   home_pilot; the owner answers "ok" or points at drawings to redo; the place goes into
   the game as drafts meanwhile).
+- **Pilot round 2's verdict (owner, 2026-12-11, on `output/scratch/more18/home_pilot_r2.png`):**
+  "Please update the chair (wrong perspective, loks off), the bathroom sink (no towel on its
+  right), rose bush should have bigger roses, easier to understand what species of lower is
+  there, the piano chair is almost invisible, let's remove it altogehther. I wonder if it's
+  possible to use the shadow in the same shape as the object and to take into consideration
+  the lightsources too. The long wooden bench in the hall looked better before". By multiple
+  choice: **heads drawn last** (a rise never hides a person); the standing wardrobe and
+  bookcase **redrawn turned**; the floors' texture **just right**. To do in round 3 on the
+  Home: the chair's view, the basin without a towel, bigger roses, the piano without its
+  stool, the long bench back to its old form (one bench as before, in the new style),
+  shadows shaped like their objects and lit by the light sources. **The shadow, by
+  multiple choice: "Shaped, lit by sources"**: the game makes each shadow from the
+  drawing's own outline, flattened and offset away from the nearest light source (lamp,
+  window, fireplace), soft and faint; computed, no extra drawings.
+- **The Vintage places, after they were built (owner, 2026-12-11):** "Maybe i was wrong. We
+  shouldn't have cats neither in the Ocean Liner, nor the train, nor the hotel": **no
+  Vintage place in Cats mode** (the Cats pack and the Cats book keep their own places; the
+  Ocean Liner does not take the Cats book's Ship chapter); the Steam Train's Engine shows
+  "a coal heap or a driver's seat" (**OK as built**); their own strip, floors and table
+  tops **drawn in the redraw**, in the new style.
 - **The drawing order on the board (owner, 2026-12-11, on home_pilot):** "please draw
   objects in order - first floor, then grid lines, then objects from top to bottom, so
   objects below appear on top of objects above". For the pilot's mock board and for the
   game's board (`lib/widgets/case_grid.dart`), with the rising tall objects of the guide.
-- **The Vintage places in the books (owner, 2026-12-11, by multiple choice):** "Replace
-  three chapters": the books keep twelve chapters; the Train, the Ship and the Hotel step
-  out and their Vintage twins (the Steam Train, the Ocean Liner, the Grand Hotel) take
-  their chapters, in the Detective and the Cats books.
 - **Historical places (owner, 2026-12-11, in words):** "we should have also historical
   places, such as Middle ages (Castle), Pyramid (pharohs, mummies, etc..), Roman empire
   (e.g. Ancient Rome), stuff like that." **Ruled by multiple choice the same day:** one

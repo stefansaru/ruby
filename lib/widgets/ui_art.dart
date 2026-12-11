@@ -14,6 +14,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 
+import '../data/christmas.dart' show baseOf;
 import '../engine/wording.dart' show Mode;
 import '../theme/faces.dart';
 import '../theme/mode_look.dart';
@@ -702,9 +703,15 @@ class PixelAppBar extends StatelessWidget
 const double placeTopMax = 64;
 
 /// The strip of the place [setting] (`assets/art/ui/place_tops/<id>.png`),
-/// or null while it is not drawn (owner, 2026-12-04; APP-UX-022).
-ui.Image? placeTopOf(Art? art, String setting) =>
-    art?.ui_('place_tops/$setting');
+/// or null while it is not drawn (owner, 2026-12-04; APP-UX-022). A copy in
+/// another period with no strip of its own shows its base's (GEN-095: the
+/// Steam Train the Train's, until its own is drawn).
+ui.Image? placeTopOf(Art? art, String setting) {
+  final own = art?.ui_('place_tops/$setting');
+  if (own != null) return own;
+  final base = baseOf(setting);
+  return base == null ? null : art?.ui_('place_tops/$base');
+}
 
 /// How tall [strip] is drawn across a screen [width] wide: once across the
 /// whole width at its own ratio, never stretched, at most [placeTopMax].

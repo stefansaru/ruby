@@ -350,6 +350,17 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'wardrobe': DeNoun('Kleiderschränke', _p),
   'washer': DeNoun('Waschmaschinen', _p),
   'washing line': DeNoun('Wäscheleinen', _p),
+  // The kinds the Steam Train and the Grand Hotel bring to Cats mode
+  // (2026-12-11; agent draft, TODO 142).
+  'dining table': DeNoun('Esstische', _p),
+  'trunk stack': DeNoun('Truhenstapel', _p),
+  'bar counter': DeNoun('Bartheken', _p),
+  'pool table': DeNoun('Billardtische', _p),
+  'serving trolley': DeNoun('Servierwagen', _p),
+  'coal heap': DeNoun('Kohlenhaufen', _p),
+  'diving board': DeNoun('Sprungbretter', _p),
+  'lane rope': DeNoun('Schwimmleinen', _p),
+  'reception desk': DeNoun('Empfangstheken', _p),
 };
 
 /// Objects (`NameKind.object`), keyed by the English (UK) key; the name
@@ -987,6 +998,10 @@ const Map<String, String> dePlaces = <String, String>{
   'ski': 'Skipiste',
   'frozenlake': 'Zugefrorener See',
   'snowtrain': 'Schneezug',
+  // The Vintage places (2026-12-11; agent draft, TODO 142).
+  'train_vintage': 'Dampfzug',
+  'ship_vintage': 'Ozeandampfer',
+  'hotel_vintage': 'Grandhotel',
   'winterpark': 'Winterpark',
   'school_xmas': 'Weihnachtsschule',
   'grandma': 'Omas Haus',

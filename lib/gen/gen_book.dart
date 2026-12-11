@@ -150,15 +150,24 @@ const int bookChapters = 12;
 /// levels as the detective book (owner, 2026-12-01: "Match the detective
 /// book"); since 2026-12-02 it has twelve places (GEN-061), one a
 /// chapter.
+///
+/// The Vintage places take their bases' chapters (owner, 2026-12-11, by
+/// multiple choice: "Replace three chapters"): the books keep twelve
+/// chapters, and the Train, the Ship and the Hotel step out for the Steam
+/// Train, the Ocean Liner and the Grand Hotel, in the Detective and the
+/// Cats books. The Cats book has a Ship chapter and no Train or Hotel, so
+/// only the Ocean Liner enters it. A chapter's slots keep their ids, and
+/// so their codes (GEN-082): a code names its slot, whatever the slot's
+/// place.
 List<SettingDef> bookSettings(String book) {
   switch (book) {
     case 'detective':
-      return settings;
+      return _withTwins(todaySettings);
     // The cats' own places, as the Cats pack has them (owner, 2026-12-03,
     // TODO 215; GEN-061): until then the cat book went round the Detective
     // places in another order.
     case 'cat':
-      return catSettings;
+      return _withTwins(catTodaySettings);
     case 'christmas':
       return <SettingDef>[
         for (var i = 0; i < bookChapters; i++)
@@ -167,6 +176,16 @@ List<SettingDef> bookSettings(String book) {
   }
   throw ArgumentError.value(book, 'book', 'one of ${books.join(', ')}');
 }
+
+/// [places] with each place that has a Vintage twin ([vintageTwins]) in
+/// its twin's stead, in the same order.
+List<SettingDef> _withTwins(List<SettingDef> places) => <SettingDef>[
+  for (final s in places)
+    if (vintageTwins[s.id] case final String twin)
+      vintagePlaces.firstWhere((SettingDef v) => v.id == twin)
+    else
+      s,
+];
 
 /// Every slot of [book], in the generator's order (the order played, chapter
 /// by chapter; the printed page order may move a one-page case before a

@@ -10,7 +10,6 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
-import 'package:ruby/data/cats.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
@@ -63,11 +62,24 @@ void main() {
         );
       }
     }
-    expect(bookSettings('detective'), settings);
+    // Twelve chapters, the Vintage twins in their bases' chapters (owner,
+    // 2026-12-11, by multiple choice: "Replace three chapters").
+    List<String> ids(List<SettingDef> l) => <String>[for (final s in l) s.id];
+    expect(ids(bookSettings('detective')), <String>[
+      'home', 'beach', 'forest', 'city', 'farm', 'school', //
+      'train_vintage', 'ship_vintage', 'camp', 'hotel_vintage', 'park', //
+      'museum', //
+    ]);
     // The cat book visits the cats' own places, as the Cats pack does
-    // (owner, 2026-12-03, TODO 215; GEN-061).
-    expect(bookSettings('cat'), catSettings);
-    expect(bookSettings('cat'), hasLength(bookChapters));
+    // (owner, 2026-12-03, TODO 215; GEN-061); it has a Ship chapter and no
+    // Train or Hotel, so the Ocean Liner alone takes a chapter there.
+    expect(ids(bookSettings('cat')), <String>[
+      'home_cat', 'farm_cat', 'park', 'city', 'school', 'ship_vintage', //
+      'beach', 'flowers', 'paris', 'flats', 'catcafe', 'rooftops', //
+    ]);
+    for (final book in <String>['detective', 'cat']) {
+      expect(bookSettings(book), hasLength(bookChapters), reason: book);
+    }
     // The Christmas places in turn: twelve since 2026-12-02 (GEN-061).
     for (var ch = 0; ch < bookChapters; ch++) {
       expect(

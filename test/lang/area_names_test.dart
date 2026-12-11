@@ -198,6 +198,14 @@ Map<String, String> areaObjectPairs(Wording w, String code) {
   return found;
 }
 
+/// The [pair] ("place|Area / object") under the place's base when the
+/// place is a copy in another period (GEN-095), else itself.
+String _asBase(String pair) {
+  final bar = pair.indexOf('|');
+  final base = baseOf(pair.substring(0, bar));
+  return base == null ? pair : '$base${pair.substring(bar)}';
+}
+
 /// Pairs nobody has looked at yet, per language. Empty since the renames of
 /// 2026-12-04 (owner: "Approve all") and of the new26 objects on 2026-12-05
 /// ("Approve renames"); a new pair goes here only while the owner has not
@@ -752,7 +760,12 @@ void main() {
         ...?approvedOverlaps[code]?.keys,
         ...?differentWords[code]?.keys,
       };
-      final fresh = pairs.keys.toSet().difference(listed).toList()..sort();
+      // A copy in another period has its base's rulings (GEN-095,
+      // 2026-12-11): the Grand Hotel's Bar and bar counter are the Hotel's.
+      final fresh = <String>[
+        for (final p in pairs.keys)
+          if (!listed.contains(p) && !listed.contains(_asBase(p))) p,
+      ]..sort();
       expect(
         fresh,
         isEmpty,
@@ -762,7 +775,7 @@ void main() {
             'words:\n${fresh.map((String p) => '$p: ${pairs[p]}').join('\n')}',
       );
       expect(
-        listed.difference(pairs.keys.toSet()),
+        listed.difference(<String>{...pairs.keys, ...pairs.keys.map(_asBase)}),
         isEmpty,
         reason: '$code: no longer alike; take it off its list',
       );

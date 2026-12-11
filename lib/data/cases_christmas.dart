@@ -4624,7 +4624,7 @@ solution J=1:1:2 M=1:3:4 D=1:2:3 ?=1:4:1
 ''',
   '''
 case christmas-tutorial-144
-title The Beloved Wreath in the Snowy Yard
+title The Beloved Wreath in the Classroom
 setting school_xmas
 lost wreath
 area A Library
@@ -47235,7 +47235,7 @@ solution N=1:6:9 V=1:4:1 F=1:1:8 J=1:3:3 M=1:7:6 P=1:9:2 B=1:5:4 S=1:2:7 ?=1:8:5
 ''',
   '''
 case christmas-expert-108
-title The Magic Wreath in the Warming Hut
+title The Magic Wreath in the Shore
 setting frozenlake
 lost wreath
 area A Jetty
@@ -67737,7 +67737,7 @@ solution T=1:4:7 B=1:3:2 P=1:6:8 M=1:1:10 C=1:10:4 G=1:12:9 F=1:2:1 N=1:9:6 D=1:
 ''',
   '''
 case christmas-huge-162
-title The Precious Wreath in the Engine
+title The Precious Wreath in the Shore
 setting snowtrain
 lost wreath
 area A Engine

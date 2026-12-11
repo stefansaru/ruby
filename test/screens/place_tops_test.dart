@@ -96,9 +96,17 @@ void main() {
     final table = jsonDecode(
       File('$folder/place_tops.json').readAsStringSync(),
     ) as Map<String, dynamic>;
-    expect(places.toSet().length, 31);
+    // 34 since the three Vintage places of 2026-12-11 (31 before).
+    expect(places.toSet().length, 34);
     for (final id in places) {
       final file = File('$folder/$id.png');
+      // A copy in another period with no strip of its own shows its base's
+      // (GEN-095); the Vintage places wait for theirs.
+      if (!file.existsSync() && baseOf(id) != null) {
+        expect(File('$folder/${baseOf(id)}.png').existsSync(), isTrue);
+        expect(table.containsKey(id), isFalse);
+        continue;
+      }
       if (refused.contains(id)) {
         expect(file.existsSync(), isFalse, reason: '$id was refused');
         expect(table.containsKey(id), isFalse);
@@ -214,6 +222,17 @@ void main() {
       // Since 2026-12-05 every place of the packs has its strip, so the
       // fallback is checked on a place id that has none.
       expect(placeTopOf(Art.loaded.value, 'no_such_place'), isNull);
+      // A copy in another period with no strip of its own shows its base's
+      // (GEN-095, 2026-12-11).
+      for (final s in vintagePlaces) {
+        if (File('$folder/${s.id}.png').existsSync()) continue;
+        expect(
+          placeTopOf(Art.loaded.value, s.id),
+          same(placeTopOf(Art.loaded.value, s.base!)),
+          reason: s.id,
+        );
+        expect(placeTopOf(Art.loaded.value, s.id), isNotNull, reason: s.id);
+      }
       final look = lookFor(Mode.christmas, Art.loaded.value);
       // No strip: the bar keeps the mode's own look, band and all.
       final bar = caseBarLook(look, null, 360);

@@ -29,16 +29,21 @@ Map<Mode, List<String>> packsByMode() => <Mode, List<String>>{
 
 void main() {
   group('GEN-061 the places of each mode', () {
-    test('GEN-061 twelve places a mode, in the order of the places spec', () {
+    test('GEN-061 twelve places a mode, in the order of the places spec; '
+        'Detective and Cats then the three Vintage places (2026-12-11)', () {
       expect(settings.map((SettingDef s) => s.name), <String>[
         'Home', 'Beach', 'Forest', 'City', 'Farm', 'School', 'Train', //
         'Ship', 'Camp', 'Hotel', 'Park', 'Museum', //
+        'Steam Train', 'Ocean Liner', 'Grand Hotel', //
       ]);
       expect(catSettings.map((SettingDef s) => s.name), <String>[
         'Home', 'Farm', 'Park', 'City', 'School', 'Ship', 'Beach', //
         'Flower Market', 'Paris', 'Apartment Building', //
         'Cat Cafe', 'Rooftops', //
+        'Steam Train', 'Ocean Liner', 'Grand Hotel', //
       ]);
+      expect(todaySettings, settings.take(12));
+      expect(catTodaySettings, catSettings.take(12));
       expect(christmasSettings.map((SettingDef s) => s.name), <String>[
         'Cabin', 'Workshop', 'Stable', 'Village', 'Winter Town', //
         'Winter City', 'Ski Slope', 'Frozen Lake', "Grandma's House", //
@@ -218,7 +223,9 @@ void main() {
       final cafe = catSettings.firstWhere((SettingDef s) => s.id == 'catcafe');
       // While the Nap Room waited (until 2026-12-03) the Cat Cafe had two
       // rooms upstairs, too few for a grid of four by four, and slot 59 of
-      // the hard level went to the Rooftops.
+      // the hard level went to the Rooftops. Since the fifteen places of
+      // 2026-12-11 the Cat Cafe's turn in the hard level's two grids of four
+      // by four is slot 116.
       final before = SettingDef(
         cafe.id,
         cafe.name,
@@ -232,7 +239,8 @@ void main() {
       );
       expect(holdsShape(before, const <(int, int)>[(4, 4), (4, 4)]), isFalse);
       expect(holdsShape(before, const <(int, int)>[(8, 8)]), isTrue);
-      expect(catSlot(Tier.hard, 59, reseed: 0).setting, 'catcafe');
+      expect(catSlot(Tier.hard, 116, reseed: 0).setting, 'catcafe');
+      expect(catSlot(Tier.hard, 116, reseed: 0).grids, hasLength(2));
       // Every place of every mode holds two grids today.
       for (final s in <SettingDef>[
         ...settings,
@@ -366,7 +374,12 @@ void main() {
           for (final k in s.kinds.where(a.allows)) {
             expect(
               <String>{
-                'two-seat sofa', 'long sofa', 'bed', 'round rug', 'long rug', 'long bench', //
+                'two-seat sofa',
+                'long sofa',
+                'bed',
+                'round rug',
+                'long rug',
+                'long bench', //
               },
               isNot(contains(k.name)),
               reason: '${s.id} ${a.name}',

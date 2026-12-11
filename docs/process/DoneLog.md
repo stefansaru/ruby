@@ -2512,3 +2512,23 @@ phone; committed and pushed.
   table re-keyed with its own name of the kind and its forms (de "Zweiersofa", "runden
   Teppich"; fr "tapis rond"; pl "na okrągłym dywanie"; ro "covorul rotund"...: 13 lines in
   each, 6 in pt-PT; agent drafts). No pack changed.
+- **The Vintage places: the Steam Train, the Ocean Liner, the Grand Hotel (owner,
+  2026-12-11, by multiple choice on the concept `output/concepts/period_model_2026-12-11.md`;
+  GEN-095):** a place in a second period is a copy with a base: `periodCopy`
+  (`lib/data/vintage.dart`) takes the base's grid names, plan, rooms and kinds with their
+  codes and changes only what it lists; `SettingDef.base` names the base. The Steam Train
+  (`train_vintage`): the Engine without the control desk and console, with the coal heap
+  back (code h; its must the heap or the driver's seat; 64 of its 152 pack cases show the
+  heap); the Ocean Liner (`ship_vintage`): trunks and suitcases in the Cabin and the Hold;
+  the Grand Hotel (`hotel_vintage`): a tea trolley in the Lobby and the Bar, suitcases and
+  trunks in the Lobby. No title words; the base's floors (`floorOf`, `baseOf`) and strip
+  (`placeTopOf`, book.json's `strip` for `tool/make_book.py`); Vintage in `periods.dart`.
+  Names in every language (agent drafts); plurals of the eight kinds a Cats rule line can
+  now name; thirteen rows of the cat table (GEN-070, an agent's reading). They follow the
+  twelve of today in `settings` and `catSettings` (fifteen each, plain rotation); the
+  books keep twelve chapters, the three twins in their bases' chapters (Detective 7, 8,
+  10; Cats 6, the Ocean Liner only), the slots' ids and codes kept. The old drawings they
+  use that the period audit makes modern copied into `assets/art/vintage/` (28 files:
+  suitcase, trunk, serving trolley, dining table, crate, barrel, trunk stack, mail sacks,
+  reception desk) with their `sizes.json` rows. Every pack made again (Detective and Cats
+  wholly; three Christmas titles, whose readings follow the packs before them).

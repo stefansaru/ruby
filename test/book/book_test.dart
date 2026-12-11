@@ -627,6 +627,15 @@ void main() {
             for (final setting in places)
               <String, Object?>{
                 'id': setting.id,
+                // The place whose strip heads the chapter: its own, or its
+                // base's while a copy in another period has none (GEN-095,
+                // `placeTopOf`; 2026-12-11).
+                'strip':
+                    File('assets/art/ui/place_tops/${setting.id}.png')
+                            .existsSync() ||
+                        setting.base == null
+                    ? setting.id
+                    : setting.base,
                 // As the game's lists say the place (2026-12-08).
                 'name': words.name(NameKind.place, setting.id),
                 // The names as the statements and the grids say them.

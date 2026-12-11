@@ -51,6 +51,11 @@ const Map<String, N> ptPlurals = <String, N>{
   'volleyball net': ('redes de voleibol', 'fp'),
   'wardrobe': ('roupeiros', 'mp'),
   'washing line': ('estendais', 'mp'),
+  // The kinds the Steam Train and the Grand Hotel bring to Cats mode
+  // (2026-12-11; agent draft, TODO 142).
+  'pool table': ('mesas de bilhar', 'fp'),
+  'lane rope': ('separadores de raia', 'mp'),
+  'reception desk': ('balcões de receção', 'mp'),
 };
 
 const Map<String, N> ptObjects = <String, N>{
@@ -249,6 +254,8 @@ const Map<String, N> ptPlaces = <String, N>{
   'frozenlake': ('Lago Gelado', 'm'),
   // 2026-12-02 (draft, TODO 142).
   'snowtrain': ('Comboio da Neve', 'm'),
+  // The Vintage places (2026-12-11; agent draft, TODO 142).
+  'train_vintage': ('Comboio a Vapor', 'm'),
   'farm_cat': ('Quinta', 'f'),
   'grandma': ('Casa da Avó', 'f'),
 };

@@ -1108,8 +1108,9 @@ SettingDef? findSetting(String id) {
 /// Every place there is, each once: the Detective ones, the cats' own
 /// (cats.dart; the five Detective places the cats share are already in
 /// [settings]), the Christmas ones, and the ones that wait for their
-/// drawings (more_settings.dart).
-const List<SettingDef> allSettings = <SettingDef>[
+/// drawings (more_settings.dart). The Vintage places (vintage.dart) are in
+/// [settings] since 2026-12-11.
+final List<SettingDef> allSettings = <SettingDef>[
   ...settings,
   ...catPlaces,
   ...christmasSettings,
@@ -1149,13 +1150,27 @@ int objectSquares(String name) => objectSquareCounts(name).last;
 
 /// The floor an area is drawn with, whichever list its place is in; in
 /// the place [setting] (its id) when that place draws it otherwise
-/// ([placeFloorOfArea]: the Camp's Field is grass, the Farm's soil).
+/// ([placeFloorOfArea]: the Camp's Field is grass, the Farm's soil). A copy
+/// in another period takes its base's where it has none of its own
+/// (GEN-095: the Steam Train's Shore is the Train's sand, not the Snow
+/// Train's snow).
 String? floorOf(String area, [String? setting]) =>
     placeFloorOfArea[setting]?[area] ??
+    placeFloorOfArea[_baseOf[setting]]?[area] ??
     floorOfArea[area] ??
     christmasFloorOfArea[area] ??
     catFloorOfArea[area] ??
     moreFloorOfArea[area];
+
+/// The base of every copy in another period, by the copy's id (GEN-095).
+final Map<String, String> _baseOf = <String, String>{
+  for (final s in allSettings)
+    if (s.base != null) s.id: s.base!,
+};
+
+/// The base of the place [id] (GEN-095): `'train'` for `'train_vintage'`;
+/// null for a place that is no copy, or no place.
+String? baseOf(String id) => _baseOf[id];
 
 /// Whether a door may stand between areas [a] and [b] (GEN-044): a door
 /// belongs to a building, so one side at least is indoors, and it never

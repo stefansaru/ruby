@@ -21,8 +21,9 @@ enum Period {
   /// Timeless, as in a picture book: the Christmas places.
   storybook,
 
-  /// About 1900 to 1970: an archive of old drawings kept for historic
-  /// places to come. No place has it yet.
+  /// About 1900 to 1970: the old drawings, kept for the historic places.
+  /// Since 2026-12-11 the Steam Train, the Ocean Liner and the Grand Hotel
+  /// (vintage.dart).
   vintage,
 }
 
@@ -44,6 +45,11 @@ const Map<String, Period> placePeriods = <String, Period>{
   'hotel': Period.today,
   'park': Period.today,
   'museum': Period.today,
+  // The Vintage copies of the Train, the Ship and the Hotel (vintage.dart;
+  // owner, 2026-12-11, by multiple choice), in Detective and Cats.
+  'train_vintage': Period.vintage,
+  'ship_vintage': Period.vintage,
+  'hotel_vintage': Period.vintage,
   // The cats' own places (cats.dart).
   'home_cat': Period.today,
   'farm_cat': Period.today,

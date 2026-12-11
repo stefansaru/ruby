@@ -542,15 +542,27 @@ const List<String> catSharedPlaces = <String>[
   'park', 'city', 'school', 'ship', 'beach', //
 ];
 
-/// The twelve places of Cats mode, in the order the pack gives them turns
+/// The places of Cats mode, in the order the pack gives them turns
 /// (GEN-061): the Home and the Farm, the five Detective places, the three
-/// that waited, the two new.
+/// that waited, the two new; then, since 2026-12-11, the three Vintage
+/// places as the Detective mode has them (`vintagePlaces`; owner, by
+/// multiple choice: "Detective and Cats" get Vintage places, "plain
+/// rotation"), fifteen in all.
 final List<SettingDef> catSettings = <SettingDef>[
   catPlaces[0],
   catPlaces[1],
   for (final String id in catSharedPlaces)
     settings.firstWhere((SettingDef s) => s.id == id),
   ...catPlaces.skip(2),
+  ...vintagePlaces,
+];
+
+/// The twelve places of today in Cats mode ([catSettings] without the
+/// Vintage places): the Cats book's chapters, but where a Vintage twin
+/// takes a place's chapter (`bookSettings`, gen_book.dart).
+final List<SettingDef> catTodaySettings = <SettingDef>[
+  for (final s in catSettings)
+    if (s.base == null) s,
 ];
 
 /// The cat table (GEN-070): for every kind that stands in a place of Cats
@@ -579,7 +591,11 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'long sofa': true, 'mat': true, 'picnic blanket': true, 'round rug': true,
   // The Ship's coil of rope (2026-12-04): a cat curls up on it.
   'rope coil': true,
-  'seesaw': true, 'slide': true, 'two-seat sofa': true, 'steps': true, 'stool': true,
+  'seesaw': true,
+  'slide': true,
+  'two-seat sofa': true,
+  'steps': true,
+  'stool': true,
   'sunbed': true, 'swing': true, 'towel': true, 'tractor': true,
   'wagon': true, 'window seat': true,
   // The bus: a cat sits on top of it since the later evening of 2026-12-05
@@ -589,7 +605,11 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   // It blocks for people; a cat climbs it, sleeps on top or curls up in it.
   'apple tree': true, 'barrel': true, 'basket': true, 'big rock': true,
   'cargo pallet': true, 'cat tree': true, 'cat tunnel': true,
-  'dune': true, 'fence': true, 'log pile': true, 'piano': true, 'small rock': true,
+  'dune': true,
+  'fence': true,
+  'log pile': true,
+  'piano': true,
+  'small rock': true,
   'surfboard': true, 'tree': true,
   // The statue: a cat sits on its plinth since 2026-12-07 (owner, problem
   // 122: "Why can't cats stand on statues? I think they should be able to
@@ -604,7 +624,10 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   // until 2026-12-05 (the house rule of GEN-070, which this ruling ends).
   'bookcase': true, 'bookshelf': true, 'cardboard box': true, 'crate': true,
   'trunk': true, 'wardrobe': true, //
-  'corner counter': true, 'corner desk': true, 'sales counter': true, 'school desk': true,
+  'corner counter': true,
+  'corner desk': true,
+  'sales counter': true,
+  'school desk': true,
   'kitchen worktop': true, 'long table': true, 'reception desk': true,
   'service counter': true, 'shelf': true, 'stall': true, 'small table': true,
   'tool bench': true,
@@ -670,6 +693,23 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   // a thicket of canes with no top, as the bush; the waterfall water
   // ([waterKinds]).
   'park bench': true, 'long desk': true, 'bamboo': false, 'waterfall': false,
+  // The kinds of the Train and the Hotel, which came to Cats mode with the
+  // Vintage places on 2026-12-11 (the Steam Train, the Grand Hotel; owner,
+  // by multiple choice: "Detective and Cats"). An agent's reading by the
+  // rule of thumb above, open for the owner: the seats, berths and sacks a
+  // cat curls up on; the suitcase and the luggage rack a top it sits on; the
+  // pine tree and the fallen tree as the tree and the log; the dining table,
+  // the trunk stack, the bar counter and the pool table furniture tops
+  // (GEN-073); never the serving trolley (it moves), the coal heap (coal
+  // dust), the diving board (out over the water, as the air mattress) or the
+  // lane rope (in the water).
+  'train seat': true, 'bunk berth': true, 'seat pair table': true,
+  'driver seat': true, 'mail sacks': true, 'suitcase': true,
+  'luggage rack': true, 'pine tree': true, 'fallen tree': true,
+  'dining table': true, 'trunk stack': true, 'bar counter': true,
+  'pool table': true,
+  'serving trolley': false, 'coal heap': false, 'diving board': false,
+  'lane rope': false,
   'air mattress': false, 'swim ring': false, 'duck': false,
   'reeds': false,
 };

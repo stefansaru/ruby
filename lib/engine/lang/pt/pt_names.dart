@@ -196,6 +196,17 @@ const Map<String, N> brPlurals = <String, N>{
   'wardrobe': ('guarda-roupas', 'mp'),
   'washer': ('máquinas de lavar', 'fp'),
   'washing line': ('varais', 'mp'),
+  // The kinds the Steam Train and the Grand Hotel bring to Cats mode
+  // (2026-12-11; agent draft, TODO 142).
+  'dining table': ('mesas de jantar', 'fp'),
+  'trunk stack': ('pilhas de baús', 'fp'),
+  'bar counter': ('balcões de bar', 'mp'),
+  'pool table': ('mesas de sinuca', 'fp'),
+  'serving trolley': ('carrinhos de chá', 'mp'),
+  'coal heap': ('montes de carvão', 'mp'),
+  'diving board': ('trampolins', 'mp'),
+  'lane rope': ('cordas de raia', 'fp'),
+  'reception desk': ('balcões de recepção', 'mp'),
 };
 
 const Map<String, N> brObjects = <String, N>{
@@ -860,6 +871,10 @@ const Map<String, N> brPlaces = <String, N>{
   'frozenlake': ('Lago Congelado', 'm'),
   // 2026-12-02, the places of the three modes (draft, TODO 142).
   'snowtrain': ('Trem da Neve', 'm'),
+  // The Vintage places (2026-12-11; agent draft, TODO 142).
+  'train_vintage': ('Trem a Vapor', 'm'),
+  'ship_vintage': ('Transatlântico', 'm'),
+  'hotel_vintage': ('Grande Hotel', 'm'),
   'winterpark': ('Parque de Inverno', 'm'),
   'school_xmas': ('Escola no Natal', 'f'),
   'grandma': ('Casa da Vovó', 'f'),

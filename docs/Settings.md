@@ -1250,6 +1250,54 @@ The fallen pillar in the Hall and the Gallery since 2026-12-11 (owner, by multip
 "the fallen pillar in the Museum"): a stone column lying, drawn to be sat on like the
 fallen tree (docs/Art.md 12.11).
 
+## The Vintage places (2026-12-11)
+
+The owner, 2026-12-11, by multiple choice on the concept
+`output/concepts/period_model_2026-12-11.md`: a place in a second period is **a copy with
+a base** (GEN-095), as the winter places are copies; Vintage grids join the difficulty tabs
+by **plain rotation**; **Detective and Cats** get Vintage places (Christmas stays
+Storybook); the first are **the Steam Train, the Ocean Liner and the Grand Hotel**, copies
+of the Train, the Ship and the Hotel, each with **a name of its own**; a Vintage place may
+change its floors, table tops, light and place strip besides its pictures, and keeps the
+people's heads, the finds and the title words of its mode (no title words of its own, so
+no title can repeat, GEN-033); the case list does not mark the period (the place's name
+says it).
+
+**How a copy is written.** `lib/data/vintage.dart`: `periodCopy(base, id:, name:, rooms:,
+addKinds:, dropKinds:)` takes the base's grid names, plan, rooms and kinds, with their
+codes, and changes only what it lists; the copy's `base` names its base. It takes the
+base's floors (`floorOf`) and, until it has its own, the base's place strip
+(`placeTopOf`). Its period is in `lib/data/periods.dart` (Vintage). *Why:* a fix to the
+Train's rooms reaches the Steam Train, and what the period changes reads at a glance.
+
+**The turns.** `settings` is the twelve places of today (`todaySettings`) and then the
+three, fifteen in all; `catSettings` the cats' twelve and then the same three
+(`catTodaySettings` the twelve). A slot's place is `settings[(n - 1) % 15]` (Detective) and
+the next of the fifteen that holds the slot's shape (Cats), so every pack of both modes
+was made again on 2026-12-11. The Train and the Hotel were never Cats places; the Steam
+Train and the Grand Hotel are, as the ruling says, with their kinds in the cat table
+(GEN-070, an agent's reading, open for the owner).
+
+**The books.** Twelve chapters still: the Steam Train, the Ocean Liner and the Grand Hotel
+take the chapters of the Train, the Ship and the Hotel in the Detective book; the Ocean
+Liner takes the Ship's in the Cats book, which has no Train or Hotel chapter
+(`bookSettings`; docs/features/Books.md).
+
+| Place (id) | Base | Grids | What it changes | Names (en, de, es, fr, it, pl, pt-BR, pt-PT, ro), agent drafts but English |
+|---|---|---|---|---|
+| Steam Train (`train_vintage`) | Train | Front Cars, Rear Cars | the Engine: train seat, driver's seat and the **coal heap** (code h, 2 in a line, blocks; drawn, `wide/coal_heap*`), at least one of the heap and the seat (its must: the heap alone left an Easy book slot with no case in 1500 draws, the seat alone drew no heap in 152 cases); no control desk or console (screens and joysticks); not the stove (owner, 2026-12-04: "the stove doesn't make sense to be inside the locomotive") | Steam Train, Dampfzug, Tren de vapor, Train à vapeur, Treno a vapore, Pociąg parowy, Trem a Vapor, Comboio a Vapor, Tren cu aburi |
+| Ocean Liner (`ship_vintage`) | Ship | Upper Deck, Lower Deck | a **trunk** (u) in the Cabin and the Hold, a **suitcase** (v) in the Cabin | Ocean Liner, Ozeandampfer, Transatlántico, Paquebot, Transatlantico, Transatlantyk, Transatlântico, Transatlântico, Transatlantic |
+| Grand Hotel (`hotel_vintage`) | Hotel | Ground Floor, First Floor | a **serving trolley** (7, the tea trolley) in the Lobby and the Bar, a **suitcase** (8) and a **trunk** (9) in the Lobby | Grand Hotel, Grandhotel, Gran Hotel, Grand Hôtel, Grande Albergo, Wielki Hotel, Grande Hotel, Grande Hotel, Marele Hotel |
+
+**The drawings they keep.** The drawings in the shared folders that day are the old ones,
+and the period audit (`output/concepts/period_audit_2026-12-11.md`, "Proposed swaps")
+makes them modern. Those the three use were copied (not moved) into
+`assets/art/vintage/objects/` and `assets/art/vintage/wide/` under the same names
+(`vintageKeptKinds`): the suitcase, the trunk, the serving trolley, the dining table (with
+its blank), the crate and the barrel (one square, two drawings each), the trunk stack, the
+mail sacks and the reception desk (every way). Their own place strips, Vintage floors,
+table tops and light are not drawn or chosen yet: they show their bases'.
+
 ## Known rough edges (2026-11-24)
 
 - Room names the audit of 2026-12-01 flags and the ruling does not settle: the ship's
