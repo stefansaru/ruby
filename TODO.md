@@ -988,6 +988,19 @@ in docs/History.md). Every item named here says what is left.
   - Detective Case 143 Normal: "the deck chairs i don't understand that they are chairs";
     "the objects on the countertop in the galley are too small"; "the rope looks weird,
     we could improve it".
+  - Detective Easy 80 (farm), added the same evening: "the shadow under the apple tree
+    looks off. It should start from the tree trunk, it currently has the tree trunk
+    offset".
+  - Detective Easy 81 (school), the same evening: "the serving countertop seen from behind
+    makes little sense, perhaps on the bottom of the room we can find something else to
+    put, like a table for the cafeteria" (the serving counter against the Canteen's bottom
+    wall, R2C2-3).
+  - **How to check (owner, the same evening):** "also the things you'd normally ask me to
+    check, please use a subagent to audit how it looks like using an emulator". Before
+    asking the owner to look at a case, a subagent installs the build on an Android
+    emulator (`emulator -list-avds`: `Medium_Phone_API_36.1`, `shot_phone`), opens each
+    case and point, takes screenshots and reports what is right and what is still off;
+    the owner gets the audit with its pictures, and only what the audit cannot settle.
   - Found on the renders (`output/scratch/more25/before/`): the Steam Train cases are
     Normal 94 and 98; "under the table" is the plates drawn under the tabletop between
     the legs (a bug of the tops' place); Easy 94 has a Cafe (and Hard, Expert and Very
@@ -1004,6 +1017,20 @@ in docs/History.md). Every item named here says what is left.
     closed doors** as a rule: a closed door stops the view like a wall, an open one (drawn
     open at about 45 degrees) lets it through; windows always let it through. Engine,
     solver, wording, glossary, books and every pack.
+- **The audit of every drawing (owner, 2026-12-11, evening, in words):** "while this is
+  going on, please use a subagent to audit the objects, how they look like, whether they
+  have easy recognizable shapes, colors and pixels. The subagent findings can be looped
+  together with another subagent that validates manual pixel changes performed by the
+  first subagent. Please ensure visual quality, easy recognizable shapes and homogenous
+  style across all objects, Some hedges for instance i noticed that they fill only half
+  of the square, leaving room (theoretically) for people to be there. This is one kind of
+  finding that could come out of the first agent and would need to be fixed by the second
+  agent. Please have one more look on the objects and people faces etc.. The artwork at
+  the top looks fine for the moment". The loop: an auditor finds and fixes by hand pixel
+  work, a second subagent validates each change, back and forth until it passes. Scope:
+  the objects, wide pieces, heads, finds, tops and life frames of the board; not the
+  screens' top artwork. The drawings the second review's art agent is redrawing are left
+  to it.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,
