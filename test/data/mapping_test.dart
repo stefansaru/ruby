@@ -90,7 +90,12 @@ void main() {
       expect(areasOf('skeleton'), <String>{'Dino Room'});
       // A lamp only blocks a square where it is a lamp post (input/problem5).
       // The train's Platform since the night of 2026-12-10 (GEN-092).
-      expect(areasOf('street lamp'), <String>{'Street', 'Square', 'Park', 'Platform'});
+      expect(areasOf('street lamp'), <String>{
+        'Street',
+        'Square',
+        'Park',
+        'Platform',
+      });
       expect(areasOf('suitcase'), isNotEmpty);
       for (final s in settings) {
         for (final a in s.areas) {
@@ -246,7 +251,11 @@ void main() {
             for (final k in s.kinds)
               if (a.allows(k)) k.name,
           };
-          expect(names, isNot(contains('garden bench')), reason: '${s.id} ${a.name}');
+          expect(
+            names,
+            isNot(contains('garden bench')),
+            reason: '${s.id} ${a.name}',
+          );
           if (a.name != 'Garage') {
             expect(names, isNot(contains('bin')), reason: '${s.id} ${a.name}');
           }
@@ -310,6 +319,12 @@ void main() {
         // back on the Deck since 2026-12-11 (owner, by multiple choice), its
         // third long kind; the Bow stays short.
         'ship Bow', //
+        // The Vintage copies of 2026-12-11 (GEN-095) keep their bases'
+        // rooms: the Steam Train's Engine has one long kind, the coal heap,
+        // in place of the console.
+        'train_vintage Engine', 'train_vintage First Class',
+        'train_vintage Second Class', 'train_vintage Sleeper',
+        'ship_vintage Bow', //
         ...streams,
       };
       // A stream holds its plank bridges and nothing else (GEN-094,
@@ -399,7 +414,8 @@ void main() {
         // hotel's desk is the school pupil's; benches and fences off the
         // ice; footbridges off the dry Paths.
         ('hotel', 'Lobby', 'school desk'), ('hotel', 'Suite', 'school desk'),
-        ('hotel', 'Attic', 'school desk'), ('village', 'Ice Rink', 'long bench'),
+        ('hotel', 'Attic', 'school desk'),
+        ('village', 'Ice Rink', 'long bench'),
         ('village', 'Ice Rink', 'corner bench'),
         ('village', 'Ice Rink', 'fence'),
         ('stable', 'Frozen Pond', 'long bench'),
@@ -489,15 +505,17 @@ void main() {
           }
         }
       }
-      expect(rooms('cargo pallet'), <String>{'ship Hold'});
-      expect(rooms('cargo net'), <String>{'ship Hold'});
+      // The Ocean Liner and the Grand Hotel, copies of 2026-12-11
+      // (GEN-095), keep their bases' rooms.
+      expect(rooms('cargo pallet'), <String>{'ship Hold', 'ship_vintage Hold'});
+      expect(rooms('cargo net'), <String>{'ship Hold', 'ship_vintage Hold'});
       expect(rooms('haystack'), <String>{'stable Hay Loft'});
       expect(rooms('work table'), <String>{
         'workshop Toy Bench', 'workshop Paint Room', //
       });
       expect(rooms('rock pool'), <String>{'beach Rocks'});
       expect(rooms('beach grass'), <String>{'beach Dunes'});
-      expect(rooms('lane rope'), <String>{'hotel Pool'});
+      expect(rooms('lane rope'), <String>{'hotel Pool', 'hotel_vintage Pool'});
       expect(rooms('ball basket'), <String>{'school Gym', 'school_xmas Gym'});
       // Drawn lying on the night of 2026-12-02 (docs/Art.md 12.25), in the
       // rooms they were asked for (tool/sprite_prompts_rooms.py, ROOMS).
@@ -509,8 +527,9 @@ void main() {
       expect(rooms('drying rack'), <String>{'workshop Paint Room'});
       // Drawn lying too on 2026-12-03 (docs/Art.md 12.27); out of both
       // Engines, and so of every room, since 2026-12-04 (problem 66: "Modern
-      // in both trains"), the control console in its place.
-      expect(rooms('coal heap'), isEmpty);
+      // in both trains"), the control console in its place; back in the
+      // Steam Train's Engine alone since 2026-12-11 (GEN-095).
+      expect(rooms('coal heap'), <String>{'train_vintage Engine'});
       expect(rooms('control console'), <String>{
         'train Engine', 'snowtrain Engine', //
       });

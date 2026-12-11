@@ -15,13 +15,15 @@ import 'package:ruby/gen/gen_config.dart';
 
 void main() {
   group('the places that wait for drawings', () {
-    test('forty places in all, no id twice and no name twice in a mode', () {
+    test('forty-three places in all, no id twice and no name twice in a '
+        'mode', () {
       // Since 2026-12-02 (GEN-061): twelve Detective places, the cats' own
       // seven (their other five are Detective places), twelve at
-      // Christmas, and nine that still wait. A name may be in two modes
-      // (the Home of Detective and of the cats).
-      expect(allSettings, hasLength(40));
-      expect(<String>{for (final s in allSettings) s.id}, hasLength(40));
+      // Christmas, and nine that still wait; since 2026-12-11 the three
+      // Vintage places (GEN-095), Detective and Cats places both. A name may
+      // be in two modes (the Home of Detective and of the cats).
+      expect(allSettings, hasLength(43));
+      expect(<String>{for (final s in allSettings) s.id}, hasLength(43));
       for (final mode in <List<SettingDef>>[
         settings,
         catSettings,
@@ -47,11 +49,14 @@ void main() {
           if (s.christmas) s.id,
       ], isEmpty);
       // A Christmas case is named after what is lost, a Cats case after its
-      // find (GEN-061); a Detective one after a thing of its place.
+      // find (GEN-061); a Detective one after a thing of its place, but a
+      // copy in another period has no title words (GEN-095).
       for (final s in allSettings) {
         expect(
           s.titles,
-          hasLength(s.christmas || catPlaces.contains(s) ? 0 : 12),
+          hasLength(
+            s.christmas || catPlaces.contains(s) || s.base != null ? 0 : 12,
+          ),
           reason: s.id,
         );
       }

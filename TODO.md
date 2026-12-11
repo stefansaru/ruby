@@ -720,7 +720,9 @@ in docs/History.md). Every item named here says what is left.
 - **The tram and the coal heap, still placed nowhere** (what is left of "Place the drawn but
   unused objects", owner, 2026-12-11, by multiple choice; the rest is done, DONE.md section
   18): the tram on the City's streets waits on the period below (an old-fashioned tram
-  drawing, its lying drawing never cut, docs/Art.md 12.64); the coal heap: "Not sure".
+  drawing, its lying drawing never cut, docs/Art.md 12.64); the coal heap: "Not sure"; it
+  stands in the Steam Train's Engine since 2026-12-11 (the Vintage places, below), in no
+  place of today.
 - **Modern objects, a period for the game (owner, 2026-12-11, in words):** "Let's think of
   modernizing the interiors. Let's use contemporary objects, not old cars, old trains etc..
   It looks weird. Let's refactor the whole game to look contemporary. ... the wooden crates
@@ -769,7 +771,14 @@ in docs/History.md). Every item named here says what is left.
   change **its floors, table tops, light and place strip** besides its pictures (people's
   heads, finds and titles stay); it has **a name of its own** ("Steam Train"); **the
   books take Vintage chapters**; the case list does **not** mark the period (the place
-  says it).
+  says it). **Built 2026-12-11** (GEN-095; `lib/data/vintage.dart`, docs/Settings.md "The
+  Vintage places"): the three as copies of their bases (`periodCopy`, `SettingDef.base`),
+  named in every language (agent drafts), Vintage in `periods.dart`, after the twelve of
+  today in Detective and Cats (fifteen each), the old drawings they use copied into
+  `assets/art/vintage/`; every pack made again. **What is left:** their own place strips
+  (they show their bases'), Vintage floors, table tops and light (none chosen yet), and
+  the owner's word on the questions of DONE.md section 18 (the Steam Train and the Grand
+  Hotel in Cats; the cat table's rows for the train's and hotel's kinds).
 - **Book codes and the books (owner, 2026-12-11, by multiple choice):** a code names its
   **book slot** (kept, as built in 342; the book and the app built from the same packs);
   the book PDFs are rebuilt **later**, when the grids settle.
@@ -809,10 +818,6 @@ in docs/History.md). Every item named here says what is left.
 - **After the renames (owner, 2026-12-11, by multiple choice):** "garden bench" kept beside
   the Garden areas (the overlap approved); the lessons' sentences updated to the new names
   ("the round rug", "the two-seat sofa", "a garden bench") in every language.
-- **The Vintage places in the books (owner, 2026-12-11, by multiple choice):** "Replace
-  three chapters": the books keep twelve chapters; the Train, the Ship and the Hotel step
-  out and their Vintage twins (the Steam Train, the Ocean Liner, the Grand Hotel) take
-  their chapters, in the Detective and the Cats books.
 - **Historical places (owner, 2026-12-11, in words):** "we should have also historical
   places, such as Middle ages (Castle), Pyramid (pharohs, mummies, etc..), Roman empire
   (e.g. Ancient Rome), stuff like that." **Ruled by multiple choice the same day:** one

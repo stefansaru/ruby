@@ -102,7 +102,7 @@ describe an unbuilt part as working; `TODO.md` says what exists.
 - `lib/gen/` is the generator: no Flutter, no `dart:io`. One app file imports it,
   `lib/services/random_case.dart` (a case made on request); screens and widgets never do.
 - `lib/data/` holds the hand-written `settings.dart`, `christmas.dart`, `cats.dart`,
-  `more_settings.dart`, `floors.dart`, `title_words.dart` and the index `cases.dart`, and
+  `more_settings.dart`, `vintage.dart` (the Vintage copies, GEN-095), `floors.dart`, `title_words.dart` and the index `cases.dart`, and
   the generated packs `cases_*.dart`.
 - `lib/lessons/` holds the tutorial lessons (written by `tool/write_lessons.py` from
   `tool/lessons.txt`; never edit `lessons.dart` by hand) and their three tellings. It may

@@ -270,6 +270,17 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'wardrobe': ItNoun.mp('armadi'),
   'washer': ItNoun.fp('lavatrici'),
   'washing line': ItNoun.mp('fili da bucato'),
+  // The kinds the Steam Train and the Grand Hotel bring to Cats mode
+  // (2026-12-11; agent draft, TODO 142).
+  'dining table': ItNoun.mp('tavoli da pranzo'),
+  'trunk stack': ItNoun.fp('pile di bauli'),
+  'bar counter': ItNoun.mp('banchi delle bibite'),
+  'pool table': ItNoun.mp('biliardi'),
+  'serving trolley': ItNoun.mp('carrelli di servizio'),
+  'coal heap': ItNoun.mp('mucchi di carbone'),
+  'diving board': ItNoun.mp('trampolini'),
+  'lane rope': ItNoun.fp('file di galleggianti'),
+  'reception desk': ItNoun.mp('banchi della reception'),
 };
 
 /// Objects (`NameKind.object`). Short where a short word exists: with no
@@ -911,6 +922,10 @@ const Map<String, String> itPlaces = <String, String>{
   'ski': 'Pista da sci',
   'frozenlake': 'Lago ghiacciato',
   'snowtrain': 'Treno della neve',
+  // The Vintage places (2026-12-11; agent draft, TODO 142).
+  'train_vintage': 'Treno a vapore',
+  'ship_vintage': 'Transatlantico',
+  'hotel_vintage': 'Grande Albergo',
   'winterpark': 'Parco invernale',
   // An ordinary school at Christmas, not a kind of school (ChatGPT review,
   // 2026-12-07, second round).

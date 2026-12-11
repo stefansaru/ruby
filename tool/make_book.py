@@ -249,7 +249,8 @@ def advance(face, text):
 # pages the strip of its place, the game's own over a case
 # (assets/art/ui/place_tops/<place>.png, `placeTopOf` in
 # lib/widgets/ui_art.dart: the file is named by the place's id, as the
-# chapter is); elsewhere the mode's own top (lib/theme/mode_look.dart), and
+# chapter is; a copy in another period with no strip of its own takes its
+# base's, book.json's 'strip', GEN-095, 2026-12-11); elsewhere the mode's own top (lib/theme/mode_look.dart), and
 # for the detective, which has none, a band of its oxblood (book_style.css).
 PLACE_TOPS = os.path.join(ART, 'ui', 'place_tops')
 # The name in the middle of the foot of a page outside a chapter: the line
@@ -604,7 +605,7 @@ class Book:
         self.terms = [t for t in self.data['terms'] if t['id'] in used]
         self.links = {t['id'] for t in self.terms}
         for chapter in self.data['chapters']:
-            place_strip(chapter['id'])
+            place_strip(chapter.get('strip', chapter['id']))
         spec = TARGETS[target]
         self.page_w, self.page_h = SIZES[size]
         m = spec['margins']
@@ -813,7 +814,7 @@ class Book:
 
     def strip_size(self, chapter):
         """The width and height in pixels of a chapter's place strip."""
-        with Image.open(place_strip(chapter['id'])) as image:
+        with Image.open(place_strip(chapter.get('strip', chapter['id']))) as image:
             return image.size
 
     def banner(self, chapter=None):
@@ -826,7 +827,7 @@ class Book:
             w, h = self.strip_size(chapter)
             return ('<div class="banner" style="--bh:%.2fmm"><img src="%s">'
                     '</div>' % (self.text_w * h / w,
-                                self.pics.strip(place_strip(chapter['id']))))
+                                self.pics.strip(place_strip(chapter.get('strip', chapter['id'])))))
         top = MODE_TOPS.get(self.book)
         if not top:
             return '<div class="banner band"></div>'

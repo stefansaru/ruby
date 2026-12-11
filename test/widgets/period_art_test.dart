@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/periods.dart';
+import 'package:ruby/data/vintage.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
@@ -85,7 +86,8 @@ void main() {
   tearDown(() => Art.loaded.value = null);
 
   test('APP-AST-006 every place has a period; the Christmas places are storybook, the '
-      'others today; no period is listed for a place that does not exist', () {
+      'three copies of 2026-12-11 vintage, the others today; no period is '
+      'listed for a place that does not exist', () {
     final ids = <String>{for (final s in allSettings) s.id};
     for (final id in ids) {
       expect(placePeriods.containsKey(id), isTrue, reason: id);
@@ -94,12 +96,21 @@ void main() {
     for (final s in christmasSettings) {
       expect(periodOf(s.id), Period.storybook, reason: s.id);
     }
+    // The Steam Train, the Ocean Liner and the Grand Hotel (owner,
+    // 2026-12-11, by multiple choice), and no other place.
+    final vintage = <String>{for (final s in vintagePlaces) s.id};
+    expect(vintage, <String>{'train_vintage', 'ship_vintage', 'hotel_vintage'});
+    for (final id in vintage) {
+      expect(periodOf(id), Period.vintage, reason: id);
+    }
     final christmas = <String>{for (final s in christmasSettings) s.id};
-    for (final id in ids.difference(christmas)) {
+    for (final id in ids.difference(christmas).difference(vintage)) {
       expect(periodOf(id), Period.today, reason: id);
     }
-    // No place is vintage yet: its folder is an archive for later.
-    expect(placePeriods.values, isNot(contains(Period.vintage)));
+    // A copy is of another period than its base (GEN-095).
+    for (final s in vintagePlaces) {
+      expect(periodOf(s.base!), isNot(periodOf(s.id)), reason: s.id);
+    }
     // A picture with no place of its own has the everyday look.
     expect(periodOf('no_such_place'), Period.today);
   });

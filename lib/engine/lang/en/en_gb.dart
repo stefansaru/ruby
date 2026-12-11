@@ -184,6 +184,10 @@ const Map<String, String> enPlaces = <String, String>{
   'ski': 'Ski Slope',
   'frozenlake': 'Frozen Lake',
   'snowtrain': 'Snow Train',
+  // The Vintage places (2026-12-11; agent draft, TODO 142).
+  'train_vintage': 'Steam Train',
+  'ship_vintage': 'Ocean Liner',
+  'hotel_vintage': 'Grand Hotel',
   'winterpark': 'Winter Park',
   'school_xmas': 'School at Christmas',
   'grandma': "Grandma's House",

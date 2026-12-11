@@ -212,6 +212,17 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'wardrobe': EsNoun.mp('armarios'),
   'washer': EsNoun.fp('lavadoras'),
   'washing line': EsNoun.mp('tendederos'),
+  // The kinds the Steam Train and the Grand Hotel bring to Cats mode
+  // (2026-12-11; agent draft, TODO 142).
+  'dining table': EsNoun.fp('mesas de comedor'),
+  'trunk stack': EsNoun.fp('pilas de baúles'),
+  'bar counter': EsNoun.fp('barras de bar'),
+  'pool table': EsNoun.fp('mesas de billar'),
+  'serving trolley': EsNoun.mp('carritos de servicio'),
+  'coal heap': EsNoun.mp('montones de carbón'),
+  'diving board': EsNoun.mp('trampolines'),
+  'lane rope': EsNoun.fp('corcheras'),
+  'reception desk': EsNoun.mp('mostradores de recepción'),
 };
 
 /// Objects (`NameKind.object`). Short where a short word exists: with no
@@ -882,6 +893,10 @@ const Map<String, String> esPlaces = <String, String>{
   // 2026-12-02, the places of the three modes (draft, TODO 142).
   // "Tren de nieve" until the open rows of 2026-12-07 (all four).
   'snowtrain': 'Tren en la nieve',
+  // The Vintage places (2026-12-11; agent draft, TODO 142).
+  'train_vintage': 'Tren de vapor',
+  'ship_vintage': 'Transatlántico',
+  'hotel_vintage': 'Gran Hotel',
   'winterpark': 'Parque invernal',
   'school_xmas': 'Escuela navideña',
   'grandma': 'Casa de abuela',

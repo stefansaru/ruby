@@ -439,14 +439,17 @@ solution A=1:1:1 V=1:2:4
     // The two Sleepers, which asked for their bed, ask for their bunk
     // berths since the afternoon of 2026-12-03.
     // Six streams since 2026-12-11 (GEN-094), each asking for its plank
-    // bridge.
-    expect(areas, 219);
+    // bridge. Twenty-three more on 2026-12-11, the rooms of the Steam
+    // Train, the Ocean Liner and the Grand Hotel (GEN-095), copies of their
+    // bases'.
+    expect(areas, 242);
     // The Ship's Bridge (its wheel) and the Stable's Tack Room (its saddle
     // rack) ask since their drawings came (input/new26, 2026-12-05).
     // Eight more since the night of 2026-12-10: the four outdoor areas of
     // each train (GEN-092), each with a must. Six more on 2026-12-11: the
-    // streams and their plank bridges (GEN-094).
-    expect(asking, 144);
+    // streams and their plank bridges (GEN-094). Twenty more with the three
+    // Vintage places (2026-12-11), as their bases ask.
+    expect(asking, 164);
     // The report: a "Pines" that held only a berry bush.
     expect(must('forest', 'Pines'), <String>{'pine tree'});
     expect(kinds('forest', 'Pines'), isNot(contains('bush')));
@@ -734,13 +737,14 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
       }
     }
     // The places of the packs of the three modes (GEN-061): the twelve of
-    // Detective, the cats' own seven, the twelve of Christmas.
+    // Detective, the cats' own seven, the twelve of Christmas; and since
+    // 2026-12-11 the three Vintage places (GEN-095).
     final inPacks = <SettingDef>[
       ...settings,
       ...catPlaces,
       ...christmasSettings,
     ];
-    expect(inPacks, hasLength(31));
+    expect(inPacks, hasLength(34));
     // Fewer since the evening of 2026-12-02: the new drawings filled most
     // (input/new14), and the night's (docs/Art.md 12.25) the Garages, the
     // Frozen Ponds and the Open Ice; the rinks have one, the snow bank
@@ -790,8 +794,9 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
         );
       }
     }
-    // Six streams since 2026-12-11 (GEN-094).
-    expect(areas, 219);
+    // Six streams since 2026-12-11 (GEN-094); twenty-three rooms more the
+    // same day with the three Vintage places (GEN-095).
+    expect(areas, 242);
     // What the plan marks as a landmark stands once in an area (GEN-045).
     for (final name in <String>[
       'piano', 'pool table', 'bathtub', 'blackboard', 'wagon', 'footbridge',
@@ -1022,8 +1027,9 @@ solution A=1:1:1 V=1:2:3
     test('GEN-033 no title word belongs to two settings', () {
       final nouns = <String>[for (final s in settings) ...s.titles];
       expect(nouns.toSet(), hasLength(nouns.length));
+      // A copy in another period has none of its own (GEN-095).
       for (final s in settings) {
-        expect(s.titles, hasLength(12), reason: s.id);
+        expect(s.titles, hasLength(s.base == null ? 12 : 0), reason: s.id);
       }
     });
   });
@@ -1213,7 +1219,8 @@ solution A=1:1:1 V=1:2:3
     test('GEN-028 every pack beyond the tutorial visits every setting', () {
       for (final tier in Tier.values.skip(1)) {
         final visited = <String>{for (final cfg in campaign(tier)) cfg.setting};
-        expect(visited, hasLength(12), reason: tier.name);
+        // Fifteen since the three Vintage places of 2026-12-11 (GEN-095).
+        expect(visited, hasLength(15), reason: tier.name);
       }
     });
   });

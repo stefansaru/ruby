@@ -374,6 +374,10 @@ const Map<String, String> plPlaces = <String, String>{
   'frozenlake': 'Zamarznięte jezioro',
   // 2026-12-02, the places of the three modes (draft, TODO 142).
   'snowtrain': 'Śnieżny pociąg',
+  // The Vintage places (2026-12-11; agent draft, TODO 142).
+  'train_vintage': 'Pociąg parowy',
+  'ship_vintage': 'Transatlantyk',
+  'hotel_vintage': 'Wielki Hotel',
   'winterpark': 'Zimowy park',
   'school_xmas': 'Szkoła w święta',
   'grandma': 'Dom babci',

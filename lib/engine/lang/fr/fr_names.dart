@@ -347,6 +347,17 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'wardrobe': FrNoun('armoires', _fp),
   'washer': FrNoun('lave-linge', _mp),
   'washing line': FrNoun('cordes à linge', _fp),
+  // The kinds the Steam Train and the Grand Hotel bring to Cats mode
+  // (2026-12-11; agent draft, TODO 142).
+  'dining table': FrNoun('tables à manger', _fp),
+  'trunk stack': FrNoun('piles de malles', _fp),
+  'bar counter': FrNoun('comptoirs de bar', _mp),
+  'pool table': FrNoun('billards', _mp),
+  'serving trolley': FrNoun('dessertes roulantes', _fp),
+  'coal heap': FrNoun('tas de charbon', _mp),
+  'diving board': FrNoun('plongeoirs', _mp),
+  'lane rope': FrNoun("lignes d'eau", _fp),
+  'reception desk': FrNoun("comptoirs d'accueil", _mp),
 };
 
 /// Objects (`NameKind.object`). Short where it can be: with no drawing an
@@ -1017,6 +1028,10 @@ const Map<String, String> frPlaces = <String, String>{
   'frozenlake': 'Lac gelé',
   // 2026-12-02, the places of the three modes (draft, TODO 142).
   'snowtrain': 'Train des neiges',
+  // The Vintage places (2026-12-11; agent draft, TODO 142).
+  'train_vintage': 'Train à vapeur',
+  'ship_vintage': 'Paquebot',
+  'hotel_vintage': 'Grand Hôtel',
   'winterpark': "Parc d'hiver",
   'school_xmas': 'École à Noël',
   'grandma': 'Chez Mamie',

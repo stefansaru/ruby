@@ -7,8 +7,10 @@
 library;
 
 import 'layout.dart';
+import 'vintage.dart';
 
 export 'layout.dart';
+export 'vintage.dart';
 
 class AreaSpec {
   const AreaSpec(
@@ -650,7 +652,6 @@ const Set<String> landmarks = <String>{
   'ship wheel', 'waterfall', //
 };
 
-
 /// The train's own objects (owner, 2026-12-03, problems 52 and 60: "no
 /// sofa, double bed, rugs or long wooden bench in the train"), drawn the
 /// same day (input/new17, prompts by agent ART), in the Train and the Snow
@@ -706,9 +707,21 @@ class SettingDef {
     this.awaited = const <KindSpec>[],
     this.awaitedAreas = const <AreaSpec>[],
     this.layout = const OpenAir(),
+    this.base,
   });
   final String id;
   final String name;
+
+  /// The id of the place this one is a copy of in another period (GEN-095;
+  /// owner, 2026-12-11, by multiple choice: "a copy with a base", as the
+  /// winter places are copies): `'train'` for the Steam Train. Null for a
+  /// place of its own. A copy is made by `periodCopy` (vintage.dart) from
+  /// its base's rooms and kinds, so it keeps their names, codes, grids and
+  /// plan; it takes its base's floors and place strip where it has none of
+  /// its own. Read by the floors (`floorOf`), the strip (`placeTopOf`) and
+  /// the books' chapters (`bookSettings`); the generator draws a copy as
+  /// any place, from its own lists.
+  final String? base;
 
   /// How the place lays out its areas (GEN-089, night of 2026-12-10): a
   /// [House] round a hall, a [TrainLayout] of cars in a row, a [Waterside]
@@ -744,10 +757,21 @@ class SettingDef {
   final bool christmas;
 }
 
-/// The twelve places of Detective mode, in the order its packs give them
-/// turns (GEN-061). Five of them are Cats places too, as they are
-/// (`catSettings` in cats.dart).
-const List<SettingDef> settings = <SettingDef>[
+/// The places of Detective mode, in the order its packs give them turns
+/// (GEN-061): the twelve of today ([todaySettings]), then the three Vintage
+/// copies of 2026-12-11 (`vintagePlaces`, vintage.dart; owner, by multiple
+/// choice: "plain rotation"), fifteen in all. Five of the twelve and the
+/// three Vintage places are Cats places too, as they are (`catSettings` in
+/// cats.dart).
+final List<SettingDef> settings = <SettingDef>[
+  ...todaySettings,
+  ...vintagePlaces,
+];
+
+/// The twelve places of today in Detective mode, in the order the packs
+/// give them turns (GEN-061); the books' twelve chapters, but where a
+/// Vintage twin takes a place's chapter (`bookSettings`, gen_book.dart).
+const List<SettingDef> todaySettings = <SettingDef>[
   SettingDef(
     'home',
     'Home',

@@ -146,8 +146,11 @@ void main() {
       // The plank bridge since 2026-12-11 (GEN-094), as the footbridge.
       // The lifeboat, the park bench and the long desk since they were
       // placed on 2026-12-11 (owner, by multiple choice), as the boat, the
-      // bench and the desk.
-      expect(catCanBeOn.values.where((bool b) => b).length, 83);
+      // bench and the desk. Thirteen more with the Steam Train and the
+      // Grand Hotel in Cats mode (2026-12-11): the train's seats, berths,
+      // sacks, suitcase, luggage rack, pine tree and fallen tree, and four
+      // furniture tops.
+      expect(catCanBeOn.values.where((bool b) => b).length, 96);
       // The statue is a cat's seat, not a furniture top: a Cats case writes
       // it `sit`; people keep it blocked.
       final statue = catSettings
