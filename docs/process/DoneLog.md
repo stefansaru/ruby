@@ -2626,3 +2626,17 @@ phone; committed and pushed.
   screen); the door and window at 21 x 21 (the board's pixel in the view's 0.66 box); the
   waterfall's three frames; the bee's dark stripe. docs/Art.md 12.67, docs/ArtStyle.md 8
   and 18. Review sheets `output/scratch/more24/pr_*.png`.
+- **The second phone review's drawings, by hand (owner, 2026-12-11, evening, TODO.md "The second
+  phone review"):** drawn pixel by pixel on the guide's grid as drafts (`output/pr2/`, one script a
+  drawing; no AI picture): the open door (`objects/door_open.png`, the leaf swung about 40
+  degrees on the closed door's 21 x 21 canvas); the flower bush (`flower_bush.png`, `_2`: big
+  blooms of five petals with yellow hearts; `rose_bush*.png` deleted); the 17 tops to the new
+  contract (one board square at the game's pixel, the thing at its real size, its foot on row
+  24; docs/ArtStyle.md 1.1); the stool smaller (16 x 21, was 22 x 30); the deckchair (frame,
+  crossbar, sagging canvas, legs); the rope coil (two turns, a groove, a twist, the loose end);
+  the driver seat in brown and olive leather (was near black); the reeds without their water box
+  (clumps, ripples, a lily pad); the L hedge as one clipped box with one outline (eight corners,
+  from the straight hedges' colours and texture); the candle's three flames (`candle_f1`..`f3`,
+  `candle.png` given its flame back) and the fountain's three jets (`fountain_f1`..`f3`).
+  `sizes.json` rows for each. docs/Art.md 12.68, docs/ArtStyle.md 1.1, 7, 8, 11. Review sheets
+  `output/scratch/more27/`.

@@ -957,6 +957,91 @@ in docs/History.md). Every item named here says what is left.
     **Left:** `table_tops.dart` to list the new tops (a counter's own tops: the card
     terminal and the cash register; plates in cafes and dining rooms), and the blink frames
     swapped in by the view.
+- **The second phone review (owner, 2026-12-11, evening, in words; build f14b534):**
+  "please help me specify, clarify, implement and test the following:"
+  - Detective Easy 26: "water looks not good, perhaps the wave should move slightly left
+    and right, please research better water effects"; "objects (boat) should have a
+    reflection in the water"; "bird should not fly backwards"; "snail could appear
+    anywhere on the grass outdoors"; "snail could appear on rock / concrete / pavement
+    outdoors too after it rains"; "The path tiles look a bit odd"; "the fountain on 4,4
+    should have a small animation too"; "the rose bushes look odd, let's call them flower
+    bushes, or make the roses more obvious".
+  - Detective Easy 70: "the teacup"; "same remark on the water, the wave effects could
+    look better"; "the jumping ramp makes no sense because it has no ground underneath,
+    perhaps let's draw some pavement on the jumping ramp on the rows 3-5, column5 of the
+    swimming pool"; "the objects on the countertop and long desk look too small and
+    cannot understand what they are".
+  - Detective Case 108: "the floor on the Evergreens looks weird, it can be improved";
+    "the candle should have a small animation, and flicker effect on the light e.g. the
+    flame should have 2-3 frames that change randomly and look like fire"; "longpressing
+    on the doors and windows should explain what they are"; "the doors and windows
+    should be explained in the books as objects too".
+  - "i cannot find any cafe".
+  - Detective 98 Steam Train: "in the meadow, the shadow of the hedge looks off. The
+    hedge looks weird, like two hedges combined"; "the chairs in the engine room look
+    too dark".
+  - Detective 94 Steam Train: "i don't understand what is under the table on R4C5 in the
+    restaurant"; "trains should have less bobbing".
+  - Case 138 Normal: "The lake contains reeds but these have weird background, I don't
+    understand"; "snails should appear also on the grass outdoors"; "the plank brdiges
+    are off-center".
+  - Detective Case 143 Normal: "the deck chairs i don't understand that they are chairs";
+    "the objects on the countertop in the galley are too small"; "the rope looks weird,
+    we could improve it".
+  - Detective Easy 80 (farm), added the same evening: "the shadow under the apple tree
+    looks off. It should start from the tree trunk, it currently has the tree trunk
+    offset".
+  - Detective Easy 81 (school), the same evening: "the serving countertop seen from behind
+    makes little sense, perhaps on the bottom of the room we can find something else to
+    put, like a table for the cafeteria" (the serving counter against the Canteen's bottom
+    wall, R2C2-3).
+  - **How to check (owner, the same evening):** "also the things you'd normally ask me to
+    check, please use a subagent to audit how it looks like using an emulator". Before
+    asking the owner to look at a case, a subagent installs the build on an Android
+    emulator (`emulator -list-avds`: `Medium_Phone_API_36.1`, `shot_phone`), opens each
+    case and point, takes screenshots and reports what is right and what is still off;
+    the owner gets the audit with its pictures, and only what the audit cannot settle.
+  - Found on the renders (`output/scratch/more25/before/`): the Steam Train cases are
+    Normal 94 and 98; "under the table" is the plates drawn under the tabletop between
+    the legs (a bug of the tops' place); Easy 94 has a Cafe (and Hard, Expert and Very
+    hard 26 and 94).
+  - **Ruled by multiple choice the same evening:** the rose bush becomes the **flower
+    bush** (renamed in every language, big simple blooms, packs remade); the tops "should
+    have the same pixel size as the rest of the drawing, not just smaller, but less pixels
+    too, it is also drawn too small, and in a weird position at the bottom of the
+    countertop. I cannot tell what's on the long desk, whether it's a monitor or not. The
+    stool looks too big"; the diving board's foot square paved, the board over the water;
+    long-pressing a door or a window opens a card, the books list them beside the objects
+    ("Sounds good. but you can see through it if it's open only. We should make a second
+    batch of doors that are open, at an angle e.g. 45 degrees."), and then **open and
+    closed doors** as a rule: a closed door stops the view like a wall, an open one (drawn
+    open at about 45 degrees) lets it through; windows always let it through. Engine,
+    solver, wording, glossary, books and every pack.
+  - [x] **Done 2026-12-11 (the art; worktree branch, docs/Art.md 12.68):** drawn by hand on the
+    guide's grid as drafts: the open door (`objects/door_open.png`, the leaf swung about 40
+    degrees on the closed door's canvas); the flower bush (`objects/flower_bush.png`, `_2`:
+    big pink or white blooms with yellow hearts; `rose_bush*.png` deleted); the 17 tops to the
+    new contract (one board square at the game's pixel, the thing at its real size, foot on
+    row 24; docs/ArtStyle.md 1.1); the stool smaller; the deckchair (frame, crossbar, sagging
+    canvas, legs); the rope coil; the driver seat lighter; the reeds without their water box;
+    the L hedge as one hedge; the candle's three flames (`candle_f1`..`f3`, and `candle.png`
+    given its flame back) and the fountain's three jets (`fountain_f1`..`f3`). Review sheets
+    `output/scratch/more27/`. Left to the code: the view lays the tops by the new contract,
+    draws `door_open` for an open door, and the rename to "flower bush".
+- **The sounds reworked (owner, 2026-12-11, evening, in words):** "also i think the sounds need
+  some improvement ... sounds are not realtime. They sound a bit off after the objects appear
+  when the grid is started. Please try to sync the beep in the audio with what is seen on the
+  screen. Perhaps some trimming needs to happen at the beginning of each audio clip. Also when
+  the detective starts, it shounds like a hollow thud. Perhaps we could use something like a
+  trumpet. Anyway I'd like to regenerate all sounds with vintage soft beep sounds. We could have
+  like a rework of these sounds? I would aim for retro, vintage, low bit, simple, soothing
+  beeping sounds, for clicking, taps, character placement, every interaction with the UI should
+  have a soft retro beep that is satisfactory, and pleasant". To do: (a) measure the silence at
+  the head of every clip in `assets/sounds/` and trim it, so each sound starts on the frame its
+  picture appears (the grid's start, the objects landing); (b) the Detective's start a short
+  trumpet-like call instead of the hollow thud; (c) every one of the 27 sounds made again as one
+  family: retro, low-bit, soft, soothing beeps (taps, clicks, placing a person, every UI
+  interaction), docs/Sound.md to say how they are made; heard on the phone by the owner.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

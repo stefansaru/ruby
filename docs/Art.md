@@ -4810,3 +4810,103 @@ old beside new). 14 pictures, all Gemini, 1.73 USD (ledger 15.78 -> 17.51, `--ca
 only), nor swap the blinks in; the other modes' places and the Vintage strip are not
 redrawn; the beach grass standing is weak (small tufts) and the hand-made hedge corners
 show their join.
+
+### 12.68 The second phone review's drawings, by hand (2026-12-11, evening; owner)
+
+The owner's second look at the board on the phone (TODO.md, "The second phone review", build
+f14b534) named drawings that did not read; the rulings of that evening (multiple choice) settled
+the flower bush, the tops' contract and the open doors. **Every drawing below is drawn by hand,
+pixel by pixel, on the guide's grid** (docs/ArtStyle.md: 32 art pixels a square, the 114-colour
+palette, the material ramps only, the ink outline, no shadow), each by a small script of
+primitives and single pixels (`output/pr2/`: `px.py` the tools, one script per drawing,
+`install.py`, `review.py`), looked at enlarged and fixed by hand until it read. No AI picture
+this round: at this size a hand drawing is clearer than a reduced one (docs/ArtStyle.md 15.7:
+small things turned to mush below 14 pixels), and every point was a matter of a few dozen
+pixels. **They are drafts**, like the redraw of 12.67, until the owner's verdict on the phone.
+Review sheets, each new drawing beside the old at the board's size (4 device pixels an art
+pixel) and enlarged, on the floor it stands on: `output/scratch/more27/` (1 to 10, and two GIFs
+of the frames). The drawings they replaced: `output/pr2/before/`.
+
+1. **The open door**, `objects/door_open.png` (owner: "We should make a second batch of doors
+   that are open, at an angle e.g. 45 degrees"): the closed door's 21 x 21 canvas and laying
+   (the wall along row 10, turned a quarter by the view for a wall that runs down), its two
+   posts where the closed door has them, the doorway between them clear, the leaf hanging on
+   the left post and swung about 40 degrees toward the canvas's bottom (9 rows down, 12 across,
+   so the leaf is nearly the doorway's width; at 45 degrees on this canvas it was a stub). The
+   closed `door.png` is unchanged; the two read as a pair. `sizes.json`: `"grid32_wall"`.
+2. **The flower bush**, `objects/flower_bush.png` and `_2` (owner: "the rose bushes look odd,
+   let's call them flower bushes, or make the roses more obvious"; ruled: the flower bush, big
+   simple blooms): the rose bush's 32 x 42 canvas, a low light-green mound of round leaf
+   clumps lit at the top left, with seven big blooms of five round petals round a 2 x 2 yellow
+   heart, each edged in the leaves' dark green (an inner line, not ink); pink (the rose ramp),
+   white in the second. Told from the berry bush (a dark dome with small round berries) by the
+   light leaves, the bloom's size and its yellow heart. `rose_bush.png` and `_2` deleted (the
+   kind's rename is the rules' and the code's).
+3. **The tops**, all 17 (`tops/`: teapot, books, cake, vase, fruit_bowl, papers, lantern,
+   bread_basket, toolbox, sewing_basket, chess_board, candle, cash_register, pos_device,
+   plates_set, bell, screen), to the new contract (docs/ArtStyle.md 1.1, owner: "should have
+   the same pixel size as the rest of the drawing, not just smaller, but less pixels too, it is
+   also drawn too small ... I cannot tell what's on the long desk, whether it's a monitor or
+   not"; the galley's tops "too small"): one board square at the game's pixel, the thing at its
+   real size (12 to 24 pixels across), centred across, its lowest pixel on row 24, the foot
+   line the view lays on the middle of the table's top. The monitor a dark frame with a blue
+   screen, a window on it, its stand and a keyboard in front; the till a grey body with a raised
+   display, a sloping keyboard and a cash drawer; the card terminal with a card in its slot, a
+   screen and keys; the plates a plate with a fork and a knife; the teapot white with a blue
+   band; the rest each by its two or three telling parts.
+4. **The stool**, `objects/stool.png` and `_2` (owner, Easy 70: "The stool looks too big"):
+   16 x 21 art pixels, was 22 x 30: a round seat seen from above and in front, its edge, two
+   splayed front legs, a back leg and a foot ring; plain wood, and a red cushion in the second.
+5. **The deckchair**, `objects/deckchair.png` and `_2` (owner, Normal 143: "the deck chairs i
+   don't understand that they are chairs"; and earlier: "a horizontal line between the back area
+   and the seat area"): front and above, the wooden frame (side rails, the top bar, the crossbar
+   that is the line between back and seat, the front bar, two splayed front legs and the back
+   legs behind), the striped canvas hanging from the raised back, lit at its top, and sagging in
+   the seat, its belly curving under the front bar; red and white, blue and white.
+6. **The rope coil**, `objects/rope_coil.png` and `_2` (owner, Normal 143: "the rope looks
+   weird"): flat on the floor, two turns with a dark groove between and round the dark middle,
+   short slanted strokes all leaning one way for the twist, lit at the top left, the loose end
+   running out to the right with a frayed tip; hemp, and a pale rope.
+7. **The driver seat**, `objects/driver_seat.png` and `_2` (owner, Normal 98: "the chairs in
+   the engine room look too dark"; the redraw's were two near-black colours): a padded seat on
+   an iron post and foot, a headrest, a seam across the back, the cushion's lit top; brown
+   leather (the wood ramp's middle) and olive leather. The train seat (blue, red) was not dark
+   and is unchanged.
+8. **The reeds**, `wide/reeds.png` and the eight corners (owner, Normal 138: "The lake contains
+   reeds but these have weird background, I don't understand"; the redraw drew a blue water patch
+   with its own ink edge behind them): one clump on each of the L's three squares on transparent
+   ground, so the lake's own water shows, green blades of two shades leaning out, three brown
+   cattails on their stems, a broken ring of ripples in the water's light step at the foot (no
+   ink: a mark on the water), and a lily pad on one square.
+9. **The L hedge**, `wide/hedge_ne1` ... `hedge_sw2` (owner, Normal 98: "The hedge looks weird,
+   like two hedges combined", "the shadow of the hedge looks off"; the redraw's corners were two
+   straight pieces side by side, each with its outline, ends and a side face): made by a script
+   from the straight hedges in use (`hedge_h1`, `_h2`, their colours and their front's leaf
+   texture) as one clipped box with one outline: in each square the top rows 1 to 11 and the front
+   12 to 28 as in the straight hedge; where two squares lie one above the other the top runs on
+   through both, so the turn is one surface; a front that meets the other arm's top takes a dark
+   crease, never a side face. The game's shadow follows the outline, so one outline gives one
+   shadow.
+10. **The frames** (owner: "the candle should have a small animation, and flicker effect on the
+    light e.g. the flame should have 2-3 frames that change randomly and look like fire"; "the
+    fountain on 4,4 should have a small animation too"), named for the view's drawn frames
+    (`<key>_f1`...): `objects/candle_f1`..`f3`, the candle and holder of `candle.png` with the
+    flame upright, leaning left and short, leaning right and tall, each a pale core, a yellow body
+    and an orange edge; `candle.png` is now the first frame (the redraw's candle had lost its
+    flame when its glow was cropped, 12.67: only the wick's ink was left).
+    `objects/fountain_f1`..`f3`, the fountain of `fountain.png` (unchanged) with its jet's crest
+    at three heights and its drops falling out and down. The second variants (`candle_2`, the
+    candelabra, and `fountain_2`) have no frames yet and keep the code's flicker.
+
+`assets/art/sizes.json` has a row for each (`"how": "grid32"`, the door `"grid32_wall"`, a note
+naming this section; the rose bush's rows taken out). **Left to the code** (the board's and the
+rules' sessions): the view lays the tops by the new contract (one square, the foot line on the
+table's top) and draws `door_open` for an open door; the kind "rose bush" renamed "flower bush"
+(art name `flower_bush`). Until then the art test lists "rose bush" as awaited (`test/widgets/art_test.dart`), to take out with the rename. **Seen on the before renders and not redrawn** (to list, not this
+round): the corner bench on the ship's deck (Normal 143) reads more like a fence, a tall bare
+post at one end and a dense slatted rail; the berry bush's red berries are drawn as small
+plus-shaped dots that read as little flowers (the guide asks round 3 x 3 berries); the stream's
+plank bridges are drawn off the square's middle (the owner's "off-center"); the reading lamp's
+shade on the bedside table is small and dark; the bunk berth's ladder and the platform's trunk
+stack are dense and dark against the farm pack's flat look; the bunk
+(`objects/bunk.png`) is still an 80-pixel drawing.
