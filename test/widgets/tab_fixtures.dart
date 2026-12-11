@@ -76,7 +76,7 @@ kind k block sales counter
 kind c sit stool
 kind s sit slide
 kind w sit swing
-kind y block rose bush
+kind y block flower bush
 kind u block bush
 climb k
 grid Park 6 6

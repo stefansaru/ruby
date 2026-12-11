@@ -2645,3 +2645,23 @@ phone; committed and pushed.
   glints), the forest floor two steps lighter, stone paving for path floors in built places
   (school, Flower Market, Paris, Cairo, Indian Street, London), gravel in nature. BoardLife.md
   11; GIFs `output/scratch/more33/`.
+- **Open and closed doors, the door and window cards, the flower bush, counters facing the
+  room (owner, 2026-12-11, evening, TODO.md "The second phone review"):** a door is open
+  or closed (GEN-097): a closed door stops the view like its wall, an open one and a
+  window let it through, "in front of" counts every door. `Opening.closed`,
+  `CaseDef.viewPasses`, `Sees`; the text's seventh word `closed` (a door without it is
+  open, as every door was); the oracle reads it on its own; the generator closes about two
+  doors in five by a hash (`doorClosed`, no random call): 3784 of 9339 doors closed in the
+  packs, 82 statements about seeing that hold only by a door's state. The glossary's "see"
+  in ten languages: "A wall stops the view unless it has a window or an open door just
+  there." (was "... a door or a window ..."), and lesson 11's line the same way. A long
+  press on a square with no object and a door or window on a side opens its card (terms
+  `opendoor`, `closeddoor`, `window`; English proposed copy, nine agent drafts); the
+  books' `book.json` lists the three beside a place's objects. The board draws an open
+  door with `objects/door_open` when it is there, else `objects/door`; a closed door no
+  longer joins two rooms for the light. "Rose bush" is "flower bush" everywhere (key,
+  names in every language, lessons, the drawings `git mv`ed); the area key "Rose Garden"
+  kept (shown "Garden" in English). A counter (`counterKinds`) is never laid across its
+  room's bottom wall (GEN-098, Easy 81). Every pack made again (2788 of 3600 cases
+  changed, 60 of them by the rename only), book cases rewritten; tests
+  `test/gen/doors_test.dart`. Pictures in `output/scratch/more28/`.

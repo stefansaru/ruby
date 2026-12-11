@@ -4258,8 +4258,8 @@ NATURE_OBJECTS = [
      "trunk as the tree on the reference sheet, with eight or nine big clear RED APPLES "
      "spread over its green crown; the apples are what tells it from the plain tree, so "
      "they are large and bright"),
-    ("rose bush", False,
-     "a ROSE BUSH: a low round green bush covered in LARGE open ROSES, pink and red, each "
+    ("flower bush", False,
+     "a FLOWER BUSH: a low round green bush covered in LARGE open ROSES, pink and red, each "
      "rose a round flower several pixels across with a darker centre; it must not look "
      "like the bush on the reference sheet, which has small red berries: here the flowers "
      "are big and take up half of the bush"),
@@ -4337,7 +4337,7 @@ def objects_nature_prompt():
             f"- {cols} x {rows} equal cells, thin black grid, white background.\n"
             "- The pine tree is a dark pointed conifer with a trunk and NO decoration and "
             "no snow.\n"
-            "- The apple tree shows big red apples; the rose bush big pink and red roses.\n"
+            "- The apple tree shows big red apples; the flower bush big pink and red roses.\n"
             "- Every object is recognisable on its own at 40 pixels and cannot be mistaken "
             "for another object on this sheet or on the reference sheet.\n"
             "- No pure white inside anything (use cream); dark outlines everywhere.\n")

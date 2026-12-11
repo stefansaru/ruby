@@ -413,7 +413,37 @@ clue A samepos B''',
   Term('general'),
   Term('notouch', linked: false),
   Term('liar', linked: false),
+  // The cards a long press on a door or a window opens (owner, 2026-12-11:
+  // "longpressing on the doors and windows should explain what they are";
+  // open and closed doors, GEN-097). No statement says them.
+  Term('opendoor', linked: false),
+  Term('closeddoor', linked: false),
+  Term('window', linked: false),
 ];
+
+/// The term a long press on [cell] of [c] opens when the square holds no
+/// object: the card of a door or a window on one of its sides (owner,
+/// 2026-12-11: "longpressing on the doors and windows should explain what
+/// they are"). A door before a window, then the sides in the order north,
+/// east, south, west; null for a square beside neither.
+String? openingLinkAt(CaseDef c, int cell) {
+  Opening? found;
+  for (final s in Side.values) {
+    final o = c.openingAt(cell, s);
+    if (o == null) continue;
+    if (o.isDoor) {
+      found = o;
+      break;
+    }
+    found ??= o;
+  }
+  return switch (found) {
+    null => null,
+    Opening(isDoor: false) => 'window',
+    Opening(closed: true) => 'closeddoor',
+    _ => 'opendoor',
+  };
+}
 
 /// The object behind a link id: its name and whether someone can be on it.
 /// Null when [id] is a term's.

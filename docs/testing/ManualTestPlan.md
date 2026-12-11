@@ -344,10 +344,10 @@ After the packs were made again under GEN-048 and the amended GEN-046. Not run.
 
 | Id | What | Steps | Expected |
 |---|---|---|---|
-| MT-24.1 | A room named after a thing | Open ten cases of different places. Read every area's name. | A Bedroom has a bed, a Garage a car, the Pines a pine tree, the Rose Garden a rose bush, the Orchard an apple tree, a Playground a swing, a slide or a seesaw. No room shows something that contradicts its name. |
+| MT-24.1 | A room named after a thing | Open ten cases of different places. Read every area's name. | A Bedroom has a bed, a Garage a car, the Pines a pine tree, the Rose Garden a flower bush, the Orchard an apple tree, a Playground a swing, a slide or a seesaw. No room shows something that contradicts its name. |
 | MT-24.2 | A fence round a corner, a hedge of two | Find a case with a fence or a hedge (Garden, Park, Farm). | A fence is three squares in a line or round a corner; a hedge is two or three. Each is drawn once over its squares; a corner piece is not a straight one turned. |
 | MT-24.3 | The card of such an object | Tap the word "hedge" in a statement; then "fence"; then "bed". | "It covers 2 or 3 squares." for the hedge and no word of being on it (it blocks); "It covers 3 squares." for the fence; for the bed "It covers 2 squares. Someone on one of them is on it, not beside it." |
-| MT-24.4 | New objects | Find a pine tree, an apple tree, a rose bush, a dune, a duck, a swim ring, a beach ball, a paint pot, a big rock. | Each has its drawing (all have arrived, 2026-12-01); its name reads right in a statement ("beside a swim ring"). |
+| MT-24.4 | New objects | Find a pine tree, an apple tree, a flower bush, a dune, a duck, a swim ring, a beach ball, a paint pot, a big rock. | Each has its drawing (all have arrived, 2026-12-01); its name reads right in a statement ("beside a swim ring"). |
 | MT-24.5 | The hotel | A Hotel case. | Its rooms are called Suite and Attic, not Room 1 and Room 2. |
 | MT-24.6 | The bare cast | Christmas mode, Heads. Find Santa, Mrs Claus and a reindeer, with and without a hat in the case. | Nobody wears what the case does not say: a hat, glasses or a scarf is on a head only when the card says so. The four reindeer are heads, not letters. |
 | MT-24.7 | Saved ticks | A phone that had solved cases before this build. | Retired 2026-12-01: the same check as MT-18.16, which stays. |

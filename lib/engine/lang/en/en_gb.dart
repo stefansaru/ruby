@@ -62,7 +62,7 @@ const Map<String, String> enObjects = <String, String>{
   // No object name inside another (owner, 2026-12-04, problems 73 and 77:
   // "I think bookshelf and bookcase are ambiguous. Maybe use "small
   // bookshelf" and "wide bookcase" or similar"; a statement about a "bush"
-  // was read as the rose bush). The plain bush is drawn with red berries.
+  // was read as the flower bush). The plain bush is drawn with red berries.
   // "tall bookcase" since 2026-12-07 (owner, problem 112: the bookcase is
   // drawn standing up, so its name says "tall", in every language); "wide
   // bookcase" until then.
@@ -131,7 +131,7 @@ const Map<String, String> enObjects = <String, String>{
 /// owner, 2026-12-04, "Approve all", the list in
 /// output/translation/area_renames_final_2026-12-04.md): no area shares a
 /// word with an object of its place ("in the Rose Garden" and "beside a
-/// rose bush"). The key stays what cases, floors and the other languages
+/// flower bush"). The key stays what cases, floors and the other languages
 /// store; every key here belongs to one place of the packs.
 const Map<String, String> enAreas = <String, String>{
   'Dunes': 'Hills',

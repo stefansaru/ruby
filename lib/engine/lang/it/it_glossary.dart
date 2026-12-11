@@ -78,8 +78,9 @@ itGlossary = <String, (String, String)>{
     'Vedere',
     'Guarda in linea retta in alto, in basso, a sinistra e a destra. **Vedi** '
         "il primo oggetto che c'è in ogni direzione. Ogni oggetto nasconde "
+        // "una finestra o una porta aperta" (GEN-097, 2026-12-11).
         'quello che ha dietro. Un muro blocca la vista, a meno che lì ci sia '
-        'una porta o una finestra.',
+        'una finestra o una porta aperta.',
   ),
   'above': (
     'Più in alto o in basso',
@@ -191,6 +192,23 @@ itGlossary = <String, (String, String)>{
     "In alcuni casi c'è questa regola: esattamente **una** dichiarazione è "
         'falsa e tutte le altre sono vere. Le dichiarazioni generali sono '
         'sempre vere.',
+  ),
+  // Door and window cards (2026-12-11, GEN-097): agent draft.
+  'opendoor': (
+    'Porta aperta',
+    'Una porta si trova su un lato di una casella, in un muro. Chi è in '
+        'quella casella è davanti alla porta. È aperta: ci si vede attraverso.',
+  ),
+  'closeddoor': (
+    'Porta chiusa',
+    'Una porta si trova su un lato di una casella, in un muro. Chi è in '
+        'quella casella è davanti alla porta. È chiusa: blocca la vista come '
+        'il muro.',
+  ),
+  'window': (
+    'Finestra',
+    'Una finestra si trova su un lato di una casella, in un muro. Chi è in '
+        'quella casella è davanti alla finestra. Ci si vede attraverso.',
   ),
 };
 

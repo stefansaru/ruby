@@ -294,10 +294,10 @@ const Map<String, String> ptptLessons = <String, String>{
       'Para **ver** uma fonte, olha em linha reta para cima, para baixo, para a esquerda ou para a direita. A fonte tem de ser o primeiro objeto nessa direção. É o que acontece nestes dois quadrados.',
   'What stops the view':
       'O que tapa a vista',
-  'A wall stops the view, unless it has a door or window there. Any object stops it too: from these two squares, a wall or a bin hides the fountain. {Ones} do not.':
+  'A wall stops the view, unless it has a window or an open door there. Any object stops it too: from these two squares, a wall or a bin hides the fountain. {Ones} do not.':
   // ChatGPT + Gemini (second opinion), 2026-12-06: "tapa a vista" whole,
   // and where it is seen from.
-      'Uma parede tapa a vista, a não ser que tenha uma porta ou uma janela ali. Qualquer objeto também tapa a vista. A partir destes dois quadrados, a fonte fica escondida por uma parede ou por um caixote do lixo. {Ones:os} {ones} não tapam a vista.',
+      'Uma parede tapa a vista, a não ser que tenha uma janela ou uma porta aberta ali. Qualquer objeto também tapa a vista. A partir destes dois quadrados, a fonte fica escondida por uma parede ou por um caixote do lixo. {Ones:os} {ones} não tapam a vista.',
   '{B} was in a column to the **left** of {A}. Nothing is left of column 1, so {A} is in column 3.':
       '{B:S} estava numa coluna à **esquerda** {A:de}. À esquerda da coluna 1 não há nada, por isso {A} está na coluna 3.',
   'Tap {sq:B3}.':
@@ -330,10 +330,10 @@ const Map<String, String> ptptLessons = <String, String>{
   // ---- lesson-14 (agent draft, 2026-12-02) ----
   '{A} was on a stool and {B} on a round rug. All three stools and both round rugs are in columns 1 and 2.':
       '{A:S} estava num banquinho e {B} num tapete redondo. Os três banquinhos e os dois tapetes redondos ficam todos nas colunas 1 e 2.',
-  'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
+  'Every row holds someone. In row 4, a potted plant and two flower bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
   // ChatGPT + Gemini review, 2026-12-06: Por isso, as the other lessons here.
   // ChatGPT review, 2026-12-07: there is no rug there for {B}.
-      'Todas as linhas têm alguém. Na linha 4, uma planta em vaso e duas roseiras deixam só dois quadrados livres, nas colunas 1 e 2. Só {A} ou {B} pode ficar nessa linha. Como não há lá um tapete redondo para {B}, é {A}.',
+      'Todas as linhas têm alguém. Na linha 4, uma planta em vaso e dois arbustos floridos deixam só dois quadrados livres, nas colunas 1 e 2. Só {A} ou {B} pode ficar nessa linha. Como não há lá um tapete redondo para {B}, é {A}.',
   'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
   // ChatGPT + Gemini (second opinion), 2026-12-06 (Gemini's text): how the
   // squares are ruled out.

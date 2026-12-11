@@ -93,7 +93,9 @@ enGlossary = <String, (String, String)>{
     'See',
     'Look straight up, down, left and right. You **see** the first object '
         'in each direction. Any object hides what is behind it. A wall '
-        'stops the view unless it has a door or a window just there.',
+        // "a window or an open door" (owner, 2026-12-11, GEN-097: a closed
+        // door stops the view; "a door or a window" until then).
+        'stops the view unless it has a window or an open door just there.',
   ),
   'above': (
     'Above, below',
@@ -196,6 +198,25 @@ enGlossary = <String, (String, String)>{
     'One false statement',
     'A rule some cases have: exactly **one** statement is false and all '
         'the others are true. Statements with no speaker are always true.',
+  ),
+  // The cards of a door and a window, which a long press on one opens
+  // (owner, 2026-12-11: "longpressing on the doors and windows should
+  // explain what they are"; open and closed doors, GEN-097). Proposed copy.
+  'opendoor': (
+    'Open door',
+    'A door sits on one side of a square, in a wall. Whoever stands on that '
+        'square is in front of it. It is open: you can see through it.',
+  ),
+  'closeddoor': (
+    'Closed door',
+    'A door sits on one side of a square, in a wall. Whoever stands on that '
+        'square is in front of it. It is closed: it stops the view like the '
+        'wall.',
+  ),
+  'window': (
+    'Window',
+    'A window sits on one side of a square, in a wall. Whoever stands on '
+        'that square is in front of it. You can see through it.',
   ),
 };
 

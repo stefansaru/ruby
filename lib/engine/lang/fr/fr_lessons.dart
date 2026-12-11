@@ -62,14 +62,14 @@ const Map<String, String> frLessons = <String, String>{
       "Les cases ont un nom",
   'Columns and rows have numbers: columns from the left, rows from the top. {A} is on **{sq:B2}**.':
       "Les colonnes et les lignes ont des numéros : les colonnes à partir de la gauche, les lignes à partir du haut. {A:Le} est sur la case **{sq:B2}**.",
-  'Beside the rose bush':
-      'À côté du rosier',
-  '**Beside** means directly above, below, left or right, in the [[samearea|same area]]. Three squares are beside the rose bush.':
-      '**À côté** veut dire juste au-dessus, en dessous, à gauche ou à droite, dans la [[samearea|même zone]]. Trois cases sont à côté du rosier.',
+  'Beside the flower bush':
+      "À côté de l'arbuste à fleurs",
+  '**Beside** means directly above, below, left or right, in the [[samearea|same area]]. Three squares are beside the flower bush.':
+      "**À côté** veut dire juste au-dessus, en dessous, à gauche ou à droite, dans la [[samearea|même zone]]. Trois cases sont à côté de l'arbuste à fleurs.",
   'Place {B}':
       "Placez {B}",
-  '{B} was beside a rose bush and in **row 1**. Only one of the three squares is in row 1.':
-      "{B:Le} était à côté d'un rosier et dans la **ligne 1**. Une seule des trois cases est dans la ligne 1.",
+  '{B} was beside a flower bush and in **row 1**. Only one of the three squares is in row 1.':
+      "{B:Le} était à côté d'un arbuste à fleurs et dans la **ligne 1**. Une seule des trois cases est dans la ligne 1.",
   'Place {C}':
       "Placez {C}",
   '{C} was in the Hall, in column 3. The Hall has one square in column 3.':
@@ -541,8 +541,8 @@ const Map<String, String> frLessons = <String, String>{
       "**Voir** une fontaine : regardez tout droit vers le haut, le bas, la gauche ou la droite. Le premier objet rencontré est une fontaine. Depuis ces deux cases, c'est le cas.",
   'What stops the view':
       "Ce qui arrête le regard",
-  'A wall stops the view, unless it has a door or window there. Any object stops it too: from these two squares, a wall or a bin hides the fountain. {Ones} do not.':
-      "Un mur arrête le regard, sauf s'il a une porte ou une fenêtre à cet endroit. Tout objet l'arrête aussi : depuis ces deux cases, un mur ou une poubelle cache la fontaine. {ones:Les} ne l'arrêtent pas.",
+  'A wall stops the view, unless it has a window or an open door there. Any object stops it too: from these two squares, a wall or a bin hides the fountain. {Ones} do not.':
+      "Un mur arrête le regard, sauf s'il a une fenêtre ou une porte ouverte à cet endroit. Tout objet l'arrête aussi : depuis ces deux cases, un mur ou une poubelle cache la fontaine. {ones:Les} ne l'arrêtent pas.",
   'Where {A} was':
       "Où était {A}",
   '{B} was in a column to the **left** of {A}. Nothing is left of column 1, so {A} is in column 3.':
@@ -612,16 +612,16 @@ const Map<String, String> frLessons = <String, String>{
       "Il n'y a qu'un seul mensonge, et il vient {A:de}. Tout ce que disent {B} et {C} est vrai.",
   'In the Hall, in a corner of the [[grid|grid]].':
       "Dans l'Entrée, dans un coin de la [[grid|grille]].",
-  'Beside a rose bush, in row 2.':
-      "À côté d'un rosier, dans la ligne 2.",
+  'Beside a flower bush, in row 2.':
+      "À côté d'un arbuste à fleurs, dans la ligne 2.",
   'Which one is the lie?':
       "Où est le mensonge ?",
   "The stools: one is in {C}'s row and the other in {B}'s row. {A} was on neither. So 'on a stool' is the lie.":
       "Les tabourets : l'un est dans la ligne {C:de} et l'autre dans la ligne {B:de}. {A:Le} n'était sur aucun des deux. C'est donc « sur un tabouret » qui est le mensonge.",
   // owner, 2026-12-06 (review walkthrough): the English changed.
-  "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a rose bush blocks the square in column 4.":
+  "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a flower bush blocks the square in column 4.":
       // Not "dit par" (ChatGPT + Gemini review, 2026-12-06).
-      'Donc « dans la ligne 1 » est vrai pour {A}. Les colonnes 1 et 3 sont prises et un rosier bloque la case de la colonne 4.',
+      'Donc « dans la ligne 1 » est vrai pour {A}. Les colonnes 1 et 3 sont prises et un arbuste à fleurs bloque la case de la colonne 4.',
   'Row 3 and column 4 are left.':
       "Il reste la ligne 3 et la colonne 4.",
   'When you are stuck':
@@ -645,8 +645,8 @@ const Map<String, String> frLessons = <String, String>{
   'Only one can reach row 4':
       // Within 30, no movement verb (ChatGPT + Gemini (second opinion), 2026-12-06).
       "Un seul pour la ligne 4",
-  'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
-      "Chaque ligne contient quelqu'un. Dans la ligne 4, une plante en pot et deux rosiers laissent deux cases, toutes deux dans les colonnes 1 et 2. C'est donc {A} ou {B}, et il n'y a pas de tapis rond pour {B} dans cette ligne. C'est {A}.",
+  'Every row holds someone. In row 4, a potted plant and two flower bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
+      "Chaque ligne contient quelqu'un. Dans la ligne 4, une plante en pot et deux arbustes à fleurs laissent deux cases, toutes deux dans les colonnes 1 et 2. C'est donc {A} ou {B}, et il n'y a pas de tapis rond pour {B} dans cette ligne. C'est {A}.",
   'The stool in row 4.':
       "Le tabouret de la ligne 4.",
   "Column 2 is {A}'s now. {B} takes the round rug in column 1.":
@@ -655,10 +655,10 @@ const Map<String, String> frLessons = <String, String>{
       "Une seule case libre",
   'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
       "La ligne 2 ne peut pas rester vide non plus. Les colonnes 1 et 2 sont déjà prises, et la cheminée et une plante en pot bloquent chacune une case. Il en reste une. Quelqu'un ou {V} s'y trouve, même si vous ne savez pas encore qui ou quoi. Personne d'autre n'est donc dans la colonne 5.",
-  'Beside a rose bush':
-      "À côté d'un rosier",
-  "{D} was beside a rose bush. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.":
-      "{D} était à côté d'un rosier. Quatre cases du Jardin sont à côté d'un rosier. La ligne 3 est celle {B:de}, et la colonne 5 est éliminée.",
+  'Beside a flower bush':
+      "À côté d'un arbuste à fleurs",
+  "{D} was beside a flower bush. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.":
+      "{D} était à côté d'un arbuste à fleurs. Quatre cases du Jardin sont à côté d'un arbuste à fleurs. La ligne 3 est celle {B:de}, et la colonne 5 est éliminée.",
   'One of the four is left.':
       "Il en reste une seule sur les quatre.",
   '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the fireplace, and {C} was not beside a fireplace.':

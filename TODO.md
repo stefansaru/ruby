@@ -988,6 +988,19 @@ in docs/History.md). Every item named here says what is left.
   - Detective Case 143 Normal: "the deck chairs i don't understand that they are chairs";
     "the objects on the countertop in the galley are too small"; "the rope looks weird,
     we could improve it".
+  - Detective Easy 80 (farm), added the same evening: "the shadow under the apple tree
+    looks off. It should start from the tree trunk, it currently has the tree trunk
+    offset".
+  - Detective Easy 81 (school), the same evening: "the serving countertop seen from behind
+    makes little sense, perhaps on the bottom of the room we can find something else to
+    put, like a table for the cafeteria" (the serving counter against the Canteen's bottom
+    wall, R2C2-3).
+  - **How to check (owner, the same evening):** "also the things you'd normally ask me to
+    check, please use a subagent to audit how it looks like using an emulator". Before
+    asking the owner to look at a case, a subagent installs the build on an Android
+    emulator (`emulator -list-avds`: `Medium_Phone_API_36.1`, `shot_phone`), opens each
+    case and point, takes screenshots and reports what is right and what is still off;
+    the owner gets the audit with its pictures, and only what the audit cannot settle.
   - Found on the renders (`output/scratch/more25/before/`): the Steam Train cases are
     Normal 94 and 98; "under the table" is the plates drawn under the tabletop between
     the legs (a bug of the tops' place); Easy 94 has a Cafe (and Hard, Expert and Very
@@ -1017,6 +1030,76 @@ in docs/History.md). Every item named here says what is left.
     way and fade, no glints; the forest floor two steps lighter; paving for path floors in
     built places, gravel in nature; the tops one a square, kept. BoardLife.md 11, pictures
     `output/scratch/more33/`.
+  - **Done 2026-12-11** (worktree branch `worktree-agent-a9853c7f2e0383950`,
+    docs/process/DoneLog.md; every pack made again): **open and closed doors** (GEN-097: a
+    closed door stops the view like its wall, an open one and a window let it through, "in
+    front of" every door; the text's `closed` word, the generator about two doors in five
+    closed, the glossary's "see" and lesson 11's line in ten languages); **long-pressing a
+    door or a window** opens its card (terms `opendoor`, `closeddoor`, `window`), and the
+    books list the three beside the objects; the board shows `objects/door_open` for an
+    open door once that drawing is there; the **rose bush is the flower bush** everywhere
+    (drawings renamed; the area key "Rose Garden" kept); a **counter never against its
+    room's bottom wall** (GEN-098, Easy 81). Left: the open door's drawing (art agent);
+    until then open and closed doors look the same on the board.
+  - **Ruled on the rules branch's questions the same evening:** "More door clues" (the
+    generator favours "see" statements whose truth turns on a door, open or closed: only
+    82 did, mostly on an open one); lesson 11's new line approved ("A wall stops the
+    view, unless it has a window or an open door there."); corner counters stay out of
+    GEN-098; the flower bush's names in the other languages kept as drafts (TODO 142).
+- **The audit of every drawing (owner, 2026-12-11, evening, in words):** "while this is
+  going on, please use a subagent to audit the objects, how they look like, whether they
+  have easy recognizable shapes, colors and pixels. The subagent findings can be looped
+  together with another subagent that validates manual pixel changes performed by the
+  first subagent. Please ensure visual quality, easy recognizable shapes and homogenous
+  style across all objects, Some hedges for instance i noticed that they fill only half
+  of the square, leaving room (theoretically) for people to be there. This is one kind of
+  finding that could come out of the first agent and would need to be fixed by the second
+  agent. Please have one more look on the objects and people faces etc.. The artwork at
+  the top looks fine for the moment". The loop: an auditor finds and fixes by hand pixel
+  work, a second subagent validates each change, back and forth until it passes. Scope:
+  the objects, wide pieces, heads, finds, tops and life frames of the board; not the
+  screens' top artwork. The drawings the second review's art agent is redrawing are left
+  to it.
+  - The owner's refinements the same evening: "It's ok for some shapes like counter tops
+    for instance to fill only 80-90% ... to have some place for the person to actually be
+    there"; "The image audit could leave out for now the images under work or subject to
+    change"; "ensure that the contour of the objects are recognizable". **Ruled by
+    multiple choice:** hedges and other wall-like things fill their squares edge to edge;
+    the things one can be on, "Depends on object" (rugs and mats most of the square,
+    stools and chairs smaller, sofas and beds as now); counters 90% wide (chosen on
+    `output/scratch/more30/counter_options.png`); "Counters should have space for people to
+    be behind them or in front too if it's a bank counter", then **only some counters**:
+    the counters where staff stand (shop, sales, bar, bank teller, reception, café
+    counters) become things a person can be at, behind them (drawn lower in the square,
+    the head over them); worktops and serving counters stay blocked. A new clue wording
+    ("behind the counter") in every language and the packs remade: a rules task after the
+    doors' branch is merged. The wording, ruled the same evening: "behind the counter"
+    ("Bea is behind the sales counter").
+  - The heads, on `output/scratch/more30/people_heads.png` the same evening: "Lena has red
+    eye on the left. Victim we don't use any more. Eli looks off, Zak has a goatee but I
+    don't quite understand. The eyes look odd for almost all of them. Please give them a
+    uniform style of the eyes, and clearly recognizable shapes for nose and mouth areas";
+    Eli: "A teenager is fine" (restyled to match). The auditor draws face-style options
+    (eyes, nose, mouth) on a few heads for the owner to choose before redrawing all 53;
+    `people_heads/victim*.png` deleted (unused: the silent piece shows its find).
+    Then: "Please ensure uniform head styles and eye position so they fit the
+    glasses/eyewear/hats/scarf as well as think of the people / character heads from other
+    storylines like historical, or storyline (christmas) to have some kind of consistent
+    style for these with clearly recognizable face shapes": one head template (head
+    size, eye line, nose and mouth places, neck) that the overlays (`overlays/glasses_*`,
+    `hat_*`, `scarf_*`) fit on every head; the Christmas cast (`christmas_heads`, twelve,
+    people and reindeer) and the heads of the historical places to come follow the same
+    template where they have a human face; each face shape clearly recognisable.
+    **Ruled on `output/scratch/more29/face_styles.png`:** style C (lid, white, an iris
+    with its catchlight, brows, an L-shaped nose, lips), "but please check that frosty's
+    eyes are off-centered. We might need to regenerate frosty"; the scarves moved two
+    rows down, below the mouth; the template for every head: "Looks good, but please check
+    every character. Please note that some of the characters shown in face_styles have
+    weird ears, e.g. zak, adam". And: "please check the characters yourself, the hat looks
+    a bit small for adam's head" (the main session's own look: the hat narrower than the
+    hair, sitting low, with no outline; the ears flat blocks at uneven heights; a pink
+    pixel under the lips; the eyes on uneven rows; skin in the hairline: all sent to the
+    auditor for every head, every hat wider than the widest head).
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

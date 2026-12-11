@@ -190,7 +190,7 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'planter': RoNoun('p', 'jardiniere', 'jardinierele'),
   'reeds': RoNoun('p', 'stufărișuri', 'stufărișurile'),
   'rock pool': RoNoun('p', 'ochiuri de apă', 'ochiurile de apă'),
-  'rose bush': RoNoun('p', 'tufe de trandafiri', 'tufele de trandafiri'),
+  'flower bush': RoNoun('p', 'tufe cu flori', 'tufele cu flori'),
   'safe': RoNoun('p', 'seifuri', 'seifurile'),
   'scratching post': RoNoun('pm', 'stâlpi de zgâriat', 'stâlpii de zgâriat'),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -259,7 +259,7 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'sales counter': RoNoun('f', 'tejghea de vânzare', 'tejgheaua de vânzare'),
   'corner counter': RoNoun('f', 'tejghea de colț', 'tejgheaua de colț'),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
-  // bookshelf / wide bookcase, rose bush / berry bush; GEN-069). The owner's own Romanian words.
+  // bookshelf / wide bookcase, flower bush / berry bush; GEN-069). The owner's own Romanian words.
   // "bibliotecă înaltă": the owner's word (2026-12-07, problem 112: the
   // bookcase is drawn standing up; "bibliotecă lată" from 2026-12-06,
   // review walkthrough), the overlap with the schools' Library
@@ -283,7 +283,7 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'corner desk': RoNoun('n', 'birou de colț', 'biroul de colț'),
   'corner bench': RoNoun('f', 'bancă de colț', 'banca de colț'),
   'flower bed': RoNoun('n', 'strat de flori', 'stratul de flori'),
-  'rose bush': RoNoun('f', 'tufă de trandafiri', 'tufa de trandafiri'),
+  'flower bush': RoNoun('f', 'tufă cu flori', 'tufa cu flori'),
   'apple tree': RoNoun('m', 'măr', 'mărul'),
   'crate': RoNoun('f', 'ladă', 'lada'),
   'bin': RoNoun('n', 'coș de gunoi', 'coșul de gunoi'),

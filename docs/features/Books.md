@@ -39,6 +39,16 @@ proof of the key pages the owner ruled on its design the same evening ("The owne
 rulings on the proof"), and every book of every language is made this way since. What
 the Word layout did is in docs/History.md (2026-12-08, "The books leave Word").
 
+## Doors and windows beside the objects (owner, 2026-12-11)
+
+"The doors and windows should be explained in the books as objects too" (the second phone
+review). A chapter of a place with a room indoors lists, after its objects on the page of
+those nobody can be on, three tiles: the open door (its open drawing, `objects/door_open`,
+or the door's while that one is not drawn), the closed door and the window, named by the
+glossary's cards of the same day (`opendoor`, `closeddoor`, `window`, GEN-097), which the
+book's glossary prints with the other terms. `book.json` marks them `"opening": true`
+(test/book/book_test.dart). The books themselves were not rebuilt that day.
+
 ## The owner's requests of 2026-12-10, mid-morning (TODO 302 to 309)
 
 Asked with three screenshots in `input/` and a second note the same hour.

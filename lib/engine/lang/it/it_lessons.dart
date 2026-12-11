@@ -44,14 +44,14 @@ const Map<String, String> itLessons = <String, String>{
       'Le caselle hanno un nome',
   'Columns and rows have numbers: columns from the left, rows from the top. {A} is on **{sq:B2}**.':
       "Le colonne e le righe hanno dei numeri: le colonne da sinistra, le righe dall'alto. Ecco la casella di {A}: **{sq:B2}**.",
-  'Beside the rose bush':
-      'Accanto al cespuglio di rose',
-  '**Beside** means directly above, below, left or right, in the [[samearea|same area]]. Three squares are beside the rose bush.':
-      '**Accanto a** vuol dire subito sopra, sotto, a sinistra o a destra, nella [[samearea|stessa zona]]. Tre caselle sono accanto al cespuglio di rose.',
+  'Beside the flower bush':
+      'Accanto al cespuglio fiorito',
+  '**Beside** means directly above, below, left or right, in the [[samearea|same area]]. Three squares are beside the flower bush.':
+      '**Accanto a** vuol dire subito sopra, sotto, a sinistra o a destra, nella [[samearea|stessa zona]]. Tre caselle sono accanto al cespuglio fiorito.',
   'Place {B}':
       'Posiziona {B}',
-  '{B} was beside a rose bush and in **row 1**. Only one of the three squares is in row 1.':
-      '{B} era accanto a un cespuglio di rose e nella **riga 1**. Solo una delle tre caselle è nella riga 1.',
+  '{B} was beside a flower bush and in **row 1**. Only one of the three squares is in row 1.':
+      '{B} era accanto a un cespuglio fiorito e nella **riga 1**. Solo una delle tre caselle è nella riga 1.',
   'Place {C}':
       'Posiziona {C}',
   '{C} was in the Hall, in column 3. The Hall has one square in column 3.':
@@ -485,8 +485,8 @@ const Map<String, String> itLessons = <String, String>{
       'Per **vedere** una fontana, guarda in linea retta in alto, in basso, a sinistra o a destra. La fontana deve essere il primo oggetto in quella direzione. Da queste due caselle la fontana si vede.',
   'What stops the view':
       'Cosa blocca la vista',
-  'A wall stops the view, unless it has a door or window there. Any object stops it too: from these two squares, a wall or a bin hides the fountain. {Ones} do not.':
-      "Un muro blocca la vista, a meno che lì ci sia una porta o una finestra. Anche gli oggetti bloccano la vista: da una di queste due caselle la fontana è nascosta da un muro, dall'altra da una pattumiera. {ones:I} invece non bloccano la vista.",
+  'A wall stops the view, unless it has a window or an open door there. Any object stops it too: from these two squares, a wall or a bin hides the fountain. {Ones} do not.':
+      "Un muro blocca la vista, a meno che lì ci sia una finestra o una porta aperta. Anche gli oggetti bloccano la vista: da una di queste due caselle la fontana è nascosta da un muro, dall'altra da una pattumiera. {ones:I} invece non bloccano la vista.",
   'Where {A} was':
       'Dove era {A}',
   '{B} was in a column to the **left** of {A}. Nothing is left of column 1, so {A} is in column 3.':
@@ -552,14 +552,14 @@ const Map<String, String> itLessons = <String, String>{
       "C'è una sola bugia, ed è una delle dichiarazioni di {A}. Tutto quello che dicono {B} e {C} è vero.",
   'In the Hall, in a corner of the [[grid|grid]].':
       "Nell'Ingresso, in un angolo della [[grid|griglia]].",
-  'Beside a rose bush, in row 2.':
-      'Accanto a un cespuglio di rose, nella riga 2.',
+  'Beside a flower bush, in row 2.':
+      'Accanto a un cespuglio fiorito, nella riga 2.',
   'Which one is the lie?':
       'Qual è la bugia?',
   "The stools: one is in {C}'s row and the other in {B}'s row. {A} was on neither. So 'on a stool' is the lie.":
       "Gli sgabelli: uno è nella riga di {C} e l'altro nella riga di {B}. {A} non era su nessuno dei due. Quindi la bugia è «su uno sgabello».",
-  "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a rose bush blocks the square in column 4.":
-      'Quindi è vero quello che dice {A}: «nella riga 1». Le colonne 1 e 3 sono occupate e un cespuglio di rose blocca la casella nella colonna 4.',
+  "So {A}'s 'row 1' is true. Columns 1 and 3 are taken and a flower bush blocks the square in column 4.":
+      'Quindi è vero quello che dice {A}: «nella riga 1». Le colonne 1 e 3 sono occupate e un cespuglio fiorito blocca la casella nella colonna 4.',
   'Row 3 and column 4 are left.':
       'Restano la riga 3 e la colonna 4.',
   'When you are stuck':
@@ -581,8 +581,8 @@ const Map<String, String> itLessons = <String, String>{
       'Ovunque siano, {A} e {B} occupano le colonne 1 e 2: una ciascuno. Nessun altro può stare in quelle due colonne.',
   'Only one can reach row 4':
       'Solo uno può stare nella riga 4',
-  'Every row holds someone. In row 4, a potted plant and two rose bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
-      "In ogni riga c'è qualcuno. Nella riga 4, una pianta in vaso e due cespugli di rose lasciano due caselle, tutte e due nelle colonne 1 e 2. Quindi è {A} o {B}, e lì {B} non ha nessun tappeto rotondo. È {A}.",
+  'Every row holds someone. In row 4, a potted plant and two flower bushes leave two squares, both in columns 1 and 2. So it is {A} or {B}, and {B} has no round rug there. It is {A}.':
+      "In ogni riga c'è qualcuno. Nella riga 4, una pianta in vaso e due cespugli fioriti lasciano due caselle, tutte e due nelle colonne 1 e 2. Quindi è {A} o {B}, e lì {B} non ha nessun tappeto rotondo. È {A}.",
   'The stool in row 4.':
       'Lo sgabello nella riga 4.',
   "Column 2 is {A}'s now. {B} takes the round rug in column 1.":
@@ -591,10 +591,10 @@ const Map<String, String> itLessons = <String, String>{
       'Una sola casella libera',
   'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
       "Anche nella riga 2 ci deve essere qualcuno. Le colonne 1 e 2 sono già occupate, e il camino e una pianta in vaso bloccano altre due caselle. Ne resta una sola. Lì c'è qualcuno oppure {V}, anche se non sai ancora chi o che cosa ci sia. Quindi nessun altro può stare nella colonna 5.",
-  'Beside a rose bush':
-      'Accanto a un cespuglio di rose',
-  "{D} was beside a rose bush. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.":
-      '{D} era accanto a un cespuglio di rose. Quattro caselle del Giardino sono accanto a un cespuglio di rose. La riga 3 è di {B}, e la colonna 5 è esclusa.',
+  'Beside a flower bush':
+      'Accanto a un cespuglio fiorito',
+  "{D} was beside a flower bush. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.":
+      '{D} era accanto a un cespuglio fiorito. Quattro caselle del Giardino sono accanto a un cespuglio fiorito. La riga 3 è di {B}, e la colonna 5 è esclusa.',
   'One of the four is left.':
       'Ne resta una delle quattro.',
   '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the fireplace, and {C} was not beside a fireplace.':

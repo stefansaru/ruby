@@ -315,7 +315,7 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'planter': DeNoun('Pflanzkübel', _p),
   'reeds': DeNoun('Schilfbüschel', _p),
   'rock pool': DeNoun('Felsentümpel', _p),
-  'rose bush': DeNoun('Rosensträucher', _p),
+  'flower bush': DeNoun('Blütensträucher', _p),
   'safe': DeNoun('Tresore', _p),
   'scratching post': DeNoun('Kratzpfosten', _p),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -406,7 +406,7 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'corner desk': DeNoun('Eckschreibtisch', _m),
   'corner bench': DeNoun('Eckbank', _f),
   'flower bed': DeNoun('Blumenbeet', _n),
-  'rose bush': DeNoun('Rosenstrauch', _m),
+  'flower bush': DeNoun('Blütenstrauch', _m),
   'apple tree': DeNoun('Apfelbaum', _m),
   'crate': DeNoun('Holzkiste', _f),
   'bin': DeNoun('Mülleimer', _m),
@@ -712,7 +712,7 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'Pool': DeArea('Pool', _m),
   'Lawn': DeArea('Rasen', _m, 'auf'),
   'Playground': DeArea('Spielplatz', _m, 'auf'),
-  // "Garden" in English: the rose bush is an object.
+  // "Garden" in English: the flower bush is an object.
   'Rose Garden': DeArea('Garten', _m),
   'Gallery': DeArea('Galerie', _f),
   'Dino Room': DeArea('Dinosaal', _m),

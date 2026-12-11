@@ -54,7 +54,8 @@ class BesideKind extends CellTest {
   }
 }
 
-/// In front of a door or window: on either side of it.
+/// In front of a door or window: on either side of it. Every door counts,
+/// open or closed (GEN-097).
 class FrontOf extends CellTest {
   const FrontOf({required this.door});
   final bool door;
@@ -121,7 +122,8 @@ class AreaCorner extends CellTest {
 
 /// Could see an object of this kind: looking straight along the row or
 /// column, the first object met is of this kind. Walls stop the view unless
-/// they have a door or window; any object stops the view behind it. The
+/// they have a window or an open door just there (a closed door stops it as
+/// the wall does, GEN-097); any object stops the view behind it. The
 /// object someone is on is not seen and does not stop their view (GEN-047).
 class Sees extends CellTest {
   const Sees(this.kind);
@@ -131,9 +133,8 @@ class Sees extends CellTest {
     for (final s in Side.values) {
       var at = cell;
       while (true) {
+        if (!c.viewPasses(at, s)) break;
         final next = c.neighbor(at, s);
-        if (next < 0) break;
-        if (c.isWall(at, s) && c.openingAt(at, s) == null) break;
         final k = c.cells[next].kind;
         if (k >= 0 && !c.sameObject(cell, next)) {
           if (k == kind) return true;

@@ -108,8 +108,9 @@ frGlossary = <String, (String, String)>{
     'Voir',
     'Regardez tout droit vers le haut, le bas, la gauche et la droite. On '
         '**voit** le premier objet dans chaque direction. Tout objet cache '
+        // « une fenêtre ou une porte ouverte » (GEN-097, 2026-12-11).
         "ce qui est derrière lui. Un mur arrête le regard, sauf s'il a une "
-        'porte ou une fenêtre juste à cet endroit.',
+        'fenêtre ou une porte ouverte juste à cet endroit.',
   ),
   'above': (
     'Au-dessus, en dessous',
@@ -228,6 +229,23 @@ frGlossary = <String, (String, String)>{
         'fausse et toutes les autres sont vraies. Les déclarations que '
         // "ne dit", as the card above (Gemini review + agent, 2026-12-06).
         'personne ne dit sont toujours vraies.',
+  ),
+  // Door and window cards (2026-12-11, GEN-097): agent draft.
+  'opendoor': (
+    'Porte ouverte',
+    "Une porte se trouve sur un côté d'une case, dans un mur. Sur cette "
+        'case, on est devant la porte. Elle est ouverte : on voit à travers.',
+  ),
+  'closeddoor': (
+    'Porte fermée',
+    "Une porte se trouve sur un côté d'une case, dans un mur. Sur cette "
+        'case, on est devant la porte. Elle est fermée : elle arrête le '
+        'regard comme le mur.',
+  ),
+  'window': (
+    'Fenêtre',
+    "Une fenêtre se trouve sur un côté d'une case, dans un mur. Sur cette "
+        'case, on est devant la fenêtre. On voit à travers.',
   ),
 };
 

@@ -1012,7 +1012,13 @@ class _GridPainter extends CustomPainter {
           Offset.zero;
       a += inward + shift;
       b += inward + shift;
-      final bar = art?.object(o.isDoor ? 'door' : 'window', 0, _things.period);
+      // An open door drawn open, at an angle (GEN-097; owner, 2026-12-11:
+      // "a second batch of doors that are open, at an angle e.g. 45
+      // degrees"), the closed door's drawing while that one is not there.
+      final bar = !o.isDoor
+          ? art?.object('window', 0, _things.period)
+          : (o.closed ? null : art?.object('door open', 0, _things.period)) ??
+                art?.object('door', 0, _things.period);
       if (bar != null) {
         // The drawing lies left to right; turn it for a wall that runs down.
         final middle = Offset.lerp(a, b, 0.5)!;
@@ -1039,7 +1045,7 @@ class _GridPainter extends CustomPainter {
           ..strokeWidth = cell * 0.13
           ..strokeCap = StrokeCap.round
           ..color = o.isDoor
-              ? const Color(0xFFB7791F)
+              ? (o.closed ? const Color(0xFF6E4410) : const Color(0xFFB7791F))
               : const Color(0xFF7CC4EE),
       );
     }

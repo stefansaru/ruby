@@ -53,7 +53,7 @@ void main(List<String> args) {
   );
   for (final o in c.openings) {
     stdout.writeln(
-      '${o.isDoor ? 'Door' : 'Window'} on the ${o.side.name} '
+      '${o.isDoor ? (o.closed ? 'Closed door' : 'Open door') : 'Window'} on the ${o.side.name} '
       'side of ${c.cellLabel(o.cell)}',
     );
   }

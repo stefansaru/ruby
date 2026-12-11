@@ -108,7 +108,9 @@ plGlossary = <String, (String, String)>{
     'Widzieć',
     'Popatrz prosto w górę, w dół, w lewo i w prawo. **Widzisz** pierwszy '
         'obiekt w każdym kierunku. Każdy obiekt zasłania to, co jest za nim. '
-        'Ściana zatrzymuje wzrok, chyba że właśnie tam ma drzwi albo okno.',
+        // "okno albo otwarte drzwi" (GEN-097, 2026-12-11).
+        'Ściana zatrzymuje wzrok, chyba że właśnie tam ma okno albo otwarte '
+        'drzwi.',
   ),
   'above': (
     'Wyżej, niżej',
@@ -240,6 +242,22 @@ plGlossary = <String, (String, String)>{
     'Zasada niektórych spraw: dokładnie **jedna** wypowiedź jest fałszywa, a '
         'wszystkie pozostałe są prawdziwe. Wypowiedzi o wszystkich są zawsze '
         'prawdziwe.',
+  ),
+  // Door and window cards (2026-12-11, GEN-097): agent draft.
+  'opendoor': (
+    'Otwarte drzwi',
+    'Drzwi są na jednym z boków pola, w ścianie. Kto stoi na tym polu, jest '
+        'przed nimi. Są otwarte: można przez nie patrzeć.',
+  ),
+  'closeddoor': (
+    'Zamknięte drzwi',
+    'Drzwi są na jednym z boków pola, w ścianie. Kto stoi na tym polu, jest '
+        'przed nimi. Są zamknięte: zatrzymują wzrok jak ściana.',
+  ),
+  'window': (
+    'Okno',
+    'Okno jest na jednym z boków pola, w ścianie. Kto stoi na tym polu, jest '
+        'przed nim. Można przez nie patrzeć.',
   ),
 };
 
