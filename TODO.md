@@ -1210,6 +1210,25 @@ in docs/History.md). Every item named here says what is left.
   not in a printed book.", "Quit the current case?", "Yes", "No") and `caseLeaveAsk`
   dropped from every language; item 238(d): Detective people may stand in water, as today
   (closed); item 246: the cats' Home stays without a washstand (closed).
+- **Batch 7, drawings (2026-12-11, night, multiple choice):** redraw now, from AI sheets with
+  a validator pass, what the audit found pixel work cannot fix (the whiteboard and the
+  volleyball net, the control console, the standing clothes rack, the safe, the second
+  washstand, the sunbed, the park bench, the Vintage crate, trunk, suitcase and serving
+  trolley, the parcels' roll cage, the larder shelves); the whiteboard and volleyball net
+  **face the camera** when standing; item 206: **draw the three mode doors** (a detective's
+  study door with a brass knocker, a cat-flap door with paw prints, a snowy door with a
+  wreath); item 149: delete the unused stamp, lock and star.
+- **Batch 8 (2026-12-11, night, multiple choice):** item 103, the sixteen waiting places:
+  **after the release**; item 341(b): the Stable has no stream (closed); item 221: more train
+  objects decided by the Train Station rework; Romanian "behind": "în spatele tejghelei"
+  everywhere (statements and card).
+- **Batch 9, hints (2026-12-11, night, multiple choice):** item 25 ruled on the proposals of
+  docs/features/Hints.md (2026-12-10, night), all as proposed: **a label per hint step** with
+  a glossary card per technique (ten new cards, every language); **the three pictures of
+  why** (the "2 of 2" count on the area's tab, the shared rows' people in their own colour,
+  the dead end's chain up to six squares); **a long press on a person's card** shows every
+  square they can still be on; item 310: the Grid card's line approved ("No two people share
+  a row or a column, and the lost thing has a row and a column of its own.", per mode).
 - **Two computers (owner, 2026-12-11, night, in words):** "I think we could use a protocol to
   combine both computers. You coud provide workpackages in TODO2.md, basically taking from
   todo and putting in todo2, then the remote agent puts from todo2 into done2. They could be
