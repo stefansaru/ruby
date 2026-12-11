@@ -2,6 +2,7 @@
 // drawing, and a case draws with them without a fault.
 //
 // Set RUBY_SHOTS to a folder to have the drawn cases saved there as PNGs.
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -195,7 +196,18 @@ void main() {
     // and Karl. The heads of the other eleven pairs are drawn and wait.
     expect(names.length, 22);
     // 44 suspects, the eight victims and the one head of a broken bundle.
-    expect(Directory('assets/art/people_heads').listSync().length, 53);
+    // Beside them, since the Detective redraw went in as drafts (2026-12-11,
+    // docs/Art.md 12.67), a head's blink frame `<name>_blink.png` (docs/
+    // ArtStyle.md 11): a frame of its head, not a head of its own.
+    final files = <String>[
+      for (final f in Directory('assets/art/people_heads').listSync())
+        f.uri.pathSegments.last,
+    ];
+    final blinks = files.where((String f) => f.endsWith('_blink.png'));
+    expect(files.length - blinks.length, 53);
+    for (final b in blinks) {
+      expect(files, contains(b.replaceAll('_blink.png', '.png')), reason: b);
+    }
     for (final key in names) {
       expect(exists(key), isTrue, reason: key);
     }
@@ -1235,6 +1247,18 @@ void main() {
     // coarser one is kept on its own grid; the game draws each whole into
     // its rectangle, so only the shape matters: a one-square drawing is
     // square, a long one two or three squares by one.
+    // Since 2026-12-11 the Detective redraw is in as drafts (docs/Art.md
+    // 12.67): its drawings, marked "how": "grid32" in assets/art/sizes.json,
+    // are on the guide's grid of 32 art pixels a square with a rise of up to
+    // 10 above their squares (docs/ArtStyle.md 1, 9; the view's `gridRise`),
+    // so a one-square drawing may be 32 x 42 and a long one 64 x 42 or
+    // 32 x 74. They are checked on that grid; every other drawing as before.
+    final sizes =
+        (jsonDecode(File('assets/art/sizes.json').readAsStringSync())
+                as Map<String, dynamic>)['files']
+            as Map<String, dynamic>;
+    bool onGrid(String key) =>
+        (sizes[key] as Map<String, dynamic>?)?['how'] == 'grid32';
     await tester.runAsync(() async {
       for (final folder in <String>[
         'objects',
@@ -1252,6 +1276,29 @@ void main() {
           if (!f.path.endsWith('.png')) continue;
           final image = await imageOf(f.path);
           final (w, h) = (image.width, image.height);
+          final key = '$folder/${f.uri.pathSegments.last}';
+          if (onGrid(key) && (folder == 'objects' || folder == 'wide')) {
+            final entry = sizes[key] as Map<String, dynamic>;
+            final squares = (entry['squares'] as List<dynamic>).cast<int>();
+            final rise = entry['rise'] as int;
+            expect(w, 32 * squares[0], reason: '${f.path}: $w x $h');
+            expect(h, 32 * squares[1] + rise, reason: '${f.path}: $w x $h');
+            expect(rise, inInclusiveRange(0, 10), reason: f.path);
+            if (folder == 'objects') {
+              expect(squares, <int>[1, 1], reason: f.path);
+            } else {
+              final long = math.max(squares[0], squares[1]);
+              final short = math.min(squares[0], squares[1]);
+              // Two or three squares in a line, or an L of 2 x 2.
+              expect(
+                (short == 1 && long >= 2 && long <= 3) ||
+                    (short == 2 && long == 2),
+                isTrue,
+                reason: '${f.path}: $squares',
+              );
+            }
+            continue;
+          }
           final side = math.min(w, h);
           final long = math.max(w, h);
           expect(long % side, 0, reason: '${f.path}: $w x $h');

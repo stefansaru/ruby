@@ -944,6 +944,19 @@ in docs/History.md). Every item named here says what is left.
     vertical room for variety in the houses ("Case 70 Easy has linear rooms", GEN-090
     amended: the spine along a wall, or a room across the house at one end). Pictures in
     `output/scratch/more22/`. The other points of this review are still open.
+  - **The art points done 2026-12-11** (docs/Art.md 12.67, docs/process/DoneLog.md; the
+    Detective redraw is in `assets/art` as drafts): Adam a man (and Carl without drawn-in
+    glasses), the berry bush's berries and the plants told apart, the boats without
+    paddles, the deckchair's line, blank counters and tables with the normal ones simpler
+    and the tops drawn again (new: cash register, card terminal, plates, bell, screen), the
+    door and window on the board's pixel, the waterfall's three frames, the bee's stripe.
+    Review sheets `output/scratch/more24/pr_*.png`, for the owner's look. Also done the
+    same day and merged: the water's calm waves, the floors painted by code per area, the
+    train's sway, the waterfall's motion and the view laying a room's top on a blank table
+    (`output/scratch/more23/`); the titles out and the book code's card (APP-UX-039).
+    **Left:** `table_tops.dart` to list the new tops (a counter's own tops: the card
+    terminal and the cash register; plates in cafes and dining rooms), and the blink frames
+    swapped in by the view.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

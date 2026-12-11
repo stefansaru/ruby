@@ -9,13 +9,13 @@
 /// are drawn by the VIEW on a blank table, chosen by the room; no new kinds
 /// (a table is still a table to the player and the rules).
 ///
-/// DATA ONLY, A DRAFT: nothing reads this table yet. The blank drawings
-/// (`assets/art/objects/<name>_blank.png`, `assets/art/wide/<name>_<way>_blank.png`)
-/// and the tops (`assets/art/tops/<name>.png`, each one square, drawn at
-/// about half a square) were cut on the night of 2026-12-10 as AI-drawn
-/// drafts (docs/Art.md 12.62). When the view switches to the blank drawings
-/// it looks the room's name up here and lays one of its tops on each table
-/// kind of [tableKinds]; a room not listed gets [defaultTops].
+/// Read by the view since 2026-12-11 (`BoardObjects._tops`): a table kind of
+/// [tableKinds] with a blank drawing (`assets/art/objects/<name>_blank.png`,
+/// `assets/art/wide/<name>_<way>_blank.png`; redrawn in the style of
+/// docs/ArtStyle.md on 2026-12-11, docs/Art.md 12.67) is drawn blank with a
+/// top on it (`assets/art/tops/<name>.png`, drawn at about half a square): the
+/// kind's own tops first ([kindTops]: a counter carries its till), else the
+/// room's ([tableTops]), else [defaultTops].
 ///
 /// The rooms are every area of `settings.dart`, `cats.dart` and
 /// `christmas.dart` that lists a table kind (54 on 2026-12-10; the places of
@@ -27,8 +27,18 @@
 /// art rule of docs/Art.md: no ruby, key, crown, present or toy on a drawing).
 library;
 
-/// The twelve tops drawn, by file name under `assets/art/tops/`.
+/// The tops drawn, by file name under `assets/art/tops/`: the twelve of
+/// 2026-12-10, and five more of 2026-12-11 for the counters and the tables
+/// people eat at (owner, 2026-12-11: "The counter should be generic ... to be
+/// able to place any objects on it. In this case a cashier device, or a PoS
+/// device for payment"; "leave the table empty and generate the plates to be
+/// placed on top of the generic table").
 const List<String> topNames = <String>[
+  'cash_register',
+  'pos_device',
+  'plates_set',
+  'bell',
+  'screen',
   'teapot',
   'books',
   'cake',
@@ -43,8 +53,8 @@ const List<String> topNames = <String>[
   'candle',
 ];
 
-/// The object kinds that get a top: those with a blank drawing (the first
-/// nine) and those that would use one when drawn blank in turn.
+/// The object kinds that get a top: every kind with a blank drawing (the
+/// seventeen of 2026-12-11).
 const Set<String> tableKinds = <String>{
   'small table',
   'dining table',
@@ -55,6 +65,27 @@ const Set<String> tableKinds = <String>{
   'work table',
   'long desk',
   'corner counter',
+  'corner desk',
+  'corner cafe counter',
+  'shop counter',
+  'service counter',
+  'serving counter',
+  'bank teller counter',
+  'bar counter',
+  'reception desk',
+};
+
+/// The tops a kind carries wherever it stands, before its room's: the
+/// counters people pay at hold a till or a card terminal, the reception desk
+/// its bell, a desk its screen (owner, 2026-12-11, above).
+const Map<String, List<String>> kindTops = <String, List<String>>{
+  'sales counter': <String>['pos_device', 'cash_register'],
+  'shop counter': <String>['cash_register', 'pos_device'],
+  'service counter': <String>['pos_device', 'papers'],
+  'bank teller counter': <String>['screen', 'papers'],
+  'reception desk': <String>['bell', 'screen'],
+  'corner desk': <String>['screen', 'papers'],
+  'long desk': <String>['screen', 'papers'],
 };
 
 /// Tops for a room with no line of its own.
@@ -68,21 +99,21 @@ const Map<String, List<String>> tableTops = <String, List<String>>{
   'Bar': <String>['cake', 'teapot'],
   'Bathroom': <String>['candle', 'vase'],
   'Bedroom': <String>['books', 'candle'],
-  'Bistro': <String>['teapot', 'cake', 'vase'],
+  'Bistro': <String>['plates_set', 'teapot', 'cake', 'vase'],
   'Bookshop': <String>['books', 'papers'],
   'Break Room': <String>['teapot', 'cake', 'chess_board'],
   'Bridge': <String>['papers', 'lantern'],
   'Cabin': <String>['lantern', 'candle', 'books'],
-  'Cafe': <String>['cake', 'teapot'],
+  'Cafe': <String>['plates_set', 'cake', 'teapot'],
   'Cafe Room': <String>['cake', 'teapot'],
-  'Canteen': <String>['fruit_bowl', 'bread_basket'],
+  'Canteen': <String>['plates_set', 'fruit_bowl', 'bread_basket'],
   'Chalet': <String>['teapot', 'candle'],
   'Chocolate Shop': <String>['cake'],
   'Christmas Market': <String>['lantern', 'bread_basket'],
   'Classroom': <String>['books', 'papers'],
   'Coffee House': <String>['teapot', 'cake'],
   'Department Store': <String>['papers'],
-  'Dining Car': <String>['teapot', 'vase'],
+  'Dining Car': <String>['plates_set', 'teapot', 'vase'],
   'Dino Room': <String>['books', 'papers'],
   'Field': <String>['fruit_bowl', 'bread_basket'],
   'First Class': <String>['teapot', 'books'],

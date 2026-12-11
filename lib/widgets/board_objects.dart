@@ -209,9 +209,11 @@ class BoardObjects {
     final seen = <int, int>{};
     for (final group in objectsOf(c)) {
       final first = c.cells[group.first];
-      if (!tableKinds.contains(c.kinds[first.kind].name)) continue;
+      final kind = c.kinds[first.kind].name;
+      if (!tableKinds.contains(kind)) continue;
       final room = c.areas[first.area].name;
-      final names = tableTops[room] ?? defaultTops;
+      // The kind's own tops first (a counter's till), then the room's.
+      final names = kindTops[kind] ?? tableTops[room] ?? defaultTops;
       final n = seen[first.area] = (seen[first.area] ?? -1) + 1;
       for (var i = 0; i < names.length; i++) {
         final top = art.top(names[(n + i) % names.length], period);

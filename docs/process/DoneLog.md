@@ -2609,3 +2609,20 @@ phone; committed and pushed.
     light wherever it lies). Docs: GEN-044, 087, 088, 090, 091, 094, 096, docs/Settings.md.
     Every pack made again (`output/progress/generate_more22_2026-12-11.log`); book cases
     rewritten; pictures before and after in `output/scratch/more22/`.
+- **The Detective redraw in the game as drafts, and the phone review's art points (owner,
+  2026-12-11, on the phone, TODO.md "The phone review of the Detective redraw and the new
+  board"):** the fifteen Detective places drawn to the guide copied over `assets/art`
+  (`objects/`, `wide/`, `floors/`, `people_heads/`, `vintage/`, `tops/`: 570 files replaced,
+  84 new), each with a `sizes.json` row (`"how": "grid32"`, its squares and rise); the art
+  test checks those on the 32 grid and counts the heads without their blink frames; the
+  forest and soil floors lifted two steps for APP-AST-004. Drawn again first, every drawing
+  touched up by hand with its fix script and log (`output/prompts_style/fixes_rd/pr/`, 231
+  drawings; 14 Gemini pictures, 1.73 USD): Adam a man and Carl without drawn-in glasses,
+  with blink frames; the berry bush with berries, the hedge a clipped box, reeds with
+  cattails, beach grass in tufts; the boat, canoe and lifeboat without paddles; the
+  deckchair's line between back and seat; a blank twin for every counter and table drawing
+  of the Detective places and the normal ones made simpler (the blank with one or two
+  tops), the tops drawn again with five new (cash register, card terminal, plates, bell,
+  screen); the door and window at 21 x 21 (the board's pixel in the view's 0.66 box); the
+  waterfall's three frames; the bee's dark stripe. docs/Art.md 12.67, docs/ArtStyle.md 8
+  and 18. Review sheets `output/scratch/more24/pr_*.png`.
