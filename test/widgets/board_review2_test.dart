@@ -593,4 +593,71 @@ solution A=1:1:3 B=1:3:1 D=1:2:2
     expect(Art.isMeasured('tops/teapot'), isTrue);
     expect(Art.isMeasured('objects/chair'), isFalse);
   });
+
+  testWidgets("APP-UX-038 GEN-097 an open door is laid at its drawing's "
+      'width over 32 of a square, a whole square for the open door of 32, '
+      '0.66 for the closed one of 21; the wall is not drawn across an open '
+      'doorway', (tester) async {
+    const text = '''
+case test-doors
+title The Doors
+setting home
+area K Kitchen
+area H Hall
+area L Living Room
+grid Home 3 3
+K.. K.. H..
+K.. K.. H..
+L.. L.. H..
+open Home 1 2 E door
+open Home 2 1 S door closed
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:1:1 B=1:3:3 D=1:2:2
+''';
+    final c = parseCase(text);
+    final images = <String, ui.Image>{};
+    await tester.runAsync(() async {
+      images['objects/door'] = await _drawing(
+        21,
+        21,
+        const Rect.fromLTWH(0, 7, 21, 7),
+        const Color(0xFF7C3F26),
+      );
+      images['objects/door_open'] = await _drawing(
+        32,
+        32,
+        const Rect.fromLTWH(5, 12, 22, 19),
+        const Color(0xFFC47F45),
+      );
+    });
+    Art.loaded.value = Art(images);
+    addTearDown(() => Art.loaded.value = null);
+    await _pump(tester, CaseSession(c));
+    final calls = _calls(tester);
+    final g = GridGeometry(c.grids.first, _box, numbers: false);
+    final open = _drawnAt(calls, images['objects/door_open']!).single;
+    expect(open.width, closeTo(g.cell, 1e-6));
+    final shut = _drawnAt(calls, images['objects/door']!).single;
+    expect(shut.width, closeTo(g.cell * 21 / 32, 1e-6));
+    // The walls: no line crosses the open doorway's middle (the wall
+    // between (1,2) and (1,3), running down); the closed door's wall is
+    // whole.
+    final doorway = g.rectOf(0, 1).centerRight;
+    final shutWall = g.rectOf(1, 0).bottomCenter;
+    bool crosses(Offset at) => calls.any((call) {
+      if (call.$1 != #drawLine) return false;
+      final a = call.$2[0] as Offset;
+      final b = call.$2[1] as Offset;
+      final ab = b - a;
+      final t =
+          ((at - a).dx * ab.dx + (at - a).dy * ab.dy) /
+          (ab.distanceSquared == 0 ? 1 : ab.distanceSquared);
+      if (t < 0 || t > 1) return false;
+      return ((a + ab * t) - at).distance < 0.5;
+    });
+    expect(crosses(doorway), isFalse, reason: 'the gap shows');
+    expect(crosses(shutWall), isTrue);
+  });
 }

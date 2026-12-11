@@ -2644,7 +2644,8 @@ phone; committed and pushed.
   live (born small, travel a few pixels one way, shrink and fade, born again elsewhere; no
   glints), the forest floor two steps lighter, stone paving for path floors in built places
   (school, Flower Market, Paris, Cairo, Indian Street, London), gravel in nature. BoardLife.md
-  11; GIFs `output/scratch/more33/`.
+  11; GIFs `output/scratch/more33/`. The open door laid at its drawing's width (a whole square
+  for the open door of 32) and the wall left open across its doorway (GEN-097).
 - **Open and closed doors, the door and window cards, the flower bush, counters facing the
   room (owner, 2026-12-11, evening, TODO.md "The second phone review"):** a door is open
   or closed (GEN-097): a closed door stops the view like its wall, an open one and a

@@ -363,3 +363,13 @@ Pictures and GIFs in `output/scratch/more33/` (`water_pond_easy-026_after.gif`,
   the farm and the cats' farm (Yard), the camp (Fire Ring), the music festival (Food Court, Ticket
   Gate), the desert oasis (Well Yard), the jungle (Riverbank).
 - **The tops**: one a square of a straight table, as section 10 built them (kept).
+- **The open door** (GEN-097; owner, 2026-12-11: the open door wider, at 60 degrees): a door or
+  window drawing is laid in a box of its width over 32 of a square (0.66 for the 21-pixel door
+  and window, a whole square for the open door's 32 by 32, its wall between rows 15 and 16),
+  centred on its wall's middle, turned a quarter on a wall that runs down; where an open door's
+  drawing is drawn, the wall is not drawn across its doorway (the closed door's width, 21 of 32,
+  left open), so the gap shows (`BoardGround.doorways`, `wallLine`). Tried with a temporary copy
+  of the art branch's drawing (`more33/doors_with_temporary_open_door/`), not committed.
+- **Drawn frames tried again**: the temporary candle frames of section 10 never reached the
+  board (the test's asset bundle is made again only when `pubspec.yaml` changes); tried again
+  with it touched (`more33/candle_easy-108_with_temporary_frames.gif`).
