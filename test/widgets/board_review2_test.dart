@@ -1,0 +1,565 @@
+// The owner's second phone review of 2026-12-11 (TODO.md, "The second phone
+// review"; docs/features/BoardLife.md, section 10): the water's sway, rim and
+// glints, the floats' reflections, the bird facing its way, the snails on
+// the grass and after rain, the drawn frames of a flame at random, the
+// flicker of a flame's light, the tops at their real size on the top of
+// their table, the diving board's paved foot, the plank bridge centred, the
+// gravel path and the forest floor, the train's smaller sway, the shadows
+// that start at the foot of what casts them.
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/session.dart';
+import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/board_life.dart';
+import 'package:ruby/widgets/board_objects.dart';
+import 'package:ruby/widgets/case_grid.dart';
+import 'package:ruby/widgets/floor_paint.dart';
+import 'package:ruby/widgets/life_frames.dart';
+
+const Size _box = Size(360, 360);
+
+Future<ui.Image> _drawing(int w, int h, Rect solid, Color colour) {
+  final recorder = ui.PictureRecorder();
+  Canvas(recorder).drawRect(solid, Paint()..color = colour);
+  return recorder.endRecording().toImage(w, h);
+}
+
+List<(Symbol, List<dynamic>)> _calls(WidgetTester tester) {
+  final calls = <(Symbol, List<dynamic>)>[];
+  expect(
+    find.byType(CustomPaint).first,
+    paints..everything((Symbol method, List<dynamic> args) {
+      calls.add((method, method == #drawParagraph ? <dynamic>[] : args));
+      return true;
+    }),
+  );
+  return calls;
+}
+
+List<Rect> _drawnAt(List<(Symbol, List<dynamic>)> calls, ui.Image image) =>
+    <Rect>[
+      for (final (method, args) in calls)
+        if (method == #drawImageRect && identical(args.first, image))
+          args[2] as Rect,
+    ];
+
+Future<void> _pump(WidgetTester tester, CaseSession s, {double? t}) =>
+    tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox.fromSize(
+            size: _box,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: CaseGrid(
+                session: s,
+                gridIndex: 0,
+                onTapCell: (_) {},
+                numbers: false,
+                life: t == null ? null : ValueNotifier<double>(t),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+/// A park: a lawn over a pond, a path at the bottom.
+const String _park = '''
+case test-review2-park
+title The Park
+setting park
+area G Lawn
+area P Pond
+area W Path
+kind b block bush
+grid Park 3 3
+Gb. G.. G..
+G.. P.. P..
+W.. W.. W..
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:1:3 B=1:3:2 D=1:2:1
+''';
+
+void main() {
+  test('APP-UX-038 the waves sway left and right, a little, smoothly, and '
+      'drift on very slowly; the glints rise and fade, never blink', () {
+    const area = FloorArea(0, 32, 96, 64, 4242);
+    var swayed = false;
+    for (var t = 0.0; t < 30; t += 0.04) {
+      final now = wavesOf(area, 6, t);
+      final next = wavesOf(area, 6, t + 0.04);
+      for (var i = 0; i < now.length; i++) {
+        final dx = next[i].x - now[i].x;
+        if (dx < 0 && dx > -1) swayed = true;
+        // Never a jump in the open water: a step is a small part of a
+        // pixel, unless the wave goes round outside the box.
+        if (dx.abs() > 1) {
+          expect(now[i].x, greaterThanOrEqualTo(area.left + area.width - 2));
+        } else {
+          expect(dx.abs(), lessThan(0.2), reason: 'smooth');
+        }
+        expect((next[i].y - now[i].y).abs(), lessThan(0.05));
+      }
+    }
+    expect(swayed, isTrue, reason: 'back to the left now and then');
+    expect(waveFastest, lessThanOrEqualTo(0.3));
+    // The glints: none still; when shown, they rise and fall smoothly.
+    const squares = <(int, int)>[(1, 0), (1, 1), (1, 2)];
+    expect(glintsOf(squares, 7, null), isEmpty);
+    var seen = 0;
+    for (var t = 0.0; t < 20; t += 0.04) {
+      final now = <(double, double), double>{
+        for (final (x, y, a) in glintsOf(squares, 7, t)) (x, y): a,
+      };
+      final next = <(double, double), double>{
+        for (final (x, y, a) in glintsOf(squares, 7, t + 0.04)) (x, y): a,
+      };
+      for (final MapEntry(key: at, value: a) in now.entries) {
+        seen++;
+        expect(a, inInclusiveRange(0, 1));
+        // From one frame to the next: at most a little brighter or dimmer.
+        expect(((next[at] ?? 0) - a).abs(), lessThan(0.15), reason: '$t');
+      }
+    }
+    expect(seen, greaterThan(0));
+  });
+
+  test('APP-UX-038 the water has still streaks, level, and a shore all round '
+      'its squares where its area ends', () {
+    const area = FloorArea(0, 0, 32, 96, 99);
+    final colours = <int>{
+      for (var y = 0; y < 96; y++)
+        for (var x = 0; x < 32; x++) floorPixel('water', x, y, area),
+    };
+    expect(colours, <int>{FloorInk.water2, waterMid});
+    final c = parseCase(_park);
+    final pond = <int>{
+      for (final x in c.cells)
+        if (x.area == 1) x.index,
+    };
+    final shore = shoreOf(c, 0, pond, const <int>{});
+    // The top and bottom of both pond squares, the lawn on its left and
+    // the board's edge on its right.
+    expect(shore.rim, hasLength(2 + 2 + 1 + 1));
+    expect(shore.inner, isNotEmpty);
+  });
+
+  test('APP-UX-038 a sparrow faces the way it flies', () {
+    const spot = (kind: Critter.sparrow, square: 0, area: 0);
+    // Arriving from the right, moving left: mirrored (the drawing faces
+    // right).
+    final a = critterAt(spot, 0.1, 10);
+    final b = critterAt(spot, 0.2, 10);
+    expect(b.foot.dx, lessThan(a.foot.dx));
+    expect(a.flip, isTrue);
+    // Leaving to the right: as drawn.
+    final c = critterAt(spot, 10, 0.3);
+    final d = critterAt(spot, 10.1, 0.2);
+    expect(d.foot.dx, greaterThan(c.foot.dx));
+    expect(c.flip, isFalse);
+  });
+
+  test('APP-UX-038 a snail may come anywhere on the grass outdoors, and on '
+      'the path after a shower', () {
+    final c = parseCase(_park);
+    final plan = LifePlan.of(c, 0);
+    final lawn = <int>{
+      for (final x in c.cells)
+        if (x.area == 0) x.index,
+    };
+    final snails = <int>{
+      for (final (spot, _, _) in plan.visits)
+        if (spot.kind == Critter.snail) spot.square,
+    };
+    // The bush is on square 0; a snail also comes on other lawn squares.
+    expect(snails.difference(<int>{0}).intersection(lawn), isNotEmpty);
+    // A shower: a snail on the path, from during it until after it.
+    const rain = WeatherPlan(Weather.rain, <(double, double)>[(20, 30)]);
+    final wet = LifePlan.of(c, 0, rain);
+    final path = <int>{
+      for (final x in c.cells)
+        if (x.area == 2) x.index,
+    };
+    final onPath = <(LifeSpot, double, double)>[
+      for (final v in wet.visits)
+        if (path.contains(v.$1.square)) v,
+    ];
+    expect(onPath, hasLength(1));
+    final (_, from, to) = onPath.single;
+    expect(from, inInclusiveRange(20, 30));
+    expect(to, greaterThan(50));
+    expect(
+      LifePlan.of(c, 0).visits.any((v) => path.contains(v.$1.square)),
+      isFalse,
+      reason: 'dry: none on the path',
+    );
+  });
+
+  test('APP-UX-038 a flame plays its drawn frames at random and unevenly; a '
+      'fountain plays them in order; still, the first', () {
+    expect(drawnFrameAt('candle', 5, 3, null), 0);
+    final shown = <int>[
+      for (var t = 0.0; t < 20; t += 0.04) drawnFrameAt('candle', 5, 3, t),
+    ];
+    expect(shown.toSet(), <int>{0, 1, 2});
+    // How long each frame stays: uneven, 40 to 200 ms (whole ticks of 40;
+    // the same frame drawn twice running counts as one longer stay).
+    final stays = <int>{};
+    var run = 1;
+    for (var i = 1; i < shown.length; i++) {
+      if (shown[i] == shown[i - 1]) {
+        run++;
+      } else {
+        stays.add(run);
+        run = 1;
+      }
+    }
+    expect(stays.length, greaterThan(2), reason: 'uneven');
+    // Not a loop: the order is not 0, 1, 2, 0...
+    var inOrder = true;
+    for (var i = 1; i < shown.length; i++) {
+      if (shown[i] != shown[i - 1] && shown[i] != (shown[i - 1] + 1) % 3) {
+        inOrder = false;
+      }
+    }
+    expect(inOrder, isFalse);
+    expect(drawnFrameAt('fountain', 5, 3, 0.17), 1);
+    expect(drawnFrameAt('fountain', 5, 3, 0.33), 2);
+    expect(drawnFrameAt('fountain', 5, 3, 0.49), 0);
+  });
+
+  test("APP-UX-038 a flame's light flickers gently: between 0.9 and 1.06 of "
+      'its steady light, gliding, never a jump; steady when still', () {
+    expect(flameLightAt(3, null), 1);
+    var low = 2.0;
+    var high = 0.0;
+    for (var t = 0.0; t < 10; t += 0.01) {
+      final a = flameLightAt(3, t);
+      final b = flameLightAt(3, t + 0.01);
+      expect(a, inInclusiveRange(0.9, 1.06));
+      expect((b - a).abs(), lessThan(0.085), reason: '$t');
+      low = a < low ? a : low;
+      high = a > high ? a : high;
+    }
+    expect(high - low, greaterThan(0.08));
+    final c = parseCase(_park);
+    expect(flamesOf(c, null), isNull);
+    expect(flamesOf(c, 1)!(<int>[0]), 1, reason: 'a bush has no flame');
+  });
+
+  test(
+    'APP-UX-038 a train sways less: at most 0.4 of an art pixel, over 5 s',
+    () {
+      for (var t = 0.0; t < 10; t += 0.05) {
+        expect(swayAt(0, t).abs(), lessThanOrEqualTo(swayReach + 1e-9));
+      }
+      expect(swayReach, lessThanOrEqualTo(0.5));
+      expect(swayPeriod, 5);
+    },
+  );
+
+  test('APP-UX-038 a shadow starts at the foot of what casts it: the foot '
+      'stays put, the tip leans and is pushed away', () {
+    const foot = 40.0;
+    const height = 32.0;
+    final m = shadowMatrix(foot, height, sunWay, 3);
+    Offset map(double x, double y) =>
+        Offset(m[0] * x + m[4] * y + m[12], m[1] * x + m[5] * y + m[13]);
+    // A pixel at the foot does not move.
+    expect(map(16, foot).dx, closeTo(16, 1e-9));
+    expect(map(16, foot).dy, closeTo(foot, 1e-9));
+    // The tip: flattened to half, leaning 8 + 3 along the sun's way.
+    final tip = map(16, foot - height);
+    expect(tip.dx, closeTo(16 + 11 * sunWay.dx, 1e-9));
+    expect(tip.dy, closeTo(foot - height / 2 + 3 * sunWay.dy, 1e-9));
+  });
+
+  test('APP-UX-038 the top surface of a blank table is found from its own '
+      'pixels: the run of rows of its top face', () {
+    // 32 x 42: an outline row at 15, the face 16 to 23 (light), the front
+    // 24 to 29 (dark wood), legs below.
+    const w = 32;
+    const h = 42;
+    final rgba = Uint8List(w * h * 4);
+    void fill(int x0, int y0, int x1, int y1, List<int> c) {
+      for (var y = y0; y < y1; y++) {
+        for (var x = x0; x < x1; x++) {
+          rgba.setAll((y * w + x) * 4, <int>[...c, 255]);
+        }
+      }
+    }
+
+    fill(5, 15, 27, 16, <int>[0x1C, 0x0F, 0x1A]);
+    fill(5, 16, 27, 24, <int>[0xD9, 0x9A, 0x5B]);
+    fill(5, 24, 27, 30, <int>[0x7C, 0x3F, 0x26]);
+    fill(6, 30, 8, 42, <int>[0x7C, 0x3F, 0x26]);
+    fill(24, 30, 26, 42, <int>[0x7C, 0x3F, 0x26]);
+    final (l, t, r, b) = topFaceOf(rgba, w, h)!;
+    expect((t, b), (16, 24));
+    expect(l, lessThanOrEqualTo(6));
+    expect(r, greaterThanOrEqualTo(26));
+    expect(topFaceOf(Uint8List(w * h * 4), w, h), isNull);
+    expect(elbowOf('wide/corner_desk_ne1_blank'), (0, 1));
+    expect(elbowOf('wide/long_desk_h1_blank'), isNull);
+    expect(feetOf(rgba, w)[7], 42);
+    expect(feetOf(rgba, w)[10], 30);
+    expect(feetOf(rgba, w)[0], -1);
+  });
+
+  testWidgets('APP-UX-038 a top on the art grid is laid at one square on the '
+      'top face of its table, its foot on it; a long table takes one a '
+      'square', (tester) async {
+    const text = '''
+case test-tops-2
+title The Tops
+setting home
+area K Kitchen
+area H Hall
+kind t block small table
+kind g block long table
+grid Home 3 3
+K.. Kt. K..
+Kg1 K.. K..
+Kg1 H.. H..
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:1:1 B=1:3:2 D=1:2:3
+''';
+    final c = parseCase(text);
+    final images = <String, ui.Image>{};
+    await tester.runAsync(() async {
+      images['objects/small_table_blank'] = await _drawing(
+        32,
+        42,
+        const Rect.fromLTWH(5, 16, 22, 26),
+        const Color(0xFFD99A5B),
+      );
+      images['wide/long_table_v1_blank'] = await _drawing(
+        32,
+        74,
+        const Rect.fromLTWH(6, 10, 20, 64),
+        const Color(0xFFD99A5B),
+      );
+      images['objects/small_table'] = images['objects/small_table_blank']!;
+      images['wide/long_table'] = images['wide/long_table_v1_blank']!;
+      for (final name in <String>['teapot', 'bread_basket', 'fruit_bowl']) {
+        images['tops/$name'] = await _drawing(
+          32,
+          32,
+          const Rect.fromLTWH(8, 14, 16, 18),
+          const Color(0xFF3FA2D6),
+        );
+      }
+    });
+    final table = images['objects/small_table_blank']!;
+    final long = images['wide/long_table_v1_blank']!;
+    final teapot = images['tops/teapot']!;
+    Art.loaded.value = Art(
+      images,
+      faces: <ui.Image, Rect>{
+        table: const Rect.fromLTRB(5 / 32, 16 / 42, 27 / 32, 24 / 42),
+        long: const Rect.fromLTRB(6 / 32, 10 / 74, 26 / 32, 60 / 74),
+      },
+      figureBoxes: <ui.Image, Rect>{
+        for (final name in <String>['teapot', 'bread_basket', 'fruit_bowl'])
+          images['tops/$name']!: const Rect.fromLTRB(
+            8 / 32,
+            14 / 32,
+            24 / 32,
+            1,
+          ),
+      },
+    );
+    addTearDown(() => Art.loaded.value = null);
+    await _pump(tester, CaseSession(c));
+    final calls = _calls(tester);
+    final g = GridGeometry(c.grids.first, _box, numbers: false);
+    final p = g.cell / gridArt;
+    final on = _drawnAt(calls, teapot);
+    expect(on, isNotEmpty);
+    // One square, not scaled down.
+    for (final r in on) {
+      expect(r.width, closeTo(g.cell, p));
+    }
+    // The small table: its foot on the face, rows 16 to 24 of the
+    // drawing, which stands on its square's bottom with a rise of 10.
+    final square = g.rectOf(0, 1);
+    final small = on.first;
+    final foot = small.top + small.height;
+    final faceTop = square.bottom - (42 - 16) * p;
+    final faceBottom = square.bottom - (42 - 24) * p;
+    expect(foot, inInclusiveRange(faceTop - 0.01, faceBottom + 0.01));
+    expect(small.center.dx, closeTo(square.center.dx, 2 * p));
+    // The long table: two tops, one on each of its squares.
+    final tops = <Rect>[
+      ..._drawnAt(calls, images['tops/teapot']!),
+      ..._drawnAt(calls, images['tops/bread_basket']!),
+      ..._drawnAt(calls, images['tops/fruit_bowl']!),
+    ];
+    expect(tops, hasLength(3));
+  });
+
+  test("APP-UX-038 a diving board's foot square is paved, the end away "
+      'from the middle of its water; the rest of it is over the water', () {
+    const text = '''
+case test-pool
+title The Pool
+setting hotel
+area P Pool
+area L Lobby
+kind d block diving board
+grid Hotel 3 3
+L.. L.. P..
+L.. L.. Pd1
+L.. L.. Pd1
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:3:1 B=1:1:3 D=1:2:2
+''';
+    final c = parseCase(text);
+    final paved = pavedSquares(c, 0);
+    // The pool is column 3 (rows 1 to 3), its middle row 2: the board's
+    // foot is its row 3 end.
+    expect(paved, <int>{c.grids.first.cellAt[2][2]});
+    expect(pavingPixel(10, 10, 1, (true, false, false, false)), isNot(0));
+    expect(
+      pavingPixel(10, 0, 1, (true, false, false, false)),
+      FloorInk.taupe0,
+      reason: 'the coping on the water side',
+    );
+  });
+
+  testWidgets('APP-UX-038 a plank bridge on the art grid is centred on its '
+      'square', (tester) async {
+    const text = '''
+case test-planks
+title The Stream
+setting forest
+area G Clearing
+area S Stream
+area P Path
+kind k block plank bridge
+grid Forest 3 3
+G.. S.. P..
+G.. Sk. P..
+S.. S.. P..
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:3:1 B=1:2:3 D=1:1:2
+''';
+    final c = parseCase(text);
+    final images = <String, ui.Image>{};
+    await tester.runAsync(() async {
+      images['objects/plank_bridge_h'] = await _drawing(
+        32,
+        42,
+        const Rect.fromLTWH(1, 26, 30, 15),
+        const Color(0xFFC47F45),
+      );
+    });
+    final plank = images['objects/plank_bridge_h']!;
+    final art = Art(
+      images,
+      figureBoxes: <ui.Image, Rect>{
+        plank: const Rect.fromLTRB(1 / 32, 26 / 42, 31 / 32, 41 / 42),
+      },
+    );
+    final g = GridGeometry(c.grids.first, _box, numbers: false);
+    final p = g.cell / gridArt;
+    final objects = BoardObjects(c, g, art, wallShare: 0.09);
+    final laid = objects.layout(objects.order(0).single)!;
+    expect(identical(laid.image, plank), isTrue);
+    final at = laid.box;
+    final seen = Rect.fromLTRB(
+      at.left + at.width / 32,
+      at.top + at.height * 26 / 42,
+      at.left + at.width * 31 / 32,
+      at.top + at.height * 41 / 42,
+    );
+    final square = g.rectOf(1, 1);
+    expect(seen.center.dx, closeTo(square.center.dx, p));
+    expect(seen.center.dy, closeTo(square.center.dy, p));
+  });
+
+  test('APP-UX-038 the path is gravel and the forest floor moss and needles, '
+      'painted by code', () {
+    expect(codeFloors, containsAll(<String>['path', 'forest']));
+    expect(stitchedFloors.contains('path'), isFalse);
+    const area = FloorArea(0, 0, 64, 64, 31);
+    final gravel = <int>{
+      for (var y = 0; y < 64; y++)
+        for (var x = 0; x < 64; x++) floorPixel('path', x, y, area),
+    };
+    expect(gravel, contains(FloorInk.taupe2));
+    expect(gravel, contains(FloorInk.taupe1));
+    final forest = <int>{
+      for (var y = 0; y < 64; y++)
+        for (var x = 0; x < 64; x++) floorPixel('forest', x, y, area),
+    };
+    expect(forest, containsAll(<int>[FloorInk.green1, FloorInk.green2]));
+    expect(
+      forest.intersection(<int>{FloorInk.wood2, FloorInk.pine0}),
+      isNotEmpty,
+      reason: 'needles',
+    );
+  });
+
+  testWidgets("APP-UX-038 a float's reflection starts at its water line, "
+      "not at its box's bottom", (tester) async {
+    const text = '''
+case test-boat
+title The Boat
+setting park
+area G Lawn
+area P Pond
+kind b block boat
+grid Park 3 3
+G.. G.. G..
+Pb. P.. P..
+P.. P.. P..
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:1:3 B=1:3:1 D=1:2:2
+''';
+    final c = parseCase(text);
+    final images = <String, ui.Image>{};
+    await tester.runAsync(() async {
+      images['objects/boat'] = await _drawing(
+        32,
+        42,
+        const Rect.fromLTWH(3, 10, 26, 25),
+        const Color(0xFF7C3F26),
+      );
+    });
+    final boat = images['objects/boat']!;
+    final art = Art(
+      images,
+      figureBoxes: <ui.Image, Rect>{
+        boat: const Rect.fromLTRB(3 / 32, 10 / 42, 29 / 32, 35 / 42),
+      },
+    );
+    final g = GridGeometry(c.grids.first, _box, numbers: false);
+    final objects = BoardObjects(c, g, art, wallShare: 0.09);
+    final l = objects.layout(objects.order(0).single)!;
+    expect(
+      objects.footOf(l),
+      closeTo(l.box.top + l.box.height * 35 / 42, 1e-9),
+    );
+    expect(waterReach, greaterThanOrEqualTo(16));
+    expect(Art.isMeasured('objects/boat'), isTrue);
+    expect(Art.isMeasured('objects/plank_bridge_h'), isTrue);
+    expect(Art.isMeasured('tops/teapot'), isTrue);
+    expect(Art.isMeasured('objects/chair'), isFalse);
+  });
+}

@@ -147,15 +147,18 @@ void main() {
         final b = next[i];
         expect(b.y - a.y, inInclusiveRange(-0.05, 0.05), reason: 'rise $t');
         final dx = b.x - a.x;
-        if (dx >= 0) {
-          // Drifting, slowly: at most a pixel a second.
-          expect(dx, lessThanOrEqualTo(waveFastest * dt + 1e-9));
-          if (dx > 0) moved = true;
+        if (dx.abs() < 1) {
+          // Drifting and swaying (since the second phone review of
+          // 2026-12-11), slowly: a small part of a pixel a frame.
+          expect(dx.abs(), lessThan(0.2));
+          if (dx != 0) moved = true;
         } else {
-          // Round again: out of the box on the right, back in from
-          // outside it on the left, never seen to jump.
-          expect(a.x, greaterThanOrEqualTo(area.left + area.width));
-          expect(b.x + b.length, lessThanOrEqualTo(area.left));
+          // Round again: from outside the box on one side to outside it
+          // on the other, never seen to jump.
+          bool outside(Wave w) =>
+              w.x >= area.left + area.width || w.x + w.length <= area.left;
+          expect(outside(a), isTrue);
+          expect(outside(b), isTrue);
         }
       }
     }
@@ -214,7 +217,7 @@ void main() {
         expect(o.dx, 0);
         expect(o.dy.abs(), lessThanOrEqualTo(1));
       }
-      if ((sway[0]!.dy - sway[1]!.dy).abs() > 0.3) apart = true;
+      if ((sway[0]!.dy - sway[1]!.dy).abs() > 0.12) apart = true;
       // Smooth: never a jump.
       final next = swayOf(c, 0, t + 0.05);
       expect((next[0]!.dy - sway[0]!.dy).abs(), lessThan(0.1));
@@ -243,7 +246,7 @@ void main() {
       ..place(2, c.solution![2]);
     // A moment the Engine is well off its rest.
     var t = 0.0;
-    while (swayAt(0, t).abs() < 0.8) {
+    while (swayAt(0, t).abs() < 0.9 * swayReach) {
       t += 0.05;
     }
     await _pump(tester, s);
@@ -444,21 +447,24 @@ solution A=1:1:1 B=1:3:2 D=1:2:3
       ..._drawnAt(calls, images['tops/teapot']!),
       ..._drawnAt(calls, images['tops/bread_basket']!),
     ];
-    expect(tops, hasLength(2));
+    // One on the small table, one a square on the long table.
+    expect(tops, hasLength(3));
     final g = GridGeometry(c.grids.first, _box, numbers: false);
     for (final r in tops) {
-      // About half a square.
-      expect(r.width, closeTo(g.cell / 2, 1e-6));
+      // A top on the art grid (32 wide): one square, at the board's art
+      // pixel (the second phone review of 2026-12-11).
+      expect(r.width, closeTo(g.cell, g.cell / gridArt));
     }
     // The table's top lies on the table's square.
     final square = g.rectOf(0, 1);
-    final teapot = _drawnAt(calls, images['tops/teapot']!).single;
-    expect(square.contains(teapot.center), isTrue);
-    // The long table stands down column 1: its top is on its squares, upright.
+    final teapot = _drawnAt(calls, images['tops/teapot']!).first;
+    expect(square.inflate(g.cell / 2).contains(teapot.center), isTrue);
+    // The long table stands down column 1: its tops are on its squares,
+    // upright.
     final long = g.rectOf(1, 0).expandToInclude(g.rectOf(2, 0));
     final bread = _drawnAt(calls, images['tops/bread_basket']!).single;
-    expect(long.contains(bread.center), isTrue);
-    expect(bread.width, bread.height);
+    expect(long.inflate(g.cell / 2).contains(bread.center), isTrue);
+    expect(bread.width, closeTo(bread.height, 1e-6));
 
     // No top drawn: the tables keep their own drawings.
     Art.loaded.value = Art(<String, ui.Image>{

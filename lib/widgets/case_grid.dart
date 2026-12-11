@@ -681,13 +681,13 @@ class _GridPainter extends CustomPainter {
     }
     return path;
   }();
-  late final LifePlan _lifePlan = LifePlan.of(session.c, gridIndex);
+  late final LifePlan _lifePlan = LifePlan.of(session.c, gridIndex, _weather);
 
   /// The shadows and the reflections on ice, made once per case.
   late final BoardCast? _cast = art == null
       ? null
       : BoardCast.of(session.c, gridIndex, art!, _light, wallShare);
-  late final Path _water = floorPath(session.c, gridIndex, g, 'water');
+  late final Path _water = _ground.waterPath;
   late final Path _ice = floorPath(session.c, gridIndex, g, 'ice');
 
   /// The floors, the calm waves and the sway of a train's cars
@@ -754,7 +754,7 @@ class _GridPainter extends CustomPainter {
       final l = _things.layout(group, t: t);
       if (l == null) continue;
       final lift = _bob(group, t) * p;
-      final foot = l.box.bottom - lift;
+      final foot = _things.footOf(l) - lift;
       paintReflection(
         canvas,
         foot: foot,
@@ -1299,6 +1299,7 @@ class _GridPainter extends CustomPainter {
       g.cell,
       g.rectOf,
       breath: breathAt(t),
+      flame: flamesOf(c, t),
     );
 
     // What a hint's step speaks of: its rows and columns lit, its objects

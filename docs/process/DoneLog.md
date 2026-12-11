@@ -2666,3 +2666,17 @@ phone; committed and pushed.
   (`candle_2_f1`..`f3`, `candle_2.png` given its flames back) and the round fountain
   (`fountain_2_f1`..`f3`); the deck hatch (`deck_hatch.png`, `_2`) in place of the rope coil,
   `rope_coil*.png` deleted. docs/Art.md 12.69. Review sheets `output/scratch/more32/`.
+- **The second phone review, the board's part (owner, 2026-12-11, evening, TODO.md "The second
+  phone review"):** the water's waves sway left and right as arcs over still streaks, with a lit
+  shore and soft glints (three prototypes researched and made, the second built; Easy 26 and 70);
+  a float's reflection from its water line, darker and longer; the sparrow faces its way; snails
+  on any grass outdoors and on stone or paving after a shower; drawn frames `<name>_f1`... for any
+  object, a flame's at random and unevenly, and a flame's light that flickers gently (the candle's
+  and fountain's frames are the art agent's); the tops at one square on the measured top face of
+  their table, one a square of a straight table (Normal 94's plates no longer under the
+  tabletop); the diving board's foot paved; the plank bridge centred; a gravel path and a forest
+  floor of moss and needles painted by code; the train's sway 0.4 of a pixel over 5 s; a shadow
+  that starts at the foot of what casts it (Easy 80's apple tree) and an L that casts each arm
+  from its own foot (Normal 98's hedge). APP-UX-038 point 7, docs/features/BoardLife.md 10,
+  docs/ArtStyle.md 10.2, 11, 12 and 18. Tests: `test/widgets/board_review2_test.dart`,
+  `board_ground_test.dart`. Pictures and GIFs: `output/scratch/more26/`.

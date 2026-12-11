@@ -354,10 +354,15 @@ do not move):
 2. The nearest source of the room to B; u = the unit vector from it to B; the push k = 4.
    Outdoors or with no source: u = SUN, k = 3.
 3. Every pixel (x, y) of M, at height t = yb - y above the foot (tmax = the drawing's height), goes
-   to **(x + 8 (t / tmax) u.x + k u.x, yb - 0.5 t + k u.y)**, rounded to the art pixel: the outline
-   flattened to half its height over the object's own foot, its tip leaning up to 8 pixels away from
-   the light's side, the whole pushed k pixels away from the light. So the shadow peeks out on the
-   side away from the light (a window on the left: on the right).
+   to **(x + (8 + k) (t / tmax) u.x, yb - 0.5 t + k (t / tmax) u.y)**, rounded to the art pixel:
+   the outline flattened to half its height over the object's own foot, its tip leaning up to 8
+   pixels away from the light's side and pushed k more. The push grows with the height since the
+   second phone review of 2026-12-11 (owner, on an apple tree: "It should start from the tree
+   trunk, it currently has the tree trunk offset"): the shadow starts where the thing touches the
+   ground (the whole pushed k, it began 2 pixels beside a trunk and 3 below it). So the shadow
+   peeks out on the side away from the light (a window on the left: on the right). A cornered
+   thing (an L of hedge) casts each arm from its own foot, the drawing cut where its lowest pixel
+   steps (same review: "the shadow of the hedge looks off").
 4. Alpha: **0.34 x (1 - 0.45 t / tmax)** of ink `#1c0f1a`, darkest at the foot, fading to the tip
    (where two pixels of one shadow land on one spot, the larger).
 5. Soft on the art pixel: a shadow pixel with an empty 4-neighbour takes 0.6 of its alpha. No
@@ -381,11 +386,11 @@ room.
 
 | Effect | On | How | Timing |
 |---|---|---|---|
-| calm waves (since 2026-12-11; a shimmer of 2 swapped states until then, which the owner saw blink: "There is no need to blink the water, we should show some kind of calm waves motion") | every water floor | about two crests a square (`#aee6f5` over a `#1f5a8a` trough, 4 to 6 pixels) drifting right, sub-pixel smooth, never appearing or vanishing in open water (features/BoardLife.md 9) | 0.5 to 1 pixel a second; a half-pixel rise on a 4 to 6 s sine |
-| train sway (2026-12-11, owner: "perhaps gentler" than a boat) | the cars of a train, whole | each car moves across the track, at most 1 pixel, each a little behind the one before | a sine of 4 s |
+| calm waves (since 2026-12-11; a shimmer of 2 swapped states until then, which the owner saw blink: "There is no need to blink the water, we should show some kind of calm waves motion"; swaying since the second phone review: "perhaps the wave should move slightly left and right") | every water floor | about two arcs a square, one to a cell of 16 (a `#aee6f5` crest of 6 to 8 pixels whose ends dip a pixel, a darker line under it), swaying left and right, drifting right very slowly, sub-pixel smooth, never appearing or vanishing in open water; still streaks of `#53aedc` under them, a lit shore, a soft glint now and then (features/BoardLife.md 10) | a sway of 1 to 1.8 pixels on a 3.5 to 6 s sine; a drift of 0.2 to 0.3 pixel a second; a half-pixel rise on a 4 to 6 s sine; a glint every 3 to 6 s a square, 1.2 s up and down |
+| train sway (2026-12-11, owner: "perhaps gentler" than a boat; the second phone review: "trains should have less bobbing") | the cars of a train, whole | each car moves across the track, at most 0.4 of a pixel, each a little behind the one before | a sine of 5 s |
 | falling water (2026-12-11, until the waterfall's frames are drawn) | the waterfall | a lit streak moves down its own water pixels | 4 states, 150 ms each |
 | ice glint | ice floor, ice hole, ice sculpture | a 3-pixel diagonal of `#ffffff` crosses the square | once every 6 to 9 s, 400 ms |
-| fire and candle flicker | fireplace, campfire, candle, lantern, stove, bread oven | the flame's pixels cycle brass light -> red light -> brass base (a palette swap of the flame's own pixels) | 3 states, 120 to 200 ms each at random |
+| fire and candle flicker | fireplace, campfire, candle, lantern, stove, bread oven | its drawn frames (below) where they exist, else the flame's pixels cycle brass light -> red light -> brass base (a palette swap of the flame's own pixels); its light glides between 0.90 and 1.06 of itself (the second phone review: "flicker effect on the light") | 3 states, 120 to 200 ms each at random; the light a new level every 30 to 210 ms, eased |
 | lamp glow | floor lamp, reading lamp, street lamp, lantern, the fir tree's lights | the light of APP-UX-037 breathes by plus or minus 3% | 3 s a breath |
 | chimney smoke | chimney, fireplace (outdoors), the sleigh shed's stove | 2 x 2 grey puffs rise 8 art pixels and fade | a puff every 1.5 s, each lives 2 s |
 
@@ -394,7 +399,7 @@ room.
 | Kind | Frames | Timing |
 |---|---|---|
 | fountain | 3 (`fountain_f1`..`f3`, `fountain_2_f1`..`f3`: the jet's crest at three heights, its drops falling; 2026-12-11) | 160 ms each, looping |
-| candle, candelabra | 3 (`candle_f1`..`f3`, `candle_2_f1`..`f3`: the flame upright, leaning left and short, leaning right and tall, each with a pale core; owner, 2026-12-11: "the flame should have 2-3 frames that change randomly and look like fire") | 120 to 200 ms each, in random order |
+| candle, candelabra (and any flame) | 3 (`candle_f1`..`f3`, `candle_2_f1`..`f3`: the flame upright, leaning left and short, leaning right and tall, each with a pale core; owner, 2026-12-11: "the flame should have 2-3 frames that change randomly and look like fire") | at random, 40 to 200 ms each, unevenly |
 | duck | 2 (`duck_f1` swimming, `duck_f2` head dipped to drink; round 3) | 600 ms each, a dip every 4 to 8 s; it also bobs (below) |
 | a cat's tail (the cat on the cat bed, the cat tree) | 3 (tail flick) | 180 ms each, every 4 to 8 s |
 | a flag (on a stall's or a ship's pole) | 3 (waving) | 200 ms each, looping |
@@ -437,7 +442,10 @@ the object placed on top of it?", ruled by multiple choice: ice and water). Code
   its lowest row**, laid just under it, alpha **0.30** at the foot fading to 0 over **16 art
   pixels**, clipped to the ice squares; still. No shadow on ice (it replaces it). Heads get none
   (a head is a portrait, not a body standing on the floor).
-- **On water**: every float gets the same flipped copy, alpha **0.30** fading over **12 pixels**,
+- **On water**: every float gets the same flipped copy from its water line (the bottom of its
+  visible part), darkened toward the deep water's blue, alpha **0.45** fading over **16 pixels**
+  (0.30 over 12 from the bottom of its box until the second phone review of 2026-12-11, hardly
+  seen; owner: "objects (boat) should have a reflection in the water"),
   each row shifted sideways by round(1 x sin(2 pi (row / 5 + time / 1.2 s))) art pixels, and every
   third row left out (the ripple); clipped to the water squares; it bobs with its float.
 - Drawn with the floors (section 9, step 1), before the shadows and the objects.
@@ -509,10 +517,12 @@ cannot do it; motion must never compete with the puzzle, hence idle-only bobs an
 - **On the board a floor is painted per area, not tiled per square** (owner, 2026-12-11, on the
   phone: "Perhaps we could use a single image for flooring, that spans across the relevant
   tiles. If we put one tile per square it would look kind of weird"; ruled by multiple choice:
-  painted by code per area). The view paints 17 floors by code as one continuous texture across
+  painted by code per area). The view paints 19 floors by code as one continuous texture across
   each area, seeded by the case, in this palette: the recipes above, widened so that nothing
   repeats at the square (planks of random lengths along the area's longer side, joints from half
-  a tile in). Path, snowy path, cobble, forest, snowy forest and rock keep their drawing,
+  a tile in). Snowy path, cobble, snowy forest and rock keep their drawing (path and forest are
+  painted since the second phone review of 2026-12-11: a gravel path, a forest floor of moss and
+  needles; owner: "The path tiles look a bit odd", "the floor on the Evergreens looks weird"),
   mirrored by row and column. The pitch rule above stays for any floor drawn as a tile.
   features/BoardLife.md 9.
 
@@ -836,8 +846,13 @@ drawing touched up by hand (`output/prompts_style/redraw/pr.py`, fixes and log
 - **Counters and tables are generic**: every drawing of a counter or table kind has a blank
   twin `<file>_blank.png` (nothing on its top), and its normal drawing is the blank with the
   kind's one or two things from `tops/` laid on it (section 8's counters row: "the thing on
-  top decides"); a top is a 32 x 32 canvas with the thing at about half a square, standing
-  in the middle on row 30. A standing counter, half a square wide, takes one thing only.
+  top decides"); a top is a 32 x 32 canvas, one board square, with the thing drawn **at its
+  real size on that grid** (a teapot about 12 pixels across), standing in the middle on row 30;
+  the view lays it at one square, at the board's art pixel, never scaled down, its foot on the
+  table's top face (since the second phone review of 2026-12-11: "the same pixel size as the
+  rest of the drawing, not just smaller, but less pixels too"; until then the view drew a top at
+  half a square, its pixels half the drawing's). A straight table takes one thing a square, a
+  cornered one one on its elbow. A standing counter, half a square wide, takes one thing only.
   (Owner: "The counter has too many details. The counter should be generic ... to be able
   to place any objects on it"; on the museum table: "leave the table empty and generate the
   plates to be placed on top".)

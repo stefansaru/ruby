@@ -96,8 +96,11 @@ Shaped from the drawing, flattened, leaning away from the nearest light of its r
   fading to nothing over 16 art pixels, clipped to the ice squares, still (made once with the
   shadows). An object on the lowest row of its ice shows none: the reflection falls on the next
   area and is clipped away, as the guide says.
-- **On water**: every float gets the same, over 12 pixels, each row shifted by round(sin(2 pi (row
-  / 5 + t / 1.2 s))) and every third left out; it bobs with its float.
+- **On water**: every float gets the same, darker (its colours to about half, towards the deep
+  water's blue) at 0.45 over 16 pixels from its water line (the bottom of its drawing's visible
+  part, `BoardObjects.footOf`), each row shifted by round(sin(2 pi (row / 5 + t / 1.2 s))) and
+  every third left out; it bobs with its float. (0.30 over 12 from the bottom of its box until the
+  second phone review, section 10: hardly seen.)
 - **Heads reflect too** (owner, on round 3, by multiple choice): every drawn piece (a head, a find)
   on ice (still) or water (wavy). A letter does not.
 
@@ -106,20 +109,22 @@ Shaped from the drawing, flattened, leaning away from the nearest light of its r
 | What | Where | How |
 |---|---|---|
 | bob | every float on water (`floatKinds`) | 1 art pixel up and down, a sine of 2.4 s, its own phase |
-| flicker | fireplace, campfire, candle, lantern, stove, bread oven | three states of the flame's own pixels (brass light -> red light -> brass base), 120 to 200 ms each; today's drawings near those colours flicker, a drawing with none does not |
-| waves | every water floor (pond, lake, sea, stream, canal) | section 9: calm crests drifting, never a blink (the shimmer of two swapped frames went on 2026-12-11: the owner saw it blink) |
-| sway | the cars of a train | section 9: the whole car, at most an art pixel, 4 s, each car a little behind the one before |
+| flicker | fireplace, campfire, candle, lantern, stove, bread oven | its drawn frames `<name>_f1`... at random, 40 to 200 ms each, where they exist; else three states of the flame's own pixels (brass light -> red light -> brass base), 120 to 200 ms each; and its light (APP-UX-037) glides between 0.90 and 1.06 of itself, a new level every 30 to 210 ms (section 10) |
+| waves | every water floor (pond, lake, sea, stream, canal, pool) | section 10: arcs swaying left and right and drifting very slowly over still streaks, a lit shore, soft glints; never a blink (the shimmer of two swapped frames went on 2026-12-11: the owner saw it blink) |
+| sway | the cars of a train | section 9: the whole car, at most 0.4 of an art pixel, 5 s, each car a little behind the one before (a pixel over 4 s until the second phone review: "trains should have less bobbing") |
 | glint | every ice square | a 3-pixel white diagonal crosses it once every 6 to 9 s, 400 ms |
 | breath | the lamps' glow (APP-UX-037) | plus or minus 3% over 3 s |
 | smoke | a chimney, a fireplace in the open, the Sleigh Shed's stove | 2 x 2 grey puffs rise 8 pixels and fade, one every 1.5 s, each 2 s |
-| drawn frames | any drawing with `<name>_f1.png`, `_f2`... (none yet) | fountain 160 ms, waterfall 150, a flag 200, looping; the duck dips 600 ms every 4 to 8 s; a cat's tail 180 ms a frame every 4 to 8 s |
+| drawn frames | any drawing with `<name>_f1.png`, `_f2`... (the waterfall's; the candle's and the fountain's are being drawn) | fountain 160 ms, waterfall 150, a flag 200, looping, in order; a flame at random, 40 to 200 ms; the duck dips 600 ms every 4 to 8 s; a cat's tail 180 ms a frame every 4 to 8 s; the still drawing where there are none |
 | falling water | the waterfall, until its `waterfall_f1`... are drawn | section 9: four frames made from its own water pixels, 150 ms each |
 | creatures | outdoors, at the plants | below |
 | weather | the areas in the open | below |
 
 **Creatures** (`LifePlan`): a sparrow on a tree's or a hedge's crown, a butterfly and a bee at a
 flowering plant (flower bush, flower bed, flower stall), a snail at the foot of a hedge, a fence or a
-plant (not on sand). At most one an area and three a board: the areas with plants are dealt round
+plant (not on sand), and since the second phone review on three squares of each area of grass,
+meadow or forest floor in the open, and after a shower on stone, concrete, paving, path or cobble
+in the open (section 10). The sparrow faces the way it flies. At most one an area and three a board: the areas with plants are dealt round
 three slots, each showing one creature at a time for 8 to 20 s and then none for 10 to 30 s. The
 sparrow hops and flaps now and then and flies off; the butterfly flies its figure of eight; the bee
 hovers with a 1-pixel jitter; the snail creeps a pixel every 0.8 s and turns at its square's edge,
@@ -219,7 +224,7 @@ Detective redraw and the new board"). Tests: `test/widgets/board_ground_test.dar
   round-3 recipes (`output/prompts_style/floors_by_code.py`) and widened so nothing repeats from
   square to square. `PaintedFloors` paints every such area of a grid into one picture on the
   art grid (32 a square), once per case and kept with it, and the painter lays it over the board
-  in one draw (whole art pixels, the nearest-pixel filter). Painted (17): **wood** and **deck**
+  in one draw (whole art pixels, the nearest-pixel filter). Painted (19 since section 10 added the path and the forest): **wood** and **deck**
   (planks along the area's longer side, each row of its own length and start, a knot or nails),
   **tile** (8, grout from half a tile in, a speck in one tile of five), **stone** (flagstones in
   courses of 12, 12 to 23 long), **concrete** (slabs of 16, pores), **carpet** (stitches in one
@@ -228,8 +233,8 @@ Detective redraw and the new board"). Tests: `test/widgets/board_ground_test.dar
   broken waving ripples), **soil** (broken furrows, clods), **straw** (stalks), **snow** (drifts,
   sparkles), **ice** (cracks, skate marks), **water** (plain, its waves above). Joints start half
   a tile in from the area's corner, so none doubles a grid line. **Kept as drawings** (6, the
-  organic AI floors the code cannot make convincingly): path, snowy path, cobble, forest, snowy
-  forest, rock: laid a square at a time, mirrored left to right by column and top to bottom by row
+  organic AI floors the code cannot make convincingly): snowy path, cobble, snowy forest, rock
+  (path and forest painted by code since the second phone review, section 10): laid a square at a time, mirrored left to right by column and top to bottom by row
   (`stitchFlips`), which keeps every edge joined and breaks the repeat. The grid lines and walls
   are drawn over the floors as before. The period's floor folders are not read for a painted
   floor.
@@ -246,9 +251,88 @@ Detective redraw and the new board"). Tests: `test/widgets/board_ground_test.dar
   `defaultTops`) laid on it, upright, half a square, at the middle of the drawing's visible part
   a little up from it; the n-th table of a room takes the n-th top of the room's list, among those
   drawn. Where no blank or no top is drawn the table keeps its own drawing. A top casts its
-  shadow with its table.
+  shadow with its table. (Laid otherwise since the second phone review, section 10.)
 
 **The cost**: the painted floors are made once per case (147,456 art pixels on a board of 12 x 12,
 each a few hashes; one picture, one draw a frame); the waves are two rectangles each, about 2 a
 square of water, under one clip an area; the sway redraws the floors, once more clipped to each
 car, and the shadows clipped, only on a train; a train is drawn every 100 ms (the slow step).
+
+## 10. The second phone review (owner, 2026-12-11, evening)
+
+The owner's words are in TODO.md ("The second phone review"). Tests:
+`test/widgets/board_review2_test.dart` and `test/widgets/board_ground_test.dart`; pictures and
+GIFs in `output/scratch/more26/` (`before/`, `after/`, `compare_*.png`, `*_before.gif`,
+`*_after.gif`, `water_prototypes/`), made by `test/explore/review2_render.dart` (`RUBY_GIF=60`
+for frames).
+
+- **The water** ("water looks not good, perhaps the wave should move slightly left and right,
+  please research better water effects"). Researched (Slynyrd's Pixelblog 10, "Water in Motion";
+  pixel-art forum notes on calm ponds; Mark Ferrari's colour cycling): a still pond in pixel art
+  moves mostly by its sparkles and by a few short wave marks rolling on a sine; colour cycling
+  suits running water, and on a board of small squares it reads as blinking. Three prototypes were
+  made for the owner (`water_prototypes/`: A the swaying arcs alone, B the arcs with a lit shore,
+  still streaks and soft glints, C a colour cycle of ripple bands); **B is built**: about two waves
+  a square, each in its own cell of 16 by 16 (none bunch), an arc of 6 to 8 pixels (a `#aee6f5`
+  crest whose ends dip a pixel in a paler blue, a darker blue line under its middle), swaying 1 to
+  1.8 pixels left and right on a sine of 3.5 to 6 s of its own and drifting right at 0.2 to 0.3 a
+  second, half a pixel up and down; under them, still streaks of `#53aedc` (a fifth of the way to
+  the light blue), level, two rows deep; a rim of that blue one pixel inside every edge where the
+  water meets another area, a wall or the board's edge, with a broken second line three pixels in
+  that breathes over 6 s; in each square now and then (3 to 6 s) a white glint that brightens and
+  fades over 1.2 s with its two neighbours at half. Sub-pixel smooth; a wave goes round outside its
+  area's box. Still: the waves and rim at rest, no glint. *Why B:* the owner asked for the sway;
+  the shore and the streaks give the water an edge and a depth without moving; the glints are the
+  calm pond's own motion in every reference, kept rare and faded, never switched.
+- **Reflections on water** ("objects (boat) should have a reflection in the water"): they existed
+  but began at the bottom of the float's box, 6 pixels under its hull (the water line of the
+  guide), so only a few faint rows showed: now from the visible bottom of the drawing (`Art` measures
+  the floats', the plank bridges', the tops' and the blanks' visible boxes at load), darker and
+  longer (section 4).
+- **The bird** ("bird should not fly backwards"): the sparrow's drawing faces right; arriving it
+  flies in from the right, so it is mirrored then; leaving to the right it is as drawn.
+- **Snails** ("snail could appear anywhere on the grass outdoors"; "on rock / concrete / pavement
+  outdoors too after it rains"): see section 5. The rain's snail comes 2 to 5 s into a shower and
+  stays 25 to 40 s after it.
+- **Drawn frames and the flicker** ("the fountain on 4,4 should have a small animation too"; "the
+  candle should have a small animation, and flicker effect on the light"): any object drawing with
+  `objects/<name>_f1.png`, `_f2`... (the same canvas) plays them: the flames (`fireKinds`) at random,
+  a new frame every 40 to 200 ms unevenly; the fountain and the waterfall in order; without them
+  the still drawing (the flames their palette swap). The art agent draws `candle_f1..f3` and
+  `fountain_f1..f3`; until they land the candle flickers by its palette and the fountain is still.
+  Tried with temporary frames, not committed (`candle_easy-108_with_temporary_frames.gif`). The
+  light of every flame (candle, fireplace, lantern, stove, campfire) glides between 0.90 and 1.06
+  of itself, its glow and half as much its reach (`flameLightAt`, `paintShade`'s `flame`).
+- **The tops** ("i don't understand what is under the table": the plates were drawn under the
+  tabletop between the legs; "the same pixel size as the rest of the drawing, not just smaller, but
+  less pixels too ... in a weird position at the bottom of the countertop"; "I cannot tell what's
+  on the long desk"; "the objects on the countertop in the galley are too small"). The contract
+  agreed with the art agent: a top is a canvas of one square (32 by 32) with the thing at its real
+  size; the view lays it at one square, at the board's art pixel, never scaled down. Where: on the
+  table's top face, measured at load from the blank drawing's own pixels (`topFaceOf`: the first
+  run of rows under the outline whose middle third keeps one colour, as wide as that colour runs;
+  on a cornered one, in its elbow's quarter), its visible part's upper half where not measured;
+  the thing's foot (the bottom middle of its visible part) a fifth of the way up from the face's
+  front edge; one a square along a straight table (a long counter carries two things), one on a
+  cornered table's elbow; turned and mirrored with the table, upright. A top that is not 32 wide
+  (none since the redraw) keeps half a square.
+- **The diving board** ("the jumping ramp makes no sense because it has no ground underneath";
+  ruled: its foot paved, the board over the water): the end of the board farther from the middle
+  of its water gets pool-side paving (slabs of 8 in the taupes, a darker coping where it meets
+  the water); no wave, rim or reflection on it (`pavedSquares`, `pavingPixel`).
+- **Floors** ("The path tiles look a bit odd"; "the floor on the Evergreens looks weird"): the
+  path is painted by code as gravel (rounded pebbles lit on top, shaded at the foot, on a pale
+  taupe), the forest floor as moss and needles (`#215c2f` ground, soft dithered patches of
+  `#2c7a34`, short slanted needles of brown), one texture across the area like the others.
+- **The train** ("trains should have less bobbing"): 0.4 of an art pixel over 5 s.
+- **The plank bridge** ("the plank bridges are off-center"): laid on the art grid with its visible
+  part centred on its square both ways.
+- **Shadows** (Easy 80: "the shadow under the apple tree looks off. It should start from the tree
+  trunk, it currently has the tree trunk offset"; Normal 98: "the shadow of the hedge looks off"):
+  the push of step 3 (docs/ArtStyle.md 10.2) grows with the height, so a shadow starts at the foot
+  of what casts it (pushed whole before, a trunk's shadow began 2 pixels right of the trunk and 3
+  below it); a thing stands on the bottom of its drawing's visible part; a cornered drawing is cut
+  where its foot steps (`Art.feet`, the lowest pixel of each column), each arm casting from its own
+  foot (the L-shaped hedge's top arm cast from the other arm's foot, a square too low); any other
+  long thing whose squares end on different rows casts column by column. The hedge's corner
+  drawings themselves are the art agent's.

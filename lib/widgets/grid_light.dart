@@ -253,6 +253,10 @@ void paintShade(
   // The lamps' glow breathes by 3% either way while the board lives
   // (docs/ArtStyle.md 11, `breathAt`); 1 still.
   double breath = 1,
+  // A flame's light flickers (the second phone review of 2026-12-11:
+  // "flicker effect on the light"): its glow and reach by this share of
+  // each light's object (`flamesOf`); null, steady.
+  double Function(List<int> group)? flame,
 }) {
   if (light.isEmpty) return;
   Shade levelOf(int area) => light.levels[area] ?? Shade.open;
@@ -284,11 +288,12 @@ void paintShade(
     if (box == null) continue;
     final area = c.cells[group.first].area;
     final open = levelOf(area) == Shade.open;
+    final f = flame?.call(group) ?? 1;
     lamps.add((
       box.center,
-      cell * (open ? streetReach : lightReach),
+      cell * (open ? streetReach : lightReach) * (1 + (f - 1) / 2),
       open ? 0 : Shade.open.dim,
-      open ? streetGlow : lightGlow,
+      (open ? streetGlow : lightGlow) * f,
       area,
     ));
   }

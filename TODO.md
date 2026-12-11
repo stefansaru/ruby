@@ -1151,6 +1151,15 @@ in docs/History.md). Every item named here says what is left.
   undersstands what is actually going on. Please explore this concept". To explore and propose
   (questions to the owner): the concept `output/concepts/train_station_2026-12-11.md` (agent
   draft); nothing built.
+  - **Done 2026-12-11 (the board's part):** the water (swaying arcs, still streaks, a lit
+    shore, soft glints; prototypes in `output/scratch/more26/water_prototypes/`), the floats'
+    reflections, the bird's way, the snails on grass and after rain, drawn frames for any
+    object (a flame's at random) and a flame's flickering light, the tops at one square on
+    their table's measured top face, the diving board's paved foot, the plank bridge centred,
+    the gravel path and the forest floor, the train's smaller sway, the shadows from the foot
+    (the apple tree) and each arm of an L from its own (the hedge). Waiting: the art agent's
+    `candle_f1..f3`, `fountain_f1..f3`, the tops redrawn at their real size, the hedge's corner
+    pieces; the owner's look on the phone. docs/features/BoardLife.md 10.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

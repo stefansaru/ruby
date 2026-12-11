@@ -65,6 +65,47 @@ class BoardGround {
     };
   }();
 
+  /// The squares paved for a diving board's foot ([pavedSquares]; the
+  /// second phone review of 2026-12-11): water no more.
+  late final Set<int> paved = pavedSquares(c, gridIndex);
+
+  /// The water squares of this grid, less the paved ones: by area, as
+  /// (row, column), and all as one path (where the waves drift and the
+  /// reflections lie) and their shore ([shoreOf]).
+  late final Map<int, List<(int, int)>> wet = () {
+    final out = <int, List<(int, int)>>{};
+    for (final x in c.cells) {
+      if (x.grid != gridIndex || floors[x.area] != 'water') continue;
+      if (paved.contains(x.index)) continue;
+      (out[x.area] ??= <(int, int)>[]).add((x.row, x.col));
+    }
+    return out;
+  }();
+  late final Map<int, Path> wetPaths = <int, Path>{
+    for (final MapEntry(key: area, value: squares) in wet.entries)
+      area: () {
+        final path = Path();
+        for (final (row, col) in squares) {
+          path.addRect(g.rectOf(row, col));
+        }
+        return path;
+      }(),
+  };
+  late final Path waterPath = () {
+    final path = Path();
+    for (final p in wetPaths.values) {
+      path.addPath(p, Offset.zero);
+    }
+    return path;
+  }();
+  late final Shore shore = shoreOf(c, gridIndex, <int>{
+    for (final x in c.cells)
+      if (x.grid == gridIndex &&
+          floors[x.area] == 'water' &&
+          !paved.contains(x.index))
+        x.index,
+  }, paved);
+
   /// The cars of a train on this grid (`trainCars`): they sway; and the
   /// squares that never do, as one path.
   late final Set<int> cars = trainCars(c, gridIndex).keys.toSet();
@@ -149,11 +190,20 @@ class BoardGround {
     });
   }
 
-  /// The calm waves on the water at [t] (at rest when still); only with
-  /// the art loaded.
+  /// The water at [t] (at rest when still): its shore, its swaying waves
+  /// and its glints (`paintWaves`); only with the art loaded.
   void paintWater(Canvas canvas, Rect board, double? t) {
     if (art == null) return;
-    paintWaves(canvas, t, water, areaPaths, board.topLeft, g.cell / gridArt);
+    paintWaves(
+      canvas,
+      t,
+      water,
+      wetPaths,
+      board.topLeft,
+      g.cell / gridArt,
+      shore: shore,
+      squares: wet,
+    );
   }
 
   /// The floor of square [x]: nothing where the floor is painted by code

@@ -144,6 +144,21 @@ const Set<String> snailKinds = <String>{
   'flower bed',
 };
 
+/// The floors a snail may cross anywhere outdoors, not only at a plant
+/// (owner, the second phone review of 2026-12-11: "snail could appear
+/// anywhere on the grass outdoors").
+const Set<String> grassFloors = <String>{'grass', 'meadow', 'forest'};
+
+/// The hard floors outdoors a snail comes out on after a shower (same
+/// review: "on rock / concrete / pavement outdoors too after it rains").
+const Set<String> hardFloors = <String>{
+  'rock',
+  'concrete',
+  'stone',
+  'path',
+  'cobble',
+};
+
 /// How long a float takes to bob up and down once, in seconds.
 const double bobPeriod = 2.4;
 
@@ -158,8 +173,15 @@ int bobAt(int square, double? t) {
 /// How long a train car takes to sway across and back, in seconds: slower
 /// than a float's bob ([bobPeriod]; owner, 2026-12-11: "the train area
 /// that is linear could bob, similar to how a boat bobs, perhaps
-/// gentler"; settled the same day: the whole cars sway at once).
-const double swayPeriod = 4.0;
+/// gentler"; settled the same day: the whole cars sway at once). Slower
+/// since the second phone review of 2026-12-11 (4 s before; owner: "trains
+/// should have less bobbing").
+const double swayPeriod = 5.0;
+
+/// How far a car sways at most, in art pixels: 0.4 since the second phone
+/// review of 2026-12-11 (owner: "trains should have less bobbing"; a whole
+/// pixel before, which read as bobbing).
+const double swayReach = 0.4;
 
 /// How far one car's sway lags the car before it, in radians: a little
 /// out of step, as cars on one track are.
@@ -195,10 +217,11 @@ Map<int, int> trainCars(CaseDef c, int gridIndex) {
 }
 
 /// How far car number [car] of a train has swayed at [t], in art pixels
-/// across the track: a smooth sine of [swayPeriod], at most 1, each car
-/// [swayLag] behind the one before. Still: 0.
-double swayAt(int car, double? t) =>
-    t == null ? 0 : math.sin(2 * math.pi * t / swayPeriod - car * swayLag);
+/// across the track: a smooth sine of [swayPeriod], at most [swayReach],
+/// each car [swayLag] behind the one before. Still: 0.
+double swayAt(int car, double? t) => t == null
+    ? 0
+    : swayReach * math.sin(2 * math.pi * t / swayPeriod - car * swayLag);
 
 /// The sway of every car of grid [gridIndex] of [c] at [t], by area, in
 /// art pixels: across the train (up and down when it runs along the
@@ -225,6 +248,50 @@ int flickerAt(int square, double? t) {
   return mix(square, (t * 1000 / ms).floor()) % 3;
 }
 
+/// How bright a flame's light is at [t] on [square] (a candle, a fire, a
+/// lantern: [fireKinds]), as a share of its steady light: a smooth wander
+/// between 0.90 and 1.06, a new level every 30 to 210 ms at random, eased
+/// from the last (owner, the second phone review of 2026-12-11: "flicker
+/// effect on the light"). Never a blink: it glides. Still: 1.
+double flameLightAt(int square, double? t) {
+  if (t == null) return 1;
+  // Uneven steps: tick n of 30 ms starts a new level where its hash says
+  // so, and at least every seventh tick.
+  const tick = 0.03;
+  bool starts(int n) => n % 7 == 0 || mix(square, n * 31 + 7) % 4 == 0;
+  int back(int n) {
+    var at = n;
+    while (!starts(at)) {
+      at--;
+    }
+    return at;
+  }
+
+  final k = (t / tick).floor();
+  final from = back(k);
+  var to = k + 1;
+  while (!starts(to)) {
+    to++;
+  }
+  double level(int n) => 0.90 + 0.16 * unitOf(mix(square, n * 13 + 0xF7));
+  final a = level(back(from - 1));
+  final b = level(from);
+  final u = ((t - from * tick) / ((to - from) * tick)).clamp(0.0, 1.0);
+  return a + (b - a) * u * u * (3 - 2 * u);
+}
+
+/// The flicker of every flame's light of [c] at [t] ([flameLightAt]), by
+/// the light's object, for the shade's painter (`paintShade`); null when
+/// still, every light then steady.
+double Function(List<int> group)? flamesOf(CaseDef c, double? t) {
+  if (t == null) return null;
+  return (List<int> group) {
+    final kind = c.cells[group.first].kind;
+    if (kind < 0 || !fireKinds.contains(c.kinds[kind].name)) return 1;
+    return flameLightAt(group.first, t);
+  };
+}
+
 /// The lamps' glow at [t]: it breathes by 3% either way over 3 s. Still: 1.
 double breathAt(double? t) =>
     t == null ? 1 : 1 + 0.03 * math.sin(2 * math.pi * t / 3);
@@ -241,11 +308,24 @@ double? glintAt(int square, double? t) {
 
 /// Which drawn frame of [count] (`<name>_f1.png`, `_f2`...) shows at [t] on
 /// [square], by the guide's timings for [kind]: a fountain 160 ms a frame
-/// and a waterfall 150, looping; the duck dips (its second frame) 600 ms
-/// every 4 to 8 s; a cat's tail flicks (180 ms a frame) every 4 to 8 s;
-/// anything else (a flag) 200 ms a frame, looping. Still: the first.
+/// and a waterfall 150, looping; a flame ([fireKinds]: the candle's
+/// `candle_f1`...) at random, 40 to 200 ms a frame, unevenly (owner, the
+/// second phone review of 2026-12-11: "the flame should have 2-3 frames
+/// that change randomly and look like fire"); the duck dips (its second
+/// frame) 600 ms every 4 to 8 s; a cat's tail flicks (180 ms a frame)
+/// every 4 to 8 s; anything else (a flag) 200 ms a frame, looping. Still:
+/// the first.
 int drawnFrameAt(String kind, int square, int count, double? t) {
   if (t == null || count <= 1) return 0;
+  if (fireKinds.contains(kind)) {
+    // Ticks of 40 ms; a new frame where the hash says so (about one tick
+    // in three) and at least every fifth tick; which frame, at random.
+    var from = (t / 0.04).floor();
+    while (from % 5 != 0 && mix(square, from * 17 + 3) % 3 != 0) {
+      from--;
+    }
+    return mix(square, from * 29 + 0xF1A) % count;
+  }
   int loop(int ms) => (t * 1000 / ms).floor() % count;
   double every(int salt) {
     final period = 4 + 4 * unitOf(mix(square, salt));
@@ -403,10 +483,37 @@ typedef CritterAt = ({
 class LifePlan {
   const LifePlan(this.visits);
 
-  factory LifePlan.of(CaseDef c, int gridIndex) {
+  factory LifePlan.of(CaseDef c, int gridIndex, [WeatherPlan? weather]) {
     final levels = shadeLevels(c);
     if (levels.isEmpty) return const LifePlan(<(LifeSpot, double, double)>[]);
     final byArea = <int, List<LifeSpot>>{};
+    final seed = stableHash('${c.id}:life:$gridIndex');
+    // The squares in the open of each area, for the snails on the ground.
+    final open = <int, List<int>>{};
+    for (final x in c.cells) {
+      if (x.grid == gridIndex && levels[x.area] == Shade.open) {
+        (open[x.area] ??= <int>[]).add(x.index);
+      }
+    }
+    String? floorAt(int area) => floorOf(c.areas[area].name, c.setting);
+    // A snail anywhere on the grass outdoors (owner, the second phone
+    // review of 2026-12-11: "snail could appear anywhere on the grass
+    // outdoors"): three squares of each grassy area, by the case's hash,
+    // so that the plants keep most of the visits.
+    for (final MapEntry(key: area, value: squares) in open.entries) {
+      if (!grassFloors.contains(floorAt(area))) continue;
+      final picked = <int>{
+        for (var n = 0; n < 3; n++)
+          squares[mix(seed, area * 10 + n) % squares.length],
+      };
+      for (final i in picked) {
+        (byArea[area] ??= <LifeSpot>[]).add((
+          kind: Critter.snail,
+          square: i,
+          area: area,
+        ));
+      }
+    }
     for (final group in objectsOf(c)) {
       final first = c.cells[group.first];
       if (first.grid != gridIndex || levels[first.area] != Shade.open) continue;
@@ -427,8 +534,27 @@ class LifePlan {
       }
     }
     final areas = byArea.keys.toList()..sort();
-    final seed = stableHash('${c.id}:life:$gridIndex');
     final visits = <(LifeSpot, double, double)>[];
+    // After a shower, a snail on the stone, the concrete or the paving
+    // outdoors for a while (owner, same review: "snail could appear on
+    // rock / concrete / pavement outdoors too after it rains"): one a
+    // spell, from 2 to 5 s into it until 25 to 40 s after it.
+    if (weather != null && weather.kind == Weather.rain) {
+      final hard = <int>[
+        for (final MapEntry(key: area, value: squares) in open.entries)
+          if (hardFloors.contains(floorAt(area))) ...squares,
+      ];
+      for (var n = 0; hard.isNotEmpty && n < weather.spells.length; n++) {
+        final (from, to) = weather.spells[n];
+        final h = mix(seed, 900000 + n);
+        final square = hard[h % hard.length];
+        visits.add((
+          (kind: Critter.snail, square: square, area: c.cells[square].area),
+          from + 2 + 3 * unitOf(mix(h, 1)),
+          to + 25 + 15 * unitOf(mix(h, 2)),
+        ));
+      }
+    }
     for (var slot = 0; slot < 3 && slot < areas.length; slot++) {
       final spots = <LifeSpot>[
         for (var a = slot; a < areas.length; a += 3) ...byArea[areas[a]]!,
@@ -472,7 +598,10 @@ CritterAt critterAt(LifeSpot spot, double age, double left) {
       if (away > 0) {
         final flap = 1 + (age * 10).floor() % 2;
         final off = away * 18;
-        return _at(spot, flap, Offset(x + off, 4 - off), false, 1);
+        // The drawing faces right: arriving it flies in from the right,
+        // so it is mirrored to face its way (owner, the second phone
+        // review of 2026-12-11: "bird should not fly backwards").
+        return _at(spot, flap, Offset(x + off, 4 - off), age < left, 1);
       }
       final hop = 6 + 6 * unitOf(mix(s, (age / 12).floor()));
       final local = age % hop;
@@ -533,7 +662,9 @@ Duration? lifeStep(CaseDef c, Mode mode) {
     return const Duration(milliseconds: 40);
   }
   for (var g = 0; g < c.grids.length; g++) {
-    if (!LifePlan.of(c, g).isEmpty) return const Duration(milliseconds: 40);
+    if (!LifePlan.of(c, g, WeatherPlan.of(c, mode)).isEmpty) {
+      return const Duration(milliseconds: 40);
+    }
   }
   final floors = <String?>{for (final a in c.areas) floorOf(a.name, c.setting)};
   if (floors.contains('water') || floors.contains('ice')) slow = true;

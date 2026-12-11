@@ -24,8 +24,13 @@ import 'case_grid.dart' show GridGeometry, drawnDepth;
 import 'facing.dart';
 import 'grid_light.dart';
 
-/// How large the top of a blank table is drawn, as a share of a square
-/// (docs/Art.md 12.62: "about half a square").
+/// How large the top of a blank table is drawn, as a share of a square,
+/// when its drawing is not on the art grid (a canvas other than 32 wide:
+/// the tops before the second phone review of 2026-12-11, docs/Art.md
+/// 12.62: "about half a square"). A top on the art grid, a canvas of one
+/// square with the thing at its real size, is laid at one square, never
+/// scaled down (owner, that review: tops "should have the same pixel size
+/// as the rest of the drawing, not just smaller, but less pixels too").
 const double topShare = 0.5;
 
 /// The most a drawing on the art grid may rise into the square above, in
@@ -73,14 +78,13 @@ class ObjectLayout {
     this.flipX = false,
     this.flipY = false,
     this.clip,
-    this.top,
-    this.topRect,
+    this.tops = const <(ui.Image, Rect)>[],
   });
 
-  /// The thing laid on a blank table ([Art.top]) and where, upright; null
+  /// The things laid on a blank table ([Art.top]) and where, upright: one
+  /// a square of a straight table, one on a cornered table's elbow; none
   /// for anything else.
-  final ui.Image? top;
-  final Rect? topRect;
+  final List<(ui.Image, Rect)> tops;
 
   final ui.Image image;
   final Offset centre;
@@ -202,9 +206,9 @@ class BoardObjects {
   /// table of its room taking the n-th top of the room's list round and
   /// round (the first preferred) among those drawn. None for a table whose
   /// room's tops are none of them drawn: that table keeps its own drawing.
-  late final Map<int, ui.Image> _tops = () {
+  late final Map<int, List<ui.Image>> _tops = () {
     final art = this.art;
-    final out = <int, ui.Image>{};
+    final out = <int, List<ui.Image>>{};
     if (art == null) return out;
     final seen = <int, int>{};
     for (final group in objectsOf(c)) {
@@ -214,24 +218,39 @@ class BoardObjects {
       final room = c.areas[first.area].name;
       // The kind's own tops first (a counter's till), then the room's.
       final names = kindTops[kind] ?? tableTops[room] ?? defaultTops;
+      final drawn = <ui.Image>[
+        for (final name in names)
+          if (art.top(name, period) case final ui.Image t) t,
+      ];
+      if (drawn.isEmpty) continue;
+      // One a square of a straight table, one on a cornered one's elbow
+      // (the second phone review of 2026-12-11: tops at their real size,
+      // so a long counter carries one a square).
+      final cells = <(int, int)>[
+        for (final i in group) (c.cells[i].row, c.cells[i].col),
+      ];
+      final count = group.length > 1 && lieOf(cells).corner ? 1 : group.length;
       final n = seen[first.area] = (seen[first.area] ?? -1) + 1;
-      for (var i = 0; i < names.length; i++) {
-        final top = art.top(names[(n + i) % names.length], period);
-        if (top != null) {
-          out[group.first] = top;
-          break;
-        }
-      }
+      out[group.first] = <ui.Image>[
+        for (var i = 0; i < count; i++) drawn[(n + i) % drawn.length],
+      ];
+      seen[first.area] = n + count - 1;
     }
     return out;
   }();
 
-  /// Where the top of a blank table lies ([ObjectLayout.topRect]): about
-  /// half a square, on the middle of the table's top, which is the middle
-  /// of the drawing's visible part a little up from it ([Art.figureBox];
-  /// the whole drawing where it was not measured), turned and mirrored as
-  /// the drawing is; the top itself is never turned.
-  Rect _topRect(
+  /// Where the tops of a blank table lie ([ObjectLayout.tops]): standing
+  /// on the table's top surface ([Art.topFace], measured from the blank
+  /// drawing; its visible part's upper half where it was not measured),
+  /// [tops] spread along it, one a part, each its foot (the bottom middle
+  /// of its visible part, [Art.figureBox]) a fifth of the way up from the
+  /// part's front edge; turned and mirrored as the drawing is, the top
+  /// itself upright. A top on the art grid (a canvas 32 wide) is laid at
+  /// one square, at the board's art pixel, any other at [topShare] of a
+  /// square (the second phone review of 2026-12-11: "in a weird position
+  /// at the bottom of the countertop", "drawn too small").
+  List<(ui.Image, Rect)> _topRects(
+    List<ui.Image> tops,
     ui.Image image,
     Offset centre,
     Size size,
@@ -239,22 +258,69 @@ class BoardObjects {
     bool flipX,
     bool flipY,
   ) {
-    final box = art?.figureBox(image) ?? const Rect.fromLTRB(0, 0, 1, 1);
-    var d = Offset(
-      (box.center.dx - 0.5) * size.width,
-      (box.top + 0.45 * box.height - 0.5) * size.height,
-    );
-    if (flipX) d = Offset(-d.dx, d.dy);
-    if (flipY) d = Offset(d.dx, -d.dy);
-    for (var k = 0; k < turns % 4; k++) {
-      d = Offset(-d.dy, d.dx);
+    final seen = art?.figureBox(image) ?? const Rect.fromLTRB(0, 0, 1, 1);
+    final face =
+        art?.topFace(image) ??
+        Rect.fromLTRB(seen.left, seen.top, seen.right, seen.center.dy);
+    // Along the face's longer side, in the drawing's own frame.
+    final along = face.width * size.width >= face.height * size.height;
+    final p = artPixelOf(g.cell, dpr);
+    final out = <(ui.Image, Rect)>[];
+    for (var i = 0; i < tops.length; i++) {
+      final n = tops.length;
+      final part = along
+          ? Rect.fromLTRB(
+              face.left + face.width * i / n,
+              face.top,
+              face.left + face.width * (i + 1) / n,
+              face.bottom,
+            )
+          : Rect.fromLTRB(
+              face.left,
+              face.top + face.height * i / n,
+              face.right,
+              face.top + face.height * (i + 1) / n,
+            );
+      var d = Offset(
+        (part.center.dx - 0.5) * size.width,
+        (part.top + part.height * 0.8 - 0.5) * size.height,
+      );
+      if (flipX) d = Offset(-d.dx, d.dy);
+      if (flipY) d = Offset(d.dx, -d.dy);
+      for (var k = 0; k < turns % 4; k++) {
+        d = Offset(-d.dy, d.dx);
+      }
+      final top = tops[i];
+      final side = top.width == gridArt ? gridArt * p : g.cell * topShare;
+      final body = art?.figureBox(top) ?? const Rect.fromLTRB(0, 0, 1, 1);
+      final foot = centre + d;
+      out.add((
+        top,
+        _snap(
+          Rect.fromLTWH(
+            foot.dx - body.center.dx * side,
+            foot.dy - body.bottom * side,
+            side,
+            side,
+          ),
+        ),
+      ));
     }
-    final side = g.cell * topShare;
-    return Rect.fromCenter(
-      center: centre + d - Offset(0, side * 0.2),
-      width: side,
-      height: side,
-    );
+    return out;
+  }
+
+  /// Where the object laid as [l] stands: the bottom of its drawing's
+  /// visible part ([Art.figureBox]) where it was measured and the drawing
+  /// is not turned or flipped upside down, else the bottom of its box. A
+  /// float's drawing stands 6 art pixels up its square (the water line,
+  /// docs/ArtStyle.md 11): its reflection starts there, not at the box's
+  /// bottom, where it showed only a few faint rows (the second phone
+  /// review of 2026-12-11: "objects (boat) should have a reflection in the
+  /// water").
+  double footOf(ObjectLayout l) {
+    final seen = l.turns % 4 == 0 && !l.flipY ? art?.figureBox(l.image) : null;
+    if (seen == null) return l.box.bottom;
+    return l.box.top + seen.bottom * l.box.height;
   }
 
   /// [r] moved to the device pixel grid: its left and bottom on whole
@@ -282,13 +348,28 @@ class BoardObjects {
         ? art.plankBridge(c, group.first)
         : null;
     if (plank != null) {
+      // On the art grid it is laid at the board's art pixel with its
+      // visible part centred on the square, across the water both ways
+      // (owner, the second phone review of 2026-12-11: "the plank bridges
+      // are off-center"; it lay at the square's bottom).
+      var box = rect;
+      if (gridRise(plank.width, plank.height, 1, 1) != null) {
+        final p = artPixelOf(cell, dpr);
+        final size = Size(plank.width * p, plank.height * p);
+        final seen = art.figureBox(plank) ?? const Rect.fromLTRB(0, 0, 1, 1);
+        final topLeft =
+            rect.center -
+            Offset(seen.center.dx * size.width, seen.center.dy * size.height);
+        box = _snap(topLeft & size);
+      }
       return ObjectLayout(
         image: plank,
-        centre: rect.center,
-        size: rect.size,
-        box: rect,
+        centre: box.center,
+        size: box.size,
+        box: box,
         group: group,
         kind: name,
+        clip: Path()..addRect(rect),
       );
     }
     final variant = variants[group.first]!;
@@ -328,10 +409,9 @@ class BoardObjects {
         flipX: turn,
         group: group,
         kind: name,
-        top: blank == null ? null : top,
-        topRect: blank == null
-            ? null
-            : _topRect(single, dest.center, dest.size, 0, turn, false),
+        tops: blank == null || top == null
+            ? const <(ui.Image, Rect)>[]
+            : _topRects(top, single, dest.center, dest.size, 0, turn, false),
       );
     }
     // A long object on one square only (a hand-written case may have one;
@@ -460,10 +540,17 @@ class BoardObjects {
       clip: own,
       group: group,
       kind: name,
-      top: blank == null ? null : top,
-      topRect: blank == null
-          ? null
-          : _topRect(image, centre, size, long.turns, long.flipX, long.flipY),
+      tops: blank == null || top == null
+          ? const <(ui.Image, Rect)>[]
+          : _topRects(
+              top,
+              image,
+              centre,
+              size,
+              long.turns,
+              long.flipX,
+              long.flipY,
+            ),
     );
   }
 
@@ -473,22 +560,16 @@ class BoardObjects {
     canvas.save();
     final clip = l.clip;
     if (clip != null) canvas.clipPath(clip);
-    final top = l.top;
-    final topRect = l.topRect;
-    if (top != null && topRect != null) {
-      // The blank table, then its top over it, upright.
-      _paintTurned(canvas, l, with_);
-      canvas
-        ..drawImageRect(
-          top,
-          Rect.fromLTWH(0, 0, top.width.toDouble(), top.height.toDouble()),
-          topRect,
-          with_ ?? paint,
-        )
-        ..restore();
-      return;
-    }
+    // The blank table, then its tops over it, upright.
     _paintTurned(canvas, l, with_);
+    for (final (top, at) in l.tops) {
+      canvas.drawImageRect(
+        top,
+        Rect.fromLTWH(0, 0, top.width.toDouble(), top.height.toDouble()),
+        at,
+        with_ ?? paint,
+      );
+    }
     canvas.restore();
   }
 
@@ -587,16 +668,23 @@ Map<int, List<Offset>> lightPoints(CaseDef c, GridLight light, int gridIndex) {
 
 /// The map that lays an object's outline as its shadow (docs/ArtStyle.md
 /// 10.2, step 3): a pixel at height t above the [foot] line (of a drawing
-/// [height] tall) goes to (x + 8 (t / height) u.x + k u.x, foot - 0.5 t +
-/// k u.y): flattened to half its height over its own foot, its tip leaning
-/// up to 8 pixels away from the light, the whole pushed k away.
+/// [height] tall) goes to (x + (8 + k) (t / height) u.x, foot - 0.5 t +
+/// k (t / height) u.y): flattened to half its height over its own foot,
+/// its tip leaning up to 8 pixels away from the light and pushed k more.
+/// The push grows with the height since the second phone review of
+/// 2026-12-11 (owner, on a tree: "It should start from the tree trunk, it
+/// currently has the tree trunk offset"): the shadow starts at the foot,
+/// where the thing touches the ground, and leaves it as it rises; pushed
+/// whole before, a trunk's shadow began 2 pixels right of the trunk and 3
+/// below it.
 Float64List shadowMatrix(double foot, double height, Offset u, double k) {
-  final s = height <= 0 ? 0.0 : 8 * u.dx / height;
+  final a = height <= 0 ? 0.0 : (8 + k) * u.dx / height;
+  final b = height <= 0 ? 0.0 : k * u.dy / height;
   return Float64List.fromList(<double>[
     1, 0, 0, 0, //
-    -s, 0.5, 0, 0, //
+    -a, 0.5 - b, 0, 0, //
     0, 0, 1, 0, //
-    s * foot + k * u.dx, 0.5 * foot + k * u.dy, 0, 1,
+    a * foot, (0.5 + b) * foot, 0, 1,
   ]);
 }
 
@@ -608,10 +696,25 @@ const Color shadowInk = Color(0xFF1C0F1A);
 const double shadowAlpha = 0.34;
 
 /// How opaque a reflection is at its foot, and how far it fades out on ice
-/// and on water, in art pixels (docs/ArtStyle.md 11).
+/// and on water, in art pixels (docs/ArtStyle.md 11). On water, darker and
+/// longer since the second phone review of 2026-12-11 (owner: "objects
+/// (boat) should have a reflection in the water"; 0.30 over 12 before,
+/// hardly seen): [waterReflectionAlpha] over 16, in the water's colours
+/// ([waterTint]).
 const double reflectionAlpha = 0.30;
+const double waterReflectionAlpha = 0.45;
 const int iceReach = 16;
-const int waterReach = 12;
+const int waterReach = 16;
+
+/// What a reflection on water is seen through: its colours darkened to
+/// about half and drawn towards the deep water's blue (`#1f5a8a`), so it
+/// reads as the thing mirrored in the pond, not a second thing.
+const ColorFilter waterTint = ColorFilter.matrix(<double>[
+  0.55, 0, 0, 0, 0.12 * 0x1F, //
+  0, 0.55, 0, 0, 0.12 * 0x5A, //
+  0, 0, 0.55, 0, 0.12 * 0x8A, //
+  0, 0, 0, 1, 0, //
+]);
 
 /// Draws a reflection with [draw] (the thing as it stands) flipped top to
 /// bottom about [foot], in [band] (the strip under the foot, as wide as
@@ -633,7 +736,11 @@ void paintReflection(
   canvas
     ..saveLayer(
       band,
-      Paint()..color = const Color.fromRGBO(0, 0, 0, reflectionAlpha),
+      wave == null
+          ? (Paint()..color = const Color.fromRGBO(0, 0, 0, reflectionAlpha))
+          : (Paint()
+              ..color = const Color.fromRGBO(0, 0, 0, waterReflectionAlpha)
+              ..colorFilter = waterTint),
     )
     ..clipPath(floor);
   void flipped(Rect strip, double dx) {
@@ -670,6 +777,88 @@ void paintReflection(
         ),
     )
     ..restore();
+}
+
+/// The parts of the object [group] laid as [l] that cast a shadow apart,
+/// each the band of the drawing it takes (null: the whole) and the foot it
+/// stands on. One part, standing on [foot], for a thing whose squares all
+/// share their lowest row. A cornered drawing whose feet were measured
+/// ([Art.feet]) is cut where its foot steps, each run of its pixel columns
+/// standing on its own lowest pixel (each arm of an L from its own foot);
+/// any other is cut by its columns of squares, each standing on the bottom
+/// of its lowest square there (less the drawing's own margin under
+/// [foot]).
+List<(Rect?, double)> _columns(
+  CaseDef c,
+  List<int> group,
+  GridGeometry g,
+  ObjectLayout l,
+  double foot,
+  List<int>? feet,
+) {
+  final lowest = <int, int>{};
+  for (final i in group) {
+    final x = c.cells[i];
+    lowest[x.col] = math.max(lowest[x.col] ?? x.row, x.row);
+  }
+  if (lowest.values.toSet().length <= 1) return <(Rect?, double)>[(null, foot)];
+  final margin = l.box.bottom - foot;
+  if (feet != null && l.turns % 4 == 0 && !l.flipY && feet.isNotEmpty) {
+    // Runs of columns whose feet are within two pixels of the run's first.
+    final w = l.box.width / feet.length;
+    final h = l.box.height / (l.image.height);
+    final runs = <(int, int, int)>[];
+    for (var x = 0; x < feet.length; x++) {
+      final f = feet[x];
+      if (f < 0) continue;
+      if (runs.isNotEmpty && (runs.last.$3 - f).abs() <= 2) {
+        final (a, _, at) = runs.last;
+        runs.last = (a, x, math.max(at, f));
+      } else {
+        runs.add((x, x, f));
+      }
+    }
+    return <(Rect?, double)>[
+      for (var k = 0; k < runs.length; k++)
+        () {
+          final (a, b, f) = runs[k];
+          // Mirrored drawings: the columns run from the right.
+          final from = l.flipX ? feet.length - 1 - b : a;
+          final to = l.flipX ? feet.length - 1 - a : b;
+          return (
+            Rect.fromLTRB(
+              k == 0 && !l.flipX || k == runs.length - 1 && l.flipX
+                  ? l.box.left - 64
+                  : l.box.left + from * w,
+              l.box.top - 64,
+              k == runs.length - 1 && !l.flipX || k == 0 && l.flipX
+                  ? l.box.right + 64
+                  : l.box.left + (to + 1) * w,
+              l.box.top + f * h,
+            ),
+            l.box.top + f * h,
+          );
+        }(),
+    ];
+  }
+  final cols = lowest.keys.toList()..sort();
+  return <(Rect?, double)>[
+    for (final col in cols)
+      () {
+        final square = g.rectOf(lowest[col]!, col);
+        // The outer columns take the drawing's overhang on their side.
+        final left = col == cols.first
+            ? math.min(square.left, l.box.left)
+            : square.left;
+        final right = col == cols.last
+            ? math.max(square.right, l.box.right)
+            : square.right;
+        return (
+          Rect.fromLTRB(left, l.box.top - 64, right, square.bottom),
+          square.bottom - margin,
+        );
+      }(),
+  ];
 }
 
 /// The squares (as one path) of the areas of [c] on grid [gridIndex] whose
@@ -767,7 +956,7 @@ class BoardCast {
       final floor = floorOf(c.areas[first.area].name, c.setting);
       final l = objects.layout(group);
       if (l == null) continue;
-      final foot = l.box.bottom;
+      final foot = objects.footOf(l);
       if (floor == 'ice') {
         // On ice the reflection takes the shadow's place.
         reflections++;
@@ -794,28 +983,39 @@ class BoardCast {
         open ? const <Offset>[] : points[first.area] ?? const <Offset>[],
       );
       shadows++;
-      shade
-        ..save()
-        ..clipPath(roomOf(first.area))
-        ..saveLayer(all, Paint())
-        ..save()
-        ..transform(shadowMatrix(foot, l.box.height, u, k));
-      objects.paintLayout(shade, l, silhouette);
-      // Darkest at the foot, 0.55 of that at the tip (step 4).
-      shade
-        ..restore()
-        ..drawRect(
-          all,
-          Paint()
-            ..blendMode = BlendMode.dstIn
-            ..shader = ui.Gradient.linear(
-              Offset(0, foot + k * u.dy),
-              Offset(0, foot - 0.5 * l.box.height + k * u.dy),
-              const <Color>[Color(0xFF000000), Color(0x8C000000)],
-            ),
-        )
-        ..restore()
-        ..restore();
+      // A long or cornered thing casts its shadow column by column, each
+      // from the foot of its lowest square there (the second phone review
+      // of 2026-12-11: an L-shaped hedge's top arm cast its shadow from
+      // the foot of the other arm, a square lower: "the shadow of the
+      // hedge looks off"). A thing of one square, or one row, has one
+      // foot.
+      final feet = art.feet(l.image);
+      for (final (band, at) in _columns(c, group, g, l, foot, feet)) {
+        final tall = at - l.box.top;
+        shade
+          ..save()
+          ..clipPath(roomOf(first.area))
+          ..saveLayer(all, Paint())
+          ..save()
+          ..transform(shadowMatrix(at, tall, u, k));
+        if (band != null) shade.clipRect(band);
+        objects.paintLayout(shade, l, silhouette);
+        // Darkest at the foot, 0.55 of that at the tip (step 4).
+        shade
+          ..restore()
+          ..drawRect(
+            all,
+            Paint()
+              ..blendMode = BlendMode.dstIn
+              ..shader = ui.Gradient.linear(
+                Offset(0, at),
+                Offset(0, at - 0.5 * tall + k * u.dy),
+                const <Color>[Color(0xFF000000), Color(0x8C000000)],
+              ),
+          )
+          ..restore()
+          ..restore();
+      }
     }
     final shadowPicture = shadowRecorder.endRecording();
     final icePicture = iceRecorder.endRecording();

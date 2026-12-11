@@ -12,6 +12,7 @@ import '../engine/objects.dart';
 import '../engine/wording.dart' show Find, Mode;
 import '../theme/mode_look.dart';
 import '../theme/recolour.dart';
+import 'board_life.dart' show floatKinds;
 import 'life_frames.dart';
 
 /// How the drawings of the grid, the pieces and their looks are sampled:
@@ -36,7 +37,11 @@ class Art {
     Map<String, ui.Image> tinted = const <String, ui.Image>{},
     Map<ui.Image, ui.Rect> figureBoxes = const <ui.Image, ui.Rect>{},
     Map<ui.Image, List<ui.Image>> frames = const <ui.Image, List<ui.Image>>{},
-  }) : _frames = Map<ui.Image, List<ui.Image>>.unmodifiable(frames),
+    Map<ui.Image, ui.Rect> faces = const <ui.Image, ui.Rect>{},
+    Map<ui.Image, List<int>> feet = const <ui.Image, List<int>>{},
+  }) : _faces = Map<ui.Image, ui.Rect>.unmodifiable(faces),
+       _feet = Map<ui.Image, List<int>>.unmodifiable(feet),
+       _frames = Map<ui.Image, List<ui.Image>>.unmodifiable(frames),
        _tinted = Map<String, ui.Image>.unmodifiable(tinted),
        _figureBoxes = Map<ui.Image, ui.Rect>.unmodifiable(figureBoxes),
        _images = Map<String, ui.Image>.unmodifiable(images),
@@ -119,6 +124,33 @@ class Art {
   /// 2026-12-04, problem 75: the glass fits the find by what shows of it).
   ui.Rect? figureBox(ui.Image image) => _figureBoxes[image];
 
+  /// The top surface of a blank table's drawing [image] ([topFaceOf]), as
+  /// shares of its width and height, or null when it was not measured
+  /// (the tops are laid on it, the second phone review of 2026-12-11).
+  ui.Rect? topFace(ui.Image image) => _faces[image];
+  final Map<ui.Image, ui.Rect> _faces;
+
+  /// Where a cornered drawing [image] stands, column by column of its
+  /// pixels: the row under its lowest opaque pixel there, or -1 where the
+  /// column is clear ([feetOf]); null when it was not measured. Each arm
+  /// of an L casts its shadow from its own foot (the second phone review
+  /// of 2026-12-11: "the shadow of the hedge looks off").
+  List<int>? feet(ui.Image image) => _feet[image];
+  final Map<ui.Image, List<int>> _feet;
+
+  /// Whether [load] measures the visible box of the drawing [key]: a
+  /// find's ([isFindDrawing]), a blank table's, a top's, a plank bridge's
+  /// and a float's (where its reflection starts: the second phone review
+  /// of 2026-12-11, "objects (boat) should have a reflection in the
+  /// water").
+  static bool isMeasured(String key) {
+    if (isFindDrawing(key) || key.endsWith(blankSuffix)) return true;
+    if (key.startsWith('tops/') || key.contains('/tops/')) return true;
+    final name = key.split('/').last;
+    return name.startsWith('plank_bridge') ||
+        floatKinds.any((String k) => name.startsWith(artName(k)));
+  }
+
   /// Whether the drawing [key] (`things/feather_toy`) is a find's, whose
   /// visible box [load] measures ([figureBox]).
   static bool isFindDrawing(String key) =>
@@ -187,6 +219,8 @@ class Art {
         ornaments: ornaments,
         tinted: await _derive(images, panels),
         figureBoxes: await _figureBoxesOf(images),
+        faces: await _facesOf(images),
+        feet: await _feetOf(images),
         frames: await _framesOf(images),
       );
     } on Object catch (e) {
@@ -202,7 +236,7 @@ class Art {
   ) async {
     final out = <ui.Image, ui.Rect>{};
     for (final MapEntry(key: key, value: image) in images.entries) {
-      if (!isFindDrawing(key) && !key.endsWith(blankSuffix)) continue;
+      if (!isMeasured(key)) continue;
       final data = await image.toByteData(
         format: ui.ImageByteFormat.rawStraightRgba,
       );
@@ -218,6 +252,51 @@ class Art {
         box.top / image.height,
         box.right / image.width,
         box.bottom / image.height,
+      );
+    }
+    return out;
+  }
+
+  /// The feet of the cornered drawings ([feet]).
+  static Future<Map<ui.Image, List<int>>> _feetOf(
+    Map<String, ui.Image> images,
+  ) async {
+    final out = <ui.Image, List<int>>{};
+    for (final MapEntry(key: key, value: image) in images.entries) {
+      if (!key.contains('wide/') || elbowOf(key) == null) continue;
+      final data = await image.toByteData(
+        format: ui.ImageByteFormat.rawStraightRgba,
+      );
+      if (data == null) continue;
+      out[image] = feetOf(data.buffer.asUint8List(), image.width);
+    }
+    return out;
+  }
+
+  /// The top surfaces of the blank tables' drawings ([topFace]).
+  static Future<Map<ui.Image, ui.Rect>> _facesOf(
+    Map<String, ui.Image> images,
+  ) async {
+    final out = <ui.Image, ui.Rect>{};
+    for (final MapEntry(key: key, value: image) in images.entries) {
+      if (!key.endsWith(blankSuffix)) continue;
+      final data = await image.toByteData(
+        format: ui.ImageByteFormat.rawStraightRgba,
+      );
+      if (data == null) continue;
+      final face = topFaceOf(
+        data.buffer.asUint8List(),
+        image.width,
+        image.height,
+        elbowOf(key),
+      );
+      if (face == null) continue;
+      final (l, t, r, b) = face;
+      out[image] = ui.Rect.fromLTRB(
+        l / image.width,
+        t / image.height,
+        r / image.width,
+        b / image.height,
       );
     }
     return out;
