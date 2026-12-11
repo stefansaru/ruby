@@ -1,0 +1,530 @@
+// The board as the style guide draws it (owner, 2026-12-11; docs/ArtStyle.md
+// sections 1, 9, 10 and 11; APP-UX-038): the objects row by row and every
+// head after them, a drawing on the art grid of 32 laid as it is and rising
+// into the square above, the shadows shaped from the drawings and lit by the
+// room's lights, the reflections on ice and water, the weather outdoors and
+// seeded, and nothing moving with the Motion switch off.
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/session.dart';
+import 'package:ruby/engine/wording.dart';
+import 'package:ruby/screens/case_motion.dart';
+import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/board_life.dart';
+import 'package:ruby/widgets/board_objects.dart';
+import 'package:ruby/widgets/case_grid.dart';
+import 'package:ruby/widgets/grid_light.dart';
+import 'package:ruby/widgets/life_frames.dart';
+
+const Size _box = Size(360, 360);
+
+/// A plain drawing [w] by [h], opaque in [solid] (art pixels), clear
+/// elsewhere.
+Future<ui.Image> _drawing(int w, int h, Rect solid, Color colour) {
+  final recorder = ui.PictureRecorder();
+  Canvas(recorder).drawRect(solid, Paint()..color = colour);
+  return recorder.endRecording().toImage(w, h);
+}
+
+/// Art of plain drawings on the art grid: a tree of 32 x 42 (a rise of 10),
+/// a small table and a floor lamp of 32 x 32, an ice sculpture, a boat, the
+/// heads of Anna, Ben and Cora (48 x 48), the floors and the creatures.
+Future<Art> _art(WidgetTester tester) async {
+  final images = <String, ui.Image>{};
+  await tester.runAsync(() async {
+    const block = Rect.fromLTWH(10, 8, 12, 24);
+    images['objects/tree'] = await _drawing(
+      32,
+      42,
+      const Rect.fromLTWH(4, 0, 24, 42),
+      const Color(0xFF2C7A34),
+    );
+    images['objects/small_table'] = await _drawing(
+      32,
+      32,
+      block,
+      const Color(0xFF7C3F26),
+    );
+    images['objects/floor_lamp'] = await _drawing(
+      32,
+      32,
+      const Rect.fromLTWH(14, 4, 4, 28),
+      const Color(0xFFF5C94A),
+    );
+    images['objects/ice_sculpture'] = await _drawing(
+      32,
+      32,
+      block,
+      const Color(0xFFAEE6F5),
+    );
+    images['objects/boat'] = await _drawing(
+      32,
+      32,
+      const Rect.fromLTWH(4, 16, 24, 10),
+      const Color(0xFF7C3F26),
+    );
+    for (final name in <String>['anna', 'ben', 'cora', 'dan']) {
+      images['people_heads/$name'] = await _drawing(
+        48,
+        48,
+        const Rect.fromLTWH(4, 2, 40, 44),
+        const Color(0xFFE3A77D),
+      );
+    }
+    for (final floor in <String>['grass', 'tile', 'ice', 'water', 'wood']) {
+      images['floors/$floor'] = await _drawing(
+        32,
+        32,
+        const Rect.fromLTWH(0, 0, 32, 32),
+        const Color(0xFF9AA865),
+      );
+    }
+    for (final c in Critter.values) {
+      for (var n = 0; n < c.frames; n++) {
+        images[c.drawing(n)] = await _drawing(
+          32,
+          32,
+          const Rect.fromLTWH(12, 24, 8, 8),
+          const Color(0xFF63301F),
+        );
+      }
+    }
+  });
+  return Art(images);
+}
+
+List<(Symbol, List<dynamic>)> _calls(WidgetTester tester) {
+  final calls = <(Symbol, List<dynamic>)>[];
+  expect(
+    find.byType(CustomPaint).first,
+    paints..everything((Symbol method, List<dynamic> args) {
+      calls.add((method, method == #drawParagraph ? <dynamic>[] : args));
+      return true;
+    }),
+  );
+  return calls;
+}
+
+Future<void> _pump(
+  WidgetTester tester,
+  CaseSession s, {
+  Mode mode = Mode.detective,
+  ValueListenable<double>? life,
+}) => tester.pumpWidget(
+  MaterialApp(
+    home: Scaffold(
+      body: SizedBox.fromSize(
+        size: _box,
+        child: Align(
+          alignment: Alignment.topLeft,
+          child: CaseGrid(
+            session: s,
+            gridIndex: 0,
+            onTapCell: (_) {},
+            numbers: false,
+            mode: mode,
+            life: life,
+          ),
+        ),
+      ),
+    ),
+  ),
+);
+
+/// The indices of the calls that draw [image].
+List<int> _draws(List<(Symbol, List<dynamic>)> calls, ui.Image image) => <int>[
+  for (var i = 0; i < calls.length; i++)
+    if (calls[i].$1 == #drawImageRect && identical(calls[i].$2.first, image)) i,
+];
+
+/// A garden of three by three: a tree at row 3 column 2, Anna in the
+/// square above it.
+const String _garden = '''
+case test-garden
+title The Tree
+setting home
+area K Kitchen
+area G Garden
+kind t block tree
+grid Home 3 3
+K.. G.. G..
+K.. G.. G..
+K.. Gt. G..
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:2:2 B=1:1:1 D=1:3:3
+''';
+
+/// A kitchen with a window in its left wall, a small table in the middle
+/// and, in [lamp], a floor lamp to the table's right, nearer to it than
+/// the window.
+String _kitchen({bool lamp = false}) =>
+    '''
+case test-kitchen
+title The Table
+setting home
+area K Kitchen
+area H Hall
+kind s block small table
+kind f block floor lamp
+grid Home 3 3
+K.. K.. K..
+K.. Ks. ${lamp ? 'Kf.' : 'K..'}
+H.. H.. H..
+open Home 2 1 W window
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:1:3 B=1:3:2 D=1:2:1
+''';
+
+/// The pixels of [image] as straight RGBA.
+Future<Uint8List> _pixels(WidgetTester tester, ui.Image image) async {
+  final data = await tester.runAsync(
+    () => image.toByteData(format: ui.ImageByteFormat.rawStraightRgba),
+  );
+  return data!.buffer.asUint8List();
+}
+
+void main() {
+  test('APP-UX-038 a drawing is on the art grid of 32 by its size, with a '
+      'rise of at most 10; its art pixel is whole on the device where that '
+      'loses at most 15%', () {
+    expect(gridRise(32, 32, 1, 1), 0);
+    expect(gridRise(32, 42, 1, 1), 10);
+    expect(gridRise(32, 43, 1, 1), isNull);
+    expect(gridRise(80, 80, 1, 1), isNull, reason: "today's drawings");
+    expect(gridRise(64, 42, 2, 1), 10);
+    expect(gridRise(32, 74, 1, 2), 10);
+    expect(gridRise(64, 64, 2, 2), 0);
+    expect(gridRise(160, 80, 2, 1), isNull);
+    // 100 logical pixels a square at 3 device pixels each: 9 a pixel.
+    expect(artPixelOf(100, 3), 3);
+    // 40 at 2.75: 3.44 device pixels an art pixel, 3 keeps 87%.
+    expect(artPixelOf(40, 2.75), closeTo(3 / 2.75, 1e-9));
+    // 30 at 2.75: 2.58, and 2 would keep only 78%: the exact 32nd.
+    expect(artPixelOf(30, 2.75), 30 / 32);
+  });
+
+  testWidgets('APP-UX-038 the objects are drawn row by row and every head '
+      'after them: a tall tree rises into the square above, under the head '
+      'that stands there', (tester) async {
+    final art = await _art(tester);
+    Art.loaded.value = art;
+    addTearDown(() => Art.loaded.value = null);
+    final c = parseCase(_garden);
+    final s = CaseSession(c)..place(0, c.solution![0]);
+    await _pump(tester, s);
+    final calls = _calls(tester);
+    final tree = _draws(calls, art.drawing('objects/tree')!);
+    final head = _draws(calls, art.drawing('people_heads/anna')!);
+    expect(tree, hasLength(1));
+    expect(head, hasLength(1));
+    expect(head.single, greaterThan(tree.single), reason: 'heads last');
+    // Laid as it is: a square wide, 42 art pixels tall, standing on its
+    // square's bottom and rising 10 pixels into the square above.
+    final g = GridGeometry(c.grids.first, _box, numbers: false);
+    final square = g.rectOf(2, 1);
+    final into = calls[tree.single].$2[2] as Rect;
+    final dpr = tester.view.devicePixelRatio;
+    final p = artPixelOf(g.cell, dpr);
+    expect(into.width, closeTo(32 * p, 1e-6));
+    expect(into.height, closeTo(42 * p, 1e-6));
+    expect(into.top, lessThan(square.top - 9 * p));
+  });
+
+  test('APP-UX-038 a shadow leans away from the nearest light of its room; '
+      'outdoors or with none, from the top left', () {
+    const foot = Offset(48, 60);
+    // A window in the left wall: the shadow goes right.
+    final (u, k) = shadowWay(foot, const <Offset>[Offset(0, 48)]);
+    expect(u.dx, greaterThan(0.9));
+    expect(k, 4);
+    // A lamp to the right, nearer: left.
+    final (v, _) = shadowWay(foot, const <Offset>[
+      Offset(0, 48),
+      Offset(76, 60),
+    ]);
+    expect(v.dx, lessThan(-0.9));
+    // No light: the sun's way, right and down, pushed 3.
+    expect(shadowWay(foot, const <Offset>[]), (sunWay, 3.0));
+    // The lights of a kitchen: its window at the middle of its wall.
+    final c = parseCase(_kitchen(lamp: true));
+    final points = lightPoints(c, GridLight.of(c), 0);
+    final kitchen = points[0]!;
+    expect(kitchen, contains(const Offset(0, 48)));
+    // The floor lamp's shade, (16, -4) from its square's top left.
+    expect(kitchen, contains(const Offset(80, 28)));
+    // The table's foot is nearer the lamp than the window: away from it.
+    final (w, _) = shadowWay(const Offset(48, 64), kitchen);
+    expect(w.dx, lessThan(0));
+  });
+
+  testWidgets('APP-UX-038 the shadow layer: shaped from the drawing, away '
+      'from the window, toward the window when a lamp is nearer on the other '
+      'side', (tester) async {
+    final art = await _art(tester);
+    for (final (lamp, right) in <(bool, bool)>[(false, true), (true, false)]) {
+      final c = parseCase(_kitchen(lamp: lamp));
+      final cast = BoardCast.of(c, 0, art, GridLight.of(c), 0.09);
+      final shadows = cast.shadows!;
+      expect(shadows.width, 96);
+      final rgba = await _pixels(tester, shadows);
+      int alpha(int x, int y) => rgba[(y * 96 + x) * 4 + 3];
+      // The table stands in the middle square: pixels 42 to 53 across, 40
+      // to 63 down. Its shadow peeks out on the side away from the light.
+      var leftOf = 0;
+      var rightOf = 0;
+      for (var y = 32; y < 64; y++) {
+        for (var x = 32; x < 42; x++) {
+          if (alpha(x, y) > 0) leftOf++;
+        }
+        for (var x = 54; x < 64; x++) {
+          if (alpha(x, y) > 0) rightOf++;
+        }
+      }
+      expect(right ? rightOf : leftOf, greaterThan(20), reason: 'lamp $lamp');
+      expect(right ? leftOf : rightOf, 0, reason: 'lamp $lamp');
+      // Never through a wall: nothing outside the kitchen, which is all
+      // the grid, and nothing in the top row (flattened onto its foot).
+      for (var x = 0; x < 96; x++) {
+        expect(alpha(x, 5), 0);
+      }
+    }
+  });
+
+  testWidgets('APP-UX-038 on ice an object has a still reflection and no '
+      'shadow, and a head reflects too', (tester) async {
+    final art = await _art(tester);
+    Art.loaded.value = art;
+    addTearDown(() => Art.loaded.value = null);
+    final c = parseCase('''
+case test-ice
+title The Rink
+setting home
+area I Ice Rink
+area G Garden
+kind i block ice sculpture
+grid Home 3 3
+I.. Ii. G..
+I.. I.. G..
+I.. I.. G..
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:2:1 B=1:1:3 D=1:3:2
+''');
+    final cast = BoardCast.of(c, 0, art, GridLight.of(c), 0.09);
+    expect(cast.shadows, isNull, reason: 'none on ice');
+    final rgba = await _pixels(tester, cast.ice!);
+    int alpha(int x, int y) => rgba[(y * 96 + x) * 4 + 3];
+    // The sculpture stands at (1, 2), its foot on row 31: the reflection
+    // lies just under it, faint, and fades out.
+    expect(alpha(48, 32), inInclusiveRange(60, 90));
+    expect(alpha(48, 40), lessThan(alpha(48, 32)));
+    expect(alpha(48, 20), 0);
+    // Anna on the ice: her head is drawn twice, its reflection first.
+    final s = CaseSession(c)..place(0, c.solution![0]);
+    await _pump(tester, s);
+    final calls = _calls(tester);
+    expect(_draws(calls, art.drawing('people_heads/anna')!), hasLength(2));
+  });
+
+  test('APP-UX-038 the weather is seeded by the case: Christmas snows in '
+      'about two cases of three, the others rain or snow in about one of '
+      'five, in spells of 6 to 12 s', () {
+    CaseDef named(String id) =>
+        parseCase(_garden.replaceFirst('test-garden', id));
+    var snowy = 0;
+    var wet = 0;
+    for (var n = 0; n < 300; n++) {
+      final c = named('case-$n');
+      final xmas = WeatherPlan.of(c, Mode.christmas);
+      final plain = WeatherPlan.of(c, Mode.detective);
+      if (xmas.kind == Weather.snow) snowy++;
+      if (plain.kind != Weather.none) wet++;
+      expect(xmas.kind, isNot(Weather.rain));
+      // The same case, the same weather.
+      expect(WeatherPlan.of(c, Mode.detective).spells, plain.spells);
+      for (final (from, to) in plain.spells) {
+        expect(to - from, inInclusiveRange(6, 12));
+      }
+    }
+    expect(snowy, inInclusiveRange(170, 230));
+    expect(wet, inInclusiveRange(35, 90));
+  });
+
+  testWidgets('APP-UX-038 rain falls only on the squares in the open, and '
+      'not at all on a still board', (tester) async {
+    final art = await _art(tester);
+    Art.loaded.value = art;
+    addTearDown(() => Art.loaded.value = null);
+    // A kitchen beside a garden, on a case whose seed rains.
+    String text(String id) =>
+        '''
+case $id
+title The Shower
+setting home
+area K Kitchen
+area G Garden
+kind t block tree
+grid Home 3 3
+K.. G.. G..
+K.. G.. G..
+K.. Gt. G..
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:2:2 B=1:1:1 D=1:3:3
+''';
+    late CaseDef c;
+    late WeatherPlan plan;
+    for (var n = 0; ; n++) {
+      c = parseCase(text('rain-$n'));
+      plan = WeatherPlan.of(c, Mode.detective);
+      if (plan.kind == Weather.rain) break;
+    }
+    expect(openSquares(c, 0), hasLength(6));
+    final t = plan.spells.first.$1 + 2;
+    expect(plan.fallingAt(t), isTrue);
+    final s = CaseSession(c);
+    await _pump(tester, s, life: ValueNotifier<double>(t));
+    final g = GridGeometry(c.grids.first, _box, numbers: false);
+    final kitchen = g.rectOf(0, 0).expandToInclude(g.rectOf(2, 0));
+    final rain = <Offset>[
+      for (final (method, args) in _calls(tester))
+        if (method == #drawRawPoints &&
+            (args[2] as Paint).color.toARGB32() == 0xB3AEE6F5)
+          for (var i = 0; i < (args[1] as Float32List).length; i += 2)
+            Offset(
+              (args[1] as Float32List)[i],
+              (args[1] as Float32List)[i + 1],
+            ),
+    ];
+    // Eight streaks of four pixels a square in the open.
+    expect(rain, hasLength(6 * 8 * 4));
+    // Each starts in the open; only a pixel of a streak's lean may reach
+    // the wall's edge, where the clip of the open squares stops it.
+    final p = g.cell / gridArt;
+    expect(rain.where((Offset o) => o.dx < kitchen.right - 2 * p), isEmpty);
+    // The Motion switch off: the very same board without a drop.
+    await _pump(tester, s);
+    expect(_calls(tester).where((call) => call.$1 == #drawRawPoints), isEmpty);
+  });
+
+  testWidgets('APP-UX-038 the Motion switch off stops everything: no '
+      'creature, no bob, no weather; the clock never starts with reduced '
+      'motion or in a test', (tester) async {
+    final art = await _art(tester);
+    Art.loaded.value = art;
+    addTearDown(() => Art.loaded.value = null);
+    final c = parseCase('''
+case test-pond
+title The Pond
+setting home
+area G Garden
+area P Pond
+kind t block tree
+kind b sit boat
+grid Home 3 3
+Gt. G.. G..
+G.. Pb. P..
+G.. P.. P..
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:1:3 B=1:2:2 D=1:3:1
+''');
+    final life = LifePlan.of(c, 0);
+    expect(life.isEmpty, isFalse, reason: 'a sparrow for the tree');
+    final s = CaseSession(c);
+    // A moment a creature visits and the boat is up.
+    final visit = life.visits.first;
+    var t = visit.$2 + 1;
+    final boat = c.cells.firstWhere((Cell x) => x.kind >= 0 && x.row == 1);
+    while (bobAt(boat.index, t) == 0 && t < visit.$3 - 0.1) {
+      t += 0.1;
+    }
+    await _pump(tester, s, life: ValueNotifier<double>(t));
+    final moving = _calls(tester);
+    await _pump(tester, s);
+    final still = _calls(tester);
+    final sprites = <ui.Image>{
+      for (final k in Critter.values)
+        for (var n = 0; n < k.frames; n++) art.drawing(k.drawing(n))!,
+    };
+    int count(List<(Symbol, List<dynamic>)> calls) => calls
+        .where(
+          (call) =>
+              call.$1 == #drawImageRect && sprites.contains(call.$2.first),
+        )
+        .length;
+    expect(count(moving), 1);
+    expect(count(still), 0);
+    Rect boatAt(List<(Symbol, List<dynamic>)> calls) {
+      // The last draw of the boat is the boat; any before, its reflection.
+      final at = _draws(calls, art.drawing('objects/boat')!).last;
+      return calls[at].$2[2] as Rect;
+    }
+
+    expect(
+      boatAt(moving),
+      boatAt(still),
+      reason:
+          'the same place, moved by '
+          'the canvas',
+    );
+    expect(bobAt(boat.index, null), 0);
+    // The clock: never with reduced motion, never while the app has not
+    // allowed it (the tests), and running when both say yes.
+    final weatherCase = parseCase(_garden);
+    for (final (allowed, still, runs) in <(bool, bool, bool)>[
+      (false, false, false),
+      (true, true, false),
+      (true, false, true),
+    ]) {
+      BoardLife.allowed.value = allowed;
+      final motion = CaseMotion(const TestVSync(), weatherCase)
+        ..start(still: still, mode: Mode.christmas);
+      expect(motion.life != null, runs, reason: '$allowed $still');
+      motion.dispose();
+    }
+    BoardLife.allowed.value = false;
+  });
+
+  test('APP-UX-038 a flame flickers by its own pixels, water shimmers by '
+      'its own, and each state is fixed by the square and the time', () {
+    final rgba = Uint8List.fromList(<int>[
+      0xF5, 0xC9, 0x4A, 0xFF, // brass light
+      0xE8, 0x50, 0x4A, 0xFF, // red light
+      0x10, 0x20, 0x30, 0xFF, // the stove's iron
+    ]);
+    final frames = flameFrames(rgba)!;
+    expect(frames, hasLength(3));
+    expect(frames[1].sublist(0, 3), <int>[0xE8, 0x50, 0x4A]);
+    expect(frames[2].sublist(0, 3), <int>[0xC9, 0x8A, 0x1E]);
+    expect(frames[1].sublist(8, 11), <int>[0x10, 0x20, 0x30]);
+    expect(flameFrames(Uint8List.fromList(<int>[0, 0, 0, 255])), isNull);
+    final water = shimmerFrame(
+      Uint8List.fromList(<int>[0xAE, 0xE6, 0xF5, 0xFF, 0x3F, 0xA2, 0xD6, 0xFF]),
+    )!;
+    expect(water, <int>[0x3F, 0xA2, 0xD6, 0xFF, 0xAE, 0xE6, 0xF5, 0xFF]);
+    expect(flickerAt(5, 1.234), flickerAt(5, 1.234));
+    expect(flickerAt(5, null), 0);
+    expect(shimmerAt(0.1), 0);
+    expect(shimmerAt(0.8), 1);
+    expect(breathAt(null), 1);
+    expect(breathAt(0.75), closeTo(1.03, 1e-9));
+    expect(Art.framesKind('objects/candle_2'), 'flame');
+    expect(Art.framesKind('vintage/objects/stove'), 'flame');
+    expect(Art.framesKind('floors/water'), 'water');
+    expect(Art.framesKind('objects/chair'), isNull);
+  });
+}

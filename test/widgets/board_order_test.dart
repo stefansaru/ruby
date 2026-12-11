@@ -75,10 +75,9 @@ List<int> _lines(
 
 void main() {
   testWidgets('APP-UX-008 the board is drawn in order: floor tiles, thin '
-      'dark grey grid lines, walls, objects, crosses, people, doors and '
-      'windows, tabs (the tabs over the openings since 2026-12-10)', (
-    tester,
-  ) async {
+      'dark grey grid lines, walls, objects, people, crosses, doors and '
+      'windows, tabs (the tabs over the openings since 2026-12-10, the '
+      'crosses over the people since 2026-12-11)', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final art = Art.loaded.value!;
@@ -152,8 +151,12 @@ void main() {
       ('grid lines', grid),
       ('walls', walls),
       ('objects', objects),
-      ('crosses', crosses),
+      // The people before the crosses since 2026-12-11: the weather falls
+      // between them, over the heads and under the player's marks
+      // (docs/ArtStyle.md 11); a cross is on an empty square, so nothing
+      // else changes (crosses before people from 2026-12-03 until then).
       ('people', people),
+      ('crosses', crosses),
       ('openings', openings),
       ('tabs', tabs),
     ];

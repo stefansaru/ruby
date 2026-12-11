@@ -15,6 +15,7 @@ import 'services/sounds.dart';
 import 'services/store.dart';
 import 'theme/scale.dart';
 import 'widgets/art.dart';
+import 'widgets/board_life.dart';
 import 'widgets/ui_art.dart';
 
 export 'screens/app_theme.dart' show themeFor;
@@ -50,6 +51,9 @@ Future<void> main() async {
   // shows its bar before its wood.
   final still =
       PlatformDispatcher.instance.accessibilityFeatures.disableAnimations;
+  // The board comes alive in the app (docs/ArtStyle.md 11); off in the
+  // tests, which never run this.
+  BoardLife.allowed.value = true;
   SplashScreen.showing.value = !still && await hasSplash();
   if (!SplashScreen.showing.value) holdFirstFrame(Art.loading);
   runApp(const DetectiveSudokuApp());

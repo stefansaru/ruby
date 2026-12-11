@@ -1,23 +1,24 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart' show setEquals;
+import 'package:flutter/foundation.dart' show ValueListenable, setEquals;
 import 'package:flutter/material.dart';
 
-import '../data/periods.dart';
-import '../data/settings.dart'
-    show WindowWall, plankBridgeKinds, windowSeatKinds;
+import '../data/christmas.dart' show floorOf;
+import '../data/settings.dart' show WindowWall, windowSeatKinds;
 import '../engine/model.dart';
 import '../engine/objects.dart';
 import '../engine/session.dart';
 import '../engine/wording.dart' show Mode, NameKind, Wording, findOf, words;
 import '../theme/faces.dart';
 import '../theme/palette.dart';
-import 'anchors.dart';
 import 'area_tabs.dart';
 import 'art.dart';
+import 'board_life.dart';
 import 'board_motion.dart';
+import 'board_objects.dart';
 import 'facing.dart';
+import 'glass_math.dart';
 import 'grid_light.dart';
 import 'ink.dart';
 import 'piece.dart';
@@ -27,6 +28,7 @@ import 'ui_art.dart';
 // the motions of the board, for the screen that runs them (APP-UX-020).
 export 'area_tabs.dart';
 export 'board_motion.dart';
+export 'glass_math.dart';
 
 /// Walls, the tabs that carry the area names on them and the crosses: the
 /// ink of the board, one theme colour ([boardInk]).
@@ -243,166 +245,14 @@ const Color gridLineColor = Color(0xFF4A4A4A);
 /// never under one pixel.
 double gridLineWidth(double cell) => math.max(1, cell / 60);
 
+/// How thick a wall is, as a share of a square.
+const double boardWallShare = 0.09;
+
 /// How large a drawn piece (a head, a thing to find) is: 90% of its
 /// square, on a bare floor and on an object alike (owner, 2026-12-03,
 /// problem 47). A letter's disc is 0.6 of the square.
 const double headShare = 0.9;
 const double discShare = 0.6;
-
-/// Which way the handle of the magnifying glass points from the square at
-/// [row], [col] of a grid of [rows] by [cols]: away from the nearest edge
-/// or corner (owner, 2026-12-03, problem 46; APP-GAM-016). Across: east
-/// (1) in the left half, west (-1) in the right half; down: south (1) in
-/// the top half, north (-1) in the bottom half. The very middle column or
-/// row, on a grid of an odd size, takes east or south: the way the drawing
-/// lies (the agent's decision).
-(int, int) glassWay(int row, int col, int rows, int cols) {
-  int away(int i, int n) => 2 * i + 1 > n ? -1 : 1;
-  return (away(col, cols), away(row, rows));
-}
-
-/// [glassWay], but turned away from a square where someone stands (owner,
-/// 2026-12-09, R48: the handle covered the finder's face; APP-GAM-016):
-/// the handle lies over the square across the corner it points to; when
-/// [taken] says someone stands there, the first other way, mirrored across
-/// then down then both, whose square is on the grid and free. When none
-/// is, the way of [glassWay].
-(int, int) glassWayClear(
-  int row,
-  int col,
-  int rows,
-  int cols,
-  bool Function(int r, int k) taken,
-) {
-  final (dx, dy) = glassWay(row, col, rows, cols);
-  for (final (x, y) in <(int, int)>[
-    (dx, dy),
-    (-dx, dy),
-    (dx, -dy),
-    (-dx, -dy),
-  ]) {
-    final r = row + y;
-    final k = col + x;
-    if (r < 0 || k < 0 || r >= rows || k >= cols) continue;
-    if (!taken(r, k)) return (x, y);
-  }
-  return (dx, dy);
-}
-
-/// The middle of the lens of the glass over the square at [row], [col]:
-/// the middle of the square (owner, 2026-12-04, problem 68: "please center
-/// the magnifying glass"; APP-GAM-016). Until then it was moved inward at
-/// the edge; now the glass is drawn smaller there ([glassFit]).
-Offset glassCentre(GridGeometry g, int row, int col) =>
-    g.rectOf(row, col).center;
-
-/// How large the glass over the square at [row], [col] may be, 1 at most:
-/// just small enough for its ring to stay inside the outer edge of the
-/// grid's outer wall with its lens centred on the square (APP-GAM-016,
-/// 2026-12-04; about 0.82 in a corner).
-double glassFit(GridGeometry g, int row, int col) {
-  final centre = glassCentre(g, row, col);
-  final half = g.cell * _GridPainter.wallShare / 2;
-  final board = Rect.fromLTWH(
-    g.margin,
-    g.margin,
-    g.grid.cols * g.cell,
-    g.grid.rows * g.cell,
-  ).inflate(half);
-  final room = <double>[
-    centre.dx - board.left,
-    board.right - centre.dx,
-    centre.dy - board.top,
-    board.bottom - centre.dy,
-  ].reduce(math.min);
-  return math.min(1, room / (g.cell * UiArt.glassRing));
-}
-
-/// How large the glass of the solved board is at [t] (0 to 1, eased) of
-/// its arrival, from [from] (APP-GAM-016, owner 2026-12-04: "move it
-/// slowly so that when it zooms in the object zooms out").
-double glassArriving(double t, double from) => from + (1 - from) * t;
-
-/// How much larger than its square's share the find is drawn under the
-/// lens at [t] of the glass's arrival: from twice down to [findMagnified],
-/// on the glass's clock (APP-GAM-016, 2026-12-04).
-double findZoom(double t) => 2 + (findMagnified - 2) * t;
-
-/// How magnified the find lies under the lens of the solved board.
-const double findMagnified = 1.2;
-
-/// How large the glass is when it starts to arrive over a find it was not
-/// already over: a quarter of its size.
-const double glassArriveFrom = 0.25;
-
-/// The wave of one slow pulse of the found piece at [t] (0 to 1 of the
-/// pulse): 0 at rest, 1 at the top of the pulse, and back.
-double pulseWave(double t) => 0.5 - 0.5 * math.cos(t * 2 * math.pi);
-
-/// How much the found piece grows at the top of its pulse: a twelfth.
-const double findPulse = 0.08;
-
-/// How much the glass of the solved board shrinks at the top of the find's
-/// pulse (owner, 2026-12-04, problem 75: "the magnifying glass should be
-/// pulsating too in opposite direction from the object"; APP-GAM-016).
-const double glassPulse = 0.04;
-
-/// How large the found piece is at [t] of its pulse.
-double findSwell(double t) => 1 + findPulse * pulseWave(t);
-
-/// How large the glass of the solved board is at [t] of the find's pulse:
-/// smaller while the find is larger, on the same clock.
-double glassBreath(double t) => 1 - glassPulse * pulseWave(t);
-
-/// What is left of the clear lens round the find: its corners stay this
-/// far inside the lens, so that none touches the ring.
-const double lensMargin = 0.94;
-
-/// How far the visible drawing of a find reaches from its middle, as a
-/// share of the radius it is drawn at: half the diagonal of [box] (the
-/// visible part, in shares of the drawing, [Art.figureBox]) in the square
-/// a thing is drawn in ([thingShare]); a drawing not measured counts whole.
-/// A head or a lettered disc ([thing] false) is round: its radius.
-double findReach(Rect? box, {required bool thing}) {
-  if (!thing) return 1;
-  final b = box ?? const Rect.fromLTRB(0, 0, 1, 1);
-  return thingShare * math.sqrt(b.width * b.width + b.height * b.height);
-}
-
-/// The radius the find is drawn at under the lens of the solved board, at
-/// rest and arrived (owner, 2026-12-04, problem 75: "The feather toy
-/// doesn't fit inside the magnifying glass"; APP-GAM-016): magnified
-/// ([findMagnified]) as long as its visible drawing ([reach]), at the top
-/// of its pulse, stays inside the clear lens of the glass at the bottom of
-/// its own, [fit] of its size ([glassFit]); smaller when it would not.
-/// [share] is the piece's share of its square ([headShare], [discShare]).
-double findUnderLens({
-  required double cell,
-  required double share,
-  required double reach,
-  required double fit,
-}) {
-  final magnified = cell * share / 2 * findMagnified;
-  final room = cell * UiArt.glassClear * fit * (1 - glassPulse) * lensMargin;
-  return math.min(magnified, room / (reach * (1 + findPulse)));
-}
-
-/// How far a thing drawn at [radius] is moved so that the middle of its
-/// visible part ([box], shares of the drawing) is the middle of its
-/// circle: under the lens the find is centred by what shows of it.
-Offset findShift(Rect? box, double radius) {
-  if (box == null) return Offset.zero;
-  final side = 2 * radius * thingShare;
-  return (const Offset(0.5, 0.5) - box.center) * side;
-}
-
-/// How much larger a placed piece is drawn at [t] (0 to 1) of a run of
-/// [pulses] pulses: up to a sixth, back to nothing between pulses and at
-/// the end (owner, 2026-12-03; APP-GAM-015).
-double placeSwell(double t, int pulses) {
-  final s = math.sin(math.pi * pulses * t.clamp(0, 1));
-  return 0.17 * s * s;
-}
 
 /// One grid of a case. Reports taps on squares.
 ///
@@ -449,8 +299,15 @@ class CaseGrid extends StatelessWidget {
     this.joined,
     this.boardIn,
     this.celebrate,
+    this.life,
     super.key,
   });
+
+  /// The seconds of the board's life (`board_life.dart`; docs/ArtStyle.md
+  /// 11): floats bob, flames flicker, creatures visit, rain or snow falls.
+  /// Null: a still board (reduced motion, APP-UX-020; any board off the
+  /// case screen), with no weather, no creature and no bob.
+  final ValueListenable<double>? life;
 
   /// The board being drawn, from 0 to 1 of its [BoardEntrance.total]
   /// (APP-UX-020: floors and walls sweep in, objects fly in from the
@@ -641,6 +498,8 @@ class CaseGrid extends StatelessWidget {
                   joined: joined,
                   boardIn: onPaper ? null : boardIn,
                   celebrate: onPaper ? null : celebrate,
+                  life: onPaper ? null : life,
+                  dpr: MediaQuery.maybeDevicePixelRatioOf(context) ?? 1,
                 ),
               ),
             ),
@@ -681,6 +540,8 @@ class _GridPainter extends CustomPainter {
     this.joined,
     this.boardIn,
     this.celebrate,
+    this.life,
+    this.dpr = 1,
   }) : misplaced = <bool>[
          for (var p = 0; p < pos.length; p++) session.misplaced(p),
        ],
@@ -693,8 +554,14 @@ class _GridPainter extends CustomPainter {
            placedPulse,
            boardIn,
            celebrate,
+           life,
          ]),
        );
+
+  /// See [CaseGrid.life]; and the device pixels to a logical one, for the
+  /// whole art pixel (docs/ArtStyle.md 1).
+  final ValueListenable<double>? life;
+  final double dpr;
 
   final int glass;
   final Animation<double>? glassPop;
@@ -774,159 +641,246 @@ class _GridPainter extends CustomPainter {
     return x.instance != '.' && y.kind == x.kind && y.instance == x.instance;
   }
 
-  /// The squares of the object each square is part of.
-  late final Map<int, List<int>> _objects = <int, List<int>>{
-    for (final group in objectsOf(session.c))
-      for (final x in group) x: group,
-  };
-
-  /// Which drawing each object is shown with, by its first square.
-  late final Map<int, int> _variants = variantsOf(session.c);
-
-  /// The period of the case's place, whose drawings win over the shared
-  /// ones (docs/Art.md 12.65).
-  late final Period _period = periodOf(session.c.setting);
+  /// The objects as this grid lays them (`board_objects.dart`): the order
+  /// they are drawn in, each on its squares (docs/ArtStyle.md 1, 9).
+  late final BoardObjects _things = BoardObjects(
+    session.c,
+    g,
+    art,
+    wallShare: wallShare,
+    dpr: dpr,
+  );
 
   /// The squares indoors, the wall shadows and the lights (APP-UX-037).
   late final GridLight _light = GridLight.of(session.c);
 
-  /// Draws the object of square [x] from the art. False when there is no
-  /// drawing for it, so the caller draws the placeholder tile.
-  bool _object(Canvas canvas, Cell x, Rect rect) {
-    final name = session.c.kinds[x.kind].name;
-    final cell = g.cell;
-    final group = _objects[x.index]!;
-    if (group.length > 1) {
-      final cells = <Cell>[for (final i in group) session.c.cells[i]];
-      final way = lieOf(<(int, int)>[for (final y in cells) (y.row, y.col)]);
-      // Same-kind objects of a room, and touching ones, alternate their
-      // drawings (APP-UX-013).
-      // A diving board's plate on the pool's edge (GEN-050).
-      final long = art?.long(
-        name,
-        way,
-        _variants[group.first]!,
-        mirror: mirrorAlong(session.c, group),
-        // Its back to the nearer wall (APP-UX-016).
-        back: (String d) => mirrorBack(session.c, group, d),
-        period: _period,
-      );
-      if (long == null) return false;
-      // Drawn once, from its first square, over all of them.
-      if (group.first != x.index) return true;
-      var box = rect;
-      for (final y in cells) {
-        box = box.expandToInclude(g.rectOf(y.row, y.col));
-      }
-      // A drawing made for this way is laid as it is; the first drawing
-      // of the object (lying across, or with its empty quarter at the top
-      // right) is turned to it.
-      final turned = long.turns.isOdd;
-      final across = way.corner ? cell * 1.94 : cell * (group.length - 0.1);
-      final deep = cell * (drawnDepth[name] ?? 0.95);
-      final size = way.corner
-          ? Size(across, across)
-          : (way == Lie.h || turned)
-          ? Size(across, deep)
-          : Size(deep, across);
-      // Only on its own squares: the empty quarter of a corner object is
-      // another square, which may hold something else (owner, 2026-12-02,
-      // a towel drawn over a corner bench's edge).
-      final own = Path();
-      for (final y in cells) {
-        own.addRect(g.rectOf(y.row, y.col));
-      }
-      // A window seat laid onto its wall (APP-UX-016, owner 2026-12-06):
-      // moved until the couch's back touches the wall line, its window
-      // drawn over the line and past it ("Spill past the wall").
-      var centre = box.center;
-      final onWall = windowSeatShift(session.c, group, long.name, wallShare);
-      if (onWall != null) {
-        final by = onWall.by * cell;
-        final reach = onWall.reach * cell;
-        final (Offset move, Rect strip) = switch (onWall.wall) {
-          WindowWall.top => (
-            Offset(0, -by),
-            Rect.fromLTRB(box.left, box.top - reach, box.right, box.top),
-          ),
-          WindowWall.left => (
-            Offset(-by, 0),
-            Rect.fromLTRB(box.left - reach, box.top, box.left, box.bottom),
-          ),
-          WindowWall.right => (
-            Offset(by, 0),
-            Rect.fromLTRB(box.right, box.top, box.right + reach, box.bottom),
-          ),
-        };
-        centre += move;
-        own.addRect(strip);
-      }
-      canvas
-        ..save()
-        ..clipPath(own)
-        ..translate(centre.dx, centre.dy)
-        ..rotate(long.turns * 1.5707963267948966)
-        ..scale(long.flipX ? -1 : 1, long.flipY ? -1 : 1);
-      _image(
-        canvas,
-        long.image,
-        Rect.fromCenter(
-          center: Offset.zero,
-          width: size.width,
-          height: size.height,
-        ),
-      );
-      canvas.restore();
-      return true;
-    }
-    // A plank bridge runs from bank to bank, snowy on ice (GEN-094).
-    final plank = plankBridgeKinds.contains(name)
-        ? art?.plankBridge(session.c, group.first)
-        : null;
-    if (plank != null) {
-      _image(canvas, plank, rect);
-      return true;
-    }
-    final single = art?.object(name, _variants[group.first]!, _period);
-    if (single != null) {
-      // Its back to the nearer wall (APP-UX-016): mirrored about the square.
-      final turn = mirrorBack(
-        session.c,
-        group,
-        art!.objectName(name, _variants[group.first]!, _period),
-      );
-      canvas
-        ..save()
-        ..translate(turn ? rect.left + rect.right : 0, 0)
-        ..scale(turn ? -1 : 1, 1);
-      _image(canvas, single, rect.deflate(cell * 0.06));
-      canvas.restore();
-      return true;
-    }
-    canvas
-      ..save()
-      ..clipRect(rect);
-    final drawn = _wide(canvas, name, rect);
-    canvas.restore();
-    return drawn;
+  /// The floor of each area by its index ('ice', 'water'...).
+  late final List<String?> _floors = <String?>[
+    for (final a in session.c.areas) floorOf(a.name, session.c.setting),
+  ];
+
+  /// The squares of this grid whose floor is [floor].
+  Iterable<int> _on(String floor) => session.c.cells
+      .where((Cell x) => x.grid == gridIndex && _floors[x.area] == floor)
+      .map((Cell x) => x.index);
+
+  Rect _rectAt(int index) {
+    final x = session.c.cells[index];
+    return g.rectOf(x.row, x.col);
   }
 
-  /// A long object on one square only (a hand-written case may have one;
-  /// the generator never does): its whole drawing, small.
-  bool _wide(Canvas canvas, String name, Rect rect) {
+  /// The weather of the case, the squares in the open where it falls and
+  /// the creatures that visit them (docs/ArtStyle.md 11).
+  late final WeatherPlan _weather = WeatherPlan.of(session.c, mode);
+  late final List<int> _open = openSquares(session.c, gridIndex, _light.levels);
+  late final Path _openPath = () {
+    final path = Path();
+    for (final s in _open) {
+      path.addRect(_rectAt(s));
+    }
+    return path;
+  }();
+  late final LifePlan _lifePlan = LifePlan.of(session.c, gridIndex);
+
+  /// The shadows and the reflections on ice, made once per case.
+  late final BoardCast? _cast = art == null
+      ? null
+      : BoardCast.of(session.c, gridIndex, art!, _light, wallShare);
+  late final Path _water = floorPath(session.c, gridIndex, g, 'water');
+  late final Path _ice = floorPath(session.c, gridIndex, g, 'ice');
+
+  /// How far the object [group] is lifted at [t]: a float on water bobs.
+  int _bob(List<int> group, double? t) {
+    final first = session.c.cells[group.first];
+    if (!floatKinds.contains(session.c.kinds[first.kind].name)) return 0;
+    return _floors[first.area] == 'water' ? bobAt(group.first, t) : 0;
+  }
+
+  /// Whether smoke rises from the object [group]: a chimney, a fire in the
+  /// open, the Sleigh Shed's stove (docs/ArtStyle.md 11).
+  bool _smokes(List<int> group) {
+    final first = session.c.cells[group.first];
+    final kind = session.c.kinds[first.kind].name;
+    final open = (_light.levels[first.area] ?? Shade.open) == Shade.open;
+    return kind == 'chimney' ||
+        (kind == 'fireplace' && open) ||
+        (kind == 'stove' && session.c.areas[first.area].name == 'Sleigh Shed');
+  }
+
+  /// No creature where a head stands (for a sparrow, in the square above
+  /// too) or a hint's mark lies (docs/ArtStyle.md 11).
+  bool _blocked(int square, Critter kind) {
+    final x = session.c.cells[square];
+    final above = x.row > 0 ? g.grid.cellAt[x.row - 1][x.col] : -1;
+    if (pos.contains(square)) return true;
+    if (kind == Critter.sparrow && above >= 0 && pos.contains(above)) {
+      return true;
+    }
+    final m = marks;
+    return m != null &&
+        (m.left.contains(square) ||
+            m.removed.contains(square) ||
+            m.objects.contains(square) ||
+            m.squares.contains(square) ||
+            m.others.values.any((Set<int> s) => s.contains(square)) ||
+            m.gone.values.any((Set<int> s) => s.contains(square)));
+  }
+
+  /// The reflections (docs/ArtStyle.md 11): the still ones of the objects
+  /// on ice (made once, [_cast]); the floats on water, wavy, bobbing with
+  /// them; and every drawn piece on ice or water (owner, 2026-12-11: "heads
+  /// reflect too").
+  void _reflections(Canvas canvas, Rect board, double? t) {
+    final c = session.c;
+    final p = g.cell / gridArt;
+    final ice = _cast?.ice;
+    if (ice != null) {
+      canvas.drawImageRect(
+        ice,
+        Offset.zero & _cast!.size,
+        board,
+        Paint()..filterQuality = artFilter,
+      );
+    }
+    for (final group in _things.order(gridIndex)) {
+      final first = c.cells[group.first];
+      if (_floors[first.area] != 'water') continue;
+      if (!floatKinds.contains(c.kinds[first.kind].name)) continue;
+      final l = _things.layout(group, t: t);
+      if (l == null) continue;
+      final lift = _bob(group, t) * p;
+      final foot = l.box.bottom - lift;
+      paintReflection(
+        canvas,
+        foot: foot,
+        band: Rect.fromLTRB(
+          l.box.left - 2 * p,
+          foot,
+          l.box.right + 2 * p,
+          foot + waterReach * p,
+        ),
+        floor: _water,
+        p: p,
+        reach: waterReach,
+        wave: t ?? 0,
+        draw: (Canvas canvas) {
+          canvas
+            ..save()
+            ..translate(0, -lift);
+          _things.paintLayout(canvas, l);
+          canvas.restore();
+        },
+      );
+    }
+    final find = findOf(c, mode);
+    for (var n = 0; n < pos.length; n++) {
+      if (pos[n] < 0) continue;
+      final x = c.cells[pos[n]];
+      final floor = _floors[x.area];
+      if (x.grid != gridIndex || (floor != 'ice' && floor != 'water')) continue;
+      final person = c.people[n];
+      final piece = pieceOf(art, person, mode, find, heads: heads);
+      if (piece.image == null) continue;
+      final centre = g.rectOf(x.row, x.col).center;
+      final radius = g.cell * headShare / 2;
+      final foot = centre.dy + radius;
+      final reach = floor == 'ice' ? iceReach : waterReach;
+      paintReflection(
+        canvas,
+        foot: foot,
+        band: Rect.fromLTRB(
+          centre.dx - radius - 2 * p,
+          foot,
+          centre.dx + radius + 2 * p,
+          foot + reach * p,
+        ),
+        floor: floor == 'ice' ? _ice : _water,
+        p: p,
+        reach: reach,
+        wave: floor == 'ice' ? null : t ?? 0,
+        draw: (Canvas canvas) => paintPiece(
+          canvas,
+          centre,
+          radius,
+          piece,
+          personColor(n),
+          pieceLetter(person, find),
+          standing: Standing.right,
+          face: _letters,
+        ),
+      );
+    }
+  }
+
+  /// The placeholder of square [x] of the object [group] that has no
+  /// drawing: a tile, named once it has landed.
+  void _placeholder(
+    Canvas canvas,
+    Cell x,
+    List<int> group,
+    bool moving,
+    List<(String, Offset, Color)> names,
+  ) {
+    final c = session.c;
     final cell = g.cell;
-    final wide = art?.wide(name, _period);
-    if (wide == null) return false;
-    _image(
-      canvas,
-      wide,
-      Rect.fromCenter(
-        center: rect.center,
-        width: cell * 0.92,
-        height: cell * 0.92 * wide.height / wide.width,
+    final rect = g.rectOf(x.row, x.col);
+    final kind = c.kinds[x.kind];
+    // The top strip of a square is kept free for the area name. The
+    // squares of one object are drawn as one shape: no gap between them.
+    final joined = group.length > 1;
+    final tile = RRect.fromRectAndRadius(
+      Rect.fromLTRB(
+        rect.left + (_sameObject(x, 0, -1) ? 0 : cell * 0.1),
+        rect.top + (_sameObject(x, -1, 0) ? 0 : cell * 0.2),
+        rect.right - (_sameObject(x, 0, 1) ? 0 : cell * 0.1),
+        rect.bottom - (_sameObject(x, 1, 0) ? 0 : cell * 0.05),
+      ),
+      Radius.circular(
+        joined ? cell * 0.04 : cell * (kind.canOccupy ? 0.22 : 0.04),
       ),
     );
-    return true;
+    if (kind.canOccupy) {
+      // Something a person can be on: a light outlined tile.
+      canvas.drawRRect(
+        tile,
+        Paint()..color = joined ? const Color(0xFFF1E9DA) : Colors.white70,
+      );
+      if (!joined) {
+        canvas.drawRRect(
+          tile,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.5
+            ..color = Colors.black54,
+        );
+      }
+    } else {
+      // Something that blocks the square: a dark solid tile.
+      canvas.drawRRect(tile, Paint()..color = const Color(0xFF5D5348));
+    }
+    if (moving) return;
+    if (joined) {
+      // Named once, across its first two squares, after every tile is
+      // drawn so that none covers the name; once it has landed.
+      if (group.first != x.index) return;
+      final next = c.cells[group[1]];
+      names.add((
+        words.name(NameKind.object, kind.name),
+        Offset.lerp(rect.center, g.rectOf(next.row, next.col).center, 0.5)! +
+            Offset(0, cell * 0.07),
+        kind.canOccupy ? Colors.black87 : Colors.white,
+      ));
+      return;
+    }
+    final shown = words.name(NameKind.object, kind.name);
+    final name = shown.length > 7 ? shown.substring(0, 7) : shown;
+    _text(
+      canvas,
+      name,
+      rect.center + Offset(0, kind.canOccupy ? cell * 0.3 : cell * 0.07),
+      cell * 0.19,
+      kind.canOccupy ? Colors.black87 : Colors.white,
+    );
   }
 
   /// The numbers of the columns and rows round the grid (APP-UX-010). The
@@ -1047,7 +1001,7 @@ class _GridPainter extends CustomPainter {
       };
       a += inward;
       b += inward;
-      final bar = art?.object(o.isDoor ? 'door' : 'window', 0, _period);
+      final bar = art?.object(o.isDoor ? 'door' : 'window', 0, _things.period);
       if (bar != null) {
         // The drawing lies left to right; turn it for a wall that runs down.
         final middle = Offset.lerp(a, b, 0.5)!;
@@ -1083,7 +1037,7 @@ class _GridPainter extends CustomPainter {
   }
 
   /// How thick a wall is, as a share of a square.
-  static const double wallShare = 0.09;
+  static const double wallShare = boardWallShare;
 
   /// A cross on square [index], in the ink of the board with a pale edge
   /// that keeps it readable on a dark floor: bold and small, in the middle
@@ -1169,21 +1123,29 @@ class _GridPainter extends CustomPainter {
       ..color = _wallColor;
 
     // The order of the board (owner, 2026-12-03, problem 51; tutorial
-    // audit A3; APP-UX-008): numbers; floor tiles; thin grid lines; walls;
-    // objects; what a hint lights; crosses, people, a hint's marks; the
-    // glass; the tabs of the area names; doors and windows.
+    // audit A3; APP-UX-008; and on 2026-12-11, docs/ArtStyle.md 9:
+    // "first floor, then grid lines, then objects from top to bottom", the
+    // heads last): numbers; floor tiles and the reflections on ice and
+    // water; thin grid lines; walls; the shadows; the objects row by row
+    // from the top; the shade; what a hint lights; the people; the
+    // weather; crosses, a hint's marks; the glass; doors and windows; the
+    // tabs of the area names.
+    final t = life?.value;
+    final drawn = ms.isInfinite && !onPaper && art != null;
 
     // The numbers of the columns and rows, small, on all four sides.
     if (g.numbers) _numbers(canvas);
 
-    // The floor tiles.
+    // The floor tiles; water shimmers while the board lives.
     for (final x in c.cells) {
       if (x.grid != gridIndex) continue;
       final rect = g.rectOf(x.row, x.col);
-      final floor = art?.floor(c.areas[x.area].name, c.setting);
+      var floor = art?.floor(c.areas[x.area].name, c.setting);
       if (floor == null) {
         canvas.drawRect(rect, Paint()..color = areaColor(x.area));
       } else {
+        final frames = t == null ? null : art!.framesOf(floor);
+        if (frames != null) floor = frames[shimmerAt(t) % frames.length];
         // A floor of large tiles is drawn smaller, several times over, so
         // its tiles are not taken for squares of the game.
         final n = art!.floorRepeat(c.areas[x.area].name, c.setting);
@@ -1202,6 +1164,14 @@ class _GridPainter extends CustomPainter {
         }
       }
     }
+    final board = g
+        .rectOf(0, 0)
+        .expandToInclude(g.rectOf(g.grid.rows - 1, g.grid.cols - 1));
+    // The weather on the floors in the open, the ice's glint, and the
+    // reflections on ice and water (docs/ArtStyle.md 11), under the lines.
+    paintWeatherFloors(canvas, _weather, t, _open, _rectAt, cell);
+    paintGlints(canvas, t, _on('ice'), _rectAt, cell);
+    if (drawn) _reflections(canvas, board, t);
     // The thin dark grey lines between the squares, over every tile.
     for (final x in c.cells) {
       if (x.grid != gridIndex) continue;
@@ -1217,24 +1187,33 @@ class _GridPainter extends CustomPainter {
         canvas.drawLine(a, b, wall);
       }
     }
-    // The objects, over the grid lines and the walls.
+    // The shadows of every standing object, one layer over the floors and
+    // walls and under every object (docs/ArtStyle.md 10), once drawn.
+    final shadows = drawn ? _cast!.shadows : null;
+    if (shadows != null) {
+      canvas.drawImageRect(
+        shadows,
+        Offset.zero & _cast!.size,
+        board,
+        Paint()
+          ..filterQuality = artFilter
+          ..color = const Color.fromRGBO(0, 0, 0, shadowAlpha),
+      );
+    }
+    // The objects, row by row from the top: a lower one over a higher one
+    // (docs/ArtStyle.md 9).
     final names = <(String, Offset, Color)>[];
-    final board = g
-        .rectOf(0, 0)
-        .expandToInclude(g.rectOf(g.grid.rows - 1, g.grid.cols - 1));
-    for (final x in c.cells) {
-      if (x.grid != gridIndex || x.kind < 0) continue;
-      final rect = g.rectOf(x.row, x.col);
+    for (final group in _things.order(gridIndex)) {
+      final first = c.cells[group.first];
       // Its flight onto a board being drawn (APP-UX-020): not yet there,
       // on its way from the nearest edge, or landed.
-      final group = _objects[x.index]!;
       final flight = ms.isInfinite
           ? 1.0
           : _entrance.flight(_entrance.order[group.first] ?? 0, ms);
       if (flight <= 0) continue;
       final moving = flight < 1;
       if (moving) {
-        var box = rect;
+        var box = g.rectOf(first.row, first.col);
         for (final i in group) {
           final y = c.cells[i];
           box = box.expandToInclude(g.rectOf(y.row, y.col));
@@ -1252,68 +1231,23 @@ class _GridPainter extends CustomPainter {
           ..translate(-foot.dx, -foot.dy);
       }
       try {
-        if (_object(canvas, x, rect)) continue;
-        final kind = c.kinds[x.kind];
-        // The top strip of a square is kept free for the area name. The
-        // squares of one object are drawn as one shape: no gap between them.
-        final joined = group.length > 1;
-        final tile = RRect.fromRectAndRadius(
-          Rect.fromLTRB(
-            rect.left + (_sameObject(x, 0, -1) ? 0 : cell * 0.1),
-            rect.top + (_sameObject(x, -1, 0) ? 0 : cell * 0.2),
-            rect.right - (_sameObject(x, 0, 1) ? 0 : cell * 0.1),
-            rect.bottom - (_sameObject(x, 1, 0) ? 0 : cell * 0.05),
-          ),
-          Radius.circular(
-            joined ? cell * 0.04 : cell * (kind.canOccupy ? 0.22 : 0.04),
-          ),
-        );
-        if (kind.canOccupy) {
-          // Something a person can be on: a light outlined tile.
-          canvas.drawRRect(
-            tile,
-            Paint()..color = joined ? const Color(0xFFF1E9DA) : Colors.white70,
-          );
-          if (!joined) {
-            canvas.drawRRect(
-              tile,
-              Paint()
-                ..style = PaintingStyle.stroke
-                ..strokeWidth = 1.5
-                ..color = Colors.black54,
-            );
+        final layout = _things.layout(group, t: t);
+        if (layout == null) {
+          for (final i in group) {
+            _placeholder(canvas, c.cells[i], group, moving, names);
           }
-        } else {
-          // Something that blocks the square: a dark solid tile.
-          canvas.drawRRect(tile, Paint()..color = const Color(0xFF5D5348));
-        }
-        if (joined) {
-          // Named once, across its first two squares, after every tile is
-          // drawn so that none covers the name; once it has landed.
-          if (group.first != x.index || moving) continue;
-          final next = c.cells[group[1]];
-          names.add((
-            words.name(NameKind.object, kind.name),
-            Offset.lerp(
-                  rect.center,
-                  g.rectOf(next.row, next.col).center,
-                  0.5,
-                )! +
-                Offset(0, cell * 0.07),
-            kind.canOccupy ? Colors.black87 : Colors.white,
-          ));
           continue;
         }
-        if (moving) continue;
-        final shown = words.name(NameKind.object, kind.name);
-        final name = shown.length > 7 ? shown.substring(0, 7) : shown;
-        _text(
-          canvas,
-          name,
-          rect.center + Offset(0, kind.canOccupy ? cell * 0.3 : cell * 0.07),
-          cell * 0.19,
-          kind.canOccupy ? Colors.black87 : Colors.white,
-        );
+        // A float bobs (docs/ArtStyle.md 11).
+        final lift = _bob(group, t) * cell / gridArt;
+        canvas
+          ..save()
+          ..translate(0, -lift);
+        _things.paintLayout(canvas, layout);
+        canvas.restore();
+        if (!moving && _smokes(group)) {
+          paintSmoke(canvas, t, group.first, layout.box, cell);
+        }
       } finally {
         if (moving) canvas.restore();
       }
@@ -1323,31 +1257,38 @@ class _GridPainter extends CustomPainter {
       _text(canvas, name, at, cell * 0.17, colour);
     }
 
+    // The creatures round the plants outdoors, over the objects and under
+    // every head (docs/ArtStyle.md 11).
+    paintLife(
+      canvas,
+      _lifePlan,
+      t,
+      (String key) => art?.drawing(key),
+      _rectAt,
+      cell,
+      _blocked,
+    );
+
     // The shade of the rooms indoors, the shadows of their walls and the
     // light of their lamps (APP-UX-037): over the floors, the walls and
-    // the objects, under everything a player reads or moves.
-    paintShade(canvas, board, _light, c, gridIndex, g.cell, g.rectOf);
+    // the objects, under everything a player reads or moves. The lamps
+    // breathe while the board lives (docs/ArtStyle.md 11).
+    paintShade(
+      canvas,
+      board,
+      _light,
+      c,
+      gridIndex,
+      g.cell,
+      g.rectOf,
+      breath: breathAt(t),
+    );
 
     // What a hint's step speaks of: its rows and columns lit, its objects
     // ringed. Over the objects and the walls, under the crosses, the
     // people and the tabs (tutorial audit A3: an outline cut "Lobby").
     final marks = this.marks;
     if (marks != null) _lit(canvas, marks);
-
-    // A cross on every empty square in the row or column of someone
-    // already placed: nobody else can go there. In the ink of the board
-    // (owner, 2026-12-01: black, "in the same colour as the border").
-    // The player's own crosses (APP-GAM-017) are drawn the very same way
-    // (owner, 2026-12-03, problem 50); a square both cross has one.
-    if (crosses) {
-      for (final index in <int>{...session.crossedOut, ...notes}) {
-        _cross(canvas, index);
-      }
-    }
-    // The water of a Cats case holds no cat (GEN-070), and is crossed as
-    // any other square of a taken row or column, by the game and by the
-    // player ([CaseDef.takesCross]; owner, 2026-12-07, problem 120, "X on
-    // water too"; from 2026-12-05, problem 97, until then it had no cross).
 
     // Where the glass is, if it is: over the find of a solved board, else
     // over the last square while it pops in or out.
@@ -1455,6 +1396,27 @@ class _GridPainter extends CustomPainter {
         paintDust(canvas, square, cell, drop.dust);
       }
     }
+
+    // Rain or snow over the areas in the open, over the objects and the
+    // heads, under the player's marks (docs/ArtStyle.md 11). The crosses
+    // come after the people since then: a cross is on an empty square, so
+    // only the weather sees the change (2026-12-11).
+    paintWeather(canvas, _weather, t, _open, _openPath, _rectAt, cell);
+
+    // A cross on every empty square in the row or column of someone
+    // already placed: nobody else can go there. In the ink of the board
+    // (owner, 2026-12-01: black, "in the same colour as the border").
+    // The player's own crosses (APP-GAM-017) are drawn the very same way
+    // (owner, 2026-12-03, problem 50); a square both cross has one.
+    if (crosses) {
+      for (final index in <int>{...session.crossedOut, ...notes}) {
+        _cross(canvas, index);
+      }
+    }
+    // The water of a Cats case holds no cat (GEN-070), and is crossed as
+    // any other square of a taken row or column, by the game and by the
+    // player ([CaseDef.takesCross]; owner, 2026-12-07, problem 120, "X on
+    // water too"; from 2026-12-05, problem 97, until then it had no cross).
 
     if (marks != null) _marks(canvas, marks);
 
@@ -1934,6 +1896,8 @@ class _GridPainter extends CustomPainter {
       old.joined != joined ||
       old.boardIn != boardIn ||
       old.celebrate != celebrate ||
+      old.life != life ||
+      old.dpr != dpr ||
       old.solidTabs != solidTabs ||
       !_sameFlags(old.misplaced, misplaced) ||
       old.session != session ||

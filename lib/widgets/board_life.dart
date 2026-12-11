@@ -1,0 +1,744 @@
+/// The life of the board (owner, 2026-12-11, docs/ArtStyle.md section 11;
+/// docs/features/BoardLife.md): what moves on a board while a case is
+/// played, apart from the motions of APP-UX-020. Floats bob, flames
+/// flicker, water shimmers, ice glints, lamps breathe, smoke rises, small
+/// creatures visit the plants outdoors, and now and then rain or snow falls
+/// on the areas in the open.
+///
+/// Everything here is a plain function of the case and of the seconds
+/// since the board came alive ([BoardClock]), seeded by the case's id, so a
+/// case always has the same weather and a test reads the same frame twice.
+/// Null seconds is the still board: the phone's reduced motion (APP-UX-020,
+/// the game's Motion switch), or a board that is not on the case screen. A
+/// still board shows no weather, no creature, no bob, no flicker.
+library;
+
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter/scheduler.dart';
+
+import '../data/christmas.dart' show floorOf;
+import '../data/settings.dart' show lightKinds;
+import '../engine/model.dart';
+import '../engine/objects.dart';
+import '../engine/wording.dart' show Mode;
+import 'grid_light.dart';
+
+/// Whether a board may come alive at all. The app turns it on when it
+/// starts (`main`); a test that does not leaves every board still, so that
+/// no endless motion keeps `pumpAndSettle` waiting (the convention of the
+/// tests: motion off unless a test asks for it).
+abstract final class BoardLife {
+  static final ValueNotifier<bool> allowed = ValueNotifier<bool>(false);
+}
+
+/// The art grid of the style guide: 32 art pixels a square
+/// (docs/ArtStyle.md section 1). The board's life is drawn on it.
+const int gridArt = 32;
+
+/// A hash of [s] that is the same on every phone and every run (FNV-1a):
+/// `String.hashCode` is not promised to be.
+int stableHash(String s) {
+  var h = 0x811c9dc5;
+  for (final u in s.codeUnits) {
+    h ^= u;
+    h = (h * 0x01000193) & 0xFFFFFFFF;
+  }
+  return h;
+}
+
+/// Mixes two numbers into a third, evenly spread (a 32-bit finaliser).
+int mix(int a, int b) {
+  var h = (a ^ ((b + 0x9E3779B1) * 0x85EBCA6B)) & 0xFFFFFFFF;
+  h ^= h >> 16;
+  h = (h * 0x85EBCA6B) & 0xFFFFFFFF;
+  h ^= h >> 13;
+  h = (h * 0xC2B2AE35) & 0xFFFFFFFF;
+  h ^= h >> 16;
+  return h;
+}
+
+/// [h] as a share from 0 (included) to 1 (excluded).
+double unitOf(int h) => (h & 0xFFFFFF) / 0x1000000;
+
+/// What floats and bobs on water (docs/ArtStyle.md 11, owner 2026-12-11:
+/// "things like boats, canoes, ducks, as well as other floating things").
+const Set<String> floatKinds = <String>{
+  'boat',
+  'canoe',
+  'rowing boat',
+  'pedal boat',
+  'raft',
+  'duck',
+  'swim ring',
+  'air mattress',
+  'lifeboat',
+};
+
+/// What lies flat on the floor: no shadow (docs/ArtStyle.md 10).
+const Set<String> flatKinds = <String>{
+  'round rug',
+  'long rug',
+  'mat',
+  'picnic blanket',
+  'towel',
+  'air mattress',
+  'ice hole',
+  'plank bridge',
+  'lane rope',
+  'skylight',
+  'rock pool',
+  'cargo net',
+  'footbridge',
+  // Drawn from straight above like a rug (the agent's, 2026-12-11: its
+  // shadow read as a blot beside it).
+  'rope coil',
+};
+
+/// What has a flame that flickers (a palette swap of its own pixels).
+const Set<String> fireKinds = <String>{
+  'fireplace',
+  'campfire',
+  'candle',
+  'lantern',
+  'stove',
+  'bread oven',
+};
+
+/// Where a sparrow sits: the crown of a tree or a hedge.
+const Set<String> crownKinds = <String>{
+  'tree',
+  'apple tree',
+  'pine tree',
+  'fir tree',
+  'palm',
+  'hedge',
+  'bush',
+};
+
+/// Where a butterfly or a bee visits: a flowering plant.
+const Set<String> flowerKinds = <String>{
+  'rose bush',
+  'flower bed',
+  'flower stall',
+};
+
+/// Where a snail creeps: along the foot of a hedge, a fence or a plant.
+const Set<String> snailKinds = <String>{
+  'hedge',
+  'fence',
+  'plant',
+  'planter',
+  'bush',
+  'rose bush',
+  'flower bed',
+};
+
+/// How long a float takes to bob up and down once, in seconds.
+const double bobPeriod = 2.4;
+
+/// How far a float is lifted at [t] seconds, in art pixels: -1, 0 or 1, a
+/// sine of [bobPeriod] with a phase of its own square [square]. Still: 0.
+int bobAt(int square, double? t) {
+  if (t == null) return 0;
+  final phase = unitOf(mix(square, 0xB0B)) * 2 * math.pi;
+  return math.sin(2 * math.pi * t / bobPeriod + phase).round();
+}
+
+/// Which of the two states of the water's shimmer shows at [t]: 700 ms
+/// each. Still: the first.
+int shimmerAt(double? t) => t == null ? 0 : (t / 0.7).floor() % 2;
+
+/// Which of the three states of a flame shows at [t] on [square]: each
+/// lasts 120 to 200 ms (fixed per square), the next drawn at random. Still:
+/// the first, the drawing as it is.
+int flickerAt(int square, double? t) {
+  if (t == null) return 0;
+  final ms = 120 + mix(square, 0xF1) % 81;
+  return mix(square, (t * 1000 / ms).floor()) % 3;
+}
+
+/// The lamps' glow at [t]: it breathes by 3% either way over 3 s. Still: 1.
+double breathAt(double? t) =>
+    t == null ? 1 : 1 + 0.03 * math.sin(2 * math.pi * t / 3);
+
+/// The ice glint on [square] at [t]: how far the 3-pixel diagonal has
+/// crossed (0 to 1), or null when there is none. Once every 6 to 9 s, for
+/// 400 ms.
+double? glintAt(int square, double? t) {
+  if (t == null) return null;
+  final period = 6 + 3 * unitOf(mix(square, 0x61));
+  final local = (t + unitOf(mix(square, 0x62)) * period) % period;
+  return local < 0.4 ? local / 0.4 : null;
+}
+
+/// Which drawn frame of [count] (`<name>_f1.png`, `_f2`...) shows at [t] on
+/// [square], by the guide's timings for [kind]: a fountain 160 ms a frame
+/// and a waterfall 150, looping; the duck dips (its second frame) 600 ms
+/// every 4 to 8 s; a cat's tail flicks (180 ms a frame) every 4 to 8 s;
+/// anything else (a flag) 200 ms a frame, looping. Still: the first.
+int drawnFrameAt(String kind, int square, int count, double? t) {
+  if (t == null || count <= 1) return 0;
+  int loop(int ms) => (t * 1000 / ms).floor() % count;
+  double every(int salt) {
+    final period = 4 + 4 * unitOf(mix(square, salt));
+    return (t + unitOf(mix(square, salt + 1)) * period) % period;
+  }
+
+  switch (kind) {
+    case 'fountain':
+      return loop(160);
+    case 'waterfall':
+      return loop(150);
+    case 'duck':
+      return every(0xD0) < 0.6 ? 1 : 0;
+    case 'cat bed' || 'cat tree':
+      final at = (every(0xCA) / 0.18).floor();
+      return at < count ? at : 0;
+  }
+  return loop(200);
+}
+
+/// The weather of a case (owner, 2026-12-11, by multiple choice: "by
+/// mode, now and then"; docs/ArtStyle.md 11).
+enum Weather { none, rain, snow }
+
+/// When it rains or snows on one case: the spells, from its id.
+@immutable
+class WeatherPlan {
+  const WeatherPlan(this.kind, this.spells);
+
+  /// Christmas: gentle snow in about two cases of three, from the case's
+  /// start, in spells of 20 to 40 s with 10 to 20 s of calm. Detective and
+  /// Cats: one case in five, a light shower (light snow on a wintry place:
+  /// a floor of snow or ice), in spells of 6 to 12 s, 40 to 90 s apart, the
+  /// first after 8 to 30 s (the agent's, so that a short case may see it).
+  /// Two hours of spells: longer than any sitting.
+  factory WeatherPlan.of(CaseDef c, Mode mode) {
+    final seed = stableHash('${c.id}:weather');
+    final christmas = mode == Mode.christmas;
+    final falls = christmas ? seed % 3 != 2 : seed % 5 == 0;
+    if (!falls) return const WeatherPlan(Weather.none, <(double, double)>[]);
+    final wintry = c.areas.any((AreaDef a) {
+      final floor = floorOf(a.name, c.setting) ?? '';
+      return floor == 'ice' || floor.contains('snow');
+    });
+    final kind = christmas || wintry ? Weather.snow : Weather.rain;
+    final spells = <(double, double)>[];
+    var at = christmas ? 0.0 : 8 + 22 * unitOf(mix(seed, 1));
+    for (var n = 0; at < 7200; n++) {
+      final r = unitOf(mix(seed, 100 + n));
+      final q = unitOf(mix(seed, 5000 + n));
+      final long = christmas ? 20 + 20 * r : 6 + 6 * r;
+      spells.add((at, at + long));
+      at += long + (christmas ? 10 + 10 * q : 40 + 50 * q);
+    }
+    return WeatherPlan(kind, spells);
+  }
+
+  final Weather kind;
+
+  /// From and to, in seconds since the board came alive.
+  final List<(double, double)> spells;
+
+  /// The spell at [t], or the last one before it; null before the first.
+  (double, double)? _spellAt(double t) {
+    (double, double)? last;
+    for (final s in spells) {
+      if (s.$1 > t) break;
+      last = s;
+    }
+    return last;
+  }
+
+  /// Whether rain or snow is falling at [t].
+  bool fallingAt(double? t) {
+    if (t == null || kind == Weather.none) return false;
+    final s = _spellAt(t);
+    return s != null && t < s.$2;
+  }
+
+  /// How dark the floors in the open are, 0 to 1 of the rain's 10%: in over
+  /// 1 s, out over 3 s after the spell.
+  double darkAt(double? t) {
+    if (t == null || kind != Weather.rain) return 0;
+    return _ramp(t, 1, 3);
+  }
+
+  /// How much of the light dusting of snow lies, 0 to 1 of its 4%: grows
+  /// over the first 8 s of a fall and melts over 8 s after.
+  double dustAt(double? t) {
+    if (t == null || kind != Weather.snow) return 0;
+    return _ramp(t, 8, 8);
+  }
+
+  double _ramp(double t, double rise, double fall) {
+    final s = _spellAt(t);
+    if (s == null) return 0;
+    final (from, to) = s;
+    if (t < to) return math.min(1.0, (t - from) / rise);
+    final top = math.min(1.0, (to - from) / rise);
+    return math.max(0.0, top * (1 - (t - to) / fall));
+  }
+}
+
+/// The squares (by index) of grid [gridIndex] of [c] in the open air
+/// ([Shade.open]): where the weather falls and the creatures come. None for
+/// a place the data does not know.
+List<int> openSquares(CaseDef c, int gridIndex, [Map<int, Shade>? levels]) {
+  final shade = levels ?? shadeLevels(c);
+  if (shade.isEmpty) return const <int>[];
+  return <int>[
+    for (final x in c.cells)
+      if (x.grid == gridIndex && shade[x.area] == Shade.open) x.index,
+  ];
+}
+
+/// A creature that visits the plants outdoors (owner, 2026-12-11: "birds,
+/// insects, snails"; docs/ArtStyle.md 11). Its drawings are
+/// `assets/art/life/<file>_f1.png`... (AI drafts of 2026-12-11, round 3 of
+/// the pilot; the bee is to be redrawn with a dark middle stripe, owner on
+/// round 3).
+enum Critter {
+  sparrow('bird', 3),
+  butterfly('butterfly', 2),
+  bee('bee', 2),
+  snail('snail', 2);
+
+  const Critter(this.file, this.frames);
+  final String file;
+  final int frames;
+
+  /// The drawing of frame [n] (from 0) under `assets/art/`.
+  String drawing(int n) => 'life/${file}_f${n + 1}';
+}
+
+/// A place a creature may come: a square of a plant outdoors.
+typedef LifeSpot = ({Critter kind, int square, int area});
+
+/// One creature on the board at a moment: its frame, where its foot is
+/// (the bottom middle of its 32-pixel canvas) in art pixels from the top
+/// left of its square, whether it is mirrored and how opaque it is.
+typedef CritterAt = ({
+  Critter kind,
+  int square,
+  int frame,
+  Offset foot,
+  bool flip,
+  double alpha,
+});
+
+/// When and where the creatures come on one grid of one case. At most one
+/// an area at a time and three a board: the areas with plants are dealt
+/// round three slots, and each slot shows one creature at a time, for 8 to
+/// 20 s, then none for 10 to 30 s. Only outdoors; the snail not on sand.
+@immutable
+class LifePlan {
+  const LifePlan(this.visits);
+
+  factory LifePlan.of(CaseDef c, int gridIndex) {
+    final levels = shadeLevels(c);
+    if (levels.isEmpty) return const LifePlan(<(LifeSpot, double, double)>[]);
+    final byArea = <int, List<LifeSpot>>{};
+    for (final group in objectsOf(c)) {
+      final first = c.cells[group.first];
+      if (first.grid != gridIndex || levels[first.area] != Shade.open) continue;
+      final kind = c.kinds[first.kind].name;
+      final sand = floorOf(c.areas[first.area].name, c.setting) == 'sand';
+      for (final i in group) {
+        void add(Critter k) => (byArea[first.area] ??= <LifeSpot>[]).add((
+          kind: k,
+          square: i,
+          area: first.area,
+        ));
+        if (crownKinds.contains(kind)) add(Critter.sparrow);
+        if (flowerKinds.contains(kind)) {
+          add(Critter.butterfly);
+          add(Critter.bee);
+        }
+        if (snailKinds.contains(kind) && !sand) add(Critter.snail);
+      }
+    }
+    final areas = byArea.keys.toList()..sort();
+    final seed = stableHash('${c.id}:life:$gridIndex');
+    final visits = <(LifeSpot, double, double)>[];
+    for (var slot = 0; slot < 3 && slot < areas.length; slot++) {
+      final spots = <LifeSpot>[
+        for (var a = slot; a < areas.length; a += 3) ...byArea[areas[a]]!,
+      ];
+      var at = 0.0;
+      for (var n = 0; at < 7200; n++) {
+        final h = mix(seed, slot * 100000 + n);
+        at += 10 + 20 * unitOf(mix(h, 1));
+        final stay = 8 + 12 * unitOf(mix(h, 2));
+        visits.add((spots[mix(h, 3) % spots.length], at, at + stay));
+        at += stay;
+      }
+    }
+    return LifePlan(visits);
+  }
+
+  /// Each visit: where, from and to (seconds).
+  final List<(LifeSpot, double, double)> visits;
+
+  bool get isEmpty => visits.isEmpty;
+
+  /// The creatures on the board at [t] (none when still).
+  List<CritterAt> at(double? t) {
+    if (t == null) return const <CritterAt>[];
+    return <CritterAt>[
+      for (final (spot, from, to) in visits)
+        if (t >= from && t < to) critterAt(spot, t - from, to - t),
+    ];
+  }
+}
+
+/// A creature at [age] seconds into its visit with [left] seconds to go.
+CritterAt critterAt(LifeSpot spot, double age, double left) {
+  final s = spot.square;
+  // Arriving and leaving: the flyers come down from above and go off up
+  // and to the side, flapping; the snail fades in and out.
+  final away = math.max(0.0, math.max(0.6 - age, 0.6 - left)) / 0.6;
+  switch (spot.kind) {
+    case Critter.sparrow:
+      final x = 16.0 + mix(s, 0x5A) % 9 - 4;
+      if (away > 0) {
+        final flap = 1 + (age * 10).floor() % 2;
+        final off = away * 18;
+        return _at(spot, flap, Offset(x + off, 4 - off), false, 1);
+      }
+      final hop = 6 + 6 * unitOf(mix(s, (age / 12).floor()));
+      final local = age % hop;
+      if (local < 0.4) {
+        const flaps = <int>[1, 2, 1, 2];
+        return _at(spot, flaps[(local / 0.1).floor()], Offset(x, 4), false, 1);
+      }
+      return _at(spot, 0, Offset(x, local < 0.7 ? 3 : 4), false, 1);
+    case Critter.butterfly:
+      final x = 16 + 5.5 * math.sin(2 * math.pi * age / 4);
+      final y = 12 + 3 * math.sin(4 * math.pi * age / 4) - away * 24;
+      final frame = (age / 0.12).floor() % 2;
+      return _at(spot, frame, Offset(x, y), false, 1);
+    case Critter.bee:
+      final side = mix(s, 0xBE).isEven ? -1 : 1;
+      final tick = (age / 0.09).floor();
+      final jx = mix(s, tick) % 3 - 1;
+      final jy = mix(s, tick + 7) % 3 - 1;
+      final x = 16.0 + side * 8 + jx;
+      final y = 14.0 + jy - away * 24;
+      return _at(spot, tick % 2, Offset(x, y), side > 0, 1);
+    case Critter.snail:
+      final steps = (age / 0.8).floor();
+      const room = 14;
+      final turn = (steps ~/ room).isOdd;
+      final along = steps % room;
+      final x = 9.0 + (turn ? room - along : along);
+      final fade = math.min(1.0, math.min(age, left));
+      return _at(spot, steps % 2, Offset(x, 31), turn, fade);
+  }
+}
+
+CritterAt _at(LifeSpot s, int frame, Offset foot, bool flip, double alpha) => (
+  kind: s.kind,
+  square: s.square,
+  frame: frame,
+  foot: foot,
+  flip: flip,
+  alpha: alpha,
+);
+
+/// What on one case moves at all, and so how often its board is drawn
+/// again: 40 ms while weather, a creature or a flame may move (their frames
+/// are 80 to 200 ms), 100 ms for the slow ones (a bob, a shimmer, a glint,
+/// a breath, smoke), never for a board with nothing that moves. The
+/// shortest step keeps the repaints of a still-looking board to what its
+/// life needs (performance: a board of 12 x 12 on a low-end phone).
+Duration? lifeStep(CaseDef c, Mode mode) {
+  if (WeatherPlan.of(c, mode).kind != Weather.none) {
+    return const Duration(milliseconds: 40);
+  }
+  var slow = false;
+  final kinds = <String>{
+    for (final x in c.cells)
+      if (x.kind >= 0) c.kinds[x.kind].name,
+  };
+  if (kinds.any(fireKinds.contains)) return const Duration(milliseconds: 40);
+  for (var g = 0; g < c.grids.length; g++) {
+    if (!LifePlan.of(c, g).isEmpty) return const Duration(milliseconds: 40);
+  }
+  final floors = <String?>{for (final a in c.areas) floorOf(a.name, c.setting)};
+  if (floors.contains('water') || floors.contains('ice')) slow = true;
+  if (kinds.any(lightKinds.contains) || kinds.contains('chimney')) slow = true;
+  if (kinds.any(floatKinds.contains)) slow = true;
+  return slow ? const Duration(milliseconds: 100) : null;
+}
+
+/// The seconds since a board came alive, told to its painter only when a
+/// new frame of its life is due ([step]): the clock of [BoardLife]. Never
+/// started with reduced motion (APP-UX-020) or when [BoardLife.allowed] is
+/// off.
+class BoardClock extends ChangeNotifier implements ValueListenable<double> {
+  BoardClock(TickerProvider vsync, this.step) {
+    _ticker = vsync.createTicker(_tick);
+  }
+
+  /// How often the board is drawn again.
+  final Duration step;
+  late final Ticker _ticker;
+  double _value = 0;
+  int _frame = -1;
+
+  @override
+  double get value => _value;
+
+  bool get running => _ticker.isActive;
+
+  void start() {
+    if (!_ticker.isActive) _ticker.start();
+  }
+
+  void _tick(Duration elapsed) {
+    final frame = elapsed.inMicroseconds ~/ step.inMicroseconds;
+    if (frame == _frame) return;
+    _frame = frame;
+    _value = elapsed.inMicroseconds / 1e6;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    super.dispose();
+  }
+}
+
+/// Adds to [out], for `Canvas.drawRawPoints`, the middle of the art pixel
+/// ([x], [y]) (art pixels of [p] from the top left of [square]).
+void _points(List<double> out, Rect square, double p, double x, double y) {
+  out
+    ..add(square.left + (x + 0.5) * p)
+    ..add(square.top + (y + 0.5) * p);
+}
+
+void _drawPixels(
+  Canvas canvas,
+  List<double> points,
+  double size,
+  Color colour,
+) {
+  if (points.isEmpty) return;
+  canvas.drawRawPoints(
+    ui.PointMode.points,
+    Float32List.fromList(points),
+    Paint()
+      ..color = colour
+      ..strokeWidth = size
+      ..strokeCap = StrokeCap.square,
+  );
+}
+
+/// What the weather does to the floors in the open at [t]: darker by up to
+/// 10% in rain, with puddle glints (a 2 x 1 pixel of `#dff6fb` lit for one
+/// 80 ms frame, about one every 1.2 s a square); a light dusting of snow
+/// (single white pixels at fixed places, up to 4% of the floor). Drawn over
+/// the floors, under the grid lines and everything on them.
+void paintWeatherFloors(
+  Canvas canvas,
+  WeatherPlan plan,
+  double? t,
+  List<int> open,
+  Rect Function(int index) rectOf,
+  double cell,
+) {
+  if (t == null || open.isEmpty || plan.kind == Weather.none) return;
+  final p = cell / gridArt;
+  final dark = plan.darkAt(t);
+  if (dark > 0) {
+    final shade = Paint()..color = Color.fromRGBO(0, 0, 0, 0.10 * dark);
+    for (final s in open) {
+      canvas.drawRect(rectOf(s), shade);
+    }
+  }
+  final glints = <double>[];
+  if (plan.kind == Weather.rain && plan.fallingAt(t)) {
+    final frame = (t / 0.08).floor();
+    for (final s in open) {
+      final h = mix(s, frame);
+      if (h % 15 != 0) continue;
+      final r = rectOf(s);
+      final x = (mix(h, 1) % 30).toDouble();
+      final y = (mix(h, 2) % 31).toDouble();
+      _points(glints, r, p, x, y);
+      _points(glints, r, p, x + 1, y);
+    }
+  }
+  _drawPixels(canvas, glints, p, const Color(0xFFDFF6FB));
+  final dust = plan.dustAt(t);
+  if (dust > 0) {
+    // 4% of a square's 1024 pixels.
+    final n = (41 * dust).round();
+    final flakes = <double>[];
+    for (final s in open) {
+      final r = rectOf(s);
+      for (var i = 0; i < n; i++) {
+        final h = mix(s * 64 + i, 0xD5);
+        _points(flakes, r, p, (h % 32).toDouble(), ((h >> 8) % 32).toDouble());
+      }
+    }
+    _drawPixels(canvas, flakes, p, const Color(0xFFFFFFFF));
+  }
+}
+
+/// The rain or snow falling at [t] over the squares in the open, clipped to
+/// them: rain 8 streaks a square (a 1-pixel line leaning one pixel right
+/// over 3 down, `#aee6f5` at 70%), 6 art pixels a frame of 80 ms; snow 5
+/// flakes a square (1 x 1, or 2 x 2 for three in ten, white at 86%), one
+/// pixel a frame of 100 ms, swaying 1.5 pixels on a 2 s sine. On the art
+/// pixel of the board, from fixed hashed starts.
+void paintWeather(
+  Canvas canvas,
+  WeatherPlan plan,
+  double? t,
+  List<int> open,
+  Path openPath,
+  Rect Function(int index) rectOf,
+  double cell,
+) {
+  if (!plan.fallingAt(t) || open.isEmpty) return;
+  final p = cell / gridArt;
+  canvas
+    ..save()
+    ..clipPath(openPath);
+  if (plan.kind == Weather.rain) {
+    final frame = (t! / 0.08).floor();
+    final streaks = <double>[];
+    for (final s in open) {
+      final r = rectOf(s);
+      for (var i = 0; i < 8; i++) {
+        final h = mix(s * 8 + i, 0xA1);
+        final x = (h % 32).toDouble();
+        final y = ((((h >> 8) % 32) + frame * 6) % 32).toDouble();
+        _points(streaks, r, p, x, y);
+        _points(streaks, r, p, x, y + 1);
+        _points(streaks, r, p, x + 1, y + 2);
+        _points(streaks, r, p, x + 1, y + 3);
+      }
+    }
+    _drawPixels(canvas, streaks, p, const Color(0xB3AEE6F5));
+  } else {
+    final frame = (t! / 0.1).floor();
+    final small = <double>[];
+    final large = <double>[];
+    for (final s in open) {
+      final r = rectOf(s);
+      for (var i = 0; i < 5; i++) {
+        final h = mix(s * 5 + i, 0x5E);
+        final phase = unitOf(mix(h, 1)) * 2 * math.pi;
+        final sway = (1.5 * math.sin(math.pi * t + phase)).round();
+        final x = ((h % 32) + sway).toDouble();
+        final y = ((((h >> 8) % 32) + frame) % 32).toDouble();
+        if (h % 10 < 3) {
+          _points(large, r, p, x + 0.5, y + 0.5);
+        } else {
+          _points(small, r, p, x, y);
+        }
+      }
+    }
+    _drawPixels(canvas, small, p, const Color(0xDBFFFFFF));
+    _drawPixels(canvas, large, p * 2, const Color(0xDBFFFFFF));
+  }
+  canvas.restore();
+}
+
+/// The glint crossing an ice square at [t] (a 3-pixel diagonal of white),
+/// on every square of [ice].
+void paintGlints(
+  Canvas canvas,
+  double? t,
+  Iterable<int> ice,
+  Rect Function(int index) rectOf,
+  double cell,
+) {
+  if (t == null) return;
+  final p = cell / gridArt;
+  final points = <double>[];
+  for (final s in ice) {
+    final g = glintAt(s, t);
+    if (g == null) continue;
+    final r = rectOf(s);
+    final d = (g * 26).floor() + 2.0;
+    for (var i = 0; i < 3; i++) {
+      _points(points, r, p, d + i, d + i);
+    }
+  }
+  _drawPixels(canvas, points, p, const Color(0xFFFFFFFF));
+}
+
+/// The smoke of a chimney (or a fire outdoors) on [box] at [t]: 2 x 2 grey
+/// puffs that rise 8 art pixels from the top of the drawing and fade, one
+/// every 1.5 s, each living 2 s.
+void paintSmoke(Canvas canvas, double? t, int square, Rect box, double cell) {
+  if (t == null) return;
+  final p = cell / gridArt;
+  final phase = unitOf(mix(square, 0x5C)) * 1.5;
+  final newest = ((t + phase) / 1.5).floor();
+  for (var n = newest - 1; n <= newest; n++) {
+    final age = t + phase - n * 1.5;
+    if (age < 0 || age >= 2) continue;
+    final x = box.center.dx + (mix(square, n) % 3 - 1) * p;
+    final y = box.top + p * (1 - 4 * age);
+    canvas.drawRect(
+      Rect.fromLTWH(x - p, y - p, 2 * p, 2 * p),
+      Paint()..color = Color.fromRGBO(0xC2, 0xBC, 0xBF, 0.7 * (1 - age / 2)),
+    );
+  }
+}
+
+/// The creatures of [plan] at [t], each from its drawing under
+/// `assets/art/life/` ([drawing] null: not drawn, not shown), on the board's
+/// art pixel; never on a square [blocked] says no to (a head stands there,
+/// or a hint's mark).
+void paintLife(
+  Canvas canvas,
+  LifePlan plan,
+  double? t,
+  ui.Image? Function(String key) drawing,
+  Rect Function(int index) rectOf,
+  double cell,
+  bool Function(int square, Critter kind) blocked,
+) {
+  final p = cell / gridArt;
+  for (final c in plan.at(t)) {
+    if (blocked(c.square, c.kind)) continue;
+    final image = drawing(c.kind.drawing(c.frame));
+    if (image == null) continue;
+    final r = rectOf(c.square);
+    final foot = r.topLeft + c.foot * p;
+    final dest = Rect.fromLTWH(
+      foot.dx - 16 * p,
+      foot.dy - 32 * p,
+      32 * p,
+      32 * p,
+    );
+    canvas.save();
+    if (c.flip) {
+      canvas
+        ..translate(dest.center.dx, 0)
+        ..scale(-1, 1)
+        ..translate(-dest.center.dx, 0);
+    }
+    canvas
+      ..drawImageRect(
+        image,
+        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+        dest,
+        Paint()
+          ..filterQuality = ui.FilterQuality.none
+          ..color = Color.fromRGBO(0, 0, 0, c.alpha),
+      )
+      ..restore();
+  }
+}

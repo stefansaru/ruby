@@ -1,0 +1,715 @@
+/// How the objects of a board are laid on their squares, in the order they
+/// are drawn, with the shadows and the reflections the game makes from them
+/// (owner, 2026-12-11; docs/ArtStyle.md sections 1, 9, 10 and 11;
+/// docs/features/BoardLife.md). Taken out of `case_grid.dart` so that its
+/// painter and the shadow layer lay a drawing the same way.
+library;
+
+import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/painting.dart';
+
+import '../data/christmas.dart' show floorOf;
+import '../data/periods.dart';
+import '../data/settings.dart' show WindowWall, plankBridgeKinds;
+import '../engine/model.dart';
+import '../engine/objects.dart';
+import 'anchors.dart';
+import 'art.dart';
+import 'board_life.dart';
+import 'case_grid.dart' show GridGeometry, drawnDepth;
+import 'facing.dart';
+import 'grid_light.dart';
+
+/// The most a drawing on the art grid may rise into the square above, in
+/// art pixels (docs/ArtStyle.md 9: "up to 10").
+const int maxRise = 10;
+
+/// How far a drawing on the art grid of 32 rises above its squares, in art
+/// pixels, when it is one: [w] by [h] pixels for [across] by [down]
+/// squares, its width exactly 32 a square and its height 32 a square plus
+/// a rise of 0 to [maxRise]. Null for a drawing that is not on the grid
+/// (every drawing in use on 2026-12-11, stored at 80 a square), which keeps
+/// its old fit: 0.88 of its square, or (n - 0.1) by 0.95 for a long one.
+int? gridRise(int w, int h, int across, int down) {
+  if (w != gridArt * across) return null;
+  final rise = h - gridArt * down;
+  return rise < 0 || rise > maxRise ? null : rise;
+}
+
+/// The size of an art pixel on a square of [cell] logical pixels and a
+/// screen of [dpr] device pixels to a logical one: a whole number of device
+/// pixels where that loses at most 15% of the square (docs/ArtStyle.md 1:
+/// "the view draws an art pixel as a whole number of device pixels"), else
+/// the exact 32nd of the square.
+double artPixelOf(double cell, double dpr) {
+  final exact = cell / gridArt;
+  final device = exact * dpr;
+  final whole = device.floor();
+  if (whole >= 1 && whole / device >= 0.85) return whole / dpr;
+  return exact;
+}
+
+/// One object as it is laid on the board: its drawing, the middle and size
+/// of the drawing before it is turned, its quarter turns and mirrors, what
+/// it may not leave (its own squares; null for none) and the box it covers
+/// once turned.
+class ObjectLayout {
+  const ObjectLayout({
+    required this.image,
+    required this.centre,
+    required this.size,
+    required this.box,
+    required this.group,
+    required this.kind,
+    this.turns = 0,
+    this.flipX = false,
+    this.flipY = false,
+    this.clip,
+  });
+
+  final ui.Image image;
+  final Offset centre;
+  final Size size;
+  final int turns;
+  final bool flipX;
+  final bool flipY;
+  final Path? clip;
+
+  /// Where the drawing lies on the board, turned: its bottom is the foot
+  /// of the object (docs/ArtStyle.md 2: every object stands on its
+  /// squares' bottom).
+  final Rect box;
+
+  final List<int> group;
+  final String kind;
+}
+
+/// The objects of a case as one grid shows them, on squares of
+/// [g]'s size.
+class BoardObjects {
+  BoardObjects(
+    this.c,
+    this.g,
+    this.art, {
+    required this.wallShare,
+    this.dpr = 1,
+  });
+
+  final CaseDef c;
+  final GridGeometry g;
+  final Art? art;
+
+  /// How thick a wall is, as a share of a square (the window seat is laid
+  /// onto it).
+  final double wallShare;
+
+  /// Device pixels to a logical pixel ([artPixelOf]).
+  final double dpr;
+
+  /// The squares of the object each square is part of.
+  late final Map<int, List<int>> groups = <int, List<int>>{
+    for (final group in objectsOf(c))
+      for (final x in group) x: group,
+  };
+
+  /// Which drawing each object is shown with, by its first square.
+  late final Map<int, int> variants = variantsOf(c);
+
+  /// The period of the case's place (docs/Art.md 12.65).
+  late final Period period = periodOf(c.setting);
+
+  final Paint paint = Paint()..filterQuality = artFilter;
+
+  /// The objects of grid [grid] in the order they are drawn (owner,
+  /// 2026-12-11: "first floor, then grid lines, then objects from top to
+  /// bottom, so objects below appear on top of objects above";
+  /// docs/ArtStyle.md 9): by the row their bottom stands on, then from the
+  /// left.
+  List<List<int>> order(int grid) => _orders[grid] ??= _order(grid);
+  final Map<int, List<List<int>>> _orders = <int, List<List<int>>>{};
+
+  List<List<int>> _order(int grid) {
+    final out = <List<int>>[
+      for (final group in objectsOf(c))
+        if (c.cells[group.first].grid == grid) group,
+    ];
+    (int, int) key(List<int> group) {
+      var bottom = 0;
+      var left = 1 << 20;
+      for (final i in group) {
+        final x = c.cells[i];
+        bottom = math.max(bottom, x.row);
+        left = math.min(left, x.col);
+      }
+      return (bottom, left);
+    }
+
+    out.sort((List<int> a, List<int> b) {
+      final (ra, ka) = key(a);
+      final (rb, kb) = key(b);
+      return ra != rb ? ra.compareTo(rb) : ka.compareTo(kb);
+    });
+    return out;
+  }
+
+  /// The drawing frame of [base] at [t] for the object on [square] of
+  /// [kind]: a flame's palette swap ([Art.framesOf]), or the drawn frames
+  /// `<key>_f1`... of [key] (docs/ArtStyle.md 11). Still: [base].
+  ui.Image _framed(
+    ui.Image base,
+    String key,
+    String kind,
+    int square,
+    double? t,
+  ) {
+    if (t == null) return base;
+    final swapped = art?.framesOf(base);
+    if (swapped != null) {
+      return swapped[flickerAt(square, t) % swapped.length];
+    }
+    final drawn = <ui.Image>[];
+    for (var n = 1; ; n++) {
+      final f = art?.inPeriod('${key}_f$n', period);
+      if (f == null) break;
+      drawn.add(f);
+    }
+    if (drawn.isEmpty) return base;
+    return drawn[drawnFrameAt(kind, square, drawn.length, t)];
+  }
+
+  /// [r] moved to the device pixel grid: its left and bottom on whole
+  /// device pixels.
+  Rect _snap(Rect r) {
+    double on(double v) => (v * dpr).roundToDouble() / dpr;
+    final left = on(r.left);
+    final bottom = on(r.bottom);
+    return Rect.fromLTRB(left, bottom - r.height, left + r.width, bottom);
+  }
+
+  /// How the object [group] is laid, or null when it has no drawing (the
+  /// caller draws the placeholder tile). [t]: the seconds of the board's
+  /// life, for a flame or drawn frames; null still.
+  ObjectLayout? layout(List<int> group, {double? t}) {
+    final art = this.art;
+    if (art == null) return null;
+    final first = c.cells[group.first];
+    final name = c.kinds[first.kind].name;
+    final cell = g.cell;
+    final rect = g.rectOf(first.row, first.col);
+    if (group.length > 1) return _long(art, group, name);
+    // A plank bridge runs from bank to bank, snowy on ice (GEN-094).
+    final plank = plankBridgeKinds.contains(name)
+        ? art.plankBridge(c, group.first)
+        : null;
+    if (plank != null) {
+      return ObjectLayout(
+        image: plank,
+        centre: rect.center,
+        size: rect.size,
+        box: rect,
+        group: group,
+        kind: name,
+      );
+    }
+    final variant = variants[group.first]!;
+    final single = art.object(name, variant, period);
+    if (single != null) {
+      final key = art.objectName(name, variant, period);
+      // Its back to the nearer wall (APP-UX-016): mirrored about the square.
+      final turn = mirrorBack(c, group, key);
+      final rise = gridRise(single.width, single.height, 1, 1);
+      final Rect dest;
+      if (rise != null) {
+        // On the art grid: laid as it is, its art pixel whole where it can
+        // be, standing on the square's bottom and rising into the square
+        // above (docs/ArtStyle.md 1, 9).
+        final p = artPixelOf(cell, dpr);
+        dest = _snap(
+          Rect.fromLTRB(
+            rect.center.dx - 16 * p,
+            rect.bottom - (gridArt + rise) * p,
+            rect.center.dx + 16 * p,
+            rect.bottom,
+          ),
+        );
+      } else {
+        dest = rect.deflate(cell * 0.06);
+      }
+      return ObjectLayout(
+        image: _framed(single, key, name, group.first, t),
+        centre: dest.center,
+        size: dest.size,
+        box: dest,
+        flipX: turn,
+        group: group,
+        kind: name,
+      );
+    }
+    // A long object on one square only (a hand-written case may have one;
+    // the generator never does): its whole drawing, small.
+    final wide = art.wide(name, period);
+    if (wide == null) return null;
+    final size = Size(cell * 0.92, cell * 0.92 * wide.height / wide.width);
+    return ObjectLayout(
+      image: wide,
+      centre: rect.center,
+      size: size,
+      box: Rect.fromCenter(
+        center: rect.center,
+        width: size.width,
+        height: size.height,
+      ),
+      clip: Path()..addRect(rect),
+      group: group,
+      kind: name,
+    );
+  }
+
+  ObjectLayout? _long(Art art, List<int> group, String name) {
+    final cell = g.cell;
+    final cells = <Cell>[for (final i in group) c.cells[i]];
+    final way = lieOf(<(int, int)>[for (final y in cells) (y.row, y.col)]);
+    // Same-kind objects of a room, and touching ones, alternate their
+    // drawings (APP-UX-013). A diving board's plate on the pool's edge
+    // (GEN-050). Its back to the nearer wall (APP-UX-016).
+    final long = art.long(
+      name,
+      way,
+      variants[group.first]!,
+      mirror: mirrorAlong(c, group),
+      back: (String d) => mirrorBack(c, group, d),
+      period: period,
+    );
+    if (long == null) return null;
+    var box = g.rectOf(cells.first.row, cells.first.col);
+    for (final y in cells) {
+      box = box.expandToInclude(g.rectOf(y.row, y.col));
+    }
+    // A drawing made for this way is laid as it is; the first drawing of
+    // the object (lying across, or with its empty quarter at the top
+    // right) is turned to it.
+    final turned = long.turns.isOdd;
+    final image = long.image;
+    // On the art grid, in the drawing's own frame (before its turns).
+    final (int across, int down) = way.corner
+        ? (2, 2)
+        : (way == Lie.h || turned)
+        ? (group.length, 1)
+        : (1, group.length);
+    final rise = gridRise(image.width, image.height, across, down);
+    final onGrid = rise != null && (rise == 0 || long.turns == 0);
+    final Size size;
+    var centre = box.center;
+    if (onGrid) {
+      final p = artPixelOf(cell, dpr);
+      size = Size(image.width * p, image.height * p);
+      centre -= Offset(0, rise * p / 2);
+    } else {
+      final along = way.corner ? cell * 1.94 : cell * (group.length - 0.1);
+      final deep = cell * (drawnDepth[name] ?? 0.95);
+      size = way.corner
+          ? Size(along, along)
+          : (way == Lie.h || turned)
+          ? Size(along, deep)
+          : Size(deep, along);
+    }
+    // Only on its own squares: the empty quarter of a corner object is
+    // another square, which may hold something else (owner, 2026-12-02, a
+    // towel drawn over a corner bench's edge); a rise above them.
+    final own = Path();
+    for (final y in cells) {
+      own.addRect(g.rectOf(y.row, y.col));
+    }
+    if (onGrid && rise > 0) {
+      final p = artPixelOf(cell, dpr);
+      own.addRect(
+        Rect.fromLTRB(box.left, box.top - rise * p, box.right, box.top),
+      );
+    }
+    // A window seat laid onto its wall (APP-UX-016, owner 2026-12-06):
+    // moved until the couch's back touches the wall line, its window drawn
+    // over the line and past it ("Spill past the wall").
+    final onWall = windowSeatShift(c, group, long.name, wallShare);
+    if (onWall != null) {
+      final by = onWall.by * cell;
+      final reach = onWall.reach * cell;
+      final (Offset move, Rect strip) = switch (onWall.wall) {
+        WindowWall.top => (
+          Offset(0, -by),
+          Rect.fromLTRB(box.left, box.top - reach, box.right, box.top),
+        ),
+        WindowWall.left => (
+          Offset(-by, 0),
+          Rect.fromLTRB(box.left - reach, box.top, box.left, box.bottom),
+        ),
+        WindowWall.right => (
+          Offset(by, 0),
+          Rect.fromLTRB(box.right, box.top, box.right + reach, box.bottom),
+        ),
+      };
+      centre += move;
+      own.addRect(strip);
+    }
+    final shown = long.turns.isOdd ? Size(size.height, size.width) : size;
+    return ObjectLayout(
+      image: image,
+      centre: centre,
+      size: size,
+      box: Rect.fromCenter(
+        center: centre,
+        width: shown.width,
+        height: shown.height,
+      ),
+      turns: long.turns,
+      flipX: long.flipX,
+      flipY: long.flipY,
+      clip: own,
+      group: group,
+      kind: name,
+    );
+  }
+
+  /// Draws [l] on [canvas], with [with_] (a silhouette's colour filter) or
+  /// the plain paint of the drawings.
+  void paintLayout(Canvas canvas, ObjectLayout l, [Paint? with_]) {
+    canvas.save();
+    final clip = l.clip;
+    if (clip != null) canvas.clipPath(clip);
+    canvas
+      ..translate(l.centre.dx, l.centre.dy)
+      ..rotate(l.turns * math.pi / 2)
+      ..scale(l.flipX ? -1 : 1, l.flipY ? -1 : 1)
+      ..drawImageRect(
+        l.image,
+        Rect.fromLTWH(
+          0,
+          0,
+          l.image.width.toDouble(),
+          l.image.height.toDouble(),
+        ),
+        Rect.fromCenter(
+          center: Offset.zero,
+          width: l.size.width,
+          height: l.size.height,
+        ),
+        with_ ?? paint,
+      )
+      ..restore();
+  }
+}
+
+/// The way of the light from the top left, outdoors and in a room with no
+/// light of its own: right and down (docs/ArtStyle.md 10.1).
+const Offset sunWay = Offset(0.55, 0.835);
+
+/// How a shadow lies at [foot] (the middle of an object's lowest row) lit
+/// from the nearest of [sources] (points on the same art grid): the unit
+/// way from the light to the foot and the push, 4 art pixels; with no
+/// source, or one on the foot itself, [sunWay] and 3 (docs/ArtStyle.md
+/// 10.2, step 2).
+(Offset, double) shadowWay(Offset foot, List<Offset> sources) {
+  Offset? best;
+  for (final s in sources) {
+    if (best == null || (foot - s).distance < (foot - best).distance) best = s;
+  }
+  if (best == null) return (sunWay, 3);
+  final d = foot - best;
+  if (d.distance < 1) return (sunWay, 3);
+  return (d / d.distance, 4);
+}
+
+/// The points of light of grid [gridIndex] of [c] by area, in art pixels
+/// of a board of 32 a square (docs/ArtStyle.md 10.1): each window that
+/// lets the day in (APP-UX-037, GEN-087), at the middle of its wall; each
+/// lamp at its light: the floor lamp's shade (16, -4) from its square's
+/// top left, the reading lamp's (16, 12), any other light (a fire, a
+/// candle, the fir tree) at the middle of its drawing's squares. A light
+/// lights only its own room. None in the open: the day comes from the top
+/// left there.
+Map<int, List<Offset>> lightPoints(CaseDef c, GridLight light, int gridIndex) {
+  final out = <int, List<Offset>>{};
+  const a = 32.0;
+  Rect? boxOf(List<int> group) {
+    Rect? box;
+    for (final i in group) {
+      final x = c.cells[i];
+      if (x.grid != gridIndex) continue;
+      final r = Rect.fromLTWH(x.col * a, x.row * a, a, a);
+      box = box == null ? r : box.expandToInclude(r);
+    }
+    return box;
+  }
+
+  bool open(int area) => (light.levels[area] ?? Shade.open) == Shade.open;
+  for (final (group, side) in light.daylight) {
+    final box = boxOf(group);
+    final area = c.cells[group.first].area;
+    if (box == null || open(area)) continue;
+    (out[area] ??= <Offset>[]).add(switch (side) {
+      Side.north => box.topCenter,
+      Side.south => box.bottomCenter,
+      Side.west => box.centerLeft,
+      Side.east => box.centerRight,
+    });
+  }
+  for (final group in light.lights) {
+    final box = boxOf(group);
+    final first = c.cells[group.first];
+    if (box == null || open(first.area)) continue;
+    final kind = c.kinds[first.kind].name;
+    (out[first.area] ??= <Offset>[]).add(switch (kind) {
+      'floor lamp' => box.topLeft + const Offset(16, -4),
+      'reading lamp' => box.topLeft + const Offset(16, 12),
+      _ => box.center,
+    });
+  }
+  return out;
+}
+
+/// The map that lays an object's outline as its shadow (docs/ArtStyle.md
+/// 10.2, step 3): a pixel at height t above the [foot] line (of a drawing
+/// [height] tall) goes to (x + 8 (t / height) u.x + k u.x, foot - 0.5 t +
+/// k u.y): flattened to half its height over its own foot, its tip leaning
+/// up to 8 pixels away from the light, the whole pushed k away.
+Float64List shadowMatrix(double foot, double height, Offset u, double k) {
+  final s = height <= 0 ? 0.0 : 8 * u.dx / height;
+  return Float64List.fromList(<double>[
+    1, 0, 0, 0, //
+    -s, 0.5, 0, 0, //
+    0, 0, 1, 0, //
+    s * foot + k * u.dx, 0.5 * foot + k * u.dy, 0, 1,
+  ]);
+}
+
+/// The ink of the shadows (docs/ArtStyle.md 4 and 10).
+const Color shadowInk = Color(0xFF1C0F1A);
+
+/// How dark a shadow is at its foot (docs/ArtStyle.md 10.2, step 4); it
+/// fades to 0.55 of that at its tip.
+const double shadowAlpha = 0.34;
+
+/// How opaque a reflection is at its foot, and how far it fades out on ice
+/// and on water, in art pixels (docs/ArtStyle.md 11).
+const double reflectionAlpha = 0.30;
+const int iceReach = 16;
+const int waterReach = 12;
+
+/// Draws a reflection with [draw] (the thing as it stands) flipped top to
+/// bottom about [foot], in [band] (the strip under the foot, as wide as
+/// the thing and a little more), clipped to [floor] (the ice or water
+/// squares), [reflectionAlpha] at the foot fading to nothing over [reach]
+/// art pixels of [p]. Still ([wave] null): one flipped copy (ice). On
+/// water: each row shifted sideways by round(sin(2 pi (row / 5 + wave /
+/// 1.2 s))) art pixels and every third row left out (docs/ArtStyle.md 11).
+void paintReflection(
+  Canvas canvas, {
+  required double foot,
+  required Rect band,
+  required Path floor,
+  required double p,
+  required int reach,
+  required void Function(Canvas canvas) draw,
+  double? wave,
+}) {
+  canvas
+    ..saveLayer(
+      band,
+      Paint()..color = const Color.fromRGBO(0, 0, 0, reflectionAlpha),
+    )
+    ..clipPath(floor);
+  void flipped(Rect strip, double dx) {
+    canvas
+      ..save()
+      ..clipRect(strip)
+      ..translate(dx, 2 * foot)
+      ..scale(1, -1);
+    draw(canvas);
+    canvas.restore();
+  }
+
+  if (wave == null) {
+    flipped(band, 0);
+  } else {
+    for (var r = 0; r < reach; r++) {
+      if (r % 3 == 2) continue;
+      final dx = math.sin(2 * math.pi * (r / 5 + wave / 1.2)).round() * p;
+      flipped(
+        Rect.fromLTRB(band.left, foot + r * p, band.right, foot + (r + 1) * p),
+        dx,
+      );
+    }
+  }
+  canvas
+    ..drawRect(
+      band,
+      Paint()
+        ..blendMode = BlendMode.dstIn
+        ..shader = ui.Gradient.linear(
+          Offset(0, foot),
+          Offset(0, foot + reach * p),
+          const <Color>[Color(0xFF000000), Color(0x00000000)],
+        ),
+    )
+    ..restore();
+}
+
+/// The squares (as one path) of the areas of [c] on grid [gridIndex] whose
+/// floor is [floor], on squares of [g].
+Path floorPath(CaseDef c, int gridIndex, GridGeometry g, String floor) {
+  final path = Path();
+  for (final x in c.cells) {
+    if (x.grid != gridIndex) continue;
+    if (floorOf(c.areas[x.area].name, c.setting) != floor) continue;
+    path.addRect(g.rectOf(x.row, x.col));
+  }
+  return path;
+}
+
+/// What the game makes from a board's drawings once (docs/ArtStyle.md 10
+/// and 11): the shadows of every standing object, and the reflections of
+/// the objects on ice, each one picture on the art grid of 32 a square,
+/// laid over the board by the painter. Null where there is none.
+class BoardCast {
+  const BoardCast(this.shadows, this.ice, this.size);
+
+  /// The shadows in ink, opaque at their foot: the painter lays them at
+  /// [shadowAlpha], so where two overlap they never darken past it.
+  final ui.Image? shadows;
+
+  /// The still reflections on ice, already at [reflectionAlpha].
+  final ui.Image? ice;
+
+  /// The board in art pixels.
+  final Size size;
+
+  static final Expando<Map<int, (Art, BoardCast)>> _made =
+      Expando<Map<int, (Art, BoardCast)>>();
+
+  /// The cast of grid [gridIndex] of [c] with [art], made on the first ask
+  /// and kept with the case (a board of 12 x 12 makes it once, not every
+  /// frame).
+  static BoardCast of(
+    CaseDef c,
+    int gridIndex,
+    Art art,
+    GridLight light,
+    double wallShare,
+  ) {
+    final byGrid = _made[c] ??= <int, (Art, BoardCast)>{};
+    final known = byGrid[gridIndex];
+    if (known != null && identical(known.$1, art)) return known.$2;
+    final made = _make(c, gridIndex, art, light, wallShare);
+    byGrid[gridIndex] = (art, made);
+    return made;
+  }
+
+  static BoardCast _make(
+    CaseDef c,
+    int gridIndex,
+    Art art,
+    GridLight light,
+    double wallShare,
+  ) {
+    final grid = c.grids[gridIndex];
+    final w = grid.cols * gridArt;
+    final h = grid.rows * gridArt;
+    final g = GridGeometry(
+      grid,
+      Size(w.toDouble(), h.toDouble()),
+      numbers: false,
+    );
+    final objects = BoardObjects(c, g, art, wallShare: wallShare);
+    final points = lightPoints(c, light, gridIndex);
+    final rooms = <int, Path>{};
+    Path roomOf(int area) => rooms.putIfAbsent(area, () {
+      final path = Path();
+      for (final x in c.cells) {
+        if (x.grid == gridIndex && x.area == area) {
+          path.addRect(g.rectOf(x.row, x.col));
+        }
+      }
+      return path;
+    });
+    final ice = floorPath(c, gridIndex, g, 'ice');
+    final shadowRecorder = ui.PictureRecorder();
+    final shade = Canvas(shadowRecorder);
+    final iceRecorder = ui.PictureRecorder();
+    final glass = Canvas(iceRecorder);
+    final silhouette = Paint()
+      ..filterQuality = artFilter
+      ..colorFilter = const ColorFilter.mode(shadowInk, BlendMode.srcIn);
+    var shadows = 0;
+    var reflections = 0;
+    final all = Rect.fromLTWH(0, 0, w.toDouble(), h.toDouble());
+    for (final group in objects.order(gridIndex)) {
+      final first = c.cells[group.first];
+      final kind = c.kinds[first.kind].name;
+      if (flatKinds.contains(kind)) continue;
+      final floor = floorOf(c.areas[first.area].name, c.setting);
+      final l = objects.layout(group);
+      if (l == null) continue;
+      final foot = l.box.bottom;
+      if (floor == 'ice') {
+        // On ice the reflection takes the shadow's place.
+        reflections++;
+        paintReflection(
+          glass,
+          foot: foot,
+          band: Rect.fromLTRB(
+            l.box.left - 2,
+            foot,
+            l.box.right + 2,
+            foot + iceReach,
+          ),
+          floor: ice,
+          p: 1,
+          reach: iceReach,
+          draw: (Canvas canvas) => objects.paintLayout(canvas, l),
+        );
+        continue;
+      }
+      if (floor == 'water') continue;
+      final open = (light.levels[first.area] ?? Shade.open) == Shade.open;
+      final (u, k) = shadowWay(
+        Offset(l.box.center.dx, foot),
+        open ? const <Offset>[] : points[first.area] ?? const <Offset>[],
+      );
+      shadows++;
+      shade
+        ..save()
+        ..clipPath(roomOf(first.area))
+        ..saveLayer(all, Paint())
+        ..save()
+        ..transform(shadowMatrix(foot, l.box.height, u, k));
+      objects.paintLayout(shade, l, silhouette);
+      // Darkest at the foot, 0.55 of that at the tip (step 4).
+      shade
+        ..restore()
+        ..drawRect(
+          all,
+          Paint()
+            ..blendMode = BlendMode.dstIn
+            ..shader = ui.Gradient.linear(
+              Offset(0, foot + k * u.dy),
+              Offset(0, foot - 0.5 * l.box.height + k * u.dy),
+              const <Color>[Color(0xFF000000), Color(0x8C000000)],
+            ),
+        )
+        ..restore()
+        ..restore();
+    }
+    final shadowPicture = shadowRecorder.endRecording();
+    final icePicture = iceRecorder.endRecording();
+    final cast = BoardCast(
+      shadows == 0 ? null : shadowPicture.toImageSync(w, h),
+      reflections == 0 ? null : icePicture.toImageSync(w, h),
+      Size(w.toDouble(), h.toDouble()),
+    );
+    shadowPicture.dispose();
+    icePicture.dispose();
+    return cast;
+  }
+}

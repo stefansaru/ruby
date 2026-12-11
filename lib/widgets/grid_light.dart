@@ -131,9 +131,8 @@ class GridLight {
         seats.add((group, side));
       }
     }
-    bool onSeat(int cell, Side side) => seats.any(
-      (seat) => seat.$2 == side && seat.$1.contains(cell),
-    );
+    bool onSeat(int cell, Side side) =>
+        seats.any((seat) => seat.$2 == side && seat.$1.contains(cell));
     // A window lights the darker of its two sides from the brighter: a
     // room from the garden or the grid's edge, a kitchen from its balcony.
     final daylight = <(List<int>, Side)>[];
@@ -249,8 +248,11 @@ void paintShade(
   CaseDef c,
   int gridIndex,
   double cell,
-  Rect Function(int row, int col) rectOf,
-) {
+  Rect Function(int row, int col) rectOf, {
+  // The lamps' glow breathes by 3% either way while the board lives
+  // (docs/ArtStyle.md 11, `breathAt`); 1 still.
+  double breath = 1,
+}) {
   if (light.isEmpty) return;
   Shade levelOf(int area) => light.levels[area] ?? Shade.open;
   final squares = <(Rect, Shade)>[];
@@ -302,9 +304,7 @@ void paintShade(
         ? box.width
         : box.height;
     final beyond = c.neighbor(group.first, side);
-    final target = beyond < 0
-        ? Shade.open
-        : levelOf(c.cells[beyond].area);
+    final target = beyond < 0 ? Shade.open : levelOf(c.cells[beyond].area);
     lamps.add((
       middle,
       cell * dayReach + (along - cell) / 2,
@@ -370,7 +370,7 @@ void paintShade(
         reach,
         Paint()
           ..shader = ui.Gradient.radial(centre, reach, <Color>[
-            const Color(lampGlowColour).withValues(alpha: glow),
+            const Color(lampGlowColour).withValues(alpha: glow * breath),
             const Color(lampGlowColour).withValues(alpha: 0),
           ]),
       )

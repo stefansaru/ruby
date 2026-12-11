@@ -1,0 +1,67 @@
+# APP-UX-038 — The Board Drawn to the Style Guide: Objects Row by Row and Heads Last, Shadows Shaped and Lit, Reflections on Ice and Water, Floats, Flames, Creatures and Weather, Still With Reduced Motion
+
+**Tags:** UX, Look, Grid, Art, Motion
+**Status:** 🟡 Built, not judged on a phone (2026-12-11; every rule below ruled by the owner that day, the numbers the style guide's)
+**Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
+**NORM Sources:** (derived; no normative register exists yet)
+
+## Requirement
+The board draws the view's part of the style guide (docs/ArtStyle.md sections 1, 9, 10 and 11; the
+whole account in [features/BoardLife.md](../../../features/BoardLife.md)):
+
+1. **The order** (owner, 2026-12-11: "first floor, then grid lines, then objects from top to bottom,
+   so objects below appear on top of objects above"; by multiple choice, "heads drawn last"): floors
+   and their reflections; grid lines and walls; the shadows; the objects row by row from the top,
+   each by the row its bottom stands on, from the left; then every head; the crosses, marks and tabs
+   after (APP-UX-008).
+2. **The art grid**: a drawing whose size is 32 art pixels a square (and up to 10 more in height) is
+   laid as it is, on its squares' bottom, rising into the square above; its art pixel is a whole
+   number of device pixels where that keeps 85% of the square. Every other drawing keeps its fit.
+3. **The shadows** (owner, by multiple choice: "Shaped, lit by sources"): each standing object's own
+   outline, flattened, leaning away from the nearest window or lamp of its room (the top left
+   outdoors and in a room with none), ink at 0.34 fading to 0.55 of that at the tip, clipped to the
+   room, one layer under the objects, made once per case. None under flat things, heads, or on ice
+   and water.
+4. **Reflections** (owner, by multiple choice: "ice and water"; on round 3, "heads reflect too"): a
+   still flipped copy at 0.30 fading over 16 art pixels under every object and drawn piece on ice; a
+   wavy one over 12 under every float and piece on water.
+5. **What moves**: floats bob 1 art pixel over 2.4 s; flames flicker by their own pixels; water
+   shimmers; ice glints; lamps breathe 3%; chimneys smoke; drawn frames play by the guide's timings;
+   a sparrow, a butterfly, a bee or a snail visits the plants outdoors (at most one an area and three
+   a board, never on a square with a head or a hint's mark); rain or snow falls now and then on the
+   areas in the open only, by mode (Christmas snow in about two cases of three; Detective and Cats one
+   in five, spells of 6 to 12 s), seeded by the case's id, the floors darker in rain with glints, a
+   dusting while it snows.
+6. **The Motion switch** (APP-UX-020: the phone's reduced motion; "no new entry"): with it, nothing
+   of 5 moves or shows. The tests' boards are still unless a test gives the grid its seconds
+   (`BoardLife.allowed`, turned on by the app's `main` only).
+
+## Why
+The owner's rulings of 2026-12-11 on the style guide and its pilot (TODO.md: "A style guide for the
+drawings", "The drawing order on the board", "Pilot round 2's verdict", "Pilot round 3's verdict",
+"More small animations", "Reflections on ice, weather outdoors"). The numbers are the guide's
+(docs/ArtStyle.md 10.2 and 11), which the owner approved on round 3 ("shadows look fine", "the rain
+and snow are fine", the amounts "both OK").
+
+## Acceptance Criteria
+- [x] A head is drawn after a tall object that rises into its square; the objects in row order (`test/widgets/board_life_test.dart`)
+- [x] A drawing on the art grid is laid as it is with its rise; one at 80 a square keeps its fit (`test/widgets/board_life_test.dart`)
+- [x] A shadow leans away from a window and toward it when a lamp on the other side is nearer; outdoors from the top left (`test/widgets/board_life_test.dart`)
+- [x] On ice a reflection and no shadow, a head reflecting too (`test/widgets/board_life_test.dart`)
+- [x] Weather seeded by the case, at the guide's rates, only on the squares in the open (`test/widgets/board_life_test.dart`)
+- [x] With motion off no creature, no bob, no weather; the clock does not start with reduced motion or in a test (`test/widgets/board_life_test.dart`)
+- [x] Pictures: `output/scratch/more21/board_life/` (`test/widgets/board_life_shots_test.dart`)
+- [ ] Judged on a phone by the owner, and the cost on a low-end phone looked at
+
+## Implementation
+`lib/widgets/board_objects.dart`, `lib/widgets/board_life.dart`, `lib/widgets/life_frames.dart`,
+the painter of `lib/widgets/case_grid.dart`, `Art.framesOf` and `Art.blinkOf` in
+`lib/widgets/art.dart`, the `breath` of `paintShade` in `lib/widgets/grid_light.dart`, the clock in
+`lib/screens/case_motion.dart`, `BoardLife.allowed` in `lib/main.dart`; the creatures' drafts in
+`assets/art/life/`.
+
+## Related Requirements
+- [APP-UX-008](APP-UX-008.md) — the order of the board
+- [APP-UX-020](APP-UX-020.md) — motion, still with reduced motion
+- [APP-UX-037](APP-UX-037.md) — the shade, the lamps and windows whose light the shadows follow
+- [APP-UX-014](APP-UX-014.md) — heads at 90% of a square
