@@ -499,8 +499,8 @@ solution A=1:1:3 B=1:2:2 D=1:3:1
     BoardLife.allowed.value = false;
   });
 
-  test('APP-UX-038 a flame flickers by its own pixels, water shimmers by '
-      'its own, and each state is fixed by the square and the time', () {
+  test('APP-UX-038 a flame flickers by its own pixels, a waterfall falls '
+      'by its own, and each state is fixed by the square and the time', () {
     final rgba = Uint8List.fromList(<int>[
       0xF5, 0xC9, 0x4A, 0xFF, // brass light
       0xE8, 0x50, 0x4A, 0xFF, // red light
@@ -512,19 +512,15 @@ solution A=1:1:3 B=1:2:2 D=1:3:1
     expect(frames[2].sublist(0, 3), <int>[0xC9, 0x8A, 0x1E]);
     expect(frames[1].sublist(8, 11), <int>[0x10, 0x20, 0x30]);
     expect(flameFrames(Uint8List.fromList(<int>[0, 0, 0, 255])), isNull);
-    final water = shimmerFrame(
-      Uint8List.fromList(<int>[0xAE, 0xE6, 0xF5, 0xFF, 0x3F, 0xA2, 0xD6, 0xFF]),
-    )!;
-    expect(water, <int>[0x3F, 0xA2, 0xD6, 0xFF, 0xAE, 0xE6, 0xF5, 0xFF]);
     expect(flickerAt(5, 1.234), flickerAt(5, 1.234));
     expect(flickerAt(5, null), 0);
-    expect(shimmerAt(0.1), 0);
-    expect(shimmerAt(0.8), 1);
     expect(breathAt(null), 1);
     expect(breathAt(0.75), closeTo(1.03, 1e-9));
     expect(Art.framesKind('objects/candle_2'), 'flame');
     expect(Art.framesKind('vintage/objects/stove'), 'flame');
-    expect(Art.framesKind('floors/water'), 'water');
+    expect(Art.framesKind('objects/waterfall'), 'falls');
+    // The water floor blinks no more (owner, 2026-12-11): no frames.
+    expect(Art.framesKind('floors/water'), isNull);
     expect(Art.framesKind('objects/chair'), isNull);
   });
 }

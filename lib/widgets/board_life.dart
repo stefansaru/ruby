@@ -1,7 +1,7 @@
 /// The life of the board (owner, 2026-12-11, docs/ArtStyle.md section 11;
 /// docs/features/BoardLife.md): what moves on a board while a case is
 /// played, apart from the motions of APP-UX-020. Floats bob, flames
-/// flicker, water shimmers, ice glints, lamps breathe, smoke rises, small
+/// flicker, calm waves drift on the water, train cars sway, ice glints, lamps breathe, smoke rises, small
 /// creatures visit the plants outdoors, and now and then rain or snow falls
 /// on the areas in the open.
 ///
@@ -20,7 +20,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/scheduler.dart';
 
-import '../data/christmas.dart' show floorOf;
+import '../data/christmas.dart' show findSetting, floorOf;
+import '../data/layout.dart' show TrainLayout;
 import '../data/settings.dart' show lightKinds;
 import '../engine/model.dart';
 import '../engine/objects.dart';
@@ -108,6 +109,12 @@ const Set<String> fireKinds = <String>{
   'bread oven',
 };
 
+/// What plays its moving water in frames (docs/ArtStyle.md 11): drawn
+/// frames where they exist (`<name>_f1.png`...), else, for the waterfall,
+/// its water scrolled down by code (`fallFrames`, owner 2026-12-11: "In
+/// Case 86 Easy we should have an animation for the waterfall").
+const Set<String> fallKinds = <String>{'waterfall', 'fountain'};
+
 /// Where a sparrow sits: the crown of a tree or a hedge.
 const Set<String> crownKinds = <String>{
   'tree',
@@ -148,9 +155,66 @@ int bobAt(int square, double? t) {
   return math.sin(2 * math.pi * t / bobPeriod + phase).round();
 }
 
-/// Which of the two states of the water's shimmer shows at [t]: 700 ms
-/// each. Still: the first.
-int shimmerAt(double? t) => t == null ? 0 : (t / 0.7).floor() % 2;
+/// How long a train car takes to sway across and back, in seconds: slower
+/// than a float's bob ([bobPeriod]; owner, 2026-12-11: "the train area
+/// that is linear could bob, similar to how a boat bobs, perhaps
+/// gentler"; settled the same day: the whole cars sway at once).
+const double swayPeriod = 4.0;
+
+/// How far one car's sway lags the car before it, in radians: a little
+/// out of step, as cars on one track are.
+const double swayLag = 0.7;
+
+/// The cars of a train (a place laid out as a [TrainLayout], GEN-092: the
+/// Train, the Snow Train, the Steam Train), by area index, each with its
+/// place along the train from 0: the areas indoors of the place on grid
+/// [gridIndex], ordered along the grid's longer side. Empty for any other
+/// place.
+Map<int, int> trainCars(CaseDef c, int gridIndex) {
+  final setting = findSetting(c.setting);
+  if (setting == null || setting.layout is! TrainLayout) {
+    return const <int, int>{};
+  }
+  final indoor = <String, bool>{
+    for (final a in setting.areas) a.name: a.indoor,
+    for (final a in setting.awaitedAreas) a.name: a.indoor,
+  };
+  final grid = c.grids[gridIndex];
+  final alongRows = grid.cols >= grid.rows;
+  final first = <int, int>{};
+  for (final x in c.cells) {
+    if (x.grid != gridIndex || !(indoor[c.areas[x.area].name] ?? false)) {
+      continue;
+    }
+    final along = alongRows ? x.col : x.row;
+    first[x.area] = math.min(first[x.area] ?? along, along);
+  }
+  final cars = first.keys.toList()
+    ..sort((int a, int b) => first[a]!.compareTo(first[b]!));
+  return <int, int>{for (var i = 0; i < cars.length; i++) cars[i]: i};
+}
+
+/// How far car number [car] of a train has swayed at [t], in art pixels
+/// across the track: a smooth sine of [swayPeriod], at most 1, each car
+/// [swayLag] behind the one before. Still: 0.
+double swayAt(int car, double? t) =>
+    t == null ? 0 : math.sin(2 * math.pi * t / swayPeriod - car * swayLag);
+
+/// The sway of every car of grid [gridIndex] of [c] at [t], by area, in
+/// art pixels: across the train (up and down when it runs along the
+/// rows). Empty when still or not a train: the outdoors beside the cars
+/// (the platform, the field) never sways.
+Map<int, Offset> swayOf(CaseDef c, int gridIndex, double? t) {
+  if (t == null) return const <int, Offset>{};
+  final cars = trainCars(c, gridIndex);
+  if (cars.isEmpty) return const <int, Offset>{};
+  final grid = c.grids[gridIndex];
+  final alongRows = grid.cols >= grid.rows;
+  return <int, Offset>{
+    for (final MapEntry(key: area, value: n) in cars.entries)
+      area: alongRows ? Offset(0, swayAt(n, t)) : Offset(swayAt(n, t), 0),
+  };
+}
 
 /// Which of the three states of a flame shows at [t] on [square]: each
 /// lasts 120 to 200 ms (fixed per square), the next drawn at random. Still:
@@ -451,9 +515,9 @@ CritterAt _at(LifeSpot s, int frame, Offset foot, bool flip, double alpha) => (
 );
 
 /// What on one case moves at all, and so how often its board is drawn
-/// again: 40 ms while weather, a creature or a flame may move (their frames
-/// are 80 to 200 ms), 100 ms for the slow ones (a bob, a shimmer, a glint,
-/// a breath, smoke), never for a board with nothing that moves. The
+/// again: 40 ms while weather, a creature, a flame or falling water may
+/// move (their frames are 80 to 200 ms), 100 ms for the slow ones (a bob,
+/// the waves, a glint, a breath, smoke, a train's sway), never for a board with nothing that moves. The
 /// shortest step keeps the repaints of a still-looking board to what its
 /// life needs (performance: a board of 12 x 12 on a low-end phone).
 Duration? lifeStep(CaseDef c, Mode mode) {
@@ -465,7 +529,9 @@ Duration? lifeStep(CaseDef c, Mode mode) {
     for (final x in c.cells)
       if (x.kind >= 0) c.kinds[x.kind].name,
   };
-  if (kinds.any(fireKinds.contains)) return const Duration(milliseconds: 40);
+  if (kinds.any(fireKinds.contains) || kinds.any(fallKinds.contains)) {
+    return const Duration(milliseconds: 40);
+  }
   for (var g = 0; g < c.grids.length; g++) {
     if (!LifePlan.of(c, g).isEmpty) return const Duration(milliseconds: 40);
   }
@@ -473,6 +539,9 @@ Duration? lifeStep(CaseDef c, Mode mode) {
   if (floors.contains('water') || floors.contains('ice')) slow = true;
   if (kinds.any(lightKinds.contains) || kinds.contains('chimney')) slow = true;
   if (kinds.any(floatKinds.contains)) slow = true;
+  for (var g = 0; g < c.grids.length; g++) {
+    if (trainCars(c, g).isNotEmpty) slow = true;
+  }
   return slow ? const Duration(milliseconds: 100) : null;
 }
 

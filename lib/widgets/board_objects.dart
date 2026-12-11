@@ -14,6 +14,7 @@ import 'package:flutter/painting.dart';
 import '../data/christmas.dart' show floorOf;
 import '../data/periods.dart';
 import '../data/settings.dart' show WindowWall, plankBridgeKinds;
+import '../data/table_tops.dart';
 import '../engine/model.dart';
 import '../engine/objects.dart';
 import 'anchors.dart';
@@ -22,6 +23,10 @@ import 'board_life.dart';
 import 'case_grid.dart' show GridGeometry, drawnDepth;
 import 'facing.dart';
 import 'grid_light.dart';
+
+/// How large the top of a blank table is drawn, as a share of a square
+/// (docs/Art.md 12.62: "about half a square").
+const double topShare = 0.5;
 
 /// The most a drawing on the art grid may rise into the square above, in
 /// art pixels (docs/ArtStyle.md 9: "up to 10").
@@ -68,7 +73,14 @@ class ObjectLayout {
     this.flipX = false,
     this.flipY = false,
     this.clip,
+    this.top,
+    this.topRect,
   });
+
+  /// The thing laid on a blank table ([Art.top]) and where, upright; null
+  /// for anything else.
+  final ui.Image? top;
+  final Rect? topRect;
 
   final ui.Image image;
   final Offset centre;
@@ -166,18 +178,81 @@ class BoardObjects {
     double? t,
   ) {
     if (t == null) return base;
-    final swapped = art?.framesOf(base);
-    if (swapped != null) {
-      return swapped[flickerAt(square, t) % swapped.length];
-    }
+    // Drawn frames first: a waterfall's `_f1`... replace its code-made
+    // fall once they are drawn (owner, 2026-12-11).
     final drawn = <ui.Image>[];
     for (var n = 1; ; n++) {
       final f = art?.inPeriod('${key}_f$n', period);
       if (f == null) break;
       drawn.add(f);
     }
-    if (drawn.isEmpty) return base;
-    return drawn[drawnFrameAt(kind, square, drawn.length, t)];
+    if (drawn.isNotEmpty) {
+      return drawn[drawnFrameAt(kind, square, drawn.length, t)];
+    }
+    final swapped = art?.framesOf(base);
+    if (swapped == null) return base;
+    if (fallKinds.contains(kind)) {
+      return swapped[drawnFrameAt(kind, square, swapped.length, t)];
+    }
+    return swapped[flickerAt(square, t) % swapped.length];
+  }
+
+  /// The tops laid on the blank tables (TODO 332, `table_tops.dart`): for
+  /// each table object by its first square, the top's drawing, the n-th
+  /// table of its room taking the n-th top of the room's list round and
+  /// round (the first preferred) among those drawn. None for a table whose
+  /// room's tops are none of them drawn: that table keeps its own drawing.
+  late final Map<int, ui.Image> _tops = () {
+    final art = this.art;
+    final out = <int, ui.Image>{};
+    if (art == null) return out;
+    final seen = <int, int>{};
+    for (final group in objectsOf(c)) {
+      final first = c.cells[group.first];
+      if (!tableKinds.contains(c.kinds[first.kind].name)) continue;
+      final room = c.areas[first.area].name;
+      final names = tableTops[room] ?? defaultTops;
+      final n = seen[first.area] = (seen[first.area] ?? -1) + 1;
+      for (var i = 0; i < names.length; i++) {
+        final top = art.top(names[(n + i) % names.length], period);
+        if (top != null) {
+          out[group.first] = top;
+          break;
+        }
+      }
+    }
+    return out;
+  }();
+
+  /// Where the top of a blank table lies ([ObjectLayout.topRect]): about
+  /// half a square, on the middle of the table's top, which is the middle
+  /// of the drawing's visible part a little up from it ([Art.figureBox];
+  /// the whole drawing where it was not measured), turned and mirrored as
+  /// the drawing is; the top itself is never turned.
+  Rect _topRect(
+    ui.Image image,
+    Offset centre,
+    Size size,
+    int turns,
+    bool flipX,
+    bool flipY,
+  ) {
+    final box = art?.figureBox(image) ?? const Rect.fromLTRB(0, 0, 1, 1);
+    var d = Offset(
+      (box.center.dx - 0.5) * size.width,
+      (box.top + 0.45 * box.height - 0.5) * size.height,
+    );
+    if (flipX) d = Offset(-d.dx, d.dy);
+    if (flipY) d = Offset(d.dx, -d.dy);
+    for (var k = 0; k < turns % 4; k++) {
+      d = Offset(-d.dy, d.dx);
+    }
+    final side = g.cell * topShare;
+    return Rect.fromCenter(
+      center: centre + d - Offset(0, side * 0.2),
+      width: side,
+      height: side,
+    );
   }
 
   /// [r] moved to the device pixel grid: its left and bottom on whole
@@ -215,9 +290,14 @@ class BoardObjects {
       );
     }
     final variant = variants[group.first]!;
-    final single = art.object(name, variant, period);
+    // A table with a top of its room: its blank drawing (TODO 332).
+    final top = _tops[group.first];
+    final blank = top == null ? null : art.blank(name, period);
+    final single = blank ?? art.object(name, variant, period);
     if (single != null) {
-      final key = art.objectName(name, variant, period);
+      final key = blank != null
+          ? 'objects/${artName(name)}${Art.blankSuffix}'
+          : art.objectName(name, variant, period);
       // Its back to the nearer wall (APP-UX-016): mirrored about the square.
       final turn = mirrorBack(c, group, key);
       final rise = gridRise(single.width, single.height, 1, 1);
@@ -246,6 +326,10 @@ class BoardObjects {
         flipX: turn,
         group: group,
         kind: name,
+        top: blank == null ? null : top,
+        topRect: blank == null
+            ? null
+            : _topRect(single, dest.center, dest.size, 0, turn, false),
       );
     }
     // A long object on one square only (a hand-written case may have one;
@@ -275,14 +359,19 @@ class BoardObjects {
     // Same-kind objects of a room, and touching ones, alternate their
     // drawings (APP-UX-013). A diving board's plate on the pool's edge
     // (GEN-050). Its back to the nearer wall (APP-UX-016).
-    final long = art.long(
-      name,
-      way,
-      variants[group.first]!,
-      mirror: mirrorAlong(c, group),
-      back: (String d) => mirrorBack(c, group, d),
-      period: period,
-    );
+    // A table with a top of its room: its blank drawing (TODO 332).
+    final top = _tops[group.first];
+    final blank = top == null ? null : art.longBlank(name, way, period);
+    final long =
+        blank ??
+        art.long(
+          name,
+          way,
+          variants[group.first]!,
+          mirror: mirrorAlong(c, group),
+          back: (String d) => mirrorBack(c, group, d),
+          period: period,
+        );
     if (long == null) return null;
     var box = g.rectOf(cells.first.row, cells.first.col);
     for (final y in cells) {
@@ -369,6 +458,10 @@ class BoardObjects {
       clip: own,
       group: group,
       kind: name,
+      top: blank == null ? null : top,
+      topRect: blank == null
+          ? null
+          : _topRect(image, centre, size, long.turns, long.flipX, long.flipY),
     );
   }
 
@@ -378,7 +471,28 @@ class BoardObjects {
     canvas.save();
     final clip = l.clip;
     if (clip != null) canvas.clipPath(clip);
+    final top = l.top;
+    final topRect = l.topRect;
+    if (top != null && topRect != null) {
+      // The blank table, then its top over it, upright.
+      _paintTurned(canvas, l, with_);
+      canvas
+        ..drawImageRect(
+          top,
+          Rect.fromLTWH(0, 0, top.width.toDouble(), top.height.toDouble()),
+          topRect,
+          with_ ?? paint,
+        )
+        ..restore();
+      return;
+    }
+    _paintTurned(canvas, l, with_);
+    canvas.restore();
+  }
+
+  void _paintTurned(Canvas canvas, ObjectLayout l, Paint? with_) {
     canvas
+      ..save()
       ..translate(l.centre.dx, l.centre.dy)
       ..rotate(l.turns * math.pi / 2)
       ..scale(l.flipX ? -1 : 1, l.flipY ? -1 : 1)

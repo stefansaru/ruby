@@ -18,8 +18,10 @@ drawings.
 | File | What |
 |---|---|
 | `lib/widgets/board_objects.dart` | How an object is laid on its squares (`BoardObjects.layout`, taken out of the painter so the shadows lay it the same way); the order the objects are drawn in; the art grid (`gridRise`, `artPixelOf`); the lights of a room (`lightPoints`), the shadow's way (`shadowWay`, `shadowMatrix`); the reflections (`paintReflection`); the shadows and the ice reflections made once per case (`BoardCast`). |
-| `lib/widgets/board_life.dart` | Everything that moves, as plain functions of the case and the seconds: the bob, the flicker, the shimmer, the glint, the breath, the drawn frames, the weather (`WeatherPlan`), the creatures (`LifePlan`), the clock (`BoardClock`), how often a board is drawn again (`lifeStep`), and their painting. |
-| `lib/widgets/life_frames.dart` | The frames made from a drawing's own colours: a flame's three, the water floor's two. `Art.load` makes them once. |
+| `lib/widgets/board_life.dart` | Everything that moves, as plain functions of the case and the seconds: the bob, the flicker, the train's sway (`trainCars`, `swayOf`), the glint, the breath, the drawn frames, the weather (`WeatherPlan`), the creatures (`LifePlan`), the clock (`BoardClock`), how often a board is drawn again (`lifeStep`), and their painting. |
+| `lib/widgets/life_frames.dart` | The frames made from a drawing's own colours: a flame's three, the waterfall's four (`fallFrames`). `Art.load` makes them once. |
+| `lib/widgets/floor_paint.dart` | The floors painted by code per area (`floorPixel`, `PaintedFloors`), the stitched floors' mirrors (`stitchFlips`) and the calm waves (`wavesOf`, `paintWaves`); section 9. |
+| `lib/widgets/board_ground.dart` | The painter's helper for the floors, the waves and the train's sway (`BoardGround`), out of `case_grid.dart` to keep it under 2000 lines. |
 | `lib/widgets/glass_math.dart` | The magnifying glass's sums, moved out of `case_grid.dart` (kept under 2000 lines; exported by it). |
 | `assets/art/life/` | The creatures' drawings (AI drafts of the pilot's round 3, below). |
 
@@ -29,8 +31,8 @@ drawings.
 objects below appear on top of objects above"; on round 2, by multiple choice, **heads drawn last**.
 The board is drawn in this order (APP-UX-008 lists the whole of it):
 
-1. the numbers; the floors (water shimmering); the weather on the floors in the open; the ice's
-   glint; the reflections on ice and water;
+1. the numbers; the floors (painted by code per area, section 9) and the waves on the water; the
+   weather on the floors in the open; the ice's glint; the reflections on ice and water;
 2. the grid lines; the walls;
 3. **the shadows**, one layer;
 4. **the objects, row by row from the top**: each by the row its bottom stands on, in a row from
@@ -105,11 +107,13 @@ Shaped from the drawing, flattened, leaning away from the nearest light of its r
 |---|---|---|
 | bob | every float on water (`floatKinds`) | 1 art pixel up and down, a sine of 2.4 s, its own phase |
 | flicker | fireplace, campfire, candle, lantern, stove, bread oven | three states of the flame's own pixels (brass light -> red light -> brass base), 120 to 200 ms each; today's drawings near those colours flicker, a drawing with none does not |
-| shimmer | the water floor | its light and base pixels swap, 700 ms each (today's water floor has only light pixels near the palette's) |
+| waves | every water floor (pond, lake, sea, stream, canal) | section 9: calm crests drifting, never a blink (the shimmer of two swapped frames went on 2026-12-11: the owner saw it blink) |
+| sway | the cars of a train | section 9: the whole car, at most an art pixel, 4 s, each car a little behind the one before |
 | glint | every ice square | a 3-pixel white diagonal crosses it once every 6 to 9 s, 400 ms |
 | breath | the lamps' glow (APP-UX-037) | plus or minus 3% over 3 s |
 | smoke | a chimney, a fireplace in the open, the Sleigh Shed's stove | 2 x 2 grey puffs rise 8 pixels and fade, one every 1.5 s, each 2 s |
 | drawn frames | any drawing with `<name>_f1.png`, `_f2`... (none yet) | fountain 160 ms, waterfall 150, a flag 200, looping; the duck dips 600 ms every 4 to 8 s; a cat's tail 180 ms a frame every 4 to 8 s |
+| falling water | the waterfall, until its `waterfall_f1`... are drawn | section 9: four frames made from its own water pixels, 150 ms each |
 | creatures | outdoors, at the plants | below |
 | weather | the areas in the open | below |
 
@@ -143,7 +147,7 @@ folders; the painter does not swap it in yet (the hook for the redraw). The idle
 
 The game's Motion switch is the phone's reduced motion (APP-UX-020: the game has no setting of its
 own; "no new entry", the owner on the weather). With it on, the board is still: no clock, no
-weather, no dusting or darkening, no creature, no bob, no flicker, no shimmer, no glint, no breath,
+weather, no dusting or darkening, no creature, no bob, no flicker, no sway, the waves at rest, no glint, no breath,
 no smoke; the reflections stay (on water as one still ripple), as do the shadows.
 
 The clock (`BoardClock`) is started by the case screen (`CaseMotion.start`) only when the phone
@@ -182,3 +186,69 @@ be redrawn with a dark stripe in its middle** (owner, on round 3: "The bee shoul
 stripe in the middle"). The duck's and the swim ring's drafts are not used yet: today's duck and
 swim ring (80 a square) stay until their kinds are redrawn; the duck's dip then comes from its
 `_f1`, `_f2` frames under `objects/`.
+
+## 9. The phone review of the Detective redraw (owner, 2026-12-11)
+
+The owner's words and the rulings that settle them are in TODO.md ("The phone review of the
+Detective redraw and the new board"). Tests: `test/widgets/board_ground_test.dart`; pictures
+(when `RUBY_SHOTS` names a folder): `test/widgets/board_ground_shots_test.dart`, first set in
+`output/scratch/more23/` (before and after, and GIFs).
+
+- **Calm waves, no blink** ("There is no need to blink the water, we should show some kind of
+  calm waves motion"): the water floor is one plain colour (`#3fa2d6`) and about two waves a
+  square lie on it, each a light crest (`#aee6f5`) of 4 to 6 art pixels over a shorter dark
+  trough (`#1f5a8a`), drifting right at 0.5 to 1 art pixel a second (a square in 32 to 64 s)
+  and rising and falling half a pixel on a sine of 4 to 6 s, all sub-pixel smooth
+  (`wavesOf`). A wave leaves its area's box on the right and comes back from outside it on the
+  left, clipped to its area: none appears or vanishes in the open water. The same on every
+  water floor (pond, lake, sea, stream, canal); a still board shows them at rest (as at 0 s).
+  The ice keeps its glint.
+- **The train's cars sway** ("the train area that is linear could bob, similar to how a boat
+  bobs, perhaps gentler"; ruled: the whole cars at once, gently, slower than a boat): on a place
+  laid out as a `TrainLayout` (the Train, the Snow Train, the Steam Train) every area indoors is
+  a car (`trainCars`, ordered along the train); each car's floor, grid lines, walls (a wall
+  between a car and the outdoors goes with the car), doors and windows on its walls, shadows,
+  objects and people move together across the track by `sin(2 pi t / 4 s - 0.7 n)` art pixels
+  (`swayOf`): at most 1, smooth, each car 0.7 rad behind the one before. The platform, the field
+  and the shore stay still; the shade of the rooms and the names stay put (the car's moved wall
+  covers its edge).
+- **Floors painted by code per area** ("a single image for flooring, that spans across the
+  relevant tiles"; ruled: painted by code per area, one continuous, non-repeating texture,
+  seeded by the case, in the palette): `floorPixel` gives each art pixel of an area's floor from
+  its kind and the area's box and seed (`stableHash('<case id>:floor:<area>')`), ported from the
+  round-3 recipes (`output/prompts_style/floors_by_code.py`) and widened so nothing repeats from
+  square to square. `PaintedFloors` paints every such area of a grid into one picture on the
+  art grid (32 a square), once per case and kept with it, and the painter lays it over the board
+  in one draw (whole art pixels, the nearest-pixel filter). Painted (17): **wood** and **deck**
+  (planks along the area's longer side, each row of its own length and start, a knot or nails),
+  **tile** (8, grout from half a tile in, a speck in one tile of five), **stone** (flagstones in
+  courses of 12, 12 to 23 long), **concrete** (slabs of 16, pores), **carpet** (stitches in one
+  cell of three), **festive carpet** (small red and green crosses), **metal** (plates of 16,
+  rivets, tread), **roof tiles**, **grass** and **meadow** (tufts, flowers), **sand** (grains and
+  broken waving ripples), **soil** (broken furrows, clods), **straw** (stalks), **snow** (drifts,
+  sparkles), **ice** (cracks, skate marks), **water** (plain, its waves above). Joints start half
+  a tile in from the area's corner, so none doubles a grid line. **Kept as drawings** (6, the
+  organic AI floors the code cannot make convincingly): path, snowy path, cobble, forest, snowy
+  forest, rock: laid a square at a time, mirrored left to right by column and top to bottom by row
+  (`stitchFlips`), which keeps every edge joined and breaks the repeat. The grid lines and walls
+  are drawn over the floors as before. The period's floor folders are not read for a painted
+  floor.
+- **The waterfall falls** ("In Case 86 Easy we should have an animation for the waterfall"): its
+  drawn frames `objects/waterfall_f1`... when they exist (150 ms each, looping); meanwhile four
+  frames made at load from its own drawing (`fallFrames`): a lit streak (`#dff6fb`) a quarter of
+  a period long moves down each column of its water pixels (light blues, never the rocks or the
+  foam), a quarter period a frame, the columns a little out of step. A board with a waterfall
+  or a fountain is drawn every 40 ms while it lives.
+- **Tops on blank tables** ("leave the table empty and generate the plates to be placed on top of
+  the generic table"; "The counter should be generic"; TODO 332): a kind of `tableKinds` with a
+  blank drawing (`objects/<name>_blank`, or `wide/<name>_<way>1_blank`, else the first way's
+  `_h1_blank` / `_ne1_blank` turned) is drawn blank, and the room's top (`tableTops`, else
+  `defaultTops`) laid on it, upright, half a square, at the middle of the drawing's visible part
+  a little up from it; the n-th table of a room takes the n-th top of the room's list, among those
+  drawn. Where no blank or no top is drawn the table keeps its own drawing. A top casts its
+  shadow with its table.
+
+**The cost**: the painted floors are made once per case (147,456 art pixels on a board of 12 x 12,
+each a few hashes; one picture, one draw a frame); the waves are two rectangles each, about 2 a
+square of water, under one clip an area; the sway redraws the floors, once more clipped to each
+car, and the shadows clipped, only on a train; a train is drawn every 100 ms (the slow step).
