@@ -2750,3 +2750,27 @@ phone; committed and pushed.
     drawn again from AI sheets (ChatGPT and Gemini, 0.92 USD) at 29 x 29 and touched up to
     the template; 22 faces put back on their own skin tones (v3); the cats keep their
     80-pixel looks (`overlays/cats/`, `Art.looks(cat:)`). docs/Art.md 12.68.
+
+## The sounds made by code (2026-12-11, night; WP-001, TODO "The sounds reworked")
+
+- **All 30 clips made again as one family (owner, 2026-12-11, evening: "retro, vintage, low
+  bit, simple, soothing beeping sounds ... every interaction with the UI should have a soft
+  retro beep"):** `tool/make_sounds.py` synthesises them with the Python standard library
+  only: a sixteen-step triangle, a pulse with rounded edges, a bell triangle; 2 ms attacks,
+  half-cosine releases, pitches of C major, glides in steps, no noise; 22 050 Hz mono 16 bit
+  as before. One loudness: the loudest 50 ms of each at -15 dBFS RMS, peaks at most -3 dBFS
+  (`door_land` set by its peak, 0.56, for the three doors that may meet). The Detective's
+  door is a soft bugle call, G4 C5 E5 G5, in place of the "hollow thud"; a second call
+  (`detective_sting_b`, not in the game) for the owner to choose.
+- **The head silence measured (owner: "Perhaps some trimming needs to happen at the
+  beginning of each audio clip"):** the old files had 0.5 to 7.8 ms of silence before -40
+  dBFS (`cat_meow` 22 ms), but some swelled slowly (`lesson_next` heard at 171 ms,
+  `christmas_bell` 65 ms); every new clip is heard within 3 ms. `board_land` was already
+  heard within 2 ms, so a board click that still feels late on the phone is in the
+  playing, not the file: left to the owner as a question, the Dart code unchanged.
+- The lengths keep to what the pacing tests ask of the files (doors over 300 ms, the board's
+  click between 230 and about 350 ms, the find and the jingle over 840 ms): the doors' and
+  the board's clips end in silence. A new test, `test/services/sound_clips_test.dart`: every
+  clip heard within 5 ms, one loudness, each made by the script. docs/Sound.md section 9
+  (the before/after table, the clips, how to run it). Old and new side by side for the
+  owner in `output/scratch/sounds/`. Not heard on a phone yet.
