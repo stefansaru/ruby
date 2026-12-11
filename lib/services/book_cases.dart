@@ -5,9 +5,9 @@ import '../engine/book_code.dart';
 import '../engine/wording.dart';
 
 /// A case of a printed book, found by its code (docs/features/BookCodes.md;
-/// APP-UX-035): the frozen case and where it is printed first, "Volume 1 ·
+/// APP-UX-035): the case of the packs and where it is printed first, "Volume 1 ·
 /// Detective · Case 48". The code alone cannot know which edition the
-/// reader holds; a case reprinted unchanged keeps its code (GEN-082), so
+/// reader holds; a slot reprinted keeps its code (GEN-082), so
 /// the first place it was printed names it.
 class BookCase {
   const BookCase({
@@ -28,7 +28,7 @@ class BookCase {
   /// The story it is told in, whatever door is in use.
   final Mode mode;
 
-  /// The frozen case text.
+  /// The case text, as its pack holds it.
   final String text;
 
   /// "Volume 1 · Detective · Case 48", in the language in use.
@@ -55,7 +55,8 @@ typedef BookLookup = ({
 });
 
 /// The codes of the printed books the app knows (GEN-082), read from the
-/// generated `lib/data/books/book_codes.dart` and the frozen cases.
+/// generated `lib/data/books/book_codes.dart` and the books' cases in the
+/// packs.
 abstract final class BookCases {
   /// Every known code and its case.
   static final Map<String, BookCase> byCode = index(
@@ -110,7 +111,7 @@ abstract final class BookCases {
   /// The case of [code], or null.
   static BookCase? of(String code) => byCode[code];
 
-  /// Every known case by its frozen text, trailing whitespace dropped
+  /// Every known case by its text, trailing whitespace dropped
   /// (TODO 285; APP-UX-036): a case being played is a book case when its
   /// text is one of them, whether it was opened from a level list, from the
   /// Book door or by code. The case's text names it, not its id: a pack's
@@ -119,7 +120,7 @@ abstract final class BookCases {
     for (final b in byCode.values) b.text.trimRight(): b,
   };
 
-  /// The book case whose frozen text is [text], or null for a case of no
+  /// The book case whose text is [text], or null for a case of no
   /// printed book.
   static BookCase? ofText(String text) => byText[text.trimRight()];
 

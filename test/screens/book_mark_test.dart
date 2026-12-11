@@ -1,6 +1,6 @@
 // The book icon on a case of a printed book (owner, 2026-12-09, TODO 285;
 // APP-UX-036; docs/features/BookCodes.md): on the bar's drawn top of a case
-// whose text is a frozen book case, however it was opened; not on a pack
+// whose text is a book case, however it was opened; not on a pack
 // case; a tap opens the card with the volume, the edition and the case
 // number, the sentence and the link to the site; the X closes it; with the
 // art, at 360x780, 412x915 and 915x412, it covers no button and stays in

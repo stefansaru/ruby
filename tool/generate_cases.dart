@@ -12,7 +12,6 @@
 
 import 'dart:io';
 
-import 'package:ruby/data/books/books.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/logic_solver.dart';
@@ -48,8 +47,9 @@ List<String> shipped(String name) => name == christmasPack
 /// the lessons and of every pack before it in [packOrder], in every
 /// language, as built in this run or, when they were not, as shipped. Until
 /// then only the Detective levels were held apart, and each pack of the
-/// other modes on its own. The frozen cases of the printed books come first
-/// (GEN-085, 2026-12-09): every pack avoids their titles.
+/// other modes on its own. The printed books' cases are titled with their
+/// pack since 2026-12-11 (GEN-085); from 2026-12-09 until then they were
+/// frozen and every pack avoided their titles.
 Set<String> takenBefore(String name) {
   final i = packOrder.indexOf(name);
   // The last pack built holds the readings of all before it.
@@ -59,11 +59,8 @@ Set<String> takenBefore(String name) {
   }
   return titleReadings(<CaseDef>[
     for (final l in lessons) parseCase(l.text),
-    for (final e in bookEditions)
-      for (final c in e.cases) parseCase(c.text),
     for (final t in packOrder.take(i))
-      for (final x in shipped(t))
-        if (!x.trimLeft().startsWith('case book-')) parseCase(x),
+      for (final x in shipped(t)) parseCase(x),
   ]);
 }
 
@@ -102,18 +99,15 @@ void main(List<String> args) {
   for (final name in packs.keys) {
     if (only != null && name != only) continue;
     final watch = Stopwatch()..start();
-    // The printed books' cases stand among the pack's (GEN-085): their
-    // slots are not made. A probe makes the first slots as they come.
-    final entries = probe != null
-        ? <PackEntry>[
-            for (final cfg in packs[name]!().take(probe)) PackEntry.slot(cfg),
-          ]
-        : layOut(packs[name]!(), frozenFor(name));
-    final slots = <GenConfig>[
-      for (final e in entries)
-        if (e.slot != null) e.slot!,
-    ];
-    final frozenCount = entries.length - slots.length;
+    // The printed books' slots stand among the pack's (GEN-085), made like
+    // the others since 2026-12-11. A probe makes the first slots as they
+    // come.
+    final slots = probe != null
+        ? packs[name]!().take(probe).toList()
+        : layOut(packs[name]!(), bookSlotsFor(name));
+    final bookCount = slots
+        .where((GenConfig c) => c.id.startsWith('book-'))
+        .length;
     final cases = <CaseDef>[];
     final funnel = <Gate, int>{for (final Gate g in Gate.values) g: 0};
     final hardest = <Technique, int>{};
@@ -143,7 +137,7 @@ void main(List<String> args) {
     stdout
       ..writeln(
         '$name: ${cases.length}/${slots.length} cases made'
-        '${frozenCount > 0 ? ' and $frozenCount of the books' : ''}, '
+        "${bookCount > 0 ? ", $bookCount of them the books'" : ''}, "
         '$draws draws, ${watch.elapsed.inSeconds}s',
       )
       ..writeln(
@@ -168,7 +162,7 @@ void main(List<String> args) {
     final written = <GenConfig, String>{
       for (var i = 0; i < slots.length; i++) slots[i]: writeCase(titled[i]),
     };
-    final text = renderLaidOutPack(name, entries, written);
+    final text = renderLaidOutPack(name, slots, written);
     if (dryRun) {
       final same =
           file.existsSync() &&

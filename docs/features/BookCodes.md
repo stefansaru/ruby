@@ -5,15 +5,25 @@ Every case of a printed book (docs/features/Books.md) carries a 6-digit code, pr
 with the game's hints. Built on 2026-12-09 from the concept the owner approved on the
 night of 2026-12-08 (`output/concepts/book_codes/concept.md`, v4 and its decisions) and the
 rulings of 2026-12-09 (`output/progress/rulings_20261209.md`, "Book codes").
-Requirements: GEN-082 (the code), GEN-083 (the frozen books), APP-UX-035 (the Book door),
-APP-L10N-005 (the code in the book).
+Requirements: GEN-082 (the code), GEN-083 (the books in the app), GEN-085 (the books' cases
+in the packs), APP-UX-035 (the Book door), APP-L10N-005 (the code in the book).
 
-**The codes of today are DRAFTS** (2026-12-09): volumes 1, 2 and 3, edition 1, were frozen
-from the books of that night so that their codes can be printed in the proofs. They are
-frozen again when a case changes (a changed case gets a new code, the old one is
-withdrawn) and become final when the owner approves the final PDFs. From then on nothing
-of an edition changes. *Why:* rulings of 2026-12-09, "Draft codes are printed in tonight's
-books and re-drawn only if a case changes before the owner's freeze."
+**Nothing is frozen until the release** (owner, 2026-12-11: "We should have an homogenous
+set of grids for both the books and the app, so it's ok to keep working on them, no need to
+freeze anything. I will tell you when the release happens, so that we can consider that
+thing too."). A book's cases are the packs' cases of its slots (`book-detective-03-11`),
+made again on every regeneration (GEN-085), and **a code names a slot**, not a text: the
+slot keeps its code whatever its case becomes. A book and the app from the same build show
+the same grid under the same code; a book printed from older packs shows an older grid
+under a code that now opens the new one, which the ruling accepts until the release. Every
+code is a DRAFT. *Until 2026-12-11* (from 2026-12-09) the books were frozen text in the
+app, a code named the SHA-256 of its case's text, and a changed case got a new code, the
+old one withdrawn (rulings of 2026-12-09: "Draft codes are printed in tonight's books and
+re-drawn only if a case changes before the owner's freeze"); docs/History.md. *Why a code
+names the slot now (the agent's reading of the ruling, for the owner to confirm):* a
+regeneration remakes all 360 cases, and drawing 360 new codes each time would spend the
+about 3 400 that fit in some ten regenerations; a code per slot costs nothing and keeps
+every printed code opening its slot.
 
 ## The code
 
@@ -26,14 +36,16 @@ books and re-drawn only if a case changes before the owner's freeze."
   prints it).
 - **Never issued:** `482913`, the example of the box and these docs; one digit six
   times, `123456`, `654321` (decision 5). *Why:* a reader might type them by chance.
-- **Drawn with a secure source of chance** (`Random.secure()` in the freeze tool); a draw
+- **Drawn with a secure source of chance** (`Random.secure()` in the numbering tool); a draw
   at fault is thrown away; after 10 000 in a row the free numbers are listed exactly and
   one is drawn from them; none left is an error, never an endless loop.
-- **A case reprinted unchanged keeps its code** (decision 2): a later edition points at the
-  same code when the case's text has the same hash, whatever its number there. The card
-  names the first place it was printed; a solved case is solved in every edition.
-- **About 3 400 codes fit** under the rule (one drawing run, the concept's measure). The
-  freeze warns when less than 20% of the million is free; from then on new books get
+- **A slot keeps its code** (decision 2, "a reprinted case keeps its code", read by slot
+  since 2026-12-11 rather than by the hash of a frozen text): a later edition prints the
+  same code for the same slot, whatever its number there. The card names the first place it
+  was printed; a solved case is solved in every edition.
+- **About 3 400 codes fit** under the rule (one drawing run, the concept's measure); 655
+  are taken (360 issued, 295 withdrawn by the drafts of 2026-12-09 and 2026-12-10). The
+  numbering warns when less than 20% of the million is free; from then on new books get
   7-digit codes (decision 4; not built: no 7-digit code exists, and the game answers 7
   digits as a code it does not know).
 - A guessed code opens a case about 1 time in 2 778 with the 360 codes of the three
@@ -44,46 +56,50 @@ books and re-drawn only if a case changes before the owner's freeze."
 
 | File | What |
 |---|---|
-| `lib/data/books/book_codes.json` | The record of every code ever issued: `books` (volume, edition, story, frozen file, day, `draft`), `codes` (code as a string, frozen id, story, SHA-256 of the case text as stored, day, `draft`), `withdrawn`, `appearances` (volume, edition, case, code). One record a line. |
+| `lib/data/books/book_codes.json` | The record of every code ever issued, format 2 since 2026-12-11: `books` (volume, edition, story, day numbered, `draft`), `codes` (code as a string, the slot's id, story, day, `draft`), `withdrawn`, `appearances` (volume, edition, case, code; in page order). One record a line. Format 1 also held each case's SHA-256 and frozen file. |
 | `lib/data/books/book_codes.dart` | GENERATED from the JSON: what the app reads. |
-| `lib/data/books/vol<vvv>_ed<eee>.dart` | FROZEN cases of one volume and edition: number, id, level, size, hash, text. |
-| `lib/data/books/books.dart` | Hand-written: each volume and edition with its story and its frozen file. |
-| `test/golden/books/issued_codes.txt` | The baseline: code, id, hash, `draft` or `final`, one line each. |
+| `lib/data/books/books.dart` | Hand-written: each volume and edition with its story; its cases found in the packs by the codes (`bookCasesOf`). Until 2026-12-11 the frozen `vol<vvv>_ed<eee>.dart` held them. |
+| `lib/data/cases_*.dart` | The packs, each with the level of its book cases (`<pack>BookLevels`, GEN-085). |
+| `test/golden/books/issued_codes.txt` | The baseline: code, id, `draft` or `final`, one line each. |
 | `lib/engine/book_code.dart` | Reading what is typed, the distance, found / typing mistake / unknown. |
-| `lib/gen/book_codes.dart` | The database, the drawing rule, the freeze, the frozen sweep, the typo audit, SHA-256. |
-| `tool/freeze_book.dart` | Freezes a book and draws its codes; `--check`. |
+| `lib/gen/book_codes.dart` | The database, the drawing rule, the numbering, the books held to the packs, the typo audit. |
+| `tool/number_book.dart` | Numbers a book in page order and draws codes for new slots; `--check`. `tool/freeze_book.dart` until 2026-12-11. |
 | `lib/services/book_cases.dart` | A code to its case and its labels. |
 | `lib/screens/book_screen.dart` | The Book door's page and its cards. |
 | `lib/screens/book_mark.dart` | The book icon on the bar of a case that is in a book, and its card (APP-UX-036, 2026-12-09). |
 
-## Freezing
+## Numbering
 
 ```
-dart run tool/make_book_cases.dart --force         # the books' cases, output/book/cases
-dart run tool/freeze_book.dart --book=all --draft  # a draft: may be frozen again
-dart run tool/freeze_book.dart --book=detective --final   # the owner approved the PDFs
+dart run tool/generate_cases.dart                  # the packs, the books' cases among them
+dart run tool/make_book_cases.dart                 # the books' cases from the packs, output/book/cases
+py -3 tool/make_book.py --order-only               # the page order, output/book/order (after the pictures and words)
+dart run tool/number_book.dart --book=all          # numbers in page order; a new slot gets a code
 dart format lib/data/books
 ```
 
-`--cases=<folder>` reads the cases from elsewhere (a worktree reads the main checkout's
-`output/book/cases`). Each case must pass the honest check of a shipped case first. The
-tool checks the database again just before writing and stops if another freeze wrote it
-meanwhile; a `--final` freeze runs only on an up-to-date main. *Why (ChatGPT's review of
-v4):* two freezes on two branches could each pass against the same old database and draw
-codes closer than 3 apart, and a clean merge would not show it.
+A regeneration alone needs no numbering: the slots and their codes stay, and the app finds
+each slot's new case in the packs. The numbering is needed only when the page order
+changes (a case that becomes a spread) or a slot is added. The tool checks the database
+again just before writing and stops if another run wrote it meanwhile. *Why (ChatGPT's
+review of v4):* two runs on two branches could each pass against the same old database
+and draw codes closer than 3 apart, and a clean merge would not show it. There is no
+`--final`: what a freeze at the release holds is the owner's to rule on then (until
+2026-12-11 `tool/freeze_book.dart --final` froze the texts, only on an up-to-date main).
 
 ## The checks
 
 - **Gate 2** (`flutter test`): `test/data/book_codes_test.dart` holds the JSON sound, the
-  Dart file its own, the baseline its own, and nothing final of HEAD or HEAD~1 changed
-  (against git, not two current files: a test comparing them would miss an edit of
-  both); the frozen sweep; the typo audit.
-- **Gate 4** (`tool/check_cases.dart`, CI): the database sound, the Dart file its own, the
-  frozen sweep. The CI checkout fetches two commits for the test above.
-- **The frozen sweep**, with the engine of the day, for every frozen case: its hash; its
-  parse; exactly its stated solution with the statements on its cards (GEN-065); the
-  logic solver finishing it. Not the generator's rules of the day. Not yet: the concept's
-  "meaning print" (each clue allows the same squares as at the freeze).
+  Dart file its own, the baseline its own, and nothing final of HEAD or HEAD~1 changed and
+  no draft code moved to another slot (against git, not two current files: a test
+  comparing them would miss an edit of both); every printed place a case of the packs; the
+  typo audit.
+- **Gate 4** (`tool/check_cases.dart`, CI): the database sound, the Dart file its own,
+  every printed place a case of the packs, the slot its code records (`bookProblems`). The
+  CI checkout fetches two commits for the test above.
+- **The cases themselves** are held to every rule of the day as cases of their packs
+  (`checkShipped`, GEN-085). Until 2026-12-11 a frozen sweep held the frozen texts to the
+  engine only (hash, parse, one solution, the logic solver).
 
 ## In the game (APP-UX-035)
 
@@ -102,11 +118,11 @@ other character says "A book code has only digits."; more than 6 digits is never
 
 ## The book icon on a book case (APP-UX-036, 2026-12-09)
 
-A case whose text is a frozen book case wears a small book icon at the right end of the
+A case whose text is a book case wears a small book icon at the right end of the
 case bar's drawn top (the place's strip or the mode's top), over no button; at the top of
 the side bar in landscape. `BookCases.ofText` finds the book by the case's text, trailing
 whitespace dropped, so the icon shows **however the case was opened**: by code, from the
-Book door's cards, or from a level list once the book cases are in the packs (TODO 284);
+Book door's cards, or from a level list, where the book cases stand (TODO 284, GEN-085);
 never on a case of no book or a lesson. *Why by the text:* a reader who meets a book case
 in a list should learn it is in the book as much as one who typed its code (owner,
 2026-12-09, TODO 285: "a book icon should appear at the top, in the area with the
@@ -115,7 +131,7 @@ tick still follow the way the case was opened (`CaseScreen.book`, APP-UX-035).
 
 A tap opens a card on the drawn paper with an X: the title line **"Volume 1 · Edition 1 ·
 Case 48"** (the first place the case was printed, `BookEdition.volume` and `edition`,
-`FrozenBookCase.number`), the sentence **"This level is in the printed book: Volume 1,
+`PrintedCase.number`), the sentence **"This level is in the printed book: Volume 1,
 Edition 1, Case 48. Find out more on our website."** and the underlined address
 **jini.solutions/ruby**, which opens `https://jini.solutions/ruby` in the browser
 (url_launcher, the About card's `openLink`); where nothing can open it the address stays
@@ -129,8 +145,10 @@ by `test/screens/book_mark_test.dart` with the art at 360x780, 412x915 and 915x4
 ## In the book (APP-L10N-005)
 
 `test/book/book_test.dart` writes `code` (formatted `482-913`) per case into `book.json`,
-taken from the frozen case with the same text by its hash: a book never prints the code
-of a case that changed after the freeze (the run fails and says to freeze again). The line
+the code of the app's book case with the same text (since 2026-12-11; by the hash of the
+frozen text before): a book never prints a code beside a grid the app would not open with
+it. A case from older packs gets none, and the run names it and says to take the cases
+from the packs again (`tool/make_book_cases.dart`) or to number the book. The line
 `appCode` ("App code {code}") is in `words.lines`. The book maker prints the code
 right-aligned on the case's heading line (rulings of 2026-12-09, B8) and over the solution
 ("Case 35 · page 62 · App code 840-339", TODO 297, 2026-12-10). The tip `stuckCode`

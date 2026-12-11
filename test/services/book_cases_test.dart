@@ -81,7 +81,7 @@ void main() {
   });
 
   test('APP-UX-035 a code printed in two editions is named by the first; '
-      'a code with no frozen case opens nothing', () {
+      'a code with no case in the packs opens nothing', () {
     const text = 'case book-detective-01-01\n';
     final index = BookCases.index(
       const <BookCodeEntry>[
@@ -99,13 +99,11 @@ void main() {
           volume: 4,
           edition: 1,
           mode: 'cat',
-          cases: <FrozenBookCase>[
-            FrozenBookCase(
+          cases: <PrintedCase>[
+            PrintedCase(
               number: 9,
               id: 'book-detective-01-01',
               tier: 'easy',
-              size: '4x4',
-              sha256: '',
               text: text,
             ),
           ],

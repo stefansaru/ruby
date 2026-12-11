@@ -37,7 +37,6 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/tier.dart';
 import 'package:ruby/engine/wording.dart';
-import 'package:ruby/gen/book_codes.dart' show sha256Hex;
 import 'package:ruby/gen/gen_book.dart';
 import 'package:ruby/theme/faces.dart';
 import 'package:ruby/theme/palette.dart';
@@ -326,8 +325,8 @@ void main() {
         }
         final places = bookSettings(book);
         final cases = <Map<String, Object?>>[];
-        // The cases not frozen as printed, which get no code (below).
-        final unfrozen = <String>[];
+        // The cases with no code (below): not numbered, or not the app's.
+        final uncoded = <String>[];
         // The picture of a person on their card, drawn once per book for all
         // languages: the same person with the same looks is the same picture
         // in every case, and a head carries no words.
@@ -336,19 +335,20 @@ void main() {
           final c = parseCase(text);
           final find = findOf(c, mode);
           // The case's code (docs/features/BookCodes.md, 2026-12-09): the
-          // frozen case with this very text, so that a book never prints the
-          // code of a case that has changed since the freeze.
+          // code of the app's case with this very text, so that a book
+          // never prints a code that opens another grid (since 2026-12-11
+          // the case of a slot is made again with the packs).
           // Not named `code`: that is the language's, and the maps and
           // solved maps are filed under it (2026-12-09: a `code` here hid
           // it, and the maps of every language went under the case's code
           // and were drawn once, in the first language's words).
-          // A case not yet frozen has no code (null): the words and
-          // pictures are made before the freeze since 2026-12-09, so that
-          // `make_book.py --order-only` can give the freeze the page
-          // order; a batch of PDFs with a case without a code fails there
-          // (`make_one`). Until then this test failed on an unfrozen case.
-          final caseCode = bookCodeByHash[sha256Hex('${text.trim()}\n')];
-          if (caseCode == null) unfrozen.add(c.id);
+          // A case not yet numbered, or not the app's, has no code (null):
+          // the words and pictures are made before the numbering since
+          // 2026-12-09, so that `make_book.py --order-only` can give it the
+          // page order; a batch of PDFs with a case without a code fails
+          // there (`make_one`).
+          final caseCode = bookCodeByText[text.trim()];
+          if (caseCode == null) uncoded.add(c.id);
           // Who is on a card is shown as the game shows them since
           // 2026-12-01: their own head with their looks laid over it, the
           // thing to find as its drawing, a lettered disc for whoever has no
@@ -678,13 +678,14 @@ void main() {
         File('$out/$code/$book/book.json')
           ..createSync(recursive: true)
           ..writeAsStringSync(const JsonEncoder.withIndent(' ').convert(json));
-        if (unfrozen.isNotEmpty) {
+        if (uncoded.isNotEmpty) {
           // ignore: avoid_print
           print(
-            '$code/$book: ${unfrozen.length} cases without a code, not '
-            'frozen as printed (run `py -3 tool/make_book.py --order-only`, '
-            'then `dart run tool/freeze_book.dart --book=all --draft`): '
-            '${unfrozen.join(', ')}',
+            '$code/$book: ${uncoded.length} cases without a code, not the '
+            "app's or not numbered (run `dart run tool/make_book_cases.dart`; "
+            'or `py -3 tool/make_book.py --order-only`, then '
+            '`dart run tool/number_book.dart --book=all`): '
+            '${uncoded.join(', ')}',
           );
         }
       }
@@ -997,12 +998,15 @@ bool catFind(Mode mode, Find find) => mode == Mode.cat && find.key == 'kitten';
 Tier tierOfBookCase(String id, String book) =>
     bookCampaign(book).firstWhere((cfg) => cfg.id == id).tier;
 
-/// The code of every frozen book case by the hash of its text (GEN-082):
-/// where a case is printed first.
-final Map<String, String> bookCodeByHash = <String, String>{
+/// The code of every book case by its text as the app has it (GEN-082):
+/// where a case is printed first. A slot's code names the slot, and the
+/// slot's case is made again with the packs (2026-12-11), so the code is
+/// printed only beside the very text the app opens with it: a book made
+/// from older packs prints none.
+final Map<String, String> bookCodeByText = <String, String>{
   for (final e in bookEditions)
     for (final c in e.cases)
-      c.sha256: bookAppearances
+      c.text.trim(): bookAppearances
           .firstWhere(
             (BookAppearance a) =>
                 a.volume == e.volume &&

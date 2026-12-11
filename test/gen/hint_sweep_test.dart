@@ -98,15 +98,10 @@ void main() {
         "the card and the case's rules leave one square (153 on 2026-12-10, "
         'all Christmas; enforced since 2026-12-11)', () {
       final named = <String>[];
-      var frozen = 0;
+      // The books' cases too since 2026-12-11 (GEN-085: made with the
+      // packs); frozen until then, they were counted and not held.
       for (final text in everyCase()) {
         final c = parseCase(text);
-        // The frozen book cases keep their printed text (GEN-085) until
-        // the next freeze; they are counted below, not held.
-        if (c.id.startsWith('book-')) {
-          if (extrasNameSquare(c) != null) frozen++;
-          continue;
-        }
         final fault = extrasNameSquare(c);
         if (fault == null) continue;
         named.add('${c.id}: $fault');
@@ -117,8 +112,6 @@ void main() {
         expect(titleModeOf(c.id), Mode.christmas, reason: named.last);
       }
       expect(named, isEmpty, reason: named.take(5).join('\n'));
-      // ignore: avoid_print
-      print('frozen book cases whose extras name the square: $frozen');
     });
   });
 

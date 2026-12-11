@@ -1,8 +1,9 @@
-// The real database of book codes and the frozen books (GEN-082, GEN-083;
+// The real database of book codes and the books (GEN-082, GEN-083;
 // docs/features/BookCodes.md): the JSON is sound, the Dart file the app
 // reads is made from it, the baseline is its own, nothing issued in the
-// last two commits changed, every frozen case is the case its code records
-// and still plays, and no one- or two-digit typo of a code opens another.
+// last two commits changed, every printed place is a case of the packs,
+// the slot its code records, and no one- or two-digit typo of a code opens
+// another.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -81,9 +82,9 @@ void main() {
     }
   });
 
-  test('GEN-083 the frozen books: Detective is volume 1, Cats 2, Christmas '
-      '3, all edition 1, drafts until the owner approves the final PDFs; '
-      'each case is the case its code records, and still plays', () {
+  test('GEN-083 the books: Detective is volume 1, Cats 2, Christmas 3, all '
+      "edition 1, drafts until the owner's freeze at the release; each case "
+      'is the case of the packs its code records', () {
     expect(
       bookEditions.map((BookEdition e) => (e.volume, e.edition, e.mode)),
       <(int, int, String)>[
@@ -98,15 +99,14 @@ void main() {
       // numbered in page order (TODO 289), which need not be the id's.
       expect(e.cases, hasLength(120));
       expect(
-        e.cases.map((FrozenBookCase c) => c.number).toList(),
+        e.cases.map((PrintedCase c) => c.number).toList(),
         List<int>.generate(120, (int i) => i + 1),
       );
       expect(
-        e.cases.every((FrozenBookCase c) => c.id.startsWith('book-${e.mode}-')),
+        e.cases.every((PrintedCase c) => c.id.startsWith('book-${e.mode}-')),
         isTrue,
       );
       for (final c in e.cases) {
-        expect(c.size, matches(RegExp(r'^\d+x\d+$')));
         expect(<String>[
           'tutorial',
           'easy',
@@ -117,8 +117,8 @@ void main() {
         ], contains(c.tier));
       }
     }
-    expect(sweepFrozen(db, bookEditions), isEmpty);
-  }, timeout: const Timeout(Duration(minutes: 5)));
+    expect(bookProblems(db, bookEditions), isEmpty);
+  });
 
   test('GEN-082 the typo audit of every issued code: no wrong digit, no two '
       'wrong digits and no swap opens another case', () {

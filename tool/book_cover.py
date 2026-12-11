@@ -471,8 +471,8 @@ def settings_text(book, g, cover_pdf, interior_pdf):
         '  Request printed proofs: Yes, one, before publishing',
         '',
         'BEFORE UPLOAD',
-        '  The freeze must be final (freeze_book.dart --final): the codes '
-        'are printed.',
+        '  The codes are printed: the cases and their codes must be frozen '
+        'first (at the release, owner 2026-12-11; no freeze tool yet).',
         '  The copyright page is proposed copy; ISBN line once KDP assigns one.',
         '  Native readers for every language but English (TODO 142).',
         '  (c) %d Jini Solutions.' % YEAR,

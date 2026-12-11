@@ -1,42 +1,35 @@
 /// The shapes of the books' data in the app (docs/features/BookCodes.md;
-/// GEN-082, GEN-083): a frozen case, an issued code, the place a code is
-/// printed, and one volume and edition. Hand-written; the lists of them
-/// are written by `tool/freeze_book.dart` (the frozen cases and
-/// `book_codes.dart`) and by hand (`books.dart`).
+/// GEN-082, GEN-083): a case of a book, an issued code, the place a code is
+/// printed, and one volume and edition. Hand-written; the lists of codes
+/// and places are written by `tool/number_book.dart` (`book_codes.dart`),
+/// the books by hand (`books.dart`).
 library;
 
-/// One case of a printed book as it was frozen: never changed after the
-/// owner's approval of the final PDFs (GEN-083).
-class FrozenBookCase {
-  const FrozenBookCase({
+/// One case of a printed book: a case of the packs, made again with them
+/// (owner, 2026-12-11: "no need to freeze anything"), at its place in the
+/// book. Until 2026-12-11 a frozen text (`FrozenBookCase`).
+class PrintedCase {
+  const PrintedCase({
     required this.number,
     required this.id,
     required this.tier,
-    required this.size,
-    required this.sha256,
     required this.text,
   });
 
   /// Its number in the book: "Case 48".
   final int number;
 
-  /// The id on its first line: `book-detective-10-48`.
+  /// The id on its first line, its book slot: `book-detective-10-48`.
   final String id;
 
-  /// The level it was made for: `tutorial` to `huge`.
+  /// The level it is made for: `tutorial` to `huge`.
   final String tier;
 
-  /// Its first grid's size: "8x8".
-  final String size;
-
-  /// The SHA-256 of [text], as recorded in `book_codes.json`.
-  final String sha256;
-
-  /// The case in the text format of docs/Levels.md, as stored.
+  /// The case in the text format of docs/Levels.md, as its pack holds it.
   final String text;
 }
 
-/// An issued code and the case it opens (GEN-082).
+/// An issued code and the book slot it opens (GEN-082).
 class BookCodeEntry {
   const BookCodeEntry({
     required this.code,
@@ -47,7 +40,7 @@ class BookCodeEntry {
   /// Six digits, as a string: `507261`.
   final String code;
 
-  /// The frozen case's id.
+  /// The book slot's id.
   final String id;
 
   /// The story it is told in: `detective`, `cat` or `christmas`.
@@ -85,9 +78,9 @@ class BookEdition {
   /// The story it is told in: `detective`, `cat` or `christmas`.
   final String mode;
 
-  /// Its frozen cases, in page order.
-  final List<FrozenBookCase> cases;
+  /// Its cases, in page order.
+  final List<PrintedCase> cases;
 
-  /// Frozen before the owner approved the final PDFs (2026-12-09).
+  /// Numbered before the owner's freeze at the release (2026-12-09).
   final bool draft;
 }

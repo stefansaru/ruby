@@ -2,9 +2,9 @@
 //
 // The tutorial pack. Each entry is one case in the text format of
 // docs/Levels.md, with its certified solution. The slots and seeds that
-// produce this file are in lib/gen/gen_campaign.dart; the
-// cases whose id starts with "book-" are the printed books' own,
-// frozen in lib/data/books/ (GEN-085).
+// produce this file are in lib/gen/gen_campaign.dart and, for the cases
+// whose id starts with "book-", the printed books' own, in lib/gen/gen_book.dart
+// (GEN-085).
 
 const List<String> tutorialCases = <String>[
   '''
@@ -283,7 +283,7 @@ solution A=1:2:2 B=1:4:3 C=1:1:1 V=1:3:4
 ''',
   '''
 case tutorial-010
-title The Missing Piggy Bank in the Suite
+title The Missing Piggy Bank in the Garden
 setting hotel
 area A Garden
 area B Lobby
@@ -406,7 +406,7 @@ solution A=1:3:1 B=1:4:4 C=1:1:2 V=1:2:3
 ''',
   '''
 case tutorial-014
-title The Lost Crown in the Cafe
+title The Lost Crown in the Sand
 setting beach
 area A Cafe
 area B Dunes
@@ -497,29 +497,36 @@ solution A=1:1:4 B=1:4:2 C=1:2:1 V=1:3:3
 ''',
   '''
 case book-detective-01-01
-title The Missing Ruby in the Living Room
+title The Missing Ruby in the Garden
 setting home
-area A Living Room
-area B Bathroom
-area C Garden
+area A Garden
+area B Bedroom
+area C Living Room
+kind p block plant
+kind b sit bed
 kind d sit sofa
 kind r sit rug
-kind z sit bathtub
-kind 3 block rose bush
 grid Home 4 4
-C3. C.. Ad1 Ad1
-C.. C.. A.. Ar.
-C3. C.. A.. A..
-B.. B.. Bz2 Bz2
+Bb1 B.. Cd2 Cd2
+Bb1 C.. Cr. A..
+B.. B.. C.. A..
+B.. C.. C.. Ap.
+open Home 2 2 S door
+open Home 3 3 E door
+open Home 2 1 W window
+open Home 3 1 W window
+open Home 1 3 N window
+open Home 2 3 E window
+open Home 4 3 E window
 person A Anna f
-person B Bea f
-person C Carl m
-silent V Vanda f
+person B Ben m
+person C Cora f
+silent V Vicky f
+clue A is row 2
 clue A is beside r
-clue A is on d
-clue B is on z
-clue C is col 1
-solution A=1:1:4 B=1:4:3 C=1:2:1 V=1:3:2
+clue B is on b
+clue C is in A
+solution A=1:2:2 B=1:1:1 C=1:3:4 V=1:4:3
 ''',
   '''
 case tutorial-018
@@ -1528,29 +1535,34 @@ solution A=1:4:1 B=1:1:4 C=1:2:3 V=1:3:2
 ''',
   '''
 case book-detective-01-02
-title The Missing Wallet in the Bedroom
+title The Missing Wallet in the Garden
 setting home
-area A Bathroom
-area B Bedroom
-area C Living Room
-kind z sit bathtub
-kind b sit bed
-kind d sit sofa
-kind r sit rug
+area A Garden
+area B Hall
+area C Garage
+kind p block plant
+kind Z block floor lamp
+kind a sit car
 grid Home 4 4
-C.. C.. Bb2 Bb2
-C.. C.. B.. B..
-Cd3 Cr. B.. A..
-Cd3 A.. Az1 Az1
-person A Anna f
+B.. B.. B.. B..
+A.. C.. B.. BZ.
+A.. C.. Ca1 BZ.
+Ap. C.. Ca1 C..
+open Home 2 2 N door
+open Home 1 1 S door
+open Home 1 2 N window
+open Home 1 4 E window
+open Home 2 4 E window
+open Home 3 2 W window
+open Home 4 4 E window
+person A Adam m
 person B Bea f
-person C Carl m
-silent V Val m
-clue A is on d
-clue B is beside b
-clue B is col 4
-clue C is on z
-solution A=1:3:1 B=1:2:4 C=1:4:3 V=1:1:2
+person C Cora f
+silent V Vlad m
+clue A is on a
+clue B is beside p
+clue C is col 4
+solution A=1:4:3 B=1:3:1 C=1:1:4 V=1:2:2
 ''',
   '''
 case tutorial-052
@@ -2529,26 +2541,34 @@ solution A=1:2:3 B=1:4:4 C=1:1:1 V=1:3:2
 case book-detective-01-03
 title The Missing Necklace in the Garden
 setting home
-area A Hall
-area B Garage
-area C Garden
-kind o block bookcase
-kind q block bookshelf
+area A Garage
+area B Garden
+area C Living Room
 kind a sit car
-kind e block tree
+kind h block hedge
+kind g sit long sofa
+kind r sit rug
 grid Home 4 4
-A.. A.. A.. Ao1
-A.. Aq. A.. Ao1
-C.. B.. B.. Ba2
-Ce. B.. B.. Ba2
+Cr. C.. C.. Bh2
+Cg3 C.. C.. Bh2
+Cg3 A.. B.. B..
+Cg3 Aa1 Aa1 A..
+open Home 3 2 N door
+open Home 3 2 E door
+open Home 4 2 S window
+open Home 4 4 N window
+open Home 1 2 N window
+open Home 2 3 E window
+open Home 3 1 W window
 person A Adam m
 person B Bea f
-person C Carl m
-silent V Victor m
-clue A is in C
+person C Cora f
+silent V Vanda f
+clue A is in B
+clue B is beside r
 clue B is col 2
-clue C is on a
-solution A=1:3:1 B=1:1:2 C=1:4:4 V=1:2:3
+clue C is beside a
+solution A=1:3:3 B=1:1:2 C=1:4:4 V=1:2:1
 ''',
   '''
 case tutorial-085
@@ -2824,7 +2844,7 @@ solution A=1:2:1 B=1:3:2 C=1:4:4 V=1:1:3
 ''',
   '''
 case tutorial-094
-title The Peculiar Crown in the Suite
+title The Mysterious Crown in the Suite
 setting hotel
 area A Pool
 area B Suite
@@ -2884,7 +2904,7 @@ solution A=1:3:2 B=1:1:1 C=1:4:3 V=1:2:4
 ''',
   '''
 case tutorial-096
-title The Mysterious Painting in the Cafe
+title The Mysterious Painting in the Garden
 setting museum
 area A Cafe
 area B Garden
@@ -3530,35 +3550,40 @@ solution A=1:4:2 B=1:3:1 C=1:2:3 V=1:1:4
 ''',
   '''
 case book-detective-01-04
-title The Missing Crown in the Bathroom
+title The Missing Crown in the Garage
 setting home
 area A Garage
-area B Living Room
-area C Bathroom
+area B Hall
+area C Bedroom
 kind a sit car
-kind f sit corner sofa
-kind r sit rug
-kind z sit bathtub
+kind q block bookshelf
+kind b sit bed
 grid Home 4 4
-B.. Br. A.. Aa1
-B.. Bf2 A.. Aa1
-Bf2 Bf2 C.. Cz3
-B.. B.. C.. Cz3
+A.. A.. A.. B..
+A.. B.. B.. Bq.
+A.. Bq. C.. Cb2
+Aa1 Aa1 C.. Cb2
+open Home 1 3 E door
+open Home 3 3 N door
+open Home 1 1 W window
+open Home 2 1 W window
+open Home 4 1 W window
+open Home 2 4 E window
+open Home 4 4 E window
 person A Anna f
-person B Bea f
-person C Carl m
-silent V Vanda f
-clue A is col 1
-clue A is beside r
-clue B is in C
-clue C is on z
-clue C is row 3
-extra B is col 3
-solution A=1:1:1 B=1:4:3 C=1:3:4 V=1:2:2
+person B Ben m
+person C Cora f
+silent V Vera f
+clue A is on b
+clue A is row 4
+clue B is col 2
+clue C is in A
+clue C is row 2
+solution A=1:4:4 B=1:1:2 C=1:2:1 V=1:3:3
 ''',
   '''
 case tutorial-118
-title The Precious Diamond Ring in the Kitchen
+title The Precious Diamond Ring in the Lobby
 setting hotel
 area A Pool
 area B Lobby
@@ -4571,29 +4596,28 @@ solution A=1:4:1 B=1:1:4 C=1:3:3 V=1:2:2
 ''',
   '''
 case book-detective-02-11
-title The Lost Ruby in the Dunes
+title The Lost Ruby in the Pier
 setting beach
-area A Sea
-area B Dunes
-area C Rocks
-kind q sit swim ring
-kind y block dune
+area A Sand
+area B Sea
+area C Pier
+kind i sit picnic blanket
 kind x block big rock
+kind 1 block barrel
 grid Beach 4 4
-B.. B.. B.. A..
-By. B.. A.. A..
-Cx1 Cx1 Aq. A..
-C.. C.. A.. Aq.
+A.. A.. B.. B..
+Ai1 Ai1 B.. B..
+C1. C1. B.. Bx2
+C.. C.. C.. Bx2
 person A Adam m
-person B Bea f
-person C Cora f
-silent V Val m
-clue A is in B
-clue B is on q
-clue C is in C
+person B Ben m
+person C Carl m
+silent V Vlad m
+clue A is beside 1
+clue B is col 4
+clue C is beside i
 clue C is col 2
-extra A is beside y
-solution A=1:1:1 B=1:3:3 C=1:4:2 V=1:2:4
+solution A=1:4:1 B=1:2:4 C=1:1:2 V=1:3:3
 ''',
   '''
 case tutorial-152
@@ -5565,30 +5589,31 @@ solution A=1:4:4 B=1:2:1 C=1:3:3 V=1:1:2
 ''',
   '''
 case book-detective-02-12
-title The Lost Wallet in the Sand
+title The Lost Wallet in the Cafe
 setting beach
-area A Sand
-area B Cafe
-area C Sea
-kind d sit sunbed
+area A Cafe
+area B Sea
+area C Pier
 kind t block table
 kind c sit chair
 kind q sit swim ring
+kind 3 sit deckchair
 grid Beach 4 4
-C.. C.. C.. Cq.
-C.. Cq. C.. B..
-Ad. A.. C.. Bc.
-B.. B.. B.. Bt.
-person A Adam m
+B.. C.. C3. C3.
+B.. C.. C.. A..
+B.. Bq. C.. At.
+B.. C.. C.. Ac.
+open Beach 2 4 W window
+open Beach 4 4 W window
+person A Anna f
 person B Bea f
-person C Carl m
-silent V Vicky f
+person C Cora f
+silent V Viola f
 clue A is on c
-clue B is beside q
+clue B is beside 3
 clue B is row 2
-clue C is in B
-clue C is col 1
-solution A=1:3:4 B=1:2:3 C=1:4:1 V=1:1:2
+clue C is beside q
+solution A=1:4:4 B=1:2:3 C=1:3:1 V=1:1:2
 ''',
   '''
 case tutorial-185
@@ -6083,3 +6108,13 @@ extra A is col 3
 solution A=1:3:3 B=1:1:1 C=1:4:4 V=1:2:2
 ''',
 ];
+
+/// The level of each book case of the pack (GEN-085).
+const Map<String, String> tutorialBookLevels = <String, String>{
+  'book-detective-01-01': 'tutorial',
+  'book-detective-01-02': 'tutorial',
+  'book-detective-01-03': 'tutorial',
+  'book-detective-01-04': 'tutorial',
+  'book-detective-02-11': 'tutorial',
+  'book-detective-02-12': 'tutorial',
+};

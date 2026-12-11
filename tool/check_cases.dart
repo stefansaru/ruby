@@ -12,7 +12,6 @@ import 'package:ruby/data/books/books.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/lesson.dart';
 import 'package:ruby/gen/book_codes.dart';
-import 'package:ruby/gen/gen_book.dart';
 import 'package:ruby/gen/gen_campaign.dart';
 import 'package:ruby/gen/gen_check.dart';
 import 'package:ruby/gen/gen_config.dart';
@@ -70,31 +69,8 @@ void main() {
     stdout.writeln('  cat #${i + 1}: $wrong');
   }
   stdout.writeln('cat: ${catPackCases.length} cases');
-  // The books' cases, when tool/make_book_cases.dart has made them (they are
-  // in output/, not in git), each held to its slot's level (GEN-065).
-  for (final book in books) {
-    final file = File('output/book/cases/$book.txt');
-    if (!file.existsSync()) continue;
-    final slots = <String, Tier>{
-      for (final s in bookCampaign(book)) s.id: s.tier,
-    };
-    final texts = file
-        .readAsStringSync()
-        .split('\n====\n')
-        .where((String t) => t.trim().isNotEmpty);
-    for (final text in texts) {
-      total++;
-      final id = text.trimLeft().split('\n').first.substring(5).trim();
-      final tier = slots[id];
-      final wrong = tier == null
-          ? 'is no slot of the $book book'
-          : checkShipped(text, tier);
-      if (wrong == null) continue;
-      bad++;
-      stdout.writeln('  book $id: $wrong');
-    }
-    stdout.writeln('book $book: ${texts.length} cases');
-  }
+  // The books' cases are cases of the packs, checked above with the rest
+  // (GEN-085, 2026-12-11); output/book/cases is a copy of them.
   // The tutorial lessons: sound cases whose walkthrough steps fit them.
   for (var i = 0; i < lessons.length; i++) {
     total++;
@@ -104,9 +80,9 @@ void main() {
     stdout.writeln('  lesson #${i + 1}: ${wrong.join('; ')}');
   }
   stdout.writeln('lessons: ${lessons.length} cases');
-  // The frozen books and their codes (GEN-082, GEN-083): the database is
-  // sound, the app's Dart file is made from it, and every frozen case is
-  // the case its code records and still plays with today's engine.
+  // The books and their codes (GEN-082, GEN-083): the database is sound,
+  // the app's Dart file is made from it, and every printed place is a case
+  // of the packs, the slot its code records (checked above as a case).
   final codes = BookCodeDb.parse(
     File('lib/data/books/book_codes.json').readAsStringSync(),
   );
@@ -118,18 +94,14 @@ void main() {
             .replaceAll(flat, '') !=
         renderBookCodesDart(codes).replaceAll(flat, ''))
       'book_codes.dart is not the one made from book_codes.json',
-    ...sweepFrozen(codes, bookEditions),
+    ...bookProblems(codes, bookEditions),
   ];
-  for (final e in bookEditions) {
-    total += e.cases.length;
-  }
   for (final f in codeFaults) {
     bad++;
     stdout.writeln('  book codes: $f');
   }
   stdout.writeln(
-    'frozen books: ${bookEditions.length} editions, ${codes.codes.length} '
-    'codes',
+    'books: ${bookEditions.length} editions, ${codes.codes.length} codes',
   );
   stdout.writeln(
     bad == 0 ? 'All $total cases are sound.' : '$bad of $total FAILED.',

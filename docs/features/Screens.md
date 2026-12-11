@@ -499,7 +499,7 @@ middle and the foot, at 412x915 and 914x411 in English, German, Polish and Portu
 
 ## The book icon on a case of a printed book (2026-12-09; APP-UX-036)
 
-When the case being played is one of a printed book (its text is a frozen book case,
+When the case being played is one of a printed book (its text is a book case,
 docs/features/BookCodes.md), a small book icon stands at the right end of the case bar's
 drawn top, the band with the place's strip or the mode's top, over no button; in landscape
 at the top of the side bar, the buttons centred in the room under it (APP-UX-033). It shows

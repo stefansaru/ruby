@@ -96,9 +96,8 @@ void main() {
   test('GEN-023 the generator imports only dart:math, engine and data', () {
     for (final f in dartFiles('lib/gen')) {
       for (final i in imports(f)) {
-        // dart:convert since 2026-12-09: the JSON of the book codes and the
-        // UTF-8 bytes of a frozen case's hash (lib/gen/book_codes.dart);
-        // it reads no file.
+        // dart:convert since 2026-12-09: the JSON of the book codes
+        // (lib/gen/book_codes.dart); it reads no file.
         final allowed =
             i == 'dart:math' ||
             i == 'dart:convert' ||
@@ -113,10 +112,12 @@ void main() {
   test('GEN-023 data files import only data files', () {
     for (final f in dartFiles('lib/data')) {
       for (final i in imports(f)) {
-        // The index sorts a book case into its level by the frozen books
-        // (GEN-085, 2026-12-09): lib/data/books is data too.
+        // lib/data/books is data too: the books find their cases in the
+        // packs by the index (GEN-085, 2026-12-11; from 2026-12-09 the
+        // index sorted a book case into its level by the frozen books).
         expect(
-          sibling(i) || i == 'books/books.dart',
+          sibling(i) ||
+              (name(f).startsWith('lib/data/books/') && i == '../cases.dart'),
           isTrue,
           reason: '${name(f)} imports $i',
         );
@@ -246,13 +247,14 @@ void main() {
   test('GEN-023 tools import only dart:io and the package', () {
     for (final f in dartFiles('tool')) {
       for (final i in imports(f)) {
-        // dart:math in the freeze of the books only (2026-12-09): the
-        // secure source of chance its codes are drawn with is given from
-        // the tool, so that lib/gen has none of its own (GEN-016).
+        // dart:math in the numbering of the books only (2026-12-09, the
+        // freeze until 2026-12-11): the secure source of chance its codes
+        // are drawn with is given from the tool, so that lib/gen has none
+        // of its own (GEN-016).
         expect(
           i == 'dart:io' ||
               i.startsWith('package:ruby/') ||
-              (i == 'dart:math' && name(f) == 'tool/freeze_book.dart'),
+              (i == 'dart:math' && name(f) == 'tool/number_book.dart'),
           isTrue,
           reason: '${name(f)} imports $i',
         );
@@ -314,11 +316,6 @@ void main() {
     for (final dir in <String>['lib', 'tool', 'test']) {
       for (final f in dartFiles(dir)) {
         if (RegExp(r'lib/data/cases_\w+\.dart$').hasMatch(name(f))) continue;
-        // A frozen book, written by tool/freeze_book.dart (GEN-083).
-        if (RegExp(r'lib/data/books/vol\d{3}_ed\d{3}\.dart$')
-            .hasMatch(name(f))) {
-          continue;
-        }
         expect(f.readAsLinesSync().length, lessThan(2000), reason: name(f));
       }
     }

@@ -1,6 +1,6 @@
 // A place by the water lays its canal as a band and its sheds as rectangles
 // (GEN-093): the layout over many seeds and shapes, and every generated
-// case of a Waterside place (the frozen book cases, GEN-085, left out).
+// case of a Waterside place (the books' too since 2026-12-11, GEN-085).
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -138,7 +138,6 @@ void main() {
     var cases = 0;
     for (final text in catPackCases) {
       final c = parseCase(text);
-      if (c.id.startsWith('book-')) continue;
       final place = findSetting(c.setting)!;
       final layout = place.layout;
       if (layout is! Waterside) continue;

@@ -762,16 +762,7 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
           for (var k = 0; k < cols; k++)
             if (areaOf[r][k] == first + a) (r, k),
       ]..shuffle(rnd);
-      // A kind the room still lists for the books' frozen cases but lays
-      // no more ([retiredKinds]: the trains' clothes rack) is left out.
-      final retired = retiredKinds[cfg.setting]?[spec.name] ?? const <String>{};
-      final listed =
-          setting.kinds
-              .where(
-                (KindSpec k) => spec.allows(k) && !retired.contains(k.name),
-              )
-              .toList()
-            ..shuffle(rnd);
+      final listed = setting.kinds.where(spec.allows).toList()..shuffle(rnd);
       if (listed.isEmpty) continue;
       final target = (mine.length * (0.2 + rnd.nextDouble() * 0.15)).round();
       // A long or cornered object may take a small area past its target:

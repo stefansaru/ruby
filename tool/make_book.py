@@ -28,7 +28,7 @@ After a whole run that went well, _work and every older batch are deleted.
 writes output/book/order/<book>.txt, the cases of each book in the page
 order every language prints them in (the one-page cases that are spreads
 are the union over every language built), lays nothing out and needs no
-code: the freeze numbers the frozen cases from it before the PDFs print
+code: tool/number_book.dart numbers the cases from it before the PDFs print
 the codes (owner, 2026-12-09).
 
     py -3 tool/make_book.py --proof --lang en-US,ro --book detective
@@ -100,7 +100,7 @@ TARGETS = {
             # US Letter for KDP's Expanded Distribution (TODO 202, 2026-12-10:
             # its list of trim sizes holds 8.5 x 11 in and not A4), made only
             # when --sizes names it. Not in the union of spreads nor in the
-            # shared layout: the one page order of the frozen codes stays
+            # shared layout: the one page order of the numbered codes stays
             # the A4 and Etsy editions'; a 6x6 case that does not fit on it
             # is reported ("not in the page order"), not moved. The margins
             # are the A4 ones, in millimetres.
@@ -1459,8 +1459,8 @@ def page_order(name, union):
 
 def write_order(name, union):
     """The page order of [name]'s cases, one generator id a line, into
-    output/book/order/<name>.txt, for tool/freeze_book.dart to number the
-    frozen cases as the books do (owner, 2026-12-09: "Volume 1 · Case 48"
+    output/book/order/<name>.txt, for tool/number_book.dart to number the
+    cases as the books do (owner, 2026-12-09: "Volume 1 · Case 48"
     is the same case in every language and in the app). The header names
     the languages whose spreads the order was made from."""
     path = order_path(name)
@@ -1486,9 +1486,9 @@ def read_order(name):
 def order_only(books):
     """`--order-only`: the shared page order of each of [books] from every
     language's book.json present, written to output/book/order/, nothing
-    laid out and no code needed (owner, 2026-12-09: the freeze numbers the
-    frozen cases in page order before the PDFs print the codes, so the build
-    runs cases, pictures and words, this, the freeze, then the PDFs)."""
+    laid out and no code needed (owner, 2026-12-09: the cases are numbered
+    in page order before the PDFs print the codes, so the build runs cases,
+    pictures and words, this, the numbering, then the PDFs)."""
     work = os.path.join(ROOT, 'output', 'book_proof', '_work', 'order')
     ok = True
     for name in books:
@@ -1843,14 +1843,14 @@ def make_one(lang, name, target, size, out, shared=None, keep=False):
     problems += more
     # Every language prints the cases in the one page order of
     # output/book/order/<book>.txt (owner, 2026-12-09), and a book for sale
-    # prints every case's code: a case without one is not frozen as printed.
+    # prints every case's code: a case without one is not the app's case.
     order = read_order(name)
     if order and [c['id'] for c in book.cases] != order:
         problems.append('the cases are not in the page order of %s' % (
             os.path.relpath(order_path(name), ROOT)))
     without = [book.number[c['id']] for c in book.cases if not c.get('code')]
     if without:
-        problems.append('%d cases without a code (not frozen as printed): '
+        problems.append('%d cases without a code (stale or not numbered): '
                         '%s' % (len(without), ', '.join(map(str, without))))
     mb = os.path.getsize(pdf) / 1e6
     if target == 'etsy' and mb >= ETSY_LIMIT_MB:

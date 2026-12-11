@@ -866,9 +866,9 @@ rock), the Shore (sand; rock, pine tree, fallen tree, log pile, hedge) or the Me
 (hedge, hay bale, rock, fence, log pile), two of them side by side when the train is long.
 Doors join consecutive cars, one door leads from a car onto the Platform, none onto the
 countryside (GEN-091). The clothes rack is laid no more in First Class since that night
-(owner: "the clothing rack makes less sense for a train"): the room still lists it for the
-frozen book cases that hold one, and `retiredKinds` keeps the generator from laying it
-until the books' next freeze. The Snow Train has the same plan with a snowy Platform, the
+(owner: "the clothing rack makes less sense for a train"): until 2026-12-11 the room still
+listed it for the frozen book cases that held one (`retiredKinds`); since the books are made
+with the packs (GEN-085) it is gone from the room and the place. The Snow Train has the same plan with a snowy Platform, the
 Pine Wood, the Shore and a Snowy Field, and so casts Frosty and the reindeer again
 (GEN-071). *Why (owner, 2026-12-10, evening):* "The train arrangement should be
 representative of the train, e.g. we can have long rectangular 'train cars' that start

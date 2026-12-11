@@ -6,11 +6,11 @@
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
-When the case being played is one of a printed book (its text is a frozen book case, `lib/data/books/`), a **small book icon** stands on the case bar's **drawn top**: at the right end of the band that carries the place's strip or the mode's top (APP-UX-012, APP-UX-015), **over no button**, upright; in landscape at the **top of the side bar**, the buttons centred in the room under it (APP-UX-033). It shows **whether the case was opened from a level list, from the Book door or by code** (the screen finds the book case by the case's text, `BookCases.ofText`), and **never on a case of no book** or on a lesson. While the bar has no band (the art not loaded) it stands at the right end of the buttons' row, the buttons sharing out the rest.
+When the case being played is one of a printed book (its text is a book case, `lib/data/books/`: since 2026-12-11 a case of the packs that a book prints, frozen text until then), a **small book icon** stands on the case bar's **drawn top**: at the right end of the band that carries the place's strip or the mode's top (APP-UX-012, APP-UX-015), **over no button**, upright; in landscape at the **top of the side bar**, the buttons centred in the room under it (APP-UX-033). It shows **whether the case was opened from a level list, from the Book door or by code** (the screen finds the book case by the case's text, `BookCases.ofText`), and **never on a case of no book** or on a lesson. While the bar has no band (the art not loaded) it stands at the right end of the buttons' row, the buttons sharing out the rest.
 
 A tap opens a **small card** in the game's style (the drawn paper card, APP-UX-012) with an **X** at the top right that closes it, and:
 
-- the title line **"Volume 1 · Edition 1 · Case 48"**: the volume and edition of the book the case was first printed in (`BookEdition.volume`, `edition`) and its number there (`FrozenBookCase.number`);
+- the title line **"Volume 1 · Edition 1 · Case 48"**: the volume and edition of the book the case was first printed in (`BookEdition.volume`, `edition`) and its number there (`PrintedCase.number`);
 - the sentence **"This level is in the printed book: Volume 1, Edition 1, Case 48. Find out more on our website."**;
 - the link **jini.solutions/ruby**, underlined, which opens `https://jini.solutions/ruby` in the browser (url_launcher, as the About card's link, APP-UX-023); where nothing can open it the address stays on the card and can be selected.
 

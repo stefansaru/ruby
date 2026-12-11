@@ -1,7 +1,7 @@
 // A house is laid out as a plan (GEN-090) and its doors are a plan
 // (GEN-091): the layout functions over many seeds and shapes, and every
-// generated case of a House place (the frozen book cases, GEN-085, are from
-// before the rule and are left out).
+// generated case of a House place (the books' too since 2026-12-11,
+// GEN-085).
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -224,7 +224,6 @@ void main() {
     ]) {
       for (final text in pack) {
         final c = parseCase(text);
-        if (c.id.startsWith('book-')) continue;
         final place = findSetting(c.setting)!;
         final layout = place.layout;
         if (layout is! House) continue;

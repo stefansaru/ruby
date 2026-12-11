@@ -1,33 +1,34 @@
-// Freezes the cases of a printed book into the app and gives each its code
-// (docs/features/BookCodes.md; GEN-082, GEN-083).
+// Numbers the cases of a printed book in its page order and gives each slot
+// its code (docs/features/BookCodes.md; GEN-082, GEN-083).
 //
-//   dart run tool/freeze_book.dart --book=all --draft --cases=<folder>
-//   dart run tool/freeze_book.dart --book=detective --edition=1 --final
-//   dart run tool/freeze_book.dart --check
+//   dart run tool/number_book.dart --book=all
+//   dart run tool/number_book.dart --check
 //
 // --book       detective (volume 1), cat (2), christmas (3), or all
 // --edition    the edition, 1 when not given
-// --draft      a draft of the edition: may be frozen again (2026-12-09)
-// --final      the owner approved the final PDFs: never frozen again; only
-//              on an up-to-date main (one freeze at a time)
-// --cases      the folder of <book>.txt (tool/make_book_cases.dart writes
-//              output/book/cases), output/book/cases when not given
+// --order      the folder of <book>.txt, the page order one id a line
+//              (`py -3 tool/make_book.py --order-only` writes
+//              output/book/order), output/book/order when not given
 // --today      the day to record, today when not given
 // --check      writes nothing: the Dart file made again from the JSON must
 //              be the one in git, the database sound, and nothing issued in
 //              the last two commits changed
 //
-// It reads and writes lib/data/books/book_codes.json, book_codes.dart and
-// vol<vvv>_ed<eee>.dart, and test/golden/books/issued_codes.txt. The rules
-// are in lib/gen/book_codes.dart.
+// A slot keeps its code from one numbering to the next, whatever its case
+// becomes: the book's cases are made again with the packs (owner,
+// 2026-12-11: "no need to freeze anything. I will tell you when the
+// release happens"). Until then this was tool/freeze_book.dart, which froze
+// the cases' text as well.
+//
+// It reads and writes lib/data/books/book_codes.json and book_codes.dart,
+// and test/golden/books/issued_codes.txt. The rules are in
+// lib/gen/book_codes.dart.
 
 import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:ruby/gen/book_codes.dart';
 import 'package:ruby/gen/gen_book.dart';
-import 'package:ruby/gen/gen_check.dart';
-import 'package:ruby/gen/gen_config.dart';
 
 const String jsonPath = 'lib/data/books/book_codes.json';
 const String dartPath = 'lib/data/books/book_codes.dart';
@@ -43,16 +44,7 @@ void main(List<String> args) {
     }
     options[m.group(1)!] = m.group(2) ?? '';
   }
-  const known = <String>{
-    'book',
-    'edition',
-    'draft',
-    'final',
-    'cases',
-    'order',
-    'today',
-    'check',
-  };
+  const known = <String>{'book', 'edition', 'order', 'today', 'check'};
   final unknown = options.keys.where((String k) => !known.contains(k));
   if (unknown.isNotEmpty) {
     _usage('unknown: ${unknown.join(', ')}');
@@ -60,11 +52,6 @@ void main(List<String> args) {
   }
   if (options.containsKey('check')) {
     exitCode = check() ? 0 : 1;
-    return;
-  }
-  final draft = options.containsKey('draft');
-  if (draft == options.containsKey('final')) {
-    _usage('give --draft or --final');
     return;
   }
   final which = options['book'] ?? '';
@@ -78,32 +65,17 @@ void main(List<String> args) {
     _usage('--edition: a number from 1');
     return;
   }
-  if (!draft && !onMain()) {
-    stderr.writeln('A final freeze runs only on an up-to-date main.');
-    exitCode = 1;
-    return;
-  }
   final today = options['today'] ?? _today();
-  final folder = options['cases'] ?? 'output/book/cases';
   // The page order the books are printed in (TODO 289, 2026-12-09): one
   // id a line, written by `make_book.py --order-only` for every language
-  // at once. A frozen case is numbered by its place in it, so "Case 48"
-  // is the same case in the book, in every language, and in the app.
+  // at once. A case is numbered by its place in it, so "Case 48" is the
+  // same case in the book, in every language, and in the app.
   final orderFolder = options['order'] ?? 'output/book/order';
   final jsonFile = File(jsonPath);
   final before = jsonFile.existsSync() ? jsonFile.readAsStringSync() : null;
   var db = before == null ? const BookCodeDb() : BookCodeDb.parse(before);
-  final frozen = <String, String>{};
   for (final book in chosen) {
-    final file = File('$folder/$book.txt');
-    if (!file.existsSync()) {
-      stderr.writeln('No ${file.path}: make it with tool/make_book_cases.dart');
-      exitCode = 1;
-      return;
-    }
-    final tiers = <String, Tier>{
-      for (final s in bookCampaign(book)) s.id: s.tier,
-    };
+    final slots = <String>{for (final s in bookCampaign(book)) s.id};
     final orderFile = File('$orderFolder/$book.txt');
     if (!orderFile.existsSync()) {
       stderr.writeln(
@@ -118,61 +90,32 @@ void main(List<String> args) {
       for (final line in orderFile.readAsLinesSync())
         if (line.trim().isNotEmpty && !line.startsWith('#')) line.trim(),
     ];
-    final cases = <CaseToFreeze>[];
-    final seen = <String>{};
-    for (final t in file.readAsStringSync().split('\n====\n')) {
-      if (t.trim().isEmpty) continue;
-      final text = '${t.trim()}\n';
-      final id = text.split('\n').first.substring('case '.length).trim();
-      final tier = tiers[id];
-      final at = order.indexOf(id);
-      // Nothing that would not ship goes into a book (GEN-065).
-      final wrong = tier == null
-          ? 'is no slot of the $book book'
-          : at < 0
-          ? 'is not in ${orderFile.path}'
-          : checkShipped(text, tier);
-      if (wrong != null) {
-        stderr.writeln('$id $wrong: nothing frozen');
-        exitCode = 1;
-        return;
-      }
-      seen.add(id);
-      cases.add(CaseToFreeze(number: at + 1, tier: tier!.name, text: text));
-    }
-    if (seen.length != order.length || cases.length != tiers.length) {
+    final strange = order.where((String id) => !slots.contains(id)).toList();
+    if (strange.isNotEmpty || order.toSet().length != slots.length) {
       stderr.writeln(
-        '${orderFile.path} names ${order.length} cases, ${file.path} holds '
-        '${cases.length}, the $book book has ${tiers.length}: nothing frozen',
+        '${orderFile.path} names ${order.length} cases'
+        '${strange.isEmpty ? '' : ', of no slot: ${strange.join(', ')}'}; '
+        'the $book book has ${slots.length}: nothing numbered',
       );
       exitCode = 1;
       return;
     }
-    // In page order: "Case 48" is the 48th in the book.
-    cases.sort((CaseToFreeze a, CaseToFreeze b) => a.number - b.number);
     final volume = bookVolumes[book]!;
-    final made = freezeEdition(
+    final made = numberEdition(
       db,
       volume: volume,
       edition: edition,
       mode: book,
-      cases: cases,
+      places: <BookPlace>[
+        for (var i = 0; i < order.length; i++) (number: i + 1, id: order[i]),
+      ],
       random: math.Random.secure(),
       today: today,
-      draft: draft,
     );
     db = made.db;
-    frozen[frozenFileName(volume, edition)] = renderFrozenCases(
-      volume: volume,
-      edition: edition,
-      mode: book,
-      cases: cases,
-      draft: draft,
-    );
     stdout.writeln(
-      'volume $volume ($book) edition $edition${draft ? ' (draft)' : ''}: '
-      '${cases.length} cases, ${made.drawn.length} codes drawn, '
-      '${made.withdrawn.length} withdrawn',
+      'volume $volume ($book) edition $edition: ${order.length} cases, '
+      '${made.drawn.length} codes drawn, ${made.withdrawn.length} withdrawn',
     );
     if (made.warning != null) stdout.writeln('WARNING: ${made.warning}');
   }
@@ -182,27 +125,22 @@ void main(List<String> args) {
     exitCode = 1;
     return;
   }
-  // Checked again just before writing: another freeze may have written
-  // the database meanwhile (one freeze at a time).
+  // Checked again just before writing: another run may have written the
+  // database meanwhile (one at a time).
   final now = jsonFile.existsSync() ? jsonFile.readAsStringSync() : null;
   if (now != before) {
-    stderr.writeln('$jsonPath changed while freezing: nothing written');
+    stderr.writeln('$jsonPath changed while numbering: nothing written');
     exitCode = 1;
     return;
   }
   jsonFile.writeAsStringSync(db.encode());
   File(dartPath).writeAsStringSync(renderBookCodesDart(db));
-  for (final MapEntry(:key, :value) in frozen.entries) {
-    File('lib/data/books/$key').writeAsStringSync(value);
-  }
   File(baselinePath)
     ..createSync(recursive: true)
     ..writeAsStringSync(db.baseline());
-  stdout.writeln(
-    'wrote $jsonPath, $dartPath, ${frozen.keys.join(', ')}, '
-    '$baselinePath',
-  );
-  stdout.writeln('Run `dart format lib/data/books` before committing.');
+  stdout
+    ..writeln('wrote $jsonPath, $dartPath, $baselinePath')
+    ..writeln('Run `dart format lib/data/books` before committing.');
 }
 
 /// The check of CI and the gates: the Dart file is the JSON's, the database
@@ -220,9 +158,9 @@ bool check() {
     ok = false;
   }
   // Line ends as git stores them, whatever the checkout wrote.
-  final baseline = File(
-    baselinePath,
-  ).readAsStringSync().replaceAll('\r\n', '\n');
+  final baseline = File(baselinePath)
+      .readAsStringSync()
+      .replaceAll('\r\n', '\n');
   if (baseline != db.baseline()) {
     stdout.writeln("  $baselinePath is not the database's");
     ok = false;
@@ -261,36 +199,14 @@ String? gitShow(String rev, String path) {
   }
 }
 
-/// On main, with main up to date with its upstream.
-bool onMain() {
-  try {
-    final branch = Process.runSync('git', <String>[
-      'rev-parse',
-      '--abbrev-ref',
-      'HEAD',
-    ]);
-    if ((branch.stdout as String).trim() != 'main') return false;
-    Process.runSync('git', <String>['fetch', '--quiet']);
-    final behind = Process.runSync('git', <String>[
-      'rev-list',
-      '--count',
-      'HEAD..@{u}',
-    ]);
-    return behind.exitCode == 0 && (behind.stdout as String).trim() == '0';
-  } on ProcessException {
-    return false;
-  }
-}
-
 String _today() => DateTime.now().toIso8601String().substring(0, 10);
 
 void _usage(String why) {
   stderr.writeln(
     '$why\n'
-    'usage: freeze_book --book=<detective|cat|christmas|all> '
-    '(--draft|--final) [--edition=N] [--cases=<folder>] [--order=<folder>] '
-    '[--today=YYYY-MM-DD]\n'
-    '       freeze_book --check',
+    'usage: number_book --book=<detective|cat|christmas|all> '
+    '[--edition=N] [--order=<folder>] [--today=YYYY-MM-DD]\n'
+    '       number_book --check',
   );
   exitCode = 64;
 }

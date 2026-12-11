@@ -257,17 +257,20 @@ of 1200, 3600 in the packs, in the same proportions of shapes as the hundreds (`
 `lib/gen/gen_campaign.dart`, every count doubled; the title turns a mode counts rose from
 60 to 120, `christmasTitleCount`). **The printed books' cases stand among them** (GEN-085;
 owner, the same day: "We should include all the book levels in the app", ruled "Inside the
-200 of their level"): the 120 frozen cases of each mode's book (`lib/data/books/`) are
-spread evenly through the pack of their level, in the book's order, each in the place of
-one generator slot that is not made (its id leaves a gap, "easy-004" after "easy-002"),
-so a pack still holds 200 a level. A book case keeps its id (`book-detective-03-11`) and
-its text byte for byte: one tick for the list and the Book door, and the case bar's book
-icon on it (APP-UX-036). `lib/data/cases.dart` sorts a book case into its level by the
-frozen data (`_byLevel`). The packs are titled after the frozen cases and avoid their
-titles (GEN-033); so the books are frozen first and the packs made after
-(`tool/freeze_book.dart`, then `tool/generate_cases.dart`). Measured on 2026-12-09, this
-machine: a full regeneration of the 3600 takes 155 s (Very hard 41 s, Cats 53 s, Christmas
-40 s); the eight pack files and the three frozen books weigh 4.2 MB of Dart source.
+200 of their level"): the 120 slots of each mode's book (`bookCampaign`,
+`lib/gen/gen_book.dart`) are spread evenly through the pack of their level, in the order the
+book prints them, each in the place of one of the pack's slots that is not made (its id
+leaves a gap, "easy-004" after "easy-002"), so a pack still holds 200 a level. Since
+2026-12-11 the generator makes a book slot like any other, with every rule of the day, on
+every regeneration (owner: "We should have an homogenous set of grids for both the books
+and the app ... no need to freeze anything"); the book tool takes the books' cases from the
+packs. From 2026-12-09 until then they were frozen text that the packs carried as it was
+printed (docs/History.md). A book case keeps its id (`book-detective-03-11`): one tick for
+the list and the Book door, and the case bar's book icon on it (APP-UX-036). Each pack file
+lists its book cases' levels (`<pack>BookLevels`), by which `lib/data/cases.dart` sorts
+them (`_byLevel`). Measured on 2026-12-11, this machine: a full regeneration of the 3600
+takes about 6 minutes (Very hard 76 s, Christmas 132 s, Cats 114 s); measured on 2026-12-09,
+155 s.
 
 *Why Dart source and not asset files:* a broken case then fails a test (or fails to compile)
 on the developer's machine instead of failing on a player's phone, and no asset loading is

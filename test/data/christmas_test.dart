@@ -111,23 +111,14 @@ void main() {
   group('the Christmas pack', () {
     test('GEN-042 GEN-065 has a case for every slot, sound for its level '
         '(with only its shown statements too)', () {
-      // The Christmas book's cases stand among the slots (GEN-085,
-      // 2026-12-09), each in a slot that is not made.
-      final entries = layOut(slots, frozenFor(christmasPack));
+      // The Christmas book's slots stand among the pack's (GEN-085,
+      // 2026-12-09), each in the place of one that is not made; made like
+      // the others since 2026-12-11.
+      final entries = layOut(slots, bookSlotsFor(christmasPack));
       expect(cases, hasLength(entries.length));
       expect(cases, hasLength(1200));
       for (var i = 0; i < cases.length; i++) {
-        final slot = entries[i].slot;
-        if (slot == null) {
-          final frozen = entries[i].frozen!;
-          expect(christmasPackCases[i], frozen.text);
-          expect(
-            checkShipped(christmasPackCases[i], Tier.values.byName(frozen.tier)),
-            isNull,
-            reason: frozen.id,
-          );
-          continue;
-        }
+        final slot = entries[i];
         expect(cases[i].id, slot.id);
         expect(
           checkShipped(christmasPackCases[i], slot.tier),
@@ -474,14 +465,9 @@ void main() {
     });
 
     test('GEN-042 is rebuilt exactly from its slots', () {
-      final entries = layOut(slots, frozenFor(christmasPack));
+      final entries = layOut(slots, bookSlotsFor(christmasPack));
       for (final i in <int>[0, 109, 230, 347, 420, 460, 480, 499, 500, 1199]) {
-        final slot = entries[i].slot;
-        if (slot == null) {
-          // A book's case, as frozen (GEN-085).
-          expect(christmasPackCases[i], entries[i].frozen!.text);
-          continue;
-        }
+        final slot = entries[i];
         final made = generateCase(slot).result;
         expect(made, isNotNull);
         // The title as the build left it (`distinctTitles` may move it to
@@ -522,11 +508,10 @@ void main() {
       );
       expect(christmasTiers.map((Tier t) => t.name), christmasPacks.keys);
       // Every slot that is made stands in its level's pack; the slots a
-      // book case took are not made (GEN-085, 2026-12-09), so the pack's
+      // book slot took are not made (GEN-085, 2026-12-09), so the pack's
       // index is not the slot's number any more.
       final made = <String>{
-        for (final e in layOut(slots, frozenFor(christmasPack)))
-          if (e.slot != null) e.slot!.id,
+        for (final e in layOut(slots, bookSlotsFor(christmasPack))) e.id,
       };
       final byLevel = <String, Set<String>>{
         for (final MapEntry(key: level, value: pack) in christmasPacks.entries)
@@ -541,8 +526,8 @@ void main() {
           reason: slot.id,
         );
       }
-      for (final c in frozenFor(christmasPack)) {
-        expect(byLevel[c.tier], contains(c.id));
+      for (final c in bookSlotsFor(christmasPack)) {
+        expect(byLevel[c.tier.name], contains(c.id));
       }
       expect(<String>{for (final s in slots) s.id}, hasLength(slots.length));
       expect(<int>{for (final s in slots) s.seed}, hasLength(slots.length));
@@ -693,10 +678,7 @@ void main() {
         final finder = c.people[c.answerIn(c.solution!)].name;
         // "in the Bedroom", or "in First Class" (a room that takes no
         // article in English).
-        expect(
-          solved,
-          matches(RegExp('^$finder found the $name (in|on) ')),
-        );
+        expect(solved, matches(RegExp('^$finder found the $name (in|on) ')));
         // Every sentence that names what is lost names it in full, with
         // "the" (never "a snow globe", never the word of the case text).
         final hint = <String>[

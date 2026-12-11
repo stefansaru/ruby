@@ -33,7 +33,7 @@ class _Shape {
 // Two hundred a level since 2026-12-09 (owner: "in the game let's increase
 // the count to 200 per difficulty level"; all six levels, all three modes),
 // a hundred from 2026-12-01 until then, in the same proportions of shapes.
-// The frozen cases of the printed books stand among them (TODO 284).
+// The printed books' slots stand among them (TODO 284, GEN-085).
 const Map<Tier, List<_Shape>> _plan = <Tier, List<_Shape>>{
   Tier.tutorial: <_Shape>[
     _Shape(200, <(int, int)>[(4, 4)]),

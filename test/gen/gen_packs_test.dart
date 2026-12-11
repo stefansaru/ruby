@@ -1,149 +1,149 @@
 // GEN-085: the printed books' cases stand among the game's cases of their
 // level (owner, 2026-12-09: "We should include all the book levels in the
-// app", ruled "Inside the 200 of their level").
+// app", ruled "Inside the 200 of their level"), made by the generator with
+// the packs since 2026-12-11 (owner: "no need to freeze anything").
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/books/books.dart';
+import 'package:ruby/gen/gen_book.dart';
 import 'package:ruby/gen/gen_campaign.dart';
 import 'package:ruby/gen/gen_config.dart';
 import 'package:ruby/gen/gen_packs.dart';
 
-FrozenBookCase _frozen(String id, String tier, [String? text]) =>
-    FrozenBookCase(
-      number: int.parse(id.split('-').last),
-      id: id,
-      tier: tier,
-      size: '4x4',
-      sha256: id,
-      text: text ?? 'case $id\ntitle T\n',
-    );
+/// A book slot of [tier], numbered [n].
+GenConfig _book(int n, Tier tier) => GenConfig(
+  id: 'book-detective-01-$n',
+  tier: tier,
+  setting: campaign(Tier.easy).first.setting,
+  grids: const <(int, int)>[(5, 5)],
+  seed: 5000000 + n,
+);
 
 void main() {
-  test("GEN-085 frozenFor gives the book cases of the pack's story and "
-      'level, each once', () {
+  test("GEN-085 bookSlotsFor gives the book slots of the pack's story and "
+      'level, each once, in the order the book prints them', () {
     expect(packMode('easy'), 'detective');
     expect(packMode(catPack), 'cat');
     expect(packMode(christmasPack), 'christmas');
-    for (final name in <String>[
+    final names = <String>[
       for (final t in Tier.values) t.name,
       catPack,
       christmasPack,
-    ]) {
-      final got = frozenFor(name);
-      final hashes = <String>{for (final c in got) c.sha256};
-      expect(hashes, hasLength(got.length), reason: '$name: a case twice');
-      for (final c in got) {
-        final edition = bookEditions.firstWhere(
-          (BookEdition e) => e.cases.contains(c),
-        );
-        expect(edition.mode, packMode(name), reason: c.id);
-        if (Tier.values.any((Tier t) => t.name == name)) {
-          expect(c.tier, name, reason: c.id);
-        }
+    ];
+    for (final name in names) {
+      final got = bookSlotsFor(name);
+      expect(
+        got.every((GenConfig c) => c.id.startsWith('book-${packMode(name)}-')),
+        isTrue,
+        reason: name,
+      );
+      if (Tier.values.any((Tier t) => t.name == name)) {
+        expect(got.every((GenConfig c) => c.tier.name == name), isTrue);
       }
     }
-    // Every frozen case of the three stories is in exactly one pack.
-    final all = <String>{
-      for (final e in bookEditions)
-        for (final c in e.cases) c.sha256,
-    };
+    // Every slot of the three books is in exactly one pack.
     final placed = <String>[
-      for (final name in <String>[
-        for (final t in Tier.values) t.name,
-        catPack,
-        christmasPack,
-      ])
-        for (final c in frozenFor(name)) c.sha256,
+      for (final name in names)
+        for (final c in bookSlotsFor(name)) c.id,
     ];
-    expect(placed.toSet(), all);
-    expect(placed, hasLength(all.length));
+    expect(placed.toSet(), <String>{
+      for (final b in books)
+        for (final c in bookCampaign(b)) c.id,
+    });
+    expect(placed, hasLength(360));
+    // In page order: the numbers the codes give, rising.
+    for (final e in bookEditions) {
+      final number = <String, int>{for (final c in e.cases) c.id: c.number};
+      final order = <int>[
+        for (final c in bookSlotsFor(e.mode == 'detective' ? 'easy' : e.mode))
+          if (number[c.id] case final int n) n,
+      ];
+      expect(order, isNotEmpty, reason: e.mode);
+      expect(order, List<int>.of(order)..sort(), reason: e.mode);
+    }
   });
 
-  test("GEN-085 layOut spreads a level's book cases evenly through its run, "
+  test("GEN-085 layOut spreads a level's book slots evenly through its run, "
       "in the books' order, keeping the pack's length", () {
     final slots = campaign(Tier.easy);
     expect(slots, hasLength(200));
-    final frozen = <FrozenBookCase>[
-      for (var n = 1; n <= 47; n++) _frozen('book-detective-01-$n', 'easy'),
-    ];
-    // A book case of a level these slots do not have is never dropped
+    final book = <GenConfig>[for (var n = 1; n <= 47; n++) _book(n, Tier.easy)];
+    // A book slot of a level these slots do not have is never dropped
     // quietly: the pack would lack a book case (GEN-085).
     expect(
-      () => layOut(slots, <FrozenBookCase>[
-        ...frozen,
-        _frozen('book-detective-12-120', 'hard'),
-      ]),
+      () => layOut(slots, <GenConfig>[...book, _book(120, Tier.hard)]),
       throwsStateError,
     );
-    final out = layOut(slots, frozen);
+    final out = layOut(slots, book);
     expect(out, hasLength(200));
-    final books = <int>[
+    final at = <int>[
       for (var i = 0; i < out.length; i++)
-        if (out[i].frozen != null) i,
+        if (out[i].id.startsWith('book-')) i,
     ];
-    expect(books, hasLength(47));
+    expect(at, hasLength(47));
     expect(
-      <String>[for (final i in books) out[i].frozen!.id],
+      <String>[for (final i in at) out[i].id],
       <String>[for (var n = 1; n <= 47; n++) 'book-detective-01-$n'],
     );
-    // Evenly spread: every gap between two book cases is 3 to 5 slots.
-    for (var k = 1; k < books.length; k++) {
-      expect(books[k] - books[k - 1], inInclusiveRange(3, 5));
+    // Evenly spread: every gap between two book slots is 3 to 5 slots.
+    for (var k = 1; k < at.length; k++) {
+      expect(at[k] - at[k - 1], inInclusiveRange(3, 5));
     }
-    expect(books.first, lessThan(5));
-    expect(books.last, greaterThan(195));
-    // The generator's slots keep their order; the ones under a book case
-    // are left out, their ids leaving gaps.
+    expect(at.first, lessThan(5));
+    expect(at.last, greaterThan(195));
+    // The pack's own slots keep their order; the ones under a book slot are
+    // left out, their ids leaving gaps.
     final kept = <GenConfig>[
-      for (final e in out)
-        if (e.slot != null) e.slot!,
+      for (final c in out)
+        if (!c.id.startsWith('book-')) c,
     ];
     expect(kept, hasLength(153));
     var last = -1;
     for (final cfg in kept) {
-      final at = slots.indexOf(cfg);
-      expect(at, greaterThan(last));
-      last = at;
+      final i = slots.indexOf(cfg);
+      expect(i, greaterThan(last));
+      last = i;
     }
-    // Nothing of another level: an empty run places nothing and complains
-    // of nothing.
-    expect(layOut(slots, const <FrozenBookCase>[]), hasLength(200));
+    // No book slot: the pack as it is.
+    expect(layOut(slots, const <GenConfig>[]), slots);
+  });
+
+  test('GEN-085 layOut refuses more book slots than a level has slots', () {
+    final slots = campaign(Tier.tutorial).take(5).toList();
     expect(
-      layOut(slots, const <FrozenBookCase>[]).every((PackEntry e) => e.slot != null),
-      isTrue,
+      () => layOut(slots, <GenConfig>[
+        for (var n = 1; n <= 6; n++) _book(n, Tier.tutorial),
+      ]),
+      throwsStateError,
     );
   });
 
-  test('GEN-085 layOut refuses more book cases than a level has slots', () {
-    final slots = campaign(Tier.tutorial).take(5).toList();
-    final frozen = <FrozenBookCase>[
-      for (var n = 1; n <= 6; n++) _frozen('book-detective-01-$n', 'tutorial'),
-    ];
-    expect(() => layOut(slots, frozen), throwsStateError);
-  });
-
-  test('GEN-085 renderLaidOutPack writes a frozen case as it is, byte for '
-      'byte, and a made case as written', () {
+  test('GEN-085 renderLaidOutPack writes every case as written, and the '
+      'level of each book case', () {
     final slots = campaign(Tier.tutorial).take(3).toList();
-    const frozenText = 'case book-detective-01-01\ntitle The Lost Ruby in the X\n';
-    final entries = <PackEntry>[
-      PackEntry.slot(slots[0]),
-      PackEntry.frozen(_frozen('book-detective-01-01', 'tutorial', frozenText)),
-      PackEntry.slot(slots[2]),
-    ];
+    final book = _book(1, Tier.tutorial);
+    final entries = <GenConfig>[slots[0], book, slots[2]];
     final text = renderLaidOutPack('tutorial', entries, <GenConfig, String>{
       slots[0]: 'case tutorial-001\n',
+      book: 'case book-detective-01-1\n',
       slots[2]: 'case tutorial-003\n',
     });
     expect(text, contains('const List<String> tutorialCases = <String>['));
-    expect(text, contains("  '''\n$frozenText''',"));
+    expect(text, contains("  '''\ncase book-detective-01-1\n''',"));
     expect(text, contains("  '''\ncase tutorial-001\n''',"));
     expect(text, contains('GEN-085'));
     expect(
-      text.indexOf('tutorial-001'),
-      lessThan(text.indexOf('book-detective-01-01')),
+      text,
+      contains(
+        'const Map<String, String> tutorialBookLevels = <String, String>{\n'
+        "  'book-detective-01-1': 'tutorial',\n};",
+      ),
     );
     expect(
-      text.indexOf('book-detective-01-01'),
+      text.indexOf('tutorial-001'),
+      lessThan(text.indexOf('book-detective-01-1')),
+    );
+    expect(
+      text.indexOf('book-detective-01-1'),
       lessThan(text.indexOf('tutorial-003')),
     );
   });

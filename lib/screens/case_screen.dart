@@ -112,7 +112,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
 
   /// The printed book this case is in, for the book icon on the bar (owner,
   /// 2026-12-09, TODO 285; APP-UX-036): the one it was opened as by code,
-  /// else the one whose frozen text it has, so that a case opened from a
+  /// else the one whose text it has, so that a case opened from a
   /// level list shows it too; null on a case of no book and on a lesson.
   /// Only the icon reads it: the bar's line, the mode and the solved tick
   /// follow `widget.book`, the way the case was opened (APP-UX-035).
