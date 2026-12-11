@@ -918,6 +918,14 @@ in docs/History.md). Every item named here says what is left.
     in the palette. The train: **the whole train cars sway at once**, gently, slower than
     a boat. **Every natural space** (caves, grottos, tents) has no door and no window,
     lit by a candle or a lantern.
+  - **Done 2026-12-11** (docs/process/DoneLog.md, "more22"; every pack made again): the
+    water apart ("The stream should not be adjacent to lake", GEN-096: the stream on a dry
+    line or the pond moved, a redraw otherwise, `waterBesideWater` in the check); every
+    natural space with no door and no window, lit by its candle (`naturalRooms`: the
+    Cave; GEN-044, GEN-087, GEN-088, GEN-091 amended, `naturalOpening` in the check); a
+    vertical room for variety in the houses ("Case 70 Easy has linear rooms", GEN-090
+    amended: the spine along a wall, or a room across the house at one end). Pictures in
+    `output/scratch/more22/`. The other points of this review are still open.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

@@ -69,29 +69,30 @@ solution A=1:3:1 B=1:4:4 C=1:1:3 V=1:2:2
 ''',
   '''
 case tutorial-003
-title The Missing Necklace in the Path
+title The Missing Necklace in the Pines
 setting forest
 area A Path
-area B Clearing
-area C Pines
-kind k block small rock
-kind 1 block bamboo
+area B Pines
+area C Lake
+kind u block bush
 kind e block pine tree
+kind 0 block waterfall
 grid Forest 4 4
-C.. C.. B.. B..
-C.. C.. B.. B..
-C.. Ce. B11 B11
-Ce. Ak. A.. A..
+B.. Au. Au. A..
+B.. A.. A.. A..
+Be. C.. C.. C..
+B.. C0. C.. C..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
-silent V Vince m
-clue A is beside k
+silent V Val m
+clue A is col 3
+clue A is beside 0
 clue B is in B
-clue C is beside e
-clue C is col 2
-extra B is col 4
-solution A=1:4:3 B=1:1:4 C=1:2:2 V=1:3:1
+clue C is beside u
+clue C is col 4
+extra B is beside e
+solution A=1:4:3 B=1:2:1 C=1:1:4 V=1:3:2
 ''',
   '''
 case tutorial-004
@@ -531,33 +532,33 @@ solution A=1:2:2 B=1:1:1 C=1:3:4 V=1:4:3
 ''',
   '''
 case tutorial-018
-title The Lost Diamond Ring in the Clearing
+title The Lost Diamond Ring in the Path
 setting forest
-area A Lake
-area B Clearing
-area C Cave
-kind i sit raft
-kind u block bush
+area A Clearing
+area B Path
+area C Cabin
+kind l sit log
 kind k block small rock
+kind h block candle
 grid Forest 4 4
-A.. A.. A.. Ai1
-Ck. C.. A.. Ai1
-C.. Ck. Bu. B..
-C.. C.. B.. B..
-open Forest 4 2 E door
-open Forest 2 1 W window
-open Forest 3 2 E window
+Al. A.. A.. B..
+A.. A.. A.. B..
+C.. C.. B.. Bk.
+C.. C.. Ch. C..
+open Forest 3 2 E door
+open Forest 3 1 W window
 open Forest 4 1 W window
+open Forest 4 4 S window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
-silent V Victor m
-clue A is row 3
-clue B is on i
-clue B is row 1
-clue C is in A
-extra C is beside i
-solution A=1:3:1 B=1:1:4 C=1:2:3 V=1:4:2
+silent V Val m
+clue A is beside h
+clue B is beside l
+clue B is col 2
+clue C is in B
+extra C is beside k
+solution A=1:4:4 B=1:1:2 C=1:3:3 V=1:2:1
 ''',
   '''
 case tutorial-019
@@ -990,28 +991,30 @@ solution A=1:1:3 B=1:3:1 C=1:4:4 V=1:2:2
 ''',
   '''
 case tutorial-033
-title The Secret Necklace in the Clearing
+title The Secret Necklace in the Cave
 setting forest
-area A Path
-area B Clearing
-area C Pines
-kind k block small rock
+area A Clearing
+area B Pines
+area C Cave
 kind p sit picnic blanket
 kind e block pine tree
+kind k block small rock
+kind h block candle
 grid Forest 4 4
-B.. Bp1 Bp1 B..
-A.. A.. A.. B..
-Ak. A.. Ak. A..
-A.. C.. C.. Ce.
-person A Adam m
-person B Ben m
+A.. Ap1 Be. B..
+A.. Ap1 A.. Ck.
+A.. A.. C.. C..
+C.. Ch. C.. C..
+person A Anna f
+person B Bea f
 person C Cora f
-silent V Viola f
-clue A is beside p
-clue A is col 4
-clue B is row 3
-clue C is in C
-solution A=1:1:4 B=1:3:2 C=1:4:3 V=1:2:1
+silent V Vanda f
+clue A is col 3
+clue B is on p
+clue B is row 2
+clue C is beside k
+extra A is in C
+solution A=1:4:3 B=1:2:2 C=1:3:4 V=1:1:1
 ''',
   '''
 case tutorial-034
@@ -1451,30 +1454,27 @@ solution A=1:3:1 B=1:1:3 C=1:4:4 V=1:2:2
 case tutorial-048
 title The Forgotten Diamond Ring in the Cave
 setting forest
-area A Cave
-area B Pines
+area A Pines
+area B Cave
 area C Lake
-kind v block big rock
 kind e block pine tree
-kind a sit canoe
+kind v block big rock
+kind h block candle
+kind b sit boat
+kind 0 block waterfall
 grid Forest 4 4
-C.. B.. B.. A..
-Ca2 B.. Be. A..
-Ca2 C.. C.. Av1
-C.. C.. A.. Av1
-open Forest 1 4 W door
-open Forest 1 4 N window
-open Forest 3 4 W window
-open Forest 4 3 S window
+B.. Bh. Bv1 Bv1
+B.. A.. A.. C..
+C.. Ae. C.. C0.
+Cb2 Cb2 C.. C..
 person A Adam m
-person B Ben m
-person C Carl m
-silent V Vince m
-clue A is beside v
-clue A is col 4
-clue B is on a
+person B Bea f
+person C Cora f
+silent V Victor m
+clue A is in B
+clue B is row 3
 clue C is beside e
-solution A=1:2:4 B=1:3:1 C=1:1:3 V=1:4:2
+solution A=1:1:1 B=1:3:3 C=1:2:2 V=1:4:4
 ''',
   '''
 case tutorial-049
@@ -1915,29 +1915,27 @@ case tutorial-063
 title The Little Necklace in the Pines
 setting forest
 area A Cave
-area B Clearing
-area C Pines
+area B Pines
+area C Lake
 kind k block small rock
-kind l sit log
+kind h block candle
 kind e block pine tree
+kind i sit raft
 grid Forest 4 4
-A.. A.. A.. Ak.
-A.. A.. Ak. C..
-Ce. C.. C.. C..
-C.. B.. Bl. Ce.
-open Forest 2 2 S door
-open Forest 1 1 N window
-open Forest 1 2 N window
-open Forest 2 3 S window
-person A Anna f
+B.. B.. A.. Ak.
+C.. Be. B.. A..
+C.. C.. C.. Ah.
+Ci1 Ci1 C.. C..
+person A Adam m
 person B Bea f
-person C Cora f
-silent V Val m
-clue A is in C
-clue B is on l
-clue C is beside k
-extra A is col 4
-solution A=1:3:4 B=1:4:3 C=1:2:2 V=1:1:1
+person C Carl m
+silent V Vince m
+clue A is row 1
+clue A is in A
+clue B is beside k
+clue C is beside i
+clue C is col 2
+solution A=1:1:3 B=1:2:4 C=1:3:2 V=1:4:1
 ''',
   '''
 case tutorial-064
@@ -2372,30 +2370,34 @@ solution A=1:2:1 B=1:4:3 C=1:1:4 V=1:3:2
 ''',
   '''
 case tutorial-078
-title The Tiny Diamond Ring in the Pines
+title The Tiny Diamond Ring in the Clearing
 setting forest
-area A Clearing
-area B Pines
-area C Lake
+area A Cabin
+area B Cave
+area C Clearing
+kind o block long table
+kind c sit stool
+kind k block small rock
+kind h block candle
 kind u block bush
-kind e block pine tree
-kind q block duck
 grid Forest 4 4
-B.. B.. C.. C..
-B.. Be. Cq. C..
-A.. A.. C.. Cq.
-A.. Au. C.. C..
-person A Anna f
+Bh. B.. B.. B..
+Cu. C.. Bk. B..
+A.. C.. B.. Ao1
+A.. A.. Ac. Ao1
+open Forest 3 1 E door
+open Forest 3 4 E window
+open Forest 4 1 S window
+open Forest 4 3 S window
+person A Adam m
 person B Bea f
-person C Carl m
-silent V Vince m
-clue A is in A
-clue B is in B
-clue C is beside q
-clue C is row 1
-extra A is beside u
-extra B is beside e
-solution A=1:3:2 B=1:2:1 C=1:1:3 V=1:4:4
+person C Cora f
+silent V Vera f
+clue A is beside h
+clue B is on c
+clue C is in A
+extra C is col 1
+solution A=1:1:2 B=1:4:3 C=1:3:1 V=1:2:4
 ''',
   '''
 case tutorial-079
@@ -2839,32 +2841,34 @@ solution A=1:4:3 B=1:2:4 C=1:1:2 V=1:3:1
 ''',
   '''
 case tutorial-093
-title The Mysterious Necklace in the Cave
+title The Mysterious Necklace in the Clearing
 setting forest
 area A Path
-area B Pines
-area C Cave
-kind u block bush
-kind e block pine tree
-kind k block small rock
+area B Clearing
+area C Cabin
+kind l sit log
+kind p sit picnic blanket
+kind c sit stool
 grid Forest 4 4
-C.. C.. A.. A..
-Be. Ck. Au. A..
-B.. B.. A.. Au.
-Be. B.. A.. A..
-open Forest 1 2 E door
-open Forest 1 2 N window
-open Forest 2 2 E window
-person A Adam m
-person B Ben m
+Al. A.. Cc. C..
+B.. A.. C.. C..
+Bp1 Bp1 C.. C..
+B.. B.. Cc. C..
+open Forest 2 3 W door
+open Forest 1 3 N window
+open Forest 1 3 W window
+open Forest 4 3 W window
+person A Anna f
+person B Bea f
 person C Carl m
 silent V Vince m
-clue A is col 1
-clue A is beside e
+clue A is beside c
+clue A is col 3
 clue B is in B
-clue C is row 2
-extra B is col 2
-solution A=1:3:1 B=1:4:2 C=1:2:4 V=1:1:3
+clue B is row 2
+clue C is in A
+extra C is row 1
+solution A=1:3:3 B=1:2:1 C=1:1:2 V=1:4:4
 ''',
   '''
 case tutorial-094
@@ -3299,31 +3303,30 @@ solution A=1:1:1 B=1:2:4 C=1:3:2 V=1:4:3
 ''',
   '''
 case tutorial-108
-title The Peculiar Diamond Ring in the Clearing
+title The Peculiar Diamond Ring in the Cave
 setting forest
-area A Clearing
-area B Lake
-area C Cave
+area A Lake
+area B Cave
+area C Clearing
+kind 0 block waterfall
 kind k block small rock
-kind q block duck
+kind h block candle
+kind u block bush
 grid Forest 4 4
-C.. C.. A.. A..
-C.. C.. A.. A..
-Ck. C.. Ak. A..
-B.. B.. B.. Bq.
-open Forest 1 2 E door
-open Forest 1 1 W window
-open Forest 1 2 N window
-open Forest 3 1 W window
-person A Anna f
+A.. A.. B.. Bh.
+A.. A0. Bk. B..
+C.. C.. C.. Cu.
+C.. C.. Cu. C..
+person A Adam m
 person B Bea f
 person C Cora f
-silent V Vince m
-clue A is beside q
+silent V Vanda f
+clue A is in A
 clue B is row 3
+clue C is beside k
 clue C is row 1
-clue C is in A
-solution A=1:4:3 B=1:3:2 C=1:1:4 V=1:2:1
+extra A is beside 0
+solution A=1:2:1 B=1:3:2 C=1:1:3 V=1:4:4
 ''',
   '''
 case tutorial-109
@@ -3764,30 +3767,33 @@ solution A=1:2:1 B=1:1:2 C=1:3:3 V=1:4:4
 ''',
   '''
 case tutorial-123
-title The Treasured Necklace in the Pines
+title The Treasured Necklace in the Path
 setting forest
-area A Pines
-area B Lake
-area C Clearing
-kind e block pine tree
-kind a sit canoe
-kind l sit log
-kind p sit picnic blanket
+area A Cabin
+area B Path
+area C Lake
+kind o block long table
+kind c sit stool
+kind k block small rock
+kind b sit boat
 grid Forest 4 4
-Cp2 C.. C.. C..
-Cp2 C.. C.. Cl.
-Ae. A.. B.. Ba1
-A.. B.. B.. Ba1
-person A Adam m
-person B Ben m
-person C Cora f
-silent V Vicky f
-clue A is on l
-clue B is in B
-clue C is row 4
-clue C is beside e
-extra B is row 3
-solution A=1:2:4 B=1:3:3 C=1:4:1 V=1:1:2
+A.. A.. C.. C..
+Ac. A.. C.. Cb2
+Ao1 B.. C.. Cb2
+Ao1 Bk. C.. C..
+open Forest 2 2 S door
+open Forest 1 1 W window
+open Forest 2 1 W window
+open Forest 4 1 E window
+person A Anna f
+person B Bea f
+person C Carl m
+silent V Vince m
+clue A is beside o
+clue B is on b
+clue C is col 2
+extra C is in A
+solution A=1:2:1 B=1:3:4 C=1:1:2 V=1:4:3
 ''',
   '''
 case tutorial-124
@@ -4221,32 +4227,31 @@ solution A=1:1:1 B=1:4:2 C=1:2:3 V=1:3:4
 case tutorial-138
 title The Favourite Diamond Ring in the Clearing
 setting forest
-area A Cave
-area B Cabin
-area C Clearing
-kind v block big rock
+area A Lake
+area B Clearing
+area C Cabin
+kind q block duck
+kind k block small rock
 kind o block long table
 kind c sit stool
-kind k block small rock
 grid Forest 4 4
-B.. B.. A.. A..
-Bc. A.. A.. A..
-Bo2 Av1 Av1 A..
-Bo2 C.. Ck. C..
-open Forest 1 3 W door
-open Forest 3 4 S door
-open Forest 1 3 N window
-open Forest 3 4 E window
-open Forest 2 1 W window
-open Forest 4 1 S window
-person A Adam m
+Cc. Bk. A.. Aq.
+Co1 B.. Aq. A..
+Co1 C.. A.. A..
+C.. C.. A.. A..
+open Forest 3 2 N door
+open Forest 1 1 W window
+open Forest 2 1 E window
+open Forest 4 2 E window
+person A Anna f
 person B Ben m
-person C Cora f
-silent V Victor m
+person C Carl m
+silent V Vera f
 clue A is in C
-clue B is on c
-clue C is beside v
-solution A=1:4:2 B=1:2:1 C=1:3:4 V=1:1:3
+clue A is row 4
+clue B is row 2
+clue C is on c
+solution A=1:4:2 B=1:2:4 C=1:1:1 V=1:3:3
 ''',
   '''
 case tutorial-139
@@ -4679,28 +4684,28 @@ solution A=1:4:2 B=1:3:3 C=1:1:4 V=1:2:1
 case tutorial-153
 title The Special Necklace in the Cave
 setting forest
-area A Path
-area B Clearing
-area C Cave
+area A Cave
+area B Lake
+area C Clearing
 kind k block small rock
-kind p sit picnic blanket
+kind h block candle
+kind a sit canoe
+kind l sit log
 grid Forest 4 4
-B.. Bp1 B.. B..
-C.. Bp1 B.. B..
-Ck. Ck. B.. Ak.
-C.. C.. A.. A..
-open Forest 4 2 E door
-open Forest 2 1 N window
-open Forest 3 1 W window
-open Forest 4 1 S window
-person A Anna f
-person B Ben m
+B.. Ba1 B.. C..
+B.. Ba1 B.. C..
+A.. A.. C.. Cl.
+A.. Ah. Ak. C..
+person A Adam m
+person B Bea f
 person C Carl m
-silent V Viola f
-clue A is beside k
-clue B is in A
-clue C is row 3
-extra A is col 1
+silent V Vera f
+clue A is beside a
+clue A is row 2
+clue B is beside l
+clue B is row 4
+clue C is in C
+extra C is row 3
 solution A=1:2:1 B=1:4:4 C=1:3:3 V=1:1:2
 ''',
   '''
@@ -5139,35 +5144,30 @@ solution A=1:4:2 B=1:1:3 C=1:3:4 V=1:2:1
 case tutorial-168
 title The Wonderful Diamond Ring in the Cabin
 setting forest
-area A Cabin
-area B Path
+area A Pines
+area B Cabin
 area C Cave
+kind e block pine tree
 kind r sit round rug
-kind n sit fallen tree
-kind v block big rock
+kind k block small rock
+kind h block candle
 grid Forest 4 4
-C.. Cv2 Cv2 C..
-C.. B.. Bn1 B..
-A.. B.. Bn1 B..
-Ar. A.. Bn1 B..
-open Forest 1 4 S door
-open Forest 4 2 N door
-open Forest 3 1 W window
-open Forest 4 1 W window
-open Forest 1 1 W window
-open Forest 1 2 S window
-open Forest 1 4 E window
-person A Anna f
-person B Bea f
-person C Carl m
-silent V Viola f
-clue A is beside r
-clue A is col 1
+A.. A.. A.. B..
+Ae. A.. A.. Br.
+C.. Ck. C.. Ch.
+C.. C.. C.. C..
+open Forest 1 4 W door
+open Forest 1 4 N window
+open Forest 2 4 E window
+person A Adam m
+person B Ben m
+person C Cora f
+silent V Vanda f
+clue A is beside h
+clue B is col 4
 clue B is in C
-clue C is beside n
-extra B is row 1
-extra C is col 2
-solution A=1:3:1 B=1:1:4 C=1:2:2 V=1:4:3
+clue C is col 1
+solution A=1:3:3 B=1:4:4 C=1:1:1 V=1:2:2
 ''',
   '''
 case tutorial-169
@@ -5611,35 +5611,33 @@ solution A=1:3:1 B=1:1:3 C=1:2:4 V=1:4:2
 ''',
   '''
 case tutorial-183
-title The Unlucky Necklace in the Pines
+title The Unlucky Necklace in the Path
 setting forest
-area A Cave
-area B Cabin
-area C Pines
-kind k block small rock
-kind d sit bed
-kind e block pine tree
+area A Path
+area B Clearing
+area C Cabin
+kind u block bush
+kind l sit log
+kind w block wardrobe
 grid Forest 4 4
-B.. B.. A.. A..
-B.. B.. A.. Ak.
-B.. Bd1 C.. C..
-B.. Bd1 Ce. C..
-open Forest 1 3 W door
-open Forest 2 3 S door
+B.. Bl. C.. C..
+A.. A.. C.. C..
+Au. A.. C.. Cw1
+Au. A.. C.. Cw1
+open Forest 3 3 W door
 open Forest 1 4 E window
+open Forest 2 3 W window
 open Forest 2 4 E window
-open Forest 2 1 W window
-open Forest 3 1 W window
-open Forest 4 1 S window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Vera f
-clue A is on d
-clue B is beside k
-clue C is beside e
-clue C is col 4
-solution A=1:3:2 B=1:2:3 C=1:4:4 V=1:1:1
+silent V Val m
+clue A is in A
+clue B is col 4
+clue C is beside u
+clue C is row 3
+extra A is row 2
+solution A=1:2:1 B=1:1:4 C=1:3:2 V=1:4:3
 ''',
   '''
 case book-detective-02-12
@@ -6065,31 +6063,33 @@ solution A=1:2:4 B=1:1:1 C=1:3:2 V=1:4:3
 ''',
   '''
 case tutorial-198
-title The Enchanted Diamond Ring in the Cave
+title The Enchanted Diamond Ring in the Path
 setting forest
-area A Cave
-area B Path
-area C Pines
+area A Cabin
+area B Clearing
+area C Path
+kind w block wardrobe
+kind c sit stool
 kind k block small rock
-kind n sit fallen tree
-kind e block pine tree
 grid Forest 4 4
-C.. Ce. A.. Ak.
-C.. Ce. B.. A..
-C.. Bn1 Bn1 Bn1
-B.. B.. B.. B..
-open Forest 1 3 S door
-open Forest 1 4 N window
-open Forest 2 4 W window
-person A Anna f
+Ac. A.. A.. A..
+A.. A.. Aw1 Aw1
+C.. Ck. B.. B..
+B.. B.. Bk. B..
+open Forest 2 1 S door
+open Forest 1 1 W window
+open Forest 1 2 N window
+open Forest 2 4 E window
+person A Adam m
 person B Bea f
 person C Carl m
-silent V Vera f
-clue A is row 1
+silent V Viola f
+clue A is col 3
+clue A is in B
 clue B is beside k
-clue C is on n
-clue C is col 3
-solution A=1:1:1 B=1:2:4 C=1:3:3 V=1:4:2
+clue B is col 2
+clue C is row 2
+solution A=1:3:3 B=1:4:2 C=1:2:1 V=1:1:4
 ''',
   '''
 case tutorial-199

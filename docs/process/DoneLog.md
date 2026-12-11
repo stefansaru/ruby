@@ -2550,3 +2550,33 @@ phone; committed and pushed.
   with their `sizes.json` rows. docs/Settings.md (the dated rule, the place tables),
   docs/GameRules.md (the examples), GEN-046. Every pack made again
   (`output/progress/stool_bookcase_generate.log`).
+
+- **The water apart, the cave with no opening, a vertical room in the houses (owner,
+  2026-12-11, the phone review of the Detective redraw; "more22"):**
+  - "The stream should not be adjacent to lake, in general water masses should not be
+    adjacent to each other": GEN-096 (new). `layoutHouseWithStream` lays the stream on a
+    line whose banks hold no other water; where no line is dry the pond or lake changes
+    places with an area of the open air of four squares or more away from the line (no
+    random call), else the grid has no stream as before. `drawScene` draws again a scene
+    with two areas of water side by side (`_waterTouches`); `checkShipped` refuses one
+    (`waterBesideWater`). Packs: 191 of 3600 cases had water beside water, now 0; cases
+    with a stream in the stream places 296 of 657 before, 263 of 657 after.
+  - "In case 108 Easy the cave should have no door and no window", ruled for every
+    natural space: `naturalRooms` (settings.dart: the Cave; the Grotto and the Tent
+    waiting). `doorFits` refuses a door in its wall (GEN-044), `planDoors` leaves it out of
+    the tree (GEN-091), `_drawOpenings` gives it no window (GEN-087), and it lays its candle
+    wherever it lies (GEN-088); `naturalOpening` in `checkShipped`. Packs: 265 openings on
+    76 caves before, 0 on 73 after.
+  - "Detective Case 70 Easy has linear rooms which look a bit off, perhaps we should have
+    a vertical room too, for variety": GEN-090 amended. A house with a band draws one plan
+    in three: the corridor, the spine along an outer wall with three rooms or fewer beside
+    it each running the house's depth, or a room across the house at one end; a plan that
+    does not fit gives way to the corridor; towns unchanged. House grids of two rooms or
+    more whose every room runs the house's whole length: packs 63 of 946 (6.7%) before,
+    45 of 949 (4.7%) after; a `drawScene` sweep (House places, 5 to 9 a side, 40 seeds)
+    14.4% before, 8.6% after.
+  - Tests: `test/gen/natural_water_test.dart` (new), `house_plan_test.dart` (the variants;
+    the town's doors leave the Cave out), `windows_test.dart` (no window in a cave, its
+    light wherever it lies). Docs: GEN-044, 087, 088, 090, 091, 094, 096, docs/Settings.md.
+    Every pack made again (`output/progress/generate_more22_2026-12-11.log`); book cases
+    rewritten; pictures before and after in `output/scratch/more22/`.

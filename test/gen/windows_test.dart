@@ -127,6 +127,11 @@ void main() {
       };
       for (var a = 0; a < c.areas.length; a++) {
         if (!indoor[a]) continue;
+        // A natural space has no window (GEN-087 as amended on 2026-12-11).
+        if (naturalRooms.contains(c.areas[a].name)) {
+          expect(windows[a] ?? 0, 0, reason: '${c.id}: a window in a cave');
+          continue;
+        }
         final pieces = walls[a]?.length ?? 0;
         final free =
             walls[a]?.where((p) => !doorPieces.contains(p)).length ?? 0;
@@ -198,7 +203,13 @@ void main() {
           if (x.kind >= 0) x.index,
       };
       for (var a = 0; a < c.areas.length; a++) {
-        if (!indoor[a] || (walls[a]?.isNotEmpty ?? false)) continue;
+        // A natural space keeps its light wherever it lies (GEN-088 as
+        // amended on 2026-12-11): it has no window.
+        if (!indoor[a] ||
+            (walls[a]?.isNotEmpty ?? false) &&
+                !naturalRooms.contains(c.areas[a].name)) {
+          continue;
+        }
         final spec = place.areas.firstWhere((s) => s.name == c.areas[a].name);
         if (!spec.kinds.split('').any(lightCodes.contains)) continue;
         inner++;

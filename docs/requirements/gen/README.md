@@ -112,3 +112,4 @@ Conventions:
 | [GEN-093](GEN-093.md) | A place by the water lays its canal as a band and its sheds as rectangles |
 | [GEN-094](GEN-094.md) | An open-air place lays a stream one square wide, crossed by two plank bridges |
 | [GEN-095](GEN-095.md) | A place in a second period is a copy with a base |
+| [GEN-096](GEN-096.md) | No two areas of water side by side |

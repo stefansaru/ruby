@@ -213,6 +213,93 @@ void main() {
     expect(spines, greaterThan(100));
   });
 
+  test('GEN-090 a house varies its plan: the corridor, the spine along a '
+      'wall, a room across the house at one end; few houses are only rooms '
+      'in bands along the spine', () {
+    var grids = 0;
+    var allBands = 0;
+    var crossing = 0;
+    var atWall = 0;
+    for (final (rows, cols) in const <(int, int)>[
+      (5, 5),
+      (6, 6),
+      (7, 7),
+      (6, 8),
+      (8, 6),
+      (9, 9),
+    ]) {
+      for (var seed = 0; seed < 60; seed++) {
+        final rnd = Random(seed);
+        final shuffled = List<AreaSpec>.of(pool)..shuffle(rnd);
+        final areaOf = List<List<int>>.generate(
+          rows,
+          (_) => List<int>.filled(cols, -1),
+        );
+        final specs = layoutHouse(
+          plan: plan,
+          areaOf: areaOf,
+          has: List<List<bool>>.generate(
+            rows,
+            (_) => List<bool>.filled(cols, true),
+          ),
+          pool: shuffled,
+          wanted: max(2, min(shuffled.length, sqrt(rows * cols).round() - 1)),
+          first: 0,
+          rnd: rnd,
+        );
+        if (specs == null) continue;
+        final spine = specs.indexWhere((s) => s.name == plan.spine);
+        final rooms = <int>[
+          for (var a = 0; a < specs.length; a++)
+            if (specs[a].indoor && a != spine) a,
+        ];
+        if (spine < 0 || rooms.length < 2) continue;
+        grids++;
+        // The house's box: the squares indoors.
+        final house = <(int, int)>[
+          for (var a = 0; a < specs.length; a++)
+            if (specs[a].indoor) ...squaresOf(areaOf, a),
+        ];
+        final r0 = house.map((s) => s.$1).reduce(min);
+        final r1 = house.map((s) => s.$1).reduce(max);
+        final k0 = house.map((s) => s.$2).reduce(min);
+        final k1 = house.map((s) => s.$2).reduce(max);
+        final h = r1 - r0 + 1;
+        final w = k1 - k0 + 1;
+        (int, int) span(List<(int, int)> sq) => (
+          sq.map((s) => s.$1).reduce(max) - sq.map((s) => s.$1).reduce(min) + 1,
+          sq.map((s) => s.$2).reduce(max) - sq.map((s) => s.$2).reduce(min) + 1,
+        );
+        bool band(int a) {
+          final (rs, ks) = span(squaresOf(areaOf, a));
+          return (w >= h && ks == w) || (h >= w && rs == h);
+        }
+
+        if (rooms.every(band)) allBands++;
+        final hall = squaresOf(areaOf, spine);
+        final across = hall.map((s) => s.$1).toSet().length == 1;
+        // A room across the house, through the spine's axis.
+        if (rooms.any((a) {
+          final (rs, ks) = span(squaresOf(areaOf, a));
+          return across ? rs == h : ks == w;
+        })) {
+          crossing++;
+        }
+        // The spine along an outer wall of the house.
+        final line = across ? hall.first.$1 : hall.first.$2;
+        if (across ? (line == r0 || line == r1) : (line == k0 || line == k1)) {
+          atWall++;
+        }
+      }
+    }
+    expect(grids, greaterThan(200));
+    expect(crossing, greaterThan(grids ~/ 10));
+    expect(atWall, greaterThan(grids ~/ 10));
+    // Before the variants (2026-12-11) about one house in seven was only
+    // bands on such a sweep.
+    expect(allBands, lessThan(grids ~/ 10));
+  });
+
   test('GEN-090 GEN-091 every generated case of a House place has its rooms '
       'as rectangles or an L, the outdoors on the outline, and its doors as '
       'a tree with one door outside, none onto an object', () {
@@ -296,9 +383,11 @@ void main() {
           }
           // The doors: a tree over the rooms indoors, one door outside,
           // bare floor on both sides.
+          // A natural space (a cave) is joined by no door (GEN-091 as
+          // amended on 2026-12-11).
           final inside = <int>{
             for (final a in areas)
-              if (spec(a).indoor) a,
+              if (spec(a).indoor && !naturalRooms.contains(c.areas[a].name)) a,
           };
           final joined = <int, Set<int>>{
             for (final a in inside) a: <int>{a},
