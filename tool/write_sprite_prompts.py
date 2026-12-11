@@ -183,7 +183,7 @@ LOOKS = {
     "suitcase": "a brown leather SUITCASE standing upright, with a handle on top and two buckled straps",
     "crate": "a wooden CRATE with crossed planks",
     "barrel": "a wooden BARREL with two metal hoops",
-    "deck hatch": "a square wooden DECK HATCH seen from straight above: a raised frame of dark planks, a lighter plank lid with iron corner plates and a ring handle, lying flat on the deck",
+    "deck hatch": "a square metal-grey steel DECK HATCH seen from straight above: a dark iron rim with corner bolts, a grey steel lid and a big, clearly visible bar handle across its middle, lying flat on the deck",
     "vase": "a large blue-and-white VASE on a small plinth",
     "statue": "a grey stone STATUE: a simple bust on a pedestal",
     "skeleton": "a small museum DINOSAUR SKELETON on a low stand, cream bones, friendly not scary",
@@ -1428,9 +1428,8 @@ def head_rows():
 # `_victims` of lib/gen/gen_scene.dart has a head of its own, drawn like
 # everybody else's: eyes open, alive, nothing that marks a victim. The game
 # marks the victim by its ring and its card. The lilac head of the first
-# sheet is retired; its file people_heads/victim.png was deleted on
-# 2026-12-11 (owner: "Victim we don't use any more"). Rows as in
-# HEADS_WOMEN, with "woman" or "man";
+# sheet is retired; people_heads/victim.png deleted 2026-12-11 (owner: "Victim we
+# don't use any more"). Rows as in HEADS_WOMEN, with "woman" or "man";
 # the order is that of the cells: her, him, her, him, as in `_victims`.
 HEADS_VICTIMS = [
     ("Vera", "woman", "pale", "a PLATINUM-BLONDE bob, almost white, with one bright PINK "

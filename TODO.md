@@ -1189,6 +1189,27 @@ in docs/History.md). Every item named here says what is left.
   lessons** to the room and map rules (boards and step texts, `tool/lessons.txt`, every
   language); item 154: lesson 9 shown at Christmas too; art round 3 (`more34`): the berry
   bush fine, "but perhaps we can improve the flowers on the flower bushes".
+- **Batch 3 (2026-12-11, night, multiple choice):** behind the counter only for the shop,
+  sales, bar, bank teller, reception, coffee bar and corner café counters (the service,
+  praline and toy counters back to blocked; packs remade); standing counters drawn with the
+  head over them, accepted; the door share of 34% accepted; the flower bush: fewer, bigger
+  blooms (4-5 large five-petal flowers) with green leaves showing between them.
+- **Batch 4 (2026-12-11, night, multiple choice):** item 49, the name shortlist: later; item
+  142: **an AI cross-review** (ChatGPT and Gemini review every language against each other,
+  what both agree on applied) and all ten languages ship; item 242, fifteen more languages:
+  after the first release; item 62: apply to Play Pass and Apple Arcade after launch.
+- **Batch 5, the books (2026-12-11, night):** "Let's finalize the app design before moving on
+  to the books again" (books in other languages and the rest of the books wait until the
+  app's design is final); item 343(a) confirmed: a book code names its slot through every
+  regeneration, the books and codes freezing together at the release; item 202: no KDP
+  Expanded Distribution; item 270(b): yes, print the App code on each book case's heading
+  line (right-aligned, and with the solution) and check it against the code list.
+- **Batch 6 (2026-12-11, night, multiple choice):** item 344(a): **retire the case titles**
+  at the next remake (the generator, the case format's `title` line, `title_words.dart`,
+  every language's titles, GEN-033); (b) and (c): the new English approved ("This case is
+  not in a printed book.", "Quit the current case?", "Yes", "No") and `caseLeaveAsk`
+  dropped from every language; item 238(d): Detective people may stand in water, as today
+  (closed); item 246: the cats' Home stays without a washstand (closed).
 - **Two computers (owner, 2026-12-11, night, in words):** "I think we could use a protocol to
   combine both computers. You coud provide workpackages in TODO2.md, basically taking from
   todo and putting in todo2, then the remote agent puts from todo2 into done2. They could be
