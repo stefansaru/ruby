@@ -805,7 +805,38 @@ in docs/History.md). Every item named here says what is left.
   the rollout **a written guide, then one pilot place (Home) redrawn** as AI drafts for the
   owner's look on the phone, then place by place; **the modern drafts redrawn in the new
   style** (their designs kept as the brief). The Vintage and historical places' art is
-  drawn straight to the guide.
+  drawn straight to the guide. **The guide** `docs/ArtStyle.md`, **the audit**
+  `output/concepts/art_audit_2026-12-11.md` (888 drawings, every one breaks three rules
+  or more; about 780 to redraw, about 21 to 27 USD) and **the Home pilot**
+  (`output/scratch/more17/home_pilot.png`, 2.07 USD), by a subagent. **Ruled by multiple
+  choice on the pilot:** "**A bit richer**" than the pilot; the AI cap **raised to 35 USD**;
+  the geometric **floors made by code** (the AI for organic ones only); **one view**,
+  front-and-above, for every drawing; the palette and a magenta sheet background: "**Look
+  first**"; the blink: **a drawn frame per head** (note: input\heroes3_example); the
+  period folders for Medieval, Ancient Egypt and Ancient Rome **created now**; the long
+  bench **redrawn as one bench**. **Then:** the palette widened, "**More colours, e.g.
+  128**"; richer: **objects one more shade** (4 to 5 a material, a little more inner
+  detail, still no texture noise), **heads portrait-like** (towards Heroes 3) **on a
+  bigger canvas** (48 or 64 px, shown at the same size), **floors with a light texture**
+  (planks, grout lines); "Since the objects are smaller, is it possible for you to
+  manually check the images and draw individual pixels to make the shape more correct?
+  Please ask me for clarifications"; **the overflow list approved as listed**. Settled
+  by multiple choice: the pixels touched up by hand on **every drawing** (looked at
+  enlarged, read as a grid, fixed pixel by pixel: outlines, legs, stray pixels, shapes
+  that read as something else); the heads on **a 48-pixel canvas shown at 32**. Then, in
+  words: "**use magenta backgrounds.** ... in palette_test, please use the proper color
+  for people's skin faces, e.g. the dark colored skin people and cat. **If there is no
+  need for 128, if we are able to capture that exact colors missing**": the palette keeps
+  its size where it can and gains the exact missing colours (skin tones, dark fur, hair)
+  rather than growing to 128 for its own sake. **The full redraw, after the round-2 pilot
+  is approved (by multiple choice):** **mode by mode** (Detective, then Cats, then
+  Christmas), place by place, with **a review picture per place** (an old/new board like
+  home_pilot; the owner answers "ok" or points at drawings to redo; the place goes into
+  the game as drafts meanwhile).
+- **The drawing order on the board (owner, 2026-12-11, on home_pilot):** "please draw
+  objects in order - first floor, then grid lines, then objects from top to bottom, so
+  objects below appear on top of objects above". For the pilot's mock board and for the
+  game's board (`lib/widgets/case_grid.dart`), with the rising tall objects of the guide.
 - **The Vintage places in the books (owner, 2026-12-11, by multiple choice):** "Replace
   three chapters": the books keep twelve chapters; the Train, the Ship and the Hotel step
   out and their Vintage twins (the Steam Train, the Ocean Liner, the Grand Hotel) take
