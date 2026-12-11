@@ -77,6 +77,52 @@ calls the Android channel only on Android). Nothing has been built or run on an 
 4. The iPhone: Developer Mode on (Settings > Privacy & Security), connected and trusted;
    then `flutter run --release` (or `flutter build ios --release` and run from Xcode).
 
+## On the Mac: iPhone and web (2026-12-12, WP-003)
+
+Both release builds were made on the Mac mini for the first time on 2026-12-12 (TODO 76,
+247), from main as it stood, with no change to `ios/`, `web/` or any Dart file: the bundle
+id (`com.jinisolutions.ruby`, the Android application id) and the display name ("Ruby",
+Android's label) were already right, the deployment target is iOS 15.0.
+
+The tools and their versions that day: macOS 26.6.1, Xcode 26.3 (17C529), Flutter 3.47.4
+stable (the PC and CI have 3.47.0; the owner chose, 2026-12-11, to try 3.47.4 first, and the
+five gates pass on it), CocoaPods 1.16.2, the GitHub CLI 2.107.0, Homebrew Python 3.15.3
+with Pillow 13.0.0 (`brew install pillow`: Homebrew's Python refuses `pip install`).
+
+The commands:
+
+- `flutter build ios --release --no-codesign`: 22 s in Xcode, `build/ios/iphoneos/Runner.app`
+  of 35.4 MB, unsigned. No `pod install`: there is no `ios/Podfile`, because this Flutter
+  links the two plugins (`audioplayers_darwin`, `shared_preferences_foundation`) as Swift
+  packages, so step 2 of the section above no longer needs CocoaPods.
+- `flutter build web --release`: 21 s, `build/web` of 57 MB on disk, of which 36 MB are the
+  CanvasKit variants a browser never loads all of. Serve it with
+  `python3 -m http.server 8765 --bind 127.0.0.1` in `build/web` and open
+  `http://127.0.0.1:8765/`.
+
+The web load, measured from the server's log when Safari opened the page (2026-12-12): 1285
+requests, all answered, in about four seconds on the same machine; 1254 files of 16.7 MB
+together, unpacked. Of that `main.dart.js` is 10.0 MB (2.4 MB gzipped; the case packs are
+Dart source, so they are in it), and the art, sounds and fonts 6.7 MB in 1250 files: the
+game fetches every picture and sound at the start. On top of that the browser fetches
+CanvasKit from Google's server (`gstatic.com`; about 7.3 MB, 2.9 MB gzipped), not from the
+game's own: a build that must carry it itself is made with `--no-web-resources-cdn`.
+Python's server does not compress; a real host would.
+
+Not yet done that day: nobody has played a case in Safari (the agent could open the page
+but not see or tap it), and nothing has run on an iPhone.
+
+The owner's signing steps, for the first run on the iPhone:
+
+1. Open `ios/Runner.xcworkspace` in Xcode. Xcode > Settings > Accounts: add the Apple ID.
+2. Runner (the blue icon) > the Runner target > Signing & Capabilities: tick
+   "Automatically manage signing" and choose the Team of that Apple ID.
+3. Plug in the iPhone by cable, unlock it, "Trust This Computer"; Developer Mode on
+   (Settings > Privacy & Security > Developer Mode; the phone restarts).
+4. `flutter run --release` in the clone. With a free Apple ID the first start is refused
+   until the developer is trusted on the phone: Settings > General > VPN & Device
+   Management > the Apple ID > Trust. Then start the game again.
+
 ## On the Mac: an Android build too (only if wanted)
 
 1. Install Flutter (the same stable version as the PC: `flutter --version`) and Android
