@@ -40,8 +40,7 @@ void main() {
   });
 
   group('titles', () {
-    test('GEN-033 no Detective case has a title, and a title is a fault',
-        () {
+    test('GEN-033 no Detective case has a title, and a title is a fault', () {
       // Retired on 2026-12-11 (owner, batch 6: "retire the case titles").
       for (final pack in casePacks.values) {
         for (final text in pack) {

@@ -176,16 +176,13 @@ List<_Shape> _christmasShapes(Tier tier) {
 /// the train; every room indoors, none for animals) until the night of
 /// 2026-12-10, when its platform, wood, shore and field came (GEN-092) and
 /// Frosty and the reindeer could stand outside the cars again.
-int christmasCastRoom(SettingDef s) => christmasCast
-    .where((CastMember m) => s.areas.any(m.mayBeIn))
-    .length;
+int christmasCastRoom(SettingDef s) =>
+    christmasCast.where((CastMember m) => s.areas.any(m.mayBeIn)).length;
 
 /// The pieces of a case on [grids]: one per row of each, as
 /// [GenConfig.people] counts them.
-int _pieces(List<(int, int)> grids) => grids.fold(
-  0,
-  (int sum, (int, int) g) => sum + (g.$1 < g.$2 ? g.$1 : g.$2),
-);
+int _pieces(List<(int, int)> grids) =>
+    grids.fold(0, (int sum, (int, int) g) => sum + (g.$1 < g.$2 ? g.$1 : g.$2));
 
 /// The Christmas place for a case of [people] pieces whose turn falls to
 /// place [turn]: that place when its rooms are open to the [people] - 1 of
@@ -392,11 +389,7 @@ GenConfig randomCatConfig(Tier tier, int seed) {
   final rnd = Random(seed);
   final shapes = _plan[tier]!;
   final shape = shapes[rnd.nextInt(shapes.length)];
-  final setting = _holding(
-    catSettings,
-    rnd.nextInt(catSettings.length),
-    shape,
-  );
+  final setting = _holding(catSettings, rnd.nextInt(catSettings.length), shape);
   // The draw the title took until 2026-12-11 (GEN-033, retired), kept so
   // that a seed still draws the place and the shape it drew before.
   rnd.nextInt(_retiredTitleDraw);

@@ -214,16 +214,10 @@ void main() {
       // the hard level went to the Rooftops. (Slot 116 for the few hours of
       // 2026-12-11 when Cats had fifteen places; 59 again since the Vintage
       // places left Cats mode.)
-      final before = SettingDef(
-        cafe.id,
-        cafe.name,
-        cafe.gridNames,
-        <AreaSpec>[
-          for (final a in cafe.areas)
-            if (a.name != 'Nap Room' && a.name != 'Play Room') a,
-        ],
-        cafe.kinds,
-      );
+      final before = SettingDef(cafe.id, cafe.name, cafe.gridNames, <AreaSpec>[
+        for (final a in cafe.areas)
+          if (a.name != 'Nap Room' && a.name != 'Play Room') a,
+      ], cafe.kinds);
       expect(holdsShape(before, const <(int, int)>[(4, 4), (4, 4)]), isFalse);
       expect(holdsShape(before, const <(int, int)>[(8, 8)]), isTrue);
       expect(catSlot(Tier.hard, 59, reseed: 0).setting, 'catcafe');

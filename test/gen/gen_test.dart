@@ -981,7 +981,6 @@ solution A=1:1:1 V=1:2:3
       expect(scene.cells.length, lessThan(64));
       expect(writeCase(scene), contains('---'));
     });
-
   });
 
   group('clues', () {

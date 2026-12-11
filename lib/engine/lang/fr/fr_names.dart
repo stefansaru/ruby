@@ -1265,5 +1265,4 @@ mixin FrNames on WordingBase, FrCommon {
         return <String, String>{'nom': name(kind, key)};
     }
   }
-
 }

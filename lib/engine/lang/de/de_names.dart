@@ -1250,5 +1250,4 @@ mixin DeNames on WordingBase, DeCommon {
         return <String, String>{'Name': name(kind, key)};
     }
   }
-
 }

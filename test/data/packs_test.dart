@@ -327,9 +327,7 @@ void main() {
       expect(text, isNot(contains('\ntitle ')));
       expect(parseCase(text).title, isEmpty);
     }
-    final titles = <String>{
-      for (final l in lessons) parseCase(l.text).title,
-    };
+    final titles = <String>{for (final l in lessons) parseCase(l.text).title};
     expect(titles, hasLength(lessons.length));
     expect(titles, isNot(contains('')));
   });

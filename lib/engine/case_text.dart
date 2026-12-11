@@ -893,8 +893,7 @@ String _place(CaseDef c, int person, int cell) {
 }
 
 String writeCase(CaseDef c) {
-  final b = StringBuffer()
-    ..writeln('case ${c.id}');
+  final b = StringBuffer()..writeln('case ${c.id}');
   // Only a lesson has a title (GEN-033, retired for every other case on
   // 2026-12-11).
   if (c.title.isNotEmpty) b.writeln('title ${c.title}');
