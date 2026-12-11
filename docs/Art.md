@@ -4725,3 +4725,88 @@ they are on the new grid.
 (the owner's), the turned standing wardrobes in `drawnBacks` (a comment in `facing.dart`
 says which; not before the drawings land), `tool/normalise_art.py` and `sizes.json` knowing
 32, and `test/widgets/art_test.dart` checking the 32 grid and the palette.
+
+### 12.67 The Detective redraw in the game, as drafts; the phone review's points drawn again (2026-12-11; owner)
+
+**In the game.** The fifteen Detective places drawn to the guide (docs/ArtStyle.md 18; the
+owner looked at them on the phone, preview on 39148a8) are copied over `assets/art` under
+the names they replace: `objects/`, `wide/`, `floors/`, `people_heads/`, `vintage/objects/`,
+`vintage/wide/`, and `tops/`, from `output/generated/redraw/tiles/` (654 files: 570
+replaced, 84 new: the blanks and tops below, the four heads' blink frames, the waterfall's
+frames, the Steam Train's coal heap under `vintage/wide/`). **They are AI drafts touched up
+by hand** (every drawing its fix script and a line in a log under
+`output/prompts_style/fixes_rd/`), not final art: art.md section 1 still holds (no AI
+drawing is final until the owner rules). *Why now:* the owner reviews the board on the
+phone, and the view knows the 32 grid by file size since 12.66 (`gridRise`), so the old
+80-pixel drawings of the other modes and the new ones live side by side. The chair's files
+are not taken (the stool is the kind), nor the standing bookcase (never stood up).
+
+- `assets/art/sizes.json` has a row for every file copied in: `"how": "grid32"`,
+  `"per_square": 32` (a head 48), `"squares"`, `"rise"` (the art pixels above its squares,
+  0 to 10), `"size"`, the old size and bytes in `"before"`, `"bytes_before"`, a `"note"`;
+  the door and window are `"grid32_wall"` (below). `test/widgets/art_test.dart` checks a
+  `grid32` drawing on its grid (width 32 a square, height 32 a square plus a rise of 0 to
+  10) and every other drawing by the old rule; it counts the people's heads without their
+  blink frames (`<name>_blink.png`, docs/ArtStyle.md 11), each blink beside its head.
+- Two floors lifted: the redraw's `forest` and `soil` (mean brightness 86 and 89) failed
+  APP-AST-004 (over 115); every colour two steps lighter along its own ramp (145 and 135),
+  the pattern kept. *Why:* the rule keeps a piece readable; the floors are to be painted
+  by code per area anyway (TODO.md, the phone review).
+
+**The phone review's points drawn again** (owner, 2026-12-11, TODO.md "The phone review of
+the Detective redraw and the new board"; pipeline `output/prompts_style/redraw/pr.py`,
+`pr_fixes.py`, `review_pr.py`; fixes and log `output/prompts_style/fixes_rd/pr/`; sheets
+`output/generated/redraw/pr/`; the tiles before this round kept in
+`output/generated/redraw/tiles_before_pr/`; review sheets `output/scratch/more24/pr_*.png`,
+old beside new). 14 pictures, all Gemini, 1.73 USD (ledger 15.78 -> 17.51, `--cap 22`):
+
+1. **Adam** ("looks like a stereotypical girl"): round 2's prompt had described his cell as
+   "a young woman with long straight blond hair", a mix-up of the cells. Drawn again from
+   the drawing in use (short dark-brown hair) with the approved Anna and Eli as the style:
+   short hair, a square jaw, thick brows, a blue collar. **Carl** had the same kind of
+   fault: round glasses drawn into his head, which the case's glasses look (GEN-042) then
+   contradicts; drawn again bare-faced. Anna and Eli read as drawn. Both new heads have a
+   blink frame drawn by hand.
+2. **The bushes told apart** ("The berry bush has no visible berries. I can't tell what the
+   plants bushes are"): the guide's line for the bush said "no flowers", so it had no
+   berries. The berry bush now carries clusters of round red berries (its second drawing
+   blueberries), drawn by hand on Gemini's leaves; the hedge is a clipped box (its two
+   lying, two standing and four corner drawings; the corners turned the wrong way by the
+   model made by hand from the straight ones); the reeds have big brown cattails in a
+   water patch; the beach grass is tufts of blades on sand. The rose bush (big roses),
+   the plant (a pot), the flower bed and the bamboo were told apart already.
+3. **Boats** ("regenerate the boats without the paddles"): the boat, canoe and lifeboat,
+   lying and standing, two variants each, from straight above with no oar or paddle.
+4. **The deckchair** ("a horizontal line between the back area and the seat area"): a seam
+   and the frame's crossbar between the back and the seat, both variants, by hand. The
+   sunbed has its line already.
+5. **Counters and tables** ("The counter should be generic ... to be able to place any
+   objects on it"; the museum table's "illegible plates"): every counter and table kind of
+   the Detective places has a **blank** drawing beside every drawing, `<file>_blank.png`
+   (the sales, shop, service, serving and bank counters, the bar counter, the reception
+   desk and the old one, the kitchen worktop, the long table, the long desk, each lying
+   and standing in two variants; the corner counter, corner cafe counter and corner desk
+   in their eight corners; the second variants of the small table, the train table, the
+   school desk and the old dining-car table). Gemini drew the blanks simple, half a square
+   deep (the standing ones it drew wrong twice are the bank counter it drew right,
+   recoloured by hand). The **normal drawings are made simpler**: each is its blank with the
+   kind's one or two things laid on its top by hand from `tops/` (a till on the sales
+   counter, a card terminal on the shop counter, a bell, plates in a row, a screen, the
+   bank's glass screen and the worktop's hob drawn by hand). The **tops** are drawn again in
+   the guide's style at about half a square on a 32 x 32 canvas (the twelve of 12.62 with
+   their names, and new: `cash_register`, `pos_device`, `plates_set`, `bell`, `screen`;
+   the cake, the plates, the chess board and the vase drawn by hand: the reduction lost
+   them). `lib/data/table_tops.dart` (the main session's) does not list the five new tops
+   yet.
+6. **Doors and windows** ("have not been pixelated"): `objects/door.png` and `window.png`
+   drawn by hand at **21 x 21**: the view lays them in a box of 0.66 of a square, which
+   shows a 21-pixel canvas at the board's art pixel (0.66 x 32 / 21 = 1.01).
+7. **The waterfall's animation**: `objects/waterfall_f1.png` to `_f3`, streaks of foam
+   moving down the fall two rows a frame over a period of six (the loop closes in three
+   frames), by hand on the redraw's waterfall; `waterfall.png` is the first frame.
+8. **The bee**: a dark stripe across its middle, both frames (`life/bee_f1`, `_f2`).
+
+**Open:** the view does not yet lay the tops on the blanks (`table_tops.dart` is data
+only), nor swap the blinks in; the other modes' places and the Vintage strip are not
+redrawn; the beach grass standing is weak (small tufts) and the hand-made hedge corners
+show their join.

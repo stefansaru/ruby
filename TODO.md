@@ -918,6 +918,17 @@ in docs/History.md). Every item named here says what is left.
     in the palette. The train: **the whole train cars sway at once**, gently, slower than
     a boat. **Every natural space** (caves, grottos, tents) has no door and no window,
     lit by a candle or a lantern.
+  - **The art points done 2026-12-11** (docs/Art.md 12.67, docs/process/DoneLog.md; the
+    Detective redraw is in `assets/art` as drafts): Adam a man (and Carl without drawn-in
+    glasses), the berry bush's berries and the plants told apart, the boats without
+    paddles, the deckchair's line, blank counters and tables with the normal ones simpler
+    and the tops drawn again (new: cash register, card terminal, plates, bell, screen), the
+    door and window on the board's pixel, the waterfall's three frames, the bee's stripe.
+    Review sheets `output/scratch/more24/pr_*.png`, for the owner's look. **Left (the main
+    session's):** the view laying the tops on the blanks (`table_tops.dart`, which does not
+    list the five new tops yet) and swapping the blinks in; the water's calm waves, the
+    floors by code, the titles, the book code, the vertical room, the train's sway, the
+    natural spaces without openings, water masses apart.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

@@ -8,8 +8,10 @@ detailed) and a pilot of the Home drawn to these rules (section 18). `docs/Art.m
 history of every sheet; this file says how a drawing must look from now on. The interface
 (icons, panels, the place tops, `assets/art/ui/`) is not covered: it is drawn at its own sizes.
 
-**Status (2026-12-11): a guide, not yet applied.** No file of `assets/art` follows it yet; the
-pilot is AI drafts under `output/` for the owner's look (round 1, then round 2 to the owner's
+**Status (2026-12-11, evening): applied to Detective mode as drafts.** The fifteen Detective
+places drawn to this guide are in `assets/art` as AI drafts touched up by hand (docs/Art.md
+12.67; section 18, its last paragraph); the other modes' drawings are still the 80-pixel ones.
+Before that, the pilot was AI drafts under `output/` for the owner's look (round 1, then round 2 to the owner's
 rulings on round 1: "a bit richer", the palette widened by the colours the heads were missing,
 heads on 48 pixels with a drawn blink, textured code floors, one view, magenta sheets, every
 drawing touched up by hand; section 18; then round 3 to the owner's verdict on round 2: the chair's
@@ -254,7 +256,7 @@ Clues name kinds ("beside a small table"), so each kind must be told from its ne
 | basins | washstand, sink, kitchen sink | the washstand a white basin on one pedestal with a tap, nothing hung on it (owner, 2026-12-11: "no towel on its right") |
 | lamps and lights | floor lamp, reading lamp, street lamp, lantern, candle | floor lamp: a pole and a shade at the top; reading lamp: on a bedside table; street lamp: a post with a lantern head, outdoors; lantern: hangs or stands, a handle; candle: a stick and a flame. **A lampshade is a trapezoid, wider at the bottom, with its warm-yellow lit edge; never a round cream blob**: in the pilot a shade drawn round read as a HEAD next to the pieces (output/scratch/more17/style_one_B_review.png) |
 | boxes | crate, cardboard box, trunk, suitcase, cargo pallet, barrel, feed bin, bin | crate: slats; cardboard box: open flaps; trunk: a domed lid and straps; suitcase: a handle and wheels; pallet: low slats with goods; barrel: hoops; feed bin: a lid and a scoop; bin: a pedal lid |
-| plants | plant, planter, bush, rose bush, hedge, flower bed, tree, apple tree, pine tree, fir tree, palm, bamboo, reeds, beach grass | pot or soil (plant, planter, flower bed); dots of colour (apple tree red on a trunk, flower bed in rows); the rose bush on the ground with five or six big 5 x 5 roses (section 7), never in a pot (that is a plant); the outline of the crown (round tree, cone pine, cone fir with snow or baubles, fan palm); stalks (bamboo, reeds, beach grass) |
+| plants | plant, planter, bush, rose bush, hedge, flower bed, tree, apple tree, pine tree, fir tree, palm, bamboo, reeds, beach grass | pot or soil (plant, planter, flower bed); dots of colour (apple tree red on a trunk, flower bed in rows); the rose bush on the ground with five or six big 5 x 5 roses (section 7), never in a pot (that is a plant); the bush (the BERRY bush, its English name) a dark dome with clusters of three round 3 x 3 berries (red, or blue in its second drawing), never without them (owner, 2026-12-11, on the phone: "The berry bush has no visible berries. I can't tell what the plants bushes are"); the hedge a clipped box (a flat top, a straight front); the outline of the crown (round tree, cone pine, cone fir with snow or baubles, fan palm); stalks (bamboo; reeds with big brown cattail heads in a water patch; beach grass as tufts of blades on sand) |
 | rugs and flat things | round rug, long rug, mat, picnic blanket, towel, air mattress | round rug: rings; long rug: a border; mat: plain with a fringe; picnic blanket: 4-pixel checks and a basket; towel: stripes; air mattress: puffed tubes |
 | rocks | small rock, big rock, rock pool, stalagmites, dune, snow pile, snow bank | size and colour; rock pool: water inside; stalagmites: points up |
 
@@ -775,6 +777,48 @@ confirm):
   asked, rows shifted, extra cells): the cutter takes the grid the model drew, a cell map or a crop
   per drawing (`rd.cut(grid=, cellmap=, crops=)`), never the even split blindly. Thin grid lines the
   model drew are cleared by `clear_lines()` in every fix.
+
+**The Detective redraw in the game, and the phone review's points (2026-12-11).** The owner
+looked at the redraw on the phone (preview on 39148a8) and named what to draw again (TODO.md,
+"The phone review of the Detective redraw and the new board"). Done the same day, every
+drawing touched up by hand (`output/prompts_style/redraw/pr.py`, fixes and log
+`output/prompts_style/fixes_rd/pr/`, 231 drawings; review sheets
+`output/scratch/more24/pr_*.png`, old beside new); then the whole redraw copied into
+`assets/art` as drafts (docs/Art.md 12.67). What each point became, and the rules it adds:
+
+- **A head is described from its drawing in use, never from memory.** Round 2's prompt had
+  Adam as "a young woman with long blond hair" (the owner: "Adam looks like a stereotypical
+  girl"); redrawn as a man from his drawing in use. **No look is drawn into a head** (glasses,
+  hat, scarf): Carl had round glasses drawn in, which the case's glasses look (GEN-042)
+  contradicts; redrawn bare-faced. *Why:* the looks are laid over a head by the case.
+- **The bush-like kinds keep their features** (section 8's plants row): berries on the berry
+  bush, a clipped box for the hedge, cattails for the reeds, tufts for the beach grass.
+- **Boats are drawn from straight above with nothing sticking out** (no oars, no paddles;
+  owner: "The paddles in the boat look barely visible").
+- **A deckchair shows where its back ends and its seat begins**: a seam and the frame's
+  crossbar (owner: "a horizontal line between the back area and the seat area").
+- **Counters and tables are generic**: every drawing of a counter or table kind has a blank
+  twin `<file>_blank.png` (nothing on its top), and its normal drawing is the blank with the
+  kind's one or two things from `tops/` laid on it (section 8's counters row: "the thing on
+  top decides"); a top is a 32 x 32 canvas with the thing at about half a square, standing
+  in the middle on row 30. A standing counter, half a square wide, takes one thing only.
+  (Owner: "The counter has too many details. The counter should be generic ... to be able
+  to place any objects on it"; on the museum table: "leave the table empty and generate the
+  plates to be placed on top".)
+- **The door and window are 21 x 21**: the view lays them in a box of 0.66 of a square, and
+  21 pixels there are the board's art pixel (owner: "Notice how the windows and doors have
+  not been pixelated").
+- **The waterfall has its three frames** (section 11), streaks moving down two rows a frame
+  over a period of six, so the loop closes; **the bee has its dark middle stripe**.
+- What the models did: Gemini drew 14 pictures, 1.73 USD (ledger 15.78 -> 17.51). It drew
+  the standing counters wrong twice (stacked, L-shaped, lying, from a corner; made by hand
+  from the one it drew right, recoloured), four lying counters from a corner (right at try
+  2 with a picture 1 of a counter it had drawn right), the boats lying twice in each cell
+  (a top view and a side view; the top view cropped), the hedge's corners turned the wrong
+  way (made by hand from the straight hedges); its pink cake icing lay so near the sheet's
+  magenta that the cutter's fringe rule cleared it (drawn by hand). **A pink close to
+  magenta does not survive the cutter**: draw pink things on a sheet with a check, or by
+  hand.
 
 ## 19. Checklist for one drawing
 
