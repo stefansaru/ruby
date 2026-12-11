@@ -507,7 +507,15 @@ const Set<String> pierRooms = <String>{
 const Set<String> waterRooms = <String>{
   'Sea', 'Lake', 'Pond', 'Pool', 'River', 'Canal', 'Spring', //
   'Frozen Pond', 'Open Ice', //
+  // The streams of the open-air places (GEN-094, 2026-12-11).
+  'Stream', 'Frozen Stream', //
 };
+
+/// Bridges of one square over a stream one square wide (GEN-094; owner,
+/// 2026-12-11: "go ahead, make the AI draft of the plank bridge"): each
+/// stands on a square of water with land on two opposite sides of it
+/// ([plankSpans]), never beside another.
+const Set<String> plankBridgeKinds = <String>{'plank bridge'};
 
 /// How many of its squares a pier has beside water at least (GEN-051 as
 /// amended on 2026-12-02: a Pier of twenty squares met the Sea at one).
@@ -537,6 +545,12 @@ bool spansWater(
   if ((dr != 0) == (dk != 0)) return false;
   return land(r0 - dr, k0 - dk) && land(r1 + dr, k1 + dk);
 }
+
+/// Whether a plank bridge ([plankBridgeKinds]) may stand on square (r, k)
+/// (GEN-094): it crosses its stream from bank to bank, so the squares on two
+/// opposite sides of it, above and below or left and right, are [land].
+bool plankSpans(int r, int k, bool Function(int row, int col) land) =>
+    (land(r - 1, k) && land(r + 1, k)) || (land(r, k - 1) && land(r, k + 1));
 
 /// Furniture that comes in groups (GEN-072; owner, 2026-12-05, problem 81:
 /// three tables in the Cafe; "I would like the room to be more visually
@@ -577,6 +591,8 @@ const int kindsPerRoom = 2;
 /// furniture of the bank, not of the ice.
 const Set<String> onIce = <String>{
   'sledge', 'snow pile', 'ice hole', 'reeds', 'footbridge', //
+  // The plank bridge crosses a frozen stream (GEN-094, 2026-12-11).
+  'plank bridge', //
   // Drawn for the ice (places spec of 2026-12-02, X3), in play since
   // 2026-12-03 (GEN-064).
   'toboggan', 'snow bank', 'ice sculpture', //
@@ -927,8 +943,14 @@ const List<SettingDef> settings = <SettingDef>[
       AreaSpec('Cabin', 'ctrdomwh'),
       AreaSpec('Path', 'lkufng', indoor: false),
       AreaSpec('Cave', 'klgvxyh', must: 'kv'),
+      // The stream, one square wide, laid by the plan (GEN-094; owner,
+      // 2026-12-11).
+      AreaSpec('Stream', 'z', must: 'z', indoor: false),
     ],
     <KindSpec>[
+      // On a free code: the plank bridge over the stream
+      // (GEN-094; AI-drawn draft of 2026-12-11).
+      KindSpec('z', 'plank bridge', sit: true),
       KindSpec('u', 'bush', sit: false),
       KindSpec('k', 'rock', sit: false),
       KindSpec('l', 'log', sit: true),
@@ -979,6 +1001,7 @@ const List<SettingDef> settings = <SettingDef>[
       spine: 'Path',
       band: false,
       spineWidth: 1,
+      stream: 'Stream',
       weights: <String, int>{
         'Pines': 3,
         'Clearing': 3,
@@ -1091,8 +1114,14 @@ const List<SettingDef> settings = <SettingDef>[
       AreaSpec('House', 'ctblwqs1', grid: 0),
       AreaSpec('Pond', 'kdjmve', indoor: false, grid: 1),
       AreaSpec('Orchard', 'hfrnpxyz', must: 'x', indoor: false, grid: 1),
+      // The stream, one square wide, in the Fields, laid by the plan
+      // (GEN-094; owner, 2026-12-11).
+      AreaSpec('Stream', '2', must: '2', indoor: false, grid: 1),
     ],
     <KindSpec>[
+      // On a free code: the plank bridge over the stream
+      // (GEN-094; AI-drawn draft of 2026-12-11).
+      KindSpec('2', 'plank bridge', sit: true),
       KindSpec('h', 'hay bale', sit: true),
       KindSpec('a', 'tractor', sit: true, shape: Shape.two),
       KindSpec('o', 'cow', sit: false),
@@ -1148,6 +1177,7 @@ const List<SettingDef> settings = <SettingDef>[
       spine: 'Yard',
       band: false,
       spineWidth: 2,
+      stream: 'Stream',
       weights: <String, int>{
         'Barn': 3,
         'House': 2,
@@ -1553,12 +1583,18 @@ const List<SettingDef> settings = <SettingDef>[
       // A reading lamp in the Cafe (TODO 328, night of 2026-12-10): its light
       // when it has no window (GEN-088).
       AreaSpec('Cafe', 'tckzojr', must: 'tokz'),
+      // The stream, one square wide, laid by the plan (GEN-094; owner,
+      // 2026-12-11).
+      AreaSpec('Stream', '0', must: '0', indoor: false),
     ],
     <KindSpec>[
       KindSpec('n', 'bench', sit: true),
       KindSpec('e', 'tree', sit: false),
       KindSpec('u', 'bush', sit: false),
       KindSpec('f', 'fountain', sit: false),
+      // On a free code: the plank bridge over the stream
+      // (GEN-094; AI-drawn draft of 2026-12-11).
+      KindSpec('0', 'plank bridge', sit: true),
       KindSpec('w', 'swing', sit: true),
       KindSpec('b', 'boat', sit: true, shape: Shape.two),
       KindSpec('t', 'table', sit: false),
@@ -1608,6 +1644,7 @@ const List<SettingDef> settings = <SettingDef>[
       spine: 'Path',
       band: false,
       spineWidth: 1,
+      stream: 'Stream',
       weights: <String, int>{
         'Lawn': 4,
         'Pond': 2,

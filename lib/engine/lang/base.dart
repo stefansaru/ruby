@@ -447,9 +447,10 @@ abstract class WordingBase extends Wording {
   /// (owner, 2026-12-07, problem 111: "Everywhere tappable"; a tap lights
   /// the water). The link is a [waterLink], which lights only the bare
   /// squares of that area, not a raft or a boat on it (owner, the same
-  /// day, problem 121). The water is left plain when [c] has no closed
-  /// area or several (no setting has two waters), or when the word is
-  /// not in the line. With a bathtub on the grid, [catsBathWord] is a
+  /// day, problem 121); of every closed area when the case has several
+  /// (`water:3,5`: the cats' Farm has a Pond and a Stream since
+  /// 2026-12-11, GEN-094). The water is left plain when [c] has no closed
+  /// area, or when the word is not in the line. With a bathtub on the grid, [catsBathWord] is a
   /// link to the bath's card, as the climbing line links its objects
   /// (owner, 2026-12-10, TODO 304). The words read the same.
   String catsWaterLine(CaseDef c) {
@@ -458,8 +459,10 @@ abstract class WordingBase extends Wording {
       for (var a = 0; a < c.areas.length; a++)
         if (c.areas[a].closed) a,
     ];
-    if (closed.length == 1) {
-      line = _linkWord(line, catsWaterWord, '$waterLink${closed.single}');
+    // Every water of the case: a Pond and its Stream since 2026-12-11
+    // (GEN-094), the cats' Farm.
+    if (closed.isNotEmpty) {
+      line = _linkWord(line, catsWaterWord, '$waterLink${closed.join(',')}');
     }
     if (hasBath(c)) {
       line = _linkWord(line, catsBathWord, _kindLink(c, bathKind));

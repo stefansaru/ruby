@@ -1,10 +1,12 @@
 # APP-GAM-010 — Daily Case
 
 **Tags:** Gameplay, Retention, v2
-**Status:** ❌ Pending (written 2026-11-24)
+**Status:** ⛔ Dropped by the owner, 2026-12-11 (written 2026-11-24)
 **NORM Sources:** (derived; no normative register exists yet)
 
-> Version 2 and only proposed. Not scheduled.
+> **Dropped by the owner on 2026-12-11:** "I don't think I'll want notifications enabled
+> or daily puzzles" (docs/strategy/Objectives.md, "Not planned"). Kept as the record.
+> Until then: version 2 and only proposed, not scheduled.
 
 ## Requirement
 A case a day, the same for every player, with a streak, a calendar of past days and a share card that reveals no name, position or answer.

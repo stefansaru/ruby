@@ -41,7 +41,7 @@ class Art {
          ornaments,
        );
 
-  /// "objects/chair", "floors/wood", "people/woman_hat"... to its image.
+  /// "objects/chair", "floors/wood", "people_heads/anna"... to its image.
   final Map<String, ui.Image> _images;
 
   /// The nine-slice insets of the panels of the screens, as
@@ -338,6 +338,24 @@ class Art {
   ui.Image? object(String kind, [int variant = 0]) =>
       _images[objectName(kind, variant)];
 
+  /// The drawing of the plank bridge on [cell] of [c] (GEN-094): the one
+  /// that runs left to right where its banks are left and right of it (the
+  /// stream runs down), else the one that runs top to bottom; the snowy
+  /// pair where its water is ice. Null when the drawing is not there.
+  ui.Image? plankBridge(CaseDef c, int cell) =>
+      _images[plankBridgeName(c, cell)];
+
+  /// The name of the drawing [plankBridge] shows.
+  String plankBridgeName(CaseDef c, int cell) {
+    final x = c.cells[cell];
+    final w = c.neighbor(cell, Side.west);
+    final e = c.neighbor(cell, Side.east);
+    bool bank(int n) => n >= 0 && c.cells[n].area != x.area;
+    final across = bank(w) && bank(e);
+    final snow = floorOf(c.areas[x.area].name, c.setting) == 'ice';
+    return 'objects/plank_bridge${snow ? '_snow' : ''}_${across ? 'h' : 'v'}';
+  }
+
   /// The name of the drawing [object] shows for [kind] and [variant]:
   /// `objects/<name>_<variant + 1>` where it is drawn (`_2` for variant 1,
   /// `_3` for variant 2, [oneSquareDrawings]), else, as before 2026-12-04,
@@ -419,12 +437,13 @@ class Art {
         : LongArt(first, way.turns, flipX: flip, name: base);
   }
 
-  /// The token of a person in the story of [mode]: the whole figure, which
-  /// the printed books show, and the drawing of a thing to find. Cat mode
-  /// shows the cat of the same look (the mouse figure for the silent piece)
-  /// when it has been drawn, and the person otherwise. [find] is what the
-  /// case is about: a ruby or a kitten in the silent place is its own
-  /// drawing or nothing (GEN-059).
+  /// The token of the silent piece in the story of [mode]: the drawing of
+  /// the thing to find (`things/`, `christmas/lost_`), the cats' mouse its
+  /// own figure. [find] is what the case is about: a ruby or a kitten in
+  /// the silent place is its own drawing or nothing (GEN-059). The whole
+  /// figures of people, of the cats and of the Christmas cast were taken
+  /// out on 2026-12-11 (owner: "we don't use it anymore"): a person shows
+  /// as a head ([head]) or a letter.
   ui.Image? token(Person person, [Mode mode = Mode.detective, Find? find]) {
     // The Christmas cast are themselves or nothing: Santa is never shown
     // as the pawn of some man.
@@ -432,9 +451,9 @@ class Art {
     if (person.isSilent && find != null && !hasLetter(person, find)) {
       return _images['things/${thingFile(find.key)}'];
     }
-    final name = tokenName(person);
-    return (mode == Mode.cat ? _images['cats/$name'] : null) ??
-        _images['people/$name'];
+    // The cats' mouse is its own figure; the whole figures of people were
+    // taken out on 2026-12-11 (owner: "we don't use it anymore").
+    return mode == Mode.cat ? _images['cats/${tokenName(person)}'] : null;
   }
 
   /// The number of the cat head (1 to 12) of a suspect lettered [id] of
@@ -508,10 +527,9 @@ class Art {
     }
     if (mode == Mode.christmas) return null;
     final name = tokenName(person);
-    for (final key in <String>[
-      if (mode == Mode.cat) 'cats/$name',
-      'people/$name',
-    ]) {
+    // The whole figure, for a broken bundle: the cats' mouse only since
+    // the people's figures were taken out (2026-12-11).
+    for (final key in <String>[if (mode == Mode.cat) 'cats/$name']) {
       final whole = _images[key];
       if (whole == null) continue;
       final at = _headOf[key] ?? const Rect.fromLTWH(0.2, 0.02, 0.6, 0.6);
@@ -1139,8 +1157,9 @@ Map<String, OrnamentSize> readOrnaments(String json) {
   return out;
 }
 
-/// The drawing of one of the Christmas cast ("christmas/mrs_claus"), or
-/// of what is lost ("christmas/lost_star").
+/// The drawing of what is lost ("christmas/lost_star"); for one of the
+/// Christmas cast the name its whole figure had ("christmas/mrs_claus"),
+/// taken out on 2026-12-11: the cast show as their heads.
 String christmasTokenName(Person person) {
   final name = person.name.toLowerCase().replaceAll(' ', '_');
   return person.isSilent ? 'christmas/lost_$name' : 'christmas/$name';

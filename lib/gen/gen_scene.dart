@@ -468,6 +468,15 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
   // The arrangement the scene is drawn by (GEN-089): the place's own, or
   // the one a picture test forces on the slot.
   final layout = cfg.layout ?? setting.layout;
+  // A place's stream (GEN-094) is laid only by its plan, on the first grid
+  // large enough and whole: it leaves the pool, so that no grid grows it as
+  // a blob. No random call: the pool is shuffled as before.
+  final streamName = layout is House ? layout.stream : null;
+  final streamSpec = streamName == null
+      ? null
+      : areaPool.where((AreaSpec s) => s.name == streamName).firstOrNull;
+  if (streamSpec != null) areaPool.remove(streamSpec);
+  var streamLaid = false;
 
   final grids = <GridDef>[];
   final areas = <AreaDef>[];
@@ -621,16 +630,46 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
           return null; // The cut split the grid.
         }
       case House():
-        final laid = layoutHouse(
-          plan: plan,
-          areaOf: areaOf,
-          has: has,
-          pool: areaPool.sublist(areaSpecs.length),
-          wanted: wanted,
-          first: first,
-          rnd: rnd,
-        );
+        // The stream on the first grid that is large enough and whole
+        // (GEN-094), an area more than the grid's share.
+        final withStream =
+            streamSpec != null &&
+            !streamLaid &&
+            // A stream pinned to a grid (GEN-057: the Farm's in the Fields)
+            // runs there in a case of two grids.
+            (cfg.grids.length == 1 ||
+                streamSpec.grid == null ||
+                streamSpec.grid == g) &&
+            min(rows, cols) >= streamGridMin &&
+            !has.any((List<bool> row) => row.contains(false));
+        final streamed = withStream
+            ? layoutHouseWithStream(
+                plan: plan,
+                stream: streamSpec,
+                areaOf: areaOf,
+                has: has,
+                pool: areaPool.sublist(areaSpecs.length),
+                wanted: wanted,
+                first: first,
+                rnd: rnd,
+              )
+            : null;
+        // A plan with no line for the stream (the Stable's buildings in two
+        // strips on one grid) is laid without it.
+        final laid =
+            streamed ??
+            layoutHouse(
+              plan: plan,
+              areaOf: areaOf,
+              has: has,
+              pool: areaPool.sublist(areaSpecs.length),
+              wanted: wanted,
+              first: first,
+              rnd: rnd,
+            );
         if (laid == null) return null;
+        if (streamed != null) streamLaid = true;
+        wanted = laid.length;
         if (!take(laid)) return null;
       case TrainLayout():
         final laid = layoutTrain(
@@ -756,6 +795,25 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         if (kindAt[r][k] >= 0) return false;
         if (kind.once && standing.contains(kind)) return false;
         if ((held[kind] ?? 0) >= kindsPerRoom) return false;
+        // A plank bridge crosses its stream from bank to bank, and never
+        // stands beside another, where two would read as one (GEN-094).
+        if (plankBridgeKinds.contains(kind.name)) {
+          bool land(int rr, int kk) {
+            if (rr < 0 || kk < 0 || rr >= rows || kk >= cols) return false;
+            if (!has[rr][kk] || areaOf[rr][kk] < 0) return false;
+            final s = areaSpecs[areaOf[rr][kk]];
+            return !s.indoor && !waterRooms.contains(s.name);
+          }
+
+          if (!plankSpans(r, k, land)) return false;
+          for (final (dr, dk) in steps) {
+            final rr = r + dr;
+            final kk = k + dk;
+            if (rr < 0 || kk < 0 || rr >= rows || kk >= cols) continue;
+            final at = kindAt[rr][kk];
+            if (at >= 0 && usedKinds[at].name == kind.name) return false;
+          }
+        }
         bool free((int, int) d) {
           final rr = r + d.$1;
           final kk = k + d.$2;
@@ -1082,6 +1140,22 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
           ...fits.where((KindSpec f) => f != drawn),
         ]) {
           if (lay(kind, r, k)) break;
+        }
+      }
+      // A stream has two plank bridges (GEN-094; the most of one kind a
+      // room holds, GEN-056): with one, in a Cats case, its row or column
+      // would leave a cat one square. A stream with no room for a second
+      // is drawn again. No random call: the squares are tried in the
+      // order already drawn.
+      if (spec.name == streamName) {
+        for (final kind in listed.where(
+          (KindSpec k) => plankBridgeKinds.contains(k.name),
+        )) {
+          for (final (r, k) in mine) {
+            if ((held[kind] ?? 0) >= kindsPerRoom) break;
+            lay(kind, r, k);
+          }
+          if ((held[kind] ?? 0) < kindsPerRoom) return null;
         }
       }
     }

@@ -105,7 +105,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-GAM-007](app_requirements/gam/APP-GAM-007.md) | Hint Economy: One Coin Balance | Gameplay, Hints, Monetisation, Persistence | ⛔ Retired |
 | [APP-GAM-008](app_requirements/gam/APP-GAM-008.md) | Tutorial | Gameplay, Onboarding | 🟡 Built, copy proposed |
 | [APP-GAM-009](app_requirements/gam/APP-GAM-009.md) | Case Selection Without Gates | Gameplay, Progression | ⚠️ Partial |
-| [APP-GAM-010](app_requirements/gam/APP-GAM-010.md) | Daily Case | Gameplay, Retention, v2 | ❌ Pending |
+| [APP-GAM-010](app_requirements/gam/APP-GAM-010.md) | Daily Case | Gameplay, Retention, v2 | ⛔ Dropped by the owner, 2026-12-11 |
 | [APP-GAM-011](app_requirements/gam/APP-GAM-011.md) | Mistakes Are Not Punished | Gameplay, Tone | ⚠️ Partial |
 | [APP-GAM-012](app_requirements/gam/APP-GAM-012.md) | Save and Resume a Case | Gameplay, Persistence | ❌ Pending |
 | [APP-GAM-013](app_requirements/gam/APP-GAM-013.md) | Three Tellings: Detective, Cats and a Mouse, Christmas | Gameplay, Copy | 🟡 Built, copy proposed |

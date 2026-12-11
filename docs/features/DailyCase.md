@@ -1,7 +1,8 @@
 # Daily Case
 
-**Status: proposed 2026-11-24 for v2. Not built, not scheduled, and not yet
-ruled on by the owner.** Requirement:
+**Status: dropped by the owner on 2026-12-11** ("I don't think I'll want
+notifications enabled or daily puzzles"; docs/strategy/Objectives.md, "Not
+planned"). Kept as the record of the idea. Proposed 2026-11-24 for v2. Requirement:
 [APP-GAM-010](../requirements/app_requirements/gam/APP-GAM-010.md).
 
 ## Why

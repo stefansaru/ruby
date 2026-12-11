@@ -120,9 +120,16 @@ const List<SettingDef> catPlaces = <SettingDef>[
       AreaSpec('House', 'ctblswq0125', grid: 0),
       AreaSpec('Pond', 'kdjmve', indoor: false, grid: 1),
       AreaSpec('Orchard', 'hfprnxy3', must: 'x', indoor: false, grid: 1),
+      // The stream, one square wide, in the Fields, laid by the plan
+      // (GEN-094; owner, 2026-12-11).
+      AreaSpec('Stream', '6', must: '6', indoor: false, grid: 1),
     ],
     <KindSpec>[
       KindSpec('h', 'hay bale', sit: true),
+      // On a free code: the plank bridge over the stream
+      // (GEN-094; AI-drawn draft of 2026-12-11). A cat may be on it, as on
+      // the footbridge.
+      KindSpec('6', 'plank bridge', sit: true),
       KindSpec('z', 'basket', sit: false),
       KindSpec('a', 'tractor', sit: true, shape: Shape.two),
       KindSpec('o', 'cow', sit: false),
@@ -163,11 +170,13 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('5', 'reading lamp', sit: false),
     ],
     <String>[],
-    // As the Farm (GEN-090 as amended on 2026-12-11).
+    // As the Farm (GEN-090 as amended on 2026-12-11), its stream too
+    // (GEN-094).
     layout: House(
       spine: 'Yard',
       band: false,
       spineWidth: 2,
+      stream: 'Stream',
       weights: <String, int>{
         'Barn': 3,
         'House': 2,
@@ -651,6 +660,8 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   // or a swim ring, which float on the water itself, nor on a duck or in
   // the reeds.
   'boat': true, 'canoe': true, 'footbridge': true, 'raft': true,
+  // The plank bridge over a stream, as the footbridge (GEN-094).
+  'plank bridge': true,
   'air mattress': false, 'swim ring': false, 'duck': false,
   'reeds': false,
 };

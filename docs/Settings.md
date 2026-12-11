@@ -723,6 +723,8 @@ Title words: Acorn, Mushroom, Owl, Trail, Fern, Pinecone, Moss, Birdhouse, Hollo
 
 **Arrangement (GEN-090 as amended, night of 2026-12-11):** a forest along its path: the Path the spine, the Pines and the Clearing the bulk (weight 3), the Lake a block at an end, the Cabin and the Cave with their doors onto the path. *From:* the audit, section 4.
 
+**The stream (GEN-094, 2026-12-11):** a Stream one square wide beside the path, the Cabin and the Cave on the path's side, crossed by two plank bridges.
+
 ### City — grids: Old Town, New Town
 
 Title words: Taxi, Newspaper, Tram, Alley, Rooftop, Briefcase, Pigeon, Signpost, Receipt, Umbrella, Pavement, Clocktower.
@@ -806,6 +808,8 @@ Title words: Scarecrow, Pitchfork, Rooster, Haystack, Milk Pail, Horseshoe, Whee
 | hedge | z | no | 2 in a line, or 3 round a corner |
 
 **Arrangement (GEN-090 as amended, night of 2026-12-11):** a farmstead round its yard: the Yard the spine, outdoors and two wide, the Barn (weight 3) and the House beside it with their doors onto it (GEN-091); the Fields grid, with no yard, in two strips of blocks (Field 3, Orchard and Pond 2). The cats' Farm the same. *From:* the audit, section 6.
+
+**The stream (GEN-094, 2026-12-11):** a Stream one square wide across the Fields (on one grid, between the yard and the fields), crossed by two plank bridges. The cats' Farm the same.
 
 ### School — grids: Ground Floor, First Floor
 
@@ -1160,6 +1164,8 @@ Title words: Picnic, Kite, Duck, Bandstand, Ice Cream, Squirrel, Frisbee, Wateri
 
 **Arrangement (GEN-090 as amended, night of 2026-12-11):** a park along its path: the Path the spine, outdoors and one wide, the Lawn the bulk (weight 4), the Pond, the Playground and the Rose Garden blocks beside it, the Cafe with its door onto the path. Winter Park the same along its Snowy Path. *From:* the audit, section 13.
 
+**The stream (GEN-094, 2026-12-11):** a Stream one square wide, a whole row or column beside the path or between the strips, with every room indoors on one side, crossed by two plank bridges (Winter Park: a Frozen Stream).
+
 ### Museum — grids: Ground Floor, First Floor
 
 Title words: Painting, Fossil, Mummy, Catalogue, Exhibit, Audio Guide, Portrait, Relic, Display Case, Ticket Stub, Mask, Sculpture.
@@ -1398,6 +1404,8 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | snow bank | 0 | no | 2 in a line |
 
 **Arrangement (GEN-090 as amended, night of 2026-12-11):** blocks side by side with no spine, in two strips: the Sleigh Shed the largest (weight 3), the Hay Loft 2, the Tack Room 1, the Frozen Pond (3) and the Pine Wood at the ends of the rows on the grid's edge. *From:* the Christmas audit, section 3.
+
+**The stream (GEN-094, 2026-12-11):** a Frozen Stream one square wide, a whole row or column, on the Paddock's grid in a case of two grids, crossed by two plank bridges; never on one grid, where the buildings stand in both strips.
 
 ### Village — grids: Upper Village, Lower Village
 

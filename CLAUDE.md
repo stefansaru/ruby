@@ -84,7 +84,7 @@ Half built:
   map rules and the owner says when (`lib/data/more_settings.dart`, docs/Settings.md).
 
 Not built (no purchase is needed: the game is paid at the store, owner 2026-12-07): notes, the hint ladder beyond the hint on the
-grid, the daily case, a settings screen, release.
+grid, a settings screen, release. (No daily case and no notifications: owner, 2026-12-11.)
 
 The name "Ruby Detective Sudoku" (since 2026-12-02; before it "Detective Sudoku") is a
 working title that will change (TODO 49). Never

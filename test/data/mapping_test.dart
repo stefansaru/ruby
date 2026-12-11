@@ -284,6 +284,10 @@ void main() {
       // the Engines; the rinks have two long kinds (the snow bank, the ice
       // sculpture; the toboggan waits) and the Hay Loft waits for the feed
       // bin.
+      const streams = <String>{
+        'park Stream', 'forest Stream', 'farm Stream', 'farm_cat Stream', //
+        'stable Frozen Stream', 'winterpark Frozen Stream', //
+      };
       const fewLong = <String>{
         // No sofa, double bed, rug or long wooden bench in a train (owner,
         // 2026-12-03, problems 52 and 60): with the paired seats and the
@@ -302,9 +306,12 @@ void main() {
         // the corner bench as their long kinds; the rope and the anchor
         // came as one-square things (docs/Art.md 12.42).
         'ship Deck', 'ship Bow', //
+        ...streams,
       };
-      const fewSingle = <String>{};
-      const nothingLong = <String>{};
+      // A stream holds its plank bridges and nothing else (GEN-094,
+      // 2026-12-11): one kind of one square, nothing long.
+      const fewSingle = streams;
+      const nothingLong = streams;
       final short = <String>{};
       for (final s in <SettingDef>[
         ...settings,

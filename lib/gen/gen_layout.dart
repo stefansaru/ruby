@@ -419,6 +419,103 @@ List<AreaSpec>? layoutHouse({
   return done();
 }
 
+/// The fewest squares a side a grid has for a [House] place to lay its
+/// stream (GEN-094): the plan on one line fewer still needs a grid of five.
+const int streamGridMin = 6;
+
+/// Lays the areas of a [House] place with a stream on one grid (GEN-094):
+/// the plan is laid by [layoutHouse] on a grid one row (or one column)
+/// smaller, then the [stream] is put in as a whole new row (or column), from
+/// edge to edge, between two lines of the plan that no area crosses: beside
+/// the spine, or between two strips of rooms, so no room is cut in two.
+/// The other areas keep their shapes; those on the far side move one line
+/// along. [pool] and [wanted] are the other areas', as [layoutHouse] takes
+/// them; [has] must be the full grid with no cut corner. Returns the specs
+/// in index order, the stream last; null when the plan does not fit or has
+/// no such line.
+///
+/// Random calls, in order: the stream's way (across rows or columns); then
+/// [layoutHouse]'s; then the line among those that fit.
+List<AreaSpec>? layoutHouseWithStream({
+  required House plan,
+  required AreaSpec stream,
+  required List<List<int>> areaOf,
+  required List<List<bool>> has,
+  required List<AreaSpec> pool,
+  required int wanted,
+  required int first,
+  required Random rnd,
+}) {
+  final rows = areaOf.length;
+  final cols = rows == 0 ? 0 : areaOf.first.length;
+  if (min(rows, cols) < streamGridMin) return null;
+  if (has.any((List<bool> row) => row.contains(false))) return null;
+  // Across rows: the stream is a new row, running left to right.
+  final asRow = rnd.nextInt(2) == 0;
+  final tRows = asRow ? rows - 1 : rows;
+  final tCols = asRow ? cols : cols - 1;
+  final temp = List<List<int>>.generate(
+    tRows,
+    (_) => List<int>.filled(tCols, -1),
+  );
+  final tHas = List<List<bool>>.generate(
+    tRows,
+    (_) => List<bool>.filled(tCols, true),
+  );
+  final laid = layoutHouse(
+    plan: plan,
+    areaOf: temp,
+    has: tHas,
+    pool: pool,
+    wanted: wanted,
+    first: first,
+    rnd: rnd,
+  );
+  if (laid == null) return null;
+  // The lines between line s - 1 and line s that no area crosses.
+  final lines = asRow ? tRows : tCols;
+  final along = asRow ? tCols : tRows;
+  int at(int line, int l) => asRow ? temp[line][l] : temp[l][line];
+  // Every room indoors and the spine on one side of it, so that the doors
+  // still join every building to the spine or to each other (GEN-091): a
+  // stream between two strips of the Stable's buildings would part them.
+  bool joined(int s) {
+    final keep = <int>{
+      for (var i = 0; i < laid.length; i++)
+        if (laid[i].indoor || laid[i].name == plan.spine) first + i,
+    };
+    final sides = <bool>{
+      for (var line = 0; line < lines; line++)
+        for (var l = 0; l < along; l++)
+          if (keep.contains(at(line, l))) line < s,
+    };
+    return sides.length < 2;
+  }
+
+  final fit = <int>[
+    for (var s = 1; s < lines; s++)
+      if (Iterable<int>.generate(along)
+              .every((l) => at(s - 1, l) != at(s, l)) &&
+          joined(s))
+        s,
+  ];
+  if (fit.isEmpty) return null;
+  final s = fit[rnd.nextInt(fit.length)];
+  final water = first + laid.length;
+  for (var r = 0; r < rows; r++) {
+    for (var k = 0; k < cols; k++) {
+      final line = asRow ? r : k;
+      if (line == s) {
+        areaOf[r][k] = water;
+        continue;
+      }
+      final from = line < s ? line : line - 1;
+      areaOf[r][k] = asRow ? temp[from][k] : temp[r][from];
+    }
+  }
+  return <AreaSpec>[...laid, stream];
+}
+
 /// Lays the areas of a [TrainLayout] place on one grid (GEN-092): the cars
 /// as one band across the grid's longer side, two squares deep (three on a
 /// grid of seven rows or more), each car a rectangle spanning the band's

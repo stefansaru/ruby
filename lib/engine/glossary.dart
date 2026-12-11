@@ -446,27 +446,37 @@ String areaLinkOf(int a) => '$areaLink$a';
 /// problem 121).
 String waterLinkOf(int a) => '$waterLink$a';
 
+/// The areas a [waterLink] names: one, or several where the case has more
+/// than one water (`water:3,5`, GEN-094); empty for any other id.
+List<int> waterAreasOf(String id) => !id.startsWith(waterLink)
+    ? const <int>[]
+    : <int>[
+        for (final s in id.substring(waterLink.length).split(','))
+          ?int.tryParse(s),
+      ];
+
 /// The area of a case behind link [id], or null when [id] is not an
-/// area's. A [waterLink] is its area's too: it opens the same card.
+/// area's. A [waterLink] is its area's too: it opens the same card, of its
+/// first area when it names several.
 int? areaOfLink(String id) => id.startsWith(areaLink)
     ? int.tryParse(id.substring(areaLink.length))
-    : id.startsWith(waterLink)
-    ? int.tryParse(id.substring(waterLink.length))
-    : null;
+    : waterAreasOf(id).firstOrNull;
 
 /// The squares of the area behind link [id] on the grids of [c], which a
 /// tap on its name lights (APP-UX-004, problem 111). For a [waterLink]
 /// only the squares of that area that hold no object: the water, not a
 /// raft or a boat on it (owner, 2026-12-07, problem 121: "we should
 /// highlight only the water squares, not the raft squares"). Empty for any
-/// other id, and for an area [c] does not have.
+/// other id, and for an area [c] does not have. A water link naming
+/// several areas lights the water of each (GEN-094).
 Set<int> areaSquares(CaseDef c, String id) {
-  final a = areaOfLink(id);
-  if (a == null || a < 0 || a >= c.areas.length) return const <int>{};
   final water = id.startsWith(waterLink);
+  final areas = water ? waterAreasOf(id).toSet() : <int>{?areaOfLink(id)};
+  areas.removeWhere((int a) => a < 0 || a >= c.areas.length);
+  if (areas.isEmpty) return const <int>{};
   return <int>{
     for (final x in c.cells)
-      if (x.area == a && (!water || x.kind < 0)) x.index,
+      if (areas.contains(x.area) && (!water || x.kind < 0)) x.index,
   };
 }
 

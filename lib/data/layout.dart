@@ -37,8 +37,16 @@ class House extends Layout {
     this.caps = const <String, int>{},
     this.band = true,
     this.spineWidth = 1,
+    this.stream,
   });
   final String spine;
+
+  /// The area of water, when the place has one, that runs across the grid
+  /// as a stream one square wide, from edge to edge, between two rows (or
+  /// columns) of the plan where no room is cut, crossed by plank bridges
+  /// (GEN-094; owner, 2026-12-11: "can't we have like a stream of width
+  /// 1? ... top-down vertical, or left-right horizontal"). Null for none.
+  final String? stream;
   final Map<String, int> weights;
   final Map<String, int> caps;
 

@@ -311,9 +311,15 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // Tack Room (2026-12-05): a digit only where the letters run out.
       AreaSpec('Frozen Pond', 'inrxyc', must: 'ixr', indoor: false),
       AreaSpec('Pine Wood', 'onfmpge', must: 'e', indoor: false),
+      // The frozen stream, one square wide, on the Paddock's side, laid by
+      // the plan (GEN-094; owner, 2026-12-11).
+      AreaSpec('Frozen Stream', '2', must: '2', indoor: false, grid: 1),
     ],
     <KindSpec>[
       KindSpec('h', 'hay bale', sit: true),
+      // On a free code: the plank bridge over the stream
+      // (GEN-094; AI-drawn draft of 2026-12-11, its snowy drawing).
+      KindSpec('2', 'plank bridge', sit: true),
       KindSpec('q', 'crate', sit: false),
       KindSpec('k', 'sack', sit: false),
       KindSpec('u', 'stool', sit: true),
@@ -356,6 +362,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     layout: House(
       spine: '',
       band: false,
+      stream: 'Frozen Stream',
       weights: <String, int>{
         'Sleigh Shed': 3,
         'Hay Loft': 2,
@@ -894,9 +901,15 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // A reading lamp in the Cafe (TODO 328, night of 2026-12-10): its light
       // when it has no window (GEN-088).
       AreaSpec('Cafe', 'tckoyjr', must: 'tkoy'),
+      // The frozen stream, one square wide, laid by the plan (GEN-094;
+      // owner, 2026-12-11).
+      AreaSpec('Frozen Stream', 'z', must: 'z', indoor: false),
     ],
     <KindSpec>[
       KindSpec('n', 'bench', sit: true),
+      // On a free code: the plank bridge over the stream
+      // (GEN-094; AI-drawn draft of 2026-12-11, its snowy drawing).
+      KindSpec('z', 'plank bridge', sit: true),
       KindSpec('b', 'pine tree', sit: false),
       KindSpec('d', 'snow pile', sit: false),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
@@ -937,6 +950,7 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       spine: 'Snowy Path',
       band: false,
       spineWidth: 1,
+      stream: 'Frozen Stream',
       weights: <String, int>{
         'Snowy Lawn': 4,
         'Frozen Pond': 2,
@@ -1031,6 +1045,8 @@ const Map<String, String> christmasFloorOfArea = <String, String>{
   'Sleigh Shed': 'concrete',
   'Paddock': 'snow',
   'Frozen Pond': 'ice',
+  // The stream of the Stable and Winter Park (GEN-094, 2026-12-11).
+  'Frozen Stream': 'ice',
   'Pine Wood': 'snowy_forest',
   // The Snow Train's outside (night of 2026-12-10, GEN-092); its Field is
   // snow by `placeFloorOfArea`, the everyday Field being soil.

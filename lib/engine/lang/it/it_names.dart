@@ -211,6 +211,7 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'lamp': ItNoun.mp('lampioni'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': ItNoun.fp('lampade a stelo'),
+  'plank bridge': ItNoun.fp('passerelle'),
   'reading lamp': ItNoun.fp('lampade da comodino'),
   'candle': ItNoun.fp('candele'),
   'long bench': ItNoun.fp('panchine lunghe'),
@@ -390,6 +391,8 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'fireplace': ItNoun.m('camino'),
   'flower bed': ItNoun.f('aiuola'),
   'footbridge': ItNoun.m('ponticello'),
+  // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
+  'plank bridge': ItNoun.f('passerella'),
   'fountain': ItNoun.f('fontana'),
   'hammock': ItNoun.f('amaca'),
   'hay bale': ItNoun.f('balla di fieno'),
@@ -584,6 +587,10 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Food Court': ItNoun.f('Area ristoro'),
   'Front Desk': ItNoun.f('Reception', prep: 'a'),
   'Frozen Pond': ItNoun.m('Laghetto', prep: 'su'),
+  // The streams (GEN-094, 2026-12-11; agent drafts).
+  // "gelato", not "ghiacciato": the ice hole is a "buca nel ghiaccio"
+  // (GEN-069, one word an area and an object of a place do not share).
+  'Frozen Stream': ItNoun.m('Ruscello gelato', prep: 'su'),
   'Gallery': ItNoun.f('Galleria'),
   'Galley': ItNoun.f('Cambusa'),
   'Garage': ItNoun.m('Garage'),
@@ -659,6 +666,7 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Playground': ItNoun.m('Parco giochi'),
   'Plaza': ItNoun.f('Piazza'),
   'Pond': ItNoun.m('Stagno'),
+  'Stream': ItNoun.m('Ruscello'),
   'Pool': ItNoun.f('Piscina'),
   'Porch': ItNoun.m('Portico'),
   'Post Office': ItNoun.f('Posta', prep: 'a'),

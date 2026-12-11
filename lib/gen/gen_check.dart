@@ -743,7 +743,8 @@ String? looseBridge(CaseDef c) {
   for (final group in objectsOf(c)) {
     final first = c.cells[group.first];
     final kind = c.kinds[first.kind].name;
-    if (!bridgeKinds.contains(kind)) continue;
+    final plank = plankBridgeKinds.contains(kind);
+    if (!bridgeKinds.contains(kind) && !plank) continue;
     final where = 'the $kind at ${c.cellLabel(first.index)}';
     final room = c.areas[first.area].name;
     if (!waterRooms.contains(room)) return '$where is not over water';
@@ -756,6 +757,14 @@ String? looseBridge(CaseDef c) {
       return spec != null && !spec.indoor && !waterRooms.contains(spec.name);
     }
 
+    // A plank bridge of one square has land on two opposite sides of it
+    // (GEN-094).
+    if (plank) {
+      if (!plankSpans(first.row, first.col, land)) {
+        return '$where does not reach land on two opposite sides';
+      }
+      continue;
+    }
     final squares = <(int, int)>[
       for (final x in group) (c.cells[x].row, c.cells[x].col),
     ];

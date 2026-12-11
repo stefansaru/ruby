@@ -137,6 +137,7 @@ const Map<String, N> brPlurals = <String, N>{
   'lamp': ('postes de luz', 'mp'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': ('luminárias de chão', 'fp'),
+  'plank bridge': ('pinguelas', 'fp'),
   'reading lamp': ('abajures', 'mp'),
   'candle': ('velas', 'fp'),
   'long bench': ('bancos compridos', 'mp'),
@@ -248,6 +249,8 @@ const Map<String, N> brObjects = <String, N>{
   'bush': ('arbusto de frutinhas', 'm'),
   'log': ('tronco', 'm'),
   'footbridge': ('ponte', 'f'),
+  // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
+  'plank bridge': ('pinguela', 'f'),
   'fallen tree': ('árvore caída', 'f'),
   // One clump of reeds is one object: a singular noun.
   'reeds': ('juncal', 'm'),
@@ -505,6 +508,8 @@ const Map<String, N> brAreas = <String, N>{
   'Yard': ('Pátio', 'm'),
   'House': ('Casa', 'f'),
   'Pond': ('Lagoa', 'f'),
+  // The stream (GEN-094, 2026-12-11; agent draft).
+  'Stream': ('Riacho', 'm'),
   'Orchard': ('Pomar', 'm'),
   // School
   'Classroom': ('Sala de Aula', 'f'),
@@ -586,6 +591,7 @@ const Map<String, N> brAreas = <String, N>{
   // Portugal says "Lagoa Gelada"): a tab is the room's whole name (owner,
   // 2026-12-07; open rows of 2026-12-07, "Lagoa" since 2026-12-06).
   'Frozen Pond': ('Lagoa Congelada', 'f'),
+  'Frozen Stream': ('Riacho Congelado', 'm'),
   'Pine Wood': ('Pinhal', 'm'),
   // The trains' outside (night of 2026-12-10, GEN-092); agent drafts for
   // the native readers (TODO 142).

@@ -64,6 +64,8 @@ const Map<String, Place> plAreas = <String, Place>{
   'Yard': Place('Podwórko', 'na', 'podwórku'),
   'House': Place('Dom', 'w', 'domu'),
   'Pond': Place('Staw', 'na', 'stawie'),
+  // The stream (GEN-094, 2026-12-11; agent draft).
+  'Stream': Place('Strumień', 'w', 'strumieniu'),
   'Orchard': Place('Sad', 'w', 'sadzie'),
   // school
   'Classroom': Place('Klasa', 'w', 'klasie'),
@@ -140,6 +142,11 @@ const Map<String, Place> plAreas = <String, Place>{
   'Sleigh Shed': Place('Wozownia', 'w', 'wozowni'),
   'Paddock': Place('Wybieg', 'na', 'wybiegu'),
   'Frozen Pond': Place('Zamarznięty staw', 'na', 'zamarzniętym stawie'),
+  'Frozen Stream': Place(
+    'Zamarznięty strumień',
+    'na',
+    'zamarzniętym strumieniu',
+  ),
   'Pine Wood': Place('Bór', 'w', 'borze'),
   // The trains' outside (night of 2026-12-10, GEN-092); agent drafts for
   // the native readers (TODO 142).

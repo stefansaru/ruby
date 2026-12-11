@@ -69,6 +69,8 @@ const Set<String> enOnAreas = <String>{
   'Jetty', 'Pier', 'Island', 'Lawn', 'Snowy Lawn', 'Path', 'Snowy Path',
   'Slope', 'Summit', 'Shore', 'Rocks', 'Porch', 'Open Ice', 'Frozen Pond',
   'Sledge Hill', 'Ice Rink', 'Skating Rink',
+  // On the ice of the frozen stream (GEN-094, 2026-12-11).
+  'Frozen Stream',
   // Problem 80 (2026-12-04): on the Pavement; the Ski Lift, now the Base
   // Station, is an area one is "in". The Campsite moved to [enAtAreas] on
   // 2026-12-08.

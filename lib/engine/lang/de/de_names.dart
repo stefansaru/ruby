@@ -291,6 +291,7 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
     'Standlampen',
     _p,
   ), // not Stehlampe: GEN-060 reads "stehl"
+  'plank bridge': DeNoun('Bohlenstege', _p),
   'reading lamp': DeNoun('Tischlampen', _p),
   'candle': DeNoun('Kerzen', _p),
   'long bench': DeNoun('Bänke', _p, adj: 'lang'),
@@ -404,6 +405,8 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'log': DeNoun('Baumstamm', _m),
   // Not "Steg": that is the Jetty of the Frozen Lake.
   'footbridge': DeNoun('Holzbrücke', _f),
+  // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
+  'plank bridge': DeNoun('Bohlensteg', _m),
   'fallen tree': DeNoun('Baum', _m, adj: 'umgestürzt'),
   // One clump of reeds is one object (AddingALanguage.md): a singular.
   'reeds': DeNoun('Schilfbüschel', _n),
@@ -640,6 +643,8 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'school|Yard': DeArea('Schulhof', _m, 'auf'),
   'House': DeArea('Haus', _n),
   'Pond': DeArea('Teich', _m, 'auf'),
+  // The stream (GEN-094, 2026-12-11; agent draft).
+  'Stream': DeArea('Bach', _m),
   'Orchard': DeArea('Obstgarten', _m),
   'Classroom': DeArea('Klassenraum', _m),
   'Library': DeArea('Bibliothek', _f),
@@ -735,6 +740,7 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'Sleigh Shed': DeArea('Speicher', _m),
   'Paddock': DeArea('Koppel', _f, 'auf'),
   'Frozen Pond': DeArea('Eisteich', _m, 'auf'),
+  'Frozen Stream': DeArea('Eisbach', _m, 'auf'),
   // "Woods" in English.
   'Pine Wood': DeArea('Wald', _m),
   // The trains' outside (night of 2026-12-10, GEN-092); agent drafts for

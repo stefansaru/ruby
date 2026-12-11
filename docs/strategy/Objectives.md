@@ -24,9 +24,16 @@ what exists. Do not read a current count from this page: the case packs in
 
 | Id | Direction | Note |
 |---|---|---|
-| H1 | Daily case with streak and spoiler-free share card | [DailyCase.md](../features/DailyCase.md); proven by three competitors |
+| H1 | ~~Daily case with streak~~ and a spoiler-free share card | The daily case and its streak were dropped on 2026-12-11 (see "Not planned" below); the share card stays open (TODO 48) |
 | H2 | Languages | Overtaken on 2026-12-01: the owner chose eight languages (English UK and US, French, Polish, Portuguese of Brazil and of Portugal, Romanian, Spanish; Dutch and German are not among them), and all eight are in the game, six as unreviewed drafts (docs/features/Translation.md, TODO 142). Until then the plan was Spanish, Dutch and German first, the markets where the books sold out |
 | H3 | Paid extras, if any | None: since 2026-12-07 nothing is sold inside the game (G4), and future packs come with the app unless the owner says otherwise when one is announced ([Monetisation.md](Monetisation.md)). Until 2026-12-08 this row asked whether extra statements or hints would ever be sold |
 | H4 | Later rules | Two-time-slot timeline, testimony revealed as you place, weapon and motive, locked doors, conditional clues |
 | H5 | iOS release | The scaffold includes iOS; nothing is tested there yet |
 | H6 | Website page on jini.solutions | Kept in TODO.md by owner decision 2026-11-24 |
+
+## Not planned (owner rulings)
+
+| What | Ruled | Why |
+|---|---|---|
+| Notifications of any kind (reminders, "come back", new cases) | 2026-12-11 | The owner: "I don't think I'll want notifications enabled or daily puzzles". The game is bought once and played when the player wants: nothing calls them back. It also keeps the app free of the notification permission. |
+| A daily case, with its streak and calendar | 2026-12-11 | The same words. Three competitors have one ([DailyCase.md](../features/DailyCase.md), kept as the record of the idea); a daily case asks the player to return on a schedule, which a paid, everything-open game does not need. Was v2 direction H1. |

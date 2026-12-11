@@ -289,6 +289,7 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'lamp': FrNoun('lampadaires', _mp),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': FrNoun('lampes sur pied', _fp),
+  'plank bridge': FrNoun('petits ponts', _mp),
   'reading lamp': FrNoun('lampes de lecture', _fp),
   'candle': FrNoun('bougies', _fp),
   'long bench': FrNoun('longs bancs', _mp),
@@ -405,6 +406,8 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   // "bûche" (owner's ruling of 2026-12-06 on the name review).
   'log': FrNoun('rondin', _m),
   'footbridge': FrNoun('passerelle', _f),
+  // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
+  'plank bridge': FrNoun('petit pont', _m),
   'fallen tree': FrNoun('arbre couché', _m),
   // One clump of reeds is one object; French says it in the plural too.
   'reeds': FrNoun('roseaux', _mp),
@@ -656,6 +659,8 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Yard': FrArea('Cour', _f),
   'House': FrArea('Maison', _f),
   'Pond': FrArea('Étang', _m, 'à'),
+  // The stream (GEN-094, 2026-12-11; agent draft).
+  'Stream': FrArea('Ruisseau', _m),
   'Orchard': FrArea('Verger', _m),
   'Classroom': FrArea('Classe', _f),
   // Not "Bibliothèque": the school also has the objects "bibliothèque
@@ -719,6 +724,7 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Sleigh Shed': FrArea('Remise', _f),
   'Paddock': FrArea('Enclos', _m),
   'Frozen Pond': FrArea('Étang gelé', _m, 'sur'),
+  'Frozen Stream': FrArea('Ruisseau gelé', _m, 'sur'),
   'Pine Wood': FrArea('Forêt', _f),
   // The trains' outside (night of 2026-12-10, GEN-092); agent drafts for
   // the native readers (TODO 142).

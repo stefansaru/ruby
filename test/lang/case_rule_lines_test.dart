@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/glossary.dart'
-    show areaLinkOf, areaOfLink, areaSquares, objectLinkOf, waterLinkOf;
+    show areaLinkOf, areaOfLink, areaSquares, objectLinkOf, waterLink;
 import 'package:ruby/engine/lang/base.dart';
 import 'package:ruby/engine/lang/en/en_statements.dart' show enPlural;
 import 'package:ruby/engine/lang/lang.dart';
@@ -340,13 +340,19 @@ void main() {
           String kindLink(String name) =>
               objectLinkOf(c.kinds.firstWhere((k) => k.name == name));
           expect(linksOf(l), <String>[
-            waterLinkOf(closed.single),
+            // Every water of the case in one link (GEN-094: a Pond and
+            // its Stream).
+            '$waterLink${closed.join(',')}',
             if (hasBath(c)) kindLink(bathKind),
             for (final f in floatOf(c))
-              kindLink(catFloatKinds.entries.firstWhere((e) => e.value == f).key),
+              kindLink(
+                catFloatKinds.entries.firstWhere((e) => e.value == f).key,
+              ),
           ], reason: where);
           for (final f in floatOf(c)) {
-            final name = catFloatKinds.entries.firstWhere((e) => e.value == f).key;
+            final name = catFloatKinds.entries
+                .firstWhere((e) => e.value == f)
+                .key;
             expect(
               l,
               contains(link(kindLink(name), w.catsFloatWord(f))),
@@ -358,21 +364,23 @@ void main() {
         }
         // The water it lights: the bare squares of the closed area, never a
         // square with an object on it (a raft, a boat, a footbridge).
-        final a = closed.single;
-        final lit = areaSquares(c, waterLinkOf(a));
-        expect(areaOfLink(waterLinkOf(a)), a);
+        final id = '$waterLink${closed.join(',')}';
+        final lit = areaSquares(c, id);
+        expect(areaOfLink(id), closed.first);
         expect(lit, <int>{
           for (final x in c.cells)
-            if (x.area == a && x.kind < 0) x.index,
+            if (closed.contains(x.area) && x.kind < 0) x.index,
         }, reason: c.id);
         expect(lit.every(c.isClosed), isTrue, reason: c.id);
         final things = <int>{
           for (final x in c.cells)
-            if (x.area == a && x.kind >= 0) x.index,
+            if (closed.contains(x.area) && x.kind >= 0) x.index,
         };
         if (things.isNotEmpty) withObjects++;
         expect(lit.intersection(things), isEmpty, reason: c.id);
-        expect(areaSquares(c, areaLinkOf(a)), lit.union(things));
+        expect(<int>{
+          for (final a in closed) ...areaSquares(c, areaLinkOf(a)),
+        }, lit.union(things));
       }
       expect(seen, greaterThan(0));
       expect(withObjects, greaterThan(0));

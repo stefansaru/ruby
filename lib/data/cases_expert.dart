@@ -147,65 +147,63 @@ title The Secret Necklace in the Pines
 setting forest
 area A Path
 area B Pines
-area C Clearing
-area D Cabin
-area E Cave
-area F Lake
-kind f block fence
+area C Cave
+area D Lake
+area E Clearing
+area F Cabin
+kind n sit fallen tree
 kind e block pine tree
 kind k block rock
-kind p sit picnic blanket
-kind d sit bed
-kind c sit chair
-kind h block candle
 kind v block big rock
-kind a sit canoe
+kind b sit boat
+kind s block reeds
+kind f block fence
+kind t block table
+kind c sit chair
 grid Forest 8 8
-B.. B.. B.. D.. Dd3 Dd3 E.. E..
-Bk. B.. Be. D.. Dc. D.. E.. E..
-B.. B.. B.. D.. D.. D.. E.. E..
-B.. Be. B.. Dh. D.. D.. E.. Ev4
-B.. B.. B.. D.. D.. D.. E.. Ev4
-Af1 Af1 Af1 A.. A.. A.. A.. A..
-C.. C.. C.. Ck. C.. F.. F.. F..
-C.. C.. Cp2 Cp2 C.. F.. Fa5 Fa5
-open Forest 5 6 S door
-open Forest 5 7 S door
-open Forest 1 5 N window
-open Forest 1 6 N window
-open Forest 5 4 W window
-open Forest 1 8 N window
-open Forest 2 8 E window
-open Forest 5 8 E window
-person A Adam m glasses
-person B Bea f scarf
+D.. D.. Ds4 C.. C.. B.. B.. Be.
+D.. Ds4 Ds4 C.. C.. Be. B.. B..
+D.. D.. D.. C.. Cv2 B.. B.. B..
+Db3 Db3 D.. C.. Cv2 B.. B.. B..
+D.. D.. D.. C.. C.. B.. B.. Bk.
+A.. An1 An1 An1 A.. A.. A.. A..
+E.. E.. E.. E.. E.. Fc. F.. F..
+E.. E.. Ef5 Ef5 Ef5 Ft. F.. F..
+open Forest 5 5 S door
+open Forest 7 8 N door
+open Forest 1 4 N window
+open Forest 2 4 W window
+open Forest 2 5 E window
+open Forest 7 7 N window
+open Forest 7 8 E window
+open Forest 8 6 S window
+person A Adam m scarf
+person B Bea f hat
 person C Carl m hat
-person D Dana f hat
-person E Eli m
-person F Faye f hat,scarf
-person G Gina f hat,glasses
-silent V Val m
-clue A only beside a
-clue B only beside v
-clue C is in A|C
-clue D is sees k
-clue E dist C 6
-clue E is not sees c
-clue F dir C 0 -1
-clue F is row 3
-clue G is in A|F
-clue G is line col d
-clue * group scarf not border
-extra A is line row k
-extra B is col 7
-extra C is not sees p
-extra C is in C|F
-extra D is areacorner
-extra D is beside k
-extra E is in B|D
-extra F is not sees k
-extra G is sees f
-solution A=1:7:8 B=1:4:7 C=1:8:3 D=1:1:1 E=1:5:6 F=1:3:2 G=1:6:5 V=1:2:4
+person D Dan m
+person E Eli m glasses
+person F Finn m
+person G Gus m hat,glasses
+silent V Vince m
+clue A is line col s
+clue B only beside f
+clue B is line col f
+clue C is in F
+clue D others scarf 1
+clue E is line col t
+clue F only beside v
+clue G offset A 1 *
+clue G offset D -1 *
+clue G is sees k
+extra A is sees s
+extra A is beside b
+extra B is line col n
+extra C only beside t
+extra D is not sees f
+extra D is not sees t
+extra E is in A|F
+extra F is line col v
+solution A=1:3:2 B=1:7:3 C=1:8:7 D=1:5:1 E=1:6:6 F=1:2:5 G=1:4:8 V=1:1:4
 ''',
   '''
 case expert-004
@@ -275,68 +273,68 @@ solution A=1:2:6 B=1:8:2 C=1:4:4 D=1:3:3 E=1:6:5 F=1:1:1 G=1:5:7 V=1:7:8
 ''',
   '''
 case expert-005
-title The Little Pocket Watch in the Orchard
+title The Little Pocket Watch in the Field
 setting farm
 area A Yard
-area B Field
-area C Barn
-area D Pond
+area B Barn
+area C Orchard
+area D Field
 area E House
-area F Orchard
-kind z block hedge
-kind g block pig
+area F Pond
+kind i block log pile
 kind h sit hay bale
-kind o block cow
-kind n sit wagon
-kind k block rock
-kind q sit corner bench
+kind u block trough
+kind g block pig
 kind x block apple tree
+kind n sit wagon
+kind o block cow
+kind a sit tractor
+kind c sit chair
+kind j sit raft
+seat a
 grid Farm 8 8
-B.. B.. Bh. D.. D.. D.. Fx. F..
-Bh. B.. B.. D.. Dk. D.. F.. Fx.
-B.. B.. B.. D.. D.. Dk. F.. F..
-A.. A.. A.. A.. Ag. A.. A.. A..
-A.. A.. A.. A.. Ag. Az1 Az1 A..
-C.. C.. Co. C.. Cn2 E.. E.. E..
-C.. C.. C.. C.. Cn2 E.. E.. Eq3
-C.. C.. C.. C.. C.. E.. Eq3 Eq3
-open Farm 6 1 N door
-open Farm 6 8 N door
-open Farm 6 2 N window
-open Farm 6 4 N window
-open Farm 8 4 S window
-open Farm 6 7 N window
-open Farm 7 8 E window
-open Farm 8 8 S window
-person A Adam m scarf
-person B Ben m hat
-person C Cora f hat,scarf
-person D Dan m glasses,scarf
-person E Eli m glasses,scarf
-person F Finn m
-person G Gus m
-silent V Vicky f
-clue A is areacorner
-clue B is col 3
-clue C dist G 8
-clue D is front window
-clue E is not in D
-clue E others scarf 1
-clue F is front door
-clue G is row 8
-clue * group hat border
-extra A is not sees x
-extra A is not sees h
-extra B is line row x
-extra C is in A|E
-extra C is in A|D
-extra D is not sees g
-extra D is not sees n
-extra E is sees q
-extra F is in A|F
-extra G is in C|D
-extra G is not sees o
-solution A=1:3:4 B=1:1:3 C=1:4:1 D=1:6:7 E=1:7:6 F=1:5:8 G=1:8:5 V=1:2:2
+C.. C.. C.. B.. B.. B.. F.. F..
+C.. C.. C.. B.. B.. B.. F.. Fj5
+C.. Cn3 Cn3 Bu2 Bg. B.. F.. Fj5
+C.. Cx. C.. Bu2 B.. B.. F.. F..
+A.. A.. Ah. A.. A.. A.. A.. Ah.
+A.. Ai1 Ai1 Ai1 A.. A.. A.. A..
+D.. D.. D.. D.. D.. Ec. E.. E..
+D.. Da4 Da4 D.. Do. E.. E.. Ec.
+open Farm 4 5 S door
+open Farm 7 7 N door
+open Farm 1 4 W window
+open Farm 1 6 E window
+open Farm 4 6 S window
+open Farm 7 8 N window
+open Farm 8 6 W window
+open Farm 8 8 E window
+person A Anna f hat,scarf
+person B Ben m glasses
+person C Cora f glasses
+person D Dana f
+person E Eva f hat
+person F Faye f glasses
+person G Gina f scarf
+silent V Viola f
+clue A is beside n
+clue B notwith D
+clue B is sees g
+clue C dir G 0 -1
+clue D is beside h
+clue D is col 7
+clue E only beside a
+clue F dir C 1 0
+clue G is beside u
+clue * count 1 on n
+clue * count 0 on c
+extra A is line row u
+extra B is not sees h
+extra C is in C
+extra E is not sees o
+extra F is not sees u
+extra F is not sees j
+solution A=1:4:3 B=1:1:5 C=1:3:2 D=1:5:7 E=1:8:1 F=1:7:8 G=1:2:4 V=1:6:6
 ''',
   '''
 case expert-006
@@ -675,59 +673,65 @@ solution A=1:4:1 B=1:7:4 C=1:8:8 D=1:5:3 E=1:6:2 F=1:1:5 G=1:2:7 V=1:3:6
 ''',
   '''
 case expert-011
-title The Curious Ruby in the Cafe
+title The Curious Ruby in the Path
 setting park
 area A Path
-area B Cafe
-area C Pond
-area D Playground
-area E Lawn
-area F Rose Garden
-kind a block fence
-kind o block long table
-kind c sit chair
-kind v block duck
+area B Pond
+area C Playground
+area D Cafe
+area E Rose Garden
+area F Lawn
+area G Stream
+kind n sit bench
+kind x block rock
 kind w sit swing
-kind m block flower bed
-kind e block tree
+kind s sit slide
+kind k block counter
 kind y block rose bush
+kind h block hedge
+kind u block bush
+kind 0 sit plank bridge
 grid Park 8 8
-F.. Fy. F.. Fy. Cv. C.. C.. C..
-F.. F.. F.. F.. C.. C.. C.. Cv.
-A.. A.. A.. Aa1 Aa1 Aa1 A.. A..
-D.. Dw. B.. B.. Em3 Em3 E.. Ee.
-D.. Dw. B.. Bo2 E.. Em3 Ee. E..
-D.. D.. B.. Bo2 E.. E.. E.. E..
-D.. D.. B.. Bc. E.. E.. E.. E..
-D.. D.. B.. B.. E.. E.. E.. E..
-open Park 4 3 N door
-open Park 4 4 N window
-open Park 4 4 E window
-open Park 8 4 S window
-person A Anna f
-person B Ben m
-person C Cora f
-person D Dan m glasses
-person E Eva f glasses
-person F Faye f
-person G Gus m scarf
-silent V Val m
-clue A is sees o
-clue B dir C 0 1
-clue B dir G 0 -1
-clue B is areacorner
-clue C others glasses 1
-clue C is not sees w
-clue D is row 7
-clue E alone
-clue F is beside y
-clue G only beside a
-extra A is line row w
-extra C is not sees v
-extra D is line col y
-extra E is in C|E
-extra F is row 1
-solution A=1:4:4 B=1:8:5 C=1:6:1 D=1:7:2 E=1:2:6 F=1:1:3 G=1:3:7 V=1:5:8
+E.. E.. G0. A.. C.. C.. Cs1 Cw.
+E.. E.. G.. A.. C.. C.. Cs1 C..
+E.. Ey. G.. An. D.. D.. Dk2 Dk2
+E.. Ey. G0. A.. D.. D.. D.. D..
+B.. B.. G.. A.. Fu. Fu. F.. F..
+Bx. B.. G.. An. F.. F.. F.. F..
+B.. B.. G.. A.. F.. F.. F.. F..
+B.. Bx. G.. A.. Fh3 Fh3 F.. F..
+open Park 4 5 W door
+open Park 3 5 W window
+open Park 3 6 N window
+open Park 4 7 S window
+person A Anna f hat,scarf
+person B Bea f
+person C Carl m glasses
+person D Dan m
+person E Eli m
+person F Faye f scarf
+person G Gina f
+silent V Victor m
+clue A is in A|G
+clue A is line row u
+clue B dir G 1 0
+clue B is in A
+clue C is not sees 0
+clue D is in B|G
+clue E dist C 3
+clue E is areacorner
+clue F only beside h
+clue F dir D -1 0
+clue G others glasses 1
+clue G is not beside s
+extra B is not border
+extra C is line col k
+extra C is in C|G
+extra D is row 8
+extra E is not sees u
+extra F is line col h
+extra G is not sees y
+solution A=1:5:3 B=1:3:4 C=1:2:7 D=1:8:1 E=1:4:8 F=1:7:6 G=1:1:5 V=1:6:2
 ''',
   '''
 case expert-012
@@ -934,69 +938,67 @@ solution A=1:7:3 B=1:8:1 C=1:5:2 D=1:4:4 E=1:1:8 F=1:2:7 G=1:6:5 V=1:3:6
 ''',
   '''
 case expert-015
-title The Tiny Pocket Watch in the Clearing
+title The Tiny Pocket Watch in the Cabin
 setting forest
 area A Path
-area B Lake
-area C Cave
-area D Pines
-area E Cabin
-area F Clearing
-kind n sit fallen tree
-kind i sit raft
+area B Cabin
+area C Lake
+area D Cave
+area E Clearing
+area F Pines
+area G Stream
+kind u block bush
+kind w block wardrobe
+kind h block candle
+kind b sit boat
 kind q block duck
 kind k block rock
-kind v block big rock
+kind n sit fallen tree
 kind e block pine tree
-kind l sit log
-kind w block wardrobe
-kind u block bush
+kind g block log pile
+kind z sit plank bridge
 grid Forest 8 8
-F.. F.. F.. Fk. F.. Ew4 Ew4 E..
-Fk. F.. Fu. F.. F.. E.. E.. E..
-F.. F.. F.. Fu. F.. E.. E.. E..
-An1 An1 An1 A.. A.. A.. A.. A..
-D.. Dl. D.. C.. C.. B.. B.. B..
-D.. D.. D.. Cv3 Cv3 B.. B.. B..
-D.. D.. De. C.. Ck. Bi2 Bi2 B..
-D.. D.. De. C.. C.. Bq. B.. B..
-open Forest 3 7 S door
-open Forest 5 4 N door
-open Forest 5 4 W window
-open Forest 7 4 W window
-open Forest 7 5 E window
-open Forest 1 6 W window
-open Forest 2 8 E window
+E.. En3 E.. D.. D.. B.. B.. B..
+E.. En3 E.. D.. D.. B.. Bw1 Bw1
+E.. En3 E.. Dk. D.. B.. Bh. B..
+Au. A.. A.. A.. A.. A.. A.. Au.
+G.. G.. G.. G.. Gz. G.. Gz. G..
+Cq. C.. Cb2 F.. F.. F.. F.. F..
+C.. C.. Cb2 Fe. F.. F.. F.. F..
+C.. C.. C.. F.. F.. Fg4 Fg4 Fg4
+open Forest 3 5 S door
+open Forest 3 6 S door
+open Forest 1 6 N window
+open Forest 1 7 N window
 open Forest 3 8 S window
-person A Adam m scarf
-person B Ben m
-person C Cora f scarf
-person D Dan m
-person E Eli m glasses
+open Forest 1 4 N window
+open Forest 2 4 W window
+person A Adam m
+person B Bea f
+person C Cora f hat,glasses
+person D Dan m glasses,scarf
+person E Eva f hat,glasses
 person F Finn m
-person G Gus m hat
-silent V Vicky f
-clue A is line row w
-clue B is line row e
-clue C offset G -1 *
-clue C is line col q
-clue D dir C -1 -1
-clue D offset E -1 -1
-clue E is in A|B
-clue F is in C|F
-clue F is sees k
-clue G is border
-clue * more D C
-extra A is sees w
-extra B is sees l
-extra C is line col i
-extra D is beside u
-extra E is in A
-extra E is not sees w
-extra F is areacorner
-extra G is in C|D
-extra G is not sees k
-solution A=1:1:8 B=1:7:2 C=1:5:6 D=1:3:3 E=1:4:4 F=1:8:5 G=1:6:1 V=1:2:7
+person G Gina f glasses
+silent V Val m
+clue A is not sees q
+clue B is not in C
+clue C is front window
+clue D is col 3
+clue E alonewith G
+clue E offset D 3 1
+clue F is in A|E
+clue F is line col h
+clue G is line col u
+extra A is in A|C
+extra B is in F|G
+extra B is not sees e
+extra C is in B
+extra C is not sees u
+extra D is in E
+extra E is in A|F
+extra G is in E|F
+solution A=1:8:2 B=1:5:5 C=1:1:6 D=1:3:3 E=1:6:4 F=1:4:7 G=1:7:8 V=1:2:1
 ''',
   '''
 case expert-016
@@ -1069,68 +1071,65 @@ case expert-017
 title The Mysterious Gold Coin in the Yard
 setting farm
 area A Yard
-area B Field
+area B Barn
 area C House
-area D Orchard
-area E Barn
-area F Pond
+area D Pond
+area E Orchard
+area F Field
+area G Stream
+kind z block hedge
 kind a sit tractor
-kind h sit hay bale
-kind g block pig
 kind u block trough
-kind t block table
 kind c sit chair
+kind d sit boat
 kind x block apple tree
-kind o block cow
-kind e block duck
+kind n sit wagon
+kind 2 sit plank bridge
 seat a
 grid Farm 8 8
-D.. Dx. D.. E.. E.. Eo. E.. E..
-D.. Dx. D.. E.. E.. Eu4 Eu4 E..
-A.. A.. A.. A.. A.. Aa1 Aa1 A..
-A.. A.. Ag. Ah. A.. A.. A.. Ag.
-B.. B.. B.. C.. C.. Cc. F.. F..
-Bu2 B.. Bu3 C.. C.. Ct. F.. F..
-Bu2 B.. Bu3 C.. C.. C.. F.. F..
-B.. B.. B.. C.. Ct. Cc. Fe. Fe.
-open Farm 2 5 S door
-open Farm 5 5 N door
-open Farm 5 6 E window
-open Farm 7 4 W window
-open Farm 7 6 E window
-open Farm 1 4 W window
-open Farm 1 6 N window
-open Farm 1 8 E window
-person A Adam m
-person B Bea f hat,glasses
-person C Carl m hat,scarf
+F.. F.. F.. F.. F.. D.. D.. Dd4
+Fn5 Fn5 F.. F.. F.. D.. D.. Dd4
+G2. G.. G.. G2. G.. G.. G.. G..
+A.. A.. A.. A.. Aa2 A.. A.. A..
+A.. A.. A.. A.. Aa2 Az1 Az1 A..
+E.. Ex. E.. B.. B.. B.. C.. C..
+E.. E.. E.. B.. B.. B.. C.. Cc.
+E.. E.. Ex. B.. Bu3 Bu3 C.. Cc.
+open Farm 6 4 N door
+open Farm 6 8 N door
+open Farm 6 6 N window
+open Farm 8 4 W window
+open Farm 8 6 S window
+open Farm 6 7 N window
+open Farm 8 7 S window
+person A Adam m hat,scarf
+person B Bea f glasses
+person C Carl m glasses,scarf
 person D Dana f
-person E Eva f hat,glasses
-person F Faye f hat,glasses,scarf
-person G Gus m hat
+person E Eli m glasses
+person F Faye f glasses,scarf
+person G Gina f hat
 silent V Vince m
-clue A is line col t
-clue A is line row u
-clue B is in A|D
-clue B is col 4
-clue C offset G -1 *
-clue C is in B|C
-clue D is line row a
-clue E is not sees h
-clue F dist C 3
-clue F is front window
-clue G is line col g
-clue * more A B
-extra A is sees u
-extra C is in C|D
-extra D is not sees g
-extra D is not sees t
-extra E is beside x
-extra E is col 1
-extra F is in A|F
-extra G is beside u
-extra G is line col u
-solution A=1:2:5 B=1:4:4 C=1:7:6 D=1:3:2 E=1:1:1 F=1:5:7 G=1:8:3 V=1:6:8
+clue A dir G -1 -1
+clue A is sees u
+clue A others hat 1
+clue B is not areacorner
+clue C dist B 7
+clue C is row 5
+clue D is in A|C
+clue D is col 8
+clue E is in D|E
+clue F dist A 7
+clue G is not beside 2
+extra B is in A|G
+extra C is not sees c
+extra D is not sees z
+extra E is line row x
+extra F is not sees n
+extra F is line row d
+extra G is sees z
+extra G is not sees a
+solution A=1:6:5 B=1:3:7 C=1:5:2 D=1:4:8 E=1:8:1 F=1:1:3 G=1:7:6 V=1:2:4
 ''',
   '''
 case expert-018
@@ -1474,60 +1473,58 @@ case expert-023
 title The Old Necklace in the Lawn
 setting park
 area A Path
-area B Cafe
-area C Playground
-area D Pond
-area E Rose Garden
+area B Rose Garden
+area C Cafe
+area D Playground
+area E Pond
 area F Lawn
-kind h block hedge
-kind o block long table
-kind c sit chair
-kind w sit swing
-kind x block rock
+area G Stream
+kind l sit long bench
 kind y block rose bush
-kind n sit bench
+kind k block counter
+kind g sit seesaw
+kind b sit boat
+kind x block rock
+kind e block tree
+kind 0 sit plank bridge
 grid Park 8 8
-F.. Fh3 F.. F.. B.. B.. D.. Dx.
-F.. Fh3 Fh3 F.. B.. B.. D.. D..
-F.. F.. Fn. F.. Bc. Bo2 Dx. D..
-F.. Fh4 Fh4 F.. B.. Bo2 D.. D..
-F.. F.. F.. F.. B.. B.. D.. D..
-Ah1 Ah1 A.. A.. A.. A.. A.. A..
-C.. C.. C.. C.. E.. E.. E.. E..
-C.. Cw. Cw. C.. Ey. Ey. E.. E..
-open Park 5 5 S door
+F.. F.. F.. F.. C.. Ck2 D.. Dg3
+Fe. F.. F.. F.. C.. Ck2 D.. Dg3
+F.. F.. Fe. F.. C.. C.. D.. D..
+A.. Al1 Al1 Al1 A.. A.. A.. A..
+G0. G.. G.. G0. G.. G.. G.. G..
+By. B.. B.. B.. E.. E.. Ex. E..
+B.. B.. By. B.. E.. E.. E.. E..
+B.. B.. B.. B.. Eb4 Eb4 E.. E..
+open Park 3 6 S door
+open Park 1 6 N window
+open Park 1 6 E window
 open Park 2 5 W window
-open Park 2 6 E window
-open Park 5 6 E window
-person A Adam m hat,glasses
-person B Bea f
-person C Cora f hat,glasses
-person D Dan m
-person E Eva f hat,scarf
-person F Faye f hat
-person G Gus m glasses,scarf
-silent V Vicky f
-clue A dir E 1 0
-clue B is line row o
-clue B others scarf 1
-clue C is sees o
-clue D is on w
-clue D is line col n
-clue E is line row h
-clue F dist A 6
-clue F only beside o
-clue G is in D
-clue * group scarf not border
-extra A is in A
-extra A is not sees c
-extra B is not sees n
-extra C is not sees h
-extra C is col 6
-extra E is not sees o
-extra E is not border
-extra F is col 5
-extra G is row 5
-solution A=1:6:8 B=1:4:1 C=1:1:6 D=1:8:3 E=1:2:4 F=1:3:5 G=1:5:7 V=1:7:2
+person A Adam m glasses,scarf
+person B Ben m glasses,scarf
+person C Cora f glasses,scarf
+person D Dana f glasses,scarf
+person E Eli m
+person F Finn m hat,glasses,scarf
+person G Gina f
+silent V Vera f
+clue A only on g
+clue B dir F 0 1
+clue B is in A|B
+clue B is line col y
+clue C is col 1
+clue D with A
+clue D is not sees g
+clue E alone
+clue E only on b
+clue E is col 5
+clue F is line row x
+clue G dir A 1 -1
+extra C is in C|F
+extra D is not sees y
+extra F is in B|G
+extra G is in G
+solution A=1:2:8 B=1:4:3 C=1:1:1 D=1:3:7 E=1:8:5 F=1:6:2 G=1:5:6 V=1:7:4
 ''',
   '''
 case expert-024
@@ -1731,67 +1728,65 @@ solution A=1:8:4 B=1:4:3 C=1:1:2 D=1:6:5 E=1:3:6 F=1:5:7 G=1:2:1 V=1:7:8
 ''',
   '''
 case expert-027
-title The Peculiar Gold Coin in the Cave
+title The Peculiar Gold Coin in the Pines
 setting forest
 area A Path
-area B Cave
+area B Clearing
 area C Lake
-area D Cabin
-area E Clearing
-area F Pines
-kind n sit fallen tree
-kind v block big rock
-kind x block campfire
+area D Pines
+area E Cabin
+area F Cave
+kind l sit log
 kind k block rock
-kind m sit corner bench
-kind g block log pile
+kind f block fence
+kind s block reeds
 kind e block pine tree
+kind h block candle
+kind v block big rock
 grid Forest 8 8
-F.. F.. F.. F.. F.. D.. Dm3 Dm3
-F.. F.. F.. F.. F.. D.. D.. Dm3
-Fe. Fe. F.. F.. F.. D.. D.. D..
-An1 An1 An1 A.. A.. A.. A.. A..
-E.. E.. Eg4 B.. Bv2 Ck. C.. C..
-E.. E.. Eg4 B.. Bv2 C.. C.. C..
-E.. E.. Eg4 B.. B.. C.. C.. C..
-E.. E.. E.. B.. Bx. C.. C.. Ck.
-open Forest 3 7 S door
-open Forest 5 4 N door
-open Forest 5 5 N window
-open Forest 7 5 E window
-open Forest 8 5 E window
-open Forest 1 7 N window
-open Forest 2 8 E window
-open Forest 3 6 W window
-person A Adam m glasses
-person B Ben m
-person C Cora f hat,glasses
-person D Dan m hat,scarf
+B.. B.. Bk. F.. F.. C.. C.. C..
+B.. B.. Bk. F.. F.. Ck. C.. C..
+Bf1 Bf1 Bf1 F.. Fl. C.. Cs2 C..
+B.. B.. B.. F.. Fv3 Cs2 Cs2 C..
+B.. B.. B.. F.. Fv3 C.. C.. C..
+A.. A.. A.. A.. A.. Al. Al. A..
+De. Dl. D.. D.. D.. E.. Eh. E..
+De. D.. D.. D.. D.. E.. E.. E..
+open Forest 5 4 S door
+open Forest 7 8 N door
+open Forest 7 7 N window
+open Forest 8 6 W window
+open Forest 8 8 S window
+open Forest 1 5 N window
+open Forest 3 5 E window
+open Forest 4 5 E window
+person A Adam m
+person B Bea f hat
+person C Carl m
+person D Dana f
 person E Eli m hat
-person F Faye f hat
-person G Gus m hat
-silent V Vlad m
-clue A is not border
-clue B dist F 3
-clue B is in B|D
-clue C is col 1
-clue C others hat 1
-clue D offset C 2 *
-clue D is line col x
-clue E dist G 5
-clue F is front door
-clue G is line col k
-clue G is areacorner
-extra A is line col n
-extra A is in D|E
-extra B is in D
-extra C is in C|F
-extra D is not sees v
-extra E is in B|E
-extra E is in A|B
-extra F is in A|F
-extra G is in A|C
-solution A=1:7:2 B=1:2:6 C=1:1:1 D=1:3:5 E=1:6:4 F=1:4:7 G=1:5:8 V=1:8:3
+person F Finn m hat
+person G Gus m glasses,scarf
+silent V Victor m
+clue A is col 3
+clue B is not sees h
+clue C is line row l
+clue C offset F 2 1
+clue D is in B
+clue E is front door
+clue F is not sees k
+clue G offset F -2 -3
+clue * group f not border
+extra A is in D
+extra B is sees k
+extra B is in A|C
+extra C is col 5
+extra D is line row v
+extra D is line col l
+extra E is not sees l
+extra F is in B|F
+extra G only beside f
+solution A=1:8:3 B=1:3:6 C=1:6:5 D=1:5:2 E=1:7:8 F=1:4:4 G=1:2:1 V=1:1:7
 ''',
   '''
 case expert-028
@@ -1864,66 +1859,68 @@ solution A=1:1:4 B=1:7:2 C=1:8:5 D=1:3:1 E=1:2:8 F=1:5:6 G=1:4:3 V=1:6:7
 ''',
   '''
 case expert-029
-title The Mysterious Key in the Field
+title The Mysterious Key in the Orchard
 setting farm
 area A Yard
 area B Field
 area C Pond
-area D House
+area D Barn
 area E Orchard
-area F Barn
+area F House
+kind a sit tractor
+kind g block pig
+kind o block cow
 kind u block trough
-kind h sit hay bale
-kind f block fence
-kind d sit boat
 kind k block rock
-kind b sit bed
+kind r block ladder
 kind x block apple tree
-kind z block hedge
+kind w block wardrobe
+seat a
 grid Farm 8 8
-Bf2 Bf2 Bf2 Cd3 C.. Ck. E.. Ex.
-B.. B.. B.. Cd3 C.. C.. E.. Ez5
-B.. B.. B.. C.. C.. C.. E.. Ez5
-Bh. B.. B.. C.. C.. C.. E.. E..
-A.. A.. A.. Ah. A.. A.. Au1 A..
-A.. A.. A.. A.. Ah. A.. Au1 A..
-F.. F.. F.. F.. F.. Db4 D.. D..
-F.. Fu6 Fu6 F.. F.. Db4 D.. D..
-open Farm 7 3 N door
-open Farm 7 8 N door
-open Farm 7 8 E window
-open Farm 8 7 S window
-open Farm 7 2 N window
-open Farm 7 5 N window
+B.. B.. Bu2 F.. F.. F.. Ck. C..
+B.. B.. Bu2 F.. F.. F.. C.. C..
+B.. B.. Bo. F.. Fw4 Fw4 C.. C..
+A.. A.. A.. A.. A.. Aa1 Aa1 A..
+A.. A.. A.. Ag. A.. A.. A.. A..
+E.. E.. E.. D.. D.. D.. D.. D..
+E.. E.. E.. Dr3 Dr3 Dr3 D.. Dg.
+E.. Ex. Ex. D.. D.. D.. Dg. D..
+open Farm 3 4 S door
+open Farm 6 7 N door
+open Farm 6 8 N window
+open Farm 6 8 E window
 open Farm 8 5 S window
-person A Adam m glasses
-person B Bea f hat
-person C Cora f glasses
-person D Dan m hat,scarf
-person E Eli m glasses
-person F Finn m scarf
-person G Gus m hat
-silent V Vera f
-clue A is not in C
+open Farm 1 5 N window
+open Farm 1 6 N window
+open Farm 3 5 S window
+person A Anna f hat
+person B Ben m hat
+person C Carl m hat
+person D Dan m
+person E Eva f glasses
+person F Faye f glasses
+person G Gina f
+silent V Vince m
+clue A alone
 clue B is front window
-clue C others glasses 1
-clue D offset G -2 *
-clue D only on h
-clue E dist A 8
-clue E is in A|D
-clue F is in C|E
-clue F is row 2
-clue F is not sees d
-clue G is not beside f
-extra A is line row d
-extra B is line col u
-extra B is in A|F
-extra C is beside z
-extra D is in A
-extra E only beside h
-extra G is in F
-extra G is not sees h
-solution A=1:1:7 B=1:7:2 C=1:4:8 D=1:6:5 E=1:5:3 F=1:2:4 G=1:8:1 V=1:3:6
+clue C is sees x
+clue D offset G * -3
+clue D is line row o
+clue E offset B * 1
+clue F offset C -1 1
+clue F is in A
+clue G others glasses 1
+clue G is border
+extra A is not sees u
+extra A is not sees g
+extra B is in B|F
+extra C is col 2
+extra D is not sees k
+extra E is in D|F
+extra E is sees g
+extra F is not sees a
+extra G is line row g
+solution A=1:2:8 B=1:1:6 C=1:6:2 D=1:3:1 E=1:7:7 F=1:5:3 G=1:8:4 V=1:4:5
 ''',
   '''
 case expert-030
@@ -2268,56 +2265,58 @@ setting park
 area A Path
 area B Pond
 area C Playground
-area D Lawn
-area E Rose Garden
-area F Cafe
-kind h block hedge
-kind b sit boat
-kind v block duck
-kind s sit slide
+area D Cafe
+area E Lawn
+area F Rose Garden
+area G Stream
 kind l sit long bench
+kind x block rock
+kind s sit slide
+kind k block counter
+kind h block hedge
+kind n sit bench
 kind y block rose bush
-kind f block fountain
-kind t block table
-kind c sit chair
+kind 0 sit plank bridge
 grid Park 8 8
-E.. E.. Ey. E.. Bb2 Bb2 B.. B..
-Ef. E.. E.. E.. Bv. B.. B.. B..
-E.. E.. Ey. E.. B.. B.. B.. B..
-A.. Ah1 Ah1 A.. A.. A.. A.. A..
-Cs3 Cs3 F.. F.. D.. Dl4 D.. D..
-C.. C.. F.. F.. D.. Dl4 D.. D..
-C.. C.. F.. Fc. D.. Dl4 D.. D..
-C.. C.. F.. Ft. D.. D.. D.. D..
-open Park 5 4 N door
-open Park 5 3 N window
-open Park 7 3 W window
-open Park 8 3 W window
-person A Anna f glasses
-person B Ben m
-person C Cora f scarf
-person D Dana f glasses,scarf
-person E Eli m
-person F Finn m glasses
-person G Gus m hat
-silent V Viola f
-clue A is col 6
-clue B is in E
-clue B is not sees f
-clue C is sees l
-clue C is line col v
-clue D dist F 6
-clue E is in C|E
-clue F others hat 1
-clue G offset A 3 *
-clue G is beside t
-extra A is not border
-extra A is in A|D
-extra B is line col s
-extra D is in B|C
-extra E is line row t
-extra F is line row l
-solution A=1:4:6 B=1:1:2 C=1:6:5 D=1:3:7 E=1:8:1 F=1:5:3 G=1:7:4 V=1:2:8
+B.. B.. B.. Bx. F.. Fh5 Fh5 F..
+B.. Bx. B.. B.. F.. Fy. F.. F..
+G.. G.. G.. G.. G.. G0. G.. G0.
+A.. A.. A.. A.. A.. Al1 Al1 Al1
+E.. E.. E.. En. D.. D.. C.. C..
+E.. E.. E.. E.. D.. D.. C.. C..
+E.. E.. E.. E.. D.. Dk3 Cs2 Cs2
+Eh4 Eh4 En. E.. D.. Dk3 C.. C..
+open Park 5 5 N door
+open Park 5 5 W window
+open Park 5 6 N window
+open Park 6 6 E window
+person A Adam m hat
+person B Bea f
+person C Cora f hat
+person D Dan m hat,glasses
+person E Eva f
+person F Finn m hat,glasses
+person G Gina f
+silent V Vera f
+clue A dir C 1 0
+clue A only beside h
+clue A is border
+clue B is col 5
+clue C is not sees 0
+clue C is areacorner
+clue D dir F 1 0
+clue D others f 1
+clue E is in B|E
+clue E is not border
+clue E is col 3
+clue F is line col x
+clue G is row 5
+extra B is sees k
+extra C is not sees h
+extra D is col 6
+extra F is in F|G
+extra G is in A|C
+solution A=1:7:1 B=1:8:5 C=1:4:8 D=1:6:6 E=1:2:3 F=1:3:4 G=1:5:7 V=1:1:2
 ''',
   '''
 case expert-036
@@ -2532,59 +2531,64 @@ case expert-039
 title The Peculiar Key in the Path
 setting forest
 area A Path
-area B Pines
-area C Clearing
-area D Cave
+area B Lake
+area C Cave
+area D Clearing
 area E Cabin
-area F Lake
-kind l sit log
-kind e block pine tree
-kind p sit picnic blanket
+area F Pines
+kind f block fence
+kind b sit boat
 kind k block rock
-kind y block stalagmites
-kind t block table
-kind c sit chair
 kind q block duck
+kind v block big rock
+kind r sit rug
+kind e block pine tree
 grid Forest 8 8
-C.. C.. C.. C.. C.. F.. Fq. F..
-C.. C.. C.. Cp1 Cp1 F.. Fq. F..
-C.. C.. Ck. C.. Ck. F.. F.. F..
-A.. A.. A.. A.. Al. A.. A.. Al.
-Be. B.. B.. E.. E.. E.. D.. Dy2
-B.. B.. B.. Et. Ec. E.. D.. Dy2
-B.. B.. B.. Ec. Et. E.. D.. D..
-Bl. Be. B.. E.. E.. E.. D.. Dk.
-open Forest 5 6 N door
-open Forest 5 7 N door
-open Forest 5 8 E window
-open Forest 8 7 S window
-open Forest 5 4 N window
+D.. D.. D.. C.. Cv3 Bb2 Bb2 B..
+D.. D.. D.. C.. Cv3 B.. B.. B..
+D.. Dk. D.. C.. C.. Bq. B.. Bk.
+Dk. D.. D.. C.. C.. B.. B.. B..
+D.. D.. D.. C.. Ck. B.. B.. B..
+Af1 Af1 Af1 A.. A.. A.. A.. A..
+F.. Fe. Fe. F.. F.. E.. Er. E..
+Fk. F.. F.. F.. F.. E.. E.. Er.
+open Forest 5 4 S door
+open Forest 7 6 N door
+open Forest 1 4 W window
+open Forest 2 5 E window
 open Forest 5 4 W window
-open Forest 8 4 S window
-person A Adam m
+open Forest 7 6 W window
+open Forest 7 7 N window
+open Forest 8 6 W window
+person A Anna f hat
 person B Bea f hat
-person C Cora f
-person D Dana f hat
-person E Eli m hat
+person C Cora f scarf
+person D Dana f
+person E Eva f scarf
 person F Finn m
-person G Gina f
-silent V Vlad m
-clue A with D
-clue B is sees c
-clue C only on c
-clue D is front door
-clue E is corner
-clue F is line col e
+person G Gus m glasses
+silent V Vince m
+clue A is not beside k
+clue B is not in B
+clue C dir F -1 -1
+clue C is beside q
+clue C is sees k
+clue D offset G 2 *
+clue D is in A
+clue E is col 3
+clue F is in E|F
+clue G dir A -1 0
 clue G is in B|F
-extra A is line col y
-extra A is in A|D
-extra B is not sees e
-extra D is line col q
-extra E is line col l
-extra F is sees l
-extra G is in D|F
-extra G is line row k
-solution A=1:7:8 B=1:8:4 C=1:6:5 D=1:5:7 E=1:1:1 F=1:4:2 G=1:3:6 V=1:2:3
+clue * group hat not border
+extra A is col 2
+extra B is line row v
+extra B is in B|C
+extra D is not sees r
+extra E is line row k
+extra F is in E
+extra F is not sees e
+extra G is in B|E
+solution A=1:5:2 B=1:2:4 C=1:3:7 D=1:6:5 E=1:8:3 F=1:7:8 G=1:4:6 V=1:1:1
 ''',
   '''
 case expert-040
@@ -2658,66 +2662,68 @@ case expert-041
 title The Precious Ruby in the House
 setting farm
 area A Yard
-area B Pond
-area C Orchard
-area D Barn
-area E House
-area F Field
+area B Orchard
+area C Pond
+area D House
+area E Field
+area F Barn
 kind a sit tractor
-kind f block fence
-kind j sit raft
+kind g block pig
 kind x block apple tree
-kind o block cow
-kind u block trough
-kind h sit hay bale
-kind t block table
+kind j sit raft
+kind l block long table
 kind c sit chair
-kind z block hedge
+kind u block trough
+kind o block cow
+kind r block ladder
 seat a
 grid Farm 8 8
-F.. F.. F.. F.. Fz6 Cx. Cx. C..
-F.. F.. F.. Fz6 Fz6 C.. C.. C..
-A.. A.. Af2 Af2 Af2 A.. Aa1 A..
-A.. A.. A.. A.. A.. A.. Aa1 A..
-B.. Bj4 Bj4 D.. D.. Do. E.. E..
-B.. B.. B.. Du5 D.. D.. E.. E..
-Bj3 B.. B.. Du5 D.. D.. E.. E..
-Bj3 B.. B.. D.. Dh. D.. Ec. Et.
-open Farm 5 5 N door
-open Farm 5 8 N door
-open Farm 5 6 N window
-open Farm 6 4 W window
-open Farm 8 4 W window
-open Farm 6 8 E window
-open Farm 8 7 S window
-person A Adam m hat,glasses,scarf
-person B Ben m glasses
-person C Carl m
-person D Dan m hat,glasses
-person E Eva f glasses
-person F Faye f hat
-person G Gus m hat
-silent V Vanda f
-clue A is not sees u
+Eu4 E.. E.. D.. D.. D.. B.. B..
+Eu4 E.. E.. D.. Dl3 D.. B.. B..
+E.. E.. E.. D.. Dl3 Dc. Bx. B..
+A.. A.. Ag. A.. Aa1 A.. A.. A..
+A.. Ag. A.. A.. Aa1 A.. A.. A..
+C.. C.. C.. F.. F.. F.. Fo. F..
+C.. C.. C.. F.. F.. F.. F.. F..
+Cj2 Cj2 C.. F.. F.. Fr5 Fr5 Fr5
+open Farm 3 4 S door
+open Farm 6 4 N door
+open Farm 1 6 N window
+open Farm 1 6 E window
+open Farm 3 6 E window
+open Farm 6 5 N window
+open Farm 6 7 N window
+open Farm 8 8 S window
+person A Adam m scarf
+person B Bea f glasses,scarf
+person C Carl m glasses,scarf
+person D Dana f hat
+person E Eva f hat,glasses
+person F Finn m glasses
+person G Gina f scarf
+silent V Vera f
+clue A dir E 0 -1
+clue A is col 3
+clue A is sees u
 clue B is areacorner
-clue B is line row x
-clue C is line row t
-clue D is on a
-clue E others m 1
-clue E is col 2
-clue F is in A
-clue F is line col x
-clue G is in E
-clue * count 1 on h
-extra A is in B|C
-extra A is in B|E
-extra C is line col f
-extra C is in A|D
-extra E is not sees a
-extra F is sees a
-extra G is line row u
-extra G is col 8
-solution A=1:7:3 B=1:1:1 C=1:8:5 D=1:3:7 E=1:2:2 F=1:4:6 G=1:6:8 V=1:5:4
+clue B is border
+clue C is beside r
+clue D with C
+clue E is line row g
+clue F dist G 8
+clue F is in A|B
+clue G is in B|C
+clue * group hat border
+extra B is in D|E
+extra C is not sees o
+extra C is line col r
+extra D is sees a
+extra D is in B|F
+extra E is row 5
+extra E is not sees g
+extra F is in A|C
+extra G is sees j
+solution A=1:2:3 B=1:1:4 C=1:7:6 D=1:8:5 E=1:5:8 F=1:4:7 G=1:6:1 V=1:3:2
 ''',
   '''
 case expert-042
@@ -3055,62 +3061,60 @@ case expert-047
 title The Treasured Gold Coin in the Lawn
 setting park
 area A Path
-area B Playground
+area B Lawn
 area C Pond
-area D Lawn
-area E Cafe
+area D Cafe
+area E Playground
 area F Rose Garden
+area G Stream
 kind n sit bench
-kind s sit slide
-kind d sit raft
-kind v block duck
 kind m block flower bed
-kind a block fence
-kind u block bush
-kind z block corner cafe counter
+kind q block reeds
+kind k block counter
+kind w sit swing
 kind y block rose bush
-kind h block hedge
+kind 0 sit plank bridge
 grid Park 8 8
-C.. C.. E.. E.. D.. D.. Du. D..
-C.. C.. E.. E.. Da4 Da4 Da4 D..
-C.. Cv. E.. Ez5 D.. D.. D.. D..
-C.. Cd2 Ez5 Ez5 D.. D.. Dm3 Dm3
-C.. Cd2 E.. E.. D.. D.. D.. Dm3
-A.. A.. A.. A.. A.. A.. An. An.
-F.. F.. Fh6 Fh6 B.. B.. B.. B..
-F.. F.. Fy. F.. B.. B.. Bs1 Bs1
-open Park 5 4 S door
-open Park 2 3 W window
-open Park 3 3 W window
-open Park 5 3 W window
-person A Anna f hat,scarf
+B.. B.. B.. A.. G.. C.. Cq2 C..
+B.. Bm1 Bm1 A.. G.. C.. Cq2 Cq2
+B.. B.. Bm1 An. G.. C.. C.. C..
+B.. B.. B.. A.. G.. C.. C.. C..
+D.. D.. D.. A.. G.. F.. F.. F..
+D.. Dk3 Dk3 An. G0. Fn. F.. Fy.
+Ew. Ew. E.. A.. G.. Fy. F.. F..
+E.. E.. E.. A.. G0. F.. F.. F..
+open Park 5 3 E door
+open Park 5 1 W window
+open Park 6 1 S window
+open Park 6 3 S window
+person A Adam m hat
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dana f scarf
-person E Eva f
-person F Finn m glasses,scarf
-person G Gus m
-silent V Vicky f
-clue A is sees n
-clue A is line col y
-clue B dir C 0 1
-clue B is line row v
-clue C dir E 1 -1
-clue D is corner
-clue E dir G 0 -1
-clue E is not sees z
-clue F others any 1
-clue F is col 7
-clue F is not on s
-clue G is line col a
-extra B is not sees a
-extra C is in E|F
-extra C is line row m
-extra D is not sees y
-extra D is not sees u
-extra E is sees a
-extra G is sees s
-solution A=1:6:3 B=1:3:8 C=1:5:4 D=1:1:1 E=1:4:5 F=1:7:7 G=1:8:6 V=1:2:2
+person E Eli m hat,scarf
+person F Faye f glasses
+person G Gus m hat
+silent V Victor m
+clue A is line col n
+clue A is border
+clue B offset A 2 *
+clue C is not beside n
+clue D only on w
+clue E offset C * 2
+clue F is in E
+clue G is not sees y
+clue G is line row k
+clue G is not sees w
+clue * group scarf not border
+extra A is in A|C
+extra B is in B|F
+extra B is row 3
+extra C is in B|G
+extra C is in E|G
+extra E is in D|F
+extra E is in E|F
+extra F is sees k
+solution A=1:1:6 B=1:3:1 C=1:2:5 D=1:7:2 E=1:5:7 F=1:8:3 G=1:6:4 V=1:4:8
 ''',
   '''
 case expert-048
@@ -3321,63 +3325,63 @@ case expert-051
 title The Treasured Ruby in the Cave
 setting forest
 area A Path
-area B Lake
+area B Cave
 area C Pines
-area D Cabin
-area E Cave
-area F Clearing
-kind k block rock
-kind i sit raft
-kind q block duck
-kind e block pine tree
-kind g block log pile
-kind w block wardrobe
-kind v block big rock
+area D Lake
+area E Clearing
+area F Cabin
 kind u block bush
+kind k block rock
+kind y block stalagmites
+kind e block pine tree
+kind n sit fallen tree
+kind p sit picnic blanket
+kind m sit corner bench
 grid Forest 8 8
-F.. Fu. F.. Fu. F.. D.. D.. D..
-F.. F.. F.. F.. F.. D.. Dw4 Dw4
-A.. Ak. A.. A.. A.. A.. A.. Ak.
-B.. B.. B.. E.. Ev5 C.. C.. C..
-B.. Bi1 Bq. E.. Ev5 C.. C.. C..
-B.. Bi1 B.. E.. E.. C.. C.. C..
-B.. B.. B.. E.. E.. Ce. Ce. C..
-Bi2 Bi2 B.. E.. E.. Cg3 Cg3 Cg3
-open Forest 2 6 S door
-open Forest 4 4 N door
-open Forest 1 6 W window
-open Forest 1 8 N window
-open Forest 2 8 E window
-open Forest 4 5 E window
-open Forest 6 4 W window
-open Forest 8 5 S window
-person A Adam m hat
-person B Ben m hat
-person C Cora f hat,scarf
-person D Dana f hat
-person E Eva f hat,glasses
-person F Finn m
-person G Gus m glasses
-silent V Vera f
-clue A dir D 0 -1
-clue A is line row v
-clue A is not beside i
-clue B is beside g
-clue B only beside e
-clue C is col 7
-clue D is line row g
-clue E with B
-clue E is not sees v
-clue F is line col v
-clue F is not sees u
-clue F others any 1
-clue G is col 3
-clue * more F E
-extra C is not sees w
-extra D is in C|E
-extra E is in A|C
-extra G is in F
-solution A=1:4:1 B=1:7:8 C=1:3:7 D=1:8:4 E=1:5:6 F=1:2:5 G=1:1:3 V=1:6:2
+C.. C.. Cn2 By1 By1 D.. D.. D..
+C.. C.. Cn2 B.. B.. D.. Dk. D..
+C.. C.. Cn2 B.. B.. Dk. D.. D..
+C.. Ce. C.. B.. Bk. D.. D.. D..
+A.. A.. A.. A.. A.. A.. Au. Au.
+E.. E.. E.. E.. E.. F.. Fm5 Fm5
+E.. Ep4 Ep4 E.. Ep3 F.. Fm5 F..
+E.. E.. E.. E.. Ep3 F.. F.. F..
+open Forest 4 4 S door
+open Forest 6 6 N door
+open Forest 1 4 W window
+open Forest 3 4 W window
+open Forest 4 4 W window
+open Forest 6 8 E window
+open Forest 8 6 S window
+open Forest 8 8 E window
+person A Anna f
+person B Bea f scarf
+person C Cora f scarf
+person D Dan m
+person E Eva f glasses,scarf
+person F Faye f
+person G Gus m
+silent V Victor m
+clue A is sees m
+clue A is line col u
+clue B is in A|D
+clue B diag E
+clue C offset B * 3
+clue C is line row k
+clue D is beside y
+clue E dir F -1 1
+clue F is line row p
+clue G is line row m
+clue * count 1 on n
+clue * more E C
+extra A only beside m
+extra B is in A|F
+extra C is in D|E
+extra E only on n
+extra E is front window
+extra F is beside p
+extra G is line col e
+solution A=1:8:7 B=1:5:5 C=1:4:8 D=1:2:4 E=1:3:3 F=1:7:1 G=1:6:2 V=1:1:6
 ''',
   '''
 case expert-052
@@ -3453,68 +3457,68 @@ solution A=1:1:6 B=1:4:2 C=1:7:5 D=1:2:3 E=1:8:7 F=1:3:4 G=1:5:8 V=1:6:1
 ''',
   '''
 case expert-053
-title The Curious Necklace in the Orchard
+title The Curious Necklace in the House
 setting farm
 area A Yard
-area B Barn
-area C Pond
-area D House
-area E Orchard
-area F Field
-kind u block trough
-kind g block pig
+area B Orchard
+area C House
+area D Field
+area E Pond
+area F Barn
+area G Stream
+kind z block hedge
+kind h sit hay bale
+kind x block apple tree
+kind 1 block reading lamp
 kind o block cow
 kind a sit tractor
-kind e block duck
-kind 1 block reading lamp
-kind x block apple tree
-kind h sit hay bale
+kind j sit raft
+kind g block pig
+kind 2 sit plank bridge
 seat a
 grid Farm 8 8
-Ex. E.. E.. B.. B.. B.. C.. C..
-Ex. E.. Eh. Bo. B.. Ba2 C.. C..
-E.. E.. E.. B.. B.. Ba2 C.. Ce.
-E.. E.. E.. B.. B.. B.. C.. Ce.
-A.. A.. A.. A.. A.. A.. Ag. A..
-A.. Au1 Au1 A.. A.. A.. A.. A..
-F.. F.. F.. F.. F.. D.. D.. D..
-F.. F.. Fo. Fu3 Fu3 D.. D1. D1.
-open Farm 4 6 S door
-open Farm 7 7 N door
-open Farm 1 6 N window
-open Farm 3 4 W window
-open Farm 4 4 S window
-open Farm 7 8 N window
+E.. E.. E.. G.. A.. A.. C.. C..
+E.. E.. E.. G.. A.. Ah. C1. C..
+E.. Ej3 Ej3 G.. A.. A.. C.. C1.
+B.. B.. Bx. G.. A.. A.. F.. F..
+B.. B.. B.. G2. A.. Az1 F.. F..
+Da2 D.. D.. G.. A.. Az1 F.. F..
+Da2 D.. D.. G2. Ah. A.. F.. Fh.
+D.. D.. Do. G.. A.. A.. Fg. Fh.
+open Farm 1 7 W door
+open Farm 7 7 W door
+open Farm 2 7 W window
+open Farm 3 7 W window
+open Farm 4 8 E window
+open Farm 6 7 W window
 open Farm 7 8 E window
-open Farm 8 6 W window
 person A Anna f
-person B Bea f hat
-person C Carl m
-person D Dana f hat,glasses
-person E Eva f
+person B Ben m hat,scarf
+person C Cora f
+person D Dana f hat,glasses,scarf
+person E Eva f glasses,scarf
 person F Faye f scarf
-person G Gina f
-silent V Viola f
-clue A is in A|C
-clue B dir F 0 -1
-clue C offset B -2 2
-clue D is row 3
-clue D is line col x
-clue E is sees u
-clue E is not in A
-clue F alonewith B
-clue G dist E 5
-extra A is not sees 1
-extra A is not sees o
-extra B is in B|F
-extra B is in B|D
-extra C is in C|F
-extra C is in C|E
-extra E is in F
-extra F only beside a
-extra G is in A|E
-extra G is not sees x
-solution A=1:5:3 B=1:4:5 C=1:2:7 D=1:3:1 E=1:7:4 F=1:1:6 G=1:6:8 V=1:8:2
+person G Gina f hat
+silent V Val m
+clue A dist B 5
+clue A others any 1
+clue B is not beside z
+clue C is row 3
+clue C is not in A
+clue D offset A -2 -1
+clue D is sees x
+clue E is in F
+clue F is in C|E
+clue F is corner
+clue G is line row 2
+extra A is in C|D
+extra B only beside h
+extra C is not sees 1
+extra D is row 4
+extra E is not sees z
+extra E is line row z
+extra G is in D|G
+solution A=1:6:2 B=1:8:5 C=1:3:4 D=1:4:1 E=1:5:7 F=1:1:8 G=1:7:3 V=1:2:6
 ''',
   '''
 case expert-054
@@ -3866,54 +3870,56 @@ area C Rose Garden
 area D Pond
 area E Cafe
 area F Playground
+area G Stream
+kind u block bush
 kind l sit long bench
-kind m block flower bed
-kind e block tree
 kind y block rose bush
-kind f block fountain
-kind b sit boat
+kind v block duck
 kind z block corner cafe counter
+kind s sit slide
 kind w sit swing
-kind n sit bench
+kind 0 sit plank bridge
 grid Park 8 8
-F.. F.. Fw. F.. C.. C.. C.. Cy.
-F.. F.. F.. F.. Cy. C.. C.. Cf.
-Fn. F.. F.. Fw. C.. C.. C.. C..
-A.. A.. A.. A.. Al1 Al1 Al1 A..
-D.. D.. E.. E.. B.. B.. B.. B..
-D.. D.. E.. E.. B.. B.. B.. B..
-D.. D.. Ez4 Ez4 Bm2 Bm2 B.. B..
-Db3 Db3 Ez4 E.. B.. Bm2 Be. B..
-open Park 5 3 N door
-open Park 5 3 W window
-open Park 6 3 W window
-open Park 8 3 W window
-person A Adam m hat,scarf
-person B Ben m hat
-person C Carl m hat,glasses
-person D Dana f hat,glasses,scarf
-person E Eli m hat,glasses
-person F Finn m hat,scarf
-person G Gus m glasses
-silent V Val m
-clue A is not areacorner
-clue B is row 5
-clue B alonewith A E
-clue C dir D -1 1
-clue C only on w
-clue D is not beside f
-clue E is in B|C
-clue F is in A
-clue F is border
-clue G is sees f
-clue G dist A 7
-extra A is in B|F
-extra B is line col l
-extra D is beside z
-extra E is line row m
-extra E is line col y
-extra G is sees y
-solution A=1:7:8 B=1:5:7 C=1:3:4 D=1:6:3 E=1:8:5 F=1:4:1 G=1:2:6 V=1:1:2
+Fs3 F.. G.. A.. D.. Dv. D.. D..
+Fs3 F.. G0. Au. Dv. D.. D.. D..
+F.. F.. G.. A.. E.. E.. E.. Ez2
+F.. Fw. G0. A.. E.. E.. Ez2 Ez2
+C.. Cy. G.. Au. B.. Bu. B.. B..
+C.. C.. G.. A.. B.. B.. B.. B..
+C.. C.. G.. A.. B.. B.. B.. B..
+C.. Cy. G.. A.. Bu. Bl1 Bl1 Bl1
+open Park 4 5 W door
+open Park 3 7 N window
+open Park 3 8 N window
+open Park 3 8 E window
+person A Anna f hat
+person B Ben m hat,scarf
+person C Cora f hat,scarf
+person D Dana f hat
+person E Eva f glasses,scarf
+person F Finn m glasses,scarf
+person G Gina f hat,scarf
+silent V Vera f
+clue A is not beside l
+clue B is col 6
+clue C is line row s
+clue D is row 1
+clue D only beside s
+clue E diag F
+clue F diag C
+clue F others scarf 3
+clue G is not areacorner
+extra A is line row z
+extra A is in A|F
+extra B is beside u
+extra C is in F|G
+extra C is row 2
+extra E is in B
+extra E is areacorner
+extra F is not border
+extra G is in B|D
+extra G is not sees l
+solution A=1:3:4 B=1:8:6 C=1:2:3 D=1:1:2 E=1:5:8 F=1:6:7 G=1:7:5 V=1:4:1
 ''',
   '''
 case expert-060
@@ -4125,62 +4131,64 @@ case expert-063
 title The Mysterious Necklace in the Clearing
 setting forest
 area A Path
-area B Cave
-area C Pines
-area D Clearing
-area E Cabin
-area F Lake
-kind n sit fallen tree
-kind k block rock
-kind e block pine tree
+area B Cabin
+area C Clearing
+area D Lake
+area E Cave
+area F Pines
+area G Stream
 kind l sit log
+kind t block table
+kind c sit chair
+kind k block rock
 kind u block bush
-kind m sit corner bench
-kind r sit rug
-kind q block duck
+kind i sit raft
+kind v block big rock
+kind e block pine tree
+kind z sit plank bridge
 grid Forest 8 8
-C.. C.. Cl. Bk. B.. E.. Em3 Em3
-C.. Ce. C.. Bk. B.. Er. Em3 E..
-C.. Ce. C.. B.. B.. E.. E.. E..
-C.. C.. C.. B.. B.. E.. E.. E..
-A.. A.. A.. A.. An1 An1 An1 A..
-F.. F.. F.. Dl. D.. D.. Du. Dn2
-F.. F.. Fq. D.. D.. D.. D.. Dn2
-F.. Fq. F.. D.. D.. D.. D.. Dn2
-open Forest 4 4 S door
-open Forest 4 8 S door
-open Forest 1 5 N window
-open Forest 2 4 W window
-open Forest 1 6 N window
-open Forest 2 8 E window
+F.. F.. G.. A.. C.. C.. C.. C..
+Fe. F.. G.. A.. C.. C.. Ck. Ck.
+F.. Fe. Gz. A.. C.. C.. Cu. C..
+F.. F.. G.. A.. B.. B.. B.. B..
+F.. Fk. Gz. Al. B.. B.. B.. B..
+D.. D.. G.. A.. Bc. B.. Bt. Bc.
+D.. D.. G.. A.. E.. E.. E.. Ev2
+Di1 Di1 G.. Al. E.. E.. E.. Ev2
+open Forest 4 5 W door
+open Forest 7 5 W door
+open Forest 4 6 N window
+open Forest 4 8 N window
 open Forest 4 8 E window
-person A Anna f glasses
-person B Ben m hat,glasses
-person C Cora f hat,glasses
-person D Dan m hat,scarf
+open Forest 8 6 S window
+open Forest 8 8 S window
+person A Adam m glasses,scarf
+person B Bea f glasses
+person C Cora f
+person D Dana f
 person E Eva f
-person F Faye f
-person G Gina f hat
-silent V Victor m
-clue A offset G 1 *
-clue B others glasses 1
-clue C offset F -3 -2
-clue D offset G -2 -3
-clue E is line row l
-clue E is line col u
-clue F is sees u
-clue G is not beside n
-clue * count 0 on n
-extra A is sees n
-extra A is in D
-extra B is in C
-extra C is in C|E
-extra D is not sees k
-extra D is line row n
-extra F is sees l
-extra G is line row q
-extra G is in A|D
-solution A=1:8:6 B=1:4:2 C=1:3:3 D=1:5:1 E=1:1:7 F=1:6:5 G=1:7:4 V=1:2:8
+person F Faye f hat,scarf
+person G Gus m hat,glasses
+silent V Vicky f
+clue A is sees i
+clue B offset C 3 *
+clue B is beside v
+clue C others m 1
+clue C is col 6
+clue D is in B|F
+clue D is line row k
+clue E is not beside i
+clue F is in F|G
+clue G is not front window
+clue * group hat border
+extra A is line row c
+extra C is in B|E
+extra D is in A|F
+extra E is not sees u
+extra E is not sees t
+extra F is line col z
+extra G is beside c
+solution A=1:6:1 B=1:7:7 C=1:4:6 D=1:2:2 E=1:3:4 F=1:1:3 G=1:5:8 V=1:8:5
 ''',
   '''
 case expert-064
@@ -4253,68 +4261,65 @@ solution A=1:3:5 B=1:4:8 C=1:8:6 D=1:2:2 E=1:6:7 F=1:5:3 G=1:1:1 V=1:7:4
 ''',
   '''
 case expert-065
-title The Treasured Pocket Watch in the Barn
+title The Treasured Pocket Watch in the Orchard
 setting farm
 area A Yard
 area B Orchard
 area C House
-area D Barn
-area E Pond
+area D Pond
+area E Barn
 area F Field
-kind f block fence
-kind z block hedge
-kind x block apple tree
+kind n sit wagon
 kind h sit hay bale
-kind 1 block reading lamp
-kind a sit tractor
-kind j sit raft
-kind e block duck
-seat a
+kind g block pig
+kind x block apple tree
+kind c sit chair
+kind v block reeds
+kind o block cow
+kind f block fence
 grid Farm 8 8
-B.. Bh. B.. D.. D.. Dh. E.. E..
-B.. Bx. B.. D.. D.. D.. E.. E..
-Bh. Bx. B.. D.. D.. D.. Ee. E..
-B.. B.. B.. D.. Da3 Da3 Ej4 Ej4
-A.. Az2 A.. A.. A.. Af1 Af1 Af1
-A.. Az2 A.. A.. A.. A.. A.. A..
-F.. F.. F.. Fh. F.. C.. C.. C..
-F.. Fz5 Fz5 F.. F.. C.. C1. C1.
+D.. D.. D.. En3 En3 E.. B.. B..
+D.. D.. Dv2 E.. E.. E.. B.. Bx.
+D.. Dv2 Dv2 E.. E.. E.. B.. Bx.
+D.. D.. D.. E.. Eo. E.. B.. B..
+A.. A.. A.. A.. A.. Ah. A.. A..
+A.. A.. A.. A.. An1 An1 Ag. A..
+F.. F.. Ff4 Ff4 Ff4 C.. C.. C..
+F.. F.. F.. F.. F.. Cc. C.. Cc.
 open Farm 4 4 S door
-open Farm 7 7 N door
-open Farm 7 8 N window
-open Farm 8 6 S window
-open Farm 8 7 S window
+open Farm 7 8 N door
+open Farm 7 6 N window
+open Farm 7 6 W window
+open Farm 8 8 E window
 open Farm 1 4 N window
-open Farm 1 5 N window
-open Farm 3 6 E window
-person A Adam m glasses
-person B Bea f
-person C Cora f hat,scarf
-person D Dana f
-person E Eva f hat
-person F Finn m
-person G Gus m
-silent V Val m
-clue A others any 1
-clue A is not sees f
-clue B dir C 1 1
-clue B is line col e
-clue C is row 4
-clue D offset A * -2
-clue D is row 3
-clue E others m 1
-clue F is beside 1
-clue G is line row h
-clue G only beside h
-extra A is not sees j
-extra B is in A|E
-extra C is in B|F
-extra D is not sees a
-extra E is sees x
-extra E is not sees h
-extra F is border
-extra G is in B
-solution A=1:8:6 B=1:6:7 C=1:4:2 D=1:3:4 E=1:2:3 F=1:7:8 G=1:1:1 V=1:5:5
+open Farm 1 6 E window
+open Farm 4 4 W window
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dan m hat,glasses
+person E Eli m scarf
+person F Faye f hat,scarf
+person G Gina f hat
+silent V Vlad m
+clue A is beside x
+clue B is in C|E
+clue C is in D|F
+clue C others hat 1
+clue D offset C 1 *
+clue E only on c
+clue F is line row g
+clue G is row 3
+clue G is not beside o
+clue * group scarf border
+extra A is not sees n
+extra B is in C
+extra B is not border
+extra C is beside v
+extra D is row 2
+extra F is not sees g
+extra G is in E|F
+solution A=1:4:8 B=1:7:7 C=1:1:3 D=1:2:2 E=1:8:6 F=1:6:1 G=1:3:4 V=1:5:5
 ''',
   '''
 case expert-066
@@ -4670,69 +4675,69 @@ case expert-071
 title The Beloved Ruby in the Playground
 setting park
 area A Path
-area B Playground
+area B Lawn
 area C Pond
-area D Rose Garden
-area E Cafe
-area F Lawn
-kind l sit long bench
-kind w sit swing
+area D Cafe
+area E Playground
+area F Rose Garden
+area G Stream
 kind h block hedge
-kind x block rock
-kind d sit raft
-kind y block rose bush
-kind t block table
-kind c sit chair
-kind u block bush
 kind n sit bench
+kind u block bush
 kind e block tree
+kind d sit raft
+kind v block duck
+kind o block long table
+kind c sit chair
+kind w sit swing
+kind y block rose bush
+kind 0 sit plank bridge
 grid Park 9 9
-B.. B.. B.. B.. B.. D.. D.. D.. D..
-B.. Bh2 Bh2 B.. B.. Dy. D.. D.. D..
-B.. B.. B.. Bw. Bw. D.. D.. Dy. D..
-Al1 Al1 Al1 A.. A.. A.. A.. A.. A..
-Fn. F.. Fu. Fe. E.. E.. C.. C.. C..
-F.. Fu. F.. F.. Ec. Et. C.. C.. C..
-F.. Fe. F.. F.. E.. E.. C.. C.. C..
-F.. F.. F.. F.. E.. Ec. Cd3 Cx. Cx.
-F.. Fn. F.. F.. E.. Et. Cd3 C.. C..
-open Park 5 6 N door
-open Park 5 5 N window
-open Park 7 5 W window
-open Park 9 6 S window
-person A Adam m glasses,scarf
-person B Ben m scarf
-person C Carl m hat
-person D Dan m hat,scarf
-person E Eli m hat
-person F Finn m hat,glasses
-person G Gus m
-person H Hugo m glasses
-silent V Val m
-clue A is not border
-clue B is line row e
-clue C offset F 3 1
-clue D is line row d
-clue D is not sees u
-clue E is row 2
-clue F is sees t
-clue G is not areacorner
-clue G is beside x
-clue H is line col e
-clue H is line col w
-clue * group hat not border
-extra A is line col l
-extra A is in A|B
-extra B is in C|D
-extra B is row 5
-extra C is sees d
-extra D is sees e
-extra E is sees w
-extra F is not sees e
-extra F is line col t
-extra G is line col y
-extra H is not sees h
-solution A=1:3:3 B=1:5:9 C=1:7:7 D=1:8:2 E=1:2:5 F=1:4:6 G=1:9:8 H=1:1:4 V=1:6:1
+B.. Bu. B.. B.. B.. A.. G.. C.. Cd3
+B.. B.. B.. B.. Bh2 A.. G.. C.. Cd3
+B.. B.. Bu. B.. Bh2 An. G.. Cv. C..
+B.. B.. B.. Be. B.. A.. G.. C.. C..
+D.. D.. Dc. Do4 D.. A.. G.. C.. C..
+D.. D.. D.. Do4 D.. Ah1 G.. F.. F..
+E.. E.. E.. E.. E.. Ah1 G0. Fy. Fy.
+E.. Ew. E.. Eh5 Eh5 A.. G.. F.. F..
+E.. E.. E.. E.. Eh5 A.. G0. F.. F..
+open Park 5 5 E door
+open Park 5 1 N window
+open Park 5 3 N window
+open Park 6 5 E window
+person A Adam m hat
+person B Bea f
+person C Cora f hat
+person D Dana f hat
+person E Eva f hat,glasses
+person F Faye f hat
+person G Gus m hat,glasses
+person H Hugo m
+silent V Victor m
+clue A is in B|G
+clue B is not sees h
+clue C is in B
+clue D offset H * -1
+clue D with E
+clue E dir D 1 0
+clue E is line row w
+clue F is col 9
+clue G is line row d
+clue G is line row u
+clue H others hat 1
+clue H is sees u
+clue * count 1 on d
+extra A only on 0
+extra B is sees o
+extra C is not sees u
+extra C is line row e
+extra D is in E|G
+extra E is in A|E
+extra F only on d
+extra G is in A|C
+extra H is sees h
+solution A=1:9:7 B=1:6:2 C=1:4:5 D=1:7:3 E=1:8:1 F=1:2:9 G=1:1:6 H=1:3:4 V=1:5:8
 ''',
   '''
 case expert-072
@@ -4967,71 +4972,69 @@ case expert-075
 title The Favourite Pocket Watch in the Path
 setting forest
 area A Path
-area B Cabin
-area C Pines
-area D Cave
-area E Clearing
-area F Lake
-kind l sit log
-kind c sit chair
-kind d sit bed
-kind e block pine tree
-kind n sit fallen tree
+area B Pines
+area C Lake
+area D Clearing
+area E Cabin
+area F Cave
 kind k block rock
-kind y block stalagmites
-kind g block log pile
-kind i sit raft
+kind e block pine tree
+kind l sit log
+kind a sit canoe
+kind d sit bed
+kind v block big rock
 grid Forest 9 9
-F.. F.. F.. Fk. E.. E.. E.. E.. E..
-F.. F.. F.. F.. E.. Eg4 Eg4 Eg4 E..
-F.. Fi5 Fi5 F.. E.. E.. E.. E.. Ek.
-A.. A.. A.. Al. A.. A.. A.. Al. A..
-C.. C.. C.. Cn2 D.. D.. B.. B.. Bc.
-C.. C.. C.. Cn2 D.. Dy3 B.. B.. Bd1
-C.. C.. Ce. Cn2 D.. Dy3 B.. Bc. Bd1
-C.. C.. C.. Ce. D.. D.. B.. B.. B..
-C.. C.. C.. C.. D.. Dk. B.. B.. B..
-open Forest 5 5 N door
-open Forest 5 7 N door
-open Forest 5 9 E window
-open Forest 7 9 E window
-open Forest 8 9 E window
-open Forest 5 5 W window
-open Forest 5 6 N window
-open Forest 9 5 S window
-person A Adam m hat,glasses
-person B Bea f
-person C Cora f scarf
-person D Dan m hat,scarf
-person E Eli m scarf
-person F Faye f glasses,scarf
-person G Gus m hat
-person H Hugo m
-silent V Vicky f
-clue A offset F -2 *
-clue B is areacorner
-clue B with E
-clue C is beside k
-clue D is line col i
-clue D is col 2
-clue E is front window
-clue E is in C
-clue F dir A 0 1
-clue G only beside d
-clue H is line col g
+D.. D.. D.. Dl. D.. E.. Ed2 Ed2 E..
+D.. D.. D.. D.. Dl. E.. E.. E.. E..
+A.. A.. A.. A.. A.. A.. A.. Ak. Ak.
+C.. Ck. C.. F.. Fk. Be. B.. B.. B..
+C.. C.. C.. F.. F.. B.. B.. B.. B..
+C.. Ck. C.. F.. Fv3 B.. B.. B.. B..
+C.. C.. C.. F.. Fv3 B.. Bk. B.. B..
+C.. C.. Ca1 F.. F.. Bl. B.. Bl. Be.
+C.. C.. Ca1 F.. F.. B.. B.. Bk. B..
+open Forest 2 7 S door
+open Forest 4 4 N door
+open Forest 1 6 W window
+open Forest 1 7 N window
+open Forest 1 9 E window
+open Forest 5 5 E window
+open Forest 6 4 W window
+open Forest 6 5 E window
+person A Anna f hat,scarf
+person B Ben m hat,glasses,scarf
+person C Cora f hat,glasses,scarf
+person D Dana f hat
+person E Eli m
+person F Finn m hat,scarf
+person G Gus m glasses,scarf
+person H Hugo m hat,glasses
+silent V Viola f
+clue A is in D|F
+clue A is line row k
+clue B offset F * -1
+clue C only beside l
+clue D is beside a
+clue E notwith G
+clue F is in A|F
+clue G is sees v
 clue H is not border
-clue * group hat not border
-clue * more B E
-extra A is in A|D
-extra A is in A|B
-extra B is in B|C
-extra C is in B|D
-extra D is not sees n
-extra F is not sees l
-extra F is line col k
-extra G is line row e
-extra H is line row i
-solution A=1:4:5 B=1:9:1 C=1:8:6 D=1:2:2 E=1:5:4 F=1:6:9 G=1:7:8 H=1:3:7 V=1:1:3
+clue H is line row a
+clue * group scarf not border
+extra A is sees k
+extra B is in A|E
+extra B is areacorner
+extra C is beside k
+extra C is not sees e
+extra D is line col k
+extra E is not sees d
+extra E is corner
+extra F is in A|C
+extra F is front door
+extra G is in B|C
+extra G is not sees l
+extra H is in B|F
+solution A=1:4:4 B=1:2:6 C=1:7:8 D=1:9:2 E=1:1:1 F=1:3:7 G=1:6:3 H=1:8:5 V=1:5:9
 ''',
   '''
 case expert-076
@@ -5110,74 +5113,72 @@ solution A=1:1:4 B=1:8:3 C=1:2:8 D=1:6:2 E=1:3:5 F=1:7:6 G=1:9:7 H=1:4:1 V=1:5:9
 ''',
   '''
 case expert-077
-title The Special Gold Coin in the Barn
+title The Special Gold Coin in the Yard
 setting farm
 area A Yard
-area B House
-area C Orchard
-area D Pond
-area E Field
-area F Barn
-kind i block log pile
+area B Pond
+area C Barn
+area D Field
+area E House
+area F Orchard
+kind z block hedge
+kind g block pig
 kind h sit hay bale
-kind q sit corner bench
-kind t block table
-kind c sit chair
-kind x block apple tree
-kind r block ladder
+kind v block reeds
 kind d sit boat
-kind k block rock
-kind n sit wagon
 kind o block cow
+kind n sit wagon
+kind u block trough
+kind w block wardrobe
+kind x block apple tree
 grid Farm 9 9
-E.. E.. Eo. B.. B.. Bt. D.. Dd4 Dd4
-Eo. E.. E.. B.. B.. Bc. D.. D.. D..
-E.. E.. E.. B.. Bq2 Bq2 D.. D.. D..
-E.. En5 En5 B.. B.. Bq2 D.. Dk. D..
-A.. A.. A.. A.. A.. A.. A.. A.. A..
-Ah. A.. A.. Ai1 Ai1 Ai1 A.. A.. Ah.
-C.. C.. Cr3 C.. F.. F.. F.. Fo. F..
-C.. C.. Cr3 C.. Fr6 Fr6 Fr6 F.. F..
-C.. Cx. Cr3 C.. F.. F.. F.. F.. F..
-open Farm 4 4 S door
-open Farm 7 7 N door
-open Farm 1 4 W window
-open Farm 3 4 W window
-open Farm 4 4 W window
-open Farm 7 8 N window
-open Farm 8 5 W window
-open Farm 9 8 S window
-person A Anna f
-person B Ben m
-person C Carl m hat,scarf
-person D Dan m
-person E Eli m
-person F Faye f glasses
+Dh. D.. Du5 D.. D.. E.. E.. Ew6 E..
+D.. D.. Du5 D.. D.. E.. E.. Ew6 E..
+Ag. Az1 Ag. Ah. A.. A.. A.. A.. A..
+A.. Az1 A.. A.. A.. A.. A.. A.. A..
+Bd3 B.. Bv2 C.. Cn4 C.. F.. F.. F..
+Bd3 Bv2 Bv2 C.. Cn4 C.. F.. F.. F..
+B.. B.. B.. C.. C.. C.. Fx. F.. F..
+B.. B.. B.. Co. Co. C.. F.. Fn7 F..
+B.. B.. B.. C.. C.. C.. F.. Fn7 Fx.
+open Farm 2 7 S door
+open Farm 5 6 N door
+open Farm 6 4 W window
+open Farm 6 6 E window
+open Farm 8 6 E window
+open Farm 1 6 W window
+open Farm 1 9 N window
+open Farm 2 9 S window
+person A Adam m
+person B Bea f scarf
+person C Cora f
+person D Dana f hat,glasses
+person E Eli m glasses,scarf
+person F Finn m hat
 person G Gina f hat
-person H Hana f hat
-silent V Vlad m
-clue A notwith C
-clue B is sees x
-clue C offset D -1 2
-clue C others m 1
-clue D is in C|F
-clue E is in B|E
-clue F is line col r
-clue F is in A
-clue G dist H 6
-clue G is beside t
-clue H offset A -3 2
-extra A is sees i
-extra A is sees h
-extra B is line col x
-extra C is not sees k
-extra D is in E|F
-extra D is row 9
+person H Hugo m glasses
+silent V Vanda f
+clue A is line row u
+clue A is col 9
+clue B is in E|F
+clue C dir H 1 1
+clue C is col 4
+clue D is in A
+clue E alonewith C
+clue E is not front window
+clue F is front door
+clue G is on h
+clue H is line col z
+clue H is line row o
+clue * count 0 on n
+extra B is not sees o
+extra B is in B|F
+extra C is not sees z
+extra D is line col o
+extra D is row 4
 extra E is in C|E
-extra E is sees n
-extra F is not sees r
-extra H is in D
-solution A=1:6:7 B=1:7:2 C=1:8:8 D=1:9:6 E=1:4:1 F=1:5:3 G=1:1:5 H=1:3:9 V=1:2:4
+extra F is line row z
+solution A=1:2:9 B=1:6:8 C=1:9:4 D=1:4:5 E=1:5:6 F=1:3:7 G=1:1:1 H=1:8:2 V=1:7:3
 ''',
   '''
 case expert-078
@@ -5559,72 +5560,72 @@ solution A=1:8:2 B=1:4:7 C=1:6:5 D=1:9:4 E=1:3:8 F=1:2:3 G=1:1:6 H=1:7:9 V=1:5:1
 ''',
   '''
 case expert-083
-title The Precious Necklace in the Rose Garden
+title The Precious Necklace in the Playground
 setting park
 area A Path
-area B Rose Garden
-area C Cafe
-area D Pond
+area B Lawn
+area C Pond
+area D Cafe
 area E Playground
-area F Lawn
+area F Rose Garden
+area G Stream
 kind u block bush
-kind y block rose bush
-kind m block flower bed
-kind t block table
-kind c sit chair
-kind b sit boat
-kind v block duck
-kind s sit slide
-kind n sit bench
 kind h block hedge
-kind l sit long bench
+kind n sit bench
+kind d sit raft
+kind v block duck
+kind k block counter
+kind w sit swing
+kind y block rose bush
+kind 0 sit plank bridge
 grid Park 9 9
-F.. F.. Fl5 F.. C.. C.. Db2 D.. D..
-F.. F.. Fl5 F.. C.. Cc. Db2 D.. D..
-F.. F.. Fl5 Fn. C.. Ct. D.. Dv. Dv.
-F.. Fn. F.. F.. C.. C.. D.. D.. D..
-A.. A.. A.. A.. A.. Au. A.. A.. Au.
-B.. B.. B.. B.. B.. E.. E.. E.. E..
-B.. B.. Bm1 Bm1 By. E.. E.. E.. En.
-B.. B.. B.. Bm1 B.. Es3 Es3 E.. E..
-B.. B.. B.. B.. B.. E.. E.. Eh4 Eh4
-open Park 4 5 S door
-open Park 1 5 N window
-open Park 1 6 E window
-open Park 3 6 E window
-person A Anna f hat,glasses,scarf
-person B Ben m hat,scarf
-person C Cora f
-person D Dana f hat,scarf
-person E Eva f scarf
-person F Faye f scarf
-person G Gus m hat,glasses,scarf
-person H Hana f
-silent V Vera f
-clue A offset C 3 *
-clue B only beside h
-clue C others scarf 1
-clue D with G
-clue D is line col l
-clue E is in E|F
-clue E is border
-clue F is line col v
-clue G offset A * -1
-clue H is in C|D
-clue * count 1 on b
-clue * group m not border
-extra A is sees u
-extra A is not border
-extra B is not sees n
-extra C is beside l
-extra C is line row b
-extra D is in B
-extra E is in C|F
-extra F is sees v
-extra F is line col n
-extra G is line col m
-extra H is on b
-solution A=1:5:5 B=1:8:8 C=1:2:2 D=1:9:3 E=1:3:1 F=1:4:9 G=1:6:4 H=1:1:7 V=1:7:6
+C.. Cv. C.. C.. C.. F.. F.. F.. F..
+C.. Cv. C.. C.. C.. Fy. F.. F.. F..
+Cd2 Cd2 C.. C.. C.. F.. F.. Fy. F..
+G.. G.. G.. G.. G.. G0. G.. G0. G..
+A.. A.. Au. A.. A.. A.. A.. Au. A..
+B.. B.. B.. B.. D.. Dk3 E.. E.. Eh4
+Bn. Bn. B.. B.. D.. Dk3 E.. E.. Eh4
+B.. B.. B.. B.. D.. D.. E.. E.. E..
+B.. B.. Bh1 Bh1 D.. D.. Ew. E.. E..
+open Park 6 5 N door
+open Park 6 5 W window
+open Park 8 5 W window
+open Park 9 6 S window
+person A Adam m hat,glasses
+person B Ben m
+person C Cora f hat,glasses
+person D Dana f hat,glasses,scarf
+person E Eva f hat
+person F Finn m glasses
+person G Gina f scarf
+person H Hana f hat
+silent V Vanda f
+clue A dir D 1 0
+clue B is sees 0
+clue B is line col d
+clue C others m 1
+clue C is not sees k
+clue D offset G * -1
+clue E is line col y
+clue E offset H -2 *
+clue F is col 1
+clue F is not beside n
+clue G is row 7
+clue G is in A|D
+clue H is in A
+clue * more B C
+clue * group f not border
+extra A is in E
+extra A is sees h
+extra C is in B|F
+extra D is line col h
+extra D is in C|F
+extra E is in D|F
+extra F is in B|G
+extra H is beside u
+extra H is not border
+solution A=1:6:8 B=1:4:2 C=1:8:3 D=1:2:4 E=1:3:6 F=1:9:1 G=1:7:5 H=1:5:7 V=1:1:9
 ''',
   '''
 case expert-084
@@ -5860,65 +5861,69 @@ case expert-087
 title The Wonderful Gold Coin in the Cabin
 setting forest
 area A Path
-area B Cave
+area B Clearing
 area C Lake
-area D Clearing
-area E Cabin
-area F Pines
-kind k block rock
-kind v block big rock
+area D Cabin
+area E Pines
+area F Cave
+kind n sit fallen tree
+kind p sit picnic blanket
+kind u block bush
 kind l sit log
-kind a sit canoe
-kind i sit raft
-kind f block fence
-kind d sit bed
+kind b sit boat
+kind k block rock
+kind m sit corner bench
+kind h block candle
 kind e block pine tree
 grid Forest 9 9
-D.. D.. D.. D.. B.. B.. Ci3 C.. C..
-D.. D.. Dl. D.. B.. B.. Ci3 C.. C..
-D.. D.. Dk. Dl. B.. B.. C.. C.. C..
-D.. Df4 Df4 Df4 B.. Bl. C.. C.. C..
-D.. D.. D.. D.. Bv1 Bv1 C.. Ca2 Ca2
-D.. D.. D.. D.. B.. B.. C.. Ck. C..
-A.. A.. A.. A.. A.. Ak. A.. A.. Ak.
-Fe. F.. F.. F.. F.. Ed5 E.. E.. E..
-F.. F.. F.. Fe. F.. Ed5 E.. E.. E..
-open Forest 6 5 S door
-open Forest 8 7 N door
-open Forest 1 5 W window
-open Forest 3 6 E window
-open Forest 6 6 S window
-open Forest 8 6 W window
-open Forest 8 8 N window
-open Forest 9 8 S window
-person A Adam m
-person B Bea f glasses
-person C Cora f
+E.. E.. E.. E.. E.. D.. D.. D.. D..
+E.. E.. E.. Ee. E.. D.. D.. D.. Dm5
+E.. E.. E.. Ee. E.. D.. Dh. Dm5 Dm5
+A.. An1 An1 An1 A.. A.. A.. A.. A..
+Ck. C.. C.. Fh. F.. B.. Bp3 B.. B..
+C.. C.. C.. F.. Fk. B.. Bp3 B.. B..
+Cb4 Cb4 C.. F.. F.. Bu. B.. Bp2 B..
+C.. C.. C.. F.. F.. B.. Bu. Bp2 B..
+Ck. C.. C.. F.. Fk. Bl. B.. B.. B..
+open Forest 3 6 S door
+open Forest 5 5 N door
+open Forest 1 6 W window
+open Forest 1 7 N window
+open Forest 1 9 E window
+open Forest 5 4 N window
+open Forest 7 5 E window
+open Forest 9 5 E window
+person A Anna f hat,scarf
+person B Bea f glasses,scarf
+person C Cora f hat,scarf
 person D Dan m hat
-person E Eva f scarf
+person E Eva f hat,glasses,scarf
 person F Finn m glasses
-person G Gus m hat,glasses,scarf
-person H Hugo m scarf
-silent V Vince m
-clue A dist C 8
-clue B is beside i
-clue C is in A
-clue D is in A|E
-clue E is beside k
-clue F is row 2
-clue G is row 3
-clue H is col 2
-clue * group hat border
-extra A is sees a
-extra B is line col a
-extra C is line col l
-extra D is line col v
-extra D is line row e
-extra E is col 7
+person G Gus m scarf
+person H Hugo m
+silent V Vlad m
+clue A dist E 6
+clue A is line col u
+clue B others glasses 1
+clue B is line row m
+clue C offset B * 2
+clue D is border
+clue D is sees b
+clue E is line row k
+clue E notwith D
+clue E is not areacorner
+clue F is not beside k
+clue G only on p
+clue H is in E|F
+clue H is line row b
+extra A is not sees l
+extra B is line col k
+extra C is not sees e
+extra C is not sees m
+extra F is line col b
 extra F is in B|E
-extra G is border
-extra H is in C|F
-solution A=1:4:9 B=1:1:8 C=1:7:4 D=1:9:6 E=1:6:7 F=1:2:5 G=1:3:1 H=1:8:2 V=1:5:3
+extra G is line col m
+solution A=1:3:6 B=1:2:5 C=1:4:7 D=1:9:2 E=1:6:9 F=1:1:1 G=1:8:8 H=1:7:4 V=1:5:3
 ''',
   '''
 case expert-088
@@ -6001,71 +6006,73 @@ title The Special Key in the Field
 setting farm
 area A Yard
 area B Field
-area C Barn
-area D Orchard
-area E House
+area C Orchard
+area D House
+area E Barn
 area F Pond
+area G Stream
+kind f block fence
+kind i block log pile
 kind n sit wagon
-kind h sit hay bale
-kind z block hedge
-kind o block cow
 kind x block apple tree
-kind y block crate
-kind t block table
+kind p sit picnic blanket
+kind s sit sofa
 kind c sit chair
+kind h sit hay bale
+kind a sit tractor
+kind 0 block candle
 kind k block rock
-kind v block reeds
+kind 2 sit plank bridge
+seat a
 grid Farm 9 9
-Co. C.. C.. Cn3 C.. Ec. E.. E.. E..
-C.. C.. C.. Cn3 C.. Et. E.. E.. E..
-A.. A.. A.. A.. A.. A.. A.. Ah. A..
-A.. An1 An1 A.. Ah. A.. A.. A.. A..
-B.. B.. B.. Dz4 Dy. D.. F.. F.. F..
-B.. B.. B.. Dz4 D.. Dx. F.. F.. F..
-Bo. B.. B.. D.. D.. Dx. Fk. Fk. F..
-Bz2 B.. B.. D.. D.. D.. Fv5 Fv5 F..
-Bz2 B.. B.. D.. D.. D.. Fv5 F.. F..
-open Farm 2 5 S door
-open Farm 2 9 S door
-open Farm 1 1 W window
-open Farm 1 2 N window
-open Farm 2 3 S window
-open Farm 1 8 N window
-open Farm 1 9 N window
-open Farm 2 6 S window
-person A Anna f hat,scarf
-person B Bea f
-person C Cora f
-person D Dan m
-person E Eva f glasses,scarf
-person F Faye f hat,glasses,scarf
-person G Gus m
-person H Hana f
-silent V Victor m
-clue A dir H 1 -1
-clue B is not sees x
-clue B is not sees z
-clue C is not in E
-clue D is line col k
-clue E offset D 1 *
-clue F is beside v x2
-clue F dist A 9
-clue G only beside o
-clue H with C
-clue H is line row n
-clue H is border
-clue * more B F
-extra A is not sees h
-extra A is in B|C
+B.. Bn3 B.. C.. C.. C.. Fk. Fk. F..
+B.. Bn3 B.. C.. C.. Cx. F.. F.. F..
+B.. B.. B.. Cp4 Cp4 C.. F.. F.. F..
+G.. G2. G.. G2. G.. G.. G.. G.. G..
+A.. Af1 Af1 Af1 Ai2 Ai2 Ai2 A.. A..
+A.. A.. A.. A.. A.. A.. A.. A.. A..
+E.. E.. E.. E.. Ea6 Dc. D.. D.. D..
+Eh. E.. E0. E.. Ea6 Ds5 D.. D.. D..
+E.. E.. E.. E.. Eh. Ds5 D.. D.. D..
+open Farm 7 3 N door
+open Farm 7 9 N door
+open Farm 7 7 N window
+open Farm 7 9 E window
+open Farm 9 6 S window
+open Farm 7 4 N window
+open Farm 9 1 S window
+open Farm 9 2 S window
+person A Adam m glasses
+person B Ben m
+person C Carl m hat
+person D Dana f scarf
+person E Eva f
+person F Finn m
+person G Gina f hat
+person H Hana f hat
+silent V Vera f
+clue A alonewith G
+clue A is line row p
+clue B dist F 5
+clue C is line col a
+clue D is in C|E
+clue E is front window
+clue F offset G 3 -1
+clue F is line row 2
+clue G is not sees p
+clue H is in A|C
+clue H is not areacorner
+extra A is in C|F
 extra B is in D
-extra C is not sees k
-extra C is not sees y
-extra D is in B|E
-extra D is col 7
-extra E is sees n
-extra E is line row t
-extra G is in B|F
-solution A=1:5:3 B=1:8:5 C=1:3:6 D=1:1:7 E=1:2:2 F=1:9:8 G=1:6:1 H=1:4:9 V=1:7:4
+extra B is col 6
+extra C is sees p
+extra D is sees 0
+extra D is not sees h
+extra E is in E
+extra F is line col k
+extra G only beside k
+extra H is in A
+solution A=1:3:7 B=1:7:6 C=1:2:5 D=1:8:4 E=1:9:2 F=1:4:8 G=1:1:9 H=1:6:3 V=1:5:1
 ''',
   '''
 case expert-090
@@ -6438,71 +6445,68 @@ solution A=1:3:5 B=1:2:1 C=1:7:7 D=1:5:4 E=1:9:9 F=1:1:3 G=1:8:2 H=1:4:6 V=1:6:8
 ''',
   '''
 case expert-095
-title The Special Pocket Watch in the Path
+title The Special Pocket Watch in the Cafe
 setting park
 area A Path
-area B Playground
-area C Pond
-area D Lawn
-area E Rose Garden
+area B Lawn
+area C Rose Garden
+area D Playground
+area E Pond
 area F Cafe
-kind a block fence
-kind s sit slide
-kind n sit bench
-kind q block reeds
-kind x block rock
-kind u block bush
+area G Stream
 kind h block hedge
+kind u block bush
 kind y block rose bush
-kind m block flower bed
-kind t block table
-kind c sit chair
+kind g sit seesaw
+kind w sit swing
+kind b sit boat
+kind z block corner cafe counter
+kind 0 sit plank bridge
 grid Park 9 9
-Cq3 C.. C.. F.. F.. D.. D.. D.. Du.
-Cq3 Cq3 C.. F.. F.. D.. D.. D.. D..
-C.. C.. C.. F.. F.. Da4 Da4 Da4 D..
-C.. C.. C.. F.. Ft. D.. Du. Dh5 Dh5
-Cx. C.. C.. F.. Fc. D.. D.. D.. D..
-A.. A.. A.. A.. A.. Aa1 Aa1 Aa1 A..
-E.. E.. E.. E.. E.. B.. B.. B.. B..
-E.. E.. E.. Em6 E.. Bn. B.. B.. B..
-E.. E.. Em6 Em6 Ey. Bs2 Bs2 B.. B..
-open Park 5 4 S door
-open Park 1 5 N window
-open Park 1 5 E window
-open Park 3 4 W window
-person A Anna f
-person B Ben m scarf
-person C Carl m
-person D Dan m hat
-person E Eli m
-person F Faye f hat
-person G Gina f hat
-person H Hugo m hat,scarf
-silent V Victor m
-clue A offset G -1 -2
-clue B dir A 0 1
-clue B is beside u
-clue C is in C|E
-clue D is line col m
-clue E is on c
-clue F is line row q
-clue F with C
-clue G is not sees h
-clue H dir G 1 0
-clue H is areacorner
-extra A is in B|F
-extra A is line col a
-extra B is line col h
-extra C is beside q
-extra C is not border
-extra D is in A|E
-extra D is in A|F
-extra F is in A|C
-extra G is not sees u
-extra G is not sees t
-extra H is in B|E
-solution A=1:7:7 B=1:1:8 C=1:3:2 D=1:6:4 E=1:5:5 F=1:2:3 G=1:8:9 H=1:9:1 V=1:4:6
+C.. C.. G.. A.. B.. B.. B.. B.. Bh2
+Cy. C.. G0. A.. B.. B.. B.. B.. Bh2
+C.. Cy. G.. A.. B.. B.. B.. B.. B..
+C.. C.. G0. A.. B.. B.. Bu. B.. Bu.
+C.. C.. G.. A.. F.. F.. F.. Fz5 F..
+E.. E.. G.. A.. F.. F.. Fz5 Fz5 F..
+Eb4 Eb4 G.. Ah1 D.. D.. Dw. Dw. D..
+E.. E.. G.. Ah1 D.. D.. D.. Dg3 Dg3
+E.. E.. G.. A.. D.. D.. D.. D.. D..
+open Park 6 5 W door
+open Park 5 5 W window
+open Park 5 9 E window
+open Park 6 8 S window
+person A Anna f hat,glasses
+person B Bea f scarf
+person C Cora f hat,glasses,scarf
+person D Dana f hat,glasses
+person E Eva f hat
+person F Finn m hat,glasses
+person G Gus m
+person H Hugo m scarf
+silent V Vicky f
+clue A dir C -1 -1
+clue A is not beside y
+clue B dir G -1 0
+clue B is col 7
+clue C is in A|B
+clue D is front door
+clue E is row 8
+clue F only beside w
+clue F is not beside g
+clue G is in B|G
+clue G is row 4
+clue H others hat 1
+clue H is line col z
+clue * count 1 on 0
+clue * more D F
+extra A is line row h
+extra B is sees u
+extra C is line row z
+extra E is line col b
+extra F is line row b
+extra H is not sees u
+solution A=1:1:2 B=1:2:7 C=1:5:4 D=1:6:5 E=1:8:1 F=1:7:6 G=1:4:3 H=1:9:8 V=1:3:9
 ''',
   '''
 case expert-096
@@ -6737,76 +6741,78 @@ solution A=1:4:3 B=1:2:8 C=1:3:6 D=1:8:1 E=1:7:9 F=1:1:2 G=1:6:5 H=1:5:7 V=1:9:4
 ''',
   '''
 case expert-099
-title The Wonderful Key in the Path
+title The Wonderful Key in the Cabin
 setting forest
 area A Path
-area B Lake
-area C Clearing
-area D Cave
+area B Pines
+area C Cave
+area D Clearing
 area E Cabin
-area F Pines
-kind f block fence
-kind q block duck
-kind b sit boat
-kind p sit picnic blanket
-kind u block bush
+area F Lake
+area G Stream
 kind k block rock
-kind v block big rock
-kind h block candle
-kind d sit bed
-kind c sit chair
 kind e block pine tree
-kind n sit fallen tree
+kind g block log pile
+kind v block big rock
+kind p sit picnic blanket
+kind l sit log
+kind o block long table
+kind c sit chair
+kind t block table
+kind i sit raft
+kind q block duck
+kind z sit plank bridge
 grid Forest 9 9
-F.. F.. F.. F.. F.. E.. E.. E.. Ec.
-F.. Fe. F.. Fe. F.. E.. E.. E.. Ed5
-F.. F.. Fn6 Fn6 Fn6 E.. E.. E.. Ed5
-A.. A.. Af1 Af1 Af1 A.. A.. A.. A..
-C.. C.. C.. C.. D.. D.. B.. B.. B..
-C.. C.. Cp3 C.. D.. D.. Bq. B.. B..
-C.. C.. Cp3 Cu. Dv4 Dv4 Bb2 Bq. B..
-C.. Ck. C.. Cu. D.. D.. Bb2 B.. B..
-C.. C.. C.. C.. Dh. D.. B.. B.. B..
-open Forest 3 6 S door
-open Forest 5 6 N door
-open Forest 6 5 W window
-open Forest 6 6 E window
-open Forest 9 6 S window
-open Forest 1 6 N window
-open Forest 1 6 W window
-open Forest 1 7 N window
-person A Adam m
-person B Bea f glasses
-person C Cora f
-person D Dana f glasses
-person E Eli m scarf
-person F Finn m
-person G Gina f hat,glasses
+Fq. F.. G.. A.. B.. B.. B.. B.. B..
+F.. Fi5 G.. A.. B.. Be. B.. B.. B..
+F.. Fi5 G.. A.. B.. B.. B.. B.. B..
+F.. F.. G.. A.. B.. Bg1 Bg1 Bg1 B..
+Dl. Dp3 G.. A.. C.. C.. Cv2 Cv2 C..
+D.. Dp3 G.. A.. C.. C.. C.. C.. Ck.
+D.. D.. Gz. A.. E.. E.. Et. Ec. E..
+D.. D.. G.. Ak. E.. E.. Ec. Eo4 Eo4
+D.. D.. Gz. Ak. E.. E.. E.. E.. E..
+open Forest 6 5 W door
+open Forest 7 5 W door
+open Forest 5 5 N window
+open Forest 5 7 N window
+open Forest 5 9 N window
+open Forest 8 9 E window
+open Forest 9 5 W window
+open Forest 9 9 S window
+person A Adam m hat
+person B Bea f scarf
+person C Carl m
+person D Dana f
+person E Eli m hat
+person F Finn m hat
+person G Gus m hat,glasses
 person H Hugo m
-silent V Val m
-clue A is not sees b
-clue A is line col d
-clue B is beside p
-clue C is line row e
-clue C is line col h
-clue D dir H -1 1
-clue E is in A|C
-clue E dist G 5
-clue F only on n
-clue F is line col p
-clue G is front window
-clue G is areacorner
-clue H others f 0
-clue * count 0 on b
-extra A is not sees q
-extra B is not sees u
-extra B is line row q
-extra D is in E|F
-extra D is not sees v
-extra E is sees p
-extra G is not sees n
-extra H is sees f
-solution A=1:5:9 B=1:7:2 C=1:2:5 D=1:1:7 E=1:6:4 F=1:3:3 G=1:9:6 H=1:4:1 V=1:8:8
+silent V Vince m
+clue A only beside c
+clue B is not sees o
+clue C offset H * 1
+clue C is in C
+clue D offset E * -1
+clue E dir D 1 1
+clue F others m 0
+clue F is beside p
+clue G is not in E
+clue G is line row z
+clue H is sees e
+clue * group f border
+clue * count 0 on l
+extra A is not sees k
+extra B is in A|E
+extra B is in C|E
+extra C is front window
+extra D is in F
+extra E is not sees v
+extra E is not sees e
+extra F is line row p
+extra G is line row c
+extra H is line col v
+solution A=1:8:6 B=1:9:5 C=1:5:9 D=1:1:2 E=1:4:3 F=1:6:1 G=1:7:4 H=1:2:8 V=1:3:7
 ''',
   '''
 case expert-100
@@ -6888,73 +6894,66 @@ solution A=1:1:2 B=1:5:6 C=1:3:4 D=1:8:9 E=1:4:7 F=1:7:8 G=1:9:1 H=1:2:3 V=1:6:5
 ''',
   '''
 case expert-101
-title The Lucky Ruby in the Orchard
+title The Lucky Ruby in the Yard
 setting farm
 area A Yard
-area B House
-area C Barn
-area D Orchard
-area E Pond
-area F Field
+area B Field
+area C House
+area D Barn
+area E Orchard
+area F Pond
+kind n sit wagon
 kind u block trough
-kind h sit hay bale
-kind c sit chair
-kind w block wardrobe
-kind r block ladder
+kind g block pig
+kind f block fence
+kind q sit corner bench
 kind x block apple tree
-kind z block hedge
-kind k block rock
 kind e block duck
+kind v block reeds
 grid Farm 9 9
-E.. E.. E.. B.. B.. B.. C.. Cr4 C..
-E.. E.. Ee. B.. B.. B.. C.. Cr4 C..
-E.. Ek. E.. B.. Bw3 Bw3 C.. Cr4 C..
-E.. Ee. E.. Bc. B.. B.. C.. Ch. C..
-E.. E.. Ek. B.. B.. Bc. C.. C.. C..
-A.. A.. A.. Ah. A.. A.. A.. A.. Au1
-A.. A.. Ah. A.. Au2 Au2 A.. A.. Au1
-Dx. D.. Dz5 Dz5 Fh. F.. F.. F.. F..
-D.. D.. D.. D.. Fu6 Fu6 F.. F.. F..
-open Farm 5 5 S door
-open Farm 5 8 S door
-open Farm 1 4 W window
-open Farm 1 5 N window
-open Farm 5 6 S window
-open Farm 1 7 N window
-open Farm 2 9 E window
-open Farm 5 9 E window
-person A Anna f hat,glasses
-person B Bea f scarf
-person C Cora f
-person D Dan m glasses
-person E Eva f glasses,scarf
-person F Finn m
-person G Gus m hat
-person H Hugo m glasses
-silent V Viola f
-clue A only beside z
-clue B is col 7
-clue B is not border
-clue C others f 1
-clue C is line row w
-clue D is line col z
-clue E dist G 4
-clue E is in E|F
-clue F is beside h
-clue G others m 1
-clue G is beside c
-clue H with B
-extra A is line col h
-extra B is in A|C
-extra C is sees r
-extra D is not sees h
-extra D is not sees k
-extra E is sees u
-extra F is in A|D
-extra F is not sees w
-extra G is line row k
-extra H is in C|D
-solution A=1:9:3 B=1:2:7 C=1:3:9 D=1:1:4 E=1:8:6 F=1:7:2 G=1:5:5 H=1:4:8 V=1:6:1
+B.. B.. B.. C.. C.. C.. F.. Fe. F..
+B.. B.. B.. C.. C.. C.. F.. Fv6 Fv6
+Bf3 Bf3 Bf3 Cq4 Cq4 C.. F.. F.. Fv6
+B.. B.. B.. Cq4 C.. C.. F.. F.. F..
+A.. A.. A.. Au2 An1 A.. A.. A.. A..
+A.. A.. A.. Au2 An1 Ag. Ag. A.. A..
+E.. E.. E.. E.. D.. D.. D.. D.. D..
+E.. E.. E.. E.. D.. D.. D.. Dg. D..
+Ex. E.. Ex. E.. Dg. D.. Du5 Du5 D..
+open Farm 4 6 S door
+open Farm 7 9 N door
+open Farm 1 6 E window
+open Farm 3 4 W window
+open Farm 4 4 S window
+open Farm 7 8 N window
+open Farm 7 9 E window
+open Farm 9 5 W window
+person A Anna f glasses
+person B Ben m
+person C Cora f scarf
+person D Dan m
+person E Eva f hat
+person F Finn m glasses
+person G Gina f hat,glasses
+person H Hana f
+silent V Vanda f
+clue A is in B
+clue B dist E 9
+clue C is beside g
+clue C is row 5
+clue D is line col u
+clue E is in C
+clue F dist C 7
+clue G is sees f
+clue G is corner
+clue H only beside q
+clue H is line row q
+extra A is row 2
+extra B is front door
+extra D is in A|E
+extra E is front window
+extra F is sees x
+solution A=1:2:2 B=1:7:9 C=1:5:7 D=1:6:8 E=1:3:4 F=1:8:3 G=1:1:1 H=1:4:5 V=1:9:6
 ''',
   '''
 case expert-102
@@ -7342,65 +7341,65 @@ case expert-107
 title The Unlucky Gold Coin in the Cafe
 setting park
 area A Path
-area B Cafe
-area C Lawn
-area D Rose Garden
-area E Pond
-area F Playground
-kind h block hedge
-kind n sit bench
-kind t block table
-kind c sit chair
-kind u block bush
+area B Rose Garden
+area C Playground
+area D Cafe
+area E Lawn
+area F Pond
+area G Stream
+kind l sit long bench
 kind y block rose bush
-kind v block duck
-kind x block rock
+kind n sit bench
 kind w sit swing
+kind k block counter
+kind a block fence
+kind b sit boat
+kind x block rock
+kind 0 sit plank bridge
 grid Park 9 9
-D.. D.. D.. D.. D.. F.. F.. Fh5 Fh5
-Dh4 D.. D.. D.. D.. F.. F.. Fh5 F..
-Dh4 D.. D.. Dy. D.. F.. Fw. F.. F..
-A.. A.. An. Ah1 Ah1 A.. A.. A.. A..
-C.. C.. C.. C.. B.. B.. E.. E.. E..
-C.. C.. Cu. Ch2 B.. B.. E.. E.. E..
-C.. C.. C.. Ch2 B.. B.. Ev. Ex. E..
-C.. Ch3 Ch3 C.. B.. Bt. E.. Ev. E..
-C.. C.. C.. C.. B.. Bc. Ex. E.. E..
-open Park 5 6 N door
-open Park 6 5 W window
-open Park 8 5 W window
-open Park 9 6 S window
-person A Anna f
-person B Ben m glasses
-person C Cora f
-person D Dan m
-person E Eli m hat
-person F Finn m
-person G Gus m
-person H Hana f glasses,scarf
-silent V Vlad m
-clue A dist D 6
-clue A alonewith F
-clue B only beside y
-clue C is not beside w
-clue D dir C 1 1
+F.. F.. F.. F.. F.. B.. B.. B.. By.
+F.. F.. F.. F.. F.. Bn. B.. B.. By.
+Fx. Fb4 Fb4 Fx. F.. B.. B.. B.. B..
+G.. G.. G.. G.. G.. G0. G.. G0. G..
+A.. A.. A.. A.. Al1 Al1 Al1 A.. A..
+Cn. C.. C.. D.. D.. E.. E.. En. E..
+C.. C.. C.. D.. D.. E.. E.. E.. E..
+C.. C.. Cn. D.. Dk2 E.. E.. E.. En.
+Cw. Cw. C.. D.. Dk2 E.. Ea3 Ea3 Ea3
+open Park 6 4 N door
+open Park 6 5 N window
+open Park 6 5 E window
+open Park 7 5 E window
+person A Adam m
+person B Bea f hat
+person C Carl m hat
+person D Dana f
+person E Eva f scarf
+person F Finn m hat,glasses
+person G Gus m glasses
+person H Hugo m glasses
+silent V Victor m
+clue A dir D 0 -1
+clue A dist B 3
+clue B only on b
+clue C dir F -1 -1
+clue C is line row 0
+clue D alone
+clue D is not sees n
 clue D is row 7
-clue E offset G 2 -3
-clue F is in C|E
-clue G is beside h
-clue H only beside u
-extra A is line col w
-extra B is line row w
-extra C is not sees c
-extra C is not sees w
-extra D is in A|C
-extra E is sees t
-extra E is line col c
-extra F is beside v
-extra G is in E|F
-extra G is border
-extra H is line col u
-solution A=1:8:7 B=1:3:5 C=1:6:1 D=1:7:2 E=1:4:6 F=1:9:8 G=1:2:9 H=1:5:3 V=1:1:4
+clue E is row 5
+clue F is beside n
+clue G is not areacorner
+clue H is in D|G
+clue H is not sees k
+extra A is in E|F
+extra C is not border
+extra E is border
+extra F is in E
+extra G is in B|E
+extra G is line row y
+extra H is in D
+solution A=1:2:1 B=1:3:3 C=1:4:5 D=1:7:2 E=1:5:9 F=1:8:8 G=1:1:7 H=1:6:4 V=1:9:6
 ''',
   '''
 case expert-108
@@ -7481,7 +7480,7 @@ solution A=1:9:3 B=1:8:8 C=1:6:1 D=1:4:6 E=1:3:4 F=1:5:2 G=1:2:9 H=1:7:5 V=1:1:7
 ''',
   '''
 case expert-109
-title The Lucky Key in the Hall
+title The Lucky Key in the Garden
 setting home
 area A Garden
 area B Hall
@@ -7629,74 +7628,71 @@ solution A=1:7:5 B=1:4:2 C=1:1:6 D=1:6:8 E=1:5:1 F=1:2:7 G=1:9:9 H=1:3:4 V=1:8:3
 ''',
   '''
 case expert-111
-title The Unlucky Ruby in the Clearing
+title The Unlucky Ruby in the Path
 setting forest
 area A Path
-area B Lake
-area C Pines
-area D Clearing
+area B Pines
+area C Lake
+area D Cabin
 area E Cave
-area F Cabin
-kind l sit log
-kind b sit boat
+area F Clearing
+kind n sit fallen tree
 kind e block pine tree
 kind g block log pile
-kind n sit fallen tree
-kind v block big rock
+kind l sit log
+kind b sit boat
+kind q block duck
 kind w block wardrobe
-kind h block candle
+kind v block big rock
 grid Forest 9 9
-B.. B.. B.. E.. E.. C.. Cg2 C.. C..
-B.. B.. B.. E.. E.. C.. Cg2 Ce. C..
-B.. B.. B.. Ev4 Ev4 C.. Cg2 C.. C..
-Bb1 Bb1 B.. E.. E.. C.. C.. C.. C..
-A.. A.. A.. Al. A.. A.. A.. A.. Al.
-D.. D.. D.. D.. D.. F.. Fw5 F.. Fh.
-D.. D.. D.. D.. D.. Fh. Fw5 F.. F..
-Dn3 Dn3 Dn3 D.. Dl. F.. F.. F.. F..
-D.. D.. D.. D.. Dl. F.. F.. F.. F..
-open Forest 4 5 S door
-open Forest 6 8 N door
-open Forest 1 4 N window
-open Forest 2 5 E window
-open Forest 4 5 E window
-open Forest 6 6 W window
-open Forest 7 6 W window
-open Forest 9 7 S window
-person A Anna f
-person B Ben m glasses
-person C Cora f scarf
-person D Dana f scarf
-person E Eva f hat
-person F Faye f glasses
-person G Gus m scarf
-person H Hana f hat,glasses
+F.. F.. F.. F.. F.. D.. D.. D.. D..
+Fn6 Fn6 Fn6 F.. F.. D.. D.. D.. D..
+F.. F.. F.. F.. F.. D.. Dw4 Dw4 D..
+A.. A.. A.. A.. A.. An1 An1 An1 A..
+Cq. C.. C.. E.. E.. B.. B.. B.. B..
+C.. C.. C.. E.. E.. Bl. B.. B.. B..
+C.. C.. C.. Ev5 Ev5 Bg2 Bg2 Bg2 Bl.
+C.. Cb3 Cb3 E.. E.. Be. B.. B.. B..
+C.. C.. C.. E.. E.. B.. B.. B.. Be.
+open Forest 3 9 S door
+open Forest 5 4 N door
+open Forest 1 8 N window
+open Forest 2 6 W window
+open Forest 2 9 E window
+open Forest 6 5 E window
+open Forest 7 4 W window
+open Forest 9 4 S window
+person A Anna f scarf
+person B Ben m glasses,scarf
+person C Cora f
+person D Dan m
+person E Eva f scarf
+person F Faye f scarf
+person G Gus m
+person H Hana f glasses,scarf
 silent V Val m
-clue A offset F -3 2
-clue A is beside v
-clue B is not beside h
-clue C is areacorner
-clue D is in E|F
-clue E is sees h
-clue E alonewith H
-clue F dir C 0 -1
-clue G is beside h
-clue H dir E -1 0
-clue H is border
-clue * count 1 on b
-extra A is sees g
-extra B is not sees l
-extra B is not sees n
-extra C is row 1
-extra C is in B|C
-extra D is in A|F
-extra D is not sees h
-extra E is in C|D
-extra F only beside l
-extra G is line col h
-extra G is not border
-extra H is line col n
-solution A=1:2:5 B=1:4:2 C=1:1:9 D=1:9:7 E=1:7:4 F=1:5:3 G=1:8:6 H=1:6:1 V=1:3:8
+clue A is line row n
+clue B alonewith H
+clue B is col 8
+clue C dir G 1 1
+clue C offset G * 2
+clue D dir A 1 1
+clue D is in D
+clue E is front door
+clue F others any 2
+clue F is on b
+clue G notwith D
+clue H is not sees g
+clue H is row 9
+extra A is in E|F
+extra B is in B|E
+extra C is row 7
+extra D is beside w
+extra E is in A|F
+extra G is in B|C
+extra G is in C|E
+extra H is not sees q
+solution A=1:2:5 B=1:5:8 C=1:7:3 D=1:3:9 E=1:4:4 F=1:8:2 G=1:6:1 H=1:9:6 V=1:1:7
 ''',
   '''
 case expert-112
@@ -7774,56 +7770,54 @@ solution A=1:2:4 B=1:9:5 C=1:6:1 D=1:5:3 E=1:1:9 F=1:7:8 G=1:3:6 H=1:8:7 V=1:4:2
 ''',
   '''
 case expert-113
-title The Beloved Necklace in the Barn
+title The Beloved Necklace in the Field
 setting farm
 rule liar
 area A Yard
-area B Barn
-area C House
+area B Orchard
+area C Barn
 area D Pond
-area E Field
-area F Orchard
-kind g block pig
-kind z block hedge
-kind s sit sofa
-kind e block duck
-kind a sit tractor
+area E House
+area F Field
+area G Stream
+kind n sit wagon
 kind x block apple tree
-seat a
+kind u block trough
+kind d sit boat
+kind b sit bed
+kind h sit hay bale
+kind 2 sit plank bridge
 grid Farm 7 7
-E.. E.. E.. Ea3 D.. D.. D..
-E.. E.. E.. Ea3 D.. De. D..
-A.. Az1 Az1 A.. A.. A.. A..
-A.. Az1 A.. A.. A.. A.. Ag.
-Fx. F.. B.. B.. B.. C.. Cs2
-F.. F.. B.. Bg. B.. C.. Cs2
-F.. F.. B.. Bg. B.. C.. C..
-open Farm 5 5 N door
-open Farm 5 6 N door
-open Farm 5 4 N window
-open Farm 7 3 S window
+F.. Fh. G2. A.. B.. B.. Bx.
+F.. F.. G.. An1 B.. Bx. B..
+F.. F.. G.. An1 C.. Cu2 C..
+F.. Fh. G2. A.. C.. Cu2 C..
+D.. Dd3 G.. A.. C.. C.. C..
+D.. Dd3 G.. A.. E.. E.. Eb4
+D.. D.. G.. A.. E.. E.. Eb4
+open Farm 5 5 W door
+open Farm 7 5 W door
+open Farm 3 5 W window
+open Farm 3 7 E window
+open Farm 4 5 W window
+open Farm 6 5 W window
 open Farm 7 5 S window
-open Farm 5 7 E window
-open Farm 6 7 E window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-person D Dan m
+person D Dana f
 person E Eli m
-person F Finn m
-silent V Val m
-clue A is col 5
-clue B dist A 8
-clue B with C
-clue B is areacorner
-clue C offset F * -3
-clue C is not border
-clue D is border
-clue D is in F
-clue E is in C|F
-clue F is beside a
-clue F is not sees g
-solution A=1:5:5 B=1:1:1 C=1:2:3 D=1:7:2 E=1:6:7 F=1:3:6 V=1:4:4
+person F Faye f
+silent V Vince m
+clue A is col 6
+clue B is in E
+clue B is beside n
+clue C is line col b
+clue D is corner
+clue E offset F -1 -1
+clue E is line row b
+clue F others m 0
+solution A=1:5:6 B=1:4:4 C=1:2:7 D=1:1:1 E=1:6:2 F=1:7:3 V=1:3:5
 ''',
   '''
 case expert-114
@@ -8112,47 +8106,48 @@ setting park
 rule liar
 area A Path
 area B Pond
-area C Playground
-area D Lawn
+area C Lawn
+area D Playground
 area E Rose Garden
 area F Cafe
+area G Stream
 kind u block bush
-kind b sit boat
-kind g sit seesaw
-kind l sit long bench
+kind v block duck
+kind n sit bench
+kind w sit swing
 kind y block rose bush
-kind o block long table
+kind t block table
 kind c sit chair
+kind 0 sit plank bridge
 grid Park 7 7
-B.. B.. B.. B.. E.. E.. Ey.
-B.. B.. Bb1 Bb1 E.. Ey. E..
-A.. A.. A.. A.. A.. Au. A..
-D.. D.. D.. F.. F.. C.. C..
-Dl3 Du. D.. Fc. F.. C.. Cg2
-Dl3 D.. D.. Fo4 Fo4 C.. Cg2
-Dl3 D.. D.. F.. F.. C.. C..
-open Park 4 5 N door
-open Park 4 4 W window
-open Park 5 5 E window
-open Park 7 4 W window
+B.. B.. Bv. B.. E.. Ey. E..
+B.. B.. B.. Bv. E.. Ey. E..
+G.. G.. G.. G.. G0. G.. G0.
+A.. A.. Au. A.. Au. A.. A..
+Cn. C.. C.. F.. F.. D.. D..
+C.. C.. Cn. Fc. Ft. D.. Dw.
+C.. C.. C.. F.. F.. D.. D..
+open Park 5 4 N door
+open Park 5 4 W window
+open Park 6 5 E window
+open Park 7 5 E window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
-person D Dan m
-person E Eli m
-person F Faye f
-silent V Val m
-clue A is beside l
-clue B offset A 2 -3
-clue B is in A|F
-clue C is in A|E
-clue C is not beside y
-clue D is in A|B
-clue E is sees l
-clue E only beside u
-clue F is in C|D
-clue * count 1 on l
-solution A=1:2:7 B=1:4:4 C=1:1:5 D=1:3:3 E=1:6:2 F=1:5:6 V=1:7:1
+person D Dana f
+person E Eva f
+person F Finn m
+silent V Viola f
+clue A only beside y
+clue B offset E * 1
+clue B is beside u
+clue C is line col v
+clue D is row 6
+clue E is front window
+clue F is in C
+clue F is corner
+clue * count 1 on n
+solution A=1:2:7 B=1:4:6 C=1:3:4 D=1:6:3 E=1:7:5 F=1:1:1 V=1:5:2
 ''',
   '''
 case expert-120
@@ -8331,51 +8326,51 @@ title The Special Necklace in the Path
 setting forest
 rule liar
 area A Path
-area B Lake
-area C Clearing
-area D Cabin
-area E Pines
-area F Cave
-kind k block rock
-kind b sit boat
-kind n sit fallen tree
+area B Cabin
+area C Pines
+area D Lake
+area E Cave
+area F Clearing
+area G Stream
 kind l sit log
-kind h block candle
+kind o block long table
+kind c sit chair
 kind e block pine tree
-kind y block stalagmites
+kind q block duck
+kind v block big rock
+kind f block fence
+kind z sit plank bridge
 grid Forest 7 7
-E.. E.. E.. E.. D.. Dh. D..
-Ee. E.. E.. Ee. Dh. D.. D..
-A.. A.. Ak. A.. A.. Ak. A..
-B.. Bb1 F.. F.. C.. C.. Cn2
-B.. Bb1 F.. F.. C.. C.. Cn2
-B.. B.. F.. Fy3 C.. Cl. Cn2
-B.. B.. Fk. Fy3 C.. C.. C..
-open Forest 2 7 S door
-open Forest 4 4 N door
-open Forest 1 5 W window
-open Forest 2 5 S window
-open Forest 2 6 S window
-open Forest 4 3 W window
-open Forest 5 3 W window
-open Forest 6 4 E window
-person A Anna f
+D.. D.. D.. F.. F.. F.. F..
+Dq. D.. Dq. F.. Ff3 Ff3 Ff3
+G.. G.. G.. Gz. G.. Gz. G..
+Al. A.. A.. A.. Al. A.. A..
+Ce. C.. Ce. E.. E.. B.. Bc.
+C.. C.. C.. E.. E.. B.. Bo1
+C.. C.. C.. Ev2 Ev2 B.. Bo1
+open Forest 5 4 N door
+open Forest 5 6 N door
+open Forest 5 7 E window
+open Forest 6 7 E window
+open Forest 6 4 W window
+open Forest 7 4 S window
+person A Adam m
 person B Bea f
 person C Carl m
 person D Dan m
 person E Eva f
 person F Finn m
-silent V Vanda f
-clue A is sees y
-clue B is beside h
-clue C is corner
-clue D others f 0
-clue E offset B -3 -2
-clue E is in B|F
-clue F is line col k
-clue F is in B|C
-clue F with B
-solution A=1:5:4 B=1:7:5 C=1:1:1 D=1:3:7 E=1:4:3 F=1:6:6 V=1:2:2
+silent V Vlad m
+clue A is in A|B
+clue B only beside e
+clue B is line col l
+clue C is beside q
+clue C dir D -1 1
+clue C with E
+clue D only beside l
+clue E is areacorner
+clue F is line col o
+solution A=1:5:6 B=1:6:1 C=1:1:5 D=1:4:2 E=1:2:4 F=1:3:7 V=1:7:3
 ''',
   '''
 case expert-124
@@ -8434,57 +8429,57 @@ solution A=1:6:3 B=1:1:1 C=1:2:7 D=1:7:6 E=1:5:2 F=1:3:5 V=1:4:4
 ''',
   '''
 case expert-125
-title The Unlucky Pocket Watch in the House
+title The Unlucky Pocket Watch in the Field
 setting farm
 rule liar
 area A Yard
 area B Orchard
-area C Pond
+area C Barn
 area D Field
 area E House
-area F Barn
+area F Pond
 kind a sit tractor
-kind g block pig
+kind i block log pile
 kind x block apple tree
-kind k block rock
-kind n sit wagon
-kind h sit hay bale
-kind w block wardrobe
 kind o block cow
+kind h sit hay bale
+kind t block table
+kind c sit chair
+kind k block rock
 seat a
 grid Farm 7 7
-B.. Bx. Ew3 E.. D.. D.. Dh.
-B.. B.. Ew3 E.. D.. D.. Dn2
-Bx. B.. E.. E.. D.. D.. Dn2
-A.. A.. A.. A.. A.. A.. A..
-Aa1 Aa1 A.. A.. A.. A.. Ag.
-C.. C.. C.. Fa4 Fa4 F.. F..
-Ck. C.. C.. F.. F.. F.. Fo.
-open Farm 3 4 S door
-open Farm 6 6 N door
-open Farm 1 4 N window
-open Farm 2 3 W window
-open Farm 2 4 E window
-open Farm 6 7 N window
-open Farm 7 4 W window
-open Farm 7 5 S window
+D.. D.. D.. D.. Et. Ec. E..
+D.. Dh. D.. Dh. E.. E.. E..
+Ai2 Ai2 Ai2 A.. A.. Aa1 A..
+A.. A.. A.. A.. A.. Aa1 A..
+F.. F.. C.. C.. C.. B.. Bx.
+F.. Fk. Ca3 C.. Co. B.. B..
+F.. Fk. Ca3 C.. C.. B.. Bx.
+open Farm 2 5 S door
+open Farm 5 3 N door
+open Farm 5 5 E window
+open Farm 7 3 S window
+open Farm 7 4 S window
+open Farm 1 6 N window
+open Farm 1 7 E window
+open Farm 2 7 S window
 person A Anna f
 person B Ben m
 person C Cora f
 person D Dana f
 person E Eli m
 person F Finn m
-silent V Vanda f
-clue A is sees w
-clue B dist A 6
-clue B dir E -1 -1
-clue C is beside h
-clue C is col 5
-clue D with C
-clue D is row 4
-clue E is sees x
-clue F is line row o
-solution A=1:2:6 B=1:1:1 C=1:5:5 D=1:4:3 E=1:3:2 F=1:7:4 V=1:6:7
+silent V Vicky f
+clue A is not front window
+clue B is beside a
+clue C is in B|E
+clue D is beside o
+clue D is line col c
+clue E offset A 2 *
+clue E others f 1
+clue F is on h
+clue * more F D
+solution A=1:5:2 B=1:3:5 C=1:1:7 D=1:6:6 E=1:7:1 F=1:2:4 V=1:4:3
 ''',
   '''
 case expert-126
@@ -8770,47 +8765,49 @@ title The Magic Ruby in the Cafe
 setting park
 rule liar
 area A Path
-area B Lawn
-area C Playground
-area D Rose Garden
-area E Cafe
+area B Rose Garden
+area C Lawn
+area D Cafe
+area E Playground
 area F Pond
-kind u block bush
-kind m block flower bed
-kind g sit seesaw
+area G Stream
+kind n sit bench
 kind y block rose bush
+kind u block bush
 kind t block table
 kind c sit chair
-kind q block reeds
+kind g sit seesaw
+kind x block rock
+kind 0 sit plank bridge
 grid Park 7 7
-B.. B.. B.. Et. Ec. D.. Dy.
-B.. Bm1 Bm1 E.. E.. D.. Dy.
-B.. B.. Bm1 E.. E.. D.. D..
-A.. A.. Au. A.. A.. A.. Au.
-C.. C.. C.. C.. F.. F.. F..
-Cg2 C.. C.. C.. Fq3 Fq3 F..
-Cg2 C.. C.. C.. F.. Fq3 F..
-open Park 3 4 S door
-open Park 1 4 W window
-open Park 2 4 W window
-open Park 2 5 E window
+F.. Fx. F.. F.. B.. B.. B..
+F.. F.. F.. Fx. B.. By. By.
+G.. G.. G.. G.. G0. G.. G0.
+A.. An. A.. A.. An. A.. A..
+Eg1 Eg1 Dc. D.. C.. C.. C..
+E.. E.. Dt. D.. C.. Cu. C..
+E.. E.. D.. D.. C.. C.. Cu.
+open Park 5 4 N door
+open Park 5 3 N window
+open Park 6 4 E window
+open Park 7 4 E window
 person A Adam m
-person B Ben m
-person C Cora f
-person D Dana f
-person E Eli m
-person F Finn m
-silent V Vince m
-clue A is beside m
-clue B is not beside g
-clue C is line row g
-clue C is not areacorner
-clue D is col 2
-clue E is in B|F
-clue F is in B
-clue F offset B 1 2
-clue * count 1 on g
-solution A=1:1:3 B=1:2:5 C=1:6:4 D=1:4:2 E=1:5:6 F=1:3:7 V=1:7:1
+person B Bea f
+person C Carl m
+person D Dan m
+person E Eva f
+person F Faye f
+silent V Victor m
+clue A is line row c
+clue B is in A|G
+clue C is on 0
+clue C offset B -2 *
+clue D is beside g
+clue E only on 0
+clue E is line col n
+clue F is in F
+clue * count 1 on n
+solution A=1:5:7 B=1:4:2 C=1:2:3 D=1:6:1 E=1:3:5 F=1:1:4 V=1:7:6
 ''',
   '''
 case expert-132
@@ -8981,54 +8978,54 @@ solution A=1:7:1 B=1:3:6 C=1:5:2 D=1:2:3 E=1:6:4 F=1:4:7 V=1:1:5
 ''',
   '''
 case expert-135
-title The Enchanted Pocket Watch in the Cave
+title The Enchanted Pocket Watch in the Clearing
 setting forest
 rule liar
 area A Path
-area B Cave
+area B Clearing
 area C Pines
-area D Lake
-area E Cabin
-area F Clearing
-kind u block bush
-kind v block big rock
+area D Cave
+area E Lake
+area F Cabin
+kind k block rock
+kind g block log pile
 kind e block pine tree
-kind l sit log
+kind v block big rock
 kind b sit boat
-kind w block wardrobe
+kind d sit bed
 grid Forest 7 7
-F.. F.. Fu. F.. E.. Ew3 E..
-F.. F.. Fu. F.. E.. Ew3 E..
-A.. Au. A.. A.. A.. A.. A..
-C.. Ce. C.. B.. B.. D.. D..
-C.. C.. Cl. B.. B.. D.. D..
-C.. Cl. Ce. Bv1 Bv1 Db2 Db2
-C.. C.. C.. B.. B.. D.. D..
-open Forest 2 5 S door
+C.. C.. C.. C.. Fd4 Fd4 F..
+C.. Ce. C.. Ce. F.. F.. F..
+A.. Ak. Ak. A.. A.. A.. A..
+Eb3 E.. D.. D.. B.. B.. B..
+Eb3 E.. D.. Dv2 B.. B.. B..
+E.. E.. D.. Dv2 B.. B.. B..
+E.. E.. D.. D.. Bg1 Bg1 Bg1
+open Forest 2 7 S door
 open Forest 4 4 N door
-open Forest 4 5 N window
-open Forest 4 5 E window
-open Forest 5 5 E window
+open Forest 4 3 N window
+open Forest 5 3 W window
+open Forest 6 4 E window
 open Forest 1 5 W window
-open Forest 1 7 E window
-open Forest 2 7 S window
+open Forest 1 6 N window
+open Forest 2 5 W window
 person A Adam m
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dana f
 person E Eli m
-person F Faye f
-silent V Val m
-clue A is on l
-clue B is col 6
-clue C is line col l
-clue C is row 1
-clue D is in D|F
-clue D is areacorner
-clue E is beside e
-clue E is in F
-clue F offset A 2 *
-solution A=1:5:3 B=1:3:6 C=1:1:2 D=1:4:7 E=1:2:4 F=1:7:5 V=1:6:1
+person F Finn m
+silent V Vicky f
+clue A is in B
+clue B is on d
+clue C is sees g
+clue D offset C * -3
+clue D is line row v
+clue E offset F 3 *
+clue E is sees k
+clue F alone
+clue F is line col g
+solution A=1:2:1 B=1:1:6 C=1:4:5 D=1:5:2 E=1:6:3 F=1:3:7 V=1:7:4
 ''',
   '''
 case expert-136
@@ -9086,56 +9083,54 @@ solution A=1:5:7 B=1:1:1 C=1:2:6 D=1:7:5 E=1:4:4 F=1:6:2 V=1:3:3
 ''',
   '''
 case expert-137
-title The Vanishing Gold Coin in the Barn
+title The Vanishing Gold Coin in the Yard
 setting farm
 rule liar
 area A Yard
-area B House
-area C Orchard
-area D Pond
-area E Field
-area F Barn
-kind z block hedge
+area B Orchard
+area C Pond
+area D Barn
+area E House
+area F Field
+area G Stream
 kind g block pig
-kind w block wardrobe
 kind x block apple tree
-kind d sit boat
-kind n sit wagon
+kind e block duck
 kind u block trough
+kind 0 block candle
+kind b sit bed
+kind o block cow
+kind 2 sit plank bridge
 grid Farm 7 7
-C.. C.. C.. F.. F.. F.. F..
-Cx. Cx. C.. F.. F.. Fu5 Fu5
-A.. A.. A.. Az1 A.. A.. Ag.
-A.. Ag. A.. Az1 A.. A.. A..
-Dd3 Dd3 B.. Bw2 E.. E.. E..
-D.. D.. B.. Bw2 E.. E.. En4
-D.. D.. B.. B.. E.. E.. En4
-open Farm 2 5 S door
-open Farm 5 3 N door
-open Farm 5 3 W window
-open Farm 5 4 E window
-open Farm 6 4 E window
+B.. B.. Eb2 Eb2 D.. D0. D..
+B.. Bx. E.. E.. D.. D.. D..
+Bx. B.. E.. E.. Du1 Du1 D..
+A.. Ag. A.. A.. A.. Ag. A..
+G.. G.. G.. G.. G2. G.. G2.
+C.. C.. C.. Fo. F.. F.. F..
+Ce. Ce. C.. F.. F.. Fo. F..
+open Farm 3 3 S door
+open Farm 3 7 S door
 open Farm 1 5 N window
-open Farm 1 7 E window
-open Farm 2 4 S window
+open Farm 1 6 N window
+open Farm 3 6 S window
+open Farm 1 3 N window
+open Farm 1 4 N window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-person D Dana f
-person E Eva f
+person D Dan m
+person E Eli m
 person F Faye f
 silent V Vince m
-clue A dir E -1 0
-clue B only beside x
-clue C is in F
-clue C is line row n
-clue D is col 7
-clue D is not areacorner
-clue D alone
-clue E is in A|F
-clue E is border
-clue F offset D -2 *
-solution A=1:2:5 B=1:1:2 C=1:7:4 D=1:6:7 E=1:3:1 F=1:4:6 V=1:5:3
+clue A only beside 0
+clue B is beside 2
+clue B is col 1
+clue C is on 2
+clue D offset F * 2
+clue E dist B 2
+clue F is on b
+solution A=1:2:6 B=1:4:1 C=1:5:7 D=1:6:5 E=1:3:2 F=1:1:3 V=1:7:4
 ''',
   '''
 case expert-138
@@ -9417,52 +9412,53 @@ solution A=1:1:2 B=1:3:4 C=1:7:1 D=1:6:7 E=1:2:5 F=1:5:3 V=1:4:6
 ''',
   '''
 case expert-143
-title The Lucky Necklace in the Lawn
+title The Lucky Necklace in the Path
 setting park
 rule liar
 area A Path
-area B Pond
+area B Rose Garden
 area C Lawn
 area D Playground
 area E Cafe
-area F Rose Garden
-kind h block hedge
-kind x block rock
-kind p sit picnic blanket
-kind n sit bench
-kind s sit slide
-kind o block long table
-kind c sit chair
+area F Pond
+area G Stream
+kind u block bush
 kind y block rose bush
+kind h block hedge
+kind n sit bench
+kind w sit swing
+kind t block table
+kind c sit chair
+kind q block reeds
+kind 0 sit plank bridge
 grid Park 7 7
-B.. B.. B.. B.. Fy. F.. Fy.
-Bx. B.. Bx. B.. F.. F.. F..
-A.. A.. A.. A.. A.. Ah1 Ah1
-C.. Cp2 Cp2 E.. E.. Ds3 D..
-C.. Cn. C.. E.. Eo4 Ds3 D..
-C.. C.. C.. Ec. Eo4 D.. D..
-C.. Cn. C.. E.. E.. D.. D..
-open Park 4 4 N door
-open Park 4 4 W window
-open Park 4 5 N window
-open Park 6 5 E window
+F.. F.. G.. A.. Dw. D.. D..
+F.. F.. G.. Au. Dw. D.. D..
+F.. Fq2 G.. A.. Et. Ec. E..
+Fq2 Fq2 G.. A.. E.. E.. E..
+By. B.. G0. A.. Cn. C.. C..
+B.. By. G.. A.. C.. C.. C..
+B.. B.. G0. Au. Ch1 Ch1 C..
+open Park 4 5 W door
+open Park 3 5 W window
+open Park 4 5 S window
+open Park 4 6 S window
 person A Adam m
 person B Ben m
-person C Cora f
-person D Dan m
+person C Carl m
+person D Dana f
 person E Eli m
-person F Finn m
+person F Faye f
 silent V Vince m
-clue A is line row o
-clue B only on n
-clue C dist B 3
-clue D is in F
-clue D is in B|D
-clue E dist D 7
-clue E is line col s
-clue F is col 3
-clue F is in A|D
-solution A=1:6:1 B=1:5:2 C=1:4:4 D=1:7:7 E=1:1:6 F=1:3:3 V=1:2:5
+clue A is in G
+clue A is line row u
+clue B is col 2
+clue C is front door
+clue D is on n
+clue E is beside u
+clue E only beside c
+clue F is line row h
+solution A=1:2:3 B=1:1:2 C=1:4:4 D=1:5:5 E=1:3:7 F=1:7:1 V=1:6:6
 ''',
   '''
 case expert-144
@@ -9638,50 +9634,55 @@ solution A=1:2:4 B=1:4:5 C=1:3:3 D=1:7:1 E=1:5:7 F=1:1:2 V=1:6:6
 ''',
   '''
 case expert-147
-title The Last Gold Coin in the Path
+title The Last Gold Coin in the Cabin
 setting forest
 rule liar
 area A Path
 area B Cabin
-area C Lake
-area D Clearing
+area C Cave
+area D Lake
 area E Pines
-area F Cave
-kind u block bush
-kind m sit corner bench
-kind k block rock
-kind g block log pile
+area F Clearing
+area G Stream
+kind l sit log
+kind t block table
+kind c sit chair
+kind v block big rock
+kind b sit boat
 kind e block pine tree
+kind n sit fallen tree
+kind z sit plank bridge
 grid Forest 7 7
-Ee. Ee. E.. E.. C.. C.. C..
-E.. E.. E.. E.. C.. Ck. C..
-Au. A.. Au. A.. A.. A.. A..
-D.. D.. D.. B.. B.. F.. Fk.
-D.. Dg2 D.. B.. B.. F.. F..
-D.. Dg2 D.. B.. Bm1 F.. F..
-D.. Dg2 D.. Bm1 Bm1 F.. Fk.
-open Forest 4 4 N door
-open Forest 4 6 N door
-open Forest 4 5 N window
-open Forest 5 4 W window
-open Forest 4 7 E window
-open Forest 7 6 S window
+E.. E.. Ee. A.. G.. Db2 D..
+E.. E.. E.. A.. G.. Db2 D..
+Ee. E.. E.. Al. G.. D.. D..
+Cv1 C.. C.. A.. Gz. Fn3 F..
+Cv1 C.. C.. A.. G.. Fn3 F..
+B.. B.. B.. A.. G.. Fn3 F..
+Bt. Bc. B.. Al. Gz. F.. F..
+open Forest 5 3 E door
+open Forest 6 3 E door
+open Forest 6 1 W window
+open Forest 7 3 S window
+open Forest 4 1 W window
+open Forest 4 2 N window
 person A Anna f
-person B Bea f
-person C Carl m
-person D Dan m
+person B Ben m
+person C Cora f
+person D Dana f
 person E Eva f
 person F Faye f
-silent V Val m
-clue A is in A|E
-clue B dist F 7
-clue C is not border
-clue D offset A 2 2
-clue E is beside m
-clue E is front window
-clue F only on m
-clue F with D
-solution A=1:2:2 B=1:1:7 C=1:3:6 D=1:4:4 E=1:5:3 F=1:6:5 V=1:7:1
+silent V Vera f
+clue A is line col e
+clue A is row 4
+clue B dist F 2
+clue C is border
+clue D is beside b
+clue D others f 1
+clue E is beside c
+clue E dir C -1 -1
+clue F is line row z
+solution A=1:4:3 B=1:6:5 C=1:2:7 D=1:3:6 E=1:1:1 F=1:7:4 V=1:5:2
 ''',
   '''
 case expert-148
@@ -9740,55 +9741,56 @@ solution A=1:7:7 B=1:3:3 C=1:1:1 D=1:6:5 E=1:2:6 F=1:5:2 V=1:4:4
 ''',
   '''
 case expert-149
-title The Vanishing Key in the Orchard
+title The Vanishing Key in the Yard
 setting farm
 rule liar
 area A Yard
-area B House
-area C Pond
-area D Barn
-area E Field
-area F Orchard
-kind g block pig
-kind z block hedge
-kind c sit chair
-kind j sit raft
+area B Field
+area C Orchard
+area D Pond
+area E Barn
+area F House
 kind n sit wagon
+kind g block pig
+kind u block trough
+kind o block cow
 kind x block apple tree
+kind e block duck
+kind t block table
+kind c sit chair
 grid Farm 7 7
-Fx. F.. Bc. B.. Dn3 Dn3 D..
-F.. F.. B.. B.. D.. D.. D..
-F.. Fx. B.. Bc. Dg. D.. D..
-A.. Az1 A.. A.. Ag. A.. A..
-A.. Az1 A.. A.. A.. A.. Ag.
-C.. C.. C.. E.. Ez4 Ez4 E..
-Cj2 Cj2 C.. E.. E.. Ez4 E..
-open Farm 3 3 S door
-open Farm 3 7 S door
-open Farm 1 3 W window
+De. De. D.. E.. Eu3 Eu3 E..
+D.. D.. D.. E.. E.. E.. E..
+A.. A.. An1 A.. A.. A.. Ag.
+Ag. A.. An1 A.. A.. A.. A..
+C.. C.. F.. F.. B.. B.. B..
+Cx. C.. F.. Fc. B.. Bo. B..
+C.. Cx. F.. Ft. B.. Bu2 Bu2
+open Farm 2 5 S door
+open Farm 5 4 N door
 open Farm 1 4 N window
-open Farm 1 6 N window
-open Farm 2 7 E window
-open Farm 3 7 E window
+open Farm 1 4 W window
+open Farm 1 7 E window
+open Farm 5 3 W window
+open Farm 6 3 W window
+open Farm 6 4 E window
 person A Anna f
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dana f
 person E Eva f
-person F Faye f
-silent V Viola f
-clue A dir B 0 -1
-clue A is not in D
-clue A is not sees z
-clue B is on j
-clue C is not sees x
-clue D is front window
-clue D others m 1
-clue D is col 3
-clue E dist C 7
-clue F with E
-clue F only on j
-solution A=1:4:6 B=1:3:7 C=1:2:4 D=1:1:3 E=1:6:1 F=1:7:2 V=1:5:5
+person F Finn m
+silent V Vicky f
+clue A is in D|E
+clue A is not in E
+clue B alonewith D
+clue B is col 5
+clue C offset D 1 3
+clue C is sees o
+clue D is not areacorner
+clue E is on c
+clue F is in C
+solution A=1:2:2 B=1:3:5 C=1:5:6 D=1:4:3 E=1:1:4 F=1:7:1 V=1:6:7
 ''',
   '''
 case expert-150
@@ -10070,51 +10072,53 @@ solution A=1:5:3 B=1:3:4 C=1:1:7 D=1:6:5 E=1:2:2 F=1:7:1 V=1:4:6
 ''',
   '''
 case expert-155
-title The Vanishing Pocket Watch in the Rose Garden
+title The Vanishing Pocket Watch in the Path
 setting park
 rule liar
 area A Path
-area B Playground
+area B Rose Garden
 area C Pond
 area D Cafe
-area E Lawn
-area F Rose Garden
-kind u block bush
-kind g sit seesaw
+area E Playground
+area F Lawn
+area G Stream
 kind n sit bench
-kind b sit boat
-kind t block table
-kind c sit chair
-kind e block tree
 kind y block rose bush
+kind h block hedge
+kind d sit raft
+kind o block long table
+kind c sit chair
+kind s sit slide
+kind e block tree
+kind 0 sit plank bridge
 grid Park 7 7
-B.. B.. B.. B.. F.. F.. F..
-Bg1 Bg1 Bn. B.. Fy. Fy. F..
-Au. A.. Au. A.. A.. A.. A..
-E.. E.. E.. D.. Dt. C.. C..
-E.. E.. Ee. D.. Dc. Cb2 C..
-E.. E.. Ee. D.. Dt. Cb2 C..
-E.. E.. E.. D.. Dc. C.. C..
-open Park 4 4 N door
-open Park 4 5 E window
-open Park 5 4 W window
-open Park 7 4 S window
-person A Anna f
+B.. B.. G.. A.. F.. F.. Fe.
+B.. B.. G.. An. F.. F.. Fh5
+By. Bh1 G.. A.. F.. F.. Fh5
+B.. Bh1 G0. A.. D.. Dc. Do3
+E.. E.. G.. A.. D.. D.. Do3
+E.. E.. G0. An. C.. Cd2 Cd2
+Es4 Es4 G.. A.. C.. C.. C..
+open Park 4 5 W door
+open Park 4 7 N window
+open Park 5 5 S window
+open Park 5 7 E window
+person A Adam m
 person B Bea f
 person C Cora f
 person D Dana f
-person E Eva f
-person F Finn m
-silent V Vlad m
-clue A with D
-clue B dir F -1 1
-clue C is in C|D
-clue C is not sees e
-clue D is beside t
-clue D is beside n
-clue E offset F 1 -3
+person E Eli m
+person F Faye f
+silent V Val m
+clue A is row 6
+clue B only on 0
+clue C is not sees y
+clue D only on s
+clue D is line col h
+clue E is in D|F
 clue F is in C
-solution A=1:1:1 B=1:3:7 C=1:4:4 D=1:2:2 E=1:7:3 F=1:6:6 V=1:5:5
+clue F offset C 2 -1
+solution A=1:6:7 B=1:4:3 C=1:1:5 D=1:7:2 E=1:2:6 F=1:3:4 V=1:5:1
 ''',
   '''
 case expert-156
@@ -10317,65 +10321,65 @@ title The Midnight Key in the Path
 setting forest
 rule notouch
 area A Path
-area B Cave
-area C Lake
+area B Lake
+area C Cave
 area D Cabin
-area E Pines
-area F Clearing
-kind f block fence
+area E Clearing
+area F Pines
+kind n sit fallen tree
+kind s block reeds
+kind v block big rock
+kind t block table
+kind c sit chair
+kind p sit picnic blanket
 kind k block rock
-kind a sit canoe
-kind w block wardrobe
-kind h block candle
 kind e block pine tree
-kind l sit log
 grid Forest 8 8
-Ek. E.. E.. B.. B.. Ck. C.. C..
-E.. Ek. Ee. Bk. B.. C.. C.. C..
-E.. Ee. E.. B.. B.. C.. C.. Ca2
-E.. E.. E.. B.. Bk. C.. C.. Ca2
-A.. A.. A.. A.. Af1 Af1 Af1 A..
-Fk. Fk. F.. F.. F.. D.. Dh. D..
-F.. F.. F.. Fl. F.. D.. D.. Dw3
-F.. F.. F.. Fl. F.. D.. D.. Dw3
-open Forest 4 4 S door
-open Forest 6 8 N door
-open Forest 1 4 W window
+B.. B.. B.. C.. C.. E.. E.. E..
+B.. B.. B.. C.. C.. E.. E.. Ek.
+B.. B.. B.. C.. Cv3 E.. E.. Ek.
+B.. B.. Bs2 C.. Cv3 Ep4 Ep4 E..
+B.. Bs2 Bs2 C.. C.. E.. E.. E..
+An1 An1 An1 A.. A.. A.. A.. A..
+F.. F.. F.. F.. F.. Dt. Dc. D..
+Fe. Fe. F.. F.. F.. D.. D.. D..
+open Forest 5 4 S door
+open Forest 7 8 N door
+open Forest 1 4 N window
+open Forest 1 5 E window
 open Forest 2 5 E window
-open Forest 4 5 S window
-open Forest 6 6 N window
-open Forest 6 8 E window
+open Forest 7 6 N window
+open Forest 8 6 S window
 open Forest 8 7 S window
 person A Adam m
 person B Bea f
 person C Cora f
 person D Dana f
-person E Eva f
+person E Eli m
 person F Finn m
 person G Gina f
-silent V Vanda f
-clue A is not areacorner
-clue A only on a
-clue B dir G 1 0
-clue C is line row w
-clue D with A
-clue E offset A -1 *
-clue F is not sees h
-clue F is in D|E
-clue G offset C -3 -3
-clue * more D B
-extra B is beside w
-extra B is line col h
-extra C is beside l
-extra C is line col k
-extra D is in B|C
-extra D is line row k
-extra E is in E
-extra E is sees k
-extra F is not sees w
-extra G is not sees a
-extra G is not sees k
-solution A=1:3:8 B=1:7:7 C=1:8:5 D=1:4:6 E=1:2:1 F=1:1:3 G=1:5:2 V=1:6:4
+silent V Vera f
+clue A is col 1
+clue B is not sees c
+clue C is line col t
+clue D offset B * -3
+clue D is border
+clue E offset C 2 *
+clue E is line row p
+clue F is in A|F
+clue G others m 1
+clue * more E B
+extra A is in B|F
+extra A is not sees s
+extra B is not sees p
+extra B is in C|E
+extra C is sees k
+extra D is in B
+extra E is not sees v
+extra F is line col p
+extra G is line row e
+extra G is in E|F
+solution A=1:7:1 B=1:5:5 C=1:2:6 D=1:1:2 E=1:4:8 F=1:6:7 G=1:8:3 V=1:3:4
 ''',
   '''
 case expert-160
@@ -10447,70 +10451,67 @@ solution A=1:4:8 B=1:7:3 C=1:1:2 D=1:2:6 E=1:5:4 F=1:3:1 G=1:6:7 V=1:8:5
 ''',
   '''
 case expert-161
-title The Moonlit Ruby in the House
+title The Moonlit Ruby in the Field
 setting farm
 rule notouch
 area A Yard
-area B House
-area C Barn
+area B Pond
+area C House
 area D Field
-area E Pond
+area E Barn
 area F Orchard
-kind a sit tractor
-kind h sit hay bale
-kind w block wardrobe
-kind g block pig
+area G Stream
+kind f block fence
 kind u block trough
+kind k block rock
+kind s sit sofa
+kind z block hedge
 kind o block cow
-kind e block duck
+kind h sit hay bale
 kind x block apple tree
-kind y block crate
-seat a
+kind p sit picnic blanket
+kind 2 sit plank bridge
 grid Farm 8 8
-F.. F.. Fy. C.. Cg. Ca3 B.. B..
-F.. F.. F.. C.. C.. Ca3 Bw2 Bw2
-F.. F.. F.. C.. C.. C.. B.. B..
-F.. Fx. Fx. C.. C.. C.. B.. B..
-A.. Ah. A.. A.. A.. A.. A.. Aa1
-A.. A.. Ah. A.. A.. A.. A.. Aa1
-D.. D.. D.. Do. D.. E.. E.. Ee.
-D.. Du4 Du4 D.. D.. Ee. E.. E..
-open Farm 4 4 S door
-open Farm 4 7 S door
-open Farm 1 8 N window
-open Farm 3 8 E window
-open Farm 1 4 W window
-open Farm 1 6 N window
-open Farm 2 4 W window
+F.. Fp5 F.. B.. B.. D.. D.. D..
+F.. Fp5 F.. B.. B.. D.. D.. D..
+Fx. F.. F.. B.. Bk. Do. Dz4 Dz4
+G2. G.. G.. G.. G.. G.. G2. G..
+A.. A.. A.. Au2 Au2 A.. A.. A..
+A.. A.. Af1 Af1 Af1 A.. A.. A..
+Cs3 C.. C.. E.. E.. Eh. E.. Eh.
+Cs3 C.. C.. E.. E.. E.. E.. E..
+open Farm 7 2 N door
+open Farm 7 7 N door
+open Farm 7 3 N window
+open Farm 8 1 S window
+open Farm 7 5 N window
+open Farm 7 6 N window
+open Farm 8 8 E window
 person A Anna f
 person B Ben m
-person C Cora f
-person D Dana f
-person E Eli m
-person F Finn m
+person C Carl m
+person D Dan m
+person E Eva f
+person F Faye f
 person G Gina f
-silent V Val m
-clue A is sees a
-clue B is not beside x
-clue C offset E 3 -1
-clue C with D
-clue D offset A 2 *
-clue E is not sees h
-clue F with A
-clue F is beside a
-clue G dir B 1 -1
-extra A is line row a
-extra A is not sees y
-extra B is line row y
-extra B is beside w
+silent V Vera f
+clue A is beside k
+clue B is in F|G
+clue C is line row o
+clue D is not on p
+clue D others m 1
+clue E is line col f
+clue E is row 8
+clue F is in C|E
+clue G dist C 7
+clue G is not sees f
+extra B is beside 2
 extra C is in D|F
-extra D is col 1
-extra D is in C|D
-extra E is not sees g
-extra E is in C|F
-extra F is line col w
-extra G is line row w
-solution A=1:6:5 B=1:1:8 C=1:7:3 D=1:8:1 E=1:4:4 F=1:5:7 G=1:2:2 V=1:3:6
+extra D is not sees o
+extra E is in D|E
+extra F is beside h
+extra G is not sees k
+solution A=1:2:5 B=1:4:6 C=1:3:3 D=1:1:1 E=1:8:4 F=1:7:7 G=1:5:8 V=1:6:2
 ''',
   '''
 case expert-162
@@ -10862,57 +10863,59 @@ title The Last Gold Coin in the Cafe
 setting park
 rule notouch
 area A Path
-area B Cafe
+area B Lawn
 area C Playground
-area D Pond
-area E Lawn
-area F Rose Garden
-kind a block fence
-kind k block counter
-kind r block reading lamp
-kind w sit swing
-kind l sit long bench
-kind q block reeds
+area D Cafe
+area E Rose Garden
+area F Pond
+area G Stream
+kind u block bush
+kind m block flower bed
+kind e block tree
+kind s sit slide
+kind o block long table
+kind c sit chair
 kind y block rose bush
+kind x block rock
+kind 0 sit plank bridge
 grid Park 8 8
-Fl6 F.. F.. F.. C.. Cl3 Cl3 Cl3
-Fl6 F.. F.. F.. C.. C.. C.. C..
-Fl6 F.. Fy. F.. Cw. C.. C.. C..
-A.. A.. A.. A.. A.. Aa1 Aa1 Aa1
-D.. Dq4 B.. B.. E.. E.. E.. E..
-Dq4 Dq4 Br. B.. E.. E.. E.. E..
-D.. D.. Bk2 B.. Ea5 Ea5 Ea5 E..
-D.. D.. Bk2 B.. E.. E.. E.. E..
-open Park 5 4 N door
-open Park 5 3 W window
-open Park 6 4 E window
-open Park 8 4 E window
+E.. E.. Do3 Do3 B.. Be. B.. B..
+Ey. E.. D.. Dc. B.. B.. Bm1 Bm1
+E.. E.. D.. D.. B.. B.. Bm1 B..
+Ey. E.. D.. D.. B.. B.. B.. B..
+Au. A.. A.. Au. A.. A.. A.. A..
+G.. G.. G.. G.. G0. G.. G0. G..
+F.. Fx. F.. F.. C.. C.. C.. C..
+F.. F.. Fx. F.. Cs2 Cs2 C.. C..
+open Park 4 3 S door
+open Park 1 4 N window
+open Park 3 3 W window
+open Park 4 4 E window
 person A Adam m
 person B Ben m
 person C Carl m
 person D Dan m
 person E Eva f
 person F Faye f
-person G Gus m
-silent V Val m
-clue A is line col l
-clue A is not beside a
-clue B is line col q
-clue C dist D 8
-clue C is on l
-clue D notwith G
-clue E is row 2
-clue E is in C|E
-clue F is beside k
-clue G only beside q
-extra A is sees a
-extra B is sees y
-extra C is corner
-extra D is in A|F
-extra D is line col k
-extra E is not border
-extra G is line row k
-solution A=1:5:7 B=1:3:1 C=1:1:8 D=1:4:3 E=1:2:6 F=1:8:4 G=1:7:2 V=1:6:5
+person G Gina f
+silent V Viola f
+clue A others f 1
+clue B offset A 1 3
+clue C is sees u
+clue C is border
+clue D is line row s
+clue E is not beside 0
+clue F is in E
+clue G is row 2
+extra A is beside y
+extra B is in A|D
+extra B is in D|F
+extra D is in C
+extra E is not sees o
+extra E is not sees y
+extra F is line row e
+extra G is in B|F
+solution A=1:3:1 B=1:4:4 C=1:5:8 D=1:8:7 E=1:6:3 F=1:1:2 G=1:2:6 V=1:7:5
 ''',
   '''
 case expert-168
@@ -11127,62 +11130,64 @@ title The Starlit Ruby in the Cabin
 setting forest
 rule notouch
 area A Path
-area B Cabin
-area C Pines
-area D Clearing
-area E Lake
-area F Cave
+area B Lake
+area C Clearing
+area D Cave
+area E Pines
+area F Cabin
 kind g block log pile
-kind m sit corner bench
-kind e block pine tree
+kind s block reeds
+kind f block fence
+kind l sit log
 kind k block rock
-kind n sit fallen tree
-kind b sit boat
-kind v block big rock
-kind x block campfire
+kind y block stalagmites
+kind e block pine tree
+kind w block wardrobe
+kind r sit rug
 grid Forest 8 8
-Dn3 Dn3 Dn3 D.. D.. Eb4 Eb4 E..
-D.. D.. D.. D.. D.. E.. E.. E..
-A.. A.. Ag1 Ag1 Ag1 A.. A.. A..
-C.. C.. C.. B.. B.. B.. F.. Fv5
-C.. Ce. Ck. Bm2 Bm2 B.. F.. Fv5
-C.. C.. Ce. Bm2 B.. B.. F.. F..
-Ck. C.. C.. B.. B.. B.. F.. F..
-C.. C.. C.. B.. B.. B.. Fx. F..
-open Forest 4 6 N door
-open Forest 4 7 N door
-open Forest 4 4 N window
-open Forest 5 4 W window
-open Forest 8 4 S window
-open Forest 4 8 N window
-open Forest 6 8 E window
-open Forest 8 8 S window
+E.. E.. Ee. E.. E.. F.. Fr. F..
+E.. E.. El. E.. E.. F.. F.. F..
+E.. E.. E.. El. Ee. F.. Fw5 Fw5
+Ag1 Ag1 Ag1 A.. A.. A.. A.. A..
+B.. B.. B.. Dy4 D.. Cf3 Cf3 Cf3
+B.. B.. B.. Dy4 D.. C.. Cl. C..
+B.. Bs2 Bs2 D.. D.. C.. C.. C..
+B.. B.. Bs2 Dk. D.. C.. C.. C..
+open Forest 3 6 S door
+open Forest 5 5 N door
+open Forest 5 5 E window
+open Forest 6 4 W window
+open Forest 8 5 S window
+open Forest 1 6 N window
+open Forest 1 8 N window
+open Forest 3 8 E window
 person A Anna f
-person B Bea f
-person C Carl m
+person B Ben m
+person C Cora f
 person D Dana f
-person E Eli m
+person E Eva f
 person F Faye f
 person G Gina f
-silent V Val m
-clue A alonewith D
-clue B is in E|F
-clue C is not areacorner
-clue D dir B 1 -1
-clue D only beside m
-clue E is on b
-clue F dir C 1 -1
-clue G is row 7
-extra A is col 4
-extra B is areacorner
-extra B is in B|E
-extra C is in A|E
-extra C is in A|D
-extra D is not sees g
-extra F is beside e
-extra G is not border
-extra G is in C|F
-solution A=1:6:4 B=1:2:8 C=1:3:2 D=1:4:5 E=1:1:6 F=1:5:1 G=1:7:7 V=1:8:3
+silent V Victor m
+clue A is not in F
+clue B only on l
+clue C dist D 3
+clue D is not beside l
+clue E is sees k
+clue E is sees y
+clue F is not beside e
+clue G is sees r
+clue G offset A -3 -2
+extra A is sees g
+extra A is line col w
+extra C is line col l
+extra C is not sees g
+extra D is not sees r
+extra D is not sees k
+extra F is sees s
+extra F is row 8
+extra G is line row r
+solution A=1:4:8 B=1:6:7 C=1:3:3 D=1:2:1 E=1:7:4 F=1:8:2 G=1:1:6 V=1:5:5
 ''',
   '''
 case expert-172
@@ -11257,61 +11262,63 @@ title The Magic Necklace in the House
 setting farm
 rule notouch
 area A Yard
-area B Barn
-area C Orchard
-area D Pond
-area E House
-area F Field
-kind n sit wagon
+area B Orchard
+area C House
+area D Barn
+area E Field
+area F Pond
+kind u block trough
 kind h sit hay bale
-kind o block cow
-kind a sit tractor
 kind x block apple tree
-kind p sit picnic blanket
-kind j sit raft
-kind w block wardrobe
-seat a
+kind z block hedge
+kind c sit chair
+kind o block cow
+kind n sit wagon
+kind d sit boat
 grid Farm 8 8
-C.. C.. C.. B.. B.. Bo. E.. Ew5
-C.. C.. C.. B.. B.. B.. E.. Ew5
-C.. Cx. C.. B.. B.. Ba2 E.. E..
-Cp3 Cp3 C.. B.. Bo. Ba2 E.. E..
-Ah. A.. A.. A.. A.. A.. Ah. A..
-A.. A.. A.. An1 An1 A.. A.. A..
-F.. F.. F.. F.. F.. Dj4 D.. D..
-F.. F.. Fo. Fn6 Fn6 Dj4 D.. D..
-open Farm 4 4 S door
-open Farm 4 8 S door
-open Farm 1 5 N window
-open Farm 1 6 N window
+B.. Bz2 B.. D.. D.. D.. Fd4 F..
+B.. Bz2 Bx. D.. Do. D.. Fd4 F..
+B.. B.. B.. Dn3 D.. D.. F.. F..
+B.. B.. B.. Dn3 D.. D.. F.. F..
+Ah. A.. A.. A.. A.. A.. A.. A..
+A.. A.. Ah. A.. A.. Au1 Au1 A..
+E.. E.. E.. E.. Eh. C.. C.. C..
+E.. E.. Eh. E.. E.. C.. Cc. C..
+open Farm 4 6 S door
+open Farm 7 8 N door
+open Farm 7 6 W window
+open Farm 7 8 E window
+open Farm 8 7 S window
+open Farm 1 4 N window
+open Farm 2 4 W window
 open Farm 4 4 W window
-open Farm 1 8 N window
-open Farm 4 8 E window
-person A Adam m
+person A Anna f
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dana f
-person E Eva f
+person E Eli m
 person F Faye f
-person G Gina f
-silent V Viola f
-clue A is in B|D
-clue B only beside a
-clue C dir G 1 0
-clue C is sees x
-clue D is col 7
-clue E is front door
-clue F is beside o
-clue G diag D
-clue G dist C 3
-extra A is sees o
-extra A is sees n
-extra C is not sees p
-extra D is line row j
-extra E is line row h
-extra F is in F
+person G Gus m
+silent V Vanda f
+clue A is beside u
+clue B dir G 1 1
+clue B alone
+clue C is sees n
+clue D is border
+clue D is beside o
+clue E dist C 9
+clue E is not in F
+clue F is line row h
+clue F is line row c
+clue G dir D 1 0
+extra A is line col u
+extra B is not sees x
+extra C is in B
+extra E is front door
+extra F is in E
 extra G is col 1
-solution A=1:1:4 B=1:3:5 C=1:4:2 D=1:8:7 E=1:5:8 F=1:7:3 G=1:2:1 V=1:6:6
+extra G is not sees h
+solution A=1:5:6 B=1:3:7 C=1:4:2 D=1:1:5 E=1:7:8 F=1:8:4 G=1:2:1 V=1:6:3
 ''',
   '''
 case expert-174
@@ -11663,57 +11670,62 @@ title The Starlit Key in the Lawn
 setting park
 rule notouch
 area A Path
-area B Cafe
-area C Rose Garden
-area D Lawn
-area E Pond
-area F Playground
-kind n sit bench
-kind z block corner cafe counter
-kind y block rose bush
-kind j sit corner bench
-kind l sit long bench
-kind u block bush
-kind v block duck
+area B Pond
+area C Playground
+area D Rose Garden
+area E Lawn
+area F Cafe
+area G Stream
+kind h block hedge
+kind x block rock
 kind w sit swing
-kind g sit seesaw
+kind y block rose bush
+kind p sit picnic blanket
+kind u block bush
+kind t block table
+kind c sit chair
+kind 0 sit plank bridge
 grid Park 8 8
-E.. Ev. B.. Bz1 D.. Dl3 Dl3 Dl3
-E.. E.. Bz1 Bz1 Du. D.. D.. D..
-E.. E.. B.. B.. D.. D.. D.. D..
-E.. Ev. B.. B.. D.. D.. D.. D..
-A.. An. A.. A.. A.. A.. An. A..
-F.. F.. F.. F.. C.. C.. Cj2 Cj2
-F.. Fw. F.. F.. C.. C.. Cj2 Cy.
-F.. F.. Fg4 Fg4 C.. C.. C.. C..
-open Park 4 4 S door
-open Park 1 4 E window
+C.. C.. C.. C.. A.. G0. D.. D..
+C.. C.. Cw. Cw. A.. G.. D.. D..
+Fc. Ft. Fc. F.. A.. G.. D.. Dy.
+Ft. F.. F.. F.. A.. G0. D.. Dy.
+Ep2 E.. Eu. E.. A.. G.. Bx. B..
+Ep2 E.. E.. E.. Ah1 G.. B.. B..
+E.. E.. Eu. E.. Ah1 G.. B.. B..
+E.. E.. E.. E.. A.. G.. Bx. B..
+open Park 4 4 E door
+open Park 3 3 N window
 open Park 3 4 E window
-open Park 4 3 S window
+open Park 4 1 S window
 person A Adam m
-person B Ben m
-person C Carl m
-person D Dan m
-person E Eva f
+person B Bea f
+person C Cora f
+person D Dana f
+person E Eli m
 person F Faye f
 person G Gus m
-silent V Vicky f
-clue A dir B 0 1
-clue B is line row v
-clue C only beside g
-clue C is beside w
-clue D is beside y
-clue D is corner
-clue E is line col l
-clue F is border
-clue G dir E -1 1
-extra A is not sees y
-extra A is not sees w
-extra B is beside v
-extra E is in C|E
-extra F is in D
-extra G is row 3
-solution A=1:5:4 B=1:4:1 C=1:7:3 D=1:8:8 E=1:6:6 F=1:1:5 G=1:3:7 V=1:2:2
+silent V Victor m
+clue A dir G 0 1
+clue B notwith C
+clue C offset E -1 *
+clue D is not in A
+clue E offset A -1 -3
+clue F is on c
+clue G is in D|E
+clue G is border
+clue * more A D
+extra A is beside x
+extra A is line row h
+extra B is row 2
+extra B is not sees w
+extra C only on 0
+extra D is line col t
+extra D is in A|C
+extra E is not sees h
+extra E is line row u
+extra G is sees p
+solution A=1:6:7 B=1:2:5 C=1:4:6 D=1:1:2 E=1:5:4 F=1:3:3 G=1:7:1 V=1:8:8
 ''',
   '''
 case expert-180
@@ -11925,65 +11937,66 @@ solution A=1:1:7 B=1:5:8 C=1:4:1 D=1:8:6 E=1:2:3 F=1:6:4 G=1:3:5 V=1:7:2
 ''',
   '''
 case expert-183
-title The Vanishing Necklace in the Clearing
+title The Vanishing Necklace in the Cave
 setting forest
 rule notouch
 area A Path
 area B Pines
-area C Cave
-area D Clearing
+area C Clearing
+area D Cave
 area E Cabin
 area F Lake
-kind n sit fallen tree
+area G Stream
+kind g block log pile
 kind e block pine tree
-kind v block big rock
-kind f block fence
 kind l sit log
-kind o block long table
+kind k block rock
+kind v block big rock
 kind c sit chair
 kind a sit canoe
+kind z sit plank bridge
 grid Forest 8 8
-D.. Df3 Df3 Df3 D.. F.. F.. F..
-D.. Dl. D.. D.. D.. F.. F.. F..
-D.. Dl. D.. D.. D.. Fa5 Fa5 F..
-A.. An1 An1 An1 A.. A.. A.. A..
-B.. B.. Be. E.. E.. E.. C.. C..
-B.. B.. B.. E.. E.. E.. C.. Cv2
-B.. B.. Be. Eo4 Eo4 Ec. C.. Cv2
-B.. B.. B.. E.. E.. E.. C.. C..
-open Forest 5 5 N door
-open Forest 5 7 N door
-open Forest 6 8 E window
+C.. C.. Gz. A.. B.. B.. B.. B..
+C.. Cl. G.. Ag1 B.. B.. B.. B..
+C.. C.. G.. Ag1 B.. Be. B.. Be.
+C.. C.. Gz. Ag1 E.. E.. E.. E..
+Cl. C.. G.. A.. E.. Ec. E.. E..
+F.. F.. G.. A.. E.. E.. E.. Ec.
+F.. Fa3 G.. A.. D.. D.. D.. Dk.
+F.. Fa3 G.. A.. Dv2 Dv2 D.. D..
+open Forest 6 5 W door
+open Forest 7 5 W door
 open Forest 7 8 E window
-open Forest 5 4 N window
-open Forest 5 6 N window
-open Forest 7 4 W window
+open Forest 8 8 E window
+open Forest 4 5 W window
+open Forest 4 6 N window
+open Forest 6 8 E window
 person A Adam m
-person B Ben m
-person C Carl m
-person D Dan m
+person B Bea f
+person C Cora f
+person D Dana f
 person E Eva f
 person F Finn m
 person G Gina f
-silent V Viola f
-clue A is line row f
-clue B dist E 5
-clue C with A
-clue C is beside a
-clue D is row 5
-clue E is in E|F
-clue F is front window
-clue G dist E 4
-extra A is line col a
-extra B is not sees n
-extra B is in A|D
-extra D is not sees c
-extra D is not sees o
-extra E is line col n
-extra F is in A
-extra G is in B|D
-extra G is in B|C
-solution A=1:1:7 B=1:2:3 C=1:3:8 D=1:5:2 E=1:6:4 F=1:4:6 G=1:7:1 V=1:8:5
+silent V Vince m
+clue A is row 6
+clue A is sees a
+clue B offset F -3 1
+clue B is beside e
+clue C is sees g
+clue D is not beside z
+clue E dir A -1 0
+clue F is in E|G
+clue G is in B|C
+clue * more D C
+extra B is line row l
+extra C is beside g
+extra D is in A|D
+extra D is not sees g
+extra E is col 3
+extra F is beside c
+extra G is line col v
+solution A=1:6:2 B=1:2:8 C=1:1:4 D=1:7:6 E=1:4:3 F=1:5:7 G=1:3:5 V=1:8:1
 ''',
   '''
 case expert-184
@@ -12059,68 +12072,67 @@ title The Starlit Pocket Watch in the Yard
 setting farm
 rule notouch
 area A Yard
-area B Orchard
+area B Field
 area C Pond
-area D House
-area E Field
-area F Barn
-kind z block hedge
+area D Barn
+area E House
+area F Orchard
+area G Stream
+kind n sit wagon
 kind g block pig
-kind x block apple tree
-kind k block rock
-kind q sit corner bench
-kind t block table
-kind c sit chair
-kind a sit tractor
+kind u block trough
 kind h sit hay bale
+kind d sit boat
+kind k block rock
 kind o block cow
-seat a
+kind 0 block candle
+kind c sit chair
+kind x block apple tree
+kind 2 sit plank bridge
 grid Farm 8 8
-E.. E.. Eh. D.. Dt. D.. B.. B..
-E.. E.. E.. D.. Dc. Dq2 B.. B..
-E.. E.. Ea3 D.. Dq2 Dq2 Bx. Bx.
-E.. E.. Ea3 D.. D.. D.. B.. B..
-A.. A.. A.. A.. A.. Ag. Az1 A..
-A.. A.. A.. A.. Ag. A.. Az1 A..
-C.. Ck. C.. F.. F.. F.. Fo. F..
-C.. C.. C.. Fo. F.. F.. F.. F..
-open Farm 4 5 S door
-open Farm 7 6 N door
+D.. D.. D.. D.. D.. E.. E.. E..
+D0. D.. Do. D.. Do. E.. E.. Ec.
+A.. A.. A.. A.. A.. A.. A.. A..
+Ag. A.. A.. Ag. A.. An1 An1 A..
+G.. G.. G2. G.. G.. G.. G2. G..
+B.. Bu2 B.. C.. C.. Cd3 F.. Fx.
+B.. Bu2 B.. C.. C.. Cd3 Fx. F..
+B.. Bh. B.. C.. Ck. C.. F.. F..
+open Farm 2 2 S door
+open Farm 2 7 S door
+open Farm 1 2 N window
+open Farm 1 3 N window
+open Farm 1 4 N window
 open Farm 1 6 N window
-open Farm 3 6 E window
-open Farm 4 6 E window
-open Farm 7 4 N window
-open Farm 7 5 N window
-open Farm 8 8 S window
+open Farm 1 7 N window
 person A Anna f
 person B Ben m
 person C Carl m
 person D Dan m
 person E Eva f
-person F Faye f
+person F Finn m
 person G Gus m
-silent V Viola f
-clue A is in A|D
-clue B offset A -1 3
-clue C dist G 6
-clue C is in A
-clue D is in C|F
-clue E is line col h
-clue F offset A -2 1
-clue G is in F
-clue G notwith D
-extra A is in A|C
-extra A is sees g
-extra B is sees x
-extra B is front window
-extra C is row 6
-extra D is sees k
-extra D is border
-extra E is in D|E
-extra F is not sees h
-extra F is line row x
-extra G is beside o
-solution A=1:5:4 B=1:4:7 C=1:6:1 D=1:8:2 E=1:2:3 F=1:3:5 G=1:7:6 V=1:1:8
+silent V Vince m
+clue A is not in D
+clue B is line row u
+clue C is not sees 2
+clue D dist G 6
+clue E dir B -1 0
+clue E is beside d
+clue F offset D -2 -2
+clue F is line col g
+clue G is in A|B
+extra A is border
+extra A is not sees k
+extra B is in B|E
+extra B is line col o
+extra C is line row h
+extra D is in A
+extra E is line col k
+extra F is in C|D
+extra G is in A|E
+extra G is areacorner
+solution A=1:5:8 B=1:7:3 C=1:8:7 D=1:4:6 E=1:6:5 F=1:2:4 G=1:3:1 V=1:1:2
 ''',
   '''
 case expert-186
@@ -12470,65 +12482,61 @@ solution A=1:6:7 B=1:8:8 C=1:2:1 D=1:5:5 E=1:4:3 F=1:3:6 G=1:7:2 V=1:1:4
 ''',
   '''
 case expert-191
-title The Bright Ruby in the Playground
+title The Bright Ruby in the Cafe
 setting park
 rule notouch
 area A Path
-area B Lawn
-area C Rose Garden
+area B Cafe
+area C Playground
 area D Pond
-area E Playground
-area F Cafe
-kind n sit bench
-kind m block flower bed
+area E Lawn
+area F Rose Garden
+area G Stream
 kind u block bush
+kind k block counter
+kind s sit slide
+kind d sit raft
+kind p sit picnic blanket
 kind y block rose bush
-kind q block reeds
-kind g sit seesaw
-kind w sit swing
-kind t block table
-kind c sit chair
+kind h block hedge
+kind 0 sit plank bridge
 grid Park 8 8
-Bm1 Bm1 B.. B.. Ft. Fc. D.. D..
-Bm1 B.. B.. B.. F.. F.. D.. D..
-B.. B.. Bu. B.. Fc. Ft. D.. Dq2
-B.. B.. B.. B.. F.. F.. Dq2 Dq2
-A.. A.. A.. An. A.. A.. A.. An.
-C.. C.. C.. Cy. E.. E.. E.. E..
-C.. Cy. C.. Cn. Eg3 Eg3 E.. Ew.
-C.. C.. C.. C.. E.. Ew. E.. E..
-open Park 4 5 S door
-open Park 1 5 N window
-open Park 1 6 E window
-open Park 4 5 W window
-person A Anna f
+E.. E.. E.. E.. Au. G.. C.. C..
+E.. E.. E.. E.. A.. G0. Cs2 C..
+E.. Eu. Ep4 Ep4 A.. G.. Cs2 C..
+E.. E.. Eu. E.. A.. G.. C.. C..
+Bk1 Bk1 B.. B.. A.. G.. F.. F..
+B.. B.. B.. B.. A.. G.. F.. F..
+D.. D.. D.. D.. Au. G0. F.. Fy.
+D.. Dd3 Dd3 D.. A.. G.. Fh5 Fh5
+open Park 5 4 E door
+open Park 5 1 W window
+open Park 5 4 N window
+open Park 6 4 S window
+person A Adam m
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dan m
-person E Eva f
-person F Faye f
+person E Eli m
+person F Finn m
 person G Gus m
 silent V Val m
-clue A others f 1
-clue B is not sees c
-clue C is row 3
-clue D is row 4
-clue E dist D 6
-clue E is line col n
-clue F offset G 2 -2
-clue G is border
-extra A is line row y
-extra A is in A|C
-extra B is not sees g
-extra B is not sees y
-extra C is in D|F
-extra D is in B|C
-extra E is in C|D
-extra F is in C|E
-extra F is line col t
-extra G is in A|F
-extra G is line col w
-solution A=1:6:1 B=1:2:7 C=1:3:5 D=1:4:2 E=1:8:4 F=1:7:6 G=1:5:8 V=1:1:3
+clue A is sees u
+clue A dir C -1 0
+clue A dist E 4
+clue B only beside p
+clue C is in F|G
+clue D is in C|D
+clue E offset B 1 2
+clue F is front window
+clue G is beside y
+extra B is line row s
+extra C is line col 0
+extra D is row 1
+extra E is line row p
+extra F is not sees u
+extra F is not sees k
+solution A=1:4:2 B=1:2:3 C=1:5:6 D=1:1:7 E=1:3:5 F=1:7:4 G=1:6:8 V=1:8:1
 ''',
   '''
 case expert-192
@@ -12740,62 +12748,62 @@ title The Last Pocket Watch in the Pines
 setting forest
 rule notouch
 area A Path
-area B Lake
-area C Pines
-area D Clearing
-area E Cave
-area F Cabin
-kind f block fence
-kind b sit boat
-kind k block rock
+area B Pines
+area C Cabin
+area D Cave
+area E Lake
+area F Clearing
+area G Stream
+kind g block log pile
 kind e block pine tree
-kind l sit log
-kind h block candle
+kind t block table
+kind c sit chair
+kind v block big rock
+kind q block duck
+kind p sit picnic blanket
+kind z sit plank bridge
 grid Forest 8 8
-D.. D.. D.. D.. Dl. F.. F.. Fh.
-D.. D.. D.. D.. Dl. Fh. F.. F..
-A.. Af1 Af1 Af1 A.. A.. A.. A..
-C.. C.. C.. Ek. E.. B.. B.. B..
-Cf3 Cf3 Cf3 El. E.. B.. B.. B..
-C.. C.. C.. E.. E.. Bb2 Bb2 B..
-C.. C.. Ce. E.. Ek. B.. Bk. B..
-Ce. C.. C.. E.. E.. B.. B.. Bk.
-open Forest 2 8 S door
-open Forest 4 5 N door
-open Forest 5 4 W window
-open Forest 6 4 W window
-open Forest 8 4 W window
-open Forest 1 6 W window
-open Forest 1 8 N window
+B.. B.. B.. C.. C.. C.. Dv2 Dv2
+B.. B.. B.. C.. C.. C.. D.. D..
+Be. Be. B.. Ct. Cc. C.. D.. D..
+Ag1 Ag1 Ag1 A.. A.. A.. A.. A..
+Gz. G.. G.. Gz. G.. G.. G.. G..
+F.. F.. F.. F.. F.. E.. E.. E..
+Fp4 F.. F.. Fp3 F.. E.. Eq. E..
+Fp4 F.. F.. Fp3 F.. E.. Eq. E..
+open Forest 3 6 S door
+open Forest 3 8 S door
+open Forest 1 5 N window
+open Forest 3 4 S window
+open Forest 3 5 S window
+open Forest 1 7 N window
 open Forest 1 8 E window
-person A Adam m
-person B Bea f
-person C Cora f
-person D Dana f
+person A Anna f
+person B Ben m
+person C Carl m
+person D Dan m
 person E Eli m
 person F Faye f
-person G Gus m
+person G Gina f
 silent V Vanda f
-clue A is line row l
-clue A is col 2
-clue B is not beside l
-clue C is col 6
-clue D dir B 0 1
-clue D others m 1
-clue D is in A|D
-clue E is line col e
-clue E is not beside e
-clue F is in A|C
-clue F is line row k
-clue G is beside b
-extra B is in C|E
-extra B is in B|E
-extra C is in A|B
-extra C is not sees b
-extra E is in C|D
-extra F is not sees e
-extra G is line row f
-solution A=1:2:2 B=1:8:4 C=1:3:6 D=1:1:5 E=1:6:1 F=1:4:3 G=1:5:7 V=1:7:8
+clue A only beside g
+clue B is not beside e
+clue B is col 2
+clue B is not sees p
+clue C dist A 4
+clue D notwith F
+clue E is line col p
+clue F only beside q
+clue G is in B|G
+clue * group f not border
+extra C is in A|C
+extra C is not sees t
+extra D is in A|D
+extra D is in D|E
+extra E is in B
+extra F is not border
+extra G is line col v
+solution A=1:4:4 B=1:6:2 C=1:1:5 D=1:3:8 E=1:2:1 F=1:7:6 G=1:5:7 V=1:8:3
 ''',
   '''
 case expert-196
@@ -12870,64 +12878,65 @@ setting farm
 rule notouch
 area A Yard
 area B Pond
-area C House
-area D Barn
-area E Orchard
-area F Field
-kind a sit tractor
-kind g block pig
-kind j sit raft
-kind w block wardrobe
-kind u block trough
-kind 0 block candle
-kind x block apple tree
+area C Field
+area D Orchard
+area E House
+area F Barn
 kind n sit wagon
+kind h sit hay bale
+kind e block duck
+kind z block hedge
+kind x block apple tree
+kind w block wardrobe
 kind o block cow
-seat a
+kind 0 block candle
 grid Farm 8 8
-E.. En5 En5 D.. Du4 Du4 B.. B..
-E.. E.. E.. D.. D.. D.. B.. Bj2
-E.. Ex. E.. D.. D.. D0. B.. Bj2
-A.. A.. Ag. A.. A.. A.. A.. A..
-A.. A.. Ag. A.. Aa1 Aa1 A.. A..
-F.. F.. Fa6 Fo. F.. C.. C.. C..
-F.. F.. Fa6 F.. F.. C.. C.. C..
-F.. F.. F.. F.. Fo. C.. Cw3 Cw3
-open Farm 3 4 S door
-open Farm 6 7 N door
-open Farm 6 8 N window
-open Farm 7 6 W window
-open Farm 8 8 S window
-open Farm 1 4 W window
-open Farm 2 6 E window
-open Farm 3 6 S window
-person A Anna f
-person B Ben m
-person C Carl m
+C.. C.. C.. E.. E.. E.. B.. B..
+C.. C.. C.. E.. E.. E.. Be. B..
+Cz2 C.. C.. E.. Ew3 Ew3 B.. Be.
+Cz2 Cz2 C.. E.. E.. E.. B.. B..
+A.. A.. A.. A.. Ah. A.. A.. Ah.
+A.. A.. An1 An1 A.. A.. A.. A..
+D.. D.. Dx. F0. F.. F.. F.. F..
+D.. D.. D.. Fo. Fo. F.. F.. F..
+open Farm 4 4 S door
+open Farm 7 7 N door
+open Farm 1 6 N window
+open Farm 3 4 W window
+open Farm 3 6 E window
+open Farm 7 6 N window
+open Farm 8 4 S window
+open Farm 8 5 S window
+person A Adam m
+person B Bea f
+person C Cora f
 person D Dan m
-person E Eli m
-person F Finn m
-person G Gus m
-silent V Vlad m
-clue A dir F -1 0
-clue A only beside w
-clue B others m 0
-clue C dir B -1 1
-clue D dir A -1 1
-clue E is beside g
-clue F is not beside w
-clue G only beside a
-extra A is row 7
-extra B is not sees o
-extra B is in E|F
-extra C is line row n
-extra C is in D|E
-extra D is on j
-extra E is line col x
-extra F is line row o
-extra G is line col a
-extra G is in A|E
-solution A=1:7:7 B=1:3:3 C=1:1:4 D=1:2:8 E=1:5:2 F=1:8:1 G=1:4:6 V=1:6:5
+person E Eva f
+person F Faye f
+person G Gina f
+silent V Vera f
+clue A dir F 1 -1
+clue A is col 2
+clue B alone
+clue C is beside w
+clue D is not front door
+clue E others m 1
+clue E is beside h
+clue F is line row 0
+clue F is not beside 0
+clue G dir E -1 -1
+clue * group f not border
+extra A is in B|D
+extra B is not sees z
+extra B is not sees n
+extra C is line col h
+extra D is in A|B
+extra D is in A|F
+extra E is beside n
+extra F is in F
+extra G is not sees o
+extra G is not sees 0
+solution A=1:8:2 B=1:4:7 C=1:2:5 D=1:6:8 E=1:5:4 F=1:7:6 G=1:3:3 V=1:1:1
 ''',
   '''
 case expert-198

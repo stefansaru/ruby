@@ -1,4 +1,4 @@
-# TODO — Ruby Detective Sudoku (ruby)
+# TODO â€” Ruby Detective Sudoku (ruby)
 
 Only outstanding work lives here. Finished items are in [DONE.md](DONE.md), with their
 numbers (owner, 2026-12-08); what each day changed is in
@@ -22,8 +22,8 @@ Rules of this list:
   agents' work; the rulings of that night were in no list, only in a progress note, and
   "if this happens again we won't be impacted".
 
-Legend: `[ ]` open · **(owner)** only the owner can
-do or decide it · **(device)** needs a phone or emulator · **(gate)** must be green
+Legend: `[ ]` open Â· **(owner)** only the owner can
+do or decide it Â· **(device)** needs a phone or emulator Â· **(gate)** must be green
 before release.
 
 ## Resume here (the morning of 2026-12-11, after the night run)
@@ -57,15 +57,6 @@ at the store (USD 3.49; item 266, closed). Next, in this order:
    empty or full). Needs a capacity per grid in the format and the solver's
    full-line rule per grid.
 4. [ ] "Someone who..." clues ("she was in a row above someone on a chair").
-5. [ ] Use the clue types the engine has but the generator never draws: everyone
-   except, two-axis exact offsets, "on exactly 1 or 3 sides", negated front/corner.
-   **Counted on 2026-12-10 (night):** the census over the 3600 pack cases is in
-   docs/testing/ClueCensus.md (`lib/gen/clue_census.dart`, `tool/clue_census.dart`,
-   `test/gen/clue_census_test.dart`): 43 of the engine's 196 families drawn, the four
-   above never, twenty under 1%. Left: the owner's ruling on the proposed weights there
-   (everyone except at Hard, two-axis offsets at Expert, "exactly three sides", the
-   negated front and area corner; not "exactly one side", not "not a corner"); each
-   changes the packs and needs its sentence in every language. **(owner)**
 8. [ ] Irregular grids: decide whether "corner of the grid" should count the squares
    around a cut corner. Today it does. **(owner)**
 9. [ ] Case intro line per case (one sentence of story); templates per setting. (The
@@ -148,11 +139,8 @@ docs/strategy/Monetisation.md has the model and the evidence.
 
 ## 7. Daily case and sharing
 
-46. [ ] Daily case: one shared case per day from a date-seeded slot
-    (docs/features/DailyCase.md). Needs a decision: generated on the device or
-    shipped ahead. v1 or v2: **(owner)**
-47. [ ] Streak and calendar.
-48. [ ] Spoiler-free share card.
+48. [ ] Spoiler-free share card. (46, the daily case, and 47, its streak and calendar,
+    were dropped on 2026-12-11: DONE.md.)
 
 ## 8. Release
 
@@ -440,7 +428,7 @@ Items added after the sections above were full; numbered on from 133.
 221. [ ] **More train objects** (DATA, 2026-12-03): with the sofa, beds, rugs and long bench out of the trains (problems 52, 60), each train room has two long kinds, below the three of the rule (Engine: log pile, coal heap; First Class: clothes rack, seat with a table; Second Class: corner bench, seat with a table; Sleeper: bunk bed, wardrobe; Luggage Car: ladder, clothes rack; both trains). Owner, 2026-12-03: "add a few more". Prompts, then the kinds, then the packs made again. Done for the two rooms the owner named (2026-12-04, `input/new19`, docs/Art.md 12.33): the trunk stack and the mail sacks in both Luggage Cars (now four long kinds), the bar counter and the serving trolley in both Dining Cars; packs and books made again. Owner's rulings the same day: shown as "pile of trunks" and "mail bags" (done in every language); the short drawings (pile of trunks all four, mail bags standing, bar counter lying) "Ask again": prompt `objects_long_67` written, cut over exactly those files when it comes (docs/Art.md 12.35). The sheet `objects_long_67` came back and was cut on 2026-12-04 (`input/new20`: the pile of trunks all four, the mail bags standing, the bar counter lying, now 1.5 to 2.1 times as long as thick); the Engine's new objects are in (item 227). Left: First Class, Second Class and Sleeper still have two long kinds each and the Engine has one, the console (GEN-046's exception); the trolley blocks (owner, 2026-12-04: "It blocks"; as drawn and listed).
 224. [ ] **The store's "Many places" line** (`docs/marketing/StoreListing_Draft.md`) still names the everyday places of draft 2; since 2026-12-02 each mode has its own twelve places, and the packs of all three modes are in the app. Rewrite it (left over from item 212). **(owner)**
 233. [ ] **Crowded drawings, the second tier** (2026-12-04, `output/crowded_1204/list.md`): after the simpler sheets of item 226 (all but the corner desk in since `input/new21`), ask the owner whether the long desks, `service_counter_v2`, `display_case_h2` and the train's dining tables are drawn again simpler too. **(owner)**
-235. [ ] **Alike object names that wait for the owner** (2026-12-04, GEN-069): the pairs `test/lang/object_names_test.dart` found and lists in `waitingForTheOwner` (docs/features/Translation.md, "Rulings of 2026-12-04"): mostly one thing in two sizes ("table" / "long table"); worth a look first: Romanian shelf "raft" inside the new "raft mic de cărți", pt-PT "caixote" / "caixote do lixo", Spanish "caja" / "caja de cartón", the sledges of Spanish, French and Romanian, Polish "kosz" / "kosz na piłki". Rename, or rule them no confusion. **(owner)**
+235. [ ] **Alike object names that wait for the owner** (2026-12-04, GEN-069): the pairs `test/lang/object_names_test.dart` found and lists in `waitingForTheOwner` (docs/features/Translation.md, "Rulings of 2026-12-04"): mostly one thing in two sizes ("table" / "long table"); worth a look first: Romanian shelf "raft" inside the new "raft mic de cÄƒrÈ›i", pt-PT "caixote" / "caixote do lixo", Spanish "caja" / "caja de cartÃ³n", the sledges of Spanish, French and Romanian, Polish "kosz" / "kosz na piÅ‚ki". Rename, or rule them no confusion. **(owner)**
 
 238. [ ] **Cat rules: copy for the owner, and the cat book** (2026-12-04, GEN-070; built: the cat table, closed water, "in" for six kinds, the cat pack and the lessons made again). (a) Done 2026-12-04: the owner approved the Cats wording ("Approve all"): the object card ("A cat can be on it.", "in it" for the six, "no cat can be there", the long-object sentence), the glossary's **On** for Cats, the "How to play" line of the books and a case rule "No cat goes in the water." on a Cats case with water; every language (agent drafts, item 142). (b) Done 2026-12-04: "No canoe" (the canoe blocks for cats; cat pack made again: 47 puzzles changed). Left (2026-12-08): (c) is done, the three books were made again on 2026-12-08 (`output/20261208_085232/`); (d) Detective people still stand in the water (Q6, not ruled). **(owner)**
 
@@ -464,25 +452,25 @@ Items added after the sections above were full; numbered on from 133.
     - **The magnifying glass**: five idle seconds, its size, 0.45 s on the found piece, the slow pulse, rest after about a minute; its handle over a neighbour's head on small grids (137, 220).
     - **The mode looks**: the Christmas bar (32 px taller), the snow corners over the solved card, the cats' paw prints and the peeking cats (163, 188, 252).
     - **The place strips on the case bar**: all 31; does the Paris strip want its Eiffel Tower; do the five places shared with Cats want a cat version of their own? (237)
-    - **Long names on the area tabs**, at 360 dp: Spanish, Polish and Portuguese tabs left long ("Sala do Coral", "Sala de Leitura", "Klatka schodowa", "Loja de Departamentos", "Cabana de Pesca", "Sală de sport", "Târg de Crăciun", "Alei cu flori", the grids "Centro Histórico", "Casco antiguo"), the Polish mitten card, the Christmas rules card's fifth line in Romanian and Polish; 12 x 12 tab names at the numbers' size (179, 241, 261 (e), 267 (a)).
+    - **Long names on the area tabs**, at 360 dp: Spanish, Polish and Portuguese tabs left long ("Sala do Coral", "Sala de Leitura", "Klatka schodowa", "Loja de Departamentos", "Cabana de Pesca", "SalÄƒ de sport", "TÃ¢rg de CrÄƒciun", "Alei cu flori", the grids "Centro HistÃ³rico", "Casco antiguo"), the Polish mitten card, the Christmas rules card's fifth line in Romanian and Polish; 12 x 12 tab names at the numbers' size (179, 241, 261 (e), 267 (a)).
     - **Objects with a back** facing their wall (the sunbed left out; a backed object in the middle stays as drawn); the window seats on an outer wall; the corner benches (196, 252).
     - **The heads at 90% of the square** hiding the object under them (a chair under a head is barely seen); the red corner X and the grid lines on dark floors (220).
     - **The tutorial strip**: "Resume tutorial" at the step reached, Previous / Next / X, the end card with its tips, a missed tap that glows and shakes; the placement pulse (two on a right square, one on a wrong one) (173, 216, 217).
     - **Christmas**: a tap on a barred room's name shows who cannot be there (243 (a)).
     - **The three buzzes** and their strength, with the phone's touch feedback on and off (220).
     - **The landscape bar on the left** (APP-UX-033, 2026-12-07): the doors side by side, a list's tabs across the top.
-    - **The compact solved card** in landscape and on a small phone, its button always seen (APP-UX-033, 2026-12-08; `output/landscape_solved/`): the stamp at 0.6 on a narrow column ("Sprawa rozwiązana" very small), the sentence often scrolling at 640 x 360.
+    - **The compact solved card** in landscape and on a small phone, its button always seen (APP-UX-033, 2026-12-08; `output/landscape_solved/`): the stamp at 0.6 on a narrow column ("Sprawa rozwiÄ…zana" very small), the sentence often scrolling at 640 x 360.
     - **Small ones**: the standing bank teller counter a little slanted (262); tutorial-010's diving board plate at row 4 (171).
 269. [ ] **Copy still to approve** (cleanup pass of 2026-12-08: the "approve or change the copy" items of 2026-11-25 to 2026-12-05 merged here). All of it is in the game and was read by ChatGPT (and Gemini) in the reviews of 2026-12-06 to 2026-12-08; what is listed has no word of the owner yet. One sitting: "Approve all", or name the lines to change. A change to an English line is a change in every language (CLAUDE.md). **(owner)**
     - **Store, the lines left** (short description A, reel hooks 1 and 2 and ending E3 approved by the owner 2026-12-08): the "Pay once, play everything" block and the "Calm" block of the full description; the "Many places" line, which names the everyday places of draft 2 (224). `docs/marketing/StoreListing_Draft.md`.
     - **The solved card**: is a solved screen of its own wanted, beyond the card with "Next case"? (The solved line is the owner's of 2026-12-07.) (16)
     - **The hint's sentences** (`describeStep` and the walk on the grid: "One square is left for **Cora**.", "**Ben** is already in this row, so **Cora** cannot be.", "Take **Cora** off this square and place her elsewhere.", the hint's bar "Step 2 of 5", "Next", "Last step"); the crossing steps and "Previous" are approved (2026-12-02) (24, 58, 128, 140).
     - **The lessons**: titles, subtitles and steps of the fifteen lessons in the three tellings (`tool/lessons.txt`); lesson 2's two short lines "A mark is a square left for {C}. The bar says why; the lamp goes on." and "One green mark is left. Tap it."; whether lesson 2 should mention the menu and heads or letters; Spanish lesson 2 "Queda una marca verde" for a hint's mark (99, 108, 175, 241).
-    - **The menu and small words**: "Heads", "Letters", "Glossary", "Grid numbers", "Sound", "Vibration", "Language", "Licences" (US "Licenses"); "Making a case… this can take a few minutes", "Cancel"; the Language list in each language's own name; a fresh install in a language the game lacks starts in English (US) (112, 119, 123, 128, 140).
+    - **The menu and small words**: "Heads", "Letters", "Glossary", "Grid numbers", "Sound", "Vibration", "Language", "Licences" (US "Licenses"); "Making a caseâ€¦ this can take a few minutes", "Cancel"; the Language list in each language's own name; a fresh install in a language the game lacks starts in English (US) (112, 119, 123, 128, 140).
     - **Object cards and names**: "It covers 2 or 3 squares." (a hedge); the long object's sentence with each object's name; the thirty-six object names of 2026-12-01 (long table ... reeds; "reeds" a plural, or "reed bed"); the silent piece's letter (`V`, `?` at Christmas); the "+" and the hint both a lightbulb (112, 123, 134, 170).
     - **Christmas**: the cast names, the reindeer Dasher, Comet, Blitzen ("he") and Vixen ("she") (93, 123).
     - **English found by the translators and while moving the text** (106, 144): "He had exactly 1 other in his area." (no noun); "He was on the Upstairs grid"; "Counting the star, exactly **1** was in the **Kitchen**." (no noun); "Every man was **not** in the Kitchen." (reads as "not every man"; the translations say "No man"); "Exactly **0** people were ..." (never drawn today); the books' How to play "A dark object blocks its square; a light one can be stood on" (untrue since the drawings were made lighter on 2026-12-06, item 262); a kitten's card showing looks ("Vlad (glasses)"); "No two people were next to each other" binding the wallet too, in a case about a thing.
-    - **The books' own copy** (`tool/make_book.py`): "Try ideas here", the running head "RUBY DETECTIVE SUDOKU · <mode> · <place>", the title page, "2 squares" under a long object, the tips, the Christmas titles that repeat their adjective (153, 201).
+    - **The books' own copy** (`tool/make_book.py`): "Try ideas here", the running head "RUBY DETECTIVE SUDOKU Â· <mode> Â· <place>", the title page, "2 squares" under a long object, the tips, the Christmas titles that repeat their adjective (153, 201).
 
 270. [ ] **Book codes: what is left** (built 2026-12-09, docs/features/BookCodes.md; GEN-082, GEN-083, APP-UX-035, APP-L10N-005). The Book door, its page, the menu's "Book code", the database of codes and the frozen books are in the game; the 180 codes of volumes 1 to 3, edition 1, are DRAFTS. Left: (a) the final freeze, `dart run tool/freeze_book.dart --book=all --final` on an up-to-date main, once the owner approves the final PDFs, and a draft freeze again before that whenever the books' cases are made again; (b) the code printed by `tool/make_book.py` (right-aligned on the heading line, and with the solution) and checked by `tool/book_html_check.py` against `book_codes.json`; (c) the "meaning print" of the frozen sweep; (d) the owner's art for the Book door and the menu entry (a bookshelf and three finds stand in); (e) the English points ChatGPT raised (`output/translation/ai/book_codes_copy_chatgpt.md`): the code is printed on the heading line, not "under a case"; "might be a typo"; "the game doesn't recognise"; "placements won't be saved"; and "The people you placed" in a Cats case; (f) seen on a phone, and ten codes typed from a printed proof. **(owner: (a) the approval, (d), (e); agent: the rest)**
 
@@ -499,7 +487,7 @@ what is left:
     lightbulb under the head; N5 and N6 the tags and the vertical names; R05, R09 the
     landscape hint and grid; R20 the pressed X; R22 the dense menu; R04, R23 on a tablet.
     Add to 268 when the build is on the phone.
-275. [ ] **R43**: Romanian "banchetă" goes to the native reader (item 142). **(owner)**
+275. [ ] **R43**: Romanian "banchetÄƒ" goes to the native reader (item 142). **(owner)**
 277. [ ] **The worktrees**: on the morning of 2026-12-11 the twenty-two merged and clean
     agent worktrees under `.claude/worktrees/` and their branches were removed. Left:
     `agent-a2fcaa18` (29 uncommitted files of 2026-12-08, work already in main at
@@ -698,13 +686,13 @@ subagents in parallel.
     2100 meanwhile (`test/architecture_test.dart`, the `known` bound). Split it into the
     pictures (`class Pictures`), the pages and the command line, each under 2000, with the
     output byte for byte the same (compare one book's PDF before and after).
-338. [ ] **The footbridges nearly gone (agent, morning of 2026-12-11, from 331):** the plans
-    of the night lay the ponds of the Park, Winter Park, the Forest and the Stable as
-    rectangles, and a footbridge (three squares, land to land over water, GEN-053) cannot
-    cross one. The packs held 8 footbridges before and hold 1 now; of 200 scenes at
-    10 x 10 only the Farm (2) and the cats' Farm (1) draw one. **Owner, 2026-12-11
-    morning, by multiple choice: "Give ponds a narrow neck"**: a planned pond or lake gets
-    a channel one square wide so a footbridge fits; packs made again.
+341. [ ] **The stream, what is left (agent, 2026-12-11, from 338; GEN-094):** (a) crooked
+    or L-shaped streams, which the owner allowed ("The stream can be crooked a little, or
+    even L shaped"): inside a `House` plan the rooms would have to wrap round the bend,
+    so only the straight stream is built; (b) the Stable on one grid has none (its
+    buildings stand in both strips, and a stream between them would part their doors):
+    say whether it should get one some other way; (c) the plank bridges are AI-drawn
+    drafts (docs/Art.md 12.63), judged on the phone.
 
 ## Parked (do not start without an owner ruling)
 
@@ -720,6 +708,40 @@ in docs/History.md). Every item named here says what is left.
 
 **Now:**
 
+- **Place the drawn but unused objects (owner, 2026-12-11, by multiple choice):** the
+  park bench in the Park; the waterfall in the Forest and the Park; the bamboo in the Park
+  and the Forest; the tram on the City's streets; the fallen pillar in the Museum; the long
+  desk in the offices; the lifeboat back on the Ship's Deck. The coal heap: "Not sure".
+  (Drawings: docs/Art.md 12.64; the removal of the unused art is done.) Waits on the
+  ruling of the period below: a tram and a lifeboat must fit it.
+- **Modern objects, a period for the game (owner, 2026-12-11, in words):** "Let's think of
+  modernizing the interiors. Let's use contemporary objects, not old cars, old trains etc..
+  It looks weird. Let's refactor the whole game to look contemporary. ... the wooden crates
+  can be cardboard boxes for instance. ... Aim for contemporary or define classical levels
+  from history. Please let's clarify what would work best, and define a temporal range for
+  the levels". To clarify first (questions to the owner), then an audit of every kind and
+  room against the period, then redraws. **Ruled by multiple choice the same day:
+  "Today, cosy"** (the everyday places look 2010s to 2020s: electric trains, cardboard
+  boxes, modern sofas, laptops; Christmas stays a timeless storybook of sleighs, lanterns
+  and candles; a Museum may show old things as exhibits) and **"Audit first, then ask"**
+  (every kind and room against the period with a proposed modern replacement, on a page
+  for the owner to approve before any drawing).
+- **One ship's wheel per room (owner, 2026-12-11, input/4):** "there shouldnt be 2 timone in
+  the same room on the boat. The boats could have 'timone' though."
+- **The lighting on every level (owner, 2026-12-11):** "I think that some existing levels
+  were not updated with the new lighting effects. Please refactor all levels." Most
+  likely the 360 frozen book cases (GEN-085), whose text predates the windows and the
+  shade. **Ruled by multiple choice: "Re-freeze them now"** (the books are drafts, not for
+  sale: the book cases made again with today's rules, new book codes, the books rebuilt).
+- **The narrowed objects redrawn (owner, 2026-12-11, input/5):** "Objects that have been
+  narrowed down look weird. They will have to get regenerated." (The sixteen kinds drawn
+  narrower on the night of 2026-12-10, TODO 332, docs/Art.md 12.61.) **Ruled by multiple
+  choice: "Redraw, in the new period"**, in one round with the other modern redraws.
+- Done 2026-12-11: crop the glow left round six lamp drawings (2026-12-11; the owner asked which): in
+  `assets/art/objects/`, `floor_lamp.png`, `floor_lamp_2.png`, `reading_lamp.png`,
+  `reading_lamp_2.png`, `candle.png`, `candle_2.png` (on a dark ground:
+  `output/scratch/more13/backgrounds_check.png`, `backgrounds_check2.png`). Every other
+  AI drawing of the night and the morning is clean.
 - The morning sheet of the night of 2026-12-10 (`output/progress/morning_20261211.md`):
   the pictures of the three plans, the AI-drawn drafts, the code alphabet for the lamps,
   Letter for KDP (202), each with a default.
@@ -746,6 +768,6 @@ in docs/History.md). Every item named here says what is left.
   248 (white inside drawings, by hand); 229 and 232 were closed on 2026-12-08, 204 by
   the back-on-wall rule of the night of 2026-12-10 (GEN-079).
 - The books: 102, 151, 152, 202.
-- Later: 49 (the name), 1 (fun on paper), 8 (the cut corner), 46 (the daily case), 59
+- Later: 49 (the name), 1 (fun on paper), 8 (the cut corner), 59
   (cat names), 42 (what the listing says about the art), 74 (TV), 242 (fifteen more
   languages, on the owner's word only).

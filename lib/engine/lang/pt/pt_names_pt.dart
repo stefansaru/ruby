@@ -167,6 +167,10 @@ const Map<String, N> ptAreas = <String, N>{
   // owner, 2026-12-06 (review walkthrough): "Lagoa Gelada", allowed beside
   // the ice hole (TODO 259 (a)).
   'Frozen Pond': ('Lagoa Gelada', 'f'),
+  // The streams in Portugal's words (GEN-094, 2026-12-11; agent drafts).
+  'Stream': ('Ribeiro', 'm'),
+  // "Congelado": the ice hole's word is "gelo" (GEN-069).
+  'Frozen Stream': ('Ribeiro Congelado', 'm'),
   'Post Office': ('Correios', 'mp'),
   'Inn': ('Estalagem', 'f'),
   'Meeting Room': ('Sala de Reuniões', 'f'),

@@ -41,6 +41,8 @@ const Map<String, String> floorOfArea = <String, String>{
   'Yard': 'path',
   'House': 'carpet',
   'Pond': 'water',
+  // The open-air places' stream (GEN-094, 2026-12-11).
+  'Stream': 'water',
   'Orchard': 'meadow',
   'Classroom': 'wood',
   'Library': 'carpet',

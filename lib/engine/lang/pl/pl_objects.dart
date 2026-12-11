@@ -269,6 +269,7 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     null,
     'lampach stojących',
   ),
+  'plank bridge': Thing(G.pn, 'mostki', 'mostków', 'mostki', 'na', 'mostkach'),
   'reading lamp': Thing(
     G.pn,
     'lampki nocne',
@@ -666,6 +667,8 @@ const Map<String, Thing> plObjects = <String, Thing>{
   ),
   'log': Thing(G.f, 'kłoda', 'kłody', 'kłodę', 'na', 'kłodzie'),
   'footbridge': Thing(G.f, 'kładka', 'kładki', 'kładkę', 'na', 'kładce'),
+  // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
+  'plank bridge': Thing(G.m, 'mostek', 'mostku', 'mostek', 'na', 'mostku'),
   'fallen tree': Thing(
     G.n,
     'powalone drzewo',

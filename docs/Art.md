@@ -4613,3 +4613,41 @@ papers; a Cabin, a Fishing Hut: a lantern and a candle). None is a find.
 one OpenAI line of 0.06; the ledger stood at 0.34 before and 2.05 after; the cap for
 this work was 6 USD). `test/widgets/art_test.dart` after the cut: 25 tests pass, one
 fails, the pubspec check on the new `tops/` folder named above.
+
+### 12.63 The plank bridge over the stream (2026-12-11, morning; TODO 338, GEN-094)
+
+The owner, 2026-12-11: "go ahead, make the AI draft of the plank bridge". A bridge of ONE
+square over a stream one square wide, its two ends on the banks. One sheet
+`objects_plank_1`, 2 x 2 at 1:1 (prompt `output/prompts_plank/objects_plank_1.txt`, written
+by hand; reference `output/prompts_plank/plank_refs.png`: the footbridge in use lying and
+standing, the water and ice floors), drawn by Gemini through the local MCP (12.59) in
+three tries, 0.31 USD: try 1's snowy bridges were white blotches, try 2 drew the water
+behind the bridges and could not be cut, try 3 clean
+(`output/generated/plank/objects_plank_1_try3.png`). Cut to 80 x 80 tiles, the long side
+76 pixels: `objects/plank_bridge_v.png` (runs top to bottom, for a stream running left to
+right), `plank_bridge_h.png` (runs left to right), `plank_bridge_snow_v.png`,
+`plank_bridge_snow_h.png` (a little snow on the posts and rails), and
+`objects/plank_bridge.png` (the `_v` drawing, what the glossary shows). The white fringe
+at the posts removed by hand-written script the same morning (opaque pixels above 232 on
+every channel beside a clear one). The board picks the drawing by the banks
+(`Art.plankBridgeName`: banks left and right, `_h`; on ice, `_snow`). AI-drawn drafts.
+
+### 12.64 The art no longer used, taken out (2026-12-11; owner)
+
+The owner, 2026-12-11: "we can remove the ...\assets\art\people because we don't use it
+anymore, similarly ...\assets\art\things\ruby_2", then "Please check old art stuff that we
+don't use anymore and just remove it". Read off the code (`Art.head`, `Art.token`,
+`pieceOf`): a person shows as a head (`people_heads/`, `cats_heads/`, `christmas_heads/`)
+or a lettered disc, and every head file exists, so the whole figures were reached only by
+a broken bundle. Taken out, 39 files: `people/` (11 whole figures, the folder and its
+pubspec line); the Christmas cast's whole figures in `christmas/` (8: Frosty, Ginger,
+Juniper, Mrs Claus, Noel, Pebble, Santa, Tinsel; the lost things stay); the cats' whole
+figures in `cats/` (11; the mouse, `cats/victim.png`, stays: the list of cases and the
+rules show it); the un-numbered overlays (`people_hat`, `people_glasses`, `cats_hat`,
+`cats_glasses`, `christmas_glasses`, `christmas_scarf`: the looks are the numbered series);
+`things/ruby_2.png` and `things/gun.png` (from the murder theme of before GEN-059);
+`ui/mark_lock.png` (nothing is locked since the game is paid, 2026-12-07). Their entries
+left `sizes.json`. Kept, as drawn but placed nowhere, for the owner to place: in `wide/`
+the bamboo, the coal heap, the fallen pillar, the lifeboat, the long desk (with its blank,
+12.62), the park bench and the tram; in `objects/` the waterfall. `ui/stamp_red` and
+`ui/mark_star` wait on TODO 149.

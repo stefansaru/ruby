@@ -438,12 +438,15 @@ solution A=1:1:1 V=1:2:4
     // and the Roofs (the chimney).
     // The two Sleepers, which asked for their bed, ask for their bunk
     // berths since the afternoon of 2026-12-03.
-    expect(areas, 213);
+    // Six streams since 2026-12-11 (GEN-094), each asking for its plank
+    // bridge.
+    expect(areas, 219);
     // The Ship's Bridge (its wheel) and the Stable's Tack Room (its saddle
     // rack) ask since their drawings came (input/new26, 2026-12-05).
     // Eight more since the night of 2026-12-10: the four outdoor areas of
-    // each train (GEN-092), each with a must.
-    expect(asking, 138);
+    // each train (GEN-092), each with a must. Six more on 2026-12-11: the
+    // streams and their plank bridges (GEN-094).
+    expect(asking, 144);
     // The report: a "Pines" that held only a berry bush.
     expect(must('forest', 'Pines'), <String>{'pine tree'});
     expect(kinds('forest', 'Pines'), isNot(contains('bush')));
@@ -769,15 +772,24 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
         final long = s.kinds.where((KindSpec k) => a.allows(k) && k.wide);
         // Thirteen rooms keep fewer since the owner had every misfit removed
         // (2026-12-02); they wait for drawings that fit them, listed in
-        // test/data/mapping_test.dart. Every room keeps one at least.
+        // test/data/mapping_test.dart. Every room keeps one at least, but
+        // a stream, which holds its plank bridges only (GEN-094).
+        final stream = a.name == 'Stream' || a.name == 'Frozen Stream';
         expect(
           long.length,
-          greaterThanOrEqualTo(waitingForLong.contains(a.name) ? 1 : 3),
+          greaterThanOrEqualTo(
+            stream
+                ? 0
+                : waitingForLong.contains(a.name)
+                ? 1
+                : 3,
+          ),
           reason: '${s.id} ${a.name}',
         );
       }
     }
-    expect(areas, 213);
+    // Six streams since 2026-12-11 (GEN-094).
+    expect(areas, 219);
     // What the plan marks as a landmark stands once in an area (GEN-045).
     for (final name in <String>[
       'piano', 'pool table', 'bathtub', 'blackboard', 'wagon', 'footbridge',

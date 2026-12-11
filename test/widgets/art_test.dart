@@ -248,17 +248,8 @@ void main() {
       isSilent: true,
     );
     expect(tokenName(victim), silentFigure);
-    for (final gender in Gender.values) {
-      for (final traits in <Set<String>>[
-        <String>{},
-        <String>{'hat'},
-        <String>{'glasses'},
-        <String>{'hat', 'glasses'},
-      ]) {
-        final p = Person(id: 'A', name: 'A', gender: gender, traits: traits);
-        expect(drawn('people', tokenName(p)), isTrue, reason: tokenName(p));
-      }
-    }
+    // A person is a head or a letter since 2026-12-11 (the whole figures
+    // taken out); the cats' mouse keeps its figure.
     expect(drawn('cats', silentFigure), isTrue);
     // The shipped cases, everyday and Christmas, use no look but the
     // three the game lays over a head.
@@ -292,11 +283,19 @@ void main() {
           name: m.name,
           gender: m.male ? Gender.male : Gender.female,
         );
-        // A reindeer has a head only, and that is still to come: no whole
-        // figure is drawn for it (docs/Art.md section 12.1).
+        // The cast show as their heads; their whole figures were taken out
+        // on 2026-12-11 (owner: "we don't use it anymore").
         expect(
           File('assets/art/${christmasTokenName(p)}.png').existsSync(),
-          !reindeer.contains(m.name),
+          isFalse,
+          reason: m.name,
+        );
+        expect(
+          File(
+            'assets/art/christmas_heads/'
+            '${m.name.toLowerCase().replaceAll(' ', '_')}.png',
+          ).existsSync(),
+          isTrue,
           reason: m.name,
         );
       }
@@ -339,15 +338,15 @@ void main() {
         expect(bare.thing, isFalse);
         expect(bare.looks, isEmpty);
       }
-      // A cat for every person token, and the mouse.
-      for (final f in Directory('assets/art/people').listSync()) {
-        final name = f.uri.pathSegments.last;
-        expect(
-          File('assets/art/cats/$name').existsSync(),
-          isTrue,
-          reason: name,
-        );
-      }
+      // The cats' whole figures were taken out on 2026-12-11 but the
+      // mouse's, which the list of cases and the rules show.
+      expect(
+        <String>[
+          for (final f in Directory('assets/art/cats').listSync())
+            f.uri.pathSegments.last,
+        ],
+        <String>['$silentFigure.png'],
+      );
     },
   );
 
@@ -383,51 +382,22 @@ void main() {
     });
   });
 
-  testWidgets('APP-AST-004 the find lies on the floor: its figure, still in '
-      'the file named victim.png (no victim since 2026-12-02, GEN-059), is '
-      'wider than tall', (WidgetTester tester) async {
-    await tester.runAsync(() async {
-      // The drawn part of the token is wider than it is tall.
-      final pixels = await pixelsOf('assets/art/people/victim.png');
-      // A one-square drawing at its own resolution (80 a square since
-      // tool/normalise_art.py was run, 2026-12-05; 128 until then): square.
-      final side = math.sqrt(pixels.length ~/ 4).round();
-      var (left, right, top, bottom) = (side, 0, side, 0);
-      for (var i = 0; i < side * side; i++) {
-        if (pixels[i * 4 + 3] < 40) continue;
-        final (x, y) = (i % side, i ~/ side);
-        if (x < left) left = x;
-        if (x > right) right = x;
-        if (y < top) top = y;
-        if (y > bottom) bottom = y;
-      }
-      expect(right - left, greaterThan((bottom - top) * 1.3));
-    });
-  });
-
-  testWidgets('cat mode shows a cat when one is drawn, else the person', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('a person has no whole figure since 2026-12-11, in any mode '
+      "(owner: \"we don't use it anymore\"): heads or letters only; the "
+      "cats' mouse keeps its figure", (WidgetTester tester) async {
     await tester.runAsync(Art.load);
-    final people = Art.loaded.value!;
+    final art = Art.loaded.value!;
     const ann = Person(id: 'A', name: 'Ann', gender: Gender.female);
-    final person = people.token(ann);
-    expect(person, isNotNull);
-    // The cats sheet is drawn: a cat, not the person.
-    expect(people.token(ann, Mode.cat), isNotNull);
-    expect(people.token(ann, Mode.cat), isNot(same(person)));
-    // Without a cat drawing the person stands in.
-    final alone = Art(<String, ui.Image>{'people/woman': person!});
-    expect(alone.token(ann, Mode.cat), same(person));
-    final cat = await tester.runAsync(
-      () => imageOf('assets/art/people/man.png'),
+    const vera = Person(
+      id: 'V',
+      name: 'Vera',
+      gender: Gender.female,
+      isSilent: true,
     );
-    final both = Art(<String, ui.Image>{
-      'people/woman': person,
-      'cats/woman': cat!,
-    });
-    expect(both.token(ann, Mode.cat), same(cat));
-    expect(both.token(ann), same(person));
+    expect(art.token(ann), isNull);
+    expect(art.token(ann, Mode.cat), isNull);
+    expect(art.token(vera, Mode.cat), isNotNull);
+    expect(Directory('assets/art/people').existsSync(), isFalse);
   });
 
   testWidgets(
@@ -568,8 +538,9 @@ void main() {
     );
   });
 
-  testWidgets('without a head file: the head cut out of the whole figure, '
-      'with a ring of colour; at Christmas the letter', (
+  testWidgets('without a head file: a person is a lettered disc with every '
+      'look marked (the whole figures were taken out on 2026-12-11); the '
+      "cats' mouse is cut from its own figure; at Christmas the letter", (
     WidgetTester tester,
   ) async {
     await tester.runAsync(Art.load);
@@ -588,40 +559,25 @@ void main() {
     );
     final ruby = detectiveFinds.first;
     List<String> laid(Piece p) => <String>[for (final l in p.looks) l.name];
-    // A bundle with the whole figures only, as the game had until the
-    // evening of 2026-12-01.
+    // A bundle with no head file: the mouse's figure only.
     final figures = Art(<String, ui.Image>{
-      'people/woman_hat_glasses': art.token(ann)!,
-      'cats/woman_hat_glasses': art.token(ann, Mode.cat)!,
       'cats/victim': art.token(vera, Mode.cat)!,
-      'christmas/santa': art.token(
-        const Person(id: 'S', name: 'Santa', gender: Gender.male),
-        Mode.christmas,
-      )!,
     });
     for (final mode in <Mode>[Mode.detective, Mode.cat]) {
-      final head = pieceOf(figures, ann, mode, ruby, heads: true);
-      final whole = figures.token(ann, mode)!;
-      expect(head.image, same(whole));
-      // A part of the figure, from its upper half. Several people can have
-      // that head, so its ring is of the person's colour: not `distinct`.
-      final part = head.part!;
-      expect(part.width, lessThan(whole.width));
-      expect(part.center.dy, lessThan(whole.height * 0.5));
-      expect(head.distinct, isFalse);
-      expect(head.turns, 0);
-      // The figure has its hat and glasses drawn in; the scarf, which no
-      // figure has, is laid on.
-      expect(laid(head), <String>['scarf']);
+      final letter = pieceOf(figures, ann, mode, ruby, heads: true);
+      expect(letter.image, isNull, reason: '$mode');
+      expect(
+        laid(letter),
+        unorderedEquals(<String>['hat', 'glasses', 'scarf']),
+        reason: '$mode',
+      );
     }
-    // The mouse stands: its head is not turned.
-    expect(
-      pieceOf(figures, vera, Mode.cat, catFinds.first, heads: true).turns,
-      0,
-    );
-    // At Christmas there is no such way out: the whole figures show looks
-    // no case gave (Mrs Claus her glasses), and a reindeer has no figure.
-    // Somebody without a head is a lettered disc with every look marked.
+    // The mouse stands: its head is cut from its figure, not turned.
+    final mouse = pieceOf(figures, vera, Mode.cat, catFinds.first, heads: true);
+    expect(mouse.image, isNotNull);
+    expect(mouse.turns, 0);
+    // At Christmas somebody without a head is a lettered disc with every
+    // look marked.
     final star = lostFind('star');
     const santa = Person(
       id: 'S',
@@ -765,8 +721,10 @@ void main() {
 
     // Which piece of a series: by the person's letter, among those that
     // exist. With two hats A and C share one and B has the other.
-    final one = art.token(anna)!;
-    final two = art.token(anna, Mode.cat)!;
+    // Two distinct images, whichever (the people's figures served until
+    // they were taken out on 2026-12-11).
+    final one = art.object('chair')!;
+    final two = art.object('table')!;
     final series = Art(<String, ui.Image>{
       'overlays/hat_01': one,
       'overlays/hat_02': two,
@@ -1065,7 +1023,9 @@ void main() {
       for (final f in catFinds.skip(1)) (Mode.cat, f),
     ];
     expect(things, hasLength(19));
-    final victim = art.token(ann);
+    // Some drawing that is no find (a person's whole figure until those
+    // were taken out on 2026-12-11).
+    final victim = art.object('chair');
     for (final (mode, find) in things) {
       // Drawn or not, it is never somebody else's drawing, and the others
       // keep their own.
@@ -1281,7 +1241,6 @@ void main() {
         'wide',
         'floors',
         'things',
-        'people',
         'cats',
         'christmas',
         'people_heads',

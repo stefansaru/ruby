@@ -4,7 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 
-import '../data/settings.dart' show WindowWall, windowSeatKinds;
+import '../data/settings.dart'
+    show WindowWall, plankBridgeKinds, windowSeatKinds;
 import '../engine/model.dart';
 import '../engine/objects.dart';
 import '../engine/session.dart';
@@ -870,6 +871,14 @@ class _GridPainter extends CustomPainter {
         ),
       );
       canvas.restore();
+      return true;
+    }
+    // A plank bridge runs from bank to bank, snowy on ice (GEN-094).
+    final plank = plankBridgeKinds.contains(name)
+        ? art?.plankBridge(session.c, group.first)
+        : null;
+    if (plank != null) {
+      _image(canvas, plank, rect);
       return true;
     }
     final single = art?.object(name, _variants[group.first]!);

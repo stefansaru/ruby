@@ -162,6 +162,7 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'lamp': RoNoun('p', 'lămpi stradale', 'lămpile stradale'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': RoNoun('p', 'lampadare', 'lampadarele'),
+  'plank bridge': RoNoun('p', 'punți', 'punțile'),
   'reading lamp': RoNoun('p', 'veioze', 'veiozele'),
   'candle': RoNoun('p', 'lumânări', 'lumânările'),
   'long bench': RoNoun('p', 'bănci lungi', 'băncile lungi'),
@@ -271,6 +272,8 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'bush': RoNoun('n', 'tufiș cu bobițe', 'tufișul cu bobițe'),
   'log': RoNoun('m', 'buștean', 'bușteanul'),
   'footbridge': RoNoun('n', 'podeț', 'podețul'),
+  // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
+  'plank bridge': RoNoun('f', 'punte', 'puntea'),
   'fallen tree': RoNoun('m', 'copac căzut', 'copacul căzut'),
   // One clump of reeds is one object: a singular noun.
   'reeds': RoNoun('n', 'stufăriș', 'stufărișul'),
@@ -560,6 +563,8 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Yard': RoArea('Curte', 'în', 'curte'),
   'House': RoArea('Casă', 'în', 'casă'),
   'Pond': RoArea('Iaz', 'pe', 'iaz'),
+  // The stream (GEN-094, 2026-12-11; agent draft).
+  'Stream': RoArea('Pârâu', 'în', 'pârâu'),
   'Orchard': RoArea('Livadă', 'în', 'livadă'),
   // school
   'Classroom': RoArea('Clasă', 'în', 'clasă'),
@@ -637,6 +642,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Sleigh Shed': RoArea('Șopron', 'în', 'șopron'),
   'Paddock': RoArea('Țarc', 'în', 'țarc'),
   'Frozen Pond': RoArea('Iaz înghețat', 'pe', 'iazul înghețat'),
+  'Frozen Stream': RoArea('Pârâu înghețat', 'pe', 'pârâul înghețat'),
   'Pine Wood': RoArea('Pădure', 'în', 'pădure'),
   // The trains' outside (night of 2026-12-10, GEN-092); agent drafts for
   // the native readers (TODO 142).

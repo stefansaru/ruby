@@ -110,3 +110,4 @@ Conventions:
 | [GEN-091](GEN-091.md) | Doors are a plan: every room of a building is reached through doors, one door leads outside, no door opens onto an object |
 | [GEN-092](GEN-092.md) | A train is a row of cars from the engine, with the outdoors beside it |
 | [GEN-093](GEN-093.md) | A place by the water lays its canal as a band and its sheds as rectangles |
+| [GEN-094](GEN-094.md) | An open-air place lays a stream one square wide, crossed by two plank bridges |

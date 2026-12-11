@@ -154,6 +154,7 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'lamp': EsNoun.fp('farolas'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': EsNoun.fp('lámparas de pie'),
+  'plank bridge': EsNoun.fp('pasarelas'),
   'reading lamp': EsNoun.fp('lámparas de lectura'),
   'candle': EsNoun.fp('velas'),
   'long bench': EsNoun.mp('bancos largos'),
@@ -356,6 +357,8 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'fireplace': EsNoun.f('chimenea'),
   'flower bed': EsNoun.m('parterre'),
   'footbridge': EsNoun.m('puente'),
+  // The plank bridge over a stream (GEN-094, 2026-12-11; agent draft).
+  'plank bridge': EsNoun.f('pasarela'),
   'fountain': EsNoun.f('fuente'),
   'hammock': EsNoun.f('hamaca'),
   'hay bale': EsNoun.f('paca de heno'),
@@ -553,6 +556,9 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Food Court': EsNoun.m('Merendero'),
   'Front Desk': EsNoun.f('Recepción'),
   'Frozen Pond': EsNoun.m('Estanque helado'),
+  // The streams (GEN-094, 2026-12-11; agent drafts).
+  'Stream': EsNoun.m('Arroyo'),
+  'Frozen Stream': EsNoun.m('Arroyo helado'),
   'stable|Frozen Pond': EsNoun.m('Estanque'),
   'Gallery': EsNoun.f('Galería'),
   'Galley': EsNoun.f('Cocina'),

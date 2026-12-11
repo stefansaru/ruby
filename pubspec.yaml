@@ -73,7 +73,6 @@ flutter:
     - assets/art/objects/
     - assets/art/wide/
     - assets/art/tops/
-    - assets/art/people/
     - assets/art/cats/
     - assets/art/christmas/
     # Heads on one template and the looks laid over them (docs/Art.md

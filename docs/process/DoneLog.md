@@ -2454,3 +2454,19 @@ phone; committed and pushed.
   pool from Hard: 176 `not front`, 211 `not areacorner`, 380 two-axis offsets in the
   packs; `allothers` and `beside x3` are true in no Hard case and so never drawn. Every
   pack made again.
+- **The daily case dropped (46, 47), notifications ruled out (owner, 2026-12-11):**
+  docs/strategy/Objectives.md, "Not planned"; APP-GAM-010 and DailyCase.md kept as the
+  record. TODO 5 closed by 340.
+- **The stream (338, GEN-094, 2026-12-11):** the owner asked for a stream one square wide
+  with a bridge across; the plank bridge drawn by Gemini (three tries, 0.31 USD), the
+  stream laid by the `House` plan as a whole line between two lines no area crosses, two
+  bridges each; 272 pack cases have one. The six lamp drawings of the night still carry
+  their glow as a pale cloud: listed for the owner to crop, and cropped by the owner
+  that morning. Every pack made again. The stream's bridges take a free lower-case
+  letter or digit per place (a capital only where those have run out); the cats' water
+  line links every water of the case (`water:3,5`: the cats' Farm has a Pond and a
+  Stream).
+- **The art no longer used, taken out (owner, 2026-12-11):** 39 files, `people/` and the
+  whole figures of the cats and the Christmas cast, the un-numbered overlays, the second
+  ruby, the gun, the lock mark (docs/Art.md 12.64); the eight drawn but unplaced objects
+  kept for the owner to place.
