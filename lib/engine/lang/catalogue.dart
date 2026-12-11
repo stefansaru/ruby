@@ -584,7 +584,6 @@ Map<String, String Function(Wording)> get screenWords =>
       'bookCodeUnknown': (Wording w) => w.bookCodeUnknown,
       'bookCodeNotDigit': (Wording w) => w.bookCodeNotDigit,
       'bookCodeMenu': (Wording w) => w.bookCodeMenu,
-      'caseLeaveAsk': (Wording w) => w.caseLeaveAsk,
       'bookBack': (Wording w) => w.bookBack,
       for (final mode in Mode.values)
         'bookCardLine ${mode.name}': (Wording w) =>

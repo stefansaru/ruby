@@ -1,5 +1,5 @@
 /// What every language needs and none has to translate: joining a list,
-/// the label of a square, cutting a title into its parts, the marks.
+/// the label of a square, the marks.
 /// A language extends this (or implements [Wording] from nothing).
 library;
 
@@ -616,43 +616,9 @@ abstract class WordingBase extends Wording {
 
   // ---- titles -------------------------------------------------------
 
-  /// "The Curious Coffee Mug" cut into ("Curious", "Coffee Mug"); null for
-  /// a title that is not "The", one word, and a noun.
-  (String, String)? titleParts(String stored) {
-    if (!stored.startsWith('The ')) return null;
-    final rest = stored.substring(4);
-    final space = rest.indexOf(' ');
-    if (space <= 0 || space == rest.length - 1) return null;
-    return (rest.substring(0, space), rest.substring(space + 1));
-  }
-
-  /// A title from its parts in this language; called only when both are
-  /// known ([knows]). English: "The Curious Coffee Mug".
-  String titleFrom(String adjective, String noun);
-
-  /// [title] (made by [titleFrom]) followed by "in" the area [area] in this
-  /// language: "The Peculiar Ruby in the Bakery" (GEN-033 as amended on
-  /// 2026-12-03; owner: "Keep, but add a place word"). Called only when
-  /// the area is known ([knows]).
-  String titleIn(String title, String area);
-
   @override
-  String caseTitle(String caseId, String stored) {
-    if (isLessonId(caseId)) return lessonString(stored, caseId);
-    // "The Peculiar Ruby in the Bakery": the area after the last " in the ".
-    final at = stored.lastIndexOf(' in the ');
-    final head = at < 0 ? stored : stored.substring(0, at);
-    final area = at < 0 ? null : stored.substring(at + 8);
-    final parts = titleParts(head);
-    if (parts == null ||
-        !knows(NameKind.titleAdjective, parts.$1) ||
-        !knows(NameKind.titleNoun, parts.$2) ||
-        (area != null && !knows(NameKind.area, area))) {
-      return stored;
-    }
-    final title = titleFrom(parts.$1, parts.$2);
-    return area == null ? title : titleIn(title, area);
-  }
+  String caseTitle(String caseId, String stored) =>
+      isLessonId(caseId) ? lessonString(stored, caseId) : stored;
 
   // ---- lessons ------------------------------------------------------
 

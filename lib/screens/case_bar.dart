@@ -55,8 +55,9 @@ String caseBarLine(CaseDef c, int index, {required bool lesson, String? code}) {
 /// a case of no list whose id names a level, [index] + 1 and that level; a
 /// case made on request its level alone, as it has no number in a list. A
 /// lesson keeps its title, which names what it teaches (APP-UX-025). A case
-/// that says no level (a test's own) is "Case 1", [index] + 1: never its
-/// title, which the generator still writes but nothing shows (TODO).
+/// that says no level (a test's own) is "Case 1", [index] + 1. Only a
+/// lesson has a title: the case titles were retired on 2026-12-11 (owner,
+/// batch 6; GEN-033).
 String caseName(CaseDef c, int index, {required bool lesson}) {
   if (lesson) return words.caseTitle(c.id, c.title);
   if (casePlace(c.id) case final place?) {

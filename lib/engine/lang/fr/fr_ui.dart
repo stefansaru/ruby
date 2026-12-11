@@ -443,11 +443,6 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get bookCodeMenu => 'Code du livre';
   @override
-  String get caseLeaveAsk => frTypo(
-    'Quitter cette enquête ? Les personnes que vous avez placées '
-    'seront perdues.',
-  );
-  @override
   String get bookBack => 'Retour';
 
   // The book icon on a case of a printed book (TODO 285; APP-UX-036).

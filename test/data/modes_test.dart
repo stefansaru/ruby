@@ -8,7 +8,6 @@ import 'package:ruby/data/cats.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/more_settings.dart';
 import 'package:ruby/data/settings.dart';
-import 'package:ruby/data/title_words.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/gen/gen_campaign.dart';
@@ -136,17 +135,14 @@ void main() {
       }
     });
 
-    test('GEN-061 a Cats case is named after its find, the ten in equal turn, '
-        'and no two titles of a level are the same', () {
+    test('GEN-061 GEN-033 a Cats case has its find, the ten in equal turn, '
+        'and no title', () {
       final perLevel = <String, Map<String, int>>{};
       for (final text in catPackCases) {
         final c = parseCase(text);
         final find = findOf(c, Mode.cat);
-        expect(
-          c.title,
-          contains(' ${findTitleNoun(find.name)} in the '),
-          reason: c.id,
-        );
+        // The case titles were retired on 2026-12-11 (owner, batch 6).
+        expect(c.title, isEmpty, reason: c.id);
         // A book case in the pack (GEN-085) takes its find from its number
         // in the book; a generator's case from its slot number.
         final book = c.id.startsWith('book-');
@@ -177,32 +173,23 @@ void main() {
           expect(n, inInclusiveRange(12, 28), reason: '$counts');
         }
       }
-      expect(findTitleNoun('ball of wool'), 'Ball of Wool');
-      expect(findTitleNoun('cat treat bag'), 'Cat Treat Bag');
-      expect(catTitleAdjectives.toSet(), hasLength(catTitleAdjectives.length));
-      // No title twice in the pack, each names its find with an adjective
-      // that fits it and an area (GEN-033 as amended on 2026-12-03).
-      final titles = <String>{};
       for (final pack in catPacks.values) {
         for (final text in pack) {
-          final c = parseCase(text);
-          expect(titleFault(c), isNull, reason: c.id);
-          expect(titles.add(c.title), isTrue, reason: c.title);
+          expect(titleFault(parseCase(text)), isNull);
         }
       }
     });
 
     test('GEN-061 the honest check refuses a Cats case in a Detective-only '
-        'place or with a title that does not name its find', () {
+        'place or with a title (retired on 2026-12-11)', () {
       final text = catPackCases.first;
       expect(checkShipped(text, Tier.tutorial), isNull);
-      final title = readHeader(text).title;
       expect(
         checkShipped(
-          text.replaceFirst('title $title', 'title The Sleepy Sock'),
+          text.replaceFirst('\nsetting ', '\ntitle The Sleepy Sock\nsetting '),
           Tier.tutorial,
         ),
-        contains('does not name'),
+        contains('has a title'),
       );
       final place = _setting.firstMatch(text)!.group(1)!;
       expect(
@@ -236,7 +223,6 @@ void main() {
             if (a.name != 'Nap Room' && a.name != 'Play Room') a,
         ],
         cafe.kinds,
-        cafe.titles,
       );
       expect(holdsShape(before, const <(int, int)>[(4, 4), (4, 4)]), isFalse);
       expect(holdsShape(before, const <(int, int)>[(8, 8)]), isTrue);

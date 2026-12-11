@@ -238,7 +238,6 @@ void main() {
       };
       var reindeerWithLooks = 0;
       for (final book in books) {
-        final titles = <String>{};
         for (final cfg in bookCampaign(book)) {
           final made = generateCase(cfg).result;
           expect(made, isNotNull, reason: '${cfg.id}: no case');
@@ -258,11 +257,8 @@ void main() {
           final grid = read.grids.single;
           expect(grid.rows, grid.cols, reason: cfg.id);
           expect(read.people, hasLength(grid.rows), reason: cfg.id);
-          expect(
-            titles.add(read.title),
-            isTrue,
-            reason: '$book: ${read.title}',
-          );
+          // No title since 2026-12-11 (GEN-033).
+          expect(read.title, isEmpty, reason: cfg.id);
           if (book == 'christmas') {
             reindeerWithLooks += read.people
                 .where((p) => reindeer.contains(p.name) && p.traits.isNotEmpty)

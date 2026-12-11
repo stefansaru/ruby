@@ -108,12 +108,6 @@ void main(List<String> args) {
         .map((String k) => kinds[k]! ? '$k (on)' : k)
         .join(', '),
   );
-  stdout.writeln('\nTITLE WORDS');
-  for (final s in allSettings) {
-    if (s.titles.isNotEmpty) {
-      stdout.writeln('${s.name}: ${s.titles.join(', ')}');
-    }
-  }
   stdout.writeln('\nEXPLANATIONS');
   for (final t in glossary) {
     stdout.writeln('${t.title}: ${termText(t, Mode.detective)}');

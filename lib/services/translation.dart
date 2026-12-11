@@ -9,7 +9,6 @@ import '../data/cases.dart';
 import '../data/christmas.dart';
 import '../data/more_settings.dart';
 import '../data/settings.dart';
-import '../data/title_words.dart';
 import '../engine/case_text.dart';
 import '../engine/clue.dart';
 import '../engine/glossary.dart';
@@ -22,10 +21,10 @@ import '../lessons/lessons.dart';
 import '../lessons/telling.dart';
 
 /// Every name a language must have an entry for: the objects, areas,
-/// grids, places and title nouns of every setting (the ones that wait for
+/// grids and places of every setting (the ones that wait for
 /// their drawings too), what the lessons and the glossary's pictures add,
-/// the looks, the finds, the lost things, door and window, and the title
-/// adjectives. Without [waiting], the places that wait for their drawings
+/// the looks, the finds, the lost things, door and window (the title words
+/// left with the case titles on 2026-12-11, GEN-033). Without [waiting], the places that wait for their drawings
 /// and are in no pack (lib/data/more_settings.dart) are left out.
 Set<(NameKind, String)> nameKeys({bool waiting = true}) => <(NameKind, String)>{
   for (final s in allSettings)
@@ -34,7 +33,6 @@ Set<(NameKind, String)> nameKeys({bool waiting = true}) => <(NameKind, String)>{
       for (final a in s.areas) (NameKind.area, a.name),
       for (final k in s.kinds) (NameKind.object, k.name),
       for (final g in s.gridNames) (NameKind.grid, g),
-      for (final t in s.titles) (NameKind.titleNoun, t),
     ],
   for (final c in <CaseDef>[
     for (final l in lessons) parseCase(l.text),
@@ -49,14 +47,9 @@ Set<(NameKind, String)> nameKeys({bool waiting = true}) => <(NameKind, String)>{
   for (final t in <String>['hat', 'glasses', 'scarf']) (NameKind.trait, t),
   for (final f in <Find>[...detectiveFinds, ...catFinds])
     (NameKind.find, f.key),
-  for (final l in lostThings) ...<(NameKind, String)>[
-    (NameKind.lost, l),
-    (NameKind.titleNoun, lostTitleNoun(l)),
-  ],
+  for (final l in lostThings) (NameKind.lost, l),
   (NameKind.opening, 'door'),
   (NameKind.opening, 'window'),
-  for (final a in <String>[...titleAdjectives, ...christmasTitleAdjectives])
-    (NameKind.titleAdjective, a),
 };
 
 /// One line of a lesson as its English source has it.
@@ -268,8 +261,6 @@ const Map<NameKind, String> _kindTitles = <NameKind, String>{
   NameKind.find: 'What a case is about',
   NameKind.lost: 'What is lost at Christmas',
   NameKind.opening: 'Door and window',
-  NameKind.titleAdjective: 'Title words: adjectives',
-  NameKind.titleNoun: 'Title words: nouns',
 };
 
 /// The review prompt for [language]: a brief for a native reader, then
@@ -325,15 +316,6 @@ String reviewPrompt(Language language) {
       );
     }
     out.writeln();
-  }
-
-  // ---- titles ----
-  out.writeln('### Case titles: a few as they come out\n');
-  for (final pack in <List<String>>[...casePacks.values, christmasPackCases]) {
-    for (final text in pack.take(6)) {
-      final head = readHeader(text);
-      out.write(_pair('', head.title, w.caseTitle(head.id, head.title), w));
-    }
   }
 
   // ---- statements ----
@@ -1104,23 +1086,6 @@ class _AiSection {
           _Said(key, en.name(kind, key), (Wording w) => w.name(kind, key)),
       ]);
     }
-    out.writeln('### Case titles: three of each pack\n');
-    table('Case', <_Said>[
-      for (final pack in <List<String>>[
-        ...casePacks.values,
-        christmasPackCases,
-      ])
-        for (final text in pack.take(3))
-          () {
-            final head = readHeader(text);
-            return _Said(
-              head.id,
-              head.title,
-              (Wording w) => w.caseTitle(head.id, head.title),
-            );
-          }(),
-    ]);
-
     // ---- statements ----
     out
       ..writeln('## $code 5. Statements from the shipped cases\n')

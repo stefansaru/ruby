@@ -4,8 +4,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/christmas.dart' show doorFits, findSetting;
-import 'package:ruby/data/settings.dart' show AreaSpec, OpenAir, waterRooms;
-import 'package:ruby/data/title_words.dart';
+import 'package:ruby/data/settings.dart' show AreaSpec, OpenAir;
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/exact_solver.dart';
@@ -41,62 +40,23 @@ void main() {
   });
 
   group('titles', () {
-    test('GEN-033 every title names the lost thing with an adjective '
-        'that fits it and an area that is not its own, and no title comes '
-        'twice in the Detective packs', () {
-      // Owner, 2026-12-03 (problem46): "make sure they make sense to what
-      // is depicted"; then "Keep, but add a place word". Until then a
-      // title ended in a word of its setting.
-      final titles = <String>{};
-      for (final MapEntry(key: tier, value: pack) in casePacks.entries) {
+    test('GEN-033 no Detective case has a title, and a title is a fault',
+        () {
+      // Retired on 2026-12-11 (owner, batch 6: "retire the case titles").
+      for (final pack in casePacks.values) {
         for (final text in pack) {
           final c = parseCase(text);
+          expect(c.title, isEmpty, reason: c.id);
           expect(titleFault(c), isNull, reason: c.id);
-          final noun = findTitleNoun(findOf(c).name);
-          expect(c.title, contains(' $noun in the '), reason: c.id);
-          // Never the area the lost thing lies in: no answer given away.
-          final own = c.areas[c.cells[c.solution![c.silent]].area].name;
-          expect(c.title, isNot(endsWith(' in the $own')), reason: c.id);
-          // Nor a room of water ("in the Sea").
-          for (final w in waterRooms) {
-            expect(c.title, isNot(endsWith(' in the $w')), reason: c.id);
-          }
-          expect(titles.add(c.title), isTrue, reason: '$tier: ${c.title}');
         }
       }
-      final first = parseCase(casePacks['easy']!.first);
-      String retitled(String title) => casePacks['easy']!.first.replaceFirst(
-        RegExp(r'^title .*$', multiLine: true),
-        'title $title',
+      final first = casePacks['easy']!.first;
+      final titled = parseCase(
+        first.replaceFirst('\nsetting ', '\ntitle The Old Title\nsetting '),
       );
-      final own = first.areas[first.cells[first.solution![first.silent]].area];
-      final head = first.title.substring(
-        0,
-        first.title.lastIndexOf(' in the '),
-      );
-      expect(
-        titleFault(parseCase(retitled('$head in the ${own.name}'))),
-        contains('names the area'),
-      );
-      expect(
-        titleFault(parseCase(retitled(head))),
-        contains('does not end in one of its areas'),
-      );
-      final odd = parseCase(
-        casePacks['easy']!.first.replaceFirst(
-          RegExp(r'^title .*$', multiLine: true),
-          'title The Broken Pillow',
-        ),
-      );
-      expect(titleFault(odd), contains('does not name'));
-      final sleepy = parseCase(
-        casePacks['easy']!.first.replaceFirst(
-          RegExp(r'^title .*$', multiLine: true),
-          'title The Sleepy ${findTitleNoun(findOf(first).name)} in the '
-          '${first.areas.first.name}',
-        ),
-      );
-      expect(titleFault(sleepy), contains('adjective'));
+      // An old text with a title line still reads, and is refused.
+      expect(titled.title, 'The Old Title');
+      expect(titleFault(titled), contains('has a title'));
     });
   });
 
@@ -363,7 +323,6 @@ void main() {
         expect(a.id, 'random-${tier.name}-41');
         expect(a.setting, b.setting);
         expect(a.grids, b.grids);
-        expect(a.titleIndex, b.titleIndex);
       }
       expect(RandomCases.make(Tier.easy, 41), RandomCases.make(Tier.easy, 41));
       expect(
@@ -389,8 +348,7 @@ void main() {
             );
             final c = parseCase(text);
             expect(c.id, startsWith('random-${tier.name}-'));
-            // Named after its lost thing, as a shipped case is; it may
-            // share a shipped case's title (GEN-033 as amended).
+            // No title, as a shipped case (GEN-033, retired 2026-12-11).
             expect(titleFault(c), isNull, reason: c.title);
           }
         }

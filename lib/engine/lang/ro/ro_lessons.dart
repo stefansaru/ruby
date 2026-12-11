@@ -35,8 +35,8 @@ const Map<String, String> roLessons = <String, String>{
       'Găsește căsuța fiecăruia. Exact {one:o} a fost într-o [[area|zonă]] doar cu {V}: este {culprit:cine}.',
   '{A} was on a stool':
       '{A} era pe un taburet',
-  '**On** an object means being on the square that holds it. This scene has one stool, in the Kitchen.':
-      '**Pe** un obiect înseamnă pe căsuța pe care se află obiectul. Aici este un singur taburet, în bucătărie.',
+  '**On** an object means being on the square that holds it. This scene has one stool, in the Living Room.':
+      '**Pe** un obiect înseamnă pe căsuța pe care se află obiectul. Aici este un singur taburet, în living.',
   'Place {A}':
       'Pune{A:lpe}',
   "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the stool.":
@@ -98,10 +98,10 @@ const Map<String, String> roLessons = <String, String>{
       'Și înapoi',
   "Tap {A}'s card.":
       'Atinge cartonașul {A:gen}.',
-  '{A} was on a towel':
-      '{A} era pe un prosop',
-  'There is one towel. Tap its square.':
-      'Este un singur prosop. Atinge căsuța lui.',
+  '{A} was on a hay bale':
+      '{A} era pe un balot de fân',
+  'There is one hay bale. Tap its square.':
+      'Este un singur balot de fân. Atinge căsuța lui.',
   'The tick':
       'Bifa',
   '{A} turns green: the right square. The green tick says the statement fits. The game then selects the next {one}.':
@@ -109,14 +109,14 @@ const Map<String, String> roLessons = <String, String>{
       'Marcajul pentru {A} devine verde: ai ales căsuța bună. Bifa verde arată că afirmația se potrivește. Apoi jocul alege {one:urm}.',
   'A mistake, on purpose':
       'O greșeală, intenționat',
-  '{B} was in the Hills, in row 3. Put {B} in row 1 anyway: tap the lit square.':
-      '{B} era printre movile, pe rândul 3. Totuși, pune{B:lpe} pe rândul 1: atinge căsuța luminată.',
+  '{B} was in the Field, in row 3. Put {B} in row 1 anyway: tap the lit square.':
+      '{B} era pe câmp, pe rândul 3. Totuși, pune{B:lpe} pe rândul 1: atinge căsuța luminată.',
   'The red cross':
       'X-ul roșu',
-  '{B} turns red: the wrong square. That square is in the Hills, so that statement has a tick. It is not in row 3, so that one has a red cross.':
+  '{B} turns red: the wrong square. That square is in the Field, so that statement has a tick. It is not in row 3, so that one has a red cross.':
       // The mark turns red, as it turns green in the step before: "{B} se
       // înroșește" said that Ben blushes (ChatGPT review + agent, 2026-12-07).
-      'Marcajul pentru {B} devine roșu: căsuța este greșită. Căsuța aceasta este printre movile, deci acea afirmație are o bifă. Căsuța nu este pe rândul 3, deci cealaltă afirmație are un X roșu.',
+      'Marcajul pentru {B} devine roșu: căsuța este greșită. Căsuța aceasta este pe câmp, deci acea afirmație are o bifă. Căsuța nu este pe rândul 3, deci cealaltă afirmație are un X roșu.',
   'Take it back':
       // ChatGPT + Gemini review, 2026-12-06 (was "Ia înapoi").
       'Ridică de pe grilă',
@@ -124,8 +124,8 @@ const Map<String, String> roLessons = <String, String>{
       'Atinge{B:lpe} pe [[grid|grilă]] ca să {B:il} ridici de acolo.',
   'The right square':
       'Căsuța bună',
-  'The Hills have one square in row 3. Tap it.':
-      'Movilele au o singură căsuță pe rândul 3. Atinge-o.',
+  'The Field has one square in row 3. Tap it.':
+      'Câmpul are o singură căsuță pe rândul 3. Atinge-o.',
   'Stuck?':
       'Te-ai blocat?',
   'Tap the lightbulb at the top for hints.':
@@ -160,9 +160,9 @@ const Map<String, String> roLessons = <String, String>{
       'Pe ce poți sta, ce blochează și ce înseamnă „lângă”',
   'Two kinds of objects':
       'Două feluri de obiecte',
-  'Some objects can hold a {one}: a bed, a round rug, a stool. Others block their square: a fireplace, a potted plant. No {one} can be there.':
+  'Some objects can hold a {one}: a bed, a round rug, a stool. Others block their square, like a potted plant. No {one} can be there.':
       // owner, 2026-12-06 (review walkthrough).
-      'Pe un pat, pe un covor rotund sau pe un taburet poate sta {one:o}. Alte obiecte, cum ar fi un șemineu sau o plantă în ghiveci, blochează căsuța pe care o ocupă. Acolo nu poate sta {one:nicio}.',
+      'Pe un pat, pe un covor rotund sau pe un taburet poate sta {one:o}. Alte obiecte, cum ar fi o plantă în ghiveci, blochează căsuța pe care o ocupă. Acolo nu poate sta {one:nicio}.',
   'A wide object':
       'Un obiect lat',
   'The bed covers two squares. Whoever is **on** the bed is on one of them.':
@@ -177,21 +177,21 @@ const Map<String, String> roLessons = <String, String>{
       '{C} era pe covorul rotund',
   'There is one round rug. Tap it.':
       'Este un singur covor rotund. Atinge-l.',
-  'Beside the fireplace':
-      'Lângă șemineu',
-  '{B} was **beside** a fireplace: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.':
-      '{B} era **lângă** un șemineu: chiar la stânga, la dreapta, deasupra sau dedesubtul lui, în [[samearea|aceeași zonă]]. În bucătărie sunt două astfel de căsuțe.',
+  'Beside the plant':
+      'Lângă plantă',
+  '{B} was **beside** a potted plant: directly left, right, above or below it, in the [[samearea|same area]]. In the Hall that makes two squares.':
+      '{B} era **lângă** o plantă în ghiveci: chiar la stânga, la dreapta, deasupra sau dedesubtul ei, în [[samearea|aceeași zonă]]. Pe hol sunt două astfel de căsuțe.',
   'Not through a wall':
       'Nu prin perete',
-  'These two squares touch the fireplace too, but they are in other [[area|areas]]. A wall is in between: not beside.':
-      'Și aceste două căsuțe ating șemineul, dar sunt în alte [[area|zone]]. Între ele și șemineu este un perete: nu sunt lângă el.',
+  'These two squares touch the plant too, but they are in other [[area|areas]]. A wall is in between: not beside.':
+      'Și aceste două căsuțe ating planta, dar sunt în alte [[area|zone]]. Între ele și plantă este un perete: nu sunt lângă ea.',
   'Not at a corner':
       // "colț" is the glossary's corner of a grid or area (ChatGPT review +
       // agent, 2026-12-07; "Nu la colț" until then).
       'Nu pe diagonală',
   // owner, 2026-12-06 (review walkthrough): the English changed.
-  'These two touch the fireplace only at a corner. For beside, diagonals never count.':
-      'Acestea două ating șemineul doar într-un colț. Pentru „lângă”, diagonalele nu contează niciodată.',
+  'These two touch the plant only at a corner. For beside, diagonals never count.':
+      'Acestea două ating planta doar într-un colț. Pentru „lângă”, diagonalele nu contează niciodată.',
   '{C} already has row 3, so the square in row 3 is out.':
       '{C} are deja rândul 3, deci căsuța de pe rândul 3 nu mai e bună.',
   'Now {A}':
@@ -224,9 +224,9 @@ const Map<String, String> roLessons = <String, String>{
   'A row with one free square':
       // owner, 2026-12-06 (review walkthrough).
       'O căsuță liberă pe rând',
-  'Berry bushes and cows block row 1 except for one square. Every row holds someone or {V}, so one of them is on that square.':
+  'Two hedges block row 1 except for one square. Every row holds someone or {V}, so one of them is on that square.':
       // owner, 2026-12-06 (review walkthrough).
-      'Tufișurile cu bobițe și vacile blochează rândul 1, în afară de o căsuță. Pe fiecare rând este cineva sau {V}, deci pe acea căsuță este unul dintre ei.',
+      'Două garduri vii blochează rândul 1, în afară de o căsuță. Pe fiecare rând este cineva sau {V}, deci pe acea căsuță este unul dintre ei.',
   'Who is it?':
       'Cine este?',
   'Whoever is in row 1 is the only one in column 3. {C} was in column 3, so it is {C}.':
@@ -236,9 +236,9 @@ const Map<String, String> roLessons = <String, String>{
       'Atinge căsuța de pe {sq:C1}.',
   'A clash, on purpose':
       'Un conflict, intenționat',
-  '{B} was beside a well: left of it, above it or right of it. The square above it is crossed out, but tap it anyway.':
+  '{B} was beside a cow: left of it, above it or right of it. The square above it is crossed out, but tap it anyway.':
       // owner, 2026-12-06 (review walkthrough).
-      '{B} era lângă un puț: la stânga, deasupra sau la dreapta lui. Căsuța de deasupra lui este marcată cu X, dar atinge-o totuși.',
+      '{B} era lângă o vacă: la stânga, deasupra sau la dreapta ei. Căsuța de deasupra ei este marcată cu X, dar atinge-o totuși.',
   'Two in one row':
       'Doi pe același rând',
   '{B} and {A} now share row 3. That cannot be: {B} turns red, the wrong square.':
@@ -246,10 +246,10 @@ const Map<String, String> roLessons = <String, String>{
       '{B} și {A} sunt acum pe același rând, rândul 3. Așa ceva nu se poate. Marcajul pentru {B} devine roșu: căsuța este greșită.',
   'Tap {B} to lift {B:him} off.':
       'Atinge{B:lpe} ca să {B:il} ridici.',
-  "Row 3 is {A}'s and column 3 is {C}'s. That leaves the square left of the well.":
-      'Rândul 3 este al {A:gen}, iar coloana 3 este a {C:gen}. Rămâne căsuța din stânga puțului.',
-  'Row 2 is left. Columns 1, 3 and 5 are taken and a cow stands in column 4.':
-      'A rămas rândul 2. Coloanele 1, 3 și 5 sunt ocupate, iar pe coloana 4 stă o vacă.',
+  "Row 3 is {A}'s and column 3 is {C}'s. That leaves the square left of the cow.":
+      'Rândul 3 este al {A:gen}, iar coloana 3 este a {C:gen}. Rămâne căsuța din stânga vacii.',
+  'Row 2 is left. Columns 1, 3 and 5 are taken and a trough stands in column 4.':
+      'A rămas rândul 2. Coloanele 1, 3 și 5 sunt ocupate, iar pe coloana 4 stă o troacă.',
   'A tip for later':
       'Un sfat pentru mai târziu',
   // owner, 2026-12-06 (review walkthrough): the English changed.
@@ -362,19 +362,19 @@ const Map<String, String> roLessons = <String, String>{
       '{B} **nu** era în grădină. Așa că taburetul din grădină nu mai e bun.',
   'In the same row':
       'Pe același rând',
-  '{C} had a fireplace **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only fireplace is in row 1.':
-      '{C} avea un șemineu **pe rândul său**: undeva pe același rând, la orice distanță. Pereții nu contează. Singurul șemineu este pe rândul 1.',
-  '{C} was **not** in the Living Room, and the fireplace itself blocks its square.':
-      '{C} **nu** era în living, iar șemineul își blochează căsuța.',
+  '{C} had a potted plant **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only one is in row 1.':
+      '{C} avea o plantă în ghiveci **pe rândul său**: undeva pe același rând, la orice distanță. Pereții nu contează. Singura este pe rândul 1.',
+  '{C} was **not** in the Living Room, and the plant itself blocks its square.':
+      '{C} **nu** era în living, iar planta își blochează căsuța.',
   'One of two areas':
       'Una din două zone',
-  '{A} was in the Kitchen **or** the Garden. The statement does not say which. The other statements decide.':
+  '{A} was in the Hall **or** the Garden. The statement does not say which. The other statements decide.':
       // owner, 2026-12-06 (review walkthrough).
-      '{A} era în bucătărie **sau** în grădină. Afirmația nu spune în care dintre ele. Celelalte afirmații te ajută să afli.',
-  'The Kitchen?':
-      'Bucătăria?',
-  "One of these is in {C}'s column. The other is beside the fireplace, and {A} was **not** beside a fireplace.":
-      'Una dintre acestea este pe coloana {C:gen}. Cealaltă este lângă șemineu, iar {A} **nu** era lângă niciun șemineu.',
+      '{A} era pe hol **sau** în grădină. Afirmația nu spune în care dintre ele. Celelalte afirmații te ajută să afli.',
+  'The Hall?':
+      'Holul?',
+  "One of these is in {C}'s column. The other is beside the plant, and {A} was **not** beside a potted plant.":
+      'Una dintre acestea este pe coloana {C:gen}. Cealaltă este lângă plantă, iar {A} **nu** era lângă nicio plantă în ghiveci.',
   'So the Garden':
       'Deci grădina',
   "Column 1 is {C}'s. Row 3 and column 4 are {B}'s. The stool is out too: only {B} was on a stool.":
@@ -422,11 +422,11 @@ const Map<String, String> roLessons = <String, String>{
       'În zona în care erau {B} și {C} nu mai era nimeni altcineva, iar {A} era {A:singur}. Deci cu {D} mai era doar {V}, pe rândul 4 sau 5.',
   'Where {D} was':
       'Unde era {D}',
-  "{D} was in row 3. The Restaurant has no free square in rows 4 and 5, and the Lobby's only one is in {D}'s own column. The Terrace has one.":
+  "{D} was in row 3. The Attic has no free square in rows 4 and 5, and the Lobby's only one is in {D}'s own column. The Suite has one.":
       // owner, 2026-12-06 (review walkthrough).
-      '{D} era pe rândul 3. Restaurantul nu are nicio căsuță liberă pe rândurile 4 și 5, iar singura din hol este chiar pe coloana {D:gen}. Terasa are una.',
-  'Tap the square on the Terrace.':
-      'Atinge căsuța de pe terasă.',
+      '{D} era pe rândul 3. Mansarda nu are nicio căsuță liberă pe rândurile 4 și 5, iar singura din hol este chiar pe coloana {D:gen}. Apartamentul are una.',
+  'Tap the square in the Suite.':
+      'Atinge căsuța din apartament.',
   'More in one area':
       'Mai mulți într-o zonă',
   'Count the {ones} and {V}. The total in the Garden was **greater** than the total in the Lobby, so the Garden held someone. {TheV} is with {D}, and everyone else is placed: it is {A}.':
@@ -497,8 +497,8 @@ const Map<String, String> roLessons = <String, String>{
       'Numere proprii',
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
       'Fiecare [[grid|grilă]] are rândurile și coloanele ei, numerotate de la 1, așa că o afirmație spune despre ce grilă este vorba. Oricine poate fi pe oricare dintre grile.',
-  '{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.':
-      '{A} era în bucătărie, într-un colț al [[grid|grilei]]. Bucătăria are unul singur.',
+  '{A} was in the Hall, in a corner of the [[grid|grid]]. The Hall has one.':
+      '{A} era pe hol, într-un colț al [[grid|grilei]]. Holul are unul singur.',
   "{B} was on the two-seat sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.":
       '{B} era pe canapeaua de două locuri, pe coloana 3 de la parter: rândul 1 sau rândul 2. Acolo, rândul 1 este al {A:gen}.',
   'Same position':
@@ -518,8 +518,8 @@ const Map<String, String> roLessons = <String, String>{
       'Parterul este plin: trei rânduri, trei {ones}. La etaj au rămas rândul 3 și coloana 1.',
   'Another area':
       'Altă zonă',
-  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Hall.':
-      'Etajul are două [[area|zone]]. {D} era în dormitor, deci doar {E} era cu {V} pe hol.',
+  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Landing.':
+      'Etajul are două [[area|zone]]. {D} era în dormitor, deci doar {E} era cu {V} pe palier.',
   // ---- lesson-11 ----
   'Looking and Steps':
       'Privirea și pașii',
@@ -536,14 +536,14 @@ const Map<String, String> roLessons = <String, String>{
       'Atinge căsuța de pe {sq:E2}.',
   'Seeing':
       'Ce se vede',
-  'To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these two squares it is.':
+  'To **see** a street lamp: look straight up, down, left or right. The first object met is a street lamp. From these two squares it is.':
       // ChatGPT review + agent, 2026-12-07 (was "dacă, privind ..., primul
       // obiect întâlnit este o fântână. De pe aceste două căsuțe, așa este.").
-      '**Vezi** o fântână dacă te uiți drept în sus, în jos, la stânga sau la dreapta și primul obiect pe care îl întâlnești este o fântână. De pe aceste două căsuțe se vede o fântână.',
+      '**Vezi** o lampă stradală dacă te uiți drept în sus, în jos, la stânga sau la dreapta și primul obiect pe care îl întâlnești este o lampă stradală. De pe aceste două căsuțe se vede o lampă stradală.',
   'What stops the view':
       'Ce oprește privirea',
-  'A wall stops the view, unless it has a window or an open door there. Any object stops it too: from these two squares, a wall or a bin hides the fountain. {Ones} do not.':
-      'Un perete oprește privirea, dacă nu are acolo o fereastră sau o ușă deschisă. Și orice obiect o oprește: de pe aceste două căsuțe, un perete sau un coș de gunoi ascunde fântâna. {Ones:le} nu o opresc.',
+  'A wall stops the view, unless it has a window or an open door there. Any object stops it too: from these two squares, a wall or a bin hides the street lamp. {Ones} do not.':
+      'Un perete oprește privirea, dacă nu are acolo o fereastră sau o ușă deschisă. Și orice obiect o oprește: de pe aceste două căsuțe, un perete sau un coș de gunoi ascunde lampa stradală. {Ones:le} nu o opresc.',
   'Where {A} was':
       'Unde era {A}',
   // "Mai la stânga decât", with no "pe o coloană" (owner, 2026-12-03,
@@ -576,8 +576,8 @@ const Map<String, String> roLessons = <String, String>{
       'Un caz poate avea o regulă proprie, afișată deasupra afirmațiilor. Aici, nicio pereche de {ones} nu ocupa căsuțe vecine, **nici măcar pe diagonală**, iar {V} nu era pe o căsuță vecină cu cea a cuiva.',
   '{D} and {A}':
       '{D} și {A}',
-  '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.':
-      '{D} era cu exact 1 coloană mai la dreapta decât {A}. Deci {A} este într-un colț de pe coloana 1, nu de pe coloana 5, iar {D} este pe coloana 2. Gara are acolo o singură căsuță.',
+  '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Shop has one square there.':
+      '{D} era cu exact 1 coloană mai la dreapta decât {A}. Deci {A} este într-un colț de pe coloana 1, nu de pe coloana 5, iar {D} este pe coloana 2. Magazinul are acolo o singură căsuță.',
   'Tap {sq:B4}.':
       'Atinge căsuța de pe {sq:B4}.',
   'Crossed out all round':
@@ -594,9 +594,9 @@ const Map<String, String> roLessons = <String, String>{
   "{B} was in the Park. Three of its squares touch {A}, and one more is in {A}'s row.":
       // ChatGPT review + agent, 2026-12-07 (was "vecine cu {A}").
       '{B} era în parc. Trei dintre căsuțele parcului sunt vecine cu cea pe care stă {A}, iar încă una este pe rândul {A:gen}.',
-  "{C} was in the Road. Rows 1 and 2 are taken. In row 3, column 3 is {B}'s and column 4 touches {B}.":
+  "{C} was in the Street. Rows 1 and 2 are taken. In row 3, column 3 is {B}'s and column 4 touches {B}.":
       // owner, 2026-12-06 (review walkthrough).
-      '{C} era pe drum. Rândurile 1 și 2 sunt ocupate. Coloana 3 este a {B:gen}, iar pe rândul 3, căsuța din coloana 4 este vecină cu cea pe care stă {B}.',
+      '{C} era pe stradă. Rândurile 1 și 2 sunt ocupate. Coloana 3 este a {B:gen}, iar pe rândul 3, căsuța din coloana 4 este vecină cu cea pe care stă {B}.',
   'Row 5 and column 4 are left, and that square touches nobody.':
       // ChatGPT review + agent, 2026-12-07 (was "acea căsuță nu este vecină
       // cu nimeni").
@@ -665,17 +665,17 @@ const Map<String, String> roLessons = <String, String>{
       'Coloana 2 este acum a {A:gen}. {B} stă pe covorul rotund de pe coloana 1.',
   'One free square':
       'O singură căsuță liberă',
-  'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
-      'Și pe rândul 2 trebuie să fie cineva. Coloanele 1 și 2 sunt deja ocupate, iar șemineul și o plantă în ghiveci blochează alte două căsuțe. Mai rămâne una singură. Acolo se află cineva sau {V}, chiar dacă nu știi încă cine sau ce se află acolo. Așadar, nimeni altcineva nu poate fi în coloana 5.',
+  'Row 2 must hold someone too. Columns 1 and 2, a clothes rack and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
+      'Și pe rândul 2 trebuie să fie cineva. Coloanele 1 și 2 sunt deja ocupate, iar un cuier și o plantă în ghiveci blochează alte două căsuțe. Mai rămâne una singură. Acolo se află cineva sau {V}, chiar dacă nu știi încă cine sau ce se află acolo. Așadar, nimeni altcineva nu poate fi în coloana 5.',
   'Beside a flower bush':
       'Lângă o tufă cu flori',
   "{D} was beside a flower bush. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.":
       '{D} era lângă o tufă cu flori. În grădină, patru căsuțe sunt lângă o tufă cu flori. Rândul 3 este al {B:gen}, iar coloana 5 nu mai e bună.',
   'One of the four is left.':
       'A rămas una dintre cele patru.',
-  '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the fireplace, and {C} was not beside a fireplace.':
+  '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the clothes rack, and {C} was not beside a clothes rack.':
       // owner, 2026-12-06 (review walkthrough).
-      '{C} și {V} iau căsuța liberă de pe rândul 2 și căsuța de pe rândul 1 de pe coloana 3. Aceasta din urmă este lângă șemineu, iar {C} nu era lângă niciun șemineu.',
+      '{C} și {V} iau căsuța liberă de pe rândul 2 și căsuța de pe rândul 1 de pe coloana 3. Aceasta din urmă este lângă cuier, iar {C} nu era lângă niciun cuier.',
   'Row 1 and column 3 are left.':
       'Au rămas rândul 1 și coloana 3.',
   'Rows and columns that are full':

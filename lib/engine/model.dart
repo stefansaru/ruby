@@ -287,7 +287,6 @@ const List<String> allLooks = <String>['hat', 'glasses', 'scarf'];
 class CaseDef {
   CaseDef({
     required this.id,
-    required this.title,
     required this.setting,
     required this.grids,
     required this.areas,
@@ -296,6 +295,7 @@ class CaseDef {
     required this.openings,
     required this.people,
     required this.clues,
+    this.title = '',
     this.extras = const <Clue>[],
     this.liar = false,
     this.noTouch = false,
@@ -321,6 +321,11 @@ class CaseDef {
   }
 
   final String id;
+
+  /// A lesson's hand-written title ("The First Case"), from its `title`
+  /// line; empty for every other case: the case titles were retired on
+  /// 2026-12-11 (owner, batch 6: "retire the case titles"; GEN-033), and
+  /// no case of a pack or a book has one since.
   final String title;
   final String setting;
   final List<GridDef> grids;

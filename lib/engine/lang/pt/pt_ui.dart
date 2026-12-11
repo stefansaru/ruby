@@ -435,9 +435,6 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get bookCodeMenu => 'Código do livro';
   @override
-  String get caseLeaveAsk =>
-      'Sair deste caso? As pessoas que você colocou serão perdidas.';
-  @override
   String get bookBack => 'Voltar';
 
   // The book icon on a case of a printed book (TODO 285; APP-UX-036).

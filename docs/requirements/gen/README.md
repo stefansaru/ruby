@@ -49,7 +49,7 @@ Conventions:
 | [GEN-030](GEN-030.md) | The silent piece is listed last and has the letter V |
 | [GEN-031](GEN-031.md) | The silent piece is placed last |
 | [GEN-032](GEN-032.md) | Tutorial and easy cases need no technique beyond clue and single |
-| [GEN-033](GEN-033.md) | A title names the case's find with an adjective that fits it, and one of its areas |
+| [GEN-033](GEN-033.md) | A case has no title; only a lesson has its own (amended 2026-12-11: the case titles retired) |
 | [GEN-034](GEN-034.md) | No door or window unless a clue uses it |
 | [GEN-035](GEN-035.md) | Extra statements are true and never needed |
 | [GEN-036](GEN-036.md) | A statement's mark follows the placements |

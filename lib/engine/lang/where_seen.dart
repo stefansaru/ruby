@@ -479,10 +479,6 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     chars: 18,
     fit: _oneLine,
   ),
-  'caseLeaveAsk': Where(
-    'Case screen',
-    'question in a small dialog when "Book code" in the menu would leave the case',
-  ),
   'bookBack': Where(
     'Case screen',
     'solved card of a book case > full-width button',
@@ -802,25 +798,7 @@ const Map<NameKind, Where> nameWhere = <NameKind, Where>{
     'Case screen',
     'inside statements ("in front of a door") and the glossary',
   ),
-  NameKind.titleAdjective: Where(
-    'Case list',
-    'a word of a case title (row title and top bar)',
-  ),
-  NameKind.titleNoun: Where(
-    'Case list',
-    'a word of a case title (row title and top bar)',
-  ),
 };
-
-/// A case title. Not shown since 2026-12-05 (owner: "please remove the
-/// level titles"; APP-UX-025): kept in the packs and the wording, and
-/// reviewed in case a screen shows it again.
-const Where caseTitleWhere = Where(
-  'Case list',
-  'the case title (not shown on any screen since 2026-12-05)',
-  chars: 20,
-  fit: _notShown,
-);
 
 /// Where a line of a lesson is read; [what] is `LessonLine.what`: "title",
 /// "teaches", "step 3 title", "step 3 text".

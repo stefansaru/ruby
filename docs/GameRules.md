@@ -116,9 +116,9 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    A bed is two usable
    squares and a person on it stands on one of them; each square of a kitchen worktop or
    a serving counter is blocked. **Behind a counter** (GEN-099, 2026-12-11): the
-   counters where staff stand (the shop, sales, service, bar, bank teller, praline and toy
-   counters, the reception desk, the coffee bar and the corner café counter;
-   `behindKinds`) hold a person or a Christmas character on each of their squares, and
+   counters where staff stand (the shop, sales, bar and bank teller counters, the
+   reception desk, the coffee bar and the corner café counter; `behindKinds`; the
+   service, praline and toy counters blocked, owner 2026-12-11, night) hold a person or a Christmas character on each of their squares, and
    whoever stands there is **behind** it: "Bea is behind the sales counter.", "Nobody is
    behind the bar counter." Every rule reads it as being on the object, only the word
    changes; the board draws the counter low in its square with the head over its top.

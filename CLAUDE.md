@@ -30,8 +30,8 @@ changed, down to "lift her off" and "Sleigh bell", is in docs/process/DoneLog.md
   hard", grids of 10 to 12); plus the fifteen lessons. The 120 frozen cases of each
   mode's printed book stand among the 200 of their level (GEN-085), and the case bar shows
   a book icon on them. Every case is one puzzle with only the statements on its
-  cards (GEN-065); "had X in her column" is false on an X (GEN-066); no title reads the
-  same twice anywhere in the game, in any language (GEN-033). All made again on
+  cards (GEN-065); "had X in her column" is false on an X (GEN-066); no case has a title
+  since 2026-12-11, only a lesson (GEN-033). All made again on
   2026-12-03.
 - A playable draft: a main page with three mode doors (APP-UX-017), each with its case
   list, saved ticks and a "Generate a random case" button under every level tab, and

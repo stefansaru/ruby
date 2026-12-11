@@ -349,10 +349,6 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String get bookCodeMenu => 'Codice del libro';
   @override
-  String get caseLeaveAsk =>
-      'Uscire da questo caso? Le persone che hai posizionato andranno '
-      'perse.';
-  @override
   String get bookBack => 'Indietro';
 
   // The book icon on a case of a printed book (TODO 285; APP-UX-036).

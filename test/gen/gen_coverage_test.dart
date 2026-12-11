@@ -18,7 +18,6 @@ void main() {
     expect(a.setting, b.setting);
     expect(a.grids, b.grids);
     expect(a.seed, b.seed + seedShift);
-    expect(a.titleIndex, b.titleIndex);
     expect(a.irregular, b.irregular);
     expect(a.liar, b.liar);
     expect(a.noTouch, b.noTouch);

@@ -27,7 +27,6 @@ class GenConfig {
     required this.setting,
     required this.grids,
     required this.seed,
-    this.titleIndex = 0,
     this.irregular = false,
     this.liar = false,
     this.noTouch = false,
@@ -69,13 +68,6 @@ class GenConfig {
     if (people < 3 || people > 15) {
       throw ArgumentError.value(people, 'grids', 'must hold 3 to 15 people');
     }
-    if (titleIndex < 0) {
-      throw ArgumentError.value(
-        titleIndex,
-        'titleIndex',
-        'must not be negative',
-      );
-    }
     if (searchBudget < 1) {
       throw ArgumentError.value(
         searchBudget,
@@ -99,10 +91,6 @@ class GenConfig {
   final List<(int, int)> grids;
   final int seed;
 
-  /// Which of the adjectives that fit the find the title takes
-  /// (`findTitle`, GEN-033); distinct within a level.
-  final int titleIndex;
-
   /// Cut squares out of the corners.
   final bool irregular;
   final bool liar;
@@ -117,11 +105,10 @@ class GenConfig {
 
   final String? lost;
 
-  /// A Cats case: the English name of its find ("ball of wool"), which its
-  /// title names (GEN-061). The find itself is the case's by its number
-  /// (`findOf`); this only says it in the title. Null for a Christmas case
-  /// (its title names [lost]) and for a Detective one, whose title names
-  /// the lost thing its id gives (`detectiveFindOfId`, GEN-033).
+  /// A Cats case: the English name of its find ("ball of wool") (GEN-061).
+  /// The find itself is the case's by its number (`findOf`); this marks the
+  /// case as a Cats one (until 2026-12-11 its title named it, GEN-033,
+  /// retired). Null for a Christmas or a Detective case.
   final String? find;
 
   /// A case of Cats mode: only a Cats case names its find in [find]. It
@@ -154,7 +141,6 @@ class GenConfig {
     setting: setting,
     grids: grids,
     seed: seed ?? this.seed,
-    titleIndex: titleIndex,
     irregular: irregular,
     liar: liar,
     noTouch: noTouch,

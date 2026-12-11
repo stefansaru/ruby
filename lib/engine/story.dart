@@ -91,6 +91,18 @@ Find lostFind(String lost) => Find(lost, lostName(lost), 'lost', 'found');
 
 final RegExp _lastNumber = RegExp(r'(\d+)$');
 
+/// Whether the card of person [p] of [c], told in [mode], shows what they
+/// wear: somebody with a look does, a thing does not, and the silent piece
+/// is a thing unless its find is named, as the mouse and the kitten are
+/// ([Find.named]). The engine decides it, the card draws it (TODO 156;
+/// owner, 2026-12-11, night, batch 10: "move both decisions into the
+/// engine"; until then `PersonCard` decided it itself).
+bool showsLooks(CaseDef c, int p, [Mode mode = Mode.detective]) {
+  final person = c.people[p];
+  return person.traits.isNotEmpty &&
+      (!person.isSilent || findOf(c, mode).named);
+}
+
 /// What [c] is about when told in [mode]. A Christmas case says so itself
 /// ([CaseDef.lost]). A lesson is about the first find of its mode. Every
 /// other case takes its turn by its number, so the same case is always

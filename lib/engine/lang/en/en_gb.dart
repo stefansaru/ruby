@@ -255,21 +255,9 @@ mixin EnNames on WordingBase, EnCommon {
         'the': 'the $noun',
         'card': capital(noun),
       },
-      NameKind.place ||
-      NameKind.titleNoun ||
-      NameKind.titleAdjective => <String, String>{'name': noun},
+      NameKind.place => <String, String>{'name': noun},
     };
   }
-
-  @override
-  String titleFrom(String adjective, String noun) =>
-      'The ${name(NameKind.titleAdjective, adjective)} '
-      '${name(NameKind.titleNoun, noun)}';
-
-  @override
-  String titleIn(String title, String area) =>
-      '$title ${enAreaPrep(area)} ${enAreaThe(area)}'
-      '${name(NameKind.area, area)}';
 }
 
 class WordingEnGb extends WordingBase

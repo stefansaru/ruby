@@ -11,12 +11,12 @@ A case opens with a title and one or two lines that set the scene, and ends with
 A fan of the market leader asks for case intros. A sentence is enough to make a grid a whodunit.
 
 ## Acceptance Criteria
-- [x] Every case has a title (`CaseDef.title`, said by `Wording.caseTitle`; GEN-033)
+- [x] Every case has a title (`CaseDef.title`, said by `Wording.caseTitle`; GEN-033) — until 2026-12-11: the case titles were retired (owner, batch 6); a case is "Case 12 · Easy" (APP-UX-039), a lesson keeps its title
 - [ ] Intro and ending text come from templates and the case's own data
 - [ ] No text describes violence
 
 ## Implementation
-Every case has a title from its setting (GEN-033), said through the wording. The solved card says who found the lost thing (or which cat found the hidden thing) and where (`describeSolved` in `lib/engine/wording.dart`, shown by `lib/screens/case_screen.dart`). There are no opening lines that set the scene. Status corrected by the architecture audit of 2026-12-01.
+Since 2026-12-11 no case has a title but a lesson (GEN-033 as amended: the owner, batch 6, "retire the case titles"); a case is named by its number and level (APP-UX-039). The solved card says who found the lost thing (or which cat found the hidden thing) and where (`describeSolved` in `lib/engine/wording.dart`, shown by `lib/screens/case_screen.dart`). There are no opening lines that set the scene. Status corrected by the architecture audit of 2026-12-01.
 
 ## Related Tests
 None yet.

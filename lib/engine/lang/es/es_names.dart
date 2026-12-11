@@ -1,6 +1,5 @@
 /// Spanish: the noun type and the tables of names (objects, areas, grids,
-/// places, looks, finds, lost things, door and window). The title words
-/// are in es_titles.dart.
+/// places, looks, finds, lost things, door and window).
 ///
 /// The key of every table is the English name exactly as the game stores
 /// it. An area's name is written with a capital, in a sentence too: it is
@@ -13,7 +12,6 @@ import '../../model.dart';
 import '../../story.dart';
 import '../base.dart';
 import '../words.dart';
-import 'es_titles.dart';
 
 /// A Spanish noun: its word, gender and number, and what its articles
 /// need to know.
@@ -1007,8 +1005,6 @@ mixin EsNames on WordingBase {
     NameKind.find => esFinds.containsKey(key),
     NameKind.lost => esLost.containsKey(key),
     NameKind.opening => esOpenings.containsKey(key),
-    NameKind.titleNoun => esTitleNouns.containsKey(key),
-    NameKind.titleAdjective => esTitleAdjectives.containsKey(key),
   };
 
   @override
@@ -1021,8 +1017,6 @@ mixin EsNames on WordingBase {
     NameKind.find => esFinds[key]?.noun.word ?? key,
     NameKind.lost => esLost[key]?.noun.word ?? key,
     NameKind.opening => esOpenings[key]?.word ?? key,
-    NameKind.titleNoun => esTitleNouns[key]?.word ?? key,
-    NameKind.titleAdjective => esTitleAdjectives[key]?.m ?? key,
   };
 
   @override
@@ -1075,46 +1069,7 @@ mixin EsNames on WordingBase {
         };
       case NameKind.place:
         return <String, String>{'nombre': esPlaces[key]!};
-      case NameKind.titleNoun:
-        final n = esTitleNouns[key]!;
-        return <String, String>{
-          'el': n.withEl,
-          'título': titleFrom('Lost', key),
-          'título (delante)': titleFrom('Last', key),
-        };
-      case NameKind.titleAdjective:
-        final a = esTitleAdjectives[key]!;
-        return <String, String>{
-          'm': a.of(const EsNoun.m('')),
-          'f': a.of(const EsNoun.f('')),
-          'mp': a.of(const EsNoun.mp('')),
-          'fp': a.of(const EsNoun.fp('')),
-          if (a.before) 'lugar': 'delante del nombre',
-        };
     }
-  }
-
-  /// "El sillón curioso", "La última llave", "El hacha rota", "Las
-  /// esposas perdidas": the article, the noun, and the adjective behind
-  /// it and agreeing with it; a few adjectives stand in front.
-  @override
-  String titleFrom(String adjective, String noun) {
-    final n = esTitleNouns[noun];
-    final a = esTitleAdjectives[adjective];
-    if (n == null || a == null) return 'The $adjective $noun';
-    if (a.before) {
-      // "La última hacha": the article is "la" away from the noun.
-      final art = n.plural ? n.el : (n.fem ? 'la' : 'el');
-      return '${capital(art)} ${a.of(n)} ${n.word}';
-    }
-    return '${capital(n.el)} ${n.word} ${a.of(n)}';
-  }
-
-  /// "El rubí curioso en la Panadería" (GEN-033; draft, TODO 142).
-  @override
-  String titleIn(String title, String area) {
-    final n = areaNoun(area);
-    return n.bare ? '$title en ${n.word}' : '$title en ${n.el} ${n.word}';
   }
 
   /// What is lost at Christmas goes by its own name in the list of

@@ -9,9 +9,7 @@
 // name has its entry; no lesson line is missing or stale; no two titles
 // of a pack read the same.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/christmas.dart';
-import 'package:ruby/data/title_words.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/glossary.dart';
@@ -284,7 +282,7 @@ void main() {
             );
           }
         }
-        check(w.caseTitle(c.id, c.title), 'title');
+        if (c.title.isNotEmpty) check(w.caseTitle(c.id, c.title), 'title');
         check(w.square(c, 0), 'square');
       }
       expect(seen, greaterThan(20000));
@@ -542,35 +540,9 @@ void main() {
       }
     });
 
-    test('[$code] no two titles of a pack read the same, and no title word '
-        'stands for two', () {
+    test('[$code] no two names of one kind of a place read the same', () {
       final w = speak(language);
-      // Each mode's cases (GEN-033 as amended on 2026-12-03: a title
-      // names its find and an area, and comes once in its mode).
-      final packs = <String, List<String>>{
-        'detective': <String>[for (final p in casePacks.values) ...p],
-        'christmas': christmasPackCases,
-        'cat': catPackCases,
-      };
-      packs.forEach((String pack, List<String> texts) {
-        final seen = <String, String>{};
-        for (final text in texts) {
-          final head = readHeader(text);
-          final said = w.caseTitle(head.id, head.title);
-          expect(fault(said), isNull, reason: '$code ${head.id}');
-          final before = seen[said];
-          expect(
-            before,
-            isNull,
-            reason:
-                '$code $pack: "$before" and "${head.title}" both '
-                'read "$said"',
-          );
-          seen[said] = head.title;
-        }
-      });
-      // A title names its place by its noun (GEN-033), in every language.
-      void distinct(NameKind kind, Iterable<String> keys, {String? place}) {
+      void distinct(NameKind kind, List<String> keys, {String? place}) {
         final seen = <String, String>{};
         for (final key in keys.toSet()) {
           final said = w.name(kind, key, place: place);
@@ -583,12 +555,6 @@ void main() {
         }
       }
 
-      distinct(NameKind.titleNoun, <String>[
-        for (final s in allSettings) ...s.titles,
-        for (final l in lostThings) lostTitleNoun(l),
-      ]);
-      distinct(NameKind.titleAdjective, titleAdjectives);
-      distinct(NameKind.titleAdjective, christmasTitleAdjectives);
       // Two objects, two areas or two grids of one place keep two names.
       for (final s in allSettings) {
         distinct(NameKind.object, <String>[for (final k in s.kinds) k.name]);

@@ -69,7 +69,9 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
     var on = '';
     if (at.kind >= 0) {
       final prep = roOnPrep(c, at.kind, mode);
-      on = ', $prep ${theObject(objectNoun(c, at.kind))}';
+      on = roBehind(c, at.kind)
+          ? ', $prep ${roBehindGenitives[c.kinds[at.kind].name]!.$2}'
+          : ', $prep ${theObject(objectNoun(c, at.kind))}';
     }
     return '**$taker** ${t.did} ${t.noun.def} ${inAreaPlain(c, at.area)}$on.';
   }
@@ -268,9 +270,11 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
     // same day: "Scaunul se află în căsuța de la coloana 2, rândul 4.").
     final n = objectNoun(c, kind);
     final it = n.it;
-    final on = roOnPrep(c, kind, mode);
+    final on = prepIt(roOnPrep(c, kind, mode), n);
+    final onWord = on.substring(0, on.lastIndexOf(' '));
+    final onIt = on.substring(on.lastIndexOf(' ') + 1);
     return '**${capital(n.def)}** se află în căsuța de la '
-        '**${square(c, cell)}**: a fi **$on** $it nu înseamnă a fi '
+        '**${square(c, cell)}**: a fi **$onWord** $onIt nu înseamnă a fi '
         '**lângă** $it.';
   }
 

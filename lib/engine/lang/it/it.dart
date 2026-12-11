@@ -6,7 +6,6 @@
 ///
 ///   it_names.dart       the noun type; objects, areas, grids, places,
 ///                       looks, finds, lost things
-///   it_titles.dart      the nouns and adjectives of case titles
 ///   it_statements.dart  statements, case rules
 ///   it_story.dart       the card of the silent piece, the solved line,
 ///                       hints, "How to play"

@@ -8,6 +8,8 @@ import 'atoms.dart';
 import 'clue.dart';
 import 'logic_solver.dart';
 import 'model.dart';
+import 'story.dart' show Mode;
+import 'wording.dart' show markedSolved;
 
 /// What the placements so far say about one statement: nothing yet, it
 /// fits, or it cannot be true as things stand.
@@ -610,6 +612,15 @@ class CaseSession {
     }
     return true;
   }
+
+  /// The line of the solved card in [mode], with its links ("**Anna**
+  /// found the ruby in the **Kitchen**."): the board as the player left it,
+  /// which is the certified solution; null while the case is not solved.
+  /// The session says it and the card draws it (TODO 156; owner,
+  /// 2026-12-11, night, batch 10: "move both decisions into the engine";
+  /// until then the case screen read the case's solution itself).
+  String? solvedLine(Mode mode) =>
+      complete && solved ? markedSolved(c, pos, mode) : null;
 
   /// The answer of the certified solution: who found the silent
   /// piece.

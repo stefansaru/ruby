@@ -1,6 +1,5 @@
 /// Italian: the noun type and the tables of names (objects, areas, grids,
-/// places, looks, finds, lost things, door and window). The title words
-/// are in it_titles.dart. Agent draft of 2026-12-07 (owner: "please
+/// places, looks, finds, lost things, door and window). Agent draft of 2026-12-07 (owner: "please
 /// translate to German and Italian"); no native speaker has read it (TODO
 /// 142).
 ///
@@ -14,7 +13,6 @@ import '../../model.dart';
 import '../../story.dart';
 import '../base.dart';
 import '../words.dart';
-import 'it_titles.dart';
 
 const String _vowels = 'aeiouàèéìòùh';
 
@@ -1028,8 +1026,6 @@ mixin ItNames on WordingBase {
     NameKind.find => itFinds.containsKey(key),
     NameKind.lost => itLost.containsKey(key),
     NameKind.opening => itOpenings.containsKey(key),
-    NameKind.titleNoun => itTitleNouns.containsKey(key),
-    NameKind.titleAdjective => itTitleAdjectives.containsKey(key),
   };
 
   @override
@@ -1042,8 +1038,6 @@ mixin ItNames on WordingBase {
     NameKind.find => itFinds[key]?.noun.word ?? key,
     NameKind.lost => itLost[key]?.noun.word ?? key,
     NameKind.opening => itOpenings[key]?.word ?? key,
-    NameKind.titleNoun => itTitleNouns[key]?.word ?? key,
-    NameKind.titleAdjective => itTitleAdjectives[key]?.m ?? key,
   };
 
   @override
@@ -1095,46 +1089,8 @@ mixin ItNames on WordingBase {
         };
       case NameKind.place:
         return <String, String>{'nome': itPlaces[key]!};
-      case NameKind.titleNoun:
-        final n = itTitleNouns[key]!;
-        return <String, String>{
-          'il': n.the,
-          'titolo': titleFrom('Lost', key),
-          'titolo (davanti)': titleFrom('Last', key),
-        };
-      case NameKind.titleAdjective:
-        final a = itTitleAdjectives[key]!;
-        return <String, String>{
-          'm': a.of(const ItNoun.m('x')),
-          'f': a.of(const ItNoun.f('x')),
-          'mp': a.of(const ItNoun.mp('x')),
-          'fp': a.of(const ItNoun.fp('x')),
-          if (a.before) 'posto': 'davanti al nome',
-        };
     }
   }
-
-  /// "La poltrona curiosa", "L'ultima chiave", "Le manette perdute": the
-  /// article, the noun and the adjective behind it, agreeing with it; a
-  /// few adjectives stand in front, and the article then goes with them
-  /// ("Lo strano", "L'ultimo").
-  @override
-  String titleFrom(String adjective, String noun) {
-    final n = itTitleNouns[noun];
-    final a = itTitleAdjectives[adjective];
-    if (n == null || a == null) return 'The $adjective $noun';
-    if (a.before) {
-      final adj = a.of(n);
-      return '${capital(itArt(adj, fem: n.fem, plural: n.plural))}$adj '
-          '${n.word}';
-    }
-    return '${capital(n.art)}${n.word} ${a.of(n)}';
-  }
-
-  /// "Il rubino curioso nella Panetteria" (GEN-033).
-  @override
-  String titleIn(String title, String area) =>
-      '$title ${areaNoun(area).withPre(areaNoun(area).prep)}';
 
   /// What is lost at Christmas goes by its own name in the list of
   /// people ("Stella"). Santa and Mrs Claus are Babbo Natale and Mamma

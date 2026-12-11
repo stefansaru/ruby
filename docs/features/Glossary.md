@@ -122,6 +122,12 @@ links "behind" to it; "on" keeps its card for every other object (`termsOfClue` 
 the case).
 
 **Grid** (id `grid`, 2026-12-02) and **Area** (id `area`) carry the owner's copy (above).
+Since 2026-12-11, night, the Grid card says the find's row and column too (TODO 310, owner,
+batch 9: the line approved): "The whole board of squares. No two people share a row or a
+column, and the lost thing has a row and a column of its own. Some cases have two grids,
+each with its own rows and columns." (Cats: "cats" and "the hidden thing"; Christmas:
+"characters" and "the lost thing"; `{thing}` in every language, agent drafts, TODO 142).
+*Why:* the game never said outright that the find takes a row and a column of its own.
 The grid's picture: Ben on column 2, row 2 and "She was on the edge of the grid." lit on
 the edge squares outside his row and column, two of them crossed; it shows the board and
 its one-per-row-and-column rule at once. The area's picture: three rooms of odd shapes,

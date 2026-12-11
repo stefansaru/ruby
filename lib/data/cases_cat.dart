@@ -9,7 +9,6 @@
 const List<String> catCases = <String>[
   '''
 case cat-tutorial-001
-title The Missing Mouse in the Living Room
 setting home_cat
 area A Living Room
 area B Garage
@@ -43,7 +42,6 @@ solution A=1:1:3 B=1:2:1 C=1:4:2 V=1:3:4
 ''',
   '''
 case cat-tutorial-002
-title The Missing Kitten in the Yard
 setting farm_cat
 area A Orchard
 area B Yard
@@ -69,7 +67,6 @@ solution A=1:2:1 B=1:1:4 C=1:3:3 V=1:4:2
 ''',
   '''
 case cat-tutorial-003
-title The Missing Fish in the Rose Garden
 setting park
 area A Rose Garden
 area B Path
@@ -94,7 +91,6 @@ solution A=1:2:3 B=1:1:1 C=1:3:4 V=1:4:2
 ''',
   '''
 case cat-tutorial-004
-title The Missing Ball of Wool in the Square
 setting city
 area A Park
 area B Square
@@ -126,7 +122,6 @@ solution A=1:2:1 B=1:3:3 C=1:1:4 V=1:4:2
 ''',
   '''
 case cat-tutorial-005
-title The Missing Toy Bird in the Hall
 setting school
 area A Hall
 area B Classroom
@@ -162,7 +157,6 @@ solution A=1:1:1 B=1:3:3 C=1:2:4 V=1:4:2
 ''',
   '''
 case cat-tutorial-006
-title The Missing Collar Bell in the Bow
 setting ship
 area A Hold
 area B Bow
@@ -195,7 +189,6 @@ solution A=1:3:1 B=1:1:4 C=1:4:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-007
-title The Missing Feather Toy in the Cafe
 setting beach
 area A Sea
 area B Cafe
@@ -225,7 +218,6 @@ solution A=1:1:3 B=1:2:4 C=1:4:1 V=1:3:2
 ''',
   '''
 case cat-tutorial-008
-title The Lost Cat Treat Bag in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -252,7 +244,6 @@ solution A=1:3:2 B=1:2:3 C=1:4:4 V=1:1:1
 ''',
   '''
 case cat-tutorial-009
-title The Lost Sardine Tin in the Plaza
 setting paris
 area A Bakery
 area B Bookshop
@@ -288,7 +279,6 @@ solution A=1:2:3 B=1:4:2 C=1:3:1 V=1:1:4
 ''',
   '''
 case cat-tutorial-010
-title The Missing Sock in the Living Room
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -319,7 +309,6 @@ solution A=1:1:2 B=1:4:1 C=1:3:3 V=1:2:4
 ''',
   '''
 case cat-tutorial-011
-title The Lost Mouse in the Kitchen
 setting catcafe
 area A Kitchen
 area B Nap Room
@@ -352,7 +341,6 @@ solution A=1:4:2 B=1:2:3 C=1:3:1 V=1:1:4
 ''',
   '''
 case cat-tutorial-012
-title The Lost Kitten in the Balcony
 setting rooftops
 area A Balcony
 area B Attic
@@ -382,7 +370,6 @@ solution A=1:4:2 B=1:3:1 C=1:1:3 V=1:2:4
 ''',
   '''
 case cat-tutorial-013
-title The Lost Fish in the Bathroom
 setting home_cat
 area A Kitchen
 area B Bedroom
@@ -416,7 +403,6 @@ solution A=1:4:3 B=1:3:2 C=1:1:4 V=1:2:1
 ''',
   '''
 case cat-tutorial-014
-title The Lost Ball of Wool in the Yard
 setting farm_cat
 area A Field
 area B Orchard
@@ -442,7 +428,6 @@ solution A=1:4:1 B=1:3:3 C=1:1:2 V=1:2:4
 ''',
   '''
 case cat-tutorial-015
-title The Lost Toy Bird in the Path
 setting park
 area A Cafe
 area B Playground
@@ -473,7 +458,6 @@ solution A=1:2:1 B=1:3:3 C=1:1:2 V=1:4:4
 ''',
   '''
 case cat-tutorial-016
-title The Lost Collar Bell in the Shop
 setting city
 area A Park
 area B Bank
@@ -508,7 +492,6 @@ solution A=1:1:2 B=1:3:3 C=1:4:1 V=1:2:4
 ''',
   '''
 case book-cat-01-01
-title The Missing Mouse in the Hall
 setting home_cat
 area A Hall
 area B Bathroom
@@ -543,7 +526,6 @@ solution A=1:4:2 B=1:3:1 C=1:1:3 V=1:2:4
 ''',
   '''
 case cat-tutorial-018
-title The Lost Cat Treat Bag in the Deck
 setting ship
 area A Bow
 area B Hold
@@ -574,7 +556,6 @@ solution A=1:2:4 B=1:1:3 C=1:4:1 V=1:3:2
 ''',
   '''
 case cat-tutorial-019
-title The Lost Sardine Tin in the Rocks
 setting beach
 area A Sea
 area B Rocks
@@ -600,7 +581,6 @@ solution A=1:3:1 B=1:1:2 C=1:4:4 V=1:2:3
 ''',
   '''
 case cat-tutorial-020
-title The Lost Sock in the Tea Garden
 setting flowers
 area A Canal
 area B Tea Garden
@@ -628,7 +608,6 @@ solution A=1:4:1 B=1:3:3 C=1:2:2 V=1:1:4
 ''',
   '''
 case cat-tutorial-021
-title The Hidden Mouse in the Boulevard
 setting paris
 area A Terrace
 area B Boulevard
@@ -658,7 +637,6 @@ solution A=1:3:1 B=1:2:2 C=1:4:3 V=1:1:4
 ''',
   '''
 case cat-tutorial-022
-title The Hidden Kitten in the Cellar
 setting flats
 area A Cellar
 area B Laundry
@@ -692,7 +670,6 @@ solution A=1:4:3 B=1:2:1 C=1:1:4 V=1:3:2
 ''',
   '''
 case cat-tutorial-023
-title The Hidden Fish in the Kitchen
 setting catcafe
 area A Cafe Room
 area B Nap Room
@@ -726,7 +703,6 @@ solution A=1:3:2 B=1:1:1 C=1:2:3 V=1:4:4
 ''',
   '''
 case cat-tutorial-024
-title The Hidden Ball of Wool in the Alley
 setting rooftops
 area A Alley
 area B Back Yard
@@ -752,7 +728,6 @@ solution A=1:4:3 B=1:2:1 C=1:1:2 V=1:3:4
 ''',
   '''
 case cat-tutorial-025
-title The Hidden Toy Bird in the Living Room
 setting home_cat
 area A Living Room
 area B Garage
@@ -786,7 +761,6 @@ solution A=1:1:2 B=1:4:3 C=1:3:4 V=1:2:1
 ''',
   '''
 case cat-tutorial-026
-title The Hidden Collar Bell in the Barn
 setting farm_cat
 area A Field
 area B Orchard
@@ -815,7 +789,6 @@ solution A=1:3:1 B=1:1:4 C=1:2:2 V=1:4:3
 ''',
   '''
 case cat-tutorial-027
-title The Hidden Feather Toy in the Rose Garden
 setting park
 area A Rose Garden
 area B Path
@@ -840,7 +813,6 @@ solution A=1:1:4 B=1:2:2 C=1:3:3 V=1:4:1
 ''',
   '''
 case cat-tutorial-028
-title The Hidden Cat Treat Bag in the Square
 setting city
 area A Square
 area B Cafe
@@ -871,7 +843,6 @@ solution A=1:4:2 B=1:3:3 C=1:2:4 V=1:1:1
 ''',
   '''
 case cat-tutorial-029
-title The Secret Sardine Tin in the Hall
 setting school
 area A Library
 area B Hall
@@ -905,7 +876,6 @@ solution A=1:4:4 B=1:1:3 C=1:2:1 V=1:3:2
 ''',
   '''
 case cat-tutorial-030
-title The Hidden Sock in the Bow
 setting ship
 area A Hold
 area B Bridge
@@ -936,7 +906,6 @@ solution A=1:1:3 B=1:2:2 C=1:4:4 V=1:3:1
 ''',
   '''
 case cat-tutorial-031
-title The Secret Mouse in the Cafe
 setting beach
 area A Dunes
 area B Cafe
@@ -967,7 +936,6 @@ solution A=1:1:4 B=1:2:3 C=1:3:2 V=1:4:1
 ''',
   '''
 case cat-tutorial-032
-title The Secret Kitten in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -995,7 +963,6 @@ solution A=1:2:2 B=1:1:4 C=1:4:1 V=1:3:3
 ''',
   '''
 case cat-tutorial-033
-title The Secret Fish in the Bistro
 setting paris
 area A Plaza
 area B Boulevard
@@ -1026,7 +993,6 @@ solution A=1:4:1 B=1:3:2 C=1:1:3 V=1:2:4
 ''',
   '''
 case cat-tutorial-034
-title The Secret Ball of Wool in the Cellar
 setting flats
 area A Laundry
 area B Living Room
@@ -1059,7 +1025,6 @@ solution A=1:3:4 B=1:4:1 C=1:1:2 V=1:2:3
 ''',
   '''
 case cat-tutorial-035
-title The Secret Toy Bird in the Hall
 setting catcafe
 area A Hall
 area B Nap Room
@@ -1094,7 +1059,6 @@ solution A=1:4:3 B=1:3:4 C=1:2:2 V=1:1:1
 ''',
   '''
 case cat-tutorial-036
-title The Secret Collar Bell in the Roofs
 setting rooftops
 area A Alley
 area B Bakery
@@ -1124,7 +1088,6 @@ solution A=1:4:2 B=1:2:3 C=1:3:1 V=1:1:4
 ''',
   '''
 case cat-tutorial-037
-title The Secret Feather Toy in the Kitchen
 setting home_cat
 area A Hall
 area B Kitchen
@@ -1158,7 +1121,6 @@ solution A=1:4:4 B=1:2:1 C=1:1:2 V=1:3:3
 ''',
   '''
 case cat-tutorial-038
-title The Secret Cat Treat Bag in the House
 setting farm_cat
 area A Field
 area B House
@@ -1191,7 +1153,6 @@ solution A=1:4:1 B=1:1:3 C=1:2:4 V=1:3:2
 ''',
   '''
 case cat-tutorial-039
-title The Little Sardine Tin in the Lawn
 setting park
 area A Lawn
 area B Playground
@@ -1216,7 +1177,6 @@ solution A=1:4:1 B=1:1:3 C=1:3:4 V=1:2:2
 ''',
   '''
 case cat-tutorial-040
-title The Secret Sock in the Street
 setting city
 area A Street
 area B Cafe
@@ -1248,7 +1208,6 @@ solution A=1:1:4 B=1:3:2 C=1:2:1 V=1:4:3
 ''',
   '''
 case cat-tutorial-041
-title The Forgotten Mouse in the Library
 setting school
 area A Library
 area B Gym
@@ -1280,7 +1239,6 @@ solution A=1:2:3 B=1:3:1 C=1:1:4 V=1:4:2
 ''',
   '''
 case cat-tutorial-042
-title The Forgotten Kitten in the Bow
 setting ship
 area A Hold
 area B Bow
@@ -1315,7 +1273,6 @@ solution A=1:4:4 B=1:3:1 C=1:1:2 V=1:2:3
 ''',
   '''
 case cat-tutorial-043
-title The Forgotten Fish in the Sand
 setting beach
 area A Dunes
 area B Cafe
@@ -1345,7 +1302,6 @@ solution A=1:3:1 B=1:4:2 C=1:1:3 V=1:2:4
 ''',
   '''
 case cat-tutorial-044
-title The Old Ball of Wool in the Tea Garden
 setting flowers
 area A Canal
 area B Tulip Beds
@@ -1372,7 +1328,6 @@ solution A=1:3:4 B=1:1:3 C=1:4:2 V=1:2:1
 ''',
   '''
 case cat-tutorial-045
-title The Forgotten Toy Bird in the Kiosk Corner
 setting paris
 area A Kiosk Corner
 area B Bookshop
@@ -1403,7 +1358,6 @@ solution A=1:3:2 B=1:1:4 C=1:4:1 V=1:2:3
 ''',
   '''
 case cat-tutorial-046
-title The Forgotten Collar Bell in the Bedroom
 setting flats
 area A Bedroom
 area B Stairwell
@@ -1434,7 +1388,6 @@ solution A=1:4:3 B=1:2:1 C=1:1:4 V=1:3:2
 ''',
   '''
 case cat-tutorial-047
-title The Forgotten Feather Toy in the Garden
 setting catcafe
 area A Hall
 area B Garden
@@ -1465,7 +1418,6 @@ solution A=1:3:4 B=1:2:1 C=1:4:3 V=1:1:2
 ''',
   '''
 case cat-tutorial-048
-title The Forgotten Cat Treat Bag in the Alley
 setting rooftops
 area A Roofs
 area B Back Yard
@@ -1492,7 +1444,6 @@ solution A=1:4:4 B=1:1:2 C=1:3:3 V=1:2:1
 ''',
   '''
 case cat-tutorial-049
-title The Little Sardine Tin in the Garden
 setting home_cat
 area A Kitchen
 area B Bedroom
@@ -1525,7 +1476,6 @@ solution A=1:1:1 B=1:4:4 C=1:3:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-050
-title The Forgotten Sock in the Orchard
 setting farm_cat
 area A Barn
 area B Pond
@@ -1556,7 +1506,6 @@ solution A=1:1:4 B=1:4:1 C=1:2:3 V=1:3:2
 ''',
   '''
 case book-cat-01-02
-title The Missing Kitten in the Garage
 setting home_cat
 area A Living Room
 area B Kitchen
@@ -1591,7 +1540,6 @@ solution A=1:4:4 B=1:2:1 C=1:1:3 V=1:3:2
 ''',
   '''
 case cat-tutorial-052
-title The Old Kitten in the Square
 setting city
 area A Park
 area B Cafe
@@ -1622,7 +1570,6 @@ solution A=1:4:1 B=1:1:3 C=1:2:4 V=1:3:2
 ''',
   '''
 case cat-tutorial-053
-title The Little Fish in the Classroom
 setting school
 area A Yard
 area B Classroom
@@ -1655,7 +1602,6 @@ solution A=1:2:3 B=1:1:1 C=1:4:4 V=1:3:2
 ''',
   '''
 case cat-tutorial-054
-title The Old Ball of Wool in the Galley
 setting ship
 area A Cabin
 area B Bridge
@@ -1687,7 +1633,6 @@ solution A=1:3:2 B=1:2:1 C=1:1:3 V=1:4:4
 ''',
   '''
 case cat-tutorial-055
-title The Old Toy Bird in the Dunes
 setting beach
 area A Sand
 area B Dunes
@@ -1718,7 +1663,6 @@ solution A=1:4:1 B=1:2:2 C=1:1:4 V=1:3:3
 ''',
   '''
 case cat-tutorial-056
-title The Old Collar Bell in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -1747,7 +1691,6 @@ solution A=1:1:1 B=1:3:4 C=1:2:3 V=1:4:2
 ''',
   '''
 case cat-tutorial-057
-title The Old Feather Toy in the Boulevard
 setting paris
 area A Kiosk Corner
 area B Bakery
@@ -1777,7 +1720,6 @@ solution A=1:4:3 B=1:1:2 C=1:2:1 V=1:3:4
 ''',
   '''
 case cat-tutorial-058
-title The Old Cat Treat Bag in the Laundry
 setting flats
 area A Stairwell
 area B Roof Terrace
@@ -1810,7 +1752,6 @@ solution A=1:4:1 B=1:1:2 C=1:3:4 V=1:2:3
 ''',
   '''
 case cat-tutorial-059
-title The Treasured Sardine Tin in the Garden
 setting catcafe
 area A Cafe Room
 area B Nap Room
@@ -1843,7 +1784,6 @@ solution A=1:2:3 B=1:1:1 C=1:4:2 V=1:3:4
 ''',
   '''
 case cat-tutorial-060
-title The Old Sock in the Roofs
 setting rooftops
 area A Alley
 area B Attic
@@ -1872,7 +1812,6 @@ solution A=1:4:2 B=1:1:1 C=1:2:4 V=1:3:3
 ''',
   '''
 case cat-tutorial-061
-title The Little Mouse in the Garden
 setting home_cat
 area A Bedroom
 area B Garden
@@ -1905,7 +1844,6 @@ solution A=1:3:4 B=1:4:1 C=1:1:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-062
-title The Little Kitten in the Barn
 setting farm_cat
 area A Orchard
 area B Barn
@@ -1934,7 +1872,6 @@ solution A=1:1:3 B=1:2:2 C=1:3:1 V=1:4:4
 ''',
   '''
 case cat-tutorial-063
-title The Tiny Fish in the Playground
 setting park
 area A Path
 area B Playground
@@ -1965,7 +1902,6 @@ solution A=1:1:4 B=1:2:1 C=1:4:3 V=1:3:2
 ''',
   '''
 case cat-tutorial-064
-title The Little Ball of Wool in the Square
 setting city
 area A Bank
 area B Street
@@ -1996,7 +1932,6 @@ solution A=1:4:3 B=1:3:1 C=1:1:4 V=1:2:2
 ''',
   '''
 case cat-tutorial-065
-title The Little Toy Bird in the Gym
 setting school
 area A Gym
 area B Classroom
@@ -2031,7 +1966,6 @@ solution A=1:4:1 B=1:2:2 C=1:3:4 V=1:1:3
 ''',
   '''
 case cat-tutorial-066
-title The Little Collar Bell in the Bow
 setting ship
 area A Deck
 area B Bridge
@@ -2059,7 +1993,6 @@ solution A=1:1:2 B=1:4:4 C=1:3:1 V=1:2:3
 ''',
   '''
 case cat-tutorial-067
-title The Little Feather Toy in the Dunes
 setting beach
 area A Sand
 area B Dunes
@@ -2089,7 +2022,6 @@ solution A=1:4:2 B=1:2:1 C=1:1:3 V=1:3:4
 ''',
   '''
 case cat-tutorial-068
-title The Little Cat Treat Bag in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -2116,7 +2048,6 @@ solution A=1:3:3 B=1:2:4 C=1:1:1 V=1:4:2
 ''',
   '''
 case cat-tutorial-069
-title The Little Sardine Tin in the Plaza
 setting paris
 area A Bakery
 area B Terrace
@@ -2146,7 +2077,6 @@ solution A=1:1:4 B=1:4:3 C=1:3:1 V=1:2:2
 ''',
   '''
 case cat-tutorial-070
-title The Little Sock in the Bedroom
 setting flats
 area A Bedroom
 area B Stairwell
@@ -2179,7 +2109,6 @@ solution A=1:3:4 B=1:1:3 C=1:2:2 V=1:4:1
 ''',
   '''
 case cat-tutorial-071
-title The Tiny Mouse in the Garden
 setting catcafe
 area A Kitchen
 area B Nap Room
@@ -2211,7 +2140,6 @@ solution A=1:3:4 B=1:4:1 C=1:1:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-072
-title The Tiny Kitten in the Bakery
 setting rooftops
 area A Alley
 area B Balcony
@@ -2240,7 +2168,6 @@ solution A=1:2:4 B=1:4:1 C=1:1:2 V=1:3:3
 ''',
   '''
 case cat-tutorial-073
-title The Curious Fish in the Bathroom
 setting home_cat
 area A Bathroom
 area B Kitchen
@@ -2273,7 +2200,6 @@ solution A=1:4:4 B=1:3:3 C=1:1:1 V=1:2:2
 ''',
   '''
 case cat-tutorial-074
-title The Tiny Ball of Wool in the House
 setting farm_cat
 area A Yard
 area B Orchard
@@ -2304,7 +2230,6 @@ solution A=1:4:2 B=1:2:3 C=1:1:1 V=1:3:4
 ''',
   '''
 case cat-tutorial-075
-title The Tiny Toy Bird in the Cafe
 setting park
 area A Lawn
 area B Cafe
@@ -2335,7 +2260,6 @@ solution A=1:2:1 B=1:1:4 C=1:4:3 V=1:3:2
 ''',
   '''
 case cat-tutorial-076
-title The Tiny Collar Bell in the Shop
 setting city
 area A Park
 area B Cafe
@@ -2370,7 +2294,6 @@ solution A=1:3:2 B=1:2:1 C=1:1:3 V=1:4:4
 ''',
   '''
 case cat-tutorial-077
-title The Tiny Feather Toy in the Classroom
 setting school
 area A Gym
 area B Canteen
@@ -2404,7 +2327,6 @@ solution A=1:1:1 B=1:4:4 C=1:2:2 V=1:3:3
 ''',
   '''
 case cat-tutorial-078
-title The Tiny Cat Treat Bag in the Hold
 setting ship
 area A Galley
 area B Hold
@@ -2437,7 +2359,6 @@ solution A=1:1:4 B=1:3:2 C=1:4:3 V=1:2:1
 ''',
   '''
 case cat-tutorial-079
-title The Curious Sardine Tin in the Sand
 setting beach
 area A Sand
 area B Dunes
@@ -2463,7 +2384,6 @@ solution A=1:4:3 B=1:3:1 C=1:1:4 V=1:2:2
 ''',
   '''
 case cat-tutorial-080
-title The Curious Sock in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -2490,7 +2410,6 @@ solution A=1:2:1 B=1:4:4 C=1:3:2 V=1:1:3
 ''',
   '''
 case cat-tutorial-081
-title The Curious Mouse in the Kiosk Corner
 setting paris
 area A Bakery
 area B Bistro
@@ -2526,7 +2445,6 @@ solution A=1:4:4 B=1:3:2 C=1:2:3 V=1:1:1
 ''',
   '''
 case cat-tutorial-082
-title The Curious Kitten in the Living Room
 setting flats
 area A Courtyard
 area B Living Room
@@ -2559,7 +2477,6 @@ solution A=1:3:4 B=1:4:1 C=1:1:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-083
-title The Mysterious Fish in the Reading Nook
 setting catcafe
 area A Reading Nook
 area B Kitchen
@@ -2592,7 +2509,6 @@ solution A=1:3:4 B=1:4:3 C=1:2:1 V=1:1:2
 ''',
   '''
 case book-cat-01-03
-title The Missing Fish in the Garage
 setting home_cat
 area A Bedroom
 area B Garage
@@ -2626,7 +2542,6 @@ solution A=1:1:4 B=1:3:2 C=1:4:3 V=1:2:1
 ''',
   '''
 case cat-tutorial-085
-title The Curious Toy Bird in the Kitchen
 setting home_cat
 area A Hall
 area B Kitchen
@@ -2659,7 +2574,6 @@ solution A=1:2:2 B=1:3:4 C=1:4:1 V=1:1:3
 ''',
   '''
 case cat-tutorial-086
-title The Curious Collar Bell in the Barn
 setting farm_cat
 area A House
 area B Barn
@@ -2692,7 +2606,6 @@ solution A=1:4:1 B=1:3:3 C=1:1:4 V=1:2:2
 ''',
   '''
 case cat-tutorial-087
-title The Curious Feather Toy in the Path
 setting park
 area A Rose Garden
 area B Path
@@ -2718,7 +2631,6 @@ solution A=1:2:4 B=1:1:3 C=1:3:2 V=1:4:1
 ''',
   '''
 case cat-tutorial-088
-title The Curious Cat Treat Bag in the Square
 setting city
 area A Street
 area B Shop
@@ -2748,7 +2660,6 @@ solution A=1:4:1 B=1:3:2 C=1:1:4 V=1:2:3
 ''',
   '''
 case cat-tutorial-089
-title The Curious Sardine Tin in the Canteen
 setting school
 area A Canteen
 area B Yard
@@ -2782,7 +2693,6 @@ solution A=1:2:4 B=1:1:1 C=1:3:2 V=1:4:3
 ''',
   '''
 case cat-tutorial-090
-title The Curious Sock in the Bridge
 setting ship
 area A Bridge
 area B Hold
@@ -2816,7 +2726,6 @@ solution A=1:2:3 B=1:3:4 C=1:1:1 V=1:4:2
 ''',
   '''
 case cat-tutorial-091
-title The Mysterious Mouse in the Pier
 setting beach
 area A Cafe
 area B Sea
@@ -2847,7 +2756,6 @@ solution A=1:1:3 B=1:3:1 C=1:4:4 V=1:2:2
 ''',
   '''
 case cat-tutorial-092
-title The Mysterious Kitten in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -2874,7 +2782,6 @@ solution A=1:3:3 B=1:1:2 C=1:4:4 V=1:2:1
 ''',
   '''
 case cat-tutorial-093
-title The Peculiar Fish in the Kiosk Corner
 setting paris
 area A Kiosk Corner
 area B Terrace
@@ -2904,7 +2811,6 @@ solution A=1:3:3 B=1:4:1 C=1:2:2 V=1:1:4
 ''',
   '''
 case cat-tutorial-094
-title The Precious Ball of Wool in the Bedroom
 setting flats
 area A Laundry
 area B Bedroom
@@ -2936,7 +2842,6 @@ solution A=1:2:1 B=1:4:4 C=1:3:3 V=1:1:2
 ''',
   '''
 case cat-tutorial-095
-title The Mysterious Toy Bird in the Hall
 setting catcafe
 area A Hall
 area B Play Room
@@ -2970,7 +2875,6 @@ solution A=1:2:1 B=1:1:3 C=1:3:4 V=1:4:2
 ''',
   '''
 case cat-tutorial-096
-title The Precious Collar Bell in the Alley
 setting rooftops
 area A Back Yard
 area B Alley
@@ -2996,7 +2900,6 @@ solution A=1:4:4 B=1:1:1 C=1:3:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-097
-title The Mysterious Feather Toy in the Hall
 setting home_cat
 area A Hall
 area B Bathroom
@@ -3028,7 +2931,6 @@ solution A=1:4:3 B=1:3:4 C=1:1:1 V=1:2:2
 ''',
   '''
 case cat-tutorial-098
-title The Mysterious Cat Treat Bag in the Yard
 setting farm_cat
 area A Field
 area B Orchard
@@ -3055,7 +2957,6 @@ solution A=1:2:1 B=1:4:3 C=1:3:4 V=1:1:2
 ''',
   '''
 case cat-tutorial-099
-title The Lost Sardine Tin in the Rose Garden
 setting park
 area A Rose Garden
 area B Path
@@ -3082,7 +2983,6 @@ solution A=1:4:3 B=1:3:2 C=1:1:1 V=1:2:4
 ''',
   '''
 case cat-tutorial-100
-title The Mysterious Sock in the Shop
 setting city
 area A Square
 area B Shop
@@ -3113,7 +3013,6 @@ solution A=1:1:2 B=1:3:3 C=1:2:1 V=1:4:4
 ''',
   '''
 case cat-tutorial-101
-title The Peculiar Mouse in the Gym
 setting school
 area A Classroom
 area B Canteen
@@ -3147,7 +3046,6 @@ solution A=1:1:2 B=1:4:1 C=1:2:3 V=1:3:4
 ''',
   '''
 case cat-tutorial-102
-title The Peculiar Kitten in the Bridge
 setting ship
 area A Deck
 area B Bow
@@ -3177,7 +3075,6 @@ solution A=1:2:2 B=1:3:1 C=1:1:3 V=1:4:4
 ''',
   '''
 case cat-tutorial-103
-title The Precious Fish in the Sand
 setting beach
 area A Sand
 area B Sea
@@ -3203,7 +3100,6 @@ solution A=1:4:3 B=1:3:4 C=1:1:2 V=1:2:1
 ''',
   '''
 case cat-tutorial-104
-title The Magic Ball of Wool in the Flower Rows
 setting flowers
 area A Canal
 area B Tea Garden
@@ -3231,7 +3127,6 @@ solution A=1:2:1 B=1:4:3 C=1:3:2 V=1:1:4
 ''',
   '''
 case cat-tutorial-105
-title The Peculiar Toy Bird in the Plaza
 setting paris
 area A Plaza
 area B Bakery
@@ -3261,7 +3156,6 @@ solution A=1:1:3 B=1:3:2 C=1:4:1 V=1:2:4
 ''',
   '''
 case cat-tutorial-106
-title The Peculiar Collar Bell in the Cellar
 setting flats
 area A Courtyard
 area B Cellar
@@ -3297,7 +3191,6 @@ solution A=1:4:4 B=1:3:3 C=1:1:1 V=1:2:2
 ''',
   '''
 case cat-tutorial-107
-title The Treasured Feather Toy in the Play Room
 setting catcafe
 area A Garden
 area B Play Room
@@ -3331,7 +3224,6 @@ solution A=1:2:1 B=1:4:4 C=1:3:2 V=1:1:3
 ''',
   '''
 case cat-tutorial-108
-title The Peculiar Cat Treat Bag in the Roofs
 setting rooftops
 area A Roofs
 area B Back Yard
@@ -3357,7 +3249,6 @@ solution A=1:2:2 B=1:3:4 C=1:4:3 V=1:1:1
 ''',
   '''
 case cat-tutorial-109
-title The Treasured Sardine Tin in the Garage
 setting home_cat
 area A Garden
 area B Kitchen
@@ -3390,7 +3281,6 @@ solution A=1:2:4 B=1:1:1 C=1:4:2 V=1:3:3
 ''',
   '''
 case cat-tutorial-110
-title The Peculiar Sock in the Barn
 setting farm_cat
 area A House
 area B Orchard
@@ -3423,7 +3313,6 @@ solution A=1:1:1 B=1:3:2 C=1:2:3 V=1:4:4
 ''',
   '''
 case cat-tutorial-111
-title The Precious Mouse in the Cafe
 setting park
 area A Rose Garden
 area B Cafe
@@ -3455,7 +3344,6 @@ solution A=1:1:3 B=1:2:2 C=1:4:1 V=1:3:4
 ''',
   '''
 case cat-tutorial-112
-title The Precious Kitten in the Street
 setting city
 area A Shop
 area B Park
@@ -3485,7 +3373,6 @@ solution A=1:1:4 B=1:3:2 C=1:2:3 V=1:4:1
 ''',
   '''
 case cat-tutorial-113
-title The Treasured Fish in the Classroom
 setting school
 area A Yard
 area B Canteen
@@ -3519,7 +3406,6 @@ solution A=1:2:1 B=1:3:2 C=1:4:4 V=1:1:3
 ''',
   '''
 case cat-tutorial-114
-title The Precious Ball of Wool in the Hold
 setting ship
 area A Hold
 area B Cabin
@@ -3553,7 +3439,6 @@ solution A=1:1:2 B=1:2:3 C=1:3:4 V=1:4:1
 ''',
   '''
 case cat-tutorial-115
-title The Precious Toy Bird in the Cafe
 setting beach
 area A Sea
 area B Rocks
@@ -3584,7 +3469,6 @@ solution A=1:2:4 B=1:3:1 C=1:4:3 V=1:1:2
 ''',
   '''
 case cat-tutorial-116
-title The Precious Collar Bell in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -3610,7 +3494,6 @@ solution A=1:2:4 B=1:4:1 C=1:3:2 V=1:1:3
 ''',
   '''
 case book-cat-01-04
-title The Lost Ball of Wool in the Garden
 setting home_cat
 area A Hall
 area B Garden
@@ -3643,7 +3526,6 @@ solution A=1:1:3 B=1:4:1 C=1:2:4 V=1:3:2
 ''',
   '''
 case cat-tutorial-118
-title The Beloved Cat Treat Bag in the Courtyard
 setting flats
 area A Cellar
 area B Courtyard
@@ -3678,7 +3560,6 @@ solution A=1:4:3 B=1:2:2 C=1:3:4 V=1:1:1
 ''',
   '''
 case cat-tutorial-119
-title The Hidden Sardine Tin in the Garden
 setting catcafe
 area A Reading Nook
 area B Garden
@@ -3714,7 +3595,6 @@ solution A=1:4:2 B=1:1:4 C=1:2:3 V=1:3:1
 ''',
   '''
 case cat-tutorial-120
-title The Precious Sock in the Attic
 setting rooftops
 area A Roofs
 area B Attic
@@ -3742,7 +3622,6 @@ solution A=1:3:4 B=1:1:2 C=1:2:1 V=1:4:3
 ''',
   '''
 case cat-tutorial-121
-title The Treasured Mouse in the Hall
 setting home_cat
 area A Garage
 area B Hall
@@ -3775,7 +3654,6 @@ solution A=1:2:1 B=1:3:4 C=1:1:3 V=1:4:2
 ''',
   '''
 case cat-tutorial-122
-title The Treasured Kitten in the Field
 setting farm_cat
 area A Orchard
 area B Yard
@@ -3801,7 +3679,6 @@ solution A=1:2:1 B=1:1:2 C=1:4:3 V=1:3:4
 ''',
   '''
 case cat-tutorial-123
-title The Favourite Fish in the Playground
 setting park
 area A Playground
 area B Lawn
@@ -3826,7 +3703,6 @@ solution A=1:1:1 B=1:4:4 C=1:3:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-124
-title The Treasured Ball of Wool in the Shop
 setting city
 area A Bank
 area B Shop
@@ -3861,7 +3737,6 @@ solution A=1:1:1 B=1:3:4 C=1:4:2 V=1:2:3
 ''',
   '''
 case cat-tutorial-125
-title The Treasured Toy Bird in the Library
 setting school
 area A Library
 area B Gym
@@ -3895,7 +3770,6 @@ solution A=1:4:4 B=1:2:2 C=1:1:1 V=1:3:3
 ''',
   '''
 case cat-tutorial-126
-title The Treasured Collar Bell in the Galley
 setting ship
 area A Deck
 area B Galley
@@ -3925,7 +3799,6 @@ solution A=1:3:4 B=1:4:1 C=1:2:3 V=1:1:2
 ''',
   '''
 case cat-tutorial-127
-title The Treasured Feather Toy in the Sand
 setting beach
 area A Cafe
 area B Sand
@@ -3956,7 +3829,6 @@ solution A=1:4:3 B=1:2:2 C=1:3:4 V=1:1:1
 ''',
   '''
 case cat-tutorial-128
-title The Lucky Cat Treat Bag in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -3983,7 +3855,6 @@ solution A=1:3:2 B=1:1:3 C=1:2:1 V=1:4:4
 ''',
   '''
 case cat-tutorial-129
-title The Lost Sardine Tin in the Bookshop
 setting paris
 area A Bookshop
 area B Boulevard
@@ -4013,7 +3884,6 @@ solution A=1:4:2 B=1:3:3 C=1:2:1 V=1:1:4
 ''',
   '''
 case cat-tutorial-130
-title The Treasured Sock in the Cellar
 setting flats
 area A Roof Terrace
 area B Living Room
@@ -4048,7 +3918,6 @@ solution A=1:1:3 B=1:2:1 C=1:4:4 V=1:3:2
 ''',
   '''
 case cat-tutorial-131
-title The Favourite Mouse in the Play Room
 setting catcafe
 area A Play Room
 area B Hall
@@ -4081,7 +3950,6 @@ solution A=1:2:1 B=1:4:2 C=1:1:4 V=1:3:3
 ''',
   '''
 case cat-tutorial-132
-title The Favourite Kitten in the Balcony
 setting rooftops
 area A Back Yard
 area B Balcony
@@ -4106,7 +3974,6 @@ solution A=1:1:3 B=1:2:4 C=1:3:1 V=1:4:2
 ''',
   '''
 case cat-tutorial-133
-title The Beloved Fish in the Bathroom
 setting home_cat
 area A Hall
 area B Bathroom
@@ -4140,7 +4007,6 @@ solution A=1:2:1 B=1:4:3 C=1:3:2 V=1:1:4
 ''',
   '''
 case cat-tutorial-134
-title The Favourite Ball of Wool in the Yard
 setting farm_cat
 area A House
 area B Barn
@@ -4174,7 +4040,6 @@ solution A=1:3:1 B=1:4:2 C=1:2:3 V=1:1:4
 ''',
   '''
 case cat-tutorial-135
-title The Favourite Toy Bird in the Path
 setting park
 area A Playground
 area B Path
@@ -4200,7 +4065,6 @@ solution A=1:3:1 B=1:2:3 C=1:4:2 V=1:1:4
 ''',
   '''
 case cat-tutorial-136
-title The Favourite Collar Bell in the Square
 setting city
 area A Cafe
 area B Square
@@ -4235,7 +4099,6 @@ solution A=1:1:3 B=1:2:4 C=1:3:2 V=1:4:1
 ''',
   '''
 case cat-tutorial-137
-title The Favourite Feather Toy in the Library
 setting school
 area A Library
 area B Yard
@@ -4269,7 +4132,6 @@ solution A=1:4:2 B=1:2:3 C=1:3:4 V=1:1:1
 ''',
   '''
 case cat-tutorial-138
-title The Favourite Cat Treat Bag in the Galley
 setting ship
 area A Cabin
 area B Deck
@@ -4302,7 +4164,6 @@ solution A=1:1:1 B=1:4:3 C=1:2:4 V=1:3:2
 ''',
   '''
 case cat-tutorial-139
-title The Favourite Sardine Tin in the Cafe
 setting beach
 area A Sand
 area B Sea
@@ -4332,7 +4193,6 @@ solution A=1:4:2 B=1:1:4 C=1:2:3 V=1:3:1
 ''',
   '''
 case cat-tutorial-140
-title The Favourite Sock in the Flower Rows
 setting flowers
 area A Canal
 area B Flower Rows
@@ -4360,7 +4220,6 @@ solution A=1:1:2 B=1:3:3 C=1:2:4 V=1:4:1
 ''',
   '''
 case cat-tutorial-141
-title The Beloved Mouse in the Terrace
 setting paris
 area A Bistro
 area B Kiosk Corner
@@ -4391,7 +4250,6 @@ solution A=1:2:4 B=1:1:3 C=1:3:1 V=1:4:2
 ''',
   '''
 case cat-tutorial-142
-title The Beloved Kitten in the Laundry
 setting flats
 area A Roof Terrace
 area B Laundry
@@ -4423,7 +4281,6 @@ solution A=1:3:1 B=1:4:4 C=1:2:2 V=1:1:3
 ''',
   '''
 case cat-tutorial-143
-title The Special Fish in the Play Room
 setting catcafe
 area A Play Room
 area B Kitchen
@@ -4457,7 +4314,6 @@ solution A=1:4:3 B=1:3:4 C=1:1:1 V=1:2:2
 ''',
   '''
 case cat-tutorial-144
-title The Beloved Ball of Wool in the Bakery
 setting rooftops
 area A Balcony
 area B Bakery
@@ -4486,7 +4342,6 @@ solution A=1:3:4 B=1:2:2 C=1:1:3 V=1:4:1
 ''',
   '''
 case cat-tutorial-145
-title The Beloved Toy Bird in the Garden
 setting home_cat
 area A Bedroom
 area B Living Room
@@ -4520,7 +4375,6 @@ solution A=1:3:1 B=1:4:4 C=1:2:2 V=1:1:3
 ''',
   '''
 case cat-tutorial-146
-title The Beloved Collar Bell in the Field
 setting farm_cat
 area A House
 area B Field
@@ -4552,7 +4406,6 @@ solution A=1:3:4 B=1:1:3 C=1:2:1 V=1:4:2
 ''',
   '''
 case cat-tutorial-147
-title The Beloved Feather Toy in the Cafe
 setting park
 area A Cafe
 area B Playground
@@ -4583,7 +4436,6 @@ solution A=1:4:3 B=1:3:4 C=1:1:2 V=1:2:1
 ''',
   '''
 case cat-tutorial-148
-title The Beloved Cat Treat Bag in the Cafe
 setting city
 area A Square
 area B Street
@@ -4613,7 +4465,6 @@ solution A=1:1:3 B=1:3:2 C=1:2:4 V=1:4:1
 ''',
   '''
 case cat-tutorial-149
-title The Magic Sardine Tin in the Hall
 setting school
 area A Hall
 area B Canteen
@@ -4648,7 +4499,6 @@ solution A=1:3:1 B=1:2:2 C=1:4:4 V=1:1:3
 ''',
   '''
 case cat-tutorial-150
-title The Beloved Sock in the Bow
 setting ship
 area A Bow
 area B Bridge
@@ -4678,7 +4528,6 @@ solution A=1:4:1 B=1:3:4 C=1:1:3 V=1:2:2
 ''',
   '''
 case book-cat-02-11
-title The Lost Mouse in the Field
 setting farm_cat
 area A Field
 area B Yard
@@ -4703,7 +4552,6 @@ solution A=1:1:1 B=1:2:2 C=1:3:3 V=1:4:4
 ''',
   '''
 case cat-tutorial-152
-title The Special Kitten in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -4731,7 +4579,6 @@ solution A=1:4:3 B=1:1:2 C=1:2:4 V=1:3:1
 ''',
   '''
 case cat-tutorial-153
-title The Wonderful Fish in the Bakery
 setting paris
 area A Boulevard
 area B Bookshop
@@ -4765,7 +4612,6 @@ solution A=1:4:3 B=1:2:2 C=1:3:4 V=1:1:1
 ''',
   '''
 case cat-tutorial-154
-title The Special Ball of Wool in the Courtyard
 setting flats
 area A Courtyard
 area B Laundry
@@ -4794,7 +4640,6 @@ solution A=1:2:1 B=1:1:2 C=1:4:3 V=1:3:4
 ''',
   '''
 case cat-tutorial-155
-title The Special Toy Bird in the Hall
 setting catcafe
 area A Nap Room
 area B Reading Nook
@@ -4827,7 +4672,6 @@ solution A=1:1:2 B=1:3:4 C=1:4:1 V=1:2:3
 ''',
   '''
 case cat-tutorial-156
-title The Special Collar Bell in the Balcony
 setting rooftops
 area A Back Yard
 area B Attic
@@ -4856,7 +4700,6 @@ solution A=1:2:2 B=1:1:4 C=1:4:1 V=1:3:3
 ''',
   '''
 case cat-tutorial-157
-title The Special Feather Toy in the Garden
 setting home_cat
 area A Kitchen
 area B Garden
@@ -4891,7 +4734,6 @@ solution A=1:2:1 B=1:4:3 C=1:1:2 V=1:3:4
 ''',
   '''
 case cat-tutorial-158
-title The Special Cat Treat Bag in the Orchard
 setting farm_cat
 area A Orchard
 area B Pond
@@ -4917,7 +4759,6 @@ solution A=1:4:2 B=1:1:1 C=1:2:4 V=1:3:3
 ''',
   '''
 case cat-tutorial-159
-title The Magic Sardine Tin in the Rose Garden
 setting park
 area A Path
 area B Rose Garden
@@ -4943,7 +4784,6 @@ solution A=1:1:1 B=1:3:4 C=1:4:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-160
-title The Special Sock in the Shop
 setting city
 area A Shop
 area B Park
@@ -4972,7 +4812,6 @@ solution A=1:2:1 B=1:4:2 C=1:1:3 V=1:3:4
 ''',
   '''
 case cat-tutorial-161
-title The Wonderful Mouse in the Hall
 setting school
 area A Hall
 area B Classroom
@@ -5006,7 +4845,6 @@ solution A=1:2:2 B=1:1:3 C=1:3:1 V=1:4:4
 ''',
   '''
 case cat-tutorial-162
-title The Wonderful Kitten in the Bridge
 setting ship
 area A Bridge
 area B Hold
@@ -5041,7 +4879,6 @@ solution A=1:3:3 B=1:1:2 C=1:4:4 V=1:2:1
 ''',
   '''
 case cat-tutorial-163
-title The Lucky Fish in the Cafe
 setting beach
 area A Sand
 area B Sea
@@ -5072,7 +4909,6 @@ solution A=1:3:2 B=1:2:3 C=1:4:4 V=1:1:1
 ''',
   '''
 case cat-tutorial-164
-title The Magic Ball of Wool in the Canal Side
 setting flowers
 area A Potting Shed
 area B Greenhouse
@@ -5104,7 +4940,6 @@ solution A=1:4:1 B=1:3:2 C=1:2:4 V=1:1:3
 ''',
   '''
 case cat-tutorial-165
-title The Wonderful Toy Bird in the Kiosk Corner
 setting paris
 area A Kiosk Corner
 area B Bistro
@@ -5136,7 +4971,6 @@ solution A=1:2:1 B=1:1:2 C=1:4:4 V=1:3:3
 ''',
   '''
 case cat-tutorial-166
-title The Wonderful Collar Bell in the Cellar
 setting flats
 area A Cellar
 area B Bedroom
@@ -5168,7 +5002,6 @@ solution A=1:4:1 B=1:3:4 C=1:1:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-167
-title The Enchanted Feather Toy in the Garden
 setting catcafe
 area A Reading Nook
 area B Play Room
@@ -5200,7 +5033,6 @@ solution A=1:4:4 B=1:1:1 C=1:3:2 V=1:2:3
 ''',
   '''
 case cat-tutorial-168
-title The Wonderful Cat Treat Bag in the Alley
 setting rooftops
 area A Bakery
 area B Roofs
@@ -5231,7 +5063,6 @@ solution A=1:3:4 B=1:1:3 C=1:2:2 V=1:4:1
 ''',
   '''
 case cat-tutorial-169
-title The Secret Sardine Tin in the Garden
 setting home_cat
 area A Kitchen
 area B Garden
@@ -5264,7 +5095,6 @@ solution A=1:2:1 B=1:4:4 C=1:1:3 V=1:3:2
 ''',
   '''
 case cat-tutorial-170
-title The Wonderful Sock in the Barn
 setting farm_cat
 area A House
 area B Orchard
@@ -5297,7 +5127,6 @@ solution A=1:2:2 B=1:1:4 C=1:4:1 V=1:3:3
 ''',
   '''
 case cat-tutorial-171
-title The Lucky Mouse in the Lawn
 setting park
 area A Lawn
 area B Cafe
@@ -5328,7 +5157,6 @@ solution A=1:1:4 B=1:4:2 C=1:2:1 V=1:3:3
 ''',
   '''
 case cat-tutorial-172
-title The Lucky Kitten in the Park
 setting city
 area A Park
 area B Cafe
@@ -5362,7 +5190,6 @@ solution A=1:3:3 B=1:4:2 C=1:1:1 V=1:2:4
 ''',
   '''
 case cat-tutorial-173
-title The Unlucky Fish in the Gym
 setting school
 area A Yard
 area B Library
@@ -5396,7 +5223,6 @@ solution A=1:4:3 B=1:2:1 C=1:1:2 V=1:3:4
 ''',
   '''
 case cat-tutorial-174
-title The Lucky Ball of Wool in the Bow
 setting ship
 area A Bow
 area B Cabin
@@ -5429,7 +5255,6 @@ solution A=1:3:2 B=1:4:4 C=1:2:3 V=1:1:1
 ''',
   '''
 case cat-tutorial-175
-title The Lucky Toy Bird in the Cafe
 setting beach
 area A Dunes
 area B Cafe
@@ -5458,7 +5283,6 @@ solution A=1:4:1 B=1:3:4 C=1:1:3 V=1:2:2
 ''',
   '''
 case cat-tutorial-176
-title The Unlucky Collar Bell in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -5485,7 +5309,6 @@ solution A=1:3:4 B=1:1:2 C=1:2:3 V=1:4:1
 ''',
   '''
 case cat-tutorial-177
-title The Enchanted Feather Toy in the Bookshop
 setting paris
 area A Terrace
 area B Bookshop
@@ -5516,7 +5339,6 @@ solution A=1:4:1 B=1:1:2 C=1:3:3 V=1:2:4
 ''',
   '''
 case cat-tutorial-178
-title The Lucky Cat Treat Bag in the Bedroom
 setting flats
 area A Courtyard
 area B Cellar
@@ -5548,7 +5370,6 @@ solution A=1:3:2 B=1:4:3 C=1:2:4 V=1:1:1
 ''',
   '''
 case cat-tutorial-179
-title The Lost Sardine Tin in the Hall
 setting catcafe
 area A Garden
 area B Reading Nook
@@ -5580,7 +5401,6 @@ solution A=1:3:4 B=1:2:3 C=1:4:1 V=1:1:2
 ''',
   '''
 case cat-tutorial-180
-title The Lucky Sock in the Roofs
 setting rooftops
 area A Back Yard
 area B Balcony
@@ -5607,7 +5427,6 @@ solution A=1:1:3 B=1:2:2 C=1:4:4 V=1:3:1
 ''',
   '''
 case cat-tutorial-181
-title The Unlucky Mouse in the Garden
 setting home_cat
 area A Bathroom
 area B Hall
@@ -5642,7 +5461,6 @@ solution A=1:3:1 B=1:4:3 C=1:1:4 V=1:2:2
 ''',
   '''
 case cat-tutorial-182
-title The Unlucky Kitten in the Field
 setting farm_cat
 area A Field
 area B Orchard
@@ -5671,7 +5489,6 @@ solution A=1:1:2 B=1:2:4 C=1:4:3 V=1:3:1
 ''',
   '''
 case cat-tutorial-183
-title The Enchanted Fish in the Path
 setting park
 area A Rose Garden
 area B Pond
@@ -5698,7 +5515,6 @@ solution A=1:3:3 B=1:2:2 C=1:4:4 V=1:1:1
 ''',
   '''
 case book-cat-02-12
-title The Lost Kitten in the Yard
 setting farm_cat
 area A Field
 area B House
@@ -5729,7 +5545,6 @@ solution A=1:4:4 B=1:1:2 C=1:3:3 V=1:2:1
 ''',
   '''
 case cat-tutorial-185
-title The Unlucky Toy Bird in the Hall
 setting school
 area A Library
 area B Hall
@@ -5762,7 +5577,6 @@ solution A=1:3:3 B=1:4:2 C=1:1:1 V=1:2:4
 ''',
   '''
 case cat-tutorial-186
-title The Unlucky Collar Bell in the Deck
 setting ship
 area A Deck
 area B Bridge
@@ -5794,7 +5608,6 @@ solution A=1:2:1 B=1:1:4 C=1:3:2 V=1:4:3
 ''',
   '''
 case cat-tutorial-187
-title The Enchanted Feather Toy in the Rocks
 setting beach
 area A Cafe
 area B Sea
@@ -5824,7 +5637,6 @@ solution A=1:3:1 B=1:1:4 C=1:2:2 V=1:4:3
 ''',
   '''
 case cat-tutorial-188
-title The Last Cat Treat Bag in the Flower Rows
 setting flowers
 area A Canal
 area B Flower Rows
@@ -5852,7 +5664,6 @@ solution A=1:3:2 B=1:2:3 C=1:1:1 V=1:4:4
 ''',
   '''
 case cat-tutorial-189
-title The Magic Sardine Tin in the Plaza
 setting paris
 area A Terrace
 area B Plaza
@@ -5880,7 +5691,6 @@ solution A=1:2:4 B=1:4:1 C=1:3:3 V=1:1:2
 ''',
   '''
 case cat-tutorial-190
-title The Unlucky Sock in the Bedroom
 setting flats
 area A Cellar
 area B Stairwell
@@ -5911,7 +5721,6 @@ solution A=1:2:1 B=1:4:3 C=1:3:2 V=1:1:4
 ''',
   '''
 case cat-tutorial-191
-title The Enchanted Mouse in the Garden
 setting catcafe
 area A Nap Room
 area B Garden
@@ -5944,7 +5753,6 @@ solution A=1:4:1 B=1:2:4 C=1:1:2 V=1:3:3
 ''',
   '''
 case cat-tutorial-192
-title The Enchanted Kitten in the Roofs
 setting rooftops
 area A Roofs
 area B Bakery
@@ -5973,7 +5781,6 @@ solution A=1:1:2 B=1:4:1 C=1:2:3 V=1:3:4
 ''',
   '''
 case cat-tutorial-193
-title The Magic Fish in the Garden
 setting home_cat
 area A Living Room
 area B Kitchen
@@ -6007,7 +5814,6 @@ solution A=1:3:2 B=1:1:3 C=1:4:4 V=1:2:1
 ''',
   '''
 case cat-tutorial-194
-title The Old Ball of Wool in the Orchard
 setting farm_cat
 area A House
 area B Orchard
@@ -6038,7 +5844,6 @@ solution A=1:4:2 B=1:2:3 C=1:1:1 V=1:3:4
 ''',
   '''
 case cat-tutorial-195
-title The Enchanted Toy Bird in the Cafe
 setting park
 area A Rose Garden
 area B Cafe
@@ -6070,7 +5875,6 @@ solution A=1:3:1 B=1:1:3 C=1:4:4 V=1:2:2
 ''',
   '''
 case cat-tutorial-196
-title The Enchanted Collar Bell in the Square
 setting city
 area A Bank
 area B Park
@@ -6102,7 +5906,6 @@ solution A=1:2:1 B=1:1:3 C=1:4:2 V=1:3:4
 ''',
   '''
 case cat-tutorial-197
-title The Enchanted Feather Toy in the Yard
 setting school
 area A Gym
 area B Hall
@@ -6133,7 +5936,6 @@ solution A=1:1:2 B=1:4:3 C=1:2:4 V=1:3:1
 ''',
   '''
 case cat-tutorial-198
-title The Enchanted Cat Treat Bag in the Galley
 setting ship
 area A Bow
 area B Galley
@@ -6163,7 +5965,6 @@ solution A=1:2:4 B=1:1:1 C=1:3:3 V=1:4:2
 ''',
   '''
 case cat-tutorial-199
-title The Magic Sardine Tin in the Rocks
 setting beach
 area A Cafe
 area B Rocks
@@ -6195,7 +5996,6 @@ solution A=1:1:3 B=1:3:2 C=1:4:1 V=1:2:4
 ''',
   '''
 case cat-tutorial-200
-title The Enchanted Sock in the Potting Shed
 setting flowers
 area A Greenhouse
 area B Potting Shed
@@ -6229,7 +6029,6 @@ solution A=1:1:3 B=1:2:4 C=1:3:2 V=1:4:1
 ''',
   '''
 case cat-easy-001
-title The Peculiar Mouse in the Kitchen
 setting home_cat
 area A Garden
 area B Hall
@@ -6270,7 +6069,6 @@ solution A=1:5:4 B=1:4:3 C=1:1:2 D=1:3:5 V=1:2:1
 ''',
   '''
 case cat-easy-002
-title The Peculiar Kitten in the House
 setting farm_cat
 area A Yard
 area B Pond
@@ -6308,7 +6106,6 @@ solution A=1:5:3 B=1:2:4 C=1:3:1 D=1:4:2 V=1:1:5
 ''',
   '''
 case book-cat-01-05
-title The Missing Toy Bird in the Bedroom
 setting home_cat
 area A Garden
 area B Hall
@@ -6350,7 +6147,6 @@ solution A=1:1:5 B=1:5:1 C=1:3:2 D=1:4:4 V=1:2:3
 ''',
   '''
 case cat-easy-004
-title The Peculiar Ball of Wool in the Street
 setting city
 area A Street
 area B Shop
@@ -6389,7 +6185,6 @@ solution A=1:1:2 B=1:2:5 C=1:3:1 D=1:5:3 V=1:4:4
 ''',
   '''
 case cat-easy-005
-title The Peculiar Toy Bird in the Hall
 setting school
 area A Hall
 area B Canteen
@@ -6432,7 +6227,6 @@ solution A=1:5:5 B=1:3:2 C=1:1:3 D=1:2:4 V=1:4:1
 ''',
   '''
 case cat-easy-006
-title The Peculiar Collar Bell in the Galley
 setting ship
 area A Deck
 area B Hold
@@ -6471,7 +6265,6 @@ solution A=1:5:1 B=1:1:2 C=1:2:3 D=1:3:5 V=1:4:4
 ''',
   '''
 case book-cat-01-06
-title The Missing Collar Bell in the Garage
 setting home_cat
 area A Hall
 area B Bathroom
@@ -6513,7 +6306,6 @@ solution A=1:1:3 B=1:2:4 C=1:3:2 D=1:4:5 V=1:5:1
 ''',
   '''
 case cat-easy-008
-title The Beloved Cat Treat Bag in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -6553,7 +6345,6 @@ solution A=1:4:4 B=1:2:2 C=1:5:5 D=1:1:3 V=1:3:1
 ''',
   '''
 case cat-easy-009
-title The Peculiar Sardine Tin in the Plaza
 setting paris
 area A Boulevard
 area B Plaza
@@ -6586,7 +6377,6 @@ solution A=1:3:4 B=1:2:2 C=1:1:1 D=1:4:5 V=1:5:3
 ''',
   '''
 case cat-easy-010
-title The Peculiar Sock in the Stairwell
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -6626,7 +6416,6 @@ solution A=1:2:2 B=1:3:1 C=1:1:4 D=1:4:5 V=1:5:3
 ''',
   '''
 case book-cat-01-07
-title The Missing Feather Toy in the Living Room
 setting home_cat
 area A Garden
 area B Hall
@@ -6676,7 +6465,6 @@ solution A=1:3:1 B=1:1:4 C=1:2:2 D=1:6:3 E=1:5:5 V=1:4:6
 ''',
   '''
 case cat-easy-012
-title The Precious Kitten in the Roofs
 setting rooftops
 area A Bakery
 area B Roofs
@@ -6712,7 +6500,6 @@ solution A=1:1:5 B=1:4:1 C=1:5:4 D=1:3:2 V=1:2:3
 ''',
   '''
 case cat-easy-013
-title The Treasured Fish in the Garage
 setting home_cat
 area A Garden
 area B Hall
@@ -6752,7 +6539,6 @@ solution A=1:2:1 B=1:1:5 C=1:3:3 D=1:5:2 V=1:4:4
 ''',
   '''
 case cat-easy-014
-title The Precious Ball of Wool in the Yard
 setting farm_cat
 area A Yard
 area B Barn
@@ -6788,7 +6574,6 @@ solution A=1:3:2 B=1:2:3 C=1:5:1 D=1:1:4 V=1:4:5
 ''',
   '''
 case book-cat-01-08
-title The Missing Cat Treat Bag in the Garage
 setting home_cat
 area A Garden
 area B Hall
@@ -6837,7 +6622,6 @@ solution A=1:1:5 B=1:3:1 C=1:2:4 D=1:6:2 E=1:5:3 V=1:4:6
 ''',
   '''
 case cat-easy-016
-title The Precious Collar Bell in the Park
 setting city
 area A Street
 area B Park
@@ -6872,7 +6656,6 @@ solution A=1:3:4 B=1:1:1 C=1:2:3 D=1:5:5 V=1:4:2
 ''',
   '''
 case cat-easy-017
-title The Precious Feather Toy in the Hall
 setting school
 area A Yard
 area B Hall
@@ -6913,7 +6696,6 @@ solution A=1:4:5 B=1:2:4 C=1:5:2 D=1:3:1 V=1:1:3
 ''',
   '''
 case cat-easy-018
-title The Precious Cat Treat Bag in the Hold
 setting ship
 area A Deck
 area B Hold
@@ -6955,7 +6737,6 @@ solution A=1:4:4 B=1:1:1 C=1:3:2 D=1:2:5 V=1:5:3
 ''',
   '''
 case cat-easy-019
-title The Precious Sardine Tin in the Cafe
 setting beach
 area A Sea
 area B Dunes
@@ -6992,7 +6773,6 @@ solution A=1:2:4 B=1:1:3 C=1:4:1 D=1:3:2 V=1:5:5
 ''',
   '''
 case book-cat-02-13
-title The Lost Fish in the Yard
 setting farm_cat
 area A Yard
 area B House
@@ -7030,7 +6810,6 @@ solution A=1:3:3 B=1:1:5 C=1:4:4 D=1:2:2 V=1:5:1
 ''',
   '''
 case cat-easy-021
-title The Treasured Mouse in the Bakery
 setting paris
 area A Boulevard
 area B Bakery
@@ -7070,7 +6849,6 @@ solution A=1:4:4 B=1:1:3 C=1:3:2 D=1:2:1 V=1:5:5
 ''',
   '''
 case cat-easy-022
-title The Treasured Kitten in the Roof Terrace
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -7110,7 +6888,6 @@ solution A=1:3:2 B=1:5:4 C=1:4:5 D=1:1:1 V=1:2:3
 ''',
   '''
 case cat-easy-023
-title The Favourite Fish in the Play Room
 setting catcafe
 area A Garden
 area B Hall
@@ -7152,7 +6929,6 @@ solution A=1:4:3 B=1:2:2 C=1:1:4 D=1:5:5 V=1:3:1
 ''',
   '''
 case book-cat-02-14
-title The Lost Ball of Wool in the Field
 setting farm_cat
 area A Yard
 area B Orchard
@@ -7185,7 +6961,6 @@ solution A=1:1:5 B=1:3:2 C=1:4:3 D=1:2:4 V=1:5:1
 ''',
   '''
 case cat-easy-025
-title The Treasured Toy Bird in the Hall
 setting home_cat
 area A Hall
 area B Living Room
@@ -7227,7 +7002,6 @@ solution A=1:4:1 B=1:5:5 C=1:3:3 D=1:1:2 V=1:2:4
 ''',
   '''
 case cat-easy-026
-title The Treasured Collar Bell in the Barn
 setting farm_cat
 area A Yard
 area B Barn
@@ -7271,7 +7045,6 @@ solution A=1:2:3 B=1:3:1 C=1:1:4 D=1:5:2 V=1:4:5
 ''',
   '''
 case cat-easy-027
-title The Treasured Feather Toy in the Path
 setting park
 area A Path
 area B Playground
@@ -7304,7 +7077,6 @@ solution A=1:3:4 B=1:2:3 C=1:1:2 D=1:5:1 V=1:4:5
 ''',
   '''
 case book-cat-02-15
-title The Lost Toy Bird in the Orchard
 setting farm_cat
 area A Yard
 area B Orchard
@@ -7339,7 +7111,6 @@ solution A=1:5:4 B=1:2:5 C=1:1:3 D=1:3:1 V=1:4:2
 ''',
   '''
 case cat-easy-029
-title The Treasured Sardine Tin in the Hall
 setting school
 area A Hall
 area B Gym
@@ -7384,7 +7155,6 @@ solution A=1:1:1 B=1:2:5 C=1:3:3 D=1:5:4 V=1:4:2
 ''',
   '''
 case cat-easy-030
-title The Treasured Sock in the Bridge
 setting ship
 area A Deck
 area B Hold
@@ -7423,7 +7193,6 @@ solution A=1:2:5 B=1:1:4 C=1:3:2 D=1:5:1 V=1:4:3
 ''',
   '''
 case cat-easy-031
-title The Favourite Mouse in the Rocks
 setting beach
 area A Rocks
 area B Sea
@@ -7455,7 +7224,6 @@ solution A=1:5:5 B=1:2:2 C=1:4:3 D=1:3:4 V=1:1:1
 ''',
   '''
 case book-cat-02-16
-title The Lost Collar Bell in the Yard
 setting farm_cat
 area A Yard
 area B Pond
@@ -7504,7 +7272,6 @@ solution A=1:1:4 B=1:5:2 C=1:4:6 D=1:3:1 E=1:6:3 V=1:2:5
 ''',
   '''
 case cat-easy-033
-title The Beloved Fish in the Bookshop
 setting paris
 area A Boulevard
 area B Bookshop
@@ -7544,7 +7311,6 @@ solution A=1:3:4 B=1:5:5 C=1:4:2 D=1:2:3 V=1:1:1
 ''',
   '''
 case cat-easy-034
-title The Favourite Ball of Wool in the Cellar
 setting flats
 area A Stairwell
 area B Laundry
@@ -7587,7 +7353,6 @@ solution A=1:4:3 B=1:3:4 C=1:1:1 D=1:2:2 V=1:5:5
 ''',
   '''
 case cat-easy-035
-title The Favourite Toy Bird in the Hall
 setting catcafe
 area A Hall
 area B Nap Room
@@ -7630,7 +7395,6 @@ solution A=1:5:5 B=1:3:3 C=1:1:1 D=1:2:2 V=1:4:4
 ''',
   '''
 case cat-easy-036
-title The Favourite Collar Bell in the Balcony
 setting rooftops
 area A Roofs
 area B Alley
@@ -7663,7 +7427,6 @@ solution A=1:3:5 B=1:5:4 C=1:1:3 D=1:2:2 V=1:4:1
 ''',
   '''
 case book-cat-02-17
-title The Lost Feather Toy in the Barn
 setting farm_cat
 area A Yard
 area B Field
@@ -7710,7 +7473,6 @@ solution A=1:6:5 B=1:3:1 C=1:1:6 D=1:2:3 E=1:4:2 V=1:5:4
 ''',
   '''
 case cat-easy-038
-title The Favourite Cat Treat Bag in the Field
 setting farm_cat
 area A Yard
 area B Orchard
@@ -7745,7 +7507,6 @@ solution A=1:1:3 B=1:3:4 C=1:4:2 D=1:2:5 V=1:5:1
 ''',
   '''
 case cat-easy-039
-title The Lost Sardine Tin in the Path
 setting park
 area A Path
 area B Rose Garden
@@ -7775,7 +7536,6 @@ solution A=1:1:3 B=1:3:4 C=1:2:5 D=1:5:1 V=1:4:2
 ''',
   '''
 case cat-easy-040
-title The Favourite Sock in the Street
 setting city
 area A Street
 area B Park
@@ -7807,7 +7567,6 @@ solution A=1:2:4 B=1:3:3 C=1:1:1 D=1:5:5 V=1:4:2
 ''',
   '''
 case book-cat-02-18
-title The Lost Cat Treat Bag in the House
 setting farm_cat
 area A Yard
 area B Orchard
@@ -7854,7 +7613,6 @@ solution A=1:1:6 B=1:3:4 C=1:4:3 D=1:2:5 E=1:6:1 V=1:5:2
 ''',
   '''
 case cat-easy-042
-title The Beloved Kitten in the Galley
 setting ship
 area A Deck
 area B Galley
@@ -7894,7 +7652,6 @@ solution A=1:1:3 B=1:2:5 C=1:3:4 D=1:5:2 V=1:4:1
 ''',
   '''
 case cat-easy-043
-title The Special Fish in the Rocks
 setting beach
 area A Rocks
 area B Dunes
@@ -7926,7 +7683,6 @@ solution A=1:5:2 B=1:1:5 C=1:4:3 D=1:2:1 V=1:3:4
 ''',
   '''
 case cat-easy-044
-title The Beloved Ball of Wool in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -7961,7 +7717,6 @@ solution A=1:1:5 B=1:4:3 C=1:3:2 D=1:5:1 V=1:2:4
 ''',
   '''
 case book-cat-03-21
-title The Hidden Mouse in the Path
 setting park
 area A Path
 area B Playground
@@ -7996,7 +7751,6 @@ solution A=1:3:2 B=1:2:5 C=1:1:3 D=1:4:1 V=1:5:4
 ''',
   '''
 case cat-easy-046
-title The Beloved Collar Bell in the Cellar
 setting flats
 area A Courtyard
 area B Stairwell
@@ -8038,7 +7792,6 @@ solution A=1:3:2 B=1:1:5 C=1:5:1 D=1:4:4 V=1:2:3
 ''',
   '''
 case cat-easy-047
-title The Beloved Feather Toy in the Hall
 setting catcafe
 area A Hall
 area B Kitchen
@@ -8081,7 +7834,6 @@ solution A=1:3:1 B=1:1:3 C=1:5:2 D=1:2:5 V=1:4:4
 ''',
   '''
 case cat-easy-048
-title The Beloved Cat Treat Bag in the Roofs
 setting rooftops
 area A Bakery
 area B Alley
@@ -8119,7 +7871,6 @@ solution A=1:5:5 B=1:3:3 C=1:4:2 D=1:2:1 V=1:1:4
 ''',
   '''
 case book-cat-03-22
-title The Hidden Kitten in the Lawn
 setting park
 area A Path
 area B Playground
@@ -8151,7 +7902,6 @@ solution A=1:4:2 B=1:1:5 C=1:3:1 D=1:2:3 V=1:5:4
 ''',
   '''
 case cat-easy-050
-title The Beloved Sock in the House
 setting farm_cat
 area A Yard
 area B House
@@ -8188,7 +7938,6 @@ solution A=1:5:1 B=1:3:2 C=1:2:5 D=1:1:4 V=1:4:3
 ''',
   '''
 case cat-easy-051
-title The Special Mouse in the Path
 setting park
 area A Path
 area B Playground
@@ -8220,7 +7969,6 @@ solution A=1:3:4 B=1:1:5 C=1:2:2 D=1:5:1 V=1:4:3
 ''',
   '''
 case cat-easy-052
-title The Special Kitten in the Square
 setting city
 area A Street
 area B Bank
@@ -8256,7 +8004,6 @@ solution A=1:1:2 B=1:2:5 C=1:5:1 D=1:3:3 V=1:4:4
 ''',
   '''
 case cat-easy-053
-title The Wonderful Fish in the Hall
 setting school
 area A Hall
 area B Canteen
@@ -8299,7 +8046,6 @@ solution A=1:5:2 B=1:3:3 C=1:2:4 D=1:1:5 V=1:4:1
 ''',
   '''
 case book-cat-03-23
-title The Hidden Fish in the Playground
 setting park
 area A Path
 area B Rose Garden
@@ -8339,7 +8085,6 @@ solution A=1:5:5 B=1:3:6 C=1:1:1 D=1:4:4 E=1:6:3 V=1:2:2
 ''',
   '''
 case cat-easy-055
-title The Special Toy Bird in the Cafe
 setting beach
 area A Cafe
 area B Sand
@@ -8376,7 +8121,6 @@ solution A=1:1:5 B=1:3:3 C=1:2:1 D=1:4:4 V=1:5:2
 ''',
   '''
 case cat-easy-056
-title The Special Collar Bell in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -8408,7 +8152,6 @@ solution A=1:5:2 B=1:3:3 C=1:2:1 D=1:1:5 V=1:4:4
 ''',
   '''
 case cat-easy-057
-title The Special Feather Toy in the Boulevard
 setting paris
 area A Boulevard
 area B Kiosk Corner
@@ -8445,7 +8188,6 @@ solution A=1:2:5 B=1:4:2 C=1:3:4 D=1:1:3 V=1:5:1
 ''',
   '''
 case book-cat-03-24
-title The Hidden Ball of Wool in the Lawn
 setting park
 area A Path
 area B Cafe
@@ -8488,7 +8230,6 @@ solution A=1:4:3 B=1:3:2 C=1:2:1 D=1:1:4 E=1:6:5 V=1:5:6
 ''',
   '''
 case cat-easy-059
-title The Forgotten Sardine Tin in the Hall
 setting catcafe
 area A Hall
 area B Play Room
@@ -8533,7 +8274,6 @@ solution A=1:2:5 B=1:3:2 C=1:1:4 D=1:5:3 V=1:4:1
 ''',
   '''
 case cat-easy-060
-title The Special Sock in the Alley
 setting rooftops
 area A Attic
 area B Bakery
@@ -8571,7 +8311,6 @@ solution A=1:2:5 B=1:1:1 C=1:5:3 D=1:3:4 V=1:4:2
 ''',
   '''
 case cat-easy-061
-title The Wonderful Mouse in the Bedroom
 setting home_cat
 area A Hall
 area B Bathroom
@@ -8614,7 +8353,6 @@ solution A=1:3:2 B=1:2:3 C=1:1:1 D=1:4:4 V=1:5:5
 ''',
   '''
 case book-cat-03-26
-title The Hidden Collar Bell in the Path
 setting park
 area A Path
 area B Pond
@@ -8659,7 +8397,6 @@ solution A=1:1:3 B=1:2:1 C=1:3:2 D=1:5:5 E=1:4:4 V=1:6:6
 ''',
   '''
 case cat-easy-063
-title The Lucky Fish in the Lawn
 setting park
 area A Path
 area B Lawn
@@ -8695,7 +8432,6 @@ solution A=1:3:4 B=1:4:1 C=1:1:3 D=1:2:5 V=1:5:2
 ''',
   '''
 case cat-easy-064
-title The Wonderful Ball of Wool in the Street
 setting city
 area A Street
 area B Park
@@ -8735,7 +8471,6 @@ solution A=1:3:3 B=1:2:5 C=1:1:2 D=1:5:4 V=1:4:1
 ''',
   '''
 case cat-easy-065
-title The Wonderful Toy Bird in the Classroom
 setting school
 area A Yard
 area B Hall
@@ -8778,7 +8513,6 @@ solution A=1:5:5 B=1:4:1 C=1:3:4 D=1:1:2 V=1:2:3
 ''',
   '''
 case book-cat-03-25
-title The Hidden Toy Bird in the Lawn
 setting park
 area A Path
 area B Rose Garden
@@ -8817,7 +8551,6 @@ solution A=1:3:3 B=1:4:2 C=1:5:6 D=1:2:1 E=1:1:4 V=1:6:5
 ''',
   '''
 case cat-easy-067
-title The Magic Feather Toy in the Rocks
 setting beach
 area A Pier
 area B Dunes
@@ -8848,7 +8581,6 @@ solution A=1:4:2 B=1:5:5 C=1:1:1 D=1:2:4 V=1:3:3
 ''',
   '''
 case cat-easy-068
-title The Magic Cat Treat Bag in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -8882,7 +8614,6 @@ solution A=1:1:5 B=1:4:3 C=1:2:4 D=1:5:1 V=1:3:2
 ''',
   '''
 case cat-easy-069
-title The Last Sardine Tin in the Plaza
 setting paris
 area A Boulevard
 area B Plaza
@@ -8920,7 +8651,6 @@ solution A=1:3:4 B=1:2:3 C=1:5:1 D=1:1:2 V=1:4:5
 ''',
   '''
 case cat-easy-070
-title The Wonderful Sock in the Stairwell
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -8960,7 +8690,6 @@ solution A=1:2:4 B=1:4:1 C=1:5:2 D=1:1:5 V=1:3:3
 ''',
   '''
 case book-cat-04-31
-title The Secret Mouse in the Square
 setting city
 area A Street
 area B Cafe
@@ -9008,7 +8737,6 @@ solution A=1:5:5 B=1:6:1 C=1:4:4 D=1:1:6 E=1:3:3 V=1:2:2
 ''',
   '''
 case cat-easy-072
-title The Lucky Kitten in the Roofs
 setting rooftops
 area A Alley
 area B Attic
@@ -9047,7 +8775,6 @@ solution A=1:5:4 B=1:2:5 C=1:3:2 D=1:4:3 V=1:1:1
 ''',
   '''
 case cat-easy-073
-title The Unlucky Fish in the Hall
 setting home_cat
 area A Hall
 area B Living Room
@@ -9090,7 +8817,6 @@ solution A=1:1:3 B=1:3:1 C=1:4:5 D=1:2:4 V=1:5:2
 ''',
   '''
 case cat-easy-074
-title The Lucky Ball of Wool in the Yard
 setting farm_cat
 area A Yard
 area B Field
@@ -9125,7 +8851,6 @@ solution A=1:1:3 B=1:4:4 C=1:5:2 D=1:3:5 V=1:2:1
 ''',
   '''
 case book-cat-04-32
-title The Secret Kitten in the Street
 setting city
 area A Street
 area B Park
@@ -9173,7 +8898,6 @@ solution A=1:4:4 B=1:3:6 C=1:1:2 D=1:5:5 E=1:6:3 V=1:2:1
 ''',
   '''
 case cat-easy-076
-title The Lucky Collar Bell in the Park
 setting city
 area A Street
 area B Park
@@ -9208,7 +8932,6 @@ solution A=1:2:5 B=1:3:1 C=1:5:4 D=1:1:3 V=1:4:2
 ''',
   '''
 case cat-easy-077
-title The Unlucky Feather Toy in the Yard
 setting school
 area A Yard
 area B Hall
@@ -9248,7 +8971,6 @@ solution A=1:2:5 B=1:1:1 C=1:5:3 D=1:4:4 V=1:3:2
 ''',
   '''
 case cat-easy-078
-title The Lucky Cat Treat Bag in the Deck
 setting ship
 area A Deck
 area B Bow
@@ -9289,7 +9011,6 @@ solution A=1:5:3 B=1:1:4 C=1:2:5 D=1:3:2 V=1:4:1
 ''',
   '''
 case book-cat-04-33
-title The Secret Fish in the Park
 setting city
 area A Street
 area B Square
@@ -9335,7 +9056,6 @@ solution A=1:6:1 B=1:2:3 C=1:4:2 D=1:1:5 E=1:5:4 V=1:3:6
 ''',
   '''
 case cat-easy-080
-title The Unlucky Sock in the Potting Shed
 setting flowers
 area A Canal
 area B Potting Shed
@@ -9373,7 +9093,6 @@ solution A=1:3:5 B=1:1:3 C=1:4:4 D=1:5:2 V=1:2:1
 ''',
   '''
 case cat-easy-081
-title The Unlucky Mouse in the Boulevard
 setting paris
 area A Boulevard
 area B Terrace
@@ -9409,7 +9128,6 @@ solution A=1:4:4 B=1:1:1 C=1:2:5 D=1:3:2 V=1:5:3
 ''',
   '''
 case cat-easy-082
-title The Unlucky Kitten in the Laundry
 setting flats
 area A Courtyard
 area B Stairwell
@@ -9449,7 +9167,6 @@ solution A=1:2:3 B=1:3:1 C=1:5:4 D=1:4:2 V=1:1:5
 ''',
   '''
 case book-cat-04-34
-title The Secret Ball of Wool in the Park
 setting city
 area A Street
 area B Park
@@ -9496,7 +9213,6 @@ solution A=1:2:4 B=1:3:1 C=1:4:6 D=1:6:3 E=1:5:2 V=1:1:5
 ''',
   '''
 case cat-easy-084
-title The Enchanted Ball of Wool in the Balcony
 setting rooftops
 area A Balcony
 area B Roofs
@@ -9526,7 +9242,6 @@ solution A=1:2:5 B=1:1:4 C=1:5:2 D=1:4:1 V=1:3:3
 ''',
   '''
 case cat-easy-085
-title The Unlucky Toy Bird in the Living Room
 setting home_cat
 area A Garden
 area B Hall
@@ -9568,7 +9283,6 @@ solution A=1:3:1 B=1:2:5 C=1:1:2 D=1:5:3 V=1:4:4
 ''',
   '''
 case cat-easy-086
-title The Unlucky Collar Bell in the Yard
 setting farm_cat
 area A Yard
 area B Field
@@ -9606,7 +9320,6 @@ solution A=1:5:4 B=1:3:1 C=1:4:5 D=1:1:2 V=1:2:3
 ''',
   '''
 case cat-easy-087
-title The Enchanted Feather Toy in the Lawn
 setting park
 area A Path
 area B Playground
@@ -9637,7 +9350,6 @@ solution A=1:3:5 B=1:4:4 C=1:2:3 D=1:1:1 V=1:5:2
 ''',
   '''
 case book-cat-04-35
-title The Secret Toy Bird in the Square
 setting city
 area A Street
 area B Bank
@@ -9684,7 +9396,6 @@ solution A=1:5:3 B=1:1:4 C=1:2:2 D=1:6:5 E=1:4:1 V=1:3:6
 ''',
   '''
 case cat-easy-089
-title The Old Sardine Tin in the Hall
 setting school
 area A Hall
 area B Gym
@@ -9729,7 +9440,6 @@ solution A=1:5:2 B=1:3:5 C=1:2:1 D=1:4:3 V=1:1:4
 ''',
   '''
 case cat-easy-090
-title The Unlucky Sock in the Bow
 setting ship
 area A Deck
 area B Cabin
@@ -9770,7 +9480,6 @@ solution A=1:5:2 B=1:2:4 C=1:4:1 D=1:3:5 V=1:1:3
 ''',
   '''
 case cat-easy-091
-title The Enchanted Mouse in the Cafe
 setting beach
 area A Cafe
 area B Rocks
@@ -9808,7 +9517,6 @@ solution A=1:4:2 B=1:1:5 C=1:3:4 D=1:5:1 V=1:2:3
 ''',
   '''
 case book-cat-04-36
-title The Secret Collar Bell in the Street
 setting city
 area A Street
 area B Park
@@ -9854,7 +9562,6 @@ solution A=1:3:3 B=1:1:5 C=1:6:4 D=1:5:2 E=1:2:6 V=1:4:1
 ''',
   '''
 case cat-easy-093
-title The Magic Fish in the Plaza
 setting paris
 area A Boulevard
 area B Plaza
@@ -9891,7 +9598,6 @@ solution A=1:3:2 B=1:1:1 C=1:2:3 D=1:4:4 V=1:5:5
 ''',
   '''
 case cat-easy-094
-title The Magic Ball of Wool in the Courtyard
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -9931,7 +9637,6 @@ solution A=1:1:3 B=1:3:2 C=1:4:5 D=1:5:4 V=1:2:1
 ''',
   '''
 case cat-easy-095
-title The Enchanted Toy Bird in the Hall
 setting catcafe
 area A Hall
 area B Nap Room
@@ -9975,7 +9680,6 @@ solution A=1:5:1 B=1:3:2 C=1:2:4 D=1:1:5 V=1:4:3
 ''',
   '''
 case book-cat-05-41
-title The Forgotten Mouse in the Gym
 setting school
 area A Yard
 area B Hall
@@ -10025,7 +9729,6 @@ solution A=1:5:5 B=1:2:6 C=1:6:4 D=1:4:2 E=1:3:3 V=1:1:1
 ''',
   '''
 case cat-easy-097
-title The Enchanted Feather Toy in the Kitchen
 setting home_cat
 area A Hall
 area B Living Room
@@ -10068,7 +9771,6 @@ solution A=1:5:1 B=1:2:4 C=1:3:3 D=1:1:2 V=1:4:5
 ''',
   '''
 case cat-easy-098
-title The Enchanted Cat Treat Bag in the Barn
 setting farm_cat
 area A Yard
 area B Orchard
@@ -10108,7 +9810,6 @@ solution A=1:4:3 B=1:3:1 C=1:1:4 D=1:2:5 V=1:5:2
 ''',
   '''
 case cat-easy-099
-title The Lost Sardine Tin in the Lawn
 setting park
 area A Path
 area B Lawn
@@ -10139,7 +9840,6 @@ solution A=1:1:2 B=1:2:4 C=1:5:1 D=1:3:5 V=1:4:3
 ''',
   '''
 case cat-easy-100
-title The Enchanted Sock in the Street
 setting city
 area A Street
 area B Bank
@@ -10178,7 +9878,6 @@ solution A=1:3:4 B=1:1:3 C=1:4:1 D=1:2:2 V=1:5:5
 ''',
   '''
 case book-cat-05-42
-title The Forgotten Kitten in the Library
 setting school
 area A Yard
 area B Hall
@@ -10231,7 +9930,6 @@ solution A=1:4:3 B=1:1:6 C=1:6:5 D=1:3:1 E=1:5:2 V=1:2:4
 ''',
   '''
 case cat-easy-102
-title The Magic Kitten in the Deck
 setting ship
 area A Deck
 area B Bow
@@ -10280,7 +9978,6 @@ solution A=1:2:2 B=1:4:6 C=1:1:5 D=1:3:3 E=1:6:1 V=1:5:4
 ''',
   '''
 case cat-easy-103
-title The Vanishing Fish in the Pier
 setting beach
 area A Rocks
 area B Dunes
@@ -10318,7 +10015,6 @@ solution A=1:6:3 B=1:3:5 C=1:2:2 D=1:1:1 E=1:5:6 V=1:4:4
 ''',
   '''
 case cat-easy-104
-title The Magic Ball of Wool in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -10360,7 +10056,6 @@ solution A=1:5:6 B=1:1:1 C=1:6:3 D=1:4:2 E=1:3:4 V=1:2:5
 ''',
   '''
 case book-cat-05-43
-title The Forgotten Fish in the Hall
 setting school
 area A Hall
 area B Canteen
@@ -10411,7 +10106,6 @@ solution A=1:6:2 B=1:4:4 C=1:3:1 D=1:2:6 E=1:5:3 V=1:1:5
 ''',
   '''
 case cat-easy-106
-title The Magic Collar Bell in the Laundry
 setting flats
 area A Courtyard
 area B Stairwell
@@ -10461,7 +10155,6 @@ solution A=1:2:6 B=1:1:3 C=1:4:2 D=1:6:5 E=1:3:4 V=1:5:1
 ''',
   '''
 case cat-easy-107
-title The Magic Feather Toy in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -10513,7 +10206,6 @@ solution A=1:6:1 B=1:1:3 C=1:4:2 D=1:3:6 E=1:5:5 V=1:2:4
 ''',
   '''
 case cat-easy-108
-title The Magic Cat Treat Bag in the Alley
 setting rooftops
 area A Balcony
 area B Back Yard
@@ -10554,7 +10246,6 @@ solution A=1:2:5 B=1:3:1 C=1:6:3 D=1:5:2 E=1:1:4 V=1:4:6
 ''',
   '''
 case book-cat-05-44
-title The Forgotten Ball of Wool in the Gym
 setting school
 area A Yard
 area B Hall
@@ -10603,7 +10294,6 @@ solution A=1:3:6 B=1:5:5 C=1:2:4 D=1:4:3 E=1:1:2 V=1:6:1
 ''',
   '''
 case cat-easy-110
-title The Magic Sock in the Orchard
 setting farm_cat
 area A Yard
 area B Field
@@ -10648,7 +10338,6 @@ solution A=1:1:5 B=1:3:2 C=1:6:1 D=1:4:3 E=1:5:6 V=1:2:4
 ''',
   '''
 case cat-easy-111
-title The Vanishing Mouse in the Cafe
 setting park
 area A Path
 area B Cafe
@@ -10691,7 +10380,6 @@ solution A=1:2:1 B=1:5:3 C=1:6:5 D=1:1:4 E=1:4:6 V=1:3:2
 ''',
   '''
 case cat-easy-112
-title The Vanishing Kitten in the Cafe
 setting city
 area A Street
 area B Shop
@@ -10741,7 +10429,6 @@ solution A=1:5:2 B=1:6:4 C=1:3:1 D=1:2:5 E=1:1:6 V=1:4:3
 ''',
   '''
 case book-cat-05-45
-title The Forgotten Toy Bird in the Classroom
 setting school
 area A Hall
 area B Gym
@@ -10793,7 +10480,6 @@ solution A=1:2:2 B=1:5:3 C=1:3:4 D=1:4:5 E=1:1:1 V=1:6:6
 ''',
   '''
 case cat-easy-114
-title The Vanishing Ball of Wool in the Hold
 setting ship
 area A Deck
 area B Bridge
@@ -10845,7 +10531,6 @@ solution A=1:1:6 B=1:4:2 C=1:3:5 D=1:5:1 E=1:6:3 V=1:2:4
 ''',
   '''
 case cat-easy-115
-title The Vanishing Toy Bird in the Pier
 setting beach
 area A Sand
 area B Rocks
@@ -10889,7 +10574,6 @@ solution A=1:4:4 B=1:6:2 C=1:3:3 D=1:1:5 E=1:5:6 V=1:2:1
 ''',
   '''
 case cat-easy-116
-title The Last Collar Bell in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -10927,7 +10611,6 @@ solution A=1:5:3 B=1:6:4 C=1:1:2 D=1:3:6 E=1:4:1 V=1:2:5
 ''',
   '''
 case cat-easy-117
-title The Vanishing Feather Toy in the Boulevard
 setting paris
 area A Boulevard
 area B Kiosk Corner
@@ -10973,7 +10656,6 @@ solution A=1:6:2 B=1:4:4 C=1:2:3 D=1:5:6 E=1:1:5 V=1:3:1
 ''',
   '''
 case book-cat-06-51
-title The Old Mouse in the Bridge
 setting ship
 area A Deck
 area B Cabin
@@ -11026,7 +10708,6 @@ solution A=1:2:3 B=1:1:2 C=1:3:5 D=1:5:1 E=1:6:4 V=1:4:6
 ''',
   '''
 case cat-easy-119
-title The Little Sardine Tin in the Hall
 setting catcafe
 area A Hall
 area B Cafe Room
@@ -11077,7 +10758,6 @@ solution A=1:5:5 B=1:3:4 C=1:4:2 D=1:2:1 E=1:6:3 V=1:1:6
 ''',
   '''
 case cat-easy-120
-title The Vanishing Sock in the Attic
 setting rooftops
 area A Back Yard
 area B Attic
@@ -11123,7 +10803,6 @@ solution A=1:6:6 B=1:5:5 C=1:1:1 D=1:2:3 E=1:4:4 V=1:3:2
 ''',
   '''
 case cat-easy-121
-title The Midnight Mouse in the Hall
 setting home_cat
 area A Garden
 area B Hall
@@ -11172,7 +10851,6 @@ solution A=1:6:2 B=1:2:4 C=1:4:1 D=1:1:5 E=1:5:3 V=1:3:6
 ''',
   '''
 case book-cat-06-52
-title The Old Kitten in the Deck
 setting ship
 area A Deck
 area B Hold
@@ -11221,7 +10899,6 @@ solution A=1:1:2 B=1:6:3 C=1:4:5 D=1:5:6 E=1:3:4 V=1:2:1
 ''',
   '''
 case cat-easy-123
-title The Moonlit Fish in the Path
 setting park
 area A Path
 area B Playground
@@ -11264,7 +10941,6 @@ solution A=1:6:6 B=1:1:3 C=1:3:1 D=1:5:5 E=1:4:4 V=1:2:2
 ''',
   '''
 case cat-easy-124
-title The Moonlit Ball of Wool in the Street
 setting city
 area A Street
 area B Square
@@ -11312,7 +10988,6 @@ solution A=1:3:5 B=1:1:3 C=1:2:6 D=1:5:4 E=1:6:2 V=1:4:1
 ''',
   '''
 case cat-easy-125
-title The Last Toy Bird in the Hall
 setting school
 area A Yard
 area B Hall
@@ -11361,7 +11036,6 @@ solution A=1:4:3 B=1:2:2 C=1:3:6 D=1:1:4 E=1:6:5 V=1:5:1
 ''',
   '''
 case book-cat-06-53
-title The Little Fish in the Cabin
 setting ship
 area A Deck
 area B Bow
@@ -11411,7 +11085,6 @@ solution A=1:5:5 B=1:1:3 C=1:2:1 D=1:3:4 E=1:6:2 V=1:4:6
 ''',
   '''
 case cat-easy-127
-title The Starlit Feather Toy in the Sand
 setting beach
 area A Sand
 area B Dunes
@@ -11454,7 +11127,6 @@ solution A=1:3:5 B=1:4:3 C=1:1:6 D=1:2:4 E=1:5:1 V=1:6:2
 ''',
   '''
 case cat-easy-128
-title The Last Cat Treat Bag in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -11498,7 +11170,6 @@ solution A=1:4:5 B=1:3:3 C=1:1:4 D=1:6:1 E=1:2:6 V=1:5:2
 ''',
   '''
 case cat-easy-129
-title The Silver Sardine Tin in the Plaza
 setting paris
 area A Boulevard
 area B Terrace
@@ -11545,7 +11216,6 @@ solution A=1:2:5 B=1:6:2 C=1:3:3 D=1:5:6 E=1:1:1 V=1:4:4
 ''',
   '''
 case book-cat-06-54
-title The Old Ball of Wool in the Hold
 setting ship
 area A Deck
 area B Bridge
@@ -11594,7 +11264,6 @@ solution A=1:2:4 B=1:1:2 C=1:3:1 D=1:4:3 E=1:6:6 V=1:5:5
 ''',
   '''
 case cat-easy-131
-title The Moonlit Mouse in the Kitchen
 setting catcafe
 area A Hall
 area B Reading Nook
@@ -11647,7 +11316,6 @@ solution A=1:2:3 B=1:4:4 C=1:3:5 D=1:6:1 E=1:5:2 V=1:1:6
 ''',
   '''
 case cat-easy-132
-title The Moonlit Kitten in the Roofs
 setting rooftops
 area A Bakery
 area B Alley
@@ -11692,7 +11360,6 @@ solution A=1:1:5 B=1:6:6 C=1:4:2 D=1:5:1 E=1:2:4 V=1:3:3
 ''',
   '''
 case cat-easy-133
-title The Starlit Fish in the Garage
 setting home_cat
 area A Garden
 area B Hall
@@ -11744,7 +11411,6 @@ solution A=1:5:2 B=1:2:5 C=1:1:1 D=1:6:4 E=1:3:6 V=1:4:3
 ''',
   '''
 case cat-easy-134
-title The Moonlit Ball of Wool in the Yard
 setting farm_cat
 area A Yard
 area B Pond
@@ -11787,7 +11453,6 @@ solution A=1:2:2 B=1:4:6 C=1:1:1 D=1:3:4 E=1:6:3 V=1:5:5
 ''',
   '''
 case book-cat-07-61
-title The Little Mouse in the Rocks
 setting beach
 area A Rocks
 area B Sand
@@ -11830,7 +11495,6 @@ solution A=1:2:1 B=1:5:3 C=1:4:2 D=1:1:6 E=1:3:5 V=1:6:4
 ''',
   '''
 case cat-easy-136
-title The Last Collar Bell in the Park
 setting city
 area A Street
 area B Cafe
@@ -11876,7 +11540,6 @@ solution A=1:2:4 B=1:3:1 C=1:4:5 D=1:5:3 E=1:1:2 V=1:6:6
 ''',
   '''
 case cat-easy-137
-title The Starlit Feather Toy in the Yard
 setting school
 area A Yard
 area B Hall
@@ -11927,7 +11590,6 @@ solution A=1:4:3 B=1:2:2 C=1:3:5 D=1:1:4 E=1:6:1 V=1:5:6
 ''',
   '''
 case cat-easy-138
-title The Moonlit Cat Treat Bag in the Deck
 setting ship
 area A Deck
 area B Hold
@@ -11977,7 +11639,6 @@ solution A=1:2:2 B=1:1:1 C=1:5:3 D=1:3:4 E=1:4:6 V=1:6:5
 ''',
   '''
 case book-cat-07-62
-title The Little Kitten in the Rocks
 setting beach
 area A Dunes
 area B Cafe
@@ -12020,7 +11681,6 @@ solution A=1:6:4 B=1:3:1 C=1:1:6 D=1:2:3 E=1:4:2 V=1:5:5
 ''',
   '''
 case cat-easy-140
-title The Last Sock in the Greenhouse
 setting flowers
 area A Canal
 area B Potting Shed
@@ -12068,7 +11728,6 @@ solution A=1:4:2 B=1:6:4 C=1:2:6 D=1:5:1 E=1:1:3 V=1:3:5
 ''',
   '''
 case cat-easy-141
-title The Starlit Mouse in the Boulevard
 setting paris
 area A Boulevard
 area B Terrace
@@ -12117,7 +11776,6 @@ solution A=1:3:4 B=1:1:2 C=1:5:6 D=1:4:1 E=1:2:3 V=1:6:5
 ''',
   '''
 case cat-easy-142
-title The Starlit Kitten in the Stairwell
 setting flats
 area A Courtyard
 area B Stairwell
@@ -12168,7 +11826,6 @@ solution A=1:3:3 B=1:4:4 C=1:2:1 D=1:1:6 E=1:5:2 V=1:6:5
 ''',
   '''
 case book-cat-07-63
-title The Tiny Fish in the Pier
 setting beach
 area A Sand
 area B Sea
@@ -12207,7 +11864,6 @@ solution A=1:5:2 B=1:4:6 C=1:1:3 D=1:2:4 E=1:3:1 V=1:6:5
 ''',
   '''
 case cat-easy-144
-title The Last Ball of Wool in the Attic
 setting rooftops
 area A Alley
 area B Attic
@@ -12250,7 +11906,6 @@ solution A=1:1:2 B=1:2:6 C=1:4:5 D=1:6:3 E=1:3:4 V=1:5:1
 ''',
   '''
 case cat-easy-145
-title The Last Toy Bird in the Living Room
 setting home_cat
 area A Hall
 area B Garage
@@ -12301,7 +11956,6 @@ solution A=1:2:1 B=1:4:2 C=1:1:5 D=1:6:6 E=1:3:3 V=1:5:4
 ''',
   '''
 case cat-easy-146
-title The Last Collar Bell in the Yard
 setting farm_cat
 area A Yard
 area B House
@@ -12348,7 +12002,6 @@ solution A=1:5:1 B=1:1:5 C=1:6:3 D=1:3:4 E=1:4:2 V=1:2:6
 ''',
   '''
 case book-cat-07-64
-title The Little Ball of Wool in the Rocks
 setting beach
 area A Sea
 area B Dunes
@@ -12385,7 +12038,6 @@ solution A=1:1:4 B=1:6:6 C=1:2:5 D=1:5:1 E=1:4:2 V=1:3:3
 ''',
   '''
 case cat-easy-148
-title The Last Cat Treat Bag in the Park
 setting city
 area A Street
 area B Square
@@ -12432,7 +12084,6 @@ solution A=1:4:4 B=1:5:6 C=1:3:5 D=1:6:3 E=1:1:2 V=1:2:1
 ''',
   '''
 case cat-easy-149
-title The Last Sardine Tin in the Yard
 setting school
 area A Yard
 area B Hall
@@ -12483,7 +12134,6 @@ solution A=1:2:4 B=1:4:1 C=1:5:3 D=1:6:2 E=1:3:5 V=1:1:6
 ''',
   '''
 case cat-easy-150
-title The Starlit Sock in the Bow
 setting ship
 area A Deck
 area B Cabin
@@ -12531,7 +12181,6 @@ solution A=1:3:3 B=1:1:4 C=1:5:1 D=1:4:5 E=1:6:2 V=1:2:6
 ''',
   '''
 case cat-easy-151
-title The Last Mouse in the Sand
 setting beach
 area A Sand
 area B Cafe
@@ -12574,7 +12223,6 @@ solution A=1:3:6 B=1:1:3 C=1:2:1 D=1:4:5 E=1:5:4 V=1:6:2
 ''',
   '''
 case book-cat-08-71
-title The Tiny Mouse in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -12619,7 +12267,6 @@ solution A=1:4:3 B=1:2:2 C=1:1:4 D=1:6:6 E=1:5:1 V=1:3:5
 ''',
   '''
 case cat-easy-153
-title The Silver Fish in the Boulevard
 setting paris
 area A Boulevard
 area B Plaza
@@ -12669,7 +12316,6 @@ solution A=1:1:2 B=1:3:1 C=1:6:4 D=1:2:5 E=1:4:3 V=1:5:6
 ''',
   '''
 case cat-easy-154
-title The Last Ball of Wool in the Stairwell
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -12717,7 +12363,6 @@ solution A=1:5:6 B=1:6:5 C=1:3:1 D=1:1:2 E=1:4:3 V=1:2:4
 ''',
   '''
 case cat-easy-155
-title The Painted Toy Bird in the Hall
 setting catcafe
 area A Hall
 area B Cafe Room
@@ -12772,7 +12417,6 @@ solution A=1:6:1 B=1:1:4 C=1:2:5 D=1:3:6 E=1:5:3 V=1:4:2
 ''',
   '''
 case book-cat-08-72
-title The Tiny Kitten in the Tea Garden
 setting flowers
 area A Canal
 area B Greenhouse
@@ -12820,7 +12464,6 @@ solution A=1:5:2 B=1:1:4 C=1:2:5 D=1:3:1 E=1:4:3 V=1:6:6
 ''',
   '''
 case cat-easy-157
-title The Last Feather Toy in the Garden
 setting home_cat
 area A Garden
 area B Hall
@@ -12869,7 +12512,6 @@ solution A=1:4:3 B=1:6:2 C=1:2:1 D=1:3:4 E=1:1:6 V=1:5:5
 ''',
   '''
 case cat-easy-158
-title The Last Cat Treat Bag in the Yard
 setting farm_cat
 area A Yard
 area B Orchard
@@ -12916,7 +12558,6 @@ solution A=1:4:1 B=1:3:3 C=1:2:2 D=1:5:5 E=1:1:6 V=1:6:4
 ''',
   '''
 case cat-easy-159
-title The Hidden Sardine Tin in the Path
 setting park
 area A Path
 area B Lawn
@@ -12955,7 +12596,6 @@ solution A=1:6:4 B=1:4:6 C=1:3:3 D=1:2:1 E=1:1:2 V=1:5:5
 ''',
   '''
 case book-cat-08-73
-title The Curious Fish in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -12999,7 +12639,6 @@ solution A=1:1:4 B=1:4:5 C=1:5:3 D=1:6:2 E=1:2:6 V=1:3:1
 ''',
   '''
 case cat-easy-161
-title The Sleepy Mouse in the Yard
 setting school
 area A Yard
 area B Hall
@@ -13051,7 +12690,6 @@ solution A=1:1:2 B=1:4:3 C=1:6:6 D=1:5:5 E=1:2:4 V=1:3:1
 ''',
   '''
 case cat-easy-162
-title The Sleepy Kitten in the Bridge
 setting ship
 area A Deck
 area B Bridge
@@ -13101,7 +12739,6 @@ solution A=1:3:5 B=1:5:3 C=1:6:4 D=1:2:1 E=1:4:6 V=1:1:2
 ''',
   '''
 case cat-easy-163
-title The Shiny Fish in the Cafe
 setting beach
 area A Sand
 area B Cafe
@@ -13145,7 +12782,6 @@ solution A=1:4:5 B=1:5:2 C=1:2:6 D=1:1:3 E=1:3:1 V=1:6:4
 ''',
   '''
 case book-cat-09-81
-title The Curious Mouse in the Boulevard
 setting paris
 area A Boulevard
 area B Bakery
@@ -13187,7 +12823,6 @@ solution A=1:2:6 B=1:3:3 C=1:1:5 D=1:5:4 E=1:6:2 V=1:4:1
 ''',
   '''
 case cat-easy-165
-title The Painted Toy Bird in the Plaza
 setting paris
 area A Boulevard
 area B Bakery
@@ -13229,7 +12864,6 @@ solution A=1:3:1 B=1:6:3 C=1:2:5 D=1:5:4 E=1:4:2 V=1:1:6
 ''',
   '''
 case cat-easy-166
-title The Shiny Collar Bell in the Cellar
 setting flats
 area A Roof Terrace
 area B Stairwell
@@ -13280,7 +12914,6 @@ solution A=1:3:5 B=1:6:6 C=1:4:3 D=1:2:4 E=1:1:1 V=1:5:2
 ''',
   '''
 case cat-easy-167
-title The Borrowed Feather Toy in the Hall
 setting catcafe
 area A Hall
 area B Reading Nook
@@ -13335,7 +12968,6 @@ solution A=1:5:3 B=1:4:5 C=1:2:4 D=1:3:2 E=1:6:6 V=1:1:1
 ''',
   '''
 case cat-easy-168
-title The Spare Cat Treat Bag in the Bakery
 setting rooftops
 area A Roofs
 area B Back Yard
@@ -13379,7 +13011,6 @@ solution A=1:3:3 B=1:1:6 C=1:4:5 D=1:2:4 E=1:5:1 V=1:6:2
 ''',
   '''
 case book-cat-09-82
-title The Curious Kitten in the Plaza
 setting paris
 area A Boulevard
 area B Bookshop
@@ -13427,7 +13058,6 @@ solution A=1:6:6 B=1:5:3 C=1:4:2 D=1:1:4 E=1:3:1 V=1:2:5
 ''',
   '''
 case cat-easy-170
-title The Odd Sock in the Orchard
 setting farm_cat
 area A Yard
 area B House
@@ -13470,7 +13100,6 @@ solution A=1:2:1 B=1:6:5 C=1:3:2 D=1:1:6 E=1:4:3 V=1:5:4
 ''',
   '''
 case cat-easy-171
-title The Shy Mouse in the Path
 setting park
 area A Path
 area B Lawn
@@ -13510,7 +13139,6 @@ solution A=1:5:6 B=1:6:2 C=1:4:1 D=1:1:5 E=1:3:3 V=1:2:4
 ''',
   '''
 case cat-easy-172
-title The Shy Kitten in the Street
 setting city
 area A Street
 area B Park
@@ -13560,7 +13188,6 @@ solution A=1:1:5 B=1:4:3 C=1:2:4 D=1:6:1 E=1:3:6 V=1:5:2
 ''',
   '''
 case book-cat-09-83
-title The Mysterious Fish in the Boulevard
 setting paris
 area A Boulevard
 area B Bookshop
@@ -13611,7 +13238,6 @@ solution A=1:1:6 B=1:5:5 C=1:2:4 D=1:6:1 E=1:3:3 V=1:4:2
 ''',
   '''
 case cat-easy-174
-title The Cosy Ball of Wool in the Deck
 setting ship
 area A Deck
 area B Hold
@@ -13662,7 +13288,6 @@ solution A=1:3:4 B=1:2:3 C=1:4:5 D=1:1:2 E=1:5:1 V=1:6:6
 ''',
   '''
 case cat-easy-175
-title The Dusty Toy Bird in the Pier
 setting beach
 area A Sea
 area B Dunes
@@ -13704,7 +13329,6 @@ solution A=1:1:1 B=1:2:2 C=1:4:6 D=1:6:3 E=1:5:4 V=1:3:5
 ''',
   '''
 case cat-easy-176
-title The Golden Collar Bell in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -13749,7 +13373,6 @@ solution A=1:6:3 B=1:2:5 C=1:4:1 D=1:5:4 E=1:3:2 V=1:1:6
 ''',
   '''
 case book-cat-10-91
-title The Mysterious Mouse in the Courtyard
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -13798,7 +13421,6 @@ solution A=1:1:4 B=1:3:5 C=1:6:2 D=1:5:3 E=1:2:1 V=1:4:6
 ''',
   '''
 case cat-easy-178
-title The Missing Cat Treat Bag in the Courtyard
 setting flats
 area A Courtyard
 area B Stairwell
@@ -13849,7 +13471,6 @@ solution A=1:3:4 B=1:6:3 C=1:2:5 D=1:5:1 E=1:1:6 V=1:4:2
 ''',
   '''
 case cat-easy-179
-title The Peculiar Sardine Tin in the Hall
 setting catcafe
 area A Hall
 area B Nap Room
@@ -13901,7 +13522,6 @@ solution A=1:3:4 B=1:6:6 C=1:2:3 D=1:1:1 E=1:4:5 V=1:5:2
 ''',
   '''
 case cat-easy-180
-title The Spare Sock in the Roofs
 setting rooftops
 area A Alley
 area B Roofs
@@ -13946,7 +13566,6 @@ solution A=1:2:5 B=1:4:1 C=1:5:2 D=1:1:3 E=1:6:4 V=1:3:6
 ''',
   '''
 case book-cat-10-92
-title The Mysterious Kitten in the Courtyard
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -13996,7 +13615,6 @@ solution A=1:3:3 B=1:6:6 C=1:5:2 D=1:2:1 E=1:4:5 V=1:1:4
 ''',
   '''
 case cat-easy-182
-title The Brave Kitten in the Orchard
 setting farm_cat
 area A Yard
 area B Field
@@ -14043,7 +13661,6 @@ solution A=1:3:1 B=1:5:2 C=1:6:5 D=1:2:3 E=1:1:6 V=1:4:4
 ''',
   '''
 case cat-easy-183
-title The Missing Fish in the Cafe
 setting park
 area A Path
 area B Lawn
@@ -14089,7 +13706,6 @@ solution A=1:5:4 B=1:6:3 C=1:3:1 D=1:1:5 E=1:2:2 V=1:4:6
 ''',
   '''
 case cat-easy-184
-title The Dusty Ball of Wool in the Cafe
 setting city
 area A Street
 area B Square
@@ -14137,7 +13753,6 @@ solution A=1:5:1 B=1:6:6 C=1:1:2 D=1:2:4 E=1:3:3 V=1:4:5
 ''',
   '''
 case cat-easy-185
-title The Borrowed Toy Bird in the Classroom
 setting school
 area A Hall
 area B Canteen
@@ -14191,7 +13806,6 @@ solution A=1:1:3 B=1:3:4 C=1:6:1 D=1:2:5 E=1:4:6 V=1:5:2
 ''',
   '''
 case book-cat-11-101
-title The Peculiar Mouse in the Play Room
 setting catcafe
 area A Hall
 area B Play Room
@@ -14246,7 +13860,6 @@ solution A=1:2:4 B=1:5:6 C=1:4:2 D=1:1:3 E=1:6:5 V=1:3:1
 ''',
   '''
 case cat-easy-187
-title The Missing Feather Toy in the Pier
 setting beach
 area A Sand
 area B Cafe
@@ -14291,7 +13904,6 @@ solution A=1:2:5 B=1:5:2 C=1:6:1 D=1:4:3 E=1:1:6 V=1:3:4
 ''',
   '''
 case cat-easy-188
-title The Lost Cat Treat Bag in the Potting Shed
 setting flowers
 area A Canal
 area B Potting Shed
@@ -14333,7 +13945,6 @@ solution A=1:1:1 B=1:5:2 C=1:4:6 D=1:3:3 E=1:2:4 V=1:6:5
 ''',
   '''
 case cat-easy-189
-title The Lost Sardine Tin in the Bistro
 setting paris
 area A Boulevard
 area B Terrace
@@ -14377,7 +13988,6 @@ solution A=1:4:4 B=1:1:5 C=1:5:1 D=1:6:6 E=1:2:2 V=1:3:3
 ''',
   '''
 case book-cat-11-102
-title The Peculiar Kitten in the Cafe Room
 setting catcafe
 area A Hall
 area B Play Room
@@ -14429,7 +14039,6 @@ solution A=1:3:2 B=1:4:3 C=1:1:4 D=1:5:1 E=1:2:5 V=1:6:6
 ''',
   '''
 case cat-easy-191
-title The Gentle Mouse in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -14480,7 +14089,6 @@ solution A=1:5:2 B=1:6:6 C=1:1:1 D=1:2:5 E=1:4:4 V=1:3:3
 ''',
   '''
 case cat-easy-192
-title The Gentle Kitten in the Attic
 setting rooftops
 area A Roofs
 area B Balcony
@@ -14522,7 +14130,6 @@ solution A=1:5:6 B=1:1:2 C=1:4:1 D=1:3:4 E=1:6:5 V=1:2:3
 ''',
   '''
 case cat-easy-193
-title The Lost Fish in the Hall
 setting home_cat
 area A Hall
 area B Garage
@@ -14575,7 +14182,6 @@ solution A=1:2:4 B=1:5:3 C=1:4:6 D=1:1:5 E=1:6:1 V=1:3:2
 ''',
   '''
 case book-cat-12-111
-title The Precious Mouse in the Bakery
 setting rooftops
 area A Balcony
 area B Back Yard
@@ -14616,7 +14222,6 @@ solution A=1:4:6 B=1:2:4 C=1:6:1 D=1:1:3 E=1:5:2 V=1:3:5
 ''',
   '''
 case cat-easy-195
-title The Missing Toy Bird in the Cafe
 setting park
 area A Path
 area B Lawn
@@ -14662,7 +14267,6 @@ solution A=1:5:6 B=1:3:1 C=1:4:3 D=1:6:5 E=1:2:4 V=1:1:2
 ''',
   '''
 case cat-easy-196
-title The Twinkling Collar Bell in the Cafe
 setting city
 area A Street
 area B Square
@@ -14712,7 +14316,6 @@ solution A=1:2:6 B=1:3:4 C=1:5:3 D=1:1:1 E=1:6:5 V=1:4:2
 ''',
   '''
 case cat-easy-197
-title The Lost Feather Toy in the Hall
 setting school
 area A Yard
 area B Hall
@@ -14764,7 +14367,6 @@ solution A=1:4:2 B=1:3:6 C=1:5:3 D=1:1:4 E=1:6:1 V=1:2:5
 ''',
   '''
 case book-cat-12-112
-title The Precious Kitten in the Alley
 setting rooftops
 area A Bakery
 area B Attic
@@ -14809,7 +14411,6 @@ solution A=1:1:2 B=1:2:4 C=1:6:6 D=1:5:3 E=1:3:5 V=1:4:1
 ''',
   '''
 case cat-easy-199
-title The Lost Sardine Tin in the Sand
 setting beach
 area A Sand
 area B Rocks
@@ -14853,7 +14454,6 @@ solution A=1:3:4 B=1:6:3 C=1:2:1 D=1:4:6 E=1:1:2 V=1:5:5
 ''',
   '''
 case cat-easy-200
-title The Dusty Sock in the Flower Rows
 setting flowers
 area A Canal
 area B Canal Side
@@ -14898,7 +14498,6 @@ solution A=1:6:1 B=1:2:5 C=1:1:4 D=1:3:6 E=1:5:3 V=1:4:2
 ''',
   '''
 case cat-normal-001
-title The Magic Mouse in the Bedroom
 setting home_cat
 area A Hall
 area B Garage
@@ -14953,7 +14552,6 @@ solution A=1:1:1 B=1:3:3 C=1:4:2 D=1:6:6 E=1:2:4 V=1:5:5
 ''',
   '''
 case cat-normal-002
-title The Magic Kitten in the Orchard
 setting farm_cat
 area A Yard
 area B Field
@@ -15001,7 +14599,6 @@ solution A=1:3:3 B=1:1:5 C=1:4:1 D=1:2:2 E=1:5:6 V=1:6:4
 ''',
   '''
 case book-cat-01-09
-title The Lost Sardine Tin in the Living Room
 setting home_cat
 area A Hall
 area B Bedroom
@@ -15057,7 +14654,6 @@ solution A=1:4:3 B=1:5:6 C=1:6:5 D=1:3:1 E=1:1:2 V=1:2:4
 ''',
   '''
 case cat-normal-004
-title The Magic Ball of Wool in the Bank
 setting city
 area A Street
 area B Shop
@@ -15110,7 +14706,6 @@ solution A=1:6:1 B=1:1:5 C=1:5:4 D=1:2:6 E=1:3:3 V=1:4:2
 ''',
   '''
 case cat-normal-005
-title The Magic Toy Bird in the Classroom
 setting school
 area A Yard
 area B Hall
@@ -15162,7 +14757,6 @@ solution A=1:1:4 B=1:2:5 C=1:6:3 D=1:4:6 E=1:3:1 V=1:5:2
 ''',
   '''
 case cat-normal-006
-title The Magic Collar Bell in the Deck
 setting ship
 area A Deck
 area B Bridge
@@ -15215,7 +14809,6 @@ solution A=1:1:3 B=1:2:5 C=1:4:4 D=1:6:1 E=1:3:2 V=1:5:6
 ''',
   '''
 case book-cat-01-10
-title The Missing Sock in the Kitchen
 setting home_cat
 area A Garden
 area B Hall
@@ -15269,7 +14862,6 @@ solution A=1:6:2 B=1:3:3 C=1:1:4 D=1:5:1 E=1:2:6 V=1:4:5
 ''',
   '''
 case cat-normal-008
-title The Magic Cat Treat Bag in the Greenhouse
 setting flowers
 area A Canal
 area B Canal Side
@@ -15321,7 +14913,6 @@ solution A=1:3:6 B=1:1:3 C=1:4:5 D=1:6:4 E=1:2:1 V=1:5:2
 ''',
   '''
 case cat-normal-009
-title The Lost Sardine Tin in the Kiosk Corner
 setting paris
 area A Boulevard
 area B Bistro
@@ -15372,7 +14963,6 @@ solution A=1:2:3 B=1:1:2 C=1:4:1 D=1:3:4 E=1:5:6 V=1:6:5
 ''',
   '''
 case cat-normal-010
-title The Magic Sock in the Living Room
 setting flats
 area A Stairwell
 area B Living Room
@@ -15426,7 +15016,6 @@ solution A=1:5:1 B=1:4:4 C=1:2:2 D=1:1:5 E=1:3:6 V=1:6:3
 ''',
   '''
 case cat-normal-011
-title The Vanishing Mouse in the Hall
 setting catcafe
 area A Hall
 area B Nap Room
@@ -15481,7 +15070,6 @@ solution A=1:6:5 B=1:1:3 C=1:3:4 D=1:2:2 E=1:5:1 V=1:4:6
 ''',
   '''
 case book-cat-02-19
-title The Lost Sardine Tin in the Yard
 setting farm_cat
 area A Yard
 area B Field
@@ -15529,7 +15117,6 @@ solution A=1:4:4 B=1:1:1 C=1:3:3 D=1:2:2 E=1:5:5 V=1:6:6
 ''',
   '''
 case cat-normal-013
-title The Midnight Fish in the Garden
 setting home_cat
 area A Garden
 area B Hall
@@ -15584,7 +15171,6 @@ solution A=1:1:3 B=1:5:4 C=1:4:1 D=1:2:5 E=1:3:2 V=1:6:6
 ''',
   '''
 case cat-normal-014
-title The Vanishing Ball of Wool in the Yard
 setting farm_cat
 area A Yard
 area B Pond
@@ -15630,7 +15216,6 @@ solution A=1:2:4 B=1:1:2 C=1:3:3 D=1:6:6 E=1:5:1 V=1:4:5
 ''',
   '''
 case cat-normal-015
-title The Vanishing Toy Bird in the Cafe
 setting park
 area A Path
 area B Rose Garden
@@ -15676,7 +15261,6 @@ solution A=1:3:1 B=1:4:2 C=1:6:5 D=1:2:3 E=1:5:6 V=1:1:4
 ''',
   '''
 case book-cat-02-20
-title The Lost Sock in the Field
 setting farm_cat
 area A Yard
 area B Barn
@@ -15720,7 +15304,6 @@ solution A=1:4:2 B=1:2:6 C=1:3:4 D=1:1:5 E=1:5:3 V=1:6:1
 ''',
   '''
 case cat-normal-017
-title The Vanishing Feather Toy in the Library
 setting school
 area A Yard
 area B Hall
@@ -15778,7 +15361,6 @@ solution A=1:1:5 B=1:2:6 C=1:5:2 D=1:6:1 E=1:4:4 V=1:3:3
 ''',
   '''
 case cat-normal-018
-title The Vanishing Cat Treat Bag in the Galley
 setting ship
 area A Deck
 area B Bridge
@@ -15830,7 +15412,6 @@ solution A=1:3:3 B=1:5:1 C=1:1:2 D=1:2:6 E=1:4:4 V=1:6:5
 ''',
   '''
 case cat-normal-019
-title The Last Sardine Tin in the Sand
 setting beach
 area A Dunes
 area B Sand
@@ -15870,7 +15451,6 @@ solution A=1:5:4 B=1:4:3 C=1:2:2 D=1:1:5 E=1:6:1 V=1:3:6
 ''',
   '''
 case cat-normal-020
-title The Vanishing Sock in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -15913,7 +15493,6 @@ solution A=1:6:5 B=1:3:3 C=1:1:6 D=1:5:4 E=1:4:2 V=1:2:1
 ''',
   '''
 case book-cat-03-27
-title The Hidden Feather Toy in the Playground
 setting park
 area A Path
 area B Lawn
@@ -15955,7 +15534,6 @@ solution A=1:2:2 B=1:4:3 C=1:6:6 D=1:3:4 E=1:1:1 V=1:5:5
 ''',
   '''
 case cat-normal-022
-title The Midnight Kitten in the Cellar
 setting flats
 area A Courtyard
 area B Stairwell
@@ -16010,7 +15588,6 @@ solution A=1:2:4 B=1:1:1 C=1:6:6 D=1:4:2 E=1:3:5 V=1:5:3
 ''',
   '''
 case cat-normal-023
-title The Moonlit Fish in the Hall
 setting catcafe
 area A Hall
 area B Cafe Room
@@ -16063,7 +15640,6 @@ solution A=1:4:6 B=1:2:5 C=1:3:4 D=1:1:3 E=1:5:1 V=1:6:2
 ''',
   '''
 case cat-normal-024
-title The Last Ball of Wool in the Balcony
 setting rooftops
 area A Roofs
 area B Back Yard
@@ -16108,7 +15684,6 @@ solution A=1:4:2 B=1:6:1 C=1:3:4 D=1:2:6 E=1:5:3 V=1:1:5
 ''',
   '''
 case cat-normal-025
-title The Last Toy Bird in the Garage
 setting home_cat
 area A Garden
 area B Hall
@@ -16160,7 +15735,6 @@ solution A=1:3:1 B=1:4:3 C=1:2:4 D=1:1:5 E=1:6:2 V=1:5:6
 ''',
   '''
 case book-cat-03-28
-title The Hidden Cat Treat Bag in the Lawn
 setting park
 area A Path
 area B Rose Garden
@@ -16200,7 +15774,6 @@ solution A=1:4:2 B=1:3:3 C=1:1:1 D=1:2:5 E=1:5:6 V=1:6:4
 ''',
   '''
 case cat-normal-027
-title The Last Feather Toy in the Path
 setting park
 area A Path
 area B Lawn
@@ -16241,7 +15814,6 @@ solution A=1:4:5 B=1:2:6 C=1:3:2 D=1:5:4 E=1:1:3 V=1:6:1
 ''',
   '''
 case cat-normal-028
-title The Midnight Cat Treat Bag in the Square
 setting city
 area A Street
 area B Square
@@ -16290,7 +15862,6 @@ solution A=1:1:6 B=1:5:1 C=1:6:3 D=1:4:4 E=1:3:2 V=1:2:5
 ''',
   '''
 case cat-normal-029
-title The Silver Sardine Tin in the Yard
 setting school
 area A Yard
 area B Hall
@@ -16346,7 +15917,6 @@ solution A=1:5:4 B=1:2:5 C=1:3:6 D=1:6:2 E=1:1:3 V=1:4:1
 ''',
   '''
 case book-cat-03-29
-title The Hidden Sardine Tin in the Cafe
 setting park
 area A Path
 area B Cafe
@@ -16402,7 +15972,6 @@ solution A=1:7:3 B=1:6:7 C=1:3:1 D=1:2:5 E=1:4:6 F=1:5:4 V=1:1:2
 ''',
   '''
 case cat-normal-031
-title The Moonlit Mouse in the Cafe
 setting beach
 area A Sand
 area B Rocks
@@ -16447,7 +16016,6 @@ solution A=1:1:6 B=1:4:4 C=1:5:2 D=1:2:1 E=1:3:5 V=1:6:3
 ''',
   '''
 case cat-normal-032
-title The Moonlit Kitten in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -16491,7 +16059,6 @@ solution A=1:1:2 B=1:3:6 C=1:5:4 D=1:4:5 E=1:6:1 V=1:2:3
 ''',
   '''
 case cat-normal-033
-title The Starlit Fish in the Bakery
 setting paris
 area A Boulevard
 area B Terrace
@@ -16541,7 +16108,6 @@ solution A=1:4:6 B=1:2:1 C=1:6:2 D=1:1:4 E=1:5:3 V=1:3:5
 ''',
   '''
 case cat-normal-034
-title The Last Ball of Wool in the Courtyard
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -16592,7 +16158,6 @@ solution A=1:3:4 B=1:6:5 C=1:4:3 D=1:2:2 E=1:1:1 V=1:5:6
 ''',
   '''
 case book-cat-03-30
-title The Hidden Sock in the Lawn
 setting park
 area A Path
 area B Pond
@@ -16646,7 +16211,6 @@ solution A=1:7:6 B=1:6:5 C=1:5:7 D=1:2:4 E=1:3:2 F=1:4:1 V=1:1:3
 ''',
   '''
 case cat-normal-036
-title The Last Collar Bell in the Balcony
 setting rooftops
 area A Alley
 area B Bakery
@@ -16695,7 +16259,6 @@ solution A=1:2:4 B=1:6:5 C=1:1:6 D=1:4:2 E=1:3:1 V=1:5:3
 ''',
   '''
 case cat-normal-037
-title The Last Feather Toy in the Hall
 setting home_cat
 area A Garden
 area B Hall
@@ -16751,7 +16314,6 @@ solution A=1:5:2 B=1:6:3 C=1:1:1 D=1:2:4 E=1:3:6 V=1:4:5
 ''',
   '''
 case cat-normal-038
-title The Starlit Cat Treat Bag in the Field
 setting farm_cat
 area A Yard
 area B House
@@ -16798,7 +16360,6 @@ solution A=1:5:6 B=1:6:3 C=1:1:2 D=1:3:4 E=1:2:1 V=1:4:5
 ''',
   '''
 case book-cat-04-37
-title The Secret Feather Toy in the Cafe
 setting city
 area A Street
 area B Square
@@ -16848,7 +16409,6 @@ solution A=1:4:1 B=1:6:5 C=1:1:3 D=1:5:6 E=1:3:4 V=1:2:2
 ''',
   '''
 case cat-normal-040
-title The Moonlit Sock in the Street
 setting city
 area A Street
 area B Park
@@ -16900,7 +16460,6 @@ solution A=1:2:5 B=1:5:2 C=1:4:4 D=1:3:6 E=1:1:1 V=1:6:3
 ''',
   '''
 case cat-normal-041
-title The Starlit Mouse in the Hall
 setting school
 area A Hall
 area B Canteen
@@ -16955,7 +16514,6 @@ solution A=1:4:1 B=1:3:6 C=1:6:3 D=1:2:4 E=1:5:5 V=1:1:2
 ''',
   '''
 case cat-normal-042
-title The Starlit Kitten in the Galley
 setting ship
 area A Deck
 area B Hold
@@ -17005,7 +16563,6 @@ solution A=1:4:1 B=1:1:5 C=1:2:2 D=1:6:6 E=1:3:4 V=1:5:3
 ''',
   '''
 case cat-normal-043
-title The Last Fish in the Sand
 setting beach
 area A Sand
 area B Rocks
@@ -17051,7 +16608,6 @@ solution A=1:2:6 B=1:3:5 C=1:6:3 D=1:1:1 E=1:5:2 V=1:4:4
 ''',
   '''
 case book-cat-04-39
-title The Secret Sardine Tin in the Park
 setting city
 area A Street
 area B Shop
@@ -17109,7 +16665,6 @@ solution A=1:5:5 B=1:7:3 C=1:2:4 D=1:3:1 E=1:1:7 F=1:6:6 V=1:4:2
 ''',
   '''
 case cat-normal-045
-title The Last Toy Bird in the Kiosk Corner
 setting paris
 area A Boulevard
 area B Bakery
@@ -17159,7 +16714,6 @@ solution A=1:5:2 B=1:1:5 C=1:2:1 D=1:4:4 E=1:3:6 V=1:6:3
 ''',
   '''
 case cat-normal-046
-title The Last Collar Bell in the Laundry
 setting flats
 area A Courtyard
 area B Stairwell
@@ -17211,7 +16765,6 @@ solution A=1:6:1 B=1:4:4 C=1:2:5 D=1:5:6 E=1:1:3 V=1:3:2
 ''',
   '''
 case cat-normal-047
-title The Last Feather Toy in the Kitchen
 setting catcafe
 area A Hall
 area B Cafe Room
@@ -17267,7 +16820,6 @@ solution A=1:6:1 B=1:1:5 C=1:5:6 D=1:2:4 E=1:3:3 V=1:4:2
 ''',
   '''
 case book-cat-04-38
-title The Secret Cat Treat Bag in the Park
 setting city
 area A Street
 area B Square
@@ -17317,7 +16869,6 @@ solution A=1:5:6 B=1:2:5 C=1:6:4 D=1:4:2 E=1:1:1 V=1:3:3
 ''',
   '''
 case cat-normal-049
-title The Hidden Sardine Tin in the Living Room
 setting home_cat
 area A Garden
 area B Hall
@@ -17371,7 +16922,6 @@ solution A=1:3:6 B=1:5:4 C=1:6:1 D=1:4:2 E=1:1:5 V=1:2:3
 ''',
   '''
 case cat-normal-050
-title The Starlit Sock in the Yard
 setting farm_cat
 area A Yard
 area B Field
@@ -17417,7 +16967,6 @@ solution A=1:1:6 B=1:5:3 C=1:6:1 D=1:4:2 E=1:2:4 V=1:3:5
 ''',
   '''
 case cat-normal-051
-title The Last Mouse in the Cafe
 setting park
 area A Path
 area B Rose Garden
@@ -17464,7 +17013,6 @@ solution A=1:4:1 B=1:5:2 C=1:6:5 D=1:1:3 E=1:3:6 V=1:2:4
 ''',
   '''
 case cat-normal-052
-title The Last Kitten in the Park
 setting city
 area A Street
 area B Square
@@ -17512,7 +17060,6 @@ solution A=1:3:3 B=1:2:4 C=1:5:6 D=1:4:2 E=1:1:5 V=1:6:1
 ''',
   '''
 case book-cat-05-46
-title The Forgotten Collar Bell in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -17566,7 +17113,6 @@ solution A=1:2:1 B=1:6:4 C=1:4:3 D=1:5:6 E=1:3:5 V=1:1:2
 ''',
   '''
 case cat-normal-054
-title The Last Ball of Wool in the Galley
 setting ship
 area A Deck
 area B Hold
@@ -17623,7 +17169,6 @@ solution A=1:2:6 B=1:3:5 C=1:1:1 D=1:6:3 E=1:5:4 V=1:4:2
 ''',
   '''
 case cat-normal-055
-title The Last Toy Bird in the Sand
 setting beach
 area A Dunes
 area B Sand
@@ -17671,7 +17216,6 @@ solution A=1:6:1 B=1:2:5 C=1:3:2 D=1:5:6 E=1:4:3 V=1:1:4
 ''',
   '''
 case cat-normal-056
-title The Shiny Collar Bell in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -17719,7 +17263,6 @@ solution A=1:2:4 B=1:1:3 C=1:3:5 D=1:4:1 E=1:6:2 V=1:5:6
 ''',
   '''
 case book-cat-05-47
-title The Forgotten Feather Toy in the Hall
 setting school
 area A Yard
 area B Hall
@@ -17781,7 +17324,6 @@ solution A=1:1:2 B=1:7:3 C=1:5:4 D=1:3:6 E=1:2:1 F=1:4:5 V=1:6:7
 ''',
   '''
 case cat-normal-058
-title The Last Cat Treat Bag in the Cellar
 setting flats
 area A Courtyard
 area B Stairwell
@@ -17831,7 +17373,6 @@ solution A=1:2:2 B=1:1:5 C=1:3:1 D=1:5:3 E=1:6:4 V=1:4:6
 ''',
   '''
 case cat-normal-059
-title The Last Sardine Tin in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -17887,7 +17428,6 @@ solution A=1:1:1 B=1:4:4 C=1:2:5 D=1:5:3 E=1:3:6 V=1:6:2
 ''',
   '''
 case cat-normal-060
-title The Last Sock in the Bakery
 setting rooftops
 area A Attic
 area B Balcony
@@ -17936,7 +17476,6 @@ solution A=1:3:6 B=1:5:5 C=1:4:1 D=1:2:3 E=1:6:2 V=1:1:4
 ''',
   '''
 case cat-normal-061
-title The Sleepy Mouse in the Kitchen
 setting home_cat
 area A Garden
 area B Hall
@@ -17991,7 +17530,6 @@ solution A=1:2:5 B=1:6:3 C=1:1:4 D=1:4:2 E=1:5:6 V=1:3:1
 ''',
   '''
 case book-cat-05-48
-title The Forgotten Cat Treat Bag in the Hall
 setting school
 area A Yard
 area B Hall
@@ -18051,7 +17589,6 @@ solution A=1:4:7 B=1:1:4 C=1:5:6 D=1:6:5 E=1:3:2 F=1:7:3 V=1:2:1
 ''',
   '''
 case cat-normal-063
-title The Shiny Fish in the Rose Garden
 setting park
 area A Path
 area B Lawn
@@ -18096,7 +17633,6 @@ solution A=1:2:2 B=1:4:4 C=1:1:3 D=1:3:1 E=1:6:5 V=1:5:6
 ''',
   '''
 case cat-normal-064
-title The Runaway Ball of Wool in the Square
 setting city
 area A Street
 area B Square
@@ -18147,7 +17683,6 @@ solution A=1:4:3 B=1:5:1 C=1:6:4 D=1:3:5 E=1:2:2 V=1:1:6
 ''',
   '''
 case cat-normal-065
-title The Painted Toy Bird in the Yard
 setting school
 area A Yard
 area B Hall
@@ -18197,7 +17732,6 @@ solution A=1:4:3 B=1:5:4 C=1:1:6 D=1:6:2 E=1:2:1 V=1:3:5
 ''',
   '''
 case book-cat-05-49
-title The Forgotten Sardine Tin in the Yard
 setting school
 area A Yard
 area B Hall
@@ -18260,7 +17794,6 @@ solution A=1:4:7 B=1:1:3 C=1:2:5 D=1:7:4 E=1:5:2 F=1:6:1 V=1:3:6
 ''',
   '''
 case cat-normal-067
-title The Dusty Feather Toy in the Sand
 setting beach
 area A Rocks
 area B Pier
@@ -18302,7 +17835,6 @@ solution A=1:1:6 B=1:5:3 C=1:6:4 D=1:4:2 E=1:3:1 V=1:2:5
 ''',
   '''
 case cat-normal-068
-title The Spare Cat Treat Bag in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -18347,7 +17879,6 @@ solution A=1:6:3 B=1:5:5 C=1:2:6 D=1:4:4 E=1:3:1 V=1:1:2
 ''',
   '''
 case cat-normal-069
-title The Hidden Sardine Tin in the Plaza
 setting paris
 area A Boulevard
 area B Plaza
@@ -18398,7 +17929,6 @@ solution A=1:4:3 B=1:1:6 C=1:6:4 D=1:5:2 E=1:3:1 V=1:2:5
 ''',
   '''
 case cat-normal-070
-title The Odd Sock in the Courtyard
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -18451,7 +17981,6 @@ solution A=1:4:3 B=1:2:2 C=1:1:6 D=1:5:5 E=1:3:4 V=1:6:1
 ''',
   '''
 case book-cat-06-55
-title The Old Toy Bird in the Bow
 setting ship
 area A Deck
 area B Hold
@@ -18507,7 +18036,6 @@ solution A=1:5:6 B=1:3:1 C=1:1:4 D=1:6:2 E=1:2:5 V=1:4:3
 ''',
   '''
 case cat-normal-072
-title The Shy Kitten in the Roofs
 setting rooftops
 area A Attic
 area B Back Yard
@@ -18552,7 +18080,6 @@ solution A=1:4:5 B=1:1:6 C=1:6:1 D=1:3:4 E=1:5:2 V=1:2:3
 ''',
   '''
 case cat-normal-073
-title The Shimmering Fish in the Bedroom
 setting home_cat
 area A Garden
 area B Hall
@@ -18606,7 +18133,6 @@ solution A=1:6:6 B=1:3:2 C=1:5:1 D=1:4:3 E=1:1:5 V=1:2:4
 ''',
   '''
 case cat-normal-074
-title The Cosy Ball of Wool in the Yard
 setting farm_cat
 area A Yard
 area B House
@@ -18658,7 +18184,6 @@ solution A=1:5:1 B=1:6:3 C=1:4:6 D=1:3:2 E=1:2:5 V=1:1:4
 ''',
   '''
 case cat-normal-075
-title The Dusty Toy Bird in the Path
 setting park
 area A Path
 area B Pond
@@ -18700,7 +18225,6 @@ solution A=1:4:2 B=1:3:4 C=1:5:6 D=1:6:5 E=1:1:1 V=1:2:3
 ''',
   '''
 case book-cat-06-57
-title The Old Feather Toy in the Cabin
 setting ship
 area A Deck
 area B Cabin
@@ -18762,7 +18286,6 @@ solution A=1:7:4 B=1:3:3 C=1:1:7 D=1:6:5 E=1:2:1 F=1:4:2 V=1:5:6
 ''',
   '''
 case cat-normal-077
-title The Borrowed Feather Toy in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -18820,7 +18343,6 @@ solution A=1:4:6 B=1:5:2 C=1:1:1 D=1:2:4 E=1:6:3 V=1:3:5
 ''',
   '''
 case cat-normal-078
-title The Missing Cat Treat Bag in the Bridge
 setting ship
 area A Deck
 area B Bow
@@ -18873,7 +18395,6 @@ solution A=1:2:4 B=1:3:1 C=1:4:2 D=1:1:3 E=1:5:6 V=1:6:5
 ''',
   '''
 case cat-normal-079
-title The Silver Sardine Tin in the Sand
 setting beach
 area A Cafe
 area B Rocks
@@ -18920,7 +18441,6 @@ solution A=1:5:4 B=1:3:2 C=1:1:3 D=1:6:6 E=1:2:1 V=1:4:5
 ''',
   '''
 case book-cat-06-58
-title The Old Cat Treat Bag in the Galley
 setting ship
 area A Deck
 area B Galley
@@ -18984,7 +18504,6 @@ solution A=1:6:6 B=1:2:2 C=1:5:4 D=1:4:1 E=1:7:5 F=1:3:7 V=1:1:3
 ''',
   '''
 case cat-normal-081
-title The Brave Mouse in the Boulevard
 setting paris
 area A Boulevard
 area B Kiosk Corner
@@ -19029,7 +18548,6 @@ solution A=1:3:4 B=1:4:6 C=1:1:5 D=1:6:1 E=1:2:3 V=1:5:2
 ''',
   '''
 case cat-normal-082
-title The Brave Kitten in the Laundry
 setting flats
 area A Courtyard
 area B Stairwell
@@ -19083,7 +18601,6 @@ solution A=1:6:2 B=1:4:5 C=1:1:3 D=1:3:1 E=1:2:4 V=1:5:6
 ''',
   '''
 case cat-normal-083
-title The Missing Fish in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -19132,7 +18649,6 @@ solution A=1:1:5 B=1:5:4 C=1:4:3 D=1:2:2 E=1:6:1 V=1:3:6
 ''',
   '''
 case cat-normal-084
-title The Dusty Ball of Wool in the Attic
 setting rooftops
 area A Alley
 area B Bakery
@@ -19181,7 +18697,6 @@ solution A=1:2:6 B=1:3:1 C=1:6:3 D=1:4:2 E=1:5:5 V=1:1:4
 ''',
   '''
 case book-cat-06-56
-title The Old Collar Bell in the Deck
 setting ship
 area A Deck
 area B Galley
@@ -19233,7 +18748,6 @@ solution A=1:4:6 B=1:2:5 C=1:5:1 D=1:1:4 E=1:3:3 V=1:6:2
 ''',
   '''
 case cat-normal-086
-title The Silver Collar Bell in the Field
 setting farm_cat
 area A Yard
 area B House
@@ -19282,7 +18796,6 @@ solution A=1:2:2 B=1:1:4 C=1:5:3 D=1:3:1 E=1:4:5 V=1:6:6
 ''',
   '''
 case cat-normal-087
-title The Missing Feather Toy in the Path
 setting park
 area A Path
 area B Cafe
@@ -19329,7 +18842,6 @@ solution A=1:3:3 B=1:5:5 C=1:2:4 D=1:1:2 E=1:4:1 V=1:6:6
 ''',
   '''
 case cat-normal-088
-title The Lost Cat Treat Bag in the Bank
 setting city
 area A Street
 area B Bank
@@ -19378,7 +18890,6 @@ solution A=1:3:6 B=1:4:3 C=1:6:2 D=1:2:4 E=1:1:5 V=1:5:1
 ''',
   '''
 case book-cat-07-65
-title The Little Toy Bird in the Sand
 setting beach
 area A Sand
 area B Dunes
@@ -19421,7 +18932,6 @@ solution A=1:5:5 B=1:4:2 C=1:1:4 D=1:3:3 E=1:2:1 V=1:6:6
 ''',
   '''
 case cat-normal-090
-title The Cosy Sock in the Deck
 setting ship
 area A Deck
 area B Bridge
@@ -19474,7 +18984,6 @@ solution A=1:3:2 B=1:5:3 C=1:6:1 D=1:2:5 E=1:4:6 V=1:1:4
 ''',
   '''
 case cat-normal-091
-title The Gentle Mouse in the Cafe
 setting beach
 area A Cafe
 area B Dunes
@@ -19521,7 +19030,6 @@ solution A=1:1:3 B=1:2:2 C=1:4:1 D=1:6:6 E=1:3:4 V=1:5:5
 ''',
   '''
 case cat-normal-092
-title The Gentle Kitten in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -19564,7 +19072,6 @@ solution A=1:3:1 B=1:4:6 C=1:5:4 D=1:6:3 E=1:2:5 V=1:1:2
 ''',
   '''
 case cat-normal-093
-title The Lost Fish in the Boulevard
 setting paris
 area A Boulevard
 area B Terrace
@@ -19616,7 +19123,6 @@ solution A=1:6:4 B=1:5:1 C=1:1:5 D=1:4:3 E=1:2:2 V=1:3:6
 ''',
   '''
 case book-cat-07-66
-title The Little Collar Bell in the Cafe
 setting beach
 area A Sea
 area B Cafe
@@ -19660,7 +19166,6 @@ solution A=1:1:2 B=1:6:4 C=1:4:5 D=1:3:1 E=1:5:3 V=1:2:6
 ''',
   '''
 case cat-normal-095
-title The Missing Toy Bird in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -19712,7 +19217,6 @@ solution A=1:2:4 B=1:3:1 C=1:4:6 D=1:5:2 E=1:1:3 V=1:6:5
 ''',
   '''
 case cat-normal-096
-title The Twinkling Collar Bell in the Balcony
 setting rooftops
 area A Roofs
 area B Balcony
@@ -19757,7 +19261,6 @@ solution A=1:4:3 B=1:3:1 C=1:6:5 D=1:5:2 E=1:2:4 V=1:1:6
 ''',
   '''
 case cat-normal-097
-title The Lost Feather Toy in the Living Room
 setting home_cat
 area A Hall
 area B Bathroom
@@ -19810,7 +19313,6 @@ solution A=1:5:4 B=1:2:3 C=1:3:5 D=1:4:1 E=1:6:2 V=1:1:6
 ''',
   '''
 case book-cat-07-67
-title The Little Feather Toy in the Rocks
 setting beach
 area A Rocks
 area B Sea
@@ -19865,7 +19367,6 @@ solution A=1:4:4 B=1:2:1 C=1:3:5 D=1:1:6 E=1:5:3 F=1:6:7 V=1:7:2
 ''',
   '''
 case cat-normal-099
-title The Hidden Sardine Tin in the Lawn
 setting park
 area A Path
 area B Pond
@@ -19909,7 +19410,6 @@ solution A=1:1:5 B=1:5:2 C=1:2:6 D=1:4:4 E=1:3:3 V=1:6:1
 ''',
   '''
 case cat-normal-100
-title The Dusty Sock in the Shop
 setting city
 area A Street
 area B Shop
@@ -19959,7 +19459,6 @@ solution A=1:5:3 B=1:4:4 C=1:2:5 D=1:1:6 E=1:3:2 V=1:6:1
 ''',
   '''
 case cat-normal-101
-title The Cheerful Mouse in the Classroom
 setting school
 area A Yard
 area B Hall
@@ -20021,7 +19520,6 @@ solution A=1:1:4 B=1:7:2 C=1:4:5 D=1:3:6 E=1:2:1 F=1:5:7 V=1:6:3
 ''',
   '''
 case cat-normal-102
-title The Cheerful Kitten in the Cabin
 setting ship
 area A Deck
 area B Cabin
@@ -20083,7 +19581,6 @@ solution A=1:1:4 B=1:6:5 C=1:2:7 D=1:3:3 E=1:7:1 F=1:5:6 V=1:4:2
 ''',
   '''
 case book-cat-07-68
-title The Little Cat Treat Bag in the Sand
 setting beach
 area A Sand
 area B Sea
@@ -20135,7 +19632,6 @@ solution A=1:4:2 B=1:7:5 C=1:1:4 D=1:6:3 E=1:3:6 F=1:5:1 V=1:2:7
 ''',
   '''
 case cat-normal-104
-title The Lost Ball of Wool in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -20190,7 +19686,6 @@ solution A=1:1:1 B=1:3:4 C=1:2:6 D=1:7:2 E=1:4:7 F=1:5:5 V=1:6:3
 ''',
   '''
 case cat-normal-105
-title The Lost Toy Bird in the Bakery
 setting paris
 area A Boulevard
 area B Bakery
@@ -20249,7 +19744,6 @@ solution A=1:3:7 B=1:1:1 C=1:7:4 D=1:5:2 E=1:6:6 F=1:4:3 V=1:2:5
 ''',
   '''
 case cat-normal-106
-title The Silent Collar Bell in the Laundry
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -20309,7 +19803,6 @@ solution A=1:5:5 B=1:7:3 C=1:6:2 D=1:3:6 E=1:1:7 F=1:4:4 V=1:2:1
 ''',
   '''
 case book-cat-08-74
-title The Tiny Ball of Wool in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -20357,7 +19850,6 @@ solution A=1:5:5 B=1:1:6 C=1:2:1 D=1:4:2 E=1:3:4 V=1:6:3
 ''',
   '''
 case cat-normal-108
-title The Secret Cat Treat Bag in the Balcony
 setting rooftops
 area A Bakery
 area B Balcony
@@ -20413,7 +19905,6 @@ solution A=1:5:6 B=1:2:1 C=1:4:4 D=1:7:7 E=1:3:3 F=1:1:2 V=1:6:5
 ''',
   '''
 case cat-normal-109
-title The Lost Sardine Tin in the Garage
 setting home_cat
 area A Garden
 area B Hall
@@ -20474,7 +19965,6 @@ solution A=1:1:5 B=1:6:7 C=1:5:1 D=1:4:6 E=1:2:4 F=1:3:3 V=1:7:2
 ''',
   '''
 case cat-normal-110
-title The Borrowed Sock in the Barn
 setting farm_cat
 area A Yard
 area B Pond
@@ -20531,7 +20021,6 @@ solution A=1:1:1 B=1:5:7 C=1:7:5 D=1:2:6 E=1:3:4 F=1:6:3 V=1:4:2
 ''',
   '''
 case cat-normal-111
-title The Jolly Mouse in the Path
 setting park
 area A Path
 area B Cafe
@@ -20585,7 +20074,6 @@ solution A=1:2:5 B=1:7:7 C=1:4:4 D=1:5:6 E=1:3:2 F=1:6:3 V=1:1:1
 ''',
   '''
 case book-cat-08-75
-title The Tiny Toy Bird in the Greenhouse
 setting flowers
 area A Canal
 area B Canal Side
@@ -20641,7 +20129,6 @@ solution A=1:7:3 B=1:2:5 C=1:6:1 D=1:1:4 E=1:5:2 F=1:3:6 V=1:4:7
 ''',
   '''
 case cat-normal-113
-title The Secret Fish in the Yard
 setting school
 area A Yard
 area B Hall
@@ -20703,7 +20190,6 @@ solution A=1:7:4 B=1:6:7 C=1:2:5 D=1:4:2 E=1:5:6 F=1:3:1 V=1:1:3
 ''',
   '''
 case cat-normal-114
-title The Lost Ball of Wool in the Bow
 setting ship
 area A Deck
 area B Bow
@@ -20763,7 +20249,6 @@ solution A=1:6:4 B=1:7:7 C=1:5:1 D=1:2:3 E=1:1:2 F=1:4:6 V=1:3:5
 ''',
   '''
 case cat-normal-115
-title The Hidden Toy Bird in the Rocks
 setting beach
 area A Sand
 area B Cafe
@@ -20816,7 +20301,6 @@ solution A=1:5:6 B=1:6:5 C=1:2:4 D=1:4:7 E=1:3:2 F=1:7:1 V=1:1:3
 ''',
   '''
 case book-cat-08-76
-title The Tiny Collar Bell in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -20875,7 +20359,6 @@ solution A=1:6:6 B=1:1:2 C=1:3:3 D=1:5:5 E=1:7:7 F=1:4:4 V=1:2:1
 ''',
   '''
 case cat-normal-117
-title The Secret Feather Toy in the Plaza
 setting paris
 area A Boulevard
 area B Bakery
@@ -20931,7 +20414,6 @@ solution A=1:3:6 B=1:1:4 C=1:6:3 D=1:2:2 E=1:4:5 F=1:7:7 V=1:5:1
 ''',
   '''
 case cat-normal-118
-title The Forgotten Cat Treat Bag in the Bedroom
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -20994,7 +20476,6 @@ solution A=1:1:3 B=1:5:1 C=1:3:2 D=1:7:6 E=1:2:4 F=1:4:7 V=1:6:5
 ''',
   '''
 case cat-normal-119
-title The Lost Sardine Tin in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -21057,7 +20538,6 @@ solution A=1:3:5 B=1:4:6 C=1:1:4 D=1:5:3 E=1:2:7 F=1:7:1 V=1:6:2
 ''',
   '''
 case cat-normal-120
-title The Runaway Sock in the Back Yard
 setting rooftops
 area A Back Yard
 area B Balcony
@@ -21110,7 +20590,6 @@ solution A=1:6:5 B=1:3:1 C=1:2:2 D=1:5:6 E=1:1:7 F=1:4:3 V=1:7:4
 ''',
   '''
 case book-cat-08-77
-title The Tiny Feather Toy in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -21167,7 +20646,6 @@ solution A=1:4:6 B=1:6:4 C=1:3:2 D=1:2:1 E=1:7:5 F=1:5:3 V=1:1:7
 ''',
   '''
 case cat-normal-122
-title The Merry Kitten in the Orchard
 setting farm_cat
 area A Yard
 area B Pond
@@ -21225,7 +20703,6 @@ solution A=1:6:3 B=1:5:4 C=1:4:5 D=1:3:2 E=1:1:6 F=1:7:1 V=1:2:7
 ''',
   '''
 case cat-normal-123
-title The Forgotten Fish in the Rose Garden
 setting park
 area A Path
 area B Pond
@@ -21278,7 +20755,6 @@ solution A=1:7:5 B=1:5:7 C=1:4:6 D=1:2:4 E=1:1:1 F=1:6:3 V=1:3:2
 ''',
   '''
 case cat-normal-124
-title The Hidden Ball of Wool in the Cafe
 setting city
 area A Street
 area B Cafe
@@ -21340,7 +20816,6 @@ solution A=1:7:3 B=1:6:2 C=1:3:6 D=1:5:1 E=1:1:5 F=1:2:7 V=1:4:4
 ''',
   '''
 case cat-normal-125
-title The Secret Toy Bird in the Library
 setting school
 area A Yard
 area B Hall
@@ -21403,7 +20878,6 @@ solution A=1:5:4 B=1:7:5 C=1:3:1 D=1:2:6 E=1:4:7 F=1:6:3 V=1:1:2
 ''',
   '''
 case book-cat-09-85
-title The Curious Toy Bird in the Kiosk Corner
 setting paris
 area A Boulevard
 area B Bookshop
@@ -21459,7 +20933,6 @@ solution A=1:1:3 B=1:6:5 C=1:4:7 D=1:5:1 E=1:7:4 F=1:2:6 V=1:3:2
 ''',
   '''
 case cat-normal-127
-title The Forgotten Feather Toy in the Sand
 setting beach
 area A Dunes
 area B Sand
@@ -21512,7 +20985,6 @@ solution A=1:4:6 B=1:5:4 C=1:6:5 D=1:7:2 E=1:3:7 F=1:2:3 V=1:1:1
 ''',
   '''
 case cat-normal-128
-title The Old Cat Treat Bag in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -21572,7 +21044,6 @@ solution A=1:5:4 B=1:3:3 C=1:1:6 D=1:2:2 E=1:7:1 F=1:4:7 V=1:6:5
 ''',
   '''
 case cat-normal-129
-title The Secret Sardine Tin in the Plaza
 setting paris
 area A Boulevard
 area B Kiosk Corner
@@ -21625,7 +21096,6 @@ solution A=1:1:5 B=1:6:1 C=1:2:4 D=1:3:3 E=1:5:2 F=1:7:6 V=1:4:7
 ''',
   '''
 case book-cat-09-86
-title The Curious Collar Bell in the Terrace
 setting paris
 area A Boulevard
 area B Plaza
@@ -21684,7 +21154,6 @@ solution A=1:4:1 B=1:1:3 C=1:2:2 D=1:6:6 E=1:7:7 F=1:3:4 V=1:5:5
 ''',
   '''
 case cat-normal-131
-title The Wandering Mouse in the Reading Nook
 setting catcafe
 area A Garden
 area B Hall
@@ -21748,7 +21217,6 @@ solution A=1:6:3 B=1:7:1 C=1:3:7 D=1:4:4 E=1:5:5 F=1:1:2 V=1:2:6
 ''',
   '''
 case cat-normal-132
-title The Wandering Kitten in the Alley
 setting rooftops
 area A Roofs
 area B Back Yard
@@ -21803,7 +21271,6 @@ solution A=1:7:6 B=1:4:1 C=1:6:2 D=1:1:3 E=1:2:5 F=1:3:4 V=1:5:7
 ''',
   '''
 case cat-normal-133
-title The Little Fish in the Garage
 setting home_cat
 area A Hall
 area B Garage
@@ -21867,7 +21334,6 @@ solution A=1:2:1 B=1:6:4 C=1:3:3 D=1:5:2 E=1:1:5 F=1:4:7 V=1:7:6
 ''',
   '''
 case cat-normal-134
-title The Secret Ball of Wool in the Barn
 setting farm_cat
 area A Yard
 area B Orchard
@@ -21924,7 +21390,6 @@ solution A=1:1:3 B=1:7:1 C=1:3:5 D=1:5:4 E=1:2:2 F=1:6:7 V=1:4:6
 ''',
   '''
 case book-cat-09-87
-title The Curious Feather Toy in the Bakery
 setting paris
 area A Boulevard
 area B Bistro
@@ -21984,7 +21449,6 @@ solution A=1:1:4 B=1:6:2 C=1:3:7 D=1:7:1 E=1:4:5 F=1:5:6 V=1:2:3
 ''',
   '''
 case cat-normal-136
-title The Lost Collar Bell in the Square
 setting city
 area A Street
 area B Shop
@@ -22040,7 +21504,6 @@ solution A=1:2:7 B=1:7:5 C=1:5:4 D=1:1:1 E=1:6:3 F=1:4:2 V=1:3:6
 ''',
   '''
 case cat-normal-137
-title The Old Feather Toy in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -22105,7 +21568,6 @@ solution A=1:7:5 B=1:3:4 C=1:2:3 D=1:5:6 E=1:1:7 F=1:4:2 V=1:6:1
 ''',
   '''
 case cat-normal-138
-title The Little Cat Treat Bag in the Bridge
 setting ship
 area A Deck
 area B Galley
@@ -22168,7 +21630,6 @@ solution A=1:1:1 B=1:3:7 C=1:5:6 D=1:7:2 E=1:2:5 F=1:6:3 V=1:4:4
 ''',
   '''
 case book-cat-09-84
-title The Curious Ball of Wool in the Bistro
 setting paris
 area A Boulevard
 area B Terrace
@@ -22215,7 +21676,6 @@ solution A=1:4:2 B=1:6:1 C=1:3:4 D=1:2:5 E=1:1:6 V=1:5:3
 ''',
   '''
 case cat-normal-140
-title The Lost Sock in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -22272,7 +21732,6 @@ solution A=1:3:4 B=1:2:2 C=1:4:1 D=1:6:7 E=1:5:6 F=1:7:5 V=1:1:3
 ''',
   '''
 case cat-normal-141
-title The Runaway Mouse in the Bakery
 setting paris
 area A Boulevard
 area B Bookshop
@@ -22333,7 +21792,6 @@ solution A=1:2:5 B=1:7:6 C=1:6:2 D=1:1:4 E=1:3:1 F=1:4:7 V=1:5:3
 ''',
   '''
 case cat-normal-142
-title The Runaway Kitten in the Courtyard
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -22393,7 +21851,6 @@ solution A=1:5:1 B=1:6:7 C=1:3:2 D=1:1:4 E=1:2:3 F=1:7:5 V=1:4:6
 ''',
   '''
 case cat-normal-143
-title The Tiny Fish in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -22455,7 +21912,6 @@ solution A=1:6:2 B=1:3:1 C=1:1:5 D=1:2:3 E=1:7:7 F=1:4:4 V=1:5:6
 ''',
   '''
 case book-cat-10-93
-title The Peculiar Fish in the Laundry
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -22519,7 +21975,6 @@ solution A=1:3:3 B=1:1:2 C=1:6:6 D=1:2:4 E=1:7:5 F=1:4:7 V=1:5:1
 ''',
   '''
 case cat-normal-145
-title The Old Toy Bird in the Hall
 setting home_cat
 area A Garden
 area B Hall
@@ -22578,7 +22033,6 @@ solution A=1:3:2 B=1:7:7 C=1:2:5 D=1:6:1 E=1:1:3 F=1:4:4 V=1:5:6
 ''',
   '''
 case cat-normal-146
-title The Hidden Collar Bell in the Field
 setting farm_cat
 area A Yard
 area B Pond
@@ -22635,7 +22089,6 @@ solution A=1:5:5 B=1:2:6 C=1:1:7 D=1:3:1 E=1:4:4 F=1:6:2 V=1:7:3
 ''',
   '''
 case cat-normal-147
-title The Little Feather Toy in the Path
 setting park
 area A Path
 area B Cafe
@@ -22689,7 +22142,6 @@ solution A=1:6:6 B=1:3:1 C=1:7:4 D=1:4:2 E=1:2:3 F=1:1:5 V=1:5:7
 ''',
   '''
 case book-cat-10-94
-title The Mysterious Ball of Wool in the Cellar
 setting flats
 area A Roof Terrace
 area B Stairwell
@@ -22750,7 +22202,6 @@ solution A=1:3:2 B=1:5:6 C=1:7:1 D=1:2:7 E=1:1:3 F=1:6:4 V=1:4:5
 ''',
   '''
 case cat-normal-149
-title The Old Sardine Tin in the Yard
 setting school
 area A Yard
 area B Hall
@@ -22811,7 +22262,6 @@ solution A=1:4:4 B=1:5:7 C=1:2:3 D=1:7:2 E=1:1:6 F=1:6:5 V=1:3:1
 ''',
   '''
 case cat-normal-150
-title The Hidden Sock in the Hold
 setting ship
 area A Deck
 area B Cabin
@@ -22873,7 +22323,6 @@ solution A=1:6:4 B=1:1:3 C=1:2:6 D=1:5:7 E=1:7:2 F=1:3:5 V=1:4:1
 ''',
   '''
 case cat-normal-151
-title The Stray Mouse in the Rocks
 setting beach
 area A Pier
 area B Sand
@@ -22925,7 +22374,6 @@ solution A=1:6:4 B=1:3:7 C=1:5:1 D=1:1:2 E=1:2:5 F=1:7:3 V=1:4:6
 ''',
   '''
 case cat-normal-152
-title The Stray Kitten in the Flower Rows
 setting flowers
 area A Canal
 area B Greenhouse
@@ -22984,7 +22432,6 @@ solution A=1:4:6 B=1:6:5 C=1:3:4 D=1:1:3 E=1:5:7 F=1:7:1 V=1:2:2
 ''',
   '''
 case book-cat-10-95
-title The Mysterious Toy Bird in the Stairwell
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -23047,7 +22494,6 @@ solution A=1:7:1 B=1:6:6 C=1:3:4 D=1:1:2 E=1:2:7 F=1:5:5 V=1:4:3
 ''',
   '''
 case cat-normal-154
-title The Old Ball of Wool in the Stairwell
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -23109,7 +22555,6 @@ solution A=1:2:7 B=1:1:1 C=1:3:3 D=1:6:5 E=1:7:4 F=1:4:6 V=1:5:2
 ''',
   '''
 case cat-normal-155
-title The Little Toy Bird in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -23172,7 +22617,6 @@ solution A=1:5:1 B=1:1:3 C=1:7:5 D=1:2:6 E=1:3:4 F=1:6:2 V=1:4:7
 ''',
   '''
 case cat-normal-156
-title The Secret Collar Bell in the Bakery
 setting rooftops
 area A Roofs
 area B Back Yard
@@ -23228,7 +22672,6 @@ solution A=1:3:2 B=1:1:1 C=1:5:3 D=1:7:4 E=1:2:5 F=1:6:6 V=1:4:7
 ''',
   '''
 case book-cat-10-96
-title The Mysterious Collar Bell in the Cellar
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -23288,7 +22731,6 @@ solution A=1:4:3 B=1:1:5 C=1:2:4 D=1:5:2 E=1:3:7 F=1:7:6 V=1:6:1
 ''',
   '''
 case cat-normal-158
-title The Curious Cat Treat Bag in the House
 setting farm_cat
 area A Yard
 area B Pond
@@ -23343,7 +22785,6 @@ solution A=1:7:6 B=1:6:7 C=1:2:1 D=1:3:4 E=1:4:5 F=1:5:3 V=1:1:2
 ''',
   '''
 case cat-normal-159
-title The Old Sardine Tin in the Cafe
 setting park
 area A Path
 area B Rose Garden
@@ -23398,7 +22839,6 @@ solution A=1:6:2 B=1:3:4 C=1:2:6 D=1:5:5 E=1:4:3 F=1:1:7 V=1:7:1
 ''',
   '''
 case cat-normal-160
-title The Secret Sock in the Bank
 setting city
 area A Street
 area B Park
@@ -23458,7 +22898,6 @@ solution A=1:1:7 B=1:7:1 C=1:3:5 D=1:6:6 E=1:4:3 F=1:2:4 V=1:5:2
 ''',
   '''
 case cat-normal-161
-title The Travelling Mouse in the Hall
 setting school
 area A Yard
 area B Hall
@@ -23524,7 +22963,6 @@ solution A=1:6:7 B=1:2:1 C=1:5:4 D=1:1:2 E=1:7:3 F=1:3:5 V=1:4:6
 ''',
   '''
 case book-cat-10-97
-title The Mysterious Feather Toy in the Cellar
 setting flats
 area A Courtyard
 area B Stairwell
@@ -23584,7 +23022,6 @@ solution A=1:4:5 B=1:7:3 C=1:2:4 D=1:5:1 E=1:1:2 F=1:6:7 V=1:3:6
 ''',
   '''
 case cat-normal-163
-title The Mysterious Fish in the Sand
 setting beach
 area A Sand
 area B Rocks
@@ -23636,7 +23073,6 @@ solution A=1:2:7 B=1:6:4 C=1:1:6 D=1:4:5 E=1:3:2 F=1:5:3 V=1:7:1
 ''',
   '''
 case cat-normal-164
-title The Little Ball of Wool in the Potting Shed
 setting flowers
 area A Canal
 area B Greenhouse
@@ -23693,7 +23129,6 @@ solution A=1:4:4 B=1:5:7 C=1:2:1 D=1:7:3 E=1:3:6 F=1:1:2 V=1:6:5
 ''',
   '''
 case cat-normal-165
-title The Tiny Toy Bird in the Bistro
 setting paris
 area A Boulevard
 area B Kiosk Corner
@@ -23751,7 +23186,6 @@ solution A=1:6:6 B=1:5:1 C=1:2:4 D=1:3:2 E=1:7:3 F=1:1:5 V=1:4:7
 ''',
   '''
 case book-cat-11-103
-title The Precious Fish in the Nap Room
 setting catcafe
 area A Garden
 area B Hall
@@ -23812,7 +23246,6 @@ solution A=1:1:2 B=1:2:4 C=1:5:5 D=1:4:7 E=1:6:1 F=1:3:3 V=1:7:6
 ''',
   '''
 case cat-normal-167
-title The Curious Feather Toy in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -23875,7 +23308,6 @@ solution A=1:7:2 B=1:4:5 C=1:6:3 D=1:5:6 E=1:1:4 F=1:2:1 V=1:3:7
 ''',
   '''
 case cat-normal-168
-title The Mysterious Cat Treat Bag in the Roofs
 setting rooftops
 area A Bakery
 area B Alley
@@ -23928,7 +23360,6 @@ solution A=1:2:7 B=1:5:2 C=1:3:6 D=1:4:5 E=1:7:4 F=1:1:3 V=1:6:1
 ''',
   '''
 case cat-normal-169
-title The Little Sardine Tin in the Garage
 setting home_cat
 area A Garden
 area B Hall
@@ -23991,7 +23422,6 @@ solution A=1:6:1 B=1:4:6 C=1:7:7 D=1:1:4 E=1:2:5 F=1:3:3 V=1:5:2
 ''',
   '''
 case cat-normal-170
-title The Forgotten Sock in the Yard
 setting farm_cat
 area A Yard
 area B Pond
@@ -24046,7 +23476,6 @@ solution A=1:2:6 B=1:3:4 C=1:1:2 D=1:5:7 E=1:7:1 F=1:4:5 V=1:6:3
 ''',
   '''
 case book-cat-11-104
-title The Peculiar Ball of Wool in the Cafe Room
 setting catcafe
 area A Garden
 area B Hall
@@ -24108,7 +23537,6 @@ solution A=1:3:5 B=1:5:1 C=1:2:4 D=1:1:2 E=1:7:7 F=1:4:3 V=1:6:6
 ''',
   '''
 case cat-normal-172
-title The Quiet Kitten in the Square
 setting city
 area A Street
 area B Bank
@@ -24166,7 +23594,6 @@ solution A=1:3:1 B=1:5:6 C=1:6:7 D=1:7:3 E=1:2:2 F=1:1:5 V=1:4:4
 ''',
   '''
 case cat-normal-173
-title The Peculiar Fish in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -24228,7 +23655,6 @@ solution A=1:3:1 B=1:7:7 C=1:1:4 D=1:5:3 E=1:4:5 F=1:6:6 V=1:2:2
 ''',
   '''
 case cat-normal-174
-title The Tiny Ball of Wool in the Bridge
 setting ship
 area A Deck
 area B Hold
@@ -24290,7 +23716,6 @@ solution A=1:2:4 B=1:7:5 C=1:1:1 D=1:3:3 E=1:4:7 F=1:6:6 V=1:5:2
 ''',
   '''
 case cat-normal-175
-title The Curious Toy Bird in the Pier
 setting beach
 area A Dunes
 area B Cafe
@@ -24343,7 +23768,6 @@ solution A=1:6:3 B=1:7:5 C=1:2:1 D=1:4:6 E=1:5:2 F=1:1:7 V=1:3:4
 ''',
   '''
 case book-cat-11-105
-title The Peculiar Toy Bird in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -24406,7 +23830,6 @@ solution A=1:6:4 B=1:7:5 C=1:4:1 D=1:2:3 E=1:5:6 F=1:3:7 V=1:1:2
 ''',
   '''
 case cat-normal-177
-title The Mysterious Feather Toy in the Plaza
 setting paris
 area A Boulevard
 area B Bookshop
@@ -24466,7 +23889,6 @@ solution A=1:7:1 B=1:3:3 C=1:4:6 D=1:2:4 E=1:5:7 F=1:6:5 V=1:1:2
 ''',
   '''
 case cat-normal-178
-title The Special Cat Treat Bag in the Courtyard
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -24528,7 +23950,6 @@ solution A=1:7:4 B=1:1:3 C=1:4:7 D=1:6:6 E=1:3:1 F=1:5:2 V=1:2:5
 ''',
   '''
 case cat-normal-179
-title The Curious Sardine Tin in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -24593,7 +24014,6 @@ solution A=1:6:5 B=1:2:6 C=1:1:4 D=1:3:2 E=1:5:1 F=1:4:7 V=1:7:3
 ''',
   '''
 case book-cat-11-106
-title The Peculiar Collar Bell in the Hall
 setting catcafe
 area A Hall
 area B Cafe Room
@@ -24657,7 +24077,6 @@ solution A=1:2:6 B=1:1:7 C=1:3:3 D=1:6:4 E=1:7:2 F=1:4:5 V=1:5:1
 ''',
   '''
 case cat-normal-181
-title The Silent Mouse in the Hall
 setting home_cat
 area A Garden
 area B Hall
@@ -24718,7 +24137,6 @@ solution A=1:6:1 B=1:1:3 C=1:3:6 D=1:4:2 E=1:7:4 F=1:5:5 V=1:2:7
 ''',
   '''
 case cat-normal-182
-title The Silent Kitten in the Barn
 setting farm_cat
 area A Yard
 area B Field
@@ -24774,7 +24192,6 @@ solution A=1:2:4 B=1:6:3 C=1:3:6 D=1:7:2 E=1:1:1 F=1:5:5 V=1:4:7
 ''',
   '''
 case cat-normal-183
-title The Precious Fish in the Lawn
 setting park
 area A Path
 area B Rose Garden
@@ -24826,7 +24243,6 @@ solution A=1:7:3 B=1:6:5 C=1:2:1 D=1:5:4 E=1:1:6 F=1:4:2 V=1:3:7
 ''',
   '''
 case cat-normal-184
-title The Curious Ball of Wool in the Park
 setting city
 area A Street
 area B Cafe
@@ -24885,7 +24301,6 @@ solution A=1:1:2 B=1:2:5 C=1:3:3 D=1:6:7 E=1:7:1 F=1:5:4 V=1:4:6
 ''',
   '''
 case book-cat-12-113
-title The Treasured Fish in the Roofs
 setting rooftops
 area A Alley
 area B Roofs
@@ -24938,7 +24353,6 @@ solution A=1:4:2 B=1:5:6 C=1:1:5 D=1:3:3 E=1:2:4 F=1:6:7 V=1:7:1
 ''',
   '''
 case cat-normal-186
-title The Little Collar Bell in the Hold
 setting ship
 area A Deck
 area B Galley
@@ -24998,7 +24412,6 @@ solution A=1:3:5 B=1:1:2 C=1:2:1 D=1:4:3 E=1:6:6 F=1:5:4 V=1:7:7
 ''',
   '''
 case cat-normal-187
-title The Peculiar Feather Toy in the Pier
 setting beach
 area A Sand
 area B Sea
@@ -25051,7 +24464,6 @@ solution A=1:5:6 B=1:4:5 C=1:2:4 D=1:3:2 E=1:6:1 F=1:7:7 V=1:1:3
 ''',
   '''
 case cat-normal-188
-title The Special Cat Treat Bag in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -25104,7 +24516,6 @@ solution A=1:3:4 B=1:1:5 C=1:5:2 D=1:7:7 E=1:4:1 F=1:2:6 V=1:6:3
 ''',
   '''
 case book-cat-12-114
-title The Precious Ball of Wool in the Alley
 setting rooftops
 area A Balcony
 area B Roofs
@@ -25161,7 +24572,6 @@ solution A=1:4:1 B=1:1:5 C=1:6:4 D=1:3:3 E=1:7:2 F=1:5:6 V=1:2:7
 ''',
   '''
 case cat-normal-190
-title The Little Sock in the Stairwell
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -25224,7 +24634,6 @@ solution A=1:2:7 B=1:3:4 C=1:5:6 D=1:1:3 E=1:6:1 F=1:4:5 V=1:7:2
 ''',
   '''
 case cat-normal-191
-title The Cosy Mouse in the Cafe Room
 setting catcafe
 area A Garden
 area B Hall
@@ -25287,7 +24696,6 @@ solution A=1:5:4 B=1:4:1 C=1:1:3 D=1:3:5 E=1:2:2 F=1:6:6 V=1:7:7
 ''',
   '''
 case cat-normal-192
-title The Cosy Kitten in the Attic
 setting rooftops
 area A Roofs
 area B Balcony
@@ -25340,7 +24748,6 @@ solution A=1:5:2 B=1:4:6 C=1:3:5 D=1:7:1 E=1:6:7 F=1:2:4 V=1:1:3
 ''',
   '''
 case cat-normal-193
-title The Treasured Fish in the Garden
 setting home_cat
 area A Garden
 area B Hall
@@ -25401,7 +24808,6 @@ solution A=1:6:2 B=1:5:4 C=1:4:3 D=1:7:1 E=1:3:7 F=1:1:5 V=1:2:6
 ''',
   '''
 case book-cat-12-115
-title The Precious Toy Bird in the Attic
 setting rooftops
 area A Roofs
 area B Bakery
@@ -25452,7 +24858,6 @@ solution A=1:3:3 B=1:2:4 C=1:5:2 D=1:6:5 E=1:4:6 F=1:1:1 V=1:7:7
 ''',
   '''
 case cat-normal-195
-title The Peculiar Toy Bird in the Cafe
 setting park
 area A Path
 area B Playground
@@ -25507,7 +24912,6 @@ solution A=1:5:3 B=1:7:5 C=1:6:7 D=1:4:6 E=1:3:4 F=1:2:2 V=1:1:1
 ''',
   '''
 case cat-normal-196
-title The Tiny Collar Bell in the Bank
 setting city
 area A Street
 area B Bank
@@ -25566,7 +24970,6 @@ solution A=1:7:6 B=1:5:4 C=1:2:2 D=1:1:7 E=1:6:5 F=1:4:1 V=1:3:3
 ''',
   '''
 case cat-normal-197
-title The Precious Feather Toy in the Classroom
 setting school
 area A Yard
 area B Hall
@@ -25629,7 +25032,6 @@ solution A=1:6:5 B=1:1:2 C=1:2:7 D=1:3:1 E=1:7:3 F=1:4:4 V=1:5:6
 ''',
   '''
 case book-cat-12-116
-title The Precious Collar Bell in the Bakery
 setting rooftops
 area A Balcony
 area B Roofs
@@ -25684,7 +25086,6 @@ solution A=1:7:6 B=1:5:2 C=1:4:1 D=1:3:7 E=1:6:3 F=1:2:4 V=1:1:5
 ''',
   '''
 case cat-normal-199
-title The Mysterious Sardine Tin in the Cafe
 setting beach
 area A Sea
 area B Rocks
@@ -25738,7 +25139,6 @@ solution A=1:5:3 B=1:3:4 C=1:6:1 D=1:1:7 E=1:7:5 F=1:4:2 V=1:2:6
 ''',
   '''
 case cat-normal-200
-title The Tiny Sock in the Flower Rows
 setting flowers
 area A Canal
 area B Canal Side
@@ -25796,7 +25196,6 @@ solution A=1:1:4 B=1:2:5 C=1:4:2 D=1:3:3 E=1:5:7 F=1:6:6 V=1:7:1
 ''',
   '''
 case cat-hard-001
-title The Cheerful Mouse in the Bedroom
 setting home_cat
 area A Hall
 area B Kitchen
@@ -25863,7 +25262,6 @@ solution A=1:6:7 B=1:1:2 C=1:7:1 D=1:4:6 E=1:3:3 F=1:5:5 V=1:2:4
 ''',
   '''
 case cat-hard-002
-title The Cheerful Kitten in the Barn
 setting farm_cat
 area A Yard
 area B House
@@ -25922,7 +25320,6 @@ solution A=1:2:5 B=1:3:2 C=1:5:7 D=1:6:6 E=1:7:3 F=1:1:4 V=1:4:1
 ''',
   '''
 case cat-hard-003
-title The Hidden Fish in the Path
 setting park
 area A Path
 area B Lawn
@@ -25979,7 +25376,6 @@ solution A=1:1:2 B=1:3:4 C=1:5:1 D=1:7:5 E=1:2:3 F=1:4:7 V=1:6:6
 ''',
   '''
 case cat-hard-004
-title The Missing Ball of Wool in the Street
 setting city
 area A Street
 area B Bank
@@ -26038,7 +25434,6 @@ solution A=1:5:5 B=1:7:6 C=1:6:7 D=1:4:4 E=1:3:3 F=1:1:2 V=1:2:1
 ''',
   '''
 case book-cat-04-40
-title The Secret Sock in the Shop
 setting city
 area A Street
 area B Park
@@ -26100,7 +25495,6 @@ solution A=1:7:6 B=1:2:5 C=1:4:7 D=1:3:1 E=1:6:3 F=1:1:4 V=1:5:2
 ''',
   '''
 case cat-hard-006
-title The Silent Collar Bell in the Bridge
 setting ship
 area A Deck
 area B Bow
@@ -26162,7 +25556,6 @@ solution A=1:2:6 B=1:1:1 C=1:4:7 D=1:6:5 E=1:5:3 F=1:3:4 V=1:7:2
 ''',
   '''
 case cat-hard-007
-title The Hidden Feather Toy in the Pier
 setting beach
 area A Sand
 area B Pier
@@ -26219,7 +25612,6 @@ solution A=1:2:7 B=1:7:6 C=1:4:5 D=1:1:1 E=1:6:3 F=1:5:4 V=1:3:2
 ''',
   '''
 case cat-hard-008
-title The Secret Cat Treat Bag in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -26279,7 +25671,6 @@ solution A=1:7:2 B=1:2:3 C=1:4:5 D=1:5:4 E=1:1:6 F=1:6:1 V=1:3:7
 ''',
   '''
 case cat-hard-009
-title The Hidden Sardine Tin in the Bistro
 setting paris
 area A Boulevard
 area B Plaza
@@ -26337,7 +25728,6 @@ solution A=1:7:6 B=1:4:7 C=1:2:1 D=1:3:5 E=1:6:4 F=1:5:2 V=1:1:3
 ''',
   '''
 case cat-hard-010
-title The Borrowed Sock in the Cellar
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -26402,7 +25792,6 @@ solution A=1:1:3 B=1:2:5 C=1:6:4 D=1:4:6 E=1:7:1 F=1:5:7 V=1:3:2
 ''',
   '''
 case cat-hard-011
-title The Jolly Mouse in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -26467,7 +25856,6 @@ solution A=1:4:3 B=1:7:7 C=1:6:1 D=1:5:2 E=1:1:4 F=1:3:6 V=1:2:5
 ''',
   '''
 case cat-hard-012
-title The Jolly Kitten in the Bakery
 setting rooftops
 area A Balcony
 area B Attic
@@ -26520,7 +25908,6 @@ solution A=1:2:3 B=1:5:6 C=1:4:1 D=1:1:7 E=1:7:2 F=1:6:4 V=1:3:5
 ''',
   '''
 case cat-hard-013
-title The Secret Fish in the Living Room
 setting home_cat
 area A Hall
 area B Kitchen
@@ -26586,7 +25973,6 @@ solution A=1:7:7 B=1:4:3 C=1:1:6 D=1:6:5 E=1:5:2 F=1:2:1 V=1:3:4
 ''',
   '''
 case book-cat-05-50
-title The Forgotten Sock in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -26649,7 +26035,6 @@ solution A=1:5:7 B=1:3:3 C=1:2:5 D=1:1:1 E=1:4:2 F=1:6:4 V=1:7:6
 ''',
   '''
 case cat-hard-015
-title The Hidden Toy Bird in the Path
 setting park
 area A Path
 area B Playground
@@ -26707,7 +26092,6 @@ solution A=1:1:4 B=1:2:3 C=1:4:7 D=1:3:2 E=1:5:1 F=1:6:6 V=1:7:5
 ''',
   '''
 case cat-hard-016
-title The Quiet Collar Bell in the Shop
 setting city
 area A Street
 area B Cafe
@@ -26767,7 +26151,6 @@ solution A=1:6:4 B=1:1:5 C=1:5:7 D=1:2:3 E=1:4:1 F=1:3:6 V=1:7:2
 ''',
   '''
 case cat-hard-017
-title The Secret Feather Toy in the Library
 setting school
 area A Yard
 area B Hall
@@ -26832,7 +26215,6 @@ solution A=1:3:6 B=1:5:7 C=1:7:4 D=1:2:2 E=1:1:3 F=1:6:1 V=1:4:5
 ''',
   '''
 case cat-hard-018
-title The Forgotten Cat Treat Bag in the Hold
 setting ship
 area A Deck
 area B Galley
@@ -26896,7 +26278,6 @@ solution A=1:4:3 B=1:5:6 C=1:7:5 D=1:6:7 E=1:3:2 F=1:1:1 V=1:2:4
 ''',
   '''
 case cat-hard-019
-title The Lost Sardine Tin in the Pier
 setting beach
 area A Dunes
 area B Cafe
@@ -26953,7 +26334,6 @@ solution A=1:1:7 B=1:2:3 C=1:6:4 D=1:7:6 E=1:4:2 F=1:5:5 V=1:3:1
 ''',
   '''
 case cat-hard-020
-title The Runaway Sock in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -27015,7 +26395,6 @@ solution A=1:4:2 B=1:3:3 C=1:5:4 D=1:1:5 E=1:7:7 F=1:2:1 V=1:6:6
 ''',
   '''
 case cat-hard-021
-title The Merry Mouse in the Kiosk Corner
 setting paris
 area A Boulevard
 area B Bakery
@@ -27075,7 +26454,6 @@ solution A=1:6:2 B=1:7:6 C=1:3:7 D=1:2:4 E=1:1:3 F=1:5:5 V=1:4:1
 ''',
   '''
 case book-cat-06-59
-title The Old Sardine Tin in the Hold
 setting ship
 area A Deck
 area B Galley
@@ -27137,7 +26515,6 @@ solution A=1:5:6 B=1:4:7 C=1:3:3 D=1:6:1 E=1:7:2 F=1:2:4 V=1:1:5
 ''',
   '''
 case cat-hard-023
-title The Forgotten Fish in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -27203,7 +26580,6 @@ solution A=1:6:7 B=1:3:6 C=1:1:2 D=1:4:4 E=1:5:1 F=1:7:3 V=1:2:5
 ''',
   '''
 case cat-hard-024
-title The Hidden Ball of Wool in the Back Yard
 setting rooftops
 area A Alley
 area B Roofs
@@ -27258,7 +26634,6 @@ solution A=1:3:3 B=1:5:2 C=1:7:5 D=1:2:7 E=1:6:4 F=1:4:1 V=1:1:6
 ''',
   '''
 case cat-hard-025
-title The Secret Toy Bird in the Garden
 setting home_cat
 area A Garden
 area B Hall
@@ -27323,7 +26698,6 @@ solution A=1:5:7 B=1:7:4 C=1:3:3 D=1:2:2 E=1:4:5 F=1:1:6 V=1:6:1
 ''',
   '''
 case cat-hard-026
-title The Missing Collar Bell in the House
 setting farm_cat
 area A Yard
 area B Pond
@@ -27379,7 +26753,6 @@ solution A=1:2:4 B=1:7:1 C=1:6:7 D=1:4:2 E=1:1:5 F=1:5:6 V=1:3:3
 ''',
   '''
 case cat-hard-027
-title The Forgotten Feather Toy in the Cafe
 setting park
 area A Path
 area B Playground
@@ -27436,7 +26809,6 @@ solution A=1:1:4 B=1:5:1 C=1:3:2 D=1:7:5 E=1:6:7 F=1:4:6 V=1:2:3
 ''',
   '''
 case cat-hard-028
-title The Old Cat Treat Bag in the Bank
 setting city
 area A Street
 area B Square
@@ -27495,7 +26867,6 @@ solution A=1:3:7 B=1:5:5 C=1:4:1 D=1:2:2 E=1:1:6 F=1:7:4 V=1:6:3
 ''',
   '''
 case cat-hard-029
-title The Hidden Sardine Tin in the Yard
 setting school
 area A Yard
 area B Hall
@@ -27562,7 +26933,6 @@ solution A=1:5:1 B=1:2:3 C=1:1:5 D=1:6:2 E=1:7:7 F=1:3:4 V=1:4:6
 ''',
   '''
 case cat-hard-030
-title The Missing Sock in the Deck
 setting ship
 area A Deck
 area B Bridge
@@ -27626,7 +26996,6 @@ solution A=1:7:6 B=1:2:3 C=1:1:5 D=1:4:4 E=1:5:2 F=1:3:7 V=1:6:1
 ''',
   '''
 case book-cat-06-60
-title The Old Sock in the Bow
 setting ship
 area A Deck
 area B Galley
@@ -27692,7 +27061,6 @@ solution A=1:7:5 B=1:1:1 C=1:3:4 D=1:6:6 E=1:2:2 F=1:4:3 V=1:5:7
 ''',
   '''
 case cat-hard-032
-title The Wandering Kitten in the Flower Rows
 setting flowers
 area A Canal
 area B Canal Side
@@ -27749,7 +27117,6 @@ solution A=1:4:2 B=1:6:3 C=1:1:6 D=1:7:4 E=1:3:7 F=1:2:5 V=1:5:1
 ''',
   '''
 case cat-hard-033
-title The Little Fish in the Bistro
 setting paris
 area A Boulevard
 area B Bistro
@@ -27811,7 +27178,6 @@ solution A=1:7:2 B=1:4:6 C=1:2:7 D=1:1:4 E=1:3:5 F=1:5:3 V=1:6:1
 ''',
   '''
 case cat-hard-034
-title The Secret Ball of Wool in the Living Room
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -27872,7 +27238,6 @@ solution A=1:1:3 B=1:6:2 C=1:2:1 D=1:4:6 E=1:5:4 F=1:7:5 V=1:3:7
 ''',
   '''
 case cat-hard-035
-title The Forgotten Toy Bird in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -27938,7 +27303,6 @@ solution A=1:4:4 B=1:3:6 C=1:7:7 D=1:5:3 E=1:2:2 F=1:6:1 V=1:1:5
 ''',
   '''
 case cat-hard-036
-title The Lost Collar Bell in the Alley
 setting rooftops
 area A Alley
 area B Attic
@@ -28002,7 +27366,6 @@ solution A=1:3:3 B=1:4:4 C=1:5:6 D=1:2:5 E=1:7:7 F=1:1:1 V=1:6:2
 ''',
   '''
 case cat-hard-037
-title The Old Feather Toy in the Garage
 setting home_cat
 area A Garden
 area B Hall
@@ -28068,7 +27431,6 @@ solution A=1:2:1 B=1:1:5 C=1:5:4 D=1:4:3 E=1:6:6 F=1:3:2 V=1:7:7
 ''',
   '''
 case cat-hard-038
-title The Little Cat Treat Bag in the Yard
 setting farm_cat
 area A Yard
 area B Field
@@ -28125,7 +27487,6 @@ solution A=1:7:6 B=1:3:1 C=1:4:4 D=1:5:2 E=1:1:5 F=1:6:3 V=1:2:7
 ''',
   '''
 case cat-hard-039
-title The Secret Sardine Tin in the Cafe
 setting park
 area A Path
 area B Cafe
@@ -28183,7 +27544,6 @@ solution A=1:6:6 B=1:5:7 C=1:2:2 D=1:7:5 E=1:4:1 F=1:1:4 V=1:3:3
 ''',
   '''
 case book-cat-07-69
-title The Little Sardine Tin in the Sand
 setting beach
 area A Sand
 area B Dunes
@@ -28240,7 +27600,6 @@ solution A=1:6:1 B=1:1:7 C=1:4:3 D=1:2:5 E=1:5:6 F=1:7:2 V=1:3:4
 ''',
   '''
 case cat-hard-041
-title The Runaway Mouse in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -28303,7 +27662,6 @@ solution A=1:4:7 B=1:2:6 C=1:1:5 D=1:7:2 E=1:5:4 F=1:3:3 V=1:6:1
 ''',
   '''
 case cat-hard-042
-title The Runaway Kitten in the Bridge
 setting ship
 area A Deck
 area B Hold
@@ -28368,7 +27726,6 @@ solution A=1:1:7 B=1:6:2 C=1:4:3 D=1:7:4 E=1:5:1 F=1:2:6 V=1:3:5
 ''',
   '''
 case cat-hard-043
-title The Tiny Fish in the Dunes
 setting beach
 area A Dunes
 area B Cafe
@@ -28426,7 +27783,6 @@ solution A=1:2:6 B=1:4:4 C=1:6:5 D=1:7:2 E=1:1:7 F=1:3:1 V=1:5:3
 ''',
   '''
 case cat-hard-044
-title The Old Ball of Wool in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -28487,7 +27843,6 @@ solution A=1:5:2 B=1:7:5 C=1:1:4 D=1:4:7 E=1:2:3 F=1:6:1 V=1:3:6
 ''',
   '''
 case cat-hard-045
-title The Old Toy Bird in the Kiosk Corner
 setting paris
 area A Boulevard
 area B Bakery
@@ -28546,7 +27901,6 @@ solution A=1:1:1 B=1:7:6 C=1:3:7 D=1:4:5 E=1:6:2 F=1:5:4 V=1:2:3
 ''',
   '''
 case cat-hard-046
-title The Hidden Collar Bell in the Bedroom
 setting flats
 area A Roof Terrace
 area B Stairwell
@@ -28610,7 +27964,6 @@ solution A=1:3:1 B=1:1:6 C=1:4:7 D=1:2:2 E=1:6:4 F=1:7:3 V=1:5:5
 ''',
   '''
 case cat-hard-047
-title The Little Feather Toy in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -28674,7 +28027,6 @@ solution A=1:5:5 B=1:6:2 C=1:3:4 D=1:1:1 E=1:7:6 F=1:4:7 V=1:2:3
 ''',
   '''
 case book-cat-07-70
-title The Little Sock in the Cafe
 setting beach
 area A Rocks
 area B Dunes
@@ -28738,7 +28090,6 @@ solution A=1:2:5 B=1:8:7 C=1:6:4 D=1:5:3 E=1:4:1 F=1:7:2 G=1:3:6 V=1:1:8
 ''',
   '''
 case cat-hard-049
-title The Hidden Sardine Tin in the Garage
 setting home_cat
 area A Garden
 area B Hall
@@ -28804,7 +28155,6 @@ solution A=1:7:6 B=1:5:2 C=1:3:3 D=1:1:4 E=1:4:1 F=1:6:5 V=1:2:7
 ''',
   '''
 case cat-hard-050
-title The Hidden Sock in the Field
 setting farm_cat
 area A Yard
 area B Barn
@@ -28865,7 +28215,6 @@ solution A=1:2:6 B=1:6:5 C=1:4:3 D=1:5:1 E=1:1:7 F=1:3:2 V=1:7:4
 ''',
   '''
 case cat-hard-051
-title The Stray Mouse in the Path
 setting park
 area A Path
 area B Playground
@@ -28926,7 +28275,6 @@ solution A=1:2:8 B=1:5:1 C=1:6:5 D=1:8:2 E=1:7:4 F=1:4:3 G=1:3:7 V=1:1:6
 ''',
   '''
 case cat-hard-052
-title The Stray Kitten in the Shop
 setting city
 area A Street
 area B Park
@@ -28993,7 +28341,6 @@ solution A=1:5:7 B=1:2:3 C=1:1:5 D=1:6:6 E=1:8:1 F=1:3:4 G=1:4:8 V=1:7:2
 ''',
   '''
 case cat-hard-053
-title The Curious Fish in the Library
 setting school
 area A Yard
 area B Hall
@@ -29061,7 +28408,6 @@ solution A=1:2:2 B=1:5:3 C=1:8:1 D=1:4:8 E=1:6:6 F=1:1:4 G=1:3:7 V=1:7:5
 ''',
   '''
 case cat-hard-054
-title The Old Ball of Wool in the Bow
 setting ship
 area A Deck
 area B Galley
@@ -29129,7 +28475,6 @@ solution A=1:7:4 B=1:3:8 C=1:8:5 D=1:6:7 E=1:1:1 F=1:5:3 G=1:2:2 V=1:4:6
 ''',
   '''
 case cat-hard-055
-title The Little Toy Bird in the Rocks
 setting beach
 area A Sand
 area B Dunes
@@ -29194,7 +28539,6 @@ solution A=1:3:6 B=1:8:3 C=1:6:1 D=1:5:4 E=1:1:2 F=1:2:8 G=1:7:7 V=1:4:5
 ''',
   '''
 case cat-hard-056
-title The Secret Collar Bell in the Greenhouse
 setting flowers
 area A Canal
 area B Canal Side
@@ -29261,7 +28605,6 @@ solution A=1:1:8 B=1:3:4 C=1:4:2 D=1:7:7 E=1:5:6 F=1:2:5 G=1:6:1 V=1:8:3
 ''',
   '''
 case book-cat-08-78
-title The Tiny Cat Treat Bag in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -29316,7 +28659,6 @@ solution A=1:5:5 B=1:2:3 C=1:6:2 D=1:3:7 E=1:7:6 F=1:1:1 V=1:4:4
 ''',
   '''
 case cat-hard-058
-title The Curious Cat Treat Bag in the Bedroom
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -29387,7 +28729,6 @@ solution A=1:8:4 B=1:2:6 C=1:7:2 D=1:3:1 E=1:6:7 F=1:5:8 G=1:4:5 V=1:1:3
 ''',
   '''
 case cat-hard-059
-title The Old Sardine Tin in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -29459,7 +28800,6 @@ solution A=1:1:2 B=1:7:8 C=1:5:7 D=1:6:3 E=1:8:5 F=1:3:4 G=1:2:6 V=1:4:1
 ''',
   '''
 case cat-hard-060
-title The Secret Sock in the Alley
 setting rooftops
 area A Bakery
 area B Alley
@@ -29525,7 +28865,6 @@ solution A=1:4:8 B=1:2:2 C=1:6:5 D=1:1:7 E=1:8:6 F=1:3:3 G=1:7:4 V=1:5:1
 ''',
   '''
 case cat-hard-061
-title The Travelling Mouse in the Bedroom
 setting home_cat
 area A Garden
 area B Hall
@@ -29603,7 +28942,6 @@ solution A=1:5:1 B=1:2:4 C=1:3:6 D=1:4:7 E=1:8:8 F=1:1:3 G=1:7:5 V=1:6:2
 ''',
   '''
 case cat-hard-062
-title The Travelling Kitten in the House
 setting farm_cat
 area A Yard
 area B Orchard
@@ -29665,7 +29003,6 @@ solution A=1:5:2 B=1:7:4 C=1:1:3 D=1:2:1 E=1:4:6 F=1:8:5 G=1:3:7 V=1:6:8
 ''',
   '''
 case cat-hard-063
-title The Mysterious Fish in the Rose Garden
 setting park
 area A Path
 area B Lawn
@@ -29729,7 +29066,6 @@ solution A=1:5:6 B=1:1:1 C=1:7:2 D=1:4:5 E=1:3:4 F=1:8:7 G=1:6:8 V=1:2:3
 ''',
   '''
 case cat-hard-064
-title The Little Ball of Wool in the Bank
 setting city
 area A Street
 area B Square
@@ -29797,7 +29133,6 @@ solution A=1:1:2 B=1:2:1 C=1:8:6 D=1:3:7 E=1:7:3 F=1:4:4 G=1:6:8 V=1:5:5
 ''',
   '''
 case cat-hard-065
-title The Tiny Toy Bird in the Gym
 setting school
 area A Yard
 area B Hall
@@ -29868,7 +29203,6 @@ solution A=1:3:8 B=1:6:2 C=1:8:4 D=1:1:3 E=1:4:7 F=1:7:1 G=1:2:6 V=1:5:5
 ''',
   '''
 case book-cat-08-79
-title The Old Sardine Tin in the Greenhouse
 setting flowers
 area A Canal
 area B Canal Side
@@ -29927,7 +29261,6 @@ solution A=1:5:3 B=1:3:6 C=1:2:7 D=1:1:4 E=1:6:5 F=1:7:1 V=1:4:2
 ''',
   '''
 case cat-hard-067
-title The Curious Feather Toy in the Sand
 setting beach
 area A Sea
 area B Pier
@@ -29988,7 +29321,6 @@ solution A=1:8:2 B=1:4:5 C=1:1:1 D=1:2:7 E=1:5:6 F=1:6:3 G=1:3:8 V=1:7:4
 ''',
   '''
 case cat-hard-068
-title The Lucky Cat Treat Bag in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -30055,7 +29387,6 @@ solution A=1:3:7 B=1:7:5 C=1:2:3 D=1:6:8 E=1:5:6 F=1:1:4 G=1:8:2 V=1:4:1
 ''',
   '''
 case cat-hard-069
-title The Little Sardine Tin in the Bistro
 setting paris
 area A Boulevard
 area B Bookshop
@@ -30125,7 +29456,6 @@ solution A=1:4:5 B=1:5:3 C=1:3:8 D=1:1:2 E=1:6:4 F=1:8:6 G=1:2:7 V=1:7:1
 ''',
   '''
 case cat-hard-070
-title The Forgotten Sock in the Stairwell
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -30197,7 +29527,6 @@ solution A=1:7:4 B=1:4:3 C=1:3:1 D=1:8:7 E=1:6:2 F=1:5:5 G=1:1:6 V=1:2:8
 ''',
   '''
 case cat-hard-071
-title The Quiet Mouse in the Cafe Room
 setting catcafe
 area A Garden
 area B Hall
@@ -30274,7 +29603,6 @@ solution A=1:5:7 B=1:4:6 C=1:3:1 D=1:2:2 E=1:7:4 F=1:1:5 G=1:6:8 V=1:8:3
 ''',
   '''
 case cat-hard-072
-title The Quiet Kitten in the Balcony
 setting rooftops
 area A Attic
 area B Alley
@@ -30337,7 +29665,6 @@ solution A=1:5:1 B=1:8:4 C=1:4:6 D=1:2:7 E=1:7:3 F=1:6:2 G=1:3:5 V=1:1:8
 ''',
   '''
 case cat-hard-073
-title The Peculiar Fish in the Garage
 setting home_cat
 area A Garden
 area B Hall
@@ -30410,7 +29737,6 @@ solution A=1:6:4 B=1:4:2 C=1:1:6 D=1:5:8 E=1:2:1 F=1:8:5 G=1:7:3 V=1:3:7
 ''',
   '''
 case book-cat-08-80
-title The Tiny Sock in the Greenhouse
 setting flowers
 area A Canal
 area B Canal Side
@@ -30478,7 +29804,6 @@ solution A=1:8:4 B=1:4:1 C=1:7:7 D=1:5:3 E=1:6:5 F=1:2:8 G=1:3:6 V=1:1:2
 ''',
   '''
 case cat-hard-075
-title The Curious Toy Bird in the Cafe
 setting park
 area A Path
 area B Cafe
@@ -30540,7 +29865,6 @@ solution A=1:5:1 B=1:6:3 C=1:2:8 D=1:3:5 E=1:4:7 F=1:8:2 G=1:1:6 V=1:7:4
 ''',
   '''
 case cat-hard-076
-title The Old Collar Bell in the Shop
 setting city
 area A Street
 area B Shop
@@ -30608,7 +29932,6 @@ solution A=1:3:1 B=1:7:6 C=1:8:3 D=1:1:5 E=1:2:2 F=1:5:7 G=1:6:4 V=1:4:8
 ''',
   '''
 case cat-hard-077
-title The Mysterious Feather Toy in the Yard
 setting school
 area A Yard
 area B Hall
@@ -30679,7 +30002,6 @@ solution A=1:7:3 B=1:6:4 C=1:3:2 D=1:8:5 E=1:4:7 F=1:5:6 G=1:1:8 V=1:2:1
 ''',
   '''
 case cat-hard-078
-title The Peculiar Cat Treat Bag in the Bow
 setting ship
 area A Deck
 area B Bridge
@@ -30751,7 +30073,6 @@ solution A=1:2:5 B=1:1:8 C=1:6:2 D=1:5:3 E=1:3:4 F=1:4:1 G=1:7:6 V=1:8:7
 ''',
   '''
 case cat-hard-079
-title The Tiny Sardine Tin in the Cafe
 setting beach
 area A Rocks
 area B Pier
@@ -30811,7 +30132,6 @@ solution A=1:3:7 B=1:6:8 C=1:7:4 D=1:8:1 E=1:5:3 F=1:4:6 G=1:2:2 V=1:1:5
 ''',
   '''
 case cat-hard-080
-title The Old Sock in the Greenhouse
 setting flowers
 area A Canal
 area B Canal Side
@@ -30877,7 +30197,6 @@ solution A=1:5:1 B=1:1:8 C=1:6:3 D=1:4:6 E=1:7:4 F=1:8:2 G=1:3:5 V=1:2:7
 ''',
   '''
 case cat-hard-081
-title The Silent Mouse in the Terrace
 setting paris
 area A Boulevard
 area B Plaza
@@ -30944,7 +30263,6 @@ solution A=1:4:6 B=1:6:8 C=1:8:2 D=1:7:7 E=1:2:5 F=1:5:1 G=1:3:3 V=1:1:4
 ''',
   '''
 case cat-hard-082
-title The Silent Kitten in the Cellar
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -31015,7 +30333,6 @@ solution A=1:6:8 B=1:5:3 C=1:1:2 D=1:4:4 E=1:8:1 F=1:2:6 G=1:3:5 V=1:7:7
 ''',
   '''
 case book-cat-09-88
-title The Curious Cat Treat Bag in the Bistro
 setting paris
 area A Boulevard
 area B Bookshop
@@ -31077,7 +30394,6 @@ solution A=1:2:6 B=1:4:5 C=1:7:7 D=1:3:3 E=1:5:1 F=1:6:4 V=1:1:2
 ''',
   '''
 case cat-hard-084
-title The Curious Ball of Wool in the Bakery
 setting rooftops
 area A Alley
 area B Roofs
@@ -31139,7 +30455,6 @@ solution A=1:4:3 B=1:1:5 C=1:3:1 D=1:8:4 E=1:7:2 F=1:5:6 G=1:2:8 V=1:6:7
 ''',
   '''
 case cat-hard-085
-title The Mysterious Toy Bird in the Living Room
 setting home_cat
 area A Garden
 area B Hall
@@ -31213,7 +30528,6 @@ solution A=1:8:1 B=1:2:6 C=1:3:4 D=1:5:5 E=1:7:7 F=1:4:3 G=1:1:8 V=1:6:2
 ''',
   '''
 case cat-hard-086
-title The Little Collar Bell in the Field
 setting farm_cat
 area A Yard
 area B Pond
@@ -31278,7 +30592,6 @@ solution A=1:8:1 B=1:4:7 C=1:3:8 D=1:5:6 E=1:6:3 F=1:7:2 G=1:1:4 V=1:2:5
 ''',
   '''
 case cat-hard-087
-title The Peculiar Feather Toy in the Path
 setting park
 area A Path
 area B Lawn
@@ -31337,7 +30650,6 @@ solution A=1:2:3 B=1:6:6 C=1:4:4 D=1:1:2 E=1:8:8 F=1:5:5 G=1:7:7 V=1:3:1
 ''',
   '''
 case cat-hard-088
-title The Precious Cat Treat Bag in the Cafe
 setting city
 area A Street
 area B Shop
@@ -31408,7 +30720,6 @@ solution A=1:6:7 B=1:7:5 C=1:1:1 D=1:4:4 E=1:5:6 F=1:8:2 G=1:2:8 V=1:3:3
 ''',
   '''
 case cat-hard-089
-title The Curious Sardine Tin in the Yard
 setting school
 area A Yard
 area B Hall
@@ -31478,7 +30789,6 @@ solution A=1:8:4 B=1:2:1 C=1:6:3 D=1:7:7 E=1:4:8 F=1:1:2 G=1:3:6 V=1:5:5
 ''',
   '''
 case cat-hard-090
-title The Little Sock in the Deck
 setting ship
 area A Deck
 area B Cabin
@@ -31547,7 +30857,6 @@ solution A=1:1:3 B=1:3:4 C=1:8:2 D=1:6:1 E=1:7:7 F=1:4:6 G=1:5:5 V=1:2:8
 ''',
   '''
 case cat-hard-091
-title The Cosy Mouse in the Rocks
 setting beach
 area A Cafe
 area B Dunes
@@ -31607,7 +30916,6 @@ solution A=1:3:5 B=1:6:8 C=1:5:2 D=1:4:6 E=1:8:7 F=1:1:1 G=1:7:4 V=1:2:3
 ''',
   '''
 case book-cat-09-89
-title The Curious Sardine Tin in the Bistro
 setting paris
 area A Boulevard
 area B Kiosk Corner
@@ -31675,7 +30983,6 @@ solution A=1:6:7 B=1:3:6 C=1:5:4 D=1:1:1 E=1:4:5 F=1:8:3 G=1:2:8 V=1:7:2
 ''',
   '''
 case cat-hard-093
-title The Treasured Fish in the Bakery
 setting paris
 area A Boulevard
 area B Plaza
@@ -31744,7 +31051,6 @@ solution A=1:7:3 B=1:2:5 C=1:1:1 D=1:5:2 E=1:8:6 F=1:3:8 G=1:6:4 V=1:4:7
 ''',
   '''
 case cat-hard-094
-title The Peculiar Ball of Wool in the Cellar
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -31815,7 +31121,6 @@ solution A=1:3:7 B=1:2:1 C=1:5:3 D=1:7:8 E=1:4:6 F=1:1:5 G=1:8:4 V=1:6:2
 ''',
   '''
 case cat-hard-095
-title The Precious Toy Bird in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -31887,7 +31192,6 @@ solution A=1:4:4 B=1:1:3 C=1:3:6 D=1:2:5 E=1:8:2 F=1:5:8 G=1:6:1 V=1:7:7
 ''',
   '''
 case cat-hard-096
-title The Tiny Collar Bell in the Alley
 setting rooftops
 area A Balcony
 area B Roofs
@@ -31950,7 +31254,6 @@ solution A=1:1:3 B=1:2:1 C=1:6:2 D=1:3:7 E=1:8:6 F=1:7:4 G=1:4:8 V=1:5:5
 ''',
   '''
 case cat-hard-097
-title The Precious Feather Toy in the Kitchen
 setting home_cat
 area A Garden
 area B Hall
@@ -32027,7 +31330,6 @@ solution A=1:5:5 B=1:3:1 C=1:7:7 D=1:8:6 E=1:2:2 F=1:6:4 G=1:4:8 V=1:1:3
 ''',
   '''
 case cat-hard-098
-title The Treasured Cat Treat Bag in the Field
 setting farm_cat
 area A Yard
 area B Barn
@@ -32092,7 +31394,6 @@ solution A=1:1:8 B=1:2:6 C=1:4:1 D=1:7:4 E=1:3:3 F=1:6:7 G=1:8:2 V=1:5:5
 ''',
   '''
 case cat-hard-099
-title The Peculiar Sardine Tin in the Cafe
 setting park
 area A Path
 area B Playground
@@ -32156,7 +31457,6 @@ solution A=1:3:1 B=1:2:4 C=1:7:8 D=1:8:7 E=1:5:3 F=1:4:6 G=1:6:5 V=1:1:2
 ''',
   '''
 case cat-hard-100
-title The Tiny Sock in the Square
 setting city
 area A Street
 area B Square
@@ -32220,7 +31520,6 @@ solution A=1:2:1 B=1:1:8 C=1:4:2 D=1:3:3 E=1:8:4 F=1:7:6 G=1:5:7 V=1:6:5
 ''',
   '''
 case book-cat-09-90
-title The Curious Sock in the Bookshop
 setting paris
 area A Boulevard
 area B Plaza
@@ -32289,7 +31588,6 @@ solution A=1:5:4 B=1:2:7 C=1:8:6 D=1:4:2 E=1:7:1 F=1:1:3 G=1:6:5 V=1:3:8
 ''',
   '''
 case cat-hard-102
-title The Smallest Kitten in the Cabin
 setting ship
 area A Bow
 area B Bridge
@@ -32353,7 +31651,6 @@ solution A=1:2:4 B=2:1:4 C=1:4:3 D=1:1:2 E=2:4:3 F=1:3:1 G=2:2:1 V=2:3:2
 ''',
   '''
 case cat-hard-103
-title The Favourite Fish in the Sand
 setting beach
 area A Dunes
 area B Sand
@@ -32409,7 +31706,6 @@ solution A=2:1:4 B=2:3:1 C=1:4:4 D=2:2:3 E=1:2:1 F=1:1:2 G=2:4:2 V=1:3:3
 ''',
   '''
 case cat-hard-104
-title The Peculiar Ball of Wool in the Potting Shed
 setting flowers
 area A Canal
 area B Tea Garden
@@ -32467,7 +31763,6 @@ solution A=2:1:3 B=1:1:1 C=2:4:1 D=2:3:2 E=2:2:4 F=1:3:3 G=1:2:2 V=1:4:4
 ''',
   '''
 case cat-hard-105
-title The Precious Toy Bird in the Bakery
 setting paris
 area A Bakery
 area B Boulevard
@@ -32533,7 +31828,6 @@ solution A=2:4:1 B=1:2:4 C=2:3:3 D=2:2:4 E=2:1:2 F=1:4:1 G=1:1:2 V=1:3:3
 ''',
   '''
 case cat-hard-106
-title The Curious Collar Bell in the Cellar
 setting flats
 area A Living Room
 area B Courtyard
@@ -32602,7 +31896,6 @@ solution A=2:4:2 B=2:2:3 C=1:1:3 D=1:3:4 E=2:3:4 F=1:4:2 G=1:2:1 V=2:1:1
 ''',
   '''
 case cat-hard-107
-title The Treasured Feather Toy in the Kitchen
 setting catcafe
 area A Cafe Room
 area B Garden
@@ -32670,7 +31963,6 @@ solution A=1:4:4 B=2:3:4 C=1:1:2 D=2:4:1 E=1:3:1 F=1:2:3 G=2:2:2 V=2:1:3
 ''',
   '''
 case cat-hard-108
-title The Favourite Cat Treat Bag in the Bakery
 setting rooftops
 area A Roofs
 area B Attic
@@ -32726,7 +32018,6 @@ solution A=2:4:4 B=2:3:3 C=1:2:3 D=2:1:1 E=1:1:4 F=2:2:2 G=1:4:2 V=1:3:1
 ''',
   '''
 case book-cat-10-98
-title The Mysterious Cat Treat Bag in the Cellar
 setting flats
 area A Roof Terrace
 area B Stairwell
@@ -32790,7 +32081,6 @@ solution A=1:2:2 B=1:3:1 C=1:4:6 D=1:5:4 E=1:1:7 F=1:7:3 V=1:6:5
 ''',
   '''
 case cat-hard-110
-title The Curious Sock in the House
 setting farm_cat
 area A Yard
 area B Barn
@@ -32852,7 +32142,6 @@ solution A=2:1:2 B=1:4:2 C=2:2:4 D=1:3:4 E=2:3:1 F=1:2:3 G=1:1:1 V=2:4:3
 ''',
   '''
 case cat-hard-111
-title The Missing Mouse in the Cafe
 setting park
 area A Cafe
 area B Rose Garden
@@ -32910,7 +32199,6 @@ solution A=2:1:4 B=1:1:4 C=2:3:3 D=2:2:2 E=1:2:1 F=1:4:3 G=2:4:1 V=1:3:2
 ''',
   '''
 case cat-hard-112
-title The Missing Kitten in the Shop
 setting city
 area A Street
 area B Cafe
@@ -32974,7 +32262,6 @@ solution A=1:3:4 B=2:4:2 C=2:1:1 D=1:2:1 E=2:3:3 F=2:2:4 G=1:4:2 V=1:1:3
 ''',
   '''
 case cat-hard-113
-title The Beloved Fish in the Yard
 setting school
 area A Yard
 area B Gym
@@ -33043,7 +32330,6 @@ solution A=2:1:3 B=1:1:2 C=1:2:1 D=1:4:3 E=1:3:4 F=2:3:4 G=2:4:2 V=2:2:1
 ''',
   '''
 case cat-hard-114
-title The Precious Ball of Wool in the Bow
 setting ship
 area A Bridge
 area B Bow
@@ -33109,7 +32395,6 @@ solution A=2:2:2 B=1:3:4 C=2:3:3 D=1:1:2 E=1:4:3 F=1:2:1 G=2:4:1 V=2:1:4
 ''',
   '''
 case cat-hard-115
-title The Treasured Toy Bird in the Cafe
 setting beach
 area A Dunes
 area B Sea
@@ -33168,7 +32453,6 @@ solution A=1:2:4 B=2:1:3 C=1:1:3 D=1:4:1 E=1:3:2 F=2:2:2 G=2:4:1 V=2:3:4
 ''',
   '''
 case cat-hard-116
-title The Peculiar Collar Bell in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -33228,7 +32512,6 @@ solution A=2:2:4 B=1:4:2 C=2:1:2 D=2:4:1 E=1:3:4 F=1:2:3 G=2:3:3 V=1:1:1
 ''',
   '''
 case cat-hard-117
-title The Favourite Feather Toy in the Kiosk Corner
 setting paris
 area A Kiosk Corner
 area B Bakery
@@ -33292,7 +32575,6 @@ solution A=2:3:3 B=2:1:4 C=1:1:4 D=2:4:2 E=1:4:1 F=1:2:3 G=1:3:2 V=2:2:1
 ''',
   '''
 case book-cat-10-99
-title The Peculiar Sardine Tin in the Cellar
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -33362,7 +32644,6 @@ solution A=1:7:6 B=1:6:8 C=1:3:4 D=1:2:1 E=1:4:2 F=1:5:7 G=1:8:5 V=1:1:3
 ''',
   '''
 case cat-hard-119
-title The Treasured Sardine Tin in the Kitchen
 setting catcafe
 area A Cafe Room
 area B Kitchen
@@ -33429,7 +32710,6 @@ solution A=1:1:3 B=2:3:4 C=1:3:4 D=2:1:2 E=2:4:1 F=1:4:1 G=1:2:2 V=2:2:3
 ''',
   '''
 case cat-hard-120
-title The Mysterious Sock in the Attic
 setting rooftops
 area A Attic
 area B Balcony
@@ -33487,7 +32767,6 @@ solution A=2:2:1 B=2:3:2 C=1:2:3 D=2:1:4 E=1:1:4 F=2:4:3 G=1:3:1 V=1:4:2
 ''',
   '''
 case cat-hard-121
-title The Lost Mouse in the Landing
 setting home_cat
 area A Kitchen
 area B Garden
@@ -33556,7 +32835,6 @@ solution A=1:4:4 B=2:1:2 C=1:1:1 D=1:2:2 E=2:2:4 F=2:4:1 G=1:3:3 V=2:3:3
 ''',
   '''
 case cat-hard-122
-title The Lost Kitten in the Barn
 setting farm_cat
 area A Yard
 area B House
@@ -33621,7 +32899,6 @@ solution A=2:3:1 B=1:1:1 C=2:2:4 D=1:4:3 E=1:2:2 F=2:4:2 G=1:3:4 V=2:1:3
 ''',
   '''
 case cat-hard-123
-title The Special Fish in the Lawn
 setting park
 area A Rose Garden
 area B Path
@@ -33680,7 +32957,6 @@ solution A=1:1:2 B=2:1:3 C=1:3:4 D=2:3:4 E=1:4:1 F=2:2:1 G=2:4:2 V=1:2:3
 ''',
   '''
 case cat-hard-124
-title The Treasured Ball of Wool in the Park
 setting city
 area A Square
 area B Cafe
@@ -33747,7 +33023,6 @@ solution A=1:1:3 B=1:3:2 C=2:4:3 D=1:4:4 E=2:3:2 F=2:1:1 G=2:2:4 V=1:2:1
 ''',
   '''
 case cat-hard-125
-title The Favourite Toy Bird in the Library
 setting school
 area A Gym
 area B Canteen
@@ -33812,7 +33087,6 @@ solution A=1:2:4 B=2:1:4 C=2:2:2 D=2:3:1 E=1:3:1 F=1:1:2 G=2:4:3 V=1:4:3
 ''',
   '''
 case cat-hard-126
-title The Peculiar Collar Bell in the Bow
 setting ship
 area A Bridge
 area B Deck
@@ -33881,7 +33155,6 @@ solution A=2:4:2 B=1:4:3 C=1:2:1 D=2:2:3 E=2:1:1 F=1:1:4 G=2:3:4 V=1:3:2
 ''',
   '''
 case book-cat-10-100
-title The Mysterious Sock in the Courtyard
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -33955,7 +33228,6 @@ solution A=1:1:4 B=1:3:6 C=1:5:7 D=1:6:5 E=1:8:8 F=1:7:1 G=1:2:3 V=1:4:2
 ''',
   '''
 case cat-hard-128
-title The Unlucky Cat Treat Bag in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -34014,7 +33286,6 @@ solution A=2:2:2 B=2:3:4 C=2:1:3 D=1:1:3 E=1:2:2 F=1:3:1 G=1:4:4 V=2:4:1
 ''',
   '''
 case cat-hard-129
-title The Treasured Sardine Tin in the Bistro
 setting paris
 area A Kiosk Corner
 area B Plaza
@@ -34074,7 +33345,6 @@ solution A=1:4:2 B=1:1:1 C=2:4:3 D=1:2:4 E=2:3:4 F=2:2:1 G=2:1:2 V=1:3:3
 ''',
   '''
 case cat-hard-130
-title The Peculiar Sock in the Laundry
 setting flats
 area A Courtyard
 area B Cellar
@@ -34144,7 +33414,6 @@ solution A=1:2:4 B=2:4:4 C=2:3:2 D=1:1:1 E=2:2:3 F=1:3:3 G=2:1:1 V=1:4:2
 ''',
   '''
 case cat-hard-131
-title The Hidden Mouse in the Play Room
 setting catcafe
 area A Kitchen
 area B Garden
@@ -34211,7 +33480,6 @@ solution A=2:4:2 B=2:1:1 C=1:4:2 D=1:3:1 E=1:2:4 F=1:1:3 G=2:3:3 V=2:2:4
 ''',
   '''
 case cat-hard-132
-title The Hidden Kitten in the Alley
 setting rooftops
 area A Attic
 area B Balcony
@@ -34270,7 +33538,6 @@ solution A=2:3:4 B=1:4:2 C=1:2:1 D=2:2:3 E=1:1:3 F=2:1:2 G=2:4:1 V=1:3:4
 ''',
   '''
 case cat-hard-133
-title The Wonderful Fish in the Garden
 setting home_cat
 area A Living Room
 area B Garden
@@ -34340,7 +33607,6 @@ solution A=1:1:4 B=2:1:4 C=1:2:2 D=2:4:3 E=2:3:2 F=1:3:1 G=1:4:3 V=2:2:1
 ''',
   '''
 case cat-hard-134
-title The Favourite Ball of Wool in the House
 setting farm_cat
 area A Yard
 area B Barn
@@ -34401,7 +33667,6 @@ solution A=2:4:4 B=2:2:1 C=1:1:4 D=2:1:3 E=1:3:3 F=2:3:2 G=1:2:2 V=1:4:1
 ''',
   '''
 case book-cat-11-107
-title The Peculiar Feather Toy in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -34464,7 +33729,6 @@ solution A=1:2:4 B=1:4:2 C=1:3:5 D=1:1:1 E=1:6:6 F=1:7:3 V=1:5:7
 ''',
   '''
 case cat-hard-136
-title The Precious Collar Bell in the Street
 setting city
 area A Street
 area B Shop
@@ -34520,7 +33784,6 @@ solution A=1:6:3 B=1:3:1 C=1:1:2 D=1:4:8 E=1:2:5 V=1:5:4
 ''',
   '''
 case cat-hard-137
-title The Special Feather Toy in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -34579,7 +33842,6 @@ solution A=1:4:8 B=1:6:5 C=1:5:3 D=1:1:4 E=1:3:7 V=1:2:6
 ''',
   '''
 case cat-hard-138
-title The Wonderful Cat Treat Bag in the Deck
 setting ship
 area A Deck
 area B Bridge
@@ -34639,7 +33901,6 @@ solution A=1:4:3 B=1:3:4 C=1:2:7 D=1:1:2 E=1:6:6 V=1:5:8
 ''',
   '''
 case cat-hard-139
-title The Favourite Sardine Tin in the Sand
 setting beach
 area A Sand
 area B Rocks
@@ -34688,7 +33949,6 @@ solution A=1:4:2 B=1:2:7 C=1:5:5 D=1:6:6 E=1:1:1 V=1:3:8
 ''',
   '''
 case cat-hard-140
-title The Precious Sock in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -34745,7 +34005,6 @@ solution A=1:6:8 B=1:2:5 C=1:1:6 D=1:3:2 E=1:5:1 V=1:4:7
 ''',
   '''
 case cat-hard-141
-title The Secret Mouse in the Bakery
 setting paris
 area A Boulevard
 area B Bookshop
@@ -34796,7 +34055,6 @@ solution A=1:6:1 B=1:1:3 C=1:3:5 D=1:5:4 E=1:4:7 V=1:2:2
 ''',
   '''
 case cat-hard-142
-title The Secret Kitten in the Courtyard
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -34857,7 +34115,6 @@ solution A=1:1:4 B=1:4:8 C=1:5:5 D=1:3:2 E=1:6:1 V=1:2:3
 ''',
   '''
 case cat-hard-143
-title The Lucky Fish in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -34919,7 +34176,6 @@ solution A=1:6:5 B=1:2:1 C=1:1:7 D=1:3:3 E=1:4:4 V=1:5:2
 ''',
   '''
 case book-cat-11-108
-title The Peculiar Cat Treat Bag in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -34982,7 +34238,6 @@ solution A=1:2:3 B=1:3:4 C=1:1:5 D=1:5:2 E=1:7:6 F=1:6:1 V=1:4:7
 ''',
   '''
 case cat-hard-145
-title The Special Toy Bird in the Living Room
 setting home_cat
 area A Garden
 area B Hall
@@ -35042,7 +34297,6 @@ solution A=1:5:6 B=1:1:5 C=1:2:1 D=1:6:4 E=1:4:8 V=1:3:2
 ''',
   '''
 case cat-hard-146
-title The Treasured Collar Bell in the Orchard
 setting farm_cat
 area A Yard
 area B Barn
@@ -35098,7 +34352,6 @@ solution A=1:4:5 B=1:3:6 C=1:5:4 D=1:6:2 E=1:2:3 V=1:1:1
 ''',
   '''
 case cat-hard-147
-title The Enchanted Feather Toy in the Path
 setting park
 area A Path
 area B Cafe
@@ -35148,7 +34401,6 @@ solution A=1:5:7 B=1:2:4 C=1:3:2 D=1:4:6 E=1:6:5 V=1:1:3
 ''',
   '''
 case cat-hard-148
-title The Lucky Cat Treat Bag in the Shop
 setting city
 area A Street
 area B Shop
@@ -35207,7 +34459,6 @@ solution A=1:4:7 B=1:1:8 C=1:2:1 D=1:6:6 E=1:5:2 V=1:3:3
 ''',
   '''
 case cat-hard-149
-title The Special Sardine Tin in the Yard
 setting school
 area A Yard
 area B Hall
@@ -35263,7 +34514,6 @@ solution A=1:3:7 B=1:4:1 C=1:2:8 D=1:5:6 E=1:6:5 V=1:1:4
 ''',
   '''
 case cat-hard-150
-title The Treasured Sock in the Cabin
 setting ship
 area A Deck
 area B Bridge
@@ -35324,7 +34574,6 @@ solution A=1:3:3 B=1:4:1 C=1:1:6 D=1:2:8 E=1:6:2 V=1:5:4
 ''',
   '''
 case cat-hard-151
-title The Forgotten Mouse in the Cafe
 setting beach
 area A Rocks
 area B Pier
@@ -35376,7 +34625,6 @@ solution A=1:4:5 B=1:2:6 C=1:5:3 D=1:1:7 E=1:6:2 V=1:3:4
 ''',
   '''
 case cat-hard-152
-title The Forgotten Kitten in the Greenhouse
 setting flowers
 area A Canal
 area B Canal Side
@@ -35432,7 +34680,6 @@ solution A=1:2:6 B=1:3:1 C=1:4:3 D=1:1:7 E=1:6:2 V=1:5:8
 ''',
   '''
 case book-cat-11-109
-title The Peculiar Sardine Tin in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -35506,7 +34753,6 @@ solution A=1:5:5 B=1:3:7 C=1:2:3 D=1:1:1 E=1:8:6 F=1:7:2 G=1:6:4 V=1:4:8
 ''',
   '''
 case cat-hard-154
-title The Special Ball of Wool in the Stairwell
 setting flats
 area A Roof Terrace
 area B Stairwell
@@ -35563,7 +34809,6 @@ solution A=1:1:4 B=1:5:8 C=1:6:6 D=1:4:7 E=1:2:3 V=1:3:1
 ''',
   '''
 case cat-hard-155
-title The Wonderful Toy Bird in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -35624,7 +34869,6 @@ solution A=1:1:1 B=1:3:4 C=1:4:5 D=1:2:2 E=1:5:7 V=1:6:8
 ''',
   '''
 case cat-hard-156
-title The Favourite Collar Bell in the Attic
 setting rooftops
 area A Back Yard
 area B Attic
@@ -35677,7 +34921,6 @@ solution A=1:3:6 B=1:4:7 C=1:1:4 D=1:2:5 E=1:6:3 V=1:5:1
 ''',
   '''
 case cat-hard-157
-title The Enchanted Feather Toy in the Hall
 setting home_cat
 area A Garden
 area B Hall
@@ -35734,7 +34977,6 @@ solution A=1:1:5 B=1:6:7 C=1:4:6 D=1:5:1 E=1:3:8 V=1:2:4
 ''',
   '''
 case cat-hard-158
-title The Unlucky Cat Treat Bag in the Yard
 setting farm_cat
 area A Yard
 area B Orchard
@@ -35786,7 +35028,6 @@ solution A=1:4:1 B=1:1:6 C=1:2:5 D=1:6:8 E=1:3:4 V=1:5:7
 ''',
   '''
 case cat-hard-159
-title The Little Sardine Tin in the Path
 setting park
 area A Path
 area B Playground
@@ -35834,7 +35075,6 @@ solution A=1:5:2 B=1:4:5 C=1:6:1 D=1:1:3 E=1:3:7 V=1:2:4
 ''',
   '''
 case cat-hard-160
-title The Favourite Sock in the Cafe
 setting city
 area A Street
 area B Square
@@ -35893,7 +35133,6 @@ solution A=1:5:2 B=1:2:1 C=1:3:8 D=1:6:6 E=1:4:5 V=1:1:7
 ''',
   '''
 case book-cat-11-110
-title The Peculiar Sock in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -35966,7 +35205,6 @@ solution A=1:8:3 B=1:5:7 C=1:6:1 D=1:7:5 E=1:2:2 F=1:4:8 G=1:3:6 V=1:1:4
 ''',
   '''
 case cat-hard-162
-title The Old Kitten in the Galley
 setting ship
 area A Deck
 area B Bow
@@ -36028,7 +35266,6 @@ solution A=1:6:6 B=1:1:2 C=1:5:7 D=1:2:4 E=1:4:5 V=1:3:3
 ''',
   '''
 case cat-hard-163
-title The Enchanted Fish in the Dunes
 setting beach
 area A Cafe
 area B Sand
@@ -36080,7 +35317,6 @@ solution A=1:2:1 B=1:1:3 C=1:4:6 D=1:3:4 E=1:6:2 V=1:5:5
 ''',
   '''
 case cat-hard-164
-title The Last Ball of Wool in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -36135,7 +35371,6 @@ solution A=1:1:4 B=1:6:8 C=1:2:7 D=1:4:6 E=1:5:3 V=1:3:1
 ''',
   '''
 case cat-hard-165
-title The Lucky Toy Bird in the Plaza
 setting paris
 area A Boulevard
 area B Bistro
@@ -36187,7 +35422,6 @@ solution A=1:3:8 B=1:5:7 C=1:2:4 D=1:6:3 E=1:4:1 V=1:1:6
 ''',
   '''
 case cat-hard-166
-title The Beloved Collar Bell in the Living Room
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -36245,7 +35479,6 @@ solution A=1:3:3 B=1:4:1 C=1:2:4 D=1:5:8 E=1:6:7 V=1:1:2
 ''',
   '''
 case cat-hard-167
-title The Magic Feather Toy in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -36306,7 +35539,6 @@ solution A=1:5:8 B=1:1:4 C=1:2:5 D=1:4:2 E=1:3:6 V=1:6:1
 ''',
   '''
 case cat-hard-168
-title The Enchanted Cat Treat Bag in the Roofs
 setting rooftops
 area A Attic
 area B Roofs
@@ -36359,7 +35591,6 @@ solution A=1:1:6 B=1:4:8 C=1:5:4 D=1:2:3 E=1:6:2 V=1:3:7
 ''',
   '''
 case cat-hard-169
-title The Magic Sardine Tin in the Living Room
 setting home_cat
 area A Garden
 area B Hall
@@ -36433,7 +35664,6 @@ solution A=1:5:1 B=1:7:7 C=1:3:8 D=1:2:5 E=1:1:4 F=1:6:6 G=1:8:3 V=1:4:2
 ''',
   '''
 case book-cat-12-117
-title The Precious Feather Toy in the Balcony
 setting rooftops
 area A Balcony
 area B Bakery
@@ -36494,7 +35724,6 @@ solution A=1:2:4 B=1:7:6 C=1:1:3 D=1:5:1 E=1:6:7 F=1:4:2 V=1:3:5
 ''',
   '''
 case cat-hard-171
-title The Little Mouse in the Playground
 setting park
 area A Path
 area B Cafe
@@ -36552,7 +35781,6 @@ solution A=1:4:7 B=1:6:2 C=1:8:6 D=1:2:3 E=1:1:5 F=1:5:8 G=1:7:1 V=1:3:4
 ''',
   '''
 case cat-hard-172
-title The Little Kitten in the Street
 setting city
 area A Street
 area B Bank
@@ -36618,7 +35846,6 @@ solution A=1:1:4 B=1:4:1 C=1:8:7 D=1:7:5 E=1:3:8 F=1:5:2 G=1:2:6 V=1:6:3
 ''',
   '''
 case cat-hard-173
-title The Magic Fish in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -36689,7 +35916,6 @@ solution A=1:1:4 B=1:2:7 C=1:7:5 D=1:5:3 E=1:6:1 F=1:8:6 G=1:4:2 V=1:3:8
 ''',
   '''
 case cat-hard-174
-title The Unlucky Ball of Wool in the Bow
 setting ship
 area A Deck
 area B Bridge
@@ -36761,7 +35987,6 @@ solution A=1:5:4 B=1:4:5 C=1:2:2 D=1:7:7 E=1:1:3 F=1:3:8 G=1:8:1 V=1:6:6
 ''',
   '''
 case cat-hard-175
-title The Unlucky Toy Bird in the Rocks
 setting beach
 area A Dunes
 area B Pier
@@ -36822,7 +36047,6 @@ solution A=1:3:6 B=1:8:3 C=1:1:7 D=1:6:5 E=1:2:2 F=1:4:4 G=1:5:8 V=1:7:1
 ''',
   '''
 case cat-hard-176
-title The Special Collar Bell in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -36885,7 +36109,6 @@ solution A=1:3:7 B=1:2:1 C=1:8:6 D=1:4:5 E=1:5:2 F=1:6:3 G=1:7:4 V=1:1:8
 ''',
   '''
 case cat-hard-177
-title The Enchanted Feather Toy in the Kiosk Corner
 setting paris
 area A Boulevard
 area B Kiosk Corner
@@ -36957,7 +36180,6 @@ solution A=1:3:4 B=1:8:8 C=1:1:3 D=1:7:2 E=1:5:1 F=1:4:5 G=1:6:7 V=1:2:6
 ''',
   '''
 case cat-hard-178
-title The Magic Cat Treat Bag in the Bedroom
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -37029,7 +36251,6 @@ solution A=1:6:1 B=1:5:2 C=1:3:6 D=1:7:5 E=1:2:8 F=1:8:3 G=1:1:4 V=1:4:7
 ''',
   '''
 case book-cat-12-118
-title The Precious Cat Treat Bag in the Balcony
 setting rooftops
 area A Roofs
 area B Balcony
@@ -37095,7 +36316,6 @@ solution A=1:3:7 B=1:7:4 C=1:1:5 D=1:2:3 E=1:8:8 F=1:4:1 G=1:6:6 V=1:5:2
 ''',
   '''
 case cat-hard-180
-title The Special Sock in the Back Yard
 setting rooftops
 area A Attic
 area B Balcony
@@ -37157,7 +36377,6 @@ solution A=1:6:3 B=1:7:6 C=1:5:4 D=1:3:7 E=1:4:5 F=1:8:8 G=1:1:1 V=1:2:2
 ''',
   '''
 case cat-hard-181
-title The Tiny Mouse in the Garage
 setting home_cat
 area A Garden
 area B Hall
@@ -37231,7 +36450,6 @@ solution A=1:8:8 B=1:2:3 C=1:6:4 D=1:7:6 E=1:4:1 F=1:3:7 G=1:1:2 V=1:5:5
 ''',
   '''
 case cat-hard-182
-title The Tiny Kitten in the Orchard
 setting farm_cat
 area A Yard
 area B Field
@@ -37298,7 +36516,6 @@ solution A=1:1:6 B=1:3:5 C=1:5:3 D=1:2:8 E=1:4:2 F=1:7:7 G=1:6:1 V=1:8:4
 ''',
   '''
 case cat-hard-183
-title The Vanishing Fish in the Rose Garden
 setting park
 area A Path
 area B Pond
@@ -37358,7 +36575,6 @@ solution A=1:4:2 B=1:8:1 C=1:3:4 D=1:5:6 E=1:2:3 F=1:1:5 G=1:7:7 V=1:6:8
 ''',
   '''
 case cat-hard-184
-title The Enchanted Ball of Wool in the Square
 setting city
 area A Street
 area B Shop
@@ -37423,7 +36639,6 @@ solution A=1:8:6 B=1:4:3 C=1:3:5 D=1:1:8 E=1:6:1 F=1:7:4 G=1:5:2 V=1:2:7
 ''',
   '''
 case cat-hard-185
-title The Enchanted Toy Bird in the Library
 setting school
 area A Yard
 area B Hall
@@ -37494,7 +36709,6 @@ solution A=1:1:2 B=1:2:5 C=1:5:8 D=1:7:1 E=1:6:6 F=1:4:3 G=1:8:4 V=1:3:7
 ''',
   '''
 case cat-hard-186
-title The Wonderful Collar Bell in the Bow
 setting ship
 area A Deck
 area B Cabin
@@ -37567,7 +36781,6 @@ solution A=1:4:3 B=1:6:7 C=1:8:5 D=1:2:4 E=1:7:1 F=1:1:2 G=1:5:6 V=1:3:8
 ''',
   '''
 case book-cat-12-119
-title The Treasured Sardine Tin in the Balcony
 setting rooftops
 area A Attic
 area B Bakery
@@ -37627,7 +36840,6 @@ solution A=1:3:8 B=1:6:5 C=1:2:7 D=1:7:4 E=1:8:1 F=1:1:6 G=1:4:3 V=1:5:2
 ''',
   '''
 case cat-hard-188
-title The Last Cat Treat Bag in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -37694,7 +36906,6 @@ solution A=1:8:4 B=1:6:3 C=1:7:2 D=1:4:1 E=1:5:6 F=1:2:7 G=1:1:5 V=1:3:8
 ''',
   '''
 case cat-hard-189
-title The Forgotten Sardine Tin in the Plaza
 setting paris
 area A Boulevard
 area B Bakery
@@ -37762,7 +36973,6 @@ solution A=1:4:1 B=1:1:6 C=1:8:3 D=1:3:4 E=1:7:8 F=1:5:2 G=1:2:5 V=1:6:7
 ''',
   '''
 case cat-hard-190
-title The Wonderful Sock in the Bedroom
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -37838,7 +37048,6 @@ solution A=1:5:1 B=1:4:2 C=1:3:5 D=1:2:4 E=1:1:8 F=1:6:6 G=1:7:7 V=1:8:3
 ''',
   '''
 case cat-hard-191
-title The Curious Mouse in the Cafe Room
 setting catcafe
 area A Garden
 area B Hall
@@ -37911,7 +37120,6 @@ solution A=1:5:1 B=1:7:7 C=1:2:3 D=1:3:6 E=1:6:4 F=1:1:2 G=1:4:8 V=1:8:5
 ''',
   '''
 case cat-hard-192
-title The Curious Kitten in the Back Yard
 setting rooftops
 area A Balcony
 area B Roofs
@@ -37973,7 +37181,6 @@ solution A=1:1:7 B=1:5:2 C=1:3:3 D=1:2:8 E=1:6:4 F=1:4:5 G=1:7:6 V=1:8:1
 ''',
   '''
 case cat-hard-193
-title The Midnight Fish in the Hall
 setting home_cat
 area A Garden
 area B Hall
@@ -38049,7 +37256,6 @@ solution A=1:1:5 B=1:8:6 C=1:5:1 D=1:7:8 E=1:2:7 F=1:6:4 G=1:3:2 V=1:4:3
 ''',
   '''
 case cat-hard-194
-title The Enchanted Ball of Wool in the Barn
 setting farm_cat
 area A Yard
 area B Field
@@ -38114,7 +37320,6 @@ solution A=1:7:1 B=1:8:7 C=1:1:4 D=1:3:2 E=1:4:8 F=1:5:3 G=1:2:6 V=1:6:5
 ''',
   '''
 case cat-hard-195
-title The Magic Toy Bird in the Lawn
 setting park
 area A Path
 area B Cafe
@@ -38177,7 +37382,6 @@ solution A=1:3:6 B=1:6:8 C=1:5:7 D=1:2:2 E=1:1:5 F=1:4:1 G=1:8:4 V=1:7:3
 ''',
   '''
 case book-cat-12-120
-title The Precious Sock in the Bakery
 setting rooftops
 area A Roofs
 area B Back Yard
@@ -38242,7 +37446,6 @@ solution A=1:6:6 B=1:7:1 C=1:1:7 D=1:2:5 E=1:5:2 F=1:4:3 G=1:8:4 V=1:3:8
 ''',
   '''
 case cat-hard-197
-title The Vanishing Feather Toy in the Classroom
 setting school
 area A Yard
 area B Hall
@@ -38315,7 +37518,6 @@ solution A=1:1:2 B=1:6:7 C=1:8:5 D=1:3:4 E=1:7:1 F=1:4:8 G=1:2:6 V=1:5:3
 ''',
   '''
 case cat-hard-198
-title The Midnight Cat Treat Bag in the Deck
 setting ship
 area A Deck
 area B Cabin
@@ -38389,7 +37591,6 @@ solution A=1:1:5 B=1:7:7 C=1:2:8 D=1:4:2 E=1:3:6 F=1:8:3 G=1:5:4 V=1:6:1
 ''',
   '''
 case cat-hard-199
-title The Enchanted Sardine Tin in the Cafe
 setting beach
 area A Sea
 area B Pier
@@ -38453,7 +37654,6 @@ solution A=1:6:7 B=1:1:2 C=1:4:3 D=1:8:5 E=1:7:6 F=1:5:8 G=1:2:4 V=1:3:1
 ''',
   '''
 case cat-hard-200
-title The Lucky Sock in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -38522,7 +37722,6 @@ solution A=1:4:5 B=1:1:7 C=1:7:2 D=1:6:3 E=1:3:6 F=1:5:1 G=1:8:4 V=1:2:8
 ''',
   '''
 case cat-expert-001
-title The Smallest Mouse in the Kitchen
 setting home_cat
 area A Garden
 area B Hall
@@ -38600,7 +37799,6 @@ solution A=1:3:4 B=1:2:7 C=1:4:3 D=1:6:2 E=1:8:1 F=1:1:5 G=1:5:6 V=1:7:8
 ''',
   '''
 case cat-expert-002
-title The Smallest Kitten in the Orchard
 setting farm_cat
 area A Yard
 area B House
@@ -38664,7 +37862,6 @@ solution A=1:8:2 B=1:6:4 C=1:7:1 D=1:2:5 E=1:1:7 F=1:5:8 G=1:4:3 V=1:3:6
 ''',
   '''
 case cat-expert-003
-title The Favourite Fish in the Rose Garden
 setting park
 area A Path
 area B Playground
@@ -38727,7 +37924,6 @@ solution A=1:2:4 B=1:6:6 C=1:7:2 D=1:4:8 E=1:5:7 F=1:3:5 G=1:8:1 V=1:1:3
 ''',
   '''
 case cat-expert-004
-title The Peculiar Ball of Wool in the Park
 setting city
 area A Street
 area B Bank
@@ -38798,7 +37994,6 @@ solution A=1:7:7 B=1:6:1 C=1:1:6 D=1:2:8 E=1:4:3 F=1:5:4 G=1:8:2 V=1:3:5
 ''',
   '''
 case cat-expert-005
-title The Precious Toy Bird in the Classroom
 setting school
 area A Yard
 area B Hall
@@ -38865,7 +38060,6 @@ solution A=1:3:4 B=1:1:8 C=1:5:2 D=1:2:7 E=1:8:3 F=1:6:6 G=1:4:5 V=1:7:1
 ''',
   '''
 case cat-expert-006
-title The Curious Collar Bell in the Bridge
 setting ship
 area A Deck
 area B Bow
@@ -38932,7 +38126,6 @@ solution A=1:8:7 B=1:6:6 C=1:3:2 D=1:5:4 E=1:4:5 F=1:1:8 G=1:7:1 V=1:2:3
 ''',
   '''
 case cat-expert-007
-title The Treasured Feather Toy in the Rocks
 setting beach
 area A Sea
 area B Dunes
@@ -38996,7 +38189,6 @@ solution A=1:2:6 B=1:4:1 C=1:1:4 D=1:5:3 E=1:6:8 F=1:7:5 G=1:3:2 V=1:8:7
 ''',
   '''
 case cat-expert-008
-title The Lucky Cat Treat Bag in the Greenhouse
 setting flowers
 area A Canal
 area B Canal Side
@@ -39064,7 +38256,6 @@ solution A=1:2:1 B=1:1:8 C=1:8:3 D=1:4:5 E=1:5:2 F=1:6:4 G=1:3:6 V=1:7:7
 ''',
   '''
 case cat-expert-009
-title The Peculiar Sardine Tin in the Bistro
 setting paris
 area A Boulevard
 area B Bookshop
@@ -39136,7 +38327,6 @@ solution A=1:7:2 B=1:3:3 C=1:6:4 D=1:1:6 E=1:8:5 F=1:4:7 G=1:2:8 V=1:5:1
 ''',
   '''
 case cat-expert-010
-title The Curious Sock in the Laundry
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -39208,7 +38398,6 @@ solution A=1:1:3 B=1:3:7 C=1:2:5 D=1:8:8 E=1:7:6 F=1:6:1 G=1:4:4 V=1:5:2
 ''',
   '''
 case cat-expert-011
-title The Missing Mouse in the Play Room
 setting catcafe
 area A Garden
 area B Hall
@@ -39284,7 +38473,6 @@ solution A=1:3:6 B=1:4:7 C=1:5:3 D=1:1:4 E=1:6:1 F=1:2:2 G=1:8:5 V=1:7:8
 ''',
   '''
 case cat-expert-012
-title The Missing Kitten in the Bakery
 setting rooftops
 area A Balcony
 area B Bakery
@@ -39352,7 +38540,6 @@ solution A=1:2:4 B=1:1:2 C=1:6:7 D=1:4:1 E=1:5:3 F=1:7:8 G=1:8:6 V=1:3:5
 ''',
   '''
 case cat-expert-013
-title The Beloved Fish in the Garage
 setting home_cat
 area A Garden
 area B Hall
@@ -39427,7 +38614,6 @@ solution A=1:3:3 B=1:5:5 C=1:2:4 D=1:8:6 E=1:7:2 F=1:4:7 G=1:6:8 V=1:1:1
 ''',
   '''
 case cat-expert-014
-title The Precious Ball of Wool in the Barn
 setting farm_cat
 area A Yard
 area B House
@@ -39488,7 +38674,6 @@ solution A=1:6:6 B=1:1:4 C=1:3:5 D=1:2:7 E=1:8:1 F=1:4:8 G=1:7:3 V=1:5:2
 ''',
   '''
 case cat-expert-015
-title The Treasured Toy Bird in the Lawn
 setting park
 area A Path
 area B Rose Garden
@@ -39555,7 +38740,6 @@ solution A=1:5:6 B=1:8:7 C=1:4:5 D=1:6:1 E=1:1:4 F=1:2:8 G=1:3:2 V=1:7:3
 ''',
   '''
 case cat-expert-016
-title The Mysterious Collar Bell in the Park
 setting city
 area A Street
 area B Shop
@@ -39622,7 +38806,6 @@ solution A=1:4:8 B=1:8:7 C=1:3:2 D=1:6:3 E=1:2:4 F=1:5:6 G=1:7:5 V=1:1:1
 ''',
   '''
 case cat-expert-017
-title The Favourite Feather Toy in the Yard
 setting school
 area A Yard
 area B Hall
@@ -39691,7 +38874,6 @@ solution A=1:3:5 B=1:7:1 C=1:6:6 D=1:2:2 E=1:1:3 F=1:8:8 G=1:5:4 V=1:4:7
 ''',
   '''
 case cat-expert-018
-title The Beloved Cat Treat Bag in the Hold
 setting ship
 area A Deck
 area B Galley
@@ -39761,7 +38943,6 @@ solution A=1:6:7 B=1:2:5 C=1:1:8 D=1:7:4 E=1:5:2 F=1:4:6 G=1:3:3 V=1:8:1
 ''',
   '''
 case cat-expert-019
-title The Treasured Sardine Tin in the Pier
 setting beach
 area A Cafe
 area B Sand
@@ -39823,7 +39004,6 @@ solution A=1:1:4 B=1:4:8 C=1:3:6 D=1:7:2 E=1:2:1 F=1:5:5 G=1:6:7 V=1:8:3
 ''',
   '''
 case cat-expert-020
-title The Mysterious Sock in the Flower Rows
 setting flowers
 area A Canal
 area B Canal Side
@@ -39890,7 +39070,6 @@ solution A=1:6:5 B=1:1:8 C=1:5:6 D=1:2:2 E=1:8:4 F=1:3:3 G=1:4:7 V=1:7:1
 ''',
   '''
 case cat-expert-021
-title The Lost Mouse in the Boulevard
 setting paris
 area A Boulevard
 area B Terrace
@@ -39960,7 +39139,6 @@ solution A=1:1:6 B=1:6:5 C=1:5:4 D=1:3:7 E=1:7:3 F=1:4:8 G=1:2:2 V=1:8:1
 ''',
   '''
 case cat-expert-022
-title The Lost Kitten in the Stairwell
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -40034,7 +39212,6 @@ solution A=1:5:1 B=1:4:8 C=1:8:7 D=1:2:2 E=1:3:5 F=1:7:3 G=1:1:4 V=1:6:6
 ''',
   '''
 case cat-expert-023
-title The Special Fish in the Reading Nook
 setting catcafe
 area A Garden
 area B Hall
@@ -40112,7 +39289,6 @@ solution A=1:7:1 B=1:6:5 C=1:4:4 D=1:2:2 E=1:8:3 F=1:5:7 G=1:1:8 V=1:3:6
 ''',
   '''
 case cat-expert-024
-title The Treasured Ball of Wool in the Bakery
 setting rooftops
 area A Alley
 area B Balcony
@@ -40174,7 +39350,6 @@ solution A=1:5:1 B=1:8:5 C=1:2:2 D=1:6:4 E=1:7:6 F=1:4:3 G=1:1:7 V=1:3:8
 ''',
   '''
 case cat-expert-025
-title The Favourite Toy Bird in the Bedroom
 setting home_cat
 area A Garden
 area B Hall
@@ -40248,7 +39423,6 @@ solution A=1:7:7 B=1:6:2 C=1:1:6 D=1:5:8 E=1:4:4 F=1:3:3 G=1:8:1 V=1:2:5
 ''',
   '''
 case cat-expert-026
-title The Peculiar Collar Bell in the Barn
 setting farm_cat
 area A Yard
 area B Field
@@ -40319,7 +39493,6 @@ solution A=1:8:7 B=1:5:4 C=1:6:6 D=1:1:5 E=1:7:1 F=1:2:8 G=1:4:3 V=1:3:2
 ''',
   '''
 case cat-expert-027
-title The Beloved Feather Toy in the Path
 setting park
 area A Path
 area B Playground
@@ -40380,7 +39553,6 @@ solution A=1:4:1 B=1:8:7 C=1:7:6 D=1:6:8 E=1:2:5 F=1:5:4 G=1:1:3 V=1:3:2
 ''',
   '''
 case cat-expert-028
-title The Special Cat Treat Bag in the Bank
 setting city
 area A Street
 area B Bank
@@ -40450,7 +39622,6 @@ solution A=1:4:7 B=1:7:5 C=1:6:8 D=1:8:4 E=1:1:3 F=1:3:2 G=1:2:1 V=1:5:6
 ''',
   '''
 case cat-expert-029
-title The Treasured Sardine Tin in the Yard
 setting school
 area A Yard
 area B Hall
@@ -40523,7 +39694,6 @@ solution A=1:8:6 B=1:6:5 C=1:3:4 D=1:5:7 E=1:2:3 F=1:1:8 G=1:4:1 V=1:7:2
 ''',
   '''
 case cat-expert-030
-title The Peculiar Sock in the Deck
 setting ship
 area A Deck
 area B Cabin
@@ -40598,7 +39768,6 @@ solution A=1:7:4 B=1:5:2 C=1:4:7 D=1:6:5 E=1:8:6 F=1:1:3 G=1:3:8 V=1:2:1
 ''',
   '''
 case cat-expert-031
-title The Hidden Mouse in the Rocks
 setting beach
 area A Rocks
 area B Cafe
@@ -40663,7 +39832,6 @@ solution A=1:4:2 B=1:5:6 C=1:3:3 D=1:8:8 E=1:6:1 F=1:2:4 G=1:7:7 V=1:1:5
 ''',
   '''
 case cat-expert-032
-title The Hidden Kitten in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -40733,7 +39901,6 @@ solution A=1:2:7 B=1:4:1 C=1:6:8 D=1:7:6 E=1:3:5 F=1:1:2 G=1:5:4 V=1:8:3
 ''',
   '''
 case cat-expert-033
-title The Wonderful Fish in the Plaza
 setting paris
 area A Boulevard
 area B Terrace
@@ -40804,7 +39971,6 @@ solution A=1:5:4 B=1:6:6 C=1:8:1 D=1:3:8 E=1:4:3 F=1:1:2 G=1:7:5 V=1:2:7
 ''',
   '''
 case cat-expert-034
-title The Beloved Ball of Wool in the Stairwell
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -40877,7 +40043,6 @@ solution A=1:8:4 B=1:7:2 C=1:5:7 D=1:4:1 E=1:6:6 F=1:2:5 G=1:1:8 V=1:3:3
 ''',
   '''
 case cat-expert-035
-title The Beloved Toy Bird in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -40953,7 +40118,6 @@ solution A=1:6:3 B=1:1:6 C=1:5:1 D=1:7:8 E=1:8:2 F=1:2:7 G=1:4:4 V=1:3:5
 ''',
   '''
 case cat-expert-036
-title The Precious Collar Bell in the Attic
 setting rooftops
 area A Bakery
 area B Back Yard
@@ -41013,7 +40177,6 @@ solution A=1:1:7 B=1:3:5 C=1:4:1 D=1:2:3 E=1:5:6 F=1:8:2 G=1:6:4 V=1:7:8
 ''',
   '''
 case cat-expert-037
-title The Special Feather Toy in the Hall
 setting home_cat
 area A Garden
 area B Hall
@@ -41091,7 +40254,6 @@ solution A=1:1:2 B=1:3:7 C=1:7:4 D=1:6:8 E=1:2:5 F=1:5:1 G=1:8:6 V=1:4:3
 ''',
   '''
 case cat-expert-038
-title The Wonderful Cat Treat Bag in the Field
 setting farm_cat
 area A Yard
 area B Orchard
@@ -41157,7 +40319,6 @@ solution A=1:8:8 B=1:2:1 C=1:1:6 D=1:7:4 E=1:6:7 F=1:5:3 G=1:3:5 V=1:4:2
 ''',
   '''
 case cat-expert-039
-title The Beloved Sardine Tin in the Cafe
 setting park
 area A Path
 area B Rose Garden
@@ -41220,7 +40381,6 @@ solution A=1:7:5 B=1:6:3 C=1:1:4 D=1:5:8 E=1:2:2 F=1:4:7 G=1:3:1 V=1:8:6
 ''',
   '''
 case cat-expert-040
-title The Precious Sock in the Square
 setting city
 area A Street
 area B Cafe
@@ -41289,7 +40449,6 @@ solution A=1:1:5 B=1:6:1 C=1:5:6 D=1:7:2 E=1:8:7 F=1:2:8 G=1:4:3 V=1:3:4
 ''',
   '''
 case cat-expert-041
-title The Secret Mouse in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -41360,7 +40519,6 @@ solution A=1:3:7 B=1:5:3 C=1:7:5 D=1:8:8 E=1:6:1 F=1:4:4 G=1:2:6 V=1:1:2
 ''',
   '''
 case cat-expert-042
-title The Secret Kitten in the Bridge
 setting ship
 area A Deck
 area B Bow
@@ -41430,7 +40588,6 @@ solution A=1:6:5 B=1:2:3 C=1:3:8 D=1:1:1 E=1:8:2 F=1:4:6 G=1:7:7 V=1:5:4
 ''',
   '''
 case cat-expert-043
-title The Lucky Fish in the Sand
 setting beach
 area A Rocks
 area B Sea
@@ -41494,7 +40651,6 @@ solution A=1:8:4 B=1:4:8 C=1:2:2 D=1:3:6 E=1:1:5 F=1:5:7 G=1:6:1 V=1:7:3
 ''',
   '''
 case cat-expert-044
-title The Beloved Ball of Wool in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -41563,7 +40719,6 @@ solution A=1:4:4 B=1:2:3 C=1:7:7 D=1:8:6 E=1:5:8 F=1:3:2 G=1:1:1 V=1:6:5
 ''',
   '''
 case cat-expert-045
-title The Special Toy Bird in the Terrace
 setting paris
 area A Boulevard
 area B Kiosk Corner
@@ -41633,7 +40788,6 @@ solution A=1:7:6 B=1:1:7 C=1:8:4 D=1:4:3 E=1:3:5 F=1:5:2 G=1:6:1 V=1:2:8
 ''',
   '''
 case cat-expert-046
-title The Treasured Collar Bell in the Cellar
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -41707,7 +40861,6 @@ solution A=1:4:2 B=1:8:7 C=1:2:8 D=1:5:3 E=1:1:5 F=1:3:6 G=1:6:4 V=1:7:1
 ''',
   '''
 case cat-expert-047
-title The Magic Feather Toy in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -41779,7 +40932,6 @@ solution A=1:8:2 B=1:5:7 C=1:7:1 D=1:3:5 E=1:6:4 F=1:4:3 G=1:1:8 V=1:2:6
 ''',
   '''
 case cat-expert-048
-title The Lucky Cat Treat Bag in the Balcony
 setting rooftops
 area A Bakery
 area B Balcony
@@ -41843,7 +40995,6 @@ solution A=1:8:5 B=1:7:2 C=1:4:7 D=1:5:6 E=1:2:3 F=1:1:4 G=1:3:8 V=1:6:1
 ''',
   '''
 case cat-expert-049
-title The Secret Sardine Tin in the Living Room
 setting home_cat
 area A Garden
 area B Hall
@@ -41921,7 +41072,6 @@ solution A=1:8:3 B=1:7:2 C=1:3:8 D=1:2:5 E=1:5:6 F=1:1:1 G=1:4:4 V=1:6:7
 ''',
   '''
 case cat-expert-050
-title The Treasured Sock in the Orchard
 setting farm_cat
 area A Yard
 area B Orchard
@@ -41985,7 +41135,6 @@ solution A=1:5:5 B=1:4:7 C=1:1:8 D=1:2:4 E=1:8:3 F=1:6:6 G=1:3:1 V=1:7:2
 ''',
   '''
 case cat-expert-051
-title The Forgotten Mouse in the Lawn
 setting park
 area A Path
 area B Playground
@@ -42050,7 +41199,6 @@ solution A=1:4:5 B=1:2:8 C=1:3:4 D=1:7:7 E=1:1:2 F=1:8:6 G=1:5:1 V=1:6:3
 ''',
   '''
 case cat-expert-052
-title The Forgotten Kitten in the Shop
 setting city
 area A Street
 area B Shop
@@ -42115,7 +41263,6 @@ solution A=1:8:3 B=1:6:5 C=1:2:7 D=1:4:2 E=1:5:1 F=1:7:6 G=1:3:4 V=1:1:8
 ''',
   '''
 case cat-expert-053
-title The Unlucky Fish in the Yard
 setting school
 area A Yard
 area B Hall
@@ -42185,7 +41332,6 @@ solution A=1:3:1 B=1:7:8 C=1:5:3 D=1:4:5 E=1:1:7 F=1:2:4 G=1:6:6 V=1:8:2
 ''',
   '''
 case cat-expert-054
-title The Special Ball of Wool in the Hold
 setting ship
 area A Deck
 area B Hold
@@ -42255,7 +41401,6 @@ solution A=1:8:4 B=1:1:1 C=1:3:3 D=1:2:7 E=1:7:8 F=1:5:5 G=1:6:2 V=1:4:6
 ''',
   '''
 case cat-expert-055
-title The Wonderful Toy Bird in the Cafe
 setting beach
 area A Pier
 area B Sea
@@ -42314,7 +41459,6 @@ solution A=1:2:3 B=1:5:6 C=1:4:1 D=1:6:4 E=1:7:8 F=1:8:7 G=1:1:2 V=1:3:5
 ''',
   '''
 case cat-expert-056
-title The Favourite Collar Bell in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -42382,7 +41526,6 @@ solution A=1:3:7 B=1:4:1 C=1:1:5 D=1:7:4 E=1:8:2 F=1:6:3 G=1:5:8 V=1:2:6
 ''',
   '''
 case cat-expert-057
-title The Lucky Feather Toy in the Bistro
 setting paris
 area A Boulevard
 area B Bookshop
@@ -42452,7 +41595,6 @@ solution A=1:6:3 B=1:8:6 C=1:1:2 D=1:2:4 E=1:3:1 F=1:7:7 G=1:4:5 V=1:5:8
 ''',
   '''
 case cat-expert-058
-title The Unlucky Cat Treat Bag in the Cellar
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -42526,7 +41668,6 @@ solution A=1:4:2 B=1:2:8 C=1:3:3 D=1:8:4 E=1:1:7 F=1:5:5 G=1:7:1 V=1:6:6
 ''',
   '''
 case cat-expert-059
-title The Special Sardine Tin in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -42600,7 +41741,6 @@ solution A=1:4:6 B=1:8:4 C=1:7:8 D=1:3:3 E=1:2:5 F=1:1:1 G=1:5:2 V=1:6:7
 ''',
   '''
 case cat-expert-060
-title The Favourite Sock in the Alley
 setting rooftops
 area A Bakery
 area B Balcony
@@ -42662,7 +41802,6 @@ solution A=1:2:3 B=1:7:5 C=1:3:8 D=1:1:2 E=1:4:7 F=1:5:6 G=1:6:1 V=1:8:4
 ''',
   '''
 case cat-expert-061
-title The Old Mouse in the Living Room
 setting home_cat
 area A Garden
 area B Hall
@@ -42736,7 +41875,6 @@ solution A=1:7:6 B=1:2:7 C=1:6:8 D=1:3:4 E=1:8:2 F=1:1:5 G=1:4:3 V=1:5:1
 ''',
   '''
 case cat-expert-062
-title The Old Kitten in the Barn
 setting farm_cat
 area A Yard
 area B House
@@ -42802,7 +41940,6 @@ solution A=1:8:2 B=1:2:7 C=1:5:3 D=1:3:6 E=1:7:5 F=1:4:8 G=1:1:1 V=1:6:4
 ''',
   '''
 case cat-expert-063
-title The Enchanted Fish in the Playground
 setting park
 area A Path
 area B Lawn
@@ -42868,7 +42005,6 @@ solution A=1:8:4 B=1:3:1 C=1:7:5 D=1:4:2 E=1:6:6 F=1:2:8 G=1:1:7 V=1:5:3
 ''',
   '''
 case cat-expert-064
-title The Wonderful Ball of Wool in the Cafe
 setting city
 area A Street
 area B Park
@@ -42936,7 +42072,6 @@ solution A=1:3:4 B=1:1:7 C=1:8:6 D=1:6:3 E=1:7:2 F=1:2:1 G=1:4:8 V=1:5:5
 ''',
   '''
 case cat-expert-065
-title The Lucky Toy Bird in the Hall
 setting school
 area A Yard
 area B Hall
@@ -43008,7 +42143,6 @@ solution A=1:6:4 B=1:2:7 C=1:5:6 D=1:1:5 E=1:8:8 F=1:4:1 G=1:3:3 V=1:7:2
 ''',
   '''
 case cat-expert-066
-title The Beloved Collar Bell in the Deck
 setting ship
 area A Deck
 area B Galley
@@ -43081,7 +42215,6 @@ solution A=1:4:2 B=1:3:1 C=1:2:5 D=1:6:8 E=1:5:7 F=1:1:6 G=1:7:3 V=1:8:4
 ''',
   '''
 case cat-expert-067
-title The Unlucky Feather Toy in the Sand
 setting beach
 area A Sea
 area B Rocks
@@ -43141,7 +42274,6 @@ solution A=1:5:7 B=1:1:6 C=1:8:4 D=1:4:5 E=1:2:1 F=1:3:8 G=1:6:3 V=1:7:2
 ''',
   '''
 case cat-expert-068
-title The Magic Cat Treat Bag in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -43209,7 +42341,6 @@ solution A=1:6:1 B=1:7:7 C=1:1:6 D=1:4:4 E=1:8:8 F=1:2:2 G=1:5:3 V=1:3:5
 ''',
   '''
 case cat-expert-069
-title The Enchanted Sardine Tin in the Bistro
 setting paris
 area A Boulevard
 area B Terrace
@@ -43280,7 +42411,6 @@ solution A=1:4:8 B=1:2:6 C=1:5:2 D=1:7:3 E=1:3:9 F=1:6:1 G=1:8:7 H=1:9:5 V=1:1:4
 ''',
   '''
 case cat-expert-070
-title The Beloved Sock in the Laundry
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -43358,7 +42488,6 @@ solution A=1:4:9 B=1:3:2 C=1:6:5 D=1:8:3 E=1:5:4 F=1:1:6 G=1:7:1 H=1:9:8 V=1:2:7
 ''',
   '''
 case cat-expert-071
-title The Little Mouse in the Play Room
 setting catcafe
 area A Garden
 area B Hall
@@ -43435,7 +42564,6 @@ solution A=1:4:8 B=1:2:3 C=1:8:1 D=1:9:5 E=1:6:6 F=1:1:9 G=1:5:4 H=1:7:2 V=1:3:7
 ''',
   '''
 case cat-expert-072
-title The Little Kitten in the Balcony
 setting rooftops
 area A Back Yard
 area B Bakery
@@ -43506,7 +42634,6 @@ solution A=1:7:6 B=1:5:3 C=1:6:4 D=1:1:8 E=1:3:9 F=1:2:5 G=1:4:1 H=1:9:2 V=1:8:7
 ''',
   '''
 case cat-expert-073
-title The Magic Fish in the Bathroom
 setting home_cat
 area A Garden
 area B Hall
@@ -43585,7 +42712,6 @@ solution A=1:6:1 B=1:1:9 C=1:4:3 D=1:7:6 E=1:5:8 F=1:8:4 G=1:9:7 H=1:3:5 V=1:2:2
 ''',
   '''
 case cat-expert-074
-title The Lucky Ball of Wool in the House
 setting farm_cat
 area A Yard
 area B Pond
@@ -43654,7 +42780,6 @@ solution A=1:1:7 B=1:4:6 C=1:7:9 D=1:8:8 E=1:9:2 F=1:3:1 G=1:5:3 H=1:6:5 V=1:2:4
 ''',
   '''
 case cat-expert-075
-title The Unlucky Toy Bird in the Lawn
 setting park
 area A Path
 area B Cafe
@@ -43724,7 +42849,6 @@ solution A=1:6:8 B=1:9:9 C=1:7:3 D=1:8:7 E=1:5:1 F=1:2:6 G=1:3:4 H=1:4:2 V=1:1:5
 ''',
   '''
 case cat-expert-076
-title The Special Collar Bell in the Square
 setting city
 area A Street
 area B Square
@@ -43799,7 +42923,6 @@ solution A=1:5:1 B=1:8:6 C=1:3:5 D=1:7:9 E=1:9:4 F=1:4:7 G=1:6:3 H=1:2:2 V=1:1:8
 ''',
   '''
 case cat-expert-077
-title The Enchanted Feather Toy in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -43881,7 +43004,6 @@ solution A=1:4:3 B=1:2:5 C=1:6:9 D=1:7:4 E=1:9:2 F=1:5:7 G=1:8:1 H=1:1:6 V=1:3:8
 ''',
   '''
 case cat-expert-078
-title The Magic Cat Treat Bag in the Bow
 setting ship
 area A Deck
 area B Bridge
@@ -43964,7 +43086,6 @@ solution A=1:2:7 B=1:4:9 C=1:6:8 D=1:9:1 E=1:5:3 F=1:1:2 G=1:3:5 H=1:8:6 V=1:7:4
 ''',
   '''
 case cat-expert-079
-title The Magic Sardine Tin in the Cafe
 setting beach
 area A Pier
 area B Sea
@@ -44033,7 +43154,6 @@ solution A=1:3:7 B=1:1:2 C=1:7:3 D=1:2:9 E=1:5:5 F=1:6:6 G=1:8:4 H=1:4:8 V=1:9:1
 ''',
   '''
 case cat-expert-080
-title The Special Sock in the Greenhouse
 setting flowers
 area A Canal
 area B Canal Side
@@ -44107,7 +43227,6 @@ solution A=1:2:5 B=1:7:4 C=1:1:1 D=1:4:8 E=1:3:7 F=1:6:2 G=1:8:9 H=1:9:3 V=1:5:6
 ''',
   '''
 case cat-expert-081
-title The Tiny Mouse in the Kiosk Corner
 setting paris
 area A Boulevard
 area B Kiosk Corner
@@ -44183,7 +43302,6 @@ solution A=1:4:8 B=1:8:7 C=1:9:2 D=1:6:3 E=1:5:9 F=1:2:5 G=1:7:6 H=1:3:1 V=1:1:4
 ''',
   '''
 case cat-expert-082
-title The Tiny Kitten in the Stairwell
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -44262,7 +43380,6 @@ solution A=1:9:6 B=1:6:9 C=1:5:1 D=1:4:4 E=1:1:7 F=1:7:3 G=1:3:5 H=1:2:8 V=1:8:2
 ''',
   '''
 case cat-expert-083
-title The Vanishing Fish in the Reading Nook
 setting catcafe
 area A Garden
 area B Hall
@@ -44347,7 +43464,6 @@ solution A=1:3:6 B=1:9:9 C=1:6:7 D=1:8:4 E=1:4:1 F=1:2:3 G=1:5:2 H=1:1:5 V=1:7:8
 ''',
   '''
 case cat-expert-084
-title The Enchanted Ball of Wool in the Roofs
 setting rooftops
 area A Alley
 area B Roofs
@@ -44420,7 +43536,6 @@ solution A=1:8:9 B=1:1:8 C=1:5:3 D=1:7:1 E=1:6:4 F=1:2:7 G=1:9:2 H=1:3:6 V=1:4:5
 ''',
   '''
 case cat-expert-085
-title The Enchanted Toy Bird in the Bedroom
 setting home_cat
 area A Garden
 area B Hall
@@ -44504,7 +43619,6 @@ solution A=1:3:1 B=1:4:6 C=1:9:5 D=1:7:4 E=1:6:2 F=1:5:8 G=1:8:7 H=1:2:3 V=1:1:9
 ''',
   '''
 case cat-expert-086
-title The Wonderful Collar Bell in the House
 setting farm_cat
 area A Yard
 area B Field
@@ -44577,7 +43691,6 @@ solution A=1:5:5 B=1:3:7 C=1:1:8 D=1:8:9 E=1:6:2 F=1:9:3 G=1:4:6 H=1:2:4 V=1:7:1
 ''',
   '''
 case cat-expert-087
-title The Magic Feather Toy in the Cafe
 setting park
 area A Path
 area B Pond
@@ -44643,7 +43756,6 @@ solution A=1:4:3 B=1:5:2 C=1:9:1 D=1:7:8 E=1:1:9 F=1:6:7 G=1:8:4 H=1:2:6 V=1:3:5
 ''',
   '''
 case cat-expert-088
-title The Vanishing Cat Treat Bag in the Cafe
 setting city
 area A Street
 area B Square
@@ -44717,7 +43829,6 @@ solution A=1:4:9 B=1:7:1 C=1:8:2 D=1:3:4 E=1:1:5 F=1:9:7 G=1:6:3 H=1:5:6 V=1:2:8
 ''',
   '''
 case cat-expert-089
-title The Magic Sardine Tin in the Yard
 setting school
 area A Yard
 area B Hall
@@ -44796,7 +43907,6 @@ solution A=1:8:6 B=1:6:5 C=1:1:2 D=1:5:1 E=1:4:7 F=1:7:8 G=1:2:3 H=1:9:4 V=1:3:9
 ''',
   '''
 case cat-expert-090
-title The Wonderful Sock in the Galley
 setting ship
 area A Deck
 area B Bridge
@@ -44879,7 +43989,6 @@ solution A=1:8:2 B=1:9:7 C=1:5:6 D=1:4:8 E=1:2:3 F=1:7:1 G=1:6:9 H=1:1:4 V=1:3:5
 ''',
   '''
 case cat-expert-091
-title The Curious Mouse in the Dunes
 setting beach
 area A Dunes
 area B Rocks
@@ -44945,7 +44054,6 @@ solution A=1:1:4 B=1:2:2 C=1:3:3 D=1:9:7 E=1:5:8 F=1:8:9 G=1:4:6 H=1:7:1 V=1:6:5
 ''',
   '''
 case cat-expert-092
-title The Curious Kitten in the Flower Rows
 setting flowers
 area A Canal
 area B Canal Side
@@ -45022,7 +44130,6 @@ solution A=1:9:5 B=1:8:8 C=1:1:3 D=1:2:9 E=1:5:2 F=1:6:4 G=1:3:7 H=1:4:1 V=1:7:6
 ''',
   '''
 case cat-expert-093
-title The Midnight Fish in the Plaza
 setting paris
 area A Boulevard
 area B Plaza
@@ -45100,7 +44207,6 @@ solution A=1:2:3 B=1:5:1 C=1:9:5 D=1:4:9 E=1:6:4 F=1:7:6 G=1:3:8 H=1:8:2 V=1:1:7
 ''',
   '''
 case cat-expert-094
-title The Enchanted Ball of Wool in the Cellar
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -45180,7 +44286,6 @@ solution A=1:7:3 B=1:4:5 C=1:5:8 D=1:9:2 E=1:1:6 F=1:2:1 G=1:6:7 H=1:3:9 V=1:8:4
 ''',
   '''
 case cat-expert-095
-title The Magic Toy Bird in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -45265,7 +44370,6 @@ solution A=1:5:9 B=1:6:2 C=1:8:7 D=1:4:3 E=1:2:8 F=1:1:6 G=1:9:5 H=1:7:1 V=1:3:4
 ''',
   '''
 case cat-expert-096
-title The Unlucky Collar Bell in the Balcony
 setting rooftops
 area A Bakery
 area B Roofs
@@ -45335,7 +44439,6 @@ solution A=1:7:3 B=1:5:8 C=1:1:1 D=1:6:6 E=1:4:5 F=1:8:9 G=1:3:7 H=1:9:2 V=1:2:4
 ''',
   '''
 case cat-expert-097
-title The Vanishing Feather Toy in the Garden
 setting home_cat
 area A Garden
 area B Hall
@@ -45418,7 +44521,6 @@ solution A=1:6:6 B=1:3:3 C=1:9:5 D=1:7:2 E=1:4:9 F=1:1:7 G=1:5:8 H=1:2:1 V=1:8:4
 ''',
   '''
 case cat-expert-098
-title The Midnight Cat Treat Bag in the Yard
 setting farm_cat
 area A Yard
 area B House
@@ -45487,7 +44589,6 @@ solution A=1:8:8 B=1:7:2 C=1:6:3 D=1:4:7 E=1:3:5 F=1:5:1 G=1:1:9 H=1:9:6 V=1:2:4
 ''',
   '''
 case cat-expert-099
-title The Treasured Sardine Tin in the Lawn
 setting park
 area A Path
 area B Cafe
@@ -45557,7 +44658,6 @@ solution A=1:8:4 B=1:7:7 C=1:9:3 D=1:4:5 E=1:3:8 F=1:1:9 G=1:6:2 H=1:2:6 V=1:5:1
 ''',
   '''
 case cat-expert-100
-title The Lucky Sock in the Street
 setting city
 area A Street
 area B Shop
@@ -45632,7 +44732,6 @@ solution A=1:8:5 B=1:3:1 C=1:1:9 D=1:2:8 E=1:5:6 F=1:7:4 G=1:6:7 H=1:9:3 V=1:4:2
 ''',
   '''
 case cat-expert-101
-title The Mysterious Mouse in the Gym
 setting school
 area A Yard
 area B Hall
@@ -45709,7 +44808,6 @@ solution A=1:9:7 B=1:6:4 C=1:2:2 D=1:1:8 E=1:5:1 F=1:4:9 G=1:3:5 H=1:7:6 V=1:8:3
 ''',
   '''
 case cat-expert-102
-title The Mysterious Kitten in the Cabin
 setting ship
 area A Deck
 area B Bow
@@ -45792,7 +44890,6 @@ solution A=1:4:1 B=1:2:7 C=1:9:5 D=1:6:2 E=1:1:6 F=1:7:3 G=1:5:8 H=1:8:4 V=1:3:9
 ''',
   '''
 case cat-expert-103
-title The Moonlit Fish in the Pier
 setting beach
 area A Sea
 area B Cafe
@@ -45859,7 +44956,6 @@ solution A=1:6:1 B=1:1:7 C=1:7:2 D=1:9:4 E=1:2:6 F=1:4:5 G=1:3:3 H=1:5:8 V=1:8:9
 ''',
   '''
 case cat-expert-104
-title The Magic Ball of Wool in the Greenhouse
 setting flowers
 area A Canal
 area B Canal Side
@@ -45935,7 +45031,6 @@ solution A=1:3:6 B=1:1:2 C=1:4:3 D=1:8:8 E=1:7:9 F=1:2:7 G=1:9:5 H=1:6:1 V=1:5:4
 ''',
   '''
 case cat-expert-105
-title The Vanishing Toy Bird in the Terrace
 setting paris
 area A Boulevard
 area B Plaza
@@ -46011,7 +45106,6 @@ solution A=1:2:4 B=1:9:9 C=1:8:7 D=1:1:8 E=1:3:2 F=1:7:1 G=1:4:3 H=1:5:5 V=1:6:6
 ''',
   '''
 case cat-expert-106
-title The Unlucky Collar Bell in the Living Room
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -46092,7 +45186,6 @@ solution A=1:8:5 B=1:7:1 C=1:3:6 D=1:5:8 E=1:4:4 F=1:2:9 G=1:6:2 H=1:1:3 V=1:9:7
 ''',
   '''
 case cat-expert-107
-title The Midnight Feather Toy in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -46172,7 +45265,6 @@ solution A=1:4:6 B=1:7:9 C=1:8:8 D=1:1:4 E=1:9:5 F=1:2:3 G=1:3:1 H=1:6:7 V=1:5:2
 ''',
   '''
 case cat-expert-108
-title The Last Cat Treat Bag in the Roofs
 setting rooftops
 area A Alley
 area B Roofs
@@ -46239,7 +45331,6 @@ solution A=1:2:2 B=1:8:9 C=1:4:7 D=1:1:5 E=1:6:3 F=1:3:6 G=1:7:8 H=1:5:4 V=1:9:1
 ''',
   '''
 case cat-expert-109
-title The Magic Sardine Tin in the Garage
 setting home_cat
 area A Garden
 area B Hall
@@ -46323,7 +45414,6 @@ solution A=1:8:8 B=1:5:1 C=1:9:4 D=1:1:7 E=1:2:3 F=1:4:2 G=1:6:9 H=1:3:5 V=1:7:6
 ''',
   '''
 case cat-expert-110
-title The Unlucky Sock in the Barn
 setting farm_cat
 area A Yard
 area B Barn
@@ -46396,7 +45486,6 @@ solution A=1:8:4 B=1:9:3 C=1:3:7 D=1:1:8 E=1:4:2 F=1:7:1 G=1:6:6 H=1:2:5 V=1:5:9
 ''',
   '''
 case cat-expert-111
-title The Peculiar Mouse in the Path
 setting park
 area A Path
 area B Playground
@@ -46464,7 +45553,6 @@ solution A=1:5:5 B=1:9:7 C=1:8:9 D=1:1:3 E=1:2:4 F=1:4:2 G=1:6:6 H=1:7:8 V=1:3:1
 ''',
   '''
 case cat-expert-112
-title The Peculiar Kitten in the Shop
 setting city
 area A Street
 area B Square
@@ -46540,7 +45628,6 @@ solution A=1:9:1 B=1:4:8 C=1:2:9 D=1:8:4 E=1:7:2 F=1:6:5 G=1:1:6 H=1:3:3 V=1:5:7
 ''',
   '''
 case cat-expert-113
-title The Starlit Fish in the Yard
 setting school
 rule liar
 area A Yard
@@ -46601,7 +45688,6 @@ solution A=1:1:3 B=1:5:5 C=1:4:1 D=1:2:4 E=1:6:2 F=1:7:6 V=1:3:7
 ''',
   '''
 case cat-expert-114
-title The Vanishing Ball of Wool in the Bridge
 setting ship
 rule liar
 area A Deck
@@ -46661,7 +45747,6 @@ solution A=1:6:7 B=1:5:5 C=1:7:3 D=1:1:4 E=1:2:2 F=1:4:6 V=1:3:1
 ''',
   '''
 case cat-expert-115
-title The Last Toy Bird in the Rocks
 setting beach
 rule liar
 area A Cafe
@@ -46713,7 +45798,6 @@ solution A=1:7:6 B=1:3:3 C=1:2:5 D=1:4:2 E=1:6:1 F=1:5:7 V=1:1:4
 ''',
   '''
 case cat-expert-116
-title The Enchanted Collar Bell in the Potting Shed
 setting flowers
 rule liar
 area A Canal
@@ -46767,7 +45851,6 @@ solution A=1:3:2 B=1:7:5 C=1:4:7 D=1:1:4 E=1:6:6 F=1:2:3 V=1:5:1
 ''',
   '''
 case cat-expert-117
-title The Last Feather Toy in the Bistro
 setting paris
 rule liar
 area A Boulevard
@@ -46823,7 +45906,6 @@ solution A=1:3:3 B=1:6:1 C=1:4:4 D=1:7:2 E=1:5:6 F=1:1:5 V=1:2:7
 ''',
   '''
 case cat-expert-118
-title The Last Cat Treat Bag in the Laundry
 setting flats
 rule liar
 area A Courtyard
@@ -46884,7 +45966,6 @@ solution A=1:1:6 B=1:7:1 C=1:3:4 D=1:4:2 E=1:6:5 F=1:2:7 V=1:5:3
 ''',
   '''
 case cat-expert-119
-title The Silver Sardine Tin in the Hall
 setting catcafe
 rule liar
 area A Garden
@@ -46943,7 +46024,6 @@ solution A=1:7:3 B=1:4:5 C=1:2:1 D=1:6:6 E=1:3:2 F=1:1:4 V=1:5:7
 ''',
   '''
 case cat-expert-120
-title The Enchanted Sock in the Attic
 setting rooftops
 rule liar
 area A Back Yard
@@ -46995,7 +46075,6 @@ solution A=1:6:3 B=1:2:7 C=1:5:1 D=1:3:4 E=1:4:5 F=1:7:6 V=1:1:2
 ''',
   '''
 case cat-expert-121
-title The Precious Mouse in the Kitchen
 setting home_cat
 rule liar
 area A Garden
@@ -47056,7 +46135,6 @@ solution A=1:7:7 B=1:3:1 C=1:6:3 D=1:2:6 E=1:4:5 F=1:1:2 V=1:5:4
 ''',
   '''
 case cat-expert-122
-title The Precious Kitten in the Orchard
 setting farm_cat
 rule liar
 area A Yard
@@ -47112,7 +46190,6 @@ solution A=1:3:1 B=1:4:5 C=1:2:2 D=1:6:4 E=1:5:7 F=1:1:3 V=1:7:6
 ''',
   '''
 case cat-expert-123
-title The Last Fish in the Rose Garden
 setting park
 rule liar
 area A Path
@@ -47165,7 +46242,6 @@ solution A=1:1:7 B=1:6:5 C=1:7:3 D=1:4:4 E=1:3:2 F=1:2:1 V=1:5:6
 ''',
   '''
 case cat-expert-124
-title The Moonlit Ball of Wool in the Square
 setting city
 rule liar
 area A Street
@@ -47222,7 +46298,6 @@ solution A=1:1:1 B=1:3:4 C=1:4:7 D=1:2:3 E=1:5:2 F=1:7:6 V=1:6:5
 ''',
   '''
 case cat-expert-125
-title The Last Toy Bird in the Yard
 setting school
 rule liar
 area A Yard
@@ -47281,7 +46356,6 @@ solution A=1:7:1 B=1:2:6 C=1:3:3 D=1:1:2 E=1:4:4 F=1:5:5 V=1:6:7
 ''',
   '''
 case cat-expert-126
-title The Magic Collar Bell in the Galley
 setting ship
 rule liar
 area A Deck
@@ -47341,7 +46415,6 @@ solution A=1:5:7 B=1:4:4 C=1:2:2 D=1:1:3 E=1:7:5 F=1:6:6 V=1:3:1
 ''',
   '''
 case cat-expert-127
-title The Starlit Feather Toy in the Rocks
 setting beach
 rule liar
 area A Dunes
@@ -47393,7 +46466,6 @@ solution A=1:7:7 B=1:6:6 C=1:2:5 D=1:1:1 E=1:5:3 F=1:4:4 V=1:3:2
 ''',
   '''
 case cat-expert-128
-title The Last Cat Treat Bag in the Greenhouse
 setting flowers
 rule liar
 area A Canal
@@ -47447,7 +46519,6 @@ solution A=1:3:2 B=1:2:5 C=1:6:4 D=1:4:3 E=1:1:1 F=1:5:7 V=1:7:6
 ''',
   '''
 case cat-expert-129
-title The Last Sardine Tin in the Bistro
 setting paris
 rule liar
 area A Boulevard
@@ -47505,7 +46576,6 @@ solution A=1:3:7 B=1:7:6 C=1:4:3 D=1:2:1 E=1:1:4 F=1:6:5 V=1:5:2
 ''',
   '''
 case cat-expert-130
-title The Magic Sock in the Stairwell
 setting flats
 rule liar
 area A Roof Terrace
@@ -47565,7 +46635,6 @@ solution A=1:1:3 B=1:6:4 C=1:5:5 D=1:3:6 E=1:7:1 F=1:4:7 V=1:2:2
 ''',
   '''
 case cat-expert-131
-title The Treasured Mouse in the Play Room
 setting catcafe
 rule liar
 area A Garden
@@ -47629,7 +46698,6 @@ solution A=1:7:5 B=1:5:1 C=1:1:6 D=1:3:3 E=1:6:4 F=1:2:7 V=1:4:2
 ''',
   '''
 case cat-expert-132
-title The Treasured Kitten in the Attic
 setting rooftops
 rule liar
 area A Bakery
@@ -47682,7 +46750,6 @@ solution A=1:1:2 B=1:7:4 C=1:3:1 D=1:4:6 E=1:5:3 F=1:6:5 V=1:2:7
 ''',
   '''
 case cat-expert-133
-title The Silver Fish in the Garage
 setting home_cat
 rule liar
 area A Hall
@@ -47743,7 +46810,6 @@ solution A=1:3:5 B=1:2:6 C=1:5:4 D=1:1:2 E=1:4:7 F=1:6:1 V=1:7:3
 ''',
   '''
 case cat-expert-134
-title The Moonlit Ball of Wool in the House
 setting farm_cat
 rule liar
 area A Yard
@@ -47795,7 +46861,6 @@ solution A=1:1:4 B=1:3:7 C=1:7:3 D=1:2:1 E=1:4:6 F=1:5:5 V=1:6:2
 ''',
   '''
 case cat-expert-135
-title The Last Toy Bird in the Path
 setting park
 rule liar
 area A Path
@@ -47847,7 +46912,6 @@ solution A=1:4:7 B=1:6:3 C=1:1:6 D=1:7:4 E=1:3:1 F=1:2:5 V=1:5:2
 ''',
   '''
 case cat-expert-136
-title The Vanishing Collar Bell in the Bank
 setting city
 rule liar
 area A Street
@@ -47905,7 +46969,6 @@ solution A=1:6:5 B=1:4:6 C=1:5:2 D=1:7:4 E=1:3:7 F=1:1:3 V=1:2:1
 ''',
   '''
 case cat-expert-137
-title The Last Feather Toy in the Canteen
 setting school
 rule liar
 area A Yard
@@ -47967,7 +47030,6 @@ solution A=1:2:1 B=1:7:2 C=1:1:4 D=1:6:7 E=1:3:3 F=1:5:6 V=1:4:5
 ''',
   '''
 case cat-expert-138
-title The Spare Cat Treat Bag in the Bridge
 setting ship
 rule liar
 area A Deck
@@ -48024,7 +47086,6 @@ solution A=1:3:5 B=1:7:2 C=1:6:7 D=1:5:4 E=1:4:6 F=1:1:3 V=1:2:1
 ''',
   '''
 case cat-expert-139
-title The Last Sardine Tin in the Cafe
 setting beach
 rule liar
 area A Sand
@@ -48076,7 +47137,6 @@ solution A=1:4:6 B=1:2:1 C=1:5:2 D=1:6:3 E=1:7:5 F=1:1:4 V=1:3:7
 ''',
   '''
 case cat-expert-140
-title The Vanishing Sock in the Flower Rows
 setting flowers
 rule liar
 area A Canal
@@ -48131,7 +47191,6 @@ solution A=1:2:1 B=1:5:6 C=1:1:5 D=1:6:2 E=1:4:4 F=1:7:7 V=1:3:3
 ''',
   '''
 case cat-expert-141
-title The Favourite Mouse in the Bistro
 setting paris
 rule liar
 area A Boulevard
@@ -48188,7 +47247,6 @@ solution A=1:2:4 B=1:1:5 C=1:6:7 D=1:5:2 E=1:4:1 F=1:3:3 V=1:7:6
 ''',
   '''
 case cat-expert-142
-title The Favourite Kitten in the Laundry
 setting flats
 rule liar
 area A Roof Terrace
@@ -48247,7 +47305,6 @@ solution A=1:1:4 B=1:6:7 C=1:7:1 D=1:2:5 E=1:3:2 F=1:4:6 V=1:5:3
 ''',
   '''
 case cat-expert-143
-title The Shiny Fish in the Kitchen
 setting catcafe
 rule liar
 area A Garden
@@ -48310,7 +47367,6 @@ solution A=1:7:1 B=1:3:3 C=1:2:2 D=1:4:6 E=1:6:5 F=1:1:4 V=1:5:7
 ''',
   '''
 case cat-expert-144
-title The Last Ball of Wool in the Alley
 setting rooftops
 rule liar
 area A Alley
@@ -48359,7 +47415,6 @@ solution A=1:6:2 B=1:1:7 C=1:4:5 D=1:2:1 E=1:7:4 F=1:3:3 V=1:5:6
 ''',
   '''
 case cat-expert-145
-title The Last Toy Bird in the Kitchen
 setting home_cat
 rule liar
 area A Garden
@@ -48420,7 +47475,6 @@ solution A=1:5:6 B=1:1:1 C=1:3:5 D=1:6:2 E=1:2:7 F=1:7:3 V=1:4:4
 ''',
   '''
 case cat-expert-146
-title The Last Collar Bell in the Field
 setting farm_cat
 rule liar
 area A Yard
@@ -48473,7 +47527,6 @@ solution A=1:3:1 B=1:6:3 C=1:2:2 D=1:1:4 E=1:5:5 F=1:7:7 V=1:4:6
 ''',
   '''
 case cat-expert-147
-title The Dusty Feather Toy in the Cafe
 setting park
 rule liar
 area A Path
@@ -48525,7 +47578,6 @@ solution A=1:4:7 B=1:3:1 C=1:6:5 D=1:7:4 E=1:2:3 F=1:5:6 V=1:1:2
 ''',
   '''
 case cat-expert-148
-title The Missing Cat Treat Bag in the Park
 setting city
 rule liar
 area A Street
@@ -48584,7 +47636,6 @@ solution A=1:4:1 B=1:7:7 C=1:6:5 D=1:2:6 E=1:3:2 F=1:5:4 V=1:1:3
 ''',
   '''
 case cat-expert-149
-title The Secret Sardine Tin in the Yard
 setting school
 rule liar
 area A Yard
@@ -48643,7 +47694,6 @@ solution A=1:1:7 B=1:3:3 C=1:7:6 D=1:4:5 E=1:2:1 F=1:6:4 V=1:5:2
 ''',
   '''
 case cat-expert-150
-title The Midnight Sock in the Hold
 setting ship
 rule liar
 area A Deck
@@ -48703,7 +47753,6 @@ solution A=1:2:2 B=1:1:5 C=1:7:3 D=1:5:6 E=1:6:4 F=1:4:7 V=1:3:1
 ''',
   '''
 case cat-expert-151
-title The Beloved Mouse in the Rocks
 setting beach
 rule liar
 area A Pier
@@ -48755,7 +47804,6 @@ solution A=1:1:2 B=1:7:5 C=1:4:6 D=1:5:1 E=1:6:4 F=1:2:7 V=1:3:3
 ''',
   '''
 case cat-expert-152
-title The Beloved Kitten in the Canal Side
 setting flowers
 rule liar
 area A Canal
@@ -48808,7 +47856,6 @@ solution A=1:1:7 B=1:3:4 C=1:2:6 D=1:6:5 E=1:7:1 F=1:5:3 V=1:4:2
 ''',
   '''
 case cat-expert-153
-title The Shimmering Fish in the Plaza
 setting paris
 rule liar
 area A Boulevard
@@ -48863,7 +47910,6 @@ solution A=1:4:3 B=1:2:2 C=1:6:1 D=1:7:6 E=1:3:4 F=1:1:5 V=1:5:7
 ''',
   '''
 case cat-expert-154
-title The Last Ball of Wool in the Bedroom
 setting flats
 rule liar
 area A Roof Terrace
@@ -48922,7 +47968,6 @@ solution A=1:4:1 B=1:5:7 C=1:2:3 D=1:6:5 E=1:7:4 F=1:1:2 V=1:3:6
 ''',
   '''
 case cat-expert-155
-title The Painted Toy Bird in the Garden
 setting catcafe
 rule liar
 area A Garden
@@ -48983,7 +48028,6 @@ solution A=1:3:1 B=1:2:5 C=1:4:7 D=1:1:4 E=1:6:2 F=1:7:6 V=1:5:3
 ''',
   '''
 case cat-expert-156
-title The Last Collar Bell in the Alley
 setting rooftops
 rule liar
 area A Attic
@@ -49035,7 +48079,6 @@ solution A=1:7:2 B=1:4:1 C=1:3:6 D=1:2:4 E=1:1:7 F=1:5:3 V=1:6:5
 ''',
   '''
 case cat-expert-157
-title The Borrowed Feather Toy in the Garage
 setting home_cat
 rule notouch
 area A Garden
@@ -49110,7 +48153,6 @@ solution A=1:3:6 B=1:6:3 C=1:4:2 D=1:8:4 E=1:7:8 F=1:2:1 G=1:1:5 V=1:5:7
 ''',
   '''
 case cat-expert-158
-title The Lost Cat Treat Bag in the Orchard
 setting farm_cat
 rule notouch
 area A Yard
@@ -49171,7 +48213,6 @@ solution A=1:3:8 B=1:5:1 C=1:7:5 D=1:8:2 E=1:1:7 F=1:4:6 G=1:2:4 V=1:6:3
 ''',
   '''
 case cat-expert-159
-title The Treasured Sardine Tin in the Path
 setting park
 rule notouch
 area A Path
@@ -49236,7 +48277,6 @@ solution A=1:5:8 B=1:7:7 C=1:6:4 D=1:2:2 E=1:8:1 F=1:3:6 G=1:4:3 V=1:1:5
 ''',
   '''
 case cat-expert-160
-title The Moonlit Sock in the Bank
 setting city
 rule notouch
 area A Street
@@ -49306,7 +48346,6 @@ solution A=1:3:1 B=1:4:6 C=1:7:5 D=1:2:4 E=1:5:3 F=1:6:7 G=1:8:8 V=1:1:2
 ''',
   '''
 case cat-expert-161
-title The Special Mouse in the Hall
 setting school
 rule notouch
 area A Yard
@@ -49378,7 +48417,6 @@ solution A=1:6:2 B=1:8:1 C=1:4:8 D=1:5:4 E=1:7:7 F=1:3:5 G=1:2:3 V=1:1:6
 ''',
   '''
 case cat-expert-162
-title The Special Kitten in the Deck
 setting ship
 rule notouch
 area A Deck
@@ -49452,7 +48490,6 @@ solution A=1:7:5 B=1:4:1 C=1:1:2 D=1:5:7 E=1:8:8 F=1:6:3 G=1:2:6 V=1:3:4
 ''',
   '''
 case cat-expert-163
-title The Missing Fish in the Sand
 setting beach
 rule notouch
 area A Cafe
@@ -49517,7 +48554,6 @@ solution A=1:4:1 B=1:6:7 C=1:7:2 D=1:2:4 E=1:5:3 F=1:8:5 G=1:3:6 V=1:1:8
 ''',
   '''
 case cat-expert-164
-title The Runaway Ball of Wool in the Canal Side
 setting flowers
 rule notouch
 area A Canal
@@ -49585,7 +48621,6 @@ solution A=1:8:4 B=1:6:2 C=1:1:7 D=1:7:6 E=1:4:5 F=1:3:1 G=1:5:8 V=1:2:3
 ''',
   '''
 case cat-expert-165
-title The Dusty Toy Bird in the Terrace
 setting paris
 rule notouch
 area A Boulevard
@@ -49655,7 +48690,6 @@ solution A=1:6:7 B=1:3:8 C=1:8:2 D=1:1:4 E=1:7:5 F=1:2:1 G=1:4:6 V=1:5:3
 ''',
   '''
 case cat-expert-166
-title The Last Collar Bell in the Living Room
 setting flats
 rule notouch
 area A Courtyard
@@ -49731,7 +48765,6 @@ solution A=1:1:6 B=1:3:8 C=1:5:7 D=1:8:3 E=1:4:2 F=1:2:4 G=1:7:5 V=1:6:1
 ''',
   '''
 case cat-expert-167
-title The Missing Feather Toy in the Hall
 setting catcafe
 rule notouch
 area A Garden
@@ -49808,7 +48841,6 @@ solution A=1:6:6 B=1:4:3 C=1:5:8 D=1:1:4 E=1:7:2 F=1:3:1 G=1:8:5 V=1:2:7
 ''',
   '''
 case cat-expert-168
-title The Hidden Cat Treat Bag in the Roofs
 setting rooftops
 rule notouch
 area A Attic
@@ -49877,7 +48909,6 @@ solution A=1:5:6 B=1:8:7 C=1:3:5 D=1:2:1 E=1:7:2 F=1:1:3 G=1:4:8 V=1:6:4
 ''',
   '''
 case cat-expert-169
-title The Hidden Sardine Tin in the Hall
 setting home_cat
 rule notouch
 area A Garden
@@ -49950,7 +48981,6 @@ solution A=1:6:6 B=1:5:2 C=1:1:3 D=1:7:8 E=1:4:4 F=1:8:1 G=1:3:7 V=1:2:5
 ''',
   '''
 case cat-expert-170
-title The Starlit Sock in the House
 setting farm_cat
 rule notouch
 area A Yard
@@ -50014,7 +49044,6 @@ solution A=1:3:3 B=1:6:2 C=1:2:5 D=1:5:6 E=1:1:1 F=1:7:7 G=1:8:4 V=1:4:8
 ''',
   '''
 case cat-expert-171
-title The Wonderful Mouse in the Lawn
 setting park
 rule notouch
 area A Path
@@ -50077,7 +49106,6 @@ solution A=1:8:4 B=1:7:7 C=1:4:6 D=1:1:3 E=1:5:8 F=1:3:2 G=1:6:1 V=1:2:5
 ''',
   '''
 case cat-expert-172
-title The Wonderful Kitten in the Street
 setting city
 rule notouch
 area A Street
@@ -50147,7 +49175,6 @@ solution A=1:7:5 B=1:2:6 C=1:8:7 D=1:5:2 E=1:4:4 F=1:1:3 G=1:3:1 V=1:6:8
 ''',
   '''
 case cat-expert-173
-title The Lost Fish in the Canteen
 setting school
 rule notouch
 area A Yard
@@ -50218,7 +49245,6 @@ solution A=1:7:8 B=1:6:4 C=1:4:5 D=1:3:7 E=1:1:6 F=1:2:2 G=1:5:1 V=1:8:3
 ''',
   '''
 case cat-expert-174
-title The Cosy Ball of Wool in the Cabin
 setting ship
 rule notouch
 area A Deck
@@ -50291,7 +49317,6 @@ solution A=1:3:7 B=1:4:3 C=1:2:1 D=1:5:5 E=1:8:6 F=1:6:2 G=1:7:4 V=1:1:8
 ''',
   '''
 case cat-expert-175
-title The Borrowed Toy Bird in the Cafe
 setting beach
 rule notouch
 area A Dunes
@@ -50355,7 +49380,6 @@ solution A=1:8:4 B=1:4:6 C=1:6:2 D=1:7:7 E=1:2:5 F=1:3:3 G=1:5:8 V=1:1:1
 ''',
   '''
 case cat-expert-176
-title The Last Collar Bell in the Greenhouse
 setting flowers
 rule notouch
 area A Canal
@@ -50425,7 +49449,6 @@ solution A=1:2:8 B=1:1:5 C=1:8:6 D=1:4:7 E=1:7:2 F=1:6:4 G=1:3:3 V=1:5:1
 ''',
   '''
 case cat-expert-177
-title The Lost Feather Toy in the Bakery
 setting paris
 rule notouch
 area A Boulevard
@@ -50497,7 +49520,6 @@ solution A=1:8:5 B=1:3:3 C=1:4:7 D=1:1:8 E=1:5:2 F=1:7:1 G=1:2:6 V=1:6:4
 ''',
   '''
 case cat-expert-178
-title The Secret Cat Treat Bag in the Courtyard
 setting flats
 rule notouch
 area A Roof Terrace
@@ -50569,7 +49591,6 @@ solution A=1:4:7 B=1:8:5 C=1:6:8 D=1:5:2 E=1:1:1 F=1:2:6 G=1:3:4 V=1:7:3
 ''',
   '''
 case cat-expert-179
-title The Forgotten Sardine Tin in the Garden
 setting catcafe
 rule notouch
 area A Garden
@@ -50643,7 +49664,6 @@ solution A=1:8:5 B=1:2:1 C=1:5:6 D=1:4:3 E=1:6:4 F=1:7:2 G=1:1:7 V=1:3:8
 ''',
   '''
 case cat-expert-180
-title The Last Sock in the Balcony
 setting rooftops
 rule notouch
 area A Attic
@@ -50708,7 +49728,6 @@ solution A=1:1:6 B=1:4:7 C=1:2:4 D=1:8:3 E=1:3:2 F=1:5:1 G=1:6:8 V=1:7:5
 ''',
   '''
 case cat-expert-181
-title The Lucky Mouse in the Kitchen
 setting home_cat
 rule notouch
 area A Garden
@@ -50786,7 +49805,6 @@ solution A=1:6:5 B=1:8:1 C=1:2:3 D=1:5:2 E=1:1:7 F=1:7:8 G=1:3:6 V=1:4:4
 ''',
   '''
 case cat-expert-182
-title The Lucky Kitten in the Barn
 setting farm_cat
 rule notouch
 area A Yard
@@ -50849,7 +49867,6 @@ solution A=1:6:3 B=1:7:7 C=1:1:5 D=1:2:8 E=1:4:2 F=1:8:1 G=1:5:6 V=1:3:4
 ''',
   '''
 case cat-expert-183
-title The Hidden Fish in the Rose Garden
 setting park
 rule notouch
 area A Path
@@ -50911,7 +49928,6 @@ solution A=1:3:2 B=1:1:7 C=1:6:1 D=1:4:6 E=1:8:5 F=1:2:4 G=1:7:8 V=1:5:3
 ''',
   '''
 case cat-expert-184
-title The Dusty Ball of Wool in the Shop
 setting city
 rule notouch
 area A Street
@@ -50978,7 +49994,6 @@ solution A=1:7:3 B=1:2:4 C=1:5:5 D=1:8:6 E=1:6:7 F=1:1:2 G=1:3:8 V=1:4:1
 ''',
   '''
 case cat-expert-185
-title The Missing Toy Bird in the Library
 setting school
 rule notouch
 area A Yard
@@ -51049,7 +50064,6 @@ solution A=1:6:6 B=1:5:8 C=1:3:5 D=1:2:3 E=1:7:4 F=1:4:2 G=1:1:1 V=1:8:7
 ''',
   '''
 case cat-expert-186
-title The Shiny Collar Bell in the Bow
 setting ship
 rule notouch
 area A Deck
@@ -51121,7 +50135,6 @@ solution A=1:2:4 B=1:7:2 C=1:1:6 D=1:6:5 E=1:5:8 F=1:4:3 G=1:8:7 V=1:3:1
 ''',
   '''
 case cat-expert-187
-title The Hidden Feather Toy in the Dunes
 setting beach
 rule notouch
 area A Pier
@@ -51181,7 +50194,6 @@ solution A=1:2:2 B=1:6:3 C=1:8:1 D=1:4:4 E=1:1:8 F=1:7:5 G=1:5:6 V=1:3:7
 ''',
   '''
 case cat-expert-188
-title The Old Cat Treat Bag in the Potting Shed
 setting flowers
 rule notouch
 area A Canal
@@ -51250,7 +50262,6 @@ solution A=1:6:1 B=1:8:2 C=1:5:4 D=1:1:5 E=1:7:7 F=1:4:6 G=1:2:8 V=1:3:3
 ''',
   '''
 case cat-expert-189
-title The Secret Sardine Tin in the Bistro
 setting paris
 rule notouch
 area A Boulevard
@@ -51322,7 +50333,6 @@ solution A=1:3:5 B=1:5:7 C=1:4:1 D=1:7:4 E=1:2:3 F=1:1:6 G=1:6:2 V=1:8:8
 ''',
   '''
 case cat-expert-190
-title The Odd Sock in the Laundry
 setting flats
 rule notouch
 area A Courtyard
@@ -51396,7 +50406,6 @@ solution A=1:2:3 B=1:1:8 C=1:6:2 D=1:7:5 E=1:8:7 F=1:5:6 G=1:4:4 V=1:3:1
 ''',
   '''
 case cat-expert-191
-title The Unlucky Mouse in the Hall
 setting catcafe
 rule notouch
 area A Garden
@@ -51468,7 +50477,6 @@ solution A=1:5:4 B=1:8:7 C=1:4:6 D=1:3:8 E=1:7:3 F=1:1:2 G=1:2:5 V=1:6:1
 ''',
   '''
 case cat-expert-192
-title The Unlucky Kitten in the Attic
 setting rooftops
 rule notouch
 area A Bakery
@@ -51535,7 +50543,6 @@ solution A=1:8:1 B=1:3:7 C=1:2:3 D=1:5:8 E=1:1:5 F=1:4:4 G=1:6:2 V=1:7:6
 ''',
   '''
 case cat-expert-193
-title The Secret Fish in the Bathroom
 setting home_cat
 rule notouch
 area A Garden
@@ -51613,7 +50620,6 @@ solution A=1:2:1 B=1:8:7 C=1:1:8 D=1:7:4 E=1:3:5 F=1:4:3 G=1:5:6 V=1:6:2
 ''',
   '''
 case cat-expert-194
-title The Borrowed Ball of Wool in the Field
 setting farm_cat
 rule notouch
 area A Yard
@@ -51680,7 +50686,6 @@ solution A=1:5:1 B=1:2:4 C=1:7:8 D=1:3:2 E=1:6:6 F=1:1:7 G=1:8:3 V=1:4:5
 ''',
   '''
 case cat-expert-195
-title The Lost Toy Bird in the Cafe
 setting park
 rule notouch
 area A Path
@@ -51741,7 +50746,6 @@ solution A=1:3:5 B=1:2:3 C=1:8:8 D=1:5:4 E=1:1:7 F=1:4:1 G=1:6:2 V=1:7:6
 ''',
   '''
 case cat-expert-196
-title The Golden Collar Bell in the Bank
 setting city
 rule notouch
 area A Street
@@ -51808,7 +50812,6 @@ solution A=1:6:7 B=1:2:1 C=1:1:6 D=1:3:3 E=1:5:5 F=1:8:2 G=1:4:8 V=1:7:4
 ''',
   '''
 case cat-expert-197
-title The Secret Feather Toy in the Classroom
 setting school
 rule notouch
 area A Yard
@@ -51879,7 +50882,6 @@ solution A=1:8:1 B=1:1:3 C=1:7:6 D=1:6:4 E=1:3:5 F=1:5:2 G=1:2:8 V=1:4:7
 ''',
   '''
 case cat-expert-198
-title The Old Cat Treat Bag in the Deck
 setting ship
 rule notouch
 area A Deck
@@ -51954,7 +50956,6 @@ solution A=1:4:2 B=1:8:6 C=1:7:3 D=1:1:5 E=1:3:8 F=1:2:1 G=1:5:4 V=1:6:7
 ''',
   '''
 case cat-expert-199
-title The Spare Sardine Tin in the Cafe
 setting beach
 rule notouch
 area A Sea
@@ -52015,7 +51016,6 @@ solution A=1:3:1 B=1:5:8 C=1:4:5 D=1:1:2 E=1:2:4 F=1:7:3 G=1:6:6 V=1:8:7
 ''',
   '''
 case cat-expert-200
-title The Spare Sock in the Canal Side
 setting flowers
 rule notouch
 area A Canal
@@ -52085,7 +51085,6 @@ solution A=1:7:5 B=1:8:1 C=1:5:4 D=1:4:7 E=1:3:3 F=1:6:8 G=1:1:2 V=1:2:6
 ''',
   '''
 case cat-huge-001
-title The Mysterious Mouse in the Hall
 setting home_cat
 area A Garden
 area B Hall
@@ -52170,7 +51169,6 @@ solution A=1:3:3 B=1:10:4 C=1:8:8 D=1:4:7 E=1:9:1 F=1:6:5 G=1:2:6 H=1:7:10 I=1:1
 ''',
   '''
 case cat-huge-002
-title The Mysterious Kitten in the Barn
 setting farm_cat
 area A Yard
 area B Orchard
@@ -52249,7 +51247,6 @@ solution A=1:5:8 B=1:7:3 C=1:8:2 D=1:9:7 E=1:10:4 F=1:2:6 G=1:3:10 H=1:1:5 I=1:6
 ''',
   '''
 case cat-huge-003
-title The Moonlit Fish in the Lawn
 setting park
 area A Path
 area B Rose Garden
@@ -52321,7 +51318,6 @@ solution A=1:4:3 B=1:10:5 C=1:3:2 D=1:9:8 E=1:6:7 F=1:8:10 G=1:7:6 H=1:2:4 I=1:5
 ''',
   '''
 case cat-huge-004
-title The Magic Ball of Wool in the Street
 setting city
 area A Street
 area B Bank
@@ -52402,7 +51398,6 @@ solution A=1:1:7 B=1:8:2 C=1:2:3 D=1:10:8 E=1:4:1 F=1:9:5 G=1:6:9 H=1:7:4 I=1:3:
 ''',
   '''
 case cat-huge-005
-title The Vanishing Toy Bird in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -52487,7 +51482,6 @@ solution A=1:7:10 B=1:8:3 C=1:2:7 D=1:9:6 E=1:5:8 F=1:4:5 G=1:1:4 H=1:10:2 I=1:6
 ''',
   '''
 case cat-huge-006
-title The Unlucky Collar Bell in the Cabin
 setting ship
 area A Deck
 area B Galley
@@ -52574,7 +51568,6 @@ solution A=1:10:5 B=1:5:8 C=1:7:4 D=1:2:6 E=1:1:9 F=1:6:1 G=1:8:10 H=1:4:7 I=1:3
 ''',
   '''
 case cat-huge-007
-title The Last Feather Toy in the Sand
 setting beach
 area A Pier
 area B Rocks
@@ -52644,7 +51637,6 @@ solution A=1:9:7 B=1:6:2 C=1:8:8 D=1:3:10 E=1:10:9 F=1:5:5 G=1:4:3 H=1:2:4 I=1:1
 ''',
   '''
 case cat-huge-008
-title The Spare Cat Treat Bag in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -52728,7 +51720,6 @@ solution A=1:4:9 B=1:5:2 C=1:7:6 D=1:1:1 E=1:8:4 F=1:9:8 G=1:6:5 H=1:10:3 I=1:3:
 ''',
   '''
 case cat-huge-009
-title The Old Sardine Tin in the Plaza
 setting paris
 area A Boulevard
 area B Bookshop
@@ -52807,7 +51798,6 @@ solution A=1:3:2 B=1:4:3 C=1:5:7 D=1:10:1 E=1:1:4 F=1:7:8 G=1:2:9 H=1:6:5 I=1:8:
 ''',
   '''
 case cat-huge-010
-title The Unlucky Sock in the Courtyard
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -52894,7 +51884,6 @@ solution A=1:4:7 B=1:1:8 C=1:5:2 D=1:9:9 E=1:8:3 F=1:2:6 G=1:10:1 H=1:3:5 I=1:7:
 ''',
   '''
 case cat-huge-011
-title The Peculiar Mouse in the Nap Room
 setting catcafe
 area A Garden
 area B Hall
@@ -52980,7 +51969,6 @@ solution A=1:1:3 B=1:8:9 C=1:4:1 D=1:10:8 E=1:5:10 F=1:2:5 G=1:9:7 H=1:7:4 I=1:3
 ''',
   '''
 case cat-huge-012
-title The Peculiar Kitten in the Balcony
 setting rooftops
 area A Balcony
 area B Bakery
@@ -53053,7 +52041,6 @@ solution A=1:4:6 B=1:2:4 C=1:1:1 D=1:9:8 E=1:3:2 F=1:7:3 G=1:8:5 H=1:10:7 I=1:6:
 ''',
   '''
 case cat-huge-013
-title The Starlit Fish in the Kitchen
 setting home_cat
 area A Garden
 area B Hall
@@ -53143,7 +52130,6 @@ solution A=1:6:10 B=1:3:6 C=1:8:4 D=1:2:5 E=1:5:2 F=1:1:7 G=1:9:8 H=1:10:9 I=1:4
 ''',
   '''
 case cat-huge-014
-title The Vanishing Ball of Wool in the House
 setting farm_cat
 area A Yard
 area B House
@@ -53223,7 +52209,6 @@ solution A=1:10:4 B=1:3:1 C=1:5:10 D=1:2:9 E=1:9:6 F=1:1:8 G=1:8:5 H=1:4:2 I=1:6
 ''',
   '''
 case cat-huge-015
-title The Last Toy Bird in the Lawn
 setting park
 area A Path
 area B Rose Garden
@@ -53293,7 +52278,6 @@ solution A=1:1:3 B=1:10:5 C=1:4:2 D=1:3:1 E=1:8:8 F=1:2:6 G=1:6:7 H=1:7:9 I=1:5:
 ''',
   '''
 case cat-huge-016
-title The Enchanted Collar Bell in the Shop
 setting city
 area A Street
 area B Shop
@@ -53376,7 +52360,6 @@ solution A=1:6:2 B=1:5:5 C=1:3:10 D=1:4:3 E=1:1:1 F=1:2:9 G=1:10:6 H=1:8:4 I=1:7
 ''',
   '''
 case cat-huge-017
-title The Starlit Feather Toy in the Classroom
 setting school
 area A Yard
 area B Hall
@@ -53460,7 +52443,6 @@ solution A=1:7:7 B=1:6:9 C=1:4:5 D=1:1:10 E=1:8:2 F=1:3:1 G=1:9:8 H=1:5:3 I=1:10
 ''',
   '''
 case cat-huge-018
-title The Starlit Cat Treat Bag in the Bow
 setting ship
 area A Deck
 area B Cabin
@@ -53547,7 +52529,6 @@ solution A=1:5:2 B=1:2:4 C=1:8:7 D=1:10:6 E=1:1:8 F=1:6:10 G=1:4:5 H=1:9:9 I=1:7
 ''',
   '''
 case cat-huge-019
-title The Last Sardine Tin in the Pier
 setting beach
 area A Cafe
 area B Pier
@@ -53622,7 +52603,6 @@ solution A=1:8:9 B=1:4:6 C=1:3:10 D=1:5:8 E=1:9:1 F=1:7:7 G=1:1:3 H=1:2:4 I=1:10
 ''',
   '''
 case cat-huge-020
-title The Enchanted Sock in the Flower Rows
 setting flowers
 area A Canal
 area B Canal Side
@@ -53697,7 +52677,6 @@ solution A=1:5:5 B=1:2:9 C=1:3:10 D=1:6:1 E=1:8:8 F=1:10:4 G=1:4:6 H=1:1:7 I=1:7
 ''',
   '''
 case cat-huge-021
-title The Precious Mouse in the Bistro
 setting paris
 area A Boulevard
 area B Bakery
@@ -53779,7 +52758,6 @@ solution A=1:3:3 B=1:1:9 C=1:4:8 D=1:9:5 E=1:2:6 F=1:7:2 G=1:10:7 H=1:5:1 I=1:8:
 ''',
   '''
 case cat-huge-022
-title The Precious Kitten in the Laundry
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -53871,7 +52849,6 @@ solution A=1:7:10 B=1:3:7 C=1:6:8 D=1:1:2 E=1:2:1 F=1:4:4 G=1:5:6 H=1:10:3 I=1:9
 ''',
   '''
 case cat-huge-023
-title The Last Fish in the Nap Room
 setting catcafe
 area A Garden
 area B Hall
@@ -53960,7 +52937,6 @@ solution A=1:8:8 B=1:3:4 C=1:6:10 D=1:1:2 E=1:5:6 F=1:10:9 G=1:2:3 H=1:4:1 I=1:7
 ''',
   '''
 case cat-huge-024
-title The Last Ball of Wool in the Roofs
 setting rooftops
 area A Alley
 area B Bakery
@@ -54041,7 +53017,6 @@ solution A=1:3:5 B=1:10:9 C=1:8:1 D=1:2:6 E=1:1:3 F=1:7:8 G=1:5:2 H=1:4:7 I=1:9:
 ''',
   '''
 case cat-huge-025
-title The Last Toy Bird in the Bedroom
 setting home_cat
 area A Garden
 area B Hall
@@ -54135,7 +53110,6 @@ solution A=1:1:6 B=1:5:7 C=1:10:4 D=1:2:2 E=1:4:10 F=1:7:5 G=1:6:1 H=1:8:3 I=1:3
 ''',
   '''
 case cat-huge-026
-title The Magic Collar Bell in the House
 setting farm_cat
 area A Yard
 area B Barn
@@ -54212,7 +53186,6 @@ solution A=1:8:5 B=1:9:7 C=1:7:1 D=1:4:8 E=1:5:2 F=1:10:3 G=1:1:4 H=1:3:6 I=1:6:
 ''',
   '''
 case cat-huge-027
-title The Last Feather Toy in the Lawn
 setting park
 area A Path
 area B Cafe
@@ -54284,7 +53257,6 @@ solution A=1:1:7 B=1:3:6 C=1:5:8 D=1:4:3 E=1:7:10 F=1:2:2 G=1:10:1 H=1:6:4 I=1:8
 ''',
   '''
 case cat-huge-028
-title The Last Cat Treat Bag in the Bank
 setting city
 area A Street
 area B Shop
@@ -54361,7 +53333,6 @@ solution A=1:3:8 B=1:1:4 C=1:6:5 D=1:5:10 E=1:10:1 F=1:7:9 G=1:9:6 H=1:4:7 I=1:2
 ''',
   '''
 case cat-huge-029
-title The Last Sardine Tin in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -54448,7 +53419,6 @@ solution A=1:4:5 B=1:6:3 C=1:8:10 D=1:3:2 E=1:2:1 F=1:7:7 G=1:5:9 H=1:9:4 I=1:1:
 ''',
   '''
 case cat-huge-030
-title The Magic Sock in the Cabin
 setting ship
 area A Deck
 area B Bow
@@ -54532,7 +53502,6 @@ solution A=1:2:4 B=1:1:3 C=1:5:2 D=1:7:1 E=1:4:5 F=1:8:6 G=1:9:8 H=1:3:7 I=1:10:
 ''',
   '''
 case cat-huge-031
-title The Treasured Mouse in the Cafe
 setting beach
 area A Pier
 area B Cafe
@@ -54608,7 +53577,6 @@ solution A=1:4:3 B=1:8:6 C=1:3:2 D=1:9:8 E=1:5:5 F=1:7:7 G=1:10:1 H=1:2:10 I=1:6
 ''',
   '''
 case cat-huge-032
-title The Treasured Kitten in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -54690,7 +53658,6 @@ solution A=1:8:7 B=1:3:1 C=1:6:10 D=1:5:3 E=1:2:8 F=1:10:2 G=1:9:9 H=1:7:6 I=1:4
 ''',
   '''
 case cat-huge-033
-title The Silver Fish in the Kiosk Corner
 setting paris
 area A Boulevard
 area B Kiosk Corner
@@ -54774,7 +53741,6 @@ solution A=1:10:2 B=1:5:10 C=1:2:1 D=1:3:6 E=1:7:4 F=1:9:8 G=1:8:5 H=1:6:9 I=1:1
 ''',
   '''
 case cat-huge-034
-title The Last Ball of Wool in the Laundry
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -54864,7 +53830,6 @@ solution A=1:10:7 B=1:2:3 C=1:9:10 D=1:5:6 E=1:3:5 F=1:7:9 G=1:4:1 H=1:8:8 I=1:6
 ''',
   '''
 case cat-huge-035
-title The Last Toy Bird in the Garden
 setting catcafe
 area A Garden
 area B Hall
@@ -54950,7 +53915,6 @@ solution A=1:4:5 B=1:9:1 C=1:8:9 D=1:5:10 E=1:3:4 F=1:6:8 G=1:1:2 H=1:10:3 I=1:2
 ''',
   '''
 case cat-huge-036
-title The Last Collar Bell in the Roofs
 setting rooftops
 area A Balcony
 area B Alley
@@ -55021,7 +53985,6 @@ solution A=1:4:2 B=1:6:8 C=1:9:10 D=1:8:9 E=1:10:7 F=1:2:4 G=1:1:5 H=1:7:1 I=1:5
 ''',
   '''
 case cat-huge-037
-title The Last Feather Toy in the Bedroom
 setting home_cat
 area A Garden
 area B Hall
@@ -55110,7 +54073,6 @@ solution A=1:9:3 B=1:7:8 C=1:8:6 D=1:1:2 E=1:4:4 F=1:10:10 G=1:2:1 H=1:5:9 I=1:3
 ''',
   '''
 case cat-huge-038
-title The Spare Cat Treat Bag in the Yard
 setting farm_cat
 area A Yard
 area B Pond
@@ -55185,7 +54147,6 @@ solution A=1:1:2 B=1:8:3 C=1:9:8 D=1:5:1 E=1:6:5 F=1:4:10 G=1:7:9 H=1:3:6 I=1:10
 ''',
   '''
 case cat-huge-039
-title The Shiny Sardine Tin in the Cafe
 setting park
 area A Path
 area B Lawn
@@ -55258,7 +54219,6 @@ solution A=1:7:8 B=1:5:10 C=1:2:3 D=1:8:9 E=1:1:1 F=1:3:7 G=1:6:5 H=1:10:4 I=1:4
 ''',
   '''
 case cat-huge-040
-title The Vanishing Sock in the Street
 setting city
 area A Street
 area B Bank
@@ -55336,7 +54296,6 @@ solution A=1:4:5 B=1:9:7 C=1:1:4 D=1:3:2 E=1:6:3 F=1:2:10 G=1:8:1 H=1:5:6 I=1:7:
 ''',
   '''
 case cat-huge-041
-title The Favourite Mouse in the Classroom
 setting school
 area A Yard
 area B Hall
@@ -55420,7 +54379,6 @@ solution A=1:6:6 B=1:10:5 C=1:2:1 D=1:3:4 E=1:8:3 F=1:4:10 G=1:7:9 H=1:1:8 I=1:5
 ''',
   '''
 case cat-huge-042
-title The Favourite Kitten in the Bridge
 setting ship
 area A Deck
 area B Bridge
@@ -55505,7 +54463,6 @@ solution A=1:1:8 B=1:6:7 C=1:2:6 D=1:7:4 E=1:10:9 F=1:8:3 G=1:9:1 H=1:5:2 I=1:4:
 ''',
   '''
 case cat-huge-043
-title The Shiny Fish in the Dunes
 setting beach
 area A Cafe
 area B Rocks
@@ -55582,7 +54539,6 @@ solution A=1:6:4 B=1:4:8 C=1:2:6 D=1:1:7 E=1:3:3 F=1:9:10 G=1:8:1 H=1:5:5 I=1:7:
 ''',
   '''
 case cat-huge-044
-title The Last Ball of Wool in the Flower Rows
 setting flowers
 area A Canal
 area B Canal Side
@@ -55663,7 +54619,6 @@ solution A=1:1:3 B=1:10:10 C=1:2:6 D=1:9:4 E=1:3:9 F=1:5:5 G=1:8:7 H=1:7:1 I=1:4
 ''',
   '''
 case cat-huge-045
-title The Last Toy Bird in the Boulevard
 setting paris
 area A Boulevard
 area B Bistro
@@ -55745,7 +54700,6 @@ solution A=1:9:7 B=1:5:6 C=1:3:4 D=1:4:1 E=1:8:8 F=1:6:5 G=1:10:3 H=1:7:9 I=1:1:
 ''',
   '''
 case cat-huge-046
-title The Last Collar Bell in the Bedroom
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -55836,7 +54790,6 @@ solution A=1:8:6 B=1:7:1 C=1:5:4 D=1:3:7 E=1:6:10 F=1:1:5 G=1:9:8 H=1:10:2 I=1:4
 ''',
   '''
 case cat-huge-047
-title The Borrowed Feather Toy in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -55922,7 +54875,6 @@ solution A=1:9:3 B=1:3:2 C=1:4:9 D=1:1:4 E=1:6:6 F=1:8:1 G=1:7:7 H=1:2:10 I=1:5:
 ''',
   '''
 case cat-huge-048
-title The Missing Cat Treat Bag in the Balcony
 setting rooftops
 area A Roofs
 area B Bakery
@@ -56000,7 +54952,6 @@ solution A=1:1:7 B=1:5:8 C=1:7:1 D=1:6:5 E=1:2:6 F=1:8:2 G=1:10:9 H=1:3:4 I=1:9:
 ''',
   '''
 case cat-huge-049
-title The Hidden Sardine Tin in the Kitchen
 setting home_cat
 area A Garden
 area B Hall
@@ -56089,7 +55040,6 @@ solution A=1:8:7 B=1:6:8 C=1:10:3 D=1:1:4 E=1:3:2 F=1:2:1 G=1:9:6 H=1:5:9 I=1:4:
 ''',
   '''
 case cat-huge-050
-title The Midnight Sock in the Field
 setting farm_cat
 area A Yard
 area B Barn
@@ -56168,7 +55118,6 @@ solution A=1:1:2 B=1:8:8 C=1:5:6 D=1:6:1 E=1:2:10 F=1:7:9 G=1:4:7 H=1:10:3 I=1:3
 ''',
   '''
 case cat-huge-051
-title The Beloved Mouse in the Path
 setting park
 area A Path
 area B Cafe
@@ -56242,7 +55191,6 @@ solution A=1:10:7 B=1:9:8 C=1:7:9 D=1:3:4 E=1:5:6 F=1:6:5 G=1:8:3 H=1:2:10 I=1:4
 ''',
   '''
 case cat-huge-052
-title The Beloved Kitten in the Park
 setting city
 area A Street
 area B Park
@@ -56324,7 +55272,6 @@ solution A=1:1:3 B=1:7:4 C=1:5:5 D=1:10:2 E=1:8:10 F=1:2:7 G=1:6:6 H=1:3:1 I=1:4
 ''',
   '''
 case cat-huge-053
-title The Shimmering Fish in the Library
 setting school
 area A Yard
 area B Hall
@@ -56408,7 +55355,6 @@ solution A=1:3:7 B=1:2:9 C=1:9:1 D=1:10:4 E=1:1:10 F=1:4:8 G=1:8:2 H=1:5:5 I=1:7
 ''',
   '''
 case cat-huge-054
-title The Last Ball of Wool in the Hold
 setting ship
 area A Deck
 area B Hold
@@ -56491,7 +55437,6 @@ solution A=1:8:10 B=1:7:2 C=1:5:3 D=1:6:8 E=1:4:4 F=1:2:1 G=1:9:5 H=1:1:7 I=1:3:
 ''',
   '''
 case cat-huge-055
-title The Painted Toy Bird in the Pier
 setting beach
 area A Sand
 area B Cafe
@@ -56570,7 +55515,6 @@ solution A=1:4:2 B=1:2:8 C=1:8:1 D=1:7:3 E=1:3:4 F=1:1:7 G=1:5:6 H=1:6:9 I=1:9:5
 ''',
   '''
 case cat-huge-056
-title The Last Collar Bell in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -56657,7 +55601,6 @@ solution A=1:1:10 B=1:7:2 C=1:6:4 D=1:2:9 E=1:9:1 F=1:4:7 G=1:8:8 H=1:10:6 I=1:5
 ''',
   '''
 case cat-huge-057
-title The Borrowed Feather Toy in the Plaza
 setting paris
 area A Boulevard
 area B Bistro
@@ -56735,7 +55678,6 @@ solution A=1:6:3 B=1:3:6 C=1:4:5 D=1:7:2 E=1:2:1 F=1:1:9 G=1:8:8 H=1:9:7 I=1:10:
 ''',
   '''
 case cat-huge-058
-title The Lost Cat Treat Bag in the Bedroom
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -56821,7 +55763,6 @@ solution A=1:6:1 B=1:5:5 C=1:8:8 D=1:1:10 E=1:9:2 F=1:4:7 G=1:2:3 H=1:3:4 I=1:7:
 ''',
   '''
 case cat-huge-059
-title The Little Sardine Tin in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -56910,7 +55851,6 @@ solution A=1:7:9 B=1:3:1 C=1:1:10 D=1:5:3 E=1:10:5 F=1:9:2 G=1:2:7 H=1:6:8 I=1:8
 ''',
   '''
 case cat-huge-060
-title The Last Sock in the Roofs
 setting rooftops
 area A Alley
 area B Back Yard
@@ -56989,7 +55929,6 @@ solution A=1:4:1 B=1:8:2 C=1:9:9 D=1:6:3 E=1:7:4 F=1:10:8 G=1:3:5 H=1:5:6 I=1:1:
 ''',
   '''
 case cat-huge-061
-title The Special Mouse in the Kitchen
 setting home_cat
 area A Garden
 area B Hall
@@ -57078,7 +56017,6 @@ solution A=1:4:3 B=1:2:6 C=1:9:4 D=1:5:7 E=1:6:1 F=1:10:5 G=1:3:8 H=1:8:9 I=1:1:
 ''',
   '''
 case cat-huge-062
-title The Special Kitten in the House
 setting farm_cat
 area A Yard
 area B Pond
@@ -57155,7 +56093,6 @@ solution A=1:9:4 B=1:5:2 C=1:10:8 D=1:4:1 E=1:6:5 F=1:8:3 G=1:3:7 H=1:2:9 I=1:7:
 ''',
   '''
 case cat-huge-063
-title The Missing Fish in the Lawn
 setting park
 area A Path
 area B Cafe
@@ -57226,7 +56163,6 @@ solution A=1:3:5 B=1:7:10 C=1:1:3 D=1:5:9 E=1:9:1 F=1:10:6 G=1:4:7 H=1:6:4 I=1:8
 ''',
   '''
 case cat-huge-064
-title The Runaway Ball of Wool in the Bank
 setting city
 area A Street
 area B Shop
@@ -57305,7 +56241,6 @@ solution A=1:10:5 B=1:8:6 C=1:2:2 D=1:9:10 E=1:5:4 F=1:7:7 G=1:4:8 H=1:3:1 I=1:1
 ''',
   '''
 case cat-huge-065
-title The Dusty Toy Bird in the Classroom
 setting school
 area A Yard
 area B Hall
@@ -57389,7 +56324,6 @@ solution A=1:2:3 B=1:3:5 C=1:4:2 D=1:10:1 E=1:9:8 F=1:7:4 G=1:8:7 H=1:5:9 I=1:6:
 ''',
   '''
 case cat-huge-066
-title The Last Collar Bell in the Hold
 setting ship
 area A Deck
 area B Bow
@@ -57475,7 +56409,6 @@ solution A=1:6:7 B=1:10:2 C=1:3:10 D=1:5:4 E=1:4:1 F=1:9:5 G=1:8:3 H=1:7:8 I=1:2
 ''',
   '''
 case cat-huge-067
-title The Missing Feather Toy in the Sand
 setting beach
 area A Sand
 area B Cafe
@@ -57549,7 +56482,6 @@ solution A=1:2:2 B=1:10:7 C=1:6:5 D=1:7:6 E=1:8:3 F=1:1:10 G=1:5:8 H=1:9:4 I=1:4
 ''',
   '''
 case cat-huge-068
-title The Hidden Cat Treat Bag in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -57631,7 +56563,6 @@ solution A=1:5:3 B=1:1:6 C=1:8:5 D=1:7:10 E=1:3:9 F=1:9:7 G=1:6:1 H=1:10:8 I=1:4
 ''',
   '''
 case cat-huge-069
-title The Shiny Sardine Tin in the Bistro
 setting paris
 area A Boulevard
 area B Terrace
@@ -57719,7 +56650,6 @@ solution A=1:6:4 B=1:2:5 C=1:5:7 D=1:1:10 E=1:3:2 F=1:7:8 G=1:11:11 H=1:4:6 I=1:
 ''',
   '''
 case cat-huge-070
-title The Last Sock in the Laundry
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -57808,7 +56738,6 @@ solution A=1:7:4 B=1:8:2 C=1:3:10 D=1:10:6 E=1:2:8 F=1:1:9 G=1:5:7 H=1:9:3 I=1:4
 ''',
   '''
 case cat-huge-071
-title The Wonderful Mouse in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -57900,7 +56829,6 @@ solution A=1:3:5 B=1:7:11 C=1:1:4 D=1:9:9 E=1:8:1 F=1:10:8 G=1:5:6 H=1:6:10 I=1:
 ''',
   '''
 case cat-huge-072
-title The Wonderful Kitten in the Roofs
 setting rooftops
 area A Bakery
 area B Alley
@@ -57977,7 +56905,6 @@ solution A=1:11:1 B=1:6:2 C=1:3:9 D=1:9:7 E=1:4:3 F=1:1:5 G=1:8:11 H=1:10:4 I=1:
 ''',
   '''
 case cat-huge-073
-title The Lost Fish in the Kitchen
 setting home_cat
 area A Garden
 area B Hall
@@ -58072,7 +56999,6 @@ solution A=1:4:9 B=1:6:7 C=1:9:3 D=1:10:1 E=1:11:11 F=1:8:4 G=1:2:6 H=1:3:5 I=1:
 ''',
   '''
 case cat-huge-074
-title The Cosy Ball of Wool in the Barn
 setting farm_cat
 area A Yard
 area B House
@@ -58154,7 +57080,6 @@ solution A=1:7:7 B=1:4:5 C=1:6:11 D=1:5:1 E=1:3:4 F=1:2:6 G=1:10:9 H=1:8:3 I=1:9
 ''',
   '''
 case cat-huge-075
-title The Borrowed Toy Bird in the Lawn
 setting park
 area A Path
 area B Rose Garden
@@ -58231,7 +57156,6 @@ solution A=1:7:10 B=1:3:6 C=1:5:11 D=1:10:9 E=1:4:5 F=1:2:1 G=1:9:4 H=1:6:8 I=1:
 ''',
   '''
 case cat-huge-076
-title The Last Collar Bell in the Square
 setting city
 area A Street
 area B Bank
@@ -58315,7 +57239,6 @@ solution A=1:4:6 B=1:10:1 C=1:8:2 D=1:6:4 E=1:7:9 F=1:2:8 G=1:1:5 H=1:11:10 I=1:
 ''',
   '''
 case cat-huge-077
-title The Lost Feather Toy in the Yard
 setting school
 area A Yard
 area B Hall
@@ -58405,7 +57328,6 @@ solution A=1:2:6 B=1:3:5 C=1:4:11 D=1:9:4 E=1:10:9 F=1:7:7 G=1:6:8 H=1:5:10 I=1:
 ''',
   '''
 case cat-huge-078
-title The Secret Cat Treat Bag in the Bow
 setting ship
 area A Deck
 area B Galley
@@ -58493,7 +57415,6 @@ solution A=1:8:4 B=1:2:11 C=1:1:10 D=1:4:5 E=1:10:3 F=1:11:1 G=1:3:8 H=1:9:6 I=1
 ''',
   '''
 case cat-huge-079
-title The Silver Sardine Tin in the Cafe
 setting beach
 area A Cafe
 area B Dunes
@@ -58574,7 +57495,6 @@ solution A=1:5:3 B=1:10:9 C=1:9:4 D=1:7:8 E=1:1:5 F=1:4:10 G=1:6:1 H=1:3:6 I=1:8
 ''',
   '''
 case cat-huge-080
-title The Last Sock in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -58665,7 +57585,6 @@ solution A=1:11:2 B=1:6:7 C=1:8:3 D=1:4:6 E=1:2:8 F=1:7:10 G=1:1:11 H=1:10:5 I=1
 ''',
   '''
 case cat-huge-081
-title The Lucky Mouse in the Bistro
 setting paris
 area A Boulevard
 area B Kiosk Corner
@@ -58755,7 +57674,6 @@ solution A=1:10:11 B=1:9:5 C=1:6:3 D=1:4:2 E=1:8:10 F=1:5:4 G=1:3:9 H=1:1:8 I=1:
 ''',
   '''
 case cat-huge-082
-title The Lucky Kitten in the Laundry
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -58847,7 +57765,6 @@ solution A=1:8:3 B=1:3:2 C=1:6:4 D=1:11:7 E=1:2:11 F=1:1:5 G=1:4:6 H=1:7:8 I=1:1
 ''',
   '''
 case cat-huge-083
-title The Hidden Fish in the Nap Room
 setting catcafe
 area A Garden
 area B Hall
@@ -58944,7 +57861,6 @@ solution A=1:11:11 B=1:6:3 C=1:8:9 D=1:4:4 E=1:5:2 F=1:2:1 G=1:3:8 H=1:10:10 I=1
 ''',
   '''
 case cat-huge-084
-title The Dusty Ball of Wool in the Balcony
 setting rooftops
 area A Back Yard
 area B Bakery
@@ -59030,7 +57946,6 @@ solution A=1:4:1 B=1:6:6 C=1:8:5 D=1:1:4 E=1:3:9 F=1:9:3 G=1:7:8 H=1:5:2 I=1:2:1
 ''',
   '''
 case cat-huge-085
-title The Missing Toy Bird in the Living Room
 setting home_cat
 area A Garden
 area B Hall
@@ -59126,7 +58041,6 @@ solution A=1:11:6 B=1:2:3 C=1:7:4 D=1:4:10 E=1:5:1 F=1:3:5 G=1:10:9 H=1:8:8 I=1:
 ''',
   '''
 case cat-huge-086
-title The Shiny Collar Bell in the Barn
 setting farm_cat
 area A Yard
 area B Pond
@@ -59212,7 +58126,6 @@ solution A=1:6:7 B=1:3:1 C=1:1:6 D=1:5:11 E=1:11:10 F=1:4:8 G=1:8:5 H=1:9:9 I=1:
 ''',
   '''
 case cat-huge-087
-title The Hidden Feather Toy in the Path
 setting park
 area A Path
 area B Rose Garden
@@ -59292,7 +58205,6 @@ solution A=1:2:4 B=1:4:6 C=1:6:11 D=1:1:3 E=1:7:8 F=1:5:5 G=1:10:9 H=1:3:1 I=1:1
 ''',
   '''
 case cat-huge-088
-title The Forgotten Cat Treat Bag in the Cafe
 setting city
 area A Street
 area B Shop
@@ -59379,7 +58291,6 @@ solution A=1:7:1 B=1:8:11 C=1:3:3 D=1:10:8 E=1:1:7 F=1:2:10 G=1:11:2 H=1:5:9 I=1
 ''',
   '''
 case cat-huge-089
-title The Lost Sardine Tin in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -59470,7 +58381,6 @@ solution A=1:2:5 B=1:4:10 C=1:9:7 D=1:8:11 E=1:11:3 F=1:1:9 G=1:3:2 H=1:7:1 I=1:
 ''',
   '''
 case cat-huge-090
-title The Odd Sock in the Hold
 setting ship
 area A Deck
 area B Bow
@@ -59564,7 +58474,6 @@ solution A=1:9:10 B=1:10:5 C=1:4:11 D=1:3:1 E=1:8:7 F=1:11:9 G=1:6:8 H=1:2:4 I=1
 ''',
   '''
 case cat-huge-091
-title The Unlucky Mouse in the Rocks
 setting beach
 area A Cafe
 area B Dunes
@@ -59641,7 +58550,6 @@ solution A=1:2:6 B=1:9:1 C=1:7:2 D=1:1:7 E=1:6:10 F=1:10:5 G=1:8:11 H=1:3:3 I=1:
 ''',
   '''
 case cat-huge-092
-title The Unlucky Kitten in the Greenhouse
 setting flowers
 area A Canal
 area B Canal Side
@@ -59727,7 +58635,6 @@ solution A=1:9:10 B=1:6:5 C=1:2:4 D=1:1:9 E=1:3:3 F=1:5:7 G=1:4:2 H=1:10:11 I=1:
 ''',
   '''
 case cat-huge-093
-title The Secret Fish in the Bookshop
 setting paris
 area A Boulevard
 area B Plaza
@@ -59814,7 +58721,6 @@ solution A=1:10:6 B=1:2:2 C=1:5:3 D=1:7:1 E=1:3:5 F=1:9:7 G=1:1:9 H=1:4:8 I=1:6:
 ''',
   '''
 case cat-huge-094
-title The Borrowed Ball of Wool in the Stairwell
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -59907,7 +58813,6 @@ solution A=1:11:4 B=1:5:6 C=1:8:7 D=1:4:2 E=1:7:8 F=1:9:11 G=1:2:1 H=1:3:5 I=1:1
 ''',
   '''
 case cat-huge-095
-title The Lost Toy Bird in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -60002,7 +58907,6 @@ solution A=1:1:3 B=1:5:6 C=1:9:5 D=1:6:8 E=1:11:7 F=1:8:4 G=1:10:10 H=1:7:1 I=1:
 ''',
   '''
 case cat-huge-096
-title The Golden Collar Bell in the Alley
 setting rooftops
 area A Attic
 area B Alley
@@ -60088,7 +58992,6 @@ solution A=1:1:11 B=1:10:1 C=1:5:2 D=1:4:8 E=1:3:5 F=1:8:3 G=1:11:6 H=1:9:9 I=1:
 ''',
   '''
 case cat-huge-097
-title The Secret Feather Toy in the Bedroom
 setting home_cat
 area A Garden
 area B Hall
@@ -60180,7 +59083,6 @@ solution A=1:3:9 B=1:6:4 C=1:1:8 D=1:10:6 E=1:8:7 F=1:2:11 G=1:5:3 H=1:4:5 I=1:7
 ''',
   '''
 case cat-huge-098
-title The Old Cat Treat Bag in the House
 setting farm_cat
 area A Yard
 area B Barn
@@ -60270,7 +59172,6 @@ solution A=1:6:8 B=1:11:7 C=1:7:9 D=1:4:10 E=1:8:4 F=1:2:6 G=1:10:3 H=1:1:5 I=1:
 ''',
   '''
 case cat-huge-099
-title The Lost Sardine Tin in the Cafe
 setting park
 area A Path
 area B Pond
@@ -60349,7 +59250,6 @@ solution A=1:8:7 B=1:7:3 C=1:4:9 D=1:9:8 E=1:2:6 F=1:3:1 G=1:1:2 H=1:6:4 I=1:11:
 ''',
   '''
 case cat-huge-100
-title The Spare Sock in the Street
 setting city
 area A Street
 area B Cafe
@@ -60435,7 +59335,6 @@ solution A=1:11:9 B=1:5:7 C=1:2:2 D=1:7:3 E=1:1:5 F=1:4:10 G=1:3:8 H=1:8:1 I=1:6
 ''',
   '''
 case cat-huge-101
-title The Enchanted Mouse in the Classroom
 setting school
 area A Yard
 area B Hall
@@ -60524,7 +59423,6 @@ solution A=1:9:11 B=1:4:8 C=1:3:3 D=1:7:9 E=1:11:10 F=1:2:1 G=1:10:7 H=1:6:5 I=1
 ''',
   '''
 case cat-huge-102
-title The Enchanted Kitten in the Cabin
 setting ship
 area A Deck
 area B Galley
@@ -60616,7 +59514,6 @@ solution A=1:3:9 B=1:4:1 C=1:7:2 D=1:8:10 E=1:2:11 F=1:10:3 G=1:11:8 H=1:1:7 I=1
 ''',
   '''
 case cat-huge-103
-title The Forgotten Fish in the Rocks
 setting beach
 area A Sea
 area B Dunes
@@ -60694,7 +59591,6 @@ solution A=1:7:6 B=1:2:3 C=1:1:4 D=1:5:11 E=1:11:7 F=1:3:2 G=1:9:9 H=1:8:1 I=1:1
 ''',
   '''
 case cat-huge-104
-title The Lost Ball of Wool in the Flower Rows
 setting flowers
 area A Canal
 area B Canal Side
@@ -60778,7 +59674,6 @@ solution A=1:6:3 B=1:9:8 C=1:2:7 D=1:3:6 E=1:5:10 F=1:8:4 G=1:7:1 H=1:1:9 I=1:4:
 ''',
   '''
 case cat-huge-105
-title The Hidden Toy Bird in the Boulevard
 setting paris
 area A Boulevard
 area B Terrace
@@ -60874,7 +59769,6 @@ solution A=1:8:9 B=1:2:8 C=1:3:6 D=1:10:3 E=1:11:5 F=1:7:11 G=1:6:7 H=1:9:1 I=1:
 ''',
   '''
 case cat-huge-106
-title The Silver Collar Bell in the Bedroom
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -60973,7 +59867,6 @@ solution A=1:5:1 B=1:3:3 C=1:2:10 D=1:7:6 E=1:4:2 F=1:11:5 G=1:1:8 H=1:6:9 I=1:1
 ''',
   '''
 case cat-huge-107
-title The Forgotten Feather Toy in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -61068,7 +59961,6 @@ solution A=1:5:9 B=1:11:10 C=1:6:3 D=1:7:5 E=1:1:8 F=1:8:4 G=1:4:2 H=1:3:6 I=1:2
 ''',
   '''
 case cat-huge-108
-title The Little Cat Treat Bag in the Balcony
 setting rooftops
 area A Roofs
 area B Bakery
@@ -61154,7 +60046,6 @@ solution A=1:3:3 B=1:7:8 C=1:5:1 D=1:11:2 E=1:4:5 F=1:9:6 G=1:8:7 H=1:10:4 I=1:1
 ''',
   '''
 case cat-huge-109
-title The Old Sardine Tin in the Living Room
 setting home_cat
 area A Garden
 area B Hall
@@ -61250,7 +60141,6 @@ solution A=1:11:10 B=1:3:5 C=1:2:3 D=1:1:1 E=1:9:2 F=1:8:4 G=1:4:7 H=1:10:11 I=1
 ''',
   '''
 case cat-huge-110
-title The Cosy Sock in the Orchard
 setting farm_cat
 area A Yard
 area B Field
@@ -61334,7 +60224,6 @@ solution A=1:7:2 B=1:4:1 C=1:5:5 D=1:6:9 E=1:1:8 F=1:3:4 G=1:8:7 H=1:2:6 I=1:10:
 ''',
   '''
 case cat-huge-111
-title The Magic Mouse in the Path
 setting park
 area A Path
 area B Rose Garden
@@ -61415,7 +60304,6 @@ solution A=1:7:4 B=1:9:2 C=1:1:1 D=1:6:7 E=1:3:6 F=1:4:9 G=1:11:5 H=1:10:11 I=1:
 ''',
   '''
 case cat-huge-112
-title The Magic Kitten in the Square
 setting city
 area A Street
 area B Square
@@ -61506,7 +60394,6 @@ solution A=1:4:8 B=1:5:3 C=1:6:11 D=1:11:2 E=1:3:10 F=1:10:1 G=1:9:7 H=1:8:9 I=1
 ''',
   '''
 case cat-huge-113
-title The Little Fish in the Library
 setting school
 area A Yard
 area B Hall
@@ -61601,7 +60488,6 @@ solution A=1:6:10 B=1:5:7 C=1:7:5 D=1:8:2 E=1:9:11 F=1:10:1 G=1:11:6 H=1:4:9 I=1
 ''',
   '''
 case cat-huge-114
-title The Lost Ball of Wool in the Bridge
 setting ship
 area A Deck
 area B Galley
@@ -61694,7 +60580,6 @@ solution A=1:11:5 B=1:7:3 C=1:9:7 D=1:10:2 E=1:8:6 F=1:6:10 G=1:3:4 H=1:5:8 I=1:
 ''',
   '''
 case cat-huge-115
-title The Secret Toy Bird in the Cafe
 setting beach
 area A Dunes
 area B Sea
@@ -61772,7 +60657,6 @@ solution A=1:9:11 B=1:3:6 C=1:7:10 D=1:1:3 E=1:5:2 F=1:11:5 G=1:8:7 H=1:10:9 I=1
 ''',
   '''
 case cat-huge-116
-title The Twinkling Collar Bell in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -61855,7 +60739,6 @@ solution A=1:9:9 B=1:11:5 C=1:10:4 D=1:1:10 E=1:3:3 F=1:5:11 G=1:8:2 H=1:2:6 I=1
 ''',
   '''
 case cat-huge-117
-title The Old Feather Toy in the Plaza
 setting paris
 area A Boulevard
 area B Plaza
@@ -61944,7 +60827,6 @@ solution A=1:2:3 B=1:7:5 C=1:8:2 D=1:10:10 E=1:6:6 F=1:3:7 G=1:9:4 H=1:1:11 I=1:
 ''',
   '''
 case cat-huge-118
-title The Tiny Cat Treat Bag in the Bedroom
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -62041,7 +60923,6 @@ solution A=1:9:10 B=1:4:5 C=1:10:7 D=1:8:8 E=1:7:11 F=1:2:4 G=1:1:2 H=1:11:3 I=1
 ''',
   '''
 case cat-huge-119
-title The Favourite Sardine Tin in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -62136,7 +61017,6 @@ solution A=1:8:1 B=1:9:5 C=1:11:11 D=1:10:3 E=1:4:9 F=1:3:8 G=1:6:7 H=1:7:6 I=1:
 ''',
   '''
 case cat-huge-120
-title The Dusty Sock in the Attic
 setting rooftops
 area A Attic
 area B Balcony
@@ -62224,7 +61104,6 @@ solution A=1:3:7 B=1:7:9 C=1:4:3 D=1:10:11 E=1:6:1 F=1:2:5 G=1:11:6 H=1:5:4 I=1:
 ''',
   '''
 case cat-huge-121
-title The Vanishing Mouse in the Kitchen
 setting home_cat
 area A Garden
 area B Hall
@@ -62316,7 +61195,6 @@ solution A=1:4:2 B=1:1:7 C=1:2:9 D=1:9:4 E=1:8:3 F=1:6:5 G=1:5:8 H=1:7:11 I=1:3:
 ''',
   '''
 case cat-huge-122
-title The Vanishing Kitten in the Barn
 setting farm_cat
 area A Yard
 area B Pond
@@ -62403,7 +61281,6 @@ solution A=1:1:6 B=1:10:2 C=1:5:4 D=1:9:8 E=1:2:1 F=1:11:7 G=1:8:11 H=1:3:5 I=1:
 ''',
   '''
 case cat-huge-123
-title The Tiny Fish in the Path
 setting park
 area A Path
 area B Lawn
@@ -62484,7 +61361,6 @@ solution A=1:3:8 B=1:11:5 C=1:5:1 D=1:7:4 E=1:8:6 F=1:2:3 G=1:4:10 H=1:9:2 I=1:1
 ''',
   '''
 case cat-huge-124
-title The Hidden Ball of Wool in the Park
 setting city
 area A Street
 area B Cafe
@@ -62572,7 +61448,6 @@ solution A=1:5:11 B=1:4:10 C=1:2:8 D=1:11:7 E=1:8:6 F=1:6:1 G=1:7:2 H=1:3:4 I=1:
 ''',
   '''
 case cat-huge-125
-title The Forgotten Toy Bird in the Gym
 setting school
 area A Yard
 area B Hall
@@ -62666,7 +61541,6 @@ solution A=1:3:7 B=1:10:4 C=1:8:1 D=1:9:2 E=1:5:10 F=1:6:11 G=1:2:8 H=1:7:5 I=1:
 ''',
   '''
 case cat-huge-126
-title The Silent Collar Bell in the Galley
 setting ship
 area A Deck
 area B Cabin
@@ -62756,7 +61630,6 @@ solution A=1:2:3 B=1:8:9 C=1:11:8 D=1:1:11 E=1:4:2 F=1:6:7 G=1:3:10 H=1:9:1 I=1:
 ''',
   '''
 case cat-huge-127
-title The Little Feather Toy in the Pier
 setting beach
 area A Sand
 area B Rocks
@@ -62839,7 +61712,6 @@ solution A=1:9:6 B=1:2:10 C=1:7:5 D=1:8:11 E=1:4:1 F=1:11:8 G=1:6:3 H=1:3:2 I=1:
 ''',
   '''
 case cat-huge-128
-title The Curious Cat Treat Bag in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -62926,7 +61798,6 @@ solution A=1:11:8 B=1:9:4 C=1:6:6 D=1:4:10 E=1:5:9 F=1:10:2 G=1:1:11 H=1:7:5 I=1
 ''',
   '''
 case cat-huge-129
-title The Forgotten Sardine Tin in the Bistro
 setting paris
 area A Boulevard
 area B Plaza
@@ -63017,7 +61888,6 @@ solution A=1:2:4 B=1:8:9 C=1:7:6 D=1:6:3 E=1:1:7 F=1:5:1 G=1:10:11 H=1:9:5 I=1:1
 ''',
   '''
 case cat-huge-130
-title The Borrowed Sock in the Bedroom
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -63112,7 +61982,6 @@ solution A=1:2:10 B=1:10:11 C=1:9:8 D=1:7:4 E=1:6:2 F=1:1:7 G=1:8:3 H=1:4:1 I=1:
 ''',
   '''
 case cat-huge-131
-title The Midnight Mouse in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -63204,7 +62073,6 @@ solution A=1:10:8 B=1:4:9 C=1:11:1 D=1:7:10 E=1:8:5 F=1:9:3 G=1:3:4 H=1:5:7 I=1:
 ''',
   '''
 case cat-huge-132
-title The Midnight Kitten in the Attic
 setting rooftops
 area A Roofs
 area B Balcony
@@ -63281,7 +62149,6 @@ solution A=1:5:9 B=1:10:2 C=1:9:3 D=1:11:5 E=1:2:6 F=1:4:8 G=1:8:4 H=1:1:10 I=1:
 ''',
   '''
 case cat-huge-133
-title The Curious Fish in the Hall
 setting home_cat
 area A Garden
 area B Hall
@@ -63375,7 +62242,6 @@ solution A=1:8:4 B=1:10:9 C=1:2:3 D=1:4:5 E=1:1:2 F=1:3:10 G=1:7:8 H=1:6:6 I=1:5
 ''',
   '''
 case cat-huge-134
-title The Secret Ball of Wool in the House
 setting farm_cat
 area A Yard
 area B Barn
@@ -63459,7 +62325,6 @@ solution A=1:2:9 B=1:6:10 C=1:9:4 D=1:1:8 E=1:5:5 F=1:4:11 G=1:3:7 H=1:10:1 I=1:
 ''',
   '''
 case cat-huge-135
-title The Old Toy Bird in the Playground
 setting park
 area A Path
 area B Playground
@@ -63549,7 +62414,6 @@ solution A=1:11:12 B=1:2:11 C=1:5:6 D=1:3:8 E=1:9:10 F=1:12:5 G=1:6:9 H=1:10:1 I
 ''',
   '''
 case cat-huge-136
-title The Quiet Collar Bell in the Street
 setting city
 area A Street
 area B Bank
@@ -63648,7 +62512,6 @@ solution A=1:11:8 B=1:3:7 C=1:4:5 D=1:12:6 E=1:2:1 F=1:10:11 G=1:9:10 H=1:6:2 I=
 ''',
   '''
 case cat-huge-137
-title The Tiny Feather Toy in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -63746,7 +62609,6 @@ solution A=1:12:8 B=1:5:10 C=1:1:4 D=1:10:12 E=1:3:6 F=1:2:2 G=1:6:3 H=1:7:11 I=
 ''',
   '''
 case cat-huge-138
-title The Mysterious Cat Treat Bag in the Bridge
 setting ship
 area A Deck
 area B Bow
@@ -63843,7 +62705,6 @@ solution A=1:2:1 B=1:7:10 C=1:10:2 D=1:5:6 E=1:9:9 F=1:3:7 G=1:12:8 H=1:8:5 I=1:
 ''',
   '''
 case cat-huge-139
-title The Secret Sardine Tin in the Pier
 setting beach
 area A Rocks
 area B Sea
@@ -63931,7 +62792,6 @@ solution A=1:11:3 B=1:2:1 C=1:5:2 D=1:1:5 E=1:8:4 F=1:10:12 G=1:4:10 H=1:12:6 I=
 ''',
   '''
 case cat-huge-140
-title The Runaway Sock in the Flower Rows
 setting flowers
 area A Canal
 area B Canal Side
@@ -64024,7 +62884,6 @@ solution A=1:2:6 B=1:12:1 C=1:1:12 D=1:7:7 E=1:8:9 F=1:3:10 G=1:4:2 H=1:9:11 I=1
 ''',
   '''
 case cat-huge-141
-title The Moonlit Mouse in the Bistro
 setting paris
 area A Boulevard
 area B Kiosk Corner
@@ -64124,7 +62983,6 @@ solution A=1:11:8 B=1:3:3 C=1:6:6 D=1:5:12 E=1:1:1 F=1:9:2 G=1:8:7 H=1:2:9 I=1:4
 ''',
   '''
 case cat-huge-142
-title The Moonlit Kitten in the Living Room
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -64223,7 +63081,6 @@ solution A=1:6:1 B=1:3:7 C=1:1:9 D=1:8:4 E=1:7:11 F=1:12:8 G=1:9:12 H=1:5:5 I=1:
 ''',
   '''
 case cat-huge-143
-title The Mysterious Fish in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -64327,7 +63184,6 @@ solution A=1:11:11 B=1:4:7 C=1:1:8 D=1:10:12 E=1:5:2 F=1:3:9 G=1:9:5 H=1:2:3 I=1
 ''',
   '''
 case cat-huge-144
-title The Forgotten Ball of Wool in the Bakery
 setting rooftops
 area A Balcony
 area B Attic
@@ -64416,7 +63272,6 @@ solution A=1:2:4 B=1:1:5 C=1:5:12 D=1:3:11 E=1:12:10 F=1:11:1 G=1:6:3 H=1:9:6 I=
 ''',
   '''
 case cat-huge-145
-title The Little Toy Bird in the Living Room
 setting home_cat
 area A Garden
 area B Hall
@@ -64516,7 +63371,6 @@ solution A=1:10:12 B=1:5:10 C=1:6:7 D=1:2:2 E=1:4:11 F=1:8:4 G=1:12:5 H=1:3:3 I=
 ''',
   '''
 case cat-huge-146
-title The Missing Collar Bell in the Yard
 setting farm_cat
 area A Yard
 area B Barn
@@ -64606,7 +63460,6 @@ solution A=1:6:6 B=1:1:11 C=1:5:10 D=1:12:8 E=1:8:1 F=1:7:5 G=1:9:2 H=1:2:7 I=1:
 ''',
   '''
 case cat-huge-147
-title The Curious Feather Toy in the Lawn
 setting park
 area A Path
 area B Rose Garden
@@ -64695,7 +63548,6 @@ solution A=1:6:7 B=1:2:11 C=1:9:2 D=1:1:3 E=1:3:10 F=1:12:1 G=1:8:6 H=1:5:12 I=1
 ''',
   '''
 case cat-huge-148
-title The Peculiar Cat Treat Bag in the Park
 setting city
 area A Street
 area B Park
@@ -64791,7 +63643,6 @@ solution A=1:3:9 B=1:8:4 C=1:10:3 D=1:9:5 E=1:2:11 F=1:1:7 G=1:11:2 H=1:7:10 I=1
 ''',
   '''
 case cat-huge-149
-title The Forgotten Sardine Tin in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -64893,7 +63744,6 @@ solution A=1:12:2 B=1:4:6 C=1:5:3 D=1:11:11 E=1:1:10 F=1:8:9 G=1:9:5 H=1:7:1 I=1
 ''',
   '''
 case cat-huge-150
-title The Missing Sock in the Hold
 setting ship
 area A Deck
 area B Galley
@@ -64992,7 +63842,6 @@ solution A=1:12:5 B=1:7:6 C=1:10:7 D=1:3:2 E=1:4:8 F=1:9:1 G=1:8:10 H=1:5:11 I=1
 ''',
   '''
 case cat-huge-151
-title The Starlit Mouse in the Cafe
 setting beach
 area A Cafe
 area B Sea
@@ -65078,7 +63927,6 @@ solution A=1:2:2 B=1:4:7 C=1:5:1 D=1:11:9 E=1:1:3 F=1:6:12 G=1:10:4 H=1:9:11 I=1
 ''',
   '''
 case cat-huge-152
-title The Starlit Kitten in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side
@@ -65167,7 +64015,6 @@ solution A=1:6:9 B=1:11:11 C=1:5:12 D=1:2:8 E=1:1:1 F=1:12:2 G=1:3:6 H=1:4:5 I=1
 ''',
   '''
 case cat-huge-153
-title The Peculiar Fish in the Bookshop
 setting paris
 area A Boulevard
 area B Bookshop
@@ -65266,7 +64113,6 @@ solution A=1:5:8 B=1:9:1 C=1:3:4 D=1:11:12 E=1:6:9 F=1:1:3 G=1:8:5 H=1:7:6 I=1:1
 ''',
   '''
 case cat-huge-154
-title The Old Ball of Wool in the Living Room
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -65362,7 +64208,6 @@ solution A=1:1:12 B=1:6:3 C=1:5:10 D=1:2:6 E=1:12:9 F=1:8:7 G=1:10:4 H=1:4:11 I=
 ''',
   '''
 case cat-huge-155
-title The Tiny Toy Bird in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -65464,7 +64309,6 @@ solution A=1:1:4 B=1:5:1 C=1:7:2 D=1:9:11 E=1:4:7 F=1:2:9 G=1:11:6 H=1:10:3 I=1:
 ''',
   '''
 case cat-huge-156
-title The Lost Collar Bell in the Attic
 setting rooftops
 area A Back Yard
 area B Alley
@@ -65552,7 +64396,6 @@ solution A=1:1:8 B=1:10:6 C=1:12:4 D=1:8:2 E=1:3:1 F=1:5:7 G=1:9:10 H=1:6:3 I=1:
 ''',
   '''
 case cat-huge-157
-title The Peculiar Feather Toy in the Hall
 setting home_cat
 area A Garden
 area B Hall
@@ -65653,7 +64496,6 @@ solution A=1:4:3 B=1:12:6 C=1:2:7 D=1:10:8 E=1:7:2 F=1:5:9 G=1:9:4 H=1:3:11 I=1:
 ''',
   '''
 case cat-huge-158
-title The Precious Cat Treat Bag in the Yard
 setting farm_cat
 area A Yard
 area B Orchard
@@ -65749,7 +64591,6 @@ solution A=1:10:4 B=1:2:2 C=1:9:7 D=1:8:12 E=1:3:5 F=1:1:8 G=1:4:6 H=1:12:3 I=1:
 ''',
   '''
 case cat-huge-159
-title The Little Sardine Tin in the Cafe
 setting park
 area A Path
 area B Rose Garden
@@ -65839,7 +64680,6 @@ solution A=1:4:5 B=1:12:6 C=1:2:3 D=1:5:1 E=1:7:9 F=1:6:4 G=1:11:2 H=1:8:12 I=1:
 ''',
   '''
 case cat-huge-160
-title The Lost Sock in the Bank
 setting city
 area A Street
 area B Park
@@ -65933,7 +64773,6 @@ solution A=1:12:10 B=1:5:3 C=1:1:5 D=1:10:2 E=1:7:4 F=1:2:8 G=1:11:1 H=1:8:12 I=
 ''',
   '''
 case cat-huge-161
-title The Last Mouse in the Gym
 setting school
 area A Yard
 area B Hall
@@ -66033,7 +64872,6 @@ solution A=1:8:10 B=1:6:4 C=1:4:9 D=1:9:5 E=1:2:11 F=1:3:1 G=1:11:2 H=1:10:8 I=1
 ''',
   '''
 case cat-huge-162
-title The Last Kitten in the Deck
 setting ship
 area A Deck
 area B Bow
@@ -66128,7 +64966,6 @@ solution A=1:4:4 B=1:9:1 C=1:11:2 D=1:6:12 E=1:1:9 F=1:2:3 G=1:7:5 H=1:8:7 I=1:1
 ''',
   '''
 case cat-huge-163
-title The Precious Fish in the Dunes
 setting beach
 area A Pier
 area B Dunes
@@ -66218,7 +65055,6 @@ solution A=1:3:6 B=1:5:3 C=1:9:8 D=1:1:4 E=1:12:10 F=1:11:2 G=1:10:7 H=1:8:1 I=1
 ''',
   '''
 case cat-huge-164
-title The Tiny Ball of Wool in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -66310,7 +65146,6 @@ solution A=1:9:3 B=1:2:8 C=1:7:4 D=1:3:11 E=1:5:5 F=1:8:10 G=1:4:1 H=1:11:9 I=1:
 ''',
   '''
 case cat-huge-165
-title The Curious Toy Bird in the Plaza
 setting paris
 area A Boulevard
 area B Bookshop
@@ -66407,7 +65242,6 @@ solution A=1:8:10 B=1:3:6 C=1:10:5 D=1:2:2 E=1:11:3 F=1:1:11 G=1:6:1 H=1:9:4 I=1
 ''',
   '''
 case cat-huge-166
-title The Hidden Collar Bell in the Cellar
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -66508,7 +65342,6 @@ solution A=1:11:9 B=1:1:11 C=1:8:8 D=1:7:7 E=1:4:3 F=1:3:12 G=1:12:6 H=1:5:10 I=
 ''',
   '''
 case cat-huge-167
-title The Peculiar Feather Toy in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -66612,7 +65445,6 @@ solution A=1:8:12 B=1:4:7 C=1:12:5 D=1:1:4 E=1:10:8 F=1:7:6 G=1:6:1 H=1:9:9 I=1:
 ''',
   '''
 case cat-huge-168
-title The Treasured Cat Treat Bag in the Roofs
 setting rooftops
 area A Attic
 area B Balcony
@@ -66701,7 +65533,6 @@ solution A=1:7:3 B=1:1:4 C=1:4:8 D=1:11:7 E=1:2:11 F=1:12:9 G=1:6:12 H=1:5:6 I=1
 ''',
   '''
 case cat-huge-169
-title The Little Sardine Tin in the Living Room
 setting home_cat
 area A Garden
 area B Hall
@@ -66805,7 +65636,6 @@ solution A=1:3:10 B=1:6:3 C=1:4:8 D=1:2:12 E=1:5:9 F=1:1:5 G=1:8:6 H=1:10:1 I=1:
 ''',
   '''
 case cat-huge-170
-title The Hidden Sock in the Barn
 setting farm_cat
 area A Yard
 area B Orchard
@@ -66892,7 +65722,6 @@ solution A=1:3:2 B=1:9:9 C=1:12:5 D=1:6:4 E=1:7:1 F=1:10:3 G=1:2:10 H=1:5:11 I=1
 ''',
   '''
 case cat-huge-171
-title The Sleepy Mouse in the Path
 setting park
 area A Path
 area B Lawn
@@ -66976,7 +65805,6 @@ solution A=1:2:11 B=1:4:9 C=1:6:6 D=1:7:4 E=1:5:1 F=1:10:12 G=1:12:3 H=1:1:5 I=1
 ''',
   '''
 case cat-huge-172
-title The Sleepy Kitten in the Street
 setting city
 area A Street
 area B Cafe
@@ -67069,7 +65897,6 @@ solution A=1:8:8 B=1:4:2 C=1:5:6 D=1:12:4 E=1:9:10 F=1:2:12 G=1:10:7 H=1:11:5 I=
 ''',
   '''
 case cat-huge-173
-title The Treasured Fish in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -67169,7 +65996,6 @@ solution A=1:9:12 B=1:1:6 C=1:8:2 D=1:6:3 E=1:10:1 F=1:5:9 G=1:12:8 H=1:3:7 I=1:
 ''',
   '''
 case cat-huge-174
-title The Tiny Ball of Wool in the Cabin
 setting ship
 area A Deck
 area B Hold
@@ -67266,7 +66092,6 @@ solution A=1:8:1 B=1:11:7 C=1:7:12 D=1:12:9 E=1:9:3 F=1:6:10 G=1:5:5 H=1:2:11 I=
 ''',
   '''
 case cat-huge-175
-title The Mysterious Toy Bird in the Pier
 setting beach
 area A Pier
 area B Cafe
@@ -67350,7 +66175,6 @@ solution A=1:3:1 B=1:7:6 C=1:12:9 D=1:4:10 E=1:10:7 F=1:6:5 G=1:1:11 H=1:11:3 I=
 ''',
   '''
 case cat-huge-176
-title The Secret Collar Bell in the Potting Shed
 setting flowers
 area A Canal
 area B Canal Side
@@ -67444,7 +66268,6 @@ solution A=1:3:1 B=1:9:5 C=1:1:8 D=1:6:9 E=1:5:11 F=1:10:3 G=1:12:6 H=1:7:2 I=1:
 ''',
   '''
 case cat-huge-177
-title The Precious Feather Toy in the Plaza
 setting paris
 area A Boulevard
 area B Kiosk Corner
@@ -67541,7 +66364,6 @@ solution A=1:12:2 B=1:1:4 C=1:2:8 D=1:5:10 E=1:11:1 F=1:6:7 G=1:10:9 H=1:8:3 I=1
 ''',
   '''
 case cat-huge-178
-title The Favourite Cat Treat Bag in the Bedroom
 setting flats
 area A Roof Terrace
 area B Courtyard
@@ -67641,7 +66463,6 @@ solution A=1:6:4 B=1:2:3 C=1:9:6 D=1:7:10 E=1:4:5 F=1:10:11 G=1:5:9 H=1:1:8 I=1:
 ''',
   '''
 case cat-huge-179
-title The Tiny Sardine Tin in the Hall
 setting catcafe
 area A Garden
 area B Hall
@@ -67747,7 +66568,6 @@ solution A=1:12:7 B=1:5:3 C=1:2:8 D=1:4:9 E=1:3:2 F=1:10:12 G=1:7:11 H=1:1:10 I=
 ''',
   '''
 case cat-huge-180
-title The Secret Sock in the Back Yard
 setting rooftops
 area A Roofs
 area B Alley
@@ -67839,7 +66659,6 @@ solution A=1:4:3 B=1:11:11 C=1:9:6 D=1:5:9 E=1:3:8 F=1:10:4 G=1:7:12 H=1:2:5 I=1
 ''',
   '''
 case cat-huge-181
-title The Shy Mouse in the Hall
 setting home_cat
 area A Garden
 area B Hall
@@ -67939,7 +66758,6 @@ solution A=1:10:2 B=1:11:5 C=1:4:7 D=1:7:10 E=1:9:8 F=1:2:9 G=1:8:6 H=1:5:12 I=1
 ''',
   '''
 case cat-huge-182
-title The Shy Kitten in the Orchard
 setting farm_cat
 area A Yard
 area B House
@@ -68027,7 +66845,6 @@ solution A=1:10:5 B=1:4:2 C=1:12:8 D=1:9:11 E=1:8:10 F=1:7:12 G=1:6:4 H=1:2:3 I=
 ''',
   '''
 case cat-huge-183
-title The Favourite Fish in the Lawn
 setting park
 area A Path
 area B Lawn
@@ -68110,7 +66927,6 @@ solution A=1:3:3 B=1:4:10 C=1:5:6 D=1:2:11 E=1:11:4 F=1:10:12 G=1:9:1 H=1:6:8 I=
 ''',
   '''
 case cat-huge-184
-title The Curious Ball of Wool in the Shop
 setting city
 area A Street
 area B Park
@@ -68205,7 +67021,6 @@ solution A=1:4:3 B=1:2:4 C=1:9:9 D=1:7:2 E=1:11:5 F=1:12:10 G=1:6:11 H=1:3:6 I=1
 ''',
   '''
 case cat-huge-185
-title The Peculiar Toy Bird in the Yard
 setting school
 area A Yard
 area B Hall
@@ -68301,7 +67116,6 @@ solution A=1:2:9 B=1:1:2 C=1:12:4 D=1:3:11 E=1:11:1 F=1:6:10 G=1:4:3 H=1:10:7 I=
 ''',
   '''
 case cat-huge-186
-title The Forgotten Collar Bell in the Hold
 setting ship
 area A Deck
 area B Bow
@@ -68395,7 +67209,6 @@ solution A=1:6:8 B=1:11:12 C=1:5:5 D=1:2:3 E=1:1:7 F=1:10:1 G=1:8:4 H=1:4:11 I=1
 ''',
   '''
 case cat-huge-187
-title The Treasured Feather Toy in the Cafe
 setting beach
 area A Cafe
 area B Dunes
@@ -68481,7 +67294,6 @@ solution A=1:1:10 B=1:2:7 C=1:4:8 D=1:3:11 E=1:10:2 F=1:5:6 G=1:12:12 H=1:8:1 I=
 ''',
   '''
 case cat-huge-188
-title The Magic Cat Treat Bag in the Tea Garden
 setting flowers
 area A Canal
 area B Canal Side
@@ -68569,7 +67381,6 @@ solution A=1:12:7 B=1:2:2 C=1:3:8 D=1:7:5 E=1:6:4 F=1:5:12 G=1:1:6 H=1:9:1 I=1:1
 ''',
   '''
 case cat-huge-189
-title The Curious Sardine Tin in the Plaza
 setting paris
 area A Boulevard
 area B Plaza
@@ -68667,7 +67478,6 @@ solution A=1:11:8 B=1:1:11 C=1:10:2 D=1:2:5 E=1:12:10 F=1:9:7 G=1:5:9 H=1:8:1 I=
 ''',
   '''
 case cat-huge-190
-title The Forgotten Sock in the Bedroom
 setting flats
 area A Courtyard
 area B Roof Terrace
@@ -68766,7 +67576,6 @@ solution A=1:10:4 B=1:5:3 C=1:4:6 D=1:12:11 E=1:1:1 F=1:3:12 G=1:9:8 H=1:7:10 I=
 ''',
   '''
 case cat-huge-191
-title The Brave Mouse in the Kitchen
 setting catcafe
 area A Garden
 area B Hall
@@ -68868,7 +67677,6 @@ solution A=1:12:7 B=1:6:1 C=1:10:11 D=1:11:3 E=1:7:5 F=1:1:9 G=1:8:12 H=1:5:10 I
 ''',
   '''
 case cat-huge-192
-title The Brave Kitten in the Back Yard
 setting rooftops
 area A Roofs
 area B Back Yard
@@ -68957,7 +67765,6 @@ solution A=1:10:2 B=1:3:9 C=1:8:10 D=1:7:6 E=1:12:11 F=1:4:5 G=1:2:7 H=1:6:8 I=1
 ''',
   '''
 case cat-huge-193
-title The Beloved Fish in the Kitchen
 setting home_cat
 area A Garden
 area B Hall
@@ -69062,7 +67869,6 @@ solution A=1:5:2 B=1:11:1 C=1:10:3 D=1:12:5 E=1:3:11 F=1:4:8 G=1:2:9 H=1:7:4 I=1
 ''',
   '''
 case cat-huge-194
-title The Mysterious Ball of Wool in the Yard
 setting farm_cat
 area A Yard
 area B Field
@@ -69154,7 +67960,6 @@ solution A=1:4:7 B=1:8:9 C=1:7:10 D=1:9:11 E=1:1:6 F=1:3:8 G=1:5:3 H=1:10:12 I=1
 ''',
   '''
 case cat-huge-195
-title The Precious Toy Bird in the Rose Garden
 setting park
 area A Path
 area B Playground
@@ -69241,7 +68046,6 @@ solution A=1:10:12 B=1:9:9 C=1:8:3 D=1:1:7 E=1:6:5 F=1:3:2 G=1:7:4 H=1:2:8 I=1:5
 ''',
   '''
 case cat-huge-196
-title The Old Collar Bell in the Bank
 setting city
 area A Street
 area B Bank
@@ -69335,7 +68139,6 @@ solution A=1:4:10 B=1:10:1 C=1:5:12 D=1:6:11 E=1:1:9 F=1:9:2 G=1:8:7 H=1:2:3 I=1
 ''',
   '''
 case cat-huge-197
-title The Favourite Feather Toy in the Hall
 setting school
 area A Yard
 area B Hall
@@ -69433,7 +68236,6 @@ solution A=1:1:9 B=1:6:11 C=1:8:2 D=1:12:4 E=1:7:6 F=1:11:12 G=1:9:10 H=1:5:8 I=
 ''',
   '''
 case cat-huge-198
-title The Special Cat Treat Bag in the Cabin
 setting ship
 area A Deck
 area B Bridge
@@ -69532,7 +68334,6 @@ solution A=1:1:1 B=1:12:8 C=1:5:9 D=1:8:6 E=1:6:12 F=1:3:10 G=1:4:7 H=1:2:5 I=1:
 ''',
   '''
 case cat-huge-199
-title The Peculiar Sardine Tin in the Pier
 setting beach
 area A Rocks
 area B Sand
@@ -69617,7 +68418,6 @@ solution A=1:4:8 B=1:12:4 C=1:8:1 D=1:2:5 E=1:10:3 F=1:11:9 G=1:1:6 H=1:5:10 I=1
 ''',
   '''
 case cat-huge-200
-title The Old Sock in the Canal Side
 setting flowers
 area A Canal
 area B Canal Side

@@ -112,7 +112,7 @@ void main() {
       Language.pl: 'za ',
       Language.ptBr: 'atrás',
       Language.ptPt: 'atrás',
-      Language.ro: 'după',
+      Language.ro: 'în spatele',
     };
     for (final w in wordings.values) {
       final word = words[w.language]!;

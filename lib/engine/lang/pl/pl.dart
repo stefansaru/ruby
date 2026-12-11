@@ -11,8 +11,7 @@
 ///   pl_people.dart      the names of the people, declined
 ///   pl_objects.dart     objects, door and window, looks, finds, lost things
 ///   pl_areas.dart       areas (each with its preposition), places, grids
-///   pl_titles.dart      the nouns and adjectives of case titles
-///   pl_names.dart       `knows`, `name`, `forms`, titles, the small pieces
+///   pl_names.dart       `knows`, `name`, `forms`, the small pieces
 ///   pl_statements.dart  statements, case rules
 ///   pl_story.dart       the card of the silent piece, the solved line,
 ///                       hints, "How to play"

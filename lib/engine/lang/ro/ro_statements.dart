@@ -111,13 +111,44 @@ mixin RoCommon on WordingBase, RoNames {
           !roOnVehicles.contains(c.kinds[kind].name));
   bool cats(CaseDef c, Mode mode) => mode == Mode.cat && c.lost == null;
 
-  /// "pe", "în", or "după" a counter where staff stand ("după tejghea",
-  /// GEN-099; agent draft, TODO 142), with the accusative as "pe".
+  /// "pe", "în", or "în spatele" a counter where staff stand (GEN-099;
+  /// owner, 2026-12-11, night, batch 8: "în spatele tejghelei"
+  /// everywhere; "după tejghea" until then). "Pe" and "în" take the
+  /// accusative, "în spatele" the genitive ([roBehind], [behindObject], [prepIt]).
   String roOnPrep(CaseDef c, int kind, Mode mode) => c.kinds[kind].behind
-      ? 'după'
+      ? 'în spatele'
       : roIn(c, kind, mode)
       ? 'în'
       : 'pe';
+
+  /// Whether object [kind] of [c] is one a person stands behind, said "în
+  /// spatele" with the genitive (GEN-099), in a case that writes it so.
+  bool roBehind(CaseDef c, int kind) =>
+      c.kinds[kind].behind && roBehindGenitives.containsKey(c.kinds[kind].name);
+
+  /// The genitive after "în spatele" of object [kind] of [c]: "**tejghelei
+  /// de bar**" for the one of its kind, "unei **tejghele de bar**",
+  /// "niciunei **tejghele de bar**" with [none]; unui and niciunui for a
+  /// neuter.
+  String behindObject(CaseDef c, int kind, {bool none = false}) {
+    final n = objectNoun(c, kind);
+    final g = roBehindGenitives[c.kinds[kind].name]!;
+    if (onlyOne(c, kind)) return '**${objectMark(c.kinds[kind], g.$2)}**';
+    final article = n.fem
+        ? (none ? 'niciunei' : 'unei')
+        : (none ? 'niciunui' : 'unui');
+    return '$article **${objectMark(c.kinds[kind], g.$1)}**';
+  }
+
+  /// "pe el", "în ea", "în spatele ei": [prep] (from [roOnPrep]) and the
+  /// pronoun of [n] in the case it takes.
+  String prepIt(String prep, RoNoun n) => prep == 'în spatele'
+      ? 'în spatele ${switch (n.it) {
+          'ea' => 'ei',
+          'el' => 'lui',
+          _ => 'lor',
+        }}'
+      : '$prep ${n.it}';
 
   RoNoun objectNoun(CaseDef c, int kind) {
     final key = c.kinds[kind].name;
@@ -288,7 +319,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
           return '$be ${term('on', into)} $noun';
         }
         return '$be ${term(onTerm(c, kind), roOnPrep(c, kind, mode))} '
-            '${anObject(c, kind, none: neg)}';
+            '${roBehind(c, kind) ? behindObject(c, kind, none: neg) : anObject(c, kind, none: neg)}';
       case BesideKind(:final int kind, :final int? exactly):
         if (exactly == null) {
           return '$be ${term('beside', 'lângă')} ${anObject(c, kind, none: neg)}';
@@ -344,8 +375,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         final n = objectNoun(c, k);
         final notOn = !neg && !now && c.canBeOnKind(k)
             ? ', dar **nu** ${plural ? 'erau' : 'era'} '
-                  '${roOnPrep(c, k, mode)} '
-                  '${n.it}'
+                  '${prepIt(roOnPrep(c, k, mode), n)}'
             : '';
         return '$had ${anObject(c, k, none: neg, prep: false, have: true)} pe $line$notOn';
     }

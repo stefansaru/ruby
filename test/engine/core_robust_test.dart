@@ -406,15 +406,11 @@ victim V Vera f
     });
 
     for (final language in Language.values) {
-      test('[${language.code}] a title whose words no table has is said as '
-          'written (five languages threw on it until 2026-12-01)', () {
+      test('[${language.code}] a title of a case that is no lesson is said '
+          'as written (the case titles retired on 2026-12-11)', () {
         final w = wordings[language]! as WordingBase;
-        expect(
-          w.titleFrom('Zzzy', 'Qqqx'),
-          allOf(contains('Zzzy'), contains('Qqqx')),
-        );
-        expect(w.titleFrom('Curious', 'Qqqx'), contains('Qqqx'));
-        expect(w.caseTitle('x-1', 'The Zzzy Qqqx'), contains('Qqqx'));
+        expect(w.caseTitle('x-1', 'The Zzzy Qqqx'), 'The Zzzy Qqqx');
+        expect(w.caseTitle('x-1', ''), '');
       });
 
       test('[${language.code}] a case whose names no table has is said '

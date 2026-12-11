@@ -187,9 +187,11 @@ esGlossary = <String, (String, String)>{
   ),
   'grid': (
     'Tablero',
+    // "{thing}": item 310, 2026-12-11 (agent draft, TODO 142).
     'Todo el conjunto de casillas. Nunca hay dos {unos} en la misma fila ni '
-        'en la misma columna. Algunos casos tienen dos tableros, cada uno con '
-        'sus propias filas y columnas.',
+        'en la misma columna, y {thing} tiene una fila y una columna propias. '
+        'Algunos casos tienen dos tableros, cada uno con sus propias filas y '
+        'columnas.',
   ),
   'twogrids': (
     'Dos tableros',
@@ -294,6 +296,12 @@ mixin EsGlossary on WordingBase {
       Mode.christmas => 'un personaje',
     };
     return esGlossary[id]!.$2
+        // The find as a thing (the Grid card, item 310, 2026-12-11).
+        .replaceAll('{thing}', switch (mode) {
+          Mode.detective => 'el objeto perdido',
+          Mode.cat => 'el objeto escondido',
+          Mode.christmas => 'el objeto perdido',
+        })
         .replaceAll('{V}', v)
         .replaceAll('{TheV}', capital(v))
         .replaceAll('{un}', un)

@@ -284,9 +284,8 @@ silent V Vera f''');
       );
       expect(us.square(c, 4), 'column 1, row 1 (Second Floor)');
       expect(gb.square(c, 4), 'column 1, row 1 (First Floor)');
-      expect(gb.caseTitle(c.id, c.title), 'The Favourite Torch');
-      expect(us.caseTitle(c.id, c.title), 'The Favorite Flashlight');
-      expect(us.caseTitle(c.id, 'The Cosy Mitten'), 'The Cozy Mitten');
+      // A case has no title since 2026-12-11 (GEN-033): one is said as
+      // written.
       expect(us.caseTitle(c.id, 'Clue Board'), 'Clue Board');
       // The link still carries the British name: it is the object's key.
       expect(

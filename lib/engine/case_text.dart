@@ -764,9 +764,8 @@ class CaseHeader {
   });
   final String id;
 
-  /// Kept in the case text and the packs (GEN-033); no screen shows it
-  /// since 2026-12-05 (owner: "please remove the level titles";
-  /// APP-UX-025).
+  /// A lesson's title; empty for every other case since 2026-12-11, when
+  /// the case titles were retired (GEN-033; owner, batch 6).
   final String title;
   final String setting;
 
@@ -895,9 +894,11 @@ String _place(CaseDef c, int person, int cell) {
 
 String writeCase(CaseDef c) {
   final b = StringBuffer()
-    ..writeln('case ${c.id}')
-    ..writeln('title ${c.title}')
-    ..writeln('setting ${c.setting}');
+    ..writeln('case ${c.id}');
+  // Only a lesson has a title (GEN-033, retired for every other case on
+  // 2026-12-11).
+  if (c.title.isNotEmpty) b.writeln('title ${c.title}');
+  b.writeln('setting ${c.setting}');
   if (c.lost != null) b.writeln('lost ${c.lost}');
   if (c.liar) b.writeln('rule liar');
   if (c.noTouch) b.writeln('rule notouch');

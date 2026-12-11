@@ -25,9 +25,10 @@ plGlossary = <String, (String, String)>{
   ),
   'grid': (
     'Plansza',
+    // "{thing}": item 310, 2026-12-11 (agent draft, TODO 142).
     'Cała plansza z polami. W żadnym rzędzie ani w żadnej kolumnie nie ma '
-        '{dwoch}. W niektórych sprawach są dwie plansze, każda z własnymi '
-        'rzędami i kolumnami.',
+        '{dwoch}, a {thing} ma własny rząd i własną kolumnę. W niektórych '
+        'sprawach są dwie plansze, każda z własnymi rzędami i kolumnami.',
   ),
   // "Nazwa pola składa się z", no comma before a single "i" (ChatGPT +
   // Gemini review, 2026-12-06; the words: Gemini).
@@ -345,6 +346,12 @@ mixin PlGlossary on WordingBase {
       ),
     };
     return (plGlossary[id]?.$2 ?? id)
+        // The find as a thing (the Grid card, item 310, 2026-12-11).
+        .replaceAll('{thing}', switch (mode) {
+          Mode.detective => 'zgubiona rzecz',
+          Mode.cat => 'ukryta rzecz',
+          Mode.christmas => 'zgubiona rzecz',
+        })
         .replaceAll('{nikogo}', nikogo)
         .replaceAll('{pozostali}', pozostali)
         .replaceAll('{oba}', oba)

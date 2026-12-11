@@ -427,32 +427,20 @@ void main() {
   });
 
   group('checks on configs and shipped cases', () {
-    test('GEN-017 too many people and a negative title are refused', () {
-      GenConfig make({List<(int, int)>? grids, int titleIndex = 0}) =>
-          GenConfig(
-            id: 'x',
-            tier: Tier.easy,
-            setting: 'home',
-            grids: grids ?? <(int, int)>[(5, 5)],
-            seed: 1,
-            titleIndex: titleIndex,
-          );
+    test('GEN-017 too many people are refused', () {
+      GenConfig make({List<(int, int)>? grids}) => GenConfig(
+        id: 'x',
+        tier: Tier.easy,
+        setting: 'home',
+        grids: grids ?? <(int, int)>[(5, 5)],
+        seed: 1,
+      );
       expect(
         () => make(grids: <(int, int)>[(15, 15), (3, 3)]),
         throwsA(
           isA<ArgumentError>()
               .having((ArgumentError e) => e.name, 'name', 'grids')
               .having((ArgumentError e) => e.invalidValue, 'value', 18),
-        ),
-      );
-      expect(
-        () => make(titleIndex: -1),
-        throwsA(
-          isA<ArgumentError>().having(
-            (ArgumentError e) => e.name,
-            'name',
-            'titleIndex',
-          ),
         ),
       );
     });

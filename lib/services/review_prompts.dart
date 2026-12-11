@@ -640,24 +640,6 @@ class _File {
           );
         }(),
     ]);
-    out.writeln('### Case titles: three of each pack\n');
-    table(<_Row>[
-      for (final pack in <List<String>>[
-        ...casePacks.values,
-        christmasPackCases,
-      ])
-        for (final text in pack.take(3))
-          () {
-            final head = readHeader(text);
-            return _Row(
-              head.id,
-              caseTitleWhere,
-              head.title,
-              (Wording w) => w.caseTitle(head.id, head.title),
-            );
-          }(),
-    ]);
-
     // ---- statements ----
     section(
       '4. Statements',

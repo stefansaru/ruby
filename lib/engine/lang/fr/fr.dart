@@ -2,7 +2,7 @@
 ///
 /// The sentences are in the mixins, as English has them:
 ///
-///   fr_names.dart       the noun types, the tables of names, the titles
+///   fr_names.dart       the noun types, the tables of names
 ///   fr_statements.dart  statements, case rules
 ///   fr_story.dart       the card of the silent piece, the solved line,
 ///                       hints, "How to play"

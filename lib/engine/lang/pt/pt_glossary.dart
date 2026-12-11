@@ -151,7 +151,8 @@ brGlossary = <String, (String, String)>{
   ),
   'grid': (
     'Grade',
-    'O tabuleiro inteiro de quadrados. Nunca há {dois} na mesma linha ou na mesma coluna. Alguns casos têm duas grades, cada uma com as suas próprias linhas e colunas.',
+    // "{thing}": item 310, 2026-12-11 (agent draft, TODO 142).
+    'O tabuleiro inteiro de quadrados. Nunca há {dois} na mesma linha ou na mesma coluna, e {thing} tem uma linha e uma coluna só suas. Alguns casos têm duas grades, cada uma com as suas próprias linhas e colunas.',
   ),
   'twogrids': (
     'Duas grades',
@@ -296,7 +297,8 @@ ptGlossary = <String, (String, String)>{
   'grid': (
     'Grelha',
     // ChatGPT review, 2026-12-07: not "o tabuleiro inteiro de quadrados".
-    'A grelha é o conjunto de todos os quadrados. Nunca há {dois} na mesma linha ou na mesma coluna. Alguns casos têm duas grelhas, cada uma com as suas próprias linhas e colunas.',
+    // "{thing}": item 310, 2026-12-11 (agent draft, TODO 142).
+    'A grelha é o conjunto de todos os quadrados. Nunca há {dois} na mesma linha ou na mesma coluna, e {thing} tem uma linha e uma coluna só suas. Alguns casos têm duas grelhas, cada uma com as suas próprias linhas e colunas.',
   ),
   'twogrids': (
     'Duas grelhas',
@@ -373,6 +375,12 @@ mixin PtGlossary on WordingBase {
       // The plainer four of 2026-12-08, in the game and the books alike.
       plainTermText(id, mode) ??
       (id == 'on' && mode == Mode.cat ? onCats : glossaryEntry(id).$2)
+      // The find as a thing (the Grid card, item 310, 2026-12-11).
+      .replaceAll('{thing}', switch (mode) {
+        Mode.detective => 'a coisa perdida',
+        Mode.cat => 'a coisa escondida',
+        Mode.christmas => 'a coisa perdida',
+      })
       .replaceAll('{V}', switch (mode) {
         // "what was lost" (owner, 2026-12-07, problems 109 and 110; "o
         // que foi roubado" from 2026-12-02, GEN-059). Agent draft, TODO 142.

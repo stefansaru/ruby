@@ -23,9 +23,11 @@ deGlossary = <String, (String, String)>{
   ),
   'grid': (
     'Raster',
+    // "{thing}": item 310, 2026-12-11 (agent draft, TODO 142).
     'Das ganze Spielbrett aus Feldern. Keine zwei {ones} teilen sich eine '
-        'Zeile oder eine Spalte. Manche Fälle haben zwei Raster, jedes mit '
-        'eigenen Zeilen und Spalten.',
+        'Zeile oder eine Spalte, und {thing} hat eine eigene Zeile und eine '
+        'eigene Spalte. Manche Fälle haben zwei Raster, jedes mit eigenen '
+        'Zeilen und Spalten.',
   ),
   'rowcol': (
     'Zeile und Spalte',
@@ -242,6 +244,12 @@ mixin DeGlossary on WordingBase {
       // The plainer four of 2026-12-08, in the game and the books alike.
       plainTermText(id, mode) ??
       (id == 'on' && mode == Mode.cat ? deOnCats : deGlossary[id]!.$2)
+          // The find as a thing (the Grid card, item 310, 2026-12-11).
+          .replaceAll('{thing}', switch (mode) {
+            Mode.detective => 'das verlorene Ding',
+            Mode.cat => 'das versteckte Ding',
+            Mode.christmas => 'das verlorene Ding',
+          })
           .replaceAll('{V}', switch (mode) {
             // Owner, 2026-12-07 (problems 109 and 110): lost, not stolen.
             Mode.detective => 'das Verlorene',

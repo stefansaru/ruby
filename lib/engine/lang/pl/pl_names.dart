@@ -1,6 +1,6 @@
 /// Polish: the names (objects, areas, places, grids, looks, finds, lost
-/// things, title words) and the small pieces every sentence is made of.
-/// The tables are in pl_objects.dart, pl_areas.dart, pl_titles.dart and
+/// things) and the small pieces every sentence is made of.
+/// The tables are in pl_objects.dart, pl_areas.dart and
 /// pl_people.dart; the grammar in pl_grammar.dart.
 library;
 
@@ -13,7 +13,6 @@ import 'pl_areas.dart';
 import 'pl_grammar.dart';
 import 'pl_objects.dart';
 import 'pl_people.dart';
-import 'pl_titles.dart';
 
 /// Who makes the statements of a story, as Polish counts them: people,
 /// cats, or the cast of Christmas (a snowman and a reindeer are no
@@ -37,8 +36,6 @@ mixin PlNames on WordingBase {
     NameKind.find => plFinds.containsKey(key),
     NameKind.lost => plLost.containsKey(key),
     NameKind.opening => plOpenings.containsKey(key),
-    NameKind.titleNoun => plTitleNouns.containsKey(key),
-    NameKind.titleAdjective => plTitleAdjectives.containsKey(key),
   };
 
   @override
@@ -51,12 +48,6 @@ mixin PlNames on WordingBase {
     NameKind.find => plFinds[key]?.nom ?? key,
     NameKind.lost => plLost[key]?.nom ?? key,
     NameKind.opening => plOpenings[key]?.$1 ?? key,
-    NameKind.titleNoun =>
-      plTitleNouns[key] == null ? key : capital(plTitleNouns[key]!.$1),
-    NameKind.titleAdjective =>
-      plTitleAdjectives[key] == null
-          ? key
-          : capital(plTitleAdjectives[key]!.trim()),
   };
 
   static String _gender(G g) => switch (g) {
@@ -117,42 +108,7 @@ mixin PlNames on WordingBase {
       case NameKind.opening:
         final o = plOpenings[key]!;
         return <String, String>{'mianownik': o.$1, 'przed': 'przed ${o.$2}'};
-      case NameKind.titleNoun:
-        final n = plTitleNouns[key]!;
-        return <String, String>{
-          'rodzaj': _gender(n.$2),
-          'w tytule': titleFrom('Curious', key),
-        };
-      case NameKind.titleAdjective:
-        final a = plTitleAdjectives[key]!;
-        if (a.startsWith(' ')) {
-          return <String, String>{'po rzeczowniku': a.trim()};
-        }
-        return <String, String>{
-          'męski': adjectiveFor(a, G.m),
-          'żeński': adjectiveFor(a, G.f),
-          'nijaki i liczba mnoga': adjectiveFor(a, G.n),
-        };
     }
-  }
-
-  /// "Ciekawski fotel", "Zagubiona gwiazdka", "Ostatnie kajdanki",
-  /// "Fotel o północy".
-  @override
-  String titleFrom(String adjective, String noun) {
-    final known = plTitleNouns[noun];
-    final a = plTitleAdjectives[adjective];
-    if (known == null || a == null) return 'The $adjective $noun';
-    final (String n, G g) = known;
-    if (a.startsWith(' ')) return '${capital(n)}$a';
-    return '${capital(adjectiveFor(a, g))} $n';
-  }
-
-  /// "Tajemniczy rubin w piekarni" (GEN-033; draft, TODO 142).
-  @override
-  String titleIn(String title, String area) {
-    final p = plAreas[area];
-    return p == null ? '$title ($area)' : '$title ${p.prep} ${p.where}';
   }
 
   // ---- the pieces of a sentence -------------------------------------

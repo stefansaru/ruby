@@ -345,10 +345,6 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get bookCodeMenu => 'Buchcode';
   @override
-  String get caseLeaveAsk =>
-      'Diesen Fall verlassen? Die Personen, die du gesetzt hast, gehen '
-      'verloren.';
-  @override
   String get bookBack => 'Zurück';
 
   // The book icon on a case of a printed book (TODO 285; APP-UX-036).

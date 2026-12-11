@@ -39,16 +39,14 @@ void main() {
     final pack = casePacks['huge']!;
     final slots = campaign(Tier.huge);
     expect(pack, hasLength(slots.length));
-    final titles = <String>{};
     for (var i = 0; i < pack.length; i++) {
       final head = readHeader(pack[i]);
       expect(head.id, slots[i].id);
       expect(head.setting, slots[i].setting);
       expect(head.sizes, slots[i].grids);
       expect(head.people, slots[i].people);
-      titles.add('${head.setting} ${head.title}');
+      expect(head.title, isEmpty, reason: head.id);
     }
-    expect(titles, hasLength(pack.length), reason: 'a title twice in a place');
   });
 
   test('it is called "Very hard"', () {

@@ -136,7 +136,7 @@ void main() {
       caseBarLine(c, 0, lesson: false, code: book.code),
       '$name\nApp code $code',
     );
-    expect(caseBarLine(c, 0, lesson: false), isNot(contains(c.title)));
+    expect(c.title, isEmpty);
     // The Cats and Christmas lists too.
     for (final mode in <Mode>[Mode.cat, Mode.christmas]) {
       final hard = packsFor(mode)['hard']!;

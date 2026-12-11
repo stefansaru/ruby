@@ -166,9 +166,11 @@ itGlossary = <String, (String, String)>{
   ),
   'grid': (
     'Griglia',
+    // "{thing}": item 310, 2026-12-11 (agent draft, TODO 142).
     "Tutto l'insieme delle caselle. Mai due {unos} nella stessa riga o "
-        'nella stessa colonna. Alcuni casi hanno due griglie, ognuna con le '
-        'sue righe e colonne.',
+        'nella stessa colonna, e {thing} ha una riga e una colonna tutte '
+        'sue. Alcuni casi hanno due griglie, ognuna con le sue righe e '
+        'colonne.',
   ),
   'twogrids': (
     'Due griglie',
@@ -253,6 +255,12 @@ mixin ItGlossary on WordingBase {
       Mode.christmas => 'un personaggio',
     };
     return itGlossary[id]!.$2
+        // The find as a thing (the Grid card, item 310, 2026-12-11).
+        .replaceAll('{thing}', switch (mode) {
+          Mode.detective => "l'oggetto smarrito",
+          Mode.cat => "l'oggetto nascosto",
+          Mode.christmas => "l'oggetto smarrito",
+        })
         .replaceAll('{V}', v)
         .replaceAll('{TheV}', capital(v))
         .replaceAll('{un}', un)

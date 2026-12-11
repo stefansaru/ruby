@@ -5,7 +5,6 @@
 /// and offers it once [WordingRo.ready] says true.
 ///
 ///   ro_names.dart       objects, areas, grids, places, finds, lost things
-///   ro_titles.dart      the nouns and adjectives of the case titles
 ///   ro_statements.dart  statements, case rules
 ///   ro_story.dart       the card of the silent piece, the solved line,
 ///                       hints, "How to play"

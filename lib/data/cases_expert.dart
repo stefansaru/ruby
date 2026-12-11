@@ -9,7 +9,6 @@
 const List<String> expertCases = <String>[
   '''
 case expert-001
-title The Tiny Ruby in the Kitchen
 setting home
 area A Garden
 area B Hall
@@ -83,7 +82,6 @@ solution A=1:5:6 B=1:7:8 C=1:4:2 D=1:1:1 E=1:6:3 F=1:8:4 G=1:3:7 V=1:2:5
 ''',
   '''
 case expert-002
-title The Precious Wallet in the Rocks
 setting beach
 area A Dunes
 area B Sea
@@ -142,7 +140,6 @@ solution A=1:3:7 B=1:5:4 C=1:1:8 D=1:6:2 E=1:2:5 F=1:7:1 G=1:8:6 V=1:4:3
 ''',
   '''
 case expert-003
-title The Secret Necklace in the Path
 setting forest
 area A Path
 area B Clearing
@@ -203,7 +200,6 @@ solution A=1:8:3 B=1:3:4 C=1:7:7 D=1:1:2 E=1:2:8 F=1:5:5 G=1:4:6 V=1:6:1
 ''',
   '''
 case expert-004
-title The Secret Crown in the Street
 setting city
 area A Street
 area B Shop
@@ -269,7 +265,6 @@ solution A=1:6:7 B=1:2:1 C=1:8:8 D=1:7:2 E=1:3:6 F=1:1:3 G=1:5:4 V=1:4:5
 ''',
   '''
 case expert-005
-title The Little Pocket Watch in the House
 setting farm
 area A Yard
 area B House
@@ -334,7 +329,6 @@ solution A=1:7:2 B=1:8:3 C=1:6:5 D=1:4:7 E=1:3:4 F=1:2:6 G=1:5:1 V=1:1:8
 ''',
   '''
 case expert-006
-title The Mysterious Painting in the Classroom
 setting school
 area A Yard
 area B Hall
@@ -403,7 +397,6 @@ solution A=1:1:3 B=1:6:8 C=1:4:5 D=1:3:6 E=1:8:7 F=1:7:4 G=1:5:1 V=1:2:2
 ''',
   '''
 case expert-007
-title The Curious Gold Coin in the Shore
 setting train
 area A Engine
 area B Luggage Car
@@ -470,7 +463,6 @@ solution A=1:4:5 B=1:3:3 C=1:2:2 D=1:1:6 E=1:6:7 F=1:5:8 G=1:8:1 V=1:7:4
 ''',
   '''
 case expert-008
-title The Old Diamond Ring in the Galley
 setting ship
 area A Deck
 area B Bridge
@@ -543,7 +535,6 @@ solution A=1:1:6 B=1:7:3 C=1:5:5 D=1:3:2 E=1:8:7 F=1:4:4 G=1:2:1 V=1:6:8
 ''',
   '''
 case expert-009
-title The Tiny Key in the Kitchen
 setting camp
 area A Tents
 area B Kitchen
@@ -602,7 +593,6 @@ solution A=1:4:1 B=1:2:6 C=1:5:8 D=1:7:5 E=1:8:2 F=1:3:7 G=1:1:4 V=1:6:3
 ''',
   '''
 case expert-010
-title The Curious Piggy Bank in the Garden
 setting hotel
 area A Pool
 area B Garden
@@ -675,7 +665,6 @@ solution A=1:3:1 B=1:1:4 C=1:4:8 D=1:5:3 E=1:7:5 F=1:6:2 G=1:2:6 V=1:8:7
 ''',
   '''
 case expert-011
-title The Curious Ruby in the Cafe
 setting park
 area A Path
 area B Rose Garden
@@ -738,7 +727,6 @@ solution A=1:7:3 B=1:5:5 C=1:1:2 D=1:6:4 E=1:3:1 F=1:4:7 G=1:2:6 V=1:8:8
 ''',
   '''
 case expert-012
-title The Treasured Wallet in the Garden
 setting museum
 area A Garden
 area B Hall
@@ -806,7 +794,6 @@ solution A=1:8:3 B=1:7:1 C=1:2:4 D=1:5:2 E=1:6:6 F=1:3:7 G=1:4:5 V=1:1:8
 ''',
   '''
 case expert-013
-title The Forgotten Necklace in the Dining Car
 setting train_vintage
 area A Engine
 area B First Class
@@ -873,7 +860,6 @@ solution A=1:4:2 B=1:1:5 C=1:6:7 D=1:2:6 E=1:5:4 F=1:7:8 G=1:3:3 V=1:8:1
 ''',
   '''
 case expert-014
-title The Forgotten Crown in the Bow
 setting ship_vintage
 area A Deck
 area B Bridge
@@ -945,7 +931,6 @@ solution A=1:7:7 B=1:2:5 C=1:3:1 D=1:8:8 E=1:4:6 F=1:1:3 G=1:6:2 V=1:5:4
 ''',
   '''
 case expert-015
-title The Tiny Pocket Watch in the Garden
 setting hotel_vintage
 area A Pool
 area B Garden
@@ -1012,7 +997,6 @@ solution A=1:2:5 B=1:7:4 C=1:3:3 D=1:4:1 E=1:8:7 F=1:1:2 G=1:5:6 V=1:6:8
 ''',
   '''
 case expert-016
-title The Peculiar Painting in the Garden
 setting home
 area A Garden
 area B Hall
@@ -1090,7 +1074,6 @@ solution A=1:3:3 B=1:7:1 C=1:4:6 D=1:6:7 E=1:5:5 F=1:1:2 G=1:8:4 V=1:2:8
 ''',
   '''
 case expert-017
-title The Mysterious Gold Coin in the Rocks
 setting beach
 area A Dunes
 area B Rocks
@@ -1149,7 +1132,6 @@ solution A=1:2:3 B=1:4:1 C=1:1:6 D=1:3:7 E=1:7:8 F=1:5:5 G=1:6:2 V=1:8:4
 ''',
   '''
 case expert-018
-title The Little Diamond Ring in the Pines
 setting forest
 area A Path
 area B Lake
@@ -1210,75 +1192,70 @@ solution A=1:3:8 B=1:5:3 C=1:7:1 D=1:1:2 E=1:6:4 F=1:4:5 G=1:8:7 V=1:2:6
 ''',
   '''
 case expert-019
-title The Curious Key in the Bank
 setting city
 area A Street
 area B Shop
-area C Square
+area C Cafe
 area D Bank
 area E Park
-area F Cafe
-kind a sit car
+area F Square
 kind m block street lamp
-kind h block hedge
+kind f block fence
 kind s block shelf
-kind q behind service counter
-kind u sit bus
-kind y behind bank teller counter
-kind e block tree
+kind q block service counter
 kind k behind sales counter
+kind y behind bank teller counter
+kind w block flower bed
+kind e block tree
 grid City 8 8
-C.. C.. Cu4 Fk6 Fk6 F.. B.. Bs.
-C.. C.. Cu4 F.. F.. F.. B.. B..
-C.. C.. Cu4 F.. F.. F.. B.. Bq3
-C.. C.. C.. F.. F.. F.. B.. Bq3
-Ah2 Ah2 Am. A.. A.. A.. A.. A..
-A.. A.. A.. A.. A.. Aa1 Aa1 A..
-Ee. E.. Em. E.. Ee. D.. Dy5 D..
-E.. E.. E.. E.. E.. D.. Dy5 D..
-open City 4 4 S door
+E.. E.. E.. B.. B.. B.. D.. Dy4
+E.. E.. E.. B.. B.. B.. D.. Dy4
+E.. E.. Ew5 Bq2 Bq2 Bs. D.. D..
+E.. Ew5 Ew5 B.. Bs. B.. D.. D..
+Am. A.. Af1 Af1 Af1 A.. A.. A..
+A.. A.. A.. A.. A.. A.. Am. A..
+Fm. F.. F.. F.. F.. C.. Ck3 C..
+F.. F.. Fm. F.. Fe. C.. Ck3 C..
+open City 4 6 S door
 open City 4 7 S door
 open City 7 8 N door
-open City 1 8 N window
-open City 1 8 E window
-open City 7 6 N window
-open City 7 6 W window
-open City 8 6 W window
-open City 1 4 N window
+open City 1 4 W window
 open City 1 5 N window
-open City 2 4 W window
-person A Anna f hat
-person B Bea f
-person C Carl m hat,scarf
-person D Dana f hat
-person E Eli m
-person F Finn m glasses
-person G Gina f scarf
-silent V Vlad m
-clue A alonewith D
-clue B dir D 1 1
-clue B others m 1
-clue C dist G 5
-clue C is not on k
-clue D is beside u
-clue E is line col a
-clue E is line row m
-clue F is beside m
-clue G is sees k
-clue G is in A
-clue * count 1 on k
-extra A is not sees s
-extra A is not sees m
-extra B is not sees e
-extra C is in A|F
-extra D is line row q
-extra E is in D|E
-extra F is line col u
-solution A=1:4:1 B=1:8:8 C=1:2:6 D=1:3:2 E=1:7:7 F=1:6:3 G=1:5:4 V=1:1:5
+open City 4 5 S window
+open City 7 7 N window
+open City 8 6 S window
+open City 8 8 E window
+open City 2 8 E window
+open City 4 8 S window
+person A Adam m hat,scarf
+person B Ben m
+person C Cora f glasses
+person D Dana f
+person E Eli m glasses
+person F Faye f
+person G Gus m glasses
+silent V Vince m
+clue A is not beside q
+clue B dist E 6
+clue B others f 0
+clue C is sees m
+clue C is line row q
+clue D others hat 1
+clue D is front window
+clue E dir A 1 0
+clue F is sees s
+clue F is in A|E
+clue G offset E * -1
+extra A is in E
+extra B is in A|F
+extra D is not sees m
+extra E is not sees w
+extra E is not sees k
+extra G is in C|F
+solution A=1:2:2 B=1:8:1 C=1:3:7 D=1:1:3 E=1:6:5 F=1:5:6 G=1:7:4 V=1:4:8
 ''',
   '''
 case expert-020
-title The Mysterious Piggy Bank in the Field
 setting farm
 area A Yard
 area B Pond
@@ -1344,7 +1321,6 @@ solution A=1:8:3 B=1:7:4 C=1:3:8 D=1:5:7 E=1:6:5 F=1:4:6 G=1:1:1 V=1:2:2
 ''',
   '''
 case expert-021
-title The Mysterious Ruby in the Library
 setting school
 area A Yard
 area B Hall
@@ -1415,7 +1391,6 @@ solution A=1:7:1 B=1:3:8 C=1:5:4 D=1:6:3 E=1:2:7 F=1:8:6 G=1:1:2 V=1:4:5
 ''',
   '''
 case expert-022
-title The Favourite Wallet in the Shore
 setting train
 area A Engine
 area B Luggage Car
@@ -1483,7 +1458,6 @@ solution A=1:8:5 B=1:7:6 C=1:4:4 D=1:6:1 E=1:5:2 F=1:2:8 G=1:1:7 V=1:3:3
 ''',
   '''
 case expert-023
-title The Old Necklace in the Bridge
 setting ship
 area A Deck
 area B Galley
@@ -1554,7 +1528,6 @@ solution A=1:1:6 B=1:3:8 C=1:6:5 D=1:8:2 E=1:2:3 F=1:4:1 G=1:5:7 V=1:7:4
 ''',
   '''
 case expert-024
-title The Old Crown in the Tents
 setting camp
 area A Field
 area B Fire Ring
@@ -1614,7 +1587,6 @@ solution A=1:6:3 B=1:4:1 C=1:3:5 D=1:2:8 E=1:5:2 F=1:8:6 G=1:7:7 V=1:1:4
 ''',
   '''
 case expert-025
-title The Curious Pocket Watch in the Garden
 setting hotel
 area A Pool
 area B Garden
@@ -1684,7 +1656,6 @@ solution A=1:3:6 B=1:6:7 C=1:1:1 D=1:5:4 E=1:4:5 F=1:7:8 G=1:8:2 V=1:2:3
 ''',
   '''
 case expert-026
-title The Precious Painting in the Cafe
 setting park
 area A Path
 area B Cafe
@@ -1744,7 +1715,6 @@ solution A=1:5:3 B=1:8:4 C=1:4:8 D=1:7:6 E=1:6:1 F=1:1:5 G=1:3:2 V=1:2:7
 ''',
   '''
 case expert-027
-title The Peculiar Gold Coin in the Hall
 setting museum
 area A Garden
 area B Hall
@@ -1812,7 +1782,6 @@ solution A=1:4:2 B=1:7:3 C=1:3:7 D=1:5:1 E=1:8:6 F=1:1:4 G=1:6:8 V=1:2:5
 ''',
   '''
 case expert-028
-title The Tiny Diamond Ring in the Platform
 setting train_vintage
 area A Engine
 area B First Class
@@ -1880,7 +1849,6 @@ solution A=1:2:2 B=1:5:8 C=1:8:4 D=1:7:5 E=1:3:6 F=1:4:3 G=1:6:7 V=1:1:1
 ''',
   '''
 case expert-029
-title The Mysterious Key in the Bridge
 setting ship_vintage
 area A Deck
 area B Bridge
@@ -1948,7 +1916,6 @@ solution A=1:3:8 B=1:5:6 C=1:4:4 D=1:6:7 E=1:2:2 F=1:8:3 G=1:7:5 V=1:1:1
 ''',
   '''
 case expert-030
-title The Peculiar Piggy Bank in the Kitchen
 setting hotel_vintage
 area A Pool
 area B Garden
@@ -2021,7 +1988,6 @@ solution A=1:5:1 B=1:8:5 C=1:7:4 D=1:4:3 E=1:2:2 F=1:6:6 G=1:3:8 V=1:1:7
 ''',
   '''
 case expert-031
-title The Peculiar Ruby in the Garage
 setting home
 area A Garden
 area B Hall
@@ -2096,7 +2062,6 @@ solution A=1:2:6 B=1:1:5 C=1:4:7 D=1:3:1 E=1:6:3 F=1:7:8 G=1:5:2 V=1:8:4
 ''',
   '''
 case expert-032
-title The Beloved Wallet in the Sand
 setting beach
 area A Sand
 area B Sea
@@ -2155,7 +2120,6 @@ solution A=1:3:1 B=1:4:6 C=1:6:4 D=1:8:5 E=1:1:7 F=1:5:2 G=1:2:8 V=1:7:3
 ''',
   '''
 case expert-033
-title The Little Necklace in the Cave
 setting forest
 area A Path
 area B Cabin
@@ -2218,7 +2182,6 @@ solution A=1:6:8 B=1:7:4 C=1:1:5 D=1:5:1 E=1:8:3 F=1:3:2 G=1:4:6 V=1:2:7
 ''',
   '''
 case expert-034
-title The Little Crown in the Shop
 setting city
 area A Street
 area B Cafe
@@ -2285,7 +2248,6 @@ solution A=1:3:7 B=1:7:4 C=1:5:3 D=1:4:1 E=1:6:8 F=1:2:2 G=1:8:6 V=1:1:5
 ''',
   '''
 case expert-035
-title The Mysterious Pocket Watch in the Orchard
 setting farm
 area A Yard
 area B Pond
@@ -2350,7 +2312,6 @@ solution A=1:6:3 B=1:2:7 C=1:3:1 D=1:5:5 E=1:8:4 F=1:4:6 G=1:1:8 V=1:7:2
 ''',
   '''
 case expert-036
-title The Treasured Painting in the Yard
 setting school
 area A Yard
 area B Hall
@@ -2424,7 +2385,6 @@ solution A=1:2:8 B=1:4:2 C=1:8:6 D=1:7:1 E=1:1:3 F=1:5:5 G=1:6:7 V=1:3:4
 ''',
   '''
 case expert-037
-title The Precious Gold Coin in the Platform
 setting train
 area A Engine
 area B Second Class
@@ -2491,7 +2451,6 @@ solution A=1:4:4 B=1:8:1 C=1:3:5 D=1:7:2 E=1:6:7 F=1:1:8 G=1:2:3 V=1:5:6
 ''',
   '''
 case expert-038
-title The Curious Diamond Ring in the Cabin
 setting ship
 area A Deck
 area B Bridge
@@ -2566,7 +2525,6 @@ solution A=1:4:5 B=1:5:1 C=1:8:8 D=1:7:6 E=1:1:4 F=1:6:7 G=1:2:2 V=1:3:3
 ''',
   '''
 case expert-039
-title The Peculiar Key in the Tents
 setting camp
 area A Fire Ring
 area B Field
@@ -2631,7 +2589,6 @@ solution A=1:2:5 B=1:6:4 C=1:3:6 D=1:1:3 E=1:8:2 F=1:5:7 G=1:4:8 V=1:7:1
 ''',
   '''
 case expert-040
-title The Precious Piggy Bank in the Lobby
 setting hotel
 area A Garden
 area B Pool
@@ -2702,7 +2659,6 @@ solution A=1:3:2 B=1:8:1 C=1:6:7 D=1:4:6 E=1:1:8 F=1:2:5 G=1:7:4 V=1:5:3
 ''',
   '''
 case expert-041
-title The Precious Ruby in the Cafe
 setting park
 area A Path
 area B Cafe
@@ -2762,7 +2718,6 @@ solution A=1:3:5 B=1:5:3 C=1:2:4 D=1:4:7 E=1:1:8 F=1:6:6 G=1:7:1 V=1:8:2
 ''',
   '''
 case expert-042
-title The Special Wallet in the Garden
 setting museum
 area A Garden
 area B Hall
@@ -2834,7 +2789,6 @@ solution A=1:8:1 B=1:2:7 C=1:4:8 D=1:7:5 E=1:3:6 F=1:5:3 G=1:1:4 V=1:6:2
 ''',
   '''
 case expert-043
-title The Tiny Necklace in the Platform
 setting train_vintage
 area A Engine
 area B First Class
@@ -2896,7 +2850,6 @@ solution A=1:3:4 B=1:2:1 C=1:8:2 D=1:7:7 E=1:5:5 F=1:1:6 G=1:6:8 V=1:4:3
 ''',
   '''
 case expert-044
-title The Tiny Crown in the Galley
 setting ship_vintage
 area A Deck
 area B Galley
@@ -2969,7 +2922,6 @@ solution A=1:6:3 B=1:7:4 C=1:8:8 D=1:4:6 E=1:3:7 F=1:1:5 G=1:2:2 V=1:5:1
 ''',
   '''
 case expert-045
-title The Peculiar Pocket Watch in the Suite
 setting hotel_vintage
 area A Pool
 area B Garden
@@ -3041,7 +2993,6 @@ solution A=1:1:7 B=1:3:6 C=1:7:8 D=1:4:1 E=1:8:2 F=1:6:4 G=1:5:5 V=1:2:3
 ''',
   '''
 case expert-046
-title The Favourite Painting in the Bathroom
 setting home
 area A Garden
 area B Hall
@@ -3115,7 +3066,6 @@ solution A=1:1:8 B=1:2:4 C=1:4:5 D=1:6:6 E=1:8:2 F=1:7:1 G=1:5:7 V=1:3:3
 ''',
   '''
 case expert-047
-title The Treasured Gold Coin in the Dunes
 setting beach
 area A Rocks
 area B Sand
@@ -3176,7 +3126,6 @@ solution A=1:4:3 B=1:2:5 C=1:5:7 D=1:6:1 E=1:1:8 F=1:7:2 G=1:8:6 V=1:3:4
 ''',
   '''
 case expert-048
-title The Mysterious Diamond Ring in the Path
 setting forest
 area A Path
 area B Lake
@@ -3234,76 +3183,71 @@ solution A=1:2:2 B=1:8:3 C=1:6:7 D=1:3:6 E=1:1:4 F=1:7:8 G=1:4:5 V=1:5:1
 ''',
   '''
 case expert-049
-title The Precious Key in the Shop
 setting city
 area A Street
-area B Park
-area C Square
-area D Cafe
+area B Cafe
+area C Park
+area D Square
 area E Bank
 area F Shop
-kind a sit car
-kind h block hedge
-kind e block tree
 kind m block street lamp
-kind n sit garden bench
+kind l sit long bench
 kind x behind corner cafe counter
 kind v block reading lamp
+kind e block tree
+kind h block hedge
 kind y behind bank teller counter
 kind s block shelf
 grid City 8 8
-C.. C.. C.. C.. Cn. Ey4 E.. E..
-C.. C.. C.. C.. Cn. Ey4 E.. E..
-Aa1 Aa1 A.. Ah2 A.. A.. A.. A..
-A.. A.. A.. Ah2 A.. A.. A.. A..
-B.. Bm. B.. Dx3 D.. D.. F.. F..
-Bm. Be. B.. Dx3 Dx3 D.. F.. F..
-B.. B.. B.. D.. D.. D.. F.. Fs.
-B.. Be. B.. D.. D.. Dv. Fs. F..
+D.. D.. D.. D.. Dh4 E.. Ey5 E..
+D.. D.. D.. Dh4 Dh4 E.. Ey5 E..
+A.. A.. Al1 Al1 Al1 A.. A.. A..
+Am. A.. A.. A.. A.. A.. A.. A..
+C.. C.. C.. B.. B.. B.. Fs. F..
+C.. Ce. C.. B.. Bx2 Bx2 F.. F..
+Ch3 Ch3 C.. B.. Bx2 B.. F.. F..
+Ce. C.. C.. B.. B.. Bv. F.. Fs.
 open City 2 8 S door closed
 open City 5 5 N door
-open City 5 7 N door
+open City 5 8 N door
 open City 5 4 W window
-open City 8 4 S window
+open City 7 4 W window
 open City 8 5 S window
 open City 1 6 W window
-open City 2 6 S window
+open City 1 8 E window
 open City 2 7 S window
-open City 5 8 E window
+open City 6 8 E window
 open City 7 8 E window
-person A Anna f hat
-person B Ben m hat
-person C Cora f
-person D Dan m
-person E Eva f scarf
-person F Finn m hat,glasses,scarf
+person A Anna f scarf
+person B Bea f hat
+person C Cora f scarf
+person D Dana f
+person E Eva f hat
+person F Finn m glasses
 person G Gus m scarf
-silent V Vera f
-clue A is beside x
-clue B is sees s
-clue B others f 1
-clue C is front door
-clue D is in B|F
-clue E offset F 1 -3
-clue F with A
-clue F is line col y
-clue G dir A -1 -1
-clue * count 1 on a
-extra A is line row s
-extra B is line row y
-extra C is in D|E
-extra D is beside e
-extra D is row 8
-extra E is not sees x
-extra E is in B
-extra F is in D
-extra G is in A|B
-extra G is in A|E
-solution A=1:7:4 B=1:1:7 C=1:2:8 D=1:8:1 E=1:6:3 F=1:5:6 G=1:3:2 V=1:4:5
+silent V Vicky f
+clue A is line col l
+clue B is front window
+clue B is row 6
+clue C is line col s
+clue D others f 1
+clue D offset E -1 -3
+clue E is sees x
+clue F dist D 3
+clue F is col 3
+clue G is in C
+extra A is sees v
+extra C is in C|E
+extra C is not sees h
+extra D is in A
+extra E is in A|F
+extra F is in D|E
+extra G is line col h
+extra G is row 5
+solution A=1:8:4 B=1:6:8 C=1:2:7 D=1:3:2 E=1:4:5 F=1:1:3 G=1:5:1 V=1:7:6
 ''',
   '''
 case expert-050
-title The Treasured Piggy Bank in the House
 setting farm
 area A Yard
 area B Field
@@ -3371,7 +3315,6 @@ solution A=1:3:8 B=1:5:2 C=1:7:6 D=1:2:4 E=1:1:3 F=1:8:7 G=1:6:5 V=1:4:1
 ''',
   '''
 case expert-051
-title The Treasured Ruby in the Classroom
 setting school
 area A Yard
 area B Hall
@@ -3443,7 +3386,6 @@ solution A=1:6:1 B=1:4:2 C=1:1:3 D=1:3:7 E=1:7:5 F=1:8:8 G=1:5:6 V=1:2:4
 ''',
   '''
 case expert-052
-title The Wonderful Wallet in the Meadow
 setting train
 area A Engine
 area B Second Class
@@ -3509,7 +3451,6 @@ solution A=1:3:7 B=1:4:2 C=1:1:1 D=1:8:3 E=1:5:4 F=1:6:6 G=1:7:8 V=1:2:5
 ''',
   '''
 case expert-053
-title The Curious Necklace in the Galley
 setting ship
 area A Deck
 area B Hold
@@ -3580,7 +3521,6 @@ solution A=1:7:4 B=1:3:7 C=1:6:3 D=1:2:8 E=1:8:1 F=1:4:2 G=1:5:5 V=1:1:6
 ''',
   '''
 case expert-054
-title The Curious Crown in the Field
 setting camp
 area A Fire Ring
 area B Field
@@ -3639,7 +3579,6 @@ solution A=1:7:8 B=1:1:5 C=1:2:1 D=1:8:6 E=1:4:7 F=1:3:4 G=1:6:2 V=1:5:3
 ''',
   '''
 case expert-055
-title The Precious Pocket Watch in the Garden
 setting hotel
 area A Garden
 area B Pool
@@ -3711,7 +3650,6 @@ solution A=1:6:4 B=1:7:6 C=1:4:2 D=1:8:5 E=1:2:7 F=1:5:8 G=1:3:3 V=1:1:1
 ''',
   '''
 case expert-056
-title The Beloved Painting in the Lawn
 setting park
 area A Path
 area B Pond
@@ -3772,7 +3710,6 @@ solution A=1:7:6 B=1:3:5 C=1:4:4 D=1:5:8 E=1:6:1 F=1:1:3 G=1:2:2 V=1:8:7
 ''',
   '''
 case expert-057
-title The Favourite Gold Coin in the Garden
 setting museum
 area A Garden
 area B Hall
@@ -3840,7 +3777,6 @@ solution A=1:1:7 B=1:6:5 C=1:5:4 D=1:2:6 E=1:4:1 F=1:7:2 G=1:8:8 V=1:3:3
 ''',
   '''
 case expert-058
-title The Peculiar Diamond Ring in the Engine
 setting train_vintage
 area A Engine
 area B First Class
@@ -3910,7 +3846,6 @@ solution A=1:4:4 B=1:1:7 C=1:5:6 D=1:2:1 E=1:8:2 F=1:3:3 G=1:6:8 V=1:7:5
 ''',
   '''
 case expert-059
-title The Treasured Key in the Bow
 setting ship_vintage
 area A Deck
 area B Bridge
@@ -3984,7 +3919,6 @@ solution A=1:6:2 B=1:8:6 C=1:3:4 D=1:7:5 E=1:5:8 F=1:1:1 G=1:2:7 V=1:4:3
 ''',
   '''
 case expert-060
-title The Favourite Piggy Bank in the Garden
 setting hotel_vintage
 area A Pool
 area B Garden
@@ -4054,7 +3988,6 @@ solution A=1:8:3 B=1:4:8 C=1:1:1 D=1:6:2 E=1:3:7 F=1:5:6 G=1:2:4 V=1:7:5
 ''',
   '''
 case expert-061
-title The Favourite Ruby in the Living Room
 setting home
 area A Garden
 area B Hall
@@ -4127,7 +4060,6 @@ solution A=1:1:4 B=1:7:5 C=1:6:8 D=1:5:7 E=1:4:6 F=1:3:2 G=1:8:1 V=1:2:3
 ''',
   '''
 case expert-062
-title The Lucky Wallet in the Cafe
 setting beach
 area A Sand
 area B Pier
@@ -4187,7 +4119,6 @@ solution A=1:2:5 B=1:3:7 C=1:1:6 D=1:5:4 E=1:8:2 F=1:7:8 G=1:4:3 V=1:6:1
 ''',
   '''
 case expert-063
-title The Mysterious Necklace in the Path
 setting forest
 area A Path
 area B Lake
@@ -4244,7 +4175,6 @@ solution A=1:2:2 B=1:6:8 C=1:3:1 D=1:5:4 E=1:4:6 F=1:1:7 G=1:7:3 V=1:8:5
 ''',
   '''
 case expert-064
-title The Mysterious Crown in the Cafe
 setting city
 area A Street
 area B Square
@@ -4310,7 +4240,6 @@ solution A=1:3:1 B=1:8:8 C=1:5:2 D=1:6:3 E=1:1:4 F=1:4:5 G=1:2:6 V=1:7:7
 ''',
   '''
 case expert-065
-title The Treasured Pocket Watch in the Yard
 setting farm
 area A Yard
 area B Pond
@@ -4373,7 +4302,6 @@ solution A=1:8:3 B=1:2:1 C=1:3:8 D=1:5:2 E=1:6:5 F=1:4:4 G=1:7:7 V=1:1:6
 ''',
   '''
 case expert-066
-title The Special Painting in the Gym
 setting school
 area A Yard
 area B Hall
@@ -4444,7 +4372,6 @@ solution A=1:8:8 B=1:6:1 C=1:3:6 D=1:2:5 E=1:4:3 F=1:7:7 G=1:1:4 V=1:5:2
 ''',
   '''
 case expert-067
-title The Beloved Gold Coin in the Second Class
 setting train
 area A Engine
 area B Dining Car
@@ -4511,7 +4438,6 @@ solution A=1:2:6 B=1:3:4 C=1:4:8 D=1:7:1 E=1:8:3 F=1:6:2 G=1:5:7 V=1:1:5
 ''',
   '''
 case expert-068
-title The Precious Diamond Ring in the Hold
 setting ship
 area A Deck
 area B Hold
@@ -4580,7 +4506,6 @@ solution A=1:7:3 B=1:6:6 C=1:5:8 D=1:8:7 E=1:2:4 F=1:1:2 G=1:4:5 V=1:3:1
 ''',
   '''
 case expert-069
-title The Favourite Key in the Woods
 setting camp
 area A Field
 area B Tents
@@ -4646,7 +4571,6 @@ solution A=1:1:6 B=1:4:5 C=1:2:7 D=1:7:9 E=1:6:8 F=1:9:1 G=1:3:2 H=1:5:3 V=1:8:4
 ''',
   '''
 case expert-070
-title The Beloved Piggy Bank in the Garden
 setting hotel
 area A Pool
 area B Garden
@@ -4723,7 +4647,6 @@ solution A=1:3:4 B=1:6:7 C=1:1:9 D=1:2:6 E=1:7:3 F=1:8:2 G=1:5:1 H=1:4:8 V=1:9:5
 ''',
   '''
 case expert-071
-title The Beloved Ruby in the Path
 setting park
 area A Path
 area B Cafe
@@ -4795,7 +4718,6 @@ solution A=1:2:9 B=1:3:3 C=1:1:6 D=1:5:8 E=1:8:1 F=1:9:4 G=1:4:5 H=1:7:7 V=1:6:2
 ''',
   '''
 case expert-072
-title The Unlucky Wallet in the Cafe
 setting museum
 area A Garden
 area B Hall
@@ -4872,7 +4794,6 @@ solution A=1:3:8 B=1:4:1 C=1:1:5 D=1:5:3 E=1:9:7 F=1:8:6 G=1:7:4 H=1:2:2 V=1:6:9
 ''',
   '''
 case expert-073
-title The Peculiar Necklace in the Dining Car
 setting train_vintage
 area A Engine
 area B First Class
@@ -4943,7 +4864,6 @@ solution A=1:7:9 B=1:3:7 C=1:9:8 D=1:2:6 E=1:6:5 F=1:4:4 G=1:5:1 H=1:8:2 V=1:1:3
 ''',
   '''
 case expert-074
-title The Peculiar Crown in the Deck
 setting ship_vintage
 area A Deck
 area B Cabin
@@ -5020,7 +4940,6 @@ solution A=1:8:4 B=1:6:8 C=1:3:5 D=1:7:2 E=1:9:9 F=1:5:1 G=1:4:7 H=1:1:3 V=1:2:6
 ''',
   '''
 case expert-075
-title The Favourite Pocket Watch in the Lobby
 setting hotel_vintage
 area A Pool
 area B Garden
@@ -5097,7 +5016,6 @@ solution A=1:2:4 B=1:7:6 C=1:8:5 D=1:1:8 E=1:6:3 F=1:4:7 G=1:5:1 H=1:9:2 V=1:3:9
 ''',
   '''
 case expert-076
-title The Wonderful Painting in the Hall
 setting home
 area A Garden
 area B Hall
@@ -5179,7 +5097,6 @@ solution A=1:7:1 B=1:2:4 C=1:1:5 D=1:8:3 E=1:5:7 F=1:6:6 G=1:4:2 H=1:9:8 V=1:3:9
 ''',
   '''
 case expert-077
-title The Special Gold Coin in the Sand
 setting beach
 area A Sea
 area B Cafe
@@ -5244,7 +5161,6 @@ solution A=1:9:1 B=1:2:3 C=1:1:6 D=1:5:8 E=1:4:9 F=1:3:4 G=1:8:5 H=1:7:7 V=1:6:2
 ''',
   '''
 case expert-078
-title The Treasured Diamond Ring in the Cave
 setting forest
 area A Path
 area B Cabin
@@ -5307,84 +5223,76 @@ solution A=1:5:7 B=1:3:9 C=1:1:1 D=1:9:2 E=1:7:5 F=1:8:4 G=1:2:6 H=1:4:8 V=1:6:3
 ''',
   '''
 case expert-079
-title The Beloved Key in the Cafe
 setting city
 area A Street
-area B Bank
-area C Square
-area D Shop
-area E Cafe
-area F Park
-kind a sit car
+area B Shop
+area C Cafe
+area D Park
+area E Bank
+area F Square
+kind u sit bus
 kind i block bin
+kind d block clothes rack
+kind r block floor lamp
+kind x behind corner cafe counter
+kind w block flower bed
+kind n sit garden bench
 kind y behind bank teller counter
-kind t block small table
-kind c sit stool
-kind j sit corner bench
-kind s block shelf
-kind q behind service counter
-kind o block long table
-kind e block tree
-kind p sit picnic blanket
+kind z block safe
+kind l sit long bench
 grid City 9 9
-Fe. F.. F.. Fe. F.. D.. D.. D.. D..
-Fp6 F.. F.. F.. F.. D.. D.. Dq4 Ds.
-Fp6 F.. F.. F.. F.. D.. Ds. Dq4 D..
-A.. A.. Ai. A.. A.. A.. A.. A.. A..
-A.. Aa1 Aa1 A.. A.. Ai. A.. A.. A..
-C.. C.. C.. Ec. E.. E.. B.. B.. B..
-C.. C.. C.. E.. E.. E.. By2 By2 B..
-C.. C.. Cj3 Eo5 Eo5 E.. B.. B.. B..
-C.. Cj3 Cj3 E.. Ec. E.. Bc. Bt. B..
-open City 3 9 S door
-open City 6 5 N door
-open City 6 9 N door
-open City 6 9 E window
-open City 7 9 E window
-open City 9 7 S window
+D.. D.. D.. Ey6 E.. Ey5 B.. B.. B..
+D.. Dn. Dw4 Ey6 E.. Ey5 B.. B.. Br.
+D.. Dw4 Dw4 E.. E.. E.. Br. B.. B..
+D.. D.. D.. E.. E.. E.. B.. B.. B..
+D.. D.. D.. Ez. E.. E.. B.. Bd2 Bd2
+A.. A.. A.. Ai. A.. A.. A.. A.. A..
+Ai. Au1 Au1 Au1 A.. A.. A.. A.. A..
+F.. F.. F.. F.. F.. C.. C.. Cx3 Cx3
+F.. F.. Fl7 Fl7 Fl7 C.. C.. Cx3 C..
+open City 5 5 S door
+open City 5 7 S door
+open City 8 7 N door closed
 open City 1 7 N window
-open City 1 9 N window
 open City 1 9 E window
-open City 6 4 W window
-open City 7 4 W window
-open City 9 5 S window
-person A Adam m glasses
-person B Bea f glasses
-person C Carl m glasses
+open City 2 9 E window
+open City 8 6 W window
+open City 8 9 E window
+open City 9 6 W window
+open City 1 5 N window
+open City 1 6 N window
+open City 5 6 S window
+person A Anna f hat
+person B Bea f hat,scarf
+person C Carl m scarf
 person D Dan m glasses
-person E Eva f
-person F Faye f
-person G Gina f glasses,scarf
-person H Hana f hat
-silent V Vince m
-clue A offset D * 2
-clue B dir G -1 0
-clue B is not sees j
-clue C is in A
-clue D offset C * 1
-clue D is row 7
-clue D is not in C
-clue E is in B|D
-clue F is line col o
-clue F others m 0
-clue G is sees s
-clue G is line row o
-clue H is col 7
-clue H is beside q
-clue * more E B
-clue * count 0 on q
-extra A is in C|E
-extra A is col 6
-extra B is areacorner
-extra C is on a
-extra E is line col q
-extra E is not sees y
-extra F is in E|F
-solution A=1:9:6 B=1:6:1 C=1:5:3 D=1:7:4 E=1:1:8 F=1:3:5 G=1:8:9 H=1:2:7 V=1:4:2
+person E Eva f scarf
+person F Faye f hat
+person G Gus m hat
+person H Hana f hat,glasses
+silent V Vanda f
+clue A dist C 6
+clue A is sees y
+clue B only beside z
+clue C is in A|E
+clue D is line row n
+clue E others any 1
+clue E notwith D
+clue E is not sees l
+clue F offset D * -2
+clue G is line col u
+clue H is line col n
+clue H is beside u
+extra A is not sees z
+extra C is row 7
+extra D is in B|F
+extra F is on l
+extra G is line col w
+extra G is line col l
+solution A=1:3:6 B=1:4:4 C=1:7:8 D=1:2:7 E=1:8:1 F=1:9:5 G=1:5:3 H=1:6:2 V=1:1:9
 ''',
   '''
 case expert-080
-title The Special Piggy Bank in the House
 setting farm
 area A Yard
 area B Pond
@@ -5453,7 +5361,6 @@ solution A=1:1:5 B=1:8:1 C=1:2:7 D=1:6:6 E=1:5:3 F=1:9:9 G=1:3:2 H=1:4:4 V=1:7:8
 ''',
   '''
 case expert-081
-title The Special Ruby in the Yard
 setting school
 area A Yard
 area B Hall
@@ -5527,7 +5434,6 @@ solution A=1:6:3 B=1:3:1 C=1:4:6 D=1:7:5 E=1:2:8 F=1:1:7 G=1:8:2 H=1:5:9 V=1:9:4
 ''',
   '''
 case expert-082
-title The Enchanted Wallet in the Shore
 setting train
 area A Engine
 area B Luggage Car
@@ -5599,7 +5505,6 @@ solution A=1:7:9 B=1:5:7 C=1:3:6 D=1:6:3 E=1:2:8 F=1:4:4 G=1:1:5 H=1:9:2 V=1:8:1
 ''',
   '''
 case expert-083
-title The Precious Necklace in the Bridge
 setting ship
 area A Deck
 area B Bridge
@@ -5680,7 +5585,6 @@ solution A=1:9:2 B=1:8:3 C=1:5:5 D=1:7:9 E=1:1:1 F=1:2:8 G=1:3:4 H=1:4:6 V=1:6:7
 ''',
   '''
 case expert-084
-title The Precious Crown in the Kitchen
 setting camp
 area A Fire Ring
 area B Tents
@@ -5748,7 +5652,6 @@ solution A=1:5:4 B=1:4:2 C=1:7:7 D=1:6:9 E=1:2:6 F=1:9:8 G=1:8:1 H=1:3:5 V=1:1:3
 ''',
   '''
 case expert-085
-title The Beloved Pocket Watch in the Lobby
 setting hotel
 area A Garden
 area B Pool
@@ -5828,7 +5731,6 @@ solution A=1:1:3 B=1:5:4 C=1:4:5 D=1:7:9 E=1:3:2 F=1:6:7 G=1:9:6 H=1:8:8 V=1:2:1
 ''',
   '''
 case expert-086
-title The Lucky Painting in the Path
 setting park
 area A Path
 area B Cafe
@@ -5894,7 +5796,6 @@ solution A=1:9:8 B=1:1:5 C=1:6:2 D=1:2:1 E=1:3:7 F=1:4:4 G=1:8:3 H=1:7:6 V=1:5:9
 ''',
   '''
 case expert-087
-title The Wonderful Gold Coin in the Gallery
 setting museum
 area A Garden
 area B Hall
@@ -5971,7 +5872,6 @@ solution A=1:1:2 B=1:7:8 C=1:5:9 D=1:6:6 E=1:4:5 F=1:8:3 G=1:9:4 H=1:2:1 V=1:3:7
 ''',
   '''
 case expert-088
-title The Favourite Diamond Ring in the Shore
 setting train_vintage
 area A Engine
 area B Sleeper
@@ -6046,7 +5946,6 @@ solution A=1:9:4 B=1:2:7 C=1:3:6 D=1:4:9 E=1:7:1 F=1:6:3 G=1:8:8 H=1:5:5 V=1:1:2
 ''',
   '''
 case expert-089
-title The Special Key in the Deck
 setting ship_vintage
 area A Deck
 area B Cabin
@@ -6128,7 +6027,6 @@ solution A=1:8:3 B=1:9:8 C=1:1:1 D=1:5:4 E=1:6:6 F=1:3:9 G=1:4:7 H=1:7:5 V=1:2:2
 ''',
   '''
 case expert-090
-title The Wonderful Piggy Bank in the Attic
 setting hotel_vintage
 area A Pool
 area B Garden
@@ -6207,7 +6105,6 @@ solution A=1:8:3 B=1:4:2 C=1:5:1 D=1:3:5 E=1:6:7 F=1:7:9 G=1:9:4 H=1:2:6 V=1:1:8
 ''',
   '''
 case expert-091
-title The Wonderful Ruby in the Garage
 setting home
 area A Garden
 area B Hall
@@ -6286,7 +6183,6 @@ solution A=1:6:3 B=1:8:6 C=1:7:8 D=1:3:7 E=1:9:4 F=1:4:5 G=1:5:1 H=1:2:2 V=1:1:9
 ''',
   '''
 case expert-092
-title The Magic Wallet in the Dunes
 setting beach
 area A Sea
 area B Sand
@@ -6350,7 +6246,6 @@ solution A=1:7:6 B=1:9:5 C=1:4:3 D=1:3:9 E=1:8:7 F=1:1:4 G=1:5:8 H=1:6:2 V=1:2:1
 ''',
   '''
 case expert-093
-title The Treasured Necklace in the Pines
 setting forest
 area A Path
 area B Pines
@@ -6419,7 +6314,6 @@ solution A=1:4:5 B=1:5:8 C=1:6:9 D=1:9:6 E=1:7:1 F=1:2:2 G=1:3:7 H=1:1:3 V=1:8:4
 ''',
   '''
 case expert-094
-title The Treasured Crown in the Square
 setting city
 area A Street
 area B Shop
@@ -6491,7 +6385,6 @@ solution A=1:4:2 B=1:9:6 C=1:2:8 D=1:3:3 E=1:7:7 F=1:8:9 G=1:6:5 H=1:1:4 V=1:5:1
 ''',
   '''
 case expert-095
-title The Special Pocket Watch in the Barn
 setting farm
 area A Yard
 area B Orchard
@@ -6563,7 +6456,6 @@ solution A=1:6:3 B=1:8:9 C=1:1:4 D=1:4:6 E=1:2:2 F=1:7:5 G=1:3:1 H=1:5:7 V=1:9:8
 ''',
   '''
 case expert-096
-title The Unlucky Painting in the Canteen
 setting school
 area A Yard
 area B Hall
@@ -6639,7 +6531,6 @@ solution A=1:7:1 B=1:3:5 C=1:1:7 D=1:4:4 E=1:2:6 F=1:8:8 G=1:5:3 H=1:6:2 V=1:9:9
 ''',
   '''
 case expert-097
-title The Lucky Gold Coin in the Meadow
 setting train
 area A Engine
 area B Second Class
@@ -6714,7 +6605,6 @@ solution A=1:7:3 B=1:6:4 C=1:8:9 D=1:4:7 E=1:2:5 F=1:5:1 G=1:9:8 H=1:3:2 V=1:1:6
 ''',
   '''
 case expert-098
-title The Beloved Diamond Ring in the Cabin
 setting ship
 area A Deck
 area B Cabin
@@ -6796,7 +6686,6 @@ solution A=1:2:3 B=1:6:2 C=1:4:7 D=1:9:6 E=1:7:5 F=1:8:9 G=1:3:8 H=1:1:4 V=1:5:1
 ''',
   '''
 case expert-099
-title The Wonderful Key in the Woods
 setting camp
 area A Lake
 area B Tents
@@ -6865,7 +6754,6 @@ solution A=1:1:5 B=1:9:4 C=1:5:7 D=1:2:3 E=1:4:6 F=1:6:9 G=1:3:8 H=1:8:2 V=1:7:1
 ''',
   '''
 case expert-100
-title The Lucky Piggy Bank in the Suite
 setting hotel
 area A Pool
 area B Garden
@@ -6943,7 +6831,6 @@ solution A=1:7:5 B=1:1:2 C=1:5:4 D=1:4:8 E=1:6:3 F=1:8:9 G=1:9:1 H=1:2:6 V=1:3:7
 ''',
   '''
 case expert-101
-title The Lucky Ruby in the Playground
 setting park
 area A Path
 area B Pond
@@ -7010,7 +6897,6 @@ solution A=1:3:4 B=1:4:9 C=1:7:5 D=1:5:3 E=1:8:6 F=1:6:7 G=1:2:1 H=1:9:2 V=1:1:8
 ''',
   '''
 case expert-102
-title The Vanishing Wallet in the Gallery
 setting museum
 area A Garden
 area B Hall
@@ -7089,7 +6975,6 @@ solution A=1:1:2 B=1:9:3 C=1:5:1 D=1:4:9 E=1:7:8 F=1:3:5 G=1:8:6 H=1:6:7 V=1:2:4
 ''',
   '''
 case expert-103
-title The Favourite Necklace in the Pine Wood
 setting train_vintage
 area A Engine
 area B Sleeper
@@ -7162,7 +7047,6 @@ solution A=1:6:2 B=1:3:5 C=1:7:8 D=1:4:3 E=1:1:1 F=1:2:6 G=1:9:9 H=1:5:7 V=1:8:4
 ''',
   '''
 case expert-104
-title The Favourite Crown in the Galley
 setting ship_vintage
 area A Deck
 area B Cabin
@@ -7238,7 +7122,6 @@ solution A=1:7:2 B=1:1:5 C=1:8:3 D=1:3:1 E=1:5:7 F=1:9:8 G=1:6:4 H=1:4:9 V=1:2:6
 ''',
   '''
 case expert-105
-title The Wonderful Pocket Watch in the Attic
 setting hotel_vintage
 area A Pool
 area B Garden
@@ -7313,7 +7196,6 @@ solution A=1:1:7 B=1:5:4 C=1:3:9 D=1:9:2 E=1:4:6 F=1:8:1 G=1:2:8 H=1:7:3 V=1:6:5
 ''',
   '''
 case expert-106
-title The Enchanted Painting in the Bedroom
 setting home
 area A Garden
 area B Hall
@@ -7393,7 +7275,6 @@ solution A=1:4:7 B=1:7:2 C=1:3:8 D=1:8:3 E=1:5:9 F=1:2:5 G=1:6:6 H=1:1:1 V=1:9:4
 ''',
   '''
 case expert-107
-title The Unlucky Gold Coin in the Rocks
 setting beach
 area A Pier
 area B Sea
@@ -7461,7 +7342,6 @@ solution A=1:5:8 B=1:3:4 C=1:8:9 D=1:9:1 E=1:6:2 F=1:7:7 G=1:4:6 H=1:2:5 V=1:1:3
 ''',
   '''
 case expert-108
-title The Special Diamond Ring in the Path
 setting forest
 area A Path
 area B Lake
@@ -7531,7 +7411,6 @@ solution A=1:8:9 B=1:1:8 C=1:7:5 D=1:6:4 E=1:9:2 F=1:4:6 G=1:2:1 H=1:3:7 V=1:5:3
 ''',
   '''
 case expert-109
-title The Lucky Key in the Street
 setting city
 area A Street
 area B Shop
@@ -7605,7 +7484,6 @@ solution A=1:4:2 B=1:5:3 C=1:3:8 D=1:7:9 E=1:2:7 F=1:9:5 G=1:6:4 H=1:1:6 V=1:8:1
 ''',
   '''
 case expert-110
-title The Unlucky Piggy Bank in the Barn
 setting farm
 area A Yard
 area B Orchard
@@ -7675,7 +7553,6 @@ solution A=1:9:5 B=1:5:7 C=1:8:4 D=1:2:1 E=1:1:8 F=1:7:3 G=1:3:6 H=1:4:9 V=1:6:2
 ''',
   '''
 case expert-111
-title The Unlucky Ruby in the Gym
 setting school
 area A Yard
 area B Hall
@@ -7752,7 +7629,6 @@ solution A=1:9:5 B=1:7:7 C=1:6:6 D=1:3:9 E=1:2:2 F=1:4:1 G=1:5:8 H=1:1:4 V=1:8:3
 ''',
   '''
 case expert-112
-title The Midnight Wallet in the Meadow
 setting train
 area A Engine
 area B Dining Car
@@ -7826,7 +7702,6 @@ solution A=1:1:1 B=1:3:4 C=1:9:9 D=1:6:8 E=1:4:7 F=1:2:6 G=1:7:5 H=1:8:2 V=1:5:3
 ''',
   '''
 case expert-113
-title The Beloved Necklace in the Hold
 setting ship
 rule liar
 area A Deck
@@ -7883,7 +7758,6 @@ solution A=1:1:1 B=1:7:7 C=1:5:4 D=1:2:5 E=1:4:2 F=1:3:6 V=1:6:3
 ''',
   '''
 case expert-114
-title The Beloved Crown in the Fire Ring
 setting camp
 rule liar
 area A Kitchen
@@ -7931,7 +7805,6 @@ solution A=1:5:2 B=1:3:3 C=1:4:6 D=1:1:5 E=1:2:4 F=1:6:1 V=1:7:7
 ''',
   '''
 case expert-115
-title The Lucky Pocket Watch in the Suite
 setting hotel
 rule liar
 area A Pool
@@ -7990,7 +7863,6 @@ solution A=1:3:6 B=1:1:5 C=1:6:1 D=1:7:2 E=1:4:3 F=1:5:7 V=1:2:4
 ''',
   '''
 case expert-116
-title The Magic Painting in the Rose Garden
 setting park
 rule liar
 area A Path
@@ -8043,7 +7915,6 @@ solution A=1:7:1 B=1:1:3 C=1:5:4 D=1:3:6 E=1:4:7 F=1:2:5 V=1:6:2
 ''',
   '''
 case expert-117
-title The Enchanted Gold Coin in the Hall
 setting museum
 rule liar
 area A Garden
@@ -8101,7 +7972,6 @@ solution A=1:1:6 B=1:4:2 C=1:2:7 D=1:6:3 E=1:7:1 F=1:5:5 V=1:3:4
 ''',
   '''
 case expert-118
-title The Wonderful Diamond Ring in the Sleeper
 setting train_vintage
 rule liar
 area A Engine
@@ -8157,7 +8027,6 @@ solution A=1:7:3 B=1:3:2 C=1:1:5 D=1:6:4 E=1:2:7 F=1:4:6 V=1:5:1
 ''',
   '''
 case expert-119
-title The Unlucky Key in the Bow
 setting ship_vintage
 rule liar
 area A Deck
@@ -8216,7 +8085,6 @@ solution A=1:4:2 B=1:5:7 C=1:3:6 D=1:6:3 E=1:7:1 F=1:1:5 V=1:2:4
 ''',
   '''
 case expert-120
-title The Enchanted Piggy Bank in the Suite
 setting hotel_vintage
 rule liar
 area A Pool
@@ -8274,7 +8142,6 @@ solution A=1:1:1 B=1:5:3 C=1:3:7 D=1:2:5 E=1:7:4 F=1:4:6 V=1:6:2
 ''',
   '''
 case expert-121
-title The Enchanted Ruby in the Hall
 setting home
 rule liar
 area A Garden
@@ -8332,7 +8199,6 @@ solution A=1:3:3 B=1:5:2 C=1:7:5 D=1:6:7 E=1:1:1 F=1:2:4 V=1:4:6
 ''',
   '''
 case expert-122
-title The Starlit Wallet in the Pier
 setting beach
 rule liar
 area A Pier
@@ -8381,7 +8247,6 @@ solution A=1:6:3 B=1:4:2 C=1:5:4 D=1:1:1 E=1:3:5 F=1:7:6 V=1:2:7
 ''',
   '''
 case expert-123
-title The Special Necklace in the Pines
 setting forest
 rule liar
 area A Path
@@ -8428,7 +8293,6 @@ solution A=1:7:1 B=1:5:7 C=1:4:6 D=1:3:4 E=1:2:5 F=1:1:3 V=1:6:2
 ''',
   '''
 case expert-124
-title The Special Crown in the Cafe
 setting city
 rule liar
 area A Street
@@ -8485,7 +8349,6 @@ solution A=1:2:1 B=1:7:2 C=1:6:3 D=1:4:6 E=1:5:4 F=1:1:7 V=1:3:5
 ''',
   '''
 case expert-125
-title The Unlucky Pocket Watch in the Field
 setting farm
 rule liar
 area A Yard
@@ -8535,7 +8398,6 @@ solution A=1:1:6 B=1:2:5 C=1:7:2 D=1:6:1 E=1:3:4 F=1:5:7 V=1:4:3
 ''',
   '''
 case expert-126
-title The Vanishing Painting in the Library
 setting school
 rule liar
 area A Yard
@@ -8594,7 +8456,6 @@ solution A=1:4:4 B=1:2:5 C=1:3:6 D=1:5:1 E=1:1:3 F=1:6:7 V=1:7:2
 ''',
   '''
 case expert-127
-title The Magic Gold Coin in the Platform
 setting train
 rule liar
 area A Engine
@@ -8646,7 +8507,6 @@ solution A=1:1:7 B=1:2:5 C=1:4:1 D=1:7:4 E=1:3:3 F=1:5:2 V=1:6:6
 ''',
   '''
 case expert-128
-title The Lucky Diamond Ring in the Bow
 setting ship
 rule liar
 area A Deck
@@ -8702,7 +8562,6 @@ solution A=1:6:1 B=1:5:4 C=1:1:7 D=1:4:5 E=1:2:2 F=1:7:3 V=1:3:6
 ''',
   '''
 case expert-129
-title The Enchanted Key in the Kitchen
 setting camp
 rule liar
 area A Field
@@ -8751,7 +8610,6 @@ solution A=1:1:4 B=1:6:5 C=1:2:7 D=1:3:2 E=1:7:1 F=1:4:3 V=1:5:6
 ''',
   '''
 case expert-130
-title The Magic Piggy Bank in the Lobby
 setting hotel
 rule liar
 area A Pool
@@ -8810,7 +8668,6 @@ solution A=1:3:6 B=1:1:1 C=1:5:2 D=1:4:4 E=1:6:5 F=1:7:7 V=1:2:3
 ''',
   '''
 case expert-131
-title The Magic Ruby in the Cafe
 setting park
 rule liar
 area A Path
@@ -8859,7 +8716,6 @@ solution A=1:5:3 B=1:2:2 C=1:1:1 D=1:3:5 E=1:6:6 F=1:4:4 V=1:7:7
 ''',
   '''
 case expert-132
-title The Last Wallet in the Gallery
 setting museum
 rule liar
 area A Garden
@@ -8917,7 +8773,6 @@ solution A=1:6:5 B=1:7:1 C=1:5:7 D=1:2:4 E=1:3:2 F=1:4:3 V=1:1:6
 ''',
   '''
 case expert-133
-title The Wonderful Necklace in the Engine
 setting train_vintage
 rule liar
 area A Engine
@@ -8970,7 +8825,6 @@ solution A=1:1:5 B=1:2:7 C=1:7:6 D=1:3:2 E=1:4:3 F=1:5:1 V=1:6:4
 ''',
   '''
 case expert-134
-title The Wonderful Crown in the Cabin
 setting ship_vintage
 rule liar
 area A Deck
@@ -9026,7 +8880,6 @@ solution A=1:3:4 B=1:1:1 C=1:6:2 D=1:7:6 E=1:5:7 F=1:2:3 V=1:4:5
 ''',
   '''
 case expert-135
-title The Enchanted Pocket Watch in the Lobby
 setting hotel_vintage
 rule liar
 area A Garden
@@ -9085,7 +8938,6 @@ solution A=1:2:4 B=1:3:6 C=1:1:3 D=1:6:1 E=1:5:5 F=1:4:7 V=1:7:2
 ''',
   '''
 case expert-136
-title The Midnight Painting in the Living Room
 setting home
 rule liar
 area A Garden
@@ -9145,7 +8997,6 @@ solution A=1:5:5 B=1:4:1 C=1:3:7 D=1:1:2 E=1:6:3 F=1:2:6 V=1:7:4
 ''',
   '''
 case expert-137
-title The Vanishing Gold Coin in the Pier
 setting beach
 rule liar
 area A Pier
@@ -9196,7 +9047,6 @@ solution A=1:6:4 B=1:2:3 C=1:1:6 D=1:7:1 E=1:4:5 F=1:5:2 V=1:3:7
 ''',
   '''
 case expert-138
-title The Unlucky Diamond Ring in the Path
 setting forest
 rule liar
 area A Path
@@ -9245,7 +9095,6 @@ solution A=1:5:4 B=1:3:2 C=1:7:3 D=1:6:5 E=1:2:6 F=1:4:1 V=1:1:7
 ''',
   '''
 case expert-139
-title The Magic Key in the Park
 setting city
 rule liar
 area A Street
@@ -9302,7 +9151,6 @@ solution A=1:7:4 B=1:6:7 C=1:5:3 D=1:2:2 E=1:1:5 F=1:3:6 V=1:4:1
 ''',
   '''
 case expert-140
-title The Vanishing Piggy Bank in the House
 setting farm
 rule liar
 area A Yard
@@ -9359,7 +9207,6 @@ solution A=1:5:5 B=1:2:4 C=1:4:2 D=1:1:6 E=1:7:1 F=1:3:7 V=1:6:3
 ''',
   '''
 case expert-141
-title The Vanishing Ruby in the Classroom
 setting school
 rule liar
 area A Yard
@@ -9416,7 +9263,6 @@ solution A=1:3:3 B=1:5:7 C=1:4:6 D=1:6:5 E=1:7:4 F=1:1:2 V=1:2:1
 ''',
   '''
 case expert-142
-title The Last Wallet in the Engine
 setting train
 rule liar
 area A Engine
@@ -9468,7 +9314,6 @@ solution A=1:5:7 B=1:2:6 C=1:7:5 D=1:6:1 E=1:4:4 F=1:1:2 V=1:3:3
 ''',
   '''
 case expert-143
-title The Lucky Necklace in the Cabin
 setting ship
 rule liar
 area A Deck
@@ -9525,7 +9370,6 @@ solution A=1:6:2 B=1:3:1 C=1:2:5 D=1:4:6 E=1:1:7 F=1:5:4 V=1:7:3
 ''',
   '''
 case expert-144
-title The Lucky Crown in the Kitchen
 setting camp
 rule liar
 area A Fire Ring
@@ -9576,7 +9420,6 @@ solution A=1:4:1 B=1:5:5 C=1:1:4 D=1:7:6 E=1:2:3 F=1:6:7 V=1:3:2
 ''',
   '''
 case expert-145
-title The Magic Pocket Watch in the Suite
 setting hotel
 rule liar
 area A Pool
@@ -9634,7 +9477,6 @@ solution A=1:7:3 B=1:5:7 C=1:1:1 D=1:4:4 E=1:2:5 F=1:6:2 V=1:3:6
 ''',
   '''
 case expert-146
-title The Moonlit Painting in the Cafe
 setting park
 rule liar
 area A Path
@@ -9686,7 +9528,6 @@ solution A=1:5:6 B=1:3:1 C=1:7:3 D=1:4:5 E=1:1:4 F=1:2:2 V=1:6:7
 ''',
   '''
 case expert-147
-title The Last Gold Coin in the Gallery
 setting museum
 rule liar
 area A Garden
@@ -9745,7 +9586,6 @@ solution A=1:3:6 B=1:1:2 C=1:7:3 D=1:6:7 E=1:4:1 F=1:5:4 V=1:2:5
 ''',
   '''
 case expert-148
-title The Enchanted Diamond Ring in the Meadow
 setting train_vintage
 rule liar
 area A Engine
@@ -9801,7 +9641,6 @@ solution A=1:4:6 B=1:1:3 C=1:3:4 D=1:6:2 E=1:7:1 F=1:5:5 V=1:2:7
 ''',
   '''
 case expert-149
-title The Vanishing Key in the Galley
 setting ship_vintage
 rule liar
 area A Deck
@@ -9860,7 +9699,6 @@ solution A=1:6:3 B=1:4:6 C=1:3:4 D=1:2:2 E=1:5:7 F=1:7:5 V=1:1:1
 ''',
   '''
 case expert-150
-title The Midnight Piggy Bank in the Attic
 setting hotel_vintage
 rule liar
 area A Pool
@@ -9915,7 +9753,6 @@ solution A=1:1:6 B=1:6:2 C=1:2:1 D=1:4:3 E=1:7:4 F=1:3:7 V=1:5:5
 ''',
   '''
 case expert-151
-title The Midnight Ruby in the Garage
 setting home
 rule liar
 area A Garden
@@ -9972,7 +9809,6 @@ solution A=1:4:5 B=1:5:3 C=1:3:1 D=1:2:2 E=1:6:4 F=1:7:6 V=1:1:7
 ''',
   '''
 case expert-152
-title The Spare Wallet in the Sand
 setting beach
 rule liar
 area A Sea
@@ -10020,7 +9856,6 @@ solution A=1:2:5 B=1:7:4 C=1:1:3 D=1:5:2 E=1:6:1 F=1:3:6 V=1:4:7
 ''',
   '''
 case expert-153
-title The Unlucky Necklace in the Cabin
 setting forest
 rule liar
 area A Path
@@ -10068,7 +9903,6 @@ solution A=1:4:2 B=1:1:7 C=1:3:3 D=1:5:1 E=1:7:6 F=1:2:4 V=1:6:5
 ''',
   '''
 case expert-154
-title The Unlucky Crown in the Street
 setting city
 rule liar
 area A Street
@@ -10124,7 +9958,6 @@ solution A=1:7:3 B=1:2:7 C=1:6:6 D=1:4:4 E=1:3:1 F=1:5:2 V=1:1:5
 ''',
   '''
 case expert-155
-title The Vanishing Pocket Watch in the Orchard
 setting farm
 rule liar
 area A Yard
@@ -10178,7 +10011,6 @@ solution A=1:2:3 B=1:7:6 C=1:4:7 D=1:3:1 E=1:1:4 F=1:5:2 V=1:6:5
 ''',
   '''
 case expert-156
-title The Starlit Painting in the Classroom
 setting school
 rule liar
 area A Yard
@@ -10237,7 +10069,6 @@ solution A=1:2:4 B=1:3:6 C=1:6:7 D=1:7:2 E=1:5:1 F=1:4:3 V=1:1:5
 ''',
   '''
 case expert-157
-title The Last Gold Coin in the Engine
 setting train
 rule notouch
 area A Engine
@@ -10307,7 +10138,6 @@ solution A=1:4:7 B=1:8:5 C=1:2:8 D=1:6:6 E=1:5:3 F=1:7:2 G=1:1:4 V=1:3:1
 ''',
   '''
 case expert-158
-title The Magic Diamond Ring in the Galley
 setting ship
 rule notouch
 area A Deck
@@ -10377,7 +10207,6 @@ solution A=1:8:5 B=1:4:7 C=1:2:8 D=1:5:1 E=1:3:3 F=1:6:4 G=1:1:6 V=1:7:2
 ''',
   '''
 case expert-159
-title The Midnight Key in the Tents
 setting camp
 rule notouch
 area A Tents
@@ -10438,7 +10267,6 @@ solution A=1:6:7 B=1:2:2 C=1:5:5 D=1:1:4 E=1:7:3 F=1:4:8 G=1:8:1 V=1:3:6
 ''',
   '''
 case expert-160
-title The Moonlit Piggy Bank in the Bar
 setting hotel
 rule notouch
 area A Garden
@@ -10513,7 +10341,6 @@ solution A=1:5:7 B=1:2:1 C=1:8:6 D=1:1:3 E=1:7:2 F=1:6:4 G=1:3:8 V=1:4:5
 ''',
   '''
 case expert-161
-title The Moonlit Ruby in the Lawn
 setting park
 rule notouch
 area A Path
@@ -10575,7 +10402,6 @@ solution A=1:6:2 B=1:4:8 C=1:5:6 D=1:7:5 E=1:1:7 F=1:3:1 G=1:2:4 V=1:8:3
 ''',
   '''
 case expert-162
-title The Borrowed Wallet in the Cafe
 setting museum
 rule notouch
 area A Garden
@@ -10645,7 +10471,6 @@ solution A=1:4:6 B=1:7:5 C=1:3:2 D=1:1:1 E=1:6:7 F=1:2:4 G=1:8:8 V=1:5:3
 ''',
   '''
 case expert-163
-title The Enchanted Necklace in the Luggage Car
 setting train_vintage
 rule notouch
 area A Engine
@@ -10716,7 +10541,6 @@ solution A=1:7:2 B=1:6:7 C=1:2:8 D=1:4:6 E=1:5:1 F=1:3:3 G=1:1:5 V=1:8:4
 ''',
   '''
 case expert-164
-title The Enchanted Crown in the Bow
 setting ship_vintage
 rule notouch
 area A Deck
@@ -10788,7 +10612,6 @@ solution A=1:8:6 B=1:6:8 C=1:2:5 D=1:4:7 E=1:1:2 F=1:7:4 G=1:3:3 V=1:5:1
 ''',
   '''
 case expert-165
-title The Midnight Pocket Watch in the Garden
 setting hotel_vintage
 rule notouch
 area A Garden
@@ -10858,7 +10681,6 @@ solution A=1:1:4 B=1:3:8 C=1:7:1 D=1:2:2 E=1:8:6 F=1:5:3 G=1:6:7 V=1:4:5
 ''',
   '''
 case expert-166
-title The Last Painting in the Bathroom
 setting home
 rule notouch
 area A Garden
@@ -10933,7 +10755,6 @@ solution A=1:5:8 B=1:8:2 C=1:3:1 D=1:4:6 E=1:1:5 F=1:7:7 G=1:2:3 V=1:6:4
 ''',
   '''
 case expert-167
-title The Last Gold Coin in the Cafe
 setting beach
 rule notouch
 area A Dunes
@@ -10992,7 +10813,6 @@ solution A=1:7:4 B=1:4:8 C=1:1:5 D=1:6:1 E=1:3:3 F=1:2:7 G=1:8:2 V=1:5:6
 ''',
   '''
 case expert-168
-title The Vanishing Diamond Ring in the Clearing
 setting forest
 rule notouch
 area A Path
@@ -11055,82 +10875,74 @@ solution A=1:4:8 B=1:5:2 C=1:7:3 D=1:2:7 E=1:1:1 F=1:8:5 G=1:3:4 V=1:6:6
 ''',
   '''
 case expert-169
-title The Moonlit Key in the Bank
 setting city
 rule notouch
 area A Street
-area B Park
-area C Square
-area D Bank
+area B Square
+area C Cafe
+area D Park
 area E Shop
-area F Cafe
+area F Bank
 kind u sit bus
 kind i block bin
-kind e block tree
 kind h block hedge
-kind j sit corner bench
-kind n sit garden bench
-kind y behind bank teller counter
-kind r block floor lamp
-kind s block shelf
-kind q behind service counter
-kind o block long table
+kind t block small table
 kind c sit stool
+kind e block tree
+kind l sit long bench
+kind d block clothes rack
+kind y behind bank teller counter
+kind z block safe
 grid City 8 8
-Bh2 Bh2 Be. Dy4 D.. D.. Fo6 F..
-B.. B.. B.. Dy4 D.. D.. Fo6 F..
-B.. B.. B.. D.. Dr. D.. Fc. F..
-A.. Au1 Au1 Au1 A.. A.. A.. A..
+B.. B.. B.. F.. F.. F.. C.. Ct.
+B.. Bh2 B.. F.. Fy5 Fz. C.. Cc.
+B.. Bh2 Bh2 F.. Fy5 F.. C.. C..
 Ai. A.. A.. A.. A.. A.. A.. A..
-C.. C.. Ci. C.. C.. E.. E.. E..
-C.. Cj3 Cn. C.. C.. Eq5 Eq5 E..
-C.. Cj3 Cj3 C.. C.. Es. E.. E..
-open City 3 6 S door
-open City 3 8 S door
-open City 6 7 N door
-open City 1 4 W window
-open City 1 6 N window
-open City 3 4 S window
-open City 6 6 W window
-open City 7 8 E window
-open City 8 8 E window
+A.. A.. A.. A.. Au1 Au1 Au1 A..
+De. D.. D.. D.. Dl3 E.. E.. E..
+D.. D.. D.. D.. Dl3 Ed4 E.. E..
+De. D.. D.. D.. Dl3 Ed4 E.. E..
+open City 3 4 S door closed
+open City 3 7 S door closed
+open City 6 8 N door
 open City 1 7 N window
-open City 2 8 E window
-person A Anna f
+open City 3 8 S window
+open City 6 6 N window
+open City 6 6 W window
+open City 8 7 S window
+open City 1 4 W window
+open City 2 4 W window
+open City 3 6 S window
+person A Adam m
 person B Ben m
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eva f
 person F Finn m
-person G Gina f
-silent V Vince m
-clue A is areacorner
-clue B dir G -1 0
-clue B only beside q
-clue C is in C|D
-clue D is not sees u
-clue D is in A|C
-clue D is not front door
-clue E is not in B
-clue E notwith D
-clue E is not sees y
-clue F dir A 0 1
-clue G with A
-clue G is line col h
-clue * count 0 on u
-extra A is not sees j
-extra A is not sees e
-extra B is not sees s
-extra C is line row y
-extra C is col 6
-extra F is not sees q
-extra F is not sees c
-extra G is not sees n
-solution A=1:6:1 B=1:7:8 C=1:2:6 D=1:5:5 E=1:1:4 F=1:3:3 G=1:8:2 V=1:4:7
+person G Gus m
+silent V Vlad m
+clue A is not sees y
+clue B is not beside d
+clue C offset A 2 *
+clue C with F
+clue D is not sees c
+clue D is col 8
+clue E is in B|F
+clue F is beside e
+clue G dir E 1 0
+clue G is in B|E
+clue G with E
+extra A is row 5
+extra A is not sees i
+extra B is line row e
+extra B is not sees d
+extra C only on l
+extra E is in B
+extra F is line row d
+solution A=1:5:4 B=1:6:7 C=1:7:5 D=1:2:8 E=1:1:3 F=1:8:2 G=1:3:1 V=1:4:6
 ''',
   '''
 case expert-170
-title The Starlit Piggy Bank in the Barn
 setting farm
 rule notouch
 area A Yard
@@ -11195,7 +11007,6 @@ solution A=1:1:5 B=1:2:8 C=1:3:2 D=1:5:7 E=1:4:4 F=1:8:1 G=1:7:6 V=1:6:3
 ''',
   '''
 case expert-171
-title The Starlit Ruby in the Yard
 setting school
 rule notouch
 area A Yard
@@ -11264,7 +11075,6 @@ solution A=1:6:4 B=1:3:6 C=1:5:8 D=1:8:1 E=1:2:3 F=1:7:7 G=1:1:5 V=1:4:2
 ''',
   '''
 case expert-172
-title The Dusty Wallet in the Platform
 setting train
 rule notouch
 area A Engine
@@ -11330,7 +11140,6 @@ solution A=1:2:1 B=1:1:5 C=1:8:8 D=1:7:3 E=1:4:2 F=1:5:4 G=1:3:7 V=1:6:6
 ''',
   '''
 case expert-173
-title The Magic Necklace in the Bow
 setting ship
 rule notouch
 area A Deck
@@ -11401,7 +11210,6 @@ solution A=1:7:8 B=1:1:2 C=1:4:3 D=1:6:4 E=1:2:6 F=1:3:1 G=1:8:5 V=1:5:7
 ''',
   '''
 case expert-174
-title The Magic Crown in the Fire Ring
 setting camp
 rule notouch
 area A Kitchen
@@ -11461,7 +11269,6 @@ solution A=1:1:8 B=1:7:7 C=1:2:5 D=1:4:6 E=1:8:3 F=1:6:4 G=1:3:1 V=1:5:2
 ''',
   '''
 case expert-175
-title The Moonlit Pocket Watch in the Garden
 setting hotel
 rule notouch
 area A Pool
@@ -11535,7 +11342,6 @@ solution A=1:1:4 B=1:6:7 C=1:7:2 D=1:5:3 E=1:2:6 F=1:4:1 G=1:8:5 V=1:3:8
 ''',
   '''
 case expert-176
-title The Homemade Painting in the Playground
 setting park
 rule notouch
 area A Path
@@ -11595,7 +11401,6 @@ solution A=1:1:4 B=1:2:8 C=1:7:3 D=1:6:7 E=1:3:6 F=1:5:5 G=1:8:1 V=1:4:2
 ''',
   '''
 case expert-177
-title The Last Gold Coin in the Hall
 setting museum
 rule notouch
 area A Garden
@@ -11664,7 +11469,6 @@ solution A=1:3:8 B=1:1:3 C=1:7:2 D=1:6:4 E=1:4:6 F=1:8:7 G=1:5:1 V=1:2:5
 ''',
   '''
 case expert-178
-title The Midnight Diamond Ring in the Pine Wood
 setting train_vintage
 rule notouch
 area A Engine
@@ -11731,7 +11535,6 @@ solution A=1:7:4 B=1:6:8 C=1:4:7 D=1:8:2 E=1:5:5 F=1:3:3 G=1:2:6 V=1:1:1
 ''',
   '''
 case expert-179
-title The Starlit Key in the Deck
 setting ship_vintage
 rule notouch
 area A Deck
@@ -11800,7 +11603,6 @@ solution A=1:5:6 B=1:6:1 C=1:7:3 D=1:8:8 E=1:2:7 F=1:4:2 G=1:3:4 V=1:1:5
 ''',
   '''
 case expert-180
-title The Last Piggy Bank in the Kitchen
 setting hotel_vintage
 rule notouch
 area A Garden
@@ -11874,7 +11676,6 @@ solution A=1:2:2 B=1:1:6 C=1:5:1 D=1:3:8 E=1:4:5 F=1:8:4 G=1:6:3 V=1:7:7
 ''',
   '''
 case expert-181
-title The Last Ruby in the Living Room
 setting home
 rule notouch
 area A Garden
@@ -11947,7 +11748,6 @@ solution A=1:4:6 B=1:5:1 C=1:3:2 D=1:7:7 E=1:1:8 F=1:8:4 G=1:2:5 V=1:6:3
 ''',
   '''
 case expert-182
-title The Missing Wallet in the Pier
 setting beach
 rule notouch
 area A Cafe
@@ -12009,7 +11809,6 @@ solution A=1:7:2 B=1:1:3 C=1:6:7 D=1:8:5 E=1:3:1 F=1:2:8 G=1:5:4 V=1:4:6
 ''',
   '''
 case expert-183
-title The Vanishing Necklace in the Clearing
 setting forest
 rule notouch
 area A Path
@@ -12070,78 +11869,72 @@ solution A=1:7:6 B=1:3:2 C=1:4:7 D=1:8:4 E=1:2:8 F=1:1:5 G=1:6:1 V=1:5:3
 ''',
   '''
 case expert-184
-title The Vanishing Crown in the Park
 setting city
 rule notouch
 area A Street
-area B Park
-area C Cafe
-area D Bank
-area E Shop
-area F Square
+area B Square
+area C Park
+area D Cafe
+area E Bank
+area F Shop
 kind a sit car
-kind m block street lamp
+kind i block bin
+kind w block flower bed
 kind e block tree
-kind n sit garden bench
-kind o block long table
-kind c sit stool
+kind x behind corner cafe counter
+kind v block reading lamp
 kind y behind bank teller counter
 kind s block shelf
-kind b block bookcase
-kind j sit corner bench
 grid City 8 8
-B.. B.. B.. Eb4 Eb4 E.. Co2 C..
-Bn. B.. B.. E.. Es. E.. Co2 C..
-B.. Be. Bn. E.. E.. E.. Cc. C..
-B.. B.. Be. E.. E.. E.. C.. C..
-A.. A.. A.. A.. A.. A.. A.. Am.
-Am. Aa1 Aa1 A.. A.. A.. A.. A..
-F.. F.. F.. Fj5 F.. Dy3 D.. D..
-F.. F.. F.. Fj5 Fj5 Dy3 D.. D..
+B.. B.. Bw2 Dx3 D.. D.. F.. Fs.
+B.. Bw2 Bw2 Dx3 Dx3 Dv. F.. F..
+B.. B.. B.. D.. D.. D.. F.. F..
+B.. B.. B.. D.. D.. D.. Fs. F..
+A.. Ai. A.. A.. A.. A.. A.. A..
+A.. Aa1 Aa1 A.. Ai. A.. A.. A..
+Ce. C.. C.. C.. C.. E.. Ey4 Ey4
+Ce. C.. C.. C.. C.. E.. E.. E..
 open City 4 6 S door closed
-open City 4 7 S door
-open City 7 7 N door
-open City 1 7 N window
-open City 1 8 N window
-open City 7 6 W window
-open City 7 8 N window
-open City 8 6 W window
-open City 1 5 N window
-open City 2 4 W window
+open City 4 8 S door closed
+open City 7 6 N door
+open City 1 4 W window
+open City 3 4 W window
 open City 4 4 W window
+open City 7 6 W window
+open City 7 7 N window
+open City 8 6 S window
+open City 1 8 E window
+open City 4 8 E window
 person A Anna f
-person B Bea f
-person C Cora f
-person D Dana f
-person E Eva f
-person F Faye f
+person B Ben m
+person C Carl m
+person D Dan m
+person E Eli m
+person F Finn m
 person G Gina f
-silent V Vera f
-clue A notwith B
-clue A is beside n
-clue B offset G * -3
-clue C is in E
-clue D is sees m
-clue E is line col m
-clue E is line row n
-clue F offset D * 2
-clue F is in C|D
-clue G others f 0
-extra A is not sees e
-extra B is not sees b
-extra B is not sees n
-extra C is line col b
-extra C is line row c
-extra D is line col j
-extra E is in A|C
-extra F is not border
-extra G is row 7
-extra G is in B|D
-solution A=1:1:1 B=1:8:3 C=1:3:4 D=1:5:5 E=1:2:8 F=1:4:7 G=1:7:6 V=1:6:2
+silent V Vanda f
+clue A notwith C
+clue B offset A * -2
+clue B is line col e
+clue B is not sees i
+clue C is not on a
+clue D others m 1
+clue D dir F -1 1
+clue D is line col i
+clue E is line row y
+clue F is beside w
+clue G is line row s
+extra A is in A|C
+extra A is line row e
+extra C is in A|D
+extra C is not sees v
+extra E is areacorner
+extra F is row 3
+extra G is sees s
+solution A=1:8:3 B=1:6:1 C=1:4:4 D=1:2:5 E=1:7:6 F=1:3:2 G=1:1:7 V=1:5:8
 ''',
   '''
 case expert-185
-title The Starlit Pocket Watch in the Yard
 setting farm
 rule notouch
 area A Yard
@@ -12205,7 +11998,6 @@ solution A=1:4:7 B=1:3:4 C=1:6:8 D=1:2:2 E=1:7:3 F=1:5:1 G=1:1:6 V=1:8:5
 ''',
   '''
 case expert-186
-title The Borrowed Painting in the Yard
 setting school
 rule notouch
 area A Yard
@@ -12277,7 +12069,6 @@ solution A=1:4:4 B=1:3:1 C=1:5:7 D=1:1:2 E=1:6:3 F=1:7:8 G=1:2:5 V=1:8:6
 ''',
   '''
 case expert-187
-title The Borrowed Gold Coin in the Engine
 setting train
 rule notouch
 area A Engine
@@ -12345,7 +12136,6 @@ solution A=1:4:5 B=1:3:8 C=1:1:1 D=1:7:4 E=1:5:7 F=1:8:6 G=1:6:2 V=1:2:3
 ''',
   '''
 case expert-188
-title The Moonlit Diamond Ring in the Galley
 setting ship
 rule notouch
 area A Deck
@@ -12415,7 +12205,6 @@ solution A=1:1:2 B=1:3:3 C=1:6:6 D=1:7:4 E=1:2:5 F=1:5:8 G=1:4:1 V=1:8:7
 ''',
   '''
 case expert-189
-title The Last Key in the Woods
 setting camp
 rule notouch
 area A Woods
@@ -12476,7 +12265,6 @@ solution A=1:3:7 B=1:7:3 C=1:1:2 D=1:8:6 E=1:6:8 F=1:2:5 G=1:5:1 V=1:4:4
 ''',
   '''
 case expert-190
-title The Homemade Piggy Bank in the Lobby
 setting hotel
 rule notouch
 area A Garden
@@ -12548,7 +12336,6 @@ solution A=1:6:3 B=1:8:4 C=1:3:8 D=1:1:7 E=1:7:6 F=1:5:1 G=1:4:5 V=1:2:2
 ''',
   '''
 case expert-191
-title The Bright Ruby in the Cafe
 setting park
 rule notouch
 area A Path
@@ -12610,7 +12397,6 @@ solution A=1:4:4 B=1:1:5 C=1:2:1 D=1:6:2 E=1:8:3 F=1:5:8 G=1:3:6 V=1:7:7
 ''',
   '''
 case expert-192
-title The Lost Wallet in the Gallery
 setting museum
 rule notouch
 area A Garden
@@ -12681,7 +12467,6 @@ solution A=1:5:7 B=1:7:2 C=1:3:6 D=1:2:3 E=1:8:8 F=1:4:4 G=1:1:1 V=1:6:5
 ''',
   '''
 case expert-193
-title The Midnight Necklace in the Engine
 setting train_vintage
 rule notouch
 area A Engine
@@ -12748,7 +12533,6 @@ solution A=1:1:2 B=1:4:7 C=1:6:3 D=1:3:1 E=1:7:8 F=1:8:4 G=1:5:5 V=1:2:6
 ''',
   '''
 case expert-194
-title The Midnight Crown in the Galley
 setting ship_vintage
 rule notouch
 area A Deck
@@ -12820,7 +12604,6 @@ solution A=1:7:7 B=1:4:4 C=1:1:3 D=1:8:1 E=1:2:5 F=1:5:6 G=1:3:8 V=1:6:2
 ''',
   '''
 case expert-195
-title The Last Pocket Watch in the Suite
 setting hotel_vintage
 rule notouch
 area A Pool
@@ -12891,7 +12674,6 @@ solution A=1:6:1 B=1:3:8 C=1:2:2 D=1:1:5 E=1:4:6 F=1:7:4 G=1:8:7 V=1:5:3
 ''',
   '''
 case expert-196
-title The Dusty Painting in the Garden
 setting home
 rule notouch
 area A Garden
@@ -12966,7 +12748,6 @@ solution A=1:7:3 B=1:1:7 C=1:3:4 D=1:6:5 E=1:2:1 F=1:8:6 G=1:4:8 V=1:5:2
 ''',
   '''
 case expert-197
-title The Shiny Gold Coin in the Dunes
 setting beach
 rule notouch
 area A Sea
@@ -13025,7 +12806,6 @@ solution A=1:3:8 B=1:8:6 C=1:4:1 D=1:7:3 E=1:2:5 F=1:1:2 G=1:6:7 V=1:5:4
 ''',
   '''
 case expert-198
-title The Starlit Diamond Ring in the Cave
 setting forest
 rule notouch
 area A Path
@@ -13089,7 +12869,6 @@ solution A=1:4:4 B=1:1:2 C=1:7:5 D=1:5:7 E=1:2:6 F=1:8:8 G=1:3:1 V=1:6:3
 ''',
   '''
 case expert-199
-title The Bright Key in the Shop
 setting city
 rule notouch
 area A Street
@@ -13156,7 +12935,6 @@ solution A=1:6:8 B=1:8:2 C=1:7:4 D=1:1:6 E=1:3:5 F=1:2:3 G=1:4:7 V=1:5:1
 ''',
   '''
 case expert-200
-title The Borrowed Piggy Bank in the Orchard
 setting farm
 rule notouch
 area A Yard

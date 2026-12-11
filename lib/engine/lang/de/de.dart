@@ -6,7 +6,6 @@
 /// The sentences are in the mixins, as English has them:
 ///
 ///   de_names.dart       the noun types, the tables of names, the pieces
-///   de_titles.dart      the words of the case titles
 ///   de_statements.dart  statements, case rules
 ///   de_story.dart       the card of the silent piece, the solved line,
 ///                       hints, "How to play"

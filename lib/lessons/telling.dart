@@ -19,7 +19,9 @@ List<Lesson> lessonsFor(Mode mode) => <Lesson>[
 
 /// The case of [lesson] with the cast of [mode]: everyday people for the
 /// detective and the cats, and at Christmas the first of the Christmas cast
-/// who may stand anywhere (GEN-071) and something lost in the silent place. The scene, the statements and
+/// who may stand anywhere (GEN-071), each of the gender of the one they
+/// stand for and with their looks, and something lost in the silent place.
+/// The scene, the statements and
 /// the answer are the same in every telling, so the steps fit all three.
 CaseDef lessonCase(Lesson lesson, Mode mode) {
   final c = parseCase(lesson.text);
@@ -27,15 +29,29 @@ CaseDef lessonCase(Lesson lesson, Mode mode) {
   final number = lessons.indexOf(lesson);
   // One of the things that have a drawing (model.dart).
   final lost = lostThings[(number < 0 ? 0 : number) % drawnLostThings];
-  var next = 0;
   // A lesson has no `barred` line (GEN-071), so it casts nobody a rule
   // would keep out of a room: Frosty and the reindeer are passed over
   // (owner, 2026-12-05, "Swap Frosty out": lesson 10 put Frosty, the fifth
   // of the cast, in the Home's Hall, indoors; Ginger stands there since).
+  //
+  // Each takes the next of the cast of their own gender, and keeps the
+  // looks the lesson gives them (2026-12-11, night, owner by multiple
+  // choice, batch 2, item 154: lesson 9 is told at Christmas too; it counts
+  // men and wears hats and glasses, so a man stays a man and a hat a hat).
   final cast = <CastMember>[
     for (final m in christmasCast)
       if (m.stays == Stays.anywhere) m,
   ];
+  final taken = <CastMember>{};
+  CastMember next(Person p) {
+    final m = cast.firstWhere(
+      (CastMember m) =>
+          !taken.contains(m) && m.male == (p.gender == Gender.male),
+    );
+    taken.add(m);
+    return m;
+  }
+
   return CaseDef(
     id: c.id,
     title: c.title,
@@ -55,7 +71,7 @@ CaseDef lessonCase(Lesson lesson, Mode mode) {
             isSilent: true,
           )
         else
-          _cast(cast[next++]),
+          _cast(next(p), p.traits),
     ],
     clues: c.clues,
     extras: c.extras,
@@ -66,10 +82,11 @@ CaseDef lessonCase(Lesson lesson, Mode mode) {
   );
 }
 
-Person _cast(CastMember m) => Person(
+Person _cast(CastMember m, Set<String> looks) => Person(
   id: m.id,
   name: m.name,
   gender: m.male ? Gender.male : Gender.female,
-  // What they are drawn with, as in every Christmas case.
-  traits: m.wears,
+  // What they are drawn with, as in every Christmas case, and what the
+  // lesson gives them.
+  traits: <String>{...m.wears, ...looks},
 );

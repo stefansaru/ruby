@@ -184,7 +184,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // code.
       KindSpec('9', 'candle', sit: false),
     ],
-    <String>[],
     christmas: true,
     // The cabin round its hall (GEN-090; the Christmas audit, section 1): the
     // parlour the biggest room, the pantry small.
@@ -261,7 +260,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // 2026-12-10): a light kind (`lightKinds`).
       KindSpec('7', 'candle', sit: false),
     ],
-    <String>[],
     christmas: true,
     // The workshop as rooms side by side, no spine (GEN-090; the Christmas
     // audit, section 2): the toy bench the biggest.
@@ -354,7 +352,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // 2026-12-10): a light kind (`lightKinds`).
       KindSpec('1', 'candle', sit: false),
     ],
-    <String>[],
     christmas: true,
     // The stable as blocks side by side, no spine (GEN-090 as amended on
     // 2026-12-11; the Christmas audit, section 3): the Sleigh Shed the largest.
@@ -443,7 +440,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // all taken (TODO 337, 2026-12-11).
       KindSpec('Z', 'floor lamp', sit: false),
     ],
-    <String>[],
     christmas: true,
     // A village along its lane (GEN-090 as amended on 2026-12-11; the
     // Christmas audit, section 4).
@@ -531,7 +527,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('g', 'floor lamp', sit: false),
       KindSpec('6', 'reading lamp', sit: false),
     ],
-    <String>[],
     christmas: true,
   ),
   SettingDef(
@@ -600,7 +595,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // 2026-12-10): a light kind (`lightKinds`).
       KindSpec('6', 'floor lamp', sit: false),
     ],
-    <String>[],
     christmas: true,
     // A city along its avenue (GEN-090 as amended on 2026-12-11; the
     // Christmas audit, section 6).
@@ -665,7 +659,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // 2026-12-10): a light kind (`lightKinds`).
       KindSpec('2', 'reading lamp', sit: false),
     ],
-    <String>[],
     christmas: true,
   ),
   SettingDef(
@@ -718,7 +711,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // Drawn lying on 2026-12-03 (input/new17), out of `awaited`.
       KindSpec('k', 'toboggan', sit: true, shape: Shape.two),
     ],
-    <String>[],
     christmas: true,
   ),
   SettingDef(
@@ -792,7 +784,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('Z', 'floor lamp', sit: false),
       KindSpec('Y', 'reading lamp', sit: false),
     ],
-    <String>[],
     // A house round its hall (GEN-090; owner, 2026-12-10, night): the
     // living room the largest room, the garage for one car.
     layout: House(
@@ -876,7 +867,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('e', 'reading lamp', sit: false),
       ...trainKinds,
     ],
-    <String>[],
     // A row of cars from the engine with the outdoors beside them
     // (GEN-092, night of 2026-12-10).
     layout: TrainLayout(),
@@ -942,7 +932,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // choice; docs/Art.md 12.64): a digit, the letters being all in use.
       KindSpec('0', 'park bench', sit: true, shape: Shape.three),
     ],
-    <String>[],
     christmas: true,
     // A park along its path (GEN-090 as amended on 2026-12-11; the Christmas
     // audit, section 11).
@@ -1010,7 +999,6 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       // being all in use.
       KindSpec('0', 'floor lamp', sit: false),
     ],
-    <String>[],
     christmas: true,
     // The school round its hall (GEN-090; the Christmas audit, section 12).
     layout: House(

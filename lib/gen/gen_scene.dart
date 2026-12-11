@@ -7,9 +7,7 @@ import 'dart:math';
 import '../data/cats.dart' show catKind;
 import '../data/christmas.dart';
 import '../data/settings.dart';
-import '../data/title_words.dart';
 import '../engine/clue.dart';
-import '../engine/lang/lang.dart' show wordings;
 import '../engine/model.dart';
 import '../engine/objects.dart' show objectGroups;
 import '../engine/story.dart' show detectiveFinds;
@@ -297,180 +295,6 @@ bool _waterTouches(
     }
   }
   return false;
-}
-
-/// How many turns of title adjectives a mode's pack counts: a hundred and
-/// twenty, one for each run of ten cases of its six levels of two hundred
-/// (sixty while a level had a hundred, until 2026-12-09). A noun with fewer
-/// fitting adjectives ([titleAdjectivesFor]) counts them round, so a turn
-/// never gives a title twice in a run; [distinctTitles] then makes every
-/// title of the game different, by the case's area first (GEN-033 as
-/// amended on 2026-12-03).
-const int christmasTitleCount = 120;
-
-/// "The Twinkling Star": a Christmas case is named after what it lost,
-/// with an adjective that fits it (GEN-033).
-String christmasTitle(String lost, int index) =>
-    findTitle(lostTitleNoun(lost), index);
-
-/// "The Sleepy Mouse", "The Sparkling Ruby": a Cats or Detective case is
-/// named after its find, whose English name is [find] (GEN-033, GEN-061),
-/// with an adjective that fits it.
-String catTitle(String find, int index) =>
-    findTitle(findTitleNoun(find), index);
-
-/// The title a case made from [cfg] gets (GEN-033): what is lost, the
-/// find of a Cats case, or the lost thing of a Detective one, with the
-/// adjective [GenConfig.titleIndex] of those that fit it.
-String titleOf(GenConfig cfg) {
-  final lost = cfg.lost;
-  if (lost != null) return christmasTitle(lost, cfg.titleIndex);
-  return catTitle(cfg.find ?? detectiveFindOfId(cfg.id), cfg.titleIndex);
-}
-
-/// The most characters a title may have in any language (GEN-033): the
-/// bar of a case on a phone 360 wide reads it whole on two lines
-/// (test/screens/narrow_test.dart; owner, 2026-12-03: titles with a place
-/// word, and "The Shimmering Snow Globe in the Department Store" did not
-/// fit). The longest title before the place words was 42 characters (in
-/// Romanian), and it was read whole.
-const int titleMostChars = 42;
-
-/// The most characters any title may have in any language (GEN-033): a
-/// case whose every title free in its mode is longer than [titleMostChars]
-/// takes its shortest, and the narrow test read titles of 49 characters
-/// whole in every language (2026-12-03); none is longer than this.
-const int titleMostCharsEver = 49;
-
-/// How long [title] of the case [id] is at its longest, in the languages
-/// the game speaks.
-int titleLength(String id, String title) {
-  var most = 0;
-  for (final w in wordings.values) {
-    most = max(most, w.caseTitle(id, title).length);
-  }
-  return most;
-}
-
-/// The areas a title of [c] may name after its find ("The Peculiar Ruby
-/// in the Bakery"; owner, 2026-12-03: "Keep, but add a place word"): every
-/// one of the case's areas but the one the find lies in (the title must
-/// not give the answer away) and the rooms of water, sorted by name.
-/// [solution] is the case's (the find's square last).
-List<String> titleAreas(CaseDef c, List<int> solution) {
-  final found = c.areas[c.cells[solution.last].area].name;
-  final names = <String>{
-    for (final a in c.areas)
-      if (a.name != found) a.name,
-  }.toList()..sort();
-  // Not a room of water: "The Magic Feather Toy in the Sea" reads as lost
-  // at sea. Unless water is all there is.
-  final dry = <String>[
-    for (final n in names)
-      if (!waterRooms.contains(n)) n,
-  ];
-  return dry.isEmpty ? names : dry;
-}
-
-/// The title of [c], whose title so far is [head] ("The Peculiar Ruby"):
-/// [head] "in the" one of [titleAreas], the one at the case's number and
-/// title turn [titleIndex], or the next round from it whose title fits
-/// [titleMostChars] in every language; the shortest when none does. It
-/// reveals nothing: the find's area is only ever the one left out.
-String titleWithArea(
-  CaseDef c,
-  String head,
-  List<int> solution,
-  int titleIndex,
-) {
-  final names = titleAreas(c, solution);
-  final digits = RegExp(r'(\d+)$').firstMatch(c.id)?.group(1);
-  final number = int.tryParse(digits ?? '') ?? 0;
-  final start = (number + titleIndex) % names.length;
-  String? shortest;
-  var shortestLength = 0;
-  for (var n = 0; n < names.length; n++) {
-    final title = '$head in the ${names[(start + n) % names.length]}';
-    final length = titleLength(c.id, title);
-    if (length <= titleMostChars) return title;
-    if (shortest == null || length < shortestLength) {
-      shortest = title;
-      shortestLength = length;
-    }
-  }
-  return shortest!;
-}
-
-/// [cases] with titles that differ from each other and from [taken],
-/// which takes theirs in, in every language the game speaks (GEN-033 as
-/// amended on 2026-12-03: no title twice anywhere in the game). [taken] holds
-/// "language|title" readings. A case whose title is taken, or too long
-/// ([titleMostChars]), keeps its find and takes the next of its areas
-/// ([titleAreas], round from its own), then the next adjective that fits
-/// the find with each area again; when none is free and short enough, the
-/// shortest free one. Cases are taken in order, so a pack, and the packs of
-/// a mode built one after the other, come out the same every time. A title
-/// without " in the " (a lesson) is kept.
-List<CaseDef> distinctTitles(List<CaseDef> cases, Set<String> taken) =>
-    <CaseDef>[for (final c in cases) _distinct(c, taken)];
-
-/// What [title] of the case [id] reads in each language the game speaks:
-/// two titles are the same when any language reads them alike ("in the
-/// Kitchen" and "in the Galley" are both "dans la Cuisine").
-List<String> _readings(String id, String title) => <String>[
-  for (final e in wordings.entries)
-    '${e.key.name}|${e.value.caseTitle(id, title)}',
-];
-
-/// The readings of the titles of [cases], every language, for [distinctTitles].
-Set<String> titleReadings(List<CaseDef> cases) => <String>{
-  for (final c in cases) ..._readings(c.id, c.title),
-};
-
-bool _free(String id, String title, Set<String> taken) =>
-    !_readings(id, title).any(taken.contains);
-
-CaseDef _distinct(CaseDef c, Set<String> taken) {
-  final at = c.title.lastIndexOf(' in the ');
-  final solution = c.solution;
-  if (at < 0 || solution == null) return c;
-  if (_free(c.id, c.title, taken) &&
-      titleLength(c.id, c.title) <= titleMostChars) {
-    taken.addAll(_readings(c.id, c.title));
-    return c;
-  }
-  final head = c.title.substring(0, at);
-  final own = c.title.substring(at + 8);
-  final names = titleAreas(c, solution);
-  final rest = head.substring(4);
-  final space = rest.indexOf(' ');
-  final adjective = rest.substring(0, space);
-  final noun = rest.substring(space + 1);
-  final words = titleAdjectivesFor(noun);
-  final first = max(0, words.indexOf(adjective));
-  final start = max(0, names.indexOf(own));
-  String? shortest;
-  var shortestLength = 0;
-  for (var w = 0; w < words.length; w++) {
-    final adj = words[(first + w) % words.length];
-    for (var n = 0; n < names.length; n++) {
-      final title =
-          'The $adj $noun in the ${names[(start + n) % names.length]}';
-      if (!_free(c.id, title, taken)) continue;
-      final length = titleLength(c.id, title);
-      if (length <= titleMostChars) {
-        taken.addAll(_readings(c.id, title));
-        return c.copyWith(title: title);
-      }
-      if (shortest == null || length < shortestLength) {
-        shortest = title;
-        shortestLength = length;
-      }
-    }
-  }
-  if (shortest == null) throw StateError('no title left for ${c.id}');
-  taken.addAll(_readings(c.id, shortest));
-  return c.copyWith(title: shortest);
 }
 
 /// The English name of the lost thing of a Detective case with the id
@@ -1292,7 +1116,6 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
   if (people.length < n) return null;
   final scene = CaseDef(
     id: cfg.id,
-    title: titleOf(cfg),
     setting: cfg.setting,
     grids: grids,
     areas: areas,
@@ -1377,7 +1200,6 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
   if (solution == null) return null;
   return CaseDef(
     id: scene.id,
-    title: titleWithArea(scene, scene.title, solution, cfg.titleIndex),
     setting: scene.setting,
     grids: grids,
     areas: areas,

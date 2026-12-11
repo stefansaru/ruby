@@ -5,6 +5,46 @@ docs describe the present; this one keeps the reasons from being lost.
 
 ## 2026-12-11
 
+### 2026-12-11, night: the case titles (2026-11-25 to 2026-12-11)
+
+Every case of a pack and of a book had a title, written in its case text (`title` line):
+from 2026-12-03 "The", an adjective that fits the find, the find, "in the" and one of the
+case's areas that is not the find's ("The Peculiar Ruby in the Bakery"; GEN-033 as amended
+that day, owner, problem46: "make sure they make sense to what is depicted", then "Keep,
+but add a place word"); before that a word of the setting's own list (`SettingDef.titles`,
+twelve per place). No title read the same twice anywhere in the game, in any language
+(owner, 2026-12-03, problem 61: "no two level names may be the same anywhere in the
+game"): `distinctTitles` moved a taken title to another area or adjective, after the
+lessons and every pack before it, and a title aimed at 42 characters in every language
+(`titleMostChars`, 49 at most). The words lived in `lib/data/title_words.dart` (the
+adjectives, `titleAdjectivesFor`, `findTitleNoun`, `lostTitleNoun`) and in every language
+(`NameKind.titleNoun` and `titleAdjective`, `titleFrom`, `titleIn`, the files
+`de_titles.dart`, `es_titles.dart`, `it_titles.dart`, `pl_titles.dart`, `ro_titles.dart`
+and the title tables of English (US), French and Portuguese). No screen showed a case
+title after 2026-12-05 (owner: "please remove the level titles"; APP-UX-025) and the books
+printed none. The owner, 2026-12-11, night, by multiple choice (batch 6, item 344(a)):
+**retire the case titles** at the next remake; the packs were made again without them the
+same night (GEN-033 now says a case has none; a lesson keeps its hand-written title). With
+them went the leave-the-case question `caseLeaveAsk` ("Leave this case? The people you
+placed will be lost."), unused since "Book code" asks "Quit the current case?" (batch 6,
+(b)).
+
+### 2026-12-11, night: the service, praline and toy counters (the same day)
+
+From the afternoon of 2026-12-11 the service counter (the post office's and the shops'),
+the praline counter and the toy counter were counters where staff stand, `behind` kinds a
+person could stand at (GEN-099, the rules branch's choice, put to the owner). The owner,
+the same night by multiple choice (batch 3): "behind the counter only for the shop, sales,
+bar, bank teller, reception, coffee bar and corner café counters": the three are blocked
+again, and the packs were made again.
+
+### 2026-12-11, night: Romanian "după tejghea" (the same day)
+
+The Romanian statements and the glossary's card said "behind" a counter as "după"
+("Bea era după tejghea"; agent draft of 2026-12-11, GEN-099). The owner, the same night
+(batch 8): "în spatele tejghelei" everywhere, statements and card, with the genitive
+(`roBehindGenitives`).
+
 ### 2026-12-11: the printed books' cases frozen in the app (2026-12-09 to 2026-12-11)
 
 From 2026-12-09 the cases of each printed book were frozen into

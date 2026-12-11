@@ -29,8 +29,8 @@ const Map<String, String> itLessons = <String, String>{
       'Trova la casella di ognuno. Esattamente uno di loro era da solo con {V} nella stessa [[area|zona]]: è {culprit}.',
   '{A} was on a stool':
       '{A} era su uno sgabello',
-  '**On** an object means being on the square that holds it. This scene has one stool, in the Kitchen.':
-      "**Su** un oggetto vuol dire nella casella dove si trova quell'oggetto. Qui c'è un solo sgabello, nella Cucina.",
+  '**On** an object means being on the square that holds it. This scene has one stool, in the Living Room.':
+      "**Su** un oggetto vuol dire nella casella dove si trova quell'oggetto. Qui c'è un solo sgabello, nel Salotto.",
   'Place {A}':
       'Posiziona {A}',
   "{A}'s card has the thick border: the next square you tap is {A}'s. Tap the stool.":
@@ -85,30 +85,30 @@ const Map<String, String> itLessons = <String, String>{
       'E torna indietro',
   "Tap {A}'s card.":
       'Tocca la scheda di {A}.',
-  '{A} was on a towel':
-      '{A} era su un asciugamano',
-  'There is one towel. Tap its square.':
-      "C'è un solo asciugamano. Tocca la sua casella.",
+  '{A} was on a hay bale':
+      '{A} era su una balla di fieno',
+  'There is one hay bale. Tap its square.':
+      "C'è una sola balla di fieno. Tocca la sua casella.",
   'The tick':
       'Il segno verde',
   '{A} turns green: the right square. The green tick says the statement fits. The game then selects the next {one}.':
       'La pedina di {A} diventa verde: è nella casella giusta. Il segno verde indica che la dichiarazione corrisponde alla casella. Poi il gioco sceglie {one:prossimo}.',
   'A mistake, on purpose':
       'Un errore, apposta',
-  '{B} was in the Hills, in row 3. Put {B} in row 1 anyway: tap the lit square.':
-      '{B} era sulle Colline, nella riga 3. Metti comunque {B} nella riga 1: tocca la casella illuminata.',
+  '{B} was in the Field, in row 3. Put {B} in row 1 anyway: tap the lit square.':
+      '{B} era nel Campo, nella riga 3. Metti comunque {B} nella riga 1: tocca la casella illuminata.',
   'The red cross':
       'La croce rossa',
-  '{B} turns red: the wrong square. That square is in the Hills, so that statement has a tick. It is not in row 3, so that one has a red cross.':
-      'La pedina di {B} diventa rossa: è nella casella sbagliata. La casella è sulle Colline, quindi la dichiarazione sulle Colline ha un segno verde. La casella non è nella riga 3, quindi la dichiarazione sulla riga 3 ha una croce rossa.',
+  '{B} turns red: the wrong square. That square is in the Field, so that statement has a tick. It is not in row 3, so that one has a red cross.':
+      'La pedina di {B} diventa rossa: è nella casella sbagliata. La casella è nel Campo, quindi la dichiarazione sul Campo ha un segno verde. La casella non è nella riga 3, quindi la dichiarazione sulla riga 3 ha una croce rossa.',
   'Take it back':
       "Annulla l'errore",
   'Tap {B} on the [[grid|grid]] to lift {B:him} off again.':
       'Tocca {B} sulla [[grid|griglia]]: esce dalla sua casella.',
   'The right square':
       'La casella giusta',
-  'The Hills have one square in row 3. Tap it.':
-      'Le Colline hanno una sola casella nella riga 3. Toccala.',
+  'The Field has one square in row 3. Tap it.':
+      'Il Campo ha una sola casella nella riga 3. Toccala.',
   'Stuck?':
       'Non sai come andare avanti?',
   'Tap the lightbulb at the top for hints.':
@@ -138,8 +138,8 @@ const Map<String, String> itLessons = <String, String>{
       'Su, accanto a e oggetti che bloccano',
   'Two kinds of objects':
       'Due tipi di oggetti',
-  'Some objects can hold a {one}: a bed, a round rug, a stool. Others block their square: a fireplace, a potted plant. No {one} can be there.':
-      'Su alcuni oggetti si può stare: un letto, un tappeto rotondo, uno sgabello. Altri bloccano la loro casella: un camino, una pianta in vaso. Lì non può stare nessuno.',
+  'Some objects can hold a {one}: a bed, a round rug, a stool. Others block their square, like a potted plant. No {one} can be there.':
+      'Su alcuni oggetti si può stare: un letto, un tappeto rotondo, uno sgabello. Altri bloccano la loro casella, come una pianta in vaso. Lì non può stare nessuno.',
   'A wide object':
       'Un oggetto largo',
   'The bed covers two squares. Whoever is **on** the bed is on one of them.':
@@ -152,19 +152,19 @@ const Map<String, String> itLessons = <String, String>{
       '{C} era sul tappeto rotondo',
   'There is one round rug. Tap it.':
       "C'è un solo tappeto rotondo. Toccalo.",
-  'Beside the fireplace':
-      'Accanto al camino',
-  '{B} was **beside** a fireplace: directly left, right, above or below it, in the [[samearea|same area]]. In the Kitchen that makes two squares.':
-      '{B} era **accanto a** un camino: subito a sinistra, a destra, sopra o sotto, nella [[samearea|stessa zona]]. Nella Cucina ci sono due caselle così.',
+  'Beside the plant':
+      'Accanto alla pianta',
+  '{B} was **beside** a potted plant: directly left, right, above or below it, in the [[samearea|same area]]. In the Hall that makes two squares.':
+      "{B} era **accanto a** una pianta in vaso: subito a sinistra, a destra, sopra o sotto, nella [[samearea|stessa zona]]. Nell'Ingresso ci sono due caselle così.",
   'Not through a wall':
       'Non attraverso un muro',
-  'These two squares touch the fireplace too, but they are in other [[area|areas]]. A wall is in between: not beside.':
-      "Anche queste due caselle toccano il camino, ma sono in altre [[area|zone]]. In mezzo c'è un muro: non sono accanto al camino.",
+  'These two squares touch the plant too, but they are in other [[area|areas]]. A wall is in between: not beside.':
+      "Anche queste due caselle toccano la pianta, ma sono in altre [[area|zone]]. In mezzo c'è un muro: non sono accanto alla pianta.",
   'Not at a corner':
       'Non in diagonale',
-  'These two touch the fireplace only at a corner. For beside, diagonals never count.':
+  'These two touch the plant only at a corner. For beside, diagonals never count.':
       // ChatGPT, 2026-12-08 (the Italian walkthrough, IT27): "at a corner", as the English.
-      'Queste due caselle toccano quella del camino solo in un angolo. Per «accanto a», le caselle in diagonale non contano.',
+      'Queste due caselle toccano quella della pianta solo in un angolo. Per «accanto a», le caselle in diagonale non contano.',
   '{C} already has row 3, so the square in row 3 is out.':
       '{C} occupa già la riga 3, quindi la casella nella riga 3 è esclusa.',
   'Now {A}':
@@ -194,8 +194,8 @@ const Map<String, String> itLessons = <String, String>{
       'Tocca questa casella: {sq:E3}.',
   'A row with one free square':
       'Una riga con una casella libera',
-  'Berry bushes and cows block row 1 except for one square. Every row holds someone or {V}, so one of them is on that square.':
-      "I cespugli di bacche e le mucche bloccano la riga 1, tranne una casella. In ogni riga c'è qualcuno oppure {V}, quindi uno di loro è in quella casella.",
+  'Two hedges block row 1 except for one square. Every row holds someone or {V}, so one of them is on that square.':
+      "Due siepi bloccano la riga 1, tranne una casella. In ogni riga c'è qualcuno oppure {V}, quindi uno di loro è in quella casella.",
   'Who is it?':
       'Chi è?',
   'Whoever is in row 1 is the only one in column 3. {C} was in column 3, so it is {C}.':
@@ -204,18 +204,18 @@ const Map<String, String> itLessons = <String, String>{
       'Tocca questa casella: {sq:C1}.',
   'A clash, on purpose':
       'Un conflitto, apposta',
-  '{B} was beside a well: left of it, above it or right of it. The square above it is crossed out, but tap it anyway.':
-      '{B} era accanto a un pozzo: a sinistra, sopra o a destra del pozzo. La casella sopra è barrata, ma toccala lo stesso.',
+  '{B} was beside a cow: left of it, above it or right of it. The square above it is crossed out, but tap it anyway.':
+      '{B} era accanto a una mucca: a sinistra, sopra o a destra della mucca. La casella sopra è barrata, ma toccala lo stesso.',
   'Two in one row':
       'Due nella stessa riga',
   '{B} and {A} now share row 3. That cannot be: {B} turns red, the wrong square.':
       'Ora {B} e {A} sono tutti e due nella riga 3. Non può essere. La pedina di {B} diventa rossa perché è nella casella sbagliata.',
   'Tap {B} to lift {B:him} off.':
       'Tocca {B}: esce dalla sua casella.',
-  "Row 3 is {A}'s and column 3 is {C}'s. That leaves the square left of the well.":
-      'La riga 3 è di {A} e la colonna 3 è di {C}. Resta solo la casella a sinistra del pozzo.',
-  'Row 2 is left. Columns 1, 3 and 5 are taken and a cow stands in column 4.':
-      "Resta la riga 2. Le colonne 1, 3 e 5 sono occupate e nella colonna 4 c'è una mucca.",
+  "Row 3 is {A}'s and column 3 is {C}'s. That leaves the square left of the cow.":
+      'La riga 3 è di {A} e la colonna 3 è di {C}. Resta solo la casella a sinistra della mucca.',
+  'Row 2 is left. Columns 1, 3 and 5 are taken and a trough stands in column 4.':
+      "Resta la riga 2. Le colonne 1, 3 e 5 sono occupate e nella colonna 4 c'è un abbeveratoio.",
   'A tip for later':
       'Un consiglio per dopo',
   'When stuck, look along the rows that must hold someone. One with a single free square has someone, or {V}, there, even before you know who.':
@@ -325,18 +325,18 @@ const Map<String, String> itLessons = <String, String>{
       '{B} **non** era nel Giardino. Questo esclude lo sgabello del Giardino.',
   'In the same row':
       'Nella stessa riga',
-  '{C} had a fireplace **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only fireplace is in row 1.':
-      "{C} aveva un camino **nella sua riga**: da qualche parte nella stessa riga, a qualsiasi distanza. I muri non contano. L'unico camino è nella riga 1.",
-  '{C} was **not** in the Living Room, and the fireplace itself blocks its square.':
-      '{C} **non** era nel Salotto, e il camino stesso blocca la sua casella.',
+  '{C} had a potted plant **in the row**: somewhere in the same row, at any distance. Walls do not matter. The only one is in row 1.':
+      "{C} aveva una pianta in vaso **nella sua riga**: da qualche parte nella stessa riga, a qualsiasi distanza. I muri non contano. L'unica è nella riga 1.",
+  '{C} was **not** in the Living Room, and the plant itself blocks its square.':
+      '{C} **non** era nel Salotto, e la pianta stessa blocca la sua casella.',
   'One of two areas':
       'Una di due zone',
-  '{A} was in the Kitchen **or** the Garden. The statement does not say which. The other statements decide.':
-      '{A} era nella Cucina **o** nel Giardino. Questa dichiarazione non dice in quale zona. Le altre ti aiutano a capirlo.',
-  'The Kitchen?':
-      'La Cucina?',
-  "One of these is in {C}'s column. The other is beside the fireplace, and {A} was **not** beside a fireplace.":
-      "Una di queste è nella colonna di {C}. L'altra è accanto al camino, e {A} **non** era accanto a nessun camino.",
+  '{A} was in the Hall **or** the Garden. The statement does not say which. The other statements decide.':
+      "{A} era nell'Ingresso **o** nel Giardino. Questa dichiarazione non dice in quale zona. Le altre ti aiutano a capirlo.",
+  'The Hall?':
+      "L'Ingresso?",
+  "One of these is in {C}'s column. The other is beside the plant, and {A} was **not** beside a potted plant.":
+      "Una di queste è nella colonna di {C}. L'altra è accanto alla pianta, e {A} **non** era accanto a nessuna pianta in vaso.",
   'So the Garden':
       'Allora il Giardino',
   "Column 1 is {C}'s. Row 3 and column 4 are {B}'s. The stool is out too: only {B} was on a stool.":
@@ -378,10 +378,10 @@ const Map<String, String> itLessons = <String, String>{
       "{B} e {C} erano nella stessa zona e non c'era nessun altro con loro. {A} era {solo:A}. Quindi con {D} può esserci solo {V}, nella riga 4 o nella riga 5.",
   'Where {D} was':
       'Dove era {D}',
-  "{D} was in row 3. The Restaurant has no free square in rows 4 and 5, and the Lobby's only one is in {D}'s own column. The Terrace has one.":
-      "{D} era nella riga 3. Il Ristorante non ha nessuna casella libera nelle righe 4 e 5, e l'unica dell'Atrio è proprio nella colonna di {D}. La Terrazza ne ha una.",
-  'Tap the square on the Terrace.':
-      'Tocca la casella sulla Terrazza.',
+  "{D} was in row 3. The Attic has no free square in rows 4 and 5, and the Lobby's only one is in {D}'s own column. The Suite has one.":
+      "{D} era nella riga 3. La Soffitta non ha nessuna casella libera nelle righe 4 e 5, e l'unica dell'Atrio è proprio nella colonna di {D}. La Suite ne ha una.",
+  'Tap the square in the Suite.':
+      'Tocca la casella nella Suite.',
   'More in one area':
       'Di più in una zona',
   // The statement's two sentences (owner, 2026-12-08, the en-US book review).
@@ -444,8 +444,8 @@ const Map<String, String> itLessons = <String, String>{
       'I suoi numeri',
   'Each [[grid|grid]] has its own rows and columns, numbered from 1, so a statement says which grid it means. Anyone can be on either grid.':
       "Ogni [[grid|griglia]] ha le sue righe e colonne, numerate da 1. Quando una dichiarazione nomina una riga o una colonna, dice di quale griglia è. Chiunque può stare nell'una o nell'altra griglia.",
-  '{A} was in the Kitchen, in a corner of the [[grid|grid]]. The Kitchen has one.':
-      '{A} era nella Cucina, in un angolo della [[grid|griglia]]. La Cucina ne ha uno solo.',
+  '{A} was in the Hall, in a corner of the [[grid|grid]]. The Hall has one.':
+      "{A} era nell'Ingresso, in un angolo della [[grid|griglia]]. L'Ingresso ne ha uno solo.",
   "{B} was on the two-seat sofa, in column 3 Downstairs: row 1 or row 2. Row 1 there is {A}'s.":
       '{B} era sul divano a due posti, nella colonna 3 del Piano di sotto: riga 1 o riga 2. Lì la riga 1 è di {A}.',
   'Same position':
@@ -464,8 +464,8 @@ const Map<String, String> itLessons = <String, String>{
       'Il Piano di sotto è pieno: tre righe, tre {ones}. Al Piano di sopra restano la riga 3 e la colonna 1.',
   'Another area':
       "Un'altra zona",
-  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Hall.':
-      "Il Piano di sopra ha due [[area|zone]]. {D} era nella Camera, quindi solo {E} era con {V} nell'Ingresso.",
+  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Landing.':
+      'Il Piano di sopra ha due [[area|zone]]. {D} era nella Camera, quindi solo {E} era con {V} nel Pianerottolo.',
   // ---- lesson-11 ----
   'Looking and Steps':
       'Vedere e contare i passi',
@@ -481,12 +481,12 @@ const Map<String, String> itLessons = <String, String>{
       'Tocca questa casella: {sq:E2}.',
   'Seeing':
       'Vedere',
-  'To **see** a fountain: look straight up, down, left or right. The first object met is a fountain. From these two squares it is.':
-      'Per **vedere** una fontana, guarda in linea retta in alto, in basso, a sinistra o a destra. La fontana deve essere il primo oggetto in quella direzione. Da queste due caselle la fontana si vede.',
+  'To **see** a street lamp: look straight up, down, left or right. The first object met is a street lamp. From these two squares it is.':
+      'Per **vedere** un lampione, guarda in linea retta in alto, in basso, a sinistra o a destra. Il lampione deve essere il primo oggetto in quella direzione. Da queste due caselle il lampione si vede.',
   'What stops the view':
       'Cosa blocca la vista',
-  'A wall stops the view, unless it has a window or an open door there. Any object stops it too: from these two squares, a wall or a bin hides the fountain. {Ones} do not.':
-      "Un muro blocca la vista, a meno che lì ci sia una finestra o una porta aperta. Anche gli oggetti bloccano la vista: da una di queste due caselle la fontana è nascosta da un muro, dall'altra da una pattumiera. {ones:I} invece non bloccano la vista.",
+  'A wall stops the view, unless it has a window or an open door there. Any object stops it too: from these two squares, a wall or a bin hides the street lamp. {Ones} do not.':
+      "Un muro blocca la vista, a meno che lì ci sia una finestra o una porta aperta. Anche gli oggetti bloccano la vista: da una di queste due caselle il lampione è nascosto da un muro, dall'altra da una pattumiera. {ones:I} invece non bloccano la vista.",
   'Where {A} was':
       'Dove era {A}',
   '{B} was in a column to the **left** of {A}. Nothing is left of column 1, so {A} is in column 3.':
@@ -516,8 +516,8 @@ const Map<String, String> itLessons = <String, String>{
       'Un caso può avere una regola sua, che compare sopra le dichiarazioni. Qui nessuno era in una casella adiacente a quella di un altro, **nemmeno in diagonale**, e nessuno era adiacente {V:a}.',
   '{D} and {A}':
       '{D} e {A}',
-  '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Station has one square there.':
-      '{D} era esattamente 1 colonna più a destra di {A}. Quindi {A} è in un angolo nella colonna 1, non nella colonna 5, e {D} è nella colonna 2. Lì la Stazione ha una sola casella.',
+  '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Shop has one square there.':
+      '{D} era esattamente 1 colonna più a destra di {A}. Quindi {A} è in un angolo nella colonna 1, non nella colonna 5, e {D} è nella colonna 2. Lì il Negozio ha una sola casella.',
   'Tap {sq:B4}.':
       'Tocca questa casella: {sq:B4}.',
   'Crossed out all round':
@@ -528,7 +528,7 @@ const Map<String, String> itLessons = <String, String>{
       "L'angolo in basso è adiacente in diagonale alla casella di {D}, quindi {A} occupa quello in alto.",
   "{B} was in the Park. Three of its squares touch {A}, and one more is in {A}'s row.":
       "{B} era nel Parco. Tre delle sue caselle sono adiacenti a quella di {A}, e un'altra è nella riga di {A}.",
-  "{C} was in the Road. Rows 1 and 2 are taken. In row 3, column 3 is {B}'s and column 4 touches {B}.":
+  "{C} was in the Street. Rows 1 and 2 are taken. In row 3, column 3 is {B}'s and column 4 touches {B}.":
       '{C} era nella Strada. Le righe 1 e 2 sono occupate. Nella riga 3, la casella della colonna 3 è di {B} e quella della colonna 4 è adiacente alla casella di {B}.',
   'Row 5 and column 4 are left, and that square touches nobody.':
       'Restano la riga 5 e la colonna 4, e quella casella non è adiacente a quella di nessuno.',
@@ -589,16 +589,16 @@ const Map<String, String> itLessons = <String, String>{
       'Ora la colonna 2 è di {A}. {B} prende il tappeto rotondo nella colonna 1.',
   'One free square':
       'Una sola casella libera',
-  'Row 2 must hold someone too. Columns 1 and 2, the fireplace and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
-      "Anche nella riga 2 ci deve essere qualcuno. Le colonne 1 e 2 sono già occupate, e il camino e una pianta in vaso bloccano altre due caselle. Ne resta una sola. Lì c'è qualcuno oppure {V}, anche se non sai ancora chi o che cosa ci sia. Quindi nessun altro può stare nella colonna 5.",
+  'Row 2 must hold someone too. Columns 1 and 2, a clothes rack and a potted plant leave one square. Someone, or {V}, is there, even before you know which. So nobody else is in column 5.':
+      "Anche nella riga 2 ci deve essere qualcuno. Le colonne 1 e 2 sono già occupate, e un appendiabiti e una pianta in vaso bloccano altre due caselle. Ne resta una sola. Lì c'è qualcuno oppure {V}, anche se non sai ancora chi o che cosa ci sia. Quindi nessun altro può stare nella colonna 5.",
   'Beside a flower bush':
       'Accanto a un cespuglio fiorito',
   "{D} was beside a flower bush. Four squares of the Garden are beside one. Row 3 is {B}'s, and column 5 is out.":
       '{D} era accanto a un cespuglio fiorito. Quattro caselle del Giardino sono accanto a un cespuglio fiorito. La riga 3 è di {B}, e la colonna 5 è esclusa.',
   'One of the four is left.':
       'Ne resta una delle quattro.',
-  '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the fireplace, and {C} was not beside a fireplace.':
-      '{C} e {V} si dividono le due caselle rimaste: quella libera nella riga 2 e quella della riga 1 nella colonna 3. La casella della riga 1 è accanto al camino, ma {C} non era accanto a nessun camino.',
+  '{C} and {V} take the free square of row 2 and the square of row 1 in column 3. That one is beside the clothes rack, and {C} was not beside a clothes rack.':
+      "{C} e {V} si dividono le due caselle rimaste: quella libera nella riga 2 e quella della riga 1 nella colonna 3. La casella della riga 1 è accanto all'appendiabiti, ma {C} non era accanto a nessun appendiabiti.",
   'Row 1 and column 3 are left.':
       'Restano la riga 1 e la colonna 3.',
   'Rows and columns that are full':

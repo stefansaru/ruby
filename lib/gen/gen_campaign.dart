@@ -10,7 +10,6 @@ import '../data/settings.dart';
 import '../engine/model.dart' show lostThings, randomIdPrefix;
 import '../engine/story.dart' show Mode, catFinds;
 import 'gen_config.dart';
-import 'gen_scene.dart' show christmasTitleCount;
 
 /// One kind of case inside a tier and how many of it to make.
 class _Shape {
@@ -72,27 +71,29 @@ const Map<Tier, List<_Shape>> _plan = <Tier, List<_Shape>>{
   ],
 };
 
-/// The title turn of slot [number] (from 1) of a level whose index is
-/// [level] (GEN-033 as amended on 2026-12-03): the ten finds take turns by
-/// the case's number, and the adjective moves on every ten cases, so no
-/// title comes twice in a level; the adjectives that fit a find
-/// (`titleAdjectivesFor`) are counted round.
-int titleTurn(int level, int number) => level * 10 + (number - 1) ~/ 10;
+/// The range of the draw a case made on request took for its title until
+/// 2026-12-11, when the titles were retired (owner, batch 6: "retire the
+/// case titles"; GEN-033): the draw stays, so that a seed draws the same
+/// place, shape and lost thing as before.
+const int _retiredTitleDraw = 120;
 
 /// A fresh case of [tier] made on request (GEN-037): a shape from the
-/// tier's plan, a setting and a title drawn from [seed]. Same seed, same
-/// config. The id is not a shipped id, so it never gets a solved tick.
+/// tier's plan and a setting drawn from [seed]. Same seed, same config.
+/// The id is not a shipped id, so it never gets a solved tick.
 GenConfig randomConfig(Tier tier, int seed) {
   final rnd = Random(seed);
   final shapes = _plan[tier]!;
   final shape = shapes[rnd.nextInt(shapes.length)];
+  final setting = settings[rnd.nextInt(settings.length)].id;
+  // The draw the title took until 2026-12-11 (GEN-033, retired), kept so
+  // that a seed still draws the place and the shape it drew before.
+  rnd.nextInt(_retiredTitleDraw);
   return GenConfig(
     id: '$randomIdPrefix${tier.name}-$seed',
     tier: tier,
-    setting: settings[rnd.nextInt(settings.length)].id,
+    setting: setting,
     grids: shape.grids,
     seed: seed,
-    titleIndex: rnd.nextInt(christmasTitleCount),
     irregular: shape.irregular,
     liar: shape.liar,
     noTouch: shape.noTouch,
@@ -143,8 +144,6 @@ GenConfig _slot(Tier tier, _Shape shape, int number, int reseed) => GenConfig(
   grids: shape.grids,
   // Slots are 7919 apart, so a slot moved on a little meets no other.
   seed: tier.index * 100000 + number * 7919 + reseed,
-  // Names the lost thing (GEN-033): unique within the level.
-  titleIndex: titleTurn(tier.index, number),
   irregular: shape.irregular,
   liar: shape.liar,
   noTouch: shape.noTouch,
@@ -203,22 +202,25 @@ SettingDef christmasPlaceFor(int turn, int people) {
 }
 
 /// A fresh Christmas case of [tier] made on request, as [randomConfig]
-/// makes an everyday one: the shape, the place, what is lost and the title
-/// are drawn from [seed].
+/// makes an everyday one: the shape, the place and what is lost are drawn
+/// from [seed].
 GenConfig randomChristmasConfig(Tier tier, int seed) {
   final shapes = _christmasShapes(tier);
   final rnd = Random(seed);
   final shape = shapes[rnd.nextInt(shapes.length)];
+  final setting = christmasPlaceFor(
+    rnd.nextInt(christmasSettings.length),
+    _pieces(shape.grids),
+  ).id;
+  // The draw the title took until 2026-12-11 (GEN-033, retired), kept so
+  // that a seed still draws the place and the shape it drew before.
+  rnd.nextInt(_retiredTitleDraw);
   return GenConfig(
     id: '$randomIdPrefix$christmasPack-${tier.name}-$seed',
     tier: tier,
-    setting: christmasPlaceFor(
-      rnd.nextInt(christmasSettings.length),
-      _pieces(shape.grids),
-    ).id,
+    setting: setting,
     grids: shape.grids,
     seed: seed,
-    titleIndex: rnd.nextInt(christmasTitleCount),
     irregular: shape.irregular,
     liar: shape.liar,
     noTouch: shape.noTouch,
@@ -229,9 +231,7 @@ GenConfig randomChristmasConfig(Tier tier, int seed) {
 
 /// Every slot of the Christmas pack, in pack order. The places take turns,
 /// and so do the things that get lost, one step out of line with the
-/// places so that every place loses every thing. Each run of as many slots
-/// as there are things loses each thing once under one adjective, which
-/// makes every title of the pack different.
+/// places so that every place loses every thing.
 List<GenConfig> christmasCampaign() {
   final out = <GenConfig>[];
   final things = lostThings.length;
@@ -245,12 +245,6 @@ List<GenConfig> christmasCampaign() {
         final id =
             '$christmasPack-${tier.name}-'
             '${number.toString().padLeft(3, '0')}';
-        if (slot ~/ things >= christmasTitleCount) {
-          throw StateError(
-            'the Christmas pack holds at most '
-            '${christmasTitleCount * things} cases before titles repeat',
-          );
-        }
         out.add(
           GenConfig(
             id: id,
@@ -261,7 +255,6 @@ List<GenConfig> christmasCampaign() {
             ).id,
             grids: shape.grids,
             seed: 900000 + tier.index * 100000 + number * 7919,
-            titleIndex: slot ~/ things,
             irregular: shape.irregular,
             liar: shape.liar,
             noTouch: shape.noTouch,
@@ -293,7 +286,6 @@ GenConfig christmasSlot(Tier tier, int number, {required int reseed}) {
     setting: cfg.setting,
     grids: cfg.grids,
     seed: cfg.seed + reseed,
-    titleIndex: cfg.titleIndex,
     irregular: cfg.irregular,
     liar: cfg.liar,
     noTouch: cfg.noTouch,
@@ -344,10 +336,7 @@ const String catPack = 'cat';
 /// [reseed] (GEN-061). The Cats levels have the shapes of the Detective
 /// levels of the same name (owner, 2026-12-02: "each with its own cases",
 /// "levels as today"). The twelve cat places take turns as the Detective
-/// ones do; the ten finds take theirs by the case's number (`findOf`), and
-/// the title names the find, with an adjective that fits it and moves on
-/// every ten cases ([titleTurn]), so that no two titles of a level are the
-/// same.
+/// ones do; the ten finds take theirs by the case's number (`findOf`).
 GenConfig _catSlot(Tier tier, _Shape shape, int number, int reseed) {
   final id = '$catPack-${tier.name}-${number.toString().padLeft(3, '0')}';
   return GenConfig(
@@ -358,7 +347,6 @@ GenConfig _catSlot(Tier tier, _Shape shape, int number, int reseed) {
     // Slots are 7919 apart, as in the other packs, and the pack's seeds
     // start where no other pack's do.
     seed: 2000000 + tier.index * 100000 + number * 7919 + reseed,
-    titleIndex: titleTurn(tier.index, number),
     irregular: shape.irregular,
     liar: shape.liar,
     noTouch: shape.noTouch,
@@ -398,20 +386,26 @@ GenConfig catSlot(Tier tier, int number, {required int reseed}) {
 }
 
 /// A fresh Cats case of [tier] made on request (GEN-037): a shape, one of
-/// the cat places and a title drawn from [seed]. Its find is the one its
-/// id gives (`findOf` reads the id's last number, which is [seed]), and
-/// the title names it.
+/// the cat places drawn from [seed]. Its find is the one its id gives
+/// (`findOf` reads the id's last number, which is [seed]).
 GenConfig randomCatConfig(Tier tier, int seed) {
   final rnd = Random(seed);
   final shapes = _plan[tier]!;
   final shape = shapes[rnd.nextInt(shapes.length)];
+  final setting = _holding(
+    catSettings,
+    rnd.nextInt(catSettings.length),
+    shape,
+  );
+  // The draw the title took until 2026-12-11 (GEN-033, retired), kept so
+  // that a seed still draws the place and the shape it drew before.
+  rnd.nextInt(_retiredTitleDraw);
   return GenConfig(
     id: '$randomIdPrefix$catPack-${tier.name}-$seed',
     tier: tier,
-    setting: _holding(catSettings, rnd.nextInt(catSettings.length), shape),
+    setting: setting,
     grids: shape.grids,
     seed: seed,
-    titleIndex: rnd.nextInt(christmasTitleCount),
     irregular: shape.irregular,
     liar: shape.liar,
     noTouch: shape.noTouch,
