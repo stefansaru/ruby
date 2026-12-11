@@ -420,7 +420,16 @@ solution A=1:1:1 B=1:3:2 D=1:2:3
       'tops/teapot': (32, 32),
       'tops/bread_basket': (32, 32),
     });
-    Art.loaded.value = Art(images);
+    // The tops' things 16 pixels wide: narrower than the tables' faces (a
+    // top wider than its face is drawn smaller since the emulator audit of
+    // 2026-12-12, board_audit_test.dart).
+    Art.loaded.value = Art(
+      images,
+      figureBoxes: <ui.Image, Rect>{
+        for (final name in <String>['teapot', 'bread_basket'])
+          images['tops/$name']!: const Rect.fromLTRB(0.25, 0.75, 0.75, 1),
+      },
+    );
     addTearDown(() => Art.loaded.value = null);
     await _pump(tester, CaseSession(c));
     var calls = _calls(tester);

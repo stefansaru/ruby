@@ -164,6 +164,15 @@ double tabFontOf(GridGeometry g) => numberSizeOf(g.cell);
 /// grid should be semi-transparent, not just some of them").
 const double tabSeeThrough = 0.35;
 
+/// How opaque a whole tab (its name too) is drawn over a head when the
+/// name cannot move off the head's square (R45 found no free bottom wall):
+/// the face shows through and the name still reads (the emulator audit of
+/// 2026-12-12: Anna under "Woods" on Normal 98). The agent's choice of the
+/// two the main session offered (faded or moved to a next free corner):
+/// another corner would set a name mid-area or beside another area's name,
+/// both against APP-UX-008's rules, and would jump as people are placed.
+const double tabOverHead = 0.45;
+
 /// How opaque the tab is on a printed page ([CaseGrid.solidTabs]): half,
 /// the owner's ruling of 2026-12-10 (TODO 312, "slightly more
 /// transparency"; solid from 2026-12-02 until then).
@@ -650,7 +659,25 @@ class _GridPainter extends CustomPainter {
     art,
     wallShare: wallShare,
     dpr: dpr,
+    labels: _labelSquares,
   );
+
+  /// The tabs of the area names as laid with nobody placed, in squares
+  /// from the grid's top left ([BoardObjects.labels]): the tops on the
+  /// tables keep out of them (the emulator audit of 2026-12-12).
+  List<Rect> get _labelSquares {
+    if (art == null) return const <Rect>[];
+    final origin = g.rectOf(0, 0).topLeft;
+    return <Rect>[
+      for (final tab in areaTabs(session.c, g, _small))
+        Rect.fromLTRB(
+          (tab.box.left - origin.dx) / g.cell,
+          (tab.box.top - origin.dy) / g.cell,
+          (tab.box.right - origin.dx) / g.cell,
+          (tab.box.bottom - origin.dy) / g.cell,
+        ),
+    ];
+  }
 
   /// The squares indoors, the wall shadows and the lights (APP-UX-037).
   late final GridLight _light = GridLight.of(session.c);
@@ -1308,11 +1335,21 @@ class _GridPainter extends CustomPainter {
     final marks = this.marks;
     if (marks != null) _lit(canvas, marks);
 
+    // Doors and windows on the walls, before every head: an open door's
+    // leaf or a window's frame never covers a face (the emulator audit of
+    // 2026-12-12: a door's plank over Ginger's head, a window over Ben's
+    // chin; docs/ArtStyle.md 9, the heads last). Under the names (owner,
+    // 2026-12-10: "The area label should appear on top of the windows").
+    // Over the people from 2026-12-02 until 2026-12-12.
+    _openings(canvas, sway);
+
     // Where the glass is, if it is: over the find of a solved board, else
     // over the last square while it pops in or out.
     final lens = _glassAt;
 
-    // People.
+    // People. The X of a piece on a wrong square waits until everything
+    // else of the board is drawn (below).
+    final wrongs = <Rect>[];
     final find = findOf(c, mode);
     for (var p = 0; p < pos.length; p++) {
       if (pos[p] < 0) continue;
@@ -1406,9 +1443,13 @@ class _GridPainter extends CustomPainter {
         piece,
         colour,
         pieceLetter(person, find),
+        // The X of a wrong piece is drawn last, over a counter's front
+        // and everything else (the emulator audit of 2026-12-12: hidden
+        // behind the counter's front on Normal 10); under the glass, where
+        // the lens's ring holds it, in its place as before.
         standing: onPaper
             ? Standing.waiting
-            : (misplaced[p] ? Standing.wrong : Standing.right),
+            : (misplaced[p] && underGlass ? Standing.wrong : Standing.right),
         face: _letters,
         square: square,
       );
@@ -1434,6 +1475,13 @@ class _GridPainter extends CustomPainter {
         canvas.restore();
       }
       if (underGlass) canvas.restore();
+      if (!onPaper && misplaced[p] && !underGlass) {
+        wrongs.add(
+          drop == null
+              ? square
+              : square.shift(Offset(drop.dx * cell, drop.dy * cell)),
+        );
+      }
       if (drop != null) {
         canvas.restore();
         // Over the piece's foot, so that it shows beside a large head.
@@ -1484,15 +1532,16 @@ class _GridPainter extends CustomPainter {
       }
     }
 
-    // Doors and windows on the walls, under the names (owner, 2026-12-10:
-    // "The area label should appear on top of the windows"; from
-    // 2026-12-02 until then they lay over the tabs).
-    _openings(canvas, sway);
-
     // The names of the areas, over everything above: a piece, a find, the
     // glass, a lit outline, a door or a window never covers one (tutorial
     // audit A3, owner 2026-12-03; the openings 2026-12-10).
     _areaNames(canvas);
+
+    // The X of every piece on a wrong square, over all: a counter's front,
+    // a door, a name (the emulator audit of 2026-12-12; APP-GAM-015).
+    for (final square in wrongs) {
+      paintWrongX(canvas, square);
+    }
   }
 
   /// The square of the find of a solved board, or -1: the glass lies over
@@ -1871,45 +1920,28 @@ class _GridPainter extends CustomPainter {
   /// Every tab is see-through ([tabSeeThrough]), its name edged all round
   /// ([tabNameEdge]), at the size of [tabFontOf] (owner, 2026-12-02).
   void _areaNames(Canvas canvas) {
+    // The squares where a head is drawn (a little inside: a tab that only
+    // touches the square's edge leaves the face alone).
+    final heads = <Rect>[
+      if (!onPaper)
+        for (final at in pos)
+          if (at >= 0 && session.c.cells[at].grid == gridIndex)
+            g
+                .rectOf(session.c.cells[at].row, session.c.cells[at].col)
+                .deflate(g.cell * (1 - headShare) / 2),
+    ];
     for (final tab in areaTabs(session.c, g, _small, pos: pos)) {
-      final painter = tab.written();
-      canvas.save();
-      // Move to where the tab meets the wall, x running along the wall.
-      // Down a column: x runs down, the wall (the long edge) on the left,
-      // the tops of the letters to the right (2026-12-09).
-      if (tab.turned) {
-        canvas
-          ..translate(tab.at.dx + tab.height, tab.at.dy)
-          ..rotate(1.5707963267948966);
-      } else {
-        canvas.translate(tab.at.dx, tab.at.dy);
-      }
-      // A tab on the bottom of its squares stands on the wall below: its
-      // flat edge there, its slant at the top (2026-12-07).
-      if (tab.bottom) canvas.translate(0, -tab.height);
-      final down = tab.bottom || tab.turned ? 0.0 : tab.height;
-      final up = tab.height - down;
-      canvas
-        ..drawPath(
-          Path()
-            ..moveTo(0, up)
-            ..lineTo(tab.width + tab.slant, up)
-            ..lineTo(tab.width, down)
-            ..lineTo(0, down)
-            ..close(),
-          // A printed map keeps its tabs darker than the screen's: thin
-          // edges of a letter are lost in print (2026-12-02); half opaque
-          // since 2026-12-10 (owner, TODO 312).
-          Paint()
-            ..color = _wallColor.withValues(
-              alpha: solidTabs ? tabPrinted : tabSeeThrough,
-            ),
-        )
-        ..translate(tab.pad, (tab.height - painter.height) / 2);
-      painter
-        ..paint(canvas, Offset.zero)
-        ..dispose();
-      canvas.restore();
+      paintAreaTab(
+        canvas,
+        tab,
+        // A printed map keeps its tabs darker than the screen's: thin
+        // edges of a letter are lost in print (2026-12-02); half opaque
+        // since 2026-12-10 (owner, TODO 312).
+        _wallColor.withValues(alpha: solidTabs ? tabPrinted : tabSeeThrough),
+        // Its name over a face (not only its slanted end over a corner).
+        faint: heads.any((Rect h) => h.overlaps(tab.nameBox)),
+        cell: g.cell,
+      );
     }
   }
 

@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 
 import '../engine/model.dart';
 import '../engine/wording.dart' show NameKind, words;
-import 'case_grid.dart' show GridGeometry, tabFontOf, tabNameEdge;
+import 'case_grid.dart' show GridGeometry, tabFontOf, tabNameEdge, tabOverHead;
 import 'tab_spot.dart';
 
 export 'tab_spot.dart' show TabPlace, tabPlace;
@@ -315,4 +315,56 @@ int areaTabAt(
     }
   }
   return best;
+}
+
+/// Draws [tab] on [canvas]: its see-through ground in [ground] and its name
+/// over it; the whole at [tabOverHead] when [faint] (its name over a head
+/// it cannot move off, the emulator audit of 2026-12-12). [cell] is the
+/// square's size. Out of case_grid.dart (kept under 2000 lines).
+void paintAreaTab(
+  Canvas canvas,
+  AreaTab tab,
+  Color ground, {
+  required double cell,
+  bool faint = false,
+}) {
+  final painter = tab.written();
+  if (faint) {
+    canvas.saveLayer(
+      tab.box.inflate(cell * 0.05),
+      Paint()..color = const Color.fromRGBO(0, 0, 0, tabOverHead),
+    );
+  }
+  canvas.save();
+  // Move to where the tab meets the wall, x running along the wall. Down a
+  // column: x runs down, the wall (the long edge) on the left, the tops of
+  // the letters to the right (2026-12-09).
+  if (tab.turned) {
+    canvas
+      ..translate(tab.at.dx + tab.height, tab.at.dy)
+      ..rotate(1.5707963267948966);
+  } else {
+    canvas.translate(tab.at.dx, tab.at.dy);
+  }
+  // A tab on the bottom of its squares stands on the wall below: its flat
+  // edge there, its slant at the top (2026-12-07).
+  if (tab.bottom) canvas.translate(0, -tab.height);
+  final down = tab.bottom || tab.turned ? 0.0 : tab.height;
+  final up = tab.height - down;
+  canvas
+    ..drawPath(
+      Path()
+        ..moveTo(0, up)
+        ..lineTo(tab.width + tab.slant, up)
+        ..lineTo(tab.width, down)
+        ..lineTo(0, down)
+        ..close(),
+      Paint()..color = ground,
+    )
+    ..translate(tab.pad, (tab.height - painter.height) / 2);
+  painter
+    ..paint(canvas, Offset.zero)
+    ..dispose();
+  canvas.restore();
+  if (faint) canvas.restore();
 }

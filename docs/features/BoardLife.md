@@ -39,10 +39,12 @@ The board is drawn in this order (APP-UX-008 lists the whole of it):
    the left (`BoardObjects.order`), so a lower thing covers a higher one and a tall thing's rise;
    the smoke of a chimney; the creatures;
 5. the shade of the rooms (APP-UX-037, unchanged: over the objects, as before);
-6. what a hint lights; **every head** (after every object: a rise never hides a person);
+6. what a hint lights; **the doors and windows** (before the heads since 2026-12-12, section
+   12); **every head** (after every object: a rise never hides a person);
 7. **the weather** (over the heads), then **the crosses** (since 2026-12-11 after the people: a
    cross is on an empty square, so only the weather sees the change), a hint's marks, the glass,
-   doors and windows, the tabs of the area names last.
+   the tabs of the area names (faint over a head they cannot leave), **the X of every wrong piece
+   last** (section 12).
 
 *Why:* the guide, section 9. Until 2026-12-11 the objects were drawn square by square in reading
 order, a long one from its first square.
@@ -109,7 +111,7 @@ Shaped from the drawing, flattened, leaning away from the nearest light of its r
 | What | Where | How |
 |---|---|---|
 | bob | every float on water (`floatKinds`) | 1 art pixel up and down, a sine of 2.4 s, its own phase |
-| flicker | fireplace, campfire, candle, lantern, stove, bread oven | its drawn frames `<name>_f1`... at random, 40 to 200 ms each, where they exist; else three states of the flame's own pixels (brass light -> red light -> brass base), 120 to 200 ms each; and its light (APP-UX-037) glides between 0.90 and 1.06 of itself, a new level every 30 to 210 ms (section 10) |
+| flicker | fireplace, campfire, candle, lantern, stove, bread oven | its drawn frames `<name>_f1`... where they exist, else three states of the flame's own pixels (brass light -> red light -> brass base), at random, 80 to 240 ms each, never the same twice running (`flameFrameAt`, section 12); and its light (APP-UX-037) glides between 0.84 and 1.10 of itself, a new level every 30 to 210 ms (sections 10, 12) |
 | waves | every water floor (pond, lake, sea, stream, canal, pool) | section 11: each wave lives: born small and faint, it grows to its 6 to 8 pixels as it travels 3 to 6 pixels one way (left or right, its own), then shrinks and fades at the end of its travel, never turning back; it rests unseen and is born again in another cell, the waves out of step; over still streaks, inside a lit shore; never a blink (the shimmer of two swapped frames went on 2026-12-11: the owner saw it blink) |
 | sway | the cars of a train | section 9: the whole car, at most 0.4 of an art pixel, 5 s, each car a little behind the one before (a pixel over 4 s until the second phone review: "trains should have less bobbing") |
 | glint | every ice square | a 3-pixel white diagonal crosses it once every 6 to 9 s, 400 ms |
@@ -121,10 +123,11 @@ Shaped from the drawing, flattened, leaning away from the nearest light of its r
 | weather | the areas in the open | below |
 
 **Creatures** (`LifePlan`): a sparrow on a tree's or a hedge's crown, a butterfly and a bee at a
-flowering plant (flower bush, flower bed, flower stall), a snail at the foot of a hedge, a fence or a
-plant (not on sand), and since the second phone review on three squares of each area of grass,
-meadow or forest floor in the open, and after a shower on stone, concrete, paving, path or cobble
-in the open (section 10). The sparrow faces the way it flies. At most one an area and three a board: the areas with plants are dealt round
+flowering plant (flower bush, flower bed, flower stall), a snail on the free square beside a hedge,
+a fence or a plant (not on sand, not on a hard floor in the dry), and since the second phone
+review on three free squares of each area of grass, meadow or forest floor in the open, and in a
+shower on a free square of stone, concrete, paving, path, gravel or cobble in the open (sections
+10, 12). The sparrow flies in and off from either side, facing the way it flies. At most one an area and three a board: the areas with plants are dealt round
 three slots, each showing one creature at a time for 8 to 20 s and then none for 10 to 30 s. The
 sparrow hops and flaps now and then and flies off; the butterfly flies its figure of eight; the bee
 hovers with a 1-pixel jitter; the snail creeps a pixel every 0.8 s and turns at its square's edge,
@@ -373,3 +376,71 @@ Pictures and GIFs in `output/scratch/more33/` (`water_pond_easy-026_after.gif`,
 - **Drawn frames tried again**: the temporary candle frames of section 10 never reached the
   board (the test's asset bundle is made again only when `pubspec.yaml` changes); tried again
   with it touched (`more33/candle_easy-108_with_temporary_frames.gif`).
+
+## 12. The emulator audit of build 309ad73 (2026-12-12)
+
+The audit's pictures are in `output/scratch/more36/`; its findings in TODO.md ("The emulator
+audit of build 309ad73"). Tests: `test/widgets/board_audit_test.dart`,
+`board_order_test.dart`, `board_review2_test.dart`. Pictures, before and after, in
+`output/scratch/more40/` (`before/`, `after/`, `compare_*.png`), made by
+`test/explore/review2_render.dart` (now also `christmas-<level>:<n>`, `cat-<level>:<n>` and
+`RUBY_SWAP=<row>:<col>:<row>:<col>`, which swaps two people or moves one, to show wrong pieces).
+
+- **Doors and windows before the heads** (an open door's plank over Ginger's head, Christmas
+  Easy 5 R3C5; a window frame over Ben's chin, Normal 98): the openings are drawn after the
+  shade and what a hint lights, before every head; the names stay over them (owner,
+  2026-12-10). *Why:* the heads are drawn last so that nothing hides a person (docs/ArtStyle.md
+  9); the openings were the one thing left over them.
+- **The X of a wrong piece over everything** (hidden behind a counter's front, Normal 10): the
+  board draws every piece without its X, and the X of each wrong one after the names, the glass
+  and the counter's front drawn again over a chin. Under the glass (the lens's ring clips what
+  it holds) it stays where it was.
+- **A name over a head** (Anna under "Woods", Normal 98): the rule of R45 still moves a name off
+  a head to its area's bottom wall where it may; where it may not (no bottom wall of its own,
+  someone there, another name hanging from that wall), the whole tab, name and all, is drawn at
+  **45%** (`tabOverHead`) where its name (not only its slanted end) covers a head's 90%. *Why
+  faint and not moved* (the agent's choice of the two the main session offered): every other
+  corner of an area is mid-area or beside another area's name, both against APP-UX-008's rules
+  (owner, 2026-12-09 and 2026-12-10), and a name that jumped round the area as pieces are
+  placed would be harder to find; at 45% the face reads through and the name still reads.
+- **The tops** (a bread basket and a fruit bowl over the wall into the room above, Christmas
+  Easy 5 and Easy 1; a cake wider than its bar, Easy 70; a plate under "Restaurant", Normal
+  94), `BoardObjects._topRects`:
+  - a top is cut at its table's own squares (never the table's rise, never over a wall);
+  - it steps down towards the front edge of the table's face (its foot never past it) until it
+    is under the top of its squares and out of the box of an area's name (the tabs as laid
+    with nobody placed, `BoardObjects.labels`, so a top never moves as a piece is placed), then
+    aside along its part out of the name;
+  - each place takes the first of its tops (its own, then the room's others in order) that is
+    no wider than its part of the face and stands clear so; else, of them all, the one least
+    hidden, drawn smaller where it is wider than the face: its art pixel a whole number of
+    device pixels fewer (`shrunkPixel`), so it stays on the device's pixel grid. On Normal 94
+    the plates, too wide for the small table, are drawn smaller, below the name; on Normal 10
+    the bar's cake gives way to the teapot; on Christmas Easy 5 and Easy 1 the bread basket to
+    the fruit bowl. On a counter lying down the board (Easy 70's worktop and bar) the face is
+    about 10 art pixels wide and every top of its list wider, so they are drawn at about half
+    their pixel: the owner's to rule (a top drawn for a narrow face, or a little overhang
+    allowed), TODO.
+  - The shadows, made once per case, lay the tops without the names: a top stepped down out of
+    a name casts its shadow a few pixels higher than it stands.
+- **Snails** (on the gravel path in dry weather, Easy 26; on a blueberry bush, Easy 108):
+  a snail comes only on a free square (no object): on the grass, the three squares of an area
+  are picked among its free ones; a plant's snail creeps on the free square of its area beside
+  it (right, else left, else below), never over the plant's drawing; a plant on a hard floor
+  (stone, concrete, path, gravel, paving, cobble) and on sand gets none; the shower's snail
+  comes on a free square of a hard floor 2 to 5 s into the spell and leaves 1 to 3 s after it
+  (`rainSnailStays`), fading over its last second, as the floors dry (they lighten over 3 s; it
+  stayed 25 to 40 s after until then). **The see-through body is the drawing's**: the snail's
+  frames (`assets/art/life/snail_f1`, `_f2`) are wholly opaque, but its body is drawn in
+  `#bfae9a` and `#8c7a6b`, the gravel's own taupes, so on the path it reads as a hole; an art
+  task (a darker or warmer body), not the view's.
+- **The candle** ("subtle"): its light glides between 0.84 and 1.10 of itself (0.90 to 1.06
+  before); its frames (drawn, or the palette swap) change at random every 80 to 240 ms, always
+  to another frame (`flameFrameAt`; before, 40 to 200 ms, and a third of the changes picked the
+  same frame again, so many did not show). A frame walks from the board's start (a cache keeps
+  where each flame was, so a frame costs a step or two).
+- **The sparrow flies**: it flies in and off for 1.2 s over 30 art pixels, slowing to land and
+  speeding up as it leaves, flapping (0.6 s over 18 before: gone before the eye found it; the
+  audit's six pictures caught none), from or to the left or the right by the visit, mirrored
+  whenever it flies left so it always faces its way. A visit still lasts 8 to 20 s, one every 10
+  to 30 s a slot: a bird arrives and leaves once a visit.

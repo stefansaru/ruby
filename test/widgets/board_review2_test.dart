@@ -171,17 +171,17 @@ void main() {
 
   test('APP-UX-038 a sparrow faces the way it flies', () {
     const spot = (kind: Critter.sparrow, square: 0, area: 0);
-    // Arriving from the right, moving left: mirrored (the drawing faces
-    // right).
-    final a = critterAt(spot, 0.1, 10);
-    final b = critterAt(spot, 0.2, 10);
-    expect(b.foot.dx, lessThan(a.foot.dx));
-    expect(a.flip, isTrue);
-    // Leaving to the right: as drawn.
-    final c = critterAt(spot, 10, 0.3);
-    final d = critterAt(spot, 10.1, 0.2);
-    expect(d.foot.dx, greaterThan(c.foot.dx));
-    expect(c.flip, isFalse);
+    // Moving left: mirrored (the drawing faces right); moving right: as
+    // drawn. Arriving and leaving alike (the side each visit's own since
+    // the emulator audit of 2026-12-12, board_audit_test.dart).
+    for (final (double age, double left) in <(double, double)>[
+      (0.1, 10.1),
+      (10, 0.2),
+    ]) {
+      final a = critterAt(spot, age, left);
+      final b = critterAt(spot, age + 0.1, left - 0.1);
+      expect(a.flip, b.foot.dx < a.foot.dx);
+    }
   });
 
   test('APP-UX-038 a snail may come anywhere on the grass outdoors, and on '
@@ -196,8 +196,10 @@ void main() {
       for (final (spot, _, _) in plan.visits)
         if (spot.kind == Critter.snail) spot.square,
     };
-    // The bush is on square 0; a snail also comes on other lawn squares.
+    // The bush is on square 0; a snail comes on other lawn squares (since
+    // the emulator audit of 2026-12-12 never on the bush itself).
     expect(snails.difference(<int>{0}).intersection(lawn), isNotEmpty);
+    expect(snails, isNot(contains(0)));
     // A shower: a snail on the path, from during it until after it.
     const rain = WeatherPlan(Weather.rain, <(double, double)>[(20, 30)]);
     final wet = LifePlan.of(c, 0, rain);
@@ -212,7 +214,9 @@ void main() {
     expect(onPath, hasLength(1));
     final (_, from, to) = onPath.single;
     expect(from, inInclusiveRange(20, 30));
-    expect(to, greaterThan(50));
+    // Gone by the time the path has dried (25 to 40 s after until the
+    // emulator audit of 2026-12-12).
+    expect(to, inInclusiveRange(30, 30 + rainSnailStays));
     expect(
       LifePlan.of(c, 0).visits.any((v) => path.contains(v.$1.square)),
       isFalse,
@@ -227,8 +231,8 @@ void main() {
       for (var t = 0.0; t < 20; t += 0.04) drawnFrameAt('candle', 5, 3, t),
     ];
     expect(shown.toSet(), <int>{0, 1, 2});
-    // How long each frame stays: uneven, 40 to 200 ms (whole ticks of 40;
-    // the same frame drawn twice running counts as one longer stay).
+    // How long each frame stays: uneven, 80 to 240 ms since the emulator
+    // audit of 2026-12-12 (whole ticks of 40).
     final stays = <int>{};
     var run = 1;
     for (var i = 1; i < shown.length; i++) {
@@ -253,16 +257,17 @@ void main() {
     expect(drawnFrameAt('fountain', 5, 3, 0.49), 0);
   });
 
-  test("APP-UX-038 a flame's light flickers gently: between 0.9 and 1.06 of "
-      'its steady light, gliding, never a jump; steady when still', () {
+  test("APP-UX-038 a flame's light flickers gently: between 0.84 and 1.10 of "
+      'its steady light (0.9 and 1.06 until the emulator audit of '
+      '2026-12-12), gliding, never a jump; steady when still', () {
     expect(flameLightAt(3, null), 1);
     var low = 2.0;
     var high = 0.0;
     for (var t = 0.0; t < 10; t += 0.01) {
       final a = flameLightAt(3, t);
       final b = flameLightAt(3, t + 0.01);
-      expect(a, inInclusiveRange(0.9, 1.06));
-      expect((b - a).abs(), lessThan(0.085), reason: '$t');
+      expect(a, inInclusiveRange(flameLow, flameHigh));
+      expect((b - a).abs(), lessThan(0.14), reason: '$t');
       low = a < low ? a : low;
       high = a > high ? a : high;
     }
@@ -413,8 +418,15 @@ solution A=1:1:1 B=1:3:2 D=1:2:3
     final small = on.first;
     final foot = small.top + small.height;
     final faceTop = square.bottom - (42 - 16) * p;
-    final faceBottom = square.bottom - (42 - 24) * p;
-    expect(foot, inInclusiveRange(faceTop - 0.01, faceBottom + 0.01));
+    // At its front edge at the lowest (since the emulator audit of
+    // 2026-12-12 a top too tall for its square steps down to it), the
+    // drawing laid on whole device pixels, a little smaller than the exact
+    // 32nd ([artPixelOf]).
+    final whole = artPixelOf(g.cell, tester.view.devicePixelRatio);
+    expect(
+      foot,
+      inInclusiveRange(faceTop - 0.01, square.bottom - (42 - 24) * whole + 1),
+    );
     expect(small.center.dx, closeTo(square.center.dx, 2 * p));
     // The long table: two tops, one on each of its squares.
     final tops = <Rect>[

@@ -2750,3 +2750,19 @@ phone; committed and pushed.
     drawn again from AI sheets (ChatGPT and Gemini, 0.92 USD) at 29 x 29 and touched up to
     the template; 22 faces put back on their own skin tones (v3); the cats keep their
     80-pixel looks (`overlays/cats/`, `Art.looks(cat:)`). docs/Art.md 12.68.
+
+## The emulator audit of build 309ad73 (2026-12-12)
+
+Done on 2026-12-12 (TODO.md, "The emulator audit of build 309ad73"; the board view only;
+docs/features/BoardLife.md 12; pictures before and after in `output/scratch/more40/`; tests
+`test/widgets/board_audit_test.dart`): doors and windows drawn before the heads (an open
+door's plank over Ginger, a window over Ben's chin); the X of a wrong piece drawn last, over a
+counter's front; a name that cannot leave a head drawn at 45%; the tops of a table cut at its
+own squares, stepped down out of a name and under the squares' top, the room's next top taken
+when one is too wide or too tall, else drawn smaller on whole device pixels (`shrunkPixel`);
+snails only on free squares, beside a plant, on a hard floor only in a shower and up to 3 s
+after; the flame's light 0.84 to 1.10 and its frames 80 to 240 ms, always another frame
+(`flameFrameAt`); the sparrow's flight 1.2 s over 30 pixels from either side, facing its way.
+`test/explore/review2_render.dart` takes `christmas-<level>:<n>`, `cat-<level>:<n>` and
+`RUBY_SWAP`. Left: the snail's body colours (art), the owner's ruling on tops for narrow
+counters.

@@ -151,13 +151,27 @@ const Set<String> grassFloors = <String>{'grass', 'meadow', 'forest'};
 
 /// The hard floors outdoors a snail comes out on after a shower (same
 /// review: "on rock / concrete / pavement outdoors too after it rains").
+///
+/// Only while the shower lasts and a moment after it, while the floors are
+/// still dark with it ([rainSnailStays]); a plant on such a floor gets no
+/// snail in the dry (the emulator audit of 2026-12-12: a snail on the
+/// gravel path in dry weather, Easy 26).
 const Set<String> hardFloors = <String>{
   'rock',
   'concrete',
   'stone',
   'path',
+  'gravel',
+  'paving',
   'cobble',
 };
+
+/// How long the snail of a shower stays after it, in seconds: from 1 to
+/// this, fading over its last second, so it is gone by the time the floors
+/// have dried (they lighten over 3 s, [WeatherPlan.darkAt]). 25 to 40 s
+/// from the second phone review of 2026-12-11 until the emulator audit of
+/// 2026-12-12, which saw it on a dry path.
+const double rainSnailStays = 3;
 
 /// How long a float takes to bob up and down once, in seconds.
 const double bobPeriod = 2.4;
@@ -239,20 +253,62 @@ Map<int, Offset> swayOf(CaseDef c, int gridIndex, double? t) {
   };
 }
 
-/// Which of the three states of a flame shows at [t] on [square]: each
-/// lasts 120 to 200 ms (fixed per square), the next drawn at random. Still:
-/// the first, the drawing as it is.
-int flickerAt(int square, double? t) {
-  if (t == null) return 0;
-  final ms = 120 + mix(square, 0xF1) % 81;
-  return mix(square, (t * 1000 / ms).floor()) % 3;
+/// Which of the three states of a flame shows at [t] on [square]: the
+/// same uneven, always changing steps as its drawn frames ([flameFrameAt]).
+/// Still: the first, the drawing as it is.
+int flickerAt(int square, double? t) => flameFrameAt(square, 3, t);
+
+/// The tick of a flame's frames, in seconds: a frame lasts two to six
+/// ticks (80 to 240 ms), never one (40 ms flicks were too quick to see).
+const double flameTick = 0.04;
+
+/// Which of [count] frames of a flame shows at [t] on [square]: a new one
+/// at every even tick of [flameTick] the hash picks (about one in two) and
+/// at least every sixth, so a frame stays 80 to 240 ms, unevenly; and
+/// always another frame than the last, picked at random among the others
+/// (the emulator audit of 2026-12-12: "the candle flicker is subtle";
+/// until then a frame stayed 40 to 200 ms and was the same frame again one
+/// time in three, so many changes did not show). Still: the first.
+int flameFrameAt(int square, int count, double? t) {
+  if (t == null || count <= 1) return 0;
+  bool starts(int n) =>
+      n % 6 == 0 || (n.isEven && mix(square, n * 17 + 3).isEven);
+  var now = (t / flameTick).floor();
+  while (!starts(now)) {
+    now--;
+  }
+  // Each start since the board came alive a step to another frame, walked
+  // from where this flame was last asked (the board's seconds only go on;
+  // asked for an earlier moment, from the start).
+  final key = square * 64 + count;
+  var (from, frame) = _flames[key] ?? (0, mix(square, 0xF1A) % count);
+  if (from > now) (from, frame) = (0, mix(square, 0xF1A) % count);
+  for (var n = from + 2; n <= now; n += 2) {
+    if (!starts(n)) continue;
+    frame = (frame + 1 + mix(square, n * 29 + 0xF1B) % (count - 1)) % count;
+  }
+  _flames[key] = (now, frame);
+  return frame;
 }
+
+/// Where each flame's frames were last worked out ([flameFrameAt]): its
+/// start tick and frame, by square and frame count. A cache only: the
+/// frame is the same whatever was asked before.
+final Map<int, (int, int)> _flames = <int, (int, int)>{};
+
+/// How far a flame's light wanders from its steady light, below and above
+/// ([flameLightAt]): 0.84 to 1.10 since the emulator audit of 2026-12-12
+/// ("make the light's flicker a little stronger, still cosy"; 0.90 to 1.06
+/// from the second phone review of 2026-12-11).
+const double flameLow = 0.84;
+const double flameHigh = 1.10;
 
 /// How bright a flame's light is at [t] on [square] (a candle, a fire, a
 /// lantern: [fireKinds]), as a share of its steady light: a smooth wander
-/// between 0.90 and 1.06, a new level every 30 to 210 ms at random, eased
-/// from the last (owner, the second phone review of 2026-12-11: "flicker
-/// effect on the light"). Never a blink: it glides. Still: 1.
+/// between [flameLow] and [flameHigh], a new level every 30 to 210 ms at
+/// random, eased from the last (owner, the second phone review of
+/// 2026-12-11: "flicker effect on the light"). Never a blink: it glides.
+/// Still: 1.
 double flameLightAt(int square, double? t) {
   if (t == null) return 1;
   // Uneven steps: tick n of 30 ms starts a new level where its hash says
@@ -273,7 +329,8 @@ double flameLightAt(int square, double? t) {
   while (!starts(to)) {
     to++;
   }
-  double level(int n) => 0.90 + 0.16 * unitOf(mix(square, n * 13 + 0xF7));
+  double level(int n) =>
+      flameLow + (flameHigh - flameLow) * unitOf(mix(square, n * 13 + 0xF7));
   final a = level(back(from - 1));
   final b = level(from);
   final u = ((t - from * tick) / ((to - from) * tick)).clamp(0.0, 1.0);
@@ -309,23 +366,16 @@ double? glintAt(int square, double? t) {
 /// Which drawn frame of [count] (`<name>_f1.png`, `_f2`...) shows at [t] on
 /// [square], by the guide's timings for [kind]: a fountain 160 ms a frame
 /// and a waterfall 150, looping; a flame ([fireKinds]: the candle's
-/// `candle_f1`...) at random, 40 to 200 ms a frame, unevenly (owner, the
-/// second phone review of 2026-12-11: "the flame should have 2-3 frames
-/// that change randomly and look like fire"); the duck dips (its second
+/// `candle_f1`...) at random, 80 to 240 ms a frame, unevenly, never the
+/// same frame twice running ([flameFrameAt]; owner, the second phone review
+/// of 2026-12-11: "the flame should have 2-3 frames that change randomly
+/// and look like fire"); the duck dips (its second
 /// frame) 600 ms every 4 to 8 s; a cat's tail flicks (180 ms a frame)
 /// every 4 to 8 s; anything else (a flag) 200 ms a frame, looping. Still:
 /// the first.
 int drawnFrameAt(String kind, int square, int count, double? t) {
   if (t == null || count <= 1) return 0;
-  if (fireKinds.contains(kind)) {
-    // Ticks of 40 ms; a new frame where the hash says so (about one tick
-    // in three) and at least every fifth tick; which frame, at random.
-    var from = (t / 0.04).floor();
-    while (from % 5 != 0 && mix(square, from * 17 + 3) % 3 != 0) {
-      from--;
-    }
-    return mix(square, from * 29 + 0xF1A) % count;
-  }
+  if (fireKinds.contains(kind)) return flameFrameAt(square, count, t);
   int loop(int ms) => (t * 1000 / ms).floor() % count;
   double every(int salt) {
     final period = 4 + 4 * unitOf(mix(square, salt));
@@ -496,12 +546,17 @@ class LifePlan {
       }
     }
     String? floorAt(int area) => floorOf(c.areas[area].name, c.setting);
+    // A snail only on a free square: never on a plant or any object (the
+    // emulator audit of 2026-12-12: a snail on a blueberry bush).
+    bool free(int square) => c.cells[square].kind < 0;
     // A snail anywhere on the grass outdoors (owner, the second phone
     // review of 2026-12-11: "snail could appear anywhere on the grass
-    // outdoors"): three squares of each grassy area, by the case's hash,
-    // so that the plants keep most of the visits.
-    for (final MapEntry(key: area, value: squares) in open.entries) {
+    // outdoors"): three free squares of each grassy area, by the case's
+    // hash, so that the plants keep most of the visits.
+    for (final MapEntry(key: area, value: all) in open.entries) {
       if (!grassFloors.contains(floorAt(area))) continue;
+      final squares = all.where(free).toList();
+      if (squares.isEmpty) continue;
       final picked = <int>{
         for (var n = 0; n < 3; n++)
           squares[mix(seed, area * 10 + n) % squares.length],
@@ -518,31 +573,38 @@ class LifePlan {
       final first = c.cells[group.first];
       if (first.grid != gridIndex || levels[first.area] != Shade.open) continue;
       final kind = c.kinds[first.kind].name;
-      final sand = floorOf(c.areas[first.area].name, c.setting) == 'sand';
+      final floor = floorOf(c.areas[first.area].name, c.setting);
+      // No snail on sand, nor in the dry on a hard floor (the emulator
+      // audit of 2026-12-12: one on the gravel path by its bush).
+      final dry = floor == 'sand' || hardFloors.contains(floor);
       for (final i in group) {
-        void add(Critter k) => (byArea[first.area] ??= <LifeSpot>[]).add((
-          kind: k,
-          square: i,
-          area: first.area,
-        ));
+        void add(Critter k, [int? at]) => (byArea[first.area] ??= <LifeSpot>[])
+            .add((kind: k, square: at ?? i, area: first.area));
         if (crownKinds.contains(kind)) add(Critter.sparrow);
         if (flowerKinds.contains(kind)) {
           add(Critter.butterfly);
           add(Critter.bee);
         }
-        if (snailKinds.contains(kind) && !sand) add(Critter.snail);
+        // The snail at the plant's foot, beside it: on the free square of
+        // its area to its right, left or below, in the open (never over the
+        // plant's drawing, the same audit).
+        if (snailKinds.contains(kind) && !dry) {
+          final beside = _besideOf(c, gridIndex, i, first.area, levels);
+          if (beside != null) add(Critter.snail, beside);
+        }
       }
     }
     final areas = byArea.keys.toList()..sort();
     final visits = <(LifeSpot, double, double)>[];
-    // After a shower, a snail on the stone, the concrete or the paving
-    // outdoors for a while (owner, same review: "snail could appear on
-    // rock / concrete / pavement outdoors too after it rains"): one a
-    // spell, from 2 to 5 s into it until 25 to 40 s after it.
+    // In a shower, a snail on a free square of the stone, the concrete,
+    // the gravel or the paving outdoors (owner, same review: "snail could
+    // appear on rock / concrete / pavement outdoors too after it rains"):
+    // one a spell, from 2 to 5 s into it until 1 to [rainSnailStays] s
+    // after it, while the floors are still wet.
     if (weather != null && weather.kind == Weather.rain) {
       final hard = <int>[
         for (final MapEntry(key: area, value: squares) in open.entries)
-          if (hardFloors.contains(floorAt(area))) ...squares,
+          if (hardFloors.contains(floorAt(area))) ...squares.where(free),
       ];
       for (var n = 0; hard.isNotEmpty && n < weather.spells.length; n++) {
         final (from, to) = weather.spells[n];
@@ -551,7 +613,7 @@ class LifePlan {
         visits.add((
           (kind: Critter.snail, square: square, area: c.cells[square].area),
           from + 2 + 3 * unitOf(mix(h, 1)),
-          to + 25 + 15 * unitOf(mix(h, 2)),
+          to + 1 + (rainSnailStays - 1) * unitOf(mix(h, 2)),
         ));
       }
     }
@@ -586,6 +648,39 @@ class LifePlan {
   }
 }
 
+/// The free square beside the plant on [square] where its snail creeps:
+/// the square of [area] to its right, else to its left, else below it,
+/// that holds no object and lies in the open; null when there is none.
+int? _besideOf(
+  CaseDef c,
+  int gridIndex,
+  int square,
+  int area,
+  Map<int, Shade> levels,
+) {
+  final grid = c.grids[gridIndex];
+  final x = c.cells[square];
+  for (final (dr, dk) in const <(int, int)>[(0, 1), (0, -1), (1, 0)]) {
+    final r = x.row + dr;
+    final k = x.col + dk;
+    if (r < 0 || k < 0 || r >= grid.rows || k >= grid.cols) continue;
+    final at = grid.cellAt[r][k];
+    if (at < 0) continue;
+    final y = c.cells[at];
+    if (y.area == area && y.kind < 0 && levels[y.area] == Shade.open) {
+      return at;
+    }
+  }
+  return null;
+}
+
+/// How long a sparrow takes to fly in or off, in seconds, and how far it
+/// flies in that time, in art pixels: 1.2 s and 30 since the emulator audit
+/// of 2026-12-12 ("no flying bird seen"; 0.6 s and 18 until then, gone
+/// before the eye found it).
+const double flightTime = 1.2;
+const double flightReach = 30;
+
 /// A creature at [age] seconds into its visit with [left] seconds to go.
 CritterAt critterAt(LifeSpot spot, double age, double left) {
   final s = spot.square;
@@ -595,13 +690,29 @@ CritterAt critterAt(LifeSpot spot, double age, double left) {
   switch (spot.kind) {
     case Critter.sparrow:
       final x = 16.0 + mix(s, 0x5A) % 9 - 4;
-      if (away > 0) {
+      final flying = math.max(flightTime - age, flightTime - left);
+      if (flying > 0) {
+        // Gliding in and slowing to land, or speeding up as it leaves.
+        final u = flying / flightTime;
+        final off = u * u * flightReach;
         final flap = 1 + (age * 10).floor() % 2;
-        final off = away * 18;
-        // The drawing faces right: arriving it flies in from the right,
-        // so it is mirrored to face its way (owner, the second phone
-        // review of 2026-12-11: "bird should not fly backwards").
-        return _at(spot, flap, Offset(x + off, 4 - off), age < left, 1);
+        // Each visit flies in from one side and off to one side, by its
+        // square and its length (the same through the visit).
+        final visit = mix(s, ((age + left) * 1000).round());
+        final arriving = age < left;
+        final fromRight = (arriving ? visit : visit >> 3).isEven;
+        // The drawing faces right: flying left it is mirrored, so it
+        // always faces the way it flies (owner, the second phone review of
+        // 2026-12-11: "bird should not fly backwards"). Arriving from the
+        // right it flies left; leaving to the right it flies right.
+        final side = fromRight ? 1.0 : -1.0;
+        return _at(
+          spot,
+          flap,
+          Offset(x + side * off, 4 - off),
+          arriving == fromRight,
+          1,
+        );
       }
       final hop = 6 + 6 * unitOf(mix(s, (age / 12).floor()));
       final local = age % hop;

@@ -1240,6 +1240,34 @@ in docs/History.md). Every item named here says what is left.
   the AI cross-review of the languages (batch 4); item 245(a): **the release key backed up**
   by the owner ("Ok. please mark it done. I've backed them up"; done); item 1: the owner
   plays about 20 cases after tonight's build is on the phone.
+- **The emulator audit of build 309ad73 (2026-12-12, night; `output/scratch/more36/`),
+  installed on the owner's phone the same night:** no crash, no error; passed: waves,
+  reflections, fountain, rain, flower bush, gravel, stool, diving board, forest floor,
+  door and window cards, plates on Normal 98, engine chairs, the sway, reeds, plank
+  bridges, deckchairs, deck hatch, galley tops, the apple tree's shadow, Easy 81's
+  counter, open and closed doors, behind the counter, the heads, the case name and the
+  book code card. **To fix:** (1) an open door's plank drawn over a head (Christmas Easy 5
+  R3C5); (2) the wrong-piece X hidden behind a counter's front (Normal 10); (3) hedge tops
+  the grass's green, so a hedge reads as an outline (art); (4) a top hidden under an area
+  label (Normal 94); (5) tops crossing the wall into the room above and wider than their
+  counter (Christmas Easy 5, Easy 1, the bar teapot); (6) snails on gravel in dry weather,
+  on top of a bush, with see-through bodies; (7) area labels and window frames over heads;
+  the L corner bench's tall arm reads as a standing plank (art); (8) the candle's flicker
+  subtle; no flying bird seen.
+  - **Done (2026-12-12, the board view; docs/features/BoardLife.md 12, pictures
+    `output/scratch/more40/`):** (1) and the window of (7): doors and windows drawn before
+    every head; (2) the X of a wrong piece drawn last, over everything; (7) a name over a head
+    it cannot leave drawn at 45% (the agent's choice: moving it would set it mid-area or beside
+    another name); (4) and (5): a top cut at its table's own squares, stepped down out of a
+    name's box and under its squares' top, the room's next top taken when one is too wide or
+    too tall, else the least hidden drawn smaller on whole device pixels; (6) snails only on
+    free squares (beside a plant, never on it), on a hard floor only in a shower and up to
+    3 s after; (8) the flame's light 0.84 to 1.10, its frames 80 to 240 ms and always another
+    frame; the sparrow flies in and off over 1.2 s from either side, facing its way. **Left:**
+    the snail's see-through body is the drawing's (its body in the gravel's taupes, art); (3)
+    and the corner bench are art; **to rule (owner):** on a counter lying down the board (Easy
+    70) every top is wider than its narrow face and is drawn at about half its pixel: a top
+    drawn for narrow faces, or a little overhang allowed?
 - **Two computers (owner, 2026-12-11, night, in words):** "I think we could use a protocol to
   combine both computers. You coud provide workpackages in TODO2.md, basically taking from
   todo and putting in todo2, then the remote agent puts from todo2 into done2. They could be
