@@ -4950,3 +4950,32 @@ down, at the board's size and enlarged). Drafts until the owner's verdict.
    Readable on the deck, wood and metal floors (`4_deck_hatch_*.png`). `rope_coil.png` and `_2`
    deleted; the kind's rename is the rules' (until it lands the art test lists "rope coil" as
    awaited, like the rose bush).
+
+### 12.70 The owner's rulings on 12.69's sheets (2026-12-11, night; owner)
+
+On the sheets of 12.69 (`output/scratch/more32/`) the owner approved the open door at 60 degrees,
+swinging as drawn, and asked for three changes, drawn by hand in the same way (`output/pr2/`:
+`deck_hatch.py`, `berry_bush.py`, `anim2.py`; review sheets `output/scratch/more34/`, old beside
+new at the board's size and enlarged). Drafts until the owner's verdict.
+
+1. **The deck hatch in metal** (owner: "Please make it metal grey with a clearly visible
+   handle"): `objects/deck_hatch.png` and `_2`. The same square hatch in its dark iron rim with a
+   bolt at each corner, now a steel lid lit along its top and left edges, and a big bar handle
+   across its middle: a dark iron U, 12 x 5, its top edge in the metal's lightest step, on two
+   feet. `deck_hatch` is mid steel with a row of rivets round the lid; `deck_hatch_2` is a paler,
+   plain grey lid.
+2. **The berry bush** (the owner picked all three: "Smaller, many berries", "Hanging bunches",
+   "Different leaves"): `objects/bush.png` and `_2` drawn again from scratch.
+   - A dark glossy mound with a serrated outline of small points, and pointed leaves inside drawn
+     as lit strokes with a dark vein (holly or bramble), so its outline is spiky where the flower
+     bush's is round.
+   - Seventeen small 2 x 2 shiny berries, each lit at its top left.
+   - Four grape-like bunches hanging at its edges: rows of three, two and one berry, a pixel
+     apart, under a short stalk.
+   - Red berries, and blue in the second.
+3. **The candelabra in light brass** (owner: "lighter brass with highlights"; the drawing in use
+   was nearly all ink): `objects/candle_2.png` and its three frames, `candle_2_f1`..`f3`. A
+   round foot, a stem with a knob, two arms curving up, three cups and three cream candles (the
+   middle one higher), all in brass in four steps lit at the top left. The three small flames
+   still lean their own ways in each frame; `candle_2.png` is the first frame. It stays inside
+   its square: the candle has no rise (docs/ArtStyle.md 9).

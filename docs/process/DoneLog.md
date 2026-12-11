@@ -2680,3 +2680,7 @@ phone; committed and pushed.
   from its own foot (Normal 98's hedge). APP-UX-038 point 7, docs/features/BoardLife.md 10,
   docs/ArtStyle.md 10.2, 11, 12 and 18. Tests: `test/widgets/board_review2_test.dart`,
   `board_ground_test.dart`. Pictures and GIFs: `output/scratch/more26/`.
+- **The owner's rulings on the sheets of 12.69 (2026-12-11, night):** the deck hatch in metal
+  grey with a big bar handle; the berry bush drawn again with pointed jagged leaves, many small
+  berries and hanging bunches; the candelabra (`candle_2.png` and its three frames) in light
+  brass. docs/Art.md 12.70. Review sheets `output/scratch/more34/`.

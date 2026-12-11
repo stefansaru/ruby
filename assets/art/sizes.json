@@ -2602,7 +2602,7 @@
     80,
     80
    ],
-   "bytes_after": 657,
+   "bytes_after": 915,
    "bytes_before": 4068,
    "group": "board",
    "how": "grid32",
@@ -2628,7 +2628,7 @@
     80,
     80
    ],
-   "bytes_after": 788,
+   "bytes_after": 890,
    "bytes_before": null,
    "group": "board",
    "how": "grid32",
@@ -2870,7 +2870,7 @@
   },
   "objects/candle_2.png": {
    "before": null,
-   "bytes_after": 460,
+   "bytes_after": 534,
    "bytes_before": null,
    "group": "board",
    "how": "grid32",
@@ -2893,7 +2893,7 @@
   },
   "objects/candle_2_f1.png": {
    "before": null,
-   "bytes_after": 460,
+   "bytes_after": 534,
    "bytes_before": null,
    "group": "board",
    "how": "grid32",
@@ -2916,7 +2916,7 @@
   },
   "objects/candle_2_f2.png": {
    "before": null,
-   "bytes_after": 456,
+   "bytes_after": 527,
    "bytes_before": null,
    "group": "board",
    "how": "grid32",
@@ -2939,7 +2939,7 @@
   },
   "objects/candle_2_f3.png": {
    "before": null,
-   "bytes_after": 449,
+   "bytes_after": 523,
    "bytes_before": null,
    "group": "board",
    "how": "grid32",
@@ -3497,7 +3497,7 @@
   },
   "objects/deck_hatch.png": {
    "before": null,
-   "bytes_after": 492,
+   "bytes_after": 393,
    "bytes_before": null,
    "group": "board",
    "how": "grid32",
@@ -3520,7 +3520,7 @@
   },
   "objects/deck_hatch_2.png": {
    "before": null,
-   "bytes_after": 490,
+   "bytes_after": 332,
    "bytes_before": null,
    "group": "board",
    "how": "grid32",
