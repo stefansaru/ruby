@@ -735,6 +735,38 @@ few seconds each: too much or too little? (5) the weather's rates (Christmas sno
 of three; Detective and Cats one case in five, spells of 6 to 12 s): as ruled in words, the numbers
 are the agent's. (6) still open from round 2: the square sizes for the 48-pixel head.
 
+**The full redraw, Detective (2026-12-11, after round 3's verdict; TODO.md "The full redraw").**
+AI drafts under `output/` only, nothing in `assets/`. The eleven places of today after the Home and
+the three Vintage places, place by place, each kind drawn by the first place that lists it and
+reused after; the Home's missing files (its second variants, its other ways and corners) drawn in
+the spare cells of the places' sheets. Pipeline `output/prompts_style/redraw/` (`inventory.py`,
+`rd.py`, `descs.py`, `mock_rd.py`, `review_rd.py`, `floors_rd.py`), fixes and logs
+`output/prompts_style/fixes_rd/<place>/` (every drawing its script, `LOG.md` per place), tiles
+`output/generated/redraw/tiles/` named like the files they replace (Vintage ones under `vintage/`),
+review pictures `output/scratch/more20/<place>_redraw.png` and `<place>_review.png`. 66 pictures,
+8.04 USD (ledger 7.74 -> 15.78). Clarifications this round settled (agent, dated, for the owner to
+confirm):
+
+- **The chair's files become `objects/stool.png`, `stool_2.png`** (the owner's "a stool instead");
+  no `chair.png` is drawn. *Why:* the kind is renamed; the files follow the name.
+- **No upright or cornered fence and no standing bookcase is drawn** (`fence_v*`, `fence_ne*`...,
+  `bookcase_v*`). *Why:* the fence lies only across (acrossOnly, GEN-046) and the owner ruled the
+  bookcase "never stood up"; those files are never shown.
+- **A three-square drawing is 96 x 32 (32 x 96), or 96 x 42 (32 x 106) for a kind that rises**
+  (the volleyball net, the bamboo is two squares); the pilot's long sofa, bench and rug kept 96 x 32.
+  *Why:* the canvas is its squares plus the rise only where the kind may rise (section 1, 9).
+- **The `nw` and `se` corners are the `ne` and `sw` drawings mirrored** after their touch-up.
+  *Why:* the same L turned the other way; the light then falls from the top right, as on every
+  drawing the view already mirrors (drawnBacks).
+- **A turned drawing the models fail at is made by hand from its first variant** (recoloured: the
+  wardrobe, piano, long sofa and bench, bunk berth, bar counter, pool table, diving board standing;
+  or drawn from scratch: the volleyball net and whiteboard standing, the gym mat). *Why:* section
+  15.7; two Gemini failures would otherwise send them to OpenAI one by one.
+- **Gemini drew sheets off the asked grid about one time in four** (6 or 10 columns where 8 were
+  asked, rows shifted, extra cells): the cutter takes the grid the model drew, a cell map or a crop
+  per drawing (`rd.cut(grid=, cellmap=, crops=)`), never the even split blindly. Thin grid lines the
+  model drew are cleared by `clear_lines()` in every fix.
+
 ## 19. Checklist for one drawing
 
 - [ ] 32 art pixels a square (a head 48 on one square); canvas as section 1 (a rise only for a kind of section 9)
