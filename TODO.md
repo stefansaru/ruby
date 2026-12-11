@@ -957,6 +957,53 @@ in docs/History.md). Every item named here says what is left.
     **Left:** `table_tops.dart` to list the new tops (a counter's own tops: the card
     terminal and the cash register; plates in cafes and dining rooms), and the blink frames
     swapped in by the view.
+- **The second phone review (owner, 2026-12-11, evening, in words; build f14b534):**
+  "please help me specify, clarify, implement and test the following:"
+  - Detective Easy 26: "water looks not good, perhaps the wave should move slightly left
+    and right, please research better water effects"; "objects (boat) should have a
+    reflection in the water"; "bird should not fly backwards"; "snail could appear
+    anywhere on the grass outdoors"; "snail could appear on rock / concrete / pavement
+    outdoors too after it rains"; "The path tiles look a bit odd"; "the fountain on 4,4
+    should have a small animation too"; "the rose bushes look odd, let's call them flower
+    bushes, or make the roses more obvious".
+  - Detective Easy 70: "the teacup"; "same remark on the water, the wave effects could
+    look better"; "the jumping ramp makes no sense because it has no ground underneath,
+    perhaps let's draw some pavement on the jumping ramp on the rows 3-5, column5 of the
+    swimming pool"; "the objects on the countertop and long desk look too small and
+    cannot understand what they are".
+  - Detective Case 108: "the floor on the Evergreens looks weird, it can be improved";
+    "the candle should have a small animation, and flicker effect on the light e.g. the
+    flame should have 2-3 frames that change randomly and look like fire"; "longpressing
+    on the doors and windows should explain what they are"; "the doors and windows
+    should be explained in the books as objects too".
+  - "i cannot find any cafe".
+  - Detective 98 Steam Train: "in the meadow, the shadow of the hedge looks off. The
+    hedge looks weird, like two hedges combined"; "the chairs in the engine room look
+    too dark".
+  - Detective 94 Steam Train: "i don't understand what is under the table on R4C5 in the
+    restaurant"; "trains should have less bobbing".
+  - Case 138 Normal: "The lake contains reeds but these have weird background, I don't
+    understand"; "snails should appear also on the grass outdoors"; "the plank brdiges
+    are off-center".
+  - Detective Case 143 Normal: "the deck chairs i don't understand that they are chairs";
+    "the objects on the countertop in the galley are too small"; "the rope looks weird,
+    we could improve it".
+  - Found on the renders (`output/scratch/more25/before/`): the Steam Train cases are
+    Normal 94 and 98; "under the table" is the plates drawn under the tabletop between
+    the legs (a bug of the tops' place); Easy 94 has a Cafe (and Hard, Expert and Very
+    hard 26 and 94).
+  - **Ruled by multiple choice the same evening:** the rose bush becomes the **flower
+    bush** (renamed in every language, big simple blooms, packs remade); the tops "should
+    have the same pixel size as the rest of the drawing, not just smaller, but less pixels
+    too, it is also drawn too small, and in a weird position at the bottom of the
+    countertop. I cannot tell what's on the long desk, whether it's a monitor or not. The
+    stool looks too big"; the diving board's foot square paved, the board over the water;
+    long-pressing a door or a window opens a card, the books list them beside the objects
+    ("Sounds good. but you can see through it if it's open only. We should make a second
+    batch of doors that are open, at an angle e.g. 45 degrees."), and then **open and
+    closed doors** as a rule: a closed door stops the view like a wall, an open one (drawn
+    open at about 45 degrees) lets it through; windows always let it through. Engine,
+    solver, wording, glossary, books and every pack.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,
