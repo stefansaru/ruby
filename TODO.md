@@ -1958,3 +1958,8 @@ in docs/History.md). Every item named here says what is left.
 - Critters (docs/drafts/Critters.md), owner's answers: the kitchen cockroach as a cartoon
   beetle; critters now and then (one every 20-40 s, gone in a few seconds); a placed piece makes
   a critter scurry away (no game effect); critters 1.5 x life size.
+  - More answers: a tapped critter reacts a little (a hop or flap, a tiny sound; the switches
+    respected); the spider and the snake both OK; where a critter clashes with an artefact
+    (scarab, owl) the artefact changes; **everything at once** (all critters and scene
+    animations). The rest as the draft recommends (no mouse, rat, fish or cat critters in Cats;
+    critters hide in the rain).
