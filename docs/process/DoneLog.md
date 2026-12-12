@@ -2750,3 +2750,31 @@ phone; committed and pushed.
     drawn again from AI sheets (ChatGPT and Gemini, 0.92 USD) at 29 x 29 and touched up to
     the template; 22 faces put back on their own skin tones (v3); the cats keep their
     80-pixel looks (`overlays/cats/`, `Art.looks(cat:)`). docs/Art.md 12.68.
+
+## The hint's names and pictures of why, the long press, and the case rules as a group (2026-12-12; batches 9 and 10, TODO 25 and 157)
+
+- **A label per hint step** (owner, 2026-12-11, night, batch 9, "all as proposed" on
+  docs/features/Hints.md): right of "Step n of m", the glossary title of the technique of
+  every step of the solver (not on the person's own statements), in a thin frame; a tap
+  opens its new glossary card. Ten cards `tech_*` (English from docs/Techniques.md's
+  examples, proposed copy; the nine other languages agent drafts). `WalkStep.term`,
+  `techniqueTerm`, `TechniqueLabel`.
+- **The pictures of why:** a counting step that lights one area shows "have of need" on
+  that area's tab (`StepCount`, `paintTabCount`; green when met); a group step draws its
+  people's marks in their own colour (`WalkStep.group`, `GridMarks.tinted`); a dead end that
+  leaves somebody with no square draws the squares the supposition took from them, struck
+  with their letter, six at most, " …" after the sentence beyond (`DeadEnd.chain`,
+  `WalkStep.chain`).
+- **A long press on a person's card** shows the squares they can still be on at the
+  board's first reading (`openSquares`, `CaseSession.openSquaresOf`: their own statements,
+  the rules, the people placed right; not the solver's full set, which from the empty board
+  is the answer) as black marks, with "**Cora** can still be on these squares." and Close.
+- **The case rules as their own group** (batch 10, item 157): "CASE RULES" above the rule
+  lines and statements about everyone, "STATEMENTS" above the cards (`StatementList`, new
+  `lib/screens/statement_list.dart`; `Wording.rulesHeading`, `statementsHeading`); no
+  heading in a case with neither.
+- To stay under the 2000-line bound, the hint marks' painting left `case_grid.dart`
+  (`lib/widgets/hint_marks_paint.dart`) and the list and three rectangle helpers left
+  `case_screen.dart` (`statement_list.dart`, `lesson_spots.dart`). Tests
+  `test/engine/hint_pictures_test.dart` (GEN-052), `test/screens/hint_pictures_test.dart`
+  (APP-GAM-006, APP-UX-027); pictures in `output/scratch/more42/`. No pack changed.

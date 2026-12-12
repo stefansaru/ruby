@@ -130,6 +130,18 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
   @override
   String get hintPreviousButton => 'Înapoi';
 
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it.
+  @override
+  String hintCount(int have, int need) => '$have din $need';
+
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it. "pe" a square, as the glossary's door cards.
+  @override
+  String hintCanStillBe(CaseDef c, int person, Mode mode) =>
+      '${piece(c, person, mode, first: true)} mai poate fi pe aceste '
+      'căsuțe.';
+
   // owner, 2026-12-06 (review walkthrough): "nici ..., nici ..." (was "nu era pe un rând
   // sau pe o coloană deja ocupată").
   @override

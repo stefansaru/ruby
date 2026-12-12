@@ -275,6 +275,73 @@ roGlossary = <String, (String, String)>{
     'O fereastră se află pe o latură a unei căsuțe, într-un perete. Cine stă '
         'pe acea căsuță este în fața ei. Poți vedea prin ea.',
   ),
+  // The ways of thinking a hint step can be. Agent draft (2026-12-12),
+  // batch 9/10 of 2026-12-11; no native speaker has read it. `{oneOf}` is
+  // "una dintre persoane", "unul dintre personaje"; `{oneX}` and
+  // `{otherX}` "una ... celeilalte", "unul ... celuilalt".
+  'tech_clue': (
+    'Afirmație',
+    'O afirmație despre {oneOf} exclude fiecare căsuță unde ar fi falsă. '
+        '**Anna era pe un scaun** și sunt două scaune: Anna este pe una '
+        'dintre aceste două căsuțe.',
+  ),
+  'tech_single': (
+    'A rămas o căsuță',
+    'Când pentru {oneOf} a rămas o singură căsuță, acolo este. Atunci '
+        'nimeni altcineva nu poate fi pe rândul sau pe coloana acelei căsuțe.',
+  ),
+  'tech_lastInLine': (
+    'Ultimul din linie',
+    'Un rând sau o coloană unde trebuie să fie cineva are nevoie de '
+        '{oneOf}. Când doar {oneOf} mai poate fi acolo, stă în acea linie, '
+        'iar căsuțele sale din alte locuri sunt excluse.',
+  ),
+  'tech_oneFreeSquare': (
+    'O căsuță liberă',
+    'Un rând sau o coloană unde trebuie să fie cineva mai are o singură '
+        'căsuță liberă. Cineva stă pe ea, chiar înainte să știi cine, deci '
+        'nimeni altcineva nu poate fi pe linia care trece de-a curmezișul '
+        'prin acea căsuță.',
+  ),
+  'tech_intersection': (
+    'Totul pe o linie',
+    'Uită-te la căsuțele rămase pentru {oneOf}. Dacă sunt toate pe o '
+        'coloană, coloana aceea este ocupată și nimeni altcineva nu poate fi '
+        'pe ea. Dacă doar se încrucișează, o căsuță aliniată cu fiecare '
+        'dintre ele este exclusă pentru toți ceilalți.',
+  ),
+  'tech_pair': (
+    'Două persoane împreună',
+    'O afirmație poate lega {two}: {oneX} deasupra {otherX}, în aceeași '
+        'zonă, la câțiva pași. O căsuță este exclusă pentru {oneX} dintre ele '
+        'dacă nu-i lasă {otherX} nicio căsuță potrivită.',
+  ),
+  'tech_subset': (
+    'Rânduri comune',
+    'Când {two} sau trei au toate căsuțele rămase pe tot atâtea rânduri, '
+        'umplu acele rânduri între ele. Nimeni altcineva nu poate fi pe acele '
+        'rânduri. La fel și cu coloanele.',
+  ),
+  'tech_counting': (
+    'Numărare',
+    'Unele afirmații numără: singur, cu exact alți doi, exact unul pe un '
+        'scaun. Când numărul este sigur atins, nimeni altcineva nu mai poate '
+        'fi acolo; când mai pot fi acolo doar exact câți trebuie, nu poate '
+        'lipsi nimeni. Indiciul arată numărul pe eticheta zonei: **2 din 2**.',
+  ),
+  'tech_whatIf': (
+    'Încearcă și vezi',
+    'Presupune că {oneOf} stă pe una dintre ultimele sale căsuțe și '
+        'urmărește ce rezultă. Dacă cineva rămâne fără căsuță, un rând rămâne '
+        'gol sau o numărătoare nu mai iese, acea căsuță este exclusă.',
+  ),
+  'tech_liarSplit': (
+    'Care afirmație e falsă?',
+    'Într-un caz în care exact o afirmație este falsă, încearcă pe rând '
+        'fiecare afirmație ca fiind cea falsă, cu toate celelalte adevărate. '
+        'Toate încercările în afară de una duc la ceva imposibil; cea care '
+        'rămâne arată afirmația falsă.',
+  ),
 };
 
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
@@ -322,6 +389,18 @@ mixin RoGlossary on WordingBase {
         Mode.cat => 'o singură pisică',
         Mode.christmas => 'un singur personaj',
       })
+      // The cards of the hint steps (agent draft, 2026-12-12, batch 9/10 of
+      // 2026-12-11; no native speaker has read it).
+      .replaceAll('{oneOf}', switch (mode) {
+        Mode.detective => 'una dintre persoane',
+        Mode.cat => 'una dintre pisici',
+        Mode.christmas => 'unul dintre personaje',
+      })
+      .replaceAll('{oneX}', mode == Mode.christmas ? 'unul' : 'una')
+      .replaceAll(
+        '{otherX}',
+        mode == Mode.christmas ? 'celuilalt' : 'celeilalte',
+      )
       .replaceAll('{each}', switch (mode) {
         Mode.detective => 'câte o persoană',
         Mode.cat => 'câte o pisică',

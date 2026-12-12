@@ -194,6 +194,50 @@ brGlossary = <String, (String, String)>{
     'Janela',
     'Uma janela fica em um dos lados de um quadrado, em uma parede. Quem está nesse quadrado está em frente à janela. Dá para ver através dela.',
   ),
+  // The ways of thinking a hint step can be. Agent draft (2026-12-12),
+  // batch 9/10 of 2026-12-11; no native speaker has read it. Said with
+  // {um_dos} and {dois}, so no word has to agree with "pessoa" or "gato";
+  // Portugal's below.
+  'tech_clue': (
+    'Afirmação',
+    'Uma afirmação sobre {um_dos} descarta todos os quadrados em que ela seria falsa. **Anna estava em uma cadeira**, e há duas cadeiras: Anna está em um desses dois quadrados.',
+  ),
+  'tech_single': (
+    'Sobra um quadrado',
+    'Quando sobra um só quadrado para {um_dos}, é ali que fica. Então mais ninguém pode estar na linha ou na coluna desse quadrado.',
+  ),
+  'tech_lastInLine': (
+    'Último na linha',
+    'Uma linha ou coluna que precisa ter alguém precisa de {um_dos}. Quando só sobra {um_dos} que pode estar ali, o lugar fica nessa linha ou coluna, e os outros quadrados que ainda tinha são descartados.',
+  ),
+  'tech_oneFreeSquare': (
+    'Um quadrado livre',
+    'Uma linha ou coluna que precisa ter alguém tem só um quadrado livre. Alguém está nele, mesmo antes de você saber quem, então mais ninguém pode estar na linha ou coluna que cruza esse quadrado.',
+  ),
+  'tech_intersection': (
+    'Tudo alinhado',
+    'Olhe os quadrados que sobram para {um_dos}. Se estão todos em uma coluna, essa coluna fica ocupada e mais ninguém pode estar nela. Se eles só se cruzam, um quadrado alinhado com todos eles fica descartado para todos os outros.',
+  ),
+  'tech_pair': (
+    'Duas pessoas juntas',
+    'Uma afirmação pode ligar {dois}: um acima do outro, na mesma área, a poucos passos. Um quadrado é descartado para um dos dois quando não deixa para o outro nenhum quadrado que combine com ele.',
+  ),
+  'tech_subset': (
+    'Linhas compartilhadas',
+    'Se {dois}, ou três, têm todos os quadrados que sobram em igual número de linhas, essas linhas ficam para esse grupo. Mais ninguém pode estar nelas. Com as colunas é igual.',
+  ),
+  'tech_counting': (
+    'Contar',
+    'Algumas afirmações contam: sozinho, com exatamente outros dois, exatamente um em uma cadeira. Quando a conta já fecha com certeza, mais ninguém pode estar ali; quando só podem estar ali os que bastam, ninguém pode faltar. A dica mostra a conta na plaquinha da área: **2 de 2**.',
+  ),
+  'tech_whatIf': (
+    'Experimente e veja',
+    'Suponha que {um_dos} está em um dos seus últimos quadrados e siga o que isso deixa. Se alguém ficar sem quadrado, uma linha ficar vazia ou uma conta não puder fechar, esse quadrado é descartado.',
+  ),
+  'tech_liarSplit': (
+    'Uma afirmação é falsa',
+    'Em um caso em que exatamente uma afirmação é falsa, teste cada afirmação por vez como a falsa, com todas as outras verdadeiras. Todos os testes menos um levam a algo impossível; o que sobra mostra a falsa.',
+  ),
 };
 
 /// What Portugal reads differently.
@@ -331,6 +375,45 @@ ptGlossary = <String, (String, String)>{
   'window': (
     'Janela',
     'Uma janela fica num dos lados de um quadrado, numa parede. Quem está nesse quadrado está em frente à janela. Vê-se através dela.',
+  ),
+  // The hint steps' cards as Portugal reads them ("tu", "num", "tem de",
+  // "pista", "etiqueta", "bate certo"). Agent draft (2026-12-12), batch
+  // 9/10 of 2026-12-11; no native speaker has read it.
+  'tech_clue': (
+    'Afirmação',
+    'Uma afirmação sobre {um_dos} exclui todos os quadrados em que ela seria falsa. **A Anna estava numa cadeira**, e há duas cadeiras: a Anna está num desses dois quadrados.',
+  ),
+  'tech_lastInLine': (
+    'Último na linha',
+    'Uma linha ou coluna que tem de ter alguém precisa de {um_dos}. Quando só sobra {um_dos} que pode estar ali, o lugar fica nessa linha ou coluna, e os outros quadrados que ainda tinha são excluídos.',
+  ),
+  'tech_oneFreeSquare': (
+    'Um quadrado livre',
+    'Uma linha ou coluna que tem de ter alguém só tem um quadrado livre. Alguém está nele, mesmo antes de saberes quem, por isso mais ninguém pode estar na linha ou coluna que cruza esse quadrado.',
+  ),
+  'tech_intersection': (
+    'Tudo alinhado',
+    'Olha para os quadrados que sobram para {um_dos}. Se estão todos numa coluna, essa coluna fica ocupada e mais ninguém pode estar nela. Se só se cruzam, um quadrado alinhado com todos eles fica excluído para todos os outros.',
+  ),
+  'tech_pair': (
+    'Duas pessoas juntas',
+    'Uma afirmação pode ligar {dois}: um acima do outro, na mesma área, a poucos passos. Um quadrado fica excluído para um dos dois quando não deixa ao outro nenhum quadrado que bata certo com ele.',
+  ),
+  'tech_subset': (
+    'Linhas partilhadas',
+    'Se {dois}, ou três, têm todos os quadrados que sobram em igual número de linhas, essas linhas ficam para esse grupo. Mais ninguém pode estar nelas. Com as colunas é igual.',
+  ),
+  'tech_counting': (
+    'Contar',
+    'Algumas afirmações contam: sozinho, com exatamente outros dois, exatamente um numa cadeira. Quando a conta já fecha com certeza, mais ninguém pode estar ali; quando só podem estar ali os que bastam, ninguém pode faltar. A pista mostra a conta na etiqueta da área: **2 de 2**.',
+  ),
+  'tech_whatIf': (
+    'Experimenta e vê',
+    'Supõe que {um_dos} está num dos seus últimos quadrados e segue o que isso deixa. Se alguém ficar sem quadrado, uma linha ficar vazia ou uma conta não puder bater certo, esse quadrado é excluído.',
+  ),
+  'tech_liarSplit': (
+    'Uma afirmação é falsa',
+    'Num caso em que exatamente uma afirmação é falsa, testa cada afirmação à vez como a falsa, com todas as outras verdadeiras. Todos os testes menos um levam a algo impossível; o que sobra mostra a falsa.',
   ),
 };
 

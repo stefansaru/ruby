@@ -210,3 +210,33 @@ class LessonSpots {
     }
   }
 }
+
+/// The box of [box]'s widget in the coordinates of [screen]'s, or null
+/// while either is not laid out. (Out of `case_screen.dart`, 2026-12-12.)
+Rect? rectIn(GlobalKey screen, GlobalKey box) {
+  final whole = screen.currentContext?.findRenderObject();
+  final part = box.currentContext?.findRenderObject();
+  if (whole is! RenderBox || part is! RenderBox || !part.hasSize) return null;
+  return part.localToGlobal(Offset.zero, ancestor: whole) & part.size;
+}
+
+/// [all] as far as each is seen through [window] (those of [keep] whole,
+/// those outside it left out); [all] itself with no window.
+List<Rect> clipRects(
+  List<Rect> all,
+  Rect? window, {
+  List<Rect> keep = const <Rect>[],
+}) => window == null
+    ? all
+    : <Rect>[
+        for (final rect in all)
+          if (keep.contains(rect))
+            rect
+          else if (rect.overlaps(window))
+            rect.intersect(window),
+      ];
+
+/// [a] and [b] hold the same boxes in the same order.
+bool sameRects(List<Rect> a, List<Rect> b) =>
+    a.length == b.length &&
+    Iterable<int>.generate(a.length).every((int i) => a[i] == b[i]);

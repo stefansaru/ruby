@@ -21,6 +21,7 @@ import 'board_objects.dart';
 import 'facing.dart';
 import 'glass_math.dart';
 import 'grid_light.dart';
+import 'hint_marks_paint.dart';
 import 'ink.dart';
 import 'piece.dart';
 import 'ui_art.dart';
@@ -199,6 +200,8 @@ class GridMarks {
     this.squares = const <int>{},
     this.areas = const <int>{},
     this.spot,
+    this.tinted = const <String, Color>{},
+    this.count,
   });
 
   /// The letter on the marks: the person the hint is about.
@@ -235,6 +238,14 @@ class GridMarks {
 
   /// The square of a wrong placement the hint is about: framed.
   final int? spot;
+
+  /// The letters of [others] drawn in their own colour, not pale: the
+  /// people of a group that fills some lines (owner, 2026-12-11, batch 9).
+  final Map<String, Color> tinted;
+
+  /// A count to show on the tab of an area: the area, the words ("2 of
+  /// 2"), how many are there and how many the statement names (batch 9).
+  final (int area, String text, int have, int need)? count;
 }
 
 /// The thin lines between the squares, over the floor tiles and under the
@@ -1729,137 +1740,17 @@ class _GridPainter extends CustomPainter {
     }
   }
 
-  /// The marks of a hint: a small disc with the person's letter on every
-  /// square still possible, black while there are several and green when
-  /// one is left; a faint struck disc where the step took one away; and
-  /// the squares of somebody else the step rests on, as small pale discs
-  /// in a corner. Smaller than a placed piece and without a badge, so
-  /// that nobody takes a mark for a piece.
-  void _marks(Canvas canvas, GridMarks marks) {
-    final c = session.c;
-    final cell = g.cell;
-    Offset centreOf(int index) {
-      final x = c.cells[index];
-      return g.rectOf(x.row, x.col).center;
-    }
-
-    // Not on the square of the wrong piece a hint is about: the piece
-    // itself stands there.
-    bool here(int index) =>
-        c.cells[index].grid == gridIndex && index != marks.spot;
-
-    for (final index in marks.removed) {
-      if (!here(index)) continue;
-      final at = centreOf(index);
-      final r = cell * 0.17;
-      canvas.drawCircle(at, r, Paint()..color = const Color(0x8CFFFFFF));
-      _text(
-        canvas,
-        marks.letter,
-        at,
-        r * 1.25,
-        const Color(0x99000000),
-        face: _letters,
-      );
-      canvas
-        ..drawCircle(
-          at,
-          r,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = cell * 0.02
-            ..color = const Color(0x99000000),
-        )
-        ..drawLine(
-          at + Offset(-r * 1.25, r * 1.25),
-          at + Offset(r * 1.25, -r * 1.25),
-          Paint()
-            ..strokeWidth = cell * 0.045
-            ..strokeCap = StrokeCap.round
-            ..color = const Color(0xE6C5221F),
-        );
-    }
-    // Somebody else's marks, left and taken away, in the lower right
-    // corner (the tabs with the area names hang from the top and the
-    // left): side by side, four to a row, so that a statement that rules
-    // out several people shows each letter (owner, 2026-12-01).
-    final small = <int, List<(String, bool)>>{};
-    void put(Map<String, Set<int>> byLetter, bool struck) {
-      byLetter.forEach((String letter, Set<int> squares) {
-        for (final index in squares) {
-          if (here(index)) {
-            (small[index] ??= <(String, bool)>[]).add((letter, struck));
-          }
-        }
-      });
-    }
-
-    put(marks.others, false);
-    put(marks.gone, true);
-    small.forEach((int index, List<(String, bool)> some) {
-      final x = c.cells[index];
-      final corner = g.rectOf(x.row, x.col).bottomRight;
-      // One alone as before; several a little smaller, to fit four.
-      final r = cell * (some.length == 1 ? 0.13 : 0.11);
-      for (var k = 0; k < some.length; k++) {
-        final (letter, struck) = some[k];
-        final at =
-            corner -
-            Offset(
-              cell * (0.2 + 0.225 * (k % 4)),
-              cell * (0.2 + 0.24 * (k ~/ 4)),
-            );
-        final ink = struck ? const Color(0x99000000) : const Color(0xDD000000);
-        canvas
-          ..drawCircle(
-            at,
-            r,
-            Paint()
-              ..color = struck
-                  ? const Color(0x8CFFFFFF)
-                  : const Color(0xF2FFFFFF),
-          )
-          ..drawCircle(
-            at,
-            r,
-            Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = cell * 0.025
-              ..color = ink,
-          );
-        _text(canvas, letter, at, r * 1.3, ink, face: _letters);
-        if (struck) {
-          canvas.drawLine(
-            at + Offset(-r * 1.2, r * 1.2),
-            at + Offset(r * 1.2, -r * 1.2),
-            Paint()
-              ..strokeWidth = cell * 0.035
-              ..strokeCap = StrokeCap.round
-              ..color = const Color(0xE6C5221F),
-          );
-        }
-      }
-    });
-    final one = marks.left.length == 1;
-    // The one mark left swells and settles a few times, then stands.
-    final t = pulse?.value ?? 0;
-    final wave = one ? 0.5 - 0.5 * _cos(t * 6 * 3.141592653589793) : 0.0;
-    for (final index in marks.left) {
-      if (!here(index)) continue;
-      final at = centreOf(index);
-      final r = cell * (one ? 0.25 + 0.035 * wave : 0.2);
-      canvas
-        ..drawCircle(at, r + cell * 0.03, Paint()..color = Colors.white)
-        ..drawCircle(
-          at,
-          r,
-          Paint()..color = one ? standingGreen : const Color(0xFF111111),
-        );
-      _text(canvas, marks.letter, at, r * 1.3, Colors.white, face: _letters);
-    }
-  }
-
-  static double _cos(double x) => math.cos(x);
+  /// The marks of a hint ([paintHintMarks], hint_marks_paint.dart).
+  void _marks(Canvas canvas, GridMarks marks) => paintHintMarks(
+    canvas,
+    marks,
+    c: session.c,
+    gridIndex: gridIndex,
+    g: g,
+    t: pulse?.value ?? 0,
+    write: (canvas, text, at, size, color) =>
+        _text(canvas, text, at, size, color, face: _letters),
+  );
 
   /// Writes each area's name on a tab in the colour of the wall, at the
   /// spot [areaTabs] finds (owner, 2026-12-09, N5 and N6): under the area's
@@ -1889,6 +1780,11 @@ class _GridPainter extends CustomPainter {
       if (tab.bottom) canvas.translate(0, -tab.height);
       final down = tab.bottom || tab.turned ? 0.0 : tab.height;
       final up = tab.height - down;
+      // The count of a hint's counting step, past the tab (batch 9).
+      final count = marks?.count;
+      if (count != null && count.$1 == tab.area) {
+        paintTabCount(canvas, tab, count.$2, count.$3, count.$4);
+      }
       canvas
         ..drawPath(
           Path()

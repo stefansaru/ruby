@@ -267,6 +267,73 @@ plGlossary = <String, (String, String)>{
     'Okno jest na jednym z boków pola, w ścianie. Kto stoi na tym polu, jest '
         'przed nim. Można przez nie patrzeć.',
   ),
+  // The ways of thinking a hint step can be. Agent draft (2026-12-12),
+  // batch 9/10 of 2026-12-11; no native speaker has read it. `{mnogie}`
+  // is the plural after `{dwa}` ("dwie osoby", "dwa koty"), `{jego}` the
+  // possessive of `{jeden}` ("jej", "jego").
+  'tech_clue': (
+    'Wypowiedź',
+    'Wypowiedź o kimś wyklucza każde pole, na którym byłaby fałszywa. '
+        '**Anna była na krześle**, a są dwa krzesła: Anna jest na jednym z '
+        'tych dwóch pól.',
+  ),
+  'tech_single': (
+    'Zostało jedno pole',
+    'Gdy {jeden} ma już tylko jedno pole, to właśnie tam jest. Wtedy w '
+        '{jego} rzędzie ani w {jego} kolumnie nie może być {nikogo}.',
+  ),
+  'tech_lastInLine': (
+    'Ostatni w linii',
+    'W rzędzie lub kolumnie, w których ktoś musi być, musi się znaleźć '
+        '{jeden}. Gdy może tam być już tylko {jeden}, to jest w tej linii, a '
+        '{jego} pola gdzie indziej odpadają.',
+  ),
+  'tech_oneFreeSquare': (
+    'Jedno wolne pole',
+    'Rząd lub kolumna, w których ktoś musi być, mają już tylko jedno wolne '
+        'pole. Ktoś na nim stoi, nawet zanim wiesz kto, więc w linii '
+        'poprzecznej przez to pole nie może być {nikogo}.',
+  ),
+  'tech_intersection': (
+    'Wszystko w jednej linii',
+    'Spójrz na pola, które ma jeszcze {jeden}. Jeśli wszystkie leżą w '
+        'jednej kolumnie, ta kolumna jest {jego} i nie może w niej być '
+        '{nikogo}. Jeśli tylko się krzyżują, pole leżące w jednej linii z '
+        'każdym z nich odpada dla wszystkich innych.',
+  ),
+  'tech_pair': (
+    'Dwie osoby razem',
+    'Wypowiedź może łączyć {dwa} {mnogie}: jedno nad drugim, w tym samym '
+        'obszarze, kilka kroków od siebie. Pole odpada dla jednego z nich, '
+        'jeśli drugiemu nie zostawia żadnego pasującego pola.',
+  ),
+  'tech_subset': (
+    'Wspólne rzędy',
+    'Gdy {dwa} lub trzy {mnogie} mają wszystkie pozostałe pola w tylu samo '
+        'rzędach, wypełniają te rzędy między sobą. W tych rzędach nie może '
+        'być {nikogo}. Tak samo jest z kolumnami.',
+  ),
+  'tech_counting': (
+    'Liczenie',
+    'Niektóre wypowiedzi liczą: sam, z dokładnie dwoma innymi, dokładnie '
+        'jeden na krześle. Gdy na pewno jest ich tam już dość, nie może tam '
+        'być {nikogo}; gdy może tam być już tylko tyle, ile trzeba, nikogo '
+        'z nich nie może zabraknąć. Podpowiedź pokazuje liczbę na tabliczce '
+        'obszaru: **2 z 2**.',
+  ),
+  'tech_whatIf': (
+    'Sprawdź i zobacz',
+    'Załóż, że {jeden} stoi na jednym ze swoich ostatnich pól, i zobacz, co '
+        'z tego wynika. Jeśli komuś nie zostanie żadne pole, jakiś rząd '
+        'zostanie pusty albo liczenie się nie zgodzi, to pole odpada.',
+  ),
+  'tech_liarSplit': (
+    'Która jest fałszywa?',
+    'W sprawie, w której dokładnie jedna wypowiedź jest fałszywa, sprawdź '
+        'po kolei każdą wypowiedź jako tę fałszywą, a wszystkie inne jako '
+        'prawdziwe. Każda próba oprócz jednej prowadzi do czegoś '
+        'niemożliwego; ta, która zostaje, wskazuje fałszywą wypowiedź.',
+  ),
 };
 
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).
@@ -356,6 +423,14 @@ mixin PlGlossary on WordingBase {
         .replaceAll('{inny}', inny)
         .replaceAll('{raz}', raz)
         .replaceAll('{dwa}', dwa)
+        // The cards of the hint steps (agent draft, 2026-12-12, batch 9/10
+        // of 2026-12-11; no native speaker has read it).
+        .replaceAll('{mnogie}', switch (mode) {
+          Mode.detective => 'osoby',
+          Mode.cat => 'koty',
+          Mode.christmas => 'postacie',
+        })
+        .replaceAll('{jego}', mode == Mode.cat ? 'jego' : 'jej')
         .replaceAll('{dwoch}', switch (mode) {
           Mode.detective => 'dwóch osób',
           Mode.cat => 'dwóch kotów',

@@ -166,6 +166,18 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
   @override
   String get hintPreviousButton => 'Wstecz';
 
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it.
+  @override
+  String hintCount(int have, int need) => '$have z $need';
+
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it. The present tense: no gender to agree with.
+  @override
+  String hintCanStillBe(CaseDef c, int person, Mode mode) =>
+      '${piece(c, person, mode, first: true)} może jeszcze być na tych '
+      'polach.';
+
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
       // A thing begins the sentence with a capital: "**Obraz** nie był

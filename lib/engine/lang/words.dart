@@ -496,6 +496,16 @@ abstract class Wording {
   /// (owner, 2026-12-01, problem 27).
   String get hintPreviousButton;
 
+  /// The count a counting step of a hint shows on the tab of the area it
+  /// counts: [have] people there for certain of the [need] its statement
+  /// names, "2 of 2" (owner, 2026-12-11, batch 9).
+  String hintCount(int have, int need);
+
+  /// The bar a long press on a person's card opens over their marks:
+  /// "**Cora** can still be on these squares." (owner, 2026-12-11, batch
+  /// 9).
+  String hintCanStillBe(CaseDef c, int person, Mode mode);
+
   // ------------------------------------------------------------------
   // The glossary
   // ------------------------------------------------------------------
@@ -515,6 +525,14 @@ abstract class Wording {
 
   String get glossaryLabel;
   String get objectsHeading;
+
+  /// The small heading over the rules of a case in the list of
+  /// statements: "Case rules" (owner, 2026-12-11, batch 10, item 157).
+  String get rulesHeading;
+
+  /// The small heading over the people's cards under the case rules:
+  /// "Statements" (owner, 2026-12-11, batch 10, item 157).
+  String get statementsHeading;
 
   /// What the card of an object says under its name: "Someone can be on
   /// it." for one that can be stood on, "It fills its square: nobody can

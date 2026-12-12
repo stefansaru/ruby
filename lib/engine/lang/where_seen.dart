@@ -562,6 +562,24 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     chars: 20,
     fit: _oneLine,
   ),
+  'hintCount': Where(
+    'Case screen',
+    "grid > during a hint's counting step, on the tag of the area it counts",
+    chars: 8,
+    fit: 'one line beside the area name, on the grid',
+  ),
+  'rulesHeading': Where(
+    'Case screen',
+    'small capital heading above the rule lines of a case',
+    chars: 24,
+    fit: _oneLine,
+  ),
+  'statementsHeading': Where(
+    'Case screen',
+    "small capital heading above the people's cards, under the rules",
+    chars: 24,
+    fit: _oneLine,
+  ),
   'objectSits': Where(
     'Glossary',
     'card of an object (also opened from the grid) > its line',

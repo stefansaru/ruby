@@ -8,6 +8,7 @@ import 'atoms.dart';
 import 'clue.dart';
 import 'logic_solver.dart';
 import 'model.dart';
+import 'wrong_square.dart' show placedRight;
 
 /// What the placements so far say about one statement: nothing yet, it
 /// fits, or it cannot be true as things stand.
@@ -633,6 +634,15 @@ class CaseSession {
     }
     return _hint;
   }
+
+  /// Every square [person] can still be on, read from the board as it
+  /// stands: the people placed right, the rows and columns they take, the
+  /// person's own statements and the case's rules ([openSquares]; owner,
+  /// 2026-12-11, batch 9: a long press on a person's card). The person's
+  /// own piece, placed or not, is not counted. Nothing is followed further:
+  /// it is the first picture of a hint, for anyone, on request.
+  Set<int> openSquaresOf(int person) =>
+      openSquares(c, placedRight(c, pos), person);
 
   Hint? _workOutHint() {
     final answer = c.solution!;

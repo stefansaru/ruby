@@ -479,6 +479,13 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get objectsHeading => 'Objets';
 
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it.
+  @override
+  String get rulesHeading => 'Règles de l’enquête';
+  @override
+  String get statementsHeading => 'Déclarations';
+
   /// The card of an object stands under the object's name, so it says
   /// "il", "elle", "ils" or "elles" by the noun (a table is "elle", a bed
   /// "il", reeds "ils"); "Cet objet" for a key the table does not have.

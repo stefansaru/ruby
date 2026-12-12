@@ -26,6 +26,8 @@ const List<String> markedGetters = <String>[
   'hintPreviousButton',
   'glossaryLabel',
   'objectsHeading',
+  'rulesHeading',
+  'statementsHeading',
   'appTitle',
   'christmasTitleBar',
   'lessonsLabel',
@@ -118,6 +120,10 @@ class MarkedWording extends WordingEnGb {
   String get glossaryLabel => _m(super.glossaryLabel);
   @override
   String get objectsHeading => _m(super.objectsHeading);
+  @override
+  String get rulesHeading => _m(super.rulesHeading);
+  @override
+  String get statementsHeading => _m(super.statementsHeading);
   @override
   String get appTitle => _m(super.appTitle);
   @override
@@ -345,6 +351,11 @@ class MarkedWording extends WordingEnGb {
   @override
   String hintOneLeft(CaseDef c, int person, Mode mode) =>
       _m(const WordingEnGb().hintOneLeft(c, person, mode));
+  @override
+  String hintCanStillBe(CaseDef c, int person, Mode mode) =>
+      _m(const WordingEnGb().hintCanStillBe(c, person, mode));
+  @override
+  String hintCount(int have, int need) => _m(super.hintCount(have, need));
   @override
   String hintOnlyLeft(CaseDef c, int person, Mode mode) =>
       _m(const WordingEnGb().hintOnlyLeft(c, person, mode));

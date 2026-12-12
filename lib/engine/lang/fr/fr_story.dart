@@ -152,6 +152,18 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
   @override
   String get hintPreviousButton => 'Précédent';
 
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it. Through [frTypo], as the glossary's « **2 sur 2** ».
+  @override
+  String hintCount(int have, int need) => frTypo('$have sur $need');
+
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it.
+  @override
+  String hintCanStillBe(CaseDef c, int person, Mode mode) => frTypo(
+    '${piece(c, person, mode, first: true)} peut encore être sur ces cases.',
+  );
+
   @override
   String hintTaken(CaseDef c, int person, Mode mode) => frTypo(
     // « aucune des », the negation over rows and columns both (ChatGPT

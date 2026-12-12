@@ -411,6 +411,13 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get objectsHeading => 'Objetos';
 
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it.
+  @override
+  String get rulesHeading => 'Reglas del caso';
+  @override
+  String get statementsHeading => 'Declaraciones';
+
   /// The card is told which object it is of (2026-12-01), so "it" agrees
   /// with the object's noun: "sobre él", "sobre ella", "sobre ellos". An
   /// object the table does not know is "este objeto".

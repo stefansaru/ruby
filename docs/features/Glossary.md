@@ -93,7 +93,7 @@ has no italic, and a slant laid on it by the engine is hard to read (the agent's
 
 ## The terms
 
-Thirty (28 until 2026-12-02, 27 until 2026-12-01; the list is `glossary` in
+Thirty words, and since 2026-12-12 ten ways of thinking (below) after them (28 until 2026-12-02, 27 until 2026-12-01; the list is `glossary` in
 `lib/engine/glossary.dart`):
 
 Row and column; grid; area; in; on; behind (2026-12-11); beside; on exactly N sides; in front of; edge; corner of the grid;
@@ -104,6 +104,18 @@ same position; everyone except; statements
 about everyone; no touching; one false statement ("one liar" until 2026-12-08, owner). The last four have no picture
 in the game; the printed books draw their own for the last three since 2026-12-09 (owner,
 TODO 281; `bookPictures` in test/book/book_test.dart, docs/features/Books.md).
+
+**The ways of thinking of a hint** (2026-12-12; owner, 2026-12-11, night, batch 9: "a label
+per hint step with a glossary card per technique"): ten cards with no picture and no
+statement that says them, ids `tech_clue`, `tech_single`, `tech_lastInLine`,
+`tech_oneFreeSquare`, `tech_intersection`, `tech_pair`, `tech_subset`, `tech_counting`,
+`tech_whatIf`, `tech_liarSplit` (`techniqueTerm`), titled as the labels of
+[Hints.md](Hints.md) ("Statement", "One square left", "Last in the line", "One free
+square", "Every square in one line", "Two people together", "Shared rows", "Counting",
+"Try it and see", "One statement is false"), each two or three sentences from the examples
+of [Techniques.md](../Techniques.md). They come after the words in the glossary's list; the
+label of a hint step opens them. Proposed copy; the other languages are agent drafts that
+no native speaker has read.
 
 **In** (id `in`, added 2026-12-01) reads: "**In** an area means on any square of that
 area. The thick walls show where an area ends, and its name is on a tag." ("written on

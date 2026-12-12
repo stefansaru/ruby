@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 
 import '../engine/hint_story.dart';
 import '../engine/model.dart';
+import '../engine/session.dart';
 import '../engine/wording.dart';
 import '../theme/mode_look.dart';
+import '../theme/palette.dart' show personColor;
 import '../widgets/art.dart';
 import '../widgets/case_grid.dart';
 import '../widgets/clue_text.dart';
@@ -134,7 +136,9 @@ class _HintBarState extends State<HintBar> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ClueText(
-            now.marked,
+            // A dead end's chain longer than the grid shows ends in "..."
+            // (owner, 2026-12-11, batch 9: "up to six squares").
+            now.chainCut ? '${now.marked} …' : now.marked,
             onTerm: widget.onTerm,
             key: const ValueKey<String>('hint-text'),
           ),
@@ -189,10 +193,24 @@ class _HintBarState extends State<HintBar> {
                         alignment: AlignmentDirectional.centerStart,
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
-                          child: Text(
-                            words.hintStepOf(at + 1, open.steps.length),
-                            key: const ValueKey<String>('hint-count'),
-                            style: theme.textTheme.labelMedium,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Text(
+                                words.hintStepOf(at + 1, open.steps.length),
+                                key: const ValueKey<String>('hint-count'),
+                                style: theme.textTheme.labelMedium,
+                              ),
+                              if (now.term case final String term) ...<Widget>[
+                                const SizedBox(width: 10),
+                                TechniqueLabel(
+                                  term: term,
+                                  onTap: widget.onTerm == null
+                                      ? null
+                                      : () => widget.onTerm!(term),
+                                ),
+                              ],
+                            ],
                           ),
                         ),
                       ),
@@ -277,6 +295,50 @@ class _HintBarState extends State<HintBar> {
   }
 }
 
+/// The name of the way of thinking a hint step is, right of "Step n of
+/// m": the glossary's title of [term], small, in a thin frame; a tap opens
+/// its card ([onTap]; owner, 2026-12-11, batch 9: "a label per hint step"
+/// with "a glossary card per technique"). Null [onTap]: shown, not
+/// pressable (a lesson's walkthrough leads).
+class TechniqueLabel extends StatelessWidget {
+  const TechniqueLabel({required this.term, this.onTap, super.key});
+
+  final String term;
+  final VoidCallback? onTap;
+
+  /// The key of the label, so a test can find it.
+  static const Key labelKey = ValueKey<String>('hint-technique');
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final ink = theme.colorScheme.onSurface;
+    return Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        key: labelKey,
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(6),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(color: ink.withValues(alpha: 0.45)),
+          ),
+          child: Text(
+            words.termTitle(term),
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: ink,
+              decoration: onTap == null ? null : TextDecoration.underline,
+              decorationStyle: TextDecorationStyle.dotted,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// A notice, with a button to put it away.
 class NoticeCard extends StatelessWidget {
   const NoticeCard(
@@ -337,6 +399,11 @@ GridMarks hintMarks(CaseDef c, HintWalk open, int step, Mode mode) {
   final at = open.steps[step];
   final find = findOf(c, mode);
   String letter(int p) => pieceLetter(c.people[p], find);
+  // A dead end's chain: the squares the supposition takes from somebody,
+  // struck with their letter, not also pale (owner, 2026-12-11, batch 9).
+  final chainOf = at.chainOf;
+  final chain = at.chain.toSet();
+  final count = at.count;
   return GridMarks(
     letter: letter(open.person),
     left: at.left,
@@ -349,15 +416,39 @@ GridMarks hintMarks(CaseDef c, HintWalk open, int step, Mode mode) {
     others: <String, Set<int>>{
       for (final MapEntry<int, Set<int>>(key: q, value: squares)
           in at.others.entries)
-        letter(q): squares,
+        letter(q): q == chainOf ? squares.difference(chain) : squares,
     },
     gone: <String, Set<int>>{
       for (final MapEntry<int, Set<int>>(key: q, value: squares)
           in at.gone.entries)
         letter(q): squares,
+      if (chainOf != null)
+        letter(chainOf): <int>{...?at.gone[chainOf], ...chain},
     },
     squares: at.squares,
     areas: at.areas,
     spot: at.spot,
+    // The people of a group that fills some lines, in their own colour.
+    tinted: <String, Color>{
+      for (final q in at.group)
+        if (q != open.person) letter(q): personColor(q),
+    },
+    count: count == null
+        ? null
+        : (
+            count.area,
+            words.hintCount(count.have, count.need),
+            count.have,
+            count.need,
+          ),
   );
 }
+
+/// The squares [p] can still be on ([CaseSession.openSquaresOf]), drawn as
+/// a hint's first marks: what a long press on their card shows (owner,
+/// 2026-12-11, batch 9). Black, or green when one is left.
+GridMarks chosenMarks(CaseDef c, CaseSession session, int p, Mode mode) =>
+    GridMarks(
+      letter: pieceLetter(c.people[p], findOf(c, mode)),
+      left: session.openSquaresOf(p),
+    );

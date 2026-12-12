@@ -35,6 +35,18 @@ Grouped by the TODO.md section the item stood in; in each, in the order it stood
     grid (`lib/engine/hint_story.dart`). Player-facing copy.
     **(owner)** to approve the wording.
 
+25. [x] **Done 2026-12-12** (owner, 2026-12-11, night, batch 9: "all as proposed"): the technique's label per step with ten glossary cards, the count on the area's tab, the group in its colours, the dead end's chain, the long press on a card (docs/features/Hints.md; TODO.md, batch 9). Was: Hint ladder on screen: show squares, who is next, explain and place
+    (docs/features/Hints.md). **Since the night of 2026-12-01 the hint is told on the
+    game's own grid** (`hintWalk`; the hint page of 2026-11-29 is gone, see the
+    DoneLog, and a Place button is ruled out: the player taps the green mark). Left of
+    the ladder: the technique's name, squares for a person the player chooses, a
+    picture of *why* for counting, shared rows and dead ends, and items 108, 129, 130.
+    **Proposed on 2026-12-10 (night), nothing built:** the labels per technique, the
+    three pictures, the long press for a chosen person, and the state of 108, 129 and
+    130, in docs/features/Hints.md, "Proposed (2026-12-10, night)". Left: the owner's
+    ruling on the proposals (the labels need ten glossary cards in every language);
+    then build in the order given there. **(owner)**
+
 26. [x] **Merged 2026-12-08 into** item 268: the instant red of a wrong piece is a line of item 268; if it stays, nothing more is wanted. Was: "Something is wrong" hint when the player's placements contradict the clues.
     Partly there: a broken statement shows a red cross as soon as it is contradicted,
     and since 2026-12-01 a wrongly placed piece turns red at once with "Incorrectly
@@ -679,6 +691,11 @@ Grouped by the TODO.md section the item stood in; in each, in the order it stood
     in a shipped case ends there, item 133); `lib/widgets/art.dart` `head()` ("a reindeer
     has no drawing at all yet"); `lib/widgets/zoom_view.dart`, the corner button's
     comment cites TODO 136, which is about something else.
+
+157. [x] **Done 2026-12-12** (owner, 2026-12-11, night, batch 10, on `output/scratch/more37/rules_group.png`): "Case rules" and "Statements" headings (APP-UX-027). Was: **Case-wide clues in a group of their own** (left over from APP-UX-007, retired
+    2026-12-01 by the owner's ruling "Automatic ticks"): that file also asked for the
+    case-wide clues (the rules) to be visibly apart from the people's statements; no
+    other requirement carries it. Wanted? **(owner)**
 
 158. [x] **Merged 2026-12-08 into** item 268. Was: **Ticks among the placed, on a phone** (owner's ruling, late 2026-12-01; GEN-036
     rewritten, built and tested the same night): a statement about everybody else is

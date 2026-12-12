@@ -379,6 +379,13 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get objectsHeading => 'Gegenstände';
 
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it.
+  @override
+  String get rulesHeading => 'Regeln des Falls';
+  @override
+  String get statementsHeading => 'Aussagen';
+
   /// "Jemand kann darauf sein."; for the cats "Eine Katze kann darauf
   /// sein." ("darin" for the kinds a cat is in, GEN-070).
   @override

@@ -221,6 +221,72 @@ deGlossary = <String, (String, String)>{
     'Ein Fenster liegt an einer Seite eines Feldes, in einer Wand. Wer auf '
         'diesem Feld steht, ist vor ihm. Man kann durch es hindurchsehen.',
   ),
+  // The ways of thinking a hint step can be. Agent draft (2026-12-12),
+  // batch 9/10 of 2026-12-11; no native speaker has read it. "eine der
+  // {ones}": Person, Katze and Figur are all feminine, so "sie" and "ihr".
+  'tech_clue': (
+    'Aussage',
+    'Eine Aussage über eine der {ones} schließt jedes Feld aus, auf dem sie '
+        'falsch wäre. **Anna war auf einem Stuhl**, und es gibt zwei Stühle: '
+        'Anna ist auf einem dieser beiden Felder.',
+  ),
+  'tech_single': (
+    'Ein Feld übrig',
+    'Bleibt einer der {ones} nur ein Feld, dann ist sie dort. Niemand sonst '
+        'kann dann in ihrer Zeile oder ihrer Spalte sein.',
+  ),
+  'tech_lastInLine': (
+    'Die Letzte in der Linie',
+    'In einer Zeile oder Spalte, in der jemand sein muss, braucht es eine '
+        'der {ones}. Kann nur noch eine von ihnen dort sein, dann ist sie in '
+        'dieser Linie, und ihre Felder anderswo fallen weg.',
+  ),
+  'tech_oneFreeSquare': (
+    'Ein freies Feld',
+    'Eine Zeile oder Spalte, in der jemand sein muss, hat nur noch ein '
+        'freies Feld. Dort steht jemand, auch bevor du weißt, wer. Darum '
+        'kann niemand sonst in der Linie quer dazu durch dieses Feld sein.',
+  ),
+  'tech_intersection': (
+    'Alles in einer Linie',
+    'Sieh dir die Felder an, die einer der {ones} bleiben. Liegen sie alle '
+        'in einer Spalte, gehört diese Spalte ihr, und niemand sonst kann '
+        'darin sein. Kreuzen sie sich nur, fällt ein Feld, das mit jedem von '
+        'ihnen in einer Linie liegt, für alle anderen weg.',
+  ),
+  'tech_pair': (
+    'Zwei Personen zusammen',
+    'Eine Aussage kann zwei der {ones} verbinden: eine über der anderen, im '
+        'selben Bereich, ein paar Schritte auseinander. Ein Feld fällt für die '
+        'eine weg, wenn es der anderen kein Feld lässt, das dazu passt.',
+  ),
+  'tech_subset': (
+    'Geteilte Zeilen',
+    'Zwei oder drei der {ones}, deren übrige Felder alle in ebenso vielen '
+        'Zeilen liegen, füllen diese Zeilen unter sich auf. Niemand sonst kann '
+        'in diesen Zeilen sein. Dasselbe gilt für Spalten.',
+  ),
+  'tech_counting': (
+    'Zählen',
+    'Manche Aussagen zählen: allein, mit genau zwei anderen, genau eine auf '
+        'einem Stuhl. Sind sicher genug der {ones} dort, kann niemand sonst '
+        'dort sein; können nur noch gerade genug dort sein, müssen alle dort '
+        'sein. Der Tipp zeigt die Zahl auf dem Schild des Bereichs: '
+        '**2 von 2**.',
+  ),
+  'tech_whatIf': (
+    'Ausprobieren',
+    'Nimm an, eine der {ones} ist auf einem ihrer letzten Felder, und '
+        'verfolge, was daraus folgt. Bleibt jemandem kein Feld, bleibt eine '
+        'Zeile leer oder geht eine Zählung nicht auf, fällt dieses Feld weg.',
+  ),
+  'tech_liarSplit': (
+    'Eine Aussage ist falsch',
+    'In einem Fall, in dem genau eine Aussage falsch ist, nimm jede Aussage '
+        'der Reihe nach als die falsche und alle anderen als wahr. Jeder '
+        'Versuch bis auf einen führt zu etwas Unmöglichem; der übrige zeigt '
+        'die falsche Aussage.',
+  ),
 };
 
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).

@@ -125,6 +125,18 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
   @override
   String get hintPreviousButton => 'Indietro';
 
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it.
+  @override
+  String hintCount(int have, int need) => '$have di $need';
+
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it. "in" a square, as the glossary's door cards.
+  @override
+  String hintCanStillBe(CaseDef c, int person, Mode mode) =>
+      '${piece(c, person, mode, first: true)} può ancora essere in queste '
+      'caselle.';
+
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
       // "in nessuna delle righe o colonne": "già occupate" said of both

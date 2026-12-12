@@ -604,6 +604,12 @@ Map<String, String Function(Wording)> get screenWords =>
       for (final (n, of) in <(int, int)>[(1, 1), (1, 2), (2, 5), (11, 12)])
         'hintStepOf $n of $of': (Wording w) => w.hintStepOf(n, of),
       'objectsHeading': (Wording w) => w.objectsHeading,
+      // Batch 9 and 10 of 2026-12-11: the count on an area's tab in a
+      // hint, and the headings of the statements list (item 157).
+      for (final (have, need) in <(int, int)>[(1, 1), (2, 2), (3, 2)])
+        'hintCount $have of $need': (Wording w) => w.hintCount(have, need),
+      'rulesHeading': (Wording w) => w.rulesHeading,
+      'statementsHeading': (Wording w) => w.statementsHeading,
       // The card of an object, for objects of every grammar: a short
       // noun, another gender in most languages, a name that is a plural in
       // English, and one that is a plural in Polish ("sanie").
@@ -787,6 +793,10 @@ List<Saying> catalogue() {
       (w, x) => w.hintOnlyLeft(x, x.silent, t.mode),
     );
     hint(
+      'can still be on these squares, for the silent one',
+      (w, x) => w.hintCanStillBe(x, x.silent, t.mode),
+    );
+    hint(
       'a wrong placement of the silent one: somebody is in the row',
       (w, x) => w.hintWrongClash(x, x.silent, 0, Clash.row, t.mode),
     );
@@ -958,6 +968,11 @@ List<Saying> catalogue() {
         'only this square is left, $who',
         (Wording w) => w.hintOnlyLeft(d, person, mode),
         on: (Wording w, CaseDef r) => w.hintOnlyLeft(r, person, mode),
+      );
+      hint(
+        'can still be on these squares, $who',
+        (Wording w) => w.hintCanStillBe(d, person, mode),
+        on: (Wording w, CaseDef r) => w.hintCanStillBe(r, person, mode),
       );
       hint(
         'a wrong placement, $who: a statement does not fit the square',

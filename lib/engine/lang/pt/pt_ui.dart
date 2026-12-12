@@ -470,6 +470,13 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get objectsHeading => 'Objetos';
 
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it. Brazil and Portugal alike.
+  @override
+  String get rulesHeading => 'Regras do caso';
+  @override
+  String get statementsHeading => 'Afirmações';
+
   /// The noun of the object whose card is read, or null for a key the
   /// tables do not have: the card then says "objeto".
   N? _cardNoun(String object) => noun(NameKind.object, object);
