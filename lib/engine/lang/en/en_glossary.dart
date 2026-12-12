@@ -229,6 +229,71 @@ enGlossary = <String, (String, String)>{
     'A window sits on one side of a square, in a wall. Whoever stands on '
         'that square is in front of it. You can see through it.',
   ),
+  // The ways of thinking a hint step can be, whose label opens these cards
+  // (owner, 2026-12-11, batch 9: "a label per hint step", the labels of
+  // docs/features/Hints.md as proposed on 2026-12-10). From the examples
+  // of docs/Techniques.md. Proposed copy.
+  'tech_clue': (
+    'Statement',
+    'A statement about one of the {ones} rules out every square where it '
+        'would be false. **Anna was on a chair**, and there are two chairs: '
+        'Anna is on one of those two squares.',
+  ),
+  'tech_single': (
+    'One square left',
+    'When one of the {ones} has a single square left, that is where they '
+        'are. Nobody else can then be in its row or its column.',
+  ),
+  'tech_lastInLine': (
+    'Last in the line',
+    'A row or column that must hold someone needs one of the {ones} in it. '
+        'When only one of them can still be there, that one is in that line, '
+        'and their squares elsewhere go.',
+  ),
+  'tech_oneFreeSquare': (
+    'One free square',
+    'A row or column that must hold someone has one free square left. '
+        'Somebody stands on it, even before you know who, so nobody else '
+        'can be in the line across it through that square.',
+  ),
+  'tech_intersection': (
+    'Every square in one line',
+    'Look at the squares left for one of the {ones}. When they are all in '
+        'one column, that column is theirs and nobody else can be in it. '
+        'When they only cross, a square in line with every one of them is '
+        'out for everyone else.',
+  ),
+  'tech_pair': (
+    'Two people together',
+    'A statement can tie two of the {ones} together: one above the other, '
+        'in the same area, a few steps apart. A square is out for one of them '
+        'when it leaves the other no square that goes with it.',
+  ),
+  'tech_subset': (
+    'Shared rows',
+    'Two or three of the {ones} whose squares left all lie in as many rows '
+        'fill those rows between them. Nobody else can be in those rows. The '
+        'same goes for columns.',
+  ),
+  'tech_counting': (
+    'Counting',
+    'Some statements count: alone, with exactly two others, exactly one on '
+        'a chair. Once enough of the {ones} are there for certain, nobody else '
+        'can be; once only just enough still can be, they all must be. The '
+        "hint shows the count on the area's tag: **2 of 2**.",
+  ),
+  'tech_whatIf': (
+    'Try it and see',
+    'Suppose one of the {ones} is on one of their last squares, and follow '
+        'what it leaves. If somebody ends with no square, a row with nobody, '
+        'or a count that cannot come out, that square is out.',
+  ),
+  'tech_liarSplit': (
+    'One statement is false',
+    'In a case where exactly one statement is false, try each statement in '
+        'turn as the false one, with all the others true. Every try but one '
+        'runs into something impossible; the one left is the lie.',
+  ),
 };
 
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070). "like

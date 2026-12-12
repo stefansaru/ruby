@@ -221,6 +221,73 @@ itGlossary = <String, (String, String)>{
     'Una finestra si trova su un lato di una casella, in un muro. Chi è in '
         'quella casella è davanti alla finestra. Ci si vede attraverso.',
   ),
+  // The ways of thinking a hint step can be. Agent draft (2026-12-12),
+  // batch 9/10 of 2026-12-11; no native speaker has read it. Said with
+  // {un} and {unos}, so no word has to agree with "persona" or "gatto".
+  'tech_clue': (
+    'Dichiarazione',
+    'Una dichiarazione su {un} esclude ogni casella in cui sarebbe falsa. '
+        '**Anna era su una sedia** e ci sono due sedie: Anna è in una di '
+        'quelle due caselle.',
+  ),
+  'tech_single': (
+    'Resta una casella',
+    'Quando a {un} resta una sola casella, il suo posto è lì. Allora nessun '
+        'altro può essere nella sua riga o nella sua colonna.',
+  ),
+  'tech_lastInLine': (
+    'Ultimo possibile',
+    'Una riga o una colonna che deve avere qualcuno ha bisogno di {un}. '
+        'Quando resta solo {un} che può starci, il suo posto è lì, e le sue '
+        'caselle altrove sono escluse.',
+  ),
+  'tech_oneFreeSquare': (
+    'Una casella libera',
+    'Una riga o una colonna che deve avere qualcuno ha una sola casella '
+        "libera. Lì c'è qualcuno, anche prima di sapere chi: quindi nessun "
+        'altro può essere nella riga o nella colonna che la incrocia in quella '
+        'casella.',
+  ),
+  'tech_intersection': (
+    'Tutto allineato',
+    'Guarda le caselle che restano a {un}. Se sono tutte in una colonna, '
+        'quella colonna è sua e nessun altro può starci. Se si incrociano '
+        'soltanto, una casella allineata con ognuna di esse è esclusa per '
+        'tutti gli altri.',
+  ),
+  'tech_pair': (
+    'Due persone legate',
+    "Una dichiarazione può legare due {unos}: uno sopra l'altro, nella "
+        'stessa zona, a pochi passi. Una casella è esclusa per uno dei due se '
+        "non lascia all'altro nessuna casella adatta.",
+  ),
+  'tech_subset': (
+    'Righe condivise',
+    'Due o tre {unos} le cui caselle rimaste stanno tutte in altrettante '
+        'righe si dividono quelle righe. Nessun altro può starci. Lo stesso '
+        'vale per le colonne.',
+  ),
+  'tech_counting': (
+    'Contare',
+    'Alcune dichiarazioni contano: da solo, con esattamente altri due, '
+        'esattamente uno su una sedia. Quando ci sono già di sicuro '
+        'abbastanza {unos}, nessun altro può esserci; quando ne restano '
+        'appena abbastanza che possono esserci, non può mancare nessuno. '
+        "L'indizio mostra il conto sull'etichetta della zona: **2 di 2**.",
+  ),
+  'tech_whatIf': (
+    'Prova e vedi',
+    'Supponi che {un} sia in una delle sue ultime caselle e segui che cosa '
+        'ne viene. Se qualcuno resta senza casella, una riga resta vuota o un '
+        'conto non torna, quella casella è esclusa.',
+  ),
+  'tech_liarSplit': (
+    'Una dichiarazione è falsa',
+    'In un caso in cui esattamente una dichiarazione è falsa, prova ogni '
+        'dichiarazione a turno come quella falsa, con tutte le altre vere. '
+        'Ogni prova tranne una porta a qualcosa di impossibile; quella che '
+        'resta è la falsa.',
+  ),
 };
 
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070); the

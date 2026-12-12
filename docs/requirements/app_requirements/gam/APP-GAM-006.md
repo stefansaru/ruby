@@ -28,6 +28,8 @@ If a piece stands on a wrong square the hint is about that piece: it says **why*
 
 **Consecutive uses of one statement are one step** (owner, 2026-12-09, R13 a): a statement told again later in the same walk is told once, with its earlier use, when what the later use takes away rests on nothing told in between (and the other way, at the later place, when nothing told in between rests on the earlier use, 2026-12-02). *Why:* christmas-expert-039 told "Mrs Claus: She was exactly 1 row below Santa." three times in one hint of 14 steps, and the steps could not be told apart in words (campaign C F08, F F09). Uses that the steps between need stay apart: telling them together would use what the walk has not shown (GEN-052).
 
+**Each step names its technique and shows why** (owner, 2026-12-11, night, batch 9: item 25 "all as proposed" on docs/features/Hints.md, "Proposed (2026-12-10, night)"; built 2026-12-12): a small label right of "Step n of m" names the way of thinking a step of the solver is (Statement, One square left, Last in the line, One free square, Every square in one line, Two people together, Shared rows, Counting, Try it and see, One statement is false; not on the person's own statements), and a tap on it opens that technique's glossary card (ten cards, every language). A counting step about one area shows its count on the area's tab ("2 of 2": the people there for certain of the number the statement or rule names); a group step draws its people's marks in their own colour; a dead end that leaves somebody with no square draws the squares the supposition took from them, struck with their letter, six at most, the sentence ending in "…" beyond. **A long press on a person's card** shows every square they can still be on from the board's first reading (their own statements, the rules, the people placed right), as the walk's marks, with "**Cora** can still be on these squares." and a Close; nothing is placed or explained.
+
 The walk decides nothing by itself: every mark it removes is ruled out by a statement's own truth test or by a step of the logic solver (GEN-026). Hints are free: no price, no balance, no limit (2026-11-25).
 
 ## Why
@@ -57,13 +59,14 @@ Owner, 2026-12-02, on the campaign sweep (`output/campaign_2026-12-02/sweep_repo
 - [x] The owner approves the new sentences of the crossing step and the word "Previous" (2026-12-01; approved as written 2026-12-02)
 - [x] Nothing is placed by a hint
 - [ ] The owner approves the sentences (TODO 128) and judges the walk on a phone (TODO 127)
-- [ ] The name of the technique in a step, and a hint about a person the player chooses (the old ladder's ideas; TODO 24, 25)
+- [x] The name of the technique in a step, with its glossary card; the count on a counting step's tab, a group in its colours, a dead end's chain; a long press on a card shows the person's squares (batch 9, built 2026-12-12; `test/screens/hint_pictures_test.dart`, `test/engine/hint_pictures_test.dart`)
+- [ ] The owner judges the labels, the count, the colours, the chain and the long press on a phone, and approves their copy
 
 ## Implementation
 `hintWalk` in `lib/engine/hint_story.dart` builds a `HintWalk` from `CaseSession.hint` (`lib/engine/session.dart`); the sentences are members of `Wording` (`lib/engine/lang/en/en_story.dart`). `CaseGrid.marks` in `lib/widgets/case_grid.dart` draws the marks and what a step lights; `_hintBar` in `lib/screens/case_screen.dart` is the bar. Lesson 2 teaches it (`Act.hint`, `Act.hintNext`).
 
 ## Related Tests
-`test/engine/hint_walk_test.dart`, `test/engine/hint_reach_test.dart`, `test/screens/hint_bar_test.dart`, `test/screens/lesson_test.dart`, `test/lang/walk_test.dart`.
+`test/engine/hint_walk_test.dart`, `test/engine/hint_reach_test.dart`, `test/screens/hint_bar_test.dart`, `test/screens/lesson_test.dart`, `test/lang/walk_test.dart`, `test/engine/hint_pictures_test.dart`, `test/screens/hint_pictures_test.dart`.
 
 ## Related Requirements
 - [APP-GAM-007](../../app_requirements/gam/APP-GAM-007.md) — Hint Economy: One Coin Balance (retired 2026-11-25)

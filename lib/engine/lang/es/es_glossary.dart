@@ -257,6 +257,72 @@ esGlossary = <String, (String, String)>{
     'Una ventana está en un lado de una casilla, en una pared. Quien está en '
         'esa casilla está delante de ella. Se puede ver a través de ella.',
   ),
+  // The ways of thinking a hint step can be. Agent draft (2026-12-12),
+  // batch 9/10 of 2026-12-11; no native speaker has read it. Said with
+  // {un} and {unos}, so no word has to agree with "persona" or "gato".
+  'tech_clue': (
+    'Declaración',
+    'Una declaración sobre {un} descarta todas las casillas donde sería '
+        'falsa. **Anna estaba sobre una silla** y hay dos sillas: Anna está '
+        'en una de esas dos casillas.',
+  ),
+  'tech_single': (
+    'Queda una casilla',
+    'Cuando a {un} le queda una sola casilla, está ahí. Entonces nadie más '
+        'puede estar en su fila ni en su columna.',
+  ),
+  'tech_lastInLine': (
+    'Último en la línea',
+    'Una fila o columna que debe tener a alguien necesita a {un}. Cuando '
+        'solo queda {un} que pueda estar ahí, está en esa línea, y sus '
+        'casillas en otras partes se descartan.',
+  ),
+  'tech_oneFreeSquare': (
+    'Una casilla libre',
+    'Una fila o columna que debe tener a alguien tiene una sola casilla '
+        'libre. Alguien está en ella, aunque aún no sepas quién, así que '
+        'nadie más puede estar en la línea que la cruza por esa casilla.',
+  ),
+  'tech_intersection': (
+    'Todo en una línea',
+    'Mira las casillas que le quedan a {un}. Si están todas en una columna, '
+        'esa columna es suya y nadie más puede estar en ella. Si solo se '
+        'cruzan, una casilla alineada con todas ellas queda descartada para '
+        'todos los demás.',
+  ),
+  'tech_pair': (
+    'Dos personas juntas',
+    'Una declaración puede unir a dos {unos}: uno encima del otro, en la '
+        'misma zona, a unos pasos. Una casilla queda descartada para uno de '
+        'los dos si no deja al otro ninguna casilla que encaje con ella.',
+  ),
+  'tech_subset': (
+    'Filas compartidas',
+    'Dos o tres {unos} cuyas casillas restantes están todas en el mismo '
+        'número de filas llenan esas filas entre todos. Nadie más puede estar '
+        'en esas filas. Lo mismo vale para las columnas.',
+  ),
+  'tech_counting': (
+    'Contar',
+    'Algunas declaraciones cuentan: solo, con exactamente dos más, '
+        'exactamente uno sobre una silla. Cuando ya hay seguro suficientes '
+        '{unos} ahí, nadie más puede estar; cuando solo pueden estar justo '
+        'los necesarios, tienen que estar todos. La pista muestra la cuenta '
+        'en la etiqueta de la zona: **2 de 2**.',
+  ),
+  'tech_whatIf': (
+    'Prueba y verás',
+    'Supón que {un} está en una de sus últimas casillas y sigue lo que eso '
+        'deja. Si alguien se queda sin casilla, una fila se queda sin nadie '
+        'o una cuenta no puede cuadrar, esa casilla se descarta.',
+  ),
+  'tech_liarSplit': (
+    'Una declaración es falsa',
+    'En un caso donde exactamente una declaración es falsa, prueba cada '
+        'declaración por turno como la falsa, con todas las demás '
+        'verdaderas. Todas las pruebas menos una llevan a algo imposible; la '
+        'que queda es la falsa.',
+  ),
 };
 
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).

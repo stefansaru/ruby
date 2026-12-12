@@ -440,6 +440,14 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   String get glossaryLabel => 'Glosar';
   @override
   String get objectsHeading => 'Obiecte';
+
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it.
+  @override
+  String get rulesHeading => 'Regulile cazului';
+  @override
+  String get statementsHeading => 'Afirmații';
+
   /// "el" or "ea" for the object with the English name [object]: a neuter
   /// noun is "el" in the singular. Null for an object the table lacks.
   String? _it(String object) {

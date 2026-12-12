@@ -118,6 +118,18 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
   @override
   String get hintPreviousButton => 'Zurück';
 
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it.
+  @override
+  String hintCount(int have, int need) => '$have von $need';
+
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it.
+  @override
+  String hintCanStillBe(CaseDef c, int person, Mode mode) =>
+      '${piece(c, person, mode, first: true)} kann noch auf diesen Feldern '
+      'sein.';
+
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
       '${piece(c, person, mode, first: true)} war nicht in einer Zeile oder '

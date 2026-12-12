@@ -321,7 +321,9 @@ her elsewhere." The hint lifts nobody.
   `hintOnlyLeft`, `hintWrongStatement`, `hintWrongClash`, `hintRuledOut`,
   `hintTakeOff`, `hintStepOf`, `hintLastButton`, `hintPreviousButton`); English in `lib/engine/lang/en/en_story.dart`.
 - `GridMarks` and `CaseGrid.marks` in `lib/widgets/case_grid.dart` draw the
-  marks and what a step lights; `_hint`, `_nextHint`, `_previousHint`, `_marks` and `_hintBar` in
+  marks and what a step lights (the marks themselves and the count on a tab in
+  `lib/widgets/hint_marks_paint.dart` since 2026-12-12); `TechniqueLabel` and
+  `chosenMarks` in `lib/screens/hint_bar.dart` the label and a long press's marks; `_hint`, `_nextHint`, `_previousHint`, `_marks` and `_hintBar` in
   `lib/screens/case_screen.dart` are the lamp and the bar.
 - **When the solver's steps do not leave one square** the walk ends with a step
   that takes the rest away without a reason, "Only this square is left for
@@ -396,8 +398,16 @@ See [Tutorial.md](Tutorial.md).
 - **The name of the technique is not said**, and a counting step is told by its
   statement only: the marks show what goes. (A group and a dead end say who and
   why since 2026-12-02.)
+- **Reason (c) of a wrong placement can say where somebody not yet placed
+  stands**, when the reasoning that rules the square out needs it ("**Ben** is
+  on **column 2, row 3**, so ..."). TODO 130.
+- **The name of the technique is said by a label** on each step of the solver since
+  2026-12-12 (batch 9), and a counting step about one area shows its count on the
+  area's tab; a counting step that lights no area is still told by its statement
+  only.
 - **No hint about a person the player chooses**: the hint is about the next
-  person the solver can place.
+  person the solver can place. A long press on a card (2026-12-12) shows where the
+  person can still be, without a reason.
 - **The sentences are proposed, not approved** (TODO 128), and **nothing has
   been seen on a phone** (TODO 127): sizes of the marks on a 12 by 12 grid, the
   pulse, the bar over the cards.
@@ -432,19 +442,66 @@ plan:
 
 | Idea | What the player would get | State |
 |---|---|---|
-| **Show squares** for a suspect the player chooses | Every square that suspect can still occupy, given all clues and everyone placed. | Not built. The walk shows this for the person the hint is about only. The solver keeps those sets internally and has no call that hands them out. |
-| **Who is next**, with the technique's name | "Look at Ben", "Look at row 3": no square given away. | Half: the hint selects the person; no technique is named. |
+| **Show squares** for a suspect the player chooses | Every square that suspect can still occupy, given all clues and everyone placed. | Built 2026-12-12 as a long press on the card, at the first reading of the board (below, "Proposed (2026-12-10, night)"). |
+| **Who is next**, with the technique's name | "Look at Ben", "Look at row 3": no square given away. | Half: the hint selects the person; since 2026-12-12 each step names its technique by a label. |
 | **Explain and place** | The step in words and a **Place** button. | The words are the walk. The Place button is ruled out (owner, 2026-12-01: the player taps the green mark). |
 
 The technique names would be the ones in [Techniques.md](../Techniques.md) and
 in the glossary; the hint text comes from the wording, like clue text.
 
-### Proposed (2026-12-10, night; TODO 25, nothing built)
+### Proposed (2026-12-10, night); ruled and built (2026-12-12)
 
-What is left of the ladder is copy and one picture, so it is proposed here first, in the
-order a player would meet it. Every sentence is proposed copy, English (UK), to be approved
-and then written in every language (`Wording`, `lib/engine/lang/en/en_story.dart`). The
-view changes nothing until the owner rules; the walk itself (GEN-052) does not change.
+**Ruled (owner, 2026-12-11, night, batch 9 of the multiple-choice answers, TODO 25): "all
+as proposed"**: the label per step with a glossary card per technique (ten new cards, every
+language), the three pictures of why, and the long press on a person's card. **Built on
+2026-12-12** as written below, with these choices of the agent's where the proposal left
+room (the owner was asleep):
+
+- **The label** is the technique's glossary title in a thin frame, in the theme's small
+  label font, right of "Step n of m" on the bar's top line (`TechniqueLabel` in
+  `lib/screens/hint_bar.dart`); it is on every step of the solver except the person's own
+  statements (a solver step of their own statement too), and on the liar's last step
+  ("One statement is false"). Not on the closing line: "One square is left for **Cora**."
+  is said under the last step, which keeps that step's own label. In a lesson the label is
+  shown and does not open (a tap there must be the tap the walkthrough waits for). The id
+  of the card is `tech_<technique>` (`techniqueTerm`, `lib/engine/glossary.dart`), carried
+  by the step (`WalkStep.term`), so the view only draws it.
+- **The count on the area's tab** (`WalkStep.count`, `StepCount`): for a counting step that
+  lights one area and cites the find's rule (need 1: the people other than the find),
+  "with exactly N others" (need N, the others the statement's selector counts), "alone
+  with" (need the number named) or a count of an area (need its number); "have" is the
+  number of those people the walk has shown can be nowhere else (placed, or every mark in
+  that area), before the step. "Alone" has none ("1 of 0" would read as nonsense). Drawn as
+  a small badge just past the tab's slanted end, in the tab's face: green when the count is
+  met, red when more are there than it names, dark while fewer are (`paintTabCount`,
+  `lib/widgets/hint_marks_paint.dart`). Proposed copy "2 of 2" (`Wording.hintCount`).
+- **The shared rows' people** (`WalkStep.group`): the group's marks (the step's "others")
+  are filled with each person's own colour (`personColor`, as their head on the cards)
+  with a white letter; the hinted person's own marks stay black.
+- **The dead end's chain** (`WalkStep.chainOf`, `chain`, `chainCut`; `DeadEnd.chain` from
+  `deadEnd` in `lib/engine/logic_solver.dart`): only for a dead end in which somebody other
+  than the person supposed is left with no square, their squares (as the walk has shown
+  them) in the order the solver's steps took them, those of the step that emptied them last
+  by number; six at most (`chainAtMost`), drawn as struck small marks with their letter (not
+  also as pale marks), and when there were more the step's sentence ends with " …".
+- **The long press on a card** shows that person's open squares
+  (`CaseSession.openSquaresOf`, `openSquares` in `lib/engine/logic_solver.dart`): every
+  square that can hold someone, less the rows and columns of the people placed right (and
+  their neighbours in a no-touch case), less what the person's own statements and the
+  case's rules about them rule out, each tested square by square (the solver's
+  single-person pieces, `Atoms`). Nothing is followed further. *Why not the solver's full
+  candidate set:* from the empty board the logic solver solves every shipped case, so its
+  set is the one answer square, a give-away; the first reading is what the proposal
+  called "the walk's first picture for anyone, on request" and what a player with a
+  pencil draws. In a liar case the person's statements are left out (any of them may be
+  the false one). The person's own piece, placed or not, does not count; a wrong piece
+  narrows nobody (as the hint, only people placed right count). The marks are the walk's
+  black marks (green when one is left); the sentence "**Cora** can still be on these
+  squares." stands in the notice above the cards with its Close. A tap on a card, a
+  placement, Start again, the lamp or Close puts it away; not during a lesson's
+  walkthrough.
+
+What follows is the proposal as the owner approved it.
 
 **1. The technique's name on a step.** Each step of a walk already carries the solver's
 `technique` (`WalkStep.technique`, null for the person's own statements and the taken

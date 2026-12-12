@@ -257,12 +257,17 @@ class PersonCard extends StatelessWidget {
     required this.onSelect,
     required this.onMore,
     required this.onTerm,
+    this.onLongPress,
     super.key,
   });
 
   final CaseDef c;
   final CaseSession session;
   final int p;
+
+  /// A long press: the squares the person can still be on (owner,
+  /// 2026-12-11, batch 9); null while a lesson's walkthrough leads.
+  final VoidCallback? onLongPress;
   final Mode mode;
 
   /// The keys a lesson's step measures: the card and its lightbulb.
@@ -356,6 +361,7 @@ class PersonCard extends StatelessWidget {
           child: InkWell(
             borderRadius: BorderRadius.circular(drawn ? 4 : 12),
             onTap: onSelect,
+            onLongPress: onLongPress,
             child: Padding(
               // Inside the drawn card's frame, which is wider when selected.
               // The right as wide as the left since the lightbulb went

@@ -18,6 +18,7 @@ import 'clue.dart';
 import 'lang/base.dart' show plainLetters;
 import 'lang/lang.dart';
 import 'lesson_people.dart';
+import 'logic_solver.dart' show Technique;
 import 'model.dart';
 import 'story.dart';
 
@@ -78,7 +79,7 @@ K.. K.. K.. K..
 K.. K.. K.. K..
 K.. K.. K.. K..''';
 
-const List<Term> glossary = <Term>[
+const List<Term> _words = <Term>[
   Term('rowcol', scene: '$_oneArea\n$_people2\nclue A is col 3'),
   // The board itself and its rooms (owner, 2026-12-02): every "grid" and
   // "area" a sentence says opens one of these two. The grid's picture is
@@ -438,6 +439,19 @@ clue A samepos B''',
   Term('closeddoor', linked: false),
   Term('window', linked: false),
 ];
+
+/// Every card of the glossary: the words, then one card per way of
+/// thinking a hint step can be, which the label of the step names and
+/// opens (owner, 2026-12-11, batch 9: "a label per hint step with a
+/// glossary card per technique"; docs/Techniques.md). No statement says
+/// a technique.
+final List<Term> glossary = List<Term>.unmodifiable(<Term>[
+  ..._words,
+  for (final t in Technique.values) Term(techniqueTerm(t), linked: false),
+]);
+
+/// The id of the glossary's card of technique [t]: `tech_counting`.
+String techniqueTerm(Technique t) => 'tech_${t.name}';
 
 /// The term a long press on [cell] of [c] opens when the square holds no
 /// object: the card of a door or a window on one of its sides (owner,

@@ -253,8 +253,9 @@ hint exists (`CaseSession.hint`, and since 2026-12-01 `hintWalk`, which tells it
 game's own grid step by step: the squares one person can still be on, each reason taking
 some away, in a bar on the case screen with "Step n of m"; there is no hint page since that
 day). Its sentences are `describeStep` and the `hint...` members of the wording, not the
-proposals above, and the technique is not named to the player
-(`docs/features/Hints.md`). The proposals above were written on 2026-11-24 with lettered
+proposals above; since 2026-12-12 each step of the solver names its technique by a small
+label that opens the technique's glossary card (owner, 2026-12-11, batch 9;
+`docs/features/Hints.md`). The proposals above were written on 2026-11-24 with lettered
 columns; their squares were renamed to the game's "column 2, row 3" on 2026-12-01.
 
 ## Limits, stated honestly

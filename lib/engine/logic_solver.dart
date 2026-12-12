@@ -367,12 +367,20 @@ class DeadEnd {
     this.line,
     this.group = const <int>[],
     this.clue,
+    this.chain = const <int>[],
   });
   final DeadEndKind kind;
   final int? person;
   final (int, bool, int)? line;
   final List<int> group;
   final int? clue;
+
+  /// For [DeadEndKind.noSquare] as [deadEnd] reports it: the squares
+  /// [person] had that the supposition took away, in the order the solver
+  /// took them (the squares of the last step, which emptied them, by
+  /// number). The hint draws them (owner, 2026-12-11, batch 9, "the dead
+  /// end's chain"; GEN-052). Empty otherwise.
+  final List<int> chain;
 }
 
 class _Stop implements Exception {
@@ -400,9 +408,53 @@ DeadEnd? deadEnd(
   try {
     s._propagate(Technique.counting);
   } on _Stop catch (e) {
-    return e.why;
+    final why = e.why;
+    final q = why.person;
+    if (why.kind != DeadEndKind.noSquare || q == null || q == person) {
+      return why;
+    }
+    // The squares [q] lost, in the order of the steps, then those of the
+    // step that left none (it was not recorded: it threw).
+    final chain = <int>[
+      for (final step in s.steps)
+        for (final (int r, int x) in step.removed)
+          if (r == q && cand[q].contains(x)) x,
+    ];
+    chain.addAll(
+      (cand[q].toList()..sort()).where((int x) => !chain.contains(x)),
+    );
+    return DeadEnd(DeadEndKind.noSquare, person: q, chain: chain);
   }
   return null;
+}
+
+/// The squares [person] can still be on as the board reads at first sight
+/// (owner, 2026-12-11, batch 9: a long press on a person's card): every
+/// square that can hold someone, less the rows and columns of the people
+/// in [fixed] (and the squares next to them in a no-touch case), less the
+/// squares the person's own statements and the case's rules about them
+/// rule out, each tested square by square. The solver's own pieces
+/// ([Atoms]) and its first technique (a statement about one person, the
+/// rows and columns of somebody placed), with nothing followed further: a
+/// reading of the board, not a step of the answer. In a liar case the
+/// person's statements are left out (any of them may be the false one);
+/// the case's rules still hold. [person] is never taken as placed.
+Set<int> openSquares(CaseDef c, Map<int, int> fixed, int person) {
+  RangeError.checkValidIndex(person, c.people, 'person');
+  final out = <int>{
+    for (var x = 0; x < c.cells.length; x++)
+      if (c.canOccupy(x) &&
+          !fixed.entries.any(
+            (MapEntry<int, int> e) => e.key != person && c.clash(e.value, x),
+          ))
+        x,
+  };
+  for (final u in Atoms(c, c.clues).unary) {
+    if (u.person != person) continue;
+    if (c.liar && u.clue >= 0) continue;
+    out.removeWhere((int x) => !u.test.test(c, x));
+  }
+  return out;
 }
 
 class _Solver {

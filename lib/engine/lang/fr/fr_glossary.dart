@@ -258,6 +258,73 @@ frGlossary = <String, (String, String)>{
     "Une fenêtre se trouve sur un côté d'une case, dans un mur. Sur cette "
         'case, on est devant la fenêtre. On voit à travers.',
   ),
+  // The ways of thinking a hint step can be. Agent draft (2026-12-12),
+  // batch 9/10 of 2026-12-11; no native speaker has read it. Said with
+  // {one} and {ones}, so no word has to agree with "personne" or "chat".
+  'tech_clue': (
+    'Déclaration',
+    'Une déclaration sur {one} écarte chaque case où elle serait fausse. '
+        '**Anna était sur une chaise**, et il y a deux chaises : Anna est '
+        "sur l'une de ces deux cases.",
+  ),
+  'tech_single': (
+    'Une seule case',
+    "Quand il ne reste qu'une case pour {one}, c'est sa place. Personne "
+        "d'autre ne peut alors être dans sa ligne ni dans sa colonne.",
+  ),
+  'tech_lastInLine': (
+    'Le dernier possible',
+    "Une ligne ou une colonne qui doit accueillir quelqu'un a besoin de "
+        '{one}. Quand il ne reste plus que {one} qui peut y être, sa place '
+        'est là, et ses cases ailleurs sont écartées.',
+  ),
+  'tech_oneFreeSquare': (
+    'Une case libre',
+    "Une ligne ou une colonne qui doit accueillir quelqu'un n'a plus "
+        "qu'une case libre. Quelqu'un s'y trouve, avant même que vous sachiez "
+        "qui : personne d'autre ne peut donc être dans la ligne ou la colonne "
+        'qui la croise sur cette case.',
+  ),
+  'tech_intersection': (
+    'Tout aligné',
+    'Regardez les cases qui restent pour {one}. Si elles sont toutes dans '
+        "une colonne, cette colonne lui revient et personne d'autre ne peut y "
+        'être. Si elles se croisent seulement, une case alignée avec chacune '
+        "d'elles est exclue pour tous les autres.",
+  ),
+  'tech_pair': (
+    'Deux personnes liées',
+    'Une déclaration peut lier deux {ones} : l’un au-dessus de l’autre, '
+        'dans la même zone, à quelques pas. Une case est exclue pour l’un des '
+        'deux si elle ne laisse à l’autre aucune case qui aille avec.',
+  ),
+  'tech_subset': (
+    'Lignes partagées',
+    'Deux ou trois {ones} dont les cases restantes sont toutes dans autant '
+        "de lignes se partagent ces lignes. Personne d'autre ne peut y être. "
+        "C'est pareil pour les colonnes.",
+  ),
+  'tech_counting': (
+    'Compter',
+    'Certaines déclarations comptent : seul, avec exactement deux autres, '
+        "exactement un sur une chaise. Dès qu'il y a là assez de {ones} à "
+        "coup sûr, personne d'autre ne peut y être ; quand il n'en reste que "
+        'juste assez qui peuvent y être, personne ne peut manquer. '
+        "L'indice montre le compte sur l'étiquette de la zone : **2 sur 2**.",
+  ),
+  'tech_whatIf': (
+    'Essayer pour voir',
+    "Supposez que {one} soit sur l'une de ses dernières cases, et suivez ce "
+        "qui en découle. Si quelqu'un se retrouve sans case, si une ligne "
+        'reste vide ou si un compte devient impossible, cette case est exclue.',
+  ),
+  'tech_liarSplit': (
+    'Une déclaration est fausse',
+    'Dans une enquête où exactement une déclaration est fausse, essayez '
+        'chaque déclaration tour à tour comme la fausse, toutes les autres '
+        'étant vraies. Tous les essais sauf un mènent à une impossibilité ; '
+        'celui qui reste désigne la fausse.',
+  ),
 };
 
 /// "On" told of the cats (owner, 2026-12-04, "Approve all"; GEN-070).

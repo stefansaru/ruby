@@ -384,6 +384,13 @@ mixin EnUi on WordingBase, EnCommon {
   String get glossaryLabel => 'Glossary';
   @override
   String get objectsHeading => 'Objects';
+
+  // The owner's headings (2026-12-11, batch 10, item 157, mockup
+  // output/scratch/more37/rules_group.png).
+  @override
+  String get rulesHeading => 'Case rules';
+  @override
+  String get statementsHeading => 'Statements';
   @override
   String objectSits(String object, {Mode mode = Mode.detective}) =>
       // The cats' card (owner, 2026-12-04, "Approve all"): "in" for the

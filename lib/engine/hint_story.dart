@@ -11,6 +11,7 @@ library;
 
 import 'atoms.dart';
 import 'clue.dart';
+import 'glossary.dart' show techniqueTerm;
 import 'hint_support.dart';
 import 'lang/base.dart' show barredLine;
 import 'lang/marks.dart' show stripLinks;
@@ -60,6 +61,12 @@ class WalkStep {
     this.spot,
     this.technique,
     this.premise,
+    this.term,
+    this.group = const <int>[],
+    this.count,
+    this.chainOf,
+    this.chain = const <int>[],
+    this.chainCut = false,
   }) : marked = text;
 
   /// This step saying [text] instead (GEN-068: the squares it takes named).
@@ -78,6 +85,12 @@ class WalkStep {
     spot: spot,
     technique: technique,
     premise: premise,
+    term: term,
+    group: group,
+    count: count,
+    chainOf: chainOf,
+    chain: chain,
+    chainCut: chainCut,
   );
 
   /// The sentence, with `**bold**` marks and its links to the glossary
@@ -139,7 +152,56 @@ class WalkStep {
   /// null when there is nothing to say. Part of [marked] once the walk is
   /// told.
   final String? premise;
+
+  /// The glossary's id of the way of thinking this step is, which its
+  /// label names and opens (owner, 2026-12-11, batch 9: "a label per hint
+  /// step"): `tech_counting` and so on ([techniqueTerm]). Null for a step
+  /// that is not the solver's, and for the person's own statements, which
+  /// need no name.
+  final String? term;
+
+  /// For a step of people who fill some lines between them
+  /// ([Technique.subset]): the people, the hinted one first when they are
+  /// in it. Their marks are drawn in their own colour (batch 9, "the
+  /// shared rows' people's marks in their own colour").
+  final List<int> group;
+
+  /// For a counting step about one area: how many are certainly there
+  /// and how many the statement names, shown on the area's tab ("2 of 2";
+  /// batch 9). Null otherwise.
+  final StepCount? count;
+
+  /// For a dead end in which somebody is left with no square: who
+  /// ([chainOf]) and the squares the supposition takes from them, in the
+  /// order the solver found them, six at most ([chainCut] when there were
+  /// more; batch 9, "the dead end's chain").
+  final int? chainOf;
+  final List<int> chain;
+  final bool chainCut;
 }
+
+/// The count a counting step shows on the tab of [area]: [have] people
+/// are there for certain (placed, or with no square left elsewhere, as
+/// the walk has shown them) of the [need] its statement or rule names.
+class StepCount {
+  const StepCount(this.area, this.have, this.need);
+  final int area;
+  final int have;
+  final int need;
+
+  @override
+  bool operator ==(Object other) =>
+      other is StepCount &&
+      other.area == area &&
+      other.have == have &&
+      other.need == need;
+
+  @override
+  int get hashCode => Object.hash(area, have, need);
+}
+
+/// The most squares of a dead end's chain drawn (batch 9: "up to six").
+const int chainAtMost = 6;
 
 /// A whole hint: whose marks are on the grid and the steps, in order.
 class HintWalk {
@@ -376,6 +438,11 @@ class _Walk {
     Set<int> areas = const <int>{},
     Technique? technique,
     String? premise,
+    String? term,
+    List<int> group = const <int>[],
+    StepCount? count,
+    int? chainOf,
+    List<int> chain = const <int>[],
     bool always = false,
   }) {
     final removed = gone.intersection(marks);
@@ -395,6 +462,14 @@ class _Walk {
         areas: areas,
         technique: technique,
         premise: premise,
+        term: term,
+        group: group,
+        count: count,
+        chainOf: chainOf,
+        chain: chain.length > chainAtMost
+            ? chain.sublist(0, chainAtMost)
+            : chain,
+        chainCut: chain.length > chainAtMost,
       ),
     );
     for (final x in removed) {
@@ -729,6 +804,28 @@ class _Walk {
         said = '$liarSays $said';
         named = true;
       }
+      final lit = <int>{
+        if (index != null && index >= 0) ..._clueAreas(c.clues[index]),
+        // A rule of the case lights the rooms its line names: the barred
+        // ones, or the open ones when it says "only in" (GEN-071, owner
+        // 2026-12-06, TODO 250 d: "Hint lights the rooms").
+        if (index != null && barredOfIndex(index) >= 0)
+          ...barredLine(c, c.barred[barredOfIndex(index)]).areas,
+        if (s.technique == Technique.counting &&
+            person != null &&
+            mine != null &&
+            person != p &&
+            mine.isNotEmpty &&
+            mine.every((int x) => c.cells[x].area == c.cells[mine.first].area))
+          c.cells[mine.first].area,
+        if (s.technique == Technique.counting &&
+            person == p &&
+            marks.isNotEmpty &&
+            marks.every(
+              (int x) => c.cells[x].area == c.cells[marks.first].area,
+            ))
+          c.cells[marks.first].area,
+      };
       _add(
         said,
         WalkCause.solver,
@@ -766,30 +863,7 @@ class _Walk {
               s.technique == Technique.whatIf)
             ...told_.squaresOut,
         },
-        areas: <int>{
-          if (index != null && index >= 0) ..._clueAreas(c.clues[index]),
-          // A rule of the case lights the rooms its line names: the barred
-          // ones, or the open ones when it says "only in" (GEN-071, owner
-          // 2026-12-06, TODO 250 d: "Hint lights the rooms").
-          if (index != null && barredOfIndex(index) >= 0)
-            ...barredLine(c, c.barred[barredOfIndex(index)]).areas,
-          if (s.technique == Technique.counting &&
-              person != null &&
-              mine != null &&
-              person != p &&
-              mine.isNotEmpty &&
-              mine.every(
-                (int x) => c.cells[x].area == c.cells[mine.first].area,
-              ))
-            c.cells[mine.first].area,
-          if (s.technique == Technique.counting &&
-              person == p &&
-              marks.isNotEmpty &&
-              marks.every(
-                (int x) => c.cells[x].area == c.cells[marks.first].area,
-              ))
-            c.cells[marks.first].area,
-        },
+        areas: lit,
         others: view,
         othersGone: switch (s.technique) {
           // A placement and a full line are lit; their marks would bury
@@ -804,6 +878,20 @@ class _Walk {
         },
         technique: s.technique,
         premise: _premise(told_, pairs),
+        // Not on the person's own statements: they need no name.
+        term:
+            s.technique == Technique.clue &&
+                index != null &&
+                index >= 0 &&
+                c.clues[index].subject == p
+            ? null
+            : techniqueTerm(s.technique),
+        group: s.technique == Technique.subset
+            ? <int>[if (s.group.contains(p)) p, ...s.group.where((q) => q != p)]
+            : const <int>[],
+        count: s.technique == Technique.counting ? _count(index, lit) : null,
+        chainOf: dead?.chain.isEmpty ?? true ? null : dead!.person,
+        chain: dead?.chain ?? const <int>[],
         always: true,
       );
       for (final (q, x) in pairs) {
@@ -844,6 +932,7 @@ class _Walk {
           const <int>{},
           clue: false_,
           areas: _clueAreas(c.clues[false_]),
+          term: techniqueTerm(Technique.liarSplit),
           always: true,
         );
       }
@@ -910,6 +999,50 @@ class _Walk {
     }
     if (extra.isEmpty) return s;
     return s.withText('${s.marked} ${extra.join(' ')}');
+  }
+
+  /// The count a counting step citing [index] shows on the one area it
+  /// lights ([lit]), as the walk has shown everybody before the step
+  /// (batch 9, owner 2026-12-11: "2 of 2" on the area's tab): the people
+  /// the statement or rule counts who can be nowhere else, over the number
+  /// it names. For the find's rule (the find and exactly one person), "with
+  /// exactly N others" and "alone with", and a count of an area; null for
+  /// anything else, and when the step lights no area or several.
+  StepCount? _count(int? index, Set<int> lit) {
+    if (index == null || lit.length != 1) return null;
+    final area = lit.first;
+    bool Function(int q) counts;
+    int need;
+    if (index == silentRule) {
+      counts = (int q) => q != c.silent;
+      need = 1;
+    } else if (index >= 0) {
+      switch (c.clues[index]) {
+        case Others(:final subject, :final who, :final count):
+          counts = (int q) => q != subject && who.matches(c.people[q]);
+          need = count;
+        case AloneWith(:final subject, :final others):
+          counts = (int q) => q != subject;
+          need = others.length;
+        case Count(:final InArea test, :final count)
+            when test.areas.length == 1 && test.areas.first == area:
+          counts = (int q) => true;
+          need = count;
+        default:
+          return null;
+      }
+    } else {
+      return null;
+    }
+    var have = 0;
+    for (var q = 0; q < c.people.length; q++) {
+      if (!counts(q)) continue;
+      final shown = q == p ? marks : seen[q];
+      if (shown.isNotEmpty && shown.every((int x) => c.cells[x].area == area)) {
+        have++;
+      }
+    }
+    return StepCount(area, have, need);
   }
 
   /// What counting step [s], which takes [pairs] away, rests on, when it
@@ -996,6 +1129,12 @@ List<WalkStep> oncePerSentence(List<WalkStep> steps) {
         spot: a.spot ?? s.spot,
         technique: a.technique,
         premise: a.premise ?? s.premise,
+        term: a.term ?? s.term,
+        group: a.group.isEmpty ? s.group : a.group,
+        count: a.count ?? s.count,
+        chainOf: a.chainOf ?? s.chainOf,
+        chain: a.chainOf != null ? a.chain : s.chain,
+        chainCut: a.chainOf != null ? a.chainCut : s.chainCut,
       ),
     );
   }

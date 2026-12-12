@@ -379,6 +379,13 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String get objectsHeading => 'Oggetti';
 
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it.
+  @override
+  String get rulesHeading => 'Regole del caso';
+  @override
+  String get statementsHeading => 'Dichiarazioni';
+
   /// The card of an object one can be on: "Qualcuno può starci sopra.";
   /// the cats' card "Un gatto può starci sopra." ("dentro" for the kinds a
   /// cat is in, [itInKinds]; owner, 2026-12-04, "Approve all").

@@ -548,6 +548,13 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get objectsHeading => 'Obiekty';
 
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it. "Zasady", as the glossary's "Zasada niektórych spraw".
+  @override
+  String get rulesHeading => 'Zasady sprawy';
+  @override
+  String get statementsHeading => 'Wypowiedzi';
+
   /// The glossary's cards of objects. Since 2026-12-01 a card is told
   /// which object it is of, so it names it and agrees with it: "Ktoś może
   /// być na kanapie.", "Sanki zajmują 2 pola." An object the tables do

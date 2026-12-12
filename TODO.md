@@ -104,17 +104,6 @@ at the store (USD 3.49; item 266, closed). Next, in this order:
 
 23. [ ] Notes: per-suspect candidate marks and crosses, undo, auto-eliminate toggle
     (docs/features/Notes.md).
-25. [ ] Hint ladder on screen: show squares, who is next, explain and place
-    (docs/features/Hints.md). **Since the night of 2026-12-01 the hint is told on the
-    game's own grid** (`hintWalk`; the hint page of 2026-11-29 is gone, see the
-    DoneLog, and a Place button is ruled out: the player taps the green mark). Left of
-    the ladder: the technique's name, squares for a person the player chooses, a
-    picture of *why* for counting, shared rows and dead ends, and items 108, 129, 130.
-    **Proposed on 2026-12-10 (night), nothing built:** the labels per technique, the
-    three pictures, the long press for a chosen person, and the state of 108, 129 and
-    130, in docs/features/Hints.md, "Proposed (2026-12-10, night)". Left: the owner's
-    ruling on the proposals (the labels need ten glossary cards in every language);
-    then build in the order given there. **(owner)**
 28. [ ] Measure the logic solver on a low-end phone; move it off the UI thread if a
     hint takes longer than a blink. **(device)**
 
@@ -377,11 +366,6 @@ Items added after the sections above were full; numbered on from 133.
     engine decides, the view draws": candidates to move into `CaseSession` or the
     wording, with a test each, when the screen is next changed. **(owner)** to agree,
     then **(agent)**.
-157. [ ] **Case-wide clues in a group of their own** (left over from APP-UX-007, retired
-    2026-12-01 by the owner's ruling "Automatic ticks"): that file also asked for the
-    case-wide clues (the rules) to be visibly apart from the people's statements; no
-    other requirement carries it. Wanted? **(owner)**
-
 161. [ ] Apply the counter and shelf review of 2026-12-01 to the sixteen waiting places
     (shelf out of office Print Room, police Detectives, flats Flat 1/2, paris and london
     Bookshop, india Tailor, ski Rental Hut, frozenlake Boat House) when they join the
@@ -1319,6 +1303,17 @@ in docs/History.md). Every item named here says what is left.
   - Done 2026-12-12 (item 310 only): the Grid card says it per mode ("people"/"the lost
     thing", "cats"/"the hidden thing", "characters"/"the lost thing"; `{thing}` in every
     language, agent drafts). The labels, pictures and long press of item 25 are not done.
+  - **Done 2026-12-12** (item 25, worktree branch `worktree-agent-adea37cb0979a73d9`,
+    docs/features/Hints.md "Proposed (2026-12-10, night); ruled and built"; APP-GAM-006,
+    GEN-052): the technique's label right of "Step n of m" on every step of the solver but
+    the person's own statements, a tap opening its new glossary card (ten cards `tech_*`,
+    English from Techniques.md, the nine other languages agent drafts); the count "2 of 2"
+    on the counted area's tab; a group's people's marks in their own colour; a dead end's
+    chain of up to six struck squares with the letter ("…" beyond); a long press on a
+    person's card shows their open squares ("**Cora** can still be on these squares.", with
+    Close; `openSquares`, the board's first reading, not the solver's full set, which is the
+    answer). Pictures in `output/scratch/more42/`. Item 25 moved to DONE.md. Left: the owner
+    judges them on a phone, and the copy (proposed).
 - **Batch 10 (2026-12-11, night, multiple choice):** item 156: move both decisions into the
   engine, a test each; item 157, asked again on `output/scratch/more37/rules_group.png`:
   **the case rules as their own group** under a "Case rules" heading above the people's
@@ -1332,6 +1327,11 @@ in docs/History.md). Every item named here says what is left.
   - Done 2026-12-12 (item 156 only): `CaseSession.solvedLine(mode)` gives the solved card's
     line, `showsLooks(c, p, mode)` (lib/engine/story.dart) decides a card's looks; no
     visible change; `test/engine/view_decisions_test.dart`. Item 157 and 233 not done.
+  - **Done 2026-12-12** (item 157, same branch; APP-UX-027): "CASE RULES" above the rule
+    lines and the statements about everyone, "STATEMENTS" above the cards (`StatementList`,
+    `lib/screens/statement_list.dart`; `Wording.rulesHeading`, `statementsHeading`, every
+    language, the nine others agent drafts); no heading in a case with nothing to set apart.
+    Item 157 moved to DONE.md.
 - **Batch 11 (2026-12-11, night, multiple choice):** item 162 confirmed (the pantry shelf
   stays in the kitchens and the Bakery too; closed); item 235: the alike names folded into
   the AI cross-review of the languages (batch 4); item 245(a): **the release key backed up**
@@ -1574,8 +1574,8 @@ in docs/History.md). Every item named here says what is left.
 
 - Hints: 130 (what a wrong-placement hint gives away), 133 (a liar case without reasons:
   engine or packs).
-- The screen and the lessons: 156, 157 (two decisions the screen makes itself; a group
-  for the case-wide rules), 154 (lesson 9 at Christmas), 135 and 190 (the lessons and
+- The screen and the lessons: 156 (two decisions the screen makes itself; 157, a group
+  for the case-wide rules, done 2026-12-12), 154 (lesson 9 at Christmas), 135 and 190 (the lessons and
   the map rules).
 - Content: 104 (larger Very hard grids: go ahead?), 125 (all 44 heads), 103 (when the
   waiting places join), 221 (more train objects), 235 (alike object names), 238 (d)

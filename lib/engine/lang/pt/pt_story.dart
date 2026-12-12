@@ -196,6 +196,19 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   @override
   String get hintPreviousButton => 'Anterior';
 
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it. Brazil and Portugal alike.
+  @override
+  String hintCount(int have, int need) => '$have de $need';
+
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it. Brazil and Portugal alike ([quem] gives Portugal its "a
+  // Cora").
+  @override
+  String hintCanStillBe(CaseDef c, int person, Mode mode) =>
+      '${quem(c, person, mode, first: true)} ainda pode estar nestes '
+      'quadrados.';
+
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
       '${quem(c, person, mode, first: true)} não estava ${emUm(_linha)} linha '

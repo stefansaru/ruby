@@ -144,6 +144,18 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
   @override
   String get hintPreviousButton => 'Anterior';
 
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it.
+  @override
+  String hintCount(int have, int need) => '$have de $need';
+
+  // Agent draft (2026-12-12), batch 9/10 of 2026-12-11; no native speaker
+  // has read it.
+  @override
+  String hintCanStillBe(CaseDef c, int person, Mode mode) =>
+      '${piece(c, person, mode, first: true)} aún puede estar en estas '
+      'casillas.';
+
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
       '${piece(c, person, mode, first: true)} no estaba en una fila o columna '

@@ -42,6 +42,7 @@ import 'lesson_page.dart';
 import 'lesson_spots.dart';
 import 'person_card.dart';
 import 'solved_card.dart';
+import 'statement_list.dart';
 
 /// The level and the story of a case made on request.
 typedef RandomRequest = ({Tier tier, Mode mode});
@@ -637,14 +638,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
 
   /// The page under the strip, in the coordinates of the whole screen, or
   /// null when no walkthrough is laid out.
-  Rect? _viewRect() {
-    final screen = screenKey.currentContext?.findRenderObject();
-    final view = lessonViewKey.currentContext?.findRenderObject();
-    if (screen is! RenderBox || view is! RenderBox || !view.hasSize) {
-      return null;
-    }
-    return view.localToGlobal(Offset.zero, ancestor: screen) & view.size;
-  }
+  Rect? _viewRect() => rectIn(screenKey, lessonViewKey);
 
   /// The player did [act] (to [person]): the step moves on when that is
   /// what it was waiting for.
@@ -775,7 +769,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         for (final t in spots.tagRects())
           if (view == null) t else if (t.overlaps(view)) t.intersect(view),
     ];
-    if (!same || band != strip || !_sameRects(tags, tagHoles)) {
+    if (!same || band != strip || !sameRects(tags, tagHoles)) {
       setState(() {
         holes = found;
         strip = band;
@@ -787,33 +781,15 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// The tabs of the area names while a step leads, on the screen.
   List<Rect> tagHoles = const <Rect>[];
 
-  static bool _sameRects(List<Rect> a, List<Rect> b) =>
-      a.length == b.length &&
-      Iterable<int>.generate(a.length).every((int i) => a[i] == b[i]);
-
   /// The strip of the step, in the coordinates of the whole screen.
-  Rect? _stripRect() {
-    final screen = screenKey.currentContext?.findRenderObject();
-    final box = stripKey.currentContext?.findRenderObject();
-    if (screen is! RenderBox || box is! RenderBox || !box.hasSize) return null;
-    return box.localToGlobal(Offset.zero, ancestor: screen) & box.size;
-  }
+  Rect? _stripRect() => rectIn(screenKey, stripKey);
 
   /// What [now] lights, in the coordinates of the whole screen. With
   /// [clip], what lies on the page under the strip is lit as far as it is
   /// seen there: never under the strip (owner, 2026-12-03).
   List<Rect> _lit(LessonStep now, {bool clip = true}) {
     final all = _litWhole(now);
-    final view = clip ? _viewRect() : null;
-    if (view == null) return all;
-    final bar = _barRects();
-    return <Rect>[
-      for (final rect in all)
-        if (bar.contains(rect))
-          rect
-        else if (rect.overlaps(view))
-          rect.intersect(view),
-    ];
+    return clipRects(all, clip ? _viewRect() : null, keep: _barRects());
   }
 
   /// The holes of [ObjectSpotlight]: the lit squares on the screen, at any
@@ -826,11 +802,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     final window = box is RenderBox && box.hasSize
         ? spots.onScreen(box, Offset.zero & box.size)
         : null;
-    if (window == null) return all;
-    return <Rect>[
-      for (final rect in all)
-        if (rect.overlaps(window)) rect.intersect(window),
-    ];
+    return clipRects(all, window);
   }
 
   /// Where what a step speaks of is on the screen (`LessonSpots`).
@@ -925,6 +897,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
 
   void _clearMessage() {
     message = null;
+    chosen = null;
   }
 
   /// Once the solved card has taken its room above the list, no card is
@@ -1226,10 +1199,33 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     setState(_endWalk);
   }
 
-  /// What the open hint shows on the grids at its step, or null.
+  /// What the open hint shows on the grids at its step, or the squares of
+  /// the person whose card was long pressed ([chosen]), or null.
   GridMarks? get _marks {
     final open = walk;
-    return open == null ? null : hintMarks(c, open, walkAt, mode);
+    if (open != null) return hintMarks(c, open, walkAt, mode);
+    final who = chosen;
+    return who == null ? null : chosenMarks(c, session, who, mode);
+  }
+
+  /// The person whose squares a long press on their card shows (owner,
+  /// 2026-12-11, batch 9), or null. Put away with the notice that says it.
+  int? chosen;
+
+  /// A long press on [p]'s card: every square they can still be on, as
+  /// the marks of a hint, and "**Cora** can still be on these squares."
+  /// in the notice, with its Close. Nothing is placed, nothing explained.
+  /// Not while a lesson's walkthrough leads.
+  void _showChosen(int p) {
+    if (step != null) return;
+    Sounds.play(Sfx.hintOpen);
+    _hideGlass();
+    setState(() {
+      _endWalk();
+      session.select(p);
+      chosen = p;
+      message = words.hintCanStillBe(c, p, mode);
+    });
   }
 
   /// The squares of the objects whose card is up (APP-UX-004; owner,
@@ -1388,44 +1384,16 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         ],
       ),
     );
-    final listColumn = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Column(
-          key: rulesKey,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            for (final rule in describeRules(c, mode))
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
-                // Behind the lightbulb, no "Rule:" (APP-UX-027).
-                // Its areas and objects are links (problem 111).
-                child: RuleLine(rule, onTerm: _onTerm),
-              ),
-          ],
-        ),
-        Column(
-          key: generalKey,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            for (final clue in c.clues)
-              if (clue.subject == null)
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 2,
-                    horizontal: 4,
-                  ),
-                  child: StatementLine(
-                    describeClue(c, clue, mode),
-                    session.markOf(clue),
-                    spans: linkedClue(c, clue, mode),
-                    onTerm: _onTerm,
-                  ),
-                ),
-          ],
-        ),
-        for (var p = 0; p < c.people.length; p++) _personCard(context, p),
-      ],
+    // The case rules as their own group above the statements (batch 10,
+    // item 157; `StatementList`, lib/screens/statement_list.dart).
+    final listColumn = StatementList(
+      c: c,
+      session: session,
+      mode: mode,
+      rulesKey: rulesKey,
+      generalKey: generalKey,
+      onTerm: _onTerm,
+      card: _personCard,
     );
     const listPadding = EdgeInsets.fromLTRB(12, 4, 12, 24);
     final list = SingleChildScrollView(
@@ -1777,12 +1745,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     onClose: () => setState(_clearMessage),
   );
 
-  /// One line of a checklist: a tick when the placements fit the
-  /// statement, a cross when they contradict it, an empty ring until then.
-  ///
-  /// The words of a statement that the glossary explains are links to
-  /// their page. Not while a lesson's walkthrough is leading: there a tap
-  /// on a card must be the tap the step waits for.
   /// Opens the card of a word of the glossary or of an object, with the
   /// drawings this grid shows of it (owner, 2026-12-02). Null while a
   /// lesson's walkthrough leads.
@@ -1811,6 +1773,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     moreKey: moreKeys[p],
     shown: extrasShown[p],
     onTerm: _onTerm,
+    onLongPress: step != null ? null : () => _showChosen(p),
     onSelect: () {
       if (!_allowed(Act.select)) return;
       Sounds.play(Sfx.tap);

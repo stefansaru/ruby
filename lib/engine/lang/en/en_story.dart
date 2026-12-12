@@ -127,6 +127,15 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
   @override
   String get hintPreviousButton => 'Previous';
 
+  // Proposed copy (owner, 2026-12-11, batch 9: the count on the area's
+  // tab and the long press, as proposed in docs/features/Hints.md).
+  @override
+  String hintCount(int have, int need) => '$have of $need';
+
+  @override
+  String hintCanStillBe(CaseDef c, int person, Mode mode) =>
+      '${piece(c, person, mode, first: true)} can still be on these squares.';
+
   @override
   String hintTaken(CaseDef c, int person, Mode mode) =>
       '${piece(c, person, mode, first: true)} was not in a row or column that is '
