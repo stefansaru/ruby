@@ -1799,3 +1799,9 @@ in docs/History.md). Every item named here says what is left.
 - Owner on the waterfall: keep new v3, v4 (one square) and new lying v1, v2 (two squares); old v1 (the cliff at the side) only where the waterfall's square touches an area's separator line or wall. So the waterfall gets a second, two-square shape lying across.
 - Owner: the two-square waterfall: let the books change (the two book cases holding a waterfall, book-cat-03-23 and book-detective-11-106, are remade with the others).
 - Owner 2026-12-12 (a standing rule): "the books must match the app. When the app is released, the books get released afterwards, and should reference the compatible app version at the time of their release." To write into docs/features/Books.md (with the date) and to check in make_book (each book names the app version it matches).
+- Owner 2026-12-12, on preview/blank_tops.png: the serving counter standing "might need its own
+  set of objects, so i don't think we should add objects to that"; the sales counter standing
+  blanks (2nd, 3rd) look weird and the sales counter standing "looks at an angle"; the long
+  desk standing blanks look trapezoid; reception_desk_lying_vintage blanks trapezoid and
+  crooked; the work table standing blank trapezoid "but acceptable". Asked: can people stand
+  behind counters (yes, GEN-099: seven staff counters in Detective and Christmas).
