@@ -1480,6 +1480,13 @@ in docs/History.md). Every item named here says what is left.
 - **The board fixes of the emulator audit (2026-12-12, 299b470), ruled:** standing (narrow)
   counters get their own small tops at full pixel size ("Small items for them"; drawn by the
   art agent, picked by the view); the snail's body recoloured (art).
+  - **Done 2026-12-12 (the view's part; DoneLog, "The narrow tops picked by the view"):** a
+    table standing down the board whose face no top of its list fits takes a narrow top of
+    its kind or room (`narrowKindTops`, `narrowTops`, `defaultNarrowTops` in
+    `lib/data/table_tops.dart`), one square at the board's full pixel; a lying table and a
+    one-square one keep their own tops. Pictures in `output/scratch/more44/`. For the owner
+    to judge: the lists per room, and whether one-square tables (a cafe's plates, drawn a
+    little smaller today) should take them too.
 - **More small animations (owner, 2026-12-11, in words):** "I think that things like boats,
   canoes, ducks, as well as other floating things could have a small animation like in
   input\farm_example. For the plants outdoors we could use like birds, insects, snails,

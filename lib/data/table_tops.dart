@@ -148,3 +148,109 @@ const Map<String, List<String>> tableTops = <String, List<String>>{
   'Warming Hut': <String>['lantern', 'teapot'],
   'Wrapping Room': <String>['sewing_basket', 'papers'],
 };
+
+/// The narrow tops, by file name under `assets/art/tops/`: small things for a
+/// counter or desk whose top face is narrower than every top of its list
+/// (a counter standing down the board), each at most 10 art pixels wide on a
+/// canvas of one square (docs/ArtStyle.md 1.1, docs/Art.md 12.73).
+///
+/// The owner, 2026-12-12, ruling the emulator audit's question (299b470: on
+/// Easy 70 every top was wider than its narrow face and drawn at about half
+/// its pixel): "Small items for them". So the view, on a table standing down
+/// the board (two squares or more in one column; a one-square table keeps its
+/// own tops, its plates smaller where need be), where no top of the table's
+/// list fits its face at its own size, picks from these instead,
+/// drawn at the board's full pixel (one square, never scaled down): the
+/// kind's first ([narrowKindTops]), else the room's ([narrowTops]), else
+/// [defaultNarrowTops]. The lists follow the room's sense (the agent's choice
+/// that night, the owner asleep): a kitchen worktop a cup, a mug, the salt and
+/// pepper, a plant; a bar a cup, a mug, a vase; a desk a phone, books, a mug;
+/// a reception a phone, a plant, a vase.
+const List<String> narrowTopNames = <String>[
+  'narrow_cup',
+  'narrow_vase',
+  'narrow_phone',
+  'narrow_salt_pepper',
+  'narrow_plant',
+  'narrow_candle',
+  'narrow_mug',
+  'narrow_books',
+];
+
+const List<String> _kitchenNarrow = <String>[
+  'narrow_cup',
+  'narrow_mug',
+  'narrow_salt_pepper',
+  'narrow_plant',
+];
+const List<String> _barNarrow = <String>[
+  'narrow_cup',
+  'narrow_mug',
+  'narrow_vase',
+];
+const List<String> _deskNarrow = <String>[
+  'narrow_phone',
+  'narrow_books',
+  'narrow_mug',
+];
+const List<String> _receptionNarrow = <String>[
+  'narrow_phone',
+  'narrow_plant',
+  'narrow_vase',
+];
+const List<String> _readingNarrow = <String>[
+  'narrow_books',
+  'narrow_candle',
+  'narrow_mug',
+];
+
+/// The narrow tops a kind carries wherever it stands, before its room's.
+const Map<String, List<String>> narrowKindTops = <String, List<String>>{
+  'kitchen worktop': _kitchenNarrow,
+  'bar counter': _barNarrow,
+  'corner cafe counter': _barNarrow,
+  'school desk': <String>['narrow_books', 'narrow_mug'],
+  'long desk': _deskNarrow,
+  'corner desk': _deskNarrow,
+  'bank teller counter': _deskNarrow,
+  'reception desk': _receptionNarrow,
+  'service counter': _receptionNarrow,
+};
+
+/// Room name -> the narrow tops it may carry, the first preferred: the
+/// kitchens, the bars and cafes, the reading rooms, the desks' rooms.
+const Map<String, List<String>> narrowTops = <String, List<String>>{
+  'Kitchen': _kitchenNarrow,
+  'Galley': _kitchenNarrow,
+  'Canteen': _kitchenNarrow,
+  'House': _kitchenNarrow,
+  'Bakery': _kitchenNarrow,
+  'Bar': _barNarrow,
+  'Bistro': _barNarrow,
+  'Cafe': _barNarrow,
+  'Cafe Room': _barNarrow,
+  'Coffee House': _barNarrow,
+  'Dining Car': _barNarrow,
+  'Break Room': _barNarrow,
+  'Tea Garden': _barNarrow,
+  'Library': _readingNarrow,
+  'Bedroom': _readingNarrow,
+  'Attic': _readingNarrow,
+  'Cabin': _readingNarrow,
+  'Classroom': <String>['narrow_books', 'narrow_mug'],
+  'Bookshop': <String>['narrow_books', 'narrow_plant'],
+  'Bank': _deskNarrow,
+  'Post Office': _deskNarrow,
+  'Mail Room': _deskNarrow,
+  'Town Hall': _deskNarrow,
+  'Lobby': _receptionNarrow,
+  'Hall': _receptionNarrow,
+  'Station Hall': _receptionNarrow,
+};
+
+/// Narrow tops for a place with no line of its own.
+const List<String> defaultNarrowTops = <String>[
+  'narrow_cup',
+  'narrow_vase',
+  'narrow_plant',
+];
