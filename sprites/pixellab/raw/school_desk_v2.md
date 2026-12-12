@@ -4,10 +4,10 @@ id: school_desk
 variant: v2
 kind: school desk
 group: object
-shows: a wooden desk seen from above and a separate chair beside it
+shows: "a school desk with a slanted wooden top on dark metal legs"
 matches_name: yes
 canvas: 64x64
-object_box: 56x46
+object_box: 30x46
 squares: 1
 orientation: front
 front_on: yes
@@ -24,9 +24,11 @@ casts_shadow: yes
 blank_top: "yes (a surface kind), not the blank variant"
 contains: [desk, dark front rail, chair]
 contains_other_kinds: []
-issues: ["the seat is a separate chair, not joined (chair is to become a kind of its own)"]
+issues: []
 status: draft
 review: ""
 ---
 
 A desk whose plank top is seen from above with a dark front rail and legs, and a separate wooden chair beside it at the right. The seat is not joined to the desk as asked.
+
+Fix round 7 (2026-12-12, minor list): the separate chair beside the desk erased (Pillow; chair is to become a kind of its own) and the desk centred in its square. The old picture is replaced/school_desk_v2_r7.png.

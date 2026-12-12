@@ -25,7 +25,7 @@ casts_shadow: n/a
 blank_top: no
 contains: [log lodge, skier, wooden lift poles with cable and lamps, fir trees, snowy mountains]
 contains_other_kinds: []
-issues: [a person (a small skier) is drawn although the banner prompt says no people]
+issues: []
 status: draft
 review: ""
 prompt: "a ski slope: snowy mountains, a chair lift, fir trees, a wooden ski lodge, skis standing in the snow"
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A broad snowfield with a snowy log lodge at the left, a tiny skier in yellow in the middle and a line of wooden poles carrying a cable with hanging lamps or chairs on the right, misty firs and mountains behind. The skier breaks the no-people rule.
+
+Fix round 7 (2026-12-12, minor list): the small skier erased and the snow and sky behind it filled from beside it (Pillow). The old picture is replaced/ski_v2_r7.png.

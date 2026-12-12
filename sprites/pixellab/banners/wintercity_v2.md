@@ -25,7 +25,7 @@ casts_shadow: n/a
 blank_top: no
 contains: [brick townhouses, lit windows, wreaths, shop awning, street lamps, small fir trees, bare trees, green van]
 contains_other_kinds: []
-issues: [drawn at night (dark navy sky) although the banner prompt asks for bright daytime]
+issues: []
 status: draft
 review: ""
 prompt: "a snowy city at Christmas: tall townhouses with snowy roofs and lit windows, a shop with a striped awning, street lamps with wreaths, a bus stop"
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A denser row of red brick townhouses with snowy roofs and wreaths, a shop with a pink striped awning, lamp posts, snowy little firs and bare trees, and a small green van on the street, under a dark night sky.
+
+Fix round 7 (2026-12-12, minor list): the navy night sky recoloured to a pale daytime blue, row by row (Pillow; the banner prompt asks for bright daytime and the owner ruled no night); the rest kept as it was. The old picture is replaced/wintercity_v2_r7.png.

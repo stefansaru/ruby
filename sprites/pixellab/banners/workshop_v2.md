@@ -24,9 +24,11 @@ casts_shadow: n/a
 blank_top: no
 contains: ["wooden workshop with snowy roof", "toy shelves", presents, "Santa in a red sleigh", reindeer, "snowy fir trees", stars]
 contains_other_kinds: []
-issues: ["night scene with a dark starry sky, against the banner prompt (\"bright daytime\") and the owner's no-night ruling", "Santa drawn as a person, against the banner prompt (\"no people\")"]
+issues: []
 status: draft
 review: ""
 ---
 
 A dark night strip with a snowy wooden workshop full of toys and presents on the left, then Santa in a red sleigh pulled by a large reindeer, and a row of pale grey fir trees on the right.
+
+Fix round 7 (2026-12-12, minor list): the navy night sky recoloured to a pale daytime blue, row by row (Pillow; the banner prompt asks for bright daytime and the owner ruled no night);; Santa (a cast member, and the banners have no people) taken out of the sleigh, leaving the sleigh and the reindeer (Pillow). The old picture is replaced/workshop_v2_r7.png.

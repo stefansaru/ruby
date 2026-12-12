@@ -7,7 +7,7 @@ group: object
 shows: "a soft white snow heap with a small separate lump"
 matches_name: yes
 canvas: 64x64
-object_box: 58x45
+object_box: 58x44
 squares: 1
 orientation: front
 front_on: yes
@@ -24,9 +24,11 @@ casts_shadow: yes
 blank_top: no
 contains: ["snow heap", "small snow lump"]
 contains_other_kinds: []
-issues: ["a small detached lump of snow at the lower right"]
+issues: []
 status: draft
 review: ""
 ---
 
 A wide soft white snow heap with blue-grey shading and a little separate lump at its lower right.
+
+Fix round 7 (2026-12-12, minor list): the small detached lump of snow at the lower right erased (Pillow). The old picture is replaced/snow_pile_v2_r7.png.
