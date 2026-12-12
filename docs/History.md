@@ -2232,3 +2232,49 @@ Shore / Sea and Fields / Meadow.
 | control desk | i | no | 1 |
 | driver seat | p | yes | 1 |
 | control console | q | no | 2 in a line |
+
+## The train's sway (2026-12-11 until 2026-12-12)
+
+Retired with the station (GEN-100): a train standing at its platform does not sway. The code
+is kept, unused (`trainCars` lays no car). What docs/ArtStyle.md 11 and
+docs/features/BoardLife.md said of it:
+
+| train sway (2026-12-11, owner: "perhaps gentler" than a boat; the second phone review: "trains should have less bobbing") | the cars of a train, whole | each car moves across the track, at most 0.4 of a pixel, each a little behind the one before | a sine of 5 s |
+
+| sway | the cars of a train | section 9: the whole car, at most 0.4 of an art pixel, 5 s, each car a little behind the one before (a pixel over 4 s until the second phone review: "trains should have less bobbing") |
+
+- **The train's cars swayed** ("the train area that is linear could bob, similar to how a boat
+  bobs, perhaps gentler"; ruled: the whole cars at once, gently, slower than a boat): on a place
+  laid out as a `TrainLayout` (the Train, the Snow Train, the Steam Train) every area indoors is
+  a car (`trainCars`, ordered along the train); each car's floor, grid lines, walls (a wall
+  between a car and the outdoors goes with the car), doors and windows on its walls, shadows,
+  objects and people move together across the track by `sin(2 pi t / 4 s - 0.7 n)` art pixels
+  (`swayOf`): at most 1, smooth, each car 0.7 rad behind the one before. The platform, the field
+  and the shore stay still; the shade of the rooms and the names stay put (the car's moved wall
+  covers its edge).
+
+## The station's engine by the building, and the board before its review (2026-12-12)
+
+From the station's first build (the night of 2026-12-11 to 2026-12-12, GEN-100) until the
+board review of the morning of 2026-12-12:
+
+- **The train stood on its track from the building's end with the Engine first**: its nose on
+  the square by the building, the cab behind it, then the cars, the rest of the track bare
+  beyond the last car. The nose, drawn heading away from its cab, faced straight into the
+  building's wall (Very hard 52, Christmas Expert 74). Since the review the train stands as at
+  a terminus: its last car at the buffer stops by the building, the Engine at the far end, its
+  nose facing out along the open track; a buffer stop is drawn at the train's building end too.
+- **A tall thing always rose into the square above it** (docs/ArtStyle.md 9), past the grid's
+  top edge into the column numbers (Easy 127: two street lamps and the Ticket Hall's plant),
+  into a car's shell (Hard 7, Very hard 52) and over the object above it (a street lamp's
+  head under a bin, Very hard 52).
+- **The Engine's name took the nose's square** where the nose was the area's first square or
+  its lowest (Easy 127, Christmas Expert 74).
+- **Under a car only its 3 pixels of ballast showed beside its shell**, no sleeper and no rail:
+  the car read as a pink or wooden box, not a train on rails.
+- **The train seat was drawn from the front**, its back upright the height of the square
+  (an AI draft of 2026-12-11): on the board it read as a blue standing figure (Hard 7). Since
+  the review it is drawn from the side, a low back and its cushion.
+- **The roll cage** (`wide/mail_sacks_*`, the Parcels' and the Baggage Van's) had a wire mesh
+  of thin ink lines inside its frame, which cluttered it under the crosses (Very hard 52).
+

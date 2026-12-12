@@ -175,7 +175,8 @@ List<_Shape> _christmasShapes(Tier tier) {
 /// seven from the night of 2026-12-05 (owner, problem 105: no reindeer in
 /// the train; every room indoors, none for animals) until the night of
 /// 2026-12-10, when its platform, wood, shore and field came (GEN-092) and
-/// Frosty and the reindeer could stand outside the cars again.
+/// Frosty and the reindeer could stand outside the cars again; since
+/// 2026-12-12 the station's platforms and yard (GEN-100) let them.
 int christmasCastRoom(SettingDef s) =>
     christmasCast.where((CastMember m) => s.areas.any(m.mayBeIn)).length;
 

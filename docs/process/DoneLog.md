@@ -2943,3 +2943,34 @@ counters.
 - **Packs:** 251 station cases made again (all six Detective levels and Christmas); every
   other case byte for byte the same; the books' case lists made again.
 
+
+## The station boards fixed (2026-12-12; TODO "The night check of 2026-12-12", owner: "fix the board problems")
+
+- **Tall things** (docs/ArtStyle.md 9): a tall kind (`risingKinds`, the owner's list) no
+  longer rises past the grid's top edge into the column numbers, over the rails or a cut
+  corner, over an object in the square above, or into a car's shell from outside it or into
+  another car (`BoardObjects.mayRise`); there a one-square one is drawn smaller, whole on its
+  square, on whole device pixels, a longer one cut at its squares' top. The view and not the
+  generator: refusing those squares to every tall kind would have changed nearly every case
+  of every pack. The lamp "under the bin" of Very hard 52 was the lamp drawn after the bin
+  (the order was right) whose rise covered the bin's foot, so that the bin read as its hat;
+  the lamp "under a head" is the rule that heads come last, kept.
+- **The terminus** (GEN-100 amended): the train stands with its last car at the buffer stops
+  by the building and the Engine at the far end, its nose facing out along the open track; a
+  buffer stop is drawn at the train's building end too. The tests hold every case of a
+  station place and the layout over many seeds to it (`noseFacesOut`).
+- **The view:** the Engine's name keeps to its cab, off the nose (`areaTabs`); the rails and
+  sleepers show under a car, its sleepers' ends beside the shell and the rails faintly
+  through its floor (`railsThroughFloor`, docs/ArtStyle.md 20).
+- **Art, drafts by hand** (docs/Art.md 12.75): the train seat from the side (a low back, its
+  cushion, a pedestal); the roll cage without its wire mesh.
+- **Docs:** the stale train passages of Levels.md, GEN-089, GEN-057, the sway rows of
+  ArtStyle.md and BoardLife.md, the old comments in christmas.dart (the dead `Platform` floor
+  went with it) and gen_campaign.dart; what is no longer true in docs/History.md. TODO.md: the
+  "board's part" block that was in twice removed, and the audit item's lost lines put back
+  from b94b51b.
+- **Tests:** `test/gen/gen_render_test.dart` (the pack writer, 2 of 19 lines tested before),
+  `test/widgets/station_board_test.dart`, `test/gen/station_plan_test.dart` amended.
+- **Packs:** the 251 station cases made again (70 Train, 81 Steam Train, 100 Snow Train);
+  every other case byte for byte the same; the books' case lists made again. Pictures before
+  and after in `output/scratch/more47/` (`before/`, `after/`, `after2/`).

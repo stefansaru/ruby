@@ -5237,3 +5237,20 @@ not a half turn), the light from the top left laid on after turning. **Drafts**:
 pantograph and the holly are a few pixels and may want the owner's hand; the kind was
 named `train nose`, not "engine nose", because it stands in the area "Engine" (the
 area-names rule).
+
+### 12.75 The train seat from the side, the roll cage without its mesh (2026-12-12; DRAFTS, awaiting the owner)
+
+From the board review of the morning of 2026-12-12 (the night check's subagent; the owner:
+"fix the board problems"). **The train seat** (`objects/train_seat.png`, `_2`) read as a blue
+standing figure on Hard 7: the AI draft of 2026-12-11 showed it from the front, its back
+upright the height of the square. Drawn again by hand from the side: a back half a square
+tall with its white headrest cover, the seat cushion (its top and its darker front), a grey
+pedestal and foot, on the 32 x 42 canvas without using the rise; blue with its back on the
+left facing right, red mirrored (the colours of the old drafts). **The roll cage**
+(`wide/mail_sacks.png`, `_h1`, `_h2`, `_v1`, `_v2`, the modern trains' Parcels and Baggage
+Van) cluttered under the crosses on Very hard 52: the wire mesh of thin ink lines inside its
+frame taken out, the frame, the shelves, the parcels and the wheels kept, with a thin bar at
+the thirds (lying) or the middle (standing) in the frame's colour. The Steam Train's mail
+sacks (`vintage/wide/`) are untouched. Both by an agent in Python and Pillow
+(`output/scratch/more47/tools/seat.py`, `cage.py`; sheets `output/scratch/more47/art/`), no AI
+image. **Drafts** until the owner's verdict.

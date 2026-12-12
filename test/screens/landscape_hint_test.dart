@@ -246,10 +246,12 @@ void main() {
       speak(language);
       Progress.language.value = language;
       // The hard case of the campaign whose wrong-square hint was cut,
-      // and a Very hard case whose first hint was.
+      // and a Very hard case whose first hint was (Very hard 12, the
+      // Museum, since 2026-12-12: Very hard 13, a station made again
+      // that day, has a first hint of one sentence).
       final cases = <(String, int, bool)>[
         ('hard', 55, true),
-        ('huge', 12, false),
+        ('huge', 11, false),
       ];
       for (final (tier, index, wrong) in cases) {
         final pack = packsFor(Mode.detective)[tier]!;

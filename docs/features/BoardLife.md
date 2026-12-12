@@ -18,7 +18,7 @@ drawings.
 | File | What |
 |---|---|
 | `lib/widgets/board_objects.dart` | How an object is laid on its squares (`BoardObjects.layout`, taken out of the painter so the shadows lay it the same way); the order the objects are drawn in; the art grid (`gridRise`, `artPixelOf`); the lights of a room (`lightPoints`), the shadow's way (`shadowWay`, `shadowMatrix`); the reflections (`paintReflection`); the shadows and the ice reflections made once per case (`BoardCast`). |
-| `lib/widgets/board_life.dart` | Everything that moves, as plain functions of the case and the seconds: the bob, the flicker, the train's sway (`trainCars`, `swayOf`), the glint, the breath, the drawn frames, the weather (`WeatherPlan`), the creatures (`LifePlan`), the clock (`BoardClock`), how often a board is drawn again (`lifeStep`), and their painting. |
+| `lib/widgets/board_life.dart` | Everything that moves, as plain functions of the case and the seconds: the bob, the flicker, the train's sway (`trainCars`, `swayOf`; unused since 2026-12-12, docs/History.md), the glint, the breath, the drawn frames, the weather (`WeatherPlan`), the creatures (`LifePlan`), the clock (`BoardClock`), how often a board is drawn again (`lifeStep`), and their painting. |
 | `lib/widgets/life_frames.dart` | The frames made from a drawing's own colours: a flame's three, the waterfall's four (`fallFrames`). `Art.load` makes them once. |
 | `lib/widgets/floor_paint.dart` | The floors painted by code per area (`floorPixel`, `PaintedFloors`), the stitched floors' mirrors (`stitchFlips`) and the calm waves (`wavesOf`, `paintWaves`); section 9. |
 | `lib/widgets/board_ground.dart` | The painter's helper for the floors, the waves and the train's sway (`BoardGround`), out of `case_grid.dart` to keep it under 2000 lines. |
@@ -113,7 +113,6 @@ Shaped from the drawing, flattened, leaning away from the nearest light of its r
 | bob | every float on water (`floatKinds`) | 1 art pixel up and down, a sine of 2.4 s, its own phase |
 | flicker | fireplace, campfire, candle, lantern, stove, bread oven | its drawn frames `<name>_f1`... where they exist, else three states of the flame's own pixels (brass light -> red light -> brass base), at random, 80 to 240 ms each, never the same twice running (`flameFrameAt`, section 12); and its light (APP-UX-037) glides between 0.84 and 1.10 of itself, a new level every 30 to 210 ms (sections 10, 12) |
 | waves | every water floor (pond, lake, sea, stream, canal, pool) | section 11: each wave lives: born small and faint, it grows to its 6 to 8 pixels as it travels 3 to 6 pixels one way (left or right, its own), then shrinks and fades at the end of its travel, never turning back; it rests unseen and is born again in another cell, the waves out of step; over still streaks, inside a lit shore; never a blink (the shimmer of two swapped frames went on 2026-12-11: the owner saw it blink) |
-| sway | the cars of a train | section 9: the whole car, at most 0.4 of an art pixel, 5 s, each car a little behind the one before (a pixel over 4 s until the second phone review: "trains should have less bobbing") |
 | glint | every ice square | a 3-pixel white diagonal crosses it once every 6 to 9 s, 400 ms |
 | breath | the lamps' glow (APP-UX-037) | plus or minus 3% over 3 s |
 | smoke | a chimney, a fireplace in the open, the Sleigh Shed's stove | 2 x 2 grey puffs rise 8 pixels and fade, one every 1.5 s, each 2 s |
@@ -211,15 +210,9 @@ Detective redraw and the new board"). Tests: `test/widgets/board_ground_test.dar
   left, clipped to its area: none appears or vanishes in the open water. The same on every
   water floor (pond, lake, sea, stream, canal); a still board shows them at rest (as at 0 s).
   The ice keeps its glint.
-- **The train's cars sway** ("the train area that is linear could bob, similar to how a boat
-  bobs, perhaps gentler"; ruled: the whole cars at once, gently, slower than a boat): on a place
-  laid out as a `TrainLayout` (the Train, the Snow Train, the Steam Train) every area indoors is
-  a car (`trainCars`, ordered along the train); each car's floor, grid lines, walls (a wall
-  between a car and the outdoors goes with the car), doors and windows on its walls, shadows,
-  objects and people move together across the track by `sin(2 pi t / 4 s - 0.7 n)` art pixels
-  (`swayOf`): at most 1, smooth, each car 0.7 rad behind the one before. The platform, the field
-  and the shore stay still; the shade of the rooms and the names stay put (the car's moved wall
-  covers its edge).
+- **The train's cars stand still** since 2026-12-12: a train standing at its platform in a
+  station (GEN-100, docs/ArtStyle.md 20) does not sway. The sway of 2026-12-11 is kept in
+  the code, unused (`trainCars` lays no car); what it was is in docs/History.md.
 - **Floors painted by code per area** ("a single image for flooring, that spans across the
   relevant tiles"; ruled: painted by code per area, one continuous, non-repeating texture,
   seeded by the case, in the palette): `floorPixel` gives each art pixel of an area's floor from

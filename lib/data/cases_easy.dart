@@ -477,56 +477,54 @@ solution A=1:4:2 B=1:3:1 C=1:5:5 D=1:1:4 V=1:2:3
   '''
 case easy-013
 setting train_vintage
-area A Ticket Hall
-area B Station Cafe
-area C Engine
-area D 2nd Class
-area E Platform 1
-area F Parcels
-area G Cloakroom
+area A Parcels
+area B Ticket Hall
+area C 1st Class
+area D Engine
+area E Station Cafe
+area F Cloakroom
+area G Platform 1
 area H Platform 2
+kind 2 block cardboard box
 kind g block plant
-kind s sit stool
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind j block street lamp
-kind 2 block cardboard box
+kind s sit stool
 kind 4 block locker
+kind j block street lamp
 grid Steam_Train 5 5
-A.. Ag. A.. B.. Bs.
-E.. Ch. H.. H.. F2.
-E.. Cp. Hj. H.. F..
-Ej. Dy1 Hj. H.. G..
-E.. Dy1 H.. H.. G4.
-open Steam_Train 1 1 S door
+A.. E.. Es. F.. F4.
+A.. G.. G.. G.. G..
+A2. G.. G.. Gj. Gj.
+Bg. C.. Cc. Dp. Dh.
+B.. H.. H.. Hj. H..
+open Steam_Train 2 1 E door
+open Steam_Train 5 1 E door
+open Steam_Train 1 2 S door
 open Steam_Train 1 4 S door
-open Steam_Train 3 5 W door closed
-open Steam_Train 4 5 W door closed
-open Steam_Train 1 3 E door closed
-open Steam_Train 3 5 S door
+open Steam_Train 1 1 E door closed
+open Steam_Train 1 1 N window
 open Steam_Train 1 1 W window
-open Steam_Train 1 3 S window
+open Steam_Train 5 1 W window
+open Steam_Train 4 3 N window
+open Steam_Train 4 4 N window
+open Steam_Train 4 4 S window
+open Steam_Train 1 2 N window
+open Steam_Train 1 4 N window
 open Steam_Train 1 5 N window
-open Steam_Train 3 2 W window
-open Steam_Train 4 2 E window
-open Steam_Train 5 2 S window
-open Steam_Train 3 5 E window
-open Steam_Train 4 5 E window
-open Steam_Train 5 5 W window
-person A Adam m
+person A Anna f
 person B Bea f
-person C Carl m
-person D Dan m
-silent V Val m
+person C Cora f
+person D Dana f
+silent V Vera f
+clue A is beside j
 clue A is row 3
-clue A is in E
-clue B is beside j
-clue B is row 5
-clue C is corner
-clue D is on y
-extra C is row 1
-solution A=1:3:1 B=1:5:3 C=1:1:5 D=1:4:2 V=1:2:4
+clue B is on p
+clue C is beside g
+clue D is row 1
+extra D is in E
+solution A=1:3:3 B=1:4:4 C=1:5:1 D=1:1:2 V=1:2:5
 ''',
   '''
 case easy-014
@@ -844,51 +842,52 @@ solution A=1:2:2 B=1:4:1 C=1:1:4 D=1:5:3 V=1:3:5
   '''
 case easy-022
 setting train
-area A Station Cafe
-area B Parcels
-area C Engine
-area D 2nd Class
+area A Waiting Room
+area B Cloakroom
+area C Baggage Van
+area D Engine
 area E Platform 1
-area F Cloakroom
-area G Waiting Room
+area F Parcels
+area G Ticket Hall
 area H Platform 2
-kind s sit stool
-kind 2 block cardboard box
+kind o block clock
+kind 4 block locker
+kind n sit mail sacks
 kind h block train nose
 kind p sit driver seat
-kind c sit train seat
 kind j block street lamp
-kind 4 block locker
+kind 2 block cardboard box
+kind g block plant
 grid Train 5 5
-E.. E.. E.. Ej. A..
-D.. Dc. Cp. Ch. As.
-H.. H.. H.. Hj. A..
-Hj. H.. H.. H.. B2.
-Gc. G.. F4. F.. B..
-open Train 5 4 N door
+A.. Ej. E.. E.. E..
+Ao. Cn1 Cn1 Dp. Dh.
+A.. Hj. H.. H.. H..
+B.. H.. Hj. H.. H..
+B4. F.. F2. Gg. G..
+open Train 4 1 E door
 open Train 5 2 N door
-open Train 5 5 W door
-open Train 1 5 W door
-open Train 1 5 E window
-open Train 3 5 E window
-open Train 4 5 E window
-open Train 2 4 N window
-open Train 2 1 S window
+open Train 5 5 N door
+open Train 3 1 S door closed
+open Train 1 1 N window
+open Train 1 1 E window
+open Train 4 1 W window
 open Train 2 2 N window
-open Train 5 3 S window
-open Train 5 1 S window
-open Train 5 1 W window
-person A Anna f
+open Train 2 4 S window
+open Train 2 5 N window
+open Train 5 2 S window
+open Train 5 4 S window
+open Train 5 5 E window
+person A Adam m
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dan m
-silent V Vanda f
-clue A is on s
-clue B is beside 4
-clue C is col 1
-clue D is in E
-clue D is col 3
-solution A=1:2:5 B=1:5:4 C=1:3:1 D=1:1:3 V=1:4:2
+silent V Victor m
+clue A is beside o
+clue B is in C
+clue C is beside j
+clue C is row 3
+clue D is row 5
+solution A=1:1:1 B=1:2:2 C=1:3:3 D=1:5:5 V=1:4:4
 ''',
   '''
 case easy-023
@@ -1652,52 +1651,52 @@ solution A=1:5:5 B=1:4:1 C=1:3:4 D=1:2:3 V=1:1:2
   '''
 case easy-043
 setting train_vintage
-area A Cloakroom
-area B Ticket Hall
-area C Engine
-area D 2nd Class
-area E Waiting Room
-area F Station Cafe
+area A Parcels
+area B Station Cafe
+area C Buffet
+area D Engine
+area E Cloakroom
+area F Ticket Hall
 area G Platform 1
 area H Platform 2
-kind 4 block locker
-kind g block plant
+kind 2 block cardboard box
+kind s sit stool
+kind r block dining table
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind c sit train seat
-kind s sit stool
+kind 4 block locker
+kind g block plant
 kind j block street lamp
 grid Steam_Train 5 5
-F.. Gj. G.. Dy1 H..
-Fs. G.. G.. Dy1 H..
-Ec. Gj. G.. Cp. H..
-E.. G.. G.. Ch. Hj.
-A4. A.. A.. Bg. B..
+F.. G.. Gj. Dh. H..
+Fg. G.. G.. Dp. Hj.
+E4. G.. G.. C.. H..
+E.. Gj. G.. Cr. H..
+A2. A.. A.. Bs. B..
 open Steam_Train 5 3 N door
-open Steam_Train 4 1 E door closed
 open Steam_Train 5 5 N door closed
 open Steam_Train 1 1 E door
+open Steam_Train 4 1 E door closed
 open Steam_Train 5 2 N window
-open Steam_Train 5 2 S window
-open Steam_Train 5 5 E window
-open Steam_Train 4 4 E window
-open Steam_Train 1 4 W window
-open Steam_Train 2 4 W window
+open Steam_Train 5 3 S window
+open Steam_Train 5 4 S window
+open Steam_Train 3 4 W window
+open Steam_Train 1 4 N window
+open Steam_Train 1 4 E window
 open Steam_Train 3 1 W window
 open Steam_Train 1 1 N window
-open Steam_Train 2 1 E window
-person A Anna f
-person B Bea f
-person C Cora f
-person D Dana f
-silent V Vicky f
-clue A is in C
-clue B is beside g
-clue C is row 2
-clue C is beside j
-clue D is in F
-solution A=1:3:4 B=1:5:5 C=1:2:2 D=1:1:1 V=1:4:3
+open Steam_Train 1 1 W window
+person A Adam m
+person B Ben m
+person C Carl m
+person D Dan m
+silent V Vanda f
+clue A is beside 4
+clue B is beside r
+clue C is row 1
+clue D is in B
+extra C is beside j
+solution A=1:4:1 B=1:3:4 C=1:1:2 D=1:5:5 V=1:2:3
 ''',
   '''
 case easy-044
@@ -1997,50 +1996,43 @@ case easy-052
 setting train
 area A Station Cafe
 area B Ticket Hall
-area C Engine
-area D 2nd Class
-area E Parcels
-area F Cloakroom
-area G Platform 1
-area H Platform 2
+area C 2nd Class
+area D Engine
+area E Platform 1
+area F Platform 2
 kind s sit stool
 kind g block plant
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind 2 block cardboard box
-kind 4 block locker
 kind j block street lamp
 grid Train 5 5
-A.. E.. E2. F.. F4.
-As. Gj. G.. G.. Gj.
-A.. G.. G.. G.. G..
-Bg. Ch. Cp. Dy1 Dy1
-B.. Hj. H.. H.. H..
-open Train 3 1 E door
-open Train 1 4 S door closed
-open Train 1 1 E door closed
-open Train 5 1 E door
-open Train 1 1 N window
-open Train 2 1 W window
-open Train 5 1 S window
-open Train 4 2 S window
-open Train 4 4 S window
-open Train 4 5 S window
-open Train 1 2 N window
-open Train 1 4 N window
+E.. E.. E.. E.. A..
+Ej. E.. Ej. E.. A..
+Dh. Dp. C.. Cc. As.
+Fj. F.. F.. Fj. Bg.
+F.. F.. F.. F.. B..
+open Train 1 5 W door
+open Train 5 5 W door closed
 open Train 1 5 E window
+open Train 3 5 E window
+open Train 4 5 W window
+open Train 5 5 E window
+open Train 3 3 S window
+open Train 3 1 N window
+open Train 3 2 N window
 person A Adam m
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
 silent V Vince m
-clue A is beside g
-clue B is row 2
-clue C is beside 2
-clue D is on p
-extra B is in G
-solution A=1:5:1 B=1:2:4 C=1:1:2 D=1:4:3 V=1:3:5
+clue A is on p
+clue B is in A
+clue B is corner
+clue C is row 4
+clue D is in E
+extra D is row 2
+solution A=1:3:2 B=1:1:5 C=1:4:3 D=1:2:4 V=1:5:1
 ''',
   '''
 case easy-053
@@ -2581,45 +2573,52 @@ solution A=1:5:6 B=1:6:4 C=1:1:3 D=1:3:5 E=1:4:2 V=1:2:1
   '''
 case easy-067
 setting train
-area A Waiting Room
-area B Station Cafe
-area C Engine
-area D Baggage Van
-area E Platform 1
-area F Platform 2
-kind c sit train seat
-kind s sit stool
+area A Parcels
+area B Waiting Room
+area C Buffet
+area D Engine
+area E Station Cafe
+area F Cloakroom
+area G Platform 1
+area H Platform 2
+kind 2 block cardboard box
+kind o block clock
+kind r block dining table
 kind h block train nose
 kind p sit driver seat
-kind l block suitcase
+kind s sit stool
+kind 4 block locker
 kind j block street lamp
 grid Train 5 5
-A.. A.. Ac. B.. Bs.
-E.. Ej. Ch. F.. F..
-E.. E.. Cp. Fj. F..
-E.. E.. D.. F.. F..
-E.. Ej. Dl. F.. Fj.
-open Train 1 1 S door
+F4. F.. Es. E.. A..
+Gj. G.. Gj. G.. A..
+G.. G.. G.. G.. A2.
+Dh. Dp. Cr. C.. Bo.
+H.. Hj. H.. H.. B..
+open Train 2 5 W door
+open Train 5 5 W door
 open Train 1 4 S door
-open Train 1 1 W window
-open Train 1 2 N window
+open Train 1 2 S door
+open Train 1 5 W door
 open Train 1 5 N window
-open Train 1 5 S window
-open Train 3 3 W window
-open Train 4 3 E window
-open Train 5 3 E window
-person A Anna f
+open Train 2 5 E window
+open Train 5 5 E window
+open Train 4 4 S window
+open Train 4 1 S window
+open Train 4 1 W window
+open Train 1 3 N window
+open Train 1 1 N window
+open Train 1 2 N window
+person A Adam m
 person B Bea f
 person C Cora f
 person D Dan m
-silent V Vicky f
-clue A is row 5
-clue B is in E
-clue B is row 2
-clue C is in F
-clue C is row 4
-clue D is on c
-solution A=1:5:4 B=1:2:1 C=1:4:5 D=1:1:3 V=1:3:2
+silent V Vlad m
+clue A is beside o
+clue B is col 1
+clue C is in E
+clue D is in C
+solution A=1:5:5 B=1:3:1 C=1:1:3 D=1:4:4 V=1:2:2
 ''',
   '''
 case easy-068
@@ -2818,52 +2817,51 @@ solution A=1:4:3 B=1:5:4 C=1:1:5 D=1:3:1 V=1:2:2
   '''
 case easy-073
 setting train_vintage
-area A Ticket Hall
-area B Parcels
-area C Engine
-area D 2nd Class
-area E Station Cafe
+area A Parcels
+area B Ticket Hall
+area C 1st Class
+area D Engine
+area E Cloakroom
 area F Waiting Room
 area G Platform 1
 area H Platform 2
-kind g block plant
 kind 2 block cardboard box
+kind g block plant
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind s sit stool
-kind c sit train seat
+kind 4 block locker
+kind o block clock
 kind j block street lamp
 grid Steam_Train 5 5
-F.. Fc. E.. Es. Ag.
-Gj. G.. G.. Gj. A..
-G.. G.. G.. G.. A..
-Dy1 Dy1 Cp. Ch. B2.
-H.. H.. H.. Hj. B..
-open Steam_Train 3 5 W door
-open Steam_Train 1 3 S door closed
-open Steam_Train 5 5 W door
-open Steam_Train 1 1 S door
-open Steam_Train 2 5 E window
-open Steam_Train 2 5 W window
-open Steam_Train 4 5 E window
-open Steam_Train 4 4 S window
-open Steam_Train 4 1 S window
-open Steam_Train 4 1 W window
-open Steam_Train 1 3 N window
-open Steam_Train 1 1 W window
-open Steam_Train 1 2 N window
-person A Adam m
+A2. E.. E4. Fo. F..
+A.. G.. G.. G.. G..
+A.. Gj. G.. G.. Gj.
+Bg. C.. Cc. Dp. Dh.
+B.. H.. Hj. H.. H..
+open Steam_Train 2 1 E door
+open Steam_Train 5 1 E door
+open Steam_Train 1 2 S door closed
+open Steam_Train 1 5 S door
+open Steam_Train 1 1 N window
+open Steam_Train 2 1 W window
+open Steam_Train 5 1 W window
+open Steam_Train 4 2 N window
+open Steam_Train 4 4 N window
+open Steam_Train 4 5 N window
+open Steam_Train 1 3 S window
+open Steam_Train 1 4 S window
+open Steam_Train 1 5 N window
+person A Anna f
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dan m
-silent V Vlad m
-clue A is row 2
-clue B is on y
-clue C is beside s
-clue D is in B
-extra A is beside j
-solution A=1:2:2 B=1:4:1 C=1:1:3 D=1:5:5 V=1:3:4
+silent V Vera f
+clue A is beside g
+clue B is beside h
+clue C is in E
+clue D is col 5
+solution A=1:5:1 B=1:4:4 C=1:1:2 D=1:2:5 V=1:3:3
 ''',
   '''
 case easy-074
@@ -3170,51 +3168,53 @@ solution A=1:2:4 B=1:5:3 C=1:3:2 D=1:1:5 V=1:4:1
   '''
 case easy-082
 setting train
-area A Ticket Hall
-area B Parcels
-area C Engine
-area D Buffet
-area E Waiting Room
-area F Cloakroom
+area A Waiting Room
+area B Cloakroom
+area C 1st Class
+area D Engine
+area E Station Cafe
+area F Parcels
 area G Platform 1
 area H Platform 2
-kind g block plant
-kind 2 block cardboard box
-kind h block train nose
-kind p sit driver seat
-kind r block dining table
 kind o block clock
 kind 4 block locker
+kind c sit train seat
+kind h block train nose
+kind p sit driver seat
+kind s sit stool
+kind 2 block cardboard box
 kind j block street lamp
 grid Train 5 5
-F.. Gj. G.. D.. H..
-F4. G.. G.. Dr. Hj.
-E.. G.. G.. Cp. H..
-Eo. G.. Gj. Ch. H..
-Ag. A.. A.. B2. B..
-open Train 5 2 N door closed
+F.. G.. Gj. Dh. H..
+F2. G.. G.. Dp. Hj.
+E.. Gj. G.. Cc. H..
+Es. G.. G.. C.. H..
+A.. Ao. A.. B4. B..
+open Train 5 3 N door
 open Train 5 5 N door closed
-open Train 3 1 E door
 open Train 1 1 E door
-open Train 5 1 S window
-open Train 5 2 S window
+open Train 3 1 E door
+open Train 5 1 W window
+open Train 5 2 N window
 open Train 5 5 S window
-open Train 3 4 W window
-open Train 1 4 E window
+open Train 3 4 E window
+open Train 1 4 N window
 open Train 2 4 W window
-open Train 3 1 W window
+open Train 4 1 W window
 open Train 1 1 N window
-open Train 1 1 W window
-person A Adam m
+open Train 2 1 E window
+person A Anna f
 person B Bea f
 person C Cora f
 person D Dana f
-silent V Val m
+silent V Vince m
+clue A is in H
 clue A is row 4
-clue B is beside 2
-clue C is in E
-clue D is in D
-solution A=1:4:2 B=1:5:5 C=1:3:1 D=1:1:4 V=1:2:3
+clue B is on p
+clue C is corner
+clue D is col 2
+extra C is col 1
+solution A=1:4:5 B=1:2:4 C=1:5:1 D=1:1:2 V=1:3:3
 ''',
   '''
 case book-detective-04-34
@@ -3763,53 +3763,45 @@ solution A=1:4:3 B=1:6:1 C=1:5:6 D=1:3:2 E=1:1:4 V=1:2:5
   '''
 case easy-097
 setting train
-area A Station Cafe
+area A Waiting Room
 area B Ticket Hall
-area C Engine
-area D Buffet
+area C Sleeper
+area D Engine
 area E Platform 1
-area F Cloakroom
-area G Waiting Room
-area H Platform 2
-kind s sit stool
+area F Platform 2
+kind c sit train seat
 kind g block plant
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
-kind r block dining table
 kind j block street lamp
-kind 4 block locker
-kind c sit train seat
 grid Train 5 5
-E.. Dr. H.. Hj. G..
-E.. D.. H.. H.. Gc.
-E.. Cp. H.. Hj. F4.
-Ej. Ch. H.. H.. F..
-A.. As. A.. Bg. B..
-open Train 5 3 N door
-open Train 4 5 W door
-open Train 5 5 N door
-open Train 1 5 W door
-open Train 5 1 S window
-open Train 5 2 S window
+E.. E.. Dh. F.. F..
+Ej. E.. Dp. F.. Fj.
+Ej. E.. Cx1 F.. Fj.
+E.. E.. Cx1 F.. F..
+A.. A.. Ac. B.. Bg.
+open Train 5 1 N door closed
+open Train 5 4 N door
+open Train 5 1 W window
+open Train 5 3 S window
+open Train 5 5 N window
 open Train 5 5 E window
-open Train 4 2 W window
-open Train 1 2 E window
-open Train 1 2 W window
-open Train 3 5 E window
-open Train 1 5 N window
-open Train 1 5 E window
-person A Anna f
-person B Bea f
+open Train 4 3 E window
+open Train 1 3 W window
+open Train 2 3 W window
+person A Adam m
+person B Ben m
 person C Carl m
 person D Dan m
 silent V Vanda f
-clue A is in B
-clue B is beside j
-clue B is col 3
-clue C is in C
-clue D is col 1
-extra D is in E
-solution A=1:5:5 B=1:1:3 C=1:3:2 D=1:2:1 V=1:4:4
+clue A is in A
+clue B is row 2
+clue C is on x
+clue D is in E
+clue D is row 3
+extra B is beside j
+solution A=1:5:1 B=1:2:4 C=1:4:3 D=1:3:2 V=1:1:5
 ''',
   '''
 case easy-098
@@ -4018,60 +4010,59 @@ solution A=1:1:5 B=1:6:1 C=1:4:2 D=1:2:6 E=1:5:4 V=1:3:3
   '''
 case easy-103
 setting train_vintage
-area A Ticket Hall
-area B Station Cafe
-area C Engine
-area D Sleeper
-area E Parcels
-area F Cloakroom
+area A Waiting Room
+area B Ticket Hall
+area C Sleeper
+area D Engine
+area E Cloakroom
+area F Station Cafe
 area G Platform 1
 area H Platform 2
+kind c sit train seat
 kind g block plant
-kind s sit stool
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
-kind x sit bunk berth
-kind 2 block cardboard box
 kind 4 block locker
+kind s sit stool
 kind j block street lamp
-kind 8 block kiosk
+kind l block suitcase
 grid Steam_Train 6 6
-F.. F4. E.. E2. E.. Ag.
-Gj. G.. G.. G.. G.. A..
-G.. G.. G.. Gj. G.. A..
---- Dx1 Dx1 Cp. Ch. Bs.
-H.. H.. H8. H.. H.. B..
-H.. H.. H.. Hj. Hj. B..
-open Steam_Train 3 6 W door closed
-open Steam_Train 5 6 W door
-open Steam_Train 1 5 S door closed
-open Steam_Train 1 1 S door
-open Steam_Train 2 6 E window
-open Steam_Train 2 6 W window
-open Steam_Train 6 6 E window
-open Steam_Train 6 6 S window
-open Steam_Train 4 4 S window
-open Steam_Train 4 2 S window
-open Steam_Train 4 2 W window
-open Steam_Train 1 3 S window
-open Steam_Train 1 5 N window
-open Steam_Train 1 1 W window
-open Steam_Train 1 2 N window
-person A Adam m
-person B Ben m
+Fs. G.. Gj. --- H.. H..
+F.. G.. G.. Dh. H.. H..
+F.. Gl. G.. Dp. H.. H..
+E.. G.. Gj. Cx1 H.. Hj.
+E4. G.. G.. Cx1 Hj. H..
+A.. A.. Ac. Bg. B.. B..
+open Steam_Train 6 2 N door
+open Steam_Train 6 6 N door closed
+open Steam_Train 4 1 E door
+open Steam_Train 2 1 E door
+open Steam_Train 4 1 N door closed
+open Steam_Train 6 1 S window
+open Steam_Train 6 3 N window
+open Steam_Train 6 5 N window
+open Steam_Train 6 5 S window
+open Steam_Train 5 4 W window
+open Steam_Train 2 4 N window
+open Steam_Train 2 4 W window
+open Steam_Train 5 1 W window
+open Steam_Train 1 1 N window
+open Steam_Train 3 1 W window
+person A Anna f
+person B Bea f
 person C Carl m
-person D Dana f
-person E Eva f
+person D Dan m
+person E Eli m
 silent V Vince m
-clue A is beside j
-clue A is row 6
-clue B is in H
-clue B is col 2
-clue C is beside 2
-clue D is on s
-clue E is row 2
-extra E is in G
-solution A=1:6:3 B=1:5:2 C=1:1:5 D=1:4:6 E=1:2:4 V=1:3:1
+clue A is on x
+clue B is row 3
+clue C is beside j
+clue C is row 5
+clue D is in H
+clue D is corner
+clue E is beside g
+solution A=1:4:4 B=1:3:1 C=1:5:3 D=1:1:6 E=1:6:5 V=1:2:2
 ''',
   '''
 case easy-104
@@ -4438,59 +4429,59 @@ solution A=1:4:6 B=1:2:4 C=1:6:1 D=1:3:5 E=1:1:2 V=1:5:3
   '''
 case easy-112
 setting train
-area A Cloakroom
-area B Waiting Room
-area C Engine
-area D Buffet
-area E Ticket Hall
-area F Parcels
-area G Platform 1
+area A Parcels
+area B Station Cafe
+area C Baggage Van
+area D Engine
+area E Platform 1
+area F Waiting Room
+area G Ticket Hall
 area H Platform 2
-kind 4 block locker
-kind c sit train seat
+kind 2 block cardboard box
+kind s sit stool
+kind l block suitcase
 kind h block train nose
 kind p sit driver seat
-kind r block dining table
-kind g block plant
-kind 2 block cardboard box
 kind j block street lamp
+kind o block clock
+kind g block plant
+kind 8 block kiosk
 grid Train 6 6
-F.. F.. F2. E.. Eg. A..
-F.. F.. F.. E.. E.. A..
-G.. G.. G.. Gj. G.. A4.
-G.. G.. Gj. G.. G.. B..
---- Dr. D.. Cp. Ch. Bc.
-H.. H.. Hj. Hj. H.. B..
+E.. Ej. --- H8. H.. Gg.
+Ej. Eo. Dh. H.. H.. G..
+E.. E.. Dp. Hj. H.. F..
+E.. E.. C.. Hj. H.. F..
+E.. E.. Cl. H.. H.. Fo.
+A.. A.. A2. Bs. B.. B..
+open Train 6 2 N door
+open Train 6 5 N door closed
 open Train 4 6 W door
-open Train 2 5 S door
-open Train 2 3 S door
 open Train 2 6 W door
-open Train 2 4 W door closed
-open Train 1 6 E window
+open Train 3 6 N door
+open Train 6 1 S window
+open Train 6 1 W window
+open Train 6 4 S window
+open Train 6 5 S window
+open Train 4 3 E window
+open Train 2 3 E window
+open Train 3 3 E window
+open Train 3 6 E window
 open Train 3 6 W window
-open Train 5 6 E window
-open Train 6 6 S window
-open Train 5 4 N window
-open Train 5 2 W window
-open Train 5 3 S window
-open Train 1 5 N window
-open Train 1 1 N window
-open Train 1 1 W window
-person A Anna f
-person B Ben m
-person C Cora f
-person D Dan m
-person E Eli m
-silent V Vicky f
-clue A is beside j
-clue B is in D
-clue C is in H
-clue C is col 5
-clue D is col 6
-clue E is beside g
-extra A is row 4
-extra D is in A
-solution A=1:4:2 B=1:5:3 C=1:6:5 D=1:2:6 E=1:1:4 V=1:3:1
+open Train 1 6 E window
+open Train 2 6 E window
+person A Adam m
+person B Bea f
+person C Carl m
+person D Dana f
+person E Eva f
+silent V Vlad m
+clue A is beside o
+clue B is in A
+clue C is beside l
+clue D is beside j
+clue E is col 6
+extra D is col 4
+solution A=1:3:2 B=1:6:1 C=1:4:3 D=1:5:4 E=1:2:6 V=1:1:5
 ''',
   '''
 case book-detective-05-45
@@ -5135,60 +5126,62 @@ solution A=1:4:3 B=1:1:5 C=1:5:2 D=1:2:4 E=1:3:6 V=1:6:1
   '''
 case easy-127
 setting train
-area A Parcels
-area B Cloakroom
-area C Engine
-area D 1st Class
-area E Platform 1
-area F Waiting Room
-area G Ticket Hall
+area A Waiting Room
+area B Station Cafe
+area C 2nd Class
+area D Engine
+area E Ticket Hall
+area F Cloakroom
+area G Platform 1
 area H Platform 2
-kind 2 block cardboard box
-kind 4 block locker
+kind o block clock
+kind s sit stool
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
-kind c sit train seat
-kind j block street lamp
-kind 8 block kiosk
-kind o block clock
 kind g block plant
-kind 9 block bin
+kind 4 block locker
+kind j block street lamp
 grid Train 6 6
-Ej. E.. --- Hj. H.. Gg.
-E.. E.. Dc. H.. H.. G..
-E.. E8. D.. Hj. H.. Fo.
-E.. Ej. Cp. H.. H9. F..
-E.. E.. Ch. H.. H.. F..
-A.. A.. A2. B.. B.. B4.
-open Train 6 1 N door closed
-open Train 6 5 N door
-open Train 5 6 W door closed
-open Train 2 6 W door
-open Train 6 2 N window
-open Train 6 2 S window
-open Train 6 5 S window
-open Train 6 6 E window
-open Train 5 3 E window
-open Train 2 3 E window
-open Train 3 3 E window
-open Train 3 6 W window
-open Train 5 6 E window
-open Train 1 6 N window
-open Train 1 6 E window
-person A Anna f
-person B Bea f
-person C Cora f
+A.. Ao. A.. B.. Bs. B..
+E.. Eg. G.. G.. Cc. H..
+Eg. E.. G.. G.. C.. H..
+E.. E.. G.. G.. Dp. H..
+F.. F.. G.. Gj. Dh. H..
+F.. F4. Gj. G.. --- Hj.
+open Train 1 3 S door closed
+open Train 1 4 S door
+open Train 4 2 E door
+open Train 5 2 E door
+open Train 1 3 E door closed
+open Train 1 1 S door
+open Train 4 1 S door
+open Train 1 1 W window
+open Train 1 3 N window
+open Train 1 5 N window
+open Train 1 6 S window
+open Train 2 5 E window
+open Train 4 5 W window
+open Train 5 5 W window
+open Train 2 2 E window
+open Train 4 1 W window
+open Train 5 1 W window
+open Train 6 2 E window
+person A Adam m
+person B Ben m
+person C Carl m
 person D Dan m
 person E Eli m
-silent V Viola f
-clue A is beside o
-clue B is on c
-clue C is beside j
-clue D is in A
-clue E is row 3
-clue E is in E
-extra C is col 5
-solution A=1:4:6 B=1:2:3 C=1:1:5 D=1:6:2 E=1:3:1 V=1:5:4
+silent V Vicky f
+clue A is in A
+clue B is beside j
+clue B is col 3
+clue C is col 6
+clue D is in E
+clue E is beside h
+extra C is in H
+extra D is beside g
+solution A=1:1:1 B=1:5:3 C=1:2:6 D=1:3:2 E=1:4:5 V=1:6:4
 ''',
   '''
 case easy-128
@@ -5420,51 +5413,58 @@ solution A=1:5:1 B=1:3:2 C=1:1:6 D=1:4:5 E=1:2:4 V=1:6:3
   '''
 case easy-133
 setting train_vintage
-area A Parcels
-area B Ticket Hall
-area C Engine
-area D Sleeper
+area A Station Cafe
+area B Cloakroom
+area C 2nd Class
+area D Engine
 area E Platform 1
-area F Platform 2
-area G Platform 3
-kind 2 block cardboard box
-kind g block plant
+area F Parcels
+area G Waiting Room
+area H Platform 2
+kind s sit stool
+kind 4 block locker
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
-kind x sit bunk berth
 kind j block street lamp
-kind 8 block kiosk
+kind 2 block cardboard box
+kind c sit train seat
 grid Steam_Train 6 6
-A.. A.. A2. B.. B.. Bg.
-E.. E8. Ch. F.. --- G..
-E.. E.. Cp. Fj. --- Gj.
-E.. E.. Dx1 F.. --- G..
-E.. Ej. Dx1 F.. --- G..
-Ej. E.. --- F.. --- G..
-open Steam_Train 1 1 S door
-open Steam_Train 1 4 S door closed
+A.. As. A.. B4. B.. B..
+Ej. Cy1 H.. H.. F2. F..
+E.. Cy1 H.. H.. F.. F..
+E.. Dp. Hj. H.. F.. F..
+E.. Dh. H.. Hj. G.. G..
+E.. --- H.. H.. Gc. G..
+open Steam_Train 1 3 S door
+open Steam_Train 4 5 W door
+open Steam_Train 1 6 S door closed
+open Steam_Train 4 5 S door
+open Steam_Train 1 1 S window
 open Steam_Train 1 1 W window
-open Steam_Train 1 3 N window
-open Steam_Train 1 4 N window
-open Steam_Train 1 6 N window
-open Steam_Train 2 3 W window
-open Steam_Train 5 3 E window
-open Steam_Train 5 3 S window
+open Steam_Train 1 4 S window
+open Steam_Train 1 5 N window
+open Steam_Train 3 2 E window
+open Steam_Train 5 2 E window
+open Steam_Train 5 2 W window
+open Steam_Train 2 6 E window
+open Steam_Train 3 6 E window
+open Steam_Train 5 6 E window
+open Steam_Train 6 6 E window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
-person D Dana f
-person E Eli m
-silent V Vicky f
-clue A is col 3
-clue B is row 6
-clue C is in F
-clue C is row 5
-clue D is in B
-clue E is beside 8
-clue E is col 2
-extra A is in D
-solution A=1:4:3 B=1:6:6 C=1:5:4 D=1:1:5 E=1:3:2 V=1:2:1
+person D Dan m
+person E Eva f
+silent V Vera f
+clue A is beside h
+clue B is beside j
+clue C is in B
+clue D is in H
+clue D is row 5
+clue E is on c
+extra B is row 3
+solution A=1:4:2 B=1:3:1 C=1:1:6 D=1:5:3 E=1:6:5 V=1:2:4
 ''',
   '''
 case easy-134
@@ -5516,59 +5516,62 @@ solution A=1:6:6 B=1:2:2 C=1:1:3 D=1:3:1 E=1:4:4 V=1:5:5
   '''
 case book-detective-07-61
 setting train_vintage
-area A Waiting Room
-area B Ticket Hall
-area C Engine
-area D 2nd Class
-area E Parcels
-area F Cloakroom
-area G Platform 1
+area A Ticket Hall
+area B Parcels
+area C Buffet
+area D Engine
+area E Platform 1
+area F Waiting Room
+area G Station Cafe
 area H Platform 2
-kind c sit train seat
 kind g block plant
+kind 2 block cardboard box
+kind r block dining table
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind 2 block cardboard box
-kind 4 block locker
 kind j block street lamp
-kind o block clock
+kind c sit train seat
+kind s sit stool
+kind 9 block bin
 grid Steam_Train 6 6
-F4. F.. Go. G.. --- H..
-F.. F4. G.. Gj. Dy1 H..
-F.. F.. Gj. G.. Dy1 H..
-E.. E.. G.. G.. Cp. Hj.
-E.. E2. G.. G.. Ch. Hj.
-Ac. A.. A.. B.. Bg. B..
-open Steam_Train 6 3 N door
-open Steam_Train 6 4 N door
-open Steam_Train 4 2 E door closed
-open Steam_Train 6 3 E door
-open Steam_Train 4 1 N door closed
-open Steam_Train 6 1 W window
-open Steam_Train 6 2 S window
-open Steam_Train 6 4 S window
-open Steam_Train 6 6 S window
+A.. Ag. A.. B.. B.. B2.
+E.. C.. Hj. H.. Fc. F..
+Ej. Cr. H.. H.. F.. F..
+E.. Dp. H.. H.. G.. G..
+E.. Dh. Hj. H.. G.. G..
+E.. --- H.. H9. Gs. Gs.
+open Steam_Train 1 1 S door closed
+open Steam_Train 1 4 S door closed
+open Steam_Train 3 5 W door closed
+open Steam_Train 5 5 W door closed
+open Steam_Train 1 3 E door
+open Steam_Train 3 6 S door
+open Steam_Train 1 1 W window
+open Steam_Train 1 3 S window
+open Steam_Train 1 5 N window
+open Steam_Train 1 6 N window
+open Steam_Train 3 2 W window
+open Steam_Train 5 2 E window
+open Steam_Train 5 2 W window
+open Steam_Train 3 6 E window
 open Steam_Train 4 5 W window
-open Steam_Train 2 5 E window
-open Steam_Train 3 5 E window
-open Steam_Train 5 1 W window
-open Steam_Train 1 2 N window
-open Steam_Train 2 2 E window
-person A Adam m
+open Steam_Train 6 5 S window
+person A Anna f
 person B Ben m
-person C Carl m
-person D Dan m
-person E Eva f
-silent V Viola f
-clue A is in D
-clue B is beside 2
-clue C is beside o
-clue D is beside 4
-clue D is row 3
-clue E is col 6
-extra E is corner
-solution A=1:2:5 B=1:5:1 C=1:1:4 D=1:3:2 E=1:6:6 V=1:4:3
+person C Cora f
+person D Dana f
+person E Eli m
+silent V Vera f
+clue A is beside 9
+clue A is col 3
+clue B is corner
+clue C is in C
+clue D is col 6
+clue D is in F
+clue E is beside s
+extra B is col 1
+extra E is col 5
+solution A=1:6:3 B=1:1:1 C=1:2:2 D=1:3:6 E=1:5:5 V=1:4:4
 ''',
   '''
 case easy-136
@@ -5703,60 +5706,51 @@ solution A=1:6:5 B=1:4:4 C=1:5:6 D=1:3:2 E=1:2:3 V=1:1:1
   '''
 case book-detective-07-62
 setting train_vintage
-area A Cloakroom
-area B Ticket Hall
-area C Engine
-area D Baggage Van
+area A Station Cafe
+area B Parcels
+area C 1st Class
+area D Engine
 area E Platform 1
-area F Station Cafe
-area G Parcels
-area H Platform 2
-kind 4 block locker
-kind g block plant
-kind h block train nose
-kind p sit driver seat
-kind l block suitcase
-kind j block street lamp
-kind 9 block bin
+area F Platform 2
+area G Platform 3
 kind s sit stool
 kind 2 block cardboard box
+kind c sit train seat
+kind h block train nose
+kind p sit driver seat
+kind j block street lamp
+kind 9 block bin
 grid Steam_Train 6 6
-A.. A.. A4. B.. Bg. B..
-E9. E.. Ch. H.. H9. Fs.
-E.. E.. Cp. H.. H.. F..
-E.. Ej. D.. H.. H.. G..
-E.. Ej. Dl. H.. H.. G2.
-E.. E.. --- Hj. Hj. G..
-open Steam_Train 1 2 S door
-open Steam_Train 1 4 S door closed
-open Steam_Train 3 6 W door
-open Steam_Train 4 6 W door
-open Steam_Train 3 6 S door
-open Steam_Train 1 1 N window
-open Steam_Train 1 2 N window
-open Steam_Train 1 4 N window
-open Steam_Train 1 6 N window
-open Steam_Train 3 3 E window
-open Steam_Train 4 3 W window
-open Steam_Train 5 3 E window
-open Steam_Train 3 6 E window
-open Steam_Train 5 6 W window
-open Steam_Train 6 6 W window
+A.. Ej. E.. E.. E.. E..
+As. C.. Cc. Dp. Dh. ---
+A.. Fj. F.. Fj. F.. F..
+B.. --- --- --- --- ---
+B2. G.. G.. G.. G.. Gj.
+B.. G.. G.. G.. Gj. G9.
+open Steam_Train 6 1 E door closed
+open Steam_Train 3 1 S door closed
+open Steam_Train 1 1 E window
+open Steam_Train 2 1 W window
+open Steam_Train 4 1 E window
+open Steam_Train 6 1 S window
+open Steam_Train 2 2 N window
+open Steam_Train 2 5 N window
+open Steam_Train 2 5 E window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Carl m
 person D Dana f
 person E Eva f
-silent V Vince m
-clue A is in H
-clue A is row 2
-clue B is beside g
-clue C is col 3
-clue D is beside 9
-clue D is col 5
-clue E is col 2
-extra E is beside j
-solution A=1:2:4 B=1:1:6 C=1:4:3 D=1:3:5 E=1:6:2 V=1:5:1
+silent V Vera f
+clue A is col 6
+clue B is in E
+clue B is col 5
+clue C is beside j
+clue D is col 1
+clue E is beside c
+extra C is in G
+extra D is beside 2
+solution A=1:3:6 B=1:1:5 C=1:6:4 D=1:4:1 E=1:2:2 V=1:5:3
 ''',
   '''
 case easy-140
@@ -5854,110 +5848,107 @@ solution A=1:5:4 B=1:1:5 C=1:4:2 D=1:3:6 E=1:2:1 V=1:6:3
   '''
 case easy-142
 setting train
-area A Parcels
-area B Cloakroom
-area C Engine
-area D Buffet
+area A Ticket Hall
+area B Parcels
+area C 2nd Class
+area D Engine
 area E Platform 1
-area F Platform 2
-area G Platform 3
+area F Waiting Room
+area G Station Cafe
+area H Platform 2
+kind g block plant
 kind 2 block cardboard box
-kind 4 block locker
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
-kind r block dining table
 kind j block street lamp
+kind o block clock
+kind w behind coffee bar
 grid Train 6 6
-E.. E.. --- F.. --- G..
-E.. E.. Dr. F.. --- G..
-E.. E.. D.. Fj. --- G..
-Ej. E.. Cp. F.. --- Gj.
-E.. Ej. Ch. F.. --- G..
-A.. A.. A2. B.. B.. B4.
-open Train 6 1 N door closed
-open Train 6 4 N door
-open Train 6 1 W window
-open Train 6 2 N window
-open Train 6 5 N window
+E.. E.. E.. E.. Ej. A..
+--- Dh. Dp. Cy1 Cy1 Ag.
+Hj. H.. H.. H.. H.. A..
+Hj. H.. H.. H.. H.. B..
+Gw2 G.. G.. F.. Fo. B..
+Gw2 G.. G.. F.. F.. B2.
+open Train 3 6 W door
+open Train 4 6 W door
+open Train 5 4 N door
+open Train 5 2 N door closed
+open Train 3 6 S door
+open Train 6 4 W door closed
+open Train 1 6 W window
+open Train 2 6 E window
+open Train 5 6 E window
 open Train 6 6 S window
-open Train 5 3 W window
-open Train 2 3 W window
-open Train 3 3 E window
+open Train 2 5 S window
+open Train 2 2 N window
+open Train 2 3 S window
+open Train 6 4 S window
+open Train 5 1 W window
+open Train 6 3 S window
 person A Anna f
-person B Bea f
+person B Ben m
 person C Cora f
 person D Dan m
 person E Eva f
-silent V Val m
-clue A is row 5
-clue B is in D
-clue C is beside 4
-clue D is in F
-clue D is row 4
-clue E is in G
-clue E is row 2
-extra A is beside j
-solution A=1:5:1 B=1:3:3 C=1:6:5 D=1:4:4 E=1:2:6 V=1:1:2
+silent V Vince m
+clue A is beside j
+clue A is row 3
+clue B is col 4
+clue B is in H
+clue C is in A
+clue D is on y
+clue E is corner
+extra E is col 1
+solution A=1:3:2 B=1:4:4 C=1:1:6 D=1:2:5 E=1:6:1 V=1:5:3
 ''',
   '''
 case book-detective-07-63
 setting train_vintage
-area A Station Cafe
-area B Parcels
-area C Engine
-area D Buffet
+area A Parcels
+area B Waiting Room
+area C Sleeper
+area D Engine
 area E Platform 1
-area F Cloakroom
-area G Ticket Hall
-area H Platform 2
-kind s sit stool
+area F Platform 2
+area G Platform 3
 kind 2 block cardboard box
+kind c sit train seat
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
-kind r block dining table
 kind j block street lamp
-kind o block clock
-kind 4 block locker
-kind g block plant
-kind 9 block bin
 grid Steam_Train 6 6
-E.. E.. Eo. Ej. E.. A..
-Ej. E.. E.. E.. E.. A..
---- D.. Dr. Cp. Ch. As.
-H.. H.. H.. H.. H.. B..
-H9. Hj. H.. H.. Hj. B2.
-G.. Gg. F.. F4. F.. B..
-open Steam_Train 2 6 W door closed
-open Steam_Train 4 6 W door closed
-open Steam_Train 6 3 N door
-open Steam_Train 6 6 W door closed
-open Steam_Train 6 1 N door
-open Steam_Train 1 6 E window
-open Steam_Train 1 6 W window
-open Steam_Train 5 6 W window
-open Steam_Train 6 6 S window
-open Steam_Train 3 5 N window
-open Steam_Train 3 2 S window
-open Steam_Train 3 3 S window
-open Steam_Train 6 3 S window
-open Steam_Train 6 4 S window
-open Steam_Train 6 1 S window
-open Steam_Train 6 1 W window
-person A Anna f
-person B Bea f
-person C Carl m
+A2. E.. E.. Ej. E.. E..
+A.. --- --- --- --- ---
+A.. F.. F.. F.. Fj. F..
+Bc. Cx1 Cx1 Dp. Dh. ---
+B.. G.. G.. G.. G.. G..
+B.. Gj. G.. G.. Gj. G..
+open Steam_Train 3 1 E door closed
+open Steam_Train 5 1 E door
+open Steam_Train 1 1 W window
+open Steam_Train 3 1 W window
+open Steam_Train 4 1 W window
+open Steam_Train 6 1 E window
+open Steam_Train 4 2 N window
+open Steam_Train 4 5 N window
+open Steam_Train 4 5 E window
+person A Adam m
+person B Ben m
+person C Cora f
 person D Dan m
-person E Eva f
-silent V Vanda f
-clue A is beside o
-clue A is row 2
-clue B is in E
-clue B is beside j
-clue C is row 5
-clue D is on s
-clue E is in G
-extra B is row 1
-solution A=1:2:3 B=1:1:5 C=1:5:4 D=1:3:6 E=1:6:1 V=1:4:2
+person E Eli m
+silent V Vlad m
+clue A is col 2
+clue B is beside 2
+clue C is in E
+clue C is col 3
+clue D is col 5
+clue E is in F
+clue E is col 4
+solution A=1:4:2 B=1:2:1 C=1:1:3 D=1:5:5 E=1:3:4 V=1:6:6
 ''',
   '''
 case easy-144
@@ -6091,116 +6082,116 @@ solution A=1:6:4 B=1:1:3 C=1:3:1 D=1:2:5 E=1:5:2 V=1:4:6
   '''
 case book-detective-07-64
 setting train_vintage
-area A Waiting Room
-area B Parcels
-area C Engine
-area D Buffet
+area A Cloakroom
+area B Waiting Room
+area C Buffet
+area D Engine
 area E Platform 1
-area F Station Cafe
-area G Cloakroom
+area F Ticket Hall
+area G Station Cafe
 area H Platform 2
-kind o block clock
-kind 2 block cardboard box
+kind 4 block locker
+kind c sit train seat
+kind r block dining table
 kind h block train nose
 kind p sit driver seat
-kind r block dining table
 kind j block street lamp
-kind l block suitcase
+kind o block clock
+kind g block plant
 kind s sit stool
-kind 4 block locker
+kind l block suitcase
 grid Steam_Train 6 6
-A.. Ej. E.. E.. E.. E..
-A.. E.. El. Ej. E.. E..
-Ao. Ch. Cp. D.. Dr. ---
-B.. H.. H.. H.. Hl. H..
-B.. H.. H.. Hj. H.. Hj.
-B2. F.. F.. Fs. G.. G4.
-open Steam_Train 2 1 E door
-open Steam_Train 4 1 E door
-open Steam_Train 6 3 N door
+E.. Eo. --- H.. H.. G..
+E.. E.. Dh. H.. Hl. G..
+Ej. E.. Dp. H.. H.. Gs.
+E.. Ej. C.. H.. Hj. Fg.
+E.. E.. Cr. Hj. H.. F..
+A.. A.. A4. Bc. B.. B..
+open Steam_Train 6 2 N door
 open Steam_Train 6 5 N door closed
-open Steam_Train 1 1 W window
-open Steam_Train 3 1 W window
-open Steam_Train 4 1 W window
+open Steam_Train 5 6 W door closed
+open Steam_Train 1 6 W door closed
+open Steam_Train 6 6 N door closed
 open Steam_Train 6 1 W window
-open Steam_Train 3 3 S window
-open Steam_Train 3 4 N window
-open Steam_Train 3 5 S window
-open Steam_Train 6 3 S window
-open Steam_Train 6 4 S window
-open Steam_Train 6 6 N window
-open Steam_Train 6 6 E window
+open Steam_Train 6 2 S window
+open Steam_Train 6 4 N window
+open Steam_Train 6 5 S window
+open Steam_Train 5 3 E window
+open Steam_Train 2 3 W window
+open Steam_Train 3 3 E window
+open Steam_Train 5 6 E window
+open Steam_Train 2 6 E window
+open Steam_Train 2 6 W window
 person A Adam m
-person B Ben m
-person C Cora f
-person D Dan m
+person B Bea f
+person C Carl m
+person D Dana f
 person E Eva f
-silent V Vlad m
-clue A is beside h
-clue B is on s
-clue C is in H
-clue D is beside 2
-clue E is row 1
-clue E is corner
-extra C is col 2
-solution A=1:3:3 B=1:6:4 C=1:4:2 D=1:5:1 E=1:1:6 V=1:2:5
+silent V Vanda f
+clue A is in F
+clue B is in A
+clue C is beside j
+clue D is in C
+clue E is beside l
+clue E is row 3
+extra C is col 1
+solution A=1:5:6 B=1:6:2 C=1:2:1 D=1:4:3 E=1:3:5 V=1:1:4
 ''',
   '''
 case easy-148
 setting train_vintage
-area A Ticket Hall
-area B Cloakroom
-area C Engine
-area D Sleeper
+area A Waiting Room
+area B Parcels
+area C 1st Class
+area D Engine
 area E Platform 1
-area F Waiting Room
-area G Parcels
+area F Cloakroom
+area G Station Cafe
 area H Platform 2
-kind g block plant
-kind 4 block locker
+kind o block clock
+kind 2 block cardboard box
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
-kind x sit bunk berth
 kind j block street lamp
-kind o block clock
-kind s sit stool
-kind 2 block cardboard box
 kind 9 block bin
+kind 4 block locker
+kind s sit stool
 grid Steam_Train 6 6
-E.. E.. E.. E.. Ej. A..
---- Dx1 Dx1 Cp. Ch. Ag.
-H.. H.. H.. H.. H.. A..
-Hj. H.. Hj. H.. H9. B..
-G.. G.. F.. Fo. F.. B..
-G.. G2. F.. Fs. F.. B4.
-open Steam_Train 3 6 W door closed
-open Steam_Train 5 2 N door
-open Steam_Train 3 6 S door closed
+E.. E.. --- H.. H.. Gs.
+E.. E.. Dh. Hj. H.. G..
+E9. Ej. Dp. H.. H.. G..
+E.. Ej. Cy1 H.. H.. F4.
+E.. E.. Cy1 Hj. H.. F..
+A.. A.. Ao. B2. B.. B..
+open Steam_Train 6 1 N door
+open Steam_Train 6 5 N door
 open Steam_Train 5 6 W door
-open Steam_Train 5 3 W door
-open Steam_Train 1 6 E window
-open Steam_Train 3 6 E window
-open Steam_Train 4 6 W window
-open Steam_Train 6 6 S window
-open Steam_Train 2 4 N window
-open Steam_Train 2 2 N window
-open Steam_Train 2 3 N window
-open Steam_Train 5 3 N window
-open Steam_Train 5 5 N window
-open Steam_Train 5 1 W window
+open Steam_Train 3 6 W door closed
+open Steam_Train 6 6 N door closed
+open Steam_Train 6 1 S window
 open Steam_Train 6 2 S window
-person A Anna f
+open Steam_Train 6 4 S window
+open Steam_Train 6 6 E window
+open Steam_Train 5 3 W window
+open Steam_Train 2 3 E window
+open Steam_Train 2 3 W window
+open Steam_Train 4 6 W window
+open Steam_Train 1 6 W window
+open Steam_Train 3 6 E window
+person A Adam m
 person B Bea f
-person C Cora f
+person C Carl m
 person D Dana f
-person E Eli m
-silent V Viola f
-clue A is beside 4
-clue B is col 3
-clue C is in C
-clue D is beside 2
-clue E is col 5
-solution A=1:5:6 B=1:1:3 C=1:2:4 D=1:6:1 E=1:3:5 V=1:4:2
+person E Eva f
+silent V Vlad m
+clue A is beside 2
+clue B is in D
+clue C is beside j
+clue C is row 2
+clue D is col 4
+clue E is on s
+solution A=1:6:5 B=1:3:3 C=1:2:2 D=1:4:4 E=1:1:6 V=1:5:1
 ''',
   '''
 case easy-149
@@ -6574,57 +6565,60 @@ solution A=1:2:2 B=1:1:5 C=1:4:6 D=1:6:1 E=1:3:3 V=1:5:4
   '''
 case easy-157
 setting train
-area A Station Cafe
-area B Parcels
-area C Engine
-area D 2nd Class
-area E Ticket Hall
-area F Cloakroom
-area G Platform 1
+area A Cloakroom
+area B Ticket Hall
+area C Buffet
+area D Engine
+area E Platform 1
+area F Parcels
+area G Station Cafe
 area H Platform 2
-kind s sit stool
-kind 2 block cardboard box
+kind 4 block locker
+kind g block plant
+kind r block dining table
 kind h block train nose
 kind p sit driver seat
-kind c sit train seat
-kind g block plant
-kind 4 block locker
 kind j block street lamp
+kind l block suitcase
+kind 2 block cardboard box
+kind s sit stool
 grid Train 6 6
-F.. F4. E.. E.. Eg. As.
-G.. G.. G.. G.. Gj. A..
-G.. Gj. G.. G.. G.. A..
---- Dc. D.. Cp. Ch. B2.
-H.. H.. H.. H.. H.. B..
-H.. H.. Hj. H.. Hj. B..
-open Train 3 6 W door
+El. E.. --- Hl. H.. Gs.
+E.. Ej. Dh. H.. H.. G..
+E.. E.. Dp. Hj. H.. G..
+E.. E.. Cr. Hj. H.. F2.
+Ej. E.. C.. H.. H.. F..
+A.. A.. A4. Bg. B.. B..
+open Train 6 2 N door
+open Train 6 5 N door
 open Train 5 6 W door
-open Train 1 4 S door closed
-open Train 1 1 S door
-open Train 2 6 E window
-open Train 3 6 E window
-open Train 5 6 E window
+open Train 2 6 W door
+open Train 6 6 N door closed
+open Train 6 1 S window
+open Train 6 1 W window
+open Train 6 5 S window
 open Train 6 6 S window
-open Train 4 4 S window
-open Train 4 2 S window
-open Train 4 3 S window
-open Train 1 4 N window
-open Train 1 5 N window
-open Train 1 1 N window
-open Train 1 1 W window
+open Train 4 3 E window
+open Train 2 3 W window
+open Train 3 3 W window
+open Train 5 6 E window
+open Train 1 6 E window
+open Train 3 6 E window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Cora f
-person D Dan m
-person E Eva f
+person D Dana f
+person E Eli m
 silent V Val m
 clue A is col 5
+clue A is beside j
 clue B is in B
-clue C is col 3
-clue C is in H
-clue D is beside g
-clue E is on c
-solution A=1:3:5 B=1:6:6 C=1:5:3 D=1:1:4 E=1:4:2 V=1:2:1
+clue C is corner
+clue D is row 5
+clue E is on p
+extra C is row 1
+extra D is in H
+solution A=1:4:5 B=1:6:6 C=1:1:2 D=1:5:4 E=1:3:3 V=1:2:1
 ''',
   '''
 case easy-158
@@ -6854,60 +6848,57 @@ solution A=1:6:1 B=1:5:3 C=1:2:4 D=1:1:2 E=1:3:6 V=1:4:5
 case easy-163
 setting train_vintage
 area A Ticket Hall
-area B Cloakroom
-area C Engine
-area D Buffet
+area B Parcels
+area C Baggage Van
+area D Engine
 area E Platform 1
-area F Waiting Room
-area G Parcels
+area F Station Cafe
+area G Cloakroom
 area H Platform 2
 kind g block plant
-kind 4 block locker
-kind h block train nose
-kind p sit driver seat
-kind r block dining table
-kind j block street lamp
-kind o block clock
-kind c sit train seat
 kind 2 block cardboard box
 kind l block suitcase
+kind h block train nose
+kind p sit driver seat
+kind j block street lamp
+kind 8 block kiosk
+kind s sit stool
+kind 4 block locker
 grid Steam_Train 6 6
-Ej. Eo. E.. E.. E.. A..
-Ej. E.. E.. E.. E.. A..
---- Dr. D.. Cp. Ch. Ag.
-H.. Hj. H.. H.. H.. B..
-Hj. H.. H.. Hl. H.. B4.
-G.. G2. F.. Fc. F.. B..
-open Steam_Train 1 6 W door
-open Steam_Train 4 6 W door closed
+A.. E.. E.. E.. E8. Ej.
+A.. Ej. E.. E.. E.. E..
+Ag. Cl. C.. Dp. Dh. ---
+B.. H.. H.. H.. H.. H..
+B2. Hj. H.. H8. Hj. H..
+B.. Fs. F.. F.. G4. G..
+open Steam_Train 1 1 E door closed
+open Steam_Train 4 1 E door closed
 open Steam_Train 6 3 N door
-open Steam_Train 6 6 W door closed
-open Steam_Train 6 1 N door
-open Steam_Train 1 6 E window
-open Steam_Train 2 6 E window
-open Steam_Train 5 6 E window
-open Steam_Train 6 6 E window
-open Steam_Train 3 4 N window
-open Steam_Train 3 2 S window
-open Steam_Train 3 2 W window
-open Steam_Train 6 3 S window
-open Steam_Train 6 4 N window
+open Steam_Train 6 6 N door closed
+open Steam_Train 1 1 W window
+open Steam_Train 3 1 W window
+open Steam_Train 5 1 E window
 open Steam_Train 6 1 S window
-open Steam_Train 6 1 W window
-person A Anna f
+open Steam_Train 3 2 N window
+open Steam_Train 3 4 N window
+open Steam_Train 3 5 S window
+open Steam_Train 6 2 S window
+open Steam_Train 6 3 S window
+open Steam_Train 6 5 S window
+open Steam_Train 6 6 E window
+person A Adam m
 person B Bea f
 person C Cora f
-person D Dana f
-person E Eli m
-silent V Vera f
-clue A is beside g
-clue B is on c
-clue C is in E
-clue D is beside r
-clue E is row 4
-extra C is col 5
-extra E is beside j
-solution A=1:2:6 B=1:6:4 C=1:1:5 D=1:3:3 E=1:4:1 V=1:5:2
+person D Dan m
+person E Eva f
+silent V Viola f
+clue A is on s
+clue B is row 5
+clue C is beside g
+clue D is row 1
+clue E is on p
+extra D is in E
+solution A=1:6:2 B=1:5:6 C=1:2:1 D=1:1:3 E=1:3:4 V=1:4:5
 ''',
   '''
 case book-detective-09-81
@@ -7262,61 +7253,59 @@ solution A=1:2:2 B=1:6:1 C=1:3:4 D=1:4:5 E=1:1:6 V=1:5:3
   '''
 case easy-172
 setting train
-area A Ticket Hall
-area B Cloakroom
-area C Engine
-area D 1st Class
+area A Cloakroom
+area B Station Cafe
+area C 2nd Class
+area D Engine
 area E Platform 1
-area F Station Cafe
-area G Parcels
+area F Parcels
+area G Waiting Room
 area H Platform 2
-kind g block plant
 kind 4 block locker
+kind s sit stool
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
-kind c sit train seat
 kind j block street lamp
-kind 8 block kiosk
-kind s sit stool
 kind 2 block cardboard box
+kind o block clock
 grid Train 6 6
-A.. E.. Ej. E8. E.. Ej.
+A.. E.. Ej. E.. E.. Ej.
 A.. E.. E.. E.. E.. E..
-Ag. Ch. Cp. Dc. D.. ---
-B4. H.. Hj. H.. H8. H..
+A4. Cy1 Cy1 Dp. Dh. ---
 B.. H.. H.. Hj. H.. H..
-B.. F.. Fs. F.. G2. G..
-open Train 2 1 E door closed
+B.. H.. H.. H.. Hj. H..
+Bs. F2. F.. G.. G.. Go.
+open Train 1 1 E door
 open Train 5 1 E door closed
-open Train 6 2 N door
-open Train 6 6 N door closed
-open Train 6 1 E door
-open Train 1 1 E window
-open Train 1 1 W window
-open Train 4 1 W window
+open Train 6 3 N door
+open Train 6 4 N door
+open Train 6 3 E door
+open Train 2 1 E window
+open Train 3 1 W window
+open Train 5 1 W window
 open Train 6 1 W window
-open Train 3 3 N window
+open Train 3 2 N window
 open Train 3 4 N window
-open Train 3 5 S window
-open Train 6 2 S window
-open Train 6 4 N window
-open Train 6 5 N window
-open Train 6 6 E window
-person A Adam m
-person B Ben m
+open Train 3 4 S window
+open Train 6 2 N window
+open Train 6 4 S window
+open Train 6 5 S window
+person A Anna f
+person B Bea f
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eva f
-silent V Vicky f
-clue A is corner
+silent V Val m
+clue A is row 1
 clue B is on s
-clue C is in B
-clue D is beside j
-clue D is beside 8
-clue E is beside c
-extra A is col 6
-extra D is in H
-solution A=1:2:6 B=1:6:3 C=1:5:1 D=1:4:4 E=1:3:5 V=1:1:2
+clue C is beside h
+clue D is in H
+clue D is col 5
+clue E is beside j
+clue E is col 3
+extra A is in E
+solution A=1:1:2 B=1:6:1 C=1:3:4 D=1:4:5 E=1:2:3 V=1:5:6
 ''',
   '''
 case book-detective-09-83
@@ -7535,50 +7524,60 @@ solution A=1:4:6 B=1:3:3 C=1:5:5 D=1:2:2 E=1:6:1 V=1:1:4
   '''
 case easy-178
 setting train_vintage
-area A Cloakroom
-area B Station Cafe
-area C Engine
-area D 1st Class
-area E Platform 1
-area F Platform 2
-area G Platform 3
-kind 4 block locker
+area A Station Cafe
+area B Ticket Hall
+area C Sleeper
+area D Engine
+area E Parcels
+area F Waiting Room
+area G Platform 1
+area H Platform 2
 kind s sit stool
+kind g block plant
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
+kind 2 block cardboard box
+kind o block clock
 kind j block street lamp
-kind 8 block kiosk
+kind l block suitcase
 grid Steam_Train 6 6
-E.. E.. E.. E.. E.. A..
-E.. E.. Ej. Ej. E8. A4.
---- --- --- --- --- A..
-F.. F.. F.. F.. Fj. B..
---- Dy1 Dy1 Cp. Ch. Bs.
-Gj. G.. G.. G.. Gj. B..
-open Steam_Train 1 6 W door
-open Steam_Train 3 6 S door
+A.. A.. As. B.. Bg. B..
+E2. E.. G.. G.. Cx1 H..
+E2. E.. G.. G.. Cx1 H..
+E.. E.. Gj. G.. Dp. Hj.
+F.. F.. Gj. G.. Dh. H..
+F.. Fo. Gl. G.. --- Hj.
+open Steam_Train 1 4 S door
+open Steam_Train 3 2 E door closed
+open Steam_Train 1 2 S door
+open Steam_Train 4 1 S door closed
+open Steam_Train 1 1 W window
+open Steam_Train 1 3 N window
+open Steam_Train 1 5 N window
 open Steam_Train 1 6 E window
-open Steam_Train 3 6 W window
-open Steam_Train 5 6 E window
-open Steam_Train 6 6 S window
-open Steam_Train 5 5 N window
-open Steam_Train 5 2 S window
-open Steam_Train 5 3 N window
+open Steam_Train 3 5 E window
+open Steam_Train 4 5 E window
+open Steam_Train 5 5 S window
+open Steam_Train 3 1 W window
+open Steam_Train 4 1 W window
+open Steam_Train 5 2 E window
+open Steam_Train 6 2 E window
 person A Adam m
 person B Ben m
 person C Cora f
 person D Dan m
 person E Eva f
-silent V Val m
-clue A is beside 8
-clue B is in D
-clue C is col 4
-clue D is in G
-clue D is col 2
-clue E is in A
-extra C is beside j
-solution A=1:1:5 B=1:5:3 C=1:4:4 D=1:6:2 E=1:3:6 V=1:2:1
+silent V Vicky f
+clue A is in B
+clue B is corner
+clue C is beside j
+clue D is on x
+clue E is in G
+clue E is row 4
+extra B is col 1
+extra C is row 3
+solution A=1:1:6 B=1:6:1 C=1:3:3 D=1:2:5 E=1:4:4 V=1:5:2
 ''',
   '''
 case easy-179
@@ -7936,57 +7935,60 @@ solution A=1:4:6 B=1:3:1 C=1:6:2 D=1:1:5 E=1:5:3 V=1:2:4
   '''
 case easy-187
 setting train
-area A Station Cafe
-area B Parcels
-area C Engine
-area D Baggage Van
+area A Cloakroom
+area B Ticket Hall
+area C 2nd Class
+area D Engine
 area E Platform 1
-area F Cloakroom
-area G Ticket Hall
+area F Station Cafe
+area G Parcels
 area H Platform 2
-kind s sit stool
-kind 2 block cardboard box
-kind h block train nose
-kind p sit driver seat
-kind l block suitcase
-kind j block street lamp
-kind 8 block kiosk
 kind 4 block locker
 kind g block plant
+kind y sit seat pair table
+kind h block train nose
+kind p sit driver seat
+kind j block street lamp
+kind w behind coffee bar
+kind 2 block cardboard box
+kind l block suitcase
 grid Train 6 6
-Ej. E8. --- H.. H.. G..
-E.. E.. Dl. Hj. H.. G..
-E.. E.. D.. Hl. H.. Gg.
-Ej. E.. Cp. Hj. H.. F..
-E.. E.. Ch. H.. H.. F4.
-A.. A.. As. B.. B.. B2.
-open Train 6 2 N door
-open Train 6 5 N door closed
-open Train 4 6 W door
-open Train 2 6 W door
-open Train 6 1 W window
+A.. E.. Ej. E.. E.. E..
+A4. Cy1 Cy1 Dp. Dh. ---
+A.. Hj. H.. H.. H.. Hj.
+B.. H.. H.. H.. Hl. H..
+B.. F.. Fw2 G2. G.. G..
+Bg. F.. Fw2 G.. G.. G..
+open Train 1 1 E door closed
+open Train 4 1 E door
+open Train 5 2 N door closed
+open Train 5 6 N door closed
+open Train 3 1 S door closed
+open Train 5 1 E door
+open Train 1 1 N window
+open Train 2 1 W window
+open Train 5 1 W window
+open Train 6 1 S window
+open Train 2 3 S window
+open Train 2 4 N window
+open Train 2 5 S window
 open Train 6 2 S window
-open Train 6 4 S window
-open Train 6 5 S window
-open Train 4 3 E window
-open Train 2 3 W window
-open Train 3 3 W window
-open Train 4 6 E window
-open Train 1 6 W window
-open Train 3 6 E window
+open Train 5 6 E window
+open Train 6 6 S window
 person A Anna f
 person B Ben m
-person C Carl m
+person C Cora f
 person D Dana f
-person E Eva f
-silent V Vicky f
-clue A is corner
-clue B is on s
-clue C is beside 8
-clue D is beside l
-clue E is beside 4
-extra A is row 1
-solution A=1:1:4 B=1:6:3 C=1:2:2 D=1:3:5 E=1:4:6 V=1:5:1
+person E Eli m
+silent V Vanda f
+clue A is row 5
+clue A is in B
+clue B is beside w
+clue C is in D
+clue D is col 5
+clue E is corner
+extra E is row 1
+solution A=1:5:1 B=1:6:2 C=1:2:4 D=1:3:5 E=1:1:6 V=1:4:3
 ''',
   '''
 case easy-188
@@ -8213,58 +8215,58 @@ solution A=1:1:2 B=1:4:4 C=1:3:6 D=1:5:1 E=1:2:3 V=1:6:5
 case easy-193
 setting train_vintage
 area A Cloakroom
-area B Ticket Hall
-area C Engine
-area D Buffet
-area E Parcels
-area F Waiting Room
+area B Waiting Room
+area C Sleeper
+area D Engine
+area E Ticket Hall
+area F Parcels
 area G Platform 1
 area H Platform 2
 kind 4 block locker
-kind g block plant
+kind o block clock
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
-kind r block dining table
+kind g block plant
 kind 2 block cardboard box
-kind o block clock
 kind j block street lamp
+kind l block suitcase
 kind 8 block kiosk
 grid Steam_Train 6 6
-A.. E.. E2. E.. F.. Fo.
-A4. G.. G.. Gj. G.. G..
-A.. Gj. G.. G.. G.. G..
-Bg. Ch. Cp. D.. Dr. ---
-B.. Hj. H.. H.. Hj. H..
-B.. H.. H8. H.. H.. H..
-open Steam_Train 6 1 E door
-open Steam_Train 1 2 S door
-open Steam_Train 1 5 S door
+F.. G.. G.. --- H.. H..
+F2. G.. G.. Dh. H8. H..
+F.. Gj. G.. Dp. H.. H..
+Eg. Gj. G.. Cx1 Hj. H..
+E.. Gl. G.. Cx1 Hj. H..
+A.. A4. A.. Bo. B.. B..
+open Steam_Train 6 3 N door
+open Steam_Train 6 6 N door
 open Steam_Train 1 1 E door closed
-open Steam_Train 1 4 E door
-open Steam_Train 1 1 N window
-open Steam_Train 2 1 W window
-open Steam_Train 5 1 E window
+open Steam_Train 6 1 N door
 open Steam_Train 6 1 S window
-open Steam_Train 4 2 N window
-open Steam_Train 4 4 S window
-open Steam_Train 4 5 S window
-open Steam_Train 1 2 N window
-open Steam_Train 1 3 N window
-open Steam_Train 1 5 N window
-open Steam_Train 1 6 N window
-person A Anna f
-person B Ben m
-person C Cora f
+open Steam_Train 6 2 N window
+open Steam_Train 6 4 S window
+open Steam_Train 6 5 N window
+open Steam_Train 4 4 W window
+open Steam_Train 2 4 N window
+open Steam_Train 2 4 W window
+open Steam_Train 4 1 W window
+open Steam_Train 1 1 N window
+open Steam_Train 1 1 W window
+person A Adam m
+person B Bea f
+person C Carl m
 person D Dana f
 person E Eli m
-silent V Vera f
-clue A is beside 8
-clue A is beside j
-clue B is in F
-clue C is row 2
-clue D is in B
-clue E is beside h
-solution A=1:6:2 B=1:1:5 C=1:2:6 D=1:5:1 E=1:4:3 V=1:3:4
+silent V Vlad m
+clue A is beside h
+clue B is in G
+clue B is row 4
+clue C is beside g
+clue D is beside o
+clue E is corner
+extra E is col 6
+solution A=1:3:4 B=1:4:3 C=1:5:1 D=1:6:5 E=1:1:6 V=1:2:2
 ''',
   '''
 case book-detective-12-111

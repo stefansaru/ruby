@@ -8,6 +8,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../data/settings.dart' show trainNoseKind;
 import '../engine/model.dart';
 import '../engine/wording.dart' show NameKind, words;
 import 'case_grid.dart' show GridGeometry, tabFontOf, tabNameEdge, tabOverHead;
@@ -184,11 +185,21 @@ List<AreaTab> areaTabs(
   // right: where its name hangs unless it moves. A name standing on its
   // bottom wall never stands over another's hanging there (owner,
   // 2026-12-10, TODO 297: no two tags side by side).
+  // An engine's nose is a drawing of its own, the train's front: the
+  // Engine's name keeps to its cab (the board review of 2026-12-12: the
+  // name over the nose on Easy 127 and Christmas Expert 74).
+  bool nose(int index) {
+    final kind = c.cells[index].kind;
+    return kind >= 0 && c.kinds[kind].name == trainNoseKind;
+  }
+
   final firstOf = <int, (int, int)>{};
   for (var r = 0; r < grid.rows; r++) {
     for (var k = 0; k < grid.cols; k++) {
       final cell = grid.cellAt[r][k];
-      if (cell >= 0) firstOf.putIfAbsent(c.cells[cell].area, () => (r, k));
+      if (cell >= 0 && !nose(cell)) {
+        firstOf.putIfAbsent(c.cells[cell].area, () => (r, k));
+      }
     }
   }
   final hanging = <(int, int), int>{
@@ -196,13 +207,19 @@ List<AreaTab> areaTabs(
   };
   final tabs = <AreaTab>[];
   for (var a = 0; a < c.areas.length; a++) {
+    // The nose is left out of the area's squares unless the name, kept to
+    // the cab, would be cut ([offNose] false then): a whole name over the
+    // nose reads better than a cut one beside it ("Locomotivă" holds on no
+    // one square).
+    var offNose = true;
     bool mine(int r, int k) =>
         r >= 0 &&
         k >= 0 &&
         r < grid.rows &&
         k < grid.cols &&
         grid.cellAt[r][k] >= 0 &&
-        c.cells[grid.cellAt[r][k]].area == a;
+        c.cells[grid.cellAt[r][k]].area == a &&
+        !(offNose && nose(grid.cellAt[r][k]));
     bool bare(int r, int k) => c.cells[grid.cellAt[r][k]].kind < 0;
     final name = words.name(NameKind.area, c.areas[a].name, place: c.setting);
     final full = tabName(name, face, font, 100);
@@ -221,7 +238,7 @@ List<AreaTab> areaTabs(
       set.dispose();
       return ok ? narrow : null;
     });
-    final place = tabPlace(
+    TabPlace? placeIt() => tabPlace(
       rows: grid.rows,
       cols: grid.cols,
       mine: mine,
@@ -235,6 +252,11 @@ List<AreaTab> areaTabs(
         return other != null && other != a;
       },
     );
+    var place = placeIt();
+    if (place != null && place.cut) {
+      offNose = false;
+      place = placeIt() ?? place;
+    }
     if (place == null) continue; // The area is on another grid.
     final squares = place.length;
     final space = room(squares);
