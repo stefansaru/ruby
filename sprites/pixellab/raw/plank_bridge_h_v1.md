@@ -4,10 +4,10 @@ id: plank_bridge_h
 variant: v1
 kind: plank bridge
 group: object
-shows: "a row of upright wooden planks with a rope rail on posts: reads as a fence or gate seen from the front"
-matches_name: no
+shows: a flat plank bridge running left to right with a rope rail along the top and the bottom
+matches_name: yes
 canvas: 64x64
-object_box: 60x44
+object_box: 60x37
 squares: "1"
 orientation: h
 front_on: yes
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: no
 blank_top: no
-contains: ["vertical wooden planks", "rope rail", "two end posts"]
+contains: [wooden deck boards, two rope rails, four posts]
 contains_other_kinds: []
-issues: ["reads as a plank fence/gate seen from the front, not a walkable bridge running left to right (planks should lie across, seen from above)"]
+issues: []
 status: draft
 review: ""
 ---
-Eight vertical brown planks bound together with a rope rail strung between two end posts, seen from the front. It looks like a fence or a raft stood on end rather than a bridge deck one walks along; the gap between rope and planks is a true opening.
+
+A short plank bridge seen from above running left to right: boards lying side by side across the walkway, a rope rail on small posts along its top and bottom edges. It is plank_bridge_v_v1 turned a quarter turn, so the pair matches (no generation). Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

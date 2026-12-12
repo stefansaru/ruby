@@ -4,13 +4,13 @@ id: drying_rack_standing
 variant: v2
 kind: drying rack
 group: object
-shows: "an upright grey wooden A-frame rack hung with painted toy birds and figures, shavings at its foot"
+shows: a low wooden slatted drying rack lying down the column with painted wooden toys on it
 matches_name: yes
 canvas: 128x128
-object_box: 62x115
+object_box: 50x112
 squares: 2
 orientation: standing
-front_on: no
+front_on: yes
 modes: [christmas]
 periods: [today]
 places: [workshop]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [grey A-frame rack, painted toy birds, toy figures, wood shavings, brush]
+contains: [wooden slatted rack, painted toy shapes]
 contains_other_kinds: []
-issues: ["drawn upright, a tower, not lying down the column (fault 4)", "toy birds: could be read as the Cats toy bird find"]
+issues: []
 status: draft
 review: ""
 ---
 
-A tall weathered grey A-frame rack seen from the front, hung with brightly painted wooden birds and small figures, wood shavings and a brush scattered at its foot.
+A low wooden rack seen from above, its slats running across a long frame that runs from the top of the picture to the bottom, a few freshly painted wooden toy shapes lying on it. It lies on the floor down the column, not upright. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

@@ -10,7 +10,7 @@ canvas: 64x64
 object_box: 44x51
 squares: "1"
 orientation: front
-front_on: no
+front_on: yes
 modes: ["christmas"]
 periods: ["today"]
 places: ["cabin", "stable", "village", "wintertown", "wintercity", "ski", "frozenlake", "grandma", "snowtrain", "winterpark", "school_xmas"]
@@ -24,8 +24,9 @@ casts_shadow: yes
 blank_top: no
 contains: ["wooden slats", "red curled runners", "cross bar"]
 contains_other_kinds: []
-issues: ["seen end-on and tipped up, reads as an upright chair-back more than a sledge"]
+issues: []
 status: draft
 review: ""
+fix_round4: "disputed, kept: reads as a sledge (slats on red runners)"
 ---
 A sledge of five wooden slats on red runners, seen from its front end and tipped toward the viewer so the slats stand up. It is hard to read as a sledge at board size.

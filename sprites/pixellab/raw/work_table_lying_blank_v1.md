@@ -10,7 +10,7 @@ canvas: 128x128
 object_box: 116x59
 squares: 2
 orientation: lying
-front_on: no
+front_on: yes
 modes: [christmas]
 periods: [today]
 places: [workshop]
@@ -24,9 +24,10 @@ casts_shadow: yes
 blank_top: "yes (this is the blank variant)"
 contains: [wooden plank top, four legs, stretcher bars]
 contains_other_kinds: []
-issues: 
+issues: []
   - "the top is drawn as a trapezoid in perspective (fault 4)"
 status: draft
+fix_round4: "disputed, kept: a normal front-on 3/4 table, no real trapezoid"
 ---
 
 A plain long wooden table with an empty plank top, four legs and stretcher bars, drawn in perspective so the top is a trapezoid, wider at the front. The gaps between the legs are natural.

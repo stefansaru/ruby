@@ -4,10 +4,10 @@ id: skylight_standing
 variant: v2
 kind: skylight
 group: object
-shows: an arched dormer window in a patch of mossy grey slate roof
-matches_name: no
+shows: "a flat rectangular skylight: four glass panes in a dark wooden frame, its long side top to bottom"
+matches_name: yes
 canvas: 128x128
-object_box: 110x102
+object_box: 68x107
 squares: 2
 orientation: standing
 front_on: yes
@@ -23,13 +23,13 @@ emits_light: no
 animated: no
 casts_shadow: no
 blank_top: no
-contains: [arched dormer window, slate roof patch, moss]
+contains: [wooden frame, four glass panes]
 contains_other_kinds: []
-issues: ["shows an arched dormer window standing up from the roof, not a flat skylight; reads as the window kind", a patch of slate roof drawn round it (8b fault 6), wider than tall (110x102) for a standing object (check 5)]
+issues: []
 status: draft
 review: ""
 prompt: "roof skylight: a glass window frame set in roof tiles, standing down a column: its short end facing the viewer at the bottom, its long top face running up the picture, two squares long"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A small arched dormer with a curved roof and a dark many-paned window, rising from a square patch of mossy grey slates. A player would read it as a window in a roof, not a skylight lying flat.
+A roof skylight seen flat from above: a rectangular dark wooden frame holding four blue glass panes, taller than wide, nothing around it (no roof tiles). Could be mistaken for a window lying flat. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

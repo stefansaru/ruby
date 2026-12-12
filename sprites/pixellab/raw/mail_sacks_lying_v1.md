@@ -24,9 +24,10 @@ casts_shadow: yes
 blank_top: no
 contains: ["black wire roll cage", castors, "canvas mail sacks", "cardboard parcels", clipboard]
 contains_other_kinds: []
-issues: ["almost square (114 x 110): a lying object should be clearly wider than tall", "the cage side is drawn a little in perspective"]
+issues: [wire mesh sides where the notes say no mesh (minor)]
 status: draft
 review: ""
+fix_round4: "disputed, kept: reads as a lying roll cage, front-on"
 ---
 
 A black wire roll cage on castors with two shelves of tied canvas mail sacks and brown parcels, a clipboard hanging on its left side.

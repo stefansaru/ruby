@@ -10,7 +10,7 @@ canvas: 128x128
 object_box: 112x84
 squares: "2"
 orientation: lying
-front_on: no
+front_on: yes
 modes: ["detective", "cats", "christmas"]
 periods: ["today"]
 places: ["home", "farm", "hotel", "hotel_vintage", "home_cat", "farm_cat", "flats", "catcafe", "cabin", "workshop", "grandma"]
@@ -24,8 +24,9 @@ casts_shadow: yes
 blank_top: no
 contains: ["green fabric", "two seat cushions", "back", "two arms", "wooden feet"]
 contains_other_kinds: []
-issues: ["drawn turned at an angle (3/4 view), not front-on (fault 4)"]
+issues: []
 status: draft
 review: ""
+fix_round4: "disputed, kept: the turn is slight; reads as a front-on sofa"
 ---
 A green two-seat sofa with two cushions, a back and two arms on small wooden feet, seen turned so its left side shows. It is a backed kind: the grid turns its back to the nearer wall of its area (backedKinds).

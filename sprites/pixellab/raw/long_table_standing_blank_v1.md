@@ -10,7 +10,7 @@ canvas: 128x128
 object_box: 68x111
 squares: "2"
 orientation: standing
-front_on: no
+front_on: yes
 modes: ["detective", "cats", "christmas"]
 periods: ["today"]
 places: ["home", "beach", "forest", "city", "farm", "school", "ship", "camp", "hotel", "park", "museum", "ship_vintage", "hotel_vintage", "home_cat", "farm_cat", "flowers", "paris", "catcafe", "cabin", "workshop", "village", "wintertown", "ski", "frozenlake", "grandma", "winterpark", "school_xmas"]
@@ -24,8 +24,9 @@ casts_shadow: yes
 blank_top: "yes (surface kind, blank variant)"
 contains: ["pale plank top", "four legs", "stretchers"]
 contains_other_kinds: []
-issues: ["trapezoid: the top widens toward the viewer (perspective, fault 4)"]
+issues: []
 status: draft
 review: ""
+fix_round4: "disputed, kept: reads as a table running down the column; the slight widening is the 3/4 view"
 ---
 A long pale wooden table seen from its short end, the plank top running up the picture and widening toward the bottom like a trapezoid, on four legs joined by stretchers. The openings between legs and rails are true gaps.

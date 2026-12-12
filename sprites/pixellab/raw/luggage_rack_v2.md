@@ -24,10 +24,11 @@ casts_shadow: yes
 blank_top: no
 contains: [brass frame, two shelves, "green, brown and tan suitcases"]
 contains_other_kinds: [suitcase]
-issues: 
+issues: [suitcases on its shelves (owner to rule)]
   - "the suitcases on it read as the suitcase kind (asked for by its prompt; owner to rule)"
   - "frame drawn in slight perspective"
 status: draft
+fix_round4: "disputed, kept: front-on; the suitcases on it are the owner's call, not a drawing fault"
 ---
 
 A brass-coloured rack with two shelves of green, brown and tan suitcases, in slight perspective. The suitcases are asked for by the prompt but each reads as the suitcase kind.

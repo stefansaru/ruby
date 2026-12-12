@@ -1947,3 +1947,9 @@ in docs/History.md). Every item named here says what is left.
     lenses with a glint; sheets sprites/pixellab/preview/looks_on_heads_people_1/_2, _cats_1/_2.
   - Owner: the cat hats are far too small: "Please make these larger, even if it looks a bit off."
   - Owner: "same goes for people too": the people's hats larger as well.
+- Owner 2026-12-12: "please make small animation for the clothes on the wire. Please
+  investigate what other small animations we could add for each specific location, or era ...
+  these visual effects add a lot of flavour ... small animals going around, such as the bird,
+  bee and the snail. Maybe a cockroach in the kitchens, a snake in the jungle, a scarab in the
+  pyramid, a rat in the granary ... Every place should have its own small critters, if possible
+  / preferably."

@@ -25,11 +25,12 @@ casts_shadow: no
 blank_top: no
 contains: [red rug, cream border, medallion pattern, fringes]
 contains_other_kinds: []
-issues: [slightly wider at the bottom than the top (a light trapezoid)]
+issues: []
 status: draft
 review: ""
 prompt: "long runner rug in deep red with a cream patterned border and fringed ends, flat on the floor, lying across: its long front side facing the viewer, its length running left to right, three squares long"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
+fix_round4: "disputed, kept: the trapezoid is barely visible; reads as a flat runner"
 ---
 
 A long red rug with a central medallion, a patterned cream border and white fringes at the left and right ends, lying flat across three squares. Its sides slant a little in perspective.

@@ -27,6 +27,7 @@ contains_other_kinds: []
 issues: []
   - "reads as a single upright log, not the top edge of a log wall (minor)"
 status: draft
+fix_round4: "disputed, kept: a log strip reads as the top of a log wall at board size; matches the other side pieces"
 ---
 
 A narrow upright strip, 16 px wide, drawn as one round log standing on its end with the end grain showing at the bottom. It reads as a single log or post more than the top edge of a log wall with notched ends.

@@ -24,10 +24,11 @@ casts_shadow: yes
 blank_top: no
 contains: [grey metal frame, two shelves, "brown, red, blue, green and purple suitcases"]
 contains_other_kinds: [suitcase]
-issues: 
+issues: [suitcases on its shelves (owner to rule)]
   - "the suitcases on it read as the suitcase kind (asked for by its prompt; owner to rule)"
   - "frame drawn in slight perspective"
 status: draft
+fix_round4: "disputed, kept: front-on; the suitcases on it are the owner's call, not a drawing fault"
 ---
 
 A grey metal rack with two shelves seen front-on in slight perspective, loaded with suitcases in brown, red, blue, green and purple. The prompt asks for the suitcases, but each reads as the suitcase kind. Gaps in the frame are natural.

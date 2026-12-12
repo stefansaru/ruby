@@ -4,13 +4,13 @@ id: drying_rack_standing
 variant: v1
 kind: drying rack
 group: object
-shows: "an upright wooden rack covered in painted wooden toys, paint tins at its foot"
+shows: a low wooden slatted drying rack lying down the column with painted wooden toys on it
 matches_name: yes
 canvas: 128x128
-object_box: 71x114
+object_box: 50x112
 squares: 2
 orientation: standing
-front_on: no
+front_on: yes
 modes: [christmas]
 periods: [today]
 places: [workshop]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [upright wooden rack, "painted toy pieces (castle, shields, figures)", paint tins]
-contains_other_kinds: [paint pot]
-issues: ["drawn upright like a tower seen from the front, not lying down the column (fault 4)", "paint tins at its foot (paint pot is a kind, fault 1)", toys on a drawing]
+contains: [wooden slatted rack, painted toy shapes]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A tall wooden rack seen from the front, its boards hung with freshly painted wooden toys: a grey castle, shields, little figures and blocks; a lower cabinet and several paint tins on the floor at its foot.
+A low wooden rack seen from above, its slats running across a long frame that runs from the top of the picture to the bottom, a few freshly painted wooden toy shapes lying on it. It lies on the floor down the column, not upright. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

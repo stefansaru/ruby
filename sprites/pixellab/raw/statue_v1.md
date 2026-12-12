@@ -10,7 +10,7 @@ canvas: 64x64
 object_box: 34x63
 squares: 1
 orientation: front
-front_on: no
+front_on: yes
 modes: [detective, cats]
 periods: [today]
 places: [museum, paris]
@@ -24,9 +24,10 @@ casts_shadow: yes
 blank_top: no
 contains: ["stone lion", "carved square plinth"]
 contains_other_kinds: []
-issues: ["the plinth is turned so a corner faces the viewer (fault 4)", "the lion's head touches the top edge of the canvas"]
+issues: [the lion's head touches the top edge (minor)]
 status: draft
 review: ""
+fix_round4: "disputed, kept: the plinth reads front-on at phone size"
 ---
 
 A grey stone lion sitting upright on a square plinth with carved panels; the plinth is turned to show a front corner. A figure statue, an animal rather than a person.

@@ -4,13 +4,13 @@ id: plank_bridge_snow_h
 variant: v1
 kind: plank bridge
 group: object
-shows: "a short rope bridge seen from the side, snow-capped planks standing like a fence between two posts"
+shows: a snowy plank bridge running left to right with a rope rail along the top and the bottom
 matches_name: yes
 canvas: 64x64
-object_box: 54x41
+object_box: 63x42
 squares: 1
 orientation: h
-front_on: no
+front_on: yes
 modes: [detective, cats, christmas]
 periods: [today]
 places: [forest, farm, park, farm_cat, stable, winterpark]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: no
 blank_top: no
-contains: [planks, rope rails, posts, snow]
+contains: [wooden deck boards with snow, two rope rails, four posts]
 contains_other_kinds: []
-issues: ["the planks stand upright like a fence, not lying flat across (fault 4)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A small plank bridge with rope rails between two posts, all dusted with snow; the planks are drawn upright from the side so it reads as a snowy fence rather than a flat bridge running left to right.
+A short plank bridge dusted with snow seen from above running left to right: boards lying across the walkway with snow on them, a rope rail on small posts along its top and bottom edges. It is plank_bridge_snow_v_v1 turned a quarter turn, so the pair matches (no generation). Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

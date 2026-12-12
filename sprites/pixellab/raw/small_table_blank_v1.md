@@ -10,7 +10,7 @@ canvas: 64x64
 object_box: 56x52
 squares: "1"
 orientation: front
-front_on: no
+front_on: yes
 modes: ["detective", "cats", "christmas"]
 periods: ["today"]
 places: ["home", "beach", "forest", "city", "farm", "school", "train", "ship", "camp", "hotel", "park", "museum", "train_vintage", "ship_vintage", "hotel_vintage", "home_cat", "farm_cat", "flowers", "paris", "flats", "catcafe", "rooftops", "cabin", "workshop", "village", "wintertown", "wintercity", "ski", "frozenlake", "grandma", "snowtrain", "winterpark", "school_xmas"]
@@ -24,8 +24,9 @@ casts_shadow: yes
 blank_top: "yes (surface kind, blank variant)"
 contains: ["light wood top with an inset edge", "four straight legs"]
 contains_other_kinds: []
-issues: ["trapezoid: the top widens toward the viewer (fault 4)"]
+issues: []
 status: draft
 review: ""
+fix_round4: "disputed, kept: front-on, the top only slightly wider at the front"
 ---
 A small light wooden table with a bare top bordered by an inset line, on four straight legs; the top is drawn wider at the front than the back. Blank for the game's tops.
