@@ -2817,3 +2817,17 @@ after; the flame's light 0.84 to 1.10 and its frames 80 to 240 ms, always anothe
 `test/explore/review2_render.dart` takes `christmas-<level>:<n>`, `cat-<level>:<n>` and
 `RUBY_SWAP`. Left: the snail's body colours (art), the owner's ruling on tops for narrow
 counters.
+
+## The mode doors drawn, and no standing volleyball net (2026-12-12; TODO "Art round 4 ... ruled")
+
+- **The doors** (owner: "the three mode doors wired into the main page"; APP-UX-017): the
+  drawn doors `ui/door_detective`, `door_cats`, `door_christmas` stand on each mode's door
+  in place of its five heads, 192 x 128 one to one (`ModeDoor.picture`,
+  `ModeDoor.pictureSize`, `HomeScreen.doorPictures`; `doorHeads` gone). The room is kept
+  while the art loads. Tests: `test/screens/doors_test.dart`, `home_rules_test.dart`.
+  Pictures `output/scratch/more43/before/` and `after/`.
+- **The nets** (owner: "no vertical nets please, just use something else instead";
+  GEN-046): the volleyball net joined the fence and the bookcase in `acrossOnly`; its two
+  standing drawings deleted; `test/data/fence_test.dart` holds every pack to it and the
+  check to refusing one. Packs made again: 382 of 3600 cases changed; nets in 117 cases
+  (129 before).

@@ -314,9 +314,10 @@ void main() {
     // nothing else has two shapes. A fence runs straight, and only across
     // (GEN-046 as amended on 2026-12-03; owner: "Hedge instead"): until
     // then it turned corners too. The bookcase lies only across since
-    // 2026-12-11 (owner: "Never stand it").
+    // 2026-12-11 (owner: "Never stand it"), the volleyball net since
+    // 2026-12-12 (owner: "no vertical nets please").
     expect(objectShapes('fence'), <Shape>[Shape.three]);
-    expect(acrossOnly, <String>{'fence', 'bookcase'});
+    expect(acrossOnly, <String>{'fence', 'bookcase', 'volleyball net'});
     expect(objectShapes('hedge'), <Shape>[Shape.two, Shape.ell]);
     expect(
       <String>{

@@ -321,14 +321,32 @@ void main() {
         expect(screen.contains(rect.bottomRight - const Offset(1, 1)), isTrue);
         expect(screen.contains(rect.topLeft), isTrue);
         expect(rect.height, greaterThan(150), reason: '$size ${mode.name}');
-        final row = find.descendant(
+        // The mode's drawn door on its paper (owner, 2026-12-12: "the
+        // three mode doors wired into the main page"), its 192 x 128
+        // pixels one to one; five heads until that day.
+        final picture = find.descendant(
           of: door(mode),
-          matching: find.byKey(const ValueKey<String>('door-heads')),
+          matching: find.byKey(const ValueKey<String>('door-picture')),
+        );
+        expect(picture, findsOneWidget, reason: '$size ${mode.name}');
+        final image = tester.widget<RawImage>(picture).image!;
+        expect(
+          (image.width, image.height),
+          (192, 128),
+          reason: '$size ${mode.name}: the drawing of the door',
         );
         expect(
-          find.descendant(of: row, matching: find.byType(RawImage)),
-          findsNWidgets(HomeScreen.doorHeads[mode]!.length),
-          reason: '$size ${mode.name}: every head of the door is drawn',
+          tester.getSize(picture),
+          ModeDoor.pictureSize,
+          reason: '$size ${mode.name}: drawn one to one',
+        );
+        expect(
+          find.descendant(
+            of: door(mode),
+            matching: find.byKey(const ValueKey<String>('door-heads')),
+          ),
+          findsNothing,
+          reason: '$size ${mode.name}: no heads where the drawing stands',
         );
         // And a drawn head beside the door's one rule line (2026-12-08;
         // one line since 2026-12-10, APP-UX-028).
@@ -340,11 +358,7 @@ void main() {
           findsOneWidget,
           reason: '$size ${mode.name}: a head beside the rule',
         );
-        // Five different heads, all inside the door (owner, 2026-12-04,
-        // problem 64: "we should show 5 characters on the buttons").
-        final heads = HomeScreen.doorHeads[mode]!;
-        expect(heads, hasLength(5), reason: mode.name);
-        expect(heads.toSet(), hasLength(5), reason: mode.name);
+        // Every drawing inside the door.
         for (final e
             in find
                 .descendant(of: door(mode), matching: find.byType(RawImage))
@@ -354,7 +368,7 @@ void main() {
             rect.inflate(0.5).contains(head.topLeft) &&
                 rect.inflate(0.5).contains(head.bottomRight),
             isTrue,
-            reason: '$size ${mode.name}: a head leaves its door',
+            reason: '$size ${mode.name}: a drawing leaves its door',
           );
         }
       }

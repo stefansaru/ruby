@@ -272,7 +272,12 @@ const Set<String> backedKinds = <String>{
 /// different long object veritcally"; ruled by multiple choice "Never stand
 /// it"): it lies across only, and a room that needs a long object up and
 /// down takes another long kind it lists.
-const Set<String> acrossOnly = <String>{'fence', 'bookcase'};
+///
+/// The volleyball net since 2026-12-12 (owner, art round 4, of its two
+/// standing drawings: "no vertical nets please, just use something else
+/// instead"): it lies across only, its standing drawings are gone, and a
+/// court whose room has no row for it takes another of its objects.
+const Set<String> acrossOnly = <String>{'fence', 'bookcase', 'volleyball net'};
 
 /// Long objects with one end fixed to the edge of their area, and the
 /// other end free inside it (GEN-050; owner, 2026-12-01, of a diving board

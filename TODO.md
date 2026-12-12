@@ -1346,6 +1346,19 @@ in docs/History.md). Every item named here says what is left.
   display it's ok to have two objects, but defined better with contour, the coffe cups should
   be clearly defined with contour especially the holder where you put the finger in. Look again
   at tiny farm, how minimalistic it is and aim for something like that".
+  - **Done 2026-12-12 (the mode doors; APP-UX-017):** each mode's door shows its drawing
+    (`ui/door_detective`, `door_cats`, `door_christmas`) on its paper where the five heads
+    stood, 192 x 128 one to one, centred (`ModeDoor.picture`, `HomeScreen.doorPictures`);
+    bar, name, band, card, rule line, tap target and colours unchanged; the Book door keeps
+    its row of drawings, so no kit code became unused. Each door is 64 pixels taller; the
+    page scrolls at 360x780 too. Pictures before and after in `output/scratch/more43/`.
+  - **Done 2026-12-12 (item 2, the nets; GEN-046 as amended):** the volleyball net lies only
+    across (`acrossOnly`); the generator offers it only the ways across and a room with no
+    row for it takes another of its objects; `checkShipped` refuses a standing one
+    (`uprightFence`); `wide/volleyball_net_v1.png`, `_v2.png` and their rows in `sizes.json`
+    and `hand_fixed.txt` deleted. Every pack made again: 382 of 3600 cases changed (Detective
+    148, Cats 142, Christmas 92); 117 cases hold a net (129 before), all lying across; the
+    book cases written again.
 - **Rules round 3 merged (2026-12-12, 50928ba with the hint fixes 3eb857e), ruled:** the
   refurnished lessons OK as done (lesson 2 on the farm, the new rooms, the Christmas cast by
   gender); the wrong-placement hint reads "This square does not fit: other statements rule it

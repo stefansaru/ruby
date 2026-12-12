@@ -257,7 +257,7 @@ owner: "the generated vertical fences look like railroad tracks. In case of fenc
 bushes we should have an L-shape too i guess"; the ruling: "Same name, several shapes".
 A **fence** was three squares in a line or three round a corner until 2026-12-03; since
 then it is three in a line lying across only (`acrossOnly` in `lib/data/settings.dart`;
-below; the bookcase too since 2026-12-11). A **hedge** is two squares in a line or three round a corner (`KindSpec.also`). The generator chooses per
+below; the bookcase too since 2026-12-11, the volleyball net since 2026-12-12). A **hedge** is two squares in a line or three round a corner (`KindSpec.also`). The generator chooses per
 object among the shapes that fit. A statement says "beside a fence" whichever it is, and
 a name is still to be on or blocks, and has the same shapes, in every place. The corner
 forms are drawn (`wide/fence_ne1.png` ..., `docs/Art.md` section 12.9); the straight
@@ -280,6 +280,11 @@ stand it": the **bookcase lies only across**, as the fence (`acrossOnly`, GEN-04
 its two standing drawings (`wide/bookcase_v1.png`, `_v2.png`) went; where a room needs a
 long object up and down it takes another long kind it lists. *Why:* a bookcase seen from
 above standing up and down does not read as a bookcase.
+
+**The volleyball net never stands** (owner, 2026-12-12, art round 4: "no vertical nets
+please, just use something else instead"): it lies only across (`acrossOnly`, GEN-046),
+its two standing drawings (`wide/volleyball_net_v1.png`, `_v2.png`) went, and a room with
+no row for it takes another of its objects.
 
 **Every one of them is drawn** (since the night of 2026-12-01, `docs/Art.md` sections 12.6
 to 12.12): each way it lies, across, down or round a corner, has a drawing of its own in

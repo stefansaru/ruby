@@ -293,5 +293,3 @@ wide/park_bench.png
 wide/park_bench_h1.png
 wide/park_bench_v1.png
 wide/service_counter_v2.png
-wide/volleyball_net_v1.png
-wide/volleyball_net_v2.png
