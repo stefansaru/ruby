@@ -8,6 +8,7 @@ import '../engine/glossary.dart';
 import '../engine/hint_story.dart';
 import '../engine/lesson.dart';
 import '../engine/model.dart';
+import '../engine/objects.dart' show catWaterSquares;
 import '../engine/session.dart';
 import '../engine/tier.dart';
 import '../engine/wording.dart';
@@ -1074,9 +1075,13 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
           // no cat can take (owner, 2026-12-05, problem 97: "instead of
           // 'Nobody can stand there' perhaps we should say something like
           // 'No cats are there'"; "Say the rule"; GEN-070, APP-UX-032).
+          // An object holding water, and a duck in the pond, say it too
+          // (owner, 2026-12-12, input/8, GEN-101).
           message = mode != Mode.cat
               ? noticeBlocked
-              : (c.isClosed(cell) ? words.catsWaterRule : words.noticeNoCat);
+              : (catWaterSquares(c).contains(cell)
+                    ? words.catsWaterRule
+                    : words.noticeNoCat);
           return;
         case TapOutcome.lifted:
           _endWalk();

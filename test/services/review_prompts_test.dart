@@ -190,7 +190,7 @@ void main() {
     });
 
     test('a language file shows the rule lines and object cards of real '
-        'cases: the climbing line and the Christmas rules, singular and '
+        'cases: the sitting line and the Christmas rules, singular and '
         'plural, the linked water, the bathtub', () {
       final ro = reviewLanguageFile(Language.ro);
       expect(
@@ -198,8 +198,9 @@ void main() {
         contains('### Rule lines and object cards, said about shipped cases'),
       );
       for (final key in <String>[
-        "cats' climbing line, except, plural; cat-",
-        "cats' climbing line, list, singular; cat-",
+        // The cats' sitting line (GEN-102, 2026-12-12).
+        "cats' sitting line, one object, singular; cat-",
+        "cats' sitting line, objects, singular; cat-",
         'the water rule, linked; cat-',
         'objects, plural; christmas',
         'object card, getIn; detective; bathtub',

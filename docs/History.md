@@ -2347,3 +2347,16 @@ to flutter_soloud now"; docs/Sound.md section 7):
 - **The narrow salt and pepper** (`tops/narrow_salt_pepper`, a white and a brown shaker drawn
   by hand on 2026-12-12, then PixelLab's drawing of two cups under that name) is the coffees
   since that day.
+
+## The cats' bath lines and climbing line forms (2026-12-05 until 2026-12-12)
+
+From 2026-12-08 a Cats case with a bathtub said "Cats don't go in the water, not even the
+bathtub." (GEN-081), and from 2026-12-09 "Cats don't go in the bathtub." when it had no water
+(B6); from the night of 2026-12-05 (problem 102) the climbing line listed the furniture tops
+("Cats can also sit on the small table."), said "Cats can sit on everything except the tide
+pool." for one kind closed to cats, or "Cats can sit on every object.", and said nothing in a
+case with no furniture top. On 2026-12-12 (owner, input/8 and input/10) the water rule came to
+cover every object that holds water (GEN-101) and one line names every object a cat cannot sit
+on, nothing when all allow one (GEN-102). The water link lit only the bare water squares from
+problem 121 (2026-12-07) until the same day; it lights the ducks and the objects that hold
+water since.

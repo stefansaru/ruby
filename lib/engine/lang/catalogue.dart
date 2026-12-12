@@ -537,10 +537,7 @@ Map<String, String Function(Wording)> get screenWords =>
       'noticeBlocked': (Wording w) => w.noticeBlocked,
       'noticeNoCat': (Wording w) => w.noticeNoCat,
       'catsWaterRule': (Wording w) => w.catsWaterRule,
-      'catsWaterBathRule': (Wording w) => w.catsWaterBathRule,
-      // Owner, 2026-12-09: B6 (a bath and no water) and R16 (a boat or a
-      // raft on the water).
-      'catsBathRule': (Wording w) => w.catsBathRule,
+      // Owner, 2026-12-09, R16: a boat or a raft on the water.
       // Every boat, raft and canoe together a case may hold (the canoe
       // since the afternoon of 2026-12-09).
       for (final floats in _floatSets)

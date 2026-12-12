@@ -692,29 +692,15 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     return out;
   }
 
-  /// "pe masă", "în cutia de carton": object [k] after its preposition
-  /// ([roInKinds]), bare when it stands alone ([theObject]); the name
-  /// linked to its card (owner, 2026-12-07, problem 111: "Everywhere
-  /// tappable").
-  String _onObject(CaseDef c, int k) =>
-      '${roInKinds.contains(c.kinds[k].name) ? 'în' : 'pe'} '
-      '${objectMark(c.kinds[k], theObject(ruleNoun(c, k)))}';
-
-  /// The cats' climbing line of [c] (GEN-073 as amended on 2026-12-05;
-  /// owner, problem 102, "List, or 'all but'", approved Romanian).
+  /// The cats' sitting line of [c] (GEN-102; owner, 2026-12-12, input/10:
+  /// "Cats can sit on every object except the planter and the bicycle.").
+  /// Empty when every object allows a cat. Agent draft (TODO 142).
   @override
   String catsClimbLine(CaseDef c) {
-    final line = climbLine(c);
-    if (line == null) return '';
-    final (form, kinds) = line;
-    return switch (form) {
-      ClimbForm.every => 'Pisicile pot sta pe orice obiect.',
-      // "oriunde" (owner, 2026-12-09, R17: the cows are no object).
-      ClimbForm.except => 'Pisicile pot sta oriunde, în afară de '
-          '${objectMark(c.kinds[kinds.single], theObject(ruleNoun(c, kinds.single)))}.',
-      ClimbForm.list => 'Pisicile pot sta și '
-          '${joined(<String>[for (final k in kinds) _onObject(c, k)], 'și')}.',
-    };
+    final kinds = catsNoSitKinds(c);
+    if (kinds.isEmpty) return '';
+    return 'Pisicile pot sta pe orice obiect, în afară de '
+        '${joined(<String>[for (final k in kinds) objectMark(c.kinds[k], theObject(ruleNoun(c, k)))], 'și')}.';
   }
 
   /// "în iazul înghețat", "în țarc": area [a] after its own preposition,

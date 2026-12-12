@@ -682,13 +682,14 @@ abstract class Wording {
   /// then [rules] gave this one.
   String catsClimbRule();
 
-  /// The cats' climbing line of case [c], naming its own objects (GEN-073
-  /// as amended on 2026-12-05; owner, problem 102, "List, or 'all but'"):
-  /// "Cats can also sit on the table, the shelf and the wardrobe.", "Cats
-  /// can sit on every object except the fridge.", "Cats can sit on every
-  /// object." (`climbLine` in base.dart decides which). Empty when the case
-  /// has no furniture top. [rules] gives it in a Cats case; the rules card
-  /// keeps [catsClimbRule].
+  /// The cats' sitting line of case [c] (GEN-102; owner, 2026-12-12,
+  /// input/10): "Cats can sit on every object except the planter and the
+  /// bicycle.", naming every object on the board no cat can be on that the
+  /// water line does not cover (`catsNoSitKinds` in base.dart), joined
+  /// with the language's own "and". Empty when every object allows a cat.
+  /// [rules] gives it in a Cats case; the Cats door keeps [catsClimbRule].
+  /// From 2026-12-05 (problem 102) until 2026-12-12 it listed the furniture
+  /// tops or said "every object" (GEN-073).
   String catsClimbLine(CaseDef c);
 
   /// The line under a case in the list: "Home  ·  5x5  ·  5 people".
@@ -781,17 +782,6 @@ abstract class Wording {
   /// water.", a rule line, a line of the cat rules card and what a tap on
   /// the water says (owner, 2026-12-05, problem 97, "Say the rule").
   String get catsWaterRule;
-
-  /// [catsWaterRule] for a Cats case with a bathtub on its grid: "Cats
-  /// don't go in the water, not even the bathtub." (owner, 2026-12-08,
-  /// approved English; GEN-081). It takes the place of the water line in
-  /// such a case, and is said there even with no water area.
-  String get catsWaterBathRule;
-
-  /// The bath line of a Cats case with a bathtub on its grid and no water
-  /// area: "Cats don't go in the bathtub." (owner, 2026-12-09, B6;
-  /// GEN-081). With a water area the case says [catsWaterBathRule].
-  String get catsBathRule;
 
   /// [catsWaterRule] for a Cats case whose water holds a boat, a raft or a
   /// canoe a cat may sit on: "Cats don't go in the water, but they can sit

@@ -91,6 +91,10 @@ enum ObjectUse {
   /// "No cat can be here."
   noCat,
 
+  /// "Cats don't get in: it holds water." (an object that holds water in
+  /// a Cats case; owner, 2026-12-12, input/8, GEN-101).
+  catsWater,
+
   /// "Reindeer and Frosty can't be here." (a vehicle at Christmas, V3).
   reindeerFrosty,
 }
@@ -146,29 +150,6 @@ BarredLine barredLine(CaseDef c, Barred rule) {
   return BarredLine(only, only ? open : barred, kinds);
 }
 
-/// The shape of the cats' climbing line of one case (GEN-073 as amended
-/// on 2026-12-05; owner, problem 102, form "List, or 'all but'").
-enum ClimbForm {
-  /// "Cats can also sit on the table, the shelf and the wardrobe."
-  list,
-
-  /// "Cats can sit on every object except the fridge."
-  except,
-
-  /// "Cats can sit on every object."
-  every,
-}
-
-/// Whether case [c] has a bathtub on its grid: a Cats case then says its
-/// water line with the bath ([WordingBase.catsWaterLine]; owner,
-/// 2026-12-08, GEN-081).
-bool hasBath(CaseDef c) {
-  for (var k = 0; k < c.kinds.length; k++) {
-    if (c.kinds[k].name == bathKind && objectCount(c, k) > 0) return true;
-  }
-  return false;
-}
-
 /// The kinds of object that float on the water and that the water line of
 /// a Cats case names when a cat may sit on one (owner, 2026-12-09, R16:
 /// "Cats don't go in the water, but they can sit in a boat." (raft
@@ -208,33 +189,23 @@ String orList(List<String> parts, String or) => parts.length < 2
     ? parts.join()
     : '${parts.sublist(0, parts.length - 1).join(', ')} $or ${parts.last}';
 
-/// The cats' climbing line of [c]: its form and the kinds it names, or
-/// null when the case has no furniture top ([CaseDef.climb] empty), and
-/// then no line is said. Which object a cat may be on is the engine's own
-/// [CaseDef.canBeOnKind]; only kinds with an object in the case count.
-(ClimbForm, List<int>)? climbLine(CaseDef c) {
-  if (c.climb.isEmpty) return null;
-  final present = <int>[
-    for (var k = 0; k < c.kinds.length; k++)
-      if (objectCount(c, k) > 0) k,
-  ];
-  final off = <int>[
-    for (final k in present)
-      if (!c.canBeOnKind(k)) k,
-  ];
-  if (off.isEmpty) return (ClimbForm.every, const <int>[]);
-  // The bath alone closed to cats: the water line says it ("not even the
-  // bathtub", [hasBath]), so the climbing line lists the furniture tops
-  // and does not say it again (owner, 2026-12-08: never the same thing
-  // twice; "every object except the bathtub" until then).
-  final bathOnly = off.length == 1 && c.kinds[off.single].name == bathKind;
-  if (off.length == 1 && !bathOnly) return (ClimbForm.except, off);
-  final climbs = <int>[
-    for (final k in present)
-      if (c.climb.contains(k)) k,
-  ];
-  return climbs.isEmpty ? null : (ClimbForm.list, climbs);
-}
+/// The kinds the cats' sitting line of [c] names (owner, 2026-12-12,
+/// input/10, GEN-102: "one case rule names every object on the board cats
+/// cannot sit on ... nothing when all are allowed"): every kind with an
+/// object on the board that no cat can be on ([CaseDef.canBeOnKind]), in
+/// the order of the kinds. Not a kind that holds water, nor one that stands
+/// only in the water (a duck, the reeds): the water line covers them
+/// (GEN-101). Empty when every object allows a cat: no line is said. Until
+/// 2026-12-12 the line listed the furniture tops ("Cats can also sit on the
+/// small table.") or said "every object" or "everything except" one kind
+/// (GEN-073 as amended on 2026-12-05).
+List<int> catsNoSitKinds(CaseDef c) => <int>[
+  for (var k = 0; k < c.kinds.length; k++)
+    if (!c.canBeOnKind(k) &&
+        !holdsWater(c, k) &&
+        c.cells.any((Cell x) => x.kind == k && !c.areas[x.area].closed))
+      k,
+];
 
 abstract class WordingBase extends Wording {
   const WordingBase();
@@ -304,6 +275,8 @@ abstract class WordingBase extends Wording {
       if (vehicle || c.climb.contains(kind)) {
         return const <ObjectUse>[ObjectUse.catsOnTop];
       }
+      // An object that holds water says why (GEN-101).
+      if (holdsWater(c, kind)) return const <ObjectUse>[ObjectUse.catsWater];
       final use = c.kinds[kind].canOccupy ? ObjectUse.catsOn : ObjectUse.noCat;
       return <ObjectUse>[use];
     }
@@ -414,23 +387,14 @@ abstract class WordingBase extends Wording {
   }
 
   /// Whether a Cats case [c] says its water line ([catsWaterLine]): when
-  /// it has a water area (closed, GEN-070) or a bathtub on its grid (owner,
-  /// 2026-12-08: "Cats don't go in the water, not even the bathtub.", so
-  /// that a case with a bath and no furniture tops still tells the player;
-  /// GEN-081).
-  bool catsWaterSaid(CaseDef c) =>
-      hasBath(c) || c.areas.any((AreaDef a) => a.closed);
+  /// it has a water area (closed, GEN-070) or an object that holds water
+  /// (owner, 2026-12-12, input/8, GEN-101: the water rule covers them; from
+  /// 2026-12-08 until then the bathtub alone had a line of its own, GEN-081).
+  bool catsWaterSaid(CaseDef c) => catWaterSquares(c).isNotEmpty;
 
   /// The word of [catsWaterRule] that says the water ("water", "apă"):
   /// the words the rule line links to the case's water.
   String get catsWaterWord;
-
-  /// The word of [catsBathRule] and [catsWaterBathRule] that says the
-  /// bathtub ("bathtub", "cadă", "wanny" in the case the Polish line
-  /// needs): the words the rule line links to the bath's own card (owner,
-  /// 2026-12-10, input/3, TODO 304: "cadă" a chip like "blat"; until then
-  /// the bath lines linked nothing).
-  String get catsBathWord;
 
   /// The word of [catsWaterFloatRule] that names float [f] ("raft",
   /// "plută", "tratwie" in the case the Polish line needs): the words the
@@ -438,46 +402,37 @@ abstract class WordingBase extends Wording {
   /// book, case 17, TODO 313: "please make the 'raft' bolded too").
   String catsFloatWord(CatFloat f);
 
-  /// Which water line Cats case [c] says, before its links: with a
-  /// bathtub [catsWaterBathRule] when it has a water area and
-  /// [catsBathRule] when it has none (owner, 2026-12-09, B6; GEN-081);
-  /// without one [catsWaterFloatRule] when a boat, a raft or a canoe a cat
-  /// may sit on floats on its water ([floatOf]; owner, 2026-12-09, R16),
-  /// else [catsWaterRule]. A case with a bath and a boat says the bath line
-  /// (no place of Cats mode has both).
+  /// Which water line Cats case [c] says, before its links:
+  /// [catsWaterFloatRule] when a boat, a raft or a canoe a cat may sit on
+  /// floats on its water ([floatOf]; owner, 2026-12-09, R16), else
+  /// [catsWaterRule]. The water rule covers the objects that hold water
+  /// (GEN-101, 2026-12-12): no bath line of its own ("Cats don't go in the
+  /// water, not even the bathtub.", "Cats don't go in the bathtub." from
+  /// 2026-12-08 until then).
   String catsWaterPlain(CaseDef c) {
-    final water = c.areas.any((AreaDef a) => a.closed);
-    if (hasBath(c)) return water ? catsWaterBathRule : catsBathRule;
     final floats = floatOf(c);
     return floats.isEmpty ? catsWaterRule : catsWaterFloatRule(floats);
   }
 
   /// The cats' water rule as a rule line of case [c]: [catsWaterPlain]
-  /// with [catsWaterWord] linked to the water, the one closed area of [c]
-  /// (owner, 2026-12-07, problem 111: "Everywhere tappable"; a tap lights
-  /// the water). The link is a [waterLink], which lights only the bare
-  /// squares of that area, not a raft or a boat on it (owner, the same
-  /// day, problem 121); of every closed area when the case has several
-  /// (`water:3,5`: the cats' Farm has a Pond and a Stream since
-  /// 2026-12-11, GEN-094). The water is left plain when [c] has no closed
-  /// area, or when the word is not in the line. With a bathtub on the grid, [catsBathWord] is a
-  /// link to the bath's card, as the climbing line links its objects
-  /// (owner, 2026-12-10, TODO 304). The words read the same.
+  /// with [catsWaterWord] a [waterLink] naming every closed area of [c]
+  /// (owner, 2026-12-07, problem 111: "Everywhere tappable"); a tap lights
+  /// every square the rule keeps a cat off, the objects that hold water and
+  /// the ducks in the pond included, never a raft or a boat
+  /// ([catWaterSquares]; owner, 2026-12-12, input/8, GEN-101; problem 121).
+  /// With no water area (only objects that hold water) the link names no
+  /// area and opens the card of the first such object (`cardOfLink`). The
+  /// raft, the boat and the canoe are links to their cards (TODO 313). The
+  /// line is left plain when [c] has no water at all. The words read the
+  /// same.
   String catsWaterLine(CaseDef c) {
     var line = catsWaterPlain(c);
+    if (!catsWaterSaid(c)) return line;
     final closed = <int>[
       for (var a = 0; a < c.areas.length; a++)
         if (c.areas[a].closed) a,
     ];
-    // Every water of the case: a Pond and its Stream since 2026-12-11
-    // (GEN-094), the cats' Farm.
-    if (closed.isNotEmpty) {
-      line = _linkWord(line, catsWaterWord, '$waterLink${closed.join(',')}');
-    }
-    if (hasBath(c)) {
-      line = _linkWord(line, catsBathWord, _kindLink(c, bathKind));
-    }
-    // The raft, the boat, the canoe a cat may sit on (TODO 313).
+    line = _linkWord(line, catsWaterWord, '$waterLink${closed.join(',')}');
     for (final f in floatOf(c)) {
       final kind = catFloatKinds.entries.firstWhere((e) => e.value == f).key;
       line = _linkWord(line, catsFloatWord(f), _kindLink(c, kind));

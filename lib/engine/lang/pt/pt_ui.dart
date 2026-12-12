@@ -190,6 +190,8 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
             ? 'Os gatos podem ficar dentro.'
             : 'Os gatos podem ficar em cima.',
       ObjectUse.noCat => 'Nenhum gato pode estar aqui.',
+      // Owner, 2026-12-12, input/8 (GEN-101). Agent draft (TODO 142).
+      ObjectUse.catsWater => 'Os gatos não entram: tem água.',
       ObjectUse.reindeerFrosty => renasEFrosty,
     };
   }
@@ -297,16 +299,6 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get catsWaterRule => 'Os gatos não entram na água.';
 
-  /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
-  // Agent draft (TODO 142).
-  @override
-  String get catsWaterBathRule =>
-      'Os gatos não entram na água, nem mesmo na banheira.';
-
-  /// A bathtub and no water (owner, 2026-12-09, B6). Agent draft.
-  @override
-  String get catsBathRule => 'Os gatos não entram na banheira.';
-
   /// A boat or a raft on the water (owner, 2026-12-09, R16): "em um
   /// barco" in Brazil, "num barco" in Portugal ([emUm]); the raft is each
   /// country's word. Agent draft.
@@ -334,9 +326,6 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'água';
-  // The word the bath lines link to the bath's card (TODO 304).
-  @override
-  String get catsBathWord => 'banheira';
   // The words the float line links to the floats' cards (TODO 313): the
   // nouns the line itself uses.
   @override

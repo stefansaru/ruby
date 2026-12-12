@@ -430,17 +430,17 @@ void main() {
         }
       }
     }
-    // A Cats case says the rule only when it has a kind to climb, in its
-    // own objects' names since 2026-12-05 (problem 102).
-    expect(en.catsClimbLine(c), '');
+    // A Cats case names the objects a cat cannot sit on, and says nothing
+    // when every object allows one (GEN-102, owner, 2026-12-12).
+    expect(
+      stripLinks(en.catsClimbLine(c)),
+      'Cats can sit on every object except the small table.',
+    );
     final climbing = parseCase(
       _home.replaceFirst('clue A is on c', 'clue A is on c\nclimb t'),
     );
-    expect(en.catsClimbLine(climbing), 'Cats can sit on every object.');
-    expect(en.rules(climbing, Mode.cat), contains(en.catsClimbLine(climbing)));
-    expect(
-      en.rules(climbing, Mode.detective),
-      isNot(contains(en.catsClimbLine(climbing))),
-    );
+    expect(en.catsClimbLine(climbing), '');
+    expect(en.rules(c, Mode.cat), contains(en.catsClimbLine(c)));
+    expect(en.rules(c, Mode.detective), isNot(contains(en.catsClimbLine(c))));
   });
 }

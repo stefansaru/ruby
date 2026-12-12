@@ -154,6 +154,8 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
                   '${esObjects[object] == null ? 'este objeto' : _ello(esObjects[object]!)}.'
             : 'Los gatos pueden sentarse encima.',
       ObjectUse.noCat => 'Ningún gato puede estar aquí.',
+      // Owner, 2026-12-12, input/8 (GEN-101). Agent draft (TODO 142).
+      ObjectUse.catsWater => 'Los gatos no entran: tiene agua.',
       ObjectUse.reindeerFrosty => 'Los renos y Frosty no pueden estar aquí.',
     };
   }
@@ -252,16 +254,6 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get catsWaterRule => 'Los gatos no entran en el agua.';
 
-  /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
-  // Agent draft (TODO 142).
-  @override
-  String get catsWaterBathRule =>
-      'Los gatos no entran en el agua, ni siquiera en la bañera.';
-
-  /// A bathtub and no water (owner, 2026-12-09, B6). Agent draft.
-  @override
-  String get catsBathRule => 'Los gatos no entran en la bañera.';
-
   /// A boat, a raft or a canoe on the water (owner, 2026-12-09, R16; the
   /// canoe that afternoon). Agent draft. Every part starts with "en" or
   /// "sobre", so the "or" is always "o", never "u".
@@ -282,9 +274,6 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'agua';
-  // The word the bath lines link to the bath's card (TODO 304).
-  @override
-  String get catsBathWord => 'bañera';
   // The words the float line links to the floats' cards (TODO 313).
   @override
   String catsFloatWord(CatFloat f) => switch (f) {

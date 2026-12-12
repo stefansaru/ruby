@@ -7,10 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
-import 'package:ruby/engine/lang/base.dart' show floatOf, hasBath;
+import 'package:ruby/engine/lang/base.dart' show floatOf;
 import 'package:ruby/engine/lang/catalogue.dart';
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/objects.dart' show holdsWater;
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/screens/person_card.dart';
@@ -49,19 +50,13 @@ void main() {
     }
     final water = rules.singleWhere((Saying s) => s.form.contains('water'));
     // Its word for the water is a link to the water since 2026-12-07
-    // (problem 111); the words are the approved ones.
-    expect(
-      stripLinks(water.say(wordingOf(Language.enGb))),
-      "Cats don't go in the water.",
-    );
-    expect(
-      stripLinks(water.say(wordingOf(Language.enUs))),
-      "Cats don't go in the water.",
-    );
-    expect(
-      stripLinks(water.say(wordingOf(Language.ro))),
-      'Pisicile nu intră în apă.',
-    );
+    // (problem 111); the words are the approved ones. The last line: the
+    // case's objects a cat cannot sit on come first (GEN-102, 2026-12-12).
+    String waterLine(Language l) =>
+        stripLinks(water.say(wordingOf(l))).split('\n').last;
+    expect(waterLine(Language.enGb), "Cats don't go in the water.");
+    expect(waterLine(Language.enUs), "Cats don't go in the water.");
+    expect(waterLine(Language.ro), 'Pisicile nu intră în apă.');
     // The Christmas lines name the case's own areas since 2026-12-05
     // (owner, problem 102, "Shorter list").
     final christmas = rules.singleWhere(
@@ -89,7 +84,7 @@ void main() {
       final c = parseCase(text);
       return c.areas.any((AreaDef a) => a.closed) &&
           floatOf(c).isEmpty &&
-          !hasBath(c);
+          !c.cells.any((x) => holdsWater(c, x.kind));
     });
     expect(index, greaterThanOrEqualTo(0));
     await tester.pumpWidget(

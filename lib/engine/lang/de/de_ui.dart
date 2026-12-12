@@ -133,6 +133,8 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
             ? 'Katzen können darin sein.'
             : 'Katzen können darauf sitzen.',
       ObjectUse.noCat => 'Hier kann keine Katze sein.',
+      // Owner, 2026-12-12, input/8 (GEN-101). Agent draft (TODO 142).
+      ObjectUse.catsWater => 'Katzen gehen nicht hinein: Darin ist Wasser.',
       ObjectUse.reindeerFrosty => 'Rentiere und Frosty dürfen hier nicht sein.',
     };
   }
@@ -222,16 +224,6 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get catsWaterRule => 'Katzen gehen nicht ins Wasser.';
 
-  /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
-  // Agent draft (TODO 142).
-  @override
-  String get catsWaterBathRule =>
-      'Katzen gehen nicht ins Wasser, nicht einmal in die Badewanne.';
-
-  /// A bathtub and no water (owner, 2026-12-09, B6). Agent draft.
-  @override
-  String get catsBathRule => 'Katzen gehen nicht in die Badewanne.';
-
   /// A boat, a raft or a canoe on the water (owner, 2026-12-09, R16; the
   /// canoe that afternoon). Agent draft.
   @override
@@ -249,9 +241,6 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
 
   @override
   String get catsWaterWord => 'Wasser';
-  // The word the bath lines link to the bath's card (TODO 304).
-  @override
-  String get catsBathWord => 'Badewanne';
   // The words the float line links to the floats' cards (TODO 313).
   @override
   String catsFloatWord(CatFloat f) => switch (f) {

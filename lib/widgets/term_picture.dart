@@ -827,8 +827,11 @@ Future<void> showTerm(
   CaseDef? c,
   AnimationController? spotlight,
 }) {
-  final object = objectOfLink(id);
-  final area = areaOfLink(id);
+  // A water link with no water area opens its water object's card
+  // (GEN-101): the engine says which.
+  final card = c == null ? id : cardOfLink(c, id);
+  final object = objectOfLink(card);
+  final area = areaOfLink(card);
   return showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,

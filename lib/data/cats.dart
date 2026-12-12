@@ -709,32 +709,11 @@ bool catSits(KindSpec kind) {
       (throw StateError('the cat table has no row for "${kind.name}"'));
   // GEN-081: a row that opened a water object to cats is a fault in the
   // table, not a seat.
-  if (on && waterKinds.contains(kind.name)) {
+  if (on && kind.holdsWater) {
     throw StateError('"${kind.name}" holds water and cannot hold a cat');
   }
   return on;
 }
-
-/// Every kind of object that holds water, in any place of any mode
-/// (GEN-081; owner, 2026-12-08, of a Cats case that said "Cats can sit on
-/// every object." with a bathtub in the room: "anything holding water, not
-/// only the bathtub"). No cat and no find stands on one ([catSits]); the
-/// cats' climbing line then names it among the objects closed to cats.
-/// People and the Christmas cast keep the people's table (a person is in
-/// the bathtub, GEN-002). Not here: the washer, vanity unit and washstand,
-/// furniture tops a cat sits on top of (GEN-073), and the barrel, a cat seat
-/// on its lid since 2026-12-04; the vase holds a little water for flowers
-/// and stands in no place of Cats mode. (Open for the owner, 2026-12-08.)
-const Set<String> waterKinds = <String>{
-  'bathtub',
-  'fountain',
-  'rock pool',
-  'trough',
-  'well',
-  'ice hole',
-  // Placed in the Park's Pond and the Forest's Lake on 2026-12-11.
-  'waterfall',
-};
 
 /// How a Cats case writes [kind] (GEN-070, GEN-073): `sit` when a cat can
 /// be on it and it is not a furniture top ([KindSpec.climb]); a furniture

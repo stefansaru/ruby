@@ -98,10 +98,17 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    problem 118; GEN-002): "She was in the bathtub"; the meaning is "on", and a reindeer is
    kept off it as off any seat (GEN-071). *Why:* "People should be able to be in the bath"
    (owner). A cat is never in it since 2026-12-08 (GEN-081: nothing holding water holds a
-   cat; the water line names the bath: "Cats don't go in the water, not even the
-   bathtub.", or "Cats don't go in the bathtub." with no water on the grid, since
-   2026-12-09). *Why:* a cat keeps out of water; the line "Cats can sit on every
-   object." with a bath in the room read as wrong (owner).
+   cat). *Why:* a cat keeps out of water; the line "Cats can sit on every
+   object." with a bath in the room read as wrong (owner). **Since 2026-12-12 the water
+   rule covers every object that holds water** (GEN-101; owner, input/8): "Cats don't go
+   in the water." is said when a case has water or such an object, the card of one says
+   "Cats don't get in: it holds water.", and a tap on the word "water" lights the water,
+   the ducks and reeds in it and every object that holds water, never a raft or a boat. The
+   bath lines of 2026-12-08 and 2026-12-09 ("not even the bathtub", "Cats don't go in the
+   bathtub.") are gone (docs/History.md). **One line names every object a cat cannot sit
+   on** (GEN-102; owner, 2026-12-12, input/10): "Cats can sit on every object except the
+   planter and the bicycle.", nothing when every object allows a cat; it never names what
+   the water rule covers. *Why:* the player always knows, from one line each.
    An object is called by one name in every statement; the decorated tree of the
    Christmas places, `fir tree` in the data, is read as "Christmas tree" (owner,
    2026-12-01), and a "pine tree" and a "tree" are two other objects.

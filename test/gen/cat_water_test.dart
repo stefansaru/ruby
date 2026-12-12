@@ -27,7 +27,11 @@ void main() {
         ])
           for (final k in s.kinds) k.name,
       };
+      // The engine keeps the same list (GEN-101), and the flag on the kind
+      // reads it.
+      expect(waterObjectKinds, waterKinds);
       for (final w in waterKinds) {
+        expect(KindSpec('?', w, sit: false).holdsWater, isTrue, reason: w);
         expect(everywhere, contains(w), reason: w);
         expect(climbKinds, isNot(contains(w)), reason: w);
         if (catCanBeOn.containsKey(w)) {
@@ -51,7 +55,7 @@ void main() {
     });
 
     test('GEN-081 no Cats pack case puts a cat or the find on water, and its '
-        'climbing line never says "every object" with water on the grid', () {
+        'sitting line never names what holds water (GEN-101)', () {
       var water = 0;
       for (final text in catPackCases) {
         final c = parseCase(text);
@@ -72,88 +76,115 @@ void main() {
         final present = wet.where((int k) => objectCount(c, k) > 0);
         if (present.isEmpty) continue;
         water++;
-        final line = climbLine(c);
-        if (line == null) continue;
-        expect(line.$1, isNot(ClimbForm.every), reason: c.id);
-        if (line.$1 == ClimbForm.except) {
-          expect(present, contains(line.$2.single), reason: c.id);
+        for (final k in catsNoSitKinds(c)) {
+          expect(wet, isNot(contains(k)), reason: c.id);
         }
       }
       expect(water, greaterThan(0));
     });
 
-    test('GEN-081 a Cats case with a bathtub says the bath line once, in '
-        'every language: with a water area "not even the bathtub", without '
-        'one "Cats don\'t go in the bathtub." (owner, 2026-12-09, B6), and '
-        'its climbing line does not name the bath again', () {
-      const bath = <Language, String>{
-        Language.enGb: "Cats don't go in the water, not even the bathtub.",
-        Language.enUs: "Cats don't go in the water, not even the bathtub.",
-        Language.ro: 'Pisicile nu intră în apă, nici măcar în cadă.',
-      };
-      const bathOnly = <Language, String>{
-        Language.enGb: "Cats don't go in the bathtub.",
-        Language.enUs: "Cats don't go in the bathtub.",
-        Language.ro: 'Pisicile nu intră în cadă.',
-      };
+    test('GEN-101 a Cats case with an object that holds water says the '
+        'water rule once, in every language, and never a bath line of its '
+        'own (owner, 2026-12-12, input/8)', () {
       var seen = 0;
       var dry = 0;
       for (final text in catPackCases) {
         final c = parseCase(text);
-        final water = c.areas.any((a) => a.closed);
+        final wet = c.cells.any((x) => holdsWater(c, x.kind));
+        if (!wet) continue;
+        seen++;
+        if (!c.areas.any((a) => a.closed)) dry++;
         for (final language in Language.values) {
-          final w = wordings[language]!;
-          final lines = w.rules(c, Mode.cat).map(plainText).toList();
+          final w = wordings[language]! as WordingBase;
           final where = '${c.id} ${language.name}';
-          final said = lines.where(
-            (String l) =>
-                l == w.catsWaterBathRule ||
-                l == w.catsBathRule ||
-                l == w.catsWaterRule,
-          );
-          if (!hasBath(c)) {
-            expect(lines, isNot(contains(w.catsWaterBathRule)), reason: where);
-            expect(lines, isNot(contains(w.catsBathRule)), reason: where);
-            continue;
-          }
-          final line = water ? w.catsWaterBathRule : w.catsBathRule;
-          expect(said, <String>[line], reason: where);
-          final want = (water ? bath : bathOnly)[language];
-          if (want != null) expect(line, want, reason: where);
-          // The bath's word is a chip that opens the bath's card, as the
-          // climbing line's objects are (owner, 2026-12-10, input/3, TODO
-          // 304: "cadă" bold and tappable); the words read the same.
-          final base = w as WordingBase;
-          final linked = base.catsWaterLine(c);
-          final bathLink = objectLinkOf(
-            c.kinds.firstWhere((k) => k.name == bathKind),
-          );
-          expect(stripLinks(linked), line, reason: where);
-          expect(linksOf(linked), contains(bathLink), reason: where);
+          final lines = w.rules(c, Mode.cat).map(plainText).toList();
+          expect(w.catsWaterSaid(c), isTrue, reason: where);
           expect(
-            linked,
-            contains(link(bathLink, base.catsBathWord)),
+            lines.where((String l) => l == w.catsWaterPlain(c)).length,
+            1,
             reason: where,
           );
-          expect(line, contains(base.catsBathWord), reason: where);
-          final climb = climbLine(c);
-          if (climb != null) {
-            expect(climb.$1, ClimbForm.list, reason: where);
-            expect(
-              climb.$2.map((int k) => c.kinds[k].name),
-              isNot(contains('bathtub')),
-              reason: where,
-            );
-          }
-        }
-        if (hasBath(c)) {
-          seen++;
-          if (!water && c.climb.isEmpty) dry++;
+          final linked = w.catsWaterLine(c);
+          expect(stripLinks(linked), w.catsWaterPlain(c), reason: where);
+          expect(
+            linksOf(linked).where((String l) => l.startsWith(waterLink)),
+            hasLength(1),
+            reason: where,
+          );
         }
       }
       expect(seen, greaterThan(0));
       // ignore: avoid_print
-      print('bath cases: $seen, of which with no water and no climb: $dry');
+      print('cases holding water: $seen, of which with no water area: $dry');
+    });
+
+    test('GEN-101 the word "water" lights every square the rule keeps a cat '
+        'off: the pond, the ducks in it and the trough; never the raft; with '
+        'no water area it opens the card of the object that holds water', () {
+      final c = parseCase(
+        'case cat-test-001\n'
+        'title The Quiet Farm\n'
+        'setting farm\n'
+        'area P Pond\narea Y Yard\n'
+        'kind d block duck\nkind r sit raft\nkind t block trough\n'
+        'kind p block planter\n'
+        'grid Farm 4 4\n'
+        'P.. Pd. Pr. Y..\n'
+        'P.. P.. P.. Yt.\n'
+        'Y.. Y.. Y.. Yp.\n'
+        'Y.. Y.. Y.. Y..\n'
+        'closed P\n'
+        'person A Anna f\nperson B Ben m\nsilent D Dan m\n'
+        'clue A is row 3\n',
+      );
+      int at(int r, int k) => c.grids.first.cellAt[r - 1][k - 1];
+      final lit = areaSquares(c, '${waterLink}0');
+      expect(lit, contains(at(1, 1)), reason: 'the water');
+      expect(lit, contains(at(1, 2)), reason: 'the duck in it');
+      expect(lit, contains(at(2, 4)), reason: 'the trough');
+      expect(lit, isNot(contains(at(1, 3))), reason: 'a cat sits on the raft');
+      expect(lit, isNot(contains(at(3, 4))), reason: 'the planter is dry');
+      expect(lit, catWaterSquares(c));
+      expect(cardOfLink(c, '${waterLink}0'), '${waterLink}0');
+      // The card of the trough says why.
+      final en = wordings[Language.enGb]! as WordingBase;
+      final trough = c.kinds.indexWhere((k) => k.name == 'trough');
+      expect(en.objectUseLines(c, trough, Mode.cat), <String>[
+        "Cats don't get in: it holds water.",
+      ]);
+      for (final w in wordings.values) {
+        expect(
+          w.objectUseLines(c, trough, Mode.cat).single,
+          isNot(
+            (w as WordingBase).objectUse(ObjectUse.noCat, Mode.cat, 'trough'),
+          ),
+        );
+      }
+      // The planter is named by the sitting line, the duck and the trough
+      // are not: the water rule covers them (GEN-102).
+      expect(
+        stripLinks(en.catsClimbLine(c)),
+        'Cats can sit on every object except the planter.',
+      );
+      // No water area: the link names none, lights the trough and opens
+      // its card.
+      final yard = parseCase(
+        'case cat-test-002\n'
+        'title The Quiet Yard\n'
+        'setting farm\n'
+        'area Y Yard\narea B Barn\n'
+        'kind t block trough\n'
+        'grid Farm 3 3\n'
+        'Y.. Yt. B..\nY.. Y.. B..\nY.. Y.. B..\n'
+        'person A Anna f\nperson B Ben m\nsilent D Dan m\n'
+        'clue A is row 3\n',
+      );
+      final line = en.catsWaterLine(yard);
+      expect(line, "Cats don't go in the [[$waterLink|water]].");
+      expect(areaSquares(yard, waterLink), <int>{
+        yard.grids.first.cellAt[0][1],
+      });
+      expect(cardOfLink(yard, waterLink), 'obj:block:trough');
     });
   });
 }

@@ -156,6 +156,11 @@ class KindSpec {
   /// ([climbKinds], GEN-073). Only a Cats case reads it.
   bool get climb => climbKinds.contains(name);
 
+  /// It holds water ([waterKinds]; GEN-081, GEN-101): never a cat in a
+  /// Cats case, and the cats' water line covers it (owner, 2026-12-12,
+  /// input/8). The engine keeps the same list (`waterObjectKinds`).
+  bool get holdsWater => waterKinds.contains(name);
+
   /// A vehicle ([vehicleKinds]): no reindeer and no Frosty on it (GEN-071).
   bool get vehicle => vehicleKinds.contains(name);
 
@@ -163,6 +168,28 @@ class KindSpec {
   /// A Cats case never reads it.
   bool get backSeat => backSeatKinds.contains(name);
 }
+
+/// Every kind of object that holds water, in any place of any mode
+/// (GEN-081; owner, 2026-12-08, of a Cats case that said "Cats can sit on
+/// every object." with a bathtub in the room: "anything holding water, not
+/// only the bathtub"). No cat and no find stands on one (`catSits`); the
+/// cats' water line covers it (GEN-101, owner 2026-12-12: "Cats don't go
+/// in the water" covers every object that holds water).
+/// People and the Christmas cast keep the people's table (a person is in
+/// the bathtub, GEN-002). Not here: the washer, vanity unit and washstand,
+/// furniture tops a cat sits on top of (GEN-073), and the barrel, a cat seat
+/// on its lid since 2026-12-04; the vase holds a little water for flowers
+/// and stands in no place of Cats mode. (Open for the owner, 2026-12-08.)
+const Set<String> waterKinds = <String>{
+  'bathtub',
+  'fountain',
+  'rock pool',
+  'trough',
+  'well',
+  'ice hole',
+  // Placed in the Park's Pond and the Forest's Lake on 2026-12-11.
+  'waterfall',
+};
 
 /// The vehicles (owner, 2026-12-05, section V of the evening's round:
 /// "car, bus, tractor, boat, canoe, lifeboat, rickshaw, wagon, sleigh,

@@ -60,7 +60,6 @@ void main() {
         ];
         expect(floatOf(c), want, reason: c.id);
         seen.add(want.map((CatFloat f) => f.name).join('+'));
-        if (hasBath(c)) continue;
         for (final w in wordings.values) {
           final lines = w.rules(c, Mode.cat).map(stripLinks).toList();
           final line = want.isEmpty
@@ -80,45 +79,6 @@ void main() {
       expect(seen, contains(''));
       expect(seen.any((String s) => s.contains('canoe')), isTrue);
     });
-  });
-
-  test('GEN-081 a bathtub and no water: "Cats don\'t go in the bathtub." '
-      '(owner, 2026-12-09, B6)', () {
-    expect(en.catsBathRule, "Cats don't go in the bathtub.");
-    expect(ro.catsBathRule, 'Pisicile nu intră în cadă.');
-    for (final w in wordings.values) {
-      expect(w.catsBathRule, isNot(w.catsWaterBathRule));
-      expect(w.catsBathRule, isNot(contains((w as WordingBase).catsWaterWord)));
-    }
-  });
-
-  test('GEN-073 the cats\' "except" line says "everything" (owner, '
-      '2026-12-09, R17)', () {
-    var seen = 0;
-    for (final text in catPackCases) {
-      final c = parseCase(text);
-      final line = climbLine(c);
-      if (line == null || line.$1 != ClimbForm.except) continue;
-      seen++;
-      expect(
-        stripLinks(en.catsClimbLine(c)),
-        startsWith('Cats can sit on everything except the '),
-        reason: c.id,
-      );
-      expect(
-        stripLinks(wordings[Language.de]!.catsClimbLine(c)),
-        startsWith('Katzen können überall sitzen, außer '),
-      );
-      expect(
-        stripLinks(wordings[Language.fr]!.catsClimbLine(c)),
-        matches(RegExp("^Les chats peuvent s['’]asseoir partout, sauf ")),
-      );
-      expect(
-        stripLinks(wordings[Language.it]!.catsClimbLine(c)),
-        startsWith('I gatti possono stare ovunque, tranne '),
-      );
-    }
-    expect(seen, greaterThan(0));
   });
 
   test('APP-UX-017 every door ends on "Each case may add its own rule, shown '

@@ -895,16 +895,14 @@ List<_Row> _realRuleRows() {
 
   for (final (CaseDef c, Mode mode) in _shippedCases()) {
     if (mode == Mode.cat) {
-      final climb = climbLine(c);
-      if (climb != null) {
-        final (ClimbForm form, List<int> kinds) = climb;
-        final number = form == ClimbForm.every
-            ? ''
-            : kinds.any((int k) => severalOf(c, k))
+      final kinds = catsNoSitKinds(c);
+      if (kinds.isNotEmpty) {
+        final number = kinds.any((int k) => severalOf(c, k))
             ? ', plural'
             : ', singular';
+        final count = kinds.length == 1 ? 'one object' : 'objects';
         add(
-          "cats' climbing line, ${form.name}$number",
+          "cats' sitting line, $count$number",
           c,
           _ruleLineWhere,
           (Wording w) => w.catsClimbLine(c),
