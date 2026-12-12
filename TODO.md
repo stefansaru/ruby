@@ -1630,6 +1630,9 @@ in docs/History.md). Every item named here says what is left.
   - Owner: in a 2-wide car, two of a kind may face each other across the aisle (never
     two in a row along one side). The choice of option A-D (output/scratch/more48) is
     pending: sent as pictures to the phone.
+  - Owner, 2026-12-12: "Let's go with A and bob the cars slightly up and down, less
+    intense as the boat/duck water bobbing." Every car 2 wide (engine 2x2, cars 2x3, an
+    aisle down the middle) on every grid; the cars bob gently, softer than the boats.
 - **The owner, the morning of 2026-12-12:** "fix the board problems" (the four items above
   but the worktrees; also the Baggage Van's roll cage, cluttered under the crosses).
   - **Done 2026-12-12 (agent; DoneLog, "The station boards fixed"; awaiting the owner's
