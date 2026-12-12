@@ -2321,3 +2321,16 @@ to flutter_soloud now"; docs/Sound.md section 7):
 - **Each play started through a player of the phone's**, with that player's own start
   delay, and no output was kept running between sounds: the likely source of the lag the
   owner heard (not measured).
+
+## The Vintage places in the packs (2026-12-11 until 2026-12-12)
+
+- **The Steam Train, the Ocean Liner and the Grand Hotel took turns in Detective mode**
+  after the twelve places of today (`settings`, fifteen places, `settings[(n - 1) % 15]`),
+  and for a few hours on 2026-12-11 in Cats mode too (the owner: "We shouldn't have cats
+  neither in the Ocean Liner, nor the train, nor the hotel").
+- **They took three chapters of the Detective book** (owner, 2026-12-11: "Replace three
+  chapters"): chapters 7, 8 and 10, in the stead of the Train, the Ship and the Hotel
+  (`_withTwins` in `bookSettings`); for a few hours the Ocean Liner had the Cats book's
+  chapter 6.
+- Ended 2026-12-12 (owner): out of every pack before bravo, to come back in a fourth mode,
+  History, after it (GEN-095).

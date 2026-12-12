@@ -96,8 +96,9 @@ void main() {
     final table = jsonDecode(
       File('$folder/place_tops.json').readAsStringSync(),
     ) as Map<String, dynamic>;
-    // 34 since the three Vintage places of 2026-12-11 (31 before).
-    expect(places.toSet().length, 34);
+    // 34 with the three Vintage places from 2026-12-11 to 2026-12-12; 31
+    // before and since (GEN-095).
+    expect(places.toSet().length, 31);
     for (final id in places) {
       final file = File('$folder/$id.png');
       // A copy in another period with no strip of its own shows its base's

@@ -678,7 +678,10 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   'park bench': true, 'long desk': true, 'bamboo': false, 'waterfall': false,
   // The kinds of the Train and the Hotel, which came to Cats mode with the
   // Vintage places on 2026-12-11 (the Steam Train, the Grand Hotel; owner,
-  // by multiple choice: "Detective and Cats"). An agent's reading by the
+  // by multiple choice: "Detective and Cats") and left it the same day (no
+  // Vintage place in Cats; again 2026-12-12: "the Steam Train and Grand
+  // Hotel do NOT belong in Cats"): they stand in no Cats place today and
+  // decide nothing (GEN-095). An agent's reading by the
   // rule of thumb above, open for the owner: the seats, berths and sacks a
   // cat curls up on; the suitcase and the luggage rack a top it sits on; the
   // pine tree and the fallen tree as the tree and the log; the dining table,

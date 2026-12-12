@@ -829,23 +829,19 @@ will tell you when the release happens"): the books and the app show the same gr
 
 | Book | Chapters | Cases | Levels |
 |---|---|---|---|
-| Detective | the 12 everyday places; since 2026-12-11 the Steam Train, the Ocean Liner and the Grand Hotel in the chapters of the Train, the Ship and the Hotel | 60 | 2 very easy chapters (4x4, one 5x5), 3 easy (5x5, 6x6), 3 normal (6x6, 7x7), 2 hard (7x7, 8x8), 2 expert (8x8, 9x9, one "no touching", one liar) |
+| Detective | the 12 everyday places (from 2026-12-11 to 2026-12-12 the Steam Train, the Ocean Liner and the Grand Hotel had the chapters of the Train, the Ship and the Hotel) | 60 | 2 very easy chapters (4x4, one 5x5), 3 easy (5x5, 6x6), 3 normal (6x6, 7x7), 2 hard (7x7, 8x8), 2 expert (8x8, 9x9, one "no touching", one liar) |
 | Cats and mouse | the cats' own twelve places (`catSettings`, since 2026-12-03; no Vintage place, 2026-12-11) | 60 | the same plan, other cases |
 
-**The Vintage places take three chapters (owner, 2026-12-11, by multiple choice: "Replace
-three chapters").** The books keep twelve chapters. The Train, the Ship and the Hotel step
-out, and their Vintage twins (GEN-095, docs/Settings.md, "The Vintage places") take their
-chapters, in the same place in the book: the Detective book's chapters 7, 8 and 10 are the
-Steam Train, the Ocean Liner and the Grand Hotel. The Cats book keeps its own twelve: no
-Vintage place is a Cats place (owner, the same day: "We shouldn't have cats neither in the
-Ocean Liner, nor the train, nor the hotel"; for a few hours the Ocean Liner had taken the
-Cats book's chapter 6). `bookSettings` (`lib/gen/gen_book.dart`) builds the Detective list
-from its twelve places of today (`todaySettings`), each place with a twin (`vintageTwins`)
-in its twin's stead; the Detective packs' own rotation goes round all fifteen. *The codes:* a book slot's id (`book-detective-07-61`) names its book, chapter
-and number, never its place, so every slot keeps its id and its code (GEN-082: a code names
-its slot); only the case behind it is made again, in its new place, as on every
-regeneration. A chapter whose copy has no strip of its own is headed by its base's
-(book.json's `strip`, `place_strip` in `tool/make_book.py`).
+**No Vintage chapter since 2026-12-12.** From 2026-12-11 (owner, by multiple choice:
+"Replace three chapters") the Detective book's chapters 7, 8 and 10 were the Steam Train,
+the Ocean Liner and the Grand Hotel; on 2026-12-12 the owner took the three Vintage places
+out of every pack before bravo, to come back in a fourth mode, History, after it (GEN-095).
+`bookSettings` (`lib/gen/gen_book.dart`) gives the Detective book its twelve places of
+today (`todaySettings`) and the Cats book the cats' own twelve (`catSettings`; no Vintage
+place was ever a Cats chapter but for a few hours on 2026-12-11). *The codes:* a book
+slot's id (`book-detective-07-61`) names its book, chapter and number, never its place, so
+every slot keeps its id and its code (GEN-082: a code names its slot); only the case behind
+it is made again, in its new place, as on every regeneration.
 | Christmas | the 12 Christmas places, one per chapter (four, each three times, until 2026-12-03) | 60 | the detective book's plan case for case, 4x4 to 9x9 |
 
 **120 cases a book, ten a chapter, up to Hard, since 2026-12-09** (owner: "In total

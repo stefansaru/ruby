@@ -3054,3 +3054,28 @@ straight staff counters lie only across; and a standing rule, "the books must ma
   expert 90, huge 102, Christmas 352, Cats 528), 157 of them book cases (Detective 61, Cats
   54, Christmas 42; the two that held a waterfall, book-cat-03-23 and book-detective-11-106,
   among them). The books' case lists made again (`tool/make_book_cases.dart`).
+
+## The Vintage places parked for History (2026-12-12)
+
+Owner, 2026-12-12: "the Steam Train and Grand Hotel do NOT belong in Cats" (the answer to
+the open question of DONE.md section 18), widened the same day: all three Vintage places
+(the Steam Train, the Ocean Liner, the Grand Hotel) leave every pack before bravo, Detective
+too, and come back later in a new fourth mode, History, after bravo.
+
+- **Data:** the Cats half was already in force (commit 75908b1, 2026-12-11: no Vintage
+  place in `catSettings`). `settings` is the twelve places of today (`todaySettings`);
+  `vintagePlaces` moved into `allSettings` (`lib/data/christmas.dart`), so `findSetting`,
+  the floors and every rule of a place still reach the copies; `bookSettings('detective')`
+  is the twelve of today (`_withTwins` gone; `vintageTwins` kept for History).
+  `lib/data/vintage.dart` and `assets/art/vintage/` unchanged. The cat table's rows for the
+  Train's and the Hotel's kinds stand in no Cats place (a comment in `lib/data/cats.dart`).
+- **Tests:** the counts of places and rooms in the packs back to 12 / 31 / 231, the book's
+  chapter list, the Vintage rooms out of the pack-wide room lists, no Steam Train case in a
+  pack (`vintage_test`, `modes_test`, `gen_test`, `mapping_test`, `book_plan_test`,
+  `place_tops_test`).
+- **Docs:** GEN-095 amended, docs/Settings.md "The Vintage places", docs/features/Books.md,
+  docs/History.md, DONE.md section 18, TODO.md.
+- **Packs:** the Detective packs made again, 850 of 1200 cases changed (tutorial 147, easy
+  126, normal 132, hard 141, expert 152, huge 152), 30 of them book cases (the Detective
+  book's chapters 7, 8 and 10); Cats and Christmas unchanged. The books' case lists made
+  again (`tool/make_book_cases.dart`); the books themselves wait (owner).

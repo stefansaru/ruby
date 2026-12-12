@@ -151,18 +151,16 @@ const int bookChapters = 12;
 /// book"); since 2026-12-02 it has twelve places (GEN-061), one a
 /// chapter.
 ///
-/// The Vintage places take their bases' chapters (owner, 2026-12-11, by
-/// multiple choice: "Replace three chapters"): the books keep twelve
-/// chapters, and the Train, the Ship and the Hotel step out for the Steam
-/// Train, the Ocean Liner and the Grand Hotel in the Detective book. The
-/// Cats book keeps its own twelve: no Vintage place is a Cats place (owner,
-/// the same day: "We shouldn't have cats neither in the Ocean Liner, nor
-/// the train, nor the hotel"). A chapter's slots keep their ids, and so
-/// their codes (GEN-082): a code names its slot, whatever the slot's place.
+/// The Vintage places took their bases' chapters in the Detective book
+/// from 2026-12-11 (owner, by multiple choice: "Replace three chapters")
+/// until 2026-12-12, when they left every pack, parked for the History mode
+/// (GEN-095): the Detective book has the twelve places of today again, the
+/// Cats book its own twelve. A chapter's slots keep their ids, and so their
+/// codes (GEN-082): a code names its slot, whatever the slot's place.
 List<SettingDef> bookSettings(String book) {
   switch (book) {
     case 'detective':
-      return _withTwins(todaySettings);
+      return todaySettings;
     // The cats' own places, as the Cats pack has them (owner, 2026-12-03,
     // TODO 215; GEN-061): until then the cat book went round the Detective
     // places in another order.
@@ -176,16 +174,6 @@ List<SettingDef> bookSettings(String book) {
   }
   throw ArgumentError.value(book, 'book', 'one of ${books.join(', ')}');
 }
-
-/// [places] with each place that has a Vintage twin ([vintageTwins]) in
-/// its twin's stead, in the same order.
-List<SettingDef> _withTwins(List<SettingDef> places) => <SettingDef>[
-  for (final s in places)
-    if (vintageTwins[s.id] case final String twin)
-      vintagePlaces.firstWhere((SettingDef v) => v.id == twin)
-    else
-      s,
-];
 
 /// Every slot of [book], in the generator's order (the order played, chapter
 /// by chapter; the printed page order may move a one-page case before a

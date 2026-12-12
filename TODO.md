@@ -786,11 +786,11 @@ in docs/History.md). Every item named here says what is left.
   says it). **Built 2026-12-11** (GEN-095; `lib/data/vintage.dart`, docs/Settings.md "The
   Vintage places"): the three as copies of their bases (`periodCopy`, `SettingDef.base`),
   named in every language (agent drafts), Vintage in `periods.dart`, after the twelve of
-  today in Detective and Cats (fifteen each), the old drawings they use copied into
-  `assets/art/vintage/`; every pack made again. **What is left:** their own place strips
-  (they show their bases'), Vintage floors, table tops and light (none chosen yet), and
-  the owner's word on the questions of DONE.md section 18 (the Steam Train and the Grand
-  Hotel in Cats; the cat table's rows for the train's and hotel's kinds).
+  today in Detective mode (fifteen; in Cats for a few hours only), the old drawings they
+  use copied into `assets/art/vintage/`; every pack made again. **Parked 2026-12-12**
+  (owner): out of every pack before bravo, back in the History mode after it (the ruling
+  at the end). **What is left, for History:** their own place strips (they show their
+  bases'), and Vintage floors, table tops and light (none chosen yet).
 - **Book codes and the books (owner, 2026-12-11, by multiple choice):** a code names its
   **book slot** (kept, as built in 342; the book and the app built from the same packs);
   the book PDFs are rebuilt **later**, when the grids settle.
@@ -1968,3 +1968,13 @@ in docs/History.md). Every item named here says what is left.
   ruled (Set A): corner counter -> kitchen corner counter; sales counter -> till counter;
   service counter -> service desk; serving counter -> canteen counter; shop counter stays. In
   every language (agent drafts), the art and prompts renamed with them.
+  - **Done 2026-12-12 (the Cats half, widened by the owner the same day: all three Vintage
+    places out of every pack before bravo, to return in the History mode after it):** the
+    Cats half was already in force since the amendment of 2026-12-11 (commit 75908b1);
+    now `settings` is the twelve places of today and the Detective book has the Train, Ship
+    and Hotel chapters back (`bookSettings`); the copies stay in `allSettings`,
+    `lib/data/vintage.dart` and `assets/art/vintage/`, in no pack. Detective packs made again
+    (850 of 1200 cases: tutorial 147, easy 126, normal 132, hard 141, expert 152, huge 152;
+    30 Detective book cases among them, chapters 7, 8 and 10); Cats and Christmas unchanged.
+    The books wait. GEN-095 amended, docs/Settings.md, docs/features/Books.md, DONE.md
+    section 18, DoneLog, History. The image metadata stays open.
