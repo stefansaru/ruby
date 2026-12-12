@@ -97,6 +97,9 @@ mixin FrBook on WordingBase, FrCommon {
     // The copyright page (owner, 2026-12-10, TODO 298). Agent draft, read
     // by nobody fluent; the font and holder names stay as in English.
     BookLine.firstEdition => 'Première édition, {year}',
+    // Agent draft (2026-12-12), read by nobody fluent.
+    BookLine.appVersion =>
+      'Les enquêtes correspondent à la version {version} de l’app.',
     BookLine.rights => '© {year} Jini Solutions. Tous droits réservés.',
     BookLine.noCopy =>
       'Sauf dans les cas autorisés par la loi, aucune partie de ce livre ne '

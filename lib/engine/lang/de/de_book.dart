@@ -103,6 +103,8 @@ mixin DeBook on WordingBase, DeCommon {
     // The copyright page (owner, 2026-12-10, TODO 298). Agent draft, read
     // by nobody fluent; the font and holder names stay as in English.
     BookLine.firstEdition => 'Erste Auflage, {year}',
+    // Agent draft (2026-12-12), read by nobody fluent.
+    BookLine.appVersion => 'Die Fälle entsprechen Version {version} der App.',
     BookLine.rights => '© {year} Jini Solutions. Alle Rechte vorbehalten.',
     BookLine.noCopy =>
       'Soweit gesetzlich nicht anders erlaubt, darf kein Teil dieses Buches '

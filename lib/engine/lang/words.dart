@@ -170,6 +170,14 @@ enum BookLine {
   /// "First edition, {year}".
   firstEdition,
 
+  /// The version of the app whose cases the book prints (owner,
+  /// 2026-12-12: "the books must match the app ... and should reference the
+  /// compatible app version at the time of their release"; docs/features/
+  /// Books.md). The book maker puts pubspec.yaml's version in place of
+  /// {version}. PROPOSED COPY: "The cases match version {version} of the
+  /// app."
+  appVersion,
+
   /// "© {year} Jini Solutions. All rights reserved."
   rights,
 

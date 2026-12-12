@@ -152,7 +152,7 @@ void main() {
           // (owner, 2026-12-08; test/lang/book_words_test.dart checks both).
           // The book code's line keeps "{code}" (2026-12-09); the stuck
           // tip "{page}" and the copyright page's lines "{year}"
-          // (2026-12-10, TODO 296 and 298).
+          // (2026-12-10, TODO 296 and 298), and "{version}" (2026-12-12).
           var printed = line;
           for (final mark in switch (s.kind) {
             'bookLine pagesRange' => const <String>['{from}', '{to}'],
@@ -160,6 +160,7 @@ void main() {
             'bookLine stuckApp' => const <String>['{page}'],
             'bookLine firstEdition' ||
             'bookLine rights' => const <String>['{year}'],
+            'bookLine appVersion' => const <String>['{version}'],
             _ => const <String>[],
           }) {
             printed = printed.replaceAll(mark, '');

@@ -101,6 +101,9 @@ mixin EsBook on WordingBase, EsNames {
     // The copyright page (owner, 2026-12-10, TODO 298). Agent draft, read
     // by nobody fluent; the font and holder names stay as in English.
     BookLine.firstEdition => 'Primera edición, {year}',
+    // Agent draft (2026-12-12), read by nobody fluent.
+    BookLine.appVersion =>
+      'Los casos corresponden a la versión {version} de la app.',
     BookLine.rights =>
       '© {year} Jini Solutions. Todos los derechos reservados.',
     BookLine.noCopy =>

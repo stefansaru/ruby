@@ -121,14 +121,21 @@ class KindSpec {
   /// 2026-12-01; owner: "Same name, several shapes"): a fence runs straight
   /// over three squares or turns a corner, a hedge covers two in a line or
   /// three round a corner. The generator chooses per object. The name still
-  /// has one meaning ([sit]) and the same shapes in every place.
+  /// has one meaning ([sit]) and the same shapes in every place. Since
+  /// 2026-12-12 a one-square name may have a long second shape: the
+  /// waterfall, one square or two lying across ([acrossOnly]).
   final Shape? also;
 
   /// Every shape an object of this name can have, [shape] first.
   List<Shape> get shapes => <Shape>[shape, ?also];
 
-  /// Covers more than one square.
+  /// Covers more than one square in its first shape: its drawing is under
+  /// `wide/`. A waterfall (one square first) is not wide, but may stretch.
   bool get wide => shape != Shape.one;
+
+  /// One of its shapes covers more than one square: the generator lays it
+  /// whole by one of its shapes (GEN-046). The waterfall since 2026-12-12.
+  bool get stretches => shapes.any((Shape s) => s != Shape.one);
 
   /// A landmark stands at most once in an area (GEN-045).
   bool get once => landmarks.contains(name);
@@ -277,7 +284,29 @@ const Set<String> backedKinds = <String>{
 /// standing drawings: "no vertical nets please, just use something else
 /// instead"): it lies across only, its standing drawings are gone, and a
 /// court whose room has no row for it takes another of its objects.
-const Set<String> acrossOnly = <String>{'fence', 'bookcase', 'volleyball net'};
+///
+/// The waterfall's second shape since 2026-12-12 (owner: "Make a wider
+/// waterfall too if possible"; of the drafts, the two-square ones lying
+/// across kept beside the one-square ones): two squares lying across only,
+/// a wide fall seen from the front; one running down a column would read
+/// as a stream. Its first shape stays one square.
+///
+/// The six straight counters where staff stand ([behindKinds], GEN-099)
+/// since 2026-12-12 (owner, on a mockup): whoever stands behind a counter
+/// shows over its top only when it lies across; standing, the head sat
+/// over the counter itself. The corner café counter keeps its L.
+const Set<String> acrossOnly = <String>{
+  'fence',
+  'bookcase',
+  'volleyball net',
+  'waterfall',
+  'shop counter',
+  'sales counter',
+  'bar counter',
+  'bank teller counter',
+  'reception desk',
+  'coffee bar',
+};
 
 /// Long objects with one end fixed to the edge of their area, and the
 /// other end free inside it (GEN-050; owner, 2026-12-01, of a diving board
@@ -1060,9 +1089,10 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('h', 'candle', sit: false),
       // Drawn and placed nowhere until 2026-12-11 (owner, by multiple
       // choice; docs/Art.md 12.64): digits, the letters being all in use.
-      // The waterfall a rock cliff with its pool, one square; the bamboo a
-      // clump of canes, two. Both block.
-      KindSpec('0', 'waterfall', sit: false),
+      // The waterfall a rock cliff with its pool, one square, or two lying
+      // across (GEN-046 as amended on 2026-12-12; [acrossOnly]); the bamboo
+      // a clump of canes, two. Both block.
+      KindSpec('0', 'waterfall', sit: false, also: Shape.two),
       KindSpec('1', 'bamboo', sit: false, shape: Shape.two),
     ],
     // A forest along its path (GEN-090 as amended on 2026-12-11; the audit,
@@ -1617,9 +1647,10 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // Drawn and placed nowhere until 2026-12-11 (owner, by multiple
       // choice; docs/Art.md 12.64): digits, the letters being all in use.
       // The park bench of green slats, three squares, one sits on it; the
-      // waterfall one square and the bamboo two, both block.
+      // waterfall one square or two lying across (GEN-046 as amended on
+      // 2026-12-12) and the bamboo two, both block.
       KindSpec('1', 'park bench', sit: true, shape: Shape.three),
-      KindSpec('2', 'waterfall', sit: false),
+      KindSpec('2', 'waterfall', sit: false, also: Shape.two),
       KindSpec('3', 'bamboo', sit: false, shape: Shape.two),
     ],
     // A park along its path (GEN-090 as amended on 2026-12-11; the audit of

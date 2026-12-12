@@ -86,6 +86,16 @@ board; the view picks the board's scale so an art pixel is 1 or 2 screen pixels,
 - **Owner's notes per kind** (go into each kind's prompt):
   - the round rug: blue and green, never concentric red and cream rings (owner, 2026-12-12: "it
     looks like a target").
+  - the waterfall (owner, 2026-12-12): one square (new v3, v4, the rocks round it whole) or two
+    squares lying across only (new lying v1, v2; GEN-046 as amended the same day), all animated.
+    The old v1, the cliff at the side, only where the waterfall is beside an area's separator
+    line or a wall (owner: "old v1 only if it's adjacent to an area separator line / wall"),
+    since its cliff then stands against that line; the game chooses among the variants by that
+    rule when the new drawings land in assets.
+  - the six straight counters where staff stand (shop, sales and bar counters, bank teller
+    counter, reception desk, coffee bar) need no standing drawings: they lie only across since
+    2026-12-12 (owner, on a mockup: whoever stands behind shows over the top only across;
+    GEN-046, GEN-099). Their drawings lying across, and the corner café counter's L, only.
 - Counters leave room for a person behind them (GEN-099): the open side faces away from the room's
   door.
 - Objects of one place are generated together (one call, section 6) so they share a hand.

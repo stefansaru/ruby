@@ -303,29 +303,44 @@ void main() {
         final mine = k.shapes.map((Shape x) => x.name).join(',');
         expect(shapesOf.putIfAbsent(k.name, () => mine), mine, reason: k.name);
         expect(sitOf.putIfAbsent(k.name, () => k.sit), k.sit, reason: k.name);
-        // A second shape is another shape, and of a long object.
+        // A second shape is another shape, and long: of a long object, or
+        // of a one-square one that may stretch (the waterfall, since
+        // 2026-12-12).
         if (k.also != null) {
           expect(k.also, isNot(k.shape), reason: k.name);
-          expect(k.wide && k.also != Shape.one, isTrue, reason: k.name);
+          expect(k.stretches && k.also != Shape.one, isTrue, reason: k.name);
         }
       }
     }
-    // A hedge covers two squares in a line or three round a corner;
-    // nothing else has two shapes. A fence runs straight, and only across
+    // A hedge covers two squares in a line or three round a corner, a
+    // waterfall one square or two across; nothing else has two shapes. A fence runs straight, and only across
     // (GEN-046 as amended on 2026-12-03; owner: "Hedge instead"): until
     // then it turned corners too. The bookcase lies only across since
     // 2026-12-11 (owner: "Never stand it"), the volleyball net since
-    // 2026-12-12 (owner: "no vertical nets please").
+    // 2026-12-12 (owner: "no vertical nets please"). The waterfall is one
+    // square, or two lying across since 2026-12-12 (owner: "Make a wider
+    // waterfall too if possible").
     expect(objectShapes('fence'), <Shape>[Shape.three]);
-    expect(acrossOnly, <String>{'fence', 'bookcase', 'volleyball net'});
+    // The six straight counters where staff stand since 2026-12-12 (owner:
+    // the head of whoever is behind shows over the top only across).
+    expect(acrossOnly, <String>{
+      'fence',
+      'bookcase',
+      'volleyball net',
+      'waterfall',
+      ...behindKinds.difference(<String>{'corner cafe counter'}),
+    });
+    expect(acrossOnly, isNot(contains('corner cafe counter')));
     expect(objectShapes('hedge'), <Shape>[Shape.two, Shape.ell]);
+    expect(objectShapes('waterfall'), <Shape>[Shape.one, Shape.two]);
+    expect(objectSquareCounts('waterfall'), <int>[1, 2]);
     expect(
       <String>{
         for (final s in allSettings)
           for (final k in s.kinds)
             if (k.also != null) k.name,
       },
-      <String>{'hedge'},
+      <String>{'hedge', 'waterfall'},
     );
     expect(objectSquareCounts('fence'), <int>[3]);
     expect(objectSquareCounts('hedge'), <int>[2, 3]);

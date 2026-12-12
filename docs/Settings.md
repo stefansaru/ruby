@@ -257,7 +257,7 @@ owner: "the generated vertical fences look like railroad tracks. In case of fenc
 bushes we should have an L-shape too i guess"; the ruling: "Same name, several shapes".
 A **fence** was three squares in a line or three round a corner until 2026-12-03; since
 then it is three in a line lying across only (`acrossOnly` in `lib/data/settings.dart`;
-below; the bookcase too since 2026-12-11, the volleyball net since 2026-12-12). A **hedge** is two squares in a line or three round a corner (`KindSpec.also`). The generator chooses per
+below; the bookcase too since 2026-12-11, the volleyball net since 2026-12-12). A **hedge** is two squares in a line or three round a corner (`KindSpec.also`); a **waterfall** one square, or two lying across (since 2026-12-12, below). The generator chooses per
 object among the shapes that fit. A statement says "beside a fence" whichever it is, and
 a name is still to be on or blocks, and has the same shapes, in every place. The corner
 forms are drawn (`wide/fence_ne1.png` ..., `docs/Art.md` section 12.9); the straight
@@ -285,6 +285,20 @@ above standing up and down does not read as a bookcase.
 please, just use something else instead"): it lies only across (`acrossOnly`, GEN-046),
 its two standing drawings (`wide/volleyball_net_v1.png`, `_v2.png`) went, and a room with
 no row for it takes another of its objects.
+
+**The waterfall is one square or two lying across** (owner, 2026-12-12: "Make a wider
+waterfall too if possible"; of the PixelLab drafts, the one-square and the two-square
+lying ones kept): its first shape stays one square, its second (`KindSpec.also`) is two
+squares in a line that lie only across (`acrossOnly`, GEN-046), in the Forest's Lake and
+the Park's Pond, so in Cats mode too. *Why:* a wide fall reads as a waterfall seen from
+the front, one running down a column as a stream. Until its two-square drawings reach
+`assets/`, the grid lays the one-square drawing over both squares.
+
+**The straight counters where staff stand lie only across** (owner, 2026-12-12, on a
+mockup): the shop, sales and bar counters, the bank teller counter, the reception desk and
+the coffee bar (`acrossOnly`, GEN-046, GEN-099). *Why:* whoever stands behind a counter shows
+over its top only when it lies across; standing, the head sat over the counter itself. The
+corner café counter keeps its L.
 
 **Every one of them is drawn** (since the night of 2026-12-01, `docs/Art.md` sections 12.6
 to 12.12): each way it lies, across, down or round a corner, has a drawing of its own in
@@ -758,7 +772,7 @@ see docs/process/DoneLog.md (2026-12-11, more22).
 | big rock | v | no | 2 in a line |
 | campfire | x | no | 1 |
 | stalagmites | y | no | 2 in a line |
-| waterfall | 0 | no | 1 |
+| waterfall | 0 | no | 1, or 2 lying across (since 2026-12-12) |
 | bamboo | 1 | no | 2 in a line |
 
 **The objects drawn and placed on 2026-12-11** (owner, by multiple choice: "the waterfall
@@ -1242,7 +1256,7 @@ GEN-073, and it stands with a chair, GEN-072).
 | rock | x | no | 1 |
 | flower bush | y | no | 1 |
 | park bench | 1 | yes | 3 in a line |
-| waterfall | 2 | no | 1 |
+| waterfall | 2 | no | 1, or 2 lying across (since 2026-12-12) |
 | bamboo | 3 | no | 2 in a line |
 
 **The objects drawn and placed on 2026-12-11** (owner, by multiple choice: "the park bench

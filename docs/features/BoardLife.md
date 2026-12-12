@@ -247,6 +247,12 @@ Detective redraw and the new board"). Tests: `test/widgets/board_ground_test.dar
   a period long moves down each column of its water pixels (light blues, never the rocks or the
   foam), a quarter period a frame, the columns a little out of step. A board with a waterfall
   or a fountain is drawn every 40 ms while it lives.
+  Its drawings (owner, 2026-12-12): one square, or two lying across since that day (GEN-046);
+  until the two-square drawings reach `assets/` the one-square drawing is laid over both squares,
+  still (`Art.long`). When the new drawings land, the old v1, the cliff at the side, is used
+  only where the waterfall is beside an area's separator line or a wall (owner: "old v1 only if
+  it's adjacent to an area separator line / wall"); elsewhere the new ones (docs/ArtSpecPixelLab.md
+  section 4).
 - **Tops on blank tables** ("leave the table empty and generate the plates to be placed on top of
   the generic table"; "The counter should be generic"; TODO 332): a kind of `tableKinds` with a
   blank drawing (`objects/<name>_blank`, or `wide/<name>_<way>1_blank`, else the first way's

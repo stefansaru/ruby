@@ -102,6 +102,8 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
     // by nobody fluent; the font and holder names stay as in English.
     // Portugal says the edition, the rights and the fonts the same.
     BookLine.firstEdition => 'Primeira edição, {year}',
+    // Agent draft (2026-12-12), read by nobody fluent.
+    BookLine.appVersion => 'Os casos correspondem à versão {version} do app.',
     BookLine.rights => '© {year} Jini Solutions. Todos os direitos reservados.',
     BookLine.noCopy =>
       'Exceto nos casos previstos em lei, nenhuma parte deste livro pode ser '
@@ -460,6 +462,8 @@ String? ptPtBookLine(BookLine line) => switch (line) {
     'Imprime as páginas que quiseres, quantas vezes quiseres.',
   BookLine.promoAtBack => 'Todas as soluções no fim',
   BookLine.appCode => 'Código para a app {code}',
+  // Agent draft (2026-12-12), read by nobody fluent.
+  BookLine.appVersion => 'Os casos correspondem à versão {version} da app.',
   // Agent drafts (2026-12-10, TODO 296 and 298), read by nobody fluent.
   BookLine.stuckApp =>
     'Na app, uma pista guia-te pelo caso na grelha, passo a passo, com o '

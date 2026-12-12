@@ -673,10 +673,21 @@ class Art {
       return null;
     }
     final first = inPeriod(base, period);
+    if (first == null) {
+      // A name whose first shape is one square and whose second is long
+      // (the waterfall, two squares lying across since 2026-12-12, GEN-046)
+      // until its long drawings arrive (`awaitedLong` in art_test): its
+      // one-square drawing laid over its squares, never turned.
+      if (way != Lie.h || objectShapes(kind).firstOrNull != Shape.one) {
+        return null;
+      }
+      final single = object(kind, 0, period);
+      return single == null
+          ? null
+          : LongArt(single, 0, name: objectName(kind, 0, period));
+    }
     // The first drawing lies across, so its length is its width.
-    return first == null
-        ? null
-        : LongArt(first, way.turns, flipX: flip, name: base);
+    return LongArt(first, way.turns, flipX: flip, name: base);
   }
 
   /// The token of the silent piece in the story of [mode]: the drawing of

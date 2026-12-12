@@ -99,6 +99,8 @@ mixin PlBook on WordingBase, PlNames, PlStory {
     // The copyright page (owner, 2026-12-10, TODO 298). Agent draft, read
     // by nobody fluent; the font and holder names stay as in English.
     BookLine.firstEdition => 'Wydanie pierwsze, {year}',
+    // Agent draft (2026-12-12), read by nobody fluent.
+    BookLine.appVersion => 'Sprawy odpowiadają wersji {version} aplikacji.',
     BookLine.rights => '© {year} Jini Solutions. Wszelkie prawa zastrzeżone.',
     BookLine.noCopy =>
       'Z wyjątkiem przypadków dozwolonych przez prawo żadna część tej '
