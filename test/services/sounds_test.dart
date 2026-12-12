@@ -71,6 +71,8 @@ void main() {
         'christmas_bell', 'detective_sting',
         // The motions (owner, 2026-12-04, night; APP-UX-020).
         'door_land', 'board_land', 'sparkle',
+        // A tapped critter (owner, 2026-12-12).
+        'critter',
       ],
     );
     // The converter reads the names from the same file.
@@ -150,6 +152,8 @@ void main() {
         // 0.7 until 2026-12-07: three at once clipped (APP-UX-030).
         Sfx.doorLand => 0.5,
         Sfx.boardLand => 0.5,
+        // A tapped critter's tiny chirp (owner, 2026-12-12).
+        Sfx.critter => 0.5,
         _ => 1.0,
       };
       expect(heard.volumes[i], own, reason: sfx.file);

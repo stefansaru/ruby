@@ -83,7 +83,12 @@ enum Sfx {
   /// the cap of [AudioSounds.atOnce] ([uncapped]).
   doorLand('door_land', volume: 0.5, voices: 3, uncapped: true),
   boardLand('board_land', volume: 0.5, voices: 16, uncapped: true),
-  sparkle('sparkle');
+  sparkle('sparkle'),
+
+  /// A critter of the board tapped: a tiny chirp at half its loudness and
+  /// the tick of a tap (owner, 2026-12-12: "a tapped critter reacts a
+  /// little (a hop or flap, a tiny sound; the switches respected)").
+  critter('critter', volume: 0.5, buzz: Buzz.tick);
 
   const Sfx(
     this.file, {

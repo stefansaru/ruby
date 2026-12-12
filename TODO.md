@@ -2083,3 +2083,13 @@ in docs/History.md). Every item named here says what is left.
     Translations: apply every proposed fix of the audit (es, ro, de, it, fr, pt-PT); the unclear
     ones (pl "pan / pani" for elves and reindeer, de "auf dem Teich / See", pt-PT "na Plataforma
     2") go to ChatGPT and Gemini and change only where both agree.
+  - [x] **Done 2026-12-12 (worktree agent):** the drop-ins (scene frames per variant, the
+    water's frames, the critters, the 2x banners, the screens, doors and mode tops;
+    `tool/pixellab/install_dropins.py`, docs/Art.md 14) and their code: the critters of every
+    place (`critters.dart`: now and then, scurry off, a hop and a chirp when tapped, 1.5 x,
+    none of Cats' finds in Cats, hiding in the rain, reduce motion), the drawn water, the
+    seesaw tilting only when ridden with its riders lifted, the lantern and candle tops'
+    light and flicker, the coffees (renamed from salt and pepper) steaming, the ski lift's
+    sway, every scene at its pace (docs/features/BoardLife.md 14). Not done: the 10 floors
+    and the 45 standing objects (another agent), the ants, the History critters, the waterfall
+    lying across, the spinning top. Pictures in output/scratch/more58/. To see on the phone.

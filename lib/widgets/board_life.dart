@@ -22,11 +22,15 @@ import 'package:flutter/scheduler.dart';
 
 import '../data/christmas.dart' show floorOf;
 import '../data/settings.dart' show lightKinds;
+import '../data/table_tops.dart';
 import '../engine/model.dart';
 import '../engine/objects.dart';
 import '../engine/wording.dart' show Mode;
+import 'critters.dart';
 import 'grid_light.dart';
 import 'station_paint.dart' show StationPlan;
+
+export 'critters.dart';
 
 /// Whether a board may come alive at all. The app turns it on when it
 /// starts (`main`); a test that does not leaves every board still, so that
@@ -357,37 +361,87 @@ double? glintAt(int square, double? t) {
   return local < 0.4 ? local / 0.4 : null;
 }
 
+/// The seesaw's kind: its tilt frames play only while someone stands on
+/// it, and its riders rise and fall with them (owner, 2026-12-12: "persons
+/// standing on seesaws should bob up and down together with the seesaw").
+const String seesawKind = 'seesaw';
+
+/// How far the left end (lying across) or the far end (standing down) of a
+/// seesaw rises in each of its eight tilt frames, in art pixels of the grid
+/// of 64 (sprites/pixellab/anim/seesaw_ends.json, the same for its four
+/// drawings): level, between, that end down, between, level, between, that
+/// end up, between. The other end moves against it.
+const List<int> seesawEndLift = <int>[0, -2, -5, -2, 0, 2, 5, 2];
+
+/// The tops that give light, glowing and flickering as a candle does
+/// (owner, 2026-12-12, review 2: "make sure this emits light effect too
+/// with a small animation"): the lantern and the candles.
+const Set<String> lightTops = <String>{'lantern', 'candle', 'narrow_candle'};
+
+/// How long a frame of the drawn scenes lasts, in milliseconds, by kind
+/// (docs/features/BoardLife.md, section 14; PixelLab drew most at 150): a
+/// gentle sway for the plants, a quicker flutter for cloth, a slow swing.
+/// A kind not here plays at 200.
+const Map<String, int> frameMs = <String, int>{
+  'fountain': 160,
+  'chocolate fountain': 160,
+  'waterfall': 150,
+  'swing': 180,
+  'reeds': 220,
+  'beach grass': 220,
+  'flower bed': 220,
+  'flower stall': 220,
+  'palm': 240,
+  'tent': 170,
+  'umbrella': 160,
+  'deckchair': 170,
+  'washing line': 170,
+  'stall': 170,
+  'kiosk': 180,
+  'clock': 250,
+  'ship wheel': 200,
+  'washer': 120,
+  'wrapping table': 200,
+  'ski lift': 220,
+  'seesaw': 300,
+  'steam': 180,
+};
+
+/// The kinds whose frames play once now and then, every 4 to 8 s, rather
+/// than round and round: a tail's swish, a duck's dip, a pom-pom's swing,
+/// a diving board's spring (their frame, in milliseconds).
+const Map<String, int> frameEvents = <String, int>{
+  'duck': 120,
+  'cat bed': 180,
+  'cat tree': 180,
+  'cow': 150,
+  'pig': 150,
+  'diving board': 120,
+};
+
 /// Which drawn frame of [count] (`<name>_f1.png`, `_f2`...) shows at [t] on
-/// [square], by the guide's timings for [kind]: a fountain 160 ms a frame
-/// and a waterfall 150, looping; a flame ([fireKinds]: the candle's
+/// [square], by the timings for [kind]: a flame ([fireKinds]: the candle's
 /// `candle_f1`...) at random, 80 to 240 ms a frame, unevenly, never the
 /// same frame twice running ([flameFrameAt]; owner, the second phone review
 /// of 2026-12-11: "the flame should have 2-3 frames that change randomly
-/// and look like fire"); the duck dips (its second
-/// frame) 600 ms every 4 to 8 s; a cat's tail flicks (180 ms a frame)
-/// every 4 to 8 s; anything else (a flag) 200 ms a frame, looping. Still:
-/// the first.
+/// and look like fire"); the kinds of [frameEvents] once through every 4
+/// to 8 s (a duck of two frames dips 600 ms); any other in order, looping,
+/// at its [frameMs] (a fountain 160 ms a frame, a waterfall 150; 200 for a
+/// kind not listed). Still: the first.
 int drawnFrameAt(String kind, int square, int count, double? t) {
   if (t == null || count <= 1) return 0;
   if (fireKinds.contains(kind)) return flameFrameAt(square, count, t);
-  int loop(int ms) => (t * 1000 / ms).floor() % count;
-  double every(int salt) {
-    final period = 4 + 4 * unitOf(mix(square, salt));
-    return (t + unitOf(mix(square, salt + 1)) * period) % period;
+  final event = frameEvents[kind];
+  if (event != null) {
+    final period = 4 + 4 * unitOf(mix(square, 0xCA));
+    final local = (t + unitOf(mix(square, 0xCB)) * period) % period;
+    // A two-frame dip holds its second frame 600 ms.
+    final at = count == 2
+        ? (local < 0.6 ? 1 : 0)
+        : (local * 1000 / event).floor();
+    return at < count ? at : 0;
   }
-
-  switch (kind) {
-    case 'fountain':
-      return loop(160);
-    case 'waterfall':
-      return loop(150);
-    case 'duck':
-      return every(0xD0) < 0.6 ? 1 : 0;
-    case 'cat bed' || 'cat tree':
-      final at = (every(0xCA) / 0.18).floor();
-      return at < count ? at : 0;
-  }
-  return loop(200);
+  return (t * 1000 / (frameMs[kind] ?? 200)).floor() % count;
 }
 
 /// The weather of a case (owner, 2026-12-11, by multiple choice: "by
@@ -485,25 +539,6 @@ List<int> openSquares(CaseDef c, int gridIndex, [Map<int, Shade>? levels]) {
   ];
 }
 
-/// A creature that visits the plants outdoors (owner, 2026-12-11: "birds,
-/// insects, snails"; docs/ArtStyle.md 11). Its drawings are
-/// `assets/art/life/<file>_f1.png`... (AI drafts of 2026-12-11, round 3 of
-/// the pilot; the bee is to be redrawn with a dark middle stripe, owner on
-/// round 3).
-enum Critter {
-  sparrow('bird', 3),
-  butterfly('butterfly', 2),
-  bee('bee', 2),
-  snail('snail', 2);
-
-  const Critter(this.file, this.frames);
-  final String file;
-  final int frames;
-
-  /// The drawing of frame [n] (from 0) under `assets/art/`.
-  String drawing(int n) => 'life/${file}_f${n + 1}';
-}
-
 /// A place a creature may come: a square of a plant outdoors.
 typedef LifeSpot = ({Critter kind, int square, int area});
 
@@ -519,15 +554,22 @@ typedef CritterAt = ({
   double alpha,
 });
 
-/// When and where the creatures come on one grid of one case. At most one
-/// an area at a time and three a board: the areas with plants are dealt
-/// round three slots, and each slot shows one creature at a time, for 8 to
-/// 20 s, then none for 10 to 30 s. Only outdoors; the snail not on sand.
+/// When and where the creatures come on one grid of one case: one at a
+/// time, a new one every 20 to 40 s, staying a few seconds (owner,
+/// 2026-12-12; [critterVisits]), among the sparrows, butterflies, bees and
+/// snails at their plants outdoors (the snail not on sand) and the place's
+/// own critters (`critterPlaces`) in its mode; and a snail on a hard floor
+/// in a shower. Three slots of visits of 8 to 20 s until 2026-12-12.
 @immutable
 class LifePlan {
   const LifePlan(this.visits);
 
-  factory LifePlan.of(CaseDef c, int gridIndex, [WeatherPlan? weather]) {
+  factory LifePlan.of(
+    CaseDef c,
+    int gridIndex, [
+    WeatherPlan? weather,
+    Mode mode = Mode.detective,
+  ]) {
     final levels = shadeLevels(c);
     if (levels.isEmpty) return const LifePlan(<(LifeSpot, double, double)>[]);
     final byArea = <int, List<LifeSpot>>{};
@@ -611,19 +653,19 @@ class LifePlan {
         ));
       }
     }
-    for (var slot = 0; slot < 3 && slot < areas.length; slot++) {
-      final spots = <LifeSpot>[
-        for (var a = slot; a < areas.length; a += 3) ...byArea[areas[a]]!,
-      ];
-      var at = 0.0;
-      for (var n = 0; at < 7200; n++) {
-        final h = mix(seed, slot * 100000 + n);
-        at += 10 + 20 * unitOf(mix(h, 1));
-        final stay = 8 + 12 * unitOf(mix(h, 2));
-        visits.add((spots[mix(h, 3) % spots.length], at, at + stay));
-        at += stay;
-      }
-    }
+    // The critters, now and then (owner, 2026-12-12; critters.dart): the
+    // four first creatures at their plants and floors, the place's own
+    // critters in their areas, one at a time.
+    visits.addAll(
+      critterVisits(
+        critterLines(c, gridIndex, mode, <LifeSpot>[
+          for (final a in areas) ...byArea[a]!,
+        ]),
+        seed,
+        weather: weather,
+        open: (int square) => levels[c.cells[square].area] == Shade.open,
+      ),
+    );
     return LifePlan(visits);
   }
 
@@ -637,7 +679,7 @@ class LifePlan {
     if (t == null) return const <CritterAt>[];
     return <CritterAt>[
       for (final (spot, from, to) in visits)
-        if (t >= from && t < to) critterAt(spot, t - from, to - t),
+        if (t >= from && t < to) critterNow(spot, t - from, to - t),
     ];
   }
 }
@@ -736,6 +778,9 @@ CritterAt critterAt(LifeSpot spot, double age, double left) {
       final x = 9.0 + (turn ? room - along : along);
       final fade = math.min(1.0, math.min(age, left));
       return _at(spot, steps % 2, Offset(x, 31), turn, fade);
+    default:
+      // The PixelLab critters move by their way ([critterNow]).
+      return _at(spot, 0, const Offset(16, 29), false, 1);
   }
 }
 
@@ -763,11 +808,15 @@ Duration? lifeStep(CaseDef c, Mode mode) {
     for (final x in c.cells)
       if (x.kind >= 0) c.kinds[x.kind].name,
   };
-  if (kinds.any(fireKinds.contains) || kinds.any(fallKinds.contains)) {
+  if (kinds.any(fireKinds.contains) ||
+      kinds.any(fallKinds.contains) ||
+      kinds.any(frameMs.containsKey) ||
+      kinds.any(frameEvents.containsKey) ||
+      _animatedTops(c)) {
     return const Duration(milliseconds: 40);
   }
   for (var g = 0; g < c.grids.length; g++) {
-    if (!LifePlan.of(c, g, WeatherPlan.of(c, mode)).isEmpty) {
+    if (!LifePlan.of(c, g, WeatherPlan.of(c, mode), mode).isEmpty) {
       return const Duration(milliseconds: 40);
     }
   }
@@ -780,6 +829,27 @@ Duration? lifeStep(CaseDef c, Mode mode) {
   }
   return slow ? const Duration(milliseconds: 100) : null;
 }
+
+/// Whether a table of [c] may carry a top with drawn frames (a lantern, a
+/// candle, the coffees: `table_tops.dart`), which plays them.
+bool _animatedTops(CaseDef c) {
+  for (final group in objectsOf(c)) {
+    final first = c.cells[group.first];
+    final kind = c.kinds[first.kind].name;
+    if (!tableKinds.contains(kind)) continue;
+    final room = c.areas[first.area].name;
+    final names = <String>[
+      ...kindTops[kind] ?? tableTops[room] ?? defaultTops,
+      ...narrowKindTops[kind] ?? narrowTops[room] ?? defaultNarrowTops,
+    ];
+    if (names.any(animatedTops.contains)) return true;
+  }
+  return false;
+}
+
+/// The tops drawn with frames (owner, 2026-12-12): the lights' flame and
+/// the coffees' steam.
+const Set<String> animatedTops = <String>{...lightTops, 'narrow_coffees'};
 
 /// The seconds since a board came alive, told to its painter only when a
 /// new frame of its life is due ([step]): the clock of [BoardLife]. Never
@@ -1004,8 +1074,9 @@ void paintSmoke(Canvas canvas, double? t, int square, Rect box, double cell) {
 
 /// The creatures of [plan] at [t], each from its drawing under
 /// `assets/art/life/` ([drawing] null: not drawn, not shown), on the board's
-/// art pixel; never on a square [blocked] says no to (a head stands there,
-/// or a hint's mark).
+/// art pixel, each at its own size ([Critter.pixel]); never on a square
+/// [blocked] says no to (a head stands there, or a hint's mark): one seen
+/// there before scurries off ([stir], [critterFrames]).
 void paintLife(
   Canvas canvas,
   LifePlan plan,
@@ -1013,20 +1084,16 @@ void paintLife(
   ui.Image? Function(String key) drawing,
   Rect Function(int index) rectOf,
   double cell,
-  bool Function(int square, Critter kind) blocked,
-) {
-  final p = cell / gridArt;
-  for (final c in plan.at(t)) {
-    if (blocked(c.square, c.kind)) continue;
-    final image = drawing(c.kind.drawing(c.frame));
-    if (image == null) continue;
-    final r = rectOf(c.square);
-    final foot = r.topLeft + c.foot * p;
-    final dest = Rect.fromLTWH(
-      foot.dx - 16 * p,
-      foot.dy - 32 * p,
-      32 * p,
-      32 * p,
+  bool Function(int square, Critter kind) blocked, [
+  CritterStir? stir,
+]) {
+  for (final (_, c, image) in critterFrames(plan, t, drawing, blocked, stir)) {
+    final dest = critterBox(
+      c,
+      rectOf(c.square),
+      cell,
+      image.width,
+      image.height,
     );
     canvas.save();
     if (c.flip) {

@@ -5206,7 +5206,8 @@ pixel, each at most 10 pixels wide with its contour, on the tops' contract (docs
 32 x 32, centred across, the lowest pixel on row 24), drawn by hand
 (`output/a4/hand/narrow_tops.py`): `tops/narrow_cup` (a cup on its saucer, a handle loop),
 `narrow_vase` (a teal vase with one red flower), `narrow_phone`, `narrow_salt_pepper` (a white
-and a brown shaker), `narrow_plant` (a round plant in a clay pot), `narrow_candle` (on a brass
+and a brown shaker; since 2026-12-12 the PixelLab drawing of two cups, renamed `narrow_coffees`,
+section 14), `narrow_plant` (a round plant in a clay pot), `narrow_candle` (on a brass
 dish, lit), `narrow_mug` (red, a handle loop), `narrow_books` (two books stacked, their pages
 showing). `sizes.json` rows `"group": "top"`. **Left to the view:** pick from them for a narrow
 counter.
@@ -5337,6 +5338,7 @@ water stays painted (its waves and shore).
   stitched) until drawn lighter.
 - Not yet put in (their code is not ready): walls, doors, windows, banners, screens,
   surroundings, critters, scene animations, board life (`life/`: only a first frame each).
+  Since 2026-12-12 the banners, screens, critters and scene animations are in (section 14).
 
 **Seen on the board pictures** (`output/scratch/more56/before`, `after`): objects on their
 squares, heads and looks aligned (hats, glasses, scarves over people and cats), floors
@@ -5355,3 +5357,43 @@ has one drawing (v2 holds a sail, a backpack and an anchor; its edit lost the to
 four pedal boats are set aside as `sprites/pixellab/unused/pedal_boat_as_raft_*.png`, and
 `test/widgets/raft_art_test.dart` fails if the raft's files change or one of them is a pedal
 boat, byte for byte or pixel for pixel.
+## 14. The drop-ins of 2026-12-12 (DRAFTS, awaiting the owner on the phone)
+
+The owner, 2026-12-12: "not all the animations and graphics seems to be in"; ruled the same day:
+the scene animations as drawn frames, the place banners, the screen panels, buttons, tabs and
+paper, the mode doors and tops, and the critters. `tool/pixellab/install_dropins.py` (it reuses
+`install_art.py`'s laying) wrote them, each in `assets/art/sizes.json`, its report in
+`output/pixellab_dropins.json`. The code that plays them: docs/features/BoardLife.md 14.
+
+- **Scene animations** (`sprites/pixellab/anim/<id>_v<n>_f0..fN.png`): for every prompts.json
+  entry with frames, its still (corners/ or raw/) and its frames laid together on the grid of 64
+  (one canvas cut round all of them, so the still and the frames stand alike) and written to the
+  entry's target and `<target>_f1`... (frame f0 is `_f1`; the old frames removed first, 94):
+  swing, reeds (all four corners: the nw and sw from their own drawings, `wide/reeds_nw1`...),
+  flower beds (likewise), tent, umbrella, clock, ship wheel, cow, pig, washer, stall, flower
+  stall, kiosk (and `vintage/objects/kiosk`), cat tree, palm, beach grass, deckchair, diving
+  board, washing line, wrapping table (lying), seesaw, ski lift, chocolate fountain, duck, the
+  flames, fountain and waterfall again, and the tops' lantern, narrow candle and coffees. **Kept
+  still:** the wrapping table standing (71 and 84 of 64 wide). **Not put in:** the spinning top
+  (no kind of that name yet), the waterfall lying across (`waterfall_lying_v*`: no prompts entry;
+  the owner's rule for the old v1 beside a wall is not built), the life drafts' new frames
+  (`life_bird_v2`, `life_duck_v*`, `life_snail_crawl`: the creatures keep their frames).
+- **The water**: `anim/water_anim_v2_f0..f8` to `floors/water_f1..f9` (64 x 64, tile-safe).
+- **The critters**: `sprites/pixellab/critters/<name>.png` to `life/<name>.png` and
+  `anim/critter_<name>_<motion>_f<n>.png` to `life/<name>_<motion>_f<n+1>.png`, as drawn (32 or
+  48 canvases): 28 critters, 61 motions' frames.
+- **The place banners**: `banners/x2/<place>_v1.png` (768 wide) over
+  `ui/place_tops/<place>.png`, all 31; `place_tops.json` given their heights (75 to 116, ratios
+  6.6:1 to 10:1). They are whole scenes, sky and all, where the old strips were cut out.
+- **The screens**: `screens/<id>_v1.png` over `ui/<id>.png` at today's sizes: the ten panels
+  (card, selected, done, hint, solved, button, pressed, tab, selected tab, bar), the paper, the
+  three mode doors and the two mode tops (`top_cat`, `top_christmas_snow`); the button and the
+  pressed button from their v2 (v1's face kept its cream label at 2.98:1, under the 3:1 of
+  APP-UX-012's large labels; v2 3.11:1). `panels.json` is
+  kept: the new frames measured at their middle are no thicker than its insets (the selected
+  tab's bottom row is half-transparent as before).
+- **Renamed**: `tops/narrow_salt_pepper` is `tops/narrow_coffees` (owner, review 2: "these are
+  no longer salt and pepper"); `install_art.py`'s `RENAMES` and `table_tops.dart` follow;
+  prompts.json and sprites/pixellab keep the old id.
+- Seen on the board pictures in `output/scratch/more58/` (`before/`, `after/`, `compare_*.png`,
+  `screens_before_after.png`, `banners_before_after.png`, `water_frames.png`).

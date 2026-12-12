@@ -78,6 +78,7 @@ project, which is the source folder.
 | `door_land` | a door of the main page lands (three in a row) | 0.3 | soft low pop, tiny bounce |
 | `board_land` | an object lands on a new board (up to a dozen in a row) | 0.2 | tiny soft pop |
 | `sparkle` | sparkles burst from the find of a solved case | 0.7 | high shimmer scattered upwards |
+| `critter` | a critter of the board is tapped (since 2026-12-12; owner: "a tiny sound") | 0.5 | two quick high blips, a chirp |
 
 The last three (owner, 2026-12-04, night: "maybe we would need a new popping sound";
 APP-UX-020) are asked very soft and short because they come several at a time; the game
@@ -178,6 +179,7 @@ all twenty-seven files are in `assets/sounds/` (twenty-four since 2026-12-01; `r
   | `door_land` | Each door of the main page as it lands, the first time the page shows (APP-UX-020); not when a tap finished the landing, not with reduced motion. |
   | `board_land` | Each object as it lands while a new board is drawn (APP-UX-020): one click per object, in step (`CaseMotion._boardPops`; owner, 2026-12-07, APP-UX-011; from 2026-12-05 to 2026-12-07 at most one every 250 ms and four a board). |
   | `sparkle` | Once, when the sparkles burst from the find of a solved case (APP-UX-020, `CaseMotion`). |
+  | `critter` | A tap on a critter of the living board (docs/features/BoardLife.md 14), at half its loudness, with the tick of a tap; the tap then goes on to its square. |
 
 - **The switch** is "Sound" in the three-dots menu, on at first, saved (key `sound`).
   Whether it should be on at first start is the owner's question above: it is one word

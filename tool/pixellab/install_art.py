@@ -48,6 +48,9 @@ RENAMES = {
     'sales_counter': 'till_counter',
     'service_counter': 'service_desk',
     'serving_counter': 'canteen_counter',
+    # Owner, 2026-12-12 (review 2): "these are no longer salt and pepper";
+    # the top is the coffees (install_dropins.py).
+    'narrow_salt_pepper': 'narrow_coffees',
 }
 
 # The kinds drawn flat on the floor or floating (board_life.dart flatKinds,

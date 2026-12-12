@@ -239,8 +239,15 @@ class CaseGrid extends StatelessWidget {
     this.boardIn,
     this.celebrate,
     this.life,
+    this.onTapCritter,
     super.key,
   });
+
+  /// Told when a tap lands on a critter of the living board, before the tap
+  /// goes on to its square as any tap does (a tap is never lost): the
+  /// critter hops or flaps, and the screen plays its tiny sound (owner,
+  /// 2026-12-12: "a tapped critter reacts a little").
+  final VoidCallback? onTapCritter;
 
   /// The seconds of the board's life (`board_life.dart`; docs/ArtStyle.md
   /// 11): floats bob, flames flicker, creatures visit, rain or snow falls.
@@ -378,6 +385,7 @@ class CaseGrid extends StatelessWidget {
                 );
                 if (area >= 0 && onTapAreaName!(area)) return;
               }
+              _tapCritter(geometry, at);
               final cell = geometry.cellAt(at);
               if (cell >= 0) onTapCell(cell);
             },
@@ -446,6 +454,44 @@ class CaseGrid extends StatelessWidget {
         );
       },
     );
+  }
+}
+
+extension on CaseGrid {
+  /// A tap at [at] on a critter of the living board: it reacts
+  /// ([CritterStir.tapped]) and [CaseGrid.onTapCritter] is told.
+  void _tapCritter(GridGeometry geometry, Offset at) {
+    final t = life?.value;
+    final art = Art.loaded.value;
+    if (t == null || onPaper || art == null) return;
+    final c = session.c;
+    final plan = LifePlan.of(c, gridIndex, WeatherPlan.of(c, mode), mode);
+    final stir = CritterStir.of(c.id, gridIndex);
+    Rect rectAt(int i) => geometry.rectOf(c.cells[i].row, c.cells[i].col);
+    for (final (n, critter, image) in critterFrames(
+      plan,
+      t,
+      art.drawing,
+      (int square, Critter _) => session.pos.contains(square),
+    )) {
+      final box = critterBox(
+        critter,
+        rectAt(critter.square),
+        geometry.cell,
+        image.width,
+        image.height,
+      );
+      // A finger's room round a small critter: a third of a square.
+      final reach = Rect.fromCenter(
+        center: box.center,
+        width: math.max(box.width, geometry.cell / 3),
+        height: math.max(box.height, geometry.cell / 3),
+      );
+      if (!reach.contains(at)) continue;
+      stir.tapped[n] = t;
+      onTapCritter?.call();
+      return;
+    }
   }
 }
 
@@ -637,7 +683,12 @@ class _GridPainter extends CustomPainter {
     }
     return path;
   }();
-  late final LifePlan _lifePlan = LifePlan.of(session.c, gridIndex, _weather);
+  late final LifePlan _lifePlan = LifePlan.of(
+    session.c,
+    gridIndex,
+    _weather,
+    mode,
+  );
 
   /// The shadows and the reflections on ice, made once per case.
   late final BoardCast? _cast = art == null
@@ -660,6 +711,17 @@ class _GridPainter extends CustomPainter {
     return _floors[first.area] == 'water' ? bobAt(group.first, t) : 0;
   }
 
+  /// How far a person on [square] rides up on a seesaw at [t], in squares
+  /// ([BoardObjects.seesawLift]); 0 anywhere else.
+  double _riderLift(int square, double? t) {
+    final x = session.c.cells[square];
+    if (t == null || x.kind < 0) return 0;
+    if (session.c.kinds[x.kind].name != seesawKind) return 0;
+    final group = _things.groups[square];
+    final l = group == null ? null : _things.layout(group, ridden: true);
+    return l == null ? 0 : _things.seesawLift(l, square, t);
+  }
+
   /// Whether smoke rises from the object [group]: a chimney, a fire in the
   /// open, the Sleigh Shed's stove (docs/ArtStyle.md 11).
   bool _smokes(List<int> group) {
@@ -677,7 +739,7 @@ class _GridPainter extends CustomPainter {
     final x = session.c.cells[square];
     final above = x.row > 0 ? g.grid.cellAt[x.row - 1][x.col] : -1;
     if (pos.contains(square)) return true;
-    if (kind == Critter.sparrow && above >= 0 && pos.contains(above)) {
+    if (kind.tall && above >= 0 && pos.contains(above)) {
       return true;
     }
     final m = marks;
@@ -1240,7 +1302,11 @@ class _GridPainter extends CustomPainter {
           ..translate(-foot.dx, -foot.dy);
       }
       try {
-        final layout = _things.layout(group, t: t);
+        final layout = _things.layout(
+          group,
+          t: t,
+          ridden: group.any(pos.contains),
+        );
         if (layout == null) {
           for (final i in group) {
             _placeholder(canvas, c.cells[i], group, moving, names);
@@ -1282,6 +1348,7 @@ class _GridPainter extends CustomPainter {
       _rectAt,
       cell,
       _blocked,
+      CritterStir.of(c.id, gridIndex),
     );
 
     // The shade of the rooms indoors, the shadows of their walls and the
@@ -1298,6 +1365,10 @@ class _GridPainter extends CustomPainter {
       g.rectOf,
       breath: breathAt(t),
       flame: flamesOf(c, t),
+      tops: <(Offset, int, double)>[
+        for (final (at, square) in _things.topLights(gridIndex))
+          (at, c.cells[square].area, flameLightAt(square, t)),
+      ],
     );
 
     // What a hint's step speaks of: its rows and columns lit, its objects
@@ -1348,6 +1419,8 @@ class _GridPainter extends CustomPainter {
       final behind =
           x.kind >= 0 && _things.lowCounter(_things.groups[x.index]!);
       if (behind) centre = centre.translate(0, -cell * behindLift);
+      // On a seesaw's end, up and down with its tilt (owner, 2026-12-12).
+      centre = centre.translate(0, -cell * _riderLift(pos[p], t));
       final share = drawn ? headShare : discShare;
       var radius = cell * share / 2;
       // Inside a car, a little smaller, under its shell (GEN-100).

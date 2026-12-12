@@ -597,8 +597,9 @@ class BoardObjects {
 
   /// How the object [group] is laid, or null when it has no drawing (the
   /// caller draws the placeholder tile). [t]: the seconds of the board's
-  /// life, for a flame or drawn frames; null still.
-  ObjectLayout? layout(List<int> group, {double? t}) {
+  /// life, for a flame or drawn frames; null still. [ridden]: someone
+  /// stands on it (a seesaw tilts only then; owner, 2026-12-12).
+  ObjectLayout? layout(List<int> group, {double? t, bool ridden = false}) {
     final art = this.art;
     if (art == null) return null;
     final first = c.cells[group.first];
@@ -640,7 +641,9 @@ class BoardObjects {
         clip: Path()..addRect(box),
       );
     }
-    if (group.length > 1) return _long(art, group, name);
+    if (group.length > 1) {
+      return _long(art, group, name, t: t, ridden: ridden);
+    }
     // A plank bridge runs from bank to bank, snowy on ice (GEN-094).
     final plank = plankBridgeKinds.contains(name)
         ? art.plankBridge(c, group.first)
@@ -720,15 +723,19 @@ class BoardObjects {
         kind: name,
         tops: blank == null || top == null
             ? const <(ui.Image, Rect)>[]
-            : _topRects(
-                top,
-                single,
-                dest.center,
-                dest.size,
-                0,
-                turn,
-                false,
-                group,
+            : _topsAt(
+                _topRects(
+                  top,
+                  single,
+                  dest.center,
+                  dest.size,
+                  0,
+                  turn,
+                  false,
+                  group,
+                ),
+                group.first,
+                t,
               ),
       );
     }
@@ -752,7 +759,13 @@ class BoardObjects {
     );
   }
 
-  ObjectLayout? _long(Art art, List<int> group, String name) {
+  ObjectLayout? _long(
+    Art art,
+    List<int> group,
+    String name, {
+    double? t,
+    bool ridden = false,
+  }) {
     final cell = g.cell;
     final cells = <Cell>[for (final i in group) c.cells[i]];
     final way = lieOf(<(int, int)>[for (final y in cells) (y.row, y.col)]);
@@ -781,7 +794,11 @@ class BoardObjects {
     // the object (lying across, or with its empty quarter at the top
     // right) is turned to it.
     final turned = long.turns.isOdd;
-    final image = long.image;
+    // Its drawn frames (`wide/<name>_h1_f1`...), the blank's none; a seesaw
+    // tilts only when someone stands on it (owner, 2026-12-12).
+    final image = blank != null || (name == seesawKind && !ridden)
+        ? long.image
+        : _framed(long.image, long.name, name, group.first, t);
     // On the art grid, in the drawing's own frame (before its turns).
     final (int across, int down) = way.corner
         ? (2, 2)
@@ -885,17 +902,110 @@ class BoardObjects {
       kind: name,
       tops: blank == null || top == null
           ? const <(ui.Image, Rect)>[]
-          : _topRects(
-              top,
-              image,
-              centre,
-              size,
-              long.turns,
-              long.flipX,
-              long.flipY,
-              group,
+          : _topsAt(
+              _topRects(
+                top,
+                image,
+                centre,
+                size,
+                long.turns,
+                long.flipX,
+                long.flipY,
+                group,
+              ),
+              group.first,
+              t,
             ),
     );
+  }
+
+  /// [tops] at [t]: each top with drawn frames (`tops/<name>_f1`...: the
+  /// lantern's and the narrow candle's flame, the coffees' steam; owner,
+  /// 2026-12-12) at its frame, a flame's at random ([drawnFrameAt]), the
+  /// steam's in order. Still: as laid.
+  List<(ui.Image, Rect)> _topsAt(
+    List<(ui.Image, Rect)> tops,
+    int square,
+    double? t,
+  ) {
+    if (t == null || tops.isEmpty) return tops;
+    return <(ui.Image, Rect)>[
+      for (final (image, at) in tops)
+        if (topFrames[image] case final (String, List<ui.Image>) f)
+          (f.$2[drawnFrameAt(f.$1, square, f.$2.length, t)], at)
+        else
+          (image, at),
+    ];
+  }
+
+  /// The drawn frames of every top that has them, by its still drawing:
+  /// how it plays (a light top's flame as a candle's, any other's steam)
+  /// and its frames.
+  late final Map<ui.Image, (String, List<ui.Image>)> topFrames = () {
+    final art = this.art;
+    final out = <ui.Image, (String, List<ui.Image>)>{};
+    if (art == null) return out;
+    for (final name in <String>{...topNames, ...narrowTopNames}) {
+      final still = art.top(name, period);
+      if (still == null) continue;
+      final frames = <ui.Image>[];
+      for (var n = 1; ; n++) {
+        final f = art.top('${name}_f$n', period);
+        if (f == null) break;
+        frames.add(f);
+      }
+      if (frames.isEmpty) continue;
+      out[still] = (lightTops.contains(name) ? 'candle' : 'steam', frames);
+    }
+    return out;
+  }();
+
+  /// The tops of grid [grid] that give light ([lightTops]): where each
+  /// stands on the board and the square of its table, as laid still.
+  List<(Offset, int)> topLights(int grid) =>
+      _topLights[grid] ??= _lightsOf(grid);
+  final Map<int, List<(Offset, int)>> _topLights = <int, List<(Offset, int)>>{};
+
+  List<(Offset, int)> _lightsOf(int grid) {
+    final art = this.art;
+    if (art == null) return const <(Offset, int)>[];
+    final lit = <ui.Image>{
+      for (final name in lightTops)
+        if (art.top(name, period) case final ui.Image i) i,
+    };
+    if (lit.isEmpty) return const <(Offset, int)>[];
+    return <(Offset, int)>[
+      for (final group in order(grid))
+        if (_tops.containsKey(group.first))
+          for (final (image, at)
+              in layout(group)?.tops ?? const <(ui.Image, Rect)>[])
+            if (lit.contains(image)) (at.center, group.first),
+    ];
+  }
+
+  /// How far the rider on [square] of the seesaw laid as [l] is lifted at
+  /// [t], in squares: the end it stands on rises and falls with the
+  /// seesaw's tilt frames (`seesawEndLift`, after
+  /// sprites/pixellab/anim/seesaw_ends.json), the left end (lying across)
+  /// or the far one (standing) by the table, the other end against it;
+  /// mirrored with the drawing. 0 when still or not a seesaw.
+  double seesawLift(ObjectLayout l, int square, double? t) {
+    if (t == null || l.kind != seesawKind || l.group.length < 2) return 0;
+    final frame = drawnFrameAt(
+      seesawKind,
+      l.group.first,
+      seesawEndLift.length,
+      t,
+    );
+    final x = c.cells[square];
+    final cells = <Cell>[for (final i in l.group) c.cells[i]];
+    final across = cells.every((Cell y) => y.row == cells.first.row);
+    final first = across
+        ? x.col == cells.map((Cell y) => y.col).reduce(math.min)
+        : x.row == cells.map((Cell y) => y.row).reduce(math.min);
+    final flipped = across ? l.flipX : l.flipY;
+    final lift = seesawEndLift[frame];
+    return (first != flipped ? lift : -lift) / pixelLabArt;
   }
 
   /// Draws [l] on [canvas], with [with_] (a silhouette's colour filter) or

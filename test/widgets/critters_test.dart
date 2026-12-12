@@ -1,0 +1,489 @@
+// The art install of 2026-12-12 (owner: "not all the animations and
+// graphics seems to be in"; docs/features/BoardLife.md, section 14): the
+// critters of every place (LifePlan per place, the owner's rules), the
+// seesaw's riders, the lights on the table tops, the coffees' rename, the
+// drawn water and the drawn scenes' timings.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart';
+import 'package:ruby/data/cats.dart';
+import 'package:ruby/data/christmas.dart';
+import 'package:ruby/data/settings.dart';
+import 'package:ruby/data/table_tops.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/wording.dart' show Mode;
+import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/board_ground.dart';
+import 'package:ruby/widgets/board_life.dart';
+import 'package:ruby/widgets/board_objects.dart';
+import 'package:ruby/widgets/case_grid.dart';
+import 'package:ruby/widgets/grid_light.dart';
+
+const Size _box = Size(300, 300);
+
+Future<ui.Image> _drawing(int w, int h, Rect solid, Color colour) {
+  final recorder = ui.PictureRecorder();
+  Canvas(recorder).drawRect(solid, Paint()..color = colour);
+  return recorder.endRecording().toImage(w, h);
+}
+
+/// The first case of [mode]'s packs in the place [place].
+CaseDef _caseIn(Mode mode, String place) {
+  final packs = switch (mode) {
+    Mode.cat => catPacks,
+    Mode.christmas => christmasPacks,
+    _ => casePacks,
+  };
+  return parseCase(
+    packs.values
+        .expand((List<String> p) => p)
+        .firstWhere((String t) => t.contains('\nsetting $place\n')),
+  );
+}
+
+/// Every critter that visits grid 0 of [c] in [mode].
+Set<Critter> _kinds(CaseDef c, Mode mode, [WeatherPlan? weather]) => <Critter>{
+  for (final (spot, _, _) in LifePlan.of(c, 0, weather, mode).visits) spot.kind,
+};
+
+void main() {
+  setUp(CritterStir.reset);
+
+  test("APP-UX-038 every place of the critters' table is a place of the "
+      'data, each line names its own areas, and every critter is drawn, '
+      'every frame of every motion', () {
+    for (final MapEntry(key: place, value: lines) in critterPlaces.entries) {
+      final setting = findSetting(place);
+      expect(setting, isNotNull, reason: place);
+      final areas = <String>{
+        for (final a in <AreaSpec>[...setting!.areas, ...setting.awaitedAreas])
+          a.name,
+      };
+      for (final (kind, names, weight) in lines) {
+        expect(areas, containsAll(names), reason: '$place ${kind.name}');
+        expect(<double>[common, nowAndThen, rare], contains(weight));
+      }
+    }
+    for (final k in Critter.values) {
+      for (var n = 0; n < k.frames; n++) {
+        expect(
+          File('assets/art/${k.drawing(n)}.png').existsSync(),
+          isTrue,
+          reason: k.drawing(n),
+        );
+      }
+    }
+    // Every place of the three packs has critters of its own.
+    for (final s in <SettingDef>[
+      ...settings,
+      ...catPlaces,
+      ...christmasSettings,
+    ]) {
+      expect(critterPlaces.containsKey(s.id), isTrue, reason: s.id);
+    }
+  });
+
+  test(
+    'APP-UX-038 a critter is drawn one and a half times its size in life',
+    () {
+      expect(Critter.lifeSize, 1.5);
+      for (final k in Critter.values) {
+        if (k.way == CritterWay.first) {
+          expect(k.pixel, 1 / gridArt);
+          continue;
+        }
+        // Its drawing's visible width on the board, in squares.
+        expect(
+          k.seen * k.pixel,
+          closeTo(1.5 * k.width / 64, 1e-9),
+          reason: k.name,
+        );
+      }
+    },
+  );
+
+  test('APP-UX-038 each place has its own critters on its board: the crab '
+      'on the beach, the hen on the farm, the pigeon in the city, the robin '
+      'in the snow, the pigeon on the roofs', () {
+    expect(
+      _kinds(_caseIn(Mode.detective, 'beach'), Mode.detective),
+      anyOf(contains(Critter.crab), contains(Critter.seagull)),
+    );
+    // Only its own: the place's lines and the four first creatures (the
+    // robin on their crowns in the snow).
+    for (final (mode, place) in <(Mode, String)>[
+      (Mode.detective, 'farm'),
+      (Mode.detective, 'forest'),
+      (Mode.cat, 'flats'),
+      (Mode.christmas, 'stable'),
+    ]) {
+      final own = <Critter>{
+        for (final l in critterLinesOf(place, mode)) l.$1,
+        Critter.sparrow,
+        Critter.butterfly,
+        Critter.bee,
+        Critter.snail,
+        Critter.robin,
+      };
+      final kinds = _kinds(_caseIn(mode, place), mode);
+      expect(own, containsAll(kinds), reason: place);
+      expect(
+        kinds.intersection(<Critter>{
+          for (final l in critterLinesOf(place, mode)) l.$1,
+        }),
+        isNotEmpty,
+        reason: place,
+      );
+    }
+    expect(
+      _kinds(_caseIn(Mode.detective, 'city'), Mode.detective),
+      contains(Critter.pigeon),
+    );
+    // The robin in the first Christmas case whose snowy areas have room.
+    final snowy = christmasPacks.values
+        .expand((List<String> p) => p)
+        .map(parseCase)
+        .firstWhere(
+          (CaseDef c) => critterLinesOf(c.setting, Mode.christmas).any(
+            (CritterLine l) =>
+                l.$1 == Critter.robin &&
+                critterSquares(c, 0, l.$1, l.$2).isNotEmpty,
+          ),
+        );
+    expect(_kinds(snowy, Mode.christmas), contains(Critter.robin));
+    expect(
+      _kinds(_caseIn(Mode.cat, 'rooftops'), Mode.cat),
+      contains(Critter.pigeon),
+    );
+  });
+
+  test('APP-UX-038 no mouse, rat, fish or cat critter in a Cats case, the '
+      'places Cats shares with Detective too', () {
+    for (final line in <CritterLine>[
+      for (final place in critterPlaces.keys)
+        ...critterLinesOf(place, Mode.cat),
+    ]) {
+      expect(line.$1.notInCats, isFalse, reason: line.$1.name);
+    }
+    expect(
+      critterLinesOf('beach', Mode.detective).map((l) => l.$1),
+      contains(Critter.fish),
+    );
+    expect(
+      critterLinesOf('beach', Mode.cat).map((l) => l.$1),
+      isNot(contains(Critter.fish)),
+    );
+    for (final place in <String>[
+      'beach',
+      'farm_cat',
+      'park',
+      'ship',
+      'home_cat',
+    ]) {
+      final kinds = _kinds(_caseIn(Mode.cat, place), Mode.cat);
+      expect(kinds.where((Critter k) => k.notInCats), isEmpty, reason: place);
+    }
+  });
+
+  test(
+    'APP-UX-038 critters come now and then: one at a time, one every 20 '
+    'to 40 s, gone in a few seconds; a rare one at most once in 3 minutes',
+    () {
+      final c = _caseIn(Mode.detective, 'park');
+      final visits = LifePlan.of(c, 0, null, Mode.detective).visits;
+      expect(visits.length, greaterThan(100));
+      for (var n = 0; n < visits.length; n++) {
+        final (spot, from, to) = visits[n];
+        expect(to - from, inInclusiveRange(stayLeast, stayLeast + staySpread));
+        if (n > 0) {
+          final gap = from - visits[n - 1].$2;
+          expect(gap, greaterThanOrEqualTo(comeLeast));
+          // A visit skipped for the weather leaves a longer gap; none here.
+          expect(gap, lessThanOrEqualTo(comeLeast + comeSpread));
+          expect(
+            from,
+            greaterThanOrEqualTo(visits[n - 1].$3),
+            reason: 'one at a time',
+          );
+        }
+      }
+      final rares = <double>[
+        for (final (spot, from, _) in visits)
+          if (critterLinesOf(
+            'park',
+            Mode.detective,
+          ).any((l) => l.$1 == spot.kind && l.$3 == rare))
+            from,
+      ];
+      for (var n = 1; n < rares.length; n++) {
+        expect(rares[n] - rares[n - 1], greaterThanOrEqualTo(rareGap));
+      }
+    },
+  );
+
+  test('APP-UX-038 critters hide in the rain (the frog, the hen and the snail '
+      'stay out) and only the snowy ones come in the snow', () {
+    const rain = WeatherPlan(Weather.rain, <(double, double)>[(0, 7200)]);
+    final farm = _caseIn(Mode.detective, 'farm');
+    final levels = shadeLevels(farm);
+    for (final (spot, _, _) in LifePlan.of(farm, 0, rain).visits) {
+      if (levels[farm.cells[spot.square].area] != Shade.open) continue;
+      expect(spot.kind.outInRain, isTrue, reason: spot.kind.name);
+    }
+    const snow = WeatherPlan(Weather.snow, <(double, double)>[(0, 7200)]);
+    final stable = _caseIn(Mode.christmas, 'stable');
+    final open = shadeLevels(stable);
+    for (final (spot, _, _) in LifePlan.of(
+      stable,
+      0,
+      snow,
+      Mode.christmas,
+    ).visits) {
+      if (open[stable.cells[spot.square].area] != Shade.open) continue;
+      expect(spot.kind.outInSnow, isTrue, reason: spot.kind.name);
+    }
+  });
+
+  test('APP-UX-038 a critter keeps to its own squares: free ones of its '
+      'areas, water for a swimmer, the bank for the frog', () {
+    for (final (mode, place) in <(Mode, String)>[
+      (Mode.detective, 'park'),
+      (Mode.detective, 'beach'),
+      (Mode.detective, 'forest'),
+      (Mode.christmas, 'cabin'),
+    ]) {
+      final c = _caseIn(mode, place);
+      for (final (kind, names, _) in critterLinesOf(place, mode)) {
+        for (final i in critterSquares(c, 0, kind, names)) {
+          final floor = floorOf(c.areas[c.cells[i].area].name, c.setting);
+          switch (kind.way) {
+            case CritterWay.swimmer || CritterWay.hover || CritterWay.wader:
+              expect(floor == 'water' || c.cells[i].kind >= 0, isTrue);
+            case CritterWay.leaper:
+              expect(floor, isNot('water'));
+              expect(c.cells[i].kind, lessThan(0));
+            case CritterWay.stayer when kind == Critter.owl:
+              expect(c.cells[i].kind, greaterThanOrEqualTo(0));
+            default:
+              expect(c.cells[i].kind, lessThan(0), reason: '$place $kind');
+              expect(names, contains(c.areas[c.cells[i].area].name));
+          }
+        }
+      }
+    }
+  });
+
+  test('APP-UX-038 a placed piece makes a critter scurry off; one never seen '
+      'there does not come; a tapped critter hops', () {
+    const spot = (kind: Critter.mouse, square: 4, area: 0);
+    final calm = critterNow(spot, 2, 3);
+    final going = critterNow(spot, 2.2, 2.8, scared: 0.2);
+    expect((going.foot - calm.foot).distance, greaterThan(4));
+    expect(going.alpha, lessThan(calm.alpha));
+    expect(critterNow(spot, 3, 2, scared: scurryTime).alpha, 0);
+    final hop = critterNow(spot, 2, 3, tapped: tapTime / 2);
+    expect(hop.foot.dy, lessThan(calm.foot.dy - tapHop * 0.9));
+    expect(critterNow(spot, 2, 3, tapped: tapTime).foot, calm.foot);
+    // A robin flaps (its flying frames).
+    const robin = (kind: Critter.robin, square: 4, area: 0);
+    final flap = critterNow(robin, 3, 3, tapped: 0.1);
+    expect(flap.frame, greaterThanOrEqualTo(Critter.robin.startOf(1)));
+    // On the board: seen, then a piece on its square: it goes.
+    const plan = LifePlan(<(LifeSpot, double, double)>[(spot, 10, 15)]);
+    final stir = CritterStir.of('test', 0);
+    var blocked = false;
+    final drawn = <String, ui.Image>{};
+    ui.Image? draw(String key) => drawn[key];
+    expect(
+      critterFrames(plan, 11, draw, (_, _) => blocked, stir),
+      isEmpty,
+      reason: 'not drawn',
+    );
+    stir.seen.add(0);
+    blocked = true;
+    critterFrames(plan, 12, draw, (_, _) => blocked, stir);
+    expect(stir.scared[0], 12);
+    final never = CritterStir.of('test', 1);
+    critterFrames(plan, 12, draw, (_, _) => true, never);
+    expect(never.scared, isEmpty, reason: 'never seen: it does not come');
+  });
+
+  test("APP-UX-038 the seesaw's riders: the ends rise and fall by "
+      'seesaw_ends.json, the other end against it', () {
+    final ends = jsonDecode(
+      File('sprites/pixellab/anim/seesaw_ends.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    for (final name in <String>['seesaw_lying_v1', 'seesaw_lying_v2']) {
+      final e = ends[name] as Map<String, dynamic>;
+      expect(e['left_end_lift'], seesawEndLift);
+      expect(e['right_end_lift'], <int>[for (final v in seesawEndLift) -v]);
+    }
+    for (final name in <String>['seesaw_standing_v1', 'seesaw_standing_v2']) {
+      expect(
+        (ends[name] as Map<String, dynamic>)['far_end_lift'],
+        seesawEndLift,
+      );
+    }
+    expect(frameMs['seesaw'], 300);
+  });
+
+  testWidgets('APP-UX-038 a seesaw tilts only when someone stands on it, and '
+      'its rider rises and falls with its end', (WidgetTester tester) async {
+    final c = parseCase('''
+case test-seesaw
+title The Seesaw
+setting park
+area L Lawn
+area P Playground
+kind w block seesaw
+grid Park 3 3
+L.. L.. L..
+Pw1 Pw1 L..
+P.. P.. P..
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:1:1 B=1:3:2 D=1:2:3
+''');
+    final images = <String, ui.Image>{};
+    await tester.runAsync(() async {
+      for (final name in <String>[
+        '',
+        '_f1',
+        '_f2',
+        '_f3',
+        '_f4',
+        '_f5',
+        '_f6',
+        '_f7',
+        '_f8',
+      ]) {
+        images['wide/seesaw_h1$name'] = await _drawing(
+          128,
+          64,
+          const Rect.fromLTWH(4, 30, 120, 20),
+          const Color(0xFFC0392B),
+        );
+      }
+    });
+    final art = Art(images);
+    final g = GridGeometry(c.grids.first, _box, numbers: false);
+    final objects = BoardObjects(c, g, art, wallShare: 0.09);
+    final group = objects.order(0).single;
+    final still = images['wide/seesaw_h1']!;
+    // f2 shows at 0.6 s (300 ms a frame): the left end down.
+    expect(identical(objects.layout(group, t: 0.6)!.image, still), isTrue);
+    final ridden = objects.layout(group, t: 0.6, ridden: true)!;
+    expect(identical(ridden.image, images['wide/seesaw_h1_f3']), isTrue);
+    final left = group.firstWhere((int i) => c.cells[i].col == 0);
+    final right = group.firstWhere((int i) => c.cells[i].col == 1);
+    expect(objects.seesawLift(ridden, left, 0.6), -5 / pixelLabArt);
+    expect(objects.seesawLift(ridden, right, 0.6), 5 / pixelLabArt);
+    expect(objects.seesawLift(ridden, left, null), 0);
+  });
+
+  testWidgets('APP-UX-038 the lantern and the candles on a table give light '
+      "and flicker; their flame and the coffees' steam play their frames", (
+    WidgetTester tester,
+  ) async {
+    expect(lightTops, containsAll(<String>['lantern', 'narrow_candle']));
+    expect(animatedTops, contains('narrow_coffees'));
+    final c = parseCase('''
+case test-cabin
+title The Cabin
+setting forest
+area C Cabin
+area G Clearing
+kind s block small table
+grid Forest 3 3
+C.. C.. G..
+C.. Cs. G..
+C.. C.. G..
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:1:3 B=1:3:2 D=1:2:1
+''');
+    final images = <String, ui.Image>{};
+    await tester.runAsync(() async {
+      images['objects/small_table_blank'] = await _drawing(
+        32,
+        32,
+        const Rect.fromLTWH(4, 12, 24, 18),
+        const Color(0xFF7C3F26),
+      );
+      for (final name in <String>['', '_f1', '_f2', '_f3']) {
+        images['tops/lantern$name'] = await _drawing(
+          32,
+          32,
+          const Rect.fromLTWH(13, 16, 6, 10),
+          const Color(0xFFF5C94A),
+        );
+      }
+    });
+    final art = Art(images);
+    final g = GridGeometry(c.grids.first, _box, numbers: false);
+    final objects = BoardObjects(c, g, art, wallShare: 0.09);
+    expect(objects.topLights(0), hasLength(1));
+    final group = objects.order(0).single;
+    final frames = <ui.Image>{
+      for (var t = 0.0; t < 3; t += 0.04)
+        objects.layout(group, t: t)!.tops.single.$1,
+    };
+    expect(frames.length, greaterThan(1));
+    expect(frames.contains(images['tops/lantern']), isFalse);
+    expect(
+      identical(objects.layout(group)!.tops.single.$1, images['tops/lantern']),
+      isTrue,
+      reason: 'still: the still drawing',
+    );
+    expect(lifeStep(c, Mode.detective), const Duration(milliseconds: 40));
+  });
+
+  test('APP-UX-038 the salt and pepper top is the coffees, everywhere', () {
+    expect(narrowTopNames, contains('narrow_coffees'));
+    expect(narrowTopNames.any((String n) => n.contains('salt')), isFalse);
+    expect(File('assets/art/tops/narrow_coffees.png').existsSync(), isTrue);
+    expect(
+      File('assets/art/tops/narrow_salt_pepper.png').existsSync(),
+      isFalse,
+    );
+    // The game's code and its drawings' names (the PixelLab sources keep
+    // their old ids, sprites/pixellab and sizes.json's "source").
+    for (final f in Directory(
+      'lib',
+    ).listSync(recursive: true).whereType<File>()) {
+      if (!f.path.endsWith('.dart')) continue;
+      expect(
+        f.readAsStringSync().contains('salt_pepper'),
+        isFalse,
+        reason: f.path,
+      );
+    }
+    for (final f in Directory('assets/art').listSync(recursive: true)) {
+      expect(f.path.contains('salt_pepper'), isFalse, reason: f.path);
+    }
+  });
+
+  test('APP-UX-038 the water is drawn from its nine frames, all in step, and '
+      "the drawn scenes play at their kind's pace", () {
+    expect(drawnWater, isTrue);
+    for (var n = 1; n <= 9; n++) {
+      expect(File('assets/art/floors/water_f$n.png').existsSync(), isTrue);
+    }
+    expect(drawnFrameAt('swing', 3, 8, null), 0);
+    expect(drawnFrameAt('swing', 3, 8, 0.19), 1);
+    expect(drawnFrameAt('reeds', 3, 8, 0.23), 1);
+    // A cow swishes its tail now and then, not round and round.
+    final cow = <int>[
+      for (var t = 0.0; t < 8; t += 0.05) drawnFrameAt('cow', 3, 8, t),
+    ];
+    expect(cow.where((int f) => f == 0).length, greaterThan(cow.length ~/ 2));
+    expect(cow.toSet().length, greaterThan(4));
+  });
+}

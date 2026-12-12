@@ -207,9 +207,11 @@ void main() {
       for (final x in c.cells)
         if (x.area == 2) x.index,
     };
+    // Its snails: the pigeons and frogs of the park walk the path too
+    // since 2026-12-12 (critters.dart).
     final onPath = <(LifeSpot, double, double)>[
       for (final v in wet.visits)
-        if (path.contains(v.$1.square)) v,
+        if (v.$1.kind == Critter.snail && path.contains(v.$1.square)) v,
     ];
     expect(onPath, hasLength(1));
     final (_, from, to) = onPath.single;
@@ -218,7 +220,9 @@ void main() {
     // emulator audit of 2026-12-12).
     expect(to, inInclusiveRange(30, 30 + rainSnailStays));
     expect(
-      LifePlan.of(c, 0).visits.any((v) => path.contains(v.$1.square)),
+      LifePlan.of(c, 0).visits.any(
+        (v) => v.$1.kind == Critter.snail && path.contains(v.$1.square),
+      ),
       isFalse,
       reason: 'dry: none on the path',
     );

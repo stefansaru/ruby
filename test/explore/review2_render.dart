@@ -108,14 +108,25 @@ void main() {
         // still and the alive picture, from RUBY_T0 (else the first visit
         // of a creature, else 10 s), for the GIFs.
         final gif = int.tryParse(Platform.environment['RUBY_GIF'] ?? '');
-        final visits = LifePlan.of(c, g, WeatherPlan.of(c, mode)).visits;
+        final visits = LifePlan.of(c, g, WeatherPlan.of(c, mode), mode).visits;
+        // The first critter on a square nobody stands on, settled in.
+        final free = <double>[
+          for (final (spot, from, _) in visits)
+            if (!at.contains(spot.square)) from,
+        ];
         final t0 =
             double.tryParse(Platform.environment['RUBY_T0'] ?? '') ??
             (visits.isEmpty
                 ? 10.0
                 : visits.map((v) => v.$2).reduce(math.min) - 0.3);
+        // The alive picture: RUBY_T, else a moment into the first critter's
+        // visit on a free square (critters come every 20 to 40 s since
+        // 2026-12-12), else 3 s.
+        final alive =
+            double.tryParse(Platform.environment['RUBY_T'] ?? '') ??
+            (free.isEmpty ? 3.0 : free.first + 1.8);
         final times = gif == null
-            ? <double?>[null, 3.0]
+            ? <double?>[null, alive]
             : <double?>[for (var n = 0; n < gif; n++) t0 + n * 0.1];
         for (var k = 0; k < times.length; k++) {
           final t = times[k];
