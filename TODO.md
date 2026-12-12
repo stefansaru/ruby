@@ -1243,6 +1243,34 @@ in docs/History.md). Every item named here says what is left.
     audit (`output/scratch/more36/`): every hedge piece's top teal with leaf clumps, told from
     the grass; the corner bench's standing arm (ne, nw) drawn as a bench seen from above. 0.80 USD
     of pictures. Before | after sheets `output/scratch/more38/`.
+  - **Art round 4 ruled (owner, 2026-12-12, on `more38`):** kept: the hedges' teal top; rule:
+    every standing shelf, rack and board faces the camera. In his words: "1: flower petals need
+    to be better defined, 2: no vertical nets please, just use something else instead, 3: all
+    buttons should have contours clearly defined, 4: ok clearly better, but the clothes rack has
+    some black at the top of the clothes. Please use generic clothes, can be identical t shirts,
+    easily recognizable, 5: please use clear contrasting colors, and contours to illustrate the
+    shape ... the horizontal benches are seen from below, should be seen from top ... 7: the tea
+    pots look weird, the trolley table should have clearly defined details and less details, 8
+    please use basic jar lids, and use contour also for cheese ... 9: the monitor should be
+    slightly up, the bell on the hotel counter should be a bell not a triangle, in the glass
+    display it's ok to have two objects, but defined better with contour, the coffe cups should
+    be clearly defined with contour ... Look again at tiny farm, how minimalistic it is".
+  - [x] **Done 2026-12-12 (art round 5, docs/Art.md 12.73; drafts):** all by hand, a dark
+    contour round every part: the flower bush's petals each outlined (four big blooms, leaves
+    between); the console's buttons each in an ink frame; the clothes rack with four identical
+    T-shirts on grey hangers; the safe, the sink (`washstand_2`) and the sunbed in dimmer colours
+    with contours; the park bench lying seen from the top; the Vintage trolley with a round
+    teapot (lid, knob, spout, handle loop) and fewer parts; the larder shelves redone (plain jars
+    with plain lids, cheese wedges with contour); the desk's monitor higher; a dome bell with a
+    knob; a bowl and a vase in the display case; the train's cups with a handle loop. The
+    standing volleyball net is left to the rules' agent (the net laid only across a row, its
+    standing drawings deleted there). Also (the coordinator's
+    emulator audit): the snail's body in a warm rose so it reads on gravel, its shell's contour
+    closed; eight narrow tops for counters that run down the board (owner, by multiple choice:
+    "Small items for them"): `tops/narrow_cup`, `_vase`, `_phone`, `_salt_pepper`, `_plant`,
+    `_candle`, `_mug`, `_books`, at most 10 pixels wide; **left to the view:** pick from them
+    for a narrow counter. No pictures bought. Sheets
+    `output/scratch/more41/`.
 - **Batch 8 (2026-12-11, night, multiple choice):** item 103, the sixteen waiting places:
   **after the release**; item 341(b): the Stable has no stream (closed); item 221: more train
   objects decided by the Train Station rework; Romanian "behind": "în spatele tejghelei"

@@ -2729,6 +2729,14 @@ phone; committed and pushed.
   bench's standing arm a bench seen from above; three mode doors `ui/door_detective`,
   `door_cats`, `door_christmas` (192 x 128, not wired in); `ui/stamp_red` and `ui/mark_star`
   deleted. 0.80 USD of pictures. docs/Art.md 12.72; sheets `output/scratch/more38/`.
+- **Art round 5, the owner's verdict on round 4 (2026-12-12):** by hand in the farm pack's
+  minimal way, a contour round every part: the flower bush's petals defined, the console's
+  buttons framed, identical T-shirts on the clothes rack, the safe, sink and sunbed dimmer with
+  contours, the park bench lying seen from the top, the Vintage trolley and its teapot, the
+  larder shelves redone (plain jars and lids, cheese wedges), the desk's monitor higher, a dome
+  bell, two outlined things in the display case, cups with a handle loop; the snail's
+  body in a warm rose; eight narrow tops for counters that run down the board. docs/Art.md 12.73;
+  sheets `output/scratch/more41/`.
 - **More door clues, people behind the counters where staff stand, the deck hatch (owner,
   2026-12-11, evening, TODO.md "The second phone review" and "The audit of every
   drawing"):** where the tier tells of seeing (Expert and Very hard) and the case has a door,
