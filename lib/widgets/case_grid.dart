@@ -1355,7 +1355,11 @@ class _GridPainter extends CustomPainter {
     // light of their lamps (APP-UX-037): over the floors, the walls and
     // the objects, under everything a player reads or moves. The lamps
     // breathe while the board lives (docs/ArtStyle.md 11).
-    paintShade(
+    final tops = <(Offset, int, double)>[
+      for (final (at, square) in _things.topLights(gridIndex))
+        (at, c.cells[square].area, flameLightAt(square, t)),
+    ];
+    void shade() => paintShade(
       canvas,
       board,
       _light,
@@ -1365,17 +1369,25 @@ class _GridPainter extends CustomPainter {
       g.rectOf,
       breath: breathAt(t),
       flame: flamesOf(c, t),
-      tops: <(Offset, int, double)>[
-        for (final (at, square) in _things.topLights(gridIndex))
-          (at, c.cells[square].area, flameLightAt(square, t)),
-      ],
+      tops: tops,
     );
+    shade();
 
     // What a hint's step speaks of: its rows and columns lit, its objects
     // ringed. Over the objects and the walls, under the crosses, the
     // people and the tabs (tutorial audit A3: an outline cut "Lobby").
     final marks = this.marks;
     if (marks != null) _lit(canvas, marks);
+    // The layers over the objects again, on what is drawn since: the
+    // counter's front repainted over the chin of the head behind it takes
+    // the same shade and hint light as the rest of the counter (owner,
+    // 2026-12-12, input/behind_2.png: the till's square brightened under
+    // Cora). Only on the front's own pixels (src-atop), so the floor round
+    // it is not shaded twice.
+    void layersOver() {
+      shade();
+      if (marks != null) _lit(canvas, marks);
+    }
 
     // Doors and windows on the walls, before every head: an open door's
     // leaf or a window's frame never covers a face (the emulator audit of
@@ -1508,19 +1520,25 @@ class _GridPainter extends CustomPainter {
           : null;
       if (front != null) {
         final by = carBob[x.area] ?? Offset.zero;
+        final clip = Rect.fromLTRB(
+          square.left,
+          square.top + cell * behindFront,
+          square.right,
+          square.bottom,
+        ).shift(by);
         canvas
+          ..saveLayer(clip, Paint())
+          ..clipRect(clip)
           ..save()
-          ..clipRect(
-            Rect.fromLTRB(
-              square.left,
-              square.top + cell * behindFront,
-              square.right,
-              square.bottom,
-            ).shift(by),
-          )
           ..translate(by.dx, by.dy);
         _things.paintLayout(canvas, front);
-        canvas.restore();
+        canvas
+          ..restore()
+          ..saveLayer(clip, Paint()..blendMode = BlendMode.srcATop);
+        layersOver();
+        canvas
+          ..restore()
+          ..restore();
       }
       if (underGlass) canvas.restore();
       if (!onPaper && misplaced[p] && !underGlass) {

@@ -3180,3 +3180,24 @@ Owner, 2026-12-12: "not all the animations and graphics seems to be in."
 - Tests: `test/widgets/critters_test.dart` (13); `sounds_test`, `board_review2_test` and
   `board_ground_test` updated for the new effect, the critters on the park's path and the
   train's quicker step. Pictures: `output/scratch/more58/`.
+
+## Behind the counter (2026-12-12, night)
+
+Owner, 2026-12-12 22:18 (input/behind_1-3.png): the props on the counters face the wrong way,
+the counter changes brightness under a placed person, the card "Behind" lacks a picture. GEN-099
+unchanged; no pack changed.
+
+- **Art** (docs/Art.md 15): `tops/cash_register_back` and `tops/screen_back` on the staff
+  counters (`kindTops`); the till counters' drawings with props laid from their blanks and the
+  board's tops; the shop counters' registers and the coffee bars' espresso machines and grinders
+  turned to show their backs (PixelLab edits); the old ones in `sprites/pixellab/replaced/*_r8`.
+- **Brightness** (`case_grid.dart`): the counter's front, drawn again over the chin of the head
+  behind it, was drawn after the room's shade and the hint's light, so the till's square of the
+  beach café showed unshaded, brighter than its other half. It now takes the shade and the hint
+  light again, on its own pixels only (a src-atop layer). `test/widgets/behind_shade_test.dart`
+  (fails without the fix: c47f45 against 85562e).
+- **Glossary** (docs/features/Glossary.md): the card "Behind" draws the till counter lying
+  across its two squares and Anna's head behind it, ticks on both, crosses in front, no labels
+  (`term_picture.dart`; `TermPicture.of` lets the speaker be placed).
+  `test/widgets/behind_card_test.dart`; `behind_shots_test.dart` draws the beach café of the
+  screenshots. Pictures: `output/scratch/more65/` (`before/`, `after/`).

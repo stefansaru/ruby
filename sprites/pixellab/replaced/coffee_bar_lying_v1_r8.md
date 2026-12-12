@@ -1,0 +1,32 @@
+---
+file: raw/coffee_bar_lying_v1.png
+id: coffee_bar_lying
+variant: v1
+kind: coffee bar
+group: object
+shows: "a dark wood espresso counter with a chrome espresso machine, a grinder, coffee bags and cups"
+matches_name: yes
+canvas: 128x128
+object_box: 104x92
+squares: 2
+orientation: lying
+front_on: yes
+modes: [detective, christmas]
+periods: [today]
+places: [train, train_vintage, wintercity, snowtrain]
+areas: ["train:Station Cafe", "train_vintage:Station Cafe", "wintercity:Coffee House", "snowtrain:Station Cafe"]
+floors: [tile, wood]
+occupancy: behind   # in Detective and Christmas; in a Cats case a cat is on it
+tall: no
+emits_light: no
+animated: no
+casts_shadow: yes
+blank_top: no
+contains: [dark wood counter, chrome espresso machine, cups on top, grinder, coffee bags, card terminal]
+contains_other_kinds: []
+issues: ["crowded top: bags, cups, grinder and a card terminal besides the machine (fault 3)"]
+status: draft
+review: ""
+---
+
+A dark wood counter with three panels, a big chrome espresso machine with cups on top, a grinder and a card terminal at the right, coffee bags and cups at the left. Front-on across two squares.

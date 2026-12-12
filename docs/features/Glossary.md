@@ -143,7 +143,16 @@ counters, like a shop's, a bar's or a bank's, have room behind them for whoever 
 there. Someone on the square of such a counter is **behind** it. The squares in front of it
 do not count, and someone behind a long counter is not **beside** it." (proposed copy; the
 nine other languages agent drafts). Its picture: a Shop with a till counter of two
-squares, both lit, the two squares in front of it crossed. A statement about such a counter
+squares, both lit and ticked, the two squares in front of it crossed. Since 2026-12-12, night,
+the counter is its drawing lying across its two squares (`art.long`, as the game's grid lays
+it, a little low), with Anna's head on its first square lifted over its top, the counter's
+front drawn again over her chin and the tick after (`places: 'A=B2'`; the speaker herself may
+be placed: only the others rule squares out, `TermPicture.of`). Until then each square drew
+the object's one-square drawing, which a long counter has not, so two labels "checkout
+counter" overlapped in the squares (owner, 2026-12-12 22:18, input/behind_1.png: "When pushing
+on the "behind" keyword, the explanation lacks a proper image"). Any long object lying across
+one row in a glossary picture is drawn so; every other person stays a lettered disc.
+`test/widgets/behind_card_test.dart`. A statement about such a counter
 links "behind" to it; "on" keeps its card for every other object (`termsOfClue` reads
 the case).
 
