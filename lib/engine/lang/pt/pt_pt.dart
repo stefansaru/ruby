@@ -67,7 +67,9 @@ class WordingPtPt extends WordingPtBr {
   };
 
   @override
-  String emUm(N n) => isFem(n) ? 'numa' : 'num';
+  String emUm(N n) => isPlural(n)
+      ? (isFem(n) ? 'numas' : 'nuns')
+      : (isFem(n) ? 'numa' : 'num');
 
   /// The About card and the licences page in Portugal's words (2026-12-05,
   /// agent drafts; APP-UX-023, APP-UX-024).

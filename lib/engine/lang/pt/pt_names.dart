@@ -24,11 +24,17 @@ bool isPlural(N n) => n.$2.endsWith('p');
 String artigo(N n) =>
     '${isFem(n) ? 'a' : 'o'}${isPlural(n) ? 's' : ''}';
 
-/// "um", "uma".
-String um(N n) => isFem(n) ? 'uma' : 'um';
+/// "um", "uma"; "uns", "umas" before a plural name ("umas estalagmites":
+/// one group of them is one object; the gameplay audit of 2026-12-12,
+/// C-51, C-52: "uma estalagmites" until then).
+String um(N n) => isPlural(n)
+    ? (isFem(n) ? 'umas' : 'uns')
+    : (isFem(n) ? 'uma' : 'um');
 
-/// "nenhum", "nenhuma".
-String nenhum(N n) => isFem(n) ? 'nenhuma' : 'nenhum';
+/// "nenhum", "nenhuma"; "nenhuns", "nenhumas" before a plural name.
+String nenhum(N n) => isPlural(n)
+    ? (isFem(n) ? 'nenhumas' : 'nenhuns')
+    : (isFem(n) ? 'nenhuma' : 'nenhum');
 
 /// A preposition joined to an article: "de" + "a" is "da", "em" + "os" is
 /// "nos", "a" + "a" is "à", "por" + "o" is "pelo"; "com" and "para" stay

@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/lang/en/en_statements.dart' show enPlurals;
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/objects.dart' show inObjectKinds;
@@ -98,14 +99,19 @@ void main() {
         if (sizes.length > 1) twoSizes++;
         // One that blocks says its size once, in its one sentence (owner,
         // 2026-12-04, problem 76).
+        // "They cover" for a plural name (the gameplay audit of
+        // 2026-12-12, C-12).
+        final plural = enPlurals.contains(name);
+        final covers = plural ? 'They cover' : 'It covers';
+        final its = plural ? 'their' : 'its';
         final said = !sit
             ? objectBlocks(name, squares: sizes.first, most: sizes.last)
             : sizes.length > 1
-            ? 'It covers ${sizes.first} or ${sizes.last} squares.'
-            : 'It covers ${sizes.single} squares.';
+            ? '$covers ${sizes.first} or ${sizes.last} squares.'
+            : '$covers ${sizes.single} squares.';
         expect(find.textContaining(said), findsOneWidget, reason: name);
         expect(
-          find.textContaining('It covers'),
+          find.textContaining(covers),
           sit ? findsOneWidget : findsNothing,
           reason: name,
         );
@@ -114,14 +120,14 @@ void main() {
         // One is "in" the bathtub (owner, 2026-12-07, problem 118).
         final into = inObjectKinds.contains(name);
         expect(
-          find.textContaining('Someone on one of its squares is "on" the '),
+          find.textContaining('Someone on one of $its squares is "on" the '),
           sit && !vehicleKinds.contains(name) && !into
               ? findsOneWidget
               : findsNothing,
           reason: name,
         );
         expect(
-          find.textContaining('Someone in one of its squares is "in" the '),
+          find.textContaining('Someone in one of $its squares is "in" the '),
           sit && into ? findsOneWidget : findsNothing,
           reason: name,
         );

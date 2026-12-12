@@ -104,15 +104,18 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String objectUse(ObjectUse use, Mode mode, String object) {
     final who = mode == Mode.christmas ? 'Characters' : 'People';
+    // "on them" for a plural name (the gameplay audit of 2026-12-12, C-13:
+    // "mail sacks: People can stand on it.").
+    final it = _them(object);
     return switch (use) {
-      ObjectUse.inside1 => '$who can be inside it.',
-      ObjectUse.inside2 => '$who can be inside it, in the front or the back.',
+      ObjectUse.inside1 => '$who can be inside $it.',
+      ObjectUse.inside2 => '$who can be inside $it, in the front or the back.',
       ObjectUse.inside3 =>
-        '$who can be inside it, in the front, the middle or the back.',
+        '$who can be inside $it, in the front, the middle or the back.',
       ObjectUse.tractorSeat => '$who can only be on the seat at the back.',
-      ObjectUse.getIn => '$who can be in it.',
-      ObjectUse.standOn => '$who can stand on it.',
-      ObjectUse.standBehind => '$who can stand behind it.',
+      ObjectUse.getIn => '$who can be in $it.',
+      ObjectUse.standOn => '$who can stand on $it.',
+      ObjectUse.standBehind => '$who can stand behind $it.',
       ObjectUse.nobody => 'Nobody can be here.',
       // A kind a cat is in says so (owner, 2026-12-08, the walkthrough of
       // the open decisions: "Cats can be in it." for the cardboard box, the
@@ -120,16 +123,25 @@ mixin EnUi on WordingBase, EnCommon {
       // of it." until then).
       ObjectUse.catsOnTop =>
         enInKinds.contains(object)
-            ? 'Cats can be in it.'
-            : 'Cats can sit on top of it.',
+            ? 'Cats can be in $it.'
+            : 'Cats can sit on top of $it.',
       ObjectUse.catsOn =>
         enInKinds.contains(object)
-            ? 'Cats can be in it.'
-            : 'Cats can sit on it.',
+            ? 'Cats can be in $it.'
+            : 'Cats can sit on $it.',
       ObjectUse.noCat => 'No cat can be here.',
       ObjectUse.reindeerFrosty => "Reindeer and Frosty can't be here.",
     };
   }
+
+  /// Whether the object [object] (its name in the game) has a plural
+  /// name in English: "the steps", "the mail bags" ([enPlurals]).
+  bool _plural(String object) =>
+      enPlurals.contains(object) ||
+      enPlurals.contains(name(NameKind.object, object));
+
+  /// "them" for an object with a plural name ([_plural]), else "it".
+  String _them(String object) => _plural(object) ? 'them' : 'it';
 
   /// Approved by the owner on 2026-12-05 (GEN-073).
   @override
@@ -398,9 +410,11 @@ mixin EnUi on WordingBase, EnCommon {
       // A person is in a vehicle (owner, 2026-12-09, R08: "Someone can be
       // in it.", as the statements say "in the car"); a cat keeps "on".
       mode == Mode.cat
-      ? 'A cat can be ${enInKinds.contains(object) ? 'in' : 'on'} it.'
+      ? 'A cat can be ${enInKinds.contains(object) ? 'in' : 'on'} '
+            '${_them(object)}.'
       : 'Someone can be '
-            '${enInKinds.contains(object) || vehicleKinds.contains(object) ? 'in' : 'on'} it.';
+            '${enInKinds.contains(object) || vehicleKinds.contains(object) ? 'in' : 'on'} '
+            '${_them(object)}.';
   @override
   String objectBlocks(
     String object, {
@@ -408,16 +422,20 @@ mixin EnUi on WordingBase, EnCommon {
     int? most,
     Mode mode = Mode.detective,
   }) {
-    // One sentence, the size in it (owner, 2026-12-04, problem 76).
+    // One sentence, the size in it (owner, 2026-12-04, problem 76). "They
+    // fill their square" for a plural name (the gameplay audit of
+    // 2026-12-12, C-18: "reeds: It fills its square").
+    final many = _plural(object);
+    final its = many ? 'their' : 'its';
     final fills = most != null && most != squares
-        ? 'all its squares ($squares or $most)'
+        ? 'all $its squares ($squares or $most)'
         : switch (squares) {
-            1 => 'its square',
-            2 => 'both its squares',
-            _ => 'all $squares of its squares',
+            1 => '$its square',
+            2 => 'both $its squares',
+            _ => 'all $squares of $its squares',
           };
     final nobody = mode == Mode.cat ? 'no cat' : 'nobody';
-    return 'It fills $fills: $nobody can be there.';
+    return '${many ? 'They fill' : 'It fills'} $fills: $nobody can be there.';
   }
 
   @override
@@ -432,10 +450,14 @@ mixin EnUi on WordingBase, EnCommon {
         ? '$squares'
         : '$squares or $most';
     final it = name(NameKind.object, object);
+    // "They cover", "beside them" for a plural name (the gameplay audit of
+    // 2026-12-12, C-12: the steps).
+    final plural = _plural(object);
+    final covers = plural ? 'They cover' : 'It covers';
     // People are in a vehicle, not on it: its card says only its size
     // (GEN-078; the lines of `objectUseLines` say where they sit).
     if (!sit || (mode != Mode.cat && vehicleKinds.contains(object))) {
-      return 'It covers $many squares.';
+      return '$covers $many squares.';
     }
     if (mode == Mode.cat) {
       // The owner's wording for the cats (2026-12-04, "Approve all").
@@ -445,10 +467,8 @@ mixin EnUi on WordingBase, EnCommon {
           : 'other squares';
       // "the reeds' other square": the possessive of a plural name
       // (owner, 2026-12-06 (review walkthrough); "the reeds's" until then).
-      final its = enPlurals.contains(object) || enPlurals.contains(it)
-          ? "$it'"
-          : "$it's";
-      return 'It covers $many squares. If a cat is on one of the squares, it '
+      final its = plural ? "$it'" : "$it's";
+      return '$covers $many squares. If a cat is on one of the squares, it '
           'is "$on" the $it, not "beside" the $its $other.';
     }
     // The owner's wording of 2026-12-01 for the bed, with each object's
@@ -457,8 +477,9 @@ mixin EnUi on WordingBase, EnCommon {
     // squares, it is considered "on" the bed, not "beside" the adjacent
     // bed square." until then).
     final on = enInKinds.contains(object) ? 'in' : 'on';
-    return 'It covers $many squares. Someone $on one of its squares is '
-        '"$on" the $it, not "beside" it.';
+    return '$covers $many squares. Someone $on one of '
+        '${plural ? 'their' : 'its'} squares is "$on" the $it, not "beside" '
+        '${plural ? 'them' : 'it'}.';
   }
 
   // ---- lessons ------------------------------------------------------

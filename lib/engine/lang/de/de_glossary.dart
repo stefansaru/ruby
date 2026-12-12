@@ -37,8 +37,9 @@ deGlossary = <String, (String, String)>{
         'und in einer Spalte auch nicht.',
   ),
   'in': (
-    // "In / an" (2026-12-12, after the owner's English "In / at").
-    'In / an',
+    // "In / auf / an" (2026-12-12, after the owner's English "In / on /
+    // at"; the gameplay audit's C-44: the text teaches "auf" too).
+    'In / auf / an',
     '**In** einem Bereich heißt: auf einem beliebigen Feld dieses Bereichs. '
         'Die dicken Wände zeigen, wo der Bereich endet. Sein Name steht auf '
         'einem Schild. Bei manchen Bereichen sagt man „auf“ oder „an“: auf der '

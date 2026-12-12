@@ -21,8 +21,10 @@ itGlossary = <String, (String, String)>{
   ),
   'in': (
     // "In / a" (2026-12-12, after the owner's English "In / at"): "al
-    // Binario 2" opens this card; "In (nel, nella)" until then.
-    'In / a',
+    // Binario 2" opens this card; "In (nel, nella)" until then. "In / su /
+    // a" (after the owner's English "In / on / at"; the gameplay audit's
+    // C-49: the text teaches "su" too).
+    'In / su / a',
     '**In** una zona vuol dire in una qualsiasi casella di quella zona. I '
         'muri spessi mostrano dove finisce la zona. Il nome è scritto su '
         "un'etichetta. Per alcune zone si dice **a** o **su**: al Binario 2, "

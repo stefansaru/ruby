@@ -10,6 +10,7 @@
 ///                       noun takes after a number, the noun types
 ///   pl_people.dart      the names of the people, declined
 ///   pl_objects.dart     objects, door and window, looks, finds, lost things
+///   pl_plurals.dart     the objects' plurals for the rule lines
 ///   pl_areas.dart       areas (each with its preposition), places, grids
 ///   pl_names.dart       `knows`, `name`, `forms`, the small pieces
 ///   pl_statements.dart  statements, case rules

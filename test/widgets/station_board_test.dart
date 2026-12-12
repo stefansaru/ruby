@@ -59,7 +59,8 @@ void main() {
           final intoCar =
               (cars.contains(above) || cars.contains(x.index)) &&
               y.area != x.area;
-          expect(may, y.kind < 0 && !intoCar, reason: why);
+          // Nor over the wall into another area (the audit's A-09).
+          expect(may, y.kind < 0 && !intoCar && y.area == x.area, reason: why);
         }
       }
     }

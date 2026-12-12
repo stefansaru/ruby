@@ -161,7 +161,7 @@ void main() {
   });
 
   test('APP-UX-004 "at Platform 2" and "in the Cloakroom" open one card, '
-      '"In / at" (owner, 2026-12-12)', () {
+      '"In / on / at" (owner, 2026-12-12)', () {
     setLanguage(Language.enGb);
     const station = '''
 case platform
@@ -193,8 +193,9 @@ clue A is in F|B''';
       expect(linked, hasLength(1), reason: said(i));
       expect(linked.single, i == 1 ? 'in' : 'at', reason: said(i));
     }
-    expect(termOf('in').title, 'In / at');
+    expect(termOf('in').title, 'In / on / at');
     expect(termText(termOf('in')), contains('at Platform 2'));
+    expect(termText(termOf('in')), contains('on the Deck'));
   });
 
   test('APP-UX-004 the cards of "area" and "grid" have the words of the owner '

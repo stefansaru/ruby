@@ -52,8 +52,9 @@ roGlossary = <String, (String, String)>{
   // "printre movile" (was "printre pini", an area Romanian lacks):
   // ChatGPT + Gemini review, 2026-12-06.
   'in': (
-    // "În / la" (2026-12-12, after the owner's English "In / at").
-    'În / la',
+    // "În / pe / la" (2026-12-12, after the owner's English "In / on /
+    // at"; the gameplay audit's C-35: the text teaches "pe" too).
+    'În / pe / la',
     '**În** bucătărie înseamnă pe oricare căsuță a zonei cu acest nume. '
         'Pereții groși arată unde se termină o zonă, iar numele ei este '
         'scris pe o etichetă. La '

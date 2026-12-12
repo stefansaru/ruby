@@ -1124,7 +1124,7 @@
   {
    "id": "corner_counter_ne",
    "group": "object",
-   "kind": "corner counter",
+   "kind": "kitchen corner counter",
    "period": "today",
    "modes": [
     "detective",
@@ -1172,14 +1172,14 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/corner_counter_ne1",
-    "wide/corner_counter_ne1_blank",
-    "wide/corner_counter_ne2",
-    "wide/corner_counter_ne2_blank"
+    "wide/kitchen_corner_counter_ne1",
+    "wide/kitchen_corner_counter_ne1_blank",
+    "wide/kitchen_corner_counter_ne2",
+    "wide/kitchen_corner_counter_ne2_blank"
    ],
    "target_files": [
-    "wide/corner_counter_ne1",
-    "wide/corner_counter_ne2"
+    "wide/kitchen_corner_counter_ne1",
+    "wide/kitchen_corner_counter_ne2"
    ],
    "description": "L-shaped kitchen corner counter: wooden cupboard doors below, a light stone worktop, a sink in the bend, an L of three squares: the left arm two squares tall and the bottom arm two squares wide, the top-right quarter empty",
    "negative": "desk, sofa",
@@ -1192,7 +1192,7 @@
   {
    "id": "corner_counter_se",
    "group": "object",
-   "kind": "corner counter",
+   "kind": "kitchen corner counter",
    "period": "today",
    "modes": [
     "detective",
@@ -1240,14 +1240,14 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/corner_counter_se1",
-    "wide/corner_counter_se1_blank",
-    "wide/corner_counter_se2",
-    "wide/corner_counter_se2_blank"
+    "wide/kitchen_corner_counter_se1",
+    "wide/kitchen_corner_counter_se1_blank",
+    "wide/kitchen_corner_counter_se2",
+    "wide/kitchen_corner_counter_se2_blank"
    ],
    "target_files": [
-    "wide/corner_counter_se1",
-    "wide/corner_counter_se2"
+    "wide/kitchen_corner_counter_se1",
+    "wide/kitchen_corner_counter_se2"
    ],
    "description": "L-shaped kitchen corner counter: wooden cupboard doors below, a light stone worktop, a sink in the bend, an L of three squares: the top arm two squares wide and the left arm two squares tall, the bottom-right quarter empty",
    "negative": "desk, sofa",
@@ -1260,7 +1260,7 @@
   {
    "id": "corner_counter_nw",
    "group": "object",
-   "kind": "corner counter",
+   "kind": "kitchen corner counter",
    "period": "today",
    "modes": [
     "detective",
@@ -1309,10 +1309,10 @@
    "make": "mirror",
    "mirror_of": "corner_counter_ne",
    "existing": [
-    "wide/corner_counter_nw1",
-    "wide/corner_counter_nw1_blank",
-    "wide/corner_counter_nw2",
-    "wide/corner_counter_nw2_blank"
+    "wide/kitchen_corner_counter_nw1",
+    "wide/kitchen_corner_counter_nw1_blank",
+    "wide/kitchen_corner_counter_nw2",
+    "wide/kitchen_corner_counter_nw2_blank"
    ],
    "description": "mirror (left to right) of corner_counter_ne",
    "negative": "desk, sofa",
@@ -1326,7 +1326,7 @@
   {
    "id": "corner_counter_sw",
    "group": "object",
-   "kind": "corner counter",
+   "kind": "kitchen corner counter",
    "period": "today",
    "modes": [
     "detective",
@@ -1375,10 +1375,10 @@
    "make": "mirror",
    "mirror_of": "corner_counter_se",
    "existing": [
-    "wide/corner_counter_sw1",
-    "wide/corner_counter_sw1_blank",
-    "wide/corner_counter_sw2",
-    "wide/corner_counter_sw2_blank"
+    "wide/kitchen_corner_counter_sw1",
+    "wide/kitchen_corner_counter_sw1_blank",
+    "wide/kitchen_corner_counter_sw2",
+    "wide/kitchen_corner_counter_sw2_blank"
    ],
    "description": "mirror (left to right) of corner_counter_se",
    "negative": "desk, sofa",
@@ -6550,7 +6550,7 @@
   {
    "id": "sales_counter_lying",
    "group": "object",
-   "kind": "sales counter",
+   "kind": "till counter",
    "period": "today",
    "modes": [
     "detective",
@@ -6601,17 +6601,17 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/sales_counter",
-    "wide/sales_counter_h1",
-    "wide/sales_counter_h1_blank",
-    "wide/sales_counter_h2",
-    "wide/sales_counter_h2_blank"
+    "wide/till_counter",
+    "wide/till_counter_h1",
+    "wide/till_counter_h1_blank",
+    "wide/till_counter_h2",
+    "wide/till_counter_h2_blank"
    ],
    "target_files": [
-    "wide/sales_counter_h1",
-    "wide/sales_counter_h2"
+    "wide/till_counter_h1",
+    "wide/till_counter_h2"
    ],
-   "description": "shop sales counter: a wooden counter with a light top and a panelled front, lying across: the panelled front facing the viewer, the staff side behind it at the top, two squares long",
+   "description": "till counter: a wooden counter with a light top and a panelled front, lying across: the panelled front facing the viewer, the staff side behind it at the top, two squares long",
    "negative": "desk, bed, table",
    "notes": [
     "drawn bare: its till and card machine are tops; staff stand behind it (GEN-099)",
@@ -6623,7 +6623,7 @@
   {
    "id": "sales_counter_standing",
    "group": "object",
-   "kind": "sales counter",
+   "kind": "till counter",
    "period": "today",
    "modes": [
     "detective",
@@ -6674,16 +6674,16 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/sales_counter_v1",
-    "wide/sales_counter_v1_blank",
-    "wide/sales_counter_v2",
-    "wide/sales_counter_v2_blank"
+    "wide/till_counter_v1",
+    "wide/till_counter_v1_blank",
+    "wide/till_counter_v2",
+    "wide/till_counter_v2_blank"
    ],
    "target_files": [
-    "wide/sales_counter_v1",
-    "wide/sales_counter_v2"
+    "wide/till_counter_v1",
+    "wide/till_counter_v2"
    ],
-   "description": "shop sales counter: a wooden counter with a light top and a panelled front, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long",
+   "description": "till counter: a wooden counter with a light top and a panelled front, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long",
    "negative": "desk, bed, table",
    "notes": [
     "drawn bare: its till and card machine are tops; staff stand behind it (GEN-099)",
@@ -9668,7 +9668,7 @@
   {
    "id": "service_counter_lying",
    "group": "object",
-   "kind": "service counter",
+   "kind": "service desk",
    "period": "today",
    "modes": [
     "detective",
@@ -9712,18 +9712,18 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/service_counter",
-    "wide/service_counter_h1",
-    "wide/service_counter_h1_blank",
-    "wide/service_counter_h2",
-    "wide/service_counter_h2_blank"
+    "wide/service_desk",
+    "wide/service_desk_h1",
+    "wide/service_desk_h1_blank",
+    "wide/service_desk_h2",
+    "wide/service_desk_h2_blank"
    ],
    "target_files": [
-    "wide/service_counter_h1",
-    "wide/service_counter_h2"
+    "wide/service_desk_h1",
+    "wide/service_desk_h2"
    ],
-   "description": "service counter: a wooden counter with a light top, a small brass bell on it, lying across: the panelled front facing the viewer, two squares long",
-   "negative": "desk, bed, sales counter",
+   "description": "service desk: a wooden counter with a light top, a small brass bell on it, lying across: the panelled front facing the viewer, two squares long",
+   "negative": "desk, bed, till counter",
    "notes": [
     "the bell is its telling part (docs/ArtStyle.md 8); nothing else on it",
     "drawn bare (no tops); saved as <id> and <id>_blank: the view lays its tops (table_tops.dart)",
@@ -9734,7 +9734,7 @@
   {
    "id": "service_counter_standing",
    "group": "object",
-   "kind": "service counter",
+   "kind": "service desk",
    "period": "today",
    "modes": [
     "detective",
@@ -9778,17 +9778,17 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/service_counter_v1",
-    "wide/service_counter_v1_blank",
-    "wide/service_counter_v2",
-    "wide/service_counter_v2_blank"
+    "wide/service_desk_v1",
+    "wide/service_desk_v1_blank",
+    "wide/service_desk_v2",
+    "wide/service_desk_v2_blank"
    ],
    "target_files": [
-    "wide/service_counter_v1",
-    "wide/service_counter_v2"
+    "wide/service_desk_v1",
+    "wide/service_desk_v2"
    ],
-   "description": "service counter: a wooden counter with a light top, a small brass bell on it, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long",
-   "negative": "desk, bed, sales counter",
+   "description": "service desk: a wooden counter with a light top, a small brass bell on it, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long",
+   "negative": "desk, bed, till counter",
    "notes": [
     "the bell is its telling part (docs/ArtStyle.md 8); nothing else on it",
     "drawn bare (no tops); saved as <id> and <id>_blank: the view lays its tops (table_tops.dart)",
@@ -10779,7 +10779,7 @@
   {
    "id": "serving_counter_lying",
    "group": "object",
-   "kind": "serving counter",
+   "kind": "canteen counter",
    "period": "today",
    "modes": [
     "detective",
@@ -10807,20 +10807,20 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/serving_counter",
-    "wide/serving_counter_h1",
-    "wide/serving_counter_h1_blank",
-    "wide/serving_counter_h2",
-    "wide/serving_counter_h2_blank"
+    "wide/canteen_counter",
+    "wide/canteen_counter_h1",
+    "wide/canteen_counter_h1_blank",
+    "wide/canteen_counter_h2",
+    "wide/canteen_counter_h2_blank"
    ],
    "target_files": [
-    "wide/serving_counter_h1",
-    "wide/serving_counter_h2"
+    "wide/canteen_counter_h1",
+    "wide/canteen_counter_h2"
    ],
-   "description": "canteen serving counter: stainless steel with trays of food under a glass sneeze guard, lying across: the steel front facing the viewer, two squares long",
+   "description": "canteen counter: stainless steel with trays of food under a glass sneeze guard, lying across: the steel front facing the viewer, two squares long",
    "negative": "bank counter, aquarium, oven",
    "notes": [
-    "blocks: worktops and serving counters stay blocked (owner)",
+    "blocks: worktops and canteen counters stay blocked (owner)",
     "drawn bare (no tops); saved as <id> and <id>_blank: the view lays its tops (table_tops.dart)",
     "never laid against a room's bottom wall (GEN-098): the viewer always sees its front",
     "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
@@ -10829,7 +10829,7 @@
   {
    "id": "serving_counter_standing",
    "group": "object",
-   "kind": "serving counter",
+   "kind": "canteen counter",
    "period": "today",
    "modes": [
     "detective",
@@ -10857,19 +10857,19 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/serving_counter_v1",
-    "wide/serving_counter_v1_blank",
-    "wide/serving_counter_v2",
-    "wide/serving_counter_v2_blank"
+    "wide/canteen_counter_v1",
+    "wide/canteen_counter_v1_blank",
+    "wide/canteen_counter_v2",
+    "wide/canteen_counter_v2_blank"
    ],
    "target_files": [
-    "wide/serving_counter_v1",
-    "wide/serving_counter_v2"
+    "wide/canteen_counter_v1",
+    "wide/canteen_counter_v2"
    ],
-   "description": "canteen serving counter: stainless steel with trays of food under a glass sneeze guard, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long",
+   "description": "canteen counter: stainless steel with trays of food under a glass sneeze guard, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long",
    "negative": "bank counter, aquarium, oven",
    "notes": [
-    "blocks: worktops and serving counters stay blocked (owner)",
+    "blocks: worktops and canteen counters stay blocked (owner)",
     "drawn bare (no tops); saved as <id> and <id>_blank: the view lays its tops (table_tops.dart)",
     "never laid against a room's bottom wall (GEN-098): the viewer always sees its front",
     "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
@@ -18351,7 +18351,7 @@
   {
    "id": "sales_counter_lying_vintage",
    "group": "object",
-   "kind": "sales counter",
+   "kind": "till counter",
    "period": "vintage",
    "modes": [
     "detective"
@@ -18388,15 +18388,15 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "vintage/wide/sales_counter",
-    "vintage/wide/sales_counter_h1",
-    "vintage/wide/sales_counter_h1_blank",
-    "vintage/wide/sales_counter_h2",
-    "vintage/wide/sales_counter_h2_blank"
+    "vintage/wide/till_counter",
+    "vintage/wide/till_counter_h1",
+    "vintage/wide/till_counter_h1_blank",
+    "vintage/wide/till_counter_h2",
+    "vintage/wide/till_counter_h2_blank"
    ],
    "target_files": [
-    "vintage/wide/sales_counter_h1",
-    "vintage/wide/sales_counter_h2"
+    "vintage/wide/till_counter_h1",
+    "vintage/wide/till_counter_h2"
    ],
    "description": "old station ticket counter: dark wood with a brass grille, about 1900-1930 style, lying across: the panelled front facing the viewer, the staff side behind it at the top",
    "negative": "desk, bed, table",
@@ -18410,7 +18410,7 @@
   {
    "id": "sales_counter_standing_vintage",
    "group": "object",
-   "kind": "sales counter",
+   "kind": "till counter",
    "period": "vintage",
    "modes": [
     "detective"
@@ -18448,14 +18448,14 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "vintage/wide/sales_counter_v1",
-    "vintage/wide/sales_counter_v1_blank",
-    "vintage/wide/sales_counter_v2",
-    "vintage/wide/sales_counter_v2_blank"
+    "vintage/wide/till_counter_v1",
+    "vintage/wide/till_counter_v1_blank",
+    "vintage/wide/till_counter_v2",
+    "vintage/wide/till_counter_v2_blank"
    ],
    "target_files": [
-    "vintage/wide/sales_counter_v1",
-    "vintage/wide/sales_counter_v2"
+    "vintage/wide/till_counter_v1",
+    "vintage/wide/till_counter_v2"
    ],
    "description": "old station ticket counter: dark wood with a brass grille, about 1900-1930 style, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person",
    "negative": "desk, bed, table",
