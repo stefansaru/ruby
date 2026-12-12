@@ -1637,3 +1637,6 @@ in docs/History.md). Every item named here says what is left.
   Please think of ways to make the trains two columns wide, because only one makes it
   hard to distinguish the objects within each car." Board fixes: the list above. Trains
   two squares wide: options with mockups first, then the owner picks.
+  - Owner: in a 2-wide car, two of a kind may face each other across the aisle (never
+    two in a row along one side). The choice of option A-D (output/scratch/more48) is
+    pending: sent as pictures to the phone.
