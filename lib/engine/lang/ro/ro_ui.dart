@@ -183,6 +183,8 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
           ? 'Pisicile pot fi în $it.'
           : 'Pisicile pot sta pe $it.',
       ObjectUse.noCat => 'Nicio pisică nu poate fi aici.',
+      // Owner, 2026-12-12, input/8 (GEN-101). Agent draft (TODO 142).
+      ObjectUse.catsWater => 'Pisicile nu intră: conține apă.',
       ObjectUse.reindeerFrosty => 'Renii și Frosty nu pot fi aici.',
     };
   }
@@ -288,16 +290,6 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get catsWaterRule => 'Pisicile nu intră în apă.';
 
-  /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
-  @override
-  String get catsWaterBathRule =>
-      'Pisicile nu intră în apă, nici măcar în cadă.';
-
-  /// A bathtub and no water (owner, 2026-12-09, B6: «Pisicile nu intră în
-  /// cadă.», the owner's).
-  @override
-  String get catsBathRule => 'Pisicile nu intră în cadă.';
-
   /// A boat, a raft or a canoe on the water (owner, 2026-12-09, R16; the
   /// canoe that afternoon). Agent draft.
   @override
@@ -315,10 +307,6 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'apă';
-  // The word the bath lines link to the bath's card (owner, 2026-12-10,
-  // input/3, TODO 304: "cadă" a chip).
-  @override
-  String get catsBathWord => 'cadă';
   // The words the float line links to the floats' cards (TODO 313).
   @override
   String catsFloatWord(CatFloat f) => switch (f) {

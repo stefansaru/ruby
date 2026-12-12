@@ -230,8 +230,9 @@ and the books' glossary say the same text, so the three agree.
 **Every area and object a case's lines name is a link** (the same ruling, "Everywhere
 tappable", carried through on the afternoon of 2026-12-07):
 
-- The cats' climbing line (`catsClimbLine`) links each object it names: "Cats can sit on
-  everything except the [[obj:block:clothes rack|clothes rack]]."
+- The cats' sitting line (`catsClimbLine`) links each object it names: "Cats can sit on
+  every object except the [[obj:block:planter|planter]] and the
+  [[obj:block:bicycle|bicycle]]." (GEN-102, 2026-12-12)."
 - The cats' water line links its word for the water to the case's one closed area
   (`catsWaterLine` and `catsWaterWord` in base.dart; the word in each language's `_ui`
   file: water, agua, eau, wody, água, apă): "Cats don't go in the [[water:1|water]]." With
@@ -242,7 +243,11 @@ tappable", carried through on the afternoon of 2026-12-07):
   should highlight only the water squares, not the raft squares"): `areaSquares` lights
   only the squares of the closed area that hold no object, the water itself, not a raft,
   a boat or a footbridge on it; `areaOfLink` gives its area, so the card is the area's
-  card, as before. *Why:* the word says the water, and the raft is where a cat may be.
+  card, as before. **Since 2026-12-12** (owner, input/8, GEN-101: "the ducks' squares
+  included") it lights every square the water rule keeps a cat off (`catWaterSquares` in
+  objects.dart): the water with the ducks, reeds and swim rings in it, and every object
+  that holds water; with no water area it opens the card of the first such object
+  (`cardOfLink`). The ducks were dark until then because only bare squares were lit. *Why:* the word says the water, and the raft is where a cat may be.
   From the afternoon of 2026-12-07 until that ruling it was an `area:` link and lit the
   whole area.
 - Every area name in a statement links its area inside its bold: "He was [[in|in]] the

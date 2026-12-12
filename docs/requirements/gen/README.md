@@ -118,3 +118,5 @@ Conventions:
 | [GEN-098](GEN-098.md) | A counter never shows the player its back |
 | [GEN-099](GEN-099.md) | A person can stand behind a counter where staff stand |
 | [GEN-100](GEN-100.md) | A train is a station: tracks one square wide, a car an area, the engine a nose and a cab |
+| [GEN-101](GEN-101.md) | In Cats mode "Cats don't go in the water" covers every object that holds water |
+| [GEN-102](GEN-102.md) | In Cats mode one rule names every object a cat cannot sit on |

@@ -131,6 +131,8 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
             ? 'I gatti possono starci dentro.'
             : 'I gatti possono starci sopra.',
       ObjectUse.noCat => 'Nessun gatto può stare qui.',
+      // Owner, 2026-12-12, input/8 (GEN-101). Agent draft (TODO 142).
+      ObjectUse.catsWater => 'I gatti non ci entrano: contiene acqua.',
       ObjectUse.reindeerFrosty => 'Le renne e Frosty non possono stare qui.',
     };
   }
@@ -225,16 +227,6 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String get catsWaterRule => "I gatti non entrano nell'acqua.";
 
-  /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
-  // Agent draft (TODO 142).
-  @override
-  String get catsWaterBathRule =>
-      "I gatti non entrano nell'acqua, nemmeno nella vasca.";
-
-  /// A bathtub and no water (owner, 2026-12-09, B6). Agent draft.
-  @override
-  String get catsBathRule => 'I gatti non entrano nella vasca.';
-
   /// A boat, a raft or a canoe on the water (owner, 2026-12-09, R16; the
   /// canoe that afternoon). Agent draft.
   @override
@@ -254,9 +246,6 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'acqua';
-  // The word the bath lines link to the bath's card (TODO 304).
-  @override
-  String get catsBathWord => 'vasca';
   // The words the float line links to the floats' cards (TODO 313).
   @override
   String catsFloatWord(CatFloat f) => switch (f) {

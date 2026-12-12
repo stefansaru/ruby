@@ -21,10 +21,10 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/hint_story.dart';
-import 'package:ruby/engine/lang/base.dart' show hasBath;
 import 'package:ruby/engine/lang/catalogue.dart';
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/objects.dart' show holdsWater;
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/tier.dart';
 import 'package:ruby/engine/wording.dart';
@@ -44,6 +44,9 @@ import '../support/doors.dart';
 import '../support/fonts.dart';
 import '../support/languages.dart';
 import '../support/taps.dart';
+
+/// A case with an object that holds water (the bath line went 2026-12-12).
+bool hasBath(CaseDef c) => c.cells.any((x) => holdsWater(c, x.kind));
 
 const String outRoot = '../../../output/explore_campaign/B/games';
 

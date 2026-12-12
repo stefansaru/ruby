@@ -709,28 +709,20 @@ mixin EnStatements on WordingBase, EnCommon {
       '**not even diagonally**, and the ${findName(findOf(c, mode))} was '
       'next to nobody.';
 
-  /// The cats' climbing line of [c] (GEN-073 as amended on 2026-12-05;
-  /// owner, problem 102, "List, or 'all but'", approved English).
+  /// The cats' sitting line of [c] (GEN-102; owner, 2026-12-12, input/10:
+  /// "Cats can sit on every object except the planter and the bicycle.").
+  /// Empty when every object allows a cat. Proposed in every language; the English is the owner's.
   @override
   String catsClimbLine(CaseDef c) {
-    final line = climbLine(c);
-    if (line == null) return '';
-    final (form, kinds) = line;
+    final kinds = catsNoSitKinds(c);
+    if (kinds.isEmpty) return '';
     // Each object named is a link to its card (owner, 2026-12-07, problem
     // 111: "Everywhere tappable"); the words read the same.
-    String named(int k) => objectMark(c.kinds[k], ruleObjectName(c, k));
-    return switch (form) {
-      ClimbForm.every => 'Cats can sit on every object.',
-      // "everything" (owner, 2026-12-09, R17: the pigs are no object;
-      // "every object except" until then).
-      ClimbForm.except =>
-        'Cats can sit on everything except '
-            'the ${named(kinds.single)}.',
-      // "on the crate and in the cardboard box" ([enInKinds]).
-      ClimbForm.list =>
-        'Cats can also sit '
-            '${places(<(String, String)>[for (final k in kinds) (objectPrep(c, k, Mode.cat), 'the ${named(k)}')], 'and')}.',
-    };
+    final named = <String>[
+      for (final k in kinds)
+        'the ${objectMark(c.kinds[k], ruleObjectName(c, k))}',
+    ];
+    return 'Cats can sit on every object except ${joined(named, 'and')}.';
   }
 
   /// The vehicles one rides on top of, "on" in the barred line where the

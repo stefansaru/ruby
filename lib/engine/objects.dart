@@ -32,13 +32,46 @@ const Set<String> vehicleKinds = <String>{
 /// its card says "People can be in it.".
 const Set<String> inObjectKinds = <String>{bathKind, 'tent'};
 
-/// The bathtub: in a Cats case it holds water and no cat (GEN-081), and
-/// the water line names it (`catsWaterBathRule`, owner, 2026-12-08).
+/// The bathtub: in a Cats case it holds water and no cat (GEN-081).
 const String bathKind = 'bathtub';
+
+/// The objects that hold water, by the English (UK) name of their kind
+/// (GEN-081; GEN-101: owner, 2026-12-12, input/8, "Cats don't go in the
+/// water" covers the water floors and every object that holds water). The
+/// engine's copy of the data's `waterKinds` (`KindSpec.holdsWater`), as
+/// [vehicleKinds] is: the engine reads no data (GEN-023), and a test holds
+/// the two lists equal.
+const Set<String> waterObjectKinds = <String>{
+  'bathtub',
+  'fountain',
+  'rock pool',
+  'trough',
+  'well',
+  'ice hole',
+  'waterfall',
+};
 
 /// True when object [kind] of case [c] is a vehicle ([vehicleKinds]).
 bool isVehicle(CaseDef c, int kind) =>
     kind >= 0 && vehicleKinds.contains(c.kinds[kind].name);
+
+/// True when object [kind] of case [c] holds water ([waterObjectKinds]).
+bool holdsWater(CaseDef c, int kind) =>
+    kind >= 0 && waterObjectKinds.contains(c.kinds[kind].name);
+
+/// The squares the cats' water rule keeps every cat off (GEN-101; owner,
+/// 2026-12-12, input/8): every square of a closed area (GEN-070) that no
+/// cat can be on, the water and whatever stands in it that holds no cat
+/// (a duck, the reeds, a swim ring), and every square of an object that
+/// holds water. Not a boat, a raft, a canoe or a bridge on the water: a
+/// cat may be there (owner, 2026-12-07, problem 121). What a tap on the
+/// word "water" of the rule line lights.
+Set<int> catWaterSquares(CaseDef c) => <int>{
+  for (final x in c.cells)
+    if (holdsWater(c, x.kind) ||
+        (c.areas[x.area].closed && (x.kind < 0 || !c.canBeOnKind(x.kind))))
+      x.index,
+};
 
 /// The squares of every object: one list per object, each in reading
 /// order, the lists in reading order of their first square. Squares of

@@ -119,25 +119,26 @@ void main() {
   final en = wordings[Language.enGb]!;
   final ro = wordings[Language.ro]!;
 
-  test('GEN-073 the cats line names two potted plants in the plural, '
+  test('GEN-102 GEN-073 the cats line names two potted plants in the '
+      'plural, '
       'one in the singular', () {
     final two = parseCase(home(2));
     final one = parseCase(home(1));
     expect(
       plain(en.catsClimbLine(two)),
-      'Cats can sit on everything except the potted plants.',
+      'Cats can sit on every object except the potted plants.',
     );
     expect(
       plain(en.catsClimbLine(one)),
-      'Cats can sit on everything except the potted plant.',
+      'Cats can sit on every object except the potted plant.',
     );
     expect(
       plain(ro.catsClimbLine(two)),
-      'Pisicile pot sta oriunde, în afară de plantele în ghivece.',
+      'Pisicile pot sta pe orice obiect, în afară de plantele în ghivece.',
     );
     expect(
       plain(ro.catsClimbLine(one)),
-      'Pisicile pot sta oriunde, în afară de planta în ghiveci.',
+      'Pisicile pot sta pe orice obiect, în afară de planta în ghiveci.',
     );
   });
 
@@ -216,12 +217,13 @@ void main() {
     for (final text in all) {
       final c = parseCase(text);
       final lines = <(Language, String, List<int>)>[];
-      final climb = climbLine(c);
+      // The cats' sitting line, of the Cats pack only (GEN-102).
+      final climb = catPackCases.contains(text)
+          ? catsNoSitKinds(c)
+          : const <int>[];
       for (final lang in Language.values) {
         final w = wordings[lang]!;
-        if (climb != null && climb.$2.isNotEmpty) {
-          lines.add((lang, w.catsClimbLine(c), climb.$2));
-        }
+        if (climb.isNotEmpty) lines.add((lang, w.catsClimbLine(c), climb));
         for (final b in c.barred) {
           final kinds = barredLine(c, b).kinds;
           if (kinds.isEmpty) continue;

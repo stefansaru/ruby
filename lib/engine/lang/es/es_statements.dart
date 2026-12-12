@@ -669,52 +669,18 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
   /// "la mesa", "el armario": object [k] with its article.
   String _theObject(CaseDef c, int k) => ruleNoun(c, k).withEl;
 
-  /// Agent draft of the owner's English of 2026-12-05 (GEN-073 as amended,
-  /// problem 102; TODO 142): "Los gatos también pueden subirse a la mesa,
-  /// al estante y al armario."
+  /// The cats' sitting line of [c] (GEN-102; owner, 2026-12-12, input/10:
+  /// "Cats can sit on every object except the planter and the bicycle.").
+  /// Empty when every object allows a cat. Agent draft (TODO 142).
   @override
   String catsClimbLine(CaseDef c) {
-    final line = climbLine(c);
-    if (line == null) return '';
-    final (form, kinds) = line;
-    // Each object named is a link to its card (owner, 2026-12-07, problem
-    // 111: "Everywhere tappable"); the words read the same.
-    return switch (form) {
-      ClimbForm.every => 'Los gatos pueden subirse a cualquier objeto.',
-      // "a todo" (owner, 2026-12-09, R17: the pigs are no object).
-      // "excepto al seto", the "a" said again (owner, 2026-12-12, the
-      // gameplay audit C-28; "excepto el seto" until then).
-      ClimbForm.except =>
-        'Los gatos pueden subirse a todo, excepto '
-            '${objectIn(c, kinds.single, '${ruleNoun(c, kinds.single).al} ${ruleNoun(c, kinds.single).word}')}.',
-      ClimbForm.list => _climbList(c, kinds),
-    };
-  }
-
-  /// "Los gatos también pueden subirse a la mesa, y meterse en las cajas
-  /// de cartón.": a kind a cat is in ([esInKinds]) with its own verb (the
-  /// coordinator under the owner's permission, 2026-12-08, a tester's
-  /// question: "subirse a las cajas de cartón" until then).
-  String _climbList(CaseDef c, List<int> kinds) {
-    String named(int k) => objectMark(c.kinds[k], ruleNoun(c, k).word);
-    final up = <String>[
-      for (final k in kinds)
-        if (!esInKinds.contains(c.kinds[k].name))
-          '${ruleNoun(c, k).al} ${named(k)}',
-    ];
-    final into = <String>[
-      for (final k in kinds)
-        if (esInKinds.contains(c.kinds[k].name))
-          'en ${ruleNoun(c, k).el} ${named(k)}',
-    ];
-    if (into.isEmpty) {
-      return 'Los gatos también pueden subirse ${joined(up, 'y')}.';
-    }
-    if (up.isEmpty) {
-      return 'Los gatos también pueden meterse ${joined(into, 'y')}.';
-    }
-    return 'Los gatos también pueden subirse ${joined(up, 'y')}, y meterse '
-        '${joined(into, 'y')}.';
+    final kinds = catsNoSitKinds(c);
+    if (kinds.isEmpty) return '';
+    // Each object named is a link to its card (problem 111). "excepto al
+    // seto", the "a" said again (owner, 2026-12-12, the gameplay audit
+    // C-28).
+    return 'Los gatos pueden subirse a cualquier objeto, excepto '
+        '${joined(<String>[for (final k in kinds) objectIn(c, k, '${ruleNoun(c, k).al} ${ruleNoun(c, k).word}')], 'y')}.';
   }
 
   /// Agent draft of the owner's English of 2026-12-05 (GEN-071 as amended,

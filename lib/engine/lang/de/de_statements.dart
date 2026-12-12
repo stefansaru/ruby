@@ -730,23 +730,18 @@ mixin DeStatements on WordingBase, DeCommon {
         '${objectMark(c.kinds[k], n.words(DeCase.dat, DeDet.def))}';
   }
 
-  /// "auf dem Tisch und im Karton": the preposition said with each, as
-  /// German does.
+  /// The cats' sitting line of [c] (GEN-102; owner, 2026-12-12, input/10:
+  /// "Cats can sit on every object except the planter and the bicycle.").
+  /// Empty when every object allows a cat. Agent draft (TODO 142).
   @override
   String catsClimbLine(CaseDef c) {
-    final line = climbLine(c);
-    if (line == null) return '';
-    final (form, kinds) = line;
+    final kinds = catsNoSitKinds(c);
+    if (kinds.isEmpty) return '';
+    // "außer auf dem Pflanzkübel und auf dem Fahrrad": the preposition
+    // said with each, as German does.
     String at(int k) => _onThe(c, k, isIn(c, k, Mode.cat) ? 'in' : 'auf');
-    return switch (form) {
-      ClimbForm.every => 'Katzen können auf jedem Gegenstand sitzen.',
-      // "überall" (owner, 2026-12-09, R17: the pigs are no object).
-      ClimbForm.except =>
-        'Katzen können überall sitzen, außer ${at(kinds.single)}.',
-      ClimbForm.list =>
-        'Katzen können auch '
-            '${joined(<String>[for (final k in kinds) at(k)], 'und')} sitzen.',
-    };
+    return 'Katzen können auf jedem Gegenstand sitzen, außer '
+        '${joined(<String>[for (final k in kinds) at(k)], 'und')}.';
   }
 
   /// The vehicles one rides on top of, "auf" in the barred line where the

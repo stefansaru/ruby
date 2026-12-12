@@ -3284,3 +3284,30 @@ unchanged; no pack changed.
   (`term_picture.dart`; `TermPicture.of` lets the speaker be placed).
   `test/widgets/behind_card_test.dart`; `behind_shots_test.dart` draws the beach café of the
   screenshots. Pictures: `output/scratch/more65/` (`before/`, `after/`).
+## Cats: water objects, one sitting line; the person with one square left (2026-12-12, worktree agent)
+
+Owner, 2026-12-12, input/8 and input/10, and the ruling on the next person.
+
+- **8, the water covers what holds water (GEN-101):** `waterKinds` moved to settings.dart with
+  `KindSpec.holdsWater`, the engine's copy `waterObjectKinds` / `holdsWater` /
+  `catWaterSquares` in objects.dart (a test holds them equal); no new kind (no aquarium in any
+  place). The water line is said with water or with such an object; the bath lines
+  (`catsWaterBathRule`, `catsBathRule`, `catsBathWord`) went from every language. The card of
+  such an object says "Cats don't get in: it holds water." (`ObjectUse.catsWater`, every
+  language, agent drafts but the English). The word "water" lights `catWaterSquares`: the
+  ducks, reeds and swim rings in the water too (they were dark because the link lit only
+  bare squares since problem 121), never a raft or a boat; with no water area it opens the
+  first water object's card (`cardOfLink`). A tap on such a square says the water rule.
+- **10, one sitting line (GEN-102):** `catsNoSitKinds` in base.dart; "Cats can sit on every
+  object except the planter and the bicycle.", the language's own "and", nothing when all
+  allow a cat; `ClimbForm` and `climbLine` gone. The float clause ("but they can sit on a
+  raft") stays: the raft stands in the water the rule closes. No lesson taught the old lines.
+- **The person with one square left (APP-GAM-019):** `boardOpenSquares`, `oneSquareLeft` in
+  session.dart, read by `tap`. From the board alone the open squares are the same for every
+  waiting person, so it moves the selection exactly when one square is left, to the first
+  waiting in the list's order; that is the person the old order chose too, so on a phone it
+  shows only where the old order would not have.
+- Packs made again: no case changed (the rule lines are wording, not case text).
+- Tests: `test/engine/one_square_left_test.dart`, `test/screens/one_square_left_test.dart`,
+  `test/gen/cat_water_test.dart`, `test/lang/case_rule_lines_test.dart` and the tests of the
+  old lines updated. Pictures: output/scratch/more60/.

@@ -20,6 +20,7 @@ import 'lang/lang.dart';
 import 'lesson_people.dart';
 import 'logic_solver.dart' show Technique;
 import 'model.dart';
+import 'objects.dart' show catWaterSquares, holdsWater;
 import 'story.dart';
 
 export 'lang/marks.dart' show ClueSpan, areaLink, objectLink, waterLink;
@@ -529,20 +530,35 @@ int? areaOfLink(String id) => id.startsWith(areaLink)
 
 /// The squares of the area behind link [id] on the grids of [c], which a
 /// tap on its name lights (APP-UX-004, problem 111). For a [waterLink]
-/// only the squares of that area that hold no object: the water, not a
-/// raft or a boat on it (owner, 2026-12-07, problem 121: "we should
-/// highlight only the water squares, not the raft squares"). Empty for any
-/// other id, and for an area [c] does not have. A water link naming
-/// several areas lights the water of each (GEN-094).
+/// every square the cats' water rule keeps a cat off ([catWaterSquares]):
+/// the water of every closed area with the ducks and reeds in it, and the
+/// objects that hold water (owner, 2026-12-12, input/8, GEN-101: "the
+/// ducks' squares included"); never a raft or a boat on it (owner,
+/// 2026-12-07, problem 121: "we should highlight only the water squares,
+/// not the raft squares"). From problem 121 until 2026-12-12 only the bare
+/// squares. Empty for any other id, and for an area [c] does not have.
 Set<int> areaSquares(CaseDef c, String id) {
-  final water = id.startsWith(waterLink);
-  final areas = water ? waterAreasOf(id).toSet() : <int>{?areaOfLink(id)};
-  areas.removeWhere((int a) => a < 0 || a >= c.areas.length);
-  if (areas.isEmpty) return const <int>{};
+  if (id.startsWith(waterLink)) return catWaterSquares(c);
+  final area = areaOfLink(id);
+  if (area == null || area < 0 || area >= c.areas.length) {
+    return const <int>{};
+  }
   return <int>{
     for (final x in c.cells)
-      if (areas.contains(x.area) && (!water || x.kind < 0)) x.index,
+      if (x.area == area) x.index,
   };
+}
+
+/// The card link [id] opens in case [c]: [id] itself, except a [waterLink]
+/// of a case with no water area (only objects that hold water, GEN-101),
+/// which opens the card of its first such object, whose card says it holds
+/// water.
+String cardOfLink(CaseDef c, String id) {
+  if (!id.startsWith(waterLink) || areaOfLink(id) != null) return id;
+  for (final x in c.cells) {
+    if (holdsWater(c, x.kind)) return objectLinkOf(c.kinds[x.kind]);
+  }
+  return id;
 }
 
 /// The link of the object on square [cell] of [c], whose card a long press

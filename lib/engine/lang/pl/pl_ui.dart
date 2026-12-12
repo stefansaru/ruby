@@ -280,6 +280,8 @@ mixin PlUi on WordingBase, PlNames {
       ObjectUse.catsOn =>
         catIn ? 'Koty mogą być $inIt.' : 'Koty mogą $onIt siedzieć.',
       ObjectUse.noCat => 'Żaden kot nie może tu być.',
+      // Owner, 2026-12-12, input/8 (GEN-101). Agent draft (TODO 142).
+      ObjectUse.catsWater => 'Koty nie wchodzą do środka: jest tam woda.',
       ObjectUse.reindeerFrosty => 'Renifery i Frosty nie mogą tu być.',
     });
   }
@@ -394,21 +396,12 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get catsWaterRule => 'Koty nie wchodzą do wody.';
 
-  /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
-  // Agent draft (TODO 142).
-  @override
-  String get catsWaterBathRule => 'Koty nie wchodzą do wody, nawet do wanny.';
-
   /// The English "Each case may add its own rule, shown above the
   /// statements." on all three doors (owner, 2026-12-09, R18; "...,
   /// podaną pod planszą.", Christmas only, until then). Agent draft (TODO
   /// 142).
   static const String caseRuleLine =
       'Każda sprawa może mieć własną zasadę, podaną nad wypowiedziami.';
-
-  /// A bathtub and no water (owner, 2026-12-09, B6). Agent draft.
-  @override
-  String get catsBathRule => 'Koty nie wchodzą do wanny.';
 
   /// A boat, a raft or a canoe on the water (owner, 2026-12-09, R16; the
   /// canoe that afternoon, "kajak" as the object's name). Agent draft.
@@ -428,10 +421,6 @@ mixin PlUi on WordingBase, PlNames {
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'wody';
-  // The word the bath lines link to the bath's card (TODO 304), in the
-  // case both lines use ("do wanny").
-  @override
-  String get catsBathWord => 'wanny';
   // The words the float line links to the floats' cards (TODO 313), in
   // the case the line uses ("w łódce", "na tratwie", "w kajaku").
   @override

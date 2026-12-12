@@ -31,7 +31,6 @@ library;
 
 import '../../clue.dart';
 import '../../model.dart';
-import '../../objects.dart';
 import '../../story.dart';
 import '../base.dart';
 import '../marks.dart';
@@ -632,39 +631,18 @@ mixin PlStatements on WordingBase, PlNames {
     return <String>[for (final r in out) plTie(r)];
   }
 
-  /// "na stół", "do pudła": where a cat jumps onto object [k], the name
-  /// linked to its card (owner, 2026-12-07, problem 111: "Everywhere
-  /// tappable").
-  String _ontoObject(CaseDef c, int k) {
-    final o = ruleThing(c, k);
-    return o.prep == 'w' && !isVehicle(c, k)
-        ? 'do ${objectMark(c.kinds[k], o.gen)}'
-        : 'na ${objectMark(c.kinds[k], o.acc)}';
-  }
-
-  /// Agent draft of the owner's English of 2026-12-05 (GEN-073 as amended,
-  /// problem 102; TODO 142): "Koty mogą też wskakiwać na stół, na regał i
-  /// na szafę."
+  /// The cats' sitting line of [c] (GEN-102; owner, 2026-12-12, input/10:
+  /// "Cats can sit on every object except the planter and the bicycle.").
+  /// Empty when every object allows a cat. Agent draft (TODO 142).
   @override
   String catsClimbLine(CaseDef c) {
-    final line = climbLine(c);
-    if (line == null) return '';
-    final (form, kinds) = line;
-    // "siedzieć na każdym obiekcie", as the English "sit on every object"
-    // and the game's word "obiekt" ("wskakiwać na każdy przedmiot" until
-    // then; ChatGPT review + agent, 2026-12-07). The list keeps
-    // "wskakiwać na" with the accusative: most objects that block have no
-    // locative in the tables.
-    return plTie(switch (form) {
-      ClimbForm.every => 'Koty mogą siedzieć na każdym obiekcie.',
-      // "wszędzie" (owner, 2026-12-09, R17: the cows are no object).
-      ClimbForm.except =>
-        'Koty mogą siedzieć wszędzie, oprócz '
-            '${objectMark(c.kinds[kinds.single], ruleThing(c, kinds.single).gen)}.',
-      ClimbForm.list =>
-        'Koty mogą też wskakiwać '
-            '${joined(<String>[for (final k in kinds) _ontoObject(c, k)], 'i')}.',
-    });
+    final kinds = catsNoSitKinds(c);
+    if (kinds.isEmpty) return '';
+    // "oprócz" with the genitive, as the line of one kind had it.
+    return plTie(
+      'Koty mogą siedzieć na każdym obiekcie oprócz '
+      '${joined(<String>[for (final k in kinds) objectMark(c.kinds[k], ruleThing(c, k).gen)], 'i')}.',
+    );
   }
 
   /// Agent draft of the owner's English of 2026-12-05 (GEN-071 as amended,

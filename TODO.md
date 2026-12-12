@@ -2186,3 +2186,13 @@ in docs/History.md). Every item named here says what is left.
     redrawn over the head missed the room's shade; fixed, `behind_shade_test.dart`); the card
     "Behind" draws the counter with Anna's head behind it (`behind_card_test.dart`). Pictures in
     output/scratch/more65/. To see on the phone.
+  - [x] **Done 2026-12-12 (worktree agent), 8, 10 and the next person:** the water rule covers
+    every object that holds water (`KindSpec.holdsWater`, `waterObjectKinds`; GEN-101): the card
+    line "Cats don't get in: it holds water." in every language, the word "water" lights the
+    water, the ducks in it and the objects that hold water, the bath lines gone; one sitting line
+    "Cats can sit on every object except the planter and the bicycle." (GEN-102; the raft clause
+    of the water line kept); after a placement the person with one square left on the board is
+    selected (APP-GAM-019; from the board alone that is when one square is left, the first
+    waiting). Packs made again: no case changed. docs/process/DoneLog.md; pictures
+    output/scratch/more60/. Not done here: 9 (hills), 11 (rowboat), the bicycle's lift, the
+    phone install.

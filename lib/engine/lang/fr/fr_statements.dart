@@ -775,43 +775,22 @@ mixin FrStatements on WordingBase, FrCommon {
   /// "la table", "l'étagère": object [k] with its article.
   String _theObject(CaseDef c, int k) => ruleNoun(c, k).theWord;
 
-  /// Agent draft of the owner's English of 2026-12-05 (GEN-073 as amended,
-  /// problem 102; TODO 142): "Les chats peuvent aussi s'asseoir sur la
-  /// table, l'étagère et l'armoire."
+  /// The cats' sitting line of [c] (GEN-102; owner, 2026-12-12, input/10:
+  /// "Cats can sit on every object except the planter and the bicycle.").
+  /// Empty when every object allows a cat. Agent draft (TODO 142).
   @override
   String catsClimbLine(CaseDef c) {
-    final line = climbLine(c);
-    if (line == null) return '';
-    final (form, kinds) = line;
-    // Each object named is a link to its card (owner, 2026-12-07, problem
-    // 111: "Everywhere tappable"); the words read the same.
-    String named(int k) => objectIn(c, k, _theObject(c, k));
-    return frTypo(switch (form) {
-      ClimbForm.every => "Les chats peuvent s'asseoir sur tous les objets.",
-      // « partout » (owner, 2026-12-09, R17: the cows are no object).
-      ClimbForm.except =>
-        "Les chats peuvent s'asseoir partout, sauf "
-            '${frInKinds.contains(c.kinds[kinds.single].name) ? 'dans' : 'sur'} '
-            '${named(kinds.single)}.',
-      // "sur le lave-linge, dans les cartons, sur les armoires et les
-      // étagères": "dans" for the kinds a cat is in ([frInKinds]), as the
-      // statements and the English ("in the cardboard boxes"); the
-      // preposition said again only when it changes (exploratory play,
-      // 2026-12-07: "sur les cartons" where a statement says "dans le
-      // carton"). Agent draft (TODO 142).
-      ClimbForm.list => () {
-        String prep(int k) =>
-            frInKinds.contains(c.kinds[k].name) ? 'dans' : 'sur';
-        final items = <String>[
-          for (var i = 0; i < kinds.length; i++)
-            if (i == 0 || prep(kinds[i]) != prep(kinds[i - 1]))
-              '${prep(kinds[i])} ${named(kinds[i])}'
-            else
-              named(kinds[i]),
-        ];
-        return "Les chats peuvent aussi s'asseoir ${joined(items, 'et')}.";
-      }(),
-    });
+    final kinds = catsNoSitKinds(c);
+    if (kinds.isEmpty) return '';
+    // "sauf sur la jardinière et sur le vélo", "dans" for the kinds a cat
+    // is in ([frInKinds]); each object a link to its card (problem 111).
+    String at(int k) =>
+        '${frInKinds.contains(c.kinds[k].name) ? 'dans' : 'sur'} '
+        '${objectIn(c, k, _theObject(c, k))}';
+    return frTypo(
+      "Les chats peuvent s'asseoir sur tous les objets, sauf "
+      '${joined(<String>[for (final k in kinds) at(k)], 'et')}.',
+    );
   }
 
   /// Agent draft of the owner's English of 2026-12-05 (GEN-071 as amended,

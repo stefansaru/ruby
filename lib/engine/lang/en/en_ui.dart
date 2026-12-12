@@ -132,6 +132,8 @@ mixin EnUi on WordingBase, EnCommon {
             ? 'Cats can be in $it.'
             : 'Cats can sit on $it.',
       ObjectUse.noCat => 'No cat can be here.',
+      // Owner, 2026-12-12, input/8 (GEN-101). Proposed English.
+      ObjectUse.catsWater => "Cats don't get in: it holds water.",
       ObjectUse.reindeerFrosty => "Reindeer and Frosty can't be here.",
     };
   }
@@ -244,15 +246,6 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get catsWaterRule => "Cats don't go in the water.";
 
-  /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
-  @override
-  String get catsWaterBathRule =>
-      "Cats don't go in the water, not even the bathtub.";
-
-  /// With a bathtub and no water area (owner, 2026-12-09, B6; GEN-081).
-  @override
-  String get catsBathRule => "Cats don't go in the bathtub.";
-
   /// With a boat, a raft or a canoe a cat may sit on (owner, 2026-12-09,
   /// R16; GEN-070; the canoe approved that afternoon: "the canoe wording is
   /// fine").
@@ -272,9 +265,6 @@ mixin EnUi on WordingBase, EnCommon {
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'water';
-  // The word the bath lines link to the bath's card (TODO 304).
-  @override
-  String get catsBathWord => 'bathtub';
   // The words the float line links to the floats' cards (TODO 313).
   @override
   String catsFloatWord(CatFloat f) => switch (f) {

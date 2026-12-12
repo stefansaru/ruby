@@ -747,27 +747,18 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
     return '${n.pre(p)}${objectMark(c.kinds[k], n.word)}';
   }
 
-  /// The owner's English of 2026-12-05 (GEN-073 as amended, problem 102):
-  /// "I gatti possono stare anche sul tavolo, sullo scaffale e
-  /// sull'armadio."
+  /// The cats' sitting line of [c] (GEN-102; owner, 2026-12-12, input/10:
+  /// "Cats can sit on every object except the planter and the bicycle.").
+  /// Empty when every object allows a cat. Agent draft (TODO 142).
   @override
   String catsClimbLine(CaseDef c) {
-    final line = climbLine(c);
-    if (line == null) return '';
-    final (form, kinds) = line;
-    // "nella scatola di cartone" (R32, 2026-12-09: "sulla" until then,
-    // where the statements say "nella"; [itInKinds]).
+    final kinds = catsNoSitKinds(c);
+    if (kinds.isEmpty) return '';
+    // "nella scatola di cartone" ([itInKinds]), "sulla fioriera".
     String at(int k) =>
         _linked(c, k, itInKinds.contains(c.kinds[k].name) ? 'in' : 'su');
-    return switch (form) {
-      ClimbForm.every => 'I gatti possono stare su qualsiasi oggetto.',
-      // "ovunque" (owner, 2026-12-09, R17: the cows are no object).
-      ClimbForm.except =>
-        'I gatti possono stare ovunque, tranne ${at(kinds.single)}.',
-      ClimbForm.list =>
-        'I gatti possono stare anche '
-            '${joined(<String>[for (final k in kinds) at(k)], 'e')}.',
-    };
+    return 'I gatti possono stare su qualsiasi oggetto, tranne '
+        '${joined(<String>[for (final k in kinds) at(k)], 'e')}.';
   }
 
   /// The owner's English of 2026-12-05 (GEN-071 as amended, problem 102):

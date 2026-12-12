@@ -684,44 +684,22 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     return '${contrair('em', artigo(n))} ${objectMark(c.kinds[k], n.$1)}';
   }
 
-  /// "em cima da máquina de lavar", "dentro das caixas de papelão": object
-  /// [k] with its own "on" or "in" ([ptInKinds]), linked to its card (the
-  /// coordinator under the owner's permission, 2026-12-08, a tester's
-  /// question: "ficar na máquina, nas caixas, nos guarda-roupas" said one
-  /// word for both).
-  String _cimaObject(CaseDef c, int k) {
-    final n = ruleNoun(c, k);
-    final where = ptInKinds.contains(c.kinds[k].name) ? 'dentro' : 'em cima';
-    return '$where ${contrair('de', artigo(n))} ${objectMark(c.kinds[k], n.$1)}';
-  }
-
   /// "na cadeira", "no trenó": object [k] after "em" joined to its article.
   String _emObject(CaseDef c, int k) {
     final n = ruleNoun(c, k);
     return '${contrair('em', artigo(n))} ${n.$1}';
   }
 
-  /// Agent draft of the owner's English of 2026-12-05 (GEN-073 as amended,
-  /// problem 102; TODO 142): "Os gatos também podem ficar na mesa, na
-  /// prateleira e no armário." "em", the one word for "on" ("sobre" until
-  /// the ChatGPT review of 2026-12-07).
+  /// The cats' sitting line of [c] (GEN-102; owner, 2026-12-12, input/10:
+  /// "Cats can sit on every object except the planter and the bicycle.").
+  /// Empty when every object allows a cat. Agent draft (TODO 142).
   @override
   String catsClimbLine(CaseDef c) {
-    final line = climbLine(c);
-    if (line == null) return '';
-    final (form, kinds) = line;
+    final kinds = catsNoSitKinds(c);
+    if (kinds.isEmpty) return '';
     // Each object named is a link to its card ([_naObject]).
-    return switch (form) {
-      ClimbForm.every => 'Os gatos podem ficar em qualquer objeto.',
-      // "em qualquer lugar" (owner, 2026-12-09, R17: the cows are no
-      // object).
-      ClimbForm.except =>
-        'Os gatos podem ficar em qualquer lugar, '
-            'exceto ${_naObject(c, kinds.single)}.',
-      ClimbForm.list =>
-        'Os gatos também podem ficar '
-            '${joined(<String>[for (final k in kinds) _cimaObject(c, k)], 'e')}.',
-    };
+    return 'Os gatos podem ficar em qualquer objeto, exceto '
+        '${joined(<String>[for (final k in kinds) _naObject(c, k)], 'e')}.';
   }
 
   /// Agent draft of the owner's English of 2026-12-05 (GEN-071 as amended,

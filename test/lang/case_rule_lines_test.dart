@@ -7,10 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/glossary.dart'
-    show areaLinkOf, areaOfLink, areaSquares, objectLinkOf, waterLink;
+    show areaOfLink, areaSquares, objectLinkOf, waterLink;
 import 'package:ruby/engine/lang/base.dart';
-import 'package:ruby/engine/lang/en/en_statements.dart'
-    show enBareAreas, enPlural;
+import 'package:ruby/engine/lang/en/en_statements.dart' show enBareAreas;
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/objects.dart';
@@ -203,102 +202,99 @@ void main() {
     });
   });
 
-  group('GEN-073 the cats line names the case', () {
-    test('GEN-073 the approved shapes, in English and Romanian', () {
+  group('GEN-102 one line names every object a cat cannot sit on', () {
+    test("GEN-102 the owner's shape, in English and Romanian: nothing when "
+        'every object allows a cat, one object, two with "and"', () {
       final every = parseCase(home());
-      expect(en.catsClimbLine(every), 'Cats can sit on every object.');
-      expect(ro.catsClimbLine(every), 'Pisicile pot sta pe orice obiect.');
+      expect(en.catsClimbLine(every), '');
+      expect(ro.catsClimbLine(every), '');
+      expect(
+        en.rules(every, Mode.cat).where((String l) => l.contains('sit on')),
+        isEmpty,
+      );
       // Each object named is a link to its card (owner, 2026-12-07,
-      // problem 111: "Everywhere tappable"); the words are the approved.
-      final except = parseCase(home(kinds: 'kind o block stove\n'));
+      // problem 111: "Everywhere tappable").
+      final one = parseCase(home(kinds: 'kind o block stove\n'));
       expect(
-        en.catsClimbLine(except),
-        'Cats can sit on everything except the '
-        '[[obj:block:stove|stove]].',
+        en.catsClimbLine(one),
+        'Cats can sit on every object except the [[obj:block:stove|stove]].',
       );
       expect(
-        stripLinks(ro.catsClimbLine(except)),
-        'Pisicile pot sta oriunde, în afară de sobă.',
+        stripLinks(ro.catsClimbLine(one)),
+        'Pisicile pot sta pe orice obiect, în afară de sobă.',
       );
-      final list = parseCase(
+      final two = parseCase(
         home(kinds: 'kind o block stove\nkind f block fireplace\n'),
       );
       expect(
-        en.catsClimbLine(list),
-        'Cats can also sit on the [[obj:block:small table|small table]] and the '
-        '[[obj:block:shelf|shelf]].',
+        stripLinks(en.catsClimbLine(two)),
+        'Cats can sit on every object except the stove and the fireplace.',
       );
+      // No furniture top named on the climb line: the table and the shelf
+      // block a cat, and the line says so.
+      final none = parseCase(home().replaceFirst('climb t h\n', ''));
       expect(
-        stripLinks(ro.catsClimbLine(list)),
-        'Pisicile pot sta și pe masa mică și pe raft.',
+        stripLinks(en.catsClimbLine(none)),
+        'Cats can sit on every object except the small table and the shelf.',
       );
-      for (final c in <CaseDef>[every, except, list]) {
+      for (final c in <CaseDef>[one, two, none]) {
         expect(en.rules(c, Mode.cat), contains(en.catsClimbLine(c)));
         expect(
           en.rules(c, Mode.detective),
           isNot(contains(en.catsClimbLine(c))),
         );
       }
-      // No furniture top, no line.
-      final none = parseCase(home().replaceFirst('climb t h\n', ''));
-      expect(en.catsClimbLine(none), '');
-      expect(ro.catsClimbLine(none), '');
-      // The rules card keeps the general line.
+      // The Cats door keeps the general line.
       expect(
         en.modeRules(Mode.cat)[1].$1,
         'Cats can also sit on tables, shelves and other furniture.',
       );
     });
 
-    test('GEN-073 pack cases: each form, from what cats may sit on, in '
-        'every language', () {
-      final seen = <ClimbForm>{};
+    test('GEN-102 pack cases: the line names exactly the objects on the '
+        'board no cat can be on, but the water and what holds it, in every '
+        'language', () {
+      var said = 0;
+      var silent = 0;
       for (final text in catPackCases) {
         final c = parseCase(text);
-        final line = climbLine(c);
-        if (line == null) {
-          expect(en.catsClimbLine(c), '');
+        final kinds = catsNoSitKinds(c);
+        for (var k = 0; k < c.kinds.length; k++) {
+          if (objectCount(c, k) == 0) continue;
+          final dry = c.cells.any(
+            (Cell x) => x.kind == k && !c.areas[x.area].closed,
+          );
+          expect(
+            kinds.contains(k),
+            !c.canBeOnKind(k) && !holdsWater(c, k) && dry,
+            reason: '${c.id} ${c.kinds[k].name}',
+          );
+        }
+        if (kinds.isEmpty) {
+          silent++;
+          for (final w in wordings.values) {
+            expect(w.catsClimbLine(c), '', reason: c.id);
+          }
           continue;
         }
-        final (form, kinds) = line;
-        seen.add(form);
-        final said = stripLinks(en.catsClimbLine(c));
-        switch (form) {
-          case ClimbForm.every:
-            expect(said, 'Cats can sit on every object.');
-          case ClimbForm.except:
-            expect(c.canBeOnKind(kinds.single), isFalse, reason: c.id);
-            expect(said, startsWith('Cats can sit on everything except'));
-            expect(ro.catsClimbLine(c), contains(', în afară de '));
-          case ClimbForm.list:
-            expect(said, startsWith('Cats can also sit '), reason: c.id);
-            for (final k in kinds) {
-              expect(c.climb, contains(k));
-              // In the plural when the case has two or more (problem 127).
-              final one = en.name(NameKind.object, c.kinds[k].name);
-              expect(
-                said,
-                contains(objectCount(c, k) > 1 ? enPlural(one) : one),
-                reason: c.id,
-              );
-            }
-            expect(ro.catsClimbLine(c), startsWith('Pisicile pot sta și '));
-        }
+        said++;
+        expect(
+          stripLinks(en.catsClimbLine(c)),
+          startsWith('Cats can sit on every object except the '),
+          reason: c.id,
+        );
         for (final w in wordings.values) {
           final l = w.catsClimbLine(c);
           expect(l, isNotEmpty, reason: '${c.id} ${w.language.name}');
           expect(w.rules(c, Mode.cat), contains(l));
-          // Every object it names opens its card, in every language
-          // (problem 111), and nothing else is linked.
+          // Every object it names opens its card, and nothing else.
           expect(linksOf(l).toSet(), <String>{
-            if (form != ClimbForm.every)
-              for (final k in kinds) objectLinkOf(c.kinds[k]),
+            for (final k in kinds) objectLinkOf(c.kinds[k]),
           }, reason: '${c.id} ${w.language.name}: $l');
         }
       }
-      expect(seen, contains(ClimbForm.list));
-      expect(seen, contains(ClimbForm.every));
-      expect(seen, contains(ClimbForm.except));
+      expect(said, greaterThan(0));
+      expect(silent, greaterThan(0));
     });
   });
 
@@ -327,7 +323,6 @@ void main() {
           expect(
             <String>[
               w.catsWaterRule,
-              w.catsWaterBathRule,
               if (floatOf(c).isNotEmpty) w.catsWaterFloatRule(floatOf(c)),
             ],
             contains(stripLinks(l)),
@@ -346,7 +341,6 @@ void main() {
             // Every water of the case in one link (GEN-094: a Pond and
             // its Stream).
             '$waterLink${closed.join(',')}',
-            if (hasBath(c)) kindLink(bathKind),
             for (final f in floatOf(c))
               kindLink(
                 catFloatKinds.entries.firstWhere((e) => e.value == f).key,
@@ -365,25 +359,27 @@ void main() {
           // The tap on the water itself still says the plain rule.
           expect(w.catsWaterRule, isNot(contains('[[')), reason: where);
         }
-        // The water it lights: the bare squares of the closed area, never a
-        // square with an object on it (a raft, a boat, a footbridge).
+        // The water it lights: every square of the closed areas no cat can
+        // be on, the ducks and reeds in it included (owner, 2026-12-12,
+        // input/8, GEN-101), and every object holding water; never a raft,
+        // a boat or a footbridge (problem 121).
         final id = '$waterLink${closed.join(',')}';
         final lit = areaSquares(c, id);
         expect(areaOfLink(id), closed.first);
         expect(lit, <int>{
           for (final x in c.cells)
-            if (closed.contains(x.area) && x.kind < 0) x.index,
+            if ((closed.contains(x.area) &&
+                    (x.kind < 0 || !c.canBeOnKind(x.kind))) ||
+                holdsWater(c, x.kind))
+              x.index,
         }, reason: c.id);
-        expect(lit.every(c.isClosed), isTrue, reason: c.id);
-        final things = <int>{
+        final seats = <int>{
           for (final x in c.cells)
-            if (closed.contains(x.area) && x.kind >= 0) x.index,
+            if (closed.contains(x.area) && x.kind >= 0 && c.canBeOnKind(x.kind))
+              x.index,
         };
-        if (things.isNotEmpty) withObjects++;
-        expect(lit.intersection(things), isEmpty, reason: c.id);
-        expect(<int>{
-          for (final a in closed) ...areaSquares(c, areaLinkOf(a)),
-        }, lit.union(things));
+        if (seats.isNotEmpty) withObjects++;
+        expect(lit.intersection(seats), isEmpty, reason: c.id);
       }
       expect(seen, greaterThan(0));
       expect(withObjects, greaterThan(0));

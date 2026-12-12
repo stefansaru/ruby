@@ -39,10 +39,12 @@ was in the car." / "Era în mașină."; "She was on the car." / "Era pe mașină
 Tulip Beds are "the Tulip Garden" / "grădina cu lalele" (GEN-076, problems 88 and 89). In a
 Cats case where a cat may sit on furniture the rules said "Cats can also sit on tables,
 shelves and other furniture." / "Pisicile pot sta și pe mese, rafturi și altă mobilă."
-(GEN-073); since the night of 2026-12-05 (problem 102, "List, or 'all but'") the case names
-its own objects: "Cats can also sit on the table, the shelf and the wardrobe.", "Cats can
-sit on everything except the fridge." ("every object except" until 2026-12-09, R17), "Cats
-can sit on every object." The general line
+(GEN-073); since 2026-12-12 (owner, input/10, GEN-102) one line names every object on the
+board a cat cannot sit on: "Cats can sit on every object except the planter and the
+bicycle.", and nothing when every object allows one (from the night of 2026-12-05, problem
+102, until then: "Cats can also sit on the table, the shelf and the wardrobe.", "Cats can
+sit on everything except the fridge.", "Cats can sit on every object."). The water line
+covers every object that holds water (GEN-101, 2026-12-12). The general line
 stays on the Cats door. Each door of the main page shows one rule of its mode under its
 heads, a head beside it (owner, 2026-12-10: "only one bullet, for perspective only";
 `Wording.doorRule`: the first Detective line, the cats' water line, the Frosty line; from

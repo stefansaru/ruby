@@ -202,6 +202,10 @@ mixin FrUi on WordingBase, FrCommon {
             ? 'Les chats peuvent être dedans.'
             : 'Les chats peuvent se mettre dessus.',
       ObjectUse.noCat => 'Aucun chat ne peut être ici.',
+      // Owner, 2026-12-12, input/8 (GEN-101). Agent draft (TODO 142).
+      ObjectUse.catsWater => frTypo(
+        "Les chats n'y entrent pas : il y a de l'eau.",
+      ),
       ObjectUse.reindeerFrosty =>
         'Les rennes et Frosty ne peuvent pas être ici.',
     });
@@ -316,16 +320,6 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get catsWaterRule => frTypo("Les chats ne vont pas dans l'eau.");
 
-  /// With a bathtub on the grid (owner, 2026-12-08; GEN-081).
-  // Agent draft (TODO 142).
-  @override
-  String get catsWaterBathRule =>
-      frTypo("Les chats ne vont pas dans l'eau, pas même dans la baignoire.");
-
-  /// A bathtub and no water (owner, 2026-12-09, B6). Agent draft.
-  @override
-  String get catsBathRule => frTypo('Les chats ne vont pas dans la baignoire.');
-
   /// A boat, a raft or a canoe on the water (owner, 2026-12-09, R16; the
   /// canoe that afternoon). Agent draft.
   @override
@@ -346,9 +340,6 @@ mixin FrUi on WordingBase, FrCommon {
   // The word the rule line links to the case's water (problem 111).
   @override
   String get catsWaterWord => 'eau';
-  // The word the bath lines link to the bath's card (TODO 304).
-  @override
-  String get catsBathWord => 'baignoire';
   // The words the float line links to the floats' cards (TODO 313).
   @override
   String catsFloatWord(CatFloat f) => switch (f) {
