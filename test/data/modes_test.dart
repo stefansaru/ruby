@@ -29,11 +29,13 @@ Map<Mode, List<String>> packsByMode() => <Mode, List<String>>{
 void main() {
   group('GEN-061 the places of each mode', () {
     test('GEN-061 twelve places a mode, in the order of the places spec; '
-        'Detective and Cats then the three Vintage places (2026-12-11)', () {
+        'no Vintage place in any pack since 2026-12-12', () {
       expect(settings.map((SettingDef s) => s.name), <String>[
         'Home', 'Beach', 'Forest', 'City', 'Farm', 'School', 'Train', //
         'Ship', 'Camp', 'Hotel', 'Park', 'Museum', //
-        'Steam Train', 'Ocean Liner', 'Grand Hotel', //
+        // The Steam Train, the Ocean Liner and the Grand Hotel took turns
+        // after these from 2026-12-11; parked for the History mode since
+        // 2026-12-12 (GEN-095).
       ]);
       expect(catSettings.map((SettingDef s) => s.name), <String>[
         'Home', 'Farm', 'Park', 'City', 'School', 'Ship', 'Beach', //
@@ -43,7 +45,7 @@ void main() {
         // have cats neither in the Ocean Liner, nor the train, nor the
         // hotel").
       ]);
-      expect(todaySettings, settings.take(12));
+      expect(settings, todaySettings);
       expect(christmasSettings.map((SettingDef s) => s.name), <String>[
         'Cabin', 'Workshop', 'Stable', 'Village', 'Winter Town', //
         'Winter City', 'Ski Slope', 'Frozen Lake', "Grandma's House", //

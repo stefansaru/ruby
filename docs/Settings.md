@@ -1311,7 +1311,7 @@ The fallen pillar in the Hall and the Gallery since 2026-12-11 (owner, by multip
 "the fallen pillar in the Museum"): a stone column lying, drawn to be sat on like the
 fallen tree (docs/Art.md 12.11).
 
-## The Vintage places (2026-12-11)
+## The Vintage places (2026-12-11; in no pack since 2026-12-12)
 
 The owner, 2026-12-11, by multiple choice on the concept
 `output/concepts/period_model_2026-12-11.md`: a place in a second period is **a copy with
@@ -1331,18 +1331,17 @@ base's floors (`floorOf`) and, until it has its own, the base's place strip
 (`placeTopOf`). Its period is in `lib/data/periods.dart` (Vintage). *Why:* a fix to the
 Train's rooms reaches the Steam Train, and what the period changes reads at a glance.
 
-**The turns.** `settings` is the twelve places of today (`todaySettings`) and then the
-three, fifteen in all; `catSettings` the cats' twelve and then the same three
-(`catTodaySettings` the twelve). A slot's place is `settings[(n - 1) % 15]` (Detective) and
-the next of the fifteen that holds the slot's shape (Cats), so every pack of both modes
-was made again on 2026-12-11. The Train and the Hotel were never Cats places; the Steam
-Train and the Grand Hotel are, as the ruling says, with their kinds in the cat table
-(GEN-070, an agent's reading, open for the owner).
-
-**The books.** Twelve chapters still: the Steam Train, the Ocean Liner and the Grand Hotel
-take the chapters of the Train, the Ship and the Hotel in the Detective book; the Ocean
-Liner takes the Ship's in the Cats book, which has no Train or Hotel chapter
-(`bookSettings`; docs/features/Books.md).
+**Parked for History (2026-12-12).** The owner took the three out of every pack before
+bravo: they come back later in a new fourth mode, History, after bravo (TODO.md). Their
+data (`lib/data/vintage.dart`) and drawings (`assets/art/vintage/`) stay; they are in
+`allSettings` and in no pack: `settings` is the twelve places of today, `catSettings` the
+cats' twelve, and the books have no Vintage chapter. The same day, before widening it, the
+owner had said "the Steam Train and Grand Hotel do NOT belong in Cats", already so since
+the amendment of 2026-12-11. *Why:* a period is to be a mode of its own. From 2026-12-11
+the three took turns after the twelve in Detective (`settings[(n - 1) % 15]`) and took
+the Detective book's Train, Ship and Hotel chapters; for a few hours that day they were in
+Cats too. The cat table (GEN-070) still has rows for the Train's and the Hotel's kinds from
+those hours; they stand in no Cats place and decide nothing.
 
 | Place (id) | Base | Grids | What it changes | Names (en, de, es, fr, it, pl, pt-BR, pt-PT, ro), agent drafts but English |
 |---|---|---|---|---|

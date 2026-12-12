@@ -459,16 +459,18 @@ solution A=1:1:1 V=1:2:4
     // bridge. Twenty-three more on 2026-12-11, the rooms of the Steam
     // Train, the Ocean Liner and the Grand Hotel (GEN-095), copies of their
     // bases'. Eighteen more on 2026-12-12: each station has sixteen areas
-    // where its train had ten (GEN-100).
-    expect(areas, 260);
+    // where its train had ten (GEN-100). The Vintage places' rooms left on
+    // 2026-12-12 with them (parked for the History mode, GEN-095).
+    expect(areas, 231);
     // The Ship's Bridge (its wheel) and the Stable's Tack Room (its saddle
     // rack) ask since their drawings came (input/new26, 2026-12-05).
     // Eight more since the night of 2026-12-10: the four outdoor areas of
     // each train (GEN-092), each with a must. Six more on 2026-12-11: the
     // streams and their plank bridges (GEN-094). Twenty more with the three
     // Vintage places (2026-12-11), as their bases ask. Eighteen more on
-    // 2026-12-12: every area of the three stations asks (GEN-100).
-    expect(asking, 182);
+    // 2026-12-12: every area of the three stations asks (GEN-100). The
+    // Vintage places' left with them on 2026-12-12 (GEN-095).
+    expect(asking, 156);
     // The report: a "Pines" that held only a berry bush.
     expect(must('forest', 'Pines'), <String>{'pine tree'});
     expect(kinds('forest', 'Pines'), isNot(contains('bush')));
@@ -756,14 +758,14 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
       }
     }
     // The places of the packs of the three modes (GEN-061): the twelve of
-    // Detective, the cats' own seven, the twelve of Christmas; and since
-    // 2026-12-11 the three Vintage places (GEN-095).
+    // Detective, the cats' own seven, the twelve of Christmas; the three
+    // Vintage places from 2026-12-11 to 2026-12-12 (GEN-095).
     final inPacks = <SettingDef>[
       ...settings,
       ...catPlaces,
       ...christmasSettings,
     ];
-    expect(inPacks, hasLength(34));
+    expect(inPacks, hasLength(31));
     // Fewer since the evening of 2026-12-02: the new drawings filled most
     // (input/new14), and the night's (docs/Art.md 12.25) the Garages, the
     // Frozen Ponds and the Open Ice; the rinks have one, the snow bank
@@ -817,8 +819,9 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
     }
     // Six streams since 2026-12-11 (GEN-094); twenty-three rooms more the
     // same day with the three Vintage places (GEN-095); eighteen more with
-    // the stations (GEN-100, 2026-12-12).
-    expect(areas, 260);
+    // the stations (GEN-100, 2026-12-12); the Vintage places' rooms out
+    // again on 2026-12-12 (parked for the History mode).
+    expect(areas, 231);
     // What the plan marks as a landmark stands once in an area (GEN-045).
     for (final name in <String>[
       'piano', 'pool table', 'bathtub', 'blackboard', 'wagon', 'footbridge',
@@ -1169,8 +1172,9 @@ solution A=1:1:1 V=1:2:3
     test('GEN-028 every pack beyond the tutorial visits every setting', () {
       for (final tier in Tier.values.skip(1)) {
         final visited = <String>{for (final cfg in campaign(tier)) cfg.setting};
-        // Fifteen since the three Vintage places of 2026-12-11 (GEN-095).
-        expect(visited, hasLength(15), reason: tier.name);
+        // Fifteen with the three Vintage places from 2026-12-11 to
+        // 2026-12-12 (GEN-095); twelve again since.
+        expect(visited, hasLength(12), reason: tier.name);
       }
     });
   });

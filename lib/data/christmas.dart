@@ -1076,13 +1076,14 @@ SettingDef? findSetting(String id) {
 /// Every place there is, each once: the Detective ones, the cats' own
 /// (cats.dart; the five Detective places the cats share are already in
 /// [settings]), the Christmas ones, and the ones that wait for their
-/// drawings (more_settings.dart). The Vintage places (vintage.dart) are in
-/// [settings] since 2026-12-11.
+/// drawings (more_settings.dart), and the Vintage places (vintage.dart),
+/// in no pack since 2026-12-12 (parked for the History mode, GEN-095).
 final List<SettingDef> allSettings = <SettingDef>[
   ...settings,
   ...catPlaces,
   ...christmasSettings,
   ...moreSettings,
+  ...vintagePlaces,
 ];
 
 /// The shapes the object called [name] can have, wherever it stands: one

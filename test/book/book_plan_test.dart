@@ -62,12 +62,13 @@ void main() {
         );
       }
     }
-    // Twelve chapters, the Vintage twins in their bases' chapters (owner,
-    // 2026-12-11, by multiple choice: "Replace three chapters").
+    // Twelve chapters, the twelve places of today: the Vintage twins took
+    // their bases' chapters from 2026-12-11 ("Replace three chapters") until
+    // they left every pack on 2026-12-12 (GEN-095).
     List<String> ids(List<SettingDef> l) => <String>[for (final s in l) s.id];
     expect(ids(bookSettings('detective')), <String>[
       'home', 'beach', 'forest', 'city', 'farm', 'school', //
-      'train_vintage', 'ship_vintage', 'camp', 'hotel_vintage', 'park', //
+      'train', 'ship', 'camp', 'hotel', 'park', //
       'museum', //
     ]);
     // The cat book visits the cats' own places, as the Cats pack does

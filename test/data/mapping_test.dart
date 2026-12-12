@@ -325,10 +325,6 @@ void main() {
         // back on the Deck since 2026-12-11 (owner, by multiple choice), its
         // third long kind; the Bow stays short.
         'ship Bow', //
-        // The Vintage copies of 2026-12-11 (GEN-095) keep their bases'
-        // rooms: the Steam Train's Engine has one long kind, the coal heap,
-        // in place of the console.
-        'ship_vintage Bow', //
         ...streams,
       };
       // A stream holds its plank bridges and nothing else (GEN-094,
@@ -514,16 +510,16 @@ void main() {
         }
       }
       // The Ocean Liner and the Grand Hotel, copies of 2026-12-11
-      // (GEN-095), keep their bases' rooms.
-      expect(rooms('cargo pallet'), <String>{'ship Hold', 'ship_vintage Hold'});
-      expect(rooms('cargo net'), <String>{'ship Hold', 'ship_vintage Hold'});
+      // (GEN-095), keep their bases' rooms; in no pack since 2026-12-12.
+      expect(rooms('cargo pallet'), <String>{'ship Hold'});
+      expect(rooms('cargo net'), <String>{'ship Hold'});
       expect(rooms('haystack'), <String>{'stable Hay Loft'});
       expect(rooms('work table'), <String>{
         'workshop Toy Bench', 'workshop Paint Room', //
       });
       expect(rooms('rock pool'), <String>{'beach Rocks'});
       expect(rooms('beach grass'), <String>{'beach Dunes'});
-      expect(rooms('lane rope'), <String>{'hotel Pool', 'hotel_vintage Pool'});
+      expect(rooms('lane rope'), <String>{'hotel Pool'});
       expect(rooms('ball basket'), <String>{'school Gym', 'school_xmas Gym'});
       // Drawn lying on the night of 2026-12-02 (docs/Art.md 12.25), in the
       // rooms they were asked for (tool/sprite_prompts_rooms.py, ROOMS).

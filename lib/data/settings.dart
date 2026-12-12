@@ -7,7 +7,6 @@
 library;
 
 import 'layout.dart';
-import 'vintage.dart';
 
 export 'layout.dart';
 export 'vintage.dart';
@@ -871,16 +870,13 @@ class SettingDef {
 }
 
 /// The places of Detective mode, in the order its packs give them turns
-/// (GEN-061): the twelve of today ([todaySettings]), then the three Vintage
-/// copies of 2026-12-11 (`vintagePlaces`, vintage.dart; owner, by multiple
-/// choice: "plain rotation"), fifteen in all. Five of the twelve are Cats
-/// places too, as they are (`catSettings` in cats.dart); the Vintage places
-/// are not (owner, 2026-12-11: "We shouldn't have cats neither in the
-/// Ocean Liner, nor the train, nor the hotel").
-final List<SettingDef> settings = <SettingDef>[
-  ...todaySettings,
-  ...vintagePlaces,
-];
+/// (GEN-061): the twelve of today ([todaySettings]). Five of them are Cats
+/// places too, as they are (`catSettings` in cats.dart). The three Vintage
+/// copies (`vintagePlaces`, vintage.dart) took turns after the twelve from
+/// 2026-12-11 and are parked since 2026-12-12 (owner: out of every pack
+/// before bravo, to return in a fourth mode, History, after it; GEN-095):
+/// they stay in `allSettings` (christmas.dart), in no pack.
+final List<SettingDef> settings = <SettingDef>[...todaySettings];
 
 /// The twelve places of today in Detective mode, in the order the packs
 /// give them turns (GEN-061); the books' twelve chapters, but where a

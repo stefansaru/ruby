@@ -55,8 +55,8 @@ void main() {
       if (s.base != null) s,
   ];
 
-  test('GEN-095 the copies are the three Vintage places, each of its base, in '
-      'Detective after the twelve of today, and none in Cats', () {
+  test('GEN-095 the copies are the three Vintage places, each of its base, '
+      'parked in no pack since 2026-12-12', () {
     expect(copies, vintagePlaces);
     expect(
       <String, String>{for (final s in copies) s.id: s.base!},
@@ -77,9 +77,12 @@ void main() {
         'Steam Train', 'Ocean Liner', 'Grand Hotel', //
       ],
     );
-    expect(settings.skip(12), vintagePlaces);
-    // No Vintage place in Cats mode (owner, 2026-12-11: "We shouldn't have
-    // cats neither in the Ocean Liner, nor the train, nor the hotel").
+    // Parked for the History mode (owner, 2026-12-12: out of every pack
+    // before bravo); before, in Detective after the twelve of today, and
+    // never in Cats (owner, 2026-12-11: "We shouldn't have cats neither in
+    // the Ocean Liner, nor the train, nor the hotel").
+    expect(settings, hasLength(12));
+    expect(settings.where((SettingDef s) => s.base != null), isEmpty);
     expect(catSettings, hasLength(12));
     expect(catSettings.where((SettingDef s) => s.base != null), isEmpty);
     for (final s in copies) {
@@ -173,7 +176,8 @@ void main() {
       ])
         if (t.contains('\nsetting train_vintage\n')) t,
     ];
-    expect(steamCases, isNotEmpty);
+    // In no pack since 2026-12-12 (parked for the History mode).
+    expect(steamCases, isEmpty);
     expect(
       File('assets/art/vintage/wide/train_nose_n.png').existsSync(),
       isTrue,
