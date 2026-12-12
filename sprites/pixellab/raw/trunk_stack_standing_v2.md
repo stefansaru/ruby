@@ -4,13 +4,13 @@ id: trunk_stack_standing
 variant: v2
 kind: trunk stack
 group: object
-shows: "a maroon trunk on a dark teal trunk, stacked, in a three-quarter corner view"
+shows: two old travel trunks one behind the other down the column
 matches_name: yes
 canvas: 128x128
-object_box: 102x116
+object_box: 76x115
 squares: 2
 orientation: standing
-front_on: no
+front_on: yes
 modes: [detective, christmas]
 periods: [today]
 places: [train, train_vintage, wintercity, snowtrain]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [maroon trunk with stickers, dark teal trunk, straps, brass and steel corners]
+contains: [two trunks, straps, corner fittings]
 contains_other_kinds: []
-issues: 
+issues: []
   - "drawn in a corner (isometric) view, not front-on (fault 4)"
 status: draft
 ---
 
-A maroon travel trunk with stickers stacked on a dark teal trunk, straps and metal corners, drawn in a three-quarter corner view rather than front-on.
+Two old travel trunks seen from high above, one behind the other running down the column, with leather straps and metal corners, the front trunk's short face at the bottom. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

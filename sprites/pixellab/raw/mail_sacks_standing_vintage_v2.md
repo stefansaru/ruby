@@ -4,13 +4,13 @@ id: mail_sacks_standing_vintage
 variant: v2
 kind: mail sacks
 group: object
-shows: "a railed luggage trolley piled with canvas mail sacks and brown parcels, seen from the side"
+shows: a low wooden trolley piled with canvas mail sacks down the column
 matches_name: yes
 canvas: 128x128
-object_box: 100x107
+object_box: 65x111
 squares: "2"
 orientation: standing
-front_on: no
+front_on: yes
 modes: ["detective"]
 periods: ["vintage"]
 places: ["train_vintage"]
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["wooden trolley with an iron rail cage", "four spoked wheels", "canvas sacks", "brown tied parcels", "rope"]
-contains_other_kinds: ["cardboard box"]
-issues: ["drawn side-on and slightly turned, not running down a column (fault 4)", "brown parcels among the sacks (read as boxes or luggage)"]
+contains: [wooden trolley, canvas mail sacks, wheels]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
-A wooden trolley with an iron rail at the back and side, loaded with pale canvas sacks and some tied brown parcels, a rope hanging at the front. Side view, not a standing drawing.
+
+A 1920s-style low wooden trolley seen from above running down the column, piled with tied canvas mail sacks, small wheels at its corners. Sacks only, no parcels. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

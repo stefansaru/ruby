@@ -4,13 +4,13 @@ id: feed_bin_standing
 variant: v1
 kind: feed bin
 group: object
-shows: "a weathered wooden feed bin with a closed lid, a scoop and two feed sacks beside it"
+shows: a long wooden feed bin with a closed lid down the column
 matches_name: yes
 canvas: 128x128
-object_box: 87x109
+object_box: 45x108
 squares: 2
 orientation: standing
-front_on: no
+front_on: yes
 modes: [christmas]
 periods: [today]
 places: [stable]
@@ -22,12 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [weathered wooden box, closed planked lid, metal hinges, scoop leaning on it, two burlap sacks, spilt grain]
-contains_other_kinds: [sack]
-issues: 
+contains: [wooden bin, closed lid, iron straps]
+contains_other_kinds: []
+issues: []
   - "sacks, a scoop and spilt grain drawn on the floor beside it (props, fault 3/6)"
   - "seen in slight perspective, not as a strip running up the picture (fault 4)"
 status: draft
 ---
 
-A weathered grey wooden bin with a closed planked lid, seen from the front and above in slight perspective. A metal scoop leans on its front, two burlap feed sacks stand at its right and grain is spilt on the floor.
+A long wooden feed bin seen from above running down the column, its closed plank lid bound with iron straps and a hasp, its short end at the bottom. Nothing beside it. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

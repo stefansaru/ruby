@@ -4,13 +4,13 @@ id: wardrobe_standing
 variant: v1
 kind: wardrobe
 group: object
-shows: "a wooden wardrobe seen from a front corner: a panelled front door pair and its right side with narrow doors"
+shows: "a warm oak wardrobe turned to run down the column, its doors along the right side"
 matches_name: yes
 canvas: 128x128
-object_box: 104x110
+object_box: 47x114
 squares: "2"
 orientation: standing
-front_on: no
+front_on: yes
 modes: ["detective", "cats", "christmas"]
 periods: ["today"]
 places: ["home", "forest", "farm", "ship", "hotel", "ship_vintage", "hotel_vintage", "home_cat", "farm_cat", "flats", "rooftops", "cabin", "workshop", "stable", "grandma"]
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["panelled wooden front with two doors", "right side with two narrow doors", "cornice", "feet"]
+contains: [wardrobe top, doors on the right side, short end at the bottom]
 contains_other_kinds: []
-issues: ["drawn as a corner view of an upright wardrobe (front and side both showing), not turned to run down the column with its back on the left (fault 4)", "nearly square (104x110) for a standing two-square object"]
+issues: [the top still narrows slightly toward the back (minor)]
 status: draft
 review: ""
 ---
-A warm brown wardrobe with a panelled front and a cornice, its right side also showing a pair of narrow doors with knobs. It reads as a wardrobe seen from its front corner rather than one lying turned down the column.
+
+A warm oak wardrobe seen from high above, turned to run down the column: its long top a strip, its doors and knobs along the right side, its back on the left and its short end at the bottom. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

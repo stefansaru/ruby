@@ -4,13 +4,13 @@ id: ice_sculpture_standing
 variant: v1
 kind: ice sculpture
 group: object
-shows: "a pale blue ice swan carved on top of a tall ice block"
+shows: "a swan carved lying on a long flat block of pale blue ice, seen from above"
 matches_name: yes
 canvas: 128x128
-object_box: 44x112
+object_box: 62x110
 squares: "2"
 orientation: standing
-front_on: no
+front_on: yes
 modes: ["christmas"]
 periods: ["today"]
 places: ["village", "wintercity"]
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["ice swan (seen from the front)", "tall clear ice block"]
+contains: [ice block, ice swan]
 contains_other_kinds: []
-issues: ["drawn upright as a tower (swan on a tall block), not a long thing running down two squares (fault 4)"]
+issues: []
 status: draft
 review: ""
 ---
-A translucent pale-blue swan, seen head-on and stylised, sits atop a tall rectangular block of clear ice. It reads as one upright sculpture, not a 'standing' long object.
+
+An ice sculpture seen from high above running down the column: a swan with spread wings carved on a long flat pale blue ice block, its neck toward the top. Lies low, not a tower. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

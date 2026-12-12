@@ -4,13 +4,13 @@ id: big_rock_standing
 variant: v2
 kind: "big rock"
 group: object
-shows: "a tall faceted grey rock standing upright with loose pebbles at its foot"
+shows: "a big grey boulder lying low, longer than wide, running top to bottom"
 matches_name: yes
 canvas: 128x128
-object_box: 78x111
+object_box: 60x114
 squares: 2
 orientation: standing
-front_on: no
+front_on: yes
 modes: [detective, cats, christmas]
 periods: [today]
 places: [beach, forest, ski, frozenlake]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["tall grey rock", "faceted cracks", "flat top", "loose pebbles around the base"]
+contains: [boulder, cracks]
 contains_other_kinds: []
-issues: ["drawn upright like a tower instead of lying down a column (fault 4)", "loose pebbles scattered around the base (props, separate pieces)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A tall blocky grey rock with angular facets and a flat top, standing upright like a pillar, with several small pebbles lying around its base.
+A big grey boulder seen from high above, lying low and longer than wide, running down the column, with cracks and a lighter top. No grass or pebbles. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

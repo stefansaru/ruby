@@ -1953,3 +1953,8 @@ in docs/History.md). Every item named here says what is left.
   bee and the snail. Maybe a cockroach in the kitchens, a snake in the jungle, a scarab in the
   pyramid, a rat in the granary ... Every place should have its own small critters, if possible
   / preferably."
+  - Owner: the wrapping table keeps its presents, "but redraw to illustrate the wrapping
+    process"; the cargo pallet carries sacks and barrels (not crates).
+- Critters (docs/drafts/Critters.md), owner's answers: the kitchen cockroach as a cartoon
+  beetle; critters now and then (one every 20-40 s, gone in a few seconds); a placed piece makes
+  a critter scurry away (no game effect); critters 1.5 x life size.

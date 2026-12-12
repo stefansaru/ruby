@@ -4,10 +4,10 @@ id: feed_bin_standing
 variant: v2
 kind: feed bin
 group: object
-shows: "an open wooden crate-like bin full of grain with a scoop, a broom and a sack beside it"
+shows: a long wooden feed bin with a closed lid down the column
 matches_name: yes
 canvas: 128x128
-object_box: 103x107
+object_box: 50x109
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,13 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden slatted box, open lid standing up behind, grain, scoop, broom, burlap sack]
-contains_other_kinds: [crate, sack]
-issues: 
+contains: [wooden bin, closed lid, iron straps]
+contains_other_kinds: []
+issues: []
   - "looks like a crate (fault 1)"
   - "a broom and a sack added beside it (props)"
   - "drawn as an upright box front-on, not lying down the column (fault 4)"
 status: draft
 ---
 
-A slatted wooden box with its lid open behind it, full of golden grain with a scoop, drawn front-on as a box rather than lying down the column. A broom leans at its left and a burlap sack stands at its right. Its slats make it look like a crate.
+A long wooden feed bin seen from above running down the column, its closed plank lid bound with iron straps and a hasp, its short end at the bottom. Nothing beside it. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

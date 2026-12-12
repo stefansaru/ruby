@@ -4,13 +4,13 @@ id: larder_shelves_standing
 variant: v1
 kind: larder shelves
 group: object
-shows: "a tall wooden shelf unit of jam jars and tins seen from the front"
+shows: "a narrow wooden larder shelf down the column, its back on the left, jars and tins facing right"
 matches_name: yes
 canvas: 128x128
-object_box: 68x112
+object_box: 45x114
 squares: "2"
 orientation: standing
-front_on: no
+front_on: yes
 modes: ["christmas"]
 periods: ["today"]
 places: ["cabin"]
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["wooden shelf frame with a top board", "five shelves", "jars of red and purple preserves", "tins"]
+contains: [wooden shelf unit, jars, tins]
 contains_other_kinds: []
-issues: ["drawn upright from the front (a bookcase-like tower), not running down a column (fault 4; owner asked \"make vertical\")"]
+issues: []
 status: draft
 review: "owner 2026-12-12 (second review, on the earlier set): not OK: v1, v2 (make vertical)"
 ---
-A wooden open shelf unit seen straight from the front with five shelves of jam jars, preserves and tins. It reads as an upright cupboard rather than a long object running down two squares.
+
+A larder shelf unit turned to run down the column: its wooden back along the left edge and its shelves of jars and tins open to the right, its short end at the bottom. No sacks. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

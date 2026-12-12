@@ -4,13 +4,13 @@ id: toboggan_lying
 variant: v1
 kind: toboggan
 group: object
-shows: "a wooden toboggan with a curled front at the right and a rope, drawn on a diagonal"
+shows: "a wooden toboggan lying flat across, its curled front at the right"
 matches_name: yes
 canvas: 128x128
-object_box: 116x63
+object_box: 112x45
 squares: 2
 orientation: lying
-front_on: no
+front_on: yes
 modes: [christmas]
 periods: [today]
 places: [village, wintercity, frozenlake, winterpark]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [toboggan slats, curled front, rope]
+contains: [wooden slats, curled front, runners]
 contains_other_kinds: []
-issues: [drawn at a diagonal angle (fault 4)]
+issues: []
 status: draft
 review: ""
 ---
 
-A slatted wooden toboggan with its front curled up at the right and a pull rope, drawn on a diagonal angle rather than straight across.
+A wooden toboggan lying flat seen from the front and above, its long slats running left to right and its curled front at the right end. Nothing on it. (A stray fragment from the neighbouring slot was cut away.) Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

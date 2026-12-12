@@ -4,13 +4,13 @@ id: wardrobe_standing
 variant: v2
 kind: wardrobe
 group: object
-shows: "a weathered dark wood wardrobe seen from a front corner, with doors on its right side and items on top"
+shows: "a dark wood wardrobe turned to run down the column, its doors along the right side"
 matches_name: yes
 canvas: 128x128
-object_box: 100x111
+object_box: 47x115
 squares: "2"
 orientation: standing
-front_on: no
+front_on: yes
 modes: ["detective", "cats", "christmas"]
 periods: ["today"]
 places: ["home", "forest", "farm", "ship", "hotel", "ship_vintage", "hotel_vintage", "home_cat", "farm_cat", "flats", "rooftops", "cabin", "workshop", "stable", "grandma"]
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["dark plank body", "iron hinges", "right side with doors and a drawer", "items on top"]
+contains: [wardrobe top, doors on the right side, short end at the bottom]
 contains_other_kinds: []
-issues: ["corner view, not turned down the column (fault 4)", "props on its top"]
+issues: [the top still narrows slightly toward the back (minor)]
 status: draft
 review: ""
 ---
-A dark weathered wardrobe of planks with iron strap hinges, its right side showing two doors and a drawer, small boxes or books on its top. Corner view.
+
+A dark wood wardrobe seen from high above, turned to run down the column: its long top a strip, its doors and knobs along the right side, its back on the left and its short end at the bottom. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

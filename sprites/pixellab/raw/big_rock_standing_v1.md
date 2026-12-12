@@ -4,13 +4,13 @@ id: big_rock_standing
 variant: v1
 kind: "big rock"
 group: object
-shows: "a grey boulder standing upright like a pillar with a sandy top, grass tufts at its foot"
+shows: "a big grey boulder lying low, longer than wide, running top to bottom"
 matches_name: yes
 canvas: 128x128
-object_box: 85x109
+object_box: 60x112
 squares: 2
 orientation: standing
-front_on: no
+front_on: yes
 modes: [detective, cats, christmas]
 periods: [today]
 places: [beach, forest, ski, frozenlake]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["grey boulder", "light tan top", cracks, "grass tufts at the base"]
+contains: [boulder, cracks]
 contains_other_kinds: []
-issues: ["drawn upright like a tower instead of lying on the floor with its long top face running up the picture (fault 4)", "grass tufts at its base (ground drawn under it)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A tall grey boulder with vertical cracks and a flat light tan top, standing upright on its narrow end like a menhir. A few dry grass tufts sprout at its foot. Reads as a tall standing stone rather than a long rock lying down a column.
+A big grey boulder seen from high above, lying low and longer than wide, running down the column, with cracks and a lighter top. No grass or pebbles. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

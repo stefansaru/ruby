@@ -4,13 +4,13 @@ id: picnic_blanket_lying
 variant: v1
 kind: picnic blanket
 group: object
-shows: "a red gingham picnic blanket on a patch of grass with a wicker basket, bread, a plate and fruit"
+shows: "a red and white chequered picnic blanket with fringed ends, flat and empty"
 matches_name: yes
 canvas: 128x128
-object_box: 115x91
+object_box: 110x57
 squares: 2
 orientation: lying
-front_on: no (skewed)
+front_on: yes
 modes: [detective, cats]
 periods: [today]
 places: [home, beach, forest, city, farm, camp, hotel, park, hotel_vintage, home_cat, farm_cat]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: no
 blank_top: no
-contains: [gingham blanket, grass patch, wicker basket, bread, plate, fruit]
-contains_other_kinds: [basket]
-issues: ["grass drawn under it (fault 6; the prompt says \"on the grass\")", "a wicker basket (basket kind, asked by the prompt)", "props: bread, a plate and fruit", drawn slightly skewed]
+contains: [chequered blanket, fringe]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A red and white chequered blanket laid on a ragged patch of green grass, drawn slightly skewed, with a wicker basket at the top right, loaves of bread, a plate and fruit on it.
+A red and white chequered picnic blanket seen flat from above, wider than tall, fringed short ends, nothing on it and no grass under it. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

@@ -4,13 +4,13 @@ id: surfboard_standing
 variant: v2
 kind: surfboard
 group: object
-shows: "a pale blue surfboard standing upright on its tail on a small stand, a leash coiled at its foot"
+shows: "a blue surfboard with a white stripe lying flat, running top to bottom"
 matches_name: yes
 canvas: 128x128
-object_box: 40x111
+object_box: 38x112
 squares: 2
 orientation: standing
-front_on: no
+front_on: yes
 modes: [detective, cats]
 periods: [today]
 places: [beach]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [surfboard, white stripe, stand, leash]
+contains: [surfboard, white stripe]
 contains_other_kinds: []
-issues: ["standing upright on its tail, not lying flat (fault 4)", a stand and leash drawn on the ground under it]
+issues: []
 status: draft
 review: ""
 ---
 
-A light blue surfboard with a white stripe stood upright on its tail on a small grey stand, with a dark leash coiled on the ground around it. Not lying flat as asked.
+A blue surfboard with rounded ends and a white stripe down its middle, lying flat on the floor seen from above, running from the top of the picture to the bottom. No stand, no leash. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
