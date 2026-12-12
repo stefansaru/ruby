@@ -2050,3 +2050,9 @@ in docs/History.md). Every item named here says what is left.
     ten floors too dark for a pawn (APP-AST-004), the window seat (laid by its window band).
     docs/Art.md 13, docs/process/DoneLog.md.
     Board pictures in output/scratch/more56/. To see on the phone.
+- Owner 2026-12-12 (input/6.jpeg, 7.jpeg): "6: not a raft": the board and the card show the old
+  pedal boat as the "raft" (Plută): every raft drawing must be a raft (logs), never the pedal boat
+  (its own kind after bravo). "7: draw couch on top of wall": the sofa at the top of the Living
+  Room is drawn under the wall behind it; per the ruling, an object at the top of its room is drawn
+  OVER the wall behind it (only a room's bottom lip covers objects). Specify, implement, test.
+  Then: "go ahead with the gameplay audit. Look for the kind of things we found and fixed today".
