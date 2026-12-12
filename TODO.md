@@ -1999,3 +1999,9 @@ in docs/History.md). Every item named here says what is left.
     barrow, deck quoits; GEN-095 to allow a kind replaced); the cave lion and bear only as
     carvings; casts adults only (20s-70s); every head bare, headwear as looks. The pirate
     stories note: docs/drafts/history_research/pirate_stories.md.
+  - Pirate Cove: "can we use all these settings? these seem to be close in time": yes, one place
+    c. 1704-1722: the Ship grid (deck, quarterdeck, galley, cabin, hold) and the Island grid with
+    a careening beach (sails as tents), a castaway's camp (tamed goats), and a harbour tavern
+    in the manner of Nassau at the Pardon. Artefacts: the ship's bell, brass dividers, a book of
+    voyages; turtle and iguana critters, no parrot; casts with ordinary attested first names
+    for every era (the Stone Age invented and marked).
