@@ -73,7 +73,7 @@ class ObjectKind {
   /// should have space for people to be behind them", then by multiple
   /// choice "Only some counters", worded "behind the counter"): whoever is
   /// on one of its squares stands behind it, and a statement says "behind
-  /// the sales counter" where it says "on the stool" of a kind one sits on.
+  /// the till counter" where it says "on the stool" of a kind one sits on.
   /// Every rule reads it as any kind one can be on ([canOccupy] is true):
   /// only the wording and the drawing tell it apart. The case text writes
   /// it `behind` in place of `sit` (docs/Levels.md).

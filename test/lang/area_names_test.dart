@@ -269,10 +269,32 @@ const String _mailRoom =
     'Room / mail sacks and the Post Office / postbox (open rows, '
     '2026-12-07)';
 
+/// The counters of Set A (owner, 2026-12-12: "corner counter -> kitchen
+/// corner counter", "serving counter -> canteen counter"): the names the
+/// owner chose say the room they belong to, as the Bar's bar counter.
+const String _kitchenCorner =
+    'the owner named it so: a kitchen holds its kitchen corner counter '
+    '(Set A, 2026-12-12)';
+const String _canteenCounter =
+    'the owner named it so: a canteen serves at its canteen counter '
+    '(Set A, 2026-12-12)';
+const Map<String, String> _kitchenCorners = <String, String>{
+  'cabin|Kitchen / kitchen corner counter': _kitchenCorner,
+  'camp|Kitchen / kitchen corner counter': _kitchenCorner,
+  'catcafe|Kitchen / kitchen corner counter': _kitchenCorner,
+  'grandma|Kitchen / kitchen corner counter': _kitchenCorner,
+  'home_cat|Kitchen / kitchen corner counter': _kitchenCorner,
+  'home|Kitchen / kitchen corner counter': _kitchenCorner,
+  'hotel|Kitchen / kitchen corner counter': _kitchenCorner,
+};
+
 const Map<String, Map<String, String>>
 approvedOverlaps = <String, Map<String, String>>{
   'en-GB': <String, String>{
     ..._gardenBenches,
+    ..._kitchenCorners,
+    'school|Canteen / canteen counter': _canteenCounter,
+    'school_xmas|Canteen / canteen counter': _canteenCounter,
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
     'workshop|Mail Room / mail sacks':
@@ -292,6 +314,7 @@ approvedOverlaps = <String, Map<String, String>>{
   },
   'en-US': <String, String>{
     ..._gardenBenches,
+    ..._kitchenCorners,
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
     'flowers|Flower Rows / flower bed':
@@ -427,7 +450,7 @@ approvedOverlaps = <String, Map<String, String>>{
     // lectură" and "pe banca de colț" tell them apart.
     'catcafe|Reading Nook / corner bench': _readingCorner,
     'catcafe|Reading Nook / corner cafe counter': _readingCorner,
-    'catcafe|Reading Nook / corner counter': _readingCorner,
+    'catcafe|Reading Nook / kitchen corner counter': _readingCorner,
     // "Alei cu flori" (owner, 2026-12-08, row 27): the paths keep their
     // flowers, as English lists Flower Rows / flower bed.
     'flowers|Flower Rows / flower bed':
@@ -538,7 +561,7 @@ differentWords = <String, Map<String, String>>{
         'said "scala", the ladder never without "a pioli"',
     'city|Bank / bank teller counter': '"banca" and "banco": two words',
     'city|Bank / corner cafe counter': '"banca" and "banco": two words',
-    'city|Bank / sales counter': '"banca" and "bancone": two words',
+    'city|Bank / till counter': '"banca" and "bancone": two words',
     'workshop|Mail Room / two-seat sofa':
         '"posta" (mail) and "posti" (seats): two words',
     'farm_cat|House / crate': '"casa" (house) and "cassa" (crate): two words',

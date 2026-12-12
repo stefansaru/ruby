@@ -69,7 +69,7 @@ Set<String> alikePairs(Wording w, List<SettingDef> places) {
 /// counter, sofa, desk, rug, lamp, seat and rock left it on 2026-12-11, when
 /// those nine were renamed (owner: "rename 'bench' to
 /// 'somethingsomething_bench' e.g. 'garden_bench' in order to avoid having
-/// vague objects"): the garden bench, small table, sales counter, two-seat
+/// vague objects"): the garden bench, small table, till counter, two-seat
 /// sofa, school desk, round rug, street lamp, train seat and small rock.
 const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
   // Italian (2026-12-07, agent draft, TODO 142): the same one-thing-in-two-
@@ -128,7 +128,7 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'fence / hedge',
     'sleigh / toboggan',
     // The owner's own names, the overlap allowed (2026-12-06, TODO 261).
-    'bank teller counter / service counter',
+    'bank teller counter / service desk',
     'drying rack / shelf',
   },
   'es': <String>{

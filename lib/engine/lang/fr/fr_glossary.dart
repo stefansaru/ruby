@@ -42,7 +42,8 @@ frGlossary = <String, (String, String)>{
         'dans la même ligne ni dans la même colonne.',
   ),
   'in': (
-    'Dans',
+    // "Dans / à" (2026-12-12, after the owner's English "In / at").
+    'Dans / à',
     "**Dans** une zone veut dire sur n'importe quelle case de cette zone. "
         "Les murs épais montrent où une zone s'arrête, et son nom est "
         'sur une étiquette. Selon le lieu, on dit aussi **sur** la Place '

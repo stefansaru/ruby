@@ -250,11 +250,11 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'clothes rack': DeNoun('Kleiderständer', _p),
   'corner bench': DeNoun('Eckbänke', _p),
   'corner cafe counter': DeNoun('Eckbars', _p),
-  'corner counter': DeNoun('Ecktheken', _p),
+  'kitchen corner counter': DeNoun('Ecktheken', _p),
   'corner desk': DeNoun('Eckschreibtische', _p),
   'corner sofa': DeNoun('Ecksofas', _p),
   // agent draft 2026-12-11 (owner: no vague object names)
-  'sales counter': DeNoun('Verkaufstheken', _p),
+  'till counter': DeNoun('Verkaufstheken', _p),
   'cow': DeNoun('Kühe', _p),
   'crate': DeNoun('Holzkisten', _p),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -305,8 +305,8 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'train seat': DeNoun('Zugsitze', _p),
   'seat pair table': DeNoun('Sitze', _p, tail: ' mit Tisch'),
   'seesaw': DeNoun('Wippen', _p),
-  'service counter': DeNoun('Schalter', _p),
-  'serving counter': DeNoun('Essensausgaben', _p),
+  'service desk': DeNoun('Schalter', _p),
+  'canteen counter': DeNoun('Essensausgaben', _p),
   'shelf': DeNoun('Regale', _p),
   'ship wheel': DeNoun('Steuerräder', _p),
   'shop counter': DeNoun('Kassen', _p),
@@ -363,8 +363,8 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'car': DeNoun('Auto', _n),
   'long table': DeNoun('Tisch', _m, adj: 'lang'),
   // agent draft 2026-12-11 (owner: no vague object names)
-  'sales counter': DeNoun('Verkaufstheke', _f),
-  'corner counter': DeNoun('Ecktheke', _f),
+  'till counter': DeNoun('Verkaufstheke', _f),
+  'kitchen corner counter': DeNoun('Ecktheke', _f),
   // "Tall" and "small" as English (owner, problems 73, 77, 112: the
   // bookcase is drawn standing up, in every language "tall").
   'bookcase': DeNoun('Bücherregal', _n, adj: 'hoh'),
@@ -436,7 +436,7 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   // A lamp post, "street lamp" in English (owner, 2026-12-06).
   'street lamp': DeNoun('Straßenlaterne', _f),
   'display case': DeNoun('Vitrine', _f),
-  'service counter': DeNoun('Schalter', _m),
+  'service desk': DeNoun('Schalter', _m),
   'kitchen worktop': DeNoun('Arbeitsplatte', _f),
   'cargo pallet': DeNoun('Frachtpalette', _f),
   'cargo net': DeNoun('Frachtnetz', _n),
@@ -545,13 +545,13 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'coffee bar': DeNoun('Espressotheke', _f),
   'toy counter': DeNoun('Teddytheke', _f),
   'pastry case': DeNoun('Kuchenvitrine', _f),
-  'serving counter': DeNoun('Essensausgabe', _f),
+  'canteen counter': DeNoun('Essensausgabe', _f),
   'bank teller counter': DeNoun('Kassenschalter', _m),
   'vanity unit': DeNoun('Waschtisch', _m),
   'larder shelves': DeNoun('Vorratsregal', _n),
   // "parcel bench": not "Packtisch", which reads as the Wrapping Room's.
   'wrapping table': DeNoun('Pakettisch', _m),
-  // "corner bar": not "Ecktheke", the corner counter of the same café.
+  // "corner bar": not "Ecktheke", the kitchen corner counter of the same café.
   'corner cafe counter': DeNoun('Eckbar', _f),
   'chocolate fountain': DeNoun('Schokobrunnen', _m),
   'sweet jar shelf': DeNoun('Bonbonregal', _n),

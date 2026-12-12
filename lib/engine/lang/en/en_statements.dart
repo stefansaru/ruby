@@ -86,7 +86,12 @@ const Set<String> enOnAreas = <String>{
 /// en-US book review: "on the Campsite" read wrong to an American and a
 /// British reader alike). The Tents show as "Campsite" (`enAreas`); the
 /// Campsite of `more_settings.dart` is keyed so. "on" from 2026-12-04.
-const Set<String> enAtAreas = <String>{'Tents', 'Campsite'};
+/// The station's platforms too (owner, 2026-12-12: "He was in the
+/// Platform 2" is wrong; ruled "at Platform 2"), with no "the"
+/// ([enBareAreas]).
+const Set<String> enAtAreas = <String>{
+  'Tents', 'Campsite', 'Platform 1', 'Platform 2', 'Platform 3', //
+};
 
 /// The areas English names with no "the": "in **First Class**" (owner,
 /// 2026-12-08, the en-US book review: "in the First Class" is not
@@ -96,6 +101,10 @@ const Set<String> enBareAreas = <String>{
   'Second Class',
   '1st Class',
   '2nd Class',
+  // "at Platform 2" (owner, 2026-12-12), as a number names it.
+  'Platform 1',
+  'Platform 2',
+  'Platform 3',
 };
 
 /// "at", "on" or "in" before the area keyed [key] ([enAtAreas],
@@ -144,7 +153,7 @@ mixin EnCommon on WordingBase {
 
   /// "on" or "in" before the object [kind] of case [c] ([enInKinds]), or
   /// "behind" a counter where staff stand (GEN-099; owner, 2026-12-11:
-  /// "Bea is behind the sales counter").
+  /// "Bea is behind the sales counter", the till counter since 2026-12-12).
   String objectPrep(CaseDef c, int kind, [Mode mode = Mode.detective]) =>
       c.kinds[kind].behind
       ? 'behind'

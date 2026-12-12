@@ -369,7 +369,7 @@ void main() {
           }
         }
       }
-      // The Lobby's reception desk in place of the service counter.
+      // The Lobby's reception desk in place of the service desk.
       final lobby = findSetting('hotel')!.areas
           .firstWhere((AreaSpec a) => a.name == 'Lobby');
       expect(

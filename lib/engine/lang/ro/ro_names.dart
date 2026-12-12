@@ -56,7 +56,7 @@ class RoNoun {
 /// statements and card ("după tejghea" until then). Agent draft (TODO 142).
 const Map<String, (String, String, String)> roBehindGenitives =
     <String, (String, String, String)>{
-      'sales counter': (
+      'till counter': (
         'tejghele de vânzare',
         'tejghelei de vânzare',
         'tejghelelor de vânzare',
@@ -177,11 +177,11 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'clothes rack': RoNoun('p', 'cuiere', 'cuierele'),
   'corner bench': RoNoun('p', 'bănci de colț', 'băncile de colț'),
   'corner cafe counter': RoNoun('p', 'baruri de colț', 'barurile de colț'),
-  'corner counter': RoNoun('p', 'tejghele de colț', 'tejghelele de colț'),
+  'kitchen corner counter': RoNoun('p', 'tejghele de colț', 'tejghelele de colț'),
   'corner desk': RoNoun('p', 'birouri de colț', 'birourile de colț'),
   'corner sofa': RoNoun('p', 'colțare', 'colțarele'),
   // agent draft 2026-12-11 (owner: no vague object names)
-  'sales counter': RoNoun(
+  'till counter': RoNoun(
     'p',
     'tejghele de vânzare',
     'tejghelele de vânzare',
@@ -233,8 +233,8 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'train seat': RoNoun('p', 'banchete de tren', 'banchetele de tren'),
   'seat pair table': RoNoun('p', 'banchete cu măsuță', 'banchetele cu măsuță'),
   'seesaw': RoNoun('p', 'balansoare', 'balansoarele'),
-  'service counter': RoNoun('p', 'ghișee', 'ghișeele'),
-  'serving counter': RoNoun('p', 'tejghele de servire', 'tejghelele de servire'),
+  'service desk': RoNoun('p', 'ghișee', 'ghișeele'),
+  'canteen counter': RoNoun('p', 'tejghele de servire', 'tejghelele de servire'),
   'shelf': RoNoun('p', 'rafturi', 'rafturile'),
   'ship wheel': RoNoun('p', 'timone', 'timonele'),
   'shop counter': RoNoun('p', 'case de marcat', 'casele de marcat'),
@@ -292,8 +292,8 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'car': RoNoun('f', 'mașină', 'mașina'),
   'long table': RoNoun('f', 'masă lungă', 'masa lungă'),
   // agent draft 2026-12-11 (owner: no vague object names)
-  'sales counter': RoNoun('f', 'tejghea de vânzare', 'tejgheaua de vânzare'),
-  'corner counter': RoNoun('f', 'tejghea de colț', 'tejgheaua de colț'),
+  'till counter': RoNoun('f', 'tejghea de vânzare', 'tejgheaua de vânzare'),
+  'kitchen corner counter': RoNoun('f', 'tejghea de colț', 'tejgheaua de colț'),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, flower bush / berry bush; GEN-069). The owner's own Romanian words.
   // "bibliotecă înaltă": the owner's word (2026-12-07, problem 112: the
@@ -367,7 +367,7 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   // until then reads as a lamp indoors. As "ceas stradal".
   'street lamp': RoNoun('f', 'lampă stradală', 'lampa stradală'),
   'display case': RoNoun('f', 'vitrină', 'vitrina'),
-  'service counter': RoNoun('n', 'ghișeu', 'ghișeul'),
+  'service desk': RoNoun('n', 'ghișeu', 'ghișeul'),
   // AI cross-review 2026-12-12 (TODO 235): both models found the old name alike
   // ("raft" in "raft mic de cărți").
   'bookshelf': RoNoun('f', 'etajeră mică de cărți', 'etajera mică de cărți'),
@@ -510,7 +510,7 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'toy counter': RoNoun('f', 'tejghea cu ursuleți', 'tejgheaua cu ursuleți'),
   // Gemini review + agent, 2026-12-06 (was "galantar cu prăjituri").
   'pastry case': RoNoun('f', 'vitrină cu prăjituri', 'vitrina cu prăjituri'),
-  'serving counter': RoNoun('f', 'tejghea de servire', 'tejgheaua de servire'),
+  'canteen counter': RoNoun('f', 'tejghea de servire', 'tejgheaua de servire'),
   // "ghișeu de bancă": the owner's word (2026-12-06, TODO 261), the overlap
   // with the bench "bancă", the counter "ghișeu" and the Bank allowed.
   'bank teller counter': RoNoun('n', 'ghișeu de bancă', 'ghișeul de bancă'),
@@ -684,9 +684,11 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Station Cafe': RoArea('Bufetul gării', 'la', 'bufetul gării'),
   'Parcels': RoArea('Coletărie', 'la', 'coletărie'),
   'Cloakroom': RoArea('Garderobă', 'la', 'garderobă'),
-  'Platform 1': RoArea('Peron 1', 'pe', 'peronul 1'),
-  'Platform 2': RoArea('Peron 2', 'pe', 'peronul 2'),
-  'Platform 3': RoArea('Peron 3', 'pe', 'peronul 3'),
+  // "la peronul 2" (2026-12-12, an agent draft after the owner's "at
+  // Platform 2"; "pe" until then).
+  'Platform 1': RoArea('Peron 1', 'la', 'peronul 1'),
+  'Platform 2': RoArea('Peron 2', 'la', 'peronul 2'),
+  'Platform 3': RoArea('Peron 3', 'la', 'peronul 3'),
   'Forecourt': RoArea('Piața gării', 'în', 'piața gării'),
   'Dining Car': RoArea('Vagon-bufet', 'în', 'vagonul-bufet'),
   // owner, 2026-12-06 (review walkthrough): short tabs, the sentences unchanged.

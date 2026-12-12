@@ -870,7 +870,7 @@ area B Gym
 area C Canteen
 kind q block bookshelf
 kind m sit mat
-kind x block serving counter
+kind x block canteen counter
 grid School 4 4
 B.. B.. C.. C..
 Bm. Cx1 C.. C..
@@ -1580,7 +1580,7 @@ area A Yard
 area B Canteen
 area C Gym
 kind i block bin
-kind x block serving counter
+kind x block canteen counter
 kind m sit mat
 grid School 4 4
 B.. Bx1 Bx1 B..
@@ -2424,7 +2424,7 @@ setting park
 area A Cafe
 area B Rose Garden
 area C Playground
-kind k behind sales counter
+kind k behind till counter
 kind y block flower bush
 kind g sit seesaw
 grid Park 4 4
@@ -2620,7 +2620,7 @@ area A Library
 area B Canteen
 area C Hall
 kind q block bookshelf
-kind x block serving counter
+kind x block canteen counter
 kind t block small table
 kind c sit stool
 grid School 4 4
@@ -3116,7 +3116,7 @@ area B Path
 area C Cafe
 kind y block flower bush
 kind u block bush
-kind k behind sales counter
+kind k behind till counter
 grid Park 4 4
 C.. Ck1 Ck1 C..
 C.. C.. C.. C..
@@ -3144,7 +3144,7 @@ setting museum
 area A Cafe
 area B Gallery
 area C Dino Room
-kind k behind sales counter
+kind k behind till counter
 kind d block display case
 kind v block vase
 kind o block skeleton
@@ -3259,7 +3259,7 @@ area C Cafe
 kind y behind bank teller counter
 kind z block safe
 kind n sit garden bench
-kind k behind sales counter
+kind k behind till counter
 grid City 4 4
 A.. A.. A.. Az.
 A.. Ay1 Ay1 Bn.
@@ -3315,7 +3315,7 @@ area A Gym
 area B Canteen
 area C Library
 kind m sit mat
-kind x block serving counter
+kind x block canteen counter
 kind o block bookcase
 grid School 4 4
 A.. A.. B.. Bx1
@@ -3528,7 +3528,7 @@ setting home
 area A Kitchen
 area B Hall
 area C Bathroom
-kind n block corner counter
+kind n block kitchen corner counter
 kind p block plant
 kind z sit bathtub
 grid Home 4 4
@@ -3970,7 +3970,7 @@ setting city
 area A Cafe
 area B Park
 area C Square
-kind k behind sales counter
+kind k behind till counter
 kind h block hedge
 kind e block tree
 grid City 4 4
@@ -5011,7 +5011,7 @@ setting city
 area A Cafe
 area B Street
 area C Park
-kind k behind sales counter
+kind k behind till counter
 kind m block street lamp
 kind h block hedge
 grid City 4 4
@@ -5242,7 +5242,7 @@ area A Gift Shop
 area B Cafe
 area C Hall
 kind d block display case
-kind k behind sales counter
+kind k behind till counter
 kind p block plant
 grid Museum 4 4
 A.. A.. Cp. C..
@@ -5565,7 +5565,7 @@ area A Rose Garden
 area B Cafe
 area C Pond
 kind y block flower bush
-kind k behind sales counter
+kind k behind till counter
 kind v block duck
 grid Park 4 4
 C.. B.. Bk1 Bk1
@@ -5595,7 +5595,7 @@ area B Garden
 area C Cafe
 kind d block display case
 kind p block plant
-kind k behind sales counter
+kind k behind till counter
 grid Museum 4 4
 Bp. B.. A.. A..
 B.. B.. A.. Ad1

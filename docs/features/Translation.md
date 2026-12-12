@@ -647,7 +647,7 @@ problems of that day); every language says the same:
   renamed; `waitingForTheOwner` in the test). Most are one thing in two sizes or shapes,
   in every language: table / long table, dining table, pool table, work table; sofa /
   long sofa, corner sofa; bench / long bench, corner bench; counter / bar counter,
-  corner counter (and service counter, reception desk where they share a word); desk /
+  kitchen corner counter (and service desk, reception desk where they share a word); desk /
   corner desk; rug / long rug; tree / fallen tree, cat tree (and apple tree, pine tree in
   English); rock / big rock; seat / driver's seat, seat with a table. Others, not sizes:
   English bed / cat bed, flower bed; log / log pile; rock / rock pool; table / seat with
@@ -1434,7 +1434,13 @@ own and are handled with them (docs/features/Books.md).
    does; a denied test keeps the counting form.
 3. "**at** the Campsite" (`enAtAreas`: the Tents, shown as the Campsite, and the
    Campsite of the more places). "on the Campsite" from 2026-12-04 until then. The other
-   "on" areas (`enOnAreas`) were read again and kept.
+   "on" areas (`enOnAreas`) were read again and kept. Since 2026-12-12 the station's
+   Platform 1, 2 and 3 too, with no "the" (`enBareAreas`; owner: "He was in the Platform 2"
+   is wrong, ruled "at Platform 2"): "at Platform 2 or in the Ticket Hall". The other
+   languages (agent drafts): German "am Gleis 2", Spanish "en el Andén 2", French "sur le
+   Quai 2" (kept: one stands on a platform), Italian "al Binario 2" ("sul" until then),
+   Polish "na peronie 2", Portuguese "na Plataforma 2", Romanian "la peronul 2" ("pe" until
+   then).
 4. "in **First Class**", "in **Second Class**": no "the" (`enBareAreas`), in statements,
    rule lines, the solved line and titles ("The Secret Star in Second Class"). Before
    such an area the preposition is said again: "in First Class or in the Restaurant".

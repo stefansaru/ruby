@@ -9,7 +9,8 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/glossary.dart'
     show areaLinkOf, areaOfLink, areaSquares, objectLinkOf, waterLink;
 import 'package:ruby/engine/lang/base.dart';
-import 'package:ruby/engine/lang/en/en_statements.dart' show enPlural;
+import 'package:ruby/engine/lang/en/en_statements.dart'
+    show enBareAreas, enPlural;
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/objects.dart';
@@ -151,13 +152,9 @@ void main() {
               // "in the Engine", but "in 1st Class": the train's classes
               // take no article (named in a barred line since the Snow
               // Train casts reindeer again, night of 2026-12-10, GEN-092;
-              // "1st Class" and "2nd Class" since the station, GEN-100).
-              final article = const <String>{
-                'First Class',
-                'Second Class',
-                '1st Class',
-                '2nd Class',
-              }.contains(c.areas[a].name);
+              // "1st Class" and "2nd Class" since the station, GEN-100;
+              // "at Platform 1", owner 2026-12-12).
+              final article = enBareAreas.contains(c.areas[a].name);
               expect(
                 said,
                 contains(article ? ' $name' : ' the $name'),

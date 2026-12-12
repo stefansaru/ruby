@@ -123,7 +123,7 @@ void main() {
         'tree', 'cat tree', 'bookcase', 'cardboard box', 'boat', 'raft', //
         'footbridge', 'stool', 'bed',
         // Since 2026-12-05 (GEN-073 and the vehicles ruling).
-        'small table', 'sales counter', 'bus',
+        'small table', 'till counter', 'bus',
         // Owner, 2026-12-07, problem 122: "I think they should be able to
         // stand on statues".
         'statue',

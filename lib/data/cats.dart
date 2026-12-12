@@ -49,7 +49,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('t', 'small table', sit: false),
       KindSpec('s', 'shelf', sit: false),
       KindSpec('l', 'long table', sit: false, shape: Shape.two),
-      KindSpec('n', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('n', 'kitchen corner counter', sit: false, shape: Shape.ell),
       KindSpec('1', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('k', 'kitchen worktop', sit: false, shape: Shape.two),
       KindSpec('b', 'bed', sit: true, shape: Shape.two),
@@ -269,8 +269,8 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('a', 'small table', sit: false),
       KindSpec('h', 'stool', sit: true),
       KindSpec('q', 'basket', sit: false),
-      KindSpec('v', 'sales counter', sit: false, shape: Shape.two),
-      KindSpec('x', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('v', 'till counter', sit: false, shape: Shape.two),
+      KindSpec('x', 'kitchen corner counter', sit: false, shape: Shape.ell),
       KindSpec('p', 'plant', sit: false),
       KindSpec('y', 'long table', sit: false, shape: Shape.two),
       KindSpec('z', 'corner bench', sit: true, shape: Shape.ell),
@@ -286,7 +286,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('r', 'armchair', sit: true),
       KindSpec('g', 'round rug', sit: true),
       KindSpec('2', 'bookcase', sit: false, shape: Shape.two),
-      KindSpec('j', 'service counter', sit: false, shape: Shape.two),
+      KindSpec('j', 'service desk', sit: false, shape: Shape.two),
       KindSpec('3', 'long rug', sit: true, shape: Shape.three),
       // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
       // owner, "Approve all"; the sheets "Cut all"):
@@ -413,7 +413,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
     <KindSpec>[
       KindSpec('a', 'stool', sit: true),
       KindSpec('b', 'small table', sit: false),
-      KindSpec('d', 'sales counter', sit: false, shape: Shape.two),
+      KindSpec('d', 'till counter', sit: false, shape: Shape.two),
       KindSpec('e', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('f', 'long table', sit: false, shape: Shape.two),
       KindSpec('m', 'long rug', sit: true, shape: Shape.three),
@@ -424,7 +424,7 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('r', 'bookshelf', sit: false),
       KindSpec('s', 'bookcase', sit: false, shape: Shape.two),
       KindSpec('t', 'shelf', sit: false),
-      KindSpec('u', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('u', 'kitchen corner counter', sit: false, shape: Shape.ell),
       KindSpec('v', 'kitchen worktop', sit: false, shape: Shape.two),
       KindSpec('w', 'plant', sit: false),
       KindSpec('x', 'clothes rack', sit: false, shape: Shape.two),
@@ -504,8 +504,8 @@ const List<SettingDef> catPlaces = <SettingDef>[
       KindSpec('s', 'small table', sit: false),
       KindSpec('t', 'stool', sit: true),
       KindSpec('v', 'basket', sit: false),
-      KindSpec('w', 'sales counter', sit: false, shape: Shape.two),
-      KindSpec('y', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('w', 'till counter', sit: false, shape: Shape.two),
+      KindSpec('y', 'kitchen corner counter', sit: false, shape: Shape.ell),
       KindSpec('z', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       // Drawn on 2026-12-02 night (docs/Art.md 12.25), out of `awaited`.
       KindSpec('a', 'chimney', sit: false),
@@ -607,12 +607,12 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   // until 2026-12-05 (the house rule of GEN-070, which this ruling ends).
   'bookcase': true, 'bookshelf': true, 'cardboard box': true, 'crate': true,
   'trunk': true, 'wardrobe': true, //
-  'corner counter': true,
+  'kitchen corner counter': true,
   'corner desk': true,
-  'sales counter': true,
+  'till counter': true,
   'school desk': true,
   'kitchen worktop': true, 'long table': true, 'reception desk': true,
-  'service counter': true, 'shelf': true, 'stall': true, 'small table': true,
+  'service desk': true, 'shelf': true, 'stall': true, 'small table': true,
   'tool bench': true,
   // Added the same evening (owner, 2026-12-05: "Washing machine, Locker,
   // Display case, Kiosk"); the locker stands in no Cats place.
@@ -624,7 +624,7 @@ const Map<String, bool> catCanBeOn = <String, bool>{
   // does the bread rack (not named in the ruling: an agent's reading).
   'bank teller counter': true, 'corner cafe counter': true,
   'flower stall': true, 'pastry case': true, 'safe': true,
-  'serving counter': true, 'shop counter': true, 'deckchair': true,
+  'canteen counter': true, 'shop counter': true, 'deckchair': true,
   'bread oven': false, 'bread rack': false, 'ship wheel': false,
   // The cats' Home Bathroom's vanity unit, and the washstand, a table top
   // (owner, 2026-12-05, "Swap out small props").

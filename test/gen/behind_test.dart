@@ -14,14 +14,14 @@ import 'package:ruby/gen/gen_check.dart';
 
 import '../support/oracle.dart';
 
-/// A shop with a sales counter across B2 and C2 and a bar counter at D4;
-/// Anna stands behind the sales counter at B2.
+/// A shop with a till counter across B2 and C2 and a bar counter at D4;
+/// Anna stands behind the till counter at B2.
 const String _shop = '''
 case shop
 title The Shop
 setting city
 area S Shop
-kind q behind sales counter
+kind q behind till counter
 kind b behind bar counter
 kind c sit stool
 grid City 4 4
@@ -48,7 +48,7 @@ void main() {
     expect(q.behind, isTrue);
     expect(q.canOccupy, isTrue);
     expect(shop.kinds[2].behind, isFalse);
-    expect(writeCase(shop), contains('kind q behind sales counter\n'));
+    expect(writeCase(shop), contains('kind q behind till counter\n'));
     expect(writeCase(parseCase(writeCase(shop))), writeCase(shop));
     expect(shop.canOccupy(at('B2')), isTrue);
     // A behind kind is no furniture top to climb: it is stood at already.
@@ -85,7 +85,7 @@ void main() {
     final en = wordings[Language.enGb]!;
     expect(
       plain(en.clue(shop, const Is(0, OnKind(0)), Mode.detective)),
-      contains('behind the sales counter'),
+      contains('behind the till counter'),
     );
     expect(
       plain(en.clue(shop, const Count(OnKind(1), 0), Mode.detective)),
@@ -186,8 +186,8 @@ void main() {
           .replaceFirst('case shop', 'case easy-001')
           .replaceFirst('kind q behind', 'kind q sit'),
     );
-    expect(behindFault(wrong), contains('sales counter'));
+    expect(behindFault(wrong), contains('till counter'));
     final cat = parseCase(_shop.replaceFirst('case shop', 'case cat-easy-001'));
-    expect(behindFault(cat), contains('sales counter'));
+    expect(behindFault(cat), contains('till counter'));
   });
 }

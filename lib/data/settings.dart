@@ -206,7 +206,7 @@ const Set<String> climbKinds = <String>{
   // Desks.
   'school desk', 'corner desk', 'reception desk', 'control desk', //
   // Counters.
-  'sales counter', 'corner counter', 'service counter', 'bar counter', //
+  'till counter', 'kitchen corner counter', 'service desk', 'bar counter', //
   'kitchen worktop', //
   // Shelves and bookcases.
   'shelf', 'bookshelf', 'bookcase', //
@@ -222,7 +222,7 @@ const Set<String> climbKinds = <String>{
   // Not the chocolate fountain, bread oven, ship wheel, saddle rack, spice
   // sacks or cake stand.
   'shop counter', 'praline counter', 'coffee bar', 'toy counter', //
-  'pastry case', 'serving counter', 'bank teller counter', 'vanity unit', //
+  'pastry case', 'canteen counter', 'bank teller counter', 'vanity unit', //
   'wrapping table', 'corner cafe counter', //
   // The washstand, a wash table with a bowl and jug, a table top (owner,
   // 2026-12-05, with "Swap out small props").
@@ -300,7 +300,7 @@ const Set<String> acrossOnly = <String>{
   'volleyball net',
   'waterfall',
   'shop counter',
-  'sales counter',
+  'till counter',
   'bar counter',
   'bank teller counter',
   'reception desk',
@@ -374,11 +374,11 @@ const Set<String> wallBackedKinds = <String>{
 /// little sense, perhaps on the bottom of the room we can find something
 /// else to put, like a table for the cafeteria"). The board looks down
 /// the grid, so a counter lying across against its room's bottom wall
-/// shows the player its back; it is never laid there. The corner counters
+/// shows the player its back; it is never laid there. The kitchen corner counters
 /// turn round a corner and are not in the list: an L has a front either
 /// way.
 const Set<String> counterKinds = <String>{
-  'serving counter', 'sales counter', 'service counter', 'shop counter', //
+  'canteen counter', 'till counter', 'service desk', 'shop counter', //
   'bank teller counter', 'bar counter', 'coffee bar', 'praline counter', //
   'toy counter', 'reception desk', 'kitchen worktop', //
 };
@@ -391,7 +391,7 @@ const Set<String> counterKinds = <String>{
 /// counter"). In a Detective or Christmas case each is a `behind` kind
 /// (`ObjectKind.behind`): someone may stand on its square, and is behind
 /// it. The café's two are the coffee bar and the corner café counter. Not
-/// the serving counter of a canteen or the kitchen worktop (the owner:
+/// the canteen counter of a canteen or the kitchen worktop (the owner:
 /// "worktops and serving counters stay blocked"), nor the kitchen's corner
 /// counter or the pastry case; and since 2026-12-11, night, not the service,
 /// praline and toy counters either (owner by multiple choice, batch 3:
@@ -400,7 +400,7 @@ const Set<String> counterKinds = <String>{
 /// case keeps them as furniture tops a cat climbs ([climbKinds], GEN-073):
 /// a cat is on them.
 const Set<String> behindKinds = <String>{
-  'shop counter', 'sales counter', 'bar counter', //
+  'shop counter', 'till counter', 'bar counter', //
   'bank teller counter', 'reception desk', 'coffee bar', //
   'corner cafe counter', //
 };
@@ -917,7 +917,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('e', 'tree', sit: false),
       KindSpec('a', 'car', sit: true, shape: Shape.two),
       KindSpec('l', 'long table', sit: false, shape: Shape.two),
-      KindSpec('n', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('n', 'kitchen corner counter', sit: false, shape: Shape.ell),
       KindSpec('o', 'bookcase', sit: false, shape: Shape.two),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('f', 'corner sofa', sit: true, shape: Shape.ell),
@@ -1000,7 +1000,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('k', 'small rock', sit: false),
       KindSpec('c', 'stool', sit: true),
       KindSpec('t', 'small table', sit: false),
-      KindSpec('n', 'sales counter', sit: false, shape: Shape.two),
+      KindSpec('n', 'till counter', sit: false, shape: Shape.two),
       KindSpec('f', 'fence', sit: false, shape: Shape.three),
       KindSpec('l', 'long bench', sit: true, shape: Shape.three),
       KindSpec('a', 'canoe', sit: true, shape: Shape.two),
@@ -1144,7 +1144,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('t', 'small table', sit: false),
       KindSpec('c', 'stool', sit: true),
       KindSpec('i', 'bin', sit: false),
-      KindSpec('k', 'sales counter', sit: false, shape: Shape.two),
+      KindSpec('k', 'till counter', sit: false, shape: Shape.two),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('l', 'long bench', sit: true, shape: Shape.three),
       KindSpec('o', 'long table', sit: false, shape: Shape.two),
@@ -1156,7 +1156,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('g', 'corner desk', sit: false, shape: Shape.ell),
       KindSpec('j', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('w', 'flower bed', sit: false, shape: Shape.ell),
-      KindSpec('q', 'service counter', sit: false, shape: Shape.two),
+      KindSpec('q', 'service desk', sit: false, shape: Shape.two),
       // The reception desk was here for the Bank from the room audit to the
       // same evening of 2026-12-05 ("Remove the desk").
       // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
@@ -1303,7 +1303,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
       // owner, "Approve all"; the sheets "Cut all"):
       // the Canteen's must in place of the bakery counter.
-      KindSpec('x', 'serving counter', sit: false, shape: Shape.two),
+      KindSpec('x', 'canteen counter', sit: false, shape: Shape.two),
       // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
       // 2026-12-10): a light kind (`lightKinds`).
       KindSpec('u', 'floor lamp', sit: false),
@@ -1363,7 +1363,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('e', 'reading lamp', sit: false),
       ...trainKinds,
       // The station's own (GEN-100), drawn for other places already.
-      KindSpec('d', 'sales counter', sit: false, shape: Shape.two),
+      KindSpec('d', 'till counter', sit: false, shape: Shape.two),
       KindSpec('g', 'plant', sit: false),
       KindSpec('o', 'clock', sit: false),
       KindSpec('w', 'coffee bar', sit: false, shape: Shape.two),
@@ -1426,7 +1426,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('r', 'round rug', sit: true),
       KindSpec('n', 'long bench', sit: true, shape: Shape.three),
       KindSpec('g', 'long table', sit: false, shape: Shape.two),
-      KindSpec('e', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('e', 'kitchen corner counter', sit: false, shape: Shape.ell),
       KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
       KindSpec('d', 'long rug', sit: true, shape: Shape.three),
       KindSpec('f', 'ladder', sit: false, shape: Shape.three),
@@ -1492,7 +1492,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('u', 'long bench', sit: true, shape: Shape.three),
       KindSpec('a', 'boat', sit: true, shape: Shape.two),
       KindSpec('d', 'fence', sit: false, shape: Shape.three),
-      KindSpec('g', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('g', 'kitchen corner counter', sit: false, shape: Shape.ell),
       KindSpec('p', 'picnic blanket', sit: true, shape: Shape.two),
       KindSpec('i', 'log pile', sit: false, shape: Shape.three),
       KindSpec('h', 'raft', sit: true, shape: Shape.two),
@@ -1542,7 +1542,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('t', 'small table', sit: false),
       KindSpec('p', 'plant', sit: false),
       KindSpec('e', 'tree', sit: false),
-      KindSpec('r', 'corner counter', sit: false, shape: Shape.ell),
+      KindSpec('r', 'kitchen corner counter', sit: false, shape: Shape.ell),
       KindSpec('f', 'corner sofa', sit: true, shape: Shape.ell),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('l', 'long sofa', sit: true, shape: Shape.three),
@@ -1563,7 +1563,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('1', 'flower bush', sit: false),
       KindSpec('0', 'kitchen worktop', sit: false, shape: Shape.two),
       KindSpec('2', 'lane rope', sit: false, shape: Shape.three),
-      // Drawn on 2026-12-03 (input/new17), in place of the service counter
+      // Drawn on 2026-12-03 (input/new17), in place of the service desk
       // the Lobby had until then (TODO 189).
       KindSpec('3', 'reception desk', sit: false, shape: Shape.two),
       // Drawn for the Dining Car; in the Bar since 2026-12-05.
@@ -1619,7 +1619,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('c', 'stool', sit: true),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('l', 'long bench', sit: true, shape: Shape.three),
-      KindSpec('k', 'sales counter', sit: false, shape: Shape.two),
+      KindSpec('k', 'till counter', sit: false, shape: Shape.two),
       KindSpec('o', 'long table', sit: false, shape: Shape.two),
       KindSpec('a', 'fence', sit: false, shape: Shape.three),
       KindSpec('p', 'picnic blanket', sit: true, shape: Shape.two),
@@ -1692,7 +1692,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('c', 'stool', sit: true),
       KindSpec('t', 'small table', sit: false),
       KindSpec('p', 'plant', sit: false),
-      KindSpec('k', 'sales counter', sit: false, shape: Shape.two),
+      KindSpec('k', 'till counter', sit: false, shape: Shape.two),
       KindSpec('l', 'long bench', sit: true, shape: Shape.three),
       KindSpec('h', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
       KindSpec('b', 'bookcase', sit: false, shape: Shape.two),
@@ -1703,7 +1703,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('e', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('w', 'flower bed', sit: false, shape: Shape.ell),
       KindSpec('i', 'flower bush', sit: false),
-      KindSpec('j', 'service counter', sit: false, shape: Shape.two),
+      KindSpec('j', 'service desk', sit: false, shape: Shape.two),
       // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
       // owner, "Approve all"; the sheets "Cut all"):
       // the shop counter for a shop that is not a bakery, and the Cafe's

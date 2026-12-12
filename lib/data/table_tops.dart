@@ -60,16 +60,16 @@ const Set<String> tableKinds = <String>{
   'dining table',
   'school desk',
   'long table',
-  'sales counter',
+  'till counter',
   'kitchen worktop',
   'work table',
   'long desk',
-  'corner counter',
+  'kitchen corner counter',
   'corner desk',
   'corner cafe counter',
   'shop counter',
-  'service counter',
-  'serving counter',
+  'service desk',
+  'canteen counter',
   'bank teller counter',
   'bar counter',
   'reception desk',
@@ -79,9 +79,9 @@ const Set<String> tableKinds = <String>{
 /// counters people pay at hold a till or a card terminal, the reception desk
 /// its bell, a desk its screen (owner, 2026-12-11, above).
 const Map<String, List<String>> kindTops = <String, List<String>>{
-  'sales counter': <String>['pos_device', 'cash_register'],
+  'till counter': <String>['pos_device', 'cash_register'],
   'shop counter': <String>['cash_register', 'pos_device'],
-  'service counter': <String>['pos_device', 'papers'],
+  'service desk': <String>['pos_device', 'papers'],
   'bank teller counter': <String>['screen', 'papers'],
   'reception desk': <String>['bell', 'screen'],
   'corner desk': <String>['screen', 'papers'],
@@ -216,7 +216,7 @@ const Map<String, List<String>> narrowKindTops = <String, List<String>>{
   'corner desk': _deskNarrow,
   'bank teller counter': _deskNarrow,
   'reception desk': _receptionNarrow,
-  'service counter': _receptionNarrow,
+  'service desk': _receptionNarrow,
 };
 
 /// Room name -> the narrow tops it may carry, the first preferred: the

@@ -159,7 +159,7 @@ clue A is on c''',
     scene:
         '''
 area S Shop
-kind q behind sales counter
+kind q behind till counter
 grid Home 4 4
 S.. S.. S.. S..
 S.. Sqa Sqa S..
@@ -684,7 +684,7 @@ List<String> termsOfClue(Clue clue, [CaseDef? c]) {
         test(inner);
       case InArea():
         add('in');
-      // "behind the sales counter" for a counter where staff stand
+      // "behind the till counter" for a counter where staff stand
       // (GEN-099); with no case, "on".
       case OnKind(:final int kind):
         add(c != null && c.kinds[kind].behind ? 'behind' : 'on');

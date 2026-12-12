@@ -76,16 +76,16 @@ name says enough (Hall, Path, Sand, Lake), and 39 lists changed. What changed, i
 - **The Pool is water from wall to wall**, so it lists only what floats or stands in
   water: air mattress, diving board, ladder, swim ring, beach ball. The sunbed stays on
   the Sand of the Beach.
-- **The corner counter is drawn as a kitchen worktop** (a sink, frying pans) and left
+- **The kitchen corner counter is drawn as a kitchen worktop** (a sink, frying pans) and left
   the seven rooms that are not about food (Bank, Lobby, Shop, Gift Shop, Post Office,
   Mail Room, Wrapping Room). The sack is drawn full of toys and left the Pantry, the
   Stalls and the Hay Loft.
 - **The counter is a kitchen counter, the shelf a pantry shelf** (late on 2026-12-01,
   `input/problem21`, `problem23`). The drawing of `counter` shows bread, coffee and a
-  till, `corner counter` a sink and pans, `shelf` jars, tins and a flour sack; the data had
+  till, `kitchen corner counter` a sink and pans, `shelf` jars, tins and a flour sack; the data had
   them in the Bank, the Library, Halls and other rooms where they look wrong. The owner:
-  "Remove now, new drawings later". The counter and the corner counter stand only
-  where food is made or served (the corner counter in the Kitchens, Cafes, the Canteen,
+  "Remove now, new drawings later". The counter and the kitchen corner counter stand only
+  where food is made or served (the kitchen corner counter in the Kitchens, Cafes, the Canteen,
   the Dining Car, the Galley, the Bar, the Bakery and the Pantry; the counter, since
   2026-12-02, in the Cafes, the Canteen, the Dining Car, the Bar, the Bakery and the Inn:
   next bullet); the shelf only in Kitchens, the
@@ -97,7 +97,7 @@ name says enough (Hall, Path, Sand, Lake), and 39 lists changed. What changed, i
   Hall and the Cabin's Bedroom gained the bookcase; the Mail Room and the Post Office the
   long table, to keep three long objects. The Bank asks for nothing now (its must was the
   counter) and the Library for the bookcase. The School, the Train, the Stable and the
-  Workshop no longer list the object they lost from every room. When a service counter
+  Workshop no longer list the object they lost from every room. When a service desk
   and a library bookshelf are drawn (`docs/Art.md`), those rooms get them back.
 - **Only where it belongs, judged from the drawing** (owner's rulings of 2026-12-02 on the
   emulator sweep, `output/explore_emulator_2026-12-01/report.md`, and on the borderline
@@ -117,14 +117,14 @@ name says enough (Hall, Path, Sand, Lake), and 39 lists changed. What changed, i
   from the Engine; the jar shelf from the Gift Shop; the bookcase from the Bank. Rooms were
   filled back only with drawings that fit them: the Paint Room has the workbench and the
   corner bench, the Toy Bench, Wrapping Room, Mail Room, Post Office and Bridge the corner
-  bench, the Pantry the corner counter, the school Hall a chair and a table, the Dino Room
+  bench, the Pantry the kitchen corner counter, the school Hall a chair and a table, the Dino Room
   and the Gift Shop a plant.
 - **New kinds, drawn on 2026-12-02** (`docs/Art.md`): the `bookshelf`
   (one square, blocks: a low shelf of books) in the Library (which must show it or the
   bookcase), the Halls of the Home, the School and the Cabin, and the Classroom; the
   `kitchen worktop` (two squares, blocks: a hob, a kettle, a chopping board) in every
-  Kitchen and the Galley, which must show it or the corner counter. Their names in the
-  other languages are agent drafts (TODO 142). The `service counter` (two squares, blocks:
+  Kitchen and the Galley, which must show it or the kitchen corner counter. Their names in the
+  other languages are agent drafts (TODO 142). The `service desk` (two squares, blocks:
   a till, a bell, a ledger and parcels, no food) was drawn only standing at first and
   waited in the waiting places (Reception, Front Desk, the Bookshops, the Toy Shop, the
   Department Store); drawn lying on the evening of 2026-12-02 (input/new14), it stands in
@@ -140,7 +140,7 @@ name says enough (Hall, Path, Sand, Lake), and 39 lists changed. What changed, i
   the coal heap and the stalagmites came standing only; all four are kinds since their lying drawings (2026-12-02 and 2026-12-03, below). Their names
   in the other languages are agent drafts (TODO 183); in American English the rock pool
   is a "tide pool". The rooms' "must have" sets are as the owner approved them; only the
-  Bank's is new (the service counter).
+  Bank's is new (the service desk).
 - **The map viewers' report** (owner's rulings of the evening of 2026-12-02 on
   `output/campaign_2026-12-02/viewer_1.md` to `viewer_3.md`: "Fix all"; progress note
   `output/progress/gen_mapsense_2026-12-02.md`):
@@ -156,7 +156,7 @@ name says enough (Hall, Path, Sand, Lake), and 39 lists changed. What changed, i
     (GEN-058): the long bench, the corner bench and the fence left the Ice Rink, the long
     bench the Frozen Pond;
   - the **hotel's desk** was the school pupil's desk (an open exercise book, metal legs):
-    it left the Hotel. The Lobby had the service counter (a bell and an open ledger) for a
+    it left the Hotel. The Lobby had the service desk (a bell and an open ledger) for a
     reception desk until one was drawn (`docs/Art.md` 12.22); since 2026-12-03 it has the
     reception desk (`input/new17`, TODO 189); the Suite has a plant and the
     Attic a table in its place, to keep two kinds of one square;
@@ -231,7 +231,7 @@ places below lists at least three:
 | long sofa, long bench; long rug, footbridge, fallen tree, bus | yes | 3 in a line |
 | fence (across only, since 2026-12-03); log pile, ladder, volleyball net | no | 3 in a line |
 | corner sofa; corner bench | yes | 3 round a corner |
-| corner counter; corner desk, flower bed, reeds | no | 3 round a corner |
+| kitchen corner counter; corner desk, flower bed, reeds | no | 3 round a corner |
 
 **The bathtub holds a piece (2026-12-07).** Owner, problem 118: "Why can nobody be in the
 bathtub? People should be able to be in the bath."; ruled "Everyone, every mode". The
@@ -242,7 +242,7 @@ one gets into. Every pack and book was made again the same day. It was a seat in
 table too until 2026-12-08, when the owner ruled that cats never stand on anything holding
 water (GEN-081, below).
 
-Drawn since, on 2026-12-02: the kitchen worktop, the service counter, the cargo pallet, the
+Drawn since, on 2026-12-02: the kitchen worktop, the service desk, the cargo pallet, the
 work table, the rock pool and the beach grass (block, 2 in a line); the haystack (a person
 can be on it, 2 in a line); the cargo net and the lane rope (block, 3 in a line).
 
@@ -442,7 +442,7 @@ later says it once, where it is defined.
 sits on although they block for people (GEN-073, "Cats climb", "Furniture tops": "we
 should have a rule for cats to stay in places humans can't"): table, long table, dining
 table, work table, pool table, tool bench, workbench, desk, corner desk, reception desk,
-control desk, counter, corner counter, service counter, bar counter, kitchen worktop,
+control desk, counter, kitchen corner counter, service desk, bar counter, kitchen worktop,
 shelf, bookshelf, bookcase, wardrobe, trunk, trunk stack, cardboard box, crate, stall,
 and (owner, the same evening: "Washing machine, Locker, Display case, Kiosk") washer,
 locker, display case, kiosk.
@@ -462,21 +462,21 @@ and dining chair stood in rooms they do not fit, so the rooms did not read as th
 | Place (mode) | Room | Now |
 |---|---|---|
 | Home (D) | Bathroom | vanity unit in place of the wardrobe; washstand (see below) |
-| Beach (D, C) | Cafe; Sand, Pier | corner cafe counter (must) in place of the corner counter; deckchair |
-| City (D, C) | Cafe; Bank | corner cafe counter (must) in place of the corner counter; bank teller counter (must) and safe; the reception desk left (see below) |
-| School (D, C) | Canteen | serving counter (must) in place of the counter |
+| Beach (D, C) | Cafe; Sand, Pier | corner cafe counter (must) in place of the kitchen corner counter; deckchair |
+| City (D, C) | Cafe; Bank | corner cafe counter (must) in place of the kitchen corner counter; bank teller counter (must) and safe; the reception desk left (see below) |
+| School (D, C) | Canteen | canteen counter (must) in place of the counter |
 | Ship (D, C) | Bridge; Deck, Bow | ship wheel (must); deckchair |
 | Camp (D) | Fire Ring; Tents, Field | camp chair; camp chair in place of the dining chair |
-| Park (D, C) | Cafe | corner cafe counter (must) in place of the corner counter |
-| Museum (D) | Gift Shop; Cafe | shop counter; corner cafe counter (must) in place of the corner counter |
-| Cabin (X) | Pantry | larder shelves in place of the corner counter |
+| Park (D, C) | Cafe | corner cafe counter (must) in place of the kitchen corner counter |
+| Museum (D) | Gift Shop; Cafe | shop counter; corner cafe counter (must) in place of the kitchen corner counter |
+| Cabin (X) | Pantry | larder shelves in place of the kitchen corner counter |
 | Workshop (X) | Wrapping Room | wrapping table (its must) |
 | Stable (X) | Tack Room | saddle rack (its must) |
-| Village (X) | Bakery | bread oven (must) in place of the stove, pastry case (must) in place of the long table and the corner counter, bread rack in place of the shelf; each takes the code of what it replaced (36 in use) |
-| Winter Town (X) | Toy Shop; Chocolate Shop | toy counter (must) in place of the service counter, toy shelf; praline counter (must) in place of the service counter, sweet jar shelf, chocolate fountain |
-| Winter City (X) | Coffee House | coffee bar (must) in place of the service counter, coffee sacks (one can be on them), cake stand |
-| Winter Park (X) | Cafe | corner cafe counter (must) in place of the corner counter |
-| School (X) | Canteen | serving counter (must) in place of the counter |
+| Village (X) | Bakery | bread oven (must) in place of the stove, pastry case (must) in place of the long table and the kitchen corner counter, bread rack in place of the shelf; each takes the code of what it replaced (36 in use) |
+| Winter Town (X) | Toy Shop; Chocolate Shop | toy counter (must) in place of the service desk, toy shelf; praline counter (must) in place of the service desk, sweet jar shelf, chocolate fountain |
+| Winter City (X) | Coffee House | coffee bar (must) in place of the service desk, coffee sacks (one can be on them), cake stand |
+| Winter Park (X) | Cafe | corner cafe counter (must) in place of the kitchen corner counter |
+| School (X) | Canteen | canteen counter (must) in place of the counter |
 | Flower Market (C) | Flower Rows; Tulip Beds | flower stall (must) in place of the fruit stall; flower stall |
 | Paris (C) | Bakery; Bookshop | pastry case in place of the long table, bread rack in place of the shelf, bread oven; shop counter |
 | Cat Cafe (C) | Cafe Room | corner cafe counter |
@@ -517,9 +517,9 @@ the Coffee House; "we should use specific objects"). Until the shops' own drawin
 stand, toy shelf: prompted by the art side), they hold kinds already drawn:
 
 - the **Chocolate Shop**: table, stool, shelf, corner bench, long rug and the
-  service counter, its must (was: table, chair, shelf, stove, counter, display case,
+  service desk, its must (was: table, chair, shelf, stove, counter, display case,
   corner bench; must counter or display case);
-- the **Coffee House**: the service counter for the counter, must table or service counter;
+- the **Coffee House**: the service desk for the counter, must table or service desk;
 - the **Toy Shop** lost its display case too, later the same day (problem 85, below;
   until then it kept it: problem 84 named only the Chocolate Shop's, docs/History.md).
 
@@ -533,7 +533,7 @@ Detective places the cats share follow): 31 removals and swaps and 3 additions i
 - Beach **Pier**: the indoor chair and side table out, the rope coil and the barrel of the
   Ship in;
 - City **Shop**: the park bench out; **Bank**: the reception desk for the post-office
-  service counter, and its must;
+  service desk, and its must;
 - Train and Snow Train: the wooden crate out of the **Engine**; the wooden corner bench
   out of **Second Class** (must: seat or seat pair table) and the **Dining Car**, which
   also lost the bread counter and the kitchen L and gained the seat pair table; the
@@ -544,7 +544,7 @@ Detective places the cats share follow): 31 removals and swaps and 3 additions i
   **Post Office**: the mail sacks for Santa's toy sack; Stable **Tack Room**: no coat
   rail; Village **Bakery**: no museum case (its must is the stove and the counters until a
   bread oven is drawn); Village **Inn**: the bar counter for the bread counter; Winter
-  Town **Town Hall**: the reception desk for the service counter; Winter City **Station
+  Town **Town Hall**: the reception desk for the service desk; Winter City **Station
   Hall**: the trunk stack for the trunk;
 - the waiting London **Pub** got the bar counter (in no pack).
 
@@ -558,7 +558,7 @@ its minimums, two kinds of one square and three long, or whose fix needs one of 
 seventeen new objects, keeps its old kind until that drawing comes): the three
 **Bathrooms** (Home, the cats' Home, Grandma's: the wardrobe, until a washstand and a
 vanity unit); the **Cafes** of the Beach, City, Park, Museum and Winter Park (the kitchen
-L, a corner cafe counter); the **Canteens** of both Schools (a serving counter); the
+L, a corner cafe counter); the **Canteens** of both Schools (a canteen counter); the
 Camp's **Tents** and **Field** (the chair, a camp chair); the Ship's **Bridge** (a ship's
 wheel); the City **Bank**'s safe; the **Flower Rows** (a flower stall); the Paris and
 Rooftops **Bakeries** and the Village Bakery's case (a pastry case) and stove (a bread
@@ -566,7 +566,7 @@ oven); the Cabin **Pantry** (larder shelves); the Workshop **Store Room** and th
 Shop (a toy shelf) and the **Wrapping Room** (a wrapping table); the **Tack Room** (a
 saddle rack); the Cairo **Spice Lane** and the India **Tea Stall** (spice sacks, a chai
 stall). Also waiting, for a name and not a drawing: the IT Office's **Reception** and the
-Police **Front Desk** keep the service counter and the school desk, because the reception
+Police **Front Desk** keep the service desk and the school desk, because the reception
 desk reads too like the desk beside it (GEN-069) until those desks are the long desk
 (drawn, `wide/long_desk`, not yet named in any language); the **Open Office**,
 **Detectives** and the Arena's **Stage**, **Practice Room** and **Commentary Box** wait for
@@ -581,11 +581,11 @@ in all three modes, each room keeping three long kinds with drawings it already 
 
 | Mode | Place, room | Was | Now (long kinds) | Must |
 |---|---|---|---|---|
-| Detective and Cats (the City is shared) | City **Shop** | shelf, table, bookcase, clothes rack, display case, service counter | bookcase, clothes rack, service counter | shelf or clothes rack (was: or the display case) |
-| Cats | Paris **Bakery** | counter, display case, corner counter | counter, corner counter, **long table** (with its chair, GEN-072) | counter or corner counter |
-| Cats | Rooftops **Bakery** | counter, display case, corner counter | counter, corner counter, **long table** (a new kind of the Rooftops, drawn, with the display case's letter `x`) | counter or corner counter |
-| Christmas | Winter Town **Toy Shop** | display case (its must), service counter, bookcase, long rug | service counter, bookcase, long rug | service counter (was: the display case) |
-| Christmas | Winter City **Department Store** | display case, clothes rack, service counter | clothes rack, service counter, **long sofa** (with its armchair, GEN-072) | clothes rack or service counter (was: display case or clothes rack) |
+| Detective and Cats (the City is shared) | City **Shop** | shelf, table, bookcase, clothes rack, display case, service desk | bookcase, clothes rack, service desk | shelf or clothes rack (was: or the display case) |
+| Cats | Paris **Bakery** | counter, display case, kitchen corner counter | counter, kitchen corner counter, **long table** (with its chair, GEN-072) | counter or kitchen corner counter |
+| Cats | Rooftops **Bakery** | counter, display case, kitchen corner counter | counter, kitchen corner counter, **long table** (a new kind of the Rooftops, drawn, with the display case's letter `x`) | counter or kitchen corner counter |
+| Christmas | Winter Town **Toy Shop** | display case (its must), service desk, bookcase, long rug | service desk, bookcase, long rug | service desk (was: the display case) |
+| Christmas | Winter City **Department Store** | display case, clothes rack, service desk | clothes rack, service desk, **long sofa** (with its armchair, GEN-072) | clothes rack or service desk (was: display case or clothes rack) |
 
 The City, the Paris, the Rooftops, Winter Town and Winter City lost their display case
 kind (no room lists it). The Village Bakery had lost it in the room audit. *Why a long
@@ -595,7 +595,7 @@ the Department Store:* a seat for shoppers, which the armchair already beside it
 room's list makes a corner (GEN-072). No room waits for the display case's sake: every room
 had a drawn kind that fits. The **toy counter** (two squares, a wooden counter with a till,
 closed toy boxes and blocks; docs/Art.md 12.47) is prompted; when it comes it becomes the
-Toy Shop's must in place of the service counter (TODO 244). Measured on the packs made
+Toy Shop's must in place of the service desk (TODO 244). Measured on the packs made
 again: cases with a display case 157 before, 41 after, all of the Museum (Detective packs);
 259 of the 1800 cases changed (Detective 55, Cats 115, Christmas 89).
 
@@ -646,7 +646,7 @@ see docs/process/DoneLog.md (2026-12-11, more22).
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Kitchen | yes | corner counter, kitchen worktop | stool, table, shelf, plant, long table, corner counter, corner bench, kitchen worktop |
+| Kitchen | yes | kitchen corner counter, kitchen worktop | stool, table, shelf, plant, long table, kitchen corner counter, corner bench, kitchen worktop |
 | Bedroom | yes | bed | stool, bed, rug, bookcase, wardrobe, long rug, corner desk |
 | Bathroom | yes | bathtub | rug, plant, wardrobe, long rug, bathtub |
 | Living Room | yes | corner sofa, sofa, long sofa | stool, rug, table, plant, long table, bookcase, corner sofa, sofa, long sofa, long rug, piano |
@@ -666,7 +666,7 @@ see docs/process/DoneLog.md (2026-12-11, more22).
 | tree | e | no | 1 |
 | car | a | yes | 2 in a line |
 | long table | l | no | 2 in a line |
-| corner counter | n | no | 3 round a corner |
+| kitchen corner counter | n | no | 3 round a corner |
 | bookcase | o | no | 2 in a line |
 | hedge | h | no | 2 in a line, or 3 round a corner |
 | corner sofa | f | yes | 3 round a corner |
@@ -701,7 +701,7 @@ see docs/process/DoneLog.md (2026-12-11, more22).
 | Sand | no | - | towel, sunbed, umbrella, palm, picnic blanket, volleyball net, surfboard, beach ball |
 | Sea | no | - | boat, rock, canoe, raft, surfboard, air mattress, beach ball, swim ring, big rock |
 | Pier | no | - | stool, table, fence, long bench, corner bench |
-| Cafe | yes | table, counter, long table, corner counter | stool, table, counter, long table, corner counter, corner bench |
+| Cafe | yes | table, counter, long table, kitchen corner counter | stool, table, counter, long table, kitchen corner counter, corner bench |
 | Dunes | no | dune | towel, palm, rock, fence, picnic blanket, dune, beach grass |
 | Rocks | no | rock, big rock | towel, rock, picnic blanket, big rock, rock pool |
 
@@ -720,7 +720,7 @@ see docs/process/DoneLog.md (2026-12-11, more22).
 | long bench | l | yes | 3 in a line |
 | canoe | a | yes | 2 in a line |
 | long table | o | no | 2 in a line |
-| corner counter | r | no | 3 round a corner |
+| kitchen corner counter | r | no | 3 round a corner |
 | picnic blanket | i | yes | 2 in a line |
 | raft | e | yes | 2 in a line |
 | volleyball net | v | no | 3 in a line |
@@ -790,10 +790,10 @@ bamboo in the Clearing.
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
 | Street | no | car, lamp, bus | car, lamp, bin, hedge, long bench, fence, bus |
-| Shop | yes | shelf, clothes rack | shelf, table, bookcase, clothes rack, service counter |
-| Cafe | yes | table, counter, long table, corner counter | table, stool, counter, long table, corner counter, corner bench |
+| Shop | yes | shelf, clothes rack | shelf, table, bookcase, clothes rack, service desk |
+| Cafe | yes | table, counter, long table, kitchen corner counter | table, stool, counter, long table, kitchen corner counter, corner bench |
 | Square | no | - | bench, lamp, tree, bin, hedge, long bench, bus, corner bench, flower bed |
-| Bank | yes | service counter | table, stool, long bench, corner desk, service counter, long desk (code 0, 2 in a line, blocks; since 2026-12-11, owner: "the long desk in the offices") |
+| Bank | yes | service desk | table, stool, long bench, corner desk, service desk, long desk (code 0, 2 in a line, blocks; since 2026-12-11, owner: "the long desk in the offices") |
 | Park | no | tree, hedge, flower bed | bench, lamp, tree, bin, hedge, long bench, fence, picnic blanket, flower bed |
 
 | Object | Code | Can be on it | Squares |
@@ -812,14 +812,14 @@ bamboo in the Clearing.
 | long table | o | no | 2 in a line |
 | bookcase | b | no | 2 in a line |
 | fence | f | no | 3 in a line, across only |
-| corner counter | r | no | 3 round a corner |
+| kitchen corner counter | r | no | 3 round a corner |
 | picnic blanket | p | yes | 2 in a line |
 | clothes rack | d | no | 2 in a line |
 | bus | u | yes | 3 in a line |
 | corner desk | g | no | 3 round a corner |
 | corner bench | j | yes | 3 round a corner |
 | flower bed | w | no | 3 round a corner |
-| service counter | q | no | 2 in a line |
+| service desk | q | no | 2 in a line |
 
 **Arrangement (GEN-090 as amended, night of 2026-12-11):** a town along its street: the Street the spine, outdoors, two squares wide from seven deep; the Shop, the Cafe and the Bank rectangles on its two sides, each with its own door onto the street (GEN-091); the Square and the Park (weight 3) blocks at the ends of the rows, on the grid's edge. *From:* the audit, section 5.
 
@@ -975,7 +975,7 @@ postbox; the Forecourt a phone box and no car.
 | Buffet | yes (a car) | dining table | dining table, small table, serving trolley, seat pair table, candle |
 | Sleeper | yes (a car) | bunk berth | bunk berth, suitcase, reading lamp |
 | Baggage Van | yes (a car) | mail sacks, suitcase | trunk stack, mail sacks, suitcase, luggage rack |
-| Ticket Hall | yes | sales counter, plant | sales counter, plant, clock |
+| Ticket Hall | yes | till counter, plant | till counter, plant, clock |
 | Waiting Room | yes | train seat, clock | train seat, plant, stool, clock |
 | Station Cafe | yes | coffee bar, stool | coffee bar, stool, small table, pastry case |
 | Parcels | yes | cardboard box | cardboard box, crate, mail sacks, trunk stack |
@@ -1020,7 +1020,7 @@ day (`trainKinds`, codes a, n, b, f in both) and the packs were made again:
 
 With them the Luggage Car has four long kinds (ladder, clothes rack, trunk stack, mail
 sacks). The Dining Car already listed four long or cornered kinds (counter, long table,
-corner counter, corner bench); the bar is a fifth there. The Engine, First Class, Second
+kitchen corner counter, corner bench); the bar is a fifth there. The Engine, First Class, Second
 Class and Sleeper stay below three long kinds (two each); the owner's ruling named only
 these two rooms. Several of the new drawings are short for their two squares (trunk stack
 all four, mail sacks standing, bar lying: `docs/Art.md` 12.33); owner, 2026-12-04, by
@@ -1079,7 +1079,7 @@ be on it ("Bea is on the hatch."), as on the rope; its drawings `objects/deck_ha
 | Deck | no | - | stool, crate, barrel, long bench, corner bench, deck hatch, anchor winch, lifeboat |
 | Bridge | yes | - | stool, table, long bench, corner desk, corner bench |
 | Cabin | yes | bed | stool, bed, table, rug, wardrobe, long rug, corner desk |
-| Galley | yes | corner counter, kitchen worktop | stool, barrel, table, long table, corner counter, corner bench, kitchen worktop |
+| Galley | yes | kitchen corner counter, kitchen worktop | stool, barrel, table, long table, kitchen corner counter, corner bench, kitchen worktop |
 | Hold | yes | crate, barrel | crate, barrel, ladder, cargo pallet, cargo net |
 | Bow | no | - | stool, barrel, long bench, corner bench, deck hatch, anchor winch |
 
@@ -1095,7 +1095,7 @@ be on it ("Bea is on the hatch."), as on the rope; its drawings `objects/deck_ha
 | rug | r | yes | 1 |
 | long bench | n | yes | 3 in a line |
 | long table | g | no | 2 in a line |
-| corner counter | e | no | 3 round a corner |
+| kitchen corner counter | e | no | 3 round a corner |
 | wardrobe | w | no | 2 in a line |
 | long rug | d | yes | 3 in a line |
 | ladder | f | no | 3 in a line |
@@ -1133,7 +1133,7 @@ the ship's wheel is a landmark (GEN-045).
 | Lake | no | - | canoe, rock, boat, raft, footbridge, reeds, duck, swim ring |
 | Woods | no | tree, pine tree | log, tree, rock, fence, log pile, fallen tree, pine tree |
 | Field | no | - | table, stool, long table, fence, picnic blanket, volleyball net, hedge |
-| Kitchen | yes | corner counter, kitchen worktop | table, stool, long table, corner counter, corner bench, kitchen worktop |
+| Kitchen | yes | kitchen corner counter, kitchen worktop | table, stool, long table, kitchen corner counter, corner bench, kitchen worktop |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -1149,7 +1149,7 @@ the ship's wheel is a landmark (GEN-045).
 | long bench | u | yes | 3 in a line |
 | boat | a | yes | 2 in a line |
 | fence | d | no | 3 in a line, across only |
-| corner counter | g | no | 3 round a corner |
+| kitchen corner counter | g | no | 3 round a corner |
 | picnic blanket | p | yes | 2 in a line |
 | log pile | i | no | 3 in a line |
 | raft | h | yes | 2 in a line |
@@ -1172,9 +1172,9 @@ the ship's wheel is a landmark (GEN-045).
 | Lobby | yes | - | stool, sofa, plant, corner sofa, long sofa, long rug, piano, reception desk, long desk |
 | Suite | yes | bed | bed, stool, plant, wardrobe, long rug, corner desk |
 | Attic | yes | bed | bed, stool, sofa, table, wardrobe, long rug |
-| Bar | yes | counter, corner counter | stool, sofa, table, counter, corner counter, long sofa, piano, pool table |
+| Bar | yes | counter, kitchen corner counter | stool, sofa, table, counter, kitchen corner counter, long sofa, piano, pool table |
 | Pool | no | air mattress, diving board, swim ring | air mattress, diving board, swim ring, beach ball, lane rope |
-| Kitchen | yes | corner counter, kitchen worktop | stool, table, corner counter, long table, corner bench, kitchen worktop |
+| Kitchen | yes | kitchen corner counter, kitchen worktop | stool, table, kitchen corner counter, long table, corner bench, kitchen worktop |
 | Garden | no | plant, tree, hedge, flower bed, flower bush | stool, plant, tree, hedge, long bench, picnic blanket, flower bed, flower bush |
 
 | Object | Code | Can be on it | Squares |
@@ -1186,7 +1186,7 @@ the ship's wheel is a landmark (GEN-045).
 | plant | p | no | 1 |
 | tree | e | no | 1 |
 | counter | k | no | 2 in a line |
-| corner counter | r | no | 3 round a corner |
+| kitchen corner counter | r | no | 3 round a corner |
 | corner sofa | f | yes | 3 round a corner |
 | hedge | h | no | 2 in a line, or 3 round a corner |
 | long sofa | l | yes | 3 in a line |
@@ -1226,7 +1226,7 @@ GEN-073, and it stands with a chair, GEN-072).
 | Pond | no | - | boat, raft, footbridge, reeds, duck, rock, waterfall |
 | Path | no | - | bench, bush, hedge, long bench, fence, flower bed, park bench |
 | Rose Garden | no | flower bush | bench, fountain, hedge, long bench, corner bench, flower bed, flower bush, bamboo |
-| Cafe | yes | table, counter, long table, corner counter | table, stool, counter, long table, corner counter, corner bench |
+| Cafe | yes | table, counter, long table, kitchen corner counter | table, stool, counter, long table, kitchen corner counter, corner bench |
 
 | Object | Code | Can be on it | Squares |
 |---|---|---|---|
@@ -1243,7 +1243,7 @@ GEN-073, and it stands with a chair, GEN-072).
 | counter | k | no | 2 in a line |
 | long table | o | no | 2 in a line |
 | fence | a | no | 3 in a line, across only |
-| corner counter | r | no | 3 round a corner |
+| kitchen corner counter | r | no | 3 round a corner |
 | picnic blanket | p | yes | 2 in a line |
 | raft | d | yes | 2 in a line |
 | footbridge | i | yes | 3 in a line |
@@ -1279,8 +1279,8 @@ word (GEN-069, `waitingForTheOwner`), as the bench and the long bench are.
 | Hall | yes | - | statue, plant, long bench, long rug, display case, corner bench, fallen pillar |
 | Gallery | yes | statue, vase, display case | statue, vase, long bench, long rug, display case, corner bench, fallen pillar |
 | Dino Room | yes | skeleton | skeleton, plant, long bench, display case, corner bench |
-| Gift Shop | yes | display case | vase, plant, long bench, bookcase, display case, service counter |
-| Cafe | yes | table, counter, long table, corner counter | stool, table, plant, counter, long table, corner counter, corner bench |
+| Gift Shop | yes | display case | vase, plant, long bench, bookcase, display case, service desk |
+| Cafe | yes | table, counter, long table, kitchen corner counter | stool, table, plant, counter, long table, kitchen corner counter, corner bench |
 | Garden | no | plant, hedge, flower bed, flower bush | bench, statue, plant, long bench, hedge, fence, flower bed, flower bush |
 
 | Object | Code | Can be on it | Squares |
@@ -1298,13 +1298,13 @@ word (GEN-069, `waitingForTheOwner`), as the bench and the long bench are.
 | bookcase | b | no | 2 in a line |
 | long table | g | no | 2 in a line |
 | fence | f | no | 3 in a line, across only |
-| corner counter | r | no | 3 round a corner |
+| kitchen corner counter | r | no | 3 round a corner |
 | long rug | a | yes | 3 in a line |
 | display case | d | no | 2 in a line |
 | corner bench | e | yes | 3 round a corner |
 | flower bed | w | no | 3 round a corner |
 | flower bush | i | no | 1 |
-| service counter | j | no | 2 in a line |
+| service desk | j | no | 2 in a line |
 | fallen pillar | r | yes | 3 in a line |
 
 The fallen pillar in the Hall and the Gallery since 2026-12-11 (owner, by multiple choice:
@@ -1423,9 +1423,9 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 |---|---|---|---|
 | Parlour | yes | - | armchair, rug, fireplace, fir tree, corner sofa, sofa, long sofa, long rug, piano |
 | Bedroom | yes | bed | bed, rug, stool, bookcase, wardrobe, long rug, corner desk |
-| Kitchen | yes | stove, corner counter, kitchen worktop | stool, table, shelf, stove, long table, corner counter, corner bench, kitchen worktop |
+| Kitchen | yes | stove, kitchen corner counter, kitchen worktop | stool, table, shelf, stove, long table, kitchen corner counter, corner bench, kitchen worktop |
 | Hall | yes | - | rug, fir tree, bookcase, long bench, long rug, clothes rack, bookshelf |
-| Pantry | yes | shelf, crate, barrel | shelf, corner counter, wardrobe, ladder, crate, barrel |
+| Pantry | yes | shelf, crate, barrel | shelf, kitchen corner counter, wardrobe, ladder, crate, barrel |
 | Porch | no | - | stool, snow pile, lantern, long bench, log pile, corner bench |
 | Snowy Yard | no | - | snow pile, lantern, sleigh, fence, hedge, log pile, pine tree, sledge |
 
@@ -1451,7 +1451,7 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | hedge | m | no | 2 in a line, or 3 round a corner |
 | long sofa | q | yes | 3 in a line |
 | long bench | v | yes | 3 in a line |
-| corner counter | w | no | 3 round a corner |
+| kitchen corner counter | w | no | 3 round a corner |
 | wardrobe | y | no | 2 in a line |
 | long rug | z | yes | 3 in a line |
 | log pile | 0 | no | 3 in a line |
@@ -1477,7 +1477,7 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | Paint Room | yes | paint pot | workbench, stool, long bench, corner bench, paint pot, work table, drying rack |
 | Wrapping Room | yes | sack | stool, sack, table, rug, long bench, long rug, corner bench |
 | Store Room | yes | - | sack, shelf, crate, bookcase, wardrobe, ladder |
-| Mail Room | yes | postbox | sack, desk, stool, long bench, corner bench, postbox, service counter |
+| Mail Room | yes | postbox | sack, desk, stool, long bench, corner bench, postbox, service desk |
 | Break Room | yes | - | rug, stool, armchair, fir tree, fireplace, long table, long bench, sofa, corner sofa, pool table |
 | Loading Bay | no | crate, sleigh, wagon | sack, crate, sleigh, snow pile, log pile, ladder, wagon |
 
@@ -1510,7 +1510,7 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | corner bench | o | yes | 3 round a corner |
 | paint pot | j | no | 1 |
 | postbox | 2 | no | 1 |
-| service counter | 1 | no | 2 in a line |
+| service desk | 1 | no | 2 in a line |
 | work table | 3 | no | 2 in a line |
 | drying rack | 4 | no | 2 in a line |
 
@@ -1568,8 +1568,8 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 |---|---|---|---|
 | Market | no | stall | stall, bench, lantern, crate, long table, long bench, wagon |
 | Square | no | - | bench, lantern, fir tree, sledge, sleigh, hedge, long bench, corner bench |
-| Bakery | yes | stove, counter, corner counter, display case | table, stool, shelf, stove, counter, long table, corner counter, display case, corner bench |
-| Post Office | yes | postbox | stool, desk, sack, long bench, corner bench, postbox, service counter |
+| Bakery | yes | stove, counter, kitchen corner counter, display case | table, stool, shelf, stove, counter, long table, kitchen corner counter, display case, corner bench |
+| Post Office | yes | postbox | stool, desk, sack, long bench, corner bench, postbox, service desk |
 | Ice Rink | no | - | sledge, snow pile, snow bank, ice sculpture, toboggan |
 | Snowy Lane | no | - | lantern, sledge, snow pile, sleigh, fence, hedge, log pile, wagon, pine tree |
 | Inn | yes | - | table, armchair, fireplace, rug, counter, long table, corner sofa, long sofa, piano |
@@ -1600,7 +1600,7 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | hedge | i | no | 2 in a line, or 3 round a corner |
 | long sofa | v | yes | 3 in a line |
 | long bench | w | yes | 3 in a line |
-| corner counter | z | no | 3 round a corner |
+| kitchen corner counter | z | no | 3 round a corner |
 | log pile | 0 | no | 3 in a line |
 | piano | 1 | no | 2 in a line |
 | toboggan | 2 | yes | 2 in a line |
@@ -1610,7 +1610,7 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | corner bench | 6 | yes | 3 round a corner |
 | postbox | e | no | 1 |
 | pine tree | 7 | no | 1 |
-| service counter | 5 | no | 2 in a line |
+| service desk | 5 | no | 2 in a line |
 | snow bank | 8 | no | 2 in a line |
 
 ## The places of each mode (2026-12-02)
@@ -1673,7 +1673,7 @@ by `check_minimums.py`), approved as recommended (X1 to X6, C1 to C6, A1). GEN-0
   sofas, beds, rugs and long benches went; the Train section above). The Ice Rink, the
   Skating Rink and the Hay Loft meet them with the toboggan and the feed bin, drawn lying
   that afternoon (`input/new17`), and the hotel Lobby shows the reception desk in place of
-  the service counter (TODO 189). No kind and no room waits now (GEN-064).
+  the service desk (TODO 189). No kind and no room waits now (GEN-064).
 - **The fence lies only across** (GEN-046 as amended on 2026-12-03; owner: "Hedge
   instead"): its upright drawings read as poles and the last try failed, and its corner
   drawings have such an upright arm. The hedge makes upright and cornered runs in the rooms

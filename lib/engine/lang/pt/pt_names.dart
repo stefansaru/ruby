@@ -95,11 +95,11 @@ const Map<String, N> brPlurals = <String, N>{
   'clothes rack': ('araras de roupas', 'fp'),
   'corner bench': ('bancos de canto', 'mp'),
   'corner cafe counter': ('bares de canto', 'mp'),
-  'corner counter': ('balcões de canto', 'mp'),
+  'kitchen corner counter': ('balcões de canto', 'mp'),
   'corner desk': ('escrivaninhas de canto', 'fp'),
   'corner sofa': ('sofás de canto', 'mp'),
   // agent draft 2026-12-11 (owner: no vague object names)
-  'sales counter': ('balcões de vendas', 'mp'),
+  'till counter': ('balcões de vendas', 'mp'),
   'cow': ('vacas', 'fp'),
   'crate': ('caixotes', 'mp'),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -147,8 +147,8 @@ const Map<String, N> brPlurals = <String, N>{
   'train seat': ('assentos de trem', 'mp'),
   'seat pair table': ('bancos com mesinha', 'mp'),
   'seesaw': ('gangorras', 'fp'),
-  'service counter': ('guichês', 'mp'),
-  'serving counter': ('balcões de servir', 'mp'),
+  'service desk': ('guichês', 'mp'),
+  'canteen counter': ('balcões de servir', 'mp'),
   'shelf': ('prateleiras', 'fp'),
   'ship wheel': ('timões', 'mp'),
   'shop counter': ('caixas registradoras', 'fp'),
@@ -201,8 +201,8 @@ const Map<String, N> brObjects = <String, N>{
   'car': ('carro', 'm'),
   'long table': ('mesa comprida', 'f'),
   // agent draft 2026-12-11 (owner: no vague object names)
-  'sales counter': ('balcão de vendas', 'm'),
-  'corner counter': ('balcão de canto', 'm'),
+  'till counter': ('balcão de vendas', 'm'),
+  'kitchen corner counter': ('balcão de canto', 'm'),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, flower bush / berry bush; GEN-069). Agent draft.
   // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
@@ -279,7 +279,7 @@ const Map<String, N> brObjects = <String, N>{
   // the name review); a "luminária" is a light indoors.
   'street lamp': ('poste de luz', 'm'),
   'display case': ('vitrine', 'f'),
-  'service counter': ('guichê', 'm'),
+  'service desk': ('guichê', 'm'),
   'bookshelf': ('estante pequena', 'f'),
   'kitchen worktop': ('bancada de cozinha', 'f'),
   // The new kinds of the evening of 2026-12-02: agent drafts (TODO 183).
@@ -344,7 +344,7 @@ const Map<String, N> brObjects = <String, N>{
   'coffee bar': ('balcão de expresso', 'm'),
   'toy counter': ('balcão de pelúcias', 'm'),
   'pastry case': ('expositor de doces', 'm'),
-  'serving counter': ('balcão de servir', 'm'),
+  'canteen counter': ('balcão de servir', 'm'),
   'bank teller counter': ('posto do caixa', 'm'),
   'vanity unit': ('gabinete de pia', 'm'),
   'larder shelves': ('estante de conservas', 'f'),

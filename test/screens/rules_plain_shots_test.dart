@@ -174,7 +174,7 @@ void main() {
       christmasPackCases,
       'wintertown',
       'Toy Shop',
-      'service counter',
+      'service desk',
     );
     await rooms(
       'department_store',
@@ -206,7 +206,7 @@ void main() {
       <String>[for (final p in casePacks.values) ...p],
       'city',
       'Shop',
-      'service counter',
+      'service desk',
     );
     Progress.setMode(Mode.detective);
   });

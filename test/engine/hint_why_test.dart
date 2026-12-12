@@ -33,7 +33,7 @@ kind j block beach ball
 kind y block dune
 kind k block small rock
 kind i sit picnic blanket
-kind n block sales counter
+kind n block till counter
 kind c sit stool
 grid Beach 7 7
 A.. A.. F.. F.. F.. E.. E..

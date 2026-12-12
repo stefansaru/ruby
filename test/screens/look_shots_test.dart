@@ -405,7 +405,7 @@ title Every Way
 setting home
 area L Living Room
 kind f sit corner sofa
-kind n block corner counter
+kind n block kitchen corner counter
 kind b sit bed
 kind o block bookcase
 kind i sit long bench

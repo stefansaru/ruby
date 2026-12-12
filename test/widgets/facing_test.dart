@@ -63,7 +63,7 @@ $more
 kind b sit bed
 kind c sit train seat
 kind f sit two-seat sofa
-kind e block corner counter
+kind e block kitchen corner counter
 kind l block suitcase
 grid Train 5 5
 ${rows.join('\n')}
@@ -221,7 +221,7 @@ void main() {
       ], 'area C Second Class'),
     );
     expect(nearerWall(c, groupOf(c, 'two-seat sofa')), Back.left);
-    // A corner counter (no back) and a square of no object: nothing.
+    // A kitchen corner counter (no back) and a square of no object: nothing.
     c = parseCase(
       sleeper(<String>[
         'Ae1 Ae1 A.. B.. B..',
@@ -231,7 +231,7 @@ void main() {
         'A.. A.. A.. B.. B..',
       ]),
     );
-    expect(nearerWall(c, groupOf(c, 'corner counter')), isNull);
+    expect(nearerWall(c, groupOf(c, 'kitchen corner counter')), isNull);
     expect(nearerWall(c, <int>[]), isNull);
     expect(nearerWall(c, <int>[c.cells.length - 1]), isNull);
   });

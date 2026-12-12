@@ -47,7 +47,8 @@ plGlossary = <String, (String, String)>{
   // nim" read as a square outside the area (ChatGPT review + agent,
   // 2026-12-07).
   'in': (
-    'W obszarze',
+    // "W / na" (2026-12-12, after the owner's English "In / at").
+    'W / na',
     'Być **w** obszarze znaczy być na dowolnym jego polu. W wypowiedziach '
         'przyimek zależy od nazwy: w kuchni, **na** pokładzie, **przy** '
         'wejściu. Grube ściany pokazują, gdzie obszar się kończy, a jego '
