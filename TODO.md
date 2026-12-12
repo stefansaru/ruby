@@ -1820,3 +1820,6 @@ in docs/History.md). Every item named here says what is left.
   references (inspiration only, not to ship): the vectoraith farming-sim tilesets in
   Downloads (terrain winter / A5 spring / A5 winter for nature transitions; details winter /
   spring for fences). "Please ask me any clarifications".
+  - Owner's answers: inner walls in the building's own material, or something specific in trains
+    and boats; the board's outer edge: each area's own edge; on soft natural edges: "Show me
+    first" (mockup with natural only / a thin seam / a row of pebbles).
