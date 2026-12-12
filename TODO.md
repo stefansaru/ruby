@@ -2139,3 +2139,12 @@ in docs/History.md). Every item named here says what is left.
   on; the level tabs stay in the modes, the filter inside each tab offers location and size (the
   book page: book, edition, difficulty, location); "Hide grids" on by default; grids shown = a
   small board picture beside each case's name, as on the book page (solved ones solved).
+- **"Behind" (owner, 2026-12-12 22:18, input/behind_1-3.png):** "it's unclear what "behind the
+  counter" means because the objects on the counter are facing the opposite way. When placing the
+  character behind the counter ... the image of the counter object seems to change in brightness.
+  When pushing on the "behind" keyword, the explanation lacks a proper image." Ruled: keep
+  "behind" (GEN-099 unchanged) and fix all three: the staff counters redrawn with their props
+  facing away from the camera (the till's back; the card reader on the near edge) or a clear
+  staff side; the brightness change of a counter under a placed person (a bug); the glossary card
+  "Behind" gets a drawn picture (a counter with a head behind it, ticks on its squares) instead of
+  text labels.
