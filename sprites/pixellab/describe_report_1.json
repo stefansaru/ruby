@@ -1,0 +1,789 @@
+[
+ {
+  "file": "anim/top_narrow_salt_pepper_v1_f0.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "matches_name no: shows two coffee cups, not salt and pepper shakers (owner, review 2: \"these are no longer salt and pepper\")"
+  ]
+ },
+ {
+  "file": "anim/top_narrow_salt_pepper_v2_f0.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "matches_name no: shows two coffee mugs, not salt and pepper shakers"
+  ]
+ },
+ {
+  "file": "banners/catcafe_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "only the left third is drawn: the right two thirds are plain cream background"
+  ]
+ },
+ {
+  "file": "banners/grandma_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the cabin roof runs into the top edge (cut off at the top)",
+   "the left third is empty night sky"
+  ]
+ },
+ {
+  "file": "banners/grandma_v3.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "mostly empty: one cottage and two fence pieces on a pale sky"
+  ]
+ },
+ {
+  "file": "corners/corner_cafe_counter_ne_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cake stand"
+  ],
+  "issues": [
+   "crowded top: cake dome, espresso machine, grinder, jars, cups and a till (fault 3)"
+  ]
+ },
+ {
+  "file": "corners/corner_cafe_counter_ne_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cake stand"
+  ],
+  "issues": [
+   "crowded top: espresso machine, two grinders, cake dome, bottles and bags (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/bank_teller_counter_standing_blank_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn at an angle: a slanted three-quarter view, a trapezoid, not a straight strip down the column (fault 4)",
+   "the glass screen touches the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/bank_teller_counter_standing_blank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn at an angle: a slanted three-quarter view, a trapezoid (fault 4)",
+   "the screen touches the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/bank_teller_counter_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "an L-shaped layout seen from the front, not one straight counter running down the column (fault 4)",
+   "props on top: ledger and ink pot"
+  ]
+ },
+ {
+  "file": "raw/bank_teller_counter_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "an L-shaped layout, not one straight counter down the column (fault 4)",
+   "a separate small cabinet with a framed sign stands beside it (where the owner's stool was)"
+  ]
+ },
+ {
+  "file": "raw/beach_grass_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "touches the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/beach_grass_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "touches the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/bus_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "white with red trim, not the red bus of the prompt"
+  ]
+ },
+ {
+  "file": "raw/cargo_net_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate",
+   "sack"
+  ],
+  "issues": [
+   "contains crates and sacks, both kinds of their own (fault 1; the prompt asks for \"sacks and boxes\")",
+   "drawn as a tall heap seen from the front, not a net lying flat (a flat kind)"
+  ]
+ },
+ {
+  "file": "raw/cargo_net_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate",
+   "sack"
+  ],
+  "issues": [
+   "contains crates and sacks (fault 1)",
+   "a heap, not a net lying flat"
+  ]
+ },
+ {
+  "file": "raw/cart_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "sack"
+  ],
+  "issues": [
+   "loaded with sacks (a kind of its own) and pumpkins (fault 1/3)"
+  ]
+ },
+ {
+  "file": "raw/cat_tunnel_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a small grey toy mouse at its foot: could be read as the Cats mode mouse (cat-themed extra)"
+  ]
+ },
+ {
+  "file": "raw/coffee_bar_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "crowded top: bags, cups, grinder and a card terminal besides the machine (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/coffee_bar_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cake stand"
+  ],
+  "issues": [
+   "crowded top: two cookie domes, grinder, cups and jug besides the machine (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_bench_nw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "the empty quarter is the bottom-left (reads as sw, not nw)",
+   "a potted plant on the corner (fault 1)"
+  ]
+ },
+ {
+  "file": "raw/corner_bench_nw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the empty quarter is the bottom-left (reads as sw, not nw)",
+   "an open book lying on the seat (prop)"
+  ]
+ },
+ {
+  "file": "raw/corner_cafe_counter_sw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cake stand"
+  ],
+  "issues": [
+   "stepped, Z-like outline rather than a clean L",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_cafe_counter_sw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant",
+   "cake stand"
+  ],
+  "issues": [
+   "two potted plants on it (fault 1)",
+   "the small coffee bag on the lower edge the owner asked to remove is still there",
+   "stepped outline",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_desk_nw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool",
+   "reading lamp"
+  ],
+  "issues": [
+   "a round stool drawn at the desk (fault 1)",
+   "a desk lamp on it (fault 2)",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_desk_nw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a swivel chair drawn in the empty quarter (a seat; chair is to come back as its own kind)",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/dining_table_vintage_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "reading lamp"
+  ],
+  "issues": [
+   "a lamp on the table (fault 2; the prompt asks for a brass lamp)",
+   "four chairs drawn round it (seats)",
+   "seen from above at three-quarters",
+   "the chairs touch the bottom edge"
+  ]
+ },
+ {
+  "file": "raw/dining_table_vintage_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "reading lamp"
+  ],
+  "issues": [
+   "a lamp on the table (fault 2)",
+   "four chairs (seats)",
+   "drawn at an angle",
+   "touches the bottom edge"
+  ]
+ },
+ {
+  "file": "raw/door_side_brick_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no brick wall shows: only the green door edge (about 10 px wide)"
+  ]
+ },
+ {
+  "file": "raw/door_side_steel_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "only 4 px wide, narrower than the ~10 px side pieces; no door, porthole or handle can be seen (reads as a pole)"
+  ]
+ },
+ {
+  "file": "raw/drying_rack_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "paint pot"
+  ],
+  "issues": [
+   "drawn upright like a tower seen from the front, not lying down the column (fault 4)",
+   "paint tins at its foot (paint pot is a kind, fault 1)",
+   "toys on a drawing"
+  ]
+ },
+ {
+  "file": "raw/drying_rack_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn upright, a tower, not lying down the column (fault 4)",
+   "toy birds: could be read as the Cats toy bird find"
+  ]
+ },
+ {
+  "file": "raw/floor_soil_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "matches_name no: not dark brown tilled soil in furrows; shows a pale cream and grey mottled ground"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_ne_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a small trowel stuck in the soil (prop)"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_ne_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a watering can and a sign in it (props)"
+  ]
+ },
+ {
+  "file": "raw/food_bowl_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "mat"
+  ],
+  "issues": [
+   "sits on a little mat (mat is a kind; the prompt asks for it)"
+  ]
+ },
+ {
+  "file": "raw/food_bowl_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "round rug"
+  ],
+  "issues": [
+   "sits on an oval braided rug (a rug kind; the prompt asks for a mat)"
+  ]
+ },
+ {
+  "file": "raw/haystack_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "ladder"
+  ],
+  "issues": [
+   "a ladder leans on it (fault 1)",
+   "a heap seen from the front, not lying down the column"
+  ]
+ },
+ {
+  "file": "raw/haystack_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cart",
+   "sack"
+  ],
+  "issues": [
+   "a wheelbarrow, sacks and pumpkins at its foot (fault 1)",
+   "a heap seen from the front"
+  ]
+ },
+ {
+  "file": "raw/hedge_sw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a watering can in the empty quarter (prop)"
+  ]
+ },
+ {
+  "file": "raw/life_duck_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a patch of water drawn under the duck (fault 6, ground under it)",
+   "reads as a grown duck rather than a duckling"
+  ]
+ },
+ {
+  "file": "raw/log_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "grass drawn at its foot (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/long_desk_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the screen faces the viewer, not the person behind the desk (fault 8)",
+   "the top narrows toward the top: a trapezoid (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/long_desk_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "reading lamp"
+  ],
+  "issues": [
+   "a desk lamp on it (fault 2)",
+   "the laptop screen faces the viewer (fault 8)",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/pastry_case_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cake stand"
+  ],
+  "issues": [
+   "the glass is cut fully transparent, so the floor will show through round the cakes (holes of 17% of the object)",
+   "a tiered cake stand inside"
+  ]
+ },
+ {
+  "file": "raw/piano_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "a potted plant on top (fault 1)",
+   "props on top (metronome, jar, bottle)"
+  ]
+ },
+ {
+  "file": "raw/raft_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "suitcase"
+  ],
+  "issues": [
+   "a backpack on it (luggage, fault 1)",
+   "an anchor and a sail added (props)"
+  ]
+ },
+ {
+  "file": "raw/reeds_ne_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ripples drawn at their foot (the prompt asks for them)",
+   "the L is loose: a tall clump left and a lower clump right"
+  ]
+ },
+ {
+  "file": "raw/reeds_ne_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "reads as a row of three clumps, not an L with the top-right quarter empty"
+  ]
+ },
+ {
+  "file": "raw/sack_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "presents, a teddy and candy canes spill from it: could be mistaken for the Christmas finds (lost present, lost candy cane); the prompt asks for presents"
+  ]
+ },
+ {
+  "file": "raw/sack_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "presents and toys spill from it: could be mistaken for the Christmas finds"
+  ]
+ },
+ {
+  "file": "raw/sales_counter_standing_vintage_blank_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the front panel is at the bottom end, not along the LEFT side as the prompt says"
+  ]
+ },
+ {
+  "file": "raw/sales_counter_standing_vintage_blank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the front panel is at the bottom end, not along the LEFT side"
+  ]
+ },
+ {
+  "file": "raw/scarf_06_cat_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "touches the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/serving_counter_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a stray grey fragment of another drawing at the bottom edge, cut off by the canvas",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/serving_counter_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a stray grey fragment at the bottom edge, cut off",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/skylight_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a trapezoid in perspective (narrower at the top), not flat from above (fault 4)",
+   "roof tiles drawn round it"
+  ]
+ },
+ {
+  "file": "raw/skylight_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a trapezoid in perspective (fault 4)",
+   "slates drawn round it"
+  ]
+ },
+ {
+  "file": "raw/slide_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a patch of earth and grass under its foot (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/slide_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a concrete pad under its foot (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/steps_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "grass tufts at its foot (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/tool_bench_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "reading lamp",
+   "crate"
+  ],
+  "issues": [
+   "a desk lamp on it (fault 2)",
+   "crates under it (fault 1)",
+   "crowded"
+  ]
+ },
+ {
+  "file": "raw/top_candle_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the handle touches the right edge of the 32 canvas"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_vase_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "matches_name no: a place setting (plate, fork, knife), not a thin vase with a flower",
+   "the fork touches the left edge"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_vase_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "matches_name no: a round patterned plate, not a thin vase with a flower"
+  ]
+ },
+ {
+  "file": "raw/top_teapot_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "tall and narrow with gold trim: reads as a coffee pot more than a teapot"
+  ]
+ },
+ {
+  "file": "raw/toy_counter_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the front panel is at the bottom end, not along the LEFT side",
+   "teddy bears (toys) on a drawing, as the prompt asks"
+  ]
+ },
+ {
+  "file": "raw/toy_counter_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the front panel is at the bottom end, not along the LEFT side",
+   "teddy bears (toys), as the prompt asks"
+  ]
+ },
+ {
+  "file": "raw/train_nose_e_vintage_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the rear ends in a flat vertical cut with no cab (reads as a cropped engine)"
+  ]
+ },
+ {
+  "file": "raw/trough_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "grass tufts at its foot (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/trough_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "weeds at its foot (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/wagon_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a stray piece of another drawing at the bottom edge, cut off"
+  ]
+ },
+ {
+  "file": "raw/wagon_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "hay bale",
+   "sack",
+   "lantern"
+  ],
+  "issues": [
+   "loaded with hay bales and sacks (fault 1)",
+   "a lit lantern hangs on it (fault 2)",
+   "a stray grey dome fragment at the bottom edge, cut off"
+  ]
+ },
+ {
+  "file": "raw/wall_steel_side_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the top bends to the right like a pipe elbow rather than a straight rail end"
+  ]
+ },
+ {
+  "file": "raw/washing_line_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "basket"
+  ],
+  "issues": [
+   "a laundry basket at its foot (fault 1)",
+   "grass patches under the posts (fault 6)",
+   "hanging socks could be read as the sock find"
+  ]
+ },
+ {
+  "file": "raw/washing_line_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "basket"
+  ],
+  "issues": [
+   "a laundry basket at its foot (fault 1)",
+   "grass under the posts (fault 6)",
+   "striped socks could be read as the sock find"
+  ]
+ },
+ {
+  "file": "raw/window_seat_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "three small potted plants on the sill (fault 1)",
+   "the window panes are cut transparent"
+  ]
+ },
+ {
+  "file": "raw/window_seat_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "basket"
+  ],
+  "issues": [
+   "two small wicker baskets in the drawers under the seat (fault 1)"
+  ]
+ },
+ {
+  "file": "raw/workbench_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lantern"
+  ],
+  "issues": [
+   "a lit lantern hangs from it (fault 2)"
+  ]
+ },
+ {
+  "file": "screens/panel_card_uiasset_test.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the centre is empty (transparent): only the frame is drawn; a test file"
+  ]
+ },
+ {
+  "file": "surroundings/edge_fence_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the right post touches the right edge of the canvas"
+  ]
+ },
+ {
+  "file": "surroundings/sea_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "small grey-pink blocky artefacts at the middle of each edge (top, bottom, left, right): a seam fault"
+  ]
+ },
+ {
+  "file": "surroundings/sea_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "grey blocky artefacts at the middle of the edges: a seam fault"
+  ]
+ },
+ {
+  "file": "tiles/concrete_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the faint marks repeat in a visible grid pattern"
+  ]
+ }
+]

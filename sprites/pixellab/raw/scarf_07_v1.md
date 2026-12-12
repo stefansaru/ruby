@@ -1,0 +1,35 @@
+---
+file: raw/scarf_07_v1.png
+id: scarf_07
+variant: v1
+kind: look (scarf)
+group: look
+shows: "a teal and white checked scarf, wrapped as if round a neck, at the bottom edge of the canvas"
+matches_name: yes
+canvas: 64x64
+object_box: 34x16
+squares: n/a
+orientation: front
+front_on: yes
+modes: [detective, christmas]
+periods: n/a
+places: n/a
+areas: n/a
+floors: n/a
+occupancy: n/a
+backed: n/a
+tall: no
+emits_light: no
+animated: no
+casts_shadow: n/a
+blank_top: no
+contains: [teal and white checked scarf]
+contains_other_kinds: []
+issues: [drawn as a wrapped collar shape at the very bottom edge and cut by it (review 2)]
+status: draft
+review: "owner 2026-12-12 (review 2): scarf_01 .. scarf_07 and scarf_01_cat .. scarf_07_cat -> not OK: v1 (scarf is added on top of the neck, it should be prepared to be used as such)"
+prompt: "teal and grey striped scarf, alone, for a person's head, as worn, seen from the front"
+sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
+---
+
+A teal-and-white checked scarf bent into a U at the bottom edge of the canvas.

@@ -1,0 +1,35 @@
+---
+file: raw/train_nose_n_v2.png
+id: train_nose_n
+variant: v2
+kind: train nose
+group: object
+shows: "a long red diesel locomotive roof with fans and a rear door, running down the column"
+matches_name: yes
+canvas: 128x128
+object_box: 48x117
+squares: 2
+orientation: heading_n
+front_on: no
+modes: [detective]
+periods: [today]
+places: [train]
+areas: ["train:Engine", "train_vintage:Engine", "snowtrain:Engine"]
+floors: [metal]
+occupancy: block
+backed: no
+tall: no
+emits_light: no
+animated: no
+casts_shadow: yes
+blank_top: no
+contains: [red locomotive roof, roof fans, pipes, rear door]
+contains_other_kinds: []
+issues: ["wrong orientation: heading n should lie across two squares (128x64), this is a long vertical body (48x117)"]
+status: draft
+review: ""
+prompt: "red modern locomotive front: a sloped nose with a big windscreen and two headlights, heading up, away from the viewer: the roof and the nose's top seen from behind and above, the cab end at the bottom"
+sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
+---
+
+A red diesel roof with grilles and two big fans, pipes and a dark rear door at the bottom, drawn tall and narrow.

@@ -1,0 +1,32 @@
+---
+file: raw/shop_counter_lying_v2.png
+id: shop_counter_lying
+variant: v2
+kind: shop counter
+group: object
+shows: "a dark wood shop counter with a black cash register, and a stray till fragment at the bottom edge"
+matches_name: yes
+canvas: 128x128
+object_box: 96x118
+squares: 2
+orientation: lying
+front_on: yes
+modes: [detective, cats]
+periods: [today]
+places: [museum, paris]
+areas: ["museum:Gift Shop", "paris:Bookshop"]
+floors: [tile, carpet]
+occupancy: behind
+tall: no
+emits_light: no
+animated: no
+casts_shadow: yes
+blank_top: "yes (kind has a blank variant; this is the filled one)"
+contains: [dark wood counter, drawer, planked front, black cash register at the right, stray fragment at the bottom left]
+contains_other_kinds: []
+issues: 
+  - "a stray second cash register fragment, cut off by the bottom edge of the canvas"
+status: draft
+---
+
+A dark weathered counter with a drawer and planked front, an old black cash register at its right end. A second fragment of a till is cut off by the bottom edge of the canvas at the lower left.

@@ -1,0 +1,31 @@
+---
+file: raw/piggy_bank_v2.png
+id: piggy_bank
+variant: v2
+kind: find
+group: find
+shows: "a pink piggy bank facing left"
+matches_name: yes
+canvas: 48x48
+object_box: 36x36
+squares: 1
+orientation: front
+front_on: yes
+modes: [detective]
+periods: []
+places: []
+areas: []
+floors: []
+occupancy: n/a
+tall: no
+emits_light: no
+animated: no
+casts_shadow: n/a
+blank_top: no
+contains: [pink pig body, coin slot, snout, ears, legs]
+contains_other_kinds: []
+issues: []
+status: draft
+---
+
+A pink piggy bank facing left with a dark coin slot on top, a pink snout and short legs.

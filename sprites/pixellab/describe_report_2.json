@@ -1,0 +1,971 @@
+[
+ {
+  "file": "anim/lantern_v1_f0.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "wrong count: two lanterns side by side in one square",
+   "wrong kind/form: hand lanterns with ring handles; the game's lantern is a lantern on a lamp post (8b fault 8)"
+  ]
+ },
+ {
+  "file": "anim/lantern_v2_f0.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "wrong kind/form: a hand (hurricane) lantern, not the lantern on a lamp post the game uses (8b fault 8)",
+   "glass drawn see-through: enclosed transparent areas about 12% of the drawing (glass is allowed)"
+  ]
+ },
+ {
+  "file": "anim/seesaw_standing_v1_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "cut at the top edge of the canvas (the far end of the log touches it)",
+   "reads more as a lying tree log or a totem than a playground seesaw"
+  ]
+ },
+ {
+  "file": "anim/seesaw_standing_v2_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "cut at the top edge of the canvas",
+   "dark wood and iron instead of the coloured plastic of seesaw_lying v2 the owner asked for (review 2)"
+  ]
+ },
+ {
+  "file": "banners/farm_cat_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the sky is a flat pale cream with no blue: the scene floats on an empty background"
+  ]
+ },
+ {
+  "file": "banners/home_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the sky is a flat pale cream with no blue: the scene floats on an empty background"
+  ]
+ },
+ {
+  "file": "banners/ski_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a person (a small skier) is drawn although the banner prompt says no people"
+  ]
+ },
+ {
+  "file": "banners/wintercity_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn at night (dark navy sky) although the banner prompt asks for bright daytime"
+  ]
+ },
+ {
+  "file": "banners/wintercity_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn at night (dark navy sky) although the banner prompt asks for bright daytime"
+  ]
+ },
+ {
+  "file": "raw/bamboo_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: a grassy earth mound (8b fault 6)",
+   "a fragment of another bamboo drawing is cut off at the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/bamboo_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: a grassy earth mound with pebbles (8b fault 6)",
+   "a fragment of another bamboo drawing is cut off at the bottom edge of the canvas",
+   "gaps between the canes are enclosed transparent areas (about 11% of the drawing)"
+  ]
+ },
+ {
+  "file": "raw/barrier_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn at an angle: the board recedes and the left trestle is nearer than the right (8b fault 4)"
+  ]
+ },
+ {
+  "file": "raw/barrier_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "two amber warning lamps on top of the posts: a light source on a kind that is not a light (8b fault 2)"
+  ]
+ },
+ {
+  "file": "raw/blackboard_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props on its shelf: a row of books and a sponge, and a cloth hanging on the left post (8b fault 3)"
+  ]
+ },
+ {
+  "file": "raw/bus_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "reads more as a red van or minibus than a city bus (no windows along the sides, short body)"
+  ]
+ },
+ {
+  "file": "raw/cargo_net_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate",
+   "sack",
+   "barrel"
+  ],
+  "issues": [
+   "crates, sacks and a barrel drawn under the net: other kinds of the game inside it (8b fault 1)",
+   "cargo net is a flat kind (no shadow) but this is a tall heap of cargo, not a flat net"
+  ]
+ },
+ {
+  "file": "raw/cargo_net_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate",
+   "sack"
+  ],
+  "issues": [
+   "crates and sacks drawn under the net: other kinds of the game inside it (8b fault 1)",
+   "cargo net is a flat kind (no shadow) but this is a lumpy heap of cargo"
+  ]
+ },
+ {
+  "file": "raw/cat_bed_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "mouse (toy; reads as the Cats mode mouse piece)"
+  ],
+  "issues": [
+   "a toy mouse lies in the bed: it can be read as the Cats mouse piece or a hidden find"
+  ]
+ },
+ {
+  "file": "raw/chimney_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the brick stack runs off the bottom edge of the canvas with no base (cut at the edge)"
+  ]
+ },
+ {
+  "file": "raw/chimney_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the brick stack runs off the bottom edge of the canvas with no base (cut at the edge)"
+  ]
+ },
+ {
+  "file": "raw/coffee_bar_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "reads as an upright narrow tower/cabinet seen from its front, not a counter lying down the column with its front along the left (8b fault 4; review 2: not vertical)",
+   "no visible staff side on the right"
+  ]
+ },
+ {
+  "file": "raw/coffee_bar_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "reads as an upright narrow cabinet, not a counter lying down the column with its front along the left (8b fault 4; review 2: not vertical)"
+  ]
+ },
+ {
+  "file": "raw/corner_bench_se_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lantern"
+  ],
+  "issues": [
+   "a small lantern stands on the corner post: another kind and a light source on a non-light object (8b faults 1 and 2)"
+  ]
+ },
+ {
+  "file": "raw/corner_bench_se_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: a cup and saucer on the seat and an orange throw draped over it (8b fault 3)",
+   "gaps between the spindles are open (by nature)"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_ne_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props crowding the top: bread board with knife, a stack of bowls and a tea towel (8b fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_ne_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "a potted plant on the worktop: another kind of the game (8b fault 1)",
+   "props crowding the top: jars, a frying pan and a tea towel (8b fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_desk_se_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool",
+   "lamp (small lantern-like lamp on the hutch)"
+  ],
+  "issues": [
+   "a round stool in front of the desk: another kind (8b fault 1)",
+   "a small lit lamp on the hutch: a light source on a non-light object (8b fault 2)",
+   "props crowding the top (8b fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_desk_se_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant",
+   "chair"
+  ],
+  "issues": [
+   "potted plants on and around the desk and a swivel chair in front of it: other kinds (8b fault 1)",
+   "props crowding the top (8b fault 3)"
+  ]
+ },
+ {
+  "file": "raw/dasher_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a holly-and-bells collar under the chin although the head should be drawn bare (looks are given case by case)"
+  ]
+ },
+ {
+  "file": "raw/display_case_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "glass and the gap under the table are see-through (about 5% enclosed transparency; glass allowed)"
+  ]
+ },
+ {
+  "file": "raw/display_case_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "ruby (find): the red jewel reads as the Detective ruby"
+  ],
+  "issues": [
+   "a red jewel in the case reads as the ruby, the Detective find",
+   "large see-through areas: glass and the space under the table (about 22% enclosed transparency; glass allowed, the under-table gap is not glass)"
+  ]
+ },
+ {
+  "file": "raw/door_side_stone_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the wooden leaf is drawn as a trapezoid swung out from the post, so it reads as a door ajar (8b fault 11)"
+  ]
+ },
+ {
+  "file": "raw/duck_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "water drawn under it: a blue ripple ring (8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/duck_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "water drawn under it: a blue ripple ring (8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/fallen_tree_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ambiguous: the trunk with its jagged top and ring end can read as an upright broken trunk (a tower) rather than a log lying down the column (8b fault 4)"
+  ]
+ },
+ {
+  "file": "raw/fallen_tree_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ambiguous: reads as an upright broken trunk (8b fault 4)",
+   "grass tufts and leaves at its foot (ground, 8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/fir_tree_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lost present (find): presents at its foot"
+  ],
+  "issues": [
+   "wrapped presents at its foot can be read as the Christmas find \"lost present\""
+  ]
+ },
+ {
+  "file": "raw/floor_stone_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "does not show stone: dark brown horizontal streaks that read as wood grain, bark or layered soil"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_nw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a trowel stuck in the soil (a prop)"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_nw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: a watering can and a small sign with marks like writing (8b fault 3; no text rule)"
+  ]
+ },
+ {
+  "file": "raw/footbridge_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "gaps between rails and posts are open (by nature, about 6%)"
+  ]
+ },
+ {
+  "file": "raw/footbridge_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "touches the left edge of the canvas (cut at the edge)",
+   "gaps between rails are open (by nature, about 10%)"
+  ]
+ },
+ {
+  "file": "raw/hedge_nw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground and props at its foot: grass tufts, flowers, twigs and a trowel (8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/hedge_nw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground and props at its foot: grass tufts, flowers and shears (8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/ladder_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "open between rungs (by nature, about 21%)"
+  ]
+ },
+ {
+  "file": "raw/ladder_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "open between rungs (by nature, about 27%)"
+  ]
+ },
+ {
+  "file": "raw/larder_shelves_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "small specks of transparency between items (about 2%)"
+  ]
+ },
+ {
+  "file": "raw/larder_shelves_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate",
+   "basket"
+  ],
+  "issues": [
+   "a wooden crate and baskets on the floor in front: other kinds (8b fault 1)",
+   "jars stacked over the top edge and goods spilling in front (8b fault 3)",
+   "about square (107x107) for a lying object"
+  ]
+ },
+ {
+  "file": "raw/log_pile_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn at an angle: the log ends face the lower right in a corner view (8b fault 4)",
+   "wood chips and twigs scattered on the ground around it"
+  ]
+ },
+ {
+  "file": "raw/log_pile_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn at an angle: the log ends face the lower left in a corner view (8b fault 4)",
+   "wood chips scattered around it"
+  ]
+ },
+ {
+  "file": "raw/long_rug_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "slightly wider at the bottom than the top (a light trapezoid)"
+  ]
+ },
+ {
+  "file": "raw/long_table_lying_blank_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the top is a trapezoid, wider at the front (8b fault 4)"
+  ]
+ },
+ {
+  "file": "raw/long_table_lying_blank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the top is a trapezoid, wider at the front (8b fault 4)"
+  ]
+ },
+ {
+  "file": "raw/long_table_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "slight trapezoid top (wider at the front)"
+  ]
+ },
+ {
+  "file": "raw/long_table_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "slight trapezoid top (wider at the front)"
+  ]
+ },
+ {
+  "file": "raw/mail_sacks_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cardboard box (the parcels)"
+  ],
+  "issues": [
+   "drawn as an upright cage seen from the front, not lying down the column (8b fault 4)",
+   "drawn with bars/mesh although the notes say frame and shelves, no wire mesh",
+   "parcels read as the cardboard box kind"
+  ]
+ },
+ {
+  "file": "raw/mail_sacks_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cardboard box (the parcels)"
+  ],
+  "issues": [
+   "drawn as an upright trolley seen from the front, not lying down the column (8b fault 4)",
+   "parcels read as the cardboard box kind"
+  ]
+ },
+ {
+  "file": "raw/paint_pot_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "red paint drops drawn on the ground around the tin (8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/pastry_case_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as an upright tall cabinet seen from the front, not a counter lying down the column with its glass front along the left (8b fault 4)",
+   "glass back see-through (about 9%; glass allowed)"
+  ]
+ },
+ {
+  "file": "raw/pastry_case_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as an upright tall cabinet seen from the front, not a counter lying down the column (8b fault 4)"
+  ]
+ },
+ {
+  "file": "raw/pool_table_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as a trapezoid, wider at the bottom (8b fault 4)"
+  ]
+ },
+ {
+  "file": "raw/pool_table_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as a trapezoid, wider at the bottom (8b fault 4)"
+  ]
+ },
+ {
+  "file": "raw/reeds_nw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "water drawn under it: ripples and bubbles at the base (8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/reeds_nw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "water drawn under it: ripple lines at the base (8b fault 6)",
+   "the L/corner shape is weak: three separate clumps"
+  ]
+ },
+ {
+  "file": "raw/rock_pool_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "loose pebbles scattered outside the ring"
+  ]
+ },
+ {
+  "file": "raw/scarf_02_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as a wrapped collar shape at the very bottom edge and cut by it, not prepared on the head chart (review 2)",
+   "small (34x16)"
+  ]
+ },
+ {
+  "file": "raw/scarf_04_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as a wrapped collar shape at the very bottom edge and cut by it (review 2)"
+  ]
+ },
+ {
+  "file": "raw/scarf_07_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as a wrapped collar shape at the very bottom edge and cut by it (review 2)"
+  ]
+ },
+ {
+  "file": "raw/seesaw_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a fragment of another drawing (a round log end) is cut off at the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/seesaw_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a fragment of another drawing (a dark handle) is cut off at the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/serving_counter_standing_blank_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "not a straight counter running down the column: an angled, jumbled assemblage of steel units (8b fault 4)",
+   "gaps in the tray rail are open (about 4%)"
+  ]
+ },
+ {
+  "file": "raw/serving_counter_standing_blank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "not a straight counter running down the column: an angled assemblage (8b fault 4)"
+  ]
+ },
+ {
+  "file": "raw/serving_counter_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "an angled assemblage, not a straight counter running down the column (8b fault 4)",
+   "touches the top edge of the canvas (cut)"
+  ]
+ },
+ {
+  "file": "raw/serving_counter_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "an angled assemblage, not a straight counter running down the column (8b fault 4)",
+   "touches the top and bottom edges of the canvas (cut)"
+  ]
+ },
+ {
+  "file": "raw/ski_lift_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no cable drawn: the chair hangs from the pylon arm itself",
+   "open frame of the chair and hanger (by nature, about 16% enclosed)"
+  ]
+ },
+ {
+  "file": "raw/ski_lift_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "open frame of the chair and hanger (by nature, about 20% enclosed)"
+  ]
+ },
+ {
+  "file": "raw/skylight_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a whole patch of roof tiles drawn round it: ground under the object that the board's roof floor already draws (8b fault 6)",
+   "a raised pitched lantern light, not flat, though skylight is a flat kind with no shadow",
+   "wider than tall (110x106) for a standing object (check 5)"
+  ]
+ },
+ {
+  "file": "raw/skylight_standing_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows an arched dormer window standing up from the roof, not a flat skylight; reads as the window kind",
+   "a patch of slate roof drawn round it (8b fault 6)",
+   "wider than tall (110x102) for a standing object (check 5)"
+  ]
+ },
+ {
+  "file": "raw/small_rock_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "pebbles, grass and flowers at its foot (ground, 8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/steps_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn at an angle in a corner view (8b fault 4)",
+   "wider than tall (141x116) for a standing object (check 5)",
+   "weeds and pebbles round its foot"
+  ]
+ },
+ {
+  "file": "raw/sunbed_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "towel"
+  ],
+  "issues": [
+   "a folded towel lies on it: the towel is a kind of its own (8b fault 1)"
+  ]
+ },
+ {
+  "file": "raw/tool_bench_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool"
+  ],
+  "issues": [
+   "a round stool under the bench: another kind (8b fault 1)",
+   "drawn upright from the front (pegboard on top), not a bench lying down the column (8b fault 4)"
+  ]
+ },
+ {
+  "file": "raw/tool_bench_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn upright from the front, not lying down the column (8b fault 4)"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_cup_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "steam drawn still (8b fault 10: moving parts need frames)"
+  ]
+ },
+ {
+  "file": "raw/top_papers_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a card payment terminal (the pos_device top), not a pile of papers"
+  ]
+ },
+ {
+  "file": "raw/top_papers_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a card payment terminal (the pos_device top), not a pile of papers"
+  ]
+ },
+ {
+  "file": "raw/toy_shelf_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lost toy train (find): a toy train on the bottom shelf"
+  ],
+  "issues": [
+   "a toy train on the bottom shelf reads as the Christmas find \"lost toy train\"",
+   "no back panel: the spaces between toys are transparent (about 15%), the floor will show through (8b fault 5)",
+   "letters on the blocks (no text rule)"
+  ]
+ },
+ {
+  "file": "raw/toy_shelf_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lost present (find): wrapped presents on the shelves"
+  ],
+  "issues": [
+   "wrapped presents read as the Christmas find \"lost present\"",
+   "no back panel: transparent between the toys (about 9%) (8b fault 5)",
+   "touches the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/train_nose_n_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "wrong orientation: heading n should lie across two squares (128x64), this is a long vertical body (49x115)"
+  ]
+ },
+ {
+  "file": "raw/train_nose_n_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "wrong orientation: heading n should lie across two squares (128x64), this is a long vertical body (48x117)"
+  ]
+ },
+ {
+  "file": "raw/train_nose_w_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a rail track drawn under it (ground, 8b fault 6)",
+   "side view of the whole train, the carriage cut off at the right",
+   "wider than tall (116x83) though the notes say e and w stand down a column (64x128)"
+  ]
+ },
+ {
+  "file": "raw/train_nose_w_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a rail track drawn under it (ground, 8b fault 6)",
+   "side view, cut off at the right",
+   "wider than tall (116x82) though the notes say e and w stand down a column (64x128)"
+  ]
+ },
+ {
+  "file": "raw/trough_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "tiny grass tufts at its corners (ground)",
+   "slightly wider at the bottom (light trapezoid)"
+  ]
+ },
+ {
+  "file": "raw/trough_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "weeds round its foot (ground, 8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/wagon_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "ladder"
+  ],
+  "issues": [
+   "a ladder lies in the wagon bed: another kind (8b fault 1)",
+   "touches the top edge of the canvas (cut)"
+  ]
+ },
+ {
+  "file": "raw/wagon_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "sack"
+  ],
+  "issues": [
+   "touches the top edge of the canvas (cut)",
+   "sacks inside (sack is a kind of its own)"
+  ]
+ },
+ {
+  "file": "raw/wall_log_corner_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as a 3D corner seen at an angle (two walls receding) rather than flat to the 64 grid"
+  ]
+ },
+ {
+  "file": "raw/wardrobe_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props on top: a folded cloth and a small brown object (8b fault 3)",
+   "a pale ghostly smudge on the lower right door"
+  ]
+ },
+ {
+  "file": "raw/waterfall_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "cut at the left edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/waterfall_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "fills the canvas and touches the right and bottom edges (cut)"
+  ]
+ },
+ {
+  "file": "raw/wrapping_table_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool",
+   "lost present (find): wrapped presents"
+  ],
+  "issues": [
+   "a round stool under the table: another kind (8b fault 1)",
+   "wrapped presents on and under it read as the Christmas find \"lost present\"",
+   "paper scraps on the floor and a crowded top (8b fault 3)"
+  ]
+ },
+ {
+  "file": "raw/wrapping_table_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "basket (the waste basket)",
+   "lost present (find): wrapped presents"
+  ],
+  "issues": [
+   "a waste basket on the floor beside it (basket is a kind)",
+   "presents read as the Christmas find \"lost present\"",
+   "crowded top (8b fault 3)",
+   "taller than wide (92x106) for a lying object (check 5)"
+  ]
+ },
+ {
+  "file": "screens/panel_card_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "535 half-transparent pixels at the rounded rim (whole pixels rule, check 3)"
+  ]
+ },
+ {
+  "file": "screens/panel_card_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ragged, noisy marks along the inner edges and bottom (looks dirty rather than drawn)",
+   "535 half-transparent pixels at the rim (whole pixels rule, check 3)"
+  ]
+ },
+ {
+  "file": "screens/panel_tab_selected_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "483 half-transparent pixels at the rim (whole pixels rule, check 3)"
+  ]
+ },
+ {
+  "file": "screens/panel_tab_selected_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "483 half-transparent pixels at the rim (whole pixels rule, check 3)"
+  ]
+ },
+ {
+  "file": "surroundings/edge_hedge_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "does not reach the left edge (2 px gap): it will not join seamlessly when repeated"
+  ]
+ },
+ {
+  "file": "surroundings/snow_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "two large pale blue blotches (like footprints or drifts) will show as an obvious repeat when tiled"
+  ]
+ }
+]

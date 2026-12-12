@@ -1,0 +1,897 @@
+[
+ {
+  "file": "anim/waterfall_v1_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as a corner/side view with the fall turning diagonally, not front-on",
+   "water and rock run to the canvas edge on the left and bottom (cut at the edge)"
+  ]
+ },
+ {
+  "file": "anim/waterfall_v2_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "rocks and water fill the canvas to its edges (cut at the edge on both sides)"
+  ]
+ },
+ {
+  "file": "banners/village_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a near-black band about 3 px tall runs along the top edge"
+  ]
+ },
+ {
+  "file": "corners/corner_cafe_counter_se_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "crowded top: many props (fault 3: one telling part at most)"
+  ]
+ },
+ {
+  "file": "corners/corner_cafe_counter_se_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "potted plants on the counter (plant is a kind of its own)",
+   "crowded top (fault 3)",
+   "a small object sits on the bottom-right edge of the front run (owner flagged it on the earlier set)"
+  ]
+ },
+ {
+  "file": "raw/bamboo_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: a round grass and soil patch (fault 6)",
+   "leaves reach the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/bamboo_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: a round grass and soil patch (fault 6)",
+   "leaves reach the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/barrier_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "small for its canvas: 32x164 in 192, barely one column wide"
+  ]
+ },
+ {
+  "file": "raw/barrier_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: grass tufts at both posts (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/bicycle_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "extra props: a box on the rear rack and items in the basket"
+  ]
+ },
+ {
+  "file": "raw/blitzen_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "antlers touch the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/bread_oven_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "log pile"
+  ],
+  "issues": [
+   "a stack of firewood logs under the oven (log pile is a kind of its own)"
+  ]
+ },
+ {
+  "file": "raw/bush_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "berries are blue, not red as the prompt asks"
+  ]
+ },
+ {
+  "file": "raw/canoe_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "cargo inside: rolled bundles and sacks besides the paddle (props)"
+  ]
+ },
+ {
+  "file": "raw/cargo_pallet_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate"
+  ],
+  "issues": [
+   "crates are a kind of their own (asked by its own prompt; owner rule: no other clue kind inside)",
+   "nearly square box (104x100) for a lying two-square object"
+  ]
+ },
+ {
+  "file": "raw/cargo_pallet_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate"
+  ],
+  "issues": [
+   "crates are a kind of their own (asked by its own prompt)",
+   "nearly square box (106x90) for a lying two-square object"
+  ]
+ },
+ {
+  "file": "raw/cat_treat_bag_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "bag slightly turned (side face visible on the left)"
+  ]
+ },
+ {
+  "file": "raw/chocolate_fountain_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the top tier touches the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/chocolate_fountain_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props at its foot: a small plate of fruit and a skewer"
+  ]
+ },
+ {
+  "file": "raw/coffee_sacks_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "loose beans scattered on the floor below the sacks"
+  ]
+ },
+ {
+  "file": "raw/corner_bench_sw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lantern"
+  ],
+  "issues": [
+   "a small lantern stands on the corner post (fault 1/2: a light kind on a non-light object)"
+  ]
+ },
+ {
+  "file": "raw/corner_bench_sw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn at an angle (3/4 turned), not front-on (fault 4)",
+   "props: throws and a cup on the seat"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_nw_blank_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the blank top still carries a sink and tap"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_nw_blank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the blank top still carries a sink and tap"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_nw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props on the top (fault 3): bread board and bowls besides the sink"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_nw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "a potted plant on the counter (plant is a kind)",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_desk_sw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool",
+   "lantern"
+  ],
+  "issues": [
+   "a stool stands in front of the desk (fault 1)",
+   "a lantern-like lamp on the hutch (fault 2)",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_desk_sw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant",
+   "chair"
+  ],
+  "issues": [
+   "potted plants on it (plant kind)",
+   "an office chair in front",
+   "crowded top (fault 3)",
+   "drawn slightly turned"
+  ]
+ },
+ {
+  "file": "raw/display_case_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as an upright pedestal (a tower), not a long case running down two squares (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/display_case_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as an upright one-square case on legs, not running down two squares (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/door_side_log_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "hard to read alone: no logs of the cabin wall show, only the door strip"
+  ]
+ },
+ {
+  "file": "raw/dune_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: two cacti growing on it (the prompt asks for sand only)"
+  ]
+ },
+ {
+  "file": "raw/dune_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: two cacti on it (the prompt asks for sand only)"
+  ]
+ },
+ {
+  "file": "raw/feed_bin_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "sack"
+  ],
+  "issues": [
+   "a sack of grain beside it (sack is a kind)",
+   "spilled grain on the floor",
+   "box nearly square (108x86) for a lying two-square object"
+  ]
+ },
+ {
+  "file": "raw/feed_bin_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "taller than wide (95x106) for a lying object (fault 4, check 5)",
+   "props: a bucket in front, spilled grain"
+  ]
+ },
+ {
+  "file": "raw/floor_carpet_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no visible woven pattern: a single flat colour"
+  ]
+ },
+ {
+  "file": "raw/floor_metal_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "two stray light-blue pixels in the middle"
+  ]
+ },
+ {
+  "file": "raw/floor_straw_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "does not read as golden straw: dark brown and murky (shows a dark bark/mud texture)"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_se_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: a trowel, mushrooms and a grass tuft"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_se_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: a seed packet and a hand fork"
+  ]
+ },
+ {
+  "file": "raw/footbridge_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "runs the full 192 height: cut at the top and bottom edges of the canvas"
+  ]
+ },
+ {
+  "file": "raw/hedge_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground litter: fallen leaves and twigs drawn under it"
+  ]
+ },
+ {
+  "file": "raw/ice_sculpture_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn upright as a tower (swan on a tall block), not a long thing running down two squares (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/ice_sculpture_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn upright as a tower, not a long thing running down two squares (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/kiosk_vintage_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the finial touches the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/kiosk_vintage_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn from a corner at an angle, not front-on (fault 4)",
+   "roof touches the top edge"
+  ]
+ },
+ {
+  "file": "raw/lane_rope_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: a strip of water around the floats (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/lane_rope_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: a strip of water (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/larder_shelves_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn upright from the front (a bookcase-like tower), not running down a column (fault 4; owner asked \"make vertical\")"
+  ]
+ },
+ {
+  "file": "raw/larder_shelves_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "sack"
+  ],
+  "issues": [
+   "drawn upright from the front, not running down a column (fault 4)",
+   "small sacks on its shelves (sack is a kind; asked by the prompt)"
+  ]
+ },
+ {
+  "file": "raw/log_pile_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn around it: grass tufts and chips at its foot and sides (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/log_pile_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground litter: chips and twigs at its foot",
+   "the back logs stand up like a palisade more than lying down the column"
+  ]
+ },
+ {
+  "file": "raw/long_rug_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "small for its canvas (52x166 in 192)"
+  ]
+ },
+ {
+  "file": "raw/long_rug_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "small for its canvas (54x163 in 192)"
+  ]
+ },
+ {
+  "file": "raw/long_table_standing_blank_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "trapezoid: the top widens toward the viewer (perspective, fault 4)"
+  ]
+ },
+ {
+  "file": "raw/long_table_standing_v3.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "trapezoid: top narrower at the far end (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/long_table_standing_v4.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "trapezoid: top narrower at the far end (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/mail_sacks_standing_vintage_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn side-on, lying across, nearly square (102x107): not running down a column as standing asks (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/mail_sacks_standing_vintage_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cardboard box"
+  ],
+  "issues": [
+   "drawn side-on and slightly turned, not running down a column (fault 4)",
+   "brown parcels among the sacks (read as boxes or luggage)"
+  ]
+ },
+ {
+  "file": "raw/noel_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "two stray detached dark brown blobs at the top edge (left-over pieces, cut at the canvas edge)"
+  ]
+ },
+ {
+  "file": "raw/piano_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool"
+  ],
+  "issues": [
+   "a piano bench/stool stands at its right (a seat kind of its own, fault 1)"
+  ]
+ },
+ {
+  "file": "raw/plank_bridge_h_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "reads as a plank fence/gate seen from the front, not a walkable bridge running left to right (planks should lie across, seen from above)"
+  ]
+ },
+ {
+  "file": "raw/postbox_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "square, not round as the prompt asks",
+   "festive bow and garland decoration (props)"
+  ]
+ },
+ {
+  "file": "raw/reception_desk_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props beyond screen and bell: a ledger and an open book (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/reception_desk_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "a potted plant on the desk (plant is a kind)",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/sara_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "hair reaches the canvas edges"
+  ]
+ },
+ {
+  "file": "raw/seesaw_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "reads as a fallen log or tree trunk more than a seesaw (log is a kind of its own)",
+   "its top touches the top edge of the canvas",
+   "not the coloured plastic style the owner asked for"
+  ]
+ },
+ {
+  "file": "raw/serving_trolley_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn turned at an angle (3/4 view), not front-on (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/serving_trolley_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn turned at an angle (3/4 view), not front-on (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/ski_rack_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a touch of snow drawn at its base"
+  ]
+ },
+ {
+  "file": "raw/ski_rack_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lantern"
+  ],
+  "issues": [
+   "a lantern hangs on its right post (fault 1/2)",
+   "ground drawn under it: snow drift (fault 6)",
+   "nearly square (106x99) for a lying object"
+  ]
+ },
+ {
+  "file": "raw/sledge_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "seen end-on and tipped up, reads as an upright chair-back more than a sledge"
+  ]
+ },
+ {
+  "file": "raw/small_table_blank_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "trapezoid: the top widens toward the viewer (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/small_table_blank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn turned at an angle (corner view), not front-on (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/surfboard_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a shadow drawn under it in the file (fault 6)",
+   "leash cord hangs below"
+  ]
+ },
+ {
+  "file": "raw/tina_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "hair reaches the canvas edges"
+  ]
+ },
+ {
+  "file": "raw/tinsel_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "hair touches the top edge"
+  ]
+ },
+ {
+  "file": "raw/top_chess_board_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows playing cards, not a chess board (the owner asked for something else in place of the tiny chess set; the file name no longer matches)",
+   "touches the side edges of the 32 canvas"
+  ]
+ },
+ {
+  "file": "raw/top_chess_board_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a blue star-patterned box (a game box or star board), not a chess board"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_mug_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a smartphone, not a red mug (the name does not match the picture)"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_mug_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a smartphone, not a red mug (the name does not match the picture)",
+   "tilted"
+  ]
+ },
+ {
+  "file": "raw/top_plates_set_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [
+   "vase"
+  ],
+  "issues": [
+   "shows a bud vase with a tulip, not a plate with knife and fork (the name does not match)",
+   "vase is a kind of its own (and a top of its own)"
+  ]
+ },
+ {
+  "file": "raw/top_plates_set_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [
+   "vase"
+  ],
+  "issues": [
+   "shows two flower vases, not a plate with knife and fork (the name does not match)"
+  ]
+ },
+ {
+  "file": "raw/top_vase_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "touches the top edge of the 32 canvas"
+  ]
+ },
+ {
+  "file": "raw/top_vase_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "touches the top edge of the 32 canvas"
+  ]
+ },
+ {
+  "file": "raw/tractor_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "extra implements: a loader bucket and a plough",
+   "slightly turned (not square side-on)"
+  ]
+ },
+ {
+  "file": "raw/train_nose_n_storybook_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "smoke puffs drawn at the top"
+  ]
+ },
+ {
+  "file": "raw/train_nose_n_storybook_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: wrapped presents on its back"
+  ]
+ },
+ {
+  "file": "raw/train_nose_w_storybook_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "smoke puffs drawn above the chimney"
+  ]
+ },
+ {
+  "file": "raw/trunk_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "reads as a modern suitcase (the suitcase kind), not a trunk"
+  ]
+ },
+ {
+  "file": "raw/trunk_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "reads as a suitcase (the suitcase kind) more than a trunk"
+  ]
+ },
+ {
+  "file": "raw/two-seat_sofa_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn turned at an angle (3/4 view), not front-on (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/two-seat_sofa_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "prop: a knitted throw over the right arm"
+  ]
+ },
+ {
+  "file": "raw/viola_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "buns touch the canvas edges"
+  ]
+ },
+ {
+  "file": "raw/wall_brick_side_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the strip is half cap, half brick face: it does not read as one even top edge running down"
+  ]
+ },
+ {
+  "file": "raw/wall_log_face_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no notched log ends shown"
+  ]
+ },
+ {
+  "file": "raw/wall_stone_face_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no dark outline at the left and right ends"
+  ]
+ },
+ {
+  "file": "raw/wardrobe_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as a corner view of an upright wardrobe (front and side both showing), not turned to run down the column with its back on the left (fault 4)",
+   "nearly square (104x110) for a standing two-square object"
+  ]
+ },
+ {
+  "file": "raw/wardrobe_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "corner view, not turned down the column (fault 4)",
+   "props on its top"
+  ]
+ },
+ {
+  "file": "raw/waterfall_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground litter: pebbles and grass tufts scattered round the pool"
+  ]
+ },
+ {
+  "file": "raw/waterfall_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground litter: pebbles round the pool"
+  ]
+ },
+ {
+  "file": "raw/woman_12_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "fur touches the canvas edge"
+  ]
+ },
+ {
+  "file": "raw/wrapping_table_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool"
+  ],
+  "issues": [
+   "a stool stands at its right (fault 1)",
+   "drawn front-on like a lying workbench, not running down a column (fault 4)"
+  ]
+ }
+]
