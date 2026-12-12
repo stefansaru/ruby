@@ -469,6 +469,33 @@ mixin FrUi on WordingBase, FrCommon {
   @override
   String get noButton => 'Non';
 
+  // The lists' filter, "Hide grids" and the Recent door (2026-12-12;
+  // APP-UX-040 to APP-UX-042). PROPOSED COPY.
+  @override
+  String get filterButton => 'Filtrer';
+  @override
+  String get filterLocation => 'Lieu';
+  @override
+  String get filterSize => 'Taille';
+  @override
+  String get filterBook => 'Livre';
+  @override
+  String get filterEdition => 'Édition';
+  @override
+  String get filterDifficulty => 'Difficulté';
+  @override
+  String get filterClear => 'Effacer';
+  @override
+  String get filterNoMatch => 'Aucune enquête ne correspond à ce filtre.';
+  @override
+  String get hideGrids => 'Masquer les grilles';
+  @override
+  String get recentDoorLabel => 'Récentes';
+  @override
+  String get recentDoorLine => 'Vos dernières enquêtes, dans tous les modes.';
+  @override
+  String get recentEmpty => frTypo("Aucune enquête jouée pour l'instant.");
+
   @override
   String get glossaryLabel => 'Glossaire';
   @override

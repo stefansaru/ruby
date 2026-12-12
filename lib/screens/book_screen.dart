@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
 
 import '../engine/book_code.dart';
-import '../engine/case_text.dart';
-import '../engine/model.dart' show CaseDef;
-import '../engine/session.dart';
+import '../engine/tier.dart';
 import '../engine/wording.dart';
 import '../services/book_cases.dart';
+import '../services/list_filter.dart';
 import '../services/progress.dart';
 import '../services/sounds.dart';
 import '../theme/faces.dart';
 import '../theme/mode_look.dart';
 import '../widgets/art.dart';
-import '../widgets/case_grid.dart';
+import '../widgets/case_picture.dart';
 import '../widgets/side_bar.dart';
 import '../widgets/ui_art.dart';
 import 'app_menu.dart';
 import 'app_theme.dart';
 import 'case_bar.dart' show caseName;
 import 'case_screen.dart';
+import 'filter_sheet.dart';
 
 /// The Book door's page (APP-UX-035; docs/features/BookCodes.md): a box the
 /// code printed with a case of a printed book is typed in, with the number
@@ -132,12 +132,87 @@ class _BookScreenState extends State<BookScreen> {
     );
   }
 
+  /// The filter sheet of the page (owner, 2026-12-12: "filter by book,
+  /// edition, difficulty, location"; APP-UX-041): every book, edition,
+  /// level and place the printed cases have.
+  void _openFilter(BuildContext context) {
+    final filter = ListFilters.book;
+    showFilterSheet(
+      context,
+      listenable: filter,
+      onClear: () => ListFilters.setBookFilter(BookFilter.none),
+      fields: () {
+        final now = filter.value;
+        final books = <int, Mode>{
+          for (final p in BookCases.printed) p.book.volume: p.book.mode,
+        };
+        final editions = <int>{
+          for (final p in BookCases.printed) p.book.edition,
+        };
+        final tiers = <String>{for (final p in BookCases.printed) p.tier};
+        final places = <String>{
+          for (final p in BookCases.printed)
+            CasePicture.headerOf(p.book.text).setting,
+        };
+        final placeChips = placeChoices(places);
+        return <FilterField>[
+          FilterField(
+            id: 'book',
+            title: words.filterBook,
+            choices: <FilterChoice>[
+              for (final v in books.keys.toList()..sort())
+                (key: '$v', label: words.bookFilterName(v, books[v]!)),
+            ],
+            chosen: <String>{for (final v in now.books) '$v'},
+            onToggle: (key) => ListFilters.setBookFilter(
+              now.copyWith(books: toggled(now.books, int.parse(key))),
+            ),
+          ),
+          FilterField(
+            id: 'edition',
+            title: words.filterEdition,
+            choices: <FilterChoice>[
+              for (final e in editions.toList()..sort())
+                (key: '$e', label: words.bookEdition(e)),
+            ],
+            chosen: <String>{for (final e in now.editions) '$e'},
+            onToggle: (key) => ListFilters.setBookFilter(
+              now.copyWith(editions: toggled(now.editions, int.parse(key))),
+            ),
+          ),
+          FilterField(
+            id: 'tier',
+            title: words.filterDifficulty,
+            choices: <FilterChoice>[
+              for (final t in Tier.values)
+                if (tiers.contains(t.name)) (key: t.name, label: tierLabel(t)),
+            ],
+            chosen: now.tiers,
+            onToggle: (key) => ListFilters.setBookFilter(
+              now.copyWith(tiers: toggled(now.tiers, key)),
+            ),
+          ),
+          FilterField(
+            id: 'place',
+            title: words.filterLocation,
+            choices: placeChips,
+            chosen: chosenPlaces(placeChips, now.places),
+            onToggle: (key) => ListFilters.setBookFilter(
+              now.copyWith(places: togglePlaces(now.places, key)),
+            ),
+          ),
+        ];
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: Listenable.merge(<Listenable>[
       Progress.language,
       Progress.bookSolved,
       Progress.bookRecent,
+      ListFilters.book,
       Art.loaded,
     ]),
     builder: (context, _) => Theme(
@@ -171,6 +246,19 @@ class _BookScreenState extends State<BookScreen> {
         if (BookCases.of(code) case final BookCase b) b,
     ];
     final empty = found.digits.isEmpty && found.fault == null;
+    final filter = ListFilters.book.value;
+    final matches = empty && filter.isOn
+        ? <BookCase>[
+            for (final p in BookCases.printed)
+              if (filter.passes(
+                volume: p.book.volume,
+                edition: p.book.edition,
+                tier: p.tier,
+                place: CasePicture.headerOf(p.book.text).setting,
+              ))
+                p.book,
+          ]
+        : const <BookCase>[];
     final children = <Widget>[
       Text(
         words.bookCodePrompt,
@@ -228,6 +316,13 @@ class _BookScreenState extends State<BookScreen> {
           solved: Progress.bookSolved.value.contains(book.code),
           onTap: () => _play(book),
         )
+      // A filter on and nothing typed: the cases it lets through, under
+      // the box (owner, 2026-12-12; APP-UX-041). Built as they scroll in.
+      else if (empty && filter.isOn)
+        if (matches.isEmpty)
+          NoMatch(onClear: () => ListFilters.setBookFilter(BookFilter.none))
+        else
+          const SizedBox.shrink()
       else if (empty && recent.isNotEmpty) ...<Widget>[
         Text(
           words.bookRecentHeading,
@@ -251,19 +346,39 @@ class _BookScreenState extends State<BookScreen> {
         bar: PixelAppBar(
           look: look,
           title: Text(words.bookPageTitle),
-          actions: const <Widget>[AppMenu(story: Mode.detective)],
+          actions: <Widget>[
+            FilterButton(
+              on: filter.isOn,
+              onPressed: () => _openFilter(context),
+            ),
+            const AppMenu(story: Mode.detective),
+          ],
         ),
         body: SafeArea(
-          child: SingleChildScrollView(
+          // The column, then the cases the filter lets through, one card
+          // each, built as they scroll in.
+          child: ListView.builder(
             key: const ValueKey<String>('book-scroll'),
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-            child: Center(
+            itemCount: 1 + matches.length,
+            itemBuilder: (context, i) => Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: BookScreen.width),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: children,
-                ),
+                child: i == 0
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: children,
+                      )
+                    : Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: BookCaseCard(
+                          book: matches[i - 1],
+                          solved: Progress.bookSolved.value.contains(
+                            matches[i - 1].code,
+                          ),
+                          onTap: () => _play(matches[i - 1]),
+                        ),
+                      ),
               ),
             ),
           ),
@@ -288,23 +403,13 @@ class BookCaseCard extends StatelessWidget {
   final bool solved;
   final VoidCallback onTap;
 
-  static final Map<String, CaseDef> _cases = <String, CaseDef>{};
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final look = ModeLook.of(context);
-    final c = _cases.putIfAbsent(book.code, () => parseCase(book.text));
+    final c = CasePicture.caseOf(book.text);
     // The map as the book prints it: nobody placed, the first grid.
-    final map = IgnorePointer(
-      child: CaseGrid(
-        session: CaseSession(c),
-        gridIndex: 0,
-        onTapCell: (_) {},
-        mode: book.mode,
-        numbers: false,
-      ),
-    );
+    final map = CasePicture(text: book.text, mode: book.mode);
     return Semantics(
       button: true,
       child: GestureDetector(

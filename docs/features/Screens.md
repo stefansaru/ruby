@@ -549,3 +549,23 @@ case? The people you placed will be lost." only with someone placed. Elsewhere "
 opens the page as before. `lib/screens/book_mark.dart`, `_bookCard` in the case screen;
 `test/screens/case_names_test.dart`, `test/screens/book_screen_test.dart`. Seen on no
 phone.
+
+## Filters, "Hide grids" and the Recent door (2026-12-12; APP-UX-040 to APP-UX-042)
+
+Owner, 2026-12-12 night, TODO "Filters and Recent". Each mode's list has a drawn funnel left
+of the menu (`ui/icon_filter`, drawn by the agent in the icons' style until the owner's own),
+a dot on it while a filter is on. It opens a sheet on the cards' paper: "Hide grids" (on by
+default), Location and Size chips of the level on show (several at once), Clear. The level
+tabs stay; the filter, one per mode and kept on the device, applies in every level tab, the
+rows keeping their numbers; a level left empty says "No case matches this filter." with
+Clear. "Hide grids" off: each row shows its board, 80 px, solved once solved (`CasePicture`,
+also the Book page's map). The Book page has the same icon and sheet with Book, Edition,
+Difficulty and Location; with a filter on and nothing typed it lists the printed cases it
+lets through as its cards. The main page's first door is "Recent": the last 200 cases played
+(a piece placed) in any mode, lessons left out, newest first, each with its name, mode and
+place and its find once solved, opening the case in its mode. Two places of one name (the
+detectives' and the cats' farm) are one chip. Seen on the emulator in English, Romanian and
+Polish, upright and on its side (`output/scratch/more64/`); on no phone.
+`lib/screens/filter_sheet.dart`, `lib/screens/recent_screen.dart`,
+`lib/services/list_filter.dart`, `lib/services/recent.dart`;
+`test/screens/filters_recent_test.dart`.

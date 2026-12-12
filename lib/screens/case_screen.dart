@@ -17,6 +17,7 @@ import '../services/packs.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
 import '../services/ready_cases.dart';
+import '../services/recent.dart';
 import '../services/sounds.dart';
 import '../theme/mode_look.dart';
 import '../widgets/art.dart';
@@ -1047,6 +1048,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     });
   }
 
+  /// This case in the Recent list, once a piece was placed (APP-UX-042).
+  RecentCase? _played;
+
   void _placeOrLift(int cell) {
     // What the tap is about to do to the glass: the last piece put on
     // the square the glass shows is the piece being found.
@@ -1084,6 +1088,16 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         case TapOutcome.placed:
           // Whatever was placed, the hint was about the board before.
           _endWalk();
+          // Played: first in the Recent door's list (APP-UX-042).
+          if (lesson == null) {
+            _played ??= Recent.note(
+              c,
+              widget.pack[widget.index],
+              mode,
+              book: widget.book?.code,
+              tier: widget.random?.tier,
+            );
+          }
           // The piece pulses; on its square the list then shows the
           // next person. On a wrong square the selection stays where it
           // is and nothing scrolls: the player looks at the piece that
@@ -1104,6 +1118,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         xMode = false;
         _snapList();
         Progress.markSolved(c.id, book: widget.book?.code);
+        if (_played case final RecentCase p) Recent.solved(p);
         // The piece that was placed last is the one that pulses.
         _targetFound(session.personAt(cell));
       } else {

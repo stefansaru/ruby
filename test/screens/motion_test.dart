@@ -405,9 +405,11 @@ void main() {
       await tester.pumpWidget(DetectiveSudokuApp(key: ValueKey<Size>(logical)));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: '$logical');
-      // The modes' doors and, last, the Book door (APP-UX-035, 2026-12-09).
+      // The Recent door first (APP-UX-042, 2026-12-12), the modes' doors
+      // and, last, the Book door (APP-UX-035, 2026-12-09).
       final book = find.byKey(const ValueKey<String>('door-book'));
       final rects = <Rect>[
+        tester.getRect(find.byKey(const ValueKey<String>('door-recent'))),
         for (final mode in HomeScreen.doors) tester.getRect(door(mode)),
         tester.getRect(book),
       ];

@@ -959,6 +959,51 @@ abstract class Wording {
   String get noButton;
 
   // ------------------------------------------------------------------
+  // The lists' filter, "Hide grids" and the Recent door (owner,
+  // 2026-12-12; APP-UX-040 to APP-UX-042). PROPOSED COPY: the English
+  // awaits the owner's approval; the other languages are agent drafts.
+  // ------------------------------------------------------------------
+
+  /// The filter icon on a list's bar (its tooltip) and the heading of its
+  /// sheet: "Filter".
+  String get filterButton;
+
+  /// The fields of the sheet: "Location", "Size", "Book", "Edition",
+  /// "Difficulty".
+  String get filterLocation;
+  String get filterSize;
+  String get filterBook;
+  String get filterEdition;
+  String get filterDifficulty;
+
+  /// The sheet's button and the empty list's: "Clear".
+  String get filterClear;
+
+  /// A list the filter leaves empty: "No case matches this filter."
+  String get filterNoMatch;
+
+  /// The switch of the sheet: "Hide grids" (on by default).
+  String get hideGrids;
+
+  /// The first door of the main page: "Recent".
+  String get recentDoorLabel;
+
+  /// The line on it: "The cases you played last, in every mode."
+  String get recentDoorLine;
+
+  /// The Recent page before any case was played: "No case played yet."
+  String get recentEmpty;
+
+  /// A chip of the Book page's filter: "Volume 1 · Detective".
+  String bookFilterName(int volume, Mode mode) =>
+      '${bookVolume(volume)} · ${modeLabel(mode)}';
+
+  /// The second line of a Recent row: "Detective · Winter Town", the mode
+  /// and the place ([place] a setting id).
+  String recentLine(Mode mode, String place) =>
+      '${modeLabel(mode)} · ${name(NameKind.place, place)}';
+
+  // ------------------------------------------------------------------
   // The printed books (docs/features/Books.md; APP-L10N-004, 2026-12-08)
   // ------------------------------------------------------------------
   //

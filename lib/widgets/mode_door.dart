@@ -205,19 +205,22 @@ class _ModeDoorState extends State<ModeDoor> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              heads,
+              // A door with nothing drawn on it (the Recent door, APP-UX-042)
+              // is its bar and its line only.
+              if (picture != null || widget.heads.isNotEmpty) heads,
               if (rules != null) ...<Widget>[
                 // A thin line of the mode's ink between the cast and the
                 // rules.
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: ModeDoor.rulesRoom,
+                if (picture != null || widget.heads.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: ModeDoor.rulesRoom,
+                    ),
+                    child: Container(
+                      height: 1,
+                      color: look.ink.withValues(alpha: 0.3),
+                    ),
                   ),
-                  child: Container(
-                    height: 1,
-                    color: look.ink.withValues(alpha: 0.3),
-                  ),
-                ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
                     ModeDoor.rulesRoom,

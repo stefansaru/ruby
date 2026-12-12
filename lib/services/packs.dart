@@ -1,4 +1,5 @@
 import '../data/cases.dart';
+import '../engine/case_text.dart' show CaseHeader, readHeader;
 import '../engine/tier.dart';
 import '../engine/wording.dart' show Mode;
 
@@ -72,4 +73,26 @@ List<Tier> tiersOf(Mode mode) {
     for (final tier in Tier.values)
       if (packs[tier.name]?.isNotEmpty ?? false) tier,
   ];
+}
+
+/// The headers of [pack]'s cases, read once per pack (the lists' filter,
+/// APP-UX-040, reads every case of a level each time it changes).
+List<CaseHeader> headersOf(List<String> pack) =>
+    _headers[pack] ??= <CaseHeader>[for (final text in pack) readHeader(text)];
+
+final Expando<List<CaseHeader>> _headers = Expando<List<CaseHeader>>();
+
+/// Where a case of [mode]'s lists stands: its level's pack and its index
+/// there, found by its [id]; null when no list of [mode] holds it (a case
+/// gone from the packs since it was played; the Recent door, APP-UX-042).
+({List<String> pack, int index, Tier tier})? findInPacks(Mode mode, String id) {
+  final packs = packsFor(mode);
+  for (final tier in tiersOf(mode)) {
+    final pack = packs[tier.name]!;
+    final headers = headersOf(pack);
+    for (final (i, h) in headers.indexed) {
+      if (h.id == id) return (pack: pack, index: i, tier: tier);
+    }
+  }
+  return null;
 }

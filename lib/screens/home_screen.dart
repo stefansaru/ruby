@@ -10,6 +10,7 @@ import '../engine/tier.dart';
 import '../engine/wording.dart';
 import '../lessons/telling.dart';
 import '../services/book_cases.dart';
+import '../services/list_filter.dart';
 import '../services/packs.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
@@ -18,6 +19,7 @@ import '../services/sounds.dart';
 import '../theme/mode_look.dart';
 import '../theme/scale.dart';
 import '../widgets/art.dart';
+import '../widgets/case_picture.dart';
 import '../widgets/door_route.dart';
 import '../widgets/mode_door.dart';
 import '../widgets/mode_rules.dart';
@@ -28,6 +30,8 @@ import 'app_menu.dart';
 import 'app_theme.dart';
 import 'book_screen.dart';
 import 'case_screen.dart';
+import 'filter_sheet.dart';
+import 'recent_screen.dart';
 import 'splash_screen.dart';
 
 /// The main page (APP-UX-017; owner, 2026-12-02: "3 big doors"): the
@@ -384,6 +388,36 @@ class _HomeScreenState extends State<HomeScreen>
     );
   }
 
+  /// The Recent door, first, above Detective (owner, 2026-12-12: "a
+  /// history / last played mode at the beginning before the detective
+  /// mode"; named "Recent", History being a mode to come; APP-UX-042): in
+  /// the main page's own look, its bar and one line, nothing drawn, so that
+  /// the page stays short; it lands with the first door of the modes from
+  /// the other side, without a pop of its own.
+  Widget _recentDoor(BuildContext context, double away) => AnimatedBuilder(
+    animation: landing,
+    builder: (context, child) => PaintShift(
+      shift: Offset(-sides[0] * away * HomeScreen.landing(0, landing.value), 0),
+      child: child,
+    ),
+    child: ModeDoor(
+      key: const ValueKey<String>('door-recent'),
+      label: words.recentDoorLabel,
+      rules: Text(
+        words.recentDoorLine,
+        key: const ValueKey<String>('door-recent-line'),
+        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+          color: ModeLook.of(context).ink,
+          height: ModeRules.lineHeight,
+        ),
+      ),
+      onPressed: () {
+        Sounds.play(Sfx.button);
+        RecentScreen.open(context);
+      },
+    ),
+  );
+
   /// The Book door, last, under Christmas (owner, 2026-12-08 night;
   /// APP-UX-035): in the main page's own look, landing with the last door
   /// of the modes from the other side, without a pop of its own.
@@ -438,8 +472,9 @@ class _HomeScreenState extends State<HomeScreen>
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
+              _recentDoor(context, away),
               for (final (int i, _) in HomeScreen.doors.indexed) ...<Widget>[
-                if (i > 0) const SizedBox(height: HomeScreen.doorGap),
+                const SizedBox(height: HomeScreen.doorGap),
                 _door(context, art, i, away),
               ],
               const SizedBox(height: HomeScreen.doorGap),
@@ -538,7 +573,20 @@ class _ModeListScreenState extends State<ModeListScreen> {
           bar: PixelAppBar(
             look: ModeLook.of(context),
             title: Text(words.modeLabel(mode)),
-            actions: <Widget>[AppMenu(story: mode)],
+            actions: <Widget>[
+              // The filter of the levels' lists (owner, 2026-12-12;
+              // APP-UX-040), its dot on while a filter is on.
+              Builder(
+                builder: (context) => ValueListenableBuilder<CaseFilter>(
+                  valueListenable: ListFilters.of(mode),
+                  builder: (context, filter, _) => FilterButton(
+                    on: filter.isOn,
+                    onPressed: () => _openFilter(context),
+                  ),
+                ),
+              ),
+              AppMenu(story: mode),
+            ],
             bottom: PixelTabBar(
               labels: <String>[
                 lessonsLabel,
@@ -581,6 +629,62 @@ class _ModeListScreenState extends State<ModeListScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  /// The filter sheet of the list (APP-UX-040): the places and the sizes
+  /// of the level on show (of every level on the Tutorial tab), and any
+  /// chosen ones that level lacks, so that they can be let go.
+  void _openFilter(BuildContext context) {
+    final tabs = DefaultTabController.maybeOf(context);
+    final at = tabs == null ? 0 : tabs.index;
+    final packs = packsFor(mode);
+    final shown = at == 0
+        ? <String>[for (final t in tiers) ...packs[t.name]!]
+        : packs[tiers[at - 1].name]!;
+    final filter = ListFilters.of(mode);
+    showFilterSheet(
+      context,
+      listenable: filter,
+      hideGrids: true,
+      onClear: () => ListFilters.setFilter(mode, CaseFilter.none),
+      fields: () {
+        final now = filter.value;
+        final headers = headersOf(shown);
+        final places = <String>{
+          for (final h in headers) h.setting,
+          ...now.places,
+        };
+        final sizes = <String>{
+          for (final h in headers) CaseFilter.sizeOf(h),
+          ...now.sizes,
+        };
+        final placeChips = placeChoices(places);
+        return <FilterField>[
+          FilterField(
+            id: 'place',
+            title: words.filterLocation,
+            choices: placeChips,
+            chosen: chosenPlaces(placeChips, now.places),
+            onToggle: (key) => ListFilters.setFilter(
+              mode,
+              now.copyWith(places: togglePlaces(now.places, key)),
+            ),
+          ),
+          FilterField(
+            id: 'size',
+            title: words.filterSize,
+            choices: <FilterChoice>[
+              for (final size in sortedSizes(sizes)) (key: size, label: size),
+            ],
+            chosen: now.sizes,
+            onToggle: (key) => ListFilters.setFilter(
+              mode,
+              now.copyWith(sizes: toggled(now.sizes, key)),
+            ),
+          ),
+        ];
+      },
     );
   }
 
@@ -922,7 +1026,31 @@ class _LessonList extends StatelessWidget {
   );
 }
 
-/// One level's cases, ticked as solved in [mode].
+/// [sizes] smallest first: by the squares of their first grid, then by
+/// how they are written ("6x6" before "6x6 + 6x6").
+List<String> sortedSizes(Iterable<String> sizes) {
+  int squares(String size) {
+    final first = size.split(' + ').first.split('x');
+    return first.length == 2
+        ? (int.tryParse(first[0]) ?? 0) * (int.tryParse(first[1]) ?? 0)
+        : 0;
+  }
+
+  return sizes.toList()..sort((a, b) {
+    final by = squares(a).compareTo(squares(b));
+    return by != 0 ? by : a.compareTo(b);
+  });
+}
+
+/// The side of a board picture in a row with "Hide grids" off
+/// (APP-UX-040): a little less than the Book page's card (112), so that a
+/// phone's row keeps room for its line.
+const double rowPictureSize = 80;
+
+/// One level's cases, ticked as solved in [mode], through [mode]'s filter
+/// (APP-UX-040): the rows it lets through keep their numbers; when it lets
+/// none through, a line and Clear. With "Hide grids" off each row shows
+/// its board, solved once solved.
 class _PackList extends StatelessWidget {
   const _PackList({required this.pack, required this.mode});
 
@@ -930,19 +1058,36 @@ class _PackList extends StatelessWidget {
   final Mode mode;
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<Set<String>>(
-    valueListenable: Progress.solved,
-    builder: (context, _, _) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge(<Listenable>[
+      Progress.solved,
+      ListFilters.of(mode),
+      ListFilters.hideGrids,
+      Progress.heads,
+    ]),
+    builder: (context, _) {
       final solved = Progress.solvedIn(mode);
+      final filter = ListFilters.of(mode).value;
+      final headers = headersOf(pack);
+      final shown = <int>[
+        for (final (i, h) in headers.indexed)
+          if (filter.passes(h)) i,
+      ];
+      if (shown.isEmpty) {
+        return NoMatch(
+          onClear: () => ListFilters.setFilter(mode, CaseFilter.none),
+        );
+      }
+      final pictures = !ListFilters.hideGrids.value;
       return SlideInRows(
+        // Built again when the rows change, so that they slide in again.
+        key: ValueKey<String>('rows-${filter.save()}-$pictures'),
         child: _Tiles(
-          count: pack.length,
-          tile: (context, i, tiled) {
-            // Only the header is read here; the case is checked when opened.
-            final c = readHeader(pack[i]);
-            final size = c.sizes
-                .map(((int, int) g) => '${g.$1}x${g.$2}')
-                .join(' + ');
+          count: shown.length,
+          tile: (context, k, tiled) {
+            final i = shown[k];
+            final c = headers[i];
+            final size = CaseFilter.sizeOf(c);
             final line = words.packLine(c.setting, size, c.people, mode);
             // In a tile, the place over its size and count (R23 a).
             final (place, rest) = packLineParts(line);
@@ -954,6 +1099,36 @@ class _PackList extends StatelessWidget {
             final code = book == null
                 ? null
                 : words.appCodeLine(formatBookCode(book.code));
+            final isSolved = solved.contains(c.id);
+            void open() => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => CaseScreen(pack: pack, index: i),
+              ),
+            );
+            final end = _rowEnd(
+              solved: isSolved,
+              find: findFor(c.id, c.lost, mode),
+              mode: mode,
+            );
+            if (pictures) {
+              return _PictureRow(
+                key: ValueKey<String>(c.id),
+                number: i + 1,
+                picture: CasePicture(
+                  key: ValueKey<String>('row-picture-${c.id}'),
+                  text: pack[i],
+                  mode: mode,
+                  solved: isSolved,
+                  heads: Progress.heads.value,
+                ),
+                title: tiled
+                    ? Text(place, key: const ValueKey<String>('tile-place'))
+                    : Text(place),
+                subtitle: code == null ? rest : '$rest\n$code',
+                trailing: end,
+                onTap: open,
+              );
+            }
             return ListTile(
               key: ValueKey<String>(c.id),
               // No title (owner, 2026-12-05: "please remove the level
@@ -969,20 +1144,74 @@ class _PackList extends StatelessWidget {
                   : code == null
                   ? null
                   : Text(code, key: ValueKey<String>('row-code-${c.id}')),
-              trailing: _rowEnd(
-                solved: solved.contains(c.id),
-                find: findFor(c.id, c.lost, mode),
-                mode: mode,
-              ),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => CaseScreen(pack: pack, index: i),
-                ),
-              ),
+              trailing: end,
+              onTap: open,
             );
           },
         ),
       );
     },
   );
+}
+
+/// A row of a level's list with its board picture (APP-UX-040; "as on
+/// the book page"): the number, the board, the place over the size and
+/// count (and the app code of a book case), and the find once solved.
+class _PictureRow extends StatelessWidget {
+  const _PictureRow({
+    required this.number,
+    required this.picture,
+    required this.title,
+    required this.subtitle,
+    required this.trailing,
+    required this.onTap,
+    super.key,
+  });
+
+  final int number;
+  final Widget picture;
+  final Widget title;
+  final String subtitle;
+  final Widget? trailing;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final ink = ModeLook.of(context).ink;
+    final end = trailing;
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Row(
+          children: <Widget>[
+            _rowNumber(context, number),
+            const SizedBox(width: 12),
+            SizedBox.square(dimension: rowPictureSize, child: picture),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  DefaultTextStyle.merge(
+                    style: theme.textTheme.titleMedium?.copyWith(color: ink),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    child: title,
+                  ),
+                  Text(
+                    subtitle,
+                    style: theme.textTheme.bodyMedium?.copyWith(color: ink),
+                  ),
+                ],
+              ),
+            ),
+            if (end != null) ...<Widget>[const SizedBox(width: 8), end],
+          ],
+        ),
+      ),
+    );
+  }
 }

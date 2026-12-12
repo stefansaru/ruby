@@ -370,6 +370,34 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get noButton => 'Nein';
 
+  // The lists' filter, "Hide grids" and the Recent door (2026-12-12;
+  // APP-UX-040 to APP-UX-042). PROPOSED COPY.
+  @override
+  String get filterButton => 'Filter';
+  @override
+  String get filterLocation => 'Ort';
+  @override
+  String get filterSize => 'Größe';
+  @override
+  String get filterBook => 'Buch';
+  @override
+  String get filterEdition => 'Auflage';
+  @override
+  String get filterDifficulty => 'Schwierigkeit';
+  @override
+  String get filterClear => 'Zurücksetzen';
+  @override
+  String get filterNoMatch => 'Kein Fall passt zu diesem Filter.';
+  @override
+  String get hideGrids => 'Raster ausblenden';
+  @override
+  String get recentDoorLabel => 'Zuletzt';
+  @override
+  String get recentDoorLine =>
+      'Deine zuletzt gespielten Fälle, aus allen Modi.';
+  @override
+  String get recentEmpty => 'Noch kein Fall gespielt.';
+
   @override
   String get glossaryLabel => 'Glossar';
   @override

@@ -111,6 +111,48 @@ abstract final class BookCases {
   /// The case of [code], or null.
   static BookCase? of(String code) => byCode[code];
 
+  /// Every case as each book prints it, by volume, edition and page order:
+  /// the list the Book page's filter shows (owner, 2026-12-12; APP-UX-041).
+  /// A case reprinted unchanged is listed under every printing, with the
+  /// same code.
+  static final List<({BookCase book, String tier})> printed = printings(
+    bookEditions,
+    bookAppearances,
+  );
+
+  /// The cases of [editions] as printed, each with its code from
+  /// [appearances], its story from its edition, and its level.
+  @visibleForTesting
+  static List<({BookCase book, String tier})> printings(
+    List<BookEdition> editions,
+    List<BookAppearance> appearances,
+  ) {
+    final codeAt = <(int, int, int), String>{
+      for (final a in appearances) (a.volume, a.edition, a.number): a.code,
+    };
+    final sorted = <BookEdition>[...editions]
+      ..sort(
+        (BookEdition a, BookEdition b) =>
+            a.volume != b.volume ? a.volume - b.volume : a.edition - b.edition,
+      );
+    return <({BookCase book, String tier})>[
+      for (final e in sorted)
+        for (final c in e.cases)
+          if (codeAt[(e.volume, e.edition, c.number)] case final String code)
+            (
+              book: BookCase(
+                code: code,
+                volume: e.volume,
+                edition: e.edition,
+                number: c.number,
+                mode: Mode.values.byName(e.mode),
+                text: c.text,
+              ),
+              tier: c.tier,
+            ),
+    ];
+  }
+
   /// Every known case by its text, trailing whitespace dropped
   /// (TODO 285; APP-UX-036): a case being played is a book case when its
   /// text is one of them, whether it was opened from a level list, from the

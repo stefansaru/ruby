@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart';
 import '../engine/lang/lang.dart' as lang show setLanguage;
 import '../engine/model.dart' show isLessonId, isRandomId;
 import '../engine/wording.dart';
+import 'list_filter.dart';
+import 'recent.dart';
 import 'store.dart';
 
 /// What the player has done and chosen: solved cases, the mode in use,
@@ -146,6 +148,10 @@ abstract final class Progress {
     vibration.value = store.read('vibration') != 'off';
     bookSolved.value = _ids(store.read(_booksKey));
     bookRecent.value = _ids(store.read(_recentKey)).take(recentBooks).toList();
+    // The lists' filters, "Hide grids" and the cases played (APP-UX-040 to
+    // APP-UX-042), on the same store.
+    ListFilters.init(store);
+    Recent.init(store);
   }
 
   /// The book cases solved, by code (docs/features/BookCodes.md;

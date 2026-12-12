@@ -102,6 +102,18 @@ const List<String> markedGetters = <String>[
   'bookQuitAsk',
   'yesButton',
   'noButton',
+  'filterButton',
+  'filterLocation',
+  'filterSize',
+  'filterBook',
+  'filterEdition',
+  'filterDifficulty',
+  'filterClear',
+  'filterNoMatch',
+  'hideGrids',
+  'recentDoorLabel',
+  'recentDoorLine',
+  'recentEmpty',
 ];
 
 class MarkedWording extends WordingEnGb {
@@ -297,6 +309,36 @@ class MarkedWording extends WordingEnGb {
   String get yesButton => _m(super.yesButton);
   @override
   String get noButton => _m(super.noButton);
+  @override
+  String get filterButton => _m(super.filterButton);
+  @override
+  String get filterLocation => _m(super.filterLocation);
+  @override
+  String get filterSize => _m(super.filterSize);
+  @override
+  String get filterBook => _m(super.filterBook);
+  @override
+  String get filterEdition => _m(super.filterEdition);
+  @override
+  String get filterDifficulty => _m(super.filterDifficulty);
+  @override
+  String get filterClear => _m(super.filterClear);
+  @override
+  String get filterNoMatch => _m(super.filterNoMatch);
+  @override
+  String get hideGrids => _m(super.hideGrids);
+  @override
+  String get recentDoorLabel => _m(super.recentDoorLabel);
+  @override
+  String get recentDoorLine => _m(super.recentDoorLine);
+  @override
+  String get recentEmpty => _m(super.recentEmpty);
+  @override
+  String bookFilterName(int volume, Mode mode) =>
+      _m(super.bookFilterName(volume, mode));
+  @override
+  String recentLine(Mode mode, String place) =>
+      _m(super.recentLine(mode, place));
   // ---- names ----
   @override
   String name(NameKind kind, String key, {String? place}) =>

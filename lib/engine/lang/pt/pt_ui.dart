@@ -462,6 +462,34 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get noButton => 'Não';
 
+  // The lists' filter, "Hide grids" and the Recent door (2026-12-12;
+  // APP-UX-040 to APP-UX-042). PROPOSED COPY.
+  @override
+  String get filterButton => 'Filtrar';
+  @override
+  String get filterLocation => 'Local';
+  @override
+  String get filterSize => 'Tamanho';
+  @override
+  String get filterBook => 'Livro';
+  @override
+  String get filterEdition => 'Edição';
+  @override
+  String get filterDifficulty => 'Dificuldade';
+  @override
+  String get filterClear => 'Limpar';
+  @override
+  String get filterNoMatch => 'Nenhum caso corresponde a este filtro.';
+  @override
+  String get hideGrids => 'Ocultar ${grade}s';
+  @override
+  String get recentDoorLabel => 'Recentes';
+  @override
+  String get recentDoorLine =>
+      'Os últimos casos que você jogou, em todos os modos.';
+  @override
+  String get recentEmpty => 'Nenhum caso jogado ainda.';
+
   @override
   String get glossaryLabel => 'Glossário';
   @override

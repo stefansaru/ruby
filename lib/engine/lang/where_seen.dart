@@ -552,6 +552,85 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     chars: 10,
     fit: _oneLine,
   ),
+  // The lists' filter, "Hide grids" and the Recent door (2026-12-12).
+  'filterButton': Where(
+    'Case list',
+    'the filter icon on the top bar (tooltip) and the heading of its sheet',
+    chars: 16,
+    fit: _oneLine,
+  ),
+  'filterLocation': Where(
+    'Case list',
+    'the filter sheet > the heading over a row of chips (Location)',
+    chars: 22,
+    fit: _oneLine,
+  ),
+  'filterSize': Where(
+    'Case list',
+    'the filter sheet > the heading over a row of chips (Size)',
+    chars: 22,
+    fit: _oneLine,
+  ),
+  'filterBook': Where(
+    'Case list',
+    'the filter sheet > the heading over a row of chips (Book)',
+    chars: 22,
+    fit: _oneLine,
+  ),
+  'filterEdition': Where(
+    'Case list',
+    'the filter sheet > the heading over a row of chips (Edition)',
+    chars: 22,
+    fit: _oneLine,
+  ),
+  'filterDifficulty': Where(
+    'Case list',
+    'the filter sheet > the heading over a row of chips (Difficulty)',
+    chars: 22,
+    fit: _oneLine,
+  ),
+  'filterClear': Where(
+    'Case list',
+    'the filter sheet > a button; also under a list the filter left empty',
+    chars: 14,
+    fit: _oneLine,
+  ),
+  'filterNoMatch': Where(
+    'Case list',
+    'the line in a list the filter left empty',
+  ),
+  'hideGrids': Where(
+    'Case list',
+    'the filter sheet > a switch: no board picture in the rows',
+    chars: 26,
+    fit: _oneLine,
+  ),
+  'recentDoorLabel': Where(
+    'Main page',
+    'the first door: its name on the wooden bar',
+    chars: 14,
+    fit: _shrinks,
+  ),
+  'recentDoorLine': Where(
+    'Main page',
+    'the Recent door > the line under its name',
+  ),
+  'recentEmpty': Where(
+    'Recent page',
+    'the line shown before any case was played',
+  ),
+  'bookFilterName': Where(
+    'Book page',
+    'the filter sheet > a chip of the Book row: volume and story',
+    chars: 28,
+    fit: _shrinks,
+  ),
+  'recentLine': Where(
+    'Recent page',
+    'a row > the line under its name: mode and place',
+    chars: 34,
+    fit: _shrinks,
+  ),
   'objectsHeading': Where(
     'Glossary',
     'heading above the cards of the objects',
