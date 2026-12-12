@@ -1646,3 +1646,10 @@ in docs/History.md). Every item named here says what is left.
     item's lost lines restored; tests for gen_render.dart. Pictures in
     `output/scratch/more47/`. **Left:** the owner's look; the noses', the seat's and the
     cage's verdict; the old worktrees, on the owner's word.
+- Owner 2026-12-12: the grid's art is hard to read at its low resolution ("the AI generated
+  images are not that descriptive as in the tiny farm ones"); asked whether to raise the
+  resolution and upscale. Proposed a pilot, the owner: "yes, start the pilot". The 10
+  hardest-to-read objects three ways: (a) today's 32, (b) redrawn at 32 with a bold
+  silhouette and the telling part exaggerated, (c) at 48; shown at true phone size with a
+  blind "what is it?" score from ChatGPT and Gemini; the owner picks by multiple choice.
+  Images at most about 3 USD.
