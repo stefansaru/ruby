@@ -363,6 +363,33 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String get noButton => 'No';
 
+  // The lists' filter, "Hide grids" and the Recent door (2026-12-12;
+  // APP-UX-040 to APP-UX-042). PROPOSED COPY.
+  @override
+  String get filterButton => 'Filtra';
+  @override
+  String get filterLocation => 'Luogo';
+  @override
+  String get filterSize => 'Dimensione';
+  @override
+  String get filterBook => 'Libro';
+  @override
+  String get filterEdition => 'Edizione';
+  @override
+  String get filterDifficulty => 'Difficoltà';
+  @override
+  String get filterClear => 'Azzera';
+  @override
+  String get filterNoMatch => 'Nessun caso corrisponde a questo filtro.';
+  @override
+  String get hideGrids => 'Nascondi le griglie';
+  @override
+  String get recentDoorLabel => 'Recenti';
+  @override
+  String get recentDoorLine => 'Gli ultimi casi giocati, in tutte le modalità.';
+  @override
+  String get recentEmpty => 'Nessun caso giocato finora.';
+
   @override
   String get glossaryLabel => 'Glossario';
   @override

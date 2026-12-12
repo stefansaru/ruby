@@ -424,6 +424,33 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get noButton => 'Nu';
 
+  // The lists' filter, "Hide grids" and the Recent door (2026-12-12;
+  // APP-UX-040 to APP-UX-042). PROPOSED COPY.
+  @override
+  String get filterButton => 'Filtrează';
+  @override
+  String get filterLocation => 'Loc';
+  @override
+  String get filterSize => 'Mărime';
+  @override
+  String get filterBook => 'Carte';
+  @override
+  String get filterEdition => 'Ediție';
+  @override
+  String get filterDifficulty => 'Dificultate';
+  @override
+  String get filterClear => 'Șterge';
+  @override
+  String get filterNoMatch => 'Niciun caz nu se potrivește acestui filtru.';
+  @override
+  String get hideGrids => 'Ascunde grilele';
+  @override
+  String get recentDoorLabel => 'Recente';
+  @override
+  String get recentDoorLine => 'Ultimele cazuri jucate, în toate modurile.';
+  @override
+  String get recentEmpty => 'Niciun caz jucat încă.';
+
   @override
   String get glossaryLabel => 'Glosar';
   @override

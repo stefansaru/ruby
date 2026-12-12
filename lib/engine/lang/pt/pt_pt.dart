@@ -275,6 +275,9 @@ class WordingPtPt extends WordingPtBr {
   @override
   String get bookDoorLine => 'Resolve um caso dos livros impressos.';
   @override
+  String get recentDoorLine =>
+      'Os últimos casos que jogaste, em todos os modos.';
+  @override
   String get bookCodePrompt =>
       'Introduz o código de 6 dígitos impresso por baixo de um caso no '
       'livro.';

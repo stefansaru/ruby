@@ -2196,3 +2196,11 @@ in docs/History.md). Every item named here says what is left.
     waiting). Packs made again: no case changed. docs/process/DoneLog.md; pictures
     output/scratch/more60/. Not done here: 9 (hills), 11 (rowboat), the bicycle's lift, the
     phone install.
+  - [x] **Done 2026-12-12 (worktree agent):** the filter icon (an agent-drawn funnel) and sheet
+    on each mode's list (Location, Size, "Hide grids", Clear, the dot, remembered per mode),
+    the board pictures with "Hide grids" off, the Book page's filter (Book, Edition,
+    Difficulty, Location, listing the printed cases), the Recent door first (last 200 played,
+    a piece placed, lessons left out); APP-UX-040 to APP-UX-042; exploratory pass on the
+    emulator in English, Romanian and Polish, upright and on its side
+    (`output/scratch/more64/`). Waiting: the owner's word on the twelve new English strings
+    and the icon; native readers (TODO 142); the phone.

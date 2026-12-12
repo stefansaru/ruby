@@ -1811,7 +1811,9 @@ drawn with them since that night (APP-UX-012; "In the game" below).
   at 20 px (at 16 the empty ring was faint on pale paper); `panel_hint` for the
   bar of a hint, a notice and the card of a lesson's step, with `icon_close` at
   28 px; `panel_button` / `panel_button_pressed` for Next, Next case and the
-  random case (`icon_dice`); `panel_solved`, `ribbon`, `stamp_green` (the words
+  random case (`icon_dice`); `icon_filter` on a list's bar and the Book page's (APP-UX-040, a
+  funnel drawn by the agent on 2026-12-12 by a script in the icons' palette, 32 x 32 art
+  pixels at 4 x 4, until the owner supplies one); `panel_solved`, `ribbon`, `stamp_green` (the words
   written over it at -14.5 degrees, measured on the image) and `burst_1` to
   `burst_4` (80 ms each, once) for the solved card; `panel_card` for the list of
   languages; `mark_badge_cross` on a wrong placed piece

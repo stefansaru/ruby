@@ -393,6 +393,34 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get noButton => 'No';
 
+  // The lists' filter, "Hide grids" and the Recent door (2026-12-12;
+  // APP-UX-040 to APP-UX-042). PROPOSED COPY.
+  @override
+  String get filterButton => 'Filtrar';
+  @override
+  String get filterLocation => 'Lugar';
+  @override
+  String get filterSize => 'Tamaño';
+  @override
+  String get filterBook => 'Libro';
+  @override
+  String get filterEdition => 'Edición';
+  @override
+  String get filterDifficulty => 'Dificultad';
+  @override
+  String get filterClear => 'Borrar';
+  @override
+  String get filterNoMatch => 'Ningún caso coincide con este filtro.';
+  @override
+  String get hideGrids => 'Ocultar tableros';
+  @override
+  String get recentDoorLabel => 'Recientes';
+  @override
+  String get recentDoorLine =>
+      'Los últimos casos que jugaste, en todos los modos.';
+  @override
+  String get recentEmpty => 'Aún no has jugado ningún caso.';
+
   @override
   String get glossaryLabel => 'Glosario';
   @override

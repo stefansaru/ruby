@@ -383,6 +383,33 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get noButton => 'No';
 
+  // The lists' filter, "Hide grids" and the Recent door (2026-12-12;
+  // APP-UX-040 to APP-UX-042). PROPOSED COPY.
+  @override
+  String get filterButton => 'Filter';
+  @override
+  String get filterLocation => 'Location';
+  @override
+  String get filterSize => 'Size';
+  @override
+  String get filterBook => 'Book';
+  @override
+  String get filterEdition => 'Edition';
+  @override
+  String get filterDifficulty => 'Difficulty';
+  @override
+  String get filterClear => 'Clear';
+  @override
+  String get filterNoMatch => 'No case matches this filter.';
+  @override
+  String get hideGrids => 'Hide grids';
+  @override
+  String get recentDoorLabel => 'Recent';
+  @override
+  String get recentDoorLine => 'The cases you played last, in every mode.';
+  @override
+  String get recentEmpty => 'No case played yet.';
+
   /// The glossary's cards of objects (2026-12-01).
   @override
   String get glossaryLabel => 'Glossary';

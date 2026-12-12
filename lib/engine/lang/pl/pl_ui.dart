@@ -538,6 +538,33 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get noButton => 'Nie';
 
+  // The lists' filter, "Hide grids" and the Recent door (2026-12-12;
+  // APP-UX-040 to APP-UX-042). PROPOSED COPY.
+  @override
+  String get filterButton => 'Filtruj';
+  @override
+  String get filterLocation => 'Miejsce';
+  @override
+  String get filterSize => 'Rozmiar';
+  @override
+  String get filterBook => 'Książka';
+  @override
+  String get filterEdition => 'Wydanie';
+  @override
+  String get filterDifficulty => 'Poziom trudności';
+  @override
+  String get filterClear => 'Wyczyść';
+  @override
+  String get filterNoMatch => 'Żadna sprawa nie pasuje do tego filtra.';
+  @override
+  String get hideGrids => 'Ukryj plansze';
+  @override
+  String get recentDoorLabel => 'Ostatnie';
+  @override
+  String get recentDoorLine => 'Ostatnio grane sprawy ze wszystkich trybów.';
+  @override
+  String get recentEmpty => 'Nie zagrano jeszcze żadnej sprawy.';
+
   @override
   String get glossaryLabel => 'Słowniczek';
   @override

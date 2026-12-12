@@ -45,6 +45,10 @@ abstract final class UiArt {
   static const String back = 'icon_back';
   static const String close = 'icon_close';
   static const String dice = 'icon_dice';
+
+  /// The lists' filter (APP-UX-040): a funnel, drawn by the agent on
+  /// 2026-12-12 in the icons' style until the owner's own exists.
+  static const String filter = 'icon_filter';
   static const String glossary = 'icon_glossary';
   static const String gridNumbers = 'icon_grid_numbers';
   static const String heads = 'icon_heads';

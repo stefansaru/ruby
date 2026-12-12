@@ -597,6 +597,24 @@ Map<String, String Function(Wording)> get screenWords =>
       'bookQuitAsk': (Wording w) => w.bookQuitAsk,
       'yesButton': (Wording w) => w.yesButton,
       'noButton': (Wording w) => w.noButton,
+      // The lists' filter, "Hide grids" and the Recent door (2026-12-12;
+      // APP-UX-040 to APP-UX-042).
+      'filterButton': (Wording w) => w.filterButton,
+      'filterLocation': (Wording w) => w.filterLocation,
+      'filterSize': (Wording w) => w.filterSize,
+      'filterBook': (Wording w) => w.filterBook,
+      'filterEdition': (Wording w) => w.filterEdition,
+      'filterDifficulty': (Wording w) => w.filterDifficulty,
+      'filterClear': (Wording w) => w.filterClear,
+      'filterNoMatch': (Wording w) => w.filterNoMatch,
+      'hideGrids': (Wording w) => w.hideGrids,
+      'recentDoorLabel': (Wording w) => w.recentDoorLabel,
+      'recentDoorLine': (Wording w) => w.recentDoorLine,
+      'recentEmpty': (Wording w) => w.recentEmpty,
+      for (final mode in Mode.values)
+        'bookFilterName ${mode.name}': (Wording w) =>
+            w.bookFilterName(mode.index + 1, mode),
+      'recentLine': (Wording w) => w.recentLine(Mode.christmas, 'workshop'),
       for (final (n, of) in <(int, int)>[(1, 1), (1, 2), (2, 5), (11, 12)])
         'hintStepOf $n of $of': (Wording w) => w.hintStepOf(n, of),
       'objectsHeading': (Wording w) => w.objectsHeading,

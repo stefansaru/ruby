@@ -159,6 +159,9 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-037](app_requirements/ux/APP-UX-037.md) | The Board in Three Levels of Shade: 8% in the Open, 20% Under Half a Roof, 32% Indoors, a Shadow Under Every Wall, and Lamps and Windows That Lift It to the Open Air's Level | UX, Look, Grid, Art | 🟡 Built, not judged on a phone |
 | [APP-UX-038](app_requirements/ux/APP-UX-038.md) | The Board Drawn to the Style Guide: Objects Row by Row and Heads Last, Shadows Shaped and Lit, Reflections on Ice and Water, Floats, Flames, Creatures and Weather, Still With Reduced Motion | UX, Look, Grid, Art, Motion | 🟡 Built, not judged on a phone |
 | [APP-UX-039](app_requirements/ux/APP-UX-039.md) | A Case Named by Its Number, Level and App Code, Never Its Title; "Book Code" During a Case Opens the Book Icon's Card, With "Play a Grid From a Book" | UX, Books, Case screen, Lists, Copy, Navigation | 🟡 Built, not judged on a phone |
+| [APP-UX-040](app_requirements/ux/APP-UX-040.md) | A Filter on Each Mode's List: Location and Size Inside Each Level Tab, and "Hide Grids" | UX, Lists, Modes, Navigation, Persistence, Copy | 🟡 Built, not judged on a phone |
+| [APP-UX-041](app_requirements/ux/APP-UX-041.md) | A Filter on the Book Page: Book, Edition, Difficulty, Location | UX, Books, Lists, Persistence, Copy | 🟡 Built, not judged on a phone |
+| [APP-UX-042](app_requirements/ux/APP-UX-042.md) | A "Recent" Door First on the Main Page: the Last 200 Cases Played in Any Mode | UX, Main page, Navigation, Progression, Persistence, Copy | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

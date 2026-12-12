@@ -3311,3 +3311,26 @@ Owner, 2026-12-12, input/8 and input/10, and the ruling on the next person.
 - Tests: `test/engine/one_square_left_test.dart`, `test/screens/one_square_left_test.dart`,
   `test/gen/cat_water_test.dart`, `test/lang/case_rule_lines_test.dart` and the tests of the
   old lines updated. Pictures: output/scratch/more60/.
+## Filters, "Hide grids" and the Recent door (2026-12-12, worktree agent)
+
+Owner, 2026-12-12 night, TODO "Filters and Recent", with the answers to the multiple choice.
+
+- **Mode lists** (APP-UX-040): the drawn filter icon (`assets/art/ui/icon_filter.png`, an agent
+  draft) with its dot; the sheet (`lib/screens/filter_sheet.dart`) with "Hide grids", Location
+  and Size chips of the level on show, Clear; the filter per mode in `ListFilters`
+  (`filter.<mode>`), the rows keeping their numbers, an empty level's line and Clear. "Hide
+  grids" off: an 80 px board in each row, solved once solved (`CasePicture`, which the Book
+  page's card now uses too).
+- **Book page** (APP-UX-041): the same icon and sheet with Book, Edition, Difficulty,
+  Location; the printed cases it lets through listed as cards (`BookCases.printed`), lazily.
+- **Recent** (APP-UX-042): the first door of the main page, bar and line only; its page
+  (`lib/screens/recent_screen.dart`) lists the last 200 cases played (a piece placed) in any
+  mode, lessons left out, newest first, stored as JSON under `recent.cases`
+  (`lib/services/recent.dart`); `CaseScreen` calls `Recent.note` at the first piece placed.
+- **Words**: twelve new strings in every language (PROPOSED English, agent drafts) and two
+  made of existing words (`bookFilterName`, `recentLine`).
+- **Found on the emulator and fixed**: "Farm" and "Home" stood twice in the Book page's
+  Location (the detectives' and the cats' places of one name): one chip per name now
+  (`placeChoices`). Pictures `output/scratch/more64/`.
+- Tests: `test/screens/filters_recent_test.dart` (13); `doors_test`, `motion_test` and the
+  marked wording updated for the fifth door and the new words.
