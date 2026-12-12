@@ -2115,3 +2115,27 @@ in docs/History.md). Every item named here says what is left.
     i meant": a narrow band (about 0.4 of a square) continuing each edge square's own ground,
     lightly dimmed, no fences or hedges on it, no black frame, the numbers on the paper outside.
     Still release charlie.
+- **Bravo plan (owner, the night of 2026-12-12, going to sleep; multiple choice):** in bravo,
+  besides everything since alpha and tonight's branches: a second UI audit on the emulator
+  (exploratory: modes, levels, features, the kind of faults found today), its safe findings fixed
+  overnight (copy and choices wait for the owner as multiple choice); the walls and borders code,
+  started overnight on its own branch after the audit fixes merge (judged on the phone before it
+  goes in); resume a half-solved case (TODO 81); the 162 minor art faults and the 4 standing
+  drawings that failed; docs, requirements, tests and coverage in sync (stage 4); the architecture
+  and robustness pass (stage 5). Cut: after the owner's phone check, on his word: tag bravo
+  (1.1.0+2), the Play bundle; the books later. Surroundings, History mode, the chair and the pedal
+  boat, the fifteen languages: after bravo.
+- **Filters and Recent (owner, same night):** "Add a filter in each window of the mode (detective
+  mode, cat mode, christmas mode) that shows a filter icon in the same style as the rest of our UI.
+  Please allow filtering by location, difficulty and size. Add a button "Hide grids" that hides
+  (default, currently) the maps. The interface of the modes should be similar to the one with the
+  book. The book page should also have a filter, and allow you to filter by book, edition,
+  difficulty, location similar to how you filter in the modes. ... Perform exploratory testing on
+  this bit too. Ensure it's specified implemented and tested. Also add a history / last played
+  mode at the beginning before the detective mode, that shows you a list of the last played 200
+  games." Answers: the door is named "Recent" (History is the historical mode), first on the main
+  page, the last 200 cases played in any mode, newest first; a pixel filter icon on the bar opens a
+  bottom sheet with chips per field (multi-select) and Clear, a dot on the icon while a filter is
+  on; the level tabs stay in the modes, the filter inside each tab offers location and size (the
+  book page: book, edition, difficulty, location); "Hide grids" on by default; grids shown = a
+  small board picture beside each case's name, as on the book page (solved ones solved).
