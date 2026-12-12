@@ -1633,3 +1633,7 @@ in docs/History.md). Every item named here says what is left.
 - Core coverage 99.03%: gen_render.dart has 2 of 19 lines tested.
 - About 33 old agent worktrees in .claude/worktrees (C: is nearly full): delete with the
   owner's word.
+- Owner 2026-12-12 morning: "yes, fix the board problems and delete the old worktrees.
+  Please think of ways to make the trains two columns wide, because only one makes it
+  hard to distinguish the objects within each car." Board fixes: the list above. Trains
+  two squares wide: options with mockups first, then the owner picks.
