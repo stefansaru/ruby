@@ -1684,3 +1684,6 @@ in docs/History.md). Every item named here says what is left.
   checkout (service) counter with nothing on it but the cash register.
   - Owner, same day: "The paddle boat and the wooden raft can both be kept. Just they need
     some redrawing." (Today's raft drawing is a paddle boat; the pilot drew a log raft.)
+- Owner 2026-12-12: "for your toughest challenges, let's try pixel lab, the free variant,
+  give me a list of 2-3 object prompt files, that i can use to test pixellab". Prompt
+  files in output/pixellab/ (anchor winch, trough, checkout counter); the owner runs them.
