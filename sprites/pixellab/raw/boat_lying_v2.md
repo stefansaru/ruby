@@ -4,10 +4,10 @@ id: boat_lying
 variant: v2
 kind: boat
 group: object
-shows: "an empty wooden rowing boat with a red rim, bow to the right, no oars"
+shows: "a wooden rowing boat lying across, bow right, red rim, one oar visible lying inside"
 matches_name: yes
 canvas: 128x128
-object_box: 108x48
+object_box: 114x57
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: "yes, by code: bobs on the water (floatKinds)"
 casts_shadow: yes
 blank_top: no
-contains: [rowing boat, red rim, thwarts]
+contains: [rowing boat, red rim, thwarts, oars inside]
 contains_other_kinds: []
-issues: [no oars (the prompt asks for two)]
+issues: []
 status: draft
-review: "owner 2026-12-12 (second review, on the earlier file): remove the clutter inside; file redrawn after the second review (the earlier file is in replaced/)"
+review: "owner 2026-12-12, input/9.jpeg and 11.jpeg (TODO.md); drawn by PixelLab create_1_direction_object on 2026-12-12"
 ---
 
-A wooden rowing boat with a red rim and three thwarts, bow to the right, empty inside. It has no oars, though the prompt asked for two resting inside.
+A wooden rowing boat lying across, bow to the right, red rim, a lighter orange-brown wood than v1. Its oars lie inside along the near rim, within the hull; the whole boat fits one row of two squares.

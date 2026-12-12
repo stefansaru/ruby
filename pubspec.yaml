@@ -75,6 +75,8 @@ flutter:
     - assets/art/objects/
     - assets/art/wide/
     - assets/art/tops/
+    # The decor hills drawn on a hills area's floor (docs/ArtStyle.md 22).
+    - assets/art/decor/
     - assets/art/cats/
     - assets/art/christmas/
     # Heads on one template and the looks laid over them (docs/Art.md

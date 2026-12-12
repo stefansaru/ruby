@@ -5355,3 +5355,16 @@ has one drawing (v2 holds a sail, a backpack and an anchor; its edit lost the to
 four pedal boats are set aside as `sprites/pixellab/unused/pedal_boat_as_raft_*.png`, and
 `test/widgets/raft_art_test.dart` fails if the raft's files change or one of them is a pedal
 boat, byte for byte or pixel for pixel.
+
+**The decor hills, the rowing boat and the dune** (owner, 2026-12-12, input/9.jpeg and
+11.jpeg). PixelLab (`create_1_direction_object`, 80 generations): decor hills for the hills
+areas (docs/ArtStyle.md 22), sand 1 x 1 (4), 2 across (2), 2 down (2; one composed from two
+1 x 1 mounds), snow 1 x 1 (3), 2 across (2), 2 down (2, composed); the dune redrawn as a
+tall golden dune without the cactus ("no cactus on a beach"); the rowing boat ("boat")
+redrawn with its two oars inside along its sides, the lying drawings 128 x 64 within one row
+(the old v1's oars reached a square above and below: "it reads as 2x2"), and the standing
+ones to match. Sources in `sprites/pixellab/decor/` and `raw/` with their .md; the old
+files in `sprites/pixellab/replaced/*_2026-12-12b.*`. Laid by
+`py -3 tool/pixellab/install_hills.py` (install_art's `lay`, only these targets).
+**The bicycle** stands a tenth of a square above its square's bottom edge (`kindLift`,
+board_objects.dart; owner, input/10.jpeg: its wheels sat on the edge).

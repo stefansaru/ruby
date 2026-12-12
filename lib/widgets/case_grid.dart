@@ -14,6 +14,7 @@ import '../theme/faces.dart';
 import '../theme/palette.dart';
 import 'area_tabs.dart';
 import 'art.dart';
+import 'board_decor.dart';
 import 'board_ground.dart';
 import 'board_life.dart';
 import 'board_motion.dart';
@@ -650,6 +651,10 @@ class _GridPainter extends CustomPainter {
   /// (`board_ground.dart`; owner, 2026-12-11).
   late final BoardGround _ground = BoardGround(session.c, gridIndex, g, art);
 
+  /// The decor hills of this grid's hills areas (`board_decor.dart`; owner,
+  /// 2026-12-12, input/9.jpeg): on the floor, under every object.
+  late final List<DecorHill> _hills = decorHills(session.c, gridIndex);
+
   /// The station of this grid (GEN-100), or null for any other place.
   late final StationPlan? _station = StationPlan.of(session.c, gridIndex);
 
@@ -1129,6 +1134,9 @@ class _GridPainter extends CustomPainter {
     _ground
       ..paintFloors(canvas, board, carBob)
       ..paintWater(canvas, board, t);
+    // The decor hills on the floor of a hills area, before the objects and
+    // the people (docs/ArtStyle.md 22).
+    if (art != null) paintDecorHills(canvas, _hills, g, art!);
     // The weather on the floors in the open, the ice's glint, and the
     // reflections on ice and water (docs/ArtStyle.md 11), under the lines.
     // A station's rails, its platforms' edges, its buffer stops and its cars'

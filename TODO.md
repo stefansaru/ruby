@@ -2083,3 +2083,18 @@ in docs/History.md). Every item named here says what is left.
     Translations: apply every proposed fix of the audit (es, ro, de, it, fr, pt-PT); the unclear
     ones (pl "pan / pani" for elves and reindeer, de "auf dem Teich / See", pt-PT "na Plataforma
     2") go to ChatGPT and Gemini and change only where both agree.
+- Owner 2026-12-12 (input/8-11.jpeg), the art and board parts (the full entry, with 8 and the
+  others, is on main):
+  - 9: Hills: decor hills drawn on the floor (not clue objects) in three sizes, 1 square, 2
+    across, 2 down, spread over the area by code, a few variants per place; no cactus on a beach.
+  - 10: the bicycle drawn about 10% of a square up from the square's bottom edge.
+  - 11: redraw the rowboat: it reads as 2x2; the oars close to its sides, within its two squares.
+
+  - [x] **Done 2026-12-12 (worktree agent), 9, 10, 11:** decor hills (sand with beach grass on
+    the beach's Hills and the desert's High Dunes, snow on the Sledge Hill; 1 x 1, 2 across, 2
+    down, a few variants each) spread over a hills area's free squares from the case id, drawn
+    on the floor before objects and heads (`board_decor.dart`); the dune object redrawn
+    without its cactus (kept as the clue object, taller and golden); the bicycle a tenth of a
+    square up (`kindLift`); the rowing boat redrawn with its oars inside, one row of two
+    squares. `test/widgets/decor_hills_test.dart`; docs/ArtStyle.md 22, docs/Art.md 13,
+    DoneLog; pictures in output/scratch/more61/. To see on the phone.

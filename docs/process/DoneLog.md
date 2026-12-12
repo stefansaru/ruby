@@ -3154,3 +3154,21 @@ Owner, 2026-12-12, on the phone screenshots input/6.jpeg and 7.jpeg.
   as "walls" before the objects. docs/ArtStyle.md 9. Before and after:
   output/scratch/more57/ (Cats book 1 case 8, the case of 7.jpeg; Cats Normal 25, 49).
 
+
+## "9: Hills", "10: the bicycle", "11: the rowboat" (2026-12-12, worktree agent)
+
+Owner, 2026-12-12, on the phone screenshots input/9.jpeg, 10.jpeg, 11.jpeg.
+
+- **Decor hills:** low soft mounds on the free squares of a hills area (beach Dunes and desert
+  High Dunes: sand with beach grass; Christmas Sledge Hill: snow), 1 x 1, 2 across, 2 down,
+  2 to 4 variants each, spread from the case id (about 30% bare), drawn after the floor and
+  before everything else; not clue objects (`lib/widgets/board_decor.dart`, case_grid.dart).
+  The dune object redrawn without its cactus. docs/ArtStyle.md 22.
+- **The bicycle** a tenth of a square up from its square's bottom edge (`kindLift`,
+  board_objects.dart).
+- **The rowing boat** redrawn: oars inside along its sides; lying 128 x 64 in one row,
+  standing 64 x 128. `tool/pixellab/install_hills.py`, docs/Art.md 13.
+- Tests: `test/widgets/decor_hills_test.dart` (placement deterministic, inside its area, never
+  under an object, no overlap, all sizes used; the drawings' sizes; no green in the dune; the
+  bicycle's lift). PixelLab: 80 generations. Before and after: output/scratch/more61/ (Cats
+  Very easy 7 beach, Cats Very easy 56 canal, Cats Easy 50 farm pond, and others).

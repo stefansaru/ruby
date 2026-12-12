@@ -2,12 +2,12 @@
 file: raw/boat_standing_v2.png
 id: boat_standing
 variant: v2
-kind: "boat"
+kind: boat
 group: object
-shows: "a wooden rowing boat seen from above, bow pointing down, red trim, no oars"
+shows: "a wooden rowing boat standing down a column, bow down, red rim, two oars lying lengthwise inside"
 matches_name: yes
 canvas: 128x128
-object_box: 59x113
+object_box: 50x112
 squares: 2
 orientation: standing
 front_on: yes
@@ -19,14 +19,14 @@ floors: [water, concrete]
 occupancy: sit
 tall: no
 emits_light: no
-animated: "yes (by code: a BoardLife moving kind; no drawn frames for this set)"
+animated: "yes, by code: bobs on the water (floatKinds)"
 casts_shadow: yes
 blank_top: no
-contains: ["wooden hull", "red rim", "two thwarts", "planked floor"]
+contains: [rowing boat, red rim, two oars inside]
 contains_other_kinds: []
-issues: ["no oars: the prompt asks for exactly two (wrong count)"]
+issues: []
 status: draft
-review: ""
+review: "owner 2026-12-12, input/9.jpeg and 11.jpeg (TODO.md); drawn by PixelLab create_1_direction_object on 2026-12-12"
 ---
 
-A wider wooden rowing boat lying down a column, red rim, two plank seats and a planked floor, the bow pointing down. Empty: the two oars are missing.
+A wooden rowing boat standing down its column, bow down, red rim, two oars lying lengthwise on its floor. It fits one column of two squares.
