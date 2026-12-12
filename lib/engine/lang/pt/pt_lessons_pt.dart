@@ -277,7 +277,7 @@ const Map<String, String> ptptLessons = <String, String>{
   // ChatGPT + Gemini (second opinion), 2026-12-06 (Gemini's text): the
   // plant blocks a square, not the row.
       '{E:S} estava na [[grid|grelha]] do Andar de Cima, na coluna 2. A linha 2 é {D:de} e uma planta em vaso bloqueia o quadrado da linha 3.',
-  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Landing.':
+  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} on the Landing.':
       'O Andar de Cima tem duas [[area|áreas]]. {D:S} estava no Quarto, por isso só {E} estava com {V} no Patamar.',
   // ---- lesson-11 ----
   '{D} was on a garden bench. There is one.':

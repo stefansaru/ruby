@@ -221,6 +221,19 @@ mixin RoCommon on WordingBase, RoNames {
 
   String gridName(CaseDef c, int g) => name(NameKind.grid, c.grids[g].label);
 
+  /// " de la parter", " din vagoanele din față": where a line of grid [g]
+  /// is, after the line (owner, 2026-12-12, the gameplay audit C-33; "de pe
+  /// grila Parter" until then).
+  String gridFrom(CaseDef c, int g) {
+    final (prep, words) = gridAt(c, g);
+    return ' ${roGridFrom(prep)} $words';
+  }
+
+  /// The preposition and the words of grid [g] ([roGridAt]); a grid no
+  /// table has is "pe grila" and its name as written.
+  (String, String) gridAt(CaseDef c, int g) =>
+      roGridAt[c.grids[g].label] ?? ('pe', 'grila ${gridName(c, g)}');
+
   @override
   String squareName(int col, int row) => 'coloana ${col + 1}, rândul ${row + 1}';
 
@@ -346,7 +359,11 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         return '$be pe **${term('rowcol', 'coloana ${col + 1}')}**'
             '${two ? ' a ${term('twogrids', 'grilei')} ${plural ? 'lor' : 'sale'}' : ''}';
       case InGrid(:final grid):
-        return '$be pe ${term('twogrids', 'grila')} **${gridName(c, grid)}**';
+        // "Era la **parter**", "Era în **vagoanele din față**" (owner,
+        // 2026-12-12, the gameplay audit C-33; "Era pe grila **Parter**"
+        // until then). The preposition links the glossary's two grids.
+        final (prep, words) = gridAt(c, grid);
+        return '$be ${term('twogrids', prep)} **$words**';
       case OnBorder():
         return '$be pe **${term('edge', 'marginea')}** ${term('grid', 'grilei')}';
       case GridCorner():
@@ -633,7 +650,7 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
     if (c.isFull) {
       for (var g = 0; g < c.grids.length; g++) {
         final grid = c.grids[g];
-        final where = c.grids.length > 1 ? ' de pe grila ${gridName(c, g)}' : '';
+        final where = c.grids.length > 1 ? gridFrom(c, g) : '';
         if (grid.rows > grid.cols) {
           final n = grid.rows - grid.cols;
           out.add(

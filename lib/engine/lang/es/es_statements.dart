@@ -682,9 +682,11 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
     return switch (form) {
       ClimbForm.every => 'Los gatos pueden subirse a cualquier objeto.',
       // "a todo" (owner, 2026-12-09, R17: the pigs are no object).
+      // "excepto al seto", the "a" said again (owner, 2026-12-12, the
+      // gameplay audit C-28; "excepto el seto" until then).
       ClimbForm.except =>
-        'Los gatos pueden subirse a todo, '
-            'excepto ${objectIn(c, kinds.single, _theObject(c, kinds.single))}.',
+        'Los gatos pueden subirse a todo, excepto '
+            '${objectIn(c, kinds.single, '${ruleNoun(c, kinds.single).al} ${ruleNoun(c, kinds.single).word}')}.',
       ClimbForm.list => _climbList(c, kinds),
     };
   }

@@ -2347,3 +2347,13 @@ to flutter_soloud now"; docs/Sound.md section 7):
 - **The narrow salt and pepper** (`tops/narrow_salt_pepper`, a white and a brown shaker drawn
   by hand on 2026-12-12, then PixelLab's drawing of two cups under that name) is the coffees
   since that day.
+- 2026-12-09 to 2026-12-12 (APP-UX-017, R25 a): a list row dropped its "· 5 characters"
+  count only when its whole line did not fit its width, and a tile showed the count under
+  the place. Ended 2026-12-12 (owner, the gameplay audit A-16): the count is dropped
+  everywhere, as some rows kept it and others did not.
+- Until 2026-12-12 (owner's answers on the gameplay audit): English "in the Bus Stop",
+  "in the Roofs", "in the Landing", "in the Canal Side", "in the Boulevard / Avenue", "in
+  the Base Station", "in the Fire Circle", "the Parcels", the object "steps", en-US
+  "canteen counter", the card line "People can stand on it.", the hint "Clue:", "Column 4
+  of the Downstairs", "Frosty doesn't go in the Bakery, never on the toboggan." Their
+  successors in docs/features/Translation.md, "The owner's answers on the gameplay audit".

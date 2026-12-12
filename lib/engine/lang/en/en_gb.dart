@@ -126,6 +126,10 @@ const Map<String, String> enObjects = <String, String>{
   // named "reading lamp" (2026-12-11) so that its name holds no other
   // object's name, nearly every place having a "table" (GEN-069).
   // Proposed copy.
+  // "stairs" (owner, 2026-12-12, the gameplay audit C-05): "steps" was
+  // also the distance word ("9 steps from Hugo") in a case with the
+  // object. The id stays "steps", as the art's and every case's.
+  'steps': 'stairs',
 };
 
 /// Areas (`NameKind.area`) whose name is not their key (problem 80;
@@ -174,6 +178,9 @@ const Map<String, String> enAreas = <String, String>{
   // The Flower Market's cobbled paths between the stalls (owner,
   // 2026-12-06, on the name review of that day); one is "on" them.
   'Flower Rows': 'Flower Paths',
+  // "in the Parcels Office" (owner, 2026-12-12, the gameplay audit C-11:
+  // "the Parcels" is no place noun).
+  'Parcels': 'Parcels Office',
 };
 
 /// Places (`NameKind.place`) whose name is not their id with a capital:

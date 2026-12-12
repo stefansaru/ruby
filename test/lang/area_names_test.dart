@@ -315,6 +315,10 @@ approvedOverlaps = <String, Map<String, String>>{
   'en-US': <String, String>{
     ..._gardenBenches,
     ..._kitchenCorners,
+    // en-US "Cafeteria / cafeteria counter" (owner, 2026-12-12, the
+    // gameplay audit C-14).
+    'school|Canteen / canteen counter': _canteenCounter,
+    'school_xmas|Canteen / canteen counter': _canteenCounter,
     'hotel|Bar / bar counter':
         'a bar has a bar counter (room audit, owner 2026-12-05)',
     'flowers|Flower Rows / flower bed':
@@ -421,6 +425,9 @@ approvedOverlaps = <String, Map<String, String>>{
   },
   'ro': <String, String>{
     'catcafe|Garden / garden bench': _gardenBench,
+    // "tejghea de bucătărie", as the English gained "kitchen" (owner,
+    // 2026-12-12, the gameplay audit C-34).
+    ..._kitchenCorners,
     'flowers|Tulip Beds / garden bench': _gardenBench,
     'museum|Garden / garden bench': _gardenBench,
     'park|Rose Garden / garden bench': _gardenBench,
@@ -450,7 +457,6 @@ approvedOverlaps = <String, Map<String, String>>{
     // lectură" and "pe banca de colț" tell them apart.
     'catcafe|Reading Nook / corner bench': _readingCorner,
     'catcafe|Reading Nook / corner cafe counter': _readingCorner,
-    'catcafe|Reading Nook / kitchen corner counter': _readingCorner,
     // "Alei cu flori" (owner, 2026-12-08, row 27): the paths keep their
     // flowers, as English lists Flower Rows / flower bed.
     'flowers|Flower Rows / flower bed':
@@ -603,6 +609,13 @@ differentWords = <String, Map<String, String>>{
   },
   'pt-PT': <String, String>{
     'beach|Sea / rock pool': '"mar" and "maré": two words',
+    // "Cais" (owner, 2026-12-12, the gameplay audit C-55).
+    'snowtrain|Platform 1 / cardboard box': '"cais" and "caixa": two words',
+    'snowtrain|Platform 2 / cardboard box': '"cais" and "caixa": two words',
+    'snowtrain|Platform 3 / cardboard box': '"cais" and "caixa": two words',
+    'train|Platform 1 / cardboard box': '"cais" and "caixa": two words',
+    'train|Platform 2 / cardboard box': '"cais" and "caixa": two words',
+    'train|Platform 3 / cardboard box': '"cais" and "caixa": two words',
     'farm_cat|Field / bed': '"campo" and "cama": two words',
     'farm_cat|Yard / duck': '"pátio" and "pato": two words',
     'farm|Field / bed': '"campo" and "cama": two words',

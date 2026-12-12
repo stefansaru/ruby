@@ -524,7 +524,7 @@ const Map<String, String> ptbrLessons = <String, String>{
       'O Andar de Baixo está cheio: três linhas, três {ones}. No Andar de Cima, sobram a linha 3 e a coluna 1.',
   'Another area':
       'Outra área',
-  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Landing.':
+  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} on the Landing.':
       'O Andar de Cima tem duas [[area|áreas]]. {D:S} estava no Quarto, então só {E} estava com {V} no Patamar.',
   // ---- lesson-11 ----
   'Looking and Steps':

@@ -583,6 +583,8 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
     'piano',
     'Paris',
     'Hotel',
+    // Portugal's Bistro (owner, 2026-12-12, the gameplay audit C-54).
+    'Bistro',
     'Diagonal',
     'Suite',
   };

@@ -275,7 +275,8 @@ void main() {
         'People can be inside it, in the front or the back.',
       ]);
       expect(en.objectUseLines(c, stool, Mode.detective), <String>[
-        'People can stand on it.',
+        // "be on it", not "stand" (owner, 2026-12-12, the gameplay audit A-06).
+        'People can be on it.',
       ]);
       expect(en.objectUseLines(c, table, Mode.detective), <String>[
         'Nobody can be here.',
@@ -343,7 +344,8 @@ void main() {
     const none = Barred(BarredRule.animals, <int>[0], <int>[0]);
     expect(
       stripLinks(en.barredRule(c, none, Mode.christmas)),
-      "Reindeer don't go in the Kitchen.",
+      // Owner, 2026-12-12 (the gameplay audit C-21): "never goes".
+      'Reindeer never go in the Kitchen.',
     );
     expect(
       en.modeRules(Mode.christmas)[1].$1,

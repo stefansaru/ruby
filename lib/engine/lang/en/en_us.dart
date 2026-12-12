@@ -40,6 +40,9 @@ const Map<String, String> usObjects = <String, String>{
   // The counters of Set A (owner, 2026-12-12): an American shop has a
   // checkout counter, not a till. Proposed copy.
   'till counter': 'checkout counter',
+  // The counter of the Cafeteria (owner, 2026-12-12, the gameplay audit
+  // C-14): the owner's pair "Canteen / canteen counter" kept in American.
+  'canteen counter': 'cafeteria counter',
   'vanity unit': 'vanity',
   'sweet jar shelf': 'candy jar rack',
 };

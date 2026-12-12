@@ -240,24 +240,34 @@ void main() {
       expect(packLineParts('no dot'), ('no dot', ''));
     });
 
-    testWidgets('APP-UX-017 drops its count only when the whole line does '
-        'not fit', (tester) async {
-      const line = 'School at Christmas  ·  6x6  ·  5 characters';
+    testWidgets('APP-UX-017 a row never says the count of people, wide or '
+        'narrow; a line too wide is drawn smaller', (tester) async {
       Future<void> at(double width) => tester.pumpWidget(
         MaterialApp(
           home: Material(
             child: Center(
-              child: SizedBox(width: width, child: const PackLine(line)),
+              child: SizedBox(
+                width: width,
+                child: Builder(
+                  builder: (context) => PackLine(
+                    packLineWithoutCount(
+                      words.packLine('school_xmas', '6x6', 5, Mode.christmas),
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
         ),
       );
-      await at(2000);
-      expect(find.text(line), findsOneWidget);
-      expect(find.byKey(const ValueKey<String>('pack-line-whole')), findsOne);
-      await at(200);
-      expect(find.text('School at Christmas  ·  6x6'), findsOneWidget);
-      expect(find.byKey(const ValueKey<String>('pack-line-short')), findsOne);
+      for (final width in <double>[2000, 120]) {
+        await at(width);
+        final text = tester.widget<Text>(
+          find.byKey(const ValueKey<String>('pack-line')),
+        );
+        expect(text.data, 'School at Christmas  ·  6x6', reason: '$width');
+        expect(text.data, isNot(contains('characters')));
+      }
     });
   });
 

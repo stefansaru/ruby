@@ -96,10 +96,13 @@ String tierLabel(Tier tier) => words.tierLabel(tier);
 
 /// [line], a list row's line ([Wording.packLine]: "School at Christmas ·
 /// 6x6 · 5 characters"), without its count, the part after its last dot:
-/// "School at Christmas · 6x6". What a row says when the whole line does
-/// not fit its width (owner, 2026-12-09, R25 a: "drop '· 5 characters'
-/// from a list row when it does not fit"). Every language ends its line
-/// with the count after a dot (as [Wording.bookCast] reads it too).
+/// "School at Christmas · 6x6". What every row and tile of a list says
+/// since 2026-12-12 (owner, the gameplay audit A-16: "the case list drops
+/// the 'N characters' count everywhere"); until then what a row said when
+/// the whole line did not fit its width (owner, 2026-12-09, R25 a: "drop
+/// '· 5 characters' from a list row when it does not fit"). Every language
+/// ends its line with the count after a dot (as [Wording.bookCast] reads it
+/// too).
 String packLineWithoutCount(String line) {
   final at = line.lastIndexOf('·');
   return at < 0 ? line : line.substring(0, at).trimRight();

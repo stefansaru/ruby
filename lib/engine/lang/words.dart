@@ -583,7 +583,7 @@ abstract class Wording {
   /// Detective: "People can be inside it, in the front or the back." (a
   /// vehicle of two squares; "the front, the middle or the back" of three),
   /// "People can only be on the seat at the back." (the tractor), "People
-  /// can stand on it." (one sits on it), "Nobody can be here." (it
+  /// can be on it." (one sits on it), "Nobody can be here." (it
   /// blocks). Cats: "Cats can sit on top of it." for a vehicle and a kind
   /// of [CaseDef.climb]. Christmas: as the detective's with "Characters", and
   /// "Reindeer and Frosty can't be here." on a vehicle a rule of the case

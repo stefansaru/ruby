@@ -182,7 +182,8 @@ mixin FrUi on WordingBase, FrCommon {
       // Where one may be, not getting in: the English "can be in it"
       // (ChatGPT review, 2026-12-07; « se mettre dedans » until then).
       ObjectUse.getIn => '$who peuvent être dedans.',
-      ObjectUse.standOn => '$who peuvent se tenir dessus.',
+      // "can be on it", not "stand" (owner, 2026-12-12, the gameplay audit A-06).
+      ObjectUse.standOn => '$who peuvent être dessus.',
       ObjectUse.standBehind => '$who peuvent se tenir derrière.',
       ObjectUse.nobody => 'Personne ne peut être ici.',
       // A kind a cat is in says so here too: a cardboard box the case lets

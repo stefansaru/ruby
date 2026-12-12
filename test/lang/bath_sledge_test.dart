@@ -74,13 +74,14 @@ void main() {
       final few = parseCase(cabin('barred animals B A off s'));
       expect(
         stripLinks(en.barredRule(few, few.barred.single, Mode.christmas)),
-        "Reindeer don't go in the Parlour.",
+        // Owner, 2026-12-12 (the gameplay audit C-21): "never go".
+        'Reindeer never go in the Parlour.',
       );
       // Open area: the sleigh is named, "pe sanie" (problem 119).
       final open = parseCase(cabin('barred animals B C off s'));
       expect(
         stripLinks(en.barredRule(open, open.barred.single, Mode.christmas)),
-        "Reindeer don't go in the Kitchen, never on the sleigh.",
+        'Reindeer never go in the Kitchen or on the sleigh.',
       );
       expect(
         stripLinks(ro.barredRule(open, open.barred.single, Mode.christmas)),

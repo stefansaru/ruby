@@ -229,7 +229,8 @@ victim V Vera f
       );
       expect(
         say(LogicStep(Technique.counting, clue: 1)),
-        startsWith('Clue: Counting the ruby, exactly **2**'),
+        // "Statement:" (owner, 2026-12-12, the gameplay audit C-19).
+        startsWith('Statement: Counting the ruby, exactly **2**'),
       );
       expect(
         say(LogicStep(Technique.pair, clue: noTouchRule)),

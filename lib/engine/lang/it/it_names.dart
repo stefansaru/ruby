@@ -640,7 +640,8 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Hall': ItNoun.m('Ingresso'),
   // The upstairs twin of the Hall (night of 2026-12-10, GEN-090); an agent
   // draft for the native readers (TODO 142).
-  'Landing': ItNoun.m('Pianerottolo'),
+  // "sul Pianerottolo" (owner, 2026-12-12, the gameplay audit C-47).
+  'Landing': ItNoun.m('Pianerottolo', prep: 'su'),
   // The assembly hall of both schools (owner, 2026-12-06: long benches in
   // rows, the piano in the Christmas one).
   'school|Hall': ItNoun.f('Aula magna'),
@@ -667,7 +668,8 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Lawn': ItNoun.m('Prato', prep: 'su'),
   'Library': ItNoun.f('Biblioteca'),
   'Living Room': ItNoun.m('Salotto'),
-  'Loading Bay': ItNoun.f('Banchina'),
+  // "sulla Banchina" (owner, 2026-12-12, the gameplay audit C-48).
+  'Loading Bay': ItNoun.f('Banchina', prep: 'su'),
   'Lobby': ItNoun.m('Atrio'),
   'Lounge': ItNoun.m('Soggiorno'),
   'Luggage Car': ItNoun.m('Bagagliaio'),
@@ -773,7 +775,9 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Station': ItNoun.f('Stazione'),
   'Station Hall': ItNoun.f('Stazione'),
   'Store Room': ItNoun.m('Ripostiglio'),
-  'Street': ItNoun.f('Strada'),
+  // "in Strada", the idiom, as "in Plancia" (owner, 2026-12-12, the
+  // gameplay audit C-50; "nella Strada" until then).
+  'Street': ItNoun.f('Strada', bare: true),
   'Study': ItNoun.m('Studio'),
   'Suite': ItNoun.f('Suite'),
   'Summit': ItNoun.f('Vetta', prep: 'su'),

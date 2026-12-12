@@ -111,7 +111,8 @@ mixin EnUi on WordingBase, EnCommon {
         '$who can be inside it, in the front, the middle or the back.',
       ObjectUse.tractorSeat => '$who can only be on the seat at the back.',
       ObjectUse.getIn => '$who can be in it.',
-      ObjectUse.standOn => '$who can stand on it.',
+      // "can be on it", not "stand" (owner, 2026-12-12, the gameplay audit A-06).
+      ObjectUse.standOn => '$who can be on it.',
       ObjectUse.standBehind => '$who can stand behind it.',
       ObjectUse.nobody => 'Nobody can be here.',
       // A kind a cat is in says so (owner, 2026-12-08, the walkthrough of

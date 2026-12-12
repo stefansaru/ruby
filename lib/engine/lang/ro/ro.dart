@@ -20,7 +20,7 @@
 /// | square | căsuță (căsuța, căsuțe) | what Romanian Sudoku and crossword players call a cell; "pătrat" is the shape, "pătrățel" is a notebook's |
 /// | row | rând (rândul 3) | "pe rândul 3" |
 /// | column | coloană (coloana 2) | "pe coloana 2"; a square is "coloana 2, rândul 3" |
-/// | grid | grilă | "pe grila **Etaj**" |
+/// | grid | grilă | "la **etaj**" (2026-12-12) |
 /// | area | zonă | not "cameră": the Sea and the Street are areas too |
 /// | object | obiect | |
 /// | in (an area) | în; pe, la, printre for some areas | each area keeps its preposition |

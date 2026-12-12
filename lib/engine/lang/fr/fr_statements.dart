@@ -34,6 +34,11 @@ import '../../story.dart';
 import '../base.dart';
 import 'fr_names.dart';
 
+/// The vehicles the Christmas rule keeps one "sur", as the sledge: "jamais
+/// sur la luge ni sur la luge en bois" (owner, 2026-12-12, the gameplay
+/// audit C-41: "ni dans la luge en bois" until then).
+const Set<String> frOnVehicles = <String>{'toboggan'};
+
 /// The objects one is "dans" and not "sur": "dans un **arbre**" (owner,
 /// 2026-12-04, GEN-070; English `enInKinds`). Only a cat can be on them,
 /// so only a Cats sentence says it. Agent draft (TODO 142).
@@ -829,7 +834,7 @@ mixin FrStatements on WordingBase, FrCommon {
         objectIn(
           c,
           k,
-          '${frInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, Mode.christmas) ? 'dans' : 'sur'} ${_theObject(c, k)}',
+          '${!frOnVehicles.contains(c.kinds[k].name) && (frInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, Mode.christmas)) ? 'dans' : 'sur'} ${_theObject(c, k)}',
         ),
     ];
     final never = kinds.isEmpty ? '' : ', jamais ${kinds.join(' ni ')}';

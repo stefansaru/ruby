@@ -34,6 +34,9 @@ const Set<String> enPlurals = <String>{
   'reeds', 'mail bags', //
   // The new26 objects (2026-12-05).
   'larder shelves', 'bean sacks', 'spice sacks',
+  // The steps' English name since 2026-12-12 (owner, the gameplay audit
+  // C-05): "some stairs", never "a stairs".
+  'stairs',
 };
 
 /// The English plurals [enPlural]'s endings cannot make: an irregular word, a name
@@ -72,14 +75,18 @@ const Set<String> enOnAreas = <String>{
   // On the ice of the frozen stream (GEN-094, 2026-12-11).
   'Frozen Stream',
   // Problem 80 (2026-12-04): on the Pavement; the Ski Lift, now the Base
-  // Station, is an area one is "in". The Campsite moved to [enAtAreas] on
-  // 2026-12-08.
+  // Station, is an area one is "at" since 2026-12-12 ([enAtAreas]). The
+  // Campsite moved to [enAtAreas] on 2026-12-08.
   'Kiosk Corner',
   // Problem 108 (owner, 2026-12-05): the Fire Escape became the Balcony,
   // which one is "on", as in every other language ("pe balcon").
   'Balcony',
   // The Flower Paths (shown so since 2026-12-06, owner): on a path.
   'Flower Rows',
+  // The owner's answers on the gameplay audit (2026-12-12, C-04, C-06,
+  // C-07, C-08): "on the Roofs", "on the Landing", "on the Canal Side",
+  // "on the Boulevard", "on the Avenue" ("in" until then).
+  'Roofs', 'Landing', 'Canal Side', 'Boulevard', 'Avenue',
 };
 
 /// The areas one is "at": "at the **Campsite**" (owner, 2026-12-08, the
@@ -89,8 +96,13 @@ const Set<String> enOnAreas = <String>{
 /// The station's platforms too (owner, 2026-12-12: "He was in the
 /// Platform 2" is wrong; ruled "at Platform 2"), with no "the"
 /// ([enBareAreas]).
+/// The owner's answers on the gameplay audit (2026-12-12, C-03, C-09,
+/// C-10): "at the Bus Stop", "at the Base Station" (the Ski Lift's shown
+/// name), "at the Fire Circle" (the Fire Ring's); "in" until then. The
+/// Forecourt, the Sand and the Market keep "in" (owner, C-15).
 const Set<String> enAtAreas = <String>{
   'Tents', 'Campsite', 'Platform 1', 'Platform 2', 'Platform 3', //
+  'Bus Stop', 'Ski Lift', 'Fire Ring',
 };
 
 /// The areas English names with no "the": "in **First Class**" (owner,
@@ -117,6 +129,31 @@ String enAreaPrep(String key) => enAtAreas.contains(key)
 
 /// "the " before the area keyed [key], or nothing ([enBareAreas]).
 String enAreaThe(String key) => enBareAreas.contains(key) ? '' : 'the ';
+
+/// The grids English names as a word of place with no "the":
+/// "**Column 4** downstairs" (owner, 2026-12-12, the gameplay audit C-20;
+/// "Column 4 of the Downstairs" until then).
+const Set<String> enGridAdverbs = <String>{
+  'Downstairs',
+  'Upstairs',
+  'Downtown',
+};
+
+/// The last words of the grids one is "on": "on the Ground Floor", "on
+/// the Upper Deck", "on the Left Bank".
+const Set<String> enOnGridWords = <String>{
+  'Floor', 'Floors', 'Deck', 'Bank', 'Shore', 'Slope', 'Side', 'Beach', //
+  'Level', 'Roofs', 'Hillside', 'Lakeside',
+};
+
+/// Where in the grid shown as [name] a line or a square is, after the
+/// line: " downstairs", " on the Ground Floor", " in the Old Town"
+/// (owner, 2026-12-12, the gameplay audit C-20: "Column 4 downstairs").
+String enGridWhere(String name) {
+  if (enGridAdverbs.contains(name)) return ' ${name.toLowerCase()}';
+  final last = name.split(' ').last;
+  return enOnGridWords.contains(last) ? ' on the $name' : ' in the $name';
+}
 
 /// The objects one is "in" and not "on": "She was in a **tree**" (owner,
 /// 2026-12-04, GEN-070: "Yes, these six"). Only a cat can be on these
@@ -602,7 +639,7 @@ mixin EnStatements on WordingBase, EnCommon {
     if (c.isFull) {
       for (var g = 0; g < c.grids.length; g++) {
         final grid = c.grids[g];
-        final where = c.grids.length > 1 ? ' in the ${gridName(c, g)}' : '';
+        final where = c.grids.length > 1 ? enGridWhere(gridName(c, g)) : '';
         // "1 column stays empty", "2 columns stay empty" (2026-12-02).
         String empty(int n, String line) => n == 1
             ? '**1** $line$where stays empty.'
@@ -745,16 +782,17 @@ mixin EnStatements on WordingBase, EnCommon {
     ];
     final never = kinds.isEmpty ? '' : ', never ${places(kinds, 'or')}';
     String say(String who, {required bool one}) {
-      if (areas.isEmpty) {
-        // Kept off objects only: "Reindeer never go on the chair."
-        return '$who never ${one ? 'goes' : 'go'} ${places(kinds, 'or')}.';
-      }
-      if (line.only) {
+      if (line.only && areas.isNotEmpty) {
         return '$who ${one ? 'stays' : 'stay'} only '
             '${places(areas, 'and')}$never.';
       }
-      return "$who ${one ? "doesn't" : "don't"} go "
-          '${places(areas, 'or')}$never.';
+      // The areas and the objects in one list: "Frosty never goes in the
+      // Bakery or on the toboggan." (owner, 2026-12-12, the gameplay audit
+      // C-21; "Frosty doesn't go in the Bakery, never on the toboggan."
+      // until then). Kept off objects only: "Reindeer never go on the
+      // chair."
+      return '$who never ${one ? 'goes' : 'go'} '
+          '${places(<(String, String)>[...areas, ...kinds], 'or')}.';
     }
 
     return switch (rule.rule) {

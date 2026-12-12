@@ -13,6 +13,7 @@ import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/exact_solver.dart';
+import 'package:ruby/engine/lang/en/en_statements.dart' show enGridWhere;
 import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/wording.dart';
@@ -192,7 +193,14 @@ void main() {
     final text = describeStep(c, s);
     expect(text, contains('free square'));
     // With two grids the line is named with its grid.
-    expect(text, contains(' of the '));
+    // "Row 4 on the Ground Floor", "Column 2 downstairs" (owner,
+    // 2026-12-12, the gameplay audit C-20).
+    expect(
+      text,
+      contains(
+        '**${enGridWhere(words.name(NameKind.grid, c.grids[grid].label))} ',
+      ),
+    );
   });
 
   test('GEN-013 one free square never rules out a square an answer uses: '

@@ -268,7 +268,8 @@ mixin PlUi on WordingBase, PlNames {
       // "w wannie", the place said (2026-12-07, open rows; "w środku"
       // until then).
       ObjectUse.getIn => '$who mogą być $inIt.',
-      ObjectUse.standOn => '$who mogą $onIt stać.',
+      // "can be on it", not "stand" (owner, 2026-12-12, the gameplay audit A-06).
+      ObjectUse.standOn => '$who mogą być $onIt.',
       // Agent draft (TODO 142).
       ObjectUse.standBehind => '$who mogą $behindIt stać.',
       ObjectUse.nobody => 'Nikt nie może tu być.',

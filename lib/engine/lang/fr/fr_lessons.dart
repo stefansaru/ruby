@@ -518,7 +518,7 @@ const Map<String, String> frLessons = <String, String>{
       "Le Rez-de-chaussée est plein : trois lignes, trois {ones}. À l'Étage, il reste la ligne 3 et la colonne 1.",
   'Another area':
       "Une autre zone",
-  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Landing.':
+  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} on the Landing.':
       // "seul avec" kept together (ChatGPT + Gemini (second opinion), 2026-12-06).
       "L'Étage a deux [[area|zones]]. {D} était dans la Chambre. Sur le Palier, {E} était seul{E:e} avec {V}.",
   // ---- lesson-11 ----

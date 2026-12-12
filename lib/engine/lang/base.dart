@@ -68,7 +68,7 @@ enum ObjectUse {
   /// "People can only be on the seat at the back." (the tractor, V2).
   tractorSeat,
 
-  /// "People can stand on it."
+  /// "People can be on it." (owner, 2026-12-12; "stand on it" until then)
   standOn,
 
   /// "People can stand behind it." (a counter where staff stand,

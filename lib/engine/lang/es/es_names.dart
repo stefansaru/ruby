@@ -586,7 +586,9 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Evidence Room': EsNoun.f('Sala de pruebas'),
   'Field': EsNoun.m('Campo'),
   'Fir Forest': EsNoun.m('Abetal'),
-  'Fire Ring': EsNoun.f('Fogata'),
+  // Not "Fogata", the fire itself: "en la Fogata" read as standing in the
+  // fire (owner, 2026-12-12, the gameplay audit C-26).
+  'Fire Ring': EsNoun.m('Círculo del fuego'),
   'First Class': EsNoun.bare('1.ª clase', fem: true),
   'Fishing Hut': EsNoun.f('Caseta'),
   'Flat 1': EsNoun.m('Piso 1'),
@@ -641,7 +643,9 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   // for an area, so no name holds it; no article ("en Carga"), as
   // "Envoltorios" and "Descanso" in the same workshop. "Zona de carga"
   // until then.
-  'Loading Bay': EsNoun.bare('Carga', fem: true),
+  // "en el Muelle de carga" (owner, 2026-12-12, the gameplay audit C-25:
+  // "en Carga" is no place noun; "Carga" from 2026-12-06 until then).
+  'Loading Bay': EsNoun.m('Muelle de carga'),
   'Lobby': EsNoun.m('Vestíbulo'),
   'Lounge': EsNoun.f('Sala de estar'),
   'Luggage Car': EsNoun.m('Furgón'),

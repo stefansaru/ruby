@@ -90,9 +90,15 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
     // 2026-12-07, problems 109 and 110).
     // "Le **Père Noël** a trouvé ..." (owner, 2026-12-06 (review
     // walkthrough), [frNameArticle]).
+    // Two "dans" in a row take a comma: "dans la boîte, dans la Cuisine"
+    // (owner, 2026-12-12, the gameplay audit C-40).
+    final where = inAreaPlain(c, at.area);
+    if (on.startsWith('dans ') && where.startsWith('dans ')) {
+      on = '${on.trimRight()}, ';
+    }
     return frTypo(
       '${frNameArticle(taker, first: true)}**$taker** ${f.did} '
-      '${f.noun.theWord} $on${inAreaPlain(c, at.area)}.',
+      '${f.noun.theWord} $on$where.',
     );
   }
 
