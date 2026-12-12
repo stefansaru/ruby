@@ -7,7 +7,7 @@ group: object
 shows: "a wooden clothes rack with four hoodies, a scarf, a bag and two pairs of shoes on its base"
 matches_name: yes
 canvas: 128x128
-object_box: 107x90
+object_box: 105x90
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["wooden frame", "brass rail", "four hoodies (orange, navy, teal, red)", "scarf on the left post", "bag on the right post", "two pairs of shoes on the base shelf"]
+contains: ["wooden clothes rack", "coats on hangers", "base shelf"]
 contains_other_kinds: []
-issues: ["two pairs of shoes on the base, a bag and a scarf hung on the posts (props)"]
+issues: []
 status: draft
 review: ""
 ---
 
 A wooden rack with a brass rail and a low shelf base, front-on: four patterned hoodies on hangers, a scarf over the left post, a leather bag on the right post, and two pairs of shoes on the base.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the shoes from the base, the bag and the scarf hanging on the posts; only the coats on hangers; keep the rack exactly as it is"); the rest of the drawing kept. Enclosed transparent area after the edit: 17% (glass or gaps by nature, checked by eye). The old picture is replaced/clothes_rack_lying_v2_r7.png.

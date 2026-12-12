@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["snow heap", "two bare twigs"]
+contains: ["snow pile"]
 contains_other_kinds: []
-issues: ["two twigs poke out (small props)"]
+issues: []
 status: draft
 review: ""
 ---
 
 A lumpy white heap of snow with pale blue shading and two small bare twigs sticking out of it.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the two small dark twigs poking out of the snow; plain snow there; keep the snow pile exactly as it is"); the rest of the drawing kept. The old picture is replaced/snow_pile_v1_r7.png.

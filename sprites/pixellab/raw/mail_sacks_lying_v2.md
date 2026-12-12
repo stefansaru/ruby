@@ -7,7 +7,7 @@ group: object
 shows: "a green metal trolley under a canvas cover with mail sacks and parcels on two shelves"
 matches_name: yes
 canvas: 128x128
-object_box: 117x109
+object_box: 116x90
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["green metal frame", "canvas canopy", "mail sacks", parcels, castors]
+contains: ["green metal cart with two shelves", "mail sacks", "parcels"]
 contains_other_kinds: []
-issues: ["almost square (117 x 109)", "a canvas canopy over the top, not asked"]
+issues: []
 status: draft
 review: ""
 ---
 
 A dark green wheeled trolley with a beige canvas cover draped over the top, two shelves of striped and plain mail sacks and labelled parcels.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the canvas canopy over the top of the cart; the cart ends at its top shelf; keep the sacks and parcels and the cart exactly as they are"); the rest of the drawing kept. Enclosed transparent area after the edit: 4% (glass or gaps by nature, checked by eye). The old picture is replaced/mail_sacks_lying_v2_r7.png.

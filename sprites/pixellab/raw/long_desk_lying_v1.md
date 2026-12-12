@@ -4,7 +4,7 @@ id: long_desk_lying
 variant: v1
 kind: "long desk"
 group: object
-shows: "a wooden office desk with an old monitor facing the viewer, keyboard, mouse, tray and papers"
+shows: "a light wooden office desk with a computer monitor seen from behind, a keyboard and a mouse"
 matches_name: yes
 canvas: 128x128
 object_box: 96x81
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: yes, props variant
-contains: ["wooden desk", "CRT monitor", keyboard, mouse, "blue file tray", "pen holder", papers]
+contains: ["light wooden desk", "monitor seen from behind", "keyboard", "mouse"]
 contains_other_kinds: []
-issues: ["the monitor screen faces the viewer, not the person behind the desk (fault 8)", "several props on top (fault 3)"]
+issues: []
 status: draft
 review: ""
 ---
 
 A front-on wooden desk with drawers, a beige CRT monitor with its screen toward the viewer, a keyboard and mouse, a blue file tray and papers.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("turn the computer monitor around so we see its plain grey back, the screen facing away from the viewer toward the person behind the desk; remove the papers, the phone and the pen holder; keep the keyboard and the desk exactly as they are"); the rest of the drawing kept. The old picture is replaced/long_desk_lying_v1_r7.png.

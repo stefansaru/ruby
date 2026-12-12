@@ -7,7 +7,7 @@ group: object
 shows: "a service counter with a bell, an open book with a quill and a stack of papers"
 matches_name: yes
 canvas: 128x128
-object_box: 108x69
+object_box: 108x60
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "yes (kind has a blank variant; this is the filled one)"
-contains: [honey-wood counter, brass bell, open book, quill, papers]
+contains: ["light wooden counter", "panelled front", "brass bell"]
 contains_other_kinds: []
-issues: 
-  - "a book, quill and papers besides the bell (fault 3, minor)"
+issues: []
 status: draft
 ---
 
 A honey-wood service counter with a panelled front; on its top a small brass bell, an open ledger with a quill pen and a stack of papers.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the book, the quill and the papers from the counter top; keep only the small brass bell on the plain top; keep the counter exactly as it is"); the rest of the drawing kept. The old picture is replaced/service_counter_lying_v1_r7.png.

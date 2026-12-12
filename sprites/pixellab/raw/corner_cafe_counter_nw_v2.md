@@ -22,11 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "yes (kind has a blank variant; this is the filled one)"
-contains: [dark red-brown counter, espresso machine with cups, grinder, bottles, coffee bags, cups, glass cake dome]
+contains: ["dark L-shaped counter", "espresso machine"]
 contains_other_kinds: []
-issues: 
-  - "props crowd the top: espresso machine, grinder, bottles, coffee bags, cups, cake dome (fault 3)"
+issues: []
 status: draft
 ---
 
 An L-shaped cafe counter in dark red-brown wood, the bottom arm across and the right arm up. An espresso machine with cups and a grinder stand on the upright arm; bottles, coffee bags, a small grinder, cups and a cake dome crowd the bottom arm.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove every object from the counter top except the espresso machine: no grinder, no bottles, no coffee bags, no cups, no cake dome; plain dark counter top; keep the L-shaped counter exactly as it is"); the rest of the drawing kept. The old picture is replaced/corner_cafe_counter_nw_v2_r7.png.
