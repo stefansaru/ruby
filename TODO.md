@@ -1740,3 +1740,6 @@ in docs/History.md). Every item named here says what is left.
     walls). The full run must ask for: a standing drawing of every long object (64 x up to
     192); wall pieces front-on (see-through face, top edge, lip, corner, door open at 45
     degrees, window); seamless 64 floors; doors on a top wall shown in front of it.
+  - Owner: "ok subscribed to tier 3, start the keystones" (balance 10,000, renews
+    2027-01-12). Keystones started: two glass counters, the anchor winch, the car lying and
+    standing, 16 heads (60 generations).
