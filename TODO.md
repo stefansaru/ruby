@@ -2005,3 +2005,8 @@ in docs/History.md). Every item named here says what is left.
     in the manner of Nassau at the Pardon. Artefacts: the ship's bell, brass dividers, a book of
     voyages; turtle and iguana critters, no parrot; casts with ordinary attested first names
     for every era (the Stone Age invented and marked).
+  - Round 9: castle walls a class of their own (rough blocks, shuttered openings); the attested
+    names as revised; era looks: Greece a flower wreath, Vikings a silk cap, Victorian pince-nez,
+    Vintage round glasses (pirates: no earring ticked, so the slot stays empty); the artefacts as
+    revised (Egypt's mirror swapped for a headrest); the Castle as the pilot, then in batches.
+    (Q5, plain names for shared kinds, not ticked: open.)
