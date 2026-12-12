@@ -2021,3 +2021,11 @@ in docs/History.md). Every item named here says what is left.
     (`enAtAreas`, `enBareAreas`), Italian "al Binario", Romanian "la peronul"; the card of
     `in` titled "In / at" (each language its pair); packs and book lists made again
     (docs/process/DoneLog.md). Open: whether the area "on" joins the title ("In / on / at").
+- **Owner 2026-12-12, the plan from here (in order, each stage waits for the owner where said):**
+  1. Plan a gameplay audit of what exists now; **wait for the owner's go** (the owner tests first).
+  2. Run a few agents testing the new UI (gameplay audit); **wait for the owner's go again**.
+  3. After the go: resolve all the findings.
+  4. Then bring every doc and requirement in sync with what is implemented, covered with tests,
+     code coverage maximized.
+  5. When all is clear: an architecture analysis and a code robustness / defensive programming
+     pass.
