@@ -1946,3 +1946,4 @@ in docs/History.md). Every item named here says what is left.
   - Looks redrawn alone (third round): clean outlines, glasses with two-tone frames and tinted
     lenses with a glint; sheets sprites/pixellab/preview/looks_on_heads_people_1/_2, _cats_1/_2.
   - Owner: the cat hats are far too small: "Please make these larger, even if it looks a bit off."
+  - Owner: "same goes for people too": the people's hats larger as well.
