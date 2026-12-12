@@ -2033,3 +2033,7 @@ in docs/History.md). Every item named here says what is left.
     robin's flight (side view), the ibis (a black head); OK: en-US "checkout counter", the
     glossary card "In / on / at", Kitchen / kitchen corner counter and Canteen / canteen counter
     kept as rooms named after their object. Borders: "Why do you need so many?" (explained).
+  - Borders (owner): soft ground edges drawn by the game's code from the seamless floors (free);
+    walls (10 materials x 8 pieces) and strips (24 kinds x 4) drawn by PixelLab (~200-350
+    generations). History Q5: plain names, drawn per era; Greece reuses Rome's jar, vine and olive
+    tree. The books' copyright line: decide later.
