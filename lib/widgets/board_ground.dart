@@ -251,7 +251,7 @@ class BoardGround {
   void floorSquare(Canvas canvas, Cell x) {
     final rect = g.rectOf(x.row, x.col);
     final art = this.art;
-    if (art != null && codeFloors.contains(floors[x.area])) return;
+    if (art != null && codePaints(floors[x.area], c.setting)) return;
     final floor = art?.floor(c.areas[x.area].name, c.setting);
     if (art == null || floor == null) {
       canvas.drawRect(rect, Paint()..color = areaColor(x.area));

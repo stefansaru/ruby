@@ -61,13 +61,36 @@ int? gridRise(int w, int h, int across, int down) {
   return rise < 0 || rise > maxRise ? null : rise;
 }
 
+/// The art grid of the PixelLab drawings, put in on 2026-12-12: 64 art
+/// pixels a square (docs/ArtSpecPixelLab.md 2, docs/Art.md 13), rising up
+/// to one square above their squares ([pixelLabRise]).
+const int pixelLabArt = 64;
+const int pixelLabRise = 64;
+
+/// The art grid a drawing of [w] by [h] pixels for [across] by [down]
+/// squares is on, and how far it rises above its squares in that grid's
+/// art pixels: the grid of 32 ([gridRise]) or the PixelLab grid of 64, its
+/// width exactly a grid a square and its height a grid a square plus a rise
+/// of 0 to the grid's most. Null for a drawing on neither (stored at 80 a
+/// square), which keeps its old fit. The caller gives [across], so a
+/// drawing 64 wide of one square (PixelLab) is never taken for one 64 wide
+/// of two squares (the grid of 32).
+(int, int)? artGridOf(int w, int h, int across, int down) {
+  final rise = gridRise(w, h, across, down);
+  if (rise != null) return (gridArt, rise);
+  if (w != pixelLabArt * across) return null;
+  final up = h - pixelLabArt * down;
+  return up < 0 || up > pixelLabRise ? null : (pixelLabArt, up);
+}
+
 /// The size of an art pixel on a square of [cell] logical pixels and a
-/// screen of [dpr] device pixels to a logical one: a whole number of device
-/// pixels where that loses at most 15% of the square (docs/ArtStyle.md 1:
-/// "the view draws an art pixel as a whole number of device pixels"), else
-/// the exact 32nd of the square.
-double artPixelOf(double cell, double dpr) {
-  final exact = cell / gridArt;
+/// screen of [dpr] device pixels to a logical one, for a drawing on the
+/// art grid of [grid] a square: a whole number of device pixels where that
+/// loses at most 15% of the square (docs/ArtStyle.md 1: "the view draws an
+/// art pixel as a whole number of device pixels"), else the exact [grid]th
+/// of the square.
+double artPixelOf(double cell, double dpr, [int grid = gridArt]) {
+  final exact = cell / grid;
   final device = exact * dpr;
   final whole = device.floor();
   if (whole >= 1 && whole / device >= 0.85) return whole / dpr;
@@ -348,9 +371,9 @@ class BoardObjects {
   /// [tops] spread along it, one a part, each its foot (the bottom middle
   /// of its visible part, [Art.figureBox]) a fifth of the way up from the
   /// part's front edge; turned and mirrored as the drawing is, the top
-  /// itself upright. A top on the art grid (a canvas 32 wide) is laid at
-  /// one square, at the board's art pixel, any other at [topShare] of a
-  /// square (the second phone review of 2026-12-11: "in a weird position
+  /// itself upright. A top on an art grid (a canvas 32 wide, or 64 for
+  /// PixelLab's, docs/Art.md 13) is laid at one square, at its grid's art
+  /// pixel, any other at [topShare] of a square (the second phone review of 2026-12-11: "in a weird position
   /// at the bottom of the countertop", "drawn too small").
   ///
   /// Since the emulator audit of 2026-12-12 (tops over the wall into the
@@ -418,8 +441,14 @@ class BoardObjects {
           origin.dy + l.bottom * g.cell,
         ),
     ];
+    // A top on an art grid is a canvas of one square: 32 wide, or 64 for
+    // PixelLab's (its thing of 32 in the middle of a square of 64).
+    bool gridTop(ui.Image top) =>
+        top.width == gridArt || top.width == pixelLabArt;
+    double pixelOf(ui.Image top) =>
+        top.width == pixelLabArt ? artPixelOf(g.cell, dpr, pixelLabArt) : p;
     double sideOf(ui.Image top) =>
-        top.width == gridArt ? gridArt * p : g.cell * topShare;
+        gridTop(top) ? top.width * pixelOf(top) : g.cell * topShare;
     Rect bodyOf(ui.Image top) =>
         art?.figureBox(top) ?? const Rect.fromLTRB(0, 0, 1, 1);
     final out = <(ui.Image, Rect)>[];
@@ -496,8 +525,8 @@ class BoardObjects {
       double sizeOf(ui.Image t) {
         final side = sideOf(t);
         final needed = bodyOf(t).width * side;
-        if (needed <= shown.width + 0.01 || t.width != gridArt) return side;
-        return gridArt * shrunkPixel(p, dpr, shown.width / needed);
+        if (needed <= shown.width + 0.01 || !gridTop(t)) return side;
+        return t.width * shrunkPixel(pixelOf(t), dpr, shown.width / needed);
       }
 
       // The first top that fits across at its own size and stands clear;
@@ -575,7 +604,13 @@ class BoardObjects {
       for (final i in group) {
         box = box.expandToInclude(g.rectOf(c.cells[i].row, c.cells[i].col));
       }
-      final p = artPixelOf(cell, dpr);
+      // Its grid by its width over its squares across: 32 or PixelLab's 64.
+      final across = box.width / cell;
+      final p = artPixelOf(
+        cell,
+        dpr,
+        nose.width >= pixelLabArt * across.round() ? pixelLabArt : gridArt,
+      );
       final size = Size(nose.width * p, nose.height * p);
       final at = _snap(
         Rect.fromCenter(
@@ -605,8 +640,9 @@ class BoardObjects {
       // (owner, the second phone review of 2026-12-11: "the plank bridges
       // are off-center"; it lay at the square's bottom).
       var box = rect;
-      if (gridRise(plank.width, plank.height, 1, 1) != null) {
-        final p = artPixelOf(cell, dpr);
+      final onGrid = artGridOf(plank.width, plank.height, 1, 1);
+      if (onGrid != null) {
+        final p = artPixelOf(cell, dpr, onGrid.$1);
         final size = Size(plank.width * p, plank.height * p);
         final seen = art.figureBox(plank) ?? const Rect.fromLTRB(0, 0, 1, 1);
         final topLeft =
@@ -635,23 +671,28 @@ class BoardObjects {
           : art.objectName(name, variant, period);
       // Its back to the nearer wall (APP-UX-016): mirrored about the square.
       final turn = mirrorBack(c, group, key);
-      final rise = gridRise(single.width, single.height, 1, 1);
+      final onGrid = artGridOf(single.width, single.height, 1, 1);
       final Rect dest;
-      if (rise != null) {
-        // On the art grid: laid as it is, its art pixel whole where it can
-        // be, standing on the square's bottom and rising into the square
-        // above (docs/ArtStyle.md 1, 9). A tall thing that may not rise
-        // there ([mayRise]) is drawn smaller, its whole drawing on its
-        // own square, on whole device pixels ([shrunkPixel]).
-        var p = artPixelOf(cell, dpr);
-        if (rise > 0 && risingKinds.contains(name) && !mayRise(group.first)) {
-          p = shrunkPixel(p, dpr, gridArt / (gridArt + rise));
+      if (onGrid != null) {
+        // On an art grid (32, or PixelLab's 64): laid as it is, its art
+        // pixel whole where it can be, standing on the square's bottom and
+        // rising into the square above (docs/ArtStyle.md 1, 9). A tall
+        // thing that may not rise there ([mayRise]) is drawn smaller, its
+        // whole drawing on its own square, on whole device pixels
+        // ([shrunkPixel]); on the grid of 64, where a rise may be a whole
+        // square, any kind.
+        final (grid, rise) = onGrid;
+        var p = artPixelOf(cell, dpr, grid);
+        if (rise > 0 &&
+            (risingKinds.contains(name) || grid == pixelLabArt) &&
+            !mayRise(group.first)) {
+          p = shrunkPixel(p, dpr, grid / (grid + rise));
         }
         dest = _snap(
           Rect.fromLTRB(
-            rect.center.dx - 16 * p,
-            rect.bottom - (gridArt + rise) * p,
-            rect.center.dx + 16 * p,
+            rect.center.dx - grid / 2 * p,
+            rect.bottom - (grid + rise) * p,
+            rect.center.dx + grid / 2 * p,
             rect.bottom,
           ),
         );
@@ -736,12 +777,13 @@ class BoardObjects {
         : (way == Lie.h || turned)
         ? (group.length, 1)
         : (1, group.length);
-    final rise = gridRise(image.width, image.height, across, down);
-    final onGrid = rise != null && (rise == 0 || long.turns == 0);
+    final grid = artGridOf(image.width, image.height, across, down);
+    final rise = grid?.$2 ?? 0;
+    final onGrid = grid != null && (rise == 0 || long.turns == 0);
+    final p = artPixelOf(cell, dpr, grid?.$1 ?? gridArt);
     final Size size;
     var centre = box.center;
     if (onGrid) {
-      final p = artPixelOf(cell, dpr);
       size = Size(image.width * p, image.height * p);
       centre -= Offset(0, rise * p / 2);
     } else {
@@ -761,14 +803,18 @@ class BoardObjects {
       own.addRect(g.rectOf(y.row, y.col));
     }
     // A tall thing whose square above it may not rise into ([mayRise])
-    // is cut at its squares' top.
+    // is cut at its squares' top; on the grid of 64, where a rise may be
+    // most of a square (a tractor over a bridge, the board review of
+    // 2026-12-12), any kind.
     final rises = cells
         .where(
           (Cell y) => y.row == cells.map((Cell z) => z.row).reduce(math.min),
         )
         .every((Cell y) => mayRise(y.index));
-    if (onGrid && rise > 0 && (rises || !risingKinds.contains(name))) {
-      final p = artPixelOf(cell, dpr);
+    final anyCut = grid?.$1 == pixelLabArt;
+    if (onGrid &&
+        rise > 0 &&
+        (rises || (!anyCut && !risingKinds.contains(name)))) {
       own.addRect(
         Rect.fromLTRB(box.left, box.top - rise * p, box.right, box.top),
       );

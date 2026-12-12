@@ -5272,3 +5272,74 @@ running plates with sand boxes either side. The one-square files are deleted. Dr
 agent by hand in Python and Pillow (`output/scratch/more49/tools/draw_noses2.py`, the sheet
 `output/scratch/more49/noses_sheet.png`), no AI image (cost 0). **Drafts** until the owner's
 verdict.
+
+## 13. The PixelLab art in the game (2026-12-12; DRAFTS, awaiting the owner on the phone)
+
+*Why:* the owner, 2026-12-12: put the new PixelLab art into the game "so I can see it on the
+phone". The drawings of the full run (docs/ArtSpecPixelLab.md, `sprites/pixellab/`) are laid
+into `assets/art/` by `py -3 tool/pixellab/install_art.py` (report in
+`output/pixellab_install.json`). Drafts: most were reviewed by the owner on the review pages,
+the rest are fixed drafts; none is final.
+
+**What went in (983 files):** for every entry of `tool/pixellab/prompts.json` its v1, v2... (from
+`sprites/pixellab/corners/` first, else `raw/`) under the entry's `target_files`, the four
+renamed counters under their new names (kitchen corner counter, till counter, service desk,
+canteen counter); a blank-top variant (`<id>_blank_v<n>`) under the target's `_blank` name;
+the first drawing of a long or cornered kind (`wide/<name>`, what the glossary shows) from its
+lying or ne v1; a mirror entry (nw, sw, the nose heading west) drawn from its source turned
+left to right, unless PixelLab drew it after all. Objects 290, long and cornered 443, Vintage
+33, Storybook 2, heads 96 (52 people, 32 cats and mice, 12 Christmas), looks 52 (people and
+cats), finds 29, tops 25, floors 13. The drawn frames of the flames, the fountain and the
+waterfall (`sprites/pixellab/anim/<id>_v<n>_f0..`) as `objects/<name>[_2]_f1..` on the same
+canvas as their still; the old frames of a replaced drawing are taken out (they showed the old
+drawing between the new stills).
+
+**How the drawings are laid (64 art pixels a square):** each object is cut round what it shows
+(with its frames, one box for all) and set on a canvas 64 a square wide, centred across it,
+its foot 2 art pixels above its squares' bottom (today's grid-32 drawings stand 1 above), the
+canvas higher by what rises above the squares (at most one square). Flat and floating kinds
+(rugs, mats, boats, the plank bridges) keep PixelLab's centring. Heads, looks and finds are
+copied as they are (64 x 64 on the head chart, 48 x 48): the view draws a head and each look
+over it in the same 0.9 of a square. A top (32 x 32) sits in the middle of a canvas of one
+square, 64 x 64, so that it is half a square on its table. Every file is in
+`assets/art/sizes.json` as `"how": "pixellab64"`, `"per_square": 64`, its squares and rise.
+
+**The view** (`lib/widgets/board_objects.dart`): `artGridOf` tells a drawing's grid by its width
+over its squares (32 or 64 a square) and its rise; `artPixelOf` takes the grid; one-square,
+long and cornered objects, the plank bridges, the engine's nose and the tops are laid at
+their own grid's art pixel. On the grid of 64 a rise may be most of a square, so any kind is
+drawn smaller (one square) or cut at its squares' top where the square above may not take a
+rise (`mayRise`: an object there, the grid's edge, the rails); on the grid of 32 only the tall
+kinds, as before. Floors (`lib/widgets/floor_paint.dart`): the painted floors whose PixelLab
+tile went in (`pixelLabFloors`: concrete, grass, ice, metal, path outside built places, sand,
+snow, stone, straw, tile) are laid square by square from the tile instead of painted; the
+water stays painted (its waves and shore).
+
+**Kept as before, and why:**
+
+- Wider than its squares (more than 4 art pixels over: PixelLab drew them in a 128 canvas
+  wider than one column), 45 standing drawings: bamboo, bank teller counter, bed,
+  blackboard, bus v2, clothes rack v2, fallen tree, footbridge v2, haystack, lifeboat, log
+  pile, park bench v2, planter v2, pool table, raft v1, rock pool, ski rack, skylight v1,
+  snow bank, steps, tractor, trunk stack, wagon v2, wrapping table (Vintage: trunk stack,
+  mail sacks v1), and the engine's nose heading east in all three looks (drawn lying).
+  They need a redraw 64 wide.
+- Another kind inside (docs/ArtSpecPixelLab.md 8b, fault 1): the luggage rack (suitcases),
+  the cargo net (crates, sacks), the cargo pallet (sacks), raft v2 (barrel, crate, lantern;
+  a backpack), drying rack lying v1 (a toy train).
+- The window seat: the view lays it onto its wall by the measured window band of its
+  80-a-square drawings (`windowBands`, `windowSeatShift` in facing.dart), and its window is a
+  wall piece; it waits for the walls.
+- No picture: the till counter lying and standing (and its Vintage pair), the Vintage
+  reception desk lying, car lying v1 (so the car's h1 to h3 are v2 to v4).
+- Floors too dark for a pawn (APP-AST-004, mean brightness over 115): carpet, cobble, deck,
+  festive carpet, forest, meadow, rock, roof tiles, soil, wood. They stay painted (or
+  stitched) until drawn lighter.
+- Not yet put in (their code is not ready): walls, doors, windows, banners, screens,
+  surroundings, critters, scene animations, board life (`life/`: only a first frame each).
+
+**Seen on the board pictures** (`output/scratch/more56/before`, `after`): objects on their
+squares, heads and looks aligned (hats, glasses, scarves over people and cats), floors
+seamless. Mixed: where one variant went in and the other was kept, a room may show a
+PixelLab drawing beside a grid-32 one of the same kind. The cars are small on their two
+squares (PixelLab drew them 91 of 128 wide).

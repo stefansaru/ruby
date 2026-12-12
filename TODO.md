@@ -2037,3 +2037,16 @@ in docs/History.md). Every item named here says what is left.
     walls (10 materials x 8 pieces) and strips (24 kinds x 4) drawn by PixelLab (~200-350
     generations). History Q5: plain names, drawn per era; Greece reuses Rome's jar, vine and olive
     tree. The books' copyright line: decide later.
+- Owner 2026-12-12: put the new PixelLab art into the game, so the owner can see it on the
+  phone (walls, doors, windows, banners, screens, surroundings, critters and scene
+  animations not yet: their code is not ready).
+  - [x] **Done 2026-12-12 (worktree agent):** 983 files laid at 64 art pixels a square by
+    `tool/pixellab/install_art.py` (objects, long and cornered ones, heads, looks, finds,
+    tops, 13 floors, the drawn frames of the flames, fountain and waterfall), recorded in
+    `assets/art/sizes.json` (`"how": "pixellab64"`); the view lays each at its own grid
+    (`artGridOf`, `artPixelOf` in board_objects.dart) and lays the light PixelLab floors in
+    place of the painted ones (`pixelLabFloors`). Kept as before: 45 standing drawings wider
+    than their column, five kinds with another kind inside, the till counter (no picture),
+    ten floors too dark for a pawn (APP-AST-004), the window seat (laid by its window band).
+    docs/Art.md 13, docs/process/DoneLog.md.
+    Board pictures in output/scratch/more56/. To see on the phone.
