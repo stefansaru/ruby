@@ -517,6 +517,23 @@ village, the Cats' rooftops, still and alive): `output/scratch/more58/` (`before
   at its shore; the frog on a free dry square beside its water; the owl on a tree's crown. A
   critter never stands on a square with a head or a hint's mark (a tall one, the sparrow's
   rule, not in the square above a head either).
+- **Never where an object is drawn** (owner, 2026-12-12 23:38, input/bird_hover.png, a farm
+  case: "Bird seems to hover above that bush"; a bird stood at the foot of the square just
+  above a hedge, and in the front-on camera it read as floating over it). A free square is
+  one no object covers (a long or cornered object covers every square it spans) and whose
+  square below holds no object either, whatever that object's height: its top meets the
+  critter's feet (`critterRoom`, used by `critterSquares`, the snails on grass and after rain
+  and the snail beside its plant). Kept on purpose: the sparrow and the robin in a tree's
+  crown, the butterfly and the bee on their flowers, the owl on its crown, the seal in its
+  ice hole. A person is kept off at draw time, as before (the board's `blocked`). Test:
+  `critters_test.dart`, every case with a hedge and a tree, all modes.
+- **Their shadows** (same report): a walker, the frog and the snail cast a
+  soft shadow under their feet like the objects' (an oval in the shadows' ink, 0.3 at its
+  middle, its outer ring half that, 0.7 of the critter's width; `critterShadow`, painted by
+  `paintLife` before the critter); a flier sitting on the ground a faint one (0.12) that
+  fades as it rises and is gone a third of a square up; the swimmers, the dragonfly, the
+  waders, the bat, the spider and the four first ones but the snail cast none. Each lies on
+  its way's ground line, so a hop leaves it where it is.
 - **How often** (owner: "critters now and then (one every 20-40 s, gone in a few seconds)"):
   one at a time, a new one every 20 to 40 s (start to start), staying 4 to 7 s
   (`critterVisits`), picked by weight (common 3, now and then 1, rare a quarter and at most

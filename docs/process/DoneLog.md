@@ -3334,3 +3334,16 @@ Owner, 2026-12-12 night, TODO "Filters and Recent", with the answers to the mult
   (`placeChoices`). Pictures `output/scratch/more64/`.
 - Tests: `test/screens/filters_recent_test.dart` (13); `doors_test`, `motion_test` and the
   marked wording updated for the fifth door and the new words.
+## The standing redraws, the lighter floors, the minor fixes; critters off the objects (the night of 2026-12-12, worktree agent)
+
+- **Art installed** (docs/Art.md 16): `install_art.py` then `install_dropins.py` (the animated
+  drawings keep their frames on one canvas): the 41 standing redraws, the east train noses,
+  log pile v2, the ten lighter floors (eight now laid from their tiles, `pixelLabFloors`), the
+  round 7 minor fixes. Kept on purpose: the raft, the boat, the coffee bars and shop counters
+  (Behind), the audit's bank teller counters, long benches, snow piles, lying snow banks and
+  toy counter, the desks' front-view screen. Pictures `output/scratch/more67/`.
+- **Critters** (owner, input/bird_hover.png: "Bird seems to hover above that bush"): never on
+  an object's square nor just above any object (`critterRoom`; the snails too), the perched
+  ones kept; a soft shadow under walkers, the frog and the snail, a faint one under a sitting
+  flier (`critterShadow`). Tests in `test/widgets/critters_test.dart` (every case with a hedge
+  and a tree, all modes; the shadows). docs/features/BoardLife.md 14.

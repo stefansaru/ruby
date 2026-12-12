@@ -5326,7 +5326,7 @@ water stays painted (its waves and shore).
   pile, park bench v2, planter v2, pool table, rock pool, ski rack, skylight v1,
   snow bank, steps, tractor, trunk stack, wagon v2, wrapping table (Vintage: trunk stack,
   mail sacks v1), and the engine's nose heading east in all three looks (drawn lying).
-  They need a redraw 64 wide.
+  Redrawn narrow and in since the night of 2026-12-12 (section 16).
 - Another kind inside (docs/ArtSpecPixelLab.md 8b, fault 1): the luggage rack (suitcases),
   the cargo net (crates, sacks), the cargo pallet (sacks), raft standing v2 (a backpack),
   drying rack lying v1 (a toy train).
@@ -5336,8 +5336,8 @@ water stays painted (its waves and shore).
 - No picture: the till counter lying and standing (and its Vintage pair), the Vintage
   reception desk lying, car lying v1 (so the car's h1 to h3 are v2 to v4).
 - Floors too dark for a pawn (APP-AST-004, mean brightness over 115): carpet, cobble, deck,
-  festive carpet, forest, meadow, rock, roof tiles, soil, wood. They stay painted (or
-  stitched) until drawn lighter.
+  festive carpet, forest, meadow, rock, roof tiles, soil, wood. Drawn lighter and in since
+  the night of 2026-12-12 (section 16).
 - Not yet put in (their code is not ready): walls, doors, windows, banners, screens,
   surroundings, critters, scene animations, board life (`life/`: only a first frame each).
   Since 2026-12-12 the banners, screens, critters and scene animations are in (section 14).
@@ -5446,3 +5446,46 @@ standing behind it, at the till.
   props (their monitors already show a dark back). The standing (down the board) drawings are
   not laid for these kinds since 2026-12-12 (`acrossOnly`, settings.dart).
 - 6 PixelLab edits (34 generations). Pictures: `output/scratch/more65/`.
+
+## 16. The standing redraws, the lighter floors and the minor fixes installed (the night of 2026-12-12; DRAFTS)
+
+*Why:* the owner, 2026-12-12 ("not all the animations and graphics seems to be in"; ruled:
+"lighten the 10 dark floors; redraw the 45 standing objects narrow enough for one column"),
+and the round 7 minor fixes (`sprites/pixellab/minor_fixes.md`). The drafts were committed in
+`sprites/pixellab/` (old pictures in `replaced/*_r6`, `*_r7`); this section is their install.
+
+- **How:** `py -3 tool/pixellab/install_art.py`, then `py -3 tool/pixellab/install_dropins.py`
+  again, because install_art lays an animated drawing's still alone while the drop-ins lay
+  the still and its frames on one canvas (without the second run the seesaw, ski lift, pig,
+  beach grass, washing line and wrapping table would have stood off their frames).
+- **In:** the 41 standing redraws (bamboo, bank teller counter, bed, blackboard, bus v2,
+  clothes rack v2, fallen tree, footbridge v2, haystack, lifeboat, log pile, park bench v2
+  (its first file), planter v2, pool table, rock pool, ski rack, skylight v1, snow bank
+  standing, steps, tractor, trunk stack, wagon v2, wrapping table (v1 now with its eight
+  frames; v2's frames are still 83 wide, so it stands still), Vintage trunk stack and mail
+  sacks v1); the east train noses (today, Vintage, Storybook) and log pile v2; the ten
+  lighter floors, each over APP-AST-004's 115, eight of them now laid from their tiles in
+  place of the painted floor (`pixelLabFloors`, floor_paint.dart: carpet, deck, festive
+  carpet, forest, meadow, roof tiles, soil, wood), cobble and rock stitched from theirs as
+  before; and the minor fixes that reach a file of the game (heads without collars, closed
+  sacks, the duck without its water ring, the toy songbird, flower beds and reeds without
+  props or water, troughs and steps without grass, the narrow cup without steam, the
+  concrete tile evened, and more: see minor_fixes.md).
+- **Kept as they were, on purpose:** the raft (owner, input/6.jpeg: logs only;
+  `raft_art_test.dart`); the boat (owner, input/11.jpeg; section 14); the coffee bars and
+  the shop counters (Behind, section 15: their raw drafts are the minor-fix edits, older than
+  the turned props); the bank teller counters lying, the long benches standing, the snow
+  piles, the snow banks lying and the toy counter standing (the gameplay audit's own fixes
+  of 2026-12-12, laid after the drafts: straight benches and banks, visible glass); the
+  desks' `tops/screen` (round 7 turned it to its back, but section 15 keeps the front view
+  on the desks people sit at; its back is `tops/screen_back`, for the staff counters). The
+  kitchen corner counter's se blanks did go in (bare, where the audit's still held a sink).
+  The hills decor and the till counters were not touched by the install.
+- **Seen:** fourteen cases before and after, still and alive (farm, cats' farm, cabin, city,
+  hotel, forest, stable, ship, park, winter city, rooftops, snow train, school, workshop):
+  `output/scratch/more67/` (`before/`, `after/`, `compare_*.png`, `audit_overlap.png`). The
+  new floors are darker and more textured than the painted ones they replace (a deep red
+  carpet in the Suite and the Bank, a brown deck); to judge on the phone.
+- **The critters** (owner, 2026-12-12 23:38, input/bird_hover.png: "Bird seems to hover above
+  that bush"): no critter on an object nor on the square just above one, and a soft shadow
+  under the walking ones (docs/features/BoardLife.md 14).

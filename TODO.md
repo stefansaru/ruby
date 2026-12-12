@@ -2099,6 +2099,23 @@ in docs/History.md). Every item named here says what is left.
     sway, every scene at its pace (docs/features/BoardLife.md 14). Not done: the 10 floors
     and the 45 standing objects (another agent), the ants, the History critters, the waterfall
     lying across, the spinning top. Pictures in output/scratch/more58/. To see on the phone.
+  - [x] **Done 2026-12-13, night (worktree agent), the 10 floors and the standing redraws:**
+    `install_art.py` then `install_dropins.py` (so the animated drawings keep their frames on
+    one canvas): the 41 standing redraws, the east and west train noses, log pile v2, the 10
+    lighter floors (all over APP-AST-004's 115; carpet, deck, festive carpet, forest, meadow,
+    roof tiles, soil and wood now laid from their tiles, `pixelLabFloors`; cobble and rock
+    stitched as before) and the round 7 minor fixes. Kept on purpose (not overwritten): the
+    raft, the boat, the coffee bars and shop counters (Behind), the audit's bank teller
+    counters, long benches, snow piles, lying snow banks and toy counter, the desks'
+    front-view screen. docs/Art.md 16; pictures in output/scratch/more67/. To see on the phone.
+- Owner 2026-12-12, 23:38 (input/bird_hover.png, a farm case): "Bird seems to hover above that
+  bush": a critter stood at the foot of the square just above a hedge.
+  - [x] **Done 2026-12-13, night (worktree agent):** a critter never stands on an object's
+    square nor on the square just above any object (`critterRoom`, the snails too), nor on a
+    person (as before, at draw time); the perched ones keep their crowns, flowers and ice
+    holes. Walkers, leapers and the snail have a soft shadow underfoot, a sitting flier a
+    faint one (`critterShadow`). `test/widgets/critters_test.dart`; docs/features/BoardLife.md
+    14; docs/Art.md 16. To see on the phone.
 - Owner 2026-12-12 (input/8-11.jpeg), with the answers to the multiple choice:
   - 8: "Cats don't go in the water" covers the water floors AND every object that holds water
     (trough, bathtub, tide pool, fountain, aquarium if any): a "holds water" flag on the kind, a card
