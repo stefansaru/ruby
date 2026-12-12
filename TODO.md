@@ -1984,3 +1984,4 @@ in docs/History.md). Every item named here says what is left.
     Pirate Cove, a Quarterdeck added); Q2a/b pairs for Rome, Victorian Street and Greece; Q16 the
     Pyramid in the Old Kingdom c. 2400 BC (a granite box coffin, a Storeroom, no chariot); Q20 the
     Stone Age: "Can we go a bit older than 13.000 bc? maybe 50.000 bc?" (options to put).
+  - Stone Age: "aurignacian, but please do some research for historical accuracy" (c. 36,000 BC; a sourced research pass first).
