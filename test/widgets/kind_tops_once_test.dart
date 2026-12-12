@@ -19,7 +19,7 @@ import 'package:ruby/widgets/case_grid.dart';
 String _board(String kind, String setting, String top, String room, int col) {
   String row(String area, {bool table = false}) => <String>[
     for (var k = 0; k < 5; k++)
-      table && (k == col || k == col + 1) ? '${area}t1' : '$area..',
+      if (table && (k == col || k == col + 1)) '${area}t1' else '$area..',
   ].join(' ');
   // The silent one on row 4 off the table, the others on the other columns.
   final v = <int>[
