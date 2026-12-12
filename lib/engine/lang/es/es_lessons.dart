@@ -480,7 +480,7 @@ const Map<String, String> esLessons = <String, String>{
       'La Planta baja está completa: tres filas, tres {ones}. En la Planta alta quedan la fila 3 y la columna 1.',
   'Another area':
       'Otra zona',
-  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Landing.':
+  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} on the Landing.':
       'La Planta alta tiene dos [[area|zonas]]. {D} estaba en el Dormitorio, así que solo {E} estaba con {V} en el Rellano.',
   // ---- lesson-11 ----
   'Looking and Steps':

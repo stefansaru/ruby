@@ -134,11 +134,11 @@ class WordingPtPt extends WordingPtBr {
   @override
   String aspas(String s) => '«$s»';
 
-  /// The false statement unquoted: Brazil's quotes were a Brazilian row
-  /// (ChatGPT + Gemini (second opinion), 2026-12-06); Portugal's review
-  /// kept the line as it was.
+  /// The false statement in « » (owner, 2026-12-12, the gameplay audit
+  /// C-53: "a do Eli: Ele estava ..." read as a fact). Unquoted from
+  /// 2026-12-06 (Portugal's review kept the line as it was) until then.
   @override
-  String citaFalsa(String s) => s;
+  String citaFalsa(String s) => aspas(s);
 
   /// "não pode estar nesse quadrado", not "lá", which could read as the
   /// area (ChatGPT + Gemini (second opinion), 2026-12-06).

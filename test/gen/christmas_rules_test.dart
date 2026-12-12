@@ -235,7 +235,7 @@ void main() {
       // The lines' links taken out (problem 111): the words.
       expect(en.rules(c, Mode.christmas).map(stripLinks), <String>[
         'Reindeer stay only in the Yard.',
-        "Mrs Claus doesn't go in the Parlour.",
+        'Mrs Claus never goes in the Parlour.',
       ]);
       expect(barredHereLines(c, 0, Mode.christmas), <String>[
         'No reindeer can be here.',

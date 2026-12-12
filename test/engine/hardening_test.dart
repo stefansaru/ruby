@@ -8,6 +8,7 @@ import 'package:ruby/engine/atoms.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/hint_story.dart';
+import 'package:ruby/engine/lang/en/en_statements.dart' show enGridWhere;
 import 'package:ruby/engine/logic_solver.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/openings.dart';
@@ -363,7 +364,11 @@ void main() {
           c,
           LogicStep(Technique.lastInLine, person: 0, line: (1, true, 0)),
         ),
-        startsWith('**Row 1** of the $grid must hold someone'),
+        // "on the First Floor", "downstairs" (owner, 2026-12-12, the
+        // gameplay audit C-20; "of the First Floor" until then).
+        startsWith(
+          '**Row 1**${enGridWhere(words.name(NameKind.grid, grid))} must hold someone',
+        ),
       );
     });
 

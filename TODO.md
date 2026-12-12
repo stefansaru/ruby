@@ -2083,3 +2083,13 @@ in docs/History.md). Every item named here says what is left.
     Translations: apply every proposed fix of the audit (es, ro, de, it, fr, pt-PT); the unclear
     ones (pl "pan / pani" for elves and reindeer, de "auf dem Teich / See", pt-PT "na Plataforma
     2") go to ChatGPT and Gemini and change only where both agree.
+  - [x] **Done 2026-12-12 (worktree agent), the owner's answers on the wording:** the English
+    prepositions, "Parcels Office", the object "stairs" (the id stays "steps"), en-US
+    "cafeteria counter", "People can be on it." in every language, "Statement:", "Column 4
+    downstairs" (and the Romanian grids with no "grila"), the joined Christmas rule (and the
+    German lists), no "N characters" in the case list (APP-UX-017), "In / on / at" in every
+    language, and the proposed fixes of es, ro, de, it, fr and pt-PT. ChatGPT and Gemini
+    agreed on de "am Teich / am See" and pt-PT "no Cais 2" (applied), not on pl "pan / pani"
+    (kept). Not applied: es "1 persona más" and ro "nicio altă pisică" (each would change what
+    the statement says). `test/lang/audit_answers_test.dart`; docs/features/Translation.md,
+    "The owner's answers on the gameplay audit".

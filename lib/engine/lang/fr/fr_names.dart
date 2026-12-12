@@ -635,7 +635,8 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Hall': FrArea('Entrée', _f),
   // The upstairs twin of the Hall (night of 2026-12-10, GEN-090); an agent
   // draft for the native readers (TODO 142).
-  'Landing': FrArea('Palier', _m),
+  // "sur le Palier" (owner, 2026-12-12, the gameplay audit C-38).
+  'Landing': FrArea('Palier', _m, 'sur'),
   // The school's Hall is its assembly hall (owner's ruling of 2026-12-06
   // on the name review, by the drawing: rows of long benches in both
   // schools, the piano in the Christmas one), as Spanish "Salón";
@@ -646,7 +647,9 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   'Garden': FrArea('Jardin', _m),
   'Garage': FrArea('Garage', _m),
   'Sand': FrArea('Sable', _m, 'sur'),
-  'Sea': FrArea('Mer', _f),
+  // "sur la Mer", as on the Canal and the River (owner, 2026-12-12, the
+  // gameplay audit C-40: "dans la barque dans la Mer"; "dans" until then).
+  'Sea': FrArea('Mer', _f, 'sur'),
   'Pier': FrArea('Jetée', _f, 'sur'),
   'Cafe': FrArea('Café', _m, 'à'),
   // Problem 80 (2026-12-04): no area shares a word with an object of its

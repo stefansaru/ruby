@@ -13,8 +13,9 @@
 ///   sport". An area therefore keeps its own preposition and the exact
 ///   words that follow it ([RoArea]); the name on the tab is the bare
 ///   noun with a capital ("Bucătărie").
-/// - A grid's name is a label and stands unchanged after the word
-///   "grila": "pe grila **Etaj**".
+/// - A grid's name is a label on its tab ("(Etaj)"); a sentence says where
+///   in it with [roGridAt]: "la **etaj**" (2026-12-12; "pe grila **Etaj**"
+///   until then).
 // dart format off
 // ignore_for_file: lines_longer_than_80_chars
 library;
@@ -177,7 +178,7 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'clothes rack': RoNoun('p', 'cuiere', 'cuierele'),
   'corner bench': RoNoun('p', 'bănci de colț', 'băncile de colț'),
   'corner cafe counter': RoNoun('p', 'baruri de colț', 'barurile de colț'),
-  'kitchen corner counter': RoNoun('p', 'tejghele de colț', 'tejghelele de colț'),
+  'kitchen corner counter': RoNoun('p', 'tejghele de bucătărie', 'tejghelele de bucătărie'),
   'corner desk': RoNoun('p', 'birouri de colț', 'birourile de colț'),
   'corner sofa': RoNoun('p', 'colțare', 'colțarele'),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -293,7 +294,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'long table': RoNoun('f', 'masă lungă', 'masa lungă'),
   // agent draft 2026-12-11 (owner: no vague object names)
   'till counter': RoNoun('f', 'tejghea de vânzare', 'tejgheaua de vânzare'),
-  'kitchen corner counter': RoNoun('f', 'tejghea de colț', 'tejgheaua de colț'),
+  // "de bucătărie", as the English gained "kitchen" (owner, 2026-12-12, the
+  // gameplay audit C-34: three "colț" names in one case until then).
+  'kitchen corner counter': RoNoun('f', 'tejghea de bucătărie', 'tejgheaua de bucătărie'),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, flower bush / berry bush; GEN-069). The owner's own Romanian words.
   // "bibliotecă înaltă": the owner's word (2026-12-07, problem 112: the
@@ -672,15 +675,20 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Canteen': RoArea('Cantină', 'în', 'cantină'),
   // train
   'Engine': RoArea('Locomotivă', 'în', 'locomotivă'),
-  'First Class': RoArea('Clasa întâi', 'la', 'clasa întâi'),
-  'Second Class': RoArea('Clasa a doua', 'la', 'clasa a doua'),
+  // "în", as the Second Class (2026-12-12).
+  'First Class': RoArea('Clasa întâi', 'în', 'clasa întâi'),
+  // "în clasa a doua": "la" read as school year two (owner, 2026-12-12,
+  // the gameplay audit C-36).
+  'Second Class': RoArea('Clasa a doua', 'în', 'clasa a doua'),
   // The train station (GEN-100, 2026-12-12): agent drafts.
   '1st Class': RoArea('Clasa întâi', 'la', 'clasa întâi'),
   '2nd Class': RoArea('Clasa a doua', 'la', 'clasa a doua'),
   'Buffet': RoArea('Vagon-bar', 'în', 'vagonul-bar'),
   'Baggage Van': RoArea('Furgon', 'în', 'furgon'),
   'Ticket Hall': RoArea('Casa de bilete', 'la', 'casa de bilete'),
-  'Waiting Room': RoArea('Sala de așteptare', 'în', 'sala de așteptare'),
+  // An indefinite tab as "Sală festivă" (owner, 2026-12-12, the gameplay
+  // audit C-37; "Sala de așteptare" until then).
+  'Waiting Room': RoArea('Sală de așteptare', 'în', 'sala de așteptare'),
   'Station Cafe': RoArea('Bufetul gării', 'la', 'bufetul gării'),
   'Parcels': RoArea('Coletărie', 'la', 'coletărie'),
   'Cloakroom': RoArea('Garderobă', 'la', 'garderobă'),
@@ -691,8 +699,10 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Platform 3': RoArea('Peron 3', 'la', 'peronul 3'),
   'Forecourt': RoArea('Piața gării', 'în', 'piața gării'),
   'Dining Car': RoArea('Vagon-bufet', 'în', 'vagonul-bufet'),
-  // owner, 2026-12-06 (review walkthrough): short tabs, the sentences unchanged.
-  'Sleeper': RoArea('Cușete', 'în', 'vagonul de dormit'),
+  // owner, 2026-12-06 (review walkthrough): short tabs. The sentence says
+  // the tab (owner, 2026-12-12, the gameplay audit C-29: "în vagonul de
+  // dormit" until then, which a player could not find on the board).
+  'Sleeper': RoArea('Cușete', 'în', 'cușete'),
   'Luggage Car': RoArea('Vagon bagaje', 'în', 'vagonul de bagaje'),
   // ship
   'Deck': RoArea('Punte', 'pe', 'punte'),
@@ -733,7 +743,9 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   // the overlap with the "raft de jucării" allowed.
   'Toy Bench': RoArea('Atelier de jucării', 'în', 'atelierul de jucării'),
   // Kept (owner, 2026-12-08, row 29: "Atelier de pictură" not taken).
-  'Paint Room': RoArea('Vopsitorie', 'în', 'vopsitorie'),
+  // An art room, not a paint shop (owner, 2026-12-12, the gameplay audit
+  // C-32; "Vopsitorie" until then).
+  'Paint Room': RoArea('Atelier de pictură', 'în', 'atelierul de pictură'),
   // The room's name, not its work (problem 123, 2026-12-07; "la
   // împachetare" until then).
   'Wrapping Room': RoArea('Cameră de împachetat', 'în', 'camera de împachetat'),
@@ -864,7 +876,9 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Christmas Market': RoArea('Târg de Crăciun', 'la', 'târgul de Crăciun'),
   'Town Hall': RoArea('Primărie', 'în', 'primărie'),
   // Tab "Piață" (was "Piața ceasului"): ChatGPT + Gemini review, 2026-12-06.
-  'Clock Square': RoArea('Piață', 'în', 'piața ceasului'),
+  // The sentence says the tab (owner, 2026-12-12, the gameplay audit C-30;
+  // "în piața ceasului" until then).
+  'Clock Square': RoArea('Piață', 'în', 'piață'),
   'Toy Shop': RoArea('Magazin de jucării', 'în', 'magazinul de jucării'),
   'Chocolate Shop': RoArea('Ciocolaterie', 'în', 'ciocolaterie'),
   'Snowy Park': RoArea('Parc', 'în', 'parc'),
@@ -906,7 +920,9 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Alley': RoArea('Ulicioară', 'pe', 'ulicioară'),
   // The bold word is the tab's: "în **curtea** din spate" (owner's ruling
   // of 2026-12-06 on the name review; "în curtea din **spate**" until then).
-  'Back Yard': RoArea('Curte', 'în', 'curtea', '', 'din spate'),
+  // The sentence says the tab, "în **curte**" (owner, 2026-12-12, the
+  // gameplay audit C-31; "în **curtea** din spate" until then).
+  'Back Yard': RoArea('Curte', 'în', 'curte'),
   // "în cafenea", not "în sala de cafenea" (owner, 2026-12-07, problem
   // 126: "Era în cafenea, nu în sala de cafenea"; the tab already is the
   // whole name, so a prefix read as a room inside a café).
@@ -937,7 +953,7 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
 // Grids and places
 // ---------------------------------------------------------------------
 
-/// A grid's name is a label: "pe grila **Etaj**", "(Etaj)".
+/// A grid's name is a label: "(Etaj)". A sentence says [roGridAt].
 const Map<String, String> roGrids = <String, String>{
   'Downstairs': 'Parter',
   'Upstairs': 'Etaj',
@@ -997,6 +1013,77 @@ const Map<String, String> roGrids = <String, String>{
   'Street': 'Strada',
   'Roofs': 'Acoperișuri',
 };
+
+/// Where in a grid, as a sentence says it: the preposition and the words
+/// after it, no "grila" (owner, 2026-12-12, the gameplay audit C-33: "Era
+/// pe grila Vagoanele din față." and "pe coloana 4 de pe grila Parter" read
+/// oddly; now "Era în **vagoanele din față**." and "pe coloana 4 de la
+/// parter"). Keyed as [roGrids]; an agent draft (TODO 142).
+const Map<String, (String, String)> roGridAt = <String, (String, String)>{
+  'Downstairs': ('la', 'parter'),
+  'Upstairs': ('la', 'etaj'),
+  'North Beach': ('pe', 'plaja de nord'),
+  'South Beach': ('pe', 'plaja de sud'),
+  'East Woods': ('în', 'pădurea de est'),
+  'West Woods': ('în', 'pădurea de vest'),
+  'Old Town': ('în', 'orașul vechi'),
+  'New Town': ('în', 'orașul nou'),
+  'Farmyard': ('în', 'curtea fermei'),
+  'Fields': ('pe', 'câmpuri'),
+  'Ground Floor': ('la', 'parter'),
+  'First Floor': ('la', 'etajul 1'),
+  'Front Cars': ('în', 'vagoanele din față'),
+  'Rear Cars': ('în', 'vagoanele din spate'),
+  'Upper Deck': ('pe', 'puntea de sus'),
+  'Lower Deck': ('pe', 'puntea de jos'),
+  'Lakeside': ('pe', 'malul lacului'),
+  'Hillside': ('pe', 'deal'),
+  'North Park': ('în', 'parcul de nord'),
+  'South Park': ('în', 'parcul de sud'),
+  'Toy Floor': ('în', 'sala jucăriilor'),
+  'Packing Floor': ('în', 'sala de împachetat'),
+  'Stalls': ('în', 'boxe'),
+  'Paddock': ('în', 'țarc'),
+  'Upper Village': ('în', 'satul de sus'),
+  'Lower Village': ('în', 'satul de jos'),
+  'Arena Floor': ('pe', 'parterul arenei'),
+  'Upper Level': ('la', 'nivelul de sus'),
+  'Lower Floors': ('la', 'etajele de jos'),
+  'Upper Floors': ('la', 'etajele de sus'),
+  'Left Bank': ('pe', 'malul stâng'),
+  'Right Bank': ('pe', 'malul drept'),
+  'Old Market': ('în', 'piața veche'),
+  'New Market': ('în', 'piața nouă'),
+  'Main Field': ('pe', 'câmpul mare'),
+  'Far Field': ('pe', 'câmpul din spate'),
+  'East Oasis': ('în', 'oaza de est'),
+  'West Oasis': ('în', 'oaza de vest'),
+  'North Bank': ('pe', 'malul de nord'),
+  'South Bank': ('pe', 'malul de sud'),
+  'Old Bazaar': ('în', 'bazarul vechi'),
+  'New Bazaar': ('în', 'bazarul nou'),
+  'North Side': ('în', 'partea de nord'),
+  'South Side': ('în', 'partea de sud'),
+  'Uptown': ('în', 'centrul vechi'),
+  'Downtown': ('în', 'centru'),
+  'Upper Slope': ('pe', 'pârtia de sus'),
+  'Lower Slope': ('pe', 'pârtia de jos'),
+  'North Shore': ('pe', 'malul de nord'),
+  'South Shore': ('pe', 'malul de sud'),
+  'Cabin': ('în', 'cabană'),
+  'Yard': ('în', 'curte'),
+  'Street': ('pe', 'stradă'),
+  'Roofs': ('pe', 'acoperișuri'),
+};
+
+/// "din", "de pe", "de la": the preposition [prep] of [roGridAt] after a
+/// line ("coloana 4 de la parter").
+String roGridFrom(String prep) => switch (prep) {
+  'în' => 'din',
+  'pe' => 'de pe',
+  _ => 'de la',
+};
+
 
 /// The places, as the list of cases names them.
 const Map<String, String> roPlaces = <String, String>{
@@ -1177,9 +1264,10 @@ mixin RoNames on WordingBase {
         };
       case NameKind.grid:
         final g = roGrids[key]!;
+        final (prep, words) = roGridAt[key] ?? ('pe', 'grila $g');
         return <String, String>{
-          'pe': 'pe grila $g',
-          'de pe': 'de pe grila $g',
+          'pe': '$prep $words',
+          'de pe': '${roGridFrom(prep)} $words',
           'căsuță': '($g)',
         };
       case NameKind.trait:

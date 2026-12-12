@@ -3154,3 +3154,22 @@ Owner, 2026-12-12, on the phone screenshots input/6.jpeg and 7.jpeg.
   as "walls" before the objects. docs/ArtStyle.md 9. Before and after:
   output/scratch/more57/ (Cats book 1 case 8, the case of 7.jpeg; Cats Normal 25, 49).
 
+
+## The owner's answers on the audit's wording (2026-12-12, worktree agent)
+
+Owner, 2026-12-12, by multiple choice on the 40 "needs the owner" findings of
+output/audit_2026-12-12/ (TODO.md, "go ahead with the findings", "Owner's answers").
+
+- **English:** "at the Bus Stop / Base Station / Fire Circle", "on the Roofs / Landing / Canal
+  Side / Boulevard / Avenue" (`enAtAreas`, `enOnAreas`; lesson 10's tip "on the Landing" in
+  every language's key); the area "Parcels Office"; the object `steps` shown as "stairs", a
+  plural (id, art and cases unchanged, so no pack was made again); en-US "cafeteria counter";
+  hints "Statement:"; "Column 4 downstairs" (`enGridWhere`); "Frosty never goes in the
+  Bakery or on the toboggan." (GEN-071); the glossary card "In / on / at" (and de, fr, it, ro).
+- **Every language:** the card line "People can be on it." (GEN-078; es, fr, pl changed).
+- **The case list** never shows the count of people (APP-UX-017; `PackLine` simplified).
+- **Translations:** es, ro, de, it, fr, pt-PT as the audit proposed; ro grids said with
+  `roGridAt`. ChatGPT and Gemini: de "am Teich / am See" and pt-PT "no Cais 1/2/3" applied,
+  pl "pan / pani" kept (they differed). Not applied: es "1 persona más", ro "nicio altă
+  pisică" (each changes the statement's meaning). docs/features/Translation.md.
+- Tests: `test/lang/audit_answers_test.dart`, and the old lines updated where tests quoted them.

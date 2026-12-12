@@ -463,7 +463,9 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
             final word = rows
                 ? (n.length == 1 ? 'Zeile' : 'Zeilen')
                 : (n.length == 1 ? 'Spalte' : 'Spalten');
-            return '**$word ${joined(n, 'und')}**';
+            // "die Spalten 1 und 2" (owner, 2026-12-12, the gameplay audit
+            // C-45: "füllen Spalten 1 und 2" until then).
+            return 'die **$word ${joined(n, 'und')}**';
           }
 
           final rows = list(true);
@@ -472,7 +474,7 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
             if (rows.isNotEmpty) rows,
             if (cols.isNotEmpty) cols,
           ].join(' und ');
-          return '$who füllen $lines${ofGrid(s.lines.first.$1)}, also kann '
+          return '$who belegen $lines${ofGrid(s.lines.first.$1)}, also kann '
               'niemand sonst dort sein.';
         }
         final few = mode == Mode.detective && c.lost == null

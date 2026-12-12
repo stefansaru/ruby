@@ -471,7 +471,7 @@ solution A=1:1:1 B=1:2:3 C=1:3:2 D=2:2:3 E=2:1:2 V=2:3:1
       LessonStep.place('Place {C}', '{C} was on the [[twogrids|same grid]] as {A}, in row 3. Columns 1 and 3 Downstairs are taken.', 'C', '1:B3'),
       LessonStep.place('Place {E}', "{E} was on the Upstairs [[grid|grid]], in column 2. Row 2 is {D}'s and a potted plant blocks row 3.", 'E', '2:B1'),
       LessonStep.place('The last square', 'Downstairs is full: three rows, three {ones}. Upstairs, row 3 and column 1 are left.', 'V', '2:A3'),
-      LessonStep.tip('Another area', 'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Landing.'),
+      LessonStep.tip('Another area', 'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} on the Landing.'),
     ],
   ),
   Lesson(

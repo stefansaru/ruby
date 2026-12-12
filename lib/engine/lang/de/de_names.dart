@@ -305,7 +305,7 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'train seat': DeNoun('Zugsitze', _p),
   'seat pair table': DeNoun('Sitze', _p, tail: ' mit Tisch'),
   'seesaw': DeNoun('Wippen', _p),
-  'service desk': DeNoun('Schalter', _p),
+  'service desk': DeNoun('Serviceschalter', _p),
   'canteen counter': DeNoun('Essensausgaben', _p),
   'shelf': DeNoun('Regale', _p),
   'ship wheel': DeNoun('Steuerräder', _p),
@@ -436,7 +436,9 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   // A lamp post, "street lamp" in English (owner, 2026-12-06).
   'street lamp': DeNoun('Straßenlaterne', _f),
   'display case': DeNoun('Vitrine', _f),
-  'service desk': DeNoun('Schalter', _m),
+  // "Serviceschalter": "Schalter" beside the bank's "Kassenschalter" in one
+  // case could be confused (owner, 2026-12-12, the gameplay audit C-42).
+  'service desk': DeNoun('Serviceschalter', _m),
   'kitchen worktop': DeNoun('Arbeitsplatte', _f),
   'cargo pallet': DeNoun('Frachtpalette', _f),
   'cargo net': DeNoun('Frachtnetz', _n),
@@ -649,7 +651,10 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'Clearing': DeArea('Lichtung', _f, 'auf'),
   // "Evergreens" in English: the pine tree is an object.
   'Pines': DeArea('Nadelwald', _m),
-  'Lake': DeArea('See', _m, 'auf'),
+  // "am" (owner, 2026-12-12, the gameplay audit C-46: asked of ChatGPT and
+  // Gemini, both "am Teich / am See"; docs/features/Translation.md). "auf"
+  // until then.
+  'Lake': DeArea('See', _m, 'an'),
   'Cabin': DeArea('Hütte', _f),
   'ship|Cabin': DeArea('Kajüte', _f),
   'Path': DeArea('Weg', _m, 'auf'),
@@ -666,7 +671,10 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'Yard': DeArea('Hof', _m, 'auf'),
   'school|Yard': DeArea('Schulhof', _m, 'auf'),
   'House': DeArea('Haus', _n),
-  'Pond': DeArea('Teich', _m, 'auf'),
+  // "am" (owner, 2026-12-12, the gameplay audit C-46: asked of ChatGPT and
+  // Gemini, both "am Teich / am See"; docs/features/Translation.md). "auf"
+  // until then.
+  'Pond': DeArea('Teich', _m, 'an'),
   // The stream (GEN-094, 2026-12-11; agent draft).
   'Stream': DeArea('Bach', _m),
   'Orchard': DeArea('Obstgarten', _m),

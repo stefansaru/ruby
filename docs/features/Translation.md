@@ -1718,3 +1718,62 @@ Romanian "pisici femele" (owner, 2026-12-06).
 `r1212_<lang>_alike_merged.md`, and what was applied, string by string,
 `r1212_applied.md`. `output/` is not in git. The native read of TODO 142 stays open: two
 models agreeing is not a native speaker.
+
+## The owner's answers on the gameplay audit (2026-12-12)
+
+**Why:** the gameplay audit of 2026-12-12 (`output/audit_2026-12-12/audit_report.md` and
+`C_words.md`) left 40 findings for the owner; the owner answered them by multiple choice the
+same day (TODO.md, "go ahead with the findings", "Owner's answers") and ruled: apply every
+proposed translation fix (es, ro, de, it, fr, pt-PT); the three unclear ones go to ChatGPT
+and Gemini, changed only where both agree.
+
+**English** (en-GB and en-US): "at the Bus Stop", "at the Base Station", "at the Fire
+Circle" (`enAtAreas`); "on the Roofs", "on the Landing", "on the Canal Side", "on the
+Boulevard", "on the Avenue" (`enOnAreas`); the Forecourt, the Sand and the Market keep "in".
+The Parcels area shows as "Parcels Office" (`enAreas`; the key stays). The object `steps`
+shows as "stairs", a plural ("some stairs"; `enObjects`, `enPlurals`): "steps" is the
+distance word ("9 steps from Hugo") and a case had both. The id, the art and every case keep
+"steps"; no pack changed. en-US "cafeteria counter" in the "Cafeteria". A hint quoting a
+statement with no speaker says "Statement:" ("Clue:" until then). A line of a grid:
+"**Column 4** downstairs", "on the Ground Floor", "in the Old Town" (`enGridWhere`; "of the
+Downstairs" until then). The Christmas rule is one list: "Frosty never goes in the Bakery or
+on the toboggan." The glossary card of "in" is "In / on / at", and so in de "In / auf / an",
+fr "Dans / sur / à", it "In / su / a", ro "În / pe / la".
+
+**The card line** of an object one may be on says "may be there", not "stand": "People can be
+on it.", es "pueden estar encima", fr "peuvent être dessus", pl "mogą być na nim" (de, it,
+pt, ro already said so: "darauf sein", "starci sopra", "ficar em cima", "pot sta pe").
+
+**The stairs in the other languages** keep their words: where a language has its own word
+for stairs, that word is already another name a case can show beside them. de "Stufen"
+("Treppe" is in "Treppenhaus", the Stairwell of the same place), fr "marches" ("Escalier"
+is that Stairwell), es "escalones", it "gradini" and pt "degraus" ("escalera", "scala",
+"escada" name the ladder), ro "trepte" (owner, 2026-12-06: "scăriță" read as a small
+ladder), pl "schodki" (small stairs already).
+
+**The other languages, as the audit proposed:** es "Muelle de carga" ("en Carga" was no place
+noun), "Círculo del fuego" ("en la Fogata" read as in the fire), "excepto al seto"; ro the
+sentence says the tab ("în cușete", "în piață", "în curte"), "Atelier de pictură", "tejghea de
+bucătărie", "în clasa a doua" (and "în clasa întâi"), the tab "Sală de așteptare", a grid
+said with no "grila" ("Era în **vagoanele din față**", "pe coloana 4 de la parter",
+`roGridAt`); fr "sur le Palier", "sur la Mer", "dans la boîte, dans la Cuisine" (a comma
+between two "dans"), "sur la luge en bois" in the rule; de "Serviceschalter", "belegen die
+Spalten 1 und 2", the rule's two lists; it "sul Pianerottolo", "sulla Banchina", "in
+Strada"; pt-PT "Bistro", the false statement in « ».
+
+**Not applied, and why:** es "exactamente 1 persona más" (huge-145): the line counts the
+pocket watch too ("Contando el reloj de bolsillo"), so the one may be the watch and
+"persona" would make it false. ro "nicio altă pisică" for "nicio pisică femelă" (A-14): the
+statement counts the female cats only, so "altă pisică" changes its meaning; it stays for a
+native reader (TODO 142).
+
+**The three unclear ones**, asked of `gpt-6.2-sol` and `gemini-4-neon` the same neutral
+question (`output/translation/ai/2026-12-12_audit_unclear_{chatgpt,gemini}.md`):
+
+| Question | ChatGPT | Gemini | Applied |
+|---|---|---|---|
+| pl "pan / pani" for the Christmas cast | another word ("postać męska / żeńska") | keep "pan / pani" | nothing (they differ) |
+| de "auf dem Teich / See" | "am Teich / am See" | "am Teich / am See" | "am Teich", "am See" |
+| pt-PT "na Plataforma 2" | "no Cais 2" | "no Cais 2" | "no Cais 1/2/3" |
+
+Two models agreeing is not a native speaker: the native read of TODO 142 stays open.

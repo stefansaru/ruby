@@ -781,8 +781,12 @@ mixin DeStatements on WordingBase, DeCommon {
       final stay = one ? 'bleibt' : 'bleiben';
       if (areas.isEmpty) return '$who $be nie ${joined(kinds, 'oder')}.';
       if (line.only) return '$who $stay nur ${joined(areas, 'und')}$never.';
+      // "nie in der Bäckerei, im Postamt oder im Gasthaus und nie im
+      // Holzwagen oder auf der Eckbank" (owner, 2026-12-12, the gameplay
+      // audit C-43: the areas and the objects each one list; "... oder im
+      // Gasthaus oder im Holzwagen oder auf der Eckbank" until then).
       return '$who $be nie ${joined(areas, 'oder')}'
-          '${kinds.isEmpty ? '' : ' oder ${joined(kinds, 'oder')}'}.';
+          '${kinds.isEmpty ? '' : ' und nie ${joined(kinds, 'oder')}'}.';
     }
 
     return switch (rule.rule) {

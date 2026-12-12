@@ -156,6 +156,15 @@ const Map<String, N> ptObjects = <String, N>{
 };
 
 const Map<String, N> ptAreas = <String, N>{
+  // "Bistro", not Brazil's "Bistrô" (owner, 2026-12-12, the gameplay
+  // audit C-54).
+  'Bistro': ('Bistro', 'm'),
+  // "no Cais 2", Portugal's word for a station platform (owner, 2026-12-12,
+  // the gameplay audit C-55: asked of ChatGPT and Gemini, both "Cais";
+  // docs/features/Translation.md). Brazil's "Plataforma" until then.
+  'Platform 1': ('Cais 1', 'm'),
+  'Platform 2': ('Cais 2', 'm'),
+  'Platform 3': ('Cais 3', 'm'),
   // A room of a ship is a "camarote" in Portugal ("cabine" in Brazil);
   // the entrance hall of a museum an "átrio" ("saguão" in Brazil).
   'ship|Cabin': ('Camarote', 'm'),

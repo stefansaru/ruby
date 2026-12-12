@@ -71,7 +71,7 @@ void main() {
       final few = parseCase(cabin('barred outdoors M A'));
       expect(
         stripLinks(en.barredRule(few, few.barred.single, Mode.christmas)),
-        "Mrs Claus doesn't go in the Parlour.",
+        'Mrs Claus never goes in the Parlour.',
       );
       expect(
         stripLinks(ro.barredRule(few, few.barred.single, Mode.christmas)),
@@ -90,7 +90,9 @@ void main() {
       final few2 = parseCase(cabin('barred animals B A off s'));
       expect(
         stripLinks(en.barredRule(few2, few2.barred.single, Mode.christmas)),
-        "Reindeer don't go in the Parlour, never on the sleigh.",
+        // One list (owner, 2026-12-12, the gameplay audit C-21; "Reindeer
+        // don't go in the Parlour, never on the sleigh." until then).
+        'Reindeer never go in the Parlour or on the sleigh.',
       );
       expect(
         stripLinks(ro.barredRule(few2, few2.barred.single, Mode.christmas)),
@@ -179,7 +181,8 @@ void main() {
             );
           } else if (line.areas.isNotEmpty) {
             barred++;
-            expect(said, contains(' go '), reason: c.id);
+            // "never goes" / "never go" (owner, 2026-12-12, C-21).
+            expect(said, contains(' never go'), reason: c.id);
             expect(
               stripLinks(ro.barredRule(c, b, Mode.christmas)),
               contains(' nu intră '),

@@ -302,7 +302,11 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
     if (index == lie) {
       return "The false statement is ${named(speaker)}'s: $text";
     }
-    return speaker == null ? 'Clue: $text' : '${named(speaker)} said: $text';
+    // "Statement:", the game's word (owner, 2026-12-12, the gameplay audit
+    // C-19; "Clue:" until then).
+    return speaker == null
+        ? 'Statement: $text'
+        : '${named(speaker)} said: $text';
   }
 
   @override
@@ -326,7 +330,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
             '${cell.col + 1}** ${two ? 'there ' : ''}are taken.';
       case Technique.lastInLine:
         final (grid, isRow, index) = s.line!;
-        final where = two ? ' of the ${gridName(c, grid)}' : '';
+        final where = two ? enGridWhere(gridName(c, grid)) : '';
         final line = isRow ? '**Row ${index + 1}**' : '**Column ${index + 1}**';
         // "is still possible there" (owner, 2026-12-09, R28: "only the
         // sardine can can still be there" until then).
@@ -336,7 +340,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
         // The owner's sentence (2026-12-02): somebody stands on the one
         // free square of a line, not yet known who.
         final (grid, isRow, index) = s.line!;
-        final where = two ? ' of the ${gridName(c, grid)}' : '';
+        final where = two ? enGridWhere(gridName(c, grid)) : '';
         final cell = c.cells[s.square!];
         final line = isRow ? '**Row ${index + 1}**' : '**Column ${index + 1}**';
         final across = isRow
@@ -351,7 +355,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
         final line = s.line;
         if (line != null) {
           final (grid, isRow, index) = line;
-          final where = two ? ' of the ${gridName(c, grid)}' : '';
+          final where = two ? enGridWhere(gridName(c, grid)) : '';
           final what = isRow ? 'row' : 'column';
           return 'Every square left for ${named(s.person)} is in '
               '**$what ${index + 1}**$where, so nobody else can be in that '
@@ -395,7 +399,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
 
           final rows = list(true);
           final cols = list(false);
-          final where = two ? ' of the ${gridName(c, s.lines.first.$1)}' : '';
+          final where = two ? enGridWhere(gridName(c, s.lines.first.$1)) : '';
           final lines = <String>[
             if (rows.isNotEmpty) rows,
             if (cols.isNotEmpty) cols,
@@ -432,7 +436,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
         return '${piece(c, dead.person!, mode)} would have no square left';
       case DeadEndKind.noOne:
         final (grid, isRow, index) = dead.line!;
-        final where = two ? ' of the ${gridName(c, grid)}' : '';
+        final where = two ? enGridWhere(gridName(c, grid)) : '';
         return 'nobody could be in **${isRow ? 'row' : 'column'} '
             '${index + 1}**$where';
       case DeadEndKind.tooFew:
@@ -450,7 +454,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
         if (i == noTouchRule) return 'two would be next to each other';
         final speaker = c.clues[i].subject;
         return speaker == null
-            ? 'the clue could not be true'
+            ? 'the statement could not be true'
             : 'what ${piece(c, speaker, mode)} said could not be true';
     }
   }

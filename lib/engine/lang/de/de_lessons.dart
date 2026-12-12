@@ -492,7 +492,7 @@ const Map<String, String> deLessons = <String, String>{
       'Das Erdgeschoss ist voll: drei Zeilen, drei {ones}. Im Obergeschoss sind Zeile 3 und Spalte 1 übrig.',
   'Another area':
       'Ein anderer Bereich',
-  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Landing.':
+  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} on the Landing.':
       'Das Obergeschoss hat zwei [[area|Bereiche]]. {D:Nom} war im Schlafzimmer, also war nur {E} mit {V:dat} im Treppenflur.',
   // ---- lesson-11 ----
   'Looking and Steps':

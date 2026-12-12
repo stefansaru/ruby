@@ -364,14 +364,14 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
             'ocupate.';
       case Technique.lastInLine:
         final (grid, isRow, index) = s.line!;
-        final where = two ? ' de pe grila ${gridName(c, grid)}' : '';
+        final where = two ? gridFrom(c, grid) : '';
         final line = isRow ? '**rândul ${index + 1}**' : '**coloana ${index + 1}**';
         return 'Pe $line$where trebuie să fie cineva și doar '
             '${named(s.person)} mai poate fi acolo.';
       case Technique.oneFreeSquare:
         // Agent draft (2026-12-02), not read by a native speaker.
         final (grid, isRow, index) = s.line!;
-        final where = two ? ' de pe grila ${gridName(c, grid)}' : '';
+        final where = two ? gridFrom(c, grid) : '';
         final cell = c.cells[s.square!];
         final line = isRow
             ? '**rândul ${index + 1}**'
@@ -387,7 +387,7 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
         final one = s.line;
         if (one != null) {
           final (grid, isRow, index) = one;
-          final where = two ? ' de pe grila ${gridName(c, grid)}' : '';
+          final where = two ? gridFrom(c, grid) : '';
           final (what, that) = isRow
               ? ('rândul', 'pe acel rând')
               : ('coloana', 'pe acea coloană');
@@ -432,7 +432,7 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
 
           final rows = list(true);
           final cols = list(false);
-          final where = two ? ' de pe grila ${gridName(c, s.lines.first.$1)}' : '';
+          final where = two ? gridFrom(c, s.lines.first.$1) : '';
           final lines = <String>[
             if (rows.isNotEmpty) rows,
             if (cols.isNotEmpty) cols,
@@ -478,7 +478,7 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
         return '${piece(c, dead.person!, mode)} nu ar mai avea nicio căsuță';
       case DeadEndKind.noOne:
         final (grid, isRow, index) = dead.line!;
-        final where = two ? ' de pe grila ${gridName(c, grid)}' : '';
+        final where = two ? gridFrom(c, grid) : '';
         return 'nimeni nu ar putea fi pe '
             '**${isRow ? 'rândul' : 'coloana'} ${index + 1}**$where';
       case DeadEndKind.tooFew:

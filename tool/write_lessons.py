@@ -255,7 +255,7 @@ LESSONS = [
         place("Place {C}", "{C} was on the [[twogrids|same grid]] as {A}, in row 3. Columns 1 and 3 Downstairs are taken.", "C", "1:B3"),
         place("Place {E}", "{E} was on the Upstairs [[grid|grid]], in column 2. Row 2 is {D}'s and a potted plant blocks row 3.", "E", "2:B1"),
         place("The last square", "Downstairs is full: three rows, three {ones}. Upstairs, row 3 and column 1 are left.", "V", "2:A3"),
-        tip("Another area", "Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Landing."),
+        tip("Another area", "Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} on the Landing."),
     ]),
     ("Seeing an object, steps apart, an object on two sides", True, [
         place("Place {D}", "{D} was on a garden bench. There is one.", "D", "D4"),

@@ -44,12 +44,14 @@ enGlossary = <String, (String, String)>{
     // e.g. when you tap the highlighted 'at' should appear 'in / at'"):
     // the "at" of "at Platform 2" and "at the Campsite" opens this card,
     // as the "in" does. The text is proposed copy; "In" until then.
-    'In / at',
+    // "In / on / at" (owner, 2026-12-12, approved; the gameplay audit C-02:
+    // "on the Deck" opened a card that named no "on").
+    'In / on / at',
     // "on a tag" (owner, 2026-12-09, R07; "written on its wall" until
     // then): the grid shows a tag.
-    '**In** or **at** an area means on any square of that area: in the '
-        'Kitchen, at Platform 2. The thick walls show where an area ends, '
-        'and its name is on a tag.',
+    '**In**, **on** or **at** an area means on any square of that area: in '
+        'the Kitchen, on the Deck, at Platform 2. The thick walls show where '
+        'an area ends, and its name is on a tag.',
   ),
   'on': (
     'On',

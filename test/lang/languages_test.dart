@@ -103,7 +103,11 @@ List<(String, RegExp)> foreignNames(Wording w, CaseDef c) {
               unicode: true,
             ).hasMatch,
           ) &&
-          !w.sameAsEnglish.contains(key))
+          !w.sameAsEnglish.contains(key) &&
+          // English says "steps" of a distance; the object is the "stairs"
+          // since 2026-12-12 (owner, the gameplay audit C-05).
+          !(key == 'steps' &&
+              (w.language == Language.enGb || w.language == Language.enUs)))
         (
           key,
           RegExp(

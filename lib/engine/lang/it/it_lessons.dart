@@ -464,8 +464,8 @@ const Map<String, String> itLessons = <String, String>{
       'Il Piano di sotto è pieno: tre righe, tre {ones}. Al Piano di sopra restano la riga 3 e la colonna 1.',
   'Another area':
       "Un'altra zona",
-  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Landing.':
-      'Il Piano di sopra ha due [[area|zone]]. {D} era nella Camera, quindi solo {E} era con {V} nel Pianerottolo.',
+  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} on the Landing.':
+      'Il Piano di sopra ha due [[area|zone]]. {D} era nella Camera, quindi solo {E} era con {V} sul Pianerottolo.',
   // ---- lesson-11 ----
   'Looking and Steps':
       'Vedere e contare i passi',

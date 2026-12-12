@@ -80,9 +80,8 @@ void main() {
     // Blitzen kept out of the Parlour only: the line names the Parlour.
     // No fireplace: the Parlour has a free square in row 2.
     final c = parseCase(
-      cabin(
-        barred: 'barred animals B A',
-      ).replaceFirst('Bl. B.. Af. C..', 'Bl. B.. A.. C..'),
+      cabin(barred: 'barred animals B A')
+          .replaceFirst('Bl. B.. Af. C..', 'Bl. B.. A.. C..'),
     );
     expect(barredLine(c, c.barred.single).only, isFalse);
     final s = CaseSession(c);
@@ -93,7 +92,8 @@ void main() {
     final rule = walk.steps.firstWhere(
       (WalkStep w) => w.clue == barredRuleIndex(0),
     );
-    expect(rule.text, "Reindeer don't go in the Parlour.");
+    // Owner, 2026-12-12 (the gameplay audit C-21): "never goes".
+    expect(rule.text, 'Reindeer never go in the Parlour.');
     expect(rule.areas, <int>{0});
     expect(ruleSteps(c), isNotEmpty);
   });

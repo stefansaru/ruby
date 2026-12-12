@@ -823,7 +823,12 @@ class _Tiles extends StatelessWidget {
                                 ),
                               ),
                               clipBehavior: Clip.antiAlias,
-                              child: Center(
+                              // At the top, so the places of a line stand
+                              // level when one tile has a line more under
+                              // it (its app code), as the count of people
+                              // no longer evens them (2026-12-12).
+                              child: Align(
+                                alignment: Alignment.topCenter,
                                 child: tile(context, line * columns + k, true),
                               ),
                             ),
@@ -838,42 +843,25 @@ class _Tiles extends StatelessWidget {
   );
 }
 
-/// The line of a row of a level's list ([Wording.packLine]): the whole
-/// line when it fits, else the line without its count ("School at
-/// Christmas · 6x6"; owner, 2026-12-09, R25 a: "drop '· 5 characters'
-/// from a list row when it does not fit"; [packLineWithoutCount]); that
-/// too drawn a little smaller only when even it does not fit. Until
-/// 2026-12-09 the whole line was shrunk to fit, to about 70% of its
-/// neighbours at 360 wide (the campaign report, R25).
+/// The line of a row of a level's list: the place and its size, without
+/// the count of people ("School at Christmas · 6x6"; owner, 2026-12-12,
+/// the gameplay audit A-16: "drop the 'N characters' count everywhere",
+/// [packLineWithoutCount]), drawn a little smaller only when it does not
+/// fit. From 2026-12-09 (R25 a) until then the count was dropped only from
+/// a row whose whole line did not fit, and some rows kept it while others
+/// did not; until 2026-12-09 the whole line was shrunk to fit, to about
+/// 70% of its neighbours at 360 wide (the campaign report, R25).
 class PackLine extends StatelessWidget {
   const PackLine(this.line, {super.key});
 
-  /// The whole line, with its count.
+  /// The line, the place and its size.
   final String line;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final style = DefaultTextStyle.of(context).style;
-      final painter = TextPainter(
-        text: TextSpan(text: line, style: style),
-        textDirection: Directionality.of(context),
-        textScaler: MediaQuery.textScalerOf(context),
-        maxLines: 1,
-      )..layout();
-      final fits = painter.width <= box.maxWidth;
-      painter.dispose();
-      final shown = fits ? line : packLineWithoutCount(line);
-      return FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: AlignmentDirectional.centerStart,
-        child: Text(
-          shown,
-          key: ValueKey<String>(fits ? 'pack-line-whole' : 'pack-line-short'),
-          maxLines: 1,
-        ),
-      );
-    },
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: AlignmentDirectional.centerStart,
+    child: Text(line, key: const ValueKey<String>('pack-line'), maxLines: 1),
   );
 }
 
@@ -943,8 +931,14 @@ class _PackList extends StatelessWidget {
             final size = c.sizes
                 .map(((int, int) g) => '${g.$1}x${g.$2}')
                 .join(' + ');
-            final line = words.packLine(c.setting, size, c.people, mode);
-            // In a tile, the place over its size and count (R23 a).
+            // The line without its count ("School at Christmas · 6x6"),
+            // in a row and in a tile alike (owner, 2026-12-12, the gameplay
+            // audit A-16: "drop the 'N characters' count everywhere"; from
+            // 2026-12-09, R25 a, dropped only where the line did not fit).
+            final line = packLineWithoutCount(
+              words.packLine(c.setting, size, c.people, mode),
+            );
+            // In a tile, the place over its size (R23 a).
             final (place, rest) = packLineParts(line);
             // A case of a printed book says its app code under its line
             // (owner, 2026-12-11: "the Case number and the difficulty level

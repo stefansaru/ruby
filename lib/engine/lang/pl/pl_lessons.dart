@@ -498,7 +498,7 @@ const Map<String, String> plLessons = <String, String>{
       'Parter jest pełny: trzy rzędy, trzy {ones}. Na piętrze zostały rząd 3 i kolumna 1.',
   'Another area':
       'Inny obszar',
-  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Landing.':
+  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} on the Landing.':
       'Piętro ma dwa [[area|obszary]]. {D} {D:byl} w sypialni, więc tylko {E} {E:byl} z {V:ins} na podeście.',
   // ---- lesson-11 ----
   'Looking and Steps':

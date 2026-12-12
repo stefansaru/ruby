@@ -518,7 +518,7 @@ const Map<String, String> roLessons = <String, String>{
       'Parterul este plin: trei rânduri, trei {ones}. La etaj au rămas rândul 3 și coloana 1.',
   'Another area':
       'Altă zonă',
-  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} in the Landing.':
+  'Upstairs has two [[area|areas]]. {D} was in the Bedroom, so only {E} was with {V} on the Landing.':
       'Etajul are două [[area|zone]]. {D} era în dormitor, deci doar {E} era cu {V} pe palier.',
   // ---- lesson-11 ----
   'Looking and Steps':
