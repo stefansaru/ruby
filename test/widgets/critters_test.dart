@@ -278,6 +278,116 @@ void main() {
     }
   });
 
+  test('APP-UX-038 a critter never stands where an object is drawn: not on '
+      'its squares (a long one spans them all), not on the square just above '
+      'it (owner, 2026-12-12: "Bird seems to hover above that bush"), nor on '
+      'a person', () async {
+    final image = await _drawing(
+      4,
+      4,
+      const Rect.fromLTWH(0, 0, 4, 4),
+      Colors.brown,
+    );
+    // Every case with a hedge (two squares or a corner) and a tree (tall,
+    // rising over its square) among their objects, in all three modes.
+    final cases = <(CaseDef, Mode)>[
+      for (final (mode, packs) in <(Mode, Map<String, List<String>>)>[
+        (Mode.detective, casePacks),
+        (Mode.cat, catPacks),
+        (Mode.christmas, christmasPacks),
+      ])
+        for (final text in packs.values.expand((List<String> p) => p))
+          if (text.contains(' hedge\n') &&
+              RegExp(r' (apple |pine )?tree\n').hasMatch(text))
+            (parseCase(text), mode),
+    ];
+    expect(cases.length, greaterThan(20));
+    var checked = 0;
+    var drawnCount = 0;
+    for (final (c, mode) in cases) {
+      for (var g = 0; g < c.grids.length; g++) {
+        final grid = c.grids[g];
+        final plan = LifePlan.of(c, g, WeatherPlan.of(c, mode), mode);
+        for (final (spot, _, _) in plan.visits) {
+          final k = spot.kind;
+          // Perched by design: the sparrow (the robin on snow) and the
+          // owl in a tree's crown, the butterfly and the bee on their
+          // flowers, the seal in its ice hole.
+          final on = c.cells[spot.square].kind;
+          final under = on < 0 ? '' : c.kinds[on].name;
+          if ((k.way == CritterWay.first && k != Critter.snail) ||
+              crownKinds.contains(under) ||
+              under == 'ice hole') {
+            continue;
+          }
+          final x = c.cells[spot.square];
+          expect(x.kind, lessThan(0), reason: '${c.id} $k on an object');
+          if (x.row + 1 < grid.rows) {
+            final below = grid.cellAt[x.row + 1][x.col];
+            if (below >= 0 && c.cells[below].kind >= 0) {
+              fail(
+                '${c.id} $k just above ${c.kinds[c.cells[below].kind].name}',
+              );
+            }
+          }
+          checked++;
+        }
+        // Nor on a person: with the people at their solution's squares, no
+        // critter is drawn on one (the board's own rule, case_grid's
+        // `_blocked`).
+        final people = c.solution!.toSet();
+        for (final (_, from, to) in plan.visits.take(30)) {
+          final t = (from + to) / 2;
+          for (final (_, at, _) in critterFrames(
+            plan,
+            t,
+            (String _) => image,
+            (int square, Critter _) => people.contains(square),
+          )) {
+            expect(people, isNot(contains(at.square)));
+            drawnCount++;
+          }
+        }
+      }
+    }
+    expect(checked, greaterThan(100));
+    expect(drawnCount, greaterThan(100));
+  });
+
+  test('APP-UX-038 a walking critter has a soft shadow under its feet, a '
+      'sitting flier a faint one that fades as it rises, a swimmer none', () {
+    const square = Rect.fromLTWH(0, 0, 64, 64);
+    final walker = Critter.values.firstWhere(
+      (Critter k) => k.way == CritterWay.walker,
+    );
+    final flier = Critter.values.firstWhere(
+      (Critter k) => k.way == CritterWay.flier,
+    );
+    final swimmer = Critter.values.firstWhere(
+      (Critter k) => k.way == CritterWay.swimmer,
+    );
+    CritterAt at(Critter k, double y) => (
+      kind: k,
+      square: 0,
+      frame: 0,
+      foot: Offset(16, y),
+      flip: false,
+      alpha: 1,
+    );
+    final (oval, dark) = critterShadow(at(walker, 29), square, 64, 32)!;
+    expect(dark, critterShadowAlpha);
+    // Under its feet: on the ground line, centred on its foot.
+    expect(oval.center, const Offset(32, 58));
+    expect(oval.height, lessThan(oval.width));
+    final (_, faint) = critterShadow(at(flier, 28), square, 64, 32)!;
+    expect(faint, lessThan(dark));
+    final (high, higher) = critterShadow(at(flier, 22), square, 64, 32)!;
+    expect(higher, lessThan(faint));
+    expect(high.center.dy, oval.center.dy - 2, reason: 'on the ground');
+    expect(critterShadow(at(flier, 10), square, 64, 32), isNull);
+    expect(critterShadow(at(swimmer, 26), square, 64, 32), isNull);
+  });
+
   test('APP-UX-038 a placed piece makes a critter scurry off; one never seen '
       'there does not come; a tapped critter hops', () {
     const spot = (kind: Critter.mouse, square: 4, area: 0);

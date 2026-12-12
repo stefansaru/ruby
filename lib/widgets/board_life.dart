@@ -26,6 +26,7 @@ import '../data/table_tops.dart';
 import '../engine/model.dart';
 import '../engine/objects.dart';
 import '../engine/wording.dart' show Mode;
+import 'board_objects.dart' show shadowInk;
 import 'critters.dart';
 import 'grid_light.dart';
 import 'station_paint.dart' show StationPlan;
@@ -583,8 +584,10 @@ class LifePlan {
     }
     String? floorAt(int area) => floorOf(c.areas[area].name, c.setting);
     // A snail only on a free square: never on a plant or any object (the
-    // emulator audit of 2026-12-12: a snail on a blueberry bush).
-    bool free(int square) => c.cells[square].kind < 0;
+    // emulator audit of 2026-12-12: a snail on a blueberry bush), nor just
+    // above one (owner, 2026-12-12: "Bird seems to hover above that bush";
+    // [critterRoom]).
+    bool free(int square) => critterRoom(c, square);
     // A snail anywhere on the grass outdoors (owner, the second phone
     // review of 2026-12-11: "snail could appear anywhere on the grass
     // outdoors"): three free squares of each grassy area, by the case's
@@ -686,7 +689,8 @@ class LifePlan {
 
 /// The free square beside the plant on [square] where its snail creeps:
 /// the square of [area] to its right, else to its left, else below it,
-/// that holds no object and lies in the open; null when there is none.
+/// that holds no object, has none below it ([critterRoom]) and lies in the
+/// open; null when there is none.
 int? _besideOf(
   CaseDef c,
   int gridIndex,
@@ -703,7 +707,7 @@ int? _besideOf(
     final at = grid.cellAt[r][k];
     if (at < 0) continue;
     final y = c.cells[at];
-    if (y.area == area && y.kind < 0 && levels[y.area] == Shade.open) {
+    if (y.area == area && critterRoom(c, at) && levels[y.area] == Shade.open) {
       return at;
     }
   }
@@ -1088,6 +1092,23 @@ void paintLife(
   CritterStir? stir,
 ]) {
   for (final (_, c, image) in critterFrames(plan, t, drawing, blocked, stir)) {
+    // Its soft shadow first, under its feet ([critterShadow]): an oval,
+    // darker in its inner half.
+    final shadow = critterShadow(c, rectOf(c.square), cell, image.width);
+    if (shadow != null) {
+      final (oval, alpha) = shadow;
+      final ink = Paint()..color = shadowInk.withValues(alpha: alpha / 2);
+      canvas
+        ..drawOval(oval, ink)
+        ..drawOval(
+          Rect.fromCenter(
+            center: oval.center,
+            width: oval.width * 0.6,
+            height: oval.height * 0.6,
+          ),
+          ink,
+        );
+    }
     final dest = critterBox(
       c,
       rectOf(c.square),

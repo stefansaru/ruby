@@ -568,8 +568,25 @@ List<CritterLine> critterLinesOf(String setting, Mode mode) {
   ];
 }
 
+/// Whether a critter may stand on [square] of [c]: no object covers it,
+/// and none stands on the square below it, whose drawing reaches up into
+/// it or meets its foot (owner, 2026-12-12, input/bird_hover.png: "Bird
+/// seems to hover above that bush": a critter at the foot of the square
+/// just above a hedge read as floating over it). A long object covers
+/// every square it spans; a person is kept off at draw time (the board's
+/// `blocked`, [critterFrames]).
+bool critterRoom(CaseDef c, int square) {
+  final x = c.cells[square];
+  if (x.kind >= 0) return false;
+  final grid = c.grids[x.grid];
+  if (x.row + 1 >= grid.rows) return true;
+  final below = grid.cellAt[x.row + 1][x.col];
+  return below < 0 || c.cells[below].kind < 0;
+}
+
 /// The squares of the areas [names] on grid [gridIndex] of [c] where
-/// [kind] may come, by its way: a free square (no object) of a dry floor
+/// [kind] may come, by its way (never where an object's drawing is,
+/// [critterRoom], but the owl's crown and the seal's ice hole): a free square (no object) of a dry floor
 /// for a walker, a flier, a stayer under a roof or a dangler; a free
 /// water square for a swimmer or a hover; a water square at the shore for
 /// a wader; a free land square beside the water for a leaper; a tree's
@@ -584,7 +601,7 @@ List<int> critterSquares(
   String? floor(int i) => floorOf(c.areas[c.cells[i].area].name, c.setting);
   bool wet(int i) => floor(i) == 'water';
   bool named(int i) => names.contains(c.areas[c.cells[i].area].name);
-  bool free(int i) => c.cells[i].kind < 0;
+  bool free(int i) => critterRoom(c, i);
   String? kindAt(int i) =>
       c.cells[i].kind < 0 ? null : c.kinds[c.cells[i].kind].name;
   Iterable<int> around(int i) sync* {
@@ -978,6 +995,47 @@ Rect critterBox(CritterAt c, Rect square, double cell, int w, int h) {
     foot.dy - h * unit,
     w * unit,
     h * unit,
+  );
+}
+
+/// How dark a walking critter's shadow is at its middle, and a sitting
+/// flier's (a faint one, gone as it rises): owner, 2026-12-12, with the
+/// hovering bird ("Bird seems to hover above that bush"): the critters on
+/// the ground stand on it like the objects, which cast theirs
+/// (`shadowAlpha`, board_objects.dart).
+const double critterShadowAlpha = 0.3;
+const double flierShadowAlpha = 0.12;
+
+/// The soft shadow under the feet of critter [c] on the square [square]
+/// (squares of [cell] logical pixels), its drawing [w] pixels wide: the
+/// oval it lies in and how dark it is at its middle; null for what has
+/// none (swimmers, hovers, waders, the hanging ones, the four first ones
+/// but the snail). Each lies on the ground of its way, so a hop or a
+/// flier's flight leaves it there, a flier's fading as it rises.
+(Rect, double)? critterShadow(CritterAt c, Rect square, double cell, int w) {
+  final k = c.kind;
+  final (ground, strength) = switch (k.way) {
+    CritterWay.walker => (29.0, critterShadowAlpha),
+    CritterWay.leaper => (28.0, critterShadowAlpha),
+    CritterWay.first when k == Critter.snail => (31.0, critterShadowAlpha),
+    CritterWay.flier => (
+      28.0,
+      flierShadowAlpha * (1 - (28 - c.foot.dy) / 12).clamp(0.0, 1.0),
+    ),
+    _ => (0.0, 0.0),
+  };
+  final alpha = strength * c.alpha;
+  if (alpha <= 0) return null;
+  final p = cell / gridArt;
+  final width = math.max(w * k.pixel * cell * 0.7, 4 * p);
+  final height = math.max(width * 0.3, 1.5 * p);
+  return (
+    Rect.fromCenter(
+      center: square.topLeft + Offset(c.foot.dx, ground) * p,
+      width: width,
+      height: height,
+    ),
+    alpha,
   );
 }
 
