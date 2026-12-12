@@ -2857,3 +2857,27 @@ counters.
   standing drawings deleted; `test/data/fence_test.dart` holds every pack to it and the
   check to refusing one. Packs made again: 382 of 3600 cases changed; nets in 117 cases
   (129 before).
+
+## The Train as a Train Station (2026-12-12; TODO "The Train as a Train Station ... Ruled on the mock boards")
+
+- **The plan (GEN-100, GEN-092 retired):** the Train, the Snow Train and the Steam Train are
+  stations (`StationLayout`, `lib/data/layout.dart`): tracks one square wide down or across
+  the grid, one track or two (one empty), the building as a band across the tracks' end, the
+  platforms beside, the Garden and the Forecourt beyond; cars of two squares, three on a grid
+  of nine or more. `layoutStation`, `stationDoors` in `lib/gen/gen_station.dart`; the
+  Engine's nose and seat, the cars' "a square for a person", a building room's things laid
+  by the cars first, a matching check and a look-ahead in the placement search (on a grid of
+  fifteen the search without it did not end) in `drawScene`. An empty
+  track is squares the grid lacks (`---`), chosen over an area under a blocking object: the
+  engine and solvers know missing squares already, and no clue can name a "Track". A station
+  grid is never cut at its corners.
+- **Data and names:** the three places rewritten (`settings.dart`, `christmas.dart`, the
+  Steam Train's copy in `vintage.dart` now differs by its drawings only); the new area names
+  and the `train nose` in all nine other languages as agent drafts; floors and table tops.
+- **The view:** `lib/widgets/station_paint.dart` (rails, shells, windows, couplers, the
+  yellow line, buffer stops; docs/ArtStyle.md 20), the nose heading away from its cab
+  (`Art.trainNose`), people at 0.78 inside a car, no sway (docs/features/BoardLife.md 13).
+- **Art:** the three noses in four headings, drafts by hand (docs/Art.md 12.74), no AI cost.
+- **Packs:** 251 station cases made again (all six Detective levels and Christmas); every
+  other case byte for byte the same; the books' case lists made again.
+

@@ -252,9 +252,9 @@ const Set<String> backedKinds = <String>{
   // drawings are piles seen from the front corner, with no side that
   // reads as a back (docs/Art.md 12.33).
   'bar counter', //
-  // Drawn on 2026-12-04 (input/new20): the control console's back is the
-  // locomotive's front window, at the top lying and at the left standing.
-  'control console', //
+  // The control console (drawn 2026-12-04, input/new20, its back the
+  // locomotive's front window) left every place with the station
+  // (GEN-100, 2026-12-12): an engine of two squares has no room for it.
 };
 
 /// Long objects that only ever lie across, never up and down and never
@@ -339,7 +339,6 @@ const Set<String> cornerBackKinds = <String>{'corner bench'};
 const Set<String> wallBackedKinds = <String>{
   'bed', 'bunk', 'two-seat sofa', 'long sofa', 'piano', 'bathtub', //
   'kitchen worktop', 'bunk berth', 'seat pair table', 'bar counter', //
-  'control console', //
 };
 
 /// Counters with a working front and a back (GEN-098; owner, 2026-12-11,
@@ -584,6 +583,10 @@ const Set<String> waterRooms = <String>{
 /// ([plankSpans]), never beside another.
 const Set<String> plankBridgeKinds = <String>{'plank bridge'};
 
+/// The kind on a station engine's front square (GEN-100): drawn heading
+/// away from its cab (`Art.trainNose`).
+const String trainNoseKind = 'train nose';
+
 /// How many of its squares a pier has beside water at least (GEN-051 as
 /// amended on 2026-12-02: a Pier of twenty squares met the Sea at one).
 const int pierWetSquares = 2;
@@ -762,7 +765,8 @@ const Set<String> landmarks = <String>{
 /// can be on it) and a control console along the front window (two
 /// squares, blocks; its back the window, [backedKinds]). The stove, the
 /// log pile and the coal heap left both Engines, and both trains, then;
-/// their codes i, p and q went to these three.
+/// their codes i, p and q went to these three. Since the station (GEN-100,
+/// 2026-12-12) the engine is its nose and its cab: the driver seat stays.
 const List<KindSpec> trainKinds = <KindSpec>[
   KindSpec('x', 'bunk berth', sit: true, shape: Shape.two),
   KindSpec('y', 'seat pair table', sit: true, shape: Shape.two),
@@ -770,11 +774,14 @@ const List<KindSpec> trainKinds = <KindSpec>[
   KindSpec('r', 'dining table', sit: false),
   KindSpec('a', 'trunk stack', sit: false, shape: Shape.two),
   KindSpec('n', 'mail sacks', sit: true, shape: Shape.two),
-  KindSpec('b', 'bar counter', sit: false, shape: Shape.two),
   KindSpec('f', 'serving trolley', sit: false),
-  KindSpec('i', 'control desk', sit: false),
   KindSpec('p', 'driver seat', sit: true),
-  KindSpec('q', 'control console', sit: false, shape: Shape.two),
+  // The engine's front square (GEN-100; owner, 2026-12-11, night: "the
+  // engine's front square its drawn nose (an object, nobody on it)"). The
+  // control desk, the control console and the bar counter left the
+  // trains with the station: an engine of two squares has its nose and its
+  // cab's seat, and a car one square wide no room for a counter.
+  KindSpec('h', 'train nose', sit: false),
 ];
 
 class SettingDef {
@@ -805,7 +812,7 @@ class SettingDef {
   final String? base;
 
   /// How the place lays out its areas (GEN-089, night of 2026-12-10): a
-  /// [House] round a hall, a [TrainLayout] of cars in a row, a [Waterside]
+  /// [House] round a hall, a [StationLayout] of tracks and platforms, a [Waterside]
   /// with its canal, or the [OpenAir] growth every place had until then.
   /// Read by the generator only; a place keeps [OpenAir] until its own
   /// plan is built and drawn for the owner.
@@ -1290,68 +1297,65 @@ const List<SettingDef> todaySettings = <SettingDef>[
     'train',
     'Train',
     <String>['Front Cars', 'Rear Cars'],
-    // No sofa, double bed, rug or long wooden bench in a train (owner,
-    // 2026-12-03, problems 52 and 60): they went, and the train's own
-    // objects came the same day ([trainKinds]). First Class keeps the
-    // clothes rack (a coat rack) as well. The trunk stack and the mail
-    // sacks (Luggage Car), the bar counter and the serving trolley (Dining
-    // Car) joined on 2026-12-04 ([trainKinds]). The Engine is modern
-    // since the same day (problem 66): its control desk is its must, the
-    // stove, the log pile and the coal heap left it ([trainKinds]).
+    // A train station since 2026-12-12 (GEN-100; owner, 2026-12-11, night:
+    // "Perhaps we should go for "Train station" in which to have trains like
+    // vertical sauseges 1 square wide and long with cars separate and with
+    // railroad tracks design and platforms and station buildings and such";
+    // ruled on the mock boards the same night). No sofa, double bed, rug or
+    // long wooden bench in a train still (owner, 2026-12-03, problems 52 and
+    // 60), nor in its station (the long bench is checked over the whole
+    // place): the platforms have the park bench, the Waiting Room seats.
     <AreaSpec>[
-      // The room audit of 2026-12-05 (owner, "Approve all"): no crate in
-      // the modern cab; no wooden corner bench in any car (problems 52 and
-      // 60), the Dining Car without the bakery counter and the kitchen L
-      // and with the seat pair table; the Luggage Car without the coat
-      // rail and the trunk (the trunk stack carries the look).
-      AreaSpec('Engine', 'cpiq', must: 'i', grid: 0),
-      // No clothes rack in First Class since the night of 2026-12-10
-      // (owner: "the clothing rack makes less sense for a train"; the
-      // Luggage Car's baggage serves); listed for the books' frozen cases
-      // until they were made again with the packs (2026-12-11, GEN-085).
-      AreaSpec('First Class', 'ctlyz', must: 'cy'),
-      AreaSpec('Second Class', 'clyz', must: 'cy'),
-      // A candle on the Dining Car's tables, a reading lamp in the Sleeper
-      // (TODO 328, night of 2026-12-10): their light when they have no
-      // window (GEN-088).
-      AreaSpec('Dining Car', 'ctgyrbfk', must: 'tgr'),
-      AreaSpec('Sleeper', 'xlwze', must: 'x'),
-      AreaSpec('Luggage Car', 'ldzan', must: 'lz'),
-      // The outside of the train (GEN-092, night of 2026-12-10; owner: "long
-      // rectangular 'train cars' that start with the engine, and outside
-      // we can have trainstation, or forest or something on the exterior,
-      // like sea, beach"; by multiple choice a Platform, a Forest / Pine
-      // Wood, a Shore / Sea and Fields / Meadow): bands beside the cars on
-      // either grid.
-      AreaSpec('Platform', 'jlanu', must: 'ja', indoor: false),
-      AreaSpec('Pine Wood', 'mosuv', must: 'm', indoor: false),
-      AreaSpec('Shore', 'vmosu', must: 'v', indoor: false),
-      AreaSpec('Meadow', 'mouvs', must: 'u', indoor: false),
+      // The cars, one square wide: names short enough to fit (the mock:
+      // "1st Class" and "Dining" fit, "First Class" and "Dining Car" not).
+      AreaSpec('Engine', 'hp', must: 'hp', grid: 0),
+      AreaSpec('1st Class', 'ctlyz', must: 'cy'),
+      AreaSpec('2nd Class', 'clyz', must: 'cy'),
+      AreaSpec('Buffet', 'rtfyk', must: 'r'),
+      AreaSpec('Sleeper', 'xle', must: 'x'),
+      AreaSpec('Baggage Van', 'anlz', must: 'nl'),
+      // The station building.
+      AreaSpec('Ticket Hall', 'dgo', must: 'dg'),
+      AreaSpec('Waiting Room', 'cgso', must: 'co'),
+      AreaSpec('Station Cafe', 'wstv', must: 'ws'),
+      AreaSpec('Parcels', '23na', must: '2'),
+      AreaSpec('Cloakroom', '4la', must: '4'),
+      // The platforms beside the tracks, and the yard.
+      AreaSpec('Platform 1', 'j6o8l9', must: 'j', indoor: false),
+      AreaSpec('Platform 2', 'j6o8l9', must: 'j', indoor: false),
+      AreaSpec('Platform 3', 'j6o8l9', must: 'j', indoor: false),
+      AreaSpec('Garden', '0mq6', must: '0m', indoor: false),
+      AreaSpec('Forecourt', 'uj9', must: 'u', indoor: false),
     ],
     <KindSpec>[
       KindSpec('c', 'train seat', sit: true),
       KindSpec('t', 'small table', sit: false),
       KindSpec('l', 'suitcase', sit: false),
-      KindSpec('g', 'long table', sit: false, shape: Shape.two),
-      KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
-      // The outside's kinds (GEN-092), drawn for other places already.
-      KindSpec('j', 'street lamp', sit: false),
-      KindSpec('m', 'pine tree', sit: false),
-      KindSpec('o', 'fallen tree', sit: true, shape: Shape.three),
-      KindSpec('s', 'big rock', sit: false, shape: Shape.two),
-      KindSpec('u', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
-      KindSpec('v', 'small rock', sit: false),
-      KindSpec('d', 'ladder', sit: false, shape: Shape.three),
-      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
-      // 2026-12-10): light kinds (`lightKinds`). The place's lamp (j) is
-      // the street lamp of the Platform.
-      KindSpec('e', 'reading lamp', sit: false),
       KindSpec('k', 'candle', sit: false),
+      KindSpec('e', 'reading lamp', sit: false),
       ...trainKinds,
+      // The station's own (GEN-100), drawn for other places already.
+      KindSpec('d', 'sales counter', sit: false, shape: Shape.two),
+      KindSpec('g', 'plant', sit: false),
+      KindSpec('o', 'clock', sit: false),
+      KindSpec('w', 'coffee bar', sit: false, shape: Shape.two),
+      KindSpec('s', 'stool', sit: true),
+      KindSpec('v', 'pastry case', sit: false, shape: Shape.two),
+      KindSpec('2', 'cardboard box', sit: false),
+      KindSpec('3', 'crate', sit: false),
+      KindSpec('4', 'locker', sit: false),
+      KindSpec('j', 'street lamp', sit: false),
+      KindSpec('6', 'park bench', sit: true, shape: Shape.three),
+      KindSpec('8', 'kiosk', sit: false),
+      KindSpec('9', 'bin', sit: false),
+      KindSpec('0', 'flower bush', sit: false),
+      KindSpec('m', 'tree', sit: false),
+      KindSpec('q', 'bush', sit: false),
+      KindSpec('u', 'phone box', sit: false),
     ],
-    // A row of cars from the engine with the outdoors beside them
-    // (GEN-092, night of 2026-12-10).
-    layout: TrainLayout(),
+    // A station (GEN-100, 2026-12-12), a row of cars from the engine with
+    // the outdoors beside them until then (GEN-092, retired).
+    layout: StationLayout(),
   ),
   SettingDef(
     'ship',

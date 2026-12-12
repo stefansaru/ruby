@@ -13,7 +13,7 @@ import 'package:flutter/painting.dart';
 
 import '../data/christmas.dart' show floorOf;
 import '../data/periods.dart';
-import '../data/settings.dart' show WindowWall, plankBridgeKinds;
+import '../data/settings.dart' show WindowWall, plankBridgeKinds, trainNoseKind;
 import '../data/table_tops.dart';
 import '../engine/model.dart';
 import '../engine/objects.dart';
@@ -503,6 +503,10 @@ class BoardObjects {
     // A plank bridge runs from bank to bank, snowy on ice (GEN-094).
     final plank = plankBridgeKinds.contains(name)
         ? art.plankBridge(c, group.first)
+        : name == trainNoseKind
+        // An engine's nose heads away from its cab (GEN-100), laid on its
+        // square as the plank bridge is.
+        ? art.trainNose(c, group.first)
         : null;
     if (plank != null) {
       // On the art grid it is laid at the board's art pixel with its

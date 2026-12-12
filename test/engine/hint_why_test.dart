@@ -188,7 +188,9 @@ void main() {
           // "on a log", "in the bathtub": the kind's own preposition
           // (GEN-078; a Hard pack of 200 holds a bathtub count since
           // 2026-12-09).
-          final still = RegExp(' can still be (on|in) ');
+          // "behind" a counter where staff stand (GEN-099): the Ticket
+          // Hall's since the station (2026-12-12).
+          final still = RegExp(' can still be (on|in|behind) ');
           expect(plain, matches(still), reason: '${c.id}: $plain');
           // The one hinted is among those named, the count's number of them,
           // and the answer puts each of them on the kind.

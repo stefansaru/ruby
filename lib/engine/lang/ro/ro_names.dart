@@ -539,6 +539,8 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   // The modern Engine (2026-12-04, problem 66): agent drafts (TODO 142).
   'control desk': RoNoun('n', 'pupitru de comandă', 'pupitrul de comandă'),
   'driver seat': RoNoun('n', 'scaun de mecanic', 'scaunul de mecanic'),
+  // The train station (GEN-100, 2026-12-12): agent drafts.
+  'train nose': RoNoun('n', 'bot de tren', 'botul trenului'),
   'control console': RoNoun('f', 'consolă de comandă', 'consola de comandă'),
   // 2026-12-02, the new places' objects (draft, TODO 142).
   'barrier': RoNoun('f', 'barieră', 'bariera'),
@@ -668,6 +670,20 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Engine': RoArea('Locomotivă', 'în', 'locomotivă'),
   'First Class': RoArea('Clasa întâi', 'la', 'clasa întâi'),
   'Second Class': RoArea('Clasa a doua', 'la', 'clasa a doua'),
+  // The train station (GEN-100, 2026-12-12): agent drafts.
+  '1st Class': RoArea('Clasa întâi', 'la', 'clasa întâi'),
+  '2nd Class': RoArea('Clasa a doua', 'la', 'clasa a doua'),
+  'Buffet': RoArea('Vagon-bar', 'în', 'vagonul-bar'),
+  'Baggage Van': RoArea('Furgon', 'în', 'furgon'),
+  'Ticket Hall': RoArea('Casa de bilete', 'la', 'casa de bilete'),
+  'Waiting Room': RoArea('Sala de așteptare', 'în', 'sala de așteptare'),
+  'Station Cafe': RoArea('Bufetul gării', 'la', 'bufetul gării'),
+  'Parcels': RoArea('Coletărie', 'la', 'coletărie'),
+  'Cloakroom': RoArea('Garderobă', 'la', 'garderobă'),
+  'Platform 1': RoArea('Peron 1', 'pe', 'peronul 1'),
+  'Platform 2': RoArea('Peron 2', 'pe', 'peronul 2'),
+  'Platform 3': RoArea('Peron 3', 'pe', 'peronul 3'),
+  'Forecourt': RoArea('Piața gării', 'în', 'piața gării'),
   'Dining Car': RoArea('Vagon-bufet', 'în', 'vagonul-bufet'),
   // owner, 2026-12-06 (review walkthrough): short tabs, the sentences unchanged.
   'Sleeper': RoArea('Cușete', 'în', 'vagonul de dormit'),

@@ -376,28 +376,29 @@ void main() {
       );
     });
 
-    test('GEN-064 GEN-046 the modern Engine of both trains: a control desk '
-        'its must, a driver seat, a control console with its back to the '
-        'window; no stove, log pile or coal heap', () {
+    test('GEN-064 GEN-046 the Engine of every station: its nose and the '
+        "driver's seat; no stove, log pile, coal heap, control desk or "
+        'console since the station (GEN-100, 2026-12-12)', () {
       // Owner, 2026-12-04, problem 66: "the stove doesn't make sense to be
-      // inside the locomotive"; rulings "Control desk + driver seat",
-      // "Modern in both trains", "Long control console"; drawn the same
-      // day (input/new20).
+      // inside the locomotive"; 2026-12-11, night: "the engine's front
+      // square its drawn nose (an object, nobody on it)".
       KindSpec own(String name) =>
           trainKinds.firstWhere((KindSpec k) => k.name == name);
-      expect(own('control desk').sit, isFalse);
-      expect(own('control desk').shape, Shape.one);
       expect(own('driver seat').sit, isTrue);
       expect(own('driver seat').shape, Shape.one);
-      expect(own('control console').sit, isFalse);
-      expect(own('control console').shape, Shape.two);
-      expect(backedKinds, contains('control console'));
-      expect(own('control console').mounted, isFalse);
-      for (final id in <String>['train', 'snowtrain']) {
+      expect(own('train nose').sit, isFalse);
+      expect(own('train nose').shape, Shape.one);
+      for (final id in <String>['train', 'snowtrain', 'train_vintage']) {
         final s = findSetting(id)!;
         final names = <String>{for (final k in s.kinds) k.name};
         expect(
-          names.intersection(<String>{'stove', 'log pile', 'coal heap'}),
+          names.intersection(<String>{
+            'stove',
+            'log pile',
+            'coal heap',
+            'control desk',
+            'control console',
+          }),
           isEmpty,
           reason: id,
         );
@@ -405,16 +406,7 @@ void main() {
         final listed = <String>{
           for (final k in s.kinds.where(engine.allows)) k.name,
         };
-        expect(listed, <String>{
-          // No wooden crate in the modern cab (room audit, owner
-          // 2026-12-05).
-          'train seat', 'control desk', 'driver seat', 'control console', //
-        }, reason: id);
-        final musts = <String>{
-          for (final k in s.kinds)
-            if (engine.needs(k)) k.name,
-        };
-        expect(musts, <String>{'control desk'}, reason: id);
+        expect(listed, <String>{'train nose', 'driver seat'}, reason: id);
       }
     });
 

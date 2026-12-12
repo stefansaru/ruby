@@ -5214,3 +5214,26 @@ counter.
 **The standing volleyball net** ("no vertical nets please, just use something else instead"):
 not drawn here: another agent makes the generator lay the net only across a row and deletes
 `wide/volleyball_net_v1`, `_v2` with their `sizes.json` rows (the coordinator, 2026-12-12).
+
+### 12.74 The engine's nose, three looks in four headings (2026-12-12; DRAFTS, awaiting the owner)
+
+For the station (GEN-100; owner, 2026-12-11, night: "the engine's front square its drawn
+nose (an object, nobody on it)"; "the Steam Train with a steam engine's nose"). The front
+square of a train's engine is drawn as an object nobody stands on, seen from straight
+above, 32 x 32 in four headings (`train_nose_{n,s,e,w}.png`, `n` heading up; the plain
+`train_nose.png` is a copy of `_n` for the glossary). There are three looks. In
+`objects/` is the modern electric engine: a red shell 26 px wide (the station mock's red,
+to meet the code-drawn cab), rounded at the front, with a yellow end panel, two lamps in
+dark rims, a dark windscreen band in two panes, and a grey roof with grilles and a
+pantograph shown as a diamond. In `storybook/objects/` (the Snow Train) the same nose has
+snow drifted on its roof, along the windscreen top and on the front's crown, with a holly
+sprig on the yellow panel. In `vintage/objects/` (the Steam Train) is a steam engine's
+front: a red buffer beam with two buffers and a hook, dark running plates, a black
+round-fronted smokebox, a dark green boiler with brass bands, the chimney as a dark ring
+and a brass dome. Drawn by an agent by hand, pixel by pixel in Python and Pillow
+(`output/scratch/more45/noses/draw_noses.py`, the sheet `noses_sheet.png` beside it), no
+AI image (cost 0). Each look is drawn once and turned for the four headings (down a flip,
+not a half turn), the light from the top left laid on after turning. **Drafts**: the
+pantograph and the holly are a few pixels and may want the owner's hand; the kind was
+named `train nose`, not "engine nose", because it stands in the area "Engine" (the
+area-names rule).

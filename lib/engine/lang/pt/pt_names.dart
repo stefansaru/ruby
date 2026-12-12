@@ -373,6 +373,8 @@ const Map<String, N> brObjects = <String, N>{
   // Portugal says "consola" (pt_names_pt.dart).
   'control desk': ('painel de comando', 'm'),
   'driver seat': ('assento do maquinista', 'm'),
+  // The train station (GEN-100, 2026-12-12): agent drafts.
+  'train nose': ('frente do trem', 'f'),
   'control console': ('console de comando', 'm'),
   'bus': ('ônibus', 'm'),
   'hay bale': ('fardo de feno', 'm'),
@@ -539,6 +541,20 @@ const Map<String, N> brAreas = <String, N>{
   // Classe" reads in a sentence too. Portugal keeps the full names.
   'First Class': ('1ª Classe', 'f'),
   'Second Class': ('2ª Classe', 'f'),
+  // The train station (GEN-100, 2026-12-12): agent drafts.
+  '1st Class': ('1ª Classe', 'f'),
+  '2nd Class': ('2ª Classe', 'f'),
+  'Buffet': ('Vagão-bar', 'm'),
+  'Baggage Van': ('Vagão de bagagens', 'm'),
+  'Ticket Hall': ('Bilheteria', 'f'),
+  'Waiting Room': ('Sala de espera', 'f'),
+  'Station Cafe': ('Café da estação', 'm'),
+  'Parcels': ('Despacho de encomendas', 'm'),
+  'Cloakroom': ('Guarda-volumes', 'm'),
+  'Platform 1': ('Plataforma 1', 'f'),
+  'Platform 2': ('Plataforma 2', 'f'),
+  'Platform 3': ('Plataforma 3', 'f'),
+  'Forecourt': ('Largo da estação', 'm'),
   'Dining Car': ('Restaurante', 'm'),
   // A sleeping car, not a dormitory (owner's ruling of 2026-12-06 on the
   // name review; the bunk is now the "beliche").

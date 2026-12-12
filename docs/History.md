@@ -2173,3 +2173,62 @@ Requirements: [APP-PAY-001](../requirements/app_requirements/pay/APP-PAY-001.md)
 [APP-PAY-002](../requirements/app_requirements/pay/APP-PAY-002.md),
 [APP-PAY-003](../requirements/app_requirements/pay/APP-PAY-003.md),
 [STRAT-MIS-001](../requirements/strategy_requirements/STRAT-MIS-001.md).
+
+## The Train as a row of cars with the outdoors beside it (until 2026-12-12)
+
+Replaced by the station (GEN-100; GEN-092 retired). From docs/Settings.md:
+
+**Arrangement (GEN-092, night of 2026-12-10):** a row of cars across the grid's longer
+side, two squares deep (three on a grid of seven or more), the Engine two squares at one
+end, each car a rectangle; beside the train the outside, new areas that night: the
+Platform (paved; lamp, suitcase, trunk stack, mail sacks, hedge: no bench, as no long
+wooden bench rides a train, problems 52 and 60) on one side,
+and on the other the Pine Wood (shown as "Woods"; pine tree, fallen tree, log pile, hedge,
+rock), the Shore (sand; rock, pine tree, fallen tree, log pile, hedge) or the Meadow
+(hedge, hay bale, rock, fence, log pile), two of them side by side when the train is long.
+Doors join consecutive cars, one door leads from a car onto the Platform, none onto the
+countryside (GEN-091). The clothes rack is laid no more in First Class since that night
+(owner: "the clothing rack makes less sense for a train"): until 2026-12-11 the room still
+listed it for the frozen book cases that held one (`retiredKinds`); since the books are made
+with the packs (GEN-085) it is gone from the room and the place. The Snow Train has the same plan with a snowy Platform, the
+Pine Wood, the Shore and a Snowy Field, and so casts Frosty and the reindeer again
+(GEN-071). *Why (owner, 2026-12-10, evening):* "The train arrangement should be
+representative of the train, e.g. we can have long rectangular 'train cars' that start
+with the engine, and outside we can have trainstation, or forest or something on the
+exterior, like sea, beach"; by multiple choice all four of Platform, Forest / Pine Wood,
+Shore / Sea and Fields / Meadow.
+
+| Area | Indoor | Must have (at least one of) | Objects that belong there |
+|---|---|---|---|
+| Engine | yes | control desk | seat, crate, control desk, driver seat, control console |
+| First Class | yes | seat, seat pair table | seat, table, suitcase, clothes rack, seat pair table, luggage rack |
+| Second Class | yes | seat, corner bench, seat pair table | seat, suitcase, corner bench, seat pair table, luggage rack |
+| Dining Car | yes | table, long table, dining table | seat, table, counter, long table, corner counter, corner bench, dining table, bar counter, serving trolley |
+| Sleeper | yes | bunk berth | bunk berth, suitcase, wardrobe, luggage rack |
+| Luggage Car | yes | trunk, suitcase, luggage rack | trunk, suitcase, ladder, clothes rack, luggage rack, trunk stack, mail sacks |
+
+| Object | Code | Can be on it | Squares |
+|---|---|---|---|
+| seat | c | yes | 1 |
+| table | t | no | 1 |
+| trunk | k | no | 1 |
+| suitcase | l | no | 1 |
+| counter | u | no | 2 in a line |
+| long table | g | no | 2 in a line |
+| corner counter | e | no | 3 round a corner |
+| wardrobe | w | no | 2 in a line |
+| ladder | d | no | 3 in a line |
+| clothes rack | h | no | 2 in a line |
+| corner bench | j | yes | 3 round a corner |
+| crate | m | no | 1 |
+| bunk berth | x | yes | 2 in a line |
+| seat pair table | y | yes | 2 in a line |
+| luggage rack | z | no | 1 |
+| dining table | r | no | 1 |
+| trunk stack | a | no | 2 in a line |
+| mail sacks | n | yes | 2 in a line |
+| bar counter | b | no | 2 in a line |
+| serving trolley | f | no | 1 |
+| control desk | i | no | 1 |
+| driver seat | p | yes | 1 |
+| control console | q | no | 2 in a line |

@@ -20,9 +20,11 @@ import 'board_motion.dart';
 import 'board_objects.dart';
 import 'facing.dart';
 import 'glass_math.dart';
+import 'grid_geometry.dart';
 import 'grid_light.dart';
 import 'ink.dart';
 import 'piece.dart';
+import 'station_paint.dart';
 import 'ui_art.dart';
 
 // The tabs of the area names, for a test that taps one (APP-UX-026), and
@@ -30,6 +32,7 @@ import 'ui_art.dart';
 export 'area_tabs.dart';
 export 'board_motion.dart';
 export 'glass_math.dart';
+export 'grid_geometry.dart';
 
 /// Walls, the tabs that carry the area names on them and the crosses: the
 /// ink of the board, one theme colour ([boardInk]).
@@ -47,109 +50,6 @@ const String paperFace = 'Roboto';
 /// square deep where two fifths were asked: ruled "Keep, draw it thinner",
 /// no more art rounds; APP-UX-013, docs/Art.md 12.55).
 const Map<String, double> drawnDepth = <String, double>{'long bench': 0.45};
-
-/// Where the squares of one grid are inside a box: square cells, and with
-/// [numbers] a narrow margin on all four sides for the numbers of the
-/// columns and rows (owner, 2026-12-01; APP-UX-010). Without numbers
-/// there is no margin and the grid fills the box.
-///
-/// Everything that needs to know where a square is asks here: the
-/// painter, the taps, the lit squares of a walkthrough, the tests.
-
-class GridGeometry {
-  GridGeometry(this.grid, Size size, {this.numbers = true})
-    : cell = _cell(grid, size, numbers);
-
-  /// The margin, as a share of a square, round a grid of [grid]'s size:
-  /// room for a number of one pixel of the Tiny face per art pixel
-  /// ([tinyShare], APP-UX-019) and a pixel of air each side, beside half
-  /// the wall: 0.255 of a square for one digit, and 0.31 when a
-  /// number has two (grids of ten and more). (0.22 until 2026-12-04,
-  /// when the numbers were smaller.)
-  static double edgeOf(GridDef grid) =>
-      math.max(grid.rows, grid.cols) >= 10 ? 0.31 : 0.255;
-
-  /// The least the margin is, in logical pixels: on a grid of twelve by
-  /// twelve on a phone a fifth of a square would not hold a number that
-  /// can be read.
-  static const double minMargin = 10;
-
-  /// The least size of the numbers and the area names: what the least
-  /// margin held until 2026-12-04 (0.82 of it). On a grid of ten and more
-  /// on a phone a pixel of the face at [tinyShare] would draw them
-  /// smaller than they were (APP-UX-019).
-  static const double leastNumber = 8.2;
-
-  /// The numbers' size round this grid ([numberSizeOf]).
-  double get numberSize => numberSizeOf(cell);
-
-  final GridDef grid;
-  final bool numbers;
-  final double cell;
-
-  /// The margin's share of a square round this grid ([edgeOf]).
-  double get edge => edgeOf(grid);
-
-  static double _cell(GridDef grid, Size size, bool numbers) {
-    final edge = edgeOf(grid);
-    double fit(double extent, int n) {
-      if (!extent.isFinite) return double.infinity;
-      if (!numbers) return extent / n;
-      final cell = extent / (n + 2 * edge);
-      return cell * edge >= minMargin ? cell : (extent - 2 * minMargin) / n;
-    }
-
-    final across = fit(size.width, grid.cols);
-    final down = fit(size.height, grid.rows);
-    final cell = across < down ? across : down;
-    // No room at all, or no limit at all: any size will do.
-    if (!cell.isFinite) return 40;
-    return cell < 1 ? 1 : cell;
-  }
-
-  double get margin {
-    if (!numbers) return 0;
-    final m = cell * edge;
-    return m < minMargin ? minMargin : m;
-  }
-
-  /// The box the grid takes with its margins.
-  Size get size =>
-      Size(2 * margin + grid.cols * cell, 2 * margin + grid.rows * cell);
-
-  Rect rectOf(int row, int col) =>
-      Rect.fromLTWH(margin + col * cell, margin + row * cell, cell, cell);
-
-  /// The cell index under [at], or -1.
-  int cellAt(Offset at) {
-    if (at.dx < margin || at.dy < margin) return -1;
-    final col = ((at.dx - margin) / cell).floor();
-    final row = ((at.dy - margin) / cell).floor();
-    if (row < 0 || col < 0 || row >= grid.rows || col >= grid.cols) return -1;
-    return grid.cellAt[row][col];
-  }
-}
-
-/// Art pixels across a square of the grid: the pixel of the coarsest
-/// drawings, the first-class facing seats, measured on 2026-12-04
-/// (`tool/pixel_pass.py measure`; APP-UX-019).
-const double artPixelsPerSquare = 34;
-
-/// A pixel of the Tiny face ([tinyFace]) is an eighth of its size: its
-/// capitals are five pixels of 128 units on an em of 1024.
-const double tinyPixelsPerEm = 8;
-
-/// The size of the Tiny face, as a share of a square, at which one of its
-/// pixels is one art pixel (owner, 2026-12-04, problem 65: "the pixel
-/// size of the font and of the numbers in the row and column margins ...
-/// as well as the area names"; APP-UX-019): 8/34, 0.235.
-const double tinyShare = tinyPixelsPerEm / artPixelsPerSquare;
-
-/// The size of the numbers round a grid of squares of [cell]: one Tiny
-/// pixel to an art pixel, never less than [GridGeometry.leastNumber]
-/// (APP-UX-019). 0.18 of a square until 2026-12-04.
-double numberSizeOf(double cell) =>
-    math.max(cell * tinyShare, GridGeometry.leastNumber);
 
 /// The size of the names on the tabs of the areas of [g]: the numbers'
 /// size, one Tiny pixel to an art pixel (owner, 2026-12-04: "+38%, on the
@@ -721,6 +621,9 @@ class _GridPainter extends CustomPainter {
   /// (`board_ground.dart`; owner, 2026-12-11).
   late final BoardGround _ground = BoardGround(session.c, gridIndex, g, art);
 
+  /// The station of this grid (GEN-100), or null for any other place.
+  late final StationPlan? _station = StationPlan.of(session.c, gridIndex);
+
   /// How far the object [group] is lifted at [t]: a float on water bobs.
   int _bob(List<int> group, double? t) {
     final first = session.c.cells[group.first];
@@ -1022,6 +925,8 @@ class _GridPainter extends CustomPainter {
       final x = c.cells[o.cell];
       if (x.grid != gridIndex) continue;
       if (!o.isDoor && seatWindows.contains((o.cell, o.side))) continue;
+      // A car's windows are drawn on its shell (GEN-100).
+      if (!o.isDoor && (_station?.inCar(o.cell) ?? false)) continue;
       var (a, b) = _edge(g.rectOf(x.row, x.col), o.side);
       // On the outer wall: inward by half a wall.
       final inward = switch (o.side) {
@@ -1197,6 +1102,9 @@ class _GridPainter extends CustomPainter {
       ..paintWater(canvas, board, t);
     // The weather on the floors in the open, the ice's glint, and the
     // reflections on ice and water (docs/ArtStyle.md 11), under the lines.
+    // A station's rails, its platforms' edges and its buffer stops, on
+    // the floors (docs/ArtStyle.md 20).
+    _station?.paintTrack(canvas, g.rectOf, cell);
     paintWeatherFloors(canvas, _weather, t, _open, _rectAt, cell);
     paintGlints(canvas, t, _on('ice'), _rectAt, cell);
     if (drawn) _reflections(canvas, board, t);
@@ -1216,6 +1124,8 @@ class _GridPainter extends CustomPainter {
       final by = sway[x.area];
       for (final side in Side.values) {
         if (!c.isWall(x.index, side)) continue;
+        // A car's shell is its wall; a coupler joins two cars (GEN-100).
+        if (_station?.carWall(x.index, side) ?? false) continue;
         if (by == null && sway.isNotEmpty) {
           final n = c.neighbor(x.index, side);
           if (n >= 0 && sway.containsKey(c.cells[n].area)) continue;
@@ -1379,6 +1289,10 @@ class _GridPainter extends CustomPainter {
       if (behind) centre = centre.translate(0, -cell * behindLift);
       final share = drawn ? headShare : discShare;
       var radius = cell * share / 2;
+      // Inside a car, a little smaller, under its shell (GEN-100).
+      if (drawn && (_station?.inCar(pos[p]) ?? false)) {
+        radius *= carHeadShare / headShare;
+      }
       // Under the glass only what its ring holds: nothing of the piece may
       // run out under the rim (the art agent's pictures of 2026-12-01).
       final underGlass = lens != null && pos[p] == lens.$1;
@@ -1488,6 +1402,9 @@ class _GridPainter extends CustomPainter {
         paintDust(canvas, square, cell, drop.dust);
       }
     }
+
+    // The cars' shells over the people inside them, and the couplers.
+    _station?.paintShells(canvas, g.rectOf, cell);
 
     // Rain or snow over the areas in the open, over the objects and the
     // heads, under the player's marks (docs/ArtStyle.md 11). The crosses

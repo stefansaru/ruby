@@ -101,8 +101,10 @@ void main() {
     // What the generator never offers (listCandidates, gen_clues.dart) is
     // never drawn: "beside x1" and "not corner" (left out by the ruling of
     // 2026-12-11, TODO 340), and "everyone except", offered since but true
-    // in no case yet. "beside x3" is drawn since the packs of the evening
-    // of 2026-12-11 (a Very hard case: a hedge on three sides).
+    // in no case yet. "beside x3" was drawn in the packs of the evening of
+    // 2026-12-11 to 2026-12-12 (one Very hard case: a hedge on three sides)
+    // and is not asserted either way since the stations were made again
+    // (GEN-100): it hangs on one case.
     for (final f in <String>['allothers on', 'is beside x1', 'is not corner']) {
       expect(census.neverDrawn, contains(f));
     }
@@ -111,7 +113,6 @@ void main() {
       'offset (both axes)',
       'is not front door',
       'is not areacorner',
-      'is beside x3',
     ]) {
       expect(census.neverDrawn, isNot(contains(f)));
     }

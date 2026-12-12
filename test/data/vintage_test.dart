@@ -152,9 +152,9 @@ void main() {
     }
   });
 
-  test('GEN-095 what the Vintage places change: the coal heap in the Steam '
-      "Train's Engine, trunks and suitcases on the liner, a tea trolley and "
-      'luggage in the Grand Hotel', () {
+  test('GEN-095 what the Vintage places change: the Steam Train its '
+      "drawings (a steam engine's nose), trunks and suitcases on the liner, "
+      'a tea trolley and luggage in the Grand Hotel', () {
     SettingDef place(String id) => findSetting(id)!;
     String kindsOf(SettingDef s, String area) => <String>[
       for (final c
@@ -162,13 +162,10 @@ void main() {
         s.kinds.firstWhere((KindSpec k) => k.code == c).name,
     ].join(', ');
     final steam = place('train_vintage');
-    expect(kindsOf(steam, 'Engine'), 'train seat, driver seat, coal heap');
-    // At least one of the heap and the seat (GEN-048), and the packs show
-    // the heap.
-    expect(
-      steam.areas.firstWhere((AreaSpec a) => a.name == 'Engine').must,
-      'hp',
-    );
+    // A station since 2026-12-12 (GEN-100): its Engine is its nose (a
+    // steam front, drawn in vintage/) and its cab, as today's; the coal heap
+    // left it, and no place of a pack has it.
+    expect(kindsOf(steam, 'Engine'), 'train nose, driver seat');
     final steamCases = <String>[
       for (final t in <String>[
         for (final p in casePacks.values) ...p,
@@ -178,27 +175,17 @@ void main() {
     ];
     expect(steamCases, isNotEmpty);
     expect(
-      steamCases.where((String t) => t.contains(' coal heap\n')),
-      isNotEmpty,
+      File('assets/art/vintage/objects/train_nose_n.png').existsSync(),
+      isTrue,
     );
-    expect(
-      steam.kinds.map((KindSpec k) => k.name),
-      isNot(anyOf(contains('control desk'), contains('control console'))),
-    );
-    // The coal heap is drawn, lying and standing, and stands in no other
-    // place of a pack (retired from today by the audit).
-    for (final way in <String>['', '_h1', '_h2', '_v1', '_v2']) {
-      expect(File('assets/art/wide/coal_heap$way.png').existsSync(), isTrue);
-    }
     for (final s in <SettingDef>[
       ...settings,
       ...catSettings,
       ...christmasSettings,
     ]) {
-      if (s.id == 'train_vintage') continue;
       expect(
         s.kinds.map((KindSpec k) => k.name),
-        isNot(contains('coal heap')),
+        isNot(anyOf(contains('coal heap'), contains('control console'))),
         reason: s.id,
       );
     }
@@ -252,13 +239,13 @@ void main() {
       ),
       throwsArgumentError,
     );
-    // The Engine still lists the control desk.
+    // The Engine still lists the driver's seat.
     expect(
       () => periodCopy(
         train,
         id: 'x',
         name: 'X',
-        dropKinds: const <String>{'control desk'},
+        dropKinds: const <String>{'driver seat'},
       ),
       throwsStateError,
     );

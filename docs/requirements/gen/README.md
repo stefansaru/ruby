@@ -11,7 +11,8 @@ Conventions:
 - One file per id, from `_TEMPLATE.md`: Requirement, Why, How it is enforced, Covered by.
 - A test cites a requirement by putting the id at the start of its name.
 - Ids are never reused or renumbered. A retired requirement keeps its file with
-  `**Status:** retired` and the date; none are retired yet.
+  `**Status:** retired` and the date (GEN-092, 2026-12-12), and stays cited by a
+  test that checks it is retired.
 - Player-facing behaviour (screens, hints as shown, the purchase) is in the APP
   requirements, see [../Requirements.md](../Requirements.md).
 
@@ -108,7 +109,7 @@ Conventions:
 | [GEN-089](GEN-089.md) | A place lays out its areas by a plan, and a place without one grows as before |
 | [GEN-090](GEN-090.md) | A house is laid out as a plan: rooms as rectangles round a spine, the outdoors along a side |
 | [GEN-091](GEN-091.md) | Doors are a plan: every room of a building is reached through doors, one door leads outside, no door opens onto an object |
-| [GEN-092](GEN-092.md) | A train is a row of cars from the engine, with the outdoors beside it |
+| [GEN-092](GEN-092.md) | A train is a row of cars from the engine, with the outdoors beside it (retired 2026-12-12: GEN-100) |
 | [GEN-093](GEN-093.md) | A place by the water lays its canal as a band and its sheds as rectangles |
 | [GEN-094](GEN-094.md) | An open-air place lays a stream one square wide, crossed by two plank bridges |
 | [GEN-095](GEN-095.md) | A place in a second period is a copy with a base |
@@ -116,3 +117,4 @@ Conventions:
 | [GEN-097](GEN-097.md) | A door is open or closed: a closed door stops the view |
 | [GEN-098](GEN-098.md) | A counter never shows the player its back |
 | [GEN-099](GEN-099.md) | A person can stand behind a counter where staff stand |
+| [GEN-100](GEN-100.md) | A train is a station: tracks one square wide, a car an area, the engine a nose and a cab |

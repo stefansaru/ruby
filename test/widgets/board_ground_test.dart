@@ -18,6 +18,7 @@ import 'package:ruby/widgets/board_life.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/floor_paint.dart';
 import 'package:ruby/widgets/life_frames.dart';
+import 'package:ruby/widgets/station_paint.dart' show carHeadShare;
 
 const Size _box = Size(360, 360);
 
@@ -106,26 +107,30 @@ silent D Dan m
 solution A=1:1:3 B=1:2:2 D=1:3:1
 ''';
 
-/// A train of two cars (the Engine and First Class) along a platform.
+/// A station of two cars (the Engine and 1st Class) on a track down the
+/// first column, two platforms beside it (GEN-100).
 const String _train = '''
 case test-train-sway
 title The Train
 setting train
 area E Engine
-area F First Class
-area P Platform
+area F 1st Class
+area P Platform 1
+area Q Platform 2
+kind h block train nose
+kind p sit driver seat
 kind c sit train seat
 kind j block street lamp
 grid Front 4 4
-E.. E.. F.. Fc.
-E.. E.. F.. F..
-P.. P.. P.. Pj.
-P.. P.. P.. P..
+Eh. P.. Q.. Q..
+Ep. P.. Q.. Qj.
+Fc. P.. Q.. Q..
+F.. P.. Q.. Q..
 person A Anna f
 person B Ben m
 person C Cora f
 silent D Dan m
-solution A=1:1:1 B=1:2:3 C=1:3:2 D=1:4:4
+solution A=1:2:1 B=1:1:2 C=1:3:3 D=1:4:4
 ''';
 
 void main() {
@@ -187,40 +192,37 @@ void main() {
     expect(_drawnAt(at3, images['floors/water']!), isEmpty);
   });
 
-  test('APP-UX-038 the cars of a train sway together, a little out of step, '
-      'at most an art pixel; the platform never', () {
+  test('APP-UX-038 a train standing at its station does not sway (GEN-100, '
+      '2026-12-12); the sway itself stays smooth, a little out of step, at '
+      'most an art pixel, for a train that runs again', () {
     final c = parseCase(_train);
-    final cars = trainCars(c, 0);
-    expect(cars, <int, int>{0: 0, 1: 1}, reason: 'Engine first');
+    expect(trainCars(c, 0), isEmpty, reason: 'at its platform');
     expect(swayOf(c, 0, null), isEmpty, reason: 'still');
+    expect(swayOf(c, 0, 3), isEmpty, reason: 'alive, and still');
     var apart = false;
     for (var t = 0.0; t < 8; t += 0.05) {
-      final sway = swayOf(c, 0, t);
-      expect(sway.keys.toSet(), <int>{0, 1}, reason: 'no platform');
-      for (final o in sway.values) {
-        // Along the rows: up and down only.
-        expect(o.dx, 0);
-        expect(o.dy.abs(), lessThanOrEqualTo(1));
-      }
-      if ((sway[0]!.dy - sway[1]!.dy).abs() > 0.12) apart = true;
+      expect(swayAt(0, t).abs(), lessThanOrEqualTo(swayReach));
+      if ((swayAt(0, t) - swayAt(1, t)).abs() > 0.12) apart = true;
       // Smooth: never a jump.
-      final next = swayOf(c, 0, t + 0.05);
-      expect((next[0]!.dy - sway[0]!.dy).abs(), lessThan(0.1));
+      expect((swayAt(0, t + 0.05) - swayAt(0, t)).abs(), lessThan(0.1));
     }
     expect(apart, isTrue, reason: 'a little out of step');
+    expect(swayAt(0, null), 0);
     // Slower than a float's bob.
     expect(swayPeriod, greaterThan(bobPeriod));
-    // Not a train: nothing sways.
     expect(trainCars(parseCase(_pond), 0), isEmpty);
     expect(lifeStep(c, Mode.detective), isNotNull);
   });
 
-  testWidgets('APP-UX-038 a person in a swaying car moves with it, one on '
-      'the platform does not', (tester) async {
+  testWidgets('APP-UX-038 a person inside a car of a station is drawn a '
+      'little smaller, under its shell; one on the platform is not; nobody '
+      'moves with the car (GEN-100)', (tester) async {
     final images = await _images(tester, <String, (int, int)>{
       'people_heads/anna': (48, 48),
       'people_heads/cora': (48, 48),
       'objects/train_seat': (32, 32),
+      'objects/driver_seat': (32, 32),
+      'objects/train_nose_n': (32, 32),
       'objects/street_lamp': (32, 32),
     });
     Art.loaded.value = Art(images);
@@ -229,22 +231,22 @@ void main() {
     final s = CaseSession(c)
       ..place(0, c.solution![0])
       ..place(2, c.solution![2]);
-    // A moment the Engine is well off its rest.
-    var t = 0.0;
-    while (swayAt(0, t).abs() < 0.9 * swayReach) {
-      t += 0.05;
-    }
     await _pump(tester, s);
     final still = _calls(tester);
-    await _pump(tester, s, life: ValueNotifier<double>(t));
-    final moving = _calls(tester);
+    await _pump(tester, s, life: ValueNotifier<double>(2.5));
+    final alive = _calls(tester);
     final anna = images['people_heads/anna']!;
     final cora = images['people_heads/cora']!;
-    final p = GridGeometry(c.grids.first, _box, numbers: false).cell / gridArt;
-    final shift =
-        _drawnAt(moving, anna).last.top - _drawnAt(still, anna).last.top;
-    expect(shift, closeTo(swayAt(0, t) * p, 1e-6));
-    expect(_drawnAt(moving, cora).last, _drawnAt(still, cora).last);
+    final inCar = _drawnAt(still, anna).last;
+    final outside = _drawnAt(still, cora).last;
+    expect(
+      inCar.width / outside.width,
+      closeTo(carHeadShare / headShare, 1e-6),
+    );
+    expect(_drawnAt(alive, anna).last, inCar);
+    expect(_drawnAt(alive, cora).last, outside);
+    // The nose is drawn heading up, away from its cab below.
+    expect(_drawnAt(still, images['objects/train_nose_n']!), isNotEmpty);
   });
 
   test('APP-UX-038 a painted floor runs on across its area without a repeat '

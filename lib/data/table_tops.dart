@@ -93,6 +93,8 @@ const List<String> defaultTops = <String>['vase', 'candle'];
 
 /// Room name -> the tops it may carry, the first preferred.
 const Map<String, List<String>> tableTops = <String, List<String>>{
+  // The station's (GEN-100, 2026-12-12).
+  '1st Class': <String>['teapot', 'books'],
   'Attic': <String>['candle', 'books'],
   'Bakery': <String>['bread_basket', 'cake'],
   'Bank': <String>['papers'],
@@ -103,6 +105,7 @@ const Map<String, List<String>> tableTops = <String, List<String>>{
   'Bookshop': <String>['books', 'papers'],
   'Break Room': <String>['teapot', 'cake', 'chess_board'],
   'Bridge': <String>['papers', 'lantern'],
+  'Buffet': <String>['plates_set', 'teapot', 'vase'],
   'Cabin': <String>['lantern', 'candle', 'books'],
   'Cafe': <String>['plates_set', 'cake', 'teapot'],
   'Cafe Room': <String>['cake', 'teapot'],
@@ -113,10 +116,8 @@ const Map<String, List<String>> tableTops = <String, List<String>>{
   'Classroom': <String>['books', 'papers'],
   'Coffee House': <String>['teapot', 'cake'],
   'Department Store': <String>['papers'],
-  'Dining Car': <String>['plates_set', 'teapot', 'vase'],
   'Dino Room': <String>['books', 'papers'],
   'Field': <String>['fruit_bowl', 'bread_basket'],
-  'First Class': <String>['teapot', 'books'],
   'Fishing Hut': <String>['lantern', 'candle'],
   'Gallery': <String>['vase', 'candle'],
   'Galley': <String>['teapot', 'bread_basket', 'fruit_bowl'],
@@ -138,6 +139,7 @@ const Map<String, List<String>> tableTops = <String, List<String>>{
   'Rental Hut': <String>['papers', 'toolbox'],
   'Shop': <String>['papers'],
   'Station Hall': <String>['papers'],
+  'Station Cafe': <String>['cake', 'teapot'],
   'Suite': <String>['vase', 'books'],
   'Sun Terrace': <String>['teapot', 'cake'],
   'Tea Garden': <String>['teapot', 'cake'],

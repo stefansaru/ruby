@@ -86,6 +86,20 @@ const Map<String, Place> plAreas = <String, Place>{
   'Engine': Place('Lokomotywa', 'w', 'lokomotywie'),
   'First Class': Place('Klasa 1', 'w', 'klasie 1'),
   'Second Class': Place('Klasa 2', 'w', 'klasie 2'),
+  // The train station (GEN-100, 2026-12-12): agent drafts.
+  '1st Class': Place('Klasa 1', 'w', 'klasie 1'),
+  '2nd Class': Place('Klasa 2', 'w', 'klasie 2'),
+  'Buffet': Place('Wagon barowy', 'w', 'wagonie barowym'),
+  'Baggage Van': Place('Furgon', 'w', 'furgonie'),
+  'Ticket Hall': Place('Kasy biletowe', 'przy', 'kasach biletowych'),
+  'Waiting Room': Place('Poczekalnia', 'w', 'poczekalni'),
+  'Station Cafe': Place('Kawiarnia dworcowa', 'w', 'kawiarni dworcowej'),
+  'Parcels': Place('Punkt paczek', 'w', 'punkcie paczek'),
+  'Cloakroom': Place('Szatnia', 'w', 'szatni'),
+  'Platform 1': Place('Peron 1', 'na', 'peronie 1'),
+  'Platform 2': Place('Peron 2', 'na', 'peronie 2'),
+  'Platform 3': Place('Peron 3', 'na', 'peronie 3'),
+  'Forecourt': Place('Plac dworcowy', 'na', 'placu dworcowym'),
   // As English "Restaurant", and short enough for the tab (ChatGPT + Gemini
   // review, 2026-12-06; "Wagon z bufetem" until then).
   'Dining Car': Place('Restauracja', 'w', 'restauracji'),

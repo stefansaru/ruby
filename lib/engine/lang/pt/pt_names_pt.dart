@@ -131,6 +131,8 @@ const Map<String, N> ptObjects = <String, N>{
   'seesaw': ('balancé', 'm'),
   'vase': ('jarra', 'f'),
   'postbox': ('marco do correio', 'm'),
+  // The train station (GEN-100, 2026-12-12): agent drafts.
+  'train nose': ('frente do comboio', 'f'),
   'screen': ('ecrã', 'm'),
   'locker': ('cacifo', 'm'),
   'speaker': ('altifalante', 'm'),
@@ -234,6 +236,13 @@ const Map<String, N> ptAreas = <String, N>{
   // changes the packs (GEN-033); listed for the owner.
   'First Class': ('Primeira Classe', 'f'),
   'Second Class': ('Segunda Classe', 'f'),
+  // The train station (GEN-100, 2026-12-12): agent drafts.
+  '1st Class': ('Primeira Classe', 'f'),
+  '2nd Class': ('Segunda Classe', 'f'),
+  'Buffet': ('Carruagem-bar', 'f'),
+  'Baggage Van': ('Furgão', 'm'),
+  'Ticket Hall': ('Bilheteira', 'f'),
+  'Cloakroom': ('Bengaleiro', 'm'),
   'Rental Hut': ('Cabana de Aluguer', 'f'),
   'Fir Forest': ('Floresta de Abetos', 'f'),
   'Summit': ('Cume', 'm'),
