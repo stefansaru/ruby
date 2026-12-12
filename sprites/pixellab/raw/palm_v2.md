@@ -7,7 +7,7 @@ group: object
 shows: "a palm tree with a curved trunk, green fronds and a small patch of sand at its foot"
 matches_name: yes
 canvas: 64x64
-object_box: 54x62
+object_box: 49x60
 squares: 1
 orientation: front
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [ringed trunk, fronds, sand patch]
+contains: ["ringed trunk", "fronds"]
 contains_other_kinds: []
-issues: [a patch of sand drawn under it (fault 6)]
+issues: []
 status: draft
 review: ""
 ---
 
 A palm with a strongly curved trunk and dense dark-green fronds; a small patch of sand is drawn at its foot.
+
+Fix round 7 (2026-12-12, minor list): the patch of sand under it erased (Pillow; also in its eight sway frames anim/palm_v2_f0-f7, old frames in replaced/ with _r7); the board draws the sand (8b fault 6). The old picture is replaced/palm_v2_r7.png.

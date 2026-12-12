@@ -24,9 +24,10 @@ casts_shadow: yes
 blank_top: no
 contains: [white body, orange beak, black eye, wing feathers, blue water ripple under it]
 contains_other_kinds: []
-issues: 
-  - "a band of blue water drawn under the body (fault 6, minor: the board draws the water)"
+issues: ["a band of blue water drawn under the body (fault 6, minor: the board draws the water) (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 ---
 
 A plump white duck in side view, facing right, with an orange beak and a small black eye; grey shading marks the folded wing. A thin band of blue water is drawn under its body. It sits in the middle of a 64 canvas with room around it.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: the ripples are the moving part of this swim-and-dive animation and hide the head under water in the dive frames; erasing them leaves those frames cut off flat at the water line. Keep them, or redraw the animation as a duck that swims without diving.

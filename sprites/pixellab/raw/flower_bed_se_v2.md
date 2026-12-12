@@ -22,10 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["wooden planter in an L with metal corner caps", "dense flowers", "leaves", "seed packet", "small hand fork"]
+contains: ["wooden planter in an L with metal corner caps", "dense flowers", "leaves"]
 contains_other_kinds: []
-issues: ["props: a seed packet and a hand fork"]
+issues: []
 status: draft
 review: ""
 ---
 A lighter wooden L-shaped bed with grey metal corner caps, overflowing with red, yellow and purple blooms and leaves; a seed packet leans on the inner edge and a little hand fork sits at the foot of the left arm.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the seed packet and the hand fork; fill their places with flowers and leaves like the rest; keep the L-shaped flower bed exactly as it is"); the rest of the drawing kept. The old picture is replaced/flower_bed_se_v2_r7.png.

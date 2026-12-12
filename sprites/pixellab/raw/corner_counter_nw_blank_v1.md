@@ -22,10 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "yes (surface kind, blank variant)"
-contains: ["grey stone top in an L (top-left quarter empty)", "steel sink with tap", "dark wood cupboards and drawers"]
+contains: ["L-shaped grey counter top", "wooden cupboards and drawers"]
 contains_other_kinds: []
-issues: ["the blank top still carries a sink and tap"]
+issues: []
 status: draft
 review: ""
 ---
 An L-shaped kitchen counter: a long run along the bottom and an arm going up on the right, the top-left quarter empty. Grey worktop, a steel sink with a swan-neck tap at the corner, dark wood doors and drawers below. Blank variant: the game lays its tops.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the sink and the tap: a plain blank grey counter top with nothing on it; keep the L-shaped counter and its cupboards exactly as they are"); the rest of the drawing kept. The old picture is replaced/corner_counter_nw_blank_v1_r7.png.

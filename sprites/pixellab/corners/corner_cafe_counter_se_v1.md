@@ -22,10 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "no (surface kind; this is the drawn-top variant, a blank variant exists)"
-contains: ["dark wood L counter (empty quarter at bottom right)", "copper espresso machine", "stacked cups", "stack of plates", "glass cake dome with pastries", "jars", "coffee grinder"]
+contains: ["dark L-shaped counter", "coffee machine"]
 contains_other_kinds: []
-issues: ["crowded top: many props (fault 3: one telling part at most)"]
+issues: []
 status: draft
 review: "owner 2026-12-12 (second review, on the earlier set): not OK: v2 (please remove the small object on the edge of the bottom of the counter in v2)"
 ---
 A dark brown wooden counter in an L: a long top run along the back and a leg down the left side, the bottom-right quarter empty. On it: a copper espresso machine, a grinder, stacked white cups, a pile of plates, a glass cake dome with pastries and small jars. The front panels are dark wood. Staff may stand behind it when it lies across (behindKinds).
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove every object from the counter top except the coffee machine: no cups, no plates, no bottles, no jars, no cake dome; plain dark counter top; keep the L-shaped counter exactly as it is"); the rest of the drawing kept. The old picture is replaced/corner_cafe_counter_se_v1_r7.png.

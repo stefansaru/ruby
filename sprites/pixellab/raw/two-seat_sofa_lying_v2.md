@@ -7,7 +7,7 @@ group: object
 shows: "a sage-green tufted two-seat sofa front-on with a cream knitted throw over one arm"
 matches_name: yes
 canvas: 128x128
-object_box: 109x75
+object_box: 108x75
 squares: "2"
 orientation: lying
 front_on: yes
@@ -22,10 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["sage green tufted back", "two seat cushions", "rolled arms", "cream throw"]
+contains: ["green two-seat sofa", "tufted back", "two seat cushions"]
 contains_other_kinds: []
-issues: ["prop: a knitted throw over the right arm"]
+issues: []
 status: draft
 review: ""
 ---
 A sage-green sofa with a button-tufted back, two cushions and rolled arms, front-on, back at the top, a cream fringed throw over its right arm. It is a backed kind: the grid turns its back to the nearer wall of its area (backedKinds).
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the knitted throw over the right arm; a plain green sofa arm; keep the sofa exactly as it is"); the rest of the drawing kept. The old picture is replaced/two-seat_sofa_lying_v2_r7.png.

@@ -7,7 +7,7 @@ group: object
 shows: a vertical line of red and white floats on a narrow strip of teal water
 matches_name: yes
 canvas: 192x192
-object_box: 44x152
+object_box: 14x145
 squares: 3
 orientation: standing
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: no
 blank_top: no
-contains: [rope, red floats, white floats, teal water strip]
+contains: ["rope", "red floats", "white floats"]
 contains_other_kinds: []
-issues: [water drawn under it (fault 6)]
+issues: []
 status: draft
 review: ""
 ---
 
 A narrower lane rope of alternating red and white floats running down a strip of teal water, 44 by 152 on its 192 canvas.
+
+Fix round 7 (2026-12-12, minor list): the water strip under the floats erased (Pillow: only the blue pixels outside the floats' outlines); the board draws the water (8b fault 6). The old picture is replaced/lane_rope_standing_v2_r7.png.

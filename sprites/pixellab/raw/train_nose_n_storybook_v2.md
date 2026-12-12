@@ -22,10 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["red tank/boiler", "snow on the cab roof", "presents on the back", "garland", "cab end at the bottom"]
+contains: ["red locomotive body", "snow along the roof", "cab end with a door", "garland"]
 contains_other_kinds: []
-issues: ["props: wrapped presents on its back"]
+issues: []
 status: draft
 review: ""
 ---
 A red engine running up the picture, a long red tank with a snowy cab roof, the cab end at the bottom decorated with a garland and a pile of wrapped presents.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the wrapped presents on the back of the locomotive; the plain red cab end with its door in their place; keep the locomotive exactly as it is"); the rest of the drawing kept. The old picture is replaced/train_nose_n_storybook_v2_r7.png.

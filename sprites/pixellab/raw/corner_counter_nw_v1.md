@@ -22,10 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "no (surface kind; this is the drawn-top variant, a blank variant exists)"
-contains: ["grey top L", "sink with tap", "cutting board with bread and knife", "stack of bowls", "hanging tea towel", "cupboards and drawers"]
+contains: ["L-shaped grey counter top", "sink and tap", "wooden cupboards and drawers"]
 contains_other_kinds: []
-issues: ["props on the top (fault 3): bread board and bowls besides the sink"]
+issues: []
 status: draft
 review: ""
 ---
 The grey-topped L counter with a sink at the corner, a wooden board with a loaf and a knife on the right arm and a stack of bowls with a tea towel hanging down the front. Dark wood cupboards below.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the bread board with the bread and the stacked bowls with the towel; keep only the sink and tap on the plain grey top; keep the L-shaped counter exactly as it is"); the rest of the drawing kept. The old picture is replaced/corner_counter_nw_v1_r7.png.

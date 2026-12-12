@@ -22,10 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "yes (surface kind, blank variant)"
-contains: ["cream top in an L (top-left quarter empty)", "steel sink with tap", "dark wood cupboards"]
+contains: ["L-shaped cream counter top", "wooden cupboards"]
 contains_other_kinds: []
-issues: ["the blank top still carries a sink and tap"]
+issues: []
 status: draft
 review: ""
 ---
 The same L in cream with a sink and tap at the inner corner and darker wood fronts; the right arm's front is a plain wood panel. Blank variant.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the sink and the tap: a plain blank cream counter top with nothing on it; keep the L-shaped counter and its cupboards exactly as they are"); the rest of the drawing kept. The old picture is replaced/corner_counter_nw_blank_v2_r7.png.
