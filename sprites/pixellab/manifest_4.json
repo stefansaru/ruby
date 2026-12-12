@@ -1,0 +1,261 @@
+[
+ {
+  "item": "ladder_standing_v1",
+  "call": 112,
+  "object_id": "9e0c75a1-b25a-4fec-9057-88b47f198fa1",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/ladder_standing_v1.png"
+ },
+ {
+  "item": "ladder_standing_v2",
+  "call": 113,
+  "object_id": "8475e34b-3fe8-4c4e-b5d6-554b5ad7c89a",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/ladder_standing_v2.png"
+ },
+ {
+  "item": "volleyball_net_lying_v1",
+  "call": 114,
+  "object_id": "7cdb5303-f4ce-4431-8d14-d6e7e6af6bed",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/volleyball_net_lying_v1.png"
+ },
+ {
+  "item": "volleyball_net_lying_v2",
+  "call": 115,
+  "object_id": "465dd480-488c-4d57-96fd-1af554163640",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/volleyball_net_lying_v2.png"
+ },
+ {
+  "item": "log_pile_lying_v1",
+  "call": 116,
+  "object_id": "8e27e324-c734-4a0d-a499-93a354bf2cc7",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/log_pile_lying_v1.png"
+ },
+ {
+  "item": "log_pile_lying_v2",
+  "call": 117,
+  "object_id": "3028a8b0-5852-4753-a325-b86a9d42ad38",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/log_pile_lying_v2.png"
+ },
+ {
+  "item": "log_pile_standing_v1",
+  "call": 118,
+  "object_id": "4a4843a6-7d2d-43ed-8f0b-5b32decf9021",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/log_pile_standing_v1.png"
+ },
+ {
+  "item": "log_pile_standing_v2",
+  "call": 119,
+  "object_id": "dea3baa9-75ec-4cc4-a87f-d262875796c9",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/log_pile_standing_v2.png"
+ },
+ {
+  "item": "footbridge_lying_v1",
+  "call": 120,
+  "object_id": "ecb306ad-2201-4881-92d0-696697d82942",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/footbridge_lying_v1.png"
+ },
+ {
+  "item": "footbridge_lying_v2",
+  "call": 121,
+  "object_id": "0e4f32e0-57aa-436a-8696-26fec44661a9",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/footbridge_lying_v2.png"
+ },
+ {
+  "item": "footbridge_standing_v1",
+  "call": 122,
+  "object_id": "70795077-7597-49a7-a0df-54f64812dc99",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/footbridge_standing_v1.png"
+ },
+ {
+  "item": "footbridge_standing_v2",
+  "call": 123,
+  "object_id": "36b670bf-e0b0-49ea-910e-16ee7099a715",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/footbridge_standing_v2.png"
+ },
+ {
+  "item": "fallen_tree_lying_v1",
+  "call": 124,
+  "object_id": "05d50516-b10c-4f51-bc32-e722bb6d91e8",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/fallen_tree_lying_v1.png"
+ },
+ {
+  "item": "fallen_tree_lying_v2",
+  "call": 125,
+  "object_id": "27f48717-0548-4bca-bc64-cfb2e35ba3cc",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/fallen_tree_lying_v2.png"
+ },
+ {
+  "item": "fallen_tree_standing_v1",
+  "call": 126,
+  "object_id": "15dfc704-ac18-4760-a9ec-5ca6df711701",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/fallen_tree_standing_v1.png"
+ },
+ {
+  "item": "fallen_tree_standing_v2",
+  "call": 127,
+  "object_id": "5d7b3821-dbb7-4996-9e3e-770eaa5f9115",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/fallen_tree_standing_v2.png"
+ },
+ {
+  "item": "bus_lying_v1",
+  "call": 128,
+  "object_id": "a5a25478-638b-4b14-a410-8e598af38cec",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/bus_lying_v1.png"
+ },
+ {
+  "item": "bus_lying_v2",
+  "call": 129,
+  "object_id": "aedb8780-efbc-4095-a5bb-0cf533df62a0",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/bus_lying_v2.png"
+ },
+ {
+  "item": "bus_standing_v1",
+  "call": 130,
+  "object_id": "1092545d-476e-4435-8b0d-3def0211bdfc",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/bus_standing_v1.png"
+ },
+ {
+  "item": "bus_standing_v2",
+  "call": 131,
+  "object_id": "c94ac887-d705-4080-afd5-30cd58dfba84",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/bus_standing_v2.png"
+ },
+ {
+  "item": "park_bench_lying_v1",
+  "call": 132,
+  "object_id": "78966152-e864-4f7c-a187-865a8b506dbb",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/park_bench_lying_v1.png"
+ },
+ {
+  "item": "park_bench_lying_v2",
+  "call": 133,
+  "object_id": "94f5601f-6d51-4ee5-81b8-c1fb65c75f86",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/park_bench_lying_v2.png"
+ },
+ {
+  "item": "park_bench_standing_v1",
+  "call": 134,
+  "object_id": "51f2f861-e69b-4fe5-9e72-f2b1cc2ad457",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/park_bench_standing_v1.png"
+ },
+ {
+  "item": "park_bench_standing_v2",
+  "call": 135,
+  "object_id": "a1969d38-090e-411a-9c24-5f8299bdbe23",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/park_bench_standing_v2.png"
+ },
+ {
+  "item": "cargo_net_lying_v1",
+  "call": 136,
+  "object_id": "5b560799-d075-413e-ae1c-1349c56fc85b",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/cargo_net_lying_v1.png"
+ },
+ {
+  "item": "cargo_net_lying_v2",
+  "call": 137,
+  "object_id": "be85ae6f-13be-4544-bd0d-82d00b26647e",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/cargo_net_lying_v2.png"
+ },
+ {
+  "item": "cargo_net_standing_v1",
+  "call": 138,
+  "object_id": "86fab129-cf67-4659-9347-c415251c07d3",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/cargo_net_standing_v1.png"
+ },
+ {
+  "item": "cargo_net_standing_v2",
+  "call": 139,
+  "object_id": "928d609f-8a7b-467b-ba81-9ac3df0ba447",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/cargo_net_standing_v2.png"
+ },
+ {
+  "item": "lane_rope_lying_v1",
+  "call": 140,
+  "object_id": "4cf9a33d-b227-4511-a999-3f5d05aae430",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/lane_rope_lying_v1.png"
+ },
+ {
+  "item": "lane_rope_lying_v2",
+  "call": 141,
+  "object_id": "7ec6977f-4d8b-4ff0-a005-a19742edaac3",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/lane_rope_lying_v2.png"
+ },
+ {
+  "item": "lane_rope_standing_v1",
+  "call": 142,
+  "object_id": "8820b7fc-5e40-4a98-8dcc-9cff358e21ed",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/lane_rope_standing_v1.png"
+ },
+ {
+  "item": "lane_rope_standing_v2",
+  "call": 143,
+  "object_id": "a0645b32-34a5-4308-9fde-b4c496400bf4",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/lane_rope_standing_v2.png"
+ },
+ {
+  "item": "fallen_pillar_lying_v1",
+  "call": 144,
+  "object_id": "92f16bdc-65eb-4c5d-8a8c-e3b60b0af787",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/fallen_pillar_lying_v1.png"
+ },
+ {
+  "item": "fallen_pillar_lying_v2",
+  "call": 145,
+  "object_id": "09e17767-371d-4310-ab00-5d6fc2f66ac2",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/fallen_pillar_lying_v2.png"
+ },
+ {
+  "item": "fallen_pillar_standing_v1",
+  "call": 146,
+  "object_id": "3dbc4d5a-568b-4a62-b512-b04d535d6d5d",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/fallen_pillar_standing_v1.png"
+ },
+ {
+  "item": "fallen_pillar_standing_v2",
+  "call": 147,
+  "object_id": "2b39ca6d-25e9-4e79-975f-5b33c2feb72c",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/fallen_pillar_standing_v2.png"
+ },
+ {
+  "item": "steps_lying_v1",
+  "call": 148,
+  "object_id": "b4d012b4-1ea7-4045-8add-798ffd9acab9",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/steps_lying_v1.png"
+ }
+]

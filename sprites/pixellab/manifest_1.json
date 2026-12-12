@@ -1,0 +1,2088 @@
+[
+ {
+  "item": "stool_v1",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/stool_v1.png"
+ },
+ {
+  "item": "stool_v2",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/stool_v2.png"
+ },
+ {
+  "item": "round_rug_v1",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/round_rug_v1.png"
+ },
+ {
+  "item": "round_rug_v2",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/round_rug_v2.png"
+ },
+ {
+  "item": "small_table_v1",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/small_table_v1.png"
+ },
+ {
+  "item": "small_table_v2",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/small_table_v2.png"
+ },
+ {
+  "item": "shelf_v1",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 6,
+  "file": "sprites/pixellab/raw/shelf_v1.png"
+ },
+ {
+  "item": "shelf_v2",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 7,
+  "file": "sprites/pixellab/raw/shelf_v2.png"
+ },
+ {
+  "item": "plant_v1",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 8,
+  "file": "sprites/pixellab/raw/plant_v1.png"
+ },
+ {
+  "item": "plant_v2",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 9,
+  "file": "sprites/pixellab/raw/plant_v2.png"
+ },
+ {
+  "item": "tree_v1",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 10,
+  "file": "sprites/pixellab/raw/tree_v1.png"
+ },
+ {
+  "item": "tree_v2",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 11,
+  "file": "sprites/pixellab/raw/tree_v2.png"
+ },
+ {
+  "item": "flower_bush_v1",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 12,
+  "file": "sprites/pixellab/raw/flower_bush_v1.png"
+ },
+ {
+  "item": "flower_bush_v2",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 13,
+  "file": "sprites/pixellab/raw/flower_bush_v2.png"
+ },
+ {
+  "item": "apple_tree_v1",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 14,
+  "file": "sprites/pixellab/raw/apple_tree_v1.png"
+ },
+ {
+  "item": "apple_tree_v2",
+  "call": 1,
+  "object_id": "1b5c035e-fca2-4094-bfdd-e3c4415cf58e",
+  "frame": 15,
+  "file": "sprites/pixellab/raw/apple_tree_v2.png"
+ },
+ {
+  "item": "towel_v1",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/towel_v1.png"
+ },
+ {
+  "item": "towel_v2",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/towel_v2.png"
+ },
+ {
+  "item": "sunbed_v1",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/sunbed_v1.png"
+ },
+ {
+  "item": "sunbed_v2",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/sunbed_v2.png"
+ },
+ {
+  "item": "umbrella_v1",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/umbrella_v1.png"
+ },
+ {
+  "item": "umbrella_v2",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/umbrella_v2.png"
+ },
+ {
+  "item": "palm_v1",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 6,
+  "file": "sprites/pixellab/raw/palm_v1.png"
+ },
+ {
+  "item": "palm_v2",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 7,
+  "file": "sprites/pixellab/raw/palm_v2.png"
+ },
+ {
+  "item": "small_rock_v1",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 8,
+  "file": "sprites/pixellab/raw/small_rock_v1.png"
+ },
+ {
+  "item": "small_rock_v2",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 9,
+  "file": "sprites/pixellab/raw/small_rock_v2.png"
+ },
+ {
+  "item": "beach_ball_v1",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 10,
+  "file": "sprites/pixellab/raw/beach_ball_v1.png"
+ },
+ {
+  "item": "beach_ball_v2",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 11,
+  "file": "sprites/pixellab/raw/beach_ball_v2.png"
+ },
+ {
+  "item": "swim_ring_v1",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 12,
+  "file": "sprites/pixellab/raw/swim_ring_v1.png"
+ },
+ {
+  "item": "swim_ring_v2",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 13,
+  "file": "sprites/pixellab/raw/swim_ring_v2.png"
+ },
+ {
+  "item": "dune_v1",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 14,
+  "file": "sprites/pixellab/raw/dune_v1.png"
+ },
+ {
+  "item": "dune_v2",
+  "call": 2,
+  "object_id": "cf608700-35cd-4dd2-919c-1eeef888dda6",
+  "frame": 15,
+  "file": "sprites/pixellab/raw/dune_v2.png"
+ },
+ {
+  "item": "plank_bridge_h_v1",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/plank_bridge_h_v1.png"
+ },
+ {
+  "item": "plank_bridge_v_v1",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/plank_bridge_v_v1.png"
+ },
+ {
+  "item": "plank_bridge_snow_h_v1",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/plank_bridge_snow_h_v1.png"
+ },
+ {
+  "item": "plank_bridge_snow_v_v1",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/plank_bridge_snow_v_v1.png"
+ },
+ {
+  "item": "bush_v1",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/bush_v1.png"
+ },
+ {
+  "item": "bush_v2",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/bush_v2.png"
+ },
+ {
+  "item": "log_v1",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 6,
+  "file": "sprites/pixellab/raw/log_v1.png"
+ },
+ {
+  "item": "log_v2",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 7,
+  "file": "sprites/pixellab/raw/log_v2.png"
+ },
+ {
+  "item": "pine_tree_v1",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 8,
+  "file": "sprites/pixellab/raw/pine_tree_v1.png"
+ },
+ {
+  "item": "pine_tree_v2",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 9,
+  "file": "sprites/pixellab/raw/pine_tree_v2.png"
+ },
+ {
+  "item": "duck_v1",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 10,
+  "file": "sprites/pixellab/raw/duck_v1.png"
+ },
+ {
+  "item": "duck_v2",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 11,
+  "file": "sprites/pixellab/raw/duck_v2.png"
+ },
+ {
+  "item": "campfire_v1",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 12,
+  "file": "sprites/pixellab/raw/campfire_v1.png"
+ },
+ {
+  "item": "campfire_v2",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 13,
+  "file": "sprites/pixellab/raw/campfire_v2.png"
+ },
+ {
+  "item": "candle_v1",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 14,
+  "file": "sprites/pixellab/raw/candle_v1.png"
+ },
+ {
+  "item": "candle_v2",
+  "call": 3,
+  "object_id": "b54071f4-1bb8-4c22-ac0f-f06517277ed2",
+  "frame": 15,
+  "file": "sprites/pixellab/raw/candle_v2.png"
+ },
+ {
+  "item": "train_seat_v1",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/train_seat_v1.png"
+ },
+ {
+  "item": "train_seat_v2",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/train_seat_v2.png"
+ },
+ {
+  "item": "suitcase_v1",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/suitcase_v1.png"
+ },
+ {
+  "item": "suitcase_v2",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/suitcase_v2.png"
+ },
+ {
+  "item": "luggage_rack_v1",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/luggage_rack_v1.png"
+ },
+ {
+  "item": "luggage_rack_v2",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/luggage_rack_v2.png"
+ },
+ {
+  "item": "dining_table_v1",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 6,
+  "file": "sprites/pixellab/raw/dining_table_v1.png"
+ },
+ {
+  "item": "dining_table_v2",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 7,
+  "file": "sprites/pixellab/raw/dining_table_v2.png"
+ },
+ {
+  "item": "serving_trolley_v1",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 8,
+  "file": "sprites/pixellab/raw/serving_trolley_v1.png"
+ },
+ {
+  "item": "serving_trolley_v2",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 9,
+  "file": "sprites/pixellab/raw/serving_trolley_v2.png"
+ },
+ {
+  "item": "driver_seat_v1",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 10,
+  "file": "sprites/pixellab/raw/driver_seat_v1.png"
+ },
+ {
+  "item": "driver_seat_v2",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 11,
+  "file": "sprites/pixellab/raw/driver_seat_v2.png"
+ },
+ {
+  "item": "clock_v1",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 12,
+  "file": "sprites/pixellab/raw/clock_v1.png"
+ },
+ {
+  "item": "clock_v2",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 13,
+  "file": "sprites/pixellab/raw/clock_v2.png"
+ },
+ {
+  "item": "locker_v1",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 14,
+  "file": "sprites/pixellab/raw/locker_v1.png"
+ },
+ {
+  "item": "locker_v2",
+  "call": 4,
+  "object_id": "97fce340-44d7-48df-b708-daac0c359325",
+  "frame": 15,
+  "file": "sprites/pixellab/raw/locker_v2.png"
+ },
+ {
+  "item": "crate_v1",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/crate_v1.png"
+ },
+ {
+  "item": "crate_v2",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/crate_v2.png"
+ },
+ {
+  "item": "washstand_v1",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/washstand_v1.png"
+ },
+ {
+  "item": "washstand_v2",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/washstand_v2.png"
+ },
+ {
+  "item": "cardboard_box_v1",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/cardboard_box_v1.png"
+ },
+ {
+  "item": "cardboard_box_v2",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/cardboard_box_v2.png"
+ },
+ {
+  "item": "bookshelf_v1",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 6,
+  "file": "sprites/pixellab/raw/bookshelf_v1.png"
+ },
+ {
+  "item": "bookshelf_v2",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 7,
+  "file": "sprites/pixellab/raw/bookshelf_v2.png"
+ },
+ {
+  "item": "floor_lamp_v1",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 8,
+  "file": "sprites/pixellab/raw/floor_lamp_v1.png"
+ },
+ {
+  "item": "floor_lamp_v2",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 9,
+  "file": "sprites/pixellab/raw/floor_lamp_v2.png"
+ },
+ {
+  "item": "reading_lamp_v1",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 10,
+  "file": "sprites/pixellab/raw/reading_lamp_v1.png"
+ },
+ {
+  "item": "reading_lamp_v2",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 11,
+  "file": "sprites/pixellab/raw/reading_lamp_v2.png"
+ },
+ {
+  "item": "waterfall_v1",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 12,
+  "file": "sprites/pixellab/raw/waterfall_v1.png"
+ },
+ {
+  "item": "waterfall_v2",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 13,
+  "file": "sprites/pixellab/raw/waterfall_v2.png"
+ },
+ {
+  "item": "basket_v1",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 14,
+  "file": "sprites/pixellab/raw/basket_v1.png"
+ },
+ {
+  "item": "basket_v2",
+  "call": 5,
+  "object_id": "cd253ba9-9dfd-4774-9cbc-8d897431f3c5",
+  "frame": 15,
+  "file": "sprites/pixellab/raw/basket_v2.png"
+ },
+ {
+  "item": "deck_hatch_v1",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/deck_hatch_v1.png"
+ },
+ {
+  "item": "deck_hatch_v2",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/deck_hatch_v2.png"
+ },
+ {
+  "item": "barrel_v1",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/barrel_v1.png"
+ },
+ {
+  "item": "barrel_v2",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/barrel_v2.png"
+ },
+ {
+  "item": "deckchair_v1",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/deckchair_v1.png"
+ },
+ {
+  "item": "deckchair_v2",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/deckchair_v2.png"
+ },
+ {
+  "item": "garden_bench_v1",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 6,
+  "file": "sprites/pixellab/raw/garden_bench_v1.png"
+ },
+ {
+  "item": "garden_bench_v2",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 7,
+  "file": "sprites/pixellab/raw/garden_bench_v2.png"
+ },
+ {
+  "item": "street_lamp_v1",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 8,
+  "file": "sprites/pixellab/raw/street_lamp_v1.png"
+ },
+ {
+  "item": "street_lamp_v2",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 9,
+  "file": "sprites/pixellab/raw/street_lamp_v2.png"
+ },
+ {
+  "item": "bin_v1",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 10,
+  "file": "sprites/pixellab/raw/bin_v1.png"
+ },
+ {
+  "item": "bin_v2",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 11,
+  "file": "sprites/pixellab/raw/bin_v2.png"
+ },
+ {
+  "item": "safe_v1",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 12,
+  "file": "sprites/pixellab/raw/safe_v1.png"
+ },
+ {
+  "item": "safe_v2",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 13,
+  "file": "sprites/pixellab/raw/safe_v2.png"
+ },
+ {
+  "item": "washer_v1",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 14,
+  "file": "sprites/pixellab/raw/washer_v1.png"
+ },
+ {
+  "item": "washer_v2",
+  "call": 6,
+  "object_id": "1c66d0b0-783f-43b8-a592-1077065d4102",
+  "frame": 15,
+  "file": "sprites/pixellab/raw/washer_v2.png"
+ },
+ {
+  "item": "hay_bale_v1",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/hay_bale_v1.png"
+ },
+ {
+  "item": "hay_bale_v2",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/hay_bale_v2.png"
+ },
+ {
+  "item": "cow_v1",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/cow_v1.png"
+ },
+ {
+  "item": "cow_v2",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/cow_v2.png"
+ },
+ {
+  "item": "pig_v1",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/pig_v1.png"
+ },
+ {
+  "item": "pig_v2",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/pig_v2.png"
+ },
+ {
+  "item": "school_desk_v1",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 6,
+  "file": "sprites/pixellab/raw/school_desk_v1.png"
+ },
+ {
+  "item": "school_desk_v2",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 7,
+  "file": "sprites/pixellab/raw/school_desk_v2.png"
+ },
+ {
+  "item": "mat_v1",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 8,
+  "file": "sprites/pixellab/raw/mat_v1.png"
+ },
+ {
+  "item": "mat_v2",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 9,
+  "file": "sprites/pixellab/raw/mat_v2.png"
+ },
+ {
+  "item": "ball_basket_v1",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 10,
+  "file": "sprites/pixellab/raw/ball_basket_v1.png"
+ },
+ {
+  "item": "ball_basket_v2",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 11,
+  "file": "sprites/pixellab/raw/ball_basket_v2.png"
+ },
+ {
+  "item": "kiosk_v1",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 12,
+  "file": "sprites/pixellab/raw/kiosk_v1.png"
+ },
+ {
+  "item": "kiosk_v2",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 13,
+  "file": "sprites/pixellab/raw/kiosk_v2.png"
+ },
+ {
+  "item": "phone_box_v1",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 14,
+  "file": "sprites/pixellab/raw/phone_box_v1.png"
+ },
+ {
+  "item": "phone_box_v2",
+  "call": 7,
+  "object_id": "6efdd44a-3f00-4469-9afc-ce1235aa3201",
+  "frame": 15,
+  "file": "sprites/pixellab/raw/phone_box_v2.png"
+ },
+ {
+  "item": "anchor_winch_v1",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/anchor_winch_v1.png"
+ },
+ {
+  "item": "anchor_winch_v2",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/anchor_winch_v2.png"
+ },
+ {
+  "item": "ship_wheel_v1",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/ship_wheel_v1.png"
+ },
+ {
+  "item": "ship_wheel_v2",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/ship_wheel_v2.png"
+ },
+ {
+  "item": "tent_v1",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/tent_v1.png"
+ },
+ {
+  "item": "tent_v2",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/tent_v2.png"
+ },
+ {
+  "item": "camp_chair_v1",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 6,
+  "file": "sprites/pixellab/raw/camp_chair_v1.png"
+ },
+ {
+  "item": "camp_chair_v2",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 7,
+  "file": "sprites/pixellab/raw/camp_chair_v2.png"
+ },
+ {
+  "item": "fountain_v1",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 8,
+  "file": "sprites/pixellab/raw/fountain_v1.png"
+ },
+ {
+  "item": "fountain_v2",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 9,
+  "file": "sprites/pixellab/raw/fountain_v2.png"
+ },
+ {
+  "item": "swing_v1",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 10,
+  "file": "sprites/pixellab/raw/swing_v1.png"
+ },
+ {
+  "item": "swing_v2",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 11,
+  "file": "sprites/pixellab/raw/swing_v2.png"
+ },
+ {
+  "item": "chimney_v1",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 12,
+  "file": "sprites/pixellab/raw/chimney_v1.png"
+ },
+ {
+  "item": "chimney_v2",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 13,
+  "file": "sprites/pixellab/raw/chimney_v2.png"
+ },
+ {
+  "item": "stall_v1",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 14,
+  "file": "sprites/pixellab/raw/stall_v1.png"
+ },
+ {
+  "item": "stall_v2",
+  "call": 8,
+  "object_id": "226173b5-2eb6-4a88-b333-560ba529f5f2",
+  "frame": 15,
+  "file": "sprites/pixellab/raw/stall_v2.png"
+ },
+ {
+  "item": "statue_v1",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/statue_v1.png"
+ },
+ {
+  "item": "statue_v2",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/statue_v2.png"
+ },
+ {
+  "item": "vase_v1",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/vase_v1.png"
+ },
+ {
+  "item": "vase_v2",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/vase_v2.png"
+ },
+ {
+  "item": "skeleton_v1",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/skeleton_v1.png"
+ },
+ {
+  "item": "skeleton_v2",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/skeleton_v2.png"
+ },
+ {
+  "item": "serving_trolley_vintage_v1",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 6,
+  "file": "sprites/pixellab/raw/serving_trolley_vintage_v1.png"
+ },
+ {
+  "item": "serving_trolley_vintage_v2",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 7,
+  "file": "sprites/pixellab/raw/serving_trolley_vintage_v2.png"
+ },
+ {
+  "item": "dining_table_vintage_v1",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 8,
+  "file": "sprites/pixellab/raw/dining_table_vintage_v1.png"
+ },
+ {
+  "item": "dining_table_vintage_v2",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 9,
+  "file": "sprites/pixellab/raw/dining_table_vintage_v2.png"
+ },
+ {
+  "item": "kiosk_vintage_v1",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 10,
+  "file": "sprites/pixellab/raw/kiosk_vintage_v1.png"
+ },
+ {
+  "item": "kiosk_vintage_v2",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 11,
+  "file": "sprites/pixellab/raw/kiosk_vintage_v2.png"
+ },
+ {
+  "item": "ice_hole_v1",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 12,
+  "file": "sprites/pixellab/raw/ice_hole_v1.png"
+ },
+ {
+  "item": "ice_hole_v2",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 13,
+  "file": "sprites/pixellab/raw/ice_hole_v2.png"
+ },
+ {
+  "item": "saddle_rack_v1",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 14,
+  "file": "sprites/pixellab/raw/saddle_rack_v1.png"
+ },
+ {
+  "item": "saddle_rack_v2",
+  "call": 9,
+  "object_id": "e2fc8536-2d53-492a-af21-3cb3c320b7b3",
+  "frame": 15,
+  "file": "sprites/pixellab/raw/saddle_rack_v2.png"
+ },
+ {
+  "item": "trunk_v1",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/trunk_v1.png"
+ },
+ {
+  "item": "trunk_v2",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/trunk_v2.png"
+ },
+ {
+  "item": "suitcase_vintage_v1",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/suitcase_vintage_v1.png"
+ },
+ {
+  "item": "suitcase_vintage_v2",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/suitcase_vintage_v2.png"
+ },
+ {
+  "item": "trunk_vintage_v1",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/trunk_vintage_v1.png"
+ },
+ {
+  "item": "trunk_vintage_v2",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/trunk_vintage_v2.png"
+ },
+ {
+  "item": "crate_vintage_v1",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 6,
+  "file": "sprites/pixellab/raw/crate_vintage_v1.png"
+ },
+ {
+  "item": "crate_vintage_v2",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 7,
+  "file": "sprites/pixellab/raw/crate_vintage_v2.png"
+ },
+ {
+  "item": "barrel_vintage_v1",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 8,
+  "file": "sprites/pixellab/raw/barrel_vintage_v1.png"
+ },
+ {
+  "item": "barrel_vintage_v2",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 9,
+  "file": "sprites/pixellab/raw/barrel_vintage_v2.png"
+ },
+ {
+  "item": "food_bowl_v1",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 10,
+  "file": "sprites/pixellab/raw/food_bowl_v1.png"
+ },
+ {
+  "item": "food_bowl_v2",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 11,
+  "file": "sprites/pixellab/raw/food_bowl_v2.png"
+ },
+ {
+  "item": "cat_bed_v1",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 12,
+  "file": "sprites/pixellab/raw/cat_bed_v1.png"
+ },
+ {
+  "item": "cat_bed_v2",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 13,
+  "file": "sprites/pixellab/raw/cat_bed_v2.png"
+ },
+ {
+  "item": "scratching_post_v1",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 14,
+  "file": "sprites/pixellab/raw/scratching_post_v1.png"
+ },
+ {
+  "item": "scratching_post_v2",
+  "call": 10,
+  "object_id": "86a73338-e464-4484-b3dc-cc88d8d268d4",
+  "frame": 15,
+  "file": "sprites/pixellab/raw/scratching_post_v2.png"
+ },
+ {
+  "item": "cart_v1",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/cart_v1.png"
+ },
+ {
+  "item": "cart_v2",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/cart_v2.png"
+ },
+ {
+  "item": "bicycle_v1",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/bicycle_v1.png"
+ },
+ {
+  "item": "bicycle_v2",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/bicycle_v2.png"
+ },
+ {
+  "item": "flower_stall_v1",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/flower_stall_v1.png"
+ },
+ {
+  "item": "flower_stall_v2",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/flower_stall_v2.png"
+ },
+ {
+  "item": "armchair_v1",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 6,
+  "file": "sprites/pixellab/raw/armchair_v1.png"
+ },
+ {
+  "item": "armchair_v2",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 7,
+  "file": "sprites/pixellab/raw/armchair_v2.png"
+ },
+ {
+  "item": "bread_oven_v1",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 8,
+  "file": "sprites/pixellab/raw/bread_oven_v1.png"
+ },
+ {
+  "item": "bread_oven_v2",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 9,
+  "file": "sprites/pixellab/raw/bread_oven_v2.png"
+ },
+ {
+  "item": "bread_rack_v1",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 10,
+  "file": "sprites/pixellab/raw/bread_rack_v1.png"
+ },
+ {
+  "item": "bread_rack_v2",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 11,
+  "file": "sprites/pixellab/raw/bread_rack_v2.png"
+ },
+ {
+  "item": "ski_lift_v1",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 12,
+  "file": "sprites/pixellab/raw/ski_lift_v1.png"
+ },
+ {
+  "item": "ski_lift_v2",
+  "call": 11,
+  "object_id": "2334c3b7-d6c6-41d3-9022-51c20ebc0df5",
+  "frame": 13,
+  "file": "sprites/pixellab/raw/ski_lift_v2.png"
+ },
+ {
+  "item": "fireplace_v1",
+  "call": 12,
+  "object_id": "b906493e-ac70-4515-b550-1d4f4ff0afcc",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/fireplace_v1.png"
+ },
+ {
+  "item": "fireplace_v2",
+  "call": 12,
+  "object_id": "b906493e-ac70-4515-b550-1d4f4ff0afcc",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/fireplace_v2.png"
+ },
+ {
+  "item": "fir_tree_v1",
+  "call": 12,
+  "object_id": "b906493e-ac70-4515-b550-1d4f4ff0afcc",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/fir_tree_v1.png"
+ },
+ {
+  "item": "fir_tree_v2",
+  "call": 12,
+  "object_id": "b906493e-ac70-4515-b550-1d4f4ff0afcc",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/fir_tree_v2.png"
+ },
+ {
+  "item": "stove_v1",
+  "call": 12,
+  "object_id": "b906493e-ac70-4515-b550-1d4f4ff0afcc",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/stove_v1.png"
+ },
+ {
+  "item": "stove_v2",
+  "call": 12,
+  "object_id": "b906493e-ac70-4515-b550-1d4f4ff0afcc",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/stove_v2.png"
+ },
+ {
+  "item": "snow_pile_v1",
+  "call": 12,
+  "object_id": "b906493e-ac70-4515-b550-1d4f4ff0afcc",
+  "frame": 6,
+  "file": "sprites/pixellab/raw/snow_pile_v1.png"
+ },
+ {
+  "item": "snow_pile_v2",
+  "call": 12,
+  "object_id": "b906493e-ac70-4515-b550-1d4f4ff0afcc",
+  "frame": 7,
+  "file": "sprites/pixellab/raw/snow_pile_v2.png"
+ },
+ {
+  "item": "lantern_v1",
+  "call": 12,
+  "object_id": "b906493e-ac70-4515-b550-1d4f4ff0afcc",
+  "frame": 8,
+  "file": "sprites/pixellab/raw/lantern_v1.png"
+ },
+ {
+  "item": "lantern_v2",
+  "call": 12,
+  "object_id": "b906493e-ac70-4515-b550-1d4f4ff0afcc",
+  "frame": 9,
+  "file": "sprites/pixellab/raw/lantern_v2.png"
+ },
+ {
+  "item": "sledge_v1",
+  "call": 12,
+  "object_id": "b906493e-ac70-4515-b550-1d4f4ff0afcc",
+  "frame": 10,
+  "file": "sprites/pixellab/raw/sledge_v1.png"
+ },
+ {
+  "item": "sledge_v2",
+  "call": 12,
+  "object_id": "b906493e-ac70-4515-b550-1d4f4ff0afcc",
+  "frame": 11,
+  "file": "sprites/pixellab/raw/sledge_v2.png"
+ },
+ {
+  "item": "workbench_v1",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/workbench_v1.png"
+ },
+ {
+  "item": "workbench_v2",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/workbench_v2.png"
+ },
+ {
+  "item": "sack_v1",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/sack_v1.png"
+ },
+ {
+  "item": "sack_v2",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/sack_v2.png"
+ },
+ {
+  "item": "paint_pot_v1",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/paint_pot_v1.png"
+ },
+ {
+  "item": "paint_pot_v2",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/paint_pot_v2.png"
+ },
+ {
+  "item": "postbox_v1",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 6,
+  "file": "sprites/pixellab/raw/postbox_v1.png"
+ },
+ {
+  "item": "postbox_v2",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 7,
+  "file": "sprites/pixellab/raw/postbox_v2.png"
+ },
+ {
+  "item": "toy_shelf_v1",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 8,
+  "file": "sprites/pixellab/raw/toy_shelf_v1.png"
+ },
+ {
+  "item": "toy_shelf_v2",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 9,
+  "file": "sprites/pixellab/raw/toy_shelf_v2.png"
+ },
+ {
+  "item": "sweet_jar_shelf_v1",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 10,
+  "file": "sprites/pixellab/raw/sweet_jar_shelf_v1.png"
+ },
+ {
+  "item": "sweet_jar_shelf_v2",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 11,
+  "file": "sprites/pixellab/raw/sweet_jar_shelf_v2.png"
+ },
+ {
+  "item": "chocolate_fountain_v1",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 12,
+  "file": "sprites/pixellab/raw/chocolate_fountain_v1.png"
+ },
+ {
+  "item": "chocolate_fountain_v2",
+  "call": 13,
+  "object_id": "88265021-c2a9-4dae-a23d-f79461cb9f3a",
+  "frame": 13,
+  "file": "sprites/pixellab/raw/chocolate_fountain_v2.png"
+ },
+ {
+  "item": "mannequin_v1",
+  "call": 14,
+  "object_id": "7dccd0be-3f18-4b36-8779-267401a4a7e2",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/mannequin_v1.png"
+ },
+ {
+  "item": "mannequin_v2",
+  "call": 14,
+  "object_id": "7dccd0be-3f18-4b36-8779-267401a4a7e2",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/mannequin_v2.png"
+ },
+ {
+  "item": "coffee_sacks_v1",
+  "call": 14,
+  "object_id": "7dccd0be-3f18-4b36-8779-267401a4a7e2",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/coffee_sacks_v1.png"
+ },
+ {
+  "item": "coffee_sacks_v2",
+  "call": 14,
+  "object_id": "7dccd0be-3f18-4b36-8779-267401a4a7e2",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/coffee_sacks_v2.png"
+ },
+ {
+  "item": "cake_stand_v1",
+  "call": 14,
+  "object_id": "7dccd0be-3f18-4b36-8779-267401a4a7e2",
+  "frame": 4,
+  "file": "sprites/pixellab/raw/cake_stand_v1.png"
+ },
+ {
+  "item": "cake_stand_v2",
+  "call": 14,
+  "object_id": "7dccd0be-3f18-4b36-8779-267401a4a7e2",
+  "frame": 5,
+  "file": "sprites/pixellab/raw/cake_stand_v2.png"
+ },
+ {
+  "item": "bed_lying_v1",
+  "call": 15,
+  "object_id": "ba41f497-9637-460e-a840-faab0b03bce7",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/bed_lying_v1.png"
+ },
+ {
+  "item": "bed_lying_v2",
+  "call": 15,
+  "object_id": "ba41f497-9637-460e-a840-faab0b03bce7",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/bed_lying_v2.png"
+ },
+ {
+  "item": "bed_standing_v1",
+  "call": 15,
+  "object_id": "ba41f497-9637-460e-a840-faab0b03bce7",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/bed_standing_v1.png"
+ },
+ {
+  "item": "bed_standing_v2",
+  "call": 15,
+  "object_id": "ba41f497-9637-460e-a840-faab0b03bce7",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/bed_standing_v2.png"
+ },
+ {
+  "item": "car_standing_v1",
+  "call": 16,
+  "object_id": "844d26a3-c737-4687-a728-419f04a8c87d",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/car_standing_v1.png"
+ },
+ {
+  "item": "car_standing_v2",
+  "call": 16,
+  "object_id": "844d26a3-c737-4687-a728-419f04a8c87d",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/car_standing_v2.png"
+ },
+ {
+  "item": "long_table_lying_v1",
+  "call": 16,
+  "object_id": "844d26a3-c737-4687-a728-419f04a8c87d",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/long_table_lying_v1.png"
+ },
+ {
+  "item": "long_table_lying_v2",
+  "call": 16,
+  "object_id": "844d26a3-c737-4687-a728-419f04a8c87d",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/long_table_lying_v2.png"
+ },
+ {
+  "item": "long_table_standing_v1",
+  "call": 17,
+  "object_id": "068dec3c-6f6c-4010-92c1-1639a7bd7d14",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/long_table_standing_v1.png"
+ },
+ {
+  "item": "long_table_standing_v2",
+  "call": 17,
+  "object_id": "068dec3c-6f6c-4010-92c1-1639a7bd7d14",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/long_table_standing_v2.png"
+ },
+ {
+  "item": "bookcase_lying_v1",
+  "call": 17,
+  "object_id": "068dec3c-6f6c-4010-92c1-1639a7bd7d14",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/bookcase_lying_v1.png"
+ },
+ {
+  "item": "bookcase_lying_v2",
+  "call": 17,
+  "object_id": "068dec3c-6f6c-4010-92c1-1639a7bd7d14",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/bookcase_lying_v2.png"
+ },
+ {
+  "item": "hedge_lying_v1",
+  "call": 18,
+  "object_id": "bb2564a2-0c44-47b4-8616-4f496a74e7d1",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/hedge_lying_v1.png"
+ },
+ {
+  "item": "hedge_lying_v2",
+  "call": 18,
+  "object_id": "bb2564a2-0c44-47b4-8616-4f496a74e7d1",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/hedge_lying_v2.png"
+ },
+ {
+  "item": "hedge_standing_v1",
+  "call": 18,
+  "object_id": "bb2564a2-0c44-47b4-8616-4f496a74e7d1",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/hedge_standing_v1.png"
+ },
+ {
+  "item": "hedge_standing_v2",
+  "call": 18,
+  "object_id": "bb2564a2-0c44-47b4-8616-4f496a74e7d1",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/hedge_standing_v2.png"
+ },
+ {
+  "item": "two-seat_sofa_lying_v1",
+  "call": 19,
+  "object_id": "985f322c-6413-46b3-836a-ef64cb146d06",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/two-seat_sofa_lying_v1.png"
+ },
+ {
+  "item": "two-seat_sofa_lying_v2",
+  "call": 19,
+  "object_id": "985f322c-6413-46b3-836a-ef64cb146d06",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/two-seat_sofa_lying_v2.png"
+ },
+ {
+  "item": "two-seat_sofa_standing_v1",
+  "call": 19,
+  "object_id": "985f322c-6413-46b3-836a-ef64cb146d06",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/two-seat_sofa_standing_v1.png"
+ },
+ {
+  "item": "two-seat_sofa_standing_v2",
+  "call": 19,
+  "object_id": "985f322c-6413-46b3-836a-ef64cb146d06",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/two-seat_sofa_standing_v2.png"
+ },
+ {
+  "item": "wardrobe_lying_v1",
+  "call": 20,
+  "object_id": "87ae4cf9-e838-42ca-a543-19766fdf19dd",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/wardrobe_lying_v1.png"
+ },
+ {
+  "item": "wardrobe_lying_v2",
+  "call": 20,
+  "object_id": "87ae4cf9-e838-42ca-a543-19766fdf19dd",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/wardrobe_lying_v2.png"
+ },
+ {
+  "item": "wardrobe_standing_v1",
+  "call": 20,
+  "object_id": "87ae4cf9-e838-42ca-a543-19766fdf19dd",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/wardrobe_standing_v1.png"
+ },
+ {
+  "item": "wardrobe_standing_v2",
+  "call": 20,
+  "object_id": "87ae4cf9-e838-42ca-a543-19766fdf19dd",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/wardrobe_standing_v2.png"
+ },
+ {
+  "item": "picnic_blanket_lying_v1",
+  "call": 21,
+  "object_id": "618605a5-704b-4b81-be50-ba9b07563095",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/picnic_blanket_lying_v1.png"
+ },
+ {
+  "item": "picnic_blanket_lying_v2",
+  "call": 21,
+  "object_id": "618605a5-704b-4b81-be50-ba9b07563095",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/picnic_blanket_lying_v2.png"
+ },
+ {
+  "item": "picnic_blanket_standing_v1",
+  "call": 21,
+  "object_id": "618605a5-704b-4b81-be50-ba9b07563095",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/picnic_blanket_standing_v1.png"
+ },
+ {
+  "item": "picnic_blanket_standing_v2",
+  "call": 21,
+  "object_id": "618605a5-704b-4b81-be50-ba9b07563095",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/picnic_blanket_standing_v2.png"
+ },
+ {
+  "item": "clothes_rack_lying_v1",
+  "call": 22,
+  "object_id": "d9e989de-f2d3-4a5d-a370-3e387574ad2d",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/clothes_rack_lying_v1.png"
+ },
+ {
+  "item": "clothes_rack_lying_v2",
+  "call": 22,
+  "object_id": "d9e989de-f2d3-4a5d-a370-3e387574ad2d",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/clothes_rack_lying_v2.png"
+ },
+ {
+  "item": "clothes_rack_standing_v1",
+  "call": 22,
+  "object_id": "d9e989de-f2d3-4a5d-a370-3e387574ad2d",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/clothes_rack_standing_v1.png"
+ },
+ {
+  "item": "clothes_rack_standing_v2",
+  "call": 22,
+  "object_id": "d9e989de-f2d3-4a5d-a370-3e387574ad2d",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/clothes_rack_standing_v2.png"
+ },
+ {
+  "item": "piano_lying_v1",
+  "call": 23,
+  "object_id": "3621f24a-5075-4a8c-8da5-c024fef06090",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/piano_lying_v1.png"
+ },
+ {
+  "item": "piano_lying_v2",
+  "call": 23,
+  "object_id": "3621f24a-5075-4a8c-8da5-c024fef06090",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/piano_lying_v2.png"
+ },
+ {
+  "item": "piano_standing_v1",
+  "call": 23,
+  "object_id": "3621f24a-5075-4a8c-8da5-c024fef06090",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/piano_standing_v1.png"
+ },
+ {
+  "item": "piano_standing_v2",
+  "call": 23,
+  "object_id": "3621f24a-5075-4a8c-8da5-c024fef06090",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/piano_standing_v2.png"
+ },
+ {
+  "item": "bathtub_lying_v1",
+  "call": 24,
+  "object_id": "fa501ffb-6a3d-4493-9091-fb26ca15513a",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/bathtub_lying_v1.png"
+ },
+ {
+  "item": "bathtub_lying_v2",
+  "call": 24,
+  "object_id": "fa501ffb-6a3d-4493-9091-fb26ca15513a",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/bathtub_lying_v2.png"
+ },
+ {
+  "item": "bathtub_standing_v1",
+  "call": 24,
+  "object_id": "fa501ffb-6a3d-4493-9091-fb26ca15513a",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/bathtub_standing_v1.png"
+ },
+ {
+  "item": "bathtub_standing_v2",
+  "call": 24,
+  "object_id": "fa501ffb-6a3d-4493-9091-fb26ca15513a",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/bathtub_standing_v2.png"
+ },
+ {
+  "item": "kitchen_worktop_lying_v1",
+  "call": 25,
+  "object_id": "1de7bb3c-2d5b-40b5-9c23-2e0eb19eb938",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/kitchen_worktop_lying_v1.png"
+ },
+ {
+  "item": "kitchen_worktop_lying_v2",
+  "call": 25,
+  "object_id": "1de7bb3c-2d5b-40b5-9c23-2e0eb19eb938",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/kitchen_worktop_lying_v2.png"
+ },
+ {
+  "item": "kitchen_worktop_standing_v1",
+  "call": 25,
+  "object_id": "1de7bb3c-2d5b-40b5-9c23-2e0eb19eb938",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/kitchen_worktop_standing_v1.png"
+ },
+ {
+  "item": "kitchen_worktop_standing_v2",
+  "call": 25,
+  "object_id": "1de7bb3c-2d5b-40b5-9c23-2e0eb19eb938",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/kitchen_worktop_standing_v2.png"
+ },
+ {
+  "item": "tool_bench_lying_v1",
+  "call": 26,
+  "object_id": "8ddf1d3c-d252-4c2d-aa23-e9e8311c2b1d",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/tool_bench_lying_v1.png"
+ },
+ {
+  "item": "tool_bench_lying_v2",
+  "call": 26,
+  "object_id": "8ddf1d3c-d252-4c2d-aa23-e9e8311c2b1d",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/tool_bench_lying_v2.png"
+ },
+ {
+  "item": "tool_bench_standing_v1",
+  "call": 26,
+  "object_id": "8ddf1d3c-d252-4c2d-aa23-e9e8311c2b1d",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/tool_bench_standing_v1.png"
+ },
+ {
+  "item": "tool_bench_standing_v2",
+  "call": 26,
+  "object_id": "8ddf1d3c-d252-4c2d-aa23-e9e8311c2b1d",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/tool_bench_standing_v2.png"
+ },
+ {
+  "item": "vanity_unit_lying_v1",
+  "call": 27,
+  "object_id": "167603cf-53d8-469a-8d67-d896cf1dafcf",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/vanity_unit_lying_v1.png"
+ },
+ {
+  "item": "vanity_unit_lying_v2",
+  "call": 27,
+  "object_id": "167603cf-53d8-469a-8d67-d896cf1dafcf",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/vanity_unit_lying_v2.png"
+ },
+ {
+  "item": "vanity_unit_standing_v1",
+  "call": 27,
+  "object_id": "167603cf-53d8-469a-8d67-d896cf1dafcf",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/vanity_unit_standing_v1.png"
+ },
+ {
+  "item": "vanity_unit_standing_v2",
+  "call": 27,
+  "object_id": "167603cf-53d8-469a-8d67-d896cf1dafcf",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/vanity_unit_standing_v2.png"
+ },
+ {
+  "item": "boat_lying_v1",
+  "call": 28,
+  "object_id": "e6223d75-51e9-4a6a-a377-8a292ebbd9f5",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/boat_lying_v1.png"
+ },
+ {
+  "item": "boat_lying_v2",
+  "call": 28,
+  "object_id": "e6223d75-51e9-4a6a-a377-8a292ebbd9f5",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/boat_lying_v2.png"
+ },
+ {
+  "item": "boat_standing_v1",
+  "call": 28,
+  "object_id": "e6223d75-51e9-4a6a-a377-8a292ebbd9f5",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/boat_standing_v1.png"
+ },
+ {
+  "item": "boat_standing_v2",
+  "call": 28,
+  "object_id": "e6223d75-51e9-4a6a-a377-8a292ebbd9f5",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/boat_standing_v2.png"
+ },
+ {
+  "item": "sales_counter_lying_v1",
+  "call": 29,
+  "object_id": "c0f4a9f3-1af0-48cb-8d45-c1cac57b6b6f",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/sales_counter_lying_v1.png"
+ },
+ {
+  "item": "sales_counter_lying_v2",
+  "call": 29,
+  "object_id": "c0f4a9f3-1af0-48cb-8d45-c1cac57b6b6f",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/sales_counter_lying_v2.png"
+ },
+ {
+  "item": "sales_counter_standing_v1",
+  "call": 29,
+  "object_id": "c0f4a9f3-1af0-48cb-8d45-c1cac57b6b6f",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/sales_counter_standing_v1.png"
+ },
+ {
+  "item": "sales_counter_standing_v2",
+  "call": 29,
+  "object_id": "c0f4a9f3-1af0-48cb-8d45-c1cac57b6b6f",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/sales_counter_standing_v2.png"
+ },
+ {
+  "item": "canoe_lying_v1",
+  "call": 30,
+  "object_id": "aafd02d9-115e-4e14-809f-cf57304e0dd8",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/canoe_lying_v1.png"
+ },
+ {
+  "item": "canoe_lying_v2",
+  "call": 30,
+  "object_id": "aafd02d9-115e-4e14-809f-cf57304e0dd8",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/canoe_lying_v2.png"
+ },
+ {
+  "item": "canoe_standing_v1",
+  "call": 30,
+  "object_id": "aafd02d9-115e-4e14-809f-cf57304e0dd8",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/canoe_standing_v1.png"
+ },
+ {
+  "item": "canoe_standing_v2",
+  "call": 30,
+  "object_id": "aafd02d9-115e-4e14-809f-cf57304e0dd8",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/canoe_standing_v2.png"
+ },
+ {
+  "item": "raft_lying_v1",
+  "call": 31,
+  "object_id": "e6d36bde-b37a-4a9d-887f-6eab955f3aa7",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/raft_lying_v1.png"
+ },
+ {
+  "item": "raft_lying_v2",
+  "call": 31,
+  "object_id": "e6d36bde-b37a-4a9d-887f-6eab955f3aa7",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/raft_lying_v2.png"
+ },
+ {
+  "item": "raft_standing_v1",
+  "call": 31,
+  "object_id": "e6d36bde-b37a-4a9d-887f-6eab955f3aa7",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/raft_standing_v1.png"
+ },
+ {
+  "item": "raft_standing_v2",
+  "call": 31,
+  "object_id": "e6d36bde-b37a-4a9d-887f-6eab955f3aa7",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/raft_standing_v2.png"
+ },
+ {
+  "item": "surfboard_lying_v1",
+  "call": 32,
+  "object_id": "9803ec87-1f85-4606-9443-5d6c6e01dac7",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/surfboard_lying_v1.png"
+ },
+ {
+  "item": "surfboard_lying_v2",
+  "call": 32,
+  "object_id": "9803ec87-1f85-4606-9443-5d6c6e01dac7",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/surfboard_lying_v2.png"
+ },
+ {
+  "item": "surfboard_standing_v1",
+  "call": 32,
+  "object_id": "9803ec87-1f85-4606-9443-5d6c6e01dac7",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/surfboard_standing_v1.png"
+ },
+ {
+  "item": "surfboard_standing_v2",
+  "call": 32,
+  "object_id": "9803ec87-1f85-4606-9443-5d6c6e01dac7",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/surfboard_standing_v2.png"
+ },
+ {
+  "item": "air_mattress_lying_v1",
+  "call": 33,
+  "object_id": "cca31753-5794-48ed-b549-f8ca46e6f9ae",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/air_mattress_lying_v1.png"
+ },
+ {
+  "item": "air_mattress_lying_v2",
+  "call": 33,
+  "object_id": "cca31753-5794-48ed-b549-f8ca46e6f9ae",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/air_mattress_lying_v2.png"
+ },
+ {
+  "item": "air_mattress_standing_v1",
+  "call": 33,
+  "object_id": "cca31753-5794-48ed-b549-f8ca46e6f9ae",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/air_mattress_standing_v1.png"
+ },
+ {
+  "item": "air_mattress_standing_v2",
+  "call": 33,
+  "object_id": "cca31753-5794-48ed-b549-f8ca46e6f9ae",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/air_mattress_standing_v2.png"
+ },
+ {
+  "item": "big_rock_lying_v1",
+  "call": 34,
+  "object_id": "120f4d2f-aee9-42d6-a00e-2d40e8184e66",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/big_rock_lying_v1.png"
+ },
+ {
+  "item": "big_rock_lying_v2",
+  "call": 34,
+  "object_id": "120f4d2f-aee9-42d6-a00e-2d40e8184e66",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/big_rock_lying_v2.png"
+ },
+ {
+  "item": "big_rock_standing_v1",
+  "call": 34,
+  "object_id": "120f4d2f-aee9-42d6-a00e-2d40e8184e66",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/big_rock_standing_v1.png"
+ },
+ {
+  "item": "big_rock_standing_v2",
+  "call": 34,
+  "object_id": "120f4d2f-aee9-42d6-a00e-2d40e8184e66",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/big_rock_standing_v2.png"
+ },
+ {
+  "item": "rock_pool_lying_v1",
+  "call": 35,
+  "object_id": "0a8fdd64-664b-4a8c-b0e5-8cefaf0f5630",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/rock_pool_lying_v1.png"
+ },
+ {
+  "item": "rock_pool_lying_v2",
+  "call": 35,
+  "object_id": "0a8fdd64-664b-4a8c-b0e5-8cefaf0f5630",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/rock_pool_lying_v2.png"
+ },
+ {
+  "item": "rock_pool_standing_v1",
+  "call": 35,
+  "object_id": "0a8fdd64-664b-4a8c-b0e5-8cefaf0f5630",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/rock_pool_standing_v1.png"
+ },
+ {
+  "item": "rock_pool_standing_v2",
+  "call": 35,
+  "object_id": "0a8fdd64-664b-4a8c-b0e5-8cefaf0f5630",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/rock_pool_standing_v2.png"
+ },
+ {
+  "item": "beach_grass_lying_v1",
+  "call": 36,
+  "object_id": "3c8132e3-63b4-4dfb-8523-feb4b4e53439",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/beach_grass_lying_v1.png"
+ },
+ {
+  "item": "beach_grass_lying_v2",
+  "call": 36,
+  "object_id": "3c8132e3-63b4-4dfb-8523-feb4b4e53439",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/beach_grass_lying_v2.png"
+ },
+ {
+  "item": "beach_grass_standing_v1",
+  "call": 36,
+  "object_id": "3c8132e3-63b4-4dfb-8523-feb4b4e53439",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/beach_grass_standing_v1.png"
+ },
+ {
+  "item": "beach_grass_standing_v2",
+  "call": 36,
+  "object_id": "3c8132e3-63b4-4dfb-8523-feb4b4e53439",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/beach_grass_standing_v2.png"
+ },
+ {
+  "item": "stalagmites_lying_v1",
+  "call": 37,
+  "object_id": "02e3cd31-f69f-4adc-8209-2734e7b87476",
+  "frame": 0,
+  "file": "sprites/pixellab/raw/stalagmites_lying_v1.png"
+ },
+ {
+  "item": "stalagmites_lying_v2",
+  "call": 37,
+  "object_id": "02e3cd31-f69f-4adc-8209-2734e7b87476",
+  "frame": 1,
+  "file": "sprites/pixellab/raw/stalagmites_lying_v2.png"
+ },
+ {
+  "item": "stalagmites_standing_v1",
+  "call": 37,
+  "object_id": "02e3cd31-f69f-4adc-8209-2734e7b87476",
+  "frame": 2,
+  "file": "sprites/pixellab/raw/stalagmites_standing_v1.png"
+ },
+ {
+  "item": "stalagmites_standing_v2",
+  "call": 37,
+  "object_id": "02e3cd31-f69f-4adc-8209-2734e7b87476",
+  "frame": 3,
+  "file": "sprites/pixellab/raw/stalagmites_standing_v2.png"
+ }
+]

@@ -1,0 +1,184 @@
+"""The owner's review page of the PixelLab run (docs/ArtSpecPixelLab.md 9).
+
+Reads tool/pixellab/prompts.json and the drafts in sprites/pixellab/raw/ (and the redrawn
+corners in sprites/pixellab/corners/ when present, which win over raw/), and writes
+output/review/pixellab/index.html with img/ beside it, plus a one-file copy with the pictures
+inside (review_pixellab.html) for the phone. Per drawing: today's art (when there is some),
+each variant, an OK tick per variant, a comment box; grouped by kind of drawing and mode.
+The button at the bottom writes the review as a prompt to paste back to Claude.
+
+Run: py -3 tool/pixellab/make_review.py
+"""
+import base64
+import html
+import json
+import re
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "sprites/pixellab/raw"
+FIX = ROOT / "sprites/pixellab/corners"
+ART = ROOT / "assets/art"
+OUT = ROOT / "output/review/pixellab"
+IMG = OUT / "img"
+SCALE = 2  # 64 art px a square -> 128 screen px a square in the page
+
+
+def checker(w, h, sq):
+    """A neutral board-like background with the 64-px squares faintly drawn."""
+    bg = Image.new("RGBA", (w, h), (214, 204, 186, 255))
+    d = ImageDraw.Draw(bg)
+    t = 16 * SCALE
+    for y in range(0, h, t):
+        for x in range(0, w, t):
+            if (x // t + y // t) % 2:
+                d.rectangle([x, y, x + t - 1, y + t - 1], fill=(203, 192, 173, 255))
+    for x in range(0, w + 1, sq):
+        d.line([(x, 0), (x, h)], fill=(0, 0, 0, 40))
+    for y in range(0, h + 1, sq):
+        d.line([(0, y), (w, y)], fill=(0, 0, 0, 40))
+    return bg
+
+
+def picture(src, dst, today=False):
+    im = Image.open(src).convert("RGBA")
+    if today:
+        # today's art: lay it to the same screen size per square (64 * SCALE)
+        k = max(1, round(64 * SCALE / 32)) if im.width % 32 == 0 and im.width <= 96 else 1
+        im = im.resize((im.width * k, im.height * k), Image.NEAREST)
+    else:
+        im = im.resize((im.width * SCALE, im.height * SCALE), Image.NEAREST)
+    bg = checker(im.width, im.height, 64 * SCALE)
+    bg.alpha_composite(im)
+    bg.save(dst)
+
+
+def section_of(e):
+    g = e["group"]
+    if g == "object":
+        return f"Objects: {', '.join(e.get('modes', []))}"
+    return {"head": "Heads: people", "head_cat": "Heads: cats", "head_christmas": "Heads: Christmas",
+            "look": "Looks (hats, glasses, scarves)", "find": "Things to find", "top": "Tabletop items",
+            "wall": "Walls, doors, windows", "floor": "Floors", "life": "Board life"}.get(g, g)
+
+
+def main():
+    entries = json.loads((ROOT / "tool/pixellab/prompts.json").read_text(encoding="utf-8"))["entries"]
+    IMG.mkdir(parents=True, exist_ok=True)
+    sections = {}
+    done = 0
+    for e in entries:
+        eid = e["id"]
+        variants = []
+        for v in range(1, 9):
+            f = FIX / f"{eid}_v{v}.png"
+            if not f.exists():
+                f = RAW / f"{eid}_v{v}.png"
+            if f.exists():
+                picture(f, IMG / f"{eid}_v{v}.png")
+                variants.append(v)
+        if not variants:
+            continue
+        done += 1
+        today = ""
+        for ex in e.get("existing", []):
+            p = ART / f"{ex}.png"
+            if p.exists():
+                picture(p, IMG / f"{eid}_today.png", today=True)
+                today = f'<figure><img src="img/{eid}_today.png"><figcaption>today</figcaption></figure>'
+                break
+        figs = "".join(
+            f'<figure><img src="img/{eid}_v{v}.png"><figcaption><label><input type="checkbox" '
+            f'data-v="{v}"> v{v} OK</label></figcaption></figure>' for v in variants)
+        desc = html.escape(e.get("description", ""))[:240]
+        card = f"""
+<section class="card" data-id="{eid}">
+  <h2>{html.escape(eid)} <small>{html.escape(e.get('shape', ''))} {html.escape(e.get('orientation', ''))}</small></h2>
+  <div class="pair">{today}{figs}</div>
+  <p class="desc">{desc}</p>
+  <textarea placeholder="Comment (what to change)"></textarea>
+</section>"""
+        sections.setdefault(section_of(e), []).append(card)
+    body = "".join(
+        f'<h3 class="sec">{html.escape(s)} ({len(c)})</h3><div class="grid">{"".join(c)}</div>'
+        for s, c in sections.items())
+    page = TEMPLATE.replace("{BODY}", body).replace("{COUNT}", str(done))
+    (OUT / "index.html").write_text(page, encoding="utf-8")
+
+    def inline(m):
+        b = base64.b64encode((OUT / m.group(1)).read_bytes()).decode()
+        return f'src="data:image/png;base64,{b}"'
+
+    (OUT / "review_pixellab.html").write_text(re.sub(r'src="(img/[^"]+\.png)"', inline, page), encoding="utf-8")
+    print(f"wrote {OUT / 'index.html'} and review_pixellab.html: {done} drawings")
+
+
+TEMPLATE = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelLab run: review</title>
+<style>
+ body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#23212a;color:#eee;margin:0;padding:12px}
+ h1{font-size:20px;margin:4px 0} .sub{color:#aaa;font-size:14px;margin:0 0 8px}
+ h3.sec{margin:22px 0 8px;font-size:17px;color:#f3d79b;border-bottom:1px solid #444;padding-bottom:4px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+ .card{background:#302d38;border-radius:8px;padding:10px 12px}
+ .card.ok{outline:2px solid #4caf50}
+ .card h2{font-size:15px;margin:0 0 6px;word-break:break-all} .card h2 small{color:#999;font-weight:normal;font-size:12px}
+ .pair{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+ figure{margin:0;text-align:center} figcaption{font-size:12px;color:#ccc}
+ figcaption input{width:18px;height:18px;vertical-align:middle}
+ img{image-rendering:pixelated;max-width:100%}
+ .desc{font-size:11px;color:#9d97aa;margin:6px 0}
+ textarea{width:100%;box-sizing:border-box;min-height:44px;background:#1d1b22;color:#eee;border:1px solid #555;border-radius:4px;padding:6px;font:inherit;font-size:14px}
+ .bar{position:sticky;bottom:0;background:#23212a;padding:12px 0;margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+ button{background:#c0392b;color:#fff;border:0;border-radius:6px;padding:10px 16px;font-size:15px;cursor:pointer}
+ button.alt{background:#555}
+ #prompt{width:100%;min-height:220px;display:none;margin-top:8px}
+</style></head><body>
+<h1>PixelLab run: review</h1>
+<p class="sub">{COUNT} drawings, each beside today's art where there is some. Tick each variant you want to keep, or write what to
+change. Ticks and comments are saved in this browser. The button at the bottom makes the prompt to paste back to Claude.</p>
+{BODY}
+<div class="bar">
+ <button id="make">Generate review prompt</button>
+ <button id="copy" class="alt">Copy</button>
+ <button id="allok" class="alt">Tick every variant of drawings without a comment</button>
+ <span id="stat"></span>
+</div>
+<textarea id="prompt" readonly></textarea>
+<script>
+const KEY='ruby_pixellab_review_v1';
+const state=JSON.parse(localStorage.getItem(KEY)||'{}');
+const cards=[...document.querySelectorAll('.card')];
+function save(){localStorage.setItem(KEY,JSON.stringify(state));stat();}
+function okOf(c){return [...c.querySelectorAll('input')].filter(b=>b.checked).map(b=>'v'+b.dataset.v);}
+function mark(c){c.classList.toggle('ok',okOf(c).length>0);}
+function stat(){const ok=cards.filter(c=>okOf(c).length).length;const cm=cards.filter(c=>(state[c.dataset.id]?.c||'').trim()).length;
+ document.getElementById('stat').textContent=`${ok} with a kept variant, ${cm} with comments, ${cards.length} in all`;}
+cards.forEach(c=>{const k=c.dataset.id,s=state[k]||{};const t=c.querySelector('textarea');t.value=s.c||'';
+ c.querySelectorAll('input').forEach(b=>{b.checked=!!(s.ok||[]).includes('v'+b.dataset.v);
+  b.onchange=()=>{state[k]={...state[k],ok:okOf(c)};mark(c);save();};});
+ t.oninput=()=>{state[k]={...state[k],c:t.value};save();};mark(c);});
+document.getElementById('allok').onclick=()=>{cards.forEach(c=>{const k=c.dataset.id;
+ if(!(state[k]?.c||'').trim()){c.querySelectorAll('input').forEach(b=>b.checked=true);state[k]={...state[k],ok:okOf(c)};mark(c);}});save();};
+document.getElementById('make').onclick=()=>{const keep=[],fix=[],open=[];
+ cards.forEach(c=>{const k=c.dataset.id,s=state[k]||{},cm=(s.c||'').trim(),ok=okOf(c);
+  if(cm)fix.push(`- ${k}: ${cm}${ok.length?' (keep '+ok.join(', ')+')':''}`);else if(ok.length)keep.push(`${k} (${ok.join(', ')})`);else open.push(k);});
+ const p=['Review of the PixelLab run (output/review/pixellab/, drafts in sprites/pixellab/raw/).','',
+  `Keep as drawn (${keep.length}): ${keep.join('; ')||'none'}.`,'',`To change (${fix.length}):`,...(fix.length?fix:['- none']),'',
+  `Not reviewed (${open.length}): ${open.join(', ')||'none'}.`,'',
+  'Please redraw the ones to change with PixelLab, keep the kept variants, and update the review page.'].join('\\n');
+ const t=document.getElementById('prompt');t.value=p;t.style.display='block';t.scrollIntoView();};
+document.getElementById('copy').onclick=async()=>{const t=document.getElementById('prompt');
+ if(t.style.display!=='block')document.getElementById('make').click();
+ try{await navigator.clipboard.writeText(t.value);}catch(e){t.select();document.execCommand('copy');}
+ document.getElementById('stat').textContent='Copied.';};
+stat();
+</script></body></html>
+"""
+
+if __name__ == "__main__":
+    main()

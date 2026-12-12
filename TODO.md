@@ -1774,3 +1774,9 @@ in docs/History.md). Every item named here says what is left.
     (water), the duck (dip), the board-life creatures. A subagent makes the animations
     (animate_image_pixminimax, 4-8 frames) and redraws every faulty corner from an L-shaped
     front-on guide (create_image_pixflux, init image).
+  - Run done 2026-12-12: 186 calls, no failures, 958 drafts plus the keystones and 40 mirrors
+    in sprites/pixellab/raw/ (1,930 of 10,000 generations used). Review page:
+    output/review/pixellab/index.html and the one-file review_pixellab.html (made by
+    tool/pixellab/make_review.py). Known faults for the redraw round: standing versions drawn
+    upright (barrier, cat tunnel, fallen tree), some too small (bus, coffee bar), props on the
+    bar counter and corner desks/cafe counters, the corner sofa in a diagonal view.
