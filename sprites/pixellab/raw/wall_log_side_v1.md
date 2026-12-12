@@ -24,7 +24,7 @@ casts_shadow: n/a
 blank_top: no
 contains: [one round log, end grain at the bottom]
 contains_other_kinds: []
-issues: 
+issues: []
   - "reads as a single upright log, not the top edge of a log wall (minor)"
 status: draft
 ---

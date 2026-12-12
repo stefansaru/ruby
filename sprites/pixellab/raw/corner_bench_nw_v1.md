@@ -4,10 +4,10 @@ id: corner_bench_nw
 variant: v1
 kind: corner bench
 group: object
-shows: "an L-shaped wooden bench with red checked cushions, its arms along the top and down the right, a potted plant on the corner"
+shows: "an L-shaped wooden corner bench in dark wood with a panelled front, the top-left quarter empty"
 matches_name: yes
 canvas: 128x128
-object_box: 97x103
+object_box: 100x112
 squares: corner
 orientation: nw
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [L wooden bench, red checked seat cushions, back cushions, potted plant]
-contains_other_kinds: [plant]
-issues: ["the empty quarter is the bottom-left (reads as sw, not nw)", a potted plant on the corner (fault 1)]
+contains: [L-shaped bench, back on the right, front along the bottom]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A wooden corner bench with a panelled back, its seat running along the top and turning down the right side, red-and-cream checked cushions on it and two scatter cushions; a small potted plant stands on the top-right corner. The open quarter is at the bottom left.
+The left-right mirror of corner_bench_ne_v1: an L-shaped corner bench in dark wood with a panelled front, one arm down the right side, one along the bottom, the top-left quarter empty (the nw turn). Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

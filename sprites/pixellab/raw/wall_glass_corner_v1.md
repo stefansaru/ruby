@@ -4,10 +4,10 @@ id: wall_glass_corner
 variant: v1
 kind: wall_corner
 group: wall
-shows: "two small glass panes in grey frames set in a step, not a recognisable corner post"
-matches_name: no
+shows: a short white greenhouse frame post with a pale glass light
+matches_name: yes
 canvas: 64x64
-object_box: 30x27
+object_box: 12x23
 squares: 1
 orientation: corner
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: n/a
 blank_top: no
-contains: [two glass panes, grey frames]
+contains: [white frame post, glass]
 contains_other_kinds: []
-issues: ["does not read as a corner post: two panes in a step", see-through glass inside (enclosed transparency about 15%)]
+issues: []
 status: draft
 review: ""
 ---
 
-Two small square glass panes in grey and white frames joined in a stepped zigzag, 30 by 27 px. It does not read as a wall corner post about 16 wide.
+A short corner post of the greenhouse wall: a white painted frame about 12 wide and 24 tall with a pale blue glass light, cut from the matching wall_glass_side piece so the two agree. Fix round 4 (2026-12-12): a free pixel edit, no generation; the old picture is in replaced/.

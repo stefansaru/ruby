@@ -4,10 +4,10 @@ id: corner_bench_nw
 variant: v2
 kind: corner bench
 group: object
-shows: "an L-shaped rustic plank bench with ivy, two cushions and an open book"
+shows: "an L-shaped wooden corner bench in light wood with a spindle front, the top-left quarter empty"
 matches_name: yes
 canvas: 128x128
-object_box: 101x97
+object_box: 103x112
 squares: corner
 orientation: nw
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [L plank bench, ivy, two cushions, open book]
+contains: [L-shaped bench, back on the right, front along the bottom]
 contains_other_kinds: []
-issues: ["the empty quarter is the bottom-left (reads as sw, not nw)", an open book lying on the seat (prop)]
+issues: []
 status: draft
 review: ""
 ---
 
-A rough grey-brown plank corner bench, its seat along the top and down the right, ivy trailing over its back, a cream and a teal cushion and an open book on the seat. The open quarter is at the bottom left.
+The left-right mirror of corner_bench_ne_v2: an L-shaped corner bench in light wood with a spindle front, one arm down the right side, one along the bottom, the top-left quarter empty (the nw turn). Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

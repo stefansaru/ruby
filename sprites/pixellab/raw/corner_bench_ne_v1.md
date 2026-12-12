@@ -4,10 +4,10 @@ id: corner_bench_ne
 variant: v1
 kind: "corner bench"
 group: object
-shows: "L-shaped wooden settle with tartan cushions and a potted plant on its corner; its empty quarter is bottom-right"
-matches_name: no
+shows: "an L-shaped wooden corner bench in dark wood with a panelled front, the top-right quarter empty"
+matches_name: yes
 canvas: 128x128
-object_box: 97x103
+object_box: 100x112
 squares: corner
 orientation: ne
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["wooden L-shaped bench", "panelled backrest along the top and left", "red tartan seat cushions", "two tartan scatter cushions", "potted plant on the corner"]
-contains_other_kinds: [plant]
-issues: ["wrong facing: arms along the top and the left, empty quarter bottom-right (the se shape), while ne must leave the top-right empty", "a potted plant on the corner of the back (plant is a kind of its own)"]
+contains: [L-shaped bench, back on the left, front along the bottom]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A warm wooden corner bench with a panelled back running along the top and down the left side, seat cushions in red tartan and two scatter cushions. A small potted plant sits on the top-left corner. The L opens to the bottom right, so this is the se turn, not ne.
+An L-shaped corner bench in dark wood with a panelled front: one arm runs down the left side with its tall back, the other runs along the bottom, the top-right quarter empty (the ne turn). Plain wood, no cushions, no plant, no book. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

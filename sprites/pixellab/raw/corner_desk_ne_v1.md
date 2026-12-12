@@ -4,10 +4,10 @@ id: corner_desk_ne
 variant: v1
 kind: "corner desk"
 group: object
-shows: "wooden L-desk crowded with a computer, desk lamp, books, papers, a mug and a stool in the bend"
+shows: "an L-shaped brown wooden corner desk with one computer screen, the top-right quarter empty"
 matches_name: yes
 canvas: 128x128
-object_box: 105x108
+object_box: 100x109
 squares: corner
 orientation: ne
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: yes, props variant
-contains: ["wooden L-desk", "old computer monitor", "keyboard and mouse", "desk lamp", books, papers, mug, "round stool in the bend"]
-contains_other_kinds: [stool, "reading lamp"]
-issues: ["a round stool drawn in the empty quarter (stool is a kind of its own)", "a desk lamp on the desk (a light kind on an object that is not a light, fault 2)", "crowded with props (fault 3)", "the monitor is turned toward the viewer at an angle"]
+contains: [L-shaped desk, one computer screen, drawers]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A wooden corner desk with a beige CRT monitor and keyboard in the bend, an angle lamp and upright books on the left arm, papers and a mug on the bottom arm, and a round wooden stool in the empty top-right quarter.
+An L-shaped corner desk in warm brown wood: one arm down the left side, one along the bottom, the top-right quarter empty (the ne turn). One beige computer screen sits on the left arm near the bend; nothing else on it, no stool, no lamp. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

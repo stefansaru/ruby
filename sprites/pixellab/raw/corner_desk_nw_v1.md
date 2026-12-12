@@ -4,10 +4,10 @@ id: corner_desk_nw
 variant: v1
 kind: corner desk
 group: object
-shows: "an L-shaped desk with a CRT computer, keyboard, lamp, books, papers, a mug and a round stool"
+shows: "an L-shaped brown wooden corner desk with one computer screen, the top-left quarter empty"
 matches_name: yes
 canvas: 128x128
-object_box: 105x108
+object_box: 100x109
 squares: corner
 orientation: nw
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no   # a surface kind (table_tops.dart); this is the drawn-top variant
-contains: [L desk, CRT monitor, keyboard, mouse, desk lamp, books, papers, mug, round stool]
-contains_other_kinds: [stool, reading lamp]
-issues: [a round stool drawn at the desk (fault 1), a desk lamp on it (fault 2), crowded top (fault 3)]
+contains: [L-shaped desk, one computer screen, drawers]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A dark wood L desk (right arm and bottom arm) with a beige CRT monitor and keyboard, a mouse, a mug, papers, books and a desk lamp on the right arm, and a round wooden stool standing in the empty quarter.
+The left-right mirror of corner_desk_ne_v1: an L-shaped corner desk, one arm down the right side, one along the bottom, the top-left quarter empty (the nw turn), one computer screen on the right arm. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

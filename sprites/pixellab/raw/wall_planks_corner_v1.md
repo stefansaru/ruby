@@ -4,13 +4,13 @@ id: wall_planks_corner
 variant: v1
 kind: wall_corner
 group: wall
-shows: a weathered plank wall filling the canvas with a square post drawn in perspective in the middle
+shows: a single weathered wooden corner post
 matches_name: yes
 canvas: 64x64
-object_box: 62x60
+object_box: 18x56
 squares: 1
 orientation: corner
-front_on: no (the post in perspective)
+front_on: yes
 modes: [cats, christmas, detective]
 periods: [today]
 places: [beach, park, winterpark, camp, farm, farm_cat, stable, workshop, flowers]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: n/a
 blank_top: no
-contains: [plank wall, top beam, corner post]
+contains: [wooden corner post]
 contains_other_kinds: []
-issues: ["a whole wall face around the post, not a ~16 wide corner post", the post is drawn in perspective (fault 4), a tiny transparent hole at the left]
+issues: ["the post top is still seen from the corner (a diamond), minor"]
 status: draft
 review: ""
 ---
 
-Weathered grey-brown boards running across the whole canvas with a beam at the top, and a square post in the middle drawn in perspective with a diamond-shaped top. It is a wall face with a post, not a corner post about 16 wide, and there is a tiny hole at the left.
+One square weathered-plank corner post about 18 wide, its top a small square seen from the corner, the plank wall that surrounded it removed so only the post remains, as on the other materials. Fix round 4 (2026-12-12): a free pixel edit, no generation; the old picture is in replaced/.

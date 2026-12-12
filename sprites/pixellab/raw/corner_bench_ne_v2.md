@@ -4,10 +4,10 @@ id: corner_bench_ne
 variant: v2
 kind: "corner bench"
 group: object
-shows: "weathered grey wooden L-bench overgrown with ivy, two cushions and an open book; empty quarter bottom-right"
-matches_name: no
+shows: "an L-shaped wooden corner bench in light wood with a spindle front, the top-right quarter empty"
+matches_name: yes
 canvas: 128x128
-object_box: 101x97
+object_box: 103x112
 squares: corner
 orientation: ne
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["weathered wood L-bench", "backrest along the top and left", "ivy vines", "teal and cream cushions", "open book on the seat"]
+contains: [L-shaped bench, back on the left, front along the bottom]
 contains_other_kinds: []
-issues: ["wrong facing: arms along the top and the left, empty quarter bottom-right (se shape) instead of top-right", "ivy vines hanging over it and an open book on the seat (props)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A weathered grey wooden corner bench, its back along the top and the left side, ivy trailing over the back and down the legs, a teal and a cream cushion in the corner and an open book on the left arm. The empty quarter is bottom-right.
+An L-shaped corner bench in light wood with a spindle front: one arm runs down the left side with its tall back, the other runs along the bottom, the top-right quarter empty (the ne turn). Plain wood, no cushions, no plant, no book. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

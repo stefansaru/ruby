@@ -4,10 +4,10 @@ id: door_side_stone
 variant: v1
 kind: wall door side (stone)
 group: wall
-shows: a stone door post with a wooden plank door drawn swung out in perspective
+shows: a pale stone wall strip running top to bottom with a closed wooden door flush in it
 matches_name: yes
 canvas: 64x64
-object_box: 14x62
+object_box: 12x62
 squares: 1
 orientation: door_side
 front_on: yes
@@ -23,13 +23,13 @@ emits_light: no
 animated: no
 casts_shadow: n/a (wall piece)
 blank_top: no
-contains: [pale stone post, wooden plank door, handle]
+contains: [stone wall strip, carved cap, closed wooden door]
 contains_other_kinds: []
-issues: ["the wooden leaf is drawn as a trapezoid swung out from the post, so it reads as a door ajar (8b fault 11)"]
+issues: []
 status: draft
 review: ""
 prompt: "tall arched wooden door, in a pale stone block wall with a carved cap: a closed door in a wall running from top to bottom, seen from above: a narrow strip with the door's top edge"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A pale stone jamb with a brown plank door hinged on it; the door leaf is drawn wider at the bottom, opening toward the viewer, so the door looks partly open rather than closed in a side wall.
+A narrow vertical strip of pale stone wall seen from above, a carved stone cap at the top, and below it a brown wooden door set flush in the strip with its knob; the leaf no longer swings out past the wall, so it reads as closed. Fix round 4 (2026-12-12): a free pixel edit, no generation; the old picture is in replaced/.

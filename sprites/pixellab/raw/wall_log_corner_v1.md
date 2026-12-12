@@ -4,13 +4,13 @@ id: wall_log_corner
 variant: v1
 kind: wall corner (log)
 group: wall
-shows: "a log cabin corner: two walls of round logs meeting with crossed log ends, seen at an angle"
+shows: a short upright log stub as a log cabin corner post
 matches_name: yes
 canvas: 64x64
-object_box: 44x52
+object_box: 16x25
 squares: 1
 orientation: corner
-front_on: no
+front_on: yes
 modes: [christmas, detective]
 periods: n/a
 places: [forest, cabin, ski, frozenlake]
@@ -23,13 +23,13 @@ emits_light: no
 animated: no
 casts_shadow: n/a (wall piece)
 blank_top: no
-contains: [round logs, crossed log ends]
+contains: [log stub, ring end]
 contains_other_kinds: []
-issues: [drawn as a 3D corner seen at an angle (two walls receding) rather than flat to the 64 grid]
+issues: []
 status: draft
 review: ""
 prompt: "log cabin wall of round stacked logs with notched ends: a wall corner post where two walls meet, about 16 wide, its top visible"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-Brown round logs stacked in two short walls that meet at a corner with their ends crossing, the walls receding to left and right like a corner view.
+A short upright log about 16 wide and 26 tall, bark along its side and its cut ring end at the bottom, cut from the matching wall_log_side piece: a flat corner post instead of the old 3D corner of two receding walls. Fix round 4 (2026-12-12): a free pixel edit, no generation; the old picture is in replaced/.
