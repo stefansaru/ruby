@@ -1694,3 +1694,15 @@ in docs/History.md). Every item named here says what is left.
 - Owner 2026-12-12: "for your toughest challenges, let's try pixel lab, the free variant,
   give me a list of 2-3 object prompt files, that i can use to test pixellab". Prompt
   files in output/pixellab/ (anchor winch, trough, checkout counter); the owner runs them.
+- Owner 2026-12-12: "These designs are terrible, I don't like neither chatgpt, nor gemini nor
+  manually edited designs ... I would try to use pixellabs. Please try to integrate with it,
+  and regenerate the whole graphics all over again. Tell me what i need to do, and estimate a
+  cost, how much should i budget this. The anchors generated with pixellabs seemed to be okay
+  from the start. It generated 10 images in a batch. Please try to refine the prompts and
+  design text for each artwork, and please initialize an mcp with pixellabs. Ask me any
+  clarifications. Please ramp up on pixellabs." (The pixelart-MCP redraw of the morning,
+  poc_pixelart/redraw_all, is set aside.)
+  - Owner's answers: scope "Everything incl. heads"; plan: the free 40 generations first, on
+    the hardest objects; size: try 32 and 64 on 5 objects; style anchor: the owner's
+    PixelLab anchor (input/anchor). The PixelLab MCP server is registered in local scope
+    (the key outside git); the test plan is poc_pixelart/pixellab/test5.md.
