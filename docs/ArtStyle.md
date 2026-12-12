@@ -318,7 +318,7 @@ into the column numbers, nor over a square the grid lacks (a station's rails, a 
 nor over an object standing in the square above, nor into a station car's shell from outside
 it or into another car. There a one-square tall thing is drawn smaller, its whole drawing on
 its own square, its art pixel a whole number of device pixels fewer where it is one
-(`mayRise`, `shrunkPixel`); a longer one is cut at its squares' top. *Why:* street lamps rose
+(`mayRise`, `shrunkPixel`); a longer one is cut at its squares' top, or over a wall at its back up to the wall's far edge (since 2026-12-12, below). *Why:* street lamps rose
 into the column numbers (Easy 127), into the 1st Class and the Buffet (Hard 7, Very hard 52)
 and over a bin, which then read as the lamp's hat (Very hard 52). The view keeps to it, not
 the generator: refusing those squares to every tall kind would have changed nearly every
@@ -330,10 +330,11 @@ objects in order - first floor, then grid lines, then objects from top to bottom
 below appear on top of objects above"; and on round 2, by multiple choice: **heads drawn last**):
 
 1. the floors (and on ice and water the reflections, section 11);
-2. the grid lines and the walls (the windows in them);
+2. the grid lines and the walls down the board (west and east sides of the squares);
 3. the shadows of every standing object, one layer (section 10);
 4. the objects, row by row from the top, each by the row its bottom stands on (in one row from
-   the left);
+   the left), **each wall across the board drawn among them** (since 2026-12-12): after the
+   objects of the rows above it, before those of the rows below it;
 5. the doors and windows (since 2026-12-12);
 6. **every head** (and its look), after all the objects and the openings;
 7. the room names (faint over a head they cannot leave); the player's marks; the X of a piece on a
@@ -350,6 +351,25 @@ Christmas Easy 5, a window frame over Ben's chin on Normal 98): until then they 
 the people. **The X of a wrong piece is drawn last** (the same audit: it was hidden behind the
 front of the counter its person stood behind, on Normal 10), and **a room name over a head it
 cannot leave is drawn at 45%** (Anna under "Woods"; docs/features/BoardLife.md 12).
+
+**A wall at the top of a room is behind its objects** (owner, 2026-12-12, input/7.jpeg, "7: draw
+couch on top of wall": the green sofa at the top of the Living Room of Cats book 1, case 8,
+looked pushed under the wall between it and the Hall). The ruling refines the border round's
+"walls drawn on top of the objects behind them": "a wall at the top of a room (behind its
+objects) is covered by the objects; only the low lip at a room's bottom, in front of them,
+covers objects". So the board draws every wall across the board (an area's top or bottom edge,
+the grid's top and bottom edges) with the objects: the line between rows r and r + 1 after
+every object standing on row r or above (it is the lip at the bottom of their room, in front
+of their feet) and before every object standing on row r + 1 or below (it is the wall at the
+back of their room, and their rise covers it). The walls down the board stay under every
+object. And where a long object may not rise into the square above (an object stands there,
+see "Where it may not rise"), it is no longer cut at its squares' top when a wall is at its
+back: its drawing covers that wall up to the wall's far edge, and stops there, short of the
+object in the square above. A head is still drawn over it (heads last), and the doors and
+windows in a wall still go over it. `wallLineOf` (`lib/widgets/case_grid.dart`), `wallAtTop`
+(`lib/widgets/board_objects.dart`), `test/widgets/wall_order_test.dart`; before and after in
+output/scratch/more57/. *Why:* in a front-on view the wall behind a thing is farther from the
+camera than the thing, the lip in front of it nearer.
 
 ## 10. No shadow in a drawing; the game's shadow, shaped and lit
 

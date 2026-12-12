@@ -20302,7 +20302,7 @@
   },
   "wide/raft.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); a log raft, never the pedal boat (owner 2026-12-12, \"6: not a raft\")",
    "per_square": 64,
    "rise": 15,
    "size": [
@@ -20318,7 +20318,7 @@
   },
   "wide/raft_h1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); a log raft, never the pedal boat (owner 2026-12-12, \"6: not a raft\")",
    "per_square": 64,
    "rise": 15,
    "size": [
@@ -20333,82 +20333,36 @@
    "status": "draft"
   },
   "wide/raft_h2.png": {
-   "before": [
-    160,
-    80
-   ],
-   "bytes_after": 1108,
-   "bytes_before": 5175,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); a log raft, never the pedal boat (owner 2026-12-12, \"6: not a raft\")",
+   "per_square": 64,
+   "rise": 15,
    "size": [
-    64,
-    42
+    128,
+    79
    ],
+   "source": "raw/raft_lying_v2.png",
    "squares": [
     2,
     1
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/raft_v1.png": {
-   "before": [
-    80,
-    160
-   ],
-   "bytes_after": 1022,
-   "bytes_before": 6267,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); a log raft, never the pedal boat (owner 2026-12-12, \"6: not a raft\")",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    32,
-    74
+    64,
+    128
    ],
+   "source": "raw/raft_standing_v1.png",
    "squares": [
     1,
     2
    ],
-   "sure": null
-  },
-  "wide/raft_v2.png": {
-   "before": [
-    80,
-    160
-   ],
-   "bytes_after": 1096,
-   "bytes_before": 5640,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    32,
-    74
-   ],
-   "squares": [
-    1,
-    2
-   ],
-   "sure": null
+   "status": "draft"
   },
   "wide/reception_desk.png": {
    "how": "pixellab64",

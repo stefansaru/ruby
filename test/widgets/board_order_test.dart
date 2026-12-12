@@ -111,6 +111,13 @@ void main() {
           i,
     ];
     final walls = _lines(calls, boardInk, g.cell * 0.09);
+    // The walls down the board, under every object; each wall across is
+    // drawn with the objects since 2026-12-12 (owner, "7: draw couch on top
+    // of wall"; test/widgets/wall_order_test.dart).
+    final wallsDown = <int>[
+      for (final i in walls)
+        if ((calls[i].$2[0] as Offset).dx == (calls[i].$2[1] as Offset).dx) i,
+    ];
     final objects = _drawing(calls, <ui.Image>{
       for (final k in c.kinds)
         for (var v = 0; v < 4; v++)
@@ -154,7 +161,7 @@ void main() {
     final order = <(String, List<int>)>[
       ('floors', floors),
       ('grid lines', grid),
-      ('walls', walls),
+      ('walls down the board', wallsDown),
       ('objects', objects),
       // Doors and windows before every head since the emulator audit of
       // 2026-12-12 (an open door's leaf over Ginger's head, a window over

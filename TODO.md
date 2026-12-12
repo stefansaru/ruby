@@ -2062,3 +2062,11 @@ in docs/History.md). Every item named here says what is left.
   and doors); lighten the 10 dark floors; redraw the 45 standing objects narrow enough for one
   column; the code for the new critters per place, the new water waves, riders on seesaws, light
   and flicker on the lantern and candle tops (and the coffees' steam).
+  - [x] **Done 2026-12-12 (worktree agent), "6: not a raft":** the raft draws four PixelLab log
+    rafts only (`wide/raft`, `raft_h1`, `raft_h2`, `raft_v1`; `raft_v2` gone, one standing
+    drawing); the pedal boats set aside in `sprites/pixellab/unused/pedal_boat_as_raft_*.png`;
+    `test/widgets/raft_art_test.dart` keeps them out. docs/Art.md 13.
+  - [x] **Done 2026-12-12 (worktree agent), "7: draw couch on top of wall":** each wall across
+    the board is drawn with the objects (after the rows above it, before the rows below it); a
+    long object that may not rise covers the wall at its back up to its far edge.
+    `test/widgets/wall_order_test.dart`; docs/ArtStyle.md 9; output/scratch/more57/.

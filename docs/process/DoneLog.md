@@ -3131,3 +3131,26 @@ Owner, 2026-12-12: put the new PixelLab art into the game, so it can be seen on 
 - Tests: art_test checks the grid of 64 (width 64 a square, rise up to a square);
   narrow_tops_test takes the PixelLab tops (they now fit a standing worktop at their own size).
 - Board pictures before and after: output/scratch/more56/.
+
+## "6: not a raft" and "7: draw couch on top of wall" (2026-12-12, worktree agent)
+
+Owner, 2026-12-12, on the phone screenshots input/6.jpeg and 7.jpeg.
+
+- **The raft:** every drawing of the raft kind a raft of logs, never the pedal boat (its own
+  kind after bravo). `wide/raft_h2` and `raft_v1` (pedal boats of the Detective redraw) replaced
+  by PixelLab log rafts at 64 a square (raft_lying_v2 with its props removed by one
+  edit_image_pro_flash; raft_standing_v1 narrowed to four logs by hand); `raft_v2` removed (one
+  standing drawing); `wide/raft` and `raft_h1` were already the log raft. The pedal boats in
+  `sprites/pixellab/unused/pedal_boat_as_raft_*.png`; `test/widgets/raft_art_test.dart`
+  (exact file list, no pedal boat by bytes or pixels, every file pixellab64). docs/Art.md 13.
+- **The walls across the board drawn with the objects:** the line between rows r and r + 1
+  after the objects standing on row r and above (the lip in front of them), before those on
+  row r + 1 and below (the wall behind them, which their rise covers); walls down the board
+  under every object as before (`wallLineOf`, case_grid.dart). A long object that may not
+  rise (an object in the square above) now covers the wall at its back up to the wall's far
+  edge instead of being cut at its squares' top (`wallAtTop`, board_objects.dart). Heads,
+  doors and windows still go over it. `test/widgets/wall_order_test.dart` (the sofa's pixels
+  win over the wall's; the call order); board_order_test takes only the walls down the board
+  as "walls" before the objects. docs/ArtStyle.md 9. Before and after:
+  output/scratch/more57/ (Cats book 1 case 8, the case of 7.jpeg; Cats Normal 25, 49).
+

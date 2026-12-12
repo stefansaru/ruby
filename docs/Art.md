@@ -5320,13 +5320,13 @@ water stays painted (its waves and shore).
 - Wider than its squares (more than 4 art pixels over: PixelLab drew them in a 128 canvas
   wider than one column), 45 standing drawings: bamboo, bank teller counter, bed,
   blackboard, bus v2, clothes rack v2, fallen tree, footbridge v2, haystack, lifeboat, log
-  pile, park bench v2, planter v2, pool table, raft v1, rock pool, ski rack, skylight v1,
+  pile, park bench v2, planter v2, pool table, rock pool, ski rack, skylight v1,
   snow bank, steps, tractor, trunk stack, wagon v2, wrapping table (Vintage: trunk stack,
   mail sacks v1), and the engine's nose heading east in all three looks (drawn lying).
   They need a redraw 64 wide.
 - Another kind inside (docs/ArtSpecPixelLab.md 8b, fault 1): the luggage rack (suitcases),
-  the cargo net (crates, sacks), the cargo pallet (sacks), raft v2 (barrel, crate, lantern;
-  a backpack), drying rack lying v1 (a toy train).
+  the cargo net (crates, sacks), the cargo pallet (sacks), raft standing v2 (a backpack),
+  drying rack lying v1 (a toy train).
 - The window seat: the view lays it onto its wall by the measured window band of its
   80-a-square drawings (`windowBands`, `windowSeatShift` in facing.dart), and its window is a
   wall piece; it waits for the walls.
@@ -5343,3 +5343,15 @@ squares, heads and looks aligned (hats, glasses, scarves over people and cats), 
 seamless. Mixed: where one variant went in and the other was kept, a room may show a
 PixelLab drawing beside a grid-32 one of the same kind. The cars are small on their two
 squares (PixelLab drew them 91 of 128 wide).
+
+**The raft, a raft of logs only** (owner, 2026-12-12, input/6.jpeg, "6: not a raft": the board
+and the object card showed the Detective redraw's pedal boat as the "raft", Romanian "Plută";
+the pedal boat becomes its own kind after bravo). The kind now draws four files, all PixelLab
+log rafts on the grid of 64: `wide/raft` and `raft_h1` (raw/raft_lying_v1), `raft_h2`
+(raw/raft_lying_v2, its barrel, crate, lantern and canvas taken off with one PixelLab
+edit_image_pro_flash), `raft_v1` (raw/raft_standing_v1 narrowed by hand from six logs and an
+oar to four logs, 57 wide, so that it fits its column). `raft_v2` is gone: the standing raft
+has one drawing (v2 holds a sail, a backpack and an anchor; its edit lost the top logs). The
+four pedal boats are set aside as `sprites/pixellab/unused/pedal_boat_as_raft_*.png`, and
+`test/widgets/raft_art_test.dart` fails if the raft's files change or one of them is a pedal
+boat, byte for byte or pixel for pixel.

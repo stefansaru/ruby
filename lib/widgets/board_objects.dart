@@ -238,6 +238,17 @@ class BoardObjects {
     return true;
   }
 
+  /// Whether every square along the top of the object [group] has a wall
+  /// above it (another room, or the grid's top edge): the wall at its back,
+  /// which its drawing covers (owner, 2026-12-12, "7: draw couch on top of
+  /// wall"; docs/ArtStyle.md 9).
+  bool wallAtTop(List<int> group) {
+    final top = group.map((int i) => c.cells[i].row).reduce(math.min);
+    return group
+        .where((int i) => c.cells[i].row == top)
+        .every((int i) => c.isWall(i, Side.north));
+  }
+
   /// The period of the case's place (docs/Art.md 12.65).
   late final Period period = periodOf(c.setting);
 
@@ -817,6 +828,19 @@ class BoardObjects {
         (rises || (!anyCut && !risingKinds.contains(name)))) {
       own.addRect(
         Rect.fromLTRB(box.left, box.top - rise * p, box.right, box.top),
+      );
+    } else if (onGrid && rise > 0 && wallAtTop(group)) {
+      // Cut, but over the wall at its back (owner, 2026-12-12, "7: draw
+      // couch on top of wall": a wall at the top of a room is behind its
+      // objects): up to the wall's far edge, never into the square above,
+      // whose object it may not cover.
+      own.addRect(
+        Rect.fromLTRB(
+          box.left,
+          box.top - math.min(rise * p, cell * wallShare / 2),
+          box.right,
+          box.top,
+        ),
       );
     }
     // A window seat laid onto its wall (APP-UX-016, owner 2026-12-06):
