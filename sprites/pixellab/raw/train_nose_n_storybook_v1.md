@@ -7,7 +7,7 @@ group: object
 shows: "a red storybook locomotive heading up, seen from behind and above, snow on its roof, a wreath on the back, smoke above"
 matches_name: yes
 canvas: 128x128
-object_box: 50x113
+object_box: 50x104
 squares: "2"
 orientation: heading_n
 front_on: yes
