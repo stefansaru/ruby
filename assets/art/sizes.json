@@ -16528,20 +16528,27 @@
    "sure": null
   },
   "storybook/wide/train_nose_e.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
+   "before": null,
+   "bytes_after": 1042,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict; back on 2026-12-13 (the second gameplay audit): the PixelLab east drafts laid that night head down the board",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
    "rise": 0,
    "size": [
-    64,
-    128
+    32,
+    64
    ],
-   "source": "raw/train_nose_e_storybook_v1.png",
    "squares": [
     1,
     2
    ],
-   "status": "draft"
+   "sure": null
   },
   "storybook/wide/train_nose_h1.png": {
    "before": null,
@@ -20160,20 +20167,27 @@
    "sure": null
   },
   "vintage/wide/train_nose_e.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
+   "before": null,
+   "bytes_after": 812,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict; back on 2026-12-13 (the second gameplay audit): the PixelLab east drafts laid that night head down the board",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
    "rise": 0,
    "size": [
-    64,
-    128
+    32,
+    64
    ],
-   "source": "raw/train_nose_e_vintage_v1.png",
    "squares": [
     1,
     2
    ],
-   "status": "draft"
+   "sure": null
   },
   "vintage/wide/train_nose_h1.png": {
    "before": null,
@@ -33262,20 +33276,27 @@
    "sure": null
   },
   "wide/train_nose_e.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
+   "before": null,
+   "bytes_after": 810,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict; back on 2026-12-13 (the second gameplay audit): the PixelLab east drafts laid that night head down the board",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
    "rise": 0,
    "size": [
-    64,
-    128
+    32,
+    64
    ],
-   "source": "raw/train_nose_e_v1.png",
    "squares": [
     1,
     2
    ],
-   "status": "draft"
+   "sure": null
   },
   "wide/train_nose_h1.png": {
    "before": null,
