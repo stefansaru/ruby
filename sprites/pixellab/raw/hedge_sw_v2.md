@@ -30,3 +30,6 @@ review: ""
 ---
 
 A leafier, less clipped hedge in an L (top and right), a few purple flowers at its foot, and a grey watering can standing in the empty bottom-left quarter.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: hedge_se_v1 mirrored, no watering can (old drawing in replaced/hedge_sw_v2_r7.png).

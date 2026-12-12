@@ -37,6 +37,9 @@ const Set<String> enPlurals = <String>{
   // The steps' English name since 2026-12-12 (owner, the gameplay audit
   // C-05): "some stairs", never "a stairs".
   'stairs',
+  // Their en-US names and two more plurals (the gameplay audit of
+  // 2026-12-12, C-12, C-13, C-17: "was not on it", "a stalagmites").
+  'mail sacks', 'coffee sacks', 'steps', 'stalagmites',
 };
 
 /// The English plurals [enPlural]'s endings cannot make: an irregular word, a name

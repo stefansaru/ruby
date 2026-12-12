@@ -32,3 +32,7 @@ review: ""
 The cream and honey-wood L counter with a rail of hanging ladles at the left, a steel sink, a dish rack of plates, a mug and a mortar and pestle.
 
 Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the hanging utensils, the dish rack, the mug and the mortar; keep only the sink on the top; make the inner corner square with no slanted cupboard face; keep the colours and the cupboards"); the rest of the drawing kept. The old picture is replaced/corner_counter_se_v2_r7.png.
+
+Replaced on 2026-12-12 by the gameplay audit fix: square corner, bare (B-04) (old drawing in replaced/corner_counter_se_v2_r7.png).
+
+Merge of 2026-12-12 (main's fix round 7 and the gameplay audit both changed this drawing): the audit's kept: its inner corner is square; main's still had a slanted corner cupboard. Main's round-7 picture is kept as replaced/corner_counter_se_v2_r7main.png.

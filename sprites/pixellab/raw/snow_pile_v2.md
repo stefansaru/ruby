@@ -32,3 +32,7 @@ review: ""
 A wide soft white snow heap with blue-grey shading and a little separate lump at its lower right.
 
 Fix round 7 (2026-12-12, minor list): the small detached lump of snow at the lower right erased (Pillow). The old picture is replaced/snow_pile_v2_r7.png.
+
+Replaced on 2026-12-12 by the gameplay audit fix: no loose lump (B-27) (old drawing in replaced/snow_pile_v2_r7.png).
+
+Merge of 2026-12-12 (main's fix round 7 and the gameplay audit both changed this drawing): both clean; main's kept.

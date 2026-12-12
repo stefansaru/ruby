@@ -288,7 +288,9 @@ void main() {
       for (var i = basket.single - 1; i >= 0; i--)
         if (calls[i].$1 == #clipPath) (calls[i].$2.first as Path).getBounds(),
     ].first;
-    expect(clip.top, closeTo(square.top, 0.01));
+    // From under the wall at the table's top (the gameplay audit of
+    // 2026-12-12, A-18: bowls over the board's top frame).
+    expect(clip.top, closeTo(square.top + g.cell * 0.09 / 2, 0.01));
     expect(clip.bottom, closeTo(square.bottom, 0.01));
   });
 

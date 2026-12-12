@@ -32,3 +32,7 @@ review: ""
 A lumpy white snow pile on a diagonal with a snow shovel stuck into its left end and a blue outline like a shadow.
 
 Fix round 7 (2026-12-12, minor list): redrawn with create_1_direction_object (128 canvas, the plan's obj128 prefix, 4 candidates; candidate 1) to the entry's prompt plus "its length running straight left to right, never diagonal; no shovel": the old one lay on a diagonal slant with a shovel in it (fault 4). The old picture is replaced/snow_bank_lying_v2_r7.png.
+
+Replaced on 2026-12-12 by the gameplay audit fix: straight (B-06) (old drawing in replaced/snow_bank_lying_v2_r7.png).
+
+Merge of 2026-12-12 (main's fix round 7 and the gameplay audit both changed this drawing): both straight; main's kept (the game's wide/snow_bank_h2.png is the audit's low straight bank).

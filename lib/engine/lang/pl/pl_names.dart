@@ -13,6 +13,7 @@ import 'pl_areas.dart';
 import 'pl_grammar.dart';
 import 'pl_objects.dart';
 import 'pl_people.dart';
+import 'pl_plurals.dart';
 
 /// Who makes the statements of a story, as Polish counts them: people,
 /// cats, or the cast of Christmas (a snowman and a reindeer are no

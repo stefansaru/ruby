@@ -32,3 +32,6 @@ review: ""
 An L-shaped cream counter with jars, a frying pan and a sink. Seen parts: cream top L, sink with tap, three jars, frying pan, cupboards.
 
 Fix round 4 (2026-12-12, edit list): the potted plant and the towel removed (edit_image_pro_flash), a hole at the tap filled from the old drawing (Pillow); the rest of the drawing kept as it was. The old picture is replaced/corner_counter_nw_v2_r4.png.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: its bare drawing (B-04) (old drawing in replaced/corner_counter_nw_v2_r7.png).

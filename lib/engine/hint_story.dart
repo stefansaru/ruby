@@ -1034,6 +1034,9 @@ class _Walk {
     } else {
       return null;
     }
+    // A count of none ("no other cat") shows no badge: "0 of 0" told a
+    // player nothing (the gameplay audit of 2026-12-12, A-15).
+    if (need == 0) return null;
     var have = 0;
     for (var q = 0; q < c.people.length; q++) {
       if (!counts(q)) continue;

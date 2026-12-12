@@ -35,3 +35,6 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 An L-shaped cream kitchen counter with a sink, jars and a frying pan. Seen parts: cream worktop, sink and tap, reddish wood cupboards, jars, frying pan.
 
 Fix round 4 (2026-12-12, edit list): the potted plant and the tea towel removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/corner_counter_ne_v2_r4.png.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: its bare drawing (B-04) (old drawing in replaced/corner_counter_ne_v2_r7.png).

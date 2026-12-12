@@ -124,17 +124,19 @@ its wall" until 2026-12-09: the owner's ruling R07, one word for where an area's
 picture is a Kitchen and a Garden with the Kitchen lit and two Garden squares next to the
 wall crossed.
 
-**In / at** since 2026-12-12 (owner: "then I think we can explain in or at the same way,
-e.g. when you tap the highlighted 'at' should appear 'in / at'"). The word before an area
+**In / on / at** since 2026-12-12 (owner: "then I think we can explain in or at the same way,
+e.g. when you tap the highlighted 'at' should appear 'in / at'"; "In / at" until the owner
+approved "In / on / at" the same day, built after the gameplay audit's C-02, where "on the
+Deck" opened a card that named neither). The word before an area
 is the term `in` whatever it is: "in the Kitchen", "**at** Platform 2", "**at** the
 Campsite", "**on** the Deck" (`term('in', prep)` in each language's statements). The card
-is titled "In / at" and reads: "**In** or **at** an area means on any square of that area:
-in the Kitchen, at Platform 2. The thick walls show where an area ends, and its name is on
-a tag." (proposed copy). Each language names its own pair: French "Dans / à", German
-"In / an", Italian "In / a", Polish "W / na", Romanian "În / la"; Spanish "En" and
+is titled "In / on / at" and reads: "**In**, **on** or **at** an area means on any square of
+that area: in the Kitchen, on the Deck, at Platform 2. The thick walls show where an area
+ends, and its name is on a tag." Each language names its own words: French "Dans / sur / à",
+German "In / auf / an", Italian "In / su / a", Polish "W / na", Romanian "În / pe / la"
+(each text already taught the middle word); Spanish "En" and
 Portuguese "Em uma área" / "Numa área" keep one word, theirs serving every area. The
-area "on" (the Deck, the Pier, the Terrace: `enOnAreas`) has always opened this same card;
-the title does not name it yet (a proposal to the owner: "In / on / at"). The object "on"
+area "on" (the Deck, the Pier, the Terrace: `enOnAreas`) opens this same card. The object "on"
 ("on a chair") is its own term, `on`. Tested in `test/data/glossary_test.dart`
 ("at Platform 2" and "in the Cloakroom" open one card).
 

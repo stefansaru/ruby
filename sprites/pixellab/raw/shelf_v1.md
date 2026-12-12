@@ -29,3 +29,6 @@ status: draft
 review: ""
 ---
 A low, wide wooden shelf of two shelves, a small wooden box on the top one and a glass jar on the lower right, as asked.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: nothing on it (B-16) (old drawing in replaced/shelf_v1_r7.png).

@@ -29,3 +29,6 @@ status: draft
 ---
 
 A red four-door saloon in side view, bonnet at the right, dark windows and black tyres. Front-on to the row, spanning most of the two squares.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: side view filling two squares (B-03) (old drawing in replaced/car_lying_v3_r7.png).

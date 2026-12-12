@@ -30,3 +30,6 @@ status: draft
 ---
 
 An L-shaped kitchen counter, top arm across and right arm down (bottom-left quarter empty): a cream worktop on honey-coloured wooden cupboards and drawers, a steel sink with a chrome tap set in the diagonal bend.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: square corner, bare (B-04) (old drawing in replaced/corner_counter_sw_blank_v2_r7.png).

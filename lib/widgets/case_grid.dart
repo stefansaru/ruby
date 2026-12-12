@@ -1413,8 +1413,11 @@ class _GridPainter extends CustomPainter {
         mode,
         find,
         heads: heads,
-        // A printed map keeps the find's drawing among its letters.
-        drawnThing: onPaper,
+        // A printed map keeps the find's drawing among its letters; so
+        // does a solved board under its glass (the gameplay audit of
+        // 2026-12-12, A-07: in Letters the coin stayed a "?" disc there).
+        drawnThing:
+            onPaper || (lens != null && pos[p] == lens.$1 && solvedGlass >= 0),
       );
       final drawn = piece.image != null;
       final square = g.rectOf(x.row, x.col);

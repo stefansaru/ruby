@@ -30,3 +30,6 @@ review: ""
 ---
 
 A dark wood wardrobe seen from high above, turned to run down the column: its long top a strip, its doors and knobs along the right side, its back on the left and its short end at the bottom. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: straight (B-07) (old drawing in replaced/wardrobe_standing_v2_r7.png).

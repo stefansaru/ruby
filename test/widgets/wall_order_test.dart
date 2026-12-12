@@ -157,6 +157,73 @@ void main() {
     expect(_at(a, rug), _at(b, rug));
   });
 
+  testWidgets('a tall thing at the top of its room rises over the wall at '
+      "its back no further than the wall's far edge (audit A-09), and "
+      'stops under a wall with a standing object beyond it (audit A-03)', (
+    tester,
+  ) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    // A piano (rising 39 of 64) at the top of the Bar under the empty
+    // Lobby; a wardrobe (rising 46) at the top of the Hall under the
+    // Kitchen's worktop, as on Easy 1.
+    String board({required bool things}) =>
+        '''
+case test-wall-rise
+setting home_cat
+area A Lobby
+area B Bar
+area C Kitchen
+area D Hall
+kind p sit piano
+kind w block wardrobe
+kind k block kitchen worktop
+grid Home 4 5
+A.. A.. A.. ${things ? 'Ck1 Ck1' : 'C.. C..'}
+${things ? 'Bp2 Bp2' : 'B.. B..'} B.. ${things ? 'Dw3 Dw3' : 'D.. D..'}
+B.. B.. B.. D.. D..
+B.. B.. B.. D.. D..
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Viola f
+clue A is in A
+clue B is in B
+clue C is in D
+solution A=1:1:3 B=1:3:2 C=1:4:4 V=1:2:1
+''';
+    final c = parseCase(board(things: true));
+    final g = GridGeometry(c.grids.first, _box);
+    await _pump(tester, c);
+    await tester.pump();
+    final a = await _pixels(tester);
+    await _pump(tester, parseCase(board(things: false)));
+    await tester.pump();
+    final b = await _pixels(tester);
+    final wall = g.cell * boardWallShare;
+    // The piano: drawn over the wall up to its far edge...
+    final piano = g.rectOf(1, 0).expandToInclude(g.rectOf(1, 1));
+    expect(
+      _at(a, Offset(piano.center.dx, piano.top - wall / 4)),
+      isNot(_at(b, Offset(piano.center.dx, piano.top - wall / 4))),
+      reason: 'the piano over the wall at its back',
+    );
+    // ...and nowhere in the Lobby beyond it.
+    for (final up in <double>[wall, g.cell * 0.2, g.cell * 0.4]) {
+      for (final dx in <double>[-0.6, 0, 0.6]) {
+        final p = Offset(piano.center.dx + dx * g.cell, piano.top - up);
+        expect(_at(a, p), _at(b, p), reason: 'the Lobby $up above, $dx');
+      }
+    }
+    // The wardrobe under the worktop: the wall between them is the same
+    // with or without the two, all through its thickness.
+    final wardrobe = g.rectOf(1, 3).expandToInclude(g.rectOf(1, 4));
+    for (final dy in <double>[-wall / 4, wall / 4]) {
+      final p = Offset(wardrobe.center.dx - g.cell * 0.3, wardrobe.top + dy);
+      expect(_at(a, p), _at(b, p), reason: 'the Kitchen/Hall wall at $dy');
+    }
+  });
+
   testWidgets('each wall across is drawn after the objects of the rows above '
       'it and before those of the rows below it', (tester) async {
     await tester.runAsync(Art.load);

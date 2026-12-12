@@ -1206,10 +1206,10 @@
     "max_colors": 20,
     "view": "top-down",
     "item_descriptions": [
-     "shop sales counter: a wooden counter with a light top and a panelled front, lying across: the panelled front facing the viewer, the staff side behind it at the top, two squares long; not: desk, bed, table",
-     "shop sales counter: a wooden counter with a light top and a panelled front, lying across: the panelled front facing the viewer, the staff side behind it at the top, two squares long; not: desk, bed, table",
-     "shop sales counter: a wooden counter with a light top and a panelled front, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long; not: desk, bed, table",
-     "shop sales counter: a wooden counter with a light top and a panelled front, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long; not: desk, bed, table"
+     "till counter: a wooden counter with a light top and a panelled front, lying across: the panelled front facing the viewer, the staff side behind it at the top, two squares long; not: desk, bed, table",
+     "till counter: a wooden counter with a light top and a panelled front, lying across: the panelled front facing the viewer, the staff side behind it at the top, two squares long; not: desk, bed, table",
+     "till counter: a wooden counter with a light top and a panelled front, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long; not: desk, bed, table",
+     "till counter: a wooden counter with a light top and a panelled front, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long; not: desk, bed, table"
     ]
    }
   },
@@ -1486,10 +1486,10 @@
     "max_colors": 20,
     "view": "top-down",
     "item_descriptions": [
-     "service counter: a wooden counter with a light top, a small brass bell on it, lying across: the panelled front facing the viewer, two squares long; not: desk, bed, sales counter",
-     "service counter: a wooden counter with a light top, a small brass bell on it, lying across: the panelled front facing the viewer, two squares long; not: desk, bed, sales counter",
-     "service counter: a wooden counter with a light top, a small brass bell on it, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long; not: desk, bed, sales counter",
-     "service counter: a wooden counter with a light top, a small brass bell on it, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long; not: desk, bed, sales counter"
+     "service desk: a wooden counter with a light top, a small brass bell on it, lying across: the panelled front facing the viewer, two squares long; not: desk, bed, till counter",
+     "service desk: a wooden counter with a light top, a small brass bell on it, lying across: the panelled front facing the viewer, two squares long; not: desk, bed, till counter",
+     "service desk: a wooden counter with a light top, a small brass bell on it, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long; not: desk, bed, till counter",
+     "service desk: a wooden counter with a light top, a small brass bell on it, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long; not: desk, bed, till counter"
     ]
    }
   },
@@ -1654,10 +1654,10 @@
     "max_colors": 20,
     "view": "top-down",
     "item_descriptions": [
-     "canteen serving counter: stainless steel with trays of food under a glass sneeze guard, lying across: the steel front facing the viewer, two squares long; not: bank counter, aquarium, oven",
-     "canteen serving counter: stainless steel with trays of food under a glass sneeze guard, lying across: the steel front facing the viewer, two squares long; not: bank counter, aquarium, oven",
-     "canteen serving counter: stainless steel with trays of food under a glass sneeze guard, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long; not: bank counter, aquarium, oven",
-     "canteen serving counter: stainless steel with trays of food under a glass sneeze guard, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long; not: bank counter, aquarium, oven"
+     "canteen counter: stainless steel with trays of food under a glass sneeze guard, lying across: the steel front facing the viewer, two squares long; not: bank counter, aquarium, oven",
+     "canteen counter: stainless steel with trays of food under a glass sneeze guard, lying across: the steel front facing the viewer, two squares long; not: bank counter, aquarium, oven",
+     "canteen counter: stainless steel with trays of food under a glass sneeze guard, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long; not: bank counter, aquarium, oven",
+     "canteen counter: stainless steel with trays of food under a glass sneeze guard, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long; not: bank counter, aquarium, oven"
     ]
    }
   },

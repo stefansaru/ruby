@@ -31,3 +31,6 @@ status: draft
 ---
 
 The cream and honey-wood L counter, top arm across and right arm down (bottom-left empty). On top: a mug, a dish rack of plates, a steel sink, a hanging rail of ladles and a mortar and pestle.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: square corner, bare (B-04) (old drawing in replaced/corner_counter_sw_v2_r7.png).

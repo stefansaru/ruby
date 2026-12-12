@@ -2073,6 +2073,12 @@ in docs/History.md). Every item named here says what is left.
 - Owner 2026-12-12: "go ahead with the findings please provide multiple choice questions":
   fix the 41 "to fix" findings of output/audit_2026-12-12/audit_report.md; the 40 "needs the
   owner" ones asked as multiple choice, the answers recorded here.
+  - Done (2026-12-12, worktree agent, merged into main the night of 2026-12-12): 35 of the 41 "to fix" fixed, 3
+    disputed (A-10 two variants is the owner's rule; B-12 the window seat's pane past the wall
+    is the ruling of 2026-12-06; B-19 both train seats are one side-on drawing), 3 left: B-14
+    seesaw and B-22 lantern flicker (the other agent's), A-11 only eased (the corner bench's
+    arm still meets a neighbour; needs a corner drawing that keeps to its squares). Each id in output/audit_2026-12-12/fixed.md of the
+    worktree; docs/process/DoneLog.md; pictures output/scratch/more59/.
   - Owner's answers (2026-12-12, multiple choice): English "at the Bus Stop", "on the Roofs", "on
     the Landing" (fr "sur le Palier", it "sul Pianerottolo"), "on the Canal Side", "on the
     Boulevard / Avenue", "at the Base Station", "at the Fire Circle" (forecourt, sand and market

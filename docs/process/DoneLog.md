@@ -3217,3 +3217,50 @@ output/audit_2026-12-12/ (TODO.md, "go ahead with the findings", "Owner's answer
   pl "pan / pani" kept (they differed). Not applied: es "1 persona más", ro "nicio altă
   pisică" (each changes the statement's meaning). docs/features/Translation.md.
 - Tests: `test/lang/audit_answers_test.dart`, and the old lines updated where tests quoted them.
+
+## The gameplay audit's "to fix" findings (2026-12-12, worktree agent)
+
+Owner, 2026-12-12: "go ahead with the findings". Each id in output/audit_2026-12-12/fixed.md;
+before and after in output/scratch/more59/ (`pairs/`).
+
+- **Code:** no rise past the wall at the top of a room (A-09: up to the wall's far edge; a
+  one-square tall thing drawn to fit its square and the wall), and the wall kept whole where a
+  standing object of the other room stands beyond it (A-03, Easy 1's wardrobe and worktop):
+  `mayRise`, `riseOverWall`, `wallKeptClear` (board_objects.dart; `wallAtTop` gone), tops of a
+  table never over the wall at its top (A-18). Letters: the find drawn under the glass on a
+  solved board (A-07). No "0 of 0" count badge (A-15, hint_story.dart). Tests: wall_order_test,
+  station_board_test, letters_find_test, hint_pictures_test.
+- **Words:** "If the crown were ..." (C-01); the card "In / on / at" with the approved text and
+  "În / pe / la", "Dans / sur / à", "In / auf / an", "In / su / a" (C-02); "them", "They fill
+  their square", "They cover", "the steps' other square" for the plural objects (C-12, C-13,
+  C-16, C-18; `enPlurals` gains mail sacks, coffee sacks, steps, stalagmites); Portuguese
+  "umas/nenhumas/numas" before a plural (C-17, C-51, C-52); the Polish locative of 96 objects
+  (C-23; the plurals moved to `pl_plurals.dart`); the counter names in tool/pixellab's prompt
+  files (C-22, ids kept). Test: test/lang/audit_20261212_test.dart; object_card_test,
+  glossary_test.
+- **Drawings** (PixelLab, 131 generations; drafts; old ones in sprites/pixellab/replaced/*_r7
+  and unused/*_audit): one corner bench look (A-02); empty, straight display cases (A-04,
+  A-17); straight standing wardrobes and long benches (B-07, B-09); leafy hedge corners (B-11);
+  side-view lying cars (B-03); bare kitchen corner counters with square corners (B-04); straight
+  sunbeds and lying snow banks (B-05, B-06); the standing work table's blank (B-08); visible
+  bank teller glass (B-13); bare till counters (B-15); empty shelves (B-16); one lying boat
+  (B-17); green bamboo from the standing redraws (B-18); an open feed bin (B-20); park benches
+  seen from above and three squares long (B-21, A-08); one ice hole (B-24); the second garden
+  bench darker (B-23); no door on the toy counter (B-25); snow piles and fallen trees without
+  ground (B-27). Installed by a script that uses install_art's `lay`; sprites/pixellab updated
+  so a later install_art run lays the same drawings.
+- **Not done:** A-10, B-12, B-19 disputed; B-14, B-22 left to the agent installing the scene
+  animations; A-11 eased only.
+
+## The audit's branch merged into main (the night of 2026-12-12, worktree agent)
+
+- **Boat:** main's redraw (oars along its sides, two lying drawings) kept; the audit had dropped
+  the tilted `boat_h2` (B-17), which main's redraw already replaced, so nothing re-applied.
+- **sizes.json:** the entries of both, main's for the boat.
+- **sprites/pixellab/raw** (both changed 15 drawings): main's round-7 fix kept where it fixes the
+  listed faults or both did (corner_counter_nw_v1, se_blank_v1/v2, long_bench_standing_v1/v2,
+  snow_bank_lying_v1/v2, snow_pile_v1/v2), the audit's where main's left a fault (corner_counter
+  se_v1/v2 square corners, hedge_ne_v1/v2 nothing at their foot, park_bench_lying_v1/v2 low and
+  three squares; main's in replaced/*_r7main.png). Each .md says why. The installed game art is
+  the audit's throughout (main's round 7 changed raw drafts only).
+- **Words:** main's owner rulings and the audit's plurals both kept ("People can be on them.").

@@ -31,3 +31,7 @@ status: draft
 A plain honey-coloured wooden bench seen from above running down the column: a long seat board with a thin back rail on posts along its right side and short legs showing at the bottom. At 143 px it is shorter than its three squares (192).
 
 Fix round 7 (2026-12-12, minor list): lengthened to 180 px of the 192 canvas so it fills its three squares (one plank row in its middle repeated, Pillow; no rescaling, every pixel kept whole). The old picture is replaced/long_bench_standing_v1_r7.png.
+
+Replaced on 2026-12-12 by the gameplay audit fix: straight (B-09) (old drawing in replaced/long_bench_standing_v1_r7.png).
+
+Merge of 2026-12-12 (main's fix round 7 and the gameplay audit both changed this drawing): main's kept (it fixes the length); the audit's intent, a straight bench with no slant of its back rail (B-09), is still owed here (the game's wide/long_bench_v1.png is the audit's straight edit).

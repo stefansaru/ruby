@@ -17,6 +17,7 @@ import 'package:ruby/engine/lang/it/it_names.dart';
 import 'package:ruby/engine/lang/lang.dart';
 import 'package:ruby/engine/lang/pl/pl_grammar.dart';
 import 'package:ruby/engine/lang/pl/pl_objects.dart';
+import 'package:ruby/engine/lang/pl/pl_plurals.dart';
 import 'package:ruby/engine/lang/pt/pt_names.dart';
 import 'package:ruby/engine/lang/pt/pt_names_pt.dart';
 import 'package:ruby/engine/lang/ro/ro_names.dart';

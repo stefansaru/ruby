@@ -416,7 +416,9 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
         final dead = s.deadEnd;
         final out = s.squaresOut;
         if (dead != null && s.person != null && out.length == 1) {
-          final who = piece(c, s.person!, mode, first: true);
+          // Mid-sentence both times: "If the crown were ..., so the crown
+          // cannot be there" (the gameplay audit of 2026-12-12, C-01).
+          final who = piece(c, s.person!, mode);
           return 'If $who were on **${square(c, out.first)}**, '
               '${_deadEnd(c, dead, mode)}, so $who cannot be there.';
         }

@@ -35,3 +35,6 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 An L-shaped grey kitchen counter with a sink and a stack of bowls. Seen parts: grey worktop, sink and tap, dark wood cupboards, stack of bowls/plates.
 
 Fix round 4 (2026-12-12, edit list): the tea towel and the bread board with knife removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/corner_counter_ne_v1_r4.png.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: its bare drawing (B-04) (old drawing in replaced/corner_counter_ne_v1_r7.png).

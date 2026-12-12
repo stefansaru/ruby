@@ -29,3 +29,6 @@ status: draft
 review: ""
 ---
 A pale carved-wood corner bench whose back runs along the top and down the right side, with green seat cushions on both arms; the bottom-left quarter is empty. A tiny lantern sits on the top-right corner post. Made as the mirror of corner_bench_se.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: the se drawing mirrored (A-02) (old drawing in replaced/corner_bench_sw_v1_r7.png).

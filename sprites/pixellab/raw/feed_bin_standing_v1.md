@@ -31,3 +31,6 @@ status: draft
 ---
 
 A long wooden feed bin seen from above running down the column, its closed plank lid bound with iron straps and a hasp, its short end at the bottom. Nothing beside it. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: an open bin of feed (B-20) (old drawing in replaced/feed_bin_standing_v1_r7.png).
