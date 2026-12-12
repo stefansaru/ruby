@@ -227,7 +227,9 @@ void main() {
     expect(trainBobAt(0, null), 0);
     expect(trainBobPeriod, greaterThan(bobPeriod));
     expect(trainCars(parseCase(_pond), 0), isEmpty);
-    expect(lifeStep(c, Mode.detective), const Duration(milliseconds: 100));
+    // The quick step since 2026-12-12: pigeons visit its platforms
+    // (critters.dart); the slow one of 100 ms for its bob alone before.
+    expect(lifeStep(c, Mode.detective), const Duration(milliseconds: 40));
   });
 
   testWidgets('APP-UX-038 a person inside a car of a station is drawn a '

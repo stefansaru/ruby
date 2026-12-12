@@ -1336,6 +1336,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                           boardIn: motion.boardIn,
                           celebrate: motion.celebrate,
                           life: motion.life,
+                          onTapCritter: () => Sounds.play(Sfx.critter),
                           joined: !share
                               ? null
                               : (g == 0 ? Side.east : Side.west),

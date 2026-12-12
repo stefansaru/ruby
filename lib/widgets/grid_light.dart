@@ -78,6 +78,10 @@ const double dayReach = 2.5;
 /// lamp ([lightGlow] opaque at the middle under a roof, [streetGlow] in
 /// the open); daylight has none.
 const double lightGlow = 0.30;
+
+/// How much of a lamp's reach and glow a light on a table top has (a
+/// lantern, a candle: owner, 2026-12-12), the agent's: a small flame.
+const double topLightShare = 0.6;
 const double streetGlow = 0.20;
 const int lampGlowColour = 0xFFFFE6A8;
 
@@ -257,6 +261,10 @@ void paintShade(
   // "flicker effect on the light"): its glow and reach by this share of
   // each light's object (`flamesOf`); null, steady.
   double Function(List<int> group)? flame,
+  // The light of the tops that give it (a lantern, a candle on a table:
+  // owner, 2026-12-12): where each stands, its table's area and its
+  // flicker; a smaller light than a lamp's ([topLightShare]).
+  List<(Offset, int, double)> tops = const <(Offset, int, double)>[],
 }) {
   if (light.isEmpty) return;
   Shade levelOf(int area) => light.levels[area] ?? Shade.open;
@@ -294,6 +302,19 @@ void paintShade(
       cell * (open ? streetReach : lightReach) * (1 + (f - 1) / 2),
       open ? 0 : Shade.open.dim,
       (open ? streetGlow : lightGlow) * f,
+      area,
+    ));
+  }
+  for (final (centre, area, f) in tops) {
+    final open = levelOf(area) == Shade.open;
+    lamps.add((
+      centre,
+      cell *
+          (open ? streetReach : lightReach) *
+          topLightShare *
+          (1 + (f - 1) / 2),
+      open ? 0 : Shade.open.dim,
+      (open ? streetGlow : lightGlow) * topLightShare * f,
       area,
     ));
   }

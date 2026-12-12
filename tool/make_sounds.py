@@ -469,6 +469,16 @@ def c_sparkle():
     return finish(b)
 
 
+def c_critter():
+    # a tapped critter: a tiny chirp, two quick high triangle blips
+    # (owner, 2026-12-12: "a tapped critter reacts a little ... a tiny
+    # sound")
+    b = []
+    note(b, 0, hz(N["E6"]), 0.03, decay=0.015, release=0.01)
+    note(b, 0.045, hz(N["A6"]), 0.035, decay=0.02, release=0.012)
+    return finish(b)
+
+
 CLIPS = {name[2:]: fn for name, fn in globals().items()
          if name.startswith("c_") and callable(fn)}
 

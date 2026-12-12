@@ -5,6 +5,8 @@
 /// of `case_grid.dart`, whose painter asks it, to keep that file short.
 library;
 
+import 'dart:ui' as ui;
+
 import 'package:flutter/painting.dart';
 
 import '../data/christmas.dart' show floorOf;
@@ -15,6 +17,16 @@ import 'art.dart';
 import 'board_life.dart';
 import 'case_grid.dart' show GridGeometry;
 import 'floor_paint.dart';
+
+/// Whether the water is drawn from its frames (`floors/water_f1`...) where
+/// they are loaded (owner, 2026-12-12), or painted with the calm waves of
+/// 2026-12-11 (`paintWaves`, kept for a board without the frames and for
+/// the tests that read the waves).
+bool drawnWater = true;
+
+/// How long a frame of the drawn water lasts, in milliseconds: nine frames
+/// in 1.8 s, a slow ripple.
+const int waterFrameMs = 200;
 
 /// The floors, the waves and the bob of grid [gridIndex] of [c], on
 /// squares of [g], with [art] (null: not loaded, a colour per area).
@@ -228,11 +240,48 @@ class BoardGround {
     });
   }
 
-  /// The water at [t] (at rest when still): its shore and its waves, each
-  /// born, travelling one way and fading (`paintWaves`); only with the art
-  /// loaded.
+  /// The drawn frames of the water (`floors/water_f1`... , PixelLab's
+  /// tile-safe waves of 2026-12-12), or empty when they are not drawn or
+  /// [drawnWater] is off.
+  late final List<ui.Image> waterFrames = () {
+    final art = this.art;
+    if (art == null || !drawnWater) return const <ui.Image>[];
+    final out = <ui.Image>[];
+    for (var n = 1; ; n++) {
+      final f = art.drawing('floors/water_f$n');
+      if (f == null) break;
+      out.add(f);
+    }
+    return out;
+  }();
+
+  /// The water at [t] (at rest when still): since 2026-12-12 its drawn
+  /// frames laid square by square, all in step, a new one every
+  /// [waterFrameMs] (owner, 2026-12-12: "the new water waves ... replacing
+  /// the painted waves"; still, the first); else, as before, its shore and
+  /// its waves, each born, travelling one way and fading (`paintWaves`).
+  /// Only with the art loaded.
   void paintWater(Canvas canvas, Rect board, double? t) {
     if (art == null) return;
+    final frames = waterFrames;
+    if (frames.isNotEmpty) {
+      final frame =
+          frames[t == null
+              ? 0
+              : (t * 1000 / waterFrameMs).floor() % frames.length];
+      final from = Rect.fromLTWH(
+        0,
+        0,
+        frame.width.toDouble(),
+        frame.height.toDouble(),
+      );
+      for (final squares in wet.values) {
+        for (final (row, col) in squares) {
+          canvas.drawImageRect(frame, from, g.rectOf(row, col), _picture);
+        }
+      }
+      return;
+    }
     paintWaves(
       canvas,
       t,
