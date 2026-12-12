@@ -1713,3 +1713,11 @@ in docs/History.md). Every item named here says what is left.
     4 checkout counters at 64 a square for 10. Pictures: poc_pixelart/pixellab/r32_on_board.png,
     counter_32_vs_64.png. Open for the owner: PixelLab draws a corner 3/4 view (ours is
     face-on), and its objects stand about two squares deep.
+- Owner 2026-12-12, after the PixelLab test: "go with the 64px and apply the same angle to the
+  whole board, so rather than showing the board face on, we show the board at an angle, to give
+  a bit more depth perception. I like very much how these are drawn by pixellabs. I would go
+  for pixellabs subscription. How much do you think it would cost us? Please draft exactly the
+  specifications for the whole artwork, how should it look like and everything in order to
+  obtain a consistent style." Size: 64 a square. Taller objects allowed (up to about a square
+  above their own). To do: the cost estimate; the art specification (draft doc); a mockup of
+  the board at PixelLab's angle (isometric) for the owner before any view code changes.
