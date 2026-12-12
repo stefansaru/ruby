@@ -565,14 +565,39 @@ class BoardObjects {
     final name = c.kinds[first.kind].name;
     final cell = g.cell;
     final rect = g.rectOf(first.row, first.col);
+    // An engine's nose spans the engine's front line, two squares, heading
+    // away from its cab (GEN-100 as amended on 2026-12-12): laid on the art
+    // grid over its two squares, centred.
+    if (name == trainNoseKind) {
+      final nose = art.trainNose(c, group.first);
+      if (nose == null) return null;
+      var box = rect;
+      for (final i in group) {
+        box = box.expandToInclude(g.rectOf(c.cells[i].row, c.cells[i].col));
+      }
+      final p = artPixelOf(cell, dpr);
+      final size = Size(nose.width * p, nose.height * p);
+      final at = _snap(
+        Rect.fromCenter(
+          center: box.center,
+          width: size.width,
+          height: size.height,
+        ),
+      );
+      return ObjectLayout(
+        image: nose,
+        centre: at.center,
+        size: at.size,
+        box: at,
+        group: group,
+        kind: name,
+        clip: Path()..addRect(box),
+      );
+    }
     if (group.length > 1) return _long(art, group, name);
     // A plank bridge runs from bank to bank, snowy on ice (GEN-094).
     final plank = plankBridgeKinds.contains(name)
         ? art.plankBridge(c, group.first)
-        : name == trainNoseKind
-        // An engine's nose heads away from its cab (GEN-100), laid on its
-        // square as the plank bridge is.
-        ? art.trainNose(c, group.first)
         : null;
     if (plank != null) {
       // On the art grid it is laid at the board's art pixel with its

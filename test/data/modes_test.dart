@@ -387,7 +387,7 @@ void main() {
       expect(own('driver seat').sit, isTrue);
       expect(own('driver seat').shape, Shape.one);
       expect(own('train nose').sit, isFalse);
-      expect(own('train nose').shape, Shape.one);
+      expect(own('train nose').shape, Shape.two);
       for (final id in <String>['train', 'snowtrain', 'train_vintage']) {
         final s = findSetting(id)!;
         final names = <String>{for (final k in s.kinds) k.name};

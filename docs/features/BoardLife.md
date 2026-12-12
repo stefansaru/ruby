@@ -18,10 +18,10 @@ drawings.
 | File | What |
 |---|---|
 | `lib/widgets/board_objects.dart` | How an object is laid on its squares (`BoardObjects.layout`, taken out of the painter so the shadows lay it the same way); the order the objects are drawn in; the art grid (`gridRise`, `artPixelOf`); the lights of a room (`lightPoints`), the shadow's way (`shadowWay`, `shadowMatrix`); the reflections (`paintReflection`); the shadows and the ice reflections made once per case (`BoardCast`). |
-| `lib/widgets/board_life.dart` | Everything that moves, as plain functions of the case and the seconds: the bob, the flicker, the train's sway (`trainCars`, `swayOf`; unused since 2026-12-12, docs/History.md), the glint, the breath, the drawn frames, the weather (`WeatherPlan`), the creatures (`LifePlan`), the clock (`BoardClock`), how often a board is drawn again (`lifeStep`), and their painting. |
+| `lib/widgets/board_life.dart` | Everything that moves, as plain functions of the case and the seconds: the bob, the flicker, the train's bob (`trainCars`, `trainBobOf`; a sway across the track until 2026-12-12, docs/History.md), the glint, the breath, the drawn frames, the weather (`WeatherPlan`), the creatures (`LifePlan`), the clock (`BoardClock`), how often a board is drawn again (`lifeStep`), and their painting. |
 | `lib/widgets/life_frames.dart` | The frames made from a drawing's own colours: a flame's three, the waterfall's four (`fallFrames`). `Art.load` makes them once. |
 | `lib/widgets/floor_paint.dart` | The floors painted by code per area (`floorPixel`, `PaintedFloors`), the stitched floors' mirrors (`stitchFlips`) and the calm waves (`wavesOf`, `paintWaves`); section 9. |
-| `lib/widgets/board_ground.dart` | The painter's helper for the floors, the waves and the train's sway (`BoardGround`), out of `case_grid.dart` to keep it under 2000 lines. |
+| `lib/widgets/board_ground.dart` | The painter's helper for the floors, the waves and the train's bob (`BoardGround`), out of `case_grid.dart` to keep it under 2000 lines. |
 | `lib/widgets/glass_math.dart` | The magnifying glass's sums, moved out of `case_grid.dart` (kept under 2000 lines; exported by it). |
 | `assets/art/life/` | The creatures' drawings (AI drafts of the pilot's round 3, below). |
 
@@ -111,6 +111,7 @@ Shaped from the drawing, flattened, leaning away from the nearest light of its r
 | What | Where | How |
 |---|---|---|
 | bob | every float on water (`floatKinds`) | 1 art pixel up and down, a sine of 2.4 s, its own phase |
+| train bob | every car of a station, whole, and all in it (2026-12-12) | 1 device pixel up and down at most, a sine of 3.6 s, each car 0.9 rad behind the one before |
 | flicker | fireplace, campfire, candle, lantern, stove, bread oven | its drawn frames `<name>_f1`... where they exist, else three states of the flame's own pixels (brass light -> red light -> brass base), at random, 80 to 240 ms each, never the same twice running (`flameFrameAt`, section 12); and its light (APP-UX-037) glides between 0.84 and 1.10 of itself, a new level every 30 to 210 ms (sections 10, 12) |
 | waves | every water floor (pond, lake, sea, stream, canal, pool) | section 11: each wave lives: born small and faint, it grows to its 6 to 8 pixels as it travels 3 to 6 pixels one way (left or right, its own), then shrinks and fades at the end of its travel, never turning back; it rests unseen and is born again in another cell, the waves out of step; over still streaks, inside a lit shore; never a blink (the shimmer of two swapped frames went on 2026-12-11: the owner saw it blink) |
 | glint | every ice square | a 3-pixel white diagonal crosses it once every 6 to 9 s, 400 ms |
@@ -154,7 +155,7 @@ folders; the painter does not swap it in yet (the hook for the redraw). The idle
 
 The game's Motion switch is the phone's reduced motion (APP-UX-020: the game has no setting of its
 own; "no new entry", the owner on the weather). With it on, the board is still: no clock, no
-weather, no dusting or darkening, no creature, no bob, no flicker, no sway, the waves at rest, no glint, no breath,
+weather, no dusting or darkening, no creature, no bob, no flicker, no train's bob, the waves at rest, no glint, no breath,
 no smoke; the reflections stay (on water as one still ripple), as do the shadows.
 
 The clock (`BoardClock`) is started by the case screen (`CaseMotion.start`) only when the phone
@@ -210,9 +211,15 @@ Detective redraw and the new board"). Tests: `test/widgets/board_ground_test.dar
   left, clipped to its area: none appears or vanishes in the open water. The same on every
   water floor (pond, lake, sea, stream, canal); a still board shows them at rest (as at 0 s).
   The ice keeps its glint.
-- **The train's cars stand still** since 2026-12-12: a train standing at its platform in a
-  station (GEN-100, docs/ArtStyle.md 20) does not sway. The sway of 2026-12-11 is kept in
-  the code, unused (`trainCars` lays no car); what it was is in docs/History.md.
+- **The train's cars bob** since 2026-12-12 (owner, on the cars two wide: "bob the cars
+  slightly up and down, less intense as the boat/duck water bobbing"): every car of a station
+  (`trainCars`, the engine too, numbered along the train) moves straight up and down by
+  `round(sin(2 pi t / 3.6 s - 0.9 n))` device pixels (`trainBobAt`, `trainBobOf`): one at
+  most, on every screen, slower than a float's art pixel over 2.4 s, each car a little out
+  of step with the one before, as a train standing with its engine running. Its floor, runner,
+  lines, shadows, objects, people and shell move with it; the rails, the platforms and all on
+  them stay still. A still board shows no bob. The sway across the track of 2026-12-11 (stood
+  still from the station's first build that morning) is in docs/History.md.
 - **Floors painted by code per area** ("a single image for flooring, that spans across the
   relevant tiles"; ruled: painted by code per area, one continuous, non-repeating texture,
   seeded by the case, in the palette): `floorPixel` gives each art pixel of an area's floor from
@@ -447,9 +454,11 @@ audit of build 309ad73"). Tests: `test/widgets/board_audit_test.dart`,
 The three trains are stations (owner, 2026-12-11, night, on the mock boards). What the board
 draws for them, by code (`lib/widgets/station_paint.dart`; docs/ArtStyle.md 20): the rails
 on every track square, the cars' shells with their windows and couplers over the people
-inside (drawn a little smaller, 0.78 of a square), the platforms' yellow line and the
-buffer stops; the engine's nose is a drawing that heads away from its cab
-(`Art.trainNose`). Nothing moves: a train at its platform does not sway, so the cars' sway
-of section 9 (`trainCars`) is empty for every place now. The order of the board (section
+inside (drawn a little smaller, 0.78 of a square), the runner down each car's aisle, the
+platforms' yellow line and the buffer stops; the engine's nose is a drawing two squares wide
+that heads away from its cab (`Art.trainNose`). Every car is two squares wide since
+2026-12-12 (the owner's option A). The cars bob, gently (section 9, `trainCars`,
+`trainBobOf`): the shells and runners take each car's bob (`paintTrack`, `paintShells`,
+`shift`); a board with a train is drawn again every 100 ms (`lifeStep`). The order of the board (section
 1): the rails over the floors and under the lines and walls; the shells after the people
 and before the weather.

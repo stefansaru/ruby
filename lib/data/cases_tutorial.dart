@@ -192,36 +192,32 @@ solution A=1:2:3 B=1:1:4 C=1:4:1 V=1:3:2
   '''
 case tutorial-007
 setting train
-area A Parcels
-area B Station Cafe
-area C Engine
-area D Platform 1
-area E Platform 2
-kind 2 block cardboard box
-kind s sit stool
+area A Baggage Van
+area B Engine
+area C Platform 1
+area D Platform 2
+kind n sit mail sacks
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-A.. Dj. D.. D..
-A2. Cp. Ch. ---
-Bs. E.. E.. E..
-B.. E.. Ej. E..
-open Train 4 1 E door closed
-open Train 1 1 E door
-open Train 2 1 W window
-open Train 3 1 W window
-open Train 4 1 W window
-open Train 2 2 S window
-open Train 2 3 S window
-person A Adam m
-person B Ben m
-person C Cora f
-silent V Vera f
-clue A is beside 2
-clue B is col 3
-clue C is on p
-solution A=1:1:1 B=1:3:3 C=1:2:2 V=1:4:4
+Cj. An1 A.. D..
+C.. An1 A.. D..
+C.. Bp. B.. D..
+C.. Bh2 Bh2 Dj.
+open Train 1 2 N window
+open Train 2 2 W window
+open Train 3 2 W window
+open Train 4 2 S window
+person A Anna f
+person B Bea f
+person C Carl m
+silent V Vince m
+clue A is beside j
+clue B is in C
+clue C is beside n
+clue C is row 2
+solution A=1:3:4 B=1:4:1 C=1:2:3 V=1:1:2
 ''',
   '''
 case tutorial-008
@@ -371,36 +367,32 @@ solution A=1:2:3 B=1:4:4 C=1:1:2 V=1:3:1
   '''
 case tutorial-013
 setting train_vintage
-area A Ticket Hall
-area B Waiting Room
-area C Engine
-area D Platform 1
-area E Platform 2
-kind g block plant
-kind o block clock
+area A Sleeper
+area B Engine
+area C Platform 1
+area D Platform 2
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Steam_Train 4 4
-A.. D.. D.. D..
-Ag. D.. Dj. D..
-Bo. Cp. Ch. ---
-B.. E.. E.. Ej.
-open Steam_Train 1 1 E door closed
-open Steam_Train 4 1 E door closed
-open Steam_Train 1 1 N window
+C.. C.. C.. Cj.
+Ax1 Ax1 Bp. Bh2
+A.. A.. B.. Bh2
+D.. D.. Dj. D..
 open Steam_Train 2 1 W window
-open Steam_Train 3 1 W window
-open Steam_Train 3 2 N window
-open Steam_Train 3 3 N window
+open Steam_Train 3 2 S window
+open Steam_Train 2 4 E window
+open Steam_Train 3 3 S window
 person A Adam m
 person B Ben m
 person C Carl m
-silent V Vera f
-clue A is beside h
-clue B is in B
-clue C is col 3
-solution A=1:3:2 B=1:4:1 C=1:1:3 V=1:2:4
+silent V Vanda f
+clue A is col 2
+clue A is beside x
+clue B is beside j
+clue C is col 4
+solution A=1:3:2 B=1:1:3 C=1:4:4 V=1:2:1
 ''',
   '''
 case tutorial-014
@@ -644,36 +636,31 @@ solution A=1:2:1 B=1:4:4 C=1:3:2 V=1:1:3
   '''
 case tutorial-022
 setting train
-area A Waiting Room
-area B Cloakroom
-area C Engine
-area D Platform 1
-area E Platform 2
-kind o block clock
-kind 4 block locker
+area A 2nd Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-A.. D.. D.. Dj.
-Ao. Cp. Ch. ---
-B.. E.. E.. Ej.
-B4. E.. Ej. E..
-open Train 1 1 E door
-open Train 3 1 E door closed
-open Train 1 1 N window
-open Train 3 1 W window
-open Train 4 1 E window
+C.. C.. C.. Cj.
+A.. Ac. Bp. Bh1
+A.. A.. B.. Bh1
+Dj. D.. D.. D..
+open Train 2 2 N window
+open Train 3 2 S window
 open Train 2 3 N window
-open Train 2 3 E window
-person A Anna f
+open Train 3 4 E window
+person A Adam m
 person B Bea f
-person C Cora f
-silent V Val m
-clue A is on p
-clue B is col 4
-clue C is beside o
-solution A=1:2:2 B=1:4:4 C=1:1:1 V=1:3:3
+person C Carl m
+silent V Vlad m
+clue A is on c
+clue B is row 4
+clue C is beside j
+solution A=1:2:2 B=1:4:4 C=1:1:3 V=1:3:1
 ''',
   '''
 case tutorial-023
@@ -826,36 +813,33 @@ solution A=1:3:3 B=1:2:2 C=1:1:1 V=1:4:4
   '''
 case tutorial-028
 setting train_vintage
-area A Parcels
-area B Waiting Room
-area C Engine
-area D Platform 1
-area E Platform 2
-kind 2 block cardboard box
-kind o block clock
+area A Baggage Van
+area B Engine
+area C Platform 1
+area D Platform 2
+kind n sit mail sacks
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Steam_Train 4 4
-Dj. D.. D.. A..
---- Ch. Cp. A2.
-Ej. E.. E.. Bo.
-E.. E.. E.. B..
-open Steam_Train 1 4 W door closed
-open Steam_Train 4 4 W door closed
-open Steam_Train 1 4 N window
-open Steam_Train 3 4 W window
-open Steam_Train 4 4 S window
-open Steam_Train 2 2 W window
-open Steam_Train 2 3 S window
-person A Anna f
+C.. Bh2 Bh2 D..
+Cj. Bp. B.. D..
+C.. A.. An1 D..
+C.. A.. An1 Dj.
+open Steam_Train 3 2 W window
+open Steam_Train 4 2 S window
+open Steam_Train 1 2 W window
+open Steam_Train 1 3 N window
+person A Adam m
 person B Ben m
 person C Cora f
-silent V Viola f
-clue A is beside h
-clue B is row 3
-clue C is in A
-solution A=1:2:3 B=1:3:2 C=1:1:4 V=1:4:1
+silent V Vera f
+clue A is beside j
+clue B is in D
+clue C is beside n
+clue C is row 3
+extra A is col 1
+solution A=1:1:1 B=1:2:4 C=1:3:2 V=1:4:3
 ''',
   '''
 case tutorial-029
@@ -1093,36 +1077,32 @@ solution A=1:2:4 B=1:1:1 C=1:3:2 V=1:4:3
   '''
 case tutorial-037
 setting train
-area A Cloakroom
-area B Waiting Room
-area C Engine
-area D Platform 1
-area E Platform 2
-kind 4 block locker
-kind o block clock
+area A Sleeper
+area B Engine
+area C Platform 1
+area D Platform 2
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-D.. --- Ej. E..
-Dj. Ch. E.. Ej.
-D.. Cp. E.. E..
-A.. A4. B.. Bo.
-open Train 4 1 N door closed
-open Train 4 3 N door
-open Train 4 1 W window
+Cj. Bh2 Bh2 D..
+C.. Bp. B.. D..
+C.. A.. Ax1 D..
+C.. A.. Ax1 Dj.
+open Train 3 3 E window
 open Train 4 3 S window
-open Train 4 4 E window
-open Train 2 2 E window
-open Train 3 2 W window
-person A Anna f
-person B Bea f
+open Train 1 2 W window
+open Train 1 3 E window
+person A Adam m
+person B Ben m
 person C Cora f
 silent V Vicky f
-clue A is in A
-clue B is row 2
-clue C is beside h
-solution A=1:4:1 B=1:2:3 C=1:3:2 V=1:1:4
+clue A is row 3
+clue A is on x
+clue B is col 4
+clue C is beside j
+solution A=1:3:3 B=1:1:4 C=1:2:1 V=1:4:2
 ''',
   '''
 case tutorial-038
@@ -1272,36 +1252,33 @@ solution A=1:1:3 B=1:2:4 C=1:3:2 V=1:4:1
   '''
 case tutorial-043
 setting train_vintage
-area A Ticket Hall
-area B Cloakroom
-area C Engine
-area D Platform 1
-area E Platform 2
-kind g block plant
-kind 4 block locker
+area A 1st Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Steam_Train 4 4
-D.. D.. Dj. A..
---- Ch. Cp. Ag.
-E.. E.. E.. B4.
-E.. Ej. E.. B..
-open Steam_Train 4 4 W door
-open Steam_Train 1 4 W door
-open Steam_Train 1 4 N window
-open Steam_Train 3 4 W window
-open Steam_Train 4 4 E window
-open Steam_Train 2 2 S window
-open Steam_Train 2 3 N window
-person A Adam m
+C.. Cj. C.. C..
+Bh1 Bp. A.. Ac.
+Bh1 B.. A.. A..
+D.. D.. D.. Dj.
+open Steam_Train 2 4 E window
+open Steam_Train 3 3 S window
+open Steam_Train 2 2 N window
+open Steam_Train 3 1 W window
+person A Anna f
 person B Ben m
-person C Cora f
-silent V Vanda f
-clue A is on p
-clue B is in A
-clue C is col 2
-solution A=1:2:3 B=1:1:4 C=1:3:2 V=1:4:1
+person C Carl m
+silent V Val m
+clue A is beside j
+clue B is beside c
+clue B is row 2
+clue C is row 4
+extra A is in C
+solution A=1:1:1 B=1:2:3 C=1:4:2 V=1:3:4
 ''',
   '''
 case tutorial-044
@@ -1543,37 +1520,32 @@ solution A=1:4:3 B=1:3:1 C=1:1:4 V=1:2:2
   '''
 case tutorial-052
 setting train
-area A Station Cafe
-area B Waiting Room
-area C Engine
-area D Platform 1
-area E Platform 2
-kind s sit stool
-kind o block clock
+area A 1st Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-D.. D.. Dj. A..
-D.. D.. Dj. As.
---- Ch. Cp. Bo.
-E.. Ej. E.. B..
-open Train 4 4 W door
-open Train 1 4 W door
-open Train 1 4 E window
-open Train 2 4 E window
-open Train 4 4 E window
-open Train 3 2 W window
-open Train 3 3 N window
+Cj. C.. C.. C..
+Bh2 Bp. Ay1 Ay1
+Bh2 B.. A.. A..
+D.. D.. D.. Dj.
+open Train 2 4 N window
+open Train 3 4 S window
+open Train 2 1 N window
+open Train 2 1 W window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
-silent V Victor m
-clue A is beside j
-clue A is row 1
-clue B is beside o
-clue C is on p
-solution A=1:1:2 B=1:4:4 C=1:3:3 V=1:2:1
+silent V Vicky f
+clue A is beside y
+clue A is col 3
+clue B is beside j
+clue C is in D
+solution A=1:3:3 B=1:1:2 C=1:4:1 V=1:2:4
 ''',
   '''
 case tutorial-053
@@ -1728,36 +1700,33 @@ solution A=1:2:1 B=1:1:3 C=1:3:4 V=1:4:2
   '''
 case tutorial-058
 setting train_vintage
-area A Station Cafe
-area B Waiting Room
-area C Engine
-area D Platform 1
-area E Platform 2
-kind s sit stool
-kind o block clock
+area A 1st Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Steam_Train 4 4
-As. Dj. Dj. D..
-A.. D.. D.. D..
-Bo. Cp. Ch. ---
-B.. E.. Ej. E..
-open Steam_Train 2 1 E door
-open Steam_Train 4 1 E door
-open Steam_Train 1 1 E window
-open Steam_Train 2 1 W window
-open Steam_Train 3 1 W window
-open Steam_Train 3 2 S window
-open Steam_Train 3 3 S window
+C.. Bh2 Bh2 D..
+C.. Bp. B.. Dj.
+C.. A.. Ay1 D..
+Cj. A.. Ay1 D..
+open Steam_Train 3 2 W window
+open Steam_Train 4 2 S window
+open Steam_Train 1 3 N window
+open Steam_Train 2 2 W window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Carl m
-silent V Vera f
-clue A is col 3
-clue B is in C
-clue C is beside o
-solution A=1:2:3 B=1:3:2 C=1:4:1 V=1:1:4
+silent V Vicky f
+clue A is beside j
+clue B is on y
+clue B is row 3
+clue C is col 1
+extra A is in D
+solution A=1:1:4 B=1:3:3 C=1:2:1 V=1:4:2
 ''',
   '''
 case tutorial-059
@@ -1995,36 +1964,32 @@ solution A=1:4:1 B=1:2:3 C=1:1:4 V=1:3:2
   '''
 case tutorial-067
 setting train
-area A Waiting Room
-area B Ticket Hall
-area C Engine
-area D Platform 1
-area E Platform 2
-kind o block clock
-kind g block plant
+area A 1st Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-Ao. A.. Bg. B..
-D.. D.. Cp. Ej.
-D.. Dj. Ch. E..
-Dj. D.. --- E..
-open Train 1 2 S door closed
-open Train 1 4 S door
-open Train 1 1 S window
-open Train 1 1 W window
-open Train 1 4 E window
-open Train 2 3 W window
-open Train 3 3 E window
+Cj. Bh2 Bh2 D..
+C.. Bp. B.. D..
+C.. A.. Ay1 D..
+C.. A.. Ay1 Dj.
+open Train 4 2 S window
+open Train 4 3 E window
+open Train 1 2 N window
+open Train 1 2 W window
 person A Anna f
 person B Bea f
-person C Carl m
-silent V Vince m
-clue A is in C
-clue B is row 4
-clue C is beside g
-solution A=1:2:3 B=1:4:2 C=1:1:4 V=1:3:1
+person C Cora f
+silent V Vera f
+clue A is beside j
+clue B is in D
+clue C is beside y
+clue C is row 3
+solution A=1:2:1 B=1:1:4 C=1:3:2 V=1:4:3
 ''',
   '''
 case tutorial-068
@@ -2173,36 +2138,32 @@ solution A=1:3:4 B=1:4:3 C=1:1:2 V=1:2:1
   '''
 case tutorial-073
 setting train_vintage
-area A Ticket Hall
-area B Cloakroom
-area C Engine
-area D Platform 1
-area E Platform 2
-kind g block plant
-kind 4 block locker
+area A 2nd Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Steam_Train 4 4
-D.. D.. Dj. A..
---- Ch. Cp. Ag.
-Ej. E.. E.. B4.
-E.. E.. Ej. B..
-open Steam_Train 1 4 W door closed
-open Steam_Train 4 4 W door
-open Steam_Train 2 4 E window
-open Steam_Train 3 4 W window
-open Steam_Train 4 4 E window
-open Steam_Train 2 2 N window
-open Steam_Train 2 3 S window
+Cj. Bh2 Bh2 D..
+C.. Bp. B.. D..
+C.. Ay1 A.. D..
+C.. Ay1 A.. Dj.
+open Steam_Train 3 2 W window
+open Steam_Train 4 3 S window
+open Steam_Train 1 2 W window
+open Steam_Train 2 2 W window
 person A Adam m
-person B Ben m
-person C Carl m
-silent V Vlad m
-clue A is in A
-clue B is col 1
-clue C is on p
-solution A=1:1:4 B=1:4:1 C=1:2:3 V=1:3:2
+person B Bea f
+person C Cora f
+silent V Victor m
+clue A is beside j
+clue B is beside y
+clue B is row 3
+clue C is row 1
+solution A=1:2:1 B=1:3:3 C=1:1:4 V=1:4:2
 ''',
   '''
 case tutorial-074
@@ -2453,36 +2414,33 @@ solution A=1:4:1 B=1:2:3 C=1:1:4 V=1:3:2
   '''
 case tutorial-082
 setting train
-area A Ticket Hall
-area B Station Cafe
-area C Engine
-area D Platform 1
-area E Platform 2
-kind g block plant
-kind s sit stool
+area A Sleeper
+area B Engine
+area C Platform 1
+area D Platform 2
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-Ag. D.. Dj. D..
-A.. D.. D.. Dj.
-Bs. Cp. Ch. ---
-B.. E.. E.. Ej.
-open Train 2 1 E door
-open Train 4 1 E door closed
-open Train 1 1 E window
-open Train 1 1 W window
-open Train 4 1 S window
-open Train 3 3 N window
-open Train 3 3 S window
+C.. C.. C.. Cj.
+Bh2 Bp. Ax1 Ax1
+Bh2 B.. A.. A..
+D.. Dj. D.. D..
+open Train 2 4 N window
+open Train 3 4 E window
+open Train 2 2 N window
+open Train 3 2 S window
 person A Adam m
-person B Bea f
-person C Cora f
-silent V Vince m
-clue A is on p
-clue B is beside s
-clue C is row 1
-solution A=1:3:2 B=1:4:1 C=1:1:4 V=1:2:3
+person B Ben m
+person C Carl m
+silent V Val m
+clue A is row 1
+clue B is beside j
+clue C is beside x
+clue C is col 3
+extra B is in D
+solution A=1:1:2 B=1:4:1 C=1:3:3 V=1:2:4
 ''',
   '''
 case tutorial-083
@@ -2640,37 +2598,32 @@ solution A=1:2:3 B=1:1:4 C=1:3:1 V=1:4:2
   '''
 case tutorial-088
 setting train_vintage
-area A Waiting Room
-area B Cloakroom
-area C Engine
-area D Platform 1
-area E Platform 2
-kind c sit train seat
-kind 4 block locker
+area A Sleeper
+area B Engine
+area C Platform 1
+area D Platform 2
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Steam_Train 4 4
-Dj. --- E.. E..
-D.. Ch. E.. E..
-D.. Cp. E.. Ej.
-A.. Ac. B.. B4.
-open Steam_Train 4 1 N door closed
-open Steam_Train 4 3 N door closed
-open Steam_Train 4 1 S window
-open Steam_Train 4 4 N window
-open Steam_Train 4 4 E window
+C.. C.. C.. Cj.
+Ax1 Ax1 Bp. Bh2
+A.. A.. B.. Bh2
+Dj. D.. D.. D..
 open Steam_Train 2 2 N window
-open Steam_Train 2 2 E window
+open Steam_Train 3 1 S window
+open Steam_Train 2 4 E window
+open Steam_Train 3 3 S window
 person A Adam m
 person B Bea f
-person C Cora f
-silent V Victor m
+person C Carl m
+silent V Vera f
 clue A is beside j
-clue A is col 3
-clue B is in A
-clue C is in D
-solution A=1:3:3 B=1:4:2 C=1:2:1 V=1:1:4
+clue B is on x
+clue B is col 1
+clue C is col 4
+solution A=1:1:3 B=1:2:1 C=1:4:4 V=1:3:2
 ''',
   '''
 case tutorial-089
@@ -2901,36 +2854,32 @@ solution A=1:2:1 B=1:3:4 C=1:1:2 V=1:4:3
   '''
 case tutorial-097
 setting train
-area A Ticket Hall
-area B Parcels
-area C Engine
-area D Platform 1
-area E Platform 2
-kind g block plant
-kind 2 block cardboard box
+area A Sleeper
+area B Engine
+area C Platform 1
+area D Platform 2
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-D.. Dj. --- E..
-Dj. D.. Ch. Ej.
-D.. D.. Cp. E..
-Ag. A.. B2. B..
-open Train 4 2 N door
-open Train 4 4 N door
-open Train 4 1 S window
-open Train 4 2 S window
-open Train 4 4 S window
-open Train 2 3 E window
-open Train 3 3 W window
-person A Adam m
-person B Bea f
+C.. C.. C.. Cj.
+Bh2 Bp. Ax1 Ax1
+Bh2 B.. A.. A..
+Dj. D.. D.. D..
+open Train 2 4 E window
+open Train 3 3 S window
+open Train 2 1 N window
+open Train 3 2 S window
+person A Anna f
+person B Ben m
 person C Carl m
-silent V Vera f
-clue A is col 1
-clue B is beside 2
-clue C is in C
-solution A=1:1:1 B=1:4:4 C=1:3:3 V=1:2:2
+silent V Vlad m
+clue A is on x
+clue A is col 3
+clue B is beside j
+clue C is row 1
+solution A=1:2:3 B=1:4:2 C=1:1:1 V=1:3:4
 ''',
   '''
 case tutorial-098
@@ -3087,36 +3036,33 @@ solution A=1:3:1 B=1:2:4 C=1:1:2 V=1:4:3
   '''
 case tutorial-103
 setting train_vintage
-area A Ticket Hall
-area B Waiting Room
-area C Engine
-area D Platform 1
-area E Platform 2
-kind g block plant
-kind o block clock
+area A Sleeper
+area B Engine
+area C Platform 1
+area D Platform 2
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Steam_Train 4 4
-D.. Dj. D.. Ag.
-D.. D.. D.. A..
---- Ch. Cp. Bo.
-E.. Ej. E.. B..
-open Steam_Train 2 4 W door
-open Steam_Train 4 4 W door
-open Steam_Train 1 4 N window
-open Steam_Train 1 4 E window
-open Steam_Train 4 4 S window
-open Steam_Train 3 2 S window
-open Steam_Train 3 3 S window
+C.. A.. Ax1 Dj.
+C.. A.. Ax1 D..
+Cj. Bp. B.. D..
+C.. Bh2 Bh2 D..
+open Steam_Train 1 3 N window
+open Steam_Train 2 2 W window
+open Steam_Train 3 2 W window
+open Steam_Train 4 3 E window
 person A Anna f
 person B Bea f
 person C Carl m
-silent V Vanda f
-clue A is in B
-clue B is on p
-clue C is row 1
-solution A=1:4:4 B=1:3:3 C=1:1:1 V=1:2:2
+silent V Vicky f
+clue A is beside x
+clue A is row 2
+clue B is beside j
+clue C is col 4
+extra B is in C
+solution A=1:2:2 B=1:4:1 C=1:3:4 V=1:1:3
 ''',
   '''
 case tutorial-104
@@ -3364,37 +3310,32 @@ solution A=1:4:4 B=1:1:2 C=1:3:3 V=1:2:1
   '''
 case tutorial-112
 setting train
-area A Waiting Room
-area B Parcels
-area C Engine
-area D Platform 1
-area E Platform 2
-kind c sit train seat
-kind 2 block cardboard box
+area A Baggage Van
+area B Engine
+area C Platform 1
+area D Platform 2
+kind n sit mail sacks
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-A.. D.. Dj. D..
-Ac. Cp. Ch. ---
-B2. E.. E.. Ej.
-B.. E.. Ej. E..
-open Train 1 1 E door
-open Train 4 1 E door
-open Train 1 1 N window
-open Train 3 1 W window
-open Train 4 1 W window
+C.. C.. C.. Cj.
+A.. A.. Bp. Bh2
+An1 An1 B.. Bh2
+Dj. D.. D.. D..
+open Train 2 1 N window
 open Train 2 2 N window
-open Train 2 2 S window
+open Train 2 3 N window
+open Train 2 4 N window
 person A Anna f
-person B Bea f
-person C Cora f
-silent V Vanda f
-clue A is in D
-clue A is col 2
-clue B is row 3
-clue C is in A
-solution A=1:1:2 B=1:3:3 C=1:2:1 V=1:4:4
+person B Ben m
+person C Carl m
+silent V Vlad m
+clue A is beside j
+clue B is in D
+clue C is on n
+clue C is col 2
+solution A=1:1:3 B=1:4:4 C=1:3:2 V=1:2:1
 ''',
   '''
 case tutorial-113
@@ -3543,37 +3484,32 @@ solution A=1:4:4 B=1:1:2 C=1:2:1 V=1:3:3
   '''
 case tutorial-118
 setting train_vintage
-area A Cloakroom
-area B Station Cafe
-area C Engine
-area D Platform 1
-area E Platform 2
-kind 4 block locker
-kind s sit stool
+area A 2nd Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Steam_Train 4 4
-A.. A4. Bs. B..
-D.. Cp. E.. Ej.
-Dj. Ch. Ej. E..
-D.. --- E.. E..
-open Steam_Train 1 1 S door closed
-open Steam_Train 1 4 S door
-open Steam_Train 1 1 N window
-open Steam_Train 1 3 S window
-open Steam_Train 1 4 E window
+C.. Ay1 A.. D..
+C.. Ay1 A.. D..
+Cj. Bp. B.. D..
+C.. Bh2 Bh2 Dj.
+open Steam_Train 1 3 N window
 open Steam_Train 2 2 W window
-open Steam_Train 3 2 S window
-person A Adam m
+open Steam_Train 4 2 S window
+open Steam_Train 4 2 W window
+person A Anna f
 person B Bea f
 person C Cora f
-silent V Vince m
-clue A is on p
-clue B is col 3
-clue C is beside 4
-extra B is in E
-solution A=1:2:2 B=1:4:3 C=1:1:1 V=1:3:4
+silent V Vanda f
+clue A is beside y
+clue A is row 2
+clue B is row 4
+clue C is beside j
+solution A=1:2:3 B=1:4:1 C=1:3:4 V=1:1:2
 ''',
   '''
 case tutorial-119
@@ -3812,36 +3748,32 @@ solution A=1:3:3 B=1:1:2 C=1:4:1 V=1:2:4
   '''
 case tutorial-127
 setting train
-area A Waiting Room
-area B Cloakroom
-area C Engine
-area D Platform 1
-area E Platform 2
-kind o block clock
-kind 4 block locker
+area A 1st Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-Dj. D.. --- Ej.
-D.. D.. Ch. E..
-Dj. D.. Cp. E..
-A.. Ao. B4. B..
-open Train 4 4 N door
-open Train 4 1 N door closed
-open Train 4 1 W window
-open Train 4 2 N window
-open Train 4 3 S window
-open Train 2 3 E window
-open Train 3 3 W window
-person A Adam m
+C.. Cj. C.. C..
+Bh1 Bp. Ac. A..
+Bh1 B.. A.. A..
+D.. D.. D.. Dj.
+open Train 2 4 N window
+open Train 3 4 E window
+open Train 2 2 N window
+open Train 3 1 W window
+person A Anna f
 person B Bea f
-person C Cora f
-silent V Vince m
-clue A is beside 4
-clue B is in C
-clue C is row 1
-solution A=1:4:4 B=1:3:3 C=1:1:2 V=1:2:1
+person C Carl m
+silent V Viola f
+clue A is in D
+clue B is on c
+clue C is beside j
+extra C is in C
+solution A=1:4:2 B=1:2:3 C=1:1:1 V=1:3:4
 ''',
   '''
 case tutorial-128
@@ -3997,36 +3929,32 @@ solution A=1:4:4 B=1:3:1 C=1:2:3 V=1:1:2
   '''
 case tutorial-133
 setting train_vintage
-area A Station Cafe
-area B Cloakroom
-area C Engine
-area D Platform 1
-area E Platform 2
-kind s sit stool
-kind 4 block locker
+area A Baggage Van
+area B Engine
+area C Platform 1
+area D Platform 2
+kind n sit mail sacks
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Steam_Train 4 4
-Dj. D.. D.. A..
---- Ch. Cp. As.
-E.. E.. Ej. B4.
-E.. Ej. E.. B..
-open Steam_Train 1 4 W door closed
-open Steam_Train 4 4 W door
-open Steam_Train 2 4 E window
-open Steam_Train 3 4 W window
-open Steam_Train 4 4 E window
-open Steam_Train 2 2 S window
-open Steam_Train 2 3 N window
-person A Anna f
+C.. Bh2 Bh2 Dj.
+C.. Bp. B.. D..
+C.. An1 A.. D..
+Cj. An1 A.. D..
+open Steam_Train 4 2 S window
+open Steam_Train 4 2 W window
+open Steam_Train 1 2 W window
+open Steam_Train 2 3 E window
+person A Adam m
 person B Bea f
-person C Carl m
-silent V Val m
-clue A is col 2
-clue B is beside s
+person C Cora f
+silent V Vera f
+clue A is row 3
+clue A is on n
+clue B is beside j
 clue C is in C
-solution A=1:3:2 B=1:1:4 C=1:2:3 V=1:4:1
+solution A=1:3:2 B=1:2:4 C=1:1:1 V=1:4:3
 ''',
   '''
 case tutorial-134
@@ -4264,37 +4192,33 @@ solution A=1:2:4 B=1:4:1 C=1:1:2 V=1:3:3
   '''
 case tutorial-142
 setting train
-area A Waiting Room
-area B Station Cafe
-area C Engine
-area D Platform 1
-area E Platform 2
-kind o block clock
-kind s sit stool
+area A 2nd Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-D.. Dj. D.. A..
---- Ch. Cp. Ao.
-E.. Ej. E.. Bs.
-E.. E.. Ej. B..
-open Train 1 4 W door
-open Train 4 4 W door
-open Train 1 4 E window
-open Train 3 4 E window
-open Train 4 4 E window
-open Train 2 2 W window
-open Train 2 3 S window
-person A Adam m
-person B Ben m
+C.. Cj. C.. C..
+Bh2 Bp. Ay1 Ay1
+Bh2 B.. A.. A..
+D.. D.. D.. Dj.
+open Train 2 3 N window
+open Train 2 4 N window
+open Train 2 1 W window
+open Train 3 1 W window
+person A Anna f
+person B Bea f
 person C Cora f
-silent V Val m
-clue A is beside o
-clue B is in C
-clue C is row 3
-extra C is beside j
-solution A=1:1:4 B=1:2:3 C=1:3:1 V=1:4:2
+silent V Vlad m
+clue A is on y
+clue A is col 3
+clue B is beside j
+clue C is in D
+extra B is in C
+solution A=1:2:3 B=1:1:1 C=1:4:2 V=1:3:4
 ''',
   '''
 case tutorial-143
@@ -4448,36 +4372,32 @@ solution A=1:1:2 B=1:2:4 C=1:4:1 V=1:3:3
   '''
 case tutorial-148
 setting train_vintage
-area A Station Cafe
-area B Ticket Hall
-area C Engine
-area D Platform 1
-area E Platform 2
-kind s sit stool
-kind g block plant
+area A 2nd Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Steam_Train 4 4
-A.. As. Bg. B..
-D.. Cp. E.. E..
-Dj. Ch. Ej. E..
-D.. --- Ej. E..
-open Steam_Train 1 1 S door closed
-open Steam_Train 1 4 S door
-open Steam_Train 1 2 N window
-open Steam_Train 1 3 S window
-open Steam_Train 1 4 N window
-open Steam_Train 2 2 W window
+C.. C.. C.. Cj.
+Bh2 Bp. Ay1 Ay1
+Bh2 B.. A.. A..
+Dj. D.. D.. D..
+open Steam_Train 2 3 N window
+open Steam_Train 3 4 E window
+open Steam_Train 2 2 N window
 open Steam_Train 3 2 S window
 person A Adam m
 person B Bea f
 person C Carl m
-silent V Vera f
-clue A is on s
-clue B is in D
-clue C is col 3
-solution A=1:1:2 B=1:4:1 C=1:2:3 V=1:3:4
+silent V Vanda f
+clue A is on y
+clue A is col 3
+clue B is beside j
+clue C is in C
+solution A=1:2:3 B=1:4:2 C=1:1:1 V=1:3:4
 ''',
   '''
 case tutorial-149
@@ -4715,36 +4635,33 @@ solution A=1:1:1 B=1:3:3 C=1:4:2 V=1:2:4
   '''
 case tutorial-157
 setting train
-area A Station Cafe
-area B Ticket Hall
-area C Engine
-area D Platform 1
-area E Platform 2
-kind s sit stool
-kind g block plant
+area A 2nd Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-As. D.. D.. D..
-A.. Dj. Dj. D..
-Bg. Cp. Ch. ---
-B.. E.. Ej. E..
-open Train 4 1 E door closed
-open Train 2 1 E door closed
-open Train 1 1 N window
-open Train 2 1 W window
-open Train 4 1 W window
-open Train 3 3 N window
+C.. A.. Ac. Dj.
+C.. A.. A.. D..
+Cj. Bp. B.. D..
+C.. Bh1 Bh1 D..
+open Train 1 3 N window
+open Train 2 3 E window
 open Train 3 3 E window
+open Train 4 2 W window
 person A Anna f
 person B Ben m
 person C Carl m
-silent V Victor m
-clue A is in C
-clue B is row 2
-clue C is beside g
-solution A=1:3:2 B=1:2:4 C=1:4:1 V=1:1:3
+silent V Vanda f
+clue A is beside c
+clue A is col 3
+clue B is col 4
+clue C is beside j
+extra C is in C
+solution A=1:2:3 B=1:3:4 C=1:4:1 V=1:1:2
 ''',
   '''
 case tutorial-158
@@ -4898,37 +4815,31 @@ solution A=1:2:1 B=1:4:3 C=1:1:4 V=1:3:2
   '''
 case tutorial-163
 setting train_vintage
-area A Station Cafe
-area B Cloakroom
-area C Engine
-area D Platform 1
-area E Platform 2
-kind s sit stool
-kind 4 block locker
+area A 2nd Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Steam_Train 4 4
-A.. D.. D.. Dj.
-As. D.. D.. D..
-B4. Cp. Ch. ---
-B.. E.. E.. Ej.
-open Steam_Train 1 1 E door
-open Steam_Train 4 1 E door closed
-open Steam_Train 1 1 N window
-open Steam_Train 1 1 W window
+C.. C.. C.. Cj.
+Bh1 Bp. Ac. A..
+Bh1 B.. A.. A..
+Dj. D.. D.. D..
+open Steam_Train 2 4 E window
+open Steam_Train 3 4 E window
+open Steam_Train 2 2 N window
 open Steam_Train 3 1 W window
-open Steam_Train 3 2 N window
-open Steam_Train 3 3 E window
 person A Anna f
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Val m
-clue A is beside h
-clue B is in B
-clue C is row 1
-extra C is in D
-solution A=1:3:2 B=1:4:1 C=1:1:3 V=1:2:4
+silent V Vanda f
+clue A is in C
+clue B is on c
+clue C is beside j
+solution A=1:1:1 B=1:2:3 C=1:4:2 V=1:3:4
 ''',
   '''
 case tutorial-164
@@ -5166,36 +5077,33 @@ solution A=1:4:1 B=1:1:2 C=1:3:4 V=1:2:3
   '''
 case tutorial-172
 setting train
-area A Waiting Room
-area B Cloakroom
-area C Engine
-area D Platform 1
-area E Platform 2
-kind c sit train seat
-kind 4 block locker
+area A 2nd Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-A.. Ac. B4. B..
-Dj. Cp. E.. E..
-D.. Ch. E.. E..
-D.. --- Ej. E..
-open Train 1 4 S door
-open Train 1 1 S door closed
-open Train 1 1 N window
-open Train 1 3 S window
-open Train 1 4 E window
-open Train 2 2 E window
+C.. A.. Ay1 Dj.
+C.. A.. Ay1 D..
+Cj. Bp. B.. D..
+C.. Bh2 Bh2 D..
+open Train 1 3 N window
 open Train 2 2 W window
-person A Adam m
+open Train 4 2 S window
+open Train 4 2 W window
+person A Anna f
 person B Bea f
-person C Carl m
-silent V Val m
-clue A is on p
-clue B is in A
-clue C is row 4
-solution A=1:2:2 B=1:1:1 C=1:4:4 V=1:3:3
+person C Cora f
+silent V Vera f
+clue A is row 2
+clue A is on y
+clue B is in D
+clue C is beside j
+extra C is col 1
+solution A=1:2:3 B=1:3:4 C=1:4:1 V=1:1:2
 ''',
   '''
 case tutorial-173
@@ -5348,36 +5256,33 @@ solution A=1:1:4 B=1:2:1 C=1:3:2 V=1:4:3
   '''
 case tutorial-178
 setting train_vintage
-area A Station Cafe
-area B Ticket Hall
-area C Engine
-area D Platform 1
-area E Platform 2
-kind s sit stool
-kind g block plant
+area A 1st Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Steam_Train 4 4
-D.. D.. D.. A..
-D.. Dj. Dj. As.
---- Ch. Cp. Bg.
-E.. Ej. E.. B..
-open Steam_Train 1 4 W door closed
-open Steam_Train 4 4 W door closed
-open Steam_Train 1 4 N window
-open Steam_Train 2 4 W window
-open Steam_Train 3 4 E window
-open Steam_Train 3 2 S window
-open Steam_Train 3 3 S window
+Cj. Ay1 A.. D..
+C.. Ay1 A.. D..
+C.. Bp. B.. Dj.
+C.. Bh2 Bh2 D..
+open Steam_Train 1 2 N window
+open Steam_Train 1 3 E window
+open Steam_Train 3 2 W window
+open Steam_Train 3 3 E window
 person A Anna f
-person B Bea f
-person C Cora f
-silent V Vanda f
-clue A is on p
-clue B is in B
+person B Ben m
+person C Carl m
+silent V Victor m
+clue A is beside j
+clue B is in C
+clue C is beside y
 clue C is row 2
-solution A=1:3:3 B=1:4:4 C=1:2:1 V=1:1:2
+extra A is in D
+solution A=1:4:4 B=1:3:1 C=1:2:3 V=1:1:2
 ''',
   '''
 case tutorial-179
@@ -5620,36 +5525,31 @@ solution A=1:4:1 B=1:1:2 C=1:3:3 V=1:2:4
   '''
 case tutorial-187
 setting train
-area A Ticket Hall
-area B Waiting Room
-area C Engine
-area D Platform 1
-area E Platform 2
-kind g block plant
-kind o block clock
+area A 1st Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Train 4 4
-D.. D.. Dj. A..
---- Ch. Cp. Ag.
-E.. Ej. E.. B..
-E.. E.. Ej. Bo.
-open Train 3 4 W door closed
-open Train 1 4 W door closed
-open Train 1 4 E window
-open Train 3 4 E window
-open Train 4 4 E window
-open Train 2 2 S window
-open Train 2 3 N window
+Cj. Bh1 Bh1 D..
+C.. Bp. B.. D..
+C.. Ac. A.. D..
+C.. A.. A.. Dj.
+open Train 3 2 W window
+open Train 3 3 E window
+open Train 1 2 N window
+open Train 1 3 N window
 person A Anna f
 person B Ben m
-person C Cora f
-silent V Vera f
-clue A is beside h
-clue B is in A
-clue C is col 2
-solution A=1:2:3 B=1:1:4 C=1:4:2 V=1:3:1
+person C Carl m
+silent V Viola f
+clue A is in D
+clue B is on c
+clue C is beside j
+solution A=1:1:4 B=1:3:2 C=1:2:1 V=1:4:3
 ''',
   '''
 case tutorial-188
@@ -5800,37 +5700,32 @@ solution A=1:4:2 B=1:2:4 C=1:1:1 V=1:3:3
   '''
 case tutorial-193
 setting train_vintage
-area A Ticket Hall
-area B Cloakroom
-area C Engine
-area D Platform 1
-area E Platform 2
-kind g block plant
-kind 4 block locker
+area A 1st Class
+area B Engine
+area C Platform 1
+area D Platform 2
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
 kind j block street lamp
 grid Steam_Train 4 4
-Ag. A.. B4. B..
-Dj. D.. Cp. E..
-D.. Dj. Ch. Ej.
-D.. D.. --- E..
-open Steam_Train 1 2 S door
-open Steam_Train 1 4 S door
-open Steam_Train 1 1 S window
-open Steam_Train 1 2 N window
-open Steam_Train 1 3 N window
-open Steam_Train 3 3 E window
-open Steam_Train 3 3 S window
+C.. C.. C.. Cj.
+Bh2 Bp. Ay1 Ay1
+Bh2 B.. A.. A..
+Dj. D.. D.. D..
+open Steam_Train 2 4 N window
+open Steam_Train 3 4 E window
+open Steam_Train 2 1 N window
+open Steam_Train 2 1 W window
 person A Anna f
 person B Ben m
-person C Cora f
-silent V Vince m
-clue A is beside 4
-clue B is col 2
-clue C is on p
-extra B is in D
-solution A=1:1:4 B=1:4:2 C=1:2:3 V=1:3:1
+person C Carl m
+silent V Victor m
+clue A is in C
+clue B is beside y
+clue B is col 3
+clue C is beside j
+solution A=1:1:1 B=1:3:3 C=1:4:2 V=1:2:4
 ''',
   '''
 case tutorial-194

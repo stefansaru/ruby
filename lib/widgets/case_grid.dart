@@ -628,7 +628,7 @@ class _GridPainter extends CustomPainter {
   late final Path _water = _ground.waterPath;
   late final Path _ice = floorPath(session.c, gridIndex, g, 'ice');
 
-  /// The floors, the calm waves and the sway of a train's cars
+  /// The floors, the calm waves and the bob of a train's cars
   /// (`board_ground.dart`; owner, 2026-12-11).
   late final BoardGround _ground = BoardGround(session.c, gridIndex, g, art);
 
@@ -898,7 +898,7 @@ class _GridPainter extends CustomPainter {
   /// the grid is set inward so that nothing of it reaches past the wall
   /// into the margin of the numbers (owner, 2026-12-02: a window covered
   /// the row number 4), and clipped at the wall's outer edge.
-  void _openings(Canvas canvas, [Map<int, Offset> sway = const {}]) {
+  void _openings(Canvas canvas, [Map<int, Offset> carBob = const {}]) {
     final c = session.c;
     final cell = g.cell;
     final grid = g.grid;
@@ -947,11 +947,11 @@ class _GridPainter extends CustomPainter {
         Side.east when x.col == grid.cols - 1 => Offset(-half, 0),
         _ => Offset.zero,
       };
-      // On a swaying train car's wall, with the car.
+      // On a bobbing train car's wall, with the car.
       final across = c.neighbor(o.cell, o.side);
       final shift =
-          sway[x.area] ??
-          (across >= 0 ? sway[c.cells[across].area] : null) ??
+          carBob[x.area] ??
+          (across >= 0 ? carBob[c.cells[across].area] : null) ??
           Offset.zero;
       a += inward + shift;
       b += inward + shift;
@@ -1099,23 +1099,23 @@ class _GridPainter extends CustomPainter {
     final board = g
         .rectOf(0, 0)
         .expandToInclude(g.rectOf(g.grid.rows - 1, g.grid.cols - 1));
-    // The cars of a train sway together, the outdoors beside them still
-    // (owner, 2026-12-11): their floors, lines, walls, shadows, objects
-    // and people move with them.
-    final sway = _ground.swayAt(t);
+    // The cars of a train bob, each a little out of step, the outdoors still
+    // (owner, 2026-12-12): their floors, lines, walls, shadows, objects,
+    // shells and the people in them move with them.
+    final carBob = _ground.carBob(t, dpr);
 
     // The floors: each area's painted by code as one texture across its
     // squares (owner, 2026-12-11), the organic ones a drawing a square;
     // calm waves drift on the water, at rest on a still board ("no need
     // to blink the water").
     _ground
-      ..paintFloors(canvas, board, sway)
+      ..paintFloors(canvas, board, carBob)
       ..paintWater(canvas, board, t);
     // The weather on the floors in the open, the ice's glint, and the
     // reflections on ice and water (docs/ArtStyle.md 11), under the lines.
-    // A station's rails, its platforms' edges and its buffer stops, on
-    // the floors (docs/ArtStyle.md 20).
-    _station?.paintTrack(canvas, g.rectOf, cell);
+    // A station's rails, its platforms' edges, its buffer stops and its cars'
+    // runners, on the floors (docs/ArtStyle.md 20).
+    _station?.paintTrack(canvas, g.rectOf, cell, shift: carBob);
     paintWeatherFloors(canvas, _weather, t, _open, _rectAt, cell);
     paintGlints(canvas, t, _on('ice'), _rectAt, cell);
     if (drawn) _reflections(canvas, board, t);
@@ -1123,23 +1123,23 @@ class _GridPainter extends CustomPainter {
     for (final x in c.cells) {
       if (x.grid != gridIndex) continue;
       canvas.drawRect(
-        g.rectOf(x.row, x.col).shift(sway[x.area] ?? Offset.zero),
+        g.rectOf(x.row, x.col).shift(carBob[x.area] ?? Offset.zero),
         thin,
       );
     }
     // The thick walls, over the grid lines and under the objects. A wall
-    // between a swaying car and the still outdoors goes with the car.
+    // between a bobbing car and the still outdoors goes with the car.
     for (final x in c.cells) {
       if (x.grid != gridIndex) continue;
       final rect = g.rectOf(x.row, x.col);
-      final by = sway[x.area];
+      final by = carBob[x.area];
       for (final side in Side.values) {
         if (!c.isWall(x.index, side)) continue;
         // A car's shell is its wall; a coupler joins two cars (GEN-100).
         if (_station?.carWall(x.index, side) ?? false) continue;
-        if (by == null && sway.isNotEmpty) {
+        if (by == null && carBob.isNotEmpty) {
           final n = c.neighbor(x.index, side);
-          if (n >= 0 && sway.containsKey(c.cells[n].area)) continue;
+          if (n >= 0 && carBob.containsKey(c.cells[n].area)) continue;
         }
         final (a, b) = _edge(rect, side);
         final shift = by ?? Offset.zero;
@@ -1150,9 +1150,9 @@ class _GridPainter extends CustomPainter {
     // walls and under every object (docs/ArtStyle.md 10), once drawn.
     final shadows = drawn ? _cast!.shadows : null;
     if (shadows != null) {
-      _ground.swaying(
+      _ground.bobbing(
         canvas,
-        sway,
+        carBob,
         (_) => canvas.drawImageRect(
           shadows,
           Offset.zero & _cast!.size,
@@ -1201,10 +1201,10 @@ class _GridPainter extends CustomPainter {
           }
           continue;
         }
-        // A float bobs (docs/ArtStyle.md 11); a train car's things sway
+        // A float bobs (docs/ArtStyle.md 11); a train car's things bob
         // with it.
         final lift = _bob(group, t) * cell / gridArt;
-        final by = sway[first.area] ?? Offset.zero;
+        final by = carBob[first.area] ?? Offset.zero;
         canvas
           ..save()
           ..translate(by.dx, by.dy - lift);
@@ -1262,7 +1262,7 @@ class _GridPainter extends CustomPainter {
     // chin; docs/ArtStyle.md 9, the heads last). Under the names (owner,
     // 2026-12-10: "The area label should appear on top of the windows").
     // Over the people from 2026-12-02 until 2026-12-12.
-    _openings(canvas, sway);
+    _openings(canvas, carBob);
 
     // Where the glass is, if it is: over the find of a solved board, else
     // over the last square while it pops in or out.
@@ -1292,8 +1292,8 @@ class _GridPainter extends CustomPainter {
       // In the middle of its square (owner, 2026-12-01, problem 30: the
       // discs stood low). A drawn piece is 90% of the square, on an object
       // too (owner, 2026-12-03, problem 47).
-      // In a swaying train car, with it.
-      var centre = square.center + (sway[x.area] ?? Offset.zero);
+      // In a bobbing train car, with it.
+      var centre = square.center + (carBob[x.area] ?? Offset.zero);
       // Behind a counter where staff stand, the head over its top (GEN-099).
       final behind =
           x.kind >= 0 && _things.lowCounter(_things.groups[x.index]!);
@@ -1384,7 +1384,7 @@ class _GridPainter extends CustomPainter {
           ? _things.layout(_things.groups[x.index]!, t: t)
           : null;
       if (front != null) {
-        final by = sway[x.area] ?? Offset.zero;
+        final by = carBob[x.area] ?? Offset.zero;
         canvas
           ..save()
           ..clipRect(
@@ -1415,7 +1415,7 @@ class _GridPainter extends CustomPainter {
     }
 
     // The cars' shells over the people inside them, and the couplers.
-    _station?.paintShells(canvas, g.rectOf, cell);
+    _station?.paintShells(canvas, g.rectOf, cell, shift: carBob);
 
     // Rain or snow over the areas in the open, over the objects and the
     // heads, under the player's marks (docs/ArtStyle.md 11). The crosses

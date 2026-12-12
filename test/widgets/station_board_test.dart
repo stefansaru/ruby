@@ -67,8 +67,8 @@ void main() {
     expect(rising, greaterThan(20));
   });
 
-  // In English, where "Engine" holds on the cab's one square; a name that
-  // would be cut there takes the nose's square too (docs/ArtStyle.md 20).
+  // In English, where "Engine" holds on the cab's two squares; a name that
+  // would be cut there takes the nose's squares too (docs/ArtStyle.md 20).
   testWidgets("the Engine's name keeps off the nose's square", (tester) async {
     await loadGameFonts(tester);
     var engines = 0;
@@ -86,12 +86,15 @@ void main() {
               c.kinds[x.kind].name == trainNoseKind,
         );
         if (noses.isEmpty) continue;
-        final nose = noses.single;
-        final square = g.rectOf(nose.row, nose.col).deflate(1);
+        // Two squares across the engine's front line since 2026-12-12.
+        expect(noses, hasLength(2), reason: c.id);
         for (final tab in areaTabs(c, g, tinyFace)) {
-          if (tab.area != nose.area) continue;
+          if (tab.area != noses.first.area) continue;
           engines++;
-          expect(tab.box.overlaps(square), isFalse, reason: c.id);
+          for (final nose in noses) {
+            final square = g.rectOf(nose.row, nose.col).deflate(1);
+            expect(tab.box.overlaps(square), isFalse, reason: c.id);
+          }
         }
       }
     }

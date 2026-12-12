@@ -7,6 +7,7 @@
 // (R45).
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/settings.dart' show trainNoseKind;
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/services/packs.dart';
@@ -42,11 +43,17 @@ void main() {
       if (language == Language.ro) {
         expect(kitchen.bottom, isTrue);
         expect(kitchen.at, g.rectOf(2, 1).bottomLeft);
-        expect(kitchen.box.right, lessThanOrEqualTo(g.rectOf(2, 2).right + 0.01));
+        expect(
+          kitchen.box.right,
+          lessThanOrEqualTo(g.rectOf(2, 2).right + 0.01),
+        );
       } else {
         expect(kitchen.bottom, isFalse);
         expect(kitchen.at, g.rectOf(0, 2).topLeft);
-        expect(kitchen.box.right, lessThanOrEqualTo(g.rectOf(0, 2).right + 0.01));
+        expect(
+          kitchen.box.right,
+          lessThanOrEqualTo(g.rectOf(0, 2).right + 0.01),
+        );
       }
       final hall = tabOf(c, g, 'Hall');
       expect(tabKind(hall), 'flat');
@@ -59,8 +66,9 @@ void main() {
         'its steps at its top left; the Attic at its top left; the Roofs, '
         'whose top row is one square, at full width on their bottom wall at '
         'its left (owner, 2026-12-10, TODO 312; until then squeezed onto the '
-        'top square in English and down the column in Romanian)',
-        (tester) async {
+        'top square in English and down the column in Romanian)', (
+      tester,
+    ) async {
       await loadGameFonts(tester);
       setLanguage(language);
       final c = parseCase(problem125);
@@ -268,7 +276,9 @@ void main() {
       expect(counts['least'], greaterThanOrEqualTo(80), reason: '$counts');
     }
     // Never mid-area: every tab on a square under the area's top wall, or
-    // standing on its bottom wall.
+    // standing on its bottom wall. An engine's nose counts as no square of
+    // its area, as for the tab itself (`areaTabs`): the name keeps to the
+    // cab, under the nose's drawing (two squares wide since 2026-12-12).
     setLanguage(Language.ro);
     for (final mode in Mode.values) {
       for (final text in packsFor(mode)['normal']!) {
@@ -280,7 +290,10 @@ void main() {
               r >= 0 &&
               r < grid.rows &&
               grid.cellAt[r][k] >= 0 &&
-              c.cells[grid.cellAt[r][k]].area == area;
+              c.cells[grid.cellAt[r][k]].area == area &&
+              !(c.cells[grid.cellAt[r][k]].kind >= 0 &&
+                  c.kinds[c.cells[grid.cellAt[r][k]].kind].name ==
+                      trainNoseKind);
           for (final t in areaTabs(c, g, tinyFace)) {
             final box = t.box;
             final top = c.cells[g.cellAt(box.topLeft + const Offset(1, 1))];

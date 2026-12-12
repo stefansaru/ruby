@@ -382,9 +382,10 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       : areaPool.where((AreaSpec s) => s.name == streamName).firstOrNull;
   if (streamSpec != null) areaPool.remove(streamSpec);
   var streamLaid = false;
-  // A station's engine on each grid that has it (GEN-100): its nose's
-  // square and its cab's.
-  final noses = <int, ((int, int), (int, int))>{};
+  // A station's engine on each grid that has it (GEN-100): its nose's two
+  // squares and its cab's seat; and the way each grid's tracks run.
+  final noses = <int, (List<(int, int)>, (int, int))>{};
+  final tracksDown = <int, bool>{};
 
   final grids = <GridDef>[];
   final areas = <AreaDef>[];
@@ -591,7 +592,10 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
           rnd: rnd,
         );
         if (laid == null) return null;
-        if (laid.nose case final (int, int) at) noses[g] = (at, laid.cab!);
+        if (laid.nose case final List<(int, int)> at) {
+          noses[g] = (at, laid.cab!);
+        }
+        tracksDown[g] = laid.down;
         wanted = laid.specs.length;
         if (!take(laid.specs)) return null;
       case Waterside():
@@ -672,23 +676,29 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     );
     for (var a = 0; a < wanted; a++) {
       final spec = areaSpecs[first + a];
-      // A station's engine holds its nose on its front square and the
-      // driver's seat on its cab, nothing else (GEN-100).
+      // A station's engine holds its nose across its front line (one
+      // object of two squares) and the driver's seat on one square of its
+      // cab, nothing else (GEN-100).
       if (layout is StationLayout && spec.name == layout.engine) {
         final at = noses[g];
         if (at == null) return null;
-        for (final ((int r, int k), String name) in <((int, int), String)>[
-          (at.$1, layout.nose),
-          (at.$2, layout.cab),
-        ]) {
+        int indexOf(String name) {
           final kind = setting.kinds.firstWhere((KindSpec x) => x.name == name);
           var index = usedKinds.indexOf(kind);
           if (index < 0) {
             index = usedKinds.length;
             usedKinds.add(kind);
           }
-          kindAt[r][k] = index;
+          return index;
         }
+
+        final nose = indexOf(layout.nose);
+        final tag = instanceTag(nextInstance++);
+        for (final (r, k) in at.$1) {
+          kindAt[r][k] = nose;
+          instanceAt[r][k] = tag;
+        }
+        kindAt[at.$2.$1][at.$2.$2] = indexOf(layout.cab);
         continue;
       }
       final drawnOrder = <(int, int)>[
@@ -729,15 +739,16 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       // A long or cornered object may take a small area past its target:
       // two squares from an area of four, three from an area of eight. A
       // three-square bench in a room of five would leave nowhere to stand.
-      // A car of a station, one square wide, may be filled from end to end
-      // by what it is (a bunk, a seat pair table; GEN-100) so long as one
-      // square still holds a person.
+      // A car of a station, two squares wide, holds things on half its
+      // squares at most, so that each reads clearly (GEN-100 as amended on
+      // 2026-12-12; one square wide until then, it could be filled from end
+      // to end).
       final car =
           layout is StationLayout &&
           spec.indoor &&
           !layout.building.contains(spec.name);
       final most = car
-          ? mine.length
+          ? mine.length ~/ 2
           : max(
               max(1, target),
               mine.length >= 8 ? 3 : (mine.length >= 4 ? 2 : 1),
@@ -784,6 +795,60 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
               kk < cols &&
               areaOf[rr][kk] == first + a &&
               kindAt[rr][kk] < 0;
+        }
+
+        // In a car, two squares wide (GEN-100 as amended on 2026-12-12; the
+        // owner: "two of a kind may face each other across the aisle (never
+        // two in a row along one side)"): a thing lies along one lane, never
+        // across the aisle; two of a kind never touch along a lane, and
+        // touch across the aisle only face to face, over the same stretch
+        // of the car.
+        bool aisle(List<(int, int)> squares) {
+          if (!car) return true;
+          final down = tracksDown[g]!;
+          int across((int, int) s) => down ? s.$2 : s.$1;
+          int along((int, int) s) => down ? s.$1 : s.$2;
+          if (squares.map(across).toSet().length > 1) return false;
+          final same = usedKinds.indexOf(kind);
+          if (same < 0) return true;
+          bool mineAt(int rr, int kk) =>
+              rr >= 0 &&
+              kk >= 0 &&
+              rr < rows &&
+              kk < cols &&
+              areaOf[rr][kk] == first + a &&
+              !squares.contains((rr, kk)) &&
+              kindAt[rr][kk] == same;
+          final stretch = squares.map(along).toSet();
+          for (final (sr, sk) in squares) {
+            for (final d in const <int>[-1, 1]) {
+              // Along the lane, into the next car too (GEN-056 holds over
+              // a coupler: two in a row there read as one).
+              final (lr, lk) = down ? (sr + d, sk) : (sr, sk + d);
+              if (lr >= 0 &&
+                  lk >= 0 &&
+                  lr < rows &&
+                  lk < cols &&
+                  !squares.contains((lr, lk)) &&
+                  kindAt[lr][lk] == same) {
+                return false;
+              }
+              final (ar, ak) = down ? (sr, sk + d) : (sr + d, sk);
+              if (!mineAt(ar, ak)) continue;
+              final tag = instanceAt[ar][ak];
+              final theirs = tag == '.'
+                  ? <int>{along((ar, ak))}
+                  : <int>{
+                      for (final p in mine)
+                        if (instanceAt[p.$1][p.$2] == tag) along(p),
+                    };
+              if (theirs.length != stretch.length ||
+                  !theirs.containsAll(stretch)) {
+                return false;
+              }
+            }
+          }
+          return true;
         }
 
         var rest = const <(int, int)>[];
@@ -961,7 +1026,13 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
                   front(w) &&
                   window(w) &&
                   crosses(w) &&
-                  apart(w),
+                  // In a car its own rule stands for GEN-056's.
+                  (car
+                      ? aisle(<(int, int)>[
+                          (r, k),
+                          for (final (dr, dc) in w) (r + dr, k + dc),
+                        ])
+                      : apart(w)),
             );
             if (fit.isEmpty) continue;
             rest = fit.first;
@@ -969,6 +1040,8 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
             break;
           }
           if (!found) return false;
+        } else if (!aisle(<(int, int)>[(r, k)])) {
+          return false;
         }
         // The partner of a group's head (GEN-072): a kind of one square the
         // room lists, that may stand here once more, on a free square of

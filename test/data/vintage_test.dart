@@ -175,7 +175,7 @@ void main() {
     ];
     expect(steamCases, isNotEmpty);
     expect(
-      File('assets/art/vintage/objects/train_nose_n.png').existsSync(),
+      File('assets/art/vintage/wide/train_nose_n.png').existsSync(),
       isTrue,
     );
     for (final s in <SettingDef>[

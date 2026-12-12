@@ -153,7 +153,12 @@ void main() {
             final b =
                 _boundary.currentContext!.findRenderObject()!
                     as RenderRepaintBoundary;
-            final image = await b.toImage(pixelRatio: gif == null ? 2 : 1);
+            // RUBY_RATIO=<n>: the picture's pixels to a logical one (3: one
+            // a device pixel of the view, to judge a train's bob).
+            final ratio =
+                double.tryParse(Platform.environment['RUBY_RATIO'] ?? '') ??
+                (gif == null ? 2.0 : 1.0);
+            final image = await b.toImage(pixelRatio: ratio);
             final bytes = await image.toByteData(
               format: ui.ImageByteFormat.png,
             );

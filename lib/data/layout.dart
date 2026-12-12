@@ -66,15 +66,17 @@ class House extends Layout {
 /// A train station seen from above (GEN-100; owner, 2026-12-11, night, on
 /// the mock boards `output/scratch/more35/`: "all four layouts", the
 /// generator varying between them; all three trains become stations).
-/// One or two tracks one square wide run down the grid (or across it); a
-/// train stands on one of them, each car an area of its own, one square
-/// wide and [carLength] long ([longCars] on a grid of nine or more), the
-/// [engine] two squares at the building's end: its front square holds the
-/// [nose] (an object nobody stands on), its back square the [cab] seat. A
-/// track no car stands on is no square at all (a cut-out of the grid:
-/// rails as scenery, nobody stands there). The [building] rooms lie across
-/// the tracks' end, the [platforms] beside the tracks, and whatever is
-/// left (the other rooms of [building], the yard outdoors) beyond them.
+/// The train's track is two squares deep (owner, 2026-12-12, option A of
+/// `output/scratch/more48/`: one square wide made the things in a car hard
+/// to tell apart), down the grid or across it, an empty track beside it one
+/// square deep; each car an area of its own, two squares wide and
+/// [carLength] long ([shortCar] where that is what the track has left), the
+/// [engine] two by two at the far end: its front line holds the [nose] (an
+/// object of two squares nobody stands on), its back line the [cab] seat.
+/// A track square no car stands on is no square at all (a cut-out of the
+/// grid: rails as scenery, nobody stands there). The [building] rooms lie
+/// across the tracks' end, the [platforms] beside the tracks, and whatever
+/// is left (the other rooms of [building], the yard outdoors) beyond them.
 class StationLayout extends Layout {
   const StationLayout({
     this.engine = 'Engine',
@@ -88,15 +90,15 @@ class StationLayout extends Layout {
       'Parcels',
       'Cloakroom',
     ],
-    this.carLength = 2,
-    this.longCars = 3,
-    this.longFrom = 9,
+    this.carLength = 3,
+    this.shortCar = 2,
   });
 
-  /// The area of the engine, two squares: the nose and the cab.
+  /// The area of the engine, two by two: the nose's line and the cab's.
   final String engine;
 
-  /// The kind on the engine's front square, and the kind on its cab.
+  /// The kind on the engine's front line (two squares), and the kind on one
+  /// square of its cab.
   final String nose;
   final String cab;
 
@@ -108,11 +110,12 @@ class StationLayout extends Layout {
   /// end does not take stand beside the platforms (Parcels, the Cloakroom).
   final List<String> building;
 
-  /// How many squares long a car is; [longCars] on a grid whose shorter
-  /// side is [longFrom] or more (the mock D: cars of 1 x 3 on 9 x 9).
+  /// How many squares long a car is (two wide always): [carLength], or
+  /// [shortCar] for one car more where the track has that much left after
+  /// the long ones (2026-12-12; one square wide and two or three long
+  /// until then).
   final int carLength;
-  final int longCars;
-  final int longFrom;
+  final int shortCar;
 }
 
 /// A place by the water: the [water] area is a band one square wide,

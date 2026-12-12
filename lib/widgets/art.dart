@@ -551,17 +551,22 @@ class Art {
     return image == null ? null : LongArt(image, way.turns, name: first);
   }
 
-  /// The drawing of the engine's nose on [cell] of [c] (GEN-100): the one
-  /// that heads away from its cab, the other square of its engine
-  /// (`objects/train_nose_n` heads up, `_s` down, `_e` right, `_w` left),
-  /// the period's own where the place has one (the steam front of the
-  /// Steam Train, the snowy one of the Snow Train). Null when not drawn.
+  /// The drawing of the engine's nose whose squares include [cell] of [c]
+  /// (GEN-100): two squares wide across the engine's front line since
+  /// 2026-12-12, the one that heads away from its cab, the engine's other
+  /// line (`wide/train_nose_n` heads up and `_s` down, 64 x 32; `_e` right
+  /// and `_w` left, 32 x 64), the period's own where the place has one (the
+  /// steam front of the Steam Train, the snowy one of the Snow Train). Null
+  /// when not drawn.
   ui.Image? trainNose(CaseDef c, int cell) =>
       inPeriod(trainNoseName(c, cell), periodOf(c.setting));
 
-  /// The name of the drawing [trainNose] shows.
+  /// The name of the drawing [trainNose] shows: it heads away from the
+  /// square of its area beside it that is no part of the nose.
   static String trainNoseName(CaseDef c, int cell) {
     final x = c.cells[cell];
+    bool nose(int i) =>
+        c.cells[i].kind == x.kind && c.cells[i].instance == x.instance;
     var way = 'n';
     for (final (side, name) in const <(Side, String)>[
       (Side.south, 'n'),
@@ -570,9 +575,9 @@ class Art {
       (Side.east, 'w'),
     ]) {
       final n = c.neighbor(cell, side);
-      if (n >= 0 && c.cells[n].area == x.area) way = name;
+      if (n >= 0 && c.cells[n].area == x.area && !nose(n)) way = name;
     }
-    return 'objects/train_nose_$way';
+    return 'wide/train_nose_$way';
   }
 
   /// The name of the drawing [plankBridge] shows.

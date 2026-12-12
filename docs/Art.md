@@ -5254,3 +5254,21 @@ the thirds (lying) or the middle (standing) in the frame's colour. The Steam Tra
 sacks (`vintage/wide/`) are untouched. Both by an agent in Python and Pillow
 (`output/scratch/more47/tools/seat.py`, `cage.py`; sheets `output/scratch/more47/art/`), no AI
 image. **Drafts** until the owner's verdict.
+
+### 12.76 The engine's nose two squares wide (2026-12-12; DRAFTS, awaiting the owner)
+
+For the cars two squares wide (GEN-100 as amended on 2026-12-12; the owner's option A of
+`output/scratch/more48/`): the nose of 12.74 spans both lanes of the engine's front line,
+one object of two squares. Three looks in four headings, moved from `objects/` to `wide/`:
+`wide/train_nose_{n,s}.png` 64 x 32 (heading up, down), `_e`, `_w` 32 x 64 (right, left), and
+`train_nose.png` and `_h1.png`, copies of `_n` (the first drawing a long kind has, for the
+glossary and the art test). In `wide/` the modern red electric engine (a shell 58 px wide, as
+the cars' shells stand in 3 px from the lanes' outer sides; the yellow end panel across, a
+lamp before each lane, a windscreen of two panes with wipers, the grey roof with grilles and
+the pantograph in the middle); in `storybook/wide/` the same under snow, the holly sprig in the
+panel's middle; in `vintage/wide/` the steam front: a buffer beam across both lanes with a
+buffer before each, the smokebox, chimney, dome and a boiler 24 px wide in the middle,
+running plates with sand boxes either side. The one-square files are deleted. Drawn by an
+agent by hand in Python and Pillow (`output/scratch/more49/tools/draw_noses2.py`, the sheet
+`output/scratch/more49/noses_sheet.png`), no AI image (cost 0). **Drafts** until the owner's
+verdict.

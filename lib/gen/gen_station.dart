@@ -15,23 +15,29 @@ import '../data/settings.dart' show AreaSpec;
 import '../engine/model.dart';
 import 'gen_layout.dart' show apportion;
 
-/// A station laid on one grid: its areas in the order they were laid, and
-/// the squares of the engine's nose and cab when the grid has the engine.
+/// A station laid on one grid: its areas in the order they were laid, the
+/// squares of the engine's nose and of its cab's seat when the grid has the
+/// engine, and the way the tracks run.
 class StationLaid {
-  const StationLaid(this.specs, this.nose, this.cab);
+  const StationLaid(this.specs, this.nose, this.cab, {required this.down});
   final List<AreaSpec> specs;
 
-  /// (row, column) of the engine's front square (the train's square
-  /// farthest from the building, facing the open track) and of its cab;
-  /// null on a grid without the engine.
-  final (int, int)? nose;
+  /// (row, column) of the two squares of the engine's front line (the
+  /// train's line farthest from the building, facing the open track), and
+  /// of the square of its cab that holds the driver's seat; null on a grid
+  /// without the engine.
+  final List<(int, int)>? nose;
   final (int, int)? cab;
+
+  /// Whether the tracks run down the grid (a car's two lanes are columns)
+  /// or across it (its lanes are rows).
+  final bool down;
 }
 
 /// The four ways a station is laid (owner's mock boards A to D, ruled on
 /// 2026-12-11): one train down a column (A), two tracks of which one is
-/// empty (B), the train across a row (C); cars of three squares on a grid
-/// of nine or more (D) go with any of them.
+/// empty (B), the train across a row (C); long cars (D) go with any of
+/// them.
 enum StationWay { down, twoTracks, across }
 
 /// Lays the areas of a [StationLayout] place on one grid (GEN-100). [pool]
@@ -60,9 +66,6 @@ StationLaid? layoutStation({
   // Along the tracks (l) and across them (w).
   final len = down ? rows : cols;
   final wide = down ? cols : rows;
-  final carLength = min(rows, cols) >= plan.longFrom
-      ? plan.longCars
-      : plan.carLength;
 
   final engine = pool.where((AreaSpec s) => s.name == plan.engine).toList();
   final platforms =
@@ -84,13 +87,21 @@ StationLaid? layoutStation({
   ];
 
   // The building: a band one square deep across the tracks' end, of rooms
-  // two squares wide or more.
-  final bandCount = min(rooms.length, (wide + 2) ~/ 3);
+  // two squares wide or more. None on a grid whose track would then hold
+  // the engine and no car (a grid of four: the engine and a short car fill
+  // its track from edge to edge; agent's choice, 2026-12-12, so that every
+  // grid with the engine shows a train and not an engine alone).
+  final short =
+      engine.isNotEmpty && cars.isNotEmpty && len - 1 < 2 + plan.shortCar;
+  final bandCount = short ? 0 : min(rooms.length, (wide + 2) ~/ 3);
   final band = rooms.take(bandCount).toList();
   final depth = band.isEmpty ? 0 : 1;
   final run = len - depth; // The tracks' length.
-  // Two tracks only with the building across them (the empty one keeps
-  // the band's square in its line) and room for the island between.
+  // The train's track is two squares deep, its cars' two lanes; an empty
+  // track one (2026-12-12: a line of an empty track keeps only the band's
+  // square, and two such lines would want two people on one row).
+  // Two tracks only with the building across them and room for the island
+  // between and a platform outside each.
   final two = twoWanted && depth == 1 && wide >= 6;
   final island = wide >= 9 ? 2 : 1;
   final int trainAt;
@@ -98,33 +109,36 @@ StationLaid? layoutStation({
   // The track's place across the grid: off the edges, so that a platform
   // can stand on either side.
   if (two) {
-    final a = 1 + rnd.nextInt(wide - 3 - island);
-    final t1 = a;
-    final t2 = a + 1 + island;
+    final a = 1 + rnd.nextInt(wide - 4 - island);
     final onFirst = rnd.nextBool();
-    trainAt = onFirst ? t1 : t2;
-    emptyAt = onFirst ? t2 : t1;
+    trainAt = onFirst ? a : a + 1 + island;
+    emptyAt = onFirst ? a + 2 + island : a;
   } else {
-    trainAt = 1 + rnd.nextInt(wide - 2);
+    trainAt = 1 + rnd.nextInt(wide - 3);
     emptyAt = null;
   }
-  final tracks = <int>[trainAt, ?emptyAt]..sort();
+  final trackLines = <int>{trainAt, trainAt + 1, ?emptyAt};
 
   // The train as a terminus holds it: its last car at the buffer stops by
   // the building, the engine at the far end, its nose facing out along
-  // the open track (the board review of 2026-12-12: noses facing straight
-  // into the building's wall; the engine stood by the building from
-  // 2026-12-12, night, until then). The engine (two squares) is counted
-  // first, then the cars, as many as the track holds.
-  final carsOn = <AreaSpec>[];
+  // the open track (the board review of 2026-12-12). The engine (two
+  // squares long) is counted first, then the cars, long ones while the
+  // track holds them and one short one more where it has that much left.
+  final carsOn = <(AreaSpec, int)>[];
   var used = engine.isEmpty ? 0 : 2;
   for (final car in cars) {
-    if (used + carLength > run) break;
-    carsOn.add(car);
-    used += carLength;
+    final n = used + plan.carLength <= run
+        ? plan.carLength
+        : (used + plan.shortCar <= run ? plan.shortCar : 0);
+    if (n == 0) break;
+    carsOn.add((car, n));
+    used += n;
   }
   if (used == 0) return null;
-  final train = <AreaSpec>[...carsOn.reversed, ...engine];
+  final train = <(AreaSpec, int)>[
+    ...carsOn.reversed,
+    for (final e in engine) (e, 2),
+  ];
 
   // Across the grid: what stands at each line w (from the building's end
   // on): a track, a platform's or a yard's piece.
@@ -159,20 +173,25 @@ StationLaid? layoutStation({
       }
     }
   }
-  // The train and the empty track.
+  // The train on its two lanes, and the empty track.
   var l = depth;
-  for (final s in train) {
-    final n = s.name == plan.engine ? 2 : carLength;
+  for (final (s, n) in train) {
     for (var j = 0; j < n; j++, l++) {
       put(l, trainAt, s);
+      put(l, trainAt + 1, s);
     }
   }
-  // The engine's cab, then its nose, the train's last two squares.
-  final nose = engine.isEmpty ? null : at(l - 1, trainAt);
+  // The engine's nose on its front line, the train's last; the driver's
+  // seat on the first lane of its cab, the line behind.
+  final nose = engine.isEmpty
+      ? null
+      : <(int, int)>[at(l - 1, trainAt), at(l - 1, trainAt + 1)];
   final cab = engine.isEmpty ? null : at(l - 2, trainAt);
   for (; l < len; l++) {
-    final (r, k) = at(l, trainAt);
-    has[r][k] = false;
+    for (final w in <int>[trainAt, trainAt + 1]) {
+      final (r, k) = at(l, w);
+      has[r][k] = false;
+    }
   }
   if (emptyAt != null) {
     for (var l = depth; l < len; l++) {
@@ -183,19 +202,23 @@ StationLaid? layoutStation({
 
   // The stretches between the tracks and the edges: [from, to] across.
   final stretches = <(int, int)>[];
-  var w0 = 0;
-  for (final t in tracks) {
-    if (t > w0) stretches.add((w0, t - 1));
-    w0 = t + 1;
+  int? from0;
+  for (var w = 0; w <= wide; w++) {
+    final track = w == wide || trackLines.contains(w);
+    if (!track) {
+      from0 ??= w;
+    } else if (from0 != null) {
+      stretches.add((from0, w - 1));
+      from0 = null;
+    }
   }
-  if (w0 < wide) stretches.add((w0, wide - 1));
   // The yard's areas: the building's rooms the band left, then the yard
   // outdoors.
   final yard = <AreaSpec>[...rooms.skip(bandCount), ...yardOut];
   var nextPlatform = 0;
   for (final (from, to) in stretches) {
-    final touchesBefore = tracks.contains(from - 1);
-    final touchesAfter = tracks.contains(to + 1);
+    final touchesBefore = trackLines.contains(from - 1);
+    final touchesAfter = trackLines.contains(to + 1);
     final size = to - from + 1;
     // A platform along each track it touches: an island between two
     // tracks is one platform; an outer stretch has its platform by the
@@ -267,7 +290,7 @@ StationLaid? layoutStation({
     }
   }
   if (counts.values.any((int n) => n < 2)) return null;
-  return StationLaid(order, nose, cab);
+  return StationLaid(order, nose, cab, down: down);
 }
 
 /// The doors of a station's grid (GEN-100): every room of the building

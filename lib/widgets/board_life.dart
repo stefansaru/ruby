@@ -1,7 +1,7 @@
 /// The life of the board (owner, 2026-12-11, docs/ArtStyle.md section 11;
 /// docs/features/BoardLife.md): what moves on a board while a case is
 /// played, apart from the motions of APP-UX-020. Floats bob, flames
-/// flicker, calm waves drift on the water, train cars sway, ice glints, lamps breathe, smoke rises, small
+/// flicker, calm waves drift on the water, train cars bob, ice glints, lamps breathe, smoke rises, small
 /// creatures visit the plants outdoors, and now and then rain or snow falls
 /// on the areas in the open.
 ///
@@ -26,6 +26,7 @@ import '../engine/model.dart';
 import '../engine/objects.dart';
 import '../engine/wording.dart' show Mode;
 import 'grid_light.dart';
+import 'station_paint.dart' show StationPlan;
 
 /// Whether a board may come alive at all. The app turns it on when it
 /// starts (`main`); a test that does not leaves every board still, so that
@@ -183,50 +184,66 @@ int bobAt(int square, double? t) {
   return math.sin(2 * math.pi * t / bobPeriod + phase).round();
 }
 
-/// How long a train car takes to sway across and back, in seconds: slower
-/// than a float's bob ([bobPeriod]; owner, 2026-12-11: "the train area
-/// that is linear could bob, similar to how a boat bobs, perhaps
-/// gentler"; settled the same day: the whole cars sway at once). Slower
-/// since the second phone review of 2026-12-11 (4 s before; owner: "trains
-/// should have less bobbing").
-const double swayPeriod = 5.0;
+/// How long a train car takes to bob up and down once, in seconds: slower
+/// than a float's bob ([bobPeriod]; owner, 2026-12-12, on the cars two
+/// wide: "bob the cars slightly up and down, less intense as the boat/duck
+/// water bobbing"), as a train standing in a station with its engine
+/// running. A sway across the track, 5 s and 0.4 of an art pixel, from
+/// 2026-12-11 until the trains became stations (docs/History.md).
+const double trainBobPeriod = 3.6;
 
-/// How far a car sways at most, in art pixels: 0.4 since the second phone
-/// review of 2026-12-11 (owner: "trains should have less bobbing"; a whole
-/// pixel before, which read as bobbing).
-const double swayReach = 0.4;
+/// How far a car bobs at most, in device pixels: one, less than the art
+/// pixel a float bobs ([bobAt]), on every screen (APP-UX-020: whole device
+/// pixels).
+const int trainBobReach = 1;
 
-/// How far one car's sway lags the car before it, in radians: a little
-/// out of step, as cars on one track are.
-const double swayLag = 0.7;
+/// How far one car's bob lags the car before it, in radians: a little out
+/// of step, as the cars of a train are.
+const double trainBobLag = 0.9;
 
-/// The cars of a train that sway, by area index, each with its place
-/// along the train from 0. Empty since 2026-12-12: the three trains are
-/// stations (GEN-100), and a train standing at its platform does not sway.
-/// The sway (the owner, 2026-12-11: "trains should have less bobbing")
-/// stays for a train that runs again.
-Map<int, int> trainCars(CaseDef c, int gridIndex) => const <int, int>{};
+/// The cars of a station's train on grid [gridIndex] of [c] (GEN-100), by
+/// area index (the engine too), each with its place along the train from
+/// 0. Empty on any other place.
+Map<int, int> trainCars(CaseDef c, int gridIndex) {
+  final station = StationPlan.of(c, gridIndex);
+  if (station == null) return const <int, int>{};
+  final at = <int, int>{};
+  for (final i in station.carCells) {
+    final x = c.cells[i];
+    final along = station.down ? x.row : x.col;
+    final was = at[x.area];
+    if (was == null || along < was) at[x.area] = along;
+  }
+  final order = at.keys.toList()
+    ..sort((int a, int b) => at[a]!.compareTo(at[b]!));
+  return <int, int>{for (var n = 0; n < order.length; n++) order[n]: n};
+}
 
-/// How far car number [car] of a train has swayed at [t], in art pixels
-/// across the track: a smooth sine of [swayPeriod], at most [swayReach],
-/// each car [swayLag] behind the one before. Still: 0.
-double swayAt(int car, double? t) => t == null
+/// How far car number [car] of a train is lifted at [t], in device pixels:
+/// -1, 0 or 1, a sine of [trainBobPeriod], each car [trainBobLag] behind
+/// the one before. Still: 0.
+int trainBobAt(int car, double? t) => t == null
     ? 0
-    : swayReach * math.sin(2 * math.pi * t / swayPeriod - car * swayLag);
+    : (trainBobReach *
+              math.sin(2 * math.pi * t / trainBobPeriod - car * trainBobLag))
+          .round();
 
-/// The sway of every car of grid [gridIndex] of [c] at [t], by area, in
-/// art pixels: across the train (up and down when it runs along the
-/// rows). Empty when still or not a train: the outdoors beside the cars
-/// (the platform, the field) never sways.
-Map<int, Offset> swayOf(CaseDef c, int gridIndex, double? t) {
+/// The bob of every car of grid [gridIndex] of [c] at [t], by area, in
+/// logical pixels on a screen of [dpr] device pixels to one: straight up
+/// and down whichever way the track runs. Empty when still or not a train:
+/// the platforms beside the cars, and everything on them, never bob.
+Map<int, Offset> trainBobOf(
+  CaseDef c,
+  int gridIndex,
+  double? t, {
+  double dpr = 1,
+}) {
   if (t == null) return const <int, Offset>{};
   final cars = trainCars(c, gridIndex);
   if (cars.isEmpty) return const <int, Offset>{};
-  final grid = c.grids[gridIndex];
-  final alongRows = grid.cols >= grid.rows;
   return <int, Offset>{
     for (final MapEntry(key: area, value: n) in cars.entries)
-      area: alongRows ? Offset(0, swayAt(n, t)) : Offset(swayAt(n, t), 0),
+      area: Offset(0, -trainBobAt(n, t) / dpr),
   };
 }
 
@@ -734,7 +751,7 @@ CritterAt _at(LifeSpot s, int frame, Offset foot, bool flip, double alpha) => (
 /// What on one case moves at all, and so how often its board is drawn
 /// again: 40 ms while weather, a creature, a flame or falling water may
 /// move (their frames are 80 to 200 ms), 100 ms for the slow ones (a bob,
-/// the waves, a glint, a breath, smoke, a train's sway), never for a board with nothing that moves. The
+/// the waves, a glint, a breath, smoke, a train's bob), never for a board with nothing that moves. The
 /// shortest step keeps the repaints of a still-looking board to what its
 /// life needs (performance: a board of 12 x 12 on a low-end phone).
 Duration? lifeStep(CaseDef c, Mode mode) {
