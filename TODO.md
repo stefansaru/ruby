@@ -2070,3 +2070,6 @@ in docs/History.md). Every item named here says what is left.
     the board is drawn with the objects (after the rows above it, before the rows below it); a
     long object that may not rise covers the wall at its back up to its far edge.
     `test/widgets/wall_order_test.dart`; docs/ArtStyle.md 9; output/scratch/more57/.
+- Owner 2026-12-12: "go ahead with the findings please provide multiple choice questions":
+  fix the 41 "to fix" findings of output/audit_2026-12-12/audit_report.md; the 40 "needs the
+  owner" ones asked as multiple choice, the answers recorded here.
