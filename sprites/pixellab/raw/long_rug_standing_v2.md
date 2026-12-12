@@ -24,8 +24,10 @@ casts_shadow: no
 blank_top: no
 contains: ["red field with cream diamond pattern", "cream border", "fringes"]
 contains_other_kinds: []
-issues: ["small for its canvas (54x163 in 192)"]
+issues: ["small for its canvas (54x163 in 192) (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: "owner 2026-12-12 (second review, on the earlier set): not OK: v2 (v2 appears transparent.)"
 ---
 A runner with a busy cream lozenge pattern on red, a cream border and fringed ends, running down the column. Fully opaque (the earlier v2 the owner found transparent is fixed).
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: within the rules: 54 px wide and 163 of 192 px long, with a margin like the other rugs.

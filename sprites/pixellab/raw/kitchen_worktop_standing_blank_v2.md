@@ -24,9 +24,11 @@ casts_shadow: yes
 blank_top: yes, blank variant
 contains: ["wooden worktop", "cream cupboard doors and drawer at the bottom end"]
 contains_other_kinds: []
-issues: ["no sink or hob (blank variant)"]
+issues: ["no sink or hob (blank variant) (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: ""
 ---
 
 A plain mid-brown wooden worktop running down a column with a cream cupboard front on its short end.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: it is the blank variant: no sink or hob on purpose.

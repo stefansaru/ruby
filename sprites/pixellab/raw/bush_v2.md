@@ -24,8 +24,10 @@ casts_shadow: yes
 blank_top: no
 contains: ["green leaves", "blue berry clusters"]
 contains_other_kinds: []
-issues: ["berries are blue, not red as the prompt asks"]
+issues: []
 status: draft
 review: ""
 ---
 A lower, lighter green leafy mound with clusters of blue berries (a blueberry bush). Fine as a bush, but not the red-berried holly look of the prompt.
+
+Fix round 7 (2026-12-12, minor list): the blue berries recoloured red, shade for shade (Pillow), as the prompt asks; the leaves kept as they were. The old picture is replaced/bush_v2_r7.png.

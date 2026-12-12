@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: n/a
 blank_top: no
-contains: [reindeer face, antlers, spots, red and green collar]
+contains: ["fawn deer head", "antlers", "bare neck"]
 contains_other_kinds: []
-issues: [a festive collar at the neck (the negative says no scarf)]
+issues: []
 status: draft
 review: ""
 ---
 
 A soft fawn reindeer head with small antlers, pale spots like a young deer, a pink nose and a red and green festive collar at the bottom; the negative asks for no scarf.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the festive collar at the neck; the bare neck of the deer in plain fur, ending cleanly at the bottom; keep the head exactly as it is"); the rest of the drawing kept. The old picture is replaced/vixen_v1_r7.png.

@@ -24,9 +24,11 @@ casts_shadow: no
 blank_top: no
 contains: [grey concrete, faint marks]
 contains_other_kinds: []
-issues: [the faint marks repeat in a visible grid pattern]
+issues: []
 status: draft
 review: ""
 ---
 
 A mid-grey concrete tile with faint darker scratch marks and specks; the marks form a visible repeating pattern.
+
+Fix round 7 (2026-12-12, minor list): the darker marks that showed as a grid when tiled painted over in the base grey, with a sparse speckle of the next shade (Pillow); checked tiled 3 x 3. The old picture is replaced/concrete_v1_r7.png.

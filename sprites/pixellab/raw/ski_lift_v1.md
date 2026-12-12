@@ -25,7 +25,7 @@ casts_shadow: yes
 blank_top: no
 contains: [green steel pylon, arm, hanger, one empty chair with a safety bar]
 contains_other_kinds: []
-issues: ["no cable drawn: the chair hangs from the pylon arm itself", "open frame of the chair and hanger (by nature, about 16% enclosed)"]
+issues: ["no cable drawn: the chair hangs from the pylon arm itself (disputed and kept, fix round 7, 2026-12-12)", "open frame of the chair and hanger (by nature, about 16% enclosed) (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: "owner 2026-12-12 (review 2): ski_lift (should perhaps animate)"
 prompt: chairlift pylon with a hanging chair
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A slim dark green pole with a crossbar at the top and an arm on the right from which a single empty chair with a pink-purple frame hangs. Rises above its square as a tall kind. First drawing of a set with eight frames of the chair swinging.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: a cable would run off the square on both sides; the chair hanging from the pylon arm reads as a ski lift at board size, and the open chair frame is open by nature.

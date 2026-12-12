@@ -25,7 +25,7 @@ casts_shadow: yes
 blank_top: no
 contains: [two rails, ten rungs, rope lashings]
 contains_other_kinds: []
-issues: ["open between rungs (by nature, about 27%)"]
+issues: ["open between rungs (by nature, about 27%) (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: ""
 prompt: "wooden ladder lying flat on the ground: two long rails with rungs between them, standing down a column: the rails running from top to bottom, rungs across, three squares long"
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A slimmer dark wooden ladder with ten rungs and rope lashings at two joints, straight down the column.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: the space between the rungs is open by nature (8b fault 5 allows rails and gaps).

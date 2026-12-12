@@ -25,7 +25,7 @@ casts_shadow: no
 blank_top: no
 contains: [plank deck, posts, rails on both sides, support blocks]
 contains_other_kinds: []
-issues: ["gaps between rails and posts are open (by nature, about 6%)"]
+issues: ["gaps between rails and posts are open (by nature, about 6%) (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: ""
 prompt: "wooden footbridge: planks with a handrail on both sides, lying across: its long front side facing the viewer, its length running left to right, three squares long"
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A plank footbridge lying across three squares, its deck of planks running front to back, square posts with two rails on the far and near sides and two short support blocks under it. No water or banks drawn.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: the gaps between rails and posts are open by nature (8b fault 5 allows rails and gaps).

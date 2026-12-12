@@ -24,9 +24,10 @@ casts_shadow: yes
 blank_top: no
 contains: [light green rounded bush, five pink blooms with yellow hearts]
 contains_other_kinds: []
-issues: 
-  - "five blooms, not four (fault 7, minor)"
+issues: ["five blooms, not four (fault 7, minor) (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 ---
 
 A low, wide rounded bush in light green with five pink flowers with yellow hearts, darker shading at the bottom. Four were asked for.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: as v1: five blooms read as the same flower bush.

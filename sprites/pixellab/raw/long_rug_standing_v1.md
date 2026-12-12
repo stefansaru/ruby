@@ -24,8 +24,10 @@ casts_shadow: no
 blank_top: no
 contains: ["deep red field", "cream patterned border", "fringes top and bottom"]
 contains_other_kinds: []
-issues: ["small for its canvas (52x166 in 192)"]
+issues: ["small for its canvas (52x166 in 192) (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: "owner 2026-12-12 (second review, on the earlier set): not OK: v2 (v2 appears transparent.)"
 ---
 A narrow red runner with a cream and gold patterned border and fringe at both ends, flat on the floor, running from top to bottom. No holes.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: within the rules: at most 64 px wide (52) and 166 of 192 px long, 86% of its three squares, with a margin like the other rugs.

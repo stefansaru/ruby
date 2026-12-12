@@ -25,7 +25,7 @@ casts_shadow: yes
 blank_top: no
 contains: [brown steel pylon, crossbar with pulleys, hanger, one chair with a red seat]
 contains_other_kinds: []
-issues: ["open frame of the chair and hanger (by nature, about 20% enclosed)"]
+issues: ["open frame of the chair and hanger (by nature, about 20% enclosed) (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: "owner 2026-12-12 (review 2): ski_lift (should perhaps animate)"
 prompt: chairlift pylon with a hanging chair
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A rusty brown pylon with a wide crossbar carrying pulleys at both ends, a single chair with a red seat hanging from the right. Tall kind; eight frames of the chair swinging exist.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: the open frame of the chair and hanger is open by nature (8b fault 5 allows rails and gaps).

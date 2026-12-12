@@ -24,9 +24,11 @@ casts_shadow: yes
 blank_top: no
 contains: ["teal-green metal body", "two doors", vents, handles]
 contains_other_kinds: []
-issues: ["teal-green rather than blue-grey"]
+issues: ["teal-green rather than blue-grey (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: ""
 ---
 
 The same two-door locker as v1 in teal green.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: the colour is not a rule fault; a teal locker reads as a locker.

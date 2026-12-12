@@ -24,9 +24,11 @@ casts_shadow: yes
 blank_top: yes, props variant
 contains: ["dark wood counter", "row of brass taps", "drip tray", "panelled end", "brass foot rail"]
 contains_other_kinds: []
-issues: ["a long row of about seven taps: busy for a one-telling-part top"]
+issues: ["a long row of about seven taps: busy for a one-telling-part top (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: ""
 ---
 
 A dark-wood bar counter running down a column with a long row of brass taps along its left half, a small tray, a panelled end at the bottom and a brass rail on the right. No stools.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: the row of taps is one telling part (the bar's taps), not a crowd of different props.

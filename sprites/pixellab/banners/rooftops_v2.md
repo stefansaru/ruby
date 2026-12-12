@@ -24,9 +24,11 @@ casts_shadow: n/a
 blank_top: no
 contains: ["red tiled roofs", chimneys, "dormer windows", "black cat"]
 contains_other_kinds: []
-issues: ["no TV aerial (asked by the prompt)"]
+issues: ["no TV aerial (asked by the prompt) (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: ""
 ---
 
 Red tiled roofs and blue-grey gables fill the lower half under a pale cyan sky; brick chimneys and white dormer windows, a black cat on the left roof.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: a missing detail of the banner prompt, not a rule fault.

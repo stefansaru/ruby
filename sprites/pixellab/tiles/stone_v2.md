@@ -24,9 +24,11 @@ casts_shadow: no
 blank_top: no
 contains: ["grey square slabs", "dark joints"]
 contains_other_kinds: []
-issues: ["almost identical to stone_v1"]
+issues: ["almost identical to stone_v1 (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: ""
 ---
 
 The same grid of grey slabs as v1 with tiny differences in the joints.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: near-identical variants of a floor are harmless; pick one when the floors are installed.

@@ -24,9 +24,11 @@ casts_shadow: yes
 blank_top: no
 contains: ["white basin with tap", "grey marble top", "white cupboard doors"]
 contains_other_kinds: []
-issues: ["no tall mirror (asked by the prompt)"]
+issues: ["no tall mirror (asked by the prompt) (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: ""
 ---
 
 A white bathroom vanity running down a column: a basin with a chrome tap at the top of a grey marble strip, and a white two-door cupboard front on the short end at the bottom.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: in the front-on 3/4 camera a tall mirror on a unit running down a column would stand along its side and be seen edge-on; the owner's note on it was that it should stand down a column, which it now does.

@@ -24,8 +24,10 @@ casts_shadow: yes
 blank_top: no
 contains: ["wooden rack rails and posts", "red, blue and orange skis", "ski poles", "a little snow at the base"]
 contains_other_kinds: []
-issues: ["a touch of snow drawn at its base"]
+issues: ["a touch of snow drawn at its base (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: ""
 ---
 A low wooden rack of rails between posts with colourful skis and poles leaning upright in it, lying across two squares. A thin line of snow sits at its foot.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: the touch of snow lies on the rack's own base, not on ground under it.

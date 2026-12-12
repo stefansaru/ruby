@@ -24,9 +24,10 @@ casts_shadow: yes
 blank_top: no
 contains: [light green rounded bush, five pink blooms with yellow hearts]
 contains_other_kinds: []
-issues: 
-  - "five blooms, not four (fault 7, minor)"
+issues: ["five blooms, not four (fault 7, minor) (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 ---
 
 A low, rounded light-green bush with a dark outline, set with five pink five-petal flowers with yellow hearts. The prompt asked for four blooms.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: the count of blooms changes nothing a player reads; the count rule (8b fault 7) is for parts that make the kind (oars, a straight worktop).

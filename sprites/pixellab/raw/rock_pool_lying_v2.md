@@ -25,7 +25,7 @@ casts_shadow: no
 blank_top: no
 contains: [grey boulders, blue water, starfish, seaweed, small crab or fish, pebbles]
 contains_other_kinds: []
-issues: [loose pebbles scattered outside the ring]
+issues: ["loose pebbles scattered outside the ring (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: ""
 prompt: "rock pool: grey rocks ringing a pool of clear blue water with a starfish, lying across: its long front side facing the viewer, its length running left to right, two squares long"
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A similar ring of boulders around blue water with a red starfish, seaweed and a small green creature, a few pebbles lying outside the ring.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: the small stones at the bottom touch the ring and read as its stones, not loose pebbles.

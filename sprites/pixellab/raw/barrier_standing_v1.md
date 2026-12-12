@@ -24,8 +24,10 @@ casts_shadow: yes
 blank_top: no
 contains: ["red-white striped pole", "two brown posts with brackets", "metal foot plate"]
 contains_other_kinds: []
-issues: ["small for its canvas: 32x164 in 192, barely one column wide"]
+issues: ["small for its canvas: 32x164 in 192, barely one column wide (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: ""
 ---
 A thin red and white diagonal-striped pole runs from top to bottom between a post with brackets at its upper end and a post on a metal base plate at the bottom. Seen from above, running down three squares.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: a standing drawing may be at most 64 px wide, so a thin barrier 32 px wide is right; it runs 164 px down its column.

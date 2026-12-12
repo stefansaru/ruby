@@ -24,9 +24,11 @@ casts_shadow: n/a
 blank_top: no
 contains: [tall white pot, gold bands, spout, handle, lid]
 contains_other_kinds: []
-issues: ["tall and narrow with gold trim: reads as a coffee pot more than a teapot"]
+issues: ["tall and narrow with gold trim: reads as a coffee pot more than a teapot (disputed and kept, fix round 7, 2026-12-12)"]
 status: draft
 review: ""
 ---
 
 A tall white porcelain pot with gold bands, a long curved spout at the left and a gold handle at the right.
+
+Fix round 7 (2026-12-12, minor list): disputed, kept as it is: a matter of shape, not a rule fault: it has a teapot's curved spout, lid and handle; v1 is the round teapot if the owner prefers it.
