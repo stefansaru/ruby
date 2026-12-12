@@ -77,7 +77,7 @@ void main() {
       contains(isNotNull),
     );
     for (final layout in const <Layout>[
-      TrainLayout(),
+      StationLayout(),
       Waterside(water: 'Canal'),
     ]) {
       final cfg = GenConfig(

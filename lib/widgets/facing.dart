@@ -44,10 +44,6 @@ const Map<String, Back> drawnBacks = <String, Back>{
   // its stools at the right.
   'wide/bar_counter_v1': Back.left,
   'wide/bar_counter_v2': Back.left,
-  // Drawn on 2026-12-04 (input/new20): standing, the front window at the
-  // left; lying, at the top.
-  'wide/control_console_v1': Back.left,
-  'wide/control_console_v2': Back.left,
   // Drawn on 2026-12-03 (docs/Art.md 12.27): standing, the window at the
   // left; lying, at the top. A window seat turns its window to the outer
   // wall its place has ([windowSeatFacing], GEN-080), not to the nearer

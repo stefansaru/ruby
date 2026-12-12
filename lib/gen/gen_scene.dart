@@ -14,6 +14,7 @@ import '../engine/story.dart' show detectiveFinds;
 import 'gen_check.dart' show dryPier, narrowLine;
 import 'gen_config.dart';
 import 'gen_layout.dart';
+import 'gen_station.dart';
 
 const List<(String, String)> _names = <(String, String)>[
   ('Anna', 'Adam'), ('Bea', 'Ben'), ('Cora', 'Carl'), ('Dana', 'Dan'),
@@ -297,6 +298,59 @@ bool _waterTouches(
   return false;
 }
 
+/// Whether every line across of grid [d] not [taken] keeps a square a
+/// person can stand on in the lines after [line] ([_drawPlacement]).
+bool _ahead(CaseDef c, GridDef d, bool byRow, int line, List<bool> taken) {
+  final lines = byRow ? d.rows : d.cols;
+  for (var i = 0; i < taken.length; i++) {
+    if (taken[i]) continue;
+    var any = false;
+    for (var l = line + 1; l < lines && !any; l++) {
+      final cell = byRow ? d.cellAt[l][i] : d.cellAt[i][l];
+      any = cell >= 0 && c.canOccupy(cell);
+    }
+    if (!any) return false;
+  }
+  return true;
+}
+
+/// Whether a grid of [c] cannot hold one person in each row and column
+/// (as many as its shorter side): no set of open squares, one a row and
+/// one a column, as large as that (GEN-100: an empty track leaves its line
+/// one square, a car's things may close another). A matching of rows to
+/// columns over the squares a person can stand on.
+bool _deadLine(CaseDef c) {
+  for (var g = 0; g < c.grids.length; g++) {
+    final grid = c.grids[g];
+    bool open(int r, int k) {
+      final i = grid.cellAt[r][k];
+      if (i < 0) return false;
+      final kind = c.cells[i].kind;
+      return kind < 0 || c.kinds[kind].canOccupy;
+    }
+
+    final colOf = List<int>.filled(grid.cols, -1);
+    bool augment(int r, List<bool> seen) {
+      for (var k = 0; k < grid.cols; k++) {
+        if (!open(r, k) || seen[k]) continue;
+        seen[k] = true;
+        if (colOf[k] < 0 || augment(colOf[k], seen)) {
+          colOf[k] = r;
+          return true;
+        }
+      }
+      return false;
+    }
+
+    var matched = 0;
+    for (var r = 0; r < grid.rows; r++) {
+      if (augment(r, List<bool>.filled(grid.cols, false))) matched++;
+    }
+    if (matched < min(grid.rows, grid.cols)) return true;
+  }
+  return false;
+}
+
 /// The English name of the lost thing of a Detective case with the id
 /// [id]: the find `findOf` gives it, by the id's last number (GEN-059).
 String detectiveFindOfId(String id) {
@@ -328,6 +382,9 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       : areaPool.where((AreaSpec s) => s.name == streamName).firstOrNull;
   if (streamSpec != null) areaPool.remove(streamSpec);
   var streamLaid = false;
+  // A station's engine on each grid that has it (GEN-100): its nose's
+  // square and its cab's.
+  final noses = <int, ((int, int), (int, int))>{};
 
   final grids = <GridDef>[];
   final areas = <AreaDef>[];
@@ -343,7 +400,9 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       rows,
       (_) => List<bool>.filled(cols, true),
     );
-    if (cfg.irregular) {
+    // A station keeps its grid whole: its own missing squares are its
+    // empty tracks (GEN-100), and a cut corner would read as one.
+    if (cfg.irregular && layout is! StationLayout) {
       final corners = <int>[0, 1, 2, 3]..shuffle(rnd);
       for (final corner in corners.take(2)) {
         final cut = 1 + rnd.nextInt(2);
@@ -522,8 +581,8 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         if (streamed != null) streamLaid = true;
         wanted = laid.length;
         if (!take(laid)) return null;
-      case TrainLayout():
-        final laid = layoutTrain(
+      case StationLayout():
+        final laid = layoutStation(
           plan: plan,
           areaOf: areaOf,
           has: has,
@@ -532,8 +591,9 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
           rnd: rnd,
         );
         if (laid == null) return null;
-        wanted = laid.length;
-        if (!take(laid)) return null;
+        if (laid.nose case final (int, int) at) noses[g] = (at, laid.cab!);
+        wanted = laid.specs.length;
+        if (!take(laid.specs)) return null;
       case Waterside():
         final laid = layoutWaterside(
           plan: plan,
@@ -612,21 +672,76 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     );
     for (var a = 0; a < wanted; a++) {
       final spec = areaSpecs[first + a];
-      final mine = <(int, int)>[
+      // A station's engine holds its nose on its front square and the
+      // driver's seat on its cab, nothing else (GEN-100).
+      if (layout is StationLayout && spec.name == layout.engine) {
+        final at = noses[g];
+        if (at == null) return null;
+        for (final ((int r, int k), String name) in <((int, int), String)>[
+          (at.$1, layout.nose),
+          (at.$2, layout.cab),
+        ]) {
+          final kind = setting.kinds.firstWhere((KindSpec x) => x.name == name);
+          var index = usedKinds.indexOf(kind);
+          if (index < 0) {
+            index = usedKinds.length;
+            usedKinds.add(kind);
+          }
+          kindAt[r][k] = index;
+        }
+        continue;
+      }
+      final drawnOrder = <(int, int)>[
         for (var r = 0; r < rows; r++)
           for (var k = 0; k < cols; k++)
             if (areaOf[r][k] == first + a) (r, k),
       ]..shuffle(rnd);
+      // A station's room lays its things by the cars first, keeping bare
+      // its squares by the platforms (for its door) and, last of all, by
+      // an empty track, whose line has no other square (GEN-100). No
+      // random call: the drawn order, sorted by that rank.
+      int rank((int, int) p) {
+        var best = 1;
+        for (final (dr, dk) in steps) {
+          final rr = p.$1 + dr;
+          final kk = p.$2 + dk;
+          if (rr < 0 || kk < 0 || rr >= rows || kk >= cols) continue;
+          if (!has[rr][kk]) return 2;
+          final s = areaSpecs[areaOf[rr][kk]];
+          if (s.indoor &&
+              !(layout as StationLayout).building.contains(s.name)) {
+            best = 0;
+          }
+        }
+        return best;
+      }
+
+      final mine =
+          layout is StationLayout && layout.building.contains(spec.name)
+          ? <(int, int)>[
+              for (var r = 0; r < 3; r++)
+                ...drawnOrder.where(((int, int) p) => rank(p) == r),
+            ]
+          : drawnOrder;
       final listed = setting.kinds.where(spec.allows).toList()..shuffle(rnd);
       if (listed.isEmpty) continue;
       final target = (mine.length * (0.2 + rnd.nextDouble() * 0.15)).round();
       // A long or cornered object may take a small area past its target:
       // two squares from an area of four, three from an area of eight. A
       // three-square bench in a room of five would leave nowhere to stand.
-      final most = max(
-        max(1, target),
-        mine.length >= 8 ? 3 : (mine.length >= 4 ? 2 : 1),
-      );
+      // A car of a station, one square wide, may be filled from end to end
+      // by what it is (a bunk, a seat pair table; GEN-100) so long as one
+      // square still holds a person.
+      final car =
+          layout is StationLayout &&
+          spec.indoor &&
+          !layout.building.contains(spec.name);
+      final most = car
+          ? mine.length
+          : max(
+              max(1, target),
+              mine.length >= 8 ? 3 : (mine.length >= 4 ? 2 : 1),
+            );
       var placed = 0;
       // The landmarks this area already has: one of each at most (GEN-045).
       final standing = <KindSpec>{};
@@ -1027,6 +1142,14 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
           if ((held[kind] ?? 0) < kindsPerRoom) return null;
         }
       }
+      // A car keeps a square for a person (GEN-100): bare, or a seat.
+      if (car &&
+          mine.every(
+            ((int, int) p) =>
+                kindAt[p.$1][p.$2] >= 0 && !usedKinds[kindAt[p.$1][p.$2]].sit,
+          )) {
+        return null;
+      }
     }
 
     final cellAt = List<List<int>>.generate(
@@ -1156,10 +1279,14 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       for (final s in areaSpecs) s.indoor || s.name == town?.spine,
     ];
     final spine = layout is House ? layout.spine : null;
-    // A train's door outside: from a car that is not the Engine, onto the
-    // Platform and nothing else (GEN-092).
-    final train = layout is TrainLayout ? layout : null;
     for (var g = 0; g < grids.length; g++) {
+      // A station has doors of its own (GEN-100).
+      if (layout is StationLayout) {
+        final doors = stationDoors(scene, g, areaSpecs, layout, rnd);
+        if (doors == null) return null;
+        planned.addAll(doors);
+        continue;
+      }
       // A grid of a town with no street of its own (the Stable, whose
       // blocks have none; the Ship's Lower Deck) has its doors as a house
       // has them: the rooms joined as a tree, one door outside (night of
@@ -1177,14 +1304,7 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         indoor,
         spine,
         rnd,
-        exitFrom: train == null
-            ? null
-            : (int a) => scene.areas[a].name != train.engine,
-        exitTo: street
-            ? (int a) => false
-            : train == null
-            ? null
-            : (int a) => scene.areas[a].name == train.platform,
+        exitTo: street ? (int a) => false : null,
         chain: !street,
       );
       if (doors == null) return null;
@@ -1197,7 +1317,12 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
     for (final o in _drawOpenings(scene, areaSpecs, rnd, planned: planned))
       o.withClosed(doorClosed(scene.id, o.cell, o.side)),
   ];
-  final solution = _drawPlacement(scene, rnd);
+  // Every line of a station's grid that must hold a person keeps a square
+  // one can stand on (GEN-100): an empty track leaves its line one square,
+  // and a search for a placement where a line has none would run on and
+  // on. No random call: such a scene is no scene.
+  if (layout is StationLayout && _deadLine(scene)) return null;
+  final solution = _drawPlacement(scene, rnd, prune: layout is StationLayout);
   if (solution == null) return null;
   return CaseDef(
     id: scene.id,
@@ -1518,7 +1643,7 @@ bool _seatBarred(CaseDef c, List<int> pos) {
 
 /// One person per row and column on squares that can hold a person, the
 /// silent piece alone with exactly one suspect.
-List<int>? _drawPlacement(CaseDef c, Random rnd) {
+List<int>? _drawPlacement(CaseDef c, Random rnd, {bool prune = false}) {
   final n = c.people.length;
   for (var attempt = 0; attempt < 300; attempt++) {
     final who = List<int>.generate(n, (int p) => p)..shuffle(rnd);
@@ -1541,7 +1666,15 @@ List<int>? _drawPlacement(CaseDef c, Random rnd) {
           if (cell < 0 || !c.canOccupy(cell)) continue;
           taken[i] = true;
           chosen[line] = cell;
-          if (fill(line + 1)) return true;
+          // A station (GEN-100, [prune]) looks ahead: every line across
+          // still free keeps an open square in the lines left, or this
+          // choice is not followed. An empty track leaves its line one
+          // square, and the search would otherwise try every order of the
+          // other lines before it found that out. No random call.
+          if ((!prune || lines != across || _ahead(c, d, byRow, line, taken)) &&
+              fill(line + 1)) {
+            return true;
+          }
           taken[i] = false;
         }
         return false;

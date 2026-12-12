@@ -1308,6 +1308,8 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'fotelu maszynisty',
   ),
+  // The train station (GEN-100, 2026-12-12): agent drafts.
+  'train nose': Thing(G.n, 'czoło pociągu', 'czoła pociągu', 'czoło pociągu'),
   'control console': Thing(
     G.f,
     'konsola sterownicza',

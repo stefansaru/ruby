@@ -20,8 +20,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/scheduler.dart';
 
-import '../data/christmas.dart' show findSetting, floorOf;
-import '../data/layout.dart' show TrainLayout;
+import '../data/christmas.dart' show floorOf;
 import '../data/settings.dart' show lightKinds;
 import '../engine/model.dart';
 import '../engine/objects.dart';
@@ -201,34 +200,12 @@ const double swayReach = 0.4;
 /// out of step, as cars on one track are.
 const double swayLag = 0.7;
 
-/// The cars of a train (a place laid out as a [TrainLayout], GEN-092: the
-/// Train, the Snow Train, the Steam Train), by area index, each with its
-/// place along the train from 0: the areas indoors of the place on grid
-/// [gridIndex], ordered along the grid's longer side. Empty for any other
-/// place.
-Map<int, int> trainCars(CaseDef c, int gridIndex) {
-  final setting = findSetting(c.setting);
-  if (setting == null || setting.layout is! TrainLayout) {
-    return const <int, int>{};
-  }
-  final indoor = <String, bool>{
-    for (final a in setting.areas) a.name: a.indoor,
-    for (final a in setting.awaitedAreas) a.name: a.indoor,
-  };
-  final grid = c.grids[gridIndex];
-  final alongRows = grid.cols >= grid.rows;
-  final first = <int, int>{};
-  for (final x in c.cells) {
-    if (x.grid != gridIndex || !(indoor[c.areas[x.area].name] ?? false)) {
-      continue;
-    }
-    final along = alongRows ? x.col : x.row;
-    first[x.area] = math.min(first[x.area] ?? along, along);
-  }
-  final cars = first.keys.toList()
-    ..sort((int a, int b) => first[a]!.compareTo(first[b]!));
-  return <int, int>{for (var i = 0; i < cars.length; i++) cars[i]: i};
-}
+/// The cars of a train that sway, by area index, each with its place
+/// along the train from 0. Empty since 2026-12-12: the three trains are
+/// stations (GEN-100), and a train standing at its platform does not sway.
+/// The sway (the owner, 2026-12-11: "trains should have less bobbing")
+/// stays for a train that runs again.
+Map<int, int> trainCars(CaseDef c, int gridIndex) => const <int, int>{};
 
 /// How far car number [car] of a train has swayed at [t], in art pixels
 /// across the track: a smooth sine of [swayPeriod], at most [swayReach],

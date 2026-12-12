@@ -551,6 +551,30 @@ class Art {
     return image == null ? null : LongArt(image, way.turns, name: first);
   }
 
+  /// The drawing of the engine's nose on [cell] of [c] (GEN-100): the one
+  /// that heads away from its cab, the other square of its engine
+  /// (`objects/train_nose_n` heads up, `_s` down, `_e` right, `_w` left),
+  /// the period's own where the place has one (the steam front of the
+  /// Steam Train, the snowy one of the Snow Train). Null when not drawn.
+  ui.Image? trainNose(CaseDef c, int cell) =>
+      inPeriod(trainNoseName(c, cell), periodOf(c.setting));
+
+  /// The name of the drawing [trainNose] shows.
+  static String trainNoseName(CaseDef c, int cell) {
+    final x = c.cells[cell];
+    var way = 'n';
+    for (final (side, name) in const <(Side, String)>[
+      (Side.south, 'n'),
+      (Side.north, 's'),
+      (Side.west, 'e'),
+      (Side.east, 'w'),
+    ]) {
+      final n = c.neighbor(cell, side);
+      if (n >= 0 && c.cells[n].area == x.area) way = name;
+    }
+    return 'objects/train_nose_$way';
+  }
+
   /// The name of the drawing [plankBridge] shows.
   String plankBridgeName(CaseDef c, int cell) {
     final x = c.cells[cell];

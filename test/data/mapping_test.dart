@@ -91,11 +91,15 @@ void main() {
       expect(areasOf('skeleton'), <String>{'Dino Room'});
       // A lamp only blocks a square where it is a lamp post (input/problem5).
       // The train's Platform since the night of 2026-12-10 (GEN-092).
+      // The station's platforms and forecourt since 2026-12-12 (GEN-100).
       expect(areasOf('street lamp'), <String>{
         'Street',
         'Square',
         'Park',
-        'Platform',
+        'Platform 1',
+        'Platform 2',
+        'Platform 3',
+        'Forecourt',
       });
       expect(areasOf('suitcase'), isNotEmpty);
       for (final s in settings) {
@@ -125,7 +129,7 @@ void main() {
       // tins); the owner: "Remove now, new drawings later". A Bank or a
       // Library gets them back when their own drawings come.
       const food = <String>{
-        'Kitchen', 'Cafe', 'Canteen', 'Dining Car', 'Galley', 'Bar', //
+        'Kitchen', 'Cafe', 'Canteen', 'Galley', 'Bar', //
         'Bakery', 'Inn', 'Pantry',
         // The places of 2026-12-02 (GEN-061): shops and rooms that serve food.
         'Chocolate Shop', 'Coffee House', 'Bistro', 'Cafe Room', //
@@ -147,8 +151,10 @@ void main() {
               for (final a in s.areas)
                 if (a.allows(k)) a.name,
       };
+      // And the station's Ticket Hall, whose counter sells tickets over a
+      // till as a shop's does (GEN-100, 2026-12-12).
       expect(
-        food.containsAll(rooms('sales counter')),
+        <String>{...food, 'Ticket Hall'}.containsAll(rooms('sales counter')),
         isTrue,
         reason: '${rooms('sales counter')}',
       );
@@ -174,10 +180,12 @@ void main() {
       // all"); the Chocolate Shop and the Coffee House lost the bread
       // counter (owner, problems 82 to 84). The Canteens took the serving
       // counter in its place when it was drawn (input/new26, 2026-12-05).
+      // The station's Ticket Hall sells tickets over it (GEN-100,
+      // 2026-12-12); the bar counter left the trains with the station.
       expect(rooms('sales counter'), <String>{
-        'Cafe', 'Bakery', 'Bistro', 'Cafe Room', //
+        'Cafe', 'Bakery', 'Bistro', 'Cafe Room', 'Ticket Hall', //
       });
-      expect(rooms('bar counter'), <String>{'Dining Car', 'Bar', 'Inn'});
+      expect(rooms('bar counter'), <String>{'Bar', 'Inn'});
       // The Cabin's Pantry has the larder shelves in its place since they
       // were drawn (input/new26, 2026-12-05); the Cafes the corner cafe
       // counter.
@@ -212,7 +220,8 @@ void main() {
       });
       expect(rooms('toy counter'), <String>{'Toy Shop'});
       expect(rooms('praline counter'), <String>{'Chocolate Shop'});
-      expect(rooms('coffee bar'), <String>{'Coffee House'});
+      // And the station's cafe since 2026-12-12 (GEN-100).
+      expect(rooms('coffee bar'), <String>{'Coffee House', 'Station Cafe'});
       expect(rooms('bookshelf'), containsAll(<String>['Library', 'Hall']));
       expect(rooms('kitchen worktop'), <String>{'Kitchen', 'Galley'});
     });
@@ -236,7 +245,7 @@ void main() {
                 if (a.allows(k)) a.name,
       };
       expect(rooms('ladder'), <String>{
-        'Garage', 'Barn', 'Orchard', 'Luggage Car', 'Hold', //
+        'Garage', 'Barn', 'Orchard', 'Hold', //
         'Pantry', 'Store Room', 'Loading Bay', 'Stalls', 'Hay Loft', //
         'Sleigh Shed', //
         'Boat House', 'Cellar', 'Potting Shed', // (2026-12-02, GEN-061)
@@ -309,10 +318,6 @@ void main() {
         // heap left them). The Luggage Cars have four since the trunk stack and
         // the mail sacks came (2026-12-04, input/new19). The Hay Loft and
         // the rinks met the minimums with the feed bin and the toboggan.
-        'train Engine', 'train First Class', 'train Second Class',
-        'train Sleeper', 'snowtrain Engine',
-        'snowtrain First Class', 'snowtrain Second Class',
-        'snowtrain Sleeper', //
         // No boat on a ship's deck (owner, 2026-12-04, problem 79): the
         // lifeboat left the Deck and the Bow, which kept the long bench and
         // the corner bench as their long kinds; the rope and the anchor
@@ -323,8 +328,6 @@ void main() {
         // The Vintage copies of 2026-12-11 (GEN-095) keep their bases'
         // rooms: the Steam Train's Engine has one long kind, the coal heap,
         // in place of the console.
-        'train_vintage Engine', 'train_vintage First Class',
-        'train_vintage Second Class', 'train_vintage Sleeper',
         'ship_vintage Bow', //
         ...streams,
       };
@@ -338,6 +341,10 @@ void main() {
         ...catPlaces,
         ...christmasSettings,
       ]) {
+        // A station's rooms are cars one square wide and a band one square
+        // deep (GEN-100, 2026-12-12): its plan, not these minimums, says
+        // what fits them.
+        if (s.layout is StationLayout) continue;
         for (final a in s.areas) {
           final listed = s.kinds.where(a.allows);
           final room = '${s.id} ${a.name}';
@@ -399,7 +406,7 @@ void main() {
 
       for (final (place, area, kind) in const <(String, String, String)>[
         ('ship', 'Hold', 'wardrobe'), ('ship', 'Hold', 'canoe'), //
-        ('train', 'Luggage Car', 'wardrobe'), ('hotel', 'Pool', 'surfboard'),
+        ('train', 'Baggage Van', 'wardrobe'), ('hotel', 'Pool', 'surfboard'),
         ('forest', 'Cave', 'fallen tree'), ('school', 'Gym', 'stool'),
         ('workshop', 'Toy Bench', 'corner desk'),
         ('workshop', 'Paint Room', 'corner desk'),
@@ -408,7 +415,7 @@ void main() {
         ('beach', 'Rocks', 'log pile'), ('beach', 'Dunes', 'log pile'),
         ('home', 'Garage', 'log pile'), ('stable', 'Hay Loft', 'long bench'),
         ('stable', 'Hay Loft', 'corner bench'),
-        ('train', 'First Class', 'long table'), ('train', 'Engine', 'ladder'),
+        ('train', '1st Class', 'long table'), ('train', 'Engine', 'ladder'),
         ('museum', 'Gift Shop', 'shelf'), ('city', 'Bank', 'bookcase'),
         ('beach', 'Sand', 'boat'), ('stable', 'Frozen Pond', 'sleigh'),
         // The map viewers' report (owner, 2026-12-02, "Fix all"): the
@@ -530,10 +537,10 @@ void main() {
       // Engines, and so of every room, since 2026-12-04 (problem 66: "Modern
       // in both trains"), the control console in its place; back in the
       // Steam Train's Engine alone since 2026-12-11 (GEN-095).
-      expect(rooms('coal heap'), <String>{'train_vintage Engine'});
-      expect(rooms('control console'), <String>{
-        'train Engine', 'snowtrain Engine', //
-      });
+      // Out of every place with the station (GEN-100, 2026-12-12): an
+      // engine of two squares is its nose and its cab.
+      expect(rooms('coal heap'), isEmpty);
+      expect(rooms('control console'), isEmpty);
       expect(rooms('stalagmites'), <String>{'forest Cave'});
       const us = WordingEnUs();
       expect(us.name(NameKind.object, 'rock pool'), 'tide pool');

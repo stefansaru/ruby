@@ -972,3 +972,36 @@ drawing touched up by hand (`output/prompts_style/redraw/pr.py`, fixes and log
 - [ ] a backed kind has its back where `drawnBacks` says
 - [ ] the period's materials (section 14); named like the file it replaces, in its period folder
 - [ ] reviewed old beside new, measured, on a mock board, then by the owner on the phone
+
+## 20. The station: rails, shells, couplers (2026-12-12)
+
+*Why (owner, 2026-12-11, night):* the Train "looks kinda shitty"; a station "with railroad
+tracks design and platforms and station buildings", ruled on the mock boards
+(`output/scratch/more35/`, GEN-100). The view draws the station by code
+(`lib/widgets/station_paint.dart`), on the art grid of 32, from the mock's own drawing
+(`station_mock.py`):
+
+- **Rails** on every track square (a square the grid lacks, and under each car): ballast
+  (#8a8078, specks #6e655e), a wooden sleeper 4 pixels deep every 8 (#7a5634, its lower
+  pixel #55391f) from pixel 3 to 29 across, two steel rails 2 pixels wide at 8 and 22
+  (#c4c8ce, their shaded half pixel #6e737d). Under a car they show only beside its shell.
+- **A car's shell** over its squares, 3 pixels in from the track's sides and 1.5 from its
+  ends: a rounded body (radius 5) with a rim 3 pixels wide in the train's colour between an
+  ink line outside and the colour's shade inside, lit on its top and left; the car's floor
+  shows through the roof. The Train and the Snow Train are red (#a83632, lit #ce604e, shade
+  #702022, the noses' red); the Snow Train has snow along its roof's top; the Steam Train
+  green (#2e5e3e, #4e8a5a, #1c3a26). The engine's shell covers its cab and runs open into
+  the nose, which is its drawing (`objects/train_nose_*`, Art.md 12.74).
+- **Windows** are pale strips (#9ccde6) on the rim of a car's long side, where the case has
+  a window (GEN-087): the case's windows, drawn on the shell, not on the wall.
+- **Couplers**: a small dark bellows (8 by 5 pixels, ink round grey) across the gap
+  between two cars, in place of the wall; no wall is drawn between cars or from a car to
+  the bare rails.
+- **People inside a car** are drawn at 0.78 of a square (0.9 elsewhere) under the shell's
+  rim, so they read as sitting inside it.
+- **The platform's edge**: a pale strip 2 pixels deep (#e2dccb) on the side by the track,
+  and the yellow safety line (#e8be2c) 1.5 pixels deep, 4 pixels in.
+- **The buffer stop**: a red and white beam (#c0392b and #f2eee4, an ink rim) across an
+  empty track where it meets the building.
+- **No sway**: a train standing at its platform does not sway (the sway of 2026-12-11 is
+  kept in the code, unused).

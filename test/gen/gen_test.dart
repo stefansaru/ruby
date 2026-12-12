@@ -443,15 +443,17 @@ solution A=1:1:1 V=1:2:4
     // Six streams since 2026-12-11 (GEN-094), each asking for its plank
     // bridge. Twenty-three more on 2026-12-11, the rooms of the Steam
     // Train, the Ocean Liner and the Grand Hotel (GEN-095), copies of their
-    // bases'.
-    expect(areas, 242);
+    // bases'. Eighteen more on 2026-12-12: each station has sixteen areas
+    // where its train had ten (GEN-100).
+    expect(areas, 260);
     // The Ship's Bridge (its wheel) and the Stable's Tack Room (its saddle
     // rack) ask since their drawings came (input/new26, 2026-12-05).
     // Eight more since the night of 2026-12-10: the four outdoor areas of
     // each train (GEN-092), each with a must. Six more on 2026-12-11: the
     // streams and their plank bridges (GEN-094). Twenty more with the three
-    // Vintage places (2026-12-11), as their bases ask.
-    expect(asking, 164);
+    // Vintage places (2026-12-11), as their bases ask. Eighteen more on
+    // 2026-12-12: every area of the three stations asks (GEN-100).
+    expect(asking, 182);
     // The report: a "Pines" that held only a berry bush.
     expect(must('forest', 'Pines'), <String>{'pine tree'});
     expect(kinds('forest', 'Pines'), isNot(contains('bush')));
@@ -758,7 +760,6 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
       // Hay Loft and the rinks have three since the feed bin and the
       // toboggan came. The Luggage Car has four since the trunk stack and
       // the mail sacks came (2026-12-04, input/new19).
-      'Engine', 'First Class', 'Second Class', 'Sleeper', //
       // The Ship's open decks without the lifeboat (owner, 2026-12-04,
       // problem 79: "Yes, no boat on any deck"): the long bench and the
       // corner bench; the rope and the anchor are one square each. The
@@ -777,6 +778,9 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
       );
       for (final a in s.areas) {
         areas++;
+        // A station's rooms are cars one square wide and a band one square
+        // deep (GEN-100, 2026-12-12): its plan says what fits them.
+        if (s.layout is StationLayout) continue;
         final long = s.kinds.where((KindSpec k) => a.allows(k) && k.wide);
         // Thirteen rooms keep fewer since the owner had every misfit removed
         // (2026-12-02); they wait for drawings that fit them, listed in
@@ -797,8 +801,9 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
       }
     }
     // Six streams since 2026-12-11 (GEN-094); twenty-three rooms more the
-    // same day with the three Vintage places (GEN-095).
-    expect(areas, 242);
+    // same day with the three Vintage places (GEN-095); eighteen more with
+    // the stations (GEN-100, 2026-12-12).
+    expect(areas, 260);
     // What the plan marks as a landmark stands once in an area (GEN-045).
     for (final name in <String>[
       'piano', 'pool table', 'bathtub', 'blackboard', 'wagon', 'footbridge',
@@ -839,6 +844,17 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
             if (group.length == 1) continue;
             long[first.area] = (long[first.area] ?? 0) + 1;
             final reason = '${s.id} $side seed $seed';
+            // A station's car one square wide may be filled end to end by
+            // what it is (GEN-100, 2026-12-12).
+            if (s.layout is StationLayout &&
+                s.areas.any(
+                  (AreaSpec a) =>
+                      a.name == scene.areas[first.area].name &&
+                      a.indoor &&
+                      !(s.layout as StationLayout).building.contains(a.name),
+                )) {
+              continue;
+            }
             // Two squares from an area of four, three from one of eight.
             expect(
               size[first.area],

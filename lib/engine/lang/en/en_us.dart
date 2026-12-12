@@ -52,6 +52,8 @@ const Map<String, String> usAreas = <String, String>{
   'Sweet Shop': 'Candy Store',
   'Toy Shop': 'Toy Store',
   'Luggage Car': 'Baggage Car',
+  // The train station (GEN-100, 2026-12-12): agent drafts.
+  'Cloakroom': 'Baggage Room',
   'Loading Bay': 'Loading Dock',
   'Laundry': 'Laundry Room',
   // Problem 80 (owner, 2026-12-04, "Approve all"): the British

@@ -1457,6 +1457,19 @@ in docs/History.md). Every item named here says what is left.
     may stand; an empty track is not an area (rails as scenery, nobody stands there). To
     build after the second rules branch is merged: the generator's station layouts, the
     rails floor, the car shells and couplers drawn by the view, the engine noses drawn.
+  - **Done 2026-12-12 (agent, the station built; awaiting the owner's look):** GEN-100
+    (GEN-092 retired): `StationLayout` for all three trains, `layoutStation` and
+    `stationDoors` (`lib/gen/gen_station.dart`) vary between A (down), B (two tracks, one
+    empty), C (across) and D (cars of 1 x 3 on grids of 9 and more); an empty track is
+    squares the grid lacks (`---`), not an area; the Engine its `train nose` and its
+    `driver seat`; new names in every language (agent drafts): 1st Class, 2nd Class,
+    Buffet, Baggage Van, Ticket Hall, Waiting Room, Station Cafe, Parcels, Cloakroom,
+    Platform 1 to 3, Forecourt; the view (`lib/widgets/station_paint.dart`): rails, car
+    shells with windows, couplers, the yellow line, buffer stops, people smaller inside a
+    car, no sway; the noses drawn by hand as drafts (docs/Art.md 12.74). 251 station cases
+    made again, every other case byte for byte the same. Pictures in
+    `output/scratch/more45/`. **Left:** the owner's look; the noses' verdict; native
+    readers for the new names (TODO 142).
   - **Done 2026-12-11 (the board's part):** the water (swaying arcs, still streaks, a lit
     shore, soft glints; prototypes in `output/scratch/more26/water_prototypes/`), the floats'
     reflections, the bird's way, the snails on grass and after rain, drawn frames for any

@@ -337,10 +337,6 @@ approvedOverlaps = <String, Map<String, String>>{
         'mail sacks belong to the post office (room audit, 2026-12-05)',
     'flats|Laundry / washer':
         'a laundry holds a washer; a drying room would be wrong',
-    'snowtrain|Luggage Car / luggage rack':
-        'luggage car and luggage rack; a freight car is wrong',
-    'train|Luggage Car / luggage rack':
-        'luggage car and luggage rack; a freight car is wrong',
     'village|Post Office / postbox': 'the postbox belongs to the post office',
     // "Klatka schodowa" (open rows of 2026-12-07; owner, 2026-12-08: "Apply
     // all, remake packs").
@@ -410,14 +406,10 @@ approvedOverlaps = <String, Map<String, String>>{
     'city|Street / street lamp': _streetLamp,
     'village|Post Office / mail sacks':
         'mail sacks belong to the post office (room audit, 2026-12-05)',
-    'snowtrain|Luggage Car / luggage rack':
-        'luggage car and luggage rack; no other word, a freight car is wrong',
     'stable|Hay Loft / hay bale':
         'the hay loft holds the hay: fânar and fân, a room and a thing',
     'stable|Hay Loft / haystack':
         'the hay loft holds the hay: fânar and fân, a room and a thing',
-    'train|Luggage Car / luggage rack':
-        'luggage car and luggage rack; no other word, a freight car is wrong',
     'village|Post Office / postbox': 'the postbox belongs to the post office',
     // The owner's own names, the overlap allowed (2026-12-06, TODO 261).
     'city|Bank / bank teller counter':
@@ -519,8 +511,6 @@ differentWords = <String, Map<String, String>>{
     'flowers|Canal / canoe': '"canal" and "canoe": two words',
     'flowers|Canal Side / canoe': '"canal" and "canoe": two words',
     'paris|Plaza / plant': '"plaza" and "plant": two words',
-    'snowtrain|Luggage Car / serving trolley': '"car" and "cart": two words',
-    'train|Luggage Car / serving trolley': '"car" and "cart": two words',
     'wintercity|Bus Stop / stool': '"stop" and "stool": two words',
     'wintercity|Bus Stop / stove': '"stop" and "stove": two words',
     'wintercity|Department Store / stool': '"store" and "stool": two words',

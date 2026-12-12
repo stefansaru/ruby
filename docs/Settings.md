@@ -896,61 +896,67 @@ bamboo in the Clearing.
 
 ### Train — grids: Front Cars, Rear Cars
 
+**A train station (GEN-100, 2026-12-12):** the Train, the Snow Train and the Steam Train
+are stations seen from above. *Why (owner, 2026-12-11, night):* "Perhaps we should go for
+"Train station" in which to have trains like vertical sauseges 1 square wide and long with
+cars separate and with railroad tracks design and platforms and station buildings and
+such"; ruled the same night on the mock boards (`output/scratch/more35/`): all four
+layouts, the generator varying between them; all three trains; the engine's front square
+its drawn nose, its back square the cab; an empty track no area.
 
-**Arrangement (GEN-092, night of 2026-12-10):** a row of cars across the grid's longer
-side, two squares deep (three on a grid of seven or more), the Engine two squares at one
-end, each car a rectangle; beside the train the outside, new areas that night: the
-Platform (paved; lamp, suitcase, trunk stack, mail sacks, hedge: no bench, as no long
-wooden bench rides a train, problems 52 and 60) on one side,
-and on the other the Pine Wood (shown as "Woods"; pine tree, fallen tree, log pile, hedge,
-rock), the Shore (sand; rock, pine tree, fallen tree, log pile, hedge) or the Meadow
-(hedge, hay bale, rock, fence, log pile), two of them side by side when the train is long.
-Doors join consecutive cars, one door leads from a car onto the Platform, none onto the
-countryside (GEN-091). The clothes rack is laid no more in First Class since that night
-(owner: "the clothing rack makes less sense for a train"): until 2026-12-11 the room still
-listed it for the frozen book cases that held one (`retiredKinds`); since the books are made
-with the packs (GEN-085) it is gone from the room and the place. The Snow Train has the same plan with a snowy Platform, the
-Pine Wood, the Shore and a Snowy Field, and so casts Frosty and the reindeer again
-(GEN-071). *Why (owner, 2026-12-10, evening):* "The train arrangement should be
-representative of the train, e.g. we can have long rectangular 'train cars' that start
-with the engine, and outside we can have trainstation, or forest or something on the
-exterior, like sea, beach"; by multiple choice all four of Platform, Forest / Pine Wood,
-Shore / Sea and Fields / Meadow.
+- **The tracks** run down the grid or across it, one square wide: one track with the
+  train on it (mock A, or C across), or two side by side with an island platform between,
+  the train on one and the other empty (B, on a grid six or more wide).
+- **The train** stands on its track from the building's end: the **Engine** (two squares:
+  the `train nose` on its front square, nobody on it; the `driver seat` on its cab), then
+  the cars, each an area of its own, one square wide and two long, three on a grid of nine
+  or more (D): **1st Class**, **2nd Class**, the **Buffet**, the **Sleeper**, the
+  **Baggage Van**. Short names, to fit a car one square wide. What is left of the track
+  beyond the last car, and an empty track, are no squares at all (`---`): rails as
+  scenery, nobody stands there.
+- **The building** is a band one square deep across the tracks' end: the **Ticket Hall**,
+  the **Waiting Room**, the **Station Cafe**, the **Parcels**, the **Cloakroom**, each two
+  squares wide or more; those the band does not take stand beyond the platforms.
+- **The platforms** (**Platform 1**, **2**, **3**, numbered across the grid) run along the
+  tracks, two squares wide at most; beyond them the **Garden** and the **Forecourt**
+  (beyond a track with no platform left for it, only these two: a room there would have
+  nothing outdoors to open onto). A room of the building lays its things by the tracks
+  first, keeping its squares by the platforms bare for its door.
+- **Doors:** each room of the building opens onto a platform beside it, else the yard,
+  else a neighbour in the band, else from a bare square of its own onto the outdoors beside it; the cars have
+  no door (couplers join them); windows on the cars' long sides (GEN-087).
+- A car one square wide may be filled end to end by what it is (a bunk berth, a seat pair
+  table), so long as a square holds a person.
+- No corner of a station's grid is cut (the irregular slot draws it whole): its missing
+  squares are its tracks.
+
+The names avoid a word shared with an object of the place in any language (the
+area-names test): the Buffet beside the dining table, the Cloakroom beside the luggage
+rack, the Baggage Van beside the mail bags; the platforms have a park bench and no
+postbox; the Forecourt a phone box and no car.
 
 | Area | Indoor | Must have (at least one of) | Objects that belong there |
 |---|---|---|---|
-| Engine | yes | control desk | seat, crate, control desk, driver seat, control console |
-| First Class | yes | seat, seat pair table | seat, table, suitcase, clothes rack, seat pair table, luggage rack |
-| Second Class | yes | seat, corner bench, seat pair table | seat, suitcase, corner bench, seat pair table, luggage rack |
-| Dining Car | yes | table, long table, dining table | seat, table, counter, long table, corner counter, corner bench, dining table, bar counter, serving trolley |
-| Sleeper | yes | bunk berth | bunk berth, suitcase, wardrobe, luggage rack |
-| Luggage Car | yes | trunk, suitcase, luggage rack | trunk, suitcase, ladder, clothes rack, luggage rack, trunk stack, mail sacks |
+| Engine | yes (a car) | train nose, driver seat (both, laid by the plan) | train nose, driver seat |
+| 1st Class | yes (a car) | train seat, seat pair table | train seat, small table, suitcase, seat pair table, luggage rack |
+| 2nd Class | yes (a car) | train seat, seat pair table | train seat, suitcase, seat pair table, luggage rack |
+| Buffet | yes (a car) | dining table | dining table, small table, serving trolley, seat pair table, candle |
+| Sleeper | yes (a car) | bunk berth | bunk berth, suitcase, reading lamp |
+| Baggage Van | yes (a car) | mail sacks, suitcase | trunk stack, mail sacks, suitcase, luggage rack |
+| Ticket Hall | yes | sales counter, plant | sales counter, plant, clock |
+| Waiting Room | yes | train seat, clock | train seat, plant, stool, clock |
+| Station Cafe | yes | coffee bar, stool | coffee bar, stool, small table, pastry case |
+| Parcels | yes | cardboard box | cardboard box, crate, mail sacks, trunk stack |
+| Cloakroom | yes | locker | locker, suitcase, trunk stack |
+| Platform 1, 2, 3 | no | street lamp | street lamp, park bench, clock, kiosk, suitcase, bin |
+| Garden | no | flower bush, tree | flower bush, tree, bush, park bench |
+| Forecourt | no | phone box | phone box, street lamp, bin |
 
-| Object | Code | Can be on it | Squares |
-|---|---|---|---|
-| seat | c | yes | 1 |
-| table | t | no | 1 |
-| trunk | k | no | 1 |
-| suitcase | l | no | 1 |
-| counter | u | no | 2 in a line |
-| long table | g | no | 2 in a line |
-| corner counter | e | no | 3 round a corner |
-| wardrobe | w | no | 2 in a line |
-| ladder | d | no | 3 in a line |
-| clothes rack | h | no | 2 in a line |
-| corner bench | j | yes | 3 round a corner |
-| crate | m | no | 1 |
-| bunk berth | x | yes | 2 in a line |
-| seat pair table | y | yes | 2 in a line |
-| luggage rack | z | no | 1 |
-| dining table | r | no | 1 |
-| trunk stack | a | no | 2 in a line |
-| mail sacks | n | yes | 2 in a line |
-| bar counter | b | no | 2 in a line |
-| serving trolley | f | no | 1 |
-| control desk | i | no | 1 |
-| driver seat | p | yes | 1 |
-| control console | q | no | 2 in a line |
+The Snow Train: the same plan under snow (snowy platforms and forecourt, a garden of snow;
+the lantern for the street lamp, the barrier, pine tree, snow pile, snow bank, log, sledge,
+a fir tree in the Buffet, sacks in the Baggage Van and the Parcels); Frosty and the
+reindeer stand on its platforms, garden and forecourt (GEN-071). The Steam Train: the
+Train's lists, its own drawings (a steam engine's nose, `vintage/objects/train_nose_*`).
 
 **No sofa, double bed, rug or long wooden bench in a train** (owner, 2026-12-03,
 `input/problem52.jpeg`, `problem60.jpeg`): the bed, sofa, long sofa, rug, long rug and long

@@ -803,73 +803,60 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     'snowtrain',
     'Snow Train',
     <String>['Front Cars', 'Rear Cars'],
+    // A snowy train station since 2026-12-12, as the Train (settings.dart,
+    // GEN-100; owner, 2026-12-11, night: "all three trains" become
+    // stations, "the Snow Train with snowy platforms"). No room of the
+    // train is for animals (GEN-071 as amended on the night of 2026-12-05;
+    // owner, problem 105): Frosty and the reindeer stand on the platforms
+    // and in the garden.
     <AreaSpec>[
-      // No sofa, double bed, rug or long wooden bench in a train (owner,
-      // 2026-12-03, problems 52 and 60); as in the Train (settings.dart):
-      // the train's own objects, drawn the same day ([trainKinds]); the
-      // second four (trunk stack, mail sacks; bar counter, serving trolley)
-      // joined on 2026-12-04. The Engine modern since the same day
-      // (problem 66): control desk (its must), driver's seat, console.
-      // The room audit of 2026-12-05 (owner, "Approve all"), as in the
-      // Train (settings.dart).
-      // No room of the train is for animals (GEN-071 as amended on the
-      // night of 2026-12-05; owner, problem 105, reindeer in the Engine
-      // and the Luggage Car: "renii nu are sens sa intre nici in
-      // tren/vagoane", no reindeer in the train or its cars): until then
-      // the Luggage Car was one. With every room indoors a Snow Train case
-      // cast no reindeer and no Frosty, until the outside came on the night
-      // of 2026-12-10 (GEN-092): they stand on the platform and the field.
-      AreaSpec('Engine', 'cpiq', must: 'i', grid: 0),
-      // No clothes rack in First Class since the night of 2026-12-10, as
-      // in the Train (settings.dart).
-      AreaSpec('First Class', 'ctlsyz', must: 'cy'),
-      AreaSpec('Second Class', 'clyz', must: 'cy'),
-      AreaSpec('Dining Car', 'ctsgyrbf', must: 'tgr'),
-      // A reading lamp in the Sleeper (TODO 328, night of 2026-12-10): its
-      // light when it has no window (GEN-088); the Dining Car has its tree.
-      AreaSpec('Sleeper', 'xlwze', must: 'x'),
-      AreaSpec('Luggage Car', 'lvdzan', must: 'lvz'),
-      // The outside of the train (GEN-092, night of 2026-12-10): a snowy
-      // platform, the pine wood, a frozen shore and a snowy field ("Field"), bands
-      // beside the cars on either grid. Frosty and the reindeer may stand
-      // on them (`Stays.outdoors`, GEN-071), so a Snow Train case casts
-      // them again since that night.
-      AreaSpec('Platform', 'j8l9anv', must: 'j9', indoor: false),
-      AreaSpec('Pine Wood', 'mou043', must: 'm', indoor: false),
-      AreaSpec('Shore', '2o3u540', must: '23', indoor: false),
-      AreaSpec('Field', 'om6740', must: '67', indoor: false),
+      AreaSpec('Engine', 'hp', must: 'hp', grid: 0),
+      AreaSpec('1st Class', 'ctlyz', must: 'cy'),
+      AreaSpec('2nd Class', 'clyz', must: 'cy'),
+      AreaSpec('Buffet', 'rtfys', must: 'r'),
+      AreaSpec('Sleeper', 'xle', must: 'x'),
+      AreaSpec('Baggage Van', 'anlvz', must: 'nv'),
+      AreaSpec('Ticket Hall', 'dgo', must: 'dg'),
+      AreaSpec('Waiting Room', 'cgo1s', must: 'co'),
+      AreaSpec('Station Cafe', 'w1tk', must: 'w1'),
+      AreaSpec('Parcels', '23vna', must: '2'),
+      AreaSpec('Cloakroom', '4la', must: '4'),
+      AreaSpec('Platform 1', 'j6o89l', must: 'j', indoor: false),
+      AreaSpec('Platform 2', 'j6o89l', must: 'j', indoor: false),
+      AreaSpec('Platform 3', 'j6o89l', must: 'j', indoor: false),
+      AreaSpec('Garden', 'm05u', must: 'm', indoor: false),
+      AreaSpec('Forecourt', 'q0j', must: 'q', indoor: false),
     ],
     <KindSpec>[
       KindSpec('c', 'train seat', sit: true),
       KindSpec('t', 'small table', sit: false),
       KindSpec('l', 'suitcase', sit: false),
       KindSpec('s', 'fir tree', sit: false),
-      KindSpec('g', 'long table', sit: false, shape: Shape.two),
-      KindSpec('w', 'wardrobe', sit: false, shape: Shape.two),
       KindSpec('v', 'sack', sit: false),
-      KindSpec('d', 'ladder', sit: false, shape: Shape.three),
-      // The outside's kinds (GEN-092), drawn for other Christmas places.
-      KindSpec('j', 'lantern', sit: false),
-      KindSpec('8', 'clock', sit: false),
-      KindSpec('9', 'barrier', sit: false, shape: Shape.three),
-      KindSpec('m', 'pine tree', sit: false),
-      KindSpec('o', 'snow pile', sit: false),
-      KindSpec('u', 'log', sit: true),
-      KindSpec('0', 'fallen tree', sit: true, shape: Shape.three),
-      KindSpec('2', 'small rock', sit: false),
-      KindSpec('3', 'big rock', sit: false, shape: Shape.two),
-      KindSpec('4', 'snow bank', sit: false, shape: Shape.two),
-      KindSpec('5', 'reeds', sit: false, shape: Shape.ell),
-      KindSpec('6', 'hedge', sit: false, shape: Shape.two, also: Shape.ell),
-      KindSpec('7', 'hay bale', sit: true),
-      // The lamps indoors (docs/Art.md 12.58; TODO 328, night of
-      // 2026-12-10): a light kind (`lightKinds`), with the Train's code.
       KindSpec('e', 'reading lamp', sit: false),
       ...trainKinds,
+      // The station's own (GEN-100), drawn for other places already.
+      KindSpec('d', 'sales counter', sit: false, shape: Shape.two),
+      KindSpec('g', 'plant', sit: false),
+      KindSpec('o', 'clock', sit: false),
+      KindSpec('w', 'coffee bar', sit: false, shape: Shape.two),
+      KindSpec('1', 'stool', sit: true),
+      KindSpec('k', 'pastry case', sit: false, shape: Shape.two),
+      KindSpec('2', 'cardboard box', sit: false),
+      KindSpec('3', 'crate', sit: false),
+      KindSpec('4', 'locker', sit: false),
+      KindSpec('j', 'lantern', sit: false),
+      KindSpec('6', 'park bench', sit: true, shape: Shape.three),
+      KindSpec('8', 'kiosk', sit: false),
+      KindSpec('9', 'barrier', sit: false, shape: Shape.three),
+      KindSpec('m', 'pine tree', sit: false),
+      KindSpec('0', 'snow pile', sit: false),
+      KindSpec('5', 'snow bank', sit: false, shape: Shape.two),
+      KindSpec('u', 'log', sit: true),
+      KindSpec('q', 'sledge', sit: true),
     ],
-    // A row of cars from the engine with the outdoors beside them
-    // (GEN-092, night of 2026-12-10).
-    layout: TrainLayout(),
+    // A snowy station (GEN-100, 2026-12-12).
+    layout: StationLayout(),
     christmas: true,
   ),
   SettingDef(

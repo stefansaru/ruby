@@ -63,22 +63,56 @@ class House extends Layout {
   final int spineWidth;
 }
 
-/// A train: the cars are rectangles of equal depth in a row along the
-/// grid's longer side, the [engine] at one end, with one or two bands of
-/// the outdoors beside them (a platform, a wood, a shore, a meadow).
-class TrainLayout extends Layout {
-  const TrainLayout({
+/// A train station seen from above (GEN-100; owner, 2026-12-11, night, on
+/// the mock boards `output/scratch/more35/`: "all four layouts", the
+/// generator varying between them; all three trains become stations).
+/// One or two tracks one square wide run down the grid (or across it); a
+/// train stands on one of them, each car an area of its own, one square
+/// wide and [carLength] long ([longCars] on a grid of nine or more), the
+/// [engine] two squares at the building's end: its front square holds the
+/// [nose] (an object nobody stands on), its back square the [cab] seat. A
+/// track no car stands on is no square at all (a cut-out of the grid:
+/// rails as scenery, nobody stands there). The [building] rooms lie across
+/// the tracks' end, the [platforms] beside the tracks, and whatever is
+/// left (the other rooms of [building], the yard outdoors) beyond them.
+class StationLayout extends Layout {
+  const StationLayout({
     this.engine = 'Engine',
-    this.platform = 'Platform',
-    this.carWidth = 2,
+    this.nose = 'train nose',
+    this.cab = 'driver seat',
+    this.platforms = const <String>['Platform 1', 'Platform 2', 'Platform 3'],
+    this.building = const <String>[
+      'Ticket Hall',
+      'Waiting Room',
+      'Station Cafe',
+      'Parcels',
+      'Cloakroom',
+    ],
+    this.carLength = 2,
+    this.longCars = 3,
+    this.longFrom = 9,
   });
+
+  /// The area of the engine, two squares: the nose and the cab.
   final String engine;
 
-  /// The area outdoors the train's one door outside opens onto.
-  final String platform;
+  /// The kind on the engine's front square, and the kind on its cab.
+  final String nose;
+  final String cab;
 
-  /// About how many squares along the train one car takes.
-  final int carWidth;
+  /// The areas outdoors beside the tracks, in their order across the grid
+  /// (Platform 1 nearest the grid's first row or column).
+  final List<String> platforms;
+
+  /// The rooms of the station building; those the band across the tracks'
+  /// end does not take stand beside the platforms (Parcels, the Cloakroom).
+  final List<String> building;
+
+  /// How many squares long a car is; [longCars] on a grid whose shorter
+  /// side is [longFrom] or more (the mock D: cars of 1 x 3 on 9 x 9).
+  final int carLength;
+  final int longCars;
+  final int longFrom;
 }
 
 /// A place by the water: the [water] area is a band one square wide,

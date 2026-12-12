@@ -119,31 +119,19 @@ SettingDef _today(String id) =>
 /// turns after the twelve of today (`settings`, `catSettings`).
 final List<SettingDef> vintagePlaces = <SettingDef>[
   // The Steam Train: the Train before its Engine was made modern on
-  // 2026-12-04 (owner, problem 66: "Modern in both trains"). Its Engine has
-  // the coal heap again (drawn, `wide/coal_heap*`, docs/Art.md 12.27; out
-  // of every place since that day and "retired" from today by the period
-  // audit of 2026-12-11), and no control desk or console, whose drawings
-  // are screens and joysticks. Not the stove: the owner's word of
-  // 2026-12-04, "the stove doesn't make sense to be inside the locomotive".
-  // The Engine shows the coal heap or the driver's seat (its must, GEN-048:
-  // at least one of them). Not the heap alone: an Easy book slot of the
-  // Steam Train (`book-detective-07-63`) then found no case in its 1500
-  // draws; nor the seat alone, which drew no heap in any of 152 cases (an
-  // Engine shows its must and seldom more, as the Train's never shows its
-  // console). 2026-12-11.
+  // 2026-12-04 (owner, problem 66: "Modern in both trains"); until the
+  // station (2026-12-12) its Engine had the coal heap and no control desk
+  // or console. Now it differs from today's by its drawings only.
   // Its trunk stack, mail sacks, suitcase, serving trolley and dining table
   // keep the old drawings (`assets/art/vintage/`) when today's are redrawn.
   periodCopy(
     _today('train'),
     id: 'train_vintage',
     name: 'Steam Train',
-    rooms: const <String, RoomChange>{
-      'Engine': RoomChange(kinds: 'cph', must: 'hp'),
-    },
-    addKinds: const <KindSpec>[
-      KindSpec('h', 'coal heap', sit: false, shape: Shape.two),
-    ],
-    dropKinds: const <String>{'control desk', 'control console'},
+    // A station since 2026-12-12 (GEN-100): the engine is its nose and its
+    // cab, as today's; its nose is a steam engine's front with a chimney
+    // (`assets/art/vintage/objects/train_nose_*`), and the coal heap, the
+    // stove of a cab two squares deep, left it.
   ),
   // The Ocean Liner: the Ship, with the travellers' steamer trunks and
   // leather suitcases in its Cabin and its Hold. Its crates and barrels
@@ -191,6 +179,9 @@ final List<SettingDef> vintagePlaces = <SettingDef>[
 const Set<String> vintageKeptKinds = <String>{
   'suitcase', 'trunk', 'trunk stack', 'mail sacks', 'serving trolley', //
   'dining table', 'crate', 'barrel', 'reception desk', //
+  // The Steam Train's station (GEN-100, 2026-12-12): its ticket counter and
+  // the kiosk on its platforms.
+  'sales counter', 'kiosk', //
 };
 
 /// The Vintage twin of each place of today that has one, by the base's id:

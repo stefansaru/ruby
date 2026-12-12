@@ -24,6 +24,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/lang/en/en_gb.dart' show enGrids;
+import 'package:ruby/engine/lang/en/en_statements.dart' show enBareAreas;
 import 'package:ruby/engine/tier.dart';
 import 'package:ruby/engine/wording.dart';
 
@@ -300,7 +301,7 @@ String _an(String noun, {bool denied = false}) {
         // "in First Class": no "the" (owner, 2026-12-08).
         <String>[
           for (final a in t[1].split('|'))
-            '${const <String>{'First Class', 'Second Class'}.contains(n.area[a]) ? '' : 'the '}${n.area[a]}',
+            '${enBareAreas.contains(n.area[a]) ? '' : 'the '}${n.area[a]}',
         ],
         false,
       );

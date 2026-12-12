@@ -448,3 +448,15 @@ audit of build 309ad73"). Tests: `test/widgets/board_audit_test.dart`,
   audit's six pictures caught none), from or to the left or the right by the visit, mirrored
   whenever it flies left so it always faces its way. A visit still lasts 8 to 20 s, one every 10
   to 30 s a slot: a bird arrives and leaves once a visit.
+
+## 13. The station (2026-12-12, GEN-100)
+
+The three trains are stations (owner, 2026-12-11, night, on the mock boards). What the board
+draws for them, by code (`lib/widgets/station_paint.dart`; docs/ArtStyle.md 20): the rails
+on every track square, the cars' shells with their windows and couplers over the people
+inside (drawn a little smaller, 0.78 of a square), the platforms' yellow line and the
+buffer stops; the engine's nose is a drawing that heads away from its cab
+(`Art.trainNose`). Nothing moves: a train at its platform does not sway, so the cars' sway
+of section 9 (`trainCars`) is empty for every place now. The order of the board (section
+1): the rails over the floors and under the lines and walls; the shells after the people
+and before the weather.

@@ -91,7 +91,12 @@ const Set<String> enAtAreas = <String>{'Tents', 'Campsite'};
 /// The areas English names with no "the": "in **First Class**" (owner,
 /// 2026-12-08, the en-US book review: "in the First Class" is not
 /// English). Keyed by the English (UK) name of the area.
-const Set<String> enBareAreas = <String>{'First Class', 'Second Class'};
+const Set<String> enBareAreas = <String>{
+  'First Class',
+  'Second Class',
+  '1st Class',
+  '2nd Class',
+};
 
 /// "at", "on" or "in" before the area keyed [key] ([enAtAreas],
 /// [enOnAreas]).
