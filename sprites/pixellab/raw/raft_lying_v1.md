@@ -22,11 +22,13 @@ emits_light: no
 animated: "yes (by code: a BoardLife moving kind; no drawn frames for this set)"
 casts_shadow: yes
 blank_top: no
-contains: [logs, "cross planks", "rope lashings", "rope coils", "wooden paddle"]
+contains: ["log raft", "rope lashings"]
 contains_other_kinds: []
-issues: ["a paddle and coils of rope on the deck (props)"]
+issues: []
 status: draft
 review: ""
 ---
 
 A raft of round logs lashed together with rope, cross planks on top, a wooden paddle lying diagonally across it and two coils of rope. The log ends face the viewer at the front.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the paddle and the coils of rope from the deck; plain logs tied together; keep the raft exactly as it is"); the rest of the drawing kept. The old picture is replaced/raft_lying_v1_r7.png.
