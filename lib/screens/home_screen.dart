@@ -32,8 +32,8 @@ import 'splash_screen.dart';
 
 /// The main page (APP-UX-017; owner, 2026-12-02: "3 big doors"): the
 /// game's name, the menu, and a door for each mode, Detective, Cats and
-/// Christmas, each in its own look, with the mode's rules under its heads
-/// (owner, 2026-12-08: "the panels should contain the rules inline below
+/// Christmas, each in its own look, with the mode's rules under its drawn
+/// door (owner, 2026-12-08:"the panels should contain the rules inline below
 /// the characters and the whole page should be swipeable up and down to
 /// see all the modes"). A door opens its mode's list. The page itself
 /// wears the Detective look, the kit as it is: it is no mode's.
@@ -118,32 +118,16 @@ class HomeScreen extends StatefulWidget {
   /// 2026-12-07: the doors' sounds "pile up / clip"; APP-UX-030 rule 7).
   static const Duration popSpacing = Duration(milliseconds: 90);
 
-  /// The heads on each door, by the name of their drawing: five of the
-  /// cast the mode's cases are told with, never a find (APP-UX-015), each
-  /// unlike the others (owner, 2026-12-04, problem 64: "we should show 5
-  /// characters on the buttons"; APP-UX-017). Three until that day.
-  static const Map<Mode, List<String>> doorHeads = <Mode, List<String>>{
-    Mode.detective: <String>[
-      'people_heads/anna',
-      'people_heads/ben',
-      'people_heads/cora',
-      'people_heads/hugo',
-      'people_heads/eva',
-    ],
-    Mode.cat: <String>[
-      'cats_heads/woman_01',
-      'cats_heads/man_03',
-      'cats_heads/woman_06',
-      'cats_heads/woman_03',
-      'cats_heads/man_01',
-    ],
-    Mode.christmas: <String>[
-      'christmas_heads/juniper',
-      'christmas_heads/mrs_claus',
-      'christmas_heads/santa',
-      'christmas_heads/dasher',
-      'christmas_heads/frosty',
-    ],
+  /// The drawn door of each mode, by the name of its drawing (owner,
+  /// 2026-12-12, art round 4: "the three mode doors wired into the main
+  /// page"; APP-UX-017): a study door with a brass magnifier knocker, a
+  /// cottage door with a cat flap, a snowy plank door with a wreath. From
+  /// 2026-12-04 to 2026-12-12 five heads of the mode's cast stood there
+  /// (owner, 2026-12-04, problem 64), three before.
+  static const Map<Mode, String> doorPictures = <Mode, String>{
+    Mode.detective: 'ui/door_detective',
+    Mode.cat: 'ui/door_cats',
+    Mode.christmas: 'ui/door_christmas',
   };
 
   /// The pictures on the Book door, the last door (APP-UX-035): drawings
@@ -385,8 +369,8 @@ class _HomeScreenState extends State<HomeScreen>
           child: ModeDoor(
             key: ValueKey<String>('door-${mode.name}'),
             label: words.modeLabel(mode),
-            heads: HomeScreen.doorHeads[mode]!,
-            // One rule of the mode under its heads (owner, 2026-12-10:
+            picture: HomeScreen.doorPictures[mode],
+            // One rule of the mode under its drawn door (owner, 2026-12-10:
             // "only one bullet, for perspective only"; every rule from
             // 2026-12-08; APP-UX-017, APP-UX-028).
             rules: ModeRules(

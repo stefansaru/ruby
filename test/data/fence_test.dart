@@ -46,4 +46,45 @@ solution A=1:1:1 V=1:2:4
 ''';
     expect(uprightFence(parseCase(upright)), contains('stands up'));
   });
+
+  test('GEN-046 no volleyball net stands up and down in any pack, nets '
+      'still lie across, and the check refuses a standing one (owner, '
+      '2026-12-12: "no vertical nets please")', () {
+    final all = <String>[
+      for (final p in casePacks.values) ...p,
+      ...catPackCases,
+      ...christmasPackCases,
+    ];
+    expect(acrossOnly, contains('volleyball net'));
+    var nets = 0;
+    for (final text in all) {
+      final c = parseCase(text);
+      expect(uprightFence(c), isNull, reason: c.id);
+      if (c.kinds.any((k) => k.name == 'volleyball net')) nets++;
+    }
+    expect(nets, greaterThan(0));
+
+    const standing = '''
+case x
+title X
+setting home
+area G Garden
+area H Hall
+kind v block volleyball net
+kind r sit round rug
+grid Home 4 4
+G.. Gv1 G.. G..
+G.. Gv1 G.. G..
+G.. Gv1 G.. G..
+H.. H.. H.. H..
+person A Anna f
+silent V Vera f
+clue A is in G
+solution A=1:1:1 V=1:2:4
+''';
+    expect(
+      uprightFence(parseCase(standing)),
+      contains('a volleyball net stands up'),
+    );
+  });
 }

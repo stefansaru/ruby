@@ -2843,3 +2843,17 @@ counters.
   the renumbering was not committed (book work waits for the app's design; the owner says
   when). Pages of two cases per book and the PDFs in `output/scratch/more39/`; the
   published books were not rebuilt. docs/features/Books.md and BookCodes.md.
+
+## The mode doors drawn, and no standing volleyball net (2026-12-12; TODO "Art round 4 ... ruled")
+
+- **The doors** (owner: "the three mode doors wired into the main page"; APP-UX-017): the
+  drawn doors `ui/door_detective`, `door_cats`, `door_christmas` stand on each mode's door
+  in place of its five heads, 192 x 128 one to one (`ModeDoor.picture`,
+  `ModeDoor.pictureSize`, `HomeScreen.doorPictures`; `doorHeads` gone). The room is kept
+  while the art loads. Tests: `test/screens/doors_test.dart`, `home_rules_test.dart`.
+  Pictures `output/scratch/more43/before/` and `after/`.
+- **The nets** (owner: "no vertical nets please, just use something else instead";
+  GEN-046): the volleyball net joined the fence and the bookcase in `acrossOnly`; its two
+  standing drawings deleted; `test/data/fence_test.dart` holds every pack to it and the
+  check to refusing one. Packs made again: 382 of 3600 cases changed; nets in 117 cases
+  (129 before).

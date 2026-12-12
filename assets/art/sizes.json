@@ -28335,58 +28335,6 @@
    ],
    "sure": null
   },
-  "wide/volleyball_net_v1.png": {
-   "before": [
-    80,
-    240
-   ],
-   "bytes_after": 702,
-   "bytes_before": 3432,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "round 4 of 2026-12-11, night (docs/Art.md 12.72): drawn or changed by hand, pixel by pixel, on the guide's grid of 32 art pixels a square and the palette; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    32,
-    106
-   ],
-   "squares": [
-    1,
-    3
-   ],
-   "sure": null
-  },
-  "wide/volleyball_net_v2.png": {
-   "before": [
-    80,
-    240
-   ],
-   "bytes_after": 699,
-   "bytes_before": 3851,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "round 4 of 2026-12-11, night (docs/Art.md 12.72): drawn or changed by hand, pixel by pixel, on the guide's grid of 32 art pixels a square and the palette; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    32,
-    106
-   ],
-   "squares": [
-    1,
-    3
-   ],
-   "sure": null
-  },
   "wide/wagon.png": {
    "before": [
     160,

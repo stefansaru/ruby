@@ -2,14 +2,16 @@
 /// small screen of that mode in the kit of APP-UX-012 and the mode's look
 /// of APP-UX-015: a card whose top is the wooden bar, with the mode's bar
 /// ornaments on its band and the mode's name in cream, and under it the
-/// mode's paper with a few heads of its cast and, under them, the mode's
-/// rules (owner, 2026-12-08: "the panels should contain the rules inline
-/// below the characters"; `ModeDoor.rules`). The door is as tall as what
-/// it holds.
+/// mode's paper with the mode's drawn door (`ModeDoor.picture`; owner,
+/// 2026-12-12: "the three mode doors wired into the main page") or, on the
+/// Book door, a row of drawings (`ModeDoor.heads`) and, under them, the
+/// mode's rules (owner, 2026-12-08: "the panels should contain the rules
+/// inline below the characters"; `ModeDoor.rules`). The door is as tall as
+/// what it holds.
 ///
-/// No drawing of its own (agent, 2026-12-02): a drawn door can take its
-/// place later (TODO). The look is the theme's where the door stands: the
-/// screen wraps each door in its mode's theme.
+/// From 2026-12-02 to 2026-12-12 a mode's door showed five heads of its
+/// cast where its drawing now stands. The look is the theme's where the
+/// door stands: the screen wraps each door in its mode's theme.
 library;
 
 import 'dart:ui' as ui;
@@ -24,8 +26,9 @@ import 'ui_art.dart';
 class ModeDoor extends StatefulWidget {
   const ModeDoor({
     required this.label,
-    required this.heads,
     required this.onPressed,
+    this.heads = const <String>[],
+    this.picture,
     this.rules,
     super.key,
   });
@@ -36,6 +39,11 @@ class ModeDoor extends StatefulWidget {
   /// The heads shown on the door's paper, by the name of their drawing
   /// (`people_heads/anna`); a head not drawn is left out.
   final List<String> heads;
+
+  /// The drawn door shown on the paper in place of [heads], by the name of
+  /// its drawing (`ui/door_cats`), [pictureSize] large; not drawn, its room
+  /// is kept, so that the door is as tall with its art as without.
+  final String? picture;
 
   final VoidCallback onPressed;
 
@@ -55,6 +63,11 @@ class ModeDoor extends StatefulWidget {
   /// gaps are shrunk together to the door's width when they do not fit.
   static const double headGap = 6;
 
+  /// The size of a drawn door on the paper: its 192 x 128 pixels one to one,
+  /// two to a pixel of its drawing (it is drawn on a grid of 2), as the
+  /// kit's pixels are (the agent's choice, 2026-12-12). Shrunk to the
+  /// door's width when it does not fit.
+  static const Size pictureSize = Size(192, 128);
 
   /// The wood of the bar when its panel is not drawn.
   static const Color wood = Color(0xFF5B3A22);
@@ -140,6 +153,7 @@ class _ModeDoorState extends State<ModeDoor> {
     final paper = ValueListenableBuilder<Art?>(
       valueListenable: Art.loaded,
       builder: (context, art, _) {
+        final picture = widget.picture;
         final drawn = <ui.Image>[
           for (final key in widget.heads)
             if (art?.drawing(key) case final ui.Image image) image,
@@ -157,24 +171,32 @@ class _ModeDoorState extends State<ModeDoor> {
                 8,
                 rules == null ? ModeDoor.paperRoom : ModeDoor.rulesGap,
               ),
-              child: Row(
-                key: const ValueKey<String>('door-heads'),
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  for (final image in drawn)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: ModeDoor.headGap / 2,
-                      ),
-                      child: RawImage(
-                        image: image,
-                        width: ModeDoor.headSize,
-                        height: ModeDoor.headSize,
-                        filterQuality: UiArt.iconFilter,
-                      ),
+              child: picture != null
+                  ? RawImage(
+                      key: const ValueKey<String>('door-picture'),
+                      image: art?.drawing(picture),
+                      width: ModeDoor.pictureSize.width,
+                      height: ModeDoor.pictureSize.height,
+                      filterQuality: UiArt.panelFilter,
+                    )
+                  : Row(
+                      key: const ValueKey<String>('door-heads'),
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        for (final image in drawn)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: ModeDoor.headGap / 2,
+                            ),
+                            child: RawImage(
+                              image: image,
+                              width: ModeDoor.headSize,
+                              height: ModeDoor.headSize,
+                              filterQuality: UiArt.iconFilter,
+                            ),
+                          ),
+                      ],
                     ),
-                ],
-              ),
             ),
           ),
         );
