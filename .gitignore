@@ -65,3 +65,6 @@ my_reports/
 /android/key.properties
 *.jks
 *.keystore
+
+# the pixel-art MCP proof of concept (owner, 2026-12-12)
+poc_pixelart/
