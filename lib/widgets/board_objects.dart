@@ -119,6 +119,13 @@ const double behindDrop = 0.15;
 const double behindLift = 0.15;
 const double behindFront = 0.62;
 
+/// How far a one-square drawing stands above its square's bottom edge, as a
+/// share of a square, by kind; every other kind stands on it. The bicycle's
+/// wheels sat on the edge, reading as on the square below (owner,
+/// 2026-12-12, input/10.jpeg: "the bicycle drawn about 10% of a square up
+/// from the square's bottom edge").
+const Map<String, double> kindLift = <String, double>{'bicycle': 0.10};
+
 /// One object as it is laid on the board: its drawing, the middle and size
 /// of the drawing before it is turned, its quarter turns and mirrors, what
 /// it may not leave (its own squares; null for none) and the box it covers
@@ -702,12 +709,13 @@ class BoardObjects {
             !mayRise(group.first)) {
           p = shrunkPixel(p, dpr, grid / (grid + rise));
         }
+        final foot = rect.bottom - (kindLift[name] ?? 0) * cell;
         dest = _snap(
           Rect.fromLTRB(
             rect.center.dx - grid / 2 * p,
-            rect.bottom - (grid + rise) * p,
+            foot - (grid + rise) * p,
             rect.center.dx + grid / 2 * p,
-            rect.bottom,
+            foot,
           ),
         );
       } else {

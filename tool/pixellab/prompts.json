@@ -6278,7 +6278,7 @@
     "wide/boat_h1",
     "wide/boat_h2"
    ],
-   "description": "small wooden rowing boat with two oars resting inside, red trim along the rim, lying across: the bow pointing right, two squares long",
+   "description": "small wooden rowing boat, red trim along the rim, lying across: the bow pointing right, two squares long, exactly two oars lying inside along its long sides, nothing sticking out above or below the hull (owner, 2026-12-12, input/11.jpeg: it read as 2x2)",
    "negative": "canoe, bathtub, sleigh",
    "notes": [
     "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
@@ -6335,7 +6335,7 @@
     "wide/boat_v1",
     "wide/boat_v2"
    ],
-   "description": "small wooden rowing boat with two oars resting inside, red trim along the rim, standing down a column: the bow pointing down toward the viewer, two squares long",
+   "description": "small wooden rowing boat, red trim along the rim, standing down a column: the bow pointing down toward the viewer, two squares long, exactly two oars lying inside along its long sides, nothing sticking out left or right",
    "negative": "canoe, bathtub, sleigh",
    "notes": [
     "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
@@ -7366,7 +7366,7 @@
     "objects/dune",
     "objects/dune_2"
    ],
-   "description": "small sand dune, a soft rounded heap of pale sand with ripples",
+   "description": "tall beach sand dune, a high golden sand heap with a crisp crest and a shaded slope, no plants, no cactus (owner, 2026-12-12: no cactus on a beach; taller than the low decor hills)",
    "negative": "rock, pile of flour",
    "notes": [
     "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"

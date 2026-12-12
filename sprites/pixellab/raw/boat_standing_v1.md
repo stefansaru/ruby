@@ -2,12 +2,12 @@
 file: raw/boat_standing_v1.png
 id: boat_standing
 variant: v1
-kind: "boat"
+kind: boat
 group: object
-shows: "a wooden rowing boat seen from above, bow pointing down, two oars inside, red trim"
+shows: "a wooden rowing boat standing down a column, bow down, red rim, two oars inside along its sides"
 matches_name: yes
 canvas: 128x128
-object_box: 54x113
+object_box: 52x114
 squares: 2
 orientation: standing
 front_on: yes
@@ -19,14 +19,14 @@ floors: [water, concrete]
 occupancy: sit
 tall: no
 emits_light: no
-animated: "yes (by code: a BoardLife moving kind; no drawn frames for this set)"
+animated: "yes, by code: bobs on the water (floatKinds)"
 casts_shadow: yes
 blank_top: no
-contains: ["wooden hull", "red gunwale trim", "two thwarts", "two oars resting inside", "rope coil at the bow"]
+contains: [rowing boat, red rim, thwarts, two oars inside]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-12, input/9.jpeg and 11.jpeg (TODO.md); drawn by PixelLab create_1_direction_object on 2026-12-12"
 ---
 
-A small wooden rowing boat lying down a column, seen from above, its pointed bow at the bottom and square stern at the top. A red rim runs round the hull; two oars lie inside across the thwarts and a coil of rope sits in the bow.
+A wooden rowing boat standing down its column, bow pointing down, red rim. Two oars lie inside along its long sides, nothing crossing the rim, so it fits one column of two squares.

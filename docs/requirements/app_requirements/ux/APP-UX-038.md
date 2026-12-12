@@ -73,6 +73,7 @@ and snow are fine", the amounts "both OK").
 - [x] With motion off no creature, no bob, no weather; the clock does not start with reduced motion or in a test (`test/widgets/board_life_test.dart`)
 - [x] Pictures: `output/scratch/more21/board_life/` (`test/widgets/board_life_shots_test.dart`)
 - [x] The second phone review's points (7): `test/widgets/board_review2_test.dart`, `test/widgets/board_ground_test.dart`; pictures and GIFs `output/scratch/more26/`
+- [x] Decor hills on a hills area's free squares, from the case id, under every object; the bicycle a tenth of a square up; the rowing boat in one row (`test/widgets/decor_hills_test.dart`; owner 2026-12-12, input/9-11)
 - [ ] Judged on a phone by the owner, and the cost on a low-end phone looked at
 
 ## Implementation

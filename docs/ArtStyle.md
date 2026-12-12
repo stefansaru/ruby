@@ -1064,3 +1064,28 @@ tracks design and platforms and station buildings", ruled on the mock boards
   with its engine running; a coupler by the mean of its two cars. The rails, the buffer
   stops, the platforms and everything on them stay still; a still board (reduced motion,
   APP-UX-020) has no bob (docs/features/BoardLife.md, the table of motions).
+
+## 22. Decor hills on a hills area's floor (2026-12-12)
+
+*Why (owner, 2026-12-12, input/9.jpeg):* "Hills: decor hills drawn on the floor (not clue
+objects) in three sizes, 1 square, 2 across, 2 down, spread over the area by code, a few
+variants per place; no cactus on a beach." The beach's Hills showed one dune with a cactus on
+bare sand.
+
+- **Where:** the areas of `decorHillAreas` (`lib/widgets/board_decor.dart`): the beach's
+  Dunes ("Hills"), the desert's High Dunes (sand), the Christmas Sledge Hill ("Slope", snow).
+  No place in a pack has grassy hills, so none are drawn yet.
+- **What:** low soft mounds, decor only: no statement names them, no rule reads them, they
+  cast no shadow. Sand: pale dunes with a few tufts of beach grass, no cactus; snow: white
+  mounds shaded pale blue. Sizes 1 x 1 (64 x 64), 2 across (128 x 64), 2 down (64 x 128),
+  two to four variants each (`assets/art/decor/hills_<ground>_<across>x<down>_<n>.png`,
+  laid by `tool/pixellab/install_hills.py`).
+- **How they are spread:** on the area's free squares only (no object), from the case's id
+  (a stable hash), so the same case always shows the same hills: about 30% of the free
+  squares stay bare; each other square takes one square, or two across or two down where the
+  neighbour is free and in the same area. Never on an object, never across two areas.
+- **When they are drawn:** after the floors and the water, before the grid lines, the walls,
+  the shadows, the objects and the people, so a head on a hill is never hidden.
+- **The dune object** (a clue object of the beach) is drawn as a tall golden dune, no cactus,
+  taller and darker than the pale decor mounds so that it still reads as the one dune.
+- Tested by `test/widgets/decor_hills_test.dart`. Pictures: `output/scratch/more61/`.

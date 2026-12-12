@@ -4,28 +4,29 @@ id: dune
 variant: v1
 kind: dune
 group: object
-shows: "a low heap of pale sand with ripples and two green cacti on top"
+shows: "a tall golden sand dune with a crisp crest and a shaded right slope, no plants"
 matches_name: yes
 canvas: 64x64
-object_box: 58x47
-squares: "1"
+object_box: 62x53
+squares: 1
 orientation: front
 front_on: yes
-modes: ["detective", "cats"]
-periods: ["today"]
-places: ["beach"]
+modes: [detective, cats]
+periods: [today]
+places: [beach]
 areas: ["beach:Dunes"]
-floors: ["sand"]
+floors: [sand]
 occupancy: block
 tall: no
 emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["pale sand mound", "wind ripples", "two cacti"]
+contains: [sand dune]
 contains_other_kinds: []
-issues: ["props: two cacti growing on it (the prompt asks for sand only)"]
+issues: []
 status: draft
-review: ""
+review: "owner 2026-12-12, input/9.jpeg and 11.jpeg (TODO.md); drawn by PixelLab create_1_direction_object on 2026-12-12"
 ---
-A soft, flat-topped mound of pale sand with darker ripple lines, two green saguaro-like cacti standing on its back. Without the cacti it would be the plain dune of the prompt.
+
+A tall heap of golden sand with a crisp crest line and a deeper shaded right side, filling its square. No cactus and no plants (owner, 2026-12-12: "no cactus on a beach"). Taller and more golden than the decor hills, so the clue object stands apart from the low pale mounds drawn on the floor around it.
