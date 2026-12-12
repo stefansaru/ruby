@@ -188,20 +188,6 @@ void main() {
     expect(phone.heard(Sfx.button), <int>[at.last]);
   });
 
-  test('APP-UX-011 the length of a file played through the pool for short '
-      'sounds, which cannot say it, is read from its header', () {
-    for (final MapEntry(:key, :value) in _lengths.entries) {
-      final bytes = File(key).readAsBytesSync();
-      expect(
-        wavLength(ByteData.sublistView(bytes))!.inMilliseconds,
-        value.inMilliseconds,
-        reason: key,
-      );
-    }
-    expect(wavLength(ByteData(4)), isNull);
-    expect(wavLength(ByteData.sublistView(Uint8List(40))), isNull);
-  });
-
   test('APP-UX-030 the three doors are three whole pops', () async {
     final phone = _Phone();
     // The doors land 180 ms apart and each pop rings 440 ms.
@@ -213,7 +199,7 @@ void main() {
   });
 
   test('APP-UX-030 the doors at start: three pops asked for at their '
-      'landing times, at their volume, each on its own player of the pool, '
+      'landing times, at their volume, each on its own voice, '
       'none dropped', () async {
     final phone = _Phone();
     // The landing times on the landing's clock: 330, 510, 690 ms.
@@ -232,7 +218,7 @@ void main() {
     for (final v in doors) {
       expect(v.volumes, <double>[0.5]);
     }
-    expect(Sfx.doorLand.lowLatency, isTrue, reason: 'the pool');
+    expect(Sfx.doorLand.uncapped, isTrue, reason: 'outside the cap');
     // Even bunched by a long frame, none is dropped.
     final bunched = _Phone();
     for (var i = 0; i < 3; i++) {
@@ -241,36 +227,39 @@ void main() {
     expect(bunched.heard(Sfx.doorLand), <int>[330, 330, 330]);
   });
 
-  test('APP-UX-030 the pops of the doors summed sample by sample stay below full '
-      'scale: at their offsets, and even all three on the same sample', () {
-    final wav = _Wav.read(File('${Sounds.folder}door_land.wav'));
-    double peakOf(List<int> offsetsMs) {
-      final offsets = <int>[
-        for (final ms in offsetsMs) ms * wav.rate ~/ 1000,
-      ];
-      final mix = Float64List(offsets.last + wav.samples.length);
-      for (final o in offsets) {
-        for (var i = 0; i < wav.samples.length; i++) {
-          mix[o + i] += wav.samples[i] / 32768 * Sfx.doorLand.volume;
+  test(
+    'APP-UX-030 the pops of the doors summed sample by sample stay below full '
+    'scale: at their offsets, and even all three on the same sample',
+    () {
+      final wav = _Wav.read(File('${Sounds.folder}door_land.wav'));
+      double peakOf(List<int> offsetsMs) {
+        final offsets = <int>[
+          for (final ms in offsetsMs) ms * wav.rate ~/ 1000,
+        ];
+        final mix = Float64List(offsets.last + wav.samples.length);
+        for (final o in offsets) {
+          for (var i = 0; i < wav.samples.length; i++) {
+            mix[o + i] += wav.samples[i] / 32768 * Sfx.doorLand.volume;
+          }
         }
+        return mix.fold<double>(0, (double m, double v) => max(m, v.abs()));
       }
-      return mix.fold<double>(0, (double m, double v) => max(m, v.abs()));
-    }
 
-    final gap = HomeScreen.landingGap.inMilliseconds;
-    final apart = peakOf(<int>[0, gap, 2 * gap]);
-    final together = peakOf(<int>[0, 0, 0]);
-    final spaced = peakOf(<int>[
-      0,
-      HomeScreen.popSpacing.inMilliseconds,
-      2 * HomeScreen.popSpacing.inMilliseconds,
-    ]);
-    // Measured on 2026-12-07: 0.333, 0.826, 0.402.
-    expect(apart, lessThan(0.4));
-    expect(spaced, lessThan(0.5));
-    expect(together, lessThan(0.9));
-    expect(together, greaterThan(0.8), reason: 'still heard');
-  });
+      final gap = HomeScreen.landingGap.inMilliseconds;
+      final apart = peakOf(<int>[0, gap, 2 * gap]);
+      final together = peakOf(<int>[0, 0, 0]);
+      final spaced = peakOf(<int>[
+        0,
+        HomeScreen.popSpacing.inMilliseconds,
+        2 * HomeScreen.popSpacing.inMilliseconds,
+      ]);
+      // Measured on 2026-12-07: 0.333, 0.826, 0.402.
+      expect(apart, lessThan(0.4));
+      expect(spaced, lessThan(0.5));
+      expect(together, lessThan(0.9));
+      expect(together, greaterThan(0.8), reason: 'still heard');
+    },
+  );
 
   test('APP-UX-011 the case-solved jingle always plays: over three effects '
       'ringing, over the board clicks in flight, late, and solved again '
@@ -407,10 +396,9 @@ void main() {
     expect(phone.voices, hasLength(Sfx.doorLand.voices), reason: 'a door');
     Sounds.play(Sfx.tap);
     await pumpEventQueue();
-    expect(
-      <String>{for (final v in phone.voices) v.path.split('/').last},
-      containsAll(<String>['board_land.wav', 'case_solved.wav', 'tap.wav']),
-    );
+    expect(<String>{
+      for (final v in phone.voices) v.path.split('/').last,
+    }, containsAll(<String>['board_land.wav', 'case_solved.wav', 'tap.wav']));
   });
 
   testWidgets('APP-UX-011 while the largest board is drawn each object has '

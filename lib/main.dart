@@ -43,8 +43,15 @@ Future<void> main() async {
   // and not while the app is in the background (owner, 2026-12-02;
   // APP-GAM-018).
   ReadyCases.start();
-  // The binding keeps the listener for the life of the app.
-  AppLifecycleListener(onPause: ReadyCases.pause, onResume: ReadyCases.resume);
+  // The binding keeps the listener for the life of the app. The sound's
+  // output runs while the game is on screen and stops when it is hidden
+  // (docs/Sound.md section 7).
+  AppLifecycleListener(
+    onPause: ReadyCases.pause,
+    onResume: ReadyCases.resume,
+    onHide: Sounds.hide,
+    onShow: Sounds.show,
+  );
   // The title animation when its file is there, not with the phone's
   // reduced motion (APP-UX-021); without it the phone's launch screen,
   // paper and icon, stays until the art has loaded, so the page never

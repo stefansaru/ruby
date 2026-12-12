@@ -61,8 +61,8 @@ codename and the steps there are deliberate.
 The Mac mini is for the iPhone build (owner, 2026-12-05: "the mac mini would be used to make
 an iphone build"). An iPhone app is not signed with the Android release key above: Xcode
 signs it with the owner's Apple account. The project is ready for it: `ios/` exists, the
-bundle id is `com.jinisolutions.ruby`, sound plays through `audioplayers` with an iOS
-"ambient" context (APP-UX-011) and the buzzes use iOS's own haptics (`lib/services/haptics.dart`
+bundle id is `com.jinisolutions.ruby`, sound plays through `flutter_soloud` with the iOS
+"ambient" category set in `ios/Runner/AppDelegate.swift` (APP-UX-011, since 2026-12-12) and the buzzes use iOS's own haptics (`lib/services/haptics.dart`
 calls the Android channel only on Android). Nothing has been built or run on an iPhone yet.
 
 1. Install Xcode from the App Store, open it once (it installs its tools), then install

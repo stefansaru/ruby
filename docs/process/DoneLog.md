@@ -3002,3 +3002,29 @@ counters.
 - **Packs:** the 251 station cases made again (70 Train, 81 Steam Train, 100 Snow Train);
   every other case the same; the books' case lists made again. Pictures in
   `output/scratch/more49/` (`r1/`, the bob in `bob_huge-142_pair.png`).
+
+## The sounds on one live engine, flutter_soloud (2026-12-12; TODO "the switch to flutter_soloud")
+
+Owner, 2026-12-12: the effects come a fraction of a second after what is seen; amethyst's
+fix was one live audio engine. Owner: "yes, switch the sounds to flutter_soloud now".
+
+- **Package:** `flutter_soloud` ^5.1.1 (locked at 5.1.1, amethyst's version; MIT) in place
+  of `audioplayers`, which nothing else used and is gone from `pubspec.yaml`.
+- **`SoundEngine`** (`lib/services/sounds.dart`): `SoLoud.init` once at start; every effect
+  read from the bundle and decoded into memory (`rootBundle.load` + `loadMem`,
+  `LoadMode.memory`, never `loadAsset`); each play `SoLoud.play`, fire and forget; the
+  device's idle timeout off while the game is on screen, zero when hidden (`Sounds.hide`,
+  `Sounds.show` on `AppLifecycleListener` in `lib/main.dart`). `engineSettingsFor`: Android
+  low latency, 48 kHz, 1024 frames; iOS 48 kHz, 4096 frames, low latency off (amethyst's).
+  The iPhone's "ambient" category in `ios/Runner/AppDelegate.swift` (SoLoud leaves the
+  session to the app; not built on a Mac yet).
+- **Kept:** `AudioSounds` and its slots (the cap of three, `case_solved` always, the
+  150 ms drop, `Sfx.voices` now limits of voices), the doors first at start, the buzzes.
+  `Sfx.lowLatency` renamed `Sfx.uncapped`; `Sounds.warmed` now every effect;
+  `soundContext` and `wavLength` removed.
+- **Docs:** Sound.md 7 and 8, APP-UX-011, APP-UX-030, Licences.md, Building.md,
+  Coverage.md, History.md ("The sound effects on the audioplayers package").
+- **Tests:** `test/services/sounds_test.dart` (the settings per platform, the ambient
+  category, every effect warmed, the output kept awake and let go),
+  `sound_pacing_test.dart` (the `wavLength` test gone), `test/screens/licences_test.dart`.
+  A release APK built; not installed.

@@ -52,7 +52,7 @@ the page cannot fall behind the build. The direct ones (2026-12-01):
 | Package | What for | Licence |
 |---|---|---|
 | `flutter`, `flutter_localizations` (the Flutter SDK, with the Dart SDK, the engine and Skia or Impeller under it) | Everything on screen; Material's own words in the game's language | BSD 3-Clause, and those of the engine's own third parties, all on the page |
-| `audioplayers` (and its platform packages) | Plays the sound effects (APP-UX-011) | MIT |
+| `flutter_soloud` (since 2026-12-12; `audioplayers`, MIT, before) | Plays the sound effects: one mixer, the SoLoud engine and miniaudio built in (APP-UX-011) | MIT; inside it SoLoud is zlib/libpng and miniaudio public domain or MIT-0, neither asking for attribution in a built app (checked 2026-12-12; the page shows the package's MIT notice) |
 | `shared_preferences` (and its platform packages) | Saved ticks and lessons, heads or letters, grid numbers, sound, vibration, language, the statements shown per case (the mode is not saved; `lib/services/progress.dart`, checked 2026-12-03) | BSD 3-Clause |
 | `package_info_plus` (and its platform packages) | The version and build on the About card (APP-UX-023, 2026-12-05) | BSD 3-Clause |
 | `url_launcher` (and its platform packages) | Opens jini.solutions in the browser from the About card (APP-UX-023, 2026-12-05) | BSD 3-Clause |

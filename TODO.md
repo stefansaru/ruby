@@ -1784,3 +1784,13 @@ in docs/History.md). Every item named here says what is left.
     corner_cafe_counter_ne, _se and corner_sofa_se were off: "redraw only those ... from the
     originals". On the 17 surface kinds that the game lays tops on (lib/data/table_tops.dart):
     "Do blank tops AND keep the baked in props": both kept as variants.
+  - Done 2026-12-12 (worktree agent): `flutter_soloud` 5.1.1 in place of `audioplayers`
+    (removed). `SoundEngine` in `lib/services/sounds.dart`: one mixer started at the app's
+    start, all 27 effects decoded into memory at start (bundle bytes + `loadMem`), each play
+    a new voice, the output kept running on screen and let go when hidden (`Sounds.hide` /
+    `show` in `lib/main.dart`). Android: low latency, 48 kHz, 1024 frames; iOS: 48 kHz, 4096
+    frames, low latency off, "ambient" set in `AppDelegate.swift`. The cap of three, the
+    jingle always, one click per object, the 150 ms drop and the buzzes unchanged.
+    docs/Sound.md 7 and 8, APP-UX-011, APP-UX-030, Licences.md, History.md. To hear on the
+    phone (TODO 138): the clicks in step with the objects, no crackle, music of another app
+    going on.

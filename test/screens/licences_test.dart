@@ -11,7 +11,7 @@ import 'package:ruby/services/store.dart';
 
 final List<LicenseEntry> _entries = <LicenseEntry>[
   const LicenseEntryWithLineBreaks(<String>[
-    'audioplayers',
+    'flutter_soloud',
   ], 'MIT License\n\nPermission is hereby granted, free of charge.'),
   const LicenseEntryWithLineBreaks(<String>[
     'VT323 (font)',
@@ -21,7 +21,7 @@ final List<LicenseEntry> _entries = <LicenseEntry>[
     'shared_preferences_android',
   ], 'Copyright 2013 The Flutter Authors. BSD-style licence.'),
   const LicenseEntryWithLineBreaks(<String>[
-    'audioplayers',
+    'flutter_soloud',
   ], 'A second notice of the same package.'),
 ];
 
@@ -69,7 +69,7 @@ void main() {
     expect(
       <String>[for (final l in all) l.name],
       <String>[
-        'audioplayers',
+        'flutter_soloud',
         'shared_preferences',
         'shared_preferences_android',
         'VT323 (font)',
@@ -118,7 +118,7 @@ void main() {
     expect(find.text('Content'), findsOneWidget);
     expect(find.text('Case sensitive'), findsOneWidget);
     Finder row(String name) => find.byKey(ValueKey<String>('licence-$name'));
-    expect(row('audioplayers'), findsOneWidget);
+    expect(row('flutter_soloud'), findsOneWidget);
     expect(row('VT323 (font)'), findsOneWidget);
 
     final box = find.byKey(const ValueKey<String>('licences-search'));
@@ -126,7 +126,7 @@ void main() {
     await tester.pump();
     expect(row('shared_preferences'), findsOneWidget);
     expect(row('shared_preferences_android'), findsOneWidget);
-    expect(row('audioplayers'), findsNothing);
+    expect(row('flutter_soloud'), findsNothing);
 
     // A word of a licence text: nothing by the names alone...
     await tester.enterText(box, 'open font');
@@ -148,10 +148,10 @@ void main() {
     // The clear button empties the box: every row again.
     await tester.tap(find.byKey(const ValueKey<String>('licences-clear')));
     await tester.pump();
-    expect(row('audioplayers'), findsOneWidget);
+    expect(row('flutter_soloud'), findsOneWidget);
     expect(row('shared_preferences'), findsOneWidget);
 
-    await tester.tap(row('audioplayers'));
+    await tester.tap(row('flutter_soloud'));
     await tester.pumpAndSettle();
     expect(find.byType(LicenceTextScreen), findsOneWidget);
     expect(find.textContaining('Permission is hereby granted'), findsOneWidget);

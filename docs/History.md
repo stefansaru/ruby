@@ -2294,3 +2294,30 @@ within each car"):
 - **The nose drawings** were 32 x 32, `objects/train_nose_{n,s,e,w}` (docs/Art.md 12.74).
 - **The cars stood still**: the sway of 2026-12-11 (the section above) returned no car. Since
   then each car bobs up and down, a device pixel at most (docs/features/BoardLife.md 9).
+
+## The sound effects on the audioplayers package (2026-12-01 until 2026-12-12)
+
+From the first sound (2026-12-01) until the switch to one live engine (2026-12-12; owner:
+the effects come "a fraction of a second" after what is seen, then "yes, switch the sounds
+to flutter_soloud now"; docs/Sound.md section 7):
+
+- **The package was `audioplayers`** (6.x, MIT), chosen on 2026-12-01 as small and
+  maintained, with one API for every platform; `flutter_soloud` was set aside then for its
+  native engine built from C++ on every platform.
+- **Each effect had its own players of the phone's**, in the package's ordinary mode
+  (Android's MediaPlayer, a decoder and audio track each), made and given their file once,
+  in `ReleaseMode.stop` so that a rung-out player started again with one `resume()`. Only
+  thirteen effects were got ready at start (`Sounds.warmed`); the others were made on
+  their first play, which was dropped when more than 150 ms late.
+- **The board's clicks and the doors' pops** (`board_land`, sixteen players, and
+  `door_land`, three; `Sfx.lowLatency`) were on Android's SoundPool, the package's
+  low-latency mode, from 2026-12-07: one loaded file per pool, each play a new stream,
+  `stop()` then `resume()` on a rung-out stream; SoundPool could not say how long a file
+  rang, so the length was read from the WAV header (`wavLength`).
+- **The audio context** was the package's `AudioContext` (`soundContext()`): on Android
+  usage "game", content "sonification", no audio focus; on iOS the category "ambient".
+  The engine since then sets no usage on Android (AAudio's default, media) and leaves the
+  iPhone's category to `ios/Runner/AppDelegate.swift`.
+- **Each play started through a player of the phone's**, with that player's own start
+  delay, and no output was kept running between sounds: the likely source of the lag the
+  owner heard (not measured).
