@@ -1898,3 +1898,5 @@ in docs/History.md). Every item named here says what is left.
     Found: none of the 38 hats and glasses fits the head chart (they fill the canvas): all to
     refit like the scarves. For the code later: top_lantern and top_narrow_candle into the light
     kinds; rename top_narrow_salt_pepper to top_narrow_coffees; lift a person on a seesaw end.
+  - Owner: "please refit the hats and glasses now too, make sure they fit properly on the
+    characters, then show me how they look".
