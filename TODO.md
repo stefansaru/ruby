@@ -1910,3 +1910,10 @@ in docs/History.md). Every item named here says what is left.
   (Pirate Cove, Ancient Greece, Victorian Street, Stone Age, Viking farm, Monastery), "Please
   find other low risk locations. Should have as many as cats, detective and christmas";
   **ships after bravo**. Clarifications continue.
+  - Owner's answers, round 2: 12 places, the Vintage ones not added on top; **a new cast per era**
+    (new characters with era names); **each era its own lost artefacts**; **people only** (no
+    cat or Christmas versions). Then: "we should have the same amount of places in every door":
+    **all 12**: the three Vintage places (Steam Train, Ocean Liner, Grand Hotel) move from
+    Detective to History, whose twelve are the Castle, the Pyramid, Ancient Rome, Pirate Cove,
+    Ancient Greece, Victorian Street, Stone Age Village, Viking Farm, Monastery, the Steam
+    Train, the Ocean Liner and the Grand Hotel. Detective keeps its 12 places of today.
