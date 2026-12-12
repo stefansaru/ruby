@@ -1675,3 +1675,12 @@ in docs/History.md). Every item named here says what is left.
   winch, mat, plank bridge, raft, trough, lane rope, bank teller counter, service counter)
   drawn through the pixelart MCP at 32 a square by the pilot's rules; a sheet for the owner,
   blind-tested; drafts, not into assets/ until the owner says.
+- Owner 2026-12-12, on the redraw of the ten (poc_pixelart/redraw10): the pixelart MCP
+  look is chosen, and "Every detective object. Please provide a html report in output/...
+  somewhere, that shows before, after and a tick "OK" and a comment area. There should be a
+  button at the bottom that generates a prompt with the review." Fixes to the ten: no paddle
+  on the raft; nothing under the trough and no vertical metal legs on it; the lane rope's
+  floats rounder; the glass display (bank teller) counter with no other objects; the
+  checkout (service) counter with nothing on it but the cash register.
+  - Owner, same day: "The paddle boat and the wooden raft can both be kept. Just they need
+    some redrawing." (Today's raft drawing is a paddle boat; the pilot drew a log raft.)
