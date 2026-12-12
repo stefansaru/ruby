@@ -5169,3 +5169,48 @@ are now grid32 files (64 x 42, 32 x 74), laid by `gridRise` like every redrawn d
 **Questions for the owner.** The standing larder shelves and clothes rack are drawn facing the
 camera like the whiteboard and the net (the turned view of docs/ArtStyle.md 3 reads as a strip at
 32 pixels): is that the rule for every standing shelf? The hedges' top teal: or a darker green?
+(Answered 2026-12-12, 12.73: every standing shelf, rack and board faces the camera; the teal kept.)
+
+### 12.73 Round 5: the owner's verdict on round 4, by hand and minimal (2026-12-12; owner)
+
+**Asked** (the owner on `output/scratch/more38/`, TODO.md "Art round 4 ruled"): kept the hedges'
+teal top; ruled that every standing shelf, rack and board faces the camera; and "Look again at
+tiny farm, how minimalistic it is and aim for something like that" (`input/farm_example`: flat
+fills in two or three shades, one dark contour round every part, few parts). **Every drawing of
+this round is drawn by hand** (`output/a4/hand/round5.py`): each part (a button, a jar, its lid, a
+cup's handle, a teapot's spout) is drawn on its own canvas and outlined in ink before it is laid on
+the drawing, so every part has its own contour. No AI picture (0 USD). Before | after sheets at 1x
+and 4x: `output/scratch/more41/` (01 to 08). Drafts until the owner's verdict.
+
+| Files | The owner | Now |
+|---|---|---|
+| `objects/flower_bush`, `_2` | "flower petals need to be better defined" | four big blooms, each of five round petals drawn one by one with its own dark ring (rose; grey for the white), so the seams between petals show; the bloom's outline ink; a 3 x 3 heart; the leaves between the blooms |
+| `wide/control_console` (h1 copy), `_h1`, `_h2`, `_v1`, `_v2` | "all buttons should have contours clearly defined" | the four buttons each a colour block lit along its top in a full ink frame (red, yellow, green, blue); the rest of round 4's console kept |
+| `wide/clothes_rack_v1`, `_v2` | "some black at the top of the clothes ... identical t shirts" | a chrome frame with two rails, two identical T-shirts on each (blue; red), each with its contour and a lit left side, on grey hangers (no ink above the shirts) |
+| `objects/safe`, `_2` | "contours ... like the safe" | a body with a lit top, the door as a panel in a dark line, a round dial with its contour and a mark, a bar handle, two hinges, feet; grey, navy with brass |
+| `objects/washstand_2` (the sink) | "same for the sink" | a cream basin, its water bowl in a taupe line, a stone pedestal and foot, a brass tap, each part outlined |
+| `objects/sunbed`, `_2` | "the green-white dashes are too high in contrast ... dimmer color with contour" | the raised back with a cream pillow and the long bed, each a white frame's rails round a cushion in two close tones (teal; orange and sand), legs |
+| `wide/park_bench` (h1 copy), `_h1` | "the horizontal benches are seen from below, should be seen from top" | seen from the top: the back as a strip along the top, three seat slats, the iron ends, small feet; the standing one kept ("almost ok") |
+| `vintage/objects/serving_trolley`, `_2` | "the tea pots look weird ... clearly defined details and less details" | two trays on two legs, two wheels, a handle; a round teapot with a lid and knob, a spout and a handle loop with its hole (white; copper on the green trolley) |
+| `wide/larder_shelves` (h1 copy), `_h1`, `_h2`, `_v1`, `_v2` | "basic jar lids, and use contour also for cheese ... needs to be re-done" | a cabinet with three shelves lying, five standing; jars 6 x 8 with a plain lid (brass; grey) and the jam's colour, a glint; cheese wedges with a sloped top, rind and two holes, each outlined |
+| `wide/long_desk` (h1 copy), `_h1`, `_h2` | "the monitor should be slightly up" | the screen 5 rows higher on a longer stem, its base on the top, a keyboard |
+| `wide/service_counter_v2` | "should be a bell not a triangle" | a round brass dome (rows 5, 7, 9, 9 wide) on a dark plate, a knob on a short stem |
+| `wide/display_case_h2` | "ok to have two objects, but defined better with contour" | a bowl of red fruit and a teal vase, each outlined |
+| `objects/dining_table`, `_2`, `vintage/objects/dining_table`, `_2` | "the coffee cups should be clearly defined with contour especially the holder" | a cup 5 x 4 with its tea, a handle loop with a hole, a saucer, each outlined |
+| `life/snail_f1`, `_f2` | (the coordinator's emulator audit: on a path the snail read as see-through, its body in the gravel's own taupes) | the body in the rose ramp (#c97a7e, its shade #a65a64), warmer and darker than gravel, stone and sand and apart from grass; an ink line where the shell meets the body, so the shell has its whole contour; canvas and frames unchanged |
+
+**Narrow tops** (owner, 2026-12-12, by multiple choice: "Small items for them"): a counter that
+runs down the board (a worktop or a bar standing) shows a top only about 10 art pixels wide, and
+every top of `tops/` is wider, so the view draws them at half size. Eight new tops at the board's
+pixel, each at most 10 pixels wide with its contour, on the tops' contract (docs/ArtStyle.md 1.1:
+32 x 32, centred across, the lowest pixel on row 24), drawn by hand
+(`output/a4/hand/narrow_tops.py`): `tops/narrow_cup` (a cup on its saucer, a handle loop),
+`narrow_vase` (a teal vase with one red flower), `narrow_phone`, `narrow_salt_pepper` (a white
+and a brown shaker), `narrow_plant` (a round plant in a clay pot), `narrow_candle` (on a brass
+dish, lit), `narrow_mug` (red, a handle loop), `narrow_books` (two books stacked, their pages
+showing). `sizes.json` rows `"group": "top"`. **Left to the view:** pick from them for a narrow
+counter.
+
+**The standing volleyball net** ("no vertical nets please, just use something else instead"):
+not drawn here: another agent makes the generator lay the net only across a row and deletes
+`wide/volleyball_net_v1`, `_v2` with their `sizes.json` rows (the coordinator, 2026-12-12).

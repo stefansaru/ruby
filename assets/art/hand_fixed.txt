@@ -295,3 +295,14 @@ wide/park_bench_v1.png
 wide/service_counter_v2.png
 wide/volleyball_net_v1.png
 wide/volleyball_net_v2.png
+# round 5 of 2026-12-12 (docs/Art.md 12.73)
+life/snail_f1.png
+life/snail_f2.png
+tops/narrow_books.png
+tops/narrow_candle.png
+tops/narrow_cup.png
+tops/narrow_mug.png
+tops/narrow_phone.png
+tops/narrow_plant.png
+tops/narrow_salt_pepper.png
+tops/narrow_vase.png
