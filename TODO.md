@@ -2057,3 +2057,8 @@ in docs/History.md). Every item named here says what is left.
   OVER the wall behind it (only a room's bottom lip covers objects). Specify, implement, test.
   Then: "go ahead with the gameplay audit. Look for the kind of things we found and fixed today".
   - Borders code (owner): after the audit and its fixes. The pieces in sprites/pixellab/borders/ need fixing first (strips too tall, castle openings too wide, railings without posts).
+- Owner 2026-12-12: "not all the animations and graphics seems to be in." Ruled for the next
+  build, now: the drop-ins (the 59 scene animations as drawn frames, place banners, screen panels
+  and doors); lighten the 10 dark floors; redraw the 45 standing objects narrow enough for one
+  column; the code for the new critters per place, the new water waves, riders on seesaws, light
+  and flicker on the lantern and candle tops (and the coffees' steam).
