@@ -1764,3 +1764,13 @@ in docs/History.md). Every item named here says what is left.
   Ruby today: audioplayers, a MediaPlayer per voice (SoundPool only for board_land and
   door_land). Proposal to the owner: move ruby to the same design.
   - Owner: "yes, switch the sounds to flutter_soloud now". In progress (a worktree agent).
+- Owner 2026-12-12, on the PixelLab run: "please check corner_cafe_counter_ne_v1,
+  corner_sofa_se_v1, corner_cafe_counter_se_v1, please identify the objects that have
+  animations associated, e.g. chocolate fountain, fountain, waterfall, etc... and make
+  animations for those".
+  - Found: the cafe corner counters crowded with props, ne_v1 running into its empty
+    quarter, the corner sofa drawn in a diagonal view. Animated kinds: fireplace, campfire,
+    candle, lantern, stove, bread oven (flames), fountain, chocolate fountain, waterfall
+    (water), the duck (dip), the board-life creatures. A subagent makes the animations
+    (animate_image_pixminimax, 4-8 frames) and redraws every faulty corner from an L-shaped
+    front-on guide (create_image_pixflux, init image).
