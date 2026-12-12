@@ -1833,3 +1833,9 @@ in docs/History.md). Every item named here says what is left.
     no walls, fences or hedges on the board's outer edge (in A the hedge only separates the pines
     from the garden and beach; no west/south garden wall, no east beach, no east/south lake
     edge): this replaces "each area's own edge". Further clarifications invited.
+  - Owner's answers on the round-2 border options (output/scratch/more54): grid lines on the
+    floor only, "perhaps a thin light line between two thin dark lines"; windows "b Opening
+    with a sill" (sunlight on the floor inside); two areas on the same ground: "b Slightly
+    different shade"; a one-square-tall room: "keep as is, draw object over the wall. The wall
+    is behind the object" (refines R3: a wall above an object is behind it; the object is
+    drawn over that wall).

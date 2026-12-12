@@ -1,6 +1,6 @@
 # Borders without black lines (DRAFT)
 
-**Status: draft for the owner, 2026-12-12. Nothing here is built.** It belongs with the PixelLab
+**Status: draft for the owner, 2026-12-12 (round 2 after the owner's rulings of the same day). Nothing here is built.** It belongs with the PixelLab
 art spec (docs/ArtSpecPixelLab.md, also a draft) and would replace, once approved, the one dark
 line (`boardInk`, 0.09 of a square) that `lib/widgets/case_grid.dart` draws today on every area
 border.
@@ -15,11 +15,39 @@ Owner's answers of the same day, built in below:
 1. **Inner walls** between rooms of one building are in that building's own material (brick
    shop or bank, plaster house, logs in a cabin); trains and boats get their own (the car's
    partition with its door; a riveted bulkhead or ship panelling with a porthole).
-2. **The board's outer edge**: each area ends in its own edge (rooms in their outer wall, outdoor
-   areas in a fence, hedge, shore or kerb as fits), with the surroundings drawn beyond.
-3. **Soft natural edges** (grass/sand, meadow/field): the owner wants to see the options before
-   ruling whether a faint marker sits on the area line: mockup A shows (a) natural only, (b) a
-   thin light seam, (c) a row of pebbles.
+2. ~~**The board's outer edge**: each area ends in its own edge~~ (replaced the same day by
+   ruling R6 below: nothing on the outer edge).
+3. **Soft natural edges** (grass/sand, meadow/field): decided the same day, R1 below.
+
+### The owner's rulings on the first mockups (2026-12-12, on `output/scratch/more53`)
+
+- **R1 Soft edges between natural grounds: natural only** (option a): no seam, no pebbles on the
+  line. *Why:* the owner chose (a) on mockup A's insets. Same-ground pairs are open (Q3 below).
+- **R2 Walls like mockup B, a little taller** (now a 34 px see-through face, was 26; an 18 px
+  bottom lip, was 14). **An open door is only an opening**: a gap in the wall, no frame, no
+  threshold, no door drawn. **Only a closed door is drawn**, closed, standing in the wall (the
+  face or the lip). *Why:* owner, "Like B. I like it", and on the doors of mockup B.
+- **R3 Walls are drawn over the objects behind them**: an object's rise never covers a wall (in
+  B the wall between the kitchen and the living room covers the top of the red armchair). The
+  people (heads) stay over the walls, as a piece the player places must always show. *Why:* owner,
+  on the armchair in B's living room.
+- **R4 Behind a see-through wall the floor is the area behind's**: under the face of the wall
+  between the living room and the kitchen, the kitchen's tiles show, not the living room's
+  planks; under an outer wall's face, the street's cobbles. *Why:* owner, same remark.
+- **R5 No big square floor tiles.** Square tiles only small (8 px at 64 a square, eight to a
+  square side); otherwise planks, pavers in running bond, small mosaic, cobbles. *Why:* owner,
+  big square tiles "confuse the player with the grid". The PixelLab floors `tile` and `stone` (two
+  tiles to a square side) are therefore out for indoor floors until redrawn small.
+- **R6 Nothing on the board's outer edge**: no wall, fence, hedge, rope, float line or shore.
+  In A the hedge only separates the pines from the garden and the beach (not around the pines);
+  no west or south garden fence, no east edge of the beach, no east or south edge of the lake. A
+  room at the edge simply ends; the surroundings continue its ground, dimmed. *Why:* owner; this
+  replaces "each area's own edge" (answer 2 above).
+
+Revised mockups: `output/scratch/more54/A_outdoor_r2.png`, `B_town_r2.png` (made by
+`borders_r2.py` in the same folder). B was rearranged so that its buildings have walls facing
+outdoors (the street now runs above them, the garden below), since the top edge no longer has
+walls: the shop's, kitchen's and cabin's top walls carry the windows and doors.
 
 Mockups: `output/scratch/more53/borders_A_outdoor.png`, `borders_B_town.png`,
 `borders_C_today.png`, side by side in `borders_options.png` (made by `borders_mock.py`; the
@@ -35,8 +63,9 @@ borders are hand-drawn stand-ins in the intended style, not art). The counts bel
 - **Each border belongs to one side** (the "owner side" column). *Why:* a person or an object on
   the other side must never be covered. The rules for who owns it:
   - a **room owns its walls**: against the outdoors the whole wall stands inside the room (its
-    side cap 7 px inside the line, its top wall's see-through face hanging 26 px into the room,
-    its bottom wall a solid low lip 14 px inside the room). The outdoor square stays clear;
+    side cap 7 px inside the line, its top wall's see-through face hanging 34 px into the room
+    over the floor of the area behind (R4), its bottom wall a solid low lip 18 px inside the room;
+    R2). The outdoor square stays clear;
   - between **two rooms**, the cap sits centred on the line and the face hangs into the lower
     room (as the pilot, `output/scratch/more52/pilot_front.png`); between two **buildings** the cap
     is split, each half in its own building's material (4 + 4 px);
@@ -49,8 +78,10 @@ borders are hand-drawn stand-ins in the intended style, not art). The counts bel
   16 px so it hides no head), a **soft transition** (tufts, shore, snowy bank: no height).
 - **No black line.** Every border is drawn in its own material's darkest step (brick's dark red,
   logs' dark brown, the hedge's dark green), never in the outline brown-black or `boardInk`.
-- **The faint grid inside an area** stays (a 1 px light line at about 13%), so squares can be
-  counted; the area borders are now what the material says, not a thicker line.
+- **Grid lines** are the menu's switch (Grid numbers / lines), not part of the borders: off, the
+  board shows no line at all; on, one of the styles of Q1 below. The area borders are what the
+  material says, not a thicker line.
+- **Walls over objects, people over walls** (R3); **nothing on the outer edge** (R6).
 - Thickness is in **art pixels at 64 a square** (shown at 1x or 2x on a phone, never a fraction).
 
 ## 2. The area classes (27)
@@ -256,6 +287,9 @@ building per room; a train has one car per room.
 
 ### The board's outer edge, per class
 
+*(Superseded by R6, 2026-12-12: nothing is drawn on the outer edge; the "Edge drawn" column no
+longer applies. The counts stay as a record of how often each class touches the edge.)*
+
 Counted as square edges on the board's edge (or beside a missing square), and as case-areas that
 touch it. Beyond the edge the surroundings continue the edge square's ground, dimmed (about 45%
 toward dark brown) so the board's edge reads; a room's surroundings are pavement or grass.
@@ -305,7 +339,8 @@ pairs are flagged **RISK** in the table and six **watch**:
 - **Two grounds of one colour family**: GRASS/MEADOW (two greens), SNOW/SNOWPATH (white on white),
   SQUARE/STREET (grey stone on grey cobble), and the watches ICE/SNOW, ICE/SNOWPATH, PATH/SAND,
   PATH/SOIL, SNOW/SNOWFOREST.
-- **The proposed fix** (owner to choose in mockup A's insets): on every soft border, a marker
+- *(Superseded by R1, 2026-12-12: natural only on soft edges; the same-ground pairs are Q3.)*
+  **The first proposal**: on every soft border, a marker
   **exactly on the line**, the same in every place so the player learns it once: (b) a thin light
   seam (1 px at about 60%, a second at 25%), or (c) a row of small pebbles (in snow: snowballs;
   on a square: setts) every 9 px. (a) natural only is safe for pairs of clearly different grounds
@@ -395,6 +430,22 @@ Notes:
 
 ## 7. What the mockups show (stand-ins, not art)
 
+Round 2 (`output/scratch/more54`, after R1-R6):
+
+- **A_outdoor_r2**: natural edges only (grass tufts over the sand, wet sand and foam below the
+  beach, an earth bank and foam below the garden); the hedge only along the pines' bottom edge;
+  nothing on the board's edge.
+- **B_town_r2**: Street (top), brick Shop on terracotta pavers, plaster Kitchen on a small mosaic
+  and Living Room on planks, log Cabin on dark planks, Garden (bottom). Walls 34 px; the faces
+  show the street's cobbles and, in the living room, the kitchen's mosaic; the wall covers the
+  armchair; open doors are gaps (shop to street, kitchen to living room, living room and cabin
+  to garden), closed doors drawn (cabin to street, shop to garden). Windows drawn as option (a)
+  of Q2 until the owner chooses.
+- Seen in B: a **one-row room loses most of its square to its walls** (the living room: 34 px
+  face + 18 px lip of 64), so its object is half hidden. See Q4.
+
+Round 1 (`output/scratch/more53`):
+
 - **A, outdoor**: Pines (a hedge along the forest's edge, on the forest side), Garden, Beach
   (grass tufts over the sand), Lake (a sandy shore below the beach, a rocky rim beside the
   garden, a float line at the board's edge); a picket fence, a rope on posts and a hedge on the
@@ -407,10 +458,30 @@ Notes:
 
 ## 8. Open questions for the owner
 
-1. The soft-edge marker: (a), (b) or (c), and on which pairs (section 4).
-2. Same-ground pairs (Camp Field/Tents, Dunes/Sand, Slope/Summit, Market/Square, Bow/Deck): the
-   markers proposed (rope, sand fence, poles, sett band, rail), or a ground change instead (e.g.
-   the Dunes drawn with dune grass, the Summit in deeper snow)?
-3. The class choices of section 2 (hotel, school and museum in brick; kiosks in planks).
-4. Water at the board's edge: a float line, or nothing (the water simply continues, dimmed)?
-5. Pro tilesets (~800 generations, richest) or `create_tiles_pro` tilesets (~320)?
+Round 2 (2026-12-12), each with an options picture on the revised boards (`output/scratch/more54`):
+
+- **Q1 Grid lines** when the menu switches them on (`Q1_grid_lines.png`, close-ups at about 2x):
+  (a) thin dark lines at 15% over the floor and objects, under the walls and people; (b) corner
+  marks only, a small cross at each square corner; (c) light lines, white at 25%; (d) lines on the
+  floor only, broken by objects and walls. *Seen:* (a) and (d) read best on grass and planks, (c)
+  vanishes on light floors (the mosaic, sand), (b) is the quietest but hard to count squares by.
+- **Q2 Windows** in the tall see-through walls (`Q2_windows.png`, close-ups of the kitchen and
+  cabin): (a) a framed glass pane in the face, with a sill; (b) an opening with a low sill (the
+  street seen through it) and sunlight cast on the floor inside; (c) a small pane with curtains
+  drawn on the face; (d) the wall unchanged, only a patch of sunlight on the floor.
+- **Q3 Same-ground neighbours** under "natural only" (`Q3_same_ground.png`, the camp's Field and
+  Tents, both grass; the nine RISK pairs of section 4): (a) nothing, only the area tabs (the two
+  areas cannot be told apart); (b) the second area in a slightly different shade (a warmer grass);
+  (c) a low dry-stone wall on the line; (c') a line of small bushes on the line. The same choice
+  would carry to sand/sand, snow/snow, square/square and deck/deck.
+- **Q4 One-row rooms** (new, seen in B_town_r2): with a 34 px face and an 18 px lip, a room one
+  square tall keeps only 12 px of clear floor and its object is half covered (R3). Keep it, thin
+  the lip of a one-row room, or lift objects in such rooms?
+
+Still open from round 1:
+
+1. The class choices of section 2 (hotel, school and museum in brick; kiosks in planks).
+2. Pro tilesets (~800 generations, richest) or `create_tiles_pro` tilesets (~320)?
+
+Settled: the soft-edge marker (R1: none); water at the board's edge (R6: nothing, the water
+continues, dimmed).
