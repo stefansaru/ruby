@@ -1763,3 +1763,4 @@ in docs/History.md). Every item named here says what is left.
   device kept running while the game is on screen (idle timeout off), fire-and-forget plays.
   Ruby today: audioplayers, a MediaPlayer per voice (SoundPool only for board_land and
   door_land). Proposal to the owner: move ruby to the same design.
+  - Owner: "yes, switch the sounds to flutter_soloud now". In progress (a worktree agent).
