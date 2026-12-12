@@ -4,13 +4,13 @@ id: snow_bank_lying
 variant: v1
 kind: snow bank
 group: object
-shows: "a long white snow mound with blue shading and dry twigs, drawn on a slant"
+shows: "a long bumpy bank of piled snow lying straight across two squares, front-on"
 matches_name: yes
 canvas: 128x128
-object_box: 119x96
+object_box: 116x70
 squares: 2
 orientation: lying
-front_on: no (on a slant)
+front_on: yes
 modes: [christmas]
 periods: [today]
 places: [stable, village, wintercity, frozenlake, snowtrain, winterpark]
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [snow mound, twigs, blue shadow edge]
+contains: ["piled snow"]
 contains_other_kinds: []
-issues: [drawn on a diagonal slant (fault 4)]
+issues: []
 status: draft
 review: ""
 ---
 
 A long bank of white snow with blue shading and a few dry twigs and grass stalks, drawn as a slab running on a diagonal rather than straight across.
+
+Fix round 7 (2026-12-12, minor list): redrawn with create_1_direction_object (128 canvas, the plan's obj128 prefix, 4 candidates; candidate 0) to the entry's prompt plus "its length running straight left to right, square ends, never diagonal, never at a slant; no shovel, no stones, no grass": the old one lay on a diagonal slant (fault 4). The old picture is replaced/snow_bank_lying_v1_r7.png.

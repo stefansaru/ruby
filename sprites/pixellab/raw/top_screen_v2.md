@@ -4,10 +4,10 @@ id: top_screen
 variant: v2
 kind: top
 group: top
-shows: "a black flat monitor on a stand with a keyboard, the screen facing the viewer"
+shows: "the plain grey back of a flat computer monitor on its stand, seen from behind"
 matches_name: yes
 canvas: 32x32
-object_box: 26x29
+object_box: 30x27
 squares: 1
 orientation: front
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: n/a
 blank_top: no
-contains: [monitor, stand, keyboard]
+contains: ["grey monitor back", "stand"]
 contains_other_kinds: []
-issues: ["the screen faces the viewer, not the person behind the desk (fault 8)"]
+issues: []
 status: draft
 review: ""
 ---
 
 A modern dark flat-screen monitor on a small stand with a green light and a dark keyboard in front, its screen facing the viewer.
+
+Fix round 7 (2026-12-12, minor list): redrawn with create_1_direction_object (32 canvas, the plan's top32 prefix, 64 candidates; candidate 0): "the plain grey back of a computer monitor on its stand, seen from behind and above: the screen faces away from the viewer", so the screen faces the person behind the desk (fault 8). The old picture is replaced/top_screen_v2_r7.png.
