@@ -61,7 +61,61 @@ def section_of(e):
         return f"Objects: {', '.join(e.get('modes', []))}"
     return {"head": "Heads: people", "head_cat": "Heads: cats", "head_christmas": "Heads: Christmas",
             "look": "Looks (hats, glasses, scarves)", "find": "Things to find", "top": "Tabletop items",
-            "wall": "Walls, doors, windows", "floor": "Floors", "life": "Board life"}.get(g, g)
+            "wall": "Walls, doors, windows", "floor": "Floors, first pass (replaced by the seamless ones below)", "life": "Board life", "head_person": "Heads: people", "head_mouse": "Heads: mice", "look_person": "Looks: people (hats, glasses, scarves)", "look_cat": "Looks: cats"}.get(g, g)
+
+
+def extras(sections):
+    """The drawings outside prompts.json: banners, screens, surroundings, floors, animations."""
+    pl = ROOT / "sprites/pixellab"
+    groups = [
+        ("Place banners", pl / "banners", lambda s: ART / "ui/place_tops" / f"{s}.png", 1),
+        ("Screens: panels, doors, paper", pl / "screens", lambda s: ART / "ui" / f"{s}.png", 2),
+        ("Surroundings (outside the board)", pl / "surroundings", lambda s: None, SCALE),
+        ("Floors, seamless (shown 2 x 2)", pl / "tiles", lambda s: ART / "floors" / f"{s}.png", SCALE),
+    ]
+    n = 0
+    for title, folder, today_of, k in groups:
+        stems = {}
+        for f in sorted(folder.glob("*_v*.png")):
+            m = re.fullmatch(r"(.+)_(v\d+)", f.stem)
+            if m:
+                stems.setdefault(m.group(1), []).append((m.group(2), f))
+        for stem, vs in stems.items():
+            eid = f"{folder.name}_{stem}"
+            figs = []
+            for tag, f in vs:
+                im = Image.open(f).convert("RGBA")
+                if folder.name in ("tiles", "surroundings") and im.width <= 64:
+                    t = Image.new("RGBA", (im.width * 2, im.height * 2))
+                    for dx in (0, im.width):
+                        for dy in (0, im.height):
+                            t.paste(im, (dx, dy))
+                    im = t
+                im.resize((im.width * k, im.height * k), Image.NEAREST).save(IMG / f"{eid}_{tag}.png")
+                figs.append(f'<figure><img src="img/{eid}_{tag}.png"><figcaption><label><input type="checkbox" '
+                            f'data-v="{tag}"> {tag} OK</label></figcaption></figure>')
+            today = ""
+            tp = today_of(stem)
+            if tp is not None and tp.exists():
+                im = Image.open(tp).convert("RGBA")
+                kk = 1 if im.width > 300 else 2
+                im.resize((im.width * kk, im.height * kk), Image.NEAREST).save(IMG / f"{eid}_today.png")
+                today = f'<figure><img src="img/{eid}_today.png"><figcaption>today</figcaption></figure>'
+            sections.setdefault(title, []).append(
+                f'<section class="card wide" data-id="{eid}"><h2>{html.escape(stem)}</h2>'
+                f'<div class="pair">{today}{"".join(figs)}</div>'
+                f'<textarea placeholder="Comment (what to change)"></textarea></section>')
+            n += 1
+    for gif in sorted((pl / "preview/anim").glob("*.gif")):
+        eid = f"anim_{gif.stem}"
+        (IMG / f"{eid}.gif").write_bytes(gif.read_bytes())
+        sections.setdefault("Animations", []).append(
+            f'<section class="card" data-id="{eid}"><h2>{html.escape(gif.stem)}</h2>'
+            f'<div class="pair"><figure><img src="img/{eid}.gif"><figcaption><label><input type="checkbox" '
+            f'data-v="anim"> OK</label></figcaption></figure></div>'
+            f'<textarea placeholder="Comment (what to change)"></textarea></section>')
+        n += 1
+    return n
 
 
 def main():
@@ -101,6 +155,7 @@ def main():
   <textarea placeholder="Comment (what to change)"></textarea>
 </section>"""
         sections.setdefault(section_of(e), []).append(card)
+    done += extras(sections)
     body = "".join(
         f'<h3 class="sec">{html.escape(s)} ({len(c)})</h3><div class="grid">{"".join(c)}</div>'
         for s, c in sections.items())
@@ -108,10 +163,12 @@ def main():
     (OUT / "index.html").write_text(page, encoding="utf-8")
 
     def inline(m):
-        b = base64.b64encode((OUT / m.group(1)).read_bytes()).decode()
-        return f'src="data:image/png;base64,{b}"'
+        path, ext = m.group(1), m.group(2)
+        b = base64.b64encode((OUT / path).read_bytes()).decode()
+        return f'src="data:image/{ext};base64,{b}"'
 
-    (OUT / "review_pixellab.html").write_text(re.sub(r'src="(img/[^"]+\.png)"', inline, page), encoding="utf-8")
+    (OUT / "review_pixellab.html").write_text(
+        re.sub(r'src="(img/[^"]+\.(png|gif))"', inline, page), encoding="utf-8")
     print(f"wrote {OUT / 'index.html'} and review_pixellab.html: {done} drawings")
 
 
@@ -126,6 +183,7 @@ TEMPLATE = """<!DOCTYPE html>
  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
  .card{background:#302d38;border-radius:8px;padding:10px 12px}
  .card.ok{outline:2px solid #4caf50}
+ .card.wide{grid-column:1/-1}
  .card h2{font-size:15px;margin:0 0 6px;word-break:break-all} .card h2 small{color:#999;font-weight:normal;font-size:12px}
  .pair{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
  figure{margin:0;text-align:center} figcaption{font-size:12px;color:#ccc}
