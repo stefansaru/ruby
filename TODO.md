@@ -1415,6 +1415,14 @@ in docs/History.md). Every item named here says what is left.
     console, clothes rack standing, safe, second washstand, sunbed, park bench, the Vintage
     corner views, the roll cage, the other modes' 80-pixel drawings and old heads); rule
     (c) for counters and desks, the owner's.
+- **The night of 2026-12-12 (owner, going to sleep):** "Please try not to get stuck i am going
+  to sleep. When you think you're done do a short analysis using a subagent to see and check".
+  The queue for the night: merge art round 5 and the book code print; then, one at a time on
+  the PC: the hint ladder (batch 9), the case rules group (batch 10), the mode doors wired
+  into the main page, the volleyball net never standing, the narrow tops picked by the view,
+  the AI cross-review of the languages (batch 4, with the alike names of batch 11), then the
+  Train Station; gates, push and a phone install after each; at the end a subagent's short
+  analysis of the night's work for the owner.
 - **The board fixes of the emulator audit (2026-12-12, 299b470), ruled:** standing (narrow)
   counters get their own small tops at full pixel size ("Small items for them"; drawn by the
   art agent, picked by the view); the snail's body recoloured (art).
