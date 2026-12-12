@@ -1743,3 +1743,9 @@ in docs/History.md). Every item named here says what is left.
   - Owner: "ok subscribed to tier 3, start the keystones" (balance 10,000, renews
     2027-01-12). Keystones started: two glass counters, the anchor winch, the car lying and
     standing, 16 heads (60 generations).
+  - Owner on the keystones (poc_pixelart/pixellab/keystones/): "Please keep all, all are
+    beautiful, the duplicates can be kept as separate variants." The bank counters' glass
+    see-through (drafts bank_N_clear.png made; the owner may touch them up); "make sure that
+    the objects are not too tall, if most objects turn out to be too tall perhaps we can
+    enlarge a bit the squares themselves" (measured: none rises more than half a square).
+    Heads: "Yes, as they are" (the style for the whole cast).

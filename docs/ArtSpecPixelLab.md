@@ -76,6 +76,13 @@ board; the view picks the board's scale so an art pixel is 1 or 2 screen pixels,
 - **No props unless the kind is that prop** (owner, 2026-12-12: "the checkout counter should have
   no other objects than the cash register"; "the glass display counter should have no other
   objects"). No text, letters or numbers on anything.
+- **Variants:** every good candidate is kept as a variant of its kind (owner, 2026-12-12, on the
+  keystones: "keep all, all are beautiful, the duplicates can be kept as separate variants").
+- **Glass is see-through** (the bank counters' screens; owner, 2026-12-12): glass pixels at about
+  45% opacity so what stands behind shows.
+- **Height:** objects stay low enough not to hide the square above; if most turn out too tall,
+  the squares grow rather than the objects shrink (owner, 2026-12-12). The keystones rise at most
+  half a square.
 - **Owner's notes per kind** (go into each kind's prompt):
   - the round rug: blue and green, never concentric red and cream rings (owner, 2026-12-12: "it
     looks like a target").
@@ -94,8 +101,8 @@ board; the view picks the board's scale so an art pixel is 1 or 2 screen pixels,
   redrawn, section 4).
 - Further keystones (a counter with glass, a metal machine, a vehicle) are generated first in
   the same style and approved by the owner before the run.
-- Heads have their own keystones: four approved heads (two women, two men) that every head call
-  uses.
+- Heads: the sixteen keystone heads of 2026-12-12 (`poc_pixelart/pixellab/keystones/head_*.png`),
+  approved by the owner "as they are", set the style for the whole cast.
 
 ## 6. How a drawing is made (PixelLab MCP)
 
