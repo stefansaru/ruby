@@ -1735,3 +1735,8 @@ in docs/History.md). Every item named here says what is left.
     in blue and green, not red and cream rings ("it looks like a target").
   - Owner: "please use the front_sheet as a style example, it's absolutely wonderful." It is
     now the first style reference (docs/ArtSpecPixelLab.md 5). The owner takes Tier 3.
+  - Pilot map drawn (output/scratch/more52/pilot_front.png, _lit.png; normal-001, front-on,
+    64 a square, the test's PixelLab objects, today's floors and heads doubled, see-through
+    walls). The full run must ask for: a standing drawing of every long object (64 x up to
+    192); wall pieces front-on (see-through face, top edge, lip, corner, door open at 45
+    degrees, window); seamless 64 floors; doors on a top wall shown in front of it.
