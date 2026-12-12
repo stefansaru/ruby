@@ -1,0 +1,97 @@
+{
+ "about": "Per frame, how far each end of the plank has moved, in art px of the 128 canvas. lift = upward (a person standing on that end is drawn this many px higher); frames f0..f7: level, between, first end down, between, level, between, other end down, between. Lying: ends left/right. Standing: ends far (top) / near (bottom). The pivot stays.",
+ "amplitude_px": 5,
+ "frames": 8,
+ "seesaw_lying_v1": {
+  "pivot_x": 63.5,
+  "left_end_lift": [
+   0,
+   -2,
+   -5,
+   -2,
+   0,
+   2,
+   5,
+   2
+  ],
+  "right_end_lift": [
+   0,
+   2,
+   5,
+   2,
+   0,
+   -2,
+   -5,
+   -2
+  ]
+ },
+ "seesaw_lying_v2": {
+  "pivot_x": 63.5,
+  "left_end_lift": [
+   0,
+   -2,
+   -5,
+   -2,
+   0,
+   2,
+   5,
+   2
+  ],
+  "right_end_lift": [
+   0,
+   2,
+   5,
+   2,
+   0,
+   -2,
+   -5,
+   -2
+  ]
+ },
+ "seesaw_standing_v1": {
+  "pivot_y": 57.0,
+  "far_end_lift": [
+   0,
+   -2,
+   -5,
+   -2,
+   0,
+   2,
+   5,
+   2
+  ],
+  "near_end_lift": [
+   0,
+   2,
+   5,
+   2,
+   0,
+   -2,
+   -5,
+   -2
+  ]
+ },
+ "seesaw_standing_v2": {
+  "pivot_y": 59.5,
+  "far_end_lift": [
+   0,
+   -2,
+   -5,
+   -2,
+   0,
+   2,
+   5,
+   2
+  ],
+  "near_end_lift": [
+   0,
+   2,
+   5,
+   2,
+   0,
+   -2,
+   -5,
+   -2
+  ]
+ }
+}
