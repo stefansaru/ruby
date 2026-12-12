@@ -4,13 +4,13 @@ id: train_seat
 variant: v2
 kind: train seat
 group: object
-shows: "a green train seat with a cream headrest cloth on a wooden base, seen at a 3/4 angle"
+shows: "a green train seat in a flat side view, white headrest cloth, on a pedestal"
 matches_name: yes
 canvas: 64x64
-object_box: 40x62
+object_box: 44x60
 squares: 1
 orientation: front
-front_on: no
+front_on: yes
 modes: [detective, christmas]
 periods: [today]
 places: [train, train_vintage, snowtrain]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [seat, headrest cloth, armrests, wooden base]
+contains: [seat back, seat cushion, white headrest cloth, pedestal]
 contains_other_kinds: []
-issues: [drawn at a 3/4 angle (fault 4)]
+issues: []
 status: draft
 review: ""
 ---
 
-A green seat with a cream headrest cloth and armrests on a wooden box base, turned at a 3/4 angle.
+A train seat in green upholstery drawn in a plain side view: the back at the left with a white headrest cloth, the cushion facing right, on a short dark pedestal. No turn, as the notes ask. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

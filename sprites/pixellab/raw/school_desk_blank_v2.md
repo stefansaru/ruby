@@ -4,13 +4,13 @@ id: school_desk
 variant: blank_v2
 kind: school desk
 group: object
-shows: "a wooden school desk with a slanted lid joined to a seat, seen at an angle"
+shows: a school desk with a wooden top joined by a metal frame to its seat
 matches_name: yes
 canvas: 64x64
-object_box: 57x50
+object_box: 56x51
 squares: 1
 orientation: front
-front_on: no
+front_on: yes
 modes: [detective, cats, christmas]
 periods: [today]
 places: [school, workshop, village, school_xmas]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "yes, the blank variant"
-contains: [desk with slanted lid, seat, metal frame, shelf under the desk]
+contains: [wooden desk top, small wooden seat, metal frame]
 contains_other_kinds: []
-issues: [drawn at an angle (fault 4)]
+issues: []
 status: draft
 review: ""
 ---
 
-A school desk with a slanted lid and a book shelf under it, joined by a metal frame to a seat with a back, drawn in a 3/4 angle view.
+A school desk seen from the side-front: a wooden seat with a low back at the left joined by one metal frame to the slanted wooden desk top at the right. The top bare. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

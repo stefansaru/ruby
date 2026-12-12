@@ -4,13 +4,13 @@ id: small_table
 variant: blank_v2
 kind: small table
 group: object
-shows: "a bare square honey wooden table drawn turned at an angle"
+shows: a small square wooden table with a bare plank top
 matches_name: yes
 canvas: 64x64
-object_box: 58x53
+object_box: 54x53
 squares: "1"
 orientation: front
-front_on: no
+front_on: yes
 modes: ["detective", "cats", "christmas"]
 periods: ["today"]
 places: ["home", "beach", "forest", "city", "farm", "school", "train", "ship", "camp", "hotel", "park", "museum", "train_vintage", "ship_vintage", "hotel_vintage", "home_cat", "farm_cat", "flowers", "paris", "flats", "catcafe", "rooftops", "cabin", "workshop", "village", "wintertown", "wintercity", "ski", "frozenlake", "grandma", "snowtrain", "winterpark", "school_xmas"]
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "yes (surface kind, blank variant)"
-contains: ["honey wood top", "four legs"]
+contains: [small table, four legs]
 contains_other_kinds: []
-issues: ["drawn turned at an angle (corner view), not front-on (fault 4)"]
+issues: []
 status: draft
 review: ""
 ---
-A bare honey-coloured square table seen from a corner, its top a parallelogram and its legs splayed. Blank.
+
+A small square table in warm wood seen from the front and above, the bare top showing its planks, four straight legs. Nothing on it. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

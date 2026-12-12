@@ -4,13 +4,13 @@ id: kiosk_vintage
 variant: v2
 kind: kiosk
 group: object
-shows: "a green wooden kiosk with a rounded roof, posters and stacks of newspapers, seen from a corner"
+shows: a green wooden newspaper kiosk with a round roof and a serving window
 matches_name: yes
 canvas: 64x64
-object_box: 53x63
+object_box: 56x62
 squares: "1"
 orientation: front
-front_on: no
+front_on: yes
 modes: ["detective"]
 periods: ["vintage"]
 places: ["train_vintage"]
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["green booth", "rounded roof", "posters on its side", "stacks of newspapers"]
+contains: [green booth, round roof, counter opening, papers inside]
 contains_other_kinds: []
-issues: ["drawn from a corner at an angle, not front-on (fault 4)", "roof touches the top edge"]
+issues: []
 status: draft
 review: ""
 ---
-A dark green booth with a barrel roof, posters pasted on its left side and newspaper stacks at its open front, drawn turned to show its corner.
+
+A 1920s-style green wooden kiosk seen from the front: a rounded green roof, a serving opening with a small counter and a few papers and parcels inside, panelled lower walls. Front-on and whole inside the canvas. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

@@ -4,13 +4,13 @@ id: school_desk
 variant: blank_v1
 kind: school desk
 group: object
-shows: "a wooden desk with a slanted lid and a separate chair beside it, seen at an angle"
+shows: a school desk with a wooden top joined by a metal frame to its seat
 matches_name: yes
 canvas: 64x64
-object_box: 58x50
+object_box: 57x51
 squares: 1
 orientation: front
-front_on: no
+front_on: yes
 modes: [detective, cats, christmas]
 periods: [today]
 places: [school, workshop, village, school_xmas]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "yes, the blank variant"
-contains: [desk with slanted lid, metal legs, chair]
+contains: [wooden desk top, small wooden seat, metal frame]
 contains_other_kinds: []
-issues: [drawn at an angle (fault 4), "the seat is a separate chair, not joined (chair is to become a kind of its own)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A school desk with a slanted wooden lid on dark metal legs and a separate wooden chair at its right, drawn in a 3/4 angle view rather than front-on. The seat is a separate chair, not joined to the desk.
+A school desk seen from the side-front: a wooden seat with a low back at the left joined by one metal frame to the slanted wooden desk top at the right. The top bare. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

@@ -4,13 +4,13 @@ id: dining_table
 variant: v2
 kind: "dining table"
 group: object
-shows: "a cloth-covered table with four place settings and two dark chairs, at a diagonal angle"
+shows: a square dining table with a white tablecloth on wooden legs
 matches_name: yes
 canvas: 64x64
-object_box: 62x53
+object_box: 54x50
 squares: 1
 orientation: front
-front_on: no
+front_on: yes
 modes: [detective, christmas]
 periods: [today]
 places: [train, train_vintage, snowtrain]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: yes, props variant
-contains: ["square table with cream cloth", "four plates", cups, "two dark wooden chairs with grey seats"]
+contains: [square table, white tablecloth, wooden legs]
 contains_other_kinds: []
-issues: ["drawn at a diagonal angle, not front-on (fault 4)", "two chairs drawn with it", "plates and cups on top (props)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A diagonal view of a square table under a cream cloth laid with four white plates and cups, a dark wooden chair on each side.
+A square table for two seen straight from the front and above, a white cloth hanging down its front and sides, wooden legs below. The top bare; no chairs. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

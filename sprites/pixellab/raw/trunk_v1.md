@@ -4,10 +4,10 @@ id: trunk
 variant: v1
 kind: trunk
 group: object
-shows: "a navy hard-shell suitcase with two orange straps, a handle and wheels"
-matches_name: no
+shows: "an old travel trunk in dark wood with brass corners, leather straps and a lock"
+matches_name: yes
 canvas: 64x64
-object_box: 61x48
+object_box: 58x44
 squares: "1"
 orientation: front
 front_on: yes
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["navy ribbed hard shell", "two orange straps", "top handle", "small wheels/feet"]
+contains: [wooden trunk, flat lid, two leather straps, corner fittings, padlock]
 contains_other_kinds: []
-issues: ["reads as a modern suitcase (the suitcase kind), not a trunk"]
+issues: []
 status: draft
 review: "owner 2026-12-12 (second review, on the earlier set): not OK: v2 (v2 appears transparent)"
 ---
-A dark navy ribbed hard case lying on its side with two orange buckled straps, a carry handle on top and little wheels at the corners. A player would call it a suitcase.
+
+A wide old travel trunk seen from the front, dark wood with brass corners, two brown leather straps over the lid and a brass lock in the middle. No wheels and no pull handle, so it does not read as a suitcase. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

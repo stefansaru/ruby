@@ -1936,3 +1936,12 @@ in docs/History.md). Every item named here says what is left.
     by PixelLab at the size it is worn (about 48 px for people's hats and glasses), with its own
     outline, then placed on the head chart.
   - Owner: the glasses need a two-tone frame and lenses with a glass-like shade (a pale tint and a glint), to stand out on the face.
+  - History questions, round 5 (docs/drafts/History.md section 14): Q1 grid names as proposed;
+    Q3 no windows in the Pyramid's chambers, the Stone Age hut and the Viking longhouse; Q2 (one
+    grid mixing both grids' areas): "If the pirate ship is a place, then Jungle has no place to be
+    there. Desert could be logically further away from the chambers" (areas that cannot be
+    neighbours never touch; to settle); Q5 and the rest: "Please investigate historically
+    accurate details in the designs and concepts, then ask again the questions. Try to base
+    solely on reputable sources, and research papers for each area and time."
+  - Looks redrawn alone (third round): clean outlines, glasses with two-tone frames and tinted
+    lenses with a glint; sheets sprites/pixellab/preview/looks_on_heads_people_1/_2, _cats_1/_2.

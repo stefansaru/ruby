@@ -4,13 +4,13 @@ id: serving_trolley_vintage
 variant: v2
 kind: serving trolley
 group: object
-shows: "a golden wood tea trolley with brass rails, a black teapot and cups, at an angle"
+shows: "a 1920s two-tier tea trolley in red-brown wood with a blue and white teapot, brass rails and two spoked wheels"
 matches_name: yes
 canvas: 64x64
-object_box: 60x60
+object_box: 57x57
 squares: 1
 orientation: front
-front_on: no
+front_on: yes
 modes: [detective]
 periods: [vintage]
 places: [train_vintage, hotel_vintage]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [trolley, two tiers, brass rails, spoked wheels, black teapot, cups]
+contains: [two-tier wooden trolley, brass rails, two spoked wheels, teapot]
 contains_other_kinds: []
-issues: [drawn at an angle (fault 4)]
+issues: []
 status: draft
 review: ""
 ---
 
-A honey wood two-tier trolley with brass handle and spoked wheels, a black teapot and dark cups on top and a jug and cups below, drawn at an angle.
+A period tea trolley seen from the side-front, two wooden tiers in red-brown wood with a blue and white teapot on its top tier, a curled brass handle at the left, two large spoked wheels. Square to the picture, not turned. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

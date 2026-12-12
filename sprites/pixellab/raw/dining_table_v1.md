@@ -4,13 +4,13 @@ id: dining_table
 variant: v1
 kind: "dining table"
 group: object
-shows: "a cloth-covered table for two with plates and a teapot, two wooden chairs, at a diagonal angle"
+shows: a round dining table with a white cloth on wooden legs
 matches_name: yes
 canvas: 64x64
-object_box: 61x52
+object_box: 60x44
 squares: 1
 orientation: front
-front_on: no
+front_on: yes
 modes: [detective, christmas]
 periods: [today]
 places: [train, train_vintage, snowtrain]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: yes, props variant
-contains: ["square table with cream tablecloth", "two plates", teapot, bowls, "two wooden ladder-back chairs"]
+contains: [round table, white tablecloth, wooden legs]
 contains_other_kinds: []
-issues: ["drawn at a diagonal (isometric) angle, not front-on (fault 4)", "two chairs drawn with it", "plates, bowls and a teapot on top (props; the teapot is one of the tops)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A square table under a cream cloth seen from a diagonal, with two plates, small bowls and a teapot on top, and a wooden chair on each side.
+A round table for two seen from the front and above, a white cloth hanging in folds over its edge, two wooden legs showing below. The top bare; no chairs. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

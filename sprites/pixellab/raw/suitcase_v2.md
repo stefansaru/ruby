@@ -4,13 +4,13 @@ id: suitcase
 variant: v2
 kind: "suitcase"
 group: object
-shows: "an orange hard-shell suitcase with a pull handle and wheels, turned at an angle"
+shows: a red hard-shell suitcase seen from the front with its pull handle
 matches_name: yes
 canvas: 64x64
-object_box: 30x62
+object_box: 36x61
 squares: 1
 orientation: front
-front_on: no
+front_on: yes
 modes: [detective, christmas]
 periods: [today]
 places: [train, train_vintage, ship_vintage, hotel_vintage, wintercity, snowtrain]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["orange ribbed shell", "pull handle", wheels]
+contains: [hard-shell case, pull handle, four small wheels]
 contains_other_kinds: []
-issues: ["turned so its side shows (fault 4)", "the handle touches the top edge of the canvas"]
+issues: []
 status: draft
 review: ""
 ---
 
-The same suitcase in orange with a grey trim, pull handle up to the top edge, standing on wheels and turned at an angle.
+A modern red hard-shell suitcase seen straight from the front, ribbed shell, the pull handle on top and four small wheels, the whole case inside the canvas. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

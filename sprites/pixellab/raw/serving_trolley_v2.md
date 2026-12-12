@@ -4,13 +4,13 @@ id: serving_trolley
 variant: v2
 kind: serving trolley
 group: object
-shows: "a two-tier brass tea trolley with a teapot, cups and plates, drawn turned"
+shows: a two-tier silver serving trolley on wheels with a silver teapot on top
 matches_name: yes
 canvas: 64x64
-object_box: 50x55
+object_box: 48x52
 squares: "1"
 orientation: front
-front_on: no
+front_on: yes
 modes: ["detective", "christmas"]
 periods: ["today"]
 places: ["train", "train_vintage", "hotel_vintage", "snowtrain"]
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["brass trolley frame", "two wooden trays", "big wheel and castors", "teapot", "cups", "plates on the lower tray"]
+contains: [two-tier silver trolley, four wheels, handle, teapot]
 contains_other_kinds: []
-issues: ["drawn turned at an angle (3/4 view), not front-on (fault 4)"]
+issues: []
 status: draft
 review: ""
 ---
-An old-fashioned brass and wood tea trolley seen at an angle, a teapot and cups on the top tray and plates on the lower one, a large spoked wheel at the right.
+
+A small two-tier chrome trolley seen from the front, a silver teapot on its top tray, a push handle at the right, four small black wheels. Front-on. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

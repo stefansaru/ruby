@@ -4,13 +4,13 @@ id: driver_seat
 variant: v2
 kind: driver seat
 group: object
-shows: "a brown and blue leather swivel seat with armrests on a round pedestal, turned three-quarters"
+shows: a padded blue driver seat with armrests on a single pedestal
 matches_name: yes
 canvas: 64x64
-object_box: 34x62
+object_box: 39x61
 squares: 1
 orientation: front
-front_on: no
+front_on: yes
 modes: [detective, christmas]
 periods: [today]
 places: [train, train_vintage, snowtrain]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [brown leather frame, blue seat inserts, two armrests, grey pedestal, round base]
+contains: [padded seat and back, two armrests, pedestal]
 contains_other_kinds: []
-issues: 
+issues: []
   - "drawn turned three-quarters, not front-on (fault 4)"
 status: draft
 ---
 
-A brown leather driver's seat with blue inserts and armrests on a grey pedestal and round base, drawn turned three-quarters.
+A train driver's swivel seat in blue upholstery seen straight from the front, its back and two armrests square to the viewer, on one grey pedestal and a round foot. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

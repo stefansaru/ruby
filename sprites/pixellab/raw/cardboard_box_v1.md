@@ -4,13 +4,13 @@ id: cardboard_box
 variant: v1
 kind: "cardboard box"
 group: object
-shows: "an open brown cardboard box seen from its corner, flaps open, tape patches"
+shows: "a brown cardboard box with open flaps, front face square to the viewer"
 matches_name: yes
 canvas: 64x64
-object_box: 62x54
+object_box: 58x49
 squares: 1
 orientation: front
-front_on: no
+front_on: yes
 modes: [detective, cats, christmas]
 periods: [today]
 places: [home, train, train_vintage, home_cat, flats, catcafe, rooftops, snowtrain]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["brown cardboard box", "four open flaps", "tape patches"]
+contains: [cardboard box, open top flaps, tape]
 contains_other_kinds: []
-issues: ["drawn in a corner view (a diamond, two sides showing) instead of front-on (fault 4)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A brown cardboard box with its four top flaps folded open, the dark inside visible, tape marks on the sides. It is turned 45 degrees so a corner points at the viewer.
+A brown cardboard box seen from the front and above: a rectangular front face parallel to the bottom edge, its four top flaps folded open showing the empty inside, strips of tape. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
