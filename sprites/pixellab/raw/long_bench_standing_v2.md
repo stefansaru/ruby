@@ -7,7 +7,7 @@ group: object
 shows: "a honey-wood bench seen from above, running down, back rail along its right side"
 matches_name: yes
 canvas: 192x192
-object_box: 46x141
+object_box: 46x180
 squares: 3
 orientation: standing
 front_on: yes
@@ -24,9 +24,10 @@ casts_shadow: yes
 blank_top: no
 contains: [honey-wood seat board, back rail on posts along the right, short legs]
 contains_other_kinds: []
-issues: 
-  - "short: 141 px of the 192 canvas for three squares"
+issues: []
 status: draft
 ---
 
 A plain honey-wood bench seen from above running down, a back rail on three posts along the right side and short legs at the bottom; about 141 px long for three squares.
+
+Fix round 7 (2026-12-12, minor list): lengthened to 180 px of the 192 canvas so it fills its three squares (one plank row in its middle repeated, Pillow; no rescaling, every pixel kept whole). The old picture is replaced/long_bench_standing_v2_r7.png.

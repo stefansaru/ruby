@@ -23,9 +23,9 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [L-shaped carved bench, spindle back, cream cushions and pillows, orange throw, cup and saucer]
+contains: ["L-shaped carved bench", "spindle back", "cream cushions and pillows"]
 contains_other_kinds: []
-issues: ["props: a cup and saucer on the seat and an orange throw draped over it (8b fault 3)", gaps between the spindles are open (by nature)]
+issues: []
 status: draft
 review: ""
 prompt: "L-shaped wooden corner bench with a back along its two outer sides, an L of three squares: the top arm two squares wide and the left arm two squares tall, the bottom-right quarter empty"
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A dark carved bench with a spindle back curving round the top and left, cream seat cushions and pillows, an orange blanket draped over the left arm and the right end, and a small cup on the seat. The bottom-right quarter is empty.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the cup and saucer from the seat and the orange throw draped over the bench; plain cushions only; keep the corner bench exactly as it is"); the rest of the drawing kept. Enclosed transparent area after the edit: 5% (glass or gaps by nature, checked by eye). The old picture is replaced/corner_bench_se_v2_r7.png.

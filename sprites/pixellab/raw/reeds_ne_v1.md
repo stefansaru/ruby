@@ -7,7 +7,7 @@ group: object
 shows: "two clumps of cattail reeds in rings of ripples"
 matches_name: yes
 canvas: 128x128
-object_box: 112x117
+object_box: 112x109
 squares: corner
 orientation: ne
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [reeds, cattail heads, ripple rings]
+contains: ["reeds", "cattail heads"]
 contains_other_kinds: []
-issues: [ripples drawn at their foot (the prompt asks for them), "the L is loose: a tall clump left and a lower clump right"]
+issues: ["the L is loose: a tall clump left and a lower clump right (disputed and kept, fix round 7, 2026-12-12: the tall clump fills the left column to the top and the low clumps run along the bottom row, so the top-right quarter reads empty, as an L corner should)"]
 status: draft
 review: ""
 ---
 
 A tall clump of green reeds with brown cattail heads at the left and a lower clump to the right, pale blue ripple rings at their foot on transparent ground.
+
+Fix round 7 (2026-12-12, minor list): the water ripples and bubbles at the foot erased (Pillow: the blue and white pixels, then the loose bits); the board draws the water (8b fault 6). The corner shape is disputed (see issues). The old picture is replaced/reeds_ne_v1_r7.png.

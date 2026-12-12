@@ -7,7 +7,7 @@ group: object
 shows: "a wooden slatted park bench with black iron ends, front-on"
 matches_name: yes
 canvas: 192x192
-object_box: 128x81
+object_box: 180x81
 squares: 3
 orientation: lying
 front_on: yes
@@ -24,10 +24,11 @@ casts_shadow: yes
 blank_top: no
 contains: [wooden seat slats, wooden backrest slats, black iron ends]
 contains_other_kinds: []
-issues: 
-  - "short: 128 px of the 192 canvas for three squares"
+issues: []
 status: draft
 review: "owner 2026-12-12 (review_2.txt): park_bench_lying -> not OK: v1 (please remove grassland under v1)"
 ---
 
 A park bench front-on with brown wooden slats and black iron ends, no ground under it; 128 px wide, two-thirds of its three squares.
+
+Fix round 7 (2026-12-12, minor list): lengthened to 180 px of the 192 canvas so it fills its three squares (one slat column in its middle repeated, Pillow; no rescaling, every pixel kept whole). The old picture is replaced/park_bench_lying_v2_r7.png.

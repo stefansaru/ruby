@@ -4,10 +4,10 @@ id: log
 variant: v1
 kind: log
 group: object
-shows: "a cut log with a pale ringed end, grass tufts at its foot"
+shows: "a single cut log lying across, its pale ring end at the right"
 matches_name: yes
 canvas: 64x64
-object_box: 60x40
+object_box: 58x39
 squares: 1
 orientation: front
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [brown log, ringed cut end, grass tufts]
+contains: ["brown log", "ringed cut end"]
 contains_other_kinds: []
-issues: [grass drawn at its foot (fault 6)]
+issues: []
 status: draft
 review: ""
 ---
 
 A brown barked log lying across its square with a pale ringed cut end at the right, tufts of green grass drawn along its bottom.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the green grass tufts under and around the log; the log alone with a dark outline all round, nothing under it; keep the log exactly as it is"); the rest of the drawing kept. The old picture is replaced/log_v1_r7.png.

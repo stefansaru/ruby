@@ -7,7 +7,7 @@ group: object
 shows: a dark carved wardrobe with four doors and a folded cloth and a small object on top
 matches_name: yes
 canvas: 128x128
-object_box: 116x108
+object_box: 116x104
 squares: 2
 orientation: lying
 front_on: yes
@@ -23,9 +23,9 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [dark carved wardrobe, four doors, keyholes, folded cloth, small object on top]
+contains: ["dark carved wardrobe", "four doors", "keyholes"]
 contains_other_kinds: []
-issues: ["props on top: a folded cloth and a small brown object (8b fault 3)", a pale ghostly smudge on the lower right door]
+issues: []
 status: draft
 review: ""
 prompt: "tall wooden wardrobe with two closed doors and small round knobs, lying across: two squares wide, four closed doors, two squares long"
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A darker carved wardrobe with arched door panels and keyholes, a folded grey-brown cloth and a small round brown object on top, and a faint pale smear on the lower right door.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the folded cloth and the small brown object from the top of the wardrobe and the pale smudge on the lower right door; a clean wooden top and clean doors; keep the wardrobe exactly as it is"); the rest of the drawing kept. The old picture is replaced/wardrobe_lying_v2_r7.png.

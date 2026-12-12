@@ -23,9 +23,9 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [stone and wood edged bed in an L, "red, yellow and purple flowers", watering can, small wooden sign]
+contains: ["stone and wood edged bed in an L", "red, yellow and purple flowers"]
 contains_other_kinds: []
-issues: ["props: a watering can and a small sign with marks like writing (8b fault 3; no text rule)"]
+issues: []
 status: draft
 review: ""
 prompt: mirror (left to right) of flower_bed_ne
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A pale stone-edged raised bed in the same L with red, yellow and purple flowers, trailing foliage over the edge, a grey watering can at the left and a small wooden sign among the flowers.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the watering can and the small sign; fill their places with flowers and leaves like the rest; keep the L-shaped flower bed exactly as it is"); the rest of the drawing kept. The old picture is replaced/flower_bed_nw_v2_r7.png.

@@ -22,10 +22,12 @@ emits_light: no
 animated: "yes: floats/bobs by code (floatKinds)"
 casts_shadow: yes
 blank_top: no
-contains: ["red canoe hull", "paddle inside", "tied bundles / sacks inside"]
+contains: ["red canoe hull", "paddle inside"]
 contains_other_kinds: []
-issues: ["cargo inside: rolled bundles and sacks besides the paddle (props)"]
+issues: []
 status: draft
 review: ""
 ---
 A darker red canoe, pointed at both ends, with a paddle and several tied bundles and a sack packed into its middle. The gear is clutter the prompt did not ask for.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the rolled bundles and sacks inside the canoe; keep one paddle lying inside; the canoe otherwise empty; keep the canoe exactly as it is"); the rest of the drawing kept. The old picture is replaced/canoe_standing_v2_r7.png.

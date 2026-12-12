@@ -4,10 +4,10 @@ id: sack
 variant: v2
 kind: sack
 group: object
-shows: "a patched dark red sack full of presents and toys"
+shows: "a dark red patched sack, its neck gathered and tied with a rope, nothing sticking out"
 matches_name: yes
 canvas: 64x64
-object_box: 55x59
+object_box: 55x54
 squares: 1
 orientation: front
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [dark red sack, patches, rope tie, presents, toys, ribbon]
+contains: ["dark red sack", "patches", "rope tie"]
 contains_other_kinds: []
-issues: ["presents and toys spill from it: could be mistaken for the Christmas finds"]
+issues: []
 status: draft
 review: ""
 ---
 
 A dark red patched sack tied with rope, toys and wrapped presents with ribbons poking out of its top.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("a closed sack: the neck of the sack tied shut with its rope, nothing sticking out of it, no presents, no toys, no doll; keep the sack body and patches exactly as they are"); the rest of the drawing kept. The old picture is replaced/sack_v2_r7.png.

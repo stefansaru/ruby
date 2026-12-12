@@ -4,7 +4,7 @@ id: coffee_bar_lying
 variant: v1
 kind: coffee bar
 group: object
-shows: "a dark wood espresso counter with a chrome espresso machine, a grinder, coffee bags and cups"
+shows: "a dark wooden coffee bar with one espresso machine on its plain top"
 matches_name: yes
 canvas: 128x128
 object_box: 104x92
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [dark wood counter, chrome espresso machine, cups on top, grinder, coffee bags, card terminal]
+contains: ["dark wood counter", "chrome espresso machine", "cups on top of the machine"]
 contains_other_kinds: []
-issues: ["crowded top: bags, cups, grinder and a card terminal besides the machine (fault 3)"]
+issues: []
 status: draft
 review: ""
 ---
 
 A dark wood counter with three panels, a big chrome espresso machine with cups on top, a grinder and a card terminal at the right, coffee bags and cups at the left. Front-on across two squares.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the coffee bags, the cups, the grinder and the card terminal from the counter top; keep only the espresso machine on the plain wooden top; keep the counter body exactly as it is"); the rest of the drawing kept. The old picture is replaced/coffee_bar_lying_v1_r7.png.

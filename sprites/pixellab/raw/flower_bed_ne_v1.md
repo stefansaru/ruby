@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [L raised wooden bed, dark soil, "red, yellow and purple flowers", trowel]
+contains: ["L raised wooden bed", "dark soil", "red, yellow and purple flowers"]
 contains_other_kinds: []
-issues: [a small trowel stuck in the soil (prop)]
+issues: []
 status: draft
 review: ""
 ---
 
 A raised bed of dark wood planks in an L: an arm up the left and an arm across the bottom, the top-right quarter empty. Full of red, yellow and purple flowers; a little trowel stands in the soil.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the small garden trowel stuck in the soil and fill its place with soil and flowers like the rest; keep the L-shaped wooden flower bed exactly as it is"); the rest of the drawing kept. The old picture is replaced/flower_bed_ne_v1_r7.png.

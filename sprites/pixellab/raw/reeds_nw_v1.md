@@ -7,7 +7,7 @@ group: object
 shows: "a clump of reeds and bulrushes, taller at the right, with water ripples at the base"
 matches_name: yes
 canvas: 128x128
-object_box: 112x117
+object_box: 112x109
 squares: corner
 orientation: nw
 front_on: yes
@@ -23,9 +23,9 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [green reeds, brown bulrush heads, water ripples, bubbles]
+contains: ["green reeds", "brown bulrush heads"]
 contains_other_kinds: []
-issues: ["water drawn under it: ripples and bubbles at the base (8b fault 6)"]
+issues: []
 status: draft
 review: ""
 prompt: mirror (left to right) of reeds_ne
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 Green reed blades with brown bulrush heads, a taller mass on the right and lower clumps on the left so that the top-left is emptier, with pale blue water ripples and bubbles drawn round the foot.
+
+Fix round 7 (2026-12-12, minor list): the water ripples and bubbles at the foot erased (Pillow: the blue and white pixels, then the loose bits); the board draws the water (8b fault 6). The old picture is replaced/reeds_nw_v1_r7.png.

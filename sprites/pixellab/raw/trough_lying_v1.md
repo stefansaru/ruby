@@ -7,7 +7,7 @@ group: object
 shows: "a wooden water trough with iron bands, full of blue water, grass at the foot"
 matches_name: yes
 canvas: 128x128
-object_box: 110x57
+object_box: 104x55
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [plank trough, iron bands, blue water, grass tufts]
+contains: ["plank trough", "iron bands", "blue water"]
 contains_other_kinds: []
-issues: [grass tufts at its foot (fault 6)]
+issues: []
 status: draft
 review: ""
 ---
 
 A long low trough of brown planks bound by iron bands, blue water inside, small green tufts drawn at its bottom corners.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the green grass tufts at the foot of the trough; nothing under it; keep the trough exactly as it is"); the rest of the drawing kept. The old picture is replaced/trough_lying_v1_r7.png.

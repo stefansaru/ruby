@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [L stone-edged bed, "red, yellow and purple flowers", small wooden sign, watering can]
+contains: ["L stone-edged bed", "red, yellow and purple flowers"]
 contains_other_kinds: []
-issues: [a watering can and a sign in it (props)]
+issues: []
 status: draft
 review: ""
 ---
 
 A pale stone-edged L bed (left arm and bottom arm, top-right empty) with red, yellow and purple flowers, a small wooden sign and a grey watering can in the bottom arm.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the watering can and the small wooden sign; fill their places with flowers and leaves like the rest; keep the L-shaped flower bed exactly as it is"); the rest of the drawing kept. The old picture is replaced/flower_bed_ne_v2_r7.png.

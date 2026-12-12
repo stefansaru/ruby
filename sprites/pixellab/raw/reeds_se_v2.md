@@ -7,7 +7,7 @@ group: object
 shows: "a thinner L clump of reeds and cattails with teal ripple rings, the bottom-right quarter empty"
 matches_name: yes
 canvas: 128x128
-object_box: 108x111
+object_box: 108x103
 squares: corner
 orientation: se
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [reeds, cattails, water ripples]
+contains: ["reeds", "cattails"]
 contains_other_kinds: []
-issues: [water ripples at the foot (asked by the prompt; fault 6 says no water in the file)]
+issues: []
 status: draft
 review: ""
 ---
 
 A sparser L of reed blades and cattails with teal ripple rings at their foot, bottom-right quarter empty.
+
+Fix round 7 (2026-12-12, minor list): the water ripples and bubbles at the foot erased (Pillow: the blue and white pixels, then the loose bits); the board draws the water (8b fault 6). The old picture is replaced/reeds_se_v2_r7.png.

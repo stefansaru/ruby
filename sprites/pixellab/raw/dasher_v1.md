@@ -23,9 +23,9 @@ emits_light: no
 animated: no
 casts_shadow: n/a
 blank_top: no
-contains: [brown reindeer head, antlers, pale muzzle, collar with bells and holly]
+contains: ["brown reindeer head", "antlers", "bare neck"]
 contains_other_kinds: []
-issues: [a holly-and-bells collar under the chin although the head should be drawn bare (looks are given case by case)]
+issues: []
 status: draft
 review: ""
 prompt: "Dasher the reindeer: brown reindeer head with antlers, a pale muzzle"
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A friendly front-facing reindeer with brown fur, big dark eyes, a pale muzzle with a dark nose, two branching antlers and a red-and-green collar with gold bells at the bottom edge.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the holly and bells collar under the chin; the bare neck of the reindeer in plain brown fur, ending cleanly at the bottom; keep the head exactly as it is"); the rest of the drawing kept. The old picture is replaced/dasher_v1_r7.png.

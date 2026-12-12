@@ -7,7 +7,7 @@ group: object
 shows: "a white picket fence with pointed pickets on two rails and three posts"
 matches_name: yes
 canvas: 192x192
-object_box: 146x60
+object_box: 182x60
 squares: 3
 orientation: lying
 front_on: yes
@@ -24,9 +24,11 @@ casts_shadow: yes
 blank_top: no
 contains: ["white pointed pickets", "two rails", "three square posts"]
 contains_other_kinds: []
-issues: ["146 px wide on a 192 canvas: it does not fill the three squares"]
+issues: []
 status: draft
 review: ""
 ---
 
 A front-on white picket fence: pointed pickets on two horizontal rails, square posts at both ends and in the middle. It spans about three quarters of the three-square width.
+
+Fix round 7 (2026-12-12, minor list): lengthened to 182 px of the 192 canvas so it fills its three squares (four more pickets, two each side of the middle post, Pillow; no rescaling, every pixel kept whole). The old picture is replaced/fence_lying_v1_r7.png.
