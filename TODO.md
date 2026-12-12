@@ -1985,3 +1985,10 @@ in docs/History.md). Every item named here says what is left.
     Pyramid in the Old Kingdom c. 2400 BC (a granite box coffin, a Storeroom, no chariot); Q20 the
     Stone Age: "Can we go a bit older than 13.000 bc? maybe 50.000 bc?" (options to put).
   - Stone Age: "aurignacian, but please do some research for historical accuracy" (c. 36,000 BC; a sourced research pass first).
+  - Round 7: the periods all as revised (England c. 1300 for the Castle and the Monastery;
+    Rome c. AD 70; Pirate Cove c. 1720; Greece c. 430 BC; Victorian c. 1885; Vikings c. 900-950
+    Norway; Vintage c. 1930); the Monastery of monks, its women lay workers and visitors, a
+    choir with stalls; a chieftain's Viking farm with its longship; Pirate Cove: "can we please
+    find a set of historically accurate pirate stories that actually happened on which to
+    actually base the thing?" (research). The Aurignacian note:
+    docs/drafts/history_research/stone_age_aurignacian.md (questions Q-A1..A6).
