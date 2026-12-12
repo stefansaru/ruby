@@ -69,6 +69,7 @@ class _Board {
     : pos = List<int>.of(s.pos),
       notes = Set<int>.of(s._notes),
       selected = s._selected;
+  _Board._of(this.pos, this.notes, this.selected);
   final List<int> pos;
   final Set<int> notes;
   final int selected;
@@ -377,6 +378,127 @@ class CaseSession {
     _history
       ..clear()
       ..addAll(snapshot._history);
+  }
+
+  /// How many boards of the undo history [toSaved] keeps, the latest:
+  /// enough to go back a good way after coming back to a case, and a
+  /// saved case stays a few kilobytes at most (2026-12-13, TODO 81).
+  static const int savedHistory = 50;
+
+  /// The board as text to keep on the device while the case is left
+  /// half done (owner, 2026-12-12, bravo; APP-GAM-012): where everyone
+  /// stands, the player's crosses, who is selected, and the last
+  /// [savedHistory] boards of the undo history. [fingerprint] names the
+  /// case it was made on ([caseFingerprint]); [resume] refuses the text on
+  /// any other. A stroke of crosses under way is kept as if it had ended,
+  /// and is not ended by this.
+  ///
+  /// The text: `1|fingerprint|board|board...`, the board now first, then
+  /// the history oldest first; a board is `pos;crosses;selected`, numbers
+  /// joined by commas.
+  String toSaved(String fingerprint) {
+    String board(List<int> at, Iterable<int> crosses, int selected) =>
+        '${at.join(',')};${(crosses.toList()..sort()).join(',')};$selected';
+    final history = <_Board>[
+      ..._history,
+      if (_strokeFrom case final _Board from when !from.sameAs(this)) from,
+    ];
+    final kept = history.length > savedHistory
+        ? history.sublist(history.length - savedHistory)
+        : history;
+    return <String>[
+      '$_savedVersion',
+      fingerprint,
+      board(pos, _notes, _selected),
+      for (final b in kept) board(b.pos, b.notes, b.selected),
+    ].join('|');
+  }
+
+  static const int _savedVersion = 1;
+
+  /// Puts back the board [saved] holds ([toSaved]) and returns true; or
+  /// returns false and changes nothing when there is nothing to put back:
+  /// no text, text of another version or of another case ([fingerprint]
+  /// differs: the packs were made again since), or anything that does
+  /// not fit this case (a square nobody can stand on, two people on one
+  /// square, a cross where none can go, a person who is not there, a
+  /// solved board). It never throws, whatever the text.
+  bool resume(String? saved, String fingerprint) {
+    if (saved == null) return false;
+    final parts = saved.split('|');
+    if (parts.length < 3 ||
+        parts[0] != '$_savedVersion' ||
+        parts[1] != fingerprint) {
+      return false;
+    }
+    final boards = <_Board>[];
+    for (final text in parts.skip(2)) {
+      final b = _readBoard(text);
+      if (b == null) return false;
+      boards.add(b);
+    }
+    final now = boards.first;
+    if (_sameAnswer(now.pos)) return false;
+    endNotes();
+    pos.setAll(0, now.pos);
+    _notes
+      ..clear()
+      ..addAll(now.notes);
+    _selected = now.selected;
+    _history
+      ..clear()
+      ..addAll(boards.skip(1));
+    return true;
+  }
+
+  bool _sameAnswer(List<int> at) {
+    final answer = c.solution!;
+    for (var p = 0; p < at.length; p++) {
+      if (at[p] != answer[p]) return false;
+    }
+    return true;
+  }
+
+  /// One board of [toSaved]'s text, or null when it does not fit the case.
+  _Board? _readBoard(String text) {
+    final fields = text.split(';');
+    if (fields.length != 3) return null;
+    List<int>? numbers(String s) {
+      if (s.isEmpty) return <int>[];
+      final out = <int>[];
+      for (final n in s.split(',')) {
+        final v = int.tryParse(n);
+        if (v == null) return null;
+        out.add(v);
+      }
+      return out;
+    }
+
+    final at = numbers(fields[0]);
+    final crosses = numbers(fields[1]);
+    final selected = int.tryParse(fields[2]);
+    if (at == null || crosses == null || selected == null) return null;
+    if (at.length != pos.length || selected < 0 || selected >= pos.length) {
+      return null;
+    }
+    final taken = <int>{};
+    for (final x in at) {
+      if (x == -1) continue;
+      if (x < 0 || x >= c.cells.length || !c.canOccupy(x) || !taken.add(x)) {
+        return null;
+      }
+    }
+    final crossed = <int>{};
+    for (final x in crosses) {
+      if (x < 0 ||
+          x >= c.cells.length ||
+          !c.takesCross(x) ||
+          taken.contains(x) ||
+          !crossed.add(x)) {
+        return null;
+      }
+    }
+    return _Board._of(at, crossed, selected);
   }
 
   /// Back to an empty board, the first suspect selected, and none of the
@@ -739,4 +861,18 @@ class CaseSession {
     final p = nextWaiting;
     return Hint(p, answer[p], wrong: false);
   }
+}
+
+/// A short name of the case text [text] for a saved board
+/// ([CaseSession.toSaved]): the same text gives the same name on every
+/// run and every device, and a case made again with any change gives
+/// another, so that a board saved on the old case is never put on the new
+/// one (APP-GAM-012). FNV-1a of 32 bits over the UTF-16 code units, in
+/// hexadecimal.
+String caseFingerprint(String text) {
+  var h = 0x811c9dc5;
+  for (final unit in text.codeUnits) {
+    h = ((h ^ unit) * 0x01000193) & 0xffffffff;
+  }
+  return h.toRadixString(16).padLeft(8, '0');
 }

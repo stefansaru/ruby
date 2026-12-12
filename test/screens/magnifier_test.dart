@@ -447,6 +447,9 @@ void main() {
       'ui/${UiArt.markOpen}': open,
     });
     await tester.pumpWidget(const SizedBox());
+    // The case would come back with its piece placed (APP-GAM-012): from
+    // an empty board again.
+    Progress.init(MemoryStore());
     await _open(tester, pack);
     await _place(tester, c, 0, c.solution![0]);
     await tester.pumpAndSettle();

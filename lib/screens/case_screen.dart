@@ -33,6 +33,7 @@ import '../widgets/x_drag.dart';
 import '../widgets/zoom_view.dart';
 import 'app_menu.dart';
 import 'ask_dialog.dart';
+import 'board_keeper.dart';
 import 'book_mark.dart';
 import 'book_screen.dart';
 import 'case_bar.dart';
@@ -141,6 +142,12 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         ? parseCase(widget.pack[widget.index])
         : lessonCase(lesson!, Progress.mode.value),
   );
+
+  /// Keeps the board of a case left half done, which comes back with no
+  /// word said (APP-GAM-012); none in a lesson (APP-GAM-008).
+  late final BoardKeeper? keeper = lesson == null
+      ? BoardKeeper.of(c.id, mode, widget.book?.code, widget.pack[widget.index])
+      : null;
 
   /// The step of the walkthrough on screen; null when there is none, or
   /// it has ended or been closed.
@@ -436,6 +443,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     Progress.heads.addListener(_retold);
     Progress.gridNumbers.addListener(_retold);
     Progress.language.addListener(_respoken);
+    if (keeper?.resume(session) ?? false) _showSelected();
     if (walkSteps.isNotEmpty) {
       step = 0;
       _enterStep();
@@ -451,6 +459,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     Progress.heads.removeListener(_retold);
     Progress.gridNumbers.removeListener(_retold);
     Progress.language.removeListener(_respoken);
+    keeper?.keep(session);
     _idle?.cancel();
     _title?.cancel();
     pulse.dispose();
@@ -953,6 +962,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         if (changed) xWobbles++;
       });
       if (changed) Sounds.play(Sfx.tap);
+      keeper?.keep(session);
       return;
     }
     _placeOrLift(cell);
@@ -1026,6 +1036,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   void _endStroke() {
     if (session.stroke == null) return;
     setState(session.endNotes);
+    keeper?.keep(session);
   }
 
   /// The undo arrow (owner, 2026-12-02; APP-GAM-005): takes back the last
@@ -1047,6 +1058,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       _endWalk();
       _showSelected();
     });
+    keeper?.keep(session);
   }
 
   /// This case in the Recent list, once a piece was placed (APP-UX-042).
@@ -1130,6 +1142,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         message = noticeMisfit;
       }
     });
+    keeper?.keep(session);
   }
 
   /// The lamp: opens a hint on the grid at its first step, and with one
@@ -1272,6 +1285,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       _endWalk();
       _showSelected();
     });
+    keeper?.keep(session);
     _did(Act.restart);
   }
 

@@ -225,8 +225,9 @@ registers the font licences and builds the app with `themeFor`.
 ## 8. Not built
 
 Not built (2026-12-03): notes
-(APP-GAM-003), redo (APP-GAM-005; undo was built on 2026-12-02), the save of a board in
-progress (APP-GAM-012) and the daily case (APP-GAM-010). No purchase or gate is wanted: since 2026-12-07 the app is paid once at the store (APP-PAY-001 to 003 retired 2026-12-08). The sound files exist since
+(APP-GAM-003), redo (APP-GAM-005; undo was built on 2026-12-02) and the daily case (APP-GAM-010; dropped
+2026-12-11). The board of a case in progress is saved since 2026-12-13 (APP-GAM-012:
+`CaseSession.toSaved`/`resume` in the engine, `lib/services/saved_boards.dart`). No purchase or gate is wanted: since 2026-12-07 the app is paid once at the store (APP-PAY-001 to 003 retired 2026-12-08). The sound files exist since
 2026-12-03 (APP-UX-011). The
 screens, widgets, theme and services of section 7 exist. [../TODO.md](../TODO.md) is
 the list.

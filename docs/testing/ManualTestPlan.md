@@ -109,7 +109,7 @@ can be run today (2026-12-01). Each area names the doc it tests against.
 | MT-10.5 | Solve | Place everyone correctly. | The case ends; the finder is named with the find, its object and its area ("Anna found the ruby on the chair in the Library."). |
 | MT-10.6 | Wrong full placement | Place everyone, one person wrongly. | The case does not end as solved; no correct square is revealed for free. |
 | MT-10.7 | Case rules shown | Open a 6 by 8 case, a liar case and a no-touching case. | "2 columns stay empty.", "Exactly one statement is false." and the no-touching sentence are shown above the statements. |
-| MT-10.8 | Leave and return | Leave a half-solved case, close the app, reopen. | Placements and notes are as they were. Waits: today only the solved ticks, the mode and the opened extras are saved (`lib/services/progress.dart`, 2026-12-01), and notes are not built. |
+| MT-10.8 | Leave and return | Leave a half-solved case, close the app, reopen. | Placements, the player's crosses, the selection and Undo are as they were (APP-GAM-012, built 2026-12-13); notes are not built. |
 
 ### MT-11: Clues on screen (`docs/GameRules.md` sections 4 and 5)
 

@@ -1,28 +1,44 @@
 # APP-GAM-012 — Save and Resume a Case
 
 **Tags:** Gameplay, Persistence
-**Status:** ❌ Pending (written 2026-11-24)
+**Status:** 🟡 Built, not judged (written 2026-11-24; built 2026-12-13 for bravo, TODO 81; not yet seen on a phone)
+**Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
-The board, the notes and the undo history of the case in progress are saved on every change and restored when the player returns, including after the app was closed by the system.
+The board of a case in progress (where everyone stands, the player's crosses, who is selected, and the undo history) is saved on every change and restored when the player opens the case again, including after the app was closed by the system. It comes back as it was left, with no word said. A solved case and an emptied board (Start again) keep nothing. Lessons are not saved.
 
 ## Why
 The median puzzle session is about four minutes; a 9×9 case will be interrupted.
 
+The gameplay audit of 2026-12-12 (A-05, `output/audit_2026-12-12/A_play.md`): "Leaving a case mid-way loses the board ... A player who checks a message mid-case loses all the work." The owner put it in bravo the night of 2026-12-12 ("resume a half-solved case (TODO 81)", the Bravo plan in `TODO.md`).
+
+Choices made overnight on 2026-12-13 while the owner slept, the quietest of each, listed for him: no prompt and no message on opening a saved case (the board simply comes back), no mark in the case lists (no "in progress" visual exists to reuse), and a board that no longer fits its case is dropped silently rather than "with a message" as this file asked from 2026-11-24 (no new copy).
+
 ## Acceptance Criteria
-- [ ] Leaving and reopening a case restores placements and notes exactly
-- [ ] Killing the app loses at most the action in progress
-- [ ] A saved case that no longer matches its pack (after an update) is discarded with a message, never loaded wrongly
+- [x] Leaving and reopening a case restores the pieces, the player's crosses, the selection and the undo history exactly (`test/screens/resume_test.dart`, `test/engine/saved_board_test.dart`)
+- [x] Killing the app loses at most the action in progress: the board is written after every placement, lift, cross, stroke, Undo and Start again (`test/screens/resume_test.dart`)
+- [x] Start again and a solve forget the saved board; a lesson is never saved (`test/screens/resume_test.dart`)
+- [x] A saved case that no longer matches its pack (made again since) is discarded, never loaded wrongly; corrupt data never crashes (`test/engine/saved_board_test.dart`, `test/screens/resume_test.dart`). Silently, not with a message (2026-12-13, see Why)
+- [x] At most 200 boards are kept, the oldest forgotten (`test/screens/resume_test.dart`)
+- [ ] Notes per person (APP-GAM-003) are saved once they exist
+- [ ] Judged on a phone by the owner
 
 ## Implementation
-Nothing built yet.
+2026-12-13. The engine writes and reads the text (`CaseSession.toSaved` and `resume`, `lib/engine/session.dart`): `1|fingerprint|board|board...`, the board now first and then the last 50 boards of the undo history (`CaseSession.savedHistory`; the session's own history has no limit, the saved one is capped so a saved case stays a few kilobytes). The fingerprint is `caseFingerprint` of the case's text (FNV-1a, 32 bits): a case made again with any change does not take a board saved on the old one. `resume` checks every board against the case (squares nobody can stand on, two people on a square, crosses where none can go, the selection) and refuses a solved board; it changes nothing and never throws on anything it refuses.
+
+`SavedBoards` (`lib/services/saved_boards.dart`) stores one key per case, `board.<mode>:<id>` (`board.book:<code>` for a case opened from the Book page), and the list of them under `boards`, the case played last first, capped at 200 like the Recent door (APP-UX-042). `BoardKeeper` (`lib/screens/board_keeper.dart`) joins the two for the case screen, which calls it after each change of the board and when the screen goes. A new `remove` on `KeyValueStore` forgets a key.
+
+Not saved: the hint open on the grid (asked again with the lamp, free) and the statements' ticks and crosses, which are worked out from the board. The extra statements opened were already saved per case (`Progress.extrasShown`).
 
 ## Related Tests
-None yet.
+- `test/engine/saved_board_test.dart`
+- `test/screens/resume_test.dart`
 
 ## Related Requirements
 - [APP-GAM-003](../../app_requirements/gam/APP-GAM-003.md) — Notes per Suspect
+- [APP-GAM-005](../../app_requirements/gam/APP-GAM-005.md) — Undo, Redo and Restart
+- [APP-UX-042](../../app_requirements/ux/APP-UX-042.md) — the Recent door
 
 ## Related Docs
 - [TargetAudience.md](../../../strategy/TargetAudience.md)

@@ -466,4 +466,8 @@ class _BrokenStore implements KeyValueStore {
   @override
   Future<void> write(String key, String value) =>
       Future<void>.error(StateError('disk full'));
+
+  @override
+  Future<void> remove(String key) =>
+      Future<void>.error(StateError('disk full'));
 }

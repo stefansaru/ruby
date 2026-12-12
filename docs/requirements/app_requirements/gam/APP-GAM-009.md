@@ -22,7 +22,7 @@ Any lock is a gate, and gates are a quoted reason for leaving a competitor. The 
 - [x] Progress is stored on the device and survives restart (`Progress.solved` through `PrefsStore`)
 
 ## Implementation
-A case list exists in the draft and every pack is open (2026-11-25): no unlock by order (retired 2026-12-01), and no purchase gate (none is wanted since 2026-12-07). Solved ticks are saved on the device (`lib/services/progress.dart`); a half-solved board is not (APP-GAM-012). Status corrected by the architecture audit of 2026-12-01.
+A case list exists in the draft and every pack is open (2026-11-25): no unlock by order (retired 2026-12-01), and no purchase gate (none is wanted since 2026-12-07). Solved ticks are saved on the device (`lib/services/progress.dart`); a half-solved board too since 2026-12-13 (APP-GAM-012). Status corrected by the architecture audit of 2026-12-01.
 
 ## Related Tests
 `test/screens/unlock_test.dart` (proposed by an auditor of 2026-12-01, written the same night): every row of every pack, and of the Christmas pack, answers a tap, and the last case of each opens.

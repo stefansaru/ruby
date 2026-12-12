@@ -6,6 +6,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 abstract class KeyValueStore {
   String? read(String key);
   Future<void> write(String key, String value);
+
+  /// Forgets [key]: [read] gives null after it.
+  Future<void> remove(String key);
 }
 
 /// Forgets everything when the app closes. The default, and what tests use.
@@ -17,6 +20,9 @@ class MemoryStore implements KeyValueStore {
 
   @override
   Future<void> write(String key, String value) async => _values[key] = value;
+
+  @override
+  Future<void> remove(String key) async => _values.remove(key);
 }
 
 /// Kept on the device.
@@ -32,4 +38,7 @@ class PrefsStore implements KeyValueStore {
 
   @override
   Future<void> write(String key, String value) => _prefs.setString(key, value);
+
+  @override
+  Future<void> remove(String key) => _prefs.remove(key);
 }

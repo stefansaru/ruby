@@ -3360,3 +3360,24 @@ Owner, 2026-12-12 night, TODO "Filters and Recent", with the answers to the mult
   once a table (no two tills, bells or papers); a long thing at the top of its room stops under
   the wall on every square of its top row once one is kept clear (docs/ArtStyle.md 9). Tests:
   `train_nose_art_test`, `corner_counter_look_test`, `kind_tops_once_test`, `wall_order_test`.
+
+## A case left half done comes back as it was (2026-12-13, night, worktree agent)
+
+TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
+
+- The engine writes and reads a board as text: `CaseSession.toSaved` and `resume`
+  (`lib/engine/session.dart`), with `caseFingerprint` of the case text so that a board saved
+  before the packs were made again is never put on the new case. It keeps the pieces, the
+  player's crosses, the selection and the last 50 boards of the undo history; `resume` checks
+  every square against the case and refuses a solved board, changing nothing and never
+  throwing.
+- `SavedBoards` (`lib/services/saved_boards.dart`): one key per case (`board.<mode>:<id>`,
+  `board.book:<code>`) and their list under `boards`, the case played last first, at most 200.
+  `KeyValueStore` gained `remove`.
+- `BoardKeeper` (`lib/screens/board_keeper.dart`): the case screen keeps the board after each
+  placement, lift, cross, stroke, Undo and Start again, and when it goes; a solve or an empty
+  board forgets it; a lesson has none.
+- Quietest choices, listed for the owner under TODO 81: no word on opening, no mark in the
+  lists, the open hint not kept.
+- Tests: `test/engine/saved_board_test.dart`, `test/screens/resume_test.dart`; the magnifier
+  test starts its second opening from a fresh store (the case would come back placed).

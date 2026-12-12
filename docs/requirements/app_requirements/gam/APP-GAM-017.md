@@ -18,7 +18,7 @@ The player puts their own **cross** on an empty square a person could stand on: 
 - A stroke (finger down, drag, lift) is **one action for Undo**; so is a single tap in X mode (APP-GAM-005). Undo leaves X mode as it is.
 - A painting stroke passes over squares that take no cross (a piece, a table, a tree); an erasing stroke leaves empty squares empty. A stroke that begins on a square that takes no cross paints nothing.
 - It is **only a note**: no rule reads it and it never blocks a placement. Putting a piece on a crossed square puts the piece there and the cross goes (and comes back with an undo).
-- **Start again** clears the player's crosses with the pieces; X mode stays as it is. They live with the case while it is open, as the pieces do: neither is kept when the case is left (saving a board in progress is TODO 165, for both).
+- **Start again** clears the player's crosses with the pieces; X mode stays as it is. They are kept with the pieces when the case is left half done, and come back with them (since 2026-12-13, APP-GAM-012; TODO 165 and 81).
 - A solved board takes no cross; while a lesson's walkthrough leads the X button is faint and takes no touch (no step asks for it).
 - **Drawn exactly as the game's crosses** (owner, 2026-12-03, problem 50: "The X's placed by long press look like the game's other X's"): the same stroke, colour (`boardInk`, the colour of the walls) and size, by the same code (`_GridPainter._cross`). Where the game crosses the same square, one cross is drawn. Until 2026-12-03 the player's cross was thinner and reached further (docs/History.md).
 - The session holds them and decides what each square takes (`CaseSession.notes`, `toggleNote`, `startNotes`, `strokeNote`, `endNotes`); the grid draws them; the screen says what a tap or a drag does in X mode.
@@ -32,7 +32,7 @@ X mode: owner, 2026-12-04, with the long press given to the object's card: "when
 
 The same as the game's crosses: owner, 2026-12-03, on `input/problem50.jpeg` (thin long crosses of a drag beside the bold ones of the game): "The X's placed by long press look like the game's other X's." Until then they were told apart by weight (the agent's proposal of 2026-12-01, which the owner has now turned down).
 
-"Saved like placements": placements are not kept when a case is left (they never were), so the crosses follow them; keeping a board in progress is one item for both (the agent's reading, 2026-12-01).
+"Saved like placements": placements are not kept when a case is left (they never were), so the crosses follow them; keeping a board in progress is one item for both (the agent's reading, 2026-12-01). Built for both on 2026-12-13 (APP-GAM-012).
 
 ## Acceptance Criteria
 - [x] The session crosses and uncrosses a square, refuses one with a piece or that nobody can stand on, drops a cross under a placement, clears them on Start again, changes nothing once solved (`test/engine/session_test.dart`)

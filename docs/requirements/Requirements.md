@@ -107,7 +107,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-GAM-009](app_requirements/gam/APP-GAM-009.md) | Case Selection Without Gates | Gameplay, Progression | ⚠️ Partial |
 | [APP-GAM-010](app_requirements/gam/APP-GAM-010.md) | Daily Case | Gameplay, Retention, v2 | ⛔ Dropped by the owner, 2026-12-11 |
 | [APP-GAM-011](app_requirements/gam/APP-GAM-011.md) | Mistakes Are Not Punished | Gameplay, Tone | ⚠️ Partial |
-| [APP-GAM-012](app_requirements/gam/APP-GAM-012.md) | Save and Resume a Case | Gameplay, Persistence | ❌ Pending |
+| [APP-GAM-012](app_requirements/gam/APP-GAM-012.md) | Save and Resume a Case | Gameplay, Persistence | 🟡 Built, not judged (2026-12-13) |
 | [APP-GAM-013](app_requirements/gam/APP-GAM-013.md) | Three Tellings: Detective, Cats and a Mouse, Christmas | Gameplay, Copy | 🟡 Built, copy proposed |
 | [APP-GAM-014](app_requirements/gam/APP-GAM-014.md) | The Word Is "Square", and a Square Is "Column C, Row R" | Gameplay, Copy, Clarity | 🟡 Built, copy proposed |
 | [APP-GAM-015](app_requirements/gam/APP-GAM-015.md) | Right or Wrong Is Shown at Once | Gameplay, Feedback, Accessibility | 🟡 Built, not judged |

@@ -17,7 +17,7 @@ Placement is the whole game. Refusing impossible squares is bookkeeping; refusin
 - [ ] The rules applied come from the engine, never re-implemented in the view
 
 ## Implementation
-Draft built (2026-11-25). `CaseSession` (`lib/engine/session.dart`) places, moves and removes anyone, the silent piece included; it refuses a square nobody can stand on and a square someone else is on, and reports people who share a row or column (`conflicts`) without refusing them. `lib/screens/case_screen.dart` asks it and says "Nobody can stand there." on a refusal; the grid marks no clash (the corner X and the "Wrong square" line say it, APP-GAM-015). Missing: it is not laid out for small phones, a half-solved board is not saved (APP-GAM-012), and redo is not built (APP-GAM-005; undo was built on 2026-12-02; the art is drawn since 2026-12-01, so no placeholder shapes remain, docs audit 2026-12-03). The criteria stay open until the owner has played the build.
+Draft built (2026-11-25). `CaseSession` (`lib/engine/session.dart`) places, moves and removes anyone, the silent piece included; it refuses a square nobody can stand on and a square someone else is on, and reports people who share a row or column (`conflicts`) without refusing them. `lib/screens/case_screen.dart` asks it and says "Nobody can stand there." on a refusal; the grid marks no clash (the corner X and the "Wrong square" line say it, APP-GAM-015). Missing: it is not laid out for small phones, and redo is not built (APP-GAM-005; undo was built on 2026-12-02; the art is drawn since 2026-12-01, so no placeholder shapes remain, docs audit 2026-12-03). The criteria stay open until the owner has played the build.
 
 ## Related Tests
 `test/engine/session_test.dart` (GEN-001), `test/screens/play_test.dart`.

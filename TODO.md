@@ -160,8 +160,19 @@ docs/strategy/Monetisation.md has the model and the evidence.
 68. [ ] The longest functions (`drawScene`, `listCandidates`, `chooseClues`, the
     parser's main loop, the case screen's `build`) are over a hundred lines. Split
     when next changed; splitting the generator must not reorder its random calls.
-81. [ ] Save a half-solved board so a case can be resumed (APP-GAM-012; OpenIssues
-    3.4). Today only ticks, the mode and opened extras are saved.
+81. [x] Save a half-solved board so a case can be resumed (APP-GAM-012; OpenIssues
+    3.4; audit A-05; in bravo by the owner, 2026-12-12).
+    - **Done 2026-12-13, night (worktree agent):** the pieces, the player's crosses, the
+      selection and the last 50 boards of the undo history are kept per case on every change
+      and come back on opening it; Start again and a solve forget them; lessons are never kept;
+      at most 200 boards; a board of a case made again, or unreadable, is dropped silently
+      (`CaseSession.toSaved`/`resume`, `lib/services/saved_boards.dart`,
+      `lib/screens/board_keeper.dart`; tests `test/engine/saved_board_test.dart`,
+      `test/screens/resume_test.dart`). **For the owner (multiple choice):** (a) no word on
+      opening a saved case, the board simply comes back (chosen; or a short notice?); (b) no mark
+      in the case list for a case in progress, since none exists (or add one: a half tick, a
+      dot?); (c) the hint open on the grid is not kept (the lamp asks again, free). Waits for
+      the phone (MT-10.8).
 82. [ ] More kinds of expert case: most need "what if", liar cases are the only
     other flavour (OpenIssues 1.4). Depends on 5 and on 83.
 83. [ ] Teach the logic solver to count across statements ("exactly N in an area"
