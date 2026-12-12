@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [L-shaped raised wooden bed, iron corner plates, flowers and leaves, seed packet, garden shears]
+contains: ["L-shaped raised wooden bed", "iron corner plates", "flowers and leaves"]
 contains_other_kinds: []
-issues: [a seed packet and garden shears (props)]
+issues: []
 status: draft
 review: ""
 ---
 
 A raised wooden L bed with iron corners, the bottom-left quarter empty, crowded with red, purple and yellow flowers and leaves spilling over; a seed packet and a pair of garden shears lie among them.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the seed packet and the garden shears; fill their places with flowers and leaves like the rest; keep the L-shaped flower bed exactly as it is"); the rest of the drawing kept. The old picture is replaced/flower_bed_sw_v2_r7.png.

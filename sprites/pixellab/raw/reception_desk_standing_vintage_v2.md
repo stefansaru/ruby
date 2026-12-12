@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: yes, props variant
-contains: ["dark top with brass corners", "brass bell", "two cards or papers", "panelled end"]
+contains: ["dark top with brass corners", "brass bell", "panelled end"]
 contains_other_kinds: []
-issues: ["two cards on the top beside the bell (small prop)"]
+issues: []
 status: draft
 review: ""
 ---
 
 A dark red-brown desk with ornate brass corner pieces, a brass bell near the top and two small cards lower down, and a panelled end with brass corners.
+
+Fix round 7 (2026-12-12, minor list): the two cards on the top beside the bell painted over in the top's own red (Pillow); the bell kept as its one telling part. The old picture is replaced/reception_desk_standing_vintage_v2_r7.png.
