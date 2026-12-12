@@ -93,7 +93,7 @@ def extras(sections):
                     im = t
                 im.resize((im.width * k, im.height * k), Image.NEAREST).save(IMG / f"{eid}_{tag}.png")
                 figs.append(f'<figure><img src="img/{eid}_{tag}.png"><figcaption><label><input type="checkbox" '
-                            f'data-v="{tag}"> {tag} OK</label></figcaption></figure>')
+                            f'data-v="{tag}"> {tag} <b>not OK</b></label></figcaption></figure>')
             today = ""
             tp = today_of(stem)
             if tp is not None and tp.exists():
@@ -112,7 +112,7 @@ def extras(sections):
         sections.setdefault("Animations", []).append(
             f'<section class="card" data-id="{eid}"><h2>{html.escape(gif.stem)}</h2>'
             f'<div class="pair"><figure><img src="img/{eid}.gif"><figcaption><label><input type="checkbox" '
-            f'data-v="anim"> OK</label></figcaption></figure></div>'
+            f'data-v="anim"> <b>not OK</b></label></figcaption></figure></div>'
             f'<textarea placeholder="Comment (what to change)"></textarea></section>')
         n += 1
     return n
@@ -145,7 +145,7 @@ def main():
                 break
         figs = "".join(
             f'<figure><img src="img/{eid}_{v}.png"><figcaption><label><input type="checkbox" '
-            f'data-v="{v}"> {v.replace("_", " ")} OK</label></figcaption></figure>' for v in variants)
+            f'data-v="{v}"> {v.replace("_", " ")} <b>not OK</b></label></figcaption></figure>' for v in variants)
         desc = html.escape(e.get("description", ""))[:240]
         card = f"""
 <section class="card" data-id="{eid}">
@@ -180,10 +180,13 @@ TEMPLATE = """<!DOCTYPE html>
  body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#23212a;color:#eee;margin:0;padding:12px}
  h1{font-size:20px;margin:4px 0} .sub{color:#aaa;font-size:14px;margin:0 0 8px}
  h3.sec{margin:22px 0 8px;font-size:17px;color:#f3d79b;border-bottom:1px solid #444;padding-bottom:4px}
- .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
- .card{background:#302d38;border-radius:8px;padding:10px 12px}
- .card.ok{outline:2px solid #4caf50}
- .card.wide{grid-column:1/-1}
+ .grid{display:flex;flex-direction:column;gap:6px}
+ .card{background:#302d38;border-radius:8px;padding:8px 10px;display:grid;grid-template-columns:200px 1fr 220px;gap:10px;align-items:center}
+ .card .pair{grid-column:2} .card textarea{grid-column:3;min-height:60px}
+ .card .desc{display:none}
+ figcaption b{color:#ff8a80}
+ .card.bad{outline:2px solid #e53935;background:#3a2a30}
+
  .card h2{font-size:15px;margin:0 0 6px;word-break:break-all} .card h2 small{color:#999;font-weight:normal;font-size:12px}
  .pair{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
  figure{margin:0;text-align:center} figcaption{font-size:12px;color:#ccc}
@@ -197,38 +200,39 @@ TEMPLATE = """<!DOCTYPE html>
  #prompt{width:100%;min-height:220px;display:none;margin-top:8px}
 </style></head><body>
 <h1>PixelLab run: review</h1>
-<p class="sub">{COUNT} drawings, each beside today's art where there is some. Tick each variant you want to keep, or write what to
-change. Ticks and comments are saved in this browser. The button at the bottom makes the prompt to paste back to Claude.</p>
+<p class="sub">{COUNT} image sets, one per row, today's art first where there is some. Everything counts as OK: tick <b>not OK</b> under any version
+that is wrong, and say why in the comment box at the right. Ticks and comments are saved in this browser. The button at the bottom makes
+the prompt to paste back to Claude.</p>
 {BODY}
 <div class="bar">
  <button id="make">Generate review prompt</button>
  <button id="copy" class="alt">Copy</button>
- <button id="allok" class="alt">Tick every variant of drawings without a comment</button>
+ <button id="clear" class="alt">Clear all ticks</button>
  <span id="stat"></span>
 </div>
 <textarea id="prompt" readonly></textarea>
 <script>
-const KEY='ruby_pixellab_review_v1';
+const KEY='ruby_pixellab_review_v2';
 const state=JSON.parse(localStorage.getItem(KEY)||'{}');
 const cards=[...document.querySelectorAll('.card')];
 function save(){localStorage.setItem(KEY,JSON.stringify(state));stat();}
-function okOf(c){return [...c.querySelectorAll('input')].filter(b=>b.checked).map(b=>b.dataset.v);}
-function mark(c){c.classList.toggle('ok',okOf(c).length>0);}
-function stat(){const ok=cards.filter(c=>okOf(c).length).length;const cm=cards.filter(c=>(state[c.dataset.id]?.c||'').trim()).length;
- document.getElementById('stat').textContent=`${ok} with a kept variant, ${cm} with comments, ${cards.length} in all`;}
+function badOf(c){return [...c.querySelectorAll('input')].filter(b=>b.checked).map(b=>b.dataset.v);}
+function mark(c){const k=c.dataset.id;c.classList.toggle('bad',badOf(c).length>0||!!(state[k]?.c||'').trim());}
+function stat(){const bad=cards.filter(c=>c.classList.contains('bad')).length;
+ document.getElementById('stat').textContent=`${bad} sets with a problem, ${cards.length-bad} OK, ${cards.length} in all`;}
 cards.forEach(c=>{const k=c.dataset.id,s=state[k]||{};const t=c.querySelector('textarea');t.value=s.c||'';
- c.querySelectorAll('input').forEach(b=>{b.checked=!!(s.ok||[]).includes(b.dataset.v);
-  b.onchange=()=>{state[k]={...state[k],ok:okOf(c)};mark(c);save();};});
- t.oninput=()=>{state[k]={...state[k],c:t.value};save();};mark(c);});
-document.getElementById('allok').onclick=()=>{cards.forEach(c=>{const k=c.dataset.id;
- if(!(state[k]?.c||'').trim()){c.querySelectorAll('input').forEach(b=>b.checked=true);state[k]={...state[k],ok:okOf(c)};mark(c);}});save();};
-document.getElementById('make').onclick=()=>{const keep=[],fix=[],open=[];
- cards.forEach(c=>{const k=c.dataset.id,s=state[k]||{},cm=(s.c||'').trim(),ok=okOf(c);
-  if(cm)fix.push(`- ${k}: ${cm}${ok.length?' (keep '+ok.join(', ')+')':''}`);else if(ok.length)keep.push(`${k} (${ok.join(', ')})`);else open.push(k);});
- const p=['Review of the PixelLab run (output/review/pixellab/, drafts in sprites/pixellab/raw/).','',
-  `Keep as drawn (${keep.length}): ${keep.join('; ')||'none'}.`,'',`To change (${fix.length}):`,...(fix.length?fix:['- none']),'',
-  `Not reviewed (${open.length}): ${open.join(', ')||'none'}.`,'',
-  'Please redraw the ones to change with PixelLab, keep the kept variants, and update the review page.'].join('\\n');
+ c.querySelectorAll('input').forEach(b=>{b.checked=!!(s.bad||[]).includes(b.dataset.v);
+  b.onchange=()=>{state[k]={...state[k],bad:badOf(c)};mark(c);save();};});
+ t.oninput=()=>{state[k]={...state[k],c:t.value};mark(c);save();};mark(c);});
+document.getElementById('clear').onclick=()=>{if(!confirm('Clear every tick and comment?'))return;
+ for(const k in state)delete state[k];cards.forEach(c=>{c.querySelectorAll('input').forEach(b=>b.checked=false);c.querySelector('textarea').value='';mark(c);});save();};
+document.getElementById('make').onclick=()=>{const fix=[];
+ cards.forEach(c=>{const k=c.dataset.id,s=state[k]||{},cm=(s.c||'').trim(),bad=badOf(c);
+  if(bad.length||cm)fix.push(`- ${k}${bad.length?' -> not OK: '+bad.join(', '):''}${cm?' ('+cm+')':''}`);});
+ const p=['Review of the PixelLab run (output/review/pixellab/, drafts in sprites/pixellab/).','',
+  `Not OK (${fix.length} sets):`,...(fix.length?fix:['- none']),'',
+  `Everything else (${cards.length-fix.length} sets) is OK as drawn.`,'',
+  'Please redraw the ones marked not OK with PixelLab and update the review page.'].join('\\n');
  const t=document.getElementById('prompt');t.value=p;t.style.display='block';t.scrollIntoView();};
 document.getElementById('copy').onclick=async()=>{const t=document.getElementById('prompt');
  if(t.style.display!=='block')document.getElementById('make').click();
