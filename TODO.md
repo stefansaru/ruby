@@ -1978,3 +1978,9 @@ in docs/History.md). Every item named here says what is left.
     30 Detective book cases among them, chapters 7, 8 and 10); Cats and Christmas unchanged.
     The books wait. GEN-095 amended, docs/Settings.md, docs/features/Books.md, DONE.md
     section 18, DoneLog, History. The image metadata stays open.
+- Owner 2026-12-12: "He was in the Platform 2" is wrong: ruled "at Platform 2" (no 'the', 'at'), Platform 1-3, in every language (agent drafts).
+  - Owner: "we can explain in or at the same way": tapping the highlighted "at" opens the same glossary card as "in", titled "in / at".
+  - History answers, round 6: Q2 both forms (apart pairs for the Pyramid; one-grid groups for
+    Pirate Cove, a Quarterdeck added); Q2a/b pairs for Rome, Victorian Street and Greece; Q16 the
+    Pyramid in the Old Kingdom c. 2400 BC (a granite box coffin, a Storeroom, no chariot); Q20 the
+    Stone Age: "Can we go a bit older than 13.000 bc? maybe 50.000 bc?" (options to put).
