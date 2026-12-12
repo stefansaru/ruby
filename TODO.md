@@ -1879,3 +1879,8 @@ in docs/History.md). Every item named here says what is left.
     release, not bravo." After bravo: bring back a "chair" kind drawn per room (kitchen, dining,
     office, school, cafe, garden chair) as the partner of tables and desks (a data change; cases
     remade; the stool stays its own kind).
+- Owner 2026-12-12: every generated image gets a .md beside it describing in detail what it
+  contains, to keep the set consistent ("i found the salt and pepper title on a completely
+  different object. Also the raft and the pedal boat issue. These are different things."); while
+  describing, check no image contains another of our objects; more subagents allowed. Show only
+  the fixes of the second review when ready.
