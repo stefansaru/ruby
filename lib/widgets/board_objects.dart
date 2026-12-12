@@ -885,11 +885,18 @@ class BoardObjects {
     final topRow = cells.map((Cell z) => z.row).reduce(math.min);
     final tops = cells.where((Cell y) => y.row == topRow).toList();
     // A square whose wall at the top is kept clear ([wallKeptClear], the
-    // audit's A-03) is its own from under that wall.
+    // audit's A-03) is its own from under that wall; and then so is every
+    // walled square of its top row, so that the drawing does not rise over
+    // the wall on one square and stop under it on the next (the second
+    // gameplay audit, 2026-12-13: on Cats Easy 2 the long table's top went
+    // over the Yard's wall on its left square and under it on its right,
+    // where the trough stands beyond).
+    final keptClear =
+        onGrid && rise > 0 && tops.any((Cell y) => wallKeptClear(y.index));
     final clear = <int>{
-      if (onGrid && rise > 0)
+      if (keptClear)
         for (final y in tops)
-          if (wallKeptClear(y.index)) y.index,
+          if (c.isWall(y.index, Side.north)) y.index,
     };
     final own = Path();
     for (final y in cells) {
@@ -926,7 +933,7 @@ class BoardObjects {
       // objects): up to the wall's far edge, never into the square above,
       // whose object it may not cover, nor into the area above (A-09).
       for (final y in tops) {
-        final over = riseOverWall(y.index);
+        final over = keptClear ? 0.0 : riseOverWall(y.index);
         if (over <= 0) continue;
         final r = g.rectOf(y.row, y.col);
         own.addRect(

@@ -224,6 +224,54 @@ solution A=1:1:3 B=1:3:2 C=1:4:4 V=1:2:1
     }
   });
 
+  testWidgets('a long thing at the top of its room stops under the wall on '
+      'every square once a standing object stands beyond one of them '
+      '(second gameplay audit, 2026-12-13)', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    // A piano at the top of the Bar, a plant in the Lobby beyond its right
+    // square only (Cats Easy 2: the long table under the Yard's trough).
+    String board({required bool piano}) =>
+        '''
+case test-wall-clear-row
+setting home_cat
+area A Lobby
+area B Bar
+area C Kitchen
+${piano ? 'kind p sit piano\n' : ''}kind g block plant
+grid Home 4 4
+A.. Ag1 A.. A..
+${piano ? 'Bp2 Bp2' : 'B.. B..'} B.. B..
+B.. B.. B.. B..
+C.. C.. C.. C..
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Viola f
+clue A is in A
+clue B is in B
+clue C is in C
+solution A=1:1:1 B=1:3:3 C=1:4:2 V=1:2:4
+''';
+    final c = parseCase(board(piano: true));
+    final g = GridGeometry(c.grids.first, _box);
+    await _pump(tester, c);
+    await tester.pump();
+    final a = await _pixels(tester);
+    await _pump(tester, parseCase(board(piano: false)));
+    await tester.pump();
+    final b = await _pixels(tester);
+    final wall = g.cell * boardWallShare;
+    // The wall at the piano's back is the same with or without it over
+    // both its squares, the left one too.
+    for (final col in <int>[0, 1]) {
+      final p = Offset(g.rectOf(1, col).center.dx, g.rectOf(1, col).top);
+      expect(_at(a, p), _at(b, p), reason: 'the wall over column ${col + 1}');
+      final q = p.translate(0, -wall / 4);
+      expect(_at(a, q), _at(b, q), reason: 'its far half, column ${col + 1}');
+    }
+  });
+
   testWidgets('each wall across is drawn after the objects of the rows above '
       'it and before those of the rows below it', (tester) async {
     await tester.runAsync(Art.load);
