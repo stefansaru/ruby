@@ -4,10 +4,10 @@ id: cargo_pallet_lying
 variant: v2
 kind: cargo pallet
 group: object
-shows: "a grey weathered pallet with stacked grey wooden crates tied with rope and wisps of straw"
+shows: "a wooden pallet front-on carrying canvas sacks and a small barrel, roped down"
 matches_name: yes
 canvas: 128x128
-object_box: 106x90
+object_box: 112x94
 squares: "2"
 orientation: lying
 front_on: yes
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["grey slatted pallet", "three or four weathered crates", "rope lashing", "straw wisps"]
-contains_other_kinds: ["crate"]
-issues: ["crates are a kind of their own (asked by its own prompt)", "nearly square box (106x90) for a lying two-square object"]
+contains: [wooden pallet, canvas sacks, small barrel, rope]
+contains_other_kinds: [sack (asked by the owner's ruling)]
+issues: []
 status: draft
 review: ""
 ---
-A grey, weathered pallet loaded with a big crate on the left and two stacked smaller crates on the right, lashed together with rope, a little straw poking out. Lies across two squares; the crates read as the game's crate kind.
+
+A flat wooden pallet seen from the front and above, carrying plump canvas sacks and one small wooden barrel tied down with rope. No crates. Redrawn for the owner's ruling of 2026-12-12. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

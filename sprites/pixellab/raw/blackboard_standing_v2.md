@@ -4,10 +4,10 @@ id: blackboard_standing
 variant: v2
 kind: blackboard
 group: object
-shows: "an upright green blackboard on a light wooden easel with castors, and a metal bucket beside it"
+shows: "a dark green blackboard in a wooden frame lying down the column, a chalk ledge on its right"
 matches_name: yes
 canvas: 128x128
-object_box: 69x111
+object_box: 77x110
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,12 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [green board with smudges, light wooden frame and legs, chalk ledge, castors, grey metal bucket on the floor]
+contains: [green board, wooden frame, chalk ledge]
 contains_other_kinds: []
-issues: 
+issues: []
   - "drawn upright facing the viewer, not lying down a column (fault 4)"
   - "a metal bucket added beside it (prop)"
 status: draft
 ---
 
-A green blackboard with faint smudges in a light wooden frame on legs with small castors, drawn upright facing the viewer. A grey metal bucket stands on the floor at the lower right.
+A school blackboard lying down the column seen from above: a dark green board in a wooden frame, a chalk ledge with a stick of chalk along its right side, no writing. Not on an easel. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

@@ -4,10 +4,10 @@ id: cargo_pallet_standing
 variant: v1
 kind: cargo pallet
 group: object
-shows: "a light wooden pallet with three wooden crates stacked along it, tied down by ropes"
+shows: "a wooden pallet down the column carrying sacks and a small barrel, roped down"
 matches_name: yes
 canvas: 128x128
-object_box: 86x116
+object_box: 76x109
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden pallet, three wooden crates, ropes]
-contains_other_kinds: [crate]
-issues: ["three wooden crates on the pallet (asked by the prompt, but crate is a kind of its own: fault 1)"]
+contains: [wooden pallet, canvas sacks, small barrel, rope]
+contains_other_kinds: [sack (asked by the owner's ruling)]
+issues: []
 status: draft
 review: ""
 ---
 
-A pale wooden pallet running up the column with three wooden crates in a line on it, criss-crossed by brown ropes. The crates are asked by the prompt but are a clue kind of their own (crate).
+A wooden pallet seen from above running down the column, two canvas sacks and a small barrel tied down on it with rope. No crates. Redrawn for the owner's ruling of 2026-12-12. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

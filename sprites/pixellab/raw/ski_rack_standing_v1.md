@@ -4,13 +4,13 @@ id: ski_rack_standing
 variant: v1
 kind: ski rack
 group: object
-shows: "a wooden rack holding several pairs of skis upright, seen as a tower from the front"
+shows: a low wooden ski rack seen from above with pairs of skis lying in it
 matches_name: yes
 canvas: 128x128
-object_box: 63x114
+object_box: 72x111
 squares: 2
 orientation: standing
-front_on: no
+front_on: yes
 modes: [christmas]
 periods: [today]
 places: [ski]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden rack, skis, snow bits]
+contains: [wooden rack, skis]
 contains_other_kinds: []
-issues: ["drawn upright as a tower (fault 4, standing should run up the picture)"]
+issues: [can also read as a rack of skis standing seen from the front (owner to judge)]
 status: draft
 review: ""
 ---
 
-A wooden rack with a crossbar holding several coloured skis upright, a little snow on top. It reads as an upright tower seen from the front rather than a rack lying down the column.
+A low ski rack seen from above, its frame a rectangle running down the column with four pairs of colourful skis lying side by side in it. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

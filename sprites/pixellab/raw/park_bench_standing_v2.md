@@ -4,13 +4,13 @@ id: park_bench_standing
 variant: v2
 kind: "park bench"
 group: object
-shows: "a light wood park bench with black iron arms, drawn standing in a skewed perspective"
+shows: "a park bench seen from above down the column, slats running top to bottom, backrest on the left, iron ends"
 matches_name: yes
 canvas: 192x192
-object_box: 84x181
+object_box: 75x181
 squares: 3
 orientation: standing
-front_on: no
+front_on: yes
 modes: [detective, cats, christmas]
 periods: [today]
 places: [train, park, train_vintage, snowtrain, winterpark]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["light wood slats", backrest, "black scrolled iron arm-ends"]
+contains: [wooden slats, backrest, black iron arm-ends]
 contains_other_kinds: []
-issues: ["drawn in a skewed upright perspective, not lying down the column with square edges (fault 4)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A bench with pale wooden slats and black scrolled iron ends, its slats running vertically, drawn at a strong skew so it reads as standing up on end.
+A park bench seen from above lying down the column: wooden seat slats running from top to bottom, its backrest along the left edge and black iron arm-ends at the top and bottom, the seat open to the right. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

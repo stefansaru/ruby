@@ -4,13 +4,13 @@ id: log_pile_lying
 variant: v1
 kind: log pile
 group: object
-shows: a stack of cut logs seen at an angle with wood chips scattered around
+shows: "a long neat pile of firewood logs, the round ends facing the viewer"
 matches_name: yes
 canvas: 192x192
-object_box: 162x112
+object_box: 132x84
 squares: 3
 orientation: lying
-front_on: no
+front_on: yes
 modes: [detective, cats, christmas]
 periods: [today]
 places: [forest, farm, camp, farm_cat, flats, cabin, workshop, stable, village, ski, frozenlake, winterpark]
@@ -23,13 +23,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [stacked logs, cut ends with rings, twigs, wood chips]
+contains: [log pile, round log ends]
 contains_other_kinds: []
-issues: ["drawn at an angle: the log ends face the lower right in a corner view (8b fault 4)", wood chips and twigs scattered on the ground around it]
+issues: []
 status: draft
 review: ""
 prompt: "neat pile of cut firewood logs, round pale ends facing the viewer, lying across: its long front side facing the viewer, its length running left to right, three squares long"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A pyramid of brown logs with pale ringed ends turned toward the lower right, a few twigs and chips scattered on the ground around it. Not front-on.
+A neat long pile of cut firewood seen straight from the front, the pale round log ends facing the viewer, a long low rectangle across three squares. No chips or twigs. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

@@ -4,10 +4,10 @@ id: cargo_pallet_lying
 variant: v1
 kind: cargo pallet
 group: object
-shows: "a wooden pallet with three wooden crates stacked and tied with rope"
+shows: "a wooden pallet front-on carrying canvas sacks and a small barrel, roped down"
 matches_name: yes
 canvas: 128x128
-object_box: 104x100
+object_box: 113x94
 squares: "2"
 orientation: lying
 front_on: yes
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["wooden slatted pallet", "three nailed wooden crates (two below, one on top)", "rope ties"]
-contains_other_kinds: ["crate"]
-issues: ["crates are a kind of their own (asked by its own prompt; owner rule: no other clue kind inside)", "nearly square box (104x100) for a lying two-square object"]
+contains: [wooden pallet, canvas sacks, small barrel, rope]
+contains_other_kinds: [sack (asked by the owner's ruling)]
+issues: []
 status: draft
 review: ""
 ---
-A low wooden pallet carrying two crates side by side and a third on top, lashed with rope over the top. The crates look exactly like the game's crate kind. Lies across two squares, but its drawing is almost as tall as it is wide.
+
+A flat wooden pallet seen from the front and above, carrying plump canvas sacks and one small wooden barrel tied down with rope. No crates. Redrawn for the owner's ruling of 2026-12-12. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

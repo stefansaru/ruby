@@ -4,10 +4,10 @@ id: blackboard_standing
 variant: v1
 kind: blackboard
 group: object
-shows: "an upright green blackboard on easel legs with chalk drawings of a tree and a graph"
+shows: "a dark green blackboard in a wooden frame lying down the column, a chalk ledge on its right"
 matches_name: yes
 canvas: 128x128
-object_box: 70x111
+object_box: 74x110
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,12 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [green board, dark wooden frame, two legs, chalk ledge with a duster, chalk tree drawing, chalk graph]
+contains: [green board, wooden frame, chalk ledge]
 contains_other_kinds: []
-issues: 
+issues: []
   - "drawn upright facing the viewer (a board on an easel), not lying down a column with its short end at the bottom (fault 4)"
   - "chalk drawings rather than a few faint marks"
 status: draft
 ---
 
-A green school blackboard in a dark wooden frame on two legs, drawn upright and facing the viewer like an easel, with a chalk ledge and a duster. Chalk drawings of a tree and of a graph with axes fill the board.
+A school blackboard lying down the column seen from above: a dark green board in a wooden frame, a chalk ledge with a stick of chalk along its right side, no writing. Not on an easel. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

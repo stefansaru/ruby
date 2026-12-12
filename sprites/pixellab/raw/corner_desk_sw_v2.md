@@ -4,7 +4,7 @@ id: corner_desk_sw
 variant: v2
 kind: corner desk
 group: object
-shows: "a teal L desk with trailing plants, shelves, an old computer, papers and an office chair"
+shows: "an L-shaped teal desk with an old computer, shelves, papers, gadgets and a swivel office chair, the bottom-left quarter empty"
 matches_name: yes
 canvas: 128x128
 object_box: 109x113
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "no (surface kind; this is the drawn-top variant, a blank variant exists)"
-contains: ["teal wood L desk", "shelf hutch", "several potted trailing plants", "beige computer and keyboard", "papers", "small items", "office swivel chair"]
-contains_other_kinds: ["plant", "chair"]
-issues: ["potted plants on it (plant kind)", "an office chair in front", "crowded top (fault 3)", "drawn slightly turned"]
+contains: [L-shaped teal desk, CRT computer, keyboard, shelves, papers, gadgets, swivel chair, drawers]
+contains_other_kinds: []
+issues: ["a swivel chair in front of it (chair is not a kind of the game: kept, as on its se source)", props on the top (fault 3)]
 status: draft
 review: ""
 ---
-A teal-painted corner desk with shelves full of trailing potted plants, an old beige computer, papers and small objects, and a teal swivel chair in front. Slightly turned rather than square-on.
+
+The left-right mirror of corner_desk_se_v2 after the edit round removed its potted plants (fix round 4, 2026-12-12): an L-shaped teal desk, the bottom-left quarter empty, an old computer, shelves and papers on it and a swivel chair in front. The chair and the crowded top remain on the source and so here.

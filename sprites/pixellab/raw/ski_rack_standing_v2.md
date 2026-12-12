@@ -4,13 +4,13 @@ id: ski_rack_standing
 variant: v2
 kind: ski rack
 group: object
-shows: "a snow-roofed A-frame ski rack with skis leaning on it, seen as a tower"
+shows: a low wooden ski rack seen from above with pairs of skis lying in it
 matches_name: yes
 canvas: 128x128
-object_box: 64x114
+object_box: 76x111
 squares: 2
 orientation: standing
-front_on: no
+front_on: yes
 modes: [christmas]
 periods: [today]
 places: [ski]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [A-frame rack, snowy roof, skis]
+contains: [wooden rack, skis]
 contains_other_kinds: []
-issues: [drawn upright as a tower (fault 4)]
+issues: [can also read as a rack of skis standing seen from the front (owner to judge)]
 status: draft
 review: ""
 ---
 
-A dark wooden A-frame with a thick snow-covered roof and skis leaning against both sides, drawn as an upright tower.
+A low ski rack seen from above, its frame a rectangle running down the column with four pairs of colourful skis lying side by side in it. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

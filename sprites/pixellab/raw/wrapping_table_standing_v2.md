@@ -4,13 +4,13 @@ id: wrapping_table_standing
 variant: v2
 kind: wrapping table
 group: object
-shows: "a green workbench seen from the front with paper rolls on a rack, presents, scissors, ribbons, boxes below and a stool beside it"
+shows: "a wooden wrapping table down the column with a gift, paper unrolled along it, ribbon, scissors and tape"
 matches_name: yes
 canvas: 128x128
-object_box: 83x114
+object_box: 71x112
 squares: "2"
 orientation: standing
-front_on: no
+front_on: yes
 modes: ["christmas"]
 periods: ["today"]
 places: ["workshop"]
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["green wooden bench", "rack of wrapping paper rolls", "presents", "scissors", "ribbon bows", "twine", "boxes on the lower shelf", "round stool at the right"]
-contains_other_kinds: ["stool"]
-issues: ["a stool stands at its right (fault 1)", "drawn front-on like a lying workbench, not running down a column (fault 4)"]
+contains: [wooden table, gift, wrapping paper, ribbon spool, scissors, tape]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
-A green-painted bench seen from the front, a rack of patterned paper rolls above, presents, scissors, ribbon and a parcel on the top, boxes on the lower shelf. A brown stool stands against its right end. It is drawn across, not down the column.
+
+A wooden wrapping table seen from high above running down the column, its short end at the bottom: a gift at the top end, wrapping paper unrolled along the table, a ribbon spool, scissors and tape. Redrawn for the owner's ruling of 2026-12-12. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

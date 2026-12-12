@@ -4,10 +4,10 @@ id: corner_desk_ne
 variant: v2
 kind: "corner desk"
 group: object
-shows: "light wood L-desk with two old computers, an office chair, cables and papers"
+shows: "an L-shaped dark wood corner desk with one computer screen, the top-right quarter empty"
 matches_name: yes
 canvas: 128x128
-object_box: 105x107
+object_box: 100x105
 squares: corner
 orientation: ne
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: yes, props variant
-contains: ["light wood L-desk", "two beige computers with keyboards", "office chair", "pen pot", cables, "papers and photo"]
+contains: [L-shaped desk, drawers, one computer screen]
 contains_other_kinds: []
-issues: ["two computers where the prompt asks for one screen (wrong count)", "an office chair in the empty quarter (a seat drawn with it)", "cables hanging off the front and props on top (fault 3)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A honey wooden corner desk with one beige computer on the left arm and another in the bend, a pen pot, papers and a photo, cables hanging over the front, and a brown office chair floating in the empty top-right quarter.
+An L-shaped corner desk in dark wood with drawers: one arm down the left side, one along the bottom, the top-right quarter empty (the ne turn); one beige computer screen in the bend. A free composite: corner_desk_ne_blank_v1 with the screen of corner_desk_ne_v1 laid on it. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

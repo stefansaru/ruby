@@ -4,10 +4,10 @@ id: corner_desk_nw
 variant: v2
 kind: corner desk
 group: object
-shows: "an L-shaped pine desk with two CRT computers, an office chair, papers and a pencil cup"
+shows: "an L-shaped dark wood corner desk with one computer screen, the top-left quarter empty"
 matches_name: yes
 canvas: 128x128
-object_box: 105x107
+object_box: 100x105
 squares: corner
 orientation: nw
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no   # a surface kind (table_tops.dart); this is the drawn-top variant
-contains: [L desk, two CRT computers, keyboards, swivel office chair, papers, photo frame, pencil cup, cables]
+contains: [L-shaped desk, drawers, one computer screen]
 contains_other_kinds: []
-issues: [a swivel chair drawn in the empty quarter (a seat; chair is to come back as its own kind), crowded top (fault 3)]
+issues: []
 status: draft
 review: ""
 ---
 
-A light pine L desk with two beige CRT computers and keyboards, cables, papers, a photo frame and a pencil cup, and a brown swivel office chair floating in the top-left quarter.
+The left-right mirror of corner_desk_ne_v2: an L-shaped corner desk, one arm down the right side, one along the bottom, the top-left quarter empty (the nw turn), one computer screen in the bend. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

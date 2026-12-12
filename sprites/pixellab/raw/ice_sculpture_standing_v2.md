@@ -4,10 +4,10 @@ id: ice_sculpture_standing
 variant: v2
 kind: ice sculpture
 group: object
-shows: "a detailed ice swan with raised wings on an ice block, seen from the side"
+shows: "a small swan carved on a long flat block of pale blue ice, seen from above"
 matches_name: yes
 canvas: 128x128
-object_box: 62x113
+object_box: 46x112
 squares: "2"
 orientation: standing
 front_on: yes
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["ice swan with raised wings", "ice block"]
+contains: [ice block, ice swan]
 contains_other_kinds: []
-issues: ["drawn upright as a tower, not a long thing running down two squares (fault 4)"]
+issues: []
 status: draft
 review: ""
 ---
-A side-view ice swan with spread wings and curved neck on a smaller rectangular block of ice with sparkles. Clear and pretty, but an upright piece rather than a long one.
+
+An ice sculpture seen from high above running down the column: a long flat block of translucent pale blue ice with a small swan carved at its top end. Lies low, not a tower. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

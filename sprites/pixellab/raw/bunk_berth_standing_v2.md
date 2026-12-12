@@ -4,13 +4,13 @@ id: bunk_berth_standing
 variant: v2
 kind: "bunk berth"
 group: object
-shows: "a dark wooden bunk berth with curtains, two berths, a ladder and drawers, drawn as a front elevation"
+shows: "a train berth seen from above: a bed with a blanket and pillow in a wooden frame, back on the left"
 matches_name: yes
 canvas: 128x128
-object_box: 81x109
+object_box: 50x111
 squares: 2
 orientation: standing
-front_on: no
+front_on: yes
 modes: [detective, christmas]
 periods: [today]
 places: [train, train_vintage, snowtrain]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["dark wood frame with canopy", curtains, "upper and lower berth with patterned blankets", ladder, "drawers below"]
+contains: [wooden frame, blanket, pillow]
 contains_other_kinds: []
-issues: ["drawn as an upright front elevation instead of lying down a column with its back along the left side (fault 4)", "blankets grey-blue patterned rather than blue"]
+issues: []
 status: draft
 review: ""
 ---
 
-A dark wood sleeping-car berth seen from the front, with a canopy top, brown curtains at the sides, two stacked berths with patterned blankets, a ladder on the right and drawers along the bottom.
+A train sleeping berth seen from above running down the column: a bed with a white pillow at the top end and a blanket, in a wooden frame with its back wall along the left side, open to the right. Seen from above only the top berth shows. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

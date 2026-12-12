@@ -27,6 +27,7 @@ contains_other_kinds: []
 issues: ["drawn as an upright pole stand, a tower, not a rail running up the picture (fault 4)"]
 status: draft
 review: ""
+fix_round4: "redraw failed: two tries, PixelLab still draws an upright pole stand; kept for the next round"
 ---
 
 A black pole on a wheeled foot with coats on hangers stacked in a column down it, from brown at the top to a yellow coat at the bottom. It reads as an upright coat stand rather than a two-square rail lying down the column.

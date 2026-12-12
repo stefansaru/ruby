@@ -4,10 +4,10 @@ id: cargo_pallet_standing
 variant: v2
 kind: cargo pallet
 group: object
-shows: "a dark wooden pallet stacked with crates under a brown tarp, roped down"
+shows: "a wooden pallet down the column carrying sacks and a small barrel, roped down"
 matches_name: yes
 canvas: 128x128
-object_box: 86x114
+object_box: 78x110
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden pallet, crates, tarp, ropes]
-contains_other_kinds: [crate]
-issues: ["wooden crates on the pallet (asked by the prompt, but crate is a kind of its own: fault 1)"]
+contains: [wooden pallet, canvas sacks, small barrel, rope]
+contains_other_kinds: [sack (asked by the owner's ruling)]
+issues: []
 status: draft
 review: ""
 ---
 
-A dark brown pallet loaded with several wooden crates, one corner covered by a brown cloth tarp, all tied with ropes. The crates read as the crate kind.
+A wooden pallet seen from above running down the column, two canvas sacks and a small barrel tied down on it with rope. No crates. Redrawn for the owner's ruling of 2026-12-12. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
