@@ -1,7 +1,7 @@
 {
   "beach": {
     "width": 768,
-    "height": 86
+    "height": 88
   },
   "cabin": {
     "width": 768,
@@ -9,43 +9,43 @@
   },
   "camp": {
     "width": 768,
-    "height": 102
+    "height": 100
   },
   "catcafe": {
     "width": 768,
-    "height": 101
+    "height": 100
   },
   "city": {
     "width": 768,
-    "height": 103
+    "height": 100
   },
   "farm": {
     "width": 768,
-    "height": 102
+    "height": 100
   },
   "farm_cat": {
     "width": 768,
-    "height": 99
+    "height": 100
   },
   "flats": {
     "width": 768,
-    "height": 102
+    "height": 100
   },
   "flowers": {
     "width": 768,
-    "height": 98
+    "height": 100
   },
   "forest": {
     "width": 768,
-    "height": 101
+    "height": 100
   },
   "frozenlake": {
     "width": 768,
-    "height": 102
+    "height": 100
   },
   "grandma": {
     "width": 768,
-    "height": 100
+    "height": 96
   },
   "home": {
     "width": 768,
@@ -53,43 +53,43 @@
   },
   "home_cat": {
     "width": 768,
-    "height": 91
+    "height": 92
   },
   "hotel": {
     "width": 768,
-    "height": 104
+    "height": 100
   },
   "museum": {
     "width": 768,
-    "height": 102
+    "height": 100
   },
   "paris": {
     "width": 768,
-    "height": 90
+    "height": 92
   },
   "park": {
     "width": 768,
-    "height": 101
+    "height": 100
   },
   "rooftops": {
     "width": 768,
-    "height": 101
+    "height": 100
   },
   "school": {
     "width": 768,
-    "height": 99
+    "height": 100
   },
   "school_xmas": {
     "width": 768,
-    "height": 97
+    "height": 96
   },
   "ship": {
     "width": 768,
-    "height": 75
+    "height": 76
   },
   "ski": {
     "width": 768,
-    "height": 102
+    "height": 100
   },
   "snowtrain": {
     "width": 768,
@@ -97,27 +97,27 @@
   },
   "stable": {
     "width": 768,
-    "height": 90
+    "height": 92
   },
   "train": {
     "width": 768,
-    "height": 97
+    "height": 96
   },
   "village": {
     "width": 768,
-    "height": 103
+    "height": 100
   },
   "wintercity": {
     "width": 768,
-    "height": 102
+    "height": 100
   },
   "winterpark": {
     "width": 768,
-    "height": 95
+    "height": 96
   },
   "wintertown": {
     "width": 768,
-    "height": 101
+    "height": 100
   },
   "workshop": {
     "width": 768,

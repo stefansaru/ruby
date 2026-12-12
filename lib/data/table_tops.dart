@@ -165,14 +165,14 @@ const Map<String, List<String>> tableTops = <String, List<String>>{
 /// drawn at the board's full pixel (one square, never scaled down): the
 /// kind's first ([narrowKindTops]), else the room's ([narrowTops]), else
 /// [defaultNarrowTops]. The lists follow the room's sense (the agent's choice
-/// that night, the owner asleep): a kitchen worktop a cup, a mug, the salt and
-/// pepper, a plant; a bar a cup, a mug, a vase; a desk a phone, books, a mug;
-/// a reception a phone, a plant, a vase.
+/// that night, the owner asleep): a kitchen worktop a cup, a mug, the coffees
+/// (two cups: "no longer salt and pepper", owner 2026-12-12), a plant; a bar
+/// a cup, a mug, a vase; a desk a phone, books, a mug; a reception a phone, a plant, a vase.
 const List<String> narrowTopNames = <String>[
   'narrow_cup',
   'narrow_vase',
   'narrow_phone',
-  'narrow_salt_pepper',
+  'narrow_coffees',
   'narrow_plant',
   'narrow_candle',
   'narrow_mug',
@@ -182,7 +182,7 @@ const List<String> narrowTopNames = <String>[
 const List<String> _kitchenNarrow = <String>[
   'narrow_cup',
   'narrow_mug',
-  'narrow_salt_pepper',
+  'narrow_coffees',
   'narrow_plant',
 ];
 const List<String> _barNarrow = <String>[
