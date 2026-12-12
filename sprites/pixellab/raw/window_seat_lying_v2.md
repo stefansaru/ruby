@@ -4,7 +4,7 @@ id: window_seat_lying
 variant: v2
 kind: window seat
 group: object
-shows: "a cushioned window seat in a brick alcove under an arched lit window, baskets in the drawers"
+shows: "a cushioned window seat in a brick alcove under an arched lit window, four wooden drawers under it"
 matches_name: yes
 canvas: 128x128
 object_box: 114x97
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden frame, brick wall, arched window, red curtains, red cushion seat, pillows, drawers, wicker baskets]
-contains_other_kinds: [basket]
-issues: [two small wicker baskets in the drawers under the seat (fault 1)]
+contains: [wooden frame, brick wall, arched window, red curtains, red cushion seat, pillows, four wooden drawers]
+contains_other_kinds: []
+issues: []
 status: draft
 review: "owner 2026-12-12 (review 2): window_seat_lying -> not OK: v2 (remove th cat)"
 ---
 
-An arched window glowing warm yellow at the top of a brick alcove, red curtains, a red cushioned seat with pillows, and below it two drawers and two small wicker baskets. The cat the owner asked to remove is gone.
+A cushioned window seat in a brick alcove under an arched lit window, four wooden drawers under it. Seen parts: wooden frame, brick wall, arched window, red curtains, red cushion seat, pillows, four wooden drawers.
+
+Fix round 4 (2026-12-12, edit list): the two drawers holding wicker baskets replaced by copies of the plain drawer fronts (Pillow); the rest of the drawing kept as it was. The old picture is replaced/window_seat_lying_v2_r4.png.

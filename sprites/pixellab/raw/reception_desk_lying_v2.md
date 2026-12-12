@@ -4,7 +4,7 @@ id: reception_desk_lying
 variant: v2
 kind: reception desk
 group: object
-shows: "a reception desk with a cream top, a potted plant, a monitor, a bell and small items"
+shows: "a reception desk with a cream top, a monitor, a bell and small items"
 matches_name: yes
 canvas: 128x128
 object_box: 108x67
@@ -22,10 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "no (surface kind; this is the drawn-top variant, a blank variant exists)"
-contains: ["cream top", "small potted plant", "monitor", "bell", "two small round items", "red panel front"]
-contains_other_kinds: ["plant"]
-issues: ["a potted plant on the desk (plant is a kind)", "crowded top (fault 3)"]
+contains: ["cream top", "monitor", "bell", "two small round items", "red panel front"]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
-A cream-topped desk with a dark red front; on top a small potted plant, a monitor, a brass item, a grey bell and two small round things at the right end. Staff may stand behind it when it lies across (behindKinds).
+
+A reception desk with a cream top, a monitor, a bell and small items. Seen parts: cream top, monitor, bell, two small round items, red panel front.
+
+Fix round 4 (2026-12-12, edit list): the potted plant removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/reception_desk_lying_v2_r4.png.

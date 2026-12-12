@@ -4,10 +4,10 @@ id: picnic_blanket_standing
 variant: v2
 kind: "picnic blanket"
 group: object
-shows: "a red and white checked blanket on grass with a basket, a book, fruit and bottles"
+shows: "a red and white checked blanket with a book, fruit and bottles"
 matches_name: yes
 canvas: 128x128
-object_box: 99x112
+object_box: 66x84
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: no
 blank_top: no
-contains: ["red and white checked blanket", "grass patch", "wicker basket", "open book", fruit, bottles, plate]
-contains_other_kinds: [basket]
-issues: ["a patch of grass under and around it (ground, fault 6)", "a book, fruit, bottles and a plate on it (props)", "a wicker basket on a corner (basket is a kind of its own)"]
+contains: ["red and white checked blanket", "open book", fruit, bottles, plate]
+contains_other_kinds: []
+issues: ["props on it (book, fruit, bottles)"]
 status: draft
 review: ""
 ---
 
-A gingham blanket with a curled corner on a patch of grass, a wicker basket on its lower-left corner, an open book, apples, two bottles and a plate.
+A red and white checked blanket with a book, fruit and bottles. Seen parts: red and white checked blanket, open book, fruit, bottles, plate.
+
+Fix round 4 (2026-12-12, edit list): the grass round it and the wicker basket removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/picnic_blanket_standing_v2_r4.png.

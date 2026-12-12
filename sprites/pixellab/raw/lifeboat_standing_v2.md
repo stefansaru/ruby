@@ -23,8 +23,8 @@ animated: "no frames (floats: BoardLife bobs it)"
 casts_shadow: yes
 blank_top: no
 contains: [orange hull, white rim, grey-white thwarts, two orange and white lifebuoys on the sides, bow at the bottom]
-contains_other_kinds: [swim ring]
-issues: 
+contains_other_kinds: []
+issues: ["the two lifebuoys hang on the hull as fittings of the lifeboat, not loose swim rings (disputed and kept, fix round 4, 2026-12-12)"]
   - "two lifebuoys on its sides read as the swim ring kind (fault 1, minor)"
 status: draft
 review: "owner 2026-12-12 (review_2.txt): lifeboat_standing -> not OK: v1, v2 (please remove crates from the boats)"

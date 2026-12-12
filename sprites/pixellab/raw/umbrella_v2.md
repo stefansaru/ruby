@@ -4,10 +4,10 @@ id: umbrella
 variant: v2
 kind: umbrella
 group: object
-shows: "a red and white beach umbrella over a small round table with a drink, on a sand patch"
+shows: "a red and white beach umbrella on a plain pole"
 matches_name: yes
 canvas: 64x64
-object_box: 56x61
+object_box: 56x59
 squares: 1
 orientation: front
 front_on: yes
@@ -22,12 +22,14 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["red, white and grey striped canopy", pole, small round wooden table, glass, sand patch]
-contains_other_kinds: [small table]
-issues: 
+contains: ["red, white and grey striped canopy", pole]
+contains_other_kinds: []
+issues: []
   - "a small round table on the pole (the small table kind, fault 1)"
   - "a patch of sand drawn under it (fault 6)"
 status: draft
 ---
 
-A red and white beach umbrella on a pole that runs through a small round wooden table with a glass on it, a patch of sand at the foot.
+A red and white beach umbrella on a plain pole. Seen parts: red, white and grey striped canopy, pole.
+
+Fix round 4 (2026-12-12, edit list): the small round table with a drink and the sand patch removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/umbrella_v2_r4.png.

@@ -4,7 +4,7 @@ id: work_table_lying
 variant: v2
 kind: work table
 group: object
-shows: "an orange wooden workbench with plans, clamps and tools, and baskets under it"
+shows: "an orange wooden workbench with plans, clamps and tools, open under it"
 matches_name: yes
 canvas: 128x128
 object_box: 115x64
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "yes (kind has a blank variant; this is the filled one)"
-contains: [orange wood top, paper plans, clamps, chisels, wooden blocks, vice, two wicker baskets, tool box]
-contains_other_kinds: [basket]
-issues: 
+contains: [orange wood top, paper plans, clamps, chisels, wooden blocks, vice, tool box]
+contains_other_kinds: []
+issues: []
   - "two wicker baskets under it (the basket kind, fault 1)"
 status: draft
 ---
 
-An orange wooden workbench with paper plans, clamps, chisels and wooden blocks on its top and a vice at the right; two wicker baskets and a tool box sit on the shelf beneath.
+An orange wooden workbench with plans, clamps and tools, open under it. Seen parts: orange wood top, paper plans, clamps, chisels, wooden blocks, vice, tool box.
+
+Fix round 4 (2026-12-12, edit list): the two wicker baskets under it removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/work_table_lying_v2_r4.png.

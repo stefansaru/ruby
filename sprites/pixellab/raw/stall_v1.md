@@ -23,8 +23,8 @@ animated: no
 casts_shadow: yes
 blank_top: no
 contains: [red and white striped awning, wooden hut, counter, small fir tree, wrapped present, gingerbread, mugs, ornaments]
-contains_other_kinds: [fir tree]
-issues: 
+contains_other_kinds: []
+issues: ["the tiny fir tree is one of the stall's goods, far smaller than the fir tree kind (disputed and kept, fix round 4, 2026-12-12)"]
   - "a tiny fir tree among the goods (the fir tree kind, fault 1, minor)"
 status: draft
 ---

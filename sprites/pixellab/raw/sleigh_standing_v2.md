@@ -4,10 +4,10 @@ id: sleigh_standing
 variant: v2
 kind: sleigh
 group: object
-shows: "Santa's red sleigh piled with sacks and wrapped presents"
+shows: "Santa's empty red sleigh with a red seat"
 matches_name: yes
 canvas: 128x128
-object_box: 64x113
+object_box: 64x108
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [red body with gold scrolls, gold curled runners, brown sacks of toys, wrapped presents]
-contains_other_kinds: [sack]
-issues: 
+contains: [red body with gold scrolls, gold curled runners, red seat]
+contains_other_kinds: []
+issues: []
   - "sacks and presents piled in it (the sack kind, props; fault 1/3)"
 status: draft
 ---
 
-The red sleigh with gold runners, its seat hidden under brown sacks of toys and wrapped presents with ribbons.
+Santa's empty red sleigh with a red seat. Seen parts: red body with gold scrolls, gold curled runners, red seat.
+
+Fix round 4 (2026-12-12, edit list): the sacks of toys and the presents removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/sleigh_standing_v2_r4.png.

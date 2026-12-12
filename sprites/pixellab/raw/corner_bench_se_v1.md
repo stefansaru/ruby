@@ -4,10 +4,10 @@ id: corner_bench_se
 variant: v1
 kind: corner bench
 group: object
-shows: an L-shaped carved wooden corner bench with green cushions and a small lantern on its top-left post
+shows: "an L-shaped carved wooden corner bench with green cushions"
 matches_name: yes
 canvas: 128x128
-object_box: 99x102
+object_box: 99x94
 squares: corner
 orientation: se
 front_on: yes
@@ -23,13 +23,15 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [L-shaped bench, carved back panels, green cushions, small lantern]
-contains_other_kinds: [lantern]
-issues: ["a small lantern stands on the corner post: another kind and a light source on a non-light object (8b faults 1 and 2)"]
+contains: [L-shaped bench, carved back panels, green cushions]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 prompt: "L-shaped wooden corner bench with a back along its two outer sides, an L of three squares: the top arm two squares wide and the left arm two squares tall, the bottom-right quarter empty"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A pale wooden settle in an L, its back along the top and the left side with carved panels, green seat cushions along both arms, the bottom-right quarter empty. A tiny lit lantern sits on the top-left corner post.
+An L-shaped carved wooden corner bench with green cushions. Seen parts: L-shaped bench, carved back panels, green cushions.
+
+Fix round 4 (2026-12-12, edit list): the small lantern on the corner post removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/corner_bench_se_v1_r4.png.

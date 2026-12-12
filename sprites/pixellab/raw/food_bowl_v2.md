@@ -4,10 +4,10 @@ id: food_bowl
 variant: v2
 kind: food bowl
 group: object
-shows: "a green cat bowl of kibble on an oval braided rug"
+shows: "a green cat bowl of kibble with a paw print"
 matches_name: yes
 canvas: 64x64
-object_box: 54x27
+object_box: 28x20
 squares: 1
 orientation: front
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [green bowl, paw print, kibble, oval braided rug]
-contains_other_kinds: [round rug]
-issues: [sits on an oval braided rug (a rug kind; the prompt asks for a mat)]
+contains: [green bowl, paw print, kibble]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A green cat bowl with a dark paw print, full of kibble, on an oval blue-and-cream braided rug.
+A green cat bowl of kibble with a paw print. Seen parts: green bowl, paw print, kibble.
+
+Fix round 4 (2026-12-12, edit list): the oval braided rug under it removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/food_bowl_v2_r4.png.

@@ -4,10 +4,10 @@ id: hedge_lying
 variant: v2
 kind: hedge
 group: object
-shows: "a clipped teal hedge with tiny yellow flowers and a few fallen leaves below"
+shows: "a clipped teal hedge with tiny yellow flowers"
 matches_name: yes
 canvas: 128x128
-object_box: 108x63
+object_box: 108x62
 squares: "2"
 orientation: lying
 front_on: yes
@@ -22,10 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["rectangular clipped hedge", "tiny yellow flowers", "fallen leaves/twigs under it"]
+contains: ["rectangular clipped hedge", "tiny yellow flowers"]
 contains_other_kinds: []
-issues: ["ground litter: fallen leaves and twigs drawn under it"]
+issues: ["a few twigs still touch its lower edge (minor)"]
 status: draft
 review: ""
 ---
-A clipped teal hedge with a scatter of tiny yellow blossoms, lying across. A few dead leaves and twigs lie on the ground under its front.
+
+A clipped teal hedge with tiny yellow flowers. Seen parts: rectangular clipped hedge, tiny yellow flowers.
+
+Fix round 4 (2026-12-12, edit list): the loose fallen leaves below erased (Pillow); the rest of the drawing kept as it was. The old picture is replaced/hedge_lying_v2_r4.png.

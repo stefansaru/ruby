@@ -4,10 +4,10 @@ id: barrier_standing
 variant: v2
 kind: barrier
 group: object
-shows: "a red and white striped barrier pole between two posts with tufts of grass at their feet"
+shows: "a red and white striped barrier pole between two posts"
 matches_name: yes
 canvas: 192x192
-object_box: 44x167
+object_box: 28x161
 squares: "3"
 orientation: standing
 front_on: yes
@@ -22,10 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["red-white striped pole", "two dark posts", "grass tufts at the post bases"]
+contains: ["red-white striped pole", "two dark posts"]
 contains_other_kinds: []
-issues: ["ground drawn under it: grass tufts at both posts (fault 6)"]
+issues: []
 status: draft
 review: ""
 ---
-A red and white striped pole spans down the column between two dark posts, each with a small tuft of grass and earth at its foot. The grass is drawn ground.
+
+A red and white striped barrier pole between two posts. Seen parts: red-white striped pole, two dark posts.
+
+Fix round 4 (2026-12-12, edit list): the grass tufts at the posts removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/barrier_standing_v2_r4.png.

@@ -4,10 +4,10 @@ id: bathtub_standing
 variant: v2
 kind: "bathtub"
 group: object
-shows: "white claw-foot bathtub full of bubbles with a folded towel standing beside it"
+shows: "a white claw-foot bathtub full of bubbles"
 matches_name: yes
 canvas: 128x128
-object_box: 74x111
+object_box: 54x111
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["white enamel tub", "water with foam bubbles", "chrome taps at the top", "claw feet", "folded grey towel stack beside it"]
-contains_other_kinds: [towel]
-issues: ["a stack of folded towels drawn beside the tub, outside its outline (towel is a kind of its own)", "bubble bath rather than plain light blue water"]
+contains: ["white enamel tub", "water with foam bubbles", "chrome taps at the top", "claw feet"]
+contains_other_kinds: []
+issues: ["bubble bath rather than plain light blue water"]
 status: draft
 review: ""
 ---
 
-A white claw-foot tub running down a column with chrome taps at the top, filled with pale blue water covered in white foam bubbles. A small stack of folded grey towels stands on the floor at its lower right.
+A white claw-foot bathtub full of bubbles. Seen parts: white enamel tub, water with foam bubbles, chrome taps at the top, claw feet.
+
+Fix round 4 (2026-12-12, edit list): the folded towel stack beside it erased (a separate piece, Pillow); the rest of the drawing kept as it was. The old picture is replaced/bathtub_standing_v2_r4.png.

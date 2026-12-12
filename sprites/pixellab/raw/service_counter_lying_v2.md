@@ -4,10 +4,10 @@ id: service_counter_lying
 variant: v2
 kind: service counter
 group: object
-shows: "a service counter with a bell, a book, a potted plant and an inkwell"
+shows: "a service counter with a bell, a book and an inkwell"
 matches_name: yes
 canvas: 128x128
-object_box: 108x74
+object_box: 108x63
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,12 +22,14 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "yes (kind has a blank variant; this is the filled one)"
-contains: [grey-green panelled front, cream top, brass bell, book, potted plant, inkwell, paper]
-contains_other_kinds: [plant]
-issues: 
+contains: [grey-green panelled front, cream top, brass bell, book, inkwell, paper]
+contains_other_kinds: []
+issues: []
   - "a potted plant on the top (the plant kind, fault 1)"
   - "props besides the bell (fault 3)"
 status: draft
 ---
 
-A service counter with a grey-green panelled front and a cream top carrying a brass bell, a closed book, a small potted plant, an inkwell and a sheet of paper.
+A service counter with a bell, a book and an inkwell. Seen parts: grey-green panelled front, cream top, brass bell, book, inkwell, paper.
+
+Fix round 4 (2026-12-12, edit list): the potted plant removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/service_counter_lying_v2_r4.png.

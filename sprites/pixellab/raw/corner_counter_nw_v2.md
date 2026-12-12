@@ -4,10 +4,10 @@ id: corner_counter_nw
 variant: v2
 kind: corner counter
 group: object
-shows: "an L-shaped cream counter with a potted plant, jars, a frying pan, a towel and a sink"
+shows: "an L-shaped cream counter with jars, a frying pan and a sink"
 matches_name: yes
 canvas: 128x128
-object_box: 112x111
+object_box: 112x102
 squares: "corner"
 orientation: nw
 front_on: yes
@@ -22,10 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "no (surface kind; this is the drawn-top variant, a blank variant exists)"
-contains: ["cream top L", "sink with tap", "potted herb plant", "three jars", "frying pan", "folded towel", "cupboards"]
-contains_other_kinds: ["plant"]
-issues: ["a potted plant on the counter (plant is a kind)", "crowded top (fault 3)"]
+contains: ["cream top L", "sink with tap", "three jars", "frying pan", "cupboards"]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
-The cream L counter with a small potted plant and jars at the top of the right arm, a sink at the corner, a black frying pan and a folded cloth on the left run. Wood cupboards below.
+
+An L-shaped cream counter with jars, a frying pan and a sink. Seen parts: cream top L, sink with tap, three jars, frying pan, cupboards.
+
+Fix round 4 (2026-12-12, edit list): the potted plant and the towel removed (edit_image_pro_flash), a hole at the tap filled from the old drawing (Pillow); the rest of the drawing kept as it was. The old picture is replaced/corner_counter_nw_v2_r4.png.

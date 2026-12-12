@@ -4,7 +4,7 @@ id: wagon_standing
 variant: v1
 kind: wagon
 group: object
-shows: an open wooden farm wagon seen from above with its shaft pointing down and a ladder lying in its bed
+shows: "an open wooden farm wagon seen from above with its shaft pointing down, its bed empty"
 matches_name: yes
 canvas: 128x128
 object_box: 62x122
@@ -23,13 +23,15 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden wagon bed, slatted sides, four wheels, shaft, ladder]
-contains_other_kinds: [ladder]
-issues: ["a ladder lies in the wagon bed: another kind (8b fault 1)", touches the top edge of the canvas (cut)]
+contains: [wooden wagon bed, slatted sides, four wheels, shaft]
+contains_other_kinds: []
+issues: ["touches the top edge of the canvas (cut)"]
 status: draft
 review: ""
 prompt: "wooden farm wagon with four spoked wheels and slatted sides, standing down a column: seen from the front, its bed a long strip, wheels on both sides, two squares long"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A brown open wagon running down the column, its plank bed and sides seen from above, wheels at the sides and a long shaft pointing toward the viewer, a wooden ladder lying inside. The far end touches the top edge.
+An open wooden farm wagon seen from above with its shaft pointing down, its bed empty. Seen parts: wooden wagon bed, slatted sides, four wheels, shaft.
+
+Fix round 4 (2026-12-12, edit list): the ladder in its bed removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/wagon_standing_v1_r4.png.

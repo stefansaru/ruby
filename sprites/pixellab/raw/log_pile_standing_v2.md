@@ -4,10 +4,10 @@ id: log_pile_standing
 variant: v2
 kind: log pile
 group: object
-shows: "a pile of logs: upright-looking long logs at the back and round cut ends stacked at the front, with chips"
+shows: "a pile of logs: long logs at the back and round cut ends stacked at the front"
 matches_name: yes
 canvas: 192x192
-object_box: 116x170
+object_box: 116x160
 squares: "3"
 orientation: standing
 front_on: yes
@@ -22,10 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["long logs", "stack of pale cut ends", "wood chips"]
+contains: ["long logs", "stack of pale cut ends"]
 contains_other_kinds: []
-issues: ["ground litter: chips and twigs at its foot", "the back logs stand up like a palisade more than lying down the column"]
+issues: ["the back logs stand up like a palisade more than lying down the column"]
 status: draft
 review: ""
 ---
-A stack of round pale log ends at the front with long logs behind that look like upright poles. A few chips lie at the foot.
+
+A pile of logs: long logs at the back and round cut ends stacked at the front. Seen parts: long logs, stack of pale cut ends.
+
+Fix round 4 (2026-12-12, edit list): the chips and twigs at its foot erased (separate pieces, Pillow); the rest of the drawing kept as it was. The old picture is replaced/log_pile_standing_v2_r4.png.

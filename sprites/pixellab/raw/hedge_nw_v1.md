@@ -4,10 +4,10 @@ id: hedge_nw
 variant: v1
 kind: hedge
 group: object
-shows: "an L-shaped green box hedge with grass tufts, small flowers and a garden trowel at its foot"
+shows: "an L-shaped green box hedge, nothing at its foot"
 matches_name: yes
 canvas: 128x128
-object_box: 110x108
+object_box: 106x101
 squares: corner
 orientation: nw
 front_on: yes
@@ -23,13 +23,15 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [L-shaped hedge, grass tufts, small white flowers, trowel, twigs]
+contains: [L-shaped hedge]
 contains_other_kinds: []
-issues: ["ground and props at its foot: grass tufts, flowers, twigs and a trowel (8b fault 6)"]
+issues: []
 status: draft
 review: ""
 prompt: mirror (left to right) of hedge_ne
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A clipped dark green hedge in an L, its arm up on the right and its run along the bottom, the top-left quarter empty. Along the foot are grass tufts, little white flowers, twigs and a small trowel.
+An L-shaped green box hedge, nothing at its foot. Seen parts: L-shaped hedge.
+
+Fix round 4 (2026-12-12, edit list): the grass tufts, flowers, twigs and trowel at its foot removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/hedge_nw_v1_r4.png.

@@ -4,10 +4,10 @@ id: paint_pot
 variant: v2
 kind: paint pot
 group: object
-shows: a grimy paint tin of red paint with a brush and red splashes on the ground around it
+shows: "a grimy paint tin of red paint with a brush"
 matches_name: yes
 canvas: 64x64
-object_box: 40x46
+object_box: 40x44
 squares: 1
 orientation: front
 front_on: yes
@@ -23,13 +23,15 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [metal paint tin, red paint, paintbrush, paint splashes on the ground]
+contains: [metal paint tin, red paint, paintbrush]
 contains_other_kinds: []
-issues: [red paint drops drawn on the ground around the tin (8b fault 6)]
+issues: []
 status: draft
 review: ""
 prompt: tin paint pot with a brush across it and red paint
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A dirtier paint tin splashed with red, a brush lying across its top and a few red drops spattered on the floor around it.
+A grimy paint tin of red paint with a brush. Seen parts: metal paint tin, red paint, paintbrush.
+
+Fix round 4 (2026-12-12, edit list): the paint splashes on the ground erased (separate pieces, Pillow); the rest of the drawing kept as it was. The old picture is replaced/paint_pot_v2_r4.png.

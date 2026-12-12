@@ -4,10 +4,10 @@ id: small_rock
 variant: v2
 kind: small rock
 group: object
-shows: "a cracked grey boulder with small pebbles, grass bits and tiny yellow flowers at its foot"
+shows: "a cracked grey boulder with two small pebbles at its foot"
 matches_name: yes
 canvas: 64x64
-object_box: 52x34
+object_box: 49x34
 squares: 1
 orientation: front
 front_on: yes
@@ -23,13 +23,15 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [grey rock, pebbles, grass bits, tiny flowers]
+contains: [grey rock, two pebbles]
 contains_other_kinds: []
-issues: ["pebbles, grass and flowers at its foot (ground, 8b fault 6)"]
+issues: ["two small pebbles still touch its foot (minor)"]
 status: draft
 review: ""
 prompt: small grey boulder with a lighter top and a few cracks
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A wider cracked grey rock with a few pebbles, grass sprigs and tiny yellow flowers around its base.
+A cracked grey boulder with two small pebbles at its foot. Seen parts: grey rock, two pebbles.
+
+Fix round 4 (2026-12-12, edit list): the loose pebbles and grass bits that stood apart erased (Pillow); the rest of the drawing kept as it was. The old picture is replaced/small_rock_v2_r4.png.

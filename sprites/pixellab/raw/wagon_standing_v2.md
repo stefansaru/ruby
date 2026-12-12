@@ -4,7 +4,7 @@ id: wagon_standing
 variant: v2
 kind: wagon
 group: object
-shows: "a covered wagon with a canvas hood seen from behind, sacks and rope inside, running down the column"
+shows: "a covered wagon with a canvas hood seen from behind, a coil of rope inside, running down the column"
 matches_name: yes
 canvas: 128x128
 object_box: 69x118
@@ -23,13 +23,15 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [canvas hood, wagon bed, four wheels, sacks, coiled rope, shaft fittings]
-contains_other_kinds: [sack]
-issues: [touches the top edge of the canvas (cut), sacks inside (sack is a kind of its own)]
+contains: [canvas hood, wagon bed, four wheels, coiled rope, shaft fittings]
+contains_other_kinds: []
+issues: ["touches the top edge of the canvas (cut)"]
 status: draft
 review: ""
 prompt: "wooden farm wagon with four spoked wheels and slatted sides, standing down a column: seen from the front, its bed a long strip, wheels on both sides, two squares long"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A covered wagon with a beige canvas hood, seen from the rear end at the bottom, sacks and a coil of rope inside, spoked wheels at the sides. The hood touches the top edge.
+A covered wagon with a canvas hood seen from behind, a coil of rope inside, running down the column. Seen parts: canvas hood, wagon bed, four wheels, coiled rope, shaft fittings.
+
+Fix round 4 (2026-12-12, edit list): the sacks inside removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/wagon_standing_v2_r4.png.

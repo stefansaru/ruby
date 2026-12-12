@@ -23,8 +23,8 @@ animated: no
 casts_shadow: yes
 blank_top: no
 contains: [wooden base board, sisal posts, blue platforms, white platform, little house with a blue roof, ramp, bowl-shaped basket bed, dangling toys]
-contains_other_kinds: [cat bed]
-issues: 
+contains_other_kinds: []
+issues: ["the round bed on the right post is a built-in perch of the cat tree, not a separate cat bed (disputed and kept, fix round 4, 2026-12-12)"]
   - "a round basket bed on a post reads as the cat bed kind (fault 1, minor)"
 status: draft
 ---

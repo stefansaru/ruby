@@ -4,10 +4,10 @@ id: bunk_berth_lying
 variant: v2
 kind: bunk berth
 group: object
-shows: "a grey weathered wooden bunk bed with a ladder, shelves with a book and a small lantern, a backpack and a crate below"
+shows: "a grey weathered wooden bunk bed with a ladder and shelves with books"
 matches_name: yes
 canvas: 128x128
-object_box: 95x103
+object_box: 95x102
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [bunk frame, two mattresses with blue blankets, metal ladder, shelves, book, small lantern, backpack, wooden crate]
-contains_other_kinds: [lantern, crate]
-issues: [a lantern on a shelf (a light source on a non-light kind), a crate and a backpack on the floor]
+contains: [bunk frame, two mattresses with blue blankets, metal ladder, shelves, books]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A grey-wood bunk berth with blue blankets on two bunks and a metal ladder in the middle. Small shelves hold a book and a lit-looking lantern; a backpack and a slatted wooden crate stand on the floor under it.
+A grey weathered wooden bunk bed with a ladder and shelves with books. Seen parts: bunk frame, two mattresses with blue blankets, metal ladder, shelves, books.
+
+Fix round 4 (2026-12-12, edit list): the lantern on the shelf, the backpack and the crate removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/bunk_berth_lying_v2_r4.png.

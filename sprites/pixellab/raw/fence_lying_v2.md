@@ -4,10 +4,10 @@ id: fence_lying
 variant: v2
 kind: "fence"
 group: object
-shows: "a white picket fence with round-capped posts and grass tufts at its foot"
+shows: "a white picket fence with round-capped posts"
 matches_name: yes
 canvas: 192x192
-object_box: 161x49
+object_box: 158x49
 squares: 3
 orientation: lying
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["white pointed pickets", "two rails", "four posts with round caps", "grass tufts"]
+contains: ["white pointed pickets", "two rails", "four posts with round caps"]
 contains_other_kinds: []
-issues: ["grass tufts at the post feet (ground drawn under it, fault 6)", "161 px wide on a 192 canvas: short of three squares"]
+issues: ["161 px wide on a 192 canvas: short of three squares", "a pixel or two missing at two post feet (minor)"]
 status: draft
 review: ""
 ---
 
-A front-on white picket fence with round-capped posts and pointed pickets; small green grass tufts sprout at the base of the posts.
+A white picket fence with round-capped posts. Seen parts: white pointed pickets, two rails, four posts with round caps.
+
+Fix round 4 (2026-12-12, edit list): the grass tufts at its foot erased by colour and the post feet extended (Pillow); the rest of the drawing kept as it was. The old picture is replaced/fence_lying_v2_r4.png.

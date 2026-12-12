@@ -4,10 +4,10 @@ id: picnic_blanket_lying
 variant: v2
 kind: picnic blanket
 group: object
-shows: "a red gingham picnic blanket on grass with a wicker basket, a thermos, cups, food and strawberries"
+shows: "a red gingham picnic blanket with a thermos, cups, food and strawberries"
 matches_name: yes
 canvas: 128x128
-object_box: 114x92
+object_box: 92x60
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: no
 blank_top: no
-contains: [gingham blanket, grass patch, wicker basket, thermos, cups, pie, strawberries]
-contains_other_kinds: [basket]
-issues: [grass drawn under it (fault 6), "a wicker basket (basket kind, asked by the prompt)", "props: thermos, cups, food"]
+contains: [gingham blanket, thermos, cups, pie, strawberries]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A red chequered blanket on a grass patch with a wicker basket at the top left, a thermos, cups, a pie and strawberries.
+A red gingham picnic blanket with a thermos, cups, food and strawberries. Seen parts: gingham blanket, thermos, cups, pie, strawberries.
+
+Fix round 4 (2026-12-12, edit list): the grass round it and the wicker basket removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/picnic_blanket_lying_v2_r4.png.

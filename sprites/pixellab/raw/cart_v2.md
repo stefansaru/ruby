@@ -4,10 +4,10 @@ id: cart
 variant: v2
 kind: cart
 group: object
-shows: "a wooden hand cart loaded with sacks and pumpkins"
+shows: "an empty wooden hand cart with a spoked wheel and long handles"
 matches_name: yes
 canvas: 64x64
-object_box: 62x48
+object_box: 62x41
 squares: 1
 orientation: front
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden cart, spoked wheel, handles, burlap sacks, pumpkins]
-contains_other_kinds: [sack]
-issues: [loaded with sacks (a kind of its own) and pumpkins (fault 1/3)]
+contains: [wooden cart, spoked wheel, handles, empty cart bed]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A wooden hand cart from the side with a spoked wheel and handles, piled with three tied burlap sacks and orange pumpkins.
+An empty wooden hand cart with a spoked wheel and long handles. Seen parts: wooden cart, spoked wheel, handles, empty cart bed.
+
+Fix round 4 (2026-12-12, edit list): the sacks and pumpkins removed, the bed left empty (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/cart_v2_r4.png.

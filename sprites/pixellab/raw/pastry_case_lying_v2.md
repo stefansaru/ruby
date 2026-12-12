@@ -4,7 +4,7 @@ id: pastry_case_lying
 variant: v2
 kind: pastry case
 group: object
-shows: "a dark wood display case with see-through glass showing cakes and a tiered stand"
+shows: "a dark wood display case with see-through glass showing cakes on plates"
 matches_name: yes
 canvas: 128x128
 object_box: 111x104
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [dark wood base, glass case, cakes, tiered cake stand]
-contains_other_kinds: [cake stand]
-issues: ["the glass is cut fully transparent, so the floor will show through round the cakes (holes of 17% of the object)", a tiered cake stand inside]
+contains: [dark wood base, glass case, cakes on plates]
+contains_other_kinds: []
+issues: ["the glass is cut fully transparent, so the floor will show through round the cakes"]
 status: draft
 review: ""
 ---
 
-A dark wood base with a glass case above holding whole cakes, pies and a tiered cake stand on two levels. The glass panes are fully transparent, so the cakes seem to float.
+A dark wood display case with see-through glass showing cakes on plates. Seen parts: dark wood base, glass case, cakes on plates.
+
+Fix round 4 (2026-12-12, edit list): the tiered cake stand replaced by a plain cake on a plate (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/pastry_case_lying_v2_r4.png.

@@ -4,10 +4,10 @@ id: drying_rack_lying
 variant: v1
 kind: "drying rack"
 group: object
-shows: "a wooden shelf rack of painted wooden toys over a workbench with paint pots and brushes"
+shows: "a wooden shelf rack of painted wooden toys over a plain workbench"
 matches_name: yes
 canvas: 128x128
-object_box: 108x95
+object_box: 108x92
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["wooden shelves", "toy train", "toy soldiers", "toy boats", workbench, "paint pots", brushes, "paint drips on the floor"]
-contains_other_kinds: ["paint pot"]
-issues: ["paint pots on the workbench (paint pot is a kind of its own)", "paint drips and blobs drawn on the floor below it (ground)"]
+contains: ["wooden shelves", "toy train", "toy soldiers", "toy boats", workbench]
+contains_other_kinds: ["lost toy train (find): a small toy train on the top shelf (not in the fault list; for the owner)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A wooden rack front-on: two shelves of brightly painted wooden toys (a train, soldiers, boats, figures) above a workbench with several paint pots and brushes; blue and red paint drips spatter the floor below.
+A wooden shelf rack of painted wooden toys over a plain workbench. Seen parts: wooden shelves, toy train, toy soldiers, toy boats, workbench. Still inside it: lost toy train (find): a small toy train on the top shelf (not in the fault list; for the owner).
+
+Fix round 4 (2026-12-12, edit list): the paint pots, brushes and floor drips removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/drying_rack_lying_v1_r4.png.

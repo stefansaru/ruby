@@ -4,10 +4,10 @@ id: corner_desk_sw
 variant: v1
 kind: corner desk
 group: object
-shows: "an L-shaped office desk with a hutch of books, a lamp, an old computer, papers and a stool in front"
+shows: "an L-shaped office desk with a hutch of books, an old computer and papers"
 matches_name: yes
 canvas: 128x128
-object_box: 105x116
+object_box: 105x107
 squares: "corner"
 orientation: sw
 front_on: yes
@@ -22,10 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "no (surface kind; this is the drawn-top variant, a blank variant exists)"
-contains: ["dark red wood L desk", "bookshelf hutch", "small desk lantern/lamp", "beige computer monitor and keyboard", "mug", "papers", "pinned notes", "round stool in front"]
-contains_other_kinds: ["stool", "lantern"]
-issues: ["a stool stands in front of the desk (fault 1)", "a lantern-like lamp on the hutch (fault 2)", "crowded top (fault 3)"]
+contains: ["dark red wood L desk", "bookshelf hutch", "beige computer monitor and keyboard", "mug", "papers", "pinned notes"]
+contains_other_kinds: []
+issues: ["props on the top (fault 3), minor"]
 status: draft
 review: ""
 ---
-A dark red corner desk with a bookshelf hutch along the back, a small lantern on its top-left corner, an old beige computer with a keyboard at the corner, papers, notes and a mug. A dark round stool stands in front, inside the empty quarter.
+
+An L-shaped office desk with a hutch of books, an old computer and papers. Seen parts: dark red wood L desk, bookshelf hutch, beige computer monitor and keyboard, mug, papers, pinned notes.
+
+Fix round 4 (2026-12-12, edit list): the stool in front and the lamp on the hutch removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/corner_desk_sw_v1_r4.png.

@@ -4,10 +4,10 @@ id: wrapping_table_lying
 variant: v1
 kind: wrapping table
 group: object
-shows: "a Christmas wrapping table with paper rolls, ribbon spools, presents, scissors and a round stool under it"
+shows: "a Christmas wrapping table with paper rolls, ribbon spools, presents, scissors, presents on its lower shelf"
 matches_name: yes
 canvas: 128x128
-object_box: 104x103
+object_box: 104x91
 squares: 2
 orientation: lying
 front_on: yes
@@ -23,13 +23,15 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden table, paper roll, ribbon spool rack, wrapped presents, scissors, tape, bowl, presents under the table, paper scraps, round stool]
-contains_other_kinds: [stool, "lost present (find): wrapped presents"]
-issues: ["a round stool under the table: another kind (8b fault 1)", "wrapped presents on and under it read as the Christmas find \"lost present\"", paper scraps on the floor and a crowded top (8b fault 3)]
+contains: [wooden table, paper roll, ribbon spool rack, wrapped presents, scissors, tape, bowl, presents on the lower shelf]
+contains_other_kinds: ["lost present (find): wrapped presents on the table, the table's own telling part, kept for the owner's ruling"]
+issues: ["crowded top (fault 3)"]
 status: draft
 review: ""
 prompt: "parcel bench: a long table with a paper roll, ribbon and presents being wrapped, lying across: its long front side facing the viewer, its length running left to right, two squares long"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A wooden table covered with a paper roll, a rack of ribbon spools, red and green presents, scissors and tape, more presents underneath, scraps of paper on the floor and a round stool in front.
+A Christmas wrapping table with paper rolls, ribbon spools, presents, scissors, presents on its lower shelf. Seen parts: wooden table, paper roll, ribbon spool rack, wrapped presents, scissors, tape, bowl, presents on the lower shelf. Still inside it: lost present (find): wrapped presents on the table, the table's own telling part, kept for the owner's ruling.
+
+Fix round 4 (2026-12-12, edit list): the round stool and the paper scraps on the floor removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/wrapping_table_lying_v1_r4.png.

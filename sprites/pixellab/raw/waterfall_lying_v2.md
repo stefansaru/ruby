@@ -4,10 +4,10 @@ id: waterfall_lying
 variant: v2
 kind: waterfall
 group: object
-shows: "a wide rocky cliff with two narrow falls into a broad pool, pebbles round it"
+shows: "a wide rocky cliff with two narrow falls into a broad pool"
 matches_name: yes
 canvas: 128x128
-object_box: 118x80
+object_box: 118x77
 squares: "2"
 orientation: lying
 front_on: yes
@@ -22,10 +22,13 @@ emits_light: no
 animated: "yes: frames in anim/: waterfall_lying_v2_f0.png, waterfall_lying_v2_f1.png, waterfall_lying_v2_f2.png, waterfall_lying_v2_f3.png, waterfall_lying_v2_f4.png, waterfall_lying_v2_f5.png, waterfall_lying_v2_f6.png, waterfall_lying_v2_f7.png, waterfall_lying_v2_f8.png; water by code where no frames (fallKinds)"
 casts_shadow: yes
 blank_top: no
-contains: ["mossy boulder cliff", "two narrow falls", "blue pool", "pebbles"]
+contains: ["mossy boulder cliff", "two narrow falls", "blue pool"]
 contains_other_kinds: []
-issues: ["ground litter: pebbles round the pool"]
+issues: []
 status: draft
 review: ""
 ---
-A long wall of mossy boulders with two thin falls dropping into a wide shallow pool, pebbles along its rim. Lying across two squares; anim frames exist.
+
+A wide rocky cliff with two narrow falls into a broad pool. Seen parts: mossy boulder cliff, two narrow falls, blue pool.
+
+Fix round 4 (2026-12-12, edit list): the loose pebbles round the pool erased (Pillow); the rest of the drawing kept as it was. The old picture is replaced/waterfall_lying_v2_r4.png.

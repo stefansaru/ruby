@@ -4,10 +4,10 @@ id: drying_rack_lying
 variant: v2
 kind: "drying rack"
 group: object
-shows: "a tall wooden shelving unit of painted toys with a stool and a bucket beside it"
+shows: "a tall wooden shelving unit of painted toys"
 matches_name: yes
 canvas: 128x128
-object_box: 110x108
+object_box: 110x92
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["tall wooden shelves", "spinning tops", "toy cars", "toy houses", "rubber ducks", "teddy bears", "cloths hung on the sides", stool, bucket, "paint drips"]
-contains_other_kinds: [stool]
-issues: ["a stool at its foot (stool is a kind of its own)", "a bucket and paint drips on the floor (props, ground)", "nearly square (110 x 108): a lying object should be clearly wider than tall (fault 4)"]
+contains: ["tall wooden shelves", "spinning tops", "toy cars", "toy houses", "rubber ducks", "teddy bears", "cloths hung on the sides"]
+contains_other_kinds: []
+issues: ["nearly square (110 x 108): a lying object should be clearly wider than tall (fault 4)", "a few paint drips on the shelves (minor)"]
 status: draft
 review: ""
 ---
 
-A tall four-shelf wooden rack crowded with painted toys: tops, cars, little houses, ducks and teddies; rags hang on its sides, paint drips on the floor, and a small stool and a wooden bucket stand at its lower right.
+A tall wooden shelving unit of painted toys. Seen parts: tall wooden shelves, spinning tops, toy cars, toy houses, rubber ducks, teddy bears, cloths hung on the sides.
+
+Fix round 4 (2026-12-12, edit list): the stool, the bucket and the floor drips removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/drying_rack_lying_v2_r4.png.

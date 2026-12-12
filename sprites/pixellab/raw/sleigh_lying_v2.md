@@ -4,10 +4,10 @@ id: sleigh_lying
 variant: v2
 kind: sleigh
 group: object
-shows: "a red and gold sleigh loaded with a big sack of presents, a teddy bear, a garland and bells"
+shows: "an empty red and gold sleigh with a garland and bells"
 matches_name: yes
 canvas: 128x128
-object_box: 118x104
+object_box: 118x74
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [sleigh body, gold runners, sack of presents, presents, teddy bear, garland, bells]
-contains_other_kinds: [sack]
-issues: [a sack of presents (sack kind) and many props (fault 1/3)]
+contains: [sleigh body, gold runners, garland, bells]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-The red and gold sleigh piled with a large brown sack of wrapped presents, a teddy bear, a green garland and gold bells along its side, curled front at the right.
+An empty red and gold sleigh with a garland and bells. Seen parts: sleigh body, gold runners, garland, bells.
+
+Fix round 4 (2026-12-12, edit list): the sack of presents, presents and teddy bear removed (edit_image_pro_flash), the snow on the left runner repainted as wood (Pillow); the rest of the drawing kept as it was. The old picture is replaced/sleigh_lying_v2_r4.png.

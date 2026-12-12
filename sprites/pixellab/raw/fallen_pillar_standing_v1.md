@@ -4,10 +4,10 @@ id: fallen_pillar_standing
 variant: v1
 kind: "fallen pillar"
 group: object
-shows: "a fluted stone column lying down the picture, broken in two, with rubble and moss"
+shows: "a fluted stone column lying down the picture, broken in two"
 matches_name: yes
 canvas: 192x192
-object_box: 69x159
+object_box: 63x159
 squares: 3
 orientation: standing
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["fluted stone column", "capital at the top", "round base end at the bottom", "break with rubble", "moss and grass tufts"]
+contains: ["fluted stone column", "capital at the top", "round base end at the bottom", "break"]
 contains_other_kinds: []
-issues: ["grass tufts and moss at its pieces (some ground)", "loose rubble pieces around the break"]
+issues: []
 status: draft
 review: ""
 ---
 
-A cream stone column lying down a column of squares, its carved capital at the top and its round cut end facing the viewer at the bottom, snapped in the middle with chunks of rubble; green moss and grass tufts cling to it.
+A fluted stone column lying down the picture, broken in two. Seen parts: fluted stone column, capital at the top, round base end at the bottom, break.
+
+Fix round 4 (2026-12-12, edit list): the moss, grass tufts and loose rubble removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/fallen_pillar_standing_v1_r4.png.

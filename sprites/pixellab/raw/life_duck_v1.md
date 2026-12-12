@@ -4,10 +4,10 @@ id: life_duck
 variant: v1
 kind: life
 group: life
-shows: "a white duck swimming on a small patch of blue water"
+shows: "a white duck, alone, its underside closed with a dark outline"
 matches_name: yes
 canvas: 32x32
-object_box: 28x23
+object_box: 22x20
 squares: 1
 orientation: front
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: yes   # 5 frames: anim/life_duck_v1_f0.png, anim/life_duck_v1_f1.png, anim/life_duck_v1_f2.png, anim/life_duck_v1_f3.png, anim/life_duck_v1_f4.png
 casts_shadow: n/a
 blank_top: no
-contains: [white duck, orange beak, blue water ripple]
+contains: [white duck, orange beak]
 contains_other_kinds: []
-issues: ["a patch of water drawn under the duck (fault 6, ground under it)", reads as a grown duck rather than a duckling]
+issues: ["reads as a grown duck rather than a duckling"]
 status: draft
 review: ""
 ---
 
-A white duck with an orange beak facing left, floating on a small oval of blue water drawn under it. At 32 px it reads as a grown white duck more than a duckling.
+A white duck, alone, its underside closed with a dark outline. Seen parts: white duck, orange beak.
+
+Fix round 4 (2026-12-12, edit list): the blue water under it erased by colour and the open bottom outlined (Pillow); the rest of the drawing kept as it was. The old picture is replaced/life_duck_v1_r4.png.

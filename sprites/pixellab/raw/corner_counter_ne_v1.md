@@ -4,7 +4,7 @@ id: corner_counter_ne
 variant: v1
 kind: corner counter
 group: object
-shows: "an L-shaped grey kitchen counter with a sink, bread on a cutting board with a knife, a stack of bowls and a hanging tea towel"
+shows: "an L-shaped grey kitchen counter with a sink and a stack of bowls"
 matches_name: yes
 canvas: 128x128
 object_box: 113x112
@@ -23,13 +23,15 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "no (surface kind; this is the dressed variant, a blank one exists)"
-contains: [grey worktop, sink and tap, dark wood cupboards, bread loaf on cutting board, knife, stack of bowls/plates, tea towel]
+contains: [grey worktop, sink and tap, dark wood cupboards, stack of bowls/plates]
 contains_other_kinds: []
-issues: ["props crowding the top: bread board with knife, a stack of bowls and a tea towel (8b fault 3)"]
+issues: []
 status: draft
 review: ""
 prompt: "L-shaped kitchen corner counter: wooden cupboard doors below, a light stone worktop, a sink in the bend, an L of three squares: the left arm two squares tall and the bottom arm two squares wide, the top-right quarter empty"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-The grey L counter of blank v1 dressed with a loaf on a cutting board and a knife on the upper arm, a stack of plates and bowls and a hanging tea towel at the right end.
+An L-shaped grey kitchen counter with a sink and a stack of bowls. Seen parts: grey worktop, sink and tap, dark wood cupboards, stack of bowls/plates.
+
+Fix round 4 (2026-12-12, edit list): the tea towel and the bread board with knife removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/corner_counter_ne_v1_r4.png.

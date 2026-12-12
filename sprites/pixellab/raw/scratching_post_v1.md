@@ -4,7 +4,7 @@ id: scratching_post
 variant: v1
 kind: scratching post
 group: object
-shows: "a sisal scratching post on a beige base with a dangling ball and a toy mouse"
+shows: "a sisal scratching post on a beige base with a dangling ball"
 matches_name: yes
 canvas: 64x64
 object_box: 38x56
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [sisal-wrapped pole, beige carpeted base, dangling ball toy, toy mouse on the base]
-contains_other_kinds: [mouse (find)]
-issues: 
+contains: [sisal-wrapped pole, beige carpeted base, dangling ball toy]
+contains_other_kinds: []
+issues: []
   - "a toy mouse on the base (the mouse is the Cats find; fault 1)"
 status: draft
 ---
 
-A cat scratching post: a sisal-wrapped pole on a beige carpeted base, a ball toy hanging from a string at the top, and a small brown toy mouse on the base.
+A sisal scratching post on a beige base with a dangling ball. Seen parts: sisal-wrapped pole, beige carpeted base, dangling ball toy.
+
+Fix round 4 (2026-12-12, edit list): the toy mouse on the base removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/scratching_post_v1_r4.png.

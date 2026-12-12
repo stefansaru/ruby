@@ -4,10 +4,10 @@ id: wagon_lying
 variant: v2
 kind: wagon
 group: object
-shows: "a wagon loaded with hay bales, pumpkins and sacks, a lantern hanging on it, a stray fragment below"
+shows: "an empty grey wooden wagon with spoked wheels, a drawbar and a canvas sheet over its side"
 matches_name: yes
 canvas: 128x128
-object_box: 120x110
+object_box: 116x72
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [grey wagon, spoked wheels, drawbar, hay bales, pumpkins, sacks, lantern]
-contains_other_kinds: [hay bale, sack, lantern]
-issues: [loaded with hay bales and sacks (fault 1), a lit lantern hangs on it (fault 2), "a stray grey dome fragment at the bottom edge, cut off"]
+contains: [grey wagon, spoked wheels, drawbar, canvas sheet]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A weathered grey wagon from the side with spoked wheels and a drawbar, heaped with golden hay bales, orange pumpkins and sacks, a small lantern hanging from its side. A stray grey dome of another drawing shows at the bottom edge.
+An empty grey wooden wagon with spoked wheels, a drawbar and a canvas sheet over its side. Seen parts: grey wagon, spoked wheels, drawbar, canvas sheet.
+
+Fix round 4 (2026-12-12, edit list): the hay bales, pumpkins, sacks, lantern and the stray dome fragment removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/wagon_lying_v2_r4.png.

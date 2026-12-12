@@ -4,7 +4,7 @@ id: corner_cafe_counter_ne
 variant: v2
 kind: corner cafe counter
 group: object
-shows: "an L-shaped dark wood cafe counter with an espresso machine, a grinder, a cake dome, bottles and bags"
+shows: "an L-shaped dark wood cafe counter with an espresso machine, a grinder, bottles and coffee bags"
 matches_name: yes
 canvas: 128x128
 object_box: 112x114
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no   # a surface kind (table_tops.dart); this is the drawn-top variant
-contains: [L counter, espresso machine, grinder, cake dome, bottles, coffee bags, small cups]
-contains_other_kinds: [cake stand]
-issues: ["crowded top: espresso machine, two grinders, cake dome, bottles and bags (fault 3)"]
+contains: [L counter, espresso machine, grinder, bottles, coffee bags, small cups]
+contains_other_kinds: []
+issues: ["props on the top (machine, grinders, bottles, bags): fault 3, minor"]
 status: draft
 review: ""
 ---
 
-The same L of three squares (left arm and bottom arm, top-right empty): an espresso machine and grinder on the left arm, a glass cake dome, a small grinder, two bottles and coffee bags along the bottom arm. Dark panelled front.
+An L-shaped dark wood cafe counter with an espresso machine, a grinder, bottles and coffee bags. Seen parts: L counter, espresso machine, grinder, bottles, coffee bags, small cups.
+
+Fix round 4 (2026-12-12, edit list): the glass cake dome on its stand removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/corners_corner_cafe_counter_ne_v2_r4.png.

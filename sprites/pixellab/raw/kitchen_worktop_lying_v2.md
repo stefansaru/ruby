@@ -4,7 +4,7 @@ id: kitchen_worktop_lying
 variant: v2
 kind: kitchen worktop
 group: object
-shows: "a kitchen worktop with sage-green cupboards, a hob with a kettle, a farmhouse sink and a potted plant"
+shows: "a kitchen worktop with sage-green cupboards, a hob with a kettle and a farmhouse sink"
 matches_name: yes
 canvas: 128x128
 object_box: 98x62
@@ -22,13 +22,15 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "yes (kind has a blank variant; this is the filled one)"
-contains: [sage-green cupboards with brass handles, cream worktop, black hob, kettle, white farmhouse sink, tap, potted plant]
-contains_other_kinds: [plant]
-issues: 
+contains: [sage-green cupboards with brass handles, cream worktop, black hob, kettle, white farmhouse sink, tap]
+contains_other_kinds: []
+issues: ["a kettle on the hob (prop)"]
   - "a potted plant on the top (the plant kind, fault 1)"
   - "a kettle on the hob (prop)"
 status: draft
 backed: yes
 ---
 
-A kitchen worktop with sage-green cupboards, a cream top, a black hob with a kettle at the left, a white farmhouse sink with a tap and a small potted plant at the right end.
+A kitchen worktop with sage-green cupboards, a hob with a kettle and a farmhouse sink. Seen parts: sage-green cupboards with brass handles, cream worktop, black hob, kettle, white farmhouse sink, tap.
+
+Fix round 4 (2026-12-12, edit list): the potted plant removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/kitchen_worktop_lying_v2_r4.png.

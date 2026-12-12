@@ -4,10 +4,10 @@ id: hedge_nw
 variant: v2
 kind: hedge
 group: object
-shows: "an L-shaped green hedge with grass tufts, yellow flowers and garden shears at its foot"
+shows: "an L-shaped green hedge, nothing at its foot"
 matches_name: yes
 canvas: 128x128
-object_box: 115x108
+object_box: 105x102
 squares: corner
 orientation: nw
 front_on: yes
@@ -23,13 +23,15 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [L-shaped hedge, grass tufts, yellow flowers, shears]
+contains: [L-shaped hedge]
 contains_other_kinds: []
-issues: ["ground and props at its foot: grass tufts, flowers and shears (8b fault 6)"]
+issues: []
 status: draft
 review: ""
 prompt: mirror (left to right) of hedge_ne
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-The same L hedge as v1 with brighter leaves, grass tufts and yellow flowers along its base and a pair of garden shears lying in front.
+An L-shaped green hedge, nothing at its foot. Seen parts: L-shaped hedge.
+
+Fix round 4 (2026-12-12, edit list): the grass tufts, flowers and shears at its foot removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/hedge_nw_v2_r4.png.

@@ -4,10 +4,10 @@ id: piano_standing
 variant: v1
 kind: piano
 group: object
-shows: "an upright dark brown piano in side view, back on the left, keys facing right, with a piano bench beside it"
+shows: "an upright dark brown piano in side view, back on the left, keys facing right"
 matches_name: yes
 canvas: 128x128
-object_box: 72x112
+object_box: 45x112
 squares: "2"
 orientation: standing
 front_on: yes
@@ -22,10 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["dark wood upright piano", "keys facing right", "pedals", "small piano bench on the right"]
-contains_other_kinds: ["stool"]
-issues: ["a piano bench/stool stands at its right (a seat kind of its own, fault 1)"]
+contains: ["dark wood upright piano", "keys facing right", "pedals"]
+contains_other_kinds: []
+issues: []
 status: draft
 review: "owner 2026-12-12 (second review, on the earlier set): not OK: v2 (please remove objects that are on top of v2)"
 ---
-A dark brown upright piano turned so its back is on the left and its keyboard faces right, running down two squares, with a small padded piano bench standing on the right. It is a backed kind: the grid turns its back to the nearer wall of its area (backedKinds).
+
+An upright dark brown piano in side view, back on the left, keys facing right. Seen parts: dark wood upright piano, keys facing right, pedals.
+
+Fix round 4 (2026-12-12, edit list): the piano bench at its right erased (a separate piece, Pillow); the rest of the drawing kept as it was. The old picture is replaced/piano_standing_v1_r4.png.

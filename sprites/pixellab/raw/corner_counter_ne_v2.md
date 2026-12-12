@@ -4,10 +4,10 @@ id: corner_counter_ne
 variant: v2
 kind: corner counter
 group: object
-shows: "an L-shaped cream kitchen counter with a sink, a potted herb plant, jars, a frying pan and a tea towel"
+shows: "an L-shaped cream kitchen counter with a sink, jars and a frying pan"
 matches_name: yes
 canvas: 128x128
-object_box: 112x111
+object_box: 112x102
 squares: corner
 orientation: ne
 front_on: yes
@@ -23,13 +23,15 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "no (surface kind; this is the dressed variant, a blank one exists)"
-contains: [cream worktop, sink and tap, reddish wood cupboards, potted plant, jars, frying pan, tea towel]
-contains_other_kinds: [plant]
-issues: ["a potted plant on the worktop: another kind of the game (8b fault 1)", "props crowding the top: jars, a frying pan and a tea towel (8b fault 3)"]
+contains: [cream worktop, sink and tap, reddish wood cupboards, jars, frying pan]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 prompt: "L-shaped kitchen corner counter: wooden cupboard doors below, a light stone worktop, a sink in the bend, an L of three squares: the left arm two squares tall and the bottom arm two squares wide, the top-right quarter empty"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-The cream L counter with a small potted herb plant and spice jars on the upper arm, a black frying pan and a folded tea towel on the bottom run, sink and tap in the corner.
+An L-shaped cream kitchen counter with a sink, jars and a frying pan. Seen parts: cream worktop, sink and tap, reddish wood cupboards, jars, frying pan.
+
+Fix round 4 (2026-12-12, edit list): the potted plant and the tea towel removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/corner_counter_ne_v2_r4.png.

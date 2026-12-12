@@ -4,10 +4,10 @@ id: haystack_lying
 variant: v2
 kind: "haystack"
 group: object
-shows: "a golden haystack under a rope net with a cart wheel and loose straw"
+shows: "a golden haystack under a rope net"
 matches_name: yes
 canvas: 128x128
-object_box: 119x82
+object_box: 119x75
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["golden haystack", "rope net with weights", "wooden cart wheel", "loose straw on the floor"]
+contains: ["golden haystack", "rope net with weights"]
 contains_other_kinds: []
-issues: ["a cart wheel leans against it (prop)", "loose straw spread on the floor in front (ground)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A domed haystack lying across, tied down with a rope net hung with weights; a spoked wooden cart wheel leans on its right side and loose straw spills on the floor below.
+A golden haystack under a rope net. Seen parts: golden haystack, rope net with weights.
+
+Fix round 4 (2026-12-12, edit list): the cart wheel and the loose straw on the floor removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/haystack_lying_v2_r4.png.

@@ -4,10 +4,10 @@ id: log_pile_standing
 variant: v1
 kind: log pile
 group: object
-shows: "a long pile of dark logs running up the column, round pale ends at the bottom, with grass tufts and chips around it"
+shows: "a long pile of dark logs running up the column, round pale ends at the bottom"
 matches_name: yes
 canvas: 192x192
-object_box: 113x176
+object_box: 100x174
 squares: "3"
 orientation: standing
 front_on: yes
@@ -22,10 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["stacked dark logs", "pale cut ends at the bottom", "grass tufts", "wood chips"]
+contains: ["stacked dark logs", "pale cut ends at the bottom"]
 contains_other_kinds: []
-issues: ["ground drawn around it: grass tufts and chips at its foot and sides (fault 6)"]
+issues: []
 status: draft
 review: ""
 ---
-Dark bark logs piled lengthwise from the top of the drawing to the bottom, where a wall of pale round cut ends faces the viewer. Grass tufts and wood chips are drawn along its base.
+
+A long pile of dark logs running up the column, round pale ends at the bottom. Seen parts: stacked dark logs, pale cut ends at the bottom.
+
+Fix round 4 (2026-12-12, edit list): the grass tufts and chips around it removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/log_pile_standing_v1_r4.png.

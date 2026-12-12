@@ -4,7 +4,7 @@ id: coffee_bar_lying
 variant: v2
 kind: coffee bar
 group: object
-shows: "a light wood espresso counter with a machine, a grinder, two cookie domes and cups"
+shows: "a light wood espresso counter with a machine, a grinder, cups and a milk jug"
 matches_name: yes
 canvas: 128x128
 object_box: 104x95
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [light wood counter, espresso machine, grinder, two glass cookie domes, cups, milk jug]
-contains_other_kinds: [cake stand]
-issues: ["crowded top: two cookie domes, grinder, cups and jug besides the machine (fault 3)"]
+contains: [light wood counter, espresso machine, grinder, cups, milk jug]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A pale wood counter with a chrome espresso machine, a grinder at the left, two glass domes of cookies, cups and a milk jug. Front-on across two squares.
+A light wood espresso counter with a machine, a grinder, cups and a milk jug. Seen parts: light wood counter, espresso machine, grinder, cups, milk jug.
+
+Fix round 4 (2026-12-12, edit list): the two glass cookie domes removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/coffee_bar_lying_v2_r4.png.

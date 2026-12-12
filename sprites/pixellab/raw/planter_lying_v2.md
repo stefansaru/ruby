@@ -4,10 +4,10 @@ id: planter_lying
 variant: v2
 kind: planter
 group: object
-shows: "a dark wooden planter box with yellow and purple flowers and leaves, plus stray lavender cut at the canvas bottom"
+shows: "a dark wooden planter box with yellow and purple flowers and leaves"
 matches_name: yes
 canvas: 128x128
-object_box: 114x86 (without the stray piece)
+object_box: 114x86
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [dark wooden planter box, yellow flowers, purple flowers, leaves, stray lavender at the bottom edge]
+contains: [dark wooden planter box, yellow flowers, purple flowers, leaves]
 contains_other_kinds: []
-issues: ["stray plant bits detached at the bottom of the canvas, cut by the edge"]
+issues: []
 status: draft
 review: ""
 ---
 
-A dark plank planter with yellow and purple flowers and trailing leaves, lying across two squares. A detached sprig of lavender and leaves sits at the bottom edge of the canvas, cut by it.
+A dark wooden planter box with yellow and purple flowers and leaves. Seen parts: dark wooden planter box, yellow flowers, purple flowers, leaves.
+
+Fix round 4 (2026-12-12, edit list): the stray lavender cut at the bottom edge erased (Pillow); the rest of the drawing kept as it was. The old picture is replaced/planter_lying_v2_r4.png.

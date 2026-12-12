@@ -4,10 +4,10 @@ id: swim_ring
 variant: v2
 kind: "swim ring"
 group: object
-shows: "a red and white swim ring with its centre and a halo around it filled with sand colour"
+shows: "a red and white swim ring with a see-through hole"
 matches_name: yes
 canvas: 64x64
-object_box: 58x41
+object_box: 52x38
 squares: 1
 orientation: front
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: "yes (by code: a BoardLife moving kind; no drawn frames for this set)"
 casts_shadow: yes
 blank_top: no
-contains: ["red and white ring", "sand-coloured centre", "sand halo around it"]
+contains: ["red and white ring"]
 contains_other_kinds: []
-issues: ["the hole is filled with sand colour and a sand halo is drawn round it (ground, fault 6)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A red and white swim ring lying on a patch of sand: the centre and a thin rim around the ring are pale sand-coloured instead of transparent.
+A red and white swim ring with a see-through hole. Seen parts: red and white ring.
+
+Fix round 4 (2026-12-12, edit list): the sand colour in the hole and the sand halo round it erased by colour (Pillow); the rest of the drawing kept as it was. The old picture is replaced/swim_ring_v2_r4.png.

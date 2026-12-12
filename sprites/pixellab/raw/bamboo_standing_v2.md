@@ -4,10 +4,10 @@ id: bamboo_standing
 variant: v2
 kind: bamboo
 group: object
-shows: "a looser clump of thin bamboo canes on a patch of grass"
+shows: "a looser clump of thin bamboo canes, nothing under it"
 matches_name: yes
 canvas: 128x128
-object_box: 85x120
+object_box: 85x111
 squares: "2"
 orientation: standing
 front_on: yes
@@ -22,10 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["thin green and yellow-green canes", "sparse leaves", "grassy earth base"]
+contains: ["thin green and yellow-green canes", "sparse leaves"]
 contains_other_kinds: []
-issues: ["ground drawn under it: a round grass and soil patch (fault 6)", "leaves reach the top edge of the canvas"]
+issues: ["leaves reach the top edge of the canvas", "a few brown cane feet at the bottom (minor)"]
 status: draft
 review: ""
 ---
-A sparser group of slender bamboo canes, some yellowish, with small leaf sprays, growing from a round grassy earth patch. Tall kind; the ground patch is a fault.
+
+A looser clump of thin bamboo canes, nothing under it. Seen parts: thin green and yellow-green canes, sparse leaves.
+
+Fix round 4 (2026-12-12, edit list): the grass and soil patch removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/bamboo_standing_v2_r4.png.

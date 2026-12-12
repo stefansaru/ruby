@@ -4,10 +4,10 @@ id: ski_rack_lying
 variant: v2
 kind: ski rack
 group: object
-shows: "a roofed wooden ski shelter with a snowy shingle roof, skis, a snowboard and a small lantern, on snow"
+shows: "a roofed wooden ski shelter with a snowy shingle roof, skis and a snowboard"
 matches_name: yes
 canvas: 128x128
-object_box: 106x99
+object_box: 106x95
 squares: "2"
 orientation: lying
 front_on: yes
@@ -22,10 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["shingle roof with snow", "wooden posts", "skis and poles", "snowboard", "small hanging lantern", "snow drift at the base"]
-contains_other_kinds: ["lantern"]
-issues: ["a lantern hangs on its right post (fault 1/2)", "ground drawn under it: snow drift (fault 6)", "nearly square (106x99) for a lying object"]
+contains: ["shingle roof with snow", "wooden posts", "skis and poles", "snowboard"]
+contains_other_kinds: []
+issues: ["nearly square (106x99) for a lying object"]
 status: draft
 review: ""
 ---
-A small roofed rack under a snowy grey shingle roof, skis, poles and a snowboard standing in it, a tiny lantern hanging from the right post and a snow drift along its base. The gaps between the skis are true openings.
+
+A roofed wooden ski shelter with a snowy shingle roof, skis and a snowboard. Seen parts: shingle roof with snow, wooden posts, skis and poles, snowboard.
+
+Fix round 4 (2026-12-12, edit list): the hanging lantern and the snow drift at the base removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/ski_rack_lying_v2_r4.png.

@@ -4,10 +4,10 @@ id: lane_rope_lying
 variant: v1
 kind: lane rope
 group: object
-shows: "a line of red and white floats on a cord, lying on a strip of drawn water"
+shows: "a line of red and white floats on a cord"
 matches_name: yes
 canvas: 192x192
-object_box: 177x33
+object_box: 166x17
 squares: "3"
 orientation: lying
 front_on: yes
@@ -22,10 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: no
 blank_top: no
-contains: ["red and white floats", "cord", "blue water strip with ripples"]
+contains: ["red and white floats", "cord"]
 contains_other_kinds: []
-issues: ["ground drawn under it: a strip of water around the floats (fault 6)"]
+issues: []
 status: draft
 review: ""
 ---
-A row of red and white barrel floats strung on a dark cord across three squares, sitting on a narrow strip of blue rippled water. The water strip is drawn floor.
+
+A line of red and white floats on a cord. Seen parts: red and white floats, cord.
+
+Fix round 4 (2026-12-12, edit list): the strip of drawn water erased by colour (Pillow); the rest of the drawing kept as it was. The old picture is replaced/lane_rope_lying_v1_r4.png.

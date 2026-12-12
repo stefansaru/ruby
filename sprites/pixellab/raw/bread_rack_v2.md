@@ -4,7 +4,7 @@ id: bread_rack
 variant: v2
 kind: bread rack
 group: object
-shows: "a wooden bread rack with baguettes, loaves and two flour sacks"
+shows: "a wooden bread rack with baguettes, tin loaves and two round loaves on the bottom shelf"
 matches_name: yes
 canvas: 64x64
 object_box: 58x57
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [dark wooden frame, shelves, upright baguettes, tin loaves, two flour sacks on the bottom shelf]
-contains_other_kinds: [sack]
-issues: 
+contains: [dark wooden frame, shelves, upright baguettes, tin loaves, two round loaves]
+contains_other_kinds: []
+issues: []
   - "two flour sacks on the bottom shelf read as the sack kind (fault 1)"
 status: draft
 ---
 
-A dark wooden rack, front-on: tall baguettes stand on the left, tin loaves on two shelves at the right, and two sacks of flour sit on the bottom shelf. The open gaps between shelves are natural.
+A wooden bread rack with baguettes, tin loaves and two round loaves on the bottom shelf. Seen parts: dark wooden frame, shelves, upright baguettes, tin loaves, two round loaves.
+
+Fix round 4 (2026-12-12, edit list): the two flour sacks replaced by round loaves (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/bread_rack_v2_r4.png.

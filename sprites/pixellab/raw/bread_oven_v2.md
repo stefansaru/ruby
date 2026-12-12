@@ -23,8 +23,8 @@ animated: "yes: frames in anim/: bread_oven_v2_f0.png, bread_oven_v2_f1.png, bre
 casts_shadow: yes
 blank_top: no
 contains: ["grey stone dome", "chimney", "arched fire opening with flames", "stone base", "stack of firewood logs in the lower opening"]
-contains_other_kinds: ["log pile"]
-issues: ["a stack of firewood logs under the oven (log pile is a kind of its own)"]
+contains_other_kinds: []
+issues: ["the firewood under the oven is its built-in log store, not a separate log pile (disputed and kept, fix round 4, 2026-12-12)"]
 status: draft
 review: ""
 ---

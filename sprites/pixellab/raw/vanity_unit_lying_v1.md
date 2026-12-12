@@ -4,7 +4,7 @@ id: vanity_unit_lying
 variant: v1
 kind: vanity unit
 group: object
-shows: "a white vanity unit with a marble top, basin and tap, a tall mirror, toiletries and a potted plant"
+shows: "a white vanity unit with a marble top, basin and tap, a tall mirror and toiletries"
 matches_name: yes
 canvas: 128x128
 object_box: 91x111
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [white cupboards, marble top, basin, tap, tall mirror, toiletries, toothbrush cup, soap, potted plant]
-contains_other_kinds: [plant]
-issues: ["a potted plant on it (plant kind, fault 1)", toiletries crowding the top (fault 3)]
+contains: [white cupboards, marble top, basin, tap, tall mirror, toiletries, toothbrush cup, soap]
+contains_other_kinds: []
+issues: ["toiletries on the top (fault 3), minor"]
 status: draft
 review: "owner 2026-12-12 (second review, on the earlier file): remove light sources from v1; file redrawn after the second review (the earlier file is in replaced/)"
 ---
 
-A white two-square vanity with panelled cupboards, a grey marble top, a white basin with a tap, a tall wood-framed mirror, bottles, a toothbrush cup, soap and a small potted plant. No lamp any more.
+A white vanity unit with a marble top, basin and tap, a tall mirror and toiletries. Seen parts: white cupboards, marble top, basin, tap, tall mirror, toiletries, toothbrush cup, soap.
+
+Fix round 4 (2026-12-12, edit list): the potted plant removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/vanity_unit_lying_v1_r4.png.

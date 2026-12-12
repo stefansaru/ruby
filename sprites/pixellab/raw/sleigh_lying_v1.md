@@ -4,7 +4,7 @@ id: sleigh_lying
 variant: v1
 kind: sleigh
 group: object
-shows: "a red and gold Santa sleigh with a green seat, a small lantern on its front post, curled front at the right"
+shows: "a red and gold Santa sleigh with a green seat, curled front at the right"
 matches_name: yes
 canvas: 128x128
 object_box: 117x87
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [sleigh body, gold runners, green seat, small lantern, snow under the runners]
-contains_other_kinds: [lantern]
-issues: ["a small lantern on it (a light on a non-light kind, fault 1/2)", snow drawn under the runners (fault 6)]
+contains: [sleigh body, gold runners, green seat]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A red wooden sleigh with gold scroll trim and curled runners, a green padded seat, curled front at the right. A small lantern hangs from a post at its front, and a little snow lies under the runners.
+A red and gold Santa sleigh with a green seat, curled front at the right. Seen parts: sleigh body, gold runners, green seat.
+
+Fix round 4 (2026-12-12, edit list): the small lantern removed (edit_image_pro_flash) and the snow under the runners erased (Pillow); the rest of the drawing kept as it was. The old picture is replaced/sleigh_lying_v1_r4.png.

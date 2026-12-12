@@ -4,10 +4,10 @@ id: picnic_blanket_standing
 variant: v1
 kind: "picnic blanket"
 group: object
-shows: "a red and white checked blanket on a patch of grass with a basket, a pie, plates and bottles"
+shows: "a red and white checked blanket with a pie, plates and bottles"
 matches_name: yes
 canvas: 128x128
-object_box: 99x113
+object_box: 61x90
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: no
 blank_top: no
-contains: ["red and white checked blanket", "grass patch around it", "wicker basket", pie, plates, bottles]
-contains_other_kinds: [basket]
-issues: ["a patch of grass drawn under and around it (ground, fault 6)", "a pie, plates and bottles on it (props)", "a wicker basket on a corner (basket is a kind of its own; the prompt asks for it)"]
+contains: ["red and white checked blanket", pie, plates, bottles]
+contains_other_kinds: []
+issues: ["props on it (pie, plates, bottles)"]
 status: draft
 review: ""
 ---
 
-A red and white gingham blanket lying flat with a wicker basket on its top-right corner, a pie, plates and three bottles on it, all on an irregular patch of green grass.
+A red and white checked blanket with a pie, plates and bottles. Seen parts: red and white checked blanket, pie, plates, bottles.
+
+Fix round 4 (2026-12-12, edit list): the grass round it and the wicker basket removed (edit_image_pro_flash), the white checks the background removal cut refilled and the basket corner redrawn as cloth (inpaint_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/picnic_blanket_standing_v1_r4.png.

@@ -4,10 +4,10 @@ id: volleyball_net_lying
 variant: v1
 kind: "volleyball net"
 group: object
-shows: "a volleyball net between two wooden posts with guy ropes, sand mounds at the posts and a ball"
+shows: "a volleyball net between two wooden posts with guy ropes"
 matches_name: yes
 canvas: 192x192
-object_box: 182x83
+object_box: 182x79
 squares: 3
 orientation: lying
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["white mesh net", "two wooden posts", "guy ropes and pegs", "sand mounds", volleyball]
-contains_other_kinds: ["beach ball"]
-issues: ["sand mounds with grass under the posts (ground, fault 6)", "a volleyball on the sand (reads as a beach ball, a kind of its own)"]
+contains: ["white mesh net", "two wooden posts", "guy ropes and pegs"]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A white mesh net strung between two wooden posts, each anchored by guy ropes and standing in a small mound of sand with grass; a white volleyball lies at the foot of the right post.
+A volleyball net between two wooden posts with guy ropes. Seen parts: white mesh net, two wooden posts, guy ropes and pegs.
+
+Fix round 4 (2026-12-12, edit list): the sand mounds (edit_image_pro_flash), the ball and sand flecks (Pillow) removed; the rest of the drawing kept as it was. The old picture is replaced/volleyball_net_lying_v1_r4.png.

@@ -4,10 +4,10 @@ id: food_bowl
 variant: v1
 kind: food bowl
 group: object
-shows: "a blue cat bowl of kibble with a paw print, on a small red mat"
+shows: "a blue cat bowl of kibble with a paw print"
 matches_name: yes
 canvas: 64x64
-object_box: 44x25
+object_box: 28x20
 squares: 1
 orientation: front
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [blue bowl, paw print, kibble, red patterned mat]
-contains_other_kinds: [mat]
-issues: [sits on a little mat (mat is a kind; the prompt asks for it)]
+contains: [blue bowl, paw print, kibble]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A blue cat bowl with a white paw print, heaped with brown kibble, on a small red patterned mat with fringes.
+A blue cat bowl of kibble with a paw print. Seen parts: blue bowl, paw print, kibble.
+
+Fix round 4 (2026-12-12, edit list): the red mat under it removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/food_bowl_v1_r4.png.
