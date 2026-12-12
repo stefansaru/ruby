@@ -151,6 +151,27 @@ kind has a prompt).
   drawings (its front shows in one, its end in the other); left and right turns of a corner object
   may be mirrors. A one-square object facing the camera needs one drawing.
 
+## 8b. Recurring faults, and the rule against each (owner's two reviews, 2026-12-12)
+
+*Why:* the owner, after the second review: "try to identify the recurrent issues reported ... add
+them in the docs/ prompts as instructions in order to prevent reoccurring". Each rule goes into the
+description of every prompt it applies to (`tool/pixellab/README.md`, "Prompt rules") and, where a
+machine can see it, into the checks of section 9.
+
+| # | Fault seen | Examples | Rule |
+|---|---|---|---|
+| 1 | Another clue object drawn inside or on an object | stools at bar and service counters, crates in lifeboats, a cat on a sofa and a window seat, luggage and a window by the train seats | Draw only the kind named. Never add an object that is a clue kind of its own (stool, crate, cat, suitcase, window, lamp, candle, plant, rug) or anything cat-themed. Negative prompt: "stool, crate, cat, luggage, window, lamp, candle". |
+| 2 | Light sources on objects that are not lights | candles on a piano, a lamp on a vanity unit | Only the light kinds (candle, lantern, lamps, fireplace, campfire, stove...) carry a flame or a bulb. |
+| 3 | Props crowding a surface | cafe and reception counters, toy counters, desks | One telling part at most (a till, one coffee machine); the 17 surface kinds also get blank-top variants, which the game fills (section 4). |
+| 4 | Drawn at an angle, trapezoid, or upright | standing counters and desks in a slant, a locker turned, a fallen tree or tunnel standing like a tower, lying tables drawn standing | Lying = along a row; standing = still lying on the floor, running from the top of the picture to the bottom; square edges, never a corner view, never a tower. A file whose long side does not match its orientation is refused (check 5). |
+| 5 | Holes cut inside a drawing | a rug, a bus, a pool table's felt, a suitcase, a trunk | PixelLab's background removal cuts out inner areas of a similar colour. Check every file for enclosed transparent areas over 3% of the object (check 6) and fill the false ones; glass is the only see-through surface. |
+| 6 | Ground drawn under an object | grass under a park bench, banks and water under bridges | No floor, grass, water or shadow in the file: the board draws the floor; a bridge is its planks and rails only. |
+| 7 | Wrong count or shape | a boat with three oars, a C-shaped worktop, a beach ball with its bottom missing | Say the count ("exactly two oars, one on each side") and the shape ("one straight piece") in the prompt; check the whole object is inside the canvas. |
+| 8 | Wrong kind or facing | the lantern drawn as a hand lantern, a desk monitor facing the wrong way | Name the kind's form ("a lantern on a lamp post"); state which way it faces (a desk's screen faces the person behind it, away from the viewer). |
+| 9 | A look drawn on a body | scarves drawn round a neck | Looks are drawn alone on the head chart (section 7), checked over three heads. |
+| 10 | Objects that live drawn still | fountains, campfire, chocolate fountain, ski lift, seesaw, candle and lantern tops, coffee steam, water waves (drawn as drops) | The kinds that move are listed in docs/features/BoardLife.md; each gets frames (the object itself still, only its moving part changes), checked by a difference map. |
+| 11 | Doors drawn ajar | door_open_* pieces | An open door is a plain gap in the wall; only a closed door is drawn (owner, 2026-12-12). |
+
 ## 9. Checks before a drawing ships
 
 1. **The blind test**: shown alone at phone size, ChatGPT and Gemini name it (as since 2026-12-12).
@@ -159,6 +180,12 @@ kind has a prompt).
 3. Palette (every pixel in the master palette), outline (closed), canvas and base position (the
    square's middle), whole pixels (no half-transparent pixels but the shadow).
 4. A board picture per place with the drawings in place, at phone size.
+5. Orientation: a standing file's object is taller than wide, a lying one wider than tall
+   (section 8b, fault 4); a one-square object fits its square.
+6. Holes: no enclosed transparent area over 3% of the object unless the kind has glass, nets,
+   rails or gaps by nature (section 8b, fault 5).
+7. The review page lists only problems: one row per set, a "not OK" tick per version (owner,
+   2026-12-12).
 
 ## 10. What changes in the code (after the owner approves the mockups)
 

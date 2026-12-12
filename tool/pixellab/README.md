@@ -83,3 +83,25 @@ material) before the plan's 1-direction pieces.
   (candle, fountain, waterfall) come after the stills: `edit_image` and `animate_object`.
 - The wall materials per place are the agent's reading of the places: plaster, brick,
   planks, log, stone, ship steel, Vintage panelling, greenhouse glass, cave rock.
+
+## Prompt rules (from the owner's reviews, 2026-12-12; docs/ArtSpecPixelLab.md 8b)
+
+Add to every object description, and check every result against:
+
+1. Only the kind named: no stool, crate, cat (or anything cat-themed), luggage, window, lamp,
+   candle, plant or rug inside or on it. Negative: "stool, crate, cat, luggage, window, lamp,
+   candle".
+2. No flame or bulb unless the kind is a light.
+3. At most one telling part on a surface; the 17 surface kinds also get blank-top variants.
+4. Lying: along a row, front face parallel to the bottom edge. Standing: still lying on the floor,
+   running from the top of the picture to the bottom. Square edges; never at an angle, trapezoid
+   or upright like a tower.
+5. No holes: after the download, fill enclosed transparent areas that are not glass, nets, rails
+   or gaps (PixelLab's background removal cuts them).
+6. No floor, grass, water or shadow drawn under the object.
+7. State counts and shapes ("exactly two oars"; "one straight piece").
+8. State the form and the facing ("a lantern on a lamp post"; "the screen faces the person behind
+   the desk").
+9. Looks alone on the head chart, never on a neck or head.
+10. Moving kinds get frames; the object still, only the moving part changes.
+11. No door drawn ajar: an open door is a gap.
