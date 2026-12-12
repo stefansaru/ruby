@@ -1858,3 +1858,20 @@ in docs/History.md). Every item named here says what is left.
 - Release workflow, books after the app (owner's rule of 2026-12-12): make each release's books from its tagged commit after the bundle, so their cases and printed version are the release's; to be a step of tool/make_books.py or a release script (it reads pubspec.yaml's version today, whatever the tree).
 - Owner 2026-12-12, on a mockup: the straight staff counters (shop, sales, bar, bank teller counters, reception desk, coffee bar) lie only across, never standing; the corner café counter keeps its L. Reason: the head of whoever stands behind shows over the top only across.
   - Done 2026-12-12 (worktree agent): the six in `acrossOnly`; GEN-046 and GEN-099 amended, docs/Settings.md, docs/ArtSpecPixelLab.md 4 (no standing drawings needed); packs made again with the waterfall's change.
+- Owner 2026-12-12, second review of review_pixellab.html (76 sets not OK; the full prompt is
+  kept in sprites/pixellab/review_2.txt). Rules: no drawing may contain another clue kind as a
+  part of it (no crates, stools, cats inside other objects); no light sources (candles, lamps) on
+  objects but the agreed light kinds; wrong alpha/transparency in many drawings ("probably a
+  problem with the cutter") to fix; some objects drawn at an angle where they must be straight;
+  open doors: clarify (they were to be plain gaps, but ajar doors were drawn); re-introduce
+  "chair" as an object whose drawing depends on the room; seesaws (and the ski lift) perhaps
+  animated, people on a seesaw bobbing with it; fountains, campfire, chocolate fountain
+  animated; the lantern top and narrow candle top with light and a small animation; the narrow
+  salt-and-pepper top is now coffees, with a small animation (steam); the water waves should be
+  waves, not droplets; scarves drawn as overlays ready to lay on a head, not on a neck.
+  - Owner's answers: open doors are a plain gap (the ajar door drawings dropped); one "chair",
+    drawn per room (statements say "chair"; the board draws a kitchen, office, dining, garden,
+    cafe... chair by the room; the stool stays its own kind); the seesaw tilts only when someone
+    stands on it, the person rising and falling with its end; scarves (and looks) drawn alone on
+    the head chart; and "try to identify the recurrent issues reported ... add them in the
+    docs/ prompts as instructions in order to prevent reoccurring".
