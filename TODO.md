@@ -1922,3 +1922,10 @@ in docs/History.md). Every item named here says what is left.
     144 heads; names the same in every language); the History door in **old map / parchment
     and bronze**; History gets **six levels of 200 cases**, **its own lessons** and **a printed
     book** (later, with the others).
+  - Round 4: **a cast per place** (12 places x 12 characters = 144 heads); **three artefacts per
+    era**; before building, "please analyze rooms, areas and layout concepts for each" place;
+    content: gentle mummies (a closed, painted mummy case), no dinosaurs with people, no dark
+    places (no dungeons, prisons, slavery; the Pyramid lit by oil lamps), "We can show weapons
+    but not violence".
+  - Hats and glasses refitted (sprites/pixellab/preview/looks_on_heads_people.png, _cats.png,
+    looks_before_after.png): each alone on the head chart, checked over four heads or more.
