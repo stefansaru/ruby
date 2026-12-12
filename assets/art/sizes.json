@@ -18396,7 +18396,7 @@
     192,
     192
    ],
-   "source": "screens/panel_button_v1.png",
+   "source": "screens/panel_button_v2.png",
    "status": "draft"
   },
   "ui/panel_button_pressed.png": {
@@ -18407,7 +18407,7 @@
     192,
     192
    ],
-   "source": "screens/panel_button_pressed_v1.png",
+   "source": "screens/panel_button_pressed_v2.png",
    "status": "draft"
   },
   "ui/panel_card.png": {

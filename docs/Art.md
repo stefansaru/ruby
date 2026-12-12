@@ -5376,7 +5376,9 @@ paper, the mode doors and tops, and the critters. `tool/pixellab/install_dropins
   6.6:1 to 10:1). They are whole scenes, sky and all, where the old strips were cut out.
 - **The screens**: `screens/<id>_v1.png` over `ui/<id>.png` at today's sizes: the ten panels
   (card, selected, done, hint, solved, button, pressed, tab, selected tab, bar), the paper, the
-  three mode doors and the two mode tops (`top_cat`, `top_christmas_snow`). `panels.json` is
+  three mode doors and the two mode tops (`top_cat`, `top_christmas_snow`); the button and the
+  pressed button from their v2 (v1's face kept its cream label at 2.98:1, under the 3:1 of
+  APP-UX-012's large labels; v2 3.11:1). `panels.json` is
   kept: the new frames measured at their middle are no thicker than its insets (the selected
   tab's bottom row is half-transparent as before).
 - **Renamed**: `tops/narrow_salt_pepper` is `tops/narrow_coffees` (owner, review 2: "these are

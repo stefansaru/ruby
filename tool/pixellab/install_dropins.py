@@ -49,6 +49,12 @@ ART = ia.ART
 UI = os.path.join(ART, 'ui')
 DAY = '2026-12-12'
 
+# The screens taken from another variant than v1, and why: the button's v1
+# face is a shade too light for its cream label (2.98:1 of the 3:1 the
+# large labels need, ui_art_test, APP-UX-012); v2 keeps 3.11:1, and the
+# pressed button goes with it.
+SCREEN_VARIANT = {'panel_button': 'v2', 'panel_button_pressed': 'v2'}
+
 
 def anim_stems():
     """The stems with frames in anim/ (`swing_v1`, `critter_crab_claws`)."""
@@ -224,8 +230,8 @@ def main(argv):
     panels = json.load(open(os.path.join(UI, 'panels.json'), encoding='utf-8'))
     checks = {}
     for f in sorted(os.listdir(os.path.join(SPRITES, 'screens'))):
-        m = re.match(r'(.+)_v1\.png$', f)
-        if not m:
+        m = re.match(r'(.+)_(v\d+)\.png$', f)
+        if not m or m.group(2) != SCREEN_VARIANT.get(m.group(1), 'v1'):
             continue
         name = m.group(1)
         p = os.path.join(SPRITES, 'screens', f)
