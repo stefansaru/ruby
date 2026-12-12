@@ -3131,3 +3131,30 @@ Owner, 2026-12-12: put the new PixelLab art into the game, so it can be seen on 
 - Tests: art_test checks the grid of 64 (width 64 a square, rise up to a square);
   narrow_tops_test takes the PixelLab tops (they now fit a standing worktop at their own size).
 - Board pictures before and after: output/scratch/more56/.
+
+## The art install completed: drop-ins and their code (2026-12-12, worktree agent)
+
+Owner, 2026-12-12: "not all the animations and graphics seems to be in."
+
+- **Drop-ins** (`tool/pixellab/install_dropins.py`, docs/Art.md 14): the scene animations as
+  drawn frames per variant (1102 files written, 94 old frames removed), the water's nine
+  frames, 28 critters and their motions under `life/`, the 31 place banners (2x copies,
+  `place_tops.json` heights), the ten panels, the paper, the three mode doors and the two mode
+  tops. Kept: the wrapping table standing (too wide).
+- **Critters** (`lib/widgets/critters.dart`, BoardLife.md 14): every place's list, the squares
+  each may use, one every 20 to 40 s for a few seconds, rare ones at most once in 3 minutes,
+  none of Cats' finds in Cats, hiding in the rain and the snow, 1.5 x life size, scurrying off
+  from a placed piece, hopping or flapping with a chirp when tapped (`Sfx.critter`, made by
+  `tool/make_sounds.py`), none with reduced motion. `LifePlan.of` takes the mode.
+- **Drawn scenes**: long and cornered drawings play their frames; each kind its pace
+  (`frameMs`, `frameEvents`); `lifeStep` 40 ms for them and for tops with frames.
+- **Water**: drawn from its frames (`drawnWater`, `waterFrameMs`), the painted waves kept
+  behind the switch.
+- **Seesaw**: its tilt frames only while ridden; its riders rise and fall by
+  `seesawEndLift` (seesaw_ends.json), `BoardObjects.seesawLift`.
+- **Tops**: the lantern and candle tops flicker and give a small light (`lightTops`,
+  `paintShade`'s `tops`, `topLightShare`); `narrow_salt_pepper` renamed `narrow_coffees` in
+  the code and the art, its steam playing. The ski lift sways.
+- Tests: `test/widgets/critters_test.dart` (13); `sounds_test`, `board_review2_test` and
+  `board_ground_test` updated for the new effect, the critters on the park's path and the
+  train's quicker step. Pictures: `output/scratch/more58/`.

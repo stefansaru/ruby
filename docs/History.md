@@ -2334,3 +2334,16 @@ to flutter_soloud now"; docs/Sound.md section 7):
   chapter 6.
 - Ended 2026-12-12 (owner): out of every pack before bravo, to come back in a fourth mode,
   History, after it (GEN-095).
+
+## The creatures' three slots and the painted water (2026-12-11 until 2026-12-12)
+
+- **The creatures came in three slots** (`LifePlan`): the areas with plants dealt round three
+  slots, each showing one creature at a time for 8 to 20 s and then none for 10 to 30 s, at
+  most one an area and three a board. Since 2026-12-12 one critter at a time, a new one every
+  20 to 40 s for a few seconds (owner; docs/features/BoardLife.md 14).
+- **The water was painted**: one plain colour with the living waves and the lit shore of
+  BoardLife.md sections 9 to 11. Since 2026-12-12 it is laid from PixelLab's nine drawn
+  frames where they are loaded; the painting stays behind `drawnWater`.
+- **The narrow salt and pepper** (`tops/narrow_salt_pepper`, a white and a brown shaker drawn
+  by hand on 2026-12-12, then PixelLab's drawing of two cups under that name) is the coffees
+  since that day.

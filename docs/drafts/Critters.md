@@ -1,7 +1,9 @@
 # Critters and small animations per place (DRAFT)
 
-**Status: a draft for the owner, 2026-12-12. Nothing here is built and nothing has been drawn
-for it.** It proposes small creatures and small scene animations for every place of the four
+**Status: a draft for the owner, 2026-12-12; answered by the owner the same day (TODO.md) and
+built that day as answered (docs/features/BoardLife.md 14: the critters of every place of the
+three modes, the drawn scenes; not the ants, the History places, nor the code animations of
+section 3.2).** It proposes small creatures and small scene animations for every place of the four
 modes, and how they behave, for the owner to rule on. It builds on what moves on the board
 today (docs/features/BoardLife.md, section 5; `lib/widgets/board_life.dart`: `LifePlan`,
 `Critter`, `floatKinds`, `fireKinds`, `fallKinds`, `crownKinds`, `flowerKinds`, `snailKinds`)

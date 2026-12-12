@@ -8,7 +8,8 @@ the board", "Pilot round 2's verdict", "Pilot round 3's verdict", "More small an
 `test/widgets/board_life_test.dart`; pictures (when `RUBY_SHOTS` names a folder):
 `test/widgets/board_life_shots_test.dart`, first set in `output/scratch/more21/board_life/`.
 
-**Status (2026-12-11): built, not seen on a phone.** No drawing of `assets/art` is on the art grid
+**Status (2026-12-12): built, not seen on a phone** (the critters, the drawn scenes, the
+drawn water, the seesaw's riders and the tops' lights of section 14 since 2026-12-12). No drawing of `assets/art` is on the art grid
 of 32 yet, so the rise and the whole art pixel show only in the tests; everything else (the order,
 the shadows, the reflections, the bob, the weather, the creatures, the flicker) works on today's
 drawings.
@@ -23,7 +24,8 @@ drawings.
 | `lib/widgets/floor_paint.dart` | The floors painted by code per area (`floorPixel`, `PaintedFloors`), the stitched floors' mirrors (`stitchFlips`) and the calm waves (`wavesOf`, `paintWaves`); section 9. |
 | `lib/widgets/board_ground.dart` | The painter's helper for the floors, the waves and the train's bob (`BoardGround`), out of `case_grid.dart` to keep it under 2000 lines. |
 | `lib/widgets/glass_math.dart` | The magnifying glass's sums, moved out of `case_grid.dart` (kept under 2000 lines; exported by it). |
-| `assets/art/life/` | The creatures' drawings (AI drafts of the pilot's round 3, below). |
+| `lib/widgets/critters.dart` | The critters (section 14): the catalogue (`Critter`, each with its way, its motions and its size), the places' lists (`critterPlaces`), the squares each may use (`critterSquares`), the visits (`critterVisits`), how each moves (`critterNow`), what a board remembers of them (`CritterStir`: seen, startled, tapped). Exported by `board_life.dart`. |
+| `assets/art/life/` | The creatures' drawings (AI drafts of the pilot's round 3, below) and, since 2026-12-12, the PixelLab critters (`<name>.png`, `<name>_<motion>_f1.png`...; section 14). |
 
 ## 1. The drawing order (owner, 2026-12-11)
 
@@ -117,12 +119,14 @@ Shaped from the drawing, flattened, leaning away from the nearest light of its r
 | glint | every ice square | a 3-pixel white diagonal crosses it once every 6 to 9 s, 400 ms |
 | breath | the lamps' glow (APP-UX-037) | plus or minus 3% over 3 s |
 | smoke | a chimney, a fireplace in the open, the Sleigh Shed's stove | 2 x 2 grey puffs rise 8 pixels and fade, one every 1.5 s, each 2 s |
-| drawn frames | any drawing with `<name>_f1.png`, `_f2`... (the waterfall's; the candle's and the fountain's are being drawn) | fountain 160 ms, waterfall 150, a flag 200, looping, in order; a flame at random, 40 to 200 ms; the duck dips 600 ms every 4 to 8 s; a cat's tail 180 ms a frame every 4 to 8 s; the still drawing where there are none |
+| drawn frames | any drawing with `<name>_f1.png`, `_f2`... (one square, or long and cornered since 2026-12-12: `wide/<name>_h1_f1`...; the tops' `tops/<name>_f1`...) | each kind at its pace, looping, in order (`frameMs`, section 14: fountain 160 ms, waterfall 150, any kind not listed 200); a flame at random, 80 to 240 ms; the kinds of `frameEvents` once through every 4 to 8 s (the duck's dip, a cat's tail or pom-pom, the cow's and the pig's tails, the diving board); the still drawing where there are none |
 | falling water | the waterfall, until its `waterfall_f1`... are drawn | section 9: four frames made from its own water pixels, 150 ms each |
-| creatures | outdoors, at the plants | below |
+| creatures | outdoors, at the plants, and the place's own critters (section 14) | below |
 | weather | the areas in the open | below |
 
-**Creatures** (`LifePlan`): a sparrow on a tree's or a hedge's crown, a butterfly and a bee at a
+**Creatures** (`LifePlan`; since 2026-12-12 one at a time, a new one every 20 to 40 s for a
+few seconds, among these and the place's own critters: section 14, which overrides the slots
+below): a sparrow on a tree's or a hedge's crown, a butterfly and a bee at a
 flowering plant (flower bush, flower bed, flower stall), a snail on the free square beside a hedge,
 a fence or a plant (not on sand, not on a hard floor in the dry), and since the second phone
 review on three free squares of each area of grass, meadow or forest floor in the open, and in a
@@ -155,7 +159,8 @@ folders; the painter does not swap it in yet (the hook for the redraw). The idle
 
 The game's Motion switch is the phone's reduced motion (APP-UX-020: the game has no setting of its
 own; "no new entry", the owner on the weather). With it on, the board is still: no clock, no
-weather, no dusting or darkening, no creature, no bob, no flicker, no train's bob, the waves at rest, no glint, no breath,
+weather, no dusting or darkening, no creature or critter, no bob, no flicker, no train's bob, the waves at rest (the drawn
+water on its first frame), no drawn scene playing (each on its still drawing), no seesaw tilting, no glint, no breath,
 no smoke; the reflections stay (on water as one still ripple), as do the shadows.
 
 The clock (`BoardClock`) is started by the case screen (`CaseMotion.start`) only when the phone
@@ -468,3 +473,126 @@ that heads away from its cab (`Art.trainNose`). Every car is two squares wide si
 `shift`); a board with a train is drawn again every 100 ms (`lifeStep`). The order of the board (section
 1): the rails over the floors and under the lines and walls; the shells after the people
 and before the weather.
+
+## 14. The art install of 2026-12-12: critters, drawn scenes, water, seesaw, lights on the tops
+
+The owner, 2026-12-12: "not all the animations and graphics seems to be in", ruled the same
+day: the drop-ins (docs/Art.md 14) and their code. The critters follow docs/drafts/Critters.md
+as the owner answered it (TODO.md, "Critters ... owner's answers"). Tests:
+`test/widgets/critters_test.dart` (and `board_life_test`, `board_review2_test`,
+`board_ground_test`, updated). Pictures before and after (a Beach, a City, a Farm, a Christmas
+village, the Cats' rooftops, still and alive): `output/scratch/more58/` (`before/`, `after/`,
+`compare_*.png`).
+
+**The critters** (`critters.dart`):
+
+- **Who, where** (`critterPlaces`, per place id; a copy in another period takes its base's):
+  the draft's section 1 with the areas the places have today. Home: hedgehog and ladybird in
+  the Garden, a mouse in the Garage or Hall (rare), the kitchen beetle in the Kitchen (rare;
+  "the cockroach as a cartoon beetle"). Beach: crab (Sand, Rocks), gecko (Rocks, Dunes),
+  seagull (Pier, Sand), fish (Sea). Forest: squirrel (Pines, Clearing), owl on a pine (rare),
+  frog (Stream, Lake), dragonfly (Lake), bat (Cave, rare). City: pigeons (Square, Street),
+  ladybird (Park). Farm: hen (Yard), mouse (Barn), rabbit (Field, Orchard), hedgehog
+  (Orchard, rare), frog (Pond, Stream), dragonfly (Pond). School: ladybird, pigeon (Yard).
+  Train: pigeons on the platforms and the forecourt, a mouse among the parcels (rare). Ship:
+  seagulls (Deck, Bow), a mouse in the Hold (rare). Camp: squirrel (Woods), frog, fish and
+  dragonfly (Lake). Hotel: ladybird (Garden), dragonfly (Pool). Park: squirrel (Lawn, Rose
+  Garden), frog, fish (rare), dragonfly, heron (rare) at the Pond and Stream, pigeons on the
+  Path. Museum: ladybird (Garden), a mouse (Hall, Dino Room, rare). Cats: the cats' Home
+  (ladybird, hedgehog, a spider in the Garage, rare), the cats' Farm (as the Farm, no mouse),
+  the Flower Market (ladybird, dragonfly, frog, pigeon), Paris (pigeons), the Apartment
+  Building (pigeon, ladybird, a spider in the Cellar), the Cat Cafe (ladybird), the Rooftops
+  (pigeons, a seagull, rare). Christmas: the robin in every place's snowy areas, the snow
+  hare, a mouse with a crumb indoors, the owl and the fox in the Stable's Pine Wood, the fox
+  at the Ski Slope and the Frozen Lake, the seal at an ice hole of the Open Ice (rare), the red
+  squirrel in the Winter Town and the Winter Park, pigeons in the towns. The sparrow,
+  butterfly, bee and snail come as before at their plants and floors; the robin takes the
+  sparrow's crowns on a snowy floor. **Not built:** the ants (by code) and the History places
+  (the scarab, snake, parrot, rat, koi and ibis are drawn and wait for them).
+- **Cats** (owner: "no mouse, rat, fish or cat critters in Cats"): `Critter.notInCats` is
+  left out of every Cats case, the five places Cats shares with Detective included.
+- **The squares** (`critterSquares`): a walker, a flier, a stayer under a roof or the
+  dangler on a free square (no object) of its areas, never water or ice; a swimmer or the
+  dragonfly on a free water square (the seal also on an ice hole); a wader on a water square
+  at its shore; the frog on a free dry square beside its water; the owl on a tree's crown. A
+  critter never stands on a square with a head or a hint's mark (a tall one, the sparrow's
+  rule, not in the square above a head either).
+- **How often** (owner: "critters now and then (one every 20-40 s, gone in a few seconds)"):
+  one at a time, a new one every 20 to 40 s (start to start), staying 4 to 7 s
+  (`critterVisits`), picked by weight (common 3, now and then 1, rare a quarter and at most
+  once every 3 minutes a board). The three slots of 8 to 20 s visits ended that day
+  (docs/History.md). A snail still comes in a shower as before.
+- **The weather** (owner: "critters hide in the rain"): a visit in the open that meets a
+  shower is left out, but the frog's, the hen's and the snail's; in falling snow only the
+  robin, the snow hare, the fox, the squirrel and the seal come. Indoors nothing changes.
+- **How each moves** (`critterNow`, facing right as drawn, mirrored going left): a walker
+  comes in at one side of its square, stops in the middle with its second motion (a sniff, a
+  peck, a look, the crab's claws) and goes off at the other side, fading in and out; the robin
+  flies in, hops and flies off as the sparrow does; the dragonfly hovers over the water; a fish
+  or the seal rises, plays its frames once and sinks; the frog croaks on the bank and hops off;
+  the heron stands in the shallows dipping its head; the owl blinks on its crown, the bat
+  stretches under its cave's roof, the spider lets itself down on its thread and climbs back.
+- **Size** (owner: "critters 1.5 x life size"): `Critter.pixel`, one and a half times the
+  draft's size in life at 64 a square over the drawing's visible width (a mouse about 0.42 of
+  a square across, a fox 0.66, a ladybird 0.14). The four first creatures keep their size.
+- **A placed piece** (owner: "a placed piece makes a critter scurry away (no game effect)"):
+  a critter seen on a square that a piece then takes runs (a walker), flies (a flier) or sinks
+  (a swimmer) off over 0.5 s, fading (`scurryTime`); one never seen there does not come
+  (`CritterStir`, kept per case and grid, forgotten when the board's seconds start again).
+- **A tap** (owner: "a tapped critter reacts a little (a hop or flap, a tiny sound; the
+  switches respected)"): `CaseGrid` finds the critter under the finger (its drawing's box, at
+  least a third of a square), it hops 3 art pixels over 0.45 s (a flier flaps), and the case
+  screen plays `Sfx.critter` (a two-blip chirp at half its loudness, made by
+  `tool/make_sounds.py`, with the tick of a tap; silent with the Sound switch off, no buzz with
+  Vibration off). The tap then goes on to its square as any tap does: a tap is never lost.
+- **Reduce motion** (section 6): no critter at all; none in a lesson, the glossary or a book.
+
+**The drawn scenes** (the 59 scene animations of `sprites/pixellab/anim/`, laid as drawn frames,
+docs/Art.md 14): every one-square drawing with `_f1`... plays them as before; since that day the
+long and cornered ones too (`wide/<name>_h1_f1`..., the blank drawing of a table none), each
+kind at its pace (`frameMs` and `frameEvents` in `board_life.dart`):
+
+| Kind | Frames | Pace |
+|---|---|---|
+| swing | 8 | 180 ms, round and round |
+| reeds, beach grass, flower bed, flower stall | 8 | 220 ms (a gentle sway) |
+| palm | 8 | 240 ms |
+| tent, deckchair, washing line, stall | 8 | 170 ms (a flutter) |
+| umbrella | 8 | 160 ms |
+| kiosk (and the Vintage kiosk) | 8 | 180 ms |
+| clock | 8 | 250 ms |
+| ship wheel | 8 | 200 ms |
+| washer | 8 | 120 ms |
+| wrapping table (lying; standing kept, too wide) | 8 | 200 ms |
+| ski lift (the chairs sway) | 8 | 220 ms |
+| chocolate fountain | 9 | 160 ms |
+| cow, pig (a tail's swish), diving board (a spring), cat tree (a pom-pom), duck (a dip) | 8 or 9 | once through every 4 to 8 s, 120 to 180 ms a frame |
+| seesaw | 8 | 300 ms, only while someone stands on it (below) |
+| the coffees (a top) | 5 | 180 ms (the steam) |
+| the flames (fireplace, campfire, candle, lantern, stove, bread oven; the lantern and candle tops) | 4 to 5 | at random, 80 to 240 ms (section 12) |
+
+A board with any of these kinds is drawn every 40 ms while it lives (`lifeStep`), as one with a
+flame.
+
+**The water** (owner: "the new water waves ... replacing the painted waves on water floors"):
+every water square is laid from `floors/water_f1`... (PixelLab's nine tile-safe frames), all in
+step, a new one every 200 ms (`waterFrameMs`); still, the first. The painted waves and shore of
+sections 9 to 11 stay behind `drawnWater` (a board without the frames, and the tests that read
+the waves). The reflections and the floats' bob are unchanged.
+
+**The seesaw** (owner: "persons standing on seesaws should bob up and down together with the
+seesaw"): its tilt frames play only while someone stands on it (`BoardObjects.layout`'s
+`ridden`); a person on an end rises and falls by `seesawEndLift` (art pixels of the grid of 64
+per frame, after `sprites/pixellab/anim/seesaw_ends.json`: the left end lying across, the far
+end standing; the other end against it; mirrored with the drawing): `BoardObjects.seesawLift`,
+the head moved by it in the painter. Still: level.
+
+**The lights on the tops** (owner, review 2: "make sure this emits light effect too with a
+small animation"): a lantern or a candle on a table (`lightTops`: lantern, candle,
+narrow_candle) plays its flame's frames at random and gives a small light, glowing and
+flickering as a candle's (`paintShade`'s `tops`, 0.6 of a lamp's reach and glow,
+`topLightShare`; `flameLightAt`); where each stands is read from the laid tops
+(`BoardObjects.topLights`). **The coffees** (the narrow top drawn as two cups, "no longer salt
+and pepper"): `tops/narrow_coffees` everywhere in the code and the art, its steam playing.
+
+**The ski lift** sways by its drawn frames as any one-square drawing (220 ms).
