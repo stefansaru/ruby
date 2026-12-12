@@ -26,9 +26,11 @@ casts_shadow: yes
 blank_top: no
 contains: [red and white striped canopy, dark pole, sand patch]
 contains_other_kinds: []
-issues: ["the whole canopy turns a little rather than only the rim flutters (both tries)"]
+issues: []
 status: draft
 review: ""
 ---
 
 The drawing raw/umbrella_v1.png animated in place: the canopy edge flutters; the object itself stays still. 8 frames made with animate_image_pixminimax on 2026-12-12 and checked with a difference map (only the moving part changes, no drift). Preview: preview/anim/umbrella_v1.gif.
+
+Remade 2026-12-12 (owner: "only the canopy's rim flutters"): re-animated from raw/umbrella_v1.png with "the fabric edge of the canopy flutters a little in the wind; the canopy itself and the pole do not turn or move". Difference map: only 2 to 53 pixels change per frame, all on the canopy's lower rim (rows 18 to 34); the pole and the top of the canopy stay still. The earlier frames and GIF are replaced/umbrella_v1_f*_r5.png and replaced/umbrella_v1_r5.gif.

@@ -27,9 +27,11 @@ casts_shadow: yes
 blank_top: no
 contains: ["red-orange breast", "brown back and wings", "thin legs"]
 contains_other_kinds: []
-issues: []
+issues: ["it faces left, not right as written above; the fly loop (anim/critter_robin_fly_f0.png) is mirrored to face right"]
 status: draft
 review: ""
 ---
 
 A cute round robin with a red-orange breast and brown back, standing, facing right. Drawn by PixelLab create_1_direction_object (2026-12-12) for the critters of docs/drafts/Critters.md; cosy and cartoonish, no ground or shadow drawn. Its places and areas are the plan's; the view picks them, never the solution.
+
+Note 2026-12-12: the drawing in fact faces left (beak on the left); found when the fly loop was remade.
