@@ -2108,3 +2108,6 @@ in docs/History.md). Every item named here says what is left.
     board shows (rows and columns taken, the player's own crosses; never the statements), the game
     moves to that person next.
   - "install it on my phone when ready".
+- Owner 2026-12-12, on the surroundings mockup (output/scratch/more62/surroundings_city.png): "push
+  the surroundings to next version charlie, they are too wide, should be like half a square or
+  something". Surroundings: release charlie (not bravo); the band about half a square wide.
