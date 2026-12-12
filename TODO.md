@@ -1917,3 +1917,8 @@ in docs/History.md). Every item named here says what is left.
     Detective to History, whose twelve are the Castle, the Pyramid, Ancient Rome, Pirate Cove,
     Ancient Greece, Victorian Street, Stone Age Village, Viking Farm, Monastery, the Steam
     Train, the Ocean Liner and the Grand Hotel. Detective keeps its 12 places of today.
+  - Round 3: the Vintage places leave Detective **now, before bravo** (Detective back to its 12
+    of today; they wait for History); **12 characters per era with era names** (12 eras x 12 =
+    144 heads; names the same in every language); the History door in **old map / parchment
+    and bronze**; History gets **six levels of 200 cases**, **its own lessons** and **a printed
+    book** (later, with the others).
