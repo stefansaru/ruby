@@ -27,6 +27,7 @@ import 'package:ruby/main.dart';
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/packs.dart';
 import 'package:ruby/services/progress.dart';
+import 'package:ruby/services/saved_boards.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/case_grid.dart';
@@ -263,6 +264,8 @@ void main() {
         ]) {
           final why = '${language.code} $tier $index $size';
           _screen(tester, size);
+          // The same case from an empty board each time (APP-GAM-012).
+          SavedBoards.init(MemoryStore());
           await tester.pumpWidget(
             MaterialApp(
               key: UniqueKey(),

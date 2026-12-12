@@ -14,6 +14,7 @@ import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/screens/person_card.dart' show nbsp;
 import 'package:ruby/services/packs.dart';
 import 'package:ruby/services/progress.dart';
+import 'package:ruby/services/saved_boards.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/case_grid.dart';
@@ -112,6 +113,8 @@ void main() {
     final pack = packsFor(Mode.detective)['easy']!;
     for (final size in <Size>[_side, _upright]) {
       _screen(tester, size);
+      // The same case from an empty board each time (APP-GAM-012).
+      SavedBoards.init(MemoryStore());
       final c = await _open(tester, pack, 0);
       final session = _grid(tester).session;
       final last = c.people.length - 1;
@@ -139,6 +142,8 @@ void main() {
     final pack = packsFor(Mode.detective)['normal']!;
     for (final size in <Size>[_upright, _side]) {
       _screen(tester, size);
+      // The same case from an empty board each time (APP-GAM-012).
+      SavedBoards.init(MemoryStore());
       final c = await _open(tester, pack, 0);
       // Someone with a statement to ask for: their card has the bulb.
       final p = Iterable<int>.generate(c.people.length).firstWhere(
