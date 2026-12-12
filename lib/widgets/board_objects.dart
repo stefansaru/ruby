@@ -493,6 +493,19 @@ class BoardObjects {
     Rect bodyOf(ui.Image top) =>
         art?.figureBox(top) ?? const Rect.fromLTRB(0, 0, 1, 1);
     final out = <(ui.Image, Rect)>[];
+    // A kind's own tops (a till, a bell, a screen: [kindTops]) are laid
+    // once a table: a part whose only fitting choice is one already on the
+    // table takes another, else stays bare (the second gameplay audit,
+    // 2026-12-13: two tills on a till counter, two bells on a reception
+    // desk, against the owner's "its till is a top, one per counter" of the
+    // first audit's B-15).
+    final kindName = c.kinds[c.cells[group.first].kind].name;
+    final once = <ui.Image>{
+      for (final name in kindTops[kindName] ?? const <String>[])
+        if (art?.top(name, period) case final ui.Image t) t,
+    };
+    bool laid(ui.Image t) =>
+        once.contains(t) && out.any(((ui.Image, Rect) o) => o.$1 == t);
     final n = tops.length;
     for (var i = 0; i < n; i++) {
       final part = along
@@ -577,7 +590,15 @@ class BoardObjects {
           bodyOf(t).width * sideOf(t) <= shown.width + 0.01;
       // A place none of whose tops fits across: its narrow ones, if one
       // of them does.
-      final (own, narrow) = tops[i];
+      final (allOwn, allNarrow) = tops[i];
+      final own = <ui.Image>[
+        for (final t in allOwn)
+          if (!laid(t)) t,
+      ];
+      final narrow = <ui.Image>[
+        for (final t in allNarrow)
+          if (!laid(t)) t,
+      ];
       final candidates = !own.any(across) && narrow.any(across) ? narrow : own;
       (ui.Image, Rect)? chosen;
       for (final t in candidates.where(across)) {
@@ -597,7 +618,8 @@ class BoardObjects {
           }
         }
       }
-      out.add((chosen!.$1, _snap(chosen.$2)));
+      if (chosen == null) continue; // Its only tops are on the table.
+      out.add((chosen.$1, _snap(chosen.$2)));
     }
     return out;
   }
