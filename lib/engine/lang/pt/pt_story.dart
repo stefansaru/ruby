@@ -399,8 +399,9 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
     if (barredOfIndex(index) >= 0) {
       return barredRule(c, c.barred[barredOfIndex(index)], mode);
     }
-    // The rule as the case says it (owner, 2026-12-08).
-    if (index == noTouchRule) return semVizinhos(c, mode);
+    // The rule as the case says it (owner, 2026-12-08), with "nem na
+    // diagonal" (AI cross-review, 2026-12-12).
+    if (index == noTouchRule) return semVizinhos(c, mode, full: true);
     final what = c.clues[index];
     // The statement keeps its links, as in English (2026-12-02).
     final text = clue(c, what, mode);

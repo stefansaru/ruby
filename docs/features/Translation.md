@@ -1657,3 +1657,58 @@ follow them); the Detective book leads (the owner kept them); "pe sanie" (the ow
 not change today (the glossary's examples of prepositions, the Portuguese "na cama", the
 other languages' names of the Stairwell and the shop counter, which ChatGPT took for
 today's).
+
+## AI cross-review 2026-12-12
+
+**Why** (owner, 2026-12-11, night, batch 4, TODO 142): "an AI cross-review": ChatGPT and
+Gemini review every language against each other, what both agree on is applied, and all ten
+languages ship; batch 11 folded the alike object names (TODO 235, `waitingForTheOwner` in
+`test/lang/object_names_test.dart`) into it: rename where both find a confusion.
+
+**Method.** The exports are the prompts of `dart run tool/write_review.dart prompts` (every
+string with its key, where it is shown, its limit, its English and a real example), copied
+with two briefs to `output/translation/review_20261212/`: `00_brief_review.md` (an
+independent review: only real errors, never the English, never a settled ruling; one table
+`| Key | Current | Corrected | Kind | Why |`) and `00_brief_alike.md`. Each language part
+was sent with the primer `00_context.md` to `gpt-6.2-sol` and to `gemini-4-neon` through
+`tool/review_mcp.py` (command line, ten at a time, text only: no pictures), the same prompt
+to both; en-US only for US spelling and usage. `merge.py` there matched the two answers by
+key or by current text. Applied: a row both proposed for the same string in the same
+direction; where the wordings differed, the part both share (the shorter fix), otherwise
+nothing. The alike names: round 1, each model said per pair whether a native child could
+take one for the other and proposed a new name; where both said yes with different names,
+round 2 asked each to choose among the candidates; a name both chose was applied. An
+owner's ruling is never undone this way: such rows are "held back" and listed.
+
+**Counts** (strings in the export; rows proposed by ChatGPT / Gemini; strings applied;
+the rest disagreed, in `output/translation/ai/r1212_<lang>_merged.md`):
+
+| Language | Strings | ChatGPT | Gemini | Applied | Names renamed |
+|---|---|---|---|---|---|
+| en-US | 64 (the differences) | 2 | 0 | 0 | none |
+| de | 1738 | 103 | 47 | 12 | none |
+| es | 1738 | 91 | 29 | 7 | cat bed, sleigh |
+| fr | 1738 | 139 | 49 | 7 | cat bed |
+| it | 1738 | 93 | 37 | 10 | none |
+| pl | 1741 | 104 | 25 | 10 | bin, swing, sledge, feed bin |
+| pt-BR | 1738 | 109 | 34 | 9 | hedge, sleigh |
+| pt-PT | 768 (the differences) | 68 | 29 | 9 | none |
+| ro | 1741 | 112 | 39 | 7 | bin, small bookshelf |
+
+Two fixes were found in every language and made once: the ocean liner's Cabin was the
+forest hut (only "ship|Cabin" was written; `Words.placed` in `lib/engine/lang/base.dart` now
+falls back from a Vintage copy, "ship_vintage", to its base place), and the catalogue's fixed
+case still named the "table" renamed "small table" on 2026-12-11, so every review export
+showed the English word in its hint examples. Held back though both agreed (each for a
+human): French "C'est faux" quotes « » (the two chose “ ” on 2026-12-06 because a hint wraps
+the line in « »), the French "behind" card's "la personne" (the card is the cats' too), the
+Polish and Brazilian cats' climbing line "wszędzie" / "em qualquer lugar" (owner, R17), the
+Polish wagon "na wozie", European Portuguese "deve estar" (owner, 2026-12-08) and the
+Romanian "pisici femele" (owner, 2026-12-06).
+
+**Where the answers are:** `output/translation/ai/r1212_<lang>_part<N>_{chatgpt,gemini}.md`
+(en-US `r1212_en-US_*`), the alike names `r1212_<lang>_alike_*.md` and
+`r1212_<lang>_alike_round2_*.md`, the merged lists `r1212_<lang>_merged.md` and
+`r1212_<lang>_alike_merged.md`, and what was applied, string by string,
+`r1212_applied.md`. `output/` is not in git. The native read of TODO 142 stays open: two
+models agreeing is not a native speaker.

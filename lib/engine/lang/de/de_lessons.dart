@@ -99,7 +99,7 @@ const Map<String, String> deLessons = <String, String>{
   'The selected card':
       'Die ausgewählte Karte',
   'The card with the thick border is **selected**: the next square you tap is theirs.':
-      'Die Karte mit dem dicken Rand ist **ausgewählt**: Wenn du auf ein Feld tippst, kommt die Figur dieser Karte dorthin.',
+      'Die Karte mit dem dicken Rand ist **ausgewählt**: Wenn du auf ein Feld tippst, kommt {one:die} auf dieser Karte dorthin.',
   'Choose someone else':
       'Wähle jemand anderen',
   "You can place them in any order. Tap {C}'s card to select it.":
@@ -463,7 +463,7 @@ const Map<String, String> deLessons = <String, String>{
   'Two Grids':
       'Zwei Raster',
   'Two grids, the same grid, the same position on another grid':
-      'Zwei Raster, dasselbe Raster, gleiche Stelle im anderen',
+      'Zwei Raster, dasselbe Raster, gleiche Stelle auf dem anderen',
   'Two grids':
       'Zwei Raster',
   'This case has [[twogrids|two grids]]. The rule of at most one {one} per row and column holds **inside each grid**. A row Downstairs has nothing to do with a row Upstairs.':
@@ -552,13 +552,13 @@ const Map<String, String> deLessons = <String, String>{
   'The game also crosses out every square that touches {D}, corners included.':
       'Das Spiel streicht auch alle Nachbarfelder des Feldes {D:von} durch, auch die diagonalen.',
   'The bottom corner touches {D} diagonally, so {A} takes the top one.':
-      'Die untere Ecke ist {D:dat} diagonal benachbart, also bekommt {A} die obere.',
+      'Die untere Ecke ist ein diagonales Nachbarfeld {D:von}, also bekommt {A} die obere.',
   "{B} was in the Park. Three of its squares touch {A}, and one more is in {A}'s row.":
-      '{B:Nom} war im Park. Drei Felder des Parks sind {A:dat} benachbart, und noch eins ist in der Zeile {A:von}.',
+      '{B:Nom} war im Park. Drei Felder des Parks sind Nachbarfelder {A:von}, und noch eins ist in der Zeile {A:von}.',
   "{C} was in the Street. Rows 1 and 2 are taken. In row 3, column 3 is {B}'s and column 4 touches {B}.":
-      '{C:Nom} war auf der Straße. Die Zeilen 1 und 2 sind besetzt. In Zeile 3 gehört das Feld in Spalte 3 {B:dat}, und das Feld in Spalte 4 ist dem Feld {B:von} benachbart.',
+      '{C:Nom} war auf der Straße. Die Zeilen 1 und 2 sind besetzt. In Zeile 3 gehört das Feld in Spalte 3 {B:dat}, und das Feld in Spalte 4 ist ein Nachbarfeld {B:von}.',
   'Row 5 and column 4 are left, and that square touches nobody.':
-      'Zeile 5 und Spalte 4 sind übrig, und dieses Feld ist niemandem benachbart.',
+      'Zeile 5 und Spalte 4 sind übrig, und auf keinem seiner Nachbarfelder ist jemand.',
   // ---- lesson-13 ----
   // Owner, 2026-12-08 (the German and Italian walkthrough): the English line changed.
   'One False Statement':

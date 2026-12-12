@@ -252,8 +252,13 @@ mixin PlUi on WordingBase, PlNames {
             G.m || G.n => 'na nim',
           };
     // A kind a cat is in ("w kartonie"; the English "Cats can be in it.",
-    // owner, 2026-12-08).
-    final catIn = o != null && o.prep == 'w' && o.loc != null;
+    // owner, 2026-12-08). Never a vehicle: a cat is ON it (AI cross-review,
+    // 2026-12-12: "Koty mogą być w aucie" until then).
+    final catIn =
+        o != null &&
+        o.prep == 'w' &&
+        o.loc != null &&
+        !vehicleKinds.contains(object);
     return plTie(switch (use) {
       ObjectUse.inside1 => '$who mogą być $inIt.',
       ObjectUse.inside2 => '$who mogą być $inIt, z przodu lub z tyłu.',
@@ -398,7 +403,7 @@ mixin PlUi on WordingBase, PlNames {
   /// podaną pod planszą.", Christmas only, until then). Agent draft (TODO
   /// 142).
   static const String caseRuleLine =
-      'Każda sprawa może mieć własną regułę, podaną nad wypowiedziami.';
+      'Każda sprawa może mieć własną zasadę, podaną nad wypowiedziami.';
 
   /// A bathtub and no water (owner, 2026-12-09, B6). Agent draft.
   @override
@@ -526,7 +531,7 @@ mixin PlUi on WordingBase, PlNames {
   String get bookMarkButton => 'W drukowanej książce';
   @override
   String bookMarkBody(int volume, int edition, int number) =>
-      'Ten poziom znajduje się w drukowanej książce: ${bookVolume(volume)}, '
+      'Ta sprawa znajduje się w drukowanej książce: ${bookVolume(volume)}, '
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Więcej na naszej stronie.';
 
@@ -535,7 +540,7 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get bookNotInBook => 'Tej sprawy nie ma w żadnej drukowanej książce.';
   @override
-  String get bookPlayFromBook => 'Zagraj planszę z książki';
+  String get bookPlayFromBook => 'Rozwiąż planszę z książki';
   @override
   String get bookQuitAsk => 'Wyjść z bieżącej sprawy?';
   @override

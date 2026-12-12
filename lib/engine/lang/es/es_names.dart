@@ -189,7 +189,7 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'shop counter': EsNoun.fp('cajas registradoras'),
   'skylight': EsNoun.fp('claraboyas'),
   'sledge': EsNoun.mp('trineos pequeños'),
-  'sleigh': EsNoun.mp('trineos'),
+  'sleigh': EsNoun.mp('trineos grandes'),
   'slide': EsNoun.mp('toboganes'),
   // agent draft 2026-12-11 (owner: no vague object names)
   'two-seat sofa': EsNoun.mp('sofás de dos plazas'),
@@ -287,7 +287,9 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'drying rack': EsNoun.m('estante de juguetes'),
   'snow bank': EsNoun.m('ventisquero'),
   'food bowl': EsNoun.m('comedero'),
-  'cat bed': EsNoun.f('cama de gato'),
+  // AI cross-review 2026-12-12 (TODO 235): both models found the old name alike
+  // ("cama de gato" held "cama").
+  'cat bed': EsNoun.f('camita de gato'),
   'scratching post': EsNoun.m('rascador'),
   'cardboard box': EsNoun.f('caja de cartón'),
   'cat tunnel': EsNoun.m('túnel para gatos'),
@@ -452,7 +454,9 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'shelf': EsNoun.m('estante'),
   'skeleton': EsNoun.m('esqueleto'),
   'sledge': EsNoun.m('trineo pequeño'),
-  'sleigh': EsNoun.m('trineo'),
+  // AI cross-review 2026-12-12 (TODO 235): both models found the old name alike
+  // ("trineo" in "trineo pequeño" and "trineo de madera").
+  'sleigh': EsNoun.m('trineo grande'),
   'slide': EsNoun.m('tobogán'),
   'snow pile': EsNoun.m('montón de nieve'),
   // agent draft 2026-12-11 (owner: no vague object names)

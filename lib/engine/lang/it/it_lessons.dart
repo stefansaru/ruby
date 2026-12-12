@@ -74,7 +74,7 @@ const Map<String, String> itLessons = <String, String>{
   'In this lesson you make a mistake on purpose, take it back, ask for a hint and start again.':
       "In questa lezione sbagli apposta, annulli l'errore, chiedi un indizio e ricominci.",
   'The selected card':
-      'La scheda scelta',
+      'La scheda selezionata',
   'The card with the thick border is **selected**: the next square you tap is theirs.':
       'La scheda con il bordo spesso è quella **selezionata**: quando tocchi una casella, ci posizioni la pedina di quella scheda.',
   'Choose someone else':

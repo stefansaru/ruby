@@ -226,7 +226,7 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'bank teller counter': DeNoun('Kassenschalter', _p),
   'bathtub': DeNoun('Badewannen', _p),
   'beach ball': DeNoun('Wasserbälle', _p),
-  'beach grass': DeNoun('Strandgras', _n),
+  'beach grass': DeNoun('Strandgrasbüschel', _n),
   'bed': DeNoun('Betten', _p),
   // agent draft 2026-12-11 (owner: no vague object names)
   'garden bench': DeNoun('Gartenbänke', _p),
@@ -443,7 +443,7 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'haystack': DeNoun('Heuhaufen', _m),
   'work table': DeNoun('Arbeitstisch', _m),
   'rock pool': DeNoun('Felsentümpel', _m),
-  'beach grass': DeNoun('Strandgras', _n),
+  'beach grass': DeNoun('Strandgrasbüschel', _n),
   'lane rope': DeNoun('Schwimmleine', _f),
   'ball basket': DeNoun('Ballkorb', _m),
   // Not "Werkbank": that is the workshop's workbench.
@@ -767,8 +767,8 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'Pine Wood': DeArea('Wald', _m),
   // The trains' outside (night of 2026-12-10, GEN-092); agent drafts for
   // the native readers (TODO 142).
-  'Platform': DeArea('Bahnsteig', _m),
-  'Meadow': DeArea('Wiese', _f),
+  'Platform': DeArea('Bahnsteig', _m, 'auf'),
+  'Meadow': DeArea('Wiese', _f, 'auf'),
   'Pine Forest': DeArea('Wald', _m),
   'Market': DeArea('Markt', _m, 'auf'),
   'Post Office': DeArea('Postamt', _n),

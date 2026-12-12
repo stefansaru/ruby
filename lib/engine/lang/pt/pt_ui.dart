@@ -444,7 +444,7 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   String get bookMarkButton => 'No livro impresso';
   @override
   String bookMarkBody(int volume, int edition, int number) =>
-      'Este nível está no livro impresso: ${bookVolume(volume)}, '
+      'Este caso está no livro impresso: ${bookVolume(volume)}, '
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Saiba mais no nosso site.';
 

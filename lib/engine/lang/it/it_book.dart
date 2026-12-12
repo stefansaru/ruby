@@ -381,13 +381,13 @@ mixin ItBook on WordingBase, ItNames {
     },
     'general' => switch (mode) {
       Mode.detective =>
-        'Una dichiarazione nel riquadro sopra le carte riguarda tutti ed '
+        'Una dichiarazione nel riquadro sopra le schede riguarda tutti ed '
             'è sempre vera. Leggila per capire chi o che cosa devi contare.',
       Mode.cat =>
-        'Una dichiarazione nel riquadro sopra le carte riguarda tutti ed '
+        'Una dichiarazione nel riquadro sopra le schede riguarda tutti ed '
             'è sempre vera. Leggila per capire chi o che cosa devi contare.',
       Mode.christmas =>
-        'Una dichiarazione nel riquadro sopra le carte riguarda tutti ed '
+        'Una dichiarazione nel riquadro sopra le schede riguarda tutti ed '
             'è sempre vera. Leggila per capire chi o che cosa devi contare.',
     },
     _ => null,

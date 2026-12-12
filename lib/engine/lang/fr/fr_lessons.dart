@@ -404,7 +404,7 @@ const Map<String, String> frLessons = <String, String>{
   'Exactly 1 other':
       "Exactement 1 autre",
   '**Exactly 1 other**: count everyone in the [[area|area]] except the one speaking, {V} included.':
-      "**Exactement 1 autre** : comptez tout le monde dans la [[area|zone]], {V} compris, sauf celui qui parle.",
+      "**Exactement 1 autre** : comptez tout le monde dans la [[area|zone]], y compris {V}, sauf celui qui parle.",
   '{B} and {C} share an area':
       // Within a step title (ChatGPT + Gemini (second opinion), 2026-12-06).
       "{B:Le} et {C} : même zone",
@@ -474,7 +474,7 @@ const Map<String, String> frLessons = <String, String>{
       "Deux sur un tabouret",
   "Exactly **2** were on a stool, {V} counted too. {B} is on one. The Lobby stool is in {B}'s row, so someone, or {V}, was on the Garden stool.":
       // "Il y en avait", as the statement (ChatGPT + Gemini review, 2026-12-06).
-      "Il y en avait exactement **2** sur un tabouret, y compris {V}. {B:Le} est sur l'un d'eux. Le tabouret du Hall est dans la ligne {B:de}, donc quelqu'un, ou {V}, était sur le tabouret du Jardin.",
+      "Il y en avait exactement **2** sur un tabouret, y compris {V}. {B:Le} est sur l'un des tabourets. Le tabouret du Hall est dans la ligne {B:de}, donc quelqu'un, ou {V}, était sur le tabouret du Jardin.",
   "The Garden stool is in column 3, and column 3 is {C}'s.":
       "Le tabouret du Jardin est dans la colonne 3, et la colonne 3 est celle {C:de}.",
   'Exactly 1 other {man}':
@@ -585,7 +585,7 @@ const Map<String, String> frLessons = <String, String>{
       // The rule's words (ChatGPT + Gemini (second opinion), 2026-12-06).
       "Le jeu barre aussi toutes les cases voisines de celle {D:de}, même en diagonale.",
   "The bottom corner touches {D} diagonally, so {A} takes the top one.":
-      "Le coin du bas est sur une case voisine de celle {D:de}, en diagonale. {A} est donc dans le coin du haut.",
+      "Le coin du bas est une case voisine de celle {D:de}, en diagonale. {A} est donc dans le coin du haut.",
   "{B} was in the Park. Three of its squares touch {A}, and one more is in {A}'s row.":
       "{B:Le} était au Parc. Trois cases du Parc sont voisines de celle {A:de}, et une autre est dans la ligne {A:de}.",
   "{C} was in the Street. Rows 1 and 2 are taken. In row 3, column 3 is {B}'s and column 4 touches {B}.":

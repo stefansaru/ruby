@@ -1236,6 +1236,14 @@ in docs/History.md). Every item named here says what is left.
   142: **an AI cross-review** (ChatGPT and Gemini review every language against each other,
   what both agree on applied) and all ten languages ship; item 242, fifteen more languages:
   after the first release; item 62: apply to Play Pass and Apple Arcade after launch.
+  - Done 2026-12-12 (item 142's AI cross-review, branch `worktree-agent-af0c492e15dd3754e`):
+    ChatGPT and Gemini each reviewed every language's export independently; what both
+    proposed for the same string in the same direction applied (de 12, es 7, fr 7, it 10,
+    pl 10, pt-BR 9, pt-PT 9, ro 7, en-US 0), the rest listed per language as disagreed in
+    `output/translation/ai/r1212_<lang>_merged.md`, and the rows that would undo an
+    owner's ruling held back (`r1212_applied.md`). docs/features/Translation.md, "AI
+    cross-review 2026-12-12". Left for a human: the disagreed rows; the native read of
+    item 142 itself stays open.
 - **Batch 5, the books (2026-12-11, night):** "Let's finalize the app design before moving on
   to the books again" (books in other languages and the rest of the books wait until the
   app's design is final); item 343(a) confirmed: a book code names its slot through every
@@ -1337,6 +1345,15 @@ in docs/History.md). Every item named here says what is left.
   the AI cross-review of the languages (batch 4); item 245(a): **the release key backed up**
   by the owner ("Ok. please mark it done. I've backed them up"; done); item 1: the owner
   plays about 20 cases after tonight's build is on the phone.
+  - Done 2026-12-12 (item 235 in the AI cross-review, branch
+    `worktree-agent-af0c492e15dd3754e`): renamed where both models found the pair alike and
+    chose one name: Spanish cat bed "camita de gato" and sleigh "trineo grande", French cat
+    bed "couffin pour chat", Polish bin "śmietnik", swing "huśtawka wisząca", sledge "sanki
+    z płozami", feed bin "pojemnik na paszę", Brazilian hedge "sebe" and sleigh "carruagem
+    de neve" (Portugal keeps "trenó"), Romanian bin "pubelă" and small bookshelf "etajeră
+    mică de cărți". The pairs left in `waitingForTheOwner`
+    (test/lang/object_names_test.dart) are those the two did not agree on, with the
+    one-thing-in-two-sizes pairs of every language.
 - **The emulator audit of build 309ad73 (2026-12-12, night; `output/scratch/more36/`),
   installed on the owner's phone the same night:** no crash, no error; passed: waves,
   reflections, fountain, rain, flower bush, gravel, stool, diving board, forest floor,

@@ -353,7 +353,7 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   String get bookMarkButton => 'Im gedruckten Buch';
   @override
   String bookMarkBody(int volume, int edition, int number) =>
-      'Dieses Level steht im gedruckten Buch: ${bookVolume(volume)}, '
+      'Dieser Fall steht im gedruckten Buch: ${bookVolume(volume)}, '
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Mehr dazu auf unserer Website.';
 

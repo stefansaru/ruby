@@ -111,7 +111,7 @@ const Map<String, N> brPlurals = <String, N>{
   'food bowl': ('tigelas de comida', 'fp'),
   'fountain': ('chafarizes', 'mp'),
   'haystack': ('montes de feno', 'mp'),
-  'hedge': ('cercas vivas', 'fp'),
+  'hedge': ('sebes', 'fp'),
   'kiosk': ('quiosques', 'mp'),
   'kitchen worktop': ('bancadas de cozinha', 'fp'),
   'ladder': ('escadas', 'fp'),
@@ -154,7 +154,7 @@ const Map<String, N> brPlurals = <String, N>{
   'shop counter': ('caixas registradoras', 'fp'),
   'skylight': ('claraboias', 'fp'),
   'sledge': ('trenozinhos', 'mp'),
-  'sleigh': ('trenós', 'mp'),
+  'sleigh': ('carruagens de neve', 'fp'),
   'slide': ('escorregadores', 'mp'),
   // agent draft 2026-12-11 (owner: no vague object names)
   'two-seat sofa': ('sofás de dois lugares', 'mp'),
@@ -208,7 +208,9 @@ const Map<String, N> brObjects = <String, N>{
   // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
   // standing up, "Every language"); "wide" until then. Agent draft.
   'bookcase': ('estante alta', 'f'),
-  'hedge': ('cerca viva', 'f'),
+  // AI cross-review 2026-12-12 (TODO 235): both models found the old name alike
+  // ("cerca" in "cerca viva"); "sebe", as Portugal already says.
+  'hedge': ('sebe', 'f'),
   'corner sofa': ('sofá de canto', 'm'),
   // agent draft 2026-12-11 (owner: no vague object names)
   'two-seat sofa': ('sofá de dois lugares', 'm'),
@@ -420,7 +422,9 @@ const Map<String, N> brObjects = <String, N>{
   'floor lamp': ('luminária de chão', 'f'),
   'reading lamp': ('abajur', 'm'),
   'candle': ('vela', 'f'),
-  'sleigh': ('trenó', 'm'),
+  // AI cross-review 2026-12-12 (TODO 235): both models found the old name alike
+  // ("trenó" in "trenó de madeira"); Portugal keeps "trenó".
+  'sleigh': ('carruagem de neve', 'f'),
   'sledge': ('trenozinho', 'm'),
   'workbench': ('bancada', 'f'),
   'stool': ('banquinho', 'm'),

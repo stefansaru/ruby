@@ -614,15 +614,17 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
   /// bound in words; "Nimeni nu era pe o căsuță vecină cu cea a altcuiva,
   /// nici măcar pe diagonală." until then). The hints say it too.
   String noTouchLine(CaseDef c, Mode mode) {
-    final (no, other) = christmas(c)
-        ? ('Niciun personaj', 'altui personaj')
+    // "a vreunei pisici", "a vreunui personaj" for the find (AI
+    // cross-review, 2026-12-12: "a cuiva" under "nu" and of cats).
+    final (no, other, any) = christmas(c)
+        ? ('Niciun personaj', 'altui personaj', 'vreunui personaj')
         : (cats(c, mode)
-              ? ('Nicio pisică', 'altei pisici')
-              : ('Nicio persoană', 'altei persoane'));
+              ? ('Nicio pisică', 'altei pisici', 'vreunei pisici')
+              : ('Nicio persoană', 'altei persoane', 'cuiva'));
     return '$no nu era pe o căsuță vecină cu cea a $other, '
         '**nici măcar pe diagonală**, iar '
         '${thingOf(findOf(c, mode)).noun.def} nu era pe o căsuță vecină cu '
-        'cea a cuiva.';
+        'cea a $any.';
   }
 
   @override

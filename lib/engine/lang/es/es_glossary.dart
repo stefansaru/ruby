@@ -299,7 +299,7 @@ mixin EsGlossary on WordingBase {
         // The find as a thing (the Grid card, item 310, 2026-12-11).
         .replaceAll('{thing}', switch (mode) {
           Mode.detective => 'el objeto perdido',
-          Mode.cat => 'el objeto escondido',
+          Mode.cat => 'lo que se escondió',
           Mode.christmas => 'el objeto perdido',
         })
         .replaceAll('{V}', v)
