@@ -1839,3 +1839,17 @@ in docs/History.md). Every item named here says what is left.
     different shade"; a one-square-tall room: "keep as is, draw object over the wall. The wall
     is behind the object" (refines R3: a wall above an object is behind it; the object is
     drawn over that wall).
+  - Owner: a wall at the top of a room (behind its objects) is covered by the objects; only
+    the low lip at a room's bottom, in front of them, covers objects.
+- Owner 2026-12-12: "We should deal with the books after the app is stable. Please mark this a
+  todo." The books (their cases, the copyright line "The cases match version {version} of the
+  app." proposed on branch worktree-agent-afd63e5ca703d806d) wait until the app is stable.
+- Owner 2026-12-12, review of review_pixellab.html: not OK: two-seat_sofa_lying v1;
+  long_sofa_lying v1, v2; long_sofa_standing v2; long_rug_lying v1; long_rug_standing v2;
+  kitchen_worktop_lying blank v2; kitchen_worktop_standing v1; volleyball_net_lying v2;
+  bus_standing v2; bush v2; pastry_case_lying, pastry_case_standing; plank_bridge_h,
+  footbridge_lying, footbridge_standing: no land drawn underneath, they stand on the land they
+  are placed on and span the river with their ends on the banks at the edges (as
+  plank_bridge_snow_h); dune: should have cacti; sales_counter_standing: "behind the counter
+  means on the right?" (moot: staff counters lie across only). The review page to become one
+  line per image set, a "not OK" tick per version (separate columns), only problems marked.
