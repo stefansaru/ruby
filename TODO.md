@@ -2073,3 +2073,13 @@ in docs/History.md). Every item named here says what is left.
 - Owner 2026-12-12: "go ahead with the findings please provide multiple choice questions":
   fix the 41 "to fix" findings of output/audit_2026-12-12/audit_report.md; the 40 "needs the
   owner" ones asked as multiple choice, the answers recorded here.
+  - Owner's answers (2026-12-12, multiple choice): English "at the Bus Stop", "on the Roofs", "on
+    the Landing" (fr "sur le Palier", it "sul Pianerottolo"), "on the Canal Side", "on the
+    Boulevard / Avenue", "at the Base Station", "at the Fire Circle" (forecourt, sand and market
+    keep "in"); the card line "People can be on it." (every language); the steps object renamed
+    "stairs" (steps stays the distance word); "Parcels" renamed "Parcels Office"; en-US
+    "cafeteria counter"; hints say "Statement:" not "Clue:"; "Column 4 downstairs"; joined
+    rules "X never goes in A or on B"; the case list drops the "N characters" count everywhere.
+    Translations: apply every proposed fix of the audit (es, ro, de, it, fr, pt-PT); the unclear
+    ones (pl "pan / pani" for elves and reindeer, de "auf dem Teich / See", pt-PT "na Plataforma
+    2") go to ChatGPT and Gemini and change only where both agree.
