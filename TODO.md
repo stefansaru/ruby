@@ -1875,3 +1875,7 @@ in docs/History.md). Every item named here says what is left.
     stands on it, the person rising and falling with its end; scarves (and looks) drawn alone on
     the head chart; and "try to identify the recurrent issues reported ... add them in the
     docs/ prompts as instructions in order to prevent reoccurring".
+  - The chair (owner, 2026-12-12): "Add the chair to a todo list for now. Leave it for next
+    release, not bravo." After bravo: bring back a "chair" kind drawn per room (kitchen, dining,
+    office, school, cafe, garden chair) as the partner of tables and desks (a data change; cases
+    remade; the stool stays its own kind).
