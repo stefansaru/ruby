@@ -2111,3 +2111,7 @@ in docs/History.md). Every item named here says what is left.
 - Owner 2026-12-12, on the surroundings mockup (output/scratch/more62/surroundings_city.png): "push
   the surroundings to next version charlie, they are too wide, should be like half a square or
   something". Surroundings: release charlie (not bravo); the band about half a square wide.
+  - Owner, same evening: the surroundings of output/scratch/more54/B_town_r2.png are "exactly what
+    i meant": a narrow band (about 0.4 of a square) continuing each edge square's own ground,
+    lightly dimmed, no fences or hedges on it, no black frame, the numbers on the paper outside.
+    Still release charlie.
