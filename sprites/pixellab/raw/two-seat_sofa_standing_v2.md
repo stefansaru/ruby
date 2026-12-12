@@ -7,7 +7,7 @@ group: object
 shows: "an olive two-seat sofa running down the picture, back on the left, a red throw"
 matches_name: yes
 canvas: 128x128
-object_box: 63x110
+object_box: 61x110
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["olive fabric sofa", "backrest on the left", "two seat cushions", arms, "red throw"]
+contains: ["olive two-seat sofa", "seat cushions", "arms"]
 contains_other_kinds: []
-issues: ["a red throw draped over the lower seat (prop)", "olive rather than green"]
+issues: ["olive rather than green (disputed and kept, fix round 7, 2026-12-12: a colour shade, not a rule fault)"]
 status: draft
 review: ""
 ---
 
 An olive-green two-seat sofa down a column, back on the left, two cushions and a red knitted throw over the lower seat and arm.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the red throw draped over the lower seat; plain seat cushions; keep the sofa exactly as it is"); the rest of the drawing kept. The old picture is replaced/two-seat_sofa_standing_v2_r7.png.

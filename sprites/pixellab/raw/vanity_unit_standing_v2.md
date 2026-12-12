@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["two white basins with taps", "cream top", "white cupboards"]
+contains: ["white vanity unit", "one basin and tap", "white cupboard doors"]
 contains_other_kinds: []
-issues: ["two basins where the prompt asks for one (wrong count)", "no mirror"]
+issues: ["no mirror (disputed and kept, fix round 7, 2026-12-12: in the front-on 3/4 camera a mirror on a unit running down a column would stand along its side and be seen edge-on)"]
 status: draft
 review: ""
 ---
 
 A white vanity down a column with two basins and chrome taps on a cream top and white cupboard doors on its bottom end.
+
+Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("only one basin: replace the lower basin and its tap with plain countertop, keep the upper basin; keep the vanity unit exactly as it is"); the rest of the drawing kept. The old picture is replaced/vanity_unit_standing_v2_r7.png.
