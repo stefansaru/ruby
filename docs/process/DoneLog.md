@@ -2817,3 +2817,21 @@ after; the flame's light 0.84 to 1.10 and its frames 80 to 240 ms, always anothe
 `test/explore/review2_render.dart` takes `christmas-<level>:<n>`, `cat-<level>:<n>` and
 `RUBY_SWAP`. Left: the snail's body colours (art), the owner's ruling on tops for narrow
 counters.
+## The app codes in the books checked against the code list (2026-12-11, night; TODO 270 (b))
+
+- **Owner (Batch 5, the books):** "yes, print the App code on each book case's heading
+  line (right-aligned, and with the solution) and check it against the code list." The
+  printing was already there (heading line since 2026-12-09, over the solution since
+  2026-12-10); new is the check. `tool/book_html_check.py` (`code_list`, `check_codes`)
+  reads every code back from each case's heading page and each solutions page of the PDF
+  and holds it, in order, to `lib/data/books/book_codes.json`: the newest edition of the
+  book's volume, its appearances by case number and the slot each code names. A missing
+  code, another code, a case the list lacks or a code of another slot fails the run.
+  `tool/make_book.py` says which cases each page prints (`Book.coded`) and runs the check
+  on every PDF; the run prints "app codes: 240 printed for 240 case places".
+- **What it found:** the code list's case numbers, from 2026-12-10, no longer follow the
+  page order of the current packs and words (and a build with English alone has another
+  order again). Numbered afresh in the worktree, the three English KDP A4 books passed;
+  the renumbering was not committed (book work waits for the app's design; the owner says
+  when). Pages of two cases per book and the PDFs in `output/scratch/more39/`; the
+  published books were not rebuilt. docs/features/Books.md and BookCodes.md.

@@ -97,6 +97,15 @@ and draw codes closer than 3 apart, and a clean merge would not show it. There i
 - **Gate 4** (`tool/check_cases.dart`, CI): the database sound, the Dart file its own,
   every printed place a case of the packs, the slot its code records (`bookProblems`). The
   CI checkout fetches two commits for the test above.
+- **The printed books** (`tool/book_html_check.py`, `check_codes`, run on every PDF
+  `tool/make_book.py` prints; owner, 2026-12-11, TODO 270 (b): "yes, print the App code
+  on each book case's heading line (right-aligned, and with the solution) and check it
+  against the code list"): the text of each case's heading page and of each solutions
+  page is read back from the PDF, and the codes found there must be, in order, those
+  `appearances` gives the cases printed there (the newest edition of the book's volume,
+  by case number), each code the one `codes` gives that case's slot. A missing or other
+  code fails the run. *Why:* the PDF is the thing sold; the check reads what it prints,
+  not what was meant to be printed.
 - **The cases themselves** are held to every rule of the day as cases of their packs
   (`checkShipped`, GEN-085). Until 2026-12-11 a frozen sweep held the frozen texts to the
   engine only (hash, parse, one solution, the logic solver).
@@ -163,7 +172,10 @@ it. A case from older packs gets none, and the run names it and says to take the
 from the packs again (`tool/make_book_cases.dart`) or to number the book. The line
 `appCode` ("App code {code}") is in `words.lines`. The book maker prints the code
 right-aligned on the case's heading line (rulings of 2026-12-09, B8) and over the solution
-("Case 35 · page 62 · App code 840-339", TODO 297, 2026-12-10). The tip `stuckCode`
+("Case 35 · page 62 · App code 840-339", TODO 297, 2026-12-10). Since 2026-12-11 every
+printed code is checked against the code list ("The checks", above; owner, TODO 270
+(b): "yes, print the App code on each book case's heading line (right-aligned, and with
+the solution) and check it against the code list"). The tip `stuckCode`
 ("Stuck? In the game, open the Book door ...") of 2026-12-09 gave way on 2026-12-10 to
 `stuckApp`, which names the app's hint and the website (owner, TODO 296; docs/History.md).
 

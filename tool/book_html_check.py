@@ -7,10 +7,15 @@ size; nothing (text, picture, drawing) lies outside the margins of its side,
 the page number included, only the band at the top of a page reaching up
 into the top margin to its own limit; every face is embedded and
 is one of the game's four; every grid to solve on has squares of at least
-the given millimetres.
+the given millimetres. And every app code the book prints, on a case's
+heading line and with its solution, is the one the code list
+(lib/data/books/book_codes.json) gives that case: `check_codes` (owner,
+2026-12-11, TODO 270 (b)).
 """
 
+import json
 import os
+import re
 
 from PIL import Image
 
@@ -128,6 +133,70 @@ def check_pdf(pdf, pages, geometry, least):
             'p%d %.1f mm' % (n, s) for s, n in sorted(set(smallest),
                                                      key=lambda x: x[1])))
     return problems, notes
+
+
+# A printed app code, "482-913" (GEN-082): six digits, a hyphen in the middle.
+CODE = re.compile(r'(?<![0-9])([0-9]{3})[-\u2010\u2011]([0-9]{3})(?![0-9])')
+
+
+def code_list(path, volume):
+    """The newest edition of [volume] in the code list at [path] and its
+    cases as {number: (code, slot id)}, from the list's appearances and
+    codes (docs/features/BookCodes.md). (None, {}) when the list holds no
+    edition of the volume."""
+    with open(path, encoding='utf-8') as f:
+        data = json.load(f)
+    editions = [b['edition'] for b in data['books'] if b['volume'] == volume]
+    if not editions:
+        return None, {}
+    edition = max(editions)
+    slot = {c['code']: c['id'] for c in data['codes']}
+    return edition, {a['case']: (a['code'], slot.get(a['code']))
+                     for a in data['appearances']
+                     if a['volume'] == volume and a['edition'] == edition}
+
+
+def check_codes(pdf, pages, listed, edition):
+    """Problems and notes of the app codes [pdf] prints. [pages] says, for
+    each page in order, the cases whose code it prints as (number, slot
+    id) in reading order (`cases`); [listed] is `code_list`'s. A page must
+    print exactly the codes the list gives its cases, in that order, and
+    the list must give each code to the slot printed there: a code missing,
+    another code, a case the list does not hold or a code of another slot
+    are all problems."""
+    import fitz
+    doc = fitz.open(pdf)
+    problems, printed, cases = [], 0, 0
+    if edition is None:
+        problems.append('the code list holds no edition of this volume')
+    for page, meta in zip(doc, pages):
+        want = meta.get('cases') or []
+        if not want:
+            continue
+        n = meta['n']
+        got = [a + b for a, b in CODE.findall(page.get_text(sort=True))]
+        expected = []
+        for number, slot in want:
+            cases += 1
+            if number not in listed:
+                problems.append('page %d: case %d is not in the code list'
+                                % (n, number))
+                continue
+            code, owner = listed[number]
+            if owner != slot:
+                problems.append('page %d: case %d is %s, the code list gives '
+                                'its code %s to %s' % (n, number, slot, code,
+                                                       owner))
+            expected.append(code)
+        if got != expected:
+            problems.append('page %d: prints the codes %s, the code list says '
+                            '%s' % (n, ', '.join(got) or 'none',
+                                    ', '.join(expected) or 'none'))
+        printed += len(got)
+    doc.close()
+    note = 'app codes: %d printed for %d case places, checked against the ' \
+        'code list (edition %s)' % (printed, cases, edition)
+    return problems, [note]
 
 
 def contact_sheet(pdf, pages, folder, sheet, dpi=110, small=48):
