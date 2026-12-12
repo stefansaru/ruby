@@ -4,13 +4,13 @@ id: serving_counter_standing
 variant: v1
 kind: serving counter
 group: object
-shows: "a steel canteen counter with trays of pasta, stew, peas and chips under a glass guard, cutlery pots and side units"
+shows: a straight steel serving counter down the column with a row of food trays (soups and stews) behind a glass sneeze guard
 matches_name: yes
 canvas: 128x128
-object_box: 84x123
+object_box: 62x114
 squares: 2
 orientation: standing
-front_on: no
+front_on: yes
 modes: [detective, cats, christmas]
 periods: [today]
 places: [school, school_xmas]
@@ -23,13 +23,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "no (surface kind; this is the dressed variant, a blank one exists)"
-contains: [steel counter, glass guard, "food trays (pasta, stew, peas, chips)", cutlery pots, side units]
+contains: [steel counter, glass sneeze guard, food trays]
 contains_other_kinds: []
-issues: ["an angled assemblage, not a straight counter running down the column (8b fault 4)", touches the top edge of the canvas (cut)]
+issues: ["the right edge slants out a little (slight perspective, minor)"]
 status: draft
 review: ""
 prompt: "canteen serving counter: stainless steel with trays of food under a glass sneeze guard, standing down a column: seen from its short end, the long top a strip running up the picture, the front panel along the LEFT side, the staff side on the right left open with room for a person, two squares long"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-Steel units with four trays of food (pasta, stew, peas, chips) under a glass hood, a pot of cutlery at the upper right, a tray rail on the left and cabinets. Busy and angled; the top touches the canvas edge.
+One straight stainless steel canteen counter seen from above, running down the column with its short end at the bottom, a row of food trays (soups and stews) on its top behind a glass guard along the left edge. Whole inside the canvas. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

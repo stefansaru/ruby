@@ -4,13 +4,13 @@ id: corner_sofa_nw
 variant: v1
 kind: corner sofa
 group: object
-shows: "an L-shaped grey-blue corner sofa, top arm across and right arm down: bottom-left quarter empty (an sw shape)"
-matches_name: no
+shows: "a grey-blue L-shaped corner sofa, arms down the right and along the bottom, the top-left quarter empty"
+matches_name: yes
 canvas: 128x128
-object_box: 112x92
+object_box: 103x102
 squares: corner
 orientation: nw
-front_on: yes
+front_on: no
 modes: [detective, cats, christmas]
 periods: [today]
 places: [home, hotel, hotel_vintage, home_cat, flats, cabin, workshop, village, ski, frozenlake, grandma]
@@ -22,12 +22,12 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [grey-blue seat cushions, back along top and right, cream and mustard cushions, orange knitted throw on the left arm, dark feet]
+contains: [L sofa, square seat cushions]
 contains_other_kinds: []
-issues: 
+issues: ["made by turning a new se drawing a quarter turn (PixelLab drew the se shape in three tries): its faces point right and its light falls from the lower left; owner to judge"]
   - "wrong facing: the empty quarter is bottom-left (sw), not top-left (nw); the source corner_sofa_ne_v1 it mirrors has its empty quarter bottom-right"
 status: draft
 review: "owner 2026-12-12 (review_2.txt): corner_sofa_nw -> not OK: v2 (please remove the cat, the rest is good. this is because we have cat-themed stuff going on)"
 ---
 
-An L-shaped grey-blue corner sofa: the top arm runs across and the right arm runs down, so the empty quarter is the bottom-left, not the top-left that nw names. Cream and mustard cushions, an orange knitted throw over the left end.
+The left-right mirror of corner_sofa_ne_v1: a grey-blue corner sofa, one arm down the right side, one along the bottom, the top-left quarter empty (the nw turn). Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

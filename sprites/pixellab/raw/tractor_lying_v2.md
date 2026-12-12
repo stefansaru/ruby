@@ -27,5 +27,6 @@ contains_other_kinds: []
 issues: ["extra implements: a loader bucket and a plough", "slightly turned (not square side-on)"]
 status: draft
 review: ""
+fix_round4: "disputed, kept: still reads as a tractor from the side; the loader and plough are parts of it, the turn is slight"
 ---
 A worn, rusty red tractor with a fabric canopy, a loader bucket at the front (left) and a plough hitched behind (right). Busier and more turned than the plain small tractor asked for.

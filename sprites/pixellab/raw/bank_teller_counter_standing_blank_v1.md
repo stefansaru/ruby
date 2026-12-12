@@ -4,13 +4,13 @@ id: bank_teller_counter_standing
 variant: blank_v1
 kind: bank teller counter
 group: object
-shows: "a long dark wood counter seen at an angle, a brass-framed glass screen rising at its far end"
+shows: "a dark brown wooden bank counter lying down the column, a brass-framed glass screen along its left edge, the staff side open on the right"
 matches_name: yes
 canvas: 128x128
-object_box: 68x120
+object_box: 60x116
 squares: 2
 orientation: standing
-front_on: no
+front_on: yes
 modes: [detective, cats]
 periods: [today]
 places: [city]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: yes   # a surface kind; this is the blank variant
-contains: [dark wood counter, brass-framed glass screen, cabinet panels]
+contains: [wooden counter, brass-framed glass screen, open staff side]
 contains_other_kinds: []
-issues: ["drawn at an angle: a slanted three-quarter view, a trapezoid, not a straight strip down the column (fault 4)", the glass screen touches the top edge of the canvas]
+issues: []
 status: draft
 review: "owner 2026-12-12 (review 2): bank_teller_counter_standing -> not OK: v2 (pelase remove stool on v2)"
 ---
 
-A dark polished wood counter running away from the viewer at a slant, its top a skewed parallelogram, open shelving and a panelled door at the near end, and a brass-framed glass screen at the far end leaning up to the top edge. Blank top. Not straight front-on.
+An old bank teller counter in dark brown wood seen from above, running down the column with its short end at the bottom: a brass-framed glass screen stands along its left edge, the top bare, and the staff side on the right is a dark open recess. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

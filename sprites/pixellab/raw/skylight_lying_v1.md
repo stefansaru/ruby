@@ -4,13 +4,13 @@ id: skylight_lying
 variant: v1
 kind: skylight
 group: object
-shows: "a three-pane skylight in red clay roof tiles, drawn as a trapezoid"
+shows: "a flat rectangular skylight of glass panes in a wooden frame, wider than tall"
 matches_name: yes
 canvas: 128x128
-object_box: 116x81
+object_box: 105x87
 squares: 2
 orientation: lying
-front_on: no
+front_on: yes
 modes: [cats]
 periods: [today]
 places: [rooftops]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: no
 blank_top: no
-contains: [three glass panes, wooden frame, red roof tiles]
+contains: [wooden frame, glass panes]
 contains_other_kinds: []
-issues: ["a trapezoid in perspective (narrower at the top), not flat from above (fault 4)", roof tiles drawn round it]
+issues: []
 status: draft
 review: ""
 ---
 
-A three-pane glass skylight in a wooden frame set in red clay roof tiles, the whole shape a trapezoid narrowing toward the top, as if seen at a slant.
+A roof skylight seen flat from above: a rectangular wooden frame of glass panes with a light reflection, wider than tall, square corners, nothing round it (no roof tiles). Could be read as a window lying flat. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

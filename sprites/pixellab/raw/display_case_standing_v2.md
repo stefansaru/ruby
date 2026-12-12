@@ -4,13 +4,13 @@ id: display_case_standing
 variant: v2
 kind: display case
 group: object
-shows: "a glass display case on a dark wood table stand with one green jewel on a navy cushion"
+shows: a long low glass display case on a wooden base down the column with a blue jewel on dark velvet
 matches_name: yes
 canvas: 128x128
-object_box: 63x114
+object_box: 44x111
 squares: "2"
 orientation: standing
-front_on: no
+front_on: yes
 modes: ["detective"]
 periods: ["today"]
 places: ["museum"]
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["glass case with dark corner fittings", "navy cushion", "green jewel", "dark red wood stand with a lower shelf"]
+contains: [glass case, wooden base, one jewel]
 contains_other_kinds: []
-issues: ["drawn as an upright one-square case on legs, not running down two squares (fault 4)"]
+issues: ["narrows a little toward the top (slight perspective, minor)"]
 status: draft
 review: ""
 ---
-A glass case with dark metal corners on a dark red table stand with turned legs and a lower shelf, a green gem on a navy cushion inside. The glass shows the background through it, which is right for glass. Not drawn as a long standing case.
+
+A long museum display case seen from above running down the column: a glass top over a blue jewel on dark velvet, on a wooden base whose short end shows at the bottom. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

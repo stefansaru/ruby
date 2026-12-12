@@ -30,6 +30,7 @@ status: draft
 review: ""
 prompt: "red modern locomotive front: a sloped nose with a big windscreen and two headlights, heading up, away from the viewer: the roof and the nose's top seen from behind and above, the cab end at the bottom"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
+fix_round4: "disputed, kept: it runs up the picture like every other n and s nose (vintage, storybook, s); whether n must lie across 128x64 is the owner's call"
 ---
 
 A red locomotive body seen from above, its sloped windscreen at the top end, roof vents and a folded pantograph along the middle and a cab end with a door at the bottom. Drawn down a column instead of across the engine's front line.

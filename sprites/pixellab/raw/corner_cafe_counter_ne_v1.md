@@ -4,10 +4,10 @@ id: corner_cafe_counter_ne
 variant: v1
 kind: corner cafe counter
 group: object
-shows: "a dark wood L cafe counter crowded with a cake dome, an espresso machine, a grinder, cups, bags and a card machine"
+shows: "an L-shaped dark wood cafe counter with one coffee machine, the top-right quarter empty"
 matches_name: yes
 canvas: 128x128
-object_box: 112x110
+object_box: 96x102
 squares: corner
 orientation: ne
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: "yes (a surface kind), not the blank variant"
-contains: [L-shaped counter, cake dome on a stand, espresso machine, coffee grinder, cups, coffee bags, card machine, raised back section]
-contains_other_kinds: [cake stand]
-issues: [props crowding the top (fault 3), a glass cake dome on a stand (cake stand kind; the dome asked by the prompt), a raised back section juts into the empty quarter]
+contains: [L-shaped counter, panelled front, coffee machine]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
 
-A dark wood L counter with a raised back section that juts into the top-right quarter over a dark recess. Its top carries a glass cake dome on a stand, a coffee machine, a grinder, cups, coffee bags and a card terminal: far more than the one telling part.
+An L-shaped café counter in dark wood: one arm runs down the left side with a single coffee machine at its top end, the other runs along the bottom with a panelled front, the top-right quarter empty (the ne turn). No cake dome, jars or cups. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

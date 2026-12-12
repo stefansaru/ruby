@@ -4,13 +4,13 @@ id: display_case_standing
 variant: v1
 kind: display case
 group: object
-shows: "a glass display case on a pale wooden pedestal with one orange jewel on a purple cushion"
+shows: a long low glass display case on a wooden base down the column with a red jewel on brown velvet
 matches_name: yes
 canvas: 128x128
-object_box: 62x114
+object_box: 44x110
 squares: "2"
 orientation: standing
-front_on: no
+front_on: yes
 modes: ["detective"]
 periods: ["today"]
 places: ["museum"]
@@ -22,10 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["glass case", "purple cushion", "orange jewel", "pale wood pedestal"]
+contains: [glass case, wooden base, one jewel]
 contains_other_kinds: []
-issues: ["drawn as an upright pedestal (a tower), not a long case running down two squares (fault 4)"]
+issues: ["narrows a little toward the top (slight perspective, minor)"]
 status: draft
 review: ""
 ---
-A glass box on a pale wooden pedestal holds a single orange-amber gem on a purple cushion. It is a one-square pedestal case seen from the front, not a long case running down the column as 'standing' asks.
+
+A long museum display case seen from above running down the column: a glass top over a red jewel on brown velvet, on a wooden base whose short end shows at the bottom. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.

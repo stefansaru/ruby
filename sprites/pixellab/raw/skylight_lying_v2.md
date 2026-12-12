@@ -4,13 +4,13 @@ id: skylight_lying
 variant: v2
 kind: skylight
 group: object
-shows: "a two-pane skylight in dark slate, drawn as a trapezoid"
+shows: "a flat rectangular skylight of glass panes in a wooden frame, wider than tall"
 matches_name: yes
 canvas: 128x128
-object_box: 116x80
+object_box: 88x60
 squares: 2
 orientation: lying
-front_on: no
+front_on: yes
 modes: [cats]
 periods: [today]
 places: [rooftops]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: no
 blank_top: no
-contains: [two glass panes, iron frame, slate surround]
+contains: [wooden frame, glass panes]
 contains_other_kinds: []
-issues: [a trapezoid in perspective (fault 4), slates drawn round it]
+issues: []
 status: draft
 review: ""
 ---
 
-A two-pane skylight with a dark iron frame and curled corners, set in blue-grey slate, the outline a trapezoid narrower at the top.
+A roof skylight seen flat from above: a rectangular wooden frame of glass panes with a light reflection, wider than tall, square corners, nothing round it (no roof tiles). Could be read as a window lying flat. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
