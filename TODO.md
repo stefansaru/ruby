@@ -2056,3 +2056,4 @@ in docs/History.md). Every item named here says what is left.
   Room is drawn under the wall behind it; per the ruling, an object at the top of its room is drawn
   OVER the wall behind it (only a room's bottom lip covers objects). Specify, implement, test.
   Then: "go ahead with the gameplay audit. Look for the kind of things we found and fixed today".
+  - Borders code (owner): after the audit and its fixes. The pieces in sprites/pixellab/borders/ need fixing first (strips too tall, castle openings too wide, railings without posts).
