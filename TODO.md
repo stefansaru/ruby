@@ -1891,3 +1891,10 @@ in docs/History.md). Every item named here says what is left.
   change; Cats cases remade; the books wait). And each image's description .md carries metadata:
   compatible places, periods, issues, the objects it contains, animated or not, light or not,
   casts a shadow or not, and the like.
+  - Second-review looks/tops/animations done (sprites/pixellab/preview/review2_looks_anims.png):
+    scarves alone on the head chart; chess set replaced (cards, a board game box); lantern and
+    candle tops flicker; the salt-and-pepper top drawn as coffees with steam; water waves v2;
+    seesaw tilt frames (anim/seesaw_ends.json); the ski lift sways (no cable in the drawing).
+    Found: none of the 38 hats and glasses fits the head chart (they fill the canvas): all to
+    refit like the scarves. For the code later: top_lantern and top_narrow_candle into the light
+    kinds; rename top_narrow_salt_pepper to top_narrow_coffees; lift a person on a seesaw end.
