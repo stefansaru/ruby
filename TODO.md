@@ -2148,6 +2148,13 @@ in docs/History.md). Every item named here says what is left.
   and robustness pass (stage 5). Cut: after the owner's phone check, on his word: tag bravo
   (1.1.0+2), the Play bundle; the books later. Surroundings, History mode, the chair and the pedal
   boat, the fifteen languages: after bravo.
+  - [x] **Done 2026-12-13, night (worktree agent), the second UI audit and its safe fixes:**
+    about an hour on the emulator (release APK of f11bf34d), no crash; fixed: the east train
+    noses (the PixelLab ones headed down the board; the hand-drawn ones back), the kitchen
+    corner counter's navy se/sw turns recoloured to the ne browns, no kind top twice on one
+    counter (two tills, two bells), a long thing at a room's top stops under the wall on every
+    square once one is kept clear. Eight questions for the owner (multiple choice) in
+    `output/audit_2026-12-13/report.md`; docs/Art.md 17, DoneLog. To see on the phone.
 - **Filters and Recent (owner, same night):** "Add a filter in each window of the mode (detective
   mode, cat mode, christmas mode) that shows a filter icon in the same style as the rest of our UI.
   Please allow filtering by location, difficulty and size. Add a button "Hide grids" that hides
