@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/objects.dart';
 import 'package:ruby/gen/gen_check.dart';
 
 void main() {
@@ -86,5 +87,84 @@ solution A=1:1:1 V=1:2:4
       uprightFence(parseCase(standing)),
       contains('a volleyball net stands up'),
     );
+  });
+
+  test('GEN-046 a waterfall is one square or two lying across: both are in '
+      'the packs, none stands (owner, 2026-12-12: "Make a wider waterfall '
+      'too if possible")', () {
+    final all = <String>[
+      for (final p in casePacks.values) ...p,
+      ...catPackCases,
+      ...christmasPackCases,
+    ];
+    expect(acrossOnly, contains('waterfall'));
+    final sizes = <int, int>{};
+    for (final text in all) {
+      final c = parseCase(text);
+      for (final group in objectsOf(c)) {
+        if (c.kinds[c.cells[group.first].kind].name != 'waterfall') continue;
+        sizes[group.length] = (sizes[group.length] ?? 0) + 1;
+        final row = c.cells[group.first].row;
+        expect(
+          group.every((int x) => c.cells[x].row == row),
+          isTrue,
+          reason: c.id,
+        );
+      }
+    }
+    expect(sizes.keys.toSet(), <int>{1, 2});
+
+    const standing = '''
+case x
+title X
+setting park
+area P Pond
+area L Lawn
+kind w block waterfall
+kind r block rock
+grid Park 4 4
+P.. Pw1 P.. P..
+P.. Pw1 P.. P..
+L.. L.. L.. L..
+L.. L.. L.. L..
+person A Anna f
+silent V Vera f
+clue A is in P
+solution A=1:1:1 V=1:2:3
+''';
+    expect(
+      uprightFence(parseCase(standing)),
+      contains('a waterfall stands up'),
+    );
+  });
+
+  test('GEN-046 GEN-099 no straight counter where staff stand stands down a '
+      'column in any pack, they still lie across, and the corner cafe counter '
+      'keeps its L (owner, 2026-12-12)', () {
+    final straight = behindKinds.difference(<String>{'corner cafe counter'});
+    expect(straight, hasLength(6));
+    expect(acrossOnly.containsAll(straight), isTrue);
+    expect(acrossOnly, isNot(contains('corner cafe counter')));
+    final all = <String>[
+      for (final p in casePacks.values) ...p,
+      ...catPackCases,
+      ...christmasPackCases,
+    ];
+    var across = 0;
+    for (final text in all) {
+      final c = parseCase(text);
+      for (final group in objectsOf(c)) {
+        final name = c.kinds[c.cells[group.first].kind].name;
+        if (!straight.contains(name)) continue;
+        final row = c.cells[group.first].row;
+        expect(
+          group.every((int x) => c.cells[x].row == row),
+          isTrue,
+          reason: '${c.id} $name',
+        );
+        across++;
+      }
+    }
+    expect(across, greaterThan(100));
   });
 }

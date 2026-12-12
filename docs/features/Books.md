@@ -39,6 +39,24 @@ proof of the key pages the owner ruled on its design the same evening ("The owne
 rulings on the proof"), and every book of every language is made this way since. What
 the Word layout did is in docs/History.md (2026-12-08, "The books leave Word").
 
+## The books match the app (owner, 2026-12-12)
+
+**The books match the app.** A book prints the cases of the app's packs as they are (GEN-085:
+the book tool takes them from the packs and never makes its own), so a book is made from the
+same commit as an app release, after it: the app is released first, then its books, and each
+book names the app version it matches. *Why:* the owner, 2026-12-12: "the books must match
+the app. When the app is released, the books get released afterwards, and should reference
+the compatible app version at the time of their release." A reader who types a book's app
+code or looks for a book case in the app must find the same grid; a regeneration between the
+two would change it.
+
+**The copyright page prints the version** since 2026-12-12: under the edition line, "The cases
+match version {version} of the app." (`BookLine.appVersion`, PROPOSED COPY; the other nine
+languages agent drafts read by nobody fluent), with `{version}` the version of `pubspec.yaml`
+without its build number (`app_version` in `tool/make_book.py`; 1.1.0 today). Until then no
+book named the app's version. The step in the release workflow is TODO's (docs/process/
+Releases.md, "Books after the app").
+
 ## Doors and windows beside the objects (owner, 2026-12-11)
 
 "The doors and windows should be explained in the books as objects too" (the second phone

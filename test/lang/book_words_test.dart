@@ -40,6 +40,8 @@ const Map<String, List<String>> rendererMarks = <String, List<String>>{
   'bookLine stuckApp': <String>['{page}'],
   'bookLine firstEdition': <String>['{year}'],
   'bookLine rights': <String>['{year}'],
+  // The app version the book matches (owner, 2026-12-12).
+  'bookLine appVersion': <String>['{version}'],
 };
 
 void main() {
@@ -149,6 +151,13 @@ void main() {
       );
       expect(
         '{year}'.allMatches(w.bookLine(BookLine.firstEdition)),
+        hasLength(1),
+        reason: reason,
+      );
+      // The app version the book matches has its one place (owner,
+      // 2026-12-12: "the books must match the app").
+      expect(
+        '{version}'.allMatches(w.bookLine(BookLine.appVersion)),
         hasLength(1),
         reason: reason,
       );

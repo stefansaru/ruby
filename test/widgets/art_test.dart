@@ -79,6 +79,14 @@ const Set<String> awaited = <String>{};
 // (Both corners arrived on the night of 2026-12-01.)
 const Set<String> awaitedCorners = <String>{};
 
+/// The names whose first shape is one square and whose second is long
+/// (GEN-046 as amended on 2026-12-12) and whose long drawing is not in
+/// assets yet (`wide/waterfall_h1.png`): until it arrives the grid lays the
+/// one-square drawing over the long object's squares (`Art.long`). The
+/// owner's PixelLab drafts of the two-square waterfall wait for the OK
+/// (sprites/pixellab/). Take a name out when its drawing arrives.
+const Set<String> awaitedLong = <String>{'waterfall'};
+
 /// The lost things without a drawing: none since the toy drum, which took
 /// the reindeer's place on the evening of 2026-12-01, was cut that night
 /// (sheet `christmas_lost_2`). One that is asked for and not cut yet goes
@@ -113,6 +121,15 @@ void main() {
           !awaited.contains(k.name),
           reason: '${s.id}: ${k.name}',
         );
+        // A long second shape of a one-square name has its drawing, or is
+        // awaited.
+        if (!k.wide && k.stretches) {
+          expect(
+            exists('wide/${artName(k.name)}_h1'),
+            !awaitedLong.contains(k.name),
+            reason: '${k.name}_h1',
+          );
+        }
         if (!k.wide || awaited.contains(k.name)) continue;
         // A drawn long object has its first drawing under a way's name
         // too: lying across, or with its empty quarter top right.
@@ -134,6 +151,7 @@ void main() {
       }
     }
     expect(seen, containsAll(awaitedCorners));
+    expect(seen, containsAll(awaitedLong));
     // Nothing is awaited that no place has.
     expect(seen, containsAll(awaited));
     expect(drawn('objects', 'door'), isTrue);
@@ -164,6 +182,15 @@ void main() {
     expect(art.long('corner sofa', Lie.sw, 0), isNotNull);
     expect(cornerFirst('corner sofa'), isTrue);
     expect(cornerFirst('fence'), isFalse);
+    // A two-square waterfall (GEN-046 as amended on 2026-12-12) lies across
+    // with its one-square drawing until its long one arrives; it never
+    // stands.
+    for (final name in awaitedLong) {
+      final across = art.long(name, Lie.h, 0);
+      expect(across?.name, 'objects/${artName(name)}', reason: name);
+      expect(across?.turns, 0, reason: name);
+      expect(art.long(name, Lie.v, 0), isNull, reason: name);
+    }
   });
 
   test('pubspec.yaml ships every folder of drawings', () {

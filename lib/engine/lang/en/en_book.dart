@@ -92,6 +92,9 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
     // The copyright page (owner, 2026-12-10, TODO 298). PROPOSED COPY,
     // read by ChatGPT and Gemini (output/translation/ai/copyright_review_*).
     BookLine.firstEdition => 'First edition, {year}',
+    // The app version the book matches (owner, 2026-12-12: "the books must
+    // match the app"; docs/features/Books.md). PROPOSED COPY.
+    BookLine.appVersion => 'The cases match version {version} of the app.',
     BookLine.rights => '© {year} Jini Solutions. All rights reserved.',
     BookLine.noCopy =>
       'Except as permitted by law, no part of this book may be reproduced, '

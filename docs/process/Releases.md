@@ -32,6 +32,12 @@ appbundle --release`, copy the `.aab` to `output/play/ruby-<version>+<build>.aab
 the copied key.properties and remove the worktree. Done this way for alpha on 2026-12-07,
 while agents were changing the main tree.
 
+**Books after the app** (owner, 2026-12-12: "the books must match the app. When the app is
+released, the books get released afterwards, and should reference the compatible app version
+at the time of their release"): the books of a release are made from the same tagged commit
+as its bundle, after it, so their cases are the app's and their copyright page prints its
+version (docs/features/Books.md, "The books match the app"). Not yet a scripted step (TODO).
+
 **How the phone's APK is made:** `tool/build_release.ps1` since 2026-12-10 (TODO 52): the
 release APK with the release key and `adb install -r` on the one connected device
 ([Building.md](Building.md), "The build scripts").

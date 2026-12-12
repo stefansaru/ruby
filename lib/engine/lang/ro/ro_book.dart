@@ -97,6 +97,9 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
     // The copyright page (owner, 2026-12-10, TODO 298). Agent draft, read
     // by nobody fluent; the font and holder names stay as in English.
     BookLine.firstEdition => 'Prima ediție, {year}',
+    // Agent draft (2026-12-12), read by nobody fluent.
+    BookLine.appVersion =>
+      'Cazurile corespund versiunii {version} a aplicației.',
     BookLine.rights => '© {year} Jini Solutions. Toate drepturile rezervate.',
     BookLine.noCopy =>
       'Cu excepția cazurilor permise de lege, nicio parte a acestei cărți nu '

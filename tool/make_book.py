@@ -321,6 +321,22 @@ WEBSITE = 'jini.solutions/ruby'
 # place of {year} in its lines; the first edition's.
 YEAR = 2026
 
+
+def app_version(pubspec=None):
+    """The version of the app whose cases the book prints, from
+    pubspec.yaml ("1.1.0+2" gives "1.1.0": the build number is the store's
+    own). Owner, 2026-12-12: "the books must match the app. When the app is
+    released, the books get released afterwards, and should reference the
+    compatible app version at the time of their release"
+    (docs/features/Books.md). The copyright page prints it."""
+    path = pubspec or os.path.join(ROOT, 'pubspec.yaml')
+    with open(path, encoding='utf-8') as f:
+        for line in f:
+            m = re.match(r'version:\s*([^\s+#]+)', line)
+            if m:
+                return m.group(1)
+    raise SystemExit('no version in %s' % path)
+
 PAGE_MARK = '{page}'
 BLANK = ('data:image/gif;base64,'
          'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7')
@@ -932,7 +948,8 @@ class Book:
         holder "Jini Solutions" by the owner's ruling; the lines read by
         ChatGPT and Gemini the same day): the book's name and edition, the
         copyright line, the rights, on a download the personal-use licence,
-        and the website. The engine's note, the faces' credit and the
+        and the website; since 2026-12-12 the app version the book matches,
+        under the edition (owner: "the books must match the app"). The engine's note, the faces' credit and the
         publisher line stood between the licence and the website for one
         batch; the owner struck them the same day (TODO 301). No band, no
         page number, as the title page; the lines low on the page, as a
@@ -943,10 +960,16 @@ class Book:
         if self.target == 'etsy':
             # The download, not the paperback.
             lines.append(self.lines['pdfLicence'])
-        body = ('<div class="name">%s</div><div class="edition">%s</div>%s'
+        # The app version the book matches (owner, 2026-12-12), under the
+        # edition.
+        version = self.lines['appVersion'].replace('{version}',
+                                                   app_version())
+        body = ('<div class="name">%s</div><div class="edition">%s</div>'
+                '<div class="version">%s</div>%s'
                 '<div class="web">%s</div>' % (
                     esc(self.name()),
                     esc(self.lines['firstEdition'].replace('{year}', year)),
+                    esc(version),
                     ''.join('<p>%s</p>' % linked(l) for l in lines),
                     linked(WEBSITE)))
         return self.section(n, 'copyright', body, head=False)

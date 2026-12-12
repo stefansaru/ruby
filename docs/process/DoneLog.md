@@ -3028,3 +3028,29 @@ fix was one live audio engine. Owner: "yes, switch the sounds to flutter_soloud 
   category, every effect warmed, the output kept awake and let go),
   `sound_pacing_test.dart` (the `wavLength` test gone), `test/screens/licences_test.dart`.
   A release APK built; not installed.
+
+## The two-square waterfall, the counters across only, the books name the app (2026-12-12)
+
+Owner, 2026-12-12: the waterfall keeps one square and gets a wider shape ("Make a wider
+waterfall too if possible"; the books may change: "Let the books change"); on a mockup, the
+straight staff counters lie only across; and a standing rule, "the books must match the app".
+
+- **Data:** the waterfall `also: Shape.two` in the Forest's Lake and the Park's Pond (so in
+  Cats mode too) and in `acrossOnly`; the shop, sales and bar counters, the bank teller
+  counter, the reception desk and the coffee bar in `acrossOnly` (the corner cafe counter
+  keeps its L). `KindSpec.stretches` (a one-square first shape with a long second); the
+  generator lays such a name by its shapes, one square being one of its ways
+  (`_lies[Shape.one]`).
+- **View:** no new art. A two-square waterfall is drawn with the one-square drawing laid over
+  both squares, still (`Art.long`); `awaitedLong` in `test/widgets/art_test.dart` names
+  `wide/waterfall_h1` as awaited. The owner's rule for the old v1 (only beside an area's
+  separator line or a wall) in docs/ArtSpecPixelLab.md 4 and docs/features/BoardLife.md.
+- **Books:** the rule in docs/features/Books.md and docs/process/Releases.md; the copyright
+  page prints "The cases match version {version} of the app." (`BookLine.appVersion`,
+  PROPOSED COPY, nine agent drafts) with pubspec.yaml's version (`app_version`,
+  `tool/make_book.py`). The release step is in TODO.
+- **Docs:** GEN-046 and GEN-099 amended, docs/Settings.md.
+- **Packs:** made again; 1414 cases changed (tutorial 73, easy 89, normal 99, hard 81,
+  expert 90, huge 102, Christmas 352, Cats 528), 157 of them book cases (Detective 61, Cats
+  54, Christmas 42; the two that held a waterfall, book-cat-03-23 and book-detective-11-106,
+  among them). The books' case lists made again (`tool/make_book_cases.dart`).
