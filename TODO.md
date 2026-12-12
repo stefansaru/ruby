@@ -1992,3 +1992,4 @@ in docs/History.md). Every item named here says what is left.
     find a set of historically accurate pirate stories that actually happened on which to
     actually base the thing?" (research). The Aurignacian note:
     docs/drafts/history_research/stone_age_aurignacian.md (questions Q-A1..A6).
+  - Stone Age: the Swabian Jura c. 40,000 years ago; a hide tent and a torch; a mammoth on the board; the Venus figurine left out; artefacts the bone flute, an ivory bead necklace, the ivory horse. (The cave lion and bear 'carvings only' was not ticked: to confirm.)
