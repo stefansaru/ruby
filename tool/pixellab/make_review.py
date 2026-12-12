@@ -72,13 +72,13 @@ def main():
     for e in entries:
         eid = e["id"]
         variants = []
-        for v in range(1, 9):
-            f = FIX / f"{eid}_v{v}.png"
+        for tag in [f"v{v}" for v in range(1, 9)] + [f"blank_v{v}" for v in range(1, 5)]:
+            f = FIX / f"{eid}_{tag}.png"
             if not f.exists():
-                f = RAW / f"{eid}_v{v}.png"
+                f = RAW / f"{eid}_{tag}.png"
             if f.exists():
-                picture(f, IMG / f"{eid}_v{v}.png")
-                variants.append(v)
+                picture(f, IMG / f"{eid}_{tag}.png")
+                variants.append(tag)
         if not variants:
             continue
         done += 1
@@ -90,8 +90,8 @@ def main():
                 today = f'<figure><img src="img/{eid}_today.png"><figcaption>today</figcaption></figure>'
                 break
         figs = "".join(
-            f'<figure><img src="img/{eid}_v{v}.png"><figcaption><label><input type="checkbox" '
-            f'data-v="{v}"> v{v} OK</label></figcaption></figure>' for v in variants)
+            f'<figure><img src="img/{eid}_{v}.png"><figcaption><label><input type="checkbox" '
+            f'data-v="{v}"> {v.replace("_", " ")} OK</label></figcaption></figure>' for v in variants)
         desc = html.escape(e.get("description", ""))[:240]
         card = f"""
 <section class="card" data-id="{eid}">
@@ -154,12 +154,12 @@ const KEY='ruby_pixellab_review_v1';
 const state=JSON.parse(localStorage.getItem(KEY)||'{}');
 const cards=[...document.querySelectorAll('.card')];
 function save(){localStorage.setItem(KEY,JSON.stringify(state));stat();}
-function okOf(c){return [...c.querySelectorAll('input')].filter(b=>b.checked).map(b=>'v'+b.dataset.v);}
+function okOf(c){return [...c.querySelectorAll('input')].filter(b=>b.checked).map(b=>b.dataset.v);}
 function mark(c){c.classList.toggle('ok',okOf(c).length>0);}
 function stat(){const ok=cards.filter(c=>okOf(c).length).length;const cm=cards.filter(c=>(state[c.dataset.id]?.c||'').trim()).length;
  document.getElementById('stat').textContent=`${ok} with a kept variant, ${cm} with comments, ${cards.length} in all`;}
 cards.forEach(c=>{const k=c.dataset.id,s=state[k]||{};const t=c.querySelector('textarea');t.value=s.c||'';
- c.querySelectorAll('input').forEach(b=>{b.checked=!!(s.ok||[]).includes('v'+b.dataset.v);
+ c.querySelectorAll('input').forEach(b=>{b.checked=!!(s.ok||[]).includes(b.dataset.v);
   b.onchange=()=>{state[k]={...state[k],ok:okOf(c)};mark(c);save();};});
  t.oninput=()=>{state[k]={...state[k],c:t.value};save();};mark(c);});
 document.getElementById('allok').onclick=()=>{cards.forEach(c=>{const k=c.dataset.id;
