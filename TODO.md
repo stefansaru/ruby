@@ -1706,3 +1706,10 @@ in docs/History.md). Every item named here says what is left.
     the hardest objects; size: try 32 and 64 on 5 objects; style anchor: the owner's
     PixelLab anchor (input/anchor). The PixelLab MCP server is registered in local scope
     (the key outside git); the test plan is poc_pixelart/pixellab/test5.md.
+  - Test run 2026-12-12 (20 of the 30 free generations left; 10 remain): one
+    create_1_direction_object call at 64 px with 16 item_descriptions gave 16 different,
+    readable objects (troughs, checkout, bakery, sweet and bank counters, pallets, winch,
+    crate) for 10 generations; create_image_pro_from_style with the owner's anchor at 128 gave
+    4 checkout counters at 64 a square for 10. Pictures: poc_pixelart/pixellab/r32_on_board.png,
+    counter_32_vs_64.png. Open for the owner: PixelLab draws a corner 3/4 view (ours is
+    face-on), and its objects stand about two squares deep.
