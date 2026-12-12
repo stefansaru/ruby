@@ -28,6 +28,10 @@ const double _px = 32;
 const double shellSide = 3;
 const double shellEnd = 1.5;
 
+/// How strongly the rails and sleepers show through a car's floor: faintly
+/// (the board review of 2026-12-12).
+const double railsThroughFloor = 0.28;
+
 /// How large a person sits inside a car, as a share of the square: 0.78,
 /// not the 0.9 of a head elsewhere, so the shell's rim reads over them
 /// (the mock boards; docs/ArtStyle.md 20).
@@ -158,6 +162,10 @@ class StationPlan {
     for (final (r, k) in bare) {
       _rails(canvas, rectOf(r, k), p);
     }
+    // Under a car: the ballast and the sleepers' ends beside its shell,
+    // and the rails and sleepers faintly through its floor, so that it
+    // reads as a train on rails (the board review of 2026-12-12: "No
+    // rails show under the cars, only a pink/red fill").
     for (final i in carCells) {
       final x = c.cells[i];
       final rect = rectOf(x.row, x.col);
@@ -169,8 +177,19 @@ class StationPlan {
             ..addRect(rect)
             ..addRect(_inset(rect, p)),
         );
-      _rails(canvas, rect, p);
-      canvas.restore();
+      _rails(canvas, rect, p, wide: true);
+      canvas
+        ..restore()
+        ..save()
+        ..clipRect(_inset(rect, p))
+        ..saveLayer(
+          rect,
+          Paint()..color = const Color.fromRGBO(0, 0, 0, railsThroughFloor),
+        );
+      _rails(canvas, rect, p, bed: false);
+      canvas
+        ..restore()
+        ..restore();
     }
     _platformEdges(canvas, rectOf, p);
     _bufferStops(canvas, rectOf, p);
@@ -190,10 +209,18 @@ class StationPlan {
           rect.bottom - shellSide * p,
         );
 
-  /// Ballast, wooden sleepers and two steel rails along the track.
-  void _rails(Canvas canvas, Rect rect, double p) {
+  /// Ballast, wooden sleepers and two steel rails along the track; the
+  /// sleepers from edge to edge where [wide] (their ends beside a car's
+  /// shell), no ballast where not [bed] (seen through a car's floor).
+  void _rails(
+    Canvas canvas,
+    Rect rect,
+    double p, {
+    bool wide = false,
+    bool bed = true,
+  }) {
     final paint = Paint()..isAntiAlias = false;
-    canvas.drawRect(rect, paint..color = _ballast);
+    if (bed) canvas.drawRect(rect, paint..color = _ballast);
     // Rect in art pixels along (a) and across (w) the track.
     Rect at(double a0, double w0, double a1, double w1) => down
         ? Rect.fromLTRB(
@@ -209,13 +236,20 @@ class StationPlan {
             rect.top + w1 * p,
           );
     // A speck of darker stone, the same in every square.
-    for (final (a, w) in const <(double, double)>[(5, 2), (13, 28), (22, 4)]) {
-      canvas.drawRect(at(a, w, a + 1, w + 1), paint..color = _ballastDark);
+    if (bed) {
+      for (final (a, w) in const <(double, double)>[
+        (5, 2),
+        (13, 28),
+        (22, 4),
+      ]) {
+        canvas.drawRect(at(a, w, a + 1, w + 1), paint..color = _ballastDark);
+      }
     }
+    final (double from, double to) = wide ? (0, _px) : (3, 29);
     for (var a = 1.0; a < _px; a += 8) {
       canvas
-        ..drawRect(at(a, 3, a + 4, 29), paint..color = _sleeper)
-        ..drawRect(at(a + 3, 3, a + 4, 29), paint..color = _sleeperDark);
+        ..drawRect(at(a, from, a + 4, to), paint..color = _sleeper)
+        ..drawRect(at(a + 3, from, a + 4, to), paint..color = _sleeperDark);
     }
     for (final w in const <double>[8, 22]) {
       canvas
@@ -285,47 +319,42 @@ class StationPlan {
         final kk = k + dk;
         if (rr < 0 || kk < 0 || rr >= grid.rows || kk >= grid.cols) continue;
         if (_track(rr, kk)) continue;
-        final rect = rectOf(r, k);
-        // The beam, 4 art pixels deep, 2 in from the building's side.
-        final Rect beam;
-        if (down) {
-          final y = dr < 0 ? rect.top + 2 * p : rect.bottom - 6 * p;
-          beam = Rect.fromLTRB(
-            rect.left + 5 * p,
-            y,
-            rect.right - 5 * p,
-            y + 4 * p,
-          );
-        } else {
-          final x = dk < 0 ? rect.left + 2 * p : rect.right - 6 * p;
-          beam = Rect.fromLTRB(
-            x,
-            rect.top + 5 * p,
-            x + 4 * p,
-            rect.bottom - 5 * p,
-          );
-        }
-        final paint = Paint()..isAntiAlias = false;
-        canvas.drawRect(beam.inflate(p), paint..color = _ink);
-        canvas.drawRect(beam, paint..color = _bufferWhite);
-        const stripes = 5;
-        for (var i = 0; i < stripes; i += 2) {
-          final part = down
-              ? Rect.fromLTWH(
-                  beam.left + beam.width * i / stripes,
-                  beam.top,
-                  beam.width / stripes,
-                  beam.height,
-                )
-              : Rect.fromLTWH(
-                  beam.left,
-                  beam.top + beam.height * i / stripes,
-                  beam.width,
-                  beam.height / stripes,
-                );
-          canvas.drawRect(part, paint..color = _bufferRed);
-        }
+        _beam(canvas, rectOf(r, k), p, dr, dk);
       }
+    }
+  }
+
+  /// The buffer stop's beam on the side ([dr], [dk]) of the track square
+  /// [rect] that meets the building.
+  void _beam(Canvas canvas, Rect rect, double p, int dr, int dk) {
+    // The beam, 4 art pixels deep, 2 in from the building's side.
+    final Rect beam;
+    if (down) {
+      final y = dr < 0 ? rect.top + 2 * p : rect.bottom - 6 * p;
+      beam = Rect.fromLTRB(rect.left + 5 * p, y, rect.right - 5 * p, y + 4 * p);
+    } else {
+      final x = dk < 0 ? rect.left + 2 * p : rect.right - 6 * p;
+      beam = Rect.fromLTRB(x, rect.top + 5 * p, x + 4 * p, rect.bottom - 5 * p);
+    }
+    final paint = Paint()..isAntiAlias = false;
+    canvas.drawRect(beam.inflate(p), paint..color = _ink);
+    canvas.drawRect(beam, paint..color = _bufferWhite);
+    const stripes = 5;
+    for (var i = 0; i < stripes; i += 2) {
+      final part = down
+          ? Rect.fromLTWH(
+              beam.left + beam.width * i / stripes,
+              beam.top,
+              beam.width / stripes,
+              beam.height,
+            )
+          : Rect.fromLTWH(
+              beam.left,
+              beam.top + beam.height * i / stripes,
+              beam.width,
+              beam.height / stripes,
+            );
+      canvas.drawRect(part, paint..color = _bufferRed);
     }
   }
 
@@ -505,6 +534,21 @@ class StationPlan {
         }
       }
       canvas.restore();
+    }
+    // The buffer stop at the building's end of the train's track, the
+    // last car against it (a terminus; the board review of 2026-12-12).
+    for (final i in carCells) {
+      final x = c.cells[i];
+      for (final (dr, dk)
+          in down
+              ? const <(int, int)>[(-1, 0), (1, 0)]
+              : const <(int, int)>[(0, -1), (0, 1)]) {
+        final rr = x.row + dr;
+        final kk = x.col + dk;
+        if (rr < 0 || kk < 0 || rr >= grid.rows || kk >= grid.cols) continue;
+        if (_track(rr, kk)) continue;
+        _beam(canvas, rectOf(x.row, x.col), p, dr, dk);
+      }
     }
     // The couplers: a small dark bellows across the gap between two cars.
     final fill = Paint()..color = _ink;

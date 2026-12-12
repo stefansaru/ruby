@@ -1088,7 +1088,26 @@ in docs/History.md). Every item named here says what is left.
   work, a second subagent validates each change, back and forth until it passes. Scope:
   the objects, wide pieces, heads, finds, tops and life frames of the board; not the
   screens' top artwork. The drawings the second review's art agent is redrawing are left
-  to it.
+  to it. Refined the same evening: contours first; fill not edge to edge; leave out what
+  is under work; the fill rule by multiple choice (docs/Art.md 12.70: walls edge to edge,
+  rugs and mats most of the square, counters open).
+  - **Done (agent, 2026-12-11, first pass of the auditor; awaiting the validator):** 974
+    files measured, 623 on silhouette contact sheets; 23 drawings fixed by hand (the
+    standing hedge full width, the fence taller, the round rug a circle, the mat taller
+    with its fringe, the air mattress lying seen from above, the second vase, the second
+    pine's trunk, two cutter's lines, specks, the Christmas star's rim). docs/Art.md 12.68.
+    The heads (owner, the same evening): style C and one head template chosen on the
+    options sheet (docs/ArtStyle.md 13.1); `people_heads/victim` deleted. A first redraw
+    by rule was rejected by the validator; every head, the Christmas cast and the looks
+    then drawn again from AI sheets (ChatGPT and Gemini) at 29 x 29 (owner: "I think 29
+    pix, but might need to regenerate all of them using chatgpt and gemini"), touched up
+    to the template, the skins put back on their own tones (v3); the cats keep their
+    80-pixel looks. **Left:** the validator's check of the 22 heads of v3, the owner on the
+    phone.
+    **Left:** the redraws it lists (edge-on whiteboard and volleyball net, control
+    console, clothes rack standing, safe, second washstand, sunbed, park bench, the Vintage
+    corner views, the roll cage, the other modes' 80-pixel drawings and old heads); rule
+    (c) for counters and desks, the owner's.
   - The owner's refinements the same evening: "It's ok for some shapes like counter tops
     for instance to fill only 80-90% ... to have some place for the person to actually be
     there"; "The image audit could leave out for now the images under work or subject to
@@ -1470,35 +1489,6 @@ in docs/History.md). Every item named here says what is left.
     made again, every other case byte for byte the same. Pictures in
     `output/scratch/more45/`. **Left:** the owner's look; the noses' verdict; native
     readers for the new names (TODO 142).
-  - **Done 2026-12-11 (the board's part):** the water (swaying arcs, still streaks, a lit
-    shore, soft glints; prototypes in `output/scratch/more26/water_prototypes/`), the floats'
-    reflections, the bird's way, the snails on grass and after rain, drawn frames for any
-    object (a flame's at random) and a flame's flickering light, the tops at one square on
-    their table's measured top face, the diving board's paved foot, the plank bridge centred,
-    the gravel path and the forest floor, the train's smaller sway, the shadows from the foot
-    (the apple tree) and each arm of an L from its own (the hedge). Waiting: the art agent's
-    `candle_f1..f3`, `fountain_f1..f3`, the tops redrawn at their real size, the hedge's corner
-    pieces; the owner's look on the phone. docs/features/BoardLife.md 10.
-  to it. Refined the same evening: contours first; fill not edge to edge; leave out what
-  is under work; the fill rule by multiple choice (docs/Art.md 12.70: walls edge to edge,
-  rugs and mats most of the square, counters open).
-  - **Done (agent, 2026-12-11, first pass of the auditor; awaiting the validator):** 974
-    files measured, 623 on silhouette contact sheets; 23 drawings fixed by hand (the
-    standing hedge full width, the fence taller, the round rug a circle, the mat taller
-    with its fringe, the air mattress lying seen from above, the second vase, the second
-    pine's trunk, two cutter's lines, specks, the Christmas star's rim). docs/Art.md 12.68.
-    The heads (owner, the same evening): style C and one head template chosen on the
-    options sheet (docs/ArtStyle.md 13.1); `people_heads/victim` deleted. A first redraw
-    by rule was rejected by the validator; every head, the Christmas cast and the looks
-    then drawn again from AI sheets (ChatGPT and Gemini) at 29 x 29 (owner: "I think 29
-    pix, but might need to regenerate all of them using chatgpt and gemini"), touched up
-    to the template, the skins put back on their own tones (v3); the cats keep their
-    80-pixel looks. **Left:** the validator's check of the 22 heads of v3, the owner on the
-    phone.
-    **Left:** the redraws it lists (edge-on whiteboard and volleyball net, control
-    console, clothes rack standing, safe, second washstand, sunbed, park bench, the Vintage
-    corner views, the roll cage, the other modes' 80-pixel drawings and old heads); rule
-    (c) for counters and desks, the owner's.
 - **The night of 2026-12-12 (owner, going to sleep):** "Please try not to get stuck i am going
   to sleep. When you think you're done do a short analysis using a subagent to see and check".
   The queue for the night: merge art round 5 and the book code print; then, one at a time on
@@ -1633,3 +1623,16 @@ in docs/History.md). Every item named here says what is left.
 - Core coverage 99.03%: gen_render.dart has 2 of 19 lines tested.
 - About 33 old agent worktrees in .claude/worktrees (C: is nearly full): delete with the
   owner's word.
+- **The owner, the morning of 2026-12-12:** "fix the board problems" (the four items above
+  but the worktrees; also the Baggage Van's roll cage, cluttered under the crosses).
+  - **Done 2026-12-12 (agent; DoneLog, "The station boards fixed"; awaiting the owner's
+    look):** a tall thing rises no more past the top edge, over the rails, over an object or
+    into a car: drawn smaller there (the view, docs/ArtStyle.md 9); the train as at a
+    terminus, its last car at the buffer stops by the building and the engine at the far
+    end facing out (GEN-100 amended, 251 station cases made again, every other case the
+    same); the Engine's name off the nose; rails and sleepers under the cars; the train seat
+    from the side and the roll cage without its mesh, drafts by hand (docs/Art.md 12.75); the
+    stale docs into docs/History.md; this file's duplicate block removed and the audit
+    item's lost lines restored; tests for gen_render.dart. Pictures in
+    `output/scratch/more47/`. **Left:** the owner's look; the noses', the seat's and the
+    cage's verdict; the old worktrees, on the owner's word.

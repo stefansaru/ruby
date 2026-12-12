@@ -490,98 +490,105 @@ solution A=1:5:5 B=1:6:1 C=1:10:6 D=1:8:8 E=1:4:2 F=1:9:4 G=1:3:10 H=1:1:3 I=1:7
 case huge-007
 setting train
 area A Parcels
-area B Cloakroom
+area B Station Cafe
 area C Waiting Room
-area D Ticket Hall
-area E Engine
-area F Buffet
-area G Baggage Van
-area H Station Cafe
-area I Garden
+area D Cloakroom
+area E Buffet
+area F 1st Class
+area G Engine
+area H Ticket Hall
+area I Forecourt
 area J Platform 1
 area K Platform 2
-area L Forecourt
-area M Platform 3
+area L Platform 3
 kind 2 block cardboard box
+kind s sit stool
+kind c sit train seat
 kind 4 block locker
-kind o block clock
-kind g block plant
+kind r block dining table
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
-kind r block dining table
-kind n sit mail sacks
-kind w behind coffee bar
-kind m block tree
-kind j block street lamp
-kind 6 sit park bench
+kind d behind sales counter
+kind g block plant
+kind o block clock
 kind u block phone box
 kind 9 block bin
+kind j block street lamp
+kind 6 sit park bench
+kind 8 block kiosk
 grid Train 10 10
-I.. J.. J.. --- K.. K.. --- M.. M.. L..
-Im. Jj. J.. --- K.. K.. G.. M.. M.. L9.
-I.. J.. J.. --- K.. K.. Gn1 M.. M.. L..
-H.. J.. J.. --- Ko. K.. Gn1 M.. M.. Lu.
-H.. J.. J.. --- K.. K.. F.. M64 M.. L..
-H.. J63 J.. --- K.. Kj. Fr. M64 M.. L..
-Hw2 J63 J.. --- K.. K.. F.. M64 M.. L..
-Hw2 J63 J.. --- Kj. K.. Ep. M.. M.. L..
-H.. J.. J.. --- K.. K.. Eh. Mj. M.. L..
-A.. A.. A2. B.. B.. B4. Co. C.. D.. Dg.
-open Train 10 2 N door
-open Train 10 5 N door
+Iu. I.. J63 J.. --- K.. K64 --- L.. L..
+I.. I.. J63 J.. --- K.. K64 Gh. Lj. L..
+I9. I.. J63 J.. --- K.. K64 Gp. L.. L..
+H.. H.. J.. J.. --- K.. K.. Fy1 L.. L..
+H.. H.. J.. J.. --- Kj. Kj. Fy1 L.. L..
+Hd2 Hd2 J.. Jj. --- K.. K.. F.. L.. L..
+H.. Hg. J.. J.. --- K.. K.. E.. L.. L..
+H.. Ho. J.. J.. --- K.. K.. E.. L.. L8.
+H.. H.. J.. J.. --- K.. K.. Er. L.. Lj.
+A2. A.. A.. Bs. B.. B.. C.. Cc. D.. D4.
+open Train 10 3 N door closed
+open Train 10 6 N door
+open Train 10 7 N door
 open Train 10 9 N door closed
-open Train 5 1 E door closed
-open Train 10 1 N door closed
-open Train 10 8 E door closed
+open Train 4 2 E door
+open Train 10 2 N door
+open Train 10 6 E door
 open Train 10 1 W window
 open Train 10 3 S window
 open Train 10 4 N window
-open Train 10 6 S window
-open Train 10 8 N window
-open Train 10 10 N window
-open Train 10 10 E window
-open Train 8 7 W window
-open Train 5 7 E window
-open Train 6 7 E window
-open Train 2 7 W window
-open Train 3 7 E window
-open Train 4 1 E window
-open Train 6 1 E window
-open Train 7 1 E window
-person A Adam m hat
-person B Ben m glasses
-person C Cora f hat,glasses,scarf
-person D Dan m glasses,scarf
-person E Eli m
-person F Finn m scarf
-person G Gina f scarf
+open Train 10 5 N window
+open Train 10 7 S window
+open Train 10 9 S window
+open Train 10 10 S window
+open Train 8 8 E window
+open Train 9 8 E window
+open Train 4 8 W window
+open Train 6 8 E window
+open Train 2 8 W window
+open Train 3 8 W window
+open Train 4 2 N window
+open Train 5 2 E window
+open Train 6 2 E window
+person A Adam m glasses,scarf
+person B Bea f hat,glasses
+person C Cora f
+person D Dan m glasses
+person E Eva f glasses
+person F Finn m hat
+person G Gina f glasses
 person H Hana f hat
-person I Ivan m hat,glasses
-silent V Viola f
-clue A is sees 4
-clue B dir F -1 -1
-clue B is line row j
-clue C offset G 3 *
-clue C others f 1
-clue C is line row r
-clue D offset G 2 *
-clue D others scarf 1
-clue E is not sees 9
-clue F is front door
-clue G is in A|J
-clue H is not border
-clue I is in M
-clue I is not areacorner
+person I Ida f glasses,scarf
+silent V Vince m
+clue A is not sees d
+clue B is line col p
+clue C others hat 1
+clue C is line row o
+clue D is sees c
+clue E is not front window
+clue E is line col s
+clue F is not in H
+clue F is not sees 6
+clue G is col 10
+clue G only beside j
+clue H is beside 6
+clue I dist H 5
 clue I is line col j
-clue * count 1 on 6
-extra B is not sees 6
-extra D is in K|L
-extra E is in H|L
-extra F is in C|K
-extra G is in C|J
-extra G is not sees w
-extra H is in F|G
-solution A=1:10:4 B=1:8:1 C=1:6:2 D=1:5:6 E=1:7:10 F=1:9:5 G=1:3:3 H=1:4:7 I=1:2:8 V=1:1:9
+clue * more F C
+extra A is in H|K
+extra A is in B|H
+extra B is in A|F
+extra B is front window
+extra C is sees j
+extra D is in B|I
+extra D is line row s
+extra E is not sees s
+extra F is in A|J
+extra H is in C|K
+extra H is not sees y
+extra I is in J|L
+solution A=1:9:2 B=1:6:8 C=1:8:7 D=1:10:5 E=1:4:4 F=1:1:3 G=1:2:10 H=1:3:6 I=1:5:9 V=1:7:1
 ''',
   '''
 case huge-008
@@ -971,97 +978,97 @@ solution A=1:2:2 B=1:9:6 C=1:8:5 D=1:10:3 E=1:6:8 F=1:5:1 G=1:7:9 H=1:4:7 I=1:3:
   '''
 case huge-013
 setting train_vintage
-area A Station Cafe
-area B Waiting Room
-area C Parcels
-area D Ticket Hall
-area E Engine
-area F 2nd Class
-area G 1st Class
-area H Cloakroom
-area I Garden
-area J Platform 1
-area K Platform 2
+area A Cloakroom
+area B Station Cafe
+area C Ticket Hall
+area D Waiting Room
+area E Sleeper
+area F 1st Class
+area G Engine
+area H Platform 1
+area I Platform 2
+area J Parcels
+area K Garden
+area L Platform 3
+kind 4 block locker
 kind s sit stool
-kind o block clock
-kind 2 block cardboard box
 kind g block plant
+kind o block clock
+kind x sit bunk berth
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind 4 block locker
-kind a block trunk stack
-kind l block suitcase
-kind m block tree
-kind 6 sit park bench
 kind j block street lamp
+kind 6 sit park bench
+kind 9 block bin
+kind 2 block cardboard box
+kind a block trunk stack
+kind n sit mail sacks
+kind m block tree
 grid Steam_Train 10 10
-I.. I.. I.. Im. I.. H.. H.. H.. H.. A..
-I.. I64 I.. I.. I.. H.. H4. H.. H.. A..
-I.. I64 I.. I.. I.. H.. H.. H.. Ha3 As.
-Im. I64 I.. I.. I.. H.. Hl. H.. Ha3 Bo.
-I.. I.. I.. I.. I.. H.. H.. H.. H.. B..
-J.. J65 J65 J65 J.. J.. J.. J.. J.. B..
-J.. J.. J.. J.. J.. J.. J.. J.. Jj. C..
---- Gy2 Gy2 G.. Fy1 Fy1 F.. Ep. Eh. C2.
-K.. K.. K.. K.. K.. K.. K66 K66 K66 Dg.
-K.. K.. K.. K.. K.. Kj. Kj. Kl. K.. D..
-open Steam_Train 6 10 W door
-open Steam_Train 10 10 W door closed
-open Steam_Train 5 7 S door
-open Steam_Train 1 10 W door
-open Steam_Train 6 10 S door
-open Steam_Train 5 10 W door closed
+H.. --- I.. I.. --- L65 L.. K.. Km. K..
+H.. Gh. I.. I.. --- L65 L.. Km. K.. K..
+H.. Gp. I.. I.. --- L65 L.. J.. J.. Ja3
+H.. F.. I62 I.. --- L.. L.. J.. J.. Ja3
+H.. F.. I62 I.. --- L.. L.. J.. J.. J..
+Hj. Fc. I62 I.. --- L.. L.. J2. J.. Jn4
+Hj. E.. I.. I9. --- L.. L.. J.. J.. Jn4
+H.. Ex1 Ij. I.. --- Lj. L.. J.. J.. J..
+H.. Ex1 I.. I.. --- L.. L.. J.. J.. J..
+A.. A4. A.. Bs. B.. B.. Cg. C.. D.. Do.
+open Steam_Train 10 1 N door closed
+open Steam_Train 10 6 N door
+open Steam_Train 8 8 W door
+open Steam_Train 10 8 E door
+open Steam_Train 10 8 N door
+open Steam_Train 10 9 N door
+open Steam_Train 10 1 W window
+open Steam_Train 10 2 S window
+open Steam_Train 10 5 N window
+open Steam_Train 10 6 S window
+open Steam_Train 10 7 N window
+open Steam_Train 10 10 E window
+open Steam_Train 7 2 E window
+open Steam_Train 9 2 W window
+open Steam_Train 4 2 E window
+open Steam_Train 6 2 E window
+open Steam_Train 2 2 N window
+open Steam_Train 2 2 E window
 open Steam_Train 3 10 E window
-open Steam_Train 5 10 E window
-open Steam_Train 7 10 W window
-open Steam_Train 9 10 E window
-open Steam_Train 9 10 W window
-open Steam_Train 8 8 N window
-open Steam_Train 8 5 N window
-open Steam_Train 8 6 S window
-open Steam_Train 8 2 S window
-open Steam_Train 8 2 W window
-open Steam_Train 1 8 N window
-open Steam_Train 3 6 W window
-open Steam_Train 5 9 S window
-person A Adam m hat
-person B Ben m
-person C Cora f
-person D Dan m
-person E Eli m
-person F Finn m hat
-person G Gus m
-person H Hugo m hat
-person I Ivan m hat,scarf
+open Steam_Train 4 8 W window
+open Steam_Train 8 10 E window
+person A Anna f
+person B Ben m hat
+person C Carl m hat
+person D Dana f hat,scarf
+person E Eva f glasses
+person F Finn m hat,glasses,scarf
+person G Gus m hat,scarf
+person H Hugo m
+person I Ida f hat,glasses
 silent V Vlad m
-clue A alonewith C
-clue A is not beside j
-clue A is on 6
-clue B dist I 7
-clue B is line row m
-clue C dir D 0 1
+clue A offset D -1 *
+clue A only beside x
+clue B is not in J
+clue C is in I|J
 clue C is line col 6
-clue D is line row 4
-clue D is not beside 6
-clue E is sees 6
-clue F is in F|I
-clue G dir E 1 0
-clue G is col 3
-clue H is beside j
-clue I is sees m
-extra B is not sees 6
-extra C is in F|K
-extra D is in I
-extra E is not sees p
-extra E is not sees m
-extra F is not sees y
-extra F is not sees a
-extra G is in G|K
-extra H is in D|J
-extra I is line row a
-extra I only beside m
-solution A=1:9:9 B=1:1:6 C=1:10:4 D=1:2:2 E=1:6:10 F=1:4:5 G=1:8:3 H=1:7:8 I=1:3:1 V=1:5:7
+clue D dir G 1 0
+clue E is line row h
+clue E is in H|K
+clue F is beside 6
+clue F is row 3
+clue G is line col o
+clue G is sees 2
+clue H is in G|J
+clue H is line row a
+clue I is sees x
+extra B is sees s
+extra C is sees 6
+extra D is beside 9
+extra D only beside j
+extra E is in G|K
+extra H is sees a
+solution A=1:7:2 B=1:10:5 C=1:1:3 D=1:8:4 E=1:2:9 F=1:3:7 G=1:6:10 H=1:4:8 I=1:9:1 V=1:5:6
 ''',
   '''
 case huge-014
@@ -1712,9 +1719,9 @@ area A Ticket Hall
 area B Parcels
 area C Station Cafe
 area D Waiting Room
-area E Engine
+area E Sleeper
 area F 1st Class
-area G Sleeper
+area G Engine
 area H Cloakroom
 area I Forecourt
 area J Platform 1
@@ -1724,32 +1731,32 @@ kind g block plant
 kind 2 block cardboard box
 kind s sit stool
 kind o block clock
+kind x sit bunk berth
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind x sit bunk berth
 kind 4 block locker
 kind a block trunk stack
 kind u block phone box
-kind 9 block bin
 kind j block street lamp
+kind 9 block bin
 kind 6 sit park bench
 kind 8 block kiosk
 grid Train 10 10
-Ag. H4. H.. H.. H.. I.. I.. I.. I9. Iu.
-A.. H.. H.. Ha3 Ha3 I.. I.. I.. I.. I..
+Ag. H.. Ha2 Ha2 H.. I.. I.. Iu. I.. I..
+A.. H.. H4. H.. H.. Ij. I.. I.. I9. I..
 A.. Jo. J.. J.. J.. Jj. J.. J.. J.. J..
-B.. J.. Jj. J.. J.. J.. J.. J64 J64 J64
+B.. J.. Jj. J.. J.. J.. J.. J63 J63 J63
 B.. --- --- --- --- --- --- --- --- ---
-B2. K.. K.. K.. K.. K65 K65 K65 K.. K..
+B2. K.. K.. K.. K.. K64 K64 K64 K.. K..
 C.. K.. K.. K.. K.. K.. Kj. K.. Kj. Ko.
-Cs. Eh. Ep. F.. Fy1 Fy1 Gx2 Gx2 G.. ---
+Cs. E.. Ex1 Ex1 F.. Fc. F.. Gp. Gh. ---
 Do. L.. Lj. L.. L.. L.. L8. L.. L.. Lj.
-D.. L.. L.. L66 L66 L66 L.. L.. L.. L..
+D.. L.. L.. L65 L65 L65 L.. L.. L.. L..
 open Train 4 1 E door closed
 open Train 7 1 E door
 open Train 10 1 E door closed
-open Train 2 3 S door
+open Train 2 5 S door closed
 open Train 3 1 S door
 open Train 2 1 E door
 open Train 2 1 W window
@@ -1760,13 +1767,14 @@ open Train 7 1 W window
 open Train 9 1 E window
 open Train 10 1 S window
 open Train 8 2 N window
-open Train 8 5 N window
-open Train 8 6 N window
-open Train 8 8 N window
-open Train 8 9 N window
-open Train 1 4 N window
-open Train 1 5 N window
-open Train 2 5 S window
+open Train 8 4 S window
+open Train 8 5 S window
+open Train 8 7 S window
+open Train 8 8 S window
+open Train 8 9 S window
+open Train 1 2 N window
+open Train 1 5 E window
+open Train 2 4 S window
 person A Adam m
 person B Bea f scarf
 person C Carl m scarf
@@ -1777,32 +1785,28 @@ person G Gina f
 person H Hugo m hat
 person I Ida f scarf
 silent V Victor m
-clue A alonewith G
-clue B is line col x
-clue C is sees g
-clue D is line col 8
-clue D offset A 2 3
-clue E is row 10
-clue F dir E 0 -1
-clue G dist D 5
-clue G is beside 6
-clue H is line row x
-clue I is in E|K
-clue I is line col j
-clue * more E H
-extra A is not sees s
-extra A is not sees o
-extra B is in I|J
-extra C is in B|J
-extra D is in J|K
-extra E is in A|L
-extra E is not sees j
-extra F is line col h
-extra F is beside j
-extra G is in G|J
-extra H is in E|G
-extra I is sees y
-solution A=1:4:4 B=1:1:8 C=1:5:1 D=1:6:7 E=1:10:5 F=1:9:2 G=1:3:9 H=1:8:3 I=1:7:6 V=1:2:10
+clue A others scarf 1
+clue A is in A|L
+clue B is in H
+clue C dist B 10
+clue C is not beside 6
+clue D is in A|K
+clue D is line col p
+clue E is on c
+clue F is sees 2
+clue F is col 5
+clue G is not border
+clue H is sees g
+clue I offset B * 1
+extra A is in J|L
+extra B is line row a
+extra C is not sees 8
+extra G is not sees u
+extra G is not sees x
+extra H is in B|C
+extra I is not sees 2
+extra I is not sees p
+solution A=1:9:4 B=1:1:2 C=1:4:9 D=1:7:8 E=1:8:6 F=1:6:5 G=1:2:7 H=1:5:1 I=1:10:3 V=1:3:10
 ''',
   '''
 case huge-023
@@ -2197,96 +2201,97 @@ solution A=1:8:9 B=1:7:5 C=1:2:10 D=1:6:2 E=1:4:6 F=1:1:4 G=1:3:1 H=1:10:3 I=1:9
   '''
 case huge-028
 setting train_vintage
-area A Waiting Room
+area A Parcels
 area B Cloakroom
-area C Station Cafe
-area D Ticket Hall
-area E Engine
-area F 2nd Class
-area G 1st Class
-area H Parcels
+area C Ticket Hall
+area D Waiting Room
+area E Sleeper
+area F Baggage Van
+area G Engine
+area H Station Cafe
 area I Forecourt
 area J Platform 1
-area K Garden
-area L Platform 2
-kind c sit train seat
+area K Platform 2
+kind 2 block cardboard box
 kind 4 block locker
-kind s sit stool
 kind g block plant
+kind c sit train seat
+kind x sit bunk berth
+kind n sit mail sacks
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind 2 block cardboard box
-kind n sit mail sacks
+kind s sit stool
+kind v block pastry case
+kind w behind coffee bar
 kind u block phone box
-kind 9 block bin
 kind j block street lamp
-kind o block clock
+kind 9 block bin
 kind 6 sit park bench
-kind m block tree
+kind o block clock
 grid Steam_Train 10 10
-I.. I.. I.. I.. J.. J.. --- L.. L.. K..
-I.. I.. I9. Iu. J.. J.. Gc. L.. L.. Km.
-I.. I.. I.. I.. J.. J.. G.. L.. L.. K..
-I.. I.. I.. Ij. J.. J63 G.. L.. L.. K..
-I.. I9. I.. I.. Jj. J63 Fy1 L.. Lj. Km.
-I.. I.. I.. I.. Jj. J63 Fy1 L.. L.. K..
-I.. I.. I.. Ij. J.. J.. F.. L64 Lj. K..
-H2. H.. Hn2 Hn2 J.. Jo. Ep. L64 L.. K..
-H.. H.. H.. H.. J.. J.. Eh. L64 L.. K..
-A.. A.. Ac. B.. B4. B.. Cs. C.. D.. Dg.
-open Steam_Train 10 6 N door
-open Steam_Train 10 9 N door closed
-open Steam_Train 9 4 E door
-open Steam_Train 10 1 N door closed
-open Steam_Train 10 4 N door closed
-open Steam_Train 10 8 E door
-open Steam_Train 10 2 S window
-open Steam_Train 10 5 N window
-open Steam_Train 10 5 S window
-open Steam_Train 10 7 S window
-open Steam_Train 10 10 N window
+Ij. I.. I.. H.. H.. H.. H.. Hw4 Hs. A..
+I.. I.. I.. H.. Hs. H.. H.. Hw4 Hv3 A2.
+I.. Iu. I9. H.. H.. H.. H.. H.. Hv3 A..
+I.. Ij. I.. H.. H.. H.. H.. H.. H.. B..
+I.. I.. I.. H.. H.. H.. H.. H.. Hv5 B..
+I9. I.. I.. H.. H.. H.. H.. H.. Hv5 B4.
+J.. J.. J.. J.. Jo. Jj. Jj. J.. J.. Cg.
+J.. J.. J.. J66 J66 J66 J.. J.. J.. C..
+--- Gh. Gp. Fn2 Fn2 F.. E.. Ex1 Ex1 Dc.
+K.. K.. K.. K.. K.. K.. Kj. K.. Kj. D..
+open Steam_Train 8 10 W door
+open Steam_Train 6 4 S door
+open Steam_Train 3 10 S door
+open Steam_Train 4 10 W door closed
+open Steam_Train 10 10 W door closed
+open Steam_Train 3 10 E window
+open Steam_Train 4 10 E window
+open Steam_Train 7 10 W window
 open Steam_Train 10 10 E window
-open Steam_Train 8 7 E window
-open Steam_Train 6 7 E window
-open Steam_Train 7 7 W window
-open Steam_Train 2 7 W window
-open Steam_Train 3 7 W window
-open Steam_Train 8 2 N window
-open Steam_Train 8 4 N window
-person A Anna f hat,scarf
-person B Ben m glasses
-person C Cora f hat
-person D Dan m
-person E Eli m glasses
-person F Faye f hat,scarf
-person G Gina f
-person H Hugo m glasses
-person I Ida f
-silent V Vince m
-clue A is not on 6
-clue B is line row s
-clue C offset D 3 *
-clue C is border
-clue D is in I|K
-clue E offset A 1 *
-clue E is front window
-clue F is line col 4
-clue F is areacorner
-clue G is in F
-clue H is in F|L
-clue H others hat 1
-clue H is row 6
-clue I is line row m
-extra A is in J|L
-extra A is sees j
-extra B is in B|I
-extra C is in C|I
-extra D is beside j
-extra E is not sees j
-extra G is on y
-extra I is line col 9
-solution A=1:8:9 B=1:10:4 C=1:7:1 D=1:4:3 E=1:9:10 F=1:1:5 G=1:5:7 H=1:6:8 I=1:2:2 V=1:3:6
+open Steam_Train 9 7 S window
+open Steam_Train 9 9 N window
+open Steam_Train 9 4 N window
+open Steam_Train 9 6 N window
+open Steam_Train 9 2 S window
+open Steam_Train 9 3 S window
+open Steam_Train 1 7 N window
+open Steam_Train 2 4 W window
+open Steam_Train 4 4 W window
+person A Adam m scarf
+person B Ben m hat
+person C Carl m hat
+person D Dana f hat
+person E Eva f glasses
+person F Finn m scarf
+person G Gina f hat,glasses
+person H Hugo m
+person I Ida f scarf
+silent V Vera f
+clue A is on 6
+clue A is not beside o
+clue B dist E 9
+clue B is in J|K
+clue C is sees 4
+clue D is in H|J
+clue E is in E|G
+clue F is not sees 9
+clue G diag H
+clue H only beside w
+clue I alonewith G H
+clue I is beside s
+clue * more A B
+extra B is not sees n
+extra C is front window
+extra D is beside 6
+extra E is in D|E
+extra E is not sees x
+extra F is in A|I
+extra F is in E|I
+extra G is not sees 6
+extra G is not sees h
+extra H is not sees v
+extra I is not sees w
+solution A=1:8:6 B=1:10:1 C=1:3:10 D=1:7:4 E=1:9:9 F=1:5:2 G=1:4:5 H=1:2:7 I=1:1:8 V=1:6:3
 ''',
   '''
 case huge-029
@@ -2930,100 +2935,98 @@ solution A=1:4:9 B=1:8:7 C=1:10:4 D=1:1:10 E=1:2:3 F=1:3:2 G=1:7:6 H=1:6:1 I=1:9
   '''
 case huge-037
 setting train
-area A Parcels
+area A Waiting Room
 area B Station Cafe
-area C Ticket Hall
-area D Waiting Room
-area E Engine
-area F 2nd Class
-area G Baggage Van
-area H Cloakroom
-area I Forecourt
+area C Parcels
+area D Cloakroom
+area E Sleeper
+area F Baggage Van
+area G Engine
+area H Ticket Hall
+area I Garden
 area J Platform 1
 area K Platform 2
-area L Garden
+area L Forecourt
 area M Platform 3
-kind 2 block cardboard box
-kind s sit stool
-kind g block plant
 kind o block clock
+kind s sit stool
+kind 2 block cardboard box
+kind 4 block locker
+kind x sit bunk berth
+kind l block suitcase
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind n sit mail sacks
-kind 4 block locker
-kind u block phone box
+kind d behind sales counter
+kind 0 block flower bush
 kind j block street lamp
 kind 6 sit park bench
-kind 0 block flower bush
+kind u block phone box
+kind 9 block bin
 grid Train 10 10
-I.. I.. I.. I.. Iu. Ij. H.. H.. H4. A2.
-J.. J.. Jo. J.. J.. J.. Jj. J.. J.. A..
-J.. J.. J.. J.. J63 J63 J63 Jj. J.. A..
---- Gn2 Gn2 G.. Fy1 Fy1 F.. Ep. Eh. Bs.
-K.. K.. K.. K.. K.. K.. K64 K64 K64 B..
-K.. Ko. K.. K.. K.. Kj. K.. K.. Kj. B..
---- --- --- --- --- --- --- --- --- C..
-Mj. M.. M65 M65 M65 M.. M.. M.. M.. Cg.
-Mj. M.. M.. M.. M.. M.. M.. M.. M.. D..
-L.. L.. L0. L.. L.. L.. L.. L0. L.. Do.
-open Train 2 10 W door
-open Train 9 10 W door
-open Train 1 8 S door
-open Train 6 10 S door closed
-open Train 5 10 W door closed
-open Train 1 10 E window
-open Train 3 10 E window
-open Train 4 10 E window
-open Train 6 10 W window
-open Train 7 10 W window
-open Train 9 10 E window
-open Train 10 10 E window
-open Train 4 8 S window
+Ao. Hd2 Hd2 H.. H.. H.. H.. H.. I0. I..
+A.. J.. J.. J.. J.. J.. J.. J.. J.. J..
+A.. J.. J.. J.. J63 J63 J63 J.. Jj. J..
+Bs. Ex1 Ex1 E.. Fl. F.. F.. Gp. Gh. ---
+B.. K.. K.. K.. K.. Ko. K.. K64 K64 K64
+B.. K.. K.. K.. K.. K.. Kj. K.. Kj. K..
+C.. --- --- --- --- --- --- --- --- ---
+C2. M.. M.. M.. M.. M.. M.. M.. M.. M..
+D.. M.. M.. M.. Mj. M65 M65 M65 M.. M..
+D4. L.. L.. L.. L.. L.. Lu. L.. L.. L9.
+open Train 2 1 E door
+open Train 6 1 E door
+open Train 9 1 E door
+open Train 1 4 S door
+open Train 6 1 S door
+open Train 1 1 N window
+open Train 1 1 W window
+open Train 4 1 W window
+open Train 6 1 W window
+open Train 8 1 W window
+open Train 10 1 E window
+open Train 10 1 S window
+open Train 4 2 S window
+open Train 4 4 S window
 open Train 4 5 N window
-open Train 4 5 S window
-open Train 4 2 W window
-open Train 4 4 N window
-open Train 1 7 W window
-open Train 1 8 N window
-person A Anna f hat,glasses
-person B Ben m
-person C Cora f glasses
-person D Dan m hat
-person E Eva f
-person F Faye f hat
-person G Gina f hat,scarf
-person H Hugo m hat,scarf
-person I Ivan m scarf
+open Train 4 7 S window
+open Train 4 8 N window
+open Train 4 9 E window
+open Train 1 3 N window
+open Train 1 6 N window
+open Train 1 8 S window
+person A Adam m hat
+person B Bea f
+person C Carl m
+person D Dana f hat,glasses,scarf
+person E Eva f hat,glasses
+person F Faye f scarf
+person G Gina f hat
+person H Hana f hat,glasses
+person I Ivan m hat
 silent V Vlad m
-clue A is col 7
-clue A is sees j
-clue B is front door
-clue C is front window
-clue D dir I -1 1
-clue D is col 2
-clue E is beside j
-clue F only beside 0
-clue G is line col h
-clue G others hat 1
-clue H is in J|K
-clue I with H
-clue I is in B|J
-clue * more F D
-clue * count 1 on 6
-extra A is in J|M
-extra B is in C|D
-extra C is not sees s
-extra C is in B|F
-extra D is border
-extra E is in B|K
-extra E is line row j
+clue A only beside u
+clue B offset I -1 *
+clue C only beside j
+clue D offset B -3 3
+clue E dir F 1 1
+clue E is row 9
+clue F is in G|M
+clue G is beside d
+clue H is sees s
+clue I others any 1
+extra B is line row o
+extra B is in B|K
+extra C is in H|J
+extra C is line row 6
+extra D is line col j
+extra D is row 2
+extra E is in A|M
 extra F is line col 6
-extra G is in K|M
-extra H is not sees 6
-extra H is in D|J
-extra I is in A|J
-solution A=1:9:7 B=1:7:10 C=1:4:5 D=1:1:2 E=1:6:8 F=1:10:4 G=1:8:9 H=1:3:6 I=1:2:1 V=1:5:3
+extra F is areacorner
+extra H is front door
+extra I is not sees p
+extra I is in J|K
+solution A=1:10:6 B=1:5:2 C=1:3:10 D=1:2:5 E=1:9:9 F=1:4:8 G=1:1:4 H=1:7:1 I=1:6:3 V=1:8:7
 ''',
   '''
 case huge-038
@@ -3421,100 +3424,98 @@ solution A=1:10:9 B=1:5:4 C=1:3:8 D=1:8:7 E=1:9:2 F=1:1:1 G=1:7:3 H=1:2:6 I=1:4:
   '''
 case huge-043
 setting train_vintage
-area A Waiting Room
-area B Ticket Hall
-area C Cloakroom
+area A Ticket Hall
+area B Parcels
+area C Waiting Room
 area D Station Cafe
-area E Engine
+area E Sleeper
 area F 1st Class
-area G Buffet
-area H Parcels
-area I Garden
+area G Engine
+area H Cloakroom
+area I Forecourt
 area J Platform 1
-area K Forecourt
-area L Platform 2
-kind c sit train seat
+area K Platform 2
+area L Platform 3
 kind g block plant
-kind 4 block locker
+kind 2 block cardboard box
+kind c sit train seat
 kind s sit stool
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind r block dining table
-kind 2 block cardboard box
-kind m block tree
-kind j block street lamp
-kind 9 block bin
+kind 4 block locker
+kind a block trunk stack
 kind u block phone box
+kind j block street lamp
+kind o block clock
 kind 6 sit park bench
+kind 9 block bin
 grid Steam_Train 10 10
-A.. Ac. A.. Bg. B.. B.. C.. C4. Ds. D..
-H.. J.. J.. Eh. L.. L.. K.. K.. K.. Kj.
-H2. J.. J9. Ep. L.. L.. K.. K.. K.. K..
-H.. J.. J.. Fy1 L.. L.. Ku. K.. K.. K..
-H.. J.. J.. Fy1 L.. Lj. K.. K.. K.. Kj.
-H.. J.. J.. F.. L62 L.. K.. K.. K9. K..
-H2. J9. J.. G.. L62 L.. K.. K.. K.. K..
-I.. Jj. J.. Gr. L62 L.. K.. K.. K.. K9.
-Im. Jj. J.. G.. L.. L.. K.. K.. K.. K..
-I.. J.. J.. --- L.. Lj. K.. K.. K.. K..
-open Steam_Train 1 3 S door
-open Steam_Train 1 5 S door
-open Steam_Train 1 7 S door
-open Steam_Train 6 1 E door
-open Steam_Train 1 1 S door closed
-open Steam_Train 1 6 E door
-open Steam_Train 1 10 S door
-open Steam_Train 1 2 N window
-open Steam_Train 1 2 S window
-open Steam_Train 1 5 N window
-open Steam_Train 1 6 S window
-open Steam_Train 1 7 N window
-open Steam_Train 1 9 S window
-open Steam_Train 1 10 E window
-open Steam_Train 2 4 W window
-open Steam_Train 4 4 W window
-open Steam_Train 5 4 E window
-open Steam_Train 7 4 E window
-open Steam_Train 9 4 E window
-open Steam_Train 2 1 E window
-open Steam_Train 4 1 E window
-open Steam_Train 5 1 W window
-person A Anna f glasses,scarf
-person B Ben m glasses
-person C Carl m
-person D Dana f hat
-person E Eli m
-person F Finn m hat
-person G Gus m hat,scarf
-person H Hugo m
-person I Ida f
-silent V Vince m
-clue A dir B 0 -1
-clue A is in F
-clue B dir C 1 0
-clue C alone
-clue D is sees j
-clue D is in D|I
-clue E is front window
-clue E only beside 9
-clue F is beside u
-clue G is in I|K
-clue G is line row p
-clue H is in H|L
-clue I offset D 1 -1
+I.. I.. J.. J.. --- K64 K.. --- L.. L..
+Iu. Ij. J.. J.. --- K64 K.. Gh. L9. L..
+I.. I.. J.. J63 --- K64 Kj. Gp. Lj. L..
+H.. H.. J.. J63 --- K.. K.. Fc. L.. L..
+H4. H.. J.. J63 --- K.. K.. F.. L.. L65
+H.. H.. J.. J.. --- K.. K.. F.. L9. L65
+H.. Ha2 Jo. J.. --- K.. K.. Ex1 L.. L65
+H.. Ha2 J.. Jj. --- K.. K.. Ex1 L.. L..
+H.. H.. Jj. J.. --- K.. K.. E.. L.. L..
+Ag. A.. A.. B2. B.. B.. C.. Cc. Ds. D..
+open Steam_Train 10 6 N door
+open Steam_Train 10 7 N door closed
+open Steam_Train 10 10 N door
+open Steam_Train 5 2 E door closed
+open Steam_Train 10 2 N door
+open Steam_Train 10 6 E door closed
+open Steam_Train 10 2 S window
+open Steam_Train 10 3 S window
+open Steam_Train 10 5 N window
+open Steam_Train 10 5 S window
+open Steam_Train 10 7 S window
+open Steam_Train 10 9 N window
+open Steam_Train 10 9 S window
+open Steam_Train 7 8 E window
+open Steam_Train 8 8 E window
+open Steam_Train 4 8 E window
+open Steam_Train 6 8 E window
+open Steam_Train 2 8 E window
+open Steam_Train 3 8 W window
+open Steam_Train 4 1 N window
+open Steam_Train 4 1 W window
+open Steam_Train 8 2 E window
+person A Adam m scarf
+person B Bea f hat,scarf
+person C Cora f hat
+person D Dana f
+person E Eva f hat
+person F Finn m hat,glasses,scarf
+person G Gus m scarf
+person H Hana f hat,glasses,scarf
+person I Ida f hat
+silent V Val m
+clue A alonewith B
+clue B is line row u
+clue C is not sees c
+clue D is sees c
+clue E only beside c
+clue F is sees u
+clue F is not sees 4
+clue G only beside o
+clue H dir A -1 1
+clue H is col 10
+clue I is line row j
 clue * count 0 on 6
-extra A is not sees j
-extra B is in G|L
-extra B is not sees y
-extra C is in A|I
-extra C is not sees 9
-extra F is col 7
-extra G is not border
-extra H is beside 6
-extra I is in K|L
-extra I is in F|K
-solution A=1:6:4 B=1:9:5 C=1:8:1 D=1:1:10 E=1:4:3 F=1:5:7 G=1:3:8 H=1:7:6 I=1:2:9 V=1:10:2
+extra A is not sees h
+extra A is not sees 9
+extra B is line row 6
+extra B is in J|K
+extra C is in B|E
+extra C is in B|F
+extra D is not border
+extra G is line row x
+extra H is sees 6
+extra I only beside a
+solution A=1:7:6 B=1:2:7 C=1:10:5 D=1:4:9 E=1:5:8 F=1:1:1 G=1:8:3 H=1:3:10 I=1:9:2 V=1:6:4
 ''',
   '''
 case huge-044
@@ -4165,95 +4166,101 @@ solution A=1:9:2 B=1:4:4 C=1:10:5 D=1:7:1 E=1:6:8 F=1:3:9 G=1:5:7 H=1:8:3 I=1:1:
   '''
 case huge-052
 setting train
-area A Station Cafe
-area B Waiting Room
-area C Parcels
-area D Cloakroom
-area E Engine
-area F Buffet
-area G Baggage Van
-area H Ticket Hall
+area A Waiting Room
+area B Cloakroom
+area C Ticket Hall
+area D Station Cafe
+area E 1st Class
+area F Sleeper
+area G Engine
+area H Parcels
 area I Forecourt
 area J Platform 1
-area K Platform 2
-kind s sit stool
+area K Garden
+area L Platform 2
 kind o block clock
-kind 2 block cardboard box
 kind 4 block locker
+kind g block plant
+kind s sit stool
+kind y sit seat pair table
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
-kind r block dining table
-kind n sit mail sacks
-kind g block plant
-kind d behind sales counter
+kind 2 block cardboard box
 kind u block phone box
-kind 9 block bin
 kind j block street lamp
 kind 6 sit park bench
+kind 0 block flower bush
+kind q block bush
+kind m block tree
 grid Train 10 10
-A.. H.. H.. H.. I.. I.. I.. I.. I.. I..
-As. H.. Hd2 H.. I.. I.. I.. I.. I.. I..
-A.. H.. Hd2 H.. Iu. I.. I.. I.. I.. I..
-B.. Hg. H.. H.. I.. I.. I9. I.. I.. I..
-Bo. H.. H.. H.. I.. I9. Ij. I.. Ij. I..
-B.. Hg. H.. H.. I.. I.. I.. I.. I.. I..
-C2. J.. J.. J63 J63 J63 J.. J.. J.. J..
-C.. J.. J.. J.. J.. Jj. J.. J.. J.. J..
-D4. Eh. Ep. F.. Fr. F.. Gn1 Gn1 G.. ---
-D.. K.. K.. K.. K.. Kj. K.. K.. K.. Kj.
-open Train 8 1 E door closed
-open Train 10 1 E door
-open Train 6 3 S door
-open Train 3 1 S door closed
-open Train 1 1 E door
-open Train 3 1 W window
-open Train 6 1 W window
-open Train 7 1 E window
-open Train 9 1 W window
-open Train 9 2 S window
-open Train 9 4 S window
-open Train 9 5 N window
-open Train 9 7 S window
-open Train 9 8 S window
-open Train 1 4 E window
+A.. A.. Ao. B4. B.. B.. Cg. C.. D.. Ds.
+H2. J.. J.. Ey1 L.. L.. K.. K.. K.. K..
+H.. J.. Jj. Ey1 Lj. L.. Kq. Km. K.. K..
+I.. J63 Jj. E.. L.. L.. K65 K65 K65 K..
+I.. J63 J.. Fx2 L.. L.. K.. K.. K.. K..
+I.. J63 J.. Fx2 L.. L66 K0. K.. K.. K0.
+I.. J.. J.. F.. Lj. L66 K.. K.. K.. Kq.
+Ij. J.. J.. Gp. Lo. L66 K.. K.. K.. K..
+I.. J.. J.. Gh. L.. L.. K.. K.. K.. K..
+Iu. J.. J.. --- L.. L.. K.. K64 K64 K64
+open Train 1 2 S door
+open Train 1 5 S door
+open Train 1 8 S door
+open Train 1 9 S door closed
+open Train 3 1 E door closed
+open Train 1 8 E door
+open Train 1 1 N window
+open Train 1 3 S window
+open Train 1 4 N window
+open Train 1 5 N window
+open Train 1 8 N window
+open Train 1 10 N window
+open Train 1 10 S window
+open Train 2 4 E window
 open Train 3 4 E window
-open Train 6 2 S window
-person A Anna f glasses
-person B Bea f hat
-person C Carl m hat
-person D Dana f hat
-person E Eva f hat,glasses
-person F Finn m glasses,scarf
-person G Gina f
-person H Hana f scarf
-person I Ida f hat
-silent V Vera f
+open Train 5 4 W window
+open Train 7 4 E window
+open Train 8 4 W window
+open Train 9 4 S window
+open Train 2 1 E window
+open Train 3 1 W window
+person A Adam m hat
+person B Bea f
+person C Cora f scarf
+person D Dana f
+person E Eli m hat,scarf
+person F Finn m hat
+person G Gus m glasses,scarf
+person H Hugo m glasses
+person I Ida f
+silent V Vicky f
 clue A is in G|I
-clue A only beside j
-clue B offset I -2 *
-clue C is row 2
-clue D is front window
-clue E is line row u
-clue F is in C|K
-clue F is not front window
-clue G dir D 1 1
-clue G is beside 9
-clue H with C
-clue H is row 6
-clue I is in F|J
-clue * group m border
-extra A is line row g
-extra B is sees 6
-extra C is in F|I
-extra C is not sees 9
-extra D is not sees 2
-extra D is in H|J
-extra E is not sees u
-extra F is in B|K
-extra G is sees u
-extra H is not sees g
-extra I is in E|F
-solution A=1:4:9 B=1:7:7 C=1:2:10 D=1:1:4 E=1:3:1 F=1:10:3 G=1:5:5 H=1:6:8 I=1:9:6 V=1:8:2
+clue A is line row j
+clue B is line row q
+clue C is beside o
+clue C is col 5
+clue D is areacorner
+clue E is not beside 0
+clue F is corner
+clue G is in F|J
+clue G is row 7
+clue G is not sees j
+clue H is line col 4
+clue I is sees o
+clue * count 1 on y
+extra A is in B|I
+extra B is in F|K
+extra B is line col 6
+extra D is in A|K
+extra D is in D|K
+extra E is not sees p
+extra E is not sees o
+extra F is in A|D
+extra H is in B|E
+extra I is in C|L
+extra I is not border
+solution A=1:4:1 B=1:3:9 C=1:9:5 D=1:10:7 E=1:5:8 F=1:1:10 G=1:7:2 H=1:2:4 I=1:8:6 V=1:6:3
 ''',
   '''
 case huge-053
@@ -4658,9 +4665,9 @@ area A Cloakroom
 area B Ticket Hall
 area C Station Cafe
 area D Parcels
-area E Engine
+area E Buffet
 area F 2nd Class
-area G Buffet
+area G Engine
 area H Platform 1
 area I Waiting Room
 area J Forecourt
@@ -4669,10 +4676,10 @@ kind 4 block locker
 kind g block plant
 kind s sit stool
 kind 2 block cardboard box
+kind r block dining table
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
-kind c sit train seat
-kind r block dining table
 kind j block street lamp
 kind o block clock
 kind u block phone box
@@ -4681,7 +4688,7 @@ kind 6 sit park bench
 grid Steam_Train 10 10
 A.. H.. H.. H.. H.. H.. H.. Ho. H.. Hj.
 A.. H.. H.. H.. H.. H.. H.. H.. H.. Hj.
-A4. Eh. Ep. Fc. F.. F.. G.. Gr. G.. ---
+A4. Er. E.. E.. F.. Fc. F.. Gp. Gh. ---
 Bg. K.. K.. K.. K.. K.. K.. K61 K61 K61
 B.. Kj. K.. K.. K.. K.. K.. K.. Kj. K..
 B.. I.. I.. I.. Ic. I.. I.. J.. J.. J..
@@ -4701,13 +4708,14 @@ open Steam_Train 5 1 E window
 open Steam_Train 8 1 W window
 open Steam_Train 10 1 W window
 open Steam_Train 3 2 N window
-open Steam_Train 3 4 S window
+open Steam_Train 3 3 S window
 open Steam_Train 3 5 N window
-open Steam_Train 3 7 S window
-open Steam_Train 3 9 S window
-open Steam_Train 6 3 N window
+open Steam_Train 3 6 N window
+open Steam_Train 3 9 N window
+open Steam_Train 3 9 E window
+open Steam_Train 6 7 E window
 open Steam_Train 9 7 E window
-open Steam_Train 10 5 S window
+open Steam_Train 10 2 S window
 person A Adam m
 person B Bea f hat
 person C Cora f
@@ -4718,31 +4726,31 @@ person G Gus m
 person H Hugo m hat,scarf
 person I Ida f scarf
 silent V Viola f
-clue A is line col r
-clue B is line col s
-clue C is in A|I
-clue C offset I -3 -1
-clue D is sees g
-clue D is sees 2
-clue E is not areacorner
-clue E is in J
-clue F is front door
-clue G is in D|H
-clue G is col 5
-clue H others f 2
-clue H is line row g
-clue I dir G 1 -1
-extra A is not sees 9
-extra A is line row j
-extra B is in G|H
-extra B is not sees j
-extra C is in C|I
-extra E is not border
-extra F is sees j
-extra H is in I|K
-extra I is not sees c
-extra I is in B|I
-solution A=1:2:8 B=1:3:7 C=1:7:2 D=1:8:1 E=1:6:9 F=1:5:6 G=1:1:5 H=1:9:4 I=1:10:3 V=1:4:10
+clue A offset B 1 *
+clue A alonewith B
+clue A is not sees 9
+clue B is line col 9
+clue C dist I 6
+clue D only beside 6
+clue E others m 1
+clue E is sees c
+clue F is in E|J
+clue F is line col o
+clue G is in F|H
+clue H is in H|K
+clue H is line row j
+clue I is sees 2
+extra B is in A|J
+extra C is row 6
+extra C is not sees j
+extra D is not border
+extra E is not sees g
+extra F is front window
+extra G is not sees h
+extra G is beside o
+extra H is in J|K
+extra I is in C|E
+solution A=1:10:9 B=1:9:10 C=1:6:5 D=1:4:7 E=1:1:6 F=1:3:3 G=1:2:8 H=1:5:4 I=1:8:1 V=1:7:2
 ''',
   '''
 case huge-059
@@ -5383,100 +5391,99 @@ solution A=1:4:1 B=1:2:10 C=1:1:6 D=1:3:9 E=1:7:3 F=1:10:5 G=1:8:8 H=1:5:4 I=1:9
   '''
 case huge-067
 setting train
-area A Ticket Hall
-area B Waiting Room
-area C Cloakroom
-area D Station Cafe
-area E Engine
-area F 1st Class
-area G 2nd Class
-area H Parcels
-area I Forecourt
+area A Station Cafe
+area B Cloakroom
+area C Waiting Room
+area D Parcels
+area E 2nd Class
+area F Buffet
+area G Engine
+area H Ticket Hall
+area I Garden
 area J Platform 1
 area K Platform 2
 area L Platform 3
-kind g block plant
-kind o block clock
-kind 4 block locker
 kind s sit stool
+kind 4 block locker
+kind c sit train seat
+kind 2 block cardboard box
+kind r block dining table
 kind h block train nose
 kind p sit driver seat
-kind c sit train seat
-kind y sit seat pair table
-kind 2 block cardboard box
-kind u block phone box
+kind g block plant
+kind d behind sales counter
+kind o block clock
+kind m block tree
 kind j block street lamp
-kind 9 block bin
 kind 6 sit park bench
+kind 8 block kiosk
 grid Train 10 10
-I.. I.. I.. I.. Ij. Ij. H2. H.. H.. A..
-I.. I9. Iu. I.. I.. I.. H.. H2. H.. Ag.
-J.. J.. J.. J.. Jj. J.. J.. J.. J.. A..
-J.. J.. J62 J62 J62 J.. J.. J.. J.. B..
---- --- --- --- --- --- --- --- --- B..
-K.. K.. K63 K63 K63 K.. K.. K.. K.. Bo.
-K.. K.. K.. K.. K.. Kj. K.. K.. K.. C..
---- Gy1 Gy1 G.. Fc. F.. F.. Ep. Eh. C4.
-L.. L.. L.. L64 L64 L64 L.. Lj. L.. D..
-L.. L.. L.. L.. L.. L.. L.. L.. L.. Ds.
-open Train 3 10 W door
-open Train 4 10 W door
-open Train 7 10 W door
-open Train 9 10 W door
-open Train 2 7 S door closed
-open Train 3 10 S door
-open Train 1 10 W door
-open Train 1 10 E window
-open Train 2 10 E window
-open Train 4 10 E window
-open Train 5 10 E window
-open Train 8 10 E window
-open Train 9 10 E window
-open Train 10 10 E window
-open Train 8 9 S window
-open Train 8 5 N window
-open Train 8 5 S window
-open Train 8 2 N window
-open Train 8 2 S window
-open Train 1 7 N window
-open Train 2 7 W window
-person A Anna f
-person B Bea f
-person C Cora f
+A.. Hd1 H.. H.. Ho. H.. H.. I.. I.. I..
+As. Hd1 H.. H.. H.. H.. H.. I.. I.. I..
+A.. H.. H.. H.. Hg. Hg. H.. I.. Im. Im.
+B.. J.. J.. J.. J.. J62 J62 J62 J.. J..
+B.. Jj. J8. J.. J.. J.. J.. J.. J.. J..
+B4. E.. Ec. E.. F.. Fr. F.. Gp. Gh. ---
+Cc. K.. K.. K.. K.. K.. K.. K63 K63 K63
+C.. Kj. K.. K.. K.. K.. K.. K.. Kj. K..
+D.. --- --- --- --- --- --- --- --- ---
+D2. Lj. L.. L.. L.. L.. L.. Lj. L.. L..
+open Train 4 1 E door closed
+open Train 3 3 S door
+open Train 3 1 S door closed
+open Train 3 1 E door closed
+open Train 8 1 S door closed
+open Train 8 1 E door
+open Train 3 1 W window
+open Train 4 1 W window
+open Train 6 1 W window
+open Train 8 1 W window
+open Train 10 1 E window
+open Train 10 1 W window
+open Train 6 2 N window
+open Train 6 3 N window
+open Train 6 5 N window
+open Train 6 7 S window
+open Train 6 8 S window
+open Train 6 9 N window
+open Train 1 6 N window
+open Train 1 7 E window
+open Train 3 5 S window
+person A Adam m
+person B Ben m glasses
+person C Carl m
 person D Dan m
-person E Eva f scarf
-person F Faye f scarf
-person G Gus m glasses
-person H Hana f hat
-person I Ida f glasses,scarf
-silent V Vicky f
-clue A is in I|K
-clue A is not sees j
-clue A is areacorner
-clue B is in E|K
-clue B is col 2
-clue C is sees 6
-clue D alonewith C
-clue D is col 6
-clue E is beside 6
-clue F is in G|H
-clue G is sees g
-clue H offset I -1 *
-clue H is corner
-clue I is in C|H
-clue * count 1 on 6
-clue * count 0 on y
-extra C is in L
-extra C is not sees y
-extra D is in F|L
-extra E is line col y
-extra E is in J|K
-extra F is line col 6
-extra G is in B|K
-extra H is in A|I
-extra I is front door
-extra I is in B|H
-solution A=1:6:9 B=1:7:2 C=1:10:5 D=1:9:6 E=1:3:3 F=1:8:4 G=1:5:10 H=1:1:1 I=1:2:7 V=1:4:8
+person E Eli m
+person F Finn m
+person G Gina f hat,scarf
+person H Hugo m hat
+person I Ivan m glasses,scarf
+silent V Vince m
+clue A is line col 4
+clue B offset C * -2
+clue B is beside g
+clue C is in J|K
+clue C is not sees j
+clue D offset B * 1
+clue D is col 5
+clue E is corner
+clue F is in E|J
+clue G is in J
+clue G is beside j
+clue H dist A 3
+clue I is in B|H
+extra A is in B|D
+extra A is front door
+extra B is not sees d
+extra C is in B|K
+extra D is front window
+extra E is in A|I
+extra F is sees 8
+extra F is in F|J
+extra H is not sees m
+extra H is not sees 2
+extra I is line col 6
+solution A=1:9:1 B=1:3:4 C=1:7:6 D=1:6:5 E=1:1:10 F=1:5:9 G=1:4:2 H=1:10:3 I=1:2:7 V=1:8:8
 ''',
   '''
 case huge-068
@@ -5903,9 +5910,9 @@ area A Waiting Room
 area B Station Cafe
 area C Cloakroom
 area D Ticket Hall
-area E Engine
+area E Sleeper
 area F Buffet
-area G Sleeper
+area G Engine
 area H Parcels
 area I Garden
 area J Platform 1
@@ -5916,10 +5923,10 @@ kind c sit train seat
 kind s sit stool
 kind 4 block locker
 kind g block plant
+kind x sit bunk berth
+kind r block dining table
 kind h block train nose
 kind p sit driver seat
-kind r block dining table
-kind x sit bunk berth
 kind 2 block cardboard box
 kind a block trunk stack
 kind 3 block crate
@@ -5932,14 +5939,14 @@ kind u block phone box
 grid Steam_Train 11 11
 I.. I.. J.. J.. --- K.. K.. --- M.. M.. L9.
 I.. Im. J.. J.. --- Kj. K.. --- Mj. M.. L..
-H.. H.. J.. J.. --- K63 K.. G.. M.. M.. L..
-H.. H.. J.. Jj. --- K63 K.. Gx1 Mj. M.. L..
-H.. H.. J.. J9. --- K63 K.. Gx1 M.. M.. Lu.
+H.. H.. J.. J.. --- K63 K.. Gh. M.. M.. L..
+H.. H.. J.. Jj. --- K63 K.. Gp. Mj. M.. L..
+H.. H.. J.. J9. --- K63 K.. F.. M.. M.. Lu.
 H.. H.. J.. Jj. --- K.. K.. F.. M64 M9. L..
 H.. H.. J.. J.. --- K.. Kj. Fr. M64 M.. L..
-H.. H2. J.. J.. --- K.. K.. F.. M64 M.. L..
-H3. Ha2 Jo. J.. --- K.. K.. Ep. M.. M.. L..
-H2. Ha2 J.. J.. --- K.. K.. Eh. M.. M.. L9.
+H.. H2. J.. J.. --- K.. K.. E.. M64 M.. L..
+H3. Ha2 Jo. J.. --- K.. K.. Ex1 M.. M.. L..
+H2. Ha2 J.. J.. --- K.. K.. Ex1 M.. M.. L9.
 Ac. A.. A.. Bs. B.. B.. C.. C4. C.. Dg. D..
 open Steam_Train 11 3 N door
 open Steam_Train 11 6 N door
@@ -5955,14 +5962,15 @@ open Steam_Train 11 7 S window
 open Steam_Train 11 8 S window
 open Steam_Train 11 10 N window
 open Steam_Train 11 11 E window
-open Steam_Train 9 8 W window
-open Steam_Train 7 8 E window
 open Steam_Train 8 8 E window
+open Steam_Train 10 8 W window
+open Steam_Train 5 8 W window
+open Steam_Train 7 8 W window
+open Steam_Train 3 8 E window
 open Steam_Train 3 8 W window
-open Steam_Train 5 8 E window
-open Steam_Train 3 1 N window
-open Steam_Train 3 2 N window
-open Steam_Train 5 2 E window
+open Steam_Train 3 1 W window
+open Steam_Train 4 1 W window
+open Steam_Train 9 1 W window
 person A Adam m glasses
 person B Ben m hat,glasses,scarf
 person C Cora f glasses
@@ -5974,29 +5982,35 @@ person H Hugo m hat
 person I Ida f
 person J Jack m hat,scarf
 silent V Vlad m
-clue A is sees 4
-clue B is beside x
-clue C offset D 1 *
-clue C is in D|J
-clue D is not in M
-clue E is beside 9
-clue F only beside j
-clue G is line row 9
-clue H dir B 1 -1
-clue H offset G * 2
-clue I is sees j
-clue I is line col m
-clue J is in D|L
-clue J is row 7
-extra A is in B|L
-extra A is line row s
-extra C is in G|J
-extra D is sees 3
-extra E is line col g
-extra F is col 7
-extra G is in J|L
-extra H is in H|K
-solution A=1:11:5 B=1:3:8 C=1:2:3 D=1:1:1 E=1:5:10 F=1:8:7 G=1:10:4 H=1:4:6 I=1:6:2 J=1:7:11 V=1:9:9
+clue A dist C 6
+clue A dist D 12
+clue B is areacorner
+clue C is not sees 6
+clue D is in G|L
+clue E is beside 3
+clue F dist A 4
+clue G offset A * 3
+clue H with C
+clue H only beside j
+clue I is sees o
+clue J is in E|F
+clue * more L F
+extra A is not sees h
+extra B is in I|M
+extra B is in C|M
+extra C is in H|K
+extra C is in F|K
+extra D is in C|L
+extra D is line row j
+extra F is not sees u
+extra F is in J|L
+extra G is in B|C
+extra G is in B|K
+extra H is in J|K
+extra I is in D|J
+extra I is not sees j
+extra J is on x
+solution A=1:7:2 B=1:1:10 C=1:5:6 D=1:4:11 E=1:8:1 F=1:9:4 G=1:11:5 H=1:2:7 I=1:3:3 J=1:10:8 V=1:6:9
 ''',
   '''
 case huge-074
@@ -6685,105 +6699,104 @@ solution A=1:4:7 B=1:9:4 C=1:5:1 D=1:10:11 E=1:2:9 F=1:7:3 G=1:3:5 H=1:8:2 I=1:6
   '''
 case huge-082
 setting train
-area A Waiting Room
-area B Ticket Hall
-area C Parcels
-area D Cloakroom
-area E Engine
-area F 1st Class
-area G Sleeper
-area H Station Cafe
+area A Station Cafe
+area B Cloakroom
+area C Ticket Hall
+area D Waiting Room
+area E Sleeper
+area F 2nd Class
+area G Engine
+area H Parcels
 area I Forecourt
 area J Platform 1
-area K Garden
-area L Platform 2
-kind o block clock
-kind g block plant
-kind 2 block cardboard box
+area K Platform 2
+kind s sit stool
 kind 4 block locker
+kind g block plant
+kind c sit train seat
+kind x sit bunk berth
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind x sit bunk berth
-kind s sit stool
-kind w behind coffee bar
-kind v block pastry case
+kind 2 block cardboard box
+kind a block trunk stack
+kind n sit mail sacks
+kind 3 block crate
 kind u block phone box
-kind 9 block bin
 kind j block street lamp
+kind 9 block bin
 kind 6 sit park bench
-kind m block tree
-kind 0 block flower bush
+kind l block suitcase
+kind o block clock
 grid Train 11 11
-Ao. H.. H.. H.. H.. H.. I.. I.. I.. I.. I..
-A.. H.. H.. H.. Hv4 Hs. I.. Ij. I.. I9. I..
-A.. Hw3 H.. H.. Hv4 H.. I.. I.. I.. I.. I9.
-B.. Hw3 H.. H.. H.. H.. I.. I.. I.. I.. Iu.
-Bg. H.. H.. H.. H.. H.. I.. I.. I.. I.. Ij.
-B.. J.. J.. J.. J.. J.. J.. J.. J.. J.. J..
-C.. Jj. J.. J.. J.. J.. J.. J.. J65 J65 J65
-C2. Eh. Ep. Fy1 Fy1 F.. G.. Gx2 Gx2 --- ---
-C.. L.. L.. L66 L66 L66 L.. Lj. L.. L.. L..
-D4. L.. L.. L.. L.. L.. L.. L.. L.. L.. L..
-D.. K.. Km. Km. K.. K.. K.. K.. K.. K.. K0.
-open Train 6 1 E door
-open Train 9 1 E door closed
-open Train 11 1 E door
-open Train 5 2 S door
-open Train 3 1 S door
-open Train 2 1 E door
-open Train 6 1 S door closed
-open Train 1 1 W window
-open Train 5 1 W window
-open Train 7 1 W window
-open Train 9 1 W window
-open Train 10 1 W window
-open Train 11 1 W window
-open Train 8 3 N window
-open Train 8 4 S window
-open Train 8 5 S window
-open Train 8 7 S window
-open Train 8 9 N window
-open Train 1 2 N window
-open Train 1 4 N window
-open Train 3 6 E window
-person A Adam m glasses,scarf
-person B Ben m hat,scarf
-person C Carl m
-person D Dan m
-person E Eva f
-person F Faye f glasses
-person G Gina f
+I.. Ij. H.. Ha6 H.. H3. H.. H.. H.. H.. A..
+I.. Iu. H.. Ha6 H.. H.. H.. H.. H.. H.. As.
+I.. I.. H.. H2. H.. H.. H.. H.. H.. H.. A..
+I.. I.. Hn5 H.. H.. H.. H.. H.. H.. H.. B..
+I9. I.. Hn5 H.. Ha3 H.. H2. H.. H.. H3. B4.
+I.. I.. H.. H.. Ha3 H.. Hn4 Hn4 H.. H.. B..
+J.. J.. J.. J67 J67 J67 J.. Jj. Jj. J.. C..
+J.. J.. J.. Jl. J.. J.. J.. J.. J.. J.. C..
+--- --- Gh. Gp. F.. Fy2 Fy2 Ex1 Ex1 E.. Cg.
+K.. K68 K68 K68 Kl. K.. K.. K.. K.. K.. Dc.
+Kj. K.. Ko. K.. Kj. K.. K.. K.. K.. K.. D..
+open Train 7 11 W door closed
+open Train 11 11 W door closed
+open Train 6 10 S door closed
+open Train 3 11 S door
+open Train 1 11 W door
+open Train 6 11 S door
+open Train 4 11 W door
+open Train 2 11 E window
+open Train 6 11 E window
+open Train 8 11 E window
+open Train 8 11 W window
+open Train 10 11 E window
+open Train 11 11 E window
+open Train 9 9 N window
+open Train 9 9 S window
+open Train 9 5 S window
+open Train 9 7 S window
+open Train 9 3 S window
+open Train 9 3 W window
+open Train 1 6 N window
+open Train 3 3 W window
+open Train 6 9 S window
+person A Adam m
+person B Bea f hat,glasses,scarf
+person C Carl m hat,scarf
+person D Dana f glasses,scarf
+person E Eli m
+person F Faye f hat,glasses,scarf
+person G Gus m
 person H Hana f hat,scarf
-person I Ivan m hat,glasses
-person J Jack m glasses
+person I Ida f hat
+person J Jack m hat,scarf
 silent V Vince m
-clue A is line col v
-clue B is row 3
-clue B is in G|I
-clue B is line col j
-clue C is on s
+clue A is col 8
+clue B is in I
+clue C is sees 4
+clue C is line row l
 clue D dir A 1 -1
-clue D dist E 11
-clue D is in C|J
-clue E dir H -1 0
-clue F others m 1
-clue G dist H 5
-clue H is line row 4
-clue I is sees m
-clue J is line col y
-clue J is row 5
-clue * more D F
-extra A is beside v
-extra E is not sees 6
-extra E is col 9
-extra F is in B|J
-extra F is line col 9
-extra G is line row y
-extra G is in C|G
-extra H is line col 6
-extra I is areacorner
-solution A=1:4:5 B=1:3:8 C=1:2:6 D=1:6:3 E=1:1:9 F=1:7:11 G=1:8:7 H=1:10:10 I=1:11:1 J=1:5:4 V=1:9:2
+clue D is line col 3
+clue E dir B -1 1
+clue E is not beside 3
+clue F dist B 9
+clue F is row 3
+clue F is not sees j
+clue G is line col o
+clue G only beside n
+clue H is line col 6
+clue I is in C|H
+clue J only beside y
+extra A is line row 3
+extra B is not sees 9
+extra D is not sees l
+extra E is in A|H
+extra H is line col 2
+extra H is in H|K
+extra I is line row 9
+solution A=1:1:8 B=1:4:2 C=1:8:11 D=1:7:6 E=1:2:7 F=1:3:10 G=1:6:3 H=1:11:4 I=1:5:9 J=1:9:5 V=1:10:1
 ''',
   '''
 case huge-083
@@ -7212,105 +7225,103 @@ solution A=1:4:6 B=1:3:11 C=1:10:8 D=1:6:7 E=1:11:9 F=1:9:3 G=1:5:1 H=1:2:10 I=1
   '''
 case huge-088
 setting train_vintage
-area A Station Cafe
-area B Waiting Room
-area C Cloakroom
+area A Ticket Hall
+area B Cloakroom
+area C Station Cafe
 area D Parcels
-area E Engine
-area F Sleeper
-area G Baggage Van
-area H Ticket Hall
-area I Garden
+area E 1st Class
+area F Baggage Van
+area G Engine
+area H Waiting Room
+area I Forecourt
 area J Platform 1
 area K Platform 2
 area L Platform 3
-kind s sit stool
-kind o block clock
+kind g block plant
 kind 4 block locker
+kind s sit stool
 kind 2 block cardboard box
+kind c sit train seat
+kind l block suitcase
 kind h block train nose
 kind p sit driver seat
-kind x sit bunk berth
-kind n sit mail sacks
-kind g block plant
-kind d behind sales counter
-kind m block tree
-kind q block bush
+kind o block clock
+kind u block phone box
 kind j block street lamp
+kind 9 block bin
 kind 6 sit park bench
 grid Steam_Train 11 11
-Iq. Im. I.. J64 J.. --- K.. K.. --- L.. L..
-I.. I.. I.. J64 J.. --- K.. K.. --- L.. L..
-I.. I.. Iq. J64 Jj. --- Kj. K65 Gn2 L.. L..
-I.. Im. I.. J.. J.. --- K.. K65 Gn2 Lj. L..
-H.. H.. H.. J.. J.. --- K.. K65 G.. L66 L..
-Hg. H.. H.. J.. J.. --- K.. K.. F.. L66 L..
-H.. Hd3 Hg. J.. J.. --- K.. K.. Fx1 L66 L..
-H.. Hd3 H.. J.. J.. --- K.. K.. Fx1 L.. L..
-H.. H.. H.. J.. J.. --- K.. K.. Ep. L.. L..
-H.. H.. H.. J.. Jj. --- K.. Kj. Eh. Lj. L..
-As. A.. A.. B.. Bo. B.. C.. C.. C4. D2. D..
-open Steam_Train 11 4 N door closed
-open Steam_Train 11 7 N door
-open Steam_Train 11 11 N door
-open Steam_Train 9 3 E door
-open Steam_Train 11 3 E door
-open Steam_Train 11 3 N door
-open Steam_Train 11 6 E door
-open Steam_Train 11 1 W window
-open Steam_Train 11 5 N window
-open Steam_Train 11 5 S window
-open Steam_Train 11 7 S window
-open Steam_Train 11 9 S window
-open Steam_Train 11 10 N window
-open Steam_Train 11 11 S window
-open Steam_Train 9 9 W window
-open Steam_Train 6 9 W window
-open Steam_Train 7 9 W window
-open Steam_Train 3 9 E window
-open Steam_Train 4 9 W window
-open Steam_Train 5 1 W window
-open Steam_Train 7 1 W window
-open Steam_Train 8 3 E window
-person A Adam m hat,glasses
-person B Bea f scarf
-person C Carl m
-person D Dan m
-person E Eva f
-person F Faye f
-person G Gina f hat,scarf
+Ag. Hg. H.. H.. H.. H.. H.. Ho. H.. I.. I..
+A.. H.. H.. Hc. H.. H.. H.. H.. H.. I.. Ij.
+A.. H.. Hg. H.. H.. H.. H.. H.. H.. I.. Ij.
+B.. H.. H.. H.. H.. Hc. Hs. Hs. H.. I.. Iu.
+B4. J.. J9. J.. J.. J.. J.. J.. J.. Jo. J..
+B.. J.. J.. J.. J.. J.. J.. J9. Jj. Jj. J..
+C.. --- --- --- --- --- --- --- --- --- ---
+Cs. K9. K.. K.. Kj. K.. K.. K.. K.. K.. K..
+C.. K9. K.. Kj. K.. K.. K.. K61 K61 K61 K..
+D2. E.. Ec. E.. F.. Fl. F.. Gp. Gh. --- ---
+D.. L.. L.. L.. L.. Lj. L.. L.. Lj. L.. L..
+open Steam_Train 6 1 E door
+open Steam_Train 11 1 E door
+open Steam_Train 4 5 S door
+open Steam_Train 3 1 S door closed
+open Steam_Train 2 1 E door
+open Steam_Train 6 1 S door
+open Steam_Train 4 1 E door closed
+open Steam_Train 3 1 W window
+open Steam_Train 4 1 W window
+open Steam_Train 6 1 W window
+open Steam_Train 7 1 E window
+open Steam_Train 8 1 W window
+open Steam_Train 11 1 S window
+open Steam_Train 10 2 N window
+open Steam_Train 10 2 S window
+open Steam_Train 10 5 N window
+open Steam_Train 10 6 S window
+open Steam_Train 10 9 N window
+open Steam_Train 10 9 S window
+open Steam_Train 1 2 N window
+open Steam_Train 1 7 N window
+open Steam_Train 4 4 S window
+person A Anna f
+person B Ben m
+person C Cora f
+person D Dana f hat,glasses,scarf
+person E Eva f scarf
+person F Faye f hat,glasses
+person G Gina f hat
 person H Hana f
-person I Ida f scarf
-person J Jack m
-silent V Vanda f
-clue A is beside 6
-clue B is in G|K
-clue C is sees 4
-clue D is in K|L
-clue D is row 2
+person I Ivan m hat
+person J Jack m glasses
+silent V Vlad m
+clue A is in G|H
+clue A is border
+clue B is sees 9
+clue C only beside o
+clue D is sees j
+clue E offset A * 2
 clue E is in A|K
-clue E is line row h
-clue F offset A -2 -1
-clue G dist J 10
-clue H is beside m
-clue H is row 3
-clue I is in J
-clue I is not beside j
-clue J dir B 1 -1
-clue * count 2 on 6
-extra A is line row x
-extra B is in E|G
-extra B is not sees n
-extra C is not sees j
-extra D is in J|K
-extra F is in H|L
-extra F is beside j
-extra G is not sees g
-extra G is not sees 2
-extra I is not sees d
-extra J is in F|H
-extra J is not sees x
-solution A=1:7:11 B=1:4:9 C=1:11:6 D=1:2:8 E=1:10:7 F=1:5:10 G=1:1:4 H=1:3:2 I=1:6:5 J=1:8:1 V=1:9:3
+clue F is sees 4
+clue G is in L
+clue G is corner
+clue H is line row g
+clue H is col 4
+clue I is in F|L
+clue J is beside g
+clue * count 1 on 6
+extra A is sees g
+extra B is in A|J
+extra B is not sees o
+extra C is in C|J
+extra D is in I
+extra D is line col o
+extra E is row 9
+extra F is sees s
+extra I only beside l
+extra J is in H|J
+extra J is line col g
+solution A=1:1:6 B=1:6:2 C=1:5:9 D=1:2:10 E=1:9:8 F=1:7:1 G=1:11:11 H=1:3:4 I=1:10:5 J=1:4:3 V=1:8:7
 ''',
   '''
 case huge-089
@@ -8002,102 +8013,108 @@ solution A=1:1:5 B=1:11:1 C=1:3:10 D=1:10:2 E=1:7:9 F=1:6:7 G=1:8:3 H=1:2:6 I=1:
   '''
 case huge-097
 setting train
-area A Waiting Room
-area B Cloakroom
-area C Parcels
-area D Station Cafe
-area E Engine
-area F Buffet
-area G 2nd Class
-area H Platform 1
-area I Platform 2
-area J Ticket Hall
-area K Forecourt
-area L Platform 3
+area A Ticket Hall
+area B Parcels
+area C Waiting Room
+area D Cloakroom
+area E Sleeper
+area F 2nd Class
+area G Engine
+area H Station Cafe
+area I Garden
+area J Platform 1
+area K Platform 2
+area L Forecourt
+area M Platform 3
+kind g block plant
+kind 2 block cardboard box
 kind o block clock
 kind 4 block locker
-kind 2 block cardboard box
-kind s sit stool
+kind x sit bunk berth
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
-kind r block dining table
-kind c sit train seat
+kind w behind coffee bar
+kind 0 block flower bush
 kind j block street lamp
 kind 6 sit park bench
 kind l block suitcase
-kind d behind sales counter
-kind u block phone box
+kind 8 block kiosk
 kind 9 block bin
+kind u block phone box
 grid Train 11 11
-H.. H.. H.. H.. Hj. Hj. H.. Ho. H.. H.. A..
---- --- --- --- --- --- --- --- --- --- A..
-I.. I.. I.. I.. I.. Il. I.. Il. I.. Ij. Ao.
-I.. Ij. I.. I.. I.. I61 I61 I61 I.. I.. B..
---- --- Gc. G.. G.. F.. F.. Fr. Ep. Eh. B4.
-L.. L.. L.. L.. L.. Lj. L.. L.. L.. Lj. B..
-L.. L.. L63 L63 L63 L.. L.. L.. L.. L.. C..
-K.. K.. K.. K.. K.. K.. K.. K9. Jd2 J.. C..
-K.. K.. K.. K.. Ku. Kj. K.. K.. Jd2 J.. C2.
-K.. K.. K.. K.. K9. K.. K.. Kj. J.. J.. D..
-K.. K.. K.. K.. K.. K.. K.. K.. J.. J.. Ds.
-open Train 1 11 W door
-open Train 4 11 W door closed
-open Train 7 11 W door
-open Train 8 10 N door closed
-open Train 6 11 S door
-open Train 8 11 W door
-open Train 10 11 W door closed
-open Train 1 11 N window
-open Train 2 11 E window
-open Train 5 11 E window
-open Train 6 11 W window
-open Train 8 11 E window
-open Train 10 11 E window
-open Train 5 10 S window
-open Train 5 6 N window
-open Train 5 6 S window
-open Train 5 3 S window
-open Train 5 3 W window
-open Train 8 9 N window
-open Train 11 9 W window
-person A Adam m hat
-person B Ben m hat,scarf
-person C Cora f glasses
-person D Dana f
-person E Eva f glasses
-person F Finn m glasses,scarf
-person G Gina f
-person H Hana f hat
-person I Ivan m
-person J Jack m
-silent V Vicky f
-clue A dist G 7
-clue B is in F|H
-clue C is beside 9
-clue C is row 11
-clue D is in G|H
-clue E dir I 0 1
-clue F is col 10
-clue G is beside j
-clue H offset G -1 *
-clue H is on 6
-clue I is line col p
-clue J is front window
-extra A is col 1
-extra A is in J|K
-extra B is in F|L
-extra D is in H|J
-extra D is line col j
-extra E is in A
-extra F is in J
-extra F is line row j
-extra G is in K|L
-extra H is in C|L
-extra I is in H|I
-extra I is in I|L
-extra J is in A|L
-extra J is in D|L
-solution A=1:10:1 B=1:5:7 C=1:11:5 D=1:1:2 E=1:2:11 F=1:9:10 G=1:8:6 H=1:7:4 I=1:3:9 J=1:6:3 V=1:4:8
+Ag. Hw3 Hw3 H.. H.. I.. I0. I0. I.. I.. I..
+A.. Jl. J.. J.. J.. Jj. J.. J.. J.. J.. Jj.
+A.. J64 J64 J64 Jl. J.. J.. J.. J.. J.. J..
+B.. --- --- --- --- --- --- --- --- --- ---
+B.. K.. K.. K65 K65 K65 K.. K.. K.. Kj. K..
+B2. K8. K.. K.. K.. K.. K.. Kj. K9. K.. K..
+Co. E.. Ex1 Ex1 Fy2 Fy2 F.. Gp. Gh. --- ---
+C.. M.. M.. M66 M66 M66 M.. M.. M.. M.. M..
+C.. M.. M.. M.. Mj. Mj. M.. M.. M8. M.. M..
+D.. L.. L.. Lj. L.. L.. L9. L.. L.. L9. L..
+D4. L.. L.. L.. L.. Lu. Lj. L.. L.. L.. L..
+open Train 5 1 E door closed
+open Train 9 1 E door
+open Train 10 1 E door
+open Train 1 5 S door
+open Train 3 1 S door
+open Train 9 1 S door
+open Train 1 1 W window
+open Train 2 1 E window
+open Train 4 1 E window
+open Train 5 1 W window
+open Train 8 1 E window
+open Train 9 1 W window
+open Train 10 1 W window
+open Train 11 1 S window
+open Train 7 2 N window
+open Train 7 3 S window
+open Train 7 6 N window
+open Train 7 7 N window
+open Train 7 8 S window
+open Train 7 9 E window
+open Train 1 2 N window
+open Train 1 3 N window
+open Train 1 4 S window
+person A Anna f hat
+person B Bea f hat,glasses,scarf
+person C Cora f hat
+person D Dan m scarf
+person E Eva f hat
+person F Finn m hat,scarf
+person G Gus m
+person H Hana f scarf
+person I Ida f
+person J Jack m hat,glasses
+silent V Viola f
+clue A is col 11
+clue B is not beside w
+clue C is in M
+clue D is line col h
+clue E is line row 6
+clue E is line col 0
+clue F with A
+clue F is front door
+clue G only beside u
+clue H is sees g
+clue I dist J 10
+clue I is in K|M
+clue I is col 4
+clue J dir A -1 0
+clue J is in J|L
+clue * more E H
+extra A is in D|K
+extra B is in E|F
+extra B is not sees x
+extra C is line col y
+extra D is not sees 6
+extra D is not sees j
+extra E is sees l
+extra F is in A|K
+extra H is in B|C
+extra J is in B|J
+solution A=1:6:11 B=1:7:3 C=1:8:5 D=1:1:9 E=1:3:8 F=1:5:2 G=1:10:6 H=1:4:1 I=1:9:4 J=1:2:7 V=1:11:10
 ''',
   '''
 case huge-098
@@ -8531,104 +8548,101 @@ solution A=1:1:9 B=1:8:6 C=1:11:10 D=1:5:7 E=1:6:1 F=1:3:4 G=1:9:5 H=1:4:11 I=1:
   '''
 case huge-103
 setting train_vintage
-area A Parcels
-area B Waiting Room
-area C Ticket Hall
-area D Station Cafe
-area E Engine
-area F 1st Class
-area G Sleeper
-area H Platform 1
-area I Platform 2
-area J Cloakroom
-area K Garden
-area L Platform 3
+area A Cloakroom
+area B Ticket Hall
+area C Parcels
+area D Waiting Room
+area E 1st Class
+area F Baggage Van
+area G Engine
+area H Station Cafe
+area I Garden
+area J Platform 1
+area K Forecourt
+area L Platform 2
+kind 4 block locker
+kind g block plant
 kind 2 block cardboard box
 kind o block clock
-kind g block plant
-kind s sit stool
+kind c sit train seat
+kind n sit mail sacks
 kind h block train nose
 kind p sit driver seat
-kind c sit train seat
-kind x sit bunk berth
+kind s sit stool
+kind 0 block flower bush
 kind j block street lamp
 kind 6 sit park bench
+kind u block phone box
+kind 9 block bin
 kind l block suitcase
-kind 4 block locker
-kind a block trunk stack
-kind m block tree
 grid Steam_Train 11 11
-A.. A2. A.. Bo. B.. B.. C.. Cg. C.. Ds. D..
-Hj. Eh. I.. I.. --- L.. L.. J.. J.. Jl. J..
-H.. Ep. I62 I.. --- L.. L65 J4. J.. J.. J..
-H.. Fc. I62 I.. --- L.. L65 J.. J.. J.. Ja3
-H.. F.. I62 I.. --- L.. L65 J.. J.. J.. Ja3
-H.. F.. I.. I.. --- L.. L.. J.. J.. J.. J..
-Hj. Gx1 I.. Ij. --- L.. Lj. J4. Ja4 J.. Jl.
-H.. Gx1 Il. I.. --- L.. L.. J.. Ja4 J.. J..
-H.. G.. I.. I.. --- L.. Lj. J.. J.. J.. J..
-H.. --- I.. I.. --- L.. L.. K.. Km. Km. K..
-H.. --- I.. I.. --- L.. L.. K.. K.. K.. K..
-open Steam_Train 1 3 S door
-open Steam_Train 1 6 S door
-open Steam_Train 1 7 S door closed
-open Steam_Train 2 8 W door closed
-open Steam_Train 1 6 E door
-open Steam_Train 1 9 S door closed
-open Steam_Train 1 11 S door closed
-open Steam_Train 1 1 S window
-open Steam_Train 1 1 W window
-open Steam_Train 1 5 N window
-open Steam_Train 1 6 N window
-open Steam_Train 1 9 N window
-open Steam_Train 1 11 E window
-open Steam_Train 2 2 E window
-open Steam_Train 4 2 E window
-open Steam_Train 4 2 W window
-open Steam_Train 7 2 W window
-open Steam_Train 9 2 E window
-open Steam_Train 4 11 E window
-open Steam_Train 7 8 W window
-open Steam_Train 9 8 S window
-person A Anna f glasses,scarf
-person B Bea f hat,scarf
-person C Cora f hat,scarf
+I.. J.. J.. --- L.. L.. K.. K.. K.. K.. K..
+I0. J.. Jj. --- L.. Ll. K.. K.. K.. K.. K9.
+I.. J.. J.. Gh. L.. Lo. K.. K.. K.. K.. K..
+I0. J.. J.. Gp. L.. L.. K.. K.. K.. K.. K..
+I.. J.. J.. Fn1 L.. L.. K.. K.. K.. K.. K..
+I.. Jo. J62 Fn1 L.. L63 K.. K.. K.. K.. K..
+I.. J.. J62 F.. Lj. L63 Kj. K.. Kj. K.. K..
+I.. J.. J62 Ec. Ll. L63 Ku. K.. K.. K.. K..
+H.. J.. Jj. E.. L.. L.. K.. K.. K.. K.. K9.
+Hs. J.. J.. E.. L.. L.. K.. K.. K.. K.. K..
+A4. A.. A.. Bg. B.. B.. C.. C.. C2. Do. D..
+open Steam_Train 11 2 N door
+open Steam_Train 11 6 N door
+open Steam_Train 11 8 N door closed
+open Steam_Train 11 11 N door
+open Steam_Train 9 1 E door
+open Steam_Train 11 6 E door closed
+open Steam_Train 11 2 S window
+open Steam_Train 11 3 S window
+open Steam_Train 11 4 S window
+open Steam_Train 11 6 S window
+open Steam_Train 11 7 N window
+open Steam_Train 11 7 S window
+open Steam_Train 11 10 S window
+open Steam_Train 11 11 E window
+open Steam_Train 8 4 W window
+open Steam_Train 9 4 W window
+open Steam_Train 5 4 E window
+open Steam_Train 6 4 E window
+open Steam_Train 3 4 N window
+open Steam_Train 3 4 E window
+open Steam_Train 9 1 W window
+open Steam_Train 10 1 W window
+person A Anna f scarf
+person B Bea f scarf
+person C Carl m hat
 person D Dana f
-person E Eva f glasses
-person F Finn m glasses
+person E Eli m
+person F Faye f hat
 person G Gina f
-person H Hana f
-person I Ivan m scarf
-person J Jade f
-silent V Vicky f
-clue A is in C|H
-clue A is line row a
-clue B is in D|L
-clue B others scarf 1
-clue B is sees j
-clue C offset J 1 *
-clue C is row 4
-clue D alonewith E
-clue E is not beside a
-clue F is in G
-clue G is sees g
-clue H dir J 1 1
-clue H is line row l
-clue I is beside l
-clue I dist E 10
-clue J is in E|J
-clue J is not sees a
-extra A is not sees c
-extra C is in H|L
-extra D is sees m
-extra E is line col m
-extra E is in B|K
-extra F is front window
-extra G is in B|G
-extra H is col 11
-extra I is in I|L
-extra J is in I|J
-solution A=1:5:1 B=1:6:7 C=1:4:6 D=1:10:8 E=1:11:9 F=1:9:2 G=1:1:5 H=1:8:11 I=1:7:3 J=1:3:10 V=1:2:4
+person H Hugo m hat
+person I Ida f scarf
+person J Jack m
+silent V Val m
+clue A alone
+clue A is line row j
+clue B is on 6
+clue C is in D|E
+clue D is line row o
+clue E is line row n
+clue E is col 10
+clue F is sees 6
+clue F is in B|F
+clue G only beside l
+clue H is areacorner
+clue I is beside j
+clue I is line col u
+clue J dir D -1 1
+clue J is line row l
+extra A is not sees j
+extra B is line col j
+extra C is line col c
+extra D is row 3
+extra G is line row 9
+extra H is in K
+extra J is in G|K
+solution A=1:7:1 B=1:8:3 C=1:10:4 D=1:3:8 E=1:5:10 F=1:11:6 G=1:9:5 H=1:1:11 I=1:6:7 J=1:2:9 V=1:4:2
 ''',
   '''
 case huge-104
@@ -9315,107 +9329,108 @@ solution A=1:6:3 B=1:5:8 C=1:7:10 D=1:3:6 E=1:8:2 F=1:4:9 G=1:9:4 H=1:10:5 I=1:2
   '''
 case huge-112
 setting train
-area A Waiting Room
-area B Ticket Hall
-area C Parcels
-area D Cloakroom
-area E Engine
-area F 1st Class
-area G Sleeper
-area H Station Cafe
+area A Station Cafe
+area B Parcels
+area C Cloakroom
+area D Ticket Hall
+area E 1st Class
+area F Baggage Van
+area G Engine
+area H Waiting Room
 area I Garden
 area J Platform 1
-area K Forecourt
-area L Platform 2
-kind o block clock
-kind g block plant
+area K Platform 2
+area L Forecourt
+area M Platform 3
+kind s sit stool
 kind 2 block cardboard box
 kind 4 block locker
+kind g block plant
+kind y sit seat pair table
+kind l block suitcase
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind x sit bunk berth
-kind s sit stool
-kind v block pastry case
-kind 0 block flower bush
-kind 6 sit park bench
+kind o block clock
+kind m block tree
 kind q block bush
 kind j block street lamp
+kind 8 block kiosk
+kind 6 sit park bench
 kind u block phone box
-kind 9 block bin
-kind l block suitcase
 grid Train 11 11
-A.. H.. H.. H.. H.. Hs. I.. I0. I.. I.. Iq.
-Ao. H.. H.. H.. H.. H.. I.. I.. I.. I.. I..
-A.. H.. H.. H.. H.. H.. I0. I.. I.. I.. I..
-B.. H.. H.. H.. Hv3 H.. Iq. I.. I65 I65 I65
-B.. Hv4 Hv4 H.. Hv3 Hs. I.. I.. I.. I.. I..
-Bg. J.. J.. J.. J.. J.. J.. Jj. J.. J.. J..
-C.. J.. J.. J.. J.. J.. J.. J66 J66 J66 J..
-C2. Eh. Ep. Fy1 Fy1 F.. G.. Gx2 Gx2 --- ---
-C.. L.. L.. Lo. L.. L.. L.. Ll. L.. L.. L..
-D.. L.. L.. Lj. Lj. L67 L67 L67 L.. L.. L..
-D4. K.. Kj. K.. K.. K.. Ku. K.. K.. K.. K9.
-open Train 7 1 E door
-open Train 10 1 E door
-open Train 5 4 S door closed
-open Train 3 1 S door
-open Train 1 1 E door
-open Train 4 1 E door closed
-open Train 9 1 S door closed
-open Train 1 1 N window
-open Train 4 1 W window
-open Train 7 1 W window
-open Train 9 1 W window
+I.. I.. J.. J.. --- K.. K.. --- M.. M8. Lj.
+Im. I.. J.. J.. --- K.. K.. --- M.. M.. L..
+I.. I.. J.. Jo. Gh. K.. K.. --- Mj. M.. L..
+I.. I.. J.. J.. Gp. K.. K.. --- Mo. M.. L..
+Im. Iq. J.. J.. F.. K.. K.. --- Mj. M.. L..
+H.. H.. J.. J.. Fl. K.. K.. --- M.. M63 L..
+H.. H.. J.. J.. F.. Kj. K62 --- M.. M63 L..
+Hg. H.. J.. J8. Ey1 K.. K62 --- M.. M63 L..
+H.. Hg. J.. J.. Ey1 K.. K62 --- M.. M.. Lj.
+H.. Ho. Jj. Jj. E.. K.. K.. --- M.. M.. Lu.
+A.. As. A.. B.. B2. B.. C.. C.. C4. D.. Dg.
+open Train 11 6 N door
+open Train 11 7 N door
+open Train 11 10 N door
+open Train 8 2 E door closed
+open Train 11 3 E door
+open Train 11 1 N door
+open Train 11 6 E door
+open Train 11 2 S window
+open Train 11 3 N window
+open Train 11 4 N window
+open Train 11 6 S window
+open Train 11 8 N window
+open Train 11 9 N window
+open Train 11 10 S window
+open Train 11 11 N window
+open Train 8 5 W window
+open Train 10 5 E window
+open Train 5 5 W window
+open Train 6 5 E window
+open Train 3 5 E window
+open Train 3 5 W window
+open Train 6 1 N window
+open Train 6 2 N window
 open Train 10 1 W window
-open Train 11 1 E window
-open Train 8 3 S window
-open Train 8 4 N window
-open Train 8 4 S window
-open Train 8 7 N window
-open Train 8 8 S window
-open Train 1 3 N window
-open Train 2 6 E window
-open Train 5 6 S window
 person A Anna f
-person B Ben m hat
-person C Cora f hat,scarf
-person D Dan m
-person E Eva f glasses
-person F Finn m scarf
-person G Gus m
-person H Hugo m glasses,scarf
-person I Ivan m hat,scarf
+person B Ben m scarf
+person C Cora f hat,glasses,scarf
+person D Dana f hat,glasses
+person E Eva f hat
+person F Finn m hat
+person G Gina f
+person H Hana f
+person I Ivan m
 person J Jack m
-silent V Vicky f
-clue A is front window
-clue B others f 1
-clue C is on 6
-clue D offset E * -1
-clue E is beside v
-clue E is col 5
-clue F is beside u
-clue G is sees j
-clue H is not areacorner
-clue H is line row 0
-clue I dist G 17
-clue J dir F -1 1
-clue J is sees o
-clue * count 2 on 6
-extra A is in G|H
-extra A is line col 0
-extra B is in J
-extra C is in A|J
-extra C is not border
-extra D is not sees 2
-extra D is not sees s
-extra G is border
-extra G is line col o
-extra H is in H
-extra I is not sees q
-extra I is in F|I
-extra J is beside 6
-solution A=1:8:8 B=1:6:2 C=1:7:9 D=1:5:4 E=1:3:5 F=1:11:6 G=1:10:1 H=1:1:3 I=1:2:10 J=1:9:7 V=1:4:11
+silent V Vera f
+clue A is line row q
+clue B is in G|H
+clue B is sees o
+clue C is line row 6
+clue D offset A * 1
+clue D is not front window
+clue E is beside g
+clue F is sees 4
+clue G is line row s
+clue H is in J
+clue H is sees j
+clue I is row 7
+clue I only beside j
+clue J notwith H
+clue * group glasses not border
+extra A is in F|J
+extra A is not sees j
+extra C is col 4
+extra D is in A|K
+extra E is line row y
+extra F is in F|M
+extra F is not sees 6
+extra G is in C|G
+extra H is col 3
+extra J is in B|L
+extra J is in K|L
+solution A=1:5:5 B=1:10:1 C=1:6:4 D=1:4:6 E=1:8:2 F=1:9:9 G=1:11:8 H=1:1:3 I=1:7:7 J=1:3:11 V=1:2:10
 ''',
   '''
 case huge-113
@@ -9844,101 +9859,105 @@ solution A=1:9:7 B=1:4:9 C=1:5:10 D=1:3:4 E=1:1:8 F=1:2:6 G=1:11:5 H=1:10:1 I=1:
 case huge-118
 setting train_vintage
 area A Station Cafe
-area B Cloakroom
-area C Ticket Hall
+area B Ticket Hall
+area C Cloakroom
 area D Waiting Room
-area E Engine
-area F Sleeper
-area G 1st Class
+area E Buffet
+area F Baggage Van
+area G Engine
 area H Platform 1
-area I Parcels
-area J Garden
-area K Platform 2
+area I Platform 2
+area J Parcels
+area K Garden
+area L Platform 3
 kind s sit stool
-kind 4 block locker
 kind g block plant
+kind 4 block locker
 kind o block clock
+kind r block dining table
+kind n sit mail sacks
 kind h block train nose
 kind p sit driver seat
-kind x sit bunk berth
-kind c sit train seat
 kind j block street lamp
+kind 9 block bin
+kind l block suitcase
 kind 2 block cardboard box
-kind n sit mail sacks
-kind m block tree
-kind 6 sit park bench
+kind a block trunk stack
 kind 0 block flower bush
 kind q block bush
-kind 8 block kiosk
-kind l block suitcase
+kind 6 sit park bench
+kind m block tree
 grid Steam_Train 11 11
-A.. As. A.. B4. B.. B.. C.. C.. Cg. D.. Do.
-H.. Eh. K.. Kj. I.. In2 In2 I.. I.. I.. I..
-H.. Ep. Kl. K.. I.. I2. I.. I.. I.. I.. I..
-H.. F.. K.. K.. J.. J.. J.. J.. J.. J.. J..
-H.. Fx1 K.. K.. J.. J.. J.. J.. Jm. J.. J..
-Hj. Fx1 K.. K.. J.. J.. J.. J.. J.. J.. J64
-Hj. Gc. Kl. K8. J.. J.. J.. J.. J.. J.. J64
-H.. G.. K.. K.. Jq. J.. J.. J0. J.. J.. J64
-H.. G.. K.. K.. J.. J.. J.. J.. J.. Jm. J..
-H.. --- K.. Kj. J.. J.. J0. J.. J.. J.. J..
-H.. --- K.. K.. J.. J63 J63 J63 J.. Jq. J..
-open Steam_Train 1 1 S door closed
-open Steam_Train 3 5 W door closed
-open Steam_Train 1 6 E door
-open Steam_Train 1 5 S door
-open Steam_Train 1 8 S door closed
-open Steam_Train 1 10 S door
-open Steam_Train 1 1 N window
-open Steam_Train 1 3 S window
-open Steam_Train 1 5 N window
-open Steam_Train 1 8 N window
-open Steam_Train 1 10 N window
-open Steam_Train 3 2 W window
-open Steam_Train 4 2 E window
-open Steam_Train 6 2 E window
-open Steam_Train 8 2 W window
-open Steam_Train 9 2 E window
-open Steam_Train 3 6 S window
-open Steam_Train 3 7 S window
-open Steam_Train 3 11 S window
+As. H.. Hj. H.. H.. H.. H.. H.. H9. Hj. H..
+A.. --- --- --- --- --- --- --- --- --- ---
+A.. I.. I.. I.. I.. I.. I.. I.. I9. Ij. Il.
+B.. I.. I9. I.. Ij. I.. I.. Il. I.. I.. I..
+Bg. Er. E.. E.. F.. Fn1 Fn1 Gp. Gh. --- ---
+B.. L.. L.. L.. L9. L.. L.. Lj. L.. Lj. L..
+C.. L65 L65 L65 L.. L.. L.. L.. L.. L.. L..
+C.. J.. Ja3 Ja3 J.. K.. K.. K.. K.. K.. K..
+C4. J.. J.. J.. Jn2 K.. Km. Kq. K.. K0. K..
+D.. J.. J.. J.. Jn2 Km. K.. K.. K.. K0. K..
+Do. J.. J2. J.. J.. K64 K64 K64 K.. K.. K..
+open Steam_Train 3 1 E door closed
+open Steam_Train 4 1 E door closed
+open Steam_Train 8 5 N door closed
+open Steam_Train 3 1 S door
+open Steam_Train 6 1 S door
+open Steam_Train 8 1 E door
+open Steam_Train 10 1 E door
+open Steam_Train 1 1 E window
+open Steam_Train 1 1 W window
+open Steam_Train 5 1 W window
+open Steam_Train 6 1 E window
+open Steam_Train 9 1 W window
+open Steam_Train 10 1 W window
+open Steam_Train 5 2 S window
+open Steam_Train 5 4 N window
+open Steam_Train 5 5 S window
+open Steam_Train 5 6 N window
+open Steam_Train 5 8 S window
+open Steam_Train 5 9 S window
+open Steam_Train 8 2 N window
+open Steam_Train 10 5 E window
+open Steam_Train 11 3 S window
 person A Adam m hat
-person B Bea f
-person C Cora f hat,scarf
-person D Dana f hat
+person B Ben m
+person C Cora f hat
+person D Dana f hat,scarf
 person E Eli m
-person F Finn m scarf
-person G Gina f scarf
-person H Hugo m glasses,scarf
-person I Ivan m hat
+person F Faye f hat,scarf
+person G Gus m hat,scarf
+person H Hana f scarf
+person I Ivan m hat,glasses
 person J Jack m
-silent V Val m
-clue A dist F 13
-clue A is line col q
-clue B offset J -3 1
-clue C is sees g
-clue D is line row c
-clue D is beside q
-clue E is beside 0
-clue E is on 6
-clue F notwith G
-clue G only beside m
-clue H with I
-clue I only beside 6
-clue J is not sees j
-clue * more B G
-extra A is in B|J
-extra B is line col l
-extra B is beside l
-extra C is in B|K
-extra F is in D|H
-extra F is in H|J
-extra G is line col g
-extra H is not sees n
-extra H is in D|J
-extra I is row 10
-extra J is on x
-solution A=1:4:10 B=1:2:3 C=1:1:6 D=1:7:5 E=1:11:7 F=1:8:1 G=1:9:9 H=1:6:11 I=1:10:8 J=1:5:2 V=1:3:4
+silent V Vera f
+clue A dist B 9
+clue A offset H 1 -1
+clue B only on 6
+clue C dist B 6
+clue D is not areacorner
+clue E offset J 1 *
+clue F alonewith E
+clue F is front window
+clue G is line col l
+clue H is not sees p
+clue I is col 10
+clue J is line col q
+extra A is in F|L
+extra B is line col n
+extra C is line col h
+extra C is in I|L
+extra D is in A|E
+extra E is not sees a
+extra E is not sees 4
+extra F is in J|K
+extra G is in E|H
+extra H is sees r
+extra I is not sees 6
+extra J is in E|K
+extra J is not sees m
+solution A=1:6:3 B=1:11:7 C=1:7:9 D=1:2:1 E=1:9:2 F=1:10:5 G=1:1:11 H=1:5:4 I=1:4:10 J=1:8:8 V=1:3:6
 ''',
   '''
 case huge-119
@@ -10631,103 +10650,106 @@ solution A=1:7:8 B=1:8:7 C=1:2:5 D=1:5:4 E=1:3:10 F=1:4:9 G=1:1:3 H=1:6:11 I=1:1
   '''
 case huge-127
 setting train
-area A Station Cafe
-area B Parcels
+area A Ticket Hall
+area B Station Cafe
 area C Cloakroom
 area D Waiting Room
-area E Engine
-area F Baggage Van
-area G 2nd Class
-area H Ticket Hall
-area I Forecourt
-area J Platform 1
-area K Platform 2
-area L Garden
-area M Platform 3
+area E 1st Class
+area F Sleeper
+area G Engine
+area H Platform 1
+area I Platform 2
+area J Parcels
+area K Forecourt
+area L Platform 3
+kind g block plant
 kind s sit stool
-kind 2 block cardboard box
 kind 4 block locker
-kind c sit train seat
+kind o block clock
+kind y sit seat pair table
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
-kind n sit mail sacks
-kind y sit seat pair table
-kind g block plant
-kind u block phone box
-kind 9 block bin
 kind j block street lamp
+kind 9 block bin
+kind 2 block cardboard box
+kind n sit mail sacks
+kind a block trunk stack
+kind u block phone box
 kind 6 sit park bench
-kind 8 block kiosk
-kind 0 block flower bush
-kind l block suitcase
 grid Train 11 11
-I9. I.. Iu. I.. I.. I.. I.. H.. Hg. H.. A..
-I.. I.. I.. Ij. Ij. I.. I9. Hg. H.. H.. A..
-J.. J.. J63 J63 J63 J.. J.. J.. Jj. J.. As.
-J.. J.. J.. Jj. J.. J.. J.. J.. J.. J.. B..
---- --- --- --- --- --- --- --- --- --- B..
-K.. K.. K.. K.. K8. K.. K.. K.. K.. K.. B2.
-K.. K64 K64 K64 K.. K.. K.. K.. Kj. K.. C..
---- --- Gy2 Gy2 G.. Fn1 Fn1 F.. Ep. Eh. C4.
-Mj. M.. M65 M65 M65 M9. M.. M.. M.. M.. C..
-M.. M.. M.. M.. M.. M.. M.. Ml. M.. M.. D..
-L.. L0. L.. L.. L.. L.. L0. L.. L.. L.. Dc.
-open Train 4 11 W door closed
-open Train 7 11 W door
-open Train 10 11 W door
-open Train 2 10 S door
-open Train 1 11 W door closed
-open Train 9 11 S door
-open Train 1 11 E window
-open Train 3 11 E window
-open Train 5 11 E window
-open Train 5 11 W window
+Hj. --- I.. I9. --- L.. L.. K.. K.. K9. K..
+H.. --- I.. I.. --- L.. L.. K.. K.. Kj. K..
+H.. Gh. I.. I.. --- L.. L.. K.. Ku. K.. K9.
+Hj. Gp. I.. I.. --- L66 L.. K.. K.. K.. K..
+H.. Fx2 I.. I.. --- L66 L.. J.. J.. Jn3 J2.
+H.. Fx2 I9. I.. --- L66 Lo. J2. J.. Jn3 J..
+H.. F.. I.. I.. --- Lj. L.. J.. J.. J.. J..
+H.. Ey1 I.. I.. --- L.. L.. J.. J.. J.. J..
+H.. Ey1 Ij. I.. --- L.. Lj. Jn5 Jn5 J.. J..
+H.. E.. I.. Ij. --- L.. L.. J.. J.. Ja4 Ja4
+A.. Ag. A.. Bs. B.. B.. C4. C.. C.. D.. Do.
+open Train 11 1 N door closed
+open Train 11 6 N door
+open Train 8 8 W door
+open Train 11 9 E door closed
+open Train 11 9 N door closed
+open Train 11 1 W window
+open Train 11 3 S window
+open Train 11 4 S window
+open Train 11 5 N window
+open Train 11 8 S window
+open Train 11 11 S window
+open Train 9 2 E window
+open Train 10 2 W window
+open Train 5 2 W window
+open Train 7 2 E window
+open Train 3 2 E window
+open Train 4 2 W window
+open Train 5 10 N window
+open Train 7 8 W window
 open Train 7 11 E window
-open Train 8 11 E window
-open Train 11 11 E window
-open Train 11 11 W window
-open Train 8 10 N window
-open Train 8 6 N window
-open Train 8 8 S window
-open Train 8 3 W window
-open Train 8 5 S window
-open Train 1 9 N window
-open Train 2 9 S window
-person A Adam m
-person B Ben m
-person C Carl m
+person A Anna f scarf
+person B Bea f hat
+person C Carl m hat,scarf
 person D Dan m
 person E Eli m
-person F Finn m hat,scarf
-person G Gina f hat
-person H Hugo m glasses,scarf
-person I Ivan m
-person J Jack m scarf
-silent V Vera f
-clue A is in B|L
-clue B is line col u
-clue B is in H|K
-clue C dist D 7
-clue C others hat 1
-clue D is front door
-clue E is line row u
-clue F dist J 9
-clue G dir J -1 0
-clue H is beside 9
-clue I is row 4
-clue I is line col n
-clue J only beside n
-clue * count 2 on 6
-extra A is line col g
-extra C is in K|M
-extra D is in B|K
-extra E is sees 9
-extra F is in B|M
-extra G is in B|J
-extra G is in B|C
-extra H is line col 9
-extra H is in D|I
-solution A=1:11:9 B=1:6:3 C=1:9:5 D=1:7:10 E=1:1:2 F=1:10:1 G=1:5:11 H=1:2:6 I=1:4:7 J=1:8:8 V=1:3:4
+person F Faye f glasses
+person G Gina f hat,glasses
+person H Hana f scarf
+person I Ida f hat
+person J Jade f hat
+silent V Vanda f
+clue A is line row 2
+clue B is in B|H
+clue B offset A 3 -3
+clue C is in C|K
+clue C is areacorner
+clue D is sees a
+clue E is line row s
+clue F is not beside 6
+clue F is row 3
+clue G others m 1
+clue G is row 4
+clue H is front window
+clue I others f 1
+clue I is beside j
+clue J is line col 9
+clue J only beside 2
+clue * count 1 on y
+extra A is in B|I
+extra B is in D|H
+extra C is in I|K
+extra D is line col j
+extra D is beside n
+extra E is in A|B
+extra E is in B|D
+extra F is not sees h
+extra G is in B|K
+extra H is col 2
+extra H is in E|J
+extra I is in C|I
+solution A=1:5:4 B=1:8:1 C=1:1:8 D=1:7:10 E=1:11:5 F=1:3:7 G=1:4:9 H=1:9:2 I=1:10:3 J=1:6:11 V=1:2:6
 ''',
   '''
 case huge-128
@@ -11153,107 +11175,102 @@ solution A=1:3:5 B=1:10:9 C=1:5:8 D=1:7:10 E=1:1:11 F=1:9:6 G=1:2:1 H=1:4:3 I=1:
   '''
 case huge-133
 setting train_vintage
-area A Parcels
-area B Waiting Room
-area C Cloakroom
+area A Cloakroom
+area B Parcels
+area C Station Cafe
 area D Ticket Hall
-area E Engine
-area F Sleeper
-area G Buffet
-area H Station Cafe
-area I Garden
-area J Platform 1
+area E Buffet
+area F Baggage Van
+area G Engine
+area H Platform 1
+area I Waiting Room
+area J Garden
 area K Platform 2
-area L Forecourt
-area M Platform 3
-kind 2 block cardboard box
-kind c sit train seat
 kind 4 block locker
+kind 2 block cardboard box
+kind s sit stool
 kind g block plant
+kind r block dining table
+kind l block suitcase
 kind h block train nose
 kind p sit driver seat
-kind x sit bunk berth
-kind r block dining table
-kind s sit stool
-kind w behind coffee bar
-kind 0 block flower bush
 kind j block street lamp
 kind 6 sit park bench
-kind l block suitcase
+kind 8 block kiosk
+kind c sit train seat
 kind o block clock
-kind u block phone box
-kind 9 block bin
+kind m block tree
+kind 0 block flower bush
+kind q block bush
 grid Steam_Train 11 11
-I0. J.. J.. --- K.. K.. --- M.. M.. Lu. L..
-I.. J.. Jj. --- Ko. K.. --- M.. M.. L.. L9.
-Hw2 J.. Jl. --- K.. K.. Gr. M.. M.. L9. L..
-Hw2 J.. J.. --- Kj. K.. G.. M.. M65 L.. L..
-H.. J.. J.. --- K.. K64 G.. M.. M65 L.. L..
-H.. J.. J.. --- K.. K64 Fx1 M.. M65 L.. L..
-H.. J.. J.. --- K.. K64 Fx1 Mj. M.. L.. L..
-H.. J.. J63 --- K.. K.. F.. Mj. M.. L.. Lj.
-H.. J.. J63 --- K.. Kj. Ep. M.. M.. L.. L..
-Hs. J.. J63 --- K.. K.. Eh. M.. M.. Lj. L..
-A2. A.. A.. B.. Bc. B.. C4. C.. C.. Dg. D..
-open Steam_Train 11 2 N door
-open Steam_Train 11 6 N door
-open Steam_Train 11 8 N door closed
-open Steam_Train 11 11 N door
-open Steam_Train 7 1 E door
-open Steam_Train 11 3 E door
-open Steam_Train 11 1 S window
-open Steam_Train 11 2 S window
-open Steam_Train 11 4 S window
-open Steam_Train 11 5 S window
-open Steam_Train 11 8 S window
-open Steam_Train 11 9 N window
-open Steam_Train 11 10 N window
+H.. H.. H.. Hj. H.. H.. H.. H.. Hj. H.. A..
+H61 H61 H61 H.. H8. H.. H.. H.. H.. H.. A..
+--- --- Gh. Gp. F.. F.. Fl. E.. Er. E.. A4.
+K.. K.. K.. K.. K.. K.. Kl. K.. K.. K.. B2.
+K.. K.. K.. Kl. K.. Ko. Kj. Kj. K.. K.. B..
+J63 J63 J63 J.. J.. Jq. I.. I.. Ig. I.. B..
+J0. Jm. J.. J.. J.. J.. Ic. I.. I.. I.. Cs.
+J62 J62 J62 J.. J.. J.. Is. I.. I.. Io. C..
+J.. J.. J.. J.. J.. Jm. I.. I.. I.. I.. C..
+J.. J.. J.. J.. J.. J.. Ic. I.. I.. Ig. Dg.
+J.. J.. J.. J.. J.. J.. I.. I.. I.. I.. D..
+open Steam_Train 1 11 W door closed
+open Steam_Train 5 11 W door closed
+open Steam_Train 6 10 N door closed
+open Steam_Train 6 11 W door
+open Steam_Train 9 11 W door closed
+open Steam_Train 11 11 W door closed
+open Steam_Train 1 11 E window
+open Steam_Train 2 11 W window
+open Steam_Train 4 11 E window
+open Steam_Train 4 11 W window
+open Steam_Train 7 11 E window
 open Steam_Train 11 11 S window
-open Steam_Train 10 7 W window
-open Steam_Train 6 7 E window
+open Steam_Train 3 8 S window
+open Steam_Train 3 10 N window
+open Steam_Train 3 5 N window
+open Steam_Train 3 6 N window
+open Steam_Train 3 3 W window
+open Steam_Train 3 4 S window
+open Steam_Train 6 8 N window
 open Steam_Train 8 7 W window
-open Steam_Train 3 7 W window
-open Steam_Train 5 7 E window
-open Steam_Train 4 1 W window
-open Steam_Train 5 1 W window
-open Steam_Train 10 1 E window
-person A Adam m hat,glasses
+open Steam_Train 10 7 W window
+person A Anna f hat
 person B Ben m hat,glasses,scarf
-person C Cora f hat
-person D Dan m glasses
-person E Eli m glasses,scarf
-person F Finn m
-person G Gus m hat,scarf
-person H Hugo m
-person I Ivan m
-person J Jack m
-silent V Vince m
-clue A is in A|E
-clue B is sees 2
-clue C dir H 1 1
-clue C is not sees j
-clue D dir E 0 1
-clue D is row 6
-clue E dir H -1 1
-clue F is in H|K
-clue F is areacorner
-clue F is not sees o
-clue G only on w
-clue H is in E|M
-clue H is line row 6
-clue I dir F 1 -1
-clue I is not sees l
-clue I is beside 6
-clue J is in D|K
-clue J is not areacorner
-clue * count 1 on 6
-extra B is in B|D
-extra C is not sees s
-extra D is in H|L
-extra E only beside 9
-extra H is sees 6
-extra J is not sees r
-solution A=1:9:7 B=1:11:4 C=1:5:9 D=1:6:11 E=1:2:10 F=1:1:6 G=1:3:1 H=1:4:8 I=1:10:2 J=1:8:5 V=1:7:3
+person C Cora f hat,glasses,scarf
+person D Dan m hat,scarf
+person E Eva f hat
+person F Finn m hat,glasses
+person G Gina f hat,glasses
+person H Hana f hat,glasses
+person I Ida f
+person J Jade f
+silent V Viola f
+clue A dist D 3
+clue B is in G|H
+clue C offset E * -3
+clue D is in J|K
+clue E dist A 15
+clue E with B
+clue F is row 7
+clue F is beside m
+clue G is in B|G
+clue H is sees g
+clue I is on s
+clue J is not sees l
+clue J is col 5
+extra A is in J
+extra B is in A|H
+extra B is not sees 6
+extra C is beside l
+extra C is in I|K
+extra D is in B|J
+extra D is border
+extra E is sees j
+extra G is not sees g
+extra H is line col 4
+extra J is in D|J
+solution A=1:9:1 B=1:1:8 C=1:4:6 D=1:11:2 E=1:2:9 F=1:7:3 G=1:3:4 H=1:6:11 I=1:8:7 J=1:10:5 V=1:5:10
 ''',
   '''
 case huge-134
@@ -11983,112 +12000,120 @@ solution A=1:11:6 B=1:7:3 C=1:1:2 D=1:8:8 E=1:3:11 F=1:2:12 G=1:12:7 H=1:4:5 I=1
 case huge-142
 setting train
 area A Station Cafe
-area B Cloakroom
-area C Parcels
-area D Waiting Room
-area E Engine
-area F 1st Class
-area G Baggage Van
-area H Buffet
-area I Platform 1
-area J Platform 2
-area K Ticket Hall
-area L Garden
-area M Platform 3
+area B Waiting Room
+area C Cloakroom
+area D Ticket Hall
+area E Baggage Van
+area F Sleeper
+area G 2nd Class
+area H Engine
+area I Parcels
+area J Garden
+area K Platform 1
+area L Forecourt
+area M Platform 2
 kind s sit stool
+kind c sit train seat
 kind 4 block locker
-kind 2 block cardboard box
-kind o block clock
+kind g block plant
+kind l block suitcase
+kind x sit bunk berth
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
-kind c sit train seat
-kind n sit mail sacks
-kind r block dining table
+kind 2 block cardboard box
+kind 3 block crate
+kind a block trunk stack
+kind m block tree
 kind j block street lamp
 kind 6 sit park bench
-kind d behind sales counter
-kind g block plant
-kind 0 block flower bush
-kind m block tree
-kind q block bush
-kind l block suitcase
+kind u block phone box
+kind 9 block bin
+kind o block clock
 grid Train 12 12
-A.. I.. I.. Ij. I.. I.. I.. I.. I.. Ij. I.. I..
-As. Eh. Ep. F.. Fc. F.. Gn1 Gn1 G.. Hr. H.. H..
-A.. J.. J.. Jj. J.. J.. J.. J.. J.. J.. J.. Jj.
-B.. J62 J62 J62 J.. J.. J.. J.. J.. J.. J.. J..
-B.. --- --- --- --- --- --- --- --- --- --- ---
-B4. M.. M.. M.. Mj. M65 M65 M65 M.. M.. M.. M..
-C.. M.. M.. M.. M.. M.. M.. Ml. Mo. M.. Mj. M..
-C2. K.. K.. K.. K.. L.. L.. L.. Lm. L.. L.. L64
-C.. K.. K.. Kg. K.. L.. L.. L.. L0. L.. L.. L64
-Do. K.. K.. K.. K.. L.. L.. L.. L.. L.. L.. L64
-D.. K.. Kd3 K.. K.. L.. L.. L.. L.. L.. L.. L..
-D.. Kg. Kd3 K.. Ko. Lq. L.. L0. L.. L.. L.. L..
-open Train 1 1 E door closed
-open Train 7 1 E door
-open Train 8 4 N door closed
-open Train 3 1 S door
-open Train 9 1 E door
-open Train 11 1 E door closed
-open Train 1 1 W window
-open Train 2 1 W window
-open Train 5 1 E window
+Jm. J.. Jm. J.. I.. I.. I.. Ia3 Ia3 I.. I.. As.
+J.. J.. J.. J.. I.. I.. I.. I3. I2. I2. I.. A..
+K.. K.. K.. K.. K64 K64 K64 Kj. K.. K.. K.. A..
+K.. K.. K.. Kl. K.. K.. K.. K.. K.. K.. Kj. B..
+Hh. Hp. G.. Gy2 Gy2 Fx1 Fx1 F.. El. E.. E.. Bc.
+M.. M9. Mo. M.. M.. M.. Mj. M.. M.. M.. M.. B..
+M.. M.. M.. M65 M65 M65 M.. M.. M9. M.. M.. C..
+L.. L.. L.. L.. L9. L.. L.. Lu. L.. L.. L.. C4.
+L.. L.. L.. L.. L.. L.. L.. L.. L.. L.. L.. C..
+L.. Lj. L.. L.. L.. L.. L.. L9. L.. L.. L.. D..
+L.. L.. L.. L.. L.. L.. L.. L.. L.. L.. L.. D..
+L.. L.. L.. L.. L.. L.. L.. Lj. L.. L.. L.. Dg.
+open Train 3 12 W door closed
+open Train 6 12 W door closed
+open Train 7 12 W door closed
+open Train 10 12 W door closed
+open Train 2 11 S door
+open Train 3 12 S door
+open Train 2 12 W door
+open Train 6 12 S door
+open Train 9 12 S door closed
+open Train 1 12 E window
+open Train 3 12 E window
+open Train 4 12 W window
+open Train 6 12 E window
+open Train 7 12 E window
+open Train 8 12 E window
+open Train 10 12 E window
+open Train 12 12 S window
+open Train 5 9 S window
+open Train 5 10 N window
+open Train 5 6 S window
+open Train 5 7 S window
+open Train 5 4 N window
+open Train 5 5 N window
 open Train 5 1 W window
-open Train 7 1 W window
-open Train 12 1 W window
-open Train 2 3 S window
-open Train 2 4 N window
-open Train 2 5 N window
-open Train 2 8 N window
-open Train 2 9 N window
-open Train 2 10 S window
-open Train 2 12 E window
-open Train 8 5 N window
-open Train 11 5 E window
-open Train 12 5 S window
-person A Anna f scarf
-person B Bea f
-person C Carl m glasses
-person D Dana f hat
-person E Eli m hat,glasses
-person F Faye f
-person G Gina f glasses
-person H Hugo m hat
-person I Ivan m hat,glasses,scarf
-person J Jade f scarf
-person K Kira f hat,glasses
-silent V Victor m
-clue A offset C -2 *
-clue A is line row n
-clue B is row 9
-clue B is in L
-clue C is col 7
-clue D is beside 0
-clue E is in B|L
-clue E is not border
-clue E is not beside m
-clue F only beside 6
-clue F dir G 1 0
-clue G is sees s
-clue H is beside g
-clue H offset D -1 *
-clue H is not front door
-clue I is line col o
-clue J is sees 6
-clue K others glasses 1
-extra A is areacorner
-extra B is line row 6
-extra C is in C|J
-extra D is line col n
-extra D is line col 0
-extra F is not sees m
-extra G is in B|F
-extra I is in E|I
-extra J is line row 0
-extra K is not sees d
-extra K is sees j
-solution A=1:2:3 B=1:9:10 C=1:4:7 D=1:11:8 E=1:8:6 F=1:6:9 G=1:5:1 H=1:10:4 I=1:1:5 J=1:12:12 K=1:3:11 V=1:7:2
+open Train 5 2 S window
+open Train 1 6 N window
+open Train 2 5 S window
+open Train 2 7 S window
+person A Adam m hat
+person B Bea f hat
+person C Cora f glasses,scarf
+person D Dana f glasses,scarf
+person E Eli m
+person F Faye f hat
+person G Gus m glasses
+person H Hugo m hat,glasses,scarf
+person I Ivan m hat,glasses
+person J Jade f glasses
+person K Karl m glasses
+silent V Val m
+clue A is front door
+clue B dist A 13
+clue C dist F 10
+clue C is in F|K
+clue D is row 9
+clue D is line col o
+clue E is beside u
+clue F is not sees 4
+clue G only beside 6
+clue G with A
+clue G is line col j
+clue H is not front window
+clue H dist A 10
+clue I is line col a
+clue I is sees j
+clue J is sees c
+clue J is line row a
+clue K dir C 0 1
+clue * group scarf not border
+extra A is in M
+extra B is in F|L
+extra B is in H|L
+extra C is in G|K
+extra E is line col 9
+extra F is not sees y
+extra F is not sees s
+extra H is not sees x
+extra I is in L|M
+extra K is line col 6
+extra K is not sees m
+solution A=1:6:11 B=1:12:4 C=1:3:2 D=1:9:3 E=1:8:9 F=1:5:10 G=1:7:7 H=1:10:5 I=1:11:8 J=1:1:12 K=1:2:6 V=1:4:1
 ''',
   '''
 case huge-143
@@ -12551,117 +12576,114 @@ solution A=1:7:5 B=1:10:6 C=1:6:12 D=1:12:2 E=1:2:10 F=1:8:8 G=1:5:1 H=1:9:7 I=1
   '''
 case huge-148
 setting train_vintage
-area A Station Cafe
-area B Parcels
-area C Ticket Hall
-area D Waiting Room
-area E Engine
-area F 2nd Class
-area G Buffet
-area H 1st Class
-area I Cloakroom
-area J Garden
-area K Platform 1
+area A Waiting Room
+area B Cloakroom
+area C Station Cafe
+area D Ticket Hall
+area E Sleeper
+area F Baggage Van
+area G 2nd Class
+area H Engine
+area I Platform 1
+area J Platform 2
+area K Parcels
 area L Forecourt
-area M Platform 2
-kind s sit stool
-kind 2 block cardboard box
-kind g block plant
+area M Platform 3
 kind c sit train seat
+kind 4 block locker
+kind s sit stool
+kind g block plant
+kind x sit bunk berth
+kind l block suitcase
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind r block dining table
-kind 4 block locker
-kind a block trunk stack
-kind l block suitcase
-kind m block tree
-kind 6 sit park bench
-kind 0 block flower bush
-kind q block bush
 kind j block street lamp
+kind 8 block kiosk
+kind 6 sit park bench
 kind 9 block bin
+kind 2 block cardboard box
+kind a block trunk stack
+kind n sit mail sacks
 kind u block phone box
-kind o block clock
 grid Steam_Train 12 12
-A.. I.. I.. Ia4 Ia4 I.. I.. J.. J.. J.. J0. J..
-As. I.. I.. I.. I.. I.. I.. J.. J.. J.. J.. J..
-A.. I.. I.. I4. Il. I.. I.. J.. Jq. J.. J.. J..
-B2. I.. Ia3 I.. I.. I.. I.. J65 J65 J65 J.. Jq.
-B.. I4. Ia3 I.. I.. Il. I.. J.. J.. J.. Jm. J..
-B.. K.. K.. K.. K.. K.. K.. K.. K.. K66 K66 K66
-C.. K.. K.. K.. K.. K.. K.. Kj. K9. K.. K.. Kj.
-Cg. Eh. Ep. Fy1 Fy1 F.. Gr. G.. G.. Hy2 Hy2 H..
-C.. M.. M67 M67 M67 M.. M.. M.. M.. M.. M.. Mj.
-D.. M.. M.. M.. M.. Mj. Mo. M.. M.. M.. M.. M..
-D.. L.. Lu. L.. L.. L.. L.. Lj. L.. L.. L.. L9.
-Dc. L.. L.. L.. L.. L.. L.. L9. L.. L.. Lj. L..
-open Steam_Train 6 1 E door
-open Steam_Train 7 1 E door
-open Steam_Train 10 1 E door
-open Steam_Train 5 5 S door closed
-open Steam_Train 1 1 E door
-open Steam_Train 6 1 S door closed
-open Steam_Train 9 1 S door
-open Steam_Train 3 1 W window
-open Steam_Train 5 1 W window
-open Steam_Train 7 1 W window
-open Steam_Train 8 1 W window
-open Steam_Train 10 1 W window
-open Steam_Train 11 1 E window
-open Steam_Train 8 3 N window
-open Steam_Train 8 5 N window
+I.. I.. I.. I8. Ij. I.. I.. I.. I.. I.. Ij. A..
+Hh. Hp. Gy2 Gy2 G.. F.. F.. Fl. E.. Ex1 Ex1 Ac.
+J.. J.. J.. J.. J.. J.. J.. J.. J.. J.. Jj. A..
+J9. J.. J.. J.. J.. J9. J.. Jj. J63 J63 J63 B..
+--- --- --- --- --- --- --- --- --- --- --- B..
+M.. M.. M.. M.. M.. M.. M9. M.. M.. M.. M.. B4.
+M.. M.. M.. M9. M.. M8. M.. Mj. M.. M.. Mj. C..
+L.. Lu. L.. L.. K.. K.. K.. K.. K.. Ka7 K.. Cs.
+L9. L.. L.. L.. Kn6 K.. K.. K.. K.. Ka7 K.. C..
+L.. L.. Lj. L.. Kn6 K.. K.. K.. K.. K.. K.. D..
+L.. L.. L.. L.. K.. K.. Ka4 K.. K.. K.. K2. Dg.
+L.. L9. Lj. L.. K.. K.. Ka4 Kn5 Kn5 K.. K2. D..
+open Steam_Train 8 7 N door
+open Steam_Train 3 12 S door
+open Steam_Train 9 12 S door
+open Steam_Train 9 12 W door closed
+open Steam_Train 10 12 W door
+open Steam_Train 1 12 W door
+open Steam_Train 1 12 E window
+open Steam_Train 2 12 E window
+open Steam_Train 4 12 W window
+open Steam_Train 5 12 W window
+open Steam_Train 7 12 W window
+open Steam_Train 11 12 E window
+open Steam_Train 2 9 S window
+open Steam_Train 2 11 S window
+open Steam_Train 2 6 N window
+open Steam_Train 2 7 S window
+open Steam_Train 2 3 S window
+open Steam_Train 2 5 S window
+open Steam_Train 2 1 S window
+open Steam_Train 2 2 N window
 open Steam_Train 8 6 N window
-open Steam_Train 8 8 N window
-open Steam_Train 8 9 S window
-open Steam_Train 8 11 N window
-open Steam_Train 8 12 N window
-open Steam_Train 1 5 N window
-open Steam_Train 1 7 E window
-open Steam_Train 2 7 E window
-person A Anna f hat,glasses,scarf
-person B Bea f
-person C Cora f
-person D Dana f glasses
-person E Eva f scarf
-person F Finn m hat
+open Steam_Train 8 10 N window
+open Steam_Train 12 10 S window
+person A Anna f
+person B Ben m hat
+person C Cora f scarf
+person D Dan m
+person E Eva f
+person F Faye f glasses,scarf
 person G Gina f
-person H Hana f
-person I Ivan m
-person J Jack m hat
-person K Karl m hat,glasses,scarf
-silent V Vanda f
-clue A offset C 2 *
-clue A offset D 3 2
-clue B is line row 2
-clue B is beside q
-clue C is in F|I
-clue D dir C 0 -1
-clue D alonewith F
-clue D is not sees p
-clue E is beside l
-clue F is line col y
-clue G is sees a
-clue H others scarf 1
-clue I dir B 0 1
-clue I is row 2
-clue J only beside 9
-clue K is col 12
-extra A is not sees 0
-extra C is line col j
-extra C is not sees a
-extra E is line row l
-extra E is line row a
-extra F is not sees l
-extra F is not sees o
-extra G is in A|J
-extra H is in E|M
-extra H is in J|M
-extra I is in G|J
-extra J is in F|L
-extra J is sees j
-extra K is line row 4
-solution A=1:10:4 B=1:4:9 C=1:8:6 D=1:7:2 E=1:5:7 F=1:6:5 G=1:1:1 H=1:9:8 I=1:2:10 J=1:11:11 K=1:3:12 V=1:12:3
+person H Hugo m hat,glasses
+person I Ivan m hat
+person J Jack m scarf
+person K Karl m
+silent V Val m
+clue A is in D|J
+clue B is line col 9
+clue B is in J|M
+clue C dist G 17
+clue D is sees 9
+clue E dist D 11
+clue E is row 3
+clue F is line col 6
+clue G is sees c
+clue H is beside x
+clue I others m 0
+clue J only beside n
+clue K is col 5
+clue * group hat not border
+extra A is line col j
+extra A is beside j
+extra B is not sees h
+extra C is line col h
+extra D is sees n
+extra E is in J
+extra F is not sees 2
+extra F is not sees 6
+extra G is in B|F
+extra I is not sees 9
+extra I is in I|L
+extra J is not border
+extra J is line row a
+extra K is in E|K
+extra K is line row j
+solution A=1:4:11 B=1:7:2 C=1:11:1 D=1:10:7 E=1:3:3 F=1:1:10 G=1:5:12 H=1:2:9 I=1:8:4 J=1:9:6 K=1:12:5 V=1:6:8
 ''',
   '''
 case huge-149
@@ -13397,112 +13419,122 @@ solution A=1:11:10 B=1:5:6 C=1:1:5 D=1:9:2 E=1:12:8 F=1:3:12 G=1:6:11 H=1:8:4 I=
   '''
 case huge-157
 setting train
-area A Station Cafe
-area B Parcels
-area C Ticket Hall
-area D Cloakroom
-area E Engine
-area F Baggage Van
-area G Sleeper
-area H 1st Class
-area I Waiting Room
+area A Parcels
+area B Cloakroom
+area C Waiting Room
+area D Ticket Hall
+area E Baggage Van
+area F Sleeper
+area G 1st Class
+area H Engine
+area I Station Cafe
 area J Garden
 area K Platform 1
 area L Platform 2
-area M Platform 3
-kind s sit stool
 kind 2 block cardboard box
-kind g block plant
 kind 4 block locker
+kind o block clock
+kind g block plant
+kind l block suitcase
+kind x sit bunk berth
+kind c sit train seat
 kind h block train nose
 kind p sit driver seat
-kind n sit mail sacks
-kind x sit bunk berth
-kind y sit seat pair table
-kind c sit train seat
-kind o block clock
+kind w behind coffee bar
+kind t block small table
+kind s sit stool
+kind v block pastry case
 kind 0 block flower bush
-kind q block bush
-kind j block street lamp
 kind 6 sit park bench
+kind q block bush
+kind m block tree
+kind j block street lamp
+kind 9 block bin
 kind 8 block kiosk
 grid Train 12 12
-A.. A.. As. B.. B2. B.. C.. Cg. C.. D4. D.. D..
-I.. I.. I.. I.. Io. K.. K.. Eh. L65 L.. --- M..
-I.. I.. I.. I.. I.. K.. K.. Ep. L65 L.. --- M..
-I.. Ic. I.. I.. I.. K.. K64 F.. L65 Lj. --- M..
-I.. I.. I.. I.. Ig. K.. K64 Fn1 L.. L.. --- M..
-I.. I.. I.. I.. I.. K.. K64 Fn1 L.. L.. --- M..
-I.. I.. I.. I.. I.. K.. K.. Gx2 L.. L.. --- M..
-I.. Ig. I.. I.. Is. K.. K.. Gx2 L.. L.. --- Mj.
-I.. I.. I.. I.. Is. Kj. K.. G.. L.. L.. --- M..
-I.. I.. Ic. I.. I.. K.. K.. Hy3 L.. L8. --- M..
-J.. J.. J.. J0. J.. K.. Ko. Hy3 L.. L.. --- M..
-J.. Jq. J.. J0. J.. K.. Kj. H.. L.. L.. --- Mj.
-open Train 1 6 S door closed
-open Train 1 7 S door
-open Train 1 12 S door
-open Train 10 5 E door
-open Train 1 2 S door
-open Train 1 6 E door
-open Train 1 4 S door closed
-open Train 1 2 N window
-open Train 1 6 N window
-open Train 1 8 N window
-open Train 1 9 S window
-open Train 1 11 N window
-open Train 1 12 N window
-open Train 2 8 W window
-open Train 4 8 W window
-open Train 6 8 E window
-open Train 7 8 W window
-open Train 9 8 W window
-open Train 11 8 E window
-open Train 12 8 E window
-open Train 4 1 W window
-open Train 4 5 E window
-open Train 10 2 S window
-person A Anna f hat,scarf
-person B Bea f scarf
-person C Cora f hat,scarf
-person D Dan m hat,glasses
-person E Eli m hat,glasses,scarf
-person F Faye f
-person G Gina f hat,scarf
-person H Hana f glasses
-person I Ida f
-person J Jade f hat,scarf
-person K Kira f
-silent V Val m
-clue A only beside j
-clue B dir F 0 1
-clue B is sees o
-clue C is sees x
-clue D is row 6
-clue E dist F 16
-clue F notwith A
-clue G only on s
-clue H only on c
-clue I is line col 8
-clue J is line col g
-clue K is in K
-clue K is line row h
-clue * count 1 on 6
-extra A is not sees c
-extra A is not sees 8
-extra B is not border
-extra C is sees j
-extra D is in I
-extra D is not sees s
-extra E is in D|M
-extra E is in D|K
-extra F is not sees q
-extra F is in E|I
-extra G is in C|I
-extra I is line row j
-extra J is in D|I
-extra J is not sees g
-solution A=1:11:12 B=1:4:7 C=1:9:8 D=1:6:4 E=1:1:11 F=1:7:1 G=1:8:5 H=1:10:3 I=1:12:10 J=1:3:2 K=1:2:6 V=1:5:9
+J.. J.. Jq. J66 J66 J66 J.. K.. K.. Hh. L.. L..
+Jm. J.. J.. J.. J.. J.. J.. Ko. Kj. Hp. L8. Lj.
+J.. J.. J.. J.. J.. J.. J.. K.. K67 Gc. Lj. L..
+J.. J.. J.. J0. J.. J.. J.. K.. K67 G.. L.. L..
+J.. J.. J65 J65 J65 J.. J.. K.. K67 G.. L9. L..
+Jm. J0. J.. J.. J.. J.. J.. K.. K.. Fx1 L.. L..
+I.. I.. I.. I.. I.. I.. Iw3 K.. K.. Fx1 L.. L..
+I.. It. Is. I.. I.. Iv4 Iw3 K68 K.. F.. L.. L..
+I.. I.. I.. I.. I.. Iv4 I.. K68 K.. E.. L.. L69
+I.. I.. I.. I.. Iw2 It. Is. K68 K.. E.. L.. L69
+I.. I.. I.. I.. Iw2 I.. I.. K.. K.. El. L.. L69
+A2. A.. A.. B.. B4. B.. C.. Co. C.. Dg. D.. D..
+open Train 12 9 N door
+open Train 12 11 N door
+open Train 11 7 E door
+open Train 12 3 E door
+open Train 12 2 N door
+open Train 12 6 E door closed
+open Train 12 6 N door
+open Train 12 7 N door
+open Train 12 2 S window
+open Train 12 6 S window
+open Train 12 8 N window
+open Train 12 8 S window
+open Train 12 11 S window
+open Train 12 12 S window
+open Train 10 10 E window
+open Train 11 10 E window
+open Train 6 10 E window
+open Train 7 10 E window
+open Train 3 10 E window
+open Train 3 10 W window
+open Train 1 10 N window
+open Train 1 10 W window
+open Train 7 3 N window
+open Train 7 5 N window
+open Train 11 1 W window
+person A Adam m
+person B Ben m hat
+person C Cora f
+person D Dana f
+person E Eli m scarf
+person F Faye f hat
+person G Gina f glasses,scarf
+person H Hana f hat,scarf
+person I Ivan m hat,scarf
+person J Jack m hat
+person K Karl m hat,scarf
+silent V Viola f
+clue A offset C * 3
+clue B is sees t
+clue B notwith J
+clue C is line row x
+clue D is sees q
+clue E is col 9
+clue E is not beside 6
+clue F is areacorner
+clue F is in I|K
+clue G is sees 6
+clue G is row 8
+clue H notwith K
+clue H is line col t
+clue I is not beside 0
+clue I others m 1
+clue J is on w
+clue K is col 3
+clue * count 0 on 6
+extra A is col 10
+extra A is not sees h
+extra B is line col v
+extra C is in A|J
+extra C is not sees s
+extra D is line row q
+extra D is not sees 6
+extra E is line row w
+extra F is in K|L
+extra G is line row s
+extra H is not sees w
+extra I is not sees x
+extra J is line col 4
+extra K is in G|J
+extra K is not sees 0
+solution A=1:5:10 B=1:12:6 C=1:6:7 D=1:1:1 E=1:7:9 F=1:11:8 G=1:8:12 H=1:9:2 I=1:2:4 J=1:10:5 K=1:3:3 V=1:4:11
 ''',
   '''
 case huge-158
@@ -13965,114 +13997,113 @@ case huge-163
 setting train_vintage
 area A Waiting Room
 area B Cloakroom
-area C Station Cafe
-area D Ticket Hall
-area E Engine
+area C Parcels
+area D Station Cafe
+area E 1st Class
 area F Sleeper
 area G Baggage Van
-area H 2nd Class
-area I Platform 1
-area J Platform 2
-area K Parcels
-area L Garden
-area M Platform 3
+area H Engine
+area I Ticket Hall
+area J Garden
+area K Platform 1
+area L Forecourt
+area M Platform 2
 kind c sit train seat
 kind 4 block locker
+kind 2 block cardboard box
 kind s sit stool
-kind g block plant
-kind h block train nose
-kind p sit driver seat
 kind x sit bunk berth
 kind n sit mail sacks
-kind j block street lamp
-kind 6 sit park bench
-kind l block suitcase
-kind 2 block cardboard box
-kind a block trunk stack
-kind 3 block crate
+kind h block train nose
+kind p sit driver seat
+kind g block plant
 kind m block tree
-kind q block bush
-kind 0 block flower bush
+kind 6 sit park bench
+kind j block street lamp
+kind 8 block kiosk
+kind u block phone box
+kind 9 block bin
 grid Steam_Train 12 12
-I.. I.. Hc. J.. J.. --- M.. M.. L.. L67 L67 L67
-I.. I.. H.. J.. J.. --- M.. M.. L.. L.. L.. L..
-I.. I.. H.. J.. J64 --- M.. M.. Lm. L.. L.. L..
-I.. I.. Gn2 J.. J64 --- M69 M.. L.. L0. L68 L..
-I.. I.. Gn2 J.. J64 --- M69 M.. L.. Lm. L68 Lq.
-I63 I.. G.. J65 J.. --- M69 M.. L.. L.. L68 L..
-I63 I.. Fx1 J65 J.. --- M.. M6a L.. L.. L.. L..
-I63 Ij. Fx1 J65 J.. --- M.. M6a K2. K.. K3. K..
-I.. Il. F.. J.. J.. --- M.. M6a K.. K.. K.. K..
-I.. I.. Ep. J.. J.. --- M.. Mj. K.. Ka6 K.. K..
-Ij. I.. Eh. Jj. J.. --- M.. M.. K.. Ka6 K3. K..
-A.. A.. Ac. B.. B4. B.. C.. C.. Cs. D.. Dg. D..
-open Steam_Train 12 2 N door
-open Steam_Train 12 8 N door
-open Steam_Train 11 9 W door
-open Steam_Train 12 6 E door
-open Steam_Train 12 12 N door
-open Steam_Train 12 1 N window
-open Steam_Train 12 1 W window
+Jm. J.. Jm. K.. K.. Hh. M.. M.. Lj. L.. L.. L..
+J.. J.. J.. K.. K.. Hp. Mj. M.. L.. L.. L.. L..
+J.. J.. J.. Kj. K.. G.. M.. M.. L.. Lu. L.. L..
+J.. J.. J.. K8. K.. Gn2 M.. M.. L.. Lj. L.. L..
+J.. J.. J.. K.. K.. Gn2 M.. M9. L.. L.. L.. L..
+J.. J63 J.. K.. K.. Fx1 M.. M65 L.. L.. L.. L..
+J.. J63 J.. K.. K64 Fx1 M.. M65 L.. L.. L.. L..
+J.. J63 J.. K.. K64 F.. M.. M65 L.. L.. L.. L..
+Ig. I.. I.. K.. K64 E.. M8. M.. L.. L.. L.. L..
+I.. I.. I.. Kj. K.. E.. Mj. M.. L.. L9. L.. L..
+I.. Ig. I.. K.. K.. Ec. M.. M.. L.. L.. L.. L9.
+A.. Ac. A.. B.. B.. B4. C.. C2. C.. D.. D.. Ds.
+open Steam_Train 12 5 N door closed
+open Steam_Train 12 7 N door closed
+open Steam_Train 12 10 N door closed
+open Steam_Train 11 3 E door
+open Steam_Train 12 3 E door closed
+open Steam_Train 12 1 N door
+open Steam_Train 12 9 E door
+open Steam_Train 12 3 S window
 open Steam_Train 12 4 S window
-open Steam_Train 12 5 S window
+open Steam_Train 12 6 S window
 open Steam_Train 12 7 S window
 open Steam_Train 12 8 S window
-open Steam_Train 12 12 S window
-open Steam_Train 11 3 E window
-open Steam_Train 8 3 E window
+open Steam_Train 12 11 S window
+open Steam_Train 12 12 N window
+open Steam_Train 9 6 W window
+open Steam_Train 11 6 E window
+open Steam_Train 7 6 E window
+open Steam_Train 7 6 W window
+open Steam_Train 4 6 E window
+open Steam_Train 4 6 W window
+open Steam_Train 1 6 N window
+open Steam_Train 2 6 W window
+open Steam_Train 9 1 N window
+open Steam_Train 9 1 W window
 open Steam_Train 9 3 E window
-open Steam_Train 4 3 E window
-open Steam_Train 5 3 E window
-open Steam_Train 1 3 N window
-open Steam_Train 3 3 W window
-open Steam_Train 8 10 N window
-open Steam_Train 8 12 N window
-open Steam_Train 9 9 W window
-person A Adam m glasses,scarf
-person B Ben m
-person C Cora f glasses,scarf
-person D Dana f hat,glasses
-person E Eli m scarf
-person F Faye f
-person G Gus m hat,glasses
-person H Hugo m hat,glasses
-person I Ivan m hat,glasses,scarf
-person J Jade f hat,glasses
-person K Kira f glasses
-silent V Vicky f
-clue A only beside 3
-clue B is beside 6
-clue C offset G * -2
-clue C is line row p
-clue D is line col a
-clue E is line row 2
-clue F others glasses 1
-clue F is sees q
-clue G dir B 0 -1
-clue G dist J 11
-clue H dist I 8
-clue H is line row n
-clue I is not sees 6
-clue J is row 2
-clue K is line col m
-clue * count 0 on 6
-extra A is not sees a
-extra A is line row 6
-extra B is in K|M
-extra B is beside 6 x2
-extra C is in A|J
-extra D is in J|L
-extra D is sees 6
-extra E is in F|I
-extra F is in K|L
-extra G is not sees c
-extra H is not sees n
-extra I is in I|L
-extra I is in I|J
-extra J is in C|J
-extra K is not sees 4
-extra K is not sees m
-solution A=1:9:11 B=1:7:7 C=1:10:4 D=1:6:10 E=1:8:3 F=1:4:12 G=1:12:6 H=1:5:8 I=1:3:2 J=1:2:5 K=1:11:9 V=1:1:1
+person A Anna f hat
+person B Bea f glasses
+person C Carl m glasses,scarf
+person D Dan m glasses
+person E Eva f hat,scarf
+person F Faye f scarf
+person G Gus m scarf
+person H Hana f glasses,scarf
+person I Ida f scarf
+person J Jack m
+person K Kira f
+silent V Vince m
+clue A is in I|J
+clue B is line row j
+clue C is not areacorner
+clue D is col 12
+clue D is line row 6
+clue E offset A 2 3
+clue F is row 6
+clue F is not sees j
+clue G is line col u
+clue H offset B -1 -2
+clue H is beside m
+clue I only beside 9
+clue J is sees g
+clue K is in G|K
+clue * group hat on 6
+extra A is in E|J
+extra A is not sees g
+extra B is in D|J
+extra B is not sees 6
+extra C is not sees 9
+extra C is in M
+extra E is not sees n
+extra E is front window
+extra F is not sees m
+extra G is front door
+extra H is row 2
+extra I is in G|L
+extra I is sees j
+extra J is beside j
+extra K is on n
+solution A=1:7:2 B=1:3:3 C=1:4:7 D=1:8:12 E=1:9:5 F=1:6:11 G=1:12:10 H=1:2:1 I=1:10:9 J=1:11:4 K=1:5:6 V=1:1:8
 ''',
   '''
 case huge-164
@@ -14817,112 +14848,118 @@ solution A=1:12:9 B=1:8:6 C=1:10:3 D=1:9:8 E=1:11:5 F=1:7:10 G=1:3:7 H=1:1:1 I=1
 case huge-172
 setting train
 area A Parcels
-area B Waiting Room
-area C Cloakroom
-area D Station Cafe
-area E Engine
+area B Ticket Hall
+area C Waiting Room
+area D Cloakroom
+area E Buffet
 area F Baggage Van
 area G Sleeper
-area H 2nd Class
-area I Ticket Hall
+area H Engine
+area I Station Cafe
 area J Forecourt
 area K Platform 1
 area L Platform 2
 area M Garden
 area N Platform 3
 kind 2 block cardboard box
-kind o block clock
+kind g block plant
+kind c sit train seat
 kind 4 block locker
-kind s sit stool
+kind r block dining table
+kind n sit mail sacks
+kind x sit bunk berth
 kind h block train nose
 kind p sit driver seat
-kind l block suitcase
-kind x sit bunk berth
-kind c sit train seat
-kind d behind sales counter
-kind g block plant
+kind s sit stool
 kind u block phone box
 kind j block street lamp
-kind 6 sit park bench
 kind 9 block bin
-kind 0 block flower bush
-kind m block tree
+kind 6 sit park bench
+kind o block clock
 kind 8 block kiosk
+kind m block tree
+kind q block bush
+kind l block suitcase
 grid Train 12 12
-J.. Ju. I.. I.. I.. I.. I.. I.. I.. I.. I.. A..
-J.. J.. I.. I.. I.. I.. I.. I.. Id2 I.. I.. A2.
-J.. J.. Ig. I.. I.. Io. Ig. I.. Id2 I.. I.. A..
-K.. K.. K.. K.. K.. K.. K63 K63 K63 Ko. K.. Bo.
-K.. K.. K.. K.. K.. K.. Kj. K.. Kj. K.. K.. B..
---- --- --- --- --- --- --- --- --- --- --- B..
-L.. L.. L.. L.. L.. L.. L.. L.. L.. L.. L9. C..
-L64 L64 L64 L.. L.. Lj. Lj. L.. L9. L.. L.. C..
-H.. Hc. H.. G.. Gx1 Gx1 F.. F.. Fl. Ep. Eh. C4.
-N8. N.. N.. Nj. N.. N.. N.. N.. N.. N.. N.. Ds.
-N.. N65 N65 N65 N.. N.. N.. N.. N.. Nj. N.. D..
-M.. M.. M.. M.. M.. M.. M.. M0. Mm. M0. M.. D..
-open Train 5 12 W door
-open Train 8 12 W door
+J.. J.. J.. Jj. J.. J.. J9. J.. I.. I.. I.. A..
+J.. J.. J.. J.. J.. J.. Ju. J.. I.. I.. Is. A..
+J.. J.. J.. Jj. J9. J.. J.. J.. I.. I.. Is. A2.
+K.. K.. Kj. K.. K.. K.. K64 K64 K64 K.. K.. B..
+K.. K.. K63 K63 K63 K.. K.. Kj. K.. K.. K.. B..
+Hh. Hp. G.. Gx2 Gx2 Fn1 Fn1 F.. E.. Er. E.. Bg.
+L.. L.. L.. L.. L.. L.. L.. L.. L8. L.. Lj. Cc.
+L.. L65 L65 L65 L.. L.. L.. Lj. L.. L.. Lo. C..
+--- --- --- --- --- --- --- --- --- --- --- C..
+N66 N66 N66 N.. N.. N.. Nl. N.. Nj. N.. N.. D4.
+N.. N.. N.. N.. N.. Nl. N.. N.. N.. Nj. N.. D..
+Mm. M.. M.. M.. Mm. M.. Mq. M.. M.. M.. M.. D..
+open Train 4 12 W door
 open Train 11 12 W door
-open Train 3 11 S door
+open Train 3 10 S door
 open Train 1 12 W door
-open Train 6 12 S door
-open Train 3 12 E window
-open Train 4 12 E window
-open Train 6 12 E window
-open Train 7 12 E window
+open Train 8 12 W door closed
+open Train 1 12 E window
+open Train 5 12 E window
+open Train 5 12 W window
+open Train 7 12 W window
 open Train 9 12 E window
-open Train 11 12 E window
-open Train 12 12 E window
-open Train 9 10 N window
-open Train 9 8 N window
-open Train 9 9 S window
-open Train 9 4 S window
-open Train 9 6 S window
-open Train 9 1 N window
-open Train 9 1 S window
-open Train 1 6 N window
-open Train 1 11 N window
-open Train 3 3 S window
-person A Adam m glasses
-person B Ben m hat
+open Train 10 12 E window
+open Train 10 12 W window
+open Train 6 10 N window
+open Train 6 11 N window
+open Train 6 6 S window
+open Train 6 8 S window
+open Train 6 3 S window
+open Train 6 5 N window
+open Train 6 1 N window
+open Train 6 2 N window
+open Train 1 9 W window
+open Train 2 9 W window
+open Train 3 9 W window
+person A Anna f
+person B Ben m glasses
 person C Carl m
-person D Dana f hat,scarf
-person E Eli m
+person D Dan m hat
+person E Eva f glasses,scarf
 person F Finn m hat
-person G Gina f glasses,scarf
-person H Hugo m
-person I Ida f hat,glasses
-person J Jade f glasses
-person K Kira f hat,glasses
-silent V Vicky f
-clue A is in E|K
-clue A is col 2
-clue B is not in F
-clue C is line row u
-clue D is beside 6
-clue E is sees 4
-clue E dist G 9
-clue F is areacorner
-clue G offset J 3 *
-clue H is not front window
-clue H with F
-clue I is line col p
-clue I is line row g
-clue J is not beside 6
-clue K only beside x
-clue * count 0 on d
-extra B is beside 0
-extra C is in A|J
-extra D is sees 9
-extra E is in A|B
-extra F is line row j
-extra F is in G|N
-extra G is in L|M
-extra H is not sees 0
-extra J is in K
-extra J is not sees o
-solution A=1:4:2 B=1:12:7 C=1:1:1 D=1:7:3 E=1:6:12 F=1:10:11 G=1:8:5 H=1:11:9 I=1:3:10 J=1:5:6 K=1:9:4 V=1:2:8
+person G Gina f scarf
+person H Hana f glasses,scarf
+person I Ivan m
+person J Jack m
+person K Karl m hat
+silent V Vlad m
+clue A is sees l
+clue A is line col 8
+clue B dist F 5
+clue B is front window
+clue C is in I|K
+clue C is border
+clue D offset E 3 *
+clue D is col 4
+clue E alonewith H
+clue E is line col l
+clue F dir D 1 1
+clue G is in H|K
+clue H is not sees h
+clue I is col 3
+clue I is in C|L
+clue J is beside 9
+clue J is sees s
+clue K is line col j
+clue * count 2 on 6
+extra B is in C
+extra C is in I|J
+extra D is in A|L
+extra E is in K|L
+extra F is in H|M
+extra F is in M|N
+extra G is not sees r
+extra G is not sees 6
+extra H is beside 6
+extra H is in D|K
+extra K is in J|L
+extra K is col 8
+solution A=1:11:9 B=1:9:12 C=1:1:11 D=1:8:4 E=1:5:7 F=1:12:10 G=1:6:2 H=1:4:5 I=1:7:3 J=1:3:6 K=1:2:8 V=1:10:1
 ''',
   '''
 case huge-173
@@ -15394,120 +15431,116 @@ solution A=1:1:3 B=1:8:2 C=1:3:12 D=1:9:11 E=1:7:4 F=1:11:7 G=1:10:1 H=1:4:5 I=1
   '''
 case huge-178
 setting train_vintage
-area A Cloakroom
-area B Ticket Hall
+area A Station Cafe
+area B Cloakroom
 area C Waiting Room
-area D Parcels
-area E Engine
-area F Sleeper
-area G 2nd Class
-area H Buffet
-area I Station Cafe
+area D Ticket Hall
+area E 2nd Class
+area F Buffet
+area G 1st Class
+area H Engine
+area I Parcels
 area J Forecourt
 area K Platform 1
 area L Platform 2
-area M Garden
-area N Platform 3
+area M Platform 3
+kind s sit stool
 kind 4 block locker
-kind g block plant
 kind c sit train seat
-kind 2 block cardboard box
-kind h block train nose
-kind p sit driver seat
-kind x sit bunk berth
+kind g block plant
 kind y sit seat pair table
 kind r block dining table
-kind w behind coffee bar
+kind h block train nose
+kind p sit driver seat
+kind 2 block cardboard box
+kind a block trunk stack
+kind n sit mail sacks
+kind 3 block crate
 kind u block phone box
 kind 9 block bin
 kind j block street lamp
 kind 6 sit park bench
-kind l block suitcase
 kind o block clock
-kind 0 block flower bush
-kind q block bush
+kind l block suitcase
 grid Steam_Train 12 12
-J.. J.. J.. J.. J.. J.. J9. J.. I.. Iw3 I.. A..
-J9. J.. J.. Jj. J.. J.. Ju. J.. I.. Iw3 I.. A4.
-K.. K.. K64 K64 K64 K.. K.. Kj. K.. K.. K.. A..
-K.. K.. Kj. K.. K.. K.. K.. K.. K.. K.. K.. B..
---- --- --- --- --- --- --- --- --- --- --- B..
-L.. L.. L.. L.. L.. L.. L.. L.. Lo. Ll. L.. Bg.
-L.. L.. L.. L.. L.. L.. L.. L.. Lj. Lj. Ll. C..
-H.. Hr. H.. G.. Gy2 Gy2 F.. Fx1 Fx1 Ep. Eh. Cc.
-N.. N.. N.. N.. N.. N9. N.. N.. N.. N.. N.. C..
-N.. N66 N66 N66 N.. N.. Nj. N.. N.. N.. Nj. D..
-M.. M.. M.. M.. M.. M.. M.. Mq. M.. M0. M.. D..
-Mq. M.. M65 M65 M65 M.. M.. M.. M.. M.. M0. D2.
-open Steam_Train 3 12 W door
-open Steam_Train 4 12 W door
-open Steam_Train 9 12 W door closed
-open Steam_Train 11 12 W door closed
-open Steam_Train 2 11 S door
-open Steam_Train 3 12 S door
-open Steam_Train 1 12 W door closed
-open Steam_Train 9 12 S door
-open Steam_Train 1 12 E window
-open Steam_Train 2 12 E window
-open Steam_Train 4 12 E window
-open Steam_Train 6 12 E window
-open Steam_Train 7 12 W window
-open Steam_Train 9 12 E window
-open Steam_Train 10 12 E window
-open Steam_Train 12 12 S window
-open Steam_Train 8 10 N window
-open Steam_Train 8 7 N window
-open Steam_Train 8 8 N window
-open Steam_Train 8 4 S window
-open Steam_Train 8 5 S window
-open Steam_Train 8 1 S window
-open Steam_Train 8 1 W window
+As. A.. A.. B.. B.. B4. C.. C.. Cc. D.. Dg. D..
+I.. I.. I.. Ia2 Ia2 K.. K.. --- Ll. L.. E.. M..
+I.. I.. I.. I.. I.. K.. K9. --- L.. L.. Ey1 M..
+I.. I.. I.. I.. I.. K.. K.. --- L.. L.. Ey1 Mj.
+I.. I2. I.. I.. I.. K.. K.. --- L.. L.. F.. M9.
+I.. I.. Ia4 I.. In3 K66 K.. --- L.. L67 F.. M..
+In5 In5 Ia4 I.. In3 K66 K.. --- L.. L67 Fr. M..
+I.. I.. I.. I.. I.. K66 K.. --- L.. L67 Gc. M..
+I.. I.. I.. I2. I.. K.. K.. --- Lj. Lo. G.. M..
+I3. I.. I.. I3. I.. K.. K.. --- L.. L.. G.. M..
+J9. J.. J.. J.. J.. Kj. K.. --- Lj. L.. Hp. Mj.
+J.. J.. Ju. J.. J9. K9. K.. --- L.. L.. Hh. M..
+open Steam_Train 1 7 S door
+open Steam_Train 1 10 S door
+open Steam_Train 5 5 E door
+open Steam_Train 1 3 E door
+open Steam_Train 1 3 S door
+open Steam_Train 1 1 W window
+open Steam_Train 1 5 N window
+open Steam_Train 1 7 N window
+open Steam_Train 1 8 N window
 open Steam_Train 1 11 N window
-open Steam_Train 2 9 W window
-person A Anna f glasses
-person B Bea f
-person C Carl m glasses
-person D Dan m hat
-person E Eva f
-person F Faye f hat,scarf
-person G Gina f hat,scarf
-person H Hana f scarf
-person I Ida f hat
-person J Jade f
-person K Karl m hat
-silent V Val m
-clue A offset B * 3
-clue B is in J|K
-clue C alonewith A
-clue C dir J 0 -1
-clue C is col 6
-clue D is front door
-clue E is line col l
-clue E is line row 9
-clue F is in F|J
-clue F is front window
-clue G is sees o
-clue G is col 4
-clue H alonewith E
-clue I dir G 1 1
-clue J is sees 9
-clue K is sees 4
-clue * count 0 on 6
-extra A is in F|K
-extra A is in H|K
-extra B is not sees u
-extra B is in J|M
-extra D is in C|M
-extra E is in A|N
-extra F is in D|F
-extra H is in E|N
-extra H is not sees y
-extra I is in G|M
-extra I is in H|M
-extra J is in G|J
-extra J is border
-extra K is in B|D
-solution A=1:4:5 B=1:2:2 C=1:3:6 D=1:11:11 E=1:9:10 F=1:8:7 G=1:6:4 H=1:10:1 I=1:12:9 J=1:1:8 K=1:5:12 V=1:7:3
+open Steam_Train 1 12 E window
+open Steam_Train 2 11 W window
+open Steam_Train 4 11 W window
+open Steam_Train 5 11 E window
+open Steam_Train 7 11 W window
+open Steam_Train 8 11 W window
+open Steam_Train 10 11 W window
+open Steam_Train 11 11 W window
+open Steam_Train 12 11 E window
+open Steam_Train 5 1 W window
+open Steam_Train 8 5 E window
+open Steam_Train 10 5 E window
+person A Anna f hat,glasses
+person B Ben m hat
+person C Cora f hat,glasses,scarf
+person D Dan m hat,glasses
+person E Eli m hat
+person F Finn m
+person G Gina f hat
+person H Hana f hat,scarf
+person I Ivan m
+person J Jack m
+person K Kira f
+silent V Vince m
+clue A is not sees a
+clue A is line row j
+clue B diag C
+clue B is row 9
+clue B is not border
+clue C is in J|L
+clue C is beside 6
+clue C is line row a
+clue D dir F 1 1
+clue D is sees 6
+clue E dir D -1 -1
+clue E is line col 2
+clue F dir J 1 -1
+clue F is not sees 2
+clue G is beside u
+clue H is col 11
+clue H is in H|K
+clue I is beside a
+clue I is not beside 2
+clue J is in K|M
+clue K notwith J
+clue * count 0 on n
+extra A is line col s
+extra D is not sees j
+extra E is not sees 3
+extra F is not sees p
+extra G is line row u
+extra I is line row 6
+extra J is in H|M
+extra J is not sees h
+extra K is row 1
+solution A=1:4:1 B=1:9:6 C=1:6:9 D=1:7:7 E=1:5:4 F=1:3:5 G=1:12:2 H=1:11:11 I=1:8:3 J=1:2:12 K=1:1:8 V=1:10:10
 ''',
   '''
 case huge-179
@@ -16253,10 +16286,10 @@ area A Waiting Room
 area B Station Cafe
 area C Ticket Hall
 area D Parcels
-area E Engine
-area F 1st Class
-area G Baggage Van
-area H Buffet
+area E Buffet
+area F Baggage Van
+area G 1st Class
+area H Engine
 area I Cloakroom
 area J Forecourt
 area K Platform 1
@@ -16267,11 +16300,11 @@ kind o block clock
 kind s sit stool
 kind g block plant
 kind 2 block cardboard box
+kind r block dining table
+kind l block suitcase
+kind y sit seat pair table
 kind h block train nose
 kind p sit driver seat
-kind y sit seat pair table
-kind l block suitcase
-kind r block dining table
 kind 4 block locker
 kind u block phone box
 kind j block street lamp
@@ -16283,17 +16316,17 @@ kind 0 block flower bush
 kind q block bush
 grid Train 12 12
 Ao. A.. A.. Bs. B.. B.. C.. C.. Cg. D.. D.. D2.
-I.. K.. K62 Eh. L.. L.. --- N.. N.. M0. M.. M..
-I.. K.. K62 Ep. L.. L.. --- N.. N.. Mq. M.. M..
-I4. K.. K62 Fy1 L9. L.. --- N.. N.. M.. M.. M64
-I4. K.. K.. Fy1 L63 L.. --- N.. N.. M.. M.. M64
+I.. K.. K62 E.. L.. L.. --- N.. N.. M0. M.. M..
+I.. K.. K62 E.. L.. L.. --- N.. N.. Mq. M.. M..
+I4. K.. K62 Er. L9. L.. --- N.. N.. M.. M.. M64
+I4. K.. K.. Fl. L63 L.. --- N.. N.. M.. M.. M64
 I.. K.. Kj. F.. L63 L.. --- N8. N.. M0. M.. M64
-I.. K.. K.. G.. L63 L.. --- N.. N.. M.. Mm. Mq.
-I.. Kj. K.. Gl. L.. L.. --- N.. N.. M.. M.. M..
-I.. K.. K.. G.. L.. L.. --- N.. No. M.. M.. M..
-J.. K.. K.. H.. L.. L.. --- N.. N.. M.. M.. M..
-J.. K8. K.. Hr. L.. Lj. --- N.. Nj. M.. Mm. M..
-Ju. K.. K.. H.. L.. L.. --- N.. Nj. M.. M.. M..
+I.. K.. K.. F.. L63 L.. --- N.. N.. M.. Mm. Mq.
+I.. Kj. K.. G.. L.. L.. --- N.. N.. M.. M.. M..
+I.. K.. K.. Gy1 L.. L.. --- N.. No. M.. M.. M..
+J.. K.. K.. Gy1 L.. L.. --- N.. N.. M.. M.. M..
+J.. K8. K.. Hp. L.. Lj. --- N.. Nj. M.. Mm. M..
+Ju. K.. K.. Hh. L.. L.. --- N.. Nj. M.. M.. M..
 open Train 1 2 S door
 open Train 1 6 S door
 open Train 1 8 S door
@@ -16308,16 +16341,17 @@ open Train 1 7 S window
 open Train 1 8 N window
 open Train 1 11 N window
 open Train 1 12 E window
-open Train 3 4 E window
-open Train 5 4 E window
-open Train 6 4 E window
+open Train 2 4 W window
+open Train 4 4 W window
+open Train 5 4 W window
+open Train 7 4 W window
 open Train 8 4 E window
-open Train 8 4 W window
+open Train 10 4 E window
 open Train 11 4 E window
-open Train 11 4 W window
-open Train 4 1 W window
-open Train 6 1 W window
-open Train 8 1 W window
+open Train 12 4 W window
+open Train 3 1 E window
+open Train 5 1 E window
+open Train 5 1 W window
 person A Anna f glasses,scarf
 person B Ben m
 person C Carl m glasses
@@ -16330,38 +16364,37 @@ person I Ivan m glasses
 person J Jade f hat
 person K Karl m glasses
 silent V Victor m
-clue A is in C|D
-clue B is front window
-clue B is row 6
+clue A is beside 0
+clue A is line row 4
+clue B is sees j
+clue B alonewith E
+clue C is not border
 clue C is row 3
-clue D dir G 1 0
-clue E only on 6
-clue E is in C|M
-clue F is not sees 0
-clue F is line row o
-clue G is in H|M
-clue G is row 4
-clue H dist J 6
-clue H is line row q
-clue H with K
-clue I others glasses 1
-clue I is line row r
-clue J dir D -1 1
-clue K is beside j
-extra A is in C|F
-extra B is not sees y
-extra C is in A|N
-extra D is not sees p
-extra D is not sees g
-extra E is line row y
-extra F is in E|M
-extra G is line col q
-extra I is sees j
-extra J is in I|L
-extra J is in D|L
-extra K is in B|K
-extra K is line col 6
-solution A=1:1:7 B=1:6:1 C=1:3:9 D=1:12:4 E=1:5:12 F=1:9:11 G=1:4:10 H=1:7:2 I=1:11:8 J=1:10:5 K=1:8:3 V=1:2:6
+clue D dir E -1 -1
+clue E is areacorner
+clue F with H
+clue F is not front window
+clue G is not sees j
+clue H offset G -2 1
+clue I dir C 1 1
+clue I is line row y
+clue J is in G
+clue J is row 10
+clue K is line col 2
+clue K is line row 8
+extra B is line col 8
+extra C is in K|L
+extra D is line row o
+extra D is not sees 0
+extra E is in M|N
+extra E is in E|N
+extra F is not sees s
+extra G is in I|M
+extra G is in E|I
+extra H is in F|K
+extra H is not sees r
+extra I is in L|M
+solution A=1:5:10 B=1:12:8 C=1:3:5 D=1:1:7 E=1:2:9 F=1:8:3 G=1:6:1 H=1:4:2 I=1:9:11 J=1:10:4 K=1:11:12 V=1:7:6
 ''',
   '''
 case huge-188
@@ -16825,112 +16858,115 @@ solution A=1:11:11 B=1:2:12 C=1:10:10 D=1:4:6 E=1:12:7 F=1:1:1 G=1:7:2 H=1:8:4 I
   '''
 case huge-193
 setting train_vintage
-area A Parcels
-area B Waiting Room
-area C Station Cafe
+area A Waiting Room
+area B Station Cafe
+area C Cloakroom
 area D Ticket Hall
-area E Engine
+area E Sleeper
 area F 2nd Class
-area G 1st Class
-area H Sleeper
-area I Cloakroom
+area G Buffet
+area H Engine
+area I Parcels
 area J Garden
 area K Platform 1
-area L Platform 2
-kind 2 block cardboard box
+area L Forecourt
+area M Platform 2
 kind o block clock
 kind s sit stool
+kind 4 block locker
 kind g block plant
+kind x sit bunk berth
+kind y sit seat pair table
+kind r block dining table
 kind h block train nose
 kind p sit driver seat
-kind c sit train seat
-kind y sit seat pair table
-kind x sit bunk berth
-kind 4 block locker
+kind 2 block cardboard box
+kind n sit mail sacks
+kind 3 block crate
 kind a block trunk stack
-kind l block suitcase
 kind m block tree
 kind 6 sit park bench
+kind 0 block flower bush
 kind j block street lamp
+kind l block suitcase
+kind u block phone box
 kind 9 block bin
 grid Steam_Train 12 12
-J.. J.. J.. I.. I.. I.. I.. I.. I.. I.. I.. A2.
-J.. J.. J.. I.. I.. I.. I.. I.. Ia3 Ia3 I.. A..
-J.. J.. J.. I.. I.. Il. I.. I.. I.. I.. I.. A..
-J.. Jm. J.. I4. I.. I.. I.. I.. I.. I4. I.. B..
-J.. J.. J.. I.. I.. I.. I.. I.. I.. I.. Ia4 Bo.
-J65 J65 J65 I.. I.. I.. I.. I.. I.. I.. Ia4 B..
-Jm. J.. J.. Il. I.. I.. I.. I.. I.. I.. I.. Cs.
-K.. K.. K.. K.. K.. K.. K66 K66 K66 Kj. K9. C..
-K.. K.. K.. K.. Ko. Kj. K9. K.. K.. K.. K.. C..
-Hx2 Hx2 H.. Gy1 Gy1 G.. F.. Fc. F.. Ep. Eh. Dg.
-L67 L67 L67 L.. L.. L.. L.. L.. L.. L.. L.. D..
-Lj. L.. L.. L.. L.. Ll. L.. L.. L.. L.. L.. D..
-open Steam_Train 9 12 W door
-open Steam_Train 11 12 W door
-open Steam_Train 7 5 S door
-open Steam_Train 3 12 S door
-open Steam_Train 3 12 W door
-open Steam_Train 4 12 W door closed
-open Steam_Train 1 12 E window
-open Steam_Train 5 12 E window
-open Steam_Train 8 12 E window
+Ao. I.. I.. I.. I3. I.. I.. I.. J.. J0. J.. Jm.
+A.. I.. I.. I.. I.. In5 In5 I.. J.. J.. J.. J..
+A.. I2. I.. I.. I.. Ia4 Ia4 I2. J.. J.. J66 J..
+B.. I.. I.. I.. I.. In3 I.. I.. J.. J.. J66 J..
+Bs. I.. I.. I.. I.. In3 I.. I.. J.. J.. J66 J..
+B.. I.. I.. I3. I.. I.. I.. I.. J.. J.. J.. J..
+C.. Kj. K.. K.. K.. K.. Kl. K.. K.. K.. K.. K..
+C.. K.. Kl. K.. K.. K.. K.. Ko. K.. K.. Kj. K..
+C4. E.. Ex1 Ex1 Fy2 Fy2 F.. Gr. G.. G.. Hp. Hh.
+Dg. M.. M.. Mj. M.. M.. M.. M67 M67 M67 Ml. M..
+D.. M.. M.. M.. M.. M.. M.. M.. M.. Ml. M.. Mj.
+D.. Lu. L.. L.. Lj. L.. L9. L.. L.. L.. L.. L..
+open Steam_Train 8 1 E door
+open Steam_Train 11 1 E door closed
+open Steam_Train 6 5 S door
+open Steam_Train 3 1 S door
+open Steam_Train 2 1 E door
+open Steam_Train 6 1 S door
+open Steam_Train 6 1 E door
+open Steam_Train 1 1 W window
+open Steam_Train 5 1 W window
+open Steam_Train 7 1 E window
+open Steam_Train 7 1 W window
+open Steam_Train 11 1 W window
+open Steam_Train 12 1 E window
+open Steam_Train 9 2 S window
+open Steam_Train 9 4 S window
+open Steam_Train 9 5 S window
+open Steam_Train 9 6 N window
+open Steam_Train 9 8 S window
+open Steam_Train 9 10 S window
+open Steam_Train 9 12 N window
 open Steam_Train 9 12 E window
-open Steam_Train 10 12 E window
-open Steam_Train 12 12 S window
-open Steam_Train 10 11 N window
-open Steam_Train 10 8 N window
-open Steam_Train 10 8 S window
-open Steam_Train 10 4 N window
-open Steam_Train 10 4 S window
-open Steam_Train 10 1 S window
-open Steam_Train 10 2 S window
-open Steam_Train 1 8 N window
-open Steam_Train 2 4 W window
-open Steam_Train 4 4 W window
-person A Adam m
-person B Ben m
+open Steam_Train 1 6 N window
+open Steam_Train 2 8 E window
+open Steam_Train 5 8 E window
+person A Anna f hat
+person B Bea f scarf
 person C Carl m glasses
-person D Dana f scarf
-person E Eva f glasses,scarf
-person F Finn m scarf
-person G Gina f hat
-person H Hana f hat,glasses,scarf
+person D Dan m
+person E Eva f hat,scarf
+person F Faye f scarf
+person G Gus m hat
+person H Hugo m
 person I Ida f glasses
-person J Jack m hat,scarf
-person K Kira f scarf
-silent V Val m
-clue A is sees o
-clue A is in A|J
-clue B is corner
-clue C is line row m
-clue C is line col 9
-clue D is beside 4
-clue E is col 4
-clue F dist D 4
-clue G offset B * 1
-clue H dir D 0 -1
-clue H is line row l
-clue I is line col y
-clue J dist D 6
-clue J is in K
-clue K is sees l
-clue K alonewith I
-clue K is col 11
-clue * count 0 on 6
-extra C is not sees a
-extra D is line col a
-extra D is line row 4
-extra E is sees a
-extra F is in D|I
-extra F is not sees 6
-extra G is in F|H
-extra G is in G|H
-extra H is in H|I
-extra I is in G|L
-extra I is sees 6
-extra J is not sees o
-solution A=1:2:12 B=1:1:1 C=1:7:7 D=1:4:9 E=1:6:4 F=1:5:6 G=1:10:2 H=1:3:8 I=1:11:5 J=1:9:10 K=1:12:11 V=1:8:3
+person J Jack m
+person K Kira f
+silent V Victor m
+clue A is line row s
+clue A is col 3
+clue B offset C 1 -1
+clue C only on 6
+clue D is areacorner
+clue E is line col m
+clue E is in D|K
+clue F is sees 4
+clue G with A
+clue H is line row 6
+clue H is beside n
+clue I is line col a
+clue J is in L|M
+clue K dir E 1 0
+clue K is line col x
+extra B is in K|M
+extra C is front window
+extra D is row 1
+extra D is line col 6
+extra F is in B
+extra G is not sees x
+extra G is not sees j
+extra H is not sees a
+extra I is line row x
+extra J is in E|L
+extra K is in G|K
+solution A=1:5:3 B=1:11:7 C=1:10:8 D=1:1:9 E=1:7:12 F=1:6:1 G=1:2:2 H=1:4:5 I=1:9:6 J=1:12:11 K=1:8:4 V=1:3:10
 ''',
   '''
 case huge-194

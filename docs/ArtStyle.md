@@ -311,7 +311,19 @@ the squares a kind takes (the rules see only its squares).
 | up to 6 | clothes rack, umbrella, stall, flower stall, tent, slide, swing, volleyball net, washing line, haystack, fountain (its jet) |
 
 Every other kind stays wholly in its squares. The list is **approved as listed** (owner,
-2026-12-11, on round 1).
+2026-12-11, on round 1); the view holds it as `risingKinds` (`lib/widgets/board_objects.dart`).
+
+**Where it may not rise** (the board review of 2026-12-12): never past the grid's top edge
+into the column numbers, nor over a square the grid lacks (a station's rails, a cut corner),
+nor over an object standing in the square above, nor into a station car's shell from outside
+it or into another car. There a one-square tall thing is drawn smaller, its whole drawing on
+its own square, its art pixel a whole number of device pixels fewer where it is one
+(`mayRise`, `shrunkPixel`); a longer one is cut at its squares' top. *Why:* street lamps rose
+into the column numbers (Easy 127), into the 1st Class and the Buffet (Hard 7, Very hard 52)
+and over a bin, which then read as the lamp's hat (Very hard 52). The view keeps to it, not
+the generator: refusing those squares to every tall kind would have changed nearly every
+case of every pack. A head above a tall thing still covers its top: the heads come last
+(below), and that is kept.
 
 **The drawing order on the board** (owner, 2026-12-11, on round 1's mock board: "please draw
 objects in order - first floor, then grid lines, then objects from top to bottom, so objects
@@ -403,7 +415,6 @@ room.
 | Effect | On | How | Timing |
 |---|---|---|---|
 | calm waves (since 2026-12-11; a shimmer of 2 swapped states until then, which the owner saw blink: "There is no need to blink the water, we should show some kind of calm waves motion"; on the second review's pictures: "make them appear and dissapear ... they should appear gradually small move and then dissappear") | every water floor | about two arcs a square (a `#aee6f5` crest of 6 to 8 pixels whose ends dip a pixel, a darker line under it); each wave lives: born small and faint, it grows to its 6 to 8 pixels as it travels 3 to 6 pixels one way (left or right, its own), then shrinks and fades at the end of its travel, never turning back; it rests unseen and is born again in another cell, the waves out of step; sub-pixel smooth; still streaks of `#53aedc` under them and a lit shore (features/BoardLife.md 11) | a life of 3 to 5 s, unseen a fifth of the cycle; a half-pixel rise on a 5 s sine |
-| train sway (2026-12-11, owner: "perhaps gentler" than a boat; the second phone review: "trains should have less bobbing") | the cars of a train, whole | each car moves across the track, at most 0.4 of a pixel, each a little behind the one before | a sine of 5 s |
 | falling water (2026-12-11, until the waterfall's frames are drawn) | the waterfall | a lit streak moves down its own water pixels | 4 states, 150 ms each |
 | ice glint | ice floor, ice hole, ice sculpture | a 3-pixel diagonal of `#ffffff` crosses the square | once every 6 to 9 s, 400 ms |
 | fire and candle flicker | fireplace, campfire, candle, lantern, stove, bread oven | its drawn frames (below) where they exist, else the flame's pixels cycle brass light -> red light -> brass base (a palette swap of the flame's own pixels); its light glides between 0.84 and 1.10 of itself (the second phone review: "flicker effect on the light"; 0.90 to 1.06 until the emulator audit of 2026-12-12: "subtle") | 3 states, 80 to 240 ms each, unevenly, always another state than the last (since 2026-12-12; 120 to 200 ms, the same again one time in three, before); the light a new level every 30 to 210 ms, eased |
@@ -984,7 +995,10 @@ tracks design and platforms and station buildings", ruled on the mock boards
 - **Rails** on every track square (a square the grid lacks, and under each car): ballast
   (#8a8078, specks #6e655e), a wooden sleeper 4 pixels deep every 8 (#7a5634, its lower
   pixel #55391f) from pixel 3 to 29 across, two steel rails 2 pixels wide at 8 and 22
-  (#c4c8ce, their shaded half pixel #6e737d). Under a car they show only beside its shell.
+  (#c4c8ce, their shaded half pixel #6e737d). Under a car the ballast and the sleepers'
+  ends (drawn there from edge to edge) show beside its shell, and the rails and sleepers
+  through its floor at 28% (`railsThroughFloor`), so that it reads as a train on rails (the
+  board review of 2026-12-12: "No rails show under the cars, only a pink/red fill").
 - **A car's shell** over its squares, 3 pixels in from the track's sides and 1.5 from its
   ends: a rounded body (radius 5) with a rim 3 pixels wide in the train's colour between an
   ink line outside and the colour's shade inside, lit on its top and left; the car's floor
@@ -1002,6 +1016,18 @@ tracks design and platforms and station buildings", ruled on the mock boards
 - **The platform's edge**: a pale strip 2 pixels deep (#e2dccb) on the side by the track,
   and the yellow safety line (#e8be2c) 1.5 pixels deep, 4 pixels in.
 - **The buffer stop**: a red and white beam (#c0392b and #f2eee4, an ink rim) across an
-  empty track where it meets the building.
+  empty track where it meets the building, and across the train's last car where it stands
+  against the building (since 2026-12-12: the train stands as at a terminus, its engine at
+  the far end facing out, GEN-100).
+- **The Engine's name** keeps to its cab, off the nose's drawing (the board review of
+  2026-12-12: "Engine" over the nose on Easy 127 and Christmas Expert 74), where it holds
+  there whole; a name that would be cut on the cab's one square ("Locomotivă",
+  "Locomotive") takes the nose's square too, as before (a cut name is the rarer evil the
+  tabs' rules allow, APP-UX-008: Romanian had 269 cuts, 32 at most, kept to the cab).
+- **The train seat** is drawn from the side, a low back and its cushion on a pedestal
+  (blue: back left, facing right; red: mirrored), a draft by hand (2026-12-12; the AI
+  draft's upright front view read as a standing figure on Hard 7). **The roll cage**
+  (`wide/mail_sacks_*`) keeps its frame, shelves, parcels and wheels with one or two thin
+  bars between, its wire mesh taken out by hand so that it reads under the crosses.
 - **No sway**: a train standing at its platform does not sway (the sway of 2026-12-11 is
   kept in the code, unused).

@@ -20,6 +20,22 @@ List<(int, int)> squaresOf(List<List<int>> areaOf, int a) => <(int, int)>[
       if (areaOf[r][k] == a) (r, k),
 ];
 
+/// Whether the square past [nose], away from [cab], is off the grid or a
+/// square the grid lacks (the open track): the nose faces out (GEN-100).
+bool noseFacesOut(
+  List<List<int>> areaOf,
+  List<List<bool>> has,
+  (int, int) nose,
+  (int, int) cab,
+) {
+  final (r, k) = (2 * nose.$1 - cab.$1, 2 * nose.$2 - cab.$2);
+  return r < 0 ||
+      k < 0 ||
+      r >= areaOf.length ||
+      k >= areaOf[r].length ||
+      !has[r][k];
+}
+
 void main() {
   test('GEN-092 is retired: no place lays a train as a band of cars; every '
       'train is a station since 2026-12-12', () {
@@ -37,7 +53,8 @@ void main() {
     final plan = place.layout as StationLayout;
     test('GEN-100 layoutStation lays the $id as tracks one square wide, the '
         'train from the building end, cars of one area each, the engine two '
-        'squares, the empty track no square, over many seeds and shapes', () {
+        'squares at the far end facing out, the empty track no square, over '
+        'many seeds and shapes', () {
       var laid = 0;
       var two = 0;
       var down = 0;
@@ -105,12 +122,27 @@ void main() {
           expect(lines, hasLength(1), reason: why);
           expect(ways, hasLength(1), reason: why);
           ways.single ? down++ : across++;
-          // The engine's nose is its square by the building (or the edge).
+          // A terminus: the engine at the far end, its nose facing out
+          // along the open track (the grid's edge or the bare rails past
+          // it), its cab coupled to the cars or, with none, by the
+          // building's band.
           if (out.nose case final (int, int) nose) {
             final (r, k) = nose;
+            final (cr, ck) = out.cab!;
             final e = specs.indexWhere((s) => s.name == plan.engine);
             expect(areaOf[r][k], e, reason: why);
-            expect(areaOf[out.cab!.$1][out.cab!.$2], e, reason: why);
+            expect(areaOf[cr][ck], e, reason: why);
+            expect(
+              noseFacesOut(areaOf, has, nose, out.cab!),
+              isTrue,
+              reason: why,
+            );
+            final (br, bk) = (2 * cr - r, 2 * ck - k);
+            expect(
+              br >= 0 && bk >= 0 && br < rows && bk < cols && has[br][bk],
+              isTrue,
+              reason: '$why: the cab is coupled to the train or the band',
+            );
           }
           // Every square the grid lacks lies on a track line: the train's
           // or an empty one parallel to it.
@@ -136,7 +168,7 @@ void main() {
   }
 
   test('GEN-100 every generated case of a station place: the engine its '
-      'nose and its seat alone, the cars one square wide with no door, a '
+      'nose and its seat alone, the nose facing out, the cars one square wide with no door, a '
       'square for a person in each, every room of the building a door, no '
       'missing square off a track', () {
     var cases = 0;
@@ -160,6 +192,34 @@ void main() {
             expect(mine, hasLength(2), reason: why);
             final names = mine.map((x) => c.kinds[x.kind].name).toSet();
             expect(names, <String>{plan.nose, plan.cab}, reason: why);
+            // The nose faces out along the open track, never into the
+            // building (the board review of 2026-12-12).
+            final nose = mine.firstWhere(
+              (x) => c.kinds[x.kind].name == plan.nose,
+            );
+            final cab = mine.firstWhere((x) => x != nose);
+            final grid = c.grids[nose.grid];
+            final has = <List<bool>>[
+              for (final row in grid.cellAt)
+                <bool>[for (final i in row) i >= 0],
+            ];
+            final areaOf = <List<int>>[
+              for (final row in grid.cellAt)
+                <int>[
+                  for (final i in row)
+                    if (i >= 0) c.cells[i].area else -1,
+                ],
+            ];
+            expect(
+              noseFacesOut(
+                areaOf,
+                has,
+                (nose.row, nose.col),
+                (cab.row, cab.col),
+              ),
+              isTrue,
+              reason: '$why: the nose faces into the station',
+            );
             continue;
           }
           if (plan.building.contains(s.name)) {

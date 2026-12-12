@@ -1023,9 +1023,6 @@ const Map<String, String> christmasFloorOfArea = <String, String>{
   // The stream of the Stable and Winter Park (GEN-094, 2026-12-11).
   'Frozen Stream': 'ice',
   'Pine Wood': 'snowy_forest',
-  // The Snow Train's outside (night of 2026-12-10, GEN-092); its Field is
-  // snow by `placeFloorOfArea`, the everyday Field being soil.
-  'Platform': 'snowy_path',
   'Market': 'cobble',
   'Bakery': 'tile',
   'Post Office': 'wood',

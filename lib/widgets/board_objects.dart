@@ -23,6 +23,7 @@ import 'board_life.dart';
 import 'case_grid.dart' show GridGeometry, drawnDepth;
 import 'facing.dart';
 import 'grid_light.dart';
+import 'station_paint.dart' show StationPlan;
 
 /// How large the top of a blank table is drawn, as a share of a square,
 /// when its drawing is not on the art grid (a canvas other than 32 wide:
@@ -36,6 +37,17 @@ const double topShare = 0.5;
 /// The most a drawing on the art grid may rise into the square above, in
 /// art pixels (docs/ArtStyle.md 9: "up to 10").
 const int maxRise = 10;
+
+/// The kinds whose drawing rises into the square above (docs/ArtStyle.md
+/// 9, the owner's list of 2026-12-11).
+const Set<String> risingKinds = <String>{
+  'tree', 'apple tree', 'pine tree', 'fir tree', 'palm', 'bamboo', //
+  'street lamp', 'floor lamp', 'ski lift', 'waterfall', 'wardrobe',
+  'bookcase', 'bookshelf', 'larder shelves', 'toy shelf', 'sweet jar shelf',
+  'clock', 'mannequin', 'statue', 'cat tree', 'plant', 'kiosk', 'fireplace',
+  'chimney', 'clothes rack', 'umbrella', 'stall', 'flower stall', 'tent',
+  'slide', 'swing', 'volleyball net', 'washing line', 'haystack', 'fountain',
+};
 
 /// How far a drawing on the art grid of 32 rises above its squares, in art
 /// pixels, when it is one: [w] by [h] pixels for [across] by [down]
@@ -173,6 +185,35 @@ class BoardObjects {
 
   /// Which drawing each object is shown with, by its first square.
   late final Map<int, int> variants = variantsOf(c);
+
+  /// The squares of the station cars on each grid (GEN-100), by grid.
+  late final Map<int, Set<int>> _cars = <int, Set<int>>{
+    for (var i = 0; i < c.grids.length; i++)
+      i: StationPlan.of(c, i)?.carCells ?? const <int>{},
+  };
+
+  /// Whether a tall thing on [square] may rise into the square above it
+  /// (docs/ArtStyle.md 9): not past the grid's top edge into the column
+  /// numbers, nor over the bare rails of a station or a cut corner, nor
+  /// over the object standing there, nor into a car's shell from outside
+  /// it or into another car (the board review of 2026-12-12: street lamps
+  /// in the column numbers, in the 1st Class and the Buffet, over a bin).
+  /// The view, not the generator, keeps to it: refusing those squares to
+  /// every tall kind would have changed nearly every case of every pack.
+  bool mayRise(int square) {
+    final x = c.cells[square];
+    final grid = c.grids[x.grid];
+    if (x.row == 0) return false;
+    final above = grid.cellAt[x.row - 1][x.col];
+    if (above < 0) return false;
+    final y = c.cells[above];
+    if (y.kind >= 0) return false;
+    final cars = _cars[x.grid]!;
+    if (cars.contains(square) || cars.contains(above)) {
+      return y.area == x.area;
+    }
+    return true;
+  }
 
   /// The period of the case's place (docs/Art.md 12.65).
   late final Period period = periodOf(c.setting);
@@ -574,8 +615,13 @@ class BoardObjects {
       if (rise != null) {
         // On the art grid: laid as it is, its art pixel whole where it can
         // be, standing on the square's bottom and rising into the square
-        // above (docs/ArtStyle.md 1, 9).
-        final p = artPixelOf(cell, dpr);
+        // above (docs/ArtStyle.md 1, 9). A tall thing that may not rise
+        // there ([mayRise]) is drawn smaller, its whole drawing on its
+        // own square, on whole device pixels ([shrunkPixel]).
+        var p = artPixelOf(cell, dpr);
+        if (rise > 0 && risingKinds.contains(name) && !mayRise(group.first)) {
+          p = shrunkPixel(p, dpr, gridArt / (gridArt + rise));
+        }
         dest = _snap(
           Rect.fromLTRB(
             rect.center.dx - 16 * p,
@@ -689,7 +735,14 @@ class BoardObjects {
     for (final y in cells) {
       own.addRect(g.rectOf(y.row, y.col));
     }
-    if (onGrid && rise > 0) {
+    // A tall thing whose square above it may not rise into ([mayRise])
+    // is cut at its squares' top.
+    final rises = cells
+        .where(
+          (Cell y) => y.row == cells.map((Cell z) => z.row).reduce(math.min),
+        )
+        .every((Cell y) => mayRise(y.index));
+    if (onGrid && rise > 0 && (rises || !risingKinds.contains(name))) {
       final p = artPixelOf(cell, dpr);
       own.addRect(
         Rect.fromLTRB(box.left, box.top - rise * p, box.right, box.top),

@@ -365,9 +365,13 @@ the packs with the change that caused them.
   from random seeds), or a plan of its own. A house (`House`: the homes, the cats' home,
   Grandma's) lays its garden as a band along one side, its hall as a corridor one square
   wide and its rooms as rectangles on the corridor's two sides, sized by weight (GEN-090).
-  A train (`TrainLayout`: the Train and the Snow Train) is a row of cars across the longer
-  side, the Engine at an end, with a platform on one side and the countryside on the
-  other (GEN-092). A place by the water (`Waterside`: the Flower Market) lays its canal
+  A train (`StationLayout`: the Train, the Snow Train and the Steam Train) is a station
+  since 2026-12-12 (GEN-100): tracks one square wide, the train on one of them with its
+  last car at the buffer stops by the building and the Engine at the far end, its nose
+  facing out along the open track; each car an area; the station building a band across
+  the tracks' end, platforms beside the tracks and the yard beyond; an empty track is
+  squares the grid lacks. (A row of cars with the outdoors beside it, GEN-092, until
+  then: docs/History.md.) A place by the water (`Waterside`: the Flower Market) lays its canal
   as a band one square wide from edge to edge, straight or turning once, the quay along
   it, its glass house and shed as rectangles, and the rest grown as in the open air
   (GEN-093). The other places keep the open-air growth until their own concept lands

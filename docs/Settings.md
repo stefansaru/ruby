@@ -907,13 +907,17 @@ its drawn nose, its back square the cab; an empty track no area.
 - **The tracks** run down the grid or across it, one square wide: one track with the
   train on it (mock A, or C across), or two side by side with an island platform between,
   the train on one and the other empty (B, on a grid six or more wide).
-- **The train** stands on its track from the building's end: the **Engine** (two squares:
-  the `train nose` on its front square, nobody on it; the `driver seat` on its cab), then
-  the cars, each an area of its own, one square wide and two long, three on a grid of nine
-  or more (D): **1st Class**, **2nd Class**, the **Buffet**, the **Sleeper**, the
-  **Baggage Van**. Short names, to fit a car one square wide. What is left of the track
-  beyond the last car, and an empty track, are no squares at all (`---`): rails as
-  scenery, nobody stands there.
+- **The train** stands on its track as at a terminus: its last car at the buffer stops by
+  the building, then the cars, each an area of its own, one square wide and two long, three
+  on a grid of nine or more (D): **1st Class**, **2nd Class**, the **Buffet**, the
+  **Sleeper**, the **Baggage Van**; and the **Engine** at the far end (two squares: the
+  `driver seat` on its cab, coupled to the cars, and the `train nose` on its front square,
+  nobody on it, facing out along the open track). Short names, to fit a car one square
+  wide. What is left of the track beyond the engine, and an empty track, are no squares at
+  all (`---`): rails as scenery, nobody stands there. *Why (the board review of
+  2026-12-12):* with the Engine first by the building, as built that night, its nose
+  faced straight into the building's wall; a real terminus has its buffer stops at the
+  building and the engine at the far end facing out (docs/History.md).
 - **The building** is a band one square deep across the tracks' end: the **Ticket Hall**,
   the **Waiting Room**, the **Station Cafe**, the **Parcels**, the **Cloakroom**, each two
   squares wide or more; those the band does not take stand beyond the platforms.

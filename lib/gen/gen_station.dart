@@ -16,13 +16,14 @@ import '../engine/model.dart';
 import 'gen_layout.dart' show apportion;
 
 /// A station laid on one grid: its areas in the order they were laid, and
-/// the square of the engine's nose when the grid has the engine.
+/// the squares of the engine's nose and cab when the grid has the engine.
 class StationLaid {
   const StationLaid(this.specs, this.nose, this.cab);
   final List<AreaSpec> specs;
 
-  /// (row, column) of the engine's front square and of its cab; null on a
-  /// grid without the engine.
+  /// (row, column) of the engine's front square (the train's square
+  /// farthest from the building, facing the open track) and of its cab;
+  /// null on a grid without the engine.
   final (int, int)? nose;
   final (int, int)? cab;
 }
@@ -109,16 +110,21 @@ StationLaid? layoutStation({
   }
   final tracks = <int>[trainAt, ?emptyAt]..sort();
 
-  // The train from the building's end: the engine (two squares), then the
-  // cars, as many as the track holds.
-  final train = <AreaSpec>[...engine];
+  // The train as a terminus holds it: its last car at the buffer stops by
+  // the building, the engine at the far end, its nose facing out along
+  // the open track (the board review of 2026-12-12: noses facing straight
+  // into the building's wall; the engine stood by the building from
+  // 2026-12-12, night, until then). The engine (two squares) is counted
+  // first, then the cars, as many as the track holds.
+  final carsOn = <AreaSpec>[];
   var used = engine.isEmpty ? 0 : 2;
   for (final car in cars) {
     if (used + carLength > run) break;
-    train.add(car);
+    carsOn.add(car);
     used += carLength;
   }
-  if (train.isEmpty || used == 0) return null;
+  if (used == 0) return null;
+  final train = <AreaSpec>[...carsOn.reversed, ...engine];
 
   // Across the grid: what stands at each line w (from the building's end
   // on): a track, a platform's or a yard's piece.
@@ -161,6 +167,9 @@ StationLaid? layoutStation({
       put(l, trainAt, s);
     }
   }
+  // The engine's cab, then its nose, the train's last two squares.
+  final nose = engine.isEmpty ? null : at(l - 1, trainAt);
+  final cab = engine.isEmpty ? null : at(l - 2, trainAt);
   for (; l < len; l++) {
     final (r, k) = at(l, trainAt);
     has[r][k] = false;
@@ -171,8 +180,6 @@ StationLaid? layoutStation({
       has[r][k] = false;
     }
   }
-  final nose = engine.isEmpty ? null : at(depth, trainAt);
-  final cab = engine.isEmpty ? null : at(depth + 1, trainAt);
 
   // The stretches between the tracks and the edges: [from, to] across.
   final stretches = <(int, int)>[];
