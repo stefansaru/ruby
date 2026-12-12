@@ -1884,3 +1884,5 @@ in docs/History.md). Every item named here says what is left.
   different object. Also the raft and the pedal boat issue. These are different things."); while
   describing, check no image contains another of our objects; more subagents allowed. Show only
   the fixes of the second review when ready.
+  - The pedal boat (owner): its own kind, after bravo, with the chair. Its drawings are filed as
+    pedal_boat, not raft; the raft is only the log raft.
