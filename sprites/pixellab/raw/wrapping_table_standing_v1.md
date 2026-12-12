@@ -4,10 +4,10 @@ id: wrapping_table_standing
 variant: v1
 kind: wrapping table
 group: object
-shows: "a wooden wrapping table down the column with a gift, paper unrolled along it, ribbon, scissors and tape"
+shows: "redrawn narrow: 61 px wide, 114 tall, down one column"
 matches_name: yes
 canvas: 128x128
-object_box: 70x111
+object_box: 61x114
 squares: "2"
 orientation: standing
 front_on: yes
@@ -30,3 +30,5 @@ review: ""
 ---
 
 A wooden wrapping table seen from high above running down the column, its short end at the bottom: a gift at the top end, wrapping paper unrolled along the table, a ribbon spool, scissors and tape. Redrawn for the owner's ruling of 2026-12-12. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
+
+Redraw round 6 (2026-12-12, narrow): the old picture was wider than its one column (docs/Art.md 13); this one is 61 px wide and 114 tall (1-direction object, 128 canvas), prompt as before plus "narrow: exactly one board column wide, at most 60 px wide, running from the top of the picture to the bottom, lying on the floor, not upright, not wider than one column". The old picture is replaced/wrapping_table_standing_v1_r6.png.

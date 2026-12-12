@@ -4,10 +4,10 @@ id: raft_standing
 variant: v1
 kind: raft
 group: object
-shows: "a raft of lashed logs running top to bottom with a coil of rope and an oar"
+shows: "redrawn narrow: 45 px wide, 88 tall, down one column"
 matches_name: yes
 canvas: 128x128
-object_box: 99x111
+object_box: 45x88
 squares: 2
 orientation: standing
 front_on: yes
@@ -30,3 +30,5 @@ review: ""
 ---
 
 Six logs lashed together with rope at both ends, running from the top of the picture to the bottom, a coil of rope on it and a wooden oar along its right side. A true log raft (not a pedal boat).
+
+Redraw round 6 (2026-12-12, narrow): the old picture was wider than its one column (docs/Art.md 13); this one is 45 px wide and 88 tall (Pro Flash object 64x128), prompt as before plus "narrow: exactly one board column wide, at most 60 px wide, running from the top of the picture to the bottom, lying on the floor, not upright, not wider than one column". The old picture is replaced/raft_standing_v1_r6.png.

@@ -4,10 +4,10 @@ id: trunk_stack_standing_vintage
 variant: v1
 kind: trunk stack
 group: object
-shows: "two brown leather steamer trunks stacked, with straps and travel stickers"
+shows: "redrawn narrow: 41 px wide, 108 tall, down one column"
 matches_name: yes
 canvas: 128x128
-object_box: 102x106
+object_box: 41x108
 squares: 2
 orientation: standing
 front_on: yes
@@ -30,3 +30,5 @@ review: ""
 ---
 
 Two brown leather trunks, a smaller one on a bigger one, with brass corners, straps and round travel stickers, seen from the front.
+
+Redraw round 6 (2026-12-12, narrow): the old picture was wider than its one column (docs/Art.md 13); this one is 41 px wide and 108 tall (1-direction object, 128 canvas), prompt as before plus "narrow: exactly one board column wide, at most 60 px wide, running from the top of the picture to the bottom, lying on the floor, not upright, not wider than one column". The old picture is replaced/trunk_stack_standing_vintage_v1_r6.png.

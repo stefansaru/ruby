@@ -4,10 +4,10 @@ id: snow_bank_standing
 variant: v1
 kind: snow bank
 group: object
-shows: "a long heap of snow standing up the picture with twigs at its sides"
+shows: "redrawn narrow: 64 px wide, 106 tall, down one column"
 matches_name: yes
 canvas: 128x128
-object_box: 80x108
+object_box: 64x106
 squares: 2
 orientation: standing
 front_on: yes
@@ -29,3 +29,5 @@ status: draft
 ---
 
 A long bank of piled white snow with pale blue shading, running up the picture, its rounded short end at the bottom; a few brown twigs stick out of its sides. It reads as a tall mound.
+
+Redraw round 6 (2026-12-12, narrow): the old picture was wider than its one column (docs/Art.md 13); this one is 64 px wide and 106 tall (1-direction object, 128 canvas, 75 px wide, narrowed to 64 by taking out its 11 most repeated columns), prompt as before plus "narrow: exactly one board column wide, at most 60 px wide, running from the top of the picture to the bottom, lying on the floor, not upright, not wider than one column". The old picture is replaced/snow_bank_standing_v1_r6.png.

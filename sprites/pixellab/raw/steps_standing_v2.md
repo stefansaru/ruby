@@ -4,10 +4,10 @@ id: steps_standing
 variant: v2
 kind: steps
 group: object
-shows: "a flight of large stone steps seen from the front and above, with side posts, running down the column"
+shows: "redrawn narrow: 37 px wide, 118 tall, down one column"
 matches_name: yes
 canvas: 192x192
-object_box: 120x144
+object_box: 37x118
 squares: 3
 orientation: standing
 front_on: yes
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 Three broad pale stone steps rising toward the top between square side posts, front-on and straight, taller than wide.
+
+Redraw round 6 (2026-12-12, narrow): the old picture was wider than its one column (docs/Art.md 13); this one is 37 px wide and 118 tall (Pro Flash object 64x192), prompt as before plus "narrow: exactly one board column wide, at most 60 px wide, running from the top of the picture to the bottom, lying on the floor, not upright, not wider than one column". The old picture is replaced/steps_standing_v2_r6.png.

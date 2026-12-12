@@ -4,10 +4,10 @@ id: bed_standing
 variant: v1
 kind: bed
 group: object
-shows: "a double bed seen from above, headboard at the top, blue duvet, footboard at the bottom"
+shows: "redrawn narrow: 56 px wide, 112 tall, down one column"
 matches_name: yes
 canvas: 128x128
-object_box: 82x112
+object_box: 56x112
 squares: 2
 orientation: standing
 front_on: yes
@@ -30,3 +30,5 @@ backed: yes
 ---
 
 A double bed seen from above, running down the column: a dark wooden headboard at the top, two white pillows, a cream sheet turned back over a blue duvet and a low footboard at the bottom. Square edges, front-on.
+
+Redraw round 6 (2026-12-12, narrow): the old picture was wider than its one column (docs/Art.md 13); this one is 56 px wide and 112 tall (1-direction object, 128 canvas), prompt as before plus "narrow: exactly one board column wide, at most 60 px wide, running from the top of the picture to the bottom, lying on the floor, not upright, not wider than one column". The old picture is replaced/bed_standing_v1_r6.png.

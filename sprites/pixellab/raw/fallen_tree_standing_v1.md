@@ -4,10 +4,10 @@ id: fallen_tree_standing
 variant: v1
 kind: fallen tree
 group: object
-shows: "a broken tree trunk with moss, a branch and a cut end at the bottom, running down the column"
+shows: "redrawn narrow: 59 px wide, 151 tall, down one column"
 matches_name: yes
 canvas: 192x192
-object_box: 82x165
+object_box: 59x151
 squares: 3
 orientation: standing
 front_on: no
@@ -25,7 +25,7 @@ casts_shadow: yes
 blank_top: no
 contains: [tree trunk, cut end with rings, broken top, side branch, moss, leaves]
 contains_other_kinds: []
-issues: ["ambiguous: the trunk with its jagged top and ring end can read as an upright broken trunk (a tower) rather than a log lying down the column (8b fault 4)"]
+issues: []
 status: draft
 review: ""
 prompt: "fallen tree trunk lying on the ground with bark, a broken branch and moss, standing down a column: its short end facing the viewer at the bottom, its long top face running up the picture, three squares long"
@@ -34,3 +34,5 @@ fix_round4: "kept: one new try drew the same 3/4 log (ring end at the bottom); v
 ---
 
 A thick brown trunk from the top of the picture to the bottom, its ringed cut end facing the viewer at the bottom, a broken jagged top, one short branch and patches of green moss and leaves. Meant to lie along three squares, but the shading makes it look like a standing stump.
+
+Redraw round 6 (2026-12-12, narrow): the old picture was wider than its one column (docs/Art.md 13); this one is 59 px wide and 151 tall (1-direction object, 192 canvas), prompt as before plus "narrow: exactly one board column wide, at most 60 px wide, running from the top of the picture to the bottom, lying on the floor, not upright, not wider than one column". The old picture is replaced/fallen_tree_standing_v1_r6.png.

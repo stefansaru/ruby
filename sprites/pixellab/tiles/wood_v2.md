@@ -29,3 +29,5 @@ status: draft
 review: ""
 ---
 Brown planks like v1 with the joints shifted in the middle rows.
+
+Lightened round 6 (2026-12-12): every pixel raised by one curve (HSV: value v^(1/(1+2t)), saturation x(1-0.45t), hue kept; t chosen per tile so the mean brightness is 125, over the APP-AST-004 floor of 115 in test/widgets/art_test.dart). Texture order and seams unchanged (a per-pixel map). The old tile is replaced/wood_v2_r6.png.
