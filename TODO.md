@@ -1618,3 +1618,18 @@ in docs/History.md). Every item named here says what is left.
 - Later: 49 (the name), 1 (fun on paper), 8 (the cut corner), 59
   (cat names), 42 (what the listing says about the art), 74 (TV), 242 (fifteen more
   languages, on the owner's word only).
+
+## The night check of 2026-12-12 (a subagent's read of 5339613..dc41bfa)
+
+- Station boards: the street lamp (two squares tall) rises into car shells (hard-007,
+  huge-052); a lamp hidden under a bin or head (huge-052); lamp heads and the Ticket Hall
+  plant poke into the column numbers (easy-127); the "Engine" label covers the nose; no
+  rails under the cars; the train seat reads as a standing figure (hard-007 R4C4); noses
+  facing a building wall. Owner to rule on the noses (docs/Art.md 12.74).
+- Stale train docs: docs/Levels.md:368, GEN-089.md:8, GEN-057.md:22, the sway rows in
+  ArtStyle.md and BoardLife.md, comments in christmas.dart and gen_campaign.dart.
+- TODO.md: the "Done 2026-12-11 (the board's part)" block is in twice, and the text after
+  the second copy has lost its first lines (since b94b51b).
+- Core coverage 99.03%: gen_render.dart has 2 of 19 lines tested.
+- About 33 old agent worktrees in .claude/worktrees (C: is nearly full): delete with the
+  owner's word.
