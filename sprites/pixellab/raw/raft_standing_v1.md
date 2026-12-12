@@ -4,10 +4,10 @@ id: raft_standing
 variant: v1
 kind: raft
 group: object
-shows: "a raft of lashed logs running top to bottom with a coil of rope and an oar"
+shows: "a raft of four lashed logs running top to bottom with a coil of rope"
 matches_name: yes
 canvas: 128x128
-object_box: 99x111
+object_box: 57x111
 squares: 2
 orientation: standing
 front_on: yes
@@ -22,11 +22,18 @@ emits_light: no
 animated: yes   # bobs on the water (BoardLife floatKinds); no drawn frames for this variant
 casts_shadow: yes
 blank_top: no
-contains: [six lashed logs, rope bindings, coiled rope, oar]
+contains: [four lashed logs, rope bindings, coiled rope]
 contains_other_kinds: []
 issues: []
 status: draft
 review: ""
 ---
 
-Six logs lashed together with rope at both ends, running from the top of the picture to the bottom, a coil of rope on it and a wooden oar along its right side. A true log raft (not a pedal boat).
+Four logs lashed together with rope at both ends, running from the top of the picture to the
+bottom, a coil of rope on it. A true log raft (not a pedal boat). Narrowed by the agent on
+2026-12-12 from PixelLab's six-log draft (99 wide with its oar, wider than its column of 64,
+so the installer had kept the old pedal boat; kept as `replaced/raft_standing_v1_six_logs.png`):
+the two middle logs and the oar cut out, pixel for pixel, no rescale. The only standing raft:
+v2 carries a sail, a backpack and an anchor, and PixelLab's edit without them lost the raft's
+top logs, so it stays out (owner: "if a good second variant cannot be made, the raft has one
+variant only").

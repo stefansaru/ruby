@@ -24,7 +24,7 @@ casts_shadow: yes
 blank_top: no
 contains: [lashed logs, mast and sail, backpack, anchor, ropes]
 contains_other_kinds: [suitcase]
-issues: ["a backpack on it (luggage, fault 1)", an anchor and a sail added (props)]
+issues: ["a backpack on it (luggage, fault 1)", "an anchor and a sail added (props)", "too wide for its column (85 to 100 of 64)", "2026-12-12: PixelLab edit without the props lost the top logs; not used, the raft has one standing drawing"]
 status: draft
 review: ""
 ---

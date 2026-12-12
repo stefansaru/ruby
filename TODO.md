@@ -2056,3 +2056,11 @@ in docs/History.md). Every item named here says what is left.
   Room is drawn under the wall behind it; per the ruling, an object at the top of its room is drawn
   OVER the wall behind it (only a room's bottom lip covers objects). Specify, implement, test.
   Then: "go ahead with the gameplay audit. Look for the kind of things we found and fixed today".
+  - [x] **Done 2026-12-12 (worktree agent), "6: not a raft":** the raft draws four PixelLab log
+    rafts only (`wide/raft`, `raft_h1`, `raft_h2`, `raft_v1`; `raft_v2` gone, one standing
+    drawing); the pedal boats set aside in `sprites/pixellab/unused/pedal_boat_as_raft_*.png`;
+    `test/widgets/raft_art_test.dart` keeps them out. docs/Art.md 13.
+  - [x] **Done 2026-12-12 (worktree agent), "7: draw couch on top of wall":** each wall across
+    the board is drawn with the objects (after the rows above it, before the rows below it); a
+    long object that may not rise covers the wall at its back up to its far edge.
+    `test/widgets/wall_order_test.dart`; docs/ArtStyle.md 9; output/scratch/more57/.

@@ -169,6 +169,24 @@ double gridLineWidth(double cell) => math.max(1, cell / 60);
 /// How thick a wall is, as a share of a square.
 const double boardWallShare = 0.09;
 
+/// The line across the board the wall on [side] of a square in [row] lies
+/// on, counted from the grid's top edge (0): its top is line [row], its
+/// bottom line [row] + 1. Null for a wall down the board (west, east).
+///
+/// The board draws a wall across with the objects (docs/ArtStyle.md 9;
+/// owner, 2026-12-12, "7: draw couch on top of wall", refining "walls
+/// should be drawn on top of the objects behind them"): after the objects
+/// whose bottom row is above it, so that the low lip at the bottom of a
+/// room covers what stands at that bottom, and before the objects of the
+/// rows below it, so that the wall at the top of a room is behind its
+/// objects and a sofa or a wardrobe there rises over it. The walls down the
+/// board stay under every object.
+int? wallLineOf(int row, Side side) => switch (side) {
+  Side.north => row,
+  Side.south => row + 1,
+  Side.east || Side.west => null,
+};
+
 /// How large a drawn piece (a head, a thing to find) is: 90% of its
 /// square, on a bare floor and on an object alike (owner, 2026-12-03,
 /// problem 47). A letter's disc is 0.6 of the square.
@@ -1127,8 +1145,12 @@ class _GridPainter extends CustomPainter {
         thin,
       );
     }
-    // The thick walls, over the grid lines and under the objects. A wall
-    // between a bobbing car and the still outdoors goes with the car.
+    // The thick walls, over the grid lines. A wall between a bobbing car
+    // and the still outdoors goes with the car. The walls down the board
+    // (west and east) here, under every object; each wall across the
+    // board with the objects ([wallsAcross]): over those of the row above
+    // it, under those of the row below it.
+    final across = <int, List<void Function()>>{};
     for (final x in c.cells) {
       if (x.grid != gridIndex) continue;
       final rect = g.rectOf(x.row, x.col);
@@ -1143,9 +1165,29 @@ class _GridPainter extends CustomPainter {
         }
         final (a, b) = _edge(rect, side);
         final shift = by ?? Offset.zero;
-        _ground.wallLine(canvas, x.index, side, a + shift, b + shift, wall);
+        void draw() =>
+            _ground.wallLine(canvas, x.index, side, a + shift, b + shift, wall);
+        final line = wallLineOf(x.row, side);
+        if (line == null) {
+          draw();
+        } else {
+          (across[line] ??= <void Function()>[]).add(draw);
+        }
       }
     }
+    final lines = across.keys.toList()..sort();
+    var nextLine = 0;
+    // The walls across the board up to line [last] (from the top, 0 the
+    // grid's top edge), each once.
+    void wallsAcross(int last) {
+      while (nextLine < lines.length && lines[nextLine] <= last) {
+        for (final draw in across[lines[nextLine]]!) {
+          draw();
+        }
+        nextLine++;
+      }
+    }
+
     // The shadows of every standing object, one layer over the floors and
     // walls and under every object (docs/ArtStyle.md 10), once drawn.
     final shadows = drawn ? _cast!.shadows : null;
@@ -1168,6 +1210,10 @@ class _GridPainter extends CustomPainter {
     final names = <(String, Offset, Color)>[];
     for (final group in _things.order(gridIndex)) {
       final first = c.cells[group.first];
+      // The walls across the board above this object's bottom row: behind
+      // it, so that a sofa at the top of its room rises over the wall at
+      // its back (owner, 2026-12-12, "7: draw couch on top of wall").
+      wallsAcross(group.map((int i) => c.cells[i].row).reduce(math.max));
       // Its flight onto a board being drawn (APP-UX-020): not yet there,
       // on its way from the nearest edge, or landed.
       final flight = ms.isInfinite
@@ -1217,6 +1263,10 @@ class _GridPainter extends CustomPainter {
         if (moving) canvas.restore();
       }
     }
+
+    // The rest: the lips at the bottom of the lowest objects' rooms, in
+    // front of them, and the grid's bottom edge.
+    wallsAcross(1 << 30);
 
     for (final (name, at, colour) in names) {
       _text(canvas, name, at, cell * 0.17, colour);

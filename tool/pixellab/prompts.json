@@ -6889,12 +6889,10 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/raft_v1",
-    "wide/raft_v2"
+    "wide/raft_v1"
    ],
    "target_files": [
-    "wide/raft_v1",
-    "wide/raft_v2"
+    "wide/raft_v1"
    ],
    "description": "raft of lashed logs tied with rope, standing down a column: the same flat thing turned to run from top to bottom, two squares long",
    "negative": "fence, pallet, bridge",
