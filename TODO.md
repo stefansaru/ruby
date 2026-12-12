@@ -1993,3 +1993,9 @@ in docs/History.md). Every item named here says what is left.
     actually base the thing?" (research). The Aurignacian note:
     docs/drafts/history_research/stone_age_aurignacian.md (questions Q-A1..A6).
   - Stone Age: the Swabian Jura c. 40,000 years ago; a hide tent and a torch; a mammoth on the board; the Venus figurine left out; artefacts the bone flute, an ivory bead necklace, the ivory horse. (The cave lion and bear 'carvings only' was not ticked: to confirm.)
+  - Round 8: no windows on the whole Viking farm; Rome's Atrium as the house grid's spine; the
+    Greek theatre a low wooden stage; the Vintage places get the period fixes and additions (tea
+    urn, luggage shelves, bookstall, hamper, billiard table, no computers; gramophone, porter's
+    barrow, deck quoits; GEN-095 to allow a kind replaced); the cave lion and bear only as
+    carvings; casts adults only (20s-70s); every head bare, headwear as looks. The pirate
+    stories note: docs/drafts/history_research/pirate_stories.md.
