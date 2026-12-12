@@ -1823,3 +1823,13 @@ in docs/History.md). Every item named here says what is left.
   - Owner's answers: inner walls in the building's own material, or something specific in trains
     and boats; the board's outer edge: each area's own edge; on soft natural edges: "Show me
     first" (mockup with natural only / a thin seam / a row of pebbles).
+  - Owner on the border mockups (output/scratch/more53): soft edges "a Natural only"; walls
+    "Like B. I like it": open doors only as openings in the wall, only closed doors drawn (closed,
+    in the wall); walls a little taller (good); walls drawn on top of the objects behind them
+    (e.g. over the red armchair in B's living room); behind the see-through wall between the
+    living room and the kitchen, the kitchen's own floor shows; no big square floor tiles (they
+    confuse the player with the grid): square tiles small; grid lines still shown when switched
+    on in the menu ("How would the grid lines look?"); windows drawn differently, more fitting;
+    no walls, fences or hedges on the board's outer edge (in A the hedge only separates the pines
+    from the garden and beach; no west/south garden wall, no east beach, no east/south lake
+    edge): this replaces "each area's own edge". Further clarifications invited.
