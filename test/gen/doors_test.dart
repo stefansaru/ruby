@@ -314,7 +314,7 @@ case counter
 title Counter
 setting school
 area C Canteen
-kind u block serving counter
+kind u block canteen counter
 grid School 3 3
 C.. C.. C..
 C.. C.. C..
@@ -322,7 +322,7 @@ Cu. Cu. C..
 person A Anna f
 silent V Vera f
 clue A is row 1''');
-    expect(counterBackShown(back), contains('serving counter'));
+    expect(counterBackShown(back), contains('canteen counter'));
     expect(counterBackShown(parseCase(scene(door: 'door'))), isNull);
     var counters = 0;
     for (final c in generated()) {

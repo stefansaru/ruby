@@ -898,7 +898,7 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
       }
     }
     // 278 of the 576 draws since 2026-12-02, when Kitchens came to need a
-    // corner counter (three squares, so a room of eight) and a Pier water.
+    // kitchen corner counter (three squares, so a room of eight) and a Pier water.
     expect(scenes, greaterThan(250));
     // Seen often: the aim is visual variety (owner, 2026-12-01).
     expect(withLong / scenes, greaterThan(0.8));

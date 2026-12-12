@@ -19,7 +19,7 @@ import 'package:ruby/widgets/art.dart' show artName;
 const Set<String> _auditSwaps = <String>{
   'car', 'crate', 'barrel', 'suitcase', 'trunk', 'trunk stack', //
   'mail sacks', 'bathtub', 'washstand', 'blackboard', 'school desk', 'raft', //
-  'sales counter', 'shop counter', 'service counter', 'bank teller counter', //
+  'till counter', 'shop counter', 'service desk', 'bank teller counter', //
   'reception desk', 'serving trolley', 'dining table', 'safe', 'wagon', //
   'kiosk', //
 };

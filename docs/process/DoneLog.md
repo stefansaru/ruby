@@ -3054,3 +3054,35 @@ straight staff counters lie only across; and a standing rule, "the books must ma
   expert 90, huge 102, Christmas 352, Cats 528), 157 of them book cases (Detective 61, Cats
   54, Christmas 42; the two that held a waterfall, book-cat-03-23 and book-detective-11-106,
   among them). The books' case lists made again (`tool/make_book_cases.dart`).
+
+## Counter names "Set A", "at Platform 2", the card "In / at" (2026-12-12)
+
+Owner, 2026-12-12: corner counter -> kitchen corner counter, sales counter -> till counter,
+service counter -> service desk, serving counter -> canteen counter, shop counter stays;
+"He was in the Platform 2" is wrong, ruled "at Platform 2"; "then I think we can explain in
+or at the same way, e.g. when you tap the highlighted 'at' should appear 'in / at'".
+
+- **Data and wording:** the four kinds renamed in `lib/data/` (settings, cats, christmas,
+  more_settings, vintage, table_tops; `behindKinds`, `counterKinds` and the other sets), in
+  the case text, the glossary's example and every language's name table (the keys; each
+  language keeps its own words, already distinct: e.g. French "comptoir de vente", Romanian
+  "tejghea de colț", German "Essensausgabe"); en-US shows the till counter as "checkout
+  counter" (proposed copy). The English Kitchen / kitchen corner counter and Canteen /
+  canteen counter are approved overlaps in `test/lang/area_names_test.dart` (the owner's
+  names, as Bar / bar counter); GEN-069 holds (no kind's name inside another).
+- **Art:** the 53 files of the four kinds renamed in `assets/art/wide/` and
+  `assets/art/vintage/wide/` (`kitchen_corner_counter*`, `till_counter*`, `service_desk*`,
+  `canteen_counter*`), `sizes.json`, `hand_fixed.txt`, `tool/cut_sheets.py`,
+  `tool/measure_widths.py`. `tool/pixellab` and `sprites/pixellab` are left to their own
+  process.
+- **Platforms:** `enAtAreas` and `enBareAreas` hold Platform 1, 2 and 3: "at Platform 2 or
+  in the Ticket Hall"; the area forms of en-GB say the same. Italian "al Binario 2" and
+  Romanian "la peronul 2" (agent drafts; "sul", "pe" until then); the other languages
+  already said "am Gleis 2", "en el Andén 2", "sur le Quai 2", "na peronie 2", "na
+  Plataforma 2".
+- **Glossary:** the term `in` (every area preposition links it) titled "In / at" with a new
+  text (proposed copy), and in each language its pair (docs/features/Glossary.md). The area
+  "on" opens the same card; whether the title names it is put to the owner.
+- **Packs:** made again, grids unchanged: 787 cases changed by the names only (tutorial 13,
+  easy 18, normal 38, hard 36, expert 37, huge 56, Cats 350, Christmas 239), 73 of them book
+  cases. The books' case lists made again (`tool/make_book_cases.dart`).

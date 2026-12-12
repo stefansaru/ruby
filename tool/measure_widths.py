@@ -51,9 +51,9 @@ LONG_ACROSS, LONG_DEEP, ONE_FIT = 0.1, 0.95, 0.88  # lib/widgets/case_grid.dart
 # beside them, where the person is. Those were asked narrower (round 18) or,
 # the bar counter, bigger. Everything else fills by nature.
 SAT_AT = {
-    "bar_counter", "bank_teller_counter", "coffee_bar", "sales_counter", "display_case",
+    "bar_counter", "bank_teller_counter", "coffee_bar", "till_counter", "display_case",
     "kitchen_worktop", "long_desk", "long_table", "pastry_case", "praline_counter",
-    "reception_desk", "service_counter", "serving_counter", "shop_counter", "work_table",
+    "reception_desk", "service_desk", "canteen_counter", "shop_counter", "work_table",
     "wrapping_table", "tool_bench",
 }
 # Sat at too, but left as drawn, with the reason: for the owner to rule on.

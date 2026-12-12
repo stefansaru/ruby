@@ -160,6 +160,43 @@ void main() {
     expect(seen, containsAll(<String>['area', 'grid', 'samearea', 'twogrids']));
   });
 
+  test('APP-UX-004 "at Platform 2" and "in the Cloakroom" open one card, '
+      '"In / at" (owner, 2026-12-12)', () {
+    setLanguage(Language.enGb);
+    const station = '''
+case platform
+setting train_vintage
+area F Platform 2
+area B Cloakroom
+grid Station 4 4
+F.. F.. B.. B..
+F.. F.. B.. B..
+F.. F.. B.. B..
+F.. F.. B.. B..
+person A Adam m
+person B Ben m
+silent V Vlad m
+clue A is in F
+clue B is in B
+clue A is in F|B''';
+    final c = parseCase(station);
+    String said(int i) =>
+        describeClue(c, c.clues[i], Mode.detective).replaceAll('**', '');
+    expect(said(0), contains('was at Platform 2'));
+    expect(said(1), contains('was in the Cloakroom'));
+    expect(said(2), contains('at Platform 2 or in the Cloakroom'));
+    for (var i = 0; i < 3; i++) {
+      final linked = linkedClue(c, c.clues[i], Mode.detective)
+          .where((ClueSpan s) => s.term == 'in')
+          .map((ClueSpan s) => s.text)
+          .toList();
+      expect(linked, hasLength(1), reason: said(i));
+      expect(linked.single, i == 1 ? 'in' : 'at', reason: said(i));
+    }
+    expect(termOf('in').title, 'In / at');
+    expect(termText(termOf('in')), contains('at Platform 2'));
+  });
+
   test('APP-UX-004 the cards of "area" and "grid" have the words of the owner '
       'and pictures', () {
     setLanguage(Language.enGb);

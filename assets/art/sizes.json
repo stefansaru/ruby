@@ -14524,7 +14524,7 @@
    ],
    "sure": null
   },
-  "vintage/wide/sales_counter.png": {
+  "vintage/wide/till_counter.png": {
    "before": [
     160,
     80
@@ -14550,7 +14550,7 @@
    ],
    "sure": null
   },
-  "vintage/wide/sales_counter_h1.png": {
+  "vintage/wide/till_counter_h1.png": {
    "before": [
     160,
     80
@@ -14576,7 +14576,7 @@
    ],
    "sure": null
   },
-  "vintage/wide/sales_counter_h1_blank.png": {
+  "vintage/wide/till_counter_h1_blank.png": {
    "before": null,
    "bytes_after": 220,
    "bytes_before": null,
@@ -14599,7 +14599,7 @@
    ],
    "sure": null
   },
-  "vintage/wide/sales_counter_h2.png": {
+  "vintage/wide/till_counter_h2.png": {
    "before": [
     160,
     80
@@ -14625,7 +14625,7 @@
    ],
    "sure": null
   },
-  "vintage/wide/sales_counter_h2_blank.png": {
+  "vintage/wide/till_counter_h2_blank.png": {
    "before": null,
    "bytes_after": 231,
    "bytes_before": null,
@@ -14648,7 +14648,7 @@
    ],
    "sure": null
   },
-  "vintage/wide/sales_counter_v1.png": {
+  "vintage/wide/till_counter_v1.png": {
    "before": [
     80,
     160
@@ -14674,7 +14674,7 @@
    ],
    "sure": null
   },
-  "vintage/wide/sales_counter_v1_blank.png": {
+  "vintage/wide/till_counter_v1_blank.png": {
    "before": null,
    "bytes_after": 298,
    "bytes_before": null,
@@ -14697,7 +14697,7 @@
    ],
    "sure": null
   },
-  "vintage/wide/sales_counter_v2.png": {
+  "vintage/wide/till_counter_v2.png": {
    "before": [
     80,
     160
@@ -14723,7 +14723,7 @@
    ],
    "sure": null
   },
-  "vintage/wide/sales_counter_v2_blank.png": {
+  "vintage/wide/till_counter_v2_blank.png": {
    "before": null,
    "bytes_after": 295,
    "bytes_before": null,
@@ -18884,7 +18884,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter.png": {
+  "wide/kitchen_corner_counter.png": {
    "before": [
     160,
     160
@@ -18910,14 +18910,14 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_ne1.png": {
+  "wide/kitchen_corner_counter_ne1.png": {
    "before": [
     160,
     160
    ],
    "bytes_after": 989,
    "bytes_before": 9492,
-   "copy_of": "wide/corner_counter.png",
+   "copy_of": "wide/kitchen_corner_counter.png",
    "group": "board",
    "how": "grid32",
    "measured": null,
@@ -18937,7 +18937,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_ne1_blank.png": {
+  "wide/kitchen_corner_counter_ne1_blank.png": {
    "before": null,
    "bytes_after": 531,
    "bytes_before": null,
@@ -18960,7 +18960,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_ne2.png": {
+  "wide/kitchen_corner_counter_ne2.png": {
    "before": [
     116,
     116
@@ -18986,7 +18986,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_ne2_blank.png": {
+  "wide/kitchen_corner_counter_ne2_blank.png": {
    "before": null,
    "bytes_after": 541,
    "bytes_before": null,
@@ -19009,7 +19009,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_nw1.png": {
+  "wide/kitchen_corner_counter_nw1.png": {
    "before": [
     160,
     160
@@ -19035,7 +19035,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_nw1_blank.png": {
+  "wide/kitchen_corner_counter_nw1_blank.png": {
    "before": null,
    "bytes_after": 501,
    "bytes_before": null,
@@ -19058,7 +19058,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_nw2.png": {
+  "wide/kitchen_corner_counter_nw2.png": {
    "before": [
     116,
     116
@@ -19084,7 +19084,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_nw2_blank.png": {
+  "wide/kitchen_corner_counter_nw2_blank.png": {
    "before": null,
    "bytes_after": 510,
    "bytes_before": null,
@@ -19107,7 +19107,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_se1.png": {
+  "wide/kitchen_corner_counter_se1.png": {
    "before": [
     160,
     160
@@ -19133,7 +19133,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_se1_blank.png": {
+  "wide/kitchen_corner_counter_se1_blank.png": {
    "before": null,
    "bytes_after": 507,
    "bytes_before": null,
@@ -19156,7 +19156,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_se2.png": {
+  "wide/kitchen_corner_counter_se2.png": {
    "before": [
     116,
     116
@@ -19182,7 +19182,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_se2_blank.png": {
+  "wide/kitchen_corner_counter_se2_blank.png": {
    "before": null,
    "bytes_after": 486,
    "bytes_before": null,
@@ -19205,7 +19205,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_sw1.png": {
+  "wide/kitchen_corner_counter_sw1.png": {
    "before": [
     160,
     160
@@ -19231,7 +19231,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_sw1_blank.png": {
+  "wide/kitchen_corner_counter_sw1_blank.png": {
    "before": null,
    "bytes_after": 531,
    "bytes_before": null,
@@ -19254,7 +19254,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_sw2.png": {
+  "wide/kitchen_corner_counter_sw2.png": {
    "before": [
     116,
     116
@@ -19280,7 +19280,7 @@
    ],
    "sure": null
   },
-  "wide/corner_counter_sw2_blank.png": {
+  "wide/kitchen_corner_counter_sw2_blank.png": {
    "before": null,
    "bytes_after": 509,
    "bytes_before": null,
@@ -25494,7 +25494,7 @@
    ],
    "sure": null
   },
-  "wide/sales_counter.png": {
+  "wide/till_counter.png": {
    "before": [
     160,
     80
@@ -25520,7 +25520,7 @@
    ],
    "sure": null
   },
-  "wide/sales_counter_h1.png": {
+  "wide/till_counter_h1.png": {
    "before": [
     160,
     80
@@ -25546,7 +25546,7 @@
    ],
    "sure": null
   },
-  "wide/sales_counter_h1_blank.png": {
+  "wide/till_counter_h1_blank.png": {
    "before": null,
    "bytes_after": 220,
    "bytes_before": null,
@@ -25569,7 +25569,7 @@
    ],
    "sure": null
   },
-  "wide/sales_counter_h2.png": {
+  "wide/till_counter_h2.png": {
    "before": [
     160,
     80
@@ -25595,7 +25595,7 @@
    ],
    "sure": null
   },
-  "wide/sales_counter_h2_blank.png": {
+  "wide/till_counter_h2_blank.png": {
    "before": null,
    "bytes_after": 231,
    "bytes_before": null,
@@ -25618,7 +25618,7 @@
    ],
    "sure": null
   },
-  "wide/sales_counter_v1.png": {
+  "wide/till_counter_v1.png": {
    "before": [
     80,
     160
@@ -25644,7 +25644,7 @@
    ],
    "sure": null
   },
-  "wide/sales_counter_v1_blank.png": {
+  "wide/till_counter_v1_blank.png": {
    "before": null,
    "bytes_after": 298,
    "bytes_before": null,
@@ -25667,7 +25667,7 @@
    ],
    "sure": null
   },
-  "wide/sales_counter_v2.png": {
+  "wide/till_counter_v2.png": {
    "before": [
     80,
     160
@@ -25693,7 +25693,7 @@
    ],
    "sure": null
   },
-  "wide/sales_counter_v2_blank.png": {
+  "wide/till_counter_v2_blank.png": {
    "before": null,
    "bytes_after": 295,
    "bytes_before": null,
@@ -25978,7 +25978,7 @@
    ],
    "sure": null
   },
-  "wide/service_counter.png": {
+  "wide/service_desk.png": {
    "before": [
     160,
     80
@@ -26004,7 +26004,7 @@
    ],
    "sure": null
   },
-  "wide/service_counter_h1.png": {
+  "wide/service_desk_h1.png": {
    "before": [
     160,
     80
@@ -26030,7 +26030,7 @@
    ],
    "sure": null
   },
-  "wide/service_counter_h1_blank.png": {
+  "wide/service_desk_h1_blank.png": {
    "before": null,
    "bytes_after": 381,
    "bytes_before": null,
@@ -26053,7 +26053,7 @@
    ],
    "sure": null
   },
-  "wide/service_counter_h2.png": {
+  "wide/service_desk_h2.png": {
    "before": [
     160,
     80
@@ -26079,7 +26079,7 @@
    ],
    "sure": null
   },
-  "wide/service_counter_h2_blank.png": {
+  "wide/service_desk_h2_blank.png": {
    "before": null,
    "bytes_after": 234,
    "bytes_before": null,
@@ -26102,7 +26102,7 @@
    ],
    "sure": null
   },
-  "wide/service_counter_v1.png": {
+  "wide/service_desk_v1.png": {
    "before": [
     80,
     160
@@ -26128,7 +26128,7 @@
    ],
    "sure": null
   },
-  "wide/service_counter_v1_blank.png": {
+  "wide/service_desk_v1_blank.png": {
    "before": null,
    "bytes_after": 302,
    "bytes_before": null,
@@ -26151,7 +26151,7 @@
    ],
    "sure": null
   },
-  "wide/service_counter_v2.png": {
+  "wide/service_desk_v2.png": {
    "before": [
     80,
     160
@@ -26177,7 +26177,7 @@
    ],
    "sure": null
   },
-  "wide/service_counter_v2_blank.png": {
+  "wide/service_desk_v2_blank.png": {
    "before": null,
    "bytes_after": 300,
    "bytes_before": null,
@@ -26200,7 +26200,7 @@
    ],
    "sure": null
   },
-  "wide/serving_counter.png": {
+  "wide/canteen_counter.png": {
    "before": [
     160,
     80
@@ -26226,7 +26226,7 @@
    ],
    "sure": null
   },
-  "wide/serving_counter_h1.png": {
+  "wide/canteen_counter_h1.png": {
    "before": [
     160,
     80
@@ -26252,7 +26252,7 @@
    ],
    "sure": null
   },
-  "wide/serving_counter_h1_blank.png": {
+  "wide/canteen_counter_h1_blank.png": {
    "before": null,
    "bytes_after": 259,
    "bytes_before": null,
@@ -26275,7 +26275,7 @@
    ],
    "sure": null
   },
-  "wide/serving_counter_h2.png": {
+  "wide/canteen_counter_h2.png": {
    "before": [
     160,
     80
@@ -26301,7 +26301,7 @@
    ],
    "sure": null
   },
-  "wide/serving_counter_h2_blank.png": {
+  "wide/canteen_counter_h2_blank.png": {
    "before": null,
    "bytes_after": 311,
    "bytes_before": null,
@@ -26324,7 +26324,7 @@
    ],
    "sure": null
   },
-  "wide/serving_counter_v1.png": {
+  "wide/canteen_counter_v1.png": {
    "before": [
     80,
     160
@@ -26350,7 +26350,7 @@
    ],
    "sure": null
   },
-  "wide/serving_counter_v1_blank.png": {
+  "wide/canteen_counter_v1_blank.png": {
    "before": null,
    "bytes_after": 290,
    "bytes_before": null,
@@ -26373,7 +26373,7 @@
    ],
    "sure": null
   },
-  "wide/serving_counter_v2.png": {
+  "wide/canteen_counter_v2.png": {
    "before": [
     80,
     160
@@ -26399,7 +26399,7 @@
    ],
    "sure": null
   },
-  "wide/serving_counter_v2_blank.png": {
+  "wide/canteen_counter_v2_blank.png": {
    "before": null,
    "bytes_after": 262,
    "bytes_before": null,

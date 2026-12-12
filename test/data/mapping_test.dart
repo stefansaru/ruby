@@ -154,14 +154,14 @@ void main() {
       // And the station's Ticket Hall, whose counter sells tickets over a
       // till as a shop's does (GEN-100, 2026-12-12).
       expect(
-        <String>{...food, 'Ticket Hall'}.containsAll(rooms('sales counter')),
+        <String>{...food, 'Ticket Hall'}.containsAll(rooms('till counter')),
         isTrue,
-        reason: '${rooms('sales counter')}',
+        reason: '${rooms('till counter')}',
       );
       expect(
-        food.containsAll(rooms('corner counter')),
+        food.containsAll(rooms('kitchen corner counter')),
         isTrue,
-        reason: '${rooms('corner counter')}',
+        reason: '${rooms('kitchen corner counter')}',
       );
       expect(
         stores.containsAll(rooms('shelf')),
@@ -169,12 +169,12 @@ void main() {
         reason: '${rooms('shelf')}',
       );
       for (final room in <String>['Bank', 'Library', 'Hall']) {
-        expect(rooms('sales counter'), isNot(contains(room)));
+        expect(rooms('till counter'), isNot(contains(room)));
         expect(rooms('shelf'), isNot(contains(room)));
       }
       // The counter's drawing has a till: a shop or cafe counter, not a
       // kitchen worktop (owner, 2026-12-02). Kitchens, the Galley and the
-      // Pantry keep the corner counter (a sink and pans).
+      // Pantry keep the kitchen corner counter (a sink and pans).
       // Since 2026-12-05 the drawn bar counter stands in the Bar and the
       // Inn, and the Dining Cars keep only it (room audit, owner "Approve
       // all"); the Chocolate Shop and the Coffee House lost the bread
@@ -182,7 +182,7 @@ void main() {
       // counter in its place when it was drawn (input/new26, 2026-12-05).
       // The station's Ticket Hall sells tickets over it (GEN-100,
       // 2026-12-12); the bar counter left the trains with the station.
-      expect(rooms('sales counter'), <String>{
+      expect(rooms('till counter'), <String>{
         'Cafe', 'Bakery', 'Bistro', 'Cafe Room', 'Ticket Hall', //
       });
       expect(rooms('bar counter'), <String>{'Bar', 'Inn'});
@@ -190,27 +190,27 @@ void main() {
       // were drawn (input/new26, 2026-12-05); the Cafes the corner cafe
       // counter.
       expect(
-        rooms('corner counter'),
+        rooms('kitchen corner counter'),
         containsAll(<String>['Kitchen', 'Galley']),
       );
-      expect(rooms('corner counter'), isNot(contains('Cafe')));
+      expect(rooms('kitchen corner counter'), isNot(contains('Cafe')));
       expect(rooms('larder shelves'), <String>{'Pantry'});
       // The rooms that lost the shelf and read as rooms with books; the
       // Bank's bookcase was a misfit (2026-12-02); it waits for the service
       // counter, and every Kitchen and the Galley a kitchen worktop.
       expect(rooms('bookcase'), containsAll(<String>['Library', 'Hall']));
       expect(rooms('bookcase'), isNot(contains('Bank')));
-      // The service counter, drawn lying since the evening of 2026-12-02
+      // The service desk, drawn lying since the evening of 2026-12-02
       // (input/new14), stands where things are handed over a counter: the
       // Bank shows one. The hotel Lobby had it for a reception desk until
       // one was drawn (2026-12-03, input/new17; TODO 189).
       // The Bank and the Town Hall have it since the room audit of
-      // 2026-12-05 (owner, "Approve all"): the service counter is a
+      // 2026-12-05 (owner, "Approve all"): the service desk is a
       // post-office counter with parcels.
       // The Bank's left it for the bank teller counter the same evening
       // (owner, 2026-12-05, "Remove the desk").
       expect(rooms('reception desk'), <String>{'Lobby', 'Town Hall'});
-      expect(rooms('service counter'), <String>{
+      expect(rooms('service desk'), <String>{
         'Shop', 'Gift Shop', 'Mail Room', 'Post Office', //
         // The places of 2026-12-02, re-audited (places spec 2.4).
         'Bookshop', 'Department Store', 'Rental Hut', 'Station Hall', //
@@ -370,13 +370,13 @@ void main() {
       'GEN-029 GEN-046 the three new kinds of 2026-12-02: a service '
       'counter, a bookshelf and a kitchen worktop, each the same everywhere',
       () {
-        expect(objectShapes('service counter'), <Shape>[Shape.two]);
+        expect(objectShapes('service desk'), <Shape>[Shape.two]);
         expect(objectShapes('kitchen worktop'), <Shape>[Shape.two]);
         expect(objectShapes('bookshelf'), <Shape>[Shape.one]);
         for (final s in allSettings) {
           for (final k in s.kinds) {
             if (const <String>{
-              'service counter', 'bookshelf', 'kitchen worktop', //
+              'service desk', 'bookshelf', 'kitchen worktop', //
             }.contains(k.name)) {
               expect(k.sit, isFalse, reason: '${s.id} ${k.name}');
               expect(k.once, isFalse, reason: '${s.id} ${k.name}');
@@ -390,8 +390,8 @@ void main() {
         expect(gb.name(NameKind.object, 'kitchen worktop'), 'worktop');
         expect(us.name(NameKind.object, 'kitchen worktop'), 'countertop');
         expect(
-          gb.forms(NameKind.object, 'service counter')['a'],
-          'a service counter',
+          gb.forms(NameKind.object, 'service desk')['a'],
+          'a service desk',
         );
       },
     );

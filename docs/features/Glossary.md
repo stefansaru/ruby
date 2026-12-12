@@ -124,11 +124,25 @@ its wall" until 2026-12-09: the owner's ruling R07, one word for where an area's
 picture is a Kitchen and a Garden with the Kitchen lit and two Garden squares next to the
 wall crossed.
 
+**In / at** since 2026-12-12 (owner: "then I think we can explain in or at the same way,
+e.g. when you tap the highlighted 'at' should appear 'in / at'"). The word before an area
+is the term `in` whatever it is: "in the Kitchen", "**at** Platform 2", "**at** the
+Campsite", "**on** the Deck" (`term('in', prep)` in each language's statements). The card
+is titled "In / at" and reads: "**In** or **at** an area means on any square of that area:
+in the Kitchen, at Platform 2. The thick walls show where an area ends, and its name is on
+a tag." (proposed copy). Each language names its own pair: French "Dans / à", German
+"In / an", Italian "In / a", Polish "W / na", Romanian "În / la"; Spanish "En" and
+Portuguese "Em uma área" / "Numa área" keep one word, theirs serving every area. The
+area "on" (the Deck, the Pier, the Terrace: `enOnAreas`) has always opened this same card;
+the title does not name it yet (a proposal to the owner: "In / on / at"). The object "on"
+("on a chair") is its own term, `on`. Tested in `test/data/glossary_test.dart`
+("at Platform 2" and "in the Cloakroom" open one card).
+
 **Behind** (id `behind`, 2026-12-11, GEN-099; owner: "behind the counter") reads: "Some
 counters, like a shop's, a bar's or a bank's, have room behind them for whoever serves
 there. Someone on the square of such a counter is **behind** it. The squares in front of it
 do not count, and someone behind a long counter is not **beside** it." (proposed copy; the
-nine other languages agent drafts). Its picture: a Shop with a sales counter of two
+nine other languages agent drafts). Its picture: a Shop with a till counter of two
 squares, both lit, the two squares in front of it crossed. A statement about such a counter
 links "behind" to it; "on" keeps its card for every other object (`termsOfClue` reads
 the case).

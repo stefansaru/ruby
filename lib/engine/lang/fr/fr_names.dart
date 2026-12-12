@@ -242,11 +242,11 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'clothes rack': FrNoun('portants à vêtements', _mp),
   'corner bench': FrNoun("bancs d'angle", _mp),
   'corner cafe counter': FrNoun("bars d'angle", _mp),
-  'corner counter': FrNoun("comptoirs d'angle", _mp),
+  'kitchen corner counter': FrNoun("comptoirs d'angle", _mp),
   'corner desk': FrNoun("bureaux d'angle", _mp),
   'corner sofa': FrNoun("canapés d'angle", _mp),
   // agent draft 2026-12-11 (owner: no vague object names)
-  'sales counter': FrNoun('comptoirs de vente', _mp),
+  'till counter': FrNoun('comptoirs de vente', _mp),
   'cow': FrNoun('vaches', _fp),
   'crate': FrNoun('caisses en bois', _fp),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -293,8 +293,8 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'train seat': FrNoun('sièges de train', _mp),
   'seat pair table': FrNoun('sièges à tablette', _mp),
   'seesaw': FrNoun('bascules', _fp),
-  'service counter': FrNoun('guichets', _mp),
-  'serving counter': FrNoun('comptoirs de service', _mp),
+  'service desk': FrNoun('guichets', _mp),
+  'canteen counter': FrNoun('comptoirs de service', _mp),
   'shelf': FrNoun('étagères', _fp),
   'ship wheel': FrNoun('barres à roue', _fp),
   'shop counter': FrNoun('comptoirs-caisses', _mp),
@@ -349,8 +349,8 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'car': FrNoun('voiture', _f),
   'long table': FrNoun('longue table', _f),
   // agent draft 2026-12-11 (owner: no vague object names)
-  'sales counter': FrNoun('comptoir de vente', _m),
-  'corner counter': FrNoun("comptoir d'angle", _m),
+  'till counter': FrNoun('comptoir de vente', _m),
+  'kitchen corner counter': FrNoun("comptoir d'angle", _m),
   // No name inside another (owner, 2026-12-04, problems 73 and 77: small
   // bookshelf / wide bookcase, flower bush / berry bush; GEN-069). Agent draft.
   // "Tall" since 2026-12-07 (owner, problem 112: the bookcase is drawn
@@ -427,7 +427,7 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'garden bench': FrNoun('banc de jardin', _m),
   'street lamp': FrNoun('lampadaire', _m),
   'display case': FrNoun('vitrine', _f),
-  'service counter': FrNoun('guichet', _m),
+  'service desk': FrNoun('guichet', _m),
   'bookshelf': FrNoun('petite bibliothèque', _f),
   'kitchen worktop': FrNoun('plan de travail', _m),
   // The new kinds of the evening of 2026-12-02: agent drafts (TODO 183).
@@ -555,7 +555,7 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   // A glass case, 21 letters (ChatGPT + Gemini review, 2026-12-06;
   // "présentoir à pâtisseries", 24, until then).
   'pastry case': FrNoun('vitrine à pâtisseries', _f),
-  'serving counter': FrNoun('comptoir de service', _m),
+  'canteen counter': FrNoun('comptoir de service', _m),
   'bank teller counter': FrNoun('poste du caissier', _m),
   'vanity unit': FrNoun('meuble-lavabo', _m),
   'larder shelves': FrNoun('rayonnage à conserves', _m),

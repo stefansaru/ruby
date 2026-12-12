@@ -65,8 +65,8 @@
                                   variant of every one-square object of the
                                   packs, and bookshelf.png, bookshelf_2.png
                                   (2026-12-01; prompts.variants)
-  sprites/objects_long_40.png  -> assets/art/wide/service_counter_h1.png, _v1,
-                                  _h2, _v2 and service_counter.png; _42 the
+  sprites/objects_long_40.png  -> assets/art/wide/service_desk_h1.png, _v1,
+                                  _h2, _v2 and service_desk.png; _42 the
                                   same for kitchen_worktop (2026-12-02)
   sprites/objects_long_45.png ... _51.png, objects_ball_basket.png
                                -> wide/<name>_h1 ... _v2.png, objects/ball_basket.png,
@@ -1925,7 +1925,7 @@ def main():
             *prompts.waiting_grid()),
         # The second variants and the bookshelf (2026-12-01, docs/Art.md
         # 12.14): new files only, objects/<name>_2.png and bookshelf.png,
-        # cut and fitted like every one-square object. The service counter
+        # cut and fitted like every one-square object. The service desk
         # is a long sheet, objects_long_40, cut with the others below.
         **{f"second variants: {sheet}": cut_objects(
             sheet, prompts.variants.variant_files(sheet), 4, 2)

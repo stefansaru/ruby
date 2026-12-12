@@ -185,7 +185,7 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     null,
     'narożnych barach',
   ),
-  'corner counter': Thing(
+  'kitchen corner counter': Thing(
     G.pn,
     'narożne lady',
     'narożnych lad',
@@ -210,7 +210,7 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     'narożnikach',
   ),
   // agent draft 2026-12-11 (owner: no vague object names)
-  'sales counter': Thing(
+  'till counter': Thing(
     G.pn,
     'lady sprzedażowe',
     'lad sprzedażowych',
@@ -447,7 +447,7 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     null,
     'huśtawkach wagowych',
   ),
-  'service counter': Thing(
+  'service desk': Thing(
     G.pn,
     'okienka',
     'okienek',
@@ -455,7 +455,7 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     null,
     'okienkach',
   ),
-  'serving counter': Thing(
+  'canteen counter': Thing(
     G.pn,
     'lady z jedzeniem',
     'lad z jedzeniem',
@@ -687,7 +687,7 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'długim stole',
   ),
   // agent draft 2026-12-11 (owner: no vague object names)
-  'sales counter': Thing(
+  'till counter': Thing(
     G.f,
     'lada sprzedażowa',
     'lady sprzedażowej',
@@ -695,7 +695,7 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'ladzie sprzedażowej',
   ),
-  'corner counter': Thing(
+  'kitchen corner counter': Thing(
     G.f,
     'narożna lada',
     'narożnej lady',
@@ -935,14 +935,7 @@ const Map<String, Thing> plObjects = <String, Thing>{
   // lantern's name, so "lampa uliczna", as "zegar uliczny".
   'street lamp': Thing(G.f, 'lampa uliczna', 'lampy ulicznej', 'lampę uliczną'),
   'display case': Thing(G.f, 'gablota', 'gabloty', 'gablotę'),
-  'service counter': Thing(
-    G.n,
-    'okienko',
-    'okienka',
-    'okienko',
-    'na',
-    'okienku',
-  ),
+  'service desk': Thing(G.n, 'okienko', 'okienka', 'okienko', 'na', 'okienku'),
   'bookshelf': Thing(
     G.f,
     'mała półka na książki',
@@ -1142,7 +1135,7 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'witrynie z ciastami',
   ),
-  'serving counter': Thing(
+  'canteen counter': Thing(
     G.f,
     'lada z jedzeniem',
     'lady z jedzeniem',
@@ -1540,8 +1533,8 @@ const Map<String, Thing> plObjects = <String, Thing>{
 /// counter"; agent draft, TODO 142).
 const Map<String, String> plBehind = <String, String>{
   'shop counter': 'kasą',
-  'sales counter': 'ladą sprzedażową',
-  'service counter': 'okienkiem',
+  'till counter': 'ladą sprzedażową',
+  'service desk': 'okienkiem',
   'bar counter': 'ladą barową',
   'bank teller counter': 'stanowiskiem kasjera',
   'reception desk': 'ladą recepcyjną',

@@ -176,7 +176,7 @@ void main() {
       for (final yes in <String>[
         'small table',
         'school desk',
-        'sales counter',
+        'till counter',
         'shelf',
         'bookcase',
         'wardrobe', //

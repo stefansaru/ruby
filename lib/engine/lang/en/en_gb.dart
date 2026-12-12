@@ -119,7 +119,7 @@ const Map<String, String> enObjects = <String, String>{
   'mat': 'gym mat',
   // The lamp's key is "street lamp" itself since 2026-12-11 (owner: "rename
   // 'bench' to 'somethingsomething_bench' ... in order to avoid having vague
-  // objects"), as the garden bench, small table, sales counter, two-seat
+  // objects"), as the garden bench, small table, till counter, two-seat
   // sofa, school desk, round rug, train seat and small rock.
   // The lamps indoors (TODO 328, night of 2026-12-10; docs/Art.md 12.58)
   // show their keys: the kind the owner asked for as "a table lamp" is
@@ -243,7 +243,10 @@ mixin EnNames on WordingBase, EnCommon {
         'a': '${article(noun)} $noun',
         'no': 'no $noun',
       },
-      NameKind.area => <String, String>{'in': 'in the $noun'},
+      // "at Platform 2" (owner, 2026-12-12), "on the Deck", "in the Attic".
+      NameKind.area => <String, String>{
+        'in': '${enAreaPrep(key)} ${enAreaThe(key)}$noun',
+      },
       NameKind.grid => <String, String>{
         'on': 'on the $noun grid',
         'of': 'of the $noun',

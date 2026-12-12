@@ -37,6 +37,9 @@ const Map<String, String> usObjects = <String, String>{
   'serving trolley': 'serving cart',
   // The new26 objects (2026-12-05).
   'shop counter': 'cash register',
+  // The counters of Set A (owner, 2026-12-12): an American shop has a
+  // checkout counter, not a till. Proposed copy.
+  'till counter': 'checkout counter',
   'vanity unit': 'vanity',
   'sweet jar shelf': 'candy jar rack',
 };

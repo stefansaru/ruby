@@ -45,7 +45,7 @@ const List<SettingDef> moreSettings = <SettingDef>[
       KindSpec('u', 'round rug', sit: true),
       KindSpec('i', 'printer', sit: false),
       KindSpec('b', 'kitchen worktop', sit: false, shape: Shape.two),
-      KindSpec('f', 'service counter', sit: false, shape: Shape.two),
+      KindSpec('f', 'service desk', sit: false, shape: Shape.two),
     ],
   ),
   SettingDef(
@@ -73,7 +73,7 @@ const List<SettingDef> moreSettings = <SettingDef>[
       KindSpec('l', 'locker', sit: false),
       KindSpec('a', 'car', sit: true, shape: Shape.two),
       KindSpec('m', 'street lamp', sit: false),
-      KindSpec('b', 'service counter', sit: false, shape: Shape.two),
+      KindSpec('b', 'service desk', sit: false, shape: Shape.two),
     ],
   ),
   SettingDef(
@@ -299,7 +299,7 @@ const List<SettingDef> moreSettings = <SettingDef>[
       KindSpec('m', 'armchair', sit: true),
       KindSpec('g', 'round rug', sit: true),
       KindSpec('d', 'bookshelf', sit: false),
-      KindSpec('f', 'service counter', sit: false, shape: Shape.two),
+      KindSpec('f', 'service desk', sit: false, shape: Shape.two),
       KindSpec('j', 'bar counter', sit: false, shape: Shape.two),
       // Drawn on 2026-12-05 (input/new26, docs/Art.md 12.49; room audit,
       // owner, "Approve all"; the sheets "Cut all").

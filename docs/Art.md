@@ -377,7 +377,7 @@ prompt writer is the authority and the cutter reads it):
 | 2 | 3 | 2 x 1 | hedge, empty, empty |
 | 3 | 2 | 3 x 1 | long sofa, long bench |
 | 4 | 2 | 3 x 1 | fence, empty |
-| 5-6 | 3 | 2 x 2 | corner sofa, corner counter, empty |
+| 5-6 | 3 | 2 x 2 | corner sofa, kitchen corner counter, empty |
 
 Every slot of a band has the same size, and the sheet is square. Reason: a
 band of equal slots is easy to describe to the image model, and a square image
@@ -940,7 +940,7 @@ same eight in cells 1 to 8 and `dasher.png`, `comet.png`, `blitzen.png`,
 - **Long and L-shaped objects** (`objects_long`). Nine objects of two or three
   squares: long table, counter, bookcase and hedge (two squares, block); long
   sofa and long bench (three squares, a person can be on them); fence (three
-  squares, blocks); corner sofa (an L, a person can be on it) and corner counter
+  squares, blocks); corner sofa (an L, a person can be on it) and kitchen corner counter
   (an L, blocks). Reason (owner, 2026-12-01): more variety in the places. They
   were asked for from straight above like the wide objects, because the game
   turned them; most came back seen from the front and above, and since the
@@ -1021,7 +1021,7 @@ missing, doubled or in the wrong cell.
 | floor tile | `floor_tile` | `floors/tile.png` |
 | game objects sheet | `places_objects_1` | `objects/` beanbag ... cart |
 | object sheet (3 x 3) | `places_objects_2` | `objects/` speaker ... postbox |
-| object sheet (slots) | `objects_long` | `wide/` long_table ... corner_counter |
+| object sheet (slots) | `objects_long` | `wide/` long_table ... kitchen_corner_counter |
 | auto rickshaw | `places_wide` | `wide/rickshaw.png` |
 
 - **The sheets have a transparent background and thin black lines.** An image
@@ -1074,7 +1074,7 @@ missing, doubled or in the wrong cell.
 - **The long objects are not all seen from straight above.** The corner sofa,
   the hedge, the long bench and the rickshaw are; the long table shows its
   legs; the counter, the bookcase, the long sofa, the fence and the lower arm
-  of the corner counter are seen from the front. All nine fill their squares
+  of the kitchen corner counter are seen from the front. All nine fill their squares
   (256 x 128, 384 x 128, 256 x 256 with the top-right quarter empty). The
   frames of the slots were drawn one inside the other in places, so the cutter
   clears every thin black line with nothing drawn on either side before it
@@ -1148,14 +1148,14 @@ has its files in `assets/art/wide/`).
 | sleigh | two | on it | yes | drawn | 7 | red with green seats; dark green with red seats |
 | rickshaw | two | on it | yes | drawn | 0 | a yellow body with a green roof; a black body with a yellow roof |
 | long table | two | blocks | - | drawn | 26 | dark brown wood, cream plates, two candles and a bowl of fruit; a pale-green tablecloth, a soup tureen and a cake on a stand |
-| sales counter | two | blocks | - | drawn | 22 | a grey stone top with a brass till, jars and a bread board, on dark wood; a pale wooden top with a cake stand, a coffee machine and cups, on a dark-blue cabinet |
+| till counter | two | blocks | - | drawn | 22 | a grey stone top with a brass till, jars and a bread board, on dark wood; a pale wooden top with a cake stand, a coffee machine and cups, on a dark-blue cabinet |
 | bookcase | two | blocks | - | drawn | 9 | a mid-brown wooden frame; a cream-painted frame, with a globe and a small plant among the books |
 | hedge | two | blocks | - | drawn | 15 | dark green with small red berries; lighter green with small cream flowers |
 | long sofa | three | on it | - | drawn | 7 | mustard yellow; plum purple with cream piping |
 | long bench | three | on it | - | drawn | 44 | pale honey-coloured wood; park-green painted slats on dark iron ends |
 | fence | three | blocks | - | drawn | 24 | dark brown wood; painted cream-white |
 | corner sofa | ell | on it | - | drawn | 5 | soft coral pink; olive green |
-| corner counter | ell | blocks | - | drawn | 19 | a grey stone top on dark wood; a cream top on a red cabinet, with a cooker ring in the corner cell instead of the sink |
+| kitchen corner counter | ell | blocks | - | drawn | 19 | a grey stone top on dark wood; a cream top on a red cabinet, with a cooker ring in the corner cell instead of the sink |
 | wardrobe | two | blocks | - | new | 14 | dark walnut wood; painted pale blue with brass knobs |
 | long rug | three | on it | - | new | 18 | warm red with a cream border; blue with a sand-coloured zigzag border |
 | picnic blanket | two | on it | - | new | 14 | red-and-cream check; blue-and-cream check |
@@ -1200,7 +1200,7 @@ driver's desk, log pile as fuel, long bench), the Hay Loft and the Frozen Pond
 
 | Place | Area | Objects of several squares |
 |---|---|---|
-| home | Kitchen | long table, counter, corner counter, corner bench |
+| home | Kitchen | long table, counter, kitchen corner counter, corner bench |
 | home | Bedroom | bed, bookcase, wardrobe, long rug, corner desk |
 | home | Bathroom | bathtub, long rug, wardrobe |
 | home | Living Room | long table, bookcase, corner sofa, sofa, long sofa, piano, long rug |
@@ -1210,7 +1210,7 @@ driver's desk, log pile as fuel, long bench), the Hay Loft and the Frozen Pond
 | beach | Sand | picnic blanket, surfboard, volleyball net, boat |
 | beach | Sea | boat, raft, canoe, air mattress, surfboard |
 | beach | Pier | long bench, corner bench, fence |
-| beach | Cafe | counter, corner counter, long table, corner bench |
+| beach | Cafe | counter, kitchen corner counter, long table, corner bench |
 | beach | Dunes | fence, picnic blanket, surfboard, log pile |
 | beach | Rocks | picnic blanket, canoe, log pile |
 | forest | Clearing | fence, log pile, picnic blanket, fallen tree |
@@ -1220,10 +1220,10 @@ driver's desk, log pile as fuel, long bench), the Hay Loft and the Frozen Pond
 | forest | Path | fence, fallen tree, footbridge, log pile |
 | forest | Cave | log pile, ladder, picnic blanket |
 | city | Street | car, long bench, bus, fence, hedge |
-| city | Shop | counter, corner counter, bookcase, clothes rack, display case, long bench |
-| city | Cafe | counter, corner counter, long table, corner bench |
+| city | Shop | counter, kitchen corner counter, bookcase, clothes rack, display case, long bench |
+| city | Cafe | counter, kitchen corner counter, long table, corner bench |
 | city | Square | hedge, long bench, flower bed, corner bench, bus |
-| city | Bank | counter, corner counter, long bench, corner desk |
+| city | Bank | counter, kitchen corner counter, long bench, corner desk |
 | city | Park | hedge, long bench, flower bed, picnic blanket, fence |
 | farm | Barn | tractor, ladder, trough, wagon |
 | farm | Field | tractor, fence, wagon, trough, picnic blanket |
@@ -1240,13 +1240,13 @@ driver's desk, log pile as fuel, long bench), the Hay Loft and the Frozen Pond
 | train | Engine | corner desk, log pile, long bench |
 | train | First Class | long sofa, sofa, long table, long rug |
 | train | Second Class | long bench, corner bench, long rug |
-| train | Dining Car | counter, long table, corner counter, corner bench |
+| train | Dining Car | counter, long table, kitchen corner counter, corner bench |
 | train | Sleeper | bed, wardrobe, long rug |
 | train | Luggage Car | clothes rack, ladder, wardrobe, long bench |
 | ship | Deck | lifeboat, long bench, corner bench, ladder |
 | ship | Bridge | corner desk, long table, long bench |
 | ship | Cabin | bed, wardrobe, corner desk, long rug |
-| ship | Galley | counter, corner counter, long table, corner bench |
+| ship | Galley | counter, kitchen corner counter, long table, corner bench |
 | ship | Hold | ladder, log pile, canoe |
 | ship | Bow | long bench, corner bench, lifeboat |
 | camp | Fire Ring | long bench, fallen tree, log pile, picnic blanket |
@@ -1254,38 +1254,38 @@ driver's desk, log pile as fuel, long bench), the Hay Loft and the Frozen Pond
 | camp | Lake | canoe, boat, raft, footbridge, reeds |
 | camp | Woods | fallen tree, log pile, fence |
 | camp | Field | long table, picnic blanket, volleyball net, fence |
-| camp | Kitchen | long table, counter, corner counter, corner bench |
-| hotel | Lobby | sofa, corner counter, corner sofa, long sofa, piano, long rug |
+| camp | Kitchen | long table, counter, kitchen corner counter, corner bench |
+| hotel | Lobby | sofa, kitchen corner counter, corner sofa, long sofa, piano, long rug |
 | hotel | Suite | bed, wardrobe, corner desk, long rug |
 | hotel | Attic | bed, wardrobe, sofa, long rug |
-| hotel | Bar | sofa, counter, long sofa, piano, pool table, corner counter |
+| hotel | Bar | sofa, counter, long sofa, piano, pool table, kitchen corner counter |
 | hotel | Pool | air mattress, diving board, hedge, long bench |
-| hotel | Kitchen | corner counter, counter, long table, corner bench |
+| hotel | Kitchen | kitchen corner counter, counter, long table, corner bench |
 | hotel | Garden | hedge, flower bed, long bench, picnic blanket |
 | park | Lawn | hedge, long bench, picnic blanket, flower bed, fence |
 | park | Playground | slide, seesaw, long bench, fence |
 | park | Pond | boat, raft, footbridge, reeds |
 | park | Path | hedge, long bench, fence, flower bed, footbridge |
 | park | Rose Garden | hedge, flower bed, long bench, corner bench |
-| park | Cafe | counter, corner counter, long table, corner bench |
+| park | Cafe | counter, kitchen corner counter, long table, corner bench |
 | museum | Hall | long bench, corner bench, long rug, display case |
 | museum | Gallery | long bench, display case, corner bench, long rug |
 | museum | Dino Room | display case, long bench, corner bench |
-| museum | Gift Shop | counter, bookcase, display case, corner counter, long bench |
-| museum | Cafe | counter, corner counter, long table, corner bench |
+| museum | Gift Shop | counter, bookcase, display case, kitchen corner counter, long bench |
+| museum | Cafe | counter, kitchen corner counter, long table, corner bench |
 | museum | Garden | hedge, flower bed, long bench, fence |
 | cabin | Parlour | corner sofa, sofa, long sofa, piano, long rug |
 | cabin | Bedroom | bed, wardrobe, long rug, corner desk |
-| cabin | Kitchen | long table, counter, corner counter, corner bench |
+| cabin | Kitchen | long table, counter, kitchen corner counter, corner bench |
 | cabin | Hall | bookcase, long rug, clothes rack, long bench |
 | cabin | Pantry | counter, ladder, wardrobe |
 | cabin | Porch | long bench, corner bench, log pile |
 | cabin | Snowy Yard | sleigh, fence, log pile, hedge |
 | workshop | Toy Bench | long table, corner desk, long bench |
 | workshop | Paint Room | long table, corner desk, ladder, long bench |
-| workshop | Wrapping Room | long table, counter, long rug, corner counter |
+| workshop | Wrapping Room | long table, counter, long rug, kitchen corner counter |
 | workshop | Store Room | ladder, bookcase, wardrobe |
-| workshop | Mail Room | counter, corner counter, corner desk, long bench |
+| workshop | Mail Room | counter, kitchen corner counter, corner desk, long bench |
 | workshop | Break Room | long table, long bench, sofa, corner sofa, pool table |
 | workshop | Loading Bay | sleigh, wagon, ladder, log pile |
 | stable | Stalls | trough, fence, ladder |
@@ -1297,8 +1297,8 @@ driver's desk, log pile as fuel, long bench), the Hay Loft and the Frozen Pond
 | stable | Pine Wood | fence, fallen tree, log pile, sleigh |
 | village | Market | wagon, long table, long bench, counter |
 | village | Square | long bench, corner bench, hedge, sleigh |
-| village | Bakery | counter, corner counter, long table, display case, corner bench |
-| village | Post Office | counter, corner counter, corner desk, long bench |
+| village | Bakery | counter, kitchen corner counter, long table, display case, corner bench |
+| village | Post Office | counter, kitchen corner counter, corner desk, long bench |
 | village | Ice Rink | long bench, corner bench, fence |
 | village | Snowy Lane | sleigh, fence, hedge, log pile, wagon |
 | village | Inn | long table, corner sofa, long sofa, piano, pool table, counter |
@@ -1320,7 +1320,7 @@ also saved as `<name>.png`.
 | `objects_long_4` | 3 x 3 | `bed_v1`, `bed_h2`, `bed_v2`, `sofa_v1`, `sofa_h2`, `sofa_v2`, `long_sofa_v1`, `long_sofa_h2`, `long_sofa_v2` |
 | `objects_long_5` | 3 x 3 | `boat_v1`, `boat_h2`, `boat_v2`, `canoe_v1`, `canoe_h2`, `canoe_v2`, `lifeboat_v1`, `lifeboat_h2`, `lifeboat_v2` |
 | `objects_long_6` | 3 x 3 | `car_v1`, `car_h2`, `car_v2`, `tractor_v1`, `tractor_h2`, `tractor_v2`, `sleigh_v1`, `sleigh_h2`, `sleigh_v2` |
-| `objects_long_7` | 4 x 2 | `corner_counter_nw1`, `corner_counter_se1`, `corner_counter_sw1`, `corner_counter_ne2`, `corner_counter_nw2`, `corner_counter_se2`, `corner_counter_sw2`, - |
+| `objects_long_7` | 4 x 2 | `kitchen_corner_counter_nw1`, `kitchen_corner_counter_se1`, `kitchen_corner_counter_sw1`, `kitchen_corner_counter_ne2`, `kitchen_corner_counter_nw2`, `kitchen_corner_counter_se2`, `kitchen_corner_counter_sw2`, - |
 | `objects_long_8` | 4 x 2 | `corner_sofa_nw1`, `corner_sofa_se1`, `corner_sofa_sw1`, `corner_sofa_ne2`, `corner_sofa_nw2`, `corner_sofa_se2`, `corner_sofa_sw2`, - |
 | `objects_long_9` | 4 x 2 | `log_pile_h1`, `log_pile_v1`, `log_pile_h2`, `log_pile_v2`, `picnic_blanket_h1`, `picnic_blanket_v1`, `picnic_blanket_h2`, `picnic_blanket_v2` |
 | `objects_long_10` | 4 x 2 | `long_rug_h1`, `long_rug_v1`, `long_rug_h2`, `long_rug_v2`, `wardrobe_h1`, `wardrobe_v1`, `wardrobe_h2`, `wardrobe_v2` |
@@ -1372,7 +1372,7 @@ them).
 | furniture | `objects_long_4` | `wide/` bed, sofa, long_sofa: _v1, _h2, _v2 | long_sofa_h2 is short |
 | boat sprites | `objects_long_5` | `wide/` boat, canoe, lifeboat: _v1, _h2, _v2 | - |
 | object sprite sheet | `objects_long_6` | `wide/` car, tractor, sleigh: _v1, _h2, _v2 | - |
-| corner counter | `objects_long_7` | `wide/corner_counter_` nw1, se1, sw1, ne2, nw2, se2, sw2 | - |
+| kitchen corner counter | `objects_long_7` | `wide/kitchen_corner_counter_` nw1, se1, sw1, ne2, nw2, se2, sw2 | - |
 | corner sofa | `objects_long_8` | `wide/corner_sofa_` nw1, se1, sw1, ne2, nw2, se2, sw2 | - |
 | log pile and picnic blanket | `objects_long_9` | `wide/` log_pile, picnic_blanket: _h1, _v1, _h2, _v2, and `log_pile.png`, `picnic_blanket.png` | log_pile_h1, _h2 are short |
 
@@ -2126,7 +2126,7 @@ all 625 files before and after).
 Nothing in `lib/` changes until the drawings are in. What the pack remake
 must do then is listed at the end of the audit.
 
-### 12.14 Second variants, the service counter and the bookshelf (2026-12-01)
+### 12.14 Second variants, the service desk and the bookshelf (2026-12-01)
 
 **The owner's rulings.** On variety: "when having multiple objects of the
 same kind in the same room, it is preferred to use both variants of that
@@ -2154,10 +2154,10 @@ has only variant 1, so the app must fall back to `<name>.png` when
 **The bookshelf** (new, one square, blocks): a LOW shelf of books, unlike
 the two-square `bookcase` and the `shelf` of stores. Files
 `objects/bookshelf.png` and `objects/bookshelf_2.png`. Meant for the
-Library, the Hall, the Classroom and a Study. **The service counter** (new,
+Library, the Hall, the Classroom and a Study. **The service desk** (new,
 two squares, blocks): a bank, post office or shop counter with a till, a
-bell, a ledger and parcels, no food. Files `wide/service_counter_h1.png`,
-`_v1`, `_h2`, `_v2` and `wide/service_counter.png` (the first drawing), as
+bell, a ledger and parcels, no food. Files `wide/service_desk_h1.png`,
+`_v1`, `_h2`, `_v2` and `wide/service_desk.png` (the first drawing), as
 every long object (12.6). Meant for the Bank, the Post Office, the Mail Room
 and the tills of the Shop and the Gift Shop; it is in the plan
 (`long_objects_plan.json`, those five areas, `SERVICE_ROOMS`). `lib/data/`
@@ -2171,7 +2171,7 @@ black grid, and each with the sheets that hold variant 1 attached:
 
 | Sheet | Grid, ratio | Cells | Attach |
 |---|---|---|---|
-| `objects_long_40` | 2 x 2, 1:1 | service counter h1, v1, h2, v2 | objects_long_18, _13, _3 |
+| `objects_long_40` | 2 x 2, 1:1 | service desk h1, v1, h2, v2 | objects_long_18, _13, _3 |
 | `objects_variants_1` | 4 x 2, 16:9 | bookshelf, bookshelf_2, chair, table, shelf, stool, armchair, desk | objects_indoor, objects_sit, objects_shelf, christmas_objects |
 | `objects_variants_2` | 4 x 2, 16:9 | pine tree, tree, plant, flower bush, bush, apple tree, fir tree, palm | objects_nature, objects_outdoor, objects_indoor, christmas_objects |
 | `objects_variants_3` | 4 x 2, 16:9 | rock, hay bale, ice hole, campfire, fountain, lamp, postbox, the last cell empty (the dune moved to `objects_dune`, 12.15) | objects_outdoor, objects_sit, christmas_objects, places_objects_2 |
@@ -2330,7 +2330,7 @@ purpose, since each entry constrains where the generator may put it (GEN-050).
 | bed | no | headboard left (h), top (v) | Usually against a wall, but a bed out in a room (hotel, hospital) reads fine. Its v drawing is a front view of the headboard: mirrored it would stand on its head, so it could not be turned anyway. Since 2026-12-02 its h drawings turn the headboard to the nearer wall (12.23, APP-UX-016); that moves no end, so it is not a fixed end. |
 | sofa, long sofa, corner sofa, piano, wardrobe, bookcase, blackboard, clothes rack, display case | no, they face a side | front views, back to the top (h) or to the left (v) | A piece of furniture out in a room is ordinary, so it fixes nothing for the generator. Since 2026-12-02 the sofa, long sofa and piano lying down turn their back to the nearer wall (12.23, APP-UX-016). |
 | bathtub | no | taps left (h), top (v) | A claw-foot tub stands free. Since 2026-12-02 its taps turn to the nearer wall when it lies across (12.23). |
-| slide, seesaw, volleyball net, ladder, footbridge, long bench, long table, counter, kitchen worktop (12.18), corner counter, corner desk, long rug, picnic blanket, air mattress, pool table, trough, log pile, fallen tree, big rock, hedge, fence, flower bed, reeds | no | symmetric, or free-standing | Stands anywhere in its area. A footbridge would ideally span from bank to bank, but its areas are not water and bank, so there is nothing to check. |
+| slide, seesaw, volleyball net, ladder, footbridge, long bench, long table, counter, kitchen worktop (12.18), kitchen corner counter, corner desk, long rug, picnic blanket, air mattress, pool table, trough, log pile, fallen tree, big rock, hedge, fence, flower bed, reeds | no | symmetric, or free-standing | Stands anywhere in its area. A footbridge would ideally span from bank to bank, but its areas are not water and bank, so there is nothing to check. |
 | boat, canoe, lifeboat, raft, surfboard, car, bus, tractor, wagon, rickshaw, sleigh, barrier, planter, long desk | no | bow or front at one end | A vehicle or a boat points either way; nothing fixes it. |
 
 **The rule** (GEN-050): the fixed end is the end square whose square beyond, along the
@@ -2362,15 +2362,15 @@ says "shop".
   front and above like the other long objects. On its top a small hob of two
   rings, a chopping board with vegetables and a knife, a kettle and a pot of
   wooden spoons; NO till, scales, shop goods, cake or coffee machine, and no sink
-  (the sink is the corner counter's, so that the two are told apart).
-- **It matches the corner counter** (`objects_long_7`, `wide/corner_counter_*`),
+  (the sink is the kitchen corner counter's, so that the two are told apart).
+- **It matches the kitchen corner counter** (`objects_long_7`, `wide/kitchen_corner_counter_*`),
   which stands in the same kitchens: the same depth of top, wooden upstand along
   the back and cupboard front with knobs. Variant 1 has the colours of the first
-  corner counter (grey stone top on dark wood), variant 2 those of the second
+  kitchen corner counter (grey stone top on dark wood), variant 2 those of the second
   (cream top on a dark-red cabinet). Reason: the two stand side by side in one
   room and must read as one set of cupboards.
 - **The sheet**: `objects_long_42`, 2 x 2 at 1:1 (h1, v1, h2, v2), like the
-  service counter's (12.14). Attach `objects_long_7` (match it),
+  service desk's (12.14). Attach `objects_long_7` (match it),
   `objects_long_18` and `objects_long_13` (the view) and `objects_long_3` (the
   shop counter it must NOT look like). Third in `all_prompts.txt`, after the dune
   and the snow pile and before the ornaments of 12.16. Prompt: `KITCHEN_WORKTOP`
@@ -2387,7 +2387,7 @@ says "shop".
   arrive, not before. Not changed: the counter of the cafes, bars, the Canteen,
   the cabin's Pantry and the shops, and the plans of the sixteen waiting places
   (the office Kitchen there listed `counter`; later the same day
-  `more_settings.dart` gave it the worktop and the shops the service counter,
+  `more_settings.dart` gave it the worktop and the shops the service desk,
   and `WAITING_LONG` follows, 12.19).
 
 Run on 2026-12-02 with the sheet not delivered: both scripts exit 0 and every
@@ -2404,10 +2404,10 @@ contact sheets are in `output/shots/art_round4/new13_*.png`.
 | Sheet | Verdict |
 |---|---|
 | `objects_dune`, `objects_snow_pile` | Accepted, both variants: tall, dark-outlined, plainly not ground. Dune 2's saguaros are taller than the half-mound asked, still read as a dune. Over the old ones (`output/old/<name>_before.png`). |
-| `objects_long_42` kitchen worktop | Accepted, all four; matches the corner counter (contact sheet, last row). |
+| `objects_long_42` kitchen worktop | Accepted, all four; matches the kitchen corner counter (contact sheet, last row). |
 | `ui_ornaments_christmas` | Accepted, all eight. The snow cap carries its own short wooden beam: to be checked on the bar. |
 | `ui_ornaments_cats` | paw, paws_corner, tail_left, paper accepted. **Not cut**: the three peeking cats (each drawn onto a black line of its own, a card's edge or the bar, running into the grid lines) and the paw trail (its first print cut in half by the grid line). Asked again: `ui_ornaments_cats_2`, 2 x 2. |
-| `objects_long_40` service counter | Standing v1, v2 accepted. **Lying not cut**: a deep block seen at a slant with a side face, 1.5 and 1.4 times as long as deep; the furniture is seen square from the front. Asked again: `objects_long_43`, 2 x 1. |
+| `objects_long_40` service desk | Standing v1, v2 accepted. **Lying not cut**: a deep block seen at a slant with a side face, 1.5 and 1.4 times as long as deep; the furniture is seen square from the front. Asked again: `objects_long_43`, 2 x 1. |
 | `objects_variants_1` to `_7` | All 54 drawings accepted (bookshelf and 52 second variants; the dune's and snow pile's cells empty as asked). |
 | `objects_waiting` | Accepted: basket, waterfall, clock, ski lift. |
 | `objects_stall` | Accepted (generating it was the answer to Q1 of the room audit): `objects/stall.png` is now a plain market stall; the old one is `output/old/stall_before.png`. Its variant 2 (`stall_2.png`) is the Christmas stall with a green awning. |
@@ -2424,7 +2424,7 @@ standing tram and pillar did the same); ornaments have `NOT_CUT`, a sheet of
 second tries of another grid (`GRID`) and an `ornaments.json` that is merged.
 
 **Still outstanding** after this batch: `ui_ornaments_cats_2`,
-`objects_long_41` (steps, third try), `objects_long_43` (service counter
+`objects_long_41` (steps, third try), `objects_long_43` (service desk
 lying), `objects_long_44` (tram lying); then the sheets of 12.20. (All but
 the tram arrived in input/new14 and are cut: 12.21.)
 
@@ -2432,7 +2432,7 @@ the tram arrived in input/new14 and are cut: 12.21.)
 
 **Why**: the generator agent took every misfit out of the rooms of the packs
 (`output/progress/gen_misfits_2026-12-02.md`); eleven rooms were left below the
-minimum of kinds (three more wait for the service counter lying, 12.19). **The
+minimum of kinds (three more wait for the service desk lying, 12.19). **The
 owner's ruling**: "New drawings, allow fewer meanwhile": the rooms stay thin
 for now and get these when they are drawn (`lib/data/` then).
 
@@ -2462,7 +2462,7 @@ flat). Each sheet attaches `objects_long_18` and `objects_long_13` for the view
 and one sheet with the object it must match or must not look like (the log
 pile, the big rock, the long table, the Christmas workbench, the dune...).
 
-**Cut**: the long sheets by `cut_long_sheet` like the service counter's (stray
+**Cut**: the long sheets by `cut_long_sheet` like the service desk's (stray
 specks and white fringe cleared) to `wide/<name>_h1 ... _v2.png` and
 `wide/<name>.png`; the ball basket like the dune to `objects/ball_basket.png`
 and `ball_basket_2.png`. Prompts and plan: `tool/sprite_prompts_rooms.py`.
@@ -2493,7 +2493,7 @@ that makes them is beside them). Ratios are the cutter's, long side over short.
 |---|---|
 | `ui_ornaments_cats_2` | Accepted, all four. The cats carry no line of their own now; on a mock card the corner cats sit with a paw on each edge. The left cat's face is a little crowded. The trail's six prints are whole (no dark outline, as paw marks). Cut to `peek_left`, `peek_right`, `peek_bar` (128 x 62), `paw_trail` (a strip, 384 wide) in `ui/ornaments/cat/`, merged into `ornaments.json`; the trail refused in 12.19 is replaced (old copy `output/old/paw_trail_before.png`). |
 | `objects_long_41` steps (third try) | Accepted, all four: lying 2.9 and 2.5, standing 2.4 and 2.4 (three asked; the cutter's floor is 2.25). The lying flight has stepped side walls and no posts; at 40 pixels it reads as steps, a little like a long seat. Cut with an even split (`even`): the side walls of the standing flights ran down the whole sheet and passed for grid lines. |
-| `objects_long_43` service counter lying | Accepted, both: square to the camera, 2.2 and 2.1. The image tool drew each counter TWICE in its cell, one above the other; the lower ones were cleared in the `sprites/` copy only (`even` split). The service counter is now drawn in all four ways, with `wide/service_counter.png`. |
+| `objects_long_43` service desk lying | Accepted, both: square to the camera, 2.2 and 2.1. The image tool drew each counter TWICE in its cell, one above the other; the lower ones were cleared in the `sprites/` copy only (`even` split). The service desk is now drawn in all four ways, with `wide/service_desk.png`. |
 | `objects_long_44` tram lying (second try) | **Rejected**: each tram at a slant, running up to the right, pantograph up, two poles and overhead wires running into the grid lines, rails under it; 1.5 times as long as tall, not 3. Not in `sprites/`; asked a third time (the tram's look no longer asks for a pole on its roof). The refused `wide/tram_h1.png`, `tram_h2.png`, `tram.png` of 12.19 are still on disk. |
 | `objects_long_45` cargo pallet, cargo net | Accepted, all eight (pallet 1.8 / 2.1, net 2.8 / 2.6). |
 | `objects_long_46` haystack, tool bench | Haystack accepted, all four (1.7 lying, 1.5 standing: short but soft at the ends; low, light, flat-topped, a person reads as standing on it). Tool bench standing accepted (1.9); **lying not cut**: a front view of the bench with legs and pegboard, 1.1. |
@@ -2511,7 +2511,7 @@ the list the cutter reads. Both scripts exit 0; no tracked file of `assets/`
 changed but `ui/ornaments/cat/paw_trail.png` and `ornaments.json`.
 
 **Now fully drawn** (all of h1, v1, h2, v2 and the base file, or both
-one-square variants): service counter, steps, cargo pallet, cargo net,
+one-square variants): service desk, steps, cargo pallet, cargo net,
 haystack, work table, rock pool, beach grass, lane rope, ball basket.
 **Standing only**: tool bench, drying rack, coal heap, stalagmites (asked
 again lying on `objects_long_51`), tram (`objects_long_44`, third try).
@@ -2578,10 +2578,10 @@ where it is at the top (a front view), no mirror moves it.
 | garden bench | green: back right, facing down left; orange (`garden_bench_2`): back left, facing down right | yes | backed |
 | armchair | front views, back at the top (both) | no | not backed: cannot be fixed by mirroring |
 | bookcase, bookshelf, wardrobe, locker, shelf, fireplace, stove, server, washer, printer, phone box | front views, back at the top | no | not backed: cannot be fixed by mirroring |
-| corner sofa, corner bench, corner desk, corner counter | backs along the outer sides, already | no (a mirror changes the shape) | not backed |
+| corner sofa, corner bench, corner desk, kitchen corner counter | backs along the outer sides, already | no (a mirror changes the shape) | not backed |
 | sunbed | raised back top left (1), top right (2) | yes | not backed: it stands on a beach or by a pool, where a wall means nothing |
 | long bench, park bench (its second drawing) | slats seen from above, no backrest that reads | - | not backed |
-| desk, table, counter, service counter, long desk, display case, clothes rack | free-standing or front views | - | not backed |
+| desk, table, counter, service desk, long desk, display case, clothes rack | free-standing or front views | - | not backed |
 
 **Mirrored, every backed drawing still reads**: the shading of the sofas and the worktops
 moves to the other edge, the piano's music sheet is too small to read either way, the
@@ -3281,7 +3281,7 @@ they are too crowded". The audit is `output/crowded_1204/list.md`.
   luggage racks, serving trolleys, ball baskets, both dinosaur skeletons, drum kit, market
   stall), `objects_long_simple_1` (counter, long table, kitchen worktop),
   `objects_long_simple_2` (work table, drying rack, tool bench), `objects_long_simple_3`
-  (corner counter), `objects_long_simple_4` (corner desk). Each asks for the same object,
+  (kitchen corner counter), `objects_long_simple_4` (corner desk). Each asks for the same object,
   colours and shape, with the two or three things it keeps named.
 - **Left as they are** (detailed but legible at 40 pixels): the bookcases and bookshelves
   (the books are the object), clothes racks, ski racks, display cases, service and
@@ -3373,7 +3373,7 @@ desk)**; it stays first in the list.
     warns, but a part in every square: the counter lying (1.45 times as long as thick,
     the old 2.3 and 1.6) and the tool bench lying (1.44, the old 1.7); the drying rack
     keeps five toys a shelf, each big and readable.
-  - From `objects_long_simple_3`, variant 1 of the corner counter (all four ways round; 64
+  - From `objects_long_simple_3`, variant 1 of the kitchen corner counter (all four ways round; 64
     to 65 art pixels a square, the same shape as before).
   - From `objects_long_fine_4`, the four air mattresses: 70 to 89 art pixels a square,
     against 42 to 44, with their ridges and pillow end.
@@ -3385,7 +3385,7 @@ desk)**; it stays first in the list.
     hand. The shapes were right this time (the painting lying wide, the key flat). Not put
     in `sprites/`: kept in `output/new21_check/held/` and asked a third time under the same
     names (`NEW21_REFUSED`).
-  - Variant 2 of the corner counter: its cooker rings are not in the corner square (the
+  - Variant 2 of the kitchen corner counter: its cooker rings are not in the corner square (the
     first drawing has none, two pans instead; the second two more rings on an arm) and the
     fourth has its top left quarter empty instead of the bottom left. Asked again alone on
     `objects_long_simple_3_2` (2 x 2), variant 1 attached as the model.
@@ -3548,7 +3548,7 @@ looked at beside the one in use at 128, on a dark ground and at 40 and 60 pixels
 (`output/new23_objects/contact_*.png`), then the accepted ones copied to `sprites/` and cut
 for real by `tool/cut_sheets.py`: 19 files, each byte for byte the one looked at; nothing
 else of `assets/art/` changed. Old files in `output/old/` (`things_<name>_before_fine.png`,
-`christmas_lost_toy_drum_before_fine.png`; the corner counter, seats and berths were kept by
+`christmas_lost_toy_drum_before_fine.png`; the kitchen corner counter, seats and berths were kept by
 earlier cuts). No white fringe or blobs (transparent sheets).
 
 | Image | Prompt | Verdict |
@@ -3566,7 +3566,7 @@ earlier cuts). No white fringe or blobs (transparent sheets).
     42 to 68, blocks of about 5 sheet pixels; the grid closed this time. The key lies flat.
     Noted, not refused: the painting is a framed landscape propped up at a slant, nearly as
     tall as wide (the old one lies wide); it reads as a painting at 40 pixels.
-  - `objects_long_simple_3_2`, variant 2 of the corner counter, all four ways round: the
+  - `objects_long_simple_3_2`, variant 2 of the kitchen corner counter, all four ways round: the
     three cooker rings in the corner square, one pan on one arm, the loaf on its board on the
     other, each empty quarter where asked; the same shape and view as variant 1. 48 art
     pixels a square, coarser than variant 1 (64), but not seen to matter at 40 and 60.
@@ -3809,7 +3809,7 @@ Both are in `tool/sprite_prompts_round11.py`, wired in by section 14 of
 | Sheet | Objects | Squares, footprint | Cut to |
 |---|---|---|---|
 | `objects_long_shops_1` | shop counter (a till and paper bags, no bread), praline counter, coffee bar (espresso machine and grinder) | 2, block | `wide/<name>_h1 ... _v2` |
-| `objects_long_rooms_1` | pastry case, serving counter (canteens), bank teller counter | 2, block | `wide/<name>_h1 ... _v2` |
+| `objects_long_rooms_1` | pastry case, canteen counter (canteens), bank teller counter | 2, block | `wide/<name>_h1 ... _v2` |
 | `objects_long_rooms_2` | vanity unit, larder shelves, wrapping table (nothing wrapped: a present is a find) | 2, block | `wide/<name>_h1 ... _v2` |
 | `objects_long_rooms_3` | corner cafe counter (cake dome, coffee machine, cups; no hob, no sink) | 3 round a corner, block | `wide/corner_cafe_counter_ne1 ... sw2` |
 | `objects_shops_1` | chocolate fountain, sweet-jar shelf, coffee-bean sacks (one can be on them), cake stand, toy shelf (boxes only, no toy) | 1 | `objects/<name>.png`, `_2` |
@@ -3820,7 +3820,7 @@ Both are in `tool/sprite_prompts_round11.py`, wired in by section 14 of
   above, about 80 art pixels a square (`objects_long_22`, `_60` attached first for the long
   sheets; `objects_deck`, `objects_variants_7_fine_2` for the one-square ones), few big
   things, and each object told apart from the general one it replaces (the counter, the
-  service counter, the display case, the bar counter, the plain shelf, the stove, the red
+  service desk, the display case, the bar counter, the plain shelf, the stove, the red
   sack, the mail sacks), all attached as what NOT to draw.
 - The spice sacks are on the room sheet, not beside the coffee-bean sacks (the audit allowed
   either): there they fill the sheet's twelve cells, and each sheet's Why line names one
@@ -3844,7 +3844,7 @@ Both are in `tool/sprite_prompts_round11.py`, wired in by section 14 of
 doesn't make sense"; ruled "Out now + toy counter"): the display case is drawn as a museum
 case, a vase and a crown on velvet (`objects_long_19`), so it left the Toy Shop and every
 other room that is not a museum's at once, in all three modes (docs/Settings.md, "The display
-case leaves the shops"). The Toy Shop's counter is the service counter until this drawing
+case leaves the shops"). The Toy Shop's counter is the service desk until this drawing
 comes; then the toy counter is its own kind and its must (TODO 244).
 
 **The prompt:** batch `toys` of `tool/sprite_prompts_round11.py` (`TOYS_LONG`), a sheet of its
@@ -3863,7 +3863,7 @@ own, `objects_long_toys_1`, so that no sheet already written changes; in
   finds include toys, the toy train, the drum, presents, stars, stockings); the full
   forbidden-finds list (`NO_FIND`) follows, with a line saying the closed boxes and the plain
   blocks are the only toy things allowed. Told apart from the display case, the counter, the
-  service counter and the plain shop counter of `objects_long_shops_1`.
+  service desk and the plain shop counter of `objects_long_shops_1`.
 - Two variants: honey wood with a red front and a brass till; pale wood with a sky-blue front
   and a cream till.
 - The same run brought the writer back to a clean exit: the trunk (out of the Detective trains
@@ -3921,7 +3921,7 @@ and `sizes.json` changed, nothing else; `tool/normalise_art.py check`: 1022 file
 | `Pixel_art_shop_counter_sheet_83b758b9_2K.png` | `objects_long_shops_1` | `wide/shop_counter`, `praline_counter`, `coffee_bar` (`_h1 _v1 _h2 _v2`) |
 | `Pixel_art_shop_objects_sheet_933d7a0a_2K.png` | `objects_shops_1` | `objects/chocolate_fountain`, `sweet_jar_shelf`, `coffee_sacks`, `cake_stand`, `toy_shelf`, `_2` |
 | `Create_pixel_art_toy_counter_7bb984c7_2K.png` | `objects_long_toys_1` | `wide/toy_counter_*` |
-| `Pixel_art_counter_sprite_sheet_fa4b4d62_2K.png` | `objects_long_rooms_1` | `wide/pastry_case`, `serving_counter`, `bank_teller_counter` |
+| `Pixel_art_counter_sprite_sheet_fa4b4d62_2K.png` | `objects_long_rooms_1` | `wide/pastry_case`, `canteen_counter`, `bank_teller_counter` |
 | `Pixel_art_object_sheet_523ead85_2K.png` | `objects_long_rooms_2` | `wide/vanity_unit`, `larder_shelves`, `wrapping_table` |
 | `Pixel_art_corner_cafe_counter_623a3753_2K.png` | `objects_long_rooms_3` | `wide/corner_cafe_counter_ne1 ... se2` (not `sw2`) |
 | `Pixel_art_room_objects_sheet_217c013c_2K.png` | `objects_rooms_1` | `objects/bread_oven`, `bread_rack`, `flower_stall`, `spice_sacks`, `safe`, `ship_wheel`, `_2` |
@@ -4184,14 +4184,14 @@ The prompts (`tool/sprite_prompts_round14.py`, wired in at the end of `_round13.
 | Sheet | Grid | Cells | Cut over |
 |---|---|---|---|
 | `objects_light_1` | 4 x 4, 1:1 | coffee bar h1 v1 h2 v2; reception desk h1 v1 h2 v2; counter h1 v1, bar counter h1 v1; kitchen worktop h1 v1, shop counter h1 v1 | `wide/<name>_<way>.png`, and `wide/<name>.png` from h1 |
-| `objects_light_2` | 4 x 3, 4:3 | service counter h1 v1, bank teller counter h1 v1; display case h1 v1, praline counter h1 v1; long table h1 v1, two empty cells | the same |
+| `objects_light_2` | 4 x 3, 4:3 | service desk h1 v1, bank teller counter h1 v1; display case h1 v1, praline counter h1 v1; long table h1 v1, two empty cells | the same |
 | `objects_light_3` | 4 x 3, 4:3 | crate_2, chair_2, bush_2, table_2; barrel_2, workbench_2, trunk_2, saddle_rack_2; stove_2, bookshelf_2, anchor_winch, anchor_winch_2 | `objects/<name>.png` |
 
 - All eleven wide objects are two squares long (`Shape.two`), so the two wide sheets keep one
   scale; lying and standing are separate cells. Where only variant 1 is asked, the prompt names
   variant 2 as it stays in the game, so that the new variant 1 differs from it.
 - The new looks carry nothing that is a find (12.41): no bell on the reception desk or the
-  service counter, no crown in the display case, no toy on the workbench. The backs stay where
+  service desk, no crown in the display case, no toy on the workbench. The backs stay where
   the game expects them (`drawnBacks`): the bar counter's bar and the kitchen worktop's upstand
   at the left standing, at the top lying; the chair's backrest at the left.
 - Cut by `cut_all` of round 14 (called from round 13's, so from
@@ -4476,12 +4476,12 @@ and `..._after.md`; the rows of the kinds sat at, before the redraw:
 | coffee_bar | 0.60 / 0.95; 0.60 / 0.95 | 0.90 / 0.95; 0.90 / 0.95 | wide (standing 0.90); sat at: narrower |
 | reception_desk | 0.67 / 0.95; 0.66 / 0.95 | 0.91 / 0.95; 0.89 / 0.95 | wide (standing 0.91); sat at: narrower |
 | shop_counter | 0.63 / 0.95; 0.65 / 0.95 | 0.78 / 0.95; 0.79 / 0.95 | wide (standing 0.79); sat at: narrower |
-| service_counter | 0.92 / 0.95; 0.95 / 0.89 | 0.84 / 0.95; 0.71 / 0.95 | wide (standing 0.84); sat at: narrower |
+| service_desk | 0.92 / 0.95; 0.95 / 0.89 | 0.84 / 0.95; 0.71 / 0.95 | wide (standing 0.84); sat at: narrower |
 | bank_teller_counter | 0.82 / 0.95; 0.74 / 0.95 | 0.87 / 0.95; 0.85 / 0.95 | wide (standing 0.87); sat at: narrower |
 | display_case | 0.72 / 0.95; 0.70 / 0.95 | 0.93 / 0.95; 0.75 / 0.95 | wide (standing 0.93); sat at: narrower |
 | praline_counter | 0.83 / 0.95; 0.73 / 0.95 | 0.88 / 0.95; 0.76 / 0.95 | wide (standing 0.88); sat at: narrower |
 | pastry_case | 0.72 / 0.95; 0.77 / 0.95 | 0.89 / 0.95; 0.89 / 0.95 | wide (standing 0.89); sat at: narrower |
-| serving_counter | 0.79 / 0.95; 0.77 / 0.95 | 0.95 / 0.93; 0.95 / 0.88 | wide (standing 0.95); sat at: narrower |
+| canteen_counter | 0.79 / 0.95; 0.77 / 0.95 | 0.95 / 0.93; 0.95 / 0.88 | wide (standing 0.95); sat at: narrower |
 | long_desk | 0.72 / 0.95; 0.72 / 0.95 | 0.85 / 0.95; 0.87 / 0.95 | wide (standing 0.87); sat at: narrower |
 | work_table | 0.83 / 0.95; 0.83 / 0.95 | 0.90 / 0.95; 0.90 / 0.95 | wide (standing 0.90); sat at: narrower |
 | wrapping_table | 0.69 / 0.95; 0.69 / 0.95 | 0.95 / 0.95; 0.95 / 0.95 | wide (standing 0.95); sat at: narrower |
@@ -4524,7 +4524,7 @@ USD):
   plates round again, taken.
 - `objects_narrow_2` try 1 (0.1501): all sixteen narrow; the long desk's second drawing
   came with computer screens. Try 2 (0.1370): long desks with a lamp and a book, but the
-  serving counter's first drawing with empty trays. Taken: try 1 with the long desk's two
+  canteen counter's first drawing with empty trays. Taken: try 1 with the long desk's two
   cells pasted in from try 2 (`output/generated/narrow/objects_narrow_2_composed.png`;
   the tries beside it). The display case's second drawing keeps the CROWN on a cushion
   that its drawing in use has had since `objects_long_19`, a find by the rule of section
@@ -4576,11 +4576,11 @@ table kinds that carry things today, found in `lib/data/settings.dart`, `cats.da
 `christmas.dart`: the table, the dining table and the desk (one square); the long table,
 the counter, the kitchen worktop, the work table and the long desk (lying, asked HALF a
 square deep so that turned standing they are half a square wide, the ruling of 12.61);
-the corner counter (an L, empty quarter top right). Cut to NEW files beside the drawings
+the kitchen corner counter (an L, empty quarter top right). Cut to NEW files beside the drawings
 in use, which stay until the view switches: `objects/table_blank.png`,
 `dining_table_blank.png`, `desk_blank.png`, `wide/long_table_h1_blank.png`,
 `counter_h1_blank.png`, `kitchen_worktop_h1_blank.png`, `work_table_h1_blank.png`,
-`long_desk_h1_blank.png`, `wide/corner_counter_ne1_blank.png` (one way each: the view
+`long_desk_h1_blank.png`, `wide/kitchen_corner_counter_ne1_blank.png` (one way each: the view
 turns a first drawing to the other ways). Tries (Gemini, 2K): try 1 (0.1492), the files
 attached one by one, drew the lying ones 1.2 squares deep; try 2 (0.1509), with a
 reference picture of the drawings in use in the same cells and the lying ones squashed
@@ -4589,7 +4589,7 @@ depth right but wrote each cell's FILE NAME under its drawing (the prompt's head
 them); try 3 (0.1364), the header left off the prompt and "NO caption, no file name",
 clean: taken. The one-square tables are drawn from a corner as the game's own
 `table.png`, `dining_table.png` and `desk.png` are. Measured: the lying blanks are 0.41
-to 0.51 of a square deep; the corner counter's arms are a full square deep, as the one
+to 0.51 of a square deep; the kitchen corner counter's arms are a full square deep, as the one
 in use (not the half asked: for the owner).
 
 **The tops**: one sheet `objects_tops_1`, 4 x 3 at 4:3, twelve small things each alone on
@@ -4791,7 +4791,7 @@ old beside new). 14 pictures, all Gemini, 1.73 USD (ledger 15.78 -> 17.51, `--ca
    the Detective places has a **blank** drawing beside every drawing, `<file>_blank.png`
    (the sales, shop, service, serving and bank counters, the bar counter, the reception
    desk and the old one, the kitchen worktop, the long table, the long desk, each lying
-   and standing in two variants; the corner counter, corner cafe counter and corner desk
+   and standing in two variants; the kitchen corner counter, corner cafe counter and corner desk
    in their eight corners; the second variants of the small table, the train table, the
    school desk and the old dining-car table). Gemini drew the blanks simple, half a square
    deep (the standing ones it drew wrong twice are the bank counter it drew right,
@@ -5151,7 +5151,7 @@ ledger at 19.23 of 30).
 | `wide/park_bench` (h1 copy), `_h1`, `_v1` | a corner view | lying: two back boards on iron posts, the seat's slats, iron arm-ends; standing: the slats down the squares, the back edge-on along the left, the iron ends across | by hand (`park_bench.py`) |
 | `vintage/objects/crate`, `_2`, `trunk`, `_2`, `suitcase`, `_2`, `serving_trolley`, `_2` | corner views | front and above: the crate's slats and brace; the trunk's domed lid, straps, brass corners and lock (brown; green); the suitcase on its edge with handle and clasps (tan; teal); the two-tier trolley with ONE thing on top (a white teapot; a copper kettle) | AI |
 | `wide/long_desk` (h1 copy), `_h1`, `_h2` | a monitor, papers and clutter | the blank desk and its monitor only | by hand |
-| `wide/service_counter_v2` | a cloche hanging over both edges | a small brass service bell, 9 wide, inside the top | by hand |
+| `wide/service_desk_v2` | a cloche hanging over both edges | a small brass service bell, 9 wide, inside the top | by hand |
 | `wide/display_case_h2` | a bowl and a vase, speckled drawer fronts | the vase alone under the glass, three plain drawers | by hand |
 | `objects/dining_table`, `_2`, `vintage/objects/dining_table`, `_2` (the train's) | a lamp that read as a head, a cup, a candle | the blank table with one small cup on its top; the Vintage blanks' leftover speck cleared | by hand |
 | `wide/hedge` (h1 copy), `_h1`, `_h2`, `_v1`, `_v2`, the eight corners | the top the grass's own green (the emulator audit: "an outline with two dark boxes") | one mapping per variant for every piece: the top teal (#23897a; the second #196b5f), the front dark green (#215c2f; #173f2a), still lighter on top than in front; leaf clumps on the top every 16 pixels across, staggered every 8 rows, so neighbouring pieces' clumps line up | by hand (`hedges.py`) |
@@ -5194,7 +5194,7 @@ and 4x: `output/scratch/more41/` (01 to 08). Drafts until the owner's verdict.
 | `vintage/objects/serving_trolley`, `_2` | "the tea pots look weird ... clearly defined details and less details" | two trays on two legs, two wheels, a handle; a round teapot with a lid and knob, a spout and a handle loop with its hole (white; copper on the green trolley) |
 | `wide/larder_shelves` (h1 copy), `_h1`, `_h2`, `_v1`, `_v2` | "basic jar lids, and use contour also for cheese ... needs to be re-done" | a cabinet with three shelves lying, five standing; jars 6 x 8 with a plain lid (brass; grey) and the jam's colour, a glint; cheese wedges with a sloped top, rind and two holes, each outlined |
 | `wide/long_desk` (h1 copy), `_h1`, `_h2` | "the monitor should be slightly up" | the screen 5 rows higher on a longer stem, its base on the top, a keyboard |
-| `wide/service_counter_v2` | "should be a bell not a triangle" | a round brass dome (rows 5, 7, 9, 9 wide) on a dark plate, a knob on a short stem |
+| `wide/service_desk_v2` | "should be a bell not a triangle" | a round brass dome (rows 5, 7, 9, 9 wide) on a dark plate, a knob on a short stem |
 | `wide/display_case_h2` | "ok to have two objects, but defined better with contour" | a bowl of red fruit and a teal vase, each outlined |
 | `objects/dining_table`, `_2`, `vintage/objects/dining_table`, `_2` | "the coffee cups should be clearly defined with contour especially the holder" | a cup 5 x 4 with its tea, a handle loop with a hole, a saucer, each outlined |
 | `life/snail_f1`, `_f2` | (the coordinator's emulator audit: on a path the snail read as see-through, its body in the gravel's own taupes) | the body in the rose ramp (#c97a7e, its shade #a65a64), warmer and darker than gravel, stone and sand and apart from grass; an ink line where the shell meets the body, so the shell has its whole contour; canvas and frames unchanged |

@@ -552,7 +552,7 @@ things are drawn (`drawnLostThings` is 10 in `lib/engine/model.dart`).
   letters and digits. A kind that no area lists any more is no longer a kind of its
   place (the Cabin's `tree` and `sack`, the leafy `tree` of the Forest, the Farm, the
   Stable and the Village, the Hotel's `sunbed`, the Train's `corner desk`, the
-  Workshop's `corner counter`), so the most a place has is thirty-four (Home, Cabin,
+  Workshop's `kitchen corner counter`), so the most a place has is thirty-four (Home, Cabin,
   Village). The format is as it was: a kind code is a lower-case letter or a digit.
   Five places use digits (the Hotel joined Home, Cabin, Workshop and Village).
 - **One name, one meaning, one or more shapes** (GEN-046 amended; owner: "Same name,
@@ -588,7 +588,7 @@ things are drawn (`drawnLostThings` is 10 in `lib/engine/model.dart`).
   clue and no extra says them; `checkShipped` refuses them. The packs as they were held 43
   (27 clues and 16 extras in 40 of the 1200 cases: 4 Very easy, 2 Hard, 3 Expert, 6 Very
   hard, 25 Christmas); now none. No lesson ever had one.
-- **The counter, the corner counter and the shelf moved** (`input/problem21`, `problem23`;
+- **The counter, the kitchen corner counter and the shelf moved** (`input/problem21`, `problem23`;
   owner: "Remove now, new drawings later"): the drawings show a kitchen counter and a
   pantry shelf, so they stand only where food is made, served or stored, and the shelf in
   shops and the Store Room; twenty rooms changed (`docs/Settings.md`).
@@ -628,13 +628,13 @@ things are drawn (`drawnLostThings` is 10 in `lib/engine/model.dart`).
   flat) stays only where work is done; the park bench and the street bin stay outdoors;
   the banquet table leaves the workrooms; the log pile leaves the Hold. Every room keeps
   three long kinds and two of one square; the Workshop gains the corner bench and the
-  Hotel the surfboard as kinds. Kitchens and the Galley must show the corner counter.
+  Hotel the surfboard as kinds. Kitchens and the Galley must show the kitchen corner counter.
 - **A pier touches water** (GEN-051): before, 24 of the 47 cases with a Pier had it away
   from the Sea (`output/progress/gen051_before_2026-12-02.txt`); after, none
   (`gen051_after_2026-12-02.txt`).
 - **Every misfit removed** (the owner on the borderline list the same day: "Please remove
   all the misfits"), in the waiting places too; rooms filled back only with drawings that
-  fit; the bookshelf and the kitchen worktop are new kinds; the service counter waits for
+  fit; the bookshelf and the kitchen worktop are new kinds; the service desk waits for
   its lying drawing; fourteen rooms are below the minimums until drawings come
   (`docs/Settings.md`, TODO 181 and 182).
 - **All seven packs were made again**, 1200 cases (`output/progress/misfit2_build_<pack>.txt`):
@@ -656,7 +656,7 @@ things are drawn (`drawnLostThings` is 10 in `lib/engine/model.dart`).
   names allow (GEN-057); nothing but what belongs on ice on an ice floor (GEN-058); a
   Pier beside water at two squares (GEN-051). The scene draw keeps every rule without a
   new random call; `checkShipped` refuses a case that breaks one.
-- **New kinds** (input/new14): the service counter lying (Bank, Shop, Gift Shop, Mail
+- **New kinds** (input/new14): the service desk lying (Bank, Shop, Gift Shop, Mail
   Room, Post Office, hotel Lobby), the cargo pallet and cargo net, the haystack, the work
   table, the rock pool, the beach grass, the lane rope, the ball basket. The Hotel lost
   its school desk; the Camp's Field is drawn as grass (a view change only).

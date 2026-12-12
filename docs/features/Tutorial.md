@@ -203,7 +203,7 @@ Two older rules of the lessons narrowed the choice, and are kept: a lesson is on
 the three tellings, so every object that blocks a person blocks a cat too (R03, owner
 2026-12-09: no table, shelf, worktop, counter, tree, rock or dune blocks in a lesson), and
 no lesson has a water room, where a cat may not stand. A Kitchen of the Home and the
-Hotel must show a worktop or a corner counter, both furniture tops a cat climbs, so no
+Hotel must show a worktop or a kitchen corner counter, both furniture tops a cat climbs, so no
 lesson has a Kitchen: its rooms became a Living Room with its sofa (lessons 1, 13), a Hall
 (lessons 3, 7, 10, 14) or a Garden (lesson 15); the hotel's an Attic or a Suite with a
 bed. The beach of lesson 2 had no room left that is neither water nor a pier nor asks for

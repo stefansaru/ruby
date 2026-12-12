@@ -1963,3 +1963,14 @@ in docs/History.md). Every item named here says what is left.
     (scarab, owl) the artefact changes; **everything at once** (all critters and scene
     animations). The rest as the draft recommends (no mouse, rat, fish or cat critters in Cats;
     critters hide in the rain).
+- Owner 2026-12-12, counter names ("Set A"): corner counter -> kitchen corner counter, sales
+  counter -> till counter, service counter -> service desk, serving counter -> canteen
+  counter, shop counter stays. Train station: "He was in the Platform 2" is wrong, ruled "at
+  Platform 2". And "then I think we can explain in or at the same way, e.g. when you tap the
+  highlighted 'at' should appear 'in / at'".
+  - [x] **Done 2026-12-12:** the four kinds renamed in the data, the wording of all ten
+    languages (keys; each language's names kept, already distinct; en-US "checkout
+    counter"), the art files and the tests; "at Platform 1/2/3" with no "the"
+    (`enAtAreas`, `enBareAreas`), Italian "al Binario", Romanian "la peronul"; the card of
+    `in` titled "In / at" (each language its pair); packs and book lists made again
+    (docs/process/DoneLog.md). Open: whether the area "on" joins the title ("In / on / at").

@@ -119,7 +119,7 @@ void main() {
       'home': first((c) => c.setting == 'home' && c.cells.length >= 36),
       'beach': first((c) => c.setting == 'beach' && c.cells.length >= 36),
       'farm': first((c) => c.setting == 'farm' && c.cells.length >= 36),
-      'cafe_counter': first((c) => lists(c, 'Cafe', 'sales counter')),
+      'cafe_counter': first((c) => lists(c, 'Cafe', 'till counter')),
       'christmas': first((c) => c.cells.length >= 36, Mode.christmas),
     };
     for (final MapEntry(key: name, value: picked) in picks.entries) {

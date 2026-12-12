@@ -107,7 +107,7 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    2026-12-01), and a "pine tree" and a "tree" are two other objects.
 3. **A long object is one object.** An object can cover two squares in a line (a bed, a
    car, a counter), three in a line (a long sofa, a fence) or three round a corner (a
-   corner sofa, a corner counter), never more (GEN-046, 2026-12-01). **One name can
+   corner sofa, a kitchen corner counter), never more (GEN-046, 2026-12-01). **One name can
    have more than one shape** (owner, 2026-12-01: "Same name, several shapes"): a fence
    runs straight over three squares or turns a corner, a hedge covers two squares in a
    line or three round a corner. "Beside a fence" means beside any square of a fence,
@@ -115,11 +115,11 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    *Why:* straight fences alone, turned to stand, "look like railroad tracks" (owner).
    A bed is two usable
    squares and a person on it stands on one of them; each square of a kitchen worktop or
-   a serving counter is blocked. **Behind a counter** (GEN-099, 2026-12-11): the
-   counters where staff stand (the shop, sales, bar and bank teller counters, the
+   a canteen counter is blocked. **Behind a counter** (GEN-099, 2026-12-11): the
+   counters where staff stand (the shop, till, bar and bank teller counters, the
    reception desk, the coffee bar and the corner café counter; `behindKinds`; the
-   service, praline and toy counters blocked, owner 2026-12-11, night) hold a person or a Christmas character on each of their squares, and
-   whoever stands there is **behind** it: "Bea is behind the sales counter.", "Nobody is
+   service desk and the praline and toy counters blocked, owner 2026-12-11, night) hold a person or a Christmas character on each of their squares, and
+   whoever stands there is **behind** it: "Bea is behind the till counter.", "Nobody is
    behind the bar counter." Every rule reads it as being on the object, only the word
    changes; the board draws the counter low in its square with the head over its top.
    In a Cats case they stay furniture tops a cat climbs (GEN-073): a cat is **on** them.
@@ -293,7 +293,7 @@ column sentences end "of her grid" / "of his grid" (section 3).
 
 "A **table** on exactly **2** sides" counts the neighbouring squares of the speaker's area
 that hold a table, not the tables. Since 2026-12-01 two such squares can belong to one
-cornered object: someone in the inner corner of a corner counter has a corner counter on
+cornered object: someone in the inner corner of a kitchen corner counter has a kitchen corner counter on
 exactly 2 sides (GEN-046).
 
 ### Statements about two people

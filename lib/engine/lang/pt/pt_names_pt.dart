@@ -44,7 +44,7 @@ const Map<String, N> ptPlurals = <String, N>{
   'mat': ('colchões de ginástica', 'mp'),
   'reeds': ('caniçais', 'mp'),
   'seesaw': ('balancés', 'mp'),
-  'service counter': ('guichés', 'mp'),
+  'service desk': ('guichés', 'mp'),
   'slide': ('escorregas', 'mp'),
   'swing': ('baloiços', 'mp'),
   'trough': ('manjedouras', 'fp'),
@@ -108,7 +108,7 @@ const Map<String, N> ptObjects = <String, N>{
   // 2026-12-06 on the name review); Brazil's "colchonete".
   'mat': ('colchão de ginástica', 'm'),
   'display case': ('vitrina', 'f'),
-  'service counter': ('guiché', 'm'),
+  'service desk': ('guiché', 'm'),
   // The new kinds of the evening of 2026-12-02: agent drafts (TODO 183).
   'cargo pallet': ('palete de carga', 'f'),
   'beach grass': ('erva de duna', 'f'),

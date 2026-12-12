@@ -181,7 +181,7 @@ const Set<String> vintageKeptKinds = <String>{
   'dining table', 'crate', 'barrel', 'reception desk', //
   // The Steam Train's station (GEN-100, 2026-12-12): its ticket counter and
   // the kiosk on its platforms.
-  'sales counter', 'kiosk', //
+  'till counter', 'kiosk', //
 };
 
 /// The Vintage twin of each place of today that has one, by the base's id:

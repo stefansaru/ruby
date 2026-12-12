@@ -115,7 +115,7 @@ kind c sit stool
 kind a sit armchair
 kind t block small table
 kind l block long table
-kind q behind sales counter''';
+kind q behind till counter''';
 
 const String _first = '''
 Kq. Kc. K.. G..
@@ -312,7 +312,7 @@ String formOf(CaseDef c, Clue clue) {
 
 /// Every square test, on the kinds and areas of the catalogue's case:
 /// stool (0) and armchair (1) can be stood on, small table (2) and long table
-/// (3) block, and one stands behind the sales counter (4, GEN-099).
+/// (3) block, and one stands behind the till counter (4, GEN-099).
 List<CellTest> catalogueTests({required bool two}) => <CellTest>[
   const InArea(<int>{0}),
   const InArea(<int>{1, 2}),

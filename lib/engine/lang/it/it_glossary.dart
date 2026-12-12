@@ -20,10 +20,13 @@ itGlossary = <String, (String, String)>{
         "una riga non c'è mai più di {un}, e nemmeno in una colonna.",
   ),
   'in': (
-    'In (nel, nella)',
+    // "In / a" (2026-12-12, after the owner's English "In / at"): "al
+    // Binario 2" opens this card; "In (nel, nella)" until then.
+    'In / a',
     '**In** una zona vuol dire in una qualsiasi casella di quella zona. I '
         'muri spessi mostrano dove finisce la zona. Il nome è scritto su '
-        "un'etichetta.",
+        "un'etichetta. Per alcune zone si dice **a** o **su**: al Binario 2, "
+        'sul Ponte. Il senso è lo stesso.',
   ),
   'on': (
     'Su (sul, sulla)',
