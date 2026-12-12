@@ -1963,3 +1963,8 @@ in docs/History.md). Every item named here says what is left.
     (scarab, owl) the artefact changes; **everything at once** (all critters and scene
     animations). The rest as the draft recommends (no mouse, rat, fish or cat critters in Cats;
     critters hide in the rain).
+- Owner 2026-12-12: "when there are more than one type of countertop, we should specify e.g. bar
+  countertop, kitchen countertop." Every counter already has its qualifier; two weak spots
+  ruled (Set A): corner counter -> kitchen corner counter; sales counter -> till counter;
+  service counter -> service desk; serving counter -> canteen counter; shop counter stays. In
+  every language (agent drafts), the art and prompts renamed with them.
