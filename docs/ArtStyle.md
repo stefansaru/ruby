@@ -379,7 +379,9 @@ taken). A one-square tall thing there is drawn smaller to fit its square and the
 where a standing object of the other room stands just beyond that wall (not a flat one, a
 rug), the drawing stops under the wall, which then stays whole between the two (on Easy 1 the
 Hall's wardrobe covered the wall up to the Kitchen's worktop and they read as one cabinet).
-`mayRise`, `riseOverWall`, `wallKeptClear` (`lib/widgets/board_objects.dart`),
+A long thing whose top row keeps one wall clear so keeps every wall of that row (the second
+gameplay audit, 2026-12-13: on Cats Easy 2 the long table rose over the Yard's wall on one
+square and stopped under it on the next, a step in its top). `mayRise`, `riseOverWall`, `wallKeptClear` (`lib/widgets/board_objects.dart`),
 `test/widgets/wall_order_test.dart`; before and after in output/scratch/more59/.
 
 ## 10. No shadow in a drawing; the game's shadow, shaped and lit

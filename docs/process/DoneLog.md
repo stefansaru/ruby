@@ -3347,3 +3347,16 @@ Owner, 2026-12-12 night, TODO "Filters and Recent", with the answers to the mult
   ones kept; a soft shadow under walkers, the frog and the snail, a faint one under a sitting
   flier (`critterShadow`). Tests in `test/widgets/critters_test.dart` (every case with a hedge
   and a tree, all modes; the shadows). docs/features/BoardLife.md 14.
+## The second gameplay audit and its safe fixes (2026-12-13, night, worktree agent)
+
+- **Audit**: about an hour of play on the emulator (release APK of f11bf34d): the five doors,
+  each mode's lists and filter sheet (Hide grids on and off), the Book page and its filter,
+  Recent after cases in three modes, cases solved in every mode from Easy to Very hard, hints,
+  X mode, undo, restart, long presses, the glossary (behind, In / on / at, water), the menu
+  (Heads/Letters, Romanian, Polish, English UK), a lesson, a random case, landscape. No crash.
+  Report and questions: `output/audit_2026-12-13/report.md`; pictures `shots/`, `render/`.
+- **Fixed**: the east train noses (back to the hand-drawn ones; docs/Art.md 17); the kitchen
+  corner counter's se and sw turns recoloured to the ne turn's browns; a kind's own top laid
+  once a table (no two tills, bells or papers); a long thing at the top of its room stops under
+  the wall on every square of its top row once one is kept clear (docs/ArtStyle.md 9). Tests:
+  `train_nose_art_test`, `corner_counter_look_test`, `kind_tops_once_test`, `wall_order_test`.

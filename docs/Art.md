@@ -5489,3 +5489,26 @@ and the round 7 minor fixes (`sprites/pixellab/minor_fixes.md`). The drafts were
 - **The critters** (owner, 2026-12-12 23:38, input/bird_hover.png: "Bird seems to hover above
   that bush"): no critter on an object nor on the square just above one, and a soft shadow
   under the walking ones (docs/features/BoardLife.md 14).
+
+## 17. Fixes of the second gameplay audit (2026-12-13; DRAFTS, awaiting the owner on the phone)
+
+The emulator audit of main at f11bf34d (`output/audit_2026-12-13/report.md`, pictures in its
+`shots/` and `render/`) found three art faults that needed no new drawing:
+
+- **The east train noses** (`wide/train_nose_e.png`, `storybook/`, `vintage/`): the install of
+  section 16 laid PixelLab's "east" drafts, which show a nose seen from the front with its
+  windscreen at the bottom; on a train lying across (Detective Very hard 55) the nose pointed
+  down the board, away from its track. The hand-drawn east noses of 12.76 are back (their
+  outline the west ones' mirrored, `test/widgets/train_nose_art_test.dart`), `sizes.json` with
+  them; the six drafts' .md now say `matches_name: no`, so `install_art.py` keeps them out.
+  A nose drawn heading east in the PixelLab style is a question for the owner (report Q5).
+- **The kitchen corner counter, first look** (`wide/kitchen_corner_counter_{se1,sw1}[_blank]`):
+  navy cabinets and a green-grey top beside the ne and nw turns' brown cabinets and grey top;
+  a Bakery held one of each. Recoloured by lightness onto ne1's ramp (an agent's script, no
+  AI); the old ones in `sprites/pixellab/replaced/*_r8.png`;
+  `test/widgets/corner_counter_look_test.dart`. Not touched: their round basin (ne has a steel
+  sink) and the second look, whose se and sw cabinets are a lighter orange wood than ne's.
+- **The tops** (code, `BoardObjects._topRects`): a kind's own top (`kindTops`: the till, the
+  bell, the screen, the papers) is laid once a table; two tills, two bells or two papers on
+  one counter are gone, a part with no other top that fits stays bare
+  (`test/widgets/kind_tops_once_test.dart`).
