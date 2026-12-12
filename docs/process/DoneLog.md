@@ -2903,3 +2903,19 @@ counters.
   `case_screen.dart` (`statement_list.dart`, `lesson_spots.dart`). Tests
   `test/engine/hint_pictures_test.dart` (GEN-052), `test/screens/hint_pictures_test.dart`
   (APP-GAM-006, APP-UX-027); pictures in `output/scratch/more42/`. No pack changed.
+
+## The AI cross-review of every language (2026-12-12; TODO 142 and 235, batches 4 and 11)
+
+- **What** (owner, batch 4: "an AI cross-review": ChatGPT and Gemini review every
+  language against each other, what both agree on applied; batch 11: the alike object
+  names folded into it): every language's export (`output/translation/review_20261212/`,
+  the prompts of `tool/write_review.dart prompts` with a brief for an independent review)
+  sent to both, text only; answers in `output/translation/ai/r1212_*`. Applied only what
+  both proposed for the same string in the same direction: de 12 strings, es 7, fr 7,
+  it 10, pl 10, pt-BR 9, pt-PT 9, ro 7, en-US none; renamed where both found two object
+  names alike and chose one name: es cat bed and sleigh, fr cat bed, pl bin, swing, sledge
+  and feed bin, pt-BR hedge and sleigh, ro bin and small bookshelf. Two fixes for every
+  language: the ocean liner's Cabin (`Words.placed` falls back from a Vintage copy to its
+  base place) and the catalogue's "table" (now "small table"). Rows that undo an owner's
+  ruling were held back and listed. docs/features/Translation.md, "AI cross-review
+  2026-12-12"; `output/translation/ai/r1212_applied.md`.

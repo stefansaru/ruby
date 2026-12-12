@@ -594,8 +594,16 @@ abstract class WordingBase extends Wording {
   /// ship, and one word for both is wrong in one of them. The general
   /// entry stays: it is what a name without a place gets, and what
   /// [Wording.knows] looks for.
+  ///
+  /// A Vintage copy ("ship_vintage", GEN-095) says its rooms as its base
+  /// place does (AI cross-review, 2026-12-12: the ocean liner's Cabin was
+  /// a forest hut in every language, since only "ship|Cabin" was written).
   T? placed<T>(Map<String, T> table, String key, String? place) =>
-      (place == null ? null : table['$place|$key']) ?? table[key];
+      (place == null ? null : table['$place|$key']) ??
+      (place != null && place.endsWith('_vintage')
+          ? table['${place.substring(0, place.length - 8)}|$key']
+          : null) ??
+      table[key];
 
   // ---- sorting -------------------------------------------------------
 

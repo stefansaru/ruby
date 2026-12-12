@@ -98,35 +98,22 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
   // "Esstisch", "Läufer"), so they are not alike.
   'de': <String>{'fallen tree / tree'},
   'fr': <String>{
-    'basket / cat bed',
     'cat tree / tree',
     'fallen tree / tree',
     'sledge / toboggan',
     // The toy rack, the owner's word (2026-12-06, TODO 261: "Allow, as in Romanian").
     'drying rack / shelf',
   },
+  // The pairs renamed on 2026-12-12, where ChatGPT and Gemini both found
+  // them alike and chose one name (AI cross-review, TODO 235): French cat
+  // bed, Polish bin, swing, sledge and feed bin, Brazilian hedge and
+  // sleigh, Romanian bin and small bookshelf, Spanish cat bed and sleigh.
   'pl': <String>{
-    'ball basket / bin',
-    'crate / feed bin',
     'fallen tree / tree',
-    // The toboggan "drewniane sanki" since 2026-12-06 (owner's ruling on
-    // the name review: "tobogan" reads as a slide); the review keeps the
-    // pair with this list, as French "luge en bois" and Spanish "trineo de
-    // madera".
-    'sledge / toboggan',
-    'seesaw / swing',
     // The toy rack, the owner's word (2026-12-06, TODO 261: "Allow, as in Romanian").
     'drying rack / shelf',
   },
-  'pt-BR': <String>{
-    'beach grass / dune',
-    'fallen tree / tree',
-    'fence / hedge',
-    'plant / vase',
-    // The toboggan "trenó de madeira" since 2026-12-06 (owner's ruling on
-    // the name review: "tobogã" is a slide in Brazil), as Spanish.
-    'sleigh / toboggan',
-  },
+  'pt-BR': <String>{'beach grass / dune', 'fallen tree / tree', 'plant / vase'},
   'pt-PT': <String>{
     'beach grass / dune',
     'bin / crate',
@@ -135,8 +122,6 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
     'sleigh / toboggan',
   },
   'ro': <String>{
-    'basket / bin',
-    'bookshelf / shelf',
     'cat tree / tree',
     'crate / feed bin',
     'fallen tree / tree',
@@ -148,13 +133,10 @@ const Map<String, Set<String>> waitingForTheOwner = <String, Set<String>>{
   },
   'es': <String>{
     'beach grass / dune',
-    'bed / cat bed',
     // 'cardboard box / crate' left on 2026-12-08: the crate is "cajón de
     // madera" (a tester's question, decided under the owner's permission).
     'cat tree / tree',
     'fallen tree / tree',
-    'sledge / sleigh',
-    'sleigh / toboggan',
     // The toy rack, the owner's word (2026-12-06, TODO 261: "Allow, as in Romanian").
     'drying rack / shelf',
   },

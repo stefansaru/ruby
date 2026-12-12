@@ -157,7 +157,7 @@ const Map<String, String> ptptLessons = <String, String>{
       '{B:S} estava ao lado de uma vaca: à esquerda, acima ou à direita dela. O quadrado acima dela está riscado, mas toca nele na mesma.',
   '{B} and {A} now share row 3. That cannot be: {B} turns red, the wrong square.':
   // ChatGPT review, 2026-12-07: no comma splice (as Brazil).
-      '{B:S} e {A} estão agora na linha 3. Isso não pode ser. {B} fica vermelh{B:e} porque está no quadrado errado.',
+      '{B:S} e {A} estão agora na linha 3. Isso não pode ser. {B:S} fica vermelh{B:e} porque está no quadrado errado.',
   'Tap {B} to lift {B:him} off.':
       'Toca {B:em} para {B:pron} tirar de lá.',
   'A tip for later':
@@ -307,7 +307,7 @@ const Map<String, String> ptptLessons = <String, String>{
   // ---- lesson-12 ----
   'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**, and {V} was next to nobody.':
   // Owner, 2026-12-08 (the en-US book review): the rule names the find.
-      'Um caso pode ter uma regra própria, mostrada por cima das afirmações. Aqui, nenhum par de {ones} estava em quadrados vizinhos, **nem na diagonal**, e {V} não estava ao lado de ninguém.',
+      'Um caso pode ter uma regra própria, mostrada por cima das afirmações. Aqui, nenhum par de {ones} estava em quadrados vizinhos, **nem na diagonal**, e {V} não tinha ninguém num quadrado vizinho.',
   '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Shop has one square there.':
       '{D:S} estava exatamente 1 coluna à direita {A:de}. Então {A} está num canto da coluna 1, não da coluna 5, e {D} está na coluna 2. A Loja tem um quadrado ali.',
   'Tap {sq:B4}.':

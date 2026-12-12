@@ -580,7 +580,7 @@ const Map<String, String> ptbrLessons = <String, String>{
   'A case can have a rule of its own, shown above the statements. Here no two {ones} were next to each other, **not even diagonally**, and {V} was next to nobody.':
   // Owner, 2026-12-08 (the en-US book review): the rule names the find.
   // ChatGPT review, 2026-12-07: English's {ones} restored.
-      'Um caso pode ter uma regra própria, mostrada acima das afirmações. Aqui, nenhum par de {ones} estava em quadrados vizinhos, **nem na diagonal**, e {V} não estava ao lado de ninguém.',
+      'Um caso pode ter uma regra própria, mostrada acima das afirmações. Aqui, nenhum par de {ones} estava em quadrados vizinhos, **nem na diagonal**, e {V} não estava em um quadrado vizinho de ninguém.',
   '{D} and {A}':
       '{D:S} e {A}',
   '{D} was exactly 1 column to the right of {A}. So {A} is in a corner of column 1, not of column 5, and {D} is in column 2. The Shop has one square there.':

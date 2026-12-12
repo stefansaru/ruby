@@ -450,7 +450,9 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   'drying rack': FrNoun('étagère à jouets', _f),
   'snow bank': FrNoun('congère', _f),
   'food bowl': FrNoun('gamelle', _f),
-  'cat bed': FrNoun('panier pour chat', _m),
+  // AI cross-review 2026-12-12 (TODO 235): both models found the old name alike
+  // ("panier pour chat" held the basket's "panier").
+  'cat bed': FrNoun('couffin pour chat', _m),
   'scratching post': FrNoun('griffoir', _m),
   'cardboard box': FrNoun('carton', _m),
   'cat tunnel': FrNoun('tunnel pour chat', _m),

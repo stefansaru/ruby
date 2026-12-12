@@ -654,6 +654,10 @@ differentWords = <String, Map<String, String>>{
         'campo (field) and campaña (campaign, in tienda de campaña): two words',
     'farm_cat|Field / bed': '"campo" and "cama": two words',
     'farm_cat|Field / cat bed': '"campo" and "cama": two words',
+    // The sleigh "trineo grande" since the AI cross-review of 2026-12-12
+    // (TODO 235).
+    'wintercity|Department Store / sleigh':
+        '"gran" (a department store) and "grande" (big): a shop and a size',
     'farm_cat|Yard / duck': '"patio" and "pato": two words',
     'farm|Field / bed': '"campo" and "cama": two words',
     'farm|Yard / duck': '"patio" and "pato": two words',

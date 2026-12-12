@@ -435,7 +435,7 @@ mixin FrUi on WordingBase, FrCommon {
       'Ce code contient une faute de frappe. Vérifiez chaque chiffre.';
   @override
   String get bookCodeUnknown =>
-      "Aucune enquête des livres n'a ce code. Vérifiez le code ou "
+      'Aucune enquête des livres n’a ce code. Vérifiez le code ou '
       'mettez le jeu à jour.';
   @override
   String get bookCodeNotDigit =>
@@ -451,7 +451,7 @@ mixin FrUi on WordingBase, FrCommon {
   String get bookMarkButton => 'Dans le livre imprimé';
   @override
   String bookMarkBody(int volume, int edition, int number) =>
-      'Ce niveau figure dans le livre imprimé : ${bookVolume(volume)}, '
+      'Cette enquête figure dans le livre imprimé : ${bookVolume(volume)}, '
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Pour en savoir plus, rendez-vous sur notre site.';
 

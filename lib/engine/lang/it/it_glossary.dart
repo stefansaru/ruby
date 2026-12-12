@@ -324,9 +324,9 @@ mixin ItGlossary on WordingBase {
     return itGlossary[id]!.$2
         // The find as a thing (the Grid card, item 310, 2026-12-11).
         .replaceAll('{thing}', switch (mode) {
-          Mode.detective => "l'oggetto smarrito",
-          Mode.cat => "l'oggetto nascosto",
-          Mode.christmas => "l'oggetto smarrito",
+          Mode.detective => 'ciò che è stato perso',
+          Mode.cat => 'ciò che è nascosto',
+          Mode.christmas => 'ciò che è stato perso',
         })
         .replaceAll('{V}', v)
         .replaceAll('{TheV}', capital(v))

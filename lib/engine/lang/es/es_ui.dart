@@ -386,7 +386,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   String get bookMarkButton => 'En el libro impreso';
   @override
   String bookMarkBody(int volume, int edition, int number) =>
-      'Este nivel está en el libro impreso: ${bookVolume(volume)}, '
+      'Este caso está en el libro impreso: ${bookVolume(volume)}, '
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Descubre más en nuestra web.';
 
@@ -395,7 +395,7 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get bookNotInBook => 'Este caso no está en ningún libro impreso.';
   @override
-  String get bookPlayFromBook => 'Jugar una cuadrícula de un libro';
+  String get bookPlayFromBook => 'Jugar un tablero de un libro';
   @override
   String get bookQuitAsk => '¿Salir del caso actual?';
   @override

@@ -787,7 +787,9 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
       : personName(p);
 
   /// "Nenhuma pessoa estava em um quadrado vizinho do de outra, **nem na
-  /// diagonal**, e a carteira não estava ao lado de ninguém." The same
+  /// diagonal**, e a carteira não estava em um quadrado vizinho do de
+  /// ninguém." ("ao lado de ninguém", the word of "beside", until the AI
+  /// cross-review of 2026-12-12.) The same
   /// words in the rule and in a hint ([full] adds "nem na diagonal").
   /// "vizinho de", the standard form in Portugal and Brazil (Gemini +
   /// ChatGPT final, 2026-12-07, open rows; "vizinho ao de outro" until
@@ -802,6 +804,6 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
     return '${fem ? 'Nenhuma' : 'Nenhum'} $who estava ${emUm(_quadrado)} '
         'quadrado vizinho do de $outro'
         '${full ? ', **nem na diagonal**' : ''}, e $thing não $estava '
-        'ao lado de ninguém.';
+        '${emUm(_quadrado)} quadrado vizinho do de ninguém.';
   }
 }

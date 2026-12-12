@@ -414,7 +414,7 @@ const Map<String, String> esLessons = <String, String>{
   'Some {ones} wear a hat or glasses. You see it on their portrait and on their card. It only matters when a statement talks about it.':
       '{ones:Algunos} llevan sombrero o gafas. Se ve en su retrato y en su tarjeta. Solo importa cuando una declaración habla de ello.',
   'Statements about everyone':
-      'Declaración general',
+      'Declaraciones generales',
   'Nobody says these statements, and they are always true. They are about everyone in the case together, not about one {one}.':
       'Nadie dice estas declaraciones, y siempre son verdad. Hablan de todos los del caso a la vez, no de {one:un} en concreto.',
   'Everyone with glasses':

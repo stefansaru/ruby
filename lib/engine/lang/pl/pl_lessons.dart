@@ -511,7 +511,7 @@ const Map<String, String> plLessons = <String, String>{
       'Z dokładnie 2 stron',
   // owner, 2026-12-06 (review walkthrough): the English changed.
   '{C} had a bin on **exactly 2 sides**: two of the four squares above, below, left and right of that square hold a bin, in the [[samearea|same area]]. Only one square has a bin above and a bin below.':
-      '{C} {C:mial} kosz **z dokładnie 2 stron**: na dwóch z czterech pól nad tym polem, pod nim, z lewej i z prawej jest kosz, w [[samearea|tym samym obszarze]]. Tylko jedno pole ma kosz nad sobą i kosz pod sobą.',
+      '{C} {C:mial} śmietnik **z dokładnie 2 stron**: na dwóch z czterech pól nad tym polem, pod nim, z lewej i z prawej jest śmietnik, w [[samearea|tym samym obszarze]]. Tylko jedno pole ma śmietnik nad sobą i śmietnik pod sobą.',
   'Tap {sq:E2}.':
       'Dotknij pola {sq:E2}.',
   'Seeing':
@@ -522,7 +522,7 @@ const Map<String, String> plLessons = <String, String>{
   'What stops the view':
       'Co zasłania widok',
   'A wall stops the view, unless it has a window or an open door there. Any object stops it too: from these two squares, a wall or a bin hides the street lamp. {Ones} do not.':
-      'Ściana zasłania widok, chyba że właśnie tam ma okno albo otwarte drzwi. Każdy obiekt też go zasłania: z tych dwóch pól lampę uliczną zasłania ściana albo kosz. {Ones} nie zasłaniają widoku.',
+      'Ściana zasłania widok, chyba że właśnie tam ma okno albo otwarte drzwi. Każdy obiekt też go zasłania: z tych dwóch pól lampę uliczną zasłania ściana albo śmietnik. {Ones} nie zasłaniają widoku.',
   'Where {A} was':
       'Gdzie {A:byl} {A}',
   '{B} was in a column to the **left** of {A}. Nothing is left of column 1, so {A} is in column 3.':
@@ -593,7 +593,7 @@ const Map<String, String> plLessons = <String, String>{
   'Beside a flower bush, in row 2.':
       'Obok krzewu z kwiatami, w rzędzie 2.',
   'Which one is the lie?':
-      'Które to kłamstwo?',
+      'Która wypowiedź to kłamstwo?',
   "The stools: one is in {C}'s row and the other in {B}'s row. {A} was on neither. So 'on a stool' is the lie.":
       'Stołki: jeden jest w rzędzie {C:gen}, a drugi w rzędzie {B:gen}. {A} nie {A:byl} na żadnym z nich. Czyli kłamstwem jest wypowiedź o stołku.',
   // owner, 2026-12-06 (review walkthrough): the English changed.
@@ -667,7 +667,7 @@ const Map<String, String> plLessons = <String, String>{
   '{B} was on a two-seat sofa':
       '{B} {B:byl} na kanapie dwuosobowej',
   "One two-seat sofa lies in row 1, the other in column 5. {C}'s column rules out one square of the first, so three squares are left for {B}.":
-      'Jedna kanapa dwuosobowa leży w rzędzie 1, druga w kolumnie 5. Kolumna {C:gen} wyklucza jedno pole pierwszej, więc dla {B:gen} zostają trzy pola.',
+      'Jedna kanapa dwuosobowa stoi w rzędzie 1, druga w kolumnie 5. Kolumna {C:gen} wyklucza jedno pole pierwszej, więc dla {B:gen} zostają trzy pola.',
   'One square lines up with all':
       'Pole w linii ze wszystkimi',
   // ChatGPT + Gemini (second opinion), 2026-12-06: not "w jednej linii", which can read as a diagonal.

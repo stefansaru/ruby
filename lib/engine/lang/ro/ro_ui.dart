@@ -419,9 +419,9 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   String get bookMarkButton => 'În cartea tipărită';
   @override
   String bookMarkBody(int volume, int edition, int number) =>
-      'Acest nivel se află în cartea tipărită: ${bookVolume(volume)}, '
+      'Acest caz se află în cartea tipărită: ${bookVolume(volume)}, '
       '${bookEdition(edition)}, ${bookCase(number)}. '
-      'Aflați mai multe pe site-ul nostru.';
+      'Află mai multe pe site-ul nostru.';
 
   // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
   // Agent draft, 2026-12-11, read by nobody (TODO 142).

@@ -82,7 +82,14 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     'ławkach ogrodowych',
   ),
   'bicycle': Thing(G.pn, 'rowery', 'rowerów', 'rowery', null, 'rowerach'),
-  'bin': Thing(G.pn, 'kosze', 'koszy', 'kosze', null, 'koszach'),
+  'bin': Thing(
+    G.pn,
+    'śmietniki',
+    'śmietników',
+    'śmietniki',
+    null,
+    'śmietnikach',
+  ),
   'blackboard': Thing(G.pn, 'tablice', 'tablic', 'tablice', null, 'tablicach'),
   'boat': Thing(G.pn, 'łódki', 'łódek', 'łódki', null, 'łódkach'),
   'bookcase': Thing(
@@ -500,7 +507,14 @@ const Map<String, Thing> plPlurals = <String, Thing>{
     null,
     'dmuchanych kołach',
   ),
-  'swing': Thing(G.pn, 'huśtawki', 'huśtawek', 'huśtawki', null, 'huśtawkach'),
+  'swing': Thing(
+    G.pn,
+    'huśtawki wiszące',
+    'huśtawek wiszących',
+    'huśtawki wiszące',
+    null,
+    'huśtawkach wiszących',
+  ),
   // agent draft 2026-12-11 (owner: no vague object names)
   'small table': Thing(
     G.pn,
@@ -795,7 +809,9 @@ const Map<String, Thing> plObjects = <String, Thing>{
   ),
   'apple tree': Thing(G.f, 'jabłoń', 'jabłoni', 'jabłoń', 'na', 'jabłoni'),
   'crate': Thing(G.f, 'skrzynia', 'skrzyni', 'skrzynię', 'na', 'skrzyni'),
-  'bin': Thing(G.m, 'kosz', 'kosza', 'kosz'),
+  // AI cross-review 2026-12-12 (TODO 235): both models found the old name alike
+  // ("kosz" in "kosz na piłki").
+  'bin': Thing(G.m, 'śmietnik', 'śmietnika', 'śmietnik'),
   'paint pot': Thing(G.f, 'puszka farby', 'puszki farby', 'puszkę farby'),
   'towel': Thing(G.m, 'ręcznik', 'ręcznika', 'ręcznik', 'na', 'ręczniku'),
   'boat': Thing(G.f, 'łódka', 'łódki', 'łódkę', 'w', 'łódce'),
@@ -1306,11 +1322,13 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'ladzie recepcyjnej',
   ),
+  // AI cross-review 2026-12-12 (TODO 235): both models found the old name
+  // alike ("skrzynia" in "skrzynia z paszą") and both proposed this one.
   'feed bin': Thing(
-    G.f,
-    'skrzynia z paszą',
-    'skrzyni z paszą',
-    'skrzynię z paszą',
+    G.m,
+    'pojemnik na paszę',
+    'pojemnika na paszę',
+    'pojemnik na paszę',
   ),
   // A wooden toboggan: a Polish child reads "tobogan" as a slide, and the
   // Winter Park has the slide too (owner's ruling of 2026-12-06 on the
@@ -1391,7 +1409,16 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'trampolinie',
   ),
   'fountain': Thing(G.f, 'fontanna', 'fontanny', 'fontannę'),
-  'swing': Thing(G.f, 'huśtawka', 'huśtawki', 'huśtawkę', 'na', 'huśtawce'),
+  // AI cross-review 2026-12-12 (TODO 235): both models found the old name alike
+  // ("huśtawka" in "huśtawka wagowa").
+  'swing': Thing(
+    G.f,
+    'huśtawka wisząca',
+    'huśtawki wiszącej',
+    'huśtawkę wiszącą',
+    'na',
+    'huśtawce wiszącej',
+  ),
   'slide': Thing(
     G.f,
     'zjeżdżalnia',
@@ -1426,7 +1453,16 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'candle': Thing(G.f, 'świeca', 'świecy', 'świecę'),
   // "sanie" and "sanki" are only ever plural.
   'sleigh': Thing(G.pn, 'sanie', 'sań', 'sanie', 'w', 'saniach'),
-  'sledge': Thing(G.pn, 'sanki', 'sanek', 'sanki', 'na', 'sankach'),
+  // AI cross-review 2026-12-12 (TODO 235): both models found the old name alike
+  // ("sanki" in "drewniane sanki").
+  'sledge': Thing(
+    G.pn,
+    'sanki z płozami',
+    'sanek z płozami',
+    'sanki z płozami',
+    'na',
+    'sankach z płozami',
+  ),
   'workbench': Thing(
     G.m,
     'stół warsztatowy',

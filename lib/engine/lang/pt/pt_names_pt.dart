@@ -36,6 +36,7 @@ const Map<String, N> ptPlurals = <String, N>{
   'waterfall': ('cascatas', 'fp'),
   'fountain': ('fontes', 'fp'),
   'hedge': ('sebes', 'fp'),
+  'sleigh': ('trenós', 'mp'),
   'street lamp': ('candeeiros de rua', 'mp'),
   // The lamps indoors (TODO 328, night of 2026-12-10): agent drafts.
   'floor lamp': ('candeeiros de pé', 'mp'),
@@ -54,7 +55,7 @@ const Map<String, N> ptPlurals = <String, N>{
   // The kinds the Steam Train and the Grand Hotel bring to Cats mode
   // (2026-12-11; agent draft, TODO 142).
   'pool table': ('mesas de bilhar', 'fp'),
-  'lane rope': ('separadores de raia', 'mp'),
+  'lane rope': ('separadores de pista', 'mp'),
   'reception desk': ('balcões de receção', 'mp'),
 };
 
@@ -72,6 +73,9 @@ const Map<String, N> ptObjects = <String, N>{
   'washstand': ('lavatório de pé', 'm'),
   // ChatGPT + Gemini review, 2026-12-06: 23 letters for about 22; Brazil's "balcão de expresso" ("balcão de café" would share "café" with the coffee sacks).
   'hedge': ('sebe', 'f'),
+  // Portugal keeps "trenó" (AI cross-review 2026-12-12: Brazil's is
+  // "carruagem de neve"; for Portugal the two models chose no common name).
+  'sleigh': ('trenó', 'm'),
   'wardrobe': ('roupeiro', 'm'),
   'clothes rack': ('bengaleiro', 'm'),
   'corner desk': ('secretária de canto', 'f'),
@@ -118,7 +122,7 @@ const Map<String, N> ptObjects = <String, N>{
   // ChatGPT + Gemini (second opinion), 2026-12-06: the pool's word;
   // "corda de pista" was a calque. "raia", not "pista", Portugal's word
   // for a hint (ChatGPT review, 2026-12-07).
-  'lane rope': ('separador de raia', 'm'),
+  'lane rope': ('separador de pista', 'm'),
   'bus': ('autocarro', 'm'),
   'trough': ('manjedoura', 'f'),
   // Gemini + ChatGPT (second opinion), 2026-12-06: "quadro" alone is also

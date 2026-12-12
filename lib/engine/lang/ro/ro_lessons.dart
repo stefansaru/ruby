@@ -531,7 +531,7 @@ const Map<String, String> roLessons = <String, String>{
       'Pe exact 2 laturi',
   // owner, 2026-12-06 (review walkthrough): the English changed.
   '{C} had a bin on **exactly 2 sides**: two of the four squares above, below, left and right of that square hold a bin, in the [[samearea|same area]]. Only one square has a bin above and a bin below.':
-      '{C} avea câte un coș de gunoi pe **exact 2 laturi**: pe două dintre cele patru căsuțe de deasupra, de dedesubt, din stânga și din dreapta acelei căsuțe este câte un coș de gunoi, în [[samearea|aceeași zonă]]. O singură căsuță are un coș de gunoi deasupra și un coș de gunoi dedesubt.',
+      '{C} avea câte o pubelă pe **exact 2 laturi**: pe două dintre cele patru căsuțe de deasupra, de dedesubt, din stânga și din dreapta acelei căsuțe este câte o pubelă, în [[samearea|aceeași zonă]]. O singură căsuță are o pubelă deasupra și o pubelă dedesubt.',
   'Tap {sq:E2}.':
       'Atinge căsuța de pe {sq:E2}.',
   'Seeing':
@@ -543,7 +543,7 @@ const Map<String, String> roLessons = <String, String>{
   'What stops the view':
       'Ce oprește privirea',
   'A wall stops the view, unless it has a window or an open door there. Any object stops it too: from these two squares, a wall or a bin hides the street lamp. {Ones} do not.':
-      'Un perete oprește privirea, dacă nu are acolo o fereastră sau o ușă deschisă. Și orice obiect o oprește: de pe aceste două căsuțe, un perete sau un coș de gunoi ascunde lampa stradală. {Ones:le} nu o opresc.',
+      'Un perete oprește privirea, dacă nu are acolo o fereastră sau o ușă deschisă. Și orice obiect o oprește: de pe aceste două căsuțe, un perete sau o pubelă ascunde lampa stradală. {Ones:le} nu o opresc.',
   'Where {A} was':
       'Unde era {A}',
   // "Mai la stânga decât", with no "pe o coloană" (owner, 2026-12-03,
@@ -621,7 +621,7 @@ const Map<String, String> roLessons = <String, String>{
   "There is only one lie, and it is one of {A}'s. Everything {B} and {C} say is true.":
       'Este o singură minciună și este una dintre afirmațiile {A:gen}. Tot ce spun {B} și {C} este adevărat.',
   'In the Hall, in a corner of the [[grid|grid]].':
-      'În hol, într-un colț al [[grid|grilei]].',
+      'Pe hol, într-un colț al [[grid|grilei]].',
   'Beside a flower bush, in row 2.':
       'Lângă o tufă cu flori, pe rândul 2.',
   'Which one is the lie?':

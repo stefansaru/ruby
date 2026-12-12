@@ -153,16 +153,16 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'bank teller counter': RoNoun('p', 'ghișee de bancă', 'ghișeele de bancă'),
   'bathtub': RoNoun('p', 'căzi', 'căzile'),
   'beach ball': RoNoun('p', 'mingi de plajă', 'mingile de plajă'),
-  'beach grass': RoNoun('f', 'iarbă de dune', 'iarba de dune'),
+  'beach grass': RoNoun('p', 'smocuri de iarbă de dune', 'smocurile de iarbă de dune'),
   'bed': RoNoun('p', 'paturi', 'paturile'),
   // agent draft 2026-12-11 (owner: no vague object names)
   'garden bench': RoNoun('p', 'bănci de grădină', 'băncile de grădină'),
   'bicycle': RoNoun('p', 'biciclete', 'bicicletele'),
-  'bin': RoNoun('p', 'coșuri de gunoi', 'coșurile de gunoi'),
+  'bin': RoNoun('p', 'pubele', 'pubelele'),
   'blackboard': RoNoun('p', 'table', 'tablele'),
   'boat': RoNoun('p', 'bărci', 'bărcile'),
   'bookcase': RoNoun('p', 'biblioteci înalte', 'bibliotecile înalte'),
-  'bookshelf': RoNoun('p', 'rafturi mici de cărți', 'rafturile mici de cărți'),
+  'bookshelf': RoNoun('p', 'etajere mici de cărți', 'etajerele mici de cărți'),
   'bread oven': RoNoun('p', 'cuptoare de pâine', 'cuptoarele de pâine'),
   'bread rack': RoNoun('p', 'rafturi de pâine', 'rafturile de pâine'),
   'bunk berth': RoNoun('p', 'paturi suprapuse', 'paturile suprapuse'),
@@ -322,7 +322,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'flower bush': RoNoun('f', 'tufă cu flori', 'tufa cu flori'),
   'apple tree': RoNoun('m', 'măr', 'mărul'),
   'crate': RoNoun('f', 'ladă', 'lada'),
-  'bin': RoNoun('n', 'coș de gunoi', 'coșul de gunoi'),
+  // AI cross-review 2026-12-12 (TODO 235): both models found the old name alike
+  // ("coș" in "coș de gunoi", beside the basket).
+  'bin': RoNoun('f', 'pubelă', 'pubela'),
   'paint pot': RoNoun('f', 'cutie de vopsea', 'cutia de vopsea'),
   'towel': RoNoun('n', 'prosop', 'prosopul'),
   'boat': RoNoun('f', 'barcă', 'barca'),
@@ -366,7 +368,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'street lamp': RoNoun('f', 'lampă stradală', 'lampa stradală'),
   'display case': RoNoun('f', 'vitrină', 'vitrina'),
   'service counter': RoNoun('n', 'ghișeu', 'ghișeul'),
-  'bookshelf': RoNoun('n', 'raft mic de cărți', 'raftul mic de cărți'),
+  // AI cross-review 2026-12-12 (TODO 235): both models found the old name alike
+  // ("raft" in "raft mic de cărți").
+  'bookshelf': RoNoun('f', 'etajeră mică de cărți', 'etajera mică de cărți'),
   // Problem 80 (owner, 2026-12-04, "Rename the object"): the Kitchen keeps
   // its name.
   'kitchen worktop': RoNoun('n', 'blat', 'blatul'),
@@ -376,7 +380,7 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   'haystack': RoNoun('f', 'claie de fân', 'claia de fân'),
   'work table': RoNoun('f', 'masă de lucru', 'masa de lucru'),
   'rock pool': RoNoun('n', 'ochi de apă', 'ochiul de apă'),
-  'beach grass': RoNoun('f', 'iarbă de dune', 'iarba de dune'),
+  'beach grass': RoNoun('n', 'smoc de iarbă de dune', 'smocul de iarbă de dune'),
   'lane rope': RoNoun('f', 'frânghie de culoar', 'frânghia de culoar'),
   'ball basket': RoNoun('n', 'coș de mingi', 'coșul de mingi'),
   // The kinds drawn on the night of 2026-12-02, in the packs since

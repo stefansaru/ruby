@@ -306,7 +306,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         // ella." ("sin estar", not "pero no estaba": it reads right
         // after "Ningún hombre" and "Nadie excepto él" too.)
         final line = term('line', row ? 'fila' : 'columna');
-        // "dentro de" / "encima de" (R40, 2026-12-09: "sin estar en ella"
+        // "dentro de" / "sobre" (cross-review 2026-12-12; "encima de" from R40, 2026-12-09: "sin estar en ella"
         // read as the row or the column).
         final notOn = c.canBeOnKind(k) && !neg && !now
             ? ', **sin** estar '
@@ -314,7 +314,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
                       ? 'detrás de'
                       : (esInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode))
                       ? 'dentro de'
-                      : 'encima de'} '
+                      : 'sobre'} '
                   '${_ello(objectOf(c, k))}'
             : '';
         return '$had ${aObject(c, k, denied: neg, bare: true, have: true, plain: neg)} '

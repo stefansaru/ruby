@@ -385,15 +385,15 @@ mixin PtBook on WordingBase, PtNames, PtCommon, PtStory {
     },
     'general' => switch (mode) {
       Mode.detective =>
-        'Uma afirmação no quadro acima dos cartões fala de todos e é '
+        'Uma afirmação no quadro acima das cartas fala de todos e é '
             'sempre verdadeira. Leia a afirmação para saber quem ou o que '
             'entra na contagem.',
       Mode.cat =>
-        'Uma afirmação no quadro acima dos cartões fala de todos e é '
+        'Uma afirmação no quadro acima das cartas fala de todos e é '
             'sempre verdadeira. Leia a afirmação para saber quem ou o que '
             'entra na contagem.',
       Mode.christmas =>
-        'Uma afirmação no quadro acima dos cartões fala de todos e é '
+        'Uma afirmação no quadro acima das cartas fala de todos e é '
             'sempre verdadeira. Leia a afirmação para saber quem ou o que '
             'entra na contagem.',
     },
@@ -681,15 +681,15 @@ String? ptPtBookTermText(String id, Mode mode) => switch (id) {
   },
   'general' => switch (mode) {
     Mode.detective =>
-      'Uma afirmação no quadro por cima dos cartões diz respeito a '
+      'Uma afirmação no quadro por cima das cartas das pessoas diz respeito a '
           'todos e é sempre verdadeira. Lê-a para saber quem ou o que deves '
           'contar.',
     Mode.cat =>
-      'Uma afirmação no quadro por cima dos cartões diz respeito a '
+      'Uma afirmação no quadro por cima das cartas dos gatos diz respeito a '
           'todos e é sempre verdadeira. Lê-a para saber quem ou o que deves '
           'contar.',
     Mode.christmas =>
-      'Uma afirmação no quadro por cima dos cartões diz respeito a '
+      'Uma afirmação no quadro por cima das cartas das personagens diz respeito a '
           'todos e é sempre verdadeira. Lê-a para saber quem ou o que deves '
           'contar.',
   },

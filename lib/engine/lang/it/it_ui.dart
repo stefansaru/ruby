@@ -357,7 +357,7 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   String get bookMarkButton => 'Nel libro stampato';
   @override
   String bookMarkBody(int volume, int edition, int number) =>
-      'Questo livello è nel libro stampato: ${bookVolume(volume)}, '
+      'Questo caso è nel libro stampato: ${bookVolume(volume)}, '
       '${bookEdition(edition)}, ${bookCase(number)}. '
       'Scopri di più sul nostro sito.';
 
