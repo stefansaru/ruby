@@ -27740,7 +27740,7 @@
   },
   "wide/kitchen_corner_counter_se1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); recoloured on 2026-12-13 to the ne turn's brown cabinets and grey top (second gameplay audit; the navy one in replaced/*_r8)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -27756,7 +27756,7 @@
   },
   "wide/kitchen_corner_counter_se1_blank.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); recoloured on 2026-12-13 to the ne turn's brown cabinets and grey top (second gameplay audit; the navy one in replaced/*_r8)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -27804,7 +27804,7 @@
   },
   "wide/kitchen_corner_counter_sw1.png": {
    "how": "pixellab64",
-   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay; recoloured on 2026-12-13 to the ne turn's brown cabinets and grey top (second gameplay audit; the navy one in replaced/*_r8)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -27820,7 +27820,7 @@
   },
   "wide/kitchen_corner_counter_sw1_blank.png": {
    "how": "pixellab64",
-   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay; recoloured on 2026-12-13 to the ne turn's brown cabinets and grey top (second gameplay audit; the navy one in replaced/*_r8)",
    "per_square": 64,
    "rise": 0,
    "size": [
