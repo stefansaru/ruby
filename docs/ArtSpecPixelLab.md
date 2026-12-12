@@ -85,12 +85,15 @@ board; the view picks the board's scale so an art pixel is 1 or 2 screen pixels,
 
 ## 5. Style references (the keystones)
 
-- **First style image: the owner's PixelLab anchor winch** (`input/anchor/`, recovered at its own
-  pixel size as `poc_pixelart/pixellab/style_anchor_native.png`), the owner's choice of
-  2026-12-12.
-- Then **four keystones**, one per material family, generated first and approved by the owner:
-  a wooden piece of furniture, a counter with glass, a plant, a metal machine. From then on every
-  call passes the anchor plus the keystones as `style_images` (up to 4 at canvases up to 170 px).
+- **The style example is the front-on test sheet** (`poc_pixelart/pixellab/front/frame_0..15.png`,
+  sheet `front_sheet.png`): owner, 2026-12-12, "please use the front_sheet as a style example,
+  it's absolutely wonderful". It replaces the anchor winch as the first style reference (the
+  anchor is a corner view). Every object call passes four of its drawings as `style_images`
+  (the wardrobe, bookcase, flower bush and armchair: wood, a full front, foliage, fabric), or its
+  prompt's wording where a tool takes no style image; the round rug is not used (it is to be
+  redrawn, section 4).
+- Further keystones (a counter with glass, a metal machine, a vehicle) are generated first in
+  the same style and approved by the owner before the run.
 - Heads have their own keystones: four approved heads (two women, two men) that every head call
   uses.
 

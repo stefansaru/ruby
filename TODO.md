@@ -1733,3 +1733,5 @@ in docs/History.md). Every item named here says what is left.
   - Owner on the front-on test sheet (poc_pixelart/pixellab/front_sheet.png): "It's beautiful
     like this!! ... the front sheet looks awesome." And for the next generation: the round rug
     in blue and green, not red and cream rings ("it looks like a target").
+  - Owner: "please use the front_sheet as a style example, it's absolutely wonderful." It is
+    now the first style reference (docs/ArtSpecPixelLab.md 5). The owner takes Tier 3.
