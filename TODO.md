@@ -1805,3 +1805,11 @@ in docs/History.md). Every item named here says what is left.
   desk standing blanks look trapezoid; reception_desk_lying_vintage blanks trapezoid and
   crooked; the work table standing blank trapezoid "but acceptable". Asked: can people stand
   behind counters (yes, GEN-099: seven staff counters in Detective and Christmas).
+  - Owner's answers: the serving counter standing: no game tops on it. Redraw the sales counter
+    standing (all variants, at an angle), the long desk standing blanks and the reception desk
+    lying vintage blanks (trapezoid). On standing staff counters: "please show me some examples
+    for these options" (mockups).
+  - Owner, on the mockup sprites/pixellab/preview/counter_behind_options.png: "Across only, like
+    A": the staff counters (shop, sales, bar, bank teller, reception desk, coffee bar) only ever
+    lie across a row, so whoever stands behind shows over the top; their standing drawings are
+    dropped; cases with one standing are made again. (The corner cafe counter keeps its L.)
