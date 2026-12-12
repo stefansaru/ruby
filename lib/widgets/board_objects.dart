@@ -246,9 +246,13 @@ class BoardObjects {
   /// table of its room taking the n-th top of the room's list round and
   /// round (the first preferred) among those drawn. None for a table whose
   /// room's tops are none of them drawn: that table keeps its own drawing.
-  late final Map<int, List<List<ui.Image>>> _tops = () {
+  /// Each place also carries its narrow tops in the same turn
+  /// ([narrowKindTops], [narrowTops], [defaultNarrowTops]), taken where none
+  /// of its own fits its face ([_topRects]; owner, 2026-12-12, "Small items
+  /// for them").
+  late final Map<int, List<(List<ui.Image>, List<ui.Image>)>> _tops = () {
     final art = this.art;
-    final out = <int, List<List<ui.Image>>>{};
+    final out = <int, List<(List<ui.Image>, List<ui.Image>)>>{};
     if (art == null) return out;
     final seen = <int, int>{};
     for (final group in objectsOf(c)) {
@@ -263,6 +267,18 @@ class BoardObjects {
           if (art.top(name, period) case final ui.Image t) t,
       ];
       if (drawn.isEmpty) continue;
+      // Narrow tops for a table standing down the board only (two squares
+      // or more in one column): a one-square table keeps its own tops,
+      // smaller where need be (its plates, the owner's of 2026-12-11).
+      final standing =
+          group.length > 1 &&
+          group.every((int x) => c.cells[x].col == first.col);
+      final narrow = <ui.Image>[
+        if (standing)
+          for (final name
+              in narrowKindTops[kind] ?? narrowTops[room] ?? defaultNarrowTops)
+            if (art.top(name, period) case final ui.Image t) t,
+      ];
       // One a square of a straight table, one on a cornered one's elbow
       // (the second phone review of 2026-12-11: tops at their real size,
       // so a long counter carries one a square).
@@ -274,12 +290,11 @@ class BoardObjects {
       // Each place its own top first, then the room's others in their
       // order: one too wide for the table's face gives way to the next
       // that fits ([_topRects]; the emulator audit of 2026-12-12).
-      out[group.first] = <List<ui.Image>>[
-        for (var i = 0; i < count; i++)
-          <ui.Image>[
-            for (var k = 0; k < drawn.length; k++)
-              drawn[(n + i + k) % drawn.length],
-          ],
+      List<ui.Image> turned(List<ui.Image> all, int i) => <ui.Image>[
+        for (var k = 0; k < all.length; k++) all[(n + i + k) % all.length],
+      ];
+      out[group.first] = <(List<ui.Image>, List<ui.Image>)>[
+        for (var i = 0; i < count; i++) (turned(drawn, i), turned(narrow, i)),
       ];
       seen[first.area] = n + count - 1;
     }
@@ -310,9 +325,15 @@ class BoardObjects {
   ///   so; else, of all of them, each no wider than the part (drawn
   ///   smaller where need be, its art pixel a whole number of device pixels
   ///   fewer, [shrunkPixel], so it stays on the board's pixel grid), the
-  ///   one least hidden (cut, or under a name).
+  ///   one least hidden (cut, or under a name);
+  /// - on a table standing down the board, where none of its tops fits
+  ///   across its part at its own size, the place takes its narrow tops
+  ///   instead, the same way, when one of them fits: drawn at the board's
+  ///   full art pixel, one square, never scaled down (owner, 2026-12-12:
+  ///   "Small items for them"; before, the top was drawn at about half its
+  ///   pixel on such a face).
   List<(ui.Image, Rect)> _topRects(
-    List<List<ui.Image>> tops,
+    List<(List<ui.Image>, List<ui.Image>)> tops,
     ui.Image image,
     Offset centre,
     Size size,
@@ -443,8 +464,12 @@ class BoardObjects {
       // the one least hidden, the first of those alike.
       bool across(ui.Image t) =>
           bodyOf(t).width * sideOf(t) <= shown.width + 0.01;
+      // A place none of whose tops fits across: its narrow ones, if one
+      // of them does.
+      final (own, narrow) = tops[i];
+      final candidates = !own.any(across) && narrow.any(across) ? narrow : own;
       (ui.Image, Rect)? chosen;
-      for (final t in tops[i].where(across)) {
+      for (final t in candidates.where(across)) {
         final (at, hidden) = place(t, sideOf(t));
         if (hidden < 0.001) {
           chosen = (t, at);
@@ -453,7 +478,7 @@ class BoardObjects {
       }
       if (chosen == null) {
         var least = double.infinity;
-        for (final t in tops[i]) {
+        for (final t in candidates) {
           final (at, hidden) = place(t, sizeOf(t));
           if (hidden < least - 0.001) {
             least = hidden;

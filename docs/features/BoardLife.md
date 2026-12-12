@@ -417,10 +417,14 @@ audit of build 309ad73"). Tests: `test/widgets/board_audit_test.dart`,
     device pixels fewer (`shrunkPixel`), so it stays on the device's pixel grid. On Normal 94
     the plates, too wide for the small table, are drawn smaller, below the name; on Normal 10
     the bar's cake gives way to the teapot; on Christmas Easy 5 and Easy 1 the bread basket to
-    the fruit bowl. On a counter lying down the board (Easy 70's worktop and bar) the face is
-    about 10 art pixels wide and every top of its list wider, so they are drawn at about half
-    their pixel: the owner's to rule (a top drawn for a narrow face, or a little overhang
-    allowed), TODO.
+    the fruit bowl.
+  - On a table standing down the board (two squares or more in one column: Easy 70's
+    worktop and bar) the face is about 10 art pixels wide and every top of its list wider:
+    there the place takes the narrow tops instead (owner, 2026-12-12: "Small items for
+    them"; `narrowKindTops`, `narrowTops`, `defaultNarrowTops` in `table_tops.dart`), the
+    same way, drawn one square at the board's full art pixel, never smaller. A one-square
+    table keeps its own tops, smaller where need be (the plates of a cafe table): the
+    agent's choice, the owner asleep, so that the plates asked for on 2026-12-11 stay.
   - The shadows, made once per case, lay the tops without the names: a top stepped down out of
     a name casts its shadow a few pixels higher than it stands.
 - **Snails** (on the gravel path in dry weather, Easy 26; on a blueberry bush, Easy 108):

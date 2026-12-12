@@ -2843,3 +2843,23 @@ counters.
   the renumbering was not committed (book work waits for the app's design; the owner says
   when). Pages of two cases per book and the PDFs in `output/scratch/more39/`; the
   published books were not rebuilt. docs/features/Books.md and BookCodes.md.
+
+## The narrow tops picked by the view (2026-12-12; TODO "The board fixes of the emulator audit")
+
+- **Owner (ruling the audit's question, 2026-12-12):** "Small items for them": a counter
+  standing down the board, whose narrow face no top fits, gets small tops at full pixel
+  size. The eight drawings came with art round 5 (`assets/art/tops/narrow_*.png`).
+- **Built:** `lib/data/table_tops.dart` lists them (`narrowTopNames`) and which a kind or a
+  room carries (`narrowKindTops`, `narrowTops`, `defaultNarrowTops`): a kitchen worktop a
+  cup, a mug, the salt and pepper, a plant; a bar a cup, a mug, a vase; a desk a phone,
+  books, a mug; a reception a phone, a plant, a vase; the reading rooms books, a candle, a
+  mug; else a cup, a vase, a plant. `BoardObjects._topRects` takes them, the same way it
+  takes the others (first that fits and stands clear, out of a name, cut at its squares),
+  only where none of the place's own tops fits across at its own size and the table
+  stands down the board (two squares or more in one column); they are drawn one square at
+  the board's art pixel. A one-square table keeps its own tops (a cafe's plates, drawn a
+  little smaller), a choice left to the owner. 470 standing tables of the Detective packs
+  now carry narrow tops (kitchen worktops 206, bar counters 91, long tables 90, bank
+  counters 52, serving counters 17, reception and long desks 7 each).
+- **Pictures** before and after (Easy 70, Easy 195, Expert 30 and four tutorial cases) in
+  `output/scratch/more44/`; tests `test/widgets/narrow_tops_test.dart`.
