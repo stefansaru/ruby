@@ -4,7 +4,6 @@
 // down what it was asked for.
 import 'dart:io';
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
@@ -295,22 +294,39 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  test('APP-UX-011 effects play on the media stream on Android (heard on a '
-      'phone on vibrate, at the media volume) and as ambient sound on iOS '
-      '(muted by the silent switch)', () {
-    final context = soundContext();
-    expect(context.android.usageType, AndroidUsageType.game);
-    expect(context.android.contentType, AndroidContentType.sonification);
-    // Never the ringtone stream, which vibrate mutes (owner, 2026-12-01).
+  test('APP-UX-011 one engine: on Android its low-latency output (where '
+      'SoLoud leaves the stream on media, heard on a phone on vibrate), on '
+      'an iPhone 48 kHz with a larger buffer, and the "ambient" category '
+      '(muted by the silent switch, mixing with other audio)', () {
+    final android = engineSettingsFor(TargetPlatform.android);
+    expect(android.lowLatency, isTrue);
+    expect(android.sampleRate, 48000);
+    // A period of 1024 frames: 21 ms.
+    expect(android.bufferSize * 1000 ~/ android.sampleRate, 21);
+    final ios = engineSettingsFor(TargetPlatform.iOS);
+    expect(ios, (sampleRate: 48000, bufferSize: 4096, lowLatency: false));
+    // The engine leaves the iPhone's audio session to the app.
+    final delegate = File('ios/Runner/AppDelegate.swift').readAsStringSync();
+    expect(delegate, contains('setCategory(.ambient)'));
+    // Every effect is decoded at start, the effects of every move among
+    // the first.
+    expect(Sounds.warmed, Sfx.values.toSet());
     expect(
-      context.android.usageType,
-      isNot(AndroidUsageType.notificationRingtone),
+      Sounds.warmed.take(13),
+      containsAll(<Sfx>[Sfx.place, Sfx.right, Sfx.wrong]),
     );
-    // The player's music goes on.
-    expect(context.android.audioFocus, AndroidAudioFocus.none);
-    expect(context.iOS.category, AVAudioSessionCategory.ambient);
-    // The effects of every move are got ready at start; all have a name.
-    expect(Sounds.warmed, containsAll(<Sfx>[Sfx.place, Sfx.right, Sfx.wrong]));
+  });
+
+  test('APP-UX-011 the output is kept running while the game is on screen '
+      'and let go when it is hidden', () {
+    expect(SoundEngine.keptAwake, isTrue);
+    Sounds.hide();
+    expect(SoundEngine.keptAwake, isFalse);
+    Sounds.show();
+    expect(SoundEngine.keptAwake, isTrue);
+    Sounds.hide();
+    Sounds.reset();
+    expect(SoundEngine.keptAwake, isTrue);
   });
 
   test('APP-UX-011 getting the effects ready where there is no audio (a '

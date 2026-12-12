@@ -190,26 +190,56 @@ all twenty-seven files are in `assets/sounds/` (twenty-four since 2026-12-01; `r
   (`Sfx.buzz`: a tick for a tap, light for `right` and `case_solved`, strong for `wrong`),
   and `Sounds.play` gives it whatever the sound switch says; the "Vibration" switch,
   under "Sound" in the menu, turns it off.
-- **The package** is `audioplayers` (MIT). Why this one: APP-UX-011.
+- **The engine** (since 2026-12-12) is `flutter_soloud` 5.1.1 (MIT), the version amethyst
+  uses: one software mixer on its own native audio thread (`SoundEngine` in
+  `lib/services/sounds.dart`). Reason: the effects came a fraction of a second after what
+  is seen (owner, 2026-12-12); amethyst had the same and fixed it this way (amethyst
+  `docs/features/AudioDesign.md`, "Tech stack"). Owner, the same day: "yes, switch the
+  sounds to flutter_soloud now". What it does:
+  - **Started once at the app's start** (`Sounds.load` gets the effects ready, which
+    starts the engine), and **every effect decoded into memory at start** (`LoadMode.memory`;
+    the twenty-seven files are a few hundred KB): the doors' pop first, the others once
+    the doors have popped (section 8), in the order of `Sounds.warmed`.
+  - **Read from the bundle as bytes** (`rootBundle.load`, then `loadMem`), never
+    `loadAsset`: that copies the file into the app's cache folder first, which Android may
+    empty while the app runs; amethyst crashed on it twice (AudioDesign.md, "Where a clip
+    is loaded from").
+  - **Each play a new voice** on the running mixer, fire and forget (`SoLoud.play`). The
+    mixer mixes overlapping voices of one file: `board_land`'s sixteen and `door_land`'s
+    three are no longer players but limits, how many plays of an effect may ring at once
+    (`Sfx.voices`, section 8).
+  - **The output kept running while the game is on screen** (the device's idle timeout
+    off), so that no effect waits for the phone's output to start; SoLoud stops it 500 ms
+    after the last sound otherwise. When the game is hidden it stops as soon as nothing
+    rings, and starts again at once when the game is back (`Sounds.hide` and `Sounds.show`
+    on the app's lifecycle, `lib/main.dart`).
+- **The settings per platform** (`engineSettingsFor`):
+  - **Android: the low-latency output** (SoLoud's default, AAudio's fast path), at
+    48 kHz, the phone's own rate, with a period of 1024 frames (21 ms), half of SoLoud's
+    default 2048 at 44.1 kHz (46 ms). Reason: the delay was the complaint; a period is the
+    most a sound waits for the mixer. amethyst left this path on 2026-11-06 for Android
+    Auto: only on the other one does SoLoud tag the stream, and a car listens only to a
+    tagged stream that holds the audio focus. The game has no music and no car to reach.
+    If the effects crackle on a phone, the period goes back to 2048 (one number).
+  - **iOS: 48 kHz, 4096 frames, low latency off**, amethyst's settings: with SoLoud's
+    defaults an iPhone crackled there (2026-09-18), resampling 44.1 kHz into too small a
+    buffer. 4096 frames are 85 ms, which a tap and its sound do not show. Not yet built
+    on an iPhone.
 - **The stream** (since 2026-12-01, evening): on Android the **media stream**, at the
-  media volume (usage "game", content "sonification", no audio focus, so the player's
-  music goes on); on iOS the **"ambient"** category, muted by the ring/silent switch,
-  mixing with other audio (`soundContext()` in `lib/services/sounds.dart`). Until then
-  the game asked the package to "respect silence", which on Android is the notification
-  ringtone stream: a phone on vibrate muted every effect, whatever its media volume. That
-  was why the owner heard nothing "even at full volume" (the screenshots show vibrate).
-- **The players**: in the package's ordinary mode (MediaPlayer on Android), each given
-  its file once; since 2026-12-05 a few per effect and never cut off (section 8). Not the
-  low-latency mode (SoundPool): it drops a play asked for while its file loads, which was
-  every first play, since a pool of four players was given a new file on each play. The
-  exceptions since 2026-12-07 are `board_land`, one click per object, and `door_land`, the
-  doors at the start (section 8): their players (sixteen and three) are in the low-latency
-  mode, got ready at start, each given the file once and waited for until it is loaded.
+  media volume, heard on a phone on vibrate, taking no audio focus, so the player's music
+  goes on: on the low-latency path SoLoud sets no usage, and AAudio's own default is
+  media; nothing asks for the focus. On iOS the **"ambient"** category, muted by the
+  ring/silent switch, mixing with other audio: set at launch in
+  `ios/Runner/AppDelegate.swift`, as SoLoud leaves the audio session to the app. Until
+  2026-12-01 the game asked the package of the time to "respect silence", which on Android
+  is the notification ringtone stream: a phone on vibrate muted every effect, whatever its
+  media volume. That was why the owner heard nothing "even at full volume" (the
+  screenshots show vibrate).
 - **A failure** is silence for the player and a line in the debug log for a developer
   (`sound: <file>: <error>`, debug builds only); until 2026-12-01 it was swallowed.
-- **Not heard yet by the owner** (TODO 138): the plumbing and the audio context are
-  tested (`test/services/sounds_test.dart`); hearing it on the phone on vibrate is
-  ManualTestPlan MT-30.
+- **Not heard yet by the owner** (TODO 138): the plumbing and the engine's settings are
+  tested (`test/services/sounds_test.dart`; the engine itself does not load under
+  `flutter test`); hearing it on the phone on vibrate is ManualTestPlan MT-30.
 
 ## 8. Clean sound (APP-UX-030, 2026-12-05)
 
@@ -219,32 +249,32 @@ should ensure a clean start of the app, board, etc. wherever sounds are played, 
 clean." Ruling the same day, "Few clean pops". What the game does since that day, each
 with its reason:
 
-- **No effect cuts itself off.** Each effect has `Sfx.voices` players: `door_land` 3 (the
+- **No effect cuts itself off.** Each effect has `Sfx.voices` voices: `door_land` 3 (the
   three doors land 180 ms apart and each pop rings 440 ms), `board_land` 16 (since
   2026-12-07; 2 before, when its pops came 250 ms apart), `case_solved` 2 (since
   2026-12-07), every other effect 1. A play takes a
-  player that has rung out; when none has, the play is dropped. Reason: until that day each
+  voice that has rung out; when none has, the play is dropped. Reason: until that day each
   play did `stop()` then `resume()` on the one player of its effect, and `board_land`,
   asked for every 90 ms, cut itself off at every pop: the stutter the owner heard. A seek
-  to the start cuts off just the same; a player in `ReleaseMode.stop` is back at its start
-  once rung out, so starting it again is one call, `resume()`.
+  to the start cuts off just the same. Since 2026-12-12 each play is a new voice of the
+  mixer (section 7), which cuts nothing off; the count stays as a limit.
 - **At most three effects at once**; one more is dropped. Reason: the busiest moment, the
   last placement, is three (`place`, `target_found`, `case_solved`); more short chip
   sounds than that are heard as noise.
 - **Never late.** The effects that play without a touch (`door_land`, `board_land`,
   `sparkle`, `magnifier_pop`) are got ready first at start, then those of the moves. A
-  play whose player was not ready and would start more than 150 ms after it was asked for
+  play whose voice was not ready and would start more than 150 ms after it was asked for
   is dropped. Reason: `door_land` was not got ready, so the three door pops waited for its
-  player and came out late and together.
+  player and came out late and together. Since 2026-12-12 every effect is got ready at
+  start (section 7).
 - **The board: one click per object, in step** (since 2026-12-07; owner: "When objects
   appear the sounds should be one after the other somehow, but currently only about two
   clicks one after the other are played", ruled "One click per object, in step"). Each
-  object that lands asks for its click in that frame. The clicks go through Android's
-  SoundPool (the package's low-latency mode, `Sfx.lowLatency`): sixteen players share one
-  loaded file and each play is a new stream, enough for a click every 26 ms (44 objects) each
-  to ring its 354 ms whole; the closest landings of any pack case are 37 ms apart (31
-  objects, 2026-12-07). They stand outside the cap of
-  three. From 2026-12-05 to 2026-12-07 the rule was "few clean pops", at most one every
+  object that lands asks for its click in that frame. Sixteen voices of the one decoded
+  file, each play a new voice of the mixer, enough for a click every 21 ms (270 ms and the 60 ms
+  margin over sixteen) each to ring whole; the closest landings of any pack case are 37 ms apart (31 objects,
+  2026-12-07). They stand outside the cap of three (`Sfx.uncapped`; from 2026-12-07 to
+  2026-12-12 they went through Android's SoundPool, docs/History.md). From 2026-12-05 to 2026-12-07 the rule was "few clean pops", at most one every
   250 ms and four a board, which on most boards was two or three clicks: the owner's
   complaint. The doors: one pop each.
 - **The doors at the start: one soft pop each, in step, never a lump** (since 2026-12-07;
@@ -255,20 +285,21 @@ with its reason:
   together; at 0.7 the file (peak 0.551 of full scale) summed to 0.771 for two on the same
   sample and 1.156 for three, which clips; the pops were on ordinary players, whose start
   lags, queued behind the making of the other players at start. Nothing else sounds at the
-  start (the splash video, when there is one, is at volume 0). Now:
+  start (the splash video, when there is one, is at volume 0). Since then:
   - `door_land` at **0.5**: three on the same sample peak at **0.826**, the three at their
     own offsets (0, 180, 360 ms) at **0.333** (0.465 at 0.7). Reason: the volume holds
     whatever bunches them; at their offsets alone they never clip.
   - At most one pop a frame and never two within 90 ms (`HomeScreen.popSpacing`); a pop
     still owed when the landing has ended follows from a timer at that spacing.
-  - On the pool for short sounds, three players, like the board's clicks.
+  - Three voices, outside the cap, like the board's clicks (on Android's SoundPool until
+    2026-12-12).
   - The other effects are got ready only once the doors have popped (`Sounds.startHeard`;
     at once when nothing lands, or on the first play of any other effect).
   Measured with the samples of `assets/sounds/door_land.wav` (22 050 Hz, 440 ms); a test
   sums them at the same offsets.
 - **The jingle always plays** (since 2026-12-07; owner: "sometimes the congratulations
   jingle is not played"). `case_solved` is never dropped by the cap nor for being late,
-  is got ready at start with `target_found`, and has two players. Found that day: the
+  is got ready at start with `target_found`, and has two voices. Found that day: the
   last placement asks for `place`, `target_found`, `case_solved`; with the `place` and
   `right` of a placement made less than half a second before still ringing, the jingle
   came over the cap of three and was dropped; and on the first solve of a session its
@@ -431,7 +462,7 @@ Length is the file's; peak and RMS (the loudest 50 ms) in dBFS. When each plays:
 **Why some clips end in silence.** The game counts a clip as ringing for its length and
 60 ms (`AudioSounds.marginMs`), and its tests hold the pacing to the files' lengths
 (`test/services/sound_pacing_test.dart`): the three doors, 180 ms apart, each on its own
-player only if a door's clip lasts over 300 ms; the sixteen players of `board_land` stay
+voice only if a door's clip lasts over 300 ms; the sixteen voices of `board_land` stay
 busy when it lasts over 230 ms, and keep up with the closest landings when it lasts under
 about 350 ms; `target_found` and `case_solved` are still ringing 900 ms on (over 840 ms),
 `place` is not; `tap` is under 140 ms. The clips keep to all of it; the Dart code is

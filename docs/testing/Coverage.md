@@ -100,8 +100,8 @@ test/support/coverage_floor.dart --files` gives today's.
 ## 4. Lines left uncovered, and why
 
 **Platform code (needs a device or a plugin):**
-- `sounds.dart` 67 to 87, `AudioSounds.play`: drives the `audioplayers` plugin, which
-  has no implementation under `flutter test`. Everything around it is tested through
+- `sounds.dart`, `SoundEngine` and its voice: drive the `flutter_soloud` engine, which
+  does not start under `flutter test` (since 2026-12-12; the `audioplayers` plugin before). Everything around it is tested through
   the `SoundPlayer` seam (`test/services/sounds_test.dart`).
 - `case_screen.dart` 924, 925: `onPointerCancel` and `onPointerSignal` restart the wait
   for the magnifying glass. A cancelled pointer and a mouse wheel do the same as a
