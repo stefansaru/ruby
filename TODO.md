@@ -1929,3 +1929,9 @@ in docs/History.md). Every item named here says what is left.
     but not violence".
   - Hats and glasses refitted (sprites/pixellab/preview/looks_on_heads_people.png, _cats.png,
     looks_before_after.png): each alone on the head chart, checked over four heads or more.
+  - Owner on looks_on_heads_people_1.png: "hats that are incorrectly placed and incorrectly cut.
+    We should deal at least with the incorrect cutting aspect of it." Cause: the cut from a
+    drawing on a head leaves ragged edges, loses the outline and parts (the cap's lower half, a
+    band line across the face); the cat hats came out tiny and float. Fix: each look drawn ALONE
+    by PixelLab at the size it is worn (about 48 px for people's hats and glasses), with its own
+    outline, then placed on the head chart.
