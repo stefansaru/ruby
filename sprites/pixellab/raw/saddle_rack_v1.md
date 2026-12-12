@@ -24,9 +24,11 @@ casts_shadow: yes
 blank_top: no
 contains: [saddle, stirrup, wooden stand, stray strip at the top edge]
 contains_other_kinds: []
-issues: ["a stray fragment at the top edge of the canvas (rows 0-3), cut off"]
+issues: []
 status: draft
 review: ""
 ---
 
 A brown tooled western saddle with a hanging stirrup on a dark wooden stand with splayed feet. A detached thin dark strip sits on the top rows of the canvas, cut by the edge.
+
+Fix 2026-12-12 (free fixes, Pillow, no PixelLab): removed the stray fragment at the top edge (rows 0-3) (106 px).

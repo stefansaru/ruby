@@ -1,0 +1,1003 @@
+[
+ {
+  "file": "banners/grandma_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the cabin roof runs into the top edge (cut off at the top)",
+   "the left third is empty night sky"
+  ]
+ },
+ {
+  "file": "raw/bank_teller_counter_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "an L-shaped layout seen from the front, not one straight counter running down the column (fault 4)",
+   "props on top: ledger and ink pot"
+  ]
+ },
+ {
+  "file": "raw/beach_grass_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "touches the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/beach_grass_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "touches the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/door_side_brick_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no brick wall shows: only the green door edge (about 10 px wide)"
+  ]
+ },
+ {
+  "file": "raw/door_side_steel_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "only 4 px wide, narrower than the ~10 px side pieces; no door, porthole or handle can be seen (reads as a pole)"
+  ]
+ },
+ {
+  "file": "raw/floor_soil_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "matches_name no: not dark brown tilled soil in furrows; shows a pale cream and grey mottled ground"
+  ]
+ },
+ {
+  "file": "raw/scarf_06_cat_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "touches the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/serving_counter_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a stray grey fragment of another drawing at the bottom edge, cut off by the canvas",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/serving_counter_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a stray grey fragment at the bottom edge, cut off",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/top_candle_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the handle touches the right edge of the 32 canvas"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_vase_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "matches_name no: a place setting (plate, fork, knife), not a thin vase with a flower",
+   "the fork touches the left edge"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_vase_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "matches_name no: a round patterned plate, not a thin vase with a flower"
+  ]
+ },
+ {
+  "file": "raw/wagon_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a stray piece of another drawing at the bottom edge, cut off"
+  ]
+ },
+ {
+  "file": "screens/panel_card_uiasset_test.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the centre is empty (transparent): only the frame is drawn; a test file"
+  ]
+ },
+ {
+  "file": "surroundings/edge_fence_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the right post touches the right edge of the canvas"
+  ]
+ },
+ {
+  "file": "surroundings/sea_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "small grey-pink blocky artefacts at the middle of each edge (top, bottom, left, right): a seam fault"
+  ]
+ },
+ {
+  "file": "surroundings/sea_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "grey blocky artefacts at the middle of the edges: a seam fault"
+  ]
+ },
+ {
+  "file": "anim/seesaw_standing_v2_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "cut at the top edge of the canvas",
+   "dark wood and iron instead of the coloured plastic of seesaw_lying v2 the owner asked for (review 2)"
+  ]
+ },
+ {
+  "file": "raw/chimney_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the brick stack runs off the bottom edge of the canvas with no base (cut at the edge)"
+  ]
+ },
+ {
+  "file": "raw/chimney_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the brick stack runs off the bottom edge of the canvas with no base (cut at the edge)"
+  ]
+ },
+ {
+  "file": "raw/display_case_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "glass and the gap under the table are see-through (about 5% enclosed transparency; glass allowed)"
+  ]
+ },
+ {
+  "file": "raw/floor_stone_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "does not show stone: dark brown horizontal streaks that read as wood grain, bark or layered soil"
+  ]
+ },
+ {
+  "file": "raw/footbridge_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "touches the left edge of the canvas (cut at the edge)",
+   "gaps between rails are open (by nature, about 10%)"
+  ]
+ },
+ {
+  "file": "raw/larder_shelves_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "small specks of transparency between items (about 2%)"
+  ]
+ },
+ {
+  "file": "raw/scarf_02_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as a wrapped collar shape at the very bottom edge and cut by it, not prepared on the head chart (review 2)",
+   "small (34x16)"
+  ]
+ },
+ {
+  "file": "raw/scarf_04_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as a wrapped collar shape at the very bottom edge and cut by it (review 2)"
+  ]
+ },
+ {
+  "file": "raw/scarf_07_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as a wrapped collar shape at the very bottom edge and cut by it (review 2)"
+  ]
+ },
+ {
+  "file": "raw/seesaw_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a fragment of another drawing (a round log end) is cut off at the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/seesaw_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a fragment of another drawing (a dark handle) is cut off at the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/top_papers_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a card payment terminal (the pos_device top), not a pile of papers"
+  ]
+ },
+ {
+  "file": "raw/top_papers_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a card payment terminal (the pos_device top), not a pile of papers"
+  ]
+ },
+ {
+  "file": "raw/waterfall_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "cut at the left edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/waterfall_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "fills the canvas and touches the right and bottom edges (cut)"
+  ]
+ },
+ {
+  "file": "screens/panel_card_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "535 half-transparent pixels at the rounded rim (whole pixels rule, check 3)"
+  ]
+ },
+ {
+  "file": "screens/panel_card_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ragged, noisy marks along the inner edges and bottom (looks dirty rather than drawn)",
+   "535 half-transparent pixels at the rim (whole pixels rule, check 3)"
+  ]
+ },
+ {
+  "file": "screens/panel_tab_selected_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "483 half-transparent pixels at the rim (whole pixels rule, check 3)"
+  ]
+ },
+ {
+  "file": "screens/panel_tab_selected_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "483 half-transparent pixels at the rim (whole pixels rule, check 3)"
+  ]
+ },
+ {
+  "file": "surroundings/edge_hedge_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "does not reach the left edge (2 px gap): it will not join seamlessly when repeated"
+  ]
+ },
+ {
+  "file": "anim/waterfall_v1_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as a corner/side view with the fall turning diagonally, not front-on",
+   "water and rock run to the canvas edge on the left and bottom (cut at the edge)"
+  ]
+ },
+ {
+  "file": "anim/waterfall_v2_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "rocks and water fill the canvas to its edges (cut at the edge on both sides)"
+  ]
+ },
+ {
+  "file": "banners/village_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a near-black band about 3 px tall runs along the top edge"
+  ]
+ },
+ {
+  "file": "raw/blitzen_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "antlers touch the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/chocolate_fountain_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the top tier touches the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/floor_carpet_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no visible woven pattern: a single flat colour"
+  ]
+ },
+ {
+  "file": "raw/floor_metal_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "two stray light-blue pixels in the middle"
+  ]
+ },
+ {
+  "file": "raw/floor_straw_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "does not read as golden straw: dark brown and murky (shows a dark bark/mud texture)"
+  ]
+ },
+ {
+  "file": "raw/footbridge_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "runs the full 192 height: cut at the top and bottom edges of the canvas"
+  ]
+ },
+ {
+  "file": "raw/kiosk_vintage_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the finial touches the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/noel_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "two stray detached dark brown blobs at the top edge (left-over pieces, cut at the canvas edge)"
+  ]
+ },
+ {
+  "file": "raw/reception_desk_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props beyond screen and bell: a ledger and an open book (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/sara_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "hair reaches the canvas edges"
+  ]
+ },
+ {
+  "file": "raw/seesaw_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "reads as a fallen log or tree trunk more than a seesaw (log is a kind of its own)",
+   "its top touches the top edge of the canvas",
+   "not the coloured plastic style the owner asked for"
+  ]
+ },
+ {
+  "file": "raw/tina_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "hair reaches the canvas edges"
+  ]
+ },
+ {
+  "file": "raw/tinsel_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "hair touches the top edge"
+  ]
+ },
+ {
+  "file": "raw/top_chess_board_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows playing cards, not a chess board (the owner asked for something else in place of the tiny chess set; the file name no longer matches)",
+   "touches the side edges of the 32 canvas"
+  ]
+ },
+ {
+  "file": "raw/top_chess_board_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a blue star-patterned box (a game box or star board), not a chess board"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_mug_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a smartphone, not a red mug (the name does not match the picture)"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_mug_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a smartphone, not a red mug (the name does not match the picture)",
+   "tilted"
+  ]
+ },
+ {
+  "file": "raw/top_plates_set_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [
+   "vase"
+  ],
+  "issues": [
+   "shows a bud vase with a tulip, not a plate with knife and fork (the name does not match)",
+   "vase is a kind of its own (and a top of its own)"
+  ]
+ },
+ {
+  "file": "raw/top_plates_set_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [
+   "vase"
+  ],
+  "issues": [
+   "shows two flower vases, not a plate with knife and fork (the name does not match)"
+  ]
+ },
+ {
+  "file": "raw/top_vase_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "touches the top edge of the 32 canvas"
+  ]
+ },
+ {
+  "file": "raw/top_vase_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "touches the top edge of the 32 canvas"
+  ]
+ },
+ {
+  "file": "raw/viola_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "buns touch the canvas edges"
+  ]
+ },
+ {
+  "file": "raw/wall_brick_side_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the strip is half cap, half brick face: it does not read as one even top edge running down"
+  ]
+ },
+ {
+  "file": "raw/woman_12_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "fur touches the canvas edge"
+  ]
+ },
+ {
+  "file": "anim/stove_v1_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the flue pipe touches the top edge of the canvas (may be cut)"
+  ]
+ },
+ {
+  "file": "raw/bank_teller_counter_lying_v3.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the glass screen is missing: its panes are fully transparent (enclosed transparency about 31%), not the 45% glass"
+  ]
+ },
+ {
+  "file": "raw/beach_grass_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a stray grass tuft detached at the bottom of the canvas, cut by the edge"
+  ]
+ },
+ {
+  "file": "raw/beach_grass_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a stray grass tuft detached at the bottom of the canvas, cut by the edge"
+  ]
+ },
+ {
+  "file": "raw/fireplace_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the chimney breast touches the top edge of the canvas (may be cut)"
+  ]
+ },
+ {
+  "file": "raw/fireplace_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the chimney touches the top edge of the canvas (may be cut)"
+  ]
+ },
+ {
+  "file": "raw/floor_path_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "darker bands down both sides: a border (the prompt says no border; may not tile seamlessly)"
+  ]
+ },
+ {
+  "file": "raw/floor_tile_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "grey stone flagstones of uneven size, not cream and white square tiles"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_sw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a garden trowel and a mushroom at its edge (props)"
+  ]
+ },
+ {
+  "file": "raw/rosa_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the afro touches the right edge of the canvas (cut)"
+  ]
+ },
+ {
+  "file": "raw/saddle_rack_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a stray fragment at the top edge of the canvas (rows 0-3), cut off"
+  ]
+ },
+ {
+  "file": "raw/saddle_rack_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a stray fragment at the top edge of the canvas (rows 0-3), cut off"
+  ]
+ },
+ {
+  "file": "raw/stove_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the flue pipe touches the top edge of the canvas (may be cut)"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_plant_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a salt and pepper set, not a potted plant"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_plant_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a salt and pepper pair, not a potted plant"
+  ]
+ },
+ {
+  "file": "surroundings/edge_snowbank_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a one-pixel transparent column at the right edge (may show a seam when tiled)"
+  ]
+ },
+ {
+  "file": "surroundings/edge_snowbank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "one-pixel transparent columns at the left and right edges (may show a seam when tiled)"
+  ]
+ },
+ {
+  "file": "raw/floor_rails_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "wrong picture: straw on earth, no rails, sleepers or ballast"
+  ]
+ },
+ {
+  "file": "raw/floor_water_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "wrong picture: grey flagstones, no water"
+  ]
+ },
+ {
+  "file": "raw/frosty_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a red and white piece (a hat brim?) floats above the head, cut off at the top edge"
+  ]
+ },
+ {
+  "file": "raw/hedge_se_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a watering can added at its foot (prop)",
+   "stray vines and flowers break the clipped outline"
+  ]
+ },
+ {
+  "file": "raw/lena_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the hair touches the left edge of the canvas (minor)"
+  ]
+ },
+ {
+  "file": "raw/planter_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "cut at the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/planter_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "cut at the top edge of the canvas",
+   "a trowel added (prop)"
+  ]
+ },
+ {
+  "file": "raw/reception_desk_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the monitor touches the top edge of the canvas",
+   "several props on top (fault 3, minor)"
+  ]
+ },
+ {
+  "file": "raw/shop_counter_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a stray second cash register fragment, cut off by the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/shop_counter_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a stray second cash register fragment, cut off by the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_salt_pepper_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "wrong picture: coffee cups, not salt and pepper shakers"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_salt_pepper_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "wrong picture: coffee mugs, not salt and pepper shakers"
+  ]
+ },
+ {
+  "file": "anim/fireplace_v1_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "chimney breast runs to the top edge of the canvas (cut at the top)",
+   "the two hung stockings look like the Christmas find lost_stocking (asked for by the prompt)"
+  ]
+ },
+ {
+  "file": "anim/fireplace_v2_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "three stockings, the prompt asks for two (wrong count)",
+   "the stockings look like the Christmas find lost_stocking",
+   "chimney breast cut at the top edge of the canvas",
+   "stone, while the prompt says a brick fireplace with a stone mantel"
+  ]
+ },
+ {
+  "file": "banners/cabin_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "night scene with a dark starry sky, against the banner prompt (\"bright daytime\") and the owner's no-night ruling",
+   "a second woodpile cut at the right edge"
+  ]
+ },
+ {
+  "file": "raw/comet_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the antlers touch the top edge of the canvas",
+   "a small bell collar, not asked"
+  ]
+ },
+ {
+  "file": "raw/fallen_pillar_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "small stray debris pixels float detached at the break"
+  ]
+ },
+ {
+  "file": "raw/floor_ice_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a whiter patch in the top-left corner may show as a seam when tiled"
+  ]
+ },
+ {
+  "file": "raw/floor_snowy_path_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no footprints visible (asked by the prompt)"
+  ]
+ },
+ {
+  "file": "raw/floor_wood_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a straw or hay texture, not honey-brown floorboards running left to right (name does not match the picture)"
+  ]
+ },
+ {
+  "file": "raw/hedge_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "orange berries and a little wooden stake at its foot (props)",
+   "leafy rather than clipped flat"
+  ]
+ },
+ {
+  "file": "raw/mrs_claus_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the bun touches the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/plank_bridge_snow_v_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no rope rail; wooden side rails and posts instead",
+   "runs to the top and bottom edges of the canvas (meant to join)"
+  ]
+ },
+ {
+  "file": "raw/scarf_01_cat_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "sits on the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/scarf_03_cat_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "sits on the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/scarf_06_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "very small (34 x 16) and cut by the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/service_counter_standing_blank_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "runs off the top edge of the canvas (cut)",
+   "a stray dark shelf or cabinet piece attached at the top right"
+  ]
+ },
+ {
+  "file": "raw/service_counter_standing_blank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "runs off the top edge of the canvas (cut)",
+   "a stray dark shelf piece at the top right"
+  ]
+ },
+ {
+  "file": "raw/service_counter_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "wrong shape: a U of a counter, a shelf unit and a second counter rather than one straight counter (fault 7)",
+   "a ledger and quill besides the bell (props)"
+  ]
+ },
+ {
+  "file": "raw/shop_counter_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the cash register at the top is cut by the top edge of the canvas",
+   "two drawer units stick out on the right side"
+  ]
+ },
+ {
+  "file": "raw/shop_counter_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the cash register is cut by the top edge of the canvas",
+   "shelf units stick out on the right side"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_phone_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "shows a potted plant, not a smartphone (name does not match)",
+   "a plant is a kind of its own"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_phone_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [
+   "cactus"
+  ],
+  "issues": [
+   "shows a potted cactus, not a smartphone (name does not match)",
+   "cactus is a kind of its own"
+  ]
+ },
+ {
+  "file": "raw/top_pos_device_v1.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a parchment and a quill, not a card payment terminal (name does not match); reads like the papers top"
+  ]
+ },
+ {
+  "file": "raw/top_pos_device_v2.png",
+  "matches_name": "no",
+  "contains_other_kinds": [],
+  "issues": [
+   "shows a document and a pen, not a card payment terminal (name does not match); reads like the papers top"
+  ]
+ },
+ {
+  "file": "raw/wall_rock_corner_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a white L cap on top, which reads as a plaster edge more than cave rock"
+  ]
+ },
+ {
+  "file": "raw/window_side_steel_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the porthole shows only as a brass bulge on the side, not as a strip of glass in the top edge"
+  ]
+ }
+]

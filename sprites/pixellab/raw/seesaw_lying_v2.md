@@ -25,7 +25,7 @@ casts_shadow: yes
 blank_top: no
 contains: [yellow seats with handles, blue and red plank halves, green metal pivot, black tyres, fragment of another drawing]
 contains_other_kinds: []
-issues: [a fragment of another drawing (a dark handle) is cut off at the bottom edge of the canvas]
+issues: []
 status: draft
 review: "owner 2026-12-12 (review 2): seesaw_lying (should perhaps animate seesaws with a simple animation. persons standing on seesaws should bob up and down together with the seesaw. ask me clarifications)"
 prompt: "seesaw: a long plank on a central pivot with handles at both ends, lying across: its long front side facing the viewer, its length running left to right, two squares long"
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A cheerful playground seesaw with yellow moulded seats and handles at the ends, the plank blue on the left and red on the right, on a green metal A-frame with black tyres under the ends. A dark handle from another drawing pokes up at the bottom edge.
+
+Fix 2026-12-12 (free fixes, Pillow, no PixelLab): removed the fragment of another drawing (a dark handle) cut by the bottom edge (382 px).

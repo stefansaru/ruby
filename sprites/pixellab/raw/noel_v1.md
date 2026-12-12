@@ -24,8 +24,10 @@ casts_shadow: "n/a (drawn over the board, not standing on it)"
 blank_top: no
 contains: ["wooden toy face", "blond curled hair", "black painted moustache", "red cheeks", "teeth", "red collar", "two loose dark brown shapes at the top corners"]
 contains_other_kinds: []
-issues: ["two stray detached dark brown blobs at the top edge (left-over pieces, cut at the canvas edge)"]
+issues: []
 status: draft
 review: ""
 ---
 A nutcracker's square wooden face with blond curled hair, a big black moustache, red cheeks, white teeth and a red collar. Two detached dark brown shapes float at the top edge above the head, likely the remains of a hat; they should be removed.
+
+Fix 2026-12-12 (free fixes, Pillow, no PixelLab): removed the two detached dark brown blobs at the top edge (79 px).

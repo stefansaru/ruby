@@ -2,13 +2,13 @@
 file: raw/top_narrow_plant_v2.png
 id: top_narrow_plant
 variant: v2
-kind: top
+kind: "top"
 group: top
-shows: "a red and a blue round shaker with metal caps, not a plant"
-matches_name: no
+shows: "a small potted cactus with a pink flower"
+matches_name: yes
 canvas: 32x32
-object_box: 28x18
-squares: 1
+object_box: 18x25
+squares: n/a
 orientation: front
 front_on: yes
 modes: [detective, cats, christmas]
@@ -22,11 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: n/a
 blank_top: no
-contains: [red shaker, blue shaker]
+contains: ["terracotta pot", "green cactus", "pink flower"]
 contains_other_kinds: []
-issues: ["shows a salt and pepper pair, not a potted plant"]
+issues: []
 status: draft
 review: ""
 ---
 
-Two round shakers, one red and one blue, with grey perforated caps: a salt and pepper pair, no plant.
+A small green cactus with a pink flower on top in a terracotta pot.
+
+Fix 2026-12-12 (free fixes, no PixelLab): was raw/top_narrow_phone_v2.png (picture matched to the wrong name in one call)

@@ -25,7 +25,7 @@ casts_shadow: yes
 blank_top: no
 contains: [wooden plank, A-frame pivot, two handles, two black tyres, fragment of another drawing]
 contains_other_kinds: []
-issues: [a fragment of another drawing (a round log end) is cut off at the bottom edge of the canvas]
+issues: []
 status: draft
 review: "owner 2026-12-12 (review 2): seesaw_lying (should perhaps animate seesaws with a simple animation. persons standing on seesaws should bob up and down together with the seesaw. ask me clarifications)"
 prompt: "seesaw: a long plank on a central pivot with handles at both ends, lying across: its long front side facing the viewer, its length running left to right, two squares long"
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A long wooden plank lying across two squares on a triangular wooden pivot, a black handle near each end and a half-buried black tyre under each end as a bumper. At the bottom centre the top of a round log from a neighbouring drawing is cut by the edge.
+
+Fix 2026-12-12 (free fixes, Pillow, no PixelLab): removed the fragment of another drawing (a round log end) cut by the bottom edge (329 px).

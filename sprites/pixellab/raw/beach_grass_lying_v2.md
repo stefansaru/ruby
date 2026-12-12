@@ -24,9 +24,11 @@ casts_shadow: yes
 blank_top: no
 contains: [sand mound, grass tufts, shell, pebbles, stray grass tuft at the bottom edge]
 contains_other_kinds: []
-issues: ["a stray grass tuft detached at the bottom of the canvas, cut by the edge"]
+issues: []
 status: draft
 review: ""
 ---
 
 A wider, lumpier mound of pale sand with several clumps of pale-green grass, a small starfish or shell and pebbles. Like v1, a detached tuft is cut at the bottom edge of the canvas.
+
+Fix 2026-12-12 (free fixes, Pillow, no PixelLab): removed the detached grass tuft cut by the bottom edge (the loose blades and pebbles by the dune kept) (44 px).

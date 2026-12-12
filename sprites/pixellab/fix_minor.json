@@ -1,0 +1,1332 @@
+[
+ {
+  "file": "banners/grandma_v3.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "mostly empty: one cottage and two fence pieces on a pale sky"
+  ]
+ },
+ {
+  "file": "raw/bus_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "white with red trim, not the red bus of the prompt"
+  ]
+ },
+ {
+  "file": "raw/cat_tunnel_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a small grey toy mouse at its foot: could be read as the Cats mode mouse (cat-themed extra)"
+  ]
+ },
+ {
+  "file": "raw/coffee_bar_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "crowded top: bags, cups, grinder and a card terminal besides the machine (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_ne_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a small trowel stuck in the soil (prop)"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_ne_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a watering can and a sign in it (props)"
+  ]
+ },
+ {
+  "file": "raw/log_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "grass drawn at its foot (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/reeds_ne_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ripples drawn at their foot (the prompt asks for them)",
+   "the L is loose: a tall clump left and a lower clump right"
+  ]
+ },
+ {
+  "file": "raw/reeds_ne_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "reads as a row of three clumps, not an L with the top-right quarter empty"
+  ]
+ },
+ {
+  "file": "raw/sack_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "presents, a teddy and candy canes spill from it: could be mistaken for the Christmas finds (lost present, lost candy cane); the prompt asks for presents"
+  ]
+ },
+ {
+  "file": "raw/sack_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "presents and toys spill from it: could be mistaken for the Christmas finds"
+  ]
+ },
+ {
+  "file": "raw/sales_counter_standing_vintage_blank_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the front panel is at the bottom end, not along the LEFT side as the prompt says"
+  ]
+ },
+ {
+  "file": "raw/sales_counter_standing_vintage_blank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the front panel is at the bottom end, not along the LEFT side"
+  ]
+ },
+ {
+  "file": "raw/slide_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a concrete pad under its foot (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/steps_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "grass tufts at its foot (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/top_teapot_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "tall and narrow with gold trim: reads as a coffee pot more than a teapot"
+  ]
+ },
+ {
+  "file": "raw/toy_counter_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the front panel is at the bottom end, not along the LEFT side",
+   "teddy bears (toys) on a drawing, as the prompt asks"
+  ]
+ },
+ {
+  "file": "raw/toy_counter_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the front panel is at the bottom end, not along the LEFT side",
+   "teddy bears (toys), as the prompt asks"
+  ]
+ },
+ {
+  "file": "raw/train_nose_e_vintage_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the rear ends in a flat vertical cut with no cab (reads as a cropped engine)"
+  ]
+ },
+ {
+  "file": "raw/trough_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "grass tufts at its foot (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/trough_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "weeds at its foot (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/wall_steel_side_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the top bends to the right like a pipe elbow rather than a straight rail end"
+  ]
+ },
+ {
+  "file": "tiles/concrete_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the faint marks repeat in a visible grid pattern"
+  ]
+ },
+ {
+  "file": "banners/ski_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a person (a small skier) is drawn although the banner prompt says no people"
+  ]
+ },
+ {
+  "file": "banners/wintercity_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn at night (dark navy sky) although the banner prompt asks for bright daytime"
+  ]
+ },
+ {
+  "file": "banners/wintercity_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn at night (dark navy sky) although the banner prompt asks for bright daytime"
+  ]
+ },
+ {
+  "file": "raw/blackboard_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props on its shelf: a row of books and a sponge, and a cloth hanging on the left post (8b fault 3)"
+  ]
+ },
+ {
+  "file": "raw/bus_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "reads more as a red van or minibus than a city bus (no windows along the sides, short body)"
+  ]
+ },
+ {
+  "file": "raw/corner_bench_se_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: a cup and saucer on the seat and an orange throw draped over it (8b fault 3)",
+   "gaps between the spindles are open (by nature)"
+  ]
+ },
+ {
+  "file": "raw/dasher_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a holly-and-bells collar under the chin although the head should be drawn bare (looks are given case by case)"
+  ]
+ },
+ {
+  "file": "raw/duck_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "water drawn under it: a blue ripple ring (8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/duck_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "water drawn under it: a blue ripple ring (8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_nw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a trowel stuck in the soil (a prop)"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_nw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: a watering can and a small sign with marks like writing (8b fault 3; no text rule)"
+  ]
+ },
+ {
+  "file": "raw/footbridge_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "gaps between rails and posts are open (by nature, about 6%)"
+  ]
+ },
+ {
+  "file": "raw/ladder_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "open between rungs (by nature, about 21%)"
+  ]
+ },
+ {
+  "file": "raw/ladder_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "open between rungs (by nature, about 27%)"
+  ]
+ },
+ {
+  "file": "raw/reeds_nw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "water drawn under it: ripples and bubbles at the base (8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/reeds_nw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "water drawn under it: ripple lines at the base (8b fault 6)",
+   "the L/corner shape is weak: three separate clumps"
+  ]
+ },
+ {
+  "file": "raw/rock_pool_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "loose pebbles scattered outside the ring"
+  ]
+ },
+ {
+  "file": "raw/ski_lift_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no cable drawn: the chair hangs from the pylon arm itself",
+   "open frame of the chair and hanger (by nature, about 16% enclosed)"
+  ]
+ },
+ {
+  "file": "raw/ski_lift_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "open frame of the chair and hanger (by nature, about 20% enclosed)"
+  ]
+ },
+ {
+  "file": "raw/top_narrow_cup_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "steam drawn still (8b fault 10: moving parts need frames)"
+  ]
+ },
+ {
+  "file": "raw/wardrobe_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props on top: a folded cloth and a small brown object (8b fault 3)",
+   "a pale ghostly smudge on the lower right door"
+  ]
+ },
+ {
+  "file": "surroundings/snow_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "two large pale blue blotches (like footprints or drifts) will show as an obvious repeat when tiled"
+  ]
+ },
+ {
+  "file": "corners/corner_cafe_counter_se_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "crowded top: many props (fault 3: one telling part at most)"
+  ]
+ },
+ {
+  "file": "raw/barrier_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "small for its canvas: 32x164 in 192, barely one column wide"
+  ]
+ },
+ {
+  "file": "raw/bush_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "berries are blue, not red as the prompt asks"
+  ]
+ },
+ {
+  "file": "raw/canoe_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "cargo inside: rolled bundles and sacks besides the paddle (props)"
+  ]
+ },
+ {
+  "file": "raw/coffee_sacks_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "loose beans scattered on the floor below the sacks"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_nw_blank_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the blank top still carries a sink and tap"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_nw_blank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the blank top still carries a sink and tap"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_nw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props on the top (fault 3): bread board and bowls besides the sink"
+  ]
+ },
+ {
+  "file": "raw/door_side_log_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "hard to read alone: no logs of the cabin wall show, only the door strip"
+  ]
+ },
+ {
+  "file": "raw/dune_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: two cacti growing on it (the prompt asks for sand only)"
+  ]
+ },
+ {
+  "file": "raw/dune_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: two cacti on it (the prompt asks for sand only)"
+  ]
+ },
+ {
+  "file": "raw/feed_bin_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "taller than wide (95x106) for a lying object (fault 4, check 5)",
+   "props: a bucket in front, spilled grain"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_se_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: a trowel, mushrooms and a grass tuft"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_se_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: a seed packet and a hand fork"
+  ]
+ },
+ {
+  "file": "raw/long_rug_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "small for its canvas (52x166 in 192)"
+  ]
+ },
+ {
+  "file": "raw/long_rug_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "small for its canvas (54x163 in 192)"
+  ]
+ },
+ {
+  "file": "raw/mail_sacks_standing_vintage_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn side-on, lying across, nearly square (102x107): not running down a column as standing asks (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/postbox_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "square, not round as the prompt asks",
+   "festive bow and garland decoration (props)"
+  ]
+ },
+ {
+  "file": "raw/ski_rack_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a touch of snow drawn at its base"
+  ]
+ },
+ {
+  "file": "raw/surfboard_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a shadow drawn under it in the file (fault 6)",
+   "leash cord hangs below"
+  ]
+ },
+ {
+  "file": "raw/train_nose_n_storybook_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "smoke puffs drawn at the top"
+  ]
+ },
+ {
+  "file": "raw/train_nose_n_storybook_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props: wrapped presents on its back"
+  ]
+ },
+ {
+  "file": "raw/train_nose_w_storybook_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "smoke puffs drawn above the chimney"
+  ]
+ },
+ {
+  "file": "raw/two-seat_sofa_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "prop: a knitted throw over the right arm"
+  ]
+ },
+ {
+  "file": "raw/wall_log_face_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no notched log ends shown"
+  ]
+ },
+ {
+  "file": "raw/wall_stone_face_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no dark outline at the left and right ends"
+  ]
+ },
+ {
+  "file": "raw/boat_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no oars (the prompt asks for two)"
+  ]
+ },
+ {
+  "file": "raw/clothes_rack_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn across (a lying front view), not standing down a column (fault 4)",
+   "props: a hat, boots and shoes"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_se_blank_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the inner corner cupboard is drawn on a slant (fault 4, minor)"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_se_blank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the inner corner cupboard is drawn on a slant (fault 4, minor)"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_se_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props crowding the top: teapot, chopping board, fruit bowl, scales (fault 3)",
+   "the inner corner cupboard is drawn on a slant"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_se_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props crowding the top: utensils, dish rack, mug, mortar (fault 3)",
+   "the inner corner cupboard is drawn on a slant"
+  ]
+ },
+ {
+  "file": "raw/flower_bed_sw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a seed packet and garden shears (props)"
+  ]
+ },
+ {
+  "file": "raw/hedge_ne_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a garden trowel at its foot (a prop)"
+  ]
+ },
+ {
+  "file": "raw/hedge_ne_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "garden shears at its foot (a prop)"
+  ]
+ },
+ {
+  "file": "raw/lane_rope_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "water drawn under it (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/lane_rope_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "water drawn under it (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/lost_bell_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a church-shaped bell, not the round sleigh bell asked"
+  ]
+ },
+ {
+  "file": "raw/palm_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a patch of sand drawn under it (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/pebble_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a red scarf or collar drawn (the negative says no scarf)"
+  ]
+ },
+ {
+  "file": "raw/praline_counter_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props on the top: scales, a box and a tray (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/praline_counter_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a canopy on posts makes it read as a stall",
+   "props on the top: a cash register and boxes (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/reeds_se_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "water ripples at the foot (asked by the prompt; fault 6 says no water in the file)"
+  ]
+ },
+ {
+  "file": "raw/reeds_se_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "water ripples at the foot (asked by the prompt; fault 6 says no water in the file)"
+  ]
+ },
+ {
+  "file": "raw/school_desk_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the seat is a separate chair, not joined (chair is to become a kind of its own)"
+  ]
+ },
+ {
+  "file": "raw/snow_bank_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn on a diagonal slant (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/snow_bank_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn on a diagonal slant (fault 4)",
+   "a snow shovel (a prop)"
+  ]
+ },
+ {
+  "file": "raw/top_screen_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the screen faces the viewer, not the person behind the desk (fault 8)"
+  ]
+ },
+ {
+  "file": "raw/top_screen_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the screen faces the viewer, not the person behind the desk (fault 8)"
+  ]
+ },
+ {
+  "file": "raw/toy_bird_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "reads as a rubber duck (could be confused with the game's duck)"
+  ]
+ },
+ {
+  "file": "raw/toy_bird_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "reads as a duck (could be confused with the game's duck)"
+  ]
+ },
+ {
+  "file": "raw/train_nose_e_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a side view, not seen from above (fault 4/8)",
+   "rail track drawn under it (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/train_nose_e_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a side view, not seen from above (fault 4/8)",
+   "rail track drawn under it (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/vixen_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a festive collar at the neck (the negative says no scarf)"
+  ]
+ },
+ {
+  "file": "anim/duck_v1_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a band of blue water drawn under the body (fault 6, minor: the board draws the water)"
+  ]
+ },
+ {
+  "file": "anim/duck_v2_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "blue water ripples drawn under and round it (fault 6, minor: the board draws the water)"
+  ]
+ },
+ {
+  "file": "banners/frozenlake_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a person drawn on the jetty (the banners say no people)",
+   "the right two-thirds are empty ice"
+  ]
+ },
+ {
+  "file": "banners/park_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "seen from above while the other banners are side views (minor)"
+  ]
+ },
+ {
+  "file": "raw/corner_cafe_counter_nw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props crowd the top: till, card reader, coffee machine, jars, cups, cake dome (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_cafe_counter_nw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props crowd the top: espresso machine, grinder, bottles, coffee bags, cups, cake dome (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/flower_bush_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "five blooms, not four (fault 7, minor)"
+  ]
+ },
+ {
+  "file": "raw/flower_bush_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "five blooms, not four (fault 7, minor)"
+  ]
+ },
+ {
+  "file": "raw/long_bench_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "short: 143 px of the 192 canvas for three squares"
+  ]
+ },
+ {
+  "file": "raw/long_bench_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "short: 141 px of the 192 canvas for three squares"
+  ]
+ },
+ {
+  "file": "raw/long_sofa_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "short: 138 px of the 192 canvas for three squares"
+  ]
+ },
+ {
+  "file": "raw/long_sofa_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "short: 152 px of the 192 canvas for three squares (minor)"
+  ]
+ },
+ {
+  "file": "raw/park_bench_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "short: 142 px of the 192 canvas for three squares"
+  ]
+ },
+ {
+  "file": "raw/park_bench_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "short: 128 px of the 192 canvas for three squares"
+  ]
+ },
+ {
+  "file": "raw/scarf_05_cat_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "drawn as a loose band, not wrapped as worn round a neck (minor)"
+  ]
+ },
+ {
+  "file": "raw/service_counter_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a book, quill and papers besides the bell (fault 3, minor)"
+  ]
+ },
+ {
+  "file": "raw/snow_bank_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "stones and footprints added (minor)"
+  ]
+ },
+ {
+  "file": "raw/train_nose_e_storybook_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a puff of smoke drawn over the chimney (moving part drawn still, fault 10, minor)"
+  ]
+ },
+ {
+  "file": "raw/umbrella_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a patch of sand drawn under it (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/wall_glass_face_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "taller than the 32 px asked (42 px, minor)"
+  ]
+ },
+ {
+  "file": "raw/wall_planks_face_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "taller than the 32 px asked (49 px, minor)"
+  ]
+ },
+ {
+  "file": "raw/washing_line_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "grass tufts drawn at the foot of the posts (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/washing_line_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "grass tufts drawn at the foot of the posts (fault 6)"
+  ]
+ },
+ {
+  "file": "anim/life_duck_v1_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "an adult duck rather than the duckling the prompt names",
+   "a patch of blue water drawn under the duck"
+  ]
+ },
+ {
+  "file": "anim/life_duck_v2_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "an adult duck rather than the duckling the prompt names",
+   "a patch of blue water drawn under the duck",
+   "f0 is the same picture as v1 f0"
+  ]
+ },
+ {
+  "file": "banners/cabin_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "night scene with a dark starry sky, against the banner prompt (\"bright daytime\") and the owner's no-night ruling"
+  ]
+ },
+ {
+  "file": "banners/rooftops_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no TV aerial (asked by the prompt)"
+  ]
+ },
+ {
+  "file": "banners/stable_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no reindeer (asked by the prompt)"
+  ]
+ },
+ {
+  "file": "banners/stable_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no reindeer (asked by the prompt)"
+  ]
+ },
+ {
+  "file": "banners/workshop_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "night scene with a dark starry sky, against the banner prompt (\"bright daytime\") and the owner's no-night ruling",
+   "Santa drawn as a person, against the banner prompt (\"no people\")"
+  ]
+ },
+ {
+  "file": "banners/workshop_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "night scene with a dark starry sky, against the banner prompt (\"bright daytime\") and the owner's no-night ruling",
+   "Santa drawn as a person, against the banner prompt (\"no people\")"
+  ]
+ },
+ {
+  "file": "banners/workshop_v3.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the reindeer-like animals read as a brown pony and a red horse; no sleigh"
+  ]
+ },
+ {
+  "file": "raw/bar_counter_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a long row of about seven taps: busy for a one-telling-part top"
+  ]
+ },
+ {
+  "file": "raw/bathtub_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "an orange sponge or brush hangs over the right rim (a prop)"
+  ]
+ },
+ {
+  "file": "raw/boat_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no oars: the prompt asks for exactly two (wrong count)"
+  ]
+ },
+ {
+  "file": "raw/clothes_rack_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "two pairs of shoes on the base, a bag and a scarf hung on the posts (props)"
+  ]
+ },
+ {
+  "file": "raw/fence_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "146 px wide on a 192 canvas: it does not fill the three squares"
+  ]
+ },
+ {
+  "file": "raw/kitchen_worktop_standing_blank_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no sink or hob (the prompt lists both; blank variant)"
+  ]
+ },
+ {
+  "file": "raw/kitchen_worktop_standing_blank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no sink or hob (blank variant)"
+  ]
+ },
+ {
+  "file": "raw/locker_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "teal-green rather than blue-grey"
+  ]
+ },
+ {
+  "file": "raw/long_desk_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the monitor screen faces the viewer, not the person behind the desk (fault 8)",
+   "several props on top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/lost_mitten_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the snowflake is pale blue, not white, and the navy is dark at icon size"
+  ]
+ },
+ {
+  "file": "raw/mail_sacks_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "almost square (117 x 109)",
+   "a canvas canopy over the top, not asked"
+  ]
+ },
+ {
+  "file": "raw/pocket_watch_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the lid open and the face replaced by gears: harder to read as a watch at icon size"
+  ]
+ },
+ {
+  "file": "raw/raft_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a paddle and coils of rope on the deck (props)"
+  ]
+ },
+ {
+  "file": "raw/reception_desk_standing_vintage_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "two cards on the top beside the bell (small prop)"
+  ]
+ },
+ {
+  "file": "raw/service_counter_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "wrong shape: a U of counter, shelf and second counter (fault 7)",
+   "papers besides the bell (props)"
+  ]
+ },
+ {
+  "file": "raw/slide_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "taller than wide (98 x 104): a lying object should be wider than tall (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/snow_pile_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "two twigs poke out (small props)"
+  ]
+ },
+ {
+  "file": "raw/snow_pile_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a small detached lump of snow at the lower right"
+  ]
+ },
+ {
+  "file": "raw/top_books_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "seen from a corner rather than front-on",
+   "loose papers under the stack"
+  ]
+ },
+ {
+  "file": "raw/towel_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "lies at a slant with folded corners, not square to the row (fault 4)",
+   "a pair of flip-flops beside it (prop)"
+  ]
+ },
+ {
+  "file": "raw/train_nose_n_vintage_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "tall and narrow (42 x 120): it stands down a column while the notes say heading n lies across two squares (128 x 64)"
+  ]
+ },
+ {
+  "file": "raw/train_nose_n_vintage_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "tall and narrow (42 x 122): stands down a column while the notes say heading n lies across two squares (128 x 64)",
+   "no brass bell or red buffers visible"
+  ]
+ },
+ {
+  "file": "raw/train_nose_w_vintage_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a side elevation lying across (105 x 90), while the notes say heading e and w stand down a column (64 x 128)",
+   "sliced off flat at its right end (the boiler stops at a straight cut)"
+  ]
+ },
+ {
+  "file": "raw/train_nose_w_vintage_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a side elevation lying across (106 x 88), while the notes say heading w stands down a column (64 x 128)",
+   "sliced off flat at its right end"
+  ]
+ },
+ {
+  "file": "raw/trunk_stack_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "seen from a front corner (three-quarter view), not front-on (fault 4; noted in docs/Art.md 12.33 for this kind)"
+  ]
+ },
+ {
+  "file": "raw/two-seat_sofa_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a red throw draped over the lower seat (prop)",
+   "olive rather than green"
+  ]
+ },
+ {
+  "file": "raw/vanity_unit_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "no tall mirror (asked by the prompt)"
+  ]
+ },
+ {
+  "file": "raw/vanity_unit_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "two basins where the prompt asks for one (wrong count)",
+   "no mirror"
+  ]
+ },
+ {
+  "file": "raw/work_table_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "crowded with props (fault 3)",
+   "a vice sticks out on the left side"
+  ]
+ },
+ {
+  "file": "tiles/stone_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "almost identical to stone_v1"
+  ]
+ },
+ {
+  "file": "tiles/stone_v3.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "almost identical to stone_v1"
+  ]
+ }
+]

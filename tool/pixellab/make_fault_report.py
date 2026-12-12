@@ -12,6 +12,7 @@ import base64
 import html
 import io
 import json
+import yaml
 from pathlib import Path
 
 from PIL import Image
@@ -66,22 +67,39 @@ def main():
         rows = []
         for x in items:
             rel = x["file"]
-            pic, moved = flagged_picture(rel)
-            md = (PL / rel).with_suffix(".md")
-            shows = ""
+            cur = PL / rel
+            md = cur.with_suffix(".md")
+            front = {}
             if md.exists():
-                for line in md.read_text(encoding="utf-8").splitlines():
-                    if line.startswith("shows:"):
-                        shows = line[6:].strip().strip('"')
-                        break
-            img = f'<img src="{data_uri(pic)}">' if pic else '<div class="none">no picture</div>'
-            kinds = as_list(x.get("contains_other_kinds"))
-            issues = as_list(x.get("issues"))
-            match = str(x.get("matches_name", "")).lower()
+                t = md.read_text(encoding="utf-8")
+                if t.startswith("---"):
+                    try:
+                        front = yaml.safe_load(t.split("---")[1]) or {}
+                    except yaml.YAMLError:
+                        front = {}
+            if not cur.exists() and front.get("file"):
+                cur = PL / front["file"]
+            # Current state from the image's own description (fixers update it); the
+            # flagged state from the fault list, shown only while it still applies.
+            kinds = as_list(front.get("contains_other_kinds", x.get("contains_other_kinds")))
+            issues = as_list(front.get("issues", x.get("issues")))
+            match = str(front.get("matches_name", x.get("matches_name", ""))).lower()
+            status = str(front.get("status", "draft"))
+            fixed = (not issues and not kinds and match not in ("no", "false")) or status == "replaced"
+            old_pic, moved = flagged_picture(rel)
+            pics = ""
+            if moved and old_pic is not None and cur.exists():
+                pics = (f'<div class="cap">before</div><img src="{data_uri(old_pic)}">'
+                        f'<div class="cap">now</div><img src="{data_uri(cur)}">')
+            elif cur.exists():
+                pics = f'<img src="{data_uri(cur)}">'
+            else:
+                pics = '<div class="none">no picture</div>'
+            state = ('<span class="ok">fixed</span>' if fixed else
+                     '<span class="moved">being fixed</span>' if moved else "")
             rows.append(
-                f'<tr><td class="pic">{img}</td><td><b>{html.escape(rel)}</b>'
-                f'{" <span class=moved>(being fixed)</span>" if moved else ""}'
-                f'<div class="shows">{html.escape(shows)}</div>'
+                f'<tr><td class="pic">{pics}</td><td><b>{html.escape(rel)}</b> {state}'
+                f'<div class="shows">{html.escape(str(front.get("shows", "")))}</div>'
                 + (f'<div class="bad">Not what its name says</div>' if match in ("no", "false") else "")
                 + (f'<div class="kinds">Other objects inside: {html.escape(", ".join(map(str, kinds)))}</div>' if kinds else "")
                 + "<ul>" + "".join(f"<li>{html.escape(str(i))}</li>" for i in issues) + "</ul></td></tr>")
@@ -97,11 +115,11 @@ def main():
  .what{{color:#aaa;font-size:14px}} table{{border-collapse:collapse;width:100%}}
  td{{border-bottom:1px solid #3a3742;padding:8px;vertical-align:top}} td.pic{{width:280px;text-align:center}}
  img{{image-rendering:pixelated;max-width:270px}} .shows{{color:#cfc9da;margin:4px 0}}
- .bad{{color:#ff8a80;font-weight:bold}} .kinds{{color:#ffcc80}} .moved{{color:#80cbc4;font-size:12px}}
+ .bad{{color:#ff8a80;font-weight:bold}} .ok{{color:#81c784;font-weight:bold}} .cap{{font-size:11px;color:#999}} .kinds{{color:#ffcc80}} .moved{{color:#80cbc4;font-size:12px}}
  ul{{margin:4px 0 0 18px;padding:0;color:#ddd;font-size:14px}} .none{{color:#888}}
 </style></head><body>
 <h1>PixelLab: the {total} faulty images the description pass found</h1>
-<p class="what">Each picture as it was flagged, what it shows, and what is wrong. Redraw, edit and free fixes are under way;
+<p class="what">Each picture with what it shows now and what is still wrong, read from its own description (updated by the fixers); a fixed one shows before and now. Redraw, edit and free fixes are under way;
 the minor ones wait for your review.</p>
 {"".join(sections)}
 </body></html>""", encoding="utf-8")

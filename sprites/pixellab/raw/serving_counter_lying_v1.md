@@ -24,9 +24,11 @@ casts_shadow: yes
 blank_top: no   # a surface kind (table_tops.dart); this is the drawn-top variant
 contains: [steel counter, food trays, ladles, stack of plates, utensil pot, sneeze guard]
 contains_other_kinds: []
-issues: ["a stray grey fragment of another drawing at the bottom edge, cut off by the canvas", crowded top (fault 3)]
+issues: ["crowded top (fault 3)"]
 status: draft
 review: ""
 ---
 
 A steel counter under a sneeze guard with six trays of food (stew, peas, pasta), ladles, a utensil pot at the left and a stack of plates at the right. A small grey piece of some other drawing pokes up from the bottom edge below it.
+
+Fix 2026-12-12 (free fixes, Pillow, no PixelLab): removed the stray grey fragment of another drawing cut by the bottom edge (158 px).

@@ -1,0 +1,1371 @@
+[
+ {
+  "file": "banners/catcafe_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "only the left third is drawn: the right two thirds are plain cream background"
+  ]
+ },
+ {
+  "file": "corners/corner_cafe_counter_ne_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cake stand"
+  ],
+  "issues": [
+   "crowded top: cake dome, espresso machine, grinder, jars, cups and a till (fault 3)"
+  ]
+ },
+ {
+  "file": "corners/corner_cafe_counter_ne_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cake stand"
+  ],
+  "issues": [
+   "crowded top: espresso machine, two grinders, cake dome, bottles and bags (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/bank_teller_counter_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "an L-shaped layout, not one straight counter down the column (fault 4)",
+   "a separate small cabinet with a framed sign stands beside it (where the owner's stool was)"
+  ]
+ },
+ {
+  "file": "raw/cargo_net_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate",
+   "sack"
+  ],
+  "issues": [
+   "contains crates and sacks, both kinds of their own (fault 1; the prompt asks for \"sacks and boxes\")",
+   "drawn as a tall heap seen from the front, not a net lying flat (a flat kind)"
+  ]
+ },
+ {
+  "file": "raw/cargo_net_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate",
+   "sack"
+  ],
+  "issues": [
+   "contains crates and sacks (fault 1)",
+   "a heap, not a net lying flat"
+  ]
+ },
+ {
+  "file": "raw/cart_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "sack"
+  ],
+  "issues": [
+   "loaded with sacks (a kind of its own) and pumpkins (fault 1/3)"
+  ]
+ },
+ {
+  "file": "raw/coffee_bar_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cake stand"
+  ],
+  "issues": [
+   "crowded top: two cookie domes, grinder, cups and jug besides the machine (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_cafe_counter_sw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cake stand"
+  ],
+  "issues": [
+   "stepped, Z-like outline rather than a clean L",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_cafe_counter_sw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant",
+   "cake stand"
+  ],
+  "issues": [
+   "two potted plants on it (fault 1)",
+   "the small coffee bag on the lower edge the owner asked to remove is still there",
+   "stepped outline",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_desk_nw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool",
+   "reading lamp"
+  ],
+  "issues": [
+   "a round stool drawn at the desk (fault 1)",
+   "a desk lamp on it (fault 2)",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/dining_table_vintage_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "reading lamp"
+  ],
+  "issues": [
+   "a lamp on the table (fault 2; the prompt asks for a brass lamp)",
+   "four chairs drawn round it (seats)",
+   "seen from above at three-quarters",
+   "the chairs touch the bottom edge"
+  ]
+ },
+ {
+  "file": "raw/food_bowl_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "mat"
+  ],
+  "issues": [
+   "sits on a little mat (mat is a kind; the prompt asks for it)"
+  ]
+ },
+ {
+  "file": "raw/food_bowl_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "round rug"
+  ],
+  "issues": [
+   "sits on an oval braided rug (a rug kind; the prompt asks for a mat)"
+  ]
+ },
+ {
+  "file": "raw/haystack_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "ladder"
+  ],
+  "issues": [
+   "a ladder leans on it (fault 1)",
+   "a heap seen from the front, not lying down the column"
+  ]
+ },
+ {
+  "file": "raw/haystack_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cart",
+   "sack"
+  ],
+  "issues": [
+   "a wheelbarrow, sacks and pumpkins at its foot (fault 1)",
+   "a heap seen from the front"
+  ]
+ },
+ {
+  "file": "raw/life_duck_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a patch of water drawn under the duck (fault 6, ground under it)",
+   "reads as a grown duck rather than a duckling"
+  ]
+ },
+ {
+  "file": "raw/long_desk_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "reading lamp"
+  ],
+  "issues": [
+   "a desk lamp on it (fault 2)",
+   "the laptop screen faces the viewer (fault 8)",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/pastry_case_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cake stand"
+  ],
+  "issues": [
+   "the glass is cut fully transparent, so the floor will show through round the cakes (holes of 17% of the object)",
+   "a tiered cake stand inside"
+  ]
+ },
+ {
+  "file": "raw/piano_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "a potted plant on top (fault 1)",
+   "props on top (metronome, jar, bottle)"
+  ]
+ },
+ {
+  "file": "raw/raft_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "suitcase"
+  ],
+  "issues": [
+   "a backpack on it (luggage, fault 1)",
+   "an anchor and a sail added (props)"
+  ]
+ },
+ {
+  "file": "raw/slide_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a patch of earth and grass under its foot (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/tool_bench_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "reading lamp",
+   "crate"
+  ],
+  "issues": [
+   "a desk lamp on it (fault 2)",
+   "crates under it (fault 1)",
+   "crowded"
+  ]
+ },
+ {
+  "file": "raw/wagon_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "hay bale",
+   "sack",
+   "lantern"
+  ],
+  "issues": [
+   "loaded with hay bales and sacks (fault 1)",
+   "a lit lantern hangs on it (fault 2)",
+   "a stray grey dome fragment at the bottom edge, cut off"
+  ]
+ },
+ {
+  "file": "raw/washing_line_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "basket"
+  ],
+  "issues": [
+   "a laundry basket at its foot (fault 1)",
+   "grass patches under the posts (fault 6)",
+   "hanging socks could be read as the sock find"
+  ]
+ },
+ {
+  "file": "raw/washing_line_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "basket"
+  ],
+  "issues": [
+   "a laundry basket at its foot (fault 1)",
+   "grass under the posts (fault 6)",
+   "striped socks could be read as the sock find"
+  ]
+ },
+ {
+  "file": "raw/window_seat_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "three small potted plants on the sill (fault 1)",
+   "the window panes are cut transparent"
+  ]
+ },
+ {
+  "file": "raw/window_seat_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "basket"
+  ],
+  "issues": [
+   "two small wicker baskets in the drawers under the seat (fault 1)"
+  ]
+ },
+ {
+  "file": "raw/workbench_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lantern"
+  ],
+  "issues": [
+   "a lit lantern hangs from it (fault 2)"
+  ]
+ },
+ {
+  "file": "anim/seesaw_standing_v1_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "cut at the top edge of the canvas (the far end of the log touches it)",
+   "reads more as a lying tree log or a totem than a playground seesaw"
+  ]
+ },
+ {
+  "file": "banners/farm_cat_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the sky is a flat pale cream with no blue: the scene floats on an empty background"
+  ]
+ },
+ {
+  "file": "banners/home_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the sky is a flat pale cream with no blue: the scene floats on an empty background"
+  ]
+ },
+ {
+  "file": "raw/bamboo_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: a grassy earth mound (8b fault 6)",
+   "a fragment of another bamboo drawing is cut off at the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/bamboo_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: a grassy earth mound with pebbles (8b fault 6)",
+   "a fragment of another bamboo drawing is cut off at the bottom edge of the canvas",
+   "gaps between the canes are enclosed transparent areas (about 11% of the drawing)"
+  ]
+ },
+ {
+  "file": "raw/barrier_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "two amber warning lamps on top of the posts: a light source on a kind that is not a light (8b fault 2)"
+  ]
+ },
+ {
+  "file": "raw/cargo_net_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate",
+   "sack",
+   "barrel"
+  ],
+  "issues": [
+   "crates, sacks and a barrel drawn under the net: other kinds of the game inside it (8b fault 1)",
+   "cargo net is a flat kind (no shadow) but this is a tall heap of cargo, not a flat net"
+  ]
+ },
+ {
+  "file": "raw/cargo_net_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate",
+   "sack"
+  ],
+  "issues": [
+   "crates and sacks drawn under the net: other kinds of the game inside it (8b fault 1)",
+   "cargo net is a flat kind (no shadow) but this is a lumpy heap of cargo"
+  ]
+ },
+ {
+  "file": "raw/cat_bed_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "mouse (toy; reads as the Cats mode mouse piece)"
+  ],
+  "issues": [
+   "a toy mouse lies in the bed: it can be read as the Cats mouse piece or a hidden find"
+  ]
+ },
+ {
+  "file": "raw/corner_bench_se_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lantern"
+  ],
+  "issues": [
+   "a small lantern stands on the corner post: another kind and a light source on a non-light object (8b faults 1 and 2)"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_ne_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "props crowding the top: bread board with knife, a stack of bowls and a tea towel (8b fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_ne_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "a potted plant on the worktop: another kind of the game (8b fault 1)",
+   "props crowding the top: jars, a frying pan and a tea towel (8b fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_desk_se_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool",
+   "lamp (small lantern-like lamp on the hutch)"
+  ],
+  "issues": [
+   "a round stool in front of the desk: another kind (8b fault 1)",
+   "a small lit lamp on the hutch: a light source on a non-light object (8b fault 2)",
+   "props crowding the top (8b fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_desk_se_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant",
+   "chair"
+  ],
+  "issues": [
+   "potted plants on and around the desk and a swivel chair in front of it: other kinds (8b fault 1)",
+   "props crowding the top (8b fault 3)"
+  ]
+ },
+ {
+  "file": "raw/display_case_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "ruby (find): the red jewel reads as the Detective ruby"
+  ],
+  "issues": [
+   "a red jewel in the case reads as the ruby, the Detective find",
+   "large see-through areas: glass and the space under the table (about 22% enclosed transparency; glass allowed, the under-table gap is not glass)"
+  ]
+ },
+ {
+  "file": "raw/fir_tree_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lost present (find): presents at its foot"
+  ],
+  "issues": [
+   "wrapped presents at its foot can be read as the Christmas find \"lost present\""
+  ]
+ },
+ {
+  "file": "raw/hedge_nw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground and props at its foot: grass tufts, flowers, twigs and a trowel (8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/hedge_nw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground and props at its foot: grass tufts, flowers and shears (8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/larder_shelves_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate",
+   "basket"
+  ],
+  "issues": [
+   "a wooden crate and baskets on the floor in front: other kinds (8b fault 1)",
+   "jars stacked over the top edge and goods spilling in front (8b fault 3)",
+   "about square (107x107) for a lying object"
+  ]
+ },
+ {
+  "file": "raw/paint_pot_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "red paint drops drawn on the ground around the tin (8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/skylight_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a whole patch of roof tiles drawn round it: ground under the object that the board's roof floor already draws (8b fault 6)",
+   "a raised pitched lantern light, not flat, though skylight is a flat kind with no shadow",
+   "wider than tall (110x106) for a standing object (check 5)"
+  ]
+ },
+ {
+  "file": "raw/small_rock_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "pebbles, grass and flowers at its foot (ground, 8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/sunbed_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "towel"
+  ],
+  "issues": [
+   "a folded towel lies on it: the towel is a kind of its own (8b fault 1)"
+  ]
+ },
+ {
+  "file": "raw/toy_shelf_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lost toy train (find): a toy train on the bottom shelf"
+  ],
+  "issues": [
+   "a toy train on the bottom shelf reads as the Christmas find \"lost toy train\"",
+   "no back panel: the spaces between toys are transparent (about 15%), the floor will show through (8b fault 5)",
+   "letters on the blocks (no text rule)"
+  ]
+ },
+ {
+  "file": "raw/toy_shelf_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lost present (find): wrapped presents on the shelves"
+  ],
+  "issues": [
+   "wrapped presents read as the Christmas find \"lost present\"",
+   "no back panel: transparent between the toys (about 9%) (8b fault 5)",
+   "touches the bottom edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/train_nose_w_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a rail track drawn under it (ground, 8b fault 6)",
+   "side view of the whole train, the carriage cut off at the right",
+   "wider than tall (116x83) though the notes say e and w stand down a column (64x128)"
+  ]
+ },
+ {
+  "file": "raw/train_nose_w_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a rail track drawn under it (ground, 8b fault 6)",
+   "side view, cut off at the right",
+   "wider than tall (116x82) though the notes say e and w stand down a column (64x128)"
+  ]
+ },
+ {
+  "file": "raw/trough_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "weeds round its foot (ground, 8b fault 6)"
+  ]
+ },
+ {
+  "file": "raw/wagon_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "ladder"
+  ],
+  "issues": [
+   "a ladder lies in the wagon bed: another kind (8b fault 1)",
+   "touches the top edge of the canvas (cut)"
+  ]
+ },
+ {
+  "file": "raw/wagon_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "sack"
+  ],
+  "issues": [
+   "touches the top edge of the canvas (cut)",
+   "sacks inside (sack is a kind of its own)"
+  ]
+ },
+ {
+  "file": "raw/wrapping_table_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool",
+   "lost present (find): wrapped presents"
+  ],
+  "issues": [
+   "a round stool under the table: another kind (8b fault 1)",
+   "wrapped presents on and under it read as the Christmas find \"lost present\"",
+   "paper scraps on the floor and a crowded top (8b fault 3)"
+  ]
+ },
+ {
+  "file": "raw/wrapping_table_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "basket (the waste basket)",
+   "lost present (find): wrapped presents"
+  ],
+  "issues": [
+   "a waste basket on the floor beside it (basket is a kind)",
+   "presents read as the Christmas find \"lost present\"",
+   "crowded top (8b fault 3)",
+   "taller than wide (92x106) for a lying object (check 5)"
+  ]
+ },
+ {
+  "file": "corners/corner_cafe_counter_se_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "potted plants on the counter (plant is a kind of its own)",
+   "crowded top (fault 3)",
+   "a small object sits on the bottom-right edge of the front run (owner flagged it on the earlier set)"
+  ]
+ },
+ {
+  "file": "raw/bamboo_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: a round grass and soil patch (fault 6)",
+   "leaves reach the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/bamboo_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: a round grass and soil patch (fault 6)",
+   "leaves reach the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/barrier_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: grass tufts at both posts (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/bicycle_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "extra props: a box on the rear rack and items in the basket"
+  ]
+ },
+ {
+  "file": "raw/bread_oven_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "log pile"
+  ],
+  "issues": [
+   "a stack of firewood logs under the oven (log pile is a kind of its own)"
+  ]
+ },
+ {
+  "file": "raw/cargo_pallet_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate"
+  ],
+  "issues": [
+   "crates are a kind of their own (asked by its own prompt; owner rule: no other clue kind inside)",
+   "nearly square box (104x100) for a lying two-square object"
+  ]
+ },
+ {
+  "file": "raw/cargo_pallet_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate"
+  ],
+  "issues": [
+   "crates are a kind of their own (asked by its own prompt)",
+   "nearly square box (106x90) for a lying two-square object"
+  ]
+ },
+ {
+  "file": "raw/corner_bench_sw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lantern"
+  ],
+  "issues": [
+   "a small lantern stands on the corner post (fault 1/2: a light kind on a non-light object)"
+  ]
+ },
+ {
+  "file": "raw/corner_counter_nw_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "a potted plant on the counter (plant is a kind)",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/corner_desk_sw_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool",
+   "lantern"
+  ],
+  "issues": [
+   "a stool stands in front of the desk (fault 1)",
+   "a lantern-like lamp on the hutch (fault 2)",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/feed_bin_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "sack"
+  ],
+  "issues": [
+   "a sack of grain beside it (sack is a kind)",
+   "spilled grain on the floor",
+   "box nearly square (108x86) for a lying two-square object"
+  ]
+ },
+ {
+  "file": "raw/hedge_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground litter: fallen leaves and twigs drawn under it"
+  ]
+ },
+ {
+  "file": "raw/lane_rope_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: a strip of water around the floats (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/lane_rope_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn under it: a strip of water (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/log_pile_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground drawn around it: grass tufts and chips at its foot and sides (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/log_pile_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground litter: chips and twigs at its foot",
+   "the back logs stand up like a palisade more than lying down the column"
+  ]
+ },
+ {
+  "file": "raw/piano_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool"
+  ],
+  "issues": [
+   "a piano bench/stool stands at its right (a seat kind of its own, fault 1)"
+  ]
+ },
+ {
+  "file": "raw/reception_desk_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "a potted plant on the desk (plant is a kind)",
+   "crowded top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/ski_rack_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lantern"
+  ],
+  "issues": [
+   "a lantern hangs on its right post (fault 1/2)",
+   "ground drawn under it: snow drift (fault 6)",
+   "nearly square (106x99) for a lying object"
+  ]
+ },
+ {
+  "file": "raw/waterfall_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground litter: pebbles and grass tufts scattered round the pool"
+  ]
+ },
+ {
+  "file": "raw/waterfall_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "ground litter: pebbles round the pool"
+  ]
+ },
+ {
+  "file": "raw/wrapping_table_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool"
+  ],
+  "issues": [
+   "a stool stands at its right (fault 1)",
+   "drawn front-on like a lying workbench, not running down a column (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/bunk_berth_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "suitcase"
+  ],
+  "issues": [
+   "a suitcase and slippers on the floor under the bed"
+  ]
+ },
+ {
+  "file": "raw/bunk_berth_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lantern",
+   "crate"
+  ],
+  "issues": [
+   "a lantern on a shelf (a light source on a non-light kind)",
+   "a crate and a backpack on the floor"
+  ]
+ },
+ {
+  "file": "raw/cargo_pallet_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate"
+  ],
+  "issues": [
+   "three wooden crates on the pallet (asked by the prompt, but crate is a kind of its own: fault 1)"
+  ]
+ },
+ {
+  "file": "raw/cargo_pallet_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate"
+  ],
+  "issues": [
+   "wooden crates on the pallet (asked by the prompt, but crate is a kind of its own: fault 1)"
+  ]
+ },
+ {
+  "file": "raw/corner_cafe_counter_ne_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cake stand"
+  ],
+  "issues": [
+   "props crowding the top (fault 3)",
+   "a glass cake dome on a stand (cake stand kind; the dome asked by the prompt)"
+  ]
+ },
+ {
+  "file": "raw/picnic_blanket_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "basket"
+  ],
+  "issues": [
+   "grass drawn under it (fault 6)",
+   "a wicker basket (basket kind, asked by the prompt)",
+   "props: thermos, cups, food"
+  ]
+ },
+ {
+  "file": "raw/planter_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "stray plant bits detached at the bottom of the canvas, cut by the edge"
+  ]
+ },
+ {
+  "file": "raw/planter_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "stray plant bits detached at the bottom of the canvas, cut by the edge"
+  ]
+ },
+ {
+  "file": "raw/sleigh_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "lantern"
+  ],
+  "issues": [
+   "a small lantern on it (a light on a non-light kind, fault 1/2)",
+   "snow drawn under the runners (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/sleigh_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "sack"
+  ],
+  "issues": [
+   "a sack of presents (sack kind) and many props (fault 1/3)"
+  ]
+ },
+ {
+  "file": "raw/vanity_unit_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "a potted plant on it (plant kind, fault 1)",
+   "toiletries crowding the top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/vanity_unit_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "potted plants on its shelves (plant kind, fault 1)",
+   "props: bottles, a towel, baskets (fault 3)"
+  ]
+ },
+ {
+  "file": "anim/life_snail_crawl_f0.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a dark green streak under the foot reads as a strip of ground (fault 6, minor)"
+  ]
+ },
+ {
+  "file": "raw/bathtub_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "mat"
+  ],
+  "issues": [
+   "a bath mat drawn on the floor in front of it (a rug/mat kind; fault 1)",
+   "a dark shadow patch drawn under it (fault 6)",
+   "foam hides the water; a bath caddy and soap added (props, fault 3)"
+  ]
+ },
+ {
+  "file": "raw/bread_rack_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "sack"
+  ],
+  "issues": [
+   "two flour sacks on the bottom shelf read as the sack kind (fault 1)"
+  ]
+ },
+ {
+  "file": "raw/cat_tree_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cat tunnel"
+  ],
+  "issues": [
+   "a fabric tunnel at its right reads as the cat tunnel kind (fault 1)"
+  ]
+ },
+ {
+  "file": "raw/cat_tree_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cat bed"
+  ],
+  "issues": [
+   "a round basket bed on a post reads as the cat bed kind (fault 1, minor)"
+  ]
+ },
+ {
+  "file": "raw/corner_cafe_counter_nw_blank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "rough planks and iron corner plates read as a crate or workbench rather than a cafe counter"
+  ]
+ },
+ {
+  "file": "raw/kitchen_worktop_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "a potted plant on the top (the plant kind, fault 1)",
+   "a kettle on the hob (prop)"
+  ]
+ },
+ {
+  "file": "raw/lifeboat_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "swim ring"
+  ],
+  "issues": [
+   "two lifebuoys on its sides read as the swim ring kind (fault 1, minor)"
+  ]
+ },
+ {
+  "file": "raw/reception_desk_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "reading lamp"
+  ],
+  "issues": [
+   "a desk lamp on it (a light on a non-light, the reading lamp kind; faults 1 and 2)",
+   "props crowd the top (fault 3)",
+   "lamp and papers touch the top edge of the canvas"
+  ]
+ },
+ {
+  "file": "raw/scratching_post_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "mouse (find)"
+  ],
+  "issues": [
+   "a toy mouse on the base (the mouse is the Cats find; fault 1)"
+  ]
+ },
+ {
+  "file": "raw/service_counter_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "a potted plant on the top (the plant kind, fault 1)",
+   "props besides the bell (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/shop_counter_lying_blank_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "rough planks and iron corners read as a crate or workbench (minor)"
+  ]
+ },
+ {
+  "file": "raw/sleigh_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "sack"
+  ],
+  "issues": [
+   "sacks and presents piled in it (the sack kind, props; fault 1/3)"
+  ]
+ },
+ {
+  "file": "raw/stall_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "fir tree"
+  ],
+  "issues": [
+   "a tiny fir tree among the goods (the fir tree kind, fault 1, minor)"
+  ]
+ },
+ {
+  "file": "raw/top_sewing_basket_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a square box rather than a basket (minor)"
+  ]
+ },
+ {
+  "file": "raw/umbrella_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "small table"
+  ],
+  "issues": [
+   "a small round table on the pole (the small table kind, fault 1)",
+   "a patch of sand drawn under it (fault 6)"
+  ]
+ },
+ {
+  "file": "raw/work_table_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "basket"
+  ],
+  "issues": [
+   "two wicker baskets under it (the basket kind, fault 1)"
+  ]
+ },
+ {
+  "file": "raw/bathtub_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "towel"
+  ],
+  "issues": [
+   "a stack of folded towels drawn beside the tub, outside its outline (towel is a kind of its own)",
+   "bubble bath rather than plain light blue water"
+  ]
+ },
+ {
+  "file": "raw/corner_cafe_counter_se_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "cake stand"
+  ],
+  "issues": [
+   "wrong shape: the bottom part is wider than one square, so the counter is a stepped C rather than a clean L of three squares (fault 7)",
+   "crowded with props: espresso machine, cake dome, cup stacks, plate stacks, jar (fault 3)",
+   "a glass cake dome on a stand (cake stand is a kind of its own; the prompt asks for it)"
+  ]
+ },
+ {
+  "file": "raw/corner_cafe_counter_se_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant",
+   "cake stand"
+  ],
+  "issues": [
+   "wrong shape: the lower block is wider than one square, a stepped C rather than a clean L (fault 7)",
+   "potted plants on the counter (plant is a kind of its own)",
+   "crowded with props (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/drying_rack_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "paint pot"
+  ],
+  "issues": [
+   "paint pots on the workbench (paint pot is a kind of its own)",
+   "paint drips and blobs drawn on the floor below it (ground)"
+  ]
+ },
+ {
+  "file": "raw/drying_rack_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "stool"
+  ],
+  "issues": [
+   "a stool at its foot (stool is a kind of its own)",
+   "a bucket and paint drips on the floor (props, ground)",
+   "nearly square (110 x 108): a lying object should be clearly wider than tall (fault 4)"
+  ]
+ },
+ {
+  "file": "raw/fallen_pillar_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "grass tufts and moss at its pieces (some ground)",
+   "loose rubble pieces around the break"
+  ]
+ },
+ {
+  "file": "raw/fence_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "grass tufts at the post feet (ground drawn under it, fault 6)",
+   "161 px wide on a 192 canvas: short of three squares"
+  ]
+ },
+ {
+  "file": "raw/flower_stall_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "planter"
+  ],
+  "issues": [
+   "a planter box and a bucket of flowers stand on the floor in front of the cart (planter is a kind of its own)",
+   "flowers in clay pots and hanging baskets rather than buckets of bouquets"
+  ]
+ },
+ {
+  "file": "raw/haystack_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "barrel"
+  ],
+  "issues": [
+   "a barrel stands beside the haystack (barrel is a kind of its own)",
+   "a pitchfork leans against it (prop)"
+  ]
+ },
+ {
+  "file": "raw/haystack_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a cart wheel leans against it (prop)",
+   "loose straw spread on the floor in front (ground)"
+  ]
+ },
+ {
+  "file": "raw/long_desk_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "plant"
+  ],
+  "issues": [
+   "a potted plant on the desk (plant is a kind of its own)",
+   "the monitor screen faces the viewer (fault 8)",
+   "props on top (fault 3)"
+  ]
+ },
+ {
+  "file": "raw/picnic_blanket_standing_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "basket"
+  ],
+  "issues": [
+   "a patch of grass drawn under and around it (ground, fault 6)",
+   "a pie, plates and bottles on it (props)",
+   "a wicker basket on a corner (basket is a kind of its own; the prompt asks for it)"
+  ]
+ },
+ {
+  "file": "raw/picnic_blanket_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "basket"
+  ],
+  "issues": [
+   "a patch of grass under and around it (ground, fault 6)",
+   "a book, fruit, bottles and a plate on it (props)",
+   "a wicker basket on a corner (basket is a kind of its own)"
+  ]
+ },
+ {
+  "file": "raw/raft_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "barrel",
+   "crate",
+   "lantern"
+  ],
+  "issues": [
+   "a barrel, a crate and a lantern on the deck (each a kind of its own, fault 1; the lantern is a light, fault 2)",
+   "a canvas sheet on it (prop)"
+  ]
+ },
+ {
+  "file": "raw/slide_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "a mound of earth and grass at the slide's foot (ground, fault 6)"
+  ]
+ },
+ {
+  "file": "raw/swim_ring_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "the hole is filled with sand colour and a sand halo is drawn round it (ground, fault 6)"
+  ]
+ },
+ {
+  "file": "raw/tractor_standing_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "crate"
+  ],
+  "issues": [
+   "wooden crates sit on the mudguards (crate is a kind of its own, fault 1)",
+   "a canvas canopy on poles, not asked"
+  ]
+ },
+ {
+  "file": "raw/trunk_stack_lying_v2.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [],
+  "issues": [
+   "seen from a corner (fault 4)",
+   "a dark shadow patch drawn under it (ground, fault 6)"
+  ]
+ },
+ {
+  "file": "raw/volleyball_net_lying_v1.png",
+  "matches_name": "yes",
+  "contains_other_kinds": [
+   "beach ball"
+  ],
+  "issues": [
+   "sand mounds with grass under the posts (ground, fault 6)",
+   "a volleyball on the sand (reads as a beach ball, a kind of its own)"
+  ]
+ }
+]

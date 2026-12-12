@@ -4,13 +4,13 @@ id: corner_sofa_se
 variant: v1
 kind: "corner sofa"
 group: object
-shows: "blue L-shaped sofa with cushions and a red throw, drawn at a diagonal angle"
+shows: "a navy-blue L-shaped sofa, back along the top and down the left, the bottom-right quarter empty"
 matches_name: yes
 canvas: 128x128
-object_box: 119x96
+object_box: 118x114
 squares: corner
 orientation: se
-front_on: no
+front_on: yes
 modes: [detective, cats, christmas]
 periods: [today]
 places: [home, hotel, hotel_vintage, home_cat, flats, cabin, workshop, village, ski, frozenlake, grandma]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["blue fabric L-sofa", "seat cushions", "two scatter cushions", "red striped throw over the arm"]
+contains: [blue L sofa, four cushions, red patterned throw]
 contains_other_kinds: []
-issues: ["drawn at a diagonal three-quarter angle, not front-on with square edges (fault 4)", "the L is not laid out as top arm plus left arm with the bottom-right quarter empty", "a red throw over the arm (prop)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A blue fabric sectional sofa turned at a diagonal, one long arm running from lower left to upper right, a short return at the back, two pale cushions and a red striped throw over the front arm.
+A navy-blue corner sofa seen from the front and above: the back runs along the top and down the left side, the bottom-right quarter empty. Beige and sage cushions in the corners and a red patterned throw over the lower end. Fix round 4 (2026-12-12): this file is the left-right mirror of corner_sofa_sw_v1 (the sw turn is the mirror of se), replacing a diagonal drawing.

@@ -25,7 +25,7 @@ casts_shadow: yes
 blank_top: no
 contains: [wooden shelving, jars of preserves, clay crocks, small sacks, hanging garlic and herbs]
 contains_other_kinds: []
-issues: ["small specks of transparency between items (about 2%)"]
+issues: []
 status: draft
 review: ""
 prompt: "larder shelves: wooden shelves of jars, tins and sacks, lying across: its long front side facing the viewer, its length running left to right, two squares long"
@@ -33,3 +33,5 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A wide dark wood shelving unit with two bays: preserves in jars, round clay pots and small sacks on three shelves, bunches of garlic and herbs hanging at the top left. Front-on across two squares.
+
+Fix 2026-12-12 (free fixes, Pillow, no PixelLab): filled the small enclosed specks of transparency between the jars with the surrounding shelf colour (168 px).

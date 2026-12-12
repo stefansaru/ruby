@@ -4,13 +4,13 @@ id: corner_sofa_se
 variant: v2
 kind: "corner sofa"
 group: object
-shows: "grey-blue sectional sofa with cushions and a mug and book on the chaise, at a diagonal angle"
+shows: "a grey-blue L-shaped sofa, back along the top and down the left, the bottom-right quarter empty"
 matches_name: yes
 canvas: 128x128
 object_box: 119x104
 squares: corner
 orientation: se
-front_on: no
+front_on: yes
 modes: [detective, cats, christmas]
 periods: [today]
 places: [home, hotel, hotel_vintage, home_cat, flats, cabin, workshop, village, ski, frozenlake, grandma]
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["grey-blue corduroy sofa", "chaise end", "navy, mustard and white cushions", "white throw", "mug and book on the chaise"]
+contains: [grey-blue L sofa, cushions, cream throw]
 contains_other_kinds: []
-issues: ["drawn at a diagonal angle, not front-on (fault 4)", "the L is not laid out on three squares with the bottom-right empty", "a mug and a book on the seat (props)"]
+issues: []
 status: draft
 review: ""
 ---
 
-A grey-blue ribbed sectional with a chaise, turned at a diagonal; navy, mustard and white cushions, a white throw, and a mug and open book lying on the chaise.
+A grey-blue corner sofa seen from the front and above: the back runs along the top and down the left side, the bottom-right quarter empty, navy and mustard cushions and a cream throw over the bend. Fix round 4 (2026-12-12): this file is the left-right mirror of corner_sofa_sw_v2 (the sw turn is the mirror of se), replacing a diagonal drawing.

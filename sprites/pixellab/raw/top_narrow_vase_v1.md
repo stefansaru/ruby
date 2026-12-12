@@ -4,29 +4,30 @@ id: top_narrow_vase
 variant: v1
 kind: top
 group: top
-shows: "a white plate with a fork and a knife"
-matches_name: no
+shows: "a blue bud vase with one red tulip"
+matches_name: yes
 canvas: 32x32
-object_box: 31x21
-squares: 1
+object_box: 11x30
+squares: "1"
 orientation: front
-front_on: n/a
-modes: [detective, cats, christmas]
+front_on: yes
+modes: ["detective", "cats", "christmas"]
 periods: []
 places: []
 areas: []
 floors: []
 occupancy: n/a
-tall: n/a
+tall: no
 emits_light: no
 animated: no
-casts_shadow: n/a
+casts_shadow: "n/a (drawn on a table top)"
 blank_top: no
-contains: [white plate, fork, knife]
+contains: ["blue vase", "one red tulip", "leaves"]
 contains_other_kinds: []
-issues: ["matches_name no: a place setting (plate, fork, knife), not a thin vase with a flower", the fork touches the left edge]
+issues: []
 status: draft
 review: ""
 ---
+A slim blue vase holding one red tulip with two leaves.
 
-A white round plate with a fork on its left and a knife on its right, seen from above. No vase and no flower.
+Fix 2026-12-12 (free fixes, no PixelLab): was raw/top_plates_set_v1.png (picture matched to the wrong name in one call)

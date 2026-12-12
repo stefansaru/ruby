@@ -24,9 +24,11 @@ casts_shadow: no
 blank_top: no
 contains: [snow band]
 contains_other_kinds: []
-issues: [one-pixel transparent columns at the left and right edges (may show a seam when tiled)]
+issues: []
 status: draft
 review: ""
 ---
 
 A wavy snow bank edge, white on top shading to blue, outlined in dark, 62 by 32; it stops one pixel short of both side edges.
+
+Fix 2026-12-12 (free fixes, Pillow, no PixelLab): filled the transparent left and right columns with the columns beside them so it tiles without a seam.

@@ -24,9 +24,10 @@ casts_shadow: yes
 blank_top: "yes (kind has a blank variant; this is the filled one)"
 contains: [orange-brown wood counter, panelled front, brass cash register at the right, stray cash register fragment at the bottom left]
 contains_other_kinds: []
-issues: 
-  - "a stray second cash register fragment, cut off by the bottom edge of the canvas"
+issues: []
 status: draft
 ---
 
 A wooden checkout counter with a panelled front and an old brass cash register at its right end. Below it, at the bottom left, a second fragment of a cash register is cut off by the bottom edge of the canvas.
+
+Fix 2026-12-12 (free fixes, Pillow, no PixelLab): removed the stray second cash register fragment cut by the bottom edge (311 px).

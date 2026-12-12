@@ -24,9 +24,11 @@ casts_shadow: yes
 blank_top: no
 contains: [slatted wagon, two spoked wheels, drawbar, straw, small box]
 contains_other_kinds: []
-issues: ["a stray piece of another drawing at the bottom edge, cut off"]
+issues: []
 status: draft
 review: ""
 ---
 
 A wooden farm wagon from the side with slatted sides, two big spoked wheels, a drawbar to the right and a little straw and a box in it. Below it a stray wooden fragment of some other drawing touches the bottom edge.
+
+Fix 2026-12-12 (free fixes, Pillow, no PixelLab): removed the stray piece of another drawing cut by the bottom edge (611 px).

@@ -4,28 +4,31 @@ id: top_plates_set
 variant: v2
 kind: top
 group: top
-shows: "two glass bud vases, one with a red flower and one with a yellow flower"
-matches_name: no
+shows: "a blue and white decorative plate seen from above, a crossed pattern like a knife and fork"
+matches_name: yes
 canvas: 32x32
-object_box: 25x30
-squares: "1"
+object_box: 28x27
+squares: 1
 orientation: front
-front_on: yes
-modes: ["detective", "cats", "christmas"]
+front_on: n/a
+modes: [detective, cats, christmas]
 periods: []
 places: []
 areas: []
 floors: []
 occupancy: n/a
-tall: no
+tall: n/a
 emits_light: no
 animated: no
-casts_shadow: "n/a (drawn on a table top)"
+casts_shadow: n/a
 blank_top: no
-contains: ["blue glass bottle vase with a red flower", "clear bottle vase with a yellow flower"]
-contains_other_kinds: ["vase"]
-issues: ["shows two flower vases, not a plate with knife and fork (the name does not match)"]
+contains: [blue and white patterned plate]
+contains_other_kinds: []
+issues: []
 status: draft
 review: ""
 ---
-Two narrow glass bottles side by side, a red daisy-like flower in the blue one and a yellow one in the clear one. Not a plate set.
+
+A round blue-and-white plate with a crossed pattern, seen flat from above.
+
+Fix 2026-12-12 (free fixes, no PixelLab): was raw/top_narrow_vase_v2.png (picture matched to the wrong name in one call)

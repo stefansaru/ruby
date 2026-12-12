@@ -24,9 +24,10 @@ casts_shadow: yes
 blank_top: "yes (kind has a blank variant; this is the filled one)"
 contains: [dark wood counter, drawer, planked front, black cash register at the right, stray fragment at the bottom left]
 contains_other_kinds: []
-issues: 
-  - "a stray second cash register fragment, cut off by the bottom edge of the canvas"
+issues: []
 status: draft
 ---
 
 A dark weathered counter with a drawer and planked front, an old black cash register at its right end. A second fragment of a till is cut off by the bottom edge of the canvas at the lower left.
+
+Fix 2026-12-12 (free fixes, Pillow, no PixelLab): removed the stray second cash register fragment cut by the bottom edge (291 px).
