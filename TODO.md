@@ -1935,3 +1935,4 @@ in docs/History.md). Every item named here says what is left.
     band line across the face); the cat hats came out tiny and float. Fix: each look drawn ALONE
     by PixelLab at the size it is worn (about 48 px for people's hats and glasses), with its own
     outline, then placed on the head chart.
+  - Owner: the glasses need a two-tone frame and lenses with a glass-like shade (a pale tint and a glint), to stand out on the face.
