@@ -583,7 +583,8 @@ const Set<String> waterRooms = <String>{
 /// ([plankSpans]), never beside another.
 const Set<String> plankBridgeKinds = <String>{'plank bridge'};
 
-/// The kind on a station engine's front square (GEN-100): drawn heading
+/// The kind across a station engine's front line, two squares (GEN-100;
+/// one square until the cars grew two wide on 2026-12-12): drawn heading
 /// away from its cab (`Art.trainNose`).
 const String trainNoseKind = 'train nose';
 
@@ -776,12 +777,12 @@ const List<KindSpec> trainKinds = <KindSpec>[
   KindSpec('n', 'mail sacks', sit: true, shape: Shape.two),
   KindSpec('f', 'serving trolley', sit: false),
   KindSpec('p', 'driver seat', sit: true),
-  // The engine's front square (GEN-100; owner, 2026-12-11, night: "the
-  // engine's front square its drawn nose (an object, nobody on it)"). The
+  // The engine's front (GEN-100; owner, 2026-12-11, night: "the engine's
+  // front square its drawn nose (an object, nobody on it)"), across both
+  // lanes since the cars grew two wide (owner, 2026-12-12, option A). The
   // control desk, the control console and the bar counter left the
-  // trains with the station: an engine of two squares has its nose and its
-  // cab's seat, and a car one square wide no room for a counter.
-  KindSpec('h', 'train nose', sit: false),
+  // trains with the station: the engine has its nose and its cab's seat.
+  KindSpec('h', 'train nose', sit: false, shape: Shape.two),
 ];
 
 class SettingDef {
@@ -1306,8 +1307,9 @@ const List<SettingDef> todaySettings = <SettingDef>[
     // 60), nor in its station (the long bench is checked over the whole
     // place): the platforms have the park bench, the Waiting Room seats.
     <AreaSpec>[
-      // The cars, one square wide: names short enough to fit (the mock:
-      // "1st Class" and "Dining" fit, "First Class" and "Dining Car" not).
+      // The cars, two squares wide since 2026-12-12 (one until then): names
+      // short enough to fit (the mock: "1st Class" and "Dining" fit a car one
+      // square wide, "First Class" and "Dining Car" not).
       AreaSpec('Engine', 'hp', must: 'hp', grid: 0),
       AreaSpec('1st Class', 'ctlyz', must: 'cy'),
       AreaSpec('2nd Class', 'clyz', must: 'cy'),

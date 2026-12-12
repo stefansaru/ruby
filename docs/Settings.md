@@ -904,17 +904,27 @@ such"; ruled the same night on the mock boards (`output/scratch/more35/`): all f
 layouts, the generator varying between them; all three trains; the engine's front square
 its drawn nose, its back square the cab; an empty track no area.
 
-- **The tracks** run down the grid or across it, one square wide: one track with the
-  train on it (mock A, or C across), or two side by side with an island platform between,
-  the train on one and the other empty (B, on a grid six or more wide).
+- **The tracks** run down the grid or across it: the train's two squares deep (its cars'
+  two lanes), an empty one one square deep: one track with the train on it (mock A, or C
+  across), or two side by side with an island platform between, the train on one and the
+  other empty (B, on a grid six or more wide). *Why two deep (owner, 2026-12-12, option A of
+  `output/scratch/more48/`):* "only one makes it hard to distinguish the objects within each
+  car"; one square wide from the night of 2026-12-11 until then (docs/History.md). *Why the
+  empty track one deep (agent's choice, 2026-12-12):* a line of an empty track keeps only the
+  building's square, and two such lines would want two people on that one row.
 - **The train** stands on its track as at a terminus: its last car at the buffer stops by
-  the building, then the cars, each an area of its own, one square wide and two long, three
-  on a grid of nine or more (D): **1st Class**, **2nd Class**, the **Buffet**, the
-  **Sleeper**, the **Baggage Van**; and the **Engine** at the far end (two squares: the
-  `driver seat` on its cab, coupled to the cars, and the `train nose` on its front square,
-  nobody on it, facing out along the open track). Short names, to fit a car one square
-  wide. What is left of the track beyond the engine, and an empty track, are no squares at
-  all (`---`): rails as scenery, nobody stands there. *Why (the board review of
+  the building, then the cars, each an area of its own, two squares wide and three long (two
+  long for one car more where the track has only that left; mock D's long cars on every
+  grid): **1st Class**, **2nd Class**, the **Buffet**, the **Sleeper**, the **Baggage Van**;
+  and the **Engine** at the far end, two by two: its cab coupled to the cars, the `driver
+  seat` on one square of it and the other bare, and the `train nose` across its front line,
+  one object of two squares, nobody on it, facing out along the open track. A runner is drawn
+  down each car's aisle. What is left of the track beyond the engine, and an empty track,
+  are no squares at all (`---`): rails as scenery, nobody stands there.
+- **A grid of four** with the engine has no building: its track then holds the engine and a
+  short car (2 x 2) from edge to edge, where with the building's band it would hold the
+  engine alone (agent's choice, 2026-12-12: a train, not a lone engine, on every grid; the
+  second grid of a case of two, with no engine, keeps its building and a long car). *Why (the board review of
   2026-12-12):* with the Engine first by the building, as built that night, its nose
   faced straight into the building's wall; a real terminus has its buffer stops at the
   building and the engine at the far end facing out (docs/History.md).
@@ -929,8 +939,12 @@ its drawn nose, its back square the cab; an empty track no area.
 - **Doors:** each room of the building opens onto a platform beside it, else the yard,
   else a neighbour in the band, else from a bare square of its own onto the outdoors beside it; the cars have
   no door (couplers join them); windows on the cars' long sides (GEN-087).
-- A car one square wide may be filled end to end by what it is (a bunk berth, a seat pair
-  table), so long as a square holds a person.
+- **In a car** things stand on half its squares at most, so that each reads clearly, and
+  a square still holds a person; a thing lies along one lane, never across the aisle; two of
+  a kind never stand in a row along one lane, and touch across the aisle only face to face
+  (the same stretch of the car, one on each lane). *Why (owner, 2026-12-12):* "in a 2-wide
+  car, two of a kind may face each other across the aisle (never two in a row along one
+  side)". Until then a car one square wide could be filled end to end.
 - No corner of a station's grid is cut (the irregular slot draws it whole): its missing
   squares are its tracks.
 
@@ -960,7 +974,7 @@ The Snow Train: the same plan under snow (snowy platforms and forecourt, a garde
 the lantern for the street lamp, the barrier, pine tree, snow pile, snow bank, log, sledge,
 a fir tree in the Buffet, sacks in the Baggage Van and the Parcels); Frosty and the
 reindeer stand on its platforms, garden and forecourt (GEN-071). The Steam Train: the
-Train's lists, its own drawings (a steam engine's nose, `vintage/objects/train_nose_*`).
+Train's lists, its own drawings (a steam engine's nose, `vintage/wide/train_nose_*`).
 
 **No sofa, double bed, rug or long wooden bench in a train** (owner, 2026-12-03,
 `input/problem52.jpeg`, `problem60.jpeg`): the bed, sofa, long sofa, rug, long rug and long

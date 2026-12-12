@@ -277,16 +277,15 @@ void main() {
     expect(flamesOf(c, 1)!(<int>[0]), 1, reason: 'a bush has no flame');
   });
 
-  test(
-    'APP-UX-038 a train sways less: at most 0.4 of an art pixel, over 5 s',
-    () {
-      for (var t = 0.0; t < 10; t += 0.05) {
-        expect(swayAt(0, t).abs(), lessThanOrEqualTo(swayReach + 1e-9));
-      }
-      expect(swayReach, lessThanOrEqualTo(0.5));
-      expect(swayPeriod, 5);
-    },
-  );
+  test('APP-UX-038 a train bobs less than a float: one device pixel at most, '
+      'slower (owner, 2026-12-12: "less intense as the boat/duck water '
+      'bobbing")', () {
+    for (var t = 0.0; t < 10; t += 0.05) {
+      expect(trainBobAt(0, t).abs(), lessThanOrEqualTo(trainBobReach));
+    }
+    expect(trainBobReach, 1);
+    expect(trainBobPeriod, greaterThan(bobPeriod));
+  });
 
   test('APP-UX-038 a shadow starts at the foot of what casts it: the foot '
       'stays put, the tip leans and is pushed away', () {

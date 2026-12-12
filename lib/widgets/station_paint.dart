@@ -32,6 +32,10 @@ const double shellEnd = 1.5;
 /// (the board review of 2026-12-12).
 const double railsThroughFloor = 0.28;
 
+/// Half the width of the runner down a car's aisle, in art pixels: a strip
+/// of 8 across the line between its two lanes.
+const double runnerHalf = 4;
+
 /// How large a person sits inside a car, as a share of the square: 0.78,
 /// not the 0.9 of a head elsewhere, so the shell's rim reads over them
 /// (the mock boards; docs/ArtStyle.md 20).
@@ -39,10 +43,21 @@ const double carHeadShare = 0.78;
 
 /// The colours of one train's shells: body, its lit rim, its shade.
 class ShellColours {
-  const ShellColours(this.body, this.light, this.dark, {this.snow = false});
+  const ShellColours(
+    this.body,
+    this.light,
+    this.dark, {
+    this.snow = false,
+    this.runner = const Color(0xFF7A2E3A),
+    this.runnerEdge = const Color(0xFFC9A55A),
+  });
   final Color body;
   final Color light;
   final Color dark;
+
+  /// The runner down a car's aisle, and the pale line along its edges.
+  final Color runner;
+  final Color runnerEdge;
 
   /// Snow on the roof's rim (the Snow Train).
   final bool snow;
@@ -65,6 +80,7 @@ const ShellColours steamShell = ShellColours(
   Color(0xFF2E5E3E),
   Color(0xFF4E8A5A),
   Color(0xFF1C3A26),
+  runner: Color(0xFF8A2F2A),
 );
 
 const Color _ink = Color(0xFF1C0F1A);
@@ -121,14 +137,27 @@ class StationPlan {
       if (x.grid == gridIndex && cars.contains(x.area)) x.index,
   };
 
-  /// Whether the tracks run down the grid: a car's squares share a column.
+  /// Whether the tracks run down the grid: the engine's nose lies across
+  /// them (its two squares share a row), or else a car is longer down
+  /// than across (a car is two squares wide since 2026-12-12, GEN-100; a
+  /// grid without the engine has a long car).
   late final bool down = () {
-    final byArea = <int, Set<int>>{};
+    final nose = <Cell>[
+      for (final i in carCells)
+        if (c.cells[i].kind >= 0 &&
+            c.kinds[c.cells[i].kind].name == trainNoseKind)
+          c.cells[i],
+    ];
+    if (nose.length > 1) return nose.first.row == nose.last.row;
+    final byArea = <int, List<Cell>>{};
     for (final i in carCells) {
-      (byArea[c.cells[i].area] ??= <int>{}).add(c.cells[i].col);
+      (byArea[c.cells[i].area] ??= <Cell>[]).add(c.cells[i]);
     }
-    return byArea.values.any((Set<int> cols) => cols.length == 1) &&
-        !byArea.values.any((Set<int> cols) => cols.length > 1);
+    return byArea.values.any(
+      (List<Cell> sq) =>
+          sq.map((Cell x) => x.row).toSet().length >
+          sq.map((Cell x) => x.col).toSet().length,
+    );
   }();
 
   /// The squares the grid lacks: rails with no car on them.
@@ -155,9 +184,17 @@ class StationPlan {
   /// Whether square [index] is inside a car.
   bool inCar(int index) => carCells.contains(index);
 
-  /// The rails under every track square, the platforms' edges and the
-  /// buffer stops; under the objects. [rectOf] gives a square's box.
-  void paintTrack(Canvas canvas, Rect Function(int, int) rectOf, double cell) {
+  /// The rails under every track square, the platforms' edges, the buffer
+  /// stops and the runner down each car's aisle; under the objects.
+  /// [rectOf] gives a square's box; [shift] moves a car (by area) with its
+  /// bob (board_life.dart `trainBobOf`): its runner goes with it, the rails
+  /// stay.
+  void paintTrack(
+    Canvas canvas,
+    Rect Function(int, int) rectOf,
+    double cell, {
+    Map<int, Offset> shift = const <int, Offset>{},
+  }) {
     final p = cell / _px;
     for (final (r, k) in bare) {
       _rails(canvas, rectOf(r, k), p);
@@ -193,6 +230,77 @@ class StationPlan {
     }
     _platformEdges(canvas, rectOf, p);
     _bufferStops(canvas, rectOf, p);
+    _aisles(canvas, rectOf, p, shift);
+  }
+
+  /// The squares of each car on this grid, by area.
+  late final Map<int, List<Cell>> _byArea = () {
+    final out = <int, List<Cell>>{};
+    for (final i in carCells) {
+      (out[c.cells[i].area] ??= <Cell>[]).add(c.cells[i]);
+    }
+    return out;
+  }();
+
+  /// Whether area [a] is the engine.
+  bool _engine(int a) => c.areas[a].name == plan.engine;
+
+  /// A runner down the middle of each car but the engine, between its two
+  /// lanes, on its floor (option A of `output/scratch/more48/`, ruled by the
+  /// owner on 2026-12-12): a strip of carpet with a pale line along each
+  /// edge, from one end of the car's shell to the other.
+  void _aisles(
+    Canvas canvas,
+    Rect Function(int, int) rectOf,
+    double p,
+    Map<int, Offset> shift,
+  ) {
+    final paint = Paint()..isAntiAlias = false;
+    for (final MapEntry(key: a, value: squares) in _byArea.entries) {
+      if (_engine(a)) continue;
+      var box = rectOf(squares.first.row, squares.first.col);
+      for (final x in squares) {
+        box = box.expandToInclude(rectOf(x.row, x.col));
+      }
+      box = box.shift(shift[a] ?? Offset.zero);
+      final end = (shellEnd + 4) * p;
+      final strip = down
+          ? Rect.fromLTRB(
+              box.center.dx - runnerHalf * p,
+              box.top + end,
+              box.center.dx + runnerHalf * p,
+              box.bottom - end,
+            )
+          : Rect.fromLTRB(
+              box.left + end,
+              box.center.dy - runnerHalf * p,
+              box.right - end,
+              box.center.dy + runnerHalf * p,
+            );
+      canvas.drawRect(strip, paint..color = colours.runner);
+      paint.color = colours.runnerEdge;
+      if (down) {
+        canvas
+          ..drawRect(
+            Rect.fromLTWH(strip.left + p, strip.top, p, strip.height),
+            paint,
+          )
+          ..drawRect(
+            Rect.fromLTWH(strip.right - 2 * p, strip.top, p, strip.height),
+            paint,
+          );
+      } else {
+        canvas
+          ..drawRect(
+            Rect.fromLTWH(strip.left, strip.top + p, strip.width, p),
+            paint,
+          )
+          ..drawRect(
+            Rect.fromLTWH(strip.left, strip.bottom - 2 * p, strip.width, p),
+            paint,
+          );
+      }
+    }
   }
 
   Rect _inset(Rect rect, double p) => down
@@ -367,176 +475,200 @@ class StationPlan {
 
   /// Each car's shell over its squares (the engine's over its cab, the
   /// nose drawn), its windows on the long sides where the case has them,
-  /// and the couplers between cars: over the objects and the people.
-  void paintShells(Canvas canvas, Rect Function(int, int) rectOf, double cell) {
+  /// and the couplers between cars: over the objects and the people. A car
+  /// is moved by [shift] (by area), its bob; a coupler by the mean of the
+  /// two cars it joins.
+  void paintShells(
+    Canvas canvas,
+    Rect Function(int, int) rectOf,
+    double cell, {
+    Map<int, Offset> shift = const <int, Offset>{},
+  }) {
     final p = cell / _px;
     final colours = this.colours;
-    final byArea = <int, List<Cell>>{};
-    for (final i in carCells) {
-      (byArea[c.cells[i].area] ??= <Cell>[]).add(c.cells[i]);
-    }
-    for (final squares in byArea.values) {
-      final nose = squares.where(
-        (Cell x) => x.kind >= 0 && c.kinds[x.kind].name == trainNoseKind,
-      );
-      final body = squares.where((Cell x) => !nose.contains(x)).toList();
-      if (body.isEmpty) continue;
-      var box = rectOf(body.first.row, body.first.col);
-      for (final x in body) {
-        box = box.expandToInclude(rectOf(x.row, x.col));
-      }
-      var shell = _inset(box, p);
-      shell = down
-          ? Rect.fromLTRB(
-              shell.left,
-              shell.top + shellEnd * p,
-              shell.right,
-              shell.bottom - shellEnd * p,
-            )
-          : Rect.fromLTRB(
-              shell.left + shellEnd * p,
-              shell.top,
-              shell.right - shellEnd * p,
-              shell.bottom,
-            );
-      // The engine's shell runs on into its nose, which the drawing ends.
-      Side? open;
-      if (nose.isNotEmpty) {
-        final n = nose.first;
-        final b = body.first;
-        open = n.row < b.row
-            ? Side.north
-            : n.row > b.row
-            ? Side.south
-            : n.col < b.col
-            ? Side.west
-            : Side.east;
-        shell = switch (open) {
-          Side.north => Rect.fromLTRB(
-            shell.left,
-            box.top - p,
-            shell.right,
-            shell.bottom,
-          ),
-          Side.south => Rect.fromLTRB(
-            shell.left,
-            shell.top,
-            shell.right,
-            box.bottom + p,
-          ),
-          Side.west => Rect.fromLTRB(
-            box.left - p,
-            shell.top,
-            shell.right,
-            shell.bottom,
-          ),
-          Side.east => Rect.fromLTRB(
-            shell.left,
-            shell.top,
-            box.right + p,
-            shell.bottom,
-          ),
-        };
-      }
-      final round = Radius.circular(5 * p);
-      final rrect = RRect.fromRectAndCorners(
-        shell,
-        topLeft: open == Side.north || open == Side.west ? Radius.zero : round,
-        topRight: open == Side.north || open == Side.east ? Radius.zero : round,
-        bottomLeft: open == Side.south || open == Side.west
-            ? Radius.zero
-            : round,
-        bottomRight: open == Side.south || open == Side.east
-            ? Radius.zero
-            : round,
-      );
-      canvas.save();
-      if (open != null) {
-        // Nothing of the rim over the nose's drawing.
-        canvas.clipRect(box);
-      }
-      // The rim: the body's colour 3 pixels wide between two ink lines,
-      // lit on its top and left.
-      final rim = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3 * p
-        ..color = colours.body;
-      canvas.drawRRect(rrect.deflate(1.5 * p), rim);
-      final lit = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = p
-        ..color = colours.light;
+    for (final MapEntry(key: area, value: squares) in _byArea.entries) {
+      final by = shift[area] ?? Offset.zero;
       canvas
-        ..drawLine(
-          Offset(shell.left + 2 * p, shell.top + 6 * p),
-          Offset(shell.left + 2 * p, shell.bottom - 6 * p),
-          lit,
-        )
-        ..drawLine(
-          Offset(shell.left + 6 * p, shell.top + 2 * p),
-          Offset(shell.right - 6 * p, shell.top + 2 * p),
-          lit,
-        );
-      final ink = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = p
-        ..color = _ink;
-      canvas
-        ..drawRRect(rrect.deflate(p / 2), ink)
-        ..drawRRect(rrect.deflate(3.5 * p), ink..color = colours.dark);
-      if (colours.snow) {
-        final snow = Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5 * p
-          ..color = _snow;
-        canvas.drawLine(
-          Offset(shell.left + 5 * p, shell.top + 1.5 * p),
-          Offset(shell.right - 5 * p, shell.top + 1.5 * p),
-          snow,
-        );
-      }
-      // The windows: a pale strip on the rim where the case has one.
-      for (final x in body) {
-        final rect = rectOf(x.row, x.col);
-        for (final o in c.openings) {
-          if (o.cell != x.index || o.isDoor) continue;
-          final along = down
-              ? (o.side == Side.west || o.side == Side.east)
-              : (o.side == Side.north || o.side == Side.south);
-          if (!along) continue;
-          final pane = switch (o.side) {
-            Side.west => Rect.fromLTRB(
-              shell.left + p,
-              rect.top + 8 * p,
-              shell.left + 3 * p,
-              rect.bottom - 8 * p,
-            ),
-            Side.east => Rect.fromLTRB(
-              shell.right - 3 * p,
-              rect.top + 8 * p,
-              shell.right - p,
-              rect.bottom - 8 * p,
-            ),
-            Side.north => Rect.fromLTRB(
-              rect.left + 8 * p,
-              shell.top + p,
-              rect.right - 8 * p,
-              shell.top + 3 * p,
-            ),
-            Side.south => Rect.fromLTRB(
-              rect.left + 8 * p,
-              shell.bottom - 3 * p,
-              rect.right - 8 * p,
-              shell.bottom - p,
-            ),
-          };
-          canvas.drawRect(pane, Paint()..color = _window);
-        }
-      }
+        ..save()
+        ..translate(by.dx, by.dy);
+      _shell(canvas, rectOf, p, colours, squares);
       canvas.restore();
     }
-    // The buffer stop at the building's end of the train's track, the
-    // last car against it (a terminus; the board review of 2026-12-12).
+    _ends(canvas, rectOf, p, shift);
+  }
+
+  /// One car's shell, rim, windows.
+  void _shell(
+    Canvas canvas,
+    Rect Function(int, int) rectOf,
+    double p,
+    ShellColours colours,
+    List<Cell> squares,
+  ) {
+    final nose = squares.where(
+      (Cell x) => x.kind >= 0 && c.kinds[x.kind].name == trainNoseKind,
+    );
+    final body = squares.where((Cell x) => !nose.contains(x)).toList();
+    if (body.isEmpty) return;
+    var box = rectOf(body.first.row, body.first.col);
+    for (final x in body) {
+      box = box.expandToInclude(rectOf(x.row, x.col));
+    }
+    var shell = _inset(box, p);
+    shell = down
+        ? Rect.fromLTRB(
+            shell.left,
+            shell.top + shellEnd * p,
+            shell.right,
+            shell.bottom - shellEnd * p,
+          )
+        : Rect.fromLTRB(
+            shell.left + shellEnd * p,
+            shell.top,
+            shell.right - shellEnd * p,
+            shell.bottom,
+          );
+    // The engine's shell runs on into its nose, which the drawing ends.
+    Side? open;
+    if (nose.isNotEmpty) {
+      final n = nose.first;
+      final b = body.first;
+      open = down
+          ? (n.row < b.row ? Side.north : Side.south)
+          : (n.col < b.col ? Side.west : Side.east);
+      shell = switch (open) {
+        Side.north => Rect.fromLTRB(
+          shell.left,
+          box.top - p,
+          shell.right,
+          shell.bottom,
+        ),
+        Side.south => Rect.fromLTRB(
+          shell.left,
+          shell.top,
+          shell.right,
+          box.bottom + p,
+        ),
+        Side.west => Rect.fromLTRB(
+          box.left - p,
+          shell.top,
+          shell.right,
+          shell.bottom,
+        ),
+        Side.east => Rect.fromLTRB(
+          shell.left,
+          shell.top,
+          box.right + p,
+          shell.bottom,
+        ),
+      };
+    }
+    final round = Radius.circular(5 * p);
+    final rrect = RRect.fromRectAndCorners(
+      shell,
+      topLeft: open == Side.north || open == Side.west ? Radius.zero : round,
+      topRight: open == Side.north || open == Side.east ? Radius.zero : round,
+      bottomLeft: open == Side.south || open == Side.west ? Radius.zero : round,
+      bottomRight: open == Side.south || open == Side.east
+          ? Radius.zero
+          : round,
+    );
+    canvas.save();
+    if (open != null) {
+      // Nothing of the rim over the nose's drawing.
+      canvas.clipRect(box);
+    }
+    // The rim: the body's colour 3 pixels wide between two ink lines,
+    // lit on its top and left.
+    final rim = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3 * p
+      ..color = colours.body;
+    canvas.drawRRect(rrect.deflate(1.5 * p), rim);
+    final lit = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = p
+      ..color = colours.light;
+    canvas
+      ..drawLine(
+        Offset(shell.left + 2 * p, shell.top + 6 * p),
+        Offset(shell.left + 2 * p, shell.bottom - 6 * p),
+        lit,
+      )
+      ..drawLine(
+        Offset(shell.left + 6 * p, shell.top + 2 * p),
+        Offset(shell.right - 6 * p, shell.top + 2 * p),
+        lit,
+      );
+    final ink = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = p
+      ..color = _ink;
+    canvas
+      ..drawRRect(rrect.deflate(p / 2), ink)
+      ..drawRRect(rrect.deflate(3.5 * p), ink..color = colours.dark);
+    if (colours.snow) {
+      final snow = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5 * p
+        ..color = _snow;
+      canvas.drawLine(
+        Offset(shell.left + 5 * p, shell.top + 1.5 * p),
+        Offset(shell.right - 5 * p, shell.top + 1.5 * p),
+        snow,
+      );
+    }
+    // The windows: a pale strip on the rim where the case has one.
+    for (final x in body) {
+      final rect = rectOf(x.row, x.col);
+      for (final o in c.openings) {
+        if (o.cell != x.index || o.isDoor) continue;
+        final along = down
+            ? (o.side == Side.west || o.side == Side.east)
+            : (o.side == Side.north || o.side == Side.south);
+        if (!along) continue;
+        final pane = switch (o.side) {
+          Side.west => Rect.fromLTRB(
+            shell.left + p,
+            rect.top + 8 * p,
+            shell.left + 3 * p,
+            rect.bottom - 8 * p,
+          ),
+          Side.east => Rect.fromLTRB(
+            shell.right - 3 * p,
+            rect.top + 8 * p,
+            shell.right - p,
+            rect.bottom - 8 * p,
+          ),
+          Side.north => Rect.fromLTRB(
+            rect.left + 8 * p,
+            shell.top + p,
+            rect.right - 8 * p,
+            shell.top + 3 * p,
+          ),
+          Side.south => Rect.fromLTRB(
+            rect.left + 8 * p,
+            shell.bottom - 3 * p,
+            rect.right - 8 * p,
+            shell.bottom - p,
+          ),
+        };
+        canvas.drawRect(pane, Paint()..color = _window);
+      }
+    }
+    canvas.restore();
+  }
+
+  /// The buffer stops at the building's end of the train's track, the last
+  /// car against them (a terminus; the board review of 2026-12-12), one a
+  /// lane; and the couplers between the cars, one bellows across both
+  /// lanes where two cars meet, moved by the mean of their bobs.
+  void _ends(
+    Canvas canvas,
+    Rect Function(int, int) rectOf,
+    double p,
+    Map<int, Offset> shift,
+  ) {
     for (final i in carCells) {
       final x = c.cells[i];
       for (final (dr, dk)
@@ -550,26 +682,58 @@ class StationPlan {
         _beam(canvas, rectOf(x.row, x.col), p, dr, dk);
       }
     }
-    // The couplers: a small dark bellows across the gap between two cars.
-    final fill = Paint()..color = _ink;
-    final grey = Paint()..color = const Color(0xFF4A4652);
+    // Where two cars meet: the points between them, a lane each.
+    final meets = <(int, int), List<Offset>>{};
     for (final i in carCells) {
       final x = c.cells[i];
-      final side = down ? Side.south : Side.east;
-      final n = c.neighbor(i, side);
+      final n = c.neighbor(i, down ? Side.south : Side.east);
       if (n < 0 || !carCells.contains(n) || c.cells[n].area == x.area) {
         continue;
       }
       final rect = rectOf(x.row, x.col);
-      final mid = down ? rect.bottomCenter : rect.centerRight;
+      (meets[(x.area, c.cells[n].area)] ??= <Offset>[]).add(
+        down ? rect.bottomCenter : rect.centerRight,
+      );
+    }
+    final fill = Paint()..color = _ink;
+    final grey = Paint()..color = const Color(0xFF4A4652);
+    final fold = Paint()..color = const Color(0xFF2A2630);
+    for (final MapEntry(key: (a, b), value: points) in meets.entries) {
+      var centre = Offset.zero;
+      for (final o in points) {
+        centre += o;
+      }
+      centre = centre / points.length.toDouble();
+      final by = ((shift[a] ?? Offset.zero) + (shift[b] ?? Offset.zero)) / 2;
+      // Across both lanes, short of the shells' sides.
+      final across = (points.length * _px - 2 * (shellSide + 8)) * p;
       final box = Rect.fromCenter(
-        center: mid,
-        width: (down ? 8 : 5) * p,
-        height: (down ? 5 : 8) * p,
+        center: centre + by,
+        width: down ? across : 5 * p,
+        height: down ? 5 * p : across,
       );
       canvas
         ..drawRect(box, fill)
         ..drawRect(box.deflate(p), grey);
+      // The bellows' folds.
+      for (var f = 4.0; f < across / p - 3; f += 4) {
+        canvas.drawRect(
+          down
+              ? Rect.fromLTWH(
+                  box.left + f * p,
+                  box.top + p,
+                  p,
+                  box.height - 2 * p,
+                )
+              : Rect.fromLTWH(
+                  box.left + p,
+                  box.top + f * p,
+                  box.width - 2 * p,
+                  p,
+                ),
+          fold,
+        );
+      }
     }
   }
 }

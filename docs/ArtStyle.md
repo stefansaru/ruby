@@ -999,20 +999,29 @@ tracks design and platforms and station buildings", ruled on the mock boards
   ends (drawn there from edge to edge) show beside its shell, and the rails and sleepers
   through its floor at 28% (`railsThroughFloor`), so that it reads as a train on rails (the
   board review of 2026-12-12: "No rails show under the cars, only a pink/red fill").
-- **A car's shell** over its squares, 3 pixels in from the track's sides and 1.5 from its
+- **A car's shell** over its squares, two lanes wide since 2026-12-12 (2 x 3, or 2 x 2;
+  the engine's over its cab line), 3 pixels in from the track's outer sides and 1.5 from its
   ends: a rounded body (radius 5) with a rim 3 pixels wide in the train's colour between an
   ink line outside and the colour's shade inside, lit on its top and left; the car's floor
   shows through the roof. The Train and the Snow Train are red (#a83632, lit #ce604e, shade
   #702022, the noses' red); the Snow Train has snow along its roof's top; the Steam Train
   green (#2e5e3e, #4e8a5a, #1c3a26). The engine's shell covers its cab and runs open into
-  the nose, which is its drawing (`objects/train_nose_*`, Art.md 12.74).
+  the nose, which is its drawing, two squares wide across the engine's front line
+  (`wide/train_nose_*`, 64 x 32 heading up or down, 32 x 64 left or right; Art.md 12.76).
+- **The aisle**: a runner 8 pixels wide down the middle of each car but the engine, over
+  the line between its lanes, from end to end inside the shell: carpet (#7a2e3a; #8a2f2a on
+  the Steam Train) with a pale line (#c9a55a) a pixel in from each edge (option A of
+  `output/scratch/more48/`, the owner, 2026-12-12).
 - **Windows** are pale strips (#9ccde6) on the rim of a car's long side, where the case has
   a window (GEN-087): the case's windows, drawn on the shell, not on the wall.
-- **Couplers**: a small dark bellows (8 by 5 pixels, ink round grey) across the gap
-  between two cars, in place of the wall; no wall is drawn between cars or from a car to
+- **Couplers**: one dark bellows across both lanes where two cars meet (5 pixels deep,
+  ink round grey, folds every 4 pixels, short of the shells' sides by 11 pixels each side),
+  in place of the wall; no wall is drawn between cars or from a car to
   the bare rails.
 - **People inside a car** are drawn at 0.78 of a square (0.9 elsewhere) under the shell's
-  rim, so they read as sitting inside it.
+  rim, so they read as sitting inside it. Still so with the cars two wide (checked on the
+  pictures of 2026-12-12, `output/scratch/more49/`): each square of a car has the rim on its
+  outer side, and a head of 0.9 ran under it.
 - **The platform's edge**: a pale strip 2 pixels deep (#e2dccb) on the side by the track,
   and the yellow safety line (#e8be2c) 1.5 pixels deep, 4 pixels in.
 - **The buffer stop**: a red and white beam (#c0392b and #f2eee4, an ink rim) across an
@@ -1021,13 +1030,17 @@ tracks design and platforms and station buildings", ruled on the mock boards
   the far end facing out, GEN-100).
 - **The Engine's name** keeps to its cab, off the nose's drawing (the board review of
   2026-12-12: "Engine" over the nose on Easy 127 and Christmas Expert 74), where it holds
-  there whole; a name that would be cut on the cab's one square ("Locomotivă",
-  "Locomotive") takes the nose's square too, as before (a cut name is the rarer evil the
+  there whole; a name that would be cut on the cab's squares takes the nose's squares too, as before (a cut name is the rarer evil the
   tabs' rules allow, APP-UX-008: Romanian had 269 cuts, 32 at most, kept to the cab).
 - **The train seat** is drawn from the side, a low back and its cushion on a pedestal
   (blue: back left, facing right; red: mirrored), a draft by hand (2026-12-12; the AI
   draft's upright front view read as a standing figure on Hard 7). **The roll cage**
   (`wide/mail_sacks_*`) keeps its frame, shelves, parcels and wheels with one or two thin
   bars between, its wire mesh taken out by hand so that it reads under the crosses.
-- **No sway**: a train standing at its platform does not sway (the sway of 2026-12-11 is
-  kept in the code, unused).
+- **The bob** (owner, 2026-12-12: "bob the cars slightly up and down, less intense as the
+  boat/duck water bobbing"): each car with everything in it (floor, runner, objects, people,
+  shell, windows) moves straight up and down by one device pixel at most, a sine of 3.6 s
+  (a float: an art pixel, 2.4 s), each car 0.9 rad behind the one before, as a train standing
+  with its engine running; a coupler by the mean of its two cars. The rails, the buffer
+  stops, the platforms and everything on them stay still; a still board (reduced motion,
+  APP-UX-020) has no bob (docs/features/BoardLife.md, the table of motions).

@@ -2974,3 +2974,31 @@ counters.
 - **Packs:** the 251 station cases made again (70 Train, 81 Steam Train, 100 Snow Train);
   every other case byte for byte the same; the books' case lists made again. Pictures before
   and after in `output/scratch/more47/` (`before/`, `after/`, `after2/`).
+
+## The trains two squares wide, with a gentle bob (2026-12-12; TODO "The night check of 2026-12-12", the owner's option A)
+
+- **Generator** (GEN-100 amended): the train's track two lines deep, every car two squares
+  wide and three long (one car two long more where the track has two left), the Engine two by
+  two with the `train nose` one object of two squares across its front line and the `driver
+  seat` on one square of its cab; an empty track one line deep (two such lines would want two
+  people on the band's row); no building band on a grid whose track would hold the engine
+  alone (a grid of four: engine and a 2 x 2 car). In a car: things on half its squares at
+  most, each along one lane, two of a kind never in a row along a lane and only face to face
+  across the aisle (`aisle` in `drawScene`; along a lane into the next car too, GEN-056 over
+  a coupler); the GEN-056 check (`crowdedKind`) lets two face to face across the aisle. The matching check and the look-ahead kept; a
+  station on 12 x 12 draws in under a second.
+- **View:** shells over two lanes, a runner down each car's aisle, one bellows across both
+  lanes between cars, the nose laid over its two squares (`BoardObjects.layout`,
+  `Art.trainNose` heading away from the cab). People in a car stay at 0.78 (the rim is still
+  on each square's outer side). **The bob:** every car and all in it, a device pixel up and
+  down at most over 3.6 s, each car 0.9 rad behind the one before (`trainBobOf`); the
+  platforms still; none on a still board.
+- **Art, drafts by hand** (docs/Art.md 12.76): the three noses 64 x 32 in four headings.
+- **Docs:** GEN-100, Settings.md, ArtStyle.md 20, BoardLife.md 9 and 13, Art.md 12.76,
+  History.md ("The station's cars one square wide").
+- **Tests:** `test/gen/station_plan_test.dart` (two wide, the aisle rule, the timing),
+  `station_board_test.dart`, `board_ground_test.dart` (the bob), `board_review2_test.dart`,
+  `modes_test.dart`, `vintage_test.dart`.
+- **Packs:** the 251 station cases made again (70 Train, 81 Steam Train, 100 Snow Train);
+  every other case the same; the books' case lists made again. Pictures in
+  `output/scratch/more49/` (`r1/`, the bob in `bob_huge-142_pair.png`).

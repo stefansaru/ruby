@@ -1,6 +1,6 @@
 /// The ground of one grid of a board: its floors, painted by code per area
 /// or laid from a drawing square by square, the calm waves on its water,
-/// and the sway of a train's cars (owner, 2026-12-11, the phone review of
+/// and the bob of a train's cars (owner, 2026-12-11, the phone review of
 /// the Detective redraw; docs/features/BoardLife.md, section 9). Taken out
 /// of `case_grid.dart`, whose painter asks it, to keep that file short.
 library;
@@ -16,7 +16,7 @@ import 'board_life.dart';
 import 'case_grid.dart' show GridGeometry;
 import 'floor_paint.dart';
 
-/// The floors, the waves and the sway of grid [gridIndex] of [c], on
+/// The floors, the waves and the bob of grid [gridIndex] of [c], on
 /// squares of [g], with [art] (null: not loaded, a colour per area).
 class BoardGround {
   BoardGround(this.c, this.gridIndex, this.g, this.art);
@@ -151,7 +151,7 @@ class BoardGround {
       ..drawLine(Offset.lerp(a, b, 1 - cut)!, b, wall);
   }
 
-  /// The cars of a train on this grid (`trainCars`): they sway; and the
+  /// The cars of a train on this grid (`trainCars`): they bob; and the
   /// squares that never do, as one path.
   late final Set<int> cars = trainCars(c, gridIndex).keys.toSet();
   late final Path stillPath = () {
@@ -164,33 +164,26 @@ class BoardGround {
     return path;
   }();
 
-  /// The sway of the train's cars at [t] in logical pixels, by area
-  /// ([swayOf]). Empty when still or not a train.
-  Map<int, Offset> swayAt(double? t) {
+  /// The bob of the train's cars at [t] in logical pixels on a screen of
+  /// [dpr] device pixels to one, by area ([trainBobOf]). Empty when still
+  /// or not a train.
+  Map<int, Offset> carBob(double? t, double dpr) {
     if (cars.isEmpty) return const <int, Offset>{};
-    final p = g.cell / gridArt;
-    return <int, Offset>{
-      for (final MapEntry(key: area, value: o) in swayOf(
-        c,
-        gridIndex,
-        t,
-      ).entries)
-        area: o * p,
-    };
+    return trainBobOf(c, gridIndex, t, dpr: dpr);
   }
 
   /// [draw] laid once for the squares that stay still, and once for each
-  /// swaying car of [sway], moved with it and clipped to it. [under]:
+  /// bobbing car of [bob], moved with it and clipped to it. [under]:
   /// [draw] covers the whole board first, then each car again over it (a
   /// floor: no gap opens where a car moves off). [draw] is told the car it
   /// draws (null: the still squares, or all of them under).
-  void swaying(
+  void bobbing(
     Canvas canvas,
-    Map<int, Offset> sway,
+    Map<int, Offset> bob,
     void Function(int? car) draw, {
     bool under = false,
   }) {
-    if (sway.isEmpty) {
+    if (bob.isEmpty) {
       draw(null);
       return;
     }
@@ -203,7 +196,7 @@ class BoardGround {
       draw(null);
       canvas.restore();
     }
-    for (final MapEntry(key: car, value: by) in sway.entries) {
+    for (final MapEntry(key: car, value: by) in bob.entries) {
       final path = areaPaths[car];
       if (path == null) continue;
       canvas
@@ -216,10 +209,10 @@ class BoardGround {
   }
 
   /// Every floor of the grid ([board]: its squares' box), the cars of
-  /// [sway] moved with them.
-  void paintFloors(Canvas canvas, Rect board, Map<int, Offset> sway) {
+  /// [bob] moved with them.
+  void paintFloors(Canvas canvas, Rect board, Map<int, Offset> bob) {
     final image = painted?.image;
-    swaying(canvas, sway, under: true, (int? car) {
+    bobbing(canvas, bob, under: true, (int? car) {
       for (final x in c.cells) {
         if (x.grid != gridIndex || (car != null && x.area != car)) continue;
         floorSquare(canvas, x);

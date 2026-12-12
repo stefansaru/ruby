@@ -148,12 +148,15 @@ void main() {
               place: c.setting,
             );
             if (line.areas.contains(a)) {
-              // "in the Engine", but "in First Class": the train's classes
+              // "in the Engine", but "in 1st Class": the train's classes
               // take no article (named in a barred line since the Snow
-              // Train casts reindeer again, night of 2026-12-10, GEN-092).
+              // Train casts reindeer again, night of 2026-12-10, GEN-092;
+              // "1st Class" and "2nd Class" since the station, GEN-100).
               final article = const <String>{
                 'First Class',
                 'Second Class',
+                '1st Class',
+                '2nd Class',
               }.contains(c.areas[a].name);
               expect(
                 said,

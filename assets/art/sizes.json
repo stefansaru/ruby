@@ -6991,121 +6991,6 @@
    ],
    "sure": 0.54
   },
-  "objects/train_nose.png": {
-   "before": null,
-   "bytes_after": 588,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    32,
-    32
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": null
-  },
-  "objects/train_nose_e.png": {
-   "before": null,
-   "bytes_after": 597,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    32,
-    32
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": null
-  },
-  "objects/train_nose_n.png": {
-   "before": null,
-   "bytes_after": 588,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    32,
-    32
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": null
-  },
-  "objects/train_nose_s.png": {
-   "before": null,
-   "bytes_after": 617,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    32,
-    32
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": null
-  },
-  "objects/train_nose_w.png": {
-   "before": null,
-   "bytes_after": 593,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    32,
-    32
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": null
-  },
   "objects/train_seat.png": {
    "before": [
     80,
@@ -10887,37 +10772,37 @@
    ],
    "sure": null
   },
-  "storybook/objects/train_nose.png": {
+  "storybook/wide/train_nose.png": {
    "before": null,
-   "bytes_after": 767,
+   "bytes_after": 907,
    "bytes_before": null,
    "group": "board",
    "how": "grid32",
    "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
    "per_square": 32,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    32,
+    64,
     32
    ],
    "squares": [
-    1,
+    2,
     1
    ],
    "sure": null
   },
-  "storybook/objects/train_nose_e.png": {
+  "storybook/wide/train_nose_e.png": {
    "before": null,
-   "bytes_after": 811,
+   "bytes_after": 1042,
    "bytes_before": null,
    "group": "board",
    "how": "grid32",
    "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
    "per_square": 32,
    "phone_changed": null,
    "phone_diff": null,
@@ -10925,68 +10810,91 @@
    "rise": 0,
    "size": [
     32,
-    32
+    64
    ],
    "squares": [
     1,
+    2
+   ],
+   "sure": null
+  },
+  "storybook/wide/train_nose_h1.png": {
+   "before": null,
+   "bytes_after": 907,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    64,
+    32
+   ],
+   "squares": [
+    2,
     1
    ],
    "sure": null
   },
-  "storybook/objects/train_nose_n.png": {
+  "storybook/wide/train_nose_n.png": {
    "before": null,
-   "bytes_after": 767,
+   "bytes_after": 907,
    "bytes_before": null,
    "group": "board",
    "how": "grid32",
    "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
    "per_square": 32,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    32,
+    64,
     32
    ],
    "squares": [
-    1,
+    2,
     1
    ],
    "sure": null
   },
-  "storybook/objects/train_nose_s.png": {
+  "storybook/wide/train_nose_s.png": {
    "before": null,
-   "bytes_after": 766,
+   "bytes_after": 938,
    "bytes_before": null,
    "group": "board",
    "how": "grid32",
    "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
    "per_square": 32,
    "phone_changed": null,
    "phone_diff": null,
    "rebuild_error": null,
    "rise": 0,
    "size": [
-    32,
+    64,
     32
    ],
    "squares": [
-    1,
+    2,
     1
    ],
    "sure": null
   },
-  "storybook/objects/train_nose_w.png": {
+  "storybook/wide/train_nose_w.png": {
    "before": null,
-   "bytes_after": 762,
+   "bytes_after": 958,
    "bytes_before": null,
    "group": "board",
    "how": "grid32",
    "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
    "per_square": 32,
    "phone_changed": null,
    "phone_diff": null,
@@ -10994,11 +10902,11 @@
    "rise": 0,
    "size": [
     32,
-    32
+    64
    ],
    "squares": [
     1,
-    1
+    2
    ],
    "sure": null
   },
@@ -14085,121 +13993,6 @@
    ],
    "sure": null
   },
-  "vintage/objects/train_nose.png": {
-   "before": null,
-   "bytes_after": 606,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    32,
-    32
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": null
-  },
-  "vintage/objects/train_nose_e.png": {
-   "before": null,
-   "bytes_after": 629,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    32,
-    32
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": null
-  },
-  "vintage/objects/train_nose_n.png": {
-   "before": null,
-   "bytes_after": 606,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    32,
-    32
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": null
-  },
-  "vintage/objects/train_nose_s.png": {
-   "before": null,
-   "bytes_after": 601,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    32,
-    32
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": null
-  },
-  "vintage/objects/train_nose_w.png": {
-   "before": null,
-   "bytes_after": 617,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the station's engine nose (GEN-100, docs/Art.md 12.74): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    32,
-    32
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": null
-  },
   "vintage/objects/trunk.png": {
    "before": [
     80,
@@ -14946,6 +14739,144 @@
    "size": [
     32,
     74
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": null
+  },
+  "vintage/wide/train_nose.png": {
+   "before": null,
+   "bytes_after": 724,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    64,
+    32
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": null
+  },
+  "vintage/wide/train_nose_e.png": {
+   "before": null,
+   "bytes_after": 812,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    32,
+    64
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": null
+  },
+  "vintage/wide/train_nose_h1.png": {
+   "before": null,
+   "bytes_after": 724,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    64,
+    32
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": null
+  },
+  "vintage/wide/train_nose_n.png": {
+   "before": null,
+   "bytes_after": 724,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    64,
+    32
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": null
+  },
+  "vintage/wide/train_nose_s.png": {
+   "before": null,
+   "bytes_after": 747,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    64,
+    32
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": null
+  },
+  "vintage/wide/train_nose_w.png": {
+   "before": null,
+   "bytes_after": 772,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    32,
+    64
    ],
    "squares": [
     1,
@@ -28197,6 +28128,144 @@
    "size": [
     32,
     74
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": null
+  },
+  "wide/train_nose.png": {
+   "before": null,
+   "bytes_after": 757,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    64,
+    32
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": null
+  },
+  "wide/train_nose_e.png": {
+   "before": null,
+   "bytes_after": 810,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    32,
+    64
+   ],
+   "squares": [
+    1,
+    2
+   ],
+   "sure": null
+  },
+  "wide/train_nose_h1.png": {
+   "before": null,
+   "bytes_after": 757,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    64,
+    32
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": null
+  },
+  "wide/train_nose_n.png": {
+   "before": null,
+   "bytes_after": 757,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    64,
+    32
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": null
+  },
+  "wide/train_nose_s.png": {
+   "before": null,
+   "bytes_after": 794,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    64,
+    32
+   ],
+   "squares": [
+    2,
+    1
+   ],
+   "sure": null
+  },
+  "wide/train_nose_w.png": {
+   "before": null,
+   "bytes_after": 776,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the station's engine nose across the engine's front line, two squares (GEN-100 as amended on 2026-12-12, docs/Art.md 12.76): drawn by hand by an agent on the guide's grid of 32 art pixels a square; a draft until the owner's verdict",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 0,
+   "size": [
+    32,
+    64
    ],
    "squares": [
     1,

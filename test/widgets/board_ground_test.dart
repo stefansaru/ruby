@@ -1,7 +1,7 @@
 // The owner's phone review of the Detective redraw (2026-12-11; TODO.md,
 // "The phone review of the Detective redraw and the new board";
 // docs/features/BoardLife.md, section 9): calm waves on the water that never
-// blink, the train's cars swaying together while the platform stays still,
+// blink, the train's cars bobbing while the platform stays still,
 // the floors painted by code as one texture across each area, the
 // waterfall's frames, and a top on a blank table.
 import 'dart:typed_data';
@@ -107,10 +107,10 @@ silent D Dan m
 solution A=1:1:3 B=1:2:2 D=1:3:1
 ''';
 
-/// A station of two cars (the Engine and 1st Class) on a track down the
-/// first column, two platforms beside it (GEN-100).
+/// A station of two cars two squares wide (the Engine and 1st Class) on a
+/// track down the second and third columns, a platform each side (GEN-100).
 const String _train = '''
-case test-train-sway
+case test-train-bob
 title The Train
 setting train
 area E Engine
@@ -122,15 +122,15 @@ kind p sit driver seat
 kind c sit train seat
 kind j block street lamp
 grid Front 4 4
-Eh. P.. Q.. Q..
-Ep. P.. Q.. Qj.
-Fc. P.. Q.. Q..
-F.. P.. Q.. Q..
+P.. Eha Eha Q..
+P.. Ep. E.. Q..
+P.. Fc. F.. Q..
+P.. F.. F.. Qj.
 person A Anna f
 person B Ben m
 person C Cora f
 silent D Dan m
-solution A=1:2:1 B=1:1:2 C=1:3:3 D=1:4:4
+solution A=1:3:2 B=1:2:4 C=1:1:1 D=1:4:3
 ''';
 
 void main() {
@@ -192,37 +192,53 @@ void main() {
     expect(_drawnAt(at3, images['floors/water']!), isEmpty);
   });
 
-  test('APP-UX-038 a train standing at its station does not sway (GEN-100, '
-      '2026-12-12); the sway itself stays smooth, a little out of step, at '
-      'most an art pixel, for a train that runs again', () {
+  test('APP-UX-038 the cars of a train standing at its station bob (owner, '
+      '2026-12-12): straight up and down, a device pixel at most, slower than '
+      'a float, each car a little out of step; still, they do not', () {
     final c = parseCase(_train);
-    expect(trainCars(c, 0), isEmpty, reason: 'at its platform');
-    expect(swayOf(c, 0, null), isEmpty, reason: 'still');
-    expect(swayOf(c, 0, 3), isEmpty, reason: 'alive, and still');
+    final cars = trainCars(c, 0);
+    expect(cars, hasLength(2));
+    final engine = c.areas.indexWhere((a) => a.name == 'Engine');
+    final first = c.areas.indexWhere((a) => a.name == '1st Class');
+    expect(cars[engine], 0, reason: 'from the top, the engine first');
+    expect(cars[first], 1);
+    expect(trainBobOf(c, 0, null), isEmpty, reason: 'still');
     var apart = false;
+    var moved = false;
     for (var t = 0.0; t < 8; t += 0.05) {
-      expect(swayAt(0, t).abs(), lessThanOrEqualTo(swayReach));
-      if ((swayAt(0, t) - swayAt(1, t)).abs() > 0.12) apart = true;
-      // Smooth: never a jump.
-      expect((swayAt(0, t + 0.05) - swayAt(0, t)).abs(), lessThan(0.1));
+      final bob = trainBobOf(c, 0, t, dpr: 2);
+      expect(bob.keys.toSet(), <int>{engine, first});
+      for (final o in bob.values) {
+        expect(o.dx, 0);
+        expect(o.dy.abs(), lessThanOrEqualTo(0.5), reason: 'one of 2 dpr');
+        // Whole device pixels.
+        expect((o.dy * 2).roundToDouble(), o.dy * 2);
+        if (o.dy != 0) moved = true;
+      }
+      if (bob[engine] != bob[first]) apart = true;
+      // A step of a device pixel at most between two frames.
+      expect(
+        (trainBobAt(0, t + 0.05) - trainBobAt(0, t)).abs(),
+        lessThanOrEqualTo(1),
+      );
     }
+    expect(moved, isTrue);
     expect(apart, isTrue, reason: 'a little out of step');
-    expect(swayAt(0, null), 0);
-    // Slower than a float's bob.
-    expect(swayPeriod, greaterThan(bobPeriod));
+    expect(trainBobAt(0, null), 0);
+    expect(trainBobPeriod, greaterThan(bobPeriod));
     expect(trainCars(parseCase(_pond), 0), isEmpty);
-    expect(lifeStep(c, Mode.detective), isNotNull);
+    expect(lifeStep(c, Mode.detective), const Duration(milliseconds: 100));
   });
 
   testWidgets('APP-UX-038 a person inside a car of a station is drawn a '
-      'little smaller, under its shell; one on the platform is not; nobody '
-      'moves with the car (GEN-100)', (tester) async {
+      'little smaller, under its shell, and bobs with the car; one on the '
+      'platform does neither (GEN-100)', (tester) async {
     final images = await _images(tester, <String, (int, int)>{
       'people_heads/anna': (48, 48),
       'people_heads/cora': (48, 48),
       'objects/train_seat': (32, 32),
       'objects/driver_seat': (32, 32),
-      'objects/train_nose_n': (32, 32),
+      'wide/train_nose_n': (64, 32),
       'objects/street_lamp': (32, 32),
     });
     Art.loaded.value = Art(images);
@@ -233,7 +249,10 @@ void main() {
       ..place(2, c.solution![2]);
     await _pump(tester, s);
     final still = _calls(tester);
-    await _pump(tester, s, life: ValueNotifier<double>(2.5));
+    // When the 1st Class, the second car from the top, is lifted.
+    const t = 1.4;
+    expect(trainBobAt(1, t), 1);
+    await _pump(tester, s, life: ValueNotifier<double>(t));
     final alive = _calls(tester);
     final anna = images['people_heads/anna']!;
     final cora = images['people_heads/cora']!;
@@ -243,10 +262,17 @@ void main() {
       inCar.width / outside.width,
       closeTo(carHeadShare / headShare, 1e-6),
     );
-    expect(_drawnAt(alive, anna).last, inCar);
+    final dpr = tester.view.devicePixelRatio;
+    final lifted = _drawnAt(alive, anna).last;
+    expect(lifted.left, closeTo(inCar.left, 1e-6));
+    expect(lifted.width, closeTo(inCar.width, 1e-6));
+    expect(lifted.top, closeTo(inCar.top - 1 / dpr, 1e-6));
     expect(_drawnAt(alive, cora).last, outside);
-    // The nose is drawn heading up, away from its cab below.
-    expect(_drawnAt(still, images['objects/train_nose_n']!), isNotEmpty);
+    // The nose is drawn heading up, away from its cab below, across both
+    // squares of the engine's front line.
+    final nose = _drawnAt(still, images['wide/train_nose_n']!);
+    expect(nose, isNotEmpty);
+    expect(nose.single.width, closeTo(2 * nose.single.height, 1e-6));
   });
 
   test('APP-UX-038 a painted floor runs on across its area without a repeat '

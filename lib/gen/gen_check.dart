@@ -875,7 +875,10 @@ String? naturalOpening(CaseDef c) {
 /// Null when [c] can be counted at a glance (GEN-056): no room holds more
 /// than [kindsPerRoom] objects of one kind, and no two long or cornered
 /// objects of one kind share a side (they read as one object); otherwise
-/// the first that breaks it.
+/// the first that breaks it. In a station's car two of a kind may face each
+/// other across the aisle, one on each lane over the same stretch (GEN-100
+/// as amended on 2026-12-12; the owner: "two of a kind may face each other
+/// across the aisle"): the runner drawn between them keeps them two.
 String? crowdedKind(CaseDef c) {
   final groups = objectsOf(c);
   final count = <(int, int), int>{};
@@ -901,12 +904,29 @@ String? crowdedKind(CaseDef c) {
         if (j == null || j == i || c.cells[next].kind != c.cells[x].kind) {
           continue;
         }
+        if (_faceToFace(c, groups[i], groups[j])) continue;
         return 'two of the ${c.kinds[c.cells[x].kind].name} touch at '
             '${c.cellLabel(x)}';
       }
     }
   }
   return null;
+}
+
+/// Whether objects [a] and [b] stand face to face across a station car's
+/// aisle (GEN-100): in the same car, [b] is [a] moved one square across.
+bool _faceToFace(CaseDef c, List<int> a, List<int> b) {
+  final plan = findSetting(c.setting)?.layout;
+  if (plan is! StationLayout || a.length != b.length) return false;
+  final area = c.areas[c.cells[a.first].area].name;
+  final spec = findSetting(c.setting)!.areas.where((s) => s.name == area);
+  if (spec.isEmpty || !spec.first.indoor || plan.building.contains(area)) {
+    return false;
+  }
+  for (final side in Side.values) {
+    if (a.every((int x) => b.contains(c.neighbor(x, side)))) return true;
+  }
+  return false;
 }
 
 /// Null when the rooms of a case of two grids stand on the grid their

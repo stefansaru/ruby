@@ -2278,3 +2278,19 @@ board review of the morning of 2026-12-12:
 - **The roll cage** (`wide/mail_sacks_*`, the Parcels' and the Baggage Van's) had a wire mesh
   of thin ink lines inside its frame, which cluttered it under the crosses (Very hard 52).
 
+
+## The station's cars one square wide (2026-12-11, night, until 2026-12-12)
+
+From the station's first build (GEN-100) until the owner's option A of the afternoon of
+2026-12-12 (`output/scratch/more48/`; "only one makes it hard to distinguish the objects
+within each car"):
+
+- **The tracks were one square wide**, the train's and an empty one alike; each car an area
+  one square wide and two squares long, three on a grid whose shorter side was nine or more
+  (`StationLayout.carLength` 2, `longCars` 3, `longFrom` 9). The Engine was two squares: the
+  cab with the driver's seat, and the `train nose` (one square) on its front square.
+- **A car could be filled from end to end** by what it was (a bunk berth, a seat pair table),
+  so long as one square held a person; two of a kind could stand side by side along it.
+- **The nose drawings** were 32 x 32, `objects/train_nose_{n,s,e,w}` (docs/Art.md 12.74).
+- **The cars stood still**: the sway of 2026-12-11 (the section above) returned no car. Since
+  then each car bobs up and down, a device pixel at most (docs/features/BoardLife.md 9).
