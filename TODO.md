@@ -1653,3 +1653,12 @@ in docs/History.md). Every item named here says what is left.
   silhouette and the telling part exaggerated, (c) at 48; shown at true phone size with a
   blind "what is it?" score from ChatGPT and Gemini; the owner picks by multiple choice.
   Images at most about 3 USD.
+- Owner 2026-12-12, on the art pilot (output/scratch/more50: A 0/3, B 6/8, C 4/9 blind):
+  "Let's try using this pixelart MCP variants (2 variants) and create a proof of concept.
+  Please take inspiration from the look and feel and style of tiny farm, but adapt it to
+  our current situation." With a prompt: install `simplepixelart-mcp` (npx) and
+  `light-vp/pixelart-mcp` (uv), audit 2-3 existing pictures, and in `poc_pixelart/`
+  (ignored by git; no original asset overwritten): Test A palette extraction, conversion
+  at 32 and 64 with our palette and a retro one, 8x previews; Test B a new 32x32 prop
+  drawn in our palette, lint/cleanup on it and on one existing sprite, a 4-6 frame idle
+  animation (sheet + gif); a summary table of inputs, outputs and the tools' quirks.
