@@ -1780,3 +1780,7 @@ in docs/History.md). Every item named here says what is left.
     tool/pixellab/make_review.py). Known faults for the redraw round: standing versions drawn
     upright (barrier, cat tunnel, fallen tree), some too small (bus, coffee bar), props on the
     bar counter and corner desks/cafe counters, the corner sofa in a diagonal view.
+  - Owner on the corners and the props (2026-12-12): the originals look good; only
+    corner_cafe_counter_ne, _se and corner_sofa_se were off: "redraw only those ... from the
+    originals". On the 17 surface kinds that the game lays tops on (lib/data/table_tops.dart):
+    "Do blank tops AND keep the baked in props": both kept as variants.
