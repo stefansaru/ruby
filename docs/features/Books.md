@@ -698,7 +698,26 @@ once into `output/book_cache/` (outside any batch) and kept, under a folder name
 their widths and quality. Every PDF is checked (`tool/book_html_check.py`, PyMuPDF): the
 size of every page, nothing outside the margins, only the game's four faces and every
 one embedded, every grid square at least 10 mm, the grids a page should show, every
-page's type fitting; an Etsy file of 20 MB or more fails the run.
+page's type fitting; an Etsy file of 20 MB or more fails the run. Since 2026-12-11 it
+also reads every app code the PDF prints, on each case's heading line and with each
+solution, and holds it to the code list, `lib/data/books/book_codes.json` (the newest
+edition of the book's volume: its appearances by case number, and the slot each code
+names): a code missing, another code, codes in another order on a solutions page, a case
+the list does not hold or a code of another slot fail the run (`check_codes`; owner,
+2026-12-11, TODO 270 (b): "yes, print the App code on each book case's heading line
+(right-aligned, and with the solution) and check it against the code list"). *Why:* the
+code is printed from `book.json`, which finds it by the case's text; the check reads it
+back from the printed page and asks the record the app opens it by, so a stale
+`book.json`, a renumbered book or a layout that drops the code cannot reach a PDF. Its
+first runs (2026-12-11, night) caught two: a build from an `output/book` holding English
+alone puts the cases in another page order (the one-page cases that are spreads are the
+union over the languages built), so its "Case 8" was the list's case 10; and even with
+all ten languages, the page order of that night's packs and words is no longer the one
+the code list was numbered in on 2026-12-10 (detective 20, cat 237, christmas 160
+problems: the right code for its slot, under another case number than the app gives
+it). With the page order that run wrote (`output/book/order`) numbered by `dart run
+tool/number_book.dart --book=all` in a scratch worktree all three English books passed (240 codes each); that
+renumbering is not committed: it is book work, left for after the app's design.
 
 **The proof**: `py -3 tool/make_book.py --proof --lang en-US,ro --book detective
 --target kdp --size a4` prints the key pages only, with their page numbers in the whole
@@ -1557,8 +1576,8 @@ squares, most of it Word.
 
 - **The code on the page** (APP-L10N-005): in `book.json` since 2026-12-09, printed on
   the heading line (B8) and over the solved grid (TODO 297; under it on 2026-12-09);
-  `tool/book_html_check.py` does not yet check that every code of the book is printed.
-  The codes are drafts until the owner approves the final PDFs
+  checked against the code list since 2026-12-11 (above, "The layout in HTML"). The
+  codes are drafts until the owner approves the final PDFs
   ([BookCodes.md](BookCodes.md)); their numbers follow the generator's order, the printed
   numbers the page order (TODO 279, above).
 - **A native reader** of any language but English (TODO 142): the books' own words and

@@ -61,7 +61,8 @@ import urllib.parse
 
 from PIL import Image
 
-from book_html_check import check_pdf, contact_sheet, grid_fraction
+from book_html_check import (check_codes, check_pdf, code_list, contact_sheet,
+                              grid_fraction)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOL = os.path.join(ROOT, 'tool')
@@ -73,6 +74,8 @@ OUT = os.path.join(ROOT, 'output', 'book_proof')
 # The pictures made for print, kept between runs (not in a batch, so that
 # the tidy of a batch leaves them).
 CACHE = os.path.join(ROOT, 'output', 'book_cache')
+# The record of every app code issued (docs/features/BookCodes.md).
+CODE_LIST = os.path.join(ROOT, 'lib', 'data', 'books', 'book_codes.json')
 STYLE = os.path.join(TOOL, 'book_style.css')
 
 # The books, in order. Their colours, faces and sizes are in
@@ -1311,6 +1314,16 @@ class Book:
 
     # -- the document
 
+    def coded(self, n):
+        """The cases whose app code page [n] prints, as (number, id) in
+        reading order: a case's heading line, or its solution (TODO 270 (b),
+        checked against the code list since 2026-12-11)."""
+        kind, arg = self.pages[n - 1]
+        mine = ([arg] if kind in ('case1', 'cards') else
+                self.cases[arg:arg + SOLUTIONS_PER_PAGE] if kind == 'sols'
+                else [])
+        return [(self.number[c['id']], c['id']) for c in mine]
+
     def page(self, n):
         kind, arg = self.pages[n - 1]
         return getattr(self, 'page_' + kind)(n, arg)
@@ -1688,7 +1701,8 @@ def print_book(book, chosen, pdf, work):
     bookmarks(book, chosen, pdf)
     pages = [{'n': n, 'kind': book.pages[n - 1][0],
               'grids': [(cols, grid_fraction(os.path.join(SRC, rel)))
-                        for cols, rel in book.grids_of(n)]}
+                        for cols, rel in book.grids_of(n)],
+              'cases': book.coded(n)}
              for n in chosen]
     geometry = {'w': book.page_w, 'h': book.page_h, 'margins': book.margins,
                 'mirror': TARGETS[book.target]['mirror'],
@@ -1696,7 +1710,12 @@ def print_book(book, chosen, pdf, work):
                             TARGETS[book.target]['px']['practice']),
                 'banner_top': BANNER_TOP}
     problems, notes = check_pdf(pdf, pages, geometry, MIN_SQUARE)
-    return problems, notes, pages
+    # Every code printed is the code list's for its case (owner,
+    # 2026-12-11, TODO 270 (b): "check it against the code list").
+    edition, listed = code_list(CODE_LIST, int(
+        book.data['words'].get('volumeNumber', 1)))
+    more, said = check_codes(pdf, pages, listed, edition)
+    return problems + more, said + notes, pages
 
 
 def summary(book, over):
@@ -1886,7 +1905,7 @@ def make_one(lang, name, target, size, out, shared=None, keep=False):
             len(cases), ', '.join(names)))
     head = '%s %s %s %s: %.1f MB in %.0f s' % (
         lang, name, target, size, mb, time.time() - started)
-    text = [head] + ['  ' + l for l in lines + notes[:2]] + [
+    text = [head] + ['  ' + l for l in lines + notes[:3]] + [
         '  PROBLEM: ' + p for p in problems[:8]] + (
         ['  ... and %d more problems' % (len(problems) - 8)]
         if len(problems) > 8 else [])
