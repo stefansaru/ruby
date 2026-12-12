@@ -1684,6 +1684,13 @@ in docs/History.md). Every item named here says what is left.
   checkout (service) counter with nothing on it but the cash register.
   - Owner, same day: "The paddle boat and the wooden raft can both be kept. Just they need
     some redrawing." (Today's raft drawing is a paddle boat; the pilot drew a log raft.)
+  - Done 2026-12-12 (drafts, awaiting the owner's review): all 116 Detective kinds plus
+    the paddle boat drawn through the pixelart MCP in poc_pixelart/redraw_all/ (git-ignored),
+    first orientation only, at today's canvas sizes; blind-tested (blind_A..E.json); the
+    review page output/review/art_redraw/index.html and the one-file
+    review_detective_objects.html, made by poc_pixelart/make_review.py. Open: the chair is
+    drawn as a stool (today's file); the shop counter reads only as "counter"; the other
+    orientations after approval; nothing in assets/ yet.
 - Owner 2026-12-12: "for your toughest challenges, let's try pixel lab, the free variant,
   give me a list of 2-3 object prompt files, that i can use to test pixellab". Prompt
   files in output/pixellab/ (anchor winch, trough, checkout counter); the owner runs them.
