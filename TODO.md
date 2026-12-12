@@ -1900,3 +1900,13 @@ in docs/History.md). Every item named here says what is left.
     kinds; rename top_narrow_salt_pepper to top_narrow_coffees; lift a person on a seesaw end.
   - Owner: "please refit the hats and glasses now too, make sure they fit properly on the
     characters, then show me how they look".
+- Owner 2026-12-12, on the historical places: "I think we have enough budget to tackle the
+  remaining planned historical places ... Maybe we could have a separate category, History or
+  similar, like a separate door ... loop me clarifications until we got everything figured
+  out". Ruled by multiple choice: **a fourth door, History** (its own mode, case list, level
+  tabs and pack, like the other three; replaces the 2026-12-11 ruling that mixed historical
+  places into Detective and Cats); its story **a lost artefact** found by the one person alone
+  in an area with it; places: the Castle, the Pyramid, Ancient Rome and the low-risk extras
+  (Pirate Cove, Ancient Greece, Victorian Street, Stone Age, Viking farm, Monastery), "Please
+  find other low risk locations. Should have as many as cats, detective and christmas";
+  **ships after bravo**. Clarifications continue.
