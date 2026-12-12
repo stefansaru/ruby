@@ -76,6 +76,9 @@ board; the view picks the board's scale so an art pixel is 1 or 2 screen pixels,
 - **No props unless the kind is that prop** (owner, 2026-12-12: "the checkout counter should have
   no other objects than the cash register"; "the glass display counter should have no other
   objects"). No text, letters or numbers on anything.
+- **Owner's notes per kind** (go into each kind's prompt):
+  - the round rug: blue and green, never concentric red and cream rings (owner, 2026-12-12: "it
+    looks like a target").
 - Counters leave room for a person behind them (GEN-099): the open side faces away from the room's
   door.
 - Objects of one place are generated together (one call, section 6) so they share a hand.

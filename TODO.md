@@ -1730,3 +1730,6 @@ in docs/History.md). Every item named here says what is left.
     Owner's ruling: "Let's use the Front-On (3/4 Top-Down Orthographic) I think this would
     work best for the game. Just use it consistently." (64 a square and taller objects stand;
     the numbers once per row and once per column.) The pilot map: case normal-001 (Home 6x6).
+  - Owner on the front-on test sheet (poc_pixelart/pixellab/front_sheet.png): "It's beautiful
+    like this!! ... the front sheet looks awesome." And for the next generation: the round rug
+    in blue and green, not red and cream rings ("it looks like a target").
