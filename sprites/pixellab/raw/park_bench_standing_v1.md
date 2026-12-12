@@ -30,3 +30,6 @@ review: ""
 ---
 
 A park bench seen from above lying down the column: wooden seat slats running from top to bottom, its backrest along the left edge and black iron arm-ends at the top and bottom, the seat open to the right. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: seat and back from above (B-21) (old drawing in replaced/park_bench_standing_v1_r7.png).

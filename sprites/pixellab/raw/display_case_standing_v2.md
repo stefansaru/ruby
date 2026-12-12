@@ -30,3 +30,6 @@ review: ""
 ---
 
 A long museum display case seen from above running down the column: a glass top over a blue jewel on dark velvet, on a wooden base whose short end shows at the bottom. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: straight and empty (A-04, A-17) (old drawing in replaced/display_case_standing_v2_r7.png).

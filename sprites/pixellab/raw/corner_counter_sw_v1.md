@@ -31,3 +31,6 @@ status: draft
 ---
 
 The navy and grey L-shaped kitchen counter, top arm across and right arm down (bottom-left empty). On top: a kitchen scale with tomatoes, a bowl of fruit, the round sink, a teapot and a chopping board with vegetables. Diagonal bend in slight perspective.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: square corner, bare (B-04) (old drawing in replaced/corner_counter_sw_v1_r7.png).

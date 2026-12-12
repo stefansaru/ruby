@@ -30,3 +30,6 @@ review: "owner 2026-12-12 (review 2): toy_counter_standing -> not OK: v1, v2 (no
 ---
 
 A long cream counter top running up the picture with two small teddy bears, one brown, one orange, sitting at its far end and a green panelled cabinet front at its bottom end. Straight now, with only the two bears on it.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: no door at its foot (B-25) (old drawing in replaced/toy_counter_standing_v1_r7.png).

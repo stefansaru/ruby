@@ -30,3 +30,6 @@ review: ""
 ---
 
 A lumpy white heap of snow with pale blue shading and two small bare twigs sticking out of it.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: no grass tufts (B-27) (old drawing in replaced/snow_pile_v1_r7.png).

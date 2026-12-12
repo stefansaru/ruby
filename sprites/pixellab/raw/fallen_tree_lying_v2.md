@@ -30,3 +30,6 @@ review: ""
 ---
 
 A grey-brown trunk lying across, mossy on top, a splintered broken end and a branch stub at the left. Thinner than v1.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: full length, no ground (B-27) (old drawing in replaced/fallen_tree_lying_v2_r7.png).

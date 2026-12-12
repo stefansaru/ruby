@@ -29,3 +29,6 @@ status: draft
 review: ""
 ---
 The same low shelf in darker wood with a jar on the top left and a box on the lower right.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: nothing on it (B-16) (old drawing in replaced/shelf_v2_r7.png).

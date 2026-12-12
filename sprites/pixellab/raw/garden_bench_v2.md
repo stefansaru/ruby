@@ -30,3 +30,6 @@ review: ""
 ---
 
 A sage-green painted garden bench, front-on, with a decorative fan-pattern back, curved arms and a slatted seat.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: in the first bench's dark green (B-23) (old drawing in replaced/garden_bench_v2_r7.png).

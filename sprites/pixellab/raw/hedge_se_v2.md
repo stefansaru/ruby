@@ -31,3 +31,6 @@ status: draft
 ---
 
 An L-shaped teal hedge, top arm across and left arm down (bottom-right quarter empty), with leafy vines sprouting from it and purple flowers at its foot. A grey watering can stands on the ground below the left arm.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: hedge_sw_v1 mirrored, no watering can (old drawing in replaced/hedge_se_v2_r7.png).

@@ -31,3 +31,6 @@ review: "owner 2026-12-12 (review_2.txt): park_bench_lying -> not OK: v1 (please
 ---
 
 A park bench seen from the front: brown wooden slats for its seat and back, curled black iron arm-ends and legs. No ground under it. At 142 px it is short for three squares (192); the gaps between slats are natural.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: three squares long, low (A-08) (old drawing in replaced/park_bench_lying_v1_r7.png).

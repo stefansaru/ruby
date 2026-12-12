@@ -30,3 +30,6 @@ status: draft
 ---
 
 A plain honey-wood bench seen from above running down, a back rail on three posts along the right side and short legs at the bottom; about 141 px long for three squares.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: straight (B-09) (old drawing in replaced/long_bench_standing_v2_r7.png).

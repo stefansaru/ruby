@@ -30,3 +30,6 @@ review: ""
 ---
 
 An L kitchen counter: top arm two wide, left arm two tall, bottom-right quarter empty. Grey stone worktop, navy panelled cupboards below, a round basin sink with a brass tap in the top-left. The inner corner cupboard is drawn on a 45 degree slant.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: square corner, bare (B-04) (old drawing in replaced/corner_counter_se_blank_v1_r7.png).

@@ -31,3 +31,6 @@ review: "owner 2026-12-12 (review_2.txt): park_bench_lying -> not OK: v1 (please
 ---
 
 A park bench front-on with brown wooden slats and black iron ends, no ground under it; 128 px wide, two-thirds of its three squares.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: three squares long, low (A-08) (old drawing in replaced/park_bench_lying_v2_r7.png).

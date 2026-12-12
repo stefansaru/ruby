@@ -3921,7 +3921,7 @@
   },
   "objects/garden_bench_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -4001,22 +4001,6 @@
     64
    ],
    "source": "raw/ice_hole_v1.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "objects/ice_hole_2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "raw/ice_hole_v2.png",
    "squares": [
     1,
     1
@@ -5092,14 +5076,14 @@
   },
   "objects/shelf.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "raw/shelf_v1.png",
+   "source": "PixelLab shelf, empty (audit B-16)",
    "squares": [
     1,
     1
@@ -5108,14 +5092,14 @@
   },
   "objects/shelf_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "raw/shelf_v2.png",
+   "source": "PixelLab shelf, empty (audit B-16)",
    "squares": [
     1,
     1
@@ -5348,14 +5332,14 @@
   },
   "objects/snow_pile.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md)",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "raw/snow_pile_v1.png",
+   "source": "PixelLab edit of raw/snow_pile_v1.png (no grass tufts, audit B-27)",
    "squares": [
     1,
     1
@@ -5364,7 +5348,7 @@
   },
   "objects/snow_pile_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -5800,14 +5784,14 @@
   },
   "objects/sunbed.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "raw/sunbed_v1.png",
+   "source": "PixelLab sunbed, straight (audit B-05)",
    "squares": [
     1,
     1
@@ -5816,14 +5800,14 @@
   },
   "objects/sunbed_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "raw/sunbed_v2.png",
+   "source": "PixelLab sunbed, straight (audit B-05)",
    "squares": [
     1,
     1
@@ -13260,56 +13244,36 @@
    "status": "draft"
   },
   "wide/bamboo_v1.png": {
-   "before": [
-    80,
-    160
-   ],
-   "bytes_after": 1504,
-   "bytes_before": 6910,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    32,
-    74
+    64,
+    128
    ],
+   "source": "raw/bamboo_standing_v1.png",
    "squares": [
     1,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/bamboo_v2.png": {
-   "before": [
-    80,
-    160
-   ],
-   "bytes_after": 1514,
-   "bytes_before": 5516,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    32,
-    74
+    64,
+    128
    ],
+   "source": "raw/bamboo_standing_v2.png",
    "squares": [
     1,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/bank_teller_counter.png": {
    "how": "pixellab64",
@@ -13329,7 +13293,7 @@
   },
   "wide/bank_teller_counter_h1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "glass made visible (opaque pale blue at 205 of 255) by the gameplay audit of 2026-12-12, B-13",
    "per_square": 64,
    "rise": 34,
    "size": [
@@ -13361,7 +13325,7 @@
   },
   "wide/bank_teller_counter_h2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "glass made visible (opaque pale blue at 205 of 255) by the gameplay audit of 2026-12-12, B-13",
    "per_square": 64,
    "rise": 36,
    "size": [
@@ -13393,7 +13357,7 @@
   },
   "wide/bank_teller_counter_h3.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "glass made visible (opaque pale blue at 205 of 255) by the gameplay audit of 2026-12-12, B-13",
    "per_square": 64,
    "rise": 30,
    "size": [
@@ -13409,7 +13373,7 @@
   },
   "wide/bank_teller_counter_h4.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "glass made visible (opaque pale blue at 205 of 255) by the gameplay audit of 2026-12-12, B-13",
    "per_square": 64,
    "rise": 33,
    "size": [
@@ -14187,14 +14151,14 @@
   },
   "wide/boat.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
-   "rise": 51,
+   "rise": 0,
    "size": [
     128,
-    115
+    64
    ],
-   "source": "raw/boat_lying_v1.png",
+   "source": "raw/boat_lying_v2.png",
    "squares": [
     2,
     1
@@ -14203,23 +14167,7 @@
   },
   "wide/boat_h1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 51,
-   "size": [
-    128,
-    115
-   ],
-   "source": "raw/boat_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "wide/boat_h2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -14709,14 +14657,14 @@
   },
   "wide/car.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     64
    ],
-   "source": "raw/car_lying_v2.png",
+   "source": "PixelLab car, side view (audit B-03)",
    "squares": [
     2,
     1
@@ -14725,14 +14673,14 @@
   },
   "wide/car_h1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     64
    ],
-   "source": "raw/car_lying_v2.png",
+   "source": "PixelLab car, side view (audit B-03)",
    "squares": [
     2,
     1
@@ -14741,30 +14689,14 @@
   },
   "wide/car_h2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     64
    ],
-   "source": "raw/car_lying_v3.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "wide/car_h3.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "raw/car_lying_v4.png",
+   "source": "PixelLab car, side view (audit B-03)",
    "squares": [
     2,
     1
@@ -15649,14 +15581,14 @@
   },
   "wide/corner_bench.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_bench_ne_v1.png",
+   "source": "raw/corner_bench_se_v1.png flipped",
    "squares": [
     2,
     2
@@ -15665,30 +15597,14 @@
   },
   "wide/corner_bench_ne1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_bench_ne_v1.png",
-   "squares": [
-    2,
-    2
-   ],
-   "status": "draft"
-  },
-  "wide/corner_bench_ne2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    128
-   ],
-   "source": "raw/corner_bench_ne_v2.png",
+   "source": "raw/corner_bench_se_v1.png flipped",
    "squares": [
     2,
     2
@@ -15696,60 +15612,24 @@
    "status": "draft"
   },
   "wide/corner_bench_nw1.png": {
-   "before": [
-    66,
-    66
-   ],
-   "bytes_after": 662,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "round 4 of 2026-12-11, night (docs/Art.md 12.72): drawn or changed by hand, pixel by pixel, on the guide's grid of 32 art pixels a square and the palette; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
    "rise": 0,
    "size": [
-    64,
-    64
+    128,
+    128
    ],
+   "source": "raw/corner_bench_se_v1.png turned half round",
    "squares": [
     2,
     2
    ],
-   "sure": null
-  },
-  "wide/corner_bench_nw2.png": {
-   "before": [
-    70,
-    70
-   ],
-   "bytes_after": 727,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "round 4 of 2026-12-11, night (docs/Art.md 12.72): drawn or changed by hand, pixel by pixel, on the guide's grid of 32 art pixels a square and the palette; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "squares": [
-    2,
-    2
-   ],
-   "sure": null
+   "status": "draft"
   },
   "wide/corner_bench_se1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -15763,73 +15643,21 @@
    ],
    "status": "draft"
   },
-  "wide/corner_bench_se2.png": {
+  "wide/corner_bench_sw1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_bench_se_v2.png",
+   "source": "raw/corner_bench_se_v1.png mirrored",
    "squares": [
     2,
     2
    ],
    "status": "draft"
-  },
-  "wide/corner_bench_sw1.png": {
-   "before": [
-    64,
-    64
-   ],
-   "bytes_after": 902,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "squares": [
-    2,
-    2
-   ],
-   "sure": null
-  },
-  "wide/corner_bench_sw2.png": {
-   "before": [
-    66,
-    66
-   ],
-   "bytes_after": 1021,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "squares": [
-    2,
-    2
-   ],
-   "sure": null
   },
   "wide/corner_cafe_counter.png": {
    "how": "pixellab64",
@@ -16697,14 +16525,14 @@
   },
   "wide/display_case.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 38,
    "size": [
     128,
     102
    ],
-   "source": "raw/display_case_lying_v1.png",
+   "source": "PixelLab edit of raw/display_case_lying_v1.png (empty)",
    "squares": [
     2,
     1
@@ -16713,14 +16541,14 @@
   },
   "wide/display_case_h1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 38,
    "size": [
     128,
     102
    ],
-   "source": "raw/display_case_lying_v1.png",
+   "source": "PixelLab edit of raw/display_case_lying_v1.png (empty)",
    "squares": [
     2,
     1
@@ -16745,14 +16573,14 @@
   },
   "wide/display_case_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     128
    ],
-   "source": "raw/display_case_standing_v1.png",
+   "source": "PixelLab edit of raw/display_case_standing_v1.png (straight, empty)",
    "squares": [
     1,
     2
@@ -16761,14 +16589,14 @@
   },
   "wide/display_case_v2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     128
    ],
-   "source": "raw/display_case_standing_v2.png",
+   "source": "PixelLab edit of raw/display_case_standing_v2.png (straight, empty)",
    "squares": [
     1,
     2
@@ -17026,14 +16854,14 @@
   },
   "wide/fallen_tree.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
-   "rise": 36,
+   "rise": 33,
    "size": [
     192,
-    100
+    97
    ],
-   "source": "raw/fallen_tree_lying_v1.png",
+   "source": "PixelLab edit of raw/fallen_tree_lying_v1.png",
    "squares": [
     3,
     1
@@ -17042,14 +16870,14 @@
   },
   "wide/fallen_tree_h1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
-   "rise": 36,
+   "rise": 33,
    "size": [
     192,
-    100
+    97
    ],
-   "source": "raw/fallen_tree_lying_v1.png",
+   "source": "PixelLab edit of raw/fallen_tree_lying_v1.png (full length, no ground)",
    "squares": [
     3,
     1
@@ -17058,14 +16886,14 @@
   },
   "wide/fallen_tree_h2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
-   "rise": 24,
+   "rise": 20,
    "size": [
     192,
-    88
+    84
    ],
-   "source": "raw/fallen_tree_lying_v2.png",
+   "source": "PixelLab edit of raw/fallen_tree_lying_v2.png (full length, no ground)",
    "squares": [
     3,
     1
@@ -17174,30 +17002,14 @@
   },
   "wide/feed_bin_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     128
    ],
-   "source": "raw/feed_bin_standing_v1.png",
-   "squares": [
-    1,
-    2
-   ],
-   "status": "draft"
-  },
-  "wide/feed_bin_v2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    128
-   ],
-   "source": "raw/feed_bin_standing_v2.png",
+   "source": "PixelLab edit of raw/feed_bin_standing_v1.png (open bin)",
    "squares": [
     1,
     2
@@ -17918,14 +17730,14 @@
   },
   "wide/hedge_ne1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/hedge_ne_v1.png",
+   "source": "raw/hedge_nw_v1.png mirrored",
    "squares": [
     2,
     2
@@ -17934,14 +17746,14 @@
   },
   "wide/hedge_ne2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/hedge_ne_v2.png",
+   "source": "raw/hedge_nw_v2.png mirrored",
    "squares": [
     2,
     2
@@ -17949,56 +17761,36 @@
    "status": "draft"
   },
   "wide/hedge_nw1.png": {
-   "before": [
-    94,
-    94
-   ],
-   "bytes_after": 811,
-   "bytes_before": 5531,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "round 4 of 2026-12-11, night (docs/Art.md 12.72): drawn or changed by hand, pixel by pixel, on the guide's grid of 32 art pixels a square and the palette; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
    "rise": 0,
    "size": [
-    64,
-    64
+    128,
+    128
    ],
+   "source": "raw/hedge_nw_v1.png",
    "squares": [
     2,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/hedge_nw2.png": {
-   "before": [
-    94,
-    94
-   ],
-   "bytes_after": 844,
-   "bytes_before": 5345,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "round 4 of 2026-12-11, night (docs/Art.md 12.72): drawn or changed by hand, pixel by pixel, on the guide's grid of 32 art pixels a square and the palette; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
    "rise": 0,
    "size": [
-    64,
-    64
+    128,
+    128
    ],
+   "source": "raw/hedge_nw_v2.png",
    "squares": [
     2,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/hedge_se1.png": {
    "how": "pixellab64",
@@ -18018,14 +17810,14 @@
   },
   "wide/hedge_se2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/hedge_se_v2.png",
+   "source": "raw/hedge_sw_v1.png mirrored",
    "squares": [
     2,
     2
@@ -18033,56 +17825,36 @@
    "status": "draft"
   },
   "wide/hedge_sw1.png": {
-   "before": [
-    94,
-    94
-   ],
-   "bytes_after": 868,
-   "bytes_before": 5436,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "round 4 of 2026-12-11, night (docs/Art.md 12.72): drawn or changed by hand, pixel by pixel, on the guide's grid of 32 art pixels a square and the palette; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
    "rise": 0,
    "size": [
-    64,
-    64
+    128,
+    128
    ],
+   "source": "raw/hedge_sw_v1.png",
    "squares": [
     2,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/hedge_sw2.png": {
-   "before": [
-    94,
-    94
-   ],
-   "bytes_after": 885,
-   "bytes_before": 5443,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "round 4 of 2026-12-11, night (docs/Art.md 12.72): drawn or changed by hand, pixel by pixel, on the guide's grid of 32 art pixels a square and the palette; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
    "rise": 0,
    "size": [
-    64,
-    64
+    128,
+    128
    ],
+   "source": "raw/hedge_se_v1.png mirrored",
    "squares": [
     2,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/hedge_v1.png": {
    "how": "pixellab64",
@@ -18198,14 +17970,14 @@
   },
   "wide/kitchen_corner_counter.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_counter_ne_v1.png",
+   "source": "corner_counter_ne_blank_v1.png",
    "squares": [
     2,
     2
@@ -18214,14 +17986,14 @@
   },
   "wide/kitchen_corner_counter_ne1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_counter_ne_v1.png",
+   "source": "corner_counter_ne_blank_v1.png",
    "squares": [
     2,
     2
@@ -18230,14 +18002,14 @@
   },
   "wide/kitchen_corner_counter_ne1_blank.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_counter_ne_blank_v1.png",
+   "source": "corner_counter_ne_blank_v1.png",
    "squares": [
     2,
     2
@@ -18246,14 +18018,14 @@
   },
   "wide/kitchen_corner_counter_ne2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_counter_ne_v2.png",
+   "source": "corner_counter_ne_blank_v2.png",
    "squares": [
     2,
     2
@@ -18262,14 +18034,14 @@
   },
   "wide/kitchen_corner_counter_ne2_blank.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_counter_ne_blank_v2.png",
+   "source": "corner_counter_ne_blank_v2.png",
    "squares": [
     2,
     2
@@ -18277,113 +18049,79 @@
    "status": "draft"
   },
   "wide/kitchen_corner_counter_nw1.png": {
-   "before": [
-    160,
-    160
-   ],
-   "bytes_after": 982,
-   "bytes_before": 10062,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "squares": [
-    2,
-    2
-   ],
-   "sure": null
-  },
-  "wide/kitchen_corner_counter_nw1_blank.png": {
-   "before": null,
-   "bytes_after": 501,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "squares": [
-    2,
-    2
-   ],
-   "sure": null
-  },
-  "wide/kitchen_corner_counter_nw2.png": {
-   "before": [
-    116,
-    116
-   ],
-   "bytes_after": 1004,
-   "bytes_before": 5322,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "squares": [
-    2,
-    2
-   ],
-   "sure": null
-  },
-  "wide/kitchen_corner_counter_nw2_blank.png": {
-   "before": null,
-   "bytes_after": 510,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "squares": [
-    2,
-    2
-   ],
-   "sure": null
-  },
-  "wide/kitchen_corner_counter_se1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_counter_se_v1.png",
+   "source": "corner_counter_nw_blank_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/kitchen_corner_counter_nw1_blank.png": {
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "corner_counter_nw_blank_v1.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/kitchen_corner_counter_nw2.png": {
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "corner_counter_nw_blank_v2.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/kitchen_corner_counter_nw2_blank.png": {
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "corner_counter_nw_blank_v2.png",
+   "squares": [
+    2,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/kitchen_corner_counter_se1.png": {
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    128
+   ],
+   "source": "PixelLab edit of corner_counter_se_blank_v1.png (square corner)",
    "squares": [
     2,
     2
@@ -18392,14 +18130,14 @@
   },
   "wide/kitchen_corner_counter_se1_blank.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_counter_se_blank_v1.png",
+   "source": "PixelLab edit of corner_counter_se_blank_v1.png (square corner)",
    "squares": [
     2,
     2
@@ -18408,14 +18146,14 @@
   },
   "wide/kitchen_corner_counter_se2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_counter_se_v2.png",
+   "source": "PixelLab edit of corner_counter_se_blank_v2.png (square corner)",
    "squares": [
     2,
     2
@@ -18424,14 +18162,14 @@
   },
   "wide/kitchen_corner_counter_se2_blank.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     128
    ],
-   "source": "raw/corner_counter_se_blank_v2.png",
+   "source": "PixelLab edit of corner_counter_se_blank_v2.png (square corner)",
    "squares": [
     2,
     2
@@ -18439,102 +18177,68 @@
    "status": "draft"
   },
   "wide/kitchen_corner_counter_sw1.png": {
-   "before": [
-    160,
-    160
-   ],
-   "bytes_after": 1017,
-   "bytes_before": 9879,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
    "rise": 0,
    "size": [
-    64,
-    64
+    128,
+    128
    ],
+   "source": "PixelLab edit of corner_counter_se_blank_v1.png mirrored",
    "squares": [
     2,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/kitchen_corner_counter_sw1_blank.png": {
-   "before": null,
-   "bytes_after": 531,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
    "rise": 0,
    "size": [
-    64,
-    64
+    128,
+    128
    ],
+   "source": "PixelLab edit of corner_counter_se_blank_v1.png mirrored",
    "squares": [
     2,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/kitchen_corner_counter_sw2.png": {
-   "before": [
-    116,
-    116
-   ],
-   "bytes_after": 994,
-   "bytes_before": 4845,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
    "rise": 0,
    "size": [
-    64,
-    64
+    128,
+    128
    ],
+   "source": "PixelLab edit of corner_counter_se_blank_v2.png mirrored",
    "squares": [
     2,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/kitchen_corner_counter_sw2_blank.png": {
-   "before": null,
-   "bytes_after": 509,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
    "rise": 0,
    "size": [
-    64,
-    64
+    128,
+    128
    ],
+   "source": "PixelLab edit of corner_counter_se_blank_v2.png mirrored",
    "squares": [
     2,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/kitchen_worktop.png": {
    "how": "pixellab64",
@@ -19170,14 +18874,14 @@
   },
   "wide/long_bench_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     192
    ],
-   "source": "raw/long_bench_standing_v1.png",
+   "source": "PixelLab edit of raw/long_bench_standing_v1.png (straight)",
    "squares": [
     1,
     3
@@ -19186,14 +18890,14 @@
   },
   "wide/long_bench_v2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     192
    ],
-   "source": "raw/long_bench_standing_v2.png",
+   "source": "PixelLab edit of raw/long_bench_standing_v2.png (straight)",
    "squares": [
     1,
     3
@@ -19730,14 +19434,14 @@
   },
   "wide/park_bench.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
-   "rise": 23,
+   "rise": 3,
    "size": [
     192,
-    87
+    67
    ],
-   "source": "raw/park_bench_lying_v1.png",
+   "source": "PixelLab edit of raw/park_bench_lying_v1.png",
    "squares": [
     3,
     1
@@ -19746,14 +19450,14 @@
   },
   "wide/park_bench_h1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
-   "rise": 23,
+   "rise": 3,
    "size": [
     192,
-    87
+    67
    ],
-   "source": "raw/park_bench_lying_v1.png",
+   "source": "PixelLab edit of raw/park_bench_lying_v1.png (three squares, low)",
    "squares": [
     3,
     1
@@ -19762,14 +19466,14 @@
   },
   "wide/park_bench_h2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
-   "rise": 19,
+   "rise": 17,
    "size": [
     192,
-    83
+    81
    ],
-   "source": "raw/park_bench_lying_v2.png",
+   "source": "PixelLab edit of raw/park_bench_lying_v2.png (three squares, low)",
    "squares": [
     3,
     1
@@ -19778,14 +19482,14 @@
   },
   "wide/park_bench_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     192
    ],
-   "source": "raw/park_bench_standing_v1.png",
+   "source": "PixelLab edit of raw/park_bench_standing_v1.png (seat and back)",
    "squares": [
     1,
     3
@@ -21707,14 +21411,14 @@
   },
   "wide/snow_bank.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
-   "rise": 34,
+   "rise": 0,
    "size": [
     128,
-    98
+    64
    ],
-   "source": "raw/snow_bank_lying_v1.png",
+   "source": "PixelLab snow bank, lying",
    "squares": [
     2,
     1
@@ -21723,14 +21427,14 @@
   },
   "wide/snow_bank_h1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
-   "rise": 34,
+   "rise": 0,
    "size": [
     128,
-    98
+    64
    ],
-   "source": "raw/snow_bank_lying_v1.png",
+   "source": "PixelLab snow bank, lying (audit B-06)",
    "squares": [
     2,
     1
@@ -21739,14 +21443,14 @@
   },
   "wide/snow_bank_h2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
-   "rise": 30,
+   "rise": 0,
    "size": [
     128,
-    94
+    64
    ],
-   "source": "raw/snow_bank_lying_v2.png",
+   "source": "PixelLab snow bank, lying (audit B-06)",
    "squares": [
     2,
     1
@@ -22058,226 +21762,148 @@
    "status": "draft"
   },
   "wide/till_counter.png": {
-   "before": [
-    160,
-    80
-   ],
-   "bytes_after": 530,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    64,
-    42
+    128,
+    64
    ],
+   "source": "sales_counter_lying_blank_v1.png",
    "squares": [
     2,
     1
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/till_counter_h1.png": {
-   "before": [
-    160,
-    80
-   ],
-   "bytes_after": 530,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    64,
-    42
+    128,
+    64
    ],
+   "source": "sales_counter_lying_blank_v1.png",
    "squares": [
     2,
     1
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/till_counter_h1_blank.png": {
-   "before": null,
-   "bytes_after": 220,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    64,
-    42
+    128,
+    64
    ],
+   "source": "sales_counter_lying_blank_v1.png",
    "squares": [
     2,
     1
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/till_counter_h2.png": {
-   "before": [
-    160,
-    80
-   ],
-   "bytes_after": 532,
-   "bytes_before": 4712,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    64,
-    42
+    128,
+    64
    ],
+   "source": "sales_counter_lying_blank_v2.png",
    "squares": [
     2,
     1
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/till_counter_h2_blank.png": {
-   "before": null,
-   "bytes_after": 231,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    64,
-    42
+    128,
+    64
    ],
+   "source": "sales_counter_lying_blank_v2.png",
    "squares": [
     2,
     1
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/till_counter_v1.png": {
-   "before": [
-    80,
-    160
-   ],
-   "bytes_after": 581,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    32,
-    74
+    64,
+    128
    ],
+   "source": "sales_counter_standing_blank_v1.png",
    "squares": [
     1,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/till_counter_v1_blank.png": {
-   "before": null,
-   "bytes_after": 298,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    32,
-    74
+    64,
+    128
    ],
+   "source": "sales_counter_standing_blank_v1.png",
    "squares": [
     1,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/till_counter_v2.png": {
-   "before": [
-    80,
-    160
-   ],
-   "bytes_after": 580,
-   "bytes_before": 6027,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    32,
-    74
+    64,
+    128
    ],
+   "source": "sales_counter_standing_blank_v2.png",
    "squares": [
     1,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/till_counter_v2_blank.png": {
-   "before": null,
-   "bytes_after": 295,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    32,
-    74
+    64,
+    128
    ],
+   "source": "sales_counter_standing_blank_v2.png",
    "squares": [
     1,
     2
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/toboggan.png": {
    "how": "pixellab64",
@@ -22489,14 +22115,14 @@
   },
   "wide/toy_counter_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md)",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     128
    ],
-   "source": "raw/toy_counter_standing_v1.png",
+   "source": "PixelLab edit of raw/toy_counter_standing_v1.png (no door at its foot, audit B-25)",
    "squares": [
     1,
     2
@@ -23382,14 +23008,14 @@
   },
   "wide/wardrobe_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     128
    ],
-   "source": "raw/wardrobe_standing_v1.png",
+   "source": "PixelLab edit of raw/wardrobe_standing_v1.png (straight)",
    "squares": [
     1,
     2
@@ -23398,14 +23024,14 @@
   },
   "wide/wardrobe_v2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     128
    ],
-   "source": "raw/wardrobe_standing_v2.png",
+   "source": "PixelLab edit of raw/wardrobe_standing_v2.png (straight)",
    "squares": [
     1,
     2
@@ -23687,6 +23313,22 @@
     128
    ],
    "source": "raw/work_table_standing_v1.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/work_table_v1_blank.png": {
+   "how": "pixellab64",
+   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "raw/work_table_standing_blank_v1.png",
    "squares": [
     1,
     2

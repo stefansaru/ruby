@@ -30,3 +30,6 @@ review: ""
 ---
 
 The cream and honey-wood L counter with a rail of hanging ladles at the left, a steel sink, a dish rack of plates, a mug and a mortar and pestle.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: square corner, bare (B-04) (old drawing in replaced/corner_counter_se_v2_r7.png).

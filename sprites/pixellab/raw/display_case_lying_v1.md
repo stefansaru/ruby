@@ -33,3 +33,6 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A glass box with a wooden floor on a turned-leg wooden table with a lower shelf, a single blue gem on a red cushion inside. Front-on across two squares.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: empty (A-04) (old drawing in replaced/display_case_lying_v1_r7.png).

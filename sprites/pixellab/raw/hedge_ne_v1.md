@@ -30,3 +30,6 @@ review: ""
 ---
 
 A clipped box hedge in teal green, an L with the left arm two tall and the bottom arm two wide, the top-right quarter empty; a flat top with leaf clumps and a darker front face. A small garden trowel, twigs and white flowers lie at its foot.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: hedge_nw_v1 mirrored, no shovel (B-27) (old drawing in replaced/hedge_ne_v1_r7.png).

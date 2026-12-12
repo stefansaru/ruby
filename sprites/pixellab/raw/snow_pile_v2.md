@@ -30,3 +30,6 @@ review: ""
 ---
 
 A wide soft white snow heap with blue-grey shading and a little separate lump at its lower right.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: no loose lump (B-27) (old drawing in replaced/snow_pile_v2_r7.png).

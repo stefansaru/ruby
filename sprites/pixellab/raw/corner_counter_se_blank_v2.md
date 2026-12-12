@@ -30,3 +30,6 @@ review: ""
 ---
 
 Cream worktop on honey-wood cupboards and a stack of drawers, a steel sink in the bend, bottom-right quarter empty. The inner corner cupboard is slanted.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: square corner, bare (B-04) (old drawing in replaced/corner_counter_se_blank_v2_r7.png).

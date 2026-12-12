@@ -29,3 +29,6 @@ status: draft
 review: ""
 ---
 The grey-topped L counter with a sink at the corner, a wooden board with a loaf and a knife on the right arm and a stack of bowls with a tea towel hanging down the front. Dark wood cupboards below.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: its bare drawing (B-04) (old drawing in replaced/corner_counter_nw_v1_r7.png).

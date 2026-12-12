@@ -30,3 +30,6 @@ review: ""
 ---
 
 The same L hedge as v1 with orange flowers along its base and a small pair of shears lying at its foot.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: hedge_nw_v2 mirrored, no ground (B-27) (old drawing in replaced/hedge_ne_v2_r7.png).

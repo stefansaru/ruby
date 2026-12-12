@@ -33,3 +33,6 @@ sources: "data: kind, squares, orientation, modes, periods, places, areas, floor
 ---
 
 A sun lounger with a red-and-white striped pad on a white frame, its back raised at the right end, drawn at a slight angle.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: straight (B-05) (old drawing in replaced/sunbed_v1_r7.png).

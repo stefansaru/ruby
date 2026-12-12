@@ -30,3 +30,6 @@ status: draft
 ---
 
 An L-shaped kitchen counter: the top arm runs across and the right arm runs down, the bottom-left quarter empty as sw requires. Light grey worktop on navy cupboards with brass handles, a round basin sink with a brass tap near the bend. The inner corner is a diagonal chamfer drawn in slight perspective.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: square corner, bare (B-04) (old drawing in replaced/corner_counter_sw_blank_v1_r7.png).

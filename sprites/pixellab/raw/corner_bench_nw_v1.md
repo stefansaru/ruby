@@ -30,3 +30,6 @@ review: ""
 ---
 
 The left-right mirror of corner_bench_ne_v1: an L-shaped corner bench in dark wood with a panelled front, one arm down the right side, one along the bottom, the top-left quarter empty (the nw turn). Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: the se drawing turned (A-02) (old drawing in replaced/corner_bench_nw_v1_r7.png).

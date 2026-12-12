@@ -3154,3 +3154,36 @@ Owner, 2026-12-12, on the phone screenshots input/6.jpeg and 7.jpeg.
   as "walls" before the objects. docs/ArtStyle.md 9. Before and after:
   output/scratch/more57/ (Cats book 1 case 8, the case of 7.jpeg; Cats Normal 25, 49).
 
+## The gameplay audit's "to fix" findings (2026-12-12, worktree agent)
+
+Owner, 2026-12-12: "go ahead with the findings". Each id in output/audit_2026-12-12/fixed.md;
+before and after in output/scratch/more59/ (`pairs/`).
+
+- **Code:** no rise past the wall at the top of a room (A-09: up to the wall's far edge; a
+  one-square tall thing drawn to fit its square and the wall), and the wall kept whole where a
+  standing object of the other room stands beyond it (A-03, Easy 1's wardrobe and worktop):
+  `mayRise`, `riseOverWall`, `wallKeptClear` (board_objects.dart; `wallAtTop` gone), tops of a
+  table never over the wall at its top (A-18). Letters: the find drawn under the glass on a
+  solved board (A-07). No "0 of 0" count badge (A-15, hint_story.dart). Tests: wall_order_test,
+  station_board_test, letters_find_test, hint_pictures_test.
+- **Words:** "If the crown were ..." (C-01); the card "In / on / at" with the approved text and
+  "În / pe / la", "Dans / sur / à", "In / auf / an", "In / su / a" (C-02); "them", "They fill
+  their square", "They cover", "the steps' other square" for the plural objects (C-12, C-13,
+  C-16, C-18; `enPlurals` gains mail sacks, coffee sacks, steps, stalagmites); Portuguese
+  "umas/nenhumas/numas" before a plural (C-17, C-51, C-52); the Polish locative of 96 objects
+  (C-23; the plurals moved to `pl_plurals.dart`); the counter names in tool/pixellab's prompt
+  files (C-22, ids kept). Test: test/lang/audit_20261212_test.dart; object_card_test,
+  glossary_test.
+- **Drawings** (PixelLab, 131 generations; drafts; old ones in sprites/pixellab/replaced/*_r7
+  and unused/*_audit): one corner bench look (A-02); empty, straight display cases (A-04,
+  A-17); straight standing wardrobes and long benches (B-07, B-09); leafy hedge corners (B-11);
+  side-view lying cars (B-03); bare kitchen corner counters with square corners (B-04); straight
+  sunbeds and lying snow banks (B-05, B-06); the standing work table's blank (B-08); visible
+  bank teller glass (B-13); bare till counters (B-15); empty shelves (B-16); one lying boat
+  (B-17); green bamboo from the standing redraws (B-18); an open feed bin (B-20); park benches
+  seen from above and three squares long (B-21, A-08); one ice hole (B-24); the second garden
+  bench darker (B-23); no door on the toy counter (B-25); snow piles and fallen trees without
+  ground (B-27). Installed by a script that uses install_art's `lay`; sprites/pixellab updated
+  so a later install_art run lays the same drawings.
+- **Not done:** A-10, B-12, B-19 disputed; B-14, B-22 left to the agent installing the scene
+  animations; A-11 eased only.

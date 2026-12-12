@@ -30,3 +30,6 @@ review: ""
 ---
 
 An L-shaped corner bench in dark wood with a panelled front: one arm runs down the left side with its tall back, the other runs along the bottom, the top-right quarter empty (the ne turn). Plain wood, no cushions, no plant, no book. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: the se drawing flipped (A-02) (old drawing in replaced/corner_bench_ne_v1_r7.png).

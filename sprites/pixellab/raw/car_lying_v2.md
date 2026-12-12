@@ -29,3 +29,6 @@ status: draft
 ---
 
 A red estate car with roof rails, in side view with its nose at the right, four doors with dark windows and black tyres. It spans most of the two squares.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: side view filling two squares (B-03) (old drawing in replaced/car_lying_v2_r7.png).

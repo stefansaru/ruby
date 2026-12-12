@@ -30,3 +30,6 @@ review: ""
 ---
 
 A lumpy white snow pile on a diagonal with a snow shovel stuck into its left end and a blue outline like a shadow.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: straight (B-06) (old drawing in replaced/snow_bank_lying_v2_r7.png).

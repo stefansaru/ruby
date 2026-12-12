@@ -30,3 +30,6 @@ review: ""
 ---
 
 A thick brown fallen trunk lying across three squares, moss along its top, a broken branch sticking up, small orange mushrooms at its foot and a pale cut end at the right.
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: full length, no ground (B-27) (old drawing in replaced/fallen_tree_lying_v1_r7.png).

@@ -30,3 +30,6 @@ status: draft
 ---
 
 A plain honey-coloured wooden bench seen from above running down the column: a long seat board with a thin back rail on posts along its right side and short legs showing at the bottom. At 143 px it is shorter than its three squares (192).
+
+
+Replaced on 2026-12-12 by the gameplay audit fix: straight (B-09) (old drawing in replaced/long_bench_standing_v1_r7.png).
