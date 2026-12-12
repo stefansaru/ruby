@@ -5410,3 +5410,37 @@ files in `sprites/pixellab/replaced/*_2026-12-12b.*`. Laid by
 `py -3 tool/pixellab/install_hills.py` (install_art's `lay`, only these targets).
 **The bicycle** stands a tenth of a square above its square's bottom edge (`kindLift`,
 board_objects.dart; owner, input/10.jpeg: its wheels sat on the edge).
+## 15. The counters where staff stand, seen from the customer's side (2026-12-12, night; DRAFTS)
+
+The owner, 2026-12-12 22:18 (input/behind_1-3.png): "it's unclear what "behind the counter"
+means because the objects on the counter are facing the opposite way." Ruled: keep "behind"
+(GEN-099 unchanged) and redraw the staff counters' props facing away from the camera. The
+board's camera looks from the south, front-on: the counter's front panel faces the player (the
+customer's side), its staff side is at the top of the drawing, behind its top. So what serves
+the staff faces up the board, away from the player, and what serves the customer faces the
+player. Reason: whoever stands on the counter's square (her head over its top) then reads as
+standing behind it, at the till.
+
+- **Tops** (`assets/art/tops/`, laid by the view on the blank counters, `kindTops` in
+  `lib/data/table_tops.dart`): `cash_register_back` (the till from its back: a plain panel, the
+  crank, a small customer display) on the till and shop counters; `screen_back` (a monitor's
+  back casing) on the bank teller counter and the reception desk. Both PixelLab
+  `edit_image_pro_flash` edits of the front views, held to their palettes; drafts
+  `sprites/pixellab/raw/top_*_back_v1.png` with their .md. The card terminal (`pos_device`)
+  keeps its face to the customer, on the face's near edge where the view sets every top; the
+  bell and the papers read either way. The desks people sit at (long desk, corner desk) keep
+  the front-view screen.
+- **Drawings with their props** (the object cards, the glossary): `wide/till_counter`,
+  `_h1`, `_h2` and the vintage three, the blank counter with the board's two tops laid on it
+  by hand (Pillow, halved to the drawing's 32 a square); `wide/shop_counter`, `_h1`, `_h2`
+  (their cash registers) and `wide/coffee_bar`, `_h1`, `_h2` (the espresso machine and the
+  grinder, which the board draws as they are: the coffee bar has no blank) PixelLab edits of
+  the drawings, the counters themselves unchanged; their raw drafts under the same ids, so a
+  rerun of `install_art.py` keeps them. The old drawings in `sprites/pixellab/replaced/*_r8`.
+- **Checked and left**: the blank counters themselves (front panel to the player, top behind,
+  every way they lie across); the bank teller counters' glass (reads either way); the corner
+  café counter (blank, the room's tops); the bar counter's taps on its drawings with props (thin
+  handles that read either way; the board draws it blank); the reception desks' drawings with
+  props (their monitors already show a dark back). The standing (down the board) drawings are
+  not laid for these kinds since 2026-12-12 (`acrossOnly`, settings.dart).
+- 6 PixelLab edits (34 generations). Pictures: `output/scratch/more65/`.

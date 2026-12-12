@@ -51,6 +51,8 @@ const List<String> topNames = <String>[
   'sewing_basket',
   'chess_board',
   'candle',
+  'cash_register_back',
+  'screen_back',
 ];
 
 /// The object kinds that get a top: every kind with a blank drawing (the
@@ -78,12 +80,19 @@ const Set<String> tableKinds = <String>{
 /// The tops a kind carries wherever it stands, before its room's: the
 /// counters people pay at hold a till or a card terminal, the reception desk
 /// its bell, a desk its screen (owner, 2026-12-11, above).
+///
+/// On a counter where staff stand (`behindKinds`, GEN-099) the till and the
+/// screen face the staff at the back, the player seeing them from the
+/// customer's side: `cash_register_back`, `screen_back`; the card terminal
+/// faces the customer, on the counter's near edge (owner, 2026-12-12 22:18,
+/// input/behind_1-3.png: "it's unclear what "behind the counter" means
+/// because the objects on the counter are facing the opposite way").
 const Map<String, List<String>> kindTops = <String, List<String>>{
-  'till counter': <String>['pos_device', 'cash_register'],
-  'shop counter': <String>['cash_register', 'pos_device'],
+  'till counter': <String>['pos_device', 'cash_register_back'],
+  'shop counter': <String>['cash_register_back', 'pos_device'],
   'service desk': <String>['pos_device', 'papers'],
-  'bank teller counter': <String>['screen', 'papers'],
-  'reception desk': <String>['bell', 'screen'],
+  'bank teller counter': <String>['screen_back', 'papers'],
+  'reception desk': <String>['bell', 'screen_back'],
   'corner desk': <String>['screen', 'papers'],
   'long desk': <String>['screen', 'papers'],
 };

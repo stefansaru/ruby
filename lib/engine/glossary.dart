@@ -167,6 +167,9 @@ S.. S.. S.. S..
 S.. S.. S.. S..
 $_people2
 clue A is on q''',
+    // Anna behind it, her head over its top (owner, 2026-12-12 22:18: the
+    // card "lacks a proper image"; input/behind_1.png).
+    places: 'A=B2',
     no: <String>['B3', 'C3'],
   ),
   Term(
@@ -626,7 +629,14 @@ class TermPicture {
     for (final cell in c.cells) {
       final x = cell.index;
       if (!c.canOccupy(x)) continue;
-      if (placed.values.any((int y) => y == x || c.conflict(x, y))) continue;
+      // The speaker herself may be shown on one of her squares ("Behind",
+      // 2026-12-12); only the others rule squares out.
+      if (placed.entries.any(
+        (MapEntry<int, int> e) =>
+            e.key != subject && (e.value == x || c.conflict(x, e.value)),
+      )) {
+        continue;
+      }
       pos[subject] = x;
       if (clue.holds(c, pos)) yes.add(x);
     }

@@ -2179,3 +2179,10 @@ in docs/History.md). Every item named here says what is left.
     (kept). Not applied: es "1 persona más" and ro "nicio altă pisică" (each would change what
     the statement says). `test/lang/audit_answers_test.dart`; docs/features/Translation.md,
     "The owner's answers on the gameplay audit".
+  - [x] **Done 2026-12-12, night (worktree agent):** the till and the screen seen from their
+    backs on the staff counters (`tops/cash_register_back`, `tops/screen_back`), the shop
+    counters' registers and the coffee bars' machines turned (PixelLab), the till counters'
+    drawings laid from their blanks (docs/Art.md 15); the brightness bug (the counter's front
+    redrawn over the head missed the room's shade; fixed, `behind_shade_test.dart`); the card
+    "Behind" draws the counter with Anna's head behind it (`behind_card_test.dart`). Pictures in
+    output/scratch/more65/. To see on the phone.

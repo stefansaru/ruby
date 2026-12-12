@@ -17124,6 +17124,22 @@
    ],
    "status": "draft"
   },
+  "tops/cash_register_back.png": {
+   "how": "pixellab64",
+   "note": "PixelLab (edit of the front view, seen from the back for a counter where staff stand: owner, 2026-12-12 22:18), laid on the grid of 64 a square as tool/pixellab/install_art.py lays a top (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/top_cash_register_back_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
   "tops/chess_board.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -17598,6 +17614,22 @@
     64
    ],
    "source": "raw/top_screen_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "tops/screen_back.png": {
+   "how": "pixellab64",
+   "note": "PixelLab (edit of the front view, seen from the back for a counter where staff stand: owner, 2026-12-12 22:18), laid on the grid of 64 a square as tool/pixellab/install_art.py lays a top (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/top_screen_back_v1.png",
    "squares": [
     1,
     1
@@ -20040,7 +20072,7 @@
    "group": "board",
    "how": "grid32",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; the Steam Train station keeps this drawing (GEN-095, GEN-100, 2026-12-12)",
+   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; the Steam Train station keeps this drawing (GEN-095, GEN-100, 2026-12-12); since 2026-12-12 night the same as till_counter_h1 (owner, \"Behind\")",
    "per_square": 32,
    "phone_changed": null,
    "phone_diff": null,
@@ -20066,7 +20098,7 @@
    "group": "board",
    "how": "grid32",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; the Steam Train station keeps this drawing (GEN-095, GEN-100, 2026-12-12)",
+   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; the Steam Train station keeps this drawing (GEN-095, GEN-100, 2026-12-12); since 2026-12-12 night the blank counter with the board's tops laid on it by hand (Pillow), the card terminal facing the customer and the till seen from its back (owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/vintage_till_counter_h1_r8.png)",
    "per_square": 32,
    "phone_changed": null,
    "phone_diff": null,
@@ -20115,7 +20147,7 @@
    "group": "board",
    "how": "grid32",
    "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; the Steam Train station keeps this drawing (GEN-095, GEN-100, 2026-12-12)",
+   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; the Steam Train station keeps this drawing (GEN-095, GEN-100, 2026-12-12); since 2026-12-12 night the blank counter with the board's tops laid on it by hand (Pillow), the card terminal facing the customer and the till seen from its back (owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/vintage_till_counter_h2_r8.png)",
    "per_square": 32,
    "phone_changed": null,
    "phone_diff": null,
@@ -23739,7 +23771,7 @@
   },
   "wide/coffee_bar.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); since 2026-12-12 night its props seen from the back (PixelLab edit_image_pro_flash of the drawing; owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/coffee_bar_r8.png)",
    "per_square": 64,
    "rise": 30,
    "size": [
@@ -23755,7 +23787,7 @@
   },
   "wide/coffee_bar_h1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); since 2026-12-12 night its props seen from the back (PixelLab edit_image_pro_flash of the drawing; owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/coffee_bar_h1_r8.png)",
    "per_square": 64,
    "rise": 30,
    "size": [
@@ -23771,7 +23803,7 @@
   },
   "wide/coffee_bar_h2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); since 2026-12-12 night its props seen from the back (PixelLab edit_image_pro_flash of the drawing; owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/coffee_bar_h2_r8.png)",
    "per_square": 64,
    "rise": 33,
    "size": [
@@ -32284,7 +32316,7 @@
   },
   "wide/shop_counter.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); since 2026-12-12 night its props seen from the back (PixelLab edit_image_pro_flash of the drawing; owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/shop_counter_r8.png)",
    "per_square": 64,
    "rise": 6,
    "size": [
@@ -32300,7 +32332,7 @@
   },
   "wide/shop_counter_h1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); since 2026-12-12 night its props seen from the back (PixelLab edit_image_pro_flash of the drawing; owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/shop_counter_h1_r8.png)",
    "per_square": 64,
    "rise": 6,
    "size": [
@@ -32332,7 +32364,7 @@
   },
   "wide/shop_counter_h2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13); since 2026-12-12 night its props seen from the back (PixelLab edit_image_pro_flash of the drawing; owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/shop_counter_h2_r8.png)",
    "per_square": 64,
    "rise": 9,
    "size": [
@@ -33123,10 +33155,21 @@
    "status": "draft"
   },
   "wide/till_counter.png": {
-   "how": "pixellab64",
-   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
-   "per_square": 64,
-   "rise": 0,
+   "before": [
+    160,
+    80
+   ],
+   "bytes_after": 530,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; since 2026-12-12 night the same as till_counter_h1 (owner, \"Behind\")",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 10,
    "size": [
     128,
     64
@@ -33139,10 +33182,21 @@
    "status": "draft"
   },
   "wide/till_counter_h1.png": {
-   "how": "pixellab64",
-   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
-   "per_square": 64,
-   "rise": 0,
+   "before": [
+    160,
+    80
+   ],
+   "bytes_after": 530,
+   "bytes_before": null,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; since 2026-12-12 night the blank counter with the board's tops laid on it by hand (Pillow), the card terminal facing the customer and the till seen from its back (owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/till_counter_h1_r8.png)",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 10,
    "size": [
     128,
     64
@@ -33171,10 +33225,21 @@
    "status": "draft"
   },
   "wide/till_counter_h2.png": {
-   "how": "pixellab64",
-   "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
-   "per_square": 64,
-   "rise": 0,
+   "before": [
+    160,
+    80
+   ],
+   "bytes_after": 532,
+   "bytes_before": 4712,
+   "group": "board",
+   "how": "grid32",
+   "measured": null,
+   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; since 2026-12-12 night the blank counter with the board's tops laid on it by hand (Pillow), the card terminal facing the customer and the till seen from its back (owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/till_counter_h2_r8.png)",
+   "per_square": 32,
+   "phone_changed": null,
+   "phone_diff": null,
+   "rebuild_error": null,
+   "rise": 10,
    "size": [
     128,
     64
