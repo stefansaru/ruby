@@ -1886,3 +1886,8 @@ in docs/History.md). Every item named here says what is left.
   the fixes of the second review when ready.
   - The pedal boat (owner): its own kind, after bravo, with the chair. Its drawings are filed as
     pedal_boat, not raft; the raft is only the log raft.
+- Owner 2026-12-12: "the Steam Train and Grand Hotel do NOT belong in Cats" (answers the open
+  question of DONE.md section 18): the Cats copies of the two leave the Cats pack (a data
+  change; Cats cases remade; the books wait). And each image's description .md carries metadata:
+  compatible places, periods, issues, the objects it contains, animated or not, light or not,
+  casts a shadow or not, and the like.
