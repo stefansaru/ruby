@@ -2093,3 +2093,18 @@ in docs/History.md). Every item named here says what is left.
     sway, every scene at its pace (docs/features/BoardLife.md 14). Not done: the 10 floors
     and the 45 standing objects (another agent), the ants, the History critters, the waterfall
     lying across, the spinning top. Pictures in output/scratch/more58/. To see on the phone.
+- Owner 2026-12-12 (input/8-11.jpeg), with the answers to the multiple choice:
+  - 8: "Cats don't go in the water" covers the water floors AND every object that holds water
+    (trough, bathtub, tide pool, fountain, aquarium if any): a "holds water" flag on the kind, a card
+    line ("Cats don't get in: it holds water."), and a long press on "water" lights every square of
+    them, the ducks' squares included. Packs made again.
+  - 9: Hills: decor hills drawn on the floor (not clue objects) in three sizes, 1 square, 2 across,
+    2 down, spread over the area by code, a few variants per place; no cactus on a beach.
+  - 10: Cats: one case rule names every object on the board cats cannot sit on: "Cats can sit on
+    every object except the planter and the bicycle." (owner's wording); nothing when all are
+    allowed. The bicycle drawn about 10% of a square up from the square's bottom edge.
+  - 11: redraw the rowboat: it reads as 2x2; the oars close to its sides, within its two squares.
+  - After a placement, when another person has only one square left, counted only from what the
+    board shows (rows and columns taken, the player's own crosses; never the statements), the game
+    moves to that person next.
+  - "install it on my phone when ready".
