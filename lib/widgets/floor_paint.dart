@@ -97,6 +97,34 @@ const Set<String> codeFloors = <String>{
   'forest',
 };
 
+/// The painted floors whose PixelLab tile is laid instead since 2026-12-12
+/// (owner: "put the new PixelLab art into the game, so I can see it on the
+/// phone"; docs/Art.md 13): those light enough to see a pawn on
+/// (APP-AST-004). The water stays the code's (its waves and shore), and so
+/// do the floors whose tile was too dark (carpet, deck, festive carpet,
+/// forest, meadow, roof tiles, soil, wood) until they are drawn lighter.
+const Set<String> pixelLabFloors = <String>{
+  'concrete',
+  'grass',
+  'ice',
+  'metal',
+  'path',
+  'sand',
+  'snow',
+  'stone',
+  'straw',
+  'tile',
+};
+
+/// Whether the code paints the floor [floor] in the place [setting]: one of
+/// [codeFloors] whose PixelLab tile is not laid instead ([pixelLabFloors]),
+/// and the path of a built place, which is paved ([pathOf]).
+bool codePaints(String? floor, String? setting) =>
+    floor != null &&
+    codeFloors.contains(floor) &&
+    (!pixelLabFloors.contains(floor) ||
+        (floor == 'path' && pathOf(setting) != 'path'));
+
 /// The floors that keep their AI drawing (docs/ArtStyle.md 12: "organic
 /// ones may stay AI"): laid square by square, mirrored by column and by
 /// row ([stitchFlips]).
@@ -741,7 +769,7 @@ class PaintedFloors {
     for (final x in c.cells) {
       if (x.grid != gridIndex) continue;
       final named = floorOf(c.areas[x.area].name, c.setting);
-      if (named == null || !codeFloors.contains(named)) continue;
+      if (named == null || !codePaints(named, c.setting)) continue;
       final floor = named == 'path' ? pathOf(c.setting) : named;
       any = true;
       final area = areas[x.area]!;

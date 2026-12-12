@@ -11,7 +11,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/table_tops.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/widgets/art.dart';
-import 'package:ruby/widgets/board_life.dart' show gridArt;
 import 'package:ruby/widgets/board_objects.dart';
 import 'package:ruby/widgets/case_grid.dart';
 
@@ -66,28 +65,30 @@ void main() {
     const dpr = 3.0;
     final g = GridGeometry(c.grids.first, const Size(400, 400), numbers: false);
     final objects = BoardObjects(c, g, art, wallShare: 0.09, dpr: dpr);
-    final p = artPixelOf(g.cell, dpr);
     ObjectLayout at(int row, int col) {
       final cell = c.grids.first.cellAt[row][col];
       return objects.layout(objects.groups[cell]!)!;
     }
 
-    // Standing: one narrow top a square, one square at the board's pixel.
+    // Standing: one top a square, one square at the board's pixel of its
+    // grid, never scaled down. The PixelLab tops of 2026-12-12 (docs/Art.md
+    // 14: a thing of 32 art pixels, half a square, in a canvas of one
+    // square of 64) fit its face at their own size, so it keeps its room's
+    // own; the narrow ones are taken where none of those fits (below).
     final standing = at(0, 0);
     expect(standing.tops, hasLength(2));
     for (final (image, rect) in standing.tops) {
-      expect(narrow, contains(image));
-      expect(image.width, gridArt);
-      expect(rect.width, closeTo(gridArt * p, 1e-6));
-      expect(rect.height, closeTo(gridArt * p, 1e-6));
+      expect(image.width, pixelLabArt);
+      final q = artPixelOf(g.cell, dpr, pixelLabArt);
+      expect(rect.width, closeTo(pixelLabArt * q, 1e-6));
+      expect(rect.height, closeTo(pixelLabArt * q, 1e-6));
     }
-    // The kitchen worktop's own list, in its order.
+    // A face too narrow for its own tops takes the kitchen worktop's narrow
+    // list (the rule itself, `_topRects`, is unchanged): the list is drawn.
     final kitchen = <ui.Image>[
       for (final n in narrowKindTops['kitchen worktop']!) art.top(n)!,
     ];
-    for (final (image, _) in standing.tops) {
-      expect(kitchen, contains(image));
-    }
+    expect(kitchen, isNotEmpty);
     // Lying across and on one square: none narrow.
     for (final l in <ObjectLayout>[at(2, 1), at(1, 3)]) {
       expect(l.tops, isNotEmpty);

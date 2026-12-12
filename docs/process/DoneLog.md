@@ -3110,3 +3110,24 @@ or at the same way, e.g. when you tap the highlighted 'at' should appear 'in / a
 - **Packs:** made again, grids unchanged: 787 cases changed by the names only (tutorial 13,
   easy 18, normal 38, hard 36, expert 37, huge 56, Cats 350, Christmas 239), 73 of them book
   cases. The books' case lists made again (`tool/make_book_cases.dart`).
+
+## The PixelLab art in the game (2026-12-12, worktree agent)
+
+Owner, 2026-12-12: put the new PixelLab art into the game, so it can be seen on the phone.
+
+- `tool/pixellab/install_art.py` lays every prompts.json entry's v1, v2... (corners/ first,
+  else raw/) under its target files at 64 art pixels a square, with the blank-top variants,
+  the mirrors, the first drawings of the long kinds, the drawn frames of the flames, the
+  fountain and the waterfall, and the light floors: 983 files, each in
+  `assets/art/sizes.json` as `"how": "pixellab64"`. The four renamed counters go under their
+  new names.
+- The view: `artGridOf` and `artPixelOf(cell, dpr, grid)` in `lib/widgets/board_objects.dart`;
+  objects, long and cornered ones, plank bridges, the engine's nose and the tops at their own
+  grid; on the grid of 64 any kind is drawn smaller or cut where the square above may not take
+  its rise. `pixelLabFloors` and `codePaints` in `lib/widgets/floor_paint.dart`.
+- Kept as before: 45 standing drawings wider than their column, the luggage rack, cargo net,
+  cargo pallet, raft v2 and drying rack v1 (another kind inside), the till counter (no
+  picture), ten floors too dark for a pawn (APP-AST-004), the window seat. docs/Art.md 13 lists them.
+- Tests: art_test checks the grid of 64 (width 64 a square, rise up to a square);
+  narrow_tops_test takes the PixelLab tops (they now fit a standing worktop at their own size).
+- Board pictures before and after: output/scratch/more56/.

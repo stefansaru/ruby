@@ -1291,8 +1291,15 @@ void main() {
         (jsonDecode(File('assets/art/sizes.json').readAsStringSync())
                 as Map<String, dynamic>)['files']
             as Map<String, dynamic>;
-    bool onGrid(String key) =>
-        (sizes[key] as Map<String, dynamic>?)?['how'] == 'grid32';
+    // Since 2026-12-12 the PixelLab drawings, "how": "pixellab64", on the
+    // grid of 64 a square with a rise of up to a square (docs/Art.md 13;
+    // the view's `artGridOf`).
+    int? gridOf(String key) =>
+        switch ((sizes[key] as Map<String, dynamic>?)?['how']) {
+          'grid32' => 32,
+          'pixellab64' => 64,
+          _ => null,
+        };
     await tester.runAsync(() async {
       for (final folder in <String>[
         'objects',
@@ -1311,13 +1318,18 @@ void main() {
           final image = await imageOf(f.path);
           final (w, h) = (image.width, image.height);
           final key = '$folder/${f.uri.pathSegments.last}';
-          if (onGrid(key) && (folder == 'objects' || folder == 'wide')) {
+          final grid = gridOf(key);
+          if (grid != null && (folder == 'objects' || folder == 'wide')) {
             final entry = sizes[key] as Map<String, dynamic>;
             final squares = (entry['squares'] as List<dynamic>).cast<int>();
             final rise = entry['rise'] as int;
-            expect(w, 32 * squares[0], reason: '${f.path}: $w x $h');
-            expect(h, 32 * squares[1] + rise, reason: '${f.path}: $w x $h');
-            expect(rise, inInclusiveRange(0, 10), reason: f.path);
+            expect(w, grid * squares[0], reason: '${f.path}: $w x $h');
+            expect(h, grid * squares[1] + rise, reason: '${f.path}: $w x $h');
+            expect(
+              rise,
+              inInclusiveRange(0, grid == 32 ? 10 : 64),
+              reason: f.path,
+            );
             if (folder == 'objects') {
               expect(squares, <int>[1, 1], reason: f.path);
             } else {
