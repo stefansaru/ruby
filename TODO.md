@@ -1670,3 +1670,8 @@ in docs/History.md). Every item named here says what is left.
   at 32 and 64 with our palette and a retro one, 8x previews; Test B a new 32x32 prop
   drawn in our palette, lint/cleanup on it and on one existing sprite, a 4-6 frame idle
   animation (sheet + gif); a summary table of inputs, outputs and the tools' quirks.
+- Owner 2026-12-12, on the pixel-art MCP proof of concept (poc_pixelart/overview.png):
+  "yes, redraw the 10 objects with pixelart." The pilot's ten (crate, ball basket, anchor
+  winch, mat, plank bridge, raft, trough, lane rope, bank teller counter, service counter)
+  drawn through the pixelart MCP at 32 a square by the pilot's rules; a sheet for the owner,
+  blind-tested; drafts, not into assets/ until the owner says.
