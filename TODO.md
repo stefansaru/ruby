@@ -1754,3 +1754,12 @@ in docs/History.md). Every item named here says what is left.
   lying and standing, variants, walls, floors, heads, looks, finds, tops), then the run place
   by place into a tracked drafts folder, each place on the review page; nothing into assets/
   before the owner's OK.
+- Owner 2026-12-12: the sound effects come a fraction of a second after what is seen; in
+  amethyst "the solution I think was to keep an audio thread live at all time, and to simply
+  notify that thread that a sound was to be played ... check how the audio effects are
+  handled / documented in github/amethyst". Found (amethyst docs/features/AudioDesign.md,
+  "Tech stack" and "Output routes and audio focus"): flutter_soloud, one native mixer on its
+  own audio thread, every effect decoded into memory at start (LoadMode.memory), the output
+  device kept running while the game is on screen (idle timeout off), fire-and-forget plays.
+  Ruby today: audioplayers, a MediaPlayer per voice (SoundPool only for board_land and
+  door_land). Proposal to the owner: move ruby to the same design.
