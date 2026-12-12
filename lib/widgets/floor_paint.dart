@@ -100,20 +100,29 @@ const Set<String> codeFloors = <String>{
 /// The painted floors whose PixelLab tile is laid instead since 2026-12-12
 /// (owner: "put the new PixelLab art into the game, so I can see it on the
 /// phone"; docs/Art.md 13): those light enough to see a pawn on
-/// (APP-AST-004). The water stays the code's (its waves and shore), and so
-/// do the floors whose tile was too dark (carpet, deck, festive carpet,
-/// forest, meadow, roof tiles, soil, wood) until they are drawn lighter.
+/// (APP-AST-004). The water stays the code's (its waves and shore). The
+/// floors whose first tile was too dark (carpet, deck, festive carpet,
+/// forest, meadow, roof tiles, soil, wood) were drawn lighter and joined on
+/// 2026-12-12, night (docs/Art.md 16).
 const Set<String> pixelLabFloors = <String>{
+  'carpet',
   'concrete',
+  'deck',
+  'festive_carpet',
+  'forest',
   'grass',
   'ice',
+  'meadow',
   'metal',
   'path',
+  'roof_tiles',
   'sand',
   'snow',
+  'soil',
   'stone',
   'straw',
   'tile',
+  'wood',
 };
 
 /// Whether the code paints the floor [floor] in the place [setting]: one of
