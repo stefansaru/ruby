@@ -1721,3 +1721,12 @@ in docs/History.md). Every item named here says what is left.
   obtain a consistent style." Size: 64 a square. Taller objects allowed (up to about a square
   above their own). To do: the cost estimate; the art specification (draft doc); a mockup of
   the board at PixelLab's angle (isometric) for the owner before any view code changes.
+- Owner 2026-12-12: "let's do a pilot map using isometric perspective, something medium
+  level, with enough details to draw a conclusion. The walls should be drafted somehow a bit
+  tall and transparent. Since perspective is at an angle perhaps we need only to display rows
+  and columns on a single side rather than both. Please compare the 32 pixel cost with 64pixel
+  cost in terms of time and also money."
+  - Mockups of the board at an angle: output/scratch/more51 (A isometric, B lit, C tilted).
+    Owner's ruling: "Let's use the Front-On (3/4 Top-Down Orthographic) I think this would
+    work best for the game. Just use it consistently." (64 a square and taller objects stand;
+    the numbers once per row and once per column.) The pilot map: case normal-001 (Home 6x6).

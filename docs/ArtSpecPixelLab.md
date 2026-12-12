@@ -1,50 +1,59 @@
-# Art specification: the whole game drawn with PixelLab, at an angle (DRAFT)
+# Art specification: the whole game drawn with PixelLab, front-on 3/4 top-down (DRAFT)
 
 **Status: draft for the owner, 2026-12-12. Nothing here is built.** It replaces
-docs/ArtStyle.md (the 32-pixel, face-on guide) once the owner approves it; until then ArtStyle.md
+docs/ArtStyle.md (the 32-pixel guide) once the owner approves it; until then ArtStyle.md
 stays in force for the art in use.
 
 *Why:* the owner, 2026-12-12, after a five-object test (`poc_pixelart/pixellab/`): the drawings
 from ChatGPT, Gemini and by hand were "terrible ... a lot of extra work"; PixelLab's were "okay
 from the start". Rulings of that day: PixelLab for every drawing including the heads; **64 art
-pixels a square**; **"apply the same angle to the whole board ... show the board at an angle, to
-give a bit more depth perception"**; objects may stand taller than today's one-third rise.
+pixels a square**; objects may stand taller than today's one-third rise. On the board's angle the
+owner first asked for "the same angle to the whole board", saw three mockups
+(`output/scratch/more51/`: isometric, isometric with the row and column lit, a tilted square
+grid) and ruled: **"Let's use the Front-On (3/4 Top-Down Orthographic) ... Just use it
+consistently."** The isometric board was dropped: its squares get too small to tap on a 10x10 to
+12x12 board (about 37 screen pixels at 12x12) and its rows and columns run diagonally.
 
-## 1. The view: an isometric board
+## 1. The view: front-on 3/4 top-down, orthographic
 
-- **Projection: isometric 2:1 (dimetric).** A board square is a diamond **64 px wide and 32 px
-  tall**. Its edges run at 2 pixels across for 1 down: the only line angle PixelLab and pixel art
-  draw cleanly. *Why:* it is the angle of PixelLab's objects (the corner 3/4 view of the test),
-  so floors, walls, objects and heads share one camera.
-- **Camera:** looking from the south-east corner down at about 30 degrees. Rows run from the
-  left corner to the bottom corner; columns from the bottom corner to the right corner. Row
-  numbers sit along the lower-left edge, column numbers along the lower-right edge.
-- **Light: from the upper left (north-west)**, on every drawing. Top faces are lightest, left
-  faces middle, right faces darkest. Shadows are not drawn in the files: the view lays a soft
-  oval shadow under each object (as it does today).
-- **Readability of rows and columns** (the puzzle is one person per row and per column): the row
-  and the column under the player's finger are lit; the row and column numbers stay visible on
-  every board size; mockups of how this looks: `output/scratch/more51/` (owner to choose).
-- **What stands in front:** objects in the rows nearer the camera can hide squares behind them.
-  A tall object in front of the selected square fades to 40% (the view decides, not the art).
+- **Projection: orthographic, front-on.** The board is today's square grid, seen from the front
+  and above: every square is a square, rows run left to right, columns top to bottom. Every
+  object shows its **front face parallel to the bottom edge** of the screen with its **top face
+  above it**; no perspective, no corner view, nothing turned. *Why:* the owner's ruling; it keeps
+  rows and columns straight and the squares as big as today.
+- **One camera for everything:** floors, walls, objects, heads, finds. A drawing in a corner view
+  (PixelLab's default for objects) is refused.
+- **Light: from the upper left**, on every drawing. Top faces lightest, front faces one step
+  darker, the right side (where shown) darkest. Shadows are not drawn in the files: the view lays
+  them (as today, APP-UX-037).
+- **Row and column numbers once each** (owner, 2026-12-12: "perhaps we need only to display rows
+  and columns on a single side rather than both"): row numbers on the left, column numbers along
+  the bottom. *Why:* today's board repeats them on all four sides; once is enough.
+- **Walls: tall and see-through** (owner, 2026-12-12: "drafted somehow a bit tall and
+  transparent"). A wall stands about half a square high; walls along the top of a room and its
+  sides are drawn solid at their top edge and see-through (about 35-50%) over the room's squares,
+  so nothing behind them is hidden. Walls along the bottom of a room are drawn as a low lip.
+- **What stands in front:** a tall object can cover part of the square above it; people are
+  always drawn on top, and a tall object over the selected square fades to 40% (the view decides,
+  not the art).
 
 ## 2. Sizes (art pixels; the view shows an art pixel as a whole number of screen pixels)
 
 | What | Canvas | Notes |
 |---|---|---|
-| floor tile | 64 x 32 diamond (+ 8 px of thickness at the board's edge) | seamless with itself and its variants |
-| one-square object | 64 wide, up to 96 tall | base fills the diamond's middle 80-90%; may rise up to 64 px above its diamond |
-| long object, two squares | 96 wide x up to 112 tall | lies along a row or along a column; one drawing, the other way is its mirror |
-| long object, three squares | 128 x up to 128 | as above |
-| corner object (L of three) | 128 x up to 128 | four turns: two drawn, two mirrored |
-| wall segment | 32 x 80 per square edge, two facings (mirror) | cut down to a low wall (16 px) where it would hide the room |
-| door, window | in their wall segment | open and closed doors (GEN-097) |
-| head | 64 x 64 | upright, facing the camera, the same for every board angle |
+| floor tile | 64 x 64 | seamless with itself and its variants |
+| one-square object | 64 wide, up to 128 tall | its base fills 80-90% of the square; may rise up to one square above it |
+| long object, two squares | 128 x up to 128 lying; 64 x up to 192 standing | lying and standing are separate drawings (front-on is not symmetric) |
+| long object, three squares | 192 x up to 128 lying; 64 x up to 256 standing | as above |
+| corner object (L of three) | 128 x up to 192 | four turns, each its own drawing; left and right turns may be mirrors |
+| wall | 64 per square edge, about 32 high, two kinds (top/side, bottom lip) | see-through over the room (section 1) |
+| door, window | in their wall | open and closed doors (GEN-097) |
+| head | 64 x 64 | facing the camera |
 | look over a head (hat, glasses, scarf) | 64 x 64 | on the head chart (section 7) |
-| thing to find, lost thing | 48 x 48 | an icon, upright |
+| thing to find, lost thing | 48 x 48 | an icon |
 | tabletop item (a top) | 32 x 32 | laid on a table's top face |
 
-*Why 64:* the owner's ruling. On a phone a square is about 96-130 screen pixels across a 6-12
+*Why 64:* the owner's ruling. On a phone a square is about 90-170 screen pixels across a 6-12
 board; the view picks the board's scale so an art pixel is 1 or 2 screen pixels, never a fraction.
 
 ## 3. Palette
@@ -88,7 +97,7 @@ board; the view picks the board's scale so an art pixel is 1 or 2 screen pixels,
 |---|---|---|
 | objects (one square) | `create_1_direction_object`, size 85, `item_descriptions`, `style_images`, `palette` | 16 different objects, 15 generations |
 | objects (two or three squares, corners) | the same at 128 | 4 objects, 10 generations |
-| floors | `create_isometric_tile`, size 64, thin tile | 1 tile, 1 generation |
+| floors | `create_topdown_tileset` or `create_image_pixflux` (a seamless 64 x 64 texture, high top-down) | 1 generation |
 | walls, doors, windows | `create_image_pro_from_style` (or `create_1_direction_object`) at 128 | 4 candidates, 10 generations |
 | heads, looks, finds | `create_1_direction_object`, size 64, `item_descriptions`, head keystones | 16 heads, 10 generations |
 | tops | the same at 32 | 64 items, 10 generations |
@@ -97,7 +106,7 @@ board; the view picks the board's scale so an art pixel is 1 or 2 screen pixels,
 Each description follows one template:
 
 > `<object>, <material and colour>, <its telling feature>, <state: open/closed, full/empty>,
-> isometric corner view from the south-east, light from the upper left, bold dark outline,
+> front-on 3/4 top-down orthographic view, front face parallel to the bottom edge, top face visible, not isometric, light from the upper left, bold dark outline,
 > flat colours with one shade step, cozy game pixel art, single object, no text`
 
 with a negative of the kind's usual misreadings (e.g. the trough: "aquarium, glass tank, pool
@@ -115,10 +124,9 @@ kind has a prompt).
 
 ## 8. Orientation and mirrors
 
-- An object lying along a row is mirrored to lie along a column (isometric symmetry), so each
-  long object needs one drawing, not four.
-- Asymmetric fronts (a counter's open side, a sofa's seat) need two drawings (front-left and
-  front-right) and their two mirrors.
+- Front-on, a long object lying along a row and standing along a column are two different
+  drawings (its front shows in one, its end in the other); left and right turns of a corner object
+  may be mirrors. A one-square object facing the camera needs one drawing.
 
 ## 9. Checks before a drawing ships
 
@@ -126,16 +134,15 @@ kind has a prompt).
 2. **The owner's review page** (`output/review/art_redraw/`): before, after, OK, comment; the
    prompt it writes goes back into the next round.
 3. Palette (every pixel in the master palette), outline (closed), canvas and base position (the
-   diamond's middle), whole pixels (no half-transparent pixels but the shadow).
+   square's middle), whole pixels (no half-transparent pixels but the shadow).
 4. A board picture per place with the drawings in place, at phone size.
 
 ## 10. What changes in the code (after the owner approves the mockups)
 
-The board's view only (the engine and the cases do not change): an isometric layout of squares,
-the tap mapping from screen to square, row and column numbers along the two lower edges, the area
-tabs, the crosses, the lit row and column, objects drawn back to front, the fade of tall objects
-in front of the selected square, the shadows and lights (APP-UX-037) in diamonds, and the board
-life (ducks, boats, trains) moving along the diagonals. The tutorial pictures and the books keep a
+The board's view only (the engine and the cases do not change): drawings at 64 a square, taller
+objects drawn back to front (rows from the top down), see-through walls, row and column numbers
+once, the fade of a tall object over the selected square, and the new drawings' sizes in
+sizes.json. The tutorial pictures and the books keep a
 face-on grid unless the owner says otherwise (the books are printed in black and white).
 
 ## 11. Cost (PixelLab's tiers, confirmed by its help tool on 2026-12-12)
