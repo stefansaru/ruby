@@ -1749,3 +1749,8 @@ in docs/History.md). Every item named here says what is left.
     the objects are not too tall, if most objects turn out to be too tall perhaps we can
     enlarge a bit the squares themselves" (measured: none rises more than half a square).
     Heads: "Yes, as they are" (the style for the whole cast).
+- Owner 2026-12-12: "go ahead with the full run, looking good". The whole game's art through
+  PixelLab to docs/ArtSpecPixelLab.md: first the prompt file for every drawing (all modes,
+  lying and standing, variants, walls, floors, heads, looks, finds, tops), then the run place
+  by place into a tracked drafts folder, each place on the review page; nothing into assets/
+  before the owner's OK.
