@@ -1813,3 +1813,10 @@ in docs/History.md). Every item named here says what is left.
     A": the staff counters (shop, sales, bar, bank teller, reception desk, coffee bar) only ever
     lie across a row, so whoever stands behind shows over the top; their standing drawings are
     dropped; cases with one standing are made again. (The corner cafe counter keeps its L.)
+- Owner 2026-12-12: "let's think of ways to draw borders without using the black lines. E.g.
+  for buildings we can use brick, for cabin we can use wood, at the intersection between woods
+  and lake we can have a shoreline border, we could create a table of connections between area
+  types or room types, and ensure at each combination we have compatible type of wall." With
+  references (inspiration only, not to ship): the vectoraith farming-sim tilesets in
+  Downloads (terrain winter / A5 spring / A5 winter for nature transitions; details winter /
+  spring for fences). "Please ask me any clarifications".
