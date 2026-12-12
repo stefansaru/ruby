@@ -2029,3 +2029,7 @@ in docs/History.md). Every item named here says what is left.
      code coverage maximized.
   5. When all is clear: an architecture analysis and a code robustness / defensive programming
      pass.
+  - Owner's answers: washing line standing v1 one more try; redo the umbrella (rim flutters), the
+    robin's flight (side view), the ibis (a black head); OK: en-US "checkout counter", the
+    glossary card "In / on / at", Kitchen / kitchen corner counter and Canteen / canteen counter
+    kept as rooms named after their object. Borders: "Why do you need so many?" (explained).
