@@ -1,0 +1,1 @@
+{"car": {"door_closed_cols": [21, 45]}, "cave": {"door_closed_cols": [23, 45]}, "ship": {"margin": 4, "plains": [0, 12], "dark": 190}, "castle": {"window": 7, "extra": {"window_shuttered": 6}}}
