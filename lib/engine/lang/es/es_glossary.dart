@@ -36,8 +36,8 @@ esGlossary = <String, (String, String)>{
     // "la casilla", which read as only one ("en la casilla" until then).
     '**Junto a** un objeto quiere decir en una casilla que está justo '
         'encima, debajo, a la izquierda o a la derecha de él, en la misma '
-        'zona. Una casilla en diagonal no cuenta. Una casilla al otro lado '
-        'de una pared tampoco. Quien está **sobre** un objeto largo está '
+        'zona; al otro lado del borde de una zona no cuenta. Una '
+        'casilla en diagonal tampoco. Quien está **sobre** un objeto largo está '
         'sobre él, no junto a él.',
   ),
   'sides': (

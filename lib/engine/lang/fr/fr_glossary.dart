@@ -61,10 +61,10 @@ frGlossary = <String, (String, String)>{
   'beside': (
     'À côté',
     "**À côté** d'un objet veut dire sur la case juste au-dessus, en "
-        "dessous, à gauche ou à droite de l'objet, dans la même zone. Une "
-        "case en diagonale ne compte pas. Une case de l'autre côté d'un "
-        "mur ne compte pas non plus. Quelqu'un qui est **sur** un objet "
-        'long est dessus, pas à côté.',
+        "dessous, à gauche ou à droite de l'objet, dans la même zone. De "
+        "l'autre côté de la limite d'une zone, cela ne compte pas. "
+        "Une case en diagonale ne compte pas non plus. Quelqu'un qui est "
+        '**sur** un objet long est dessus, pas à côté.',
   ),
   'sides': (
     'Sur exactement N côtés',

@@ -996,6 +996,15 @@ class _Walk {
           extra.add(words.hintOnNotBeside(c, x, kind, mode));
         }
       }
+      // The squares next to it across an area's border (GEN-106; owner,
+      // 2026-12-14: "the Path is another area, so its squares are not
+      // beside it").
+      final others = besideOtherAreas(c, kind, s.before);
+      if (others.length <= _onAtMost) {
+        for (final a in others) {
+          extra.add(words.hintOtherArea(c, a, kind, mode));
+        }
+      }
     }
     if (extra.isEmpty) return s;
     return s.withText('${s.marked} ${extra.join(' ')}');

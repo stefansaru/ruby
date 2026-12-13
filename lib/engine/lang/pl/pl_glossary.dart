@@ -65,8 +65,8 @@ plGlossary = <String, (String, String)>{
   'beside': (
     'Obok',
     '**Obok** znaczy: na polu tuż nad obiektem, tuż pod nim, tuż z jego '
-        'lewej albo prawej strony, w tym samym obszarze. Pole na ukos się '
-        'nie liczy. Pole za ścianą też się nie liczy. Kto jest **na** długim '
+        'lewej albo prawej strony, w tym samym obszarze; za granicą obszaru '
+        'się nie liczy. Pole na ukos też się nie liczy. Kto jest **na** długim '
         'obiekcie, jest na nim, a nie obok niego.',
   ),
   'sides': (

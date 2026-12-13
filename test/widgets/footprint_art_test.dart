@@ -9,6 +9,7 @@
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -85,22 +86,24 @@ void main() {
         final files = <File>[
           file,
           ...Directory('assets/art/wide').listSync().whereType<File>().where(
-            (f) =>
-                RegExp('/${RegExp.escape(name)}_f\\d+\\.png\$')
-                    .hasMatch(f.path.replaceAll('\\', '/')),
+            (f) => RegExp(
+              '/${RegExp.escape(name)}'
+              r'_f\d+\.png$',
+            ).hasMatch(f.path.replaceAll(r'\', '/')),
           ),
         ];
         List<int>? box;
         for (final f in files) {
           final b = await _box(f);
           if (b == null) continue;
-          box = box == null
+          final was = box;
+          box = was == null
               ? b
               : <int>[
-                  b[0] < box[0] ? b[0] : box[0],
-                  b[1] < box[1] ? b[1] : box[1],
-                  b[2] > box[2] ? b[2] : box[2],
-                  b[3] > box[3] ? b[3] : box[3],
+                  math.min(b[0], was[0]),
+                  math.min(b[1], was[1]),
+                  math.max(b[2], was[2]),
+                  math.max(b[3], was[3]),
                 ];
         }
         if (box == null) continue;

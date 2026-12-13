@@ -316,6 +316,20 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
   /// draft; "a być na czymś to nie to samo, co być obok" until ChatGPT
   /// review + agent, 2026-12-07: the object of "obok" said, no comma
   /// before "co".)
+  /// The squares of another area are not beside it (GEN-106; owner,
+  /// 2026-12-14; an agent draft).
+  @override
+  String hintOtherArea(CaseDef c, int area, int kind, Mode mode) => plTie(
+    'Pola ${inArea(c, area)} należą do innego obszaru, więc nie liczą się '
+    'jako **obok**.',
+  );
+
+  /// What a statement about being beside an object adds where its area
+  /// matters (GEN-106; an agent draft).
+  @override
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
+      ', w tym samym obszarze';
+
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
     // One is "w" a car or a bus, as the statements say ("w **autobusie**"):

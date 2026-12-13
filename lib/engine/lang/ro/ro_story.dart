@@ -263,6 +263,19 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
   /// a fi **lângă** ea." (GEN-068, 2026-12-04; agent draft.) The pronoun
   /// agrees with the object's noun, and one is "în" what the statements
   /// say "în" (R38, 2026-12-09: "pe el" for every object until then).
+  /// The squares of another area are not beside it (GEN-106; owner,
+  /// 2026-12-14; an agent draft).
+  @override
+  String hintOtherArea(CaseDef c, int area, int kind, Mode mode) =>
+      'Căsuțele ${inAreaPlain(c, area)} sunt în altă zonă, deci nu se '
+      'socotesc **lângă**.';
+
+  /// What a statement about being beside an object adds where its area
+  /// matters (GEN-106; an agent draft).
+  @override
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
+      ', în aceeași zonă';
+
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
     // The object first, as the English of 2026-12-09 (R42; ChatGPT, the

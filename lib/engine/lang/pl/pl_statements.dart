@@ -90,14 +90,16 @@ mixin PlStatements on WordingBase, PlNames {
         return '$be ${term('on', onPrep(c, kind, mode))} '
             '**${objectMark(c.kinds[kind], onForm(c, kind) ?? o.nom)}**';
       case BesideKind(:final int kind, :final int? exactly):
+        // Its area where it matters (GEN-106).
+        final area = besideCrossesAreas(c, kind) ? besideSameArea(c, kind) : '';
         if (exactly == null) {
           return '$be ${term('beside', 'obok')} '
-              '${object(kind, genitive: true)}';
+              '${object(kind, genitive: true)}$area';
         }
         // "miał stół z dokładnie 2 stron".
         final sides = term('sides', exactly == 1 ? 'strony' : 'stron');
         return '$have ${object(kind, genitive: neg)} z dokładnie '
-            '**$exactly** $sides';
+            '**$exactly** $sides$area';
       case FrontOf(:final bool door):
         return '$be ${term('front', 'przed')} '
             '**${plOpenings[door ? 'door' : 'window']!.$2}**';

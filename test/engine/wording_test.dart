@@ -17,7 +17,9 @@ void main() {
     expect(say('B is beside e'), 'He was beside a **tree**.');
     expect(
       say('B is not beside t'),
-      'He was **not** beside a **small table**.',
+      // A small table of the board borders another area (GEN-106).
+      'He was **not** beside a **small table**, in the same area as the '
+      'small table.',
     );
     expect(
       say('B is beside e x2'),

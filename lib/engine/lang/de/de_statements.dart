@@ -236,12 +236,19 @@ mixin DeStatements on WordingBase, DeCommon {
         return DePhrase(be, atObject(c, kind, prep, neg: neg));
       case BesideKind(:final int kind, :final int? exactly):
         final beside = now ? 'liegt' : be;
+        // Its area where it matters (GEN-106).
+        final area = !now && besideCrossesAreas(c, kind)
+            ? besideSameArea(c, kind)
+            : '';
         if (exactly == null) {
           final prep = term('beside', 'neben');
           if (neg && onlyOne(c, kind)) {
-            return DePhrase(beside, '**nicht** ${atObject(c, kind, prep)}');
+            return DePhrase(
+              beside,
+              '**nicht** ${atObject(c, kind, prep)}$area',
+            );
           }
-          return DePhrase(beside, atObject(c, kind, prep, neg: neg));
+          return DePhrase(beside, '${atObject(c, kind, prep, neg: neg)}$area');
         }
         // "hatte auf genau **2** Seiten einen **Tisch**"; denied, the count
         // is denied: "hatte **nicht** auf genau 2 Seiten einen Tisch".
@@ -258,7 +265,8 @@ mixin DeStatements on WordingBase, DeCommon {
         }
         return DePhrase(
           have,
-          '${not}auf genau **$exactly** $sides ${aObject(c, kind, DeCase.acc)}',
+          '${not}auf genau **$exactly** $sides '
+          '${aObject(c, kind, DeCase.acc)}$area',
         );
       case FrontOf(:final bool door):
         final n = deOpenings[door ? 'door' : 'window']!;

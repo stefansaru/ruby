@@ -101,7 +101,7 @@ void main() {
     );
     expect(
       step.text,
-      endsWith(
+      contains(
         'A **swim ring** stands on **column 4, row 4**, and **on** is not '
         '**beside**.',
       ),

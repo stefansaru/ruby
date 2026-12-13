@@ -500,6 +500,18 @@ abstract class Wording {
   /// not **beside**."
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode);
 
+  /// The squares of [area] are next to an object of [kind] across an
+  /// area's border, so not beside it (GEN-106; owner, 2026-12-14): "The
+  /// **Path** is another area, so its squares are not **beside** it."
+  String hintOtherArea(CaseDef c, int area, int kind, Mode mode);
+
+  /// What a statement about being beside [kind] adds where its area matters
+  /// ([besideCrossesAreas], GEN-106; owner, 2026-12-14): ", in the same
+  /// area as the plank bridge". [several]: said of all the objects of that
+  /// kind ("not beside", "on exactly N sides" in a case with two of them):
+  /// ", in the same area as the plank bridges".
+  String besideSameArea(CaseDef c, int kind, {bool several = false});
+
   /// What ends every hint about a wrong placement: "Take **Cora** off
   /// this square and place her elsewhere."
   String hintTakeOff(CaseDef c, int person, Mode mode);

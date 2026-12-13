@@ -364,6 +364,19 @@ mixin PtHints on WordingBase, PtNames, PtCommon, PtStatements, PtStory {
   /// é estar **ao lado**." (GEN-068, 2026-12-04; agent draft.) "nela",
   /// the "em" of "on", not "em cima" (ChatGPT + Gemini review,
   /// 2026-12-06).
+  /// The squares of another area are not beside it (GEN-106; owner,
+  /// 2026-12-14; an agent draft).
+  @override
+  String hintOtherArea(CaseDef c, int area, int kind, Mode mode) =>
+      'Os quadrados ${emArea(c, area)} são de outra área, por isso não '
+      'contam como **ao lado**.';
+
+  /// What a statement about being beside an object adds where its area
+  /// matters (GEN-106; an agent draft).
+  @override
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
+      ', na mesma área';
+
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
     final what = stripLinks(

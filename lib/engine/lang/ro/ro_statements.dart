@@ -305,8 +305,13 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
         return '$be ${term('on', roOnPrep(c, kind, mode))} '
             '${anObject(c, kind, none: neg)}';
       case BesideKind(:final int kind, :final int? exactly):
+        // Its area where it matters (GEN-106).
+        final area = !now && besideCrossesAreas(c, kind)
+            ? besideSameArea(c, kind)
+            : '';
         if (exactly == null) {
-          return '$be ${term('beside', 'lângă')} ${anObject(c, kind, none: neg)}';
+          return '$be ${term('beside', 'lângă')} '
+              '${anObject(c, kind, none: neg)}$area';
         }
         // "avea o masă pe exact 2 dintre laturile căsuței sale", which
         // counts sides, not tables ("câte o masă pe exact 2 laturi" until
@@ -317,9 +322,12 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
             : n.plural
             ? '**${objectMark(c.kinds[kind], n.sg)}**'
             : '${n.un} **${objectMark(c.kinds[kind], n.sg)}**';
-        if (exactly == 1) return '$had $a pe exact **1** ${term('sides', 'latură')}';
+        if (exactly == 1) {
+          return '$had $a pe exact **1** ${term('sides', 'latură')}$area';
+        }
         final whose = now ? 'sale' : (plural ? 'căsuțelor lor' : 'căsuței sale');
-        return '$had $a pe exact **$exactly** dintre ${term('sides', 'laturile')} $whose';
+        return '$had $a pe exact **$exactly** dintre '
+            '${term('sides', 'laturile')} $whose$area';
       case FrontOf(:final bool door):
         final o = roOpenings[door ? 'door' : 'window']!;
         return '$be ${term('front', 'în fața')} ${neg ? o.$3 : o.$2}';

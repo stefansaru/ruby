@@ -371,17 +371,23 @@ mixin EnStatements on WordingBase, EnCommon {
         return '$be ${term('on', objectPrep(c, kind, mode))} '
             '${aObject(c, kind)}';
       case BesideKind(:final int kind, :final int? exactly):
+        // ", in the same area as the plank bridge" where an object of the
+        // kind borders another area one can stand in (GEN-106); a
+        // statement only, not a square's line.
+        final area = !now && besideCrossesAreas(c, kind)
+            ? besideSameArea(c, kind)
+            : '';
         if (exactly == null) {
           return '$be ${term('beside', 'beside')} '
-              '${aObject(c, kind, denied: neg)}';
+              '${aObject(c, kind, denied: neg)}$area';
         }
         // "had a table on exactly 2 sides".
         final sides = term('sides', exactly == 1 ? 'side' : 'sides');
         return neg
             ? '${now ? 'does' : 'did'} **not** have '
                   '${aObject(c, kind, denied: true)} on exactly **$exactly** '
-                  '$sides'
-            : '$had ${aObject(c, kind)} on exactly **$exactly** $sides';
+                  '$sides$area'
+            : '$had ${aObject(c, kind)} on exactly **$exactly** $sides$area';
       case FrontOf(:final bool door):
         return '$be ${term('front', 'in front of')} '
             '${a(name(NameKind.opening, door ? 'door' : 'window'))}';

@@ -54,6 +54,50 @@ class BesideKind extends CellTest {
   }
 }
 
+/// Whether a statement about being beside a [kind] in case [c] says its
+/// area: ", in the same area as the plank bridge" (GEN-106). True when an
+/// object of that kind has a square next to it, directly above, below, left
+/// or right, in another area that a piece could stand on: there "beside"
+/// would seem to hold and does not ([BesideKind] counts its own area only).
+/// Owner, 2026-12-14 00:26 (input/beside_same_area.png): "Why is 'beside the
+/// plank bridge' not valid on the Path?"; said "only where it matters".
+bool besideCrossesAreas(CaseDef c, int kind) {
+  for (var o = 0; o < c.cells.length; o++) {
+    if (c.cells[o].kind != kind) continue;
+    for (final s in Side.values) {
+      final n = c.neighbor(o, s);
+      if (n >= 0 && c.cells[n].area != c.cells[o].area && c.canOccupy(n)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/// The areas other than its own that a statement about being beside a
+/// [kind] in case [c] leaves out among [squares]: each square of [squares]
+/// that is next to an object of that kind across an area's border, beside
+/// none in its own area, gives its area (GEN-106). A hint step says why
+/// those squares do not count: "The **Path** is another area, so its
+/// squares are not **beside** it."
+List<int> besideOtherAreas(CaseDef c, int kind, Iterable<int> squares) {
+  final beside = BesideKind(kind);
+  final out = <int>[];
+  for (final x in squares) {
+    if (beside.test(c, x) || c.cells[x].kind == kind) continue;
+    final area = c.cells[x].area;
+    if (out.contains(area)) continue;
+    for (final s in Side.values) {
+      final o = c.neighbor(x, s);
+      if (o >= 0 && c.cells[o].kind == kind && c.cells[o].area != area) {
+        out.add(area);
+        break;
+      }
+    }
+  }
+  return out..sort();
+}
+
 /// In front of a door or window: on either side of it. Every door counts,
 /// open or closed (GEN-097).
 class FrontOf extends CellTest {

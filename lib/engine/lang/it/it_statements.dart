@@ -293,13 +293,18 @@ mixin ItStatements on WordingBase, ItNames, ItCommon {
         }
         return '$was ${term('on', on)} ${aObject(c, kind, denied: neg)}';
       case BesideKind(:final int kind, :final int? exactly):
+        // Its area where it matters (GEN-106).
+        final area = !now && besideCrossesAreas(c, kind)
+            ? besideSameArea(c, kind)
+            : '';
         if (exactly == null) {
           return '$was ${term('beside', 'accanto')} '
-              '${aObject(c, kind, denied: neg, p: 'a')}';
+              '${aObject(c, kind, denied: neg, p: 'a')}$area';
         }
         // "aveva un tavolo su esattamente 2 lati".
         final sides = term('sides', exactly == 1 ? 'lato' : 'lati');
-        return '$had ${aObject(c, kind)} su esattamente **$exactly** $sides';
+        return '$had ${aObject(c, kind)} su esattamente **$exactly** '
+            '$sides$area';
       case FrontOf(:final bool door):
         final o = itOpenings[door ? 'door' : 'window']!;
         return '$was ${term('front', 'davanti a')} '

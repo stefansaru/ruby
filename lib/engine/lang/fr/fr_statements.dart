@@ -229,12 +229,17 @@ mixin FrStatements on WordingBase, FrCommon {
             : 'sur';
         return '$be ${term('on', on)} ${aObject(c, kind)}';
       case BesideKind(:final int kind, :final int? exactly):
+        // Its area where it matters (GEN-106).
+        final area = !now && besideCrossesAreas(c, kind)
+            ? besideSameArea(c, kind)
+            : '';
         if (exactly == null) {
-          return '$be ${term('beside', 'à côté')} ${besideObject(c, kind)}';
+          return '$be ${term('beside', 'à côté')} ${besideObject(c, kind)}'
+              '$area';
         }
         final sides = term('sides', exactly == 1 ? 'côté' : 'côtés');
         return '$have ${denied ? notObject(c, kind) : aObject(c, kind)} '
-            'sur exactement **$exactly** $sides';
+            'sur exactement **$exactly** $sides$area';
       case FrontOf(:final bool door):
         final n = frOpenings[door ? 'door' : 'window']!;
         return '$be ${term('front', 'devant')} ${n.un} **${n.word}**';

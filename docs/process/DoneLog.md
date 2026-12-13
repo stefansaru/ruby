@@ -3841,3 +3841,28 @@ drawn in its wall as main ruled, B-12 B; packs made again).
   place, and the lists' row end (`caseRowEnd`): the find once solved, the hourglass of a case left
   half done. Picture: output/scratch/more90/recent_1.png.
 
+
+## Drawings cover their squares; "beside" says its area (2026-12-14, worktree agent, bravo final round, more91)
+
+- Footprints (owner, 2026-12-14 00:22 and 01:17: every drawing visibly covers exactly the squares
+  it blocks; the snow bank fills its squares). Of the 417 straight two- and three-square drawings
+  on the grid of 64, 348 left free floor on their squares (content starting up to 116 art pixels
+  below their top, or ends 10 to 30 pixels short). `tool/pixellab/fill_footprints.py` stretched
+  346 of them by nearest neighbour (frames with their stills): ends to 3 pixels of the canvas, a
+  lying drawing's top to 2 below its squares, a standing one's top end to 3; at most 1.6 times an
+  axis (heaps more: the snow bank 2.2, the haystack and park bench 2, the log pile 1.8, the
+  tractor 1.7). Left: the rafts (protected), the window seat (on its wall), and the surfboard and
+  lane rope lying are stretched along only (thin by nature). Three standing drawings were too
+  short to stretch and were redrawn by PixelLab (pro flash 64 x 192, 18 generations): the bus v2,
+  the park bench v2, the steps v1 (drafts and .md in sprites/pixellab/raw, the old ones in
+  replaced/ as `_r11`). Top spots and perches remade; a counter's top stands on its spot or a
+  step down from it (`top_spots_test`). `footprint_art_test` holds every such drawing to six art
+  pixels. Contact sheets before and after: output/scratch/more91/footprints_01..15.png. Corners
+  not touched.
+- "Beside" (owner, 2026-12-14 00:26, input/beside_same_area.png, and the refinement; GEN-106): a
+  statement about being beside an object, not beside one or on exactly N sides adds ", in the
+  same area as the plank bridge" where an object of that kind borders another area one can
+  stand in (`besideCrossesAreas`); a hint step names such areas ("The **Path** is another area,
+  so its squares are not **beside** it.", `besideOtherAreas`); the 'beside' card says "in the
+  same area; across an area's border it does not count". Every language (agent drafts outside
+  English). No case changes; the books' text follows from the engine.

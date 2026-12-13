@@ -252,13 +252,18 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
             : 'sobre';
         return '$was ${term('on', on)} ${aObject(c, kind, denied: neg)}';
       case BesideKind(:final int kind, :final int? exactly):
+        // Its area where it matters (GEN-106).
+        final area = !now && besideCrossesAreas(c, kind)
+            ? besideSameArea(c, kind)
+            : '';
         if (exactly == null) {
           return '$was ${term('beside', 'junto')} '
-              '${aObject(c, kind, denied: neg, a: true)}';
+              '${aObject(c, kind, denied: neg, a: true)}$area';
         }
         // "tenía una mesa en exactamente 2 lados".
         final sides = term('sides', exactly == 1 ? 'lado' : 'lados');
-        return '$had ${aObject(c, kind)} en exactamente **$exactly** $sides';
+        return '$had ${aObject(c, kind)} en exactamente **$exactly** '
+            '$sides$area';
       case FrontOf(:final bool door):
         final o = esOpenings[door ? 'door' : 'window']!;
         return '$was ${term('front', 'delante de')} '

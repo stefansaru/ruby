@@ -260,6 +260,21 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
       '${capital(theOrA(c, kind))} **${objectName(c, kind)}** stands on '
       '**${square(c, cell)}**, and **on** is not **beside**.';
 
+  /// "The **Path** is another area, so its squares are not **beside** it."
+  /// (GEN-106; owner, 2026-12-14.)
+  @override
+  String hintOtherArea(CaseDef c, int area, int kind, Mode mode) =>
+      '${capital(theArea(c, area))} is another area, so its squares are not '
+      '**beside** it.';
+
+  /// ", in the same area as the plank bridge" (GEN-106; the owner's
+  /// sentence, 2026-12-14: "She was beside a plank bridge, in the same area
+  /// as the plank bridge.").
+  @override
+  String besideSameArea(CaseDef c, int kind, {bool several = false}) =>
+      ', in the same area as the '
+      '${several ? enPlural(objectName(c, kind)) : objectName(c, kind)}';
+
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {
     final who = c.people[person];
