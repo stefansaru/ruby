@@ -66,6 +66,18 @@ class GridHeadroom extends StatelessWidget {
     this.numbers = true,
   });
 
+  /// Grid [grid] of [c], with the room the tallest drawing of the first row
+  /// of any of its grids needs ([headroomOf]), the same over every grid so
+  /// that two stay level.
+  GridHeadroom.forCase(
+    CaseDef c,
+    int grid, {
+    required this.child,
+    super.key,
+    this.numbers = true,
+  }) : grid = c.grids[grid],
+       share = headroomOf(c, Art.loaded.value, numbers: numbers);
+
   final GridDef grid;
   final double share;
   final bool numbers;

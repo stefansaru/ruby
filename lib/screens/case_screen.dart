@@ -445,7 +445,13 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     Progress.gridNumbers.addListener(_retold);
     Progress.language.addListener(_respoken);
     if (keeper?.resume(session) ?? false) _showSelected();
-    _noteOpened();
+    final text = lesson == null ? widget.pack[widget.index] : null;
+    Recent.noteOpened(
+      () => mounted && text != null ? (c, text, mode) : null,
+      book: widget.book?.code,
+      tier: widget.random?.tier,
+      then: (RecentCase p) => _played = p,
+    );
     if (walkSteps.isNotEmpty) {
       step = 0;
       _enterStep();
@@ -1063,27 +1069,8 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     keeper?.keep(session);
   }
 
-  /// This case in the Recent list, put there when it is opened
-  /// (APP-UX-042; owner, 2026-12-13 morning).
+  /// This case in the Recent list, once opened (APP-UX-042).
   RecentCase? _played;
-
-  /// Opened: first in the Recent door's list, after the first frame so that
-  /// a list on show under this screen is not rebuilt during a build
-  /// (owner, 2026-12-13 morning: "opening a map should push it to the last
-  /// played queue"; APP-UX-042). Not a lesson.
-  void _noteOpened() {
-    if (lesson != null) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      _played = Recent.note(
-        c,
-        widget.pack[widget.index],
-        mode,
-        book: widget.book?.code,
-        tier: widget.random?.tier,
-      );
-    });
-  }
 
   void _placeOrLift(int cell) {
     // What the tap is about to do to the glass: the last piece put on
@@ -1322,9 +1309,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         c.grids.length == 2 &&
         c.grids[0].rows == c.grids[1].rows &&
         c.grids[0].cols == c.grids[1].cols;
-    // How far the tallest drawing of a first row rises over the grid's box,
-    // the same room above every grid so that two stay level.
-    final rise = headroomOf(c, Art.loaded.value, numbers: numbers);
     final board = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -1343,15 +1327,11 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                       words.name(NameKind.grid, c.grids[g].label),
                       style: Theme.of(context).textTheme.labelLarge,
                     ),
-                  // Flexible: the grid also shrinks to the height it is
-                  // given, so a wide or short screen never clips its rows.
+                  // Flexible: it shrinks to fit, so no row is clipped.
                   Flexible(
-                    // Room above the grid for a tall drawing of its first
-                    // row, which rises whole over the column numbers
-                    // (owner, 2026-12-13 morning).
-                    child: GridHeadroom(
-                      grid: c.grids[g],
-                      share: rise,
+                    child: GridHeadroom.forCase(
+                      c,
+                      g,
                       numbers: numbers,
                       child: KeyedSubtree(
                         key: gridKeys[g],

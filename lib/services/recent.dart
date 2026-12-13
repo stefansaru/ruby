@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show WidgetsBinding;
 
 import '../engine/model.dart' show CaseDef, isRandomId;
 import '../engine/tier.dart';
@@ -165,6 +166,23 @@ abstract final class Recent {
     );
     played(entry);
     return entry;
+  }
+
+  /// A case just opened, as [opened] says once the screen's first frame is
+  /// drawn (null: the screen is gone): [note]d then, not during the build
+  /// of a list that shows it (owner, 2026-12-13 morning: "opening a map
+  /// should push it to the last played queue"); [then] is given its row.
+  static void noteOpened(
+    (CaseDef, String, Mode)? Function() opened, {
+    required void Function(RecentCase) then,
+    String? book,
+    Tier? tier,
+  }) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (opened() case (final c, final text, final mode)) {
+        then(note(c, text, mode, book: book, tier: tier));
+      }
+    });
   }
 
   /// The case like [which] was solved: its row is ticked. Nothing when it
