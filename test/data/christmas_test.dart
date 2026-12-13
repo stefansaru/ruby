@@ -641,8 +641,9 @@ void main() {
         // in the Bedroom with the present. Blitzen found it.").
         final finder = c.people[c.answerIn(c.solution!)].name;
         // "in the Bedroom", or "in First Class" (a room that takes no
-        // article in English).
-        expect(solved, matches(RegExp('^$finder found the $name (in|on) ')));
+        // article in English), or "at the Bus Stop" (`enAreaPrep`; the
+        // first snow globe case since the packs of 2026-12-13).
+        expect(solved, matches(RegExp('^$finder found the $name (in|on|at) ')));
         // Every sentence that names what is lost names it in full, with
         // "the" (never "a snow globe", never the word of the case text).
         final hint = <String>[

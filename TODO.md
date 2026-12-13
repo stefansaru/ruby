@@ -2450,6 +2450,8 @@ in docs/History.md). Every item named here says what is left.
 - Owner 2026-12-13 13:39 (input/station_chair.png): "The Chair in the station room should look like a station area specific chair": the seat kind in the station's Waiting Room (today the train carriage seat drawing) gets a station drawing (a wooden station bench or linked waiting-room seats), by room: the drawing chosen by the area it stands in, the kind and its rules unchanged.
 - Owner 2026-12-13 (a standing rule): "In principle, the objects design must be representative of the design specific in their compatible destined areas": every kind's drawing is chosen by the area (and place, period, mode) it stands in; a kind shared by several areas has a drawing per area style where they differ (a station bench in a waiting room, a carriage seat in a train car...). Audit every kind that appears in more than one kind of area, list where its drawing does not fit, and draw the missing area variants through docs/ArtPipeline.md; add this rule to ArtPipeline.md (a lesson) and the art spec.
 - Owner 2026-12-13 13:43 (input/solved_on_counter.png): "The painting is not behind the counter, it is on the counter": the solved line (and story/hint sentences about the found object) says the object is ON a staff counter ("found the painting on the checkout counter"); "behind" is only for a person standing on a staff counter's square (GEN-099); every language.
+  - Superseded 2026-12-13 (worktree agent): since GEN-099 was retired nothing, the find
+    included, stands on a staff counter's square, so no sentence says "behind" or "on" one.
 - Owner 2026-12-13 13:44 (input/reflection_grass.png): "Floating object reflection should not appear on the grass, or non water area underneath": reflections (of floating objects, boats, people on them) are clipped to water squares, never drawn over a land square or the shore's spill.
 - Owner 2026-12-13: "Let's drop the "behind counter" and replace it with "beside counter" because
   it is too confusing." Ruled: GEN-099 reversed: staff counters become ordinary objects nobody
@@ -2457,6 +2459,13 @@ in docs/History.md). Every item named here says what is left.
   retired (to History.md with the reasons and dates); the counters keep their drawings (props
   facing away are harmless); the generator and solvers follow; every pack and the book cases are
   made again (say how many changed); the lessons checked.
+  - Done 2026-12-13 (worktree agent): GEN-099 retired (History.md); `ObjectKind.behind` and the
+    case text's `behind` gone; the seven staff counters (`staffCounterKinds`) block in Detective
+    and Christmas, Cats keeps them as furniture tops; `staffCounterFault` in every case check;
+    the behind wording, the card "Behind" and the board's low counter removed in all ten
+    languages; lessons 8 and 9 write their bar counter `block` (nobody stood on it, no text
+    changed); `test/gen/staff_counter_test.dart` checks no shipped case puts anyone on one.
+    Packs made again: 739 of 3600 cases changed (Very easy 57, Easy 73, Normal 88, Hard 73, Expert 78, Very hard 81, Christmas 289, Cats 0); book cases rewritten.
 - Owner 2026-12-13 13:51 (input/shore_sawtooth.png): the water's edge (the shore against land) is a sawtooth: make it rounded and slightly moving (the breathing foam), and the corners of water areas (e.g. the pond's corner at row 2, col 2) properly rounded, as the low edges' rounded corners.
 - Owner 2026-12-13 13:56 (input/bamboo_raft.png): "Bamboo looks like a raft. Please remake this to show the bamboo bush": the standing bamboo (two squares down a column, drawn as lying canes like a raft) redrawn as an upright clump of bamboo canes with leaves, front-on 3/4, narrow (one column), its lying and other variants checked too; through docs/ArtPipeline.md and check_art.py.
 - Owner 2026-12-13 14:12 (input/train_inside.png): "The objects inside of the train should be
