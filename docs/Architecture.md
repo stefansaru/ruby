@@ -184,8 +184,8 @@ registers the font licences and builds the app with `themeFor`.
 | File | Job |
 |---|---|
 | `lib/engine/session.dart` | `CaseSession`: the player's placements, who is selected, what a tap does (`tap` returns placed, lifted, refused or ignored; after a wrong placement the selection stays, after a right one it moves on), who is next, who is `misplaced`, clashes, the squares to cross out (from people on their own squares only), the statements a card shows and the mark of each (open, met, broken), solved, and who a hint is about and why (worked out once per board). Pure Dart, so the screen decides nothing. |
-| `lib/screens/home_screen.dart` | The main page of three mode doors (`lib/widgets/mode_door.dart`, APP-UX-017, 2026-12-02), each with its mode's rules under its heads, the page scrolling (2026-12-08); behind each, the Tutorial tab and a tab per tier, a row per case with a green tick when solved, and the "Generate a random case" button pinned under every level's tab, not the Tutorial's (`_randomBar`; owner 2026-12-03), with "Cancel" while a case is being made. The menu is `AppMenu`. |
-| `lib/screens/app_menu.dart` | `AppMenu`, the three-dots menu, one widget for the case list and the case screen (2026-12-01): "Heads" or "Letters", the checked entries "Grid numbers", "Sound" and "Vibration", "Language", "Glossary", "Licences". No mode: since 2026-12-02 the mode is chosen by the doors of the main page only (APP-UX-017); `story` says whose wording the menu uses; `enabled: false` greys the menu (while a walkthrough leads). `showLanguages` is its list, in the player's order, reordered by drag and drop (2026-12-07, APP-L10N-002). |
+| `lib/screens/home_screen.dart` | The main page of five doors since 2026-12-12 (`lib/widgets/mode_door.dart`, APP-UX-017): Recent first (APP-UX-042), the three mode doors (2026-12-02), the Book door last (APP-UX-035, 2026-12-08); each with its mode's rules under its heads, the page scrolling (2026-12-08); behind each, the Tutorial tab and a tab per tier, a row per case with a green tick when solved, and the "Generate a random case" button pinned under every level's tab, not the Tutorial's (`_randomBar`; owner 2026-12-03), with "Cancel" while a case is being made. The menu is `AppMenu`. |
+| `lib/screens/app_menu.dart` | `AppMenu`, the three-dots menu, one widget for the case list and the case screen (2026-12-01): "Heads" or "Letters", the checked entries "Grid numbers", "Sound" and "Vibration", "Book code" (APP-UX-039), "Language", "Glossary", "Licences", "About" (APP-UX-023). No mode: since 2026-12-02 the mode is chosen by the doors of the main page only (APP-UX-017); `story` says whose wording the menu uses; `enabled: false` greys the menu (while a walkthrough leads). `showLanguages` is its list, in the player's order, reordered by drag and drop (2026-12-07, APP-L10N-002). |
 | `lib/screens/ask_dialog.dart` | The question "Leave the lesson?" with Stay and Leave (owner, 2026-12-02; APP-GAM-008). |
 | `lib/screens/book_mark.dart` | The book icon on the bar of a case that is in a printed book (`BookMark`, found by the case's text through `BookCases.ofText`) and the card it opens with the volume, edition and case number and the link to the site (`BookMarkCard`; owner, 2026-12-09, TODO 285; APP-UX-036). |
 | `lib/screens/hint_bar.dart` | The bar of a hint on the grid: the step's sentence, Previous, the count and Next (owner, 2026-12-01, problem 27). |
@@ -214,13 +214,52 @@ registers the font licences and builds the app with `themeFor`.
 | `lib/theme/faces.dart` | The four fonts of the game by their job (`textFace`, `boldFace`, `gridFace`, `tinyFace`), the sizes that go with them (`textFactor`, `boldRatio`, `textWordGap`) and `boldOf`, the one function that makes a style bold (APP-UX-009). |
 | `lib/theme/mode_look.dart` | The look of each mode: the colours that change with the mode and where its ornaments go (APP-UX-015). |
 | `lib/services/progress.dart` | Solved cases per mode, the mode in use (not saved), heads or letters (`Progress.heads`, key `tokens`), the numbers round the grid (`Progress.gridNumbers`, key `grid_numbers`), the sound switch (`Progress.sound`, key `sound`), the vibration switch (`Progress.vibration`, APP-UX-018), the language and opened extras, saved through a store. |
-| `lib/services/sounds.dart` | `Sfx`, `Sounds.play`, `effectsOfTap`: the one place a sound is asked for (section 14). All 27 files are in `assets/sounds/` since 2026-12-03. |
+| `lib/services/sounds.dart` | `Sfx`, `Sounds.play`, `effectsOfTap`: the one place a sound is asked for (section 14). The files are in `assets/sounds/` (27 since 2026-12-03, 31 made by code since 2026-12-11, `tool/make_sounds.py`), played by one flutter_soloud mixer since 2026-12-12 (`audioplayers` until then, docs/History.md). |
 | `lib/services/translation.dart` | The lists a translator and the tests share, and the review prompt (section 11). |
 | `lib/services/store.dart` | `KeyValueStore`: text by key. `PrefsStore` on the device, `MemoryStore` in tests. |
 | `lib/services/random_case.dart` | Makes a case of a tier on the device, off the UI thread, and runs `checkShipped` on it; gives up with an error after 40 seeds. `RandomCases.cancel` ends the isolate and the wait (2026-12-01). For Very hard each seed has an isolate of its own, ended after 30 seconds for the next seed (`seedLimit`, 2026-12-01: an unlucky seed runs for many minutes). The only app file that imports the generator. |
 | `lib/services/packs.dart` | The cases behind each door (`packsFor`, by level name, easiest first; APP-UX-017). |
 | `lib/services/ready_cases.dart` | Makes the next case of each level ahead, one at a time, off the screen's thread, per mode (APP-GAM-018). |
 | `lib/services/haptics.dart` | The phone's buzz: a tick on a tap, light on a right placement, a stronger short one on a wrong one, behind the Vibration switch (APP-UX-018). |
+
+Files added since, listed on 2026-12-13 (the docs sync of stage 4; each file's own first comment
+is the authority):
+
+| File | Job |
+|---|---|
+| `lib/screens/about_card.dart` | The About card from the menu (APP-UX-023). |
+| `lib/screens/board_keeper.dart` | Keeps the board of a case left half done and puts it back when the case opens again (APP-GAM-012, 2026-12-13); the engine writes and reads the text. |
+| `lib/services/saved_boards.dart` | The kept boards, one key per case (`board.<case>`), through the store (APP-GAM-012). |
+| `lib/screens/book_screen.dart` | The Book door's page: a printed case opened by its code, typed on the number pad, with its filter (APP-UX-035, APP-UX-041). |
+| `lib/services/book_cases.dart` | The lookup of a typed book code and the book ticks (APP-UX-035, GEN-082). |
+| `lib/screens/case_bar.dart` | The case screen's bar, its X button and the case's name shown when the bar's top is tapped (APP-UX-012, APP-GAM-017, APP-UX-022). |
+| `lib/screens/case_layout.dart` | The case page outside a lesson: grids and cards, one above the other upright, side by side in landscape; the notes of a tapped area name (out of `case_screen.dart`, 2026-12-09). |
+| `lib/screens/case_motion.dart` | What moves on the case screen's board, with its sounds: the board drawn in, the celebration, the glass, the board's clock (APP-UX-020, APP-UX-038). |
+| `lib/screens/filter_sheet.dart` | The filter sheet of a list: chips per field, Clear, "Hide grids" (APP-UX-040, APP-UX-041). |
+| `lib/services/list_filter.dart` | A mode's list filter: the places and sizes chosen, kept per mode (APP-UX-040). |
+| `lib/screens/recent_screen.dart` | The Recent door's page: the last 200 cases played in any mode, newest first (APP-UX-042). |
+| `lib/services/recent.dart` | One case played, as Recent lists it, and the list kept (APP-UX-042). |
+| `lib/screens/licences_screen.dart` | The game's own licence page with its search (APP-UX-024). |
+| `lib/screens/person_card.dart` | One person's card under the grid and one line of its checklist (out of `case_screen.dart`, 2026-12-04). |
+| `lib/screens/splash_screen.dart` | The title animation before the main page (APP-UX-021). |
+| `lib/screens/statement_list.dart` | The list under the grid: the case's rules as their own group, the statements about everyone, then the cards (APP-UX-027). |
+| `lib/services/review_prompts.dart` | The translation review prompts with the context of every string (docs/features/Translation.md). |
+| `lib/widgets/area_tabs.dart`, `lib/widgets/tab_spot.dart` | The tabs of the area names: where each hangs and how its name is set, for the painter and for the taps (APP-UX-008, APP-UX-026). |
+| `lib/widgets/board_objects.dart` | How the objects are laid on their squares and in what order, the art grids of 32 and 64 (`artGridOf`), the shadows and reflections (APP-UX-038). |
+| `lib/widgets/board_life.dart`, `lib/widgets/critters.dart`, `lib/widgets/life_frames.dart` | What moves on the board: floats, flames, water, drawn frames, weather, the critters; the frames made from a drawing's own colours (APP-UX-038). |
+| `lib/widgets/board_ground.dart`, `lib/widgets/floor_paint.dart` | The floors, painted by code or laid from a tile, the waves, the train's bob (APP-UX-038). |
+| `lib/widgets/board_decor.dart` | The decor hills of a hills area, drawn on the floor, no part of the case (APP-UX-038, 2026-12-12). |
+| `lib/widgets/board_motion.dart`, `lib/widgets/motion.dart` | The small motions: the board drawn in, the drop and shake of a piece, the celebration; short, skippable, still with reduced motion (APP-UX-020). |
+| `lib/widgets/case_picture.dart` | A case's board as a small still picture beside its name when "Hide grids" is off (APP-UX-040). |
+| `lib/widgets/door_route.dart` | A door opening into its mode's list and closing back (APP-UX-020). |
+| `lib/widgets/glass_math.dart` | The magnifying glass's sums (APP-GAM-016; out of `case_grid.dart`). |
+| `lib/widgets/grid_geometry.dart` | Where the squares of a grid lie and the sizes that follow (out of `case_grid.dart`, 2026-12-12). |
+| `lib/widgets/grid_light.dart` | The shade of the rooms, their walls' shadows, the lamps and windows (APP-UX-037). |
+| `lib/widgets/hint_marks_paint.dart` | The grid's own letters for a hint's marks. |
+| `lib/widgets/shape_centre.dart` | Where a head's drawn shape sits in its picture, measured once (APP-UX-029). |
+| `lib/widgets/side_bar.dart` | The bar on the left in landscape (APP-UX-033). |
+| `lib/widgets/spotlight.dart` | The grey behind an object's card with its squares cut out (APP-UX-004). |
+| `lib/widgets/station_paint.dart` | A train station's rails, sleepers and platform edges (GEN-100). |
 
 ## 8. Not built
 

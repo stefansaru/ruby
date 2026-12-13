@@ -3,9 +3,9 @@
 Sound effects for the game. Written on 2026-12-01. **Since 2026-12-11 every clip is
 made by code, as one family, by `tool/make_sounds.py` (section 9; softer and more
 "digital vintage" since 2026-12-12); sections 1 to 6 tell how
-the first files were made, by the owner with ElevenLabs, and stand as history.** The game knows 30
-effects (27, and since 2026-12-04 three for the motions of APP-UX-020, `door_land`,
-`board_land` and `sparkle`, whose files the owner made on 2026-12-04, `input/new23`, converted to `assets/sounds/` the same day) and has a "Sound" switch (section 7); the owner's files for all twenty-seven
+the first files were made, by the owner with ElevenLabs, and stand as history.** The game knows 31
+effects (27, since 2026-12-04 three for the motions of APP-UX-020, `door_land`,
+`board_land` and `sparkle`, whose files the owner made on 2026-12-04, `input/new23`, converted to `assets/sounds/` the same day, and since 2026-12-12 `critter`, the chirp of a tapped critter, docs/features/BoardLife.md 14), played by one flutter_soloud mixer since 2026-12-12 (APP-UX-011), and has a "Sound" switch (section 7); the owner's files for all twenty-seven
 are in `assets/sounds/` (twenty-four on 2026-12-01, the last three on 2026-12-03,
 `docs/Art.md` 12.29). The owner heard nothing on the
 phone on vibrate; the cause was the stream, fixed that evening (section 7), and
