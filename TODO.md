@@ -2554,3 +2554,9 @@ in docs/History.md). Every item named here says what is left.
     bank in soft scallops that drift (about 9 s a scallop), the foam on the water only, outer
     corners of the water rounded 20 px, inner corners a quarter disc of bank. docs/Borders.md 10;
     `border_paint_test`; pictures output/scratch/more79/r2/18_pond_before_vs_after.png.
+- Owner 2026-12-13 14:12 (input/train_inside.png): "The objects inside of the train should be drawn on top of the train. Currently chairs appear behind the train outer shell" (a car's objects over its shell's rim, heads on top). "Street lamps should be placed closer to the center of the square and should protrude on the square above or over the top edge of the grid on top of the numbers" (the street lamp's base near the square's centre, its post rising into the square above, in row 1 over the column numbers, as tall drawings do).
+  - [x] **Done 2026-12-13 (worktree agent), on branch `bravo-borders` (walls_branch_r3.apk):** the
+    shells drawn before the objects (seats and tables over the rim, heads over both); the street
+    lamp, street clock and lantern 0.4 of a square up, rising into the square above and over the
+    numbers in row 1 (the floor lamp left: a question). docs/Borders.md 10,
+    `test/widgets/train_inside_test.dart`; output/scratch/more79/r2/19_train_inside_before_vs_after.png.

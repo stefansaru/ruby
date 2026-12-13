@@ -654,7 +654,7 @@ with `RUBY_SHOTS`); every place in `output/scratch/more72/` (`sheet*.png`, `new_
 
 17 (the book icon) is done on main.
 
-## 10. Round 5 (the walls build r3): no sunlight, rooms walled at the board's edge, the shore rounded (2026-12-13, as built)
+## 10. Round 5 (the walls build r3): no sunlight, rooms walled at the board's edge, the shore rounded, the train's inside, the posts (2026-12-13, as built)
 
 The owner on the walls build r2 (output/apk/walls_branch_r2.apk), 2026-12-13: "The light
 parallelograms look weird, I think we should take them out. There should be walls on the edges of
@@ -686,5 +686,18 @@ the grid." Asked whether every area or rooms only, he chose rooms only (TODO.md,
   edges), each half in its own giver's ground; where the land's corner pokes into the water (an
   inner corner) a quarter disc of bank, as deep as the bank, turns round it in the diagonal square.
   The foam is drawn on the water only, never over a bank (`_shores`).
+- **Inside a train car** (owner, 2026-12-13 14:12, input/train_inside.png, `easy-055`: "The
+  objects inside of the train should be drawn on top of the train. Currently chairs appear behind
+  the train outer shell"): the cars' shells and couplers are drawn before the objects (after the
+  floors, the borders on them and the walls down the board), so a car's seats and tables stand over
+  its rim and the heads over both; until then the shells were drawn over the objects and the
+  people (`test/widgets/train_inside_test.dart`).
+- **The posts** (the same screenshot: "Street lamps should be placed closer to the center of the
+  square and should protrude on the square above or over the top edge of the grid on top of the
+  numbers"): the street lamp, the street clock and the lantern on its post stand 0.4 of a square
+  up from their square's bottom (`postLift` in `kindLift`, `board_objects.dart`), the base about
+  the middle, the post rising into the square above and, in row 1, over the column numbers (the
+  tall-drawing rule). *Choice:* the floor lamp, indoors against its walls, is left standing on its
+  square's bottom (a question for the owner).
 - Pictures: `output/scratch/more79/` (`r2/*_before_vs_after.png`, the boards of the owner's
-  screenshots and the pond (`18_pond`); `sheet_<mode>_<n>.png` and `pairs/`, every place, before this round and after).
+  screenshots, the pond (`18_pond`) and the train (`19_train_inside`); `sheet_<mode>_<n>.png` and `pairs/`, every place, before this round and after).

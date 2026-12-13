@@ -3596,8 +3596,13 @@ first (Art.md: the borders section is now 20).
 - **The shore** (owner, 13:51, input/shore_sawtooth.png): soft scallops that drift (two sine waves
   on the whole line, no sawtooth), the water's outer corners rounded (20 px), its inner corners a
   quarter disc of bank, the foam never over a bank.
+- **Inside a car** (owner, 14:12, input/train_inside.png): the shells drawn before the objects, so a
+  car's seats and tables stand over its rim, the heads over both. **The posts**: the street lamp,
+  street clock and lantern stand 0.4 of a square up (`postLift`), rising into the square above and
+  over the column numbers in row 1; the floor lamp left as it was (a question).
 - Tests: `border_plan_test` (rooms walled on the outline, the outdoors not), `border_paint_test`
   (the cap and the top face on the edge, the garden open, a head over the edge wall; the shore's
-  curves, drift and corners). Pictures:
+  curves, drift and corners); `train_inside_test` (the seat over the rim, the lamp over the
+  numbers). Pictures:
   output/scratch/more79/. APK: output/apk/walls_branch_r3.apk.
 
