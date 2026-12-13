@@ -2426,3 +2426,4 @@ in docs/History.md). Every item named here says what is left.
   like the trains, a little bigger, and people can be on them ("ski chair", a seat); a new area
   "Piste" (groomed stripes, orange edge poles) from the Summit down, "on the Piste"; the cases are
   made again. Ski lift redraw (two squares tall, the cable shown) folded into this.
+  - The ski resort concept C goes into bravo (owner).
