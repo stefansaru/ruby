@@ -94,6 +94,8 @@ void main() {
         'grass', 'meadow', 'soil', 'forest', 'sand', 'rock', 'path', //
         'water', 'tile', 'snow', 'snowy_forest', 'snowy_path', 'ice', //
         'straw', 'festive_carpet', 'roof_tiles', //
+        // The ski resort (GEN-103, 2026-12-13).
+        'piste', 'snowy_asphalt', //
       };
       for (final s in <SettingDef>[...catSettings, ...christmasSettings]) {
         for (final a in s.areas) {

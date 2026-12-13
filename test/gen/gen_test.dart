@@ -470,7 +470,10 @@ solution A=1:1:1 V=1:2:4
     // Vintage places (2026-12-11), as their bases ask. Eighteen more on
     // 2026-12-12: every area of the three stations asks (GEN-100). The
     // Vintage places' left with them on 2026-12-12 (GEN-095).
-    expect(asking, 156);
+    // One fewer on 2026-12-13: the Ski Slope's Car Park (the Base Station)
+    // asked for the one-square ski lift, retired; its pylon is laid by the
+    // lift's line (GEN-103).
+    expect(asking, 155);
     // The report: a "Pines" that held only a berry bush.
     expect(must('forest', 'Pines'), <String>{'pine tree'});
     expect(kinds('forest', 'Pines'), isNot(contains('bush')));
@@ -798,6 +801,9 @@ solution A=1:4:1 C=1:2:4 V=1:3:2
         // A station's rooms are cars one square wide and a band one square
         // deep (GEN-100, 2026-12-12): its plan says what fits them.
         if (s.layout is StationLayout) continue;
+        // The Piste lies along the ski lift, most of it the lift's
+        // squares (GEN-103): a barrier is its long kind.
+        if (s.layout is Resort && a.name == 'Piste') continue;
         final long = s.kinds.where((KindSpec k) => a.allows(k) && k.wide);
         // Thirteen rooms keep fewer since the owner had every misfit removed
         // (2026-12-02); they wait for drawings that fit them, listed in
