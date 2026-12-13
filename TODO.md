@@ -2465,3 +2465,17 @@ in docs/History.md). Every item named here says what is left.
   - [x] **Done 2026-12-13 (worktree agent):** in every count of the others by sex or look
     (`ro_statements.dart`, `Others`), the other stories with their own nouns; "zona ei" for a
     female speaker, "zona sa" otherwise; Translation.md; `test/lang/midday_rewordings_test.dart`.
+- Owner 2026-12-13 (input/solved_on_counter.png): the solved line said "Dan found the painting
+  behind the checkout counter"; the find lies ON a staff counter. (Later the same day the owner
+  dropped "behind the counter" altogether; another agent does that rule change.)
+  - [x] **Done 2026-12-13 (worktree agent), harmless with the later ruling:** the solved line
+    says "on" (auf, sur, sobre, su, na, no/em, pe) for a find on a staff counter in every
+    language (`*_story.dart`, `solvedLine`); `test/lang/find_on_counter_test.dart`.
+- Owner 2026-12-13 (input/reflection_grass.png, a campsite lake): "Floating object reflection
+  should not appear on the grass, or non water area underneath".
+  - [x] **Done 2026-12-13 (worktree agent), main's part:** in main every reflection is already
+    clipped to the water squares (`paintReflection` with the water path); a painter test, a float
+    on the water square above a land square (`test/widgets/reflection_clip_test.dart`). The
+    screenshot's shore fringe (land spilled over the water) is the walls branch `bravo-borders`
+    (`border_paint.dart`, R1 soft edges): there the reflection clip must also leave out the
+    fringe's path. Not on main; to do on that branch.

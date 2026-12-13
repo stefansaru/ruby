@@ -87,9 +87,10 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
       // "sobre una trampilla" when the board has two (GEN-074; owner,
       // 2026-12-13, input/solved_a_hatch.png: as the statements say it).
       final art = onlyOne(c, at.kind) ? o.el : o.un;
-      on = c.kinds[at.kind].behind
-          ? 'detrás ${esDe('$art ${o.word}')} '
-          : '${inside ? 'en' : 'sobre'} $art ${o.word} ';
+      // The find lies "sobre el mostrador", never "detrás" (owner,
+      // 2026-12-13, input/solved_on_counter.png: "detrás" is a person's).
+      on =
+          '${inside && !c.kinds[at.kind].behind ? 'en' : 'sobre'} $art ${o.word} ';
     }
     return '**$taker** ${f.did} $what $on${inArea(c, at.area)}.';
   }
