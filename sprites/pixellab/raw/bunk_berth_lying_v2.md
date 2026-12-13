@@ -4,10 +4,10 @@ id: bunk_berth_lying
 variant: v2
 kind: bunk berth
 group: object
-shows: "a grey weathered wooden bunk bed with a ladder and shelves with books"
+shows: "a low train bunk berth: two bunks one above the other in a wooden frame, blue blankets, white pillows"
 matches_name: yes
 canvas: 128x128
-object_box: 95x102
+object_box: 81x46
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,13 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [bunk frame, two mattresses with blue blankets, metal ladder, shelves, books]
+contains: [wooden frame, two bunks, blue blankets, pillows]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/partB_choices.txt): the old drawing out of the game, redrawn low in round r10"
 ---
 
-A grey weathered wooden bunk bed with a ladder and shelves with books. Seen parts: bunk frame, two mattresses with blue blankets, metal ladder, shelves, books.
-
-Fix round 4 (2026-12-12, edit list): the lantern on the shelf, the backpack and the crate removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/bunk_berth_lying_v2_r4.png.
+A low train bunk berth: two bunks one above the other in a wooden frame, blue blankets, white pillows. Drawn by PixelLab (create_object_pro_flash, n_directions 1, the kind's kept drawing as style image) on 2026-12-13, round r10, rising at most a quarter square.

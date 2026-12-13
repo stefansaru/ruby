@@ -13,7 +13,7 @@ sets not OK in the second), 557 images flagged by the description pass, 45 stand
 wide, ten floors too dark, a pedal boat filed as the raft.
 
 Who owns what: the **look** is docs/ArtSpecPixelLab.md (view, sizes, palette, keystones); the
-**rules of each drawing** are the lessons below (section "Lessons", L1 to L33); this document owns
+**rules of each drawing** are the lessons below (section "Lessons", L1 to L34); this document owns
 the **order of work and its gates**. The board's code side (how a drawing is laid) is
 docs/Art.md 13 to 17 and docs/features/BoardLife.md.
 
@@ -101,7 +101,7 @@ negative of the kind's usual misreadings **plus** the common negative of L1:
 "stool, crate, cat, luggage, window, lamp, candle" (drop a word when the kind is that thing).
 
 **Gate 2 (the checklist):** for every entry, each lesson that applies to its group is in its
-words: L1 to L8 for every object; L9 to L13 for long, tall and cornered ones; L14 to L17 for floors
+words: L1 to L8 and L34 for every object; L9 to L13 for long, tall and cornered ones; L14 to L17 for floors
 and walls; L18 to L20 for looks and heads; L24 to L27 for banners; L28 to L30 for History. A
 second reader (a subagent, or the agent re-reading) ticks the list before stage 3.
 
@@ -344,6 +344,17 @@ check_art.py (stage 5).
   lying on the floor, running from the top of the picture to the bottom; square edges, never a
   corner view, a trapezoid or a tower (8b fault 4: standing counters slanted, a fallen tree
   upright). check_art.py: `orientation`.
+- **L34 No lookalike of a findable object** (owner, 2026-12-13: the display case "show[s] a red
+  gemstone that can be mistaken for the ruby"; its contents redrawn as jewellery that is no find:
+  earrings, bracelets, brooches, round r10). No drawing may show anything a player could take
+  for a find of any mode: the Detective's ten lost things (ruby, wallet, necklace, crown, pocket
+  watch, painting, gold coin, diamond ring, key, piggy bank), the Cats' hidden things and the
+  Christmas lost things; so no gems, necklaces, crowns, rings, coins, watches, keys, wallets or
+  framed pictures inside another kind. Negative "gem, jewel, crown, ring, coin, key, wallet,
+  painting" (drop a word when the kind is that thing). Describe: list any such part in `issues`.
+  Found by the scan of 2026-12-13 and left for the owner: the Christmas market stall v2 (a framed
+  picture among its goods), the safe v2 (a key-shaped handle), the phone boxes (a small crown on
+  the top).
 
 **Long, tall and cornered objects**
 

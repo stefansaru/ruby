@@ -9,16 +9,16 @@ import '../data/periods.dart';
 import '../data/settings.dart';
 import '../engine/glossary.dart';
 import '../engine/model.dart';
-import '../engine/objects.dart';
 import '../engine/wording.dart';
 import '../theme/faces.dart';
 import '../theme/mode_look.dart';
 import '../theme/palette.dart';
 import '../theme/scale.dart';
-import 'anchors.dart';
 import 'art.dart';
+import 'board_objects.dart' show BoardObjects;
+import 'case_grid.dart' show boardWallShare;
 import 'clue_text.dart';
-import 'facing.dart';
+import 'grid_geometry.dart';
 import 'side_bar.dart';
 import 'ui_art.dart';
 
@@ -583,10 +583,9 @@ class ShownDrawing {
 /// does not draw: the object's first drawing and its second, where it has
 /// one. Empty without the art.
 ///
-/// The choice is the grid's own ([variantsOf], [Art.long], [mirrorAlong],
-/// [mirrorBack]),
-/// as `CaseGrid` makes it: a rule that turns or mirrors a drawing on the
-/// grid belongs here too.
+/// With a case the choice is the grid's own: [BoardObjects.layout], as
+/// `CaseGrid` lays it. Without one, the glossary's: the kind's board
+/// drawings lying across ([Art.long]), else its one-square drawings.
 List<ShownDrawing> drawingsOfObject(Art? art, String name, [CaseDef? c]) {
   final out = <ShownDrawing>[];
   if (art == null) return out;
@@ -607,52 +606,42 @@ List<ShownDrawing> drawingsOfObject(Art? art, String name, [CaseDef? c]) {
       image == null ? null : ShownDrawing(image);
 
   if (c != null) {
-    // The drawings of the case's period, as its grid shows them.
-    final period = periodOf(c.setting);
-    final variants = variantsOf(c);
-    for (final group in objectsOf(c)) {
-      final first = c.cells[group.first];
-      if (c.kinds[first.kind].name != name) continue;
-      final variant = variants[group.first] ?? 0;
-      if (group.length > 1) {
-        final way = lieOf(<(int, int)>[
-          for (final x in group) (c.cells[x].row, c.cells[x].col),
-        ]);
+    // The drawings the case's grids lay, from the board's own layout
+    // ([BoardObjects.layout]): the same drawing, variant, blank, turn and
+    // mirror as on the board, the plank bridge's way and the train's nose
+    // included (owner, 2026-12-13, input/plank_bridge_card.png: the card
+    // "must show EXACTLY the drawing on that board").
+    for (var gi = 0; gi < c.grids.length; gi++) {
+      final grid = c.grids[gi];
+      const cell = 64.0;
+      final objects = BoardObjects(
+        c,
+        GridGeometry(
+          grid,
+          Size(grid.cols * cell, grid.rows * cell),
+          numbers: false,
+        ),
+        art,
+        wallShare: boardWallShare,
+      );
+      for (final group in objects.order(gi)) {
+        if (c.kinds[c.cells[group.first].kind].name != name) continue;
+        final l = objects.layout(group);
+        if (l == null) continue;
         add(
-          fromLong(
-            art.long(
-              name,
-              way,
-              variant,
-              mirror: mirrorAlong(c, group),
-              back: (String d) => mirrorBack(c, group, d),
-              period: period,
-            ),
-          ),
-        );
-      } else {
-        final image = art.object(name, variant, period);
-        add(
-          image == null
-              ? plain(art.wide(name, period))
-              : ShownDrawing(
-                  image,
-                  // Its back to the nearer wall (APP-UX-016).
-                  flipX: mirrorBack(
-                    c,
-                    group,
-                    art.objectName(name, variant, period),
-                  ),
-                ),
+          ShownDrawing(l.image, turns: l.turns, flipX: l.flipX, flipY: l.flipY),
         );
       }
     }
     if (out.isNotEmpty) return out;
   }
   if (art.wide(name) != null) {
-    // A long object: its drawings lying across, else its first one.
-    add(fromLong(art.long(name, Lie.h, 0)));
-    add(fromLong(art.long(name, Lie.h, 1)));
+    // A long object: its board drawings lying across, an L's with its
+    // empty quarter top right (the board's own, not an older first
+    // drawing; owner, 2026-12-13), else its first one.
+    final way = cornerFirst(name) ? Lie.ne : Lie.h;
+    add(fromLong(art.long(name, way, 0)));
+    add(fromLong(art.long(name, way, 1)));
     if (out.isEmpty) add(plain(art.wide(name)));
     return out;
   }

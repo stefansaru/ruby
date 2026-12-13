@@ -727,6 +727,15 @@ class Art {
   /// one of its name does.
   String objectName(String kind, [int variant = 0, Period? period]) {
     final name = 'objects/${artName(kind)}';
+    // A kind drawn once per way and no longer as one drawing (the plank
+    // bridge, `objects/plank_bridge_h` and `_v`; its old drawing left the
+    // game on 2026-12-13, owner, input/partB_choices.txt): the one running
+    // left to right, the other for an odd variant.
+    if (!_drawnIn(name, period) && _drawnIn('${name}_h', period)) {
+      return variant.isOdd && _drawnIn('${name}_v', period)
+          ? '${name}_v'
+          : '${name}_h';
+    }
     if (variant <= 0) return name;
     final own = '${name}_${variant + 1}';
     if (_drawnIn(own, period)) return own;
@@ -737,8 +746,31 @@ class Art {
   /// cornered one, with its empty quarter at the top right. What the
   /// glossary shows, and what [long] turns when a way has no drawing.
   /// [period] as for [object].
-  ui.Image? wide(String kind, [Period? period]) =>
-      inPeriod('wide/${artName(kind)}', period);
+  ui.Image? wide(String kind, [Period? period]) {
+    final name = wideName(kind, period);
+    return name == null ? null : inPeriod(name, period);
+  }
+
+  /// The name of the drawing [wide] shows: `wide/<name>` where it is
+  /// drawn, else the kind's first drawing of its first way, the one the
+  /// board lays (`wide/<name>_h1`, or `_ne1` for a cornered kind), else
+  /// that way's blank (`_h1_blank`, a counter whose drawings with things
+  /// on top are gone). Null when none is drawn. *Why:* the owner,
+  /// 2026-12-13 (input/partB_choices.txt): the old first drawings were
+  /// moved out of the game, and the glossary, the books and a way with no
+  /// drawing of its own show the kept board drawing instead.
+  String? wideName(String kind, [Period? period]) {
+    final base = 'wide/${artName(kind)}';
+    final ways = cornerFirst(kind) ? const ['ne', 'h'] : const ['h', 'ne'];
+    for (final name in <String>[
+      base,
+      for (final w in ways) '${base}_${w}1',
+      for (final w in ways) '${base}_${w}1$blankSuffix',
+    ]) {
+      if (_drawnIn(name, period)) return name;
+    }
+    return null;
+  }
 
   /// The drawing of the long or cornered object [kind] lying [way]
   /// (owner, 2026-12-01: "differentiate between horizontal and vertical";
@@ -825,7 +857,16 @@ class Art {
     if (objectShapes(kind).length > 1 && way.corner != cornerFirst(kind)) {
       return null;
     }
-    final first = inPeriod(base, period);
+    // The first drawing, else the first way's own first drawing or its
+    // blank, turned (the old first drawings left the game on 2026-12-13,
+    // owner, input/partB_choices.txt; [wideName]).
+    final firstWay = way.corner ? 'ne' : 'h';
+    final firstName = <String>[
+      base,
+      '${base}_${firstWay}1',
+      '${base}_${firstWay}1$blankSuffix',
+    ].where((String n) => _drawnIn(n, period)).firstOrNull;
+    final first = firstName == null ? null : inPeriod(firstName, period);
     if (first == null) {
       // A name whose first shape is one square and whose second is long
       // (the waterfall, two squares lying across since 2026-12-12, GEN-046)
@@ -840,7 +881,7 @@ class Art {
           : LongArt(single, 0, name: objectName(kind, 0, period));
     }
     // The first drawing lies across, so its length is its width.
-    return LongArt(first, way.turns, flipX: flip, name: base);
+    return LongArt(first, way.turns, flipX: flip, name: firstName!);
   }
 
   /// The token of the silent piece in the story of [mode]: the drawing of

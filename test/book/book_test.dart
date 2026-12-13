@@ -658,10 +658,12 @@ void main() {
                       'squaresNote': squaresNote(<int>{
                         for (final Shape s in k.shapes) s.squares,
                       }),
+                      // The kept board drawing where the old first one
+                      // left the game (owner, 2026-12-13; Art.wideName).
                       'art': art.wide(k.name) != null
-                          ? 'wide/${artName(k.name)}'
+                          ? art.wideName(k.name)
                           : art.object(k.name) != null
-                          ? 'objects/${artName(k.name)}'
+                          ? art.objectName(k.name)
                           : null,
                       // The other drawings a grid may show of a one-square
                       // object (APP-UX-013), beside the first, so that two

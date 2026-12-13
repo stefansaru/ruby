@@ -4,10 +4,10 @@ id: piano_lying
 variant: v2
 kind: piano
 group: object
-shows: "an upright piano with its keys, a music sheet, a bench and books on top"
+shows: "an upright piano in dark brown wood, keys facing the viewer, closed lid, short legs, no stool"
 matches_name: yes
 canvas: 128x128
-object_box: 96x107
+object_box: 105x66
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [upright piano, keyboard, music sheet, bench, books]
+contains: [upright piano, keyboard, lid, legs]
 contains_other_kinds: []
 issues: []
 status: draft
-review: "owner 2026-12-12 (review 2): piano_lying -> not OK: v2 (please remove light sources from v2)"
+review: "owner 2026-12-13 (input/partB_choices.txt): the old drawing out of the game, redrawn low in round r10"
 ---
 
-A dark upright piano with carved legs, keys showing, a music sheet and a padded bench; a few books lean on its top. The lights the owner asked to remove are gone.
+An upright piano in dark brown wood, keys facing the viewer, closed lid, short legs, no stool. Drawn by PixelLab (create_object_pro_flash, n_directions 1, the kind's kept drawing as style image) on 2026-12-13, round r10, rising at most a quarter square.

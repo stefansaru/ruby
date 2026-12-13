@@ -4,10 +4,10 @@ id: pastry_case_lying
 variant: v2
 kind: pastry case
 group: object
-shows: "a dark wood display case with see-through glass showing cakes on plates"
+shows: "a wooden pastry case with a glass front showing cakes, tarts and croissants on two shelves, nothing on top"
 matches_name: yes
 canvas: 128x128
-object_box: 111x104
+object_box: 97x71
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,13 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [dark wood base, glass case, cakes on plates]
+contains: [wooden base, glass front, cakes, tarts, croissants]
 contains_other_kinds: []
-issues: ["the glass is cut fully transparent, so the floor will show through round the cakes"]
+issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/partB_choices.txt): the old drawing out of the game, redrawn low in round r10"
 ---
 
-A dark wood display case with see-through glass showing cakes on plates. Seen parts: dark wood base, glass case, cakes on plates.
-
-Fix round 4 (2026-12-12, edit list): the tiered cake stand replaced by a plain cake on a plate (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/pastry_case_lying_v2_r4.png.
+A wooden pastry case with a glass front showing cakes, tarts and croissants on two shelves, nothing on top. Drawn by PixelLab (create_object_pro_flash, n_directions 1, the kind's kept drawing as style image) on 2026-12-13, round r10, rising at most a quarter square.

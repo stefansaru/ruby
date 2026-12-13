@@ -4,10 +4,10 @@ id: mail_sacks_lying
 variant: v2
 kind: "mail sacks"
 group: object
-shows: "a green metal trolley under a canvas cover with mail sacks and parcels on two shelves"
+shows: "a low grey wheeled roll cage holding beige canvas mail sacks and brown paper parcels tied with string"
 matches_name: yes
 canvas: 128x128
-object_box: 116x90
+object_box: 104x58
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,13 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["green metal cart with two shelves", "mail sacks", "parcels"]
+contains: [roll cage, wheels, mail sacks, parcels]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/partB_choices.txt): the old drawing out of the game, redrawn low in round r10"
 ---
 
-A dark green wheeled trolley with a beige canvas cover draped over the top, two shelves of striped and plain mail sacks and labelled parcels.
-
-Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the canvas canopy over the top of the cart; the cart ends at its top shelf; keep the sacks and parcels and the cart exactly as they are"); the rest of the drawing kept. Enclosed transparent area after the edit: 4% (glass or gaps by nature, checked by eye). The old picture is replaced/mail_sacks_lying_v2_r7.png.
+A low grey wheeled roll cage holding beige canvas mail sacks and brown paper parcels tied with string. Drawn by PixelLab (create_object_pro_flash, n_directions 1, the kind's kept drawing as style image) on 2026-12-13, round r10, rising at most a quarter square.

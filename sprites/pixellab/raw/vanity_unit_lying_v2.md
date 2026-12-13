@@ -4,10 +4,10 @@ id: vanity_unit_lying
 variant: v2
 kind: vanity unit
 group: object
-shows: "a cream vanity with an arched mirror, wall shelves of bottles, a towel and storage baskets in its open shelf"
+shows: "a pale blue vanity unit with doors and drawers, a white top with two basins and chrome taps, a low tiled splashback, no mirror"
 matches_name: yes
 canvas: 128x128
-object_box: 96x113
+object_box: 115x69
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,13 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [cream cupboards, basin, arched mirror, wall shelves, bottles, hand towel, storage baskets]
+contains: [cupboard, two basins, taps, splashback]
 contains_other_kinds: []
-issues: ["storage baskets inside its open shelf (built-in storage, kept: disputed as a basket kind)", "props (fault 3)"]
+issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/partB_choices.txt): the old drawing out of the game, redrawn low in round r10"
 ---
 
-A cream vanity with an arched mirror, wall shelves of bottles, a towel and storage baskets in its open shelf. Seen parts: cream cupboards, basin, arched mirror, wall shelves, bottles, hand towel, storage baskets.
-
-Fix round 4 (2026-12-12, edit list): the two hanging potted plants removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/vanity_unit_lying_v2_r4.png.
+A pale blue vanity unit with doors and drawers, a white top with two basins and chrome taps, a low tiled splashback, no mirror. Drawn by PixelLab (create_object_pro_flash, n_directions 1, the kind's kept drawing as style image) on 2026-12-13, round r10, rising at most a quarter square.
