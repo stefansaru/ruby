@@ -2234,3 +2234,8 @@ in docs/History.md). Every item named here says what is left.
   object's drawing is drawn whole, over the floor of that square. "The design at the top with a
   beach, above the menu icons, is hardly legible. Please regenerate it": the beach's place banner
   redrawn, legible at the bar's size.
+- Owner 2026-12-13 09:11 (input/morning_surfboard.png): "The surfboard and other floating objects
+  should bob like the boat when on the water. People standing on them should bob too together with
+  the object": every object lying on water (surfboard, raft, canoe, rowboat, pedalo, lilo, buoy,
+  duck house...) bobs as the boats do (BoardLife's bob), and a head on such an object bobs with it,
+  in step; reduce-motion off stops both.
