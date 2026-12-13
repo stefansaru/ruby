@@ -2372,3 +2372,8 @@ in docs/History.md). Every item named here says what is left.
   rule lines; it explains what the board lacks or has (no windows, a smoke hole...), drawn from
   docs/drafts/history_research (one or two notes per place, accurate, dated, proposed copy for the
   owner before it is written into every language). Into docs/drafts/History.md.
+- Owner 2026-12-13 midday: the book card labels approved; bravo is 1.1.0 build 2; the books'
+  copyright page says "The cases match version {version} of the app. Find more about the app on
+  our website." printed right above the URL to ruby; the three waiting translations (es
+  "exactamente 1 más", ro "nicio pisică femelă", pl "pan / pani") go to ChatGPT and Gemini again
+  for a rewording both agree on, then applied.
