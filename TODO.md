@@ -367,16 +367,6 @@ Items added after the sections above were full; numbered on from 133.
     statement"; since the evening ruling of 2026-12-01 the cast has looks and is counted
     as boys and girls (GEN-042), and a Christmas subtitle is already written for it.
     Show it at Christmas? **(owner)**, then the lessons.
-156. [ ] **Two decisions the case screen makes itself** (robustness audit, 2026-12-01;
-    behaviour not changed, listed for the owner): (a) the solved card reads the
-    certified solution straight from the case (`describeSolved(c, c.solution!, mode)`
-    in `_solvedCard`, `lib/screens/case_screen.dart`) instead of asking the session
-    for the solved line; (b) a person's card decides by itself whether it shows their
-    looks (`_personCard`: no looks for a silent piece unless the find is named, as
-    the mouse and the kitten). Both are game decisions in the view, against "the
-    engine decides, the view draws": candidates to move into `CaseSession` or the
-    wording, with a test each, when the screen is next changed. **(owner)** to agree,
-    then **(agent)**.
 161. [ ] Apply the counter and shelf review of 2026-12-01 to the sixteen waiting places
     (shelf out of office Print Room, police Detectives, flats Flat 1/2, paris and london
     Bookshop, india Tailor, ski Rental Hut, frozenlake Boat House) when they join the
@@ -725,6 +715,37 @@ subagents in parallel.
     case?" (No / Yes). Keep it for later, or drop it from every language? (c) **(owner)**
     The new English to approve: "This case is not in a printed book.", "Quit the current
     case?", "Yes", "No".
+
+## 18. The architecture pass (stage 5, 2026-12-13; docs/process/ArchitectureReview_2026-12-13.md)
+
+The proposals of the review not done that night, ranked there (P1 to P11; P12 is item 68).
+
+345. [ ] **(owner, with the agent)** Time the start on the phone (store, art, first frame)
+    after the art's batched loading of 2026-12-13; tune `Art.loadBatch`, `firstFrameWait`
+    and `HomeScreen.artWait` from it (P1).
+346. [ ] Split `_paintAll` (`lib/widgets/case_grid.dart`, 469 lines) into its layers, each a
+    function of `GridGeometry` (P2). **(agent)**
+347. [ ] Split the case screen's state (77 fields, 46 `setState`): the hint walk and the extras
+    into controllers like `BoardKeeper`; `_page` (412 lines) into parts. The file is at the
+    2000-line cap (P3). **(agent)**
+348. [ ] The glossary's pictures (`_PicturePainter`, `term_picture.dart`) ask `GridGeometry`
+    instead of their own `_edge`/`_bare`/`_gap`; the pictures move by a pixel or two (P4).
+    **(agent)**, then the owner's eye.
+349. [ ] **(owner)** Install by ABI: `flutter build apk --split-per-abi` (or
+    `--target-platform android-arm64`) is about 31 MB against the universal 96 MB; the Play
+    bundle already delivers one ABI (P5).
+350. [ ] **(owner)** The packs as a compressed asset instead of Dart strings (3 to 4 MB per
+    ABI), with a test parsing every case; changes the rule of Architecture.md section 4 (P6).
+351. [ ] Decode a place's drawings when a case of it opens instead of all 2,231 at start
+    (about 74 MB resident) (P7). **(agent)**, large.
+352. [ ] `tool/pixellab/install_art.py` reads the flat and floating kinds from
+    `lib/widgets/board_life.dart` instead of its own `FLAT` (P8). **(agent)**
+353. [ ] One helper for the four static stores' "write, and drop a failure" (`Progress`,
+    `ListFilters`, `Recent`, `SavedBoards`) (P9). **(agent)**
+354. [ ] Rewrite the fourteen test files whose cases say `victim`, then drop the old keyword
+    from `case_text.dart` (P10). **(agent)**
+355. [ ] A whole-run limit for a case made on request below Very hard, measured on a phone
+    first (P11). **(agent)**
 
 ## Parked (do not start without an owner ruling)
 

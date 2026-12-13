@@ -3401,3 +3401,22 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
   book, gone and solved rows, filters equal whatever their order and a store that cannot
   save, the two-answer question on the drawn card, a grid without its room and an unknown
   place (GEN-057). Coverage before and after: docs/testing/Coverage.md 3a.
+
+## The architecture review and robustness pass (stage 5; 2026-12-13, night, worktree agent)
+
+- docs/process/ArchitectureReview_2026-12-13.md: layering (the rule holds; two facts with two
+  homes), sizes and the longest functions (TODO 68), duplicates, dead code, the case screen's
+  state, start-up, memory and the APK (96 MB is three ABIs; the art is about 6 MB), the ranked
+  proposals (TODO 345 to 355).
+- Dead code removed: the victim/murderer TRANSITION aliases (`tool/show_case.dart` on the new
+  names), `detectiveFindOfId`, `denied`, `unbold`, Romanian `aSuspect`, `BarTitle`,
+  `StationWay`, `indoorAreas`, `catAwaitedFloorOfArea` (docs/History.md).
+- Robustness: a device key holding no text reads as nothing; the store (5 s) and the splash list
+  (3 s) give up instead of holding the launch screen; one broken drawing or measure is left out
+  alone instead of losing all the art; a Recent case whose kept text no longer reads is left
+  off; a mode with no level opens on its Tutorial tab. `test/services/robust_test.dart`, a test
+  in `filters_recent_test.dart`.
+- The art read and decoded sixteen at a time (1.30 s to 0.87 s on the desktop).
+- Assets: six drawings no code can name (the refused tram, the cat ornament `paw`) and the unused
+  `cupertino_icons` removed, 0.16 MB; `test/assets_used_test.dart` keeps every shipped drawing
+  nameable. TODO 156 (done 2026-12-12) moved to DONE.md.

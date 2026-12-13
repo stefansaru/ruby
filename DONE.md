@@ -766,6 +766,17 @@ Grouped by the TODO.md section the item stood in; in each, in the order it stood
     pool's edge. See it on the phone: tutorial-010's plate should now be at row 4.
     **(owner)**
 
+156. [x] **Done 2026-12-12** (`CaseSession.solvedLine`, `showsLooks` in `lib/engine/story.dart`, `test/engine/view_decisions_test.dart`; moved here by the architecture pass of 2026-12-13). Was: **Two decisions the case screen makes itself** (robustness audit, 2026-12-01;
+    behaviour not changed, listed for the owner): (a) the solved card reads the
+    certified solution straight from the case (`describeSolved(c, c.solution!, mode)`
+    in `_solvedCard`, `lib/screens/case_screen.dart`) instead of asking the session
+    for the solved line; (b) a person's card decides by itself whether it shows their
+    looks (`_personCard`: no looks for a silent piece unless the find is named, as
+    the mouse and the kitten). Both are game decisions in the view, against "the
+    engine decides, the view draws": candidates to move into `CaseSession` or the
+    wording, with a test each, when the screen is next changed. **(owner)** to agree,
+    then **(agent)**.
+
 ## 12. The round of 2026-12-02
 
 172. [x] **Done 2026-12-08:** the machine sweep of every case and the three map viewers ran on 2026-12-02 (DoneLog; GEN-051 to GEN-058); the cases played on an emulator as a player are item 187. Was: **Exploratory campaign over every case** (owner, 2026-12-02: "run exploratory

@@ -554,6 +554,15 @@ is held by a test (`test/engine/core_robust_test.dart`, `test/engine/fuzz_robust
 - **Wording never throws for a name it has no word for**; it says the key as written
   (`Wording.name`, `forms` behind `knows`). An empty list is joined to nothing. A lesson
   placeholder that means nothing is left in the text for `lessonProblems` to find.
+- **What the app reads back never stops it** (stage 5, 2026-12-13,
+  docs/process/ArchitectureReview_2026-12-13.md; `test/services/robust_test.dart`): a device
+  key that holds no text reads as nothing (`PrefsStore.read`); the store's opening gives up
+  after 5 s to one in memory (`openStore`), the splash's asset list after 3 s (`hasSplash`);
+  one drawing that cannot be read or decoded, or one measure made from the drawings, is left
+  out alone and the rest of the art loads (`Art.load`, sixteen drawings at a time); a Recent
+  case whose kept text no longer reads is left off the page; a mode with no level opens on its
+  Tutorial tab. Every shipped drawing must be nameable from `lib/`
+  (`test/assets_used_test.dart`).
 - **One `assert` stays, in `hint_story.dart`**: a walk to place somebody never rules out
   their square. In a release build the square is put back and the walk ends on it, which
   is the right thing to show; in a test the assert says that something upstream broke.

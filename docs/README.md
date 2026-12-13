@@ -80,5 +80,6 @@ projects' docs true):
 | [process/CommitChecklist.md](process/CommitChecklist.md) | What to run before a commit. |
 | [process/AddingALanguage.md](process/AddingALanguage.md) | The guide for a translator: which files, in what order, how to check, look at and review one language. |
 | [process/DoneLog.md](process/DoneLog.md) | Finished work, by date. |
+| [process/ArchitectureReview_2026-12-13.md](process/ArchitectureReview_2026-12-13.md) | The architecture review and robustness pass of stage 5: layering, sizes, duplicates, dead code, start-up, memory and the APK, what was done, the ranked proposals. |
 | [process/Building.md](process/Building.md) | Building on another computer (the Mac mini): what git holds, the release key. |
 | [History.md](History.md) | Decisions reversed and things no longer true. |
