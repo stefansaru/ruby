@@ -5556,3 +5556,12 @@ Not used: the drafts' corner, T-join and end pieces (the caps overlap where wall
 edges between grounds are not pieces: the code mirrors the giver's floor (R1). Pictures before and
 after for every place: `output/scratch/more68/` (`sheet.png`, `sheet_<mode>.png`, `pairs/`). Draft
 art until the owner has seen it on the phone; fixing a piece is editing the script, not the PNG.
+
+Round 4 (2026-12-13, the owner's findings 12 to 16; docs/Borders.md 9): `door_<kind>` (56 x 24,
+ten kinds) by `tool/pixellab/draw_doors.py` and `<strip>_round_out`, `_round_in` (20 x 20, twelve
+strips) by `tool/pixellab/round_corners.py`, both Pillow; the noses heading up and down
+(`wide/train_nose_n`, `_s` in today's look, vintage and storybook, 128 x 64, two squares wide) cut
+by `tool/pixellab/wide_noses.py` from PixelLab drafts (`sprites/pixellab/raw/train_nose_wide_*`,
+30 generations). The checker (stage 5) flags all of them on `canvas` (it expects square objects)
+and the noses on `background` (the body is cut at the nose's line on purpose): triaged as by
+design (stage 7).

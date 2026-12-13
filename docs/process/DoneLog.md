@@ -3478,3 +3478,28 @@ into main). docs/Borders.md moved out of drafts as the spec, with a section 0 "A
   German "auf dem Sand" ("im Sand" read as buried); the other languages already read as on it.
 - Pictures: output/scratch/more70/ (tutorial-098, Carl on the surfboard on the Sea, still and
   twelve alive frames; `surfboard_rider_up_level_down.png`).
+
+## Walls round 4: the owner's findings 12 to 16 (2026-12-13, worktree agent, branch `bravo-borders`)
+
+The owner's screenshots of the walls build (input/12-17.jpeg) and his answers on the mockups of
+output/scratch/more71/, built on the branch (docs/Borders.md 9; not merged into main):
+
+- **Walls**: inner walls 30% of a square centred on the line at 50%, outer 45% at 62%, the cap's
+  edges a step darker; a room beside a train car keeps its wall; the stations' stone warm.
+- **Doors**: open a plain gap as wide as the opening; closed a door of the place's kind (ten,
+  Pillow, `tool/pixellab/draw_doors.py`). **Windows**: the wall cut down to the sill, the sides
+  rising to the wall's top.
+- **Corners**: rounded joins (20 px) on the solid low edges, outer and inner
+  (`tool/pixellab/round_corners.py`).
+- **Water**: the spilled ground in its own shade (no shadow over the bank); a breathing foam line.
+- **Long press** on a door or window lights it while its card is up.
+- **Wardrobe**: turns its back to the nearer wall (it was missing from the backed tables).
+- **Train**: 2-wide noses (PixelLab, 30 generations, `tool/pixellab/wide_noses.py`); the car floor
+  opaque; no window on an engine (GEN-103), lit as by four; packs made again (the station cases
+  and the later draws of their tiers; Cats unchanged).
+- **Grid lines** with more contrast.
+- Tests: `border_paint_test` (heights, doors, foam, corners), `border_plan_test` (door pieces, a
+  room beside a car), `object_lit_test` (the long press), `grid_light_test` and
+  `station_plan_test` (GEN-103), `facing_test` (the wardrobe's sweep). Pictures:
+  output/scratch/more72/ (r2/ before and after of the screenshots' boards, the sheets of every
+  place). APK: output/apk/walls_branch_r2.apk.

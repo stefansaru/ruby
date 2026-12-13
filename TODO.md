@@ -2405,3 +2405,14 @@ in docs/History.md). Every item named here says what is left.
     sheet after pressing it revised (it repeats itself): a table "Book": Title (Ruby Detective
     Sudoku), volume, edition, case, page, app code; a table "App": mode (e.g. Detective),
     difficulty, case; then "Find out more on our website" and the button.
+  - [x] **Done 2026-12-13 (worktree agent), 12 to 16 on branch `bravo-borders` (not merged; to
+    judge on the phone, output/apk/walls_branch_r2.apk):** inner walls 30% centred at 50%, outer
+    45%; open doors plain gaps as wide as the opening, closed doors one kind per place (Pillow);
+    windows cut to their sill, the sides to the wall's top; rounded corners (20 px) on the solid
+    low edges; the spilled ground in its own shade and a breathing foam line; a long press lights
+    a door or window; the wardrobe turns its back to the wall (it was missing from the backed
+    tables); the train's 2-wide noses (PixelLab, 30 generations), the separators (a room beside a
+    car keeps its wall, the stone warm), the car floor opaque, no engine window (GEN-103, packs
+    made again) and the engine lit as by four; grid lines with more contrast. docs/Borders.md 9,
+    DoneLog; pictures output/scratch/more72/. Choices to confirm: fences and railings keep square
+    corners; the storybook nose heading up is today's red one.

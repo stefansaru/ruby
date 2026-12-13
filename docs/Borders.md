@@ -563,3 +563,87 @@ Round 3 (2026-12-13, after the build; on the phone):
   with the door in it (against R6)?
 - **Q8** The extras of section 3 not drawn (a kerb on the street's side of a wall, stone footing and
   foam under a wall at the water, a snow drift on the ice): wanted?
+
+## 9. Round 4: the owner's findings 12 to 16 on the phone (2026-12-13, as built)
+
+The owner saw the walls build on his phone (input/12.jpeg to 17.jpeg, 2026-12-13 about 10:20:
+"please help me specify, clarify, implement and test"), chose among the mockups of
+`output/scratch/more71/` and the branch was changed to his answers the same day. Pictures before
+and after of the five boards of his screenshots (farm house 12 and 13 `easy-053`, train 14
+`easy-043`, forest 15 `easy-039`, campsite 16 `easy-033`, beach 17 `easy-134`) in
+`output/scratch/more72/r2/` (`*_before_vs_after.png`, by `test/widgets/border_r2_shots_test.dart`
+with `RUBY_SHOTS`); every place in `output/scratch/more72/` (`sheet*.png`, `new_*.png`, `pairs/`).
+
+- **Wall heights** (walls_height A: "interior walls 30% of a square, centred on the line, 50%
+  opaque; outer walls 45%"; and on 15.jpeg: "I like the separator height between evergreens and
+  path ... that height for interior walls between rooms; walls between inside and outside a bit
+  taller"): a wall between two rooms is 19 art pixels of 64 (`innerWallArt`), 10 above the line
+  and 9 below, its face at 50% (`innerFaceAlpha`); a wall against the outdoors 29 (`outerWallArt`:
+  the 5 px cap and 24 px of face, the piece's lowest rows), hanging into its room at 62% over the
+  floor behind (R4). The lip at a room's bottom stays 18. The cap's top edge and its foot are a
+  step darker (`_capEdges`), so a wall reads on a floor of its own colour.
+- **Doors** (doors B: "open = a plain gap, closed = a full-width door, a door kind per place
+  (house panel, shop glass, barn plank, castle arched oak, train sliding, ship hatch...)"; 13:
+  "doors as wide as their openings"): the opening is 4 to 60 of a square (`doorFrom`, `doorTo`),
+  an open door a plain gap with no jambs, a closed one the place's door filling it, standing on
+  the wall's foot and cut to its height: `assets/art/borders/door_<kind>.png`, 56 x 24, drawn by
+  `tool/pixellab/draw_doors.py` (Pillow, no generation): panel (plaster), shop (brick), oak (the
+  stations' stone), plank (logs), barn (planks), glass (the greenhouse), hatch (ship), cave,
+  castle (arched, in a stone surround), sliding (cars; `doorKindOf`). In a wall down the board a
+  closed door is seen from above: the door's colours across the cap, its two leaves meeting.
+  Doors on the outline (Q7) keep the old drawing.
+- **Windows** (windows A, "sill and lower sides, as in 13, but the vertical wall should end where
+  the lateral sides end"): a window's opening is 20 to 44 of a square; in it the wall is cut away
+  from its top down to the sill (7 px over the wall's foot), the floor behind seen through, the
+  two sides 2 px wide rising from the sill to the wall's top, the sill a pixel wider each side
+  (`_windowFrame`; white in plaster, brick, stone and glass, wood in logs, planks, rock and the
+  castle, steel on a ship). The same in a lip, with the ground beyond. The sunlight on the floor
+  stays (Q2 b).
+- **Corners** (corners C, "larger rounding (about 20 px) where edges meet, one corner drawing per
+  edge kind rotated/mirrored"; 16: "the edges meeting at inner and outer corners ... should be
+  rounded"): where exactly one low edge across the board and one down it meet at a crossing of
+  the grid lines, of one strip, an outer corner (both in one square) or an inner one (in two
+  squares round a square of the other area) takes `<strip>_round_out` or `_round_in` (20 x 20,
+  `roundArt`), mirrored to its corner; the straight strips are cut where it lies
+  (`BorderPainter.corners`). Made by `tool/pixellab/round_corners.py` from each strip's row piece,
+  bent round a quarter ring whose thickness runs from the row's height to the column's width,
+  nothing drawn on the other area's square. Rounded: the solid strips (bush lines, hedges, low
+  stone and yard walls, kerbs, sett bands, quay, deck and platform edges, gutters,
+  `roundedStrips`). *Choice:* fences, railings, ropes, poles and bollards keep a square corner,
+  where a post reads better than a bent rail.
+- **Spilled ground** (13: "the field's ground spilling onto the pond's tiles must not be
+  darker"; 15: "the path's ground spilling into the lake must be the same shade"; 16: "the
+  field's grass and the grass at the lake's edge the same shade"): the 20% shadow over a shore's
+  bank is gone; a giver a shade apart (Q3) spills its shaded floor.
+- **Foam** (water edges A, "a thin foam line that breathes"; 16: "small calm waves animated
+  along water edges"): the shore's foam line is 1, 2, 3, 2 art pixels in a loop of 2.8 s
+  (`foamAt`, `foamBreath`), 1 on a still board (motion off).
+- **Long press** (12: "a long press on a window or a door highlights it (as objects and areas
+  are)"): its card opens as before and the door or window is seen through the grey, a band a
+  third of a square deep along its side, as long as its opening (`openingOfLongPress` in
+  `lib/engine/glossary.dart`, `openingSpot`, `LessonSpots.openingRects`).
+- **The wardrobe** (13: "the wardrobe at the bottom right faces the wrong way: flip it to stand
+  with its back against the wall"): *why it faced the wrong way:* the general rule exists
+  (APP-UX-016, `nearerWall`: a backed object turns its back to the nearer wall of its area), but
+  the wardrobe was not in its tables: the standing wardrobes, redrawn on 2026-12-11 as side views
+  with the doors at the right, waited for an entry that was never made, so they were drawn as
+  they are. Now `wardrobe` is in `backedKinds` and `wide/wardrobe_v1`, `_v2` are `Back.left`
+  (39 wardrobes of the packs turn).
+- **The train** (14): "Please use 2-wide engines": the noses heading up and down are 118 art
+  pixels wide over the engine's two squares (were 49): PixelLab `create_1_direction_object`, three
+  calls of 10 generations, the chosen candidates cut by `tool/pixellab/wide_noses.py` (the
+  storybook's heading up is today's red nose: its candidate is the engine's face with a wreath
+  that would hang upside down; the noses heading across keep their drawings). "The separator
+  walls between Baggage Room and Platform 1, and Parcels Office and Platform 2 are not visible":
+  a room beside a car now keeps its own wall (the planner gave the edge to the car alone), the
+  stations' dressed stone is drawn warm (`stoneTint`), and the cap edges are darker. "The
+  in-train floor not see-through": the rails no longer show through a car's floor. "The engine
+  room lit as if by two front and two side windows (not drawn)" and "the window at row 1 col 4
+  has no purpose": the generator gave every room indoors its windows (GEN-087) and the engine is
+  one; now no engine has a window (GEN-103) and the board lights it from four (`engineDaylight`
+  in `lib/widgets/grid_light.dart`). The packs were made again. "Platforms on asphalt, not
+  cobbles": done on main the same morning (`floors/stone` redrawn as asphalt).
+- **Grid lines** ("more contrast, the light line a little lighter, the dark lines a little
+  darker"): dark 36% (was 25%), light 40% (was 25%; `gridDark`, `gridLight`).
+
+17 (the book icon) is done on main.
