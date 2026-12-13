@@ -2875,44 +2875,84 @@
    "source": "anim/critter_ladybird_crawl_f3.png",
    "status": "draft"
   },
-  "life/ladybird_hop_f1.png": {
+  "life/ladybird_fly_f1.png": {
    "how": "pixellab_critter",
-   "note": "PixelLab critter frame, as drawn (install_dropins.py, 2026-12-12)",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
    "size": [
     48,
     48
    ],
-   "source": "anim/critter_ladybird_hop_f0.png",
+   "source": "anim/critter_ladybird_fly_f0.png",
    "status": "draft"
   },
-  "life/ladybird_hop_f2.png": {
+  "life/ladybird_fly_f2.png": {
    "how": "pixellab_critter",
-   "note": "PixelLab critter frame, as drawn (install_dropins.py, 2026-12-12)",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
    "size": [
     48,
     48
    ],
-   "source": "anim/critter_ladybird_hop_f1.png",
+   "source": "anim/critter_ladybird_fly_f1.png",
    "status": "draft"
   },
-  "life/ladybird_hop_f3.png": {
+  "life/ladybird_fly_f3.png": {
    "how": "pixellab_critter",
-   "note": "PixelLab critter frame, as drawn (install_dropins.py, 2026-12-12)",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
    "size": [
     48,
     48
    ],
-   "source": "anim/critter_ladybird_hop_f2.png",
+   "source": "anim/critter_ladybird_fly_f2.png",
    "status": "draft"
   },
-  "life/ladybird_hop_f4.png": {
+  "life/ladybird_fly_f4.png": {
    "how": "pixellab_critter",
-   "note": "PixelLab critter frame, as drawn (install_dropins.py, 2026-12-12)",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
    "size": [
     48,
     48
    ],
-   "source": "anim/critter_ladybird_hop_f3.png",
+   "source": "anim/critter_ladybird_fly_f3.png",
+   "status": "draft"
+  },
+  "life/ladybird_fly_f5.png": {
+   "how": "pixellab_critter",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
+   "size": [
+    48,
+    48
+   ],
+   "source": "anim/critter_ladybird_fly_f4.png",
+   "status": "draft"
+  },
+  "life/ladybird_fly_f6.png": {
+   "how": "pixellab_critter",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
+   "size": [
+    48,
+    48
+   ],
+   "source": "anim/critter_ladybird_fly_f5.png",
+   "status": "draft"
+  },
+  "life/ladybird_fly_f7.png": {
+   "how": "pixellab_critter",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
+   "size": [
+    48,
+    48
+   ],
+   "source": "anim/critter_ladybird_fly_f6.png",
+   "status": "draft"
+  },
+  "life/ladybird_fly_f8.png": {
+   "how": "pixellab_critter",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
+   "size": [
+    48,
+    48
+   ],
+   "source": "anim/critter_ladybird_fly_f7.png",
    "status": "draft"
   },
   "life/mouse.png": {

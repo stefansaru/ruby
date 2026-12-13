@@ -86,7 +86,7 @@ enum Critter {
   ),
   ladybird(
     'ladybird',
-    <(String, int)>[('crawl', 4), ('hop', 4)],
+    <(String, int)>[('crawl', 4), ('fly', 8)],
     CritterWay.walker,
     width: 6,
     seen: 25,
