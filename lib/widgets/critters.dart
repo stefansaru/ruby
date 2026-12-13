@@ -1058,6 +1058,14 @@ typedef PerchFinder = ({bool skip, Offset? at}) Function(
 /// says now (a critter seen whose square is newly blocked is startled: it
 /// scurries off; one never seen there does not come). A perching critter
 /// on an object lands where [perch] says, or does not come.
+///
+/// Never on a placed person (owner, 2026-12-13: "critters should not
+/// appear in squares which have characters placed in them"): besides its
+/// own square, the square its resting foot lies in ([footSquare]: a perch
+/// on a crown in the square above, a bat under the square's top) is asked
+/// of [blocked] too. And at most one critter at a time on a grid (the
+/// same ruling: "At most one critter at a time per grid"): the first
+/// visit drawn at [t] is the only one.
 List<(int, CritterAt, ui.Image)> critterFrames(
   LifePlan plan,
   double? t,
@@ -1065,21 +1073,26 @@ List<(int, CritterAt, ui.Image)> critterFrames(
   bool Function(int square, Critter kind) blocked, [
   CritterStir? stir,
   PerchFinder? perch,
+  int? Function(int square, Offset foot)? footSquare,
 ]) {
   if (t == null) return const <(int, CritterAt, ui.Image)>[];
   stir?.at(t);
-  final out = <(int, CritterAt, ui.Image)>[];
   for (var n = 0; n < plan.visits.length; n++) {
     final (spot, from, to) = plan.visits[n];
     if (t < from || t >= to) continue;
-    var scared = stir?.scared[n];
-    if (blocked(spot.square, spot.kind)) {
-      if (stir == null || !stir.seen.contains(n)) continue;
-      scared ??= stir.scared[n] = t;
-    }
     // On an object: on one of its perches, or not at all ([perch]).
     final landing = perch?.call(n, spot);
     if (landing != null && landing.skip) continue;
+    // Where it rests: at the middle of its visit (a flier sits by then).
+    final half = (to - from) / 2;
+    final rest = critterNow(spot, half, half, perch: landing?.at);
+    final under = footSquare?.call(spot.square, rest.foot);
+    var scared = stir?.scared[n];
+    if (blocked(spot.square, spot.kind) ||
+        (under != null && under != spot.square && blocked(under, spot.kind))) {
+      if (stir == null || !stir.seen.contains(n)) continue;
+      scared ??= stir.scared[n] = t;
+    }
     final tapped = stir?.tapped[n];
     final c = critterNow(
       spot,
@@ -1093,7 +1106,7 @@ List<(int, CritterAt, ui.Image)> critterFrames(
     final image = drawing(c.kind.drawing(c.frame));
     if (image == null) continue;
     stir?.seen.add(n);
-    out.add((n, c, image));
+    return <(int, CritterAt, ui.Image)>[(n, c, image)];
   }
-  return out;
+  return const <(int, CritterAt, ui.Image)>[];
 }

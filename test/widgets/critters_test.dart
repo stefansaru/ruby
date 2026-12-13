@@ -651,4 +651,121 @@ solution A=1:1:3 B=1:3:2 D=1:2:1
     expect(cow.where((int f) => f == 0).length, greaterThan(cow.length ~/ 2));
     expect(cow.toSet().length, greaterThan(4));
   });
+
+  // Owner, 2026-12-13: "critters should not appear in squares which have
+  // characters placed in them. At most one critter at a time per grid".
+  test(
+    'APP-UX-038 at most one critter at a time on a grid: the visits of '
+    'every place never meet, in rain too; two at once draw only one',
+    () async {
+      const rain = WeatherPlan(Weather.rain, <(double, double)>[
+        (30, 90),
+        (400, 460),
+      ]);
+      for (final mode in Mode.values) {
+        final packs = switch (mode) {
+          Mode.cat => catPacks,
+          Mode.christmas => christmasPacks,
+          _ => casePacks,
+        };
+        for (final text in packs.values.expand((p) => p).take(60)) {
+          final c = parseCase(text);
+          for (var g = 0; g < c.grids.length; g++) {
+            for (final w in <WeatherPlan?>[null, rain]) {
+              final visits = LifePlan.of(c, g, w, mode).visits;
+              for (var i = 1; i < visits.length; i++) {
+                expect(
+                  visits[i].$2,
+                  greaterThanOrEqualTo(visits[i - 1].$3),
+                  reason: '${c.id} grid $g',
+                );
+              }
+            }
+          }
+        }
+      }
+      final image = await _drawing(
+        32,
+        32,
+        const Rect.fromLTWH(0, 0, 32, 32),
+        const Color(0xFF000000),
+      );
+      const a = (kind: Critter.mouse, square: 4, area: 0);
+      const b = (kind: Critter.mouse, square: 9, area: 0);
+      const both = LifePlan(<(LifeSpot, double, double)>[
+        (a, 10, 15),
+        (b, 11, 16),
+      ]);
+      final drawn = critterFrames(both, 12, (_) => image, (_, _) => false);
+      expect(drawn, hasLength(1));
+      expect(drawn.single.$2.square, 4);
+      // The first one's square taken: the second is drawn instead, alone.
+      final other = critterFrames(both, 12, (_) => image, (int s, _) => s == 4);
+      expect(other.single.$2.square, 9);
+    },
+  );
+
+  test('APP-UX-038 a critter never comes where a person stands, nor rests '
+      'with its foot in a square a person holds; a seen one leaves', () async {
+    final image = await _drawing(
+      32,
+      32,
+      const Rect.fromLTWH(0, 0, 32, 32),
+      const Color(0xFF000000),
+    );
+    const owl = (kind: Critter.owl, square: 9, area: 0);
+    const plan = LifePlan(<(LifeSpot, double, double)>[(owl, 10, 16)]);
+    // Its perch in the square above (row up): square 5 there.
+    ({bool skip, Offset? at}) perch(int _, LifeSpot _) =>
+        (skip: false, at: const Offset(16, -6));
+    int? foot(int square, Offset at) => at.dy < 0 ? 5 : square;
+    expect(
+      critterFrames(plan, 12, (_) => image, (_, _) => false, null, perch, foot),
+      hasLength(1),
+    );
+    expect(
+      critterFrames(
+        plan,
+        12,
+        (_) => image,
+        (int s, _) => s == 5,
+        null,
+        perch,
+        foot,
+      ),
+      isEmpty,
+      reason: 'a person on the square its perch lies in',
+    );
+    expect(
+      critterFrames(plan, 12, (_) => image, (int s, _) => s == 9),
+      isEmpty,
+      reason: 'a person on its own square',
+    );
+    // Seen, then a person placed there: it scurries off and is gone.
+    final stir = CritterStir.of('foot', 0);
+    critterFrames(plan, 12, (_) => image, (_, _) => false, stir, perch, foot);
+    expect(stir.seen, contains(0));
+    critterFrames(
+      plan,
+      13,
+      (_) => image,
+      (int s, _) => s == 5,
+      stir,
+      perch,
+      foot,
+    );
+    expect(stir.scared[0], 13);
+    expect(
+      critterFrames(
+        plan,
+        13 + scurryTime + 0.1,
+        (_) => image,
+        (int s, _) => s == 5,
+        stir,
+        perch,
+        foot,
+      ),
+      isEmpty,
+    );
+  });
 }

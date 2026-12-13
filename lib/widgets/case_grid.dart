@@ -745,6 +745,24 @@ class _GridPainter extends CustomPainter {
         (kind == 'stove' && session.c.areas[first.area].name == 'Sleigh Shed');
   }
 
+  /// The square of this grid that a critter's foot lies in, [foot] in art
+  /// pixels of 32 from the top left of [square] (a perch on a crown in the
+  /// square above); null off the grid.
+  int? _footSquare(int square, Offset foot) {
+    final x = session.c.cells[square];
+    // On an edge of its square is in it (a foot on the bottom line).
+    int step(double v) => v < 0
+        ? (v / gridArt).floor()
+        : v > gridArt
+        ? ((v - 0.001) / gridArt).floor()
+        : 0;
+    final r = x.row + step(foot.dy);
+    final k = x.col + step(foot.dx);
+    if (r < 0 || k < 0 || r >= g.grid.rows || k >= g.grid.cols) return null;
+    final at = g.grid.cellAt[r][k];
+    return at < 0 ? null : at;
+  }
+
   /// No creature where a head stands (for a sparrow, in the square above
   /// too) or a hint's mark lies (docs/ArtStyle.md 11).
   bool _blocked(int square, Critter kind) {
@@ -1361,6 +1379,7 @@ class _GridPainter extends CustomPainter {
       CritterStir.of(c.id, gridIndex),
       // A bird on a tree lands on one of its perches (owner, 2026-12-13).
       art == null ? null : perchFinder(c, _things, art!.perches, art!.keyOf),
+      _footSquare,
     );
 
     // The shade of the rooms indoors, the shadows of their walls and the
