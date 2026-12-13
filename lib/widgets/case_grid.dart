@@ -477,7 +477,7 @@ extension on CaseGrid {
       art.drawing,
       (int square, Critter _) => session.pos.contains(square),
       null,
-      perchFinder(c, things, art.perches, art.keyOf, t: t),
+      perchFinder(c, things, art.perches, art.keyOf),
     )) {
       final box = critterBox(
         critter,
@@ -1370,9 +1370,7 @@ class _GridPainter extends CustomPainter {
       _blocked,
       CritterStir.of(c.id, gridIndex),
       // A bird on a tree lands on one of its perches (owner, 2026-12-13).
-      art == null
-          ? null
-          : perchFinder(c, _things, art!.perches, art!.keyOf, t: t),
+      art == null ? null : perchFinder(c, _things, art!.perches, art!.keyOf),
     );
 
     // The shade of the rooms indoors, the shadows of their walls and the

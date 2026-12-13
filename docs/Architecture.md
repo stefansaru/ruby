@@ -253,6 +253,8 @@ is the authority):
 | `lib/widgets/door_route.dart` | A door opening into its mode's list and closing back (APP-UX-020). |
 | `lib/widgets/glass_math.dart` | The magnifying glass's sums (APP-GAM-016; out of `case_grid.dart`). |
 | `lib/widgets/grid_geometry.dart` | Where the squares of a grid lie and the sizes that follow (out of `case_grid.dart`, 2026-12-12). |
+| `lib/widgets/grid_headroom.dart` | The room above a grid for a tall drawing of its first row, which rises whole over the column numbers (`headroomOf`, `GridHeadroom`; owner, 2026-12-13). |
+| `lib/widgets/perches.dart` | Where the perching critters land on each drawing: `assets/art/perches.json` read, `landsOn`, `perchesOn`, `perchFinder` (owner, 2026-12-13; docs/features/BoardLife.md 15). |
 | `lib/widgets/grid_light.dart` | The shade of the rooms, their walls' shadows, the lamps and windows (APP-UX-037). |
 | `lib/widgets/hint_marks_paint.dart` | The grid's own letters for a hint's marks. |
 | `lib/widgets/shape_centre.dart` | Where a head's drawn shape sits in its picture, measured once (APP-UX-029). |

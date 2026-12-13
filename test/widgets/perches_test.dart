@@ -66,7 +66,7 @@ void main() {
   });
 
   testWidgets('a bird landing on an object sits exactly on one of its '
-      "perches, inside the board; a kind without perches gets no landing", (
+      'perches, inside the board; a kind without perches gets no landing', (
     tester,
   ) async {
     await tester.runAsync(Art.load);

@@ -13,7 +13,6 @@ import 'package:ruby/theme/faces.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/board_objects.dart';
 import 'package:ruby/widgets/case_grid.dart';
-import 'package:ruby/widgets/station_paint.dart';
 
 import '../support/fonts.dart';
 

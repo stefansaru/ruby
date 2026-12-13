@@ -621,3 +621,34 @@ flickering as a candle's (`paintShade`'s `tops`, 0.6 of a lamp's reach and glow,
 and pepper"): `tops/narrow_coffees` everywhere in the code and the art, its steam playing.
 
 **The ski lift** sways by its drawn frames as any one-square drawing (220 ms).
+
+## 15. Perches: where a perching critter lands on an object (owner, 2026-12-13 morning)
+
+Owner, on the phone (main 2973a4a1): "Bird lands on top of square not on top of object itself.
+Should define bird landing point coordinates on objects. An object can have several bird landing
+points, for example a tree can allow bird to land in it in several places"; and on his
+screenshot (input/morning_square_bird.png) a sparrow sat on the board's top frame over column 1:
+a critter never lands outside the board, on its frame or on its numbers.
+
+- **The data**, next to the art: `assets/art/perches.json`, by kind and then by drawing (each
+  variant `_2`, each lie `_h1`/`_v2`, each corner `_ne1`..., each period's own `vintage/...`),
+  each point in the drawing's own art pixels from its top left, where the critter's foot is.
+  Written by `tool/make_perches.py` from the drawings themselves: on a crown (trees, the palm,
+  bamboo, a bush, a hedge, a flowering bush) points along its rounded top and two inside the
+  foliage; on anything else points on its topmost part only (a fence's posts, a bench's back
+  rail, a lamp's head, a stall's awning, a rock's top), square by square across a long one.
+  28 kinds, 110 drawings, looked at on output/scratch/more69/perches/sheet.png.
+- **Who lands**: the sparrow (and the robin in its place on snow) on any kind with perches in an
+  area in the open; the butterfly and the bee on a flowering plant with perches; the owl on a
+  crown with perches; the robin and the parrot on an object's square too, should a visit put
+  them there. A kind with no perches gets no landing (`landsOn`; the plan leaves it out). With
+  the art not loaded the first rule holds (the sparrow on a crown, the butterfly and the bee on
+  a flower), which the tests without art rely on.
+- **Where**: a critter picks one of the drawing's points by its visit's number (those over its
+  own square first, on a long object), as the drawing is laid on the board (its turns and
+  flips), and sits exactly there: the sparrow without its little hop, the butterfly and the bee
+  still on their flower; it flies in and off as before. A point outside the board's squares
+  (half a wall in from the edge: the frame, the numbers, a tall drawing of row 1 rising over
+  them) is never used. `perchFinder`, `perchesOn` (`lib/widgets/perches.dart`), used by the
+  painter and by a tap on a critter; `test/widgets/perches_test.dart` (a landing equals a perch
+  of its object, inside the board; a kind without perches gets none).

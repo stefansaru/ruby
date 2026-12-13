@@ -2222,3 +2222,18 @@ in docs/History.md). Every item named here says what is left.
   - Assumed (questions unanswered): auto-advance kept as built, no more work; resume stays silent,
     no marker; hills: the line across the decor mounds removed and the clue dune redrawn low and
     rounded with beach grass. Walls: still on their branch, to ask again.
+  - Owner 2026-12-13 morning (screenshot input/morning_corner_beachtop.png): "The corner object
+    should be drawn on top of the square from row 2 col 5": an L-shaped object drawn whole over
+    the floor of its inner square. "The design at the top with a beach, above the menu icons, is
+    hardly legible. Please regenerate it": the beach's place top redrawn. On the tall objects:
+    "draw them as they are overlapping the top part on top of the column numbers". The book page
+    lists all the book's cases until a filter is set.
+  - [x] **Done 2026-12-13 (worktree agent), all of the morning findings:** Recent on opening
+    (APP-UX-042); tall drawings whole, in row 1 over the column numbers with room left above the
+    grid, never shrunk or cut inside the board (docs/ArtStyle.md 9); corner objects over their
+    inner square; stone and tile floors plain (asphalt, cream), no big square tiles; perches
+    (`assets/art/perches.json`, docs/features/BoardLife.md 15) with no landing off the board;
+    the dark line off the decor mounds and the dune low and rounded with beach grass; the beach
+    top redrawn; the book page's full list. docs/process/DoneLog.md; pictures in
+    output/scratch/more69/. To see on the phone. Not done: the indoor shade does not reach the
+    part of a drawing that rises above the board (its top reads a little lighter indoors).

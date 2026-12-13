@@ -129,7 +129,7 @@ Offset perchOnBoard(ObjectLayout l, Offset px) {
 }
 
 /// The landing points, on the board, of the object on [square] of [c] as
-/// [things] lays it at [t], its drawing named by [keyOf]: those on the
+/// [things] lays it (still), its drawing named by [keyOf]: those on the
 /// board itself, never on its frame, its numbers or past its edge (the
 /// grid's squares less half a wall); those over
 /// [square]'s own column first, where it has any. Empty when the object's
@@ -139,12 +139,13 @@ List<Offset> perchesOn(
   BoardObjects things,
   Perches perches,
   String? Function(Object image) keyOf,
-  int square, {
-  double? t,
-}) {
+  int square,
+) {
   final group = things.groups[square];
   if (group == null) return const <Offset>[];
-  final l = things.layout(group, t: t);
+  // Laid still: a frame of its sway or flicker may be made by code and
+  // have no key; its perches are the drawing's.
+  final l = things.layout(group);
   if (l == null) return const <Offset>[];
   final key = keyOf(l.image);
   if (key == null) return const <Offset>[];
@@ -177,15 +178,14 @@ PerchFinder perchFinder(
   CaseDef c,
   BoardObjects things,
   Perches perches,
-  String? Function(Object image) keyOf, {
-  double? t,
-}) {
+  String? Function(Object image) keyOf,
+) {
   final g = things.g;
   return (int visit, LifeSpot spot) {
     if (!perchingCritters.contains(spot.kind)) return (skip: false, at: null);
     final x = c.cells[spot.square];
     if (x.kind < 0) return (skip: false, at: null);
-    final points = perchesOn(c, things, perches, keyOf, spot.square, t: t);
+    final points = perchesOn(c, things, perches, keyOf, spot.square);
     if (points.isEmpty) return (skip: true, at: null);
     final p = points[mix(visit + 1, spot.square) % points.length];
     final rect = g.rectOf(x.row, x.col);

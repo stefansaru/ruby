@@ -126,7 +126,7 @@ void main() {
 
   testWidgets(
     'APP-UX-038 the sofa at the top of the Living Room is drawn over the wall '
-    'at its back and rises whole into the square above, the rug\'s too '
+    "at its back and rises whole into the square above, the rug's too "
     '(owner, 2026-12-13 morning)',
     (tester) async {
       await tester.runAsync(Art.load);
@@ -167,7 +167,7 @@ void main() {
   testWidgets(
     'APP-UX-038 a tall thing at the top of its room is drawn whole, over the '
     'wall at its back and into the area above, a standing object beyond it '
-    'or not (owner, 2026-12-13 morning; the audits\' A-09 and A-03 cut it)',
+    "or not (owner, 2026-12-13 morning; the audits' A-09 and A-03 cut it)",
     (tester) async {
       await tester.runAsync(Art.load);
       addTearDown(() => Art.loaded.value = null);

@@ -5512,3 +5512,25 @@ The emulator audit of main at f11bf34d (`output/audit_2026-12-13/report.md`, pic
   bell, the screen, the papers) is laid once a table; two tills, two bells or two papers on
   one counter are gone, a part with no other top that fits stays bare
   (`test/widgets/kind_tops_once_test.dart`).
+
+## 18. The owner's morning findings of 2026-12-13 (DRAFTS, awaiting the owner on the phone)
+
+- **The stone and the tile floors** (owner: "Square tiles in the square are hard to tell apart
+  from the grid lines ... Basic asphalt should be ok"; docs/drafts/Borders.md R5): `floors/stone`
+  (the Square, the Plaza, the Clock Square, the platforms, the lobbies and halls) is plain light
+  asphalt, a fine aggregate and soft patches, mean brightness 148; `floors/tile` (the kitchens,
+  shops, bathrooms) a plain cream floor with a faint grain, no joints. Both seamless, 64 a
+  square, by `tool/redraw_floors.py` (Pillow, no generation). No variant of either exists.
+- **The hills**: the thin dark outline of the sand decor mounds (`decor/hills_sand_*`) recoloured
+  to the sand's own darker tone, so no line crosses the floor; the clue `objects/dune` and
+  `dune_2` redrawn low and rounded (58 and 54 wide, 24 and 20 high), golden so that they read
+  apart from the pale decor, with olive beach grass, front-on 3/4, transparent; by
+  `tool/draw_dune.py` (Pillow). The snow mounds are not touched.
+- **The beach's place top** (owner: "The design at the top with a beach, above the menu icons, is
+  hardly legible. Please regenerate it"): `ui/place_tops/beach.png`, same 768 x 88, now strong
+  bands of sky, sea and sand with three palms, three striped huts and two umbrellas, each about
+  40 art pixels tall, drawn by PixelLab create_image_pro (48 x 48, the farm's top as the style,
+  3 calls, 30 generations) and composed by `tool/pixellab/beach_top.py`. Before and after:
+  output/scratch/more69/banner/before_after.png.
+- **The perches** (`assets/art/perches.json`, `tool/make_perches.py`): docs/features/BoardLife.md
+  15.

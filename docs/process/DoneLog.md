@@ -3420,3 +3420,25 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
 - Assets: six drawings no code can name (the refused tram, the cat ornament `paw`) and the unused
   `cupertino_icons` removed, 0.16 MB; `test/assets_used_test.dart` keeps every shipped drawing
   nameable. TODO 156 (done 2026-12-12) moved to DONE.md.
+
+## The owner's morning findings (2026-12-13, worktree agent)
+
+- **Recent** (APP-UX-042): a case enters the list when it is opened, not at the first piece
+  placed (owner: "opening a map should push it to the last played queue"); a lesson still not.
+- **Tall drawings whole** (docs/ArtStyle.md 9): in row 1 they rise over the board's top edge and
+  over the column numbers, drawn over them (owner: "draw them as they are overlapping the top
+  part on top of the column numbers"); the case screen leaves room above the grid for what rises
+  past the numbers' margin (`GridHeadroom`); inside the board no drawing is shrunk or cut at a
+  room's top any more (`mayRise`, `riseOverWall`, `wallKeptClear` removed; docs/History.md).
+- **Corners**: an L of three squares drawn whole over its inner square (owner: "The corner object
+  should be drawn on top of the square from row 2 col 5").
+- **Floors**: stone as plain light asphalt, tile as a plain cream floor, no big square tiles
+  (owner: "Basic asphalt should be ok"; R5).
+- **Perches** (docs/features/BoardLife.md 15): `assets/art/perches.json`, 28 kinds, 110
+  drawings; a perching critter sits exactly on a point of its object, never off the board; a
+  kind without points gets no landing.
+- **Hills**: the dark line off the sand decor mounds; the clue dune low and rounded with beach
+  grass.
+- **The beach's place top** redrawn legible (PixelLab, 30 generations, composed).
+- **The book page** lists every printed case until a filter is set (owner's answer; APP-UX-041).
+- Before and after: output/scratch/more69/ (before/, after/, banner/, perches/, floors/, dune/).
