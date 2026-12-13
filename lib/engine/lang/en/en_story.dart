@@ -66,10 +66,13 @@ mixin EnStory on WordingBase, EnCommon {
     // then "in the Kitchen, on the chair").
     // "on a hatch" when the board has two hatches, as the statements say
     // (GEN-074; owner, 2026-12-13, input/solved_a_hatch.png).
+    // The find lies ON a counter where staff stand, never "behind" it:
+    // that word is a person's on its square (owner, 2026-12-13,
+    // input/solved_on_counter.png; GEN-099).
     final on = at.kind < 0
         ? ''
-        : '${objectPrep(c, at.kind, mode)} ${theOrA(c, at.kind)} '
-              '${objectName(c, at.kind)} ';
+        : '${c.kinds[at.kind].behind ? 'on' : objectPrep(c, at.kind, mode)} '
+              '${theOrA(c, at.kind)} ${objectName(c, at.kind)} ';
     return '**$taker** ${findDid(find)} the ${findName(find)} '
         '$on${areaPrep(c, at.area)} ${theArea(c, at.area)}.';
   }

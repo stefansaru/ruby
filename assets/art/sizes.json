@@ -1385,118 +1385,6 @@
    ],
    "status": "draft"
   },
-  "decor/hills_snow_1x1_1.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "decor/hills_snow_1x1_v1.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_snow_1x1_2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "decor/hills_snow_1x1_v2.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_snow_1x1_3.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "decor/hills_snow_1x1_v3.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_snow_1x2_1.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    128
-   ],
-   "source": "decor/hills_snow_1x2_v1.png",
-   "squares": [
-    1,
-    2
-   ],
-   "status": "draft"
-  },
-  "decor/hills_snow_1x2_2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    128
-   ],
-   "source": "decor/hills_snow_1x2_v2.png",
-   "squares": [
-    1,
-    2
-   ],
-   "status": "draft"
-  },
-  "decor/hills_snow_2x1_1.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "decor/hills_snow_2x1_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_snow_2x1_2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "decor/hills_snow_2x1_v2.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "floors/carpet.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -17932,6 +17820,38 @@
    ],
    "status": "draft"
   },
+  "tops/teddy_bear.png": {
+   "how": "pixellab64",
+   "note": "cut from wide/toy_counter_h2 (the pixels its blank edit took off), 2026-12-13",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/top_teddy_bear_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "tops/teddy_bear_2.png": {
+   "how": "pixellab64",
+   "note": "cut from wide/toy_counter_h2 (the pixels its blank edit took off), 2026-12-13",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/top_teddy_bear_2_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
   "tops/toolbox.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -20837,12 +20757,12 @@
   },
   "wide/bamboo_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, redrawn upright 2026-12-13 (owner, input/bamboo_raft.png), laid with install_art.lay (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 2,
    "size": [
     64,
-    128
+    130
    ],
    "source": "raw/bamboo_standing_v1.png",
    "squares": [
@@ -20853,12 +20773,12 @@
   },
   "wide/bamboo_v2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, redrawn upright 2026-12-13 (owner, input/bamboo_raft.png), laid with install_art.lay (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 0,
+   "rise": 2,
    "size": [
     64,
-    128
+    130
    ],
    "source": "raw/bamboo_standing_v2.png",
    "squares": [
@@ -21157,7 +21077,7 @@
   },
   "wide/bar_counter_v2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, redrawn 2026-12-13 (owner, disputed_44), laid on the grid of 64 a square with install_art.lay (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -33484,6 +33404,22 @@
    ],
    "status": "draft"
   },
+  "wide/toy_counter_h1_blank.png": {
+   "how": "pixellab64",
+   "note": "PixelLab edit_image_pro_flash of the laid drawing, its teddy bears taken off (owner, 2026-12-13: placement points for objects on the toy counter; top_spots.json)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    64
+   ],
+   "source": "raw/toy_counter_lying_blank_v1.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
   "wide/toy_counter_h2.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -33494,6 +33430,22 @@
     65
    ],
    "source": "raw/toy_counter_lying_v2.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/toy_counter_h2_blank.png": {
+   "how": "pixellab64",
+   "note": "PixelLab edit_image_pro_flash of the laid drawing, its teddy bears taken off (owner, 2026-12-13: placement points for objects on the toy counter; top_spots.json)",
+   "per_square": 64,
+   "rise": 1,
+   "size": [
+    128,
+    65
+   ],
+   "source": "raw/toy_counter_lying_blank_v2.png",
    "squares": [
     2,
     1
@@ -33516,6 +33468,22 @@
    ],
    "status": "draft"
   },
+  "wide/toy_counter_v1_blank.png": {
+   "how": "pixellab64",
+   "note": "PixelLab edit_image_pro_flash of the laid drawing, its teddy bears taken off (owner, 2026-12-13: placement points for objects on the toy counter; top_spots.json)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "raw/toy_counter_standing_blank_v1.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
   "wide/toy_counter_v2.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -33526,6 +33494,22 @@
     128
    ],
    "source": "raw/toy_counter_standing_v2.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/toy_counter_v2_blank.png": {
+   "how": "pixellab64",
+   "note": "PixelLab edit_image_pro_flash of the laid drawing, its teddy bears taken off (owner, 2026-12-13: placement points for objects on the toy counter; top_spots.json)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "raw/toy_counter_standing_blank_v2.png",
    "squares": [
     1,
     2
@@ -34147,7 +34131,7 @@
   },
   "wide/vanity_unit_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, redrawn 2026-12-13 (owner, disputed_44), laid on the grid of 64 a square with install_art.lay (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [

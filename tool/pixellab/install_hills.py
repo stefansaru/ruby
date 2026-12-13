@@ -81,6 +81,10 @@ def main():
         if m is None:
             continue
         ground, across, down, n = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)
+        # No decor on the Sledge Hill (owner, 2026-12-13: its snow mounds
+        # could read as the "snow pile" kind); the drafts stay.
+        if ground == 'snow':
+            continue
         image = Image.open(path).convert('RGBA')
         piece = image.crop(image.getchannel('A').getbbox())
         w, h = GRID * across, GRID * down

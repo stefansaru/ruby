@@ -1862,6 +1862,8 @@ progress.
 
 On the morning of 2026-12-06 a window seat on an outer wall was drawn moved until its window's outer edge lay on the wall line's outer edge (owner: "my expectation was that the wall in the object coincides with the wall in the grid"; ruled "Move drawing onto the wall"). Seen on the phone pictures, the couch then stood a window's depth from the wall. Replaced the same day (owner: "not the window must be touching the wall but the couch itself must be touching the wall"; "Spill past the wall"): the couch's back touches the line's inner edge and the window lies over the line and past it (APP-UX-016).
 
+From 2026-12-06 until 2026-12-13 the window seat's own drawn pane lay over the wall line and past it, and the board drew no window of its own on that wall (owner, 2026-12-10: "the seat's own drawn window is enough"). Replaced on 2026-12-13 (owner, the audit's B-12, option B of output/scratch/more75/B-12.png): the pane is cut at the wall line's inner edge and the wall carries the board's window as every other window. The same day the train seats stopped turning each to its nearer wall when two or more share a row of their area: they face each other in turn (B-19 option B), and the Sledge Hill lost its decor snow mounds (they could read as the "snow pile" kind).
+
 ## The English before the review walkthrough (until 2026-12-06)
 
 The owner's answers to the ChatGPT + Gemini reviews (2026-12-06, walkthrough,

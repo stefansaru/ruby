@@ -503,15 +503,28 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
               ? 'În ${term('area', 'zona')} sa nu **${term('others', 'mai era nimeni')}**; nici ${thing.noun.def} nu $wasThere acolo.'
               : 'Dacă numărăm și ${thing.noun.def}, în ${term('area', 'zona')} sa $was exact **$count**.';
         }
-        final who = whoOf(c, mode, sel);
-        // "Nu își împărțea zona cu nicio pisică femelă", "Își împărțea zona
-        // cu exact 2 pisici femele" (owner, 2026-12-13 midday; ChatGPT and
-        // Gemini agreed): "nu mai era" read as "no longer", and "mai" as
-        // if the speaker, a tom too, were one of them. "În zona sa nu mai
-        // era nicio ..." / "mai erau exact ..." until then.
-        return count == 0
-            ? '${term('others', 'Nu își împărțea')} ${term('area', 'zona')} cu **${who.fem ? 'nicio' : 'niciun'}** ${who.one}${who.tail}.'
-            : '${term('others', 'Își împărțea')} ${term('area', 'zona')} cu exact ${counted(count, who.one, who.many)}${who.tail}.';
+        // The owner's words, a Romanian speaker (2026-12-13, overriding the
+        // midday "Își împărțea zona cu ..." that ChatGPT and Gemini had
+        // agreed): "Era în aceeași zonă cu încă o pisică." / "... cu încă 2
+        // motani." / "Nu mai era nicio altă pisică în zona ei." / "Nu mai
+        // era niciun alt motan în zona sa." The cats counted are "motan"
+        // only when every one is a tom, else "pisică": never "pisică
+        // femelă" here. The other modes take the same sentence with their
+        // own nouns. The area is "ei" for a female speaker, "sa" otherwise.
+        final who = cat && sel.gender == Gender.female
+            ? RoWho('pisică', 'pisici', fem: true, tail: whoOf(c, mode, sel).tail)
+            : whoOf(c, mode, sel);
+        final her = s != null && !male ? 'ei' : 'sa';
+        if (count == 0) {
+          final none = who.fem ? 'nicio altă' : 'niciun alt';
+          return '${term('others', 'Nu mai era')} **$none** ${who.one}${who.tail} '
+              'în ${term('area', 'zona')} $her.';
+        }
+        final more = count == 1
+            ? '**${who.fem ? 'o' : 'un'}** ${who.one}'
+            : counted(count, who.one, who.many);
+        return 'Era în aceeași ${term('area', 'zonă')} cu '
+            '${term('others', 'încă')} $more${who.tail}.';
       case OnlyOne(:final CellTest test):
         final only = '**${term('only', 'Doar')}** $el ${phrase(c, test, mode: mode)}';
         final (CellTest inner, bool neg) = bare(test);

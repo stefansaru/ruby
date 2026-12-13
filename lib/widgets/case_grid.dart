@@ -5,9 +5,7 @@ import 'package:flutter/foundation.dart' show ValueListenable, setEquals;
 import 'package:flutter/material.dart';
 
 import '../data/christmas.dart' show floorOf;
-import '../data/settings.dart' show WindowWall, windowSeatKinds;
 import '../engine/model.dart';
-import '../engine/objects.dart';
 import '../engine/session.dart';
 import '../engine/wording.dart' show Mode, NameKind, Wording, findOf, words;
 import '../theme/faces.dart';
@@ -19,7 +17,6 @@ import 'board_ground.dart';
 import 'board_life.dart';
 import 'board_motion.dart';
 import 'board_objects.dart';
-import 'facing.dart';
 import 'glass_math.dart';
 import 'grid_geometry.dart';
 import 'grid_light.dart';
@@ -1012,29 +1009,14 @@ class _GridPainter extends CustomPainter {
       ..save()
       ..clipRect(outer);
     // The window the generator writes into a window seat's wall (GEN-080,
-    // so that the seat counts as a window in a clue) is the one the seat's
-    // own drawing shows: nothing more is drawn there (owner, 2026-12-10,
-    // evening: "the seat's own drawn window is enough").
-    final seatWindows = <(int, Side)>{};
-    for (final group in objectsOf(c)) {
-      if (!windowSeatKinds.contains(c.kinds[c.cells[group.first].kind].name)) {
-        continue;
-      }
-      final side = switch (windowSeatWall(c, group)) {
-        WindowWall.top => Side.north,
-        WindowWall.left => Side.west,
-        WindowWall.right => Side.east,
-        null => null,
-      };
-      if (side == null) continue;
-      for (final i in group) {
-        seatWindows.add((i, side));
-      }
-    }
+    // so that the seat counts as a window in a clue) is drawn as every
+    // other window, the seat's own pane cut at the wall ([BoardObjects];
+    // owner, 2026-12-13, B-12 option B: "the window seat's pane kept inside
+    // the wall, drawn like the other windows"). From 2026-12-10 until then
+    // the seat's own drawn pane stood for it and nothing was drawn there.
     for (final o in c.openings) {
       final x = c.cells[o.cell];
       if (x.grid != gridIndex) continue;
-      if (!o.isDoor && seatWindows.contains((o.cell, o.side))) continue;
       // A car's windows are drawn on its shell (GEN-100).
       if (!o.isDoor && (_station?.inCar(o.cell) ?? false)) continue;
       var (a, b) = _edge(g.rectOf(x.row, x.col), o.side);

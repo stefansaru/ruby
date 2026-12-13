@@ -285,10 +285,24 @@ const Set<String> backedKinds = <String>{
   // drawings are piles seen from the front corner, with no side that
   // reads as a back (docs/Art.md 12.33).
   'bar counter', //
+  // Redrawn standing on 2026-12-13 (owner, the disputed 44: "redraw"; its
+  // fault was no mirror): its mirror along its left edge, turned to the
+  // nearer wall.
+  'vanity unit', //
   // The control console (drawn 2026-12-04, input/new20, its back the
   // locomotive's front window) left every place with the station
   // (GEN-100, 2026-12-12): an engine of two squares has no room for it.
 };
+
+/// The backed one-square kinds that face each other in turn along a row of
+/// their area instead of turning to the nearer wall: the first from the
+/// left its back at the left, the next at the right, and so on, all with
+/// the kind's first drawing; one alone in its row still turns to the nearer
+/// wall (owner, 2026-12-13, on the audit's B-19,
+/// `output/scratch/more75/B-19.png` option B: "the train seats facing each
+/// other in turn (the seat and its mirror)"). A matter of drawing only
+/// (`pairFacing`, `lib/widgets/facing.dart`; `variantsOf`).
+const Set<String> facingPairKinds = <String>{'train seat'};
 
 /// Long objects that only ever lie across, never up and down and never
 /// round a corner (GEN-046 as amended on 2026-12-03). The fence: its

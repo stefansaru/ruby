@@ -44,6 +44,10 @@ const Map<String, Back> drawnBacks = <String, Back>{
   // its stools at the right.
   'wide/bar_counter_v1': Back.left,
   'wide/bar_counter_v2': Back.left,
+  // Redrawn on 2026-12-13 (owner, the disputed 44): standing, its mirror
+  // at the left. Its second standing drawing has no mirror and is drawn as
+  // it is.
+  'wide/vanity_unit_v1': Back.left,
   // Drawn on 2026-12-03 (docs/Art.md 12.27): standing, the window at the
   // left; lying, at the top. A window seat turns its window to the outer
   // wall its place has ([windowSeatFacing], GEN-080), not to the nearer
@@ -51,8 +55,10 @@ const Map<String, Back> drawnBacks = <String, Back>{
   'wide/window_seat_v1': Back.left,
   'wide/window_seat_v2': Back.left,
   'objects/bunk': Back.right,
+  // Both seats have their backrest at the left (looked at on 2026-12-13:
+  // the second was listed at the right, a drawing older than today's).
   'objects/train_seat': Back.left,
-  'objects/train_seat_2': Back.right,
+  'objects/train_seat_2': Back.left,
   'objects/garden_bench': Back.right,
   'objects/garden_bench_2': Back.left,
   // To add once the redrawn standing wardrobes are in assets/art (owner,
@@ -172,8 +178,38 @@ bool mirrorBack(CaseDef c, List<int> group, String drawing) {
   if (back == null) return false;
   final wall = windowSeatOf(c, group)
       ? windowSeatFacing(c, group)
-      : nearerWall(c, group);
+      : pairFacing(c, group) ?? nearerWall(c, group);
   return wall != null && wall != back;
+}
+
+/// Where the back of the one-square object of [c] on the squares [group]
+/// goes when its kind faces its neighbours in turn ([facingPairKinds]):
+/// counting the objects of its kind in its area and its row from the left,
+/// the first's back at the left, the second's at the right, the third's at
+/// the left again, so that each two face each other (owner, 2026-12-13,
+/// B-19 option B). Null for any other object and for one alone in its row,
+/// which turns its back to the nearer wall ([nearerWall]). Pure: no
+/// Flutter.
+Back? pairFacing(CaseDef c, List<int> group) {
+  if (group.length != 1) return null;
+  final x = c.cells[group.first];
+  if (x.kind < 0 || !facingPairKinds.contains(c.kinds[x.kind].name)) {
+    return null;
+  }
+  var before = 0;
+  var all = 0;
+  for (final y in c.cells) {
+    if (y.grid == x.grid &&
+        y.area == x.area &&
+        y.row == x.row &&
+        y.kind == x.kind) {
+      all++;
+      if (y.col < x.col) before++;
+    }
+  }
+  // Alone in its row: it turns to the nearer wall as before.
+  if (all < 2) return null;
+  return before.isEven ? Back.left : Back.right;
 }
 
 /// Whether the object of [c] on the squares [group] is a window seat
@@ -237,7 +273,8 @@ const double longDepth = 0.95;
 /// casement runs from column 1 to column 20 (the seat's outline starts at
 /// 21). [windowSeatShift] lays the end, the couch's back, on the wall line's
 /// inner edge; the window (23 and 20 pixels, about a quarter of a square,
-/// nearly three times the wall line's 0.09) lies over the line and past it.
+/// nearly three times the wall line's 0.09) is cut off there since
+/// 2026-12-13, the wall's own window drawn in its place.
 const Map<String, (int, int)> windowBands = <String, (int, int)>{
   'wide/window_seat_h1': (1, 24),
   'wide/window_seat_h2': (1, 24),
@@ -258,9 +295,11 @@ typedef WindowSeatShift = ({WindowWall wall, double by, double reach});
 /// [group] is moved towards its window wall ([windowSeatWall]): until the
 /// couch's back (the end of its window, [windowBands]) touches the inner
 /// edge of the wall line, which the grid draws [wallShare] of a square
-/// thick and centred on the squares' edge; the whole window then lies over
-/// the wall line and past it, into the room beyond or the margin round the
-/// grid (APP-UX-016; owner, 2026-12-06, of
+/// thick and centred on the squares' edge. The grid cuts the window off
+/// there and draws the wall's own window instead (owner, 2026-12-13, B-12
+/// option B); until then the whole window lay over the wall line and past
+/// it, into the room beyond or the margin round the grid (APP-UX-016;
+/// owner, 2026-12-06, of
 /// `output/round_1206/window_zoom_right.png`: "not the window must be
 /// touching the wall but the couch itself must be touching the wall"; on
 /// the window then too deep for the room, ruled "Spill past the wall").

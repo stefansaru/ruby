@@ -4,10 +4,10 @@ id: bamboo_standing
 variant: v2
 kind: bamboo
 group: object
-shows: "redrawn narrow: 40 px wide, 88 tall, down one column"
+shows: "an upright clump of green bamboo canes with joints and slender leaves, one column wide, two squares tall"
 matches_name: yes
 canvas: 128x128
-object_box: 40x88
+object_box: 45x128
 squares: "2"
 orientation: standing
 front_on: yes
@@ -22,15 +22,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["thin green and yellow-green canes", "sparse leaves"]
+contains: ["upright bamboo canes", "slender leaves", "shoots at the foot"]
 contains_other_kinds: []
-issues: []
+issues: ["the tallest cane cut flat at the top of the canvas (check: edge)"]
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/bamboo_raft.png): Bamboo looks like a raft. Please remake this to show the bamboo bush; redrawn"
 ---
 
-A looser clump of thin bamboo canes, nothing under it. Seen parts: thin green and yellow-green canes, sparse leaves.
+An upright clump of bamboo, canes standing up with their joints and leaves, the clump narrow enough for one column and as tall as its two squares.
 
-Fix round 4 (2026-12-12, edit list): the grass and soil patch removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/bamboo_standing_v2_r4.png.
-
-Redraw round 6 (2026-12-12, narrow): the old picture was wider than its one column (docs/Art.md 13); this one is 40 px wide and 88 tall (Pro Flash object 64x128), prompt as before plus "narrow: exactly one board column wide, at most 60 px wide, running from the top of the picture to the bottom, lying on the floor, not upright, not wider than one column". The old picture is replaced/bamboo_standing_v2_r6.png.
+Redrawn 2026-12-13 (owner, input/bamboo_raft.png: "Bamboo looks like a raft. Please remake this to show the bamboo bush") with create_object_pro_flash 64 x 176 (a crop of the lying bamboo as style image); v1 mirrored, a lighter yellow-green. The raft-like draft (canes lying side by side) is replaced/bamboo_standing_v2_r9.png.

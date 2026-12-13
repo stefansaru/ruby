@@ -24,6 +24,7 @@ import 'case_grid.dart' show GridGeometry, drawnDepth;
 import 'facing.dart';
 import 'grid_light.dart';
 import 'ski_lift_paint.dart';
+import 'top_spots.dart' show spotFor;
 
 /// How large the top of a blank table is drawn, as a share of a square,
 /// when its drawing is not on the art grid (a canvas other than 32 wide:
@@ -449,6 +450,11 @@ class BoardObjects {
     // kind's own tops (a till, a bell, a screen: [kindTops]; the owner's
     // "its till is a top, one per counter" of the first audit's B-15).
     bool laid(ui.Image t) => out.any(((ui.Image, Rect) o) => o.$1 == t);
+    // The drawing's own top spots, where it has them (owner, 2026-12-13:
+    // "placement points for additional objects on these counters"): each
+    // part's top stands on the one nearest its middle, never two on one.
+    final spots = art?.topSpots(image);
+    final taken = <Offset>{};
     final n = tops.length;
     for (var i = 0; i < n; i++) {
       final part = along
@@ -469,7 +475,19 @@ class BoardObjects {
         on(part.left, part.top),
         on(part.right, part.bottom),
       );
-      final foot = on(part.center.dx, part.top + part.height * 0.8);
+      final spot = spots == null
+          ? null
+          : spotFor(
+              spots,
+              along ? part.left : part.top,
+              along ? part.right : part.bottom,
+              alongX: along,
+              taken: taken,
+            );
+      if (spot != null) taken.add(spot);
+      final foot = spot != null
+          ? on(spot.dx, spot.dy)
+          : on(part.center.dx, part.top + part.height * 0.8);
       // A top [t] at [side]: laid on the face, stepped down towards its
       // front edge (never past it) out of a name's box and below the top
       // of the table's squares, then aside along its part out of a name's
@@ -848,28 +866,38 @@ class BoardObjects {
       );
     }
     // A window seat laid onto its wall (APP-UX-016, owner 2026-12-06):
-    // moved until the couch's back touches the wall line, its window drawn
-    // over the line and past it ("Spill past the wall").
+    // moved until the couch's back touches the wall line. Its own pane is
+    // cut at the wall line's inner edge, and the wall carries the board's
+    // window there, as every other window ([CaseGrid]; owner, 2026-12-13,
+    // on the audit's B-12, `output/scratch/more75/B-12.png` option B: "the
+    // window seat's pane kept inside the wall, drawn like the other
+    // windows"). Until then the pane was drawn over the line and past it
+    // ("Spill past the wall", 2026-12-06; docs/History.md).
     final onWall = windowSeatShift(c, group, long.name, wallShare);
+    var clip = own;
     if (onWall != null) {
       final by = onWall.by * cell;
-      final reach = onWall.reach * cell;
-      final (Offset move, Rect strip) = switch (onWall.wall) {
+      final half = wallShare * cell / 2;
+      final (Offset move, Rect wallBand) = switch (onWall.wall) {
         WindowWall.top => (
           Offset(0, -by),
-          Rect.fromLTRB(box.left, box.top - reach, box.right, box.top),
+          Rect.fromLTRB(box.left, box.top, box.right, box.top + half),
         ),
         WindowWall.left => (
           Offset(-by, 0),
-          Rect.fromLTRB(box.left - reach, box.top, box.left, box.bottom),
+          Rect.fromLTRB(box.left, box.top, box.left + half, box.bottom),
         ),
         WindowWall.right => (
           Offset(by, 0),
-          Rect.fromLTRB(box.right, box.top, box.right + reach, box.bottom),
+          Rect.fromLTRB(box.right - half, box.top, box.right, box.bottom),
         ),
       };
       centre += move;
-      own.addRect(strip);
+      clip = Path.combine(
+        PathOperation.difference,
+        own,
+        Path()..addRect(wallBand),
+      );
     }
     final shown = long.turns.isOdd ? Size(size.height, size.width) : size;
     return ObjectLayout(
@@ -884,7 +912,7 @@ class BoardObjects {
       turns: long.turns,
       flipX: long.flipX,
       flipY: long.flipY,
-      clip: own,
+      clip: clip,
       group: group,
       kind: name,
       tops: blank == null || top == null

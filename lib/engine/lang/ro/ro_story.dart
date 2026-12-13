@@ -66,10 +66,12 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
       // input/solved_a_hatch.png: as the statements say it).
       final n = objectNoun(c, at.kind);
       final one = onlyOne(c, at.kind);
-      final g = roBehindGenitives[c.kinds[at.kind].name];
-      on = roBehind(c, at.kind)
-          ? ', $prep ${one ? g!.$2 : '${n.fem ? 'unei' : 'unui'} ${g!.$1}'}'
-          : ', $prep ${one ? theObject(n) : roAn(n)}';
+      // The find lies "pe tejghea", never "în spatele" (owner,
+      // 2026-12-13, input/solved_on_counter.png: that is a person's,
+      // GEN-099).
+      on =
+          ', ${roBehind(c, at.kind) ? 'pe' : prep} '
+          '${one ? theObject(n) : roAn(n)}';
     }
     return '**$taker** ${t.did} ${t.noun.def} ${inAreaPlain(c, at.area)}$on.';
   }

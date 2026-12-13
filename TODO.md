@@ -2400,7 +2400,17 @@ in docs/History.md). Every item named here says what is left.
   kind); fences and railings keep square corners; the three disputed audit findings (A-10 two rug
   drawings on one board, B-12 a window pane past the wall, B-19 the train seats): pictures of the
   options, then ask again; the 44 disputed minor faults: a review page with a tick per item.
+  - [x] **Done 2026-12-13 (worktree agent):** no decor on the Sledge Hill: `decorHillAreas`
+    and the snow drawings out of `board_decor.dart` and assets (drafts kept in
+    `sprites/pixellab/decor/`, `install_hills.py` skips them); `rulings_1213_test`. Pictures in
+    output/scratch/more78.
 - Owner 2026-12-13, on the disputed three (output/scratch/more75): A-10 keep two rug drawings on one board; B-12 the window seat's pane kept inside the wall, drawn like the other windows; B-19 the train seats facing each other in turn (the seat and its mirror).
+  - [x] **Done 2026-12-13 (worktree agent):** B-12 option B: the window seat's own pane cut at
+    the wall line's inner edge, the wall's window drawn as every other window (`BoardObjects`,
+    `CaseGrid._openings`). B-19 option B: the train seats face each other in turn along a row of
+    their carriage, one drawing and its mirror (`facingPairKinds`, `pairFacing`, `variantsOf`;
+    `train_seat_2`'s back corrected to the left). `test/widgets/rulings_1213_test.dart`;
+    output/scratch/more78.
 - Owner 2026-12-13, the 44 disputed minor faults (review page disputed_44.html): 34 leave, 3 no
   choice (rock_pool_lying_v2, door_side_log_v1, train_nose_n_vintage_v2: left), 7 redraw:
   - ski_lift_v1/v2: "make this object bigger, like two squares tall, show the cable. In the ski
@@ -2418,6 +2428,17 @@ in docs/History.md). Every item named here says what is left.
     on it"; toy_counter: "should define placement points for additional objects on these
     counters" (tops placement points per counter drawing, like the perch points);
     door_side_log_v1: "i don't understand the problem, please show me a visual on the problem".
+  - [x] **Done 2026-12-13 (worktree agent):** bar_counter_standing_v2 redrawn with three taps
+    (edit_image_pro_flash) and installed as `wide/bar_counter_v2`; vanity_unit_standing_v1
+    redrawn with its mirror along the left edge (pro flash 64 x 128) as `wide/vanity_unit_v1`, the
+    vanity unit backed (the mirror to the nearer wall); the old drafts in `replaced/` (`_r9`).
+    train_nose_n_vintage_v1 kept in `sprites/pixellab/raw` for later use; the 2-wide noses (128 x
+    64) are only on the walls branch `bravo-borders`, so main keeps its noses until it is merged
+    (skipped). The toy counter's placement points: `assets/art/top_spots.json`
+    (`tool/make_top_spots.py`), points where tops stand on all 86 blank counter and table
+    drawings, used by the tops placement (`lib/widgets/top_spots.dart`); the toy counter drawn
+    blank (its bears taken off by PixelLab) with its teddies as its own tops
+    (`tops/teddy_bear`, `_2`). `test/widgets/top_spots_test.dart`. PixelLab 48 generations.
 - Owner 2026-12-13, on the options (output/scratch/more76): the stone floor stays plain stone with
   no joints (D; the square-tile drafts v2/v3 dropped); the log door draft stays unused; counter
   names keep coming from the kind (its tops match it). The ski resort, concept C: pylons as
@@ -2472,3 +2493,32 @@ in docs/History.md). Every item named here says what is left.
     code; ten languages (agent drafts: TODO 142); art drafts through the pipeline (35
     generations) awaiting the owner's review; 98 Ski Slope cases made again. Pictures
     output/scratch/more77/. DoneLog.
+- Owner 2026-12-13 (a Romanian speaker, relayed by the coordinator): the Romanian count of the
+  others in Cats becomes "Era în aceeași zonă cu încă o pisică." / "... cu încă un motan.";
+  several "Era în aceeași zonă cu încă 2 pisici." / "... cu încă 2 motani."; none "Nu mai era
+  nicio altă pisică în zona ei." / "Nu mai era niciun alt motan în zona sa."; motan/motani only
+  when every cat counted is male, else pisică/pisici; no "pisică femelă" there.
+  - [x] **Done 2026-12-13 (worktree agent):** in every count of the others by sex or look
+    (`ro_statements.dart`, `Others`), the other stories with their own nouns; "zona ei" for a
+    female speaker, "zona sa" otherwise; Translation.md; `test/lang/midday_rewordings_test.dart`.
+- Owner 2026-12-13 (input/solved_on_counter.png): the solved line said "Dan found the painting
+  behind the checkout counter"; the find lies ON a staff counter. (Later the same day the owner
+  dropped "behind the counter" altogether; another agent does that rule change.)
+  - [x] **Done 2026-12-13 (worktree agent), harmless with the later ruling:** the solved line
+    says "on" (auf, sur, sobre, su, na, no/em, pe) for a find on a staff counter in every
+    language (`*_story.dart`, `solvedLine`); `test/lang/find_on_counter_test.dart`.
+- Owner 2026-12-13 (input/reflection_grass.png, a campsite lake): "Floating object reflection
+  should not appear on the grass, or non water area underneath".
+  - [x] **Done 2026-12-13 (worktree agent), main's part:** in main every reflection is already
+    clipped to the water squares (`paintReflection` with the water path); a painter test, a float
+    on the water square above a land square (`test/widgets/reflection_clip_test.dart`). The
+    screenshot's shore fringe (land spilled over the water) is the walls branch `bravo-borders`
+    (`border_paint.dart`, R1 soft edges): there the reflection clip must also leave out the
+    fringe's path. Not on main; to do on that branch.
+- Owner 2026-12-13 (input/bamboo_raft.png, a park): "Bamboo looks like a raft. Please remake this
+  to show the bamboo bush".
+  - [x] **Done 2026-12-13 (worktree agent):** the standing bamboo (`wide/bamboo_v1`, `_v2`)
+    redrawn as an upright clump of canes with leaves, one column wide, two squares tall with a
+    rise of 2 (PixelLab pro flash 64 x 176, the lying bamboo as style; v2 its mirror in a lighter
+    green); the lying ones were already upright clumps and stay. Old drafts in `replaced/*_r9`.
+    Pictures in output/scratch/more78.
