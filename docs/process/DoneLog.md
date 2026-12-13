@@ -3442,3 +3442,19 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
 - **The beach's place top** redrawn legible (PixelLab, 30 generations, composed).
 - **The book page** lists every printed case until a filter is set (owner's answer; APP-UX-041).
 - Before and after: output/scratch/more69/ (before/, after/, banner/, perches/, floors/, dune/).
+
+## Floats out of step, the surfboard a seat, on the Sand (2026-12-13, worktree agent)
+
+- **Bobbing** (owner, 09:11 and the same morning: "Objects in the water should not bob
+  synchronous"): every float on water bobs on its own pace (0.8 to 1.2 of 2.4 s) and phase,
+  seeded by its first square (`bobPeriodOf`, `floatBob`); the surfboard and the beach ball joined
+  `floatKinds`; a head on a float, and its reflection, rides with that float only. Reduced motion
+  stops both. Two tests in `test/widgets/board_life_test.dart`.
+- **The surfboard holds a person** (owner, 09:14): `sit: true` (the air mattress and the swim ring
+  already were); its card says "People can be on it."; docs/Settings.md. Packs made again: 77
+  Detective beach cases changed (8 of them book cases), Cats and Christmas none; the book cases
+  rebuilt from the packs (no freeze since 2026-12-11, GEN-085; no test pinned frozen cases).
+- **Prepositions** (owner, 09:30): English "on the Sand", "on the Forecourt", "at the Market";
+  German "auf dem Sand" ("im Sand" read as buried); the other languages already read as on it.
+- Pictures: output/scratch/more70/ (tutorial-098, Carl on the surfboard on the Sea, still and
+  twelve alive frames; `surfboard_rider_up_level_down.png`).
