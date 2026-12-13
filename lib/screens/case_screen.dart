@@ -23,6 +23,7 @@ import '../services/sounds.dart';
 import '../theme/mode_look.dart';
 import '../widgets/art.dart';
 import '../widgets/case_grid.dart';
+import '../widgets/grid_headroom.dart';
 import '../widgets/pixel_undo.dart';
 import '../widgets/side_bar.dart';
 import '../widgets/spotlight.dart';
@@ -444,6 +445,13 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     Progress.gridNumbers.addListener(_retold);
     Progress.language.addListener(_respoken);
     if (keeper?.resume(session) ?? false) _showSelected();
+    final text = lesson == null ? widget.pack[widget.index] : null;
+    Recent.noteOpened(
+      () => mounted && text != null ? (c, text, mode) : null,
+      book: widget.book?.code,
+      tier: widget.random?.tier,
+      then: (RecentCase p) => _played = p,
+    );
     if (walkSteps.isNotEmpty) {
       step = 0;
       _enterStep();
@@ -1061,7 +1069,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     keeper?.keep(session);
   }
 
-  /// This case in the Recent list, once a piece was placed (APP-UX-042).
+  /// This case in the Recent list, once opened (APP-UX-042).
   RecentCase? _played;
 
   void _placeOrLift(int cell) {
@@ -1105,16 +1113,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         case TapOutcome.placed:
           // Whatever was placed, the hint was about the board before.
           _endWalk();
-          // Played: first in the Recent door's list (APP-UX-042).
-          if (lesson == null) {
-            _played ??= Recent.note(
-              c,
-              widget.pack[widget.index],
-              mode,
-              book: widget.book?.code,
-              tier: widget.random?.tier,
-            );
-          }
           // The piece pulses; on its square the list then shows the
           // next person. On a wrong square the selection stays where it
           // is and nothing scrolls: the player looks at the piece that
@@ -1329,51 +1327,55 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                       words.name(NameKind.grid, c.grids[g].label),
                       style: Theme.of(context).textTheme.labelLarge,
                     ),
-                  // Flexible: the grid also shrinks to the height it is
-                  // given, so a wide or short screen never clips its rows.
+                  // Flexible: it shrinks to fit, so no row is clipped.
                   Flexible(
-                    child: KeyedSubtree(
-                      key: gridKeys[g],
-                      // The drag of X mode round the grid (APP-GAM-017).
-                      child: XDrag(
-                        key: ValueKey<String>('x-drag-$g'),
-                        grid: c.grids[g],
-                        on: xMode && _step == null,
-                        numbers: numbers,
-                        onStart: _startStroke,
-                        onMove: _strokeCell,
-                        onEnd: _endStroke,
-                        child: CaseGrid(
-                          key: ValueKey<String>('grid-$g'),
-                          session: session,
-                          gridIndex: g,
-                          onTapCell: _tapCell,
-                          onLongPressCell: _noteCell,
-                          onLongPressMoveCell: _strokeCell,
-                          onLongPressEnd: _endStroke,
-                          onTapAreaName: _tapAreaName,
-                          mode: mode,
-                          heads: Progress.heads.value,
+                    child: GridHeadroom.forCase(
+                      c,
+                      g,
+                      numbers: numbers,
+                      child: KeyedSubtree(
+                        key: gridKeys[g],
+                        // The drag of X mode round the grid (APP-GAM-017).
+                        child: XDrag(
+                          key: ValueKey<String>('x-drag-$g'),
+                          grid: c.grids[g],
+                          on: xMode && _step == null,
                           numbers: numbers,
-                          marks: marks,
-                          pulse: pulse,
-                          glass: glassAt,
-                          glassPop: motion.glassSize,
-                          glassArrive: motion.glassArriving,
-                          arriveFrom: arriveFrom,
-                          target: found,
-                          targetPulse: motion.targetPulse,
-                          steady: steady,
-                          placed: placed,
-                          placedPulses: placedPulses,
-                          placedPulse: placedPulse,
-                          boardIn: motion.boardIn,
-                          celebrate: motion.celebrate,
-                          life: motion.life,
-                          onTapCritter: () => Sounds.play(Sfx.critter),
-                          joined: !share
-                              ? null
-                              : (g == 0 ? Side.east : Side.west),
+                          onStart: _startStroke,
+                          onMove: _strokeCell,
+                          onEnd: _endStroke,
+                          child: CaseGrid(
+                            key: ValueKey<String>('grid-$g'),
+                            session: session,
+                            gridIndex: g,
+                            onTapCell: _tapCell,
+                            onLongPressCell: _noteCell,
+                            onLongPressMoveCell: _strokeCell,
+                            onLongPressEnd: _endStroke,
+                            onTapAreaName: _tapAreaName,
+                            mode: mode,
+                            heads: Progress.heads.value,
+                            numbers: numbers,
+                            marks: marks,
+                            pulse: pulse,
+                            glass: glassAt,
+                            glassPop: motion.glassSize,
+                            glassArrive: motion.glassArriving,
+                            arriveFrom: arriveFrom,
+                            target: found,
+                            targetPulse: motion.targetPulse,
+                            steady: steady,
+                            placed: placed,
+                            placedPulses: placedPulses,
+                            placedPulse: placedPulse,
+                            boardIn: motion.boardIn,
+                            celebrate: motion.celebrate,
+                            life: motion.life,
+                            onTapCritter: () => Sounds.play(Sfx.critter),
+                            joined: !share
+                                ? null
+                                : (g == 0 ? Side.east : Side.west),
+                          ),
                         ),
                       ),
                     ),

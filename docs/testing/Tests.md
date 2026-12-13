@@ -781,6 +781,8 @@ file says of itself in its first comment is the authority.
 | `test/widgets/object_use_test.dart` (2026-12-05) | An object's card from a case says who can be on it in this mode only | APP-UX-028 |
 | `test/widgets/period_art_test.dart` (2026-12-11) | A folder per period overrides the shared drawing; every place has a period | APP-AST-006 |
 | `test/widgets/raft_art_test.dart` (2026-12-12) | The raft is a raft of logs, never the pedal boat | (art check) |
-| `test/widgets/station_board_test.dart` (2026-12-12) | On a station a tall thing rises only where it may; the Engine's name off its nose | (GEN-100 in prose) |
+| `test/widgets/station_board_test.dart` (2026-12-12) | On a station a tall thing is drawn whole at its size (since 2026-12-13; before, it rose only where it might); the Engine's name off its nose | (GEN-100 in prose) |
 | `test/widgets/train_nose_art_test.dart` (2026-12-13) | The nose heading east is the west one mirrored | (art check) |
-| `test/widgets/wall_order_test.dart` (2026-12-12) | The walls across drawn among the objects; a long thing under its room's top wall | APP-UX-038 (cited since 2026-12-13) |
+| `test/widgets/wall_order_test.dart` (2026-12-12) | The walls across drawn among the objects; since 2026-12-13 a drawing at a room's top whole, over its wall and the square above | APP-UX-038 (cited since 2026-12-13) |
+| `test/widgets/tall_top_row_test.dart` (2026-12-13) | A tall drawing of row 1 rises whole over the top edge; the room left above the grid; a corner object over its inner square | (docs/ArtStyle.md 9) |
+| `test/widgets/perches_test.dart` (2026-12-13) | The perches read; every drawing and point of the file is real; a landing equals a perch of its object, inside the board; no perch, no landing | (docs/features/BoardLife.md 15) |

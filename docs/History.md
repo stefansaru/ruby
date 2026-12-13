@@ -2403,3 +2403,27 @@ Romanian `aSuspect`, `BarTitle` (`lib/widgets/bar_title.dart`; no case has a tit
 2026-12-11), `StationWay` (`gen_station.dart`), `indoorAreas` (`grid_light.dart`) and the
 empty `catAwaitedFloorOfArea` (`cats.dart`). The case text still reads the old keyword
 `victim` beside `silent` (`case_text.dart`): many test cases are written with it.
+
+## Recent counted a case once a piece was placed (2026-12-12 to 2026-12-13)
+
+From 2026-12-12 a case entered the Recent door's list only once a piece was put on its board,
+so that a case only looked at would not push a played one out (the agent's choice). On
+2026-12-13 the owner ruled on the phone: "opening a map should push it to the last played
+queue": a case counts when it is opened (APP-UX-042).
+
+## Where a tall thing might not rise, and the corner's inner square (2026-12-02 to 2026-12-13)
+
+From the board review of 2026-12-12 a tall thing did not rise past the grid's top edge into the
+column numbers, over a square the grid lacks, over an object standing above it or into a
+station car from outside it: a one-square one was drawn smaller on its own square (`mayRise`,
+`shrunkPixel`), a longer one cut at its squares' top. From the gameplay audit of the same day
+(A-09, A-03) a rise over the wall at the top of its room stopped at the wall's far edge, and
+under the wall where a standing object of the other room stood beyond it (`riseOverWall`,
+`wallKeptClear`); from the second audit of 2026-12-13 a long thing kept every wall of its top
+row so. Why then: street lamps in the column numbers (Easy 127), the Hotel's piano half a
+square into the Lobby, the Hall's wardrobe reading as one cabinet with the Kitchen's worktop.
+From 2026-12-02 an object round a corner was clipped to its own three squares (a towel on the
+inner square). On 2026-12-13 the owner ruled on the phone: "The tall objects on the top row
+shouldn't be cut at the top of the border", "draw them as they are overlapping the top part on
+top of the column numbers", and "The corner object should be drawn on top of the square from
+row 2 col 5": every drawing is whole (docs/ArtStyle.md 9).

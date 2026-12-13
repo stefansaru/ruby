@@ -128,7 +128,8 @@ void main() {
         }
       }
     }
-    // The beach's dune no longer has a cactus: no strong green in it.
+    // The beach's dune no longer has a cactus: no strong green in it (its
+    // beach grass, since 2026-12-13, is olive).
     for (final name in <String>['dune', 'dune_2']) {
       final im = art.drawing('objects/$name')!;
       final bytes = (await tester.runAsync(

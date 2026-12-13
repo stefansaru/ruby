@@ -562,7 +562,7 @@ Clear. "Hide grids" off: each row shows its board, 80 px, solved once solved (`C
 also the Book page's map). The Book page has the same icon and sheet with Book, Edition,
 Difficulty and Location; with a filter on and nothing typed it lists the printed cases it
 lets through as its cards. The main page's first door is "Recent": the last 200 cases played
-(a piece placed) in any mode, lessons left out, newest first, each with its name, mode and
+(opened, since 2026-12-13; before, a piece placed) in any mode, lessons left out, newest first, each with its name, mode and
 place and its find once solved, opening the case in its mode. Two places of one name (the
 detectives' and the cats' farm) are one chip. Seen on the emulator in English, Romanian and
 Polish, upright and on its side (`output/scratch/more64/`); on no phone.

@@ -10,6 +10,7 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/tier.dart';
 import 'package:ruby/engine/wording.dart';
+import 'package:ruby/lessons/telling.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/book_screen.dart';
 import 'package:ruby/screens/case_screen.dart';
@@ -363,7 +364,8 @@ void main() {
     });
 
     testWidgets('APP-UX-041 a filter that lets nothing through says so; Clear '
-        'brings back the page as it was', (tester) async {
+        'brings back the whole list (owner, 2026-12-13: every case until a '
+        'filter is set)', (tester) async {
       ListFilters.setBookFilter(
         const BookFilter(books: <int>{1}, places: <String>{'nowhere'}),
       );
@@ -377,7 +379,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(ListFilters.book.value, BookFilter.none);
       expect(noMatch, findsNothing);
-      expect(find.byType(BookCaseCard), findsNothing);
+      // No filter, nothing typed: every printed case, the first on show.
+      expect(find.byType(BookCaseCard), findsWidgets);
+      final list = tester.widget<ListView>(
+        find.byKey(const ValueKey<String>('book-scroll')),
+      );
+      expect(
+        (list.childrenDelegate as SliverChildBuilderDelegate).childCount,
+        1 + BookCases.printed.length,
+      );
     });
   });
 
@@ -439,13 +449,13 @@ void main() {
       expect(find.text(words.recentEmpty), findsOneWidget);
     });
 
-    testWidgets('APP-UX-042 a case counts once a piece is placed; its row says '
-        'its name, mode and place, newest first, and opens it in its mode', (
-      tester,
-    ) async {
+    testWidgets('APP-UX-042 a case counts once it is opened (owner, '
+        '2026-12-13); its row says its name, mode and place, newest first, '
+        'and opens it in its mode; a lesson is not listed', (tester) async {
       tallPhone(tester);
       Future<void> playOne(Mode mode, List<String> pack, int index) async {
         Progress.setMode(mode);
+        final before = Recent.cases.value.length;
         await tester.pumpWidget(
           MaterialApp(
             // A new screen for each case, not the last one's state.
@@ -454,21 +464,9 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        final before = Recent.cases.value.length;
         final c = parseCase(pack[index]);
-        // Opened alone, not played.
-        expect(Recent.cases.value.length, before);
-        // The selected person put on the square of the solution of each
-        // person in turn, until one is taken (an object may refuse a cat).
-        for (final cell in c.solution!) {
-          if (Recent.cases.value.length > before) break;
-          final x = c.cells[cell];
-          final grid = find.byKey(ValueKey<String>('grid-${x.grid}'));
-          final box = tester.getRect(grid);
-          final g = GridGeometry(c.grids[x.grid], box.size);
-          await tester.tapAt(box.topLeft + g.rectOf(x.row, x.col).center);
-          await tester.pumpAndSettle();
-        }
+        // Opened alone, no piece placed: listed, first.
+        expect(Recent.cases.value.length, before + 1);
         expect(Recent.cases.value.first.id, c.id);
         expect(Recent.cases.value.first.mode, mode);
       }
@@ -480,6 +478,19 @@ void main() {
         <Mode>[for (final c in Recent.cases.value) c.mode],
         <Mode>[Mode.christmas, Mode.cat, Mode.detective],
       );
+      // A lesson opened is not listed.
+      Progress.setMode(Mode.detective);
+      await tester.pumpWidget(
+        MaterialApp(
+          key: const ValueKey<String>('lesson'),
+          home: CaseScreen.lesson(
+            lessons: lessonsFor(Mode.detective),
+            index: 0,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(Recent.cases.value.length, 3);
       await tester.pumpWidget(const MaterialApp(home: RecentScreen()));
       await tester.pumpAndSettle();
       final cat = Recent.cases.value[1];
