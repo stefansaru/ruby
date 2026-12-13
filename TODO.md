@@ -2228,3 +2228,9 @@ in docs/History.md). Every item named here says what is left.
   filtered; matching PixelLab side-on train noses for east/west; the lessons' back arrow enabled
   with a "Leave the lesson?" prompt (new copy, to propose in every language). Still to ask: Q4 two
   teapots on one counter, Q6 counter second style, Q7 area tab faint over a head; the walls.
+- Owner 2026-12-13 09:04 (input/morning_corner_beachtop.png, a beach case): "The corner object
+  should be drawn on top of the square from row 2 col 5": the corner sofa/bench (an L over rows 1-2,
+  columns 5-6) is cut where its drawing reaches the empty inner square (row 2, column 5): an L
+  object's drawing is drawn whole, over the floor of that square. "The design at the top with a
+  beach, above the menu icons, is hardly legible. Please regenerate it": the beach's place banner
+  redrawn, legible at the bar's size.
