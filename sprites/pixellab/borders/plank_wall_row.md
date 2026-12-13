@@ -21,4 +21,4 @@ status: draft
 sources: "prompt: material; seen: shows, issues; code: assembly and seams"
 ---
 
-The weathered weatherboard planks wall class of docs/drafts/Borders.md, piece `wall_row`. wall along a row, drawn solid (the view makes the face see-through); its top 4 px are the cap. Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).
+The weathered weatherboard planks wall class of docs/Borders.md, piece `wall_row`. wall along a row, drawn solid (the view makes the face see-through); its top 4 px are the cap. Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).

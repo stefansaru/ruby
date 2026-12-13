@@ -21,4 +21,4 @@ status: draft
 sources: "prompt: material; seen: shows, issues; code: assembly and seams"
 ---
 
-The weathered weatherboard planks wall class of docs/drafts/Borders.md, piece `cap_col`. the wall's cap along a column, seen from above: the row's top band turned a quarter (lit edge left). Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).
+The weathered weatherboard planks wall class of docs/Borders.md, piece `cap_col`. the wall's cap along a column, seen from above: the row's top band turned a quarter (lit edge left). Light from the upper left, no dark outline (segmentation mode). Seams checked 4 long with Pillow (raw/seam_walls.png, raw/seam_strips_a.png, raw/seam_strips_b.png).

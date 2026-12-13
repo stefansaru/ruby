@@ -18,4 +18,4 @@ status: draft
 sources: "prompt: material; seen: shows, issues; code: crop and seams"
 ---
 
-The slatted snow fence strip of docs/drafts/Borders.md 5.2, piece `corner`: a corner where a run going right meets a run going down, as drawn. Transparent background, bold dark outline, light from the upper left.
+The slatted snow fence strip of docs/Borders.md 5.2, piece `corner`: a corner where a run going right meets a run going down, as drawn. Transparent background, bold dark outline, light from the upper left.
