@@ -701,3 +701,34 @@ the grid." Asked whether every area or rooms only, he chose rooms only (TODO.md,
   square's bottom (a question for the owner).
 - Pictures: `output/scratch/more79/` (`r2/*_before_vs_after.png`, the boards of the owner's
   screenshots, the pond (`18_pond`) and the train (`19_train_inside`); `sheet_<mode>_<n>.png` and `pairs/`, every place, before this round and after).
+
+## 11. Round 6 (the walls build r4): walls on their lines, the stations' walls solid, toothed land edges (2026-12-13, as built)
+
+The owner on the pictures of round 5 (`output/scratch/more79/r2`, TODO.md "on walls round 3").
+
+- **Every wall across centred on its line** ("the farm wall at row 4 belongs on the line between
+  rows 3 and 4, overlapping row 3 a little ... not hanging inside the lower room"): an outer face
+  stands 15 of its 29 art pixels above the line (`outerAboveArt`), over the floor of the square
+  above, the rest in its room; the lip 9 of its 18 each side (`lipAboveArt`); the inner wall was
+  already centred. *Exceptions:* on the board's edge a wall stays inside its room (no row beyond),
+  and against a train car it stays inside too, so the car's shell is kept as it is
+  (`_standsInside`). The order rules hold: a wall across is drawn after the objects of the row
+  above (over their feet, R3) and before those of the row below; heads over all. *Choice:* the low
+  edges (fences, hedges, yard walls, kerbs) keep their owner's side: their rounded corners join a
+  row strip and a column strip on one side of the lines.
+- **The stations' walls** ("I wanted to see a wall like the one on the bottom of row 5, between rows
+  4 and 5"): the dressed stone's walls across, between a platform and a room and between two
+  rooms, are drawn solid as the lip (`solidAcrossMaterial`), centred, their foot a step darker
+  with a two-pixel shadow; the walls down the board were already solid caps; the cars untouched.
+- **Toothed land edges** ("use the old sawtooth edge (as the pond had) for the connection lines
+  between land areas"): a fringe between two land grounds is the upper ground's band 3 to 8 art
+  pixels deep, a pixel up or down at each step (the shore's look until round 5); the water keeps
+  its soft drifting curves.
+- **The engine's floor opaque**: the sleepers beside a car's shell are clipped to the car's band,
+  not each square's, so none show down the middle of a car two squares wide
+  (`StationPainter.paintTrack`).
+- **The ladybird** walked backwards: its drawings (and the rat's) face left; `Critter.drawnLeft`
+  mirrors them by heading, and a startled one runs off the way it faces.
+- **Grid numbers** under the grid and on its left only (APP-UX-010), the margins kept.
+- Pictures: `output/scratch/more80/r2/*_before_vs_after.png` (farm, train, pond, forest, camp,
+  beach, train inside).

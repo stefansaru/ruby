@@ -3648,3 +3648,18 @@ first (Art.md: the borders section is now 21).
   curves, drift and corners); `train_inside_test` (the seat over the rim, the lamp over the
   numbers). Pictures:
   output/scratch/more79/. APK: output/apk/walls_branch_r3.apk.
+
+## Walls round 6 (the walls build r4), 2026-12-13, worktree agent, branch `bravo-borders`
+
+Main merged first (the ski resort, the batch of rulings, top spots; the branch's engine-window
+requirement renumbered GEN-104, main's GEN-103 being the ski lift; the window seat's window now
+drawn in its wall as main ruled, B-12 B; packs made again).
+
+- Every wall across centred on its line (outer face 15/29 above, lip 9/18), not on the edge or
+  against a car; the stations' stone walls across solid as the lip with a foot shadow; land/land
+  fringes toothed 3 to 8 px again; no rails down the middle of a car (the engine's floor opaque);
+  the ladybird and the rat face the way they walk (`drawnLeft`). docs/Borders.md 11.
+- Grid numbers under the grid and on its left only, the margins kept (APP-UX-010, its own commit).
+- Tests: `border_paint_test` (the walls straddle their lines), `critters_test` (every walker faces
+  its way), `ink_test`, `tabs_test`. Pictures output/scratch/more80/r2/. APK:
+  output/apk/walls_branch_r4.apk.

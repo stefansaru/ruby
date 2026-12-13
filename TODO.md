@@ -2642,3 +2642,19 @@ in docs/History.md). Every item named here says what is left.
   as that wall); (5) the Lawn/Path and Path/Playground edges look weird: use the old sawtooth edge
   (as the pond had) for the connection lines between land areas such as lawn/path and
   path/playground. "please install the latest on my phone".
+  - [x] **Done 2026-12-13 (worktree agent), on branch `bravo-borders` (not merged;
+    output/apk/walls_branch_r4.apk):** (1) every tall wall across centred on its line (an outer
+    face 15 of its 29 art px above it, a lip 9 of 18), except on the board's edge and against a
+    car's shell (kept as it is); low edges (fences, bush lines, yard walls) left on their owner's
+    side, a choice; (2) the ladybird and the rat (both drawn facing left) mirrored by heading, every
+    walker checked (the scarab left: it pushes its ball ahead, walking backwards as dung beetles
+    do); (3) no rails between a car's two squares (the engine has no runner to hide them); (4) the
+    stations' stone walls across drawn solid as the lip, centred, with a foot shadow; (5) land/land
+    edges the toothed band of 3 to 8 px again, the water's curves kept. Main merged first (the
+    engine's window renumbered GEN-104; the window seat's window drawn in its wall, B-12 B).
+    docs/Borders.md 11; pictures output/scratch/more80/r2/.
+- Owner 2026-12-13 (round 4): "we can hide the grid numbers on the top and on the right, because the
+  top row objects can protrude vertically. The grid can be left where it is today."
+  - [x] **Done 2026-12-13 (worktree agent), its own commit on `bravo-borders` (cherry-pickable):**
+    column numbers under the grid, row numbers on its left, the margins kept (no layout shift);
+    the switch hides all; APP-UX-010, APP-GAM-014; `ink_test`, `tabs_test`.
