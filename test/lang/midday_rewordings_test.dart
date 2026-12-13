@@ -1,7 +1,8 @@
 // The three waiting translations of 2026-12-13 midday (owner, TODO.md
 // "Owner 2026-12-13 midday"), asked of ChatGPT and Gemini and applied only
 // where both agreed (docs/features/Translation.md): the Romanian count of
-// the others of a sex or a look, "Își împărțea zona cu ...", and the Polish
+// the others of a sex or a look (since the owner's own words of 2026-12-13,
+// a Romanian speaker: "Era în aceeași zonă cu încă o pisică."), and the Polish
 // Christmas males and females, "postać męska" and "postać żeńska". The
 // Spanish "exactamente 1 más" stays: the two did not agree.
 import 'package:flutter_test/flutter_test.dart';
@@ -41,26 +42,63 @@ void main() {
   final cats = catPackCases.map(parseCase).toList();
   final christmas = christmasPackCases.map(parseCase).toList();
 
-  test('Romanian: the others of a sex or a look are said with "își '
-      'împărțea zona cu", never "nu mai era" (2026-12-13)', () {
+  test('Romanian: the others of a sex or a look are said in the owner\'s '
+      'words, "Era în aceeași zonă cu încă ..." and "Nu mai era nicio altă '
+      '..."; the cats counted are "motan" only when all are toms, never '
+      '"pisică femelă" (owner, 2026-12-13)', () {
     final w = speak(Language.ro);
+    final catLines = said(w, cats, Mode.cat, othersOfSome);
     final lines = <String>[
-      ...said(w, cats, Mode.cat, othersOfSome),
+      ...catLines,
       ...said(w, christmas, Mode.christmas, othersOfSome),
     ];
-    expect(lines, isNotEmpty);
+    expect(catLines, isNotEmpty);
     for (final line in lines) {
       expect(
         line,
         anyOf(
-          startsWith('Nu își împărțea zona cu '),
-          startsWith('Își împărțea zona cu exact '),
+          matches(
+            RegExp(
+              r'^Nu mai era (nicio altă|niciun alt) .* în zona (ei|sa)\.$',
+            ),
+          ),
+          startsWith('Era în aceeași zonă cu încă '),
         ),
         reason: line,
       );
-      expect(line, isNot(contains('mai era')), reason: line);
+      expect(line, isNot(contains('împărțea')), reason: line);
+      expect(line, isNot(contains('femel')), reason: line);
     }
-    expect(lines, contains('Nu își împărțea zona cu nicio pisică femelă.'));
+    // The owner's own sentences, as the packs say them.
+    expect(
+      catLines,
+      containsAll(<Matcher>[
+        anyOf(
+          equals('Nu mai era nicio altă pisică în zona ei.'),
+          equals('Nu mai era nicio altă pisică în zona sa.'),
+        ),
+      ]),
+    );
+    expect(
+      catLines.any(
+        (l) =>
+            l == 'Era în aceeași zonă cu încă o pisică.' ||
+            l == 'Era în aceeași zonă cu încă un motan.',
+      ),
+      isTrue,
+    );
+    for (final l in catLines.where((l) => l.contains('motan'))) {
+      expect(
+        l,
+        anyOf(
+          'Era în aceeași zonă cu încă un motan.',
+          matches(RegExp(r'^Era în aceeași zonă cu încă \d+ (de )?motani\.$')),
+          'Nu mai era niciun alt motan în zona ei.',
+          'Nu mai era niciun alt motan în zona sa.',
+        ),
+        reason: l,
+      );
+    }
   });
 
   test('Polish: the Christmas males and females are "postać męska" and '

@@ -1801,3 +1801,13 @@ answer (`output/translation/ai/2026-12-13_three_r{1,2}_{chatgpt,gemini}.md`).
 
 The Spanish line stays for the native read (TODO 142). Tests:
 `test/lang/midday_rewordings_test.dart`. Two models agreeing is not a native speaker.
+
+**The Romanian line, overridden by the owner (2026-12-13, a Romanian speaker):** the count of
+the others of a sex or a look is now "Era în aceeași zonă cu încă o pisică." / "... cu încă un
+motan."; several "Era în aceeași zonă cu încă 2 pisici." / "... cu încă 2 motani."; none "Nu mai
+era nicio altă pisică în zona ei." / "Nu mai era niciun alt motan în zona sa." The cats counted
+are "motan"/"motani" only when every one is a tom, else "pisică"/"pisici"; "pisică femelă" is
+dropped from this sentence (it stays in the other sentences that name only the females). The other stories take the same sentence with their own nouns ("încă o fată",
+"niciun alt personaj", "nicio altă persoană"); the area is "zona ei" for a female speaker, "zona
+sa" otherwise (the agent's reading of the owner's two examples). The "Își împărțea zona cu ..."
+of the table above is gone (`ro_statements.dart`, `Others`).
