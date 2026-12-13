@@ -2401,3 +2401,20 @@ in docs/History.md). Every item named here says what is left.
   drawings on one board, B-12 a window pane past the wall, B-19 the train seats): pictures of the
   options, then ask again; the 44 disputed minor faults: a review page with a tick per item.
 - Owner 2026-12-13, on the disputed three (output/scratch/more75): A-10 keep two rug drawings on one board; B-12 the window seat's pane kept inside the wall, drawn like the other windows; B-19 the train seats facing each other in turn (the seat and its mirror).
+- Owner 2026-12-13, the 44 disputed minor faults (review page disputed_44.html): 34 leave, 3 no
+  choice (rock_pool_lying_v2, door_side_log_v1, train_nose_n_vintage_v2: left), 7 redraw:
+  - ski_lift_v1/v2: "make this object bigger, like two squares tall, show the cable. In the ski
+    resort concept we should define ski routes, and poles separate from ski chairs, drawn with
+    connecting cables, minimalistic ... like connecting parking lot with summit or similar.
+    Please let's explore this concept a bit further" (options with mockups first).
+  - bar_counter_standing_v2: "fewer taps, otherwise it's hard to read. Maybe 3 taps".
+  - train_nose_n_vintage_v1: "keep this one for future use, but for now we should have the wide
+    locomotive".
+  - vanity_unit_standing_v1: redraw.
+  - tiles/stone_v2, stone_v3: "avoid these kind of square tiles, perhaps make the square as big
+    as the tile itself. ask me clarifications, give me visual options".
+  - Notes: sales_counter_standing_vintage_blank_v2: "depending on the objects placed on the
+    counter, the counter should carry that name, e.g. kitchen counter if kitchen counter stuff are
+    on it"; toy_counter: "should define placement points for additional objects on these
+    counters" (tops placement points per counter drawing, like the perch points);
+    door_side_log_v1: "i don't understand the problem, please show me a visual on the problem".
