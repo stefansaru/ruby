@@ -2396,3 +2396,7 @@ in docs/History.md). Every item named here says what is left.
   our website." printed right above the URL to ruby; the three waiting translations (es
   "exactamente 1 más", ro "nicio pisică femelă", pl "pan / pani") go to ChatGPT and Gemini again
   for a rewording both agree on, then applied.
+- Owner 2026-12-13: no decor on the Sledge Hill (the snow mounds could read as the "snow pile"
+  kind); fences and railings keep square corners; the three disputed audit findings (A-10 two rug
+  drawings on one board, B-12 a window pane past the wall, B-19 the train seats): pictures of the
+  options, then ask again; the 44 disputed minor faults: a review page with a tick per item.
