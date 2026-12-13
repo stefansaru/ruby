@@ -183,6 +183,9 @@ class Art {
   List<int>? feet(ui.Image image) => _feet[image];
   final Map<ui.Image, List<int>> _feet;
 
+  /// The name of an L drawing (`wide/hedge_ne1`, `..._se2_blank`).
+  static final RegExp _ell = RegExp(r'_(ne|nw|se|sw)\d+(_blank)?$');
+
   /// Whether [load] measures the visible box of the drawing [key]: a
   /// find's ([isFindDrawing]), a blank table's, a top's, a plank bridge's
   /// and a float's (where its reflection starts: the second phone review
@@ -191,6 +194,9 @@ class Art {
   static bool isMeasured(String key) {
     if (isFindDrawing(key) || key.endsWith(blankSuffix)) return true;
     if (key.startsWith('tops/') || key.contains('/tops/')) return true;
+    // The L drawings: laid so that what shows of them reaches the top of
+    // their squares (owner, 2026-12-14, input/kitchen_L_offset.png).
+    if (key.startsWith('wide/') && _ell.hasMatch(key)) return true;
     // The heads: what may cover a head is measured on what shows of it
     // (docs/Borders.md 12, capped at a quarter).
     if (key.contains('_heads/')) return true;
@@ -817,9 +823,10 @@ class Art {
         : 'wide/${artName(kind)}';
     // A kind whose L opening upwards is its L opening downwards turned a
     // quarter ([turnedFromSouth]): the drawing of the way below, turned.
+    final turnedHere = turnedFromSouth[kind]?.contains(way) ?? false;
     final south = switch (way) {
-      Lie.nw when turnedFromSouth.contains(kind) => Lie.sw,
-      Lie.ne when turnedFromSouth.contains(kind) => Lie.se,
+      Lie.nw when turnedHere => Lie.sw,
+      Lie.ne when turnedHere => Lie.se,
       _ => null,
     };
     if (south != null && _drawnIn('${base}_${south.name}1', period)) {
@@ -1090,7 +1097,17 @@ enum Lie {
 /// front and the back on the inside). The counters and desks keep their
 /// own (their doors face the viewer, which a turn would lay sideways); the
 /// sofas' own drawings have their backs outside already.
-const Set<String> turnedFromSouth = <String>{'corner bench'};
+///
+/// The corner sofa where its L opens to the top left too (owner,
+/// 2026-12-14, input/corner_sofa_flipped.png: "the corner sofa is still drawn
+/// upside down for its corner"): its `_nw` drawings put the backrest along
+/// the inside of the L; its `_sw` turned a quarter puts it on the outside,
+/// against the walls. Its `_ne` drawings (front-on, backs outside) stay.
+/// Checked on output/scratch/more88/L_sheet.png, every L kind every way.
+const Map<String, Set<Lie>> turnedFromSouth = <String, Set<Lie>>{
+  'corner bench': <Lie>{Lie.nw, Lie.ne},
+  'corner sofa': <Lie>{Lie.nw},
+};
 
 /// How an object on the squares [at] (row, column; two or three of them,
 /// touching) lies.

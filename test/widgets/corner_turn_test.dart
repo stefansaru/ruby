@@ -8,11 +8,15 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/objects.dart';
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/board_objects.dart';
+import 'package:ruby/widgets/case_grid.dart' show GridGeometry;
+import 'ell_sheet_shots_test.dart' show ellKinds, ellRoom;
 
 /// The quarter of a drawing [w] by [h] with the least drawn in it, inside
 /// the box round what is drawn (a counter drawn low in its frame leaves
@@ -99,8 +103,7 @@ void main() {
             reason: '$kind ${way.name} pick $pick: ${long.name}',
           );
           checked++;
-          if (turnedFromSouth.contains(kind) &&
-              (way == Lie.ne || way == Lie.nw)) {
+          if (turnedFromSouth[kind]?.contains(way) ?? false) {
             expect(long.name, contains(way == Lie.nw ? '_sw' : '_se'));
             expect(long.turns, way == Lie.nw ? 1 : 3);
           }
@@ -109,5 +112,60 @@ void main() {
     }
     expect(checked, greaterThan(kinds.length * 4));
     expect(kinds, contains('corner bench'));
+    // The mapping (owner, 2026-12-14, input/corner_sofa_flipped.png): the
+    // corner sofa opening to the top left is its downward drawing turned,
+    // backs outside; opening to the top right its own drawing.
+    expect(turnedFromSouth['corner sofa'], <Lie>{Lie.nw});
+    expect(art.long('corner sofa', Lie.nw, 0)!.name, contains('_sw'));
+    expect(art.long('corner sofa', Lie.ne, 0)!.name, contains('_ne'));
+  });
+
+  testWidgets('APP-UX-013 every L drawing laid unturned covers its squares: '
+      'what shows of it reaches the top of its squares and stands on their '
+      'foot (owner, 2026-12-14, input/kitchen_L_offset.png)', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    var checked = 0;
+    for (final (kind, setting, area, sit) in ellKinds) {
+      final c = parseCase(ellRoom(kind, setting, area, sit));
+      final g = GridGeometry(c.grids.first, const Size(256, 256));
+      final objects = BoardObjects(c, g, art, wallShare: 0.09);
+      for (final group in objectsOf(c)) {
+        final l = objects.layout(group);
+        if (l == null || l.turns != 0 || l.flipY) continue;
+        final shows = art.figureBox(l.image);
+        if (shows == null) continue;
+        var cells = g.rectOf(
+          c.cells[group.first].row,
+          c.cells[group.first].col,
+        );
+        for (final i in group) {
+          cells = cells.expandToInclude(
+            g.rectOf(c.cells[i].row, c.cells[i].col),
+          );
+        }
+        final drawn = Rect.fromCenter(
+          center: l.centre,
+          width: l.size.width,
+          height: l.size.height,
+        );
+        final top = drawn.top + shows.top * drawn.height;
+        final foot = drawn.top + shows.bottom * drawn.height;
+        final square = g.cell;
+        expect(
+          top - cells.top,
+          lessThanOrEqualTo(square * (BoardObjects.ellTopMost + 1) / 64),
+          reason: '$kind ${l.kind}: the top',
+        );
+        expect(
+          (foot - cells.bottom).abs(),
+          lessThan(square * 4 / 64),
+          reason: '$kind: the foot',
+        );
+        checked++;
+      }
+    }
+    expect(checked, greaterThan(10));
   });
 }

@@ -812,6 +812,10 @@ class BoardObjects {
 
   final Map<int, BorderPlan> _plans = <int, BorderPlan>{};
 
+  /// How far below the top of its squares what shows of an L drawing may
+  /// begin, in art pixels of 64 a square; lower, it is stretched up to here.
+  static const double ellTopMost = 4;
+
   ObjectLayout? _long(
     Art art,
     List<int> group,
@@ -866,8 +870,31 @@ class BoardObjects {
     final Size size;
     var centre = box.center;
     if (onGrid) {
-      size = Size(image.width * p, image.height * p);
+      var drawn = Size(image.width * p, image.height * p);
       centre -= Offset(0, rise * p / 2);
+      // An L drawn low in its frame is stretched down the board until what
+      // shows of it reaches the top of its squares, its foot where it was:
+      // no blocked square looks like free floor (owner, 2026-12-14,
+      // input/kitchen_L_offset.png: "every object's drawing must visibly
+      // cover exactly the squares it blocks").
+      final shows = way.corner && rise == 0 && long.turns == 0 && !long.flipY
+          ? art.figureBox(long.image)
+          : null;
+      final gap = shows == null
+          ? 0.0
+          : box.bottom - (centre.dy + (shows.bottom - 0.5) * drawn.height);
+      if (shows != null &&
+          (shows.top * drawn.height > ellTopMost * p || gap > 4 * p)) {
+        // Its foot on the squares' foot, two art pixels up as every
+        // drawing's.
+        final foot = box.bottom - 2 * p;
+        final reach = box.top + ellTopMost * p;
+        final h = (foot - reach) / (shows.bottom - shows.top);
+        final from = reach - shows.top * h;
+        drawn = Size(drawn.width, h);
+        centre = Offset(centre.dx, from + h / 2);
+      }
+      size = drawn;
     } else {
       final along = way.corner ? cell * 1.94 : cell * (group.length - 0.1);
       final deep = cell * (drawnDepth[name] ?? 0.95);
