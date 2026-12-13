@@ -43,9 +43,14 @@ ART = ROOT / "assets" / "art"
 GRID = 64
 
 # Points set by hand after looking at the drawing, by drawing key; they
-# replace the measured ones. None yet: every blank measured right on
-# 2026-12-13 (output/scratch/more78/spots_*.png).
-FIXES = {}
+# replace the measured ones. Every blank measured right on 2026-12-13
+# (output/scratch/more78/spots_*.png) but the bank teller counter redrawn
+# low that evening (r9): its glass screen's brass rail was taken for the
+# top; the points stand on the wooden counter in front of the screen.
+FIXES = {
+    "wide/bank_teller_counter_h1_blank": [
+        [22, 28], [38, 28], [54, 28], [75, 28], [91, 28], [107, 28]],
+}
 
 
 def top_face(px, w, h, elbow=None):

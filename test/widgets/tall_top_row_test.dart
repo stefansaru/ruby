@@ -27,16 +27,19 @@ List<int> _groupOf(CaseDef c, String kind) => objectsOf(c).firstWhere(
 );
 
 void main() {
+  // The examples since the owner's tall drawings were redrawn low (r9,
+  // 2026-12-13 evening: the sofa and the wardrobes rise at most a quarter
+  // square now): the tractor of Very easy 77 and the bed of Easy 70, kept.
   testWidgets('a tall drawing in row 1 rises whole over the top edge, its '
-      'rise not cut (the sofa of lesson 1, the wardrobes of Easy 51)', (
+      'rise not cut (the tractor of Very easy 77, the bed of Easy 70)', (
     tester,
   ) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final art = Art.loaded.value!;
     for (final (c, kind) in <(CaseDef, String)>[
-      (lessonCase(lessons.first, Mode.detective), 'two-seat sofa'),
-      (parseCase(casePacks['easy']![50]), 'wardrobe'),
+      (parseCase(casePacks['tutorial']![76]), 'tractor'),
+      (parseCase(casePacks['easy']![69]), 'bed'),
     ]) {
       final g = GridGeometry(c.grids.first, const Size(400, 400));
       final objects = BoardObjects(c, g, art, wallShare: boardWallShare);
@@ -47,14 +50,13 @@ void main() {
       final top = Offset(l.box.center.dx, l.box.top + 0.5);
       expect(l.clip!.contains(top), isTrue, reason: '${c.id} $kind cut');
     }
-    // The wardrobe rises past the numbers' margin: room is needed.
-    final easy51 = parseCase(casePacks['easy']![50]);
-    expect(headroomOf(easy51, art), greaterThan(0));
-    expect(headroomOf(easy51, null), 0);
-    // Lesson 1's sofa a little, less than the wardrobe.
+    // The bed rises past the numbers' margin: room is needed.
+    final easy70 = parseCase(casePacks['easy']![69]);
+    expect(headroomOf(easy70, art), greaterThan(0));
+    expect(headroomOf(easy70, null), 0);
+    // Lesson 1's sofa, low since r9, needs less than the bed.
     final sofa = headroomOf(lessonCase(lessons.first, Mode.detective), art);
-    expect(sofa, greaterThan(0));
-    expect(sofa, lessThan(headroomOf(easy51, art)));
+    expect(sofa, lessThan(headroomOf(easy70, art)));
   });
 
   testWidgets('the screen leaves room above the grid for the rise, so that '
@@ -62,7 +64,7 @@ void main() {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final art = Art.loaded.value!;
-    final c = parseCase(casePacks['easy']![50]);
+    final c = parseCase(casePacks['easy']![69]);
     final share = headroomOf(c, art);
     const box = Size(400, 420);
     await tester.pumpWidget(
