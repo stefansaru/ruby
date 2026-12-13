@@ -2337,17 +2337,36 @@ in docs/History.md). Every item named here says what is left.
   flip-flops), never a clue kind of that place (the beach ball is one: check the list per place);
   desert dunes get desert decor; lake shores no sand decor; a check that no decor drawing
   matches a kind of its place.
+  - [x] **Done 2026-12-13 (worktree agent):** the beach's Dunes get `decor/hills_beach_*` (shells,
+    a starfish, a sand castle, a toy bucket and spade, flip-flops on low mounds of the floor's own
+    sand), the desert's High Dunes `decor/hills_desert_*` (ripples, a tumbleweed, a dry twig, lizard
+    tracks); no decor on any shore; `decorShows` lists what each drawing shows and
+    `decor_hills_test` checks it against every place's kinds. The Sledge Hill's smooth snow mounds
+    are kept: **owner to rule** whether they read as the `snow pile` kind (a redraw with sledge
+    tracks is the alternative). ArtStyle 22, Art.md 19; pictures output/scratch/more74/.
 - Owner 2026-12-13: "When objects are placed when the grid is initialized, we should show them coming with their shadow too": the opening animation (objects arriving on the board, APP-UX-020 motion) carries each object's shadow with it, in step, never appearing before or after the object.
+  - [x] **Done 2026-12-13 (worktree agent):** each object's own shadow (`BoardCast.each`) flies
+    with it by the same `flownTo`, from the moment it comes in; one layer at the still board's
+    strength. APP-UX-020; `board_life_test`.
 - Owner 2026-12-13 11:13 (input/dune.png): "This dune looks shitty. Dunes should have the same
   shade of sand. If they're inaccessible then they should show obstacles like tree trunks rocks
   shipwreck etc." Ruled (multiple choice): the dune kind redrawn as a low dune in the sand floor's
   own colours with a weathered driftwood trunk and a brushwood sand fence across it (blocked; no
   clue kind inside it: rocks are beach kinds); still "Nobody can be here."; its variants too.
+  - [x] **Done 2026-12-13 (worktree agent):** `objects/dune`, `dune_2` a low dune in the floor's
+    sand with a driftwood trunk and a brushwood sand fence (PixelLab; `sand_tones.py`), still
+    "Nobody can be here.". ArtStyle 22, Art.md 19.
 - Owner 2026-12-13 11:18 (input/solved_a_hatch.png): "... found the ring on [a] hatch..." because
   there are more than one hatches": the solved line (and the hint and story sentences) uses the
   indefinite article when the board holds more than one of that kind, as the statements do
   ("beside a hatch"); every language's equivalent; a test over cases with two of a kind.
+  - [x] **Done 2026-12-13 (worktree agent):** the solved line and the hint "on is not beside" say
+    "a" for one of two in every language (Polish has no article); GEN-074, History.md;
+    `test/lang/indefinite_solved_test.dart`.
 - Owner 2026-12-13: "The ladybug animation is inaccurate. She is flapping her red wing covers rather than her wings": redraw the ladybird's flight frames: the red wing covers (elytra) lift and stay open and still, the thin clear hind wings beat under them; at rest the covers closed, no wings showing. Check every winged critter for the same fault (beetles, the scarab, bees, flies).
+  - [x] **Done 2026-12-13 (worktree agent):** eight `fly` frames (`tool/draw_ladybird_flight.py`):
+    covers lift once and stay still, the clear hind wings beat; at rest covers closed. The other
+    winged critters checked: no other fault. Art.md 19.
   - [x] **Done 2026-12-13 (worktree agent), the book icon and its card:** a closed book drawn in
     the bar icons' style (`ui/icon_book`, `tool/draw_book_icon.py`) on no disc, in the same
     place, also the menu's "Book code" icon; the card as two tables, Book (Title, Volume,

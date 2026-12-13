@@ -3497,3 +3497,27 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
 - **One of each item per counter** (owner: no two teapots on one counter): `BoardObjects._topRects`
   lays every top once a table (only a kind's own tops before). APP-UX-038;
   `test/widgets/kind_tops_once_test.dart`.
+
+## Five findings of 2026-12-13 late morning: decor, shadows in flight, the dune, "a hatch", the ladybird (worktree agent)
+
+- **Decor never a clue kind** (owner 11:08, input/decor_beachgrass.png): the beach's Dunes get
+  `decor/hills_beach_*` (shells, a starfish, a sand castle, a toy bucket and spade, flip-flops on
+  low mounds of the floor's own sand), the desert's High Dunes `decor/hills_desert_*`
+  (ripples, a tumbleweed, a dry twig, lizard tracks); the beach-grass `sand` set retired. What each
+  drawing shows is `decorShows` (`lib/widgets/board_decor.dart`); the test reads it against the
+  kinds of every place with that area, checks the ground against the area's floor and keeps beach
+  things out of the desert. Snow mounds kept (question to the owner). PixelLab 60 generations;
+  `tool/pixellab/sand_tones.py`. ArtStyle 22, Art.md 19; `test/widgets/decor_hills_test.dart`.
+- **Shadows in flight** (owner): the opening animation draws each object's own shadow
+  (`BoardCast.each`) moved by the same `flownTo` as the object, from the moment it comes in; one
+  layer at the still board's strength. APP-UX-020; `test/widgets/board_life_test.dart`.
+- **The dune** (owner 11:13, input/dune.png): a low dune in the floor's sand with a driftwood
+  trunk and a brushwood sand fence, blocked, no kind inside. PixelLab 10 generations;
+  `install_hills.py` no longer lays the protected boat.
+- **"on a hatch"** (owner 11:18, input/solved_a_hatch.png): the solved line and the hint "on is
+  not beside" say the indefinite article when the board holds two of the kind, in every language
+  (Polish has none). GEN-074 amended, History.md; `test/lang/indefinite_solved_test.dart` (every
+  shipped case whose find lies on one of two), `hint_why_test` updated.
+- **The ladybird's flight** (owner): eight `fly` frames by `tool/draw_ladybird_flight.py`, covers
+  open and still, the clear hind wings beating; at rest covers closed. Other winged critters
+  checked, no other fault. Pictures: output/scratch/more74/.
