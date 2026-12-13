@@ -212,7 +212,7 @@ void main() {
     expect(at(now, deep), at(old, deep));
   });
 
-  test('APP-UX-043 the walls\' heights and the doors (owner, 2026-12-13): '
+  test("APP-UX-043 the walls' heights and the doors (owner, 2026-12-13): "
       'inner 30% of a square, outer 45%; a door kind for every material, a '
       'door as wide as its opening, a window narrower', () {
     expect(innerWallArt / borderArt, closeTo(0.30, 0.01));
@@ -248,7 +248,7 @@ void main() {
   test('APP-UX-043 the foam breathes 1, 2, 3, 2 art pixels and lies still '
       'on a still board (water edges A)', () {
     expect(foamAt(null), 1);
-    final quarter = foamBreath / 4;
+    const quarter = foamBreath / 4;
     expect(
       <int>[for (var k = 0; k < 4; k++) foamAt(k * quarter + 0.01)],
       <int>[1, 2, 3, 2],

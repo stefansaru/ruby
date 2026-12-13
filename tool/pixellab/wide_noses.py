@@ -15,6 +15,7 @@ candidate being the engine's face with a wreath that would hang upside down).
 
 from __future__ import annotations
 
+import json
 import os
 
 from PIL import Image
@@ -49,6 +50,24 @@ def main() -> None:
             heading_up = Image.open(os.path.join(ROOT, 'assets', 'art', 'wide', 'train_nose_n.png'))
         heading_up.save(os.path.join(d, 'train_nose_n.png'))
         heading_down.save(os.path.join(d, 'train_nose_s.png'))
+        sizes_path = os.path.join(ROOT, 'assets', 'art', 'sizes.json')
+        with open(sizes_path, encoding='utf-8') as f:
+            sizes = json.load(f)
+        for way in ('n', 's'):
+            sizes['files'][f'{look}wide/train_nose_{way}.png'] = {
+                'how': 'pixellab64',
+                'note': 'PixelLab, two squares wide, cut by tool/pixellab/wide_noses.py on '
+                '2026-12-13 (docs/Borders.md 9: "Please use 2-wide engines")',
+                'per_square': 64,
+                'rise': 0,
+                'size': [128, 64],
+                'source': f'raw/train_nose_wide_{name}.png',
+                'squares': [2, 1],
+                'status': 'draft',
+            }
+        with open(sizes_path, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(sizes, f, indent=1, ensure_ascii=False)
+            f.write('\n')
         print(look or 'today', 'done')
 
 
