@@ -2447,3 +2447,4 @@ in docs/History.md). Every item named here says what is left.
   take them out. There should be walls on the edges of the grid." Ruled: the window sunlight
   patches removed; a room at the board's edge gets its outer wall there (with its windows and
   doors), outdoor areas stay open to the edge (multiple choice: rooms only); replaces R6 for rooms.
+- Owner 2026-12-13 13:39 (input/station_chair.png): "The Chair in the station room should look like a station area specific chair": the seat kind in the station's Waiting Room (today the train carriage seat drawing) gets a station drawing (a wooden station bench or linked waiting-room seats), by room: the drawing chosen by the area it stands in, the kind and its rules unchanged.
