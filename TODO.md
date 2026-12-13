@@ -2554,3 +2554,4 @@ in docs/History.md). Every item named here says what is left.
   vs an object reaching over the line: pictures first, then ask. Audit every board for it, a test
   per layer pair.
 - Owner 2026-12-13: "critters should not appear in squares which have characters placed in them. At most one critter at a time per grid": a critter never lands on, walks onto or appears in a square with a placed person (it leaves if one is placed), and at most one critter is on a board at any time (each grid of a two-grid case counts as its own board).
+- Owner 2026-12-13 15:57 (input/hills_mounds.png): the Hills look off (the beach things sit on pale round mounds): ruled the Hills get a rippled dune floor (soft wind ripples and ridges) with the small beach things lying straight on it, no round mounds; "The seagull animation turns its head left and right too fast. It should turn its head slower."
