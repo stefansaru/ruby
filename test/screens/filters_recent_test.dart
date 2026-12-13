@@ -1,6 +1,8 @@
 // The lists' filter and "Hide grids" (APP-UX-040), the Book page's filter
 // (APP-UX-041) and the Recent door (APP-UX-042): owner, 2026-12-12,
 // "Filters and Recent".
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
@@ -563,6 +565,49 @@ void main() {
       final screen = tester.widget<CaseScreen>(find.byType(CaseScreen));
       expect(screen.book?.code, book.code);
       expect(screen.pack.single, book.text);
+    });
+
+    testWidgets('APP-UX-042 a kept random case whose text no longer reads as '
+        'a case is left out, and the page opens (stage 5, 2026-12-13)', (
+      tester,
+    ) async {
+      final text = casePacks['easy']!.first.replaceFirst(
+        RegExp(r'case \S+'),
+        'case ${randomIdPrefix}easy-1',
+      );
+      Recent.note(parseCase(text), text, Mode.detective, tier: Tier.easy);
+      final store = MemoryStore();
+      // A text from an older format, or a damaged store, and one cut
+      // short: neither may stop the page.
+      final kept = <Object?>[
+        <String, Object?>{
+          'm': 'detective',
+          'id': '${randomIdPrefix}easy-2',
+          'p': 'home',
+          't': 'easy',
+          'x': 'case ${randomIdPrefix}easy-2\nsetting home\ngrid nonsense',
+        },
+        <String, Object?>{
+          'm': 'detective',
+          'id': '${randomIdPrefix}easy-3',
+          'p': 'home',
+          't': 'normal',
+          'x': text.substring(0, text.length ~/ 2),
+        },
+        Recent.cases.value.single.toJson(),
+      ];
+      await store.write('recent.cases', jsonEncode(kept));
+      Progress.init(store);
+      expect(Recent.cases.value, hasLength(3));
+      tallPhone(tester);
+      ListFilters.setHideGrids(value: false);
+      addTearDown(() => ListFilters.setHideGrids(value: true));
+      await tester.pumpWidget(const MaterialApp(home: RecentScreen()));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text(words.caseLine(null, Tier.easy)), findsOneWidget);
+      expect(find.text(words.caseLine(null, Tier.normal)), findsNothing);
+      expect(find.byType(CasePicture), findsOneWidget);
     });
   });
 }

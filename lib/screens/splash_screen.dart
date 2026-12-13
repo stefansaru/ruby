@@ -24,13 +24,20 @@ const Color splashPaper = Color(0xFFEBDFC7);
 /// Where the video is in the bundle.
 const String splashAsset = 'assets/splash/splash.mp4';
 
+/// The most [hasSplash] waits for the bundle's list (2026-12-13, stage 5):
+/// the app is not held back by a list that does not come.
+const Duration splashListWait = Duration(seconds: 3);
+
 /// Whether the bundle [bundle] holds the splash's video. Any failure to
-/// read the bundle's list counts as no.
-Future<bool> hasSplash([AssetBundle? bundle]) async {
+/// read the bundle's list, or no list within [most], counts as no.
+Future<bool> hasSplash([
+  AssetBundle? bundle,
+  Duration most = splashListWait,
+]) async {
   try {
     final manifest = await AssetManifest.loadFromAssetBundle(
       bundle ?? rootBundle,
-    );
+    ).timeout(most);
     return manifest.listAssets().contains(splashAsset);
   } on Object catch (e) {
     debugPrint('no splash: $e');

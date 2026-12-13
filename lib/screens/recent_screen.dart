@@ -109,7 +109,9 @@ class _Row {
   final Widget Function() open;
 
   /// The row of [entry], or null when its case is gone (a pack made again
-  /// without it, a book code no longer known).
+  /// without it, a book code no longer known) or its kept text cannot be
+  /// read as a case any more (a format changed since, a damaged store;
+  /// 2026-12-13, stage 5: the page would not open).
   static _Row? of(RecentCase entry) {
     if (entry.book case final String code) {
       final book = BookCases.of(code);
@@ -121,6 +123,7 @@ class _Row {
       );
     }
     if (entry.text case final String text) {
+      if (!readable(text)) return null;
       final tier = entry.tier;
       return _Row(
         entry,
@@ -139,6 +142,18 @@ class _Row {
       at.pack[at.index],
       () => CaseScreen(pack: at.pack, index: at.index),
     );
+  }
+
+  /// [text] reads as a case with its solution ([CasePicture.caseOf],
+  /// which keeps it read).
+  static bool readable(String text) {
+    try {
+      // A case is played from its certified solution (CaseSession).
+      return CasePicture.caseOf(text).solution != null;
+    } on Object catch (e) {
+      debugPrint('a recent case cannot be read: $e');
+      return false;
+    }
   }
 
   bool get solved => entry.book != null

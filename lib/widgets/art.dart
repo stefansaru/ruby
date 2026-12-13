@@ -185,8 +185,12 @@ class Art {
 
   static const String _root = 'assets/art/';
 
-  /// Reads every image under `assets/art/`. A failure leaves [loaded]
-  /// as it was: the game goes on with placeholder shapes.
+  /// Reads every image under `assets/art/`. A failure to read the list
+  /// of assets leaves [loaded] as it was: the game goes on with placeholder
+  /// shapes. One file that cannot be read or decoded is left out alone, and
+  /// whatever asks for it gets null and draws what the game drew before; a
+  /// measure made from the drawings that fails is left out alone too
+  /// (2026-12-13, stage 5: a missing or broken asset never throws).
   static Future<void> load([AssetBundle? from]) async {
     final bundle = from ?? rootBundle;
     loading.value = true;
@@ -196,37 +200,63 @@ class Art {
       var panels = const <String, PanelInsets>{};
       final ornaments = <String, Map<String, OrnamentSize>>{};
       for (final path in manifest.listAssets()) {
-        if (path == panelsFile) {
-          panels = readPanels(await bundle.loadString(path));
-          continue;
-        }
-        final listed = ornamentsFile.firstMatch(path);
-        if (listed != null) {
-          ornaments[listed.group(1)!] = readOrnaments(
-            await bundle.loadString(path),
+        try {
+          if (path == panelsFile) {
+            panels = readPanels(await bundle.loadString(path));
+            continue;
+          }
+          final listed = ornamentsFile.firstMatch(path);
+          if (listed != null) {
+            ornaments[listed.group(1)!] = readOrnaments(
+              await bundle.loadString(path),
+            );
+            continue;
+          }
+          if (!path.startsWith(_root) || !path.endsWith('.png')) continue;
+          final data = await bundle.load(path);
+          final codec = await ui.instantiateImageCodec(
+            data.buffer.asUint8List(),
           );
-          continue;
+          final frame = await codec.getNextFrame();
+          images[path.substring(_root.length, path.length - 4)] = frame.image;
+        } on Object catch (e) {
+          debugPrint('the drawing $path could not be loaded: $e');
         }
-        if (!path.startsWith(_root) || !path.endsWith('.png')) continue;
-        final data = await bundle.load(path);
-        final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
-        final frame = await codec.getNextFrame();
-        images[path.substring(_root.length, path.length - 4)] = frame.image;
       }
       loaded.value = Art(
         images,
         panels: panels,
         ornaments: ornaments,
-        tinted: await _derive(images, panels),
-        figureBoxes: await _figureBoxesOf(images),
-        faces: await _facesOf(images),
-        feet: await _feetOf(images),
-        frames: await _framesOf(images),
+        tinted: await _orNone(
+          'the tinted panels',
+          () => _derive(images, panels),
+        ),
+        figureBoxes: await _orNone(
+          'the figure boxes',
+          () => _figureBoxesOf(images),
+        ),
+        faces: await _orNone('the table tops', () => _facesOf(images)),
+        feet: await _orNone('the feet', () => _feetOf(images)),
+        frames: await _orNone('the frames', () => _framesOf(images)),
       );
     } on Object catch (e) {
       debugPrint('the art could not be loaded: $e');
     } finally {
       loading.value = false;
+    }
+  }
+
+  /// What [make] measures from the drawings, or nothing when it fails:
+  /// the drawings themselves still load ([load]).
+  static Future<Map<K, V>> _orNone<K, V>(
+    String what,
+    Future<Map<K, V>> Function() make,
+  ) async {
+    try {
+      return await make();
+    } on Object catch (e) {
+      debugPrint('$what could not be made: $e');
+      return <K, V>{};
     }
   }
 
