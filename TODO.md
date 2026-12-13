@@ -2773,3 +2773,9 @@ in docs/History.md). Every item named here says what is left.
   - Owner, corrected: the only bar for sapphire is that a drawing looks nice, not weird; the checker, its .md issues, matching a name or other objects inside do not matter for the pack (a subagent looks at each and keeps the nice ones; doubtful ones listed for the owner).
 - Owner 2026-12-13: the 73 still-used Part B drawings ruled (input/partB_choices.txt, notes win over ticks): keep / move to sapphire / copy and regenerate in the game / delete (and regenerate where marked); "In principle delete the old low-pixel ones." Where a moved or deleted drawing was used (glossary cards, the books' 'What you will see' page, Vintage, generated cases), the game points to a kept or regenerated drawing of the same kind.
 - Owner 2026-12-13: the display case (redrawn low) shows a red gemstone, easy to confuse with the ruby: its contents become jewellery that is not a findable object: earrings, bracelets, brooches (the finds include the ruby, necklace, crown, pocket watch, gold coin and diamond ring, so no gems, necklaces, crowns, rings, coins or watches; wristwatches avoided as too close to the pocket watch). A standing rule: no drawing shows a lookalike of a findable object (ArtPipeline lesson).
+- Owner 2026-12-13 night: (1) heads drawn inside their rooms in depth order: over the objects
+  behind them, behind the walls and objects in front of them ("more realistic"): a mockup first
+  (heads in depth order beside today's) before deciding how much may be hidden; (2) people in the
+  water bob up and down slowly, as floating, with small circular ripples around the head (each out
+  of step); (3) the books after bravo: a plan first (what changed since the last build, art,
+  layout, covers, title), then the build from the tagged bravo commit.
