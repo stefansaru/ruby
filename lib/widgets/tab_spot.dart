@@ -109,8 +109,10 @@ class TabPlace {
 ///    head, vertical tabs and a flat one with no bottom wall free): flat at
 ///    the top left, the bottom left, the top right, the bottom right, then
 ///    down (or up) a column at each of the four corners, the first whose
-///    squares nobody stands on and, standing on a bottom wall, where no
-///    other name hangs from it. With no corner free it stays.
+///    squares nobody stands on and beside no other area's name (standing
+///    on a bottom wall no other name hangs from; hanging at a right-hand
+///    corner with no other name hanging just past it). With no corner free
+///    it stays.
 ///
 /// [mine] says whether the square at row `r`, column `k` (from 0) is the
 /// area's (false off the grid); [bare] whether it holds no object (asked
@@ -153,11 +155,20 @@ TabPlace? tabPlace({
   bool clear(TabPlace p) => !p.squares.any(((int, int) s) => taken(s.$1, s.$2));
   if (clear(first)) return first;
   // Rule 6: a free corner.
-  bool alone(TabPlace p) =>
-      !p.low ||
-      p.vertical ||
-      hung == null ||
-      !p.squares.any(((int, int) s) => hung(s.$1 + 1, s.$2));
+  // Never beside another area's name (TODO 297): standing on a wall
+  // another name hangs from, or hanging at a right-hand corner with the
+  // next square along the first of another area, whose name hangs there.
+  bool alone(TabPlace p) {
+    if (hung == null) return true;
+    if (p.low && !p.vertical) {
+      return !p.squares.any(((int, int) s) => hung(s.$1 + 1, s.$2));
+    }
+    if (!p.right || p.low) return true;
+    return p.vertical
+        ? !hung(p.row, p.col + 1)
+        : !hung(p.row, p.col + p.length);
+  }
+
   for (final p in _corners(rows, cols, mine, fits)) {
     if (clear(p) && alone(p)) return p;
   }
