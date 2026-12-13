@@ -11,9 +11,11 @@ night of 2026-12-10 (TODO 13: the test step with `--coverage`, then the floor); 
 then it ran the first four (checked against both scripts and the workflow on
 2026-12-01). The first run with the fifth gate is still to be watched (TODO 55).
 
-Gate 3 is no longer quick: it builds every pack again, the everyday Very hard pack in
-4 minutes 37 seconds and the Christmas pack in 2 minutes 33 seconds on the owner's
-desktop (measured 2026-12-01, `docs/Levels.md`).
+Gate 3 builds every pack again: about 90 s for a full regeneration since 2026-12-03 (a count
+of squares per draw, GEN-067; the everyday Very hard pack alone took 4 minutes 37 seconds on
+the owner's desktop on 2026-12-01, `docs/Performance.md`). Some tests read the printed books'
+cases from `output/book/cases/` (git-ignored): run `dart run tool/make_book_cases.dart` once on
+a fresh checkout before gate 2 (noted 2026-12-13).
 
 | # | Command | Why it is a gate |
 |---|---|---|
