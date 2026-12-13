@@ -80,6 +80,10 @@ const int lipAboveArt = 9;
 /// between a platform and a station room drawn as that wall).
 const String solidAcrossMaterial = 'stone';
 
+/// The pale line along the top of a solid wall between two rooms, and down
+/// one side of such a wall's cap (see `BorderPainter.betweenRooms`).
+const Color roomWallLight = Color(0xFFF6E7C6);
+
 /// How much of the floor behind shows through a wall's face: an outer wall
 /// 62% wall (the approved mockup, output/scratch/more63/walls_house.png),
 /// an inner wall 50% (walls_height A).
@@ -1159,9 +1163,44 @@ class BorderPainter {
         Paint()..color = const Color(0x40000000),
       );
     }
+    if (betweenRooms(e)) _roomWallMarks(canvas, into);
     canvas.restore();
     if (closed) _door(canvas, material, into);
     if (window) _windowFrame(canvas, material, wa, wb, into.top, sillTop);
+  }
+
+  /// Whether wall [e] stands between two rooms of a solid material (the
+  /// stations' dressed stone), neither of them a car: there the warm stone
+  /// lay on a floor of its own colour (the Waiting Room's planks) and the
+  /// wall did not read (owner, 2026-12-13 evening, output/scratch/more83/
+  /// a_station.png: "the Station Cafe and the Waiting Room have no wall
+  /// between them"; the planner had it, the painter drew it, unseen).
+  bool betweenRooms(EdgeBorder e) {
+    if (e.kind != BorderKind.wall || e.onOutline) return false;
+    if (e.material != solidAcrossMaterial) return false;
+    final ka = plan.classes[c.cells[e.cell].area];
+    final kb = plan.classes[c.cells[e.other].area];
+    return ka.isRoom && kb.isRoom && ka != AreaClass.car && kb != AreaClass.car;
+  }
+
+  /// The marks that make a solid wall between two rooms read on any floor
+  /// (the owner's mockup, a_station.png "Fixed"): a pale line under the
+  /// cap's dark top, the wall's lower half a step darker, a dark foot.
+  void _roomWallMarks(Canvas canvas, Rect into) {
+    final capBottom = into.top + capArt * p;
+    canvas
+      ..drawRect(
+        Rect.fromLTRB(into.left, into.top + p, into.right, into.top + 3 * p),
+        Paint()..color = roomWallLight,
+      )
+      ..drawRect(
+        Rect.fromLTRB(into.left, capBottom, into.right, into.bottom),
+        Paint()..color = const Color(0x4D000000),
+      )
+      ..drawRect(
+        Rect.fromLTRB(into.left, into.bottom - 2 * p, into.right, into.bottom),
+        Paint()..color = const Color(0x8C000000),
+      );
   }
 
   /// Where wall [e] across the board stands, top and bottom, in board
@@ -1284,6 +1323,17 @@ class BorderPainter {
       Rect.fromLTRB(left, top, left + w, bottom),
       _wallPaint(material),
     );
+    if (betweenRooms(e)) {
+      // As across (betweenRooms): a pale line down its left, dark edges.
+      final dark = Paint()..color = const Color(0x8C000000);
+      canvas
+        ..drawRect(Rect.fromLTRB(left, top, left + p, bottom), dark)
+        ..drawRect(Rect.fromLTRB(left + w - p, top, left + w, bottom), dark)
+        ..drawRect(
+          Rect.fromLTRB(left + p, top, left + 2 * p, bottom),
+          Paint()..color = roomWallLight,
+        );
+    }
     canvas.restore();
     if (o == null) return;
     if (!o.isDoor) {

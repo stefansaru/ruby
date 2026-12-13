@@ -569,4 +569,53 @@ solution A=1:1:3 B=1:2:1 V=1:3:2
     final open = g2.rectOf(1, 1).topRight.translate(-12 * p2, 12 * p2);
     expect(water(at(shot2, open)), isTrue);
   });
+
+  testWidgets('APP-UX-043 the wall between two station rooms reads: a pale '
+      'line along its top, a dark foot, on the Waiting Room planks too '
+      '(owner, 2026-12-13 evening, more83/a_station.png: "the Station Cafe '
+      'and the Waiting Room have no wall between them")', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final c = parseCase('''
+case test-border-station
+setting train
+area A Station Cafe
+area B Waiting Room
+grid Station 3 3
+A.. A.. A..
+B.. B.. B..
+B.. B.. B..
+person A Adam m
+person B Bea f
+silent V Viola f
+clue A is in A
+clue B is in B
+solution A=1:1:1 B=1:2:2 V=1:3:3
+''');
+    final plan = BorderPlan.make(c, 0);
+    final walls = <EdgeBorder>[
+      for (final e in plan.edges)
+        if (!e.onOutline) e,
+    ];
+    expect(walls, hasLength(3));
+    for (final e in walls) {
+      expect(e.kind, BorderKind.wall);
+      expect(e.material, solidAcrossMaterial);
+    }
+    final g = GridGeometry(c.grids.first, _box);
+    final p = g.cell / borderArt;
+    final px = await shot(tester, c);
+    final r = g.rectOf(1, 2);
+    final top = r.top - lipAboveArt * p;
+    // The pale line (2 art px under the cap's top), right of the clock's
+    // column and of the tab.
+    // (The room's shade lies over it, so it is read against the cap.)
+    final pale = at(px, Offset(r.center.dx + 20 * p, top + 2 * p));
+    final cap = at(px, Offset(r.center.dx + 20 * p, top + 4 * p));
+    expect(light(pale), greaterThan(light(cap) + 120));
+    // The foot, darker than the planks a little below it.
+    final foot = at(px, Offset(r.center.dx + 20 * p, top + lipArt * p - p));
+    final planks = at(px, Offset(r.center.dx + 20 * p, top + lipArt * p + p));
+    expect(light(foot), lessThan(light(planks) - 60));
+  });
 }

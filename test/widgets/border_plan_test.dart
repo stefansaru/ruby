@@ -126,6 +126,32 @@ void main() {
     expect(outdoorEdges, greaterThan(1000));
   });
 
+  test('APP-UX-043 every station of the packs walls each pair of its rooms '
+      '(owner, 2026-12-13 evening: the Station Cafe and the Waiting Room)', () {
+    final pairs = <String>{};
+    for (final c in everyCase) {
+      if (!c.setting.contains('train') && c.setting != 'wintercity') continue;
+      for (var gi = 0; gi < c.grids.length; gi++) {
+        final plan = BorderPlan.make(c, gi);
+        for (final e in plan.edges) {
+          if (e.onOutline) continue;
+          final ka = plan.classes[c.cells[e.cell].area];
+          final kb = plan.classes[c.cells[e.other].area];
+          if (!ka.isRoom || !kb.isRoom) continue;
+          if (ka == AreaClass.car || kb == AreaClass.car) continue;
+          expect(e.kind, BorderKind.wall, reason: c.id);
+          expect(e.material, isNotNull, reason: c.id);
+          pairs.add(
+            '${c.areas[c.cells[e.cell].area].name}|'
+            '${c.areas[c.cells[e.other].area].name}',
+          );
+        }
+      }
+    }
+    expect(pairs, contains('Station Cafe|Waiting Room'));
+    expect(pairs, contains('Waiting Room|Station Cafe'));
+  });
+
   test('APP-UX-043 an open door is a gap in its wall, a closed one is not; '
       'a door or window keeps its place in the plan', () {
     var gaps = 0;
