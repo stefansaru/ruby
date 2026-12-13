@@ -12,6 +12,7 @@ import '../engine/objects.dart';
 import '../engine/wording.dart' show Find, Mode;
 import '../theme/mode_look.dart';
 import '../theme/recolour.dart';
+import 'board_decor.dart' show decorFloorDrawing;
 import 'board_life.dart' show floatKinds;
 import 'life_frames.dart';
 import 'perches.dart';
@@ -612,10 +613,14 @@ class Art {
   /// The floor of an area, by the area's name and the id of its place
   /// ([setting]: the Camp's Field is grass, the Farm's soil); the drawing
   /// of the place's period where there is one ([periodOf]).
-  ui.Image? floor(String area, [String? setting]) => inPeriod(
-    'floors/${floorOf(area, setting)}',
-    setting == null ? null : periodOf(setting),
-  );
+  /// The dunes' areas take their rippled drawing where it is there
+  /// ([decorFloorDrawing], owner 2026-12-13), their floor still sand.
+  ui.Image? floor(String area, [String? setting]) {
+    final period = setting == null ? null : periodOf(setting);
+    final own = decorFloorDrawing[area];
+    return (own == null ? null : inPeriod('floors/$own', period)) ??
+        inPeriod('floors/${floorOf(area, setting)}', period);
+  }
 
   /// How many times the floor of [area] is repeated along a square's side.
   int floorRepeat(String area, [String? setting]) =>

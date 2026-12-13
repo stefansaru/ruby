@@ -1081,22 +1081,30 @@ bare sand.
 - **Where:** the areas of `decorHillAreas` (`lib/widgets/board_decor.dart`): the beach's
   Dunes ("Hills"), the desert's High Dunes (sand), the Christmas Sledge Hill ("Slope", snow).
   No place in a pack has grassy hills, so none are drawn yet.
-- **What:** low soft mounds, decor only: no statement names them, no rule reads them, they
-  cast no shadow. **A decor never shows a clue kind of its place** (owner, 2026-12-13 11:08,
-  input/decor_beachgrass.png: the sand mounds carried tufts of beach grass, a kind of the
-  beach; "careful with these objects as sandy areas non-beach related might not get these kind
-  of objects. For the lake we might have no sand typically"). Beach (`beach`): low mounds in
-  the sand floor's own colours, their outline softened into the floor, with small beach
-  things that are no kind of the beach: seashells, a starfish, a sand castle, a toy bucket and
-  spade, flip-flops (never the beach ball, the towel, the swim ring, a rock or the beach
-  grass). Desert (`desert`): wind-rippled mounds of the same sand with a tumbleweed, a dry
-  twig or lizard tracks (never a cactus, a palm, a rock, nor anything of a beach). Snow: white
-  mounds shaded pale blue. No lake or pond shore has decor. What each drawing shows is
-  `decorShows`, read by the test against the kinds of every place with that area. Sizes
-  1 x 1 (64 x 64), 2 across (128 x 64), 2 down (64 x 128), two to six variants each
-  (`assets/art/decor/hills_<ground>_<across>x<down>_<n>.png`, laid by
-  `tool/pixellab/install_hills.py`; the sand recoloured by `tool/pixellab/sand_tones.py`).
-  Until 2026-12-13 the beach and the desert shared one `sand` set with beach grass.
+- **What:** since 2026-12-13 no mound (owner, input/hills_mounds.png: "remove the pale round
+  mounds under the decor; give the Hills area (and the desert's dunes) a rippled dune floor"):
+  the Hills and the High Dunes are drawn on `floors/dunes`, the sand floor's own four colours
+  with soft wind ripples (seamless, mean brightness 213, over the 115 of APP-AST-004;
+  `decorFloorDrawing`; the floor is still sand for every rule), and the decor is **small flat
+  things lying straight on it**, which a person may stand on, since decor lies on free squares
+  (owner, the same day: "if the objects are like flip-flops or sand toys, then characters can
+  be on them. If the objects are like driftwood then characters can't be on them"): only
+  seashells, a starfish, flip-flops, a toy bucket and spade, footprints, lizard tracks
+  (`decorFlatThings`, checked by the test); never driftwood, a log, a rock, a fence, a
+  tumbleweed, a twig or a sand castle. Decor only: no statement names it, no rule reads it, it
+  casts no shadow. **A decor never shows a clue kind of its place** (owner, 2026-12-13 11:08,
+  input/decor_beachgrass.png: "careful with these objects as sandy areas non-beach related
+  might not get these kind of objects"): the beach's things are no kind of the beach (never
+  the beach ball, the towel, the swim ring, a rock or the beach grass); the desert gets tracks
+  in the sand (never a cactus, a palm, a rock, nor anything of a beach). No lake or pond shore
+  has decor. What each drawing shows is `decorShows`, read by the test against the kinds of
+  every place with that area. Sizes 1 x 1 (64 x 64), 2 across (128 x 64), 2 down (64 x 128),
+  two to five variants each (`assets/art/decor/hills_<ground>_<across>x<down>_<n>.png`). The
+  beach's things are cut out of the mound drawings of the morning (kept as
+  `sprites/pixellab/replaced/decor_hills_*_r14.png`) by `tool/pixellab/flat_decor.py`, which
+  also draws the dunes floor and the desert's tracks (Pillow, no PixelLab generation). Until
+  2026-12-13 the decor was low mounds with the things on them, the desert's with a tumbleweed
+  or a dry twig.
 - **How they are spread:** on the area's free squares only (no object), from the case's id
   (a stable hash), so the same case always shows the same hills: about 30% of the free
   squares stay bare; each other square takes one square, or two across or two down where the
