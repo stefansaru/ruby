@@ -102,7 +102,8 @@ mixin ItBook on WordingBase, ItNames {
     BookLine.firstEdition => 'Prima edizione, {year}',
     // Agent draft (2026-12-12), read by nobody fluent.
     BookLine.appVersion =>
-      'I casi corrispondono alla versione {version} dell’app.',
+      'I casi corrispondono alla versione {version} dell’app. Scopri di più '
+          'sull’app sul nostro sito.',
     BookLine.rights => '© {year} Jini Solutions. Tutti i diritti riservati.',
     BookLine.noCopy =>
       'Salvo quanto consentito dalla legge, nessuna parte di questo libro può '

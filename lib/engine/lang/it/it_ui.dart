@@ -344,11 +344,22 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   // Agent draft of PROPOSED English, read by nobody (TODO 142, 265).
   @override
   String get bookMarkButton => 'Nel libro stampato';
+  // The card's two tables (owner, 2026-12-13): agent draft, read by
+  // nobody fluent.
   @override
-  String bookMarkBody(int volume, int edition, int number) =>
-      'Questo caso è nel libro stampato: ${bookVolume(volume)}, '
-      '${bookEdition(edition)}, ${bookCase(number)}. '
-      'Scopri di più sul nostro sito.';
+  String bookFact(BookFact fact) => switch (fact) {
+    BookFact.book => 'Libro',
+    BookFact.title => 'Titolo',
+    BookFact.volume => 'Volume',
+    BookFact.edition => 'Edizione',
+    BookFact.caseNumber => 'Caso',
+    BookFact.appCode => 'Codice app',
+    BookFact.app => 'App',
+    BookFact.mode => 'Modalità',
+    BookFact.difficulty => 'Difficoltà',
+  };
+  @override
+  String get bookMoreOnSite => 'Scopri di più sul nostro sito.';
 
   // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
   // Agent draft, 2026-12-11, read by nobody (TODO 265).

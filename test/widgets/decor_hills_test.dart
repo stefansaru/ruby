@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
+import 'package:ruby/data/christmas.dart' show allSettings, floorOf;
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/widgets/art.dart';
@@ -95,6 +96,74 @@ void main() {
     expect(hills, greaterThan(50));
     // All three sizes are drawn somewhere.
     expect(sizes, <(int, int)>{(1, 1), (2, 1), (1, 2)});
+  });
+
+  test('APP-UX-038 no decor drawing shows a clue kind of its place: the '
+      'beach gets beach things, the desert desert things, no shore has sand '
+      '(owner, 2026-12-13)', () {
+    // Every place with a decor area, and its kinds.
+    var places = 0;
+    for (final MapEntry(key: area, value: ground) in decorHillAreas.entries) {
+      for (final s in allSettings) {
+        if (!s.areas.any((a) => a.name == area)) continue;
+        places++;
+        // The decor's ground is the area's floor.
+        expect(
+          floorOf(area, s.id),
+          decorGroundFloor[ground],
+          reason: '${s.id} $area',
+        );
+        final kinds = <String>{for (final k in s.kinds) k.name.toLowerCase()};
+        for (final MapEntry(key: size, value: drawings)
+            in decorShows[ground]!.entries) {
+          for (final (v, shows) in drawings.indexed) {
+            for (final thing in shows) {
+              final t = thing.toLowerCase();
+              for (final kind in kinds) {
+                // "seashells" is not "shell", "sand mound" is not "dune":
+                // the words themselves, and each inside the other.
+                final clash =
+                    t == kind ||
+                    RegExp('\\b${RegExp.escape(kind)}s?\\b').hasMatch(t) ||
+                    RegExp('\\b${RegExp.escape(t)}s?\\b').hasMatch(kind);
+                expect(
+                  clash,
+                  isFalse,
+                  reason:
+                      '${s.id}: decor $ground ${size.$1}x${size.$2} '
+                      'v${v + 1} shows "$thing", a kind of the place',
+                );
+              }
+            }
+          }
+        }
+      }
+    }
+    expect(places, greaterThanOrEqualTo(3));
+    // The desert gets nothing of a beach, the beach nothing of a desert.
+    const beachThings = <String>{
+      'seashell',
+      'seashells',
+      'starfish',
+      'sand castle',
+      'toy bucket',
+      'toy spade',
+      'flip-flops',
+    };
+    const desertThings = <String>{'tumbleweed', 'lizard tracks', 'cactus'};
+    final desert = {
+      for (final d in decorShows['desert']!.values) ...d.expand((l) => l),
+    };
+    final beach = {
+      for (final d in decorShows['beach']!.values) ...d.expand((l) => l),
+    };
+    expect(desert.intersection(beachThings), isEmpty);
+    expect(beach.intersection(desertThings), isEmpty);
+    expect(beach.intersection(beachThings), isNotEmpty);
+    // No decor on a shore, a lake or anything of water.
+    for (final area in decorHillAreas.keys) {
+      expect(area, isNot(matches(RegExp('Shore|Lake|Pond|Beach'))));
+    }
   });
 
   test('APP-UX-038 the hand-made beach: hills only on its eight free Dunes '

@@ -67,9 +67,8 @@ class WordingPtPt extends WordingPtBr {
   };
 
   @override
-  String emUm(N n) => isPlural(n)
-      ? (isFem(n) ? 'numas' : 'nuns')
-      : (isFem(n) ? 'numa' : 'num');
+  String emUm(N n) =>
+      isPlural(n) ? (isFem(n) ? 'numas' : 'nuns') : (isFem(n) ? 'numa' : 'num');
 
   /// The About card and the licences page in Portugal's words (2026-12-05,
   /// agent drafts; APP-UX-023, APP-UX-024).
@@ -85,6 +84,12 @@ class WordingPtPt extends WordingPtBr {
       'Obrigado a todos os que o criam e mantêm.';
   @override
   String get licencesCaseTick => 'Distinguir maiúsculas';
+
+  /// "a app" in Portugal, as its books' "Código para a app" (agent draft,
+  /// 2026-12-13, read by nobody fluent).
+  @override
+  String bookFact(BookFact fact) =>
+      fact == BookFact.appCode ? 'Código da app' : super.bookFact(fact);
 
   // ---- statements -----------------------------------------------------
 

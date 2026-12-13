@@ -54,10 +54,13 @@ mixin DeStory on WordingBase, DeCommon, DeStatements {
     final finder = c.answerIn(pos);
     final at = c.cells[pos[c.silent]];
     final n = findEntry(findOf(c, mode)).noun;
+    // "auf einer Luke" when the board has two (GEN-074; owner, 2026-12-13,
+    // input/solved_a_hatch.png: as the statements say it).
+    final d = at.kind >= 0 && onlyOne(c, at.kind) ? DeDet.def : DeDet.indef;
     final on = at.kind < 0
         ? ''
-        : '${dePrepArticle(objectPrep(c, at.kind, mode), DeDet.def, DeCase.dat, objectNoun(c, at.kind).g)} '
-              '${objectNoun(c, at.kind).words(DeCase.dat, DeDet.def)} ';
+        : '${dePrepArticle(objectPrep(c, at.kind, mode), d, DeCase.dat, objectNoun(c, at.kind).g)} '
+              '${objectNoun(c, at.kind).words(DeCase.dat, d)} ';
     final area = areaNoun(c, at.area);
     return '${piece(c, finder, mode, first: true)} hat '
         '${n.said(DeCase.acc, DeDet.def)} $on${area.prepArticle} '
@@ -316,9 +319,11 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
     final n = objectNoun(c, kind);
+    final d = onlyOne(c, kind) ? DeDet.def : DeDet.indef;
+    final art = deArticle(d, DeCase.nom, n.g);
     return 'Auf dem Feld **${square(c, cell)}** steht '
-        '${deArticle(DeDet.def, DeCase.nom, n.g)} '
-        '**${n.words(DeCase.nom, DeDet.def)}**. '
+        '${art.isEmpty ? '' : '$art '}'
+        '**${n.words(DeCase.nom, d)}**. '
         '**${c.kinds[kind].behind ? 'Hinter' : 'Auf'}** ist nicht **neben**.';
   }
 

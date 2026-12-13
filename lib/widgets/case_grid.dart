@@ -1231,6 +1231,17 @@ class _GridPainter extends CustomPainter {
             ..color = const Color.fromRGBO(0, 0, 0, shadowAlpha),
         ),
       );
+    } else if (!ms.isInfinite && !onPaper && _cast != null) {
+      // While the board is drawn, each shadow with its object.
+      paintShadowsInFlight(
+        canvas,
+        _cast,
+        _things.order(gridIndex),
+        (List<int> o) => _entrance.flight(_entrance.order[o.first] ?? 0, ms),
+        (List<int> o) => boxOfSquares(c, g, o),
+        board,
+        (List<int> o) => carBob[c.cells[o.first].area] ?? Offset.zero,
+      );
     }
     // The objects, row by row from the top: a lower one over a higher one
     // (docs/ArtStyle.md 9).
@@ -1248,24 +1259,7 @@ class _GridPainter extends CustomPainter {
           : _entrance.flight(_entrance.order[group.first] ?? 0, ms);
       if (flight <= 0) continue;
       final moving = flight < 1;
-      if (moving) {
-        var box = g.rectOf(first.row, first.col);
-        for (final i in group) {
-          final y = c.cells[i];
-          box = box.expandToInclude(g.rectOf(y.row, y.col));
-        }
-        final (shift, squash) = BoardEntrance.at(
-          flight,
-          BoardEntrance.away(box, board),
-        );
-        final foot = box.bottomCenter;
-        canvas
-          ..save()
-          ..translate(shift.dx, shift.dy)
-          ..translate(foot.dx, foot.dy)
-          ..scale(2 - squash, squash)
-          ..translate(-foot.dx, -foot.dy);
-      }
+      if (moving) flownTo(canvas, boxOfSquares(c, g, group), flight, board);
       try {
         final layout = _things.layout(
           group,

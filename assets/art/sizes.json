@@ -937,128 +937,448 @@
    ],
    "status": "draft"
   },
-  "decor/hills_sand_1x1_1.png": {
+  "decor/hills_beach_1x1_1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "decor/hills_sand_1x1_v1.png",
+   "source": "decor/hills_beach_1x1_v1.png",
    "squares": [
     1,
     1
    ],
    "status": "draft"
   },
-  "decor/hills_sand_1x1_2.png": {
+  "decor/hills_beach_1x1_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "decor/hills_sand_1x1_v2.png",
+   "source": "decor/hills_beach_1x1_v2.png",
    "squares": [
     1,
     1
    ],
    "status": "draft"
   },
-  "decor/hills_sand_1x1_3.png": {
+  "decor/hills_beach_1x1_3.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "decor/hills_sand_1x1_v3.png",
+   "source": "decor/hills_beach_1x1_v3.png",
    "squares": [
     1,
     1
    ],
    "status": "draft"
   },
-  "decor/hills_sand_1x1_4.png": {
+  "decor/hills_beach_1x1_4.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "decor/hills_sand_1x1_v4.png",
+   "source": "decor/hills_beach_1x1_v4.png",
    "squares": [
     1,
     1
    ],
    "status": "draft"
   },
-  "decor/hills_sand_1x2_1.png": {
+  "decor/hills_beach_1x1_5.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "decor/hills_beach_1x1_v5.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_beach_1x1_6.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "decor/hills_beach_1x1_v6.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_beach_1x2_1.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     128
    ],
-   "source": "decor/hills_sand_1x2_v1.png",
+   "source": "decor/hills_beach_1x2_v1.png",
    "squares": [
     1,
     2
    ],
    "status": "draft"
   },
-  "decor/hills_sand_1x2_2.png": {
+  "decor/hills_beach_1x2_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     128
    ],
-   "source": "decor/hills_sand_1x2_v2.png",
+   "source": "decor/hills_beach_1x2_v2.png",
    "squares": [
     1,
     2
    ],
    "status": "draft"
   },
-  "decor/hills_sand_2x1_1.png": {
+  "decor/hills_beach_1x2_3.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "decor/hills_beach_1x2_v3.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "decor/hills_beach_1x2_4.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "decor/hills_beach_1x2_v4.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "decor/hills_beach_2x1_1.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     64
    ],
-   "source": "decor/hills_sand_2x1_v1.png",
+   "source": "decor/hills_beach_2x1_v1.png",
    "squares": [
     2,
     1
    ],
    "status": "draft"
   },
-  "decor/hills_sand_2x1_2.png": {
+  "decor/hills_beach_2x1_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
     128,
     64
    ],
-   "source": "decor/hills_sand_2x1_v2.png",
+   "source": "decor/hills_beach_2x1_v2.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_beach_2x1_3.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    64
+   ],
+   "source": "decor/hills_beach_2x1_v3.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_beach_2x1_4.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    64
+   ],
+   "source": "decor/hills_beach_2x1_v4.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_1x1_1.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "decor/hills_desert_1x1_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_1x1_2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "decor/hills_desert_1x1_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_1x1_3.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "decor/hills_desert_1x1_v3.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_1x1_4.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "decor/hills_desert_1x1_v4.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_1x1_5.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "decor/hills_desert_1x1_v5.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_1x1_6.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "decor/hills_desert_1x1_v6.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_1x2_1.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "decor/hills_desert_1x2_v1.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_1x2_2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "decor/hills_desert_1x2_v2.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_1x2_3.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "decor/hills_desert_1x2_v3.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_1x2_4.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "decor/hills_desert_1x2_v4.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_2x1_1.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    64
+   ],
+   "source": "decor/hills_desert_2x1_v1.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_2x1_2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    64
+   ],
+   "source": "decor/hills_desert_2x1_v2.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_2x1_3.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    64
+   ],
+   "source": "decor/hills_desert_2x1_v3.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "decor/hills_desert_2x1_4.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    64
+   ],
+   "source": "decor/hills_desert_2x1_v4.png",
    "squares": [
     2,
     1
@@ -1067,7 +1387,7 @@
   },
   "decor/hills_snow_1x1_1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -1083,7 +1403,7 @@
   },
   "decor/hills_snow_1x1_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -1099,7 +1419,7 @@
   },
   "decor/hills_snow_1x1_3.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -1115,7 +1435,7 @@
   },
   "decor/hills_snow_1x2_1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -1131,7 +1451,7 @@
   },
   "decor/hills_snow_1x2_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -1147,7 +1467,7 @@
   },
   "decor/hills_snow_2x1_1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -1163,7 +1483,7 @@
   },
   "decor/hills_snow_2x1_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -2875,44 +3195,84 @@
    "source": "anim/critter_ladybird_crawl_f3.png",
    "status": "draft"
   },
-  "life/ladybird_hop_f1.png": {
+  "life/ladybird_fly_f1.png": {
    "how": "pixellab_critter",
-   "note": "PixelLab critter frame, as drawn (install_dropins.py, 2026-12-12)",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
    "size": [
     48,
     48
    ],
-   "source": "anim/critter_ladybird_hop_f0.png",
+   "source": "anim/critter_ladybird_fly_f0.png",
    "status": "draft"
   },
-  "life/ladybird_hop_f2.png": {
+  "life/ladybird_fly_f2.png": {
    "how": "pixellab_critter",
-   "note": "PixelLab critter frame, as drawn (install_dropins.py, 2026-12-12)",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
    "size": [
     48,
     48
    ],
-   "source": "anim/critter_ladybird_hop_f1.png",
+   "source": "anim/critter_ladybird_fly_f1.png",
    "status": "draft"
   },
-  "life/ladybird_hop_f3.png": {
+  "life/ladybird_fly_f3.png": {
    "how": "pixellab_critter",
-   "note": "PixelLab critter frame, as drawn (install_dropins.py, 2026-12-12)",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
    "size": [
     48,
     48
    ],
-   "source": "anim/critter_ladybird_hop_f2.png",
+   "source": "anim/critter_ladybird_fly_f2.png",
    "status": "draft"
   },
-  "life/ladybird_hop_f4.png": {
+  "life/ladybird_fly_f4.png": {
    "how": "pixellab_critter",
-   "note": "PixelLab critter frame, as drawn (install_dropins.py, 2026-12-12)",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
    "size": [
     48,
     48
    ],
-   "source": "anim/critter_ladybird_hop_f3.png",
+   "source": "anim/critter_ladybird_fly_f3.png",
+   "status": "draft"
+  },
+  "life/ladybird_fly_f5.png": {
+   "how": "pixellab_critter",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
+   "size": [
+    48,
+    48
+   ],
+   "source": "anim/critter_ladybird_fly_f4.png",
+   "status": "draft"
+  },
+  "life/ladybird_fly_f6.png": {
+   "how": "pixellab_critter",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
+   "size": [
+    48,
+    48
+   ],
+   "source": "anim/critter_ladybird_fly_f5.png",
+   "status": "draft"
+  },
+  "life/ladybird_fly_f7.png": {
+   "how": "pixellab_critter",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
+   "size": [
+    48,
+    48
+   ],
+   "source": "anim/critter_ladybird_fly_f6.png",
+   "status": "draft"
+  },
+  "life/ladybird_fly_f8.png": {
+   "how": "pixellab_critter",
+   "note": "the ladybird flight, drawn by tool/draw_ladybird_flight.py from the PixelLab resting frame (2026-12-13): covers still, hind wings beating",
+   "size": [
+    48,
+    48
+   ],
+   "source": "anim/critter_ladybird_fly_f7.png",
    "status": "draft"
   },
   "life/mouse.png": {
@@ -7373,14 +7733,14 @@
   },
   "objects/dune.png": {
    "how": "pixellab64",
-   "note": "Drawn by tool/draw_dune.py on 2026-12-13 (owner, that morning: the clue dune low and rounded with a little beach grass, not a pyramid): front-on 3/4, transparent, 64 a square.",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "tool/draw_dune.py",
+   "source": "raw/dune_v1.png",
    "squares": [
     1,
     1
@@ -7389,14 +7749,14 @@
   },
   "objects/dune_2.png": {
    "how": "pixellab64",
-   "note": "Drawn by tool/draw_dune.py on 2026-12-13 (owner, that morning: the clue dune low and rounded with a little beach grass, not a pyramid): front-on 3/4, transparent, 64 a square.",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "tool/draw_dune.py",
+   "source": "raw/dune_v2.png",
    "squares": [
     1,
     1

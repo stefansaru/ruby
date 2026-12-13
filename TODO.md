@@ -424,7 +424,7 @@ Items added after the sections above were full; numbered on from 133.
 242. [ ] **Fifteen more languages, on the owner's word only, for charlie** (owner, 2026-12-08: not in bravo, "These could go in charlie"; docs/process/Releases.md) (owner, 2026-12-05: "please add to the TODO list to translate the game into the following languages, but don't do this right now, wait for my go later"): Polish, Russian, Ukrainian, Turkish, Hungarian, Swedish, Czech, Irish, Serbian, Bulgarian, Croatian, Danish, Finnish, Greek, Norwegian. Polish is already in the game as an agent draft (TODO 142): here it means a full pass. Each new language is a folder of `lib/engine/lang/` (docs/features/Translation.md), its fonts checked for the script (Cyrillic, Greek: APP-UX-009's four fonts may lack them), and the review prompts of `tool/write_review.dart`. Do not start before the owner says go. **(owner, then agent)**
 244. [ ] **Rooms waiting for a drawing or a name after the room audit of 2026-12-05** (docs/Settings.md, "The round of 2026-12-05"): the Bathrooms, Cafes, Canteens, Tents, Field, Bridge, Bank's safe, Flower Rows, the Bakeries, Pantry, Store Room, Toy Shop, Wrapping Room, Tack Room, Spice Lane and Tea Stall wait for the seventeen new drawings; the IT Office's Reception and Open Office, the Police Front Desk and Detectives and three Arena rooms wait for the long desk (drawn, `wide/long_desk`) to be named in all eight languages. When each comes, its room changes and the packs are made again. 2026-12-05, problem 85 ("Out now + toy counter"): the museum display case left every room but the Museum's at once (City Shop, Paris and Rooftops Bakeries, Toy Shop, Department Store; docs/Settings.md, "The display case leaves the shops"); the Toy Shop also waits for the **toy counter** (prompted: `objects_long_toys_1`, docs/Art.md 12.47), which then becomes its must in place of the service counter; the two Bakeries' long table gives way to the pastry case. **Drawn 2026-12-05** (`input/new26`, docs/Art.md 12.49): all seventeen of the audit, the eight shop objects and the toy counter are cut into `assets/art/` (the corner cafe counter without its variant 2 sw, held back: drawn as a U); kinds, files, rooms and footprints for the data in `output/new26_check/placement.md`. Placed 2026-12-05 (docs/Settings.md, the room table of that day) and every pack made again. Left (2026-12-08): the open point of item 246; the long desk's name (drawn, `wide/long_desk.png`, in no place's data yet). The held sw2: cut 2026-12-05 from `input/new27` (an L, the quarter empty; docs/Art.md 12.49). Before that: owner, 2026-12-05, "Ask again" (variant 2 has no south-west drawing until it comes): prompt 1 of `output/prompts/all_art_prompts.txt`, `objects_long_rooms_3_sw2`, cut over `wide/corner_cafe_counter_sw2.png` by `cut_cafe_sw2` (docs/Art.md 12.49). **(owner: item 246; generate the one drawing)**
 
-245. [ ] **The release key: back it up, take it to the Mac, keep it for the store** (owner, 2026-12-05: "New release key", so that builds from the Windows PC and the Mac mini both install on the phone as updates; docs/process/Building.md). Made 2026-12-05: `C:\Users\stefa\.android-keys\ruby-release.jks` (alias `ruby`, outside the repository), its passwords in `android/key.properties` (ignored by git), read by `android/app/build.gradle.kts`; the phone's app was uninstalled once and runs the build signed with it. Left: (a) **back up** (owner, 2026-12-08: to do; the two files are `C:\Users\stefa\.android-keys\ruby-release.jks` and `C:\Users\stefa\github\ruby\android\key.properties`) the .jks file and `key.properties` together somewhere safe and private (a password manager or an encrypted USB stick; not GitHub, not a shared cloud folder): an app published with a lost key can no longer be updated; (b) only if the Mac mini should also build for Android (it is meant for the iPhone, item 247): copy both to it by hand (USB stick or AirDrop), the key to e.g. `~/.android-keys/ruby-release.jks`, `key.properties` into the clone's `android/` folder with its `storeFile=` line changed to the Mac path; (c) done 2026-12-07: the alpha bundle was uploaded to the Play Console (docs/process/Releases.md); a new app there is under Play App Signing with this key as the upload key, so a lost upload key can be reset by Google (to confirm in the Console, Setup, App signing); (d) optional: move the keystore from JKS to PKCS12 (keytool's advice). Never commit the key or its passwords; without `key.properties` a release build falls back to the debug key and the phone refuses it as an update. **(owner: a, b)**
+245. [x] **The release key: back it up, take it to the Mac, keep it for the store** (owner, 2026-12-05: "New release key", so that builds from the Windows PC and the Mac mini both install on the phone as updates; docs/process/Building.md). Made 2026-12-05: `C:\Users\stefa\.android-keys\ruby-release.jks` (alias `ruby`, outside the repository), its passwords in `android/key.properties` (ignored by git), read by `android/app/build.gradle.kts`; the phone's app was uninstalled once and runs the build signed with it. Left: (a) **back up** (owner, 2026-12-08: to do; the two files are `C:\Users\stefa\.android-keys\ruby-release.jks` and `C:\Users\stefa\github\ruby\android\key.properties`) **done 2026-12-13 (owner: "These have been backed up")**: the .jks file and `key.properties` together somewhere safe and private (a password manager or an encrypted USB stick; not GitHub, not a shared cloud folder): an app published with a lost key can no longer be updated; (b) only if the Mac mini should also build for Android (it is meant for the iPhone, item 247): copy both to it by hand (USB stick or AirDrop), the key to e.g. `~/.android-keys/ruby-release.jks`, `key.properties` into the clone's `android/` folder with its `storeFile=` line changed to the Mac path; (c) done 2026-12-07: the alpha bundle was uploaded to the Play Console (docs/process/Releases.md); a new app there is under Play App Signing with this key as the upload key, so a lost upload key can be reset by Google (to confirm in the Console, Setup, App signing); (d) optional: move the keystore from JKS to PKCS12 (keytool's advice). Never commit the key or its passwords; without `key.properties` a release build falls back to the debug key and the phone refuses it as an update. **(owner: a, b)**
 246. [ ] **Open points from placing the new26 objects** (2026-12-05, docs/Settings.md). (a) Done 2026-12-05, "Swap out small props": the bin and the paint pot left the Home and Grandma's House, the ladder the cats' Home; the washstand is in the Bathrooms of the Home and Grandma's House (block for people; a table top cats may sit on, GEN-073). (b) Done the same day: the vanity unit is in the Bathrooms of Grandma's House and the cats' Home too, in place of the wardrobe. (c) Done, "Remove the desk": the reception desk left the City Bank. (d) Done, the bread rack: cats stay off it (no change). The Garages kept their minimums: the Home's a cardboard box, Grandma's a sledge, the cats' a cat tree. Left: the cats' Home has no washstand, one code short (the ladder freed one, the vanity unit took it): one more of its kinds would have to go. Packs made again. **(owner: which kind of the cats' Home makes room for the washstand, or none)**
 247. [ ] **The first iPhone build, on the Mac mini** (owner, 2026-12-05: "the mac mini would be used to make an iphone build"; docs/process/Building.md, "On the Mac: the iPhone build"). The iPhone app is signed by Xcode with the owner's Apple account, not with the Android key of item 245. Steps: Xcode, Flutter and CocoaPods on the Mac; clone; `pod install`; in Xcode choose the Team of the owner's Apple ID (a free one installs on the owner's own iPhone for 7 days at a time; the paid Apple Developer Program is needed for TestFlight and the App Store); Developer Mode on the iPhone; `flutter run --release`. Then look at it on the iPhone: sound with the ring/silent switch (APP-UX-011, "ambient"), haptics, fonts, the safe areas of the notch, the About card's link. Never built for iOS so far. **(owner: Apple ID, the Mac; agent: fixes for what the iPhone shows)**
 248. [ ] **Leftover white inside drawings, fixed by hand** (owner, 2026-12-05, problem 96: "Wheels contain white ... fix them myself, manually"; docs/Art.md 12.50). The scan lists the patches (`output/white_check/white_patches.md`, `contact_*.png`, made by `output/white_check/scan_white.py`); the owner erases the white to transparent in `assets/art/` (same size, PNG) and adds each fixed file with `py -3 tool/hand_fixed.py add <path>` to `assets/art/hand_fixed.txt`, which no cutter, `normalise_art.py` or `pixel_pass.py` writes over (built 2026-12-05). Then the agent runs the scan again and looks at the fixed files at game size. **(owner: the fixes; agent: check after)**
@@ -2206,7 +2206,7 @@ in docs/History.md). Every item named here says what is left.
     square in the board's order, behind a switch that keeps the old look; tests; pictures of
     every place in the three modes in output/scratch/more68/; docs (Borders.md out of drafts,
     requirements, Art.md, DoneLog); a release APK of the branch.
-    Built as asked (docs/Borders.md 0, APP-UX-043, docs/Art.md 19); questions Q5 to Q8 in
+    Built as asked (docs/Borders.md 0, APP-UX-043, docs/Art.md 20); questions Q5 to Q8 in
     docs/Borders.md 8 (side walls thin, faces pale, doors on the outline, the extras not drawn).
 - **Filters and Recent (owner, same night):** "Add a filter in each window of the mode (detective
   mode, cat mode, christmas mode) that shows a filter icon in the same style as the rest of our UI.
@@ -2416,3 +2416,129 @@ in docs/History.md). Every item named here says what is left.
     made again) and the engine lit as by four; grid lines with more contrast. docs/Borders.md 9,
     DoneLog; pictures output/scratch/more72/. Choices to confirm: fences and railings keep square
     corners; the storybook nose heading up is today's red one.
+- Owner 2026-12-13 late morning: the new words for filters, Recent and "Leave the lesson?"
+  approved as written; Q4 one of each item per counter (no two teapots); started cases (a saved
+  board, APP-GAM-012) show in the lists "a pulsating hourglass over a question mark" in the place
+  of the found icon (solved cases keep the found icon); History: the Castle kitchen's cooking pot
+  over a hearth is a light kind that glows. Auto-advance: the owner thought it dropped; explained,
+  to rule. Q6 and Q7 left as they are (not chosen).
+  - Auto-advance: dropped (owner, after the explanation): remove APP-GAM-019's code, test and requirement (moved to History.md with the reason: counted from the board alone it almost never changed the selection).
+- Owner 2026-12-13 11:08 (input/decor_beachgrass.png): "Beach grass is also found in other grassy
+  patches. We should redraw other grassy patches to include beach stuff like seashells, sand
+  castles, sand toys, slippers etc. careful with these objects as sandy areas non-beach related
+  might not get these kind of objects. For the lake we might have no sand typically. Please check
+  for consistency and accuracy." So: the decor mounds must never look like a clue kind (the beach
+  grass is a kind); beach decor gets small beach things (shells, a sand castle, a bucket and spade,
+  flip-flops), never a clue kind of that place (the beach ball is one: check the list per place);
+  desert dunes get desert decor; lake shores no sand decor; a check that no decor drawing
+  matches a kind of its place.
+  - [x] **Done 2026-12-13 (worktree agent):** the beach's Dunes get `decor/hills_beach_*` (shells,
+    a starfish, a sand castle, a toy bucket and spade, flip-flops on low mounds of the floor's own
+    sand), the desert's High Dunes `decor/hills_desert_*` (ripples, a tumbleweed, a dry twig, lizard
+    tracks); no decor on any shore; `decorShows` lists what each drawing shows and
+    `decor_hills_test` checks it against every place's kinds. The Sledge Hill's smooth snow mounds
+    are kept: **owner to rule** whether they read as the `snow pile` kind (a redraw with sledge
+    tracks is the alternative). ArtStyle 22, Art.md 19; pictures output/scratch/more74/.
+- Owner 2026-12-13: "When objects are placed when the grid is initialized, we should show them coming with their shadow too": the opening animation (objects arriving on the board, APP-UX-020 motion) carries each object's shadow with it, in step, never appearing before or after the object.
+  - [x] **Done 2026-12-13 (worktree agent):** each object's own shadow (`BoardCast.each`) flies
+    with it by the same `flownTo`, from the moment it comes in; one layer at the still board's
+    strength. APP-UX-020; `board_life_test`.
+- Owner 2026-12-13 11:13 (input/dune.png): "This dune looks shitty. Dunes should have the same
+  shade of sand. If they're inaccessible then they should show obstacles like tree trunks rocks
+  shipwreck etc." Ruled (multiple choice): the dune kind redrawn as a low dune in the sand floor's
+  own colours with a weathered driftwood trunk and a brushwood sand fence across it (blocked; no
+  clue kind inside it: rocks are beach kinds); still "Nobody can be here."; its variants too.
+  - [x] **Done 2026-12-13 (worktree agent):** `objects/dune`, `dune_2` a low dune in the floor's
+    sand with a driftwood trunk and a brushwood sand fence (PixelLab; `sand_tones.py`), still
+    "Nobody can be here.". ArtStyle 22, Art.md 19.
+- Owner 2026-12-13 11:18 (input/solved_a_hatch.png): "... found the ring on [a] hatch..." because
+  there are more than one hatches": the solved line (and the hint and story sentences) uses the
+  indefinite article when the board holds more than one of that kind, as the statements do
+  ("beside a hatch"); every language's equivalent; a test over cases with two of a kind.
+  - [x] **Done 2026-12-13 (worktree agent):** the solved line and the hint "on is not beside" say
+    "a" for one of two in every language (Polish has no article); GEN-074, History.md;
+    `test/lang/indefinite_solved_test.dart`.
+- Owner 2026-12-13: "The ladybug animation is inaccurate. She is flapping her red wing covers rather than her wings": redraw the ladybird's flight frames: the red wing covers (elytra) lift and stay open and still, the thin clear hind wings beat under them; at rest the covers closed, no wings showing. Check every winged critter for the same fault (beetles, the scarab, bees, flies).
+  - [x] **Done 2026-12-13 (worktree agent):** eight `fly` frames (`tool/draw_ladybird_flight.py`):
+    covers lift once and stay still, the clear hind wings beat; at rest covers closed. The other
+    winged critters checked: no other fault. Art.md 19.
+  - [x] **Done 2026-12-13 (worktree agent), the book icon and its card:** a closed book drawn in
+    the bar icons' style (`ui/icon_book`, `tool/draw_book_icon.py`) on no disc, in the same
+    place, also the menu's "Book code" icon; the card as two tables, Book (Title, Volume,
+    Edition, Case, App code) and App (Mode, Difficulty, Case), then "Find out more on our
+    website." and the button; the repeated title line and sentence gone. No Page row: the app
+    records no page and each language's book has its own pages (asks the owner whether the
+    book build should record them). New labels PROPOSED English, other languages agent drafts.
+    APP-UX-036, docs/features/BookCodes.md; pictures in output/scratch/more73/.
+- Owner's rulings of 2026-12-13, relayed by the coordinator (also listed on main):
+  - [x] **Done 2026-12-13 (worktree agent):** (a) auto-advance dropped: APP-GAM-019's code
+    (`boardOpenSquares`, `oneSquareLeft`) and its two tests removed, the requirement retired
+    and moved to docs/History.md (counted from the board alone it almost never changed the
+    selection). (b) A started case shows in its list a pulsing hourglass over a question mark
+    in the place of the find (`ui/mark_started`, `tool/draw_started_icon.py`; still under
+    reduced motion; APP-GAM-012; `test/screens/started_mark_test.dart`); solved cases keep
+    the find. (c) One of each item per counter: no top laid twice on one table (APP-UX-038,
+    `test/widgets/kind_tops_once_test.dart`). The words for the filters, Recent and "Leave the
+    lesson?" approved by the owner as written (noted).
+- Owner 2026-12-13 (History mode, after bravo): "we could write "Most viking homes had no windows
+  and no chimneys" as a small hint as the others (cat, christmas frosty etc..)": each History place
+  shows a short period note in the case's rules area, with the bulb, like the Cats and Christmas
+  rule lines; it explains what the board lacks or has (no windows, a smoke hole...), drawn from
+  docs/drafts/history_research (one or two notes per place, accurate, dated, proposed copy for the
+  owner before it is written into every language). Into docs/drafts/History.md.
+- Owner 2026-12-13 midday: the book card labels approved; bravo is 1.1.0 build 2; the books'
+  copyright page says "The cases match version {version} of the app. Find more about the app on
+  our website." printed right above the URL to ruby; the three waiting translations (es
+  "exactamente 1 más", ro "nicio pisică femelă", pl "pan / pani") go to ChatGPT and Gemini again
+  for a rewording both agree on, then applied.
+- Owner 2026-12-13: no decor on the Sledge Hill (the snow mounds could read as the "snow pile"
+  kind); fences and railings keep square corners; the three disputed audit findings (A-10 two rug
+  drawings on one board, B-12 a window pane past the wall, B-19 the train seats): pictures of the
+  options, then ask again; the 44 disputed minor faults: a review page with a tick per item.
+- Owner 2026-12-13, on the disputed three (output/scratch/more75): A-10 keep two rug drawings on one board; B-12 the window seat's pane kept inside the wall, drawn like the other windows; B-19 the train seats facing each other in turn (the seat and its mirror).
+- Owner 2026-12-13, the 44 disputed minor faults (review page disputed_44.html): 34 leave, 3 no
+  choice (rock_pool_lying_v2, door_side_log_v1, train_nose_n_vintage_v2: left), 7 redraw:
+  - ski_lift_v1/v2: "make this object bigger, like two squares tall, show the cable. In the ski
+    resort concept we should define ski routes, and poles separate from ski chairs, drawn with
+    connecting cables, minimalistic ... like connecting parking lot with summit or similar.
+    Please let's explore this concept a bit further" (options with mockups first).
+  - bar_counter_standing_v2: "fewer taps, otherwise it's hard to read. Maybe 3 taps".
+  - train_nose_n_vintage_v1: "keep this one for future use, but for now we should have the wide
+    locomotive".
+  - vanity_unit_standing_v1: redraw.
+  - tiles/stone_v2, stone_v3: "avoid these kind of square tiles, perhaps make the square as big
+    as the tile itself. ask me clarifications, give me visual options".
+  - Notes: sales_counter_standing_vintage_blank_v2: "depending on the objects placed on the
+    counter, the counter should carry that name, e.g. kitchen counter if kitchen counter stuff are
+    on it"; toy_counter: "should define placement points for additional objects on these
+    counters" (tops placement points per counter drawing, like the perch points);
+    door_side_log_v1: "i don't understand the problem, please show me a visual on the problem".
+- Owner 2026-12-13, on the options (output/scratch/more76): the stone floor stays plain stone with
+  no joints (D; the square-tile drafts v2/v3 dropped); the log door draft stays unused; counter
+  names keep coming from the kind (its tops match it). The ski resort, concept C: pylons as
+  one-square objects in a line from a Car Park (the Base Station renamed) to the Summit, the cable
+  drawn by code between them; the chairs hang still at their places, slightly bobbing up and down
+  like the trains, a little bigger, and people can be on them ("ski chair", a seat); a new area
+  "Piste" (groomed stripes, orange edge poles) from the Summit down, "on the Piste"; the cases are
+  made again. Ski lift redraw (two squares tall, the cable shown) folded into this.
+  - The ski resort concept C goes into bravo (owner).
+  - Done 2026-12-13 (worktree agent): the copyright page's line is the owner's two sentences
+    in all nine book languages (`BookLine.appVersion`; English the owner's, the rest agent
+    drafts), printed right above the website (`page_copyright`, `book_style.css`;
+    docs/features/Books.md). Books not built.
+  - Done 2026-12-13 (worktree agent): the translations asked of ChatGPT and Gemini (two rounds,
+    docs/features/Translation.md): ro "Nu își împărțea zona cu nicio pisică femelă" / "Își
+    împărțea zona cu exact N ..." and pl "postać męska / postać żeńska" applied (both agreed);
+    es "exactamente 1 más" left (ChatGPT rejects "ocupante" for an object, Gemini wants "1
+    ocupante más"). `test/lang/midday_rewordings_test.dart`.
+- Owner 2026-12-13 (a Romanian speaker), the Romanian count-in-area sentence (Cats): "Era în
+  aceeași zonă cu încă …": one "Era în aceeași zonă cu încă o pisică." / "… cu încă un motan.";
+  several "… cu încă 2 pisici." / "… cu încă 2 motani."; none "Nu mai era nicio altă pisică în
+  zona ei." / "Nu mai era niciun alt motan în zona sa."; "motan/motani" only when every cat
+  counted is a male, otherwise "pisică/pisici" (owner: "please state accurately if all are males,
+  use motani/motan, otherwise pisici/pisica"). Replaces "Își împărțea zona cu exact N" and
+  "pisică femelă".
+- Owner 2026-12-13, on the walls build r2: "The light parallelograms look weird, I think we should
+  take them out. There should be walls on the edges of the grid." Ruled: the window sunlight
+  patches removed; a room at the board's edge gets its outer wall there (with its windows and
+  doors), outdoor areas stay open to the edge (multiple choice: rooms only); replaces R6 for rooms.

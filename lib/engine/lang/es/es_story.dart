@@ -84,9 +84,12 @@ mixin EsStory on WordingBase, EsNames, EsCommon {
           esInKinds.contains(c.kinds[at.kind].name) ||
           insideVehicle(c, at.kind, mode);
       // "detrás del mostrador" (GEN-099).
+      // "sobre una trampilla" when the board has two (GEN-074; owner,
+      // 2026-12-13, input/solved_a_hatch.png: as the statements say it).
+      final art = onlyOne(c, at.kind) ? o.el : o.un;
       on = c.kinds[at.kind].behind
-          ? 'detrás ${esDe('${o.el} ${o.word}')} '
-          : '${inside ? 'en' : 'sobre'} ${o.el} ${o.word} ';
+          ? 'detrás ${esDe('$art ${o.word}')} '
+          : '${inside ? 'en' : 'sobre'} $art ${o.word} ';
     }
     return '**$taker** ${f.did} $what $on${inArea(c, at.area)}.';
   }
@@ -313,11 +316,11 @@ mixin EsHints on WordingBase, EsNames, EsCommon, EsStatements, EsStory {
   /// estar **junto a** él." (GEN-068, 2026-12-04; agent draft.)
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) {
-    // "tiene la **silla**": the one on that square, so the definite
-    // article (ChatGPT + Gemini (second opinion), 2026-12-06; "tiene una
-    // **silla**" until then where the case has more than one).
+    // "tiene la **silla**" when the case has one, "tiene una **silla**"
+    // when it has more (owner, 2026-12-13: the hints as the statements;
+    // the definite article everywhere from 2026-12-06, ChatGPT + Gemini).
     final n = objectOf(c, kind);
-    final what = 'tiene ${n.el} **${n.word}**';
+    final what = 'tiene ${onlyOne(c, kind) ? n.el : n.un} **${n.word}**';
     // "estar sobre ella no es estar junto a ella": the pronoun agrees
     // with the object (review, 2026-12-04).
     final it = n.plural ? (n.fem ? 'ellas' : 'ellos') : (n.fem ? 'ella' : 'él');

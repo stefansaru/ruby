@@ -385,7 +385,7 @@ of that language beside them (`output/translation/review_<code>.md`).
 | MT-26.3 | Read a hint | In a Hard case, the lamp; step through to the end, and "Last step". | Every step a whole sentence; the buttons are inside the card, whole words, not cut. |
 | MT-26.4 | The glossary | Menu, Glossary; scroll to the objects. | Objects in the order of that alphabet (an accented first letter among its plain one); each card's "it" agrees with the object. |
 | MT-26.5 | Lesson 1 | Tutorial tab, lesson 1, the walkthrough to its end. | The buttons whole and inside the card; the texts fit. |
-| MT-26.6 | The cats and Christmas | Switch to the cats, open a Hard case; then Christmas, a Hard case. | Cats are cats, males and females (no man, woman, person); with the mouse, "exactly 2" without calling them cats; at Christmas characters, boys and girls (Polish: "pan/pani", "postać", TODO 145). The list line counts cats or characters. |
+| MT-26.6 | The cats and Christmas | Switch to the cats, open a Hard case; then Christmas, a Hard case. | Cats are cats, males and females (no man, woman, person); with the mouse, "exactly 2" without calling them cats; at Christmas characters, boys and girls (Polish: "postać męska/żeńska", "postać", since 2026-12-13). The list line counts cats or characters. |
 | MT-26.7 | A ship and a forest | A case on the ship and one in the forest with a "Cabin". | Each named as that place says it (a ship's cabin, a forest hut). |
 | MT-26.8 | A long title | The case with the longest title of the language (`output/shots/layer/<code>/34_case_longest_title.png` shows which). | The title on two lines, whole, the icons of the bar where they always are. |
 
@@ -579,7 +579,7 @@ Not run. APP-GAM-005, APP-GAM-017, APP-UX-008, APP-UX-012, APP-UX-014; pictures 
 | MT-40.5 | No random on Tutorial | Open the Tutorial tab, then Very easy. | No "Generate a random case" under the lessons; it is under Very easy and every level. |
 | MT-40.6 | Pulse | In a case, place a person on the right square, then one on a wrong square. | Right: the piece swells twice, then the list scrolls to the next card. Wrong: one swell, nothing scrolls. With the phone's "Remove animations": no swell, the list jumps. |
 
-### MT-41: The bravo round on a phone (2026-12-13; APP-UX-040 to APP-UX-042, APP-GAM-012, APP-GAM-019, APP-UX-038)
+### MT-41: The bravo round on a phone (2026-12-13; APP-UX-040 to APP-UX-042, APP-GAM-012, APP-UX-038)
 
 Written 2026-12-13 by the docs sync of stage 4, from what was built on 2026-12-12 and 13 and
 not yet seen on a phone (TODO 268). Expected results are the requirements' words.
@@ -592,6 +592,5 @@ not yet seen on a phone (TODO 268). Expected results are the requirements' words
 | MT-41.4 | Hide grids | In the filter turn "Hide grids" off. | A small board beside each case's name, a solved case's board solved. |
 | MT-41.5 | The Book page's filter | Open the Book door's page, then its filter. | Book, Edition, Difficulty and Location chips; the printed cases listed by them. |
 | MT-41.6 | Resume | Place two pieces and a cross, select a third person, go back to the list, close the app, reopen the case. | The pieces, the cross, the selection and Undo as they were, with no message; Start again or a solve forgets it. |
-| MT-41.7 | The next person | Place people until somebody waiting has one square left on the board. | That person is selected after the placement. |
 | MT-41.8 | Critters | Open an outdoor case with motion on; wait a minute; tap a critter; place a piece on a critter's square. | A critter now and then, never on an object or just above one; a tap makes it hop with a chirp (silent with Sound off); a placed piece makes it run off. None with the phone's reduced motion. |
 | MT-41.9 | The PixelLab art | Open a case of each mode. | The drawings read at a glance; a sofa at the top of a room is drawn over the wall at its back; no table shows the same top twice. **Judge** the art. |

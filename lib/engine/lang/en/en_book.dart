@@ -94,7 +94,9 @@ mixin EnBook on WordingBase, EnCommon, EnStory {
     BookLine.firstEdition => 'First edition, {year}',
     // The app version the book matches (owner, 2026-12-12: "the books must
     // match the app"; docs/features/Books.md). PROPOSED COPY.
-    BookLine.appVersion => 'The cases match version {version} of the app.',
+    BookLine.appVersion =>
+      'The cases match version {version} of the app. Find more about the app '
+          'on our website.',
     BookLine.rights => '© {year} Jini Solutions. All rights reserved.',
     BookLine.noCopy =>
       'Except as permitted by law, no part of this book may be reproduced, '

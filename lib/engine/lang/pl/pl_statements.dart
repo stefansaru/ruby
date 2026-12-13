@@ -15,18 +15,17 @@
 /// - A denied statement about everyone is said with "nikt" and "żaden"
 ///   ("Nikt nie był w kuchni"), never "wszyscy nie byli".
 /// - Cats are counted as cats ("2 koty", "kocur", "kotka"; owner, 2026-12-03) and the cast
-///   of Christmas as "postacie", "panowie" and "panie". The owner's
-///   ruling of 2026-12-01 (friend, boy and girl at Christmas in every
-///   language) was weighed against these and they were kept: "pan" and
-///   "pani" are how a Polish story speaks of anyone politely (Pan
-///   Bałwan, Pani Mikołajowa) and fit Santa, a snowman and a reindeer,
-///   where "chłopiec" would make an old Santa a little boy; "postać" (a
-///   character) is neither a man, a woman nor a person, and takes the
-///   number without the virile forms "przyjaciel" would need. Accepted by
-///   the owner's ruling of 2026-12-01 ("Accept"); a native reviewer may
-///   still say otherwise (TODO 142). Since the ruling of 2026-12-08
-///   ("character(s)" at Christmas in every language) "postać" is that
-///   ruling's own word, unchanged.
+///   of Christmas as "postacie", "postacie męskie" and "postacie żeńskie"
+///   (owner, 2026-12-13 midday; ChatGPT and Gemini agreed, both on the
+///   words and on the adjective after the noun). From 2026-12-01 the
+///   males and females were "panowie" and "panie" (Pan Bałwan, Pani
+///   Mikołajowa), rejected because elves, reindeer and a penguin read
+///   oddly as "pan" and "pani"; "chłopiec" would make an old Santa a
+///   little boy. "Postać" (a character) is neither a man, a woman nor a
+///   person, and takes the number without the virile forms "przyjaciel"
+///   would need; since the ruling of 2026-12-08 ("character(s)" at
+///   Christmas in every language) it is that ruling's own word. A native
+///   reviewer may still say otherwise (TODO 142).
 library;
 
 import '../../clue.dart';

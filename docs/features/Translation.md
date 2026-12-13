@@ -442,7 +442,8 @@ statement about a look or a sex never counts the mouse (GEN-059) and calls the c
 cats. Each language's words for
 a man, a woman and a person, and for a cat, are listed in
 `test/lang/story_words_test.dart`, which reads every shipped statement, rule, card,
-lesson line and glossary text of the two stories. Polish says "pan/pani" and "postać"
+lesson line and glossary text of the two stories. Polish says "postać męska/żeńska" (since 2026-12-13;
+"pan/pani" until then) and "postać"
 at Christmas instead of boy/girl and friend: accepted by the owner's ruling of
 2026-12-01 ("Accept"; the translator's reasons are in `pl_statements.dart`: "chłopiec/
 dziewczynka" reads as children, and Santa and Mrs Claus are not); its cats are
@@ -575,7 +576,7 @@ its German column is no longer needed.
 - The native review of the six drafts (TODO 142, with TODO 105); after it, the names of
   the rest of the Christmas cast (Santa and Mrs Claus are local since 2026-12-03).
 - Romanian and Polish "Incorrectly placed." without agreement (TODO 146). (Polish
-  "pan/pani" and "postać" at Christmas: accepted by the owner on 2026-12-01.)
+  "postać męska/żeńska" and "postać" at Christmas: 2026-12-13, see below.)
 - **The owner's to decide** (TODO 119): the names in the list (each language's own
   name, as built, or the English names the ruling used); the American words of
   `en_us.dart`. (Settled 2026-12-01: the unreviewed languages stay on the menu as
@@ -1783,3 +1784,20 @@ question (`output/translation/ai/2026-12-12_audit_unclear_{chatgpt,gemini}.md`):
 | pt-PT "na Plataforma 2" | "no Cais 2" | "no Cais 2" | "no Cais 1/2/3" |
 
 Two models agreeing is not a native speaker: the native read of TODO 142 stays open.
+
+## The three waiting translations (2026-12-13 midday)
+
+**Why:** the owner (TODO.md, "Owner 2026-12-13 midday") sent the three left open on
+2026-12-12 to ChatGPT (`gpt-6.2-sol`) and Gemini (`gemini-4-neon`) again, for a rewording both
+agree on, then applied. One neutral question for the three (the English meaning, the current
+sentence, what the count includes and who the subjects are), then each was shown the other's
+answer (`output/translation/ai/2026-12-13_three_r{1,2}_{chatgpt,gemini}.md`).
+
+| Sentence | ChatGPT | Gemini | Applied |
+|---|---|---|---|
+| es "Contando el reloj de bolsillo, en su zona había exactamente **1** más." | first "aparte de ella, había exactamente 1 ocupante" plus a second sentence on what is counted; shown the other's, keeps the current sentence: "ocupante" is someone, not a watch | first "compartió su zona con exactamente 1 ocupante"; shown the other's, "en su zona había exactamente 1 ocupante más" (the imperfect) | nothing: they disagree on "ocupante" |
+| ro "În zona sa nu mai era **nicio** pisică femelă." (and "mai erau exact 2 ...") | first "în afară de personajul care vorbește, nu se afla nicio ..."; shown the other's, accepts it and picks it | "Nu își împărțea zona cu **nicio** pisică femelă." / "Își împărțea zona cu exact **2** pisici femele.": "nu mai era" reads as "no longer", and "mai" as if a speaking tom were a female cat | the two agreed: "Nu își împărțea zona cu nicio ...", "Își împărțea zona cu exact N ..." for every count of the others of a sex or a look, in every story (`ro_statements.dart`) |
+| pl "Każdy pan był na krawędzi planszy." (pan/pani for elves, reindeer, a penguin) | "postać męska / postać żeńska" | "męska postać / żeńska postać"; shown the other's, accepts the order after the noun (a category label) | "postać męska", "postać żeńska" (feminine: "każda", "żadnej innej", "2 inne postacie męskie"; `pl_grammar.dart`, `pl_names.dart`); the lesson line "Dokładnie 1 inna postać męska" through `{one:maninny}` |
+
+The Spanish line stays for the native read (TODO 142). Tests:
+`test/lang/midday_rewordings_test.dart`. Two models agreeing is not a native speaker.

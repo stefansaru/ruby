@@ -82,7 +82,10 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
           : inside
           ? 'dans'
           : 'sur';
-      on = '$prep ${objectNoun(c, at.kind).theWord} ';
+      // "sur une trappe" when the board has two (GEN-074; owner,
+      // 2026-12-13, input/solved_a_hatch.png: as the statements say it).
+      final o = objectNoun(c, at.kind);
+      on = '$prep ${onlyOne(c, at.kind) ? o.theWord : o.aWord} ';
     }
     // The object first, where the thing lay: "a trouvé le rubis sur la
     // chaise dans la Cuisine" (owner, 2026-12-06 (review walkthrough);
@@ -365,7 +368,8 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
         ? 'dedans'
         : 'dessus';
     return frTypo(
-      '${capital(n.le)}**${n.word}** ${n.plural ? 'sont' : 'est'} sur la case **${square(c, cell)}** : '
+      // "Une **trappe**" when the case has two (owner, 2026-12-13).
+      '${onlyOne(c, kind) ? capital(n.le) : '${capital(n.un)} '}**${n.word}** ${n.plural ? 'sont' : 'est'} sur la case **${square(c, cell)}** : '
       "être **$on** n'est pas être **à côté**.",
     );
   }

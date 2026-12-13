@@ -496,15 +496,17 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     chars: 24,
     fit: _oneLine,
   ),
-  'bookMarkTitle': Where(
+  'bookFact': Where(
     'Case screen',
-    'the card the book icon opens > its title line: volume, edition and case',
-    chars: 32,
+    'the card the book icon opens > its two tables: a heading ("Book", '
+        '"App") or a row label at the left of a value ("Title", "Volume", '
+        '"Edition", "Case", "App code", "Mode", "Difficulty")',
+    chars: 14,
     fit: _shrinks,
   ),
-  'bookMarkBody': Where(
+  'bookMoreOnSite': Where(
     'Case screen',
-    'the card the book icon opens > the sentence under the title, over the '
+    'the card the book icon opens > the line under the tables, over the '
         'address of the website',
   ),
   // The menu's "Book code" during a case (2026-12-11; APP-UX-039).

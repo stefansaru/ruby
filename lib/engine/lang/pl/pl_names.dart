@@ -228,13 +228,13 @@ mixin PlNames on WordingBase {
   };
 
   /// The men or the women among them: "mężczyzna" and "kobieta", "kocur"
-  /// and "kotka" (owner, 2026-12-03; were "samiec" and "samica"), "pan"
-  /// and "pani" (the snowman and the reindeer of
-  /// Christmas are no "mężczyźni").
+  /// and "kotka" (owner, 2026-12-03; were "samiec" and "samica"), "postać
+  /// męska" and "postać żeńska" (owner, 2026-12-13; "pan" and "pani" until
+  /// then; the snowman and the reindeer of Christmas are no "mężczyźni").
   Counted genderOne(Folk folk, Gender gender) => switch (folk) {
     Folk.people => gender == Gender.male ? mezczyzna : kobieta,
     Folk.cats => gender == Gender.male ? kocur : kotka,
-    Folk.cast => gender == Gender.male ? pan : pani,
+    Folk.cast => gender == Gender.male ? postacMeska : postacZenska,
   };
 
   /// True when person [p] of [c] is a thing in the story of [mode]: the

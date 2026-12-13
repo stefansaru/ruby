@@ -850,9 +850,9 @@ const List<String> aiReviewLessons = <String>[
 /// Translation.md, "Open"), so that the reviewer gives a view on it.
 const Map<Language, String> _aiKnown = <Language, String>{
   Language.pl:
-      '- At Christmas the Polish text still counts the cast as "pan/pani" '
-      'and "postać" where the ruling asks for character/boy/girl (an open '
-      'point): say which words you would use.\n'
+      '- At Christmas the Polish text counts the cast as "postać", "postać '
+      'męska" and "postać żeńska" where English says character/boy/girl '
+      '(2026-12-13; "pan/pani" until then): say if they read well.\n'
       '- The line of a wrong square ("Wrong square: Ben and Anna are in '
       'row 2.") names both and needs no agreement: say if it reads well.',
   Language.ro:

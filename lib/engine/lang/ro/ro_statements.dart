@@ -182,6 +182,9 @@ mixin RoCommon on WordingBase, RoNames {
     return '${article.isEmpty ? '' : '$article '}**${objectMark(c.kinds[kind], n.sg)}**';
   }
 
+  /// "un scaun", "o trapă": [n] with its indefinite article, plain.
+  String roAn(RoNoun n) => n.un.isEmpty ? n.sg : '${n.un} ${n.sg}';
+
   /// The one object [n] of its kind (GEN-074): after a preposition the
   /// bare noun when it stands alone ("pe covor"), the articled noun when
   /// words follow it ("pe masa lungă") and as the object of a verb
@@ -501,9 +504,14 @@ mixin RoStatements on WordingBase, RoNames, RoCommon {
               : 'Dacă numărăm și ${thing.noun.def}, în ${term('area', 'zona')} sa $was exact **$count**.';
         }
         final who = whoOf(c, mode, sel);
+        // "Nu își împărțea zona cu nicio pisică femelă", "Își împărțea zona
+        // cu exact 2 pisici femele" (owner, 2026-12-13 midday; ChatGPT and
+        // Gemini agreed): "nu mai era" read as "no longer", and "mai" as
+        // if the speaker, a tom too, were one of them. "În zona sa nu mai
+        // era nicio ..." / "mai erau exact ..." until then.
         return count == 0
-            ? 'În ${term('area', 'zona')} sa nu $was **${who.fem ? 'nicio' : 'niciun'}** ${who.one}${who.tail}.'
-            : 'În ${term('area', 'zona')} sa $was exact ${counted(count, who.one, who.many)}${who.tail}.';
+            ? '${term('others', 'Nu își împărțea')} ${term('area', 'zona')} cu **${who.fem ? 'nicio' : 'niciun'}** ${who.one}${who.tail}.'
+            : '${term('others', 'Își împărțea')} ${term('area', 'zona')} cu exact ${counted(count, who.one, who.many)}${who.tail}.';
       case OnlyOne(:final CellTest test):
         final only = '**${term('only', 'Doar')}** $el ${phrase(c, test, mode: mode)}';
         final (CellTest inner, bool neg) = bare(test);

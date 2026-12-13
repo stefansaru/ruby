@@ -519,11 +519,22 @@ mixin PlUi on WordingBase, PlNames {
   // Agent draft of PROPOSED English, read by nobody (TODO 142).
   @override
   String get bookMarkButton => 'W drukowanej książce';
+  // The card's two tables (owner, 2026-12-13): agent draft, read by
+  // nobody fluent.
   @override
-  String bookMarkBody(int volume, int edition, int number) =>
-      'Ta sprawa znajduje się w drukowanej książce: ${bookVolume(volume)}, '
-      '${bookEdition(edition)}, ${bookCase(number)}. '
-      'Więcej na naszej stronie.';
+  String bookFact(BookFact fact) => switch (fact) {
+    BookFact.book => 'Książka',
+    BookFact.title => 'Tytuł',
+    BookFact.volume => 'Tom',
+    BookFact.edition => 'Wydanie',
+    BookFact.caseNumber => 'Sprawa',
+    BookFact.appCode => 'Kod do aplikacji',
+    BookFact.app => 'Aplikacja',
+    BookFact.mode => 'Tryb',
+    BookFact.difficulty => 'Poziom trudności',
+  };
+  @override
+  String get bookMoreOnSite => 'Więcej na naszej stronie.';
 
   // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
   // Agent draft, 2026-12-11, read by nobody (TODO 142).
@@ -729,14 +740,17 @@ mixin PlUi on WordingBase, PlNames {
   }
 
   /// The men among those who speak, as the statements of the story call
-  /// them: `{one:man}` "mężczyzna", "kocur", "pan"; `{one:mangen}` after
-  /// "żadnego innego"; `{ones:men}` and `{Ones:men}` the plural; and the
-  /// women, `{ones:women}`: "kobiety", "kotki", "panie" (cats owner, 2026-12-03).
+  /// them: `{one:man}` "mężczyzna", "kocur", "postać męska"; `{one:mangen}`
+  /// after "żadnego innego"; `{one:maninny}` its "inny" or "inna" (the
+  /// Christmas word is feminine since 2026-12-13); `{ones:men}` and
+  /// `{Ones:men}` the plural; and the women, `{ones:women}`: "kobiety",
+  /// "kotki", "postacie żeńskie" (cats owner, 2026-12-03).
   String? _man(String? form, Folk folk) {
     final man = genderOne(folk, Gender.male);
     return switch (form) {
       'man' => man.one,
       'mangen' => man.oneGen,
+      'maninny' => man.other(1),
       'men' => man.few,
       'women' => genderOne(folk, Gender.female).few,
       _ => null,

@@ -441,10 +441,22 @@ mixin FrUi on WordingBase, FrCommon {
   // Agent draft of PROPOSED English, read by nobody (TODO 142).
   @override
   String get bookMarkButton => 'Dans le livre imprimé';
+  // The card's two tables (owner, 2026-12-13): agent draft, read by
+  // nobody fluent.
   @override
-  String bookMarkBody(int volume, int edition, int number) =>
-      'Cette enquête figure dans le livre imprimé : ${bookVolume(volume)}, '
-      '${bookEdition(edition)}, ${bookCase(number)}. '
+  String bookFact(BookFact fact) => switch (fact) {
+    BookFact.book => 'Livre',
+    BookFact.title => 'Titre',
+    BookFact.volume => 'Tome',
+    BookFact.edition => 'Édition',
+    BookFact.caseNumber => 'Enquête',
+    BookFact.appCode => "Code de l'app",
+    BookFact.app => 'App',
+    BookFact.mode => 'Mode',
+    BookFact.difficulty => 'Difficulté',
+  };
+  @override
+  String get bookMoreOnSite =>
       'Pour en savoir plus, rendez-vous sur notre site.';
 
   // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).

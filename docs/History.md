@@ -2427,3 +2427,25 @@ inner square). On 2026-12-13 the owner ruled on the phone: "The tall objects on 
 shouldn't be cut at the top of the border", "draw them as they are overlapping the top part on
 top of the column numbers", and "The corner object should be drawn on top of the square from
 row 2 col 5": every drawing is whole (docs/ArtStyle.md 9).
+
+## The person with one square left was next (2026-12-12 to 2026-12-13; APP-GAM-019)
+
+From 2026-12-12 a placement on its square moved the selection to the first person waiting
+when the board, counted from itself alone (rows and columns taken, objects that block, the
+player's crosses; never the statements), left exactly one square open (owner, 2026-12-12:
+"the game moves to that person next"; `boardOpenSquares`, `oneSquareLeft` in
+`lib/engine/session.dart`). On 2026-12-13 the owner dropped it: counted from the board
+alone it almost never changed the selection, as a placement rarely leaves one square
+open. The next person waiting in the list's order is selected again (APP-GAM-015); the
+requirement is retired.
+
+## The solved line said "the" for one of two (2026-12-05 to 2026-12-13; GEN-074)
+
+From 2026-12-05 the solved line ("**Dan** found the diamond ring on the hatch on the
+**Pier**") and the hint "The **swim ring** stands on ..., and **on** is not **beside**"
+named the object on the square with the definite article always, as that one object,
+while the statements said "a hatch" when the board had two. The owner, 2026-12-13 11:18
+(input/solved_a_hatch.png): "... found the ring on [a] hatch ..." because there are more
+than one hatches". Since then they ask `onlyOne` as the statements do, in every language.
+Until then too the Spanish hint said "tiene la **silla**" always (ChatGPT and Gemini,
+2026-12-06).

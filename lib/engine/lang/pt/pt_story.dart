@@ -117,11 +117,16 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
       final n = objectNoun(c, at.kind);
       final onTop = isVehicle(c, at.kind) && !insideVehicle(c, at.kind, mode);
       // "atrás do balcão" (GEN-099).
+      // "em uma escotilha" (Portugal "numa") when the board has two
+      // (GEN-074; owner, 2026-12-13, input/solved_a_hatch.png: as the
+      // statements say it).
+      final one = onlyOne(c, at.kind);
+      final de = one ? contrair('de', artigo(n)) : 'de ${um(n)}';
       on = c.kinds[at.kind].behind
-          ? 'atrás ${contrair('de', artigo(n))} ${n.$1} '
+          ? 'atrás $de ${n.$1} '
           : onTop
-          ? 'em cima ${contrair('de', artigo(n))} ${n.$1} '
-          : '${contrair('em', artigo(n))} ${n.$1} ';
+          ? 'em cima $de ${n.$1} '
+          : '${one ? contrair('em', artigo(n)) : emUm(n)} ${n.$1} ';
     }
     return '$taker ${findDid(find)} ${aCoisa(find)} '
         '$on${emArea(c, at.area)}.';

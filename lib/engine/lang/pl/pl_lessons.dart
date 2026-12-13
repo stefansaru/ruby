@@ -459,7 +459,7 @@ const Map<String, String> plLessons = <String, String>{
   "The Garden stool is in column 3, and column 3 is {C}'s.":
       'Stołek w ogrodzie jest w kolumnie 3, a kolumna 3 należy do {C:gen}.',
   'Exactly 1 other {man}':
-      'Dokładnie 1 inny {one:man}',
+      'Dokładnie 1 {one:maninny} {one:man}',
   '{TheV} never counts in a statement about {men} or {women}. {B} is in the Bar, so the {man} with {C} in the Garden is {D}.':
       'Gdy w wypowiedzi liczą się tylko {ones:men} albo tylko {ones:women}, {V} nigdy się nie liczy. {B} jest w barze, więc {one:man} z {C:ins} w ogrodzie to {D}.',
   "Row 5 of the Garden, and column 1 is {A}'s.":

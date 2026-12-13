@@ -128,10 +128,11 @@ void main() {
     expect(c.title, isEmpty);
   });
 
-  testWidgets('APP-UX-039 "Book code" in the menu of a book case opens the '
-      "book icon's card: volume, edition and case, the case's name, its app "
-      'code, the sentence, the address and "Play a grid from a book"; the '
-      'icon opens the same card', (tester) async {
+  testWidgets('APP-UX-039 APP-UX-036 "Book code" in the menu of a book case '
+      "opens the book icon's card: the tables Book and App, the line, the "
+      'address and "Play a grid from a book"; the icon opens the same card', (
+    tester,
+  ) async {
     phone(tester);
     final (i, book) = firstBookCase();
     await openEasy(tester, i);
@@ -140,17 +141,31 @@ void main() {
     expect(cardFinder, findsOneWidget);
     String textOf(String key) =>
         tester.widget<Text>(find.byKey(ValueKey<String>(key))).data!;
-    final seen = <String>[
-      textOf('book-mark-title'),
-      textOf('book-mark-name'),
-      textOf('book-mark-code'),
-      textOf('book-mark-body'),
+    List<String> seen() => <String>[
+      for (final key in <String>[
+        'book-value-book-title',
+        'book-value-book-volume',
+        'book-value-book-edition',
+        'book-value-book-caseNumber',
+        'book-value-book-appCode',
+        'book-value-app-mode',
+        'book-value-app-difficulty',
+        'book-value-app-caseNumber',
+        'book-mark-body',
+      ])
+        textOf(key),
     ];
-    expect(seen, <String>[
-      words.bookMarkTitle(book.volume, book.edition, book.number),
-      'Case ${i + 1} · Easy',
-      'App code ${formatBookCode(book.code)}',
-      words.bookMarkBody(book.volume, book.edition, book.number),
+    final first = seen();
+    expect(first, <String>[
+      'Ruby Detective Sudoku',
+      '${book.volume}',
+      '${book.edition}',
+      '${book.number}',
+      formatBookCode(book.code),
+      'Detective',
+      'Easy',
+      '${i + 1}',
+      'Find out more on our website.',
     ]);
     expect(
       find.byKey(const ValueKey<String>('book-mark-link')),
@@ -163,12 +178,7 @@ void main() {
     // The icon: the same card.
     await tester.tap(find.byKey(const ValueKey<String>('book-mark')));
     await tester.pumpAndSettle();
-    expect(<String>[
-      textOf('book-mark-title'),
-      textOf('book-mark-name'),
-      textOf('book-mark-code'),
-      textOf('book-mark-body'),
-    ], seen);
+    expect(seen(), first);
     expect(find.text(words.bookPlayFromBook), findsOneWidget);
   });
 

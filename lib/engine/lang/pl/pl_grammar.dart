@@ -272,16 +272,28 @@ const Counted kocur = Counted(
   'kocurów',
 );
 const Counted kotka = Counted(G.f, 'kotka', 'kotki', 'kotkę', 'kotki', 'kotek');
-const Counted pan = Counted(
-  G.m,
-  'pan',
-  'pana',
-  'pana',
-  'panowie',
-  'panów',
-  virile: true,
+// The males and the females of the Christmas cast: "postać męska" and
+// "postać żeńska", the adjective after the noun as a category label
+// (owner, 2026-12-13 midday: elves, reindeer and a penguin were "pan" and
+// "pani" from 2026-12-01; ChatGPT and Gemini both chose these words and
+// this order, docs/features/Translation.md). Feminine, as "postać":
+// "każda postać męska", "żadnej innej postaci żeńskiej".
+const Counted postacMeska = Counted(
+  G.f,
+  'postać męska',
+  'postaci męskiej',
+  'postać męską',
+  'postacie męskie',
+  'postaci męskich',
 );
-const Counted pani = Counted(G.f, 'pani', 'pani', 'panią', 'panie', 'pań');
+const Counted postacZenska = Counted(
+  G.f,
+  'postać żeńska',
+  'postaci żeńskiej',
+  'postać żeńską',
+  'postacie żeńskie',
+  'postaci żeńskich',
+);
 
 /// A look: "w kapeluszu", "bez kapelusza"; of several who each wear one,
 /// "w kapeluszach", "bez kapeluszy"; [nom] on a card.

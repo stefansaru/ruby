@@ -3389,7 +3389,7 @@ into main). docs/Borders.md moved out of drafts as the spec, with a section 0 "A
 3 of questions; APP-UX-043.
 
 - The pieces fixed from the PixelLab drafts by `tool/pixellab/fix_borders.py` into
-  `assets/art/borders/` (docs/Art.md 19).
+  `assets/art/borders/` (docs/Art.md 20).
 - `lib/data/borders.dart`: the area classes of docs/Borders.md 2 and the buildings.
 - `lib/widgets/border_plan.dart`: the planner, one decision for every edge (outer, wall, car, low,
   blend, shade), the owner side, doors and windows from the case.
@@ -3503,3 +3503,80 @@ output/scratch/more71/, built on the branch (docs/Borders.md 9; not merged into 
   `station_plan_test` (GEN-103), `facing_test` (the wardrobe's sweep). Pictures:
   output/scratch/more72/ (r2/ before and after of the screenshots' boards, the sheets of every
   place). APK: output/apk/walls_branch_r2.apk.
+
+## The book icon and its card as tables (2026-12-13, worktree agent)
+
+- **The icon** (owner: "I want a new icon, in the exact same place, no circle around it"): one
+  closed book drawn in the bar icons' style and palette (`assets/art/ui/icon_book.png`, 32 x 32
+  art pixels at 4 x 4, by `tool/draw_book_icon.py`, the agent's until the owner's own; passes
+  `tool/pixellab/check_art.py`), 28 px on no disc, centred where the disc was; the menu's "Book
+  code" entry shows it too (the bookshelf drawing and `_Drawing` gone from the menu).
+- **The card** (owner: "I think it contains duplicate information ... tabular form"): the
+  heading Book with the X, a table Title ("Ruby Detective Sudoku", `appTitle`, the books' own),
+  Volume, Edition, Case, App code; the heading App, Mode, Difficulty, Case (`casePlace`); "Find
+  out more on our website.", the address, the button. The values of both tables in one column.
+  The title line and the sentence that said volume, edition and case again are gone
+  (`bookMarkTitle`, `bookMarkBody` retired). **No Page row**: the app records no page, and the
+  page of a case differs by language (each language's words pages and spreads are fitted on their
+  own in `tool/make_book.py`).
+- **Words**: `bookFact` (Book, Title, Volume, Edition, Case, App code, App, Mode, Difficulty)
+  and `bookMoreOnSite` in every language; English PROPOSED, the rest agent drafts (pt-PT "Código
+  da app").
+- Tests: `test/screens/book_mark_test.dart` (the icon on no disc, the tables' rows and values),
+  `test/screens/case_names_test.dart`. APP-UX-036, docs/features/BookCodes.md, Screens.md, Art.md.
+  Pictures: output/scratch/more73/ (360x780, 412x915, 915x412 bar and card; the icon beside the
+  bar's others).
+
+## Three small rulings: no auto-advance, the started mark, one of each top (2026-12-13, worktree agent)
+
+- **No auto-advance** (owner): APP-GAM-019 retired; `boardOpenSquares` and `oneSquareLeft`
+  gone from `lib/engine/session.dart`, `test/engine/one_square_left_test.dart` and
+  `test/screens/one_square_left_test.dart` deleted, MT-41.7 dropped; docs/History.md says why
+  (counted from the board alone it almost never changed the selection). A placement on its
+  square selects the next person waiting in the list's order again.
+- **The started mark** (owner: "a pulsating hourglass over a question mark" in the place of the
+  found icon): `StartedMark` in `lib/screens/home_screen.dart`, `ui/mark_started` drawn by
+  `tool/draw_started_icon.py` (passes check_art.py), breathing 88% to 100% over 1.6 s, still under
+  reduced motion; `SavedBoards.changes` and `SavedBoards.has`. APP-GAM-012;
+  `test/screens/started_mark_test.dart`. Picture: output/scratch/more73/started_icon.png.
+- **One of each item per counter** (owner: no two teapots on one counter): `BoardObjects._topRects`
+  lays every top once a table (only a kind's own tops before). APP-UX-038;
+  `test/widgets/kind_tops_once_test.dart`.
+
+## Five findings of 2026-12-13 late morning: decor, shadows in flight, the dune, "a hatch", the ladybird (worktree agent)
+
+- **Decor never a clue kind** (owner 11:08, input/decor_beachgrass.png): the beach's Dunes get
+  `decor/hills_beach_*` (shells, a starfish, a sand castle, a toy bucket and spade, flip-flops on
+  low mounds of the floor's own sand), the desert's High Dunes `decor/hills_desert_*`
+  (ripples, a tumbleweed, a dry twig, lizard tracks); the beach-grass `sand` set retired. What each
+  drawing shows is `decorShows` (`lib/widgets/board_decor.dart`); the test reads it against the
+  kinds of every place with that area, checks the ground against the area's floor and keeps beach
+  things out of the desert. Snow mounds kept (question to the owner). PixelLab 60 generations;
+  `tool/pixellab/sand_tones.py`. ArtStyle 22, Art.md 19; `test/widgets/decor_hills_test.dart`.
+- **Shadows in flight** (owner): the opening animation draws each object's own shadow
+  (`BoardCast.each`) moved by the same `flownTo` as the object, from the moment it comes in; one
+  layer at the still board's strength. APP-UX-020; `test/widgets/board_life_test.dart`.
+- **The dune** (owner 11:13, input/dune.png): a low dune in the floor's sand with a driftwood
+  trunk and a brushwood sand fence, blocked, no kind inside. PixelLab 10 generations;
+  `install_hills.py` no longer lays the protected boat.
+- **"on a hatch"** (owner 11:18, input/solved_a_hatch.png): the solved line and the hint "on is
+  not beside" say the indefinite article when the board holds two of the kind, in every language
+  (Polish has none). GEN-074 amended, History.md; `test/lang/indefinite_solved_test.dart` (every
+  shipped case whose find lies on one of two), `hint_why_test` updated.
+- **The ladybird's flight** (owner): eight `fly` frames by `tool/draw_ladybird_flight.py`, covers
+  open and still, the clear hind wings beating; at rest covers closed. Other winged critters
+  checked, no other fault. Pictures: output/scratch/more74/.
+
+## The copyright line and three translations (2026-12-13 midday, worktree agent)
+
+- **The copyright page** (owner): "The cases match version {version} of the app. Find more
+  about the app on our website." printed right above jini.solutions/ruby, in the nine book
+  languages (agent drafts but English). `tool/make_book.py` `page_copyright`,
+  `tool/book_style.css`, docs/features/Books.md. Rendered dry; books not built.
+- **Three translations** (owner): asked of ChatGPT and Gemini, each then shown the other's
+  answer. Romanian "Nu își împărțea zona cu nicio pisică femelă." / "Își împărțea zona cu exact
+  2 ..." for every count of the others of a sex or a look ("nu mai era" read as "no longer").
+  Polish "postać męska / postać żeńska" for the Christmas males and females ("pan / pani" until
+  then), with `{one:maninny}` for the lesson line "Dokładnie 1 inna postać męska". Spanish "1
+  más" left: the two disagree on "ocupante". Translation.md, Modes.md;
+  `test/lang/midday_rewordings_test.dart`.

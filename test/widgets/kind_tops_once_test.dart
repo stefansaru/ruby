@@ -2,7 +2,8 @@
 // 2026-12-13): a till counter showed two tills, a reception desk two bells,
 // a service desk two papers, where the kind's other top did not stand clear
 // on its part; the owner's rule of the first audit (B-15): "its till is a
-// top, one per counter".
+// top, one per counter". Since the owner's ruling of 2026-12-13 every top:
+// one of each item per counter, no two teapots on one counter.
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -96,5 +97,49 @@ void main() {
       }
     }
     expect(tables, 16);
+  });
+
+  testWidgets('APP-UX-038 one of each item per counter: no top is laid twice '
+      'on one table: counters, a kitchen worktop, a cafe table', (
+    tester,
+  ) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
+    var tables = 0;
+    var laidSome = 0;
+    for (final (kind, setting, top, room) in <(String, String, String, String)>[
+      ('reception desk', 'hotel', 'Suite', 'Lobby'),
+      ('till counter', 'city', 'Street', 'Shop'),
+      ('bar counter', 'hotel', 'Suite', 'Bar'),
+      ('kitchen worktop', 'hotel', 'Suite', 'Kitchen'),
+      ('dining table', 'city', 'Street', 'Cafe'),
+      ('long table', 'hotel', 'Suite', 'Kitchen'),
+    ]) {
+      for (final col in <int>[0, 1, 2, 3]) {
+        final c = parseCase(_board(kind, setting, top, room, col));
+        final g = GridGeometry(
+          c.grids.first,
+          const Size(400, 400),
+          numbers: false,
+        );
+        final objects = BoardObjects(c, g, art, wallShare: 0.09, dpr: 3);
+        final cell = c.grids.first.cellAt[3][col];
+        final group = objects.groups[cell];
+        if (group == null) continue;
+        final l = objects.layout(group);
+        if (l == null) continue;
+        tables++;
+        final laid = <ui.Image>[for (final (image, _) in l.tops) image];
+        if (laid.length > 1) laidSome++;
+        expect(
+          laid.toSet().length,
+          laid.length,
+          reason: '$kind in the $room at column ${col + 1}',
+        );
+      }
+    }
+    expect(tables, greaterThan(0));
+    expect(laidSome, greaterThan(0), reason: 'no table carried two tops');
   });
 }
