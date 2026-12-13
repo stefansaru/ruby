@@ -35740,7 +35740,7 @@
   },
   "objects/pylon.png": {
    "how": "pixellab64",
-   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 17.1): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
+   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 20): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
    "per_square": 64,
    "rise": 10,
    "size": [
@@ -35756,7 +35756,7 @@
   },
   "objects/pylon_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 17.1): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
+   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 20): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
    "per_square": 64,
    "rise": 10,
    "size": [
@@ -35772,7 +35772,7 @@
   },
   "objects/ski_chair.png": {
    "how": "pixellab64",
-   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 17.1): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
+   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 20): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -35788,7 +35788,7 @@
   },
   "objects/ski_chair_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 17.1): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
+   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 20): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
    "per_square": 64,
    "rise": 0,
    "size": [

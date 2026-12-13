@@ -2427,3 +2427,10 @@ in docs/History.md). Every item named here says what is left.
   "Piste" (groomed stripes, orange edge poles) from the Summit down, "on the Piste"; the cases are
   made again. Ski lift redraw (two squares tall, the cable shown) folded into this.
   - The ski resort concept C goes into bravo (owner).
+  - **Done 2026-12-13 (worktree agent, branch not merged):** the `Resort` plan (GEN-103):
+    pylons in one line from the Summit to the Car Park, a pylon every second square, ski chairs
+    between; the Piste in the Slope's place along the lift; the Car Park (snowy asphalt); the
+    one-square ski lift retired; cables, hanging bobbing chairs and the Piste's poles drawn by
+    code; ten languages (agent drafts: TODO 142); art drafts through the pipeline (35
+    generations) awaiting the owner's review; 98 Ski Slope cases made again. Pictures
+    output/scratch/more77/. DoneLog.

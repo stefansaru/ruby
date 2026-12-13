@@ -8,7 +8,7 @@
 /// The generator lays the pylons and the chairs (`layoutResort`); the view
 /// reads them back from the case and adds what is only decor, never a clue:
 /// the two cables between consecutive pylons, each chair hung from one of
-/// them, and the Piste's orange edge poles. docs/features/BoardLife.md 18.
+/// them, and the Piste's orange edge poles. docs/features/BoardLife.md 16.
 library;
 
 import 'package:flutter/painting.dart';

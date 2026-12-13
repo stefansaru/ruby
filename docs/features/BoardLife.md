@@ -663,3 +663,35 @@ a critter never lands outside the board, on its frame or on its numbers.
   them) is never used. `perchFinder`, `perchesOn` (`lib/widgets/perches.dart`), used by the
   painter and by a tap on a critter; `test/widgets/perches_test.dart` (a landing equals a perch
   of its object, inside the board; a kind without perches gets none).
+
+## 16. The ski lift: cables, hanging chairs, the Piste's poles (2026-12-13, GEN-103)
+
+The owner, 2026-12-13, concept C of `output/scratch/more76/ski_resort.png`: "the cable drawn by
+code between them; the chairs hang still at their places, slightly bobbing up and down like the
+trains ... a new area "Piste" (groomed stripes, orange edge poles)". In
+`lib/widgets/ski_lift_paint.dart`:
+
+- **The line** (`LiftLine.of`) is read from the case's pylons and ski chairs, from the Summit's
+  end; the view makes no line of its own (the engine decides, the view draws).
+- **The cables** (`paintLiftCables`): two thin lines (one art pixel) of the pylons' dark steel,
+  only between each pair of consecutive pylons (`LiftLine.spans`), from the pulley wheels
+  (`cableDrop` 17 art pixels below the drawing's top, `cableSpread` 15 either side of its
+  middle). Down a column they run either side of the pylons; along a row both run across, the
+  far one 3 art pixels higher. Drawn after the objects and the room's lips, before the shade,
+  the doors and every head: over the floors and the objects, under the people. Decor only.
+- **The chairs hang**: on a lift down a column each chair is moved to its cable's side, the
+  chairs taking turns (up one cable, down the other: `LiftLine.sideOf`); along a row they hang
+  in their square's middle. Their clamp meets the cable.
+- **The chairs bob** as the floats do (`floatBob`, `bobAt`: one art pixel of 32, each on its own
+  pace and phase, so out of step), anywhere, not only on water; whoever sits on one rides with it
+  (`_floatLift`). Still (reduced motion, a still board): no bob. A board with a chair is drawn
+  again at the slow step (`lifeStep`). The cable stays still.
+- **The Piste** has its drawn floor (`floors/piste.png`, stripes top to bottom), turned a
+  quarter where the Piste lies across the grid (`board_ground.dart`), and short orange edge
+  poles with a white band (`paintPistePoles`), two a square along its long sides where it meets
+  another area or the outline, never across its ends; on its floor, under every object.
+
+Tests: `test/widgets/ski_lift_view_test.dart` (the line, the spans only between pylons, the
+chairs' sides, the poles along the sides only), `test/widgets/board_life_test.dart` ("GEN-103 a
+head on a ski chair bobs with it ..."). Pictures: `output/scratch/more77/` (ten Ski Slope cases
+from 4 x 4 to 12 x 12, still and at two moments, `contact_sheet.png`).

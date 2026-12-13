@@ -1622,6 +1622,35 @@ The tables below are written from `lib/data/christmas.dart` (the evening of 2026
 | service desk | 5 | no | 2 in a line |
 | snow bank | 8 | no | 2 in a line |
 
+### Ski Slope — the ski resort of concept C (2026-12-13)
+
+The place's own section (the table of its rooms is the data, `ski` in
+`lib/data/christmas.dart`): what changed on 2026-12-13 (owner, on the options of
+`output/scratch/more76/ski_resort.png`: concept C; GEN-103).
+
+- **The lift is a line**, laid by the place's plan (`Resort`, lib/data/layout.dart): a
+  **pylon** (code `i`, one square, nobody can be on it) on every second square of one
+  column (or row) from the **Summit** at the grid's edge to the **Car Park** at the
+  opposite edge, both ends pylons; a **ski chair** (code `3`, one square, people can be on
+  it) on each square between two. The cable is the board's, never a clue. The pylons and
+  chairs stand nowhere else: the Piste, the Summit and the Car Park list them (GEN-029)
+  but no room is furnished with them, and GEN-056's two of a kind a room does not count
+  them. *Why:* "pylons as one-square objects in a line from a Car Park (the Base Station
+  renamed) to the Summit, the cable drawn by code between them" (owner).
+- **The Base Station is the Car Park** (snowy asphalt, `snowy_asphalt`; the waiting
+  places' Car Park stays concrete), pinned to the Summit's grid (Upper Slope) so the lift
+  runs on one grid; it lost its must (the one-square ski lift, retired from the place, its
+  drawings kept unused).
+- **The Piste replaced the Slope** (floor `piste`, groomed stripes, orange edge poles drawn
+  by the board): it lies along the lift from the square below the Summit to the square
+  above the Car Park, two squares wide on a grid eight or more across, and holds sledges,
+  snow piles and barriers besides the lift. *Why the Piste replaced the Slope:* most
+  languages already called the Slope a piste ("Piste", "Pista", "Pârtie"), two plain snow
+  areas side by side were hard to tell apart, and Summit, Piste and Car Park in one run
+  make the cleanest maps (the agent's choice, for the owner to overrule). The pine trees,
+  fences and fallen trees the Slope listed stand in the Woods and on the Summit.
+- In a case of two grids the Lower Slope has no lift and grows in the open air.
+
 ## The places of each mode (2026-12-02)
 
 Owner, 2026-12-02: three modes chosen on the main page, Detective, Cats and Christmas,

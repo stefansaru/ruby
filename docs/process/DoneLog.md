@@ -3521,3 +3521,15 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
 - **The ladybird's flight** (owner): eight `fly` frames by `tool/draw_ladybird_flight.py`, covers
   open and still, the clear hind wings beating; at rest covers closed. Other winged critters
   checked, no other fault. Pictures: output/scratch/more74/.
+- **The ski resort, concept C** (owner, 2026-12-13, on output/scratch/more76; in bravo): the
+  Ski Slope laid by a plan (`Resort`): pylons (new kind, nobody on it) on every second square
+  of one column or row from the Summit to the Car Park, both ends pylons, ski chairs (new kind,
+  a seat) between; the Piste (new area, groomed stripes, orange edge poles) along the lift in
+  the Slope's place; the Base Station renamed the Car Park (snowy asphalt); the one-square ski
+  lift retired (art kept). The cable drawn by code between consecutive pylons, the chairs hung
+  from it, bobbing out of step with whoever sits on them. GEN-103 (`brokenLift` in every case
+  check); wording in ten languages (agent drafts); art: pylon, ski chair, piste and snowy
+  asphalt floors, PixelLab 35 generations (Art.md 20). Packs made again: the 98 Ski Slope cases
+  of the Christmas pack changed (10 of them the book's), nothing else. Tests
+  `test/gen/ski_lift_test.dart`, `test/widgets/ski_lift_view_test.dart`, board_life_test;
+  pictures output/scratch/more77/.
