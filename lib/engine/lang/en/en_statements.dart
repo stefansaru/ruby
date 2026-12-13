@@ -90,6 +90,11 @@ const Set<String> enOnAreas = <String>{
   // C-07, C-08): "on the Roofs", "on the Landing", "on the Canal Side",
   // "on the Boulevard", "on the Avenue" ("in" until then).
   'Roofs', 'Landing', 'Canal Side', 'Boulevard', 'Avenue',
+  // Owner, 2026-12-13 09:30 (input/morning_sand.png): "Can we say she was
+  // "at the sand", instead of "in the sand"?", ruled by multiple choice "on
+  // the Sand" and "on the Forecourt" ("in", which reads as buried, until
+  // then; C-15 of 2026-12-12 had kept it).
+  'Sand', 'Forecourt',
 };
 
 /// The areas one is "at": "at the **Campsite**" (owner, 2026-12-08, the
@@ -101,11 +106,12 @@ const Set<String> enOnAreas = <String>{
 /// ([enBareAreas]).
 /// The owner's answers on the gameplay audit (2026-12-12, C-03, C-09,
 /// C-10): "at the Bus Stop", "at the Base Station" (the Ski Lift's shown
-/// name), "at the Fire Circle" (the Fire Ring's); "in" until then. The
-/// Forecourt, the Sand and the Market keep "in" (owner, C-15).
+/// name), "at the Fire Circle" (the Fire Ring's); "in" until then. "at
+/// the Market" (owner, 2026-12-13 09:30, by multiple choice; "in" until
+/// then, kept by C-15 of 2026-12-12).
 const Set<String> enAtAreas = <String>{
   'Tents', 'Campsite', 'Platform 1', 'Platform 2', 'Platform 3', //
-  'Bus Stop', 'Ski Lift', 'Fire Ring',
+  'Bus Stop', 'Ski Lift', 'Fire Ring', 'Market',
 };
 
 /// The areas English names with no "the": "in **First Class**" (owner,
