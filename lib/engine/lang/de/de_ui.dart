@@ -590,6 +590,8 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
     'Version',
     'Titel',
     // Objects and areas that are German words too.
+    // The ski resort's run (GEN-103, 2026-12-13).
+    'Piste',
     'Bus',
     'Sofa',
     'Statue',

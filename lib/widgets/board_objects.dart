@@ -23,6 +23,7 @@ import 'board_life.dart';
 import 'case_grid.dart' show GridGeometry, drawnDepth;
 import 'facing.dart';
 import 'grid_light.dart';
+import 'ski_lift_paint.dart';
 
 /// How large the top of a blank table is drawn, as a share of a square,
 /// when its drawing is not on the art grid (a canvas other than 32 wide:
@@ -205,6 +206,18 @@ class BoardObjects {
   bool lowCounter(List<int> group) =>
       c.kinds[c.cells[group.first].kind].behind &&
       group.every((int x) => c.cells[x].row == c.cells[group.first].row);
+
+  /// The ski lift of the grid this board shows (GEN-103), or null.
+  LiftLine? liftOf(int grid) =>
+      _lifts.putIfAbsent(grid, () => LiftLine.of(c, grid));
+  final Map<int, LiftLine?> _lifts = <int, LiftLine?>{};
+
+  /// The box the drawing of the object on [square] is laid in, still; null
+  /// where it has no object or no drawing (the lift's cable, GEN-103).
+  Rect? boxAt(int square) {
+    final group = groups[square];
+    return group == null ? null : layout(group)?.box;
+  }
 
   /// The squares of the object each square is part of.
   late final Map<int, List<int>> groups = <int, List<int>>{
@@ -682,11 +695,18 @@ class BoardObjects {
         final (grid, rise) = onGrid;
         final p = artPixelOf(cell, dpr, grid);
         final foot = rect.bottom - (kindLift[name] ?? 0) * cell;
+        // A ski chair on a lift down a column hangs from one of its two
+        // cables, moved to that side (GEN-103).
+        final hang = hangKinds.contains(name)
+            ? (liftOf(first.grid)?.sideOf(c, group.first) ?? 0) *
+                  cableSpread *
+                  p
+            : 0.0;
         dest = _snap(
           Rect.fromLTRB(
-            rect.center.dx - grid / 2 * p,
+            rect.center.dx - grid / 2 * p + hang,
             foot - (grid + rise) * p,
-            rect.center.dx + grid / 2 * p,
+            rect.center.dx + grid / 2 * p + hang,
             foot,
           ),
         );

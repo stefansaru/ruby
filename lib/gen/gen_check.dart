@@ -18,6 +18,7 @@ import '../engine/story.dart';
 import 'gen_campaign.dart' show catPack, christmasPack;
 import 'gen_clues.dart';
 import 'gen_config.dart';
+import 'gen_layout.dart' show liftPylonAt;
 import 'gen_scene.dart' show christmasBarred;
 
 /// Null when [text] is a sound case of [tier], otherwise what is wrong.
@@ -50,6 +51,7 @@ String? checkShipped(String text, Tier tier) {
       waterBesideWater(c) ??
       naturalOpening(c) ??
       crowdedKind(c) ??
+      brokenLift(c) ??
       uprightFence(c) ??
       misplacedGrid(c) ??
       catRuleFault(c) ??
@@ -874,6 +876,61 @@ String? naturalOpening(CaseDef c) {
   return null;
 }
 
+/// Null when the ski lift of [c] is as GEN-103 lays it, otherwise what is
+/// wrong: in a [Resort] place every grid that holds both the Summit and the
+/// Car Park has one lift, its pylons and ski chairs on one straight run of
+/// squares down a column or along a row, a pylon at each end (the Summit's
+/// and the Car Park's) and on every second square, a chair on each square
+/// between; no pylon or chair stands anywhere else. A case of another place
+/// is not looked at.
+String? brokenLift(CaseDef c) {
+  final plan = findSetting(c.setting)?.layout;
+  if (plan is! Resort) return null;
+  for (var g = 0; g < c.grids.length; g++) {
+    final mine = c.cells.where((Cell x) => x.grid == g).toList();
+    bool holds(String area) =>
+        mine.any((Cell x) => c.areas[x.area].name == area);
+    final lift = <Cell>[
+      for (final x in mine)
+        if (x.kind >= 0 && plan.liftKinds.contains(c.kinds[x.kind].name)) x,
+    ];
+    if (!holds(plan.summit) || !holds(plan.base)) {
+      if (lift.isNotEmpty) return 'a lift on a grid without its two ends';
+      continue;
+    }
+    if (lift.length < 3) return 'no lift from the Car Park to the Summit';
+    final down = lift.every((Cell x) => x.col == lift.first.col);
+    final across = lift.every((Cell x) => x.row == lift.first.row);
+    if (!down && !across) return 'the lift is not in one line';
+    int along(Cell x) => down ? x.row : x.col;
+    lift.sort((Cell a, Cell b) => along(a).compareTo(along(b)));
+    for (var i = 1; i < lift.length; i++) {
+      if (along(lift[i]) != along(lift[i - 1]) + 1) {
+        return 'the lift has a gap at ${c.cellLabel(lift[i].index)}';
+      }
+    }
+    // From the Summit's end: the end in the Summit.
+    final ends = <String>[
+      c.areas[lift.first.area].name,
+      c.areas[lift.last.area].name,
+    ];
+    final line = ends.first == plan.summit ? lift : lift.reversed.toList();
+    if (c.areas[line.first.area].name != plan.summit ||
+        c.areas[line.last.area].name != plan.base) {
+      return 'the lift does not run from the Car Park to the Summit';
+    }
+    if (line.length.isEven) return 'the lift does not end on a pylon';
+    for (var i = 0; i < line.length; i++) {
+      final want = liftPylonAt(i) ? plan.pylon : plan.chair;
+      if (c.kinds[line[i].kind].name != want) {
+        return 'a ${c.kinds[line[i].kind].name} where the lift has a $want '
+            'at ${c.cellLabel(line[i].index)}';
+      }
+    }
+  }
+  return null;
+}
+
 /// Null when [c] can be counted at a glance (GEN-056): no room holds more
 /// than [kindsPerRoom] objects of one kind, and no two long or cornered
 /// objects of one kind share a side (they read as one object); otherwise
@@ -885,8 +942,13 @@ String? crowdedKind(CaseDef c) {
   final groups = objectsOf(c);
   final count = <(int, int), int>{};
   final groupOf = <int, int>{};
+  // A ski lift's pylons and chairs are counted by their line, not by the
+  // rooms it crosses (GEN-103): a lift of eleven squares has five chairs.
+  final plan = findSetting(c.setting)?.layout;
+  final lift = plan is Resort ? plan.liftKinds : const <String>{};
   for (var i = 0; i < groups.length; i++) {
     final first = c.cells[groups[i].first];
+    if (lift.contains(c.kinds[first.kind].name)) continue;
     final n = count[(first.area, first.kind)] =
         (count[(first.area, first.kind)] ?? 0) + 1;
     if (n > kindsPerRoom) {

@@ -171,6 +171,19 @@ murder keyword anywhere, this would help the rating, and make the book more chil
    `Selector.matches`); it has no look, and the parser refuses one. *Why:* the statements
    describe where everything was; a thing is in a room, but it is nobody (owner, 2026-12-02;
    until then the silent piece was a victim and counted as a man or a woman).
+8. **The ski lift** (GEN-103, 2026-12-13). At the Ski Slope a **pylon** (one square;
+   nobody can be on it) and a **ski chair** (one square; people can be on it, a seat) are
+   objects like any other: every statement reads them square by square ("beside a pylon",
+   "on a ski chair", "a pylon in her column"). They stand only on the lift's line: one
+   straight run down a column or along a row from the Summit at the grid's edge to the Car
+   Park at the other edge, a pylon on every second square from the Summit (its two ends
+   always pylons), a chair on each square between two. The **cable** between the pylons is
+   drawn and is never a clue; nothing a player reads depends on it. The **Piste** is an area
+   like any other ("on the Piste"), lying along the lift from the Summit down. *Why:* the
+   owner, 2026-12-13, concept C of the ski resort: "pylons as one-square objects in a line
+   from a Car Park (the Base Station renamed) to the Summit, the cable drawn by code between
+   them ... people can be on them ("ski chair", a seat); a new area "Piste" ... "on the
+   Piste"".
 
 ### Grid shapes
 

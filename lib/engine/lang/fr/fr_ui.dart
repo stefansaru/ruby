@@ -620,6 +620,8 @@ mixin FrUi on WordingBase, FrCommon {
     'Paris',
     // The object, the same word in French (2026-12-03).
     'stalagmites',
+    // The ski resort's run, a French word (GEN-103, 2026-12-13).
+    'Piste',
     'Menu',
     'Normal',
     'Expert',

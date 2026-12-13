@@ -30,6 +30,7 @@ import 'board_objects.dart' show shadowInk;
 import 'critters.dart';
 import 'grid_light.dart';
 import 'perches.dart' show landsOn;
+import 'ski_lift_paint.dart' show hangKinds;
 import 'station_paint.dart' show StationPlan;
 
 export 'critters.dart';
@@ -212,6 +213,12 @@ int bobAt(int square, double? t) {
 int floatBob(CaseDef c, List<int> group, double? t) {
   if (t == null || group.isEmpty) return 0;
   final first = c.cells[group.first];
+  // A ski chair hangs from the lift's cable and bobs wherever it is, each
+  // on its own pace and phase (GEN-103; owner, 2026-12-13: "slightly
+  // bobbing up and down like the trains"), whoever sits on it with it.
+  if (first.kind >= 0 && hangKinds.contains(c.kinds[first.kind].name)) {
+    return bobAt(group.first, t);
+  }
   if (first.kind < 0 || !floatKinds.contains(c.kinds[first.kind].name)) {
     return 0;
   }
@@ -882,7 +889,9 @@ Duration? lifeStep(CaseDef c, Mode mode) {
   final floors = <String?>{for (final a in c.areas) floorOf(a.name, c.setting)};
   if (floors.contains('water') || floors.contains('ice')) slow = true;
   if (kinds.any(lightKinds.contains) || kinds.contains('chimney')) slow = true;
-  if (kinds.any(floatKinds.contains)) slow = true;
+  if (kinds.any(floatKinds.contains) || kinds.any(hangKinds.contains)) {
+    slow = true;
+  }
   for (var g = 0; g < c.grids.length; g++) {
     if (trainCars(c, g).isNotEmpty) slow = true;
   }

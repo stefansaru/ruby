@@ -5561,3 +5561,22 @@ The emulator audit of main at f11bf34d (`output/audit_2026-12-13/report.md`, pic
   dragonfly beats wings with no covers, the bee and the butterfly are fine (owner), the birds'
   wings are feathers.
 
+
+## 20. The ski resort of concept C: pylon, ski chair, piste, snowy asphalt (2026-12-13; DRAFTS, awaiting the owner)
+
+The owner, 2026-12-13 (TODO.md, "on the options (output/scratch/more76)"): concept C, the ski
+lift redraw ("make this object bigger, like two squares tall, show the cable") folded into it.
+Through the pipeline (docs/ArtPipeline.md): 35 generations (balance 3,449 before).
+
+| Drawing | Call | Kept | Laid as |
+|---|---|---|---|
+| `objects/pylon.png`, `pylon_2.png` | `create_1_direction_object` 128 (4 candidates, `raw/pylon_cand0..3`) | candidate 0, hand cut: 12 bar-only columns out each side (the wheels 15 art pixels from the middle, so a chair hung from either cable stays in its square) and 34 pole rows out (one square and 10 pixels tall); v2 its mirror | 64 x 74, rise 10 |
+| `objects/ski_chair.png`, `ski_chair_2.png` | `create_1_direction_object` 64 (16, `raw/ski_chair_cand0..15`) | candidates 12 and 13 (9 and 14 were under the brightness floor of 50) | 64 x 64, its hanger's clamp at the top, where the cable passes |
+| `floors/piste.png` | `create_tiles_pro` 64, top-down, no outline (16 tiles, one call for both floors) | tile 0 (v2: tile 4, `tiles/piste_v2.png`) | stripes top to bottom; turned by the board on a Piste across |
+| `floors/snowy_asphalt.png` | the same call | tile 9 (v2: tile 13) | the ski resort's Car Park (`placeFloorOfArea`) |
+
+check_art.py: no failure (`output/pixellab/check_ski_resort.json`); the pylon's warnings
+(canvas 64 x 74, the arm at the top edge) are its laid form. Every PNG has its `.md`. The cable
+is drawn by code (docs/features/BoardLife.md 16). The one-square ski lift's drawings
+(`objects/ski_lift*.png`) stay in `assets/art`, used by no place. Status: drafts for the owner's
+look (stage 8); board pictures in `output/scratch/more77/`.

@@ -325,6 +325,9 @@ void main() {
         // back on the Deck since 2026-12-11 (owner, by multiple choice), its
         // third long kind; the Bow stays short.
         'ship Bow', //
+        // The Piste lies along the ski lift (GEN-103, 2026-12-13), most of
+        // it the lift's pylons and chairs: a barrier is its long kind.
+        'ski Piste',
         ...streams,
       };
       // A stream holds its plank bridges and nothing else (GEN-094,

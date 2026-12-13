@@ -2465,3 +2465,10 @@ in docs/History.md). Every item named here says what is left.
   be placed closer to the center of the square and should protrude on the square above or over the
   top edge of the grid on top of the numbers" (the street lamp's base near the square's centre,
   its post rising into the square above, in row 1 over the column numbers, as tall drawings do).
+  - **Done 2026-12-13 (worktree agent, branch not merged):** the `Resort` plan (GEN-103):
+    pylons in one line from the Summit to the Car Park, a pylon every second square, ski chairs
+    between; the Piste in the Slope's place along the lift; the Car Park (snowy asphalt); the
+    one-square ski lift retired; cables, hanging bobbing chairs and the Piste's poles drawn by
+    code; ten languages (agent drafts: TODO 142); art drafts through the pipeline (35
+    generations) awaiting the owner's review; 98 Ski Slope cases made again. Pictures
+    output/scratch/more77/. DoneLog.

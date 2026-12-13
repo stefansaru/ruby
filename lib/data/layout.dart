@@ -23,6 +23,41 @@ class OpenAir extends Layout {
   const OpenAir();
 }
 
+/// A ski resort (GEN-103; owner, 2026-12-13, concept C of
+/// `output/scratch/more76/ski_resort.png`: "pylons as one-square objects in
+/// a line from a Car Park (the Base Station renamed) to the Summit, the
+/// cable drawn by code between them; the chairs hang still at their places,
+/// slightly bobbing up and down like the trains ... a new area "Piste"
+/// (groomed stripes, orange edge poles) from the Summit down").
+///
+/// The lift runs straight down one column (or along one row) from the
+/// [summit] at the grid's edge to the [base] at the opposite edge: a [pylon]
+/// on its first square and on every second square after it, its last
+/// square a pylon too, so that there are always two or more; a [chair] on
+/// every square between two pylons. The [piste] lies along the lift from
+/// the square below the Summit to the square above the Car Park (two
+/// squares wide on a grid eight or more across). Everything else grows as
+/// in the open air, which it is: the doors are drawn as in an [OpenAir]
+/// place. A grid that lacks the Summit or the Car Park (the second grid of
+/// a case of two) grows as [OpenAir].
+class Resort extends OpenAir {
+  const Resort({
+    this.summit = 'Summit',
+    this.base = 'Car Park',
+    this.piste = 'Piste',
+    this.pylon = 'pylon',
+    this.chair = 'ski chair',
+  });
+  final String summit;
+  final String base;
+  final String piste;
+  final String pylon;
+  final String chair;
+
+  /// The kinds only the lift lays: no room is furnished with them.
+  Set<String> get liftKinds => <String>{pylon, chair};
+}
+
 /// A building with a spine: the rooms indoors are rectangles (or an L
 /// where a capped room leaves a corner) on the two sides of a narrow
 /// corridor named [spine] (a Hall, a Lobby, a Stairwell), which touches
