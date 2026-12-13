@@ -9,10 +9,11 @@ the board", "Pilot round 2's verdict", "Pilot round 3's verdict", "More small an
 `test/widgets/board_life_shots_test.dart`, first set in `output/scratch/more21/board_life/`.
 
 **Status (2026-12-12): built, not seen on a phone** (the critters, the drawn scenes, the
-drawn water, the seesaw's riders and the tops' lights of section 14 since 2026-12-12). No drawing of `assets/art` is on the art grid
-of 32 yet, so the rise and the whole art pixel show only in the tests; everything else (the order,
-the shadows, the reflections, the bob, the weather, the creatures, the flicker) works on today's
-drawings.
+drawn water, the seesaw's riders and the tops' lights of section 14 since 2026-12-12). Since
+2026-12-12 most drawings of `assets/art` are PixelLab's, on the grid of 64 art pixels a square
+(docs/Art.md 13), and a few redrawn ones on the grid of 32 (docs/Art.md 12.72), so the rise and
+the whole art pixel show on the board; the rest keep their old fit (section 2). Until
+2026-12-12 no drawing was on an art grid and the rise showed only in the tests (docs/History.md).
 
 ## Where it lives
 
@@ -63,6 +64,13 @@ order, a long one from its first square.
   device's pixel grid), else the exact 32nd. *Why 15%:* at 3.44 device pixels an art pixel (a
   square of 40 at 2.75) the whole 3 keeps 87%, about today's 0.88; at 2.58 the whole 2 would keep
   78%, and the drawing would shrink visibly (the agent's, 2026-12-11).
+- **The PixelLab grid of 64** (since 2026-12-12; docs/Art.md 13): `artGridOf` tells a
+  drawing's grid by its width over the squares it is given (64 a square across, 64 a square down
+  plus a rise of 0 to 64) after asking the grid of 32, so a drawing 64 wide is one PixelLab
+  square or two squares of 32 by what its kind spans; `artPixelOf` takes the grid. On the grid
+  of 64 a rise may be most of a square, so any kind is drawn one square high, or cut at its
+  squares' top, where the square above may not take a rise (`mayRise`). Test:
+  `board_life_test.dart` ("a PixelLab drawing is on the grid of 64").
 - The heads stay as they are (90% of a square, APP-UX-014); the 48-pixel head's square sizes are
   still the owner's to rule (ArtStyle.md 18).
 

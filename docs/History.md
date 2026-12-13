@@ -2370,3 +2370,21 @@ cover every object that holds water (GEN-101) and one line names every object a 
 on, nothing when all allow one (GEN-102). The water link lit only the bare water squares from
 problem 121 (2026-12-07) until the same day; it lights the ducks and the objects that hold
 water since.
+
+## No drawing on an art grid (2026-12-11 until 2026-12-12)
+
+From 2026-12-11 the board knew the art grid of 32 (`gridRise`, docs/features/BoardLife.md 2),
+but no drawing of `assets/art` was on it: the rise and the whole art pixel showed only in the
+tests, and every drawing kept its old fit at 80 a square. On 2026-12-12 a few redrawn drawings
+went in on the grid of 32 and the PixelLab art on its grid of 64 (`artGridOf`, docs/Art.md 13;
+owner: "so I can see it on the phone"). Moved here 2026-12-13 (stage 4, the docs sync).
+
+## CLAUDE.md's "State" of 2026-12-03 (rewritten 2026-12-13)
+
+The State section of CLAUDE.md was dated 2026-12-03 until the docs sync of 2026-12-13. What it
+said that is no longer true: three mode doors on the main page (five doors since 2026-12-12:
+Recent, the three modes, Book); the printed books' cases frozen (made with the packs since
+2026-12-11, GEN-085); the art target at 80 pixels a square (the PixelLab grid of 64 since
+2026-12-12, docs/Art.md 13); eight languages with Italian (ten since 2026-12-08, German
+included); twenty-seven sound effects on audioplayers, not heard on a phone (31 made by code,
+on flutter_soloud since 2026-12-12); the phone holding the build from before the languages.

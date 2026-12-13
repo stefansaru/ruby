@@ -1,7 +1,7 @@
 # APP-UX-038 — The Board Drawn to the Style Guide: Objects Row by Row and Heads Last, Shadows Shaped and Lit, Reflections on Ice and Water, Floats, Flames, Creatures and Weather, Still With Reduced Motion
 
 **Tags:** UX, Look, Grid, Art, Motion
-**Status:** 🟡 Built, not judged on a phone (2026-12-11; every rule below ruled by the owner that day, the numbers the style guide's; point 7 added the same evening from the second phone review)
+**Status:** 🟡 Built, not judged on a phone (2026-12-11; every rule below ruled by the owner that day, the numbers the style guide's; point 7 added the same evening from the second phone review; the grid of 64 in point 2 and point 8 added 2026-12-13 from what was built on 2026-12-12 and 13)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
 **NORM Sources:** (derived; no normative register exists yet)
 
@@ -17,6 +17,10 @@ whole account in [features/BoardLife.md](../../../features/BoardLife.md)):
 2. **The art grid**: a drawing whose size is 32 art pixels a square (and up to 10 more in height) is
    laid as it is, on its squares' bottom, rising into the square above; its art pixel is a whole
    number of device pixels where that keeps 85% of the square. Every other drawing keeps its fit.
+   Since 2026-12-12 also the PixelLab grid of **64 art pixels a square**, rising up to one square
+   (`artGridOf`, `pixelLabArt`; owner, 2026-12-12: put the PixelLab art in "so I can see it on the
+   phone"; docs/Art.md 13): such a drawing is drawn one square high, or cut at its squares' top,
+   where the square above may not take its rise (an object there, the grid's edge, the rails).
 3. **The shadows** (owner, by multiple choice: "Shaped, lit by sources"): each standing object's own
    outline, flattened, leaning away from the nearest window or lamp of its room (the top left
    outdoors and in a room with none), ink at 0.34 fading to 0.55 of that at the tip, clipped to the
@@ -57,6 +61,18 @@ whole account in [features/BoardLife.md](../../../features/BoardLife.md)):
    trunk"), and a cornered thing casts each arm from its own foot ("the shadow of the hedge looks
    off").
 
+8. **The art install and the audits of 2026-12-12 and 2026-12-13** (features/BoardLife.md 14,
+   docs/ArtStyle.md 9, docs/Art.md 13 to 17): the **critters** of each place in place of the
+   three slots of visitors (one every 20 to 40 s, a few seconds each; none on an object's square
+   or the square just above one, nor on a head; a soft shadow underfoot; a placed piece makes one
+   scurry off, a tap makes it hop and chirp; no mouse, rat, fish or cat in Cats; hiding in the
+   rain); the **drawn scenes** and the water's drawn frames; **each wall across the board drawn
+   among the objects** (after the rows above it, before the rows below: a sofa at the top of its
+   room rises over the wall at its back; owner, input/7.jpeg, "draw couch on top of wall"), a long
+   thing at a room's top stopping under the wall on every square once one is kept clear; **a
+   kind's own top** (the till, the bell, the screen, the papers) **laid once a table**; the
+   staff counters' tills and screens **seen from their backs** (GEN-099 keeps the rule).
+
 ## Why
 The owner's rulings of 2026-12-11 on the style guide and its pilot (TODO.md: "A style guide for the
 drawings", "The drawing order on the board", "Pilot round 2's verdict", "Pilot round 3's verdict",
@@ -74,10 +90,14 @@ and snow are fine", the amounts "both OK").
 - [x] Pictures: `output/scratch/more21/board_life/` (`test/widgets/board_life_shots_test.dart`)
 - [x] The second phone review's points (7): `test/widgets/board_review2_test.dart`, `test/widgets/board_ground_test.dart`; pictures and GIFs `output/scratch/more26/`
 - [x] Decor hills on a hills area's free squares, from the case id, under every object; the bicycle a tenth of a square up; the rowing boat in one row (`test/widgets/decor_hills_test.dart`; owner 2026-12-12, input/9-11)
+- [x] The PixelLab grid of 64: a drawing 64 a square wide is laid on its grid with its rise (`test/widgets/board_life_test.dart`, `test/widgets/wall_order_test.dart`)
+- [x] The critters (8): `test/widgets/critters_test.dart`
+- [x] The walls across among the objects; a long thing under its room's top wall (8): `test/widgets/wall_order_test.dart`
+- [x] A kind's own top once a table (8): `test/widgets/kind_tops_once_test.dart`
 - [ ] Judged on a phone by the owner, and the cost on a low-end phone looked at
 
 ## Implementation
-`lib/widgets/board_objects.dart`, `lib/widgets/board_life.dart`, `lib/widgets/life_frames.dart`,
+`lib/widgets/board_objects.dart`, `lib/widgets/board_life.dart`, `lib/widgets/critters.dart`, `lib/widgets/life_frames.dart`, `lib/widgets/board_decor.dart`,
 the painter of `lib/widgets/case_grid.dart`, `Art.framesOf` and `Art.blinkOf` in
 `lib/widgets/art.dart`, the `breath` of `paintShade` in `lib/widgets/grid_light.dart`, the clock in
 `lib/screens/case_motion.dart`, `BoardLife.allowed` in `lib/main.dart`; the creatures' drafts in

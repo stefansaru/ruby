@@ -213,6 +213,29 @@ void main() {
     expect(artPixelOf(30, 2.75), 30 / 32);
   });
 
+  test('APP-UX-038 a PixelLab drawing is on the grid of 64 by its width over '
+      'the squares it is given, rising at most one square; the grid of 32 is '
+      'asked first', () {
+    // One square of PixelLab: 64 wide, up to a square above.
+    expect(artGridOf(64, 64, 1, 1), (64, 0));
+    expect(artGridOf(64, 128, 1, 1), (64, 64));
+    expect(artGridOf(64, 129, 1, 1), isNull);
+    expect(artGridOf(64, 60, 1, 1), isNull, reason: 'shorter than its square');
+    // Two squares across on the grid of 64, and down.
+    expect(artGridOf(128, 100, 2, 1), (64, 36));
+    expect(artGridOf(64, 140, 1, 2), (64, 12));
+    // 64 wide over two squares is the grid of 32, never PixelLab's.
+    expect(artGridOf(64, 42, 2, 1), (32, 10));
+    expect(artGridOf(32, 32, 1, 1), (32, 0));
+    // A drawing at 80 a square is on neither.
+    expect(artGridOf(80, 80, 1, 1), isNull);
+    // The art pixel of the grid of 64: 100 logical at 3 device is 4.69
+    // device pixels, the whole 4 keeps 85.3%; at 2.75 a square of 40 is
+    // 1.72, the whole 1 keeps 58%: the exact 64th.
+    expect(artPixelOf(100, 3, pixelLabArt), closeTo(4 / 3, 1e-9));
+    expect(artPixelOf(40, 2.75, pixelLabArt), 40 / 64);
+  });
+
   testWidgets('APP-UX-038 the objects are drawn row by row and every head '
       'after them: a tall tree rises into the square above, under the head '
       'that stands there', (tester) async {

@@ -55,7 +55,9 @@ solution P=1:1:${rest[0]} Q=1:2:${rest[1]} R=1:3:${rest[2]} S=1:5:${rest[3]} V=1
 }
 
 void main() {
-  testWidgets('a kind top is never laid twice on one table', (tester) async {
+  testWidgets('APP-UX-038 a kind top is never laid twice on one table', (
+    tester,
+  ) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final art = Art.loaded.value!;
