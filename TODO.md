@@ -2347,3 +2347,4 @@ in docs/History.md). Every item named here says what is left.
   there are more than one hatches": the solved line (and the hint and story sentences) uses the
   indefinite article when the board holds more than one of that kind, as the statements do
   ("beside a hatch"); every language's equivalent; a test over cases with two of a kind.
+- Owner 2026-12-13: "The ladybug animation is inaccurate. She is flapping her red wing covers rather than her wings": redraw the ladybird's flight frames: the red wing covers (elytra) lift and stay open and still, the thin clear hind wings beat under them; at rest the covers closed, no wings showing. Check every winged critter for the same fault (beetles, the scarab, bees, flies).
