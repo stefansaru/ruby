@@ -2451,3 +2451,9 @@ in docs/History.md). Every item named here says what is left.
 - Owner 2026-12-13 (a standing rule): "In principle, the objects design must be representative of the design specific in their compatible destined areas": every kind's drawing is chosen by the area (and place, period, mode) it stands in; a kind shared by several areas has a drawing per area style where they differ (a station bench in a waiting room, a carriage seat in a train car...). Audit every kind that appears in more than one kind of area, list where its drawing does not fit, and draw the missing area variants through docs/ArtPipeline.md; add this rule to ArtPipeline.md (a lesson) and the art spec.
 - Owner 2026-12-13 13:43 (input/solved_on_counter.png): "The painting is not behind the counter, it is on the counter": the solved line (and story/hint sentences about the found object) says the object is ON a staff counter ("found the painting on the checkout counter"); "behind" is only for a person standing on a staff counter's square (GEN-099); every language.
 - Owner 2026-12-13 13:44 (input/reflection_grass.png): "Floating object reflection should not appear on the grass, or non water area underneath": reflections (of floating objects, boats, people on them) are clipped to water squares, never drawn over a land square or the shore's spill.
+- Owner 2026-12-13: "Let's drop the "behind counter" and replace it with "beside counter" because
+  it is too confusing." Ruled: GEN-099 reversed: staff counters become ordinary objects nobody
+  stands on (sit: false); clues about them say "beside"; the "Behind" glossary card and wording
+  retired (to History.md with the reasons and dates); the counters keep their drawings (props
+  facing away are harmless); the generator and solvers follow; every pack and the book cases are
+  made again (say how many changed); the lessons checked.
