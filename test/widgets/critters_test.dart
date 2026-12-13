@@ -423,6 +423,61 @@ void main() {
     expect(never.scared, isEmpty, reason: 'never seen: it does not come');
   });
 
+  test('APP-UX-038 every critter, each by its way, stays by its square over '
+      'a whole visit with frames of its own; a flier comes in from aside and '
+      'sits on its spot; a swimmer plays its frames once in order; a leaper '
+      'hops off at the end; a dangler drops on its thread and climbs back', () {
+    const visit = 6.0;
+    for (final k in Critter.values) {
+      if (k.way == CritterWay.first) continue;
+      final spot = (kind: k, square: 7, area: 0);
+      var lastFrame = -1;
+      for (var t = 0.0; t <= visit; t += 0.05) {
+        final at = critterNow(spot, t, visit - t);
+        expect(at.kind, k);
+        expect(at.square, 7);
+        expect(at.frame, inInclusiveRange(0, k.frames - 1), reason: k.file);
+        expect(k.drawing(at.frame), startsWith('life/${k.file}_'));
+        expect(at.alpha, inInclusiveRange(0.0, 1.0));
+        // Never further than half a square past its square's edge, but a
+        // flier while it flies in or off.
+        if (k.way != CritterWay.flier) {
+          expect(at.foot.dx, inInclusiveRange(-16.0, 48.0), reason: k.file);
+          expect(at.foot.dy, inInclusiveRange(-24.0, 48.0), reason: k.file);
+        }
+        if (k.way == CritterWay.swimmer) {
+          expect(at.frame, greaterThanOrEqualTo(lastFrame), reason: k.file);
+          lastFrame = at.frame;
+        }
+      }
+      final middle = critterNow(spot, visit / 2, visit / 2);
+      switch (k.way) {
+        case CritterWay.flier:
+          final arriving = critterNow(spot, 0.01, visit - 0.01);
+          expect(
+            (arriving.foot - middle.foot).distance,
+            greaterThan(8),
+            reason: '${k.file} flies in',
+          );
+          expect(middle.foot.dy, 28, reason: '${k.file} sits');
+          expect(middle.alpha, 1);
+        case CritterWay.leaper:
+          final hopping = critterNow(spot, visit - 0.1, 0.1);
+          expect(hopping.frame, greaterThanOrEqualTo(k.startOf(1)));
+          expect(middle.frame, lessThan(k.startOf(1)), reason: 'croaks');
+        case CritterWay.dangler:
+          final start = critterNow(spot, 0.01, visit - 0.01);
+          final end = critterNow(spot, visit - 0.01, 0.01);
+          expect(middle.foot.dy, greaterThan(start.foot.dy), reason: 'down');
+          expect(end.foot.dy, closeTo(start.foot.dy, 0.1), reason: 'back up');
+        case CritterWay.swimmer:
+          expect(lastFrame, k.frames - 1, reason: 'once through');
+        default:
+          break;
+      }
+    }
+  });
+
   test("APP-UX-038 the seesaw's riders: the ends rise and fall by "
       'seesaw_ends.json, the other end against it', () {
     final ends = jsonDecode(
