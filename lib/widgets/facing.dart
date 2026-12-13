@@ -4,6 +4,7 @@ library;
 import '../data/christmas.dart' show findSetting;
 import '../data/settings.dart';
 import '../engine/model.dart';
+import '../engine/objects.dart' show objectsOf;
 
 /// A side of a drawing, or of a room seen on the grid: left or right.
 enum Back { left, right }
@@ -287,4 +288,28 @@ WindowSeatShift? windowSeatShift(
     by: by,
     reach: by - (1 - longDepth) / 2 - longDepth * start,
   );
+}
+
+/// The windows the generator writes into a window seat's wall in [c]
+/// (GEN-080, so that the seat counts as a window in a clue), as (square,
+/// side): the seat's own drawing shows them, nothing more is drawn there
+/// (owner, 2026-12-10, evening: "the seat's own drawn window is enough").
+Set<(int, Side)> seatWindowsOf(CaseDef c) {
+  final out = <(int, Side)>{};
+  for (final group in objectsOf(c)) {
+    if (!windowSeatKinds.contains(c.kinds[c.cells[group.first].kind].name)) {
+      continue;
+    }
+    final side = switch (windowSeatWall(c, group)) {
+      WindowWall.top => Side.north,
+      WindowWall.left => Side.west,
+      WindowWall.right => Side.east,
+      null => null,
+    };
+    if (side == null) continue;
+    for (final i in group) {
+      out.add((i, side));
+    }
+  }
+  return out;
 }

@@ -5,9 +5,7 @@ import 'package:flutter/foundation.dart' show ValueListenable, setEquals;
 import 'package:flutter/material.dart';
 
 import '../data/christmas.dart' show floorOf;
-import '../data/settings.dart' show WindowWall, windowSeatKinds;
 import '../engine/model.dart';
-import '../engine/objects.dart';
 import '../engine/session.dart';
 import '../engine/wording.dart' show Mode, NameKind, Wording, findOf, words;
 import '../theme/faces.dart';
@@ -1070,30 +1068,9 @@ class _GridPainter extends CustomPainter {
   /// How thick a wall is, as a share of a square.
   static const double wallShare = boardWallShare;
 
-  /// The windows the generator writes into a window seat's wall (GEN-080,
-  /// so that the seat counts as a window in a clue): the seat's own drawing
-  /// shows them, nothing more is drawn there (owner, 2026-12-10, evening:
-  /// "the seat's own drawn window is enough").
-  late final Set<(int, Side)> _seatWindows = () {
-    final c = session.c;
-    final out = <(int, Side)>{};
-    for (final group in objectsOf(c)) {
-      if (!windowSeatKinds.contains(c.kinds[c.cells[group.first].kind].name)) {
-        continue;
-      }
-      final side = switch (windowSeatWall(c, group)) {
-        WindowWall.top => Side.north,
-        WindowWall.left => Side.west,
-        WindowWall.right => Side.east,
-        null => null,
-      };
-      if (side == null) continue;
-      for (final i in group) {
-        out.add((i, side));
-      }
-    }
-    return out;
-  }();
+  /// The windows of the window seats, drawn with the seats
+  /// ([seatWindowsOf]).
+  late final Set<(int, Side)> _seatWindows = seatWindowsOf(session.c);
 
   /// The walls, low edges and soft blends of docs/Borders.md, or null for
   /// the one dark line of before ([drawnBorders] off, or the art not
