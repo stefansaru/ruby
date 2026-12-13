@@ -2338,3 +2338,8 @@ in docs/History.md). Every item named here says what is left.
   desert dunes get desert decor; lake shores no sand decor; a check that no decor drawing
   matches a kind of its place.
 - Owner 2026-12-13: "When objects are placed when the grid is initialized, we should show them coming with their shadow too": the opening animation (objects arriving on the board, APP-UX-020 motion) carries each object's shadow with it, in step, never appearing before or after the object.
+- Owner 2026-12-13 11:13 (input/dune.png): "This dune looks shitty. Dunes should have the same
+  shade of sand. If they're inaccessible then they should show obstacles like tree trunks rocks
+  shipwreck etc." Ruled (multiple choice): the dune kind redrawn as a low dune in the sand floor's
+  own colours with a weathered driftwood trunk and a brushwood sand fence across it (blocked; no
+  clue kind inside it: rocks are beach kinds); still "Nobody can be here."; its variants too.
