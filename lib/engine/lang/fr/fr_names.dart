@@ -300,6 +300,8 @@ const Map<String, FrNoun> frPlurals = <String, FrNoun>{
   'shop counter': FrNoun('comptoirs-caisses', _mp),
   'skylight': FrNoun('lucarnes', _fp),
   'sledge': FrNoun('luges', _fp),
+  'ski chair': FrNoun('sièges de télésiège', _mp),
+  'pylon': FrNoun('pylônes', _mp),
   'sleigh': FrNoun('traîneaux', _mp),
   'slide': FrNoun('toboggans', _mp),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -617,6 +619,9 @@ const Map<String, FrNoun> frObjects = <String, FrNoun>{
   // Not "télésiège": that is the area "Ski Lift".
   // Drawn as a chair lift (owner, 2026-12-04).
   'ski lift': FrNoun('télésiège', _m),
+  // The lift of concept C (GEN-103, 2026-12-13; agent draft, TODO 142).
+  'pylon': FrNoun('pylône', _m),
+  'ski chair': FrNoun('siège de télésiège', _m),
   // ChatGPT + Gemini (second opinion), 2026-12-06 ("râtelier à skis" until
   // then).
   'ski rack': FrNoun('porte-skis', _m),
@@ -873,8 +878,9 @@ const Map<String, FrArea> frAreas = <String, FrArea>{
   // ChatGPT + Gemini (second opinion), 2026-12-06: the hall, not the whole
   // station; 12 letters ("Gare" until then).
   'Station Hall': FrArea('Hall de gare', _m, 'dans', true),
-  'Slope': FrArea('Piste', _f, 'sur'),
-  'Ski Lift': FrArea('Départ', _m, 'à'),
+  // The ski resort's groomed run (GEN-103, 2026-12-13), the Slope's word
+  // until then; the Base Station (« Départ ») is the Car Park since.
+  'Piste': FrArea('Piste', _f, 'sur'),
   'Chalet': FrArea('Chalet', _m),
   'Rental Hut': FrArea('Location', _f, 'à'),
   'Sun Terrace': FrArea('Terrasse', _f, 'sur'),

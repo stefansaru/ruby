@@ -15,6 +15,7 @@ import '../theme/recolour.dart';
 import 'board_life.dart' show floatKinds;
 import 'life_frames.dart';
 import 'perches.dart';
+import 'top_spots.dart';
 
 /// How the drawings of the grid, the pieces and their looks are sampled:
 /// the nearest pixel, so their pixels stay hard edged instead of smoothed
@@ -41,7 +42,9 @@ class Art {
     Map<ui.Image, ui.Rect> faces = const <ui.Image, ui.Rect>{},
     Map<ui.Image, List<int>> feet = const <ui.Image, List<int>>{},
     Perches? perches,
+    Map<String, List<ui.Offset>> topSpots = const <String, List<ui.Offset>>{},
   }) : perches = perches ?? Perches.none(),
+       _topSpots = Map<String, List<ui.Offset>>.unmodifiable(topSpots),
        _faces = Map<ui.Image, ui.Rect>.unmodifiable(faces),
        _feet = Map<ui.Image, List<int>>.unmodifiable(feet),
        _frames = Map<ui.Image, List<ui.Image>>.unmodifiable(frames),
@@ -156,6 +159,21 @@ class Art {
   ui.Rect? topFace(ui.Image image) => _faces[image];
   final Map<ui.Image, ui.Rect> _faces;
 
+  /// Where the tops stand on the blank table's drawing [image]
+  /// (`assets/art/top_spots.json`, `top_spots.dart`; owner, 2026-12-13), as
+  /// shares of its width and height, or null when it has none.
+  List<ui.Offset>? topSpots(ui.Image image) {
+    final key = keyOf(image);
+    final spots = key == null ? null : _topSpots[key];
+    if (spots == null) return null;
+    return <ui.Offset>[
+      for (final s in spots) ui.Offset(s.dx / image.width, s.dy / image.height),
+    ];
+  }
+
+  /// The top spots by drawing key, in art pixels ([topSpots]).
+  final Map<String, List<ui.Offset>> _topSpots;
+
   /// Where a cornered drawing [image] stands, column by column of its
   /// pixels: the row under its lowest opaque pixel there, or -1 where the
   /// column is clear ([feetOf]); null when it was not measured. Each arm
@@ -198,6 +216,9 @@ class Art {
   /// Where the perching critters land on each drawing (`perches.dart`).
   static const String perchesFile = '${_root}perches.json';
 
+  /// Where the tops stand on each blank table's drawing (`top_spots.dart`).
+  static const String topSpotsFile = '${_root}top_spots.json';
+
   /// Where the ornaments of a mode and their list are
   /// (`assets/art/ui/ornaments/<mode>/ornaments.json`; APP-UX-015).
   static final RegExp ornamentsFile = RegExp(
@@ -228,6 +249,7 @@ class Art {
       final images = <String, ui.Image>{};
       var panels = const <String, PanelInsets>{};
       Perches? perches;
+      var topSpots = const <String, List<ui.Offset>>{};
       final ornaments = <String, Map<String, OrnamentSize>>{};
       final drawings = <String>[];
       for (final path in manifest.listAssets()) {
@@ -238,6 +260,10 @@ class Art {
           }
           if (path == perchesFile) {
             perches = Perches.read(await bundle.loadString(path));
+            continue;
+          }
+          if (path == topSpotsFile) {
+            topSpots = readTopSpots(await bundle.loadString(path));
             continue;
           }
           final listed = ornamentsFile.firstMatch(path);
@@ -283,6 +309,7 @@ class Art {
         feet: await _orNone('the feet', () => _feetOf(images)),
         frames: await _orNone('the frames', () => _framesOf(images)),
         perches: perches,
+        topSpots: topSpots,
       );
       Perches.source = () => Art.loaded.value?.perches;
     } on Object catch (e) {
@@ -1061,6 +1088,12 @@ Map<int, int> variantsOf(CaseDef c) {
   for (final group in objectGroups(c.cells, c.grids)) {
     final first = c.cells[group.first];
     final spec = specs[c.areas[first.area].name];
+    // The kinds that face each other in turn show one drawing, it and its
+    // mirror (owner, 2026-12-13, B-19 option B; [facingPairKinds]).
+    if (facingPairKinds.contains(c.kinds[first.kind].name)) {
+      out[group.first] = 0;
+      continue;
+    }
     if (place != null &&
         spec != null &&
         onlyFirstDrawing(c.kinds[first.kind].name, place, spec)) {

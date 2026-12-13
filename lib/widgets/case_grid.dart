@@ -19,7 +19,6 @@ import 'board_motion.dart';
 import 'board_objects.dart';
 import 'border_paint.dart';
 import 'case_grid_openings.dart';
-import 'facing.dart';
 import 'glass_math.dart';
 import 'grid_geometry.dart';
 import 'grid_light.dart';
@@ -27,6 +26,7 @@ import 'hint_marks_paint.dart';
 import 'ink.dart';
 import 'perches.dart';
 import 'piece.dart';
+import 'ski_lift_paint.dart';
 import 'station_paint.dart';
 import 'ui_art.dart';
 
@@ -995,9 +995,11 @@ class _GridPainter extends CustomPainter {
   /// How thick a wall is, as a share of a square.
   static const double wallShare = boardWallShare;
 
-  /// The windows of the window seats, drawn with the seats
-  /// ([seatWindowsOf]).
-  late final Set<(int, Side)> _seatWindows = seatWindowsOf(session.c);
+  /// The windows left to the window seats: none since 2026-12-13 (owner,
+  /// B-12 option B: "the window seat's pane kept inside the wall, drawn
+  /// like the other windows"); the seat's window is drawn in its wall as
+  /// every other window, the seat's own pane cut at the wall.
+  static const Set<(int, Side)> _seatWindows = {};
 
   /// The walls, low edges and soft blends of docs/Borders.md, or null for
   /// the one dark line of before ([drawnBorders] off, or the art not
@@ -1140,6 +1142,8 @@ class _GridPainter extends CustomPainter {
     // The decor hills on the floor of a hills area, before the objects and
     // the people (docs/ArtStyle.md 22).
     if (art != null) paintDecorHills(canvas, _hills, g, art!);
+    // The Piste's edge poles, under every object (GEN-103).
+    paintPistePoles(canvas, c, gridIndex, g);
     // The weather on the floors in the open, the ice's glint, and the
     // reflections on ice and water (docs/ArtStyle.md 11), under the lines.
     // A station's rails, its platforms' edges, its buffer stops and its cars'
@@ -1297,6 +1301,8 @@ class _GridPainter extends CustomPainter {
     // The rest: the lips at the bottom of the lowest objects' rooms, in
     // front of them, and the grid's bottom edge.
     wallsAcross(1 << 30);
+    // The ski lift's cables, under every head (GEN-103).
+    paintLiftCables(canvas, c, _things.liftOf(gridIndex), _things.boxAt);
 
     for (final (name, at, colour) in names) {
       _text(canvas, name, at, cell * 0.17, colour);

@@ -518,7 +518,7 @@ critterPlaces = <String, List<CritterLine>>{
     (Critter.robin, <String>['Rooftop Garden'], common),
   ],
   'ski': <CritterLine>[
-    (Critter.snowHare, <String>['Pine Forest', 'Slope'], nowAndThen),
+    (Critter.snowHare, <String>['Pine Forest', 'Piste'], nowAndThen),
     (Critter.fox, <String>['Pine Forest'], rare),
     (Critter.robin, <String>['Sun Terrace'], common),
   ],

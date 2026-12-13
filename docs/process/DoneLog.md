@@ -3389,7 +3389,7 @@ into main). docs/Borders.md moved out of drafts as the spec, with a section 0 "A
 3 of questions; APP-UX-043.
 
 - The pieces fixed from the PixelLab drafts by `tool/pixellab/fix_borders.py` into
-  `assets/art/borders/` (docs/Art.md 20).
+  `assets/art/borders/` (docs/Art.md 21).
 - `lib/data/borders.dart`: the area classes of docs/Borders.md 2 and the buildings.
 - `lib/widgets/border_plan.dart`: the planner, one decision for every edge (outer, wall, car, low,
   blend, shade), the owner side, doors and windows from the case.
@@ -3580,12 +3580,55 @@ output/scratch/more71/, built on the branch (docs/Borders.md 9; not merged into 
   then), with `{one:maninny}` for the lesson line "Dokładnie 1 inna postać męska". Spanish "1
   más" left: the two disagree on "ocupante". Translation.md, Modes.md;
   `test/lang/midday_rewordings_test.dart`.
+- **The ski resort, concept C** (owner, 2026-12-13, on output/scratch/more76; in bravo): the
+  Ski Slope laid by a plan (`Resort`): pylons (new kind, nobody on it) on every second square
+  of one column or row from the Summit to the Car Park, both ends pylons, ski chairs (new kind,
+  a seat) between; the Piste (new area, groomed stripes, orange edge poles) along the lift in
+  the Slope's place; the Base Station renamed the Car Park (snowy asphalt); the one-square ski
+  lift retired (art kept). The cable drawn by code between consecutive pylons, the chairs hung
+  from it, bobbing out of step with whoever sits on them. GEN-103 (`brokenLift` in every case
+  check); wording in ten languages (agent drafts); art: pylon, ski chair, piste and snowy
+  asphalt floors, PixelLab 35 generations (Art.md 20). Packs made again: the 98 Ski Slope cases
+  of the Christmas pack changed (10 of them the book's), nothing else. Tests
+  `test/gen/ski_lift_test.dart`, `test/widgets/ski_lift_view_test.dart`, board_life_test;
+  pictures output/scratch/more77/.
+
+## A batch of small rulings: window seat, train seats, Sledge Hill, bar counter, vanity, noses, top spots, Romanian (2026-12-13 afternoon, worktree agent)
+
+- **Window seat** (B-12 option B): the seat still moved onto its wall, its own pane cut at the wall
+  line's inner edge (`BoardObjects` clip), the wall's window drawn as every other window
+  (`CaseGrid._openings` no longer skips it). History.md.
+- **Train seats** (B-19 option B): two or more in a row of their area face each other in turn,
+  one drawing and its mirror (`facingPairKinds`, `pairFacing`, `variantsOf`); one alone turns
+  to the nearer wall; `train_seat_2`'s back corrected to the left.
+- **Sledge Hill**: no decor (snow mounds out of `board_decor.dart` and assets; drafts kept;
+  `install_hills.py` skips them).
+- **Bar counter standing v2**: three taps (edit_image_pro_flash); **vanity unit standing v1**:
+  redrawn with its mirror on the left (pro flash 64 x 128), the vanity unit backed. Old drafts
+  in `sprites/pixellab/replaced/*_r9`.
+- **Vintage nose north**: v1 kept for later; the 2-wide noses are only on `bravo-borders`, so
+  nothing changed in main.
+- **Top spots** (the owner's note on the toy counter): `assets/art/top_spots.json`
+  (`tool/make_top_spots.py`), several points per blank counter or table drawing (86), where a
+  top's foot stands, measured on the surface and checked on its pixels; the tops placement takes
+  the free point nearest each part's middle (`lib/widgets/top_spots.dart`). The toy counter drawn
+  blank (PixelLab took its bears off) with its teddies as its own tops (`tops/teddy_bear`, `_2`).
+- **Romanian** (the owner, a Romanian speaker): "Era în aceeași zonă cu încă o pisică." / "Nu
+  mai era nicio altă pisică în zona ei." for the count of the others; no "pisică femelă" there.
+- Tests: `rulings_1213_test`, `top_spots_test`, `midday_rewordings_test`; facing, variants and
+  decor tests follow. PixelLab 48 generations. Pictures: output/scratch/more78 (`compare_*.png`,
+  `spots_all.png`, `compare_drawings_bar_vanity.png`).
+- **Late additions the same afternoon:** the solved line puts the find "on" a staff counter in
+  every language (harmless now that "behind the counter" is to go; `find_on_counter_test`); the
+  reflection clip test (main already clips reflections to the water; the shore fringe of
+  input/reflection_grass.png is the walls branch's, noted in TODO); the standing bamboo redrawn as
+  an upright clump (input/bamboo_raft.png; PixelLab 18 generations, 66 in all this batch).
 
 ## Walls round 5 (the walls build r3): no sunlight, rooms walled at the edge (2026-12-13, worktree agent, branch `bravo-borders`)
 
 The owner on walls_branch_r2.apk: "The light parallelograms look weird, I think we should take them
 out. There should be walls on the edges of the grid." (rooms only). Main merged into the branch
-first (Art.md: the borders section is now 20).
+first (Art.md: the borders section is now 21).
 
 - **No sunlight**: the windows' light patches on the floor removed (`paintLight`, `sunlight`).
 - **Rooms walled at the board's edge** (R6 amended, docs/Borders.md 10): the planner gives a room's
@@ -3605,4 +3648,3 @@ first (Art.md: the borders section is now 20).
   curves, drift and corners); `train_inside_test` (the seat over the rim, the lamp over the
   numbers). Pictures:
   output/scratch/more79/. APK: output/apk/walls_branch_r3.apk.
-

@@ -109,4 +109,8 @@ const Map<String, Map<String, String>> placeFloorOfArea =
       'grandma': <String, String>{'Living Room': 'festive_carpet'},
       'winterpark': <String, String>{'Playground': 'snow'},
       'catcafe': <String, String>{'Hall': 'stone'},
+      // The ski resort's Car Park, asphalt under snow (GEN-103; owner,
+      // 2026-12-13: the Base Station renamed); the waiting places' Car
+      // Park is concrete.
+      'ski': <String, String>{'Car Park': 'snowy_asphalt'},
     };

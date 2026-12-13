@@ -73,13 +73,13 @@ String enPlural(String name) {
 const Set<String> enOnAreas = <String>{
   'Terrace', 'Sun Terrace', 'Roof Terrace', 'Deck', 'Bridge', 'Bow', //
   'Jetty', 'Pier', 'Island', 'Lawn', 'Snowy Lawn', 'Path', 'Snowy Path',
-  'Slope', 'Summit', 'Shore', 'Rocks', 'Porch', 'Open Ice', 'Frozen Pond',
+  'Piste', 'Summit', 'Shore', 'Rocks', 'Porch', 'Open Ice', 'Frozen Pond',
   'Sledge Hill', 'Ice Rink', 'Skating Rink',
   // On the ice of the frozen stream (GEN-094, 2026-12-11).
   'Frozen Stream',
-  // Problem 80 (2026-12-04): on the Pavement; the Ski Lift, now the Base
-  // Station, is an area one is "at" since 2026-12-12 ([enAtAreas]). The
-  // Campsite moved to [enAtAreas] on 2026-12-08.
+  // Problem 80 (2026-12-04): on the Pavement. The Campsite moved to
+  // [enAtAreas] on 2026-12-08. The Piste (owner, 2026-12-13: "on the
+  // Piste", GEN-103) took the Slope's place at the Ski Slope.
   'Kiosk Corner',
   // Problem 108 (owner, 2026-12-05): the Fire Escape became the Balcony,
   // which one is "on", as in every other language ("pe balcon").
@@ -105,13 +105,14 @@ const Set<String> enOnAreas = <String>{
 /// Platform 2" is wrong; ruled "at Platform 2"), with no "the"
 /// ([enBareAreas]).
 /// The owner's answers on the gameplay audit (2026-12-12, C-03, C-09,
-/// C-10): "at the Bus Stop", "at the Base Station" (the Ski Lift's shown
-/// name), "at the Fire Circle" (the Fire Ring's); "in" until then. "at
+/// C-10): "at the Bus Stop", "at the Fire Circle" (the Fire Ring's); "in"
+/// until then ("at the Base Station" too, until the Base Station became
+/// the Car Park on 2026-12-13, GEN-103: "in the Car Park"). "at
 /// the Market" (owner, 2026-12-13 09:30, by multiple choice; "in" until
 /// then, kept by C-15 of 2026-12-12).
 const Set<String> enAtAreas = <String>{
   'Tents', 'Campsite', 'Platform 1', 'Platform 2', 'Platform 3', //
-  'Bus Stop', 'Ski Lift', 'Fire Ring', 'Market',
+  'Bus Stop', 'Fire Ring', 'Market',
 };
 
 /// The areas English names with no "the": "in **First Class**" (owner,

@@ -122,8 +122,10 @@ mixin PtStory on WordingBase, PtNames, PtCommon {
       // statements say it).
       final one = onlyOne(c, at.kind);
       final de = one ? contrair('de', artigo(n)) : 'de ${um(n)}';
+      // The find lies "no balcão", never "atrás" (owner, 2026-12-13,
+      // input/solved_on_counter.png: "atrás" is a person's, GEN-099).
       on = c.kinds[at.kind].behind
-          ? 'atrás $de ${n.$1} '
+          ? '${one ? contrair('em', artigo(n)) : emUm(n)} ${n.$1} '
           : onTop
           ? 'em cima $de ${n.$1} '
           : '${one ? contrair('em', artigo(n)) : emUm(n)} ${n.$1} ';

@@ -529,6 +529,8 @@ differentWords = <String, Map<String, String>>{
     'flowers|Canal / canoe': '"canal" and "canoe": two words',
     'flowers|Canal Side / canoe': '"canal" and "canoe": two words',
     'paris|Plaza / plant': '"plaza" and "plant": two words',
+    // The ski chair (GEN-103, 2026-12-13) beside the Chalet.
+    'ski|Chalet / ski chair': '"chalet" and "chair": two words',
     'wintercity|Bus Stop / stool': '"stop" and "stool": two words',
     'wintercity|Bus Stop / stove': '"stop" and "stove": two words',
     'wintercity|Department Store / stool': '"store" and "stool": two words',
@@ -540,6 +542,8 @@ differentWords = <String, Map<String, String>>{
     'flowers|Canal / canoe': '"canal" and "canoe": two words',
     'flowers|Canal Side / canoe': '"canal" and "canoe": two words',
     'paris|Plaza / plant': '"plaza" and "plant": two words',
+    // The ski chair (GEN-103, 2026-12-13) beside the Chalet.
+    'ski|Chalet / ski chair': '"chalet" and "chair": two words',
     'wintercity|Bus Stop / stool': '"stop" and "stool": two words',
     'wintercity|Bus Stop / stove': '"stop" and "stove": two words',
     'wintercity|Department Store / stool': '"store" and "stool": two words',
@@ -581,11 +585,6 @@ differentWords = <String, Map<String, String>>{
   'pl': <String, String>{
     'catcafe|Nap Room / tree': 'drzemki (naps) and drzewo (tree): two words',
     'frozenlake|Open Ice / boat': 'lód (ice) and łódka (boat): two words',
-    'ski|Slope / log pile': '"stok" and "stos": two words',
-    'ski|Slope / long table': '"stok" and "stół": two words',
-    'ski|Slope / ski rack': '"stok" and "stojak": two words',
-    'ski|Slope / stool': '"stok" and "stołek": two words',
-    'ski|Slope / small table': '"stok" and "stół": two words',
   },
   'pt-BR': <String, String>{
     'beach|Sea / rock pool': '"mar" and "maré": two words',

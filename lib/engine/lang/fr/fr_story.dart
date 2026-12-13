@@ -77,8 +77,11 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
           frInKinds.contains(c.kinds[at.kind].name) ||
           insideVehicle(c, at.kind, mode);
       // "derrière le comptoir" (GEN-099).
+      // The find lies "sur le comptoir", never "derrière" (owner,
+      // 2026-12-13, input/solved_on_counter.png: "derrière" is a
+      // person's on its square, GEN-099).
       final prep = c.kinds[at.kind].behind
-          ? 'derrière'
+          ? 'sur'
           : inside
           ? 'dans'
           : 'sur';

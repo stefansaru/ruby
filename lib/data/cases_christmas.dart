@@ -200,30 +200,28 @@ solution J=1:3:3 F=1:2:1 G=1:4:2 ?=1:1:4
 case christmas-tutorial-007
 setting ski
 lost stocking
-area A Chalet
-area B Slope
-area C Summit
-kind r sit round rug
+area A Summit
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
 kind n block snow pile
-kind q sit long bench
+kind s sit sledge
 grid Ski_Slope 4 4
-A.. Bn. B.. B..
-Ar. B.. Bn. B..
-C.. C.. C.. C..
-C.. Cq1 Cq1 Cq1
-open Ski_Slope 1 1 N window
-open Ski_Slope 2 1 S window
-person D Dasher m
-person C Comet m
+Ai. A.. C.. C..
+C3. C.. Cs. C..
+Bi. B.. B.. Bn.
+B.. B.. B.. B..
 person J Juniper f
+person V Vixen f
+person C Comet m
 silent ? Stocking m
-barred animals DC A off q
-clue D is in B
-clue D is col 4
-clue C is row 4
-clue J is beside n
-clue J is col 3
-solution D=1:2:4 C=1:4:1 J=1:1:3 ?=1:3:2
+barred animals VC off 3 s
+clue J is on s
+clue V is col 1
+clue C is in C
+extra C is col 4
+solution J=1:2:3 V=1:4:1 C=1:1:4 ?=1:3:2
 ''',
   '''
 case christmas-tutorial-008
@@ -576,30 +574,29 @@ solution B=1:1:1 J=1:4:2 T=1:2:3 ?=1:3:4
 case christmas-tutorial-019
 setting ski
 lost toy_drum
-area A Slope
-area B Pine Forest
-area C Chalet
-kind s sit sledge
-kind j block pine tree
-kind u block long table
+area A Summit
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
+kind n block snow pile
 grid Ski_Slope 4 4
-A.. B.. C.. Cu1
-A.. Bj. B.. Cu1
-As. B.. B.. C..
-A.. Bj. B.. C..
-open Ski_Slope 1 3 W window
-open Ski_Slope 1 4 E window
-open Ski_Slope 3 4 W window
-person M Mrs_Claus f
-person B Blitzen m
+A.. B.. Bl. B..
+A.. C.. B.. B..
+Ai. C3. Bi. B..
+A.. Cn. C.. C..
+person S Santa m
+person N Noel m
 person V Vixen f
 silent ? Toy_drum m
-barred animals BV C off s
-clue M is col 4
-clue B is beside s
-clue V is beside j
-clue V is row 3
-solution M=1:4:4 B=1:2:1 V=1:3:2 ?=1:1:3
+barred animals V off 3
+clue S is in A
+clue S is row 1
+clue N is on 3
+clue V is beside i
+extra V is in B
+solution S=1:1:1 N=1:3:2 V=1:2:3 ?=1:4:4
 ''',
   '''
 case christmas-tutorial-020
@@ -953,30 +950,25 @@ case christmas-tutorial-031
 setting ski
 lost mitten
 area A Summit
-area B Chalet
-area C Ski Lift
-kind l block lantern
-kind e block small table
-kind m block ski lift
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
 grid Ski_Slope 4 4
-B.. A.. A.. Al.
-B.. A.. Al. C..
-Be. B.. B.. C..
-C.. C.. C.. Cm.
-open Ski_Slope 1 1 N window
-open Ski_Slope 3 1 W window
-open Ski_Slope 3 3 S window
-person C Comet m
-person G Ginger m
-person B Blitzen m
+Ai. A.. A.. C..
+C3. C.. C.. C..
+Bi. B.. Bb. B..
+B.. B.. Bb. B..
+person V Vixen f
+person J Juniper f
+person S Santa m
 silent ? Mitten m
-barred animals CB B
-clue C is beside m
-clue G is row 1
-clue G is beside l
-clue B is in A
-extra B is col 2
-solution C=1:3:4 G=1:1:3 B=1:2:2 ?=1:4:1
+barred animals V off 3 b
+clue V is beside 3
+clue J is row 3
+clue S is in A
+solution V=1:2:2 J=1:3:4 S=1:1:3 ?=1:4:1
 ''',
   '''
 case christmas-tutorial-032
@@ -1317,31 +1309,27 @@ case christmas-tutorial-043
 setting ski
 lost stocking
 area A Summit
-area B Chalet
-area C Rental Hut
-kind 1 block big rock
-kind f block fireplace
-kind p block ski rack
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
 grid Ski_Slope 4 4
-A11 A.. Bf. B..
-A11 A.. B.. B..
-C.. C.. B.. B..
-Cp2 Cp2 C.. C..
-open Ski_Slope 1 3 W window
-open Ski_Slope 1 4 N window
-open Ski_Slope 3 1 N window
-open Ski_Slope 4 1 W window
-open Ski_Slope 4 4 S window
-person S Santa m
-person B Blitzen m
-person J Juniper f
+A.. A.. Ai. A..
+A.. C.. C3. C..
+B.. B.. Bi. B..
+B.. B.. Bb. Bb.
+person D Dasher m
+person V Vixen f
+person P Pebble f
 silent ? Stocking m
-barred animals B B C
-clue S is beside f
-clue S is row 2
-clue B is beside 1
-clue J is col 1
-solution S=1:2:3 B=1:1:2 J=1:3:1 ?=1:4:4
+barred animals DV off 3 b
+clue D is in B
+clue D is col 4
+clue V is beside i
+clue P is on b
+extra V is col 2
+solution D=1:3:4 V=1:1:2 P=1:4:3 ?=1:2:1
 ''',
   '''
 case christmas-tutorial-044
@@ -1684,32 +1672,28 @@ solution G=1:2:4 N=1:4:2 C=1:1:1 ?=1:3:3
 case christmas-tutorial-055
 setting ski
 lost toy_drum
-area A Rental Hut
-area B Ski Lift
-area C Summit
-kind p block ski rack
-kind m block ski lift
-kind l block lantern
+area A Summit
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
+kind n block snow pile
 grid Ski_Slope 4 4
-C.. Cl. A.. A..
-C.. C.. Ap1 Ap1
-C.. Cl. B.. A..
-C.. C.. Bm. A..
-open Ski_Slope 1 4 E window
-open Ski_Slope 3 4 E window
-open Ski_Slope 4 4 S window
-person P Pebble f
-person D Dasher m
-person N Noel m
+A.. C.. B.. B..
+Ai. C3. Bi. Bb.
+A.. Cn. B.. B..
+C.. C.. B.. B..
+person S Santa m
+person J Juniper f
+person B Blitzen m
 silent ? Toy_drum m
-barred animals D A
-clue P is beside p
-clue P is col 3
-clue D is beside l
-clue D is row 4
-clue N is in A
-extra N is col 4
-solution P=1:1:3 D=1:4:2 N=1:3:4 ?=1:2:1
+barred animals B off 3 b
+clue S is on b
+clue J is in A
+clue J is row 1
+clue B is in C
+solution S=1:2:4 J=1:1:1 B=1:4:2 ?=1:3:3
 ''',
   '''
 case christmas-tutorial-056
@@ -2061,32 +2045,26 @@ solution M=1:2:1 G=1:1:2 N=1:4:3 ?=1:3:4
 case christmas-tutorial-067
 setting ski
 lost bell
-area A Rental Hut
-area B Summit
-area C Slope
-kind p block ski rack
+area A Summit
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
 kind n block snow pile
-kind j block pine tree
+kind s sit sledge
 grid Ski_Slope 4 4
-A.. A.. B.. C..
-A.. Ap1 Bn. C..
-A.. Ap1 C.. Cj.
-A.. A.. C.. C..
-open Ski_Slope 1 1 W window
-open Ski_Slope 1 2 E window
-open Ski_Slope 4 1 S window
-person M Mrs_Claus f
-person G Ginger m
-person C Comet m
+C.. C.. Ai. A..
+C.. Cs. C3. C..
+C.. B.. Bi. B..
+B.. B.. Bn. B..
+person T Tinsel m
+person N Noel m
+person F Frosty m
 silent ? Bell m
-barred animals C A
-clue M is in A
-clue M is row 1
-clue G is beside p
-clue G is row 4
-clue C is col 4
-extra C is beside j
-solution M=1:1:1 G=1:4:2 C=1:2:4 ?=1:3:3
+clue T is on 3
+clue N is in A
+clue F is beside n
+solution T=1:2:3 N=1:1:4 F=1:4:2 ?=1:3:1
 ''',
   '''
 case christmas-tutorial-068
@@ -2431,31 +2409,28 @@ solution M=1:4:4 J=1:2:1 N=1:1:2 ?=1:3:3
 case christmas-tutorial-079
 setting ski
 lost snow_globe
-area A Ski Lift
-area B Slope
-area C Rental Hut
-kind m block ski lift
+area A Summit
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
 kind s sit sledge
-kind p block ski rack
 grid Ski_Slope 4 4
-A.. A.. B.. B..
-Am. A.. B.. Bs.
-B.. B.. Bs. C..
-C.. Cp1 Cp1 C..
-open Ski_Slope 4 1 N window
-open Ski_Slope 4 2 S window
-open Ski_Slope 4 3 N window
-person G Ginger m
-person T Tinsel m
+B.. Bn. Cs. A..
+B.. Bi. C3. Ai.
+Bn. B.. C.. C..
+B.. B.. C.. C..
+person V Vixen f
 person C Comet m
+person G Ginger m
 silent ? Snow_globe m
-barred animals C C off s
-clue G is row 3
-clue G is beside s
-clue T is in C
+barred animals VC off 3 s
+clue V is in C
+clue V is row 4
 clue C is col 1
-extra T is beside p
-solution G=1:3:2 T=1:4:4 C=1:1:1 ?=1:2:3
+clue G is on 3
+solution V=1:4:4 C=1:1:1 G=1:2:3 ?=1:3:2
 ''',
   '''
 case christmas-tutorial-080
@@ -2805,26 +2780,28 @@ solution M=1:3:1 P=1:1:4 D=1:2:2 ?=1:4:3
 case christmas-tutorial-091
 setting ski
 lost toy_drum
-area A Pine Forest
-area B Slope
-area C Ski Lift
-kind j block pine tree
-kind n block snow pile
-kind m block ski lift
+area A Summit
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind p block ski rack
 grid Ski_Slope 4 4
-Bn. B.. B.. B..
-C.. B.. B.. B..
-C.. C.. Cm. A..
-C.. C.. C.. Aj.
-person V Vixen f
-person S Santa m
-person D Dasher m
+C.. C.. B.. B..
+Ai. C3. Bi. B..
+A.. C.. Bp1 B..
+A.. C.. Bp1 B..
+person P Pebble f
+person T Tinsel m
+person B Blitzen m
 silent ? Toy_drum m
-clue V is beside n
-clue S is row 2
-clue S is in C
-clue D is row 3
-solution V=1:1:2 S=1:2:1 D=1:3:4 ?=1:4:3
+barred animals B off 3
+clue P is in A
+clue P is row 4
+clue T is on 3
+clue B is beside i
+extra B is in B
+solution P=1:4:1 T=1:2:2 B=1:1:3 ?=1:3:4
 ''',
   '''
 case christmas-tutorial-092
@@ -3181,28 +3158,27 @@ solution T=1:4:1 B=1:2:4 P=1:3:2 ?=1:1:3
 case christmas-tutorial-103
 setting ski
 lost bell
-area A Pine Forest
-area B Sun Terrace
-area C Summit
-kind j block pine tree
-kind e block small table
-kind o sit stool
-kind 1 block big rock
+area A Summit
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
 grid Ski_Slope 4 4
-C.. A.. Aj. A..
-C.. A.. C11 C11
-C.. C.. C.. B..
-C.. Bo. Be. B..
-person D Dasher m
-person M Mrs_Claus f
-person J Juniper f
+C.. C.. B.. B..
+Ai. C3. Bi. B..
+A.. C.. Bn. Bn.
+C.. C.. B.. B..
+person T Tinsel m
+person P Pebble f
+person B Blitzen m
 silent ? Bell m
-barred animals D off o
-clue D is in A
-clue M is beside 1
-clue J is on o
-extra D is row 1
-solution D=1:1:4 M=1:3:3 J=1:4:2 ?=1:2:1
+barred animals B off 3
+clue T is on 3
+clue P is in A
+clue B is col 3
+clue B is beside n
+solution T=1:2:2 P=1:3:1 B=1:4:3 ?=1:1:4
 ''',
   '''
 case christmas-tutorial-104
@@ -3554,28 +3530,29 @@ solution J=1:3:4 P=1:2:1 S=1:4:2 ?=1:1:3
 case christmas-tutorial-115
 setting ski
 lost snow_globe
-area A Slope
-area B Ski Lift
-area C Sun Terrace
-kind s sit sledge
-kind m block ski lift
-kind e block small table
-kind o sit stool
+area A Summit
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
+kind n block snow pile
 grid Ski_Slope 4 4
-B.. A.. As. A..
-Bm. A.. A.. A..
-B.. A.. As. C..
-C.. Co. Ce. C..
-person J Juniper f
-person P Pebble f
+C.. Cn. C.. B..
+C.. C.. C.. B..
+Ai. C3. Bi. B..
+A.. A.. B.. Bb.
+person V Vixen f
+person M Mrs_Claus f
 person C Comet m
 silent ? Snow_globe m
-barred animals C off s o
-clue J is beside o
-clue P is on s
-clue C is in C
-extra C is col 4
-solution J=1:4:1 P=1:1:3 C=1:3:4 ?=1:2:2
+barred animals VC off 3 b
+clue V is beside i
+clue V is in A
+clue M is beside b
+clue C is row 1
+extra C is in C
+solution V=1:4:1 M=1:3:4 C=1:1:3 ?=1:2:2
 ''',
   '''
 case christmas-tutorial-116
@@ -3918,26 +3895,29 @@ solution S=1:4:4 P=1:3:3 B=1:1:1 ?=1:2:2
 case christmas-tutorial-127
 setting ski
 lost toy_train
-area A Sun Terrace
-area B Slope
-area C Ski Lift
-kind p block ski rack
+area A Summit
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
 kind s sit sledge
-kind m block ski lift
 grid Ski_Slope 4 4
-Cm. C.. C.. C..
-Bs. C.. C.. A..
-B.. A.. A.. A..
-B.. Ap1 Ap1 A..
-person M Mrs_Claus f
-person D Dasher m
-person S Santa m
+B.. C.. C.. C..
+B.. C.. Cs. C..
+B.. Bi. C3. Ai.
+Bb. B.. A.. A..
+person C Comet m
+person J Juniper f
+person G Ginger m
 silent ? Toy_train m
-barred animals D off s
-clue M is col 3
-clue D is beside m
-clue S is on s
-solution M=1:3:3 D=1:1:2 S=1:2:1 ?=1:4:4
+barred animals C off 3 b s
+clue C is beside i
+clue C is col 4
+clue J is in B
+clue J is row 1
+clue G is row 3
+solution C=1:4:4 J=1:1:1 G=1:3:3 ?=1:2:2
 ''',
   '''
 case christmas-tutorial-128
@@ -4291,31 +4271,28 @@ solution J=1:3:2 F=1:4:4 N=1:2:1 ?=1:1:3
 case christmas-tutorial-139
 setting ski
 lost star
-area A Slope
-area B Sun Terrace
-area C Rental Hut
+area A Summit
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
 kind s sit sledge
-kind e block small table
-kind o sit stool
-kind p block ski rack
 grid Ski_Slope 4 4
-As. C.. C.. C..
-A.. A.. C.. C..
-As. A.. Cp1 Cp1
-A.. A.. Bo. Be.
-open Ski_Slope 1 2 N window
-open Ski_Slope 1 4 N window
-open Ski_Slope 3 4 E window
+B.. B.. C.. C..
+B.. Bi. C3. Ai.
+B.. Bb. C.. A..
+B.. Cs. C.. A..
+person F Frosty m
 person V Vixen f
-person S Santa m
-person D Dasher m
+person J Juniper f
 silent ? Star m
-barred animals VD C off s o
-clue V is col 1
-clue S is col 4
-clue S is beside p
-clue D is beside s
-solution V=1:4:1 S=1:2:4 D=1:3:2 ?=1:1:3
+barred animals V off 3 b s
+clue F is on b
+clue V is in C
+clue J is beside s
+extra V is row 1
+solution F=1:3:2 V=1:1:4 J=1:4:3 ?=1:2:1
 ''',
   '''
 case christmas-tutorial-140
@@ -5042,26 +5019,27 @@ case christmas-tutorial-163
 setting ski
 lost toy_train
 area A Summit
-area B Pine Forest
-area C Ski Lift
-kind b sit garden bench
-kind j block pine tree
-kind m block ski lift
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
 grid Ski_Slope 4 4
-B.. Bj. C.. C..
-B.. B.. C.. C..
-B.. A.. C.. C..
-Ab. A.. C.. Cm.
-person G Ginger m
-person N Noel m
-person F Frosty m
+C.. A.. Ai. Al.
+C.. C.. C3. A..
+C.. B.. Bi. A..
+B.. B.. Bl. B..
+person D Dasher m
+person S Santa m
+person M Mrs_Claus f
 silent ? Toy_train m
-clue G is row 3
-clue G is beside m
-clue N is beside j
-clue F is col 2
-clue F is in A
-solution G=1:3:4 N=1:1:1 F=1:4:2 ?=1:2:3
+barred animals D off 3
+clue D is in A
+clue D is beside i
+clue S is on 3
+clue M is beside l
+extra M is col 4
+solution D=1:1:2 S=1:2:3 M=1:4:4 ?=1:3:1
 ''',
   '''
 case christmas-tutorial-164
@@ -5406,32 +5384,28 @@ solution V=1:1:4 T=1:3:3 S=1:4:1 ?=1:2:2
 case christmas-tutorial-175
 setting ski
 lost star
-area A Sun Terrace
-area B Chalet
-area C Slope
-kind e block small table
-kind o sit stool
-kind a sit armchair
-kind n block snow pile
+area A Summit
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
 grid Ski_Slope 4 4
-C.. Cn. C.. B..
-C.. B.. Ba. B..
-B.. Ba. B.. Ao.
-B.. A.. A.. Ae.
-open Ski_Slope 2 2 N window
-open Ski_Slope 2 4 E window
-open Ski_Slope 3 3 S window
-person N Noel m
-person F Frosty m
-person T Tinsel m
+A.. C.. B.. Bl.
+Ai. C3. Bi. B..
+A.. C.. B.. B..
+C.. C.. B.. B..
+person C Comet m
+person P Pebble f
+person G Ginger m
 silent ? Star m
-barred outdoors F B
-clue N is row 2
-clue N is on a
-clue F is beside e
-clue T is in C
-extra T is beside n
-solution N=1:2:3 F=1:3:4 T=1:1:1 ?=1:4:2
+barred animals C off 3
+clue C is in C
+clue P is beside 3
+clue G is col 3
+clue G is beside l
+extra C is row 4
+solution C=1:4:1 P=1:3:2 G=1:1:3 ?=1:2:4
 ''',
   '''
 case christmas-tutorial-176
@@ -5780,30 +5754,27 @@ solution V=1:3:4 J=1:2:3 D=1:4:2 ?=1:1:1
 case christmas-tutorial-187
 setting ski
 lost candy_cane
-area A Slope
-area B Rental Hut
-area C Pine Forest
-kind s sit sledge
-kind p block ski rack
-kind j block pine tree
+area A Summit
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
+kind n block snow pile
 grid Ski_Slope 4 4
-A.. A.. A.. A..
-A.. A.. As. As.
-Cj. B.. Bp1 Bp1
-C.. B.. B.. B..
-open Ski_Slope 3 2 N window
-open Ski_Slope 3 2 W window
-open Ski_Slope 3 4 E window
-person P Pebble f
-person B Blitzen m
-person G Ginger m
+C.. C.. C.. C..
+B.. Cn. Cn. C..
+Bl. Bi. C3. Ai.
+B.. B.. A.. A..
+person D Dasher m
+person N Noel m
+person M Mrs_Claus f
 silent ? Candy_cane m
-barred animals B B off s
-clue P is in B
-clue P is col 3
-clue B is row 2
-clue G is beside p
-solution P=1:4:3 B=1:2:1 G=1:3:2 ?=1:1:4
+barred animals D off 3
+clue D is beside l
+clue N is in A
+clue M is on 3
+solution D=1:2:1 N=1:4:4 M=1:3:3 ?=1:1:2
 ''',
   '''
 case christmas-tutorial-188
@@ -6159,27 +6130,27 @@ solution V=1:2:1 M=1:1:2 F=1:3:3 ?=1:4:4
 case christmas-tutorial-199
 setting ski
 lost wreath
-area A Slope
-area B Ski Lift
-area C Pine Forest
-kind n block snow pile
-kind m block ski lift
-kind j block pine tree
+area A Summit
+area B Car Park
+area C Piste
+kind i block pylon
+kind 3 sit ski chair
+kind 1 block big rock
 grid Ski_Slope 4 4
-C.. C.. C.. Cj.
-Cj. C.. C.. C..
-B.. Bm. A.. A..
-A.. A.. An. A..
+Ai. A.. A.. A..
+C3. C.. A.. A..
+Bi. C.. A11 A11
+B.. B.. B.. B..
 person P Pebble f
-person B Blitzen m
-person S Santa m
+person D Dasher m
+person J Juniper f
 silent ? Wreath m
-clue P is row 4
-clue B is beside m
-clue S is col 2
-clue S is beside j
-extra P is beside n
-solution P=1:4:4 B=1:3:1 S=1:2:2 ?=1:1:3
+barred animals D off 3
+clue P is beside i
+clue D is row 3
+clue J is beside 1
+clue J is col 4
+solution P=1:4:1 D=1:3:2 J=1:2:4 ?=1:1:3
 ''',
   '''
 case christmas-tutorial-200
@@ -7111,40 +7082,34 @@ solution D=1:2:1 C=1:3:5 T=1:1:2 M=1:4:4 ?=1:5:3
 case christmas-easy-023
 setting ski
 lost candy_cane
-area A Rental Hut
-area B Pine Forest
-area C Chalet
-area D Summit
-kind p block ski rack
-kind 2 block reading lamp
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
 kind j block pine tree
-kind e block small table
-kind 0 block small rock
+kind g sit log
 grid Ski_Slope 5 5
-A2. A.. Ap1 Bj. B..
-A.. A.. Ap1 B.. B..
-D0. A.. A.. A.. A..
-D.. D.. D.. C.. C..
-D.. D.. Ce. C.. C..
-open Ski_Slope 1 1 N window
-open Ski_Slope 1 3 E window
-open Ski_Slope 3 5 E window
-open Ski_Slope 5 3 N window
-open Ski_Slope 5 5 S window
-person C Comet m
-person V Vixen f
+Bi. C3. Ci. C3. Ai.
+B.. C.. C.. C.. A..
+B.. Dj. D.. D.. D..
+B.. B.. D.. D.. Dj.
+Bn. B.. Dg. D.. D..
 person F Frosty m
-person T Tinsel m
+person V Vixen f
+person G Ginger m
+person M Mrs_Claus f
 silent ? Candy_cane m
-barred animals CV A C
-barred outdoors F A C
-clue C is in D
-clue V is row 5
-clue F is beside j
-clue T is beside p
-clue T is row 2
-extra C is row 4
-solution C=1:4:3 V=1:5:1 F=1:1:5 T=1:2:2 ?=1:3:4
+barred animals V off 3
+clue F is corner
+clue V is in D
+clue V is col 3
+clue G is beside n
+clue M is on 3
+clue M is col 2
+solution F=1:5:5 V=1:3:3 G=1:4:1 M=1:1:2 ?=1:2:4
 ''',
   '''
 case book-christmas-02-14
@@ -7604,41 +7569,35 @@ solution M=1:2:1 N=1:5:3 J=1:1:2 G=1:3:5 ?=1:4:4
 case christmas-easy-035
 setting ski
 lost wreath
-area A Chalet
-area B Pine Forest
-area C Rental Hut
-area D Sun Terrace
-kind a sit armchair
-kind e block small table
-kind j block pine tree
-kind p block ski rack
-kind o sit stool
+area A Summit
+area B Car Park
+area C Piste
+area D Chalet
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
+kind u block long table
 grid Ski_Slope 5 5
-C.. C.. A.. A.. A..
-C.. C.. Ae. A.. Aa.
-C.. Cp1 Ae. A.. Aa.
-C.. Cp1 A.. A.. De.
-Bj. B.. A.. D.. Do.
+A.. Ai. C.. D.. D..
+A.. C3. C.. D.. D..
+A.. Ci. D.. D.. Du1
+C.. C3. B.. D.. Du1
+B.. Bi. B.. B.. Bl.
 open Ski_Slope 1 5 N window
-open Ski_Slope 1 5 E window
-open Ski_Slope 2 5 E window
-open Ski_Slope 1 1 N window
-open Ski_Slope 1 1 W window
+open Ski_Slope 3 3 W window
+open Ski_Slope 3 5 E window
+person V Vixen f
+person N Noel m
 person C Comet m
-person S Santa m
-person J Juniper f
-person P Pebble f
+person T Tinsel m
 silent ? Wreath m
-barred animals C A C off a o
-clue C is beside o
-clue S is col 2
-clue J is in A
-clue P is col 5
-clue P is corner
-extra S is in C
-extra J is beside e
-extra J is col 3
-solution C=1:5:4 S=1:2:2 J=1:4:3 P=1:1:5 ?=1:3:1
+barred animals VC D off 3
+clue V is corner
+clue N is col 5
+clue C is beside l
+clue T is beside i
+extra T is col 2
+solution V=1:1:1 N=1:2:5 C=1:5:4 T=1:4:2 ?=1:3:3
 ''',
   '''
 case christmas-easy-036
@@ -8100,38 +8059,32 @@ solution N=1:1:4 G=1:4:3 C=1:3:5 J=1:2:1 ?=1:5:2
 case christmas-easy-047
 setting ski
 lost present
-area A Ski Lift
-area B Summit
-area C Chalet
-area D Rental Hut
-kind m block ski lift
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+kind i block pylon
+kind 3 sit ski chair
 kind n block snow pile
-kind r sit round rug
-kind p block ski rack
+kind j block pine tree
 grid Ski_Slope 5 5
-B.. B.. Bn. C.. Cr.
-B.. Bn. B.. C.. C..
-B.. B.. D.. C.. C..
-Am. B.. D.. D.. C..
-A.. Dp1 Dp1 D.. Cr.
-open Ski_Slope 1 4 N window
-open Ski_Slope 2 4 W window
-open Ski_Slope 5 5 S window
-open Ski_Slope 3 3 W window
-open Ski_Slope 5 4 S window
+Ai. C3. Ci. C3. Bi.
+A.. A.. C.. C.. B..
+A.. An. C.. C.. C..
+A.. A.. C.. C.. D..
+A.. A.. D.. D.. Dj.
+person N Noel m
 person B Blitzen m
-person T Tinsel m
 person D Dasher m
-person M Mrs_Claus f
+person G Ginger m
 silent ? Present m
-barred animals BD C D
-clue B is col 2
-clue T is col 4
-clue T is beside r
-clue D is in A
-clue M is in C
-clue M is row 3
-solution B=1:4:2 T=1:1:4 D=1:5:1 M=1:3:5 ?=1:2:3
+barred animals BD off 3
+clue N is col 4
+clue N is beside j
+clue B is in D
+clue D is beside n
+clue G is on 3
+solution N=1:5:4 B=1:4:5 D=1:3:1 G=1:1:2 ?=1:2:3
 ''',
   '''
 case christmas-easy-048
@@ -8590,40 +8543,35 @@ solution N=1:4:1 P=1:3:4 T=1:1:2 J=1:5:5 S=1:2:6 ?=1:6:3
 case christmas-easy-059
 setting ski
 lost mitten
-area A Ski Lift
-area B Summit
-area C Chalet
-area D Rental Hut
-kind m block ski lift
-kind 1 block big rock
-kind a sit armchair
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
 kind p block ski rack
 grid Ski_Slope 5 5
-A.. D.. D.. D.. Dp2
-Am. D.. D.. D.. Dp2
-C.. Ca. C.. D.. D..
-Ca. C.. B.. B11 B..
-C.. C.. B.. B11 B..
-open Ski_Slope 3 1 W window
-open Ski_Slope 4 1 W window
-open Ski_Slope 5 2 E window
-open Ski_Slope 1 4 N window
-open Ski_Slope 1 5 N window
-open Ski_Slope 3 5 S window
-person G Ginger m
-person S Santa m
+A.. A.. Ai. Dp1 D..
+C.. C.. C3. Dp1 D..
+C.. C.. Ci. C.. D..
+C.. C.. C3. B.. D..
+Cn. C.. Bi. B.. B..
+person M Mrs_Claus f
+person D Dasher m
+person C Comet m
 person B Blitzen m
-person J Juniper f
 silent ? Mitten m
-barred animals B C D off a
-clue G is in D
-clue S is on a
-clue S is row 3
+barred animals DCB off 3
+clue M is row 2
+clue M is on 3
+clue D is in D
+clue D is row 3
+clue C is beside i
 clue B is corner
-clue J is row 2
-clue J is beside p
-extra G is col 3
-solution G=1:1:3 S=1:3:2 B=1:5:5 J=1:2:4 ?=1:4:1
+extra C is col 4
+extra B is row 1
+solution M=1:2:3 D=1:3:5 C=1:5:4 B=1:1:1 ?=1:4:2
 ''',
   '''
 case christmas-easy-060
@@ -10051,37 +9999,36 @@ solution S=1:3:5 N=1:1:3 B=1:4:2 T=1:5:4 ?=1:2:1
 case christmas-easy-095
 setting ski
 lost mitten
-area A Pine Forest
-area B Sun Terrace
-area C Rental Hut
-area D Chalet
-kind j block pine tree
-kind l block lantern
+area A Summit
+area B Car Park
+area C Piste
+area D Rental Hut
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
 kind p block ski rack
-kind r sit round rug
 grid Ski_Slope 5 5
-A.. Aj. A.. Aj. Cp1
-A.. A.. C.. C.. Cp1
-A.. A.. D.. C.. Dr.
-A.. Bl. D.. D.. D..
-A.. B.. Dr. D.. D..
-open Ski_Slope 2 3 N window
-open Ski_Slope 2 5 E window
-open Ski_Slope 3 5 E window
-open Ski_Slope 4 5 E window
-open Ski_Slope 5 3 W window
+Dp1 Dp1 D.. A.. A..
+D.. D.. A.. A.. A..
+D.. D.. A.. A.. Ab.
+Ab. A.. A.. C.. B..
+Ai. C3. Ci. C3. Bi.
+open Ski_Slope 1 1 N window
+open Ski_Slope 1 3 N window
+open Ski_Slope 3 1 S window
+person F Frosty m
+person J Juniper f
 person V Vixen f
-person T Tinsel m
-person G Ginger m
-person B Blitzen m
+person D Dasher m
 silent ? Mitten m
-barred animals VB C D
-clue V is corner
-clue T is beside r
-clue T is col 5
-clue G is beside p
-clue B is beside l
-solution V=1:1:1 T=1:4:5 G=1:2:4 B=1:5:2 ?=1:3:3
+barred animals VD D off 3 b
+barred outdoors F D
+clue F is in C
+clue J is row 1
+clue V is beside b
+clue D is col 2
+extra F is beside i
+solution F=1:5:4 J=1:1:3 V=1:2:5 D=1:4:2 ?=1:3:1
 ''',
   '''
 case book-christmas-05-41
@@ -10577,47 +10524,41 @@ solution C=1:4:2 T=1:2:4 J=1:3:3 N=1:5:5 V=1:1:1 ?=1:6:6
 case christmas-easy-107
 setting ski
 lost stocking
-area A Sun Terrace
-area B Chalet
-area C Slope
+area A Summit
+area B Car Park
+area C Piste
 area D Pine Forest
-area E Ski Lift
-kind l block lantern
-kind u block long table
-kind f block fireplace
-kind a sit armchair
+area E Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
 kind j block pine tree
-kind m block ski lift
-kind p block ski rack
+kind e block small table
+kind o sit stool
 grid Ski_Slope 6 6
-D.. D.. D.. E.. E.. E..
-D.. Dj. D.. E.. E.. Ep2
-Bf. B.. B.. Em. E.. Ep2
-B.. B.. B.. B.. A.. Cj.
-B.. B.. Ba. B.. Al. C..
-B.. Bu1 Bu1 B.. A.. A..
-open Ski_Slope 3 1 N window
-open Ski_Slope 3 3 E window
-open Ski_Slope 4 4 N window
+D.. Dj. Dj. D.. A.. An.
+D.. D.. E.. E.. A.. A..
+D.. D.. E.. Eo. Ee. A..
+D.. Dn. E.. E.. C.. A..
+B.. Bi. C3. Ci. C3. Ai.
+B.. B.. C.. C.. C.. C..
+person D Dasher m
+person P Pebble f
+person V Vixen f
 person B Blitzen m
-person M Mrs_Claus f
-person F Frosty m
-person T Tinsel m
 person N Noel m
 silent ? Stocking m
-barred animals B B off a
-barred outdoors F B
-clue B is in D
-clue M is in A
-clue F is beside p
-clue T is col 2
-clue T is beside a
-clue N is beside j
-clue N is col 3
-extra B is row 1
-extra M is row 6
-extra F is col 5
-solution B=1:1:1 M=1:6:6 F=1:3:5 T=1:5:2 N=1:2:3 ?=1:4:4
+barred animals DVB off 3 o
+clue D is col 6
+clue P is in C
+clue V is beside 3
+clue V is col 3
+clue B is col 2
+clue N is on o
+extra D is in A
+extra P is row 5
+extra B is in D
+solution D=1:4:6 P=1:5:5 V=1:6:3 B=1:2:2 N=1:3:4 ?=1:1:1
 ''',
   '''
 case christmas-easy-108
@@ -11144,41 +11085,40 @@ case christmas-easy-119
 setting ski
 lost toy_drum
 area A Summit
-area B Pine Forest
-area C Chalet
-area D Ski Lift
-area E Slope
-kind l block lantern
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Chalet
+kind i block pylon
+kind 3 sit ski chair
 kind j block pine tree
+kind g sit log
 kind t sit corner sofa
-kind r sit round rug
-kind m block ski lift
-kind s sit sledge
+kind a sit armchair
 grid Ski_Slope 6 6
-Ct1 C.. C.. B.. B.. B..
-Ct1 Ct1 Cr. B.. Bj. B..
-C.. C.. A.. Bj. B.. Es.
-C.. C.. Al. E.. E.. E..
-D.. D.. A.. A.. E.. E..
-D.. D.. Dm. A.. Al. Es.
-open Ski_Slope 1 1 N window
-open Ski_Slope 1 2 N window
-open Ski_Slope 4 1 S window
-person P Pebble f
+B.. Bi. C3. Ci. C3. Ai.
+Dg. C.. C.. Et1 Et1 A..
+D.. D.. Dj. Ea. Et1 A..
+D.. D.. D.. E.. E.. E..
+D.. D.. E.. E.. E.. E..
+Dj. D.. E.. Ea. E.. E..
+open Ski_Slope 2 4 N window
+open Ski_Slope 2 5 N window
+open Ski_Slope 6 3 S window
+person S Santa m
+person N Noel m
 person V Vixen f
+person P Pebble f
 person M Mrs_Claus f
-person B Blitzen m
-person J Juniper f
 silent ? Toy_drum m
-barred animals VB C off t s
-clue P is beside r
-clue V is col 1
-clue M is beside l
-clue B is beside j
-clue B is col 6
-clue J is in E
-extra J is row 4
-solution P=1:1:3 V=1:5:1 M=1:6:4 B=1:2:6 J=1:4:5 ?=1:3:2
+barred animals V E off 3 t a
+clue S is beside i
+clue N is on 3
+clue V is row 5
+clue P is beside t
+clue M is beside j
+clue M is row 3
+solution S=1:2:6 N=1:1:3 V=1:5:1 P=1:4:5 M=1:3:2 ?=1:6:4
 ''',
   '''
 case christmas-easy-120
@@ -11705,44 +11645,43 @@ solution F=1:3:4 T=1:6:6 N=1:4:5 B=1:1:3 G=1:5:2 ?=1:2:1
 case christmas-easy-131
 setting ski
 lost mitten
-area A Ski Lift
-area B Chalet
-area C Slope
-area D Rental Hut
-area E Summit
-kind m block ski lift
-kind e block small table
-kind n block snow pile
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Rental Hut
+kind i block pylon
+kind 3 sit ski chair
+kind j block pine tree
 kind p block ski rack
+kind c block crate
 grid Ski_Slope 6 6
-D.. D.. D.. D.. D.. D..
-Dp1 Dp1 D.. B.. B.. B..
-D.. D.. Dp2 Be. B.. B..
-A.. A.. Dp2 En. E.. E..
-Cn. A.. Am. A.. En. E..
-C.. C.. A.. A.. E.. E..
-open Ski_Slope 2 6 E window
-open Ski_Slope 3 6 S window
+E.. E.. E.. E.. Ep1 E..
+D.. Ec. D.. E.. Ep1 E..
+Dj. D.. D.. D.. D.. D..
+B.. B.. C.. C.. C.. Dj.
+B.. Bi. C3. Ci. C3. Ai.
+B.. B.. C.. C.. C.. A..
 open Ski_Slope 1 3 N window
-open Ski_Slope 2 1 W window
-open Ski_Slope 4 3 S window
-person F Frosty m
-person B Blitzen m
-person M Mrs_Claus f
+open Ski_Slope 1 6 N window
+open Ski_Slope 2 6 E window
+person S Santa m
 person G Ginger m
 person V Vixen f
+person F Frosty m
+person T Tinsel m
 silent ? Mitten m
-barred animals BV B D
-barred outdoors F B D
-clue F is beside m
-clue B is col 3
-clue M is corner
+barred animals V E off 3
+barred outdoors F E
+clue S is on 3
+clue S is col 3
 clue G is row 2
-clue G is beside e
-clue V is col 1
-extra F is row 5
-extra M is in D
-solution F=1:5:2 B=1:6:3 M=1:1:6 G=1:2:4 V=1:4:1 ?=1:3:5
+clue V is beside i
+clue F is in A
+clue T is beside c
+extra G is in D
+extra V is row 4
+solution S=1:5:3 G=1:2:1 V=1:4:4 F=1:6:6 T=1:1:2 ?=1:3:5
 ''',
   '''
 case christmas-easy-132
@@ -11894,43 +11833,39 @@ case book-christmas-07-63
 setting ski
 lost bell
 area A Summit
-area B Sun Terrace
-area C Pine Forest
-area D Rental Hut
-area E Chalet
-kind 1 block big rock
-kind y sit corner bench
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Rental Hut
+kind i block pylon
+kind 3 sit ski chair
 kind j block pine tree
+kind n block snow pile
 kind p block ski rack
-kind 2 block reading lamp
-kind e block small table
+kind c block crate
 grid Ski_Slope 6 6
-D.. D.. D.. C.. Cj. Cj.
-D.. D2. D.. D.. C.. C..
-D.. Dp3 Dp3 D2. D.. D..
-B.. B.. E.. E.. A.. A..
-By2 By2 B.. E.. A.. A..
-By2 B.. B.. Ee. A11 A11
-open Ski_Slope 1 2 N window
-open Ski_Slope 2 4 E window
-open Ski_Slope 3 6 E window
-open Ski_Slope 5 4 E window
-open Ski_Slope 6 4 W window
-person D Dasher m
+Dj. D.. Dn. D.. Ai. A..
+Dn. D.. D.. Dj. C3. C..
+D.. D.. Ep1 C.. Ci. C..
+D.. Ec. Ep1 E.. C3. C..
+E.. E.. E.. E.. Bi. C..
+E.. E.. E.. B.. B.. B..
+open Ski_Slope 3 3 E window
+open Ski_Slope 4 2 N window
+open Ski_Slope 6 1 W window
 person T Tinsel m
-person J Juniper f
-person G Ginger m
 person N Noel m
+person S Santa m
+person G Ginger m
+person M Mrs_Claus f
 silent ? Bell m
-barred animals D D E off y
-clue D is col 3
-clue T is beside 2
-clue J is beside 1
-clue G is beside j
-clue G is col 5
-clue N is col 4
-extra N is in E
-solution D=1:6:3 T=1:1:2 J=1:5:6 G=1:2:5 N=1:4:4 ?=1:3:1
+clue T is in D
+clue T is col 2
+clue N is beside j
+clue S is in A
+clue G is in B
+clue M is beside p
+solution T=1:3:2 N=1:2:3 S=1:1:6 G=1:6:5 M=1:4:4 ?=1:5:1
 ''',
   '''
 case christmas-easy-136
@@ -12086,43 +12021,42 @@ solution G=1:5:2 T=1:3:4 S=1:4:5 N=1:2:1 M=1:6:6 ?=1:1:3
 case book-christmas-07-61
 setting ski
 lost present
-area A Rental Hut
-area B Pine Forest
-area C Chalet
-area D Slope
-area E Ski Lift
+area A Summit
+area B Car Park
+area C Piste
+area D Rental Hut
+area E Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind q sit long bench
 kind p block ski rack
-kind j block pine tree
-kind v sit long rug
-kind m block ski lift
 grid Ski_Slope 6 6
-A.. A.. C.. C.. C.. C..
-A.. Ap1 D.. D.. C.. Cv2
-A.. Ap1 D.. D.. C.. Cv2
-E.. B.. Bj. Dj. C.. Cv2
-E.. E.. E.. E.. C.. C..
-E.. E.. E.. Em. C.. C..
-open Ski_Slope 1 1 N window
-open Ski_Slope 2 1 W window
-open Ski_Slope 3 1 W window
-open Ski_Slope 1 4 S window
-open Ski_Slope 2 6 E window
-open Ski_Slope 6 6 S window
+Eq3 Eq3 Eq3 E.. E.. Bq1
+E.. E.. E.. E.. B.. Bq1
+D.. D.. D.. D.. B.. Bq1
+Dp2 Dp2 B.. B.. B.. B..
+A.. C.. B.. B.. B.. B..
+Ai. C3. Ci. C3. Bi. B..
+open Ski_Slope 3 1 N window
+open Ski_Slope 3 2 N window
+open Ski_Slope 4 1 W window
+person C Comet m
 person V Vixen f
 person D Dasher m
+person B Blitzen m
 person F Frosty m
-person S Santa m
-person C Comet m
 silent ? Present m
-barred animals VDC A C
-barred outdoors F A C
-clue V is in B
-clue D is beside j
-clue F is in E
-clue S is on v
-clue C is corner
-extra F is col 3
-solution V=1:4:2 D=1:3:4 F=1:5:3 S=1:2:6 C=1:6:1 ?=1:1:5
+barred animals CVDB D off 3 q
+barred outdoors F D
+clue C is in B
+clue V is row 3
+clue D is corner
+clue B is beside i
+clue F is on q
+clue F is col 3
+extra C is col 4
+extra B is row 5
+solution C=1:4:4 V=1:3:5 D=1:6:6 B=1:5:1 F=1:1:3 ?=1:2:2
 ''',
   '''
 case christmas-easy-140
@@ -12265,42 +12199,41 @@ solution V=1:4:1 N=1:2:3 T=1:1:4 F=1:3:2 G=1:5:6 ?=1:6:5
 case book-christmas-07-62
 setting ski
 lost star
-area A Slope
-area B Summit
-area C Sun Terrace
-area D Rental Hut
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
 area E Pine Forest
-kind s sit sledge
-kind b sit garden bench
-kind 0 block small rock
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
+kind e block small table
 kind o sit stool
-kind p block ski rack
 kind j block pine tree
 grid Ski_Slope 6 6
-E.. E.. A.. B.. B.. B..
-Ej. E.. As. B.. B.. B..
-D.. D.. A.. A.. B0. B..
-D.. D.. Dp1 Do. B.. Bb.
-Do. D.. Dp1 D.. C.. Co.
-D.. D.. D.. D.. D.. C..
-open Ski_Slope 3 1 W window
-open Ski_Slope 4 4 E window
-open Ski_Slope 6 1 S window
-person M Mrs_Claus f
+De. A.. Ai. C.. C.. C..
+Do. C.. C3. C.. C.. C..
+D.. D.. Ci. C.. C.. C..
+D.. C.. C3. Ej. C.. C..
+B.. B.. Bi. E.. Ej. E..
+B.. B.. Bn. E.. E.. E..
+person D Dasher m
+person P Pebble f
+person F Frosty m
 person T Tinsel m
 person C Comet m
-person S Santa m
-person V Vixen f
 silent ? Star m
-barred animals CV D off s b o
-clue M is in B
-clue T is on s
-clue C is row 5
-clue S is beside o
-clue V is in C
-extra M is row 1
-extra S is col 1
-solution M=1:1:4 T=1:2:3 C=1:5:5 S=1:4:1 V=1:6:6 ?=1:3:2
+barred animals DC off 3 o
+clue D is col 6
+clue D is beside j
+clue P is in C
+clue F is beside o
+clue T is on 3
+clue T is row 2
+clue C is beside i
+extra P is row 4
+extra C is col 2
+solution D=1:5:6 P=1:4:5 F=1:3:1 T=1:2:3 C=1:1:2 ?=1:6:4
 ''',
   '''
 case christmas-easy-144
@@ -12455,46 +12388,44 @@ solution C=1:2:6 S=1:5:1 J=1:3:4 P=1:1:5 F=1:6:2 ?=1:4:3
 case book-christmas-07-64
 setting ski
 lost mitten
-area A Ski Lift
-area B Slope
-area C Pine Forest
-area D Rental Hut
-area E Chalet
-kind m block ski lift
-kind b sit garden bench
-kind s sit sledge
-kind j block pine tree
-kind p block ski rack
+area A Summit
+area B Car Park
+area C Piste
+area D Chalet
+area E Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
 kind t sit corner sofa
-kind r sit round rug
+kind a sit armchair
+kind l block lantern
 grid Ski_Slope 6 6
-D.. Dp1 C.. B.. Bs. Bs.
-D.. Dp1 Cj. B.. B.. B..
-E.. D.. Am. A.. Ab. A..
-E.. E.. E.. A.. A.. A..
-E.. E.. Et2 A.. A.. A..
-Er. Et2 Et2 A.. A.. Ab.
-open Ski_Slope 1 1 N window
-open Ski_Slope 1 2 E window
-open Ski_Slope 4 1 W window
-open Ski_Slope 4 3 N window
-open Ski_Slope 6 3 S window
+D.. D.. Dt1 C.. Ai. A..
+Da. Dt1 Dt1 C.. C3. C..
+D.. Da. D.. C.. Ci. C..
+D.. D.. El. E.. C3. C..
+D.. D.. E.. B.. Bi. B..
+D.. D.. E.. B.. B.. B..
+open Ski_Slope 1 3 N window
+open Ski_Slope 3 3 S window
+open Ski_Slope 5 2 E window
 person C Comet m
+person D Dasher m
+person S Santa m
+person N Noel m
 person B Blitzen m
-person P Pebble f
-person J Juniper f
-person M Mrs_Claus f
 silent ? Mitten m
-barred animals CB D E off b s t
-clue C is beside m
-clue B is col 5
-clue P is in E
-clue J is col 3
-clue J is on t
-clue M is beside r
-clue M is col 1
-extra P is col 2
-solution C=1:3:4 B=1:2:5 P=1:4:2 J=1:6:3 M=1:5:1 ?=1:1:6
+barred animals CDB D off 3 t a
+clue C is in E
+clue D is in B
+clue D is beside i
+clue S is row 3
+clue S is beside a
+clue N is on 3
+clue B is beside 3
+clue B is col 4
+extra C is col 3
+extra D is row 5
+solution C=1:6:3 D=1:5:6 S=1:3:1 N=1:4:5 B=1:2:4 ?=1:1:2
 ''',
   '''
 case christmas-easy-148
@@ -12845,44 +12776,40 @@ solution J=1:2:5 N=1:4:2 P=1:5:4 B=1:3:6 M=1:1:3 ?=1:6:1
 case christmas-easy-155
 setting ski
 lost toy_drum
-area A Ski Lift
-area B Slope
-area C Chalet
-area D Summit
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
 area E Pine Forest
-kind m block ski lift
-kind p block ski rack
-kind s sit sledge
-kind a sit armchair
-kind 0 block small rock
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
+kind o sit stool
 kind j block pine tree
 grid Ski_Slope 6 6
-D.. D.. C.. C.. Ej. E..
-D.. D0. C.. A.. E.. Ej.
-D.. D.. C.. A.. E.. E..
-B.. D.. Ca. A.. A.. E..
-B.. B.. B.. Am. Ap1 Ap1
-Bs. B.. Bs. B.. A.. A..
-open Ski_Slope 1 3 W window
-open Ski_Slope 2 3 E window
-open Ski_Slope 3 3 W window
-person V Vixen f
-person P Pebble f
-person J Juniper f
-person F Frosty m
+C.. A.. Ai. A.. Do. E..
+C.. C.. C3. C.. D.. E..
+C.. C.. Ci. C.. C.. E..
+C.. C.. C3. C.. E.. Ej.
+C.. B.. Bi. B.. B.. Ej.
+B.. Bl. B.. B.. Bl. B..
+person C Comet m
 person T Tinsel m
+person N Noel m
+person B Blitzen m
+person J Juniper f
 silent ? Toy_drum m
-barred animals V C off s a
-barred outdoors F C
-clue V is beside j
-clue P is on a
-clue J is corner
-clue F is in B
-clue T is beside p
-clue T is col 6
-extra J is col 1
-extra F is row 5
-solution V=1:2:5 P=1:4:3 J=1:1:1 F=1:5:2 T=1:6:6 ?=1:3:4
+barred animals CB off 3 o
+clue C is beside i
+clue C is col 2
+clue T is corner
+clue N is beside j
+clue N is col 6
+clue B is in E
+clue J is col 3
+clue J is beside l
+extra T is col 1
+solution C=1:5:2 T=1:1:1 N=1:3:6 B=1:4:5 J=1:6:3 ?=1:2:4
 ''',
   '''
 case book-christmas-08-73
@@ -13413,43 +13340,45 @@ solution N=1:5:1 V=1:6:3 B=1:3:2 P=1:4:4 S=1:2:6 ?=1:1:5
 case christmas-easy-167
 setting ski
 lost bell
-area A Pine Forest
-area B Sun Terrace
-area C Slope
-area D Chalet
-area E Ski Lift
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Chalet
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
 kind j block pine tree
-kind l block lantern
-kind k sit fallen tree
+kind f block fireplace
 kind e block small table
-kind u block long table
-kind m block ski lift
 grid Ski_Slope 6 6
-Ck1 Ck1 Ck1 C.. C.. E..
-C.. C.. C.. A.. Aj. Em.
-D.. Du2 D.. A.. A.. E..
-D.. Du2 D.. D.. De. De.
-Du3 D.. D.. D.. D.. B..
-Du3 D.. D.. D.. Bl. B..
-open Ski_Slope 4 4 N window
-open Ski_Slope 4 5 N window
-open Ski_Slope 6 1 W window
+E.. E.. E.. E.. Ee. Ee.
+E.. Ef. E.. A.. A.. E..
+B.. B.. C.. C.. A.. A..
+B.. Bi. C3. Ci. C3. Ai.
+B.. Bb. D.. D.. A.. A..
+B.. B.. Dj. D.. D.. D..
+open Ski_Slope 1 4 N window
+open Ski_Slope 1 5 S window
+open Ski_Slope 1 6 E window
 person J Juniper f
+person F Frosty m
+person B Blitzen m
+person T Tinsel m
 person C Comet m
-person N Noel m
-person P Pebble f
-person V Vixen f
 silent ? Bell m
-barred animals CV D
-clue J is beside j
-clue C is beside k
-clue C is row 1
-clue N is beside u
-clue P is in D
-clue P is col 1
-clue V is beside l
-extra N is col 2
-solution J=1:3:5 C=1:1:4 N=1:5:2 P=1:4:1 V=1:6:6 ?=1:2:3
+barred animals BC E off 3 b
+barred outdoors F E
+clue J is row 1
+clue J is beside f
+clue F is in C
+clue F is col 5
+clue B is beside j
+clue T is beside i
+clue C is in B
+clue C is row 3
+extra T is in A
+solution J=1:1:2 F=1:4:5 B=1:6:4 T=1:5:6 C=1:3:1 ?=1:2:3
 ''',
   '''
 case christmas-easy-168
@@ -13990,44 +13919,39 @@ solution S=1:2:6 N=1:5:2 P=1:4:1 J=1:1:3 B=1:6:4 ?=1:3:5
 case christmas-easy-179
 setting ski
 lost snow_globe
-area A Sun Terrace
-area B Ski Lift
-area C Chalet
-area D Summit
-area E Slope
-kind o sit stool
-kind m block ski lift
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
 kind l block lantern
-kind f block fireplace
-kind q sit long bench
 kind j block pine tree
+kind o sit stool
 grid Ski_Slope 6 6
-E.. D.. C.. C.. B.. B..
-Ej. Dq1 Cf. C.. B.. Bl.
-E.. Dq1 C.. B.. B.. Bm.
-E.. Dq1 C.. B.. Bl. B..
-D.. D.. D.. D.. B.. B..
-D.. D.. A.. A.. Ao. B..
-open Ski_Slope 1 3 N window
-open Ski_Slope 2 4 E window
-open Ski_Slope 4 3 S window
-person J Juniper f
-person G Ginger m
-person B Blitzen m
-person M Mrs_Claus f
+B.. Bl. B.. E.. Eo. C..
+B.. B.. D.. E.. C.. C..
+B.. B.. Dj. E.. C.. C..
+Bl. B.. D.. C.. C.. C..
+B.. Bi. C3. Ci. C3. Ai.
+B.. B.. C.. C.. C.. A..
 person F Frosty m
+person S Santa m
+person J Juniper f
+person C Comet m
+person G Ginger m
 silent ? Snow_globe m
-barred animals B C off o q
-barred outdoors F C
-clue J is beside f
-clue G is in C
-clue G is row 3
-clue B is in D
-clue M is col 5
-clue M is beside l
-clue F is on q
-extra B is col 1
-solution J=1:2:4 G=1:3:3 B=1:6:1 M=1:5:5 F=1:4:2 ?=1:1:6
+barred animals C off 3 o
+clue F is on o
+clue S is beside l
+clue J is in C
+clue C is in A
+clue G is row 4
+clue G is in B
+extra S is col 1
+extra J is on 3
+solution F=1:1:5 S=1:3:1 J=1:5:3 C=1:6:6 G=1:4:2 ?=1:2:4
 ''',
   '''
 case christmas-easy-180
@@ -14564,42 +14488,43 @@ solution B=1:6:1 T=1:1:2 P=1:3:6 C=1:4:5 M=1:2:4 ?=1:5:3
 case christmas-easy-191
 setting ski
 lost toy_drum
-area A Rental Hut
-area B Summit
-area C Sun Terrace
-area D Ski Lift
-area E Slope
+area A Summit
+area B Car Park
+area C Piste
+area D Chalet
+area E Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind u block long table
+kind f block fireplace
 kind p block ski rack
-kind c block crate
-kind 1 block big rock
-kind q sit long bench
-kind m block ski lift
-kind n block snow pile
+kind l block lantern
 grid Ski_Slope 6 6
-C.. C.. C.. C.. C.. A..
-Dm. Cq3 Cq3 Cq3 Ac. A..
-D.. B.. B.. B.. A.. A..
-D.. B12 B12 A.. A.. A..
-E.. En. E.. A.. A.. Ap1
-E.. E.. E.. Ac. A.. Ap1
-open Ski_Slope 1 6 E window
-open Ski_Slope 2 5 W window
-open Ski_Slope 2 6 E window
-person S Santa m
-person V Vixen f
-person J Juniper f
-person B Blitzen m
+Ai. C3. Ci. C3. Bi. B..
+A.. C.. C.. E.. E.. B..
+D.. D.. C.. E.. E.. E..
+D.. D.. D.. E.. E.. El.
+D.. Du1 E.. E.. E.. Ep2
+D.. Du1 Df. E.. El. Ep2
+open Ski_Slope 3 2 E window
+open Ski_Slope 5 2 E window
+open Ski_Slope 6 3 N window
+person D Dasher m
 person M Mrs_Claus f
+person T Tinsel m
+person G Ginger m
+person B Blitzen m
 silent ? Toy_drum m
-barred animals VB A off q
-clue S is beside q
-clue V is beside n
-clue J is col 6
-clue B is beside 1
-clue M is on q
-clue M is col 2
-extra V is row 5
-solution S=1:1:4 V=1:5:1 J=1:4:6 B=1:3:3 M=1:2:2 ?=1:6:5
+barred animals DB D off 3
+clue D is in B
+clue D is row 2
+clue M is beside u
+clue T is beside l
+clue G is corner
+clue B is in C
+extra T is col 5
+extra B is col 3
+solution D=1:2:6 M=1:4:2 T=1:5:5 G=1:6:1 B=1:3:3 ?=1:1:4
 ''',
   '''
 case christmas-easy-192
@@ -15776,44 +15701,42 @@ case christmas-normal-015
 setting ski
 lost snow_globe
 area A Summit
-area B Sun Terrace
-area C Ski Lift
-area D Pine Forest
-area E Slope
-kind 0 block small rock
-kind q sit long bench
-kind e block small table
-kind o sit stool
-kind m block ski lift
-kind p block ski rack
+area B Car Park
+area C Piste
+area D Chalet
+area E Pine Forest
+kind i block pylon
+kind 3 sit ski chair
+kind a sit armchair
+kind r sit round rug
 kind j block pine tree
 grid Ski_Slope 6 6
-A.. A0. A.. A.. A0. B..
-C.. Cm. A.. A.. B.. B..
-C.. C.. C.. Bq1 Bq1 Bq1
-Cp2 Cp2 C.. D.. B.. Bo.
-C.. C.. C.. Dj. B.. Be.
-E.. Ej. C.. D.. B.. B..
-person G Ginger m
-person P Pebble f
-person B Blitzen m
+C.. C.. C.. C.. C.. A..
+B.. Bi. C3. Ci. C3. Ai.
+B.. E.. Ej. C.. D.. A..
+B.. E.. D.. D.. D.. D..
+D.. Dr. D.. D.. D.. D..
+D.. D.. D.. D.. Dr. Da.
+open Ski_Slope 3 5 N window
+open Ski_Slope 4 3 N window
+open Ski_Slope 5 1 W window
 person C Comet m
-person M Mrs_Claus f
+person N Noel m
+person D Dasher m
+person J Juniper f
+person P Pebble f
 silent ? Snow_globe m
-barred animals BC off q o
-clue G only beside j
-clue P dir B 1 1
-clue B is beside p
-clue C dir B 0 -1
-clue M with C
-clue M is line col j
-extra G is line col q
-extra P is line row j
-extra P is not border
-extra C is in C
-extra C is col 1
-extra M is line col 0
-solution G=1:6:4 P=1:5:5 B=1:4:3 C=1:2:1 M=1:3:2 ?=1:1:6
+barred animals CD D off 3 a
+clue C is line col a
+clue N dir J 1 -1
+clue D dir J -1 -1
+clue D only beside 3
+clue J is line col i
+clue P is in E
+extra N is row 6
+extra N is line row r
+extra J is row 5
+solution C=1:3:6 N=1:6:1 D=1:1:3 J=1:5:4 P=1:4:2 ?=1:2:5
 ''',
   '''
 case book-christmas-02-20
@@ -16385,50 +16308,48 @@ solution M=1:4:2 F=1:3:5 S=1:2:4 N=1:5:1 J=1:6:3 ?=1:1:6
 case christmas-normal-027
 setting ski
 lost toy_train
-area A Ski Lift
-area B Sun Terrace
-area C Slope
-area D Chalet
-area E Rental Hut
-kind m block ski lift
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Chalet
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
+kind s sit sledge
 kind e block small table
 kind o sit stool
-kind j block pine tree
 kind t sit corner sofa
-kind a sit armchair
-kind p block ski rack
+kind r sit round rug
 grid Ski_Slope 6 6
-Ep2 D.. Da. Dt1 A.. A..
-Ep2 E.. Dt1 Dt1 A.. Be.
-E.. Ep3 D.. D.. Am. Bo.
-E.. Ep3 D.. D.. C.. B..
-E.. E.. D.. Cj. C.. C..
-E.. E.. C.. C.. C.. Cj.
-open Ski_Slope 1 4 E window
-open Ski_Slope 2 4 E window
-open Ski_Slope 5 3 S window
-open Ski_Slope 1 1 W window
-open Ski_Slope 5 1 W window
+D.. D.. C.. C.. Ai. A..
+De. Do. C.. Cs. C3. C..
+D.. C.. C.. C.. Ci. C..
+E.. E.. B.. B.. C3. C..
+Er. Et1 Et1 Bl. Bi. B..
+E.. E.. Et1 B.. Bl. B..
+open Ski_Slope 4 2 N window
+open Ski_Slope 5 3 N window
 open Ski_Slope 6 1 S window
-person G Ginger m
-person J Juniper f
-person T Tinsel m
 person S Santa m
-person D Dasher m
+person C Comet m
+person B Blitzen m
+person P Pebble f
+person V Vixen f
 silent ? Toy_train m
-barred animals D D E off o t a
-clue G is on a
-clue J dir S 1 -1
-clue T only beside o
-clue S offset J -3 *
-clue S is on t
-clue D is border
-extra J is line row j
-extra J is in E
-extra S is row 2
-extra D is beside j
-extra D is row 6
-solution G=1:1:3 J=1:5:2 T=1:4:6 S=1:2:4 D=1:6:5 ?=1:3:1
+barred animals CBV E off 3 s o t
+clue S is line col r
+clue C is in C
+clue B is line col o
+clue B with V
+clue P offset C * 1
+clue P dir V 1 0
+clue V is border
+extra S only beside r
+extra C is line col s
+extra P is beside i
+extra V only beside 3
+solution S=1:6:1 C=1:1:4 B=1:3:2 P=1:4:5 V=1:2:6 ?=1:5:3
 ''',
   '''
 case christmas-normal-028
@@ -17616,49 +17537,47 @@ solution C=1:4:5 T=1:3:2 D=1:5:3 S=1:2:6 V=1:6:1 ?=1:1:4
 case christmas-normal-051
 setting ski
 lost snow_globe
-area A Slope
-area B Chalet
-area C Pine Forest
-area D Ski Lift
-area E Sun Terrace
-kind s sit sledge
-kind u block long table
-kind e block small table
+area A Summit
+area B Car Park
+area C Piste
+area D Rental Hut
+area E Pine Forest
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
+kind p block ski rack
+kind c block crate
 kind j block pine tree
-kind m block ski lift
-kind o sit stool
 grid Ski_Slope 6 6
-B.. Be. B.. B.. B.. B..
-Ee. Eo. B.. C.. C.. Cj.
-E.. E.. Bu2 A.. A.. A..
-B.. B.. Bu2 As. A.. As.
-B.. B.. D.. Dm. D.. A..
-Bu1 Bu1 D.. D.. D.. D..
-open Ski_Slope 1 4 N window
-open Ski_Slope 1 5 N window
-open Ski_Slope 1 6 S window
-person J Juniper f
-person D Dasher m
-person T Tinsel m
+B.. B.. C.. C.. C.. A..
+B.. Bi. C3. Ci. C3. Ai.
+B.. B.. C.. D.. A.. A..
+E.. Bb. D.. D.. Dc. D..
+E.. E.. Ej. D.. Dp1 Dc.
+E.. Ej. D.. D.. Dp1 D..
+open Ski_Slope 3 4 E window
+open Ski_Slope 4 3 S window
+open Ski_Slope 5 4 W window
+person N Noel m
+person F Frosty m
 person P Pebble f
 person G Ginger m
+person V Vixen f
 silent ? Snow_globe m
-barred animals D B off s o
-clue J dir G -1 0
-clue J is col 5
-clue D is not border
-clue T alone
-clue P dir D -1 1
-clue P only beside s
-clue G is line col m
-extra J is line row e
-extra D is line col u
-extra T is in E
-extra T is beside e
-extra P is line col j
-extra G is line col s
-extra G is line row u
-solution J=1:1:5 D=1:5:3 T=1:2:2 P=1:3:6 G=1:6:4 ?=1:4:1
+barred animals V D off 3 b
+barred outdoors F D
+clue N is areacorner
+clue F with P
+clue P is front window
+clue G is in B
+clue V is line row i
+extra N is in D
+extra N is line col j
+extra F is beside i
+extra F is border
+extra P is row 3
+extra G is not border
+solution N=1:6:3 F=1:1:6 P=1:3:5 G=1:4:2 V=1:2:1 ?=1:5:4
 ''',
   '''
 case christmas-normal-052
@@ -18233,44 +18152,45 @@ solution S=1:1:3 B=1:6:2 N=1:7:7 M=1:4:4 G=1:2:6 J=1:3:5 ?=1:5:1
 case christmas-normal-063
 setting ski
 lost toy_train
-area A Slope
-area B Sun Terrace
-area C Chalet
-area D Summit
-area E Pine Forest
-kind j block pine tree
-kind l block lantern
-kind e block small table
-kind d block fence
+area A Summit
+area B Car Park
+area C Piste
+area D Chalet
+area E Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind u block long table
+kind a sit armchair
+kind p block ski rack
 grid Ski_Slope 6 6
-E.. C.. C.. B.. B.. B..
-E.. C.. C.. Bl. Bl. Dl.
-Ej. Ce. C.. Aj. D.. D..
-A.. A.. A.. A.. D.. D..
-A.. A.. D.. D.. D.. D..
-A.. Aj. D.. Dd1 Dd1 Dd1
-open Ski_Slope 1 3 E window
-open Ski_Slope 2 3 E window
-open Ski_Slope 3 2 W window
+C.. C.. Ai. A.. A.. C..
+C.. C.. C3. C.. C.. C..
+C.. C.. Ci. C.. D.. C..
+E.. E.. C3. D.. D.. D..
+E.. Ep2 Bi. D.. Du1 Du1
+E.. Ep2 B.. D.. D.. Da.
+open Ski_Slope 4 4 N window
+open Ski_Slope 4 6 N window
+open Ski_Slope 6 6 S window
 person V Vixen f
-person D Dasher m
-person F Frosty m
-person M Mrs_Claus f
+person P Pebble f
+person C Comet m
 person J Juniper f
+person D Dasher m
 silent ? Toy_train m
-barred animals VD C
-barred outdoors F C
-clue V only beside d
-clue D offset M 1 *
-clue F is line row j
-clue M is corner
-clue J is col 4
-extra V is border
-extra D is beside j
-extra F is line col d
-extra M is row 1
-extra J is not border
-solution V=1:6:3 D=1:2:1 F=1:3:5 M=1:1:6 J=1:4:4 ?=1:5:2
+barred animals VCD D off 3 a
+clue V alone
+clue P dir C -1 1
+clue P is on 3
+clue C dir V 1 0
+clue J is row 5
+clue D is in C
+clue D is col 1
+extra V is in A
+extra C is line col p
+extra C is areacorner
+extra D is line row i
+solution V=1:1:5 P=1:2:3 C=1:4:2 J=1:5:4 D=1:3:1 ?=1:6:6
 ''',
   '''
 case christmas-normal-064
@@ -18838,45 +18758,48 @@ solution J=1:6:5 C=1:2:3 T=1:3:4 D=1:5:1 F=1:4:6 ?=1:1:2
 case christmas-normal-075
 setting ski
 lost star
-area A Chalet
-area B Sun Terrace
-area C Ski Lift
-area D Pine Forest
-area E Summit
-kind u block long table
-kind l block lantern
-kind m block ski lift
+area A Summit
+area B Car Park
+area C Piste
+area D Rental Hut
+area E Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
+kind s sit sledge
 kind p block ski rack
-kind j block pine tree
-kind q sit long bench
+kind c block crate
+kind l block lantern
 grid Ski_Slope 6 6
-A.. Au1 C.. C.. C.. C..
-A.. Au1 Dj. Cp2 Cm. C..
-A.. A.. D.. Cp2 Eq3 E..
-A.. D.. D.. C.. Eq3 E..
-D.. D.. D.. D.. Eq3 E..
-B.. Bl. Dj. D.. E.. E..
-open Ski_Slope 1 1 N window
-open Ski_Slope 1 2 E window
-open Ski_Slope 4 1 E window
+D.. D.. D.. D.. D.. Dc.
+A.. C.. Dp1 D.. D.. D..
+A.. C.. Dp1 C.. B.. B..
+Ai. C3. Ci. C3. Bi. B..
+C.. C.. C.. El. Bb. B..
+Cs. C.. C.. E.. E.. E..
+open Ski_Slope 1 2 S window
+open Ski_Slope 2 4 S window
+open Ski_Slope 3 3 E window
+person J Juniper f
 person S Santa m
-person M Mrs_Claus f
-person P Pebble f
-person C Comet m
 person D Dasher m
+person C Comet m
+person G Ginger m
 silent ? Star m
-barred animals CD A off q
-clue S is beside q
-clue M dir D 1 0
-clue M is beside u
-clue P is border
-clue C only beside j
-clue D is col 5
-extra S is line row q
-extra M is line row p
-extra P is in A
-extra P is line row u
-solution S=1:5:6 M=1:3:2 P=1:2:1 C=1:6:4 D=1:1:5 ?=1:4:3
+barred animals DC D off 3 b s
+clue J offset S * 1
+clue S alone
+clue S is beside i
+clue D is beside 3
+clue D is line row p
+clue C dir G 1 0
+clue G is line col l
+extra J only beside c
+extra S is row 5
+extra C is line row s
+extra C is line col i
+extra G is in C
+solution J=1:2:6 S=1:5:5 D=1:3:2 C=1:6:3 G=1:4:4 ?=1:1:1
 ''',
   '''
 case book-christmas-06-55
@@ -19450,50 +19373,43 @@ solution C=1:4:4 V=1:3:3 G=1:5:5 D=1:2:1 P=1:1:2 ?=1:6:6
 case christmas-normal-087
 setting ski
 lost candy_cane
-area A Sun Terrace
-area B Slope
-area C Rental Hut
+area A Summit
+area B Car Park
+area C Piste
 area D Pine Forest
-area E Chalet
-kind o sit stool
-kind s sit sledge
+area E Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
 kind p block ski rack
-kind c block crate
 kind j block pine tree
-kind a sit armchair
+kind y sit corner bench
+kind e block small table
+kind o sit stool
 grid Ski_Slope 6 6
-B.. C.. C.. D.. Dj. D..
-B.. C.. C.. Cp1 Cp1 Dj.
-B.. Cc. C.. C.. C.. D..
-B.. Bs. C.. A.. A.. A..
-E.. A.. A.. A.. A.. Ao.
-Ea. A.. A.. A.. Ao. A..
-open Ski_Slope 1 2 W window
-open Ski_Slope 1 3 N window
-open Ski_Slope 2 5 N window
-open Ski_Slope 5 1 W window
-open Ski_Slope 6 1 S window
-person N Noel m
-person T Tinsel m
-person D Dasher m
+A.. Ai. E.. E.. Ey2 Ey2
+C.. C3. C.. E.. E.. Ey2
+B.. Ci. Dj. D.. E.. E..
+B.. C3. D.. B.. E.. E..
+Bp1 Bi. B.. B.. E.. Eo.
+Bp1 B.. B.. B.. E.. Ee.
+person C Comet m
 person V Vixen f
-person G Ginger m
+person T Tinsel m
+person B Blitzen m
+person M Mrs_Claus f
 silent ? Candy_cane m
-barred animals DV C E off o s a
-clue N dir D 0 -1
-clue T dir N 1 -1
-clue T is col 4
-clue D is not beside s
-clue V is row 3
-clue G is line row s
-extra N is line col o
-extra N is in A
-extra T is line row o
-extra D is corner
-extra D is line col j
-extra G is not border
-extra G is areacorner
-solution N=1:5:5 T=1:6:4 D=1:1:6 V=1:3:1 G=1:4:3 ?=1:2:2
+barred animals CVB off 3 y o
+clue C is beside o
+clue V offset M * 3
+clue T is beside y
+clue B is col 3
+clue M is not beside p
+clue M only beside i
+extra V is col 5
+extra T is line row y
+extra B is line row p
+extra M is col 2
+solution C=1:4:6 V=1:5:5 T=1:1:4 B=1:6:3 M=1:2:2 ?=1:3:1
 ''',
   '''
 case christmas-normal-088
@@ -19550,46 +19466,50 @@ solution B=1:4:1 J=1:3:3 N=1:1:2 C=1:2:4 F=1:5:5 ?=1:6:6
 case book-christmas-07-65
 setting ski
 lost candy_cane
-area A Sun Terrace
-area B Slope
-area C Ski Lift
+area A Summit
+area B Car Park
+area C Piste
 area D Chalet
-area E Pine Forest
-kind q sit long bench
-kind s sit sledge
-kind m block ski lift
-kind r sit round rug
-kind j block pine tree
-kind g sit log
+area E Rental Hut
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
+kind n block snow pile
+kind u block long table
+kind p block ski rack
 grid Ski_Slope 6 6
-Dr. D.. D.. Ej. E.. Ej.
-D.. A.. A.. E.. E.. E..
-Bs. A.. A.. E.. E.. E..
-B.. A.. A.. A.. Eg. E..
-Aq1 Aq1 Aq1 Cm. C.. E..
-A.. A.. A.. C.. C.. E..
+Ep2 E.. E.. Ai. A.. A..
+Ep2 E.. E.. C3. C.. A..
+B.. Bl. E.. Ci. C.. C..
+B.. B.. C.. C3. C.. C..
+B.. Bn. B.. Bi. D.. Du1
+B.. B.. B.. Bl. D.. Du1
+open Ski_Slope 5 5 W window
+open Ski_Slope 5 6 E window
 open Ski_Slope 1 1 N window
-open Ski_Slope 1 2 N window
-open Ski_Slope 1 3 S window
+open Ski_Slope 1 3 N window
+open Ski_Slope 2 1 W window
+person B Blitzen m
+person D Dasher m
+person T Tinsel m
 person F Frosty m
-person J Juniper f
 person V Vixen f
-person M Mrs_Claus f
-person C Comet m
 silent ? Candy_cane m
-barred animals VC D off q s
-barred outdoors F D
-clue F is not beside q
-clue J dir C -1 0
-clue J is line col r
-clue V is beside g
-clue M only beside q
-clue M is col 3
-clue C dir F 1 -1
-clue C with V
-extra J is line col s
-extra C is line col j
-solution F=1:1:5 J=1:2:1 V=1:4:6 M=1:6:3 C=1:3:4 ?=1:5:2
+barred animals BDV D E off 3
+barred outdoors F D E
+clue B dir V -1 -1
+clue D offset V 3 *
+clue T is in E
+clue F alone
+clue V is not on 3
+extra B is beside i
+extra D is border
+extra D is beside n
+extra T is areacorner
+extra F is col 4
+extra V is line row p
+extra V is line row 3
+solution B=1:1:5 D=1:5:1 T=1:3:3 F=1:4:4 V=1:2:6 ?=1:6:2
 ''',
   '''
 case christmas-normal-090
@@ -19806,45 +19726,45 @@ solution N=1:1:6 T=1:3:4 S=1:5:2 G=1:4:5 V=1:6:3 ?=1:2:1
 case book-christmas-07-66
 setting ski
 lost snow_globe
-area A Chalet
-area B Ski Lift
-area C Rental Hut
-area D Summit
-area E Pine Forest
-kind a sit armchair
-kind m block ski lift
-kind p block ski rack
-kind 2 block reading lamp
+area A Summit
+area B Car Park
+area C Piste
+area D Rental Hut
+area E Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
 kind l block lantern
-kind j block pine tree
+kind n block snow pile
+kind p block ski rack
+kind c block crate
 grid Ski_Slope 6 6
-C.. C.. C.. C.. Cp1 Cp1
-C.. C.. C.. C.. D.. D..
-C2. C.. C.. Bm. D.. Dl.
-A.. Ej. B.. B.. D.. D..
-Aa. E.. E.. B.. D.. D..
-B.. B.. B.. B.. B.. Dl.
-open Ski_Slope 4 1 W window
-open Ski_Slope 5 1 S window
-open Ski_Slope 1 1 W window
-open Ski_Slope 1 6 E window
-open Ski_Slope 2 1 W window
-person S Santa m
+Ai. C3. Ci. C3. Bi. B..
+A.. C.. Ep2 E.. B.. B..
+C.. C.. Ep2 E.. B.. Bl.
+C.. C.. E.. E.. D.. D..
+C.. Cn. Dc. D.. D.. D..
+C.. D.. D.. D.. Dp1 Dp1
+open Ski_Slope 4 6 N window
+open Ski_Slope 5 6 E window
+open Ski_Slope 6 3 S window
+person G Ginger m
+person F Frosty m
+person M Mrs_Claus f
 person P Pebble f
-person V Vixen f
-person D Dasher m
-person J Juniper f
+person N Noel m
 silent ? Snow_globe m
-barred animals VD A C off a
-clue S is beside 2
-clue P is in C
-clue V is line col j
-clue D is line row 2
-clue J offset V -2 *
-clue J is col 4
-extra P is line row p
-extra J is in B
-solution S=1:2:1 P=1:1:3 V=1:6:2 D=1:3:5 J=1:4:4 ?=1:5:6
+barred outdoors F D
+clue G is in D
+clue F is col 5
+clue M is beside n
+clue P is line col 3
+clue P is not in E
+clue N is not beside i
+clue N with M
+extra G is front window
+extra P is not border
+extra N is in C
+solution G=1:6:3 F=1:2:5 M=1:4:2 P=1:5:4 N=1:3:1 ?=1:1:6
 ''',
   '''
 case christmas-normal-095
@@ -20004,96 +19924,95 @@ case book-christmas-07-67
 setting ski
 lost stocking
 area A Summit
-area B Chalet
-area C Sun Terrace
-area D Rental Hut
-area E Slope
-area F Ski Lift
-kind 1 block big rock
-kind r sit round rug
-kind u block long table
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Chalet
+area F Rental Hut
+kind i block pylon
+kind 3 sit ski chair
 kind e block small table
 kind o sit stool
+kind u block long table
+kind f block fireplace
 kind p block ski rack
-kind n block snow pile
-kind m block ski lift
+kind c block crate
 grid Ski_Slope 7 7
-A.. A.. A11 A.. A.. D.. Dp4
-F.. F.. A11 C.. Co. D.. Dp4
-F.. F.. Fn. F.. Ce. D.. E..
-F.. F.. Fm. F.. Fn. E.. En.
-F.. F.. F.. F.. B.. B.. B..
-Bu2 B.. B.. F.. B.. Bu3 Bu3
-Bu2 B.. B.. B.. B.. Br. B..
-open Ski_Slope 5 7 E window
-open Ski_Slope 7 1 S window
-open Ski_Slope 7 5 S window
-open Ski_Slope 1 7 N window
-open Ski_Slope 2 7 E window
-open Ski_Slope 3 6 S window
-person B Blitzen m
-person D Dasher m
-person F Frosty m
+A.. A.. A.. B.. B.. B.. B..
+Ai. C3. Ci. C3. Ci. C3. Bi.
+F.. F.. F.. F.. F.. Fc. B..
+Fo. F.. F.. Fp2 Fp2 F.. F..
+D.. F.. E.. E.. E.. E.. E..
+De. F.. E.. E.. E.. Ef. Eu1
+Do. Fo. F.. E.. E.. E.. Eu1
+open Ski_Slope 6 7 E window
+open Ski_Slope 7 6 S window
+open Ski_Slope 3 4 N window
+open Ski_Slope 4 1 S window
+open Ski_Slope 7 3 S window
+person G Ginger m
+person N Noel m
+person P Pebble f
 person V Vixen f
 person T Tinsel m
-person J Juniper f
+person C Comet m
 silent ? Stocking m
-barred animals BDV B D off o
-barred outdoors F B D
-clue B is line col u
-clue D is not beside o
-clue D is line row 1
-clue F is col 6
-clue V is in A
-clue T is not beside u
-clue J is beside n
-clue J is in F
-extra D is row 2
-extra T is in B
-extra T is line row u
-extra J is col 4
-solution B=1:5:1 D=1:2:2 F=1:4:6 V=1:1:5 T=1:6:3 J=1:3:4 ?=1:7:7
+barred animals VC E F off 3 o
+clue G is line col u
+clue N is on 3
+clue P offset V -2 *
+clue P is col 3
+clue V only beside e
+clue T is line col c
+clue C is in A
+extra P is not border
+extra T is in E
+extra C is line col o
+solution G=1:4:7 N=1:2:4 P=1:3:3 V=1:5:1 T=1:7:6 C=1:1:2 ?=1:6:5
 ''',
   '''
 case christmas-normal-099
 setting ski
 lost wreath
 area A Summit
-area B Pine Forest
-area C Rental Hut
-area D Sun Terrace
-area E Ski Lift
-kind d block fence
-kind j block pine tree
+area B Car Park
+area C Piste
+area D Rental Hut
+area E Pine Forest
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
 kind p block ski rack
-kind o sit stool
-kind m block ski lift
+kind 2 block reading lamp
+kind j block pine tree
 grid Ski_Slope 6 6
-C.. C.. B.. E.. E.. Em.
-C.. C.. Bj. B.. B.. A..
-C.. Cp2 C.. B.. A.. A..
-D.. Cp2 C.. C.. A.. A..
-D.. C.. Cp3 A.. A.. A..
-Do. C.. Cp3 Ad1 Ad1 Ad1
-open Ski_Slope 2 2 E window
-open Ski_Slope 3 3 E window
-open Ski_Slope 4 4 S window
-person V Vixen f
-person T Tinsel m
-person B Blitzen m
-person M Mrs_Claus f
+B.. Bi. C3. Ci. C3. Ai.
+B.. B.. B.. Bn. C.. A..
+B.. B.. B.. D.. C.. A..
+B.. D.. D.. Dp1 C.. E..
+Bn. D.. D.. Dp1 E.. E..
+D.. D.. D.. D2. E.. Ej.
+open Ski_Slope 3 4 N window
+open Ski_Slope 3 4 W window
+open Ski_Slope 6 2 S window
+person J Juniper f
+person D Dasher m
 person G Ginger m
+person M Mrs_Claus f
+person N Noel m
 silent ? Wreath m
-barred animals VB C off o
-clue V dir M -1 1
-clue T is line col d
-clue T only beside j
-clue B dir G -1 -1
-clue M is row 6
-clue G is beside d
-extra V is col 5
-extra B is line col o
-solution V=1:1:5 T=1:2:4 B=1:4:1 M=1:6:2 G=1:5:6 ?=1:3:3
+barred animals D D off 3
+clue J is beside i
+clue D dir M -1 0
+clue D is border
+clue G is line row 3
+clue M is row 5
+clue M is in E
+clue N is front window
+extra J is in B
+extra D is line row p
+extra N is not border
+solution J=1:2:2 D=1:4:6 G=1:1:1 M=1:5:5 N=1:3:4 ?=1:6:3
 ''',
   '''
 case christmas-normal-100
@@ -20276,53 +20195,51 @@ solution S=1:1:1 N=1:5:2 C=1:7:7 M=1:2:3 V=1:4:6 G=1:6:5 ?=1:3:4
 case book-christmas-07-68
 setting ski
 lost wreath
-area A Chalet
-area B Slope
-area C Pine Forest
-area D Rental Hut
-area E Summit
-area F Ski Lift
-kind a sit armchair
-kind n block snow pile
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Sun Terrace
+area F Chalet
+kind i block pylon
+kind 3 sit ski chair
 kind j block pine tree
-kind p block ski rack
-kind m block ski lift
-kind l block lantern
-kind h block barrier
+kind o sit stool
+kind t sit corner sofa
+kind r sit round rug
+kind f block fireplace
+kind e block small table
 grid Ski_Slope 7 7
-A.. A.. A.. Dp1 D.. D.. F..
-A.. Aa. A.. Dp1 D.. F.. Fl.
-B.. En. E.. D.. D.. Fp2 F..
-B.. B.. E.. D.. F.. Fp2 Fl.
-Bn. B.. F.. F.. Fm. Cj. C..
-B.. F.. F.. F.. F.. F.. F..
-Bn. F.. F.. Fh3 Fh3 Fh3 F..
-open Ski_Slope 1 1 N window
-open Ski_Slope 1 3 N window
-open Ski_Slope 1 5 N window
-open Ski_Slope 3 4 W window
-open Ski_Slope 3 5 E window
-person D Dasher m
+Fe. F.. Ff. A.. Ai. A.. A..
+F.. F.. F.. F.. C3. A.. A..
+F.. F.. F.. F.. Ci. D.. D..
+F.. Ft1 Fr. F.. C3. D.. Dj.
+Ft1 Ft1 F.. F.. Ci. E.. E..
+F.. F.. F.. B.. C3. E.. E..
+B.. B.. B.. B.. Bi. Eo. Eo.
+open Ski_Slope 1 1 W window
+open Ski_Slope 2 1 W window
+open Ski_Slope 2 4 E window
+person C Comet m
 person B Blitzen m
-person F Frosty m
+person D Dasher m
 person M Mrs_Claus f
 person G Ginger m
-person P Pebble f
+person V Vixen f
 silent ? Wreath m
-barred animals DB A D off a
-barred outdoors F A D
-clue D dir F -1 -1
-clue D is line col a
-clue B dir G 1 0
-clue F is col 6
-clue M is line row l
-clue G is in E
-clue P is beside a
-extra D is line row n
-extra B is corner
-extra M is line col p
-extra P is areacorner
-solution D=1:5:2 B=1:7:7 F=1:6:6 M=1:4:4 G=1:3:3 P=1:2:1 ?=1:1:5
+barred animals CBDV F off 3 o t
+clue C is row 4
+clue B is col 2
+clue D only beside o
+clue M is line col t
+clue G dir C -1 0
+clue V is line row e
+extra M is in F
+extra M is line col e
+extra G is on 3
+extra G is areacorner
+extra V is beside i
+solution C=1:4:6 B=1:7:2 D=1:6:7 M=1:3:1 G=1:2:5 V=1:1:4 ?=1:5:3
 ''',
   '''
 case christmas-normal-104
@@ -20746,53 +20663,54 @@ solution N=1:7:4 G=1:6:7 D=1:4:1 V=1:3:3 B=1:1:5 F=1:2:2 ?=1:5:6
 case christmas-normal-111
 setting ski
 lost star
-area A Ski Lift
-area B Sun Terrace
-area C Summit
-area D Pine Forest
-area E Rental Hut
-area F Chalet
-kind m block ski lift
-kind o sit stool
-kind p block ski rack
+area A Summit
+area B Car Park
+area C Piste
+area D Chalet
+area E Pine Forest
+area F Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
 kind l block lantern
+kind p block ski rack
+kind n block snow pile
+kind e block small table
 kind j block pine tree
-kind 2 block reading lamp
-kind v sit long rug
+kind o sit stool
 grid Ski_Slope 7 7
-C.. Cl. D.. Dj. Dj. D.. F..
-B.. C.. D.. D.. F.. F.. F..
-B.. B.. B.. B.. F.. F.. F..
-B.. B.. Bo. Ep2 F.. F.. Fv3
-Bp1 Am. E.. Ep2 E.. E.. Fv3
-Bp1 A.. E.. E2. E.. E.. Fv3
-E.. E.. E.. E.. E.. E.. F..
-open Ski_Slope 5 3 N window
-open Ski_Slope 6 3 W window
-open Ski_Slope 7 5 S window
-open Ski_Slope 1 7 N window
-open Ski_Slope 1 7 W window
-open Ski_Slope 3 5 W window
-person G Ginger m
+Al. Al. Ai. A.. E.. E.. E..
+A.. A.. C3. En. E.. E.. Ej.
+A.. A.. Ci. Fe. E.. E.. E..
+B.. B.. C3. Fo. E.. Ej. E..
+B.. B.. Ci. B.. B.. D.. De.
+B.. B.. C3. B.. B.. Bp1 Bp1
+Bn. B.. Bi. B.. B.. B.. Bn.
+open Ski_Slope 5 6 N window
+open Ski_Slope 5 7 S window
 person M Mrs_Claus f
-person F Frosty m
-person C Comet m
-person S Santa m
+person B Blitzen m
+person V Vixen f
+person G Ginger m
+person J Juniper f
 person P Pebble f
 silent ? Star m
-barred animals C E F off o
-barred outdoors F E F
-clue G is beside 2
-clue M is front window
-clue F is beside m
-clue C alone
-clue S is in B
-clue S is line row o
-clue P is beside v
-extra G is line col j
-extra M is line row v
-extra P is line col v
-solution G=1:7:4 M=1:5:3 F=1:6:2 C=1:1:6 S=1:4:1 P=1:3:7 ?=1:2:5
+barred animals BV D off 3 o
+clue M dir B 1 -1
+clue B with P
+clue V dir P -1 1
+clue V only beside l
+clue G is line row p
+clue J is beside j
+clue J is line row l
+clue P is not beside n
+extra M is beside i
+extra M is line col n
+extra B is in B
+extra B is col 5
+extra G is not border
+extra P is line row 3
+extra P is areacorner
+solution M=1:7:4 B=1:5:5 V=1:2:2 G=1:6:3 J=1:1:7 P=1:4:1 ?=1:3:6
 ''',
   '''
 case book-christmas-08-75
@@ -21453,56 +21371,56 @@ solution T=1:5:2 M=1:7:1 N=1:3:4 S=1:2:6 G=1:1:7 P=1:6:3 ?=1:4:5
 case christmas-normal-123
 setting ski
 lost candy_cane
-area A Chalet
-area B Ski Lift
-area C Summit
+area A Summit
+area B Car Park
+area C Piste
 area D Rental Hut
-area E Pine Forest
-area F Sun Terrace
-kind t sit corner sofa
-kind a sit armchair
-kind m block ski lift
-kind 0 block small rock
+area E Sun Terrace
+area F Pine Forest
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
+kind b sit garden bench
 kind p block ski rack
-kind j block pine tree
-kind e block small table
 kind o sit stool
+kind l block lantern
+kind e block small table
+kind j block pine tree
 grid Ski_Slope 7 7
-A.. A.. A.. A.. A.. A.. A..
-A.. A.. A.. A.. A.. Aa. A..
-A.. A.. Aa. At1 At1 E.. E..
-F.. F.. F.. At1 D.. E.. Ej.
-B.. Bm. Fo. D.. D.. D.. D..
-B.. B.. Fe. D.. D.. Dp2 Dp2
-B.. B.. B.. B.. C0. C.. C..
-open Ski_Slope 1 3 N window
-open Ski_Slope 2 1 W window
-open Ski_Slope 2 6 S window
-open Ski_Slope 5 4 W window
-open Ski_Slope 6 4 S window
-open Ski_Slope 6 7 E window
-person F Frosty m
-person B Blitzen m
-person M Mrs_Claus f
-person G Ginger m
-person D Dasher m
+An. Ai. A.. A.. A.. Ab. A..
+A.. C3. A.. A.. E.. Ab. E..
+A.. Ci. Dp1 E.. E.. Ee. Eo.
+A.. C3. Dp1 D.. Ep2 El. E..
+Fj. Ci. D.. E.. Ep2 El. E..
+F.. C3. B.. E.. E.. E.. E..
+F.. Bi. B.. B.. E.. E.. Eo.
+open Ski_Slope 3 3 N window
+open Ski_Slope 4 3 W window
+open Ski_Slope 4 4 N window
+person N Noel m
 person P Pebble f
+person V Vixen f
+person G Ginger m
+person F Frosty m
+person D Dasher m
 silent ? Candy_cane m
-barred animals BD A D off t a o
-barred outdoors F A D
-clue F dir B 0 1
-clue B is col 3
-clue M dir B 0 -1
-clue M is line row o
-clue G is areacorner
-clue D is in F
-clue P is line col p
-clue P is not border
-extra F is beside j
-extra M is border
-extra G is front window
-extra G is line col t
-solution F=1:3:7 B=1:7:3 M=1:5:1 G=1:6:4 D=1:4:2 P=1:2:6 ?=1:1:5
+barred animals VD D off 3 b o
+barred outdoors F D
+clue N is col 3
+clue N with P
+clue P is beside p
+clue V offset G * 3
+clue V is line row o
+clue G is row 6
+clue F is beside o
+clue D is line row p
+extra N is line row i
+extra P is in D
+extra V is line col p
+extra G is areacorner
+extra F is line col o
+extra D is in A
+solution N=1:5:3 P=1:4:4 V=1:7:5 G=1:6:2 F=1:2:7 D=1:3:1 ?=1:1:6
 ''',
   '''
 case christmas-normal-124
@@ -22887,54 +22805,54 @@ solution J=1:7:6 D=1:4:5 M=1:3:4 C=1:1:3 V=1:6:2 F=1:5:7 ?=1:2:1
 case christmas-normal-147
 setting ski
 lost present
-area A Chalet
-area B Pine Forest
-area C Sun Terrace
-area D Slope
-area E Ski Lift
-area F Summit
-kind e block small table
-kind j block pine tree
-kind p block ski rack
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Rental Hut
+area F Pine Forest
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
 kind o sit stool
+kind p block ski rack
+kind j block pine tree
 kind k sit fallen tree
-kind m block ski lift
-kind n block snow pile
-kind 1 block big rock
 grid Ski_Slope 7 7
-F.. F.. F13 F13 A.. Ae. A..
-F.. F.. Fn. B.. B.. E.. A..
-F.. F.. F.. B.. B.. E.. Em.
-D.. D.. D.. Bj. B.. E.. E..
-D.. D.. D.. C.. C.. C.. Co.
-Dk2 Dk2 Dk2 C.. C.. C.. Ce.
-D.. Cp1 Cp1 C.. C.. Co. Ce.
-open Ski_Slope 1 5 S window
-open Ski_Slope 1 6 S window
-open Ski_Slope 1 7 E window
-person N Noel m
-person D Dasher m
-person P Pebble f
+Dl. F.. Fk2 Fk2 Fk2 F.. F..
+D.. Dl. D.. Fj. F.. F.. F..
+D.. D.. D.. D.. Do. F.. F..
+A.. D.. D.. D.. Do. F.. B..
+Ai. C3. Ci. C3. Ci. C3. Bi.
+A.. A.. Ep1 Ep1 E.. E.. E..
+Al. A.. A.. E.. E.. E.. E..
+open Ski_Slope 6 3 N window
+open Ski_Slope 6 5 N window
+open Ski_Slope 7 7 S window
 person T Tinsel m
-person S Santa m
-person G Ginger m
+person M Mrs_Claus f
+person J Juniper f
+person V Vixen f
+person C Comet m
+person P Pebble f
 silent ? Present m
-barred animals D A off o
-clue N is not border
-clue D is line col j
-clue D is row 5
-clue P dir N -1 -1
+barred animals VC E off 3 o
+clue T dir C 1 1
+clue T is row 6
+clue M is line col k
+clue J offset V * 2
+clue V is line row o
+clue V is beside l
+clue C is col 6
+clue C is not border
 clue P alone
-clue T offset P * 2
-clue T is not on k
-clue S is not beside e
-clue G is in B
-extra N only on k
-extra P is line row e
-extra T is line col n
-extra S is col 7
-extra G is col 5
-solution N=1:6:2 D=1:5:4 P=1:1:1 T=1:4:3 S=1:2:7 G=1:3:5 ?=1:7:6
+extra T is in E
+extra M is col 5
+extra M is line row l
+extra J is in C
+extra P is row 4
+extra P is beside i
+solution T=1:6:7 M=1:7:5 J=1:5:4 V=1:3:2 C=1:2:6 P=1:4:1 ?=1:1:3
 ''',
   '''
 case book-christmas-10-94
@@ -23621,54 +23539,57 @@ solution V=1:6:3 S=1:2:6 T=1:1:4 D=1:4:2 F=1:7:1 C=1:5:7 ?=1:3:5
 case christmas-normal-159
 setting ski
 lost mitten
-area A Pine Forest
-area B Sun Terrace
-area C Rental Hut
-area D Slope
-area E Ski Lift
-area F Summit
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Chalet
+area F Rental Hut
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
 kind j block pine tree
+kind u block long table
+kind e block small table
 kind p block ski rack
 kind o sit stool
-kind 2 block reading lamp
-kind n block snow pile
-kind m block ski lift
-kind b sit garden bench
 grid Ski_Slope 7 7
-E.. D.. D.. D.. A.. A.. B..
-E.. Dn. E.. A.. A.. Aj. B..
-E.. Eb. E.. C.. C.. Aj. B..
-E.. E.. E.. C.. A.. A.. B..
-Em. F.. F.. C.. C2. Bo. B..
-F.. F.. Cp2 Cp2 C.. Bp1 B..
-Fb. F.. F.. C.. B.. Bp1 B..
-open Ski_Slope 3 5 N window
-open Ski_Slope 3 5 E window
-open Ski_Slope 7 4 W window
-person F Frosty m
-person V Vixen f
-person D Dasher m
-person C Comet m
-person T Tinsel m
+B.. B.. B.. B.. B.. A.. A..
+Bi. C3. Ci. C3. Ci. C3. Ai.
+B.. E.. E.. Fo. F.. F.. A..
+Bn. Eu1 Eu1 F.. F.. F.. D..
+E.. E.. E.. F.. Fp2 Fp2 D..
+E.. E.. E.. F.. F.. Dj. D..
+E.. E.. Ee. F.. F.. Dj. D..
+open Ski_Slope 3 2 N window
+open Ski_Slope 5 1 N window
+open Ski_Slope 7 3 S window
+open Ski_Slope 3 4 N window
+open Ski_Slope 5 6 E window
+open Ski_Slope 7 5 S window
 person S Santa m
+person J Juniper f
+person B Blitzen m
+person T Tinsel m
+person N Noel m
+person F Frosty m
 silent ? Mitten m
-barred animals VDC C off o b
-barred outdoors F C
-clue F alone
-clue V is in A
-clue D offset S 2 *
-clue D with T
-clue C is col 7
-clue C is corner
-clue T is front window
-clue S is row 3
-extra F is line col b
-extra F is line col m
-extra V is line col j
-extra D is line col n
-extra T is line col p
-extra S is in C
-solution F=1:2:1 V=1:4:6 D=1:5:2 C=1:1:7 T=1:7:3 S=1:3:4 ?=1:6:5
+barred animals B E F off 3 o
+barred outdoors F E F
+clue S with J
+clue J dir T -1 0
+clue J is line col p
+clue B dir N 0 1
+clue B is line col 3
+clue T is row 4
+clue N is line row p
+clue F is col 6
+extra S is line row e
+extra S is in F
+extra J is line col i
+extra B is in B
+extra N is border
+solution S=1:7:4 J=1:3:5 B=1:1:2 T=1:4:7 N=1:5:1 F=1:2:6 ?=1:6:3
 ''',
   '''
 case christmas-normal-160
@@ -25041,54 +24962,54 @@ solution T=1:4:5 N=1:7:6 V=1:1:2 B=1:5:1 M=1:2:4 P=1:6:7 ?=1:3:3
 case christmas-normal-183
 setting ski
 lost present
-area A Slope
-area B Sun Terrace
-area C Ski Lift
-area D Summit
-area E Rental Hut
+area A Summit
+area B Car Park
+area C Piste
+area D Rental Hut
+area E Pine Forest
 area F Chalet
-kind k sit fallen tree
-kind l block lantern
-kind m block ski lift
+kind i block pylon
+kind 3 sit ski chair
+kind 0 block small rock
 kind p block ski rack
-kind e block small table
-kind a sit armchair
+kind b sit garden bench
+kind j block pine tree
+kind f block fireplace
 grid Ski_Slope 7 7
-A.. A.. A.. A.. A.. F.. Bl.
-Ak1 Ak1 Ak1 Fa. F.. F.. B..
-Fa. F.. F.. F.. F.. Fe. B..
-F.. F.. F.. F.. Fe. C.. C..
-Dl. D.. E.. Ep2 F.. Cm. C..
-D.. D.. D.. Ep2 C.. C.. C..
-D.. Dl. D.. E.. E.. E.. E..
-open Ski_Slope 5 3 W window
-open Ski_Slope 7 5 N window
-open Ski_Slope 7 7 S window
-open Ski_Slope 1 6 E window
-open Ski_Slope 3 1 N window
-open Ski_Slope 3 6 E window
+A.. Ai. F.. F.. D.. D.. D..
+A.. C3. Ff. Dp2 D.. D.. D..
+A.. Ci. B.. Dp2 Ej. E.. Ej.
+A.. C3. B.. B.. E.. E.. E..
+A0. Ci. B.. B.. Bb. E.. E..
+A.. C3. B.. Bp1 Bp1 B.. E..
+B.. Bi. B.. B.. B.. B.. B..
+open Ski_Slope 1 6 N window
+open Ski_Slope 2 5 S window
+open Ski_Slope 2 7 E window
+open Ski_Slope 1 3 N window
+open Ski_Slope 1 3 W window
+person M Mrs_Claus f
+person J Juniper f
 person D Dasher m
-person V Vixen f
-person T Tinsel m
 person N Noel m
-person S Santa m
-person C Comet m
+person P Pebble f
+person B Blitzen m
 silent ? Present m
-barred animals DVC E F off a
-clue D offset T -1 *
-clue D is line col l
-clue V offset D 3 *
-clue T is not beside p
-clue N is in F
-clue S is row 3
-clue S is on a
-clue C is beside k
-extra D is line row e
-extra V is in D
-extra V only beside l
-extra T is row 5
-extra N is col 4
-solution D=1:4:7 V=1:7:3 T=1:5:5 N=1:2:4 S=1:3:1 C=1:1:2 ?=1:6:6
+barred animals DB D F off 3 b
+clue M dir D 1 -1
+clue J dir N -1 1
+clue J is beside j
+clue D is beside b
+clue N is in E
+clue P only beside f
+clue B alone
+extra M is in C
+extra M is line row p
+extra J is not border
+extra N is line col j
+extra N is line row 3
+extra B is in A
+solution M=1:6:2 J=1:3:6 D=1:5:4 N=1:4:5 P=1:1:3 B=1:2:1 ?=1:7:7
 ''',
   '''
 case christmas-normal-184
@@ -25741,54 +25662,51 @@ solution S=1:3:7 T=1:5:5 V=1:1:3 P=1:4:6 N=1:2:4 J=1:7:1 ?=1:6:2
 case christmas-normal-195
 setting ski
 lost mitten
-area A Sun Terrace
-area B Pine Forest
-area C Summit
-area D Ski Lift
-area E Chalet
-area F Rental Hut
-kind e block small table
-kind o sit stool
-kind j block pine tree
-kind n block snow pile
-kind m block ski lift
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Rental Hut
+area F Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind 0 block small rock
 kind p block ski rack
-kind v sit long rug
-kind a sit armchair
+kind j block pine tree
+kind o sit stool
 grid Ski_Slope 7 7
-Bj. Bj. D.. D.. Fp3 F.. C..
-B.. D.. D.. D.. Fp3 F.. Cn.
-B.. B.. Dm. D.. D.. C.. Cn.
-B.. B.. Dp1 Dp1 E.. E.. C..
-A.. A.. Ae. Ao. E.. E.. E..
-A.. E.. E.. E.. Ea. E.. E..
-E.. E.. E.. Ea. Ev2 Ev2 Ev2
-open Ski_Slope 5 5 W window
-open Ski_Slope 7 1 N window
-open Ski_Slope 7 1 W window
-open Ski_Slope 1 6 N window
-open Ski_Slope 2 6 E window
-person J Juniper f
+D.. D.. Dj. A.. A.. Ai. A..
+F.. Fo. Dj. A.. A.. C3. A..
+F.. D.. D.. A.. A.. Ci. A0.
+F.. F.. F.. A.. A.. C3. B..
+Fo. A0. A.. A.. A.. Ci. B..
+F.. E.. E.. B.. B.. C3. Bp1
+E.. Ep2 Ep2 B.. B.. Bi. Bp1
+open Ski_Slope 6 2 W window
+open Ski_Slope 6 3 E window
+open Ski_Slope 7 2 S window
+person M Mrs_Claus f
 person P Pebble f
-person C Comet m
+person B Blitzen m
 person G Ginger m
-person D Dasher m
-person V Vixen f
+person F Frosty m
+person N Noel m
 silent ? Mitten m
-barred animals CDV E F off o a
-clue J offset C 1 *
-clue P is beside n
-clue C with J
-clue G is line col o
-clue D is line col m
-clue V is row 6
-extra J is line row n
-extra J is line col p
-extra P is line row p
-extra C is line col j
-extra C is not border
-extra G is in E
-solution J=1:3:5 P=1:4:7 C=1:2:2 G=1:7:4 D=1:1:3 V=1:6:1 ?=1:5:6
+barred animals B E off 3 o
+barred outdoors F E
+clue M dir G 1 0
+clue M is front window
+clue P only beside 0
+clue B is beside i
+clue G offset P * 1
+clue G is border
+clue F is col 1
+clue N only on 3
+extra M only beside p
+extra G is line row i
+extra F is line row 0
+extra N is areacorner
+solution M=1:6:2 P=1:5:3 B=1:7:5 G=1:1:4 F=1:3:1 N=1:2:6 ?=1:4:7
 ''',
   '''
 case christmas-normal-196
@@ -26456,55 +26374,51 @@ solution F=1:5:5 N=1:2:7 G=1:6:1 V=1:1:3 B=1:7:2 J=1:3:4 ?=1:4:6
 case christmas-hard-007
 setting ski
 lost stocking
-area A Rental Hut
-area B Chalet
-area C Ski Lift
+area A Summit
+area B Car Park
+area C Piste
 area D Sun Terrace
-area E Slope
-area F Pine Forest
-kind p block ski rack
-kind t sit corner sofa
-kind r sit round rug
-kind m block ski lift
-kind y sit corner bench
+area E Pine Forest
+area F Chalet
+kind i block pylon
+kind 3 sit ski chair
+kind 0 block small rock
+kind b sit garden bench
 kind l block lantern
 kind j block pine tree
+kind r sit round rug
+kind a sit armchair
 grid Ski_Slope 7 7
-B.. A.. A.. Ap1 Ap1 D.. Dl.
-B.. Bt2 Bt2 D.. D.. D.. D..
-Br. Bt2 B.. D.. Dl. D.. D..
-B.. B.. B.. D.. D.. Dy3 D..
-B.. B.. E.. E.. D.. Dy3 Dy3
-E.. E.. E.. Ej. D.. C.. C..
-F.. Fj. F.. F.. C.. C.. Cm.
-open Ski_Slope 1 4 S window
-open Ski_Slope 1 5 N window
-open Ski_Slope 1 1 N window
-open Ski_Slope 3 1 W window
-open Ski_Slope 4 3 S window
-person P Pebble f hat
-person M Mrs_Claus f hat,glasses
-person B Blitzen m hat
-person F Frosty m
+D.. D.. D.. D.. D.. D.. A..
+D.. Dl. D.. D.. D.. Dl. A..
+Bi. C3. Ci. C3. Ci. C3. Ai.
+B.. Bb. B.. B.. A.. A.. A0.
+B.. F.. F.. B.. A.. E.. E..
+F.. Fa. F.. F.. Ej. E.. E..
+Fr. F.. Fr. F.. Ej. E.. E..
+open Ski_Slope 5 3 N window
+open Ski_Slope 5 3 E window
+open Ski_Slope 6 1 N window
 person S Santa m
-person T Tinsel m hat
+person T Tinsel m hat,glasses
+person C Comet m scarf
+person N Noel m scarf
+person M Mrs_Claus f hat
+person D Dasher m hat,glasses
 silent ? Stocking m
-barred animals B A B off t y
-barred outdoors F A B
-clue P is on t
-clue P is row 2
-clue M is in E
-clue M is front window
-clue B is beside l
-clue B others any 1
-clue B is areacorner
-clue F is in B|D
-clue S is line row y
-clue T is line row m
-extra F is line row r
-extra S is in A|B
-extra T is line col p
-solution P=1:2:2 M=1:5:3 B=1:1:6 F=1:3:4 S=1:4:1 T=1:7:5 ?=1:6:7
+barred animals CD F off 3 b a
+clue S is line col l
+clue S is in D
+clue T is line col 3
+clue C is beside i
+clue N is in A|C
+clue M is col 2
+clue D is line row r
+extra T is in A|F
+extra T is not border
+extra N is line col j
+extra M is in B|C
+solution S=1:1:6 T=1:6:4 C=1:4:1 N=1:5:5 M=1:3:2 D=1:7:7 ?=1:2:3
 ''',
   '''
 case christmas-hard-008
@@ -27182,53 +27096,57 @@ solution F=1:3:3 M=1:6:4 N=1:2:1 T=1:5:7 J=1:1:2 P=1:4:6 ?=1:7:5
 case christmas-hard-019
 setting ski
 lost toy_drum
-area A Slope
-area B Summit
-area C Ski Lift
-area D Chalet
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
 area E Pine Forest
-area F Sun Terrace
-kind j block pine tree
-kind 1 block big rock
-kind b sit garden bench
-kind m block ski lift
+area F Rental Hut
+kind i block pylon
+kind 3 sit ski chair
+kind q sit long bench
 kind e block small table
 kind o sit stool
+kind j block pine tree
+kind p block ski rack
+kind 2 block reading lamp
 grid Ski_Slope 7 7
-A.. A.. B.. B.. B.. B.. B..
-A.. A.. E.. B.. B.. B.. B11
-Aj. A.. Ej. E.. E.. E.. B11
-F.. F.. F.. F.. Ej. E.. Bb.
-Fe. Fo. F.. F.. Cm. C.. B..
-C.. C.. C.. C.. C.. C.. Cb.
-De. D.. D.. D.. C.. C.. Cb.
-open Ski_Slope 7 1 S window
-open Ski_Slope 7 2 N window
-open Ski_Slope 7 3 N window
-person T Tinsel m
-person N Noel m hat
-person F Frosty m
-person D Dasher m
-person C Comet m hat,glasses
+A.. A.. A.. Ai. E.. Ej. F..
+B.. B.. Bq1 C3. F.. F2. F..
+B.. B.. Bq1 Ci. F.. Fp2 F..
+B.. B.. Bq1 C3. F.. Fp2 F..
+B.. B.. B.. Ci. D.. D.. D..
+B.. B.. B.. C3. D.. D.. Do.
+B.. B.. B.. Bi. D.. D.. De.
+open Ski_Slope 1 7 N window
+open Ski_Slope 2 6 N window
+open Ski_Slope 4 5 S window
+person S Santa m
+person D Dasher m hat
+person J Juniper f
+person C Comet m glasses
 person G Ginger m hat
+person N Noel m
 silent ? Toy_drum m
-barred animals DC D off b o
-barred outdoors F D
-clue T is areacorner
-clue N is in B
-clue N is not border
-clue F is beside m
-clue D offset T -2 *
-clue C is in A|E
-clue C is col 5
-clue G is line col j
-extra T is in C|F
-extra T is line col e
-extra D is row 4
-extra D is in F
-extra G is in B|D
-extra G is border
-solution T=1:6:1 N=1:2:4 F=1:5:6 D=1:4:2 C=1:3:5 G=1:7:3 ?=1:1:7
+barred animals DC F off 3 q o
+clue S is row 4
+clue D with N
+clue J others f 0
+clue C dir J -1 1
+clue G is line row j
+clue N is col 1
+clue N is line row 3
+clue * group hat border
+clue * count 1 on q
+extra S is in B|E
+extra S is not border
+extra D is border
+extra D is in B|C
+extra J is in C
+extra C is line col j
+extra G is corner
+extra N is line row q
+solution S=1:4:3 D=1:7:2 J=1:6:4 C=1:5:6 G=1:1:7 N=1:2:1 ?=1:3:5
 ''',
   '''
 case christmas-hard-020
@@ -28442,54 +28360,55 @@ solution J=1:7:5 P=1:5:1 B=1:6:7 F=1:4:2 S=1:3:4 C=1:1:6 ?=1:2:3
 case book-christmas-07-69
 setting ski
 lost toy_train
-area A Slope
-area B Summit
-area C Sun Terrace
-area D Ski Lift
-area E Pine Forest
-area F Chalet
-kind n block snow pile
-kind d block fence
+area A Summit
+area B Car Park
+area C Piste
+area D Chalet
+area E Sun Terrace
+area F Pine Forest
+kind i block pylon
+kind 3 sit ski chair
 kind 1 block big rock
-kind o sit stool
-kind m block ski lift
-kind j block pine tree
+kind b sit garden bench
 kind u block long table
-kind a sit armchair
+kind p block ski rack
+kind o sit stool
+kind j block pine tree
 grid Ski_Slope 7 7
-F.. F.. Fa. F.. F.. B12 B12
-A.. A.. F.. Fu3 Fu3 B.. B..
-An. A.. F.. F.. F.. F.. A..
-Ad1 Ad1 Ad1 A.. A.. A.. A..
-Ej. A.. D.. Dm. A.. A.. A..
-E.. D.. D.. D.. Co. A.. A..
-E.. D.. C.. C.. C.. An. A..
-open Ski_Slope 1 1 W window
-open Ski_Slope 2 3 W window
-open Ski_Slope 3 6 N window
-person P Pebble f hat,glasses
-person T Tinsel m
-person G Ginger m
-person D Dasher m
-person J Juniper f hat
-person F Frosty m
+B.. B.. B.. B.. B.. B.. A..
+Bi. C3. Ci. C3. Ci. C3. Ai.
+Bb. B.. A11 A11 A.. A.. A..
+B.. B.. A.. A.. E.. A.. A..
+D.. D.. D.. E.. E.. A.. A..
+Du2 Du2 Ep3 E.. E.. E.. E..
+F.. Fj. Ep3 E.. E.. E.. Eo.
+open Ski_Slope 5 1 N window
+open Ski_Slope 5 1 W window
+open Ski_Slope 5 3 N window
+person V Vixen f scarf
+person N Noel m hat
+person S Santa m hat
+person G Ginger m glasses
+person C Comet m
+person T Tinsel m scarf
 silent ? Toy_train m
-barred animals D F off o a
-barred outdoors F F
-clue P is row 5
-clue P is line col u
-clue T is in B|D
-clue G dir T -1 1
-clue G is beside u
-clue D is in D
-clue D is line col a
-clue J is in F
-clue F is not front window
-extra T is line col d
-extra G is row 3
-extra J is line col n
-extra F is line row u
-solution P=1:5:5 T=1:7:2 G=1:3:4 D=1:6:3 J=1:1:1 F=1:2:7 ?=1:4:6
+barred animals VC D off 3 b o
+clue V offset T 1 *
+clue N with V
+clue S dir T 1 1
+clue S is row 7
+clue S is line col i
+clue G is line col o
+clue G is not in E
+clue C is in A|F
+clue T notwith S
+extra V is beside b
+extra N is line col b
+extra N is in B|C
+extra G is areacorner
+extra C is line col 1
+extra T is line row i
+solution V=1:3:2 N=1:1:1 S=1:7:5 G=1:5:7 C=1:4:3 T=1:2:4 ?=1:6:6
 ''',
   '''
 case christmas-hard-041
@@ -28619,57 +28538,55 @@ case christmas-hard-043
 setting ski
 lost stocking
 area A Summit
-area B Chalet
-area C Rental Hut
-area D Sun Terrace
-area E Pine Forest
-area F Ski Lift
-kind b sit garden bench
-kind 0 block small rock
-kind f block fireplace
-kind u block long table
+area B Car Park
+area C Piste
+area D Chalet
+area E Rental Hut
+area F Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
 kind p block ski rack
-kind e block small table
-kind o sit stool
-kind j block pine tree
-kind m block ski lift
+kind v sit long rug
 grid Ski_Slope 7 7
-A.. A.. A.. A.. A.. Ab. D..
-B.. A.. A0. Ab. A.. D.. D..
-Bu1 B.. B.. B.. Bf. D.. D..
-Bu1 B.. B.. B.. D.. D.. Do.
-Cp2 Cp2 B.. F.. D.. D.. De.
-C.. C.. Fm. F.. F.. Ej. E..
-F.. F.. F.. E.. Ej. E.. E..
-open Ski_Slope 2 1 W window
-open Ski_Slope 3 2 N window
-open Ski_Slope 3 5 E window
-open Ski_Slope 6 1 S window
-open Ski_Slope 6 2 S window
-person G Ginger m scarf
-person N Noel m hat,scarf
-person V Vixen f scarf
-person J Juniper f hat,glasses
+Al. A.. Ai. A.. F.. F.. F..
+A.. A.. C3. F.. Fl. F.. F..
+D.. D.. Ci. B.. F.. Fp4 F..
+D.. D.. C3. B.. B.. Fp4 F..
+Dv2 D.. Ci. B.. B.. E.. E..
+Dv2 D.. C3. B.. B.. Ep3 Ep3
+Dv2 D.. Bi. Bp1 Bp1 B.. E..
+open Ski_Slope 3 2 E window
+open Ski_Slope 6 1 W window
+open Ski_Slope 7 2 E window
+open Ski_Slope 5 6 N window
+open Ski_Slope 5 6 W window
+open Ski_Slope 7 7 W window
+person J Juniper f scarf
 person M Mrs_Claus f
-person D Dasher m glasses
+person N Noel m hat,glasses
+person P Pebble f hat,scarf
+person G Ginger m hat
+person C Comet m
 silent ? Stocking m
-barred animals VD B C off b o
-clue G dir M 1 1
-clue N is line row o
-clue V others scarf 1
-clue J is in D
-clue J is line row 0
-clue M is col 2
-clue D dir G 1 1
-clue * group f border
-extra G is in B|F
-extra G is in D|F
-extra N is in A|B
-extra V is col 1
-extra M is in A
-extra D is line row m
-extra D is in F
-solution G=1:5:4 N=1:4:3 V=1:7:1 J=1:2:7 M=1:1:2 D=1:6:5 ?=1:3:6
+barred animals C D E off 3
+clue J dir C 0 1
+clue M is line col l
+clue M is beside l
+clue N alonewith C
+clue P is in B|F
+clue G is in C
+clue C is in E|F
+extra J is border
+extra J is in A|B
+extra M is line row l
+extra N is line col p
+extra N is in D|F
+extra P is in B|E
+extra P is col 4
+extra G is line row p
+extra C is areacorner
+solution J=1:7:6 M=1:2:1 N=1:4:7 P=1:5:4 G=1:6:3 C=1:3:5 ?=1:1:2
 ''',
   '''
 case christmas-hard-044
@@ -28913,65 +28830,63 @@ solution V=1:6:3 T=1:4:4 P=1:2:6 J=1:5:5 B=1:7:1 D=1:3:2 ?=1:1:7
 case book-christmas-07-70
 setting ski
 lost toy_drum
-area A Rental Hut
-area B Sun Terrace
-area C Chalet
-area D Slope
-area E Ski Lift
+area A Summit
+area B Car Park
+area C Piste
+area D Chalet
+area E Sun Terrace
 area F Pine Forest
-area G Summit
-kind p block ski rack
-kind c block crate
-kind q sit long bench
-kind l block lantern
+area G Rental Hut
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
 kind r sit round rug
+kind p block ski rack
+kind o sit stool
+kind l block lantern
 kind j block pine tree
-kind s sit sledge
-kind m block ski lift
-kind b sit garden bench
+kind d block fence
 grid Ski_Slope 8 8
-G.. Gl. G.. G.. Gl. A.. A.. F..
-G.. G.. Gb. G.. G.. A.. Ap1 Fj.
-D.. D.. D.. E.. Em. A.. Ap1 A..
-D.. D.. D.. D.. E.. A.. Ac. Ap2
-D.. Dj. Dj. B.. B.. B.. A.. Ap2
-Ds. B.. B.. B.. B.. Bl. A.. A..
-C.. B.. B.. B.. Bq4 Bq4 Bq4 B..
-Cr. B.. B.. B.. B.. Bp3 Bp3 Bl.
-open Ski_Slope 2 6 W window
-open Ski_Slope 2 7 E window
-open Ski_Slope 5 8 E window
-open Ski_Slope 7 1 E window
-open Ski_Slope 8 1 S window
-person B Blitzen m
-person G Ginger m
-person F Frosty m glasses,scarf
-person D Dasher m hat
-person C Comet m hat,scarf
-person S Santa m glasses,scarf
-person V Vixen f hat
+Fd2 Fd2 Fd2 A.. Ai. El. E.. E..
+F.. F.. F.. C.. C3. E.. E.. E..
+F.. Fj. F.. C.. Ci. E.. E.. E..
+Fj. F.. F.. C.. C3. E.. E.. Ep1
+G.. F.. F.. C.. Ci. E.. E.. Ep1
+Gp3 G.. D.. C.. C3. B.. E.. Eo.
+Gp3 D.. D.. Dr. Bi. Bn. B.. E..
+G.. D.. D.. D.. B.. B.. B.. E..
+open Ski_Slope 7 4 N window
+open Ski_Slope 8 3 S window
+open Ski_Slope 6 1 W window
+open Ski_Slope 7 1 W window
+person T Tinsel m hat,glasses
+person G Ginger m scarf
+person S Santa m hat
+person C Comet m
+person J Juniper f hat
+person D Dasher m
+person M Mrs_Claus f hat
 silent ? Toy_drum m
-barred animals BDCV A C off q s b
-barred outdoors F A C
-clue B is in A|B
-clue G is line row l
-clue F is row 7
-clue D offset C * 1
-clue C others glasses 1
-clue C notwith B
-clue S is line row m
-clue V alonewith D
-clue V dir D 1 1
-clue V is col 4
-extra B is beside q
-extra G is in A|C
-extra G is row 6
-extra F is beside l
-extra D is beside b
-extra C is not border
-extra S is in D|G
+barred animals CD D G off 3 o
+clue T dir S 0 1
+clue G is col 1
+clue G alone
+clue S is in B|E
+clue C dir T 1 -1
+clue C only beside j
+clue C is line row i
+clue J is line row j
+clue J is beside i
+clue D only beside l
+clue M others hat 1
+extra T is line row d
+extra T is in E
+extra G is in D|G
+extra S is beside n
 extra S is areacorner
-solution B=1:8:5 G=1:6:8 F=1:7:6 D=1:1:3 C=1:4:2 S=1:3:1 V=1:2:4 ?=1:5:7
+extra M is in C|D
+extra M is in C|E
+solution T=1:1:8 G=1:8:1 S=1:7:7 C=1:3:3 J=1:4:5 D=1:2:6 M=1:6:4 ?=1:5:2
 ''',
   '''
 case christmas-hard-049
@@ -29377,62 +29292,61 @@ solution J=1:8:8 M=1:1:2 C=1:3:6 P=1:5:4 D=1:4:5 G=1:7:3 T=1:2:1 ?=1:6:7
 case christmas-hard-055
 setting ski
 lost toy_drum
-area A Rental Hut
-area B Sun Terrace
-area C Pine Forest
-area D Ski Lift
-area E Summit
-area F Slope
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Pine Forest
+area F Rental Hut
 area G Chalet
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
+kind l block lantern
 kind p block ski rack
-kind 2 block reading lamp
-kind o sit stool
 kind j block pine tree
-kind m block ski lift
-kind 0 block small rock
-kind s sit sledge
-kind v sit long rug
-kind r sit round rug
+kind f block fireplace
+kind a sit armchair
 grid Ski_Slope 8 8
-A2. Ap1 Ap1 C.. C.. F.. Fs. F..
-A.. A.. A.. C.. C.. C.. G.. Fs.
-A.. A.. A.. C.. C.. C.. G.. F..
-A.. A.. A.. Cj. Cj. C.. G.. F..
-A.. A.. A.. B.. B.. Gv2 G.. F..
-E.. A.. A.. A2. Bo. Gv2 G.. G..
-E.. E0. D.. D.. D.. Gv2 G.. G..
-E.. D.. D.. D.. Dm. G.. G.. Gr.
-open Ski_Slope 2 3 E window
-open Ski_Slope 5 1 S window
-open Ski_Slope 6 2 S window
-open Ski_Slope 4 7 W window
-open Ski_Slope 5 7 E window
-open Ski_Slope 8 6 W window
+Ga. A.. Ai. E.. Ej. E.. E.. Fp2
+G.. C.. C3. E.. Ej. E.. E.. Fp2
+G.. C.. Ci. E.. E.. E.. E.. F..
+G.. C.. C3. B.. Bl. B.. B.. F..
+G.. C.. Ci. B.. B.. B.. B.. F..
+G.. C.. C3. Bb. B.. D.. D.. F..
+G.. G.. Bi. B.. B.. D.. Dp1 F..
+Gf. Ga. Bl. B.. Bb. B.. Dp1 D..
+open Ski_Slope 3 8 E window
+open Ski_Slope 4 8 W window
+open Ski_Slope 7 8 E window
+open Ski_Slope 2 1 W window
+open Ski_Slope 5 1 W window
+open Ski_Slope 7 2 N window
+person J Juniper f hat,scarf
+person M Mrs_Claus f
+person C Comet m
+person T Tinsel m scarf
+person P Pebble f glasses
 person G Ginger m
-person S Santa m glasses,scarf
-person N Noel m
-person V Vixen f
-person D Dasher m
-person C Comet m hat
-person J Juniper f glasses
+person B Blitzen m
 silent ? Toy_drum m
-barred animals VDC A G off o s
-clue G dir S 1 0
-clue G is in G
-clue S dir J 0 -1
-clue S others glasses 1
-clue S is line row j
-clue N only on v
-clue N is line row 2
-clue V dir D 1 0
-clue D is line col m
-clue C is beside m
-clue J is row 2
-extra G is beside v
-extra V is in A|F
-extra D is in C|E
-extra J is beside p
-solution G=1:5:7 S=1:4:1 N=1:6:6 V=1:3:8 D=1:1:5 C=1:8:4 J=1:2:2 ?=1:7:3
+barred animals CB F G off 3 b a
+clue J offset T 1 1
+clue M is line row i
+clue C others any 1
+clue C is row 2
+clue C is beside j
+clue T dir B 0 1
+clue P is col 3
+clue G only on b
+clue B is in D|F
+extra J is in A|F
+extra M is in G
+extra T is in D|E
+extra T is in E|F
+extra P is areacorner
+extra B is col 6
+solution J=1:4:8 M=1:1:1 C=1:2:4 T=1:3:7 P=1:6:3 G=1:8:5 B=1:7:6 ?=1:5:2
 ''',
   '''
 case christmas-hard-056
@@ -30178,63 +30092,63 @@ solution G=1:1:4 C=1:5:3 N=1:7:5 P=1:2:6 V=1:3:1 T=1:6:2 ?=1:4:7
 case christmas-hard-067
 setting ski
 lost bell
-area A Slope
-area B Pine Forest
-area C Ski Lift
-area D Chalet
-area E Summit
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Chalet
 area F Rental Hut
-area G Sun Terrace
-kind n block snow pile
-kind j block pine tree
-kind m block ski lift
-kind f block fireplace
-kind 1 block big rock
-kind p block ski rack
+area G Pine Forest
+kind i block pylon
+kind 3 sit ski chair
+kind y sit corner bench
 kind o sit stool
-kind q sit long bench
+kind v sit long rug
+kind p block ski rack
+kind j block pine tree
+kind n block snow pile
 grid Ski_Slope 8 8
-E.. E.. E11 C.. G.. G.. G.. G..
-E.. E.. E11 C.. G.. G.. G.. Gq3
-E.. E.. C.. C.. C.. G.. G.. Gq3
-E.. Df. Cm. C.. C.. G.. G.. Gq3
-B.. D.. Fp2 C.. F.. Fo. G.. G..
-B.. D.. Fp2 F.. F.. G.. G.. G..
-Bj. An. F.. F.. F.. Gq4 Gq4 Gq4
-B.. A.. F.. F.. F.. G.. G.. G..
-open Ski_Slope 4 2 W window
-open Ski_Slope 5 2 W window
-open Ski_Slope 5 6 N window
-open Ski_Slope 7 3 W window
-open Ski_Slope 8 3 W window
-person G Ginger m glasses
-person F Frosty m
-person J Juniper f hat,glasses
-person V Vixen f scarf
-person S Santa m hat,scarf
-person C Comet m hat
-person M Mrs_Claus f scarf
+A.. F.. Fp3 Fp3 F.. F.. B.. B..
+Ai. C3. Ci. C3. Ci. C3. Bi. B..
+A.. C.. C.. C.. C.. C.. B.. B..
+A.. Ev2 E.. D.. D.. D.. Do. Gj.
+E.. Ev2 D.. D.. D.. G.. G.. G..
+E.. Ev2 D.. D.. D.. Do. G.. G..
+E.. E.. Dy1 Dy1 D.. D.. G.. Gn.
+E.. E.. Dy1 D.. D.. D.. G.. Gj.
+open Ski_Slope 4 3 E window
+open Ski_Slope 4 3 S window
+open Ski_Slope 7 2 E window
+open Ski_Slope 1 2 S window
+open Ski_Slope 1 4 S window
+open Ski_Slope 1 5 S window
+person C Comet m
+person S Santa m scarf
+person N Noel m hat
+person J Juniper f hat,scarf
+person G Ginger m scarf
+person D Dasher m scarf
+person V Vixen f hat
 silent ? Bell m
-barred animals VC D F off o q
-barred outdoors F D F
-clue G is not front window
-clue F is corner
-clue J dir S -1 1
-clue J others scarf 2
-clue V is in E
-clue V is line row 1
-clue S is col 4
-clue S is beside p
-clue C is in A|E
-clue C is line row f
-clue M others m 2
-clue M is areacorner
-extra G is in F
-extra F is in F|G
-extra J is in D|F
-extra V is line col n
-extra M is line col 1
-solution G=1:7:5 F=1:1:8 J=1:5:6 V=1:2:2 S=1:6:4 C=1:4:1 M=1:8:3 ?=1:3:7
+barred animals CDV E F off 3 y o
+clue C dir S 1 0
+clue C is in C
+clue C is line col i
+clue S is col 8
+clue N is in B|D
+clue J only beside y
+clue J is col 3
+clue G is beside i
+clue D is not in E
+clue V is not on v
+clue * group hat not border
+extra S is areacorner
+extra N is on y
+extra G is in A|C
+extra G is in B|C
+extra D is in A|E
+extra V is in G
+solution C=1:3:5 S=1:1:8 N=1:7:4 J=1:6:3 G=1:2:2 D=1:4:1 V=1:5:6 ?=1:8:7
 ''',
   '''
 case christmas-hard-068
@@ -31001,67 +30915,65 @@ solution V=1:2:3 P=1:8:4 T=1:7:1 N=1:1:8 D=1:6:2 S=1:3:6 J=1:5:5 ?=1:4:7
 case christmas-hard-079
 setting ski
 lost snow_globe
-area A Slope
-area B Pine Forest
-area C Summit
-area D Sun Terrace
+area A Summit
+area B Car Park
+area C Piste
+area D Rental Hut
 area E Chalet
-area F Rental Hut
-area G Ski Lift
-kind n block snow pile
-kind s sit sledge
-kind j block pine tree
-kind g sit log
-kind 0 block small rock
-kind b sit garden bench
+area F Sun Terrace
+area G Pine Forest
+kind i block pylon
+kind 3 sit ski chair
 kind p block ski rack
-kind u block long table
+kind 2 block reading lamp
 kind o sit stool
-kind m block ski lift
+kind u block long table
+kind e block small table
+kind l block lantern
+kind j block pine tree
 grid Ski_Slope 8 8
-Bj. B.. B.. Bj. C.. C.. Cb. C..
-B.. B.. B.. B.. C.. C.. C.. C..
-B.. B.. D.. Cb. C0. C.. C.. C0.
-B.. Bg. D.. G.. Gm. A.. A.. A..
-D.. Dp1 D.. G.. G.. A.. As. A..
-D.. Dp1 D.. G.. Fo. F.. A.. A..
-E.. D.. Eu2 F.. F.. F.. A.. A..
-E.. E.. Eu2 F.. F.. Fp3 Fp3 An.
-open Ski_Slope 7 1 N window
-open Ski_Slope 7 1 E window
-open Ski_Slope 8 2 N window
-open Ski_Slope 6 5 W window
-open Ski_Slope 6 6 E window
-open Ski_Slope 7 6 E window
+E.. Ee. E.. E.. A.. A.. Ai. A..
+Gj. E.. Eu3 Eu3 E.. C.. C3. A..
+G.. G.. E.. E.. E.. C.. Ci. B..
+F.. F.. Fo. F.. D2. C.. C3. B..
+F.. F.. F.. F.. D.. C.. Ci. Bp1
+F.. Fl. D.. D.. D.. C.. C3. Bp1
+F.. F.. Dp2 D.. D.. D.. Bi. B..
+Fo. F.. Dp2 D.. D.. Do. B.. B..
+open Ski_Slope 6 3 W window
+open Ski_Slope 7 3 W window
+open Ski_Slope 8 6 S window
+open Ski_Slope 1 3 N window
+open Ski_Slope 2 5 N window
+open Ski_Slope 3 3 W window
+person M Mrs_Claus f hat,scarf
+person F Frosty m glasses,scarf
 person J Juniper f
-person P Pebble f glasses
-person T Tinsel m
-person F Frosty m
-person S Santa m scarf
-person C Comet m hat,glasses
-person V Vixen f glasses
+person P Pebble f hat
+person C Comet m
+person G Ginger m
+person V Vixen f hat
 silent ? Snow_globe m
-barred animals CV E F off s b o
-barred outdoors F E F
-clue J others glasses 1
-clue P is line col j
-clue P is line row o
-clue T is in C|F
-clue F only beside 0
-clue S is beside j
-clue S is line col u
-clue C offset V 1 *
-clue C is in G
-clue C is not beside m
-clue V is border
-clue V others f 1
-extra J is in A|C
-extra J is in A|B
-extra T is line col o
-extra T is in A|F
-extra F is line row b
-extra V is line col 0
-solution J=1:7:7 P=1:6:1 T=1:8:5 F=1:3:6 S=1:1:3 C=1:5:4 V=1:4:8 ?=1:2:2
+barred animals CV D E off 3 o
+barred outdoors F D E
+clue M is not in E
+clue F is line col i
+clue F is line row 2
+clue J is in C|F
+clue P others m 1
+clue C is in B
+clue C dir M 1 1
+clue G is front window
+clue V is in D|G
+clue * group hat border
+extra M is col 5
+extra M is line row i
+extra J is beside l
+extra P is line row p
+extra P is in C|D
+extra C is beside i
+extra G is in B|D
+solution M=1:1:5 F=1:4:7 J=1:5:2 P=1:8:4 C=1:7:8 G=1:6:3 V=1:3:1 ?=1:2:6
 ''',
   '''
 case christmas-hard-080
@@ -31853,69 +31765,64 @@ solution F=1:3:6 C=1:1:1 T=1:5:7 B=1:4:3 J=1:7:4 P=1:8:2 S=1:2:5 ?=1:6:8
 case christmas-hard-091
 setting ski
 lost toy_drum
-area A Pine Forest
-area B Rental Hut
-area C Slope
-area D Ski Lift
-area E Sun Terrace
-area F Summit
-area G Chalet
-kind j block pine tree
-kind p block ski rack
-kind k sit fallen tree
-kind s sit sledge
-kind m block ski lift
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Chalet
+area F Pine Forest
+area G Rental Hut
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
 kind o sit stool
-kind 1 block big rock
-kind l block lantern
-kind f block fireplace
-kind v sit long rug
+kind u block long table
+kind j block pine tree
+kind k sit fallen tree
+kind p block ski rack
+kind c block crate
 grid Ski_Slope 8 8
-B.. B.. B.. B.. G.. E.. A.. A..
-Bp1 B.. G.. G.. G.. E.. A.. Aj.
-Bp1 G.. G.. G.. G.. Eo. Aj. A..
-B.. Gv4 Gv4 Gv4 G.. G.. A.. A..
-C.. Cs. C.. C.. G.. Gf. F.. F..
-C.. C.. Ck2 Cs. D.. D.. F.. F13
-C.. C.. Ck2 C.. Dm. D.. F.. F13
-C.. C.. Ck2 C.. D.. D.. Fl. F..
-open Ski_Slope 1 1 N window
-open Ski_Slope 1 3 N window
+G.. G.. Gp3 Ai. A.. A.. D.. D..
+G.. Gc. Gp3 C3. C.. D.. D.. D..
+G.. G.. G.. Ci. C.. Do. D.. D..
+E.. E.. G.. C3. C.. F.. Do. F..
+E.. Eu1 E.. Ci. C.. F.. Fj. Fk2
+E.. Eu1 E.. C3. C.. F.. F.. Fk2
+B.. B.. B.. Bi. F.. F.. F.. Fk2
+B.. B.. B.. B.. B.. B.. Bb. B..
+open Ski_Slope 5 3 E window
+open Ski_Slope 6 3 E window
+open Ski_Slope 1 2 N window
+open Ski_Slope 1 3 E window
 open Ski_Slope 3 1 W window
-open Ski_Slope 2 5 E window
-open Ski_Slope 4 2 S window
-open Ski_Slope 5 6 S window
-open Ski_Slope 4 7 W door
-open Ski_Slope 5 7 W door closed
-person C Comet m
-person J Juniper f hat,glasses
-person T Tinsel m glasses,scarf
-person G Ginger m scarf
-person P Pebble f hat
-person B Blitzen m hat,glasses
+person P Pebble f
+person F Frosty m
+person T Tinsel m glasses
 person N Noel m
+person B Blitzen m
+person C Comet m hat,scarf
+person D Dasher m scarf
 silent ? Toy_drum m
-barred animals CB B G off s o
-clue C dir P 1 1
-clue J is beside s
-clue T is not beside o
-clue G is front door
-clue P offset N -2 3
-clue B is line row k
-clue N dir J -1 0
-clue * group m not border
-extra C is beside 1
-extra J is line row f
-extra T is line col k
-extra T is line row p
-extra G is in F|G
-extra P is in A|G
-extra P is in B|G
-extra B is in B|C
-extra B is row 7
-extra N is line col s
-extra N is beside v
-solution C=1:6:7 J=1:5:1 T=1:2:3 G=1:4:6 P=1:1:5 B=1:7:4 N=1:3:2 ?=1:8:8
+barred animals BCD E G off 3 b o
+barred outdoors F E G
+clue P only beside c
+clue F dir D 0 -1
+clue F is line row o
+clue T is not on b
+clue N notwith C
+clue B offset P * 1
+clue C offset N -2 3
+clue C only beside j
+clue D is in B|C
+clue D is row 3
+extra P is border
+extra F is in A|C
+extra T is in D
+extra N is in B
+extra N is col 3
+extra B is col 2
+extra C is line row i
+solution P=1:2:1 F=1:4:4 T=1:1:7 N=1:7:3 B=1:8:2 C=1:5:6 D=1:3:5 ?=1:6:8
 ''',
   '''
 case book-christmas-09-89
@@ -32704,57 +32611,58 @@ case christmas-hard-103
 setting ski
 lost bell
 area A Summit
-area B Ski Lift
-area C Pine Forest
-area D Rental Hut
-area E Slope
-area F Chalet
-kind 0 block small rock
-kind m block ski lift
-kind j block pine tree
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Chalet
+area F Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
 kind p block ski rack
-kind s sit sledge
+kind j block pine tree
 kind r sit round rug
+kind e block small table
+kind o sit stool
 grid Upper_Slope 4 4
-C.. C.. C.. C..
-C.. Cj. C.. Cj.
-A.. A.. A.. A0.
-A.. Bm. B.. A..
+A.. A.. B.. B..
+A.. C.. B.. Bp1
+Ai. C3. Bi. Bp1
+An. C.. B.. B..
 grid Lower_Slope 4 4
-E.. E.. F.. Fr.
-E.. E.. E.. Es.
-E.. Dp1 D.. Es.
-D.. Dp1 D.. D..
-open Lower_Slope 3 2 W window
-open Lower_Slope 3 3 E window
-open Lower_Slope 4 1 W window
-open Lower_Slope 1 3 W window
-open Lower_Slope 1 4 E window
-open Lower_Slope 2 4 N door closed
-person G Ginger m
-person M Mrs_Claus f
-person T Tinsel m
-person C Comet m
-person D Dasher m
-person V Vixen f
+D.. D.. F.. F..
+E.. Dj. Er. F..
+E.. E.. E.. F..
+E.. Er. Fe. Fo.
+open Lower_Slope 2 1 N window
+open Lower_Slope 3 1 W window
+open Lower_Slope 4 1 S window
 person N Noel m
+person J Juniper f
+person M Mrs_Claus f
+person C Comet m
+person B Blitzen m
+person D Dasher m
+person S Santa m
 silent ? Bell m
-barred animals CDV D F off s
-clue G is not areacorner
-clue M is front door
-clue T is in B|D
-clue C is line col 0
-clue D offset T -1 *
-clue D others m 0
-clue V dir G 1 1
-clue V with C
-clue N is in D|E
-extra G is line col m
-extra T is front window
-extra D is line col p
-extra V is in A|B
-extra N is beside p
-solution G=1:1:2 M=2:1:4 T=2:3:3 C=1:4:4 D=2:2:2 V=1:3:3 N=2:4:1 ?=1:2:1
+barred animals CBD E off 3 o
+clue N dir C 1 -1
+clue J is beside e
+clue M others m 1
+clue C is in A|B
+clue B dir N 0 1
+clue D only beside i
+clue S is line col r
+extra N is col 2
+extra N is in C|E
+extra M is in E|F
+extra M is in B|E
+extra C is in B|F
+extra C is areacorner
+extra B is line col p
+extra D is border
+extra S is beside r
+solution N=1:3:2 J=2:4:4 M=2:2:1 C=1:1:3 B=1:4:4 D=1:2:1 S=2:3:2 ?=2:1:3
 ''',
   '''
 case christmas-hard-104
@@ -33453,57 +33361,58 @@ case christmas-hard-115
 setting ski
 lost snow_globe
 area A Summit
-area B Ski Lift
-area C Sun Terrace
-area D Pine Forest
-area E Rental Hut
-area F Chalet
-kind 1 block big rock
-kind m block ski lift
+area B Car Park
+area C Piste
+area D Chalet
+area E Sun Terrace
+area F Rental Hut
+kind i block pylon
+kind 3 sit ski chair
 kind l block lantern
-kind j block pine tree
-kind p block ski rack
 kind f block fireplace
+kind p block ski rack
 grid Upper_Slope 4 4
-B.. B.. A.. C..
-Bm. B.. A.. Cl.
-B.. B.. A.. C..
-B.. A11 A11 A..
+B.. B.. C.. A..
+B.. Bi. C3. Ai.
+B.. A.. C.. A..
+A.. Al. A.. A..
 grid Lower_Slope 4 4
-F.. Ff. F.. F..
-E.. E.. D.. D..
-Ep2 E.. D.. Dj.
-Ep2 D.. D.. D..
-open Lower_Slope 2 1 W window
-open Lower_Slope 2 2 E window
-open Lower_Slope 1 1 N window
+F.. F.. F.. Fp1
+D.. D.. F.. Fp1
+D.. Df. E.. El.
+D.. El. E.. E..
+open Lower_Slope 3 2 E window
+open Lower_Slope 4 1 E window
 open Lower_Slope 1 1 W window
-person J Juniper f
-person S Santa m
+open Lower_Slope 1 3 N window
+open Lower_Slope 2 4 S window
+person F Frosty m
+person G Ginger m
 person N Noel m
 person C Comet m
-person D Dasher m
 person P Pebble f
-person V Vixen f
+person S Santa m
+person M Mrs_Claus f
 silent ? Snow_globe m
-barred animals CDV E F
-clue J diag P
-clue S is line row p
-clue N offset V -2 2
-clue C is row 3
-clue D samegrid S
-clue P offset J -2 -2
-clue V is not in F
-extra J is in D
-extra J is col 3
-extra S is border
-extra N is in A|E
-extra N is in A|F
-extra D is beside j
-extra P is beside f
-extra V is areacorner
-extra V is in B|D
-solution J=2:3:3 S=2:4:2 N=1:2:3 C=1:3:4 D=2:2:4 P=2:1:1 V=1:4:1 ?=1:1:2
+barred animals C D F off 3
+barred outdoors F D F
+clue F is not border
+clue G is beside p
+clue G dir S 0 -1
+clue N notwith C
+clue C is in B|D
+clue P alonewith G
+clue S is not beside f
+clue M is line col l
+extra F is in C|D
+extra N only beside f
+extra C is areacorner
+extra P is in F
+extra P is border
+extra S is in D|E
+extra S is in B|E
+extra M is in A|E
+solution F=1:2:3 G=2:2:3 N=2:3:1 C=1:1:1 P=2:1:2 S=2:4:4 M=1:3:2 ?=1:4:4
 ''',
   '''
 case christmas-hard-116
@@ -34974,52 +34883,52 @@ case christmas-hard-139
 setting ski
 lost star
 area A Summit
-area B Sun Terrace
-area C Pine Forest
+area B Car Park
+area C Piste
 area D Chalet
-area E Rental Hut
-area F Slope
-kind b sit garden bench
-kind q sit long bench
+area E Pine Forest
+area F Rental Hut
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
+kind u block long table
 kind j block pine tree
-kind a sit armchair
+kind d block fence
 kind p block ski rack
-kind s sit sledge
+kind c block crate
 grid Ski_Slope 6 8
-E.. E.. E.. E.. E.. C.. C.. C..
-E.. B.. Ep2 Ep2 Cj. C.. Cj. C..
-F.. Bq1 Bq1 Bq1 C.. D.. C.. C..
-Fs. F.. B.. B.. B.. Da. Da. D..
-F.. Fs. B.. B.. A.. D.. D.. D..
-F.. F.. Ab. Ab. A.. A.. A.. A..
-open Ski_Slope 3 6 W window
-open Ski_Slope 4 7 N window
-open Ski_Slope 5 7 S window
-open Ski_Slope 1 1 W window
-open Ski_Slope 1 4 N window
-open Ski_Slope 1 5 E window
-person F Frosty m hat,glasses
-person G Ginger m glasses
-person B Blitzen m
-person C Comet m
-person P Pebble f hat,glasses,scarf
+A.. Du1 Du1 D.. D.. B.. B.. B..
+Ai. C3. Ci. C3. Ci. C3. Bi. B..
+Al. F.. F.. F.. Fc. B.. Bl. B..
+A.. Fp3 F.. F.. E.. Ej. B.. Bl.
+A.. Fp3 F.. E.. E.. E.. E.. E..
+A.. F.. F.. Ed2 Ed2 Ed2 E.. E..
+open Ski_Slope 1 2 W window
+open Ski_Slope 1 3 N window
+open Ski_Slope 1 3 S window
+open Ski_Slope 3 5 N window
+open Ski_Slope 4 4 E window
+open Ski_Slope 6 2 S window
+person N Noel m hat
+person M Mrs_Claus f
+person B Blitzen m scarf
+person P Pebble f hat,glasses
+person F Frosty m
 silent ? Star m
-barred animals BC D E off b q a s
-barred outdoors F D E
+barred animals B D F off 3
+barred outdoors F D F
+clue N is beside j
+clue M is not areacorner
+clue B offset P -2 -2
+clue P offset M * -3
 clue F is in A|B
-clue F is areacorner
-clue G dir B -1 1
-clue G is in E
-clue B is beside q
-clue B is col 4
-clue C is in A|D
-clue C is col 7
-clue P only beside a
-clue P is not front window
-extra F is line col s
-extra G is front window
-extra P is not border
-solution F=1:3:2 G=1:1:5 B=1:4:4 C=1:6:7 P=1:5:6 ?=1:2:1
+extra M is in E|F
+extra M is row 5
+extra B is in A|C
+extra P is in F
+extra F is in B|F
+extra F is beside i
+solution N=1:4:5 M=1:5:6 B=1:1:1 P=1:3:3 F=1:2:8 ?=1:6:2
 ''',
   '''
 case christmas-hard-140
@@ -35656,49 +35565,48 @@ solution S=1:5:4 P=1:2:6 V=1:4:2 B=1:3:3 G=1:1:5 ?=1:6:1
 case christmas-hard-151
 setting ski
 lost snow_globe
-area A Pine Forest
-area B Ski Lift
-area C Sun Terrace
-area D Summit
-area E Slope
-area F Chalet
-kind j block pine tree
-kind m block ski lift
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Rental Hut
+area F Pine Forest
+kind i block pylon
+kind 3 sit ski chair
 kind p block ski rack
-kind 1 block big rock
-kind r sit round rug
-kind a sit armchair
-kind v sit long rug
+kind l block lantern
+kind j block pine tree
 grid Ski_Slope 6 8
-Fa. F.. Fr. Cp1 Cp1 A.. A.. A..
-Fv3 F.. F.. C.. Aj. A.. A.. A..
-Fv3 F.. C.. C.. A.. Ej. E.. B..
-Fv3 F.. D12 D12 Aj. E.. B.. B..
-F.. F.. D.. D.. D.. E.. B.. Bm.
-F.. F.. D.. D.. D.. Ej. E.. E..
-open Ski_Slope 1 1 W window
-open Ski_Slope 1 3 N window
-open Ski_Slope 4 1 W window
-person S Santa m hat,glasses
-person N Noel m
-person B Blitzen m
-person V Vixen f scarf
-person M Mrs_Claus f glasses
+D.. Dl. Dl. E.. E.. E.. Ai. A..
+D.. Dp1 Dp1 E.. C.. C.. C3. A..
+D.. D.. D.. Ep2 Ep2 C.. Ci. A..
+D.. D.. E.. E.. C.. C.. C3. A..
+F.. F.. F.. Fj. F.. C.. Bi. B..
+Fj. F.. F.. F.. F.. B.. B.. B..
+open Ski_Slope 1 6 N window
+open Ski_Slope 3 5 N window
+open Ski_Slope 4 3 N window
+person J Juniper f hat
+person S Santa m glasses
+person G Ginger m scarf
+person V Vixen f hat,scarf
+person P Pebble f glasses,scarf
 silent ? Snow_globe m
-barred animals BV F off a
-clue S offset B -2 -3
-clue S only beside r
-clue N is line col j
-clue B is in E|F
-clue V is in D|E
-clue V is border
-clue M others hat 1
-clue M is line row r
-extra N is in B|D
-extra B is line row j
-extra V is in D|F
-extra M is areacorner
-solution S=1:2:3 N=1:5:5 B=1:4:6 V=1:6:4 M=1:1:1 ?=1:3:7
+barred animals V E off 3
+clue J is col 3
+clue J alone
+clue S is in C|D
+clue G is beside i
+clue G is row 5
+clue V is line row j
+clue V others m 0
+clue V is areacorner
+clue P dir J 1 0
+extra J is not border
+extra S only on 3
+extra P is in B|E
+extra P is in A|E
+solution J=1:3:3 S=1:2:7 G=1:5:8 V=1:6:5 P=1:4:4 ?=1:1:6
 ''',
   '''
 case christmas-hard-152
@@ -36342,49 +36250,49 @@ solution F=1:1:3 D=1:5:2 N=1:2:4 S=1:3:8 C=1:4:5 ?=1:6:1
 case christmas-hard-163
 setting ski
 lost toy_train
-area A Slope
-area B Ski Lift
-area C Rental Hut
-area D Sun Terrace
-area E Chalet
-area F Pine Forest
-kind d block fence
-kind s sit sledge
-kind m block ski lift
-kind p block ski rack
-kind o sit stool
-kind e block small table
+area A Summit
+area B Car Park
+area C Piste
+area D Chalet
+area E Pine Forest
+area F Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
+kind h block barrier
+kind f block fireplace
 kind j block pine tree
+kind o sit stool
 grid Ski_Slope 6 8
-A.. A.. A.. Fj. Fj. F.. B.. Bp2
-A.. As. A.. F.. C.. B.. B.. Bp2
-Ad1 Ad1 Ad1 F.. C.. B.. B.. B..
-A.. A.. Cp3 Cp3 C.. Bm. B.. D..
-E.. E.. E.. C.. C.. Do. D.. Do.
-E.. Ee. Ee. E.. C.. C.. D.. D..
-open Ski_Slope 2 5 E window
-open Ski_Slope 2 5 W window
-open Ski_Slope 6 6 N window
-open Ski_Slope 5 1 W window
-open Ski_Slope 6 1 S window
-person T Tinsel m hat,scarf
-person V Vixen f hat
-person N Noel m
-person D Dasher m scarf
-person M Mrs_Claus f hat
+A.. A.. An. Ai. A.. A.. C.. C..
+B.. A.. Fo. C3. C.. C.. C.. C..
+B.. B.. F.. Ci. C.. C.. C.. Ej.
+B.. Bn. C.. C3. C.. C.. Ej. E..
+B.. B.. B.. Bi. B.. B.. E.. E..
+D.. Df. B.. Bh1 Bh1 Bh1 E.. E..
+open Ski_Slope 6 1 W window
+open Ski_Slope 6 2 E window
+person V Vixen f hat,glasses
+person D Dasher m
+person P Pebble f hat
+person S Santa m hat
+person G Ginger m hat,glasses
 silent ? Toy_train m
-barred animals VD C E off s o
-clue T dir N 0 1
-clue T is line row j
-clue V only beside m
-clue N is in C|D
-clue N is line row m
-clue D dir M 0 -1
-clue M only beside e
-extra T is in A|B
-extra D is beside d
-extra M is row 6
-solution T=1:1:7 V=1:3:6 N=1:4:5 D=1:2:3 M=1:6:4 ?=1:5:1
+barred animals VD D off 3 o
+clue V dir G -1 1
+clue V is not areacorner
+clue D offset S -3 -2
+clue D alone
+clue P only beside h
+clue S is line row i
+clue G is col 1
+extra V is border
+extra D is in C
+extra P is areacorner
+extra S is in E|F
+extra S is in B|E
+extra G is line row j
+solution V=1:1:2 D=1:2:5 P=1:6:3 S=1:5:7 G=1:3:1 ?=1:4:8
 ''',
   '''
 case christmas-hard-164
@@ -37098,62 +37006,61 @@ case christmas-hard-175
 setting ski
 lost star
 area A Summit
-area B Pine Forest
-area C Rental Hut
-area D Chalet
-area E Slope
+area B Car Park
+area C Piste
+area D Rental Hut
+area E Chalet
 area F Sun Terrace
-area G Ski Lift
-kind 1 block big rock
-kind j block pine tree
+area G Pine Forest
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
 kind p block ski rack
-kind t sit corner sofa
-kind a sit armchair
-kind s sit sledge
-kind o sit stool
-kind m block ski lift
+kind u block long table
+kind f block fireplace
+kind j block pine tree
 grid Ski_Slope 8 8
-Fo. F.. F.. E.. E.. E.. E.. E..
-F.. Fp4 Fp4 E.. E.. Es. E.. Ej.
-F.. F.. F.. F.. F.. E.. E.. E..
-F.. Cp2 C.. D.. A.. A.. A.. Es.
-C.. Cp2 C.. D.. A.. A.. A11 E..
-C.. C.. Da. D.. Gm. G.. A11 Bj.
---- D.. Dt3 Dt3 D.. G.. B.. B..
---- --- Dt3 D.. D.. B.. Bj. ---
-open Ski_Slope 4 3 N window
-open Ski_Slope 5 1 N window
-open Ski_Slope 6 4 E window
-open Ski_Slope 7 2 W window
-open Ski_Slope 7 5 N window
+Dp1 Dp1 D.. D.. D.. D.. A.. A..
+Bl. Bi. C3. Ci. C3. Ci. C3. Ai.
+B.. B.. C.. C.. C.. C.. C.. Fp4
+Bl. B.. B.. B.. E.. F.. F.. Fp4
+B.. B.. B.. B.. E.. F.. G.. Gj.
+B.. B.. E.. E.. E.. Eu3 Eu3 E..
+--- E.. E.. E.. E.. Ef. E.. ---
+--- --- E.. E.. Eu2 Eu2 --- ---
+open Ski_Slope 1 1 S window
+open Ski_Slope 1 3 S window
+open Ski_Slope 1 4 S window
+open Ski_Slope 4 5 W window
+open Ski_Slope 6 8 S window
+open Ski_Slope 7 2 S window
 person P Pebble f
-person M Mrs_Claus f
-person V Vixen f
+person N Noel m
 person C Comet m
-person G Ginger m
-person F Frosty m
-person B Blitzen m
+person J Juniper f
+person V Vixen f
+person D Dasher m
+person S Santa m
 silent ? Star m
-barred animals VCB C D off t a s o
-barred outdoors F C D
-clue P alonewith M
-clue M is beside p
-clue V is line row o
-clue C is beside s
-clue G offset V * 3
-clue G is front window
-clue F is in A
-clue F is line row s
-clue B is line row p
-extra P is in B|C
-extra P is in C|E
-extra M is in C|D
+barred animals CVD D E off 3
+clue P alonewith J S
+clue N only beside i
+clue C is in B
+clue C is not beside l
+clue J offset N * -2
+clue V is line row j
+clue D is in A|B
+clue S is line row f
+extra P is line row u
+extra P is in D|E
+extra N is line row l
+extra C is areacorner
+extra J is in E
 extra V is in B|F
-extra C is beside j
-extra G is in A|D
-extra B is not border
-extra B is line row j
-solution P=1:6:1 M=1:5:3 V=1:1:2 C=1:3:8 G=1:7:5 F=1:4:6 B=1:2:7 ?=1:8:4
+extra V is not border
+extra D is in A|F
+extra S is border
+solution P=1:6:8 N=1:2:5 C=1:4:4 J=1:8:3 V=1:5:6 D=1:1:7 S=1:7:2 ?=1:3:1
 ''',
   '''
 case christmas-hard-176
@@ -38768,69 +38675,64 @@ solution S=1:8:6 G=1:7:2 P=1:3:5 C=1:5:7 V=1:4:1 D=1:2:8 N=1:1:4 ?=1:6:3
 case christmas-hard-199
 setting ski
 lost wreath
-area A Sun Terrace
-area B Slope
-area C Rental Hut
-area D Ski Lift
-area E Summit
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Rental Hut
 area F Chalet
 area G Pine Forest
-kind y sit corner bench
-kind n block snow pile
+kind i block pylon
+kind 3 sit ski chair
 kind p block ski rack
-kind c block crate
-kind m block ski lift
-kind l block lantern
-kind e block small table
+kind a sit armchair
 kind j block pine tree
+kind d block fence
+kind g sit log
 grid Ski_Slope 8 8
---- --- C.. G.. G.. G.. G.. G..
---- Cp2 Cp2 Gn. Gj. G.. Gj. G..
-Cc. C.. C.. E.. E.. E.. G.. Bn.
-C.. C.. C.. E.. El. B.. B.. Bn.
-D.. D.. D.. El. E.. B.. A.. A..
-Dl. D.. D.. D.. F.. B.. Ay1 Ay1
---- D.. D.. Dm. F.. F.. Ay1 A..
---- --- D.. Dl. Fe. Fe. A.. A..
-open Ski_Slope 2 2 N window
+--- --- A.. Ai. F.. F.. F.. F..
+--- E.. C.. C3. G.. Gj. G.. Fa.
+E.. E.. C.. Ci. G.. G.. G.. G..
+Ep2 E.. C.. C3. G.. G.. Gg. G..
+Ep2 D.. C.. Ci. Gd3 Gd3 Gd3 Gj.
+D.. D.. C.. C3. G.. G.. G.. G..
+D.. D.. B.. Bi. G.. G.. G.. ---
+Dp1 Dp1 B.. B.. B.. B.. --- ---
+open Ski_Slope 2 2 E window
 open Ski_Slope 3 1 W window
-open Ski_Slope 4 2 S window
-open Ski_Slope 6 5 W window
-open Ski_Slope 7 6 N window
-open Ski_Slope 8 6 S window
-open Ski_Slope 4 3 S door
-open Ski_Slope 5 5 S door closed
-open Ski_Slope 7 4 E door closed
-open Ski_Slope 7 7 W door closed
-person S Santa m
-person M Mrs_Claus f
-person B Blitzen m
-person T Tinsel m
+open Ski_Slope 5 1 S window
+open Ski_Slope 1 6 N window
+open Ski_Slope 1 7 S window
+open Ski_Slope 2 8 E window
+person V Vixen f
 person D Dasher m
+person N Noel m
+person C Comet m
 person F Frosty m
-person G Ginger m
+person M Mrs_Claus f
+person S Santa m
 silent ? Wreath m
-barred animals BD C F off y
-barred outdoors F C F
-clue S is col 3
-clue M dir B 1 0
-clue M only beside e
-clue B is areacorner
-clue T is in F|G
-clue D offset G 1 *
-clue D is front door
-clue D alone
-clue F notwith T
-clue F is in D|G
-clue G is in A|C
-extra S is border
-extra B is in G
-extra B is col 8
-extra T is line col j
-extra T is in E|G
-extra F is in D|F
-extra G is line row n
-solution S=1:8:3 M=1:7:6 B=1:2:8 T=1:1:7 D=1:5:5 F=1:6:4 G=1:4:1 ?=1:3:2
+barred animals VDC E F off 3 a
+barred outdoors F E F
+clue V is line row a
+clue V only beside j
+clue D is line row p
+clue N is col 6
+clue C diag F
+clue C is beside i
+clue F offset S -3 *
+clue M is not front window
+clue S with M
+extra D is in A|B
+extra N is line row i
+extra C is in C|G
+extra F is in C|D
+extra F is in B|C
+extra M is line row 3
+extra M is in D|G
+extra S is line col p
+extra S is in D|F
+solution V=1:2:7 D=1:8:5 N=1:1:6 C=1:5:3 F=1:4:4 M=1:6:2 S=1:7:1 ?=1:3:8
 ''',
   '''
 case christmas-hard-200
@@ -39613,68 +39515,64 @@ solution D=1:8:1 T=1:1:8 N=1:6:4 S=1:2:5 C=1:5:7 M=1:3:6 G=1:7:3 ?=1:4:2
 case christmas-expert-011
 setting ski
 lost star
-area A Pine Forest
-area B Slope
-area C Chalet
-area D Sun Terrace
-area E Rental Hut
-area F Ski Lift
-area G Summit
-kind j block pine tree
-kind n block snow pile
-kind a sit armchair
-kind f block fireplace
-kind o sit stool
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Sun Terrace
+area F Chalet
+area G Rental Hut
+kind i block pylon
+kind 3 sit ski chair
 kind p block ski rack
-kind m block ski lift
-kind 1 block big rock
-kind b sit garden bench
+kind j block pine tree
+kind l block lantern
+kind r sit round rug
+kind 2 block reading lamp
 grid Ski_Slope 8 8
-F.. A.. A.. Aj. A.. A.. B.. B..
-F.. F.. G.. Aj. A.. A.. A.. B..
-F.. Gn. G.. C.. C.. A.. An. Bn.
-Fm. G.. C.. C.. C.. C.. A.. Eo.
-G.. Gb. G12 C.. C.. Ca. E.. E..
-G.. G.. G12 Ca. Cf. E.. E.. E..
-G.. G.. D.. D.. E.. Ep1 E.. E..
-G.. D.. D.. Do. Do. Ep1 Eo. E..
-open Ski_Slope 3 5 N window
-open Ski_Slope 4 3 W window
-open Ski_Slope 4 6 N window
-open Ski_Slope 4 8 W window
-open Ski_Slope 5 7 N window
-open Ski_Slope 8 6 S window
-open Ski_Slope 4 3 S door
-open Ski_Slope 3 8 S door
-open Ski_Slope 6 5 S door closed
-open Ski_Slope 6 4 S door
-open Ski_Slope 8 5 E door closed
-person D Dasher m hat
-person S Santa m
-person C Comet m glasses
-person N Noel m hat
-person V Vixen f hat
+Fr. Fr. El. E.. E.. E.. Dj. D..
+F.. F.. G2. E.. E.. E.. E.. E..
+F.. F.. G.. G.. E.. E.. E.. E..
+G.. G.. Gp3 Gp3 G.. E.. Ep2 Ep2
+G.. G.. G.. G2. G.. B.. B.. B..
+A.. C.. C.. C.. C.. C.. B.. Bp1
+Ai. C3. Ci. C3. Ci. C3. Bi. Bp1
+A.. B.. B.. B.. B.. B.. B.. B..
+open Ski_Slope 1 1 N window
+open Ski_Slope 2 1 W window
+open Ski_Slope 2 3 E window
+open Ski_Slope 4 5 E window
+open Ski_Slope 5 3 S window
+open Ski_Slope 3 2 E door
+open Ski_Slope 6 1 N door
+person M Mrs_Claus f glasses,scarf
+person F Frosty m hat
 person J Juniper f hat
-person B Blitzen m
+person D Dasher m hat,glasses
+person B Blitzen m hat
+person P Pebble f hat
+person S Santa m scarf
 silent ? Star m
-barred animals DCVB C E off a o b
-clue D dir J 1 0
-clue D is not beside b
-clue S is beside p
-clue C is not areacorner
-clue N others f 1
-clue V is beside n
-clue V is areacorner
-clue J is sees f
-clue J is row 4
-clue B dist C 8
-clue B is line col n
-clue B others any 1
-extra S is not sees n
-extra N is in C|D
-extra N is in A|C
-extra V is in A|B
-solution D=1:7:1 S=1:6:6 C=1:8:3 N=1:3:4 V=1:2:7 J=1:4:5 B=1:1:2 ?=1:5:8
+barred animals DB F G off 3
+barred outdoors F F G
+clue M is beside p
+clue M is sees i
+clue F others any 1
+clue F is row 1
+clue J is front door
+clue D is not front door
+clue B is not on r
+clue P diag B
+clue S only beside 3
+extra J is not sees p
+extra J is in F|G
+extra D is not sees l
+extra D is in E|F
+extra B is beside i
+extra B is in B
+extra P is in A|C
+extra P is not sees 3
+solution M=1:5:3 F=1:1:5 J=1:3:2 D=1:2:8 B=1:8:7 P=1:7:6 S=1:6:4 ?=1:4:1
 ''',
   '''
 case christmas-expert-012
@@ -40448,68 +40346,66 @@ solution T=1:3:7 G=1:2:3 C=1:7:1 V=1:5:8 B=1:8:6 M=1:6:5 N=1:4:4 ?=1:1:2
 case christmas-expert-023
 setting ski
 lost candy_cane
-area A Pine Forest
-area B Chalet
-area C Slope
-area D Summit
-area E Sun Terrace
-area F Ski Lift
-area G Rental Hut
-kind j block pine tree
-kind u block long table
+area A Summit
+area B Car Park
+area C Piste
+area D Chalet
+area E Pine Forest
+area F Rental Hut
+area G Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
 kind h block barrier
-kind n block snow pile
-kind q sit long bench
-kind l block lantern
-kind e block small table
-kind o sit stool
-kind m block ski lift
+kind b sit garden bench
+kind u block long table
+kind j block pine tree
 kind p block ski rack
+kind l block lantern
 grid Ski_Slope 8 8
-A.. A.. A.. Bu1 B.. B.. Dn. D..
-Aj. A.. A.. Bu1 B.. Gp4 D.. D..
-Aj. C.. F.. B.. G.. Gp4 Dn. D..
-C.. C.. Fm. F.. G.. El. E.. E..
-C.. C.. Cj. C.. G.. E.. E.. El.
-C.. C.. C.. C.. G.. Eq3 Eq3 Eq3
-C.. C.. C.. E.. E.. E.. E.. E..
-C.. Ch2 Ch2 Ch2 E.. Eo. Ee. E..
-open Ski_Slope 1 6 N window
-open Ski_Slope 2 4 W window
-open Ski_Slope 3 6 E window
-open Ski_Slope 4 5 W window
-open Ski_Slope 6 5 S window
-open Ski_Slope 1 6 E door
-open Ski_Slope 1 6 S door closed
-open Ski_Slope 2 7 W door closed
-open Ski_Slope 5 6 W door closed
-person G Ginger m
-person S Santa m
-person B Blitzen m glasses
-person M Mrs_Claus f hat,scarf
-person C Comet m scarf
-person J Juniper f
-person V Vixen f
+A.. A.. A.. B.. Bh1 Bh1 Bh1 B..
+A.. C.. C.. C.. C.. C.. B.. B..
+Ai. C3. Ci. C3. Ci. C3. Bi. B..
+F.. Fp3 Fp3 Bb. B.. B.. B.. B..
+F.. Du2 G.. G.. Ej. B.. B.. E..
+D.. Du2 D.. G.. Ej. E.. E.. E..
+D.. D.. D.. G.. E.. E.. E.. E..
+D.. Gl. G.. G.. G.. Gl. E.. E..
+open Ski_Slope 6 3 N window
+open Ski_Slope 7 3 E window
+open Ski_Slope 7 3 S window
+open Ski_Slope 4 1 N window
+open Ski_Slope 4 3 S window
+person J Juniper f glasses
+person N Noel m scarf
+person G Ginger m hat,glasses
+person S Santa m hat
+person F Frosty m glasses,scarf
+person D Dasher m
+person P Pebble f scarf
 silent ? Candy_cane m
-barred animals BCV B G off q o
-clue G is line row u
-clue S is border
-clue B is not sees j
-clue B is in A|B
-clue M is not sees l
-clue M is front door
-clue C is line col j
-clue J is on q
-clue V dist B 8
-extra G is sees n
-extra G is in D|G
-extra S is in E|F
-extra M is not sees u
-extra C is line col m
-extra C is areacorner
-extra J is not border
-extra V is in C|D
-solution G=1:2:7 S=1:7:8 B=1:1:2 M=1:5:5 C=1:3:3 J=1:6:6 V=1:8:1 ?=1:4:4
+barred animals D D F off 3 b
+barred outdoors F D F
+clue J is line row l
+clue N is not in D
+clue N is row 7
+clue G offset S -1 *
+clue G offset F -3 -2
+clue S dist N 9
+clue F is in B|E
+clue D is line col h
+clue P alonewith N
+clue P is line col i
+extra J is not sees p
+extra J is in D|G
+extra N is in E
+extra G is in A|E
+extra S is not sees l
+extra S is not sees b
+extra F is sees b
+extra D is in B|C
+extra D is not sees h
+extra P is in C|E
+solution J=1:8:1 N=1:7:8 G=1:1:3 S=1:2:4 F=1:4:5 D=1:5:6 P=1:6:7 ?=1:3:2
 ''',
   '''
 case christmas-expert-024
@@ -41292,68 +41188,65 @@ solution V=1:3:3 N=1:1:8 P=1:2:1 C=1:5:5 S=1:6:4 B=1:8:2 F=1:4:7 ?=1:7:6
 case christmas-expert-035
 setting ski
 lost wreath
-area A Slope
-area B Ski Lift
-area C Sun Terrace
-area D Rental Hut
-area E Summit
-area F Pine Forest
-area G Chalet
-kind s sit sledge
-kind m block ski lift
-kind p block ski rack
-kind d block fence
-kind j block pine tree
-kind n block snow pile
-kind k sit fallen tree
+area A Summit
+area B Car Park
+area C Piste
+area D Chalet
+area E Sun Terrace
+area F Rental Hut
+area G Pine Forest
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
+kind u block long table
 kind t sit corner sofa
 kind r sit round rug
+kind a sit armchair
+kind p block ski rack
+kind j block pine tree
+kind n block snow pile
 grid Ski_Slope 8 8
-F.. F.. D.. Dp2 Dp2 D.. Fk4 Fj.
-F.. F.. D.. D.. D.. F.. Fk4 Fn.
-F.. F.. F.. F.. Fj. F.. Fk4 F..
-Fn. F.. F.. F.. E.. As. A.. A..
-E.. E.. Ed3 Ed3 Ed3 A.. C.. C..
-G.. E.. E.. E.. E.. C.. C.. C..
-G.. Gt5 Gr. G.. G.. C.. Cp1 Cp1
-Gt5 Gt5 G.. G.. G.. Bm. B.. B..
-open Ski_Slope 1 4 N window
-open Ski_Slope 1 6 S window
-open Ski_Slope 2 3 W window
-open Ski_Slope 6 1 W window
-open Ski_Slope 8 1 S window
-open Ski_Slope 8 4 S window
-open Ski_Slope 6 3 S door closed
-open Ski_Slope 8 6 W door
-person F Frosty m
-person V Vixen f hat,glasses
-person P Pebble f
-person N Noel m glasses
-person S Santa m scarf
-person M Mrs_Claus f hat
-person T Tinsel m glasses
+Al. C.. C.. C.. C.. C.. B.. B..
+Ai. C3. Ci. C3. Ci. C3. Bi. B..
+A.. A.. G.. G.. Gj. D.. F.. Fp4
+A.. A.. Gn. G.. G.. Dr. F.. Fp4
+E.. G.. Gn. G.. D.. Dt2 D.. D..
+E.. Ep3 G.. D.. D.. Dt2 Dt2 D..
+E.. Ep3 G.. D.. Da. Du1 D.. D..
+E.. E.. Gj. D.. D.. Du1 D.. D..
+open Ski_Slope 5 8 E window
+open Ski_Slope 7 8 E window
+open Ski_Slope 8 5 S window
+open Ski_Slope 3 7 N window
+open Ski_Slope 5 8 N door
+open Ski_Slope 5 5 N door closed
+person B Blitzen m hat
+person C Comet m glasses,scarf
+person T Tinsel m glasses,scarf
+person V Vixen f scarf
+person J Juniper f glasses
+person G Ginger m glasses,scarf
+person D Dasher m glasses,scarf
 silent ? Wreath m
-barred animals V D G off s t
-barred outdoors F D G
-clue F dist M 10
-clue F is not border
-clue V is line row t
-clue V is sees p
-clue P is in B|G
-clue N dir P 0 1
-clue S is line col j
-clue M is in B|C
-clue T is line col t
-clue T is in A|E
-extra F is row 3
-extra P is not sees m
-extra P is not sees r
-extra N is in D|G
-extra N is line row k
-extra S is in E
-extra M is in A|B
-extra T is sees d
-solution F=1:3:3 V=1:7:6 P=1:6:1 N=1:2:4 S=1:4:5 M=1:8:8 T=1:5:2 ?=1:1:7
+barred animals BCVD D F off 3 t a
+clue B is not sees n
+clue B offset J -2 *
+clue C is in B|E
+clue T others glasses 1
+clue V dist T 6
+clue V is row 4
+clue J is areacorner
+clue G is beside 3
+clue D dist G 11
+extra B is sees i
+extra C is col 8
+extra T is row 7
+extra T is not sees j
+extra V is not sees i
+extra J is in A|D
+extra J is not sees r
+extra D is in E|F
+solution B=1:3:1 C=1:2:8 T=1:7:7 V=1:4:4 J=1:5:5 G=1:1:6 D=1:8:2 ?=1:6:3
 ''',
   '''
 case christmas-expert-036
@@ -42147,68 +42040,69 @@ solution P=1:4:5 M=1:3:4 S=1:7:1 F=1:2:2 G=1:6:8 C=1:1:6 J=1:5:7 ?=1:8:3
 case christmas-expert-047
 setting ski
 lost present
-area A Ski Lift
-area B Slope
-area C Pine Forest
+area A Summit
+area B Car Park
+area C Piste
 area D Rental Hut
-area E Sun Terrace
+area E Pine Forest
 area F Chalet
-area G Summit
-kind m block ski lift
-kind b sit garden bench
-kind h block barrier
-kind j block pine tree
+area G Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
+kind l block lantern
 kind p block ski rack
 kind 2 block reading lamp
-kind y sit corner bench
-kind e block small table
-kind r sit round rug
-kind q sit long bench
+kind j block pine tree
+kind a sit armchair
+kind o sit stool
 grid Ski_Slope 8 8
-D.. D.. D.. F.. F.. F.. F.. B..
-D.. D2. D.. A.. F.. F.. Fe. Bh1
-D.. D.. D.. A.. F.. B.. B.. Bh1
-Dp2 Dp2 D.. A.. Fr. F.. B.. Bh1
-A.. A.. A.. Ab. Ey3 E.. B.. B..
-A.. A.. Ab. Am. Ey3 Ey3 G.. G..
-Cj. C.. E.. E.. E.. G.. G.. G..
-C.. C.. E.. Gq4 Gq4 Gq4 G.. G..
-open Ski_Slope 1 1 W window
-open Ski_Slope 1 3 N window
-open Ski_Slope 2 1 W window
-open Ski_Slope 1 4 S window
-open Ski_Slope 1 5 N window
-open Ski_Slope 1 6 N window
-open Ski_Slope 5 2 N door closed
-open Ski_Slope 5 5 N door closed
-person C Comet m hat
-person N Noel m hat
+B.. B.. B.. B.. Bl. B.. A.. A..
+B.. B.. Bp1 Bp1 B.. B.. A.. A..
+B.. B.. Bl. B.. B.. Bn. A.. An.
+Bn. B.. C.. C.. C.. C.. C.. An.
+B.. Bi. C3. Ci. C3. Ci. C3. Ai.
+Fa. F.. Fa. D.. D.. Ej. E.. A..
+F.. D.. D.. D.. D.. D2. E.. A..
+F.. D.. D.. Dp2 Dp2 G.. G.. Go.
+open Ski_Slope 6 5 N window
+open Ski_Slope 6 5 E window
+open Ski_Slope 8 5 S window
+open Ski_Slope 6 2 N window
+open Ski_Slope 8 1 W window
+open Ski_Slope 5 1 S door
+open Ski_Slope 5 3 S door closed
+open Ski_Slope 7 2 N door
+person P Pebble f
+person F Frosty m glasses
+person T Tinsel m hat,glasses
 person D Dasher m hat,glasses
-person S Santa m hat
-person B Blitzen m glasses
-person V Vixen f glasses
-person M Mrs_Claus f glasses
+person J Juniper f
+person S Santa m hat,scarf
+person V Vixen f hat,scarf
 silent ? Present m
-barred animals CDBV D F off b y q
-clue C dir N 1 0
-clue N is col 2
-clue D dist C 3
-clue D is line col h
-clue S is not sees y
-clue B is in C|D
-clue V is areacorner
-clue M alonewith N
-clue M is row 3
-clue * more F B
-extra C is in C|E
-extra C is line col y
-extra N is in D|F
-extra D is in A|G
-extra S is in F|G
-extra B is sees j
-extra V is in A|F
-extra M is in A|D
-solution C=1:5:6 N=1:1:2 D=1:6:8 S=1:4:5 B=1:8:1 V=1:2:4 M=1:3:3 ?=1:7:7
+barred animals DV D F off 3 a o
+barred outdoors F D F
+clue P is sees i
+clue F is not beside l
+clue T dir P 0 1
+clue T is line row a
+clue D dir F 1 1
+clue D is beside n
+clue J is sees a
+clue J others hat 1
+clue S dir T 0 1
+clue S is line col p
+clue V is col 8
+extra P is in B|D
+extra P is not sees l
+extra F is sees l
+extra T is sees p
+extra D is line col i
+extra J is sees n
+extra S is not sees j
+extra V is not sees n
+solution P=1:8:2 F=1:1:3 T=1:6:4 D=1:2:6 J=1:5:1 S=1:4:5 V=1:7:8 ?=1:3:7
 ''',
   '''
 case christmas-expert-048
@@ -42995,64 +42889,70 @@ case christmas-expert-059
 setting ski
 lost mitten
 area A Summit
-area B Pine Forest
-area C Rental Hut
-area D Slope
-area E Chalet
-area F Sun Terrace
-area G Ski Lift
-kind n block snow pile
-kind 1 block big rock
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Rental Hut
+area F Chalet
+area G Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
 kind j block pine tree
 kind p block ski rack
-kind k sit fallen tree
-kind s sit sledge
+kind c block crate
+kind v sit long rug
 kind f block fireplace
-kind l block lantern
-kind m block ski lift
+kind e block small table
+kind o sit stool
 grid Ski_Slope 8 8
-Gm. G.. D.. D.. Dk3 Dk3 Dk3 D..
-G.. D.. D.. D.. D.. Ds. D.. D..
-G.. Dj. D.. Ds. D.. D.. A.. A..
-C.. Cp2 C.. A.. An. A.. A.. A..
-C.. Cp2 C.. A.. A.. A.. A.. A..
-Fp4 C.. C.. A.. A.. A11 An. E..
-Fp4 F.. F.. F.. A.. A11 E.. Ef.
-F.. Fl. F.. F.. B.. B.. B.. Bj.
-open Ski_Slope 4 1 W window
-open Ski_Slope 4 3 N window
-open Ski_Slope 6 2 W window
-open Ski_Slope 7 7 N window
-open Ski_Slope 7 7 S window
-person G Ginger m
-person J Juniper f hat
-person B Blitzen m glasses
-person D Dasher m hat,glasses
+A.. A.. Ai. A.. Fv2 Fv2 Fv2 F..
+Dj. D.. C3. C.. F.. Fe. Fe. F..
+Dj. D.. Ci. C.. F.. F.. F.. F..
+D.. D.. C3. C.. F.. F.. Ff. F..
+D.. D.. Ci. C.. F.. F.. F.. Go.
+B.. B.. C3. C.. F.. E.. E.. G..
+B.. B.. Bi. E.. Ep1 E.. E.. E..
+B.. B.. Bb. E.. Ep1 Ec. E.. E..
+open Ski_Slope 7 4 N window
+open Ski_Slope 8 4 S window
+open Ski_Slope 8 8 S window
+open Ski_Slope 1 6 N window
+open Ski_Slope 3 5 W window
+open Ski_Slope 5 5 W window
+open Ski_Slope 4 4 E door
+open Ski_Slope 7 5 N door
+open Ski_Slope 6 7 E door
+open Ski_Slope 8 3 E door closed
+person F Frosty m hat
+person M Mrs_Claus f glasses,scarf
+person C Comet m hat,glasses
 person V Vixen f scarf
-person F Frosty m
-person M Mrs_Claus f scarf
+person J Juniper f glasses
+person G Ginger m hat,scarf
+person S Santa m scarf
 silent ? Mitten m
-barred animals BDV C E off s
-barred outdoors F C E
-clue G is line col p
-clue J offset V 3 3
-clue B is in G
-clue D is border
-clue V is in B|D
-clue F offset G -2 *
-clue F only on s
-clue M alonewith J
-extra G is col 1
-extra G is in C|D
-extra J is row 6
-extra J is line col j
-extra B is areacorner
-extra D is not sees n
-extra D is not sees m
-extra V is col 5
-extra M is in A|E
-extra M is in E|G
-solution G=1:4:1 J=1:6:8 B=1:1:2 D=1:8:4 V=1:3:5 F=1:2:6 M=1:7:7 ?=1:5:3
+barred animals CV E F off 3 b o
+barred outdoors F E F
+clue F is front door
+clue M with J
+clue M is areacorner
+clue C is in A|B
+clue V is not in B
+clue J is sees p
+clue J others scarf 1
+clue J is row 3
+clue G dist J 4
+clue G offset S -3 *
+clue S notwith J
+extra F is not sees 3
+extra M is line col f
+extra C is in A|D
+extra V is line row 3
+extra G is in B|D
+extra S is in E|F
+extra S is line row p
+solution F=1:8:3 M=1:5:7 C=1:1:1 V=1:2:4 J=1:3:5 G=1:4:2 S=1:7:8 ?=1:6:6
 ''',
   '''
 case christmas-expert-060
@@ -43851,69 +43751,71 @@ solution F=1:9:8 T=1:6:2 N=1:8:5 B=1:7:7 D=1:5:9 M=1:4:6 G=1:1:1 S=1:3:3 ?=1:2:4
 case christmas-expert-071
 setting ski
 lost wreath
-area A Ski Lift
-area B Sun Terrace
-area C Summit
-area D Slope
-area E Chalet
-area F Pine Forest
-area G Rental Hut
-kind m block ski lift
+area A Summit
+area B Car Park
+area C Piste
+area D Chalet
+area E Rental Hut
+area F Sun Terrace
+area G Pine Forest
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
+kind v sit long rug
+kind f block fireplace
 kind p block ski rack
 kind o sit stool
-kind 1 block big rock
-kind b sit garden bench
-kind h block barrier
+kind l block lantern
+kind e block small table
 kind j block pine tree
-kind a sit armchair
-kind c block crate
-kind w block service desk
-kind 2 block reading lamp
 grid Ski_Slope 9 9
-D.. D.. Am. A.. B.. B.. Bo. B.. B..
-D.. D.. Ap1 Ap1 A.. B.. G.. G2. Bp2
-Dj. Dh4 A.. A.. A.. G.. G.. B.. Bp2
-D.. Dh4 D.. D.. G.. G.. G.. G.. G..
-C.. Dh4 D.. G.. G.. Gp5 Gp5 G.. Gc.
-C.. C.. Cb. G.. G.. G.. G.. G2. G..
-C13 C.. F.. F.. F.. G.. Gw6 G.. G..
-C13 E.. Fj. Fj. F.. G.. Gw6 G.. G..
-C.. Ea. F.. F.. F.. F.. F.. G.. G..
-open Ski_Slope 8 2 E window
-open Ski_Slope 9 2 W window
-open Ski_Slope 2 7 W window
-open Ski_Slope 2 8 E window
-open Ski_Slope 6 4 S window
-open Ski_Slope 3 5 E door
-open Ski_Slope 6 3 E door
-person C Comet m hat
-person T Tinsel m
-person D Dasher m
-person N Noel m glasses
+An. Ai. A.. A.. A.. A.. A.. G.. F..
+C.. C3. A.. Df. D.. D.. D.. G.. F..
+C.. Ci. D.. D.. D.. D.. G.. G.. Fe.
+C.. C3. D.. D.. D.. G.. Gj. G.. Fo.
+C.. Ci. D.. D.. D.. E.. Gj. F.. F..
+C.. C3. Dv1 D.. E.. E.. F.. Fe. F..
+C.. Ci. Dv1 D.. E.. Ep2 F.. Fo. Fl.
+C.. C3. Dv1 D.. E.. Ep2 Eo. E.. Fl.
+B.. Bi. B.. E.. E.. E.. E.. E.. F..
+open Ski_Slope 2 4 N window
+open Ski_Slope 2 7 E window
+open Ski_Slope 3 6 E window
+open Ski_Slope 7 6 E window
+open Ski_Slope 8 8 E window
+open Ski_Slope 9 4 W window
+open Ski_Slope 8 4 E door
+open Ski_Slope 5 6 N door closed
+person N Noel m
+person D Dasher m hat,glasses
+person V Vixen f
 person F Frosty m
-person S Santa m hat,scarf
-person V Vixen f hat
-person M Mrs_Claus f
+person C Comet m glasses,scarf
+person T Tinsel m
+person J Juniper f scarf
+person B Blitzen m hat
 silent ? Wreath m
-barred animals CDV E G off o b a
-barred outdoors F E G
-clue C alone
-clue T is beside a
-clue D dist F 9
-clue D is in A|C
-clue N dir D -1 1
-clue F dist T 7
-clue S is line row 1
-clue V is not areacorner
-clue M is sees b
-clue M is col 6
-extra C only beside h
-extra N is line col w
-extra F is line col p
-extra F is in A|E
-extra S is sees c
-extra V is beside o
-solution C=1:5:3 T=1:8:2 D=1:9:1 N=1:4:7 F=1:3:4 S=1:7:9 V=1:1:8 M=1:6:6 ?=1:2:5
+barred animals DVCB D E off 3 o
+barred outdoors F D E
+clue N offset F * 3
+clue N with T
+clue D only beside o
+clue V is line row j
+clue V is sees i
+clue F is line row l
+clue C is beside i
+clue T notwith D
+clue J is in C|D
+clue J is areacorner
+clue B is sees e
+extra N is not sees f
+extra F is in A|C
+extra C is line col v
+extra T is not sees p
+extra T is not sees j
+extra J is front window
+extra B is line col e
+solution N=1:6:5 D=1:7:7 V=1:5:1 F=1:8:2 C=1:1:3 T=1:9:8 J=1:3:6 B=1:2:9 ?=1:4:4
 ''',
   '''
 case christmas-expert-072
@@ -44776,74 +44678,72 @@ case christmas-expert-083
 setting ski
 lost present
 area A Summit
-area B Pine Forest
-area C Rental Hut
-area D Ski Lift
-area E Slope
-area F Chalet
-area G Sun Terrace
-kind d block fence
-kind j block pine tree
+area B Car Park
+area C Piste
+area D Rental Hut
+area E Sun Terrace
+area F Pine Forest
+area G Chalet
+kind i block pylon
+kind 3 sit ski chair
+kind 0 block small rock
 kind n block snow pile
 kind p block ski rack
-kind o sit stool
-kind m block ski lift
-kind f block fireplace
-kind r sit round rug
-kind v sit long rug
 kind y sit corner bench
+kind j block pine tree
+kind t sit corner sofa
+kind a sit armchair
+kind f block fireplace
+kind e block small table
 grid Ski_Slope 9 9
-A.. A.. Ad1 Ad1 Ad1 F.. F.. F.. F..
-A.. A.. A.. Bn. F.. F.. Fv4 Fv4 Fv4
-A.. A.. B.. B.. F.. F.. F.. Fr. Fr.
-B.. B.. Bj. B.. F.. Gy5 F.. F.. Ff.
-C.. Co. Bj. Bn. B.. Gy5 Gy5 D.. D..
-Cp2 Cp2 C.. C.. B.. G.. G.. D.. D..
-C.. C.. E.. C.. C.. G.. G.. Dp3 D..
-C.. C.. E.. C.. G.. G.. G.. Dp3 D..
-E.. En. En. C.. G.. G.. G.. D.. Dm.
-open Ski_Slope 5 1 W window
-open Ski_Slope 5 2 N window
-open Ski_Slope 6 4 N window
-open Ski_Slope 1 6 N window
-open Ski_Slope 1 8 N window
-open Ski_Slope 4 9 E window
-open Ski_Slope 3 6 S door
-open Ski_Slope 5 8 N door closed
-open Ski_Slope 8 4 E door
-person N Noel m hat,glasses
-person S Santa m scarf
-person F Frosty m hat
-person G Ginger m hat,glasses
-person D Dasher m
-person T Tinsel m
+E.. E.. E.. E.. A.. A0. A.. A.. Ai.
+E.. E.. G.. G.. G.. G.. A.. C.. C3.
+E.. E.. Ga. G.. G.. G.. G.. C.. Ci.
+E.. E.. Gt3 Gt3 G.. G.. G.. C.. C3.
+Ey2 Ey2 Gt3 Ge. G.. G.. Gf. C.. Ci.
+Ey2 F.. F.. G.. G.. G.. Ga. C.. C3.
+Fj. F.. F.. F.. Fj. B.. B.. C.. Ci.
+D.. Dp1 D.. D.. Bn. B.. B.. C.. C3.
+D.. Dp1 D.. B.. B.. B.. Bn. B.. Bi.
+open Ski_Slope 8 1 W window
+open Ski_Slope 8 2 N window
+open Ski_Slope 9 1 S window
+open Ski_Slope 2 3 W window
+open Ski_Slope 4 3 W window
+open Ski_Slope 6 7 S window
+open Ski_Slope 4 8 W door
+open Ski_Slope 7 5 N door closed
 person J Juniper f hat,glasses
-person B Blitzen m hat,scarf
+person V Vixen f hat,scarf
+person P Pebble f glasses
+person S Santa m hat
+person N Noel m hat
+person B Blitzen m hat
+person C Comet m hat,scarf
+person D Dasher m hat,glasses
 silent ? Present m
-barred animals DB C F off o y
-barred outdoors F C F
-clue N is in A|B
-clue S is row 8
-clue F is sees p
-clue G is not sees r
-clue D is not in A
-clue T is line col p
-clue T only beside n
-clue J alonewith G
-clue J is front door
-clue B is line col v
-clue * count 1 on y
-extra N only beside d
-extra S is in C|G
-extra S is line col n
-extra F is beside p
-extra G is not sees d
-extra G is row 2
-extra D is not sees p
-extra J is not sees y
-extra B is line row p
-extra B is sees y
-solution N=1:1:2 S=1:8:4 F=1:7:9 G=1:2:5 D=1:3:3 T=1:9:1 J=1:4:8 B=1:6:7 ?=1:5:6
+barred animals VBCD D G off 3 y t a
+clue J dir D -1 0
+clue J is in B|G
+clue J is line col t
+clue V offset D -2 -3
+clue P is sees 3
+clue S is in C|D
+clue N is col 1
+clue B dir N 1 0
+clue B is in C|F
+clue B is not sees i
+clue C is sees y
+clue D is not on y
+extra V is not sees t
+extra P is in A|G
+extra P is not sees e
+extra S is line col i
+extra N is on y
+extra C is row 1
+extra D is line row i
+extra D is not sees y
+solution J=1:3:4 V=1:7:3 P=1:4:5 S=1:2:9 N=1:5:1 B=1:6:8 C=1:1:2 D=1:9:6 ?=1:8:7
 ''',
   '''
 case christmas-expert-084
@@ -45694,71 +45594,71 @@ solution M=1:4:5 G=1:2:4 B=1:3:2 T=1:9:9 F=1:6:6 P=1:7:7 S=1:8:3 N=1:1:1 ?=1:5:8
 case christmas-expert-095
 setting ski
 lost mitten
-area A Pine Forest
-area B Ski Lift
-area C Chalet
-area D Sun Terrace
-area E Summit
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Chalet
 area F Rental Hut
-area G Slope
-kind j block pine tree
-kind m block ski lift
-kind h block barrier
-kind n block snow pile
-kind e block small table
+area G Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
 kind p block ski rack
 kind l block lantern
-kind 1 block big rock
+kind j block pine tree
+kind u block long table
+kind o sit stool
+kind 2 block reading lamp
 grid Ski_Slope 9 9
-D.. D.. D.. D.. B.. Bm. F.. F.. F..
-D.. D.. D.. Dp2 B.. B.. B.. B.. Fp5
-Dl. Dp3 D.. Dp2 B.. B.. B.. B.. Fp5
-D.. Dp3 D.. D.. D.. B.. Bh1 C.. Ce.
-E.. D.. D.. D.. D.. B.. Bh1 C.. C..
-E.. D.. El. D.. Dl. Bn. Bh1 G.. G..
-E.. E.. E.. E.. E14 B.. G.. G.. G..
-A.. Aj. E.. E.. E14 El. Gj. Gj. G..
-A.. A.. A.. E.. E.. Gn. G.. G.. G..
-open Ski_Slope 4 8 W window
-open Ski_Slope 5 8 S window
-open Ski_Slope 1 7 N window
-open Ski_Slope 1 9 N window
-open Ski_Slope 2 9 W window
-person J Juniper f hat
-person C Comet m glasses
-person M Mrs_Claus f hat,glasses
-person G Ginger m scarf
-person D Dasher m hat,scarf
-person P Pebble f hat
+E.. E.. A.. Ai. A.. F.. F.. D.. D..
+E.. Eu2 Eu2 C3. C.. F.. Fp4 Dj. D..
+G.. E.. E.. Ci. C.. F.. Fp4 F.. F..
+G.. G.. G.. C3. C.. Fp3 F.. Fo. F..
+G.. Go. G.. Ci. C.. Fp3 F.. F.. F2.
+G.. G.. Gl. C3. C.. B.. F.. F.. Fo.
+G.. B.. B.. Ci. C.. B.. B.. B.. F..
+Gl. B.. B.. C3. C.. B.. Bl. Bp1 Bp1
+B.. B.. B.. Bi. B.. Bl. B.. B.. B..
+open Ski_Slope 1 2 N window
+open Ski_Slope 2 3 N window
+open Ski_Slope 2 3 E window
+open Ski_Slope 2 7 E window
+open Ski_Slope 4 6 W window
+open Ski_Slope 7 9 S window
+open Ski_Slope 1 5 E door closed
+person M Mrs_Claus f hat
+person F Frosty m scarf
 person V Vixen f hat
-person F Frosty m hat,scarf
+person S Santa m hat
+person C Comet m
+person G Ginger m hat
+person B Blitzen m
+person P Pebble f
 silent ? Mitten m
-barred animals CDV C F
-barred outdoors F C F
-clue J dir M 1 0
-clue J is beside n
-clue C others f 2
-clue C is col 1
-clue M is in C|G
-clue G is not in E
-clue G is not sees j
-clue G is border
-clue D is line col h
-clue P dir D -1 0
-clue V offset F * 2
-clue V others any 3
-clue V is line row p
-clue F others glasses 1
-extra J is in B|D
-extra C is in D|E
-extra M is in C
-extra M is sees j
-extra D is in G
-extra P is not sees h
-extra P is line col l
-extra F is not border
-extra F is in D|F
-solution J=1:7:6 C=1:2:1 M=1:5:8 G=1:1:5 D=1:9:7 P=1:3:3 V=1:4:4 F=1:6:2 ?=1:8:9
+barred animals VCB E F off 3 o
+barred outdoors F E F
+clue M is not sees i
+clue F dist S 3
+clue V is in B|E
+clue V is line col u
+clue S offset C -2 3
+clue C is beside l
+clue G others hat 2
+clue G is sees o
+clue G is sees p
+clue B others f 0
+clue P offset M 1 *
+clue P is in A|E
+extra M is not sees 2
+extra M is not sees l
+extra F is on 3
+extra S is in F|G
+extra S is beside p
+extra C is line row o
+extra B is not sees p
+extra B is in C
+extra P is in C|E
+solution M=1:1:7 F=1:4:4 V=1:8:2 S=1:3:6 C=1:5:3 G=1:7:9 B=1:6:5 P=1:2:1 ?=1:9:8
 ''',
   '''
 case christmas-expert-096
@@ -46621,73 +46521,72 @@ solution T=1:3:4 B=1:4:3 D=1:6:7 P=1:1:9 S=1:2:6 G=1:7:5 C=1:5:1 N=1:8:2 ?=1:9:8
 case christmas-expert-107
 setting ski
 lost stocking
-area A Chalet
-area B Sun Terrace
-area C Pine Forest
-area D Rental Hut
-area E Slope
-area F Summit
-area G Ski Lift
-kind u block long table
-kind o sit stool
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Chalet
+area F Sun Terrace
+area G Rental Hut
+kind i block pylon
+kind 3 sit ski chair
 kind j block pine tree
+kind r sit round rug
+kind f block fireplace
 kind p block ski rack
-kind c block crate
-kind k sit fallen tree
-kind q sit long bench
-kind 0 block small rock
-kind 1 block big rock
-kind n block snow pile
-kind m block ski lift
+kind e block small table
+kind o sit stool
+kind l block lantern
+kind w block service desk
 grid Ski_Slope 9 9
-E.. A.. A.. A.. C.. Cj. F.. F15 F15
-E.. Au1 Au1 A.. C.. C.. F.. F.. F..
-E.. E.. E.. E.. C.. C.. F.. F.. F..
-E.. E.. Ek3 E.. Cj. F.. F.. F.. F..
-B.. E.. Ek3 E.. F.. F.. F.. F.. F..
-Bo. E.. Ek3 D.. F.. Fq4 Fq4 Fq4 F..
-G.. Gm. G.. Dc. D.. F.. F.. F16 F..
-D.. D.. Do. Dp2 D.. D.. F.. F16 F..
-D.. D.. D.. Dp2 D.. Do. F.. F0. Fn.
-open Ski_Slope 1 3 N window
-open Ski_Slope 2 2 S window
-open Ski_Slope 2 3 S window
-open Ski_Slope 7 5 N window
-open Ski_Slope 8 1 W window
-open Ski_Slope 9 1 S window
-open Ski_Slope 2 2 W door
-open Ski_Slope 6 4 W door
-open Ski_Slope 8 3 N door closed
-person C Comet m hat
+G.. Gp3 G.. G.. G.. Ai. A.. A.. D..
+G.. Gp3 Gw4 Gw4 C.. C3. D.. D.. D..
+G.. G.. G.. G.. C.. Ci. D.. Dj. D..
+G.. G.. G.. F.. C.. C3. Er. D.. D..
+F.. F.. Fp1 F.. C.. Ci. E.. D.. D..
+Fp2 Fl. Fp1 F.. C.. C3. E.. D.. Dj.
+Fp2 F.. F.. F.. C.. Ci. E.. E.. Er.
+F.. F.. Fo. F.. C.. C3. E.. Ef. E..
+F.. F.. Fe. F.. B.. Bi. E.. E.. E..
+open Ski_Slope 5 7 W window
+open Ski_Slope 8 7 W window
+open Ski_Slope 9 9 S window
+open Ski_Slope 1 1 W window
+open Ski_Slope 2 1 W window
+open Ski_Slope 3 4 E window
+open Ski_Slope 1 6 W door
+open Ski_Slope 5 3 N door
+person G Ginger m glasses
+person C Comet m hat,glasses
+person J Juniper f hat,scarf
 person B Blitzen m
-person P Pebble f
-person D Dasher m hat
+person M Mrs_Claus f hat,glasses
+person N Noel m hat,glasses
+person S Santa m scarf
 person F Frosty m
-person T Tinsel m hat
-person V Vixen f glasses,scarf
-person G Ginger m hat,scarf
 silent ? Stocking m
-barred animals CBDV A D off o q
-barred outdoors F A D
-clue C is line col n
-clue B dir G 1 -1
-clue B others any 3
-clue P diag F
-clue P is line col m
-clue D is in C|G
-clue F with G
-clue T is on k
-clue V is not sees k
-clue G offset F -2 3
-extra C is beside 1
-extra B is in C|F
-extra P is in B|D
-extra D is line row u
-extra F is line row k
-extra F is areacorner
-extra V is in B|E
-extra G is in D|F
-solution C=1:7:9 B=1:9:7 P=1:8:2 D=1:2:6 F=1:5:5 T=1:4:3 V=1:1:1 G=1:3:8 ?=1:6:4
+barred animals CB E G off 3 o
+barred outdoors F E G
+clue G is not sees w
+clue C others scarf 1
+clue C is line row w
+clue J is not in B
+clue B is beside e
+clue M dir G 1 -1
+clue N is line row l
+clue N is in E|F
+clue S offset G 3 *
+clue S is line col l
+clue F is sees f
+clue * group scarf not border
+extra G is in E|G
+extra C is in D|G
+extra J is not border
+extra J is line row i
+extra M is not sees o
+extra M is col 1
+extra S is not sees l
+solution G=1:1:5 C=1:2:9 J=1:5:8 B=1:9:4 M=1:3:1 N=1:6:7 S=1:4:2 F=1:8:6 ?=1:7:3
 ''',
   '''
 case christmas-expert-108
@@ -47446,55 +47345,51 @@ case christmas-expert-119
 setting ski
 lost toy_drum
 rule liar
-area A Ski Lift
-area B Chalet
-area C Slope
-area D Sun Terrace
+area A Summit
+area B Car Park
+area C Piste
+area D Rental Hut
 area E Pine Forest
-area F Rental Hut
-kind m block ski lift
-kind u block long table
-kind v sit long rug
-kind f block fireplace
-kind r sit round rug
-kind s sit sledge
+area F Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind b sit garden bench
 kind p block ski rack
+kind w block service desk
+kind c block crate
 kind j block pine tree
+kind l block lantern
 grid Ski_Slope 7 7
-A.. Am. A.. A.. Bu1 B.. Br.
-A.. A.. A.. B.. Bu1 B.. B..
-E.. D.. D.. Bv2 B.. B.. B..
-E.. Dp3 Dp3 Bv2 B.. B.. B..
-Ej. B.. B.. Bv2 B.. B.. Bf.
-C.. C.. Cs. B.. B.. F.. B..
-C.. C.. F.. F.. F.. Fp4 Fp4
-open Ski_Slope 1 5 N window
-open Ski_Slope 3 4 W window
-open Ski_Slope 6 4 W window
-open Ski_Slope 7 3 S window
-open Ski_Slope 7 4 S window
-open Ski_Slope 2 3 E door
-open Ski_Slope 5 2 N door
-open Ski_Slope 5 2 W door
-open Ski_Slope 6 4 S door
-open Ski_Slope 6 3 S door closed
-person B Blitzen m
-person M Mrs_Claus f
-person F Frosty m
+A.. A.. E.. Ej. E.. B.. B..
+Ai. C3. Ci. C3. Ci. C3. Bi.
+A.. A.. F.. F.. F.. F.. B..
+Ab. F.. F.. Fl. F.. Fl. F..
+A.. D.. D.. D.. D.. F.. F..
+D.. Dc. Dw2 Dw2 D.. Dp1 Dp1
+D.. D.. D.. D.. Dc. D.. D..
+open Ski_Slope 5 3 N window
+open Ski_Slope 6 6 N window
+open Ski_Slope 6 7 E window
+person C Comet m
 person S Santa m
-person P Pebble f
-person V Vixen f
+person G Ginger m
+person F Frosty m
+person B Blitzen m
+person T Tinsel m
 silent ? Toy_drum m
-barred animals BV B F off s
-barred outdoors F B F
-clue B is in C
-clue M is sees p
-clue M is sees j
-clue F offset B 1 2
-clue S is line col u
-clue P offset V 3 3
-clue V is line row r
-solution B=1:2:1 M=1:5:2 F=1:3:3 S=1:7:5 P=1:4:7 V=1:1:4 ?=1:6:6
+barred animals CB D off 3 b
+barred outdoors F D
+clue C dir B 0 1
+clue C is not border
+clue S is in B
+clue S dir T 1 0
+clue S others any 1
+clue G alone
+clue F is line col j
+clue B is beside j
+clue T is in D|E
+clue * count 1 on b
+solution C=1:3:6 S=1:7:2 G=1:4:1 F=1:2:4 B=1:1:3 T=1:6:5 ?=1:5:7
 ''',
   '''
 case christmas-expert-120
@@ -48136,50 +48031,49 @@ case christmas-expert-131
 setting ski
 lost mitten
 rule liar
-area A Chalet
-area B Pine Forest
-area C Sun Terrace
-area D Ski Lift
-area E Summit
-area F Slope
-kind f block fireplace
+area A Summit
+area B Car Park
+area C Piste
+area D Chalet
+area E Pine Forest
+area F Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind e block small table
+kind a sit armchair
 kind j block pine tree
-kind p block ski rack
+kind g sit log
 kind l block lantern
-kind m block ski lift
-kind b sit garden bench
-kind s sit sledge
+kind y sit corner bench
 grid Ski_Slope 7 7
-F.. F.. C.. C.. C.. C.. E..
-B.. Fs. C.. Cp1 C.. D.. El.
-B.. F.. F.. Cp1 D.. D.. D..
-Bj. B.. B.. C.. D.. Dm. D..
-Bj. B.. A.. Cl. D.. D.. Db.
-B.. B.. A.. Af. D.. D.. D..
-B.. A.. A.. A.. D.. D.. Db.
-open Ski_Slope 5 3 N window
-open Ski_Slope 5 3 W window
-open Ski_Slope 7 4 S window
-person C Comet m
-person G Ginger m
+Ai. C3. Ci. C3. Ci. C3. Bi.
+A.. A.. A.. Eg. Ej. B.. B..
+Da. E.. E.. E.. E.. E.. F..
+D.. De. Eg. E.. E.. E.. F..
+D.. D.. Fy1 Fy1 E.. Ej. F..
+D.. D.. D.. Fy1 F.. F.. Fl.
+D.. De. F.. Fl. F.. F.. F..
+open Ski_Slope 3 1 W window
+open Ski_Slope 4 2 N window
+open Ski_Slope 6 3 E window
+open Ski_Slope 3 1 E door
 person P Pebble f
-person B Blitzen m
-person T Tinsel m
+person M Mrs_Claus f
 person S Santa m
+person T Tinsel m
+person V Vixen f
+person G Ginger m
 silent ? Mitten m
-barred animals CB A off b s
-clue C is in B
-clue C is line row m
-clue C others m 2
-clue G dist C 4
-clue P only beside j
-clue B others any 1
-clue B is col 2
-clue T dir S 1 0
-clue T is line row l
-clue T only on b
-clue S is not areacorner
-solution C=1:4:5 G=1:7:6 P=1:3:1 B=1:6:2 T=1:5:7 S=1:1:4 ?=1:2:3
+barred animals V D off 3 a y
+clue P is beside i
+clue M is sees a
+clue S dir P 0 -1
+clue S is line col j
+clue T only on g
+clue T dir P -1 0
+clue V with M
+clue G is in A|C
+solution P=1:7:7 M=1:3:2 S=1:1:6 T=1:4:3 V=1:5:5 G=1:2:1 ?=1:6:4
 ''',
   '''
 case christmas-expert-132
@@ -48829,48 +48723,46 @@ case christmas-expert-143
 setting ski
 lost stocking
 rule liar
-area A Sun Terrace
-area B Rental Hut
-area C Chalet
-area D Summit
-area E Pine Forest
-area F Slope
-kind q sit long bench
-kind p block ski rack
-kind e block small table
-kind n block snow pile
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Chalet
+area F Pine Forest
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
+kind f block fireplace
 kind j block pine tree
-kind s sit sledge
+kind n block snow pile
 grid Ski_Slope 7 7
-F.. F.. Ce. C.. Fs. B.. B..
-F.. F.. F.. Fs. F.. F.. B..
-E.. Dn. F.. F.. Bp2 Bp2 B..
-Ej. D.. Fj. F.. B.. B.. B..
-E.. E.. Aq1 Aq1 Aq1 B.. B..
-En. E.. E.. A.. A.. A.. A..
-E.. E.. Ej. A.. A.. A.. A..
+A.. Ai. A.. A.. E.. E.. E..
+Dl. C3. F.. F.. E.. F.. Ef.
+D.. Ci. F.. F.. E.. F.. F..
+D.. C3. F.. Fn. Fn. F.. F..
+D.. Ci. F.. F.. F.. Fj. Fj.
+Dl. C3. Bl. B.. B.. B.. B..
+D.. Bi. B.. B.. Bl. B.. B..
+open Ski_Slope 1 5 N window
 open Ski_Slope 1 7 N window
-open Ski_Slope 2 7 W window
-open Ski_Slope 5 6 W window
-open Ski_Slope 1 3 S window
-open Ski_Slope 1 4 E window
-person P Pebble f
-person S Santa m
-person V Vixen f
-person D Dasher m
-person B Blitzen m
+open Ski_Slope 2 7 E window
+open Ski_Slope 2 5 E door
 person J Juniper f
+person V Vixen f
+person N Noel m
+person G Ginger m
+person B Blitzen m
+person D Dasher m
 silent ? Stocking m
-barred animals VDB B C off q s
-clue P is on s
-clue S offset P * 2
-clue S is not beside p
-clue V is in D
-clue V is line col q
-clue D offset V * 2
-clue B is beside j
-clue J alonewith V B
-solution P=1:2:4 S=1:1:6 V=1:6:3 D=1:7:5 B=1:3:1 J=1:5:2 ?=1:4:7
+barred animals VBD E off 3
+clue J is line col l
+clue V is in B
+clue V only beside n
+clue N offset V 2 -1
+clue G dist D 4
+clue B is sees n
+clue D is not areacorner
+solution J=1:2:5 V=1:5:4 N=1:7:3 G=1:6:2 B=1:4:7 D=1:3:1 ?=1:1:6
 ''',
   '''
 case christmas-expert-144
@@ -49510,54 +49402,53 @@ case christmas-expert-155
 setting ski
 lost toy_drum
 rule liar
-area A Chalet
-area B Rental Hut
-area C Sun Terrace
-area D Summit
-area E Ski Lift
-area F Slope
-kind u block long table
-kind p block ski rack
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Chalet
+area F Rental Hut
+kind i block pylon
+kind 3 sit ski chair
 kind q sit long bench
-kind l block lantern
-kind m block ski lift
-kind n block snow pile
-kind s sit sledge
+kind e block small table
+kind o sit stool
+kind u block long table
+kind a sit armchair
+kind r sit round rug
+kind p block ski rack
 grid Ski_Slope 7 7
-F.. F.. Au1 Au1 D.. D.. Dl.
-F.. F.. F.. A.. A.. A.. A..
-Fn. F.. F.. F.. A.. A.. A..
-C.. F.. F.. F.. F.. Fs. Fn.
-C.. C.. C.. F.. F.. E.. Em.
-C.. C.. C.. C.. E.. E.. B..
-Cq3 Cq3 Cq3 C.. Bp2 Bp2 B..
-open Ski_Slope 2 4 S window
-open Ski_Slope 2 7 E window
-open Ski_Slope 3 7 S window
-open Ski_Slope 6 7 N window
-open Ski_Slope 6 7 E window
-open Ski_Slope 6 7 W window
-open Ski_Slope 7 5 W door closed
-person C Comet m
-person D Dasher m
-person G Ginger m
-person S Santa m
+E.. E.. Ea. E.. E.. E.. E..
+E.. E.. Er. E.. E.. E.. E..
+B.. B.. E.. Eu2 Eu2 De. Do.
+B.. B.. E.. E.. E.. F.. F..
+B.. B.. E.. Ea. Fp3 Fp3 A..
+Bi. C3. Ci. C3. Ci. C3. Ai.
+Bq1 Bq1 Bq1 B.. A.. A.. A..
+open Ski_Slope 1 6 N window
+open Ski_Slope 1 7 N window
+open Ski_Slope 2 1 W window
+open Ski_Slope 4 7 E window
+open Ski_Slope 5 6 E window
 person B Blitzen m
+person S Santa m
 person F Frosty m
+person T Tinsel m
+person G Ginger m
+person V Vixen f
 silent ? Toy_drum m
-barred animals CDB A B off q s
-barred outdoors F A B
-clue C dir G 0 1
-clue D with F
-clue G others f 0
-clue S dir B 1 0
-clue S is not sees p
-clue B is col 2
-clue F is in C
-clue F is sees n
-clue F is front window
-clue * more A E
-solution C=1:1:6 D=1:4:3 G=1:2:5 S=1:6:7 B=1:5:2 F=1:3:4 ?=1:7:1
+barred animals BV E F off 3 q o a
+barred outdoors F E F
+clue B is col 5
+clue S only beside a
+clue F is in B
+clue F is line col q
+clue T with S
+clue T dir G -1 1
+clue T is not border
+clue G is beside r
+clue V is in B|C
+solution B=1:7:5 S=1:1:4 F=1:6:2 T=1:2:6 G=1:3:3 V=1:4:1 ?=1:5:7
 ''',
   '''
 case christmas-expert-156
@@ -50337,69 +50228,64 @@ case christmas-expert-167
 setting ski
 lost bell
 rule notouch
-area A Pine Forest
-area B Slope
-area C Ski Lift
+area A Summit
+area B Car Park
+area C Piste
 area D Sun Terrace
-area E Summit
-area F Rental Hut
-area G Chalet
-kind j block pine tree
-kind m block ski lift
-kind h block barrier
-kind n block snow pile
-kind e block small table
+area E Chalet
+area F Pine Forest
+area G Rental Hut
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
+kind b sit garden bench
 kind o sit stool
-kind d block fence
+kind f block fireplace
+kind j block pine tree
+kind z block log pile
 kind p block ski rack
-kind 2 block reading lamp
-kind v sit long rug
 grid Ski_Slope 8 8
-A.. Aj. A.. A.. A.. F.. B.. Bj.
-A.. Aj. C.. C.. Cm. F.. B.. B..
-D.. C.. C.. C.. C.. Fp3 F.. B..
-De. C.. C.. C.. Cn. Fp3 F2. F..
-Do. G.. Ch1 Ch1 Ch1 E.. F.. F..
-D.. G.. Gv4 E.. E.. E.. F.. F..
-G.. G.. Gv4 En. E.. Ed2 Ed2 Ed2
-G.. G.. Gv4 G.. E.. E.. E.. E..
-open Ski_Slope 3 6 W window
-open Ski_Slope 4 6 S window
-open Ski_Slope 4 6 W window
-open Ski_Slope 5 2 E window
-open Ski_Slope 7 1 W window
-open Ski_Slope 7 3 E window
-open Ski_Slope 4 2 S door
-person C Comet m
-person J Juniper f
-person N Noel m
+Ef. D.. D.. D.. B.. B.. B.. B..
+E.. D.. Do. D.. Bb. B.. B.. B..
+A.. A.. A.. A.. B.. Bl. Bl. B..
+Ai. C3. Ci. C3. Ci. C3. Bi. B..
+A.. C.. C.. C.. C.. C.. B.. B..
+F.. F.. Fz1 F.. F.. G.. G.. Go.
+F.. Fj. Fz1 F.. Fj. G.. G.. Gp2
+F.. F.. Fz1 F.. F.. G.. G.. Gp2
+open Ski_Slope 1 1 W window
+open Ski_Slope 2 1 W window
+open Ski_Slope 6 7 N window
+open Ski_Slope 6 8 N window
+open Ski_Slope 6 8 E window
 person F Frosty m
-person B Blitzen m
+person D Dasher m
 person P Pebble f
 person V Vixen f
+person T Tinsel m
+person M Mrs_Claus f
+person B Blitzen m
 silent ? Bell m
-barred animals CBV F G off o
-barred outdoors F F G
-clue C dir N -1 -1
-clue J is sees p
-clue J dist N 9
-clue N is not beside o
-clue F only beside j
-clue B others m 0
-clue B is in C|G
-clue P is not in F
-clue P is line row h
-clue V dir N -1 1
-extra C is line col e
-extra J is in D|F
-extra N is not sees j
-extra N is not sees e
-extra F is line row m
-extra B is beside h
-extra P is in D|G
-extra V is not sees d
-extra V is in B|E
-solution C=1:3:1 J=1:1:6 N=1:7:3 F=1:2:8 B=1:4:4 P=1:5:2 V=1:6:5 ?=1:8:7
+barred animals DVB E G off 3 b o
+barred outdoors F E G
+clue F is in D|E
+clue D only beside z
+clue P dir T -1 1
+clue P with V
+clue V is line col b
+clue T dir F 1 1
+clue M offset T 3 *
+clue B is col 3
+extra F is line row o
+extra D is not sees j
+extra P is not sees i
+extra V is in B
+extra T is in C|D
+extra T is in C|E
+extra M is beside p
+extra M is sees i
+extra B is in A|C
+solution F=1:2:2 D=1:8:4 P=1:3:8 V=1:1:5 T=1:4:6 M=1:7:7 B=1:5:3 ?=1:6:1
 ''',
   '''
 case christmas-expert-168
@@ -51212,65 +51098,67 @@ setting ski
 lost snow_globe
 rule notouch
 area A Summit
-area B Pine Forest
-area C Ski Lift
+area B Car Park
+area C Piste
 area D Rental Hut
-area E Sun Terrace
-area F Slope
-area G Chalet
-kind n block snow pile
-kind j block pine tree
-kind g sit log
-kind m block ski lift
+area E Pine Forest
+area F Chalet
+area G Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
 kind l block lantern
 kind p block ski rack
 kind c block crate
-kind s sit sledge
-kind v sit long rug
+kind j block pine tree
+kind z block log pile
+kind f block fireplace
 grid Ski_Slope 8 8
-C.. C.. C.. A.. F.. F.. Fs. F..
-Cl. C.. C.. An. A.. F.. F.. F..
-C.. C.. C.. A.. G.. F.. F.. F..
-Cm. C.. G.. G.. G.. G.. F.. F..
-C.. Gv2 Gv2 Gv2 G.. G.. Fs. D..
-Cl. B.. B.. Bj. D.. D.. D.. Dc.
-B.. Bg. B.. B.. D.. Dp1 E.. El.
-B.. Bj. B.. B.. B.. Dp1 D.. D..
-open Ski_Slope 6 7 N window
-open Ski_Slope 7 5 S window
-open Ski_Slope 8 6 W window
-open Ski_Slope 4 3 N window
-open Ski_Slope 4 6 N window
-open Ski_Slope 5 3 S window
-person P Pebble f
-person S Santa m
-person N Noel m
-person J Juniper f
-person M Mrs_Claus f
-person G Ginger m
+E.. E.. E.. E.. E.. E.. G.. G..
+E.. Ez2 Ez2 Ez2 Ej. E.. G.. Gp3
+E.. E.. E.. E.. E.. E.. F.. Gp3
+Ej. E.. E.. E.. E.. E.. Ff. B..
+A.. C.. C.. C.. C.. C.. B.. B..
+Ai. C3. Ci. C3. Ci. C3. Bi. B..
+D.. D.. D.. D.. Dc. B.. Bl. Bl.
+D.. D.. Dp1 Dp1 D.. B.. B.. B..
+open Ski_Slope 7 1 W window
+open Ski_Slope 7 3 N window
+open Ski_Slope 8 3 S window
+open Ski_Slope 3 7 W window
+open Ski_Slope 4 7 W window
+open Ski_Slope 3 7 N door closed
+open Ski_Slope 7 6 W door
+person V Vixen f
 person F Frosty m
+person P Pebble f
+person M Mrs_Claus f
+person J Juniper f
+person N Noel m
+person T Tinsel m
 silent ? Snow_globe m
-barred outdoors F D G
-clue P dir N -1 -1
-clue P is line col l
-clue S offset G * -1
-clue N is not beside n
-clue J is line col s
-clue J only beside s
-clue M offset S -1 3
-clue G is in G
-clue F is col 2
-clue * more G C
-extra P is in B|E
-extra S is in B|G
-extra S is in A|B
-extra N is in D
-extra M is line row s
-extra M is not border
-extra G is line col v
-extra F is not sees l
-extra F is in C|E
-solution P=1:7:1 S=1:6:3 N=1:8:8 J=1:2:7 M=1:5:6 G=1:4:4 F=1:3:2 ?=1:1:5
+barred animals V D F off 3
+barred outdoors F D F
+clue V dist N 5
+clue V is line col c
+clue F with N
+clue F is row 1
+clue P dir M 1 0
+clue M is on 3
+clue J is not sees 3
+clue N dist J 7
+clue T is line row f
+clue T notwith P
+extra V is in D|E
+extra F is beside z
+extra P is in B|C
+extra P is not sees i
+extra M is areacorner
+extra J is in D
+extra J is line row l
+extra N is not sees c
+extra N is line row p
+extra T is sees z
+solution V=1:3:5 F=1:1:4 P=1:8:7 M=1:6:6 J=1:7:3 N=1:2:1 T=1:4:2 ?=1:5:8
 ''',
   '''
 case christmas-expert-180
@@ -52075,71 +51963,64 @@ case christmas-expert-191
 setting ski
 lost toy_drum
 rule notouch
-area A Rental Hut
-area B Pine Forest
-area C Summit
-area D Ski Lift
-area E Chalet
-area F Sun Terrace
-area G Slope
+area A Summit
+area B Car Park
+area C Piste
+area D Rental Hut
+area E Pine Forest
+area F Chalet
+area G Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
+kind 0 block small rock
 kind p block ski rack
-kind c block crate
 kind j block pine tree
-kind k sit fallen tree
-kind g sit log
-kind n block snow pile
-kind m block ski lift
+kind d block fence
+kind f block fireplace
 kind a sit armchair
-kind e block small table
 kind o sit stool
-kind l block lantern
 grid Ski_Slope 8 8
-F.. F.. F.. F.. Fo. D.. D.. Dm.
-F.. F.. F.. F.. Fe. D.. Cn. C..
-B.. B.. F.. F.. F.. F.. C.. C..
-B.. B.. Bk2 E.. Ea. Fl. C.. C..
-B.. Bg. Bk2 Bj. B.. Gj. G.. G..
-B.. B.. Bk2 B.. B.. G.. G.. G..
-B.. B.. B.. A.. A.. Ac. Ap1 Gj.
-A.. A.. A.. A.. A.. A.. Ap1 A..
-open Ski_Slope 7 7 E window
-open Ski_Slope 8 1 S window
-open Ski_Slope 8 3 N window
+E.. E.. E.. A.. A.. A0. Ai. A..
+Ed2 Ed2 Ed2 E.. E.. E.. C3. C..
+E.. Ej. E.. E.. Ej. E.. Ci. C..
+E.. E.. E.. F.. F.. E.. C3. C..
+F.. F.. F.. F.. D.. E.. Ci. C..
+Fa. F.. Ff. D.. D.. D.. C3. C..
+F.. F.. F.. D.. D.. B.. Bi. G..
+F.. Fa. D.. Dp1 Dp1 B.. B.. Go.
+open Ski_Slope 6 6 E window
+open Ski_Slope 6 6 S window
+open Ski_Slope 8 4 S window
 open Ski_Slope 4 4 N window
-open Ski_Slope 4 4 W window
-open Ski_Slope 4 5 N door
-open Ski_Slope 7 4 N door
-open Ski_Slope 7 6 N door closed
-person P Pebble f
-person J Juniper f
+open Ski_Slope 4 5 E window
+open Ski_Slope 8 2 S window
 person T Tinsel m
-person V Vixen f
-person M Mrs_Claus f
 person B Blitzen m
-person D Dasher m
+person F Frosty m
+person N Noel m
+person V Vixen f
+person S Santa m
+person G Ginger m
 silent ? Toy_drum m
-barred animals VBD A E off a o
-clue P is not areacorner
-clue J offset M 1 2
-clue T is not sees l
-clue V dist P 12
-clue M is sees j
-clue M offset T 3 *
-clue B others f 1
-clue D is line col n
-extra P is in G
-extra P is beside j
-extra J is line row p
-extra J is in A|G
-extra T is in B|D
-extra T is line row a
-extra V is in B|F
-extra V is row 1
-extra M is not sees g
-extra B is in F
-extra B is line col k
-extra D is in B|C
-solution P=1:6:8 J=1:8:6 T=1:4:2 V=1:1:1 M=1:7:4 B=1:2:3 D=1:3:7 ?=1:5:5
+barred animals BV D F off 3 a o
+barred outdoors F D F
+clue T dir V 0 -1
+clue B others m 1
+clue B is col 1
+clue F is in B
+clue N others any 1
+clue N is not areacorner
+clue V is line row d
+clue S dir T -1 0
+clue S offset B 1 *
+clue G only beside i
+extra T is sees p
+extra F is line col 0
+extra N is in A|E
+extra V is not sees j
+extra S is not sees f
+extra G is on 3
+solution T=1:7:4 B=1:3:1 F=1:8:6 N=1:1:2 V=1:2:8 S=1:4:5 G=1:6:7 ?=1:5:3
 ''',
   '''
 case christmas-expert-192
@@ -52966,81 +52847,78 @@ solution B=1:5:1 N=1:10:10 V=1:7:3 T=1:4:7 D=1:2:4 M=1:9:8 F=1:6:5 G=1:1:6 J=1:8
 case christmas-huge-003
 setting ski
 lost bell
-area A Pine Forest
-area B Rental Hut
-area C Slope
-area D Sun Terrace
-area E Ski Lift
-area F Summit
-area G Chalet
-kind j block pine tree
-kind n block snow pile
-kind d block fence
+area A Summit
+area B Car Park
+area C Piste
+area D Rental Hut
+area E Chalet
+area F Pine Forest
+area G Sun Terrace
+kind i block pylon
+kind 3 sit ski chair
 kind p block ski rack
+kind n block snow pile
 kind c block crate
-kind y sit corner bench
 kind o sit stool
-kind m block ski lift
-kind 1 block big rock
-kind t sit corner sofa
-kind r sit round rug
+kind u block long table
+kind f block fireplace
+kind j block pine tree
+kind z block log pile
+kind e block small table
 grid Ski_Slope 10 10
-D.. D.. D.. D.. D.. Em. An. A.. Aj. Aj.
-Dy3 D.. Do. G.. E.. E.. A.. A.. A.. A..
-Dy3 Dy3 G.. G.. E.. E.. A.. A.. A.. A..
-D.. D.. Gr. Gt5 B.. E.. A.. A.. A.. A..
-G.. G.. Gt5 Gt5 B.. B.. B.. Ad1 Ad1 Ad1
-F.. G.. G.. G.. Bc. B.. B.. An. C.. C..
-F.. F.. F.. G.. B.. B.. B.. A.. C.. Cn.
-F.. F14 F14 F.. Bp2 Bp2 B.. A.. C.. C..
-F.. Fn. F.. F.. F.. B.. C.. C.. C.. Cn.
-F.. Fn. F.. F.. B.. B.. C.. C.. C.. C..
-open Ski_Slope 5 7 E window
-open Ski_Slope 8 7 S window
-open Ski_Slope 10 5 W window
-open Ski_Slope 2 4 W window
-open Ski_Slope 5 1 S window
-open Ski_Slope 5 1 W window
-open Ski_Slope 7 8 W door
-open Ski_Slope 7 3 N door closed
-open Ski_Slope 9 6 E door
-person M Mrs_Claus f hat
-person N Noel m
-person B Blitzen m
-person S Santa m glasses,scarf
-person C Comet m hat
-person D Dasher m hat
-person F Frosty m scarf
-person V Vixen f scarf
+E.. E.. E.. Ef. E.. B.. B.. B.. B.. B..
+Eu4 E.. E.. E.. E.. B.. B.. B.. B.. Bp1
+Eu4 E.. E.. E.. E.. E.. B.. B.. B.. Bp1
+Ai. C3. Ci. C3. Ci. C3. Ci. C3. Bi. Bn.
+A.. C.. C.. C.. C.. C.. C.. C.. B.. B..
+F.. F.. F.. F.. D.. D.. B.. B.. B.. Bn.
+F.. Fj. F.. D.. D.. D.. D.. D.. Do. Dp2
+F.. F.. F.. F.. F.. Dc. Do. D.. D.. Dp2
+Fz5 Fz5 Fz5 F.. D.. D.. D.. D.. D.. Dc.
+F.. F.. Go. Ge. D.. Dp3 Dp3 D.. D.. D..
+open Ski_Slope 6 5 N window
+open Ski_Slope 7 4 W window
+open Ski_Slope 7 10 E window
+open Ski_Slope 1 1 N window
+open Ski_Slope 1 5 N window
+open Ski_Slope 3 3 S window
+open Ski_Slope 4 1 N door closed
+open Ski_Slope 4 5 N door closed
 person J Juniper f
+person F Frosty m hat
+person V Vixen f glasses
+person D Dasher m
+person G Ginger m hat,glasses,scarf
+person T Tinsel m glasses,scarf
+person M Mrs_Claus f glasses,scarf
+person P Pebble f
+person B Blitzen m
 silent ? Bell m
-barred animals BCDV B G off y o t
-barred outdoors F B G
-clue M others scarf 1
-clue N offset D -1 *
-clue N only beside t
-clue B is in F
-clue B alone
-clue B is line row n
-clue S is sees n
-clue C offset F -1 *
-clue C alonewith F
-clue D is areacorner
-clue F is line row y
-clue F is col 10
-clue V only beside y
-clue J is not beside p
-clue * more A G
-extra M is beside p
-extra M is not sees c
-extra N is line col 1
-extra S is line col m
-extra C is not sees j
-extra D is not sees 1
-extra V is line row t
-extra J is in B|D
-extra J is in B|G
-solution M=1:8:7 N=1:5:2 B=1:7:3 S=1:9:6 C=1:2:8 D=1:6:9 F=1:3:10 V=1:4:1 J=1:10:5 ?=1:1:4
+barred animals VDB D E off 3 o
+barred outdoors F D E
+clue J is beside c
+clue J others glasses 1
+clue F is sees j
+clue V is areacorner
+clue D is in F
+clue D is col 4
+clue G dir M -1 -1
+clue G only on 3
+clue T is line col u
+clue M is col 6
+clue P with B
+clue B is beside n
+clue * more F E
+extra J is line row o
+extra F is line col i
+extra V is in B|G
+extra D is line row c
+extra T is not sees i
+extra T is not sees j
+extra M is not sees o
+extra M is in D|E
+extra P is sees p
+solution J=1:10:10 F=1:7:3 V=1:3:7 D=1:8:4 G=1:4:2 T=1:1:1 M=1:9:6 P=1:2:8 B=1:6:9 ?=1:5:5
 ''',
   '''
 case christmas-huge-004
@@ -53979,76 +53857,79 @@ solution S=1:8:8 T=1:5:5 B=1:9:3 P=1:6:9 M=1:10:6 G=1:7:10 D=1:1:7 N=1:2:4 J=1:3
 case christmas-huge-015
 setting ski
 lost snow_globe
-area A Chalet
-area B Ski Lift
-area C Pine Forest
-area D Rental Hut
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
 area E Sun Terrace
-area F Slope
-area G Summit
-kind u block long table
-kind e block small table
-kind r sit round rug
-kind m block ski lift
-kind j block pine tree
-kind p block ski rack
-kind o sit stool
-kind l block lantern
+area F Rental Hut
+area G Chalet
+kind i block pylon
+kind 3 sit ski chair
 kind b sit garden bench
+kind j block pine tree
+kind g sit log
+kind y sit corner bench
+kind p block ski rack
+kind l block lantern
+kind x block clothes rack
+kind w block service desk
+kind c block crate
+kind u block long table
+kind r sit round rug
+kind e block small table
 grid Ski_Slope 10 10
-Gl. G.. G.. G.. Gb. G.. G.. Ae. Ae. Au1
-G.. Gb. G.. G.. Gl. G.. A.. A.. A.. Au1
-G.. Ep4 E.. E.. Eo. Ee. Ar. A.. A.. A..
-E.. Ep4 E.. E.. E.. A.. A.. A.. A.. B..
-E.. E.. E.. E.. A.. Ar. A.. A.. Bm. B..
-E.. E.. E.. E.. A.. Au2 A.. A.. B.. B..
-E.. Eo. E.. E.. A.. Au2 A.. A.. A.. A..
-E.. E.. E.. E.. El. A.. A.. C.. C.. C..
-E.. E.. Dp3 E.. El. Fj. F.. F.. C.. C..
-D.. D.. Dp3 D.. D.. F.. F.. Fj. Cj. Cj.
-open Ski_Slope 2 7 N window
-open Ski_Slope 4 9 E window
-open Ski_Slope 7 5 S window
-open Ski_Slope 9 3 E window
+E.. E.. Gr. G.. G.. G.. A.. A.. Ai. A..
+E.. E.. E.. Ge. G.. G.. G.. G.. C3. C..
+E.. E.. E.. G.. Gu6 Gu6 D.. G.. Ci. C..
+Ey1 Ey1 E.. G.. G.. D.. Dg. D.. C3. C..
+Ey1 E.. E.. E.. D.. D.. Dj. Dg. Ci. C..
+Ep2 Ep2 E.. Fx4 D.. D.. D.. D.. C3. C..
+E.. El. E.. Fx4 D.. F.. F.. Dj. Ci. C..
+F.. F.. F.. F.. F.. Fp3 Fp3 B.. C3. C..
+Fw5 Fw5 F.. F.. F.. F.. F.. B.. Bi. B..
+F.. Fc. F.. F.. F.. F.. F.. F.. Bb. B..
+open Ski_Slope 7 7 E window
+open Ski_Slope 9 7 E window
 open Ski_Slope 10 1 W window
-open Ski_Slope 10 5 S window
-open Ski_Slope 7 9 N door closed
-open Ski_Slope 10 5 E door
-person D Dasher m hat,scarf
-person M Mrs_Claus f
-person J Juniper f glasses
-person B Blitzen m
-person P Pebble f
-person T Tinsel m
-person G Ginger m
-person F Frosty m
-person S Santa m hat,scarf
+open Ski_Slope 1 4 N window
+open Ski_Slope 3 4 W window
+open Ski_Slope 3 6 S window
+open Ski_Slope 1 2 E door closed
+open Ski_Slope 3 9 W door
+open Ski_Slope 4 8 N door
+person J Juniper f hat,scarf
+person P Pebble f hat,glasses
+person M Mrs_Claus f glasses
+person T Tinsel m scarf
+person C Comet m hat
+person V Vixen f hat,glasses
+person N Noel m hat
+person G Ginger m hat,glasses
+person F Frosty m hat
 silent ? Snow_globe m
-barred animals DB A D off o b
-barred outdoors F A D
-clue D is col 1
-clue D is beside o
-clue M only on b
-clue J offset M 3 *
-clue J is front window
-clue B is line row l
-clue P others hat 1
-clue T notwith J
-clue T only beside m
-clue G is sees p
-clue F dir P 1 0
-clue F is col 3
-clue S only beside u
-clue * count 1 on r
-extra J is not sees u
-extra B is beside j
-extra P is in A|G
-extra P is in A|B
-extra G is in A|D
-extra F is not sees l
-extra S is line col u
-extra S is not border
-solution D=1:7:1 M=1:1:5 J=1:4:9 B=1:9:8 P=1:3:7 T=1:5:10 G=1:10:2 F=1:6:3 S=1:8:6 ?=1:2:4
+barred animals CV F G off 3 b y
+barred outdoors F F G
+clue J is row 5
+clue P is beside w
+clue M is row 3
+clue T only on b
+clue C others hat 1
+clue C is line row l
+clue V is not sees g
+clue N is in F
+clue G is on r
+clue F with V
+clue F is col 5
+extra J is sees y
+extra P is line row 3
+extra M is in C|E
+extra M is not sees y
+extra C is in E
+extra V is not sees u
+extra N is sees w
+extra N is sees p
+solution J=1:5:4 P=1:8:2 M=1:3:10 T=1:10:9 C=1:7:1 V=1:4:7 N=1:9:6 G=1:1:3 F=1:6:5 ?=1:2:8
 ''',
   '''
 case christmas-huge-016
@@ -54970,80 +54851,73 @@ solution S=1:1:6 G=1:2:10 T=1:9:8 N=1:10:4 V=1:8:1 J=1:6:3 M=1:4:9 D=1:5:2 P=1:7
 case christmas-huge-027
 setting ski
 lost toy_train
-area A Slope
-area B Chalet
-area C Ski Lift
-area D Pine Forest
-area E Rental Hut
-area F Sun Terrace
-area G Summit
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Pine Forest
+area F Rental Hut
+area G Chalet
+kind i block pylon
+kind 3 sit ski chair
 kind h block barrier
-kind n block snow pile
-kind t sit corner sofa
-kind a sit armchair
-kind m block ski lift
-kind q sit long bench
-kind b sit garden bench
-kind j block pine tree
-kind g sit log
 kind p block ski rack
-kind c block crate
-kind y sit corner bench
+kind b sit garden bench
+kind e block small table
 kind o sit stool
-kind d block fence
+kind j block pine tree
+kind z block log pile
+kind v sit long rug
+kind r sit round rug
 grid Ski_Slope 10 10
-C.. Cm. Cb. Dj. G.. Gd7 Gd7 Gd7 B.. B..
-C.. C.. C.. Dg. G.. G.. G.. G.. Bt2 Bt2
-C.. C.. C.. D.. D.. G.. D.. G.. Ba. Bt2
-Cq3 Cq3 Cq3 D.. D.. Dj. D.. F.. B.. B..
-Ec. E.. C.. C.. E.. D.. D.. F.. F.. Fy6
-E.. E.. E.. E.. E.. D.. D.. F.. Fy6 Fy6
-E.. E.. Ep5 Ep5 E.. A.. A.. Fo. F.. F..
-E.. E.. E.. E.. A.. A.. A.. F.. F.. F..
-E.. E.. E.. E.. A.. A.. A.. A.. An. F..
-E.. Ep4 Ep4 Ah1 Ah1 Ah1 A.. A.. A.. F..
-open Ski_Slope 1 10 N window
-open Ski_Slope 2 9 W window
-open Ski_Slope 4 10 S window
-open Ski_Slope 5 1 W window
-open Ski_Slope 5 2 E window
-open Ski_Slope 6 1 W window
-open Ski_Slope 3 9 W door closed
-open Ski_Slope 5 6 W door
-person V Vixen f glasses
-person F Frosty m hat
-person S Santa m hat
+Fp5 Fp5 F.. F.. A.. A.. Ai. A.. Dp3 Dp3
+F.. Ge. G.. G.. E.. E.. C3. C.. De. Do.
+F.. G.. Gv6 E.. E.. E.. Ci. C.. D.. D..
+G.. G.. Gv6 G.. Ez4 E.. C3. C.. D.. D..
+G.. G.. Gv6 G.. Ez4 E.. Ci. C.. Bp2 Bp2
+G.. Gr. G.. Ge. Ez4 E.. C3. C.. B.. B..
+G.. B.. G.. B.. E.. Ej. Ci. C.. B.. B..
+G.. B.. B.. B.. B.. B.. C3. C.. Bh1 B..
+B.. B.. B.. B.. B.. B.. Bi. B.. Bh1 B..
+B.. B.. B.. B.. B.. B.. B.. B.. Bh1 Bb.
+open Ski_Slope 1 1 W window
+open Ski_Slope 1 2 N window
+open Ski_Slope 2 4 S window
+open Ski_Slope 4 4 E window
+open Ski_Slope 8 1 E window
+person J Juniper f scarf
+person F Frosty m
+person N Noel m
 person G Ginger m
-person P Pebble f
-person J Juniper f hat
+person P Pebble f hat,glasses,scarf
+person B Blitzen m hat,scarf
 person C Comet m hat,glasses
-person M Mrs_Claus f glasses
-person B Blitzen m hat,glasses
+person V Vixen f hat,glasses,scarf
+person S Santa m
 silent ? Toy_train m
-barred animals VCB B E off t a q b y o
-barred outdoors F B E
-clue V is line row d
-clue F notwith C
-clue F is in D
-clue F is not beside j
-clue S is beside p
-clue G is in C|F
-clue G is line row h
-clue P is row 9
-clue J is in C|D
-clue J is line row a
+barred animals BCV F G off 3 b o
+barred outdoors F F G
+clue J is beside r
+clue F is row 3
+clue N is line row z
+clue N only beside i
+clue G is in A|G
+clue P is in F
+clue B is row 9
 clue C dist B 4
-clue C is line col j
-clue M dir V 1 0
-clue B is sees c
-clue B notwith J
-extra S is col 3
-extra P is not sees y
-extra P is not sees n
-extra J is not sees b
-extra C is in A|D
-extra M is line row g
-solution V=1:1:1 F=1:6:7 S=1:8:3 G=1:10:10 P=1:9:2 J=1:3:5 C=1:7:6 M=1:2:9 B=1:5:4 ?=1:4:8
+clue V is line row j
+clue S is in A|E
+clue S is row 6
+extra J is beside v
+extra N is on 3
+extra G is front window
+extra P is line row p
+extra B is not sees h
+extra C is in B|D
+extra C is not sees e
+extra V is in B|F
+extra V is not sees b
+solution J=1:5:2 F=1:3:9 N=1:4:7 G=1:8:1 P=1:1:3 B=1:9:5 C=1:10:8 V=1:7:4 S=1:6:6 ?=1:2:10
 ''',
   '''
 case christmas-huge-028
@@ -55975,79 +55849,76 @@ solution F=1:8:6 M=1:3:1 D=1:9:2 B=1:7:7 J=1:5:3 S=1:6:8 P=1:2:9 G=1:4:4 N=1:10:
 case christmas-huge-039
 setting ski
 lost star
-area A Rental Hut
-area B Ski Lift
-area C Slope
-area D Summit
-area E Pine Forest
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Sun Terrace
 area F Chalet
-area G Sun Terrace
-kind p block ski rack
-kind o sit stool
-kind m block ski lift
-kind b sit garden bench
-kind s sit sledge
-kind d block fence
-kind q sit long bench
+area G Rental Hut
+kind i block pylon
+kind 3 sit ski chair
 kind j block pine tree
 kind n block snow pile
-kind z block log pile
-kind u block long table
+kind q sit long bench
+kind l block lantern
+kind y sit corner bench
+kind p block ski rack
+kind a sit armchair
+kind c block crate
 grid Ski_Slope 10 10
-Gp6 G.. Gp7 G.. G.. G.. G.. D.. D.. D..
-Gp6 G.. Gp7 G.. G.. G.. D.. D.. D.. D..
-B.. G.. G.. Ej. E.. En. D.. Dq3 Dq3 Dq3
-B.. B.. B.. En. E.. E.. D.. D.. D.. D..
-B.. B.. Bb. A.. E.. E.. E.. D.. D.. D..
-Bm. B.. A.. A.. A.. E.. Dd2 Dd2 Dd2 D..
-Bb. B.. A.. A.. A.. E.. E.. D.. D.. F..
-B.. B.. A.. A.. Ao. Ez4 E.. D.. F.. F..
-C.. C.. A.. A.. E.. Ez4 E.. D.. F.. Fu5
-Cs. C.. Ap1 Ap1 E.. Ez4 Ej. F.. F.. Fu5
-open Ski_Slope 6 5 N window
-open Ski_Slope 8 3 W window
-open Ski_Slope 10 3 W window
-open Ski_Slope 7 10 W window
-open Ski_Slope 9 9 W window
-open Ski_Slope 10 9 S window
-open Ski_Slope 9 3 W door
+E.. E.. E.. E.. E.. E.. Eq1 Eq1 Eq1 E..
+E.. E.. E.. E.. E.. E.. E.. E.. Ep3 Ep3
+A.. E.. E.. E.. Eq4 E.. E.. E.. Ey2 Ey2
+A.. E.. E.. E.. Eq4 E.. E.. Ep5 El. Ey2
+A.. A.. E.. E.. Eq4 E.. E.. Ep5 El. E..
+Ai. C3. Ci. C3. Ci. C3. Ci. C3. Bi. B..
+A.. C.. C.. C.. C.. C.. C.. C.. D.. D..
+G.. G.. Gc. G.. G.. G.. D.. D.. Dj. Dj.
+G.. G.. Gp6 Gp6 G.. D.. D.. D.. D.. D..
+G.. Gc. G.. G.. G.. D.. Dn. Dn. F.. Fa.
+open Ski_Slope 10 9 N window
+open Ski_Slope 10 10 E window
+open Ski_Slope 8 1 W window
+open Ski_Slope 8 6 N window
+open Ski_Slope 8 6 S window
+open Ski_Slope 7 1 S door closed
+open Ski_Slope 10 6 W door
+open Ski_Slope 9 10 S door
+person M Mrs_Claus f hat,glasses,scarf
+person P Pebble f hat,glasses,scarf
+person F Frosty m
+person S Santa m glasses,scarf
+person C Comet m scarf
 person N Noel m
-person T Tinsel m glasses
-person F Frosty m hat,glasses
-person G Ginger m
-person V Vixen f
-person P Pebble f glasses
-person B Blitzen m hat,scarf
-person C Comet m hat,glasses
-person D Dasher m hat,glasses,scarf
+person B Blitzen m hat,glasses
+person G Ginger m hat
+person D Dasher m scarf
 silent ? Star m
-barred animals VBCD A F off o b s q
-barred outdoors F A F
-clue N is sees d
-clue N is line col q
-clue T is beside p
-clue F is line row o
-clue G dist B 5
-clue G is line row m
-clue V is not beside u
-clue P dist T 5
-clue P others f 1
-clue B is line col j
-clue C is beside p x2
-clue C is row 2
-clue D is in B
-extra N is not border
-extra T is col 3
-extra F is not sees o
-extra G is in A|D
-extra V is not sees b
-extra V is line row z
-extra P is beside z
-extra B is not sees p
-extra B is in D|G
-extra D is line col p
-extra D is sees m
-solution N=1:5:9 T=1:9:3 F=1:8:8 G=1:6:10 V=1:10:5 P=1:7:6 B=1:4:7 C=1:2:2 D=1:3:1 ?=1:1:4
+barred animals CBD F G off 3 q y a
+barred outdoors F F G
+clue M is line row l
+clue M is not sees p
+clue P is sees n
+clue F is in A|D
+clue F is line row y
+clue S is sees l
+clue C is line col c
+clue N is beside i x2
+clue B others scarf 3
+clue B dist D 8
+clue G offset P -2 2
+clue D is in E
+clue D is line col i
+extra M is sees q
+extra P is in F|G
+extra S is on y
+extra C is in C|F
+extra B is line col p
+extra G is in C|D
+extra G is not sees a
+extra D is not sees y
+solution M=1:5:4 P=1:10:5 F=1:4:1 S=1:3:9 C=1:7:2 N=1:6:6 B=1:1:10 G=1:8:7 D=1:2:3 ?=1:9:8
 ''',
   '''
 case christmas-huge-040
@@ -56993,82 +56864,80 @@ solution J=1:4:6 D=1:3:10 V=1:6:7 B=1:1:3 C=1:9:2 M=1:8:4 P=1:5:1 T=1:7:9 N=1:10
 case christmas-huge-051
 setting ski
 lost snow_globe
-area A Slope
-area B Chalet
-area C Summit
-area D Ski Lift
-area E Pine Forest
-area F Sun Terrace
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Sun Terrace
+area F Chalet
 area G Rental Hut
-kind s sit sledge
-kind j block pine tree
-kind k sit fallen tree
-kind e block small table
-kind d block fence
-kind l block lantern
+kind i block pylon
+kind 3 sit ski chair
 kind n block snow pile
-kind m block ski lift
+kind l block lantern
+kind j block pine tree
+kind g sit log
+kind e block small table
+kind o sit stool
+kind t sit corner sofa
+kind r sit round rug
+kind a sit armchair
 kind p block ski rack
-kind y sit corner bench
+kind w block service desk
+kind 2 block reading lamp
 kind c block crate
 grid Ski_Slope 10 10
-C.. C.. C.. C.. C.. D.. D.. Dp3 D.. D..
-Cn. C.. C.. C.. C.. Dm. D.. Dp3 D.. D..
-Cd2 Cd2 Cd2 C.. C.. Cl. G.. G.. G.. G..
-C.. C.. C.. C.. C.. C.. G.. Gc. G.. G..
-F.. F.. F.. E.. Ej. E.. G.. G.. Gp6 G..
-F.. Fp4 F.. Be. B.. B.. A.. G.. Gp6 A..
-Fy5 Fp4 F.. F.. F.. B.. As. Aj. A.. A..
-Fy5 Fy5 F.. F.. F.. A.. A.. A.. A.. Aj.
-F.. F.. F.. F.. F.. Ak1 Ak1 Ak1 A.. As.
-F.. Fl. F.. F.. Fl. A.. A.. A.. A.. A..
-open Ski_Slope 6 4 W window
-open Ski_Slope 6 5 S window
-open Ski_Slope 7 6 W window
-open Ski_Slope 3 10 N window
-open Ski_Slope 4 10 E window
-open Ski_Slope 5 10 E window
-open Ski_Slope 2 9 S door
-open Ski_Slope 3 6 E door
-open Ski_Slope 6 5 N door closed
-open Ski_Slope 6 10 N door
-person N Noel m hat
-person M Mrs_Claus f scarf
-person V Vixen f glasses,scarf
-person F Frosty m hat,glasses
-person B Blitzen m glasses
-person C Comet m hat
-person P Pebble f
-person T Tinsel m hat,scarf
-person G Ginger m scarf
+A.. A.. An. Ai. A.. A.. A.. G.. G.. G..
+F.. F.. A.. C3. C.. A.. A.. G.. Gp2 G2.
+F.. F.. F.. Ci. C.. G.. Gc. G.. Gp2 G..
+F.. Fr. F.. C3. C.. G.. G.. G.. Gw3 Gw3
+Ft1 Ft1 Fa. Ci. C.. G.. G.. G.. G.. G..
+F.. Ft1 F.. C3. C.. G.. G.. G.. G.. G2.
+F.. F.. F.. Ci. C.. G.. Gp4 Dg. D.. G..
+F.. F.. F.. C3. C.. Ee. Gp4 D.. Dj. D..
+F.. B.. B.. Bi. E.. Eo. E.. D.. D.. D..
+F.. B.. Bl. B.. B.. E.. E.. E.. Dj. D..
+open Ski_Slope 4 1 W window
+open Ski_Slope 8 1 W window
+open Ski_Slope 10 1 S window
+open Ski_Slope 3 6 W window
+open Ski_Slope 6 8 S window
+open Ski_Slope 8 7 E window
+person J Juniper f scarf
+person M Mrs_Claus f hat
+person C Comet m scarf
+person S Santa m
+person V Vixen f glasses
+person P Pebble f hat,glasses
+person N Noel m glasses
+person T Tinsel m hat
+person G Ginger m glasses,scarf
 silent ? Snow_globe m
-barred animals VBC B G off s y
-barred outdoors F B G
-clue N is line row k
-clue N is col 3
-clue M dir V 0 1
-clue V is in A|C
-clue F is sees j
-clue F is front window
-clue B is line col n
-clue B is not sees n
-clue C is not areacorner
-clue P with V
-clue P is line row e
-clue T is beside p
-clue G is sees l
-clue G others f 1
-extra M is not sees l
-extra M is not sees m
-extra V is line row l
-extra V is border
-extra B is not sees p
-extra C is in C|F
-extra P is in A|B
-extra T is in F
-extra T is not sees y
-extra G is not sees d
-solution N=1:9:3 M=1:5:8 V=1:10:6 F=1:2:10 B=1:4:1 C=1:7:4 P=1:6:7 T=1:8:2 G=1:3:9 ?=1:1:5
+barred animals CV F G off 3 o t a
+clue J alonewith P G
+clue M dir J 1 0
+clue M is beside 3
+clue C is in A|C
+clue S is beside w
+clue V is in E|G
+clue P dir G -1 -1
+clue P is line row p
+clue N is in A|G
+clue T is col 10
+clue G others glasses 1
+clue * count 1 on t
+clue * group glasses not border
+extra J is on t
+extra J is sees a
+extra M is areacorner
+extra C is in A|F
+extra S is not border
+extra P is line col r
+extra N is in G
+extra N is line row 3
+extra T is sees j
+extra G is in E|F
+solution J=1:5:1 M=1:8:5 C=1:1:6 S=1:4:8 V=1:9:7 P=1:3:2 N=1:6:9 T=1:10:10 G=1:7:3 ?=1:2:4
 ''',
   '''
 case christmas-huge-052
@@ -58005,79 +57874,83 @@ solution P=1:10:5 M=1:2:10 B=1:4:9 N=1:8:4 F=1:6:8 V=1:3:2 T=1:7:6 G=1:9:3 D=1:5
 case christmas-huge-063
 setting ski
 lost toy_train
-area A Ski Lift
-area B Slope
-area C Rental Hut
+area A Summit
+area B Car Park
+area C Piste
 area D Pine Forest
-area E Chalet
-area F Summit
-area G Sun Terrace
-kind m block ski lift
-kind h block barrier
-kind n block snow pile
-kind j block pine tree
-kind p block ski rack
-kind z block log pile
-kind g sit log
-kind t sit corner sofa
-kind a sit armchair
+area E Sun Terrace
+area F Chalet
+area G Rental Hut
+kind i block pylon
+kind 3 sit ski chair
 kind q sit long bench
+kind l block lantern
+kind p block ski rack
+kind j block pine tree
+kind d block fence
+kind g sit log
+kind e block small table
 kind o sit stool
+kind t sit corner sofa
+kind r sit round rug
 grid Ski_Slope 10 10
-E.. E.. E.. F.. F.. F.. F.. B.. B.. Bj.
-E.. E.. Ea. Et5 F.. F.. F.. F.. F.. B..
-Cp3 C.. Et5 Et5 F.. Fq6 Fq6 Fq6 B.. B..
-Cp3 C.. E.. E.. F.. F.. D.. D.. Bj. B..
-A.. C.. A.. Go. G.. D.. D.. Dg. D.. D..
-A.. An. Ah2 Ah2 Ah2 D.. D.. D.. Dn. Dz4
-A.. A.. A.. A.. A.. D.. D.. D.. D.. Dz4
-A.. A.. A.. A.. A.. D.. Dj. D.. D.. Dz4
-A.. A.. A.. A.. A.. Dg. D.. Dn. D.. D..
-A.. A.. A.. Am. Ah1 Ah1 Ah1 A.. D.. Dj.
-open Ski_Slope 4 1 W window
-open Ski_Slope 5 2 E window
-open Ski_Slope 1 2 N window
-open Ski_Slope 1 3 E window
-open Ski_Slope 2 4 E window
-person N Noel m
-person F Frosty m hat
-person P Pebble f hat,glasses
-person J Juniper f glasses
-person B Blitzen m glasses
-person V Vixen f hat,scarf
-person G Ginger m
-person D Dasher m hat,scarf
-person T Tinsel m glasses
+F.. F.. F.. F.. G.. A.. Ai. A.. Aq1 A..
+F.. F.. F.. F.. G.. A.. C3. C.. Aq1 A..
+D.. F.. F.. Fr. Gp5 Gp5 Ci. C.. Aq1 A..
+D.. D.. F.. Ft4 Ft4 F.. C3. C.. A.. A..
+D.. D.. D.. Ee. Ft4 E.. Ci. C.. B.. A..
+Dd3 Dd3 Dd3 Eo. E.. E.. C3. C.. B.. B..
+D.. D.. Dg. D.. D.. Dj. Ci. C.. B.. Bp2
+D.. D.. D.. D.. D.. D.. C3. C.. B.. Bp2
+Dj. D.. D.. D.. B.. B.. Bi. B.. B.. B..
+D.. D.. D.. D.. Bl. B.. B.. B.. Bl. B..
+open Ski_Slope 1 1 W window
+open Ski_Slope 1 3 N window
+open Ski_Slope 5 5 S window
+open Ski_Slope 1 5 E window
+open Ski_Slope 2 5 E window
+open Ski_Slope 4 2 E door closed
+open Ski_Slope 3 7 W door
+open Ski_Slope 4 7 W door closed
+open Ski_Slope 5 6 N door closed
+person S Santa m hat,scarf
+person C Comet m glasses
+person F Frosty m
+person V Vixen f glasses
+person J Juniper f hat
+person N Noel m hat,scarf
+person G Ginger m hat,scarf
+person P Pebble f hat
+person D Dasher m hat
 silent ? Toy_train m
-barred animals BVD C E off t a q o
-barred outdoors F C E
-clue N offset G 2 *
-clue N is line col j
-clue F is not front window
-clue P others scarf 1
-clue P is row 7
-clue J is line row h
-clue B offset P 2 *
-clue V others m 1
-clue V only beside q
-clue G is not beside o
-clue D offset N * 1
-clue T only beside a
-clue T is line row p
-clue * more C G
-extra N is in D|F
-extra F is col 5
-extra P is beside n
-extra J is line row m
-extra J is in A|G
-extra B is line row n
-extra B is not sees h
-extra V is line col g
-extra G is not sees q
-extra G is not sees g
-extra D is line row o
-extra D is not sees j
-solution N=1:6:7 F=1:1:5 P=1:7:9 J=1:10:1 B=1:9:10 V=1:2:6 G=1:4:2 D=1:5:8 T=1:3:3 ?=1:8:4
+barred animals CVD F G off 3 q o t
+barred outdoors F F G
+clue S alonewith G
+clue S is col 2
+clue C is not beside 3
+clue C offset G * 2
+clue C is line row 3
+clue F is not sees t
+clue V dir G 1 -1
+clue V is border
+clue V is line row p
+clue J is on q
+clue J dist D 12
+clue N others m 1
+clue N is line row g
+clue G only beside t
+clue P is in D
+clue P is row 10
+clue D is not sees q
+extra S is line row q
+extra F is not sees p
+extra F is not sees o
+extra J is line row i
+extra N is not sees j
+extra P is line col d
+extra D is areacorner
+extra D is in B
+solution S=1:2:2 C=1:6:6 F=1:4:7 V=1:8:1 J=1:1:9 N=1:7:8 G=1:3:4 P=1:10:3 D=1:9:5 ?=1:5:10
 ''',
   '''
 case christmas-huge-064
@@ -59039,87 +58912,83 @@ solution F=1:11:2 C=1:9:10 V=1:10:1 B=1:7:8 P=1:2:6 N=1:8:5 M=1:1:9 T=1:3:3 D=1:
 case christmas-huge-075
 setting ski
 lost star
-area A Slope
-area B Rental Hut
-area C Sun Terrace
-area D Chalet
-area E Ski Lift
-area F Pine Forest
-area G Summit
-kind s sit sledge
-kind p block ski rack
-kind 2 block reading lamp
-kind c block crate
-kind x block clothes rack
-kind e block small table
-kind o sit stool
-kind u block long table
-kind m block ski lift
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Pine Forest
+area F Rental Hut
+area G Chalet
+kind i block pylon
+kind 3 sit ski chair
 kind l block lantern
-kind j block pine tree
-kind g sit log
 kind q sit long bench
-kind 0 block small rock
-kind b sit garden bench
+kind o sit stool
+kind j block pine tree
+kind n block snow pile
+kind g sit log
+kind k sit fallen tree
+kind p block ski rack
+kind w block service desk
+kind c block crate
+kind u block long table
 grid Ski_Slope 11 11
-Bx2 Bx2 B.. B.. B.. As. A.. A.. G.. Gq7 Gb.
-B.. B.. B.. B.. B.. Co. Ce. C.. G.. Gq7 G..
-B2. B.. B.. Bp1 Bp1 C.. C.. C.. G.. Gq7 G..
-B.. Bc. Bc. B.. B.. C.. G.. G0. G.. G.. G..
-B.. B.. B.. B.. B.. B.. G.. G.. G.. Fj. F..
-B.. B.. B.. B.. B.. B.. Fg. F.. F.. F.. F..
-B2. B.. B.. B.. B.. B.. F.. F.. F.. F.. F..
-Bx4 B.. B.. B.. B.. B.. Fj. F.. E.. E.. E..
-Bx4 B.. B.. B.. B.. B.. B.. Ep6 E.. El. E..
-D.. D.. D.. B.. B.. B.. B.. Ep6 E.. E.. E..
-D.. Du5 Du5 B.. Bp3 Bp3 B.. E.. E.. Em. E..
-open Ski_Slope 1 1 N window
-open Ski_Slope 5 1 W window
-open Ski_Slope 6 6 E window
-open Ski_Slope 11 1 S window
-open Ski_Slope 11 3 S window
-open Ski_Slope 1 6 W door closed
-open Ski_Slope 4 5 E door
-open Ski_Slope 8 6 E door closed
-person C Comet m glasses
-person J Juniper f hat
-person P Pebble f hat
-person F Frosty m
-person B Blitzen m hat
-person S Santa m
-person T Tinsel m hat,scarf
-person D Dasher m scarf
-person N Noel m glasses
-person G Ginger m scarf
+A.. A.. A.. G.. G.. G.. Gu5 Gu5 G.. B.. B..
+Ai. C3. Ci. C3. Ci. C3. Ci. C3. Ci. C3. Bi.
+A.. C.. C.. C.. C.. C.. C.. C.. C.. C.. B..
+E.. E.. E.. E.. E.. E.. E.. E.. E.. B.. Bl.
+E.. E.. E.. E.. E.. Ej. E.. E.. F.. Fc. Fp3
+E.. E.. E.. E.. E.. F.. F.. F.. F.. Fw4 Fp3
+Ek2 E.. E.. E.. Fc. F.. F.. F.. F.. Fw4 Fo.
+Ek2 E.. En. D.. F.. F.. F.. F.. F.. F.. F..
+Ek2 Ej. En. D.. D.. Dq1 F.. F.. F.. F.. F..
+Eg. D.. D.. Do. D.. Dq1 F.. F.. F.. F.. F..
+Do. D.. D.. D.. D.. Dq1 F.. F.. Fo. F.. F..
+open Ski_Slope 6 6 W window
+open Ski_Slope 8 5 W window
+open Ski_Slope 11 8 S window
+open Ski_Slope 1 5 N window
+open Ski_Slope 1 7 S window
+open Ski_Slope 1 9 S window
+open Ski_Slope 1 3 E door
+open Ski_Slope 1 10 W door closed
+person P Pebble f
+person T Tinsel m glasses
+person D Dasher m
+person F Frosty m glasses
+person G Ginger m
+person B Blitzen m hat,glasses
+person C Comet m
+person N Noel m hat,scarf
+person M Mrs_Claus f
+person V Vixen f
 silent ? Star m
-barred animals CBD B D off s o q b
-barred outdoors F B D
-clue C offset G * 3
-clue C is line row j
-clue J is line col g
-clue P is sees g
-clue F is sees c
-clue B is line col b
-clue S is border
-clue T alone
-clue D is beside l
-clue N dist G 5
-clue N with J
-clue G only beside p
-extra C is in E|F
-extra J is in B|C
-extra P is not sees 2
-extra P is not sees p
-extra B is line row q
-extra S is line row s
-extra S is in A|B
-extra T is not sees q
-extra T is not sees g
-extra D is sees p
-extra N is not sees x
-extra G is not sees c
-extra G is not sees l
-solution C=1:8:8 J=1:9:7 P=1:6:2 F=1:4:6 B=1:3:11 S=1:1:4 T=1:11:1 D=1:10:10 N=1:5:3 G=1:2:5 ?=1:7:9
+barred animals DBCV F G off 3 q o
+barred outdoors F F G
+clue P is beside w
+clue T diag P
+clue D others glasses 1
+clue F diag C
+clue G only beside i
+clue G is line col q
+clue B is line col j
+clue B is row 5
+clue C only beside g
+clue N is on o
+clue M is sees w
+clue V with B
+extra P is sees o
+extra T is in A|G
+extra T is in C|G
+extra D is beside q
+extra F is in B|D
+extra F is not sees i
+extra N is in B|F
+extra M is not sees p
+extra M is in A|F
+extra V is in E|G
+extra V is not sees k
+solution P=1:6:9 T=1:1:4 D=1:10:5 F=1:11:3 G=1:2:6 B=1:5:2 C=1:9:1 N=1:7:11 M=1:8:10 V=1:4:7 ?=1:3:8
 ''',
   '''
 case christmas-huge-076
@@ -60119,87 +59988,86 @@ solution P=1:11:7 C=1:7:1 S=1:2:4 G=1:5:6 B=1:1:9 T=1:10:11 N=1:8:8 M=1:3:5 F=1:
 case christmas-huge-087
 setting ski
 lost candy_cane
-area A Chalet
-area B Ski Lift
-area C Slope
-area D Sun Terrace
-area E Rental Hut
-area F Pine Forest
-area G Summit
-kind v sit long rug
-kind e block small table
-kind m block ski lift
-kind b sit garden bench
-kind l block lantern
-kind q sit long bench
-kind h block barrier
-kind s sit sledge
+area A Summit
+area B Car Park
+area C Piste
+area D Rental Hut
+area E Pine Forest
+area F Sun Terrace
+area G Chalet
+kind i block pylon
+kind 3 sit ski chair
+kind 1 block big rock
 kind p block ski rack
-kind o sit stool
 kind 2 block reading lamp
 kind w block service desk
+kind c block crate
 kind j block pine tree
+kind k sit fallen tree
 kind n block snow pile
+kind o sit stool
+kind a sit armchair
+kind u block long table
 grid Ski_Slope 11 11
-Bq2 B.. B.. B.. B.. Bb. E.. E.. Ew6 Ew6 E..
-Bq2 Bm. Bl. B.. B.. B.. E2. E.. E.. E.. E..
-Bq2 B.. B.. B.. B.. E.. Eo. E.. E.. E.. E..
-B.. B.. B.. B.. B.. E.. E.. E.. Ep5 Fj. E..
-B.. B.. Bb. Bl. E.. E.. E2. E.. Ep5 F.. G..
-D.. D.. D.. Ae. E.. Ep7 Ep7 Eo. E.. Gq8 G..
-Dp4 Dp4 D.. A.. A.. C.. C.. G.. G.. Gq8 G..
-Do. De. A.. A.. A.. Cs. Ch3 G.. Gn. Gq8 G..
-D.. D.. A.. Av1 A.. C.. Ch3 G.. G.. G.. G..
-D.. A.. A.. Av1 A.. C.. Ch3 C.. C.. Gn. G..
-D.. A.. A.. Av1 A.. C.. C.. C.. C.. C.. C..
-open Ski_Slope 8 3 N window
-open Ski_Slope 8 5 E window
-open Ski_Slope 10 2 W window
-open Ski_Slope 1 9 N window
-open Ski_Slope 2 7 W window
-open Ski_Slope 4 11 E window
-open Ski_Slope 6 4 E door
-open Ski_Slope 7 6 N door
-person P Pebble f glasses
-person S Santa m hat,glasses
-person T Tinsel m hat,scarf
-person D Dasher m scarf
-person V Vixen f hat,scarf
-person B Blitzen m
-person M Mrs_Claus f hat
-person G Ginger m
-person J Juniper f
-person N Noel m hat,scarf
+Ek7 E.. E.. Ek6 E.. F.. F.. Fp8 A.. Ai. A..
+Ek7 E.. E.. Ek6 E.. F.. F.. Fp8 C.. C3. A11
+Ek7 E.. E.. Ek6 Ej. F.. Fo. F.. C.. Ci. A11
+E.. E.. En. E.. E.. F.. G.. G.. C.. C3. A..
+E.. E.. E.. E.. E.. Gu9 Gu9 Ga. C.. Ci. A..
+E.. E.. E.. E.. E.. G.. G.. Dw5 C.. C3. A..
+D.. D.. D.. Ej. E.. D.. G.. Dw5 C.. Ci. A..
+Dw4 Dw4 D.. D.. D.. D.. D.. D.. C.. C3. A..
+Dp2 D.. D.. Dc. Dc. D.. D.. D.. C.. Ci. B..
+Dp2 D.. D.. D.. D.. D.. D2. D.. C.. C3. B..
+D.. D.. Dp3 Dp3 D.. D.. D.. D2. B.. Bi. B..
+open Ski_Slope 6 8 E window
+open Ski_Slope 7 8 E window
+open Ski_Slope 11 4 S window
+open Ski_Slope 4 7 N window
+open Ski_Slope 4 7 W window
+open Ski_Slope 5 5 E door closed
+open Ski_Slope 8 7 N door closed
+open Ski_Slope 8 5 N door
+open Ski_Slope 11 9 W door
+person S Santa m
+person G Ginger m glasses,scarf
+person B Blitzen m hat
+person N Noel m
+person J Juniper f hat
+person V Vixen f hat
+person D Dasher m hat
+person F Frosty m
+person C Comet m hat,glasses
+person M Mrs_Claus f scarf
 silent ? Candy_cane m
-barred animals DVB A E off b q s o
-clue P others any 3
-clue S is col 8
-clue S is line row w
-clue T with D
-clue D is in C|G
-clue V is line col o
-clue V is line row v
-clue B is in A|D
-clue M is beside v
-clue M is row 10
-clue G is border
-clue G is sees o
-clue J is line row b
-clue N is on q
-clue * count 1 on v
-extra P is line row p
-extra P is line col b
-extra T is in E|G
-extra T is line row h
-extra D is beside n
-extra V is in C|D
-extra B is sees p
-extra G is in E|F
-extra J is not sees p
-extra J is in E
-extra N is in B|F
-extra N is not sees b
-solution P=1:4:6 S=1:1:8 T=1:8:10 D=1:7:9 V=1:11:7 B=1:6:2 M=1:10:3 G=1:3:11 J=1:5:5 N=1:2:1 ?=1:9:4
+barred animals BVDC D G off 3 o a
+barred outdoors F D G
+clue S dist J 12
+clue G is col 8
+clue B alonewith F
+clue B only beside k
+clue N others scarf 2
+clue N is beside p
+clue J is in C|D
+clue V others f 1
+clue D is line col o
+clue F dist B 9
+clue F is border
+clue C is line row 3
+clue M is sees p
+extra S is not sees u
+extra S is not sees w
+extra G is in D|E
+extra B is line col c
+extra N is line col w
+extra J is beside i x2
+extra V is not sees 1
+extra V is not sees j
+extra F is in B|E
+extra C is line row w
+extra M is in D|G
+extra M is line row i
+solution S=1:10:4 G=1:9:8 B=1:1:5 N=1:11:2 J=1:4:10 V=1:5:9 D=1:2:7 F=1:6:1 C=1:8:11 M=1:7:3 ?=1:3:6
 ''',
   '''
 case christmas-huge-088
@@ -61206,88 +61074,85 @@ solution D=1:6:8 F=1:7:2 T=1:8:9 J=1:10:7 C=1:4:1 N=1:11:4 G=1:9:10 P=1:1:11 S=1
 case christmas-huge-099
 setting ski
 lost wreath
-area A Sun Terrace
-area B Rental Hut
-area C Summit
-area D Pine Forest
-area E Slope
-area F Ski Lift
+area A Summit
+area B Car Park
+area C Piste
+area D Rental Hut
+area E Sun Terrace
+area F Pine Forest
 area G Chalet
-kind p block ski rack
-kind o sit stool
-kind l block lantern
-kind y sit corner bench
-kind 2 block reading lamp
-kind w block service desk
-kind 1 block big rock
-kind b sit garden bench
-kind j block pine tree
+kind i block pylon
+kind 3 sit ski chair
 kind n block snow pile
-kind d block fence
-kind m block ski lift
-kind v sit long rug
+kind l block lantern
+kind p block ski rack
+kind w block service desk
+kind x block clothes rack
+kind 2 block reading lamp
+kind j block pine tree
+kind u block long table
+kind e block small table
+kind a sit armchair
 grid Ski_Slope 11 11
-Ed8 Ed8 Ed8 E.. D.. D.. C.. C.. C.. C16 C..
-E.. Ej. E.. F.. D.. D.. C.. C17 C.. C16 C..
-En. E.. E.. F.. Dj. D.. C.. C17 C.. C.. Cb.
-E.. E.. Ej. Fm. E.. D.. D.. Ap2 A.. C.. C..
-G.. G.. E.. E.. En. D.. Dj. Ap2 A.. A.. A..
-G.. Gv9 E.. E.. A.. Ay3 Ay3 A.. A.. Al. A..
-G.. Gv9 E.. E.. E.. Ay3 A.. A.. A.. A.. A..
-G.. Gv9 E.. E.. E.. A.. A.. Al. A.. A.. Ao.
-B.. B.. B.. Bw5 Bw5 B.. A.. A.. A.. Ap1 A..
-B.. B.. Bp4 B2. B.. B.. A.. A.. A.. Ap1 Ao.
-B.. B.. Bp4 B.. B.. B.. A.. A.. A.. A.. A..
-open Ski_Slope 9 6 E window
-open Ski_Slope 11 2 S window
-open Ski_Slope 11 6 E window
-open Ski_Slope 5 1 W window
-open Ski_Slope 5 2 E window
-open Ski_Slope 6 1 W window
-open Ski_Slope 8 6 S door
-person B Blitzen m scarf
-person N Noel m
-person C Comet m
-person S Santa m hat,glasses
+D.. D.. A.. A.. A.. An. Ai. A.. An. Ep8 Ep8
+D.. D.. A.. A.. A.. C.. C3. A.. A.. E.. E..
+D.. D.. A.. D.. A.. C.. Ci. A.. G.. G.. G..
+Dp6 D.. D.. D2. D.. C.. C3. G.. Ge. G.. Ga.
+Dp6 D.. D.. Dx5 Dx5 C.. Ci. G.. F.. G.. G..
+Dx7 Dw4 Dp2 Dp2 D.. C.. C3. F.. F.. G.. Ga.
+Dx7 Dw4 D2. D.. D.. C.. Ci. F.. Fj. G.. Gu9
+D.. D.. D.. D.. D.. C.. C3. B.. B.. B.. Gu9
+D.. Dw3 Dw3 D.. D.. C.. Ci. B.. B.. Bp1 Bp1
+D.. D.. D.. D.. D.. C.. C3. B.. B.. Bl. B..
+D.. D.. D.. D.. D.. Bl. Bi. B.. B.. B.. B..
+open Ski_Slope 3 4 W window
+open Ski_Slope 4 1 W window
+open Ski_Slope 11 5 S window
+open Ski_Slope 3 10 N window
+open Ski_Slope 5 8 W window
+open Ski_Slope 5 11 E window
+open Ski_Slope 8 6 W door closed
+open Ski_Slope 4 7 E door closed
+open Ski_Slope 5 9 W door
+open Ski_Slope 11 6 W door closed
+person J Juniper f hat,glasses,scarf
+person B Blitzen m hat
+person G Ginger m glasses,scarf
 person F Frosty m
-person V Vixen f scarf
-person T Tinsel m hat
-person D Dasher m hat,scarf
-person J Juniper f
-person P Pebble f glasses,scarf
+person P Pebble f
+person N Noel m glasses
+person T Tinsel m glasses
+person M Mrs_Claus f hat
+person D Dasher m
+person C Comet m glasses
 silent ? Wreath m
-barred animals BCVD B G off o y b
-barred outdoors F B G
-clue B is beside l
-clue B is line row v
-clue N dist P 10
-clue N is in A|B
-clue C is line col l
-clue S with T
-clue S is not beside p
-clue F is beside j
-clue V is line col j
-clue T is sees y
-clue T offset J 3 *
-clue T is in B|C
-clue D dir F 1 -1
-clue D is sees d
-clue J is in B|E
-clue P is sees l
-clue P is not sees y
-extra B is line col p
-extra N is not sees w
-extra C is in A|G
-extra C is line row p
-extra S is line row o
-extra F is in B|D
-extra F is line row 1
-extra V is line row d
-extra D is col 3
-extra J is in C|E
+barred animals BDC D G off 3 a
+barred outdoors F D G
+clue J dir P 1 0
+clue B is sees i
+clue B is in F|G
+clue G is line row 3
+clue G is front window
+clue F dist C 4
+clue F is areacorner
+clue P dir J -1 -1
+clue N is beside 2
+clue N is beside p
+clue T is sees 2
+clue M is col 2
+clue M is line row u
+clue D with F
+clue C is not sees x
+extra J is not sees n
 extra J is not sees j
-extra P is not sees p
-solution B=1:7:8 N=1:11:2 C=1:5:10 S=1:10:1 F=1:2:5 V=1:1:7 T=1:9:6 D=1:3:3 J=1:6:4 P=1:8:9 ?=1:4:11
+extra F is in A|E
+extra P is in D|G
+extra P is in B|D
+extra T is sees p
+extra T is line col w
+extra D is sees n
+extra C is in C|G
+solution J=1:11:11 B=1:5:9 G=1:2:10 F=1:3:5 P=1:9:1 N=1:7:4 T=1:4:3 M=1:8:2 D=1:1:8 C=1:6:6 ?=1:10:7
 ''',
   '''
 case christmas-huge-100
@@ -62308,84 +62173,85 @@ solution S=1:10:6 M=1:9:9 G=1:8:4 J=1:6:3 C=1:1:2 F=1:3:1 P=1:7:7 D=1:4:10 B=1:2
 case christmas-huge-111
 setting ski
 lost star
-area A Slope
-area B Summit
-area C Sun Terrace
-area D Pine Forest
-area E Ski Lift
-area F Chalet
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Chalet
+area F Pine Forest
 area G Rental Hut
-kind k sit fallen tree
-kind q sit long bench
-kind n block snow pile
-kind l block lantern
-kind j block pine tree
-kind m block ski lift
+kind i block pylon
+kind 3 sit ski chair
 kind b sit garden bench
-kind u block long table
-kind e block small table
-kind f block fireplace
+kind q sit long bench
+kind r sit round rug
+kind j block pine tree
+kind d block fence
+kind g sit log
+kind z block log pile
 kind p block ski rack
+kind 2 block reading lamp
 grid Ski_Slope 11 11
-E.. E.. E.. E.. G.. G.. Gp8 G.. C.. C.. C..
-E.. E.. E.. E.. G.. G.. Gp8 B.. C.. C.. Cq3
-E.. E.. E.. Eb. Eq5 G.. G.. B.. Cl. C.. Cq3
-Eb. E.. E.. E.. Eq5 Em. B.. B.. C.. C.. Cq3
-Eq4 Eq4 Eq4 E.. Eq5 E.. B.. Bq2 Bq2 Bq2 B..
-E.. E.. E.. E.. E.. E.. B.. B.. B.. A.. A..
-F.. F.. Fe. F.. E.. E.. Bn. B.. Bn. Ak1 A..
-F.. F.. F.. Ff. F.. F.. B.. B.. B.. Ak1 A..
-F.. F.. F.. F.. F.. F.. F.. F.. F.. Ak1 A..
-D.. F.. F.. F.. F.. F.. F.. Fe. F.. Fu7 Fu7
-Dj. F.. Fu6 Fu6 F.. F.. F.. F.. F.. F.. F..
-open Ski_Slope 7 2 N window
-open Ski_Slope 8 1 W window
-open Ski_Slope 11 11 E window
-open Ski_Slope 1 7 N window
-open Ski_Slope 2 5 S window
-open Ski_Slope 3 7 S window
-open Ski_Slope 1 9 W door
-open Ski_Slope 8 8 S door closed
-open Ski_Slope 9 10 W door
-person S Santa m hat,glasses,scarf
-person T Tinsel m glasses
-person M Mrs_Claus f glasses
-person J Juniper f hat
-person D Dasher m hat
-person B Blitzen m
-person V Vixen f hat
+Ai. A.. G.. G2. G.. D.. D.. D.. D.. D.. D..
+C3. C.. G.. G.. G.. G.. G.. G.. Dq1 Dq1 Dq1
+Ci. C.. Gp6 Gp6 G.. G.. G.. G.. D.. D.. D..
+C3. C.. Fj. F.. E.. E.. G.. G.. Gp5 G.. G..
+Ci. C.. F.. F.. E.. E.. Er. G.. Gp5 F.. F..
+C3. C.. F.. F.. F.. Fg. Fd2 Fd2 Fd2 F.. F..
+Ci. C.. F.. F.. F.. F.. F.. F.. F.. F.. F..
+C3. C.. F.. Fg. F.. F.. F.. F.. Fj. F.. F..
+Ci. C.. F.. F.. Fz4 Fz4 Fz4 F.. F.. F.. F..
+C3. C.. B.. B.. B.. B.. Fd3 Fd3 Fd3 F.. F..
+Bi. Bb. B.. B.. B.. B.. B.. Bb. F.. F.. F..
+open Ski_Slope 5 5 W window
+open Ski_Slope 5 7 S window
+open Ski_Slope 1 4 N window
+open Ski_Slope 2 8 E window
+open Ski_Slope 4 11 N window
+open Ski_Slope 2 2 E door
+open Ski_Slope 4 3 N door
+open Ski_Slope 4 5 W door
+person J Juniper f scarf
+person G Ginger m hat
+person D Dasher m
 person F Frosty m
-person G Ginger m glasses,scarf
-person C Comet m hat
+person B Blitzen m
+person C Comet m
+person S Santa m scarf
+person T Tinsel m hat,scarf
+person V Vixen f glasses
+person N Noel m hat
 silent ? Star m
-barred animals DBVC F G off q b
-barred outdoors F F G
-clue S is sees q
-clue T others scarf 1
-clue M is sees k
-clue M is line col l
-clue J others m 1
-clue J is areacorner
-clue D offset J * 2
-clue D is border
-clue B is line row l
-clue V is row 5
-clue F is row 7
-clue G is line row q
-clue G is col 6
-clue C is line row k
-clue * count 1 on k
-clue * group scarf not border
-extra S is in C|F
-extra S is not sees l
-extra T is not sees m
-extra T is not sees f
-extra J is row 6
-extra B is not sees b
-extra F is in A|G
-extra G is in D|G
-extra C is in A|D
-solution S=1:10:2 T=1:11:5 M=1:9:9 J=1:6:1 D=1:1:3 B=1:3:8 V=1:5:4 F=1:7:10 G=1:2:6 C=1:8:11 ?=1:4:7
+barred animals DBCV E G off 3 b q
+barred outdoors F E G
+clue J is not areacorner
+clue G dir J 1 0
+clue G is in F|G
+clue G is col 5
+clue D with J
+clue D is areacorner
+clue F dist J 7
+clue F is line col q
+clue B dir J 0 -1
+clue B is beside d
+clue C is beside z
+clue S is line row j
+clue T is sees d
+clue T is line row b
+clue V others f 0
+clue N is sees 3
+clue N is col 7
+extra J is col 8
+extra J is in C|F
+extra D is line row i
+extra F is sees q
+extra B is not sees j
+extra C is line col g
+extra S is border
+extra S is not sees q
+extra V is not sees z
+extra V is not sees b
+solution J=1:7:8 G=1:8:5 D=1:5:10 F=1:3:11 B=1:6:6 C=1:9:4 S=1:4:1 T=1:11:9 V=1:10:2 N=1:2:7 ?=1:1:3
 ''',
   '''
 case christmas-huge-112
@@ -63398,84 +63264,81 @@ case christmas-huge-123
 setting ski
 lost candy_cane
 area A Summit
-area B Rental Hut
-area C Sun Terrace
-area D Slope
-area E Ski Lift
+area B Car Park
+area C Piste
+area D Rental Hut
+area E Sun Terrace
 area F Pine Forest
 area G Chalet
-kind n block snow pile
+kind i block pylon
+kind 3 sit ski chair
+kind 0 block small rock
 kind p block ski rack
-kind 2 block reading lamp
-kind c block crate
-kind x block clothes rack
-kind l block lantern
+kind o sit stool
 kind q sit long bench
-kind d block fence
-kind m block ski lift
+kind l block lantern
 kind j block pine tree
-kind z block log pile
-kind u block long table
+kind t sit corner sofa
+kind a sit armchair
 kind f block fireplace
+kind e block small table
 grid Ski_Slope 11 11
-B.. B.. D.. D.. D.. D.. D.. Gf. G.. G.. Gua
-B.. B.. Dd7 Dd7 Dd7 D.. D.. G.. G.. G.. Gua
-B.. B.. Bc. B.. Bc. B2. A.. G.. G.. G.. G..
-B.. B2. B.. Bp1 Bx2 A.. A.. A.. A.. F.. G..
-B.. B.. B.. Bp1 Bx2 B.. An. A.. A.. F.. F..
-B.. B.. B.. Bx3 C.. B.. An. A.. Fj. F.. F..
-E.. B.. B.. Bx3 C.. C.. Cl. C.. Fz9 Fz9 Fz9
-Ep8 E.. B.. C.. Cl. C.. C.. C.. F.. F.. F..
-Ep8 E.. B.. C.. Cp4 C.. C.. Cq5 C.. C.. F..
-E.. E.. B.. C.. Cp4 C.. C.. Cq5 C.. C.. C..
-E.. Em. C.. C.. C.. C.. C.. Cq5 Cp6 Cp6 C..
-open Ski_Slope 1 2 N window
-open Ski_Slope 2 2 E window
-open Ski_Slope 4 5 E window
-open Ski_Slope 1 9 N window
-open Ski_Slope 1 11 N window
-open Ski_Slope 4 11 E window
-open Ski_Slope 5 11 N door
-open Ski_Slope 7 2 W door closed
-person C Comet m glasses
-person V Vixen f
-person T Tinsel m glasses
-person D Dasher m hat,glasses,scarf
-person G Ginger m hat
-person J Juniper f hat,scarf
-person N Noel m scarf
-person S Santa m hat,scarf
-person P Pebble f glasses
+D.. Do. Dp1 D.. D.. D.. G.. A.. A.. Ai. A..
+D.. D.. Dp1 D.. E.. E.. G.. G.. C.. C3. A0.
+Do. D.. D.. D.. E.. E.. G.. G.. C.. Ci. A..
+D.. D.. D.. Eq2 Eq2 Eq2 G.. G.. C.. C3. A..
+D.. El. E.. E.. E.. E.. G.. Gf. C.. Ci. A..
+Eo. El. E.. E.. E.. E.. G.. G.. C.. C3. A..
+E.. E.. E.. E.. E.. Gt4 Gt4 Ga. C.. Ci. B..
+E.. E.. E.. E.. E.. G.. Gt4 G.. C.. C3. B..
+F.. E.. E.. E.. E.. Ge. G.. G.. C.. Ci. B..
+F.. Fj. E.. G.. G.. Ge. G.. E.. C.. C3. B..
+Fj. F.. E.. E.. E.. Ep3 Ep3 E.. B.. Bi. B..
+open Ski_Slope 1 5 N window
+open Ski_Slope 3 1 W window
+open Ski_Slope 4 1 W window
+open Ski_Slope 4 7 W window
+open Ski_Slope 4 8 E window
+open Ski_Slope 6 8 E window
+open Ski_Slope 2 6 E door closed
+person T Tinsel m hat
+person D Dasher m glasses,scarf
+person B Blitzen m hat
+person S Santa m hat,glasses
+person G Ginger m
+person N Noel m hat
+person V Vixen f scarf
 person M Mrs_Claus f
+person C Comet m hat
+person J Juniper f hat,glasses,scarf
 silent ? Candy_cane m
-barred animals CVD B G off q
-clue C is row 9
-clue C is not sees q
-clue V is line row d
-clue T is line col p
-clue D diag N
-clue D others glasses 2
-clue D only beside q
-clue G others glasses 1
-clue G is not beside x
-clue J is sees z
-clue J is in D|G
-clue N is beside 2
-clue S with N
-clue S is line col c
-clue P is border
-clue M with P
-clue * count 0 on q
-extra C is sees p
-extra T is not sees 2
-extra T is in B|G
-extra G is not sees x
-extra N is col 2
-extra S is line row p
-extra P is in B|C
-extra M is in C
-extra M is not sees p
-solution C=1:9:4 V=1:2:7 T=1:5:1 D=1:10:9 G=1:6:6 J=1:4:11 N=1:3:2 S=1:8:3 P=1:11:5 M=1:7:8 ?=1:1:10
+barred animals DBVC D G off 3 o q t a
+clue T offset S -2 *
+clue T others scarf 2
+clue D offset T -3 *
+clue B is not border
+clue S is not beside 0
+clue G is sees p
+clue G is line col t
+clue N dir S 0 -1
+clue N is line row j
+clue N alone
+clue V is beside l
+clue M is line row e
+clue M is in D|F
+clue C is row 7
+clue C is areacorner
+clue J is not sees l
+extra T is not sees a
+extra D is in C|F
+extra B is in E|F
+extra B is line row p
+extra S is in A|C
+extra S is beside i
+extra V is line row i
+extra J is not sees o
+extra J is not sees 3
+solution T=1:6:4 D=1:3:9 B=1:2:5 S=1:8:10 G=1:1:6 N=1:10:7 V=1:5:3 M=1:9:1 C=1:7:11 J=1:11:8 ?=1:4:2
 ''',
   '''
 case christmas-huge-124
@@ -64479,97 +64342,93 @@ solution M=1:3:4 B=1:8:1 D=1:5:6 P=1:6:11 V=1:4:9 T=1:9:10 J=1:10:7 F=1:11:3 S=1
 case christmas-huge-135
 setting ski
 lost wreath
-area A Pine Forest
-area B Ski Lift
-area C Slope
-area D Sun Terrace
-area E Rental Hut
-area F Summit
+area A Summit
+area B Car Park
+area C Piste
+area D Pine Forest
+area E Sun Terrace
+area F Rental Hut
 area G Chalet
-kind j block pine tree
-kind m block ski lift
-kind h block barrier
-kind b sit garden bench
-kind n block snow pile
-kind q sit long bench
+kind i block pylon
+kind 3 sit ski chair
+kind l block lantern
+kind 1 block big rock
 kind p block ski rack
+kind n block snow pile
+kind b sit garden bench
+kind j block pine tree
 kind o sit stool
-kind 2 block reading lamp
+kind y sit corner bench
 kind c block crate
 kind t sit corner sofa
 kind a sit armchair
-kind e block small table
-kind v sit long rug
+kind r sit round rug
 grid Ski_Slope 12 12
-B.. B.. B.. Bb. Bb. E.. E.. E2. E.. E.. E.. E..
-B.. B.. B.. B.. B.. B.. E.. E.. E.. E.. E.. E..
-B.. B.. B.. B.. B.. B.. E.. E2. E.. E.. E.. E..
-B.. B.. Bh1 Bh1 Bh1 B.. E.. E.. E.. E.. E.. E..
-B.. Bn. Bm. B.. B.. B.. Ec. E.. E.. E.. Ep4 F..
-B.. B.. B.. Bn. B.. Ep3 E.. E.. E.. E.. Ep4 F..
-B.. Cj. C.. Cj. C.. Ep3 E.. E.. Eo. Ec. F.. Fn.
-D.. D.. D.. C.. C.. E.. E.. E.. Eo. E.. F.. F..
-D.. D.. Dq2 Dq2 Dq2 G.. G.. G.. E.. E.. E.. G..
-D.. D.. D.. G.. G.. G.. Gt5 Gt5 G.. G.. G.. G..
-A.. Aj. A.. A.. G.. G.. G.. Gt5 G.. Ge. G.. G..
-A.. A.. A.. A.. Aj. G.. G.. Ga. G.. Gv6 Gv6 Gv6
-open Ski_Slope 1 11 N window
-open Ski_Slope 4 12 S window
-open Ski_Slope 6 6 N window
-open Ski_Slope 10 4 S window
-open Ski_Slope 10 4 W window
-open Ski_Slope 11 5 W window
-open Ski_Slope 2 6 E door
-open Ski_Slope 7 5 E door closed
-open Ski_Slope 9 11 S door
-open Ski_Slope 8 12 S door closed
-open Ski_Slope 9 5 S door closed
-open Ski_Slope 12 5 E door closed
-person G Ginger m hat
-person P Pebble f hat
+A.. Al. A.. A.. Ai. A.. E.. E.. E.. E.. Ey4 Ey4
+A.. A.. A.. C.. C3. A.. E.. E.. Eo. E.. E.. Ey4
+A.. A.. A.. C.. Ci. A.. A.. A.. E.. F.. E.. E..
+A.. A11 A11 C.. C3. A.. A.. A.. F.. F.. F.. F..
+A.. Al. A.. C.. Ci. F.. Fo. F.. F.. F.. F.. F..
+B.. B.. B.. C.. C3. G.. F.. Fo. Fp5 Fp5 F.. F..
+Bp3 B.. B.. C.. Ci. G.. G.. G.. Fc. Gr. F.. F..
+Bp3 B.. B.. C.. C3. G.. G.. Ga. G.. G.. F.. F..
+Bb. Bn. B.. C.. Ci. G.. Gt6 Gt6 G.. G.. G.. F..
+B.. B.. B.. C.. C3. Bb. D.. Gt6 G.. G.. G.. G..
+B.. B.. B.. B.. Bi. Bp2 D.. D.. Dj. G.. Gr. G..
+B.. B.. B.. B.. B.. Bp2 D.. D.. Dj. D.. D.. G..
+open Ski_Slope 3 10 W window
+open Ski_Slope 5 6 N window
+open Ski_Slope 8 12 E window
+open Ski_Slope 6 6 W window
+open Ski_Slope 10 9 S window
+open Ski_Slope 10 12 E window
+open Ski_Slope 9 12 S door
+open Ski_Slope 8 5 E door closed
+open Ski_Slope 10 6 N door
+person T Tinsel m
+person P Pebble f
 person F Frosty m
-person C Comet m
-person D Dasher m glasses
-person N Noel m hat,scarf
-person V Vixen f scarf
-person M Mrs_Claus f hat
-person S Santa m
-person J Juniper f hat,glasses
-person T Tinsel m hat,scarf
+person C Comet m hat
+person D Dasher m hat
+person V Vixen f
+person S Santa m scarf
+person M Mrs_Claus f scarf
+person N Noel m glasses,scarf
+person G Ginger m scarf
+person B Blitzen m hat,scarf
 silent ? Wreath m
-barred animals CDV E G off b q o t a
-barred outdoors F E G
-clue G dir M 1 0
-clue G is in D|E
-clue P is not sees j
-clue P is areacorner
-clue F only on q
-clue F is not front door
-clue C is beside j
-clue C is line col h
-clue D alonewith V
-clue N is corner
-clue V is col 2
-clue M with S
-clue M is beside p
-clue S dist D 9
-clue S is line col 2
-clue S is not beside c
-clue J is line row j
-clue T others glasses 1
-clue T with N
-clue T is front door
-clue * more A F
-extra G is in C|E
-extra P is not sees t
-extra C is in A|G
-extra D is row 6
-extra D is in B|D
-extra N is in E|G
-extra V is line row 2
-extra M is line col v
-extra J is in E|F
-solution G=1:5:10 P=1:12:6 F=1:9:4 C=1:11:3 D=1:6:1 N=1:1:12 V=1:3:2 M=1:4:11 S=1:8:8 J=1:7:9 T=1:2:7 ?=1:10:5
+barred animals CDVB F G off 3 b o y t a
+barred outdoors F F G
+clue T is sees b
+clue P is beside a
+clue F is not areacorner
+clue C is in B|F
+clue D dir P 1 -1
+clue D is beside 3
+clue V is sees 1
+clue S dist T 7
+clue S is line col y
+clue M is line row t
+clue M is in C|F
+clue N is line col o
+clue G offset D -3 *
+clue G only beside l
+clue B offset C * 2
+clue * more F E
+extra T is line row p
+extra T is in E|G
+extra P is line row i
+extra F is in D|E
+extra F is line row y
+extra C is beside i
+extra V is not sees l
+extra V is line row 3
+extra S is in E|F
+extra M is not sees 3
+extra N is in G
+extra G is line row l
+extra B is in A|F
+solution T=1:6:6 P=1:7:8 F=1:1:10 C=1:12:5 D=1:8:4 V=1:2:3 S=1:4:11 M=1:9:12 N=1:10:9 G=1:5:1 B=1:3:7 ?=1:11:2
 ''',
   '''
 case christmas-huge-136
@@ -65651,90 +65510,89 @@ solution B=1:7:11 V=1:8:5 J=1:3:4 C=1:4:3 N=1:12:12 F=1:11:1 S=1:2:8 D=1:1:10 T=
 case christmas-huge-147
 setting ski
 lost present
-area A Sun Terrace
-area B Pine Forest
-area C Rental Hut
-area D Chalet
-area E Ski Lift
-area F Summit
-area G Slope
-kind o sit stool
-kind j block pine tree
-kind k sit fallen tree
-kind n block snow pile
-kind g sit log
-kind p block ski rack
-kind v sit long rug
-kind e block small table
-kind u block long table
-kind m block ski lift
-kind 1 block big rock
-kind l block lantern
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Pine Forest
+area F Rental Hut
+area G Chalet
+kind i block pylon
+kind 3 sit ski chair
+kind q sit long bench
 kind d block fence
-kind s sit sledge
+kind l block lantern
+kind p block ski rack
+kind j block pine tree
+kind g sit log
+kind o sit stool
+kind 2 block reading lamp
+kind v sit long rug
+kind a sit armchair
+kind f block fireplace
 grid Ski_Slope 12 12
-G.. G.. G.. Gs. G.. G.. F.. Fd7 Fd7 Fd7 F.. F..
-Gka Gka Gka G.. G.. G.. F.. F.. F.. F.. F18 F18
-G.. G.. G.. G.. G.. G.. G.. F.. F.. F.. F.. F..
-Gd9 Gd9 Gd9 Gs. B.. B.. F.. F.. F.. F.. F.. F..
-G.. B.. B.. B.. Bj. B.. F16 F16 F.. F.. F.. Fl.
-Bj. Bn. B.. B.. Bg. Bk1 B.. F.. F.. Fl. C.. C..
-B.. B.. B.. B.. B.. Bk1 E.. F.. F.. F.. C.. C..
-B.. B.. B.. Bk2 B.. Bk1 E.. Em. F.. D.. D.. Cp3
-B.. B.. B.. Bk2 B.. B.. B.. D.. D.. D.. D.. Cp3
-B.. B.. B.. Bk2 B.. B.. B.. De. D.. D.. D.. D..
-B.. B.. B.. B.. B.. D.. Dv4 Dv4 Dv4 D.. A.. A..
-B.. B.. B.. B.. D.. D.. De. Du5 Du5 D.. A.. Ao.
-open Ski_Slope 6 11 W window
-open Ski_Slope 7 11 W window
-open Ski_Slope 10 12 E window
-open Ski_Slope 11 10 E window
-open Ski_Slope 12 7 S window
-open Ski_Slope 6 11 N door
-open Ski_Slope 8 10 N door
-open Ski_Slope 9 8 N door
-person V Vixen f glasses,scarf
+F.. F.. Fp7 F.. F.. F2. F.. F.. F.. F.. F.. A..
+F.. F.. Fp7 F.. F.. Fp6 F.. F.. F.. F.. Fo. A..
+F.. F.. F.. F.. F.. Fp6 F.. F.. F.. F.. Fo. A..
+B.. B.. C.. C.. C.. C.. C.. C.. C.. C.. C.. A..
+B.. Bi. C3. Ci. C3. Ci. C3. Ci. C3. Ci. C3. Ai.
+E.. B.. B.. B.. A.. A.. Aq1 Aq1 Aq1 A.. A.. A..
+E.. B.. E.. E.. E.. E.. E.. Al. A.. Al. A.. A..
+Ej. Bl. E.. Ed5 Ed5 Ed5 Gv8 A.. Ad2 Ad2 Ad2 A..
+E.. E.. E.. E.. Ej. E.. Gv8 G.. A.. Ga. A.. A..
+E.. E.. E.. E.. Dp3 Dp3 Gv8 Ga. G.. G.. A.. A..
+E.. Ed4 Ed4 Ed4 D.. G.. G.. G.. Gf. G.. G.. A..
+Eg. E.. E.. E.. D.. G.. G.. G.. G.. G.. G.. A..
+open Ski_Slope 1 8 N window
+open Ski_Slope 1 10 N window
+open Ski_Slope 3 4 S window
+open Ski_Slope 8 7 N window
+open Ski_Slope 8 7 W window
+open Ski_Slope 12 10 S window
+open Ski_Slope 4 1 N door closed
+open Ski_Slope 10 6 S door
+person D Dasher m
+person C Comet m
+person N Noel m hat
+person P Pebble f hat,glasses
+person S Santa m scarf
+person F Frosty m
+person J Juniper f
+person M Mrs_Claus f glasses,scarf
+person V Vixen f hat
 person B Blitzen m hat
-person M Mrs_Claus f glasses
-person F Frosty m scarf
 person G Ginger m
-person S Santa m
-person P Pebble f hat
-person T Tinsel m hat,scarf
-person C Comet m glasses
-person J Juniper f hat
-person N Noel m glasses,scarf
 silent ? Present m
-barred animals VBC C D off o s
-barred outdoors F C D
-clue V dist S 4
-clue B is col 2
-clue M offset G * 2
-clue F is line col o
-clue G offset B -2 -1
-clue S notwith F
-clue S dist B 8
-clue P with C
-clue T is not beside 1
-clue C is line col j
-clue C is beside s
-clue J is beside 1
-clue J is areacorner
-clue N is sees l
-clue N is sees e
-clue * count 1 on v
-extra V is not sees n
-extra V is line row j
-extra B is in A|B
-extra B is sees k
-extra M is line row m
-extra F is in E|F
-extra G is line col k
-extra G is not sees d
-extra S is not sees g
-extra P is sees s
-extra T is beside o
-solution V=1:6:9 B=1:9:2 M=1:8:3 F=1:3:12 G=1:7:1 S=1:5:6 P=1:2:4 T=1:12:11 C=1:1:5 J=1:4:7 N=1:10:10 ?=1:11:8
+barred animals DCVB F G off 3 q o a
+barred outdoors F F G
+clue D is in C|D
+clue D is col 4
+clue C is border
+clue N dir F -1 1
+clue N is col 7
+clue P only beside v
+clue S is beside 2
+clue F with D
+clue J is line col i
+clue M is on o
+clue M is not areacorner
+clue V is line row a
+clue V is beside j
+clue B is not beside v
+clue G is sees p
+clue G is line row g
+clue * count 0 on q
+extra C is line row j
+extra C is sees i
+extra N is in F|G
+extra P is not sees f
+extra F is line col d
+extra F is not sees q
+extra J is sees a
+extra J is col 10
+extra B is row 6
+extra B is beside i
+solution D=1:4:4 C=1:8:12 N=1:3:7 P=1:10:8 S=1:1:5 F=1:5:3 J=1:11:10 M=1:2:11 V=1:9:1 B=1:6:2 G=1:12:6 ?=1:7:9
 ''',
   '''
 case christmas-huge-148
@@ -66808,90 +66666,94 @@ case christmas-huge-159
 setting ski
 lost mitten
 area A Summit
-area B Pine Forest
-area C Sun Terrace
-area D Rental Hut
-area E Chalet
-area F Ski Lift
-area G Slope
-kind d block fence
-kind b sit garden bench
-kind 0 block small rock
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Pine Forest
+area F Rental Hut
+area G Chalet
+kind i block pylon
+kind 3 sit ski chair
+kind 1 block big rock
+kind h block barrier
+kind p block ski rack
+kind n block snow pile
+kind o sit stool
+kind q sit long bench
 kind l block lantern
 kind j block pine tree
-kind q sit long bench
-kind o sit stool
-kind p block ski rack
-kind y sit corner bench
-kind c block crate
-kind u block long table
+kind 2 block reading lamp
+kind v sit long rug
+kind e block small table
 kind a sit armchair
-kind m block ski lift
-kind k sit fallen tree
-kind s sit sledge
 grid Ski_Slope 12 12
-Cy5 Cy5 C.. C.. C.. G.. G.. G.. Gk9 Gk9 Gk9 G..
-Cy5 C.. Cq3 Cq3 Cq3 G.. G.. G.. G.. G.. G.. G..
-Cp4 C.. C.. C.. C.. Gs. G.. Gj. G.. G.. Gj. G..
-Cp4 Co. C.. C.. C.. Co. G.. G.. G.. G.. G.. G..
-C.. C.. C.. C.. G.. G.. G.. G.. Gka Gka Gka G..
-C.. C.. C.. Gs. G.. A.. A.. A.. G.. G.. G.. G..
-A.. A.. Ad1 Ad1 Ad1 A.. Ab. A.. A.. A.. G.. G..
-A.. A.. A0. A.. A0. A.. A.. A.. A.. Al. Eu8 E..
-A.. A.. A.. A.. A.. A.. A.. Al. A.. E.. Eu8 E..
-Ad2 Ad2 Ad2 D.. Dp6 Fm. F.. A.. A.. E.. E.. Ea.
-A.. Ab. D.. D.. Dp6 D.. D.. D.. E.. E.. E.. E..
-D.. D.. D.. D.. Dc. Dc. Dp7 Dp7 D.. D.. Bj. B..
+Dl. D.. D.. Dl. D.. D.. D.. G.. Gv8 G.. G.. G..
+Dq4 Dq4 Dq4 D.. D.. D.. G.. G.. Gv8 G.. G.. G..
+D.. D.. Do. D.. Do. D.. G.. G.. Gv8 G.. G.. G..
+B.. B.. D.. D.. Gv7 Gv7 Gv7 Ge. G.. G.. Ga. G..
+B.. B.. D.. G.. G.. G.. G.. G.. G.. G.. G.. G..
+B.. Bn. B.. G.. G.. E.. Ej. E.. Ej. Ge. Ga. A..
+Bp3 B.. G.. G.. G.. E.. E.. E.. E.. E.. E.. A..
+Bp3 Bi. C3. Ci. C3. Ci. C3. Ci. C3. Ci. C3. Ai.
+B.. B.. C.. C.. C.. C.. C.. C.. C.. C.. C.. A..
+B.. Bh2 F.. F.. F.. F.. F.. F.. F.. A.. A.. A..
+B.. Bh2 B.. F.. F.. F.. F.. F2. A.. A.. A.. A..
+B.. Bh2 B.. Fp5 Fp5 F.. Fp6 Fp6 F2. A.. A11 A11
 open Ski_Slope 10 4 N window
-open Ski_Slope 11 7 N window
-open Ski_Slope 12 2 N window
-open Ski_Slope 8 11 N window
-open Ski_Slope 9 12 E window
-open Ski_Slope 10 10 W window
-open Ski_Slope 8 10 E door closed
-open Ski_Slope 12 11 N door closed
-person B Blitzen m glasses,scarf
-person M Mrs_Claus f hat,glasses
-person G Ginger m hat
-person N Noel m glasses
-person J Juniper f glasses,scarf
-person P Pebble f glasses
+open Ski_Slope 10 7 N window
+open Ski_Slope 12 9 S window
+open Ski_Slope 2 12 E window
+open Ski_Slope 5 8 S window
+open Ski_Slope 7 3 N window
+open Ski_Slope 6 3 E door
+open Ski_Slope 6 12 W door
+open Ski_Slope 11 3 E door
+open Ski_Slope 11 9 W door closed
+person C Comet m hat
+person J Juniper f glasses
 person T Tinsel m hat
-person S Santa m glasses
-person V Vixen f hat
-person F Frosty m hat,glasses
-person D Dasher m glasses
+person M Mrs_Claus f
+person B Blitzen m
+person G Ginger m
+person N Noel m
+person D Dasher m
+person V Vixen f
+person S Santa m hat,scarf
+person P Pebble f glasses
 silent ? Mitten m
-barred animals BVD D E off b q o y a s
-barred outdoors F D E
-clue B is beside p
-clue M offset J * -3
-clue M is in D|F
-clue M is line col 0
-clue G is beside a
-clue N is col 2
-clue N is beside o
-clue J others glasses 1
-clue P is not sees k
-clue T with M
-clue T is not sees p
-clue S is line col u
-clue S alonewith G
-clue V is beside k
-clue V is line row q
-clue F offset D 2 *
-clue F is not beside l
-clue D is areacorner
-extra G is border
-extra J is col 6
-extra J is not sees l
-extra P is not border
-extra P is not sees u
-extra T is in D|G
-extra S is not sees j
-extra F is in A
-extra D is in G
-solution B=1:5:1 M=1:11:3 G=1:9:12 N=1:3:2 J=1:1:6 P=1:4:5 T=1:12:4 S=1:10:11 V=1:2:10 F=1:8:7 D=1:6:9 ?=1:7:8
+barred animals CBDV F G off 3 o q a
+clue C dir T 1 0
+clue J is in D|E
+clue J dist C 8
+clue T is not in D
+clue M is line row q
+clue M dist D 5
+clue B is line col e
+clue B is row 7
+clue G is sees h
+clue N dir M -1 1
+clue D only beside o
+clue V notwith B
+clue S with P
+clue S is on v
+clue P is col 7
+clue * more D C
+clue * group f not border
+extra C is not sees h
+extra C is not sees p
+extra J is in B|E
+extra T is row 8
+extra M is not sees a
+extra G is in D|F
+extra G is sees p
+extra N is not sees i
+extra N is in B|G
+extra D is line col 3
+extra V is in B|C
+extra V is in A|B
+extra S is not sees e
+extra P is beside v
+solution C=1:10:12 J=1:6:8 T=1:8:5 M=1:2:6 B=1:7:10 G=1:11:4 N=1:1:11 D=1:4:3 V=1:9:2 S=1:3:9 P=1:5:7 ?=1:12:1
 ''',
   '''
 case christmas-huge-160
@@ -67997,84 +67859,92 @@ solution F=1:9:3 T=1:3:8 P=1:6:12 J=1:10:9 B=1:2:4 D=1:8:11 G=1:4:7 C=1:7:2 N=1:
 case christmas-huge-171
 setting ski
 lost wreath
-area A Pine Forest
-area B Slope
-area C Sun Terrace
-area D Chalet
-area E Ski Lift
-area F Rental Hut
-area G Summit
-kind j block pine tree
-kind k sit fallen tree
-kind h block barrier
-kind n block snow pile
-kind l block lantern
-kind q sit long bench
-kind e block small table
-kind u block long table
-kind a sit armchair
-kind m block ski lift
-kind p block ski rack
+area A Summit
+area B Car Park
+area C Piste
+area D Sun Terrace
+area E Chalet
+area F Pine Forest
+area G Rental Hut
+kind i block pylon
+kind 3 sit ski chair
+kind 1 block big rock
 kind 0 block small rock
+kind b sit garden bench
+kind l block lantern
+kind n block snow pile
+kind h block barrier
+kind y sit corner bench
+kind u block long table
+kind e block small table
+kind f block fireplace
+kind v sit long rug
+kind j block pine tree
+kind p block ski rack
+kind x block clothes rack
+kind o sit stool
 grid Ski_Slope 12 12
-D.. D.. D.. D.. Fp7 Bn. B.. Ak1 Ak1 Ak1 A.. A..
-D.. De. D.. D.. Fp7 B.. B.. Aj. A.. A.. A.. A..
-D.. D.. D.. F.. F.. F.. B.. A.. B.. A.. B.. B..
-D.. D.. D.. D.. B.. B.. B.. B.. B.. B.. Bn. B..
-Da. D.. D.. De. B.. B.. Bj. B.. B.. Bj. B.. B..
-Du4 Du4 Da. E.. E.. Ep6 B.. Bh2 Bh2 Bh2 B.. B..
-D.. D.. D.. C.. E.. Ep6 E.. E.. E.. E.. B.. B..
-C.. C.. Cq3 C.. E.. E.. E.. E.. En. Ep5 Ep5 Gq9
-C.. C.. Cq3 En. E.. E.. E.. Em. E.. G.. G.. Gq9
-C.. C.. Cq3 E.. E.. E.. E.. E.. G0. G.. G.. Gq9
-C.. Cl. C.. C.. G.. G.. G.. G.. G.. G.. G.. G..
-C.. Cl. C.. C.. G.. G.. G.. Gq8 Gq8 Gq8 G.. G..
-open Ski_Slope 1 1 N window
-open Ski_Slope 1 2 N window
-open Ski_Slope 5 4 E window
-open Ski_Slope 1 5 N window
-open Ski_Slope 3 6 N window
-person M Mrs_Claus f hat
-person T Tinsel m
-person N Noel m glasses
-person G Ginger m
-person D Dasher m
-person V Vixen f
-person J Juniper f
-person F Frosty m hat,glasses,scarf
+A.. A.. Ai. A.. A.. A.. G.. G.. Gp8 G.. G.. G..
+A.. C.. C3. A.. A.. G.. G.. G.. Gp8 G.. G.. G..
+A.. C.. Ci. A0. A0. G.. G.. G.. G.. G.. G.. Gx9
+A.. C.. C3. F.. E.. Ee. E.. E.. G.. G.. Go. Gx9
+A11 C.. Ci. F.. E.. E.. E.. E.. G.. G.. Gpa Gpa
+A11 C.. C3. Fj. Eu4 E.. Ev6 Ev6 Ev6 E.. Go. G..
+B.. C.. Ci. E.. Eu4 E.. E.. E.. D.. D.. D.. Dy3
+B.. C.. C3. E.. E.. E.. E.. E.. D.. D.. Dy3 Dy3
+B.. C.. Ci. Bh2 Bn. E.. Eu5 E.. Ef. D.. D.. D..
+B.. C.. C3. Bh2 B.. B.. Eu5 E.. E.. E.. Ev7 E..
+Bl. B.. Bi. Bh2 B.. B.. B.. E.. Ee. E.. Ev7 E..
+B.. B.. B.. B.. B.. Bb. B.. E.. E.. E.. Ev7 E..
+open Ski_Slope 5 5 W window
+open Ski_Slope 8 4 S window
+open Ski_Slope 12 8 W window
+open Ski_Slope 1 10 N window
+open Ski_Slope 1 12 E window
+open Ski_Slope 6 12 S window
+open Ski_Slope 7 10 N door
+open Ski_Slope 10 6 E door
+person G Ginger m hat,glasses,scarf
 person B Blitzen m hat,glasses
-person S Santa m hat,glasses,scarf
-person P Pebble f
+person D Dasher m scarf
+person M Mrs_Claus f hat,glasses,scarf
+person C Comet m hat
+person T Tinsel m hat
+person P Pebble f hat
+person F Frosty m scarf
+person J Juniper f hat,glasses
+person V Vixen f hat,glasses,scarf
+person S Santa m hat,glasses
 silent ? Wreath m
-barred animals DVB D F off q a
-barred outdoors F D F
-clue M dist F 6
-clue T others m 2
-clue T is not border
-clue N only on a
-clue G is beside a
-clue D others any 1
-clue V is line col p
-clue V is areacorner
-clue J is row 4
-clue F is beside 0
-clue B is line row l
-clue S dir T 0 1
-clue S is col 8
-clue P is front window
-clue P alonewith D
-extra M is in B|G
-extra M is in A|G
-extra T is in A|D
-extra G is line col q
-extra D is line row n
-extra V is in E|G
-extra J is line col e
-extra B is not sees l
-extra B is beside q
-extra S is not sees p
-extra P is in B|D
-solution M=1:8:12 T=1:3:2 N=1:5:1 G=1:7:3 D=1:1:7 V=1:9:10 J=1:4:4 F=1:11:9 B=1:12:11 S=1:10:8 P=1:2:6 ?=1:6:5
+barred animals BDCV E G off 3 b y o
+barred outdoors F E G
+clue G is border
+clue B is line row 1
+clue D dir P -1 -1
+clue D is not border
+clue M is sees x
+clue C is not sees h
+clue T is line row 0
+clue T is col 6
+clue P only beside y
+clue F others hat 1
+clue F is line row n
+clue J only beside e
+clue J others scarf 1
+clue V is line row u
+clue S alonewith V
+extra G is in E|G
+extra G is in D|E
+extra D is line row 3
+extra M is col 12
+extra C is in B
+extra P is col 11
+extra F is in D|G
+extra J is line row h
+extra V is beside 3
+extra S is not sees 3
+extra S is in B|C
+solution G=1:12:8 B=1:5:4 D=1:2:5 M=1:1:12 C=1:8:1 T=1:3:6 P=1:7:11 F=1:9:10 J=1:10:9 V=1:6:2 S=1:4:3 ?=1:11:7
 ''',
   '''
 case christmas-huge-172
@@ -69142,89 +69012,95 @@ solution P=1:11:6 J=1:6:12 M=1:7:8 S=1:4:7 N=1:8:9 V=1:3:2 D=1:9:10 G=1:1:11 C=1
 case christmas-huge-183
 setting ski
 lost present
-area A Slope
-area B Chalet
-area C Sun Terrace
+area A Summit
+area B Car Park
+area C Piste
 area D Pine Forest
-area E Ski Lift
-area F Rental Hut
-area G Summit
-kind s sit sledge
-kind e block small table
+area E Rental Hut
+area F Sun Terrace
+area G Chalet
+kind i block pylon
+kind 3 sit ski chair
+kind n block snow pile
 kind l block lantern
-kind o sit stool
-kind y sit corner bench
+kind q sit long bench
 kind j block pine tree
-kind m block ski lift
-kind h block barrier
+kind d block fence
 kind p block ski rack
 kind w block service desk
-kind x block clothes rack
-kind d block fence
-kind n block snow pile
+kind c block crate
+kind o sit stool
+kind t sit corner sofa
+kind r sit round rug
+kind e block small table
+kind f block fireplace
 grid Ski_Slope 12 12
-G.. G.. G.. G.. D.. D.. D.. D.. C.. E.. E.. Eh3
-G.. G.. G.. G.. Dj. D.. D.. D.. C.. E.. Em. Eh3
-G.. G.. G.. G.. Dj. D.. D.. D.. C.. E.. E.. Eh3
-A.. G.. Gd9 Gd9 Gd9 Gn. Cy1 Cy1 C.. C.. E.. E..
-A.. As. Gn. B.. B.. Be. F.. Cy1 C.. Cl. E.. E..
-As. A.. A.. A.. B.. B.. F.. F.. C.. C.. C.. C..
-F.. F.. F.. F.. F.. F.. F.. C.. C.. C.. C.. C..
-F.. Fp6 F.. F.. F.. F.. F.. C.. C.. C.. C.. C..
-Fw8 Fp6 F.. F.. Cy2 Cy2 C.. C.. C.. C.. C.. C..
-Fw8 F.. Fx7 F.. F.. Cy2 C.. C.. C.. C.. C.. C..
-F.. F.. Fx7 Fp4 F.. Fw5 C.. C.. Cl. C.. C.. C..
-F.. F.. F.. Fp4 F.. Fw5 Co. C.. C.. Ce. Co. C..
-open Ski_Slope 5 4 N window
-open Ski_Slope 5 4 W window
-open Ski_Slope 5 7 N window
-open Ski_Slope 7 2 N window
-open Ski_Slope 8 1 W window
-open Ski_Slope 5 6 N door
-person C Comet m hat
-person S Santa m hat,scarf
-person V Vixen f hat
-person M Mrs_Claus f hat,scarf
-person T Tinsel m glasses
-person F Frosty m
-person D Dasher m
+D.. Dn. D.. Dj. D.. G.. G.. G.. Ge. G.. G.. G..
+Dd2 Dd2 Dd2 D.. Dn. G.. G.. G.. G.. G.. Gt7 Gt7
+D.. D.. D.. D.. D.. G.. G.. G.. Ge. G.. G.. Gt7
+D.. D.. D.. Dj. F.. F.. G.. Fo. F.. F.. Gf. Gr.
+E.. Ew4 Ep3 Ep3 E.. F.. F.. F.. F.. F.. F.. F..
+E.. Ew4 E.. E.. F.. Fp6 Fp6 F.. F.. F.. F.. F..
+E.. E.. E.. E.. F.. F.. Fq5 Fq5 Fq5 F.. F.. F..
+Ec. E.. E.. E.. F.. F.. Fo. F.. F.. A.. An. An.
+Ec. B.. C.. C.. C.. C.. C.. C.. C.. C.. C.. A..
+B.. Bi. C3. Ci. C3. Ci. C3. Ci. C3. Ci. C3. Ai.
+Bq1 Bq1 Bq1 B.. B.. B.. A.. A.. A.. A.. A.. A..
+B.. B.. B.. B.. B.. B.. Al. A.. A.. A.. A.. Al.
+open Ski_Slope 5 2 N window
+open Ski_Slope 7 4 E window
+open Ski_Slope 8 4 S window
+open Ski_Slope 1 8 N window
+open Ski_Slope 1 12 N window
+open Ski_Slope 3 6 S window
+open Ski_Slope 4 3 S door closed
+open Ski_Slope 4 8 N door
+open Ski_Slope 10 1 N door
+person G Ginger m
+person B Blitzen m
 person N Noel m hat
-person P Pebble f
-person G Ginger m glasses
-person B Blitzen m hat
+person V Vixen f
+person T Tinsel m hat,scarf
+person C Comet m hat
+person J Juniper f scarf
+person D Dasher m
+person F Frosty m hat
+person M Mrs_Claus f hat,glasses
+person S Santa m hat
 silent ? Present m
-barred animals CVDB B F off s o y
-barred outdoors F B F
-clue C offset V 1 2
-clue S is not sees w
-clue V dir T -1 0
-clue V others scarf 1
-clue M notwith G
-clue T notwith V
-clue F is in B|C
-clue D is col 2
-clue D is line row m
-clue N offset C -2 -1
-clue N is line row p
-clue P with S
-clue G others m 2
-clue G is sees p
-clue B is line col j
-clue * group scarf border
-extra C is not sees p
-extra S is in D|F
-extra S is in E|F
-extra V is line row y
-extra M is not sees j
-extra M is border
-extra T is in B|F
-extra T is line row x
-extra F is not border
-extra N is in C|E
-extra P is line row n
-extra P is not sees h
-extra G is in F|G
-solution C=1:10:11 S=1:12:3 V=1:9:9 M=1:6:12 T=1:11:1 F=1:4:8 D=1:2:2 N=1:8:10 P=1:5:7 G=1:7:4 B=1:1:5 ?=1:3:6
+barred animals BVCD E G off 3 q o t
+barred outdoors F E G
+clue G offset S -3 *
+clue G is beside q
+clue B is line col l
+clue N is not in B
+clue V offset M 1 -1
+clue T with S
+clue C alonewith G B
+clue C only beside o
+clue J only beside e
+clue D is not sees p
+clue F offset D -3 2
+clue M is line col r
+clue S is sees c
+extra G is line col i
+extra B is line col p
+extra B is in A|F
+extra N is in E|G
+extra N is not sees q
+extra V is in A|E
+extra T is in B|D
+extra T is in B|C
+extra C is line row o
+extra J is line row t
+extra J is not sees o
+extra D is sees j
+extra D is col 3
+extra F is not sees d
+extra F is in D|G
+extra M is in A
+extra S is in B|F
+solution G=1:7:10 B=1:5:7 N=1:6:4 V=1:12:11 T=1:9:2 C=1:8:8 J=1:2:9 D=1:4:3 F=1:1:5 M=1:11:12 S=1:10:1 ?=1:3:6
 ''',
   '''
 case christmas-huge-184
@@ -70320,89 +70196,90 @@ solution F=1:2:1 G=1:1:9 B=1:5:11 S=1:7:7 M=1:3:5 N=1:11:8 C=1:12:12 T=1:9:6 P=1
 case christmas-huge-195
 setting ski
 lost mitten
-area A Pine Forest
-area B Rental Hut
-area C Ski Lift
-area D Slope
+area A Summit
+area B Car Park
+area C Piste
+area D Rental Hut
 area E Chalet
-area F Summit
-area G Sun Terrace
-kind j block pine tree
-kind z block log pile
+area F Sun Terrace
+area G Pine Forest
+kind i block pylon
+kind 3 sit ski chair
+kind q sit long bench
+kind b sit garden bench
+kind h block barrier
 kind n block snow pile
 kind p block ski rack
-kind m block ski lift
-kind h block barrier
-kind l block lantern
-kind s sit sledge
-kind f block fireplace
-kind u block long table
-kind r sit round rug
 kind e block small table
-kind b sit garden bench
+kind t sit corner sofa
+kind r sit round rug
+kind o sit stool
+kind j block pine tree
 kind d block fence
-kind q sit long bench
 grid Ski_Slope 12 12
-A.. A.. Az2 Az2 Az2 A.. A.. Aj. C.. Ch5 C.. C..
-A.. A.. A.. A.. A.. A.. A.. Cl. C.. Ch5 C.. C..
-A.. A.. A.. Az1 A.. An. A.. C.. C.. Ch5 C.. C..
-A.. An. Aj. Az1 A.. A.. G.. G.. Gq9 C.. C.. C..
-A.. A.. A.. Az1 E.. E.. G.. G.. Gq9 G.. C.. C..
-A.. A.. E.. E.. E.. Er. E.. E.. Gq9 G.. C.. C..
-A.. E.. Ee. Eu7 Eu7 E.. E.. E.. G.. G.. Cm. C..
-A.. E.. E.. E.. E.. E.. Ef. F.. Fl. F.. Cp4 Cp4
-E.. Ee. E.. E.. E.. E.. D.. F.. F.. F.. F.. F..
-E.. E.. Eu6 E.. D.. D.. D.. F.. Fd8 Fd8 Fd8 Fb.
-E.. E.. Eu6 D.. Ds. Ds. Bp3 F.. F.. F.. Fl. Fb.
-E.. Er. B.. B.. B.. B.. Bp3 F.. F.. F.. F.. F..
-open Ski_Slope 11 7 N window
-open Ski_Slope 12 5 N window
-open Ski_Slope 12 6 N window
-open Ski_Slope 6 8 E window
-open Ski_Slope 7 8 S window
-open Ski_Slope 11 1 W window
-open Ski_Slope 6 2 S door
-open Ski_Slope 12 4 N door closed
-person F Frosty m
-person N Noel m
+G.. G.. G.. G.. Gj. G.. Bn. B.. B.. B.. B.. B..
+G.. G.. G.. Gn. G.. G.. Bh2 Bh2 Bh2 B.. B.. B..
+G.. Gn. Gd6 Gd6 Gd6 G.. Bb. Bq1 Bq1 Bq1 Bn. B..
+G.. C.. C.. C.. C.. C.. C.. C.. C.. C.. B.. B..
+Ai. C3. Ci. C3. Ci. C3. Ci. C3. Ci. C3. Bi. B..
+A.. A.. F.. F.. F.. D.. D.. D.. D.. B.. B.. B..
+A.. A.. F.. F.. F.. F.. Dp3 Dp3 D.. B.. B.. B..
+F.. Fo. Fe. F.. Fo. F.. F.. E.. E.. Bb. B.. B..
+F.. F.. F.. Fp5 Fe. F.. E.. E.. B.. B.. B.. B..
+F.. F.. F.. Fp5 F.. F.. E.. E.. E.. E.. B.. B..
+F.. F.. F.. F.. F.. Et4 E.. E.. E.. E.. B.. B..
+F.. F.. F.. Er. Et4 Et4 Ee. E.. E.. E.. Ee. E..
+open Ski_Slope 6 6 S window
+open Ski_Slope 6 9 N window
+open Ski_Slope 7 7 W window
+open Ski_Slope 10 10 N window
+open Ski_Slope 11 10 E window
+open Ski_Slope 12 12 E window
+open Ski_Slope 5 7 S door closed
+open Ski_Slope 6 6 W door
+person F Frosty m glasses,scarf
 person B Blitzen m glasses
-person M Mrs_Claus f hat
-person V Vixen f hat
-person J Juniper f hat,glasses,scarf
-person C Comet m scarf
-person D Dasher m hat
+person P Pebble f hat,scarf
+person J Juniper f
 person T Tinsel m glasses,scarf
-person P Pebble f scarf
-person S Santa m
+person C Comet m hat
+person V Vixen f
+person D Dasher m glasses
+person M Mrs_Claus f
+person S Santa m hat,scarf
+person G Ginger m
 silent ? Mitten m
-barred animals BVCD B E off s b q
-barred outdoors F B E
-clue F offset B * 3
-clue N is beside f
-clue N others f 1
-clue B is not sees d
-clue M is in B|E
-clue V is front door
-clue J only beside u
-clue C is sees e
-clue C alonewith D T
-clue D is not sees u
-clue T dist B 8
-clue P is in G
-clue S dist C 10
-clue S is row 5
-extra F is not sees n
-extra F is not sees r
-extra B is line col d
-extra M is in B|D
-extra J is sees f
-extra D is not sees e
-extra D is not sees l
-extra T is not border
-extra T is line col u
-extra P is line col j
+barred animals BCVD D E off 3 q b t o
+barred outdoors F D E
+clue F is border
+clue F is line col r
+clue B is line col i
+clue P is sees b
+clue J others scarf 2
+clue T is line col o
+clue T others f 2
+clue C is row 2
+clue V diag S
+clue V alonewith F
+clue D only beside e
+clue M with C
+clue S is line col q
+clue G is beside b
+extra B is in A|D
+extra P is in E|F
+extra P is not sees e
+extra J is line col e
+extra J is in E|G
+extra T is not sees d
+extra C is not sees q
+extra C is in B|C
+extra V is beside d
+extra D is line row p
+extra M is in A|B
 extra S is in A|C
-solution F=1:10:12 N=1:7:7 B=1:1:9 M=1:12:6 V=1:11:4 J=1:8:5 C=1:6:2 D=1:2:1 T=1:3:3 P=1:4:8 S=1:5:11 ?=1:9:10
+extra S is line col p
+extra G is line row e
+solution F=1:1:4 B=1:6:1 P=1:11:10 J=1:10:7 T=1:12:5 C=1:2:12 V=1:3:6 D=1:7:3 M=1:9:9 S=1:5:8 G=1:8:11 ?=1:4:2
 ''',
   '''
 case christmas-huge-196

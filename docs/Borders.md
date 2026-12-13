@@ -646,7 +646,7 @@ with `RUBY_SHOTS`); every place in `output/scratch/more72/` (`sheet*.png`, `new_
   in-train floor not see-through": the rails no longer show through a car's floor. "The engine
   room lit as if by two front and two side windows (not drawn)" and "the window at row 1 col 4
   has no purpose": the generator gave every room indoors its windows (GEN-087) and the engine is
-  one; now no engine has a window (GEN-103) and the board lights it from four (`engineDaylight`
+  one; now no engine has a window (GEN-104) and the board lights it from four (`engineDaylight`
   in `lib/widgets/grid_light.dart`). The packs were made again. "Platforms on asphalt, not
   cobbles": done on main the same morning (`floors/stone` redrawn as asphalt).
 - **Grid lines** ("more contrast, the light line a little lighter, the dark lines a little

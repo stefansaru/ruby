@@ -172,7 +172,7 @@ class GridLight {
     return GridLight._(levels, indoor, shadows, lights, daylight, through);
   }
 
-  /// The daylight of a station's engine (GEN-103; owner, 2026-12-13,
+  /// The daylight of a station's engine (GEN-104; owner, 2026-12-13,
   /// 14.jpeg: "the engine room lit as if by two front and two side windows
   /// (not drawn)"): a window on the front of each square of its nose line,
   /// heading away from its cab, and one on the outer side of each square of

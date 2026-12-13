@@ -318,7 +318,7 @@ void main() {
     () {
       for (final s in christmasSettings) {
         for (final a in s.areas) {
-          final floor = floorOfArea[a.name] ?? christmasFloorOfArea[a.name];
+          final floor = floorOf(a.name, s.id);
           expect(floor, isNotNull, reason: '${s.id}: ${a.name}');
           expect(drawn('floors', floor!), isTrue, reason: floor);
         }

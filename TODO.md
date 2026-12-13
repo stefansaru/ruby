@@ -2495,7 +2495,17 @@ in docs/History.md). Every item named here says what is left.
   kind); fences and railings keep square corners; the three disputed audit findings (A-10 two rug
   drawings on one board, B-12 a window pane past the wall, B-19 the train seats): pictures of the
   options, then ask again; the 44 disputed minor faults: a review page with a tick per item.
+  - [x] **Done 2026-12-13 (worktree agent):** no decor on the Sledge Hill: `decorHillAreas`
+    and the snow drawings out of `board_decor.dart` and assets (drafts kept in
+    `sprites/pixellab/decor/`, `install_hills.py` skips them); `rulings_1213_test`. Pictures in
+    output/scratch/more78.
 - Owner 2026-12-13, on the disputed three (output/scratch/more75): A-10 keep two rug drawings on one board; B-12 the window seat's pane kept inside the wall, drawn like the other windows; B-19 the train seats facing each other in turn (the seat and its mirror).
+  - [x] **Done 2026-12-13 (worktree agent):** B-12 option B: the window seat's own pane cut at
+    the wall line's inner edge, the wall's window drawn as every other window (`BoardObjects`,
+    `CaseGrid._openings`). B-19 option B: the train seats face each other in turn along a row of
+    their carriage, one drawing and its mirror (`facingPairKinds`, `pairFacing`, `variantsOf`;
+    `train_seat_2`'s back corrected to the left). `test/widgets/rulings_1213_test.dart`;
+    output/scratch/more78.
 - Owner 2026-12-13, the 44 disputed minor faults (review page disputed_44.html): 34 leave, 3 no
   choice (rock_pool_lying_v2, door_side_log_v1, train_nose_n_vintage_v2: left), 7 redraw:
   - ski_lift_v1/v2: "make this object bigger, like two squares tall, show the cable. In the ski
@@ -2513,6 +2523,17 @@ in docs/History.md). Every item named here says what is left.
     on it"; toy_counter: "should define placement points for additional objects on these
     counters" (tops placement points per counter drawing, like the perch points);
     door_side_log_v1: "i don't understand the problem, please show me a visual on the problem".
+  - [x] **Done 2026-12-13 (worktree agent):** bar_counter_standing_v2 redrawn with three taps
+    (edit_image_pro_flash) and installed as `wide/bar_counter_v2`; vanity_unit_standing_v1
+    redrawn with its mirror along the left edge (pro flash 64 x 128) as `wide/vanity_unit_v1`, the
+    vanity unit backed (the mirror to the nearer wall); the old drafts in `replaced/` (`_r9`).
+    train_nose_n_vintage_v1 kept in `sprites/pixellab/raw` for later use; the 2-wide noses (128 x
+    64) are only on the walls branch `bravo-borders`, so main keeps its noses until it is merged
+    (skipped). The toy counter's placement points: `assets/art/top_spots.json`
+    (`tool/make_top_spots.py`), points where tops stand on all 86 blank counter and table
+    drawings, used by the tops placement (`lib/widgets/top_spots.dart`); the toy counter drawn
+    blank (its bears taken off by PixelLab) with its teddies as its own tops
+    (`tops/teddy_bear`, `_2`). `test/widgets/top_spots_test.dart`. PixelLab 48 generations.
 - Owner 2026-12-13, on the options (output/scratch/more76): the stone floor stays plain stone with
   no joints (D; the square-tile drafts v2/v3 dropped); the log door draft stays unused; counter
   names keep coming from the kind (its tops match it). The ski resort, concept C: pylons as
@@ -2549,14 +2570,75 @@ in docs/History.md). Every item named here says what is left.
     the lip on the bottom edge under its row's objects (in front it cut a quarter off them; a
     choice to confirm). docs/Borders.md 10, APP-UX-043; planner and painter tests; pictures
     output/scratch/more79/. Main merged into the branch first.
+- Owner 2026-12-13 13:39 (input/station_chair.png): "The Chair in the station room should look like a station area specific chair": the seat kind in the station's Waiting Room (today the train carriage seat drawing) gets a station drawing (a wooden station bench or linked waiting-room seats), by room: the drawing chosen by the area it stands in, the kind and its rules unchanged.
+- Owner 2026-12-13 (a standing rule): "In principle, the objects design must be representative of the design specific in their compatible destined areas": every kind's drawing is chosen by the area (and place, period, mode) it stands in; a kind shared by several areas has a drawing per area style where they differ (a station bench in a waiting room, a carriage seat in a train car...). Audit every kind that appears in more than one kind of area, list where its drawing does not fit, and draw the missing area variants through docs/ArtPipeline.md; add this rule to ArtPipeline.md (a lesson) and the art spec.
+- Owner 2026-12-13 13:43 (input/solved_on_counter.png): "The painting is not behind the counter, it is on the counter": the solved line (and story/hint sentences about the found object) says the object is ON a staff counter ("found the painting on the checkout counter"); "behind" is only for a person standing on a staff counter's square (GEN-099); every language.
+- Owner 2026-12-13 13:44 (input/reflection_grass.png): "Floating object reflection should not appear on the grass, or non water area underneath": reflections (of floating objects, boats, people on them) are clipped to water squares, never drawn over a land square or the shore's spill.
+- Owner 2026-12-13: "Let's drop the "behind counter" and replace it with "beside counter" because
+  it is too confusing." Ruled: GEN-099 reversed: staff counters become ordinary objects nobody
+  stands on (sit: false); clues about them say "beside"; the "Behind" glossary card and wording
+  retired (to History.md with the reasons and dates); the counters keep their drawings (props
+  facing away are harmless); the generator and solvers follow; every pack and the book cases are
+  made again (say how many changed); the lessons checked.
 - Owner 2026-12-13 13:51 (input/shore_sawtooth.png): the water's edge (the shore against land) is a sawtooth: make it rounded and slightly moving (the breathing foam), and the corners of water areas (e.g. the pond's corner at row 2, col 2) properly rounded, as the low edges' rounded corners.
   - [x] **Done 2026-12-13 (worktree agent), on branch `bravo-borders` (walls_branch_r3.apk):** the
     bank in soft scallops that drift (about 9 s a scallop), the foam on the water only, outer
     corners of the water rounded 20 px, inner corners a quarter disc of bank. docs/Borders.md 10;
     `border_paint_test`; pictures output/scratch/more79/r2/18_pond_before_vs_after.png.
-- Owner 2026-12-13 14:12 (input/train_inside.png): "The objects inside of the train should be drawn on top of the train. Currently chairs appear behind the train outer shell" (a car's objects over its shell's rim, heads on top). "Street lamps should be placed closer to the center of the square and should protrude on the square above or over the top edge of the grid on top of the numbers" (the street lamp's base near the square's centre, its post rising into the square above, in row 1 over the column numbers, as tall drawings do).
+- Owner 2026-12-13 13:56 (input/bamboo_raft.png): "Bamboo looks like a raft. Please remake this to show the bamboo bush": the standing bamboo (two squares down a column, drawn as lying canes like a raft) redrawn as an upright clump of bamboo canes with leaves, front-on 3/4, narrow (one column), its lying and other variants checked too; through docs/ArtPipeline.md and check_art.py.
+- Owner 2026-12-13 14:12 (input/train_inside.png): "The objects inside of the train should be
+  drawn on top of the train. Currently chairs appear behind the train outer shell." (the car
+  shell's top rim covers the seats: objects inside a car draw over its shell). "Street lamps should
+  be placed closer to the center of the square and should protrude on the square above or over the
+  top edge of the grid on top of the numbers" (the street lamp's base near the square's centre,
+  its post rising into the square above, in row 1 over the column numbers, as tall drawings do).
   - [x] **Done 2026-12-13 (worktree agent), on branch `bravo-borders` (walls_branch_r3.apk):** the
     shells drawn before the objects (seats and tables over the rim, heads over both); the street
     lamp, street clock and lantern 0.4 of a square up, rising into the square above and over the
     numbers in row 1 (the floor lamp left: a question). docs/Borders.md 10,
     `test/widgets/train_inside_test.dart`; output/scratch/more79/r2/19_train_inside_before_vs_after.png.
+  - **Done 2026-12-13 (worktree agent, branch not merged):** the `Resort` plan (GEN-103):
+    pylons in one line from the Summit to the Car Park, a pylon every second square, ski chairs
+    between; the Piste in the Slope's place along the lift; the Car Park (snowy asphalt); the
+    one-square ski lift retired; cables, hanging bobbing chairs and the Piste's poles drawn by
+    code; ten languages (agent drafts: TODO 142); art drafts through the pipeline (35
+    generations) awaiting the owner's review; 98 Ski Slope cases made again. Pictures
+    output/scratch/more77/. DoneLog.
+- Owner 2026-12-13 (a Romanian speaker, relayed by the coordinator): the Romanian count of the
+  others in Cats becomes "Era în aceeași zonă cu încă o pisică." / "... cu încă un motan.";
+  several "Era în aceeași zonă cu încă 2 pisici." / "... cu încă 2 motani."; none "Nu mai era
+  nicio altă pisică în zona ei." / "Nu mai era niciun alt motan în zona sa."; motan/motani only
+  when every cat counted is male, else pisică/pisici; no "pisică femelă" there.
+  - [x] **Done 2026-12-13 (worktree agent):** in every count of the others by sex or look
+    (`ro_statements.dart`, `Others`), the other stories with their own nouns; "zona ei" for a
+    female speaker, "zona sa" otherwise; Translation.md; `test/lang/midday_rewordings_test.dart`.
+- Owner 2026-12-13 (input/solved_on_counter.png): the solved line said "Dan found the painting
+  behind the checkout counter"; the find lies ON a staff counter. (Later the same day the owner
+  dropped "behind the counter" altogether; another agent does that rule change.)
+  - [x] **Done 2026-12-13 (worktree agent), harmless with the later ruling:** the solved line
+    says "on" (auf, sur, sobre, su, na, no/em, pe) for a find on a staff counter in every
+    language (`*_story.dart`, `solvedLine`); `test/lang/find_on_counter_test.dart`.
+- Owner 2026-12-13 (input/reflection_grass.png, a campsite lake): "Floating object reflection
+  should not appear on the grass, or non water area underneath".
+  - [x] **Done 2026-12-13 (worktree agent), main's part:** in main every reflection is already
+    clipped to the water squares (`paintReflection` with the water path); a painter test, a float
+    on the water square above a land square (`test/widgets/reflection_clip_test.dart`). The
+    screenshot's shore fringe (land spilled over the water) is the walls branch `bravo-borders`
+    (`border_paint.dart`, R1 soft edges): there the reflection clip must also leave out the
+    fringe's path. Not on main; to do on that branch.
+- Owner 2026-12-13 (input/bamboo_raft.png, a park): "Bamboo looks like a raft. Please remake this
+  to show the bamboo bush".
+  - [x] **Done 2026-12-13 (worktree agent):** the standing bamboo (`wide/bamboo_v1`, `_v2`)
+    redrawn as an upright clump of canes with leaves, one column wide, two squares tall with a
+    rise of 2 (PixelLab pro flash 64 x 176, the lying bamboo as style; v2 its mirror in a lighter
+    green); the lying ones were already upright clumps and stay. Old drafts in `replaced/*_r9`.
+    Pictures in output/scratch/more78.
+- Owner 2026-12-13, on walls round 3 (output/scratch/more79/r2): (1) walls sit exactly on the
+  boundary line: the farm wall at row 4 belongs on the line between rows 3 and 4, overlapping row 3
+  a little (centred on the line, rising into the square above), not hanging inside the lower room;
+  (2) the ladybird walks backwards: its walk faces its direction of travel; (3) the engine room's
+  floor opaque, never see-through; (4) the train's walls still look off: "I wanted to see a wall
+  like the one on the bottom of row 5, between rows 4 and 5" (the platform/room separators drawn
+  as that wall); (5) the Lawn/Path and Path/Playground edges look weird: use the old sawtooth edge
+  (as the pond had) for the connection lines between land areas such as lawn/path and
+  path/playground. "please install the latest on my phone".

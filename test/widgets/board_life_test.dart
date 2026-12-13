@@ -22,6 +22,7 @@ import 'package:ruby/widgets/board_objects.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/grid_light.dart';
 import 'package:ruby/widgets/life_frames.dart';
+import 'package:ruby/widgets/ski_lift_paint.dart' show cableInk;
 
 const Size _box = Size(360, 360);
 
@@ -69,6 +70,19 @@ Future<Art> _art(WidgetTester tester) async {
       32,
       const Rect.fromLTWH(4, 16, 24, 10),
       const Color(0xFF7C3F26),
+    );
+    // The ski lift (GEN-103): a pylon of 64 a square rising 10, a chair.
+    images['objects/pylon'] = await _drawing(
+      64,
+      74,
+      const Rect.fromLTWH(10, 0, 44, 72),
+      const Color(0xFF2C5A34),
+    );
+    images['objects/ski_chair'] = await _drawing(
+      64,
+      64,
+      const Rect.fromLTWH(17, 1, 30, 62),
+      const Color(0xFFC0282D),
     );
     for (final name in <String>['anna', 'ben', 'cora', 'dan']) {
       images['people_heads/$name'] = await _drawing(
@@ -759,4 +773,81 @@ solution A=1:2:2 B=1:1:3 D=1:3:1
     );
     expect(_draws(still, head), isNotEmpty);
   });
+
+  testWidgets('GEN-103 a head on a ski chair bobs with it, the cable is '
+      'drawn only between the pylons, and the still board is still', (
+    tester,
+  ) async {
+    final art = await _art(tester);
+    Art.loaded.value = art;
+    addTearDown(() => Art.loaded.value = null);
+    final c = parseCase(_ski);
+    final chair = c.grids.first.cellAt[1][1];
+    final s = CaseSession(c)..place(0, chair);
+    final group = objectsOf(c).firstWhere((g) => g.contains(chair));
+    var t = 0.0;
+    while (floatBob(c, group, t) == 0 && t < 100) {
+      t += 0.05;
+    }
+    expect(floatBob(c, group, t), isNot(0), reason: 'a chair bobs anywhere');
+    expect(floatBob(c, group, null), 0, reason: 'still: no bob');
+    final head = art.drawing('people_heads/anna')!;
+    final chairImage = art.drawing('objects/ski_chair')!;
+    Rect last(List<(Symbol, List<dynamic>)> calls, ui.Image image) =>
+        calls[_draws(calls, image).last].$2[2] as Rect;
+    await _pump(tester, s, life: ValueNotifier<double>(t));
+    final moving = _calls(tester);
+    await _pump(tester, s);
+    final still = _calls(tester);
+    final rose = last(still, head).top - last(moving, head).top;
+    final drawn = _draws(moving, chairImage).last;
+    final ups = <double>[
+      for (final call in moving.sublist(0, drawn))
+        if (call.$1 == #translate && call.$2[0] == 0) -(call.$2[1] as double),
+    ];
+    expect(rose, isNot(0));
+    expect(ups, contains(closeTo(rose, 1e-6)), reason: 'rides its chair');
+    // Two cables, each from the pylon at the top to the pylon at the
+    // bottom, either side of the column's middle: nowhere else.
+    final lines = <(Offset, Offset)>[
+      for (final call in still)
+        if (call.$1 == #drawLine &&
+            (call.$2[2] as Paint).color.toARGB32() == cableInk.toARGB32())
+          (call.$2[0] as Offset, call.$2[1] as Offset),
+    ];
+    // The board is three squares wide: the column's middle is its middle.
+    final width = _box.width;
+    expect(lines, hasLength(2));
+    final gap = (lines[0].$1.dx - lines[1].$1.dx).abs();
+    expect(gap, greaterThan(0));
+    for (final (a, b) in lines) {
+      expect(a.dx, b.dx, reason: 'down the column');
+      expect(b.dy - a.dy, greaterThan(gap * 2), reason: 'pylon to pylon');
+    }
+    expect(
+      (lines[0].$1.dx + lines[1].$1.dx) / 2,
+      closeTo(width / 2, 2),
+      reason: 'either side of the lift',
+    );
+  });
 }
+
+/// A ski lift of three squares (GEN-103): a pylon in the Summit, a chair on
+/// the Piste, a pylon in the Car Park.
+const String _ski = '''
+case test-ski
+setting ski
+area S Summit
+area P Piste
+area C Car Park
+kind i block pylon
+kind 3 sit ski chair
+grid Ski 3 3
+S.. Si. S..
+S.. P3. P..
+S.. Ci. C..
+person A Anna f
+person B Ben m
+silent D Dan m
+solution A=1:2:2 B=1:3:1 D=1:1:3
+''';

@@ -312,6 +312,8 @@ const Map<String, DeNoun> dePlurals = <String, DeNoun>{
   'shop counter': DeNoun('Kassen', _p),
   'skylight': DeNoun('Dachfenster', _p),
   'sledge': DeNoun('Schlitten', _p),
+  'ski chair': DeNoun('Liftsessel', _p),
+  'pylon': DeNoun('Liftstützen', _p),
   'sleigh': DeNoun('Rentierschlitten', _p),
   'slide': DeNoun('Rutschen', _p),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -604,6 +606,9 @@ const Map<String, DeNoun> deObjects = <String, DeNoun>{
   'planter': DeNoun('Pflanzkübel', _m),
   // Drawn as a chair lift (owner, 2026-12-04); not "Lift", the area.
   'ski lift': DeNoun('Sessellift', _m),
+  // The lift of concept C (GEN-103, 2026-12-13; agent draft, TODO 142).
+  'pylon': DeNoun('Liftstütze', _f),
+  'ski chair': DeNoun('Liftsessel', _m),
   'ski rack': DeNoun('Skiständer', _m),
   // Not "Treppe": the Stairwell is the "Treppenhaus".
   'steps': DeNoun('Stufen', _p),
@@ -821,10 +826,9 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   // The hall, not the whole station (ChatGPT final + Gemini, 2026-12-07,
   // open rows; "Bahnhof" until then).
   'Station Hall': DeArea('Bahnhofshalle', _f),
-  // "Slope" in English: the ski slope's piste.
-  'Slope': DeArea('Piste', _f, 'auf'),
-  // "Base Station" in English: the chair lift is an object.
-  'Ski Lift': DeArea('Talstation', _f),
+  // The ski resort's groomed run (GEN-103, 2026-12-13), the Slope's word
+  // until then; its Car Park is the "Parkplatz" of the list.
+  'Piste': DeArea('Piste', _f, 'auf'),
   'Chalet': DeArea('Chalet', _n),
   // Not "Skiverleih": the ski rack is an object.
   'Rental Hut': DeArea('Verleih', _m),

@@ -296,7 +296,7 @@ void main() {
     );
   });
 
-  test('GEN-103 a station engine is lit as by two front and two side windows, '
+  test('GEN-104 a station engine is lit as by two front and two side windows, '
       'none drawn (owner, 2026-12-13, 14.jpeg)', () {
     final c = parseCase(
       casePacks['easy']!.firstWhere((t) => t.startsWith('case easy-043\n')),

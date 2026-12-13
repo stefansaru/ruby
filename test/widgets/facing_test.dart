@@ -142,11 +142,13 @@ void main() {
     expect(mirrorBack(c, bed, 'wide/bed_h1'), isTrue);
     expect(mirrorBack(c, bed, 'wide/bed_h2'), isTrue);
     // The seat: the Dining Car beyond column 2, column 1 of Second Class
-    // on its left. The blue seat has its back on the left, the red one on
-    // the right already.
+    // on its left. Both seat drawings have their back at the left (looked
+    // at on 2026-12-13): both are mirrored. Alone in its row it is not
+    // paired with another (`pairFacing`, B-19 option B).
     expect(nearerWall(c, seat), Back.right);
+    expect(pairFacing(c, seat), isNull);
     expect(mirrorBack(c, seat, 'objects/train_seat'), isTrue);
-    expect(mirrorBack(c, seat, 'objects/train_seat_2'), isFalse);
+    expect(mirrorBack(c, seat, 'objects/train_seat_2'), isTrue);
     // Nothing else on the page has a back.
     expect(nearerWall(c, groupOf(c, 'suitcase')), isNull);
     expect(nearerWall(c, groupOf(c, 'small table')), isNull);
@@ -169,9 +171,10 @@ void main() {
       mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat'),
       isFalse,
     );
+    // Both seat drawings have their back at the left (2026-12-13).
     expect(
       mirrorBack(c, groupOf(c, 'train seat'), 'objects/train_seat_2'),
-      isTrue,
+      isFalse,
     );
     // A seat between two area borders, as near each (Second Class on its
     // left, First Class on its right): drawn as it is.

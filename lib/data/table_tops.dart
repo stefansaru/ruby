@@ -53,10 +53,16 @@ const List<String> topNames = <String>[
   'candle',
   'cash_register_back',
   'screen_back',
+  // The toy counter's teddy bears, cut from its drawing when it was drawn
+  // blank (owner, 2026-12-13: "placement points for additional objects on
+  // these counters"; assets/art/top_spots.json). A teddy is no lost thing
+  // of any mode (the Christmas toys lost are the drum and the train).
+  'teddy_bear',
+  'teddy_bear_2',
 ];
 
 /// The object kinds that get a top: every kind with a blank drawing (the
-/// seventeen of 2026-12-11).
+/// seventeen of 2026-12-11, and the toy counter since 2026-12-13).
 const Set<String> tableKinds = <String>{
   'small table',
   'dining table',
@@ -75,6 +81,7 @@ const Set<String> tableKinds = <String>{
   'bank teller counter',
   'bar counter',
   'reception desk',
+  'toy counter',
 };
 
 /// The tops a kind carries wherever it stands, before its room's: the
@@ -95,6 +102,8 @@ const Map<String, List<String>> kindTops = <String, List<String>>{
   'reception desk': <String>['bell', 'screen_back'],
   'corner desk': <String>['screen', 'papers'],
   'long desk': <String>['screen', 'papers'],
+  // Its teddies (the "teddy counter" in English), one of each a counter.
+  'toy counter': <String>['teddy_bear', 'teddy_bear_2'],
 };
 
 /// Tops for a room with no line of its own.

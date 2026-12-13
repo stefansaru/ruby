@@ -5,6 +5,7 @@
 /// of `case_grid.dart`, whose painter asks it, to keep that file short.
 library;
 
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
@@ -17,6 +18,7 @@ import 'art.dart';
 import 'board_life.dart';
 import 'case_grid.dart' show GridGeometry;
 import 'floor_paint.dart';
+import 'ski_lift_paint.dart' show pisteFloor;
 
 /// Whether the water is drawn from its frames (`floors/water_f1`...) where
 /// they are loaded (owner, 2026-12-12), or painted with the calm waves of
@@ -330,6 +332,12 @@ class BoardGround {
       return;
     }
     final (flipX, flipY) = stitchFlips(areas[x.area]?.seed ?? 0, x.row, x.col);
+    // The Piste's grooming runs down the run (GEN-103, 2026-12-13): its
+    // drawing's stripes run top to bottom, so a Piste lying across the grid
+    // turns it a quarter.
+    final box = areas[x.area];
+    final turned =
+        floors[x.area] == pisteFloor && box != null && box.width > box.height;
     // A floor of large tiles is drawn smaller, several times over, so
     // its tiles are not taken for squares of the game.
     final n = art.floorRepeat(c.areas[x.area].name, c.setting);
@@ -345,6 +353,7 @@ class BoardGround {
         ..save()
         ..translate(at.center.dx, at.center.dy)
         ..scale(flipX ? -1 : 1, flipY ? -1 : 1)
+        ..rotate(turned ? math.pi / 2 : 0)
         ..drawImageRect(
           floor,
           Rect.fromLTWH(0, 0, floor.width.toDouble(), floor.height.toDouble()),

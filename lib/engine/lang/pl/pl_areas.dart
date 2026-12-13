@@ -298,8 +298,8 @@ const Map<String, Place> plAreas = <String, Place>{
   // 2026-12-06; until then "Dworzec", "na dworcu").
   'Station Hall': Place('Hala dworca', 'w', 'hali dworca'),
   // ski
-  'Slope': Place('Stok', 'na', 'stoku'),
-  'Ski Lift': Place('Stacja', 'na', 'stacji'),
+  // The groomed run (GEN-103, 2026-12-13), in the Slope's place.
+  'Piste': Place('Trasa', 'na', 'trasie'),
   'Chalet': Place('Schronisko', 'w', 'schronisku'),
   'Rental Hut': Place('Wypożyczalnia', 'w', 'wypożyczalni'),
   'Sun Terrace': Place('Taras', 'na', 'tarasie'),

@@ -91,6 +91,7 @@ flutter:
     # Where the perching critters land on each drawing (owner, 2026-12-13;
     # tool/make_perches.py).
     - assets/art/perches.json
+    - assets/art/top_spots.json
     # The licences of the four fonts below, shown on the Licences page.
     - assets/licenses/
     # The sound effects, dropped in by `py -3 tool/convert_sounds.py` from

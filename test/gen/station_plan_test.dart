@@ -223,7 +223,7 @@ void main() {
     }
   });
 
-  test('GEN-103 no window on a station engine, in any shipped case', () {
+  test('GEN-104 no window on a station engine, in any shipped case', () {
     var engines = 0;
     for (final pack in <Iterable<String>>[
       ...casePacks.values,

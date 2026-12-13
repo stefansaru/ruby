@@ -70,9 +70,11 @@ mixin ItStory on WordingBase, ItNames, ItCommon {
       // "su una botola" when the board has two (GEN-074; owner,
       // 2026-12-13, input/solved_a_hatch.png: as the statements say it).
       final one = onlyOne(c, at.kind);
-      final p = c.kinds[at.kind].behind ? 'a' : onWord(c, at.kind, mode);
+      // The find lies "sul bancone", never "dietro" (owner, 2026-12-13,
+      // input/solved_on_counter.png: "dietro" is a person's, GEN-099).
+      final p = c.kinds[at.kind].behind ? 'su' : onWord(c, at.kind, mode);
       final at0 = one ? o.withPre(p) : '$p ${o.withUn}';
-      on = c.kinds[at.kind].behind ? 'dietro $at0 ' : '$at0 ';
+      on = '$at0 ';
     }
     return '**$finder** ${f.didIt} $on${inArea(c, at.area)}.';
   }

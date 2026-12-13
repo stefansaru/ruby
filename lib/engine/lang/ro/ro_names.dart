@@ -241,6 +241,8 @@ const Map<String, RoNoun> roPlurals = <String, RoNoun>{
   'shop counter': RoNoun('p', 'case de marcat', 'casele de marcat'),
   'skylight': RoNoun('p', 'lucarne', 'lucarnele'),
   'sledge': RoNoun('p', 'săniuțe', 'săniuțele'),
+  'ski chair': RoNoun('p', 'scaune de telescaun', 'scaunele de telescaun'),
+  'pylon': RoNoun('p', 'stâlpi de telescaun', 'stâlpii de telescaun'),
   'sleigh': RoNoun('p', 'sănii', 'săniile'),
   'slide': RoNoun('p', 'tobogane', 'toboganele'),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -559,6 +561,9 @@ const Map<String, RoNoun> roObjects = <String, RoNoun>{
   // Drawn as a chair lift (owner, 2026-12-04: "Approve all"); the area
   // "Ski Lift" is the Stație, so the name is free.
   'ski lift': RoNoun('n', 'telescaun', 'telescaunul'),
+  // The lift of concept C (GEN-103, 2026-12-13; agent draft, TODO 142).
+  'pylon': RoNoun('m', 'stâlp de telescaun', 'stâlpul de telescaun'),
+  'ski chair': RoNoun('n', 'scaun de telescaun', 'scaunul de telescaun'),
   'ski rack': RoNoun('n', 'suport de schiuri', 'suportul de schiuri'),
   // Three stone steps are drawn: "trepte", a plural noun (owner's ruling of
   // 2026-12-06 on the name review: "scăriță" read as a small ladder, and
@@ -893,8 +898,8 @@ const Map<String, RoArea> roAreas = <String, RoArea>{
   'Rooftop Garden': RoArea('Terasa de pe acoperiș', 'pe', 'terasa', '', 'de pe acoperiș'),
   'Station Hall': RoArea('Gară', 'în', 'gară'),
   // ski
-  'Slope': RoArea('Pârtie', 'pe', 'pârtie'),
-  'Ski Lift': RoArea('Stație', 'la', 'stație'),
+  // The groomed run (GEN-103, 2026-12-13), the Slope's word until then.
+  'Piste': RoArea('Pârtie', 'pe', 'pârtie'),
   'Chalet': RoArea('Cabană', 'în', 'cabană'),
   'Rental Hut': RoArea('Închirieri', 'la', 'închirieri'),
   'Sun Terrace': RoArea('Terasă', 'pe', 'terasă'),

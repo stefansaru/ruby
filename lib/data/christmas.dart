@@ -617,15 +617,23 @@ const List<SettingDef> christmasSettings = <SettingDef>[
     'Ski Slope',
     <String>['Upper Slope', 'Lower Slope'],
     <AreaSpec>[
-      AreaSpec('Slope', 'snjdhk', indoor: false),
-      AreaSpec('Ski Lift', 'blnmhpq', must: 'm', indoor: false),
+      // The ski resort of concept C (owner, 2026-12-13, on the options of
+      // output/scratch/more76; GEN-103): the Piste, groomed snow from the
+      // Summit down, took the Slope's place (its words in most languages
+      // already said "piste"); the Base Station is the Car Park, pinned to
+      // the Summit's grid so that the lift runs on one grid. The pylons (i)
+      // and the ski chairs (3) stand only on the lift's line, laid by the
+      // plan ([Resort]); the areas the line crosses list them (GEN-029)
+      // and the generator never furnishes a room with them.
+      AreaSpec('Piste', 'snhi3', indoor: false),
+      AreaSpec('Car Park', 'blnhpqi', indoor: false, grid: 0),
       AreaSpec('Chalet', 'afretuv'),
       // A reading lamp in the Rental Hut (TODO 328, night of 2026-12-10): its
       // light when it has no window (GEN-088); the Chalet has its fire.
       AreaSpec('Rental Hut', 'copwx2', must: 'p'),
       AreaSpec('Sun Terrace', 'oelqyp', indoor: false),
       AreaSpec('Pine Forest', 'gnjkzd', must: 'j', indoor: false),
-      AreaSpec('Summit', 'nlb01qd', indoor: false, grid: 0),
+      AreaSpec('Summit', 'nlb01qdi', indoor: false, grid: 0),
     ],
     <KindSpec>[
       KindSpec('s', 'sledge', sit: true),
@@ -636,7 +644,11 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('k', 'fallen tree', sit: true, shape: Shape.three),
       KindSpec('b', 'garden bench', sit: true),
       KindSpec('l', 'lantern', sit: false),
-      KindSpec('m', 'ski lift', sit: false),
+      // The ski lift of one square left the place on 2026-12-13 (concept
+      // C, GEN-103; its drawings kept unused): a lift is its pylons in a
+      // line, the cable drawn between them, and the chairs hanging from it.
+      KindSpec('i', 'pylon', sit: false),
+      KindSpec('3', 'ski chair', sit: true),
       KindSpec('p', 'ski rack', sit: false, shape: Shape.two),
       KindSpec('q', 'long bench', sit: true, shape: Shape.three),
       KindSpec('a', 'armchair', sit: true),
@@ -660,6 +672,9 @@ const List<SettingDef> christmasSettings = <SettingDef>[
       KindSpec('2', 'reading lamp', sit: false),
     ],
     christmas: true,
+    // The lift from the Car Park to the Summit, the Piste beside it
+    // (GEN-103; owner, 2026-12-13).
+    layout: Resort(),
   ),
   SettingDef(
     'frozenlake',
@@ -1042,8 +1057,9 @@ const Map<String, String> christmasFloorOfArea = <String, String>{
   'Coffee House': 'wood',
   'Rooftop Garden': 'snow',
   'Station Hall': 'stone',
-  'Slope': 'snow',
-  'Ski Lift': 'snowy_path',
+  // The groomed piste (GEN-103, 2026-12-13); the ski resort's Car Park is
+  // snowy asphalt (`placeFloorOfArea`).
+  'Piste': 'piste',
   'Chalet': 'wood',
   'Rental Hut': 'concrete',
   'Sun Terrace': 'deck',

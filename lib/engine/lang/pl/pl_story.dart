@@ -91,7 +91,11 @@ mixin PlStory on WordingBase, PlNames {
       // [onPrep] knows the vehicles and the toboggan's own "na" (owner,
       // 2026-12-06 (review walkthrough), GEN-078 exception for Polish).
       // "za ladą" (GEN-099).
-      on = '${onPrep(c, at.kind, mode)} $loc ';
+      // The find lies "na ladzie", never "za" it (owner, 2026-12-13,
+      // input/solved_on_counter.png: "za" is a person's, GEN-099).
+      on = c.kinds[at.kind].behind
+          ? 'na ${objectOf(c, at.kind).loc} '
+          : '${onPrep(c, at.kind, mode)} $loc ';
     }
     return plTie(
       '**${personName(who)}** ${findDid(find, g)} ${findNoun(find).acc} '
