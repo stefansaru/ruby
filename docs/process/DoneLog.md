@@ -3561,3 +3561,8 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
 - Tests: `rulings_1213_test`, `top_spots_test`, `midday_rewordings_test`; facing, variants and
   decor tests follow. PixelLab 48 generations. Pictures: output/scratch/more78 (`compare_*.png`,
   `spots_all.png`, `compare_drawings_bar_vanity.png`).
+- **Late additions the same afternoon:** the solved line puts the find "on" a staff counter in
+  every language (harmless now that "behind the counter" is to go; `find_on_counter_test`); the
+  reflection clip test (main already clips reflections to the water; the shore fringe of
+  input/reflection_grass.png is the walls branch's, noted in TODO); the standing bamboo redrawn as
+  an upright clump (input/bamboo_raft.png; PixelLab 18 generations, 66 in all this batch).
