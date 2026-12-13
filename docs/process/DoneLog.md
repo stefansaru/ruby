@@ -3580,3 +3580,20 @@ output/scratch/more71/, built on the branch (docs/Borders.md 9; not merged into 
   then), with `{one:maninny}` for the lesson line "Dokładnie 1 inna postać męska". Spanish "1
   más" left: the two disagree on "ocupante". Translation.md, Modes.md;
   `test/lang/midday_rewordings_test.dart`.
+
+## Walls round 5 (the walls build r3): no sunlight, rooms walled at the edge (2026-12-13, worktree agent, branch `bravo-borders`)
+
+The owner on walls_branch_r2.apk: "The light parallelograms look weird, I think we should take them
+out. There should be walls on the edges of the grid." (rooms only). Main merged into the branch
+first (Art.md: the borders section is now 20).
+
+- **No sunlight**: the windows' light patches on the floor removed (`paintLight`, `sunlight`).
+- **Rooms walled at the board's edge** (R6 amended, docs/Borders.md 10): the planner gives a room's
+  outline edges its outer wall (face, side cap, lip; train cars excepted), the painter lays them
+  (a side cap on the west edge, the face over the room's own floor, a window there opening on
+  `daylight`); the outdoors stays open.
+- **At the edge**: heads over the walls; the lip on the bottom edge drawn under its row's objects.
+- Tests: `border_plan_test` (rooms walled on the outline, the outdoors not), `border_paint_test`
+  (the cap and the top face on the edge, the garden open, a head over the edge wall). Pictures:
+  output/scratch/more79/. APK: output/apk/walls_branch_r3.apk.
+

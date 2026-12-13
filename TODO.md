@@ -2542,3 +2542,10 @@ in docs/History.md). Every item named here says what is left.
   take them out. There should be walls on the edges of the grid." Ruled: the window sunlight
   patches removed; a room at the board's edge gets its outer wall there (with its windows and
   doors), outdoor areas stay open to the edge (multiple choice: rooms only); replaces R6 for rooms.
+  - [x] **Done 2026-12-13 (worktree agent), on branch `bravo-borders` (not merged; to judge on the
+    phone, output/apk/walls_branch_r3.apk):** no sunlight patches anywhere; a room at the board's
+    edge has its outer wall there (cap, 45% face, side caps, the bottom lip; its windows and doors in
+    it, a window there opening on daylight), the outdoors open (R6 amended); heads over the walls,
+    the lip on the bottom edge under its row's objects (in front it cut a quarter off them; a
+    choice to confirm). docs/Borders.md 10, APP-UX-043; planner and painter tests; pictures
+    output/scratch/more79/. Main merged into the branch first.

@@ -45,7 +45,11 @@ Owner's answers of the same day, built in below:
   In A the hedge only separates the pines from the garden and the beach (not around the pines);
   no west or south garden fence, no east edge of the beach, no east or south edge of the lake. A
   room at the edge simply ends; the surroundings continue its ground, dimmed. *Why:* owner; this
-  replaces "each area's own edge" (answer 2 above).
+  replaces "each area's own edge" (answer 2 above). **Amended 2026-12-13 for rooms** (owner, on
+  the walls build r2: "The light parallelograms look weird, I think we should take them out. There
+  should be walls on the edges of the grid"; asked rooms only or every area, he chose rooms only):
+  a room (an indoor area) at the board's edge has its outer wall along that edge, as its other
+  outer walls; the outdoors stays open to the edge as above. Section 10.
 
 Revised mockups: `output/scratch/more54/A_outdoor_r2.png`, `B_town_r2.png` (made by
 `borders_r2.py` in the same folder). B was rearranged so that its buildings have walls facing
@@ -88,7 +92,8 @@ post was the draft's plan, section 5.1). No PixelLab generation was spent (Pillo
 
 **The planner** (`lib/widgets/border_plan.dart`, pure Dart; the classes in `lib/data/borders.dart`,
 ported from the draft's classifier): one decision for every edge of a grid (`BorderKind`): `outer`
-on the outline and beside a missing square (nothing drawn, R6), `wall` (a room's face, lip or side
+on the outline and beside a missing square of the outdoors (nothing drawn, R6; a room has its
+wall there since 2026-12-13, section 10), `wall` (a room's face, lip or side
 cap; inside the room against anything but a room, on the line between rooms, the cap split between
 two buildings), `car` (the station draws the cars' shells as before, GEN-100), `low` (a strip on its
 owner's side), `blend` (`fringe`, `shore`, `bank` on the lower or wetter side) and `shade` (one
@@ -113,8 +118,8 @@ by code from the two floors, R1; the shore a darkened bank and two lines of foam
 blue shadow); the new grid lines; then the walls and low edges with the objects (each with its line
 across the board, as `wallsAcross` already drew the dark line: a face before the objects of its row,
 a lip after the objects above it); the face 62% opaque over the floor of the area behind (R4) with a
-two-pixel shadow at its foot; the sunlight of the windows over the rooms' shade (APP-UX-037); the
-heads last. Doors on the outline (no wall to stand in, R6) and openings on a low edge or a blend keep
+two-pixel shadow at its foot; the heads last (the windows' sunlight on the floor, drawn here until
+2026-12-13, is gone: section 10). Doors on the outline (no wall to stand in, R6) and openings on a low edge or a blend keep
 the old door and window drawings; a closed door in a side wall is the old door drawing turned.
 
 **Seen and left** (pictures in `output/scratch/more68/`, the smallest and largest case of every place
@@ -149,7 +154,8 @@ the mockup). See section 8, round 3.
 - **Grid lines** are the menu's switch (Grid numbers / lines), not part of the borders: off, the
   board shows no line at all; on, one of the styles of Q1 below. The area borders are what the
   material says, not a thicker line.
-- **Walls over objects, people over walls** (R3); **nothing on the outer edge** (R6).
+- **Walls over objects, people over walls** (R3); **nothing on the outer edge for the outdoors, a
+  room's own wall there** (R6 as amended 2026-12-13).
 - Thickness is in **art pixels at 64 a square** (shown at 1x or 2x on a phone, never a fraction).
 
 ## 2. The area classes (27)
@@ -598,7 +604,7 @@ with `RUBY_SHOTS`); every place in `output/scratch/more72/` (`sheet*.png`, `new_
   two sides 2 px wide rising from the sill to the wall's top, the sill a pixel wider each side
   (`_windowFrame`; white in plaster, brick, stone and glass, wood in logs, planks, rock and the
   castle, steel on a ship). The same in a lip, with the ground beyond. The sunlight on the floor
-  stays (Q2 b).
+  stayed (Q2 b) until round 5 (section 10).
 - **Corners** (corners C, "larger rounding (about 20 px) where edges meet, one corner drawing per
   edge kind rotated/mirrored"; 16: "the edges meeting at inner and outer corners ... should be
   rounded"): where exactly one low edge across the board and one down it meet at a crossing of
@@ -647,3 +653,27 @@ with `RUBY_SHOTS`); every place in `output/scratch/more72/` (`sheet*.png`, `new_
   darker"): dark 36% (was 25%), light 40% (was 25%; `gridDark`, `gridLight`).
 
 17 (the book icon) is done on main.
+
+## 10. Round 5 (the walls build r3): no sunlight, rooms walled at the board's edge (2026-12-13, as built)
+
+The owner on the walls build r2 (output/apk/walls_branch_r2.apk), 2026-12-13: "The light
+parallelograms look weird, I think we should take them out. There should be walls on the edges of
+the grid." Asked whether every area or rooms only, he chose rooms only (TODO.md, the same day).
+
+- **No sunlight**: the light patches a window cast on the floor of its room (Q2 b) are drawn
+  nowhere (`paintLight`, `sunlight` removed). *Why:* owner, above.
+- **Rooms walled at the edge** (R6 amended): on the outline and beside a missing square a room
+  (any indoor class but a train car, whose shell the station draws) has its outer wall, inside it as
+  every outer wall: the top a cap and a 45% face at 62% over the room's own floor (there is no area
+  behind, R4 has nothing to show), the sides an 8 px cap, the bottom the 18 px lip. Its windows and
+  doors are drawn in it as in the other outer walls (the old door drawing on the outline, Q7, is
+  gone for rooms); through a window there the board's daylight is seen (`daylight`, a pale fill),
+  there being no ground beyond. The outdoors stays open to the edge (R6).
+- **Heads and objects at the edge**: the heads are drawn after every wall, so over it (tested on
+  the Hall's top wall in `border_paint_test`). An object stands over the wall behind it (R3): the
+  top face goes before its row's objects, the side caps before theirs. *Choice:* the lip on the
+  board's bottom edge goes with its own row, under the row's objects, not in front of them as an
+  inner lip: nothing stands beyond it to hide, and in front it cut a quarter off every object of the
+  bottom row (a pig, a locker, a car were half hidden in the first pictures).
+- Pictures: `output/scratch/more79/` (`r2/*_before_vs_after.png`, the boards of the owner's
+  screenshots; `sheet_<mode>_<n>.png` and `pairs/`, every place, before this round and after).

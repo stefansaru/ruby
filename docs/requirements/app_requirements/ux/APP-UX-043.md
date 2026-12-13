@@ -13,9 +13,11 @@ see-through face hanging into the room below over the floor of the area behind; 
 a room's bottom; an 8 px cap down the board; inside the room against anything but a room, on the line
 between two rooms, split in two materials between two buildings), a train car's shell (the station's),
 a low edge at most 16 px tall on its owner's side, a soft blend of the two grounds on the lower or
-wetter side, or, on one ground, the second area a shade apart. Nothing is drawn on the grid's outline
-or beside a missing square. An open door is a gap in its wall; a closed door is drawn in it; a window
-is an opening with a sill and sunlight on the floor inside (on the outline, the sunlight alone). The
+wetter side, or, on one ground, the second area a shade apart. On the grid's outline and beside a
+missing square a room has its outer wall, as its other outer walls (its windows and doors in it, a
+window there opening on daylight; the lip on the bottom edge under its row's objects); nothing is
+drawn there for the outdoors (owner, 2026-12-13). An open door is a gap in its wall; a closed door is
+drawn in it; a window is an opening with a sill, with no sunlight on the floor (owner, 2026-12-13). The
 grid lines are a light line between two dark ones, on the floor only. The walls across the board are
 drawn with the objects (a face behind the objects of its room's top row, a lip in front of those at
 its bottom); the heads are drawn after every border. Off, the board is as before.
@@ -28,10 +30,10 @@ have compatible type of wall"; his rulings R1 to R6 and his answers to Q1 to Q4 
 phone before it goes in. The switch keeps the old look for the tests that read it and as a fallback.
 
 ## Acceptance Criteria
-- [x] Every edge of every case of the three modes' packs has one decision; nothing on the outline; every piece a decision names exists; low edges at most 16 px; open doors are gaps (`test/widgets/border_plan_test.dart`)
+- [x] Every edge of every case of the three modes' packs has one decision; a room walled on the outline, the outdoors open; every piece a decision names exists; low edges at most 16 px; open doors are gaps (`test/widgets/border_plan_test.dart`)
 - [x] Rooms own their walls, the face in the lower room, party walls split; the outdoor pairs; the shade apart in two colours; the area classes (`test/widgets/border_plan_test.dart`)
-- [x] On the pixels of two boards: the face, the gap, an object over the wall behind it, the lip, nothing on the outline, a head over the walls, the shore; the old look behind the switch (`test/widgets/border_paint_test.dart`)
-- [x] Pictures of the smallest and largest case of every place of the three modes, before and after (`output/scratch/more68/`, `test/widgets/border_shots_test.dart`)
+- [x] On the pixels of two boards: the face, the gap, an object over the wall behind it, the lip, a room's wall on the outline and the outdoors open, a head over the walls (on the edge too), the shore; the old look behind the switch (`test/widgets/border_paint_test.dart`)
+- [x] Pictures of the smallest and largest case of every place of the three modes, before and after (`output/scratch/more68/`, round 3 `output/scratch/more79/`, `test/widgets/border_shots_test.dart`)
 - [ ] Judged on a phone
 
 ## Implementation
