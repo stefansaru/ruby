@@ -2400,3 +2400,4 @@ in docs/History.md). Every item named here says what is left.
   kind); fences and railings keep square corners; the three disputed audit findings (A-10 two rug
   drawings on one board, B-12 a window pane past the wall, B-19 the train seats): pictures of the
   options, then ask again; the 44 disputed minor faults: a review page with a tick per item.
+- Owner 2026-12-13, on the disputed three (output/scratch/more75): A-10 keep two rug drawings on one board; B-12 the window seat's pane kept inside the wall, drawn like the other windows; B-19 the train seats facing each other in turn (the seat and its mirror).
