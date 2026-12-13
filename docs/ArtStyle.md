@@ -299,6 +299,8 @@ A redraw is checked against its family on one sheet (section 16).
 
 ## 9. Tall things may rise into the square above
 
+*The board's one z-order, back to front (floors, soft edges, back walls, objects row by row, front walls, critters, crosses and highlights, heads), is docs/Borders.md 12 (owner, 2026-12-13).*
+
 A fixed list may rise **up to 10 art pixels (just under a third of a square) into the square
 above, never sideways, never below** (owner, 2026-12-11, by multiple choice). *Why:* a tree or
 a wardrobe squeezed into one square looks like a toy; the rise gives height without changing

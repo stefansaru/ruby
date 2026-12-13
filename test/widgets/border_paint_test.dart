@@ -277,6 +277,65 @@ solution A=1:1:1 B=1:2:2 V=1:3:3
     }
   });
 
+  testWidgets('APP-UX-043 the z-order: a room\'s bottom wall is drawn in '
+      'front of the objects standing against it, on the board\'s bottom edge '
+      'too (owner, 2026-12-13, input/zorder_bottom.png)', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    // [edge]: the sofa on the grid's last row (the edge's lip); else on the
+    // Living Room's last row over the Garden (an inner lip). [sofa] false:
+    // the same board without it.
+    String board({required bool edge, required bool sofa}) {
+      final last = sofa ? 'E.. Ed1 Ed1 E..' : 'E.. E.. E.. E..';
+      return '''
+case test-border-front
+setting home_cat
+${edge ? '' : 'area A Garden\n'}area B Hall
+area E Living Room
+${sofa ? 'kind d sit two-seat sofa\n' : ''}grid Home ${edge ? 3 : 4} 4
+B.. B.. B.. B..
+E.. E.. E.. E..
+$last
+${edge ? '' : 'A.. A.. A.. A..\n'}person A Adam m
+person B Bea f
+silent V Viola f
+clue A is in B
+clue B is in E
+solution A=1:1:1 B=1:2:2 V=1:3:4
+''';
+    }
+
+    for (final edge in <bool>[true, false]) {
+      final c = parseCase(board(edge: edge, sofa: true));
+      final g = GridGeometry(c.grids.first, _box);
+      final p = g.cell / borderArt;
+      final now = await shot(tester, c);
+      final bare = await shot(
+        tester,
+        parseCase(board(edge: edge, sofa: false)),
+      );
+      for (final col in <int>[1, 2]) {
+        final r = g.rectOf(2, col);
+        // Low in the sofa's square, inside the lip: the wall, the same
+        // with the sofa as without it (the wall hides the sofa's foot).
+        // Every pixel of the lip's own rows down the sofa's middle.
+        for (var y = 2; y < (edge ? 17 : 9); y++) {
+          for (final dx in <double>[-16, -8, 0, 8, 16]) {
+            final foot = Offset(r.center.dx + dx * p, r.bottom - y * p);
+            expect(
+              at(now, foot),
+              at(bare, foot),
+              reason: 'edge $edge col $col, $y art px up',
+            );
+          }
+        }
+        // Higher up, the sofa shows.
+        final seat = Offset(r.center.dx, r.bottom - 28 * p);
+        expect(at(now, seat), isNot(at(bare, seat)), reason: 'edge $edge');
+      }
+    }
+  });
+
   testWidgets('APP-UX-043 a head is drawn over the walls, on the edge too', (
     tester,
   ) async {

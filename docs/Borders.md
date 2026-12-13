@@ -732,3 +732,37 @@ The owner on the pictures of round 5 (`output/scratch/more79/r2`, TODO.md "on wa
 - **Grid numbers** under the grid and on its left only (APP-UX-010), the margins kept.
 - Pictures: `output/scratch/more80/r2/*_before_vs_after.png` (farm, train, pond, forest, camp,
   beach, train inside).
+
+## 12. THE z-order (owner, 2026-12-13, as built)
+
+The owner on the walls build r4 (input/zorder_bottom.png, a Cats house: the car and the bed of the
+bottom row drawn in front of the wall along the board's bottom edge): "a room's bottom wall,
+including the one along the board's bottom edge, is drawn IN FRONT of the objects standing against
+it", heads on top; and the one order of the board, back to front:
+
+1. the floors (and the water, the rails, the weather on the floors);
+2. the soft edges (fringes, shores, snowy banks) and the grid lines;
+3. the rooms' back walls: the see-through face at the top of each room, and the walls down the
+   board;
+4. the objects, row by row from the top, each over the walls behind it;
+5. the front walls: each room's bottom wall (its lip), the one on the board's bottom edge too;
+6. the critters;
+7. the crosses and what a hint lights;
+8. the heads and their looks, always on top.
+
+*How the code keeps it:* 3 to 5 are interleaved by line (`BorderPainter.byLine`, `wallsAcross` in
+`case_grid.dart`): a wall across on a square's south side goes with the line below its row, so it
+is drawn after that row's objects (in front of them) and before the next row's (behind them); a
+top face goes with its room's row, before its objects. Until 2026-12-13 the lip on the board's
+bottom edge went with its own row, under its objects (round 5's choice, undone). The crosses are
+drawn after the heads but only on empty squares, so none covers a head. *Kept from earlier
+rulings:* the weather (rain, snow) over everything in the open (docs/ArtStyle.md 11), the doors'
+and windows' drawings before the heads, the area names' tabs over all (owner, 2026-12-03, tutorial
+audit A3), the red X of a wrong piece last (APP-GAM-015).
+
+*Not decided:* a side wall against an object whose drawing reaches over the column line (A the
+object over the cap, as today; B the wall cutting it): `output/scratch/more80/side_walls.png`.
+
+Tests (`test/widgets/border_paint_test.dart`): floor under soft edge (the shore), back wall under
+object (the sofa over the face behind it), object under front wall (the sofa's foot behind the lip,
+inner and on the edge), wall under head (the Hall's edge wall); `wall_order_test` for the lines.

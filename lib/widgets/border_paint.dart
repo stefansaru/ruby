@@ -754,11 +754,13 @@ class BorderPainter {
 
     for (final e in plan.edges) {
       final x = c.cells[e.cell];
-      // A lip on the board's bottom edge goes with its own row, under the
-      // row's objects: nothing stands in front of it to hide, and an object
-      // at the bottom of the board is not cut (owner, 2026-12-13: heads and
-      // objects at the edge not covered).
-      final line = e.side == Side.south && !e.onOutline ? x.row + 1 : x.row;
+      // A wall across on a square's south side goes with the line below
+      // it: after the objects of its row, so a room's bottom wall stands in
+      // front of what stands against it, the one on the board's bottom edge
+      // too (owner, 2026-12-13, input/zorder_bottom.png: the car and the bed
+      // of the bottom row were drawn in front of the wall; from round 5
+      // until then the edge's lip went under its row's objects).
+      final line = e.side == Side.south ? x.row + 1 : x.row;
       switch (e.kind) {
         case BorderKind.wall:
           switch (e.part!) {
