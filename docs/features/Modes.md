@@ -231,8 +231,10 @@ then English said no noun ("Exactly 2 were in the Kitchen.", "the only one who")
 Portuguese and Romanian "animal", French "animal/animaux", Polish "zwierzak".
 The case list counts cats and characters, one fewer than the pieces: the silent piece is
 neither. One language departs from the ruling, with the owner's leave: Polish says
-"pan/pani" (panowie, panie) and "postać" (postacie) for the Christmas cast instead of
-boy and girl (and "postać" where the other languages said "friend" until 2026-12-08), for the reasons in `lib/engine/lang/pl/pl_statements.dart`
+"postać męska / postać żeńska" (postacie męskie, żeńskie) and "postać" (postacie) for the
+Christmas cast instead of boy and girl ("pan/pani" from 2026-12-01 to 2026-12-13, when the
+owner asked again and ChatGPT and Gemini agreed on these words: elves, reindeer and a penguin
+read oddly as "pan" and "pani") (and "postać" where the other languages said "friend" until 2026-12-08), for the reasons in `lib/engine/lang/pl/pl_statements.dart`
 ("chłopiec" would make an old Santa a little boy). Accepted by the owner's ruling of
 2026-12-01 ("Accept"; TODO 145 closed); a native reviewer may still say otherwise
 (TODO 142). Each language's words are in `docs/features/Translation.md`; the test that no

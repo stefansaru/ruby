@@ -2427,3 +2427,12 @@ in docs/History.md). Every item named here says what is left.
   "Piste" (groomed stripes, orange edge poles) from the Summit down, "on the Piste"; the cases are
   made again. Ski lift redraw (two squares tall, the cable shown) folded into this.
   - The ski resort concept C goes into bravo (owner).
+  - Done 2026-12-13 (worktree agent): the copyright page's line is the owner's two sentences
+    in all nine book languages (`BookLine.appVersion`; English the owner's, the rest agent
+    drafts), printed right above the website (`page_copyright`, `book_style.css`;
+    docs/features/Books.md). Books not built.
+  - Done 2026-12-13 (worktree agent): the translations asked of ChatGPT and Gemini (two rounds,
+    docs/features/Translation.md): ro "Nu își împărțea zona cu nicio pisică femelă" / "Își
+    împărțea zona cu exact N ..." and pl "postać męska / postać żeńska" applied (both agreed);
+    es "exactamente 1 más" left (ChatGPT rejects "ocupante" for an object, Gemini wants "1
+    ocupante más"). `test/lang/midday_rewordings_test.dart`.

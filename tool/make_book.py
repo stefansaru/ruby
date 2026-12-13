@@ -948,8 +948,9 @@ class Book:
         holder "Jini Solutions" by the owner's ruling; the lines read by
         ChatGPT and Gemini the same day): the book's name and edition, the
         copyright line, the rights, on a download the personal-use licence,
-        and the website; since 2026-12-12 the app version the book matches,
-        under the edition (owner: "the books must match the app"). The engine's note, the faces' credit and the
+        and the website; since 2026-12-12 the app version the book matches
+        (owner: "the books must match the app"), since 2026-12-13 right
+        above the website and pointing to it (owner, midday). The engine's note, the faces' credit and the
         publisher line stood between the licence and the website for one
         batch; the owner struck them the same day (TODO 301). No band, no
         page number, as the title page; the lines low on the page, as a
@@ -960,17 +961,19 @@ class Book:
         if self.target == 'etsy':
             # The download, not the paperback.
             lines.append(self.lines['pdfLicence'])
-        # The app version the book matches (owner, 2026-12-12), under the
-        # edition.
+        # The app version the book matches (owner, 2026-12-12), since
+        # 2026-12-13 right above the website, which its second sentence
+        # sends the reader to (owner, midday: "The cases match version
+        # {version} of the app. Find more about the app on our website.").
         version = self.lines['appVersion'].replace('{version}',
                                                    app_version())
         body = ('<div class="name">%s</div><div class="edition">%s</div>'
-                '<div class="version">%s</div>%s'
+                '%s<div class="version">%s</div>'
                 '<div class="web">%s</div>' % (
                     esc(self.name()),
                     esc(self.lines['firstEdition'].replace('{year}', year)),
-                    esc(version),
                     ''.join('<p>%s</p>' % linked(l) for l in lines),
+                    esc(version),
                     linked(WEBSITE)))
         return self.section(n, 'copyright', body, head=False)
 

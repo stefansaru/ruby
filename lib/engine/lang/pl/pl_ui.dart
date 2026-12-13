@@ -740,14 +740,17 @@ mixin PlUi on WordingBase, PlNames {
   }
 
   /// The men among those who speak, as the statements of the story call
-  /// them: `{one:man}` "mężczyzna", "kocur", "pan"; `{one:mangen}` after
-  /// "żadnego innego"; `{ones:men}` and `{Ones:men}` the plural; and the
-  /// women, `{ones:women}`: "kobiety", "kotki", "panie" (cats owner, 2026-12-03).
+  /// them: `{one:man}` "mężczyzna", "kocur", "postać męska"; `{one:mangen}`
+  /// after "żadnego innego"; `{one:maninny}` its "inny" or "inna" (the
+  /// Christmas word is feminine since 2026-12-13); `{ones:men}` and
+  /// `{Ones:men}` the plural; and the women, `{ones:women}`: "kobiety",
+  /// "kotki", "postacie żeńskie" (cats owner, 2026-12-03).
   String? _man(String? form, Folk folk) {
     final man = genderOne(folk, Gender.male);
     return switch (form) {
       'man' => man.one,
       'mangen' => man.oneGen,
+      'maninny' => man.other(1),
       'men' => man.few,
       'women' => genderOne(folk, Gender.female).few,
       _ => null,
