@@ -223,7 +223,6 @@ class Names {
             _ => name,
           };
           if (t[2] != 'block') sit.add(t[1]);
-          if (t[2] == 'behind') behind.add(t[1]);
         case 'grid':
           grids.add(t[1].replaceAll('_', ' '));
         case 'person' || 'silent' || 'victim':
@@ -263,8 +262,6 @@ class Names {
   /// The codes of the objects one can be on.
   final Set<String> sit = <String>{};
 
-  /// The codes of the counters one stands behind (GEN-099).
-  final Set<String> behind = <String>{};
   final Map<String, String> person = <String, String>{};
   final Map<String, bool> male = <String, bool>{};
   final List<String> grids = <String>[];
@@ -313,12 +310,7 @@ String _an(String noun, {bool denied = false}) {
           (_vehicles.contains(n.kind[t[1]]) && !n.cats) ||
           n.kind[t[1]] == 'bathtub' ||
           n.kind[t[1]] == 'tent';
-      // Behind a counter where staff stand (GEN-099).
-      final prep = n.behind.contains(t[1])
-          ? 'behind'
-          : inside
-          ? 'in'
-          : 'on';
+      final prep = inside ? 'in' : 'on';
       return (<String>['$prep ${n.an(t[1])}'], false);
     case 'beside':
       if (t.length == 3) {
@@ -385,7 +377,7 @@ List<String> faults(
                     .replaceAll(RegExp('; $thing [^.]*'), '')
                     .replaceAll(', and $thing too,', ''))
           .replaceAll(
-            RegExp(', but (was|were) not (on|in|behind) (it|them)'),
+            RegExp(', but (was|were) not (on|in) (it|them)'),
             ', but w',
           );
   void must(String phrase) {

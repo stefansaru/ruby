@@ -39,7 +39,7 @@ case test-once-$col
 setting $setting
 area A $top
 area B $room
-kind t behind $kind
+kind t block $kind
 grid Here 5 5
 ${row('A')}
 ${row('A')}

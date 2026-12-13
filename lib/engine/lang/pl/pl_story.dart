@@ -323,12 +323,7 @@ mixin PlHints on WordingBase, PlNames, PlStatements, PlStory {
     // "Być **w** pojeździe ..." (exploratory play, 2026-12-07: "Być **na**
     // obiekcie" about the car of "obok **auta**").
     final inside = isVehicle(c, kind) && onPrep(c, kind, mode) == 'w';
-    // "Być **za** obiektem": a counter where staff stand (GEN-099).
-    final where = c.kinds[kind].behind
-        ? '**za** obiektem'
-        : inside
-        ? '**w** pojeździe'
-        : '**na** obiekcie';
+    final where = inside ? '**w** pojeździe' : '**na** obiekcie';
     return plTie(
       '**${capital(square(c, cell))}**: ${squareIs(c, OnKind(kind))}. Być '
       '$where to nie to samo co być **obok** niego.',

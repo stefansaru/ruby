@@ -194,7 +194,7 @@ area R Attic
 area Q Lobby
 area T Suite
 area S Garden
-kind 4 behind bar counter
+kind 4 block bar counter
 kind b sit bed
 kind p block plant
 grid Hotel 5 5
@@ -225,7 +225,7 @@ area B Bar
 area G Garden
 area R Suite
 kind c sit stool
-kind 4 behind bar counter
+kind 4 block bar counter
 kind b sit bed
 kind p block plant
 grid Hotel 5 5

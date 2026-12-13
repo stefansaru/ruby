@@ -305,9 +305,11 @@ the front, one running down a column as a stream. Until its two-square drawings 
 
 **The straight counters where staff stand lie only across** (owner, 2026-12-12, on a
 mockup): the shop, sales and bar counters, the bank teller counter, the reception desk and
-the coffee bar (`acrossOnly`, GEN-046, GEN-099). *Why:* whoever stands behind a counter shows
-over its top only when it lies across; standing, the head sat over the counter itself. The
-corner café counter keeps its L.
+the coffee bar (`acrossOnly`, GEN-046). *Why:* whoever stood behind a counter (GEN-099,
+2026-12-11 to 2026-12-13) showed over its top only when it lay across. Kept since the rule was
+retired: their drawings and tops are made lying across. The corner café counter keeps its L.
+Nobody stands on any of them since 2026-12-13 (owner: "Make sure nobody can be placed behind,
+only beside"): they block their squares like every counter (`staffCounterKinds`).
 
 **Every one of them is drawn** (since the night of 2026-12-01, `docs/Art.md` sections 12.6
 to 12.12): each way it lies, across, down or round a corner, has a drawing of its own in

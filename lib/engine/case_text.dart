@@ -130,15 +130,13 @@ class _Parser {
           areas.add(AreaDef(t[1], t.sublist(2).join(' ')));
         case 'kind':
           if (t.length < 4 || t[1].length != 1) {
-            fail('kind <code> sit|behind|block <name>');
+            fail('kind <code> sit|block <name>');
           }
           if (_kindSigns.contains(t[1])) {
             fail('"${t[1]}" cannot be a kind code: it is part of the format');
           }
-          // "behind": a counter where staff stand, one is at it behind it
-          // (GEN-099).
-          if (t[2] != 'sit' && t[2] != 'behind' && t[2] != 'block') {
-            fail('kind is sit, behind or block');
+          if (t[2] != 'sit' && t[2] != 'block') {
+            fail('kind is sit or block');
           }
           if (kinds.any((ObjectKind k) => k.code == t[1])) {
             fail('kind ${t[1]} is defined twice');
@@ -148,7 +146,6 @@ class _Parser {
               t[1],
               t.sublist(3).join(' '),
               canOccupy: t[2] != 'block',
-              behind: t[2] == 'behind',
             ),
           );
         case 'grid':
@@ -910,11 +907,7 @@ String writeCase(CaseDef c) {
   ];
   if (closed.isNotEmpty) b.writeln('closed ${closed.join(' ')}');
   for (final k in c.kinds) {
-    final use = k.behind
-        ? 'behind'
-        : k.canOccupy
-        ? 'sit'
-        : 'block';
+    final use = k.canOccupy ? 'sit' : 'block';
     b.writeln('kind ${k.code} $use ${k.name}');
   }
   if (c.climb.isNotEmpty) {

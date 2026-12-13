@@ -236,14 +236,6 @@ mixin PlUi on WordingBase, PlNames {
     // (owner's permission, 2026-12-08, the walkthrough of the open
     // decisions: a tester asked; "na tym" for every object until then, and
     // still for one with no Polish noun).
-    // "za nim", "za nią", "za nimi" behind a counter (GEN-099).
-    final behindIt = o == null
-        ? 'za tym'
-        : switch (o.g) {
-            G.f => 'za nią',
-            G.pv || G.pn => 'za nimi',
-            G.m || G.n => 'za nim',
-          };
     final onIt = o == null
         ? 'na tym'
         : switch (o.g) {
@@ -270,8 +262,6 @@ mixin PlUi on WordingBase, PlNames {
       ObjectUse.getIn => '$who mogą być $inIt.',
       // "can be on it", not "stand" (owner, 2026-12-12, the gameplay audit A-06).
       ObjectUse.standOn => '$who mogą być $onIt.',
-      // Agent draft (TODO 142).
-      ObjectUse.standBehind => '$who mogą $behindIt stać.',
       ObjectUse.nobody => 'Nikt nie może tu być.',
       // "na wierzchu": "na górze" also reads as upstairs (ChatGPT review +
       // agent, 2026-12-07).

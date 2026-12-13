@@ -286,12 +286,6 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         if (now) {
           return '$nao$tinha ${umObjeto(c, kind, denied: neg, have: true)}';
         }
-        // "atrás do **balcão**": a counter where staff stand (GEN-099;
-        // agent draft, TODO 142), said as "em cima do carro" is.
-        if (c.kinds[kind].behind) {
-          return '$nao$estava ${term('behind', 'atrás')} '
-              '${umObjeto(c, kind, denied: neg, de: true)}';
-        }
         // A cat is on top of a vehicle, "em cima do carro"; a person is in
         // it, "no carro" (GEN-078; agent draft, TODO 142).
         if (isVehicle(c, kind) && !insideVehicle(c, kind, mode)) {
@@ -367,11 +361,7 @@ mixin PtStatements on WordingBase, PtNames, PtCommon {
         );
         final inside =
             ptInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode);
-        final where = c.kinds[k].behind
-            ? 'atrás'
-            : inside
-            ? 'dentro'
-            : 'em cima';
+        final where = inside ? 'dentro' : 'em cima';
         return '$had, mas **não** $estava $where '
             '$dele';
     }

@@ -184,7 +184,6 @@ mixin FrUi on WordingBase, FrCommon {
       ObjectUse.getIn => '$who peuvent être dedans.',
       // "can be on it", not "stand" (owner, 2026-12-12, the gameplay audit A-06).
       ObjectUse.standOn => '$who peuvent être dessus.',
-      ObjectUse.standBehind => '$who peuvent se tenir derrière.',
       ObjectUse.nobody => 'Personne ne peut être ici.',
       // A kind a cat is in says so here too: a cardboard box the case lets
       // cats climb is still « dans le carton » in the statements and the

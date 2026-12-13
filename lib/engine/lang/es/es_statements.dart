@@ -161,10 +161,6 @@ mixin EsCommon on WordingBase, EsNames {
     return '$to${n.ningun} $marked';
   }
 
-  /// "de" before [phrase], "del" for "el" ("detrás del **mostrador**").
-  String esDe(String phrase) =>
-      phrase.startsWith('el ') ? 'del ${phrase.substring(3)}' : 'de $phrase';
-
   /// "en la **Cocina**", "en el **Aula**", "en **Primera clase**".
   /// [linked] marks "en" as the glossary's word "in". The name is a link
   /// to the area (owner, 2026-12-07, problem 111: "Everywhere tappable").
@@ -249,12 +245,6 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         if (now) {
           return '$had ${aObject(c, kind, denied: neg, bare: true, have: true, plain: neg)}';
         }
-        // "detrás del **mostrador**": a counter where staff stand
-        // (GEN-099; agent draft, TODO 142).
-        if (c.kinds[kind].behind) {
-          return '$was ${term('behind', 'detrás')} '
-              '${esDe(aObject(c, kind, denied: neg))}';
-        }
         final on =
             (esInKinds.contains(c.kinds[kind].name) ||
                 insideVehicle(c, kind, mode))
@@ -310,11 +300,7 @@ mixin EsStatements on WordingBase, EsNames, EsCommon {
         // read as the row or the column).
         final notOn = c.canBeOnKind(k) && !neg && !now
             ? ', **sin** estar '
-                  '${c.kinds[k].behind
-                      ? 'detrás de'
-                      : (esInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode))
-                      ? 'dentro de'
-                      : 'sobre'} '
+                  '${(esInKinds.contains(c.kinds[k].name) || insideVehicle(c, k, mode)) ? 'dentro de' : 'sobre'} '
                   '${_ello(objectOf(c, k))}'
             : '';
         return '$had ${aObject(c, k, denied: neg, bare: true, have: true, plain: neg)} '

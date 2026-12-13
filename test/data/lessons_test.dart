@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cats.dart';
 import 'package:ruby/data/christmas.dart';
+import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/exact_solver.dart';
 import 'package:ruby/engine/lesson.dart';
@@ -117,7 +118,7 @@ void main() {
         'looseMount': looseMount,
         'looseBack': looseBack,
         'counterBackShown': counterBackShown,
-        'GEN-099 behindFault': behindFault,
+        'staffCounterFault': staffCounterFault,
         'looseWindowSeat': looseWindowSeat,
         'dryPier': dryPier,
         'looseBridge': looseBridge,
@@ -477,7 +478,12 @@ void main() {
     for (final l in lessons) {
       final c = parseCase(l.text);
       for (final k in c.kinds) {
-        if (k.canOccupy) continue;
+        // The bar counter of lessons 8 and 9, which the hotel's Bar must
+        // show (GEN-048): a counter where staff stand, blocked for everyone
+        // since GEN-099 was retired (owner, 2026-12-13: "Make sure nobody
+        // can be placed behind"). No statement and no solution of a lesson
+        // touches it, so every telling stays true with a cat kept off it.
+        if (k.canOccupy || staffCounterKinds.contains(k.name)) continue;
         expect(
           catCanBeOn[k.name] ?? false,
           isFalse,

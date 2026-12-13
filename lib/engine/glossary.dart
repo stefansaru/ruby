@@ -152,27 +152,6 @@ $_people2
 clue A is on c''',
     no: <String>['C3'],
   ),
-  // A counter where staff stand (GEN-099; owner, 2026-12-11: "behind the
-  // counter"): its own squares are behind it; the squares in front of it
-  // are not.
-  Term(
-    'behind',
-    scene:
-        '''
-area S Shop
-kind q behind till counter
-grid Home 4 4
-S.. S.. S.. S..
-S.. Sqa Sqa S..
-S.. S.. S.. S..
-S.. S.. S.. S..
-$_people2
-clue A is on q''',
-    // Anna behind it, her head over its top (owner, 2026-12-12 22:18: the
-    // card "lacks a proper image"; input/behind_1.png).
-    places: 'A=B2',
-    no: <String>['B3', 'C3'],
-  ),
   Term(
     'beside',
     scene:
@@ -645,14 +624,7 @@ class TermPicture {
     for (final cell in c.cells) {
       final x = cell.index;
       if (!c.canOccupy(x)) continue;
-      // The speaker herself may be shown on one of her squares ("Behind",
-      // 2026-12-12); only the others rule squares out.
-      if (placed.entries.any(
-        (MapEntry<int, int> e) =>
-            e.key != subject && (e.value == x || c.conflict(x, e.value)),
-      )) {
-        continue;
-      }
+      if (placed.values.any((int y) => y == x || c.conflict(x, y))) continue;
       pos[subject] = x;
       if (clue.holds(c, pos)) yes.add(x);
     }
@@ -710,10 +682,8 @@ List<String> termsOfClue(Clue clue, [CaseDef? c]) {
         test(inner);
       case InArea():
         add('in');
-      // "behind the till counter" for a counter where staff stand
-      // (GEN-099); with no case, "on".
-      case OnKind(:final int kind):
-        add(c != null && c.kinds[kind].behind ? 'behind' : 'on');
+      case OnKind():
+        add('on');
       case BesideKind(:final int? exactly):
         add(exactly == null ? 'beside' : 'sides');
       case FrontOf():

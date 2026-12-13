@@ -3,6 +3,35 @@
 What is no longer true, and decisions that were reversed, newest first. The other
 docs describe the present; this one keeps the reasons from being lost.
 
+## 2026-12-13
+
+### 2026-12-13: people behind the counters where staff stand (2026-12-11 to 2026-12-13)
+
+From 2026-12-11 the counters where staff stand (the shop, till, bar and bank teller
+counters, the reception desk, the coffee bar and the corner café counter; `behindKinds`)
+were a third kind class in Detective and Christmas cases, `behind` in the case text
+(`ObjectKind.behind`): a person or a Christmas character could stand on their squares, and
+the statements said "behind" where they say "on" ("Bea is behind the till counter.",
+"Nobody is behind the bar counter.", "... but was not behind it."), in ten languages
+(Romanian "în spatele tejghelei", owner batch 8); the object card said "People can stand
+behind it."; the glossary had a card **Behind** with its own picture (Anna's head over the
+counter); the board drew such a counter lower in its squares, lifted the head behind it and
+drew the counter's front again over the chin (`behindDrop`, `behindLift`, `behindFront`,
+`lowCounter`); `behindFault` held every shipped case to it (GEN-099). *Why it came:* the
+owner, 2026-12-11, in the audit of every drawing: "Counters should have space for people to
+be behind them or in front too if it's a bank counter", then by multiple choice "Only some
+counters", worded "behind the counter".
+
+The owner, 2026-12-13: "Let's drop the "behind counter" and replace it with "beside counter"
+because it is too confusing", then, on a screenshot of a person on a bar counter's square:
+"Make sure nobody can be placed behind, only beside. It looks weird." Since then those
+counters block their squares like every counter (`staffCounterKinds`, `staffCounterFault`),
+statements say "beside the bar counter", and GEN-099 is retired. Kept from the round: the
+straight ones lie only across (GEN-046), the tills and screens on them face the staff's
+side (`kindTops`), and their drawings. The two lessons with a bar counter (8 and 9) wrote
+it `behind`; nobody stood on it, so their text, statements and solutions are unchanged
+(the kind is `block` now). Every pack and the book cases were made again.
+
 ## 2026-12-11
 
 ### 2026-12-11, night: the case titles (2026-11-25 to 2026-12-11)

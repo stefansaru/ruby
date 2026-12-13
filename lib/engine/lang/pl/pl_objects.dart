@@ -1130,22 +1130,6 @@ const Map<String, Thing> plObjects = <String, Thing>{
   'steps': Thing(G.pn, 'schodki', 'schodków', 'schodki', 'na', 'schodkach'),
 };
 
-/// The counters where staff stand, after "za" (the instrumental): "za
-/// **ladą sprzedażową**" (GEN-099; owner, 2026-12-11, "behind the
-/// counter"; agent draft, TODO 142).
-const Map<String, String> plBehind = <String, String>{
-  'shop counter': 'kasą',
-  'till counter': 'ladą sprzedażową',
-  'service desk': 'okienkiem',
-  'bar counter': 'ladą barową',
-  'bank teller counter': 'stanowiskiem kasjera',
-  'reception desk': 'ladą recepcyjną',
-  'coffee bar': 'ladą z ekspresem',
-  'corner cafe counter': 'narożnym barem',
-  'praline counter': 'ladą z pralinkami',
-  'toy counter': 'ladą z pluszakami',
-};
-
 /// Door and window: the name, and the form after "przed". "drzwi" is
 /// only ever plural.
 const Map<String, (String nom, String ins)> plOpenings =

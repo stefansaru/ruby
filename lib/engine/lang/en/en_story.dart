@@ -231,7 +231,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
       for (final q in people) piece(c, q, mode),
     ], 'and');
     return 'Only $who can still be '
-        '${term(onTerm(c, kind), objectPrep(c, kind, mode))} '
+        '${term('on', objectPrep(c, kind, mode))} '
         '${aObject(c, kind)}.';
   }
 
@@ -258,8 +258,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) =>
       '${capital(theOrA(c, kind))} **${objectName(c, kind)}** stands on '
-      '**${square(c, cell)}**, and **${c.kinds[kind].behind ? 'behind' : 'on'}** '
-      'is not **beside**.';
+      '**${square(c, cell)}**, and **on** is not **beside**.';
 
   @override
   String hintTakeOff(CaseDef c, int person, Mode mode) {

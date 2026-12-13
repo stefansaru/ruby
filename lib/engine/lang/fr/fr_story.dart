@@ -76,12 +76,7 @@ mixin FrStory on WordingBase, FrCommon, FrStatements {
       final inside =
           frInKinds.contains(c.kinds[at.kind].name) ||
           insideVehicle(c, at.kind, mode);
-      // "derrière le comptoir" (GEN-099).
-      final prep = c.kinds[at.kind].behind
-          ? 'derrière'
-          : inside
-          ? 'dans'
-          : 'sur';
+      final prep = inside ? 'dans' : 'sur';
       // "sur une trappe" when the board has two (GEN-074; owner,
       // 2026-12-13, input/solved_a_hatch.png: as the statements say it).
       final o = objectNoun(c, at.kind);
@@ -362,9 +357,8 @@ mixin FrHints on WordingBase, FrCommon, FrStatements, FrStory {
     // « dedans » for the bathtub and the kinds one is in, as the statements
     // say « dans » (owner, 2026-12-07, problem 118; agent, on the ChatGPT
     // review of 2026-12-07).
-    final on = c.kinds[kind].behind
-        ? 'derrière'
-        : frInKinds.contains(c.kinds[kind].name) || insideVehicle(c, kind, mode)
+    final on =
+        frInKinds.contains(c.kinds[kind].name) || insideVehicle(c, kind, mode)
         ? 'dedans'
         : 'dessus';
     return frTypo(

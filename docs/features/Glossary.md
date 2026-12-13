@@ -96,7 +96,7 @@ has no italic, and a slant laid on it by the engine is hard to read (the agent's
 Thirty words, and since 2026-12-12 ten ways of thinking (below) after them (28 until 2026-12-02, 27 until 2026-12-01; the list is `glossary` in
 `lib/engine/glossary.dart`):
 
-Row and column; grid; area; in; on; behind (2026-12-11); beside; on exactly N sides; in front of; edge; corner of the grid;
+Row and column; grid; area; in; on; beside; on exactly N sides; in front of; edge; corner of the grid;
 corner of an area; in the row, in the column; see; above, below; left, right; above and to
 the right; exactly N rows or columns; diagonal; steps; same area; alone; alone with;
 others in the area; the only one; two grids (id `twogrids`, `grid` until 2026-12-02);
@@ -140,23 +140,11 @@ area "on" (the Deck, the Pier, the Terrace: `enOnAreas`) opens this same card. T
 ("on a chair") is its own term, `on`. Tested in `test/data/glossary_test.dart`
 ("at Platform 2" and "in the Cloakroom" open one card).
 
-**Behind** (id `behind`, 2026-12-11, GEN-099; owner: "behind the counter") reads: "Some
-counters, like a shop's, a bar's or a bank's, have room behind them for whoever serves
-there. Someone on the square of such a counter is **behind** it. The squares in front of it
-do not count, and someone behind a long counter is not **beside** it." (proposed copy; the
-nine other languages agent drafts). Its picture: a Shop with a till counter of two
-squares, both lit and ticked, the two squares in front of it crossed. Since 2026-12-12, night,
-the counter is its drawing lying across its two squares (`art.long`, as the game's grid lays
-it, a little low), with Anna's head on its first square lifted over its top, the counter's
-front drawn again over her chin and the tick after (`places: 'A=B2'`; the speaker herself may
-be placed: only the others rule squares out, `TermPicture.of`). Until then each square drew
-the object's one-square drawing, which a long counter has not, so two labels "checkout
-counter" overlapped in the squares (owner, 2026-12-12 22:18, input/behind_1.png: "When pushing
-on the "behind" keyword, the explanation lacks a proper image"). Any long object lying across
-one row in a glossary picture is drawn so; every other person stays a lettered disc.
-`test/widgets/behind_card_test.dart`. A statement about such a counter
-links "behind" to it; "on" keeps its card for every other object (`termsOfClue` reads
-the case).
+Since 2026-12-12, night, a long object lying across one row in a glossary picture is drawn
+once over its squares (`art.long`, as the game's grid lays it); until then each square drew
+the object's one-square drawing, which a long counter has not, so two labels overlapped
+(owner, 2026-12-12 22:18, input/behind_1.png). The card **Behind** (2026-12-11 to
+2026-12-13, GEN-099) is retired with the rule (docs/History.md).
 
 **Grid** (id `grid`, 2026-12-02) and **Area** (id `area`) carry the owner's copy (above).
 Since 2026-12-11, night, the Grid card says the find's row and column too (TODO 310, owner,

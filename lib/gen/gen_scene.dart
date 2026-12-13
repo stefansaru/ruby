@@ -1308,12 +1308,9 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
 
   final kinds = <ObjectKind>[
     for (final KindSpec k in usedKinds)
-      // A Cats case reads the cat table (GEN-070), the others the people's;
-      // there a counter where staff stand is one to be behind (GEN-099).
+      // A Cats case reads the cat table (GEN-070), the others the people's.
       if (cfg.cats)
         ObjectKind(k.code, k.name, canOccupy: catKind(k).sit)
-      else if (behindKinds.contains(k.name))
-        ObjectKind(k.code, k.name, canOccupy: true, behind: true)
       else
         ObjectKind(k.code, k.name, canOccupy: k.sit),
   ];

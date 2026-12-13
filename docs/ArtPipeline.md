@@ -446,7 +446,8 @@ check_art.py (stage 5).
   filed under a kind must show that kind (`matches_name`).
 - **L33 A placed piece must not change an object's shade** (2026-12-12, the Behind round: the
   counter's front redrawn over the chin of the head behind it missed the room's shade and the hint
-  light, so the occupied square looked brighter; `behind_shade_test`). The art draws no shade into
+  light, so the occupied square looked brighter; `behind_shade_test`, retired with GEN-099 on
+  2026-12-13). The art draws no shade into
   a drawing (ArtSpecPixelLab 1: shadows are the view's); the render stage checks an occupied
   square against an empty one.
 

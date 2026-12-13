@@ -111,14 +111,6 @@ double shrunkPixel(double p, double dpr, double share) {
   return math.max(1.0, (whole * share).floorToDouble()) / dpr;
 }
 
-/// How far a counter where staff stand is drawn below its place, how far
-/// the head of whoever stands behind it is lifted, and from how far down
-/// its square the counter is drawn again over that head, as shares of a
-/// square (GEN-099; owner, 2026-12-11, "Behind: on its square").
-const double behindDrop = 0.15;
-const double behindLift = 0.15;
-const double behindFront = 0.62;
-
 /// How far a one-square drawing stands above its square's bottom edge, as a
 /// share of a square, by kind; every other kind stands on it. The bicycle's
 /// wheels sat on the edge, reading as on the square below (owner,
@@ -197,15 +189,6 @@ class BoardObjects {
 
   /// Device pixels to a logical pixel ([artPixelOf]).
   final double dpr;
-
-  /// Whether [group] is a counter where staff stand lying across one row:
-  /// it sits lower in its squares, the head of whoever is behind it over
-  /// its top (GEN-099; owner, 2026-12-11, on
-  /// output/scratch/more30/counter_options.png: "Behind: on its square").
-  /// One standing or turning a corner shows the head over it, as a bed.
-  bool lowCounter(List<int> group) =>
-      c.kinds[c.cells[group.first].kind].behind &&
-      group.every((int x) => c.cells[x].row == c.cells[group.first].row);
 
   /// The ski lift of the grid this board shows (GEN-103), or null.
   LiftLine? liftOf(int grid) =>
@@ -1001,7 +984,6 @@ class BoardObjects {
     canvas.save();
     final clip = l.clip;
     if (clip != null) canvas.clipPath(clip);
-    if (lowCounter(l.group)) canvas.translate(0, g.cell * behindDrop);
     // The blank table, then its tops over it, upright.
     _paintTurned(canvas, l, with_);
     if (l.tops.isNotEmpty) {

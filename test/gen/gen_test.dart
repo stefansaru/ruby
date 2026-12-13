@@ -321,14 +321,14 @@ void main() {
     // square, or two lying across since 2026-12-12 (owner: "Make a wider
     // waterfall too if possible").
     expect(objectShapes('fence'), <Shape>[Shape.three]);
-    // The six straight counters where staff stand since 2026-12-12 (owner:
-    // the head of whoever is behind shows over the top only across).
+    // The six straight counters where staff stand since 2026-12-12 (owner,
+    // on a mockup), kept when GEN-099 was retired (2026-12-13).
     expect(acrossOnly, <String>{
       'fence',
       'bookcase',
       'volleyball net',
       'waterfall',
-      ...behindKinds.difference(<String>{'corner cafe counter'}),
+      ...staffCounterKinds.difference(<String>{'corner cafe counter'}),
     });
     expect(acrossOnly, isNot(contains('corner cafe counter')));
     expect(objectShapes('hedge'), <Shape>[Shape.two, Shape.ell]);

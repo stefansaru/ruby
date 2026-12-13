@@ -81,7 +81,7 @@ const Set<String> tableKinds = <String>{
 /// counters people pay at hold a till or a card terminal, the reception desk
 /// its bell, a desk its screen (owner, 2026-12-11, above).
 ///
-/// On a counter where staff stand (`behindKinds`, GEN-099) the till and the
+/// On a counter where staff stand (`staffCounterKinds`) the till and the
 /// screen face the staff at the back, the player seeing them from the
 /// customer's side: `cash_register_back`, `screen_back`; the card terminal
 /// faces the customer, on the counter's near edge (owner, 2026-12-12 22:18,

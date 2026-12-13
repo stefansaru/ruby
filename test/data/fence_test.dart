@@ -138,10 +138,12 @@ solution A=1:1:1 V=1:2:3
     );
   });
 
-  test('GEN-046 GEN-099 no straight counter where staff stand stands down a '
+  test('GEN-046 no straight counter where staff stand stands down a '
       'column in any pack, they still lie across, and the corner cafe counter '
       'keeps its L (owner, 2026-12-12)', () {
-    final straight = behindKinds.difference(<String>{'corner cafe counter'});
+    final straight = staffCounterKinds.difference(<String>{
+      'corner cafe counter',
+    });
     expect(straight, hasLength(6));
     expect(acrossOnly.containsAll(straight), isTrue);
     expect(acrossOnly, isNot(contains('corner cafe counter')));

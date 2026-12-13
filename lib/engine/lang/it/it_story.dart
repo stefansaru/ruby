@@ -66,13 +66,11 @@ mixin ItStory on WordingBase, ItNames, ItCommon {
     var on = '';
     if (at.kind >= 0) {
       final o = objectOf(c, at.kind);
-      // "dietro al bancone" (GEN-099).
       // "su una botola" when the board has two (GEN-074; owner,
       // 2026-12-13, input/solved_a_hatch.png: as the statements say it).
       final one = onlyOne(c, at.kind);
-      final p = c.kinds[at.kind].behind ? 'a' : onWord(c, at.kind, mode);
-      final at0 = one ? o.withPre(p) : '$p ${o.withUn}';
-      on = c.kinds[at.kind].behind ? 'dietro $at0 ' : '$at0 ';
+      final p = onWord(c, at.kind, mode);
+      on = '${one ? o.withPre(p) : '$p ${o.withUn}'} ';
     }
     return '**$finder** ${f.didIt} $on${inArea(c, at.area)}.';
   }
@@ -319,10 +317,7 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
     final n = objectOf(c, kind);
     // "Nella casella ... c'è la **sedia**: stare **sulla** sedia non è
     // stare **accanto** alla sedia." (ChatGPT review, 2026-12-07.)
-    // "stare **dietro al** bancone" (GEN-099).
-    final onPre = c.kinds[kind].behind
-        ? 'dietro ${n.pre('a').trim()}'
-        : n.pre(onWord(c, kind, mode)).trim();
+    final onPre = n.pre(onWord(c, kind, mode)).trim();
     final besidePre = n.pre('a');
     // "c'è una **botola**" when the case has two (owner, 2026-12-13).
     final art = onlyOne(c, kind) ? n.art : n.un;

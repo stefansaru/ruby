@@ -17,11 +17,8 @@ import '../theme/palette.dart';
 import '../theme/scale.dart';
 import 'anchors.dart';
 import 'art.dart';
-import 'board_objects.dart' show behindDrop, behindFront, behindLift;
-import 'case_grid.dart' show headShare;
 import 'clue_text.dart';
 import 'facing.dart';
-import 'piece.dart' show paintPiece;
 import 'side_bar.dart';
 import 'ui_art.dart';
 
@@ -205,9 +202,9 @@ class _PicturePainter extends CustomPainter {
         canvas.drawRect(r, thin);
       }
       // A long object lying across one row is drawn once over its squares,
-      // as the game's grid draws it (owner, 2026-12-12 22:18, of the card
-      // "Behind", input/behind_1.png: two labels "checkout counter"
-      // overlapping, "the explanation lacks a proper image").
+      // as the game's grid draws it (owner, 2026-12-12 22:18, input/
+      // behind_1.png: two labels "checkout counter" overlapping, "the
+      // explanation lacks a proper image").
       final long = <String, Rect>{};
       for (final x in c.cells) {
         if (x.grid != g || x.kind < 0) continue;
@@ -215,12 +212,6 @@ class _PicturePainter extends CustomPainter {
         final r = rectOf(x.row, x.col);
         long[key] = long[key]?.expandToInclude(r) ?? r;
       }
-      // The squares a person behind a counter stands on: her head is drawn
-      // over the counter's top, its front over her chin, the tick after.
-      final behind = <int>{
-        for (final at in picture.placed.values)
-          if (c.cells[at].grid == g && _behindHead(at) != null) at,
-      };
       for (final x in c.cells) {
         if (x.grid != g) continue;
         final r = rectOf(x.row, x.col);
@@ -231,7 +222,7 @@ class _PicturePainter extends CustomPainter {
           final wide = across ? _longDrawing(c.kinds[x.kind]) : null;
           if (wide != null) {
             if (drawn.add(key)) {
-              _wide(canvas, wide, box, cell, c.kinds[x.kind].behind);
+              _wide(canvas, wide, box);
             }
           } else if (drawn.add('$key/${x.index}')) {
             _object(canvas, c.kinds[x.kind], r);
@@ -239,7 +230,7 @@ class _PicturePainter extends CustomPainter {
         }
       }
       for (final x in c.cells) {
-        if (x.grid != g || behind.contains(x.index)) continue;
+        if (x.grid != g) continue;
         if (picture.ticks && picture.yes.contains(x.index)) {
           _tickAt(canvas, rectOf(x.row, x.col), cell, small: x.kind >= 0);
         }
@@ -286,39 +277,6 @@ class _PicturePainter extends CustomPainter {
         if (x.grid != g) return;
         final r = rectOf(x.row, x.col);
         final person = c.people[p];
-        final head = behind.contains(at) ? _behindHead(at) : null;
-        if (head != null) {
-          // As on the game's grid (GEN-099): the head lifted over the
-          // counter's top, the counter's front drawn again over its chin.
-          paintPiece(
-            canvas,
-            r.center.translate(0, -cell * behindLift),
-            cell * headShare / 2,
-            head,
-            personColor(p),
-            person.id,
-          );
-          final key = '${x.kind}/${x.instance}';
-          final wide = _longDrawing(c.kinds[x.kind]);
-          if (wide != null) {
-            canvas
-              ..save()
-              ..clipRect(
-                Rect.fromLTRB(
-                  r.left,
-                  r.top + cell * behindFront,
-                  r.right,
-                  r.bottom,
-                ),
-              );
-            _wide(canvas, wide, long[key]!, cell, true);
-            canvas.restore();
-          }
-          if (picture.ticks && picture.yes.contains(at)) {
-            _tickAt(canvas, r, cell, small: true);
-          }
-          return;
-        }
         final drawing = person.isSilent && picture.find != null
             ? art?.drawing(findDrawing(picture.find!, picture.mode))
             : null;
@@ -377,40 +335,17 @@ class _PicturePainter extends CustomPainter {
       ?.image;
 
   /// [image] laid over [box] (the object's squares lying across): as wide
-  /// as its squares, standing on their bottom; a counter where staff stand
-  /// a little lower, as on the game's grid ([behindDrop], GEN-099).
-  void _wide(Canvas canvas, ui.Image image, Rect box, double cell, bool low) {
+  /// as its squares, standing on their bottom.
+  void _wide(Canvas canvas, ui.Image image, Rect box) {
     final w = box.width;
     final h = w * image.height / image.width;
-    final bottom = box.bottom + (low ? cell * behindDrop : 0);
+    final bottom = box.bottom;
     canvas.drawImageRect(
       image,
       Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
       Rect.fromLTWH(box.left, bottom - h, w, h),
       Paint()..filterQuality = artFilter,
     );
-  }
-
-  /// The head of the person placed on square [at] when that square is a
-  /// counter where staff stand lying across one row and her head is drawn;
-  /// else null (she is drawn as a lettered disc, as everywhere else).
-  Piece? _behindHead(int at) {
-    final c = picture.c;
-    final x = c.cells[at];
-    if (x.kind < 0 || !c.kinds[x.kind].behind) return null;
-    final inRow = c.cells.every(
-      (Cell y) =>
-          y.grid != x.grid ||
-          y.kind != x.kind ||
-          y.instance != x.instance ||
-          y.row == x.row,
-    );
-    if (!inRow || _longDrawing(c.kinds[x.kind]) == null) return null;
-    for (final MapEntry(key: p, value: square) in picture.placed.entries) {
-      if (square != at || c.people[p].isSilent) continue;
-      return art?.head(c.people[p], picture.mode);
-    }
-    return null;
   }
 
   void _object(Canvas canvas, ObjectKind kind, Rect r) {

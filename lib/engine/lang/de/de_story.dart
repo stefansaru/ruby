@@ -324,7 +324,7 @@ mixin DeHints on WordingBase, DeCommon, DeStatements, DeStory {
     return 'Auf dem Feld **${square(c, cell)}** steht '
         '${art.isEmpty ? '' : '$art '}'
         '**${n.words(DeCase.nom, d)}**. '
-        '**${c.kinds[kind].behind ? 'Hinter' : 'Auf'}** ist nicht **neben**.';
+        '**Auf** ist nicht **neben**.';
   }
 
   @override

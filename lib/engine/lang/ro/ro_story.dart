@@ -66,10 +66,7 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
       // input/solved_a_hatch.png: as the statements say it).
       final n = objectNoun(c, at.kind);
       final one = onlyOne(c, at.kind);
-      final g = roBehindGenitives[c.kinds[at.kind].name];
-      on = roBehind(c, at.kind)
-          ? ', $prep ${one ? g!.$2 : '${n.fem ? 'unei' : 'unui'} ${g!.$1}'}'
-          : ', $prep ${one ? theObject(n) : roAn(n)}';
+      on = ', $prep ${one ? theObject(n) : roAn(n)}';
     }
     return '**$taker** ${t.did} ${t.noun.def} ${inAreaPlain(c, at.area)}$on.';
   }

@@ -116,7 +116,7 @@ Conventions:
 | [GEN-096](GEN-096.md) | No two areas of water side by side |
 | [GEN-097](GEN-097.md) | A door is open or closed: a closed door stops the view |
 | [GEN-098](GEN-098.md) | A counter never shows the player its back |
-| [GEN-099](GEN-099.md) | A person can stand behind a counter where staff stand |
+| [GEN-099](GEN-099.md) | A person can stand behind a counter where staff stand (retired 2026-12-13: nobody stands on one; "beside") |
 | [GEN-100](GEN-100.md) | A train is a station: cars two squares wide, a car an area, the engine a nose and a cab (tracks one square wide until 2026-12-12) |
 | [GEN-101](GEN-101.md) | In Cats mode "Cats don't go in the water" covers every object that holds water |
 | [GEN-102](GEN-102.md) | In Cats mode one rule names every object a cat cannot sit on |
