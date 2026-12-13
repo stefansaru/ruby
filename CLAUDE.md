@@ -135,7 +135,8 @@ dart run test/support/coverage_floor.dart
 The fifth gate fails when line coverage of `lib/engine` and `lib/gen` together
 (generated packs left out) falls below the floor (99% since 2026-12-01); it reads the
 `coverage/lcov.info` that `flutter test --coverage` writes, so the test gate runs with
-`--coverage` (docs/testing/Coverage.md). CI runs the first four only (TODO 13).
+`--coverage` (docs/testing/Coverage.md). CI runs all five since the night of 2026-12-10
+(TODO 13; the first four only until then).
 `doctor.ps1` / `doctor.sh` run all five. No tolerated red: a failing gate is fixed or
 the change is not committed.
 
