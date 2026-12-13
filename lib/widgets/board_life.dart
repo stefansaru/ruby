@@ -698,8 +698,8 @@ class LifePlan {
     }
     // The critters, now and then (owner, 2026-12-12; critters.dart): the
     // four first creatures at their plants and floors, the place's own
-    // critters in their areas, one at a time; a snail of a shower comes
-    // only between them.
+    // critters in their areas, one at a time; none while a shower's snail
+    // is out (it keeps its time, tied to the shower).
     final critters = critterVisits(
       critterLines(c, gridIndex, mode, <LifeSpot>[
         for (final a in areas) ...byArea[a]!,
@@ -708,13 +708,14 @@ class LifePlan {
       weather: weather,
       open: (int square) => levels[c.cells[square].area] == Shade.open,
     );
-    return LifePlan(oneAtATime(critters, visits));
+    return LifePlan(oneAtATime(visits, critters));
   }
 
   /// [first], then each of [then] that meets none of the visits kept,
   /// by their start: at most one critter at a time on a grid (owner,
-  /// 2026-12-13: "At most one critter at a time per grid"; a snail of a
-  /// shower came over the critters' visits until then).
+  /// 2026-12-13: "At most one critter at a time per grid"; a shower's
+  /// snail came over the critters' visits until then: it keeps its time
+  /// and the critters' visits that meet it are left out).
   static List<(LifeSpot, double, double)> oneAtATime(
     List<(LifeSpot, double, double)> first,
     List<(LifeSpot, double, double)> then,

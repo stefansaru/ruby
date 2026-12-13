@@ -3594,7 +3594,7 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
   its raster thread). No device measure (no adb on this machine).
 - **Book filter**: Any / From the book / Not from the book under "Hide grids" (APP-UX-040).
 - **Critters**: never resting with a foot in a square a person holds; one at a time per grid,
-  a shower's snail only between visits.
+  a critter's visit that would meet a shower's snail left out.
 - **Seagull**: its look at 560 ms a frame (`Critter.stopMs`).
 - **Hills**: `floors/dunes` and flat decor only (`decorFlatThings`), by `tool/pixellab/flat_decor.py`;
   no PixelLab generations. Pictures: output/scratch/more81.

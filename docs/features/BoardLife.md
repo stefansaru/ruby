@@ -546,8 +546,8 @@ village, the Cats' rooftops, still and alive): `output/scratch/more58/` (`before
   one at a time, a new one every 20 to 40 s (start to start), staying 4 to 7 s
   (`critterVisits`), picked by weight (common 3, now and then 1, rare a quarter and at most
   once every 3 minutes a board). The three slots of 8 to 20 s visits ended that day
-  (docs/History.md). A snail still comes in a shower, but since 2026-12-13 only between the
-  critters' visits (`LifePlan.oneAtATime`; owner: "At most one critter at a time per grid"):
+  (docs/History.md). A snail still comes in a shower; since 2026-12-13 a critter's visit that
+  would meet it is left out (`LifePlan.oneAtATime`; owner: "At most one critter at a time per grid"):
   never two at once on a grid, each grid of a two-grid case its own, and `critterFrames`
   draws one at most.
 - **The weather** (owner: "critters hide in the rain"): a visit in the open that meets a

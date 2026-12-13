@@ -2552,8 +2552,8 @@ in docs/History.md). Every item named here says what is left.
 - Owner 2026-12-13: "critters should not appear in squares which have characters placed in them.
   At most one critter at a time per grid".
   - [x] **Done 2026-12-13 (worktree agent):** the resting foot's square is checked too (a perch in
-    the square above); `critterFrames` draws one at most; `LifePlan.oneAtATime` lets a shower's
-    snail come only between the critters' visits. BoardLife.md; `critters_test.dart`.
+    the square above); `critterFrames` draws one at most; `LifePlan.oneAtATime` leaves out the
+    critters' visits that would meet a shower's snail. BoardLife.md; `critters_test.dart`.
 - Owner 2026-12-13 (input/hills_mounds.png): remove the pale mounds under the Hills decor; a
   rippled dune floor for the Hills and the desert's dunes with the small beach things lying on
   it; and the rule: decor lies where people may stand, so only small flat things (no driftwood,
