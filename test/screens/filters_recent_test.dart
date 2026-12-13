@@ -67,6 +67,44 @@ void main() {
   setUp(() => Progress.init(MemoryStore()));
 
   group('APP-UX-040 the filter of a mode list', () {
+    test('APP-UX-040 APP-UX-041 two filters of the same choices are one, '
+        'whatever the order they were chosen in; a store that cannot save '
+        'loses the choice, not the game', () async {
+      final a = CaseFilter(
+        places: <String>{'park', 'home'},
+        sizes: const <String>{'7x7', '6x6'},
+      );
+      final b = CaseFilter(
+        places: <String>{'home', 'park'},
+        sizes: const <String>{'6x6', '7x7'},
+      );
+      expect(a, b);
+      expect(a.hashCode, b.hashCode);
+      expect(<CaseFilter>{a, b}, hasLength(1));
+      final x = BookFilter(
+        books: const <int>{2, 1},
+        editions: const <int>{1},
+        tiers: const <String>{'hard', 'easy'},
+        places: const <String>{'home'},
+      );
+      final y = BookFilter(
+        books: const <int>{1, 2},
+        editions: const <int>{1},
+        tiers: const <String>{'easy', 'hard'},
+        places: const <String>{'home'},
+      );
+      expect(x, y);
+      expect(<BookFilter>{x, y}, hasLength(1));
+      expect(x == x.copyWith(editions: const <int>{2}), isFalse);
+      ListFilters.init(_NoSave());
+      ListFilters.setFilter(Mode.cat, a);
+      ListFilters.setHideGrids(value: false);
+      await Future<void>.delayed(Duration.zero);
+      expect(ListFilters.of(Mode.cat).value, a, reason: 'kept in memory');
+      expect(ListFilters.hideGrids.value, isFalse);
+      Progress.init(MemoryStore());
+    });
+
     test('APP-UX-040 a filter passes a case only when every field allows it, '
         'and is saved and read back', () {
       final h = headersOf(casePacks['easy']!).first;
@@ -527,4 +565,17 @@ void main() {
       expect(screen.pack.single, book.text);
     });
   });
+}
+
+class _NoSave implements KeyValueStore {
+  @override
+  String? read(String key) => null;
+
+  @override
+  Future<void> write(String key, String value) =>
+      Future<void>.error(StateError('disk full'));
+
+  @override
+  Future<void> remove(String key) =>
+      Future<void>.error(StateError('disk full'));
 }
