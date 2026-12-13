@@ -482,5 +482,49 @@ void main() {
       expect(screen.pack.single, text);
       expect(screen.random?.tier, Tier.easy);
     });
+
+    testWidgets('APP-UX-042 a book case is listed by its card line and opens '
+        'as a book case; a case no pack holds any more is left out; a solved '
+        'row ends with its mark; with "Hide grids" off each row has its '
+        'board', (tester) async {
+      final book = BookCases.printed.first.book;
+      final bookCase = parseCase(book.text);
+      Recent.played(
+        RecentCase(
+          mode: book.mode,
+          id: bookCase.id,
+          place: bookCase.setting,
+          book: book.code,
+        ),
+      );
+      // Gone: a pack made again without it.
+      Recent.played(
+        const RecentCase(mode: Mode.detective, id: 'easy-gone', place: 'home'),
+      );
+      final solved = easy(Mode.cat, 2);
+      Recent.played(solved);
+      Recent.solved(solved);
+      expect(Recent.cases.value, hasLength(3));
+      tallPhone(tester);
+      await tester.pumpWidget(const MaterialApp(home: RecentScreen()));
+      await tester.pumpAndSettle();
+      expect(find.byType(ListTile), findsNWidgets(2), reason: 'gone left out');
+      expect(find.text(book.cardLine), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('recent-solved')),
+        findsOneWidget,
+        reason: 'only the solved cat case',
+      );
+      expect(find.byType(CasePicture), findsNothing, reason: 'hidden');
+      ListFilters.setHideGrids(value: false);
+      addTearDown(() => ListFilters.setHideGrids(value: true));
+      await tester.pumpAndSettle();
+      expect(find.byType(CasePicture), findsNWidgets(2));
+      await tester.tap(find.text(book.cardLine));
+      await tester.pumpAndSettle();
+      final screen = tester.widget<CaseScreen>(find.byType(CaseScreen));
+      expect(screen.book?.code, book.code);
+      expect(screen.pack.single, book.text);
+    });
   });
 }

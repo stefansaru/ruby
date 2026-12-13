@@ -321,6 +321,22 @@ solution S=1:1:1 M=2:1:2 T=2:2:1 ?=1:2:2
         misplacedGrid(parseCase(swapped)),
         'the Stalls is on the grid Paddock',
       );
+      // The grid named Paddock with no Paddock on it: the Pine Wood fills it.
+      final noPaddock = stable(
+        'A.. A..\nB.. A..',
+        'D.. D..\nD.. D..',
+      ).replaceFirst('area C Paddock\n', '');
+      expect(
+        misplacedGrid(parseCase(noPaddock)),
+        'the grid Paddock has no Paddock',
+      );
+      // A place the game does not know is refused by name.
+      expect(
+        misplacedGrid(
+          parseCase(right.replaceFirst('setting stable', 'setting nowhere')),
+        ),
+        'unknown setting nowhere',
+      );
       // One grid has nothing to agree with.
       expect(
         misplacedGrid(
