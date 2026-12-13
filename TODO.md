@@ -2759,3 +2759,4 @@ in docs/History.md). Every item named here says what is left.
     copy `loadingArt`, English "Loading…", the other languages agent drafts); APP-UX-021.
     Pictures output/scratch/more84/; APK output/apk/bravo_candidate_2.apk.
   - Owner: "The old shitty ones should be deleted. Just the ones from pixellab go to sapphire. Let's ensure some quality": only PixelLab drawings go to sapphire, and only those that pass a quality bar (check_art.py clean, no issues in their .md, matches its name, no other kinds inside); old pre-PixelLab drawings the game does not use are deleted, not packed.
+  - Owner, corrected: the only bar for sapphire is that a drawing looks nice, not weird; the checker, its .md issues, matching a name or other objects inside do not matter for the pack (a subagent looks at each and keeps the nice ones; doubtful ones listed for the owner).
