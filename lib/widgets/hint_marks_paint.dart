@@ -37,6 +37,7 @@ void paintHintMarks(
   required GridGeometry g,
   required double t,
   required MarkWriter write,
+  List<Rect> tabs = const <Rect>[],
 }) {
   final cell = g.cell;
   Offset centreOf(int index) {
@@ -92,17 +93,13 @@ void paintHintMarks(
   put(marks.gone, true);
   small.forEach((int index, List<(String, bool)> some) {
     final x = c.cells[index];
-    final corner = g.rectOf(x.row, x.col).bottomRight;
+    final square = g.rectOf(x.row, x.col);
     // One alone as before; several a little smaller, to fit four.
     final r = cell * (some.length == 1 ? 0.13 : 0.11);
+    final spots = smallMarkSpots(square, some.length, r, tabs);
     for (var k = 0; k < some.length; k++) {
       final (letter, struck) = some[k];
-      final at =
-          corner -
-          Offset(
-            cell * (0.2 + 0.225 * (k % 4)),
-            cell * (0.2 + 0.24 * (k ~/ 4)),
-          );
+      final at = spots[k];
       // A group's people in their own colour, so that the people and
       // the lines they fill read as one block (batch 9).
       final tint = struck ? null : marks.tinted[letter];
@@ -153,6 +150,52 @@ void paintHintMarks(
       );
     write(canvas, marks.letter, at, r * 1.3, Colors.white);
   }
+}
+
+/// Where the [n] small discs of radius [r] of somebody else's marks lie in
+/// [square]: side by side, four to a row, from its lower right corner.
+/// Where a disc would touch a tab of [tabs] (an area's name; owner,
+/// 2026-12-13 evening, more83/b_hint_chips.png: "the hint letter labels
+/// never cover an area name"), the block moves: up the square from the
+/// right, then from the left, four to a row, then two, then one; the
+/// first place that touches no tab.
+List<Offset> smallMarkSpots(Rect square, int n, double r, List<Rect> tabs) {
+  final cell = square.width;
+  final dx = cell * 0.225;
+  final dy = cell * 0.24;
+  // The block of [per] to a row whose lower right disc is at [corner],
+  // the rows going up.
+  List<Offset> block(Offset corner, int per) => <Offset>[
+    for (var k = 0; k < n; k++)
+      corner - Offset(dx * (k % per), dy * (k ~/ per)),
+  ];
+  bool clear(List<Offset> spots) => spots.every(
+    (Offset at) =>
+        square.deflate(r * 0.5).contains(at) &&
+        tabs.every(
+          (Rect t) => !t.overlaps(Rect.fromCircle(center: at, radius: r + 1)),
+        ),
+  );
+  final first = block(square.bottomRight - Offset(cell * 0.2, cell * 0.2), 4);
+  if (tabs.isEmpty || clear(first)) return first;
+  for (final per in <int>[4, 2, 1]) {
+    if (per < 4 && n <= per) continue;
+    final cols = math.min(n, per);
+    final rows = (n + per - 1) ~/ per;
+    final wide = dx * (cols - 1);
+    final tall = dy * (rows - 1);
+    // The lower right disc's centre: from the bottom up, right then left.
+    for (var y = square.bottom - r - 2; y - tall >= square.top + r; y -= 2) {
+      for (final x in <double>[
+        square.right - cell * 0.2,
+        square.left + r + 2 + wide,
+      ]) {
+        final spots = block(Offset(x, y), per);
+        if (clear(spots)) return spots;
+      }
+    }
+  }
+  return first;
 }
 
 /// The count of a hint's counting step on the tab of its area ("2 of 2";

@@ -1809,6 +1809,10 @@ class _GridPainter extends CustomPainter {
     t: pulse?.value ?? 0,
     write: (canvas, text, at, size, color) =>
         _text(canvas, text, at, size, color, face: _letters),
+    // Never over an area's name (owner, 2026-12-13 evening).
+    tabs: <Rect>[
+      for (final tab in areaTabs(session.c, g, _small, pos: pos)) tab.box,
+    ],
   );
 
   /// Writes each area's name on a tab in the colour of the wall, at the
