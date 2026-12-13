@@ -10171,6 +10171,70 @@
    ],
    "status": "draft"
   },
+  "objects/school_desk_office.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/school_desk_office_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/school_desk_office_2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/school_desk_office_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/school_desk_office_2_blank.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/school_desk_office_blank_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/school_desk_office_blank.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/school_desk_office_blank_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
   "objects/scratching_post.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -11471,6 +11535,38 @@
    ],
    "status": "draft"
   },
+  "objects/stall_market.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/stall_market_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/stall_market_2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/stall_market_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
   "objects/statue.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -12553,6 +12649,70 @@
     64
    ],
    "source": "raw/train_seat_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/train_seat_stadium.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/train_seat_stadium_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/train_seat_stadium_2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/train_seat_stadium_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/train_seat_station.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/train_seat_station_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/train_seat_station_2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/train_seat_station_v2.png",
    "squares": [
     1,
     1

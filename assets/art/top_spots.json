@@ -41,6 +41,34 @@
     30
    ]
   ],
+  "objects/school_desk_office_2_blank": [
+   [
+    32,
+    22
+   ],
+   [
+    17,
+    22
+   ],
+   [
+    46,
+    22
+   ]
+  ],
+  "objects/school_desk_office_blank": [
+   [
+    32,
+    23
+   ],
+   [
+    18,
+    23
+   ],
+   [
+    46,
+    23
+   ]
+  ],
   "objects/small_table_2_blank": [
    [
     32,

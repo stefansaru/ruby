@@ -13,7 +13,7 @@ sets not OK in the second), 557 images flagged by the description pass, 45 stand
 wide, ten floors too dark, a pedal boat filed as the raft.
 
 Who owns what: the **look** is docs/ArtSpecPixelLab.md (view, sizes, palette, keystones); the
-**rules of each drawing** are the lessons below (section "Lessons", L1 to L34); this document owns
+**rules of each drawing** are the lessons below (section "Lessons", L1 to L35); this document owns
 the **order of work and its gates**. The board's code side (how a drawing is laid) is
 docs/Art.md 13 to 17 and docs/features/BoardLife.md.
 
@@ -101,7 +101,7 @@ negative of the kind's usual misreadings **plus** the common negative of L1:
 "stool, crate, cat, luggage, window, lamp, candle" (drop a word when the kind is that thing).
 
 **Gate 2 (the checklist):** for every entry, each lesson that applies to its group is in its
-words: L1 to L8 and L34 for every object; L9 to L13 for long, tall and cornered ones; L14 to L17 for floors
+words: L1 to L8, L34 and L35 for every object; L9 to L13 for long, tall and cornered ones; L14 to L17 for floors
 and walls; L18 to L20 for looks and heads; L24 to L27 for banners; L28 to L30 for History. A
 second reader (a subagent, or the agent re-reading) ticks the list before stage 3.
 
@@ -355,6 +355,18 @@ check_art.py (stage 5).
   Found by the scan of 2026-12-13 and left for the owner: the Christmas market stall v2 (a framed
   picture among its goods), the safe v2 (a key-shaped handle), the phone boxes (a small crown on
   the top).
+- **L35 A drawing fits every area it stands in** (owner, 2026-12-13 13:39, input/station_chair.png:
+  "The Chair in the station room should look like a station area specific chair"; then the
+  standing rule: "In principle, the objects design must be representative of the design specific
+  in their compatible destined areas"). At stage 1, list every area of every place that allows
+  the kind (indoor or out, its floor); a drawing that would misfit one of them (a carriage seat in
+  a waiting room, a garden bench indoors, a kitchen item in a shop, Christmas garlands outside
+  Christmas) gets an **area variant**: drawn as `objects/<name>_<style>` and `_<style>_2` (a
+  table also `_<style>_blank`, `_<style>_2_blank`) or `wide/<name>_<style>_h1`..., and chosen by
+  the area in `areaDrawings` (lib/widgets/art.dart); the kind and its rules stay one. The audit
+  of 2026-12-14 (output/scratch/more89/area_fit.md) drew the station's waiting-room seats, the
+  stadium seats, the summer market stall and the office desk, and listed fourteen more for the
+  owner.
 
 **Long, tall and cornered objects**
 

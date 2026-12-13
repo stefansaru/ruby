@@ -2571,7 +2571,18 @@ in docs/History.md). Every item named here says what is left.
     choice to confirm). docs/Borders.md 10, APP-UX-043; planner and painter tests; pictures
     output/scratch/more79/. Main merged into the branch first.
 - Owner 2026-12-13 13:39 (input/station_chair.png): "The Chair in the station room should look like a station area specific chair": the seat kind in the station's Waiting Room (today the train carriage seat drawing) gets a station drawing (a wooden station bench or linked waiting-room seats), by room: the drawing chosen by the area it stands in, the kind and its rules unchanged.
+  - [x] **Done 2026-12-14 (worktree agent):** linked wooden waiting-room seats and a wooden
+    station bench (`objects/train_seat_station`, `_2`), chosen by `areaDrawings` (now for one-square
+    kinds and table blanks too). Before/after in output/scratch/more89/ (easy-031). DoneLog.
 - Owner 2026-12-13 (a standing rule): "In principle, the objects design must be representative of the design specific in their compatible destined areas": every kind's drawing is chosen by the area (and place, period, mode) it stands in; a kind shared by several areas has a drawing per area style where they differ (a station bench in a waiting room, a carriage seat in a train car...). Audit every kind that appears in more than one kind of area, list where its drawing does not fit, and draw the missing area variants through docs/ArtPipeline.md; add this rule to ArtPipeline.md (a lesson) and the art spec.
+  - [x] **Done 2026-12-14 (worktree agent):** audit of the 147 kinds in two areas or more;
+    drawn and wired by area: stadium seats (Arena Stands), a summer market stall (Spice Lane, Tea
+    Stall, Food Court), an office desk (office, police, post rooms, arena). Fourteen possible
+    misfits for the owner to rule on: output/scratch/more89/area_fit.md, area_fit.png. Lesson L35
+    in docs/ArtPipeline.md; docs/ArtSpecPixelLab.md 4.
+  - [ ] Owner: keep or draw an area variant, per row of area_fit.md (clock, barrier, floor lamp,
+    reading lamp, bookcase, wardrobe, clothes rack, fence, corner bench, volleyball net, small
+    table, long table, stool, corner desk).
 - Owner 2026-12-13 13:43 (input/solved_on_counter.png): "The painting is not behind the counter, it is on the counter": the solved line (and story/hint sentences about the found object) says the object is ON a staff counter ("found the painting on the checkout counter"); "behind" is only for a person standing on a staff counter's square (GEN-099); every language.
   - Superseded 2026-12-13 (worktree agent): since GEN-099 was retired nothing, the find
     included, stands on a staff counter's square, so no sentence says "behind" or "on" one.
