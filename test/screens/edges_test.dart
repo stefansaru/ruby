@@ -13,6 +13,7 @@ import 'package:ruby/engine/wording.dart';
 import 'package:ruby/main.dart' as app;
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/screens/home_screen.dart';
+import 'package:ruby/screens/loading_cover.dart';
 import 'package:ruby/screens/person_card.dart' show nbsp, unbroken;
 import 'package:ruby/screens/solved_card.dart';
 import 'package:ruby/services/progress.dart';
@@ -365,7 +366,12 @@ void main() {
     // and the doors wait for it, four seconds at most (APP-UX-021).
     expect(Art.loading.value, isTrue);
     await tester.pump(HomeScreen.artWait);
+    // "Loading…" stands over the page until the art has loaded, at most
+    // LoadingCover.most (owner, 2026-12-13 evening).
+    expect(find.byKey(const ValueKey<String>('loading')), findsOneWidget);
+    await tester.pump(LoadingCover.most);
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey<String>('loading')), findsNothing);
     // The main page, whatever mode was saved (APP-UX-017); the tick of
     // before, saved without a mode, names a Detective case: it is behind
     // the Detective door only (owner, 2026-12-03: "Drop the old ticks").

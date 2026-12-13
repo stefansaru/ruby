@@ -3726,3 +3726,17 @@ drawn in its wall as main ruled, B-12 B; packs made again).
   `corner_turn_test`, `border_paint_test` (the taper), `grid_light_test`. Pictures
   output/scratch/more82/ (before/after, easy-111 living, four contact sheets of every place). APK:
   output/apk/main_final_candidate.apk.
+
+## The candidate's faults (2026-12-13 evening, worktree agent)
+
+- The wall between the Station Cafe and the Waiting Room (Detective Normal 103): planned and drawn
+  all along, the warm stone unseen on the planks; solid walls between two rooms (no car) have a
+  pale line under the cap, a darker face and a dark foot, side caps dark edges and a pale line
+  (`betweenRooms`, `roomWallLight`). Every station room pair of the packs is walled (train,
+  snowtrain, the Vintage train, wintercity). docs/Borders.md 14.
+- The hint's small letter discs never cover an area name (`smallMarkSpots`): the block leaves the
+  lower right corner for the first place clear of every tab (Hard 7's "Engine").
+- "Loading…" on the paper over the main page while the art loads (`LoadingCover`, APP-UX-021);
+  new copy `loadingArt` in every language (English proposed, the rest agent drafts).
+- Tests: `border_paint_test`, `border_plan_test`, `hint_chips_test`, `loading_cover_test`.
+  Pictures output/scratch/more84/. APK: output/apk/bravo_candidate_2.apk.

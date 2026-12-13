@@ -10,6 +10,7 @@ import 'package:ruby/engine/lang/lang.dart' show dropTestWordings;
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/home_screen.dart';
+import 'package:ruby/screens/loading_cover.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
@@ -66,6 +67,18 @@ void main() {
     await tester.pump();
     expect(find.text('Loading…'), findsNothing);
     expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
+  testWidgets('APP-UX-021 a load that hangs never wedges the start: the '
+      'cover goes after LoadingCover.most', (tester) async {
+    Progress.init(MemoryStore());
+    speak(Language.enGb);
+    Art.loading.value = true;
+    await tester.pumpWidget(const DetectiveSudokuApp());
+    await tester.pump();
+    expect(find.text('Loading…'), findsOneWidget);
+    await tester.pump(LoadingCover.most);
+    expect(find.text('Loading…'), findsNothing);
   });
 
   testWidgets('APP-UX-021 a start whose art is ready at once never shows it', (

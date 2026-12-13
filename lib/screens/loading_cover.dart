@@ -10,6 +10,8 @@
 /// loaded or failed. A start whose art is ready at once never shows it.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../engine/wording.dart';
@@ -20,24 +22,54 @@ import 'splash_screen.dart' show splashPaper;
 const Color loadingInk = Color(0xFF4A2A1A);
 
 /// [child] (the app's screens), with the paper and "Loading…" over it while
-/// [Art.loading] is true and no art has loaded yet; taps do not reach the
-/// page meanwhile.
-class LoadingCover extends StatelessWidget {
+/// [Art.loading] is true and no art has loaded yet, [most] at most from
+/// its first build; taps do not reach the page meanwhile.
+class LoadingCover extends StatefulWidget {
   const LoadingCover({required this.child, super.key});
 
   final Widget child;
 
-  /// Whether the cover stands: the drawings still loading, none yet.
-  static bool get up => Art.loading.value && Art.loaded.value == null;
+  /// The most the cover stands: a load that hangs never wedges the start
+  /// (2026-12-13, stage 5: "a missing or broken asset never throws"); the
+  /// page then shows undrawn, as it did before the cover. The art loads in
+  /// a few seconds on a slow phone.
+  static const Duration most = Duration(seconds: 20);
+
+  /// Whether the drawings are still loading, none yet.
+  static bool get waiting => Art.loading.value && Art.loaded.value == null;
+
+  @override
+  State<LoadingCover> createState() => _LoadingCoverState();
+}
+
+class _LoadingCoverState extends State<LoadingCover> {
+  Timer? _cap;
+  bool _over = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (LoadingCover.waiting) {
+      _cap = Timer(LoadingCover.most, () {
+        if (mounted) setState(() => _over = true);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _cap?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: Listenable.merge(<Listenable>[Art.loading, Art.loaded]),
-    child: child,
+    child: widget.child,
     builder: (context, page) => Stack(
       children: <Widget>[
         page!,
-        if (up)
+        if (LoadingCover.waiting && !_over)
           Positioned.fill(
             child: AbsorbPointer(
               key: const ValueKey<String>('loading'),

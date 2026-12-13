@@ -2742,3 +2742,11 @@ in docs/History.md). Every item named here says what is left.
   - [x] **Done 2026-12-13 (worktree agent, final walls round):** every L kind's drawing matches its squares (`corner_turn_test`, all ways and drawings); the bench's upward Ls were mirrors of its downward drawings, now those turned a quarter, backs outside (`turnedFromSouth`). For the owner: counters and desks opening upwards show their doors outside (a turn lays sinks sideways); kept.
 - Owner 2026-12-13 evening: a solved case reopened shows an empty board, to play again (as now; the tick stays). Wanted: an example of the tall wardrobe over the Kitchen ("thinking to simply regenerate the tall and big objects that are obscuring the things behind"); a walk-through of each minor fault with screenshots, and what the slow first start is.
 - Owner 2026-12-13 evening, on the candidate's faults: fix before bravo: the wall between the Station Café and the Waiting Room; the hint letter labels never cover an area name; the first-time start shows a "Loading…" text while the art loads (new copy, every language; once the art is ready the home page appears). Romanian ă and the seagull's leaving are fine (the seagull's slow head turn kept). The tall objects: the owner ticks Regenerate/Keep on output/scratch/more83/tall_objects.html.
+  - [x] **Done 2026-12-13 (worktree agent), the three fixes:** (1) the station wall: the planner and
+    painter had it; the warm stone did not read on the Waiting Room's planks; a solid wall between
+    two rooms now has the mockup's pale line, darker face and dark foot (`betweenRooms`); every
+    station room pair of the packs walled (test); docs/Borders.md 14. (2) The hint's small letter
+    discs move off any area name tab (`smallMarkSpots`; every square of every pack, test).
+    (3) "Loading…" over the main page while the art loads on a first start (`LoadingCover`; new
+    copy `loadingArt`, English "Loading…", the other languages agent drafts); APP-UX-021.
+    Pictures output/scratch/more84/; APK output/apk/bravo_candidate_2.apk.
