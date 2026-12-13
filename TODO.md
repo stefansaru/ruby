@@ -2321,3 +2321,9 @@ in docs/History.md). Every item named here says what is left.
     sheet after pressing it revised (it repeats itself): a table "Book": Title (Ruby Detective
     Sudoku), volume, edition, case, page, app code; a table "App": mode (e.g. Detective),
     difficulty, case; then "Find out more on our website" and the button.
+- Owner 2026-12-13 late morning: the new words for filters, Recent and "Leave the lesson?"
+  approved as written; Q4 one of each item per counter (no two teapots); started cases (a saved
+  board, APP-GAM-012) show in the lists "a pulsating hourglass over a question mark" in the place
+  of the found icon (solved cases keep the found icon); History: the Castle kitchen's cooking pot
+  over a hearth is a light kind that glows. Auto-advance: the owner thought it dropped; explained,
+  to rule. Q6 and Q7 left as they are (not chosen).
