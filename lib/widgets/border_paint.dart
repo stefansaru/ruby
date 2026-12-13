@@ -180,6 +180,10 @@ Color windowFrameOf(String material) => switch (material) {
   _ => const Color(0xFFF2EEE4),
 };
 
+/// The faint pale sheen of a window's glass over what is seen through it
+/// ([BorderPainter]'s `_glass`).
+const Color glassSheen = Color(0x38E6F4FF);
+
 /// The low edges whose corners are rounded (owner, 2026-12-13, corners C:
 /// "larger rounding (about 20 px) where edges meet, one corner drawing per
 /// edge kind rotated/mirrored"; `<strip>_round_out` and `_round_in`, made by
@@ -582,6 +586,35 @@ class BorderPainter {
     canvas.restore();
   }
 
+  /// A pane of glass over the window opening [r], the floor beyond seen
+  /// through it: a faint pale sheen and a glint from its top left (across
+  /// the board, or [down] it), so that a window over a plain floor (the
+  /// sea) reads as glass and not as a painted pane (owner, 2026-12-14,
+  /// input/cafe_window_lizard.png).
+  void _glass(Canvas canvas, Rect r, {bool down = false}) {
+    canvas
+      ..save()
+      ..clipRect(r)
+      ..drawRect(r, Paint()..color = glassSheen);
+    // Two pale streaks slanting across the pane, the classic glint of
+    // glass, one art pixel wide or two.
+    final streak = Paint()
+      ..color = const Color(0x66FFFFFF)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = (down ? 1 : 2) * p;
+    final rise = r.height;
+    for (final (at, wide) in <(double, double)>[(0.25, 1), (0.55, 0.5)]) {
+      final x = r.left + r.width * at;
+      streak.strokeWidth = (down ? 1 : 2) * p * wide;
+      canvas.drawLine(
+        Offset(x, r.bottom),
+        Offset(x + rise * 0.6, r.top),
+        streak,
+      );
+    }
+    canvas.restore();
+  }
+
   /// The floor of square [giver] mirrored through the point [corner] (the
   /// land diagonal to the square being drawn), into [clip].
   void _pointMirrored(Canvas canvas, Offset corner, int giver, Path clip) {
@@ -970,6 +1003,9 @@ class BorderPainter {
         Paint()..color = daylight,
       );
     }
+    if (window && !e.onOutline) {
+      _glass(canvas, Rect.fromLTRB(wa, capTop, wb, sillTop));
+    }
     if (window) {
       canvas.clipRect(
         Rect.fromLTRB(wa, capTop - p, wb, sillTop),
@@ -1150,6 +1186,7 @@ class BorderPainter {
           ..translate(0, giverBelow ? into.top - line : into.bottom - line);
         ground.floorOfSquare(canvas, e.giver);
         canvas.restore();
+        _glass(canvas, opening);
       }
       canvas.clipRect(
         Rect.fromLTRB(wa, into.top - p, wb, sillTop),
@@ -1343,12 +1380,12 @@ class BorderPainter {
     canvas.restore();
     if (o == null) return;
     if (!o.isDoor) {
-      // A low sill in the opening, its two ends shaded, the pane a line.
+      // Glass in the opening, the floor seen through it (owner,
+      // 2026-12-14, input/cafe_window_lizard.png: "Cafe's bottom left
+      // window is not see through"; a solid sill in the frame's colour
+      // until then), its two ends shaded, the pane a line.
+      _glass(canvas, Rect.fromLTRB(left, wa, left + w, wb), down: true);
       canvas
-        ..drawRect(
-          Rect.fromLTRB(left, wa, left + w, wb),
-          Paint()..color = windowFrameOf(material),
-        )
         ..drawRect(
           Rect.fromLTRB(left, wa, left + w, wa + p),
           Paint()..color = const Color(0x66000000),

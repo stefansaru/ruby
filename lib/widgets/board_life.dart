@@ -91,7 +91,8 @@ const Set<String> floatKinds = <String>{
   'beach ball',
 };
 
-/// What lies flat on the floor: no shadow (docs/ArtStyle.md 10).
+/// What lies flat on the floor, or is a mound of the ground itself: no
+/// shadow (docs/ArtStyle.md 10).
 const Set<String> flatKinds = <String>{
   'round rug',
   'long rug',
@@ -109,6 +110,11 @@ const Set<String> flatKinds = <String>{
   // Drawn from straight above like a rug (the agent's, 2026-12-11: its
   // shadow read as a blot beside it).
   'deck hatch',
+  // The mounds of the ground itself (owner, 2026-12-14: "The dune should
+  // have no shadow underneath"; the snow's like it).
+  'dune',
+  'snow bank',
+  'snow pile',
 };
 
 /// What has a flame that flickers (a palette swap of its own pixels).
@@ -1249,7 +1255,13 @@ void paintLife(
   )) {
     // Its soft shadow first, under its feet ([critterShadow]): an oval,
     // darker in its inner half.
-    final shadow = critterShadow(c, rectOf(c.square), cell, image.width);
+    final shadow = critterShadow(
+      c,
+      rectOf(c.square),
+      cell,
+      image.width,
+      image.height,
+    );
     if (shadow != null) {
       final (oval, alpha) = shadow;
       final ink = Paint()..color = shadowInk.withValues(alpha: alpha / 2);

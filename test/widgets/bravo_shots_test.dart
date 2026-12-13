@@ -34,7 +34,38 @@ const Map<String, String> bravoBoards = <String, String>{
   'tutorial-011': 'pond_swimmers',
   'easy-057': 'campsite',
   'test-pier-neck': 'pier_neck',
+  'test-cafe-window': 'cafe_window',
 };
+
+/// The owner's beach Café (input/cafe_window_lizard.png, generated on the
+/// phone): a window in the Café's top wall over the Sea.
+const String cafeWindow = '''
+case test-cafe-window
+setting beach
+area R Rocks
+area D Dunes
+area A Sea
+area C Cafe
+kind x sit big rock
+kind q sit swim ring
+kind o block long table
+kind c sit stool
+kind y sit dune
+kind i sit picnic blanket
+grid Beach 5 5
+R.. R.. D.. D.. D..
+R.. Rx1 D.. D.. D..
+A.. Rx1 D.. Dy. D..
+A.. Aq. Co2 D.. Di3
+A.. Cc. Co2 C.. Di3
+open Beach 5 2 N window
+person A Adam m
+person B Bea f
+silent V Viola f
+clue A is in D
+clue B is in A
+solution A=1:1:3 V=1:2:4 B=1:3:1
+''';
 
 /// The owner's second pier (input/pier_edges_2.png, a case generated on the
 /// phone, in no pack): a one-square neck up into the Hills, a step over the
@@ -89,6 +120,7 @@ void main() {
       for (final t in catPackCases) (Mode.cat, t),
       for (final t in christmasPackCases) (Mode.christmas, t),
       (Mode.detective, pierNeck),
+      (Mode.detective, cafeWindow),
     ];
     (Mode, CaseDef) find(String id) {
       final (mode, text) = all.firstWhere((e) => e.$2.startsWith('case $id\n'));

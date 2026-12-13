@@ -1022,6 +1022,15 @@ Rect critterBox(CritterAt c, Rect square, double cell, int w, int h) {
   );
 }
 
+/// The crawlers drawn from straight above, lying on the ground with their
+/// whole body ([critterShadow]).
+const Set<Critter> seenFromAbove = <Critter>{
+  Critter.gecko,
+  Critter.crab,
+  Critter.ladybird,
+  Critter.spider,
+};
+
 /// How dark a walking critter's shadow is at its middle, and a sitting
 /// flier's (a faint one, gone as it rises): owner, 2026-12-12, with the
 /// hovering bird ("Bird seems to hover above that bush"): the critters on
@@ -1036,7 +1045,20 @@ const double flierShadowAlpha = 0.12;
 /// none (swimmers, hovers, waders, the hanging ones, the four first ones
 /// but the snail). Each lies on the ground of its way, so a hop or a
 /// flier's flight leaves it there, a flier's fading as it rises.
-(Rect, double)? critterShadow(CritterAt c, Rect square, double cell, int w) {
+///
+/// A crawler drawn from above ([seenFromAbove]: the gecko, the crab, the
+/// ladybird, the spider; [h] its drawing's height) lies on the ground with
+/// its whole body: its shadow under the middle of its drawing, a little
+/// low, as wide as most of it (owner, 2026-12-14, input/cafe_window_lizard
+/// .png: "The lizard critter has its shadow too far apart from it so it
+/// seems as if it's floating"; under its tail until then).
+(Rect, double)? critterShadow(
+  CritterAt c,
+  Rect square,
+  double cell,
+  int w, [
+  int h = 0,
+]) {
   final k = c.kind;
   final (ground, strength) = switch (k.way) {
     CritterWay.walker => (29.0, critterShadowAlpha),
@@ -1051,11 +1073,14 @@ const double flierShadowAlpha = 0.12;
   final alpha = strength * c.alpha;
   if (alpha <= 0) return null;
   final p = cell / gridArt;
-  final width = math.max(w * k.pixel * cell * 0.7, 4 * p);
-  final height = math.max(width * 0.3, 1.5 * p);
+  final above = seenFromAbove.contains(k) && h > 0;
+  final width = math.max(w * k.pixel * cell * (above ? 0.8 : 0.7), 4 * p);
+  final height = math.max(width * (above ? 0.5 : 0.3), 1.5 * p);
+  // The middle of its drawing, a little low, in art pixels of the square.
+  final body = c.foot.dy - h * k.pixel * gridArt * 0.42;
   return (
     Rect.fromCenter(
-      center: square.topLeft + Offset(c.foot.dx, ground) * p,
+      center: square.topLeft + Offset(c.foot.dx, above ? body : ground) * p,
       width: width,
       height: height,
     ),
