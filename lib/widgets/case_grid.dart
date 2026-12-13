@@ -1977,3 +1977,32 @@ class _GridPainter extends CustomPainter {
     return a.length == b.length;
   }
 }
+
+/// Paints [session]'s grid [gridIndex] as [CaseGrid] does with nothing
+/// moving: no life, no hint, no glass, no entrance (the still board of a
+/// list's picture, APP-UX-040). [geometry] is the grid's at its size, [dpr]
+/// the device pixels to a logical one. The case picture cache
+/// (`case_picture_cache.dart`) records this once into an image.
+void paintStillBoard(
+  Canvas canvas, {
+  required CaseSession session,
+  required int gridIndex,
+  required GridGeometry geometry,
+  required Color ink,
+  required Art? art,
+  required Mode mode,
+  required bool heads,
+  required double dpr,
+}) => _GridPainter(
+  session,
+  gridIndex,
+  geometry,
+  session.selected,
+  List<int>.of(session.pos),
+  Set<int>.of(session.notes),
+  ink,
+  art,
+  mode,
+  heads: heads,
+  dpr: dpr,
+).paint(canvas, geometry.size);
