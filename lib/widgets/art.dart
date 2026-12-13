@@ -199,6 +199,7 @@ class Art {
       final images = <String, ui.Image>{};
       var panels = const <String, PanelInsets>{};
       final ornaments = <String, Map<String, OrnamentSize>>{};
+      final drawings = <String>[];
       for (final path in manifest.listAssets()) {
         try {
           if (path == panelsFile) {
@@ -212,15 +213,24 @@ class Art {
             );
             continue;
           }
-          if (!path.startsWith(_root) || !path.endsWith('.png')) continue;
-          final data = await bundle.load(path);
-          final codec = await ui.instantiateImageCodec(
-            data.buffer.asUint8List(),
-          );
-          final frame = await codec.getNextFrame();
-          images[path.substring(_root.length, path.length - 4)] = frame.image;
         } on Object catch (e) {
-          debugPrint('the drawing $path could not be loaded: $e');
+          debugPrint('the list $path could not be read: $e');
+          continue;
+        }
+        if (path.startsWith(_root) && path.endsWith('.png')) drawings.add(path);
+      }
+      // A few drawings read and decoded at a time, kept in the list's
+      // order (2026-12-13, stage 5: one after the other held the main page
+      // back for longer than its art wait on a slow phone).
+      for (var at = 0; at < drawings.length; at += loadBatch) {
+        final batch = drawings.skip(at).take(loadBatch).toList();
+        final read = await Future.wait(<Future<ui.Image?>>[
+          for (final path in batch) _decode(bundle, path),
+        ]);
+        for (final (i, path) in batch.indexed) {
+          if (read[i] case final ui.Image image) {
+            images[path.substring(_root.length, path.length - 4)] = image;
+          }
         }
       }
       loaded.value = Art(
@@ -243,6 +253,24 @@ class Art {
       debugPrint('the art could not be loaded: $e');
     } finally {
       loading.value = false;
+    }
+  }
+
+  /// How many drawings [load] reads and decodes at once.
+  static const int loadBatch = 16;
+
+  /// The drawing at [path] of [bundle], or null when it cannot be read or
+  /// decoded: the game then draws what it drew before.
+  static Future<ui.Image?> _decode(AssetBundle bundle, String path) async {
+    try {
+      final data = await bundle.load(path);
+      final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
+      final frame = await codec.getNextFrame();
+      codec.dispose();
+      return frame.image;
+    } on Object catch (e) {
+      debugPrint('the drawing $path could not be loaded: $e');
+      return null;
     }
   }
 
