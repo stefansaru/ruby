@@ -73,7 +73,8 @@ options"), built: Q1 grid lines on the floor only, "a thin light line between tw
 (drawn after the floors and the soft edges, before the walls and objects, which break them; none on
 the outline); Q2 windows "b Opening with a sill", with sunlight on the floor inside; Q3 two areas on
 one ground "b Slightly different shade" (the floor multiplied by a warm grey, two colours over the
-neighbours of one ground, so no marker is drawn on the RISK pairs of section 4); Q4 a one-row room
+neighbours of one ground, so no marker is drawn on the RISK pairs of section 4; since 2026-12-14 two
+areas on one *grass* ground are also parted by the low bush line, section 15); Q4 a one-row room
 kept as is, its objects drawn over the wall behind them (the lip in front still covers their foot).
 
 **The pieces** (`assets/art/borders/`, made by `tool/pixellab/fix_borders.py` from the PixelLab drafts
@@ -749,7 +750,23 @@ it", heads on top; and the one order of the board, back to front:
 5. the front walls: each room's bottom wall (its lip), the one on the board's bottom edge too;
 6. the critters;
 7. the crosses and what a hint lights;
-8. the heads and their looks, always on top.
+8. the heads and their looks, on top, but in depth order capped at a quarter (below, 2026-12-14).
+
+*The heads in depth order, capped* (owner, 2026-12-13 night, on the mockups of
+`output/scratch/more87/`, the "capped" one chosen; built 2026-12-14): a head is drawn behind the
+walls and objects in front of it, the front wall at its room's bottom (a lip on the line below its
+row, a low edge there) and the objects of the rows below whose drawing rises into its square (a
+street lamp under a person), and over everything behind it, but it never loses more than its lowest
+quarter: beyond that the covering part goes under the head. *Why:* "more realistic", and a chin
+behind a counter reads as standing behind it; the cap keeps every face whole enough to know.
+*How:* the head is drawn last as before, in a layer, and the walls across of the next two lines and
+the objects of lower rows (not the one it is on, a bed two squares long) are drawn again inside its
+lowest quarter only, taking the head out where they are opaque (`headsInDepth`, `headCoverBand`,
+`lib/widgets/head_depth.dart`; the heads' visible boxes measured at load). Inside a train car a head
+stays over the car; under the glass and on paper it is whole. Looks (hats, glasses, scarves) are
+part of the head's layer and go with it. The crosses, a hint's marks and the critters keep their
+places in the order above. Tests: `heads_depth_test` (a head on a room's last row loses some of its
+lowest quarter and nothing above it); the order tests read the layers with every head on top.
 
 *How the code keeps it:* 3 to 5 are interleaved by line (`BorderPainter.byLine`, `wallsAcross` in
 `case_grid.dart`): a wall across on a square's south side goes with the line below its row, so it
@@ -851,3 +868,38 @@ its face below the cap a step darker and a dark foot of two pixels; such a wall 
 dark edges and a pale line down its left. Walls against a platform, a car or the board's edge
 are as before. Test: `border_paint_test` (the pale line and the foot on the planks),
 `border_plan_test` (every station room pair walled). Pictures: `output/scratch/more84/`.
+
+
+## 15. The bravo round: low edges on their boundary, grass parted, the Summit roped (owner, 2026-12-13 night and 2026-12-14, as built)
+
+- **Every low edge follows its boundary** (owner, `output/scratch/more87/heads_depth_5.png`,
+  cat-easy-019, and `input/pier_edges_2.png`: "the edge curls into the squares instead of following
+  the line"). Three causes, three fixes: a strip owned by the square below or to the right of its
+  line was drawn as if owned above or left, its line side (a deck's piles) facing away from the line
+  and meeting its mirrored corner back to front: it is now mirrored too (`_low`); an outer corner's
+  curve left the owner's floor poking out past it: the corner beyond the curve now takes the ground
+  across each leg, split on the diagonal (`_round`); an inner corner turned round a centre four
+  pixels inside the other area and swung out in a hook: its line side now runs on the lines into the
+  corner point and its far side is a quarter circle of the strip's thickness round it
+  (`tool/pixellab/round_corners.py`, every `*_round_in.png` made again; the outer corners as ruled,
+  rounded). Tests: `border_paint_test` (a stepped pier: the corners planned, the sea in the outer
+  corner, the strip mirrored with its owner). Pictures: `output/scratch/more88/` (`beach_pier_*`,
+  `pier_neck_*`).
+- **A deck's piles only over water** ("it should only edge the pier against water"): by the table
+  of section 3 (DECK/WATER and DECK/ICE "deck edge plank + piles", every other DECK/land pair "deck
+  edge plank"), against land a deck now has its plank alone, `deck_land_edge` (the deck edge's
+  plank without its piles, `tool/pixellab/deck_land_edge.py`), rounded like it.
+- **Two areas on one grass ground are parted by the bush line** (owner, 2026-12-13 23:35,
+  `input/grass_bushline.png`: "Between adjacent grassy areas we should use the grassy bush. So
+  between campsite and field there should be a bushy wall like there is around the woods area"):
+  on `grass` or `meadow` (`grassFloors`), the `bush_line` on the north or west square's side, the
+  second area still a shade apart. Other grounds shared by two areas stay open, a shade apart.
+- **The Summit roped off** (owner, 2026-12-14, `input/ski_chairs_summit.png`): the ski resort's
+  Summit against any other outdoor area is a rope on small orange posts on its own side
+  (`marker_poles`, 16 px, as the Piste's poles).
+- **Windows of every wall are glass** (owner, 2026-12-14, `input/cafe_window_lizard.png`: "Cafe's
+  bottom left window is not see through"): over a window seen through (a top face, an inner lip, a
+  wall down the board, whose opening was a solid sill in the frame's colour until then) a pale sheen
+  and two slanting streaks; a window in the bottom wall on the board's edge stays an opaque pane, as
+  ruled in section 13.
+
