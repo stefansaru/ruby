@@ -23,6 +23,7 @@ import '../services/sounds.dart';
 import '../theme/mode_look.dart';
 import '../widgets/art.dart';
 import '../widgets/case_grid.dart';
+import '../widgets/grid_headroom.dart';
 import '../widgets/pixel_undo.dart';
 import '../widgets/side_bar.dart';
 import '../widgets/spotlight.dart';
@@ -1321,6 +1322,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         c.grids.length == 2 &&
         c.grids[0].rows == c.grids[1].rows &&
         c.grids[0].cols == c.grids[1].cols;
+    // How far the tallest drawing of a first row rises over the grid's box,
+    // the same room above every grid so that two stay level.
+    final rise = headroomOf(c, Art.loaded.value, numbers: numbers);
     final board = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -1342,48 +1346,56 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
                   // Flexible: the grid also shrinks to the height it is
                   // given, so a wide or short screen never clips its rows.
                   Flexible(
-                    child: KeyedSubtree(
-                      key: gridKeys[g],
-                      // The drag of X mode round the grid (APP-GAM-017).
-                      child: XDrag(
-                        key: ValueKey<String>('x-drag-$g'),
-                        grid: c.grids[g],
-                        on: xMode && _step == null,
-                        numbers: numbers,
-                        onStart: _startStroke,
-                        onMove: _strokeCell,
-                        onEnd: _endStroke,
-                        child: CaseGrid(
-                          key: ValueKey<String>('grid-$g'),
-                          session: session,
-                          gridIndex: g,
-                          onTapCell: _tapCell,
-                          onLongPressCell: _noteCell,
-                          onLongPressMoveCell: _strokeCell,
-                          onLongPressEnd: _endStroke,
-                          onTapAreaName: _tapAreaName,
-                          mode: mode,
-                          heads: Progress.heads.value,
+                    // Room above the grid for a tall drawing of its first
+                    // row, which rises whole over the column numbers
+                    // (owner, 2026-12-13 morning).
+                    child: GridHeadroom(
+                      grid: c.grids[g],
+                      share: rise,
+                      numbers: numbers,
+                      child: KeyedSubtree(
+                        key: gridKeys[g],
+                        // The drag of X mode round the grid (APP-GAM-017).
+                        child: XDrag(
+                          key: ValueKey<String>('x-drag-$g'),
+                          grid: c.grids[g],
+                          on: xMode && _step == null,
                           numbers: numbers,
-                          marks: marks,
-                          pulse: pulse,
-                          glass: glassAt,
-                          glassPop: motion.glassSize,
-                          glassArrive: motion.glassArriving,
-                          arriveFrom: arriveFrom,
-                          target: found,
-                          targetPulse: motion.targetPulse,
-                          steady: steady,
-                          placed: placed,
-                          placedPulses: placedPulses,
-                          placedPulse: placedPulse,
-                          boardIn: motion.boardIn,
-                          celebrate: motion.celebrate,
-                          life: motion.life,
-                          onTapCritter: () => Sounds.play(Sfx.critter),
-                          joined: !share
-                              ? null
-                              : (g == 0 ? Side.east : Side.west),
+                          onStart: _startStroke,
+                          onMove: _strokeCell,
+                          onEnd: _endStroke,
+                          child: CaseGrid(
+                            key: ValueKey<String>('grid-$g'),
+                            session: session,
+                            gridIndex: g,
+                            onTapCell: _tapCell,
+                            onLongPressCell: _noteCell,
+                            onLongPressMoveCell: _strokeCell,
+                            onLongPressEnd: _endStroke,
+                            onTapAreaName: _tapAreaName,
+                            mode: mode,
+                            heads: Progress.heads.value,
+                            numbers: numbers,
+                            marks: marks,
+                            pulse: pulse,
+                            glass: glassAt,
+                            glassPop: motion.glassSize,
+                            glassArrive: motion.glassArriving,
+                            arriveFrom: arriveFrom,
+                            target: found,
+                            targetPulse: motion.targetPulse,
+                            steady: steady,
+                            placed: placed,
+                            placedPulses: placedPulses,
+                            placedPulse: placedPulse,
+                            boardIn: motion.boardIn,
+                            celebrate: motion.celebrate,
+                            life: motion.life,
+                            onTapCritter: () => Sounds.play(Sfx.critter),
+                            joined: !share
+                                ? null
+                                : (g == 0 ? Side.east : Side.west),
+                          ),
                         ),
                       ),
                     ),

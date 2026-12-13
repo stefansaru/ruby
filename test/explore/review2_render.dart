@@ -14,12 +14,15 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart' show CaseDef;
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/story.dart';
+import 'package:ruby/lessons/lessons.dart';
+import 'package:ruby/lessons/telling.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/board_life.dart';
 import 'package:ruby/widgets/case_grid.dart';
+import 'package:ruby/widgets/grid_headroom.dart';
 
 import '../support/fonts.dart';
 
@@ -47,7 +50,11 @@ void main() {
       // `id:<case id>` names a case by its id, in any pack.
       // `christmas-<level>:<n>` and `cat-<level>:<n>` name a case of those
       // packs by its place in the level's list, as the case list shows it.
-      final c = tier == 'id'
+      // `lesson:<n>` names the tutorial's lesson n (from 1), as the
+      // detective tells it.
+      final c = tier == 'lesson'
+          ? lessonCase(lessons[int.parse(n) - 1], Mode.detective)
+          : tier == 'id'
           ? <CaseDef>[
               for (final pack in <List<String>>[
                 ...casePacks.values,
@@ -143,13 +150,17 @@ void main() {
                       child: SizedBox(
                         width: 700,
                         height: 700,
-                        child: Center(
-                          child: CaseGrid(
-                            session: s,
-                            gridIndex: g,
-                            onTapCell: (_) {},
-                            mode: mode,
-                            life: t == null ? null : ValueNotifier<double>(t),
+                        child: GridHeadroom(
+                          grid: c.grids[g],
+                          share: headroomOf(c, Art.loaded.value),
+                          child: Center(
+                            child: CaseGrid(
+                              session: s,
+                              gridIndex: g,
+                              onTapCell: (_) {},
+                              mode: mode,
+                              life: t == null ? null : ValueNotifier<double>(t),
+                            ),
                           ),
                         ),
                       ),

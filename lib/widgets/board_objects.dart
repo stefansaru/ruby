@@ -23,7 +23,6 @@ import 'board_life.dart';
 import 'case_grid.dart' show GridGeometry, drawnDepth;
 import 'facing.dart';
 import 'grid_light.dart';
-import 'station_paint.dart' show StationPlan;
 
 /// How large the top of a blank table is drawn, as a share of a square,
 /// when its drawing is not on the art grid (a canvas other than 32 wide:
@@ -215,69 +214,6 @@ class BoardObjects {
 
   /// Which drawing each object is shown with, by its first square.
   late final Map<int, int> variants = variantsOf(c);
-
-  /// The squares of the station cars on each grid (GEN-100), by grid.
-  late final Map<int, Set<int>> _cars = <int, Set<int>>{
-    for (var i = 0; i < c.grids.length; i++)
-      i: StationPlan.of(c, i)?.carCells ?? const <int>{},
-  };
-
-  /// Whether a tall thing on [square] may rise into the square above it
-  /// (docs/ArtStyle.md 9): not past the grid's top edge into the column
-  /// numbers, nor over the bare rails of a station or a cut corner, nor
-  /// over the object standing there, nor into a car's shell from outside
-  /// it or into another car (the board review of 2026-12-12: street lamps
-  /// in the column numbers, in the 1st Class and the Buffet, over a bin).
-  /// The view, not the generator, keeps to it: refusing those squares to
-  /// every tall kind would have changed nearly every case of every pack.
-  ///
-  /// Nor over the wall at the top of its room into the area above (the
-  /// gameplay audit of 2026-12-12, A-09: the Hotel's piano, the Farm's log
-  /// pile and tractor rose half a square into the Lobby and the Field,
-  /// which then looked taken): there its rise stops at the wall's far edge
-  /// ([riseOverWall]), as the sofa's does.
-  bool mayRise(int square) {
-    final x = c.cells[square];
-    final grid = c.grids[x.grid];
-    if (x.row == 0) return false;
-    final above = grid.cellAt[x.row - 1][x.col];
-    if (above < 0) return false;
-    final y = c.cells[above];
-    if (y.kind >= 0) return false;
-    if (y.area != x.area) return false;
-    final cars = _cars[x.grid]!;
-    if (cars.contains(square) || cars.contains(above)) {
-      return y.area == x.area;
-    }
-    return true;
-  }
-
-  /// How far, as a share of a square, a drawing on [square] may rise over
-  /// the wall at its top: up to the wall's far edge (half its thickness
-  /// past the line), never into the area above (the gameplay audit of
-  /// 2026-12-12, A-09). None where no wall is there, and none where the
-  /// square above holds a standing object of the other room: there the
-  /// drawing stops short of the wall, which stays whole between the two
-  /// (A-03: on Easy 1 the Hall's wardrobe covered the wall up to the
-  /// Kitchen's worktop and the two read as one cabinet). A flat thing
-  /// above (a rug) does not keep the wall clear.
-  double riseOverWall(int square) {
-    if (!c.isWall(square, Side.north)) return 0;
-    return wallKeptClear(square) ? -wallShare / 2 : wallShare / 2;
-  }
-
-  /// Whether the wall at the top of [square] is kept clear of its drawing
-  /// ([riseOverWall]): a wall is there, and a standing object of the area
-  /// above stands just above it.
-  bool wallKeptClear(int square) {
-    if (!c.isWall(square, Side.north)) return false;
-    final x = c.cells[square];
-    if (x.row == 0) return false;
-    final above = c.grids[x.grid].cellAt[x.row - 1][x.col];
-    if (above < 0) return false;
-    final k = c.cells[above].kind;
-    return k >= 0 && !flatKinds.contains(c.kinds[k].name);
-  }
 
   /// The period of the case's place (docs/Art.md 12.65).
   late final Period period = periodOf(c.setting);
@@ -742,21 +678,15 @@ class BoardObjects {
       if (onGrid != null) {
         // On an art grid (32, or PixelLab's 64): laid as it is, its art
         // pixel whole where it can be, standing on the square's bottom and
-        // rising into the square above (docs/ArtStyle.md 1, 9). A tall
-        // thing that may not rise there ([mayRise]) is drawn smaller, its
-        // whole drawing on its own square, on whole device pixels
-        // ([shrunkPixel]); on the grid of 64, where a rise may be a whole
-        // square, any kind.
+        // rising into the square above (docs/ArtStyle.md 1, 9), whole at
+        // its size wherever it stands: never shrunk, in row 1 over the
+        // column numbers (owner, 2026-12-13 morning: "The tall objects on
+        // the top row shouldn't be cut at the top of the border"; "draw
+        // them as they are overlapping the top part on top of the column
+        // numbers"). Until then a tall thing that might not rise
+        // (`mayRise` of 2026-12-12) was drawn smaller (docs/History.md).
         final (grid, rise) = onGrid;
-        var p = artPixelOf(cell, dpr, grid);
-        if (rise > 0 &&
-            (risingKinds.contains(name) || grid == pixelLabArt) &&
-            !mayRise(group.first)) {
-          // Up to the far edge of the wall at its top, where one is
-          // ([riseOverWall], the audit's A-09), else on its own square.
-          final over = riseOverWall(group.first);
-          p = shrunkPixel(p, dpr, grid * (1 + over) / (grid + rise));
-        }
+        final p = artPixelOf(cell, dpr, grid);
         final foot = rect.bottom - (kindLift[name] ?? 0) * cell;
         dest = _snap(
           Rect.fromLTRB(
@@ -879,72 +809,29 @@ class BoardObjects {
           ? Size(along, deep)
           : Size(deep, along);
     }
-    // Only on its own squares: the empty quarter of a corner object is
-    // another square, which may hold something else (owner, 2026-12-02, a
-    // towel drawn over a corner bench's edge); a rise above them.
-    final topRow = cells.map((Cell z) => z.row).reduce(math.min);
-    final tops = cells.where((Cell y) => y.row == topRow).toList();
-    // A square whose wall at the top is kept clear ([wallKeptClear], the
-    // audit's A-03) is its own from under that wall; and then so is every
-    // walled square of its top row, so that the drawing does not rise over
-    // the wall on one square and stop under it on the next (the second
-    // gameplay audit, 2026-12-13: on Cats Easy 2 the long table's top went
-    // over the Yard's wall on its left square and under it on its right,
-    // where the trough stands beyond).
-    final keptClear =
-        onGrid && rise > 0 && tops.any((Cell y) => wallKeptClear(y.index));
-    final clear = <int>{
-      if (keptClear)
-        for (final y in tops)
-          if (c.isWall(y.index, Side.north)) y.index,
-    };
+    // On its own squares and the inner square of a corner, a rise above
+    // them.
+    // Its whole drawing, its rise included, wherever it stands: over the
+    // wall at the top of its room, over the square above and, in row 1,
+    // over the column numbers (owner, 2026-12-13 morning: "draw them as
+    // they are overlapping the top part on top of the column numbers").
+    // The walls keep their order ([CaseGrid]: a wall across is drawn with
+    // the objects, over those above it). Until then the rise was cut at
+    // the top of a room, over an object or at the board's top edge
+    // (`mayRise`, the audits' A-03 and A-09; docs/History.md).
     final own = Path();
     for (final y in cells) {
-      final r = g.rectOf(y.row, y.col);
-      own.addRect(
-        clear.contains(y.index)
-            ? Rect.fromLTRB(
-                r.left,
-                r.top + cell * wallShare / 2,
-                r.right,
-                r.bottom,
-              )
-            : r,
-      );
+      own.addRect(g.rectOf(y.row, y.col));
     }
-    // A tall thing whose square above it may not rise into ([mayRise])
-    // is cut at its squares' top; on the grid of 64, where a rise may be
-    // most of a square (a tractor over a bridge, the board review of
-    // 2026-12-12), any kind. Never past the wall at the top of its room
-    // (the audit's A-09).
-    final rises = tops.every((Cell y) => mayRise(y.index));
-    final walled = tops.any((Cell y) => c.isWall(y.index, Side.north));
-    final anyCut = grid?.$1 == pixelLabArt;
-    if (onGrid &&
-        rise > 0 &&
-        !walled &&
-        (rises || (!anyCut && !risingKinds.contains(name)))) {
+    // Round a corner, over the inner square of its L too, whose floor its
+    // drawing reaches (owner, 2026-12-13 morning: "The corner object should
+    // be drawn on top of the square from row 2 col 5"; until then cut at
+    // that square, so as not to cover a towel on it, 2026-12-02).
+    if (way.corner) own.addRect(box);
+    if (onGrid && rise > 0) {
       own.addRect(
         Rect.fromLTRB(box.left, box.top - rise * p, box.right, box.top),
       );
-    } else if (onGrid && rise > 0) {
-      // Cut, but over the wall at its back (owner, 2026-12-12, "7: draw
-      // couch on top of wall": a wall at the top of a room is behind its
-      // objects): up to the wall's far edge, never into the square above,
-      // whose object it may not cover, nor into the area above (A-09).
-      for (final y in tops) {
-        final over = keptClear ? 0.0 : riseOverWall(y.index);
-        if (over <= 0) continue;
-        final r = g.rectOf(y.row, y.col);
-        own.addRect(
-          Rect.fromLTRB(
-            r.left,
-            r.top - math.min(rise * p, cell * over),
-            r.right,
-            r.top,
-          ),
-        );
-      }
     }
     // A window seat laid onto its wall (APP-UX-016, owner 2026-12-06):
     // moved until the couch's back touches the wall line, its window drawn

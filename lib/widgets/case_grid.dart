@@ -1140,9 +1140,17 @@ class _GridPainter extends CustomPainter {
     final ms = _ms;
     final swept = ms.isInfinite ? 1.0 : _entrance.sweep(ms);
     if (swept < 1) {
+      // From two squares above the box: a tall drawing of the first row
+      // rises over it (owner, 2026-12-13 morning).
+      final up = 2 * g.cell;
       canvas
         ..save()
-        ..clipPath(sweptPart(size, swept));
+        ..clipPath(
+          sweptPart(
+            Size(size.width, size.height + up),
+            swept,
+          ).shift(Offset(0, -up)),
+        );
     }
     _paintAll(canvas, size, ms);
     if (swept < 1) canvas.restore();
