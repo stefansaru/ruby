@@ -34,9 +34,6 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
   shared_preferences: ^2.5.6
   # The sound effects: one live mixer, each file decoded into memory once
   # (APP-UX-011, 2026-12-12; audioplayers before), the version amethyst uses.
@@ -91,6 +88,9 @@ flutter:
     # The cats keep the 80-pixel looks (2026-12-11, docs/Art.md 12.68).
     - assets/art/overlays/cats/
     - assets/art/life/
+    # Where the perching critters land on each drawing (owner, 2026-12-13;
+    # tool/make_perches.py).
+    - assets/art/perches.json
     # The licences of the four fonts below, shown on the Licences page.
     - assets/licenses/
     # The sound effects, dropped in by `py -3 tool/convert_sounds.py` from

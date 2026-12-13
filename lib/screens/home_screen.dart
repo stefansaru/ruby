@@ -809,10 +809,12 @@ const String lessonsTab = 'lessons';
 /// The tab [mode]'s list opens on (owner, 2026-12-03: "Easy, then
 /// remember"; APP-UX-017): the one last shown in that mode, else Easy
 /// (else the first level); never Tutorial by default. Index 0 is the
-/// Tutorial tab, then [tiers] in order.
+/// Tutorial tab, then [tiers] in order. With no level at all (a pack left
+/// empty), the Tutorial tab, the only one (2026-12-13, stage 5: index 1
+/// would be past the tabs).
 int openingTab(Mode mode, List<Tier> tiers) {
   final last = Progress.lastTab(mode);
-  if (last == lessonsTab) return 0;
+  if (last == lessonsTab || tiers.isEmpty) return 0;
   final at = tiers.indexWhere((Tier t) => t.name == last);
   if (at >= 0) return at + 1;
   final easy = tiers.indexOf(Tier.easy);

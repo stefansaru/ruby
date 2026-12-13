@@ -9,10 +9,11 @@ the board", "Pilot round 2's verdict", "Pilot round 3's verdict", "More small an
 `test/widgets/board_life_shots_test.dart`, first set in `output/scratch/more21/board_life/`.
 
 **Status (2026-12-12): built, not seen on a phone** (the critters, the drawn scenes, the
-drawn water, the seesaw's riders and the tops' lights of section 14 since 2026-12-12). No drawing of `assets/art` is on the art grid
-of 32 yet, so the rise and the whole art pixel show only in the tests; everything else (the order,
-the shadows, the reflections, the bob, the weather, the creatures, the flicker) works on today's
-drawings.
+drawn water, the seesaw's riders and the tops' lights of section 14 since 2026-12-12). Since
+2026-12-12 most drawings of `assets/art` are PixelLab's, on the grid of 64 art pixels a square
+(docs/Art.md 13), and a few redrawn ones on the grid of 32 (docs/Art.md 12.72), so the rise and
+the whole art pixel show on the board; the rest keep their old fit (section 2). Until
+2026-12-12 no drawing was on an art grid and the rise showed only in the tests (docs/History.md).
 
 ## Where it lives
 
@@ -63,6 +64,13 @@ order, a long one from its first square.
   device's pixel grid), else the exact 32nd. *Why 15%:* at 3.44 device pixels an art pixel (a
   square of 40 at 2.75) the whole 3 keeps 87%, about today's 0.88; at 2.58 the whole 2 would keep
   78%, and the drawing would shrink visibly (the agent's, 2026-12-11).
+- **The PixelLab grid of 64** (since 2026-12-12; docs/Art.md 13): `artGridOf` tells a
+  drawing's grid by its width over the squares it is given (64 a square across, 64 a square down
+  plus a rise of 0 to 64) after asking the grid of 32, so a drawing 64 wide is one PixelLab
+  square or two squares of 32 by what its kind spans; `artPixelOf` takes the grid. On the grid
+  of 64 a rise may be most of a square, so any kind is drawn one square high, or cut at its
+  squares' top, where the square above may not take a rise (`mayRise`). Test:
+  `board_life_test.dart` ("a PixelLab drawing is on the grid of 64").
 - The heads stay as they are (90% of a square, APP-UX-014); the 48-pixel head's square sizes are
   still the owner's to rule (ArtStyle.md 18).
 
@@ -613,3 +621,34 @@ flickering as a candle's (`paintShade`'s `tops`, 0.6 of a lamp's reach and glow,
 and pepper"): `tops/narrow_coffees` everywhere in the code and the art, its steam playing.
 
 **The ski lift** sways by its drawn frames as any one-square drawing (220 ms).
+
+## 15. Perches: where a perching critter lands on an object (owner, 2026-12-13 morning)
+
+Owner, on the phone (main 2973a4a1): "Bird lands on top of square not on top of object itself.
+Should define bird landing point coordinates on objects. An object can have several bird landing
+points, for example a tree can allow bird to land in it in several places"; and on his
+screenshot (input/morning_square_bird.png) a sparrow sat on the board's top frame over column 1:
+a critter never lands outside the board, on its frame or on its numbers.
+
+- **The data**, next to the art: `assets/art/perches.json`, by kind and then by drawing (each
+  variant `_2`, each lie `_h1`/`_v2`, each corner `_ne1`..., each period's own `vintage/...`),
+  each point in the drawing's own art pixels from its top left, where the critter's foot is.
+  Written by `tool/make_perches.py` from the drawings themselves: on a crown (trees, the palm,
+  bamboo, a bush, a hedge, a flowering bush) points along its rounded top and two inside the
+  foliage; on anything else points on its topmost part only (a fence's posts, a bench's back
+  rail, a lamp's head, a stall's awning, a rock's top), square by square across a long one.
+  28 kinds, 110 drawings, looked at on output/scratch/more69/perches/sheet.png.
+- **Who lands**: the sparrow (and the robin in its place on snow) on any kind with perches in an
+  area in the open; the butterfly and the bee on a flowering plant with perches; the owl on a
+  crown with perches; the robin and the parrot on an object's square too, should a visit put
+  them there. A kind with no perches gets no landing (`landsOn`; the plan leaves it out). With
+  the art not loaded the first rule holds (the sparrow on a crown, the butterfly and the bee on
+  a flower), which the tests without art rely on.
+- **Where**: a critter picks one of the drawing's points by its visit's number (those over its
+  own square first, on a long object), as the drawing is laid on the board (its turns and
+  flips), and sits exactly there: the sparrow without its little hop, the butterfly and the bee
+  still on their flower; it flies in and off as before. A point outside the board's squares
+  (half a wall in from the edge: the frame, the numbers, a tall drawing of row 1 rising over
+  them) is never used. `perchFinder`, `perchesOn` (`lib/widgets/perches.dart`), used by the
+  painter and by a tap on a critter; `test/widgets/perches_test.dart` (a landing equals a perch
+  of its object, inside the board; a kind without perches gets none).

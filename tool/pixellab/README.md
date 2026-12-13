@@ -1,5 +1,10 @@
 # PixelLab full run: prompts and plan
 
+**Every run now follows [docs/ArtPipeline.md](../../docs/ArtPipeline.md)** (since 2026-12-13): eleven
+stages with a gate each, and the lessons L1 to L33 that every prompt carries. The automatic
+checker of stage 5 is `check_art.py` (below); the History run's prompts are in
+`prompts_history.json` (the Castle pilot, nothing generated yet).
+
 Written by the agent on 2026-12-12 for the owner's "go ahead with the full run" (TODO.md),
 to the draft spec [docs/ArtSpecPixelLab.md](../../docs/ArtSpecPixelLab.md): front-on 3/4
 top-down orthographic, 64 art pixels a square, see-through glass, variants kept. **Nothing
@@ -17,6 +22,14 @@ here has been generated yet.**
   a chosen variant takes in today's scheme (`target_files`). `make` is `generate`, or
   `mirror` (flipped from `mirror_of`, at no cost), or `keystone` (approved keystones already
   exist: the bank teller counter and the car, lying).
+- `prompts_history.json`: the History mode's Castle pilot (England c. 1300), same fields plus
+  `mark` (N/S/R), `era_date`, `period_note`, `emits_light`, `frames` and `tool`
+  (docs/drafts/History.md, "Art run").
+- `check_art.py`: the checker (docs/ArtPipeline.md stage 5): canvas, standing width,
+  orientation, alpha and leftover background, halo, specks, holes, ground under an object,
+  brightness, palette; text and `--json`; exit 1 on a hard failure.
+  `py -3 tool/pixellab/check_art.py sprites/pixellab/raw --only-flagged`. Tests:
+  `py -3 -m pytest tool/pixellab/test_check_art.py`.
 - `plan.json`: the calls, grouped by place, tool and canvas. Each call lists its tool, its
   exact arguments (the prefix as `description` and one `item_descriptions` entry per slot)
   and the drawings it makes (`<id>_v<n>`). `summary` gives the costs.
@@ -105,3 +118,7 @@ Add to every object description, and check every result against:
 9. Looks alone on the head chart, never on a neck or head.
 10. Moving kinds get frames; the object still, only the moving part changes.
 11. No door drawn ajar: an open door is a gap.
+
+The newer rules (standing objects one column wide, L-shaped objects whole, tall drawings over
+row 1, props on staff counters seen from behind, perch points, floating objects, floors, banners,
+looks, the raft, History's periods) are lessons L9 to L33 of docs/ArtPipeline.md.

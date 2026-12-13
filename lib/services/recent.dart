@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -93,8 +94,9 @@ class RecentCase {
 /// The last cases played in any mode, newest first (owner, 2026-12-12:
 /// "add a history / last played mode at the beginning before the
 /// detective mode, that shows you a list of the last played 200 games";
-/// the door named "Recent"; APP-UX-042). A case counts as played once a
-/// piece is put on its board (opening it alone is not playing it); played
+/// the door named "Recent"; APP-UX-042). A case counts as played once it
+/// is opened (owner, 2026-12-13 morning: "opening a map should push it to
+/// the last played queue"; before, once a piece was placed); played
 /// again, it moves to the top. Lessons are not listed: they have their own
 /// tab. Kept on the device under `recent.cases`.
 abstract final class Recent {
@@ -143,7 +145,7 @@ abstract final class Recent {
     _save();
   }
 
-  /// [c], whose text is [text], was played in [mode] (a piece placed): put
+  /// [c], whose text is [text], was played in [mode] (opened, since 2026-12-13): put
   /// first ([played]) and returned. Its level is [tier] (a random case's)
   /// or its list's; [book] the code of a book case opened from the Book
   /// page. A random case keeps its text: no pack holds it.
@@ -164,6 +166,23 @@ abstract final class Recent {
     );
     played(entry);
     return entry;
+  }
+
+  /// A case just opened, as [opened] says once the build that opened it is
+  /// over (null: the screen is gone): [note]d then, not during the build of
+  /// a list that shows it (owner, 2026-12-13 morning: "opening a map
+  /// should push it to the last played queue"); [then] is given its row.
+  static void noteOpened(
+    (CaseDef, String, Mode)? Function() opened, {
+    required void Function(RecentCase) then,
+    String? book,
+    Tier? tier,
+  }) {
+    scheduleMicrotask(() {
+      if (opened() case (final c, final text, final mode)) {
+        then(note(c, text, mode, book: book, tier: tier));
+      }
+    });
   }
 
   /// The case like [which] was solved: its row is ticked. Nothing when it

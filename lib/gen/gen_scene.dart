@@ -10,7 +10,6 @@ import '../data/settings.dart';
 import '../engine/clue.dart';
 import '../engine/model.dart';
 import '../engine/objects.dart' show objectGroups;
-import '../engine/story.dart' show detectiveFinds;
 import 'gen_check.dart' show dryPier, narrowLine;
 import 'gen_config.dart';
 import 'gen_layout.dart';
@@ -352,14 +351,6 @@ bool _deadLine(CaseDef c) {
     if (matched < min(grid.rows, grid.cols)) return true;
   }
   return false;
-}
-
-/// The English name of the lost thing of a Detective case with the id
-/// [id]: the find `findOf` gives it, by the id's last number (GEN-059).
-String detectiveFindOfId(String id) {
-  final digits = RegExp(r'(\d+)$').firstMatch(id)?.group(1);
-  final turn = ((digits == null ? 1 : int.tryParse(digits) ?? 1) - 1).abs();
-  return detectiveFinds[turn % detectiveFinds.length].name;
 }
 
 /// A scene, a cast and a rule-abiding placement, or null when this draw

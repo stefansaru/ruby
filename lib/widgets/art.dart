@@ -14,6 +14,7 @@ import '../theme/mode_look.dart';
 import '../theme/recolour.dart';
 import 'board_life.dart' show floatKinds;
 import 'life_frames.dart';
+import 'perches.dart';
 
 /// How the drawings of the grid, the pieces and their looks are sampled:
 /// the nearest pixel, so their pixels stay hard edged instead of smoothed
@@ -39,7 +40,9 @@ class Art {
     Map<ui.Image, List<ui.Image>> frames = const <ui.Image, List<ui.Image>>{},
     Map<ui.Image, ui.Rect> faces = const <ui.Image, ui.Rect>{},
     Map<ui.Image, List<int>> feet = const <ui.Image, List<int>>{},
-  }) : _faces = Map<ui.Image, ui.Rect>.unmodifiable(faces),
+    Perches? perches,
+  }) : perches = perches ?? Perches.none(),
+       _faces = Map<ui.Image, ui.Rect>.unmodifiable(faces),
        _feet = Map<ui.Image, List<int>>.unmodifiable(feet),
        _frames = Map<ui.Image, List<ui.Image>>.unmodifiable(frames),
        _tinted = Map<String, ui.Image>.unmodifiable(tinted),
@@ -52,6 +55,29 @@ class Art {
 
   /// "objects/chair", "floors/wood", "people_heads/anna"... to its image.
   final Map<String, ui.Image> _images;
+
+  /// Where the perching critters land on each drawing
+  /// (`assets/art/perches.json`, `perches.dart`; owner, 2026-12-13).
+  final Perches perches;
+
+  /// The key of [image] ("objects/tree_2"), a frame of a drawing
+  /// (`objects/tree_f2`, or one made by code) named as its drawing; null
+  /// for an image that is no drawing of the art.
+  String? keyOf(Object image) {
+    final key = _keys[image] ?? _keys[_frameOf[image]];
+    return key?.replaceFirst(_frameSuffix, '');
+  }
+
+  static final RegExp _frameSuffix = RegExp(r'_f\d+$');
+
+  late final Map<Object, String> _keys = <Object, String>{
+    for (final MapEntry(key: key, value: image) in _images.entries) image: key,
+  };
+
+  late final Map<Object, ui.Image> _frameOf = <Object, ui.Image>{
+    for (final MapEntry(key: drawing, value: frames) in _frames.entries)
+      for (final frame in frames) frame: drawing,
+  };
 
   /// The nine-slice insets of the panels of the screens, as
   /// `assets/art/ui/panels.json` gives them ("panel_card" to its insets).
@@ -169,6 +195,9 @@ class Art {
   /// Where the insets of the panels are written (docs/Art.md 12.10).
   static const String panelsFile = '${_root}ui/panels.json';
 
+  /// Where the perching critters land on each drawing (`perches.dart`).
+  static const String perchesFile = '${_root}perches.json';
+
   /// Where the ornaments of a mode and their list are
   /// (`assets/art/ui/ornaments/<mode>/ornaments.json`; APP-UX-015).
   static final RegExp ornamentsFile = RegExp(
@@ -185,8 +214,12 @@ class Art {
 
   static const String _root = 'assets/art/';
 
-  /// Reads every image under `assets/art/`. A failure leaves [loaded]
-  /// as it was: the game goes on with placeholder shapes.
+  /// Reads every image under `assets/art/`. A failure to read the list
+  /// of assets leaves [loaded] as it was: the game goes on with placeholder
+  /// shapes. One file that cannot be read or decoded is left out alone, and
+  /// whatever asks for it gets null and draws what the game drew before; a
+  /// measure made from the drawings that fails is left out alone too
+  /// (2026-12-13, stage 5: a missing or broken asset never throws).
   static Future<void> load([AssetBundle? from]) async {
     final bundle = from ?? rootBundle;
     loading.value = true;
@@ -194,39 +227,100 @@ class Art {
       final manifest = await AssetManifest.loadFromAssetBundle(bundle);
       final images = <String, ui.Image>{};
       var panels = const <String, PanelInsets>{};
+      Perches? perches;
       final ornaments = <String, Map<String, OrnamentSize>>{};
+      final drawings = <String>[];
       for (final path in manifest.listAssets()) {
-        if (path == panelsFile) {
-          panels = readPanels(await bundle.loadString(path));
+        try {
+          if (path == panelsFile) {
+            panels = readPanels(await bundle.loadString(path));
+            continue;
+          }
+          if (path == perchesFile) {
+            perches = Perches.read(await bundle.loadString(path));
+            continue;
+          }
+          final listed = ornamentsFile.firstMatch(path);
+          if (listed != null) {
+            ornaments[listed.group(1)!] = readOrnaments(
+              await bundle.loadString(path),
+            );
+            continue;
+          }
+        } on Object catch (e) {
+          debugPrint('the list $path could not be read: $e');
           continue;
         }
-        final listed = ornamentsFile.firstMatch(path);
-        if (listed != null) {
-          ornaments[listed.group(1)!] = readOrnaments(
-            await bundle.loadString(path),
-          );
-          continue;
+        if (path.startsWith(_root) && path.endsWith('.png')) drawings.add(path);
+      }
+      // A few drawings read and decoded at a time, kept in the list's
+      // order (2026-12-13, stage 5: one after the other held the main page
+      // back for longer than its art wait on a slow phone).
+      for (var at = 0; at < drawings.length; at += loadBatch) {
+        final batch = drawings.skip(at).take(loadBatch).toList();
+        final read = await Future.wait(<Future<ui.Image?>>[
+          for (final path in batch) _decode(bundle, path),
+        ]);
+        for (final (i, path) in batch.indexed) {
+          if (read[i] case final ui.Image image) {
+            images[path.substring(_root.length, path.length - 4)] = image;
+          }
         }
-        if (!path.startsWith(_root) || !path.endsWith('.png')) continue;
-        final data = await bundle.load(path);
-        final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
-        final frame = await codec.getNextFrame();
-        images[path.substring(_root.length, path.length - 4)] = frame.image;
       }
       loaded.value = Art(
         images,
         panels: panels,
         ornaments: ornaments,
-        tinted: await _derive(images, panels),
-        figureBoxes: await _figureBoxesOf(images),
-        faces: await _facesOf(images),
-        feet: await _feetOf(images),
-        frames: await _framesOf(images),
+        tinted: await _orNone(
+          'the tinted panels',
+          () => _derive(images, panels),
+        ),
+        figureBoxes: await _orNone(
+          'the figure boxes',
+          () => _figureBoxesOf(images),
+        ),
+        faces: await _orNone('the table tops', () => _facesOf(images)),
+        feet: await _orNone('the feet', () => _feetOf(images)),
+        frames: await _orNone('the frames', () => _framesOf(images)),
+        perches: perches,
       );
+      Perches.source = () => Art.loaded.value?.perches;
     } on Object catch (e) {
       debugPrint('the art could not be loaded: $e');
     } finally {
       loading.value = false;
+    }
+  }
+
+  /// How many drawings [load] reads and decodes at once.
+  static const int loadBatch = 16;
+
+  /// The drawing at [path] of [bundle], or null when it cannot be read or
+  /// decoded: the game then draws what it drew before.
+  static Future<ui.Image?> _decode(AssetBundle bundle, String path) async {
+    try {
+      final data = await bundle.load(path);
+      final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
+      final frame = await codec.getNextFrame();
+      codec.dispose();
+      return frame.image;
+    } on Object catch (e) {
+      debugPrint('the drawing $path could not be loaded: $e');
+      return null;
+    }
+  }
+
+  /// What [make] measures from the drawings, or nothing when it fails:
+  /// the drawings themselves still load ([load]).
+  static Future<Map<K, V>> _orNone<K, V>(
+    String what,
+    Future<Map<K, V>> Function() make,
+  ) async {
+    try {
+      return await make();
+    } on Object catch (e) {
+      debugPrint('$what could not be made: $e');
+      return <K, V>{};
     }
   }
 

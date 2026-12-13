@@ -939,7 +939,7 @@
   },
   "decor/hills_sand_1x1_1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -955,7 +955,7 @@
   },
   "decor/hills_sand_1x1_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -971,7 +971,7 @@
   },
   "decor/hills_sand_1x1_3.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -987,7 +987,7 @@
   },
   "decor/hills_sand_1x1_4.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -1003,7 +1003,7 @@
   },
   "decor/hills_sand_1x2_1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -1019,7 +1019,7 @@
   },
   "decor/hills_sand_1x2_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -1035,7 +1035,7 @@
   },
   "decor/hills_sand_2x1_1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -1051,7 +1051,7 @@
   },
   "decor/hills_sand_2x1_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13); its thin dark outline recoloured to the sand by tool/draw_dune.py on 2026-12-13 (owner: the line across the decor mounds removed).",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -1467,14 +1467,14 @@
   },
   "floors/stone.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "Drawn by tool/redraw_floors.py on 2026-12-13 (owner: \"Square tiles in the square are hard to tell apart from the grid lines ... Basic asphalt should be ok\"; docs/drafts/Borders.md R5): plain light asphalt, seamless, 64 a square.",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "tiles/stone_v1.png",
+   "source": "tool/redraw_floors.py",
    "squares": [
     1,
     1
@@ -1499,14 +1499,14 @@
   },
   "floors/tile.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "Drawn by tool/redraw_floors.py on 2026-12-13 (owner: \"Square tiles in the square are hard to tell apart from the grid lines ... Basic asphalt should be ok\"; docs/drafts/Borders.md R5): a plain cream floor, seamless, 64 a square.",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "tiles/tile_v1.png",
+   "source": "tool/redraw_floors.py",
    "squares": [
     1,
     1
@@ -7373,14 +7373,14 @@
   },
   "objects/dune.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "Drawn by tool/draw_dune.py on 2026-12-13 (owner, that morning: the clue dune low and rounded with a little beach grass, not a pyramid): front-on 3/4, transparent, 64 a square.",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "raw/dune_v1.png",
+   "source": "tool/draw_dune.py",
    "squares": [
     1,
     1
@@ -7389,14 +7389,14 @@
   },
   "objects/dune_2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "Drawn by tool/draw_dune.py on 2026-12-13 (owner, that morning: the clue dune low and rounded with a little beach grass, not a pyramid): front-on 3/4, transparent, 64 a square.",
    "per_square": 64,
    "rise": 0,
    "size": [
     64,
     64
    ],
-   "source": "raw/dune_v2.png",
+   "source": "tool/draw_dune.py",
    "squares": [
     1,
     1
@@ -18661,12 +18661,12 @@
   "ui/place_tops/beach.png": {
    "group": "ui",
    "how": "pixellab_ui",
-   "note": "PixelLab banner, its 2x copy (install_dropins.py, 2026-12-12)",
+   "note": "Composed by tool/pixellab/beach_top.py on 2026-12-13 (owner: \"The design at the top with a beach ... is hardly legible. Please regenerate it\"): sky, sea and sand bands with palms, huts and umbrellas drawn by PixelLab create_image_pro (48 x 48, the farm top as style), 384 x 44 doubled.",
    "size": [
     768,
     88
    ],
-   "source": "banners/x2/beach_v1.png",
+   "source": "tool/pixellab/beach_top.py",
    "status": "draft"
   },
   "ui/place_tops/cabin.png": {

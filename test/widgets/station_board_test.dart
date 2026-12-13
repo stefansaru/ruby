@@ -1,6 +1,6 @@
 // The board review of 2026-12-12 on the stations (GEN-100,
-// docs/ArtStyle.md 9 and 20): a tall thing rises only where it may, and the
-// Engine's name keeps off its nose.
+// docs/ArtStyle.md 9 and 20): a tall thing is drawn whole (since 2026-12-13),
+// and the Engine's name keeps off its nose.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
@@ -10,9 +10,9 @@ import 'package:ruby/data/settings.dart' show trainNoseKind;
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/theme/faces.dart';
+import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/board_objects.dart';
 import 'package:ruby/widgets/case_grid.dart';
-import 'package:ruby/widgets/station_paint.dart';
 
 import '../support/fonts.dart';
 
@@ -29,43 +29,45 @@ List<CaseDef> stationCases() => <CaseDef>[
 void main() {
   final cases = stationCases();
 
-  test('a tall thing rises into the square above only where it may: not '
-      'past the top edge, over the rails, over an object, or into a car', () {
+  testWidgets('a tall thing is drawn whole at its size wherever it stands: '
+      'in row 1 over the numbers, over the rails, an object or a car (owner, '
+      '2026-12-13 morning: "draw them as they are"; until then shrunk where '
+      'it might not rise)', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final art = Art.loaded.value!;
     var checked = 0;
-    var rising = 0;
+    var topRow = 0;
     for (final c in cases) {
       for (var gi = 0; gi < c.grids.length; gi++) {
+        // Squares of 64: one art pixel of PixelLab's grid a pixel.
         final grid = c.grids[gi];
-        final g = GridGeometry(grid, const Size(600, 600), numbers: false);
-        final objects = BoardObjects(c, g, null, wallShare: 0.09);
-        final cars = StationPlan.of(c, gi)?.carCells ?? const <int>{};
+        final g = GridGeometry(
+          grid,
+          Size(grid.cols * 64.0, grid.rows * 64.0),
+          numbers: false,
+        );
+        final objects = BoardObjects(c, g, art, wallShare: 0.09);
         for (final x in c.cells.where((Cell x) => x.grid == gi)) {
           if (x.kind < 0) continue;
           if (!risingKinds.contains(c.kinds[x.kind].name)) continue;
+          final group = objects.groups[x.index]!;
+          if (group.length != 1) continue;
+          final l = objects.layout(group);
+          if (l == null) continue;
+          final grid = artGridOf(l.image.width, l.image.height, 1, 1);
+          if (grid == null) continue;
           checked++;
-          final may = objects.mayRise(x.index);
-          if (may) rising++;
+          if (x.row == 0) topRow++;
+          final p = artPixelOf(g.cell, 1, grid.$1);
           final why = '${c.id} r${x.row + 1}c${x.col + 1}';
-          if (x.row == 0) {
-            expect(may, isFalse, reason: '$why: into the numbers');
-            continue;
-          }
-          final above = grid.cellAt[x.row - 1][x.col];
-          if (above < 0) {
-            expect(may, isFalse, reason: '$why: over the rails');
-            continue;
-          }
-          final y = c.cells[above];
-          final intoCar =
-              (cars.contains(above) || cars.contains(x.index)) &&
-              y.area != x.area;
-          // Nor over the wall into another area (the audit's A-09).
-          expect(may, y.kind < 0 && !intoCar && y.area == x.area, reason: why);
+          expect(l.box.height, closeTo(l.image.height * p, 1), reason: why);
+          expect(l.box.width, closeTo(l.image.width * p, 1), reason: why);
         }
       }
     }
     expect(checked, greaterThan(100));
-    expect(rising, greaterThan(20));
+    expect(topRow, greaterThan(5));
   });
 
   // In English, where "Engine" holds on the cab's two squares; a name that

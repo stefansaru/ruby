@@ -113,13 +113,20 @@ Stream<LicenseEntry> fontLicences() async* {
   }
 }
 
-/// The device's store, or one in memory when the device refuses: the game
-/// must start even if nothing can be saved.
+/// The most [openStore] waits for the device's store before the game
+/// starts with one in memory (2026-12-13, stage 5): the launch screen must
+/// never stay for ever on a store that does not answer.
+const Duration storeWait = Duration(seconds: 5);
+
+/// The device's store, or one in memory when the device refuses or does
+/// not answer within [most]: the game must start even if nothing can be
+/// saved.
 Future<KeyValueStore> openStore({
   Future<KeyValueStore> Function() open = PrefsStore.open,
+  Duration most = storeWait,
 }) async {
   try {
-    return await open();
+    return await open().timeout(most);
   } on Object catch (e) {
     debugPrint('progress will not be saved: $e');
     return MemoryStore();

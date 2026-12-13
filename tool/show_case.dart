@@ -66,8 +66,8 @@ void main(List<String> args) {
     final traits = person.traits.isEmpty
         ? ''
         : ' (${person.traits.join(', ')})';
-    if (person.isVictim) {
-      stdout.writeln('${person.name}$traits: ${plain(describeVictim(c))}');
+    if (person.isSilent) {
+      stdout.writeln('${person.name}$traits: ${plain(describeSilent(c))}');
       continue;
     }
     final said = <String>[
@@ -89,15 +89,15 @@ void main(List<String> args) {
     ..writeln(
       'Answer: ${<String>[for (var p = 0; p < c.people.length; p++) '${c.people[p].name} ${c.cellLabel(c.solution![p])}'].join(', ')}',
     )
-    ..writeln('The murderer is ${c.people[c.murdererIn(c.solution!)].name}.')
+    ..writeln('The one who found it is ${c.people[c.answerIn(c.solution!)].name}.')
     ..writeln('Hardest technique: ${r.hardest.name}, score ${r.score}')
     ..writeln('Steps:');
   for (final s in r.steps) {
     final who = s.person == null ? '' : ' ${c.people[s.person!].name}';
     final clue = s.clue == null
         ? ''
-        : s.clue == victimRule
-        ? ' [victim rule]'
+        : s.clue == silentRule
+        ? ' [silent-piece rule]'
         : s.clue == noTouchRule
         ? ' [no-touch rule]'
         : s.clue == r.lie

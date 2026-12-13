@@ -2408,12 +2408,12 @@ contact sheets are in `output/shots/art_round4/new13_*.png`.
 | `objects_dune`, `objects_snow_pile` | Accepted, both variants: tall, dark-outlined, plainly not ground. Dune 2's saguaros are taller than the half-mound asked, still read as a dune. Over the old ones (`output/old/<name>_before.png`). |
 | `objects_long_42` kitchen worktop | Accepted, all four; matches the kitchen corner counter (contact sheet, last row). |
 | `ui_ornaments_christmas` | Accepted, all eight. The snow cap carries its own short wooden beam: to be checked on the bar. |
-| `ui_ornaments_cats` | paw, paws_corner, tail_left, paper accepted. **Not cut**: the three peeking cats (each drawn onto a black line of its own, a card's edge or the bar, running into the grid lines) and the paw trail (its first print cut in half by the grid line). Asked again: `ui_ornaments_cats_2`, 2 x 2. |
+| `ui_ornaments_cats` | paw, paws_corner, tail_left, paper accepted (the lone `paw` was never placed by `lib/theme/mode_look.dart` and was deleted on 2026-12-13, stage 5; its entry in `ornaments.json` stays, unused). **Not cut**: the three peeking cats (each drawn onto a black line of its own, a card's edge or the bar, running into the grid lines) and the paw trail (its first print cut in half by the grid line). Asked again: `ui_ornaments_cats_2`, 2 x 2. |
 | `objects_long_40` service desk | Standing v1, v2 accepted. **Lying not cut**: a deep block seen at a slant with a side face, 1.5 and 1.4 times as long as deep; the furniture is seen square from the front. Asked again: `objects_long_43`, 2 x 1. |
 | `objects_variants_1` to `_7` | All 54 drawings accepted (bookshelf and 52 second variants; the dune's and snow pile's cells empty as asked). |
 | `objects_waiting` | Accepted: basket, waterfall, clock, ski lift. |
 | `objects_stall` | Accepted (generating it was the answer to Q1 of the room audit): `objects/stall.png` is now a plain market stall; the old one is `output/old/stall_before.png`. Its variant 2 (`stall_2.png`) is the Christmas stall with a green awning. |
-| `objects_long_38` tram, fallen pillar | Pillar all four accepted; tram standing accepted. **Tram lying not cut**: with its pantograph up it is 1.7 times as long as tall, not 3. Asked again: `objects_long_44`, 2 x 1. The files `wide/tram_h1.png`, `tram_h2.png`, `tram.png` of the first cut that morning stay on disk (no file is deleted while tests run) but are refused; delete them before the tram is used. |
+| `objects_long_38` tram, fallen pillar | Pillar all four accepted; tram standing accepted. **Tram lying not cut**: with its pantograph up it is 1.7 times as long as tall, not 3. Asked again: `objects_long_44`, 2 x 1. The files `wide/tram_h1.png`, `tram_h2.png`, `tram.png` of the first cut that morning stayed on disk (no file is deleted while tests run) but were refused; deleted on 2026-12-13 with `tram_v1`, `tram_v2` (stage 5: no place has a tram, `test/assets_used_test.dart`). |
 | `objects_long_39` bamboo, ski rack | Accepted, all eight. The sheet's two inner grid lines were drawn in the top row only; they were moved to a column empty in both rows and drawn full height before cutting (`sprites/` copy only). |
 | `objects_long_41` steps (second try) | **Rejected**: standing flights twice as tall as wide, not three times; every drawing runs into the grid lines; the lying flight reads as a bench between two posts. Asked a third time. |
 
@@ -2496,7 +2496,7 @@ that makes them is beside them). Ratios are the cutter's, long side over short.
 | `ui_ornaments_cats_2` | Accepted, all four. The cats carry no line of their own now; on a mock card the corner cats sit with a paw on each edge. The left cat's face is a little crowded. The trail's six prints are whole (no dark outline, as paw marks). Cut to `peek_left`, `peek_right`, `peek_bar` (128 x 62), `paw_trail` (a strip, 384 wide) in `ui/ornaments/cat/`, merged into `ornaments.json`; the trail refused in 12.19 is replaced (old copy `output/old/paw_trail_before.png`). |
 | `objects_long_41` steps (third try) | Accepted, all four: lying 2.9 and 2.5, standing 2.4 and 2.4 (three asked; the cutter's floor is 2.25). The lying flight has stepped side walls and no posts; at 40 pixels it reads as steps, a little like a long seat. Cut with an even split (`even`): the side walls of the standing flights ran down the whole sheet and passed for grid lines. |
 | `objects_long_43` service desk lying | Accepted, both: square to the camera, 2.2 and 2.1. The image tool drew each counter TWICE in its cell, one above the other; the lower ones were cleared in the `sprites/` copy only (`even` split). The service desk is now drawn in all four ways, with `wide/service_desk.png`. |
-| `objects_long_44` tram lying (second try) | **Rejected**: each tram at a slant, running up to the right, pantograph up, two poles and overhead wires running into the grid lines, rails under it; 1.5 times as long as tall, not 3. Not in `sprites/`; asked a third time (the tram's look no longer asks for a pole on its roof). The refused `wide/tram_h1.png`, `tram_h2.png`, `tram.png` of 12.19 are still on disk. |
+| `objects_long_44` tram lying (second try) | **Rejected**: each tram at a slant, running up to the right, pantograph up, two poles and overhead wires running into the grid lines, rails under it; 1.5 times as long as tall, not 3. Not in `sprites/`; asked a third time (the tram's look no longer asks for a pole on its roof). The refused `wide/tram_h1.png`, `tram_h2.png`, `tram.png` of 12.19 were deleted on 2026-12-13. |
 | `objects_long_45` cargo pallet, cargo net | Accepted, all eight (pallet 1.8 / 2.1, net 2.8 / 2.6). |
 | `objects_long_46` haystack, tool bench | Haystack accepted, all four (1.7 lying, 1.5 standing: short but soft at the ends; low, light, flat-topped, a person reads as standing on it). Tool bench standing accepted (1.9); **lying not cut**: a front view of the bench with legs and pegboard, 1.1. |
 | `objects_long_47` work table, drying rack | Work table accepted, all four (1.6 / 2.0; tools and toys, no food). Drying rack standing accepted (1.9); **lying not cut**: a front view of a tall rack, 1.2, a bookcase of toys. Its variant 1 has small red paint drips; the second try asks for no red. |
@@ -5513,7 +5513,29 @@ The emulator audit of main at f11bf34d (`output/audit_2026-12-13/report.md`, pic
   one counter are gone, a part with no other top that fits stays bare
   (`test/widgets/kind_tops_once_test.dart`).
 
-## 18. The border pieces in the game (2026-12-13; DRAFTS, branch `bravo-borders`, awaiting the owner on the phone)
+## 18. The owner's morning findings of 2026-12-13 (DRAFTS, awaiting the owner on the phone)
+
+- **The stone and the tile floors** (owner: "Square tiles in the square are hard to tell apart
+  from the grid lines ... Basic asphalt should be ok"; docs/drafts/Borders.md R5): `floors/stone`
+  (the Square, the Plaza, the Clock Square, the platforms, the lobbies and halls) is plain light
+  asphalt, a fine aggregate and soft patches, mean brightness 148; `floors/tile` (the kitchens,
+  shops, bathrooms) a plain cream floor with a faint grain, no joints. Both seamless, 64 a
+  square, by `tool/redraw_floors.py` (Pillow, no generation). No variant of either exists.
+- **The hills**: the thin dark outline of the sand decor mounds (`decor/hills_sand_*`) recoloured
+  to the sand's own darker tone, so no line crosses the floor; the clue `objects/dune` and
+  `dune_2` redrawn low and rounded (58 and 54 wide, 24 and 20 high), golden so that they read
+  apart from the pale decor, with olive beach grass, front-on 3/4, transparent; by
+  `tool/draw_dune.py` (Pillow). The snow mounds are not touched.
+- **The beach's place top** (owner: "The design at the top with a beach, above the menu icons, is
+  hardly legible. Please regenerate it"): `ui/place_tops/beach.png`, same 768 x 88, now strong
+  bands of sky, sea and sand with three palms, three striped huts and two umbrellas, each about
+  40 art pixels tall, drawn by PixelLab create_image_pro (48 x 48, the farm's top as the style,
+  3 calls, 30 generations) and composed by `tool/pixellab/beach_top.py`. Before and after:
+  output/scratch/more69/banner/before_after.png.
+- **The perches** (`assets/art/perches.json`, `tool/make_perches.py`): docs/features/BoardLife.md
+  15.
+
+## 19. The border pieces in the game (2026-12-13; DRAFTS, branch `bravo-borders`, awaiting the owner on the phone)
 
 The walls, low edges and their doors and windows of docs/Borders.md (APP-UX-043). The PixelLab
 drafts in `sprites/pixellab/borders/` (185, each with its .md; 10 wall materials x 8 pieces, 26 low

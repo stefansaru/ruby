@@ -18,6 +18,7 @@ import 'package:ruby/engine/wording.dart';
 import 'package:ruby/lessons/telling.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/app_menu.dart';
+import 'package:ruby/screens/ask_dialog.dart';
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/random_case.dart';
@@ -145,6 +146,49 @@ void main() {
     await tester.pumpAndSettle();
     expect(Progress.language.value, Language.fr);
     expect(dialog, findsNothing);
+  });
+
+  testWidgets('APP-UX-012 with the art a question of two answers is on the '
+      'drawn card, and each answer says which was chosen', (tester) async {
+    Art.loaded.value = await _art(
+      tester,
+      const <String>[],
+      panels: <String>[UiArt.panelCard],
+    );
+    late BuildContext context;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox.expand();
+          },
+        ),
+      ),
+    );
+    for (final (String key, bool want) in <(String, bool)>[
+      ('lesson-leave-yes', true),
+      ('lesson-leave-no', false),
+    ]) {
+      final asked = askLeaveLesson(context);
+      await tester.pumpAndSettle();
+      final dialog = find.byKey(const ValueKey<String>('lesson-leave-ask'));
+      expect(tester.widget(dialog), isA<Dialog>(), reason: 'not Material');
+      expect(
+        find.descendant(
+          of: dialog,
+          matching: find.byWidgetPredicate(
+            (Widget w) => w is NineSlice && w.name == UiArt.panelCard,
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text(words.lessonLeaveAsk), findsOneWidget);
+      await tester.tap(find.byKey(ValueKey<String>(key)));
+      await tester.pumpAndSettle();
+      expect(await asked, want, reason: key);
+      expect(dialog, findsNothing);
+    }
   });
 
   testWidgets('APP-GAM-006 a long hint can be cut short: straight to its '

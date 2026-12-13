@@ -328,6 +328,8 @@ stops).
 | `test/engine/engine_coverage_test.dart` | Coverage audit of 2026-12-01: the branches of the engine no other test reached, each with what it is for. | see the file |
 | `test/gen/gen_coverage_test.dart` | Coverage audit: the slot look-ups `tool/try_slot.dart` uses and refusals of `checkShipped` no shipped case triggers; no pack is generated. | see the file |
 | `test/lang/lang_coverage_test.dart` | Coverage audit: fallbacks and rare forms of the eight languages, pinned as they read today. | see the file |
+| `test/assets_used_test.dart` (2026-12-13, stage 5) | Every drawing of a shipped folder of the pubspec can be named by a string written in `lib/` (generous: a part of its name); found the refused tram and the cat ornament `paw`, removed. | - |
+| `test/services/robust_test.dart` (2026-12-13, stage 5) | What the game reads back may be missing, damaged or slow: a device key that holds no text, a store that never opens (5 s, then memory), every saved key damaged at once, a kept board that cannot be read, a bundle list that never comes (no splash), a drawing that cannot be decoded and a panel list that cannot be read (left out alone, the rest loads). The Recent page with a kept text that no longer reads is in `test/screens/filters_recent_test.dart`. | APP-GAM-012, APP-UX-012, APP-UX-021, APP-UX-042 |
 | `test/services/services_coverage_test.dart` | Coverage audit: the translator's review files (`lib/services/translation.dart`), the sound list from the real asset bundle, a case made in a second isolate. | see the file |
 | `test/engine/core_robust_test.dart` | Robustness audit of 2026-12-01: the engine handed nonsense, boundary values and odd but legal cases; a caller's nonsense is an `ArgumentError` or `RangeError` that says what was wrong. | see the file |
 | `test/gen/gen_robust_test.dart` | Robustness audit: the generator at its edges. | see the file |
@@ -704,3 +706,84 @@ art; the pictures of 2026-12-04 are in `output/pixel_try/`.
 | `test/gen/clue_census_test.dart` (new) | `familyOf` names one clue of every shape with a family of the catalogue (`everyFamily`, 196, no name twice), the four of TODO 5 among them; over every shipped case every statement is of a named family, the counts by mode add up, the table renders and the four are never drawn. Prints the census (`tool/clue_census.dart` writes it; docs/testing/ClueCensus.md). | GEN-025 |
 | `test/gen/behind_test.dart` (new, 2026-12-11) | A counter where staff stand: the case text writes `behind` and reads back the same, a `behind` kind is refused on the `climb` line; behind means on its square, the squares in front are beside it, the view passes over it, the oracle agrees; English "behind the till counter", "... but was not behind it.", the card "People can stand behind it.", and each language its own word, term and card; `termsOfClue` links "behind"; every shipped case writes `behind` exactly the counters of `behindKinds` outside Cats and none in Cats, people stand behind them and statements say so; `behindFault` refuses both mistakes. `test/gen/doors_test.dart` (changed): `seeHinges` and `clueHinges`, and at least a third of the Expert and Very hard cases with a door, in every mode, with a statement about seeing that turns on a door, some on a closed one and some on an open one. | GEN-099, GEN-097 |
 | `test/widgets/border_plan_test.dart`, `border_paint_test.dart`, `border_shots_test.dart` (new, 2026-12-13, branch `bravo-borders`) | The borders planner on every case of the three modes' packs (a decision on every edge, nothing on the outline, the pieces exist, low edges at most 16 px, open doors gaps), the rooms' walls and the outdoor pairs, the shade apart, the area classes; the painter on the pixels of two boards; the pictures before and after with `RUBY_SHOTS`. Six tests of the old look (`board_audit`, `board_order`, `board_review2`, `glass`, `period_art`, `wall_order`) turn `drawnBorders` off. | APP-UX-043 |
+
+### 2026-12-13: files that had no row (the docs sync of stage 4)
+
+Found by comparing this page with the files under `test/` on 2026-12-13: 104 files written
+from 2026-12-02 to 2026-12-13 had no row. The date is the day each file was added; what the
+file says of itself in its first comment is the authority.
+
+| File | Checks | Requirement |
+|---|---|---|
+| `test/data/book_codes_test.dart` (2026-12-09) | The real database of book codes: the JSON is sound, the Dart file the app reads is made from it, nothing issued changed, every printed place is a case | GEN-082, GEN-083 |
+| `test/data/packs_hold_books_test.dart` (2026-12-09) | Every case of every printed book is a case of its mode's pack of its level | GEN-085 |
+| `test/data/vintage_test.dart` (2026-12-11) | The three Vintage places are copies of their bases | GEN-095 |
+| `test/engine/book_code_test.dart` (2026-12-09) | Reading a typed book code: normalising, the distance, found, typing mistake or unknown | GEN-082 |
+| `test/engine/hint_pictures_test.dart` (2026-12-12) | Every solver step names its technique by its glossary id; the pictures of why | GEN-052 |
+| `test/engine/hint_rule_rooms_test.dart` (2026-12-06) | A hint step citing a rule of the case lights the rooms its line names | GEN-071 |
+| `test/engine/hint_taken_test.dart` (2026-12-08) | A hint placing somebody else leaves no mark in the row or column it takes | GEN-052, APP-GAM-006 |
+| `test/engine/hint_why_test.dart` (2026-12-04) | A step citing a statement about others names the squares it takes and why | GEN-068 |
+| `test/engine/liar_split_test.dart` (2026-12-12) | In a liar case the statement the people placed break is the lie | GEN-011, GEN-026 |
+| `test/engine/one_square_left_test.dart` (2026-12-12) | The person with one square left on the board, counted from the board alone, is next | APP-GAM-019 |
+| `test/engine/saved_board_test.dart` (2026-12-13) | A half-solved board written as text and read back; anything that does not fit refused, never thrown | APP-GAM-012 |
+| `test/engine/view_decisions_test.dart` (2026-12-12) | The solved card's line and whether a card shows what its person wears, decided by the engine (TODO 156) | GEN-059 |
+| `test/exploratory/*_play_test.dart`, `cats_b_scan_test.dart`, `e_app_test.dart`, `e_lessons_test.dart` (2026-12-08) | The exploratory campaigns A to E of 2026-12-08: every mode, level, language and screen played through the real screens with a picture at every step; run only when `RUBY_EXPLORE` is set (the Cats scan also checks GEN-081 on every case) | GEN-081 (scan) |
+| `test/explore/campaign/maps_shard_{1..4}_test.dart`, `sweep_shard_{1..4}_test.dart` (2026-12-02) | One share each of the campaign's maps and machine sweep; skipped unless `RUBY_CAMPAIGN` is set | (none) |
+| `test/gen/book_codes_test.dart` (2026-12-09) | Drawing a code and numbering a book, on small databases made in the test | (GEN-082, GEN-083 in prose) |
+| `test/gen/gen_packs_test.dart` (2026-12-09) | The book slots of a pack and how a level is laid out round them | GEN-085 |
+| `test/gen/gen_render_test.dart` (2026-12-12) | The pack writer: file and variable names, header, a round trip of its cases | GEN-022 |
+| `test/gen/home_rooms_test.dart` (2026-12-10) | The rooms of a home keep their sizes in order | GEN-086 |
+| `test/gen/house_plan_test.dart` (2026-12-10) | A house laid out as a plan, its doors a plan, over many seeds and every House case | GEN-090, GEN-091 |
+| `test/gen/layout_test.dart` (2026-12-10) | Every place names its plan; the open-air growth | GEN-089 |
+| `test/gen/natural_water_test.dart` (2026-12-11) | No two areas of water side by side; a cave with no door or window, lit by its candle | GEN-087, GEN-088, GEN-091, GEN-096 |
+| `test/gen/station_plan_test.dart` (2026-12-12) | A train is a station, cars two squares wide, over many seeds and every station case | GEN-092 (retired), GEN-100 |
+| `test/gen/stream_test.dart` (2026-12-11) | The stream one square wide, edge to edge, two plank bridges | GEN-094 |
+| `test/gen/wall_back_test.dart` (2026-12-11) | The big backed objects stand with their back on a wall, on every case | GEN-079 |
+| `test/gen/waterside_plan_test.dart` (2026-12-10) | A waterside place lays its canal as a band and its sheds as rectangles | GEN-093 |
+| `test/gen/windows_test.dart` (2026-12-10) | Every room indoors has its windows, a window seat's in its wall, a lamp where no window | GEN-080, GEN-087, GEN-088 |
+| `test/lang/audit_20261212_test.dart` (2026-12-12) | The words the gameplay audit of 2026-12-12 found wrong (part C): grammar and forms | (audit ids C-nn) |
+| `test/lang/audit_answers_test.dart` (2026-12-12) | The owner's answers on that audit: the prepositions, "People can be on it.", the stairs, en-US | (none) |
+| `test/lang/book_words_test.dart` (2026-12-08) | The printed books' own words said by every language; the book code's line | APP-L10N-004, APP-L10N-005 |
+| `test/lang/rulings_20261209_test.dart` (2026-12-09) | The owner's wording rulings of 2026-12-09 where a rule of the case decides the line | APP-UX-017, GEN-047, GEN-059, GEN-070, GEN-078 |
+| `test/lang/where_seen_test.dart` (2026-12-04) | Every string the review prompts print has a screen, a spot and a limit | (none) |
+| `test/screens/board_motion_test.dart` (2026-12-04) | The board drawn from the nearest edge, the placement bounce, the solved celebration | APP-UX-020 |
+| `test/screens/book_screen_test.dart` (2026-12-09) | The Book door last on the main page, its page and the menu's "Book code" | APP-UX-035, APP-UX-039 |
+| `test/screens/case_names_test.dart` (2026-12-11) | A case named by its number, level and app code; "Book code" in a case | APP-UX-039 |
+| `test/screens/card_centre_test.dart` (2026-12-05) | A person's card under the grid centred: head on its shape, words on the head | APP-UX-029 |
+| `test/screens/design_shots_test.dart` (2026-12-04) | "C Deep mode colour": every screen of every mode builds | APP-UX-015 |
+| `test/screens/filters_recent_test.dart` (2026-12-12) | The lists' filter and "Hide grids", the Book page's filter, the Recent door | APP-UX-040, APP-UX-041, APP-UX-042 |
+| `test/screens/hint_pictures_test.dart` (2026-12-12) | The hint's technique names and pictures on the case screen; the case rules as their own group | APP-GAM-006, APP-UX-027 |
+| `test/screens/home_rules_test.dart` (2026-12-08) | The rules of each mode on its door; the page scrolls to the last door | APP-UX-017, APP-UX-028 |
+| `test/screens/landscape_bar_test.dart`, `landscape_solved_test.dart` (2026-12-08) | In landscape the bar on the left, its buttons upright; a solved card's button always seen | APP-UX-033 |
+| `test/screens/one_square_left_test.dart` (2026-12-12) | The case screen selects the person with one square left after a placement | APP-GAM-019 |
+| `test/screens/resume_test.dart` (2026-12-13) | A case left half done comes back as it was; Start again and a solve forget it; a lesson never kept | APP-GAM-012 |
+| `test/screens/room_rules_test.dart` (2026-12-05) | A tap on a room's name opens its card, never places a piece; the barred note | APP-UX-026, GEN-071 |
+| `test/screens/round9_test.dart` (2026-12-09) | The owner's rulings of 2026-12-09 on the case screen | APP-GAM-017, APP-UX-008, APP-UX-033 |
+| `test/screens/splash_test.dart` (2026-12-04) | The doors wait for their art and the splash, four seconds at most | APP-UX-021 |
+| `test/screens/zoom_bar_test.dart` (2026-12-05) | The zoom button in the middle of the bar, pulsing while pinched | APP-UX-031 |
+| `test/screens/*_shots_test.dart`: `book_shots`, `case_bar_shots`, `hint_rule_shots`, `p67_shots`, `p111_shots`, `p113_shots`, `review_shots`, `room_rules_shots`, `round9_shots`, `shots_1204`, `view_1205b_shots` (2026-12-04 to 2026-12-09) | Pictures to be looked at, written only when `RUBY_SHOTS` names a folder | (none) |
+| `test/services/book_cases_test.dart` (2026-12-09) | The lookup of a typed book code and the book ticks | APP-UX-035 |
+| `test/services/review_prompts_test.dart` (2026-12-04) | The translation review prompts: the primer and the index | (none) |
+| `test/services/sound_clips_test.dart` (2026-12-12) | Every clip sounds within 5 ms of its start, all at one soft loudness | APP-UX-011 |
+| `test/widgets/behind_card_test.dart`, `behind_shade_test.dart` (2026-12-12) | The glossary card "Behind" draws the counter; a staff counter looks the same with someone behind it | GEN-099 |
+| `test/widgets/behind_shots_test.dart` (2026-12-12) | Pictures of the beach café of input/behind_2.png, with `RUBY_SHOTS` | (none) |
+| `test/widgets/board_audit_test.dart` (2026-12-12) | The emulator audit of build 309ad73: the X over a counter's front, a faint name over a head, the tops | APP-GAM-015, APP-UX-008, APP-UX-038 |
+| `test/widgets/board_ground_test.dart` (2026-12-11), `board_review2_test.dart` (2026-12-11) | The two phone reviews of 2026-12-11: waves that never blink, the shore, floats' reflections, snails, drawn frames | APP-UX-038 |
+| `test/widgets/board_life_test.dart` (2026-12-11) | The board to the style guide: row order and heads last, the art grids of 32 and (since 2026-12-13) PixelLab's 64, shadows, reflections, weather, motion off | APP-UX-038 |
+| `test/widgets/board_ground_shots_test.dart`, `board_life_shots_test.dart` (2026-12-11) | Pictures of the board, with `RUBY_SHOTS` | (none) |
+| `test/widgets/corner_counter_look_test.dart` (2026-12-13) | One look for the kitchen corner counter in every turn (no navy cabinets) | (art check) |
+| `test/widgets/critters_test.dart` (2026-12-12) | The critters of every place, their squares, rain, Cats, shadows; the seesaw, the tops' lights | APP-UX-038 |
+| `test/widgets/decor_hills_test.dart` (2026-12-12) | Decor hills on free squares of a hills area; the bicycle's lift; the rowing boat | APP-UX-038 |
+| `test/widgets/grid_light_test.dart` (2026-12-10) | The rooms indoors in shade, their walls' shadows, the lamps | APP-UX-037, GEN-080 |
+| `test/widgets/kind_tops_once_test.dart` (2026-12-13) | A kind's own top laid once a table | APP-UX-038 (cited since 2026-12-13) |
+| `test/widgets/letters_find_test.dart` (2026-12-12) | In Letters a solved board shows the find drawn under the glass | (none) |
+| `test/widgets/mode_colours_test.dart` (2026-12-03) | Each mode's colours by recolouring the one kit | APP-UX-015 |
+| `test/widgets/narrow_tops_test.dart` (2026-12-12) | A standing table takes narrow tops at the full art pixel | APP-UX-038 |
+| `test/widgets/object_use_test.dart` (2026-12-05) | An object's card from a case says who can be on it in this mode only | APP-UX-028 |
+| `test/widgets/period_art_test.dart` (2026-12-11) | A folder per period overrides the shared drawing; every place has a period | APP-AST-006 |
+| `test/widgets/raft_art_test.dart` (2026-12-12) | The raft is a raft of logs, never the pedal boat | (art check) |
+| `test/widgets/station_board_test.dart` (2026-12-12) | On a station a tall thing is drawn whole at its size (since 2026-12-13; before, it rose only where it might); the Engine's name off its nose | (GEN-100 in prose) |
+| `test/widgets/train_nose_art_test.dart` (2026-12-13) | The nose heading east is the west one mirrored | (art check) |
+| `test/widgets/wall_order_test.dart` (2026-12-12) | The walls across drawn among the objects; since 2026-12-13 a drawing at a room's top whole, over its wall and the square above | APP-UX-038 (cited since 2026-12-13) |
+| `test/widgets/tall_top_row_test.dart` (2026-12-13) | A tall drawing of row 1 rises whole over the top edge; the room left above the grid; a corner object over its inner square | (docs/ArtStyle.md 9) |
+| `test/widgets/perches_test.dart` (2026-12-13) | The perches read; every drawing and point of the file is real; a landing equals a perch of its object, inside the board; no perch, no landing | (docs/features/BoardLife.md 15) |

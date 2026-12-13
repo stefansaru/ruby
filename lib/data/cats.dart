@@ -756,7 +756,3 @@ const Map<String, String> catFloorOfArea = <String, String>{
   'Play Room': 'carpet',
   'Roofs': 'roof_tiles',
 };
-
-/// The floors of the rooms that wait (`SettingDef.awaitedAreas`, GEN-064):
-/// the Roofs wait for their roof tiles too (places spec, 4.3).
-const Map<String, String> catAwaitedFloorOfArea = <String, String>{};

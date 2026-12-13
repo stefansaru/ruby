@@ -230,12 +230,6 @@ Map<int, Shade> shadeLevels(CaseDef c) {
   };
 }
 
-/// The areas (by index) of [c] that the place data says are indoors.
-Set<int> indoorAreas(CaseDef c) => <int>{
-  for (final MapEntry(key: a, value: level) in shadeLevels(c).entries)
-    if (level == Shade.indoor) a,
-};
-
 /// Draws the light of grid [gridIndex] of [c] on [canvas]: every square
 /// under a dark layer as deep as its area's [Shade], lifted round each
 /// light and from each window that lets the day in, in a disc that fades

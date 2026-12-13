@@ -3,7 +3,6 @@
 /// A language extends this (or implements [Wording] from nothing).
 library;
 
-import '../clue.dart';
 import '../lesson_people.dart';
 import '../model.dart';
 import '../objects.dart';
@@ -231,10 +230,6 @@ abstract class WordingBase extends Wording {
   /// its capital in its own file.
   @override
   String bookLevel(Tier tier) => tierLabel(tier).toLowerCase();
-
-  /// [s] without the bold marks: an area or object named in a rule line
-  /// is plain, as the owner's approved lines have it (2026-12-05).
-  String unbold(String s) => s.replaceAll('**', '');
 
   /// [s] with no mark at all, neither `**` nor links ([plainText]).
   String unmarked(String s) => plainText(s);
@@ -520,23 +515,6 @@ abstract class WordingBase extends Wording {
   @override
   String personName(Person person) =>
       person.isLost && person.name == 'Bell' ? 'Sleigh bell' : person.name;
-
-  /// Statement [clue] of case [c] denied, as the middle of a sentence:
-  /// its own sentence for the opposite ([negate]), without its full stop
-  /// and with a small first letter ("she was not beside a **fence**").
-  /// Null for a statement that is not about the speaker's own square
-  /// alone (not an [Is]): its denial is no plain sentence. Used by
-  /// [Wording.wrongSquare] (owner, 2026-12-02).
-  String? denied(CaseDef c, Clue clue, Mode mode) {
-    if (clue is! Is) return null;
-    var said = stripLinks(this.clue(c, negate(clue), mode)).trim();
-    if (said.endsWith('.')) said = said.substring(0, said.length - 1);
-    final first = said.indexOf(RegExp('[^*]'));
-    if (first < 0) return said;
-    return said.substring(0, first) +
-        said[first].toLowerCase() +
-        said.substring(first + 1);
-  }
 
   // ---- names that depend on the place --------------------------------
 

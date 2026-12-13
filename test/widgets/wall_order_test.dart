@@ -121,7 +121,7 @@ void main() {
   // read (the borders of docs/Borders.md are border_paint_test's).
   setUp(() => drawnBorders = false);
   tearDown(() => drawnBorders = true);
-  test('a wall across lies on the line under its row or over it; one down '
+  test('APP-UX-038 a wall across lies on the line under its row or over it; one down '
       'the board on none', () {
     expect(wallLineOf(3, Side.north), 3);
     expect(wallLineOf(3, Side.south), 4);
@@ -129,51 +129,58 @@ void main() {
     expect(wallLineOf(3, Side.west), isNull);
   });
 
-  testWidgets('the sofa at the top of the Living Room is drawn over the wall '
-      'at its back, where the rug above keeps it from rising too', (
-    tester,
-  ) async {
-    await tester.runAsync(Art.load);
-    addTearDown(() => Art.loaded.value = null);
-    final withSofa = parseCase(_case());
-    final g = GridGeometry(withSofa.grids.first, _box);
-    await _pump(tester, withSofa);
-    await tester.pump();
-    final a = await _pixels(tester);
-    await _pump(tester, parseCase(_case(sofa: false)));
-    await tester.pump();
-    final b = await _pixels(tester);
-    // Inside the wall between the Hall and the Living Room, just above the
-    // line: over the sofa's two squares the sofa shows (its right one under
-    // the rug's square, where it may not rise past the wall); in the
-    // sixth column, with nothing under it, the wall is the same either way.
-    final up = g.cell * boardWallShare / 4;
-    for (final col in <int>[2, 3]) {
-      final p = Offset(g.rectOf(3, col).center.dx, g.rectOf(3, col).top - up);
-      expect(_at(a, p), isNot(_at(b, p)), reason: 'column ${col + 1}');
-    }
-    final wall = Offset(g.rectOf(3, 5).center.dx - 4, g.rectOf(3, 5).top - up);
-    expect(_at(a, wall), _at(b, wall));
-    // Never into the rug's square beyond the wall.
-    final rug = Offset(
-      g.rectOf(2, 3).center.dx,
-      g.rectOf(3, 3).top - g.cell * boardWallShare,
-    );
-    expect(_at(a, rug), _at(b, rug));
-  });
+  testWidgets(
+    'APP-UX-038 the sofa at the top of the Living Room is drawn over the wall '
+    "at its back and rises whole into the square above, the rug's too "
+    '(owner, 2026-12-13 morning)',
+    (tester) async {
+      await tester.runAsync(Art.load);
+      addTearDown(() => Art.loaded.value = null);
+      final withSofa = parseCase(_case());
+      final g = GridGeometry(withSofa.grids.first, _box);
+      await _pump(tester, withSofa);
+      await tester.pump();
+      final a = await _pixels(tester);
+      await _pump(tester, parseCase(_case(sofa: false)));
+      await tester.pump();
+      final b = await _pixels(tester);
+      // Inside the wall between the Hall and the Living Room, just above the
+      // line: over the sofa's two squares the sofa shows (its right one under
+      // the rug's square too); in the sixth column, with nothing under it,
+      // the wall is the same either way.
+      final up = g.cell * boardWallShare / 4;
+      for (final col in <int>[2, 3]) {
+        final p = Offset(g.rectOf(3, col).center.dx, g.rectOf(3, col).top - up);
+        expect(_at(a, p), isNot(_at(b, p)), reason: 'column ${col + 1}');
+      }
+      final wall = Offset(
+        g.rectOf(3, 5).center.dx - 4,
+        g.rectOf(3, 5).top - up,
+      );
+      expect(_at(a, wall), _at(b, wall));
+      // Into the rug's square beyond the wall: drawn whole, as it is (owner,
+      // 2026-12-13 morning: "draw them as they are"; until then cut at the
+      // wall's far edge).
+      final rug = Offset(
+        g.rectOf(2, 3).center.dx,
+        g.rectOf(3, 3).top - g.cell * boardWallShare * 1.5,
+      );
+      expect(_at(a, rug), isNot(_at(b, rug)));
+    },
+  );
 
-  testWidgets('a tall thing at the top of its room rises over the wall at '
-      "its back no further than the wall's far edge (audit A-09), and "
-      'stops under a wall with a standing object beyond it (audit A-03)', (
-    tester,
-  ) async {
-    await tester.runAsync(Art.load);
-    addTearDown(() => Art.loaded.value = null);
-    // A piano (rising 39 of 64) at the top of the Bar under the empty
-    // Lobby; a wardrobe (rising 46) at the top of the Hall under the
-    // Kitchen's worktop, as on Easy 1.
-    String board({required bool things}) =>
-        '''
+  testWidgets(
+    'APP-UX-038 a tall thing at the top of its room is drawn whole, over the '
+    'wall at its back and into the area above, a standing object beyond it '
+    "or not (owner, 2026-12-13 morning; the audits' A-09 and A-03 cut it)",
+    (tester) async {
+      await tester.runAsync(Art.load);
+      addTearDown(() => Art.loaded.value = null);
+      // A piano (rising 39 of 64) at the top of the Bar under the empty
+      // Lobby; a wardrobe (rising 46) at the top of the Hall under the
+      // Kitchen's worktop, as on Easy 1.
+      String board({required bool things}) =>
+          '''
 case test-wall-rise
 setting home_cat
 area A Lobby
@@ -197,47 +204,39 @@ clue B is in B
 clue C is in D
 solution A=1:1:3 B=1:3:2 C=1:4:4 V=1:2:1
 ''';
-    final c = parseCase(board(things: true));
-    final g = GridGeometry(c.grids.first, _box);
-    await _pump(tester, c);
-    await tester.pump();
-    final a = await _pixels(tester);
-    await _pump(tester, parseCase(board(things: false)));
-    await tester.pump();
-    final b = await _pixels(tester);
-    final wall = g.cell * boardWallShare;
-    // The piano: drawn over the wall up to its far edge...
-    final piano = g.rectOf(1, 0).expandToInclude(g.rectOf(1, 1));
-    expect(
-      _at(a, Offset(piano.center.dx, piano.top - wall / 4)),
-      isNot(_at(b, Offset(piano.center.dx, piano.top - wall / 4))),
-      reason: 'the piano over the wall at its back',
-    );
-    // ...and nowhere in the Lobby beyond it.
-    for (final up in <double>[wall, g.cell * 0.2, g.cell * 0.4]) {
-      for (final dx in <double>[-0.6, 0, 0.6]) {
-        final p = Offset(piano.center.dx + dx * g.cell, piano.top - up);
-        expect(_at(a, p), _at(b, p), reason: 'the Lobby $up above, $dx');
+      final c = parseCase(board(things: true));
+      final g = GridGeometry(c.grids.first, _box);
+      await _pump(tester, c);
+      await tester.pump();
+      final a = await _pixels(tester);
+      await _pump(tester, parseCase(board(things: false)));
+      await tester.pump();
+      final b = await _pixels(tester);
+      final wall = g.cell * boardWallShare;
+      // The piano: drawn over the wall at its back and on into the Lobby.
+      final piano = g.rectOf(1, 0).expandToInclude(g.rectOf(1, 1));
+      for (final up in <double>[wall / 4, wall * 1.5, g.cell * 0.3]) {
+        final p = Offset(piano.center.dx, piano.top - up);
+        expect(_at(a, p), isNot(_at(b, p)), reason: 'the piano $up above');
       }
-    }
-    // The wardrobe under the worktop: the wall between them is the same
-    // with or without the two, all through its thickness.
-    final wardrobe = g.rectOf(1, 3).expandToInclude(g.rectOf(1, 4));
-    for (final dy in <double>[-wall / 4, wall / 4]) {
-      final p = Offset(wardrobe.center.dx - g.cell * 0.3, wardrobe.top + dy);
-      expect(_at(a, p), _at(b, p), reason: 'the Kitchen/Hall wall at $dy');
-    }
-  });
+      // The wardrobe under the worktop: over the wall between them too.
+      final wardrobe = g.rectOf(1, 3).expandToInclude(g.rectOf(1, 4));
+      final p = Offset(wardrobe.center.dx, wardrobe.top - wall / 4);
+      expect(_at(a, p), isNot(_at(b, p)), reason: 'the Kitchen/Hall wall');
+    },
+  );
 
-  testWidgets('a long thing at the top of its room stops under the wall on '
-      'every square once a standing object stands beyond one of them '
-      '(second gameplay audit, 2026-12-13)', (tester) async {
-    await tester.runAsync(Art.load);
-    addTearDown(() => Art.loaded.value = null);
-    // A piano at the top of the Bar, a plant in the Lobby beyond its right
-    // square only (Cats Easy 2: the long table under the Yard's trough).
-    String board({required bool piano}) =>
-        '''
+  testWidgets(
+    'APP-UX-038 a long thing at the top of its room rises over the wall on '
+    'every square, a standing object beyond one of them or not (owner, '
+    '2026-12-13 morning; the second gameplay audit kept it under the wall)',
+    (tester) async {
+      await tester.runAsync(Art.load);
+      addTearDown(() => Art.loaded.value = null);
+      // A piano at the top of the Bar, a plant in the Lobby beyond its right
+      // square only (Cats Easy 2: the long table under the Yard's trough).
+      String board({required bool piano}) =>
+          '''
 case test-wall-clear-row
 setting home_cat
 area A Lobby
@@ -258,90 +257,92 @@ clue B is in B
 clue C is in C
 solution A=1:1:1 B=1:3:3 C=1:4:2 V=1:2:4
 ''';
-    final c = parseCase(board(piano: true));
-    final g = GridGeometry(c.grids.first, _box);
-    await _pump(tester, c);
-    await tester.pump();
-    final a = await _pixels(tester);
-    await _pump(tester, parseCase(board(piano: false)));
-    await tester.pump();
-    final b = await _pixels(tester);
-    final wall = g.cell * boardWallShare;
-    // The wall at the piano's back is the same with or without it over
-    // both its squares, the left one too.
-    for (final col in <int>[0, 1]) {
-      final p = Offset(g.rectOf(1, col).center.dx, g.rectOf(1, col).top);
-      expect(_at(a, p), _at(b, p), reason: 'the wall over column ${col + 1}');
-      final q = p.translate(0, -wall / 4);
-      expect(_at(a, q), _at(b, q), reason: 'its far half, column ${col + 1}');
-    }
-  });
-
-  testWidgets('each wall across is drawn after the objects of the rows above '
-      'it and before those of the rows below it', (tester) async {
-    await tester.runAsync(Art.load);
-    addTearDown(() => Art.loaded.value = null);
-    final c = parseCase(_case());
-    final g = GridGeometry(c.grids.first, _box);
-    await _pump(tester, c);
-    final calls = _calls(tester);
-    final width = g.cell * boardWallShare;
-    // The walls across, by the y of their line.
-    int lineAt(double y) {
-      for (var i = 0; i < calls.length; i++) {
-        final (m, args) = calls[i];
-        if (m != #drawLine) continue;
-        final (p, q, paint) = (
-          args[0] as Offset,
-          args[1] as Offset,
-          args[2] as Paint,
-        );
-        if ((paint.strokeWidth - width).abs() < 1e-6 &&
-            (p.dy - y).abs() < 0.5 &&
-            (q.dy - y).abs() < 0.5) {
-          return i;
-        }
+      final c = parseCase(board(piano: true));
+      final g = GridGeometry(c.grids.first, _box);
+      await _pump(tester, c);
+      await tester.pump();
+      final a = await _pixels(tester);
+      await _pump(tester, parseCase(board(piano: false)));
+      await tester.pump();
+      final b = await _pixels(tester);
+      final wall = g.cell * boardWallShare;
+      // The piano covers the wall at its back over both its squares.
+      for (final col in <int>[0, 1]) {
+        final p = Offset(g.rectOf(1, col).center.dx, g.rectOf(1, col).top);
+        final q = p.translate(0, -wall / 4);
+        expect(_at(a, q), isNot(_at(b, q)), reason: 'column ${col + 1}');
       }
-      fail('no wall at $y');
-    }
+    },
+  );
 
-    // The object drawn on (row, col) to (row, col2).
-    int objectAt(int row, int col, int col2) {
-      final want = g
-          .rectOf(row, col)
-          .expandToInclude(g.rectOf(row, col2))
-          .center
-          .dx;
-      // An object is drawn about its middle, the canvas moved there first
-      // (`paintLayout`).
-      var at = Offset.zero;
-      for (var i = 0; i < calls.length; i++) {
-        final (m, args) = calls[i];
-        if (m == #translate) {
-          at = Offset(args[0] as double, args[1] as double);
+  testWidgets(
+    'APP-UX-038 each wall across is drawn after the objects of the rows above '
+    'it and before those of the rows below it',
+    (tester) async {
+      await tester.runAsync(Art.load);
+      addTearDown(() => Art.loaded.value = null);
+      final c = parseCase(_case());
+      final g = GridGeometry(c.grids.first, _box);
+      await _pump(tester, c);
+      final calls = _calls(tester);
+      final width = g.cell * boardWallShare;
+      // The walls across, by the y of their line.
+      int lineAt(double y) {
+        for (var i = 0; i < calls.length; i++) {
+          final (m, args) = calls[i];
+          if (m != #drawLine) continue;
+          final (p, q, paint) = (
+            args[0] as Offset,
+            args[1] as Offset,
+            args[2] as Paint,
+          );
+          if ((paint.strokeWidth - width).abs() < 1e-6 &&
+              (p.dy - y).abs() < 0.5 &&
+              (q.dy - y).abs() < 0.5) {
+            return i;
+          }
         }
-        if (m != #drawImageRect) continue;
-        final dst = (args[2] as Rect).shift(at);
-        if ((dst.center.dx - want).abs() < g.cell * 0.2 &&
-            dst.bottom > g.rectOf(row, col).center.dy &&
-            dst.bottom <= g.rectOf(row, col).bottom + g.cell * 0.2 &&
-            dst.width > g.cell * (col2 - col + 0.5)) {
-          return i;
-        }
+        fail('no wall at $y');
       }
-      fail('nothing drawn on $row:$col');
-    }
 
-    final hallLiving = lineAt(g.rectOf(3, 0).top);
-    final rug = objectAt(2, 3, 3);
-    final sofa = objectAt(3, 2, 3);
-    final hedge = objectAt(5, 4, 5);
-    final bottom = lineAt(g.rectOf(5, 0).bottom);
-    // The wall at the top of the Living Room: over the rug of the Hall
-    // (the Hall's bottom lip), under the sofa (behind it).
-    expect(hallLiving, greaterThan(rug));
-    expect(hallLiving, lessThan(sofa));
-    // The grid's bottom edge: in front of the hedge on the last row.
-    expect(bottom, greaterThan(hedge));
-  });
+      // The object drawn on (row, col) to (row, col2).
+      int objectAt(int row, int col, int col2) {
+        final want = g
+            .rectOf(row, col)
+            .expandToInclude(g.rectOf(row, col2))
+            .center
+            .dx;
+        // An object is drawn about its middle, the canvas moved there first
+        // (`paintLayout`).
+        var at = Offset.zero;
+        for (var i = 0; i < calls.length; i++) {
+          final (m, args) = calls[i];
+          if (m == #translate) {
+            at = Offset(args[0] as double, args[1] as double);
+          }
+          if (m != #drawImageRect) continue;
+          final dst = (args[2] as Rect).shift(at);
+          if ((dst.center.dx - want).abs() < g.cell * 0.2 &&
+              dst.bottom > g.rectOf(row, col).center.dy &&
+              dst.bottom <= g.rectOf(row, col).bottom + g.cell * 0.2 &&
+              dst.width > g.cell * (col2 - col + 0.5)) {
+            return i;
+          }
+        }
+        fail('nothing drawn on $row:$col');
+      }
+
+      final hallLiving = lineAt(g.rectOf(3, 0).top);
+      final rug = objectAt(2, 3, 3);
+      final sofa = objectAt(3, 2, 3);
+      final hedge = objectAt(5, 4, 5);
+      final bottom = lineAt(g.rectOf(5, 0).bottom);
+      // The wall at the top of the Living Room: over the rug of the Hall
+      // (the Hall's bottom lip), under the sofa (behind it).
+      expect(hallLiving, greaterThan(rug));
+      expect(hallLiving, lessThan(sofa));
+      // The grid's bottom edge: in front of the hedge on the last row.
+      expect(bottom, greaterThan(hedge));
+    },
+  );
 }

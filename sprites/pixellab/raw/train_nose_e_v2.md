@@ -5,7 +5,7 @@ variant: v2
 kind: train nose
 group: object
 shows: "a red modern electric locomotive nose seen from the front and above, its roof running down one column to the windscreen and headlights at the bottom"
-matches_name: yes
+matches_name: no
 canvas: 128x128
 object_box: 42x102
 squares: 2
@@ -24,7 +24,7 @@ casts_shadow: yes
 blank_top: no
 contains: [train body, sloped nose, windows, rail track]
 contains_other_kinds: []
-issues: []
+issues: ["heads down the board, not east: windscreen at the bottom (second gameplay audit, 2026-12-13)"]
 status: draft
 review: ""
 ---

@@ -1,6 +1,8 @@
 // The lists' filter and "Hide grids" (APP-UX-040), the Book page's filter
 // (APP-UX-041) and the Recent door (APP-UX-042): owner, 2026-12-12,
 // "Filters and Recent".
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
@@ -8,6 +10,7 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/tier.dart';
 import 'package:ruby/engine/wording.dart';
+import 'package:ruby/lessons/telling.dart';
 import 'package:ruby/main.dart';
 import 'package:ruby/screens/book_screen.dart';
 import 'package:ruby/screens/case_screen.dart';
@@ -67,6 +70,44 @@ void main() {
   setUp(() => Progress.init(MemoryStore()));
 
   group('APP-UX-040 the filter of a mode list', () {
+    test('APP-UX-040 APP-UX-041 two filters of the same choices are one, '
+        'whatever the order they were chosen in; a store that cannot save '
+        'loses the choice, not the game', () async {
+      const a = CaseFilter(
+        places: <String>{'park', 'home'},
+        sizes: <String>{'7x7', '6x6'},
+      );
+      const b = CaseFilter(
+        places: <String>{'home', 'park'},
+        sizes: <String>{'6x6', '7x7'},
+      );
+      expect(a, b);
+      expect(a.hashCode, b.hashCode);
+      expect(<CaseFilter>{a, b}, hasLength(1));
+      const x = BookFilter(
+        books: <int>{2, 1},
+        editions: <int>{1},
+        tiers: <String>{'hard', 'easy'},
+        places: <String>{'home'},
+      );
+      const y = BookFilter(
+        books: <int>{1, 2},
+        editions: <int>{1},
+        tiers: <String>{'easy', 'hard'},
+        places: <String>{'home'},
+      );
+      expect(x, y);
+      expect(<BookFilter>{x, y}, hasLength(1));
+      expect(x == x.copyWith(editions: const <int>{2}), isFalse);
+      ListFilters.init(_NoSave());
+      ListFilters.setFilter(Mode.cat, a);
+      ListFilters.setHideGrids(value: false);
+      await Future<void>.delayed(Duration.zero);
+      expect(ListFilters.of(Mode.cat).value, a, reason: 'kept in memory');
+      expect(ListFilters.hideGrids.value, isFalse);
+      Progress.init(MemoryStore());
+    });
+
     test('APP-UX-040 a filter passes a case only when every field allows it, '
         'and is saved and read back', () {
       final h = headersOf(casePacks['easy']!).first;
@@ -323,7 +364,8 @@ void main() {
     });
 
     testWidgets('APP-UX-041 a filter that lets nothing through says so; Clear '
-        'brings back the page as it was', (tester) async {
+        'brings back the whole list (owner, 2026-12-13: every case until a '
+        'filter is set)', (tester) async {
       ListFilters.setBookFilter(
         const BookFilter(books: <int>{1}, places: <String>{'nowhere'}),
       );
@@ -337,7 +379,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(ListFilters.book.value, BookFilter.none);
       expect(noMatch, findsNothing);
-      expect(find.byType(BookCaseCard), findsNothing);
+      // No filter, nothing typed: every printed case, the first on show.
+      expect(find.byType(BookCaseCard), findsWidgets);
+      final list = tester.widget<ListView>(
+        find.byKey(const ValueKey<String>('book-scroll')),
+      );
+      expect(
+        (list.childrenDelegate as SliverChildBuilderDelegate).childCount,
+        1 + BookCases.printed.length,
+      );
     });
   });
 
@@ -399,13 +449,13 @@ void main() {
       expect(find.text(words.recentEmpty), findsOneWidget);
     });
 
-    testWidgets('APP-UX-042 a case counts once a piece is placed; its row says '
-        'its name, mode and place, newest first, and opens it in its mode', (
-      tester,
-    ) async {
+    testWidgets('APP-UX-042 a case counts once it is opened (owner, '
+        '2026-12-13); its row says its name, mode and place, newest first, '
+        'and opens it in its mode; a lesson is not listed', (tester) async {
       tallPhone(tester);
       Future<void> playOne(Mode mode, List<String> pack, int index) async {
         Progress.setMode(mode);
+        final before = Recent.cases.value.length;
         await tester.pumpWidget(
           MaterialApp(
             // A new screen for each case, not the last one's state.
@@ -414,21 +464,9 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        final before = Recent.cases.value.length;
         final c = parseCase(pack[index]);
-        // Opened alone, not played.
-        expect(Recent.cases.value.length, before);
-        // The selected person put on the square of the solution of each
-        // person in turn, until one is taken (an object may refuse a cat).
-        for (final cell in c.solution!) {
-          if (Recent.cases.value.length > before) break;
-          final x = c.cells[cell];
-          final grid = find.byKey(ValueKey<String>('grid-${x.grid}'));
-          final box = tester.getRect(grid);
-          final g = GridGeometry(c.grids[x.grid], box.size);
-          await tester.tapAt(box.topLeft + g.rectOf(x.row, x.col).center);
-          await tester.pumpAndSettle();
-        }
+        // Opened alone, no piece placed: listed, first.
+        expect(Recent.cases.value.length, before + 1);
         expect(Recent.cases.value.first.id, c.id);
         expect(Recent.cases.value.first.mode, mode);
       }
@@ -440,6 +478,19 @@ void main() {
         <Mode>[for (final c in Recent.cases.value) c.mode],
         <Mode>[Mode.christmas, Mode.cat, Mode.detective],
       );
+      // A lesson opened is not listed.
+      Progress.setMode(Mode.detective);
+      await tester.pumpWidget(
+        MaterialApp(
+          key: const ValueKey<String>('lesson'),
+          home: CaseScreen.lesson(
+            lessons: lessonsFor(Mode.detective),
+            index: 0,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(Recent.cases.value.length, 3);
       await tester.pumpWidget(const MaterialApp(home: RecentScreen()));
       await tester.pumpAndSettle();
       final cat = Recent.cases.value[1];
@@ -482,5 +533,105 @@ void main() {
       expect(screen.pack.single, text);
       expect(screen.random?.tier, Tier.easy);
     });
+
+    testWidgets('APP-UX-042 a book case is listed by its card line and opens '
+        'as a book case; a case no pack holds any more is left out; a solved '
+        'row ends with its mark; with "Hide grids" off each row has its '
+        'board', (tester) async {
+      final book = BookCases.printed.first.book;
+      final bookCase = parseCase(book.text);
+      Recent.played(
+        RecentCase(
+          mode: book.mode,
+          id: bookCase.id,
+          place: bookCase.setting,
+          book: book.code,
+        ),
+      );
+      // Gone: a pack made again without it.
+      Recent.played(
+        const RecentCase(mode: Mode.detective, id: 'easy-gone', place: 'home'),
+      );
+      final solved = easy(Mode.cat, 2);
+      Recent.played(solved);
+      Recent.solved(solved);
+      expect(Recent.cases.value, hasLength(3));
+      tallPhone(tester);
+      await tester.pumpWidget(const MaterialApp(home: RecentScreen()));
+      await tester.pumpAndSettle();
+      expect(find.byType(ListTile), findsNWidgets(2), reason: 'gone left out');
+      expect(find.text(book.cardLine), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('recent-solved')),
+        findsOneWidget,
+        reason: 'only the solved cat case',
+      );
+      expect(find.byType(CasePicture), findsNothing, reason: 'hidden');
+      ListFilters.setHideGrids(value: false);
+      addTearDown(() => ListFilters.setHideGrids(value: true));
+      await tester.pumpAndSettle();
+      expect(find.byType(CasePicture), findsNWidgets(2));
+      await tester.tap(find.text(book.cardLine));
+      await tester.pumpAndSettle();
+      final screen = tester.widget<CaseScreen>(find.byType(CaseScreen));
+      expect(screen.book?.code, book.code);
+      expect(screen.pack.single, book.text);
+    });
+
+    testWidgets('APP-UX-042 a kept random case whose text no longer reads as '
+        'a case is left out, and the page opens (stage 5, 2026-12-13)', (
+      tester,
+    ) async {
+      final text = casePacks['easy']!.first.replaceFirst(
+        RegExp(r'case \S+'),
+        'case ${randomIdPrefix}easy-1',
+      );
+      Recent.note(parseCase(text), text, Mode.detective, tier: Tier.easy);
+      final store = MemoryStore();
+      // A text from an older format, or a damaged store, and one cut
+      // short: neither may stop the page.
+      final kept = <Object?>[
+        <String, Object?>{
+          'm': 'detective',
+          'id': '${randomIdPrefix}easy-2',
+          'p': 'home',
+          't': 'easy',
+          'x': 'case ${randomIdPrefix}easy-2\nsetting home\ngrid nonsense',
+        },
+        <String, Object?>{
+          'm': 'detective',
+          'id': '${randomIdPrefix}easy-3',
+          'p': 'home',
+          't': 'normal',
+          'x': text.substring(0, text.length ~/ 2),
+        },
+        Recent.cases.value.single.toJson(),
+      ];
+      await store.write('recent.cases', jsonEncode(kept));
+      Progress.init(store);
+      expect(Recent.cases.value, hasLength(3));
+      tallPhone(tester);
+      ListFilters.setHideGrids(value: false);
+      addTearDown(() => ListFilters.setHideGrids(value: true));
+      await tester.pumpWidget(const MaterialApp(home: RecentScreen()));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text(words.caseLine(null, Tier.easy)), findsOneWidget);
+      expect(find.text(words.caseLine(null, Tier.normal)), findsNothing);
+      expect(find.byType(CasePicture), findsOneWidget);
+    });
   });
+}
+
+class _NoSave implements KeyValueStore {
+  @override
+  String? read(String key) => null;
+
+  @override
+  Future<void> write(String key, String value) =>
+      Future<void>.error(StateError('disk full'));
+
+  @override
+  Future<void> remove(String key) =>
+      Future<void>.error(StateError('disk full'));
 }

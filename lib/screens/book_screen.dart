@@ -247,7 +247,10 @@ class _BookScreenState extends State<BookScreen> {
     ];
     final empty = found.digits.isEmpty && found.fault == null;
     final filter = ListFilters.book.value;
-    final matches = empty && filter.isOn
+    // Nothing typed: every printed case under the box until a filter is
+    // set, then those it lets through (owner, 2026-12-13 morning; until
+    // then listed only while a filter was on, APP-UX-041).
+    final matches = empty
         ? <BookCase>[
             for (final p in BookCases.printed)
               if (filter.passes(

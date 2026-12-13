@@ -33,8 +33,15 @@ class PrefsStore implements KeyValueStore {
   static Future<PrefsStore> open() async =>
       PrefsStore._(await SharedPreferences.getInstance());
 
+  /// The text kept under [key], or null: also when what is kept there is
+  /// not text (a number or a list left by another version or a plugin),
+  /// which `getString` would throw on (2026-12-13, stage 5: corrupt data
+  /// never stops the game).
   @override
-  String? read(String key) => _prefs.getString(key);
+  String? read(String key) {
+    final kept = _prefs.get(key);
+    return kept is String ? kept : null;
+  }
 
   @override
   Future<void> write(String key, String value) => _prefs.setString(key, value);

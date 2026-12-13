@@ -60,10 +60,6 @@ class GenericAtom {
 /// two: the silent piece and the one who found it (GEN-003).
 const int silentRule = -1;
 
-/// TRANSITION (2026-12-02): the old name of [silentRule]; removed when no
-/// file reads it (logic_solver.dart, hint_story.dart, tests).
-const int victimRule = silentRule;
-
 /// Clue index used for the no-touch case rule.
 const int noTouchRule = -2;
 

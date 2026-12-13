@@ -313,17 +313,26 @@ the squares a kind takes (the rules see only its squares).
 Every other kind stays wholly in its squares. The list is **approved as listed** (owner,
 2026-12-11, on round 1); the view holds it as `risingKinds` (`lib/widgets/board_objects.dart`).
 
-**Where it may not rise** (the board review of 2026-12-12): never past the grid's top edge
-into the column numbers, nor over a square the grid lacks (a station's rails, a cut corner),
-nor over an object standing in the square above, nor into a station car's shell from outside
-it or into another car. There a one-square tall thing is drawn smaller, its whole drawing on
-its own square, its art pixel a whole number of device pixels fewer where it is one
-(`mayRise`, `shrunkPixel`); a longer one is cut at its squares' top, or over a wall at its back up to the wall's far edge (since 2026-12-12, below). Nor, since the gameplay audit of 2026-12-12, past the wall at the top of its room into another area (below). *Why:* street lamps rose
-into the column numbers (Easy 127), into the 1st Class and the Buffet (Hard 7, Very hard 52)
-and over a bin, which then read as the lamp's hat (Very hard 52). The view keeps to it, not
-the generator: refusing those squares to every tall kind would have changed nearly every
-case of every pack. A head above a tall thing still covers its top: the heads come last
-(below), and that is kept.
+**Drawn whole wherever it stands** (owner, 2026-12-13 morning, on the phone: "The tall objects
+on the top row shouldn't be cut at the top of the border"; and on the question asked: "draw them
+as they are overlapping the top part on top of the column numbers"): a tall drawing is laid at
+its size and never shrunk or cut. In row 1 it rises over the board's top edge and over the
+column numbers, drawn over them (the numbers are drawn first); where it rises higher than the
+numbers' margin, the case screen leaves that much more room above the grid (`GridHeadroom`,
+`headroomOf`, `lib/widgets/grid_headroom.dart`), so that the zoom view does not cut it. Inside
+the board a drawing at a room's top rises over the wall at its back and into the square above
+as it is, over an object there too; the drawing order below still holds (a lower row over a
+higher one, each wall across among the objects, the heads last). *Why:* the owner's ruling; the
+earlier rules (below, kept in docs/History.md) cut a sofa and a wardrobe at the board's top
+edge. `test/widgets/tall_top_row_test.dart`, `test/widgets/wall_order_test.dart`,
+`test/widgets/station_board_test.dart`; before and after in output/scratch/more69/.
+
+**Round a corner, over its inner square** (owner, the same morning: "The corner object should be
+drawn on top of the square from row 2 col 5"): an object of three squares in an L (a corner
+sofa, a corner bench, a corner counter, a hedge or a flower bed round a corner) is drawn whole
+over its 2 by 2 box, over the floor of the inner square its drawing reaches. Until then it was
+clipped to its own three squares (2026-12-02: a towel on that square). *Why:* the corner sofa on
+the Pier was cut along the inner square's edges.
 
 **The drawing order on the board** (owner, 2026-12-11, on round 1's mock board: "please draw
 objects in order - first floor, then grid lines, then objects from top to bottom, so objects
@@ -362,27 +371,11 @@ the grid's top and bottom edges) with the objects: the line between rows r and r
 every object standing on row r or above (it is the lip at the bottom of their room, in front
 of their feet) and before every object standing on row r + 1 or below (it is the wall at the
 back of their room, and their rise covers it). The walls down the board stay under every
-object. And where a long object may not rise into the square above (an object stands there,
-see "Where it may not rise"), it is no longer cut at its squares' top when a wall is at its
-back: its drawing covers that wall up to the wall's far edge, and stops there, short of the
-object in the square above. A head is still drawn over it (heads last), and the doors and
+object. Since 2026-12-13 every drawing rises whole over that wall (above). A head is still drawn over it (heads last), and the doors and
 windows in a wall still go over it. `wallLineOf` (`lib/widgets/case_grid.dart`),
 `test/widgets/wall_order_test.dart`; before and after in
 output/scratch/more57/. *Why:* in a front-on view the wall behind a thing is farther from the
 camera than the thing, the lip in front of it nearer.
-
-**Never past the wall at the top of its room** (the gameplay audit of 2026-12-12, A-09 and
-A-03): a rise over the wall at the top of its room stops at the wall's far edge, whether or
-not the square beyond is free, so nothing covers part of another area (the Hotel's piano, the
-Farm's log pile and tractor rose half a square into the Lobby and the Field, which then looked
-taken). A one-square tall thing there is drawn smaller to fit its square and the wall. And
-where a standing object of the other room stands just beyond that wall (not a flat one, a
-rug), the drawing stops under the wall, which then stays whole between the two (on Easy 1 the
-Hall's wardrobe covered the wall up to the Kitchen's worktop and they read as one cabinet).
-A long thing whose top row keeps one wall clear so keeps every wall of that row (the second
-gameplay audit, 2026-12-13: on Cats Easy 2 the long table rose over the Yard's wall on one
-square and stopped under it on the next, a step in its top). `mayRise`, `riseOverWall`, `wallKeptClear` (`lib/widgets/board_objects.dart`),
-`test/widgets/wall_order_test.dart`; before and after in output/scratch/more59/.
 
 ## 10. No shadow in a drawing; the game's shadow, shaped and lit
 

@@ -367,16 +367,6 @@ Items added after the sections above were full; numbered on from 133.
     statement"; since the evening ruling of 2026-12-01 the cast has looks and is counted
     as boys and girls (GEN-042), and a Christmas subtitle is already written for it.
     Show it at Christmas? **(owner)**, then the lessons.
-156. [ ] **Two decisions the case screen makes itself** (robustness audit, 2026-12-01;
-    behaviour not changed, listed for the owner): (a) the solved card reads the
-    certified solution straight from the case (`describeSolved(c, c.solution!, mode)`
-    in `_solvedCard`, `lib/screens/case_screen.dart`) instead of asking the session
-    for the solved line; (b) a person's card decides by itself whether it shows their
-    looks (`_personCard`: no looks for a silent piece unless the find is named, as
-    the mouse and the kitten). Both are game decisions in the view, against "the
-    engine decides, the view draws": candidates to move into `CaseSession` or the
-    wording, with a test each, when the screen is next changed. **(owner)** to agree,
-    then **(agent)**.
 161. [ ] Apply the counter and shelf review of 2026-12-01 to the sixteen waiting places
     (shelf out of office Print Room, police Detectives, flats Flat 1/2, paris and london
     Bookshop, india Tailor, ski Rental Hut, frozenlake Boat House) when they join the
@@ -725,6 +715,37 @@ subagents in parallel.
     case?" (No / Yes). Keep it for later, or drop it from every language? (c) **(owner)**
     The new English to approve: "This case is not in a printed book.", "Quit the current
     case?", "Yes", "No".
+
+## 18. The architecture pass (stage 5, 2026-12-13; docs/process/ArchitectureReview_2026-12-13.md)
+
+The proposals of the review not done that night, ranked there (P1 to P11; P12 is item 68).
+
+345. [ ] **(owner, with the agent)** Time the start on the phone (store, art, first frame)
+    after the art's batched loading of 2026-12-13; tune `Art.loadBatch`, `firstFrameWait`
+    and `HomeScreen.artWait` from it (P1).
+346. [ ] Split `_paintAll` (`lib/widgets/case_grid.dart`, 469 lines) into its layers, each a
+    function of `GridGeometry` (P2). **(agent)**
+347. [ ] Split the case screen's state (77 fields, 46 `setState`): the hint walk and the extras
+    into controllers like `BoardKeeper`; `_page` (412 lines) into parts. The file is at the
+    2000-line cap (P3). **(agent)**
+348. [ ] The glossary's pictures (`_PicturePainter`, `term_picture.dart`) ask `GridGeometry`
+    instead of their own `_edge`/`_bare`/`_gap`; the pictures move by a pixel or two (P4).
+    **(agent)**, then the owner's eye.
+349. [ ] **(owner)** Install by ABI: `flutter build apk --split-per-abi` (or
+    `--target-platform android-arm64`) is about 31 MB against the universal 96 MB; the Play
+    bundle already delivers one ABI (P5).
+350. [ ] **(owner)** The packs as a compressed asset instead of Dart strings (3 to 4 MB per
+    ABI), with a test parsing every case; changes the rule of Architecture.md section 4 (P6).
+351. [ ] Decode a place's drawings when a case of it opens instead of all 2,231 at start
+    (about 74 MB resident) (P7). **(agent)**, large.
+352. [ ] `tool/pixellab/install_art.py` reads the flat and floating kinds from
+    `lib/widgets/board_life.dart` instead of its own `FLAT` (P8). **(agent)**
+353. [ ] One helper for the four static stores' "write, and drop a failure" (`Progress`,
+    `ListFilters`, `Recent`, `SavedBoards`) (P9). **(agent)**
+354. [ ] Rewrite the fourteen test files whose cases say `victim`, then drop the old keyword
+    from `case_text.dart` (P10). **(agent)**
+355. [ ] A whole-run limit for a case made on request below Very hard, measured on a phone
+    first (P11). **(agent)**
 
 ## Parked (do not start without an owner ruling)
 
@@ -1622,16 +1643,6 @@ in docs/History.md). Every item named here says what is left.
 
 ## The night check of 2026-12-12 (a subagent's read of 5339613..dc41bfa)
 
-- Station boards: the street lamp (two squares tall) rises into car shells (hard-007,
-  huge-052); a lamp hidden under a bin or head (huge-052); lamp heads and the Ticket Hall
-  plant poke into the column numbers (easy-127); the "Engine" label covers the nose; no
-  rails under the cars; the train seat reads as a standing figure (hard-007 R4C4); noses
-  facing a building wall. Owner to rule on the noses (docs/Art.md 12.74).
-- Stale train docs: docs/Levels.md:368, GEN-089.md:8, GEN-057.md:22, the sway rows in
-  ArtStyle.md and BoardLife.md, comments in christmas.dart and gen_campaign.dart.
-- TODO.md: the "Done 2026-12-11 (the board's part)" block is in twice, and the text after
-  the second copy has lost its first lines (since b94b51b).
-- Core coverage 99.03%: gen_render.dart has 2 of 19 lines tested.
 - About 33 old agent worktrees in .claude/worktrees (C: is nearly full): delete with the
   owner's word.
 - Owner 2026-12-12 morning: "yes, fix the board problems and delete the old worktrees.
@@ -2119,14 +2130,16 @@ in docs/History.md). Every item named here says what is left.
     raft, the boat, the coffee bars and shop counters (Behind), the audit's bank teller
     counters, long benches, snow piles, lying snow banks and toy counter, the desks'
     front-view screen. docs/Art.md 16; pictures in output/scratch/more67/. To see on the phone.
-- Owner 2026-12-12, 23:38 (input/bird_hover.png, a farm case): "Bird seems to hover above that
-  bush": a critter stood at the foot of the square just above a hedge.
-  - [x] **Done 2026-12-13, night (worktree agent):** a critter never stands on an object's
-    square nor on the square just above any object (`critterRoom`, the snails too), nor on a
-    person (as before, at draw time); the perched ones keep their crowns, flowers and ice
-    holes. Walkers, leapers and the snail have a soft shadow underfoot, a sitting flier a
-    faint one (`critterShadow`). `test/widgets/critters_test.dart`; docs/features/BoardLife.md
-    14; docs/Art.md 16. To see on the phone.
+  - [x] **Done 2026-12-12 (worktree agent), the owner's answers on the wording:** the English
+    prepositions, "Parcels Office", the object "stairs" (the id stays "steps"), en-US
+    "cafeteria counter", "People can be on it." in every language, "Statement:", "Column 4
+    downstairs" (and the Romanian grids with no "grila"), the joined Christmas rule (and the
+    German lists), no "N characters" in the case list (APP-UX-017), "In / on / at" in every
+    language, and the proposed fixes of es, ro, de, it, fr and pt-PT. ChatGPT and Gemini
+    agreed on de "am Teich / am See" and pt-PT "no Cais 2" (applied), not on pl "pan / pani"
+    (kept). Not applied: es "1 persona más" and ro "nicio altă pisică" (each would change what
+    the statement says). `test/lang/audit_answers_test.dart`; docs/features/Translation.md,
+    "The owner's answers on the gameplay audit".
 - Owner 2026-12-12 (input/8-11.jpeg), with the answers to the multiple choice:
   - 8: "Cats don't go in the water" covers the water floors AND every object that holds water
     (trough, bathtub, tide pool, fountain, aquarium if any): a "holds water" flag on the kind, a card
@@ -2142,6 +2155,24 @@ in docs/History.md). Every item named here says what is left.
     board shows (rows and columns taken, the player's own crosses; never the statements), the game
     moves to that person next.
   - "install it on my phone when ready".
+  - [x] **Done 2026-12-12 (worktree agent), 9, 10, 11:** decor hills (sand with beach grass on
+    the beach's Hills and the desert's High Dunes, snow on the Sledge Hill; 1 x 1, 2 across, 2
+    down, a few variants each) spread over a hills area's free squares from the case id, drawn
+    on the floor before objects and heads (`board_decor.dart`); the dune object redrawn
+    without its cactus (kept as the clue object, taller and golden); the bicycle a tenth of a
+    square up (`kindLift`); the rowing boat redrawn with its oars inside, one row of two
+    squares. `test/widgets/decor_hills_test.dart`; docs/ArtStyle.md 22, docs/Art.md 13,
+    DoneLog; pictures in output/scratch/more61/. To see on the phone.
+  - [x] **Done 2026-12-12 (worktree agent), 8, 10 and the next person:** the water rule covers
+    every object that holds water (`KindSpec.holdsWater`, `waterObjectKinds`; GEN-101): the card
+    line "Cats don't get in: it holds water." in every language, the word "water" lights the
+    water, the ducks in it and the objects that hold water, the bath lines gone; one sitting line
+    "Cats can sit on every object except the planter and the bicycle." (GEN-102; the raft clause
+    of the water line kept); after a placement the person with one square left on the board is
+    selected (APP-GAM-019; from the board alone that is when one square is left, the first
+    waiting). Packs made again: no case changed. docs/process/DoneLog.md; pictures
+    output/scratch/more60/. Not done here: 9 (hills), 11 (rowboat), the bicycle's lift, the
+    phone install.
 - Owner 2026-12-12, on the surroundings mockup (output/scratch/more62/surroundings_city.png): "push
   the surroundings to next version charlie, they are too wide, should be like half a square or
   something". Surroundings: release charlie (not bravo); the band about half a square wide.
@@ -2175,7 +2206,7 @@ in docs/History.md). Every item named here says what is left.
     square in the board's order, behind a switch that keeps the old look; tests; pictures of
     every place in the three modes in output/scratch/more68/; docs (Borders.md out of drafts,
     requirements, Art.md, DoneLog); a release APK of the branch.
-    Built as asked (docs/Borders.md 0, APP-UX-043, docs/Art.md 18); questions Q5 to Q8 in
+    Built as asked (docs/Borders.md 0, APP-UX-043, docs/Art.md 19); questions Q5 to Q8 in
     docs/Borders.md 8 (side walls thin, faces pale, doors on the outline, the extras not drawn).
 - **Filters and Recent (owner, same night):** "Add a filter in each window of the mode (detective
   mode, cat mode, christmas mode) that shows a filter icon in the same style as the rest of our UI.
@@ -2250,3 +2281,119 @@ in docs/History.md). Every item named here says what is left.
     emulator in English, Romanian and Polish, upright and on its side
     (`output/scratch/more64/`). Waiting: the owner's word on the twelve new English strings
     and the icon; native readers (TODO 142); the phone.
+  - [x] **Done 2026-12-13, night (worktree agent, branch
+    `worktree-agent-abfe8194c1b4d376d`, not merged), stage 4:** docs, requirements, tests and
+    coverage in sync with the code; TODO.md's duplicate block of input/8-11 folded into its
+    entry, the finished entries of 2026-12-12 moved to DONE.md section 19; all five gates
+    green. docs/process/DoneLog.md; coverage in docs/testing/Coverage.md 3a. Dead code found
+    for stage 5 is listed there.
+  - [x] **Done 2026-12-13, night (worktree agent, branch
+    `worktree-agent-ae7cef9f22a45cc30`, not merged), stage 5:** the architecture review
+    (docs/process/ArchitectureReview_2026-12-13.md), the dead code removed, the saved data and
+    assets made defensive with tests, the art loaded sixteen at a time, six unreachable
+    drawings and `cupertino_icons` dropped; the proposals not done are items 345 to 355.
+- Owner 2026-12-13 morning: "opening a map should push it to the last played queue": a case enters Recent when it is opened (not only after a piece is placed; APP-UX-042 changes).
+- Owner 2026-12-13 morning, findings on the phone build (main 2973a4a1):
+  - "Square tiles in the square are hard to tell apart from the grid lines. Should regenerate that
+    into something that can be told apart easier. Basic asphalt should be ok": the Square's paving
+    (and any floor of big square tiles, R5) redrawn as plain asphalt-like ground.
+  - "Bird lands on top of square not on top of object itself. Should define bird landing point
+    coordinates on objects. An object can have several bird landing points, for example a tree can
+    allow bird to land in it in several places": per-kind perch points (art pixel coordinates,
+    several per kind) where perching critters land.
+  - "The tall objects on the top row shouldn't be cut at the top of the border": a tall object in
+    row 1 rises above the board's top edge, uncut.
+  - Assumed (questions unanswered): auto-advance kept as built, no more work; resume stays silent,
+    no marker; hills: the line across the decor mounds removed and the clue dune redrawn low and
+    rounded with beach grass. Walls: still on their branch, to ask again.
+- Owner 2026-12-13 morning, answers to the night audit's questions: tall drawings (a bed at a
+  room's top, drawings rising a full square) are drawn as they are, overlapping upward, in row 1
+  over the column numbers (no shrinking, no cap); the book page lists all the book's cases until
+  filtered; matching PixelLab side-on train noses for east/west; the lessons' back arrow enabled
+  with a "Leave the lesson?" prompt (new copy, to propose in every language). Still to ask: Q4 two
+  teapots on one counter, Q6 counter second style, Q7 area tab faint over a head; the walls.
+- Owner 2026-12-13 09:04 (input/morning_corner_beachtop.png, a beach case): "The corner object
+  should be drawn on top of the square from row 2 col 5": the corner sofa/bench (an L over rows 1-2,
+  columns 5-6) is cut where its drawing reaches the empty inner square (row 2, column 5): an L
+  object's drawing is drawn whole, over the floor of that square. "The design at the top with a
+  beach, above the menu icons, is hardly legible. Please regenerate it": the beach's place banner
+  redrawn, legible at the bar's size.
+- Owner 2026-12-13 09:11 (input/morning_surfboard.png): "The surfboard and other floating objects
+  should bob like the boat when on the water. People standing on them should bob too together with
+  the object": every object lying on water (surfboard, raft, canoe, rowboat, pedalo, lilo, buoy,
+  duck house...) bobs as the boats do (BoardLife's bob), and a head on such an object bobs with it,
+  in step; reduce-motion off stops both.
+  - Owner, same morning: "Objects in the water should not bob synchronous": each floating object bobs on its own phase and pace (seeded per object), a person on it in step with that object only.
+- Owner 2026-12-13 09:14 (input/morning_surfboard_nobody.png): "Why people can't be on the
+  surfboard? This doesn't make sense." Ruled (multiple choice): people may be on the surfboard,
+  the air mattress and the swim ring (KindSpec sit: true; Settings.md's "surfboard: no" was the
+  first draft of 2026-11); the beach cases are made again (the books follow the app); on the Sea
+  they bob with the person on them (the bob ruling above). Cats keep their own table (GEN-070).
+- Owner 2026-12-13 09:30 (input/morning_sand.png): "Can we say she was "at the sand", instead of
+  "in the sand"?" Ruled (multiple choice): English "on the Sand", "on the Forecourt", "at the
+  Market" (en-GB and en-US; other languages keep their own preposition unless theirs reads as
+  buried/inside).
+- Owner 2026-12-13 morning: write the art pipeline (docs/ArtPipeline.md: one process with a gate
+  per stage, all lessons learned folded in, a period-accuracy step for History), the checker
+  (tool/pixellab/check_art.py: size, standing width, transparency, leftover background, ground
+  under objects, stray pixels), and prepare it to generate images (History's Castle pilot first,
+  after bravo). The walls build installed on the phone to judge.
+  - [x] **Done 2026-12-13 (agent, Python only):** docs/ArtPipeline.md (eleven stages, a gate
+    each, lessons L1 to L33 with their dates and the owner's words, History's period step);
+    tool/pixellab/check_art.py with test_check_art.py (18 tests), calibrated on sprites/pixellab/raw
+    (1,047 PNGs: 7 hard failures, all known faults) and replaced/; the Castle pilot prepared in
+    docs/drafts/History.md "Art run" (22 kinds, 66 drawings, ~360 generations, ~500 with redraws)
+    and tool/pixellab/prompts_history.json; nothing generated. Open: may the cooking pot stand over
+    embers (only light kinds carry fire)?
+  - Owner 2026-12-13 morning (screenshot input/morning_corner_beachtop.png): "The corner object
+    should be drawn on top of the square from row 2 col 5": an L-shaped object drawn whole over
+    the floor of its inner square. "The design at the top with a beach, above the menu icons, is
+    hardly legible. Please regenerate it": the beach's place top redrawn. On the tall objects:
+    "draw them as they are overlapping the top part on top of the column numbers". The book page
+    lists all the book's cases until a filter is set.
+  - [x] **Done 2026-12-13 (worktree agent), all of the morning findings:** Recent on opening
+    (APP-UX-042); tall drawings whole, in row 1 over the column numbers with room left above the
+    grid, never shrunk or cut inside the board (docs/ArtStyle.md 9); corner objects over their
+    inner square; stone and tile floors plain (asphalt, cream), no big square tiles; perches
+    (`assets/art/perches.json`, docs/features/BoardLife.md 15) with no landing off the board;
+    the dark line off the decor mounds and the dune low and rounded with beach grass; the beach
+    top redrawn; the book page's full list. docs/process/DoneLog.md; pictures in
+    output/scratch/more69/. To see on the phone. Not done: the indoor shade does not reach the
+    part of a drawing that rises above the board (its top reads a little lighter indoors).
+- **Owner 2026-12-13 ~10:20, on the walls build (input/12-17.jpeg), "please help me specify,
+  clarify, implement and test":**
+  - 12: a long press on a window or a door highlights it (as objects and areas are).
+  - 13: horizontal interior walls sit on the edge between rooms, slightly more transparent, only
+    30-40% of a square tall; windows show only their bottom part and a bit of their sides ("I like
+    how windows are represented in 13"); doors as wide as their openings (row 4 col 1's opening is
+    wide); several kinds of doors by room, area, period and mode; "I like how the yard wall is
+    created"; the field's ground spilling onto the pond's tiles must not be darker; the wardrobe
+    at the bottom right faces the wrong way: flip it to stand with its back against the wall.
+  - 14 (train): 2-wide engines ("Please use 2-wide engines"; today 1-wide with the driver's chair
+    behind it); the separator walls between Baggage Room and Platform 1, and Parcels Office and
+    Platform 2 are not visible; the in-train floor not see-through (no tracks under it); the
+    engine room lit as if by two front and two side windows (not drawn); the window at row 1
+    col 4 has no purpose; platforms on asphalt, not cobbles (they read like the grid lines).
+  - The grid separator (a light line between two dark lines): more contrast, the light line a
+    little lighter, the dark lines a little darker.
+  - 15: the path's ground spilling into the lake must be the same shade, not darker; "I like the
+    separator height between evergreens and path, between evergreens and cave, and between cave
+    and lake": that height for interior walls between rooms; walls between inside and outside a
+    bit taller.
+  - 16: "I like this arrangement"; the edges meeting at inner and outer corners (row 3 col 2
+    bottom right, row 4 col 4 bottom left, row 4 col 2 top left, row 5 col 4 top right) should be
+    rounded; the field's grass and the grass at the lake's edge the same shade; small calm waves
+    animated along water edges.
+  - 17: a book icon (the same as the menu's "Book code" icon) at the top left in place of the
+    bookcase at the top right, doing the same thing.
+  - "for the design choices above please draft mockups and show me options to choose from".
+  - Owner's answers on the mockups (output/scratch/more71/): wall heights A: interior walls 30%
+    of a square, centred on the line, 50% opaque; outer walls 45%. Doors B: open = a plain gap,
+    closed = a full-width door, a door kind per place (house panel, shop glass, barn plank, castle
+    arched oak, train sliding, ship hatch...). Corners C: larger rounding (about 20 px) where edges
+    meet, one corner drawing per edge kind rotated/mirrored. Windows A (sill and lower sides, as in
+    13) "but the vertical wall should end where the lateral sides end". Water edges A: a thin foam
+    line that breathes. Book icon: "a new icon, in the exact same place, no circle around it"; the
+    sheet after pressing it revised (it repeats itself): a table "Book": Title (Ruby Detective
+    Sudoku), volume, edition, case, page, app code; a table "App": mode (e.g. Detective),
+    difficulty, case; then "Find out more on our website" and the button.

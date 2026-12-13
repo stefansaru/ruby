@@ -650,10 +650,6 @@ class CaseSession {
     More(:final more, :final fewer) => _placedIn(more) > _placedIn(fewer),
   };
 
-  /// TRANSITION (2026-12-02): the old name of [silentMark]; removed when no
-  /// file outside lib/engine reads it.
-  ClueMark get victimMark => silentMark;
-
   /// How the rule "exactly one person is in the silent piece's area"
   /// stands: like a statement, judged among the people placed (GEN-036):
   /// met while exactly one placed person shares its area, broken once two
@@ -785,10 +781,6 @@ class CaseSession {
   /// The answer of the certified solution: who found the silent
   /// piece.
   int get answer => c.answerIn(c.solution!);
-
-  /// TRANSITION (2026-12-02): the old name of [answer]; removed when no
-  /// file outside lib/engine reads it.
-  int get murderer => answer;
 
   /// A wrong placement if there is one, otherwise the next person the
   /// logic solver can place from here, with the steps that explain it.

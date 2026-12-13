@@ -97,6 +97,30 @@ Files under 100% after the audit:
 Line numbers are those of 2026-12-01 and move with every edit; `dart run
 test/support/coverage_floor.dart --files` gives today's.
 
+## 3a. Before and after the docs sync of stage 4 (2026-12-13)
+
+Measured on the tree of 44f40126 and again after the stage's tests, both by `doctor.ps1`'s
+gate 2. The floor stays at 99% (the core is at 99.10%, not yet 100).
+
+| Folder | % before | % after |
+|---|---:|---:|
+| lib/engine | 99.15 | 99.15 |
+| lib/engine/lang | 99.10 | 99.10 |
+| lib/gen | 99.01 | 99.06 |
+| **core: engine + gen** | 99.09 | 99.10 |
+| lib/screens | 97.46 | 98.28 |
+| lib/services | 97.16 | 97.73 |
+| lib/widgets | 96.68 | 97.08 |
+| **all of lib/** | 98.24 | 98.47 |
+
+What the core still missed was mostly code nothing calls (found 2026-12-13, removed the
+same day by the architecture pass of stage 5, docs/process/ArchitectureReview_2026-12-13.md): the TRANSITION aliases of 2026-12-02 (`isVictim`, `victim`,
+`murdererIn`, `victimMark`, `murderer`, `describeVictim`, `victimLine`, `linkedVictim`;
+`tool/show_case.dart` still reads three of them), `detectiveFindOfId` in `gen_scene.dart`,
+`denied` and `unbold` in `lib/engine/lang/base.dart`; outside the core `BarTitle`
+(`lib/widgets/bar_title.dart`, no case has a title since 2026-12-11). Rare messages of the
+honest check (`gen_check.dart`) and rare hint branches make up the rest.
+
 ## 4. Lines left uncovered, and why
 
 **Platform code (needs a device or a plugin):**
@@ -134,9 +158,8 @@ test/support/coverage_floor.dart --files` gives today's.
   Spanish `{ones:dos}`, the French "du portefeuille" form of a silent piece, the
   Romanian false statement that is a general clue).
 
-**Dead code (not used anywhere; listed, not removed, as production code is not this
-audit's to change):**
-- `ro_story.dart` 21 to 23, `aSuspect`: no caller.
+**Dead code:** none listed since 2026-12-13: the architecture pass of stage 5 removed
+`aSuspect` (`ro_story.dart`) and the rest (docs/process/ArchitectureReview_2026-12-13.md).
 
 **Drawing code that needs drawings that do not exist yet:**
 - `case_grid.dart` 393 to 399: a long object drawn on one square (only a hand-written

@@ -16,75 +16,85 @@ GEN-059).
 **Read [docs/README.md](docs/README.md) first.** It says which doc owns which subject.
 [TODO.md](TODO.md) is the only list of outstanding work.
 
-## State (2026-12-03, after the afternoon and evening round)
+## State (2026-12-13, the night of the bravo plan)
 
-Built and tested (none of the builds after the hint-on-grid round of 2026-12-01 has been
-seen on a phone; the phone holds the build from before the languages; what each day
-changed, down to "lift her off" and "Sleigh bell", is in docs/process/DoneLog.md):
+Built and tested (what each day changed, down to "lift her off" and "Sleigh bell", is in
+docs/process/DoneLog.md; the owner's last looks on the phone were of builds of 2026-12-12,
+and nothing built the night of 2026-12-13 has been seen on a phone; TODO 268 lists what
+waits for his judgement):
 
 - Docs, the rules engine, both solvers, the generator. A full regeneration takes about
   90 s and needs no reseeding (2026-12-03: a count of squares per draw, GEN-067).
 - The case packs, 3600 cases since 2026-12-09 (1800 before): Detective (the ruby story:
   ten lost things, the ruby first), Cats and Christmas, 1200 each in six levels of two
   hundred (the easiest, id `tutorial`, shown as "Very easy"; the last, id `huge`, "Very
-  hard", grids of 10 to 12); plus the fifteen lessons. The 120 frozen cases of each
-  mode's printed book stand among the 200 of their level (GEN-085), and the case bar shows
-  a book icon on them. Every case is one puzzle with only the statements on its
-  cards (GEN-065); "had X in her column" is false on an X (GEN-066); no case has a title
-  since 2026-12-11, only a lesson (GEN-033). All made again on
-  2026-12-03.
-- A playable draft: a main page with three mode doors (APP-UX-017), each with its case
-  list, saved ticks and a "Generate a random case" button under every level tab, and
-  "Generate another" on the last case of a level; the Tutorial tab of fifteen lessons with
-  a walkthrough in a strip under the top bar (docs/features/Tutorial.md); one three-dots
-  menu (`lib/screens/app_menu.dart`: heads or letters, Grid numbers, Sound, Vibration,
-  Language, Glossary, Licences); people as bare heads at 90% of the square (APP-UX-014)
-  or as letters on one neutral disc, a wrong piece with a red corner X (APP-GAM-015); the
-  player's crosses in X mode (a pencil button left of Undo; since 2026-12-04 a long press opens the object's card), drawn as the game's (APP-GAM-017); columns and rows
-  numbered (APP-UX-010, APP-GAM-014); the magnifying glass after five idle seconds and
-  over the find on a solved board (APP-GAM-016); a free hint told on the grid one
-  statement at a time (docs/features/Hints.md); statements as a tick/cross checklist with
-  a lightbulb for one more; the win check; detective, cat and Christmas wording; the
-  glossary (docs/features/Glossary.md); haptics with a "Vibration" switch, on by default
-  (APP-UX-018). Each mode has its own colours, made by recolouring the drawn panels
-  (APP-UX-015); the lists open on Easy, then on the tab last used (APP-UX-017).
-- The art: every object, floor, head, look and find is drawn and cut, the screens are in
-  the game's pixel art with a drawn top per mode on the bars and doors (APP-UX-012,
-  APP-UX-015; a few Material pieces remain, TODO 150). Four fixed fonts (APP-UX-009,
-  docs/Licences.md).
-- Eight languages on the menu through the wording layer (`lib/engine/lang/`,
+  hard", grids of 10 to 12); plus the fifteen lessons. The 120 cases of each mode's
+  printed book stand among the 200 of their level, made with the packs since 2026-12-11
+  (GEN-085, no longer frozen), and the case bar shows a book icon on them. Every case is
+  one puzzle with only the statements on its cards (GEN-065); "had X in her column" is
+  false on an X (GEN-066); no case has a title since 2026-12-11, only a lesson (GEN-033).
+  The Train is a station since 2026-12-12, cars two squares wide (GEN-100); the Vintage
+  places (GEN-095) are out of every pack since 2026-12-12, parked for a History mode;
+  Cats keep out of the water and off every object that holds it (GEN-101) and one line
+  names what a cat cannot sit on (GEN-102). Every pack made again on 2026-12-12.
+- A playable draft: a main page of **five doors** (APP-UX-017): **Recent** first (the last
+  200 cases played in any mode, APP-UX-042), the **three mode doors**, Detective, Cats and
+  Christmas, each with its rules under its drawn door, and the **Book** door last (a
+  printed case opened by its code, APP-UX-035). A mode door opens its case list: six level
+  tabs plus the Tutorial tab, saved ticks, a "Generate a random case" button under every
+  level tab and "Generate another" on the last case of a level, a filter (location and
+  size, "Hide grids" on by default, APP-UX-040; the Book page's own filter, APP-UX-041).
+  A case left half done comes back as it was (APP-GAM-012, since 2026-12-13); after a
+  placement the person with one square left on the board is next (APP-GAM-019). The
+  Tutorial tab of fifteen lessons with a walkthrough in a strip under the top bar
+  (docs/features/Tutorial.md); one three-dots menu (`lib/screens/app_menu.dart`: heads or
+  letters, Grid numbers, Sound, Vibration, Book code, Language, Glossary, Licences,
+  About); people as bare heads at 90% of the square (APP-UX-014) or as letters on one
+  neutral disc, a wrong piece with a red corner X (APP-GAM-015); the player's crosses in X
+  mode (a pencil button left of Undo; a long press opens the object's card), drawn as the
+  game's (APP-GAM-017); columns and rows numbered (APP-UX-010, APP-GAM-014); the
+  magnifying glass after five idle seconds and over the find on a solved board
+  (APP-GAM-016); a free hint told on the grid one statement at a time
+  (docs/features/Hints.md); statements as a tick/cross checklist with a lightbulb for one
+  more; the win check; detective, cat and Christmas wording; the glossary
+  (docs/features/Glossary.md); haptics with a "Vibration" switch, on by default
+  (APP-UX-018). Each mode has its own colours (APP-UX-015); the lists open on Easy, then
+  on the tab last used (APP-UX-017).
+- The art: since 2026-12-12 most drawings are PixelLab's, on a grid of 64 art pixels a
+  square (docs/Art.md 13 to 17, docs/ArtSpecPixelLab.md), DRAFTS awaiting the owner on the
+  phone; a few redrawn by hand on the grid of 32. The board is drawn to the style guide
+  (APP-UX-038, docs/features/BoardLife.md): objects row by row with each wall across drawn
+  among them and the heads last, shadows, reflections, the drawn water and scenes, the
+  critters of each place, weather, decor hills, all still with reduced motion
+  (APP-UX-020); three levels of shade, lamps and windows (APP-UX-037). The screens are in
+  the game's pixel art with a drawn top per mode (APP-UX-012; a few Material pieces
+  remain, TODO 150). Four fixed fonts (APP-UX-009, docs/Licences.md).
+- Ten languages on the menu through the wording layer (`lib/engine/lang/`,
   docs/features/Translation.md): English (UK), the source, and English (US); French,
-  Polish, Portuguese (Brazil and Portugal), Romanian and Spanish are agent drafts that
-  NO native speaker has read (TODO 142). Since 2026-12-07 Italian too, an agent draft
-  read by ChatGPT only (TODO 265).
-- 2026-12-10: the board in three levels of shade, 8% in the open, 20% in the half-open
-  rooms, 32% indoors, with a shadow under every wall under a roof; lamps, the fir tree
-  and the windows lift it to the open air's level inside their room, a street lamp a
-  little (APP-UX-037, `lib/widgets/grid_light.dart`; no night, owner's ruling). Every
-  room indoors has its windows, kept whether or not a clue uses them (GEN-087), the
-  window seat's written into its wall (GEN-080), a lamp in a room with no window where
-  its place lists one (GEN-088); the floor lamp, table lamp and candle await the owner's
-  drawings. Every pack made again that evening.
-- 2026-12-04: "C Deep mode colour" per mode (APP-UX-015); the question-mark app icon; the
-  Tiny font on the coarsest art pixel, drawing crisp (APP-UX-019). Art target 80 px a
-  square; eight sheets pending (TODO 226). Motion (APP-UX-020); a modern Engine in both
-  trains; vibration through the game's own Android channel; hint explanations (GEN-068).
+  German, Italian, Polish, Portuguese (Brazil and Portugal), Romanian and Spanish are
+  agent drafts, cross-read by ChatGPT and Gemini (2026-12-12), that NO native speaker has
+  read (TODO 142).
+- Sound: 31 effects in `assets/sounds/` (made by code, `tool/make_sounds.py`, since
+  2026-12-11), played by flutter_soloud since 2026-12-12, with a "Sound" switch
+  (APP-UX-011, APP-UX-030, docs/Sound.md).
 
 Half built:
 
-- Sound: twenty-seven effects, all 27 files in `assets/sounds/` since 2026-12-03, and a
-  "Sound" switch (APP-UX-011, docs/Sound.md); not yet heard on a phone (TODO 138).
 - Three printable books from the same engine, 120 cases each since 2026-12-09, in all ten
   languages (docs/features/Books.md, `tool/make_book.py`: HTML and CSS printed by headless
-  Chrome since 2026-12-08, no Word); a copyright page since 2026-12-10 (proposed copy); a
-  KDP cover PDF at KDP's size with a guide picture and a settings sheet beside every KDP
-  book since 2026-12-10 (`tool/book_cover.py`, a proposed design); output only and NOT
-  for sale: no final title, the freeze a draft.
+  Chrome since 2026-12-08, no Word); a copyright page (proposed copy); a KDP cover PDF
+  with a guide picture and a settings sheet beside every KDP book (`tool/book_cover.py`, a
+  proposed design); output only and NOT for sale: no final title; the books wait until the
+  app is stable (owner, 2026-12-12).
 - Nine more places written as data and drawn, in no pack until their areas follow the
-  map rules and the owner says when (`lib/data/more_settings.dart`, docs/Settings.md).
+  map rules and the owner says when (`lib/data/more_settings.dart`, docs/Settings.md);
+  the three Vintage places, parked (`lib/data/vintage.dart`).
 
-Not built (no purchase is needed: the game is paid at the store, owner 2026-12-07): notes, the hint ladder beyond the hint on the
-grid, a settings screen, release. (No daily case and no notifications: owner, 2026-12-11.)
+Not built (no purchase is needed: the game is paid at the store, owner 2026-12-07):
+notes, the hint ladder beyond the hint on the grid, a settings screen, a History mode
+(a door asked for by the owner on 2026-12-12, after bravo), the surroundings of the grid
+(release charlie), release beyond the alpha upload. (No daily case and no notifications:
+owner, 2026-12-11.)
 
 The name "Ruby Detective Sudoku" (since 2026-12-02; before it "Detective Sudoku") is a
 working title that will change (TODO 49). Never
@@ -125,7 +135,8 @@ dart run test/support/coverage_floor.dart
 The fifth gate fails when line coverage of `lib/engine` and `lib/gen` together
 (generated packs left out) falls below the floor (99% since 2026-12-01); it reads the
 `coverage/lcov.info` that `flutter test --coverage` writes, so the test gate runs with
-`--coverage` (docs/testing/Coverage.md). CI runs the first four only (TODO 13).
+`--coverage` (docs/testing/Coverage.md). CI runs all five since the night of 2026-12-10
+(TODO 13; the first four only until then).
 `doctor.ps1` / `doctor.sh` run all five. No tolerated red: a failing gate is fixed or
 the change is not committed.
 

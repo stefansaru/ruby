@@ -39,6 +39,7 @@ projects' docs true):
 | [Performance.md](Performance.md) | Measured generator and solver times. |
 | [Art.md](Art.md) | What must be drawn, sheet formats, the art pipeline. |
 | [Borders.md](Borders.md) | The walls, low edges and soft blends on the board instead of the dark area line: the owner's rulings R1 to R6 and Q1 to Q4, the area classes, the connection table, the pieces, the planner and the painter (built 2026-12-13 on branch `bravo-borders`, behind the `drawnBorders` switch). |
+| [ArtPipeline.md](ArtPipeline.md) | The PixelLab art process since 2026-12-13: eleven stages from plan to the phone, a gate each, the automatic checker (`tool/pixellab/check_art.py`), every lesson learned (L1 to L33) and History's period step. |
 | [Sound.md](Sound.md) | The sound effects: the list and the style, the prompts, and how a file gets into the game. |
 | [Licences.md](Licences.md) | What ships with the game that somebody else made: the four fonts and the packages, with their licences. |
 | [architecture/ads/Ads.md](architecture/ads/Ads.md) | Retired 2026-11-25: the game carries no ads. Kept as a pointer. |
@@ -81,5 +82,6 @@ projects' docs true):
 | [process/CommitChecklist.md](process/CommitChecklist.md) | What to run before a commit. |
 | [process/AddingALanguage.md](process/AddingALanguage.md) | The guide for a translator: which files, in what order, how to check, look at and review one language. |
 | [process/DoneLog.md](process/DoneLog.md) | Finished work, by date. |
+| [process/ArchitectureReview_2026-12-13.md](process/ArchitectureReview_2026-12-13.md) | The architecture review and robustness pass of stage 5: layering, sizes, duplicates, dead code, start-up, memory and the APK, what was done, the ranked proposals. |
 | [process/Building.md](process/Building.md) | Building on another computer (the Mac mini): what git holds, the release key. |
 | [History.md](History.md) | Decisions reversed and things no longer true. |

@@ -29,6 +29,7 @@ import '../engine/wording.dart' show Mode;
 import 'board_objects.dart' show shadowInk;
 import 'critters.dart';
 import 'grid_light.dart';
+import 'perches.dart' show landsOn;
 import 'station_paint.dart' show StationPlan;
 
 export 'critters.dart';
@@ -619,8 +620,11 @@ class LifePlan {
       for (final i in group) {
         void add(Critter k, [int? at]) => (byArea[first.area] ??= <LifeSpot>[])
             .add((kind: k, square: at ?? i, area: first.area));
-        if (crownKinds.contains(kind)) add(Critter.sparrow);
-        if (flowerKinds.contains(kind)) {
+        // Only where the object's drawings have perches, once the art is
+        // there (owner, 2026-12-13 morning: "Should define bird landing
+        // point coordinates on objects"; perches.dart).
+        if (landsOn(Critter.sparrow, kind)) add(Critter.sparrow);
+        if (landsOn(Critter.butterfly, kind)) {
           add(Critter.butterfly);
           add(Critter.bee);
         }
@@ -721,15 +725,18 @@ int? _besideOf(
 const double flightTime = 1.2;
 const double flightReach = 30;
 
-/// A creature at [age] seconds into its visit with [left] seconds to go.
-CritterAt critterAt(LifeSpot spot, double age, double left) {
+/// A creature at [age] seconds into its visit with [left] seconds to go;
+/// on an object, landed on [perch] (its foot in art pixels of 32 from its
+/// square's top left; owner, 2026-12-13 morning).
+CritterAt critterAt(LifeSpot spot, double age, double left, [Offset? perch]) {
   final s = spot.square;
   // Arriving and leaving: the flyers come down from above and go off up
   // and to the side, flapping; the snail fades in and out.
   final away = math.max(0.0, math.max(0.6 - age, 0.6 - left)) / 0.6;
   switch (spot.kind) {
     case Critter.sparrow:
-      final x = 16.0 + mix(s, 0x5A) % 9 - 4;
+      final x = perch?.dx ?? 16.0 + mix(s, 0x5A) % 9 - 4;
+      final sit = perch?.dy ?? 4.0;
       final flying = math.max(flightTime - age, flightTime - left);
       if (flying > 0) {
         // Gliding in and slowing to land, or speeding up as it leaves.
@@ -749,7 +756,7 @@ CritterAt critterAt(LifeSpot spot, double age, double left) {
         return _at(
           spot,
           flap,
-          Offset(x + side * off, 4 - off),
+          Offset(x + side * off, sit - off),
           arriving == fromRight,
           1,
         );
@@ -758,14 +765,33 @@ CritterAt critterAt(LifeSpot spot, double age, double left) {
       final local = age % hop;
       if (local < 0.4) {
         const flaps = <int>[1, 2, 1, 2];
-        return _at(spot, flaps[(local / 0.1).floor()], Offset(x, 4), false, 1);
+        return _at(
+          spot,
+          flaps[(local / 0.1).floor()],
+          Offset(x, sit),
+          false,
+          1,
+        );
       }
-      return _at(spot, 0, Offset(x, local < 0.7 ? 3 : 4), false, 1);
+      // On a perch it stays exactly there (owner, 2026-12-13 morning).
+      final up = local < 0.7 && perch == null;
+      return _at(spot, 0, Offset(x, up ? sit - 1 : sit), false, 1);
     case Critter.butterfly:
+      if (perch != null) {
+        // Landed on its flower: there, its wings opening and closing
+        // slowly; in from above and off up.
+        final frame = (age / 0.5).floor() % 2;
+        return _at(spot, frame, perch - Offset(0, away * 24), false, 1);
+      }
       final x = 16 + 5.5 * math.sin(2 * math.pi * age / 4);
       final y = 12 + 3 * math.sin(4 * math.pi * age / 4) - away * 24;
       final frame = (age / 0.12).floor() % 2;
       return _at(spot, frame, Offset(x, y), false, 1);
+    case Critter.bee when perch != null:
+      // On its flower, buzzing; in from above and off up.
+      final tick = (age / 0.09).floor();
+      final right = mix(s, 0xBE).isOdd;
+      return _at(spot, tick % 2, perch - Offset(0, away * 24), right, 1);
     case Critter.bee:
       final side = mix(s, 0xBE).isEven ? -1 : 1;
       final tick = (age / 0.09).floor();
@@ -1080,7 +1106,8 @@ void paintSmoke(Canvas canvas, double? t, int square, Rect box, double cell) {
 /// `assets/art/life/` ([drawing] null: not drawn, not shown), on the board's
 /// art pixel, each at its own size ([Critter.pixel]); never on a square
 /// [blocked] says no to (a head stands there, or a hint's mark): one seen
-/// there before scurries off ([stir], [critterFrames]).
+/// there before scurries off ([stir], [critterFrames]); one on an object on
+/// its perch ([perch]).
 void paintLife(
   Canvas canvas,
   LifePlan plan,
@@ -1090,8 +1117,16 @@ void paintLife(
   double cell,
   bool Function(int square, Critter kind) blocked, [
   CritterStir? stir,
+  PerchFinder? perch,
 ]) {
-  for (final (_, c, image) in critterFrames(plan, t, drawing, blocked, stir)) {
+  for (final (_, c, image) in critterFrames(
+    plan,
+    t,
+    drawing,
+    blocked,
+    stir,
+    perch,
+  )) {
     // Its soft shadow first, under its feet ([critterShadow]): an oval,
     // darker in its inner half.
     final shadow = critterShadow(c, rectOf(c.square), cell, image.width);
