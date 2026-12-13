@@ -2522,3 +2522,12 @@ in docs/History.md). Every item named here says what is left.
     rise of 2 (PixelLab pro flash 64 x 176, the lying bamboo as style; v2 its mirror in a lighter
     green); the lying ones were already upright clumps and stay. Old drafts in `replaced/*_r9`.
     Pictures in output/scratch/more78.
+- Owner 2026-12-13, on walls round 3 (output/scratch/more79/r2): (1) walls sit exactly on the
+  boundary line: the farm wall at row 4 belongs on the line between rows 3 and 4, overlapping row 3
+  a little (centred on the line, rising into the square above), not hanging inside the lower room;
+  (2) the ladybird walks backwards: its walk faces its direction of travel; (3) the engine room's
+  floor opaque, never see-through; (4) the train's walls still look off: "I wanted to see a wall
+  like the one on the bottom of row 5, between rows 4 and 5" (the platform/room separators drawn
+  as that wall); (5) the Lawn/Path and Path/Playground edges look weird: use the old sawtooth edge
+  (as the pond had) for the connection lines between land areas such as lawn/path and
+  path/playground. "please install the latest on my phone".
