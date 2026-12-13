@@ -2742,3 +2742,11 @@ in docs/History.md). Every item named here says what is left.
   - [x] **Done 2026-12-13 (worktree agent, final walls round):** every L kind's drawing matches its squares (`corner_turn_test`, all ways and drawings); the bench's upward Ls were mirrors of its downward drawings, now those turned a quarter, backs outside (`turnedFromSouth`). For the owner: counters and desks opening upwards show their doors outside (a turn lays sinks sideways); kept.
 - Owner 2026-12-13 evening: a solved case reopened shows an empty board, to play again (as now; the tick stays). Wanted: an example of the tall wardrobe over the Kitchen ("thinking to simply regenerate the tall and big objects that are obscuring the things behind"); a walk-through of each minor fault with screenshots, and what the slow first start is.
 - Owner 2026-12-13 evening, on the candidate's faults: fix before bravo: the wall between the Station Café and the Waiting Room; the hint letter labels never cover an area name; the first-time start shows a "Loading…" text while the art loads (new copy, every language; once the art is ready the home page appears). Romanian ă and the seagull's leaving are fine (the seagull's slow head turn kept). The tall objects: the owner ticks Regenerate/Keep on output/scratch/more83/tall_objects.html.
+- Owner 2026-12-13 evening, the tall drawings (output/scratch/more83/tall_objects.html; choices in
+  input/tall_choices.txt): 37 to regenerate lower (rising at most about a quarter square), 15 kept,
+  with notes (lantern pole nicer same height; bank teller counter not so dark; skylight fits the
+  square exactly; two-seat sofa horizontal; cargo pallets without crates; apartment stairs drawn
+  new, today's steps kept for museum/jungle; park bench smaller).
+- Owner, same evening: a sprite pack "sapphire" (C:\Users\stefa\github\sapphire): the good sprites
+  the game does not use (no defect), organised in folders by category and theme with meaningful
+  names, moved out of ruby; recoverable culled images too; maybe sold on itch.io later.
