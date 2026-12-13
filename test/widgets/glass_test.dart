@@ -9,10 +9,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/border_paint.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/piece.dart';
 import 'package:ruby/widgets/ui_art.dart';
-import 'package:ruby/widgets/border_paint.dart';
 
 import '../engine/fixtures.dart';
 

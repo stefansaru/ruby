@@ -14,8 +14,8 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/wording.dart' show Mode;
 import 'package:ruby/widgets/art.dart';
-import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/border_paint.dart';
+import 'package:ruby/widgets/case_grid.dart';
 
 /// The case of input/7.jpeg (Cats book 1, case 8): a green two-seat sofa
 /// at the top of the Living Room (row 4, columns 3 and 4), a round rug in

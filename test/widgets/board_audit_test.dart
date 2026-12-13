@@ -13,9 +13,9 @@ import 'package:ruby/engine/session.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/board_life.dart';
 import 'package:ruby/widgets/board_objects.dart';
+import 'package:ruby/widgets/border_paint.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/piece.dart';
-import 'package:ruby/widgets/border_paint.dart';
 
 const Size _box = Size(360, 360);
 

@@ -14,9 +14,9 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/border_paint.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/term_picture.dart';
-import 'package:ruby/widgets/border_paint.dart';
 
 /// A small case of [setting] with two stools and a window.
 String _case(String setting) =>

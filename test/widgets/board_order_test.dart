@@ -11,9 +11,9 @@ import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/theme/palette.dart';
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/border_paint.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/floor_paint.dart';
-import 'package:ruby/widgets/border_paint.dart';
 
 import '../engine/fixtures.dart';
 
