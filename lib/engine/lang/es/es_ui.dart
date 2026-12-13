@@ -19,6 +19,10 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   @override
   String get appTitle => 'Ruby Detective Sudoku';
 
+  /// Over the main page while the drawings load (owner, 2026-12-13).
+  @override
+  String get loadingArt => 'Cargando…';
+
   @override
   String get christmasTitleBar => 'Casos de Navidad';
 

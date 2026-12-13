@@ -64,6 +64,12 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     chars: 20,
     fit: _twoLines,
   ),
+  'loadingArt': Where(
+    'Main page',
+    'over the whole page on a first start, while the drawings load',
+    chars: 20,
+    fit: _twoLines,
+  ),
   'christmasTitleBar': Where(
     'Not shown at present',
     _notShown,

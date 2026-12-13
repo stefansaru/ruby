@@ -22,14 +22,15 @@ The owner's words above; amethyst's splash as the model (coordinator, 2026-12-04
 - [x] The splash is shown only when its file is in the bundle; without it the main page lands at once (`test/screens/splash_test.dart`)
 - [x] The splash ends once: at the end of the video (within 150 ms of it, or stopped after starting), on a tap, when the video cannot play, or at the eight-second watchdog; the doors land after it (`test/screens/splash_test.dart`)
 - [x] The launch screen is paper-coloured with the icon, in light and dark, on Android 12 and before (`android/app/src/main/res/`; built with `flutter build apk --debug`, 2026-12-04)
+- [x] A first start whose art takes longer than the launch screen's four seconds shows "Loading…" (each language's word, agent drafts but English) on the paper over the main page until the art has loaded or failed, twenty seconds at most (`LoadingCover.most`: a hung load never wedges the start), then the page drawn; a start whose art is ready at once never shows it (owner, 2026-12-13 evening: the page showed plain panels for several seconds on a fresh install; `test/screens/loading_cover_test.dart`)
 - [ ] The video made by the owner (`assets/splash/splash.mp4`; prompt in `output/prompts/splash_prompt.md`)
 - [ ] Judged on a phone by the owner
 
 ## Implementation
-`SplashScreen`, `SplashOverlay`, `splashPlaybackFinished`, `hasSplash` in `lib/screens/splash_screen.dart`; `main`, `holdFirstFrame` and `DetectiveSudokuApp` in `lib/main.dart` (the overlay over every screen, the first frame held for the art); `Art.loading` in `lib/widgets/art.dart`; the main page holds its doors (offstage) and their landing until `ready`, at most `HomeScreen.artWait` for the art (`lib/screens/home_screen.dart`); the launch themes in `android/app/src/main/res/values*/styles.xml`, `drawable*/launch_background.xml`, `drawable/splash_icon.xml`, `values/colors.xml` (`paper`). The package `video_player`, as amethyst.
+`SplashScreen`, `SplashOverlay`, `splashPlaybackFinished`, `hasSplash` in `lib/screens/splash_screen.dart`; `main`, `holdFirstFrame` and `DetectiveSudokuApp` in `lib/main.dart` (the overlay over every screen, the first frame held for the art); `Art.loading` in `lib/widgets/art.dart`; `LoadingCover` in `lib/screens/loading_cover.dart` (under the splash, over every screen; the word `loadingArt`); the main page holds its doors (offstage) and their landing until `ready`, at most `HomeScreen.artWait` for the art (`lib/screens/home_screen.dart`); the launch themes in `android/app/src/main/res/values*/styles.xml`, `drawable*/launch_background.xml`, `drawable/splash_icon.xml`, `values/colors.xml` (`paper`). The package `video_player`, as amethyst.
 
 ## Related Tests
-`test/screens/splash_test.dart`.
+`test/screens/splash_test.dart`, `test/screens/loading_cover_test.dart`.
 
 ## Related Requirements
 - [APP-UX-017](APP-UX-017.md) — Three Doors on the Main Page

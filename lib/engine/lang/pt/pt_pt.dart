@@ -232,6 +232,9 @@ class WordingPtPt extends WordingPtBr {
   String get headsLabel => 'Caras';
 
   @override
+  String get loadingArt => 'A carregar…';
+
+  @override
   String get randomMaking => 'A criar um caso…';
   @override
   String get randomMakingLong => 'A criar um caso… pode demorar alguns minutos';

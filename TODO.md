@@ -2750,3 +2750,11 @@ in docs/History.md). Every item named here says what is left.
 - Owner, same evening: a sprite pack "sapphire" (C:\Users\stefa\github\sapphire): the good sprites
   the game does not use (no defect), organised in folders by category and theme with meaningful
   names, moved out of ruby; recoverable culled images too; maybe sold on itch.io later.
+  - [x] **Done 2026-12-13 (worktree agent), the three fixes:** (1) the station wall: the planner and
+    painter had it; the warm stone did not read on the Waiting Room's planks; a solid wall between
+    two rooms now has the mockup's pale line, darker face and dark foot (`betweenRooms`); every
+    station room pair of the packs walled (test); docs/Borders.md 14. (2) The hint's small letter
+    discs move off any area name tab (`smallMarkSpots`; every square of every pack, test).
+    (3) "Loading…" over the main page while the art loads on a first start (`LoadingCover`; new
+    copy `loadingArt`, English "Loading…", the other languages agent drafts); APP-UX-021.
+    Pictures output/scratch/more84/; APK output/apk/bravo_candidate_2.apk.

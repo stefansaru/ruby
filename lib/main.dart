@@ -8,6 +8,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'engine/wording.dart';
 import 'screens/app_theme.dart';
 import 'screens/home_screen.dart';
+import 'screens/loading_cover.dart';
 import 'screens/splash_screen.dart';
 import 'services/progress.dart';
 import 'services/ready_cases.dart';
@@ -159,11 +160,13 @@ class DetectiveSudokuApp extends StatelessWidget {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: themeFor(lookFor(Progress.mode.value, Art.loaded.value)),
       home: const HomeScreen(),
-      // The splash, when there is one, over every screen (APP-UX-021);
-      // the type of a tablet larger, by its shorter side (owner,
-      // 2026-12-09, R04 b; APP-ACC-002).
-      builder: (context, child) =>
-          TypeScale(child: SplashOverlay(child: child!)),
+      // The splash, when there is one, over every screen (APP-UX-021),
+      // and under it "Loading…" while the drawings load on a first start
+      // (owner, 2026-12-13 evening); the type of a tablet larger, by its
+      // shorter side (owner, 2026-12-09, R04 b; APP-ACC-002).
+      builder: (context, child) => TypeScale(
+        child: SplashOverlay(child: LoadingCover(child: child!)),
+      ),
     ),
   );
 }

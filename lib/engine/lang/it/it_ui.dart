@@ -20,6 +20,10 @@ mixin ItUi on WordingBase, ItNames, ItCommon {
   @override
   String get appTitle => 'Ruby Detective Sudoku';
 
+  /// Over the main page while the drawings load (owner, 2026-12-13).
+  @override
+  String get loadingArt => 'Caricamento…';
+
   @override
   String get christmasTitleBar => 'Casi di Natale';
 

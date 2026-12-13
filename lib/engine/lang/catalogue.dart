@@ -486,6 +486,7 @@ List<Telling> catalogueTellings() => <Telling>[
 Map<String, String Function(Wording)> get screenWords =>
     <String, String Function(Wording)>{
       'appTitle': (Wording w) => w.appTitle,
+      'loadingArt': (Wording w) => w.loadingArt,
       'christmasTitleBar': (Wording w) => w.christmasTitleBar,
       'lessonsLabel': (Wording w) => w.lessonsLabel,
       for (final tier in Tier.values)

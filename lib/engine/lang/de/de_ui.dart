@@ -18,6 +18,10 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   @override
   String get appTitle => 'Ruby Detective Sudoku';
 
+  /// Over the main page while the drawings load (owner, 2026-12-13).
+  @override
+  String get loadingArt => 'Wird geladen…';
+
   @override
   String get christmasTitleBar => 'Weihnachtsfälle';
 

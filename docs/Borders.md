@@ -836,3 +836,18 @@ three modes).
   doors on the outside (towards the viewer, the only side a drawing from the front can show);
   turned, the sinks and drawers lie sideways, so they keep their own drawings.
 
+
+## 14. The candidate's faults: the wall between two station rooms (owner, 2026-12-13 evening, as built)
+
+The owner on the bravo candidate (`output/scratch/more83/a_station.png`, Detective Normal 103):
+"the Station Cafe and the Waiting Room have no wall between them". **Why:** the planner gave
+that edge its wall (a face in the Waiting Room, dressed stone) and the painter drew it, solid, as
+every station wall across; but the warm stone (`stoneTint`) lay on the Waiting Room's planks, of
+its own colour and value, and did not read. Every station room pair of the packs has its wall
+(scanned: train, snowtrain, the Vintage train and wintercity's Station Hall; none skipped).
+**The fix**, as the owner's mockup: a solid wall between two rooms, neither of them a car
+(`betweenRooms`), has a pale line under its cap's dark top (`roomWallLight`, three art pixels),
+its face below the cap a step darker and a dark foot of two pixels; such a wall down the board,
+dark edges and a pale line down its left. Walls against a platform, a car or the board's edge
+are as before. Test: `border_paint_test` (the pale line and the foot on the planks),
+`border_plan_test` (every station room pair walled). Pictures: `output/scratch/more84/`.

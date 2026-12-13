@@ -115,6 +115,10 @@ mixin PlUi on WordingBase, PlNames {
   @override
   String get appTitle => 'Ruby Detective Sudoku';
 
+  /// Over the main page while the drawings load (owner, 2026-12-13).
+  @override
+  String get loadingArt => 'Wczytywanie…';
+
   /// The title of the case list in Christmas mode.
   @override
   String get christmasTitleBar => 'Świąteczne sprawy';
