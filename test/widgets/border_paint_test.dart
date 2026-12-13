@@ -203,9 +203,9 @@ void main() {
   });
 
   testWidgets('APP-UX-043 every wall across sits centred on its line: the '
-      "outer face rises into the square above, the lip reaches into the "
-      "square below (owner, 2026-12-13: \"the wall at row 4 belongs on the "
-      "line between rows 3 and 4, overlapping row 3 a little\")", (
+      'outer face rises into the square above, the lip reaches into the '
+      'square below (owner, 2026-12-13: "the wall at row 4 belongs on the '
+      'line between rows 3 and 4, overlapping row 3 a little")', (
     tester,
   ) async {
     await tester.runAsync(Art.load);
