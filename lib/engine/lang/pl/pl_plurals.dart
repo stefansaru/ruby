@@ -15,6 +15,15 @@ import 'pl_grammar.dart';
 /// krzesłach"). The preposition is the singular's. A mass noun and a noun
 /// said only in the plural keep their singular entry.
 const Map<String, Thing> plPlurals = <String, Thing>{
+  // GEN-103, 2026-12-13 (agent draft, TODO 142).
+  'ski chair': Thing(
+    G.pn,
+    'krzesełka wyciągu',
+    'krzesełek wyciągu',
+    'krzesełka wyciągu',
+    'na',
+    'krzesełkach wyciągu',
+  ),
   'air mattress': Thing(
     G.pn,
     'dmuchane materace',

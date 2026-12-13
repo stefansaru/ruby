@@ -160,6 +160,8 @@ const Map<String, N> brPlurals = <String, N>{
   'shop counter': ('caixas registradoras', 'fp'),
   'skylight': ('claraboias', 'fp'),
   'sledge': ('trenozinhos', 'mp'),
+  'ski chair': ('cadeiras do teleférico', 'fp'),
+  'pylon': ('torres do teleférico', 'fp'),
   'sleigh': ('carruagens de neve', 'fp'),
   'slide': ('escorregadores', 'mp'),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -469,6 +471,9 @@ const Map<String, N> brObjects = <String, N>{
   'planter': ('floreira', 'f'),
   // Drawn as a chair lift (owner, 2026-12-04).
   'ski lift': ('teleférico de cadeiras', 'm'),
+  // The lift of concept C (GEN-103, 2026-12-13; agent draft, TODO 142).
+  'pylon': ('torre do teleférico', 'f'),
+  'ski chair': ('cadeira do teleférico', 'f'),
   'ski rack': ('suporte de esquis', 'm'),
   'steps': ('degraus', 'mp'),
 };
@@ -771,8 +776,8 @@ const Map<String, N> brAreas = <String, N>{
   // 2026-12-07, "Saguão" since 2026-12-06).
   'Station Hall': ('Saguão da Estação', 'm'),
   // Ski slope
-  'Slope': ('Pista', 'f'),
-  'Ski Lift': ('Embarque', 'm'),
+  // The groomed run (GEN-103, 2026-12-13), the Slope's word until then.
+  'Piste': ('Pista', 'f'),
   'Chalet': ('Chalé', 'm'),
   'Rental Hut': ('Cabana de Aluguel', 'f'),
   'Sun Terrace': ('Solário', 'm'),

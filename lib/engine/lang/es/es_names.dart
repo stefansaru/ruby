@@ -189,6 +189,8 @@ const Map<String, EsNoun> esPlurals = <String, EsNoun>{
   'shop counter': EsNoun.fp('cajas registradoras'),
   'skylight': EsNoun.fp('claraboyas'),
   'sledge': EsNoun.mp('trineos pequeños'),
+  'ski chair': EsNoun.fp('sillas del telesilla'),
+  'pylon': EsNoun.fp('torres del telesilla'),
   'sleigh': EsNoun.mp('trineos grandes'),
   'slide': EsNoun.mp('toboganes'),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -498,6 +500,9 @@ const Map<String, EsNoun> esObjects = <String, EsNoun>{
   'clock': EsNoun.m('reloj público'),
   'planter': EsNoun.f('jardinera'),
   'ski lift': EsNoun.m('telesilla'),
+  // The lift of concept C (GEN-103, 2026-12-13; agent draft, TODO 142).
+  'pylon': EsNoun.f('torre del telesilla'),
+  'ski chair': EsNoun.f('silla del telesilla'),
   'ski rack': EsNoun.m('soporte de esquís'),
   'steps': EsNoun.mp('escalones'),
 };
@@ -725,10 +730,11 @@ const Map<String, EsNoun> esAreas = <String, EsNoun>{
   'Shop': EsNoun.f('Tienda'),
   'Shore': EsNoun.f('Orilla'),
   'Skating Rink': EsNoun.f('Pista de patinaje'),
-  'Ski Lift': EsNoun.f('Estación'),
   'Sleeper': EsNoun.m('Coche cama'),
   'Sleigh Shed': EsNoun.m('Cobertizo'),
-  'Slope': EsNoun.f('Pista'),
+  // The ski resort's groomed run (GEN-103, 2026-12-13), the Slope's word
+  // until then.
+  'Piste': EsNoun.f('Pista'),
   'Snack Bar': EsNoun.f('Cantina'),
   'Snowy Lane': EsNoun.f('Calle nevada'),
   'Snowy Park': EsNoun.m('Parque'),

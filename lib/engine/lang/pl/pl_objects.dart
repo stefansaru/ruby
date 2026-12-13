@@ -1102,6 +1102,23 @@ const Map<String, Thing> plObjects = <String, Thing>{
     'na',
     'wyciągu krzesełkowym',
   ),
+  // The lift of concept C (GEN-103, 2026-12-13; agent draft, TODO 142).
+  'pylon': Thing(
+    G.m,
+    'słup wyciągu',
+    'słupa wyciągu',
+    'słup wyciągu',
+    'na',
+    'słupie wyciągu',
+  ),
+  'ski chair': Thing(
+    G.n,
+    'krzesełko wyciągu',
+    'krzesełka wyciągu',
+    'krzesełko wyciągu',
+    'na',
+    'krzesełku wyciągu',
+  ),
   'ski rack': Thing(
     G.m,
     'stojak na narty',

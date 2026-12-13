@@ -35737,6 +35737,102 @@
     2
    ],
    "status": "draft"
+  },
+  "objects/pylon.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 17.1): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
+   "per_square": 64,
+   "rise": 10,
+   "size": [
+    64,
+    74
+   ],
+   "source": "raw/pylon_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/pylon_2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 17.1): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
+   "per_square": 64,
+   "rise": 10,
+   "size": [
+    64,
+    74
+   ],
+   "source": "raw/pylon_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/ski_chair.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 17.1): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/ski_chair_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "objects/ski_chair_2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, cut and laid on the grid of 64 a square by hand on 2026-12-13 for the ski lift of concept C (GEN-103; docs/Art.md 17.1): drawn round what it shows, centred, its foot 2 art pixels above the bottom",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/ski_chair_v2.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "floors/piste.png": {
+   "how": "pixellab64",
+   "note": "PixelLab create_tiles_pro, 2026-12-13, for the ski resort of concept C (GEN-103)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "tiles/piste_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "floors/snowy_asphalt.png": {
+   "how": "pixellab64",
+   "note": "PixelLab create_tiles_pro, 2026-12-13, for the ski resort of concept C (GEN-103)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "tiles/snowy_asphalt_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
   }
  },
  "keep_up_to": 84,

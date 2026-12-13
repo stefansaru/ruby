@@ -35,7 +35,12 @@ void main() {
         expect(at('Canal Side'), 'on the Canal Side');
         expect(at('Boulevard'), 'on the Boulevard');
         expect(at('Avenue'), 'on the Avenue');
-        expect(at('Ski Lift'), 'at the Base Station');
+        // The Base Station is the Car Park since 2026-12-13 (GEN-103).
+        expect(
+          at('Car Park'),
+          l == Language.enGb ? 'in the Car Park' : 'in the Parking Lot',
+        );
+        expect(at('Piste'), 'on the Piste');
         expect(at('Fire Ring'), 'at the Fire Circle');
         expect(at('Forecourt'), 'on the Forecourt');
         expect(at('Sand'), 'on the Sand');

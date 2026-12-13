@@ -17,6 +17,9 @@ import 'pt_names.dart';
 /// 2026-12-07, problem 127; agent draft, TODO 142). Every other object
 /// takes Brazil's ([brPlurals]).
 const Map<String, N> ptPlurals = <String, N>{
+  // GEN-103, 2026-12-13 (agent draft, TODO 142).
+  'ski chair': ('cadeiras da telecadeira', 'fp'),
+  'pylon': ('postes da telecadeira', 'mp'),
   'armchair': ('cadeirões', 'mp'),
   'air mattress': ('colchões de ar', 'mp'),
   'beach grass': ('erva de duna', 'f'),
@@ -144,6 +147,9 @@ const Map<String, N> ptObjects = <String, N>{
   'phone box': ('cabine telefónica', 'f'),
   // Drawn as a chair lift (owner, 2026-12-04).
   'ski lift': ('telecadeira', 'f'),
+  // The lift of concept C (GEN-103, 2026-12-13; agent draft, TODO 142).
+  'pylon': ('poste da telecadeira', 'm'),
+  'ski chair': ('cadeira da telecadeira', 'f'),
   // Brazil's "arbusto de frutinhas" (owner, 2026-12-06 (review
   // walkthrough)): Portugal keeps "bagas".
   'bush': ('arbusto de bagas', 'm'),

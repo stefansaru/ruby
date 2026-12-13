@@ -247,6 +247,8 @@ const Map<String, ItNoun> itPlurals = <String, ItNoun>{
   'shop counter': ItNoun.fp('casse'),
   'skylight': ItNoun.mp('lucernari'),
   'sledge': ItNoun.mp('slittini'),
+  'ski chair': ItNoun.mp('seggiolini'),
+  'pylon': ItNoun.mp('piloni'),
   'sleigh': ItNoun.fp('slitte'),
   'slide': ItNoun.mp('scivoli'),
   // agent draft 2026-12-11 (owner: no vague object names)
@@ -534,6 +536,9 @@ const Map<String, ItNoun> itObjects = <String, ItNoun>{
   'planter': ItNoun.f('fioriera'),
   // Drawn as a chair lift (owner, 2026-12-04).
   'ski lift': ItNoun.f('seggiovia'),
+  // The lift of concept C (GEN-103, 2026-12-13; agent draft, TODO 142).
+  'pylon': ItNoun.m('pilone'),
+  'ski chair': ItNoun.m('seggiolino'),
   'ski rack': ItNoun.f('rastrelliera per sci'),
   'steps': ItNoun.mp('gradini'),
 };
@@ -752,12 +757,12 @@ const Map<String, ItNoun> itAreas = <String, ItNoun>{
   'Shop': ItNoun.m('Negozio'),
   'Shore': ItNoun.f('Riva', prep: 'su'),
   'Skating Rink': ItNoun.f('Pista', prep: 'su'),
-  // English "Base Station"; the chairlift is the object.
-  'Ski Lift': ItNoun.f('Stazione'),
   'Sleeper': ItNoun.m('Vagone letto'),
   // English "Storehouse".
   'Sleigh Shed': ItNoun.m('Magazzino'),
-  'Slope': ItNoun.m('Pendio', prep: 'su'),
+  // The ski resort's groomed run (GEN-103, 2026-12-13), in the Slope's
+  // place.
+  'Piste': ItNoun.f('Pista', prep: 'su'),
   'Snack Bar': ItNoun.m('Chiosco', prep: 'a'),
   'Snowy Lane': ItNoun.m('Vicolo'),
   'Snowy Park': ItNoun.m('Parco'),

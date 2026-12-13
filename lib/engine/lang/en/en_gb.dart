@@ -163,7 +163,6 @@ const Map<String, String> enAreas = <String, String>{
   'Rose Garden': 'Garden',
   'Kiosk Corner': 'Pavement',
   'Pine Forest': 'Woods',
-  'Ski Lift': 'Base Station',
   'Dining Car': 'Restaurant',
   'Luggage Car': 'Baggage Car',
   'Hay Loft': 'Loft',
