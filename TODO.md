@@ -2653,6 +2653,17 @@ in docs/History.md). Every item named here says what is left.
     edges the toothed band of 3 to 8 px again, the water's curves kept. Main merged first (the
     engine's window renumbered GEN-104; the window seat's window drawn in its wall, B-12 B).
     docs/Borders.md 11; pictures output/scratch/more80/r2/.
+- Owner 2026-12-13 (input/zorder_bottom.png): a room's bottom wall, the board's bottom edge too, in
+  front of the objects against it; THE z-order written down (floors; soft edges; back walls;
+  objects row by row; front walls; critters; crosses and highlights; heads on top), a test per
+  pair, an audit of every place; side walls vs an object over the column line not decided: a
+  mockup of A (object over the cap) and B (the wall cutting it).
+  - [x] **Done 2026-12-13 (worktree agent), on `bravo-borders`:** the edge's lip in front
+    (`byLine`), its windows open on the room (no daylight pane); docs/Borders.md 12, ArtStyle 9;
+    `border_paint_test` (the sofa's foot behind the lip, inner and on the edge; checked to fail
+    with the old order); audit in output/scratch/more80/audit (no wall over a head; the tabs over
+    heads and the counter fronts over chins left, earlier rulings); mockup
+    output/scratch/more80/side_walls.png (`sideWallsInFront`, off).
 - Owner 2026-12-13 (round 4): "we can hide the grid numbers on the top and on the right, because the
   top row objects can protrude vertically. The grid can be left where it is today."
   - [x] **Done 2026-12-13 (worktree agent), its own commit on `bravo-borders` (cherry-pickable):**

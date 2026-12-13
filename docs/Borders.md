@@ -761,7 +761,20 @@ and windows' drawings before the heads, the area names' tabs over all (owner, 20
 audit A3), the red X of a wrong piece last (APP-GAM-015).
 
 *Not decided:* a side wall against an object whose drawing reaches over the column line (A the
-object over the cap, as today; B the wall cutting it): `output/scratch/more80/side_walls.png`.
+object over the cap, as today; B the wall cutting it, `sideWallsInFront`, off):
+`output/scratch/more80/side_walls.png` (by `test/widgets/side_walls_mock_test.dart`).
+
+A window in the lip on the board's bottom edge shows what is behind it (the room, the foot of what
+stands against the wall), no longer the pale daylight, which lay over a parked car's wheels once
+the lip came in front.
+
+*The audit* (every place, smallest and largest case, solved: `output/scratch/more80/borders/`,
+`audit/sheet_*.png`): no wall over a head, no object in front of a front wall. Seen and left for the
+owner, as they follow earlier rulings: the area names' tabs over a head where one stands on the
+tab's square (cat-tutorial-011 "Reading Nook", cat-tutorial-003 "Playground", tutorial-007
+"Platform 1", christmas-tutorial-010 "Platform 2"; the tabs over all since 2026-12-03); a counter's
+front over the chin of the head behind it (2026-12-12; the counters lose their standing places
+with the "beside counter" ruling, being done on main).
 
 Tests (`test/widgets/border_paint_test.dart`): floor under soft edge (the shore), back wall under
 object (the sofa over the face behind it), object under front wall (the sofa's foot behind the lip,

@@ -3663,3 +3663,6 @@ drawn in its wall as main ruled, B-12 B; packs made again).
 - Tests: `border_paint_test` (the walls straddle their lines), `critters_test` (every walker faces
   its way), `ink_test`, `tabs_test`. Pictures output/scratch/more80/r2/. APK:
   output/apk/walls_branch_r4.apk.
+- The z-order (owner, input/zorder_bottom.png): the lip on the board's bottom edge in front of its
+  row's objects, its windows open on the room; THE order in docs/Borders.md 12; the audit of every
+  place (output/scratch/more80/audit); the side walls' mockup A/B (output/scratch/more80/side_walls.png).

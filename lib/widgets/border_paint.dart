@@ -37,6 +37,12 @@ import 'grid_geometry.dart';
 /// the old look, and as a fallback; owner, bravo plan, 2026-12-12).
 bool drawnBorders = true;
 
+/// Whether a wall down the board is drawn after the objects of its row,
+/// cutting one whose drawing reaches over the column line (option B of
+/// `output/scratch/more80/side_walls.png`), instead of under them (A, as
+/// built). Not decided (owner, 2026-12-13): off; the mockup turns it on.
+bool sideWallsInFront = false;
+
 /// The art pixels of a square the border pieces are drawn at.
 const int borderArt = 64;
 
@@ -769,7 +775,11 @@ class BorderPainter {
             case WallPart.lip:
               add(fronts, line, (Canvas canvas) => _lip(canvas, e));
             case WallPart.side:
-              add(sides, line, (Canvas canvas) => _side(canvas, e));
+              add(
+                sideWallsInFront ? fronts : sides,
+                sideWallsInFront ? line + 1 : line,
+                (Canvas canvas) => _side(canvas, e),
+              );
           }
         case BorderKind.low:
           add(
@@ -1046,10 +1056,13 @@ class BorderPainter {
     }
     if (window) {
       // Through the window, the ground beyond (below the line); on the
-      // board's edge, the daylight.
+      // board's edge, the daylight over a top wall, and in a bottom wall
+      // nothing: the room and what stands against the wall show through
+      // (since the edge's lip is drawn in front of the objects, 2026-12-13,
+      // a pale pane lay over the wheels of a car parked against it).
       final opening = Rect.fromLTRB(wa, into.top, wb, sillTop);
       if (e.onOutline) {
-        canvas.drawRect(opening, Paint()..color = daylight);
+        if (!giverBelow) canvas.drawRect(opening, Paint()..color = daylight);
       } else {
         canvas
           ..save()
