@@ -2531,3 +2531,4 @@ in docs/History.md). Every item named here says what is left.
   as that wall); (5) the Lawn/Path and Path/Playground edges look weird: use the old sawtooth edge
   (as the pond had) for the connection lines between land areas such as lawn/path and
   path/playground. "please install the latest on my phone".
+- Owner 2026-12-13: "we can hide the grid numbers on the top and on the right, because the top row objects can protrude vertically. The grid can be left where it is today": the column numbers only at the bottom, the row numbers only on the left; the board stays where it is (no layout shift); the 'Grid numbers' menu switch still hides all; APP-UX-010/APP-GAM-014 updated.
