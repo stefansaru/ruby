@@ -2443,3 +2443,7 @@ in docs/History.md). Every item named here says what is left.
   counted is a male, otherwise "pisică/pisici" (owner: "please state accurately if all are males,
   use motani/motan, otherwise pisici/pisica"). Replaces "Își împărțea zona cu exact N" and
   "pisică femelă".
+- Owner 2026-12-13, on the walls build r2: "The light parallelograms look weird, I think we should
+  take them out. There should be walls on the edges of the grid." Ruled: the window sunlight
+  patches removed; a room at the board's edge gets its outer wall there (with its windows and
+  doors), outdoor areas stay open to the edge (multiple choice: rooms only); replaces R6 for rooms.
