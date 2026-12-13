@@ -236,6 +236,29 @@ void main() {
     expect(artPixelOf(40, 2.75, pixelLabArt), 40 / 64);
   });
 
+  testWidgets('APP-UX-038 the board\'s clock tells its seconds only when a new '
+      'frame of its life is due, and does not start twice', (tester) async {
+    final clock = BoardClock(tester, const Duration(milliseconds: 100));
+    var told = 0;
+    clock.addListener(() => told++);
+    expect(clock.running, isFalse);
+    expect(clock.value, 0);
+    clock
+      ..start()
+      ..start();
+    expect(clock.running, isTrue);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 30));
+    await tester.pump(const Duration(milliseconds: 30));
+    final early = told;
+    await tester.pump(const Duration(milliseconds: 60));
+    expect(told, early + 1, reason: 'one frame of 100 ms crossed');
+    expect(clock.value, closeTo(0.12, 0.001));
+    await tester.pump(const Duration(milliseconds: 20));
+    expect(told, early + 1, reason: 'still the same frame');
+    clock.dispose();
+  });
+
   testWidgets('APP-UX-038 the objects are drawn row by row and every head '
       'after them: a tall tree rises into the square above, under the head '
       'that stands there', (tester) async {
