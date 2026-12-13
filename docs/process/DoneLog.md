@@ -3740,3 +3740,22 @@ drawn in its wall as main ruled, B-12 B; packs made again).
   new copy `loadingArt` in every language (English proposed, the rest agent drafts).
 - Tests: `border_paint_test`, `border_plan_test`, `hint_chips_test`, `loading_cover_test`.
   Pictures output/scratch/more84/. APK: output/apk/bravo_candidate_2.apk.
+
+## The tall drawings redrawn low (2026-12-13 evening, worktree agent, round r9)
+
+- The owner's choices (input/tall_choices.txt, output/scratch/more83/tall_objects.html): the 35
+  drawings marked Regenerate redrawn front-on to rise at most about a quarter square (16 art px) so
+  they hide nothing behind them: trunk stacks, mail sacks, wardrobes, pastry case, bunk berth,
+  piano, bookcases, display cases, barrier, fallen tree, ski rack v2, blackboard, larder shelves,
+  coffee bar, toy rack, clothes racks, wrapping table (its frames made again), log piles, two-seat
+  sofa, long sofa, steps, park bench v2, cargo pallets (sacks, no crates), skylight (exactly 128 x
+  64), the bank teller blank (medium oak) and the lantern (its head on a wrought iron post, same
+  height; its old flame frames retired, the view flickers its flame pixels).
+- New apartment stairs (`wide/steps_stairs_*`), chosen by the area: `areaDrawings` in
+  lib/widgets/art.dart, the Stairwell; `Art.long(style:)` falls back to the kind's own drawings.
+  `art_test` checks it.
+- `install_art.py` and `install_dropins.py` take `--only <targets>`; install_dropins pairs each
+  target with the still install_art gives it (the lantern's v2 was being laid as objects/lantern).
+- PixelLab: 3,372 generations at the start, 2,989 at the end (383 spent, Pro Flash at 5 or 6 an
+  image). Old drafts in sprites/pixellab/replaced/*_r9; every new picture has its .md; check_art
+  passes (one warning: steps v2 small). Pictures output/scratch/more85/.
