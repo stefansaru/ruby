@@ -56,11 +56,11 @@ the page cannot fall behind the build. The direct ones (2026-12-01):
 | `shared_preferences` (and its platform packages) | Saved ticks and lessons, heads or letters, grid numbers, sound, vibration, language, the statements shown per case (the mode is not saved; `lib/services/progress.dart`, checked 2026-12-03) | BSD 3-Clause |
 | `package_info_plus` (and its platform packages) | The version and build on the About card (APP-UX-023, 2026-12-05) | BSD 3-Clause |
 | `url_launcher` (and its platform packages) | Opens jini.solutions in the browser from the About card (APP-UX-023, 2026-12-05) | BSD 3-Clause |
-| `cupertino_icons` | Listed by the project template; the game uses no icon from it | MIT |
 | Material Icons (the icon font Flutter bundles, `uses-material-design: true`) | The fallback for the drawn icons of the app bar and the menu (`lib/widgets/ui_art.dart` draws a Material icon where a drawing is missing), and a few icons the pixel screens have not replaced (TODO 150) | Apache 2.0 |
 
 `flutter_test` and `flutter_lints` are used to build and check the game and are not in
-it.
+it. `cupertino_icons`, listed by the project template, was removed on 2026-12-13 (stage 5):
+the game used no icon from it, and its font (116 KB) shipped all the same.
 
 ## What is not third-party
 
