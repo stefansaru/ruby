@@ -38,6 +38,7 @@ projects' docs true):
 | [testing/ClueCensus.md](testing/ClueCensus.md) | How often each family of statement is drawn over the shipped packs, which the generator never draws, and the proposed weights (TODO 5). |
 | [Performance.md](Performance.md) | Measured generator and solver times. |
 | [Art.md](Art.md) | What must be drawn, sheet formats, the art pipeline. |
+| [Borders.md](Borders.md) | The walls, low edges and soft blends on the board instead of the dark area line: the owner's rulings R1 to R6 and Q1 to Q4, the area classes, the connection table, the pieces, the planner and the painter (built 2026-12-13 on branch `bravo-borders`, behind the `drawnBorders` switch). |
 | [Sound.md](Sound.md) | The sound effects: the list and the style, the prompts, and how a file gets into the game. |
 | [Licences.md](Licences.md) | What ships with the game that somebody else made: the four fonts and the packages, with their licences. |
 | [architecture/ads/Ads.md](architecture/ads/Ads.md) | Retired 2026-11-25: the game carries no ads. Kept as a pointer. |

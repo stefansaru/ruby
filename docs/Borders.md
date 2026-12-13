@@ -1,9 +1,12 @@
-# Borders without black lines (DRAFT)
+# Borders without black lines
 
-**Status: draft for the owner, 2026-12-12 (round 2 after the owner's rulings of the same day). Nothing here is built.** It belongs with the PixelLab
-art spec (docs/ArtSpecPixelLab.md, also a draft) and would replace, once approved, the one dark
-line (`boardInk`, 0.09 of a square) that `lib/widgets/case_grid.dart` draws today on every area
-border.
+**Status: the spec, built 2026-12-13 on branch `bravo-borders` (not on main until the owner judges
+it on his phone; owner, bravo plan, 2026-12-12).** Written as a draft on 2026-12-12 (rounds 1 and 2,
+`docs/drafts/` until 2026-12-13), with the owner's rulings built in; section 0 says what was built
+and what differs from the draft. It replaces, while the switch `drawnBorders`
+(`lib/widgets/border_paint.dart`) is on, the one dark line (`boardInk`, 0.09 of a square) that
+`lib/widgets/case_grid.dart` drew on every area border; off, the old look comes back (the tests of
+the old look turn it off). Requirement: APP-UX-043.
 
 *Why:* the owner, 2026-12-12: "let's think of ways to draw borders without using the black lines.
 E.g. for buildings we can use brick, for cabin we can use wood, at the intersection between woods
@@ -54,6 +57,71 @@ Mockups: `output/scratch/more53/borders_A_outdoor.png`, `borders_B_town.png`,
 borders are hand-drawn stand-ins in the intended style, not art). The counts below come from
 `inventory.dart` and `classify.py` in the same folder, over the 3,600 cases of the shipped packs
 (Detective, Cats, Christmas) on 2026-12-12.
+
+## 0. As built (2026-12-13)
+
+*Why this section:* the owner asked for the borders code in bravo (bravo plan, the night of
+2026-12-12), and for the pieces to be fixed first; what follows is how the code reads this spec,
+and where it chose.
+
+**The owner's answers on round 2** (2026-12-12, TODO "Owner's answers on the round-2 border
+options"), built: Q1 grid lines on the floor only, "a thin light line between two thin dark lines"
+(drawn after the floors and the soft edges, before the walls and objects, which break them; none on
+the outline); Q2 windows "b Opening with a sill", with sunlight on the floor inside; Q3 two areas on
+one ground "b Slightly different shade" (the floor multiplied by a warm grey, two colours over the
+neighbours of one ground, so no marker is drawn on the RISK pairs of section 4); Q4 a one-row room
+kept as is, its objects drawn over the wall behind them (the lip in front still covers their foot).
+
+**The pieces** (`assets/art/borders/`, made by `tool/pixellab/fix_borders.py` from the PixelLab drafts
+in `sprites/pixellab/borders/`, which stay as drawn): every low edge cut to at most 16 px (the rows
+most like their neighbour removed; hedges and bush lines halved and laid twice), every column strip
+to at most 16 px wide; the wall faces 34 px under a 5 px cap (the same rows removed from the plain
+wall, its door and its window so their courses line up; the drafts were 34 to 37); the lip 18 px
+(the cap and the face's foot; with a window, the rows down to its sill; with a closed door, its
+foot); the closed door alone as a leaf drawn solid over the see-through face; the jambs of a gap
+from the end piece; the side caps laid out to 8 px (so a party wall splits 4 + 4); posts every
+square on the wood and iron railings; the castle's openings narrowed to slits (6 px, 10 shuttered).
+The edges of every cap and the top of every face and lip are redrawn in the material's darkest step
+(section 1: "Every border is drawn in its own material's darkest step"), so a wall reads without a
+dark line. The corner, T-join and end pieces are not used: where walls meet, the caps overlap (a
+post was the draft's plan, section 5.1). No PixelLab generation was spent (Pillow only).
+
+**The planner** (`lib/widgets/border_plan.dart`, pure Dart; the classes in `lib/data/borders.dart`,
+ported from the draft's classifier): one decision for every edge of a grid (`BorderKind`): `outer`
+on the outline and beside a missing square (nothing drawn, R6), `wall` (a room's face, lip or side
+cap; inside the room against anything but a room, on the line between rooms, the cap split between
+two buildings), `car` (the station draws the cars' shells as before, GEN-100), `low` (a strip on its
+owner's side), `blend` (`fringe`, `shore`, `bank` on the lower or wetter side) and `shade` (one
+ground). Doors and windows come from the case's openings; an open door is a gap, a window seat's own
+window is left to the seat (GEN-080).
+
+**The pairs outdoors, as the code reads section 3** (`outdoorRule`): a deck owns a deck edge (an
+iron railing against a roof or a street; the ship's rail between two decks of different floors); a
+yard a low brick wall (a post-and-rail fence on a farm's soil, a snow fence on snow); ice against a
+street or square rink boards; a square bollards against a street, a quay edge against water, a kerb
+otherwise (sett band between two squares of different floors); a platform a station railing (a quay
+edge at water); a roof a gutter; a forest a bush line (snowy on snow) on its side except at water and
+ice; a street a picket fence on the grass, soil or meadow side, a kerb against a path, a quay edge at
+water; then the soft edges: the shore on the water, the snowy bank on the ice, the trodden edge on a
+snowy path, a fringe on the lower ground otherwise. *Choices for the owner:* the street's kerb and
+the stone footing beside walls (section 3's extras) are not drawn; the quay edge stands on the land
+side, not as a shore on the water's.
+
+**The painter** (`lib/widgets/border_paint.dart`) at 64 art px a square: on the floors the
+same-ground shade and the soft edges (the giver's floor mirrored across the line into a ragged band,
+by code from the two floors, R1; the shore a darkened bank and two lines of foam; the snowy bank a
+blue shadow); the new grid lines; then the walls and low edges with the objects (each with its line
+across the board, as `wallsAcross` already drew the dark line: a face before the objects of its row,
+a lip after the objects above it); the face 62% opaque over the floor of the area behind (R4) with a
+two-pixel shadow at its foot; the sunlight of the windows over the rooms' shade (APP-UX-037); the
+heads last. Doors on the outline (no wall to stand in, R6) and openings on a low edge or a blend keep
+the old door and window drawings; a closed door in a side wall is the old door drawing turned.
+
+**Seen and left** (pictures in `output/scratch/more68/`, the smallest and largest case of every place
+of the three modes, before and after): the walls down the board are thin (8 of 64 px) and can be
+hard to tell on a floor of their own colour (brick on red carpet, stone on a grey platform), and
+the plaster faces are pale; the sunlight is the only mark of a window on the outline (as approved on
+the mockup). See section 8, round 3.
 
 ## 1. The rules every border keeps
 
@@ -485,3 +553,13 @@ Still open from round 1:
 
 Settled: the soft-edge marker (R1: none); water at the board's edge (R6: nothing, the water
 continues, dimmed).
+
+Round 3 (2026-12-13, after the build; on the phone):
+
+- **Q5 Side walls**: keep the 8 px caps, or draw them wider (10 or 12 px) or with a darker edge, where
+  two rooms of one floor colour meet?
+- **Q6 Faces**: 62% see-through as approved, or more solid (75%) for the pale plaster and stone?
+- **Q7 Doors on the outline**: the old door drawing (as built), or a stretch of the room's own wall
+  with the door in it (against R6)?
+- **Q8** The extras of section 3 not drawn (a kerb on the street's side of a wall, stone footing and
+  foam under a wall at the water, a snow drift on the ice): wanted?

@@ -3381,3 +3381,24 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
   lists, the open hint not kept.
 - Tests: `test/engine/saved_board_test.dart`, `test/screens/resume_test.dart`; the magnifier
   test starts its second opening from a fresh store (the case would come back placed).
+
+## The walls and borders on the board (2026-12-13, worktree agent, branch `bravo-borders`)
+
+On the owner's bravo plan (the borders code on its own branch, judged on the phone before it goes
+into main). docs/Borders.md moved out of drafts as the spec, with a section 0 "As built" and round
+3 of questions; APP-UX-043.
+
+- The pieces fixed from the PixelLab drafts by `tool/pixellab/fix_borders.py` into
+  `assets/art/borders/` (docs/Art.md 18).
+- `lib/data/borders.dart`: the area classes of docs/Borders.md 2 and the buildings.
+- `lib/widgets/border_plan.dart`: the planner, one decision for every edge (outer, wall, car, low,
+  blend, shade), the owner side, doors and windows from the case.
+- `lib/widgets/border_paint.dart`: the painter at 64 art px a square, in the board's order (the
+  shade apart and the soft edges on the floors, the new grid lines, the walls and low edges with
+  the objects by line, the sunlight over the rooms' shade, the heads last); `drawnBorders` keeps
+  the old look. `case_grid.dart` asks it; `BoardGround.floorOfSquare` draws a square's floor
+  anywhere (R4, the fringes).
+- Tests: `test/widgets/border_plan_test.dart` (every case of the packs), `border_paint_test.dart`
+  (pixels of two boards), `border_shots_test.dart` (pictures with RUBY_SHOTS); six tests of the old
+  look turn the switch off.
+- Pictures: `output/scratch/more68/`.

@@ -162,6 +162,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-UX-040](app_requirements/ux/APP-UX-040.md) | A Filter on Each Mode's List: Location and Size Inside Each Level Tab, and "Hide Grids" | UX, Lists, Modes, Navigation, Persistence, Copy | 🟡 Built, not judged on a phone |
 | [APP-UX-041](app_requirements/ux/APP-UX-041.md) | A Filter on the Book Page: Book, Edition, Difficulty, Location | UX, Books, Lists, Persistence, Copy | 🟡 Built, not judged on a phone |
 | [APP-UX-042](app_requirements/ux/APP-UX-042.md) | A "Recent" Door First on the Main Page: the Last 200 Cases Played in Any Mode | UX, Main page, Navigation, Progression, Persistence, Copy | 🟡 Built, not judged on a phone |
+| [APP-UX-043](app_requirements/ux/APP-UX-043.md) | Borders Without Black Lines: Walls, Low Edges and Soft Blends by the Two Areas' Kinds | UX, Board, Art, Readability | 🟡 Built, not judged on a phone |
 
 ### App — Purchase
 

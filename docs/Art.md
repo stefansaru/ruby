@@ -5512,3 +5512,25 @@ The emulator audit of main at f11bf34d (`output/audit_2026-12-13/report.md`, pic
   bell, the screen, the papers) is laid once a table; two tills, two bells or two papers on
   one counter are gone, a part with no other top that fits stays bare
   (`test/widgets/kind_tops_once_test.dart`).
+
+## 18. The border pieces in the game (2026-12-13; DRAFTS, branch `bravo-borders`, awaiting the owner on the phone)
+
+The walls, low edges and their doors and windows of docs/Borders.md (APP-UX-043). The PixelLab
+drafts in `sprites/pixellab/borders/` (185, each with its .md; 10 wall materials x 8 pieces, 26 low
+edges x 4) stay as drawn; `tool/pixellab/fix_borders.py` makes the 153 pieces the board lays in
+`assets/art/borders/`, with Pillow only (no generation spent), fixing the faults the owner named on
+2026-12-12 ("strips too tall, castle openings too wide, railings without posts") and the faces of 34
+to 37 px against the rule's 34:
+
+- per material (`brick`, `car`, `castle`, `cave`, `glass`, `house`, `log`, `plank`, `ship`,
+  `stone`): `_face`, `_face_window`, `_face_door` (64 x 39: the 5 px cap and the 34 px face),
+  `_door_leaf` (the closed door alone), `_face_jamb`, `_lip`, `_lip_window`, `_lip_door`,
+  `_lip_jamb` (18 px), `_cap` (8 x 64); the castle's `_face_window_shuttered`;
+- per low edge: `_row` (at most 16 px tall) and `_col` (at most 16 px wide); posts every square on
+  `wood_railing` and `iron_railing`;
+- the edges of every cap and the top of every face and lip in the material's darkest step.
+
+Not used: the drafts' corner, T-join and end pieces (the caps overlap where walls meet). The soft
+edges between grounds are not pieces: the code mirrors the giver's floor (R1). Pictures before and
+after for every place: `output/scratch/more68/` (`sheet.png`, `sheet_<mode>.png`, `pairs/`). Draft
+art until the owner has seen it on the phone; fixing a piece is editing the script, not the PNG.

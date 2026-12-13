@@ -2166,7 +2166,7 @@ in docs/History.md). Every item named here says what is left.
     counter (two tills, two bells), a long thing at a room's top stops under the wall on every
     square once one is kept clear. Eight questions for the owner (multiple choice) in
     `output/audit_2026-12-13/report.md`; docs/Art.md 17, DoneLog. To see on the phone.
-  - [ ] **The walls and borders code (owner, bravo plan; worktree agent, 2026-12-13, branch
+  - [x] **Done 2026-12-13 (worktree agent), on branch `bravo-borders`; to judge on the phone, then merge or not.** The walls and borders code (owner, bravo plan; worktree agent, 2026-12-13, branch
     `bravo-borders`, not merged until the owner judges it on his phone):** the pieces of
     `sprites/pixellab/borders/` fixed (low edges at most 16 px, wall faces 34 px, posts on the
     railings, the castle openings); a pure borders planner (every edge between two areas
@@ -2175,6 +2175,8 @@ in docs/History.md). Every item named here says what is left.
     square in the board's order, behind a switch that keeps the old look; tests; pictures of
     every place in the three modes in output/scratch/more68/; docs (Borders.md out of drafts,
     requirements, Art.md, DoneLog); a release APK of the branch.
+    Built as asked (docs/Borders.md 0, APP-UX-043, docs/Art.md 18); questions Q5 to Q8 in
+    docs/Borders.md 8 (side walls thin, faces pale, doors on the outline, the extras not drawn).
 - **Filters and Recent (owner, same night):** "Add a filter in each window of the mode (detective
   mode, cat mode, christmas mode) that shows a filter icon in the same style as the rest of our UI.
   Please allow filtering by location, difficulty and size. Add a button "Hide grids" that hides
