@@ -570,6 +570,11 @@ lets through as its cards. The main page's first door is "Recent": the last 200 
 place and its find once solved, opening the case in its mode. Two places of one name (the
 detectives' and the cats' farm) are one chip. Seen on the emulator in English, Romanian and
 Polish, upright and on its side (`output/scratch/more64/`); on no phone.
+Since 2026-12-14 (owner): "Generate a random case" makes a case among the filter's places and
+sizes of that level (GEN-105), and Recent's rows are cards as the Book page's, the board picture
+always beside the name (112 px, from the picture cache), with the find once solved or the
+hourglass of a case left half done; random cases are listed and open again from their kept
+text (pictures `output/scratch/more90/`).
 `lib/screens/filter_sheet.dart`, `lib/screens/recent_screen.dart`,
 `lib/services/list_filter.dart`, `lib/services/recent.dart`;
 `test/screens/filters_recent_test.dart`.

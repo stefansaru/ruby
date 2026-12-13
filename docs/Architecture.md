@@ -236,7 +236,7 @@ is the authority):
 | `lib/screens/case_motion.dart` | What moves on the case screen's board, with its sounds: the board drawn in, the celebration, the glass, the board's clock (APP-UX-020, APP-UX-038). |
 | `lib/screens/filter_sheet.dart` | The filter sheet of a list: chips per field, Clear, "Hide grids" (APP-UX-040, APP-UX-041). |
 | `lib/services/list_filter.dart` | A mode's list filter: the places and sizes chosen, kept per mode (APP-UX-040). |
-| `lib/screens/recent_screen.dart` | The Recent door's page: the last 200 cases played in any mode, newest first (APP-UX-042). |
+| `lib/screens/recent_screen.dart` | The Recent door's page: the last 200 cases played in any mode, newest first, each a card as the Book page's with its board picture (APP-UX-042; cards since 2026-12-14). |
 | `lib/services/recent.dart` | One case played, as Recent lists it, and the list kept (APP-UX-042). |
 | `lib/screens/licences_screen.dart` | The game's own licence page with its search (APP-UX-024). |
 | `lib/screens/person_card.dart` | One person's card under the grid and one line of its checklist (out of `case_screen.dart`, 2026-12-04). |

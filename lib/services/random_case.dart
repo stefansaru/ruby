@@ -26,16 +26,26 @@ abstract final class RandomCases {
   /// With [christmas] it is a Christmas case: its own places and cast,
   /// and something lost; with [mode] a case of that mode's door
   /// (GEN-061: a Cats case is in a cat place and named after its find).
+  /// With [places] or [sizes] (the filter of the mode's list) its place
+  /// and grids are drawn among them (`randomConfigFor`, GEN-105).
   static String make(
     Tier tier,
     int seed, {
     int tries = seedsTried,
     bool christmas = false,
     Mode? mode,
+    Set<String> places = const <String>{},
+    Set<String> sizes = const <String>{},
   }) {
     final door = mode ?? (christmas ? Mode.christmas : Mode.detective);
     for (var s = seed; s < seed + tries; s++) {
-      final config = randomConfigFor(door, tier, s);
+      final config = randomConfigFor(
+        door,
+        tier,
+        s,
+        places: places,
+        sizes: sizes,
+      );
       final made = generateCase(config).result;
       if (made == null) continue;
       final text = writeCase(made);
@@ -70,6 +80,22 @@ abstract final class RandomCases {
   static Future<String> Function(Tier tier) catInBackground = (Tier tier) =>
       _start(tier, Mode.cat);
 
+  /// A case of `mode` whose place is one of `places` and whose grids are
+  /// one of `sizes` (the filter of the mode's list; owner, 2026-12-14;
+  /// GEN-105), made off the screen's thread as the others. Replaceable.
+  static Future<String> Function(
+    Tier tier, {
+    required Mode mode,
+    required Set<String> places,
+    required Set<String> sizes,
+  })
+  filteredInBackground = (
+    Tier tier, {
+    required Mode mode,
+    required Set<String> places,
+    required Set<String> sizes,
+  }) => _start(tier, mode, places: places, sizes: sizes);
+
   /// Gives up the case being made: its future ends with a [StateError].
   /// A very hard case can take minutes (every tier has the button since
   /// 2026-12-01), so the wait can be ended. It also ends a case being
@@ -79,7 +105,13 @@ abstract final class RandomCases {
   /// The case being made, if any.
   static _Job? _current;
 
-  static Future<String> _start(Tier tier, Mode mode) async {
+  static Future<String> _start(
+    Tier tier,
+    Mode mode, {
+    Set<String> places = const <String>{},
+    Set<String> sizes = const <String>{},
+  }) async {
+    final wish = (places.toList(), sizes.toList());
     final limit = seedLimit(tier);
     final seed = DateTime.now().microsecondsSinceEpoch & 0x3fffffff;
     final job = _current = _Job();
@@ -88,8 +120,8 @@ abstract final class RandomCases {
       // one, each seed gets an isolate of its own, ended when its time is
       // up.
       return limit == null
-          ? await _run(job, tier, seed, seedsTried, mode: mode)
-          : await _watched(job, tier, seed, limit, mode: mode);
+          ? await _run(job, tier, seed, seedsTried, mode: mode, wish: wish)
+          : await _watched(job, tier, seed, limit, mode: mode, wish: wish);
     } finally {
       if (identical(_current, job)) _current = null;
     }
@@ -102,12 +134,21 @@ abstract final class RandomCases {
     int seed,
     Duration limit, {
     required Mode mode,
+    required _Wish wish,
   }) async {
     for (var s = seed; s < seed + seedsTried; s++) {
       // Given up between two seeds: no next one.
       if (job.cancelled) throw StateError(givenUp);
       try {
-        return await _run(job, tier, s, 1, mode: mode, limit: limit);
+        return await _run(
+          job,
+          tier,
+          s,
+          1,
+          mode: mode,
+          wish: wish,
+          limit: limit,
+        );
       } on StateError catch (e) {
         if (e.message == givenUp) rethrow;
         // Out of time, or no case from this seed: the next one.
@@ -122,6 +163,7 @@ abstract final class RandomCases {
     int seed,
     int tries, {
     required Mode mode,
+    required _Wish wish,
     Duration? limit,
   }) async {
     final done = Completer<String>();
@@ -131,7 +173,7 @@ abstract final class RandomCases {
     job.stop = null;
     final isolate = await Isolate.spawn(
       _job,
-      (port.sendPort, tier.index, seed, tries, mode.index),
+      (port.sendPort, tier.index, seed, tries, mode.index, wish),
       onError: port.sendPort,
       onExit: port.sendPort,
     );
@@ -173,11 +215,22 @@ abstract final class RandomCases {
   /// The message of the error a seed ends with when its time is up.
   static const String outOfTime = 'out of time';
 
-  static void _job((SendPort, int, int, int, int) job) => Isolate.exit(
+  static void _job((SendPort, int, int, int, int, _Wish) job) => Isolate.exit(
     job.$1,
-    make(Tier.values[job.$2], job.$3, tries: job.$4, mode: Mode.values[job.$5]),
+    make(
+      Tier.values[job.$2],
+      job.$3,
+      tries: job.$4,
+      mode: Mode.values[job.$5],
+      places: job.$6.$1.toSet(),
+      sizes: job.$6.$2.toSet(),
+    ),
   );
 }
+
+/// The places and sizes a case is asked for, as lists to cross into the
+/// isolate.
+typedef _Wish = (List<String>, List<String>);
 
 /// One case being made: whether it was given up, and how to end the
 /// isolate working on it now.

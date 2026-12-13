@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../engine/wording.dart';
 import '../services/book_cases.dart';
-import '../services/list_filter.dart';
 import '../services/packs.dart';
 import '../services/progress.dart';
 import '../services/recent.dart';
+import '../services/saved_boards.dart';
 import '../services/sounds.dart';
+import '../theme/faces.dart';
 import '../theme/mode_look.dart';
 import '../widgets/art.dart';
 import '../widgets/case_picture.dart';
@@ -14,8 +15,9 @@ import '../widgets/side_bar.dart';
 import '../widgets/ui_art.dart';
 import 'app_menu.dart';
 import 'app_theme.dart';
+import 'book_screen.dart' show BookScreen;
 import 'case_screen.dart';
-import 'home_screen.dart' show HomeScreen, findRowSize;
+import 'home_screen.dart' show HomeScreen, caseRowEnd;
 
 /// The Recent door's page (owner, 2026-12-12: "a history / last played
 /// mode at the beginning before the detective mode, that shows you a list
@@ -37,7 +39,8 @@ class RecentScreen extends StatelessWidget {
       Progress.solved,
       Progress.bookSolved,
       Recent.cases,
-      ListFilters.hideGrids,
+      SavedBoards.changes,
+      Progress.heads,
       Art.loaded,
     ]),
     builder: (context, _) => Theme(
@@ -75,13 +78,18 @@ class RecentScreen extends StatelessWidget {
                 )
               : ListView.builder(
                   key: const ValueKey<String>('recent-list'),
+                  // As the Book page's cards (APP-UX-035).
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
                   itemCount: rows.length,
                   itemBuilder: (context, i) => Center(
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(
                         maxWidth: HomeScreen.doorWidth,
                       ),
-                      child: rows[i].build(context),
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: rows[i].build(context),
+                      ),
                     ),
                   ),
                 ),
@@ -91,9 +99,10 @@ class RecentScreen extends StatelessWidget {
   }
 }
 
-/// The side of a row's board picture on the Recent page, "Hide grids" off:
-/// within a list tile's leading room.
-const double recentPictureSize = 56;
+/// The side of a row's board picture on the Recent page: the Book page's
+/// map (`BookScreen.mapSize`), whatever "Hide grids" says (owner,
+/// 2026-12-14: the rows as the book page's, with the board picture).
+const double recentPictureSize = BookScreen.mapSize;
 
 /// A row of the Recent page: the case played, found again (in its pack,
 /// by its book code, or from the text a random case keeps).
@@ -175,81 +184,93 @@ class _Row {
         : words.caseLine(null, tier);
   }
 
+  /// A board is kept for it, left half done (APP-GAM-012).
+  bool get started => SavedBoards.has(
+    SavedBoards.keyOf(mode: entry.mode, id: entry.id, book: entry.book),
+  );
+
+  /// The row as the Book page's card (owner, 2026-12-14: "Recent's rows
+  /// look like the book page's rows, with the small board picture";
+  /// APP-UX-042): the board on the left (solved when solved, from the
+  /// picture cache, `CasePicture`), its name in bold over its mode and
+  /// place, and at the end the find once solved or the hourglass of a case
+  /// left half done, as the lists end their rows (APP-UX-025, APP-GAM-012).
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final ink = ModeLook.of(context).ink;
     final mode = entry.mode;
     final header = CasePicture.headerOf(text);
     final isSolved = solved;
-    return ListTile(
-      key: ValueKey<String>('recent-${entry.mode.name}-${entry.id}'),
-      // With "Hide grids" off, the board as the lists show it (APP-UX-040).
-      leading: ListFilters.hideGrids.value
-          ? null
-          : SizedBox.square(
-              dimension: recentPictureSize,
-              child: CasePicture(
-                text: text,
-                mode: mode,
-                solved: isSolved,
-                heads: Progress.heads.value,
+    final end = caseRowEnd(
+      solved: isSolved,
+      find: findFor(entry.id, header.lost, mode),
+      mode: mode,
+      started: started,
+    );
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: ValueKey<String>('recent-${entry.mode.name}-${entry.id}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: () async {
+          Sounds.play(Sfx.button);
+          // The case is played in its own mode: its ticks go there
+          // (APP-UX-017); a book case keeps the doors' mode (APP-UX-035).
+          if (entry.book == null) Progress.setMode(mode);
+          await Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => open()));
+        },
+        child: NineSlice(
+          UiArt.panelCard,
+          extra: const EdgeInsets.fromLTRB(4, 4, 4, 4),
+          fallback: (context, child) => Card(
+            child: Padding(padding: const EdgeInsets.all(8), child: child),
+          ),
+          child: Row(
+            children: <Widget>[
+              SizedBox.square(
+                dimension: recentPictureSize,
+                child: CasePicture(
+                  key: ValueKey<String>('recent-picture-${entry.id}'),
+                  text: text,
+                  mode: mode,
+                  solved: isSolved,
+                  heads: Progress.heads.value,
+                ),
               ),
-            ),
-      title: Text(
-        name,
-        style: theme.textTheme.titleMedium?.copyWith(color: ink),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      name,
+                      key: ValueKey<String>('recent-name-${entry.id}'),
+                      style: boldOf(theme.textTheme.titleMedium)
+                          .copyWith(color: ink),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      words.recentLine(mode, entry.place),
+                      style: theme.textTheme.bodyMedium?.copyWith(color: ink),
+                    ),
+                  ],
+                ),
+              ),
+              if (end != null)
+                Padding(
+                  padding: const EdgeInsets.only(left: 8),
+                  child: KeyedSubtree(
+                    key: ValueKey<String>(
+                      isSolved ? 'recent-solved' : 'recent-started',
+                    ),
+                    child: end,
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
-      subtitle: Text(
-        words.recentLine(mode, entry.place),
-        style: theme.textTheme.bodyMedium?.copyWith(color: ink),
-      ),
-      trailing: isSolved
-          ? _Find(name: findDrawing(findFor(entry.id, header.lost, mode), mode))
-          : null,
-      onTap: () async {
-        Sounds.play(Sfx.button);
-        // The case is played in its own mode: its ticks go there
-        // (APP-UX-017); a book case keeps the doors' mode (APP-UX-035).
-        if (entry.book == null) Progress.setMode(mode);
-        await Navigator.of(context)
-            .push(MaterialPageRoute<void>(builder: (_) => open()));
-      },
     );
   }
-}
-
-/// The find of a solved row, as the lists end a solved row (APP-UX-025).
-class _Find extends StatelessWidget {
-  const _Find({required this.name});
-
-  final String name;
-
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder<Art?>(
-    valueListenable: Art.loaded,
-    builder: (context, art, _) {
-      final image = art?.drawing(name);
-      if (image == null) {
-        return UiIcon(
-          UiArt.markSolved,
-          key: const ValueKey<String>('recent-solved'),
-          fallback: Icons.check_circle,
-          color: Colors.green,
-          size: 32,
-          semanticLabel: words.solvedMark,
-        );
-      }
-      return Semantics(
-        label: words.solvedMark,
-        image: true,
-        child: RawImage(
-          key: const ValueKey<String>('recent-solved'),
-          image: image,
-          width: findRowSize,
-          height: findRowSize,
-          filterQuality: artFilter,
-        ),
-      );
-    },
-  );
 }

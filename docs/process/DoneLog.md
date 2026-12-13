@@ -3824,3 +3824,20 @@ drawn in its wall as main ruled, B-12 B; packs made again).
 - PixelLab: 2,859 generations at the start, 2,819 at the end (4 calls of 16 candidates). Drafts
   and their .md in sprites/pixellab/raw; check_art passes. Before and after boards (easy-031,
   easy-019, christmas-easy-068, christmas-huge-094) in output/scratch/more89/. No pack changes.
+
+## Random cases follow the filter; Recent's rows as the Book page's cards (2026-12-14, worktree agent, more90)
+
+- The owner, 2026-12-14: "Generate a random case" uses the mode's filter. While the filter has
+  places or sizes, the case made on request is drawn among them: its place one of the chosen
+  places that holds the shape, its grids one of the level's own shapes chosen (`randomConfigFor`
+  with `places` and `sizes`, GEN-105); a field that leaves nothing in that level is let go; no
+  filter, the draw of before seed for seed (no pack changes). `ReadyCases` reads the filter: a
+  case made ahead is taken only when it passes; one made now goes to
+  `RandomCases.filteredInBackground`. "Generate another" on a random case follows it too.
+- Random cases were already in Recent with their text; a test now makes one with a filter on, from
+  the level button, and opens it again from Recent as a random case of its level.
+- Recent's rows are cards as the Book page's (APP-UX-042): the board picture at 112 px from the
+  picture cache (solved when solved), whatever "Hide grids" says, the name in bold over mode and
+  place, and the lists' row end (`caseRowEnd`): the find once solved, the hourglass of a case left
+  half done. Picture: output/scratch/more90/recent_1.png.
+

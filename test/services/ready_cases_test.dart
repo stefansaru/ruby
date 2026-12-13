@@ -3,8 +3,11 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/data/cases.dart' show casePacks;
+import 'package:ruby/engine/case_text.dart' show readHeader;
 import 'package:ruby/engine/tier.dart';
 import 'package:ruby/engine/wording.dart' show Mode;
+import 'package:ruby/services/list_filter.dart';
 import 'package:ruby/services/packs.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/random_case.dart';
@@ -189,5 +192,47 @@ void main() {
       ], reason: mode.name);
     }
     Progress.init(MemoryStore());
+  });
+
+  testWidgets('GEN-105 APP-GAM-018 with a filter of places or sizes a case '
+      'made ahead is taken only when it passes, and one made now is asked '
+      'among them', (tester) async {
+    final pack = casePacks['easy']!;
+    final a = pack.first;
+    final placeA = readHeader(a).setting;
+    final b = pack.firstWhere((t) => readHeader(t).setting != placeA);
+    final placeB = readHeader(b).setting;
+    var filter = CaseFilter.none;
+    ReadyCases.filterOf = (_) => filter;
+    final askedAmong = <(Set<String>, Set<String>)>[];
+    ReadyCases.filteredMaker =
+        (
+          Tier tier, {
+          required Mode mode,
+          required Set<String> places,
+          required Set<String> sizes,
+        }) async {
+          askedAmong.add((places, sizes));
+          return b;
+        };
+    ReadyCases.wanted = () => <(Tier, Mode)>[(Tier.easy, Mode.detective)];
+    ReadyCases.start();
+    await tester.pump(const Duration(seconds: 2));
+    fake.asked.single.$3.complete(a);
+    await tester.pump();
+    expect(ReadyCases.isReady(Tier.easy, mode: Mode.detective), isTrue);
+    // Another place chosen: the ready case stays, and the one made now is
+    // asked among the filter's place (its Book field no matter).
+    filter = CaseFilter(places: {placeB}, origin: BookOrigin.printed);
+    expect(ReadyCases.take(Tier.easy, mode: Mode.detective), isNull);
+    expect(ReadyCases.isReady(Tier.easy, mode: Mode.detective), isTrue);
+    expect(await ReadyCases.make(Tier.easy, mode: Mode.detective), b);
+    expect(askedAmong.single.$1, {placeB});
+    expect(askedAmong.single.$2, isEmpty);
+    expect(fake.asked, hasLength(1), reason: 'not the plain maker');
+    // Its own place chosen: taken.
+    filter = CaseFilter(places: {placeA});
+    expect(ReadyCases.take(Tier.easy, mode: Mode.detective), a);
+    ReadyCases.reset();
   });
 }

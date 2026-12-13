@@ -409,8 +409,75 @@ GenConfig randomCatConfig(Tier tier, int seed) {
 }
 
 /// A fresh case of [tier] for the door of [mode] (GEN-037, GEN-061).
-GenConfig randomConfigFor(Mode mode, Tier tier, int seed) => switch (mode) {
-  Mode.detective => randomConfig(tier, seed),
-  Mode.cat => randomCatConfig(tier, seed),
-  Mode.christmas => randomChristmasConfig(tier, seed),
-};
+///
+/// With [places] (setting ids) or [sizes] (the grids as a list row says
+/// them, [shapeName]: "6x6", "4x4 + 4x4") the case is drawn among them
+/// (owner, 2026-12-14: "Generate a random case" follows the filter of the
+/// mode's list; GEN-105): its place one of [places] that can hold the
+/// shape, its shape one of the level's own shapes named in [sizes]. A
+/// field that leaves nothing in this level or this mode (a size another
+/// level has, a place of another mode) is let go, as an empty one is.
+/// Without either, the draw of before, seed for seed.
+GenConfig randomConfigFor(
+  Mode mode,
+  Tier tier,
+  int seed, {
+  Set<String> places = const <String>{},
+  Set<String> sizes = const <String>{},
+}) {
+  if (places.isEmpty && sizes.isEmpty) {
+    return switch (mode) {
+      Mode.detective => randomConfig(tier, seed),
+      Mode.cat => randomCatConfig(tier, seed),
+      Mode.christmas => randomChristmasConfig(tier, seed),
+    };
+  }
+  final rnd = Random(seed);
+  final all = _plan[tier]!;
+  final named = all.where((s) => sizes.contains(shapeName(s.grids))).toList();
+  final shapes = named.isEmpty ? all : named;
+  final modePlaces = switch (mode) {
+    Mode.detective => settings,
+    Mode.cat => catSettings,
+    Mode.christmas => christmasSettings,
+  };
+  bool holds(SettingDef p, _Shape s) =>
+      holdsShape(p, s.grids) &&
+      (mode != Mode.christmas || christmasCastRoom(p) >= _pieces(s.grids) - 1);
+  List<(_Shape, SettingDef)> pairs(Iterable<SettingDef> among) =>
+      <(_Shape, SettingDef)>[
+        for (final s in shapes)
+          for (final p in among)
+            if (holds(p, s)) (s, p),
+      ];
+  var choice = pairs(modePlaces.where((p) => places.contains(p.id)));
+  if (choice.isEmpty) choice = pairs(modePlaces);
+  final (shape, place) = choice[rnd.nextInt(choice.length)];
+  final prefix = switch (mode) {
+    Mode.detective => '',
+    Mode.cat => '$catPack-',
+    Mode.christmas => '$christmasPack-',
+  };
+  return GenConfig(
+    id: '$randomIdPrefix$prefix${tier.name}-$seed',
+    tier: tier,
+    setting: place.id,
+    grids: shape.grids,
+    seed: seed,
+    irregular: shape.irregular,
+    liar: shape.liar,
+    noTouch: shape.noTouch,
+    traits: shape.traits,
+    find: mode == Mode.cat
+        ? catFinds[(seed - 1).abs() % catFinds.length].name
+        : null,
+    lost: mode == Mode.christmas
+        ? lostThings[rnd.nextInt(lostThings.length)]
+        : null,
+  );
+}
+
+/// The grids of a case as a list row and the filter say them: "6x8",
+/// "4x4 + 4x4" (rows by columns; `CaseFilter.sizeOf`).
+String shapeName(List<(int, int)> grids) =>
+    grids.map(((int, int) g) => '${g.$1}x${g.$2}').join(' + ');
