@@ -1385,118 +1385,6 @@
    ],
    "status": "draft"
   },
-  "decor/hills_snow_1x1_1.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "decor/hills_snow_1x1_v1.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_snow_1x1_2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "decor/hills_snow_1x1_v2.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_snow_1x1_3.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "decor/hills_snow_1x1_v3.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_snow_1x2_1.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    128
-   ],
-   "source": "decor/hills_snow_1x2_v1.png",
-   "squares": [
-    1,
-    2
-   ],
-   "status": "draft"
-  },
-  "decor/hills_snow_1x2_2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    128
-   ],
-   "source": "decor/hills_snow_1x2_v2.png",
-   "squares": [
-    1,
-    2
-   ],
-   "status": "draft"
-  },
-  "decor/hills_snow_2x1_1.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "decor/hills_snow_2x1_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_snow_2x1_2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "decor/hills_snow_2x1_v2.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "floors/carpet.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -21157,7 +21045,7 @@
   },
   "wide/bar_counter_v2.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, redrawn 2026-12-13 (owner, disputed_44), laid on the grid of 64 a square with install_art.lay (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [
@@ -34147,7 +34035,7 @@
   },
   "wide/vanity_unit_v1.png": {
    "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "note": "PixelLab, redrawn 2026-12-13 (owner, disputed_44), laid on the grid of 64 a square with install_art.lay (docs/Art.md 13)",
    "per_square": 64,
    "rise": 0,
    "size": [

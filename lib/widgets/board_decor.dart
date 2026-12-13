@@ -17,13 +17,14 @@ import 'grid_geometry.dart';
 /// The areas that get decor hills, by the area's name in the data, with the
 /// ground they are drawn for: low mounds of the beach's own sand with small
 /// beach things on the beach's Hills (the data's "Dunes"), wind-rippled
-/// desert sand on the desert's High Dunes, snow mounds on the Christmas
-/// Sledge Hill (its English name "Slope"). No lake or pond shore has decor:
-/// a shore is no beach (owner, 2026-12-13).
+/// desert sand on the desert's High Dunes. No lake or pond shore has decor:
+/// a shore is no beach (owner, 2026-12-13). The Christmas Sledge Hill (its
+/// English name "Slope") has none since 2026-12-13 (owner: its snow mounds
+/// could read as the "snow pile" kind); its drafts stay in
+/// `sprites/pixellab/decor/hills_snow_*`.
 const Map<String, String> decorHillAreas = <String, String>{
   'Dunes': 'beach',
   'High Dunes': 'desert',
-  'Sledge Hill': 'snow',
 };
 
 /// The floor each ground of decor is drawn for: a beach's and a desert's
@@ -31,7 +32,6 @@ const Map<String, String> decorHillAreas = <String, String>{
 const Map<String, String> decorGroundFloor = <String, String>{
   'beach': 'sand',
   'desert': 'sand',
-  'snow': 'snow',
 };
 
 /// What each decor drawing shows, by its ground and size (across, down),
@@ -90,21 +90,6 @@ const Map<String, Map<(int, int), List<List<String>>>> decorShows =
           <String>['sand mound', 'tumbleweed'],
           <String>['sand mound', 'lizard tracks'],
           <String>['sand mound', 'dry twig'],
-        ],
-      },
-      'snow': <(int, int), List<List<String>>>{
-        (1, 1): <List<String>>[
-          <String>['snow mound'],
-          <String>['snow mound'],
-          <String>['snow mound'],
-        ],
-        (2, 1): <List<String>>[
-          <String>['snow mound'],
-          <String>['snow mound'],
-        ],
-        (1, 2): <List<String>>[
-          <String>['snow mound'],
-          <String>['snow mound'],
         ],
       },
     };

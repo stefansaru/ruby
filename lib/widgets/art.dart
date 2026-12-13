@@ -1061,6 +1061,12 @@ Map<int, int> variantsOf(CaseDef c) {
   for (final group in objectGroups(c.cells, c.grids)) {
     final first = c.cells[group.first];
     final spec = specs[c.areas[first.area].name];
+    // The kinds that face each other in turn show one drawing, it and its
+    // mirror (owner, 2026-12-13, B-19 option B; [facingPairKinds]).
+    if (facingPairKinds.contains(c.kinds[first.kind].name)) {
+      out[group.first] = 0;
+      continue;
+    }
     if (place != null &&
         spec != null &&
         onlyFirstDrawing(c.kinds[first.kind].name, place, spec)) {

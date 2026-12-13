@@ -139,7 +139,8 @@ void main() {
         }
       }
     }
-    expect(places, greaterThanOrEqualTo(3));
+    // The beach and the desert (the Sledge Hill has none since 2026-12-13).
+    expect(places, greaterThanOrEqualTo(2));
     // The desert gets nothing of a beach, the beach nothing of a desert.
     const beachThings = <String>{
       'seashell',

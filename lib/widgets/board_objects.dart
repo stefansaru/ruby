@@ -828,28 +828,38 @@ class BoardObjects {
       );
     }
     // A window seat laid onto its wall (APP-UX-016, owner 2026-12-06):
-    // moved until the couch's back touches the wall line, its window drawn
-    // over the line and past it ("Spill past the wall").
+    // moved until the couch's back touches the wall line. Its own pane is
+    // cut at the wall line's inner edge, and the wall carries the board's
+    // window there, as every other window ([CaseGrid]; owner, 2026-12-13,
+    // on the audit's B-12, `output/scratch/more75/B-12.png` option B: "the
+    // window seat's pane kept inside the wall, drawn like the other
+    // windows"). Until then the pane was drawn over the line and past it
+    // ("Spill past the wall", 2026-12-06; docs/History.md).
     final onWall = windowSeatShift(c, group, long.name, wallShare);
+    var clip = own;
     if (onWall != null) {
       final by = onWall.by * cell;
-      final reach = onWall.reach * cell;
-      final (Offset move, Rect strip) = switch (onWall.wall) {
+      final half = wallShare * cell / 2;
+      final (Offset move, Rect wallBand) = switch (onWall.wall) {
         WindowWall.top => (
           Offset(0, -by),
-          Rect.fromLTRB(box.left, box.top - reach, box.right, box.top),
+          Rect.fromLTRB(box.left, box.top, box.right, box.top + half),
         ),
         WindowWall.left => (
           Offset(-by, 0),
-          Rect.fromLTRB(box.left - reach, box.top, box.left, box.bottom),
+          Rect.fromLTRB(box.left, box.top, box.left + half, box.bottom),
         ),
         WindowWall.right => (
           Offset(by, 0),
-          Rect.fromLTRB(box.right, box.top, box.right + reach, box.bottom),
+          Rect.fromLTRB(box.right - half, box.top, box.right, box.bottom),
         ),
       };
       centre += move;
-      own.addRect(strip);
+      clip = Path.combine(
+        PathOperation.difference,
+        own,
+        Path()..addRect(wallBand),
+      );
     }
     final shown = long.turns.isOdd ? Size(size.height, size.width) : size;
     return ObjectLayout(
@@ -864,7 +874,7 @@ class BoardObjects {
       turns: long.turns,
       flipX: long.flipX,
       flipY: long.flipY,
-      clip: own,
+      clip: clip,
       group: group,
       kind: name,
       tops: blank == null || top == null

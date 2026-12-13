@@ -123,6 +123,12 @@ void main() {
           final b = groupOf[next];
           if (b == null || b.length != 1) continue;
           if (c.cells[next].kind != c.cells[a.first].kind) continue;
+          // The train seats show one drawing, it and its mirror in turn
+          // (owner, 2026-12-13, B-19 option B; `facingPairKinds`): two side
+          // by side in a row face each other, rulings_1213_test.
+          if (facingPairKinds.contains(c.kinds[c.cells[next].kind].name)) {
+            continue;
+          }
           pairs++;
           expect(
             v[a.first],
