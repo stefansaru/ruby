@@ -2327,3 +2327,4 @@ in docs/History.md). Every item named here says what is left.
   of the found icon (solved cases keep the found icon); History: the Castle kitchen's cooking pot
   over a hearth is a light kind that glows. Auto-advance: the owner thought it dropped; explained,
   to rule. Q6 and Q7 left as they are (not chosen).
+  - Auto-advance: dropped (owner, after the explanation): remove APP-GAM-019's code, test and requirement (moved to History.md with the reason: counted from the board alone it almost never changed the selection).
