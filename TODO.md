@@ -2418,3 +2418,11 @@ in docs/History.md). Every item named here says what is left.
     on it"; toy_counter: "should define placement points for additional objects on these
     counters" (tops placement points per counter drawing, like the perch points);
     door_side_log_v1: "i don't understand the problem, please show me a visual on the problem".
+- Owner 2026-12-13, on the options (output/scratch/more76): the stone floor stays plain stone with
+  no joints (D; the square-tile drafts v2/v3 dropped); the log door draft stays unused; counter
+  names keep coming from the kind (its tops match it). The ski resort, concept C: pylons as
+  one-square objects in a line from a Car Park (the Base Station renamed) to the Summit, the cable
+  drawn by code between them; the chairs hang still at their places, slightly bobbing up and down
+  like the trains, a little bigger, and people can be on them ("ski chair", a seat); a new area
+  "Piste" (groomed stripes, orange edge poles) from the Summit down, "on the Piste"; the cases are
+  made again. Ski lift redraw (two squares tall, the cable shown) folded into this.
