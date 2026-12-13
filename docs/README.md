@@ -38,6 +38,7 @@ projects' docs true):
 | [testing/ClueCensus.md](testing/ClueCensus.md) | How often each family of statement is drawn over the shipped packs, which the generator never draws, and the proposed weights (TODO 5). |
 | [Performance.md](Performance.md) | Measured generator and solver times. |
 | [Art.md](Art.md) | What must be drawn, sheet formats, the art pipeline. |
+| [ArtPipeline.md](ArtPipeline.md) | The PixelLab art process since 2026-12-13: eleven stages from plan to the phone, a gate each, the automatic checker (`tool/pixellab/check_art.py`), every lesson learned (L1 to L33) and History's period step. |
 | [Sound.md](Sound.md) | The sound effects: the list and the style, the prompts, and how a file gets into the game. |
 | [Licences.md](Licences.md) | What ships with the game that somebody else made: the four fonts and the packages, with their licences. |
 | [architecture/ads/Ads.md](architecture/ads/Ads.md) | Retired 2026-11-25: the game carries no ads. Kept as a pointer. |

@@ -1,0 +1,1541 @@
+{
+ "about": "History mode, the Castle pilot (England c. 1300): one entry per drawing to make, drafted by the agent on 2026-12-13 from docs/drafts/History.md section 1 (the N, S and R kinds) with the prompt rules of docs/ArtPipeline.md. NOTHING HAS BEEN GENERATED. Same fields as prompts.json, plus mark (N new, S shared with other eras, R redrawn), era_date, emits_light, frames, tool (the PixelLab call proposed) and period_note (the research note behind the drawing; docs/drafts/history_research/medieval.md). The = kinds of the table (bread oven, barrel, well, haystack, trough, log pile, steps, apple tree, hedge, plank bridge) are not here: they are checked by eye for the period first (stage 1 of the pipeline) and added only if they fail.",
+ "fields": {
+  "mark": "N new kind, S shared by two or more History places (named once, drawn per era), R an existing kind redrawn for the era",
+  "period_note": "why the drawing looks as it does at c. 1300, with its source note; the triage checks the result against it (stage 7, period check)",
+  "tool": "the PixelLab call proposed (docs/ArtPipeline.md stage 3)",
+  "frames": "null for a still drawing; else what moves (frames made after the still is approved)",
+  "other fields": "as in tool/pixellab/prompts.json"
+ },
+ "entries": [
+  {
+   "id": "lords_chair_medieval",
+   "group": "object",
+   "kind": "lord's chair",
+   "mark": "N",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Great Hall"
+   ],
+   "floors": [
+    "flagstones"
+   ],
+   "sit": true,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": true,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 64, 16 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/objects/lords_chair",
+    "medieval/objects/lords_chair_2"
+   ],
+   "description": "carved oak chair with a high back and two arms, a red wool cloth canopy on two thin posts above the back, facing the viewer, a plain seat, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "throne, gold, crown, cushion pile, bench, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "the lord alone had a chair with arms and back (V&A, medieval.md 2, 3); a throne is a king's: no gold, no crown",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "banner_medieval",
+   "group": "object",
+   "kind": "banner",
+   "mark": "N",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Great Hall",
+    "castle:Courtyard"
+   ],
+   "floors": [
+    "cobble",
+    "flagstones"
+   ],
+   "sit": false,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": true,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 64, 16 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/objects/banner",
+    "medieval/objects/banner_2"
+   ],
+   "description": "a cloth banner hanging from a crossbar on a wooden pole in a low wooden stand, the cloth split in two colours (blue and yellow) with one simple white flower badge, the cloth hanging straight, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "flag waving in the wind, real coat of arms, lion, text, knight, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "cloth on a pole with a badge, no real arms (History.md 1; medieval.md 3)",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "armour_stand_medieval",
+   "group": "object",
+   "kind": "armour stand",
+   "mark": "N",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Great Hall"
+   ],
+   "floors": [
+    "flagstones"
+   ],
+   "sit": false,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": true,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 64, 16 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/objects/armour_stand",
+    "medieval/objects/armour_stand_2"
+   ],
+   "description": "a wooden T-shaped stand holding a grey chain mail shirt and a mail hood (coif) on its top, empty sleeves, nothing in its hands, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "plate armour, full suit, knight, helmet visor, sword, shield, spear, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "a mail shirt and coif, never a polished plate suit (plate is 15th century, medieval.md 2); weapons may stand, never in use",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "spinning_wheel_medieval",
+   "group": "object",
+   "kind": "spinning wheel",
+   "mark": "N",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Chamber"
+   ],
+   "floors": [
+    "wood"
+   ],
+   "sit": false,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 64, 16 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/objects/spinning_wheel",
+    "medieval/objects/spinning_wheel_2"
+   ],
+   "description": "an early great wheel for spinning: a large spoked wooden wheel on a low bench-like frame with a spindle at one end and a tuft of white wool, seen from the front, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "treadle Saxony wheel, stool, chair, person, cart wheel, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "just possible at c. 1300 (first European picture c. 1280); the hand-turned great wheel, not the later treadle (Saxony) wheel; a distaff and spindle basket is the safer picture (Q23, open)",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "hay_rack_lying_medieval",
+   "group": "object",
+   "kind": "hay rack",
+   "mark": "N",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Stables"
+   ],
+   "floors": [
+    "straw"
+   ],
+   "sit": false,
+   "shape": "two",
+   "orientation": "lying",
+   "canvas": 128,
+   "object_box": "128 wide x up to 96 tall, base on the bottom",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 128, 4 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/hay_rack_h1",
+    "medieval/wide/hay_rack_h2"
+   ],
+   "description": "a long wooden hay rack: a slatted manger on four short legs, loose golden hay heaped in it, two squares long, lying across a row: its long front side facing the viewer, its length running left to right, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "horse, haystack, hay bale, cart, wall, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "hay kept loose in racks and stacks; no hay bale before c. 1850 (medieval.md 2)",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "hay_rack_standing_medieval",
+   "group": "object",
+   "kind": "hay rack",
+   "mark": "N",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Stables"
+   ],
+   "floors": [
+    "straw"
+   ],
+   "sit": false,
+   "shape": "two",
+   "orientation": "standing",
+   "canvas": 128,
+   "object_box": "64 wide x up to 128 tall (the canvas itself 64 x 128)",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_object_pro_flash (64 x 128, n_directions 1, style_image the lying drawing): a square canvas drew 45 standing objects too wide (2026-12-12)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/hay_rack_v1",
+    "medieval/wide/hay_rack_v2"
+   ],
+   "description": "a long wooden hay rack: a slatted manger on four short legs, loose golden hay heaped in it, two squares long, standing down a column: still lying on the floor, its short end facing the viewer at the bottom, its long top face running up the picture, exactly one column (64 px) wide, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "horse, haystack, hay bale, cart, wall, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "hay kept loose in racks and stacks; no hay bale before c. 1850 (medieval.md 2)",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "hearth_lying_medieval",
+   "group": "object",
+   "kind": "hearth",
+   "mark": "S (Vikings)",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Great Hall",
+    "castle:Kitchen"
+   ],
+   "floors": [
+    "flagstones"
+   ],
+   "sit": false,
+   "shape": "two",
+   "orientation": "lying",
+   "canvas": 128,
+   "object_box": "128 wide x up to 96 tall, base on the bottom",
+   "tall": false,
+   "emits_light": true,
+   "frames": "flames, 4-8 frames, the stones still",
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 128, 4 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/hearth_h1",
+    "medieval/wide/hearth_h2"
+   ],
+   "description": "an open central hearth on the floor: a low rectangular kerb of grey stones around glowing embers and burning logs with orange flames, two squares long, lying across a row: its long front side facing the viewer, its length running left to right, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "fireplace, chimney, cooking pot, cauldron, chimney breast, smoke column, stool, crate, cat, luggage, window, lamp, plant, rug, text, letters",
+   "period_note": "the open central hearth of Stokesay's hall, smoke out through the roof (medieval.md 2); replaces the fireplace; a light kind: flames get frames (L10), no still smoke",
+   "notes": [
+    "a light kind: lightKinds and fireKinds; its flames animated like the fireplace",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "hearth_standing_medieval",
+   "group": "object",
+   "kind": "hearth",
+   "mark": "S (Vikings)",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Great Hall",
+    "castle:Kitchen"
+   ],
+   "floors": [
+    "flagstones"
+   ],
+   "sit": false,
+   "shape": "two",
+   "orientation": "standing",
+   "canvas": 128,
+   "object_box": "64 wide x up to 128 tall (the canvas itself 64 x 128)",
+   "tall": false,
+   "emits_light": true,
+   "frames": "flames, 4-8 frames, the stones still",
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_object_pro_flash (64 x 128, n_directions 1, style_image the lying drawing): a square canvas drew 45 standing objects too wide (2026-12-12)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/hearth_v1",
+    "medieval/wide/hearth_v2"
+   ],
+   "description": "an open central hearth on the floor: a low rectangular kerb of grey stones around glowing embers and burning logs with orange flames, two squares long, standing down a column: still lying on the floor, its short end facing the viewer at the bottom, its long top face running up the picture, exactly one column (64 px) wide, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "fireplace, chimney, cooking pot, cauldron, chimney breast, smoke column, stool, crate, cat, luggage, window, lamp, plant, rug, text, letters",
+   "period_note": "the open central hearth of Stokesay's hall, smoke out through the roof (medieval.md 2); replaces the fireplace; a light kind: flames get frames (L10), no still smoke",
+   "notes": [
+    "a light kind: lightKinds and fireKinds; its flames animated like the fireplace",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "chest_medieval",
+   "group": "object",
+   "kind": "chest",
+   "mark": "S (all eras but Victorian, Vintage)",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Chamber",
+    "castle:Tower"
+   ],
+   "floors": [
+    "wood"
+   ],
+   "sit": false,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 64, 16 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/objects/chest",
+    "medieval/objects/chest_2"
+   ],
+   "description": "a low oak chest with a flat closed lid, three dark iron bands across it and an iron hasp at the front, square edges, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "trunk, suitcase, steamer trunk, treasure chest with gold, open lid, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "clothes were kept in chests, not wardrobes (medieval.md 2); named \"chest\", the Vintage steamer trunk stays \"trunk\"",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "loom_lying_medieval",
+   "group": "object",
+   "kind": "loom",
+   "mark": "S (Greece, Vikings)",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Chamber",
+    "castle:Tower"
+   ],
+   "floors": [
+    "wood"
+   ],
+   "sit": false,
+   "shape": "two",
+   "orientation": "lying",
+   "canvas": 128,
+   "object_box": "128 wide x up to 96 tall, base on the bottom",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 128, 4 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/loom_h1",
+    "medieval/wide/loom_h2"
+   ],
+   "description": "a wooden horizontal treadle loom: a long frame with two beams, threads stretched across, a strip of woven red-and-cream cloth on the front beam, two foot treadles below, lying across a row: its long front side facing the viewer, its length running left to right, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "bench, stool, chair, person, spinning wheel, harp, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "a horizontal treadle loom in towns by the 13th century (medieval.md 3, to verify); no bench drawn with it (the bench is its own kind)",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "loom_standing_medieval",
+   "group": "object",
+   "kind": "loom",
+   "mark": "S (Greece, Vikings)",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Chamber",
+    "castle:Tower"
+   ],
+   "floors": [
+    "wood"
+   ],
+   "sit": false,
+   "shape": "two",
+   "orientation": "standing",
+   "canvas": 128,
+   "object_box": "64 wide x up to 128 tall (the canvas itself 64 x 128)",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_object_pro_flash (64 x 128, n_directions 1, style_image the lying drawing): a square canvas drew 45 standing objects too wide (2026-12-12)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/loom_v1",
+    "medieval/wide/loom_v2"
+   ],
+   "description": "a wooden horizontal treadle loom: a long frame with two beams, threads stretched across, a strip of woven red-and-cream cloth on the front beam, two foot treadles below, standing down a column: still lying on the floor, its short end facing the viewer at the bottom, its long top face running up the picture, exactly one column (64 px) wide, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "bench, stool, chair, person, spinning wheel, harp, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "a horizontal treadle loom in towns by the 13th century (medieval.md 3, to verify); no bench drawn with it (the bench is its own kind)",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "cooking_pot_medieval",
+   "group": "object",
+   "kind": "cooking pot",
+   "mark": "S (Vikings)",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Kitchen"
+   ],
+   "floors": [
+    "flagstones"
+   ],
+   "sit": false,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 64, 16 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/objects/cooking_pot",
+    "medieval/objects/cooking_pot_2"
+   ],
+   "description": "a round bronze cooking pot (cauldron) standing on three short legs, two small handles at its rim, empty dark inside, no fire, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "witch cauldron, bubbling green, flames, embers, tripod, ladle, kettle, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "the \"cauldron\" of the inventories, on its own three legs (medieval.md 3); drawn cold: only light kinds carry fire (L2), the hearth beside it gives the warmth",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "horse_medieval",
+   "group": "object",
+   "kind": "horse",
+   "mark": "S (Rome)",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Stables"
+   ],
+   "floors": [
+    "straw"
+   ],
+   "sit": false,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": true,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 64, 16 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/objects/horse",
+    "medieval/objects/horse_2"
+   ],
+   "description": "a calm brown horse standing still, seen from the side, its head to the left, a dark mane and tail, no saddle, no rider, no harness, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "pony cart, rider, saddle, unicorn, rearing, donkey, cow, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "a calm animal, side on (History.md 1); no rider, no tack that reads as war",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "beehive_medieval",
+   "group": "object",
+   "kind": "beehive",
+   "mark": "S (Greece, Monastery)",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Orchard"
+   ],
+   "floors": [
+    "meadow"
+   ],
+   "sit": false,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 64, 16 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/objects/beehive",
+    "medieval/objects/beehive_2"
+   ],
+   "description": "a dome-shaped woven straw bee skep on a small wooden stand, a little entrance hole at the bottom front, no bees, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "box hive, wooden hive with frames, bees, honey pot, basket, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "bees kept in straw skeps (medieval.md 2, to verify); Greece draws a clay tube; no bees in the drawing (the bee is a critter)",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "long_table_lying_medieval",
+   "group": "object",
+   "kind": "long table",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Great Hall"
+   ],
+   "floors": [
+    "flagstones"
+   ],
+   "sit": false,
+   "shape": "two",
+   "orientation": "lying",
+   "canvas": 128,
+   "object_box": "128 wide x up to 96 tall, base on the bottom",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 128, 4 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/long_table_h1",
+    "medieval/wide/long_table_h2"
+   ],
+   "description": "a long medieval trestle table: plain oak boards laid on two trestles, a bare top, two squares long, lying across a row: its long front side facing the viewer, its length running left to right, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "bench, counter, bed, tablecloth with food, carved legs, chairs, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "boards on trestles, put up at meals (V&A, medieval.md 3)",
+   "notes": [
+    "drawn bare (no tops); also saved as <id>_blank: the view lays its tops (table_tops.dart)",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "long_table_standing_medieval",
+   "group": "object",
+   "kind": "long table",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Great Hall"
+   ],
+   "floors": [
+    "flagstones"
+   ],
+   "sit": false,
+   "shape": "two",
+   "orientation": "standing",
+   "canvas": 128,
+   "object_box": "64 wide x up to 128 tall (the canvas itself 64 x 128)",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_object_pro_flash (64 x 128, n_directions 1, style_image the lying drawing): a square canvas drew 45 standing objects too wide (2026-12-12)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/long_table_v1",
+    "medieval/wide/long_table_v2"
+   ],
+   "description": "a long medieval trestle table: plain oak boards laid on two trestles, a bare top, two squares long, standing down a column: still lying on the floor, its short end facing the viewer at the bottom, its long top face running up the picture, exactly one column (64 px) wide, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "bench, counter, bed, tablecloth with food, carved legs, chairs, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "boards on trestles, put up at meals (V&A, medieval.md 3)",
+   "notes": [
+    "drawn bare (no tops); also saved as <id>_blank: the view lays its tops (table_tops.dart)",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "long_bench_lying_medieval",
+   "group": "object",
+   "kind": "long bench",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Great Hall",
+    "castle:Kitchen",
+    "castle:Tower",
+    "castle:Courtyard",
+    "castle:Orchard"
+   ],
+   "floors": [
+    "cobble",
+    "flagstones",
+    "meadow",
+    "wood"
+   ],
+   "sit": true,
+   "shape": "three",
+   "orientation": "lying",
+   "canvas": 192,
+   "object_box": "192 wide x up to 128 tall, base on the bottom",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_object_pro_flash (192 x 128, n_directions 1, style_image the front sheet)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/long_bench_h1",
+    "medieval/wide/long_bench_h2"
+   ],
+   "description": "a long plain wooden bench (a form): one plank seat on four splayed legs, no back, no arms, three squares long, lying across a row: its long front side facing the viewer, its length running left to right, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "park bench, iron arms, back rest, table, cushion, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "armless benches (\"forms\") for most people (V&A, medieval.md 3)",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "long_bench_standing_medieval",
+   "group": "object",
+   "kind": "long bench",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Great Hall",
+    "castle:Kitchen",
+    "castle:Tower",
+    "castle:Courtyard",
+    "castle:Orchard"
+   ],
+   "floors": [
+    "cobble",
+    "flagstones",
+    "meadow",
+    "wood"
+   ],
+   "sit": true,
+   "shape": "three",
+   "orientation": "standing",
+   "canvas": 192,
+   "object_box": "64 wide x up to 192 tall (the canvas itself 64 x 192)",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_object_pro_flash (64 x 192, n_directions 1, style_image the lying drawing): a square canvas drew 45 standing objects too wide (2026-12-12)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/long_bench_v1",
+    "medieval/wide/long_bench_v2"
+   ],
+   "description": "a long plain wooden bench (a form): one plank seat on four splayed legs, no back, no arms, three squares long, standing down a column: still lying on the floor, its short end facing the viewer at the bottom, its long top face running up the picture, exactly one column (64 px) wide, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "park bench, iron arms, back rest, table, cushion, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "armless benches (\"forms\") for most people (V&A, medieval.md 3)",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "bed_lying_medieval",
+   "group": "object",
+   "kind": "bed",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Chamber"
+   ],
+   "floors": [
+    "wood"
+   ],
+   "sit": true,
+   "shape": "two",
+   "orientation": "lying",
+   "canvas": 128,
+   "object_box": "128 wide x up to 96 tall, base on the bottom",
+   "tall": true,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 128, 4 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/bed_h1",
+    "medieval/wide/bed_h2"
+   ],
+   "description": "a low wooden bed with a woollen coverlet in green and a pillow, a cloth canopy (tester) above it hung with red curtains drawn back at the corners, two squares long, lying across a row: its long front side facing the viewer, its length running left to right, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "four-poster with carved posts, modern bed, headboard with buttons, quilt pattern, rug, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "a bed with a cloth canopy and curtains, NEVER a carved four-poster (a 16th-century form: the Great Bed of Ware c. 1590; medieval.md 2)",
+   "notes": [
+    "a tall drawing overlaps the square above, in row 1 over the column numbers (owner, 2026-12-13)",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "bed_standing_medieval",
+   "group": "object",
+   "kind": "bed",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Chamber"
+   ],
+   "floors": [
+    "wood"
+   ],
+   "sit": true,
+   "shape": "two",
+   "orientation": "standing",
+   "canvas": 128,
+   "object_box": "64 wide x up to 128 tall (the canvas itself 64 x 128)",
+   "tall": true,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_object_pro_flash (64 x 128, n_directions 1, style_image the lying drawing): a square canvas drew 45 standing objects too wide (2026-12-12)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/bed_v1",
+    "medieval/wide/bed_v2"
+   ],
+   "description": "a low wooden bed with a woollen coverlet in green and a pillow, a cloth canopy (tester) above it hung with red curtains drawn back at the corners, two squares long, standing down a column: still lying on the floor, its short end facing the viewer at the bottom, its long top face running up the picture, exactly one column (64 px) wide, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "four-poster with carved posts, modern bed, headboard with buttons, quilt pattern, rug, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "a bed with a cloth canopy and curtains, NEVER a carved four-poster (a 16th-century form: the Great Bed of Ware c. 1590; medieval.md 2)",
+   "notes": [
+    "a tall drawing overlaps the square above, in row 1 over the column numbers (owner, 2026-12-13)",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "window_seat_lying_medieval",
+   "group": "object",
+   "kind": "window seat",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Chamber",
+    "castle:Tower"
+   ],
+   "floors": [
+    "wood"
+   ],
+   "sit": true,
+   "shape": "two",
+   "orientation": "lying",
+   "canvas": 128,
+   "object_box": "128 wide x up to 96 tall, base on the bottom",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 128, 4 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/window_seat_h1",
+    "medieval/wide/window_seat_h2"
+   ],
+   "description": "a stone window seat: a deep grey stone sill bench with two plain wool cushions on it, two squares long; the window itself is not drawn, lying across a row: its long front side facing the viewer, its length running left to right, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "window, glass, shutters, curtains, sofa, armchair, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "window seats attested at Goodrich (medieval.md 2); the window is a wall piece (GEN-080), narrow openings with wooden shutters",
+   "notes": [
+    "the window seat is laid onto its wall by the view (install_art.py SKIP_KINDS): check its band before installing",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "window_seat_standing_medieval",
+   "group": "object",
+   "kind": "window seat",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Chamber",
+    "castle:Tower"
+   ],
+   "floors": [
+    "wood"
+   ],
+   "sit": true,
+   "shape": "two",
+   "orientation": "standing",
+   "canvas": 128,
+   "object_box": "64 wide x up to 128 tall (the canvas itself 64 x 128)",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_object_pro_flash (64 x 128, n_directions 1, style_image the lying drawing): a square canvas drew 45 standing objects too wide (2026-12-12)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/window_seat_v1",
+    "medieval/wide/window_seat_v2"
+   ],
+   "description": "a stone window seat: a deep grey stone sill bench with two plain wool cushions on it, two squares long; the window itself is not drawn, standing down a column: still lying on the floor, its short end facing the viewer at the bottom, its long top face running up the picture, exactly one column (64 px) wide, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "window, glass, shutters, curtains, sofa, armchair, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "window seats attested at Goodrich (medieval.md 2); the window is a wall piece (GEN-080), narrow openings with wooden shutters",
+   "notes": [
+    "the window seat is laid onto its wall by the view (install_art.py SKIP_KINDS): check its band before installing",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "wagon_lying_medieval",
+   "group": "object",
+   "kind": "wagon",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Courtyard",
+    "castle:Stables",
+    "castle:Orchard"
+   ],
+   "floors": [
+    "cobble",
+    "meadow",
+    "straw"
+   ],
+   "sit": true,
+   "shape": "two",
+   "orientation": "lying",
+   "canvas": 128,
+   "object_box": "128 wide x up to 96 tall, base on the bottom",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 128, 4 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/wagon_h1",
+    "medieval/wide/wagon_h2"
+   ],
+   "description": "a four-wheeled wooden farm wagon with plank sides and spoked wooden wheels, empty, a short pole at the front, no horse, two squares long, lying across a row: its long front side facing the viewer, its length running left to right, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "carriage, coach, horse, barrels, sacks, crates, hay bale, iron wheels, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "the wagon four-wheeled, the cart two-wheeled (medieval.md 3); empty: barrel and sack are kinds of their own",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "wagon_standing_medieval",
+   "group": "object",
+   "kind": "wagon",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Courtyard",
+    "castle:Stables",
+    "castle:Orchard"
+   ],
+   "floors": [
+    "cobble",
+    "meadow",
+    "straw"
+   ],
+   "sit": true,
+   "shape": "two",
+   "orientation": "standing",
+   "canvas": 128,
+   "object_box": "64 wide x up to 128 tall (the canvas itself 64 x 128)",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_object_pro_flash (64 x 128, n_directions 1, style_image the lying drawing): a square canvas drew 45 standing objects too wide (2026-12-12)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/wagon_v1",
+    "medieval/wide/wagon_v2"
+   ],
+   "description": "a four-wheeled wooden farm wagon with plank sides and spoked wooden wheels, empty, a short pole at the front, no horse, two squares long, standing down a column: still lying on the floor, its short end facing the viewer at the bottom, its long top face running up the picture, exactly one column (64 px) wide, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "carriage, coach, horse, barrels, sacks, crates, hay bale, iron wheels, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "the wagon four-wheeled, the cart two-wheeled (medieval.md 3); empty: barrel and sack are kinds of their own",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "ladder_lying_medieval",
+   "group": "object",
+   "kind": "ladder",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Orchard"
+   ],
+   "floors": [
+    "meadow"
+   ],
+   "sit": false,
+   "shape": "three",
+   "orientation": "lying",
+   "canvas": 192,
+   "object_box": "192 wide x up to 128 tall, base on the bottom",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_object_pro_flash (192 x 128, n_directions 1, style_image the front sheet)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/ladder_h1",
+    "medieval/wide/ladder_h2"
+   ],
+   "description": "a long wooden ladder of two straight poles and nine rungs, lying flat on the ground, three squares long, lying across a row: its long front side facing the viewer, its length running left to right, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "stairs, fence, railway track, rope ladder, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "timeless; lying on the ground (L4: lying objects down or across their squares)",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "ladder_standing_medieval",
+   "group": "object",
+   "kind": "ladder",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Orchard"
+   ],
+   "floors": [
+    "meadow"
+   ],
+   "sit": false,
+   "shape": "three",
+   "orientation": "standing",
+   "canvas": 192,
+   "object_box": "64 wide x up to 192 tall (the canvas itself 64 x 192)",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_object_pro_flash (64 x 192, n_directions 1, style_image the lying drawing): a square canvas drew 45 standing objects too wide (2026-12-12)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/ladder_v1",
+    "medieval/wide/ladder_v2"
+   ],
+   "description": "a long wooden ladder of two straight poles and nine rungs, lying flat on the ground, three squares long, standing down a column: still lying on the floor, its short end facing the viewer at the bottom, its long top face running up the picture, exactly one column (64 px) wide, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "stairs, fence, railway track, rope ladder, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "timeless; lying on the ground (L4: lying objects down or across their squares)",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "work_table_lying_medieval",
+   "group": "object",
+   "kind": "work table",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Kitchen"
+   ],
+   "floors": [
+    "flagstones"
+   ],
+   "sit": false,
+   "shape": "two",
+   "orientation": "lying",
+   "canvas": 128,
+   "object_box": "128 wide x up to 96 tall, base on the bottom",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 128, 4 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/work_table_h1",
+    "medieval/wide/work_table_h2"
+   ],
+   "description": "a heavy kitchen work table: a thick scrubbed plank top on four square legs, a bare top, two squares long, lying across a row: its long front side facing the viewer, its length running left to right, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "bench, counter, cupboard, knives, food, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "a plain kitchen table (medieval.md 2: the kitchen needs no change)",
+   "notes": [
+    "drawn bare (no tops); also saved as <id>_blank: the view lays its tops (table_tops.dart)",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "work_table_standing_medieval",
+   "group": "object",
+   "kind": "work table",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Kitchen"
+   ],
+   "floors": [
+    "flagstones"
+   ],
+   "sit": false,
+   "shape": "two",
+   "orientation": "standing",
+   "canvas": 128,
+   "object_box": "64 wide x up to 128 tall (the canvas itself 64 x 128)",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_object_pro_flash (64 x 128, n_directions 1, style_image the lying drawing): a square canvas drew 45 standing objects too wide (2026-12-12)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/work_table_v1",
+    "medieval/wide/work_table_v2"
+   ],
+   "description": "a heavy kitchen work table: a thick scrubbed plank top on four square legs, a bare top, two squares long, standing down a column: still lying on the floor, its short end facing the viewer at the bottom, its long top face running up the picture, exactly one column (64 px) wide, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "bench, counter, cupboard, knives, food, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "a plain kitchen table (medieval.md 2: the kitchen needs no change)",
+   "notes": [
+    "drawn bare (no tops); also saved as <id>_blank: the view lays its tops (table_tops.dart)",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "larder_shelves_lying_medieval",
+   "group": "object",
+   "kind": "larder shelves",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Kitchen"
+   ],
+   "floors": [
+    "flagstones"
+   ],
+   "sit": false,
+   "shape": "two",
+   "orientation": "lying",
+   "canvas": 128,
+   "object_box": "128 wide x up to 96 tall, base on the bottom",
+   "tall": true,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 128, 4 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/larder_shelves_h1",
+    "medieval/wide/larder_shelves_h2"
+   ],
+   "description": "plain wooden larder shelves: an open rack of three plank shelves holding round clay jars, wheels of cheese and loaves of bread, two squares long, lying across a row: its long front side facing the viewer, its length running left to right, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "bookcase, barrels, sacks, baskets, glass jars, cans, labels, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "a plain rack (medieval.md 2); clay and wood only, no glass, no tins; barrel, sack and basket are kinds of their own",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "larder_shelves_standing_medieval",
+   "group": "object",
+   "kind": "larder shelves",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Kitchen"
+   ],
+   "floors": [
+    "flagstones"
+   ],
+   "sit": false,
+   "shape": "two",
+   "orientation": "standing",
+   "canvas": 128,
+   "object_box": "64 wide x up to 128 tall (the canvas itself 64 x 128)",
+   "tall": true,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_object_pro_flash (64 x 128, n_directions 1, style_image the lying drawing): a square canvas drew 45 standing objects too wide (2026-12-12)",
+   "existing": [],
+   "target_files": [
+    "medieval/wide/larder_shelves_v1",
+    "medieval/wide/larder_shelves_v2"
+   ],
+   "description": "plain wooden larder shelves: an open rack of three plank shelves holding round clay jars, wheels of cheese and loaves of bread, two squares long, standing down a column: still lying on the floor, its short end facing the viewer at the bottom, its long top face running up the picture, exactly one column (64 px) wide, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "bookcase, barrels, sacks, baskets, glass jars, cans, labels, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "a plain rack (medieval.md 2); clay and wood only, no glass, no tins; barrel, sack and basket are kinds of their own",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "cart_medieval",
+   "group": "object",
+   "kind": "cart",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Courtyard",
+    "castle:Stables"
+   ],
+   "floors": [
+    "cobble",
+    "straw"
+   ],
+   "sit": false,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": false,
+   "emits_light": false,
+   "frames": null,
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 64, 16 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/objects/cart",
+    "medieval/objects/cart_2"
+   ],
+   "description": "a small two-wheeled wooden hand cart with plank sides, two spoked wooden wheels and two shafts, empty, no horse, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "wagon, wheelbarrow with one wheel, horse, sacks, barrels, crates, stool, crate, cat, luggage, window, lamp, candle, plant, rug, text, letters",
+   "period_note": "a two-wheeled cart (medieval.md 3); empty",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "lantern_medieval",
+   "group": "object",
+   "kind": "lantern",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Stables"
+   ],
+   "floors": [
+    "straw"
+   ],
+   "sit": false,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": false,
+   "emits_light": true,
+   "frames": "flame flicker, 4 frames",
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 64, 16 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/objects/lantern",
+    "medieval/objects/lantern_2"
+   ],
+   "description": "a medieval horn lantern standing on the floor: a round wooden and iron frame with pale amber horn panes, a ring handle on its conical top, a small candle flame glowing inside, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "lamp post, street lamp, glass lantern, electric light, oil lamp, stool, crate, cat, luggage, window, lamp, plant, rug, text, letters",
+   "period_note": "a horn lantern carried by hand, standing on the floor (medieval.md 3, to verify); for the Castle the hand lantern IS the right form (8b fault 8 named the post lantern for today's places)",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  },
+  {
+   "id": "candle_medieval",
+   "group": "object",
+   "kind": "candle",
+   "mark": "R",
+   "period": "medieval",
+   "era_date": "England c. 1300",
+   "modes": [
+    "history"
+   ],
+   "owner": "castle",
+   "places": [
+    "castle"
+   ],
+   "areas": [
+    "castle:Chamber",
+    "castle:Tower"
+   ],
+   "floors": [
+    "wood"
+   ],
+   "sit": false,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": true,
+   "emits_light": true,
+   "frames": "flame flicker, 4 frames",
+   "variants": 2,
+   "make": "generate",
+   "tool": "create_1_direction_object (size 64, 16 slots a call)",
+   "existing": [],
+   "target_files": [
+    "medieval/objects/candle",
+    "medieval/objects/candle_2"
+   ],
+   "description": "a tall iron pricket candlestand on three feet with one thick cream tallow candle and a small flame, front-on 3/4 top-down orthographic, front face parallel to the bottom edge, top face visible, light from the upper left",
+   "negative": "brass holder, candelabra with many arms, lamp, lighthouse, bottle, wax drips like a cake, stool, crate, cat, luggage, window, lamp, plant, rug, text, letters",
+   "period_note": "tallow candles and rushlights (medieval.md 2); an iron pricket stand reads at one square",
+   "notes": [
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "no other clue kind inside or on it (owner, 2026-12-12 review 2; docs/ArtPipeline.md L1)",
+    "no flame or glow unless the kind is a light (L2); no floor, grass, water or shadow under it (L6)"
+   ]
+  }
+ ]
+}

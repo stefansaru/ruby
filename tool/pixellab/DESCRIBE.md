@@ -38,7 +38,11 @@ casts_shadow: yes                # data: no for flatKinds (rugs, mats...) and fl
 blank_top: no                    # data: one of the 17 surface kinds of lib/data/table_tops.dart, and is this the blank variant
 contains: [counter, brass foot rail, beer taps]          # seen: every visible part
 contains_other_kinds: []         # seen: any OTHER kind of the game's objects inside it (stool, crate, cat, candle...): must be empty
-issues: []                       # seen: holes, stray transparency, angle, wrong count, props, ground under it, cut off, ...
+perch_points: []                 # data/seen: [[x, y], ...] art pixels where a perching critter may land (a crown, a rail, a bench's back); [] for none (docs/ArtPipeline.md L21, owner 2026-12-13)
+floating: no                     # data: lies on water and bobs (L23)
+era_date: ""                     # data, History only: e.g. "England c. 1300" (prompts_history.json)
+period_ok: n/a                   # seen, History only: yes / no / doubt, against the entry's period_note (ArtPipeline "History")
+issues: []                       # seen: holes, stray transparency, angle, wrong count, props, ground under it, cut off, ...; check_art.py findings as "check: <code>"
 status: draft                    # draft / ok (owner) / not ok (owner) / replaced
 review: "owner 2026-12-12: remove all stools"   # owner's notes from the review pages, if any
 ---
@@ -48,6 +52,8 @@ on its squares, anything a player could mistake it for.
 ```
 
 Rules:
+- This is stage 6 of docs/ArtPipeline.md: run `tool/pixellab/check_art.py` first and copy its
+  findings for the image into `issues` as `check: <code> <message>`, so the .md is the one record.
 - `contains_other_kinds` uses the game's own kind names (the list in tool/pixellab/prompts.json
   and lib/data/*.dart); anything there is a fault (docs/ArtSpecPixelLab.md 8b, fault 1).
 - `matches_name: no` is a fault: say what it shows instead.

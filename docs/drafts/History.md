@@ -1674,6 +1674,77 @@ evidence beside each option, and the new questions the research raised.
 
 ---
 
+## Art run: the Castle pilot (prepared 2026-12-13; NOTHING GENERATED)
+
+*Why:* the owner, 2026-12-13 morning: "prepare it to generate images (History's Castle pilot
+first, after bravo)"; round 9 of 2026-12-12: "the Castle as the pilot, then in batches". The run
+follows docs/ArtPipeline.md stage by stage; this section is its stage 1 (the plan) and stage 2
+(the prompts, in `tool/pixellab/prompts_history.json`, same fields as prompts.json plus `mark`,
+`era_date`, `period_note`, `emits_light`, `frames`, `tool`).
+
+**The order.** (1) The Castle pilot below, after bravo. (2) The owner's review of the pilot on the
+review page and on boards, with the period check of ArtPipeline's "History" step; his comments
+become lessons and prompt changes. (3) Only then the other places, in batches, one era a batch:
+the Monastery next (it shares the Medieval period, its artefacts and most of the Castle's kinds),
+then the Stone Age (the cheapest), the Pyramid, Rome and Greece (Greece reuses Rome's jar, vine
+and olive tree), the Vikings, the Pirates, Victorian Street, and the Vintage additions.
+
+**What the pilot draws** (section 1's kinds table; the = kinds are checked by eye first and drawn
+only if they fail: bread oven (to check), barrel, well, haystack, trough, log pile, steps, apple
+tree, hedge, plank bridge):
+
+| Mark | Kinds | Drawings |
+|---|---|---|
+| N (new) | lord's chair, banner, armour stand, spinning wheel (1 square); hay rack (2) | 4 x 2 + 1 x 2 x 2 = 12 |
+| S (shared, drawn the medieval way) | chest, cooking pot, horse, beehive (1); hearth, loom (2) | 4 x 2 + 2 x 2 x 2 = 16 |
+| R (redrawn for 1300) | cart, lantern, candle (1); long table, bed, window seat, wagon, work table, larder shelves (2); long bench, ladder (3) | 3 x 2 + 8 x 2 x 2 = 38 |
+| **all** | **22 kinds, 33 entries** | **66 drawings** (two variants each; lying and standing for the long ones) |
+
+Light kinds with frames after their stills (ArtPipeline L22): the hearth (flames), the horn
+lantern and the candle (flicker). Bare tops (the view lays the tops): the long table and the work
+table, saved also as `_blank`.
+
+**Period notes that decide a drawing** (each entry's `period_note`): the lord's chair, not a
+throne; the bed with a cloth canopy and curtains, never a carved four-poster; the armour stand a
+mail shirt and coif, never plate; the lantern a horn hand lantern (here the hand lantern IS the
+right form); the chest, not a wardrobe; the long table boards on trestles, benches as forms; the
+spinning wheel the hand-turned great wheel (Q23 still open: a distaff and spindle is the safer
+picture); the cooking pot drawn cold on its three legs, since only light kinds carry fire (L2):
+**a question for the owner** whether the pot may stand over embers; the window seat drawn without
+its window (the wall draws the shuttered opening, GEN-080); the hay rack, since no hay bale before
+c. 1850; the beehive a straw skep with no bees (the bee is a critter).
+
+**The calls** (PixelLab costs from `search_help`, 2026-12-13; the recipe of tool/pixellab/README.md):
+
+| Part | Tool | Calls or images | Generations |
+|---|---|---|---|
+| one square, 11 kinds x 2 = 22 slots | `create_1_direction_object`, size 64 | 2 calls | 20 |
+| two squares lying, 9 kinds x 2 = 18 slots | the same, size 128 | 5 calls (2 spare slots) | 50 |
+| two squares standing, 18 | `create_object_pro_flash` 64 x 128, `n_directions` 1, the lying drawing as `style_image` (L9) | 18 images x 6 | 108 |
+| three squares lying, 4 | `create_object_pro_flash` 192 x 128 | 4 x 6 | 24 |
+| three squares standing, 4 | `create_object_pro_flash` 64 x 192 | 4 x 6 | 24 |
+| **objects** | | | **226** |
+| the cast, 12 heads (section 1's table) | `create_1_direction_object`, size 64, the keystone heads' prefix | 1 call | 10 |
+| looks: flower crown, hood, straw hat, wool shawl, x 2 | size 48, drawn alone (L18) | 1 call | 10 |
+| artefacts: silver cup (mazer), seal, ring brooch, x 2 | size 48 | 1 call | 10 |
+| floor: flagstones (small irregular flags, L14, light enough, L15) | `create_tiles_pro` | 1 call | 15 |
+| walls: the CASTLE class (Borders.md 5.1, ~8 pieces) | `create_tiles_pro` | ~2 calls | ~20 |
+| the Castle's banner (by day, no people, legible: L24-L26) | as the place banners | | ~20 |
+| frames: hearth, lantern, candle | `animate_image_pixminimax` | 6 | ~30 |
+| **first pass** | | | **~360** |
+| **with one round of redraws (~40%)** | | | **~500** |
+
+Balance on 2026-12-13: 3,573 generations left of the 10,000 of this cycle (refill 2027-01-12),
+so the pilot takes about a seventh of what is left; the whole of History (section 13.4: ~3,100 a
+first pass, ~4,300 with redraws) does not fit this cycle with the borders work and waits for the
+refill or a second month, a choice for the owner after the pilot.
+
+**Gates for the pilot:** check_art.py exit 0 on `sprites/pixellab/history/castle/`; every drawing
+described with `periods: [medieval]`, `places: [castle]`; the period check of every drawing
+against its note; the owner's review before any other place is planned in detail.
+
+---
+
 ## Changelog: what the research changed (2026-12-12)
 
 The first version of this draft was written before the research; this list gives each change and

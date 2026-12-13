@@ -2254,3 +2254,10 @@ in docs/History.md). Every item named here says what is left.
   (tool/pixellab/check_art.py: size, standing width, transparency, leftover background, ground
   under objects, stray pixels), and prepare it to generate images (History's Castle pilot first,
   after bravo). The walls build installed on the phone to judge.
+  - [x] **Done 2026-12-13 (agent, Python only):** docs/ArtPipeline.md (eleven stages, a gate
+    each, lessons L1 to L33 with their dates and the owner's words, History's period step);
+    tool/pixellab/check_art.py with test_check_art.py (18 tests), calibrated on sprites/pixellab/raw
+    (1,047 PNGs: 7 hard failures, all known faults) and replaced/; the Castle pilot prepared in
+    docs/drafts/History.md "Art run" (22 kinds, 66 drawings, ~360 generations, ~500 with redraws)
+    and tool/pixellab/prompts_history.json; nothing generated. Open: may the cooking pot stand over
+    embers (only light kinds carry fire)?

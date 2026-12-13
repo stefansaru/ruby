@@ -153,6 +153,11 @@ kind has a prompt).
 
 ## 8b. Recurring faults, and the rule against each (owner's two reviews, 2026-12-12)
 
+Since 2026-12-13 these eleven rules are lessons L1 to L11 of docs/ArtPipeline.md, which adds the
+later ones (L12 to L33: tall drawings over row 1, L-shaped objects whole, staff counters' props
+from behind, floors, walls, looks, perch points, floating objects, banners, the raft, History's
+periods) and the order of work with a gate per stage.
+
 *Why:* the owner, after the second review: "try to identify the recurrent issues reported ... add
 them in the docs/ prompts as instructions in order to prevent reoccurring". Each rule goes into the
 description of every prompt it applies to (`tool/pixellab/README.md`, "Prompt rules") and, where a
@@ -173,6 +178,10 @@ machine can see it, into the checks of section 9.
 | 11 | Doors drawn ajar | door_open_* pieces | An open door is a plain gap in the wall; only a closed door is drawn (owner, 2026-12-12). |
 
 ## 9. Checks before a drawing ships
+
+Checks 3, 5 and 6 (and more: leftover background, halo, specks, ground under an object, floor
+brightness) are automatic since 2026-12-13: `tool/pixellab/check_art.py`, stage 5 of
+docs/ArtPipeline.md. Check 6's 3% flagged every handle on calibration; the checker warns at 5%.
 
 1. **The blind test**: shown alone at phone size, ChatGPT and Gemini name it (as since 2026-12-12).
 2. **The owner's review page** (`output/review/art_redraw/`): before, after, OK, comment; the
