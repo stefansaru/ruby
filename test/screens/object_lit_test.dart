@@ -7,14 +7,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/clue.dart';
 import 'package:ruby/engine/glossary.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/screens/case_screen.dart';
+import 'package:ruby/screens/person_card.dart';
 import 'package:ruby/services/progress.dart';
 import 'package:ruby/services/store.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/clue_text.dart';
 import 'package:ruby/widgets/spotlight.dart';
+import 'package:ruby/widgets/term_picture.dart';
 import 'package:ruby/widgets/zoom_view.dart';
 
 import '../support/taps.dart';
@@ -243,5 +246,49 @@ void main() {
     await tester.pumpAndSettle();
     expect(_spotlight, findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('APP-UX-004 a grid word of a statement (column N) lights its '
+      'squares and its card shows only its text; from the Glossary the card '
+      'keeps its small grid (owner, 2026-12-14)', (tester) async {
+    tester.view.physicalSize = const Size(411, 914);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final texts = <String>[...casePacks['easy']!, ...casePacks['normal']!];
+    late String text;
+    late CaseDef c;
+    late Clue clue;
+    var p = -1;
+    for (final t in texts) {
+      final d = parseCase(t);
+      final k = d.clues.indexWhere((Clue k) => k is Is && k.test is InCol);
+      if (k < 0) continue;
+      text = t;
+      c = d;
+      clue = d.clues[k];
+      p = clue.subject!;
+      break;
+    }
+    expect(p, greaterThanOrEqualTo(0));
+    await tester.pumpWidget(
+      MaterialApp(home: CaseScreen(pack: <String>[text], index: 0)),
+    );
+    await tester.pumpAndSettle();
+    final card = tester.widget<PersonCard>(
+      find.byWidgetPredicate((Widget w) => w is PersonCard && w.p == p),
+    );
+    card.onStatementTerm!('rowcol', clue);
+    await tester.pumpAndSettle();
+    final spot = tester.widget<ObjectSpotlight>(_spotlight);
+    final col = (clue as Is).test as InCol;
+    expect(spot.lit, <int>{
+      for (final x in c.cells)
+        if (x.col == col.col) x.index,
+    });
+    final shown = tester.widget<TermCard>(find.byType(TermCard));
+    expect(shown.picture, isFalse);
+    expect(find.byType(TermPictureView), findsNothing);
+    // The same card from the Glossary: its picture.
+    expect(TermCard(termOf('rowcol')).picture, isTrue);
   });
 }

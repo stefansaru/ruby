@@ -453,11 +453,18 @@ class TermCard extends StatelessWidget {
     this.term, {
     this.mode = Mode.detective,
     this.numbers = true,
+    this.picture = true,
     super.key,
   });
 
   final Term term;
   final Mode mode;
+
+  /// Whether the card shows its small grid. Not when it is opened from a
+  /// grid word of a statement on a case, whose board lights the squares
+  /// meant instead (owner, 2026-12-14: the picture "takes too much
+  /// height"); from the menu's Glossary always.
+  final bool picture;
 
   /// Whether the picture has the numbers round its grid, as the player
   /// chose for the game's own grid. The picture of "Row and column"
@@ -466,7 +473,7 @@ class TermCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final picture = TermPicture.of(term);
+    final picture = this.picture ? TermPicture.of(term) : null;
     final theme = Theme.of(context);
     return Column(
       key: ValueKey<String>('term-${term.id}'),
@@ -862,6 +869,7 @@ Future<void> showTerm(
   bool numbers = true,
   CaseDef? c,
   AnimationController? spotlight,
+  bool picture = true,
 }) {
   // A water link with no water area opens its water object's card
   // (GEN-101): the engine says which.
@@ -886,7 +894,12 @@ Future<void> showTerm(
             : area != null
             ? TermCard(termOf('area'), mode: mode, numbers: numbers)
             : object == null
-            ? TermCard(termOf(id), mode: mode, numbers: numbers)
+            ? TermCard(
+                termOf(id),
+                mode: mode,
+                numbers: numbers,
+                picture: picture,
+              )
             : ObjectCard(name: object.name, sit: object.sit, c: c, mode: mode),
       ),
     ),

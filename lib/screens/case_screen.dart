@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../engine/case_text.dart';
+import '../engine/clue.dart';
 import '../engine/glossary.dart';
 import '../engine/hint_story.dart';
 import '../engine/lesson.dart';
@@ -27,7 +28,6 @@ import '../widgets/grid_headroom.dart';
 import '../widgets/pixel_undo.dart';
 import '../widgets/side_bar.dart';
 import '../widgets/spotlight.dart';
-import '../widgets/term_picture.dart';
 import '../widgets/ui_art.dart';
 import '../widgets/walkthrough.dart';
 import '../widgets/x_drag.dart';
@@ -47,6 +47,7 @@ import 'lesson_spots.dart';
 import 'person_card.dart';
 import 'solved_card.dart';
 import 'statement_list.dart';
+import 'term_lit.dart';
 
 /// The level and the story of a case made on request.
 typedef RandomRequest = ({Tier tier, Mode mode});
@@ -1257,10 +1258,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// grid, seen through the grey while the card is open ([ObjectSpotlight]),
   /// with no border; and the door or window whose card is up (owner,
   /// 2026-12-13). Empty when no object's card is.
-  ({Set<int> squares, Opening? opening}) objectLit = (
-    squares: const <int>{},
-    opening: null,
-  );
+  TermLit objectLit = (squares: const <int>{}, opening: null);
 
   /// Start again: the board is cleared at once, with no question, and one
   /// Undo brings it back (owner, 2026-12-02: "No question, Undo is
@@ -1784,20 +1782,20 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
   /// lesson's walkthrough leads.
   ValueChanged<String>? get _onTerm => step != null ? null : _showTerm;
 
-  /// Opens the card of [id]; an object's card lights every object of its
-  /// kind on the grid through its grey while it is up (APP-UX-004), an
-  /// area's card the squares of that area (owner, 2026-12-07, problem
-  /// 111: "Objects and areas"), a door's or window's card the [opening] a
-  /// long press found (owner, 2026-12-13, 12.jpeg).
-  Future<void> _showTerm(String id, {Opening? opening}) async {
-    final lit = <int>{...objectSquares(c, id), ...areaSquares(c, id)};
-    final any = lit.isNotEmpty || opening != null;
-    if (any) setState(() => objectLit = (squares: lit, opening: opening));
-    final sheet = any ? motion.objectSheet : null;
-    await showTerm(context, id, mode, numbers: numbers, c: c, spotlight: sheet);
-    if (!mounted || !any) return;
-    setState(() => objectLit = (squares: const <int>{}, opening: null));
-  }
+  /// Opens the card of [id] with what it speaks of lit (`showTermLit`).
+  Future<void> _showTerm(String id, {Opening? opening, Clue? clue}) =>
+      showTermLit(
+        context,
+        c,
+        id,
+        mode,
+        numbers: numbers,
+        sheet: motion.objectSheet,
+        light: (TermLit lit) => setState(() => objectLit = lit),
+        alive: () => mounted,
+        opening: opening,
+        clue: clue,
+      );
 
   /// A person's card (`PersonCard`, lib/screens/person_card.dart).
   Widget _personCard(BuildContext context, int p) => PersonCard(
@@ -1809,6 +1807,9 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     moreKey: moreKeys[p],
     shown: extrasShown[p],
     onTerm: _onTerm,
+    onStatementTerm: step != null
+        ? null
+        : (String id, Clue clue) => _showTerm(id, clue: clue),
     onLongPress: step != null ? null : () => _showChosen(p),
     onSelect: () {
       if (!_allowed(Act.select)) return;

@@ -274,6 +274,37 @@ List<(double, double)> ripplesAt(int square, double? t) {
   ];
 }
 
+/// The ripples round a swimmer of [radius] on [square] (index [index]) at
+/// [t] ([ripplesAt]): flat rings on the water at the line of its chin,
+/// under the head, one art pixel ([p]) thick, in steps, a little wider
+/// than the head at most, on the [water] only, never over a bank or the
+/// land beside.
+void paintRipples(
+  Canvas canvas,
+  Rect square,
+  double radius,
+  int index,
+  double? t,
+  Path water,
+  double p,
+) {
+  final at = Offset(square.center.dx, square.center.dy + radius * 0.62);
+  canvas
+    ..save()
+    ..clipPath(water);
+  for (final (spread, alpha) in ripplesAt(index, t)) {
+    final w = radius * (1.0 + 0.35 * spread) * 2;
+    canvas.drawOval(
+      Rect.fromCenter(center: at, width: w, height: w * 0.32),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = p
+        ..color = Color.fromRGBO(255, 255, 255, alpha),
+    );
+  }
+  canvas.restore();
+}
+
 /// How far the object [group] of [c] is lifted at [t], in art pixels: a
 /// float ([floatKinds]) on water bobs ([bobAt], by its first square), 0
 /// anything else or still. A person on one of its squares rides with it,

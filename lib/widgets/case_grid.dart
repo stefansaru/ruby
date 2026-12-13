@@ -23,6 +23,7 @@ import 'case_grid_openings.dart';
 import 'glass_math.dart';
 import 'grid_geometry.dart';
 import 'grid_light.dart';
+import 'head_depth.dart';
 import 'hint_marks_paint.dart';
 import 'ink.dart';
 import 'perches.dart';
@@ -37,6 +38,7 @@ export 'area_tabs.dart';
 export 'board_motion.dart';
 export 'glass_math.dart';
 export 'grid_geometry.dart';
+export 'head_depth.dart';
 
 /// Walls, the tabs that carry the area names on them and the crosses: the
 /// ink of the board, one theme colour ([boardInk]).
@@ -189,26 +191,6 @@ int? wallLineOf(int row, Side side) => switch (side) {
   Side.south => row + 1,
   Side.east || Side.west => null,
 };
-
-/// Whether the heads stand in depth order (owner, 2026-12-13, the mockups
-/// of output/scratch/more87, "capped"; docs/Borders.md 12): a head is
-/// behind the front walls and the objects in front of it, but never loses
-/// more than its lowest [headCoverMost]. Off: every head on top, as until
-/// then (the tests compare the two).
-bool headsInDepth = true;
-
-/// The most of a head's height (its drawing's visible box) that what stands
-/// in front of it may cover: its lowest quarter (owner, 2026-12-13).
-const double headCoverMost = 0.25;
-
-/// The band of a head drawn in [figure] (its visible box) that what stands
-/// in front of it may cover: the lowest [headCoverMost] of its height.
-Rect headCoverBand(Rect figure) => Rect.fromLTRB(
-  figure.left,
-  figure.bottom - figure.height * headCoverMost,
-  figure.right,
-  figure.bottom,
-);
 
 /// How large a drawn piece (a head, a thing to find) is: 90% of its
 /// square, on a bare floor and on an object alike (owner, 2026-12-03,
@@ -1047,54 +1029,6 @@ class _GridPainter extends CustomPainter {
         )
       : null;
 
-  /// The ripples round a swimmer of [radius] on [square] (index [index]) at
-  /// [t] ([ripplesAt]): flat rings on the water at the line of its chin,
-  /// under the head, one art pixel thick, in steps, a little wider than
-  /// the head at most.
-  void _ripples(
-    Canvas canvas,
-    Rect square,
-    double radius,
-    int index,
-    double? t,
-  ) {
-    final p = g.cell / gridArt;
-    final water = Offset(square.center.dx, square.center.dy + radius * 0.62);
-    // On the water only, never over a bank or the land beside.
-    canvas
-      ..save()
-      ..clipPath(_water);
-    for (final (spread, alpha) in ripplesAt(index, t)) {
-      final w = radius * (1.0 + 0.35 * spread) * 2;
-      canvas.drawOval(
-        Rect.fromCenter(center: water, width: w, height: w * 0.32),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = p
-          ..color = Color.fromRGBO(255, 255, 255, alpha),
-      );
-    }
-    canvas.restore();
-  }
-
-  /// The lowest quarter of the head [piece] drawn in [tile] ([headCoverBand]):
-  /// of its drawing's visible box when measured, else of the tile.
-  Rect _coverBand(Piece piece, Rect tile) {
-    final image = piece.image;
-    final share = image == null || piece.part != null
-        ? null
-        : art?.figureBox(image);
-    final figure = share == null || piece.turns % 4 != 0
-        ? tile
-        : Rect.fromLTRB(
-            tile.left + share.left * tile.width,
-            tile.top + share.top * tile.height,
-            tile.left + share.right * tile.width,
-            tile.top + share.bottom * tile.height,
-          );
-    return headCoverBand(figure);
-  }
-
   /// A cross on square [index], in the ink of the board with a pale edge
   /// that keeps it readable on a dark floor: bold and small, in the middle
   /// of the square. The game's and the player's are the same (owner,
@@ -1580,7 +1514,7 @@ class _GridPainter extends CustomPainter {
       // glass or on paper.
       final tile = Rect.fromCircle(center: centre, radius: radius);
       final band = headsInDepth && !onPaper && !underGlass && drop == null
-          ? _coverBand(piece, tile)
+          ? headCoverOf(art, piece, tile)
           : null;
       final covers = band == null || (_station?.inCar(pos[p]) ?? false)
           ? const <void Function()>[]
@@ -1594,7 +1528,9 @@ class _GridPainter extends CustomPainter {
                     !group.contains(pos[p]))
                   draw,
             ];
-      if (swimmer && drawn) _ripples(canvas, square, radius, pos[p], t);
+      if (swimmer && drawn) {
+        paintRipples(canvas, square, radius, pos[p], t, _water, cell / gridArt);
+      }
       if (covers.isNotEmpty) {
         canvas.saveLayer(tile.inflate(radius), Paint());
       }

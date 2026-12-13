@@ -4,6 +4,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../engine/clue.dart';
 import '../engine/glossary.dart';
 import '../engine/model.dart';
 import '../engine/session.dart';
@@ -258,6 +259,7 @@ class PersonCard extends StatelessWidget {
     required this.onMore,
     required this.onTerm,
     this.onLongPress,
+    this.onStatementTerm,
     super.key,
   });
 
@@ -279,6 +281,11 @@ class PersonCard extends StatelessWidget {
   final VoidCallback onSelect;
   final VoidCallback onMore;
   final ValueChanged<String>? onTerm;
+
+  /// A word of one of the statements tapped, with that statement: a grid
+  /// word's card lights the squares it means (`gridWordSquares`). Null:
+  /// [onTerm] alone.
+  final void Function(String id, Clue clue)? onStatementTerm;
 
   @override
   Widget build(BuildContext context) {
@@ -428,7 +435,11 @@ class PersonCard extends StatelessWidget {
                                 describeClue(c, clue, mode),
                                 session.markOf(clue),
                                 spans: linkedClue(c, clue, mode),
-                                onTerm: onTerm,
+                                onTerm: onTerm == null
+                                    ? null
+                                    : onStatementTerm == null
+                                    ? onTerm
+                                    : (String id) => onStatementTerm!(id, clue),
                               ),
                           // On a wrong square: said as the last line of the
                           // list, with a cross.
