@@ -816,6 +816,13 @@ class BoardObjects {
   /// begin, in art pixels of 64 a square; lower, it is stretched up to here.
   static const double ellTopMost = 4;
 
+  /// The straight objects that are heaps of the ground and are laid like
+  /// the Ls, filling their squares: the snow bank, drawn as a thin strip at
+  /// the foot of its frame (owner, 2026-12-14, input/snowbank_small.png:
+  /// "Snowbank should be bigger, I get the impression characters can be
+  /// there").
+  static const Set<String> heapKinds = <String>{'snow bank'};
+
   ObjectLayout? _long(
     Art art,
     List<int> group,
@@ -877,7 +884,11 @@ class BoardObjects {
       // no blocked square looks like free floor (owner, 2026-12-14,
       // input/kitchen_L_offset.png: "every object's drawing must visibly
       // cover exactly the squares it blocks").
-      final shows = way.corner && rise == 0 && long.turns == 0 && !long.flipY
+      final shows =
+          (way.corner || heapKinds.contains(name)) &&
+              rise == 0 &&
+              long.turns == 0 &&
+              !long.flipY
           ? art.figureBox(long.image)
           : null;
       final gap = shows == null

@@ -16,6 +16,7 @@ import 'package:ruby/engine/objects.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/board_objects.dart';
 import 'package:ruby/widgets/case_grid.dart' show GridGeometry;
+
 import 'ell_sheet_shots_test.dart' show ellKinds, ellRoom;
 
 /// The quarter of a drawing [w] by [h] with the least drawn in it, inside
@@ -127,8 +128,29 @@ void main() {
     addTearDown(() => Art.loaded.value = null);
     final art = Art.loaded.value!;
     var checked = 0;
-    for (final (kind, setting, area, sit) in ellKinds) {
-      final c = parseCase(ellRoom(kind, setting, area, sit));
+    // The L kinds, and the snow bank lying and standing (owner,
+    // 2026-12-14, input/snowbank_small.png).
+    final rooms = <String>[
+      for (final (kind, setting, area, sit) in ellKinds)
+        ellRoom(kind, setting, area, sit),
+      '''
+case test-snowbank
+setting frozenlake
+area A Shore
+kind s block snow bank
+grid Lake 3 3
+As1 As1 A..
+A.. A.. As2
+A.. A.. As2
+person A Adam m
+silent V Viola f
+clue A is in A
+solution A=1:2:1 V=1:3:2
+''',
+    ];
+    for (final room in rooms) {
+      final c = parseCase(room);
+      final kind = c.id;
       final g = GridGeometry(c.grids.first, const Size(256, 256));
       final objects = BoardObjects(c, g, art, wallShare: 0.09);
       for (final group in objectsOf(c)) {

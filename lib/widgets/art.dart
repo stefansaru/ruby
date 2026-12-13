@@ -197,6 +197,7 @@ class Art {
     // The L drawings: laid so that what shows of them reaches the top of
     // their squares (owner, 2026-12-14, input/kitchen_L_offset.png).
     if (key.startsWith('wide/') && _ell.hasMatch(key)) return true;
+    if (key.startsWith('wide/snow_bank')) return true;
     // The heads: what may cover a head is measured on what shows of it
     // (docs/Borders.md 12, capped at a quarter).
     if (key.contains('_heads/')) return true;
