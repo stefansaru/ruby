@@ -3756,6 +3756,6 @@ drawn in its wall as main ruled, B-12 B; packs made again).
   `art_test` checks it.
 - `install_art.py` and `install_dropins.py` take `--only <targets>`; install_dropins pairs each
   target with the still install_art gives it (the lantern's v2 was being laid as objects/lantern).
-- PixelLab: 3,372 generations at the start, 2,989 at the end (383 spent, Pro Flash at 5 or 6 an
+- PixelLab: 3,372 generations at the start, 3,001 at the end (371 spent, Pro Flash at 5 or 6 an
   image). Old drafts in sprites/pixellab/replaced/*_r9; every new picture has its .md; check_art
   passes (one warning: steps v2 small). Pictures output/scratch/more85/.
