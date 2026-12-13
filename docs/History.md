@@ -2403,3 +2403,10 @@ Romanian `aSuspect`, `BarTitle` (`lib/widgets/bar_title.dart`; no case has a tit
 2026-12-11), `StationWay` (`gen_station.dart`), `indoorAreas` (`grid_light.dart`) and the
 empty `catAwaitedFloorOfArea` (`cats.dart`). The case text still reads the old keyword
 `victim` beside `silent` (`case_text.dart`): many test cases are written with it.
+
+## Recent counted a case once a piece was placed (2026-12-12 to 2026-12-13)
+
+From 2026-12-12 a case entered the Recent door's list only once a piece was put on its board,
+so that a case only looked at would not push a played one out (the agent's choice). On
+2026-12-13 the owner ruled on the phone: "opening a map should push it to the last played
+queue": a case counts when it is opened (APP-UX-042).

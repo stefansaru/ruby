@@ -444,6 +444,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     Progress.gridNumbers.addListener(_retold);
     Progress.language.addListener(_respoken);
     if (keeper?.resume(session) ?? false) _showSelected();
+    _noteOpened();
     if (walkSteps.isNotEmpty) {
       step = 0;
       _enterStep();
@@ -1061,8 +1062,27 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
     keeper?.keep(session);
   }
 
-  /// This case in the Recent list, once a piece was placed (APP-UX-042).
+  /// This case in the Recent list, put there when it is opened
+  /// (APP-UX-042; owner, 2026-12-13 morning).
   RecentCase? _played;
+
+  /// Opened: first in the Recent door's list, after the first frame so that
+  /// a list on show under this screen is not rebuilt during a build
+  /// (owner, 2026-12-13 morning: "opening a map should push it to the last
+  /// played queue"; APP-UX-042). Not a lesson.
+  void _noteOpened() {
+    if (lesson != null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _played = Recent.note(
+        c,
+        widget.pack[widget.index],
+        mode,
+        book: widget.book?.code,
+        tier: widget.random?.tier,
+      );
+    });
+  }
 
   void _placeOrLift(int cell) {
     // What the tap is about to do to the glass: the last piece put on
@@ -1105,16 +1125,6 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
         case TapOutcome.placed:
           // Whatever was placed, the hint was about the board before.
           _endWalk();
-          // Played: first in the Recent door's list (APP-UX-042).
-          if (lesson == null) {
-            _played ??= Recent.note(
-              c,
-              widget.pack[widget.index],
-              mode,
-              book: widget.book?.code,
-              tier: widget.random?.tier,
-            );
-          }
           // The piece pulses; on its square the list then shows the
           // next person. On a wrong square the selection stays where it
           // is and nothing scrolls: the player looks at the piece that
