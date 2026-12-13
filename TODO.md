@@ -2239,3 +2239,4 @@ in docs/History.md). Every item named here says what is left.
   the object": every object lying on water (surfboard, raft, canoe, rowboat, pedalo, lilo, buoy,
   duck house...) bobs as the boats do (BoardLife's bob), and a head on such an object bobs with it,
   in step; reduce-motion off stops both.
+  - Owner, same morning: "Objects in the water should not bob synchronous": each floating object bobs on its own phase and pace (seeded per object), a person on it in step with that object only.
