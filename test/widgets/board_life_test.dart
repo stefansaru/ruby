@@ -286,14 +286,18 @@ void main() {
     final calls = _calls(tester);
     final tree = _draws(calls, art.drawing('objects/tree')!);
     final head = _draws(calls, art.drawing('people_heads/anna')!);
-    expect(tree, hasLength(1));
+    // The tree once on the board, and once more inside the head's layer,
+    // taking its lowest quarter out where it rises into it (the heads in
+    // depth order, capped, docs/Borders.md 12; heads_depth_test).
+    expect(tree, hasLength(2));
     expect(head, hasLength(1));
-    expect(head.single, greaterThan(tree.single), reason: 'heads last');
+    expect(head.single, greaterThan(tree.first), reason: 'heads last');
+    expect(tree.last, greaterThan(head.single), reason: 'the cover');
     // Laid as it is: a square wide, 42 art pixels tall, standing on its
     // square's bottom and rising 10 pixels into the square above.
     final g = GridGeometry(c.grids.first, _box, numbers: false);
     final square = g.rectOf(2, 1);
-    final into = calls[tree.single].$2[2] as Rect;
+    final into = calls[tree.first].$2[2] as Rect;
     final dpr = tester.view.devicePixelRatio;
     final p = artPixelOf(g.cell, dpr);
     expect(into.width, closeTo(32 * p, 1e-6));

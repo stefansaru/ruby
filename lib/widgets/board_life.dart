@@ -205,6 +205,69 @@ int bobAt(int square, double? t) {
   return math.sin(2 * math.pi * t / bobPeriodOf(square) + phase).round();
 }
 
+/// Whether every square directly below [squares] of [c] (their lowest row)
+/// is on the floor [floor]: a reflection is drawn only then, none on the
+/// board's last row and none over land or a shore (owner, 2026-12-14,
+/// input/boat_reflection.png: "Boat should have no reflection if adjacent
+/// squares underneath it are not water or outside the grid").
+bool floorBelow(CaseDef c, Iterable<int> squares, String floor) {
+  final low = squares.map((int i) => c.cells[i].row).reduce(math.max);
+  for (final i in squares) {
+    if (c.cells[i].row != low) continue;
+    final n = c.neighbor(i, Side.south);
+    if (n < 0) return false;
+    if (floorOf(c.areas[c.cells[n].area].name, c.setting) != floor) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/// Whether a person on square [square] of [c] swims: on a water floor with
+/// no object under them (owner, 2026-12-13: "people in the water bob up and
+/// down slowly, as floating, with small circular ripples around the head");
+/// one on a float rides it ([floatBob]).
+bool swims(CaseDef c, int square) {
+  final x = c.cells[square];
+  return x.kind < 0 && floorOf(c.areas[x.area].name, c.setting) == 'water';
+}
+
+/// How long a swimmer takes to bob up and down once, in seconds, on
+/// average: slower than a float ([bobPeriod]), each from 0.8 to 1.2 times
+/// this, seeded by the square (each out of step).
+const double swimBobPeriod = 3.6;
+
+/// How far a swimmer on [square] is lifted at [t] seconds, in art pixels:
+/// -1, 0 or 1, on a pace and phase of its own. Still: 0.
+int swimBobAt(int square, double? t) {
+  if (t == null) return 0;
+  final period = swimBobPeriod * (0.8 + 0.4 * unitOf(mix(square, 0x5B1)));
+  final phase = unitOf(mix(square, 0x5B2)) * 2 * math.pi;
+  return math.sin(2 * math.pi * t / period + phase).round();
+}
+
+/// How long one ring of a swimmer's ripples takes to spread and fade, in
+/// seconds; it is drawn in [rippleFrames] steps (pixel art moves in steps).
+const double ripplePeriod = 2.4;
+const int rippleFrames = 4;
+
+/// The ripples round a swimmer on [square] at [t]: each ring's spread (0 at
+/// the head, 1 at its widest) and its opacity, two rings half a period
+/// apart, in steps of [rippleFrames]; one faint still ring on a still board
+/// (motion off, APP-UX-020).
+List<(double, double)> ripplesAt(int square, double? t) {
+  if (t == null) return const <(double, double)>[(0.5, 0.35)];
+  final phase = unitOf(mix(square, 0x5B3));
+  return <(double, double)>[
+    for (final offset in <double>[0, 0.5])
+      () {
+        final u = (t / ripplePeriod + phase + offset) % 1;
+        final step = (u * rippleFrames).floor() / (rippleFrames - 1);
+        return (step, 0.6 * (1 - step) + 0.15);
+      }(),
+  ];
+}
+
 /// How far the object [group] of [c] is lifted at [t], in art pixels: a
 /// float ([floatKinds]) on water bobs ([bobAt], by its first square), 0
 /// anything else or still. A person on one of its squares rides with it,

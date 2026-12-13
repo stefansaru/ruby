@@ -107,7 +107,14 @@ List<int> _where(List<Call> calls, bool Function(Call call) test) => <int>[
 }
 
 void main() {
-  setUp(() => drawnBorders = true);
+  // The layers' order, read with every head on top: the heads in depth
+  // order (capped at a quarter) draw the walls and objects in front of a
+  // head again inside its layer, which heads_depth_test reads by pixels.
+  setUp(() {
+    drawnBorders = true;
+    headsInDepth = false;
+  });
+  tearDown(() => headsInDepth = true);
 
   testWidgets('APP-UX-043 the z-order pair by pair (docs/Borders.md 12): '
       'floors under grid lines under walls; the back walls and the walls '

@@ -191,6 +191,9 @@ class Art {
   static bool isMeasured(String key) {
     if (isFindDrawing(key) || key.endsWith(blankSuffix)) return true;
     if (key.startsWith('tops/') || key.contains('/tops/')) return true;
+    // The heads: what may cover a head is measured on what shows of it
+    // (docs/Borders.md 12, capped at a quarter).
+    if (key.contains('_heads/')) return true;
     final name = key.split('/').last;
     return name.startsWith('plank_bridge') ||
         floatKinds.any((String k) => name.startsWith(artName(k)));

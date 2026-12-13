@@ -190,6 +190,26 @@ int? wallLineOf(int row, Side side) => switch (side) {
   Side.east || Side.west => null,
 };
 
+/// Whether the heads stand in depth order (owner, 2026-12-13, the mockups
+/// of output/scratch/more87, "capped"; docs/Borders.md 12): a head is
+/// behind the front walls and the objects in front of it, but never loses
+/// more than its lowest [headCoverMost]. Off: every head on top, as until
+/// then (the tests compare the two).
+bool headsInDepth = true;
+
+/// The most of a head's height (its drawing's visible box) that what stands
+/// in front of it may cover: its lowest quarter (owner, 2026-12-13).
+const double headCoverMost = 0.25;
+
+/// The band of a head drawn in [figure] (its visible box) that what stands
+/// in front of it may cover: the lowest [headCoverMost] of its height.
+Rect headCoverBand(Rect figure) => Rect.fromLTRB(
+  figure.left,
+  figure.bottom - figure.height * headCoverMost,
+  figure.right,
+  figure.bottom,
+);
+
 /// How large a drawn piece (a head, a thing to find) is: 90% of its
 /// square, on a bare floor and on an object alike (owner, 2026-12-03,
 /// problem 47). A letter's disc is 0.6 of the square.
@@ -787,6 +807,7 @@ class _GridPainter extends CustomPainter {
       final first = c.cells[group.first];
       if (_floors[first.area] != 'water') continue;
       if (!floatKinds.contains(c.kinds[first.kind].name)) continue;
+      if (!floorBelow(c, group, 'water')) continue;
       final l = _things.layout(group, t: t);
       if (l == null) continue;
       final lift = _bob(group, t) * p;
@@ -820,13 +841,18 @@ class _GridPainter extends CustomPainter {
       final floor = _floors[x.area];
       if (x.grid != gridIndex || (floor != 'ice' && floor != 'water')) continue;
       final person = c.people[n];
+      if (!floorBelow(c, <int>[pos[n]], floor!)) continue;
       final piece = pieceOf(art, person, mode, find, heads: heads);
       if (piece.image == null) continue;
-      // On a float, with it (owner, 2026-12-13).
+      // On a float, with it (owner, 2026-12-13); swimming, with its bob.
       final centre = g
           .rectOf(x.row, x.col)
           .center
-          .translate(0, -g.cell * _floatLift(pos[n], t));
+          .translate(0, -g.cell * _floatLift(pos[n], t))
+          .translate(
+            0,
+            swims(c, pos[n]) ? -g.cell * swimBobAt(pos[n], t) / gridArt : 0,
+          );
       final radius = g.cell * headShare / 2;
       final foot = centre.dy + radius;
       final reach = floor == 'ice' ? iceReach : waterReach;
@@ -1020,6 +1046,54 @@ class _GridPainter extends CustomPainter {
           hidden: _seatWindows,
         )
       : null;
+
+  /// The ripples round a swimmer of [radius] on [square] (index [index]) at
+  /// [t] ([ripplesAt]): flat rings on the water at the line of its chin,
+  /// under the head, one art pixel thick, in steps, a little wider than
+  /// the head at most.
+  void _ripples(
+    Canvas canvas,
+    Rect square,
+    double radius,
+    int index,
+    double? t,
+  ) {
+    final p = g.cell / gridArt;
+    final water = Offset(square.center.dx, square.center.dy + radius * 0.62);
+    // On the water only, never over a bank or the land beside.
+    canvas
+      ..save()
+      ..clipPath(_water);
+    for (final (spread, alpha) in ripplesAt(index, t)) {
+      final w = radius * (1.0 + 0.35 * spread) * 2;
+      canvas.drawOval(
+        Rect.fromCenter(center: water, width: w, height: w * 0.32),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = p
+          ..color = Color.fromRGBO(255, 255, 255, alpha),
+      );
+    }
+    canvas.restore();
+  }
+
+  /// The lowest quarter of the head [piece] drawn in [tile] ([headCoverBand]):
+  /// of its drawing's visible box when measured, else of the tile.
+  Rect _coverBand(Piece piece, Rect tile) {
+    final image = piece.image;
+    final share = image == null || piece.part != null
+        ? null
+        : art?.figureBox(image);
+    final figure = share == null || piece.turns % 4 != 0
+        ? tile
+        : Rect.fromLTRB(
+            tile.left + share.left * tile.width,
+            tile.top + share.top * tile.height,
+            tile.left + share.right * tile.width,
+            tile.top + share.bottom * tile.height,
+          );
+    return headCoverBand(figure);
+  }
 
   /// A cross on square [index], in the ink of the board with a pale edge
   /// that keeps it readable on a dark floor: bold and small, in the middle
@@ -1261,6 +1335,9 @@ class _GridPainter extends CustomPainter {
     // The objects, row by row from the top: a lower one over a higher one
     // (docs/ArtStyle.md 9).
     final names = <(String, Offset, Color)>[];
+    // Each object drawn, by its bottom row, its box and how to draw it again:
+    // what may cover the lowest quarter of a head behind it.
+    final fronts = <(int, Rect, List<int>, void Function())>[];
     for (final group in _things.order(gridIndex)) {
       final first = c.cells[group.first];
       // The walls across the board above this object's bottom row: behind
@@ -1291,11 +1368,23 @@ class _GridPainter extends CustomPainter {
         // with it.
         final lift = _bob(group, t) * cell / gridArt;
         final by = carBob[first.area] ?? Offset.zero;
-        canvas
-          ..save()
-          ..translate(by.dx, by.dy - lift);
-        _things.paintLayout(canvas, layout);
-        canvas.restore();
+        void draw() {
+          canvas
+            ..save()
+            ..translate(by.dx, by.dy - lift);
+          _things.paintLayout(canvas, layout);
+          canvas.restore();
+        }
+
+        draw();
+        if (!moving) {
+          fronts.add((
+            group.map((int i) => c.cells[i].row).reduce(math.max),
+            layout.box.shift(Offset(by.dx, by.dy - lift)),
+            group,
+            draw,
+          ));
+        }
         if (!moving && _smokes(group)) {
           paintSmoke(canvas, t, group.first, layout.box, cell);
         }
@@ -1415,6 +1504,12 @@ class _GridPainter extends CustomPainter {
       centre = centre.translate(0, -cell * _riderLift(pos[p], t));
       // On a float on the water, up and down with it (owner, 2026-12-13).
       centre = centre.translate(0, -cell * _floatLift(pos[p], t));
+      // In the water with nothing under it, it swims: up and down slowly,
+      // each out of step, ripples round it (owner, 2026-12-13).
+      final swimmer = !onPaper && swims(c, pos[p]);
+      if (swimmer) {
+        centre = centre.translate(0, -cell * swimBobAt(pos[p], t) / gridArt);
+      }
       final share = drawn ? headShare : discShare;
       var radius = cell * share / 2;
       // Inside a car, a little smaller, under its shell (GEN-100).
@@ -1478,6 +1573,31 @@ class _GridPainter extends CustomPainter {
             ),
           );
       }
+      // In depth order, capped (docs/Borders.md 12): the front walls below
+      // its row and the objects of the rows below that rise into its
+      // lowest quarter are taken out of the head there; above it the head
+      // is whole. Not inside a car, over which a head stays, nor under the
+      // glass or on paper.
+      final tile = Rect.fromCircle(center: centre, radius: radius);
+      final band = headsInDepth && !onPaper && !underGlass && drop == null
+          ? _coverBand(piece, tile)
+          : null;
+      final covers = band == null || (_station?.inCar(pos[p]) ?? false)
+          ? const <void Function()>[]
+          : <void Function()>[
+              for (final line in lines)
+                if (line > x.row && line <= x.row + 2) ...across[line]!,
+              // Not the object it is on (a bed two squares long).
+              for (final (row, box, group, draw) in fronts)
+                if (row > x.row &&
+                    box.overlaps(band) &&
+                    !group.contains(pos[p]))
+                  draw,
+            ];
+      if (swimmer && drawn) _ripples(canvas, square, radius, pos[p], t);
+      if (covers.isNotEmpty) {
+        canvas.saveLayer(tile.inflate(radius), Paint());
+      }
       paintPiece(
         canvas,
         centre,
@@ -1495,6 +1615,19 @@ class _GridPainter extends CustomPainter {
         face: _letters,
         square: square,
       );
+      if (covers.isNotEmpty) {
+        canvas
+          ..save()
+          ..clipRect(band!)
+          ..saveLayer(band, Paint()..blendMode = BlendMode.dstOut);
+        for (final draw in covers) {
+          draw();
+        }
+        canvas
+          ..restore()
+          ..restore()
+          ..restore();
+      }
       if (underGlass) canvas.restore();
       if (!onPaper && misplaced[p] && !underGlass) {
         wrongs.add(
