@@ -83,6 +83,11 @@ const Set<String> floatKinds = <String>{
   'swim ring',
   'air mattress',
   'lifeboat',
+  // Everything else a pack lays on water (owner, 2026-12-13,
+  // input/morning_surfboard.png: "The surfboard and other floating objects
+  // should bob like the boat when on the water").
+  'surfboard',
+  'beach ball',
 };
 
 /// What lies flat on the floor: no shadow (docs/ArtStyle.md 10).
@@ -179,15 +184,39 @@ const Set<String> hardFloors = <String>{
 /// 2026-12-12, which saw it on a dry path.
 const double rainSnailStays = 3;
 
-/// How long a float takes to bob up and down once, in seconds.
+/// How long a float takes to bob up and down once, in seconds, on
+/// average: each float takes from 0.8 to 1.2 times this ([bobPeriodOf]).
 const double bobPeriod = 2.4;
 
+/// How long the float whose first square is [square] takes to bob up and
+/// down once, in seconds: a pace of its own, seeded by that square (owner,
+/// 2026-12-13: "Objects in the water should not bob synchronous"; until
+/// then every float took [bobPeriod], only its phase its own).
+double bobPeriodOf(int square) =>
+    bobPeriod * (0.8 + 0.4 * unitOf(mix(square, 0xB0C)));
+
 /// How far a float is lifted at [t] seconds, in art pixels: -1, 0 or 1, a
-/// sine of [bobPeriod] with a phase of its own square [square]. Still: 0.
+/// sine of its own pace ([bobPeriodOf]) and its own phase, both seeded by
+/// its first square [square]. Still: 0.
 int bobAt(int square, double? t) {
   if (t == null) return 0;
   final phase = unitOf(mix(square, 0xB0B)) * 2 * math.pi;
-  return math.sin(2 * math.pi * t / bobPeriod + phase).round();
+  return math.sin(2 * math.pi * t / bobPeriodOf(square) + phase).round();
+}
+
+/// How far the object [group] of [c] is lifted at [t], in art pixels: a
+/// float ([floatKinds]) on water bobs ([bobAt], by its first square), 0
+/// anything else or still. A person on one of its squares rides with it,
+/// in step with that float only (owner, 2026-12-13: "People standing on
+/// them should bob too together with the object").
+int floatBob(CaseDef c, List<int> group, double? t) {
+  if (t == null || group.isEmpty) return 0;
+  final first = c.cells[group.first];
+  if (first.kind < 0 || !floatKinds.contains(c.kinds[first.kind].name)) {
+    return 0;
+  }
+  if (floorOf(c.areas[first.area].name, c.setting) != 'water') return 0;
+  return bobAt(group.first, t);
 }
 
 /// How long a train car takes to bob up and down once, in seconds: slower

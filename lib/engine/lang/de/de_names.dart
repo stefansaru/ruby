@@ -640,7 +640,9 @@ const Map<String, DeArea> deAreas = <String, DeArea>{
   'museum|Hall': DeArea('Halle', _f),
   'Garden': DeArea('Garten', _m),
   'Garage': DeArea('Garage', _f),
-  'Sand': DeArea('Sand', _m),
+  // "auf dem Sand" (2026-12-13, after the owner's English ruling of 09:30:
+  // "im Sand" reads as buried in it; "im" until then).
+  'Sand': DeArea('Sand', _m, 'auf'),
   'Sea': DeArea('Meer', _n, 'auf'),
   'Pier': DeArea('Seebrücke', _f, 'auf'),
   'Cafe': DeArea('Café', _n),

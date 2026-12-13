@@ -1035,7 +1035,7 @@ const List<SettingDef> todaySettings = <SettingDef>[
       KindSpec('i', 'picnic blanket', sit: true, shape: Shape.two),
       KindSpec('e', 'raft', sit: true, shape: Shape.two),
       KindSpec('v', 'volleyball net', sit: false, shape: Shape.three),
-      KindSpec('s', 'surfboard', sit: false, shape: Shape.two),
+      KindSpec('s', 'surfboard', sit: true, shape: Shape.two),
       KindSpec('m', 'air mattress', sit: true, shape: Shape.two),
       KindSpec('h', 'corner bench', sit: true, shape: Shape.ell),
       KindSpec('j', 'beach ball', sit: false),

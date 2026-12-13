@@ -43,30 +43,28 @@ solution A=1:3:4 B=1:4:3 C=1:1:1 V=1:2:2
   '''
 case tutorial-002
 setting beach
-area A Sea
-area B Cafe
+area A Rocks
+area B Sea
 area C Sand
-kind a sit canoe
-kind o block long table
-kind c sit stool
-kind s block surfboard
+kind k block small rock
+kind b sit boat
+kind s sit surfboard
 grid Beach 4 4
-A.. A.. Bc. Bo2
-A.. Aa1 A.. Bo2
-A.. Aa1 A.. B..
-Cs3 Cs3 C.. C..
-open Beach 1 3 W window
-open Beach 1 4 E window
-open Beach 3 4 W window
-person A Adam m
+B.. Bb1 B.. B..
+B.. Bb1 Ak. A..
+C.. C.. C.. C..
+Cs2 Cs2 C.. C..
+person A Anna f
 person B Bea f
-person C Carl m
-silent V Victor m
-clue A is in B
-clue B is beside a
-clue B is row 2
-clue C is beside s
-solution A=1:3:4 B=1:2:1 C=1:4:3 V=1:1:2
+person C Cora f
+silent V Viola f
+clue A is in C
+clue A is col 4
+clue B is beside s
+clue B is row 4
+clue C is row 2
+clue C is beside b
+solution A=1:3:4 B=1:4:3 C=1:2:1 V=1:1:2
 ''',
   '''
 case tutorial-003
@@ -393,27 +391,29 @@ solution A=1:3:1 B=1:4:4 C=1:1:2 V=1:2:3
 case tutorial-014
 setting beach
 area A Rocks
-area B Dunes
-area C Sea
+area B Sand
+area C Cafe
 kind k block small rock
-kind x block big rock
-kind y block dune
-kind s block surfboard
+kind i sit picnic blanket
+kind o block long table
+kind c sit stool
 grid Beach 4 4
-A.. Ax1 A.. A..
-Ak. Ax1 A.. A..
-C.. C.. B.. By.
-Cs2 Cs2 C.. C..
+C.. Co2 B.. Bi1
+Cc. Co2 B.. Bi1
+A.. Ak. B.. B..
+A.. A.. B.. B..
+open Beach 1 1 N window
+open Beach 1 1 W window
 person A Anna f
 person B Ben m
 person C Carl m
-silent V Val m
-clue A is in C
-clue B is beside s
-clue B is col 3
-clue C is beside k
-extra A is row 3
-solution A=1:3:2 B=1:4:3 C=1:1:1 V=1:2:4
+silent V Vicky f
+clue A is row 2
+clue A is on i
+clue B is beside o
+clue C is in A
+extra C is row 4
+solution A=1:2:4 B=1:1:1 C=1:4:2 V=1:3:3
 ''',
   '''
 case tutorial-015
@@ -1105,30 +1105,29 @@ solution A=1:4:1 B=1:3:2 C=1:2:4 V=1:1:3
   '''
 case tutorial-038
 setting beach
-area A Cafe
-area B Sand
-area C Sea
+area A Sand
+area B Rocks
+area C Cafe
+kind s sit surfboard
+kind j block beach ball
+kind k block small rock
 kind t block small table
 kind c sit stool
-kind s block surfboard
-kind k block small rock
-kind a sit canoe
 grid Beach 4 4
-B.. B.. Bs1 Bs1
-B.. B.. C.. C..
-Ac. C.. Ca2 C..
-At. C.. Ca2 Ck.
-open Beach 3 1 W window
-open Beach 4 1 E window
+Cc. Ct. A.. As1
+B.. B.. A.. As1
+Bk. B.. A.. A..
+B.. B.. A.. Aj.
+open Beach 1 1 N window
+open Beach 1 1 S window
 person A Adam m
-person B Ben m
+person B Bea f
 person C Carl m
-silent V Vince m
-clue A is in B
-clue B is col 4
-clue C is beside s
-extra A is col 1
-solution A=1:2:1 B=1:3:4 C=1:1:2 V=1:4:3
+silent V Vlad m
+clue A is on c
+clue B is beside k
+clue C is row 4
+solution A=1:1:1 B=1:3:2 C=1:4:3 V=1:2:4
 ''',
   '''
 case tutorial-039
@@ -1459,28 +1458,26 @@ solution A=1:1:1 B=1:3:3 C=1:2:4 V=1:4:2
   '''
 case tutorial-050
 setting beach
-area A Rocks
-area B Dunes
+area A Pier
+area B Rocks
 area C Sea
+kind 3 sit deckchair
 kind k block small rock
-kind y block dune
-kind b sit boat
+kind q sit swim ring
 grid Beach 4 4
-C.. A.. Ak. A..
-C.. C.. A.. A..
-C.. Cb1 B.. B..
-C.. Cb1 B.. By.
-person A Anna f
+C.. Cq. A.. A..
+C.. A3. A.. A..
+C.. A.. A3. B..
+B.. Bk. Bk. B..
+person A Adam m
 person B Ben m
-person C Carl m
-silent V Vanda f
-clue A is beside b
-clue A is row 4
-clue B is col 4
-clue B is beside k
-clue C is in A
-extra C is row 2
-solution A=1:4:1 B=1:1:4 C=1:2:3 V=1:3:2
+person C Cora f
+silent V Victor m
+clue A is beside q
+clue B is row 4
+clue C is on 3
+clue C is col 3
+solution A=1:1:1 B=1:4:4 C=1:3:3 V=1:2:2
 ''',
   '''
 case book-detective-01-02
@@ -1811,26 +1808,27 @@ solution A=1:4:1 B=1:1:3 C=1:2:4 V=1:3:2
   '''
 case tutorial-062
 setting beach
-area A Pier
+area A Dunes
 area B Sea
 area C Rocks
-kind 3 sit deckchair
-kind m sit air mattress
-kind x block big rock
+kind y block dune
+kind z block beach grass
+kind a sit canoe
+kind k block small rock
 grid Beach 4 4
-Cx2 Cx2 C.. A..
-C.. C.. A.. A3.
-Bm1 B.. A.. A..
-Bm1 B.. B.. B..
-person A Adam m
-person B Bea f
-person C Cora f
-silent V Val m
-clue A is in C
-clue B is row 3
-clue B is beside m
-clue C is on 3
-solution A=1:1:3 B=1:3:2 C=1:2:4 V=1:4:1
+A.. A.. A.. Az1
+C.. Ck. Ay. Az1
+B.. Ba2 Ba2 A..
+B.. B.. B.. A..
+person A Anna f
+person B Ben m
+person C Carl m
+silent V Viola f
+clue A is row 1
+clue B is beside a
+clue B is col 2
+clue C is in C
+solution A=1:1:3 B=1:4:2 C=1:2:1 V=1:3:4
 ''',
   '''
 case tutorial-063
@@ -2853,27 +2851,31 @@ solution A=1:4:3 B=1:2:1 C=1:1:2 V=1:3:4
   '''
 case tutorial-098
 setting beach
-area A Dunes
-area B Sea
-area C Sand
-kind y block dune
-kind q sit swim ring
+area A Sand
+area B Cafe
+area C Sea
 kind i sit picnic blanket
+kind t block small table
+kind c sit stool
+kind s sit surfboard
 grid Beach 4 4
-B.. B.. B.. Bq.
-B.. Bq. B.. C..
-Ay. C.. C.. C..
-A.. C.. Ci1 Ci1
-person A Adam m
-person B Ben m
+C.. C.. A.. Ai1
+C.. C.. A.. Ai1
+C.. C.. A.. A..
+Cs2 Cs2 Bc. Bt.
+open Beach 4 3 W window
+open Beach 4 4 E window
+person A Anna f
+person B Bea f
 person C Carl m
-silent V Vicky f
-clue A is in C
-clue B is on q
-clue C is beside i
-clue C is row 4
-extra A is row 3
-solution A=1:3:3 B=1:1:4 C=1:4:2 V=1:2:1
+silent V Vanda f
+clue A is in A
+clue A is row 3
+clue B is row 2
+clue B is beside i
+clue C is on s
+clue C is col 2
+solution A=1:3:4 B=1:2:3 C=1:4:2 V=1:1:1
 ''',
   '''
 case tutorial-099
@@ -3205,26 +3207,31 @@ solution A=1:2:1 B=1:3:3 C=1:1:2 V=1:4:4
 case tutorial-110
 setting beach
 area A Sand
-area B Rocks
-area C Dunes
-kind j block beach ball
-kind x block big rock
+area B Dunes
+area C Cafe
+kind s sit surfboard
 kind y block dune
+kind n behind till counter
+kind r block reading lamp
 grid Beach 4 4
-Cy. C.. Bx1 B..
-A.. A.. Bx1 B..
-Aj. A.. B.. B..
-Aj. A.. B.. B..
+As1 As1 B.. By.
+A.. A.. B.. C..
+A.. Cn2 Cn2 C..
+C.. C.. Cr. C..
+open Beach 2 4 N window
+open Beach 3 2 N window
+open Beach 4 1 N window
 person A Anna f
 person B Bea f
-person C Cora f
+person C Carl m
 silent V Vera f
-clue A is row 1
-clue B is row 4
-clue B is beside j
-clue C is in A
-extra C is row 2
-solution A=1:1:4 B=1:4:2 C=1:2:1 V=1:3:3
+clue A is col 3
+clue A is in C
+clue B is on s
+clue B is col 2
+clue C is beside r
+extra C is row 4
+solution A=1:3:3 B=1:1:2 C=1:4:4 V=1:2:1
 ''',
   '''
 case tutorial-111
@@ -3556,30 +3563,29 @@ solution A=1:4:4 B=1:1:1 C=1:3:2 V=1:2:3
   '''
 case tutorial-122
 setting beach
-area A Cafe
-area B Dunes
-area C Rocks
-kind t block small table
+area A Sand
+area B Cafe
+area C Dunes
+kind s sit surfboard
+kind o block long table
 kind c sit stool
 kind y block dune
-kind k block small rock
 grid Beach 4 4
-By. A.. A.. A..
-By. Ac. At. A..
-B.. Ck. C.. C..
-B.. B.. B.. B..
+B.. B.. As1 A..
+Bc. Bo2 As1 A..
+B.. Bo2 A.. A..
+C.. Cy. C.. A..
 open Beach 1 2 N window
-open Beach 2 2 S window
-open Beach 2 3 S window
-person A Anna f
+open Beach 2 2 E window
+open Beach 3 1 W window
+person A Adam m
 person B Bea f
 person C Carl m
 silent V Vicky f
-clue A is in B
-clue A is col 3
-clue B is beside y
-clue C is on c
-solution A=1:4:3 B=1:3:1 C=1:2:2 V=1:1:4
+clue A is on c
+clue B is col 2
+clue C is beside s
+solution A=1:2:1 B=1:1:2 C=1:3:3 V=1:4:4
 ''',
   '''
 case tutorial-123
@@ -4266,28 +4272,30 @@ solution A=1:2:4 B=1:3:2 C=1:4:1 V=1:1:3
   '''
 case tutorial-146
 setting beach
-area A Sand
-area B Rocks
-area C Dunes
-kind 3 sit deckchair
-kind k block small rock
-kind y block dune
-kind z block beach grass
+area A Cafe
+area B Sea
+area C Sand
+kind n behind till counter
+kind a sit canoe
+kind i sit picnic blanket
 grid Beach 4 4
-Bk. A.. Cy. C..
-B.. A.. C.. C..
-A.. A.. C.. C..
-A.. A3. Cz1 Cz1
+A.. An1 An1 A..
+C.. B.. Ba2 B..
+C.. B.. Ba2 B..
+Ci3 Ci3 B.. B..
+open Beach 1 1 N window
+open Beach 1 1 W window
+open Beach 1 4 E window
 person A Anna f
-person B Ben m
-person C Cora f
-silent V Val m
-clue A is col 4
-clue A is beside z
-clue B is in C
-clue C is beside 3
-extra B is beside y
-solution A=1:3:4 B=1:2:3 C=1:4:1 V=1:1:2
+person B Bea f
+person C Carl m
+silent V Vicky f
+clue A is beside n
+clue B is row 2
+clue B is beside a
+clue C is on i
+clue C is col 1
+solution A=1:1:4 B=1:2:2 C=1:4:1 V=1:3:3
 ''',
   '''
 case tutorial-147
@@ -4409,32 +4417,30 @@ solution A=1:4:1 B=1:1:4 C=1:3:3 V=1:2:2
   '''
 case book-detective-02-11
 setting beach
-area A Rocks
-area B Sea
-area C Cafe
-kind x block big rock
+area A Sand
+area B Cafe
+area C Rocks
 kind w sit towel
-kind e sit raft
 kind t block small table
 kind c sit stool
+kind k block small rock
 grid Beach 4 4
-A.. Ax1 B.. B..
-A.. Ax1 B.. B..
-A.. A.. Be2 Be2
-Aw. A.. Ct. Cc.
-open Beach 4 3 S window
-open Beach 4 3 W window
+A.. A.. Aw. A..
+Aw. Bt. Bc. B..
+A.. Ck. C.. B..
+A.. C.. C.. B..
+open Beach 2 2 S window
+open Beach 2 3 N window
+open Beach 2 3 S window
 person A Adam m
 person B Bea f
-person C Cora f
-silent V Vanda f
-clue A is in A
-clue B is beside x
-clue B is row 1
-clue C is col 4
-clue C is on e
-extra A is row 4
-solution A=1:4:2 B=1:1:1 C=1:3:4 V=1:2:3
+person C Carl m
+silent V Vlad m
+clue A is beside t
+clue B is in A
+clue B is row 4
+clue C is row 3
+solution A=1:2:3 B=1:4:1 C=1:3:4 V=1:1:2
 ''',
   '''
 case tutorial-152
@@ -4615,27 +4621,27 @@ solution A=1:3:3 B=1:1:1 C=1:4:2 V=1:2:4
   '''
 case tutorial-158
 setting beach
-area A Sea
-area B Pier
-area C Dunes
-kind q sit swim ring
-kind 1 block barrel
+area A Dunes
+area B Sea
+area C Pier
 kind y block dune
+kind b sit boat
+kind 0 sit deck hatch
 grid Beach 4 4
-A.. B.. C.. C..
-A.. B1. Cy. C..
-A.. B.. B.. Cy.
-A.. Aq. C.. C..
+A.. A.. A.. A..
+A.. Ay. Bb1 Bb1
+Ay. C0. B.. B..
+A.. C.. B.. B..
 person A Anna f
-person B Bea f
-person C Cora f
+person B Ben m
+person C Carl m
 silent V Vanda f
-clue A is on q
-clue B is beside y
-clue C is col 3
+clue A is beside y
+clue B is beside b
+clue B is col 3
 clue C is in C
-extra B is col 4
-solution A=1:4:2 B=1:2:4 C=1:1:3 V=1:3:1
+extra A is col 1
+solution A=1:2:1 B=1:3:3 C=1:4:2 V=1:1:4
 ''',
   '''
 case tutorial-159
@@ -5303,31 +5309,29 @@ solution A=1:3:2 B=1:4:3 C=1:1:4 V=1:2:1
   '''
 case tutorial-182
 setting beach
-area A Cafe
-area B Sand
+area A Sea
+area B Rocks
 area C Dunes
-kind 2 behind corner cafe counter
-kind 3 sit deckchair
+kind q sit swim ring
+kind k block small rock
+kind i sit picnic blanket
 kind y block dune
 grid Beach 4 4
-A21 A21 A.. A..
-A21 B.. A.. A..
-A.. B3. B.. C..
-B.. B.. C.. Cy.
-open Beach 1 4 N window
-open Beach 1 4 E window
-open Beach 3 1 W window
+Cy. C.. B.. B..
+C.. C.. Bk. B..
+A.. A.. Bi1 B..
+A.. Aq. Bi1 B..
 person A Anna f
-person B Ben m
+person B Bea f
 person C Cora f
-silent V Vlad m
-clue A is beside 3
-clue A is row 4
-clue B is in B
-clue C is on 2
-clue C is row 1
-extra B is row 3
-solution A=1:4:2 B=1:3:3 C=1:1:1 V=1:2:4
+silent V Victor m
+clue A is in A
+clue B is col 3
+clue C is row 3
+clue C is beside q
+extra A is row 4
+extra B is beside k
+solution A=1:4:1 B=1:1:3 C=1:3:2 V=1:2:4
 ''',
   '''
 case tutorial-183
@@ -5654,27 +5658,30 @@ solution A=1:3:2 B=1:2:3 C=1:4:4 V=1:1:1
   '''
 case tutorial-194
 setting beach
-area A Rocks
-area B Sea
-area C Dunes
+area A Sand
+area B Cafe
+area C Rocks
+kind 3 sit deckchair
+kind n behind till counter
 kind k block small rock
-kind q sit swim ring
-kind y block dune
 grid Beach 4 4
-Bq. B.. B.. Bq.
-Cy. B.. B.. Ak.
-C.. C.. Cy. A..
-C.. C.. C.. A..
-person A Adam m
+Bn1 Bn1 C.. C..
+B.. Ck. C.. C..
+B.. B.. A.. C..
+B.. B.. A3. Ck.
+open Beach 1 2 E window
+open Beach 1 2 S window
+open Beach 4 2 E window
+person A Anna f
 person B Bea f
 person C Carl m
-silent V Val m
-clue A is col 2
-clue A is beside q
-clue B is col 1
-clue C is beside k
-extra B is in C
-solution A=1:1:2 B=1:4:1 C=1:3:4 V=1:2:3
+silent V Vince m
+clue A is in C
+clue B is on n
+clue B is col 2
+clue C is beside 3
+extra A is row 2
+solution A=1:2:4 B=1:1:2 C=1:3:3 V=1:4:1
 ''',
   '''
 case tutorial-195

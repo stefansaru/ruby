@@ -226,12 +226,21 @@ places below lists at least three:
 
 | Objects | Can be on it | Squares |
 |---|---|---|
-| bed, car, boat, tractor, lifeboat, canoe, sofa, sleigh, rickshaw; picnic blanket, wagon, raft, air mattress, diving board, slide, seesaw; bathtub (since 2026-12-07) | yes | 2 in a line |
-| long table, counter, bookcase, hedge (or 3 round a corner); wardrobe, clothes rack, piano, pool table, display case, blackboard, trough, surfboard, big rock | no | 2 in a line |
+| bed, car, boat, tractor, lifeboat, canoe, sofa, sleigh, rickshaw; picnic blanket, wagon, raft, air mattress, diving board, slide, seesaw; bathtub (since 2026-12-07); surfboard (since 2026-12-13) | yes | 2 in a line |
+| long table, counter, bookcase, hedge (or 3 round a corner); wardrobe, clothes rack, piano, pool table, display case, blackboard, trough, big rock | no | 2 in a line |
 | long sofa, long bench; long rug, footbridge, fallen tree, bus | yes | 3 in a line |
 | fence (across only, since 2026-12-03); log pile, ladder, volleyball net | no | 3 in a line |
 | corner sofa; corner bench | yes | 3 round a corner |
 | kitchen corner counter; corner desk, flower bed, reeds | no | 3 round a corner |
+
+**The surfboard holds a piece (2026-12-13).** Owner, 09:14 (input/morning_surfboard_nobody.png):
+"Why people can't be on the surfboard? This doesn't make sense." Ruled by multiple choice:
+people may be on the surfboard, the air mattress and the swim ring, in every mode with people
+(the air mattress and the swim ring already were). The surfboard is `sit`, so its card says
+"People can be on it."; on the Sea it bobs with the person on it
+(docs/features/BoardLife.md). Cats keep their own table (GEN-070). *Why:* a surfboard is
+made to stand on; "no" was the first draft of 2026-11, never ruled. The beach cases were made
+again, and the books follow the app (no freeze).
 
 **The bathtub holds a piece (2026-12-07).** Owner, problem 118: "Why can nobody be in the
 bathtub? People should be able to be in the bath."; ruled "Everyone, every mode". The
@@ -724,7 +733,7 @@ see docs/process/DoneLog.md (2026-12-11, more22).
 | picnic blanket | i | yes | 2 in a line |
 | raft | e | yes | 2 in a line |
 | volleyball net | v | no | 3 in a line |
-| surfboard | s | no | 2 in a line |
+| surfboard | s | yes (since 2026-12-13) | 2 in a line |
 | air mattress | m | yes | 2 in a line |
 | corner bench | h | yes | 3 round a corner |
 | beach ball | j | no | 1 |

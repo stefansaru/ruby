@@ -83,60 +83,57 @@ solution A=1:5:6 B=1:7:8 C=1:4:2 D=1:1:1 E=1:6:3 F=1:8:4 G=1:3:7 V=1:2:5
   '''
 case expert-002
 setting beach
-area A Dunes
+area A Sand
 area B Sea
-area C Cafe
-area D Pier
-area E Sand
-area F Rocks
-kind y block dune
-kind x block big rock
+area C Pier
+area D Rocks
+area E Cafe
+area F Dunes
+kind i sit picnic blanket
+kind p block palm
+kind j block beach ball
+kind 1 block barrel
 kind k block small rock
-kind a sit canoe
-kind q sit swim ring
-kind t block small table
-kind c sit stool
-kind l sit long bench
-kind 0 sit deck hatch
-kind s block surfboard
+kind n behind till counter
+kind y block dune
+kind w sit towel
 grid Beach 8 8
-D.. D.. Bx3 B.. B.. B.. B.. B..
-D.. D.. Bx3 B.. B.. B.. B.. Ba2
-D.. D.. B.. B.. B.. B.. B.. Ba2
-Dl4 Dl4 Dl4 D0. B.. B.. Bq. B..
-F.. D.. D.. D.. C.. B.. B.. Bk.
-Fk. F.. F.. Ct. Cc. Bk. B.. B..
-E.. E.. E.. E.. Ay. Bx1 Bx1 B..
-Es5 Es5 E.. E.. A.. A.. Ay. A..
-open Beach 5 5 W window
-open Beach 6 5 S window
-person A Anna f hat,scarf
-person B Ben m
-person C Carl m hat
-person D Dana f glasses
-person E Eva f
-person F Finn m glasses
-person G Gus m hat,scarf
-silent V Vince m
-clue A is beside q
-clue B is line col 0
-clue B is in C|D
-clue C is areacorner
-clue D is not areacorner
-clue D is in A|F
-clue D is line col l
-clue E is col 5
-clue F is col 1
-clue G is not in B
-extra A is not sees x
-extra A is line col x
-extra C is not sees y
-extra C is in B|C
-extra E is in B|D
-extra F is not sees l
-extra F is not sees 0
-extra G is sees y
-solution A=1:3:7 B=1:5:4 C=1:1:8 D=1:6:2 E=1:2:5 F=1:7:1 G=1:8:6 V=1:4:3
+D.. D.. Dk. D.. Ai2 Ai2 Ap. A..
+B.. B.. D.. Ap. A.. A.. A.. A..
+B.. B.. B.. A.. A.. A.. Ai1 A..
+B.. B.. Bj. A.. A.. A.. Ai1 F..
+Bj. C1. En3 En3 E.. F.. F.. F..
+C.. C.. E.. E.. Fp. F.. F.. F..
+C.. C.. F.. F.. F.. Fw. Fi4 F..
+C.. F.. Fy. F.. F.. F.. Fi4 F..
+open Beach 5 3 W window
+open Beach 5 5 E window
+open Beach 6 3 W window
+person A Anna f glasses
+person B Ben m glasses,scarf
+person C Carl m hat,glasses
+person D Dana f scarf
+person E Eli m
+person F Finn m hat,glasses
+person G Gina f
+silent V Vicky f
+clue A dir C 0 1
+clue B others f 0
+clue C with A
+clue D is col 5
+clue D only beside p
+clue E is beside 1
+clue F dir G 1 -1
+clue F others m 1
+clue F is not areacorner
+clue G is row 1
+clue * count 0 on i
+extra A is areacorner
+extra A is row 8
+extra B is beside j
+extra C is sees n
+extra G is beside k
+solution A=1:8:8 B=1:3:3 C=1:5:7 D=1:2:5 E=1:6:2 F=1:7:1 G=1:1:4 V=1:4:6
 ''',
   '''
 case expert-003
@@ -883,60 +880,61 @@ solution A=1:3:2 B=1:5:1 C=1:1:6 D=1:7:3 E=1:4:8 F=1:8:5 G=1:6:7 V=1:2:4
   '''
 case expert-014
 setting beach
-area A Sand
-area B Rocks
-area C Sea
-area D Dunes
-area E Cafe
-area F Pier
-kind i sit picnic blanket
-kind x block big rock
-kind k block small rock
+area A Sea
+area B Pier
+area C Dunes
+area D Cafe
+area E Sand
+area F Rocks
+kind m sit air mattress
+kind q sit swim ring
+kind 3 sit deckchair
 kind y block dune
-kind t block small table
-kind c sit stool
-kind n behind till counter
-kind l sit long bench
+kind 2 behind corner cafe counter
+kind s sit surfboard
+kind d sit sunbed
+kind k block small rock
 grid Beach 8 8
-F.. Fl5 Fl5 Fl5 F.. C.. C.. C..
-F.. En4 En4 F.. F.. C.. C.. C..
-E.. E.. E.. F.. F.. B.. Bx2 Ck.
-En3 En3 E.. E.. B.. B.. Bx2 C..
-E.. Ec. E.. E.. E.. D.. Dy. Ck.
-E.. Et. E.. E.. E.. D.. Dy. A..
-E.. E.. E.. E.. E.. D.. D.. Ai1
-Et. Ec. E.. E.. E.. E.. A.. Ai1
-open Beach 3 1 W window
-open Beach 4 4 N window
-open Beach 7 5 E window
-open Beach 2 2 N door
-person A Anna f glasses
-person B Ben m hat
-person C Cora f glasses,scarf
-person D Dana f
-person E Eva f glasses
+D.. D.. D.. E.. E.. E.. F.. Fk.
+D22 D.. D.. D.. E.. E.. E.. E..
+D22 D22 D.. D.. E.. E.. E.. E..
+A.. Aq. C.. E.. E.. E.. E.. Es4
+Am1 Am1 Cy. Ed. E.. Ed. E.. Es4
+A.. A.. Cy. C.. C.. Es3 Es3 E..
+A.. A.. B.. B.. B.. B.. B3. B..
+A.. A.. B.. B.. B.. B.. B.. B3.
+open Beach 1 1 W window
+open Beach 2 1 W window
+open Beach 2 4 E window
+person A Anna f hat,glasses
+person B Bea f
+person C Carl m hat,glasses
+person D Dan m scarf
+person E Eva f
 person F Finn m
-person G Gus m hat,glasses
-silent V Vera f
-clue A is sees n
-clue B is beside y
-clue B offset C 1 *
-clue C alone
-clue D offset B -2 *
-clue E others glasses 1
-clue E is front window
-clue F is col 5
-clue G is in B|E
-clue G is line row n
-clue G is not in B
-extra A is not sees c
-extra A is line col t
-extra B is areacorner
-extra C is in A
-extra D is not border
-extra E is in C|E
-extra F is line row t
-solution A=1:1:2 B=1:7:7 C=1:6:8 D=1:5:6 E=1:3:1 F=1:8:5 G=1:4:3 V=1:2:4
+person G Gina f glasses
+silent V Vanda f
+clue A is in E|F
+clue B is not areacorner
+clue B alone
+clue C is on 2
+clue D is on s
+clue E alonewith C G
+clue E offset F * -2
+clue F dist D 3
+clue G is row 1
+clue * group hat not border
+extra A is not border
+extra A is not sees d
+extra B is line row s
+extra C is row 3
+extra D is line col 3
+extra D is line row y
+extra E is in D|E
+extra F is sees 3
+extra G is in A|D
+extra G is areacorner
+solution A=1:4:5 B=1:5:1 C=1:3:2 D=1:6:7 E=1:2:4 F=1:8:6 G=1:1:3 V=1:7:8
 ''',
   '''
 case expert-015
@@ -2489,64 +2487,59 @@ solution A=1:8:5 B=1:3:3 C=1:1:4 D=1:4:8 E=1:2:1 F=1:6:6 G=1:5:2 V=1:7:7
   '''
 case expert-038
 setting beach
-area A Dunes
+area A Sand
 area B Rocks
-area C Sand
-area D Cafe
+area C Cafe
+area D Dunes
 area E Pier
 area F Sea
-kind y block dune
+kind j block beach ball
+kind k block small rock
 kind i sit picnic blanket
 kind w sit towel
-kind x block big rock
-kind u block umbrella
-kind t block small table
-kind c sit stool
-kind 1 block barrel
-kind s block surfboard
-kind j block beach ball
-kind m sit air mattress
+kind 2 behind corner cafe counter
+kind y block dune
+kind 3 sit deckchair
+kind b sit boat
+kind q sit swim ring
+kind e sit raft
 grid Beach 8 8
-A.. A.. A.. A.. Bx2 F.. F.. F..
-Ay. A.. Ay. A.. Bx2 Fs3 F.. F..
-D.. A.. Aw. B.. B.. Fs3 F.. F..
-D.. D.. A.. B.. F.. F.. F.. C..
-Dc. Dc. Ai1 F.. F.. F.. C.. Cu.
-Dt. Dt. Ai1 F.. F.. Fj. F.. Fj.
-D.. D.. A.. F.. F.. F.. F.. E1.
-D.. D.. A.. F.. Fm4 Fm4 E.. E..
-open Beach 4 2 N window
-open Beach 5 1 W window
-open Beach 5 2 E window
-person A Adam m hat,scarf
-person B Ben m scarf
+E.. E.. E.. F.. F.. F.. C.. C..
+E3. F.. F.. F.. F.. C.. C.. C22
+Fq. Fb3 F.. Fe4 Fe4 C.. C22 C22
+F.. Fb3 F.. F.. Bw. B.. C.. C..
+A.. Aj. Bk. B.. B.. B.. D.. D..
+A.. B.. B.. B.. B.. B.. Dy. D..
+A.. A.. Aj. B.. B.. Bk. B.. D..
+A.. A.. B.. B.. Bi1 Bi1 B.. B..
+open Beach 2 6 N window
+open Beach 2 6 W window
+open Beach 2 8 E window
+open Beach 4 6 N door
+person A Anna f scarf
+person B Bea f
 person C Cora f glasses
-person D Dana f scarf
-person E Eva f scarf
-person F Faye f hat,glasses,scarf
-person G Gina f hat
-silent V Vanda f
-clue A offset G -1 -1
-clue B others hat 1
-clue C dir A -1 1
-clue D dist A 10
-clue E is not beside m
-clue E is not border
-clue F is sees y
-clue G is front window
-clue G is in D
-extra A is in C|D
-extra A is sees c
-extra B is not sees y
-extra B is line col y
-extra C is not sees m
-extra C is in A|F
-extra D is not sees c
-extra D is not sees 1
-extra E is in B|D
-extra F is row 2
-extra G is row 5
-solution A=1:4:1 B=1:6:3 C=1:1:8 D=1:8:7 E=1:3:5 F=1:2:4 G=1:5:2 V=1:7:6
+person D Dan m hat
+person E Eli m hat
+person F Faye f glasses,scarf
+person G Gus m glasses,scarf
+silent V Victor m
+clue A is row 7
+clue B offset E * -1
+clue C dist B 12
+clue D is on 2
+clue E with A
+clue E others scarf 1
+clue F is sees k
+clue G is beside j
+extra A is line col e
+extra B is line col j
+extra B is areacorner
+extra C is in C|E
+extra D is line row e
+extra E is not sees i
+extra F is front window
+solution A=1:7:5 B=1:8:2 C=1:2:8 D=1:3:7 E=1:6:3 F=1:1:6 G=1:5:1 V=1:4:4
 ''',
   '''
 case expert-039
@@ -4096,64 +4089,60 @@ solution A=1:1:4 B=1:7:5 C=1:6:8 D=1:5:7 E=1:4:6 F=1:3:2 G=1:8:1 V=1:2:3
   '''
 case expert-062
 setting beach
-area A Rocks
+area A Cafe
 area B Sea
-area C Cafe
+area C Sand
 area D Dunes
-area E Pier
-area F Sand
-kind k block small rock
-kind b sit boat
-kind q sit swim ring
-kind e sit raft
-kind o block long table
+area E Rocks
+area F Pier
+kind t block small table
 kind c sit stool
-kind y block dune
-kind f block fence
+kind o block long table
+kind e sit raft
+kind k block small rock
 kind 3 sit deckchair
-kind w sit towel
-kind d sit sunbed
+kind i sit picnic blanket
+kind y block dune
 grid Beach 8 8
-D.. D.. Dk. Dk. D.. D.. Dy. A..
-D.. D.. D.. D.. Dy. D.. Ak. A..
-D.. Df4 Df4 Df4 D.. Cc. E.. E3.
-F.. F.. D.. D.. C.. Co3 E.. B..
-F.. Fd. D.. C.. C.. Co3 Bq. Bb1
-F.. F.. D.. C.. B.. B.. B.. Bb1
-F.. F.. D.. D.. Be2 Be2 B.. B..
-F.. Fw. Fw. D.. D.. B.. B.. B..
-open Beach 4 5 N window
-open Beach 5 4 W window
-open Beach 6 4 W window
-open Beach 4 6 E door
+A.. A.. Ac. Ci4 C.. C.. C3. C..
+A.. A.. At. Ci4 C.. Ci3 C.. C..
+Ac. A.. C.. C.. C.. Ci3 C.. C3.
+Ao1 A.. D.. D.. D.. C.. Ek. E..
+Ao1 A.. D.. Dy. Be2 E.. E.. E..
+D.. Di5 Di5 B.. Be2 Ei6 Ei6 Ek.
+F.. F3. B.. B.. B.. B.. E.. E..
+F.. F.. F.. B.. Bk. E.. E.. E..
+open Beach 1 1 N window
+open Beach 1 2 N window
+open Beach 5 2 E window
 person A Adam m scarf
-person B Bea f hat
-person C Cora f glasses
-person D Dan m glasses,scarf
+person B Ben m glasses
+person C Carl m hat,scarf
+person D Dan m hat,glasses
 person E Eva f glasses
-person F Faye f scarf
+person F Finn m
 person G Gina f
-silent V Vera f
-clue A offset D -2 *
-clue A is beside y
-clue B is beside b
-clue C dir G 1 0
-clue D others any 1
-clue E is in E
-clue F is line col o
-clue G offset C * 1
-clue G is not sees o
-clue * count 1 on e
-extra A only beside k
-extra B is line col k
-extra C is in E|F
-extra C is in D|F
-extra D is not sees e
-extra D is not sees k
-extra E is not sees 3
-extra F is in A|D
-extra G is not border
-solution A=1:2:4 B=1:5:7 C=1:8:2 D=1:4:1 E=1:3:8 F=1:1:6 G=1:6:3 V=1:7:5
+silent V Vanda f
+clue A offset C -1 -3
+clue A is sees k
+clue B is in D|E
+clue B is beside i
+clue C notwith F
+clue D only on i
+clue E alone
+clue E is row 1
+clue F is in C|E
+clue F is not areacorner
+clue G only beside 3
+extra A is in A|B
+extra B is not sees o
+extra C is not sees e
+extra C is not sees i
+extra D is in A|D
+extra E is in A
+extra F is line row i
+extra G is line row t
+solution A=1:7:5 B=1:5:6 C=1:8:8 D=1:6:2 E=1:1:1 F=1:3:4 G=1:2:7 V=1:4:3
 ''',
   '''
 case expert-063
@@ -4934,64 +4923,66 @@ solution A=1:5:5 B=1:2:3 C=1:8:4 D=1:4:6 E=1:9:7 F=1:7:9 G=1:1:1 H=1:6:2 V=1:3:8
   '''
 case expert-074
 setting beach
-area A Dunes
-area B Rocks
-area C Pier
+area A Cafe
+area B Pier
+area C Dunes
 area D Sand
 area E Sea
-area F Cafe
-kind y block dune
-kind i sit picnic blanket
-kind p block palm
-kind x block big rock
-kind w sit towel
-kind h sit corner bench
+area F Rocks
+kind 2 behind corner cafe counter
+kind 1 block barrel
+kind l sit long bench
 kind 0 sit deck hatch
+kind y block dune
+kind z block beach grass
+kind v block volleyball net
+kind s sit surfboard
+kind k block small rock
 kind j block beach ball
-kind b sit boat
-kind n behind till counter
-kind r block reading lamp
+kind i sit picnic blanket
 grid Beach 9 9
-C.. C.. C.. C.. C.. C.. B.. B.. Bw.
-C.. C0. C.. Ch3 C.. C.. B.. B.. Bx2
-C.. C.. Ch3 Ch3 Ej. E.. Eb5 E.. Bx2
-Di4 C.. D.. Dj. E.. E.. Eb5 E.. B..
-Di4 D.. D.. D.. E.. E.. Ej. E.. F..
-D.. D.. Dw. D.. A.. A.. A.. Ap. Fr.
-D.. D.. D.. D.. A.. A.. Ap. Fn6 Fn6
-D.. Dj. Dw. D.. A.. A.. A.. F.. F..
-D.. D.. A.. Ay. Ai1 Ai1 F.. F.. F..
+Ek. E.. E.. Es5 E.. Ej. C.. C.. A..
+E.. E.. E.. Es5 E.. C.. Cz3 Cy. A..
+Fk. F.. F.. E.. E.. C.. Cz3 C.. A21
+F.. F.. E.. E.. E.. E.. A.. A21 A21
+F.. Fi6 Fi6 E.. E.. Ek. E.. Bl2 A..
+F.. F.. D.. B.. B.. E.. B.. Bl2 A..
+D.. D.. D.. B.. B.. B.. B.. Bl2 A..
+D.. D.. D.. B.. B.. B.. B.. B.. A..
+Dv4 Dv4 Dv4 B0. B.. B1. B.. A.. A..
+open Beach 2 9 E window
+open Beach 4 9 E window
 open Beach 5 9 W window
-open Beach 8 8 W window
-open Beach 9 8 S window
-person A Adam m
-person B Ben m glasses,scarf
-person C Carl m hat
-person D Dana f hat,scarf
-person E Eva f hat
-person F Finn m glasses
-person G Gina f
-person H Hana f scarf
-silent V Vlad m
-clue A is beside n
-clue B is row 7
-clue B is not beside j
-clue C is on b
-clue D is in D|E
-clue D is not sees b
-clue D others m 1
-clue E dist G 6
-clue E is in C|F
-clue E is line col r
-clue F is beside h
-clue G is not sees r
-clue H only beside w
-extra B is line col j
-extra F is line row 0
-extra G is line row p
-extra G is sees i
-extra H is line col w
-solution A=1:8:8 B=1:7:4 C=1:3:7 D=1:4:1 E=1:9:9 F=1:2:5 G=1:6:6 H=1:5:3 V=1:1:2
+person A Adam m hat
+person B Ben m
+person C Cora f hat
+person D Dan m hat,scarf
+person E Eva f
+person F Faye f
+person G Gina f hat
+person H Hana f hat,glasses,scarf
+silent V Victor m
+clue A only beside v
+clue B notwith H
+clue B is line row 2
+clue C is line col 0
+clue D is in A|F
+clue D only beside k
+clue E is col 8
+clue F is in C|D
+clue F is areacorner
+clue G is in E
+clue H is row 1
+extra A is line col i
+extra B is in C|F
+extra C is sees s
+extra E is on l
+extra F is line row l
+extra G is beside s
+extra G is line row y
+extra H is in A|C
+extra H is not sees z
+solution A=1:8:2 B=1:3:6 C=1:5:4 D=1:4:1 E=1:7:8 F=1:6:3 G=1:2:5 H=1:1:9 V=1:9:7
 ''',
   '''
 case expert-075
@@ -5813,71 +5804,67 @@ solution A=1:8:8 B=1:2:2 C=1:4:9 D=1:7:1 E=1:9:5 F=1:5:3 G=1:1:7 H=1:3:4 V=1:6:6
 case expert-086
 setting beach
 area A Dunes
-area B Cafe
-area C Pier
+area B Rocks
+area C Cafe
 area D Sand
-area E Rocks
+area E Pier
 area F Sea
 kind y block dune
-kind 2 behind corner cafe counter
-kind c sit stool
-kind 0 sit deck hatch
-kind l sit long bench
-kind 1 block barrel
-kind 3 sit deckchair
-kind s block surfboard
+kind w sit towel
 kind k block small rock
-kind x block big rock
 kind i sit picnic blanket
+kind 2 behind corner cafe counter
+kind s sit surfboard
+kind p block palm
+kind 1 block barrel
+kind f block fence
 kind m sit air mattress
+kind q sit swim ring
 grid Beach 9 9
-E.. E.. E.. B21 B21 B.. B.. B.. B..
-E.. E.. E.. E.. B21 B.. B.. B.. Bc.
-Ex5 E.. Ek. E.. D.. D.. B.. B.. B..
-Ex5 E.. E.. E.. Ek. Ds4 D.. F.. F..
-E.. Ei6 Ei6 E.. C.. Ds4 Fm7 Fm7 F..
-C.. C.. Cl3 C.. C3. C0. C.. C.. C..
-C.. C.. Cl3 C.. C.. Cl2 Cl2 Cl2 C..
-C.. C.. Cl3 C.. C1. C0. C.. A.. Ay.
-C.. C1. C.. C.. C.. C.. C.. A.. A..
-open Beach 1 4 N window
-open Beach 1 8 N window
-open Beach 2 5 S window
-open Beach 1 4 S door
-open Beach 3 7 S door closed
-person A Anna f hat
-person B Ben m hat,glasses
-person C Cora f scarf
-person D Dana f hat,glasses,scarf
-person E Eva f glasses,scarf
-person F Finn m glasses
-person G Gus m hat,glasses,scarf
-person H Hana f scarf
-silent V Vera f
-clue A is sees 0
-clue A is line col s
-clue B others any 1
-clue C is on l
-clue D is beside 0
-clue D is line col 1
-clue E dir F 1 -1
-clue E is not beside 1
-clue F is col 8
-clue G is sees i
-clue G is line row x
-clue H with B
-clue * group hat not border
-clue * count 0 on m
+F.. F.. Fm5 Fm5 F.. F.. E.. E.. E..
+A.. A.. F.. Fq. F.. F.. E.. E.. E..
+A.. A.. Ay. Fq. F.. F.. Ef4 Ef4 Ef4
+Aw. A.. A.. Ay. F.. F.. E.. E.. E..
+C22 C.. A.. B.. Bw. Bk. B.. B.. E1.
+C22 C22 A.. B.. Bi1 Bi1 B.. B.. B..
+C.. C.. Aw. Bk. B.. B.. B.. B.. B..
+C.. C.. A.. B.. B.. D.. D.. Dp. Ds3
+C.. C.. A.. B.. B.. D.. D.. D.. Ds3
+open Beach 5 2 N window
+open Beach 6 1 W window
+open Beach 8 1 W window
+open Beach 9 3 W door closed
+person A Anna f
+person B Bea f hat,scarf
+person C Carl m hat
+person D Dan m scarf
+person E Eva f glasses
+person F Finn m hat
+person G Gina f
+person H Hana f hat
+silent V Victor m
+clue A is line col f
+clue A only beside k
+clue B dir F 0 1
+clue C dist D 9
+clue C is on m
+clue D is not sees y
+clue E is in A|E
+clue F only beside s
+clue G alonewith C
+clue H is areacorner
+clue * count 2 on w
+extra B is in C|E
 extra B is in B|E
-extra B is not sees k
-extra C is not sees l
-extra E is in C|F
-extra F is line col m
-extra F is not sees c
-extra G is beside k
-extra H is not sees x
-extra H is not sees m
-solution A=1:7:6 B=1:2:7 C=1:8:3 D=1:6:5 E=1:9:4 F=1:4:8 G=1:3:2 H=1:1:9 V=1:5:1
+extra D is in B|C
+extra D is not sees i
+extra E is sees y
+extra E is not sees 2
+extra G is in F
+extra G is row 3
+extra H is in A|B
+extra H is not sees w
+solution A=1:5:7 B=1:2:9 C=1:1:4 D=1:8:2 E=1:7:3 F=1:9:8 G=1:3:6 H=1:4:1 V=1:6:5
 ''',
   '''
 case expert-087
@@ -6701,70 +6688,66 @@ solution A=1:8:1 B=1:6:6 C=1:7:5 D=1:4:2 E=1:2:7 F=1:1:9 G=1:9:3 H=1:5:8 V=1:3:4
   '''
 case expert-098
 setting beach
-area A Pier
-area B Sea
-area C Rocks
+area A Sea
+area B Sand
+area C Cafe
 area D Dunes
-area E Sand
-area F Cafe
-kind 0 sit deck hatch
-kind l sit long bench
-kind 1 block barrel
-kind x block big rock
-kind q sit swim ring
-kind k block small rock
-kind y block dune
-kind s block surfboard
+area E Pier
+area F Rocks
+kind b sit boat
 kind 3 sit deckchair
-kind j block beach ball
-kind w sit towel
-kind t block small table
+kind 2 behind corner cafe counter
 kind c sit stool
+kind y block dune
+kind i sit picnic blanket
+kind l sit long bench
+kind k block small rock
+kind x block big rock
+kind w sit towel
 grid Beach 9 9
-E.. E.. E.. Es4 E.. E.. Ej. E.. Fc.
-E.. E.. E.. Es4 E.. E.. E.. E.. Ft.
-Es3 Es3 E.. E3. E.. E.. Ej. E.. E..
-E3. E.. Ew. E.. E.. A1. E.. Ew. E..
-Ck. Ck. C.. C.. C.. A.. A.. Dy. D..
-Bq. B.. Al1 Al1 Al1 A.. D.. D.. Dy.
-B.. B.. Bx2 Bx2 A1. A.. A.. A0. A..
-B.. B.. B.. B.. A.. A.. A.. A.. A..
-B.. Bq. B.. B.. A.. A.. A.. A0. A..
-open Beach 1 9 W window
-open Beach 2 9 W window
-person A Adam m glasses
-person B Ben m hat,glasses
-person C Carl m
-person D Dan m glasses
-person E Eva f
-person F Faye f scarf
-person G Gina f glasses
-person H Hugo m
-silent V Vince m
-clue A is in E
-clue B is sees t
-clue B is sees w
-clue C is beside j
-clue D dir F 1 -1
-clue D is row 8
-clue E is line col t
-clue E alonewith G H
-clue F is line col q
-clue G notwith A
-clue H is not beside 1
-clue * count 1 on w
-extra A is not sees t
-extra A is line col l
-extra C is not sees s
-extra C is line row j
-extra D is sees q
-extra E is not sees j
+C.. C.. C.. C.. Cc. C.. B.. B.. B..
+C.. C.. C.. C.. C.. Di4 B3. B.. B..
+C.. C.. C23 C23 C.. Di4 D.. B3. Ab1
+C.. C22 C.. C23 D.. D.. D.. A.. Ab1
+C22 C22 C.. C.. D.. D.. D.. A.. A..
+C.. C.. C.. C.. F.. Dy. Dy. E.. El5
+C.. F.. F.. F.. Fi6 F.. F.. E.. El5
+F.. Fw. Fx7 Fx7 Fi6 F.. F.. E.. El5
+F.. F.. F.. F.. Fk. F.. F.. E.. E..
+open Beach 1 2 N window
+open Beach 2 1 W window
+open Beach 5 1 W window
+open Beach 1 7 W door closed
+person A Adam m scarf
+person B Ben m hat
+person C Carl m glasses,scarf
+person D Dana f glasses,scarf
+person E Eli m
+person F Finn m
+person G Gina f hat
+person H Hugo m hat
+silent V Val m
+clue A dir E 1 -1
+clue A is front window
+clue B only on l
+clue C dir F 0 1
+clue C is in A|F
+clue D is sees c
+clue E is not beside 2
+clue F is areacorner
+clue G is col 4
+clue H is line row w
+clue * group f beside 2
+clue * group glasses not border
+extra A is not sees c
+extra C is not sees k
+extra D is line col k
+extra E is in B|C
 extra F is line row c
-extra G is in A|D
-extra G is in A|F
-extra H is in A|E
-extra H is areacorner
-solution A=1:4:3 B=1:2:8 C=1:3:6 D=1:8:1 E=1:7:9 F=1:1:2 G=1:6:5 H=1:5:7 V=1:9:4
+extra F is in C|D
+extra G is beside 2
+extra H is in D|E
+solution A=1:5:1 B=1:6:9 C=1:7:7 D=1:3:5 E=1:4:2 F=1:1:6 G=1:2:4 H=1:8:8 V=1:9:3
 ''',
   '''
 case expert-099
@@ -7593,69 +7576,68 @@ solution A=1:2:1 B=1:9:9 C=1:6:7 D=1:1:6 E=1:4:5 F=1:5:3 G=1:3:4 H=1:8:8 V=1:7:2
   '''
 case expert-110
 setting beach
-area A Sea
-area B Cafe
-area C Dunes
-area D Rocks
-area E Sand
-area F Pier
-kind a sit canoe
-kind j block beach ball
-kind k block small rock
-kind 2 behind corner cafe counter
+area A Cafe
+area B Rocks
+area C Pier
+area D Sand
+area E Sea
+area F Dunes
+kind o block long table
+kind c sit stool
 kind r block reading lamp
-kind y block dune
+kind x block big rock
+kind k block small rock
+kind g block rock pool
+kind 0 sit deck hatch
 kind i sit picnic blanket
-kind s block surfboard
-kind 1 block barrel
-kind 3 sit deckchair
+kind d sit sunbed
+kind s sit surfboard
+kind j block beach ball
+kind y block dune
 grid Beach 9 9
-B.. B22 B.. E.. E.. E.. C.. C.. C..
-B22 B22 B.. Es5 Es5 C.. Ci4 C.. Cy.
-B.. B.. D.. D.. C.. C.. Ci4 C.. C..
-Br. B.. D.. Dk. F.. F.. F.. F.. C..
-B.. B.. F.. F3. F.. F.. F.. F.. F1.
-B.. B.. F.. F1. F.. A.. F.. A.. A..
-B.. B.. B23 F.. F3. A.. A.. A.. A..
-Br. B23 B23 Ak. Ak. A.. A.. A.. A..
-B.. B.. B.. A.. Aa1 Aa1 Aj. A.. A..
-open Beach 1 2 N window
-open Beach 1 3 E window
-open Beach 9 3 E window
-open Beach 3 2 E door
-person A Anna f scarf
-person B Ben m glasses,scarf
-person C Carl m glasses
+B.. B.. B.. B.. B.. B.. B.. B.. B..
+B.. D.. Di4 Bg3 Bg3 Bk. Bx2 Bx2 B..
+D.. D.. Di4 D.. D.. B.. B.. B.. Bk.
+D.. D.. Dd. D.. D.. B.. E.. Fy. F..
+D.. D.. Di5 Di5 E.. Es6 Es6 F.. F..
+D.. Dd. D.. D.. E.. E.. E.. F.. F..
+A.. Ar. A.. D.. A.. E.. E.. Ej. E..
+A.. A.. A.. Ac. Ao1 C.. C.. C0. C..
+A.. A.. A.. A.. Ao1 C.. C.. C.. C0.
+open Beach 7 1 W window
+open Beach 7 2 N window
+open Beach 9 5 S window
+person A Anna f
+person B Ben m
+person C Carl m
 person D Dana f
-person E Eva f scarf
-person F Faye f
-person G Gus m hat,scarf
-person H Hana f
-silent V Vlad m
-clue A is line col i
-clue B is sees k
-clue C is not in F
-clue D is not sees 3
-clue E is row 6
-clue E is not border
-clue F is beside y
-clue G alonewith D
-clue G only on 3
-clue H is line row k
-clue * count 0 on a
-extra A is in A|C
-extra A is not sees k
-extra B is line col s
-extra B is in A|F
-extra C is line row i
-extra C is in D|E
-extra D is col 6
-extra D is not sees j
-extra E is in B|F
-extra F is line row 2
-extra H is in A|B
-extra H is not sees 2
-solution A=1:1:7 B=1:9:4 C=1:3:3 D=1:4:6 E=1:6:2 F=1:2:8 G=1:7:5 H=1:8:9 V=1:5:1
+person E Eva f glasses,scarf
+person F Faye f hat
+person G Gus m
+person H Hugo m
+silent V Vera f
+clue A offset E * 3
+clue A is sees i
+clue B others f 3
+clue B is front window
+clue C is areacorner
+clue D is not on d
+clue E is not beside 0
+clue F dist H 4
+clue G is beside k
+clue H is beside 0
+clue * more A F
+extra A is line row d
+extra C is not sees y
+extra C is not sees d
+extra D is line row g
+extra D is sees d
+extra E is not sees j
+extra E is not sees o
+extra F is sees 0
+extra G is sees x
+extra H is line col 0
+solution A=1:4:4 B=1:6:2 C=1:7:5 D=1:2:3 E=1:5:1 F=1:9:6 G=1:3:8 H=1:8:9 V=1:1:7
 ''',
   '''
 case expert-111
@@ -8946,49 +8928,48 @@ solution A=1:6:4 B=1:7:1 C=1:1:5 D=1:4:3 E=1:2:2 F=1:5:7 V=1:3:6
 case expert-134
 setting beach
 rule liar
-area A Dunes
-area B Cafe
-area C Sand
-area D Sea
-area E Rocks
-area F Pier
-kind y block dune
-kind o block long table
-kind c sit stool
-kind d sit sunbed
-kind m sit air mattress
-kind q sit swim ring
+area A Sea
+area B Sand
+area C Pier
+area D Rocks
+area E Cafe
+area F Dunes
 kind x block big rock
-kind k block small rock
+kind j block beach ball
+kind 3 sit deckchair
+kind v block volleyball net
 kind 0 sit deck hatch
+kind n behind till counter
+kind y block dune
 grid Beach 7 7
-F.. F.. F0. F0. D.. D.. D..
-F.. F.. F.. F.. D.. D.. Dq.
-B.. A.. Ay. A.. D.. D.. D..
-B.. B.. B.. Ek. Dq. D.. D..
-B.. B.. Cd. Ex3 Dm2 Dm2 D..
-B.. Bc. C.. Ex3 E.. D.. D..
-Bo1 Bo1 C.. E.. E.. E.. E..
+Dx3 D.. D.. C.. C.. Ax1 A..
+Dx3 D.. D.. C0. C0. Ax1 Aj.
+En4 En4 D.. C.. C.. Aj. A..
+E.. E.. B.. B.. B.. A.. A..
+B.. E.. B.. B.. A.. A.. F..
+Bv2 Bv2 Bv2 B.. B.. A.. F..
+B.. B.. B.. B3. B3. A.. Fy.
 open Beach 3 1 N window
-open Beach 3 1 E window
-open Beach 7 2 E window
+open Beach 3 1 W window
+open Beach 4 1 W window
 person A Adam m
 person B Ben m
-person C Carl m
-person D Dan m
-person E Eva f
-person F Faye f
-silent V Victor m
-clue A is line col y
-clue B is col 6
-clue C is corner
-clue D is in E
-clue D alonewith B F
-clue D is line row q
-clue E is not sees q
-clue F is line row x
-clue * more E B
-solution A=1:6:3 B=1:3:6 C=1:1:1 D=1:4:7 E=1:7:4 F=1:5:5 V=1:2:2
+person C Cora f
+person D Dana f
+person E Eli m
+person F Finn m
+silent V Viola f
+clue A is line row 0
+clue B is col 4
+clue C is in A|D
+clue D is in D
+clue D dir A -1 0
+clue D alonewith B
+clue E is in E|F
+clue E is row 5
+clue F is not sees v
+clue * more C D
+solution A=1:2:3 B=1:3:4 C=1:7:6 D=1:1:5 E=1:5:2 F=1:6:7 V=1:4:1
 ''',
   '''
 case expert-135
@@ -10264,61 +10245,61 @@ solution A=1:5:4 B=1:2:6 C=1:3:1 D=1:7:5 E=1:8:8 F=1:4:7 G=1:6:2 V=1:1:3
 case expert-158
 setting beach
 rule notouch
-area A Sand
-area B Sea
-area C Rocks
-area D Cafe
+area A Sea
+area B Dunes
+area C Cafe
+area D Rocks
 area E Pier
-area F Dunes
-kind 3 sit deckchair
-kind v block volleyball net
-kind p block palm
-kind k block small rock
+area F Sand
 kind a sit canoe
-kind x block big rock
-kind o block long table
-kind c sit stool
-kind 1 block barrel
+kind j block beach ball
 kind y block dune
-kind z block beach grass
+kind k block small rock
+kind n behind till counter
+kind x block big rock
+kind g block rock pool
+kind 0 sit deck hatch
+kind h sit corner bench
+kind 3 sit deckchair
 grid Beach 8 8
-E.. E.. E.. E.. B.. D.. Dc. Do4
-E1. E.. E.. E.. B.. Ba2 Ba2 Do4
-E1. E.. E.. E.. E.. B.. B.. D..
-F.. E.. A.. A.. E.. B.. B.. B..
-F.. F.. A.. A.. A3. C.. C.. Bk.
-Fz5 F.. Fy. Ap. A.. A.. Cx3 Cx3
-Fz5 F.. F.. A.. A.. Av1 Av1 Av1
-F.. F.. F.. A.. A.. A.. A3. A..
-open Beach 1 7 N window
-open Beach 2 8 E window
-open Beach 2 8 W window
+D.. D.. D.. B.. B.. B.. B.. B..
+D.. D.. F.. F.. F.. B.. B.. By.
+Dg4 Dx3 D.. F.. F3. B.. B.. By.
+Dg4 Dx3 E.. Eh5 Eh5 E0. E.. Bk.
+D.. A.. E.. E.. Eh5 E3. Cn2 Cn2
+A.. A.. E0. E.. E.. E.. E.. C..
+A.. Aa1 A.. E.. E.. E.. E.. C..
+A.. Aa1 Aj. A.. Aj. A.. A.. C..
+open Beach 5 7 N window
+open Beach 5 7 W window
+open Beach 5 8 E window
 person A Adam m
-person B Bea f
+person B Ben m
 person C Cora f
-person D Dana f
+person D Dan m
 person E Eli m
 person F Finn m
-person G Gina f
-silent V Vince m
-clue A is border
-clue B offset G 3 *
-clue B is beside 3
-clue C dir E -1 1
-clue D is sees o
-clue E others f 2
-clue F dir D 0 -1
-clue G is in D|F
-extra A is line row c
-extra A is not sees c
-extra B is line row 3
-extra C is not sees 3
-extra C is line col v
-extra D is in B
-extra E only beside p
-extra F is in A
-extra G is sees z
-solution A=1:1:2 B=1:8:8 C=1:6:6 D=1:2:7 E=1:7:4 F=1:4:3 G=1:5:1 V=1:3:5
+person G Gus m
+silent V Val m
+clue A dist F 7
+clue B is beside 0
+clue B is not front window
+clue C only beside g
+clue D dir G 1 -1
+clue E offset F -2 *
+clue E is in E
+clue F is in A|E
+clue G alone
+clue * more D A
+extra A is in A|C
+extra B is line row 0
+extra D is sees x
+extra D is line row y
+extra E is not sees n
+extra F is on a
+extra G is line col 0
+extra G is row 1
+solution A=1:7:8 B=1:4:5 C=1:2:1 D=1:3:3 E=1:6:4 F=1:8:2 G=1:1:6 V=1:5:7
 ''',
   '''
 case expert-159
@@ -11069,60 +11050,59 @@ case expert-170
 setting beach
 rule notouch
 area A Sand
-area B Sea
-area C Pier
-area D Cafe
-area E Dunes
-area F Rocks
+area B Cafe
+area C Dunes
+area D Pier
+area E Rocks
+area F Sea
+kind s sit surfboard
+kind j block beach ball
 kind p block palm
-kind e sit raft
-kind f block fence
-kind 0 sit deck hatch
-kind t block small table
-kind c sit stool
+kind u block umbrella
+kind 2 behind corner cafe counter
 kind y block dune
-kind x block big rock
-kind w sit towel
-kind g block rock pool
+kind i sit picnic blanket
+kind 1 block barrel
+kind k block small rock
+kind a sit canoe
 grid Beach 8 8
-A.. A.. A.. A.. E.. F.. F.. Fg4
-A.. Ap. A.. Ap. E.. Fw. F.. Fg4
-Dc. C.. C.. E.. E.. F.. Fx3 F..
-Dt. C.. C.. E.. Ey. F.. Fx3 F..
-D.. C.. C.. C.. E.. Ey. F.. F..
-Cf2 Cf2 Cf2 C.. C.. C.. F.. F..
-Be1 Be1 B.. C0. C.. C.. F.. F..
-B.. B.. B.. B.. B.. C.. F.. F..
-open Beach 3 1 E window
-open Beach 5 1 S window
+A.. A.. A.. A.. A.. Au. E.. E..
+A.. A.. A.. A.. As1 As1 E.. E..
+A.. A.. A.. A.. Aj. E.. E.. E..
+A.. A.. Ap. B.. F.. F.. Fa4 Ek.
+C.. C.. A.. B.. F.. F.. Fa4 Ek.
+C.. Cy. C.. B.. B22 B.. F.. F..
+C.. C.. C.. B.. B22 B22 D.. D..
+C.. Ci3 Ci3 D1. D.. D1. D.. D..
+open Beach 4 4 N window
+open Beach 6 5 N window
+open Beach 7 4 S window
 person A Anna f
 person B Bea f
 person C Cora f
 person D Dana f
-person E Eva f
-person F Finn m
-person G Gina f
-silent V Val m
-clue A offset F 1 2
-clue B is not areacorner
-clue C is in A|C
-clue D is line col g
-clue E is beside y
-clue F others f 1
-clue G offset F -3 *
-clue G only beside w
-extra A is in C|D
-extra A is in C|F
-extra B is in B|C
-extra B is not sees f
-extra C is col 2
-extra C is not sees c
-extra D is sees x
-extra E is col 5
-extra F is line col 0
-extra F is in C
-extra G is sees g
-solution A=1:6:6 B=1:8:3 C=1:1:2 D=1:4:8 E=1:3:5 F=1:5:4 G=1:2:7 V=1:7:1
+person E Eli m
+person F Faye f
+person G Gus m
+silent V Vince m
+clue A is in C
+clue B dir A -1 0
+clue C is on i
+clue D is col 1
+clue D dist F 8
+clue E is line row u
+clue F is in B|D
+clue G is line col a
+clue G others m 1
+extra A is line col p
+extra A is line row 2
+extra B is in E|F
+extra B is sees 2
+extra D is in A
+extra E is in D|E
+extra F only on 2
+extra G is in C|E
+solution A=1:6:3 B=1:5:5 C=1:8:2 D=1:4:1 E=1:1:8 F=1:7:6 G=1:3:7 V=1:2:4
 ''',
   '''
 case expert-171
@@ -11880,59 +11860,60 @@ solution A=1:4:6 B=1:5:1 C=1:3:2 D=1:7:7 E=1:1:8 F=1:8:4 G=1:2:5 V=1:6:3
 case expert-182
 setting beach
 rule notouch
-area A Cafe
-area B Rocks
-area C Pier
+area A Rocks
+area B Cafe
+area C Dunes
 area D Sea
-area E Sand
-area F Dunes
-kind t block small table
-kind c sit stool
+area E Pier
+area F Sand
 kind k block small rock
 kind x block big rock
-kind w sit towel
-kind h sit corner bench
-kind a sit canoe
-kind q sit swim ring
+kind 2 behind corner cafe counter
+kind c sit stool
+kind t block small table
 kind y block dune
+kind j block beach ball
+kind 3 sit deckchair
+kind 1 block barrel
+kind p block palm
 grid Beach 8 8
-B.. B.. B.. Bk. B.. Bw. B.. E..
-Bx1 Bx1 B.. B.. B.. B.. B.. E..
-B.. B.. Bx2 Bx2 B.. B.. Bk. E..
-Ac. At. F.. Fy. C.. C.. D.. Ew.
-A.. A.. F.. F.. Ch3 Dq. D.. D..
-A.. A.. Fy. Ch3 Ch3 D.. Da4 D..
-A.. At. F.. C.. C.. D.. Da4 D..
-A.. Ac. A.. C.. C.. D.. Dq. D..
-open Beach 4 1 N window
-open Beach 7 1 W window
-open Beach 8 3 N window
-open Beach 8 3 E door
+E.. E.. E3. D.. Dx3 Dx3 D.. D..
+E.. E.. E.. E.. E.. E.. D.. D..
+E.. E.. E.. E3. E.. D.. D.. D..
+A.. A.. E1. E1. E.. D.. D.. Dj.
+A.. Ak. E.. B.. B22 B.. D.. Dj.
+Ax1 A.. F.. B22 B22 B.. Bc. Bt.
+Ax1 A.. Fp. F.. B.. B.. B.. B..
+C.. Cy. C.. Cy. C.. Bc. B.. B..
+open Beach 5 5 N window
+open Beach 6 8 E window
+open Beach 8 7 S window
 person A Anna f
 person B Ben m
 person C Carl m
-person D Dana f
+person D Dan m
 person E Eva f
 person F Finn m
 person G Gus m
-silent V Victor m
-clue A is sees a
+silent V Vlad m
+clue A only beside 1
 clue B is line row t
-clue C is beside y
-clue D is line row w
-clue D is col 5
-clue E is on c
-clue F is in C|E
-clue G is line col q
-clue G is in B
-extra A is beside a
-extra A is line col a
-extra B only beside h
-extra C is col 3
-extra C is areacorner
-extra F is col 8
-extra G is line row k
-solution A=1:5:7 B=1:7:4 C=1:4:3 D=1:1:5 E=1:8:2 F=1:2:8 G=1:3:6 V=1:6:1
+clue C others m 0
+clue D only beside j
+clue E is col 4
+clue F is line row p
+clue G is beside 3
+clue * count 1 on 2
+extra A is line col 3
+extra B is line col x
+extra C is in C|E
+extra C is col 1
+extra E is not sees x
+extra E is not sees c
+extra F is beside c
+extra G is line row 3
+extra G is not sees 1
+solution A=1:5:3 B=1:6:5 C=1:8:1 D=1:3:8 E=1:2:4 F=1:7:7 G=1:1:2 V=1:4:6
 ''',
   '''
 case expert-183
@@ -12685,65 +12666,64 @@ solution A=1:4:8 B=1:6:5 C=1:7:7 D=1:3:3 E=1:1:1 F=1:5:2 G=1:8:4 V=1:2:6
 case expert-194
 setting beach
 rule notouch
-area A Sand
-area B Sea
-area C Rocks
+area A Rocks
+area B Sand
+area C Cafe
 area D Pier
-area E Cafe
-area F Dunes
-kind j block beach ball
-kind b sit boat
+area E Dunes
+area F Sea
 kind k block small rock
-kind 1 block barrel
+kind j block beach ball
+kind 2 behind corner cafe counter
+kind r block reading lamp
 kind o block long table
 kind c sit stool
+kind 0 sit deck hatch
+kind 3 sit deckchair
 kind y block dune
-kind i sit picnic blanket
-kind w sit towel
+kind z block beach grass
+kind a sit canoe
 grid Beach 8 8
-A.. A.. Aj. B.. B.. B.. B.. Bk.
-E.. A.. E.. B.. B.. B.. B.. B..
-Eo2 Eo2 Ec. E.. C.. Ck. B.. B..
-F.. F.. F.. Fi3 F.. C.. B.. B..
-F.. F.. F.. Fi3 F.. F.. Bb1 Bb1
-Fw. Fy. Fy. F.. F.. F.. D.. D1.
-F.. F.. F.. F.. F.. D.. D.. D..
-F.. F.. F.. Fw. D1. D.. D.. D..
-open Beach 2 3 E window
-open Beach 3 2 S window
-open Beach 3 4 S window
-open Beach 1 3 S door closed
-open Beach 3 5 W door
-person A Anna f
-person B Ben m
+Ak. C.. C.. C.. C.. C.. Cc. C..
+A.. C.. C21 C21 C.. C.. Co2 Co2
+B.. E.. E.. C21 Cr. C.. C.. D3.
+Bj. Ey. E.. C.. C.. C.. D.. D0.
+B.. Ez3 Ez3 C.. F.. F.. D.. D0.
+E.. E.. E.. C.. Fa4 D.. D.. D..
+F.. F.. F.. F.. Fa4 F.. D.. D..
+Fj. F.. F.. F.. F.. F.. D3. D..
+open Beach 1 6 N window
+open Beach 1 8 N window
+open Beach 3 7 E window
+open Beach 2 1 E door closed
+open Beach 3 4 W door
+person A Adam m
+person B Bea f
 person C Cora f
 person D Dan m
 person E Eli m
-person F Faye f
-person G Gina f
-silent V Victor m
-clue A is not border
-clue A is in D
-clue B is border
-clue C is row 2
-clue D is sees y
-clue E dir B 0 -1
-clue F is beside y
-clue G is in B
-clue G is line col k
-clue G is not sees b
-clue * more A E
-extra A is col 7
-extra B is line row 1
-extra B is in B|F
-extra C is not sees o
-extra C is not sees c
-extra D is not sees i
-extra D is line row w
-extra E is line col o
-extra E is not sees y
-extra F is line col j
-solution A=1:7:7 B=1:8:4 C=1:2:2 D=1:6:5 E=1:4:1 F=1:5:3 G=1:1:6 V=1:3:8
+person F Finn m
+person G Gus m
+silent V Vince m
+clue A alone
+clue B is in A
+clue C dir D -1 -1
+clue C is line row r
+clue D is line row a
+clue E is beside 2
+clue F offset B 3 3
+clue G is not sees z
+extra A is in D|E
+extra A is in E|F
+extra C is line row 2
+extra D is not sees 0
+extra D is in B|D
+extra E is line row c
+extra F is line col 2
+extra F is in A|C
+extra G is in C|F
+extra G is sees j
+solution A=1:6:2 B=1:2:1 C=1:3:6 D=1:7:7 E=1:1:3 F=1:5:4 G=1:8:5 V=1:4:8
 ''',
   '''
 case expert-195
