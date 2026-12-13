@@ -4,10 +4,10 @@ id: blackboard_lying
 variant: v2
 kind: blackboard
 group: object
-shows: "a green chalkboard with chalk stars and circles on a wheeled dark stand with a lower shelf holding books and a sponge, a cloth on the left post"
+shows: "a wide dark green blackboard in a wooden frame on two short legs, a chalk ledge with two sticks of chalk, faint smudges"
 matches_name: yes
 canvas: 128x128
-object_box: 107x98
+object_box: 88x51
 squares: 2
 orientation: lying
 front_on: yes
@@ -23,15 +23,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["green chalkboard", "dark wooden stand on castors", "chalk stars and circles", "empty lower ledge"]
+contains: [blackboard, wooden frame, legs, chalk ledge, chalk]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/partB_choices.txt): the old drawing out of the game, redrawn low in round r10"
 prompt: "school blackboard: a dark green board in a wooden frame on two legs, a chalk ledge, a few faint chalk marks but no letters, lying across: its long front side facing the viewer, its length running left to right, two squares long"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A chalkboard with doodled stars and circles on a dark wheeled frame, a lower shelf carrying a few books and a sponge, a grey cloth hung on the left upright. The gap between board and shelf is open (see-through by nature).
-
-Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the books and the sponge from the shelf and the cloth hanging on the left post; an empty chalk ledge; keep the blackboard and its stand exactly as they are"); the rest of the drawing kept. Enclosed transparent area after the edit: 11% (glass or gaps by nature, checked by eye). The old picture is replaced/blackboard_lying_v2_r7.png.
+A wide dark green blackboard in a wooden frame on two short legs, a chalk ledge with two sticks of chalk, faint smudges. Drawn by PixelLab (create_object_pro_flash, n_directions 1, the kind's kept drawing as style image) on 2026-12-13, round r10, rising at most a quarter square.

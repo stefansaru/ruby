@@ -4,10 +4,10 @@ id: feed_bin_lying
 variant: v2
 kind: feed bin
 group: object
-shows: "an open wooden feed bin with two compartments of grain, a scoop, and a bucket of grain in front"
+shows: "a long low wooden feed bin of planks, open at the top, full of grain"
 matches_name: yes
 canvas: 128x128
-object_box: 95x95
+object_box: 108x48
 squares: "2"
 orientation: lying
 front_on: yes
@@ -22,12 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["wooden feed bin", "open lid", "two compartments of grain"]
+contains: [plank bin, grain]
 contains_other_kinds: []
-issues: ["taller than wide (95x106) for a lying object (fault 4, check 5) (disputed and kept, fix round 7, 2026-12-12: the open lid stands up behind the bin; the bin itself lies across its squares, wider than tall; closing the lid made it read as a trunk, a kind of its own)"]
+issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/partB_choices.txt): the old drawing out of the game, redrawn low in round r10"
 ---
-A dark wooden bin with iron corners, its lid propped open at the back, showing two compartments of yellow grain with a scoop in one. A small metal bucket of grain stands in front with a few spilled grains. Its drawing is taller than wide.
 
-Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("close the lid of the wooden feed bin so it lies flat on top; remove the scoop, the metal bucket in front and the spilled grain; keep the bin exactly as it is"); the rest of the drawing kept. The old picture is replaced/feed_bin_lying_v2_r7.png.
+A long low wooden feed bin of planks, open at the top, full of grain. Drawn by PixelLab (create_object_pro_flash, n_directions 1, the kind's kept drawing as style image) on 2026-12-13, round r10, rising at most a quarter square.

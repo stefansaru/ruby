@@ -4,10 +4,10 @@ id: long_sofa_lying
 variant: v2
 kind: long sofa
 group: object
-shows: "a red three-seat sofa with a tall back and square arms, front-on"
+shows: "a long three-seat sofa in deep red fabric, three cushions, rounded arms, short dark feet"
 matches_name: yes
 canvas: 192x192
-object_box: 160x92
+object_box: 145x54
 squares: 3
 orientation: lying
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [sofa, three seat cushions, tall back, two arms]
+contains: [sofa, three cushions, two arms, feet]
 contains_other_kinds: []
 issues: []
 status: draft
-review: file redrawn after the second review (the earlier file is in replaced/)
+review: "owner 2026-12-13 (input/partB_choices.txt): the old drawing out of the game, redrawn low in round r10"
 ---
 
-A red fabric sofa with a tall plain back, three seat cushions and square arms, lying across three squares.
+A long three-seat sofa in deep red fabric, three cushions, rounded arms, short dark feet. Drawn by PixelLab (create_object_pro_flash, n_directions 1, the kind's kept drawing as style image) on 2026-12-13, round r10, rising at most a quarter square.

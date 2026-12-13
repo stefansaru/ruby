@@ -25,8 +25,8 @@ blank_top: no
 contains: [canvas sacks, wooden trolley, iron handle, two wheels]
 contains_other_kinds: []
 issues: []
-status: draft
-review: ""
+status: "not ok"
+review: "owner 2026-12-13 (input/partB_choices.txt): out of the game (moved to the sapphire pack); never laid again"
 ---
 
 Four tied canvas mail sacks heaped on a flat wooden platform trolley with a curved iron handle at the left and two spoked wheels. Side view across two squares.

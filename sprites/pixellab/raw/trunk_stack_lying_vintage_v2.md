@@ -25,8 +25,8 @@ blank_top: no
 contains: [two steamer trunks, brass fittings, straps, luggage tags]
 contains_other_kinds: []
 issues: []
-status: draft
-review: ""
+status: "not ok"
+review: "owner 2026-12-13 (input/partB_choices.txt): out of the game (moved to the sapphire pack); never laid again"
 ---
 
 A navy trunk stacked on a larger maroon trunk with black and brass fittings, straps and two paper luggage tags. Front-on.

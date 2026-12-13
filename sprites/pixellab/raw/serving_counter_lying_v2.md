@@ -25,8 +25,8 @@ blank_top: no   # a surface kind (table_tops.dart); this is the drawn-top varian
 contains: [steel counter, bowls of soup, food trays, tray stack, control panel, sneeze guard]
 contains_other_kinds: []
 issues: ["crowded top (fault 3)"]
-status: draft
-review: ""
+status: "not ok"
+review: "owner 2026-12-13 (input/partB_choices.txt): out of the game (moved to the sapphire pack); never laid again"
 ---
 
 A steel counter with soup bowls and trays of salad and cakes under a guard, a stack of trays on a side shelf at the left and a small control panel in the front. A stray grey fragment shows at the bottom edge.

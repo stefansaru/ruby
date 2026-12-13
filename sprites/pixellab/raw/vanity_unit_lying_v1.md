@@ -4,10 +4,10 @@ id: vanity_unit_lying
 variant: v1
 kind: vanity unit
 group: object
-shows: "a white vanity unit with a marble top, basin and tap, a tall mirror and toiletries"
+shows: "a white vanity unit with three doors, a marble top, one white basin and a chrome tap, no mirror"
 matches_name: yes
 canvas: 128x128
-object_box: 91x111
+object_box: 93x64
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,13 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [white cupboards, marble top, basin, tap, tall mirror, toiletries, toothbrush cup, soap]
+contains: [cupboard, marble top, basin, tap]
 contains_other_kinds: []
-issues: ["toiletries on the top (fault 3), minor"]
+issues: []
 status: draft
-review: "owner 2026-12-12 (second review, on the earlier file): remove light sources from v1; file redrawn after the second review (the earlier file is in replaced/)"
+review: "owner 2026-12-13 (input/partB_choices.txt): the old drawing out of the game, redrawn low in round r10"
 ---
 
-A white vanity unit with a marble top, basin and tap, a tall mirror and toiletries. Seen parts: white cupboards, marble top, basin, tap, tall mirror, toiletries, toothbrush cup, soap.
-
-Fix round 4 (2026-12-12, edit list): the potted plant removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/vanity_unit_lying_v1_r4.png.
+A white vanity unit with three doors, a marble top, one white basin and a chrome tap, no mirror. Drawn by PixelLab (create_object_pro_flash, n_directions 1, the kind's kept drawing as style image) on 2026-12-13, round r10, rising at most a quarter square.

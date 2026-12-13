@@ -4,10 +4,10 @@ id: tool_bench_lying
 variant: v2
 kind: tool bench
 group: object
-shows: "a grey tool bench with a pegboard, plans, jars, tools and a vice, open between the legs"
+shows: "a pale wooden tool bench with a vice at the left, two drawers, a hammer, a saw and a set square on top"
 matches_name: yes
 canvas: 128x128
-object_box: 108x107
+object_box: 87x48
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,13 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden top, grey pegboard, tools, plans, jars, vice]
+contains: [workbench, vice, drawers, hammer, saw, set square]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/partB_choices.txt): the old drawing out of the game, redrawn low in round r10"
 ---
 
-A grey tool bench with a pegboard, plans, jars, tools and a vice, open between the legs. Seen parts: wooden top, grey pegboard, tools, plans, jars, vice.
-
-Fix round 4 (2026-12-12, edit list): the desk lamp (inpaint), the crates, toolbox and gear under it (edit_image_pro_flash) removed; the rest of the drawing kept as it was. The old picture is replaced/tool_bench_lying_v2_r4.png.
+A pale wooden tool bench with a vice at the left, two drawers, a hammer, a saw and a set square on top. Drawn by PixelLab (create_object_pro_flash, n_directions 1, the kind's kept drawing as style image) on 2026-12-13, round r10, rising at most a quarter square.

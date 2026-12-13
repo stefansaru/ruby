@@ -25,8 +25,8 @@ blank_top: no
 contains: [two steamer trunks, brass corners, leather straps, travel stickers]
 contains_other_kinds: []
 issues: []
-status: draft
-review: ""
+status: "not ok"
+review: "owner 2026-12-13 (input/partB_choices.txt): out of the game (moved to the sapphire pack); never laid again"
 ---
 
 Two 1920s steamer trunks stacked: an olive canvas trunk on a larger dark wood trunk, both with brass corners, latches, leather straps and small travel stickers. Front-on.

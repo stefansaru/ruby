@@ -3759,3 +3759,46 @@ drawn in its wall as main ruled, B-12 B; packs made again).
 - PixelLab: 3,372 generations at the start, 3,001 at the end (371 spent, Pro Flash at 5 or 6 an
   image). Old drafts in sprites/pixellab/replaced/*_r9; every new picture has its .md; check_art
   passes (one warning: steps v2 small). Pictures output/scratch/more85/.
+
+## Part B: the still-used drawings out of the game or redrawn low (2026-12-13 night, worktree agent, round r10)
+
+- The owner's choices for the 73 drawings still used somewhere (input/partB_choices.txt; usage in
+  output/scratch/more83/partB_usage.html). Keep: nothing done. Move to sapphire and delete: every
+  use re-pointed first, then the files taken out (47 with the bank teller counter's unreachable,
+  tall h3 and h4) with the old book-only `wide/cargo_net` and `wide/window_seat` ("In principle
+  delete the old low-pixel ones"): 0.2 MB.
+- Re-pointing: `Art.wideName` (lib/widgets/art.dart): the kind's first drawing is `wide/<name>`
+  where it is still there, else its board drawing `_h1` (`_ne1` for a cornered kind), else that
+  way's blank (the bank teller, canteen and till counters, whose drawings with things on top left);
+  `Art.wide`, the glossary card, the books' "What you will see" page (book_test writes the name) and
+  `Art.long` for a way with no drawing of its own use it. The plank bridge's card and page show
+  `plank_bridge_h` and `_v` (`Art.objectName`). The long desk's h2 became its h1. The Steam Train's
+  mail sacks and trunk stacks are now copies of the shared drawings (GEN-095 keeps a Vintage copy);
+  the Grand Hotel's reception desk and the station's till counter take the shared blanks. perches.json, top_spots.json,
+  sizes.json and prompts.json `existing` lose the names of files no longer there.
+- Redrawn low by PixelLab (create_object_pro_flash, one direction, the kind's kept drawing as style
+  image, canvas 128 x 80 so the rise stays under 16 art px; installed with `install_art.py --only`):
+  bed, blackboard, bunk berth, feed bin, larder shelves, long sofa, mail sacks, pastry case, piano
+  and cargo pallet h2; tool bench h1 and h2; vanity unit h1 and h2 (none of its lying drawings was
+  left); the two luggage racks, empty (64 a square; luggage is its own kind). Highest rise 9.
+- The display case (owner, TODO): the four drawings redrawn with earrings, bracelets and a brooch
+  instead of a red gem; lesson L34 in docs/ArtPipeline.md. Scan of the installed drawings'
+  descriptions for find lookalikes: the market stall v2 (a framed picture), the safe v2 (a key
+  handle), the phone boxes (a small crown), left for the owner.
+- The drafts the owner moved out are `status: "not ok"` in their .md, so a full install never lays
+  them again (a later draft moves up: the long desk's v2 is its h1).
+- `test/widgets/art_files_test.dart`: no code, tool or art json names a drawing that is not there;
+  the removed stay out; every kind of every place (the Vintage ones too) has its glossary drawing,
+  its books' drawing and a drawing for every way it lies. `test/explore/glossary_shots_test.dart`
+  pictures the cards (RUBY_SHOTS). Pictures output/scratch/more86/.
+- PixelLab: 3,001 generations at the start, 2,859 at the end (142 spent: 24 images, four of them
+  second tries: the blackboard came as a campfire, the larder as a fruit crate, the piano as a rug,
+  the first long sofa white).
+- The plank bridge card (owner, input/plank_bridge_card.png): the drawing and its placement were
+  centred; the shore drawn into the water's square on the bank side made it look shifted over the
+  grass, so a bridge is centred on the water that shows (`BoardObjects._bankShift`). The card from
+  a long press takes its drawings from `BoardObjects.layout` (exactly the board's), the glossary
+  card the kind's board drawing (an L's `_ne1`: the kitchen corner counter's card showed an older
+  first drawing). `art_files_test` checks both over every kind, and that every object drawing is
+  centred across its canvas (frames together, two pixels): only the upright fence v1 was not
+  (moved to the middle).

@@ -20,6 +20,8 @@ import '../engine/objects.dart';
 import 'anchors.dart';
 import 'art.dart';
 import 'board_life.dart';
+import 'border_paint.dart' show borderArt, shoreMeanDepth;
+import 'border_plan.dart';
 import 'case_grid.dart' show GridGeometry, drawnDepth;
 import 'facing.dart';
 import 'grid_light.dart';
@@ -670,8 +672,13 @@ class BoardObjects {
         final p = artPixelOf(cell, dpr, onGrid.$1);
         final size = Size(plank.width * p, plank.height * p);
         final seen = art.figureBox(plank) ?? const Rect.fromLTRB(0, 0, 1, 1);
+        // Centred on the water that shows: a bank drawn into the square on
+        // one side only (the shore, R1, about 5.5 of its 64 pixels deep)
+        // makes the water narrower there (owner, 2026-12-13,
+        // input/plank_bridge_card.png: "shifted left over the grass").
         final topLeft =
-            rect.center -
+            rect.center +
+            _bankShift(group.first) * cell -
             Offset(seen.center.dx * size.width, seen.center.dy * size.height);
         box = _snap(topLeft & size);
       }
@@ -774,6 +781,36 @@ class BoardObjects {
       kind: name,
     );
   }
+
+  /// How far, in squares, the middle of the water on [square] lies from
+  /// the square's middle: half a shore's depth away from each side where
+  /// the land's bank is drawn on this square (`BorderPainter._shores`).
+  Offset _bankShift(int square) {
+    final x = c.cells[square];
+    final plan = _plans[x.grid] ??= BorderPlan.make(c, x.grid);
+    var dx = 0.0;
+    var dy = 0.0;
+    for (final e in plan.edges) {
+      if (e.kind != BorderKind.blend || e.blend != BlendStyle.shore) continue;
+      if (e.owner != square) continue;
+      final side = e.owner == e.cell
+          ? e.side
+          : Side.values[(e.side.index + 2) % 4];
+      switch (side) {
+        case Side.west:
+          dx += 1;
+        case Side.east:
+          dx -= 1;
+        case Side.north:
+          dy += 1;
+        case Side.south:
+          dy -= 1;
+      }
+    }
+    return Offset(dx, dy) * (shoreMeanDepth / borderArt / 2);
+  }
+
+  final Map<int, BorderPlan> _plans = <int, BorderPlan>{};
 
   ObjectLayout? _long(
     Art art,

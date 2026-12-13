@@ -25,8 +25,8 @@ blank_top: no
 contains: [canvas sacks, luggage tags, railed trolley, two wheels]
 contains_other_kinds: []
 issues: []
-status: draft
-review: ""
+status: "not ok"
+review: "owner 2026-12-13 (input/partB_choices.txt): out of the game (moved to the sapphire pack); never laid again"
 ---
 
 A pile of grey, olive and cream sacks with paper tags on a trolley with wooden end rails and two spoked wheels.

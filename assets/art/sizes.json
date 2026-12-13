@@ -1017,22 +1017,6 @@
    ],
    "status": "draft"
   },
-  "decor/hills_beach_1x1_6.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "decor/hills_beach_1x1_v6.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
   "decor/hills_beach_1x2_1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
@@ -1081,22 +1065,6 @@
    ],
    "status": "draft"
   },
-  "decor/hills_beach_1x2_4.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    128
-   ],
-   "source": "decor/hills_beach_1x2_v4.png",
-   "squares": [
-    1,
-    2
-   ],
-   "status": "draft"
-  },
   "decor/hills_beach_2x1_1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
@@ -1123,38 +1091,6 @@
     64
    ],
    "source": "decor/hills_beach_2x1_v2.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_beach_2x1_3.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "decor/hills_beach_2x1_v3.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_beach_2x1_4.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "decor/hills_beach_2x1_v4.png",
    "squares": [
     2,
     1
@@ -1193,70 +1129,6 @@
    ],
    "status": "draft"
   },
-  "decor/hills_desert_1x1_3.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "decor/hills_desert_1x1_v3.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_desert_1x1_4.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "decor/hills_desert_1x1_v4.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_desert_1x1_5.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "decor/hills_desert_1x1_v5.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_desert_1x1_6.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    64
-   ],
-   "source": "decor/hills_desert_1x1_v6.png",
-   "squares": [
-    1,
-    1
-   ],
-   "status": "draft"
-  },
   "decor/hills_desert_1x2_1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
@@ -1289,38 +1161,6 @@
    ],
    "status": "draft"
   },
-  "decor/hills_desert_1x2_3.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    128
-   ],
-   "source": "decor/hills_desert_1x2_v3.png",
-   "squares": [
-    1,
-    2
-   ],
-   "status": "draft"
-  },
-  "decor/hills_desert_1x2_4.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    64,
-    128
-   ],
-   "source": "decor/hills_desert_1x2_v4.png",
-   "squares": [
-    1,
-    2
-   ],
-   "status": "draft"
-  },
   "decor/hills_desert_2x1_1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
@@ -1347,38 +1187,6 @@
     64
    ],
    "source": "decor/hills_desert_2x1_v2.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_desert_2x1_3.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "decor/hills_desert_2x1_v3.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "decor/hills_desert_2x1_4.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "decor/hills_desert_2x1_v4.png",
    "squares": [
     2,
     1
@@ -9164,56 +8972,36 @@
    "status": "draft"
   },
   "objects/luggage_rack.png": {
-   "before": [
-    58,
-    58
-   ],
-   "bytes_after": 1097,
-   "bytes_before": 2588,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    32,
-    42
+    64,
+    64
    ],
+   "source": "raw/luggage_rack_v1.png",
    "squares": [
     1,
     1
    ],
-   "sure": null
+   "status": "draft"
   },
   "objects/luggage_rack_2.png": {
-   "before": [
-    59,
-    59
-   ],
-   "bytes_after": 1054,
-   "bytes_before": 2606,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    32,
-    42
+    64,
+    64
    ],
+   "source": "raw/luggage_rack_v2.png",
    "squares": [
     1,
     1
    ],
-   "sure": null
+   "status": "draft"
   },
   "objects/mannequin.png": {
    "how": "pixellab64",
@@ -9974,29 +9762,6 @@
     1
    ],
    "status": "draft"
-  },
-  "objects/plank_bridge.png": {
-   "before": null,
-   "bytes_after": 424,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    32,
-    42
-   ],
-   "squares": [
-    1,
-    1
-   ],
-   "sure": null
   },
   "objects/plank_bridge_h.png": {
    "how": "pixellab64",
@@ -18579,24 +18344,6 @@
    "squares": null,
    "sure": 0.35
   },
-  "ui/ornaments/cat/paw.png": {
-   "before": [
-    128,
-    117
-   ],
-   "bytes_after": 17276,
-   "bytes_before": 18208,
-   "group": "ui",
-   "how": "lossless",
-   "measured": 26.6,
-   "per_square": null,
-   "size": [
-    128,
-    117
-   ],
-   "squares": null,
-   "sure": 0.7
-  },
   "ui/ornaments/cat/paw_trail.png": {
    "before": [
     384,
@@ -19881,121 +19628,6 @@
    ],
    "status": "draft"
   },
-  "vintage/wide/coal_heap.png": {
-   "before": null,
-   "bytes_after": 1075,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    64,
-    42
-   ],
-   "squares": [
-    2,
-    1
-   ],
-   "sure": null
-  },
-  "vintage/wide/coal_heap_h1.png": {
-   "before": null,
-   "bytes_after": 1075,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    64,
-    42
-   ],
-   "squares": [
-    2,
-    1
-   ],
-   "sure": null
-  },
-  "vintage/wide/coal_heap_h2.png": {
-   "before": null,
-   "bytes_after": 1444,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    64,
-    42
-   ],
-   "squares": [
-    2,
-    1
-   ],
-   "sure": null
-  },
-  "vintage/wide/coal_heap_v1.png": {
-   "before": null,
-   "bytes_after": 1302,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    32,
-    74
-   ],
-   "squares": [
-    1,
-    2
-   ],
-   "sure": null
-  },
-  "vintage/wide/coal_heap_v2.png": {
-   "before": null,
-   "bytes_after": 1092,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    32,
-    74
-   ],
-   "squares": [
-    1,
-    2
-   ],
-   "sure": null
-  },
   "vintage/wide/mail_sacks.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -20006,38 +19638,6 @@
     98
    ],
    "source": "raw/mail_sacks_lying_vintage_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "vintage/wide/mail_sacks_h1.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 34,
-   "size": [
-    128,
-    98
-   ],
-   "source": "raw/mail_sacks_lying_vintage_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "vintage/wide/mail_sacks_h2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 40,
-   "size": [
-    128,
-    104
-   ],
-   "source": "raw/mail_sacks_lying_vintage_v2.png",
    "squares": [
     2,
     1
@@ -20111,29 +19711,6 @@
    "bytes_after": 1420,
    "bytes_before": null,
    "copy_of": "wide/reception_desk_h1.png",
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    64,
-    42
-   ],
-   "squares": [
-    2,
-    1
-   ],
-   "sure": null
-  },
-  "vintage/wide/reception_desk_h1_blank.png": {
-   "before": null,
-   "bytes_after": 737,
-   "bytes_before": null,
    "group": "board",
    "how": "grid32",
    "measured": null,
@@ -20304,29 +19881,6 @@
    "how": "grid32",
    "measured": null,
    "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; the Steam Train station keeps this drawing (GEN-095, GEN-100, 2026-12-12); since 2026-12-12 night the blank counter with the board's tops laid on it by hand (Pillow), the card terminal facing the customer and the till seen from its back (owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/vintage_till_counter_h1_r8.png)",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    64,
-    42
-   ],
-   "squares": [
-    2,
-    1
-   ],
-   "sure": null
-  },
-  "vintage/wide/till_counter_h1_blank.png": {
-   "before": null,
-   "bytes_after": 220,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; the Steam Train station keeps this drawing (GEN-095, GEN-100, 2026-12-12)",
    "per_square": 32,
    "phone_changed": null,
    "phone_diff": null,
@@ -20595,38 +20149,6 @@
    ],
    "status": "draft"
   },
-  "vintage/wide/trunk_stack_h1.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 46,
-   "size": [
-    128,
-    110
-   ],
-   "source": "raw/trunk_stack_lying_vintage_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "vintage/wide/trunk_stack_h2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 40,
-   "size": [
-    128,
-    104
-   ],
-   "source": "raw/trunk_stack_lying_vintage_v2.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "vintage/wide/trunk_stack_v1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -20819,38 +20341,6 @@
    ],
    "status": "draft"
   },
-  "wide/bank_teller_counter.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 34,
-   "size": [
-    128,
-    98
-   ],
-   "source": "raw/bank_teller_counter_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "wide/bank_teller_counter_h1.png": {
-   "how": "pixellab64",
-   "note": "glass made visible (opaque pale blue at 205 of 255) by the gameplay audit of 2026-12-12, B-13",
-   "per_square": 64,
-   "rise": 34,
-   "size": [
-    128,
-    98
-   ],
-   "source": "raw/bank_teller_counter_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/bank_teller_counter_h1_blank.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -20867,22 +20357,6 @@
    ],
    "status": "draft"
   },
-  "wide/bank_teller_counter_h2.png": {
-   "how": "pixellab64",
-   "note": "glass made visible (opaque pale blue at 205 of 255) by the gameplay audit of 2026-12-12, B-13",
-   "per_square": 64,
-   "rise": 36,
-   "size": [
-    128,
-    100
-   ],
-   "source": "raw/bank_teller_counter_lying_v2.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/bank_teller_counter_h2_blank.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -20893,38 +20367,6 @@
     91
    ],
    "source": "raw/bank_teller_counter_lying_blank_v2.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "wide/bank_teller_counter_h3.png": {
-   "how": "pixellab64",
-   "note": "glass made visible (opaque pale blue at 205 of 255) by the gameplay audit of 2026-12-12, B-13",
-   "per_square": 64,
-   "rise": 30,
-   "size": [
-    128,
-    94
-   ],
-   "source": "raw/bank_teller_counter_lying_v3.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "wide/bank_teller_counter_h4.png": {
-   "how": "pixellab64",
-   "note": "glass made visible (opaque pale blue at 205 of 255) by the gameplay audit of 2026-12-12, B-13",
-   "per_square": 64,
-   "rise": 33,
-   "size": [
-    128,
-    97
-   ],
-   "source": "raw/bank_teller_counter_lying_v4.png",
    "squares": [
     2,
     1
@@ -21136,22 +20578,6 @@
    "squares": [
     1,
     2
-   ],
-   "status": "draft"
-  },
-  "wide/barrier.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    192,
-    64
-   ],
-   "source": "raw/barrier_lying_v1.png",
-   "squares": [
-    3,
-    1
    ],
    "status": "draft"
   },
@@ -21891,22 +21317,6 @@
    ],
    "status": "draft"
   },
-  "wide/bed.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 23,
-   "size": [
-    128,
-    87
-   ],
-   "source": "raw/bed_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/bed_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -21927,10 +21337,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 23,
+   "rise": 0,
    "size": [
     128,
-    87
+    64
    ],
    "source": "raw/bed_lying_v2.png",
    "squares": [
@@ -22051,22 +21461,6 @@
    ],
    "status": "draft"
   },
-  "wide/blackboard.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "raw/blackboard_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/blackboard_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -22087,10 +21481,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 36,
+   "rise": 0,
    "size": [
     128,
-    100
+    64
    ],
    "source": "raw/blackboard_lying_v2.png",
    "squares": [
@@ -22211,22 +21605,6 @@
    ],
    "status": "draft"
   },
-  "wide/bookcase.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 9,
-   "size": [
-    128,
-    73
-   ],
-   "source": "raw/bookcase_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/bookcase_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -22259,22 +21637,6 @@
    ],
    "status": "draft"
   },
-  "wide/bunk_berth.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 9,
-   "size": [
-    128,
-    73
-   ],
-   "source": "raw/bunk_berth_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/bunk_berth_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -22295,10 +21657,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 40,
+   "rise": 0,
    "size": [
     128,
-    104
+    64
    ],
    "source": "raw/bunk_berth_lying_v2.png",
    "squares": [
@@ -22499,38 +21861,6 @@
    ],
    "status": "draft"
   },
-  "wide/canteen_counter.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 21,
-   "size": [
-    128,
-    85
-   ],
-   "source": "raw/serving_counter_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "wide/canteen_counter_h1.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 21,
-   "size": [
-    128,
-    85
-   ],
-   "source": "raw/serving_counter_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/canteen_counter_h1_blank.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -22541,22 +21871,6 @@
     79
    ],
    "source": "raw/serving_counter_lying_blank_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "wide/canteen_counter_h2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 23,
-   "size": [
-    128,
-    87
-   ],
-   "source": "raw/serving_counter_lying_v2.png",
    "squares": [
     2,
     1
@@ -22723,32 +22037,6 @@
    ],
    "status": "draft"
   },
-  "wide/cargo_net.png": {
-   "before": [
-    240,
-    80
-   ],
-   "bytes_after": 3126,
-   "bytes_before": 8351,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 0,
-   "size": [
-    96,
-    32
-   ],
-   "squares": [
-    3,
-    1
-   ],
-   "sure": null
-  },
   "wide/cargo_net_h1.png": {
    "before": [
     240,
@@ -22854,22 +22142,6 @@
    ],
    "sure": null
   },
-  "wide/cargo_pallet.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 6,
-   "size": [
-    128,
-    70
-   ],
-   "source": "raw/cargo_pallet_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/cargo_pallet_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -22887,30 +22159,20 @@
    "status": "draft"
   },
   "wide/cargo_pallet_h2.png": {
-   "before": [
-    160,
-    80
-   ],
-   "bytes_after": 1950,
-   "bytes_before": 5923,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
+   "per_square": 64,
+   "rise": 0,
    "size": [
-    64,
-    42
+    128,
+    64
    ],
+   "source": "raw/cargo_pallet_lying_v2.png",
    "squares": [
     2,
     1
    ],
-   "sure": null
+   "status": "draft"
   },
   "wide/cargo_pallet_v1.png": {
    "how": "pixellab64",
@@ -23616,22 +22878,6 @@
    ],
    "status": "draft"
   },
-  "wide/clothes_rack.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "raw/clothes_rack_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/clothes_rack_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -23816,22 +23062,6 @@
     2
    ],
    "sure": 0.44
-  },
-  "wide/coffee_bar.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 13,
-   "size": [
-    128,
-    77
-   ],
-   "source": "raw/coffee_bar_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
   },
   "wide/coffee_bar_h1.png": {
    "how": "pixellab64",
@@ -24972,30 +24202,14 @@
    ],
    "sure": null
   },
-  "wide/display_case.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 11,
-   "size": [
-    128,
-    75
-   ],
-   "source": "raw/display_case_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/display_case_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 11,
+   "rise": 9,
    "size": [
     128,
-    75
+    73
    ],
    "source": "raw/display_case_lying_v1.png",
    "squares": [
@@ -25008,10 +24222,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 16,
+   "rise": 0,
    "size": [
     128,
-    80
+    64
    ],
    "source": "raw/display_case_lying_v2.png",
    "squares": [
@@ -25644,22 +24858,6 @@
    ],
    "status": "draft"
   },
-  "wide/drying_rack.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "raw/drying_rack_lying_v2.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/drying_rack_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -25813,22 +25011,6 @@
    ],
    "status": "draft"
   },
-  "wide/fallen_tree.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    192,
-    64
-   ],
-   "source": "raw/fallen_tree_lying_v1.png",
-   "squares": [
-    3,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/fallen_tree_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -25929,10 +25111,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 33,
+   "rise": 0,
    "size": [
     128,
-    97
+    64
    ],
    "source": "raw/feed_bin_lying_v2.png",
    "squares": [
@@ -28441,22 +27623,6 @@
    ],
    "status": "draft"
   },
-  "wide/larder_shelves.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 8,
-   "size": [
-    128,
-    72
-   ],
-   "source": "raw/larder_shelves_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/larder_shelves_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -28477,10 +27643,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 39,
+   "rise": 8,
    "size": [
     128,
-    103
+    72
    ],
    "source": "raw/larder_shelves_lying_v2.png",
    "squares": [
@@ -28598,22 +27764,6 @@
    "squares": [
     1,
     2
-   ],
-   "status": "draft"
-  },
-  "wide/log_pile.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    192,
-    64
-   ],
-   "source": "raw/log_pile_lying_v1.png",
-   "squares": [
-    3,
-    1
    ],
    "status": "draft"
   },
@@ -28761,32 +27911,16 @@
    ],
    "status": "draft"
   },
-  "wide/long_desk.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 19,
-   "size": [
-    128,
-    83
-   ],
-   "source": "raw/long_desk_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/long_desk_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 19,
+   "rise": 4,
    "size": [
     128,
-    83
+    68
    ],
-   "source": "raw/long_desk_lying_v1.png",
+   "source": "raw/long_desk_lying_v2.png",
    "squares": [
     2,
     1
@@ -28803,22 +27937,6 @@
     64
    ],
    "source": "raw/long_desk_lying_blank_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "wide/long_desk_h2.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 4,
-   "size": [
-    128,
-    68
-   ],
-   "source": "raw/long_desk_lying_v2.png",
    "squares": [
     2,
     1
@@ -28985,22 +28103,6 @@
    ],
    "status": "draft"
   },
-  "wide/long_sofa.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    192,
-    64
-   ],
-   "source": "raw/long_sofa_lying_v1.png",
-   "squares": [
-    3,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/long_sofa_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -29021,10 +28123,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 30,
+   "rise": 0,
    "size": [
     192,
-    94
+    64
    ],
    "source": "raw/long_sofa_lying_v2.png",
    "squares": [
@@ -29209,22 +28311,6 @@
    ],
    "status": "draft"
   },
-  "wide/mail_sacks.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "raw/mail_sacks_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/mail_sacks_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -29245,10 +28331,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 28,
+   "rise": 0,
    "size": [
     128,
-    92
+    64
    ],
    "source": "raw/mail_sacks_lying_v2.png",
    "squares": [
@@ -29369,22 +28455,6 @@
    ],
    "status": "draft"
   },
-  "wide/pastry_case.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 9,
-   "size": [
-    128,
-    73
-   ],
-   "source": "raw/pastry_case_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/pastry_case_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -29405,10 +28475,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 42,
+   "rise": 9,
    "size": [
     128,
-    106
+    73
    ],
    "source": "raw/pastry_case_lying_v2.png",
    "squares": [
@@ -29449,22 +28519,6 @@
    ],
    "status": "draft"
   },
-  "wide/piano.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 4,
-   "size": [
-    128,
-    68
-   ],
-   "source": "raw/piano_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/piano_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -29485,10 +28539,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 45,
+   "rise": 4,
    "size": [
     128,
-    109
+    68
    ],
    "source": "raw/piano_lying_v2.png",
    "squares": [
@@ -32466,22 +31520,6 @@
    ],
    "status": "draft"
   },
-  "wide/skylight.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 0,
-   "size": [
-    128,
-    64
-   ],
-   "source": "raw/skylight_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/skylight_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -33090,60 +32128,6 @@
    ],
    "status": "draft"
   },
-  "wide/till_counter.png": {
-   "before": [
-    160,
-    80
-   ],
-   "bytes_after": 530,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; since 2026-12-12 night the same as till_counter_h1 (owner, \"Behind\")",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    128,
-    64
-   ],
-   "source": "sales_counter_lying_blank_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "wide/till_counter_h1.png": {
-   "before": [
-    160,
-    80
-   ],
-   "bytes_after": 530,
-   "bytes_before": null,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; since 2026-12-12 night the blank counter with the board's tops laid on it by hand (Pillow), the card terminal facing the customer and the till seen from its back (owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/till_counter_h1_r8.png)",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    128,
-    64
-   ],
-   "source": "sales_counter_lying_blank_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/till_counter_h1_blank.png": {
    "how": "pixellab64",
    "note": "the gameplay audit of 2026-12-12 (output/audit_2026-12-12/fixed.md), laid on the grid of 64 a square with install_art.lay",
@@ -33154,33 +32138,6 @@
     64
    ],
    "source": "sales_counter_lying_blank_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
-  "wide/till_counter_h2.png": {
-   "before": [
-    160,
-    80
-   ],
-   "bytes_after": 532,
-   "bytes_before": 4712,
-   "group": "board",
-   "how": "grid32",
-   "measured": null,
-   "note": "the Detective redraw of 2026-12-11 (docs/ArtStyle.md 18, docs/Art.md 12.67): an AI draft on the guide's grid of 32 art pixels a square, touched up by hand; a draft until the owner's verdict; since 2026-12-12 night the blank counter with the board's tops laid on it by hand (Pillow), the card terminal facing the customer and the till seen from its back (owner, 2026-12-12 22:18, \"Behind\"; the old one in sprites/pixellab/replaced/till_counter_h2_r8.png)",
-   "per_square": 32,
-   "phone_changed": null,
-   "phone_diff": null,
-   "rebuild_error": null,
-   "rise": 10,
-   "size": [
-    128,
-    64
-   ],
-   "source": "sales_counter_lying_blank_v2.png",
    "squares": [
     2,
     1
@@ -33347,30 +32304,14 @@
    ],
    "status": "draft"
   },
-  "wide/tool_bench.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 41,
-   "size": [
-    128,
-    105
-   ],
-   "source": "raw/tool_bench_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/tool_bench_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 41,
+   "rise": 4,
    "size": [
     128,
-    105
+    68
    ],
    "source": "raw/tool_bench_lying_v1.png",
    "squares": [
@@ -33383,10 +32324,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 45,
+   "rise": 0,
    "size": [
     128,
-    109
+    64
    ],
    "source": "raw/tool_bench_lying_v2.png",
    "squares": [
@@ -33775,127 +32716,6 @@
    ],
    "sure": null
   },
-  "wide/tram.png": {
-   "before": [
-    384,
-    128
-   ],
-   "bytes_after": 8575,
-   "bytes_before": 57807,
-   "group": "board",
-   "how": "down",
-   "measured": 101.4,
-   "per_square": 80,
-   "phone_changed": 0.0167,
-   "phone_diff": 0.0314,
-   "rebuild_error": null,
-   "size": [
-    240,
-    80
-   ],
-   "squares": [
-    3,
-    1
-   ],
-   "sure": 0.59
-  },
-  "wide/tram_h1.png": {
-   "before": [
-    384,
-    128
-   ],
-   "bytes_after": 8575,
-   "bytes_before": 57807,
-   "copy_of": "wide/tram.png",
-   "group": "board",
-   "how": "down",
-   "measured": 101.4,
-   "per_square": 80,
-   "phone_changed": 0.0167,
-   "phone_diff": 0.0314,
-   "rebuild_error": null,
-   "size": [
-    240,
-    80
-   ],
-   "squares": [
-    3,
-    1
-   ],
-   "sure": 0.59
-  },
-  "wide/tram_h2.png": {
-   "before": [
-    384,
-    128
-   ],
-   "bytes_after": 7395,
-   "bytes_before": 56756,
-   "group": "board",
-   "how": "down",
-   "measured": 96.5,
-   "per_square": 80,
-   "phone_changed": 0.008,
-   "phone_diff": 0.0251,
-   "rebuild_error": null,
-   "size": [
-    240,
-    80
-   ],
-   "squares": [
-    3,
-    1
-   ],
-   "sure": 0.57
-  },
-  "wide/tram_v1.png": {
-   "before": [
-    128,
-    384
-   ],
-   "bytes_after": 4108,
-   "bytes_before": 52509,
-   "group": "board",
-   "how": "own",
-   "measured": 49.9,
-   "per_square": 53,
-   "phone_changed": 0.0001,
-   "phone_diff": 0.0282,
-   "rebuild_error": 0.0364,
-   "size": [
-    53,
-    159
-   ],
-   "squares": [
-    1,
-    3
-   ],
-   "sure": 0.62
-  },
-  "wide/tram_v2.png": {
-   "before": [
-    128,
-    384
-   ],
-   "bytes_after": 3472,
-   "bytes_before": 46959,
-   "group": "board",
-   "how": "own",
-   "measured": 47.7,
-   "per_square": 49,
-   "phone_changed": 0.0,
-   "phone_diff": 0.0184,
-   "rebuild_error": 0.0222,
-   "size": [
-    49,
-    147
-   ],
-   "squares": [
-    1,
-    3
-   ],
-   "sure": 0.53
-  },
   "wide/trough.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -33976,22 +32796,6 @@
    ],
    "status": "draft"
   },
-  "wide/trunk_stack.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 8,
-   "size": [
-    128,
-    72
-   ],
-   "source": "raw/trunk_stack_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/trunk_stack_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -34053,22 +32857,6 @@
    "squares": [
     1,
     2
-   ],
-   "status": "draft"
-  },
-  "wide/two-seat_sofa.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 2,
-   "size": [
-    128,
-    66
-   ],
-   "source": "raw/two-seat_sofa_lying_v1.png",
-   "squares": [
-    2,
-    1
    ],
    "status": "draft"
   },
@@ -34136,30 +32924,14 @@
    ],
    "status": "draft"
   },
-  "wide/vanity_unit.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 49,
-   "size": [
-    128,
-    113
-   ],
-   "source": "raw/vanity_unit_lying_v1.png",
-   "squares": [
-    2,
-    1
-   ],
-   "status": "draft"
-  },
   "wide/vanity_unit_h1.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 49,
+   "rise": 2,
    "size": [
     128,
-    113
+    66
    ],
    "source": "raw/vanity_unit_lying_v1.png",
    "squares": [
@@ -34172,10 +32944,10 @@
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
    "per_square": 64,
-   "rise": 51,
+   "rise": 7,
    "size": [
     128,
-    115
+    71
    ],
    "source": "raw/vanity_unit_lying_v2.png",
    "squares": [
@@ -34341,22 +33113,6 @@
    "squares": [
     1,
     2
-   ],
-   "status": "draft"
-  },
-  "wide/wardrobe.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
-   "per_square": 64,
-   "rise": 5,
-   "size": [
-    128,
-    69
-   ],
-   "source": "raw/wardrobe_lying_v1.png",
-   "squares": [
-    2,
-    1
    ],
    "status": "draft"
   },
@@ -35080,30 +33836,6 @@
    ],
    "status": "draft"
   },
-  "wide/window_seat.png": {
-   "before": [
-    256,
-    128
-   ],
-   "bytes_after": 5579,
-   "bytes_before": 34477,
-   "group": "board",
-   "how": "down",
-   "measured": 79.4,
-   "per_square": 80,
-   "phone_changed": 0.002,
-   "phone_diff": 0.0247,
-   "rebuild_error": null,
-   "size": [
-    160,
-    80
-   ],
-   "squares": [
-    2,
-    1
-   ],
-   "sure": 0.6
-  },
   "wide/window_seat_h1.png": {
    "before": [
     256,
@@ -35310,22 +34042,6 @@
    "squares": [
     1,
     2
-   ],
-   "status": "draft"
-  },
-  "wide/wrapping_table.png": {
-   "how": "pixellab64",
-   "note": "PixelLab, with its drawn frames, laid on the grid of 64 a square by tool/pixellab/install_dropins.py on 2026-12-12 (docs/Art.md 14)",
-   "per_square": 64,
-   "rise": 11,
-   "size": [
-    128,
-    75
-   ],
-   "source": "raw/wrapping_table_lying_v1.png",
-   "squares": [
-    2,
-    1
    ],
    "status": "draft"
   },
@@ -35774,6 +34490,70 @@
    "squares": [
     1,
     2
+   ],
+   "status": "draft"
+  },
+  "vintage/wide/trunk_stack_h1.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13) Copied into vintage/ on 2026-12-13 (GEN-095: a Vintage place keeps its own copy; its earlier drawing left the game, owner, input/partB_choices.txt).",
+   "per_square": 64,
+   "rise": 8,
+   "size": [
+    128,
+    72
+   ],
+   "source": "raw/trunk_stack_lying_v1.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "vintage/wide/trunk_stack_h2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13) Copied into vintage/ on 2026-12-13 (GEN-095: a Vintage place keeps its own copy; its earlier drawing left the game, owner, input/partB_choices.txt).",
+   "per_square": 64,
+   "rise": 18,
+   "size": [
+    128,
+    82
+   ],
+   "source": "raw/trunk_stack_lying_v2.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "vintage/wide/mail_sacks_h1.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13) Copied into vintage/ on 2026-12-13 (GEN-095: a Vintage place keeps its own copy; its earlier drawing left the game, owner, input/partB_choices.txt).",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    64
+   ],
+   "source": "raw/mail_sacks_lying_v1.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "vintage/wide/mail_sacks_h2.png": {
+   "how": "pixellab64",
+   "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13) Copied into vintage/ on 2026-12-13 (GEN-095: a Vintage place keeps its own copy; its earlier drawing left the game, owner, input/partB_choices.txt).",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    64
+   ],
+   "source": "raw/mail_sacks_lying_v2.png",
+   "squares": [
+    2,
+    1
    ],
    "status": "draft"
   }

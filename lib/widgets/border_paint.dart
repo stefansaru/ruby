@@ -46,6 +46,11 @@ bool sideWallsInFront = false;
 /// The art pixels of a square the border pieces are drawn at.
 const int borderArt = 64;
 
+/// How deep a shore's bank reaches into the water's square on average, in
+/// art pixels at [borderArt] a square (`_shoreDepth`); a plank bridge is
+/// centred on the water beside it (board_objects.dart, 2026-12-13).
+const double shoreMeanDepth = 5.5;
+
 /// A wall's cap, the face rows of a wall piece as drawn and the bottom lip,
 /// in art pixels (R2: "a 34 px see-through face, an 18 px bottom lip").
 const int capArt = 5;
@@ -386,7 +391,7 @@ class BorderPainter {
     final a = (seed & 0xFF) / 255 * 2 * math.pi;
     final b = (seed >> 8 & 0xFF) / 255 * 2 * math.pi;
     final drift = t == null ? 0.0 : t * 2 * math.pi / shoreDrift;
-    return 5.5 +
+    return shoreMeanDepth +
         1.6 * math.sin(2 * math.pi * u / 26 + a + drift) +
         0.9 * math.sin(2 * math.pi * u / 41 + b - 0.6 * drift);
   }

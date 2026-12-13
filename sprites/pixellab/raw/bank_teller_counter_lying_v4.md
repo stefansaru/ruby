@@ -25,8 +25,8 @@ blank_top: "yes (a surface kind), not the blank variant"
 contains: [counter, two-panel front, brass-framed glass screen, arched opening]
 contains_other_kinds: []
 issues: []
-status: draft
-review: ""
+status: "not ok"
+review: "2026-12-13: out of the game with the bank teller counter's other lying drawings (owner, input/partB_choices.txt); tall, never laid"
 ---
 
 A dark wood counter with two large carved panels, a brass-framed glass screen of three panes with a raised arched middle and a small opening. The glass is see-through as asked.

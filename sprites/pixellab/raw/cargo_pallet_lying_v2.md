@@ -4,10 +4,10 @@ id: cargo_pallet_lying
 variant: v2
 kind: cargo pallet
 group: object
-shows: "a wooden pallet front-on carrying canvas sacks and a small barrel, roped down"
+shows: "a wooden pallet carrying a low load of burlap sacks tied down with rope, no crates"
 matches_name: yes
 canvas: 128x128
-object_box: 112x94
+object_box: 122x59
 squares: "2"
 orientation: lying
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden pallet, canvas sacks, small barrel, rope]
-contains_other_kinds: [sack (asked by the owner's ruling)]
+contains: [pallet, burlap sacks, rope]
+contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/partB_choices.txt): the old drawing out of the game, redrawn low in round r10"
 ---
 
-A flat wooden pallet seen from the front and above, carrying plump canvas sacks and one small wooden barrel tied down with rope. No crates. Redrawn for the owner's ruling of 2026-12-12. Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
+A wooden pallet carrying a low load of burlap sacks tied down with rope, no crates. Drawn by PixelLab (create_object_pro_flash, n_directions 1, the kind's kept drawing as style image) on 2026-12-13, round r10, rising at most a quarter square.

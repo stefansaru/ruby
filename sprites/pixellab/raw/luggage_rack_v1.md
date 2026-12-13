@@ -4,10 +4,10 @@ id: luggage_rack
 variant: v1
 kind: luggage rack
 group: object
-shows: "a grey metal luggage rack with two shelves of suitcases"
+shows: "an empty luggage rack: two slatted wooden shelves between brass posts with a brass rail on top, nothing on it"
 matches_name: yes
 canvas: 64x64
-object_box: 56x61
+object_box: 58x56
 squares: 1
 orientation: front
 front_on: yes
@@ -22,13 +22,14 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [grey metal frame, two shelves, "brown, red, blue, green and purple suitcases"]
-contains_other_kinds: [suitcase]
-issues: [suitcases on its shelves (owner to rule)]
+contains: [wooden shelves, brass posts, brass rail]
+contains_other_kinds: []
+issues: []
   - "the suitcases on it read as the suitcase kind (asked for by its prompt; owner to rule)"
   - "frame drawn in slight perspective"
 status: draft
 fix_round4: "disputed, kept: front-on; the suitcases on it are the owner's call, not a drawing fault"
+review: "owner 2026-12-13 (input/partB_choices.txt): the old drawing deleted and redrawn in round r10, low, empty (luggage is its own kind)"
 ---
 
-A grey metal rack with two shelves seen front-on in slight perspective, loaded with suitcases in brown, red, blue, green and purple. The prompt asks for the suitcases, but each reads as the suitcase kind. Gaps in the frame are natural.
+An empty luggage rack: two slatted wooden shelves between brass posts with a brass rail on top, nothing on it. Drawn by PixelLab (create_object_pro_flash, n_directions 1, the kind's kept drawing as style image) on 2026-12-13, round r10, rising at most a quarter square.

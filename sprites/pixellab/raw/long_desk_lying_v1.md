@@ -25,8 +25,8 @@ blank_top: yes, props variant
 contains: ["light wooden desk", "monitor seen from behind", "keyboard", "mouse"]
 contains_other_kinds: []
 issues: []
-status: draft
-review: ""
+status: "not ok"
+review: "owner 2026-12-13 (input/partB_choices.txt): out of the game (moved to the sapphire pack); never laid again"
 ---
 
 A front-on wooden desk with drawers, a beige CRT monitor with its screen toward the viewer, a keyboard and mouse, a blue file tray and papers.

@@ -230,7 +230,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/bed",
     "wide/bed_h1",
     "wide/bed_h2"
    ],
@@ -1464,7 +1463,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/bookcase",
     "wide/bookcase_h1",
     "wide/bookcase_h2"
    ],
@@ -2475,7 +2473,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/two-seat_sofa",
     "wide/two-seat_sofa_h1",
     "wide/two-seat_sofa_h2"
    ],
@@ -2618,7 +2615,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/long_sofa",
     "wide/long_sofa_h1",
     "wide/long_sofa_h2"
    ],
@@ -3235,7 +3231,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/wardrobe",
     "wide/wardrobe_h1",
     "wide/wardrobe_h2"
    ],
@@ -3898,7 +3893,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/clothes_rack",
     "wide/clothes_rack_h1",
     "wide/clothes_rack_h2"
    ],
@@ -4028,7 +4022,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/piano",
     "wide/piano_h1",
     "wide/piano_h2"
    ],
@@ -4604,8 +4597,7 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/corner_bench_ne1",
-    "wide/corner_bench_ne2"
+    "wide/corner_bench_ne1"
    ],
    "target_files": [
     "wide/corner_bench_ne1",
@@ -4740,8 +4732,7 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/corner_bench_se1",
-    "wide/corner_bench_se2"
+    "wide/corner_bench_se1"
    ],
    "target_files": [
     "wide/corner_bench_se1",
@@ -4877,8 +4868,7 @@
    "make": "mirror",
    "mirror_of": "corner_bench_ne",
    "existing": [
-    "wide/corner_bench_nw1",
-    "wide/corner_bench_nw2"
+    "wide/corner_bench_nw1"
    ],
    "description": "mirror (left to right) of corner_bench_ne",
    "negative": "sofa, fence",
@@ -5011,8 +5001,7 @@
    "make": "mirror",
    "mirror_of": "corner_bench_se",
    "existing": [
-    "wide/corner_bench_sw1",
-    "wide/corner_bench_sw2"
+    "wide/corner_bench_sw1"
    ],
    "description": "mirror (left to right) of corner_bench_se",
    "negative": "sofa, fence",
@@ -5862,7 +5851,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/tool_bench",
     "wide/tool_bench_h1",
     "wide/tool_bench_h2"
    ],
@@ -5955,7 +5943,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/vanity_unit",
     "wide/vanity_unit_h1",
     "wide/vanity_unit_h2"
    ],
@@ -6608,10 +6595,7 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/till_counter",
-    "wide/till_counter_h1",
     "wide/till_counter_h1_blank",
-    "wide/till_counter_h2",
     "wide/till_counter_h2_blank"
    ],
    "target_files": [
@@ -8318,7 +8302,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/log_pile",
     "wide/log_pile_h1",
     "wide/log_pile_h2"
    ],
@@ -8584,7 +8567,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/fallen_tree",
     "wide/fallen_tree_h1",
     "wide/fallen_tree_h2"
    ],
@@ -9833,10 +9815,7 @@
    "variants": 4,
    "make": "keystone",
    "existing": [
-    "wide/bank_teller_counter",
-    "wide/bank_teller_counter_h1",
     "wide/bank_teller_counter_h1_blank",
-    "wide/bank_teller_counter_h2",
     "wide/bank_teller_counter_h2_blank"
    ],
    "target_files": [
@@ -9984,10 +9963,8 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/long_desk",
     "wide/long_desk_h1",
     "wide/long_desk_h1_blank",
-    "wide/long_desk_h2",
     "wide/long_desk_h2_blank"
    ],
    "target_files": [
@@ -10681,7 +10658,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/blackboard",
     "wide/blackboard_h1",
     "wide/blackboard_h2"
    ],
@@ -10819,10 +10795,7 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/canteen_counter",
-    "wide/canteen_counter_h1",
     "wide/canteen_counter_h1_blank",
-    "wide/canteen_counter_h2",
     "wide/canteen_counter_h2_blank"
    ],
    "target_files": [
@@ -11048,7 +11021,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/bunk_berth",
     "wide/bunk_berth_h1",
     "wide/bunk_berth_h2"
    ],
@@ -11262,7 +11234,7 @@
     "objects/luggage_rack",
     "objects/luggage_rack_2"
    ],
-   "description": "metal luggage rack with two shelves of suitcases",
+   "description": "empty luggage rack: slatted wooden shelves between brass posts and rails, nothing on it (luggage is its own kind, L1)",
    "negative": "bookcase, bunk",
    "notes": [
     "tall: proposed by the agent for the front-on view (not in docs/ArtStyle.md 9)",
@@ -11360,7 +11332,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/trunk_stack",
     "wide/trunk_stack_h1",
     "wide/trunk_stack_h2"
    ],
@@ -11470,7 +11441,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/mail_sacks",
     "wide/mail_sacks_h1",
     "wide/mail_sacks_h2"
    ],
@@ -12225,7 +12195,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/coffee_bar",
     "wide/coffee_bar_h1",
     "wide/coffee_bar_h2"
    ],
@@ -12331,7 +12300,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/pastry_case",
     "wide/pastry_case_h1",
     "wide/pastry_case_h2"
    ],
@@ -12751,7 +12719,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/cargo_pallet",
     "wide/cargo_pallet_h1",
     "wide/cargo_pallet_h2"
    ],
@@ -12842,7 +12809,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/cargo_net",
     "wide/cargo_net_h1",
     "wide/cargo_net_h2"
    ],
@@ -14011,7 +13977,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/display_case",
     "wide/display_case_h1",
     "wide/display_case_h2"
    ],
@@ -14019,7 +13984,7 @@
     "wide/display_case_h1",
     "wide/display_case_h2"
    ],
-   "description": "museum glass display case on a wooden stand with one jewel inside, nothing else, lying across: the glass front facing the viewer, two squares long",
+   "description": "museum glass display case on a wooden stand with jewellery that is no find inside (a pair of earrings, a bracelet, a brooch; no gem, ring, necklace, crown, coin or watch: owner 2026-12-13, L34), nothing else, lying across: the glass front facing the viewer, two squares long",
    "negative": "aquarium, fridge",
    "notes": [
     "glass see-through",
@@ -14067,7 +14032,7 @@
     "wide/display_case_v1",
     "wide/display_case_v2"
    ],
-   "description": "museum glass display case on a wooden stand with one jewel inside, nothing else, standing down a column: its short end facing the viewer at the bottom, its long top face running up the picture, two squares long",
+   "description": "museum glass display case on a wooden stand with jewellery that is no find inside (a pair of earrings, a bracelet, a brooch; no gem, ring, necklace, crown, coin or watch: owner 2026-12-13, L34), nothing else, standing down a column: its short end facing the viewer at the bottom, its long top face running up the picture, two squares long",
    "negative": "aquarium, fridge",
    "notes": [
     "glass see-through",
@@ -14577,7 +14542,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/window_seat",
     "wide/window_seat_h1",
     "wide/window_seat_h2"
    ],
@@ -15454,7 +15418,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/skylight",
     "wide/skylight_h1",
     "wide/skylight_h2"
    ],
@@ -16121,7 +16084,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/larder_shelves",
     "wide/larder_shelves_h1",
     "wide/larder_shelves_h2"
    ],
@@ -16472,7 +16434,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/drying_rack",
     "wide/drying_rack_h1",
     "wide/drying_rack_h2"
    ],
@@ -16554,7 +16515,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/wrapping_table",
     "wide/wrapping_table_h1",
     "wide/wrapping_table_h2"
    ],
@@ -16640,8 +16600,7 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "objects/ice_hole",
-    "objects/ice_hole_2"
+    "objects/ice_hole"
    ],
    "target_files": [
     "objects/ice_hole",
@@ -16907,8 +16866,7 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/feed_bin_v1",
-    "wide/feed_bin_v2"
+    "wide/feed_bin_v1"
    ],
    "target_files": [
     "wide/feed_bin_v1",
@@ -17543,7 +17501,6 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "wide/barrier",
     "wide/barrier_h1",
     "wide/barrier_h2"
    ],
@@ -17970,9 +17927,7 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "vintage/wide/trunk_stack",
-    "vintage/wide/trunk_stack_h1",
-    "vintage/wide/trunk_stack_h2"
+    "vintage/wide/trunk_stack"
    ],
    "target_files": [
     "vintage/wide/trunk_stack_h1",
@@ -18069,9 +18024,7 @@
    "variants": 2,
    "make": "generate",
    "existing": [
-    "vintage/wide/mail_sacks",
-    "vintage/wide/mail_sacks_h1",
-    "vintage/wide/mail_sacks_h2"
+    "vintage/wide/mail_sacks"
    ],
    "target_files": [
     "vintage/wide/mail_sacks_h1",
@@ -18393,7 +18346,6 @@
    "existing": [
     "vintage/wide/reception_desk",
     "vintage/wide/reception_desk_h1",
-    "vintage/wide/reception_desk_h1_blank",
     "vintage/wide/reception_desk_h2",
     "vintage/wide/reception_desk_h2_blank"
    ],
@@ -18500,7 +18452,6 @@
    "existing": [
     "vintage/wide/till_counter",
     "vintage/wide/till_counter_h1",
-    "vintage/wide/till_counter_h1_blank",
     "vintage/wide/till_counter_h2",
     "vintage/wide/till_counter_h2_blank"
    ],
@@ -23750,9 +23701,7 @@
    "tall": false,
    "variants": 2,
    "make": "generate",
-   "existing": [
-    "tops/narrow_salt_pepper"
-   ],
+   "existing": [],
    "target_files": [
     "tops/narrow_salt_pepper"
    ],

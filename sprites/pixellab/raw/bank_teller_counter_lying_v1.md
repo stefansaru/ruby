@@ -25,8 +25,8 @@ blank_top: "yes (a surface kind), not the blank variant"
 contains: [counter, three-panel front, brass-framed glass screen with three arches, arched opening]
 contains_other_kinds: []
 issues: []
-status: draft
-review: ""
+status: "not ok"
+review: "owner 2026-12-13 (input/partB_choices.txt): out of the game (moved to the sapphire pack); never laid again"
 ---
 
 Dark mahogany counter with three recessed panels, a brass-framed screen of three arched panes along the back, the middle one higher with a small arched opening. The glass is see-through (alpha about 43%), as asked. Nothing on the top.

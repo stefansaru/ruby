@@ -27,8 +27,22 @@ import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/piece.dart';
 
-bool drawn(String folder, String name) =>
-    File('assets/art/$folder/${artName(name)}.png').existsSync();
+bool drawn(String folder, String name) {
+  bool at(String key) => File('assets/art/$folder/$key.png').existsSync();
+  final n = artName(name);
+  // Since 2026-12-13 (owner, input/partB_choices.txt) a kind may have no
+  // first drawing of its own: the glossary and the books show its board
+  // drawing (`Art.wideName`, `Art.objectName`).
+  return at(n) ||
+      (folder == 'wide' &&
+          <String>[
+            'h1',
+            'ne1',
+            'h1_blank',
+            'ne1_blank',
+          ].any((w) => at('${n}_$w'))) ||
+      (folder == 'objects' && at('${n}_h'));
+}
 
 /// The first shipped case that [test] accepts.
 (List<String>, int, CaseDef) firstCase(bool Function(CaseDef) test) {
@@ -134,8 +148,12 @@ void main() {
         // A drawn long object has its first drawing under a way's name
         // too: lying across, or with its empty quarter top right.
         final first = k.shape == Shape.ell ? 'ne1' : 'h1';
+        // A counter whose drawings with things on top left the game (owner,
+        // 2026-12-13: the bank teller, canteen and till counters) has its
+        // blank one.
         expect(
-          exists('wide/${artName(k.name)}_$first'),
+          exists('wide/${artName(k.name)}_$first') ||
+              exists('wide/${artName(k.name)}_${first}_blank'),
           isTrue,
           reason: '${k.name}_$first',
         );
@@ -949,6 +967,29 @@ void main() {
     expect(old.long('bed', Lie.v, 5)!.turns, 1);
     // No drawing at all: the placeholder shape.
     expect(old.long('wardrobe', Lie.h, 0), isNull);
+    expect(old.wideName('wardrobe'), isNull);
+    // No first drawing (owner, 2026-12-13: the old ones left the game): the
+    // first way's own drawing stands in for it, turned where a way has
+    // none; else that way's blank (a counter).
+    final kept = Art(<String, ui.Image>{
+      'wide/bed_h1': h1,
+      'wide/till_counter_h1_blank': h2,
+    });
+    expect(kept.wideName('bed'), 'wide/bed_h1');
+    expect(kept.wide('bed'), same(h1));
+    expect(kept.long('bed', Lie.v, 0)!.image, same(h1));
+    expect(kept.long('bed', Lie.v, 0)!.turns, 1);
+    expect(kept.long('bed', Lie.v, 0)!.name, 'wide/bed_h1');
+    expect(kept.wideName('till counter'), 'wide/till_counter_h1_blank');
+    expect(kept.long('till counter', Lie.h, 1)!.image, same(h2));
+    // The plank bridge, drawn per way only: its drawings by variant.
+    final bridge = Art(<String, ui.Image>{
+      'objects/plank_bridge_h': h1,
+      'objects/plank_bridge_v': v1,
+    });
+    expect(bridge.objectName('plank bridge'), 'objects/plank_bridge_h');
+    expect(bridge.objectName('plank bridge', 1), 'objects/plank_bridge_v');
+    expect(bridge.object('plank bridge'), same(h1));
 
     // Today's art: a lying bed has its own drawing; a standing one is
     // still the first drawing turned (its sheet is asked for).
