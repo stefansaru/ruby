@@ -2222,3 +2222,9 @@ in docs/History.md). Every item named here says what is left.
   - Assumed (questions unanswered): auto-advance kept as built, no more work; resume stays silent,
     no marker; hills: the line across the decor mounds removed and the clue dune redrawn low and
     rounded with beach grass. Walls: still on their branch, to ask again.
+- Owner 2026-12-13 morning, answers to the night audit's questions: tall drawings (a bed at a
+  room's top, drawings rising a full square) are drawn as they are, overlapping upward, in row 1
+  over the column numbers (no shrinking, no cap); the book page lists all the book's cases until
+  filtered; matching PixelLab side-on train noses for east/west; the lessons' back arrow enabled
+  with a "Leave the lesson?" prompt (new copy, to propose in every language). Still to ask: Q4 two
+  teapots on one counter, Q6 counter second style, Q7 area tab faint over a head; the walls.
