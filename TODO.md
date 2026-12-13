@@ -2459,3 +2459,9 @@ in docs/History.md). Every item named here says what is left.
   made again (say how many changed); the lessons checked.
 - Owner 2026-12-13 13:51 (input/shore_sawtooth.png): the water's edge (the shore against land) is a sawtooth: make it rounded and slightly moving (the breathing foam), and the corners of water areas (e.g. the pond's corner at row 2, col 2) properly rounded, as the low edges' rounded corners.
 - Owner 2026-12-13 13:56 (input/bamboo_raft.png): "Bamboo looks like a raft. Please remake this to show the bamboo bush": the standing bamboo (two squares down a column, drawn as lying canes like a raft) redrawn as an upright clump of bamboo canes with leaves, front-on 3/4, narrow (one column), its lying and other variants checked too; through docs/ArtPipeline.md and check_art.py.
+- Owner 2026-12-13 14:12 (input/train_inside.png): "The objects inside of the train should be
+  drawn on top of the train. Currently chairs appear behind the train outer shell." (the car
+  shell's top rim covers the seats: objects inside a car draw over its shell). "Street lamps should
+  be placed closer to the center of the square and should protrude on the square above or over the
+  top edge of the grid on top of the numbers" (the street lamp's base near the square's centre,
+  its post rising into the square above, in row 1 over the column numbers, as tall drawings do).
