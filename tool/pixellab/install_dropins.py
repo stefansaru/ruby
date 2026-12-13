@@ -30,7 +30,9 @@ them is in lib/widgets/board_life.dart and board_objects.dart.
 Every file it writes goes into assets/art/sizes.json; a report goes to
 output/pixellab_dropins.json.
 
-    py -3 tool/pixellab/install_dropins.py [--dry-run]
+    py -3 tool/pixellab/install_dropins.py [--dry-run] [--only wide/a_h1,...]
+
+`--only` as in install_art.py: only the files of the drawings named.
 """
 
 import json
@@ -68,6 +70,7 @@ def anim_stems():
 
 def main(argv):
     dry = '--dry-run' in argv
+    only = ia.only_of(argv)
     prompts = json.load(open(os.path.join(ROOT, 'tool', 'pixellab', 'prompts.json'),
                              encoding='utf-8'))
     entries = {e['id']: e for e in prompts['entries']}
@@ -78,6 +81,8 @@ def main(argv):
     written, kept, removed = {}, [], []
 
     def record(key, image, src, note, **more):
+        if not ia.allowed(only, key):
+            return
         written[key] = src
         if dry:
             return
@@ -95,6 +100,8 @@ def main(argv):
         files[key] = entry
 
     def drop_frames(target):
+        if not ia.allowed(only, target):
+            return
         n = 1
         while True:
             key = f'{target}_f{n}.png'
@@ -130,11 +137,16 @@ def main(argv):
         across, down = ia.squares_of(e)
         kind = e.get('kind', '')
         flat = kind in ia.FLAT or kind.startswith('plank bridge')
+        # Every still in order, framed or not, so each target gets the
+        # drawing install_art.py gives it; only the framed ones are laid
+        # here (2026-12-13, r9: the lantern's v1 lost its frames, and its
+        # v2 was being laid as objects/lantern).
         pictures = []
-        for stem in own:
+        for stem in (f"{e['id']}_v{n}" for n in range(1, 9)):
             p = ia.source(stem)
             if p is None:
-                kept.append((stem, 'no still'))
+                if stem in stems:
+                    kept.append((stem, 'no still'))
                 continue
             why = ia.unusable(p)
             # The coffees (top_narrow_salt_pepper): "these are no longer salt
@@ -144,6 +156,8 @@ def main(argv):
                 continue
             pictures.append((stem, p))
         for target, (stem, p) in zip(targets, pictures):
+            if stem not in stems:
+                continue
             rel = os.path.relpath(p, SPRITES).replace('\\', '/')
             image = Image.open(p).convert('RGBA')
             frames = ia.frames_of(stem)
@@ -221,7 +235,7 @@ def main(argv):
         record(f'ui/place_tops/{place}.png', im, f'banners/x2/{place}_v1.png',
                f'PixelLab banner, its 2x copy (install_dropins.py, {DAY})',
                how='pixellab_ui', group='ui')
-    if not dry:
+    if not dry and only is None:
         with open(tops_json, 'w', encoding='utf-8', newline='\n') as fh:
             json.dump(table, fh, indent=2)
             fh.write('\n')
