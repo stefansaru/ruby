@@ -238,6 +238,12 @@ mixin EnCommon on WordingBase {
       ? 'some'
       : ('aeiou'.contains(noun[0].toLowerCase()) ? 'an' : 'a');
 
+  /// "the" before object [kind] of [c] when the board has only one of it,
+  /// else its "a", "an" or "some" (GEN-074; owner, 2026-12-13: the solved
+  /// line and the hints as the statements, "found the ring on a hatch").
+  String theOrA(CaseDef c, int kind) =>
+      onlyOne(c, kind) ? 'the' : article(objectName(c, kind));
+
   /// "a **chair**", "an **armchair**": [noun] bold behind its article.
   String a(String noun) => '${article(noun)} **$noun**';
 

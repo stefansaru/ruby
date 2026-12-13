@@ -15,21 +15,109 @@ import 'board_life.dart' show mix, unitOf;
 import 'grid_geometry.dart';
 
 /// The areas that get decor hills, by the area's name in the data, with the
-/// ground they are drawn for: sandy dunes with beach grass on the beach's
-/// Hills (the data's "Dunes") and the desert's High Dunes, snow mounds on the
-/// Christmas Sledge Hill (its English name "Slope").
+/// ground they are drawn for: low mounds of the beach's own sand with small
+/// beach things on the beach's Hills (the data's "Dunes"), wind-rippled
+/// desert sand on the desert's High Dunes, snow mounds on the Christmas
+/// Sledge Hill (its English name "Slope"). No lake or pond shore has decor:
+/// a shore is no beach (owner, 2026-12-13).
 const Map<String, String> decorHillAreas = <String, String>{
-  'Dunes': 'sand',
-  'High Dunes': 'sand',
+  'Dunes': 'beach',
+  'High Dunes': 'desert',
   'Sledge Hill': 'snow',
 };
 
+/// The floor each ground of decor is drawn for: a beach's and a desert's
+/// mounds in the sand floor's own colours (`tool/pixellab/sand_tones.py`).
+const Map<String, String> decorGroundFloor = <String, String>{
+  'beach': 'sand',
+  'desert': 'sand',
+  'snow': 'snow',
+};
+
+/// What each decor drawing shows, by its ground and size (across, down),
+/// one list a variant: the check that no decor looks like a clue kind of
+/// its place (owner, 2026-12-13 11:08, input/decor_beachgrass.png: the
+/// mounds carried tufts of beach grass, a kind of the beach; "careful with
+/// these objects as sandy areas non-beach related might not get these kind
+/// of objects. For the lake we might have no sand typically"). The beach
+/// gets small beach things that are no kind of it (never the beach ball,
+/// the towel, the swim ring, a rock, the beach grass); the desert dry
+/// things of the desert (never a cactus, a palm, a rock, nor anything of a
+/// beach). `test/widgets/decor_hills_test.dart` reads these lists against
+/// the kinds of every place with that area. A drawing's list is from its
+/// .md beside it in `sprites/pixellab/decor/`.
+const Map<String, Map<(int, int), List<List<String>>>> decorShows =
+    <String, Map<(int, int), List<List<String>>>>{
+      'beach': <(int, int), List<List<String>>>{
+        (1, 1): <List<String>>[
+          <String>['sand mound', 'toy bucket', 'toy spade'],
+          <String>['sand mound', 'flip-flops'],
+          <String>['sand mound', 'seashells', 'starfish'],
+          <String>['sand mound', 'flip-flops', 'seashell'],
+          <String>['sand mound', 'seashells'],
+          <String>['sand mound', 'sand castle', 'seashells'],
+        ],
+        (2, 1): <List<String>>[
+          <String>['sand mound', 'sand castle', 'seashells'],
+          <String>['sand mound', 'toy bucket', 'toy spade', 'seashells'],
+          <String>['sand mound', 'flip-flops', 'starfish', 'seashells'],
+          <String>['sand mound', 'sand castle', 'toy spade'],
+        ],
+        (1, 2): <List<String>>[
+          <String>['sand mound', 'sand castle', 'seashells'],
+          <String>['sand mound', 'toy bucket', 'toy spade', 'seashell'],
+          <String>['sand mound', 'flip-flops', 'starfish'],
+          <String>['sand mound', 'seashells'],
+        ],
+      },
+      'desert': <(int, int), List<List<String>>>{
+        (1, 1): <List<String>>[
+          <String>['sand mound', 'wind ripples'],
+          <String>['sand mound', 'tumbleweed'],
+          <String>['sand mound', 'dry twig'],
+          <String>['sand mound', 'tumbleweed'],
+          <String>['sand mound', 'wind ripples'],
+          <String>['sand mound', 'tumbleweed', 'wind ripples'],
+        ],
+        (2, 1): <List<String>>[
+          <String>['sand mound', 'wind ripples'],
+          <String>['sand mound', 'tumbleweed'],
+          <String>['sand mound', 'lizard tracks'],
+          <String>['sand mound', 'dry twig'],
+        ],
+        (1, 2): <List<String>>[
+          <String>['sand mound', 'wind ripples'],
+          <String>['sand mound', 'tumbleweed'],
+          <String>['sand mound', 'lizard tracks'],
+          <String>['sand mound', 'dry twig'],
+        ],
+      },
+      'snow': <(int, int), List<List<String>>>{
+        (1, 1): <List<String>>[
+          <String>['snow mound'],
+          <String>['snow mound'],
+          <String>['snow mound'],
+        ],
+        (2, 1): <List<String>>[
+          <String>['snow mound'],
+          <String>['snow mound'],
+        ],
+        (1, 2): <List<String>>[
+          <String>['snow mound'],
+          <String>['snow mound'],
+        ],
+      },
+    };
+
 /// The drawings there are of each ground and size (across, down):
-/// `decor/hills_<ground>_<across>x<down>_<n>`, n from 1.
-const Map<String, Map<(int, int), int>> decorHillVariants =
+/// `decor/hills_<ground>_<across>x<down>_<n>`, n from 1 ([decorShows]).
+final Map<String, Map<(int, int), int>> decorHillVariants =
     <String, Map<(int, int), int>>{
-      'sand': <(int, int), int>{(1, 1): 4, (2, 1): 2, (1, 2): 2},
-      'snow': <(int, int), int>{(1, 1): 3, (2, 1): 2, (1, 2): 2},
+      for (final MapEntry(key: ground, value: sizes) in decorShows.entries)
+        ground: <(int, int), int>{
+          for (final MapEntry(key: size, value: drawings) in sizes.entries)
+            size: drawings.length,
+        },
     };
 
 /// The share of a hills area's free squares left bare, so the hills are

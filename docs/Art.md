@@ -5535,3 +5535,29 @@ The emulator audit of main at f11bf34d (`output/audit_2026-12-13/report.md`, pic
   output/scratch/more69/banner/before_after.png.
 - **The perches** (`assets/art/perches.json`, `tool/make_perches.py`): docs/features/BoardLife.md
   15.
+
+## 19. The decor, the dune and the ladybird of 2026-12-13 afternoon (DRAFTS, awaiting the owner on the phone)
+
+- **The decor mounds** (owner, 11:08, input/decor_beachgrass.png): the `sand` set with beach
+  grass tufts (a beach kind) is gone (`sprites/pixellab/replaced/hills_sand_*_r13`). The beach's
+  Dunes get `decor/hills_beach_*` (6 + 4 + 4): low mounds of the floor's own sand with
+  seashells, a starfish, a sand castle, a toy bucket and spade, flip-flops; the desert's High
+  Dunes `decor/hills_desert_*` (6 + 4 + 4): rippled mounds with a tumbleweed, a dry twig,
+  lizard tracks. PixelLab create_1_direction_object, 6 calls, 60 generations (all candidates in
+  `sprites/pixellab/decor/r13/`); the sand recoloured to `floors/sand` and the mound's outer
+  outline softened into it by `tool/pixellab/sand_tones.py --soft`. The snow mounds of the
+  Sledge Hill are kept: smooth low swells, not the lumpy `snow pile` (an open question for the
+  owner, TODO.md). ArtStyle 22; `decorShows`; `test/widgets/decor_hills_test.dart`.
+- **The dune** (owner, 11:13, input/dune.png): `objects/dune` and `dune_2` a low dune in the
+  floor's own sand with a driftwood trunk and a brushwood sand fence (PixelLab, 1 call, 10
+  generations, `sprites/pixellab/raw/dune_r13_c*.png`; v1 = c0, v2 = c6; sand by
+  `sand_tones.py`), laid by `install_hills.py` (which no longer lays the protected boat).
+  `tool/draw_dune.py` drew the heap it replaces: do not run it again.
+- **The ladybird's flight** (owner: "She is flapping her red wing covers rather than her
+  wings"): `life/ladybird_fly_f1..f8` in place of the four `hop` frames, drawn by
+  `tool/draw_ladybird_flight.py` from the resting frame: the covers lift once and stay still,
+  the thin clear hind wings beat under them, at rest covers closed and no wings. The other
+  winged critters were checked: the kitchen beetle and the scarab have no flight frames, the
+  dragonfly beats wings with no covers, the bee and the butterfly are fine (owner), the birds'
+  wings are feathers.
+

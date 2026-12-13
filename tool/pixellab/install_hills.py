@@ -31,15 +31,16 @@ SPRITES = install_art.SPRITES
 ART = install_art.ART
 GRID = install_art.GRID
 NOTE = ('PixelLab, laid on the grid of 64 a square by '
-        'tool/pixellab/install_hills.py on 2026-12-12 (docs/Art.md 13)')
+        'tool/pixellab/install_hills.py on 2026-12-12, again on 2026-12-13 '
+        '(docs/Art.md 13)')
 
 # The redrawn objects: (source stem, target, squares across, down, flat).
+# The boat left this list on 2026-12-13: it is a protected drawing now
+# (docs/ArtPipeline.md 9, oars inside its two squares) and its drafts are
+# gone. The dune's drafts are the redraw of 2026-12-13 (owner, input/dune.png:
+# a low dune in the sand floor's colours, a driftwood trunk and a sand fence;
+# tool/pixellab/sand_tones.py).
 OBJECTS = [
-    ('boat_lying_v1', 'wide/boat_h1', 2, 1, True),
-    ('boat_lying_v1', 'wide/boat', 2, 1, True),
-    ('boat_lying_v2', 'wide/boat_h2', 2, 1, True),
-    ('boat_standing_v1', 'wide/boat_v1', 1, 2, True),
-    ('boat_standing_v2', 'wide/boat_v2', 1, 2, True),
     ('dune_v1', 'objects/dune', 1, 1, False),
     ('dune_v2', 'objects/dune_2', 1, 1, False),
 ]

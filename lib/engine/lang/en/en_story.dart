@@ -64,9 +64,12 @@ mixin EnStory on WordingBase, EnCommon {
     // The object first, as where the thing lay: "found the kitten on the
     // bed in the Bedroom" (owner, 2026-12-06 (review walkthrough); until
     // then "in the Kitchen, on the chair").
+    // "on a hatch" when the board has two hatches, as the statements say
+    // (GEN-074; owner, 2026-12-13, input/solved_a_hatch.png).
     final on = at.kind < 0
         ? ''
-        : '${objectPrep(c, at.kind, mode)} the ${objectName(c, at.kind)} ';
+        : '${objectPrep(c, at.kind, mode)} ${theOrA(c, at.kind)} '
+              '${objectName(c, at.kind)} ';
     return '**$taker** ${findDid(find)} the ${findName(find)} '
         '$on${areaPrep(c, at.area)} ${theArea(c, at.area)}.';
   }
@@ -254,7 +257,7 @@ mixin EnHints on WordingBase, EnCommon, EnStatements, EnStory {
   /// 5, row 2** is on the **seat with a table**, ..." until then.)
   @override
   String hintOnNotBeside(CaseDef c, int cell, int kind, Mode mode) =>
-      'The **${objectName(c, kind)}** stands on '
+      '${capital(theOrA(c, kind))} **${objectName(c, kind)}** stands on '
       '**${square(c, cell)}**, and **${c.kinds[kind].behind ? 'behind' : 'on'}** '
       'is not **beside**.';
 

@@ -182,6 +182,9 @@ mixin RoCommon on WordingBase, RoNames {
     return '${article.isEmpty ? '' : '$article '}**${objectMark(c.kinds[kind], n.sg)}**';
   }
 
+  /// "un scaun", "o trapă": [n] with its indefinite article, plain.
+  String roAn(RoNoun n) => n.un.isEmpty ? n.sg : '${n.un} ${n.sg}';
+
   /// The one object [n] of its kind (GEN-074): after a preposition the
   /// bare noun when it stands alone ("pe covor"), the articled noun when
   /// words follow it ("pe masa lungă") and as the object of a verb

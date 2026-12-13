@@ -347,6 +347,94 @@ void main() {
     }
   });
 
+  testWidgets('APP-UX-020 the opening animation: each object comes with its '
+      'shadow, in step, never before or after it (owner, 2026-12-13)', (
+    tester,
+  ) async {
+    final art = await _art(tester);
+    Art.loaded.value = art;
+    addTearDown(() => Art.loaded.value = null);
+    final c = parseCase(_kitchen());
+    final cast = BoardCast.of(c, 0, art, GridLight.of(c), 0.09);
+    // The table, the one object, on the middle square (4 of 3 by 3).
+    final shadow = cast.each[4]!;
+    expect(cast.each.keys, <int>[4]);
+    final e = BoardEntrance.of(c);
+    Future<List<(Symbol, List<dynamic>)>> at(double v) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox.fromSize(
+              size: _box,
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: CaseGrid(
+                  session: CaseSession(c),
+                  gridIndex: 0,
+                  onTapCell: (_) {},
+                  numbers: false,
+                  mode: Mode.detective,
+                  boardIn: AlwaysStoppedAnimation<double>(v),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      return _calls(tester);
+    }
+
+    List<int> pictures(List<(Symbol, List<dynamic>)> calls) => <int>[
+      for (var i = 0; i < calls.length; i++)
+        if (calls[i].$1 == #drawPicture && identical(calls[i].$2.first, shadow))
+          i,
+    ];
+    final table = art.drawing('objects/small_table')!;
+
+    // Before the table comes in: neither it nor its shadow.
+    var calls = await at(0.3);
+    expect(_draws(calls, table), isEmpty);
+    expect(pictures(calls), isEmpty);
+    expect(_draws(calls, cast.shadows!), isEmpty);
+
+    // On its way: its shadow drawn under it, both moved by the same shift.
+    const v = 0.6;
+    final flight = e.flight(0, v * e.totalMs);
+    expect(flight, inExclusiveRange(0, BoardEntrance.travel));
+    calls = await at(v);
+    final drawnTable = _draws(calls, table);
+    final drawnShadow = pictures(calls);
+    expect(drawnTable, hasLength(1));
+    expect(drawnShadow, hasLength(1));
+    expect(drawnShadow.single, lessThan(drawnTable.single));
+    final g = GridGeometry(c.grids.first, _box, numbers: false);
+    final board = g.rectOf(0, 0).expandToInclude(g.rectOf(2, 2));
+    final (shift, _) = BoardEntrance.at(
+      flight,
+      BoardEntrance.away(g.rectOf(1, 1), board),
+    );
+    expect(shift, isNot(Offset.zero));
+    List<int> moves(int before) => <int>[
+      for (var i = 0; i < before; i++)
+        if (calls[i].$1 == #translate &&
+            ((calls[i].$2[0] as double) - shift.dx).abs() < 1e-6 &&
+            ((calls[i].$2[1] as double) - shift.dy).abs() < 1e-6)
+          i,
+    ];
+    final forShadow = moves(drawnShadow.single);
+    expect(forShadow, isNotEmpty, reason: 'the shadow flies with the table');
+    expect(
+      moves(drawnTable.single).where((int i) => i > drawnShadow.single),
+      isNotEmpty,
+      reason: 'the table by the same shift',
+    );
+
+    // Landed: the still board's one layer, no shadow of its own.
+    calls = await at(1);
+    expect(_draws(calls, cast.shadows!), hasLength(1));
+    expect(pictures(calls), isEmpty);
+  });
+
   testWidgets('APP-UX-038 on ice an object has a still reflection and no '
       'shadow, and a head reflects too', (tester) async {
     final art = await _art(tester);
