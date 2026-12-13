@@ -17820,6 +17820,38 @@
    ],
    "status": "draft"
   },
+  "tops/teddy_bear.png": {
+   "how": "pixellab64",
+   "note": "cut from wide/toy_counter_h2 (the pixels its blank edit took off), 2026-12-13",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/top_teddy_bear_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
+  "tops/teddy_bear_2.png": {
+   "how": "pixellab64",
+   "note": "cut from wide/toy_counter_h2 (the pixels its blank edit took off), 2026-12-13",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    64
+   ],
+   "source": "raw/top_teddy_bear_2_v1.png",
+   "squares": [
+    1,
+    1
+   ],
+   "status": "draft"
+  },
   "tops/toolbox.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -33372,6 +33404,22 @@
    ],
    "status": "draft"
   },
+  "wide/toy_counter_h1_blank.png": {
+   "how": "pixellab64",
+   "note": "PixelLab edit_image_pro_flash of the laid drawing, its teddy bears taken off (owner, 2026-12-13: placement points for objects on the toy counter; top_spots.json)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    128,
+    64
+   ],
+   "source": "raw/toy_counter_lying_blank_v1.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
   "wide/toy_counter_h2.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -33382,6 +33430,22 @@
     65
    ],
    "source": "raw/toy_counter_lying_v2.png",
+   "squares": [
+    2,
+    1
+   ],
+   "status": "draft"
+  },
+  "wide/toy_counter_h2_blank.png": {
+   "how": "pixellab64",
+   "note": "PixelLab edit_image_pro_flash of the laid drawing, its teddy bears taken off (owner, 2026-12-13: placement points for objects on the toy counter; top_spots.json)",
+   "per_square": 64,
+   "rise": 1,
+   "size": [
+    128,
+    65
+   ],
+   "source": "raw/toy_counter_lying_blank_v2.png",
    "squares": [
     2,
     1
@@ -33404,6 +33468,22 @@
    ],
    "status": "draft"
   },
+  "wide/toy_counter_v1_blank.png": {
+   "how": "pixellab64",
+   "note": "PixelLab edit_image_pro_flash of the laid drawing, its teddy bears taken off (owner, 2026-12-13: placement points for objects on the toy counter; top_spots.json)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "raw/toy_counter_standing_blank_v1.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
   "wide/toy_counter_v2.png": {
    "how": "pixellab64",
    "note": "PixelLab, laid on the grid of 64 a square by tool/pixellab/install_art.py on 2026-12-12 (docs/Art.md 13)",
@@ -33414,6 +33494,22 @@
     128
    ],
    "source": "raw/toy_counter_standing_v2.png",
+   "squares": [
+    1,
+    2
+   ],
+   "status": "draft"
+  },
+  "wide/toy_counter_v2_blank.png": {
+   "how": "pixellab64",
+   "note": "PixelLab edit_image_pro_flash of the laid drawing, its teddy bears taken off (owner, 2026-12-13: placement points for objects on the toy counter; top_spots.json)",
+   "per_square": 64,
+   "rise": 0,
+   "size": [
+    64,
+    128
+   ],
+   "source": "raw/toy_counter_standing_blank_v2.png",
    "squares": [
     1,
     2

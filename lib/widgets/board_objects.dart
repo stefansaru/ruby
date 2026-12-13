@@ -23,6 +23,7 @@ import 'board_life.dart';
 import 'case_grid.dart' show GridGeometry, drawnDepth;
 import 'facing.dart';
 import 'grid_light.dart';
+import 'top_spots.dart' show spotFor;
 
 /// How large the top of a blank table is drawn, as a share of a square,
 /// when its drawing is not on the art grid (a canvas other than 32 wide:
@@ -436,6 +437,11 @@ class BoardObjects {
     // kind's own tops (a till, a bell, a screen: [kindTops]; the owner's
     // "its till is a top, one per counter" of the first audit's B-15).
     bool laid(ui.Image t) => out.any(((ui.Image, Rect) o) => o.$1 == t);
+    // The drawing's own top spots, where it has them (owner, 2026-12-13:
+    // "placement points for additional objects on these counters"): each
+    // part's top stands on the one nearest its middle, never two on one.
+    final spots = art?.topSpots(image);
+    final taken = <Offset>{};
     final n = tops.length;
     for (var i = 0; i < n; i++) {
       final part = along
@@ -456,7 +462,19 @@ class BoardObjects {
         on(part.left, part.top),
         on(part.right, part.bottom),
       );
-      final foot = on(part.center.dx, part.top + part.height * 0.8);
+      final spot = spots == null
+          ? null
+          : spotFor(
+              spots,
+              along ? part.left : part.top,
+              along ? part.right : part.bottom,
+              alongX: along,
+              taken: taken,
+            );
+      if (spot != null) taken.add(spot);
+      final foot = spot != null
+          ? on(spot.dx, spot.dy)
+          : on(part.center.dx, part.top + part.height * 0.8);
       // A top [t] at [side]: laid on the face, stepped down towards its
       // front edge (never past it) out of a name's box and below the top
       // of the table's squares, then aside along its part out of a name's
