@@ -7,11 +7,10 @@ faults and for decisions not to fix.
 Dated 2026-11-24, revised 2026-11-25 and by the docs audit of 2026-12-01. Numbers are
 not reused: 1.1 (objects in areas where they make no sense) was fixed on 2026-11-25 by
 GEN-029 and deleted; 2.5 (English only, wording built in code) was fixed on 2026-12-01
-by the wording layer (TODO 43) and deleted.
+by the wording layer (TODO 43) and deleted; 1.2 (two-grid cases dealt areas at random) was fixed on
+2026-12-02 by GEN-057 (rooms pinned to grids, TODO 7) and deleted by the docs sync of 2026-12-13.
 
 ## 1. Content
-
-1.2 **Two-grid cases deal areas at random.** "Upstairs" can get the Garden. TODO 7.
 
 1.3 **Nobody has judged the cases for fun.** They are proven unique and solvable
 without guessing; whether they are enjoyable is unmeasured. TODO 1.
@@ -51,14 +50,15 @@ docs/strategy/RiskAnalysis.md; it is not proven.
 hint on the grid, TODO 128). The sentences in docs/Techniques.md are proposals. TODO
 24, 58.
 
-3.4 **The playable draft is a draft.** Solved ticks, mode and opened extras are
-saved, but a half-solved board is not (APP-GAM-012); nothing of the builds of
-2026-12-01 after the hint-on-grid round has been seen on a phone. TODO 14 to 22, 25,
-127 and 148.
+3.4 **The playable draft is a draft.** Solved ticks, opened extras and, since
+2026-12-13, a half-solved board are saved (APP-GAM-012); what was built on 2026-12-12 and
+13 (the PixelLab art, the critters, the filters, Recent, resume) has not been judged on a
+phone (TODO 268). Revised 2026-12-13. TODO 14 to 22, 25, 127 and 148.
 
-3.5 **Six of the eight languages are unreviewed agent drafts**, and they are on the
-menu (2026-12-01). No native speaker has read French, Polish, Portuguese (Brazil and
-Portugal), Romanian or Spanish. TODO 142. By the owner’s ruling of 2026-12-01 they stay
+3.5 **Eight of the ten languages are unreviewed agent drafts**, and they are on the
+menu (2026-12-01; German and Italian since 2026-12-07 and 08, revised 2026-12-13). No
+native speaker has read French, German, Italian, Polish, Portuguese (Brazil and
+Portugal), Romanian or Spanish (ChatGPT and Gemini cross-read them on 2026-12-12). TODO 142. By the owner’s ruling of 2026-12-01 they stay
 on the menu as drafts while the owner tests; before any release only reviewed languages
 remain (APP-L10N-002).
 
