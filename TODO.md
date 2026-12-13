@@ -2457,3 +2457,4 @@ in docs/History.md). Every item named here says what is left.
   retired (to History.md with the reasons and dates); the counters keep their drawings (props
   facing away are harmless); the generator and solvers follow; every pack and the book cases are
   made again (say how many changed); the lessons checked.
+- Owner 2026-12-13 13:51 (input/shore_sawtooth.png): the water's edge (the shore against land) is a sawtooth: make it rounded and slightly moving (the breathing foam), and the corners of water areas (e.g. the pond's corner at row 2, col 2) properly rounded, as the low edges' rounded corners.
