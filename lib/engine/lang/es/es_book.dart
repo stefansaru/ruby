@@ -103,7 +103,8 @@ mixin EsBook on WordingBase, EsNames {
     BookLine.firstEdition => 'Primera edición, {year}',
     // Agent draft (2026-12-12), read by nobody fluent.
     BookLine.appVersion =>
-      'Los casos corresponden a la versión {version} de la app.',
+      'Los casos corresponden a la versión {version} de la app. Descubre '
+          'más sobre la app en nuestra web.',
     BookLine.rights =>
       '© {year} Jini Solutions. Todos los derechos reservados.',
     BookLine.noCopy =>

@@ -99,7 +99,8 @@ mixin RoBook on WordingBase, RoNames, RoCommon {
     BookLine.firstEdition => 'Prima ediție, {year}',
     // Agent draft (2026-12-12), read by nobody fluent.
     BookLine.appVersion =>
-      'Cazurile corespund versiunii {version} a aplicației.',
+      'Cazurile corespund versiunii {version} a aplicației. Află mai multe '
+          'despre aplicație pe site-ul nostru.',
     BookLine.rights => '© {year} Jini Solutions. Toate drepturile rezervate.',
     BookLine.noCopy =>
       'Cu excepția cazurilor permise de lege, nicio parte a acestei cărți nu '

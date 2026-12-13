@@ -50,9 +50,12 @@ the compatible app version at the time of their release." A reader who types a b
 code or looks for a book case in the app must find the same grid; a regeneration between the
 two would change it.
 
-**The copyright page prints the version** since 2026-12-12: under the edition line, "The cases
-match version {version} of the app." (`BookLine.appVersion`, PROPOSED COPY; the other nine
-languages agent drafts read by nobody fluent), with `{version}` the version of `pubspec.yaml`
+**The copyright page prints the version** since 2026-12-12, and since 2026-12-13 right above
+the website's address: "The cases match version {version} of the app. Find more about the app
+on our website." (`BookLine.appVersion`; the owner's words, 2026-12-13 midday, so that the
+line points the reader to the address under it; from 2026-12-12 to 2026-12-13 only the first
+sentence, under the edition line; the other nine languages agent drafts read by nobody
+fluent), with `{version}` the version of `pubspec.yaml`
 without its build number (`app_version` in `tool/make_book.py`; 1.1.0 today). Until then no
 book named the app's version. The step in the release workflow is TODO's (docs/process/
 Releases.md, "Books after the app").
@@ -238,7 +241,8 @@ What the pages did before is in docs/History.md (2026-12-10).
    "First edition, 2026", "© 2026 Jini Solutions. All rights reserved." (the holder by
    the owner's ruling), the rights sentence ("Except as permitted by law, no part of
    this book ..."), on the Etsy download only the personal-use licence ("This PDF is
-   licensed for your personal, non-commercial use. ...") and the website as a link. The
+   licensed for your personal, non-commercial use. ..."), the app version line (above) and,
+   right under it, the website as a link. The
    first batch of the day also had the engine's note ("Every case in this book was
    generated and checked by the game's own engine: each has exactly one solution."), the
    faces' credit (the copyright lines of docs/Licences.md) and "Published by Jini

@@ -197,8 +197,10 @@ enum BookLine {
   /// 2026-12-12: "the books must match the app ... and should reference the
   /// compatible app version at the time of their release"; docs/features/
   /// Books.md). The book maker puts pubspec.yaml's version in place of
-  /// {version}. PROPOSED COPY: "The cases match version {version} of the
-  /// app."
+  /// {version}. Since 2026-12-13 (owner, midday) it is printed right above
+  /// the website's address and sends the reader there: "The cases match
+  /// version {version} of the app. Find more about the app on our website."
+  /// (the owner's words; the other languages agent drafts).
   appVersion,
 
   /// "© {year} Jini Solutions. All rights reserved."

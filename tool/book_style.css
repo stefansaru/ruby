@@ -141,7 +141,8 @@ img { display: block; }
 .k-copyright .body { justify-content: flex-end; gap: 3.5mm; font-size: 13pt; line-height: 1.3; color: var(--ink-soft); padding-bottom: 4mm; }
 .k-copyright .name { font-family: var(--f-bold); font-size: 15pt; color: var(--brand); }
 .k-copyright .edition { margin-top: -2mm; }
-.k-copyright .version { margin-top: -2mm; }
+/* The app version right above the website it points to (owner, 2026-12-13). */
+.k-copyright .web { margin-top: -2mm; }
 .k-copyright .web { font-family: var(--f-bold); font-size: 14pt; color: var(--brand); }
 a.web { text-decoration: underline; text-decoration-thickness: .4pt; text-underline-offset: 1.5pt; }
 

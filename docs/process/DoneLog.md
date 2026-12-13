@@ -3521,3 +3521,17 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
 - **The ladybird's flight** (owner): eight `fly` frames by `tool/draw_ladybird_flight.py`, covers
   open and still, the clear hind wings beating; at rest covers closed. Other winged critters
   checked, no other fault. Pictures: output/scratch/more74/.
+
+## The copyright line and three translations (2026-12-13 midday, worktree agent)
+
+- **The copyright page** (owner): "The cases match version {version} of the app. Find more
+  about the app on our website." printed right above jini.solutions/ruby, in the nine book
+  languages (agent drafts but English). `tool/make_book.py` `page_copyright`,
+  `tool/book_style.css`, docs/features/Books.md. Rendered dry; books not built.
+- **Three translations** (owner): asked of ChatGPT and Gemini, each then shown the other's
+  answer. Romanian "Nu își împărțea zona cu nicio pisică femelă." / "Își împărțea zona cu exact
+  2 ..." for every count of the others of a sex or a look ("nu mai era" read as "no longer").
+  Polish "postać męska / postać żeńska" for the Christmas males and females ("pan / pani" until
+  then), with `{one:maninny}` for the lesson line "Dokładnie 1 inna postać męska". Spanish "1
+  más" left: the two disagree on "ocupante". Translation.md, Modes.md;
+  `test/lang/midday_rewordings_test.dart`.

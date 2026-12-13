@@ -2396,3 +2396,12 @@ in docs/History.md). Every item named here says what is left.
   our website." printed right above the URL to ruby; the three waiting translations (es
   "exactamente 1 más", ro "nicio pisică femelă", pl "pan / pani") go to ChatGPT and Gemini again
   for a rewording both agree on, then applied.
+  - Done 2026-12-13 (worktree agent): the copyright page's line is the owner's two sentences
+    in all nine book languages (`BookLine.appVersion`; English the owner's, the rest agent
+    drafts), printed right above the website (`page_copyright`, `book_style.css`;
+    docs/features/Books.md). Books not built.
+  - Done 2026-12-13 (worktree agent): the translations asked of ChatGPT and Gemini (two rounds,
+    docs/features/Translation.md): ro "Nu își împărțea zona cu nicio pisică femelă" / "Își
+    împărțea zona cu exact N ..." and pl "postać męska / postać żeńska" applied (both agreed);
+    es "exactamente 1 más" left (ChatGPT rejects "ocupante" for an object, Gemini wants "1
+    ocupante más"). `test/lang/midday_rewordings_test.dart`.

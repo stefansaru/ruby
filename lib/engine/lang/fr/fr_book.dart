@@ -99,7 +99,8 @@ mixin FrBook on WordingBase, FrCommon {
     BookLine.firstEdition => 'Première édition, {year}',
     // Agent draft (2026-12-12), read by nobody fluent.
     BookLine.appVersion =>
-      'Les enquêtes correspondent à la version {version} de l’app.',
+      'Les enquêtes correspondent à la version {version} de l’app. Pour en '
+          'savoir plus sur l’app, rendez-vous sur notre site.',
     BookLine.rights => '© {year} Jini Solutions. Tous droits réservés.',
     BookLine.noCopy =>
       'Sauf dans les cas autorisés par la loi, aucune partie de ce livre ne '
