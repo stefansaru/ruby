@@ -1890,8 +1890,7 @@ class _CaseScreenState extends State<CaseScreen> with TickerProviderStateMixin {
       ? null
       : levelOfPack(widget.pack, widget.pack[widget.index], mode);
 
-  /// The book icon's card, also the menu's "Book code" here (APP-UX-039):
-  /// "Play a grid from a book" asks, then goes to the Book door's page.
+  /// The book icon's card, the menu's "Book code" too (APP-UX-039, -036).
   Future<void> _bookCard() async {
     final play = await showBookMarkCard(
       context,
