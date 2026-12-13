@@ -508,11 +508,14 @@ whether the case was opened from a level list, from the Book door or by code (th
 finds the book by the text, `BookCases.ofText`), and never on a case of no book or a
 lesson. Owner, 2026-12-09 (TODO 285): "a book icon should appear at the top, in the area
 with the rectangle containing the per-location design". A tap opens a small card on the
-drawn paper with an X: "Volume 1 · Edition 1 · Case 48", "This level is in the printed
-book: Volume 1, Edition 1, Case 48. Find out more on our website." and the underlined
+drawn paper, since 2026-12-13 two tables (owner: "present the information in tabular
+form"): **Book** with an X at its right (Title, Volume, Edition, Case, App code) and
+**App** (Mode, Difficulty, Case), then "Find out more on our website." and the underlined
 address jini.solutions/ruby, which opens the site (url_launcher, as the About card's
-link). PROPOSED English copy; the other languages agent drafts. The icon is the menu's
-bookshelf on a cream disc until the owner's art exists (TODO 270 (d)). While the bar has
+link); no Page row, as the app records no page (docs/features/BookCodes.md). PROPOSED
+English copy; the other languages agent drafts. The icon is one closed book drawn in the
+bar icons' style (`ui/icon_book`, the agent's until the owner's art) on no disc (owner,
+2026-12-13: "no circle around it"); the menu's bookshelf on a cream disc until then. While the bar has
 no band (the art not loaded) the icon stands at the right end of the buttons' row, the
 buttons sharing out the rest. `lib/screens/book_mark.dart`, `CaseBar.bookMark`;
 `test/screens/book_mark_test.dart` lays it out with the art at 360x780, 412x915 and
@@ -539,8 +542,9 @@ remakes every pack).
 window as when you click the book icon. In that window we should show the App code too.
 We should have a button 'Play a grid from a book' which would ask you if you want to quit
 the current game. If so, then navigate to the page where you input the book code"). The
-card, from the menu or the icon alike: "Volume 1 · Edition 1 · Case 48"; "Case 26 · Easy";
-"App code 482-913"; the sentence; the address; the button **"Play a grid from a book"**.
+card, from the menu or the icon alike: since 2026-12-13 the tables Book and App, the line,
+the address (until then "Volume 1 · Edition 1 · Case 48"; "Case 26 · Easy"; "App code
+482-913"; the sentence; the address); the button **"Play a grid from a book"**.
 On a case of no book: the case's name as the title, "This case is not in a printed book.",
 no code, no address, the same button. The button asks "Quit the current case?" (No / Yes;
 not on a solved case); Yes goes to the Book door's page with the box ready, in the case's

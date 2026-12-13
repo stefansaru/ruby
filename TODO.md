@@ -2321,3 +2321,11 @@ in docs/History.md). Every item named here says what is left.
     sheet after pressing it revised (it repeats itself): a table "Book": Title (Ruby Detective
     Sudoku), volume, edition, case, page, app code; a table "App": mode (e.g. Detective),
     difficulty, case; then "Find out more on our website" and the button.
+  - [x] **Done 2026-12-13 (worktree agent), the book icon and its card:** a closed book drawn in
+    the bar icons' style (`ui/icon_book`, `tool/draw_book_icon.py`) on no disc, in the same
+    place, also the menu's "Book code" icon; the card as two tables, Book (Title, Volume,
+    Edition, Case, App code) and App (Mode, Difficulty, Case), then "Find out more on our
+    website." and the button; the repeated title line and sentence gone. No Page row: the app
+    records no page and each language's book has its own pages (asks the owner whether the
+    book build should record them). New labels PROPOSED English, other languages agent drafts.
+    APP-UX-036, docs/features/BookCodes.md; pictures in output/scratch/more73/.

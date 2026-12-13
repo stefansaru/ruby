@@ -3458,3 +3458,26 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
   German "auf dem Sand" ("im Sand" read as buried); the other languages already read as on it.
 - Pictures: output/scratch/more70/ (tutorial-098, Carl on the surfboard on the Sea, still and
   twelve alive frames; `surfboard_rider_up_level_down.png`).
+
+## The book icon and its card as tables (2026-12-13, worktree agent)
+
+- **The icon** (owner: "I want a new icon, in the exact same place, no circle around it"): one
+  closed book drawn in the bar icons' style and palette (`assets/art/ui/icon_book.png`, 32 x 32
+  art pixels at 4 x 4, by `tool/draw_book_icon.py`, the agent's until the owner's own; passes
+  `tool/pixellab/check_art.py`), 28 px on no disc, centred where the disc was; the menu's "Book
+  code" entry shows it too (the bookshelf drawing and `_Drawing` gone from the menu).
+- **The card** (owner: "I think it contains duplicate information ... tabular form"): the
+  heading Book with the X, a table Title ("Ruby Detective Sudoku", `appTitle`, the books' own),
+  Volume, Edition, Case, App code; the heading App, Mode, Difficulty, Case (`casePlace`); "Find
+  out more on our website.", the address, the button. The values of both tables in one column.
+  The title line and the sentence that said volume, edition and case again are gone
+  (`bookMarkTitle`, `bookMarkBody` retired). **No Page row**: the app records no page, and the
+  page of a case differs by language (each language's words pages and spreads are fitted on their
+  own in `tool/make_book.py`).
+- **Words**: `bookFact` (Book, Title, Volume, Edition, Case, App code, App, Mode, Difficulty)
+  and `bookMoreOnSite` in every language; English PROPOSED, the rest agent drafts (pt-PT "Código
+  da app").
+- Tests: `test/screens/book_mark_test.dart` (the icon on no disc, the tables' rows and values),
+  `test/screens/case_names_test.dart`. APP-UX-036, docs/features/BookCodes.md, Screens.md, Art.md.
+  Pictures: output/scratch/more73/ (360x780, 412x915, 915x412 bar and card; the icon beside the
+  bar's others).

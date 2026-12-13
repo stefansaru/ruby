@@ -145,22 +145,40 @@ tick still follow the way the case was opened (`CaseScreen.book`, APP-UX-035). S
 opened ("Case 26 · Easy" / "App code 482-913"; "Volume 1 · Case 48" for a case opened by
 its code until then; APP-UX-039).
 
-A tap opens a card on the drawn paper with an X: the title line **"Volume 1 · Edition 1 ·
-Case 48"** (the first place the case was printed, `BookEdition.volume` and `edition`,
-`PrintedCase.number`), the sentence **"This level is in the printed book: Volume 1,
-Edition 1, Case 48. Find out more on our website."** and the underlined address
-**jini.solutions/ruby**, which opens `https://jini.solutions/ruby` in the browser
-(url_launcher, the About card's `openLink`); where nothing can open it the address stays
-and can be selected. Since 2026-12-11 the card also says the case's name and its app
-code under the title line ("Case 26 · Easy", "App code 482-913") and ends with the button
-**"Play a grid from a book"**; the menu's "Book code" opens the same card during a case,
-and on a case of no book a card with the case's name, "This case is not in a printed
-book.", no code and no address (owner, 2026-12-11; APP-UX-039, docs/features/Screens.md).
-Tooltip and screen-reader name: **"In the printed book"**. The words
-`bookMarkButton`, `bookMarkTitle`, `bookMarkBody` and `bookEdition` ("Edition 1", said by
-no book yet) are in every language: **the English is PROPOSED copy** awaiting the owner,
-the other eight agent drafts nobody has read (TODO 142). The icon is the menu's bookshelf
-(`objects/bookshelf`) on a cream disc until the owner's art exists (TODO 270 (d)). Checked
+**The icon** (owner, 2026-12-13: "I want a new icon, in the exact same place, no circle
+around it"): one closed book in the bar icons' style (`ui/icon_book`, drawn by the agent
+with `tool/draw_book_icon.py` until the owner's own exists), 28 logical pixels on no disc,
+centred where the disc was; the menu's "Book code" shows the same drawing. From 2026-12-09
+to 2026-12-13 the menu's bookshelf (`objects/bookshelf`) on a cream disc.
+
+**The card** (owner, 2026-12-13: "I think it contains duplicate information. Please
+present the information in tabular form with rows for table Book: Title (Ruby Detective
+Sudoku), volume, edition, case, page, app code. and a table App mode (e.g. detective),
+difficulty, case. Then 'find out more on our website' and the button"): on the drawn paper,
+the heading **Book** with an X at its right, a table of label and value: **Title** (the
+books' own title, `appTitle`, as `book.json` takes it), **Volume**, **Edition** (the first
+place the case was printed, `BookEdition.volume` and `edition`), **Case**
+(`PrintedCase.number`), **App code** ("482-913"); the heading **App** and **Mode**
+("Detective"), **Difficulty** ("Easy") and **Case** (its number in that level's list,
+`casePlace`; these two only where the case stands in a list); then **"Find out more on our
+website."**, the underlined address **jini.solutions/ruby**, which opens
+`https://jini.solutions/ruby` in the browser (url_launcher, the About card's `openLink`;
+where nothing can open it the address stays and can be selected), and in a case the button
+**"Play a grid from a book"** (APP-UX-039). **No Page row**: the app records no page, and
+a case's page differs from language to language (`tool/make_book.py` fits each language's
+pages of words and its 6x6 spreads on its own); recording it would need the book build to
+write each case's page per language for the app. From 2026-12-09 to 2026-12-13 the card
+had the title line "Volume 1 · Edition 1 · Case 48", since 2026-12-11 the case's name and
+its app code, and the sentence "This level is in the printed book: Volume 1, Edition 1,
+Case 48. Find out more on our website." (`bookMarkTitle`, `bookMarkBody`), which named the
+volume, the edition and the case twice. The menu's "Book code" opens the same card during
+a case, and on a case of no book a card with the case's name, "This case is not in a
+printed book.", no table and no address (owner, 2026-12-11; APP-UX-039,
+docs/features/Screens.md). Tooltip and screen-reader name: **"In the printed book"**. The
+words `bookMarkButton`, `bookFact` (Book, Title, Volume, Edition, Case, App code, App,
+Mode, Difficulty) and `bookMoreOnSite` are in every language: **the English is PROPOSED
+copy** awaiting the owner (the labels and the line his own words), the other languages
+agent drafts nobody has read (TODO 142). Checked
 by `test/screens/book_mark_test.dart` with the art at 360x780, 412x915 and 915x412.
 
 ## In the book (APP-L10N-005)

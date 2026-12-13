@@ -1813,7 +1813,7 @@ drawn with them since that night (APP-UX-012; "In the game" below).
   28 px; `panel_button` / `panel_button_pressed` for Next, Next case and the
   random case (`icon_dice`); `icon_filter` on a list's bar and the Book page's (APP-UX-040, a
   funnel drawn by the agent on 2026-12-12 by a script in the icons' palette, 32 x 32 art
-  pixels at 4 x 4, until the owner supplies one); `panel_solved`, `ribbon`, `stamp_green` (the words
+  pixels at 4 x 4, until the owner supplies one); `icon_book` on a book case's bar and the menu's "Book code" (APP-UX-036, one closed book drawn the same way by `tool/draw_book_icon.py` on 2026-12-13, until the owner supplies one); `panel_solved`, `ribbon`, `stamp_green` (the words
   written over it at -14.5 degrees, measured on the image) and `burst_1` to
   `burst_4` (80 ms each, once) for the solved card; `panel_card` for the list of
   languages; `mark_badge_cross` on a wrong placed piece
