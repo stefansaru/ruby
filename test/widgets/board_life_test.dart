@@ -236,7 +236,7 @@ void main() {
     expect(artPixelOf(40, 2.75, pixelLabArt), 40 / 64);
   });
 
-  testWidgets('APP-UX-038 the board\'s clock tells its seconds only when a new '
+  testWidgets("APP-UX-038 the board's clock tells its seconds only when a new "
       'frame of its life is due, and does not start twice', (tester) async {
     final clock = BoardClock(tester, const Duration(milliseconds: 100));
     var told = 0;

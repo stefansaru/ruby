@@ -70,28 +70,28 @@ void main() {
     test('APP-UX-040 APP-UX-041 two filters of the same choices are one, '
         'whatever the order they were chosen in; a store that cannot save '
         'loses the choice, not the game', () async {
-      final a = CaseFilter(
+      const a = CaseFilter(
         places: <String>{'park', 'home'},
-        sizes: const <String>{'7x7', '6x6'},
+        sizes: <String>{'7x7', '6x6'},
       );
-      final b = CaseFilter(
+      const b = CaseFilter(
         places: <String>{'home', 'park'},
-        sizes: const <String>{'6x6', '7x7'},
+        sizes: <String>{'6x6', '7x7'},
       );
       expect(a, b);
       expect(a.hashCode, b.hashCode);
       expect(<CaseFilter>{a, b}, hasLength(1));
-      final x = BookFilter(
-        books: const <int>{2, 1},
-        editions: const <int>{1},
-        tiers: const <String>{'hard', 'easy'},
-        places: const <String>{'home'},
+      const x = BookFilter(
+        books: <int>{2, 1},
+        editions: <int>{1},
+        tiers: <String>{'hard', 'easy'},
+        places: <String>{'home'},
       );
-      final y = BookFilter(
-        books: const <int>{1, 2},
-        editions: const <int>{1},
-        tiers: const <String>{'easy', 'hard'},
-        places: const <String>{'home'},
+      const y = BookFilter(
+        books: <int>{1, 2},
+        editions: <int>{1},
+        tiers: <String>{'easy', 'hard'},
+        places: <String>{'home'},
       );
       expect(x, y);
       expect(<BookFilter>{x, y}, hasLength(1));
