@@ -19,6 +19,7 @@ import 'board_ground.dart';
 import 'board_life.dart';
 import 'board_motion.dart';
 import 'board_objects.dart';
+import 'border_paint.dart';
 import 'facing.dart';
 import 'glass_math.dart';
 import 'grid_geometry.dart';
@@ -997,30 +998,15 @@ class _GridPainter extends CustomPainter {
     canvas
       ..save()
       ..clipRect(outer);
-    // The window the generator writes into a window seat's wall (GEN-080,
-    // so that the seat counts as a window in a clue) is the one the seat's
-    // own drawing shows: nothing more is drawn there (owner, 2026-12-10,
-    // evening: "the seat's own drawn window is enough").
-    final seatWindows = <(int, Side)>{};
-    for (final group in objectsOf(c)) {
-      if (!windowSeatKinds.contains(c.kinds[c.cells[group.first].kind].name)) {
-        continue;
-      }
-      final side = switch (windowSeatWall(c, group)) {
-        WindowWall.top => Side.north,
-        WindowWall.left => Side.west,
-        WindowWall.right => Side.east,
-        null => null,
-      };
-      if (side == null) continue;
-      for (final i in group) {
-        seatWindows.add((i, side));
-      }
-    }
+    final seatWindows = _seatWindows;
+    final borders = _borders;
     for (final o in c.openings) {
       final x = c.cells[o.cell];
       if (x.grid != gridIndex) continue;
       if (!o.isDoor && seatWindows.contains((o.cell, o.side))) continue;
+      // A door or window in a wall the borders lay is drawn in it
+      // (docs/Borders.md).
+      if (borders != null && borders.draws(o)) continue;
       // A car's windows are drawn on its shell (GEN-100).
       if (!o.isDoor && (_station?.inCar(o.cell) ?? false)) continue;
       var (a, b) = _edge(g.rectOf(x.row, x.col), o.side);
@@ -1083,6 +1069,45 @@ class _GridPainter extends CustomPainter {
 
   /// How thick a wall is, as a share of a square.
   static const double wallShare = boardWallShare;
+
+  /// The windows the generator writes into a window seat's wall (GEN-080,
+  /// so that the seat counts as a window in a clue): the seat's own drawing
+  /// shows them, nothing more is drawn there (owner, 2026-12-10, evening:
+  /// "the seat's own drawn window is enough").
+  late final Set<(int, Side)> _seatWindows = () {
+    final c = session.c;
+    final out = <(int, Side)>{};
+    for (final group in objectsOf(c)) {
+      if (!windowSeatKinds.contains(c.kinds[c.cells[group.first].kind].name)) {
+        continue;
+      }
+      final side = switch (windowSeatWall(c, group)) {
+        WindowWall.top => Side.north,
+        WindowWall.left => Side.west,
+        WindowWall.right => Side.east,
+        null => null,
+      };
+      if (side == null) continue;
+      for (final i in group) {
+        out.add((i, side));
+      }
+    }
+    return out;
+  }();
+
+  /// The walls, low edges and soft blends of docs/Borders.md, or null for
+  /// the one dark line of before ([drawnBorders] off, or the art not
+  /// loaded: the pieces are drawings).
+  late final BorderPainter? _borders = drawnBorders && art != null
+      ? BorderPainter(
+          session.c,
+          gridIndex,
+          g,
+          art,
+          _ground,
+          hidden: _seatWindows,
+        )
+      : null;
 
   /// A cross on square [index], in the ink of the board with a pale edge
   /// that keeps it readable on a dark floor: bold and small, in the middle
@@ -1196,6 +1221,11 @@ class _GridPainter extends CustomPainter {
     _ground
       ..paintFloors(canvas, board, carBob)
       ..paintWater(canvas, board, t);
+    // The borders on the floors (docs/Borders.md): the second area on one
+    // ground a shade apart, the soft edges between grounds, the sunlight of
+    // the windows.
+    final borders = _borders;
+    borders?.paintGround(canvas);
     // The decor hills on the floor of a hills area, before the objects and
     // the people (docs/ArtStyle.md 22).
     if (art != null) paintDecorHills(canvas, _hills, g, art!);
@@ -1207,13 +1237,18 @@ class _GridPainter extends CustomPainter {
     paintWeatherFloors(canvas, _weather, t, _open, _rectAt, cell);
     paintGlints(canvas, t, _on('ice'), _rectAt, cell);
     if (drawn) _reflections(canvas, board, t);
-    // The thin dark grey lines between the squares, over every tile.
-    for (final x in c.cells) {
-      if (x.grid != gridIndex) continue;
-      canvas.drawRect(
-        g.rectOf(x.row, x.col).shift(carBob[x.area] ?? Offset.zero),
-        thin,
-      );
+    // The thin dark grey lines between the squares, over every tile; with
+    // the borders, a light line between two dark ones, on the floor only.
+    if (borders != null) {
+      borders.paintGridLines(canvas, dpr);
+    } else {
+      for (final x in c.cells) {
+        if (x.grid != gridIndex) continue;
+        canvas.drawRect(
+          g.rectOf(x.row, x.col).shift(carBob[x.area] ?? Offset.zero),
+          thin,
+        );
+      }
     }
     // The thick walls, over the grid lines. A wall between a bobbing car
     // and the still outdoors goes with the car. The walls down the board
@@ -1221,8 +1256,18 @@ class _GridPainter extends CustomPainter {
     // board with the objects ([wallsAcross]): over those of the row above
     // it, under those of the row below it.
     final across = <int, List<void Function()>>{};
+    // With the borders, their walls and low edges by line instead
+    // (docs/Borders.md), and no dark line.
+    if (borders != null) {
+      for (final MapEntry(key: line, value: draws)
+          in borders.byLine().entries) {
+        across[line] = <void Function()>[
+          for (final draw in draws) () => draw(canvas),
+        ];
+      }
+    }
     for (final x in c.cells) {
-      if (x.grid != gridIndex) continue;
+      if (x.grid != gridIndex || borders != null) continue;
       final rect = g.rectOf(x.row, x.col);
       final by = carBob[x.area];
       for (final side in Side.values) {

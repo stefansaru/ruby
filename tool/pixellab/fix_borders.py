@@ -207,6 +207,20 @@ def wall_set(mat):
     clear_rows = np.nonzero((w[..., 3] == 0).any(1))[0]
     sill = min(len(w), (clear_rows.max() + 4) if len(clear_rows) else len(w))
     out['lip_window'] = np.concatenate([w[:CAP], w[max(CAP, sill - body):sill]], 0)
+    # The closed door alone (the columns where it differs from the plain
+    # wall), drawn solid over the see-through face (R2: a closed door stands
+    # in the wall).
+    diff = np.abs(out['face_door'][CAP:] - out['face'][CAP:]).sum((0, 2))
+    cols = np.nonzero(diff > 40 * FACE)[0]
+    leaf = np.zeros_like(out['face_door'])
+    if len(cols):
+        a, b = max(0, cols.min() - 1), min(64, cols.max() + 2)
+        leaf[CAP:, a:b] = out['face_door'][CAP:, a:b]
+    out['door_leaf'] = leaf
+    # The jamb of an open door's gap: the end piece's shaded last columns.
+    end = load(f'{mat}_end')[:h][rows]
+    out['face_jamb'] = end[:, -3:]
+    out['lip_jamb'] = np.concatenate([end[:CAP, -3:], end[-body:, -3:]], 0)
     cap = load(f'{mat}_cap_col')
     out['cap'] = cap
     return out
