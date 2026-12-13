@@ -2533,3 +2533,34 @@ in docs/History.md). Every item named here says what is left.
   path/playground. "please install the latest on my phone".
 - Owner 2026-12-13: "we can hide the grid numbers on the top and on the right, because the top row objects can protrude vertically. The grid can be left where it is today": the column numbers only at the bottom, the row numbers only on the left; the board stays where it is (no layout shift); the 'Grid numbers' menu switch still hides all; APP-UX-010/APP-GAM-014 updated.
 - Owner 2026-12-13: with "Hide grids" off the case list scrolls very laggy ("Do we present a single image, or basically build a bunch of grids when scrolling? Is there any way to optimize this?"). Today each row builds a whole live board (CaseGrid with its painters). Fix: each row's picture drawn once into a small cached image (per case, solved state, heads/letters; no life, no critters, no animation), made lazily off the scroll, a plain placeholder until ready; a memory cap on the cache; measure scrolling before/after (a frame-time test or the profile).
+  - [x] **Done 2026-12-13 (worktree agent):** each picture drawn once into a ui.Image (the still
+    board at the row's size times the device pixel ratio, room above for tall first-row
+    drawings; `paintStillBoard`, `CasePicture.draw`) and kept in `CasePictureCache` (LRU, 150,
+    one picture per slot so a solve or heads/letters change replaces it); one drawn after each
+    frame, none during a fling (deferred loading), a faint placeholder and a short fade; the
+    Book page and Recent share it. Test-measured (JIT, UI thread only, the Very hard level
+    scrolled 40 px a frame): scrolling back over seen rows 5.9 to 2.6 ms a frame (p90 10.5 to
+    3.7); first sight about the same (13 to 15 ms; on a phone the image's rasterising leaves the
+    UI thread). Not measured on a device (no adb here). `test/widgets/case_picture_cache_test.dart`,
+    `test/support/picture_scroll_bench.dart` (by hand).
+- Owner 2026-12-13: "the filter should be able to filter based on 'From book' check, similar to
+  hide grids", then three options: "From the book", "Not from the book", "Any" (default).
+  - [x] **Done 2026-12-13 (worktree agent):** a Book field under "Hide grids", three chips, one
+    chosen; kept per mode (`BookOrigin`, `book=yes/no`); the dot while not Any; Clear back to
+    Any; English proposed, the other languages agent drafts; APP-UX-040;
+    `test/screens/book_origin_filter_test.dart`.
+- Owner 2026-12-13: "critters should not appear in squares which have characters placed in them.
+  At most one critter at a time per grid".
+  - [x] **Done 2026-12-13 (worktree agent):** the resting foot's square is checked too (a perch in
+    the square above); `critterFrames` draws one at most; `LifePlan.oneAtATime` lets a shower's
+    snail come only between the critters' visits. BoardLife.md; `critters_test.dart`.
+- Owner 2026-12-13 (input/hills_mounds.png): remove the pale mounds under the Hills decor; a
+  rippled dune floor for the Hills and the desert's dunes with the small beach things lying on
+  it; and the rule: decor lies where people may stand, so only small flat things (no driftwood,
+  logs, rocks, fences, tumbleweed, twigs). The seagull turns its head too fast.
+  - [x] **Done 2026-12-13 (worktree agent):** `floors/dunes` (Pillow, seamless, mean brightness
+    213) for Dunes and High Dunes (`decorFloorDrawing`, their floor still sand); the beach decor
+    cut out of the mound drawings with no mound, the castle drafts out; the desert's lizard tracks
+    and footprints; `decorFlatThings` checked by the test (`tool/pixellab/flat_decor.py`, no
+    PixelLab). The seagull's look 560 ms a frame (`Critter.stopMs`, 170 for the rest). Pictures
+    in output/scratch/more81.
