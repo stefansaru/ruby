@@ -60,6 +60,10 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   @override
   String get appTitle => 'Ruby Detective Sudoku';
 
+  /// Over the main page while the drawings load (owner, 2026-12-13).
+  @override
+  String get loadingArt => 'Se încarcă…';
+
   @override
   String get christmasTitleBar => 'Cazuri de Crăciun';
 

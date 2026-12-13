@@ -660,6 +660,11 @@ abstract class Wording {
   // ------------------------------------------------------------------
 
   String get appTitle;
+
+  /// Over the main page on a first start while the drawings load (owner,
+  /// 2026-12-13 evening: "the first-time start shows a Loading… text while
+  /// the art loads").
+  String get loadingArt;
   String get christmasTitleBar;
   String get lessonsLabel;
   String tierLabel(Tier tier);

@@ -29,6 +29,7 @@ const List<String> markedGetters = <String>[
   'rulesHeading',
   'statementsHeading',
   'appTitle',
+  'loadingArt',
   'christmasTitleBar',
   'lessonsLabel',
   'solvedMark',
@@ -139,6 +140,8 @@ class MarkedWording extends WordingEnGb {
   String get statementsHeading => _m(super.statementsHeading);
   @override
   String get appTitle => _m(super.appTitle);
+  @override
+  String get loadingArt => _m(super.loadingArt);
   @override
   String get christmasTitleBar => _m(super.christmasTitleBar);
   @override

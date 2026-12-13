@@ -55,6 +55,10 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   @override
   String get appTitle => 'Ruby Detective Sudoku';
 
+  /// Over the main page while the drawings load (owner, 2026-12-13).
+  @override
+  String get loadingArt => 'Carregando…';
+
   /// The title of the case list in Christmas mode.
   @override
   String get christmasTitleBar => 'Casos de Natal';
