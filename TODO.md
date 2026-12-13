@@ -2176,7 +2176,9 @@ in docs/History.md). Every item named here says what is left.
     counter (two tills, two bells), a long thing at a room's top stops under the wall on every
     square once one is kept clear. Eight questions for the owner (multiple choice) in
     `output/audit_2026-12-13/report.md`; docs/Art.md 17, DoneLog. To see on the phone.
-  - [ ] **In progress 2026-12-13, night (worktree agent, branch
-    `worktree-agent-abfe8194c1b4d376d`), stage 4:** docs, requirements, tests and coverage in
-    sync with the code; TODO.md's duplicate block of input/8-11 folded into its entry, the
-    finished entries of 2026-12-12 moved to DONE.md section 19.
+  - [x] **Done 2026-12-13, night (worktree agent, branch
+    `worktree-agent-abfe8194c1b4d376d`, not merged), stage 4:** docs, requirements, tests and
+    coverage in sync with the code; TODO.md's duplicate block of input/8-11 folded into its
+    entry, the finished entries of 2026-12-12 moved to DONE.md section 19; all five gates
+    green. docs/process/DoneLog.md; coverage in docs/testing/Coverage.md 3a. Dead code found
+    for stage 5 is listed there.

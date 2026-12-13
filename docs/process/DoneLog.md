@@ -3381,3 +3381,23 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
   lists, the open hint not kept.
 - Tests: `test/engine/saved_board_test.dart`, `test/screens/resume_test.dart`; the magnifier
   test starts its second opening from a fresh store (the case would come back placed).
+
+## Docs, requirements, tests and coverage in sync (stage 4; 2026-12-13, night, worktree agent)
+
+- CLAUDE.md's "State" brought from 2026-12-03 to 2026-12-13 (five doors: Recent, the three
+  modes, Book; PixelLab art at 64, critters, ten languages, 31 sounds on flutter_soloud,
+  resume, the next person, filters); the CI line (all five gates since 2026-12-10). What it
+  said before is in docs/History.md.
+- APP-UX-038 amended (the grid of 64 in point 2; point 8, the art install and the audits of
+  2026-12-12 and 13); APP-UX-017 (five doors, Book code in the menu), APP-UX-011 (31 effects),
+  GEN-100's index title. `wall_order_test` and `kind_tops_once_test` cite APP-UX-038.
+- docs/Architecture.md and docs/testing/Tests.md caught up with 36 lib files and 104 test
+  files that had no row; BoardLife's status and section 2 (the grid of 64), Sound.md,
+  Testing.md (gate 3 at about 90 s; the book cases before gate 2), OpenIssues (1.2 fixed,
+  3.4, 3.5), the manual test plan's MT-41.
+- TODO.md: the input/8-11 entry merged twice folded into one; the finished entries of
+  2026-12-12 (Behind, Filters and Recent, the bird, four of the night check) to DONE.md 19.
+- Tests: the grid of 64 (`artGridOf`), the board's clock, every critter by its way, Recent's
+  book, gone and solved rows, filters equal whatever their order and a store that cannot
+  save, the two-answer question on the drawn card, a grid without its room and an unknown
+  place (GEN-057). Coverage before and after: docs/testing/Coverage.md 3a.
