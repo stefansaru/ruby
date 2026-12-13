@@ -49,16 +49,18 @@ const int lipArt = 18;
 /// mockup, output/scratch/more63/walls_house.png: 62% wall).
 const double faceAlpha = 0.62;
 
+/// The shadow at the foot of a wall's face, on the floor of its room, two
+/// art pixels: where the wall meets the floor, so that the wall reads
+/// without a dark line round it.
+const Color footShadow = Color(0x2E000000);
+
 /// An open door's gap and a window's opening in a wall down the board, in
 /// art pixels from the square's top (the old doorway's 21 of 32, about).
 const int gapFrom = 12;
 const int gapTo = 52;
 
-/// The walls drawn a tenth darker than their pieces.
-const Color wallTone = Color(0xFFE6E6E6);
-
 /// The sunlight a window casts on the floor inside (Q2 b): warm, light.
-const Color sunlight = Color(0x4DFFEEB4);
+const Color sunlight = Color(0x73FFF0BE);
 
 /// The second area on one ground (Q3 b): its floor multiplied by this, a
 /// little warmer and darker.
@@ -82,11 +84,9 @@ class BorderPainter {
   final BoardGround ground;
   final BorderPlan plan;
 
-  /// The walls' pieces, a tenth darker than drawn (the approved mockup's
-  /// shade: they sit under the room's light, APP-UX-037).
-  static final Paint _picture = Paint()
-    ..filterQuality = artFilter
-    ..colorFilter = const ColorFilter.mode(wallTone, BlendMode.modulate);
+  /// The walls' pieces, as drawn (the room's shade dims them with the room,
+  /// APP-UX-037).
+  static final Paint _picture = Paint()..filterQuality = artFilter;
 
   /// The low edges' pieces, as drawn.
   static final Paint _plain = Paint()..filterQuality = artFilter;
@@ -141,8 +141,8 @@ class BorderPainter {
   // ---------------------------------------------------------------------
   // On the floors.
 
-  /// The shade of the second area on one ground, the soft blends and the
-  /// sunlight of the windows, on the floors and under everything else.
+  /// The shade of the second area on one ground and the soft blends, on
+  /// the floors and under everything else.
   void paintGround(Canvas canvas) {
     if (plan.shaded.isNotEmpty) {
       final tint = Paint()
@@ -157,6 +157,12 @@ class BorderPainter {
     for (final e in plan.edges) {
       if (e.kind == BorderKind.blend) _blend(canvas, e);
     }
+  }
+
+  /// The sunlight of the windows on the floor of their rooms (Q2 b), over
+  /// the rooms' shade (APP-UX-037) so that it reads as light, under the
+  /// heads.
+  void paintLight(Canvas canvas) {
     for (final e in plan.edges) {
       final o = e.opening;
       if (o != null && !o.isDoor) _sun(canvas, e);
@@ -466,9 +472,17 @@ class BorderPainter {
       from: capArt,
       paint: Paint()
         ..filterQuality = artFilter
-        ..colorFilter = const ColorFilter.mode(wallTone, BlendMode.modulate)
         ..color = const Color.fromRGBO(0, 0, 0, faceAlpha),
     );
+    canvas
+      ..drawRect(
+        Rect.fromLTWH(room.left, bottom, room.width, p),
+        Paint()..color = footShadow,
+      )
+      ..drawRect(
+        Rect.fromLTWH(room.left, bottom + p, room.width, p),
+        Paint()..color = footShadow.withValues(alpha: 0.09),
+      );
     final o = e.opening;
     if (o != null && o.isDoor && o.closed) {
       final leaf = _piece('${material}_door_leaf');
@@ -613,29 +627,21 @@ class BorderPainter {
           _picture,
         );
       } else {
-        // Each half in its own building's material (4 + 4 px).
-        final half = (cap.width / 2).ceil();
+        // Each half in its own building's material (4 + 4 px), each with
+        // its darkest edge towards its own room.
+        final half = cap.width / 2;
+        final half2 = second.width / 2;
         canvas
           ..drawImageRect(
             cap,
-            Rect.fromLTWH(
-              cap.width - half * 1.0,
-              0,
-              half * 1.0,
-              cap.height.toDouble(),
-            ),
+            Rect.fromLTWH(0, 0, half, cap.height.toDouble()),
             Rect.fromLTRB(x - half * p, top, x, bottom),
             _picture,
           )
           ..drawImageRect(
             second,
-            Rect.fromLTWH(
-              0,
-              0,
-              (second.width / 2).ceil() * 1.0,
-              second.height.toDouble(),
-            ),
-            Rect.fromLTRB(x, top, x + (second.width / 2).ceil() * p, bottom),
+            Rect.fromLTWH(half2, 0, half2, second.height.toDouble()),
+            Rect.fromLTRB(x, top, x + half2 * p, bottom),
             _picture,
           );
       }
@@ -644,16 +650,31 @@ class BorderPainter {
     if (o == null) return;
     final left = e.inside ? (e.owner == e.cell ? x - w : x) : x - w / 2;
     if (!o.isDoor) {
-      // A low sill in the opening.
-      canvas.drawRect(
-        Rect.fromLTRB(
-          left + w * 0.25,
-          top + (gapFrom + 4) * p,
-          left + w * 0.75,
-          top + (gapTo - 4) * p,
-        ),
-        Paint()..color = const Color(0xFFE6DFCF),
-      );
+      // A low sill in the opening, its two ends shaded.
+      final from = top + (gapFrom + 4) * p;
+      final to = top + (gapTo - 4) * p;
+      canvas
+        ..drawRect(
+          Rect.fromLTRB(left, from, left + w, to),
+          Paint()..color = const Color(0xFFEFE9DA),
+        )
+        ..drawRect(
+          Rect.fromLTRB(left, from, left + w, from + p),
+          Paint()..color = const Color(0x66000000),
+        )
+        ..drawRect(
+          Rect.fromLTRB(left, to - p, left + w, to),
+          Paint()..color = const Color(0x66000000),
+        )
+        ..drawRect(
+          Rect.fromLTRB(
+            left + w / 2 - p / 2,
+            from + p,
+            left + w / 2 + p / 2,
+            to - p,
+          ),
+          Paint()..color = const Color(0x8899C8E8),
+        );
     } else if (o.closed) {
       _closedDoorDown(canvas, Offset(left + w / 2, r.center.dy));
     }

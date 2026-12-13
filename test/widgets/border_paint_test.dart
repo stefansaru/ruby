@@ -1,0 +1,191 @@
+// The painter of the borders (docs/Borders.md, APP-UX-043), read off the
+// pixels of two boards: a Cats house (walls, R4, an object over the wall at
+// its back, heads on top, nothing on the outline) and an open-air board
+// (the shore on the water, a picket fence under 16 px). The old look stays
+// behind the switch.
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ruby/engine/case_text.dart';
+import 'package:ruby/engine/model.dart';
+import 'package:ruby/engine/session.dart';
+import 'package:ruby/engine/story.dart';
+import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/border_paint.dart';
+import 'package:ruby/widgets/case_grid.dart';
+
+/// A Cats house: the Hall over the Living Room (an inner plaster wall, an
+/// open door at column 2, a closed one at column 5), a sofa at the top of
+/// the Living Room, the Garden below it (the lip). [sofa] false: without.
+String house({bool sofa = true}) =>
+    '''
+case test-border-house
+setting home_cat
+area A Garden
+area B Hall
+area E Living Room
+kind h block hedge
+${sofa ? 'kind d sit two-seat sofa\n' : ''}grid Home 4 6
+B.. B.. B.. B.. B.. B..
+E.. E.. ${sofa ? 'Ed1 Ed1' : 'E.. E..'} E.. E..
+E.. E.. E.. E.. E.. E..
+A.. A.. A.. A.. Ah2 Ah2
+open Home 1 2 S door
+open Home 1 5 S door closed
+person A Adam m
+person B Bea f
+person C Carl m
+silent V Viola f
+clue A is in B
+clue B is in E
+clue C is in A
+solution A=1:1:1 B=1:3:2 C=1:4:3 V=1:2:6
+''';
+
+/// The Park by its pond: grass above water, the street beside the grass.
+const String park = '''
+case test-border-park
+setting park
+area A Lawn
+area B Pond
+area C Path
+grid Park 4 4
+A.. A.. A.. C..
+A.. A.. A.. C..
+B.. B.. B.. C..
+B.. B.. B.. C..
+person A Adam m
+person B Bea f
+silent V Viola f
+clue A is in A
+clue B is in C
+solution A=1:1:1 B=1:3:4 V=1:2:2
+''';
+
+const Size _box = Size(360, 360);
+final GlobalKey _boundary = GlobalKey();
+
+Future<(int, ByteData)> shot(
+  WidgetTester tester,
+  CaseDef c, {
+  bool borders = true,
+  bool placed = false,
+}) async {
+  drawnBorders = borders;
+  final s = CaseSession(c);
+  if (placed) s.place(0, c.solution![0]);
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: Align(
+          alignment: Alignment.topLeft,
+          child: RepaintBoundary(
+            key: _boundary,
+            child: SizedBox.fromSize(
+              size: _box,
+              child: CaseGrid(
+                key: UniqueKey(),
+                session: s,
+                gridIndex: 0,
+                mode: Mode.cat,
+                onTapCell: (_) {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+  late (int, ByteData) out;
+  await tester.runAsync(() async {
+    final b =
+        _boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final image = await b.toImage();
+    out = (image.width, (await image.toByteData())!);
+  });
+  return out;
+}
+
+int at((int, ByteData) px, Offset p) =>
+    px.$2.getUint32((p.dy.floor() * px.$1 + p.dx.floor()) * 4);
+
+/// The colour's brightness, 0 to 765.
+int light(int rgba) =>
+    (rgba >> 24 & 0xFF) + (rgba >> 16 & 0xFF) + (rgba >> 8 & 0xFF);
+
+void main() {
+  setUp(() => drawnBorders = true);
+  tearDown(() => drawnBorders = true);
+
+  testWidgets('APP-UX-043 a top wall hangs its face into the room below; an '
+      'open door is a gap; the sofa at the top of its room is drawn over the '
+      'wall at its back; nothing on the outline; the old look behind the '
+      'switch', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final c = parseCase(house());
+    final g = GridGeometry(c.grids.first, _box);
+    final p = g.cell / borderArt;
+    final now = await shot(tester, c);
+    final old = await shot(tester, c, borders: false);
+    final bare = await shot(tester, parseCase(house(sofa: false)));
+
+    // In the face of the wall between the Hall and the Living Room, in the
+    // sixth column (nothing there): the wall, not the old floor.
+    final face = Offset(g.rectOf(1, 5).center.dx, g.rectOf(1, 5).top + 20 * p);
+    expect(at(now, face), isNot(at(old, face)));
+    // The open door at column 2: a gap, the Living Room's own floor as on
+    // the board without borders; beside it, the face.
+    final gap = Offset(g.rectOf(1, 1).center.dx, g.rectOf(1, 1).top + 20 * p);
+    expect(at(now, gap), isNot(at(now, face)));
+    // The sofa (columns 3 and 4) is drawn over the face behind it.
+    final sofa = Offset(g.rectOf(1, 2).right, g.rectOf(1, 2).top + 30 * p);
+    expect(at(now, sofa), isNot(at(bare, sofa)));
+    // The old look draws its dark frame on the outline; the borders none
+    // (R6): just inside the grid's left edge, the floor.
+    final edge = Offset(g.rectOf(2, 0).left + p, g.rectOf(2, 0).center.dy);
+    expect(light(at(old, edge)), lessThan(150));
+    expect(at(now, edge), isNot(at(old, edge)));
+    // The Garden's lip: inside the Living Room's bottom row, the wall.
+    final lip = Offset(
+      g.rectOf(2, 4).center.dx + 10 * p,
+      g.rectOf(2, 4).bottom - 9 * p,
+    );
+    expect(at(now, lip), isNot(at(old, lip)));
+  });
+
+  testWidgets('APP-UX-043 a head is drawn over the walls', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    // Adam on the Hall's first square, by the wall below him.
+    final c = parseCase(house());
+    final g = GridGeometry(c.grids.first, _box);
+    final withHead = await shot(tester, c, placed: true);
+    final old = await shot(tester, c, borders: false, placed: true);
+    final middle = g.rectOf(0, 0).center;
+    expect(at(withHead, middle), at(old, middle));
+  });
+
+  testWidgets('APP-UX-043 outdoors: a shore on the water, a fringe on the '
+      'path, no line between', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final c = parseCase(park);
+    final g = GridGeometry(c.grids.first, _box);
+    final p = g.cell / borderArt;
+    final now = await shot(tester, c);
+    final old = await shot(tester, c, borders: false);
+    // Two art pixels into the pond below the lawn: the bank, not water.
+    final shore = Offset(g.rectOf(2, 1).center.dx, g.rectOf(2, 1).top + 2 * p);
+    expect(at(now, shore), isNot(at(old, shore)));
+    // Deep in the pond, nothing changed but the grid line's place.
+    final deep = Offset(
+      g.rectOf(3, 1).center.dx + 5,
+      g.rectOf(3, 1).center.dy + 5,
+    );
+    expect(at(now, deep), at(old, deep));
+  });
+}

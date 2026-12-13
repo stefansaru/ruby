@@ -1425,6 +1425,8 @@ class _GridPainter extends CustomPainter {
       tops: tops,
     );
     shade();
+    // The sunlight of the windows, over the shade (docs/Borders.md, Q2 b).
+    borders?.paintLight(canvas);
 
     // What a hint's step speaks of: its rows and columns lit, its objects
     // ringed. Over the objects and the walls, under the crosses, the

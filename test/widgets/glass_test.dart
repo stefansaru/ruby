@@ -12,6 +12,7 @@ import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/case_grid.dart';
 import 'package:ruby/widgets/piece.dart';
 import 'package:ruby/widgets/ui_art.dart';
+import 'package:ruby/widgets/border_paint.dart';
 
 import '../engine/fixtures.dart';
 
@@ -52,6 +53,10 @@ Future<void> _pump(WidgetTester tester, CaseSession s) => tester.pumpWidget(
 );
 
 void main() {
+  // The old look, one dark line on every area border: what these tests
+  // read (the borders of docs/Borders.md are border_paint_test's).
+  setUp(() => drawnBorders = false);
+  tearDown(() => drawnBorders = true);
   test('APP-GAM-016 the handle points away from the nearest edge or corner: '
       'every corner, every edge and the middle', () {
     // A grid of five: the middle is row 3, column 3 (index 2).
@@ -89,10 +94,10 @@ void main() {
     // Someone south-east of the middle: south-west.
     expect(glassWayClear(2, 2, 5, 5, (r, k) => (r, k) == (3, 3)), (-1, 1));
     // South-east and south-west: north-east.
-    expect(
-      glassWayClear(2, 2, 5, 5, (r, k) => r == 3 && (k == 3 || k == 1)),
-      (1, -1),
-    );
+    expect(glassWayClear(2, 2, 5, 5, (r, k) => r == 3 && (k == 3 || k == 1)), (
+      1,
+      -1,
+    ));
     // In a corner only the way in is on the grid: it stays, taken or not.
     expect(glassWayClear(0, 0, 5, 5, (r, k) => (r, k) == (1, 1)), (1, 1));
     // Every way taken: as glassWay.

@@ -37,6 +37,7 @@ CAP = 5
 FACE = 34
 LIP = 18
 LOW = 16
+CAP_WIDE = 8
 
 WALLS = ['brick', 'car', 'castle', 'cave', 'glass', 'house', 'log', 'plank', 'ship', 'stone']
 STRIPS = [
@@ -175,6 +176,28 @@ def narrow_window(win, wall, width=6):
     return win
 
 
+def darkest(a):
+    """The material's darkest step: the colour at the darkest 3% of its
+    opaque pixels (docs/Borders.md 1: "Every border is drawn in its own
+    material's darkest step ... never in the outline brown-black")."""
+    op = a[..., 3] > 0
+    rgb = a[..., :3][op]
+    lum = rgb @ np.array([299, 587, 114])
+    return rgb[np.argsort(lum)[max(0, len(lum) * 3 // 100)]]
+
+
+def edged(a, rows=(), cols=(), colour=None):
+    """[a] with the given rows and columns in [colour], where opaque."""
+    a = a.copy()
+    for r in rows:
+        m = a[r, :, 3] > 0
+        a[r, m, :3] = colour
+    for c in cols:
+        m = a[:, c, 3] > 0
+        a[m, c, :3] = colour
+    return a
+
+
 def wall_set(mat):
     row = load(f'{mat}_wall_row')
     door = load(f'{mat}_door_closed')
@@ -221,8 +244,20 @@ def wall_set(mat):
     end = load(f'{mat}_end')[:h][rows]
     out['face_jamb'] = end[:, -3:]
     out['lip_jamb'] = np.concatenate([end[:CAP, -3:], end[-body:, -3:]], 0)
+    # The side cap, CAP_WIDE px wide (docs/Borders.md 1: "its side cap 7 px
+    # inside the line"; 8 so that a party wall splits 4 + 4): the drafts' 4
+    # to 9 columns laid out to 8 by repeating or dropping their middle ones.
     cap = load(f'{mat}_cap_col')
-    out['cap'] = cap
+    idx = np.round(np.linspace(0, cap.shape[1] - 1, CAP_WIDE)).astype(int)
+    out['cap'] = cap[:, idx]
+    # The edges in the material's darkest step, so that the wall reads
+    # without a dark line: the cap's two sides, the top of every face and
+    # lip (their cap's edge on the line).
+    dark = darkest(row)
+    out['cap'] = edged(out['cap'], cols=(0, CAP_WIDE - 1), colour=dark)
+    for k in list(out):
+        if k.startswith(('face', 'lip')) and 'jamb' not in k:
+            out[k] = edged(out[k], rows=(0,), colour=dark)
     return out
 
 
