@@ -100,6 +100,12 @@ board; the view picks the board's scale so an art pixel is 1 or 2 screen pixels,
   placed behind, only beside"); the staff counters keep their drawings, the open side away from
   the room's door.
 - Objects of one place are generated together (one call, section 6) so they share a hand.
+- A drawing fits the style of every area it stands in (owner, 2026-12-13: "In principle, the
+  objects design must be representative of the design specific in their compatible destined
+  areas", after the carriage seat in the station's Waiting Room). Where one drawing cannot fit
+  all its areas, the kind gets an area variant chosen by the area (`areaDrawings`,
+  lib/widgets/art.dart; docs/ArtPipeline.md L35): since 2026-12-14 the Waiting Room's station
+  seats, the Arena's stadium seats, the summer market stall and the office desk.
 
 ## 5. Style references (the keystones)
 

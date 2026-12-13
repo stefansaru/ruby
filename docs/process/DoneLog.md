@@ -3802,3 +3802,25 @@ drawn in its wall as main ruled, B-12 B; packs made again).
   first drawing). `art_files_test` checks both over every kind, and that every object drawing is
   centred across its canvas (frames together, two pixels): only the upright fence v1 was not
   (moved to the middle).
+
+## Drawings by area: the station chair and the area-fit audit (2026-12-14, worktree agent, more89)
+
+- The owner, 2026-12-13 13:39 (input/station_chair.png): "The Chair in the station room should look
+  like a station area specific chair". The train seat in the Waiting Room of the three stations is
+  drawn as linked wooden waiting-room seats (v1) and a wooden station bench (v2),
+  `objects/train_seat_station(_2)`. `areaDrawings` (lib/widgets/art.dart), until then for long
+  kinds only (the Stairwell stairs), now chooses one-square drawings too (`Art.object`,
+  `objectName` with a style) and a table's blank (`Art.blank`, `blankName`, the area's `_2_blank`
+  for an odd variant). The seats of the Waiting Room alternate their drawings (front views, no back
+  to turn); in the carriages they still face each other in turn.
+- The standing rule ("In principle, the objects design must be representative of the design
+  specific in their compatible destined areas"): every kind of every place listed with its areas
+  (147 in two areas or more) and its drawings looked at. Drawn and wired: stadium seats for the
+  Arena's Stands, a summer market stall for the Spice Lane, the Tea Stall and the Food Court (the
+  stall's second drawing has Christmas garlands), an office desk for the office, police, post-room
+  and arena areas (the pupil's desk). Fourteen more listed for the owner with thumbnails:
+  output/scratch/more89/area_fit.md and area_fit.png. Lesson L35 in docs/ArtPipeline.md, a line
+  in docs/ArtSpecPixelLab.md 4.
+- PixelLab: 2,859 generations at the start, 2,819 at the end (4 calls of 16 candidates). Drafts
+  and their .md in sprites/pixellab/raw; check_art passes. Before and after boards (easy-031,
+  easy-019, christmas-easy-068, christmas-huge-094) in output/scratch/more89/. No pack changes.
