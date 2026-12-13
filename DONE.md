@@ -1182,3 +1182,64 @@ Grouped by the TODO.md section the item stood in; in each, in the order it stood
 - [x] **Done 2026-12-11 (worktree branch `worktree-agent-abc86100946d7368d`):** the nine kinds renamed in every place and every mode, keys, drawings and words: garden bench, small table, sales counter, two-seat sofa, school desk, round rug, street lamp, train seat, small rock (docs/Settings.md, the naming rule). Every language re-keyed, the new words agent drafts; 27 drawings `git mv`ed and `assets/art/sizes.json` with them; the pairs of these nine left the GEN-069 waiting lists; the garden bench in a garden area is an approved overlap (the owner's own example). Every pack made again. Was: **No vague object names (owner, 2026-12-11, in words, on "bench" beside "park bench"):** "When two objects such as bench and 'park bench' exist, please rename 'bench' to 'somethingsomething_bench' e.g. 'garden_bench' in order to avoid having vague objects." **Scope ruled by multiple choice: "Same-thing pairs"**: bench → garden bench, table → small table, counter → sales counter, sofa → two-seat sofa, desk → school desk, rug → round rug, lamp → street lamp, seat → train seat, rock → small rock; tree, bush, chair, shelf and bed keep their names (a cat bed or a flower bed is another thing). Each in every language, the drawings' files renamed with them.
 - [x] **Done 2026-12-11 (worktree branch `worktree-agent-a5c279bad875bbdcd`):** the garden bench beside the Garden areas stays as built (the approved overlap of `test/lang/area_names_test.dart`); the lessons' sentences name the renamed kinds: 13 English lines of `tool/write_lessons.py` (lessons 3, 10, 11, 14 and 15: "the round rug", "the two-seat sofa", "a garden bench"), `lib/lessons/lessons.dart` written again, and each language's table re-keyed with its own name of the kind (de, es, fr, it, pl, pt-BR, ro 13 lines each, pt-PT 6; agent drafts). Was: **After the renames (owner, 2026-12-11, by multiple choice):** "garden bench" kept beside the Garden areas (the overlap approved); the lessons' sentences updated to the new names ("the round rug", "the two-seat sofa", "a garden bench") in every language.
 - [x] **Done 2026-12-11 (with the Vintage places, GEN-095):** `bookSettings` keeps twelve chapters: the Detective book's chapters 7, 8 and 10 are the Steam Train, the Ocean Liner and the Grand Hotel, the Cats book's chapter 6 the Ocean Liner; the slots keep their ids and so their codes (GEN-082: a code names its slot); the book cases made again with the packs. The Cats book has no Train or Hotel chapter, so the Steam Train and the Grand Hotel take none there (for the owner). docs/features/Books.md. Was: **The Vintage places in the books (owner, 2026-12-11, by multiple choice):** "Replace three chapters": the books keep twelve chapters; the Train, the Ship and the Hotel step out and their Vintage twins (the Steam Train, the Ocean Liner, the Grand Hotel) take their chapters, in the Detective and the Cats books. **Answered 2026-12-12:** the owner, "the Steam Train and Grand Hotel do NOT belong in Cats" (already so since commit 75908b1 of 2026-12-11), then widened the same day: all three Vintage places leave every pack before bravo, back in the History mode after it. The Detective book has its Train, Ship and Hotel chapters again; its 30 cases of chapters 7, 8 and 10 made again with the Detective packs. The question of the cat table's rows for the Train's and the Hotel's kinds no longer applies: those kinds stand in no Cats place (GEN-095 amended).
+
+## 19. Waiting on the owner, 2026-12-12 (the unnumbered entries)
+
+Moved here 2026-12-13 (stage 4 of the owner's plan, TODO hygiene): every part done; what is left of each is the owner's look on the phone (item 268).
+
+- Station boards: the street lamp (two squares tall) rises into car shells (hard-007,
+  huge-052); a lamp hidden under a bin or head (huge-052); lamp heads and the Ticket Hall
+  plant poke into the column numbers (easy-127); the "Engine" label covers the nose; no
+  rails under the cars; the train seat reads as a standing figure (hard-007 R4C4); noses
+  facing a building wall. Owner to rule on the noses (docs/Art.md 12.74).
+- Stale train docs: docs/Levels.md:368, GEN-089.md:8, GEN-057.md:22, the sway rows in
+  ArtStyle.md and BoardLife.md, comments in christmas.dart and gen_campaign.dart.
+- TODO.md: the "Done 2026-12-11 (the board's part)" block is in twice, and the text after
+  the second copy has lost its first lines (since b94b51b).
+- Core coverage 99.03%: gen_render.dart has 2 of 19 lines tested.
+- Owner 2026-12-12, 23:38 (input/bird_hover.png, a farm case): "Bird seems to hover above that
+  bush": a critter stood at the foot of the square just above a hedge.
+  - [x] **Done 2026-12-13, night (worktree agent):** a critter never stands on an object's
+    square nor on the square just above any object (`critterRoom`, the snails too), nor on a
+    person (as before, at draw time); the perched ones keep their crowns, flowers and ice
+    holes. Walkers, leapers and the snail have a soft shadow underfoot, a sitting flier a
+    faint one (`critterShadow`). `test/widgets/critters_test.dart`; docs/features/BoardLife.md
+    14; docs/Art.md 16. To see on the phone.
+- **"Behind" (owner, 2026-12-12 22:18, input/behind_1-3.png):** "it's unclear what "behind the
+  counter" means because the objects on the counter are facing the opposite way. When placing the
+  character behind the counter ... the image of the counter object seems to change in brightness.
+  When pushing on the "behind" keyword, the explanation lacks a proper image." Ruled: keep
+  "behind" (GEN-099 unchanged) and fix all three: the staff counters redrawn with their props
+  facing away from the camera (the till's back; the card reader on the near edge) or a clear
+  staff side; the brightness change of a counter under a placed person (a bug); the glossary card
+  "Behind" gets a drawn picture (a counter with a head behind it, ticks on its squares) instead of
+  text labels.
+  - [x] **Done 2026-12-12, night (worktree agent):** the till and the screen seen from their
+    backs on the staff counters (`tops/cash_register_back`, `tops/screen_back`), the shop
+    counters' registers and the coffee bars' machines turned (PixelLab), the till counters'
+    drawings laid from their blanks (docs/Art.md 15); the brightness bug (the counter's front
+    redrawn over the head missed the room's shade; fixed, `behind_shade_test.dart`); the card
+    "Behind" draws the counter with Anna's head behind it (`behind_card_test.dart`). Pictures in
+    output/scratch/more65/. To see on the phone.
+- **Filters and Recent (owner, same night):** "Add a filter in each window of the mode (detective
+  mode, cat mode, christmas mode) that shows a filter icon in the same style as the rest of our UI.
+  Please allow filtering by location, difficulty and size. Add a button "Hide grids" that hides
+  (default, currently) the maps. The interface of the modes should be similar to the one with the
+  book. The book page should also have a filter, and allow you to filter by book, edition,
+  difficulty, location similar to how you filter in the modes. ... Perform exploratory testing on
+  this bit too. Ensure it's specified implemented and tested. Also add a history / last played
+  mode at the beginning before the detective mode, that shows you a list of the last played 200
+  games." Answers: the door is named "Recent" (History is the historical mode), first on the main
+  page, the last 200 cases played in any mode, newest first; a pixel filter icon on the bar opens a
+  bottom sheet with chips per field (multi-select) and Clear, a dot on the icon while a filter is
+  on; the level tabs stay in the modes, the filter inside each tab offers location and size (the
+  book page: book, edition, difficulty, location); "Hide grids" on by default; grids shown = a
+  small board picture beside each case's name, as on the book page (solved ones solved).
+  - [x] **Done 2026-12-12 (worktree agent):** the filter icon (an agent-drawn funnel) and sheet
+    on each mode's list (Location, Size, "Hide grids", Clear, the dot, remembered per mode),
+    the board pictures with "Hide grids" off, the Book page's filter (Book, Edition,
+    Difficulty, Location, listing the printed cases), the Recent door first (last 200 played,
+    a piece placed, lessons left out); APP-UX-040 to APP-UX-042; exploratory pass on the
+    emulator in English, Romanian and Polish, upright and on its side
+    (`output/scratch/more64/`). Waiting: the owner's word on the twelve new English strings
+    and the icon; native readers (TODO 142); the phone.

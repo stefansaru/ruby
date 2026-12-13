@@ -1622,16 +1622,6 @@ in docs/History.md). Every item named here says what is left.
 
 ## The night check of 2026-12-12 (a subagent's read of 5339613..dc41bfa)
 
-- Station boards: the street lamp (two squares tall) rises into car shells (hard-007,
-  huge-052); a lamp hidden under a bin or head (huge-052); lamp heads and the Ticket Hall
-  plant poke into the column numbers (easy-127); the "Engine" label covers the nose; no
-  rails under the cars; the train seat reads as a standing figure (hard-007 R4C4); noses
-  facing a building wall. Owner to rule on the noses (docs/Art.md 12.74).
-- Stale train docs: docs/Levels.md:368, GEN-089.md:8, GEN-057.md:22, the sway rows in
-  ArtStyle.md and BoardLife.md, comments in christmas.dart and gen_campaign.dart.
-- TODO.md: the "Done 2026-12-11 (the board's part)" block is in twice, and the text after
-  the second copy has lost its first lines (since b94b51b).
-- Core coverage 99.03%: gen_render.dart has 2 of 19 lines tested.
 - About 33 old agent worktrees in .claude/worktrees (C: is nearly full): delete with the
   owner's word.
 - Owner 2026-12-12 morning: "yes, fix the board problems and delete the old worktrees.
@@ -2119,14 +2109,16 @@ in docs/History.md). Every item named here says what is left.
     raft, the boat, the coffee bars and shop counters (Behind), the audit's bank teller
     counters, long benches, snow piles, lying snow banks and toy counter, the desks'
     front-view screen. docs/Art.md 16; pictures in output/scratch/more67/. To see on the phone.
-- Owner 2026-12-12, 23:38 (input/bird_hover.png, a farm case): "Bird seems to hover above that
-  bush": a critter stood at the foot of the square just above a hedge.
-  - [x] **Done 2026-12-13, night (worktree agent):** a critter never stands on an object's
-    square nor on the square just above any object (`critterRoom`, the snails too), nor on a
-    person (as before, at draw time); the perched ones keep their crowns, flowers and ice
-    holes. Walkers, leapers and the snail have a soft shadow underfoot, a sitting flier a
-    faint one (`critterShadow`). `test/widgets/critters_test.dart`; docs/features/BoardLife.md
-    14; docs/Art.md 16. To see on the phone.
+  - [x] **Done 2026-12-12 (worktree agent), the owner's answers on the wording:** the English
+    prepositions, "Parcels Office", the object "stairs" (the id stays "steps"), en-US
+    "cafeteria counter", "People can be on it." in every language, "Statement:", "Column 4
+    downstairs" (and the Romanian grids with no "grila"), the joined Christmas rule (and the
+    German lists), no "N characters" in the case list (APP-UX-017), "In / on / at" in every
+    language, and the proposed fixes of es, ro, de, it, fr and pt-PT. ChatGPT and Gemini
+    agreed on de "am Teich / am See" and pt-PT "no Cais 2" (applied), not on pl "pan / pani"
+    (kept). Not applied: es "1 persona más" and ro "nicio altă pisică" (each would change what
+    the statement says). `test/lang/audit_answers_test.dart`; docs/features/Translation.md,
+    "The owner's answers on the gameplay audit".
 - Owner 2026-12-12 (input/8-11.jpeg), with the answers to the multiple choice:
   - 8: "Cats don't go in the water" covers the water floors AND every object that holds water
     (trough, bathtub, tide pool, fountain, aquarium if any): a "holds water" flag on the kind, a card
@@ -2142,6 +2134,24 @@ in docs/History.md). Every item named here says what is left.
     board shows (rows and columns taken, the player's own crosses; never the statements), the game
     moves to that person next.
   - "install it on my phone when ready".
+  - [x] **Done 2026-12-12 (worktree agent), 9, 10, 11:** decor hills (sand with beach grass on
+    the beach's Hills and the desert's High Dunes, snow on the Sledge Hill; 1 x 1, 2 across, 2
+    down, a few variants each) spread over a hills area's free squares from the case id, drawn
+    on the floor before objects and heads (`board_decor.dart`); the dune object redrawn
+    without its cactus (kept as the clue object, taller and golden); the bicycle a tenth of a
+    square up (`kindLift`); the rowing boat redrawn with its oars inside, one row of two
+    squares. `test/widgets/decor_hills_test.dart`; docs/ArtStyle.md 22, docs/Art.md 13,
+    DoneLog; pictures in output/scratch/more61/. To see on the phone.
+  - [x] **Done 2026-12-12 (worktree agent), 8, 10 and the next person:** the water rule covers
+    every object that holds water (`KindSpec.holdsWater`, `waterObjectKinds`; GEN-101): the card
+    line "Cats don't get in: it holds water." in every language, the word "water" lights the
+    water, the ducks in it and the objects that hold water, the bath lines gone; one sitting line
+    "Cats can sit on every object except the planter and the bicycle." (GEN-102; the raft clause
+    of the water line kept); after a placement the person with one square left on the board is
+    selected (APP-GAM-019; from the board alone that is when one square is left, the first
+    waiting). Packs made again: no case changed. docs/process/DoneLog.md; pictures
+    output/scratch/more60/. Not done here: 9 (hills), 11 (rowboat), the bicycle's lift, the
+    phone install.
 - Owner 2026-12-12, on the surroundings mockup (output/scratch/more62/surroundings_city.png): "push
   the surroundings to next version charlie, they are too wide, should be like half a square or
   something". Surroundings: release charlie (not bravo); the band about half a square wide.
@@ -2166,76 +2176,7 @@ in docs/History.md). Every item named here says what is left.
     counter (two tills, two bells), a long thing at a room's top stops under the wall on every
     square once one is kept clear. Eight questions for the owner (multiple choice) in
     `output/audit_2026-12-13/report.md`; docs/Art.md 17, DoneLog. To see on the phone.
-- **Filters and Recent (owner, same night):** "Add a filter in each window of the mode (detective
-  mode, cat mode, christmas mode) that shows a filter icon in the same style as the rest of our UI.
-  Please allow filtering by location, difficulty and size. Add a button "Hide grids" that hides
-  (default, currently) the maps. The interface of the modes should be similar to the one with the
-  book. The book page should also have a filter, and allow you to filter by book, edition,
-  difficulty, location similar to how you filter in the modes. ... Perform exploratory testing on
-  this bit too. Ensure it's specified implemented and tested. Also add a history / last played
-  mode at the beginning before the detective mode, that shows you a list of the last played 200
-  games." Answers: the door is named "Recent" (History is the historical mode), first on the main
-  page, the last 200 cases played in any mode, newest first; a pixel filter icon on the bar opens a
-  bottom sheet with chips per field (multi-select) and Clear, a dot on the icon while a filter is
-  on; the level tabs stay in the modes, the filter inside each tab offers location and size (the
-  book page: book, edition, difficulty, location); "Hide grids" on by default; grids shown = a
-  small board picture beside each case's name, as on the book page (solved ones solved).
-- **"Behind" (owner, 2026-12-12 22:18, input/behind_1-3.png):** "it's unclear what "behind the
-  counter" means because the objects on the counter are facing the opposite way. When placing the
-  character behind the counter ... the image of the counter object seems to change in brightness.
-  When pushing on the "behind" keyword, the explanation lacks a proper image." Ruled: keep
-  "behind" (GEN-099 unchanged) and fix all three: the staff counters redrawn with their props
-  facing away from the camera (the till's back; the card reader on the near edge) or a clear
-  staff side; the brightness change of a counter under a placed person (a bug); the glossary card
-  "Behind" gets a drawn picture (a counter with a head behind it, ticks on its squares) instead of
-  text labels.
-- Owner 2026-12-12 (input/8-11.jpeg), the art and board parts (the full entry, with 8 and the
-  others, is on main):
-  - 9: Hills: decor hills drawn on the floor (not clue objects) in three sizes, 1 square, 2
-    across, 2 down, spread over the area by code, a few variants per place; no cactus on a beach.
-  - 10: the bicycle drawn about 10% of a square up from the square's bottom edge.
-  - 11: redraw the rowboat: it reads as 2x2; the oars close to its sides, within its two squares.
-
-  - [x] **Done 2026-12-12 (worktree agent), 9, 10, 11:** decor hills (sand with beach grass on
-    the beach's Hills and the desert's High Dunes, snow on the Sledge Hill; 1 x 1, 2 across, 2
-    down, a few variants each) spread over a hills area's free squares from the case id, drawn
-    on the floor before objects and heads (`board_decor.dart`); the dune object redrawn
-    without its cactus (kept as the clue object, taller and golden); the bicycle a tenth of a
-    square up (`kindLift`); the rowing boat redrawn with its oars inside, one row of two
-    squares. `test/widgets/decor_hills_test.dart`; docs/ArtStyle.md 22, docs/Art.md 13,
-    DoneLog; pictures in output/scratch/more61/. To see on the phone.
-  - [x] **Done 2026-12-12 (worktree agent), the owner's answers on the wording:** the English
-    prepositions, "Parcels Office", the object "stairs" (the id stays "steps"), en-US
-    "cafeteria counter", "People can be on it." in every language, "Statement:", "Column 4
-    downstairs" (and the Romanian grids with no "grila"), the joined Christmas rule (and the
-    German lists), no "N characters" in the case list (APP-UX-017), "In / on / at" in every
-    language, and the proposed fixes of es, ro, de, it, fr and pt-PT. ChatGPT and Gemini
-    agreed on de "am Teich / am See" and pt-PT "no Cais 2" (applied), not on pl "pan / pani"
-    (kept). Not applied: es "1 persona más" and ro "nicio altă pisică" (each would change what
-    the statement says). `test/lang/audit_answers_test.dart`; docs/features/Translation.md,
-    "The owner's answers on the gameplay audit".
-  - [x] **Done 2026-12-12, night (worktree agent):** the till and the screen seen from their
-    backs on the staff counters (`tops/cash_register_back`, `tops/screen_back`), the shop
-    counters' registers and the coffee bars' machines turned (PixelLab), the till counters'
-    drawings laid from their blanks (docs/Art.md 15); the brightness bug (the counter's front
-    redrawn over the head missed the room's shade; fixed, `behind_shade_test.dart`); the card
-    "Behind" draws the counter with Anna's head behind it (`behind_card_test.dart`). Pictures in
-    output/scratch/more65/. To see on the phone.
-  - [x] **Done 2026-12-12 (worktree agent), 8, 10 and the next person:** the water rule covers
-    every object that holds water (`KindSpec.holdsWater`, `waterObjectKinds`; GEN-101): the card
-    line "Cats don't get in: it holds water." in every language, the word "water" lights the
-    water, the ducks in it and the objects that hold water, the bath lines gone; one sitting line
-    "Cats can sit on every object except the planter and the bicycle." (GEN-102; the raft clause
-    of the water line kept); after a placement the person with one square left on the board is
-    selected (APP-GAM-019; from the board alone that is when one square is left, the first
-    waiting). Packs made again: no case changed. docs/process/DoneLog.md; pictures
-    output/scratch/more60/. Not done here: 9 (hills), 11 (rowboat), the bicycle's lift, the
-    phone install.
-  - [x] **Done 2026-12-12 (worktree agent):** the filter icon (an agent-drawn funnel) and sheet
-    on each mode's list (Location, Size, "Hide grids", Clear, the dot, remembered per mode),
-    the board pictures with "Hide grids" off, the Book page's filter (Book, Edition,
-    Difficulty, Location, listing the printed cases), the Recent door first (last 200 played,
-    a piece placed, lessons left out); APP-UX-040 to APP-UX-042; exploratory pass on the
-    emulator in English, Romanian and Polish, upright and on its side
-    (`output/scratch/more64/`). Waiting: the owner's word on the twelve new English strings
-    and the icon; native readers (TODO 142); the phone.
+  - [ ] **In progress 2026-12-13, night (worktree agent, branch
+    `worktree-agent-abfe8194c1b4d376d`), stage 4:** docs, requirements, tests and coverage in
+    sync with the code; TODO.md's duplicate block of input/8-11 folded into its entry, the
+    finished entries of 2026-12-12 moved to DONE.md section 19.
