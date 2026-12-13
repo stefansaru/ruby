@@ -199,8 +199,6 @@ C.. Bp. B.. D..
 C.. Bh2 Bh2 Dj.
 open Train 1 2 N window
 open Train 2 2 W window
-open Train 3 2 W window
-open Train 4 2 S window
 person A Anna f
 person B Bea f
 person C Carl m
@@ -550,8 +548,6 @@ C.. Bp. B.. D..
 C.. Bh2 Bh2 Dj.
 open Train 1 2 W window
 open Train 2 2 W window
-open Train 3 3 E window
-open Train 4 2 S window
 person A Adam m
 person B Ben m
 person C Cora f
@@ -911,8 +907,6 @@ C.. Bp. B.. Dj.
 C.. Bh2 Bh2 D..
 open Train 1 3 N window
 open Train 2 2 W window
-open Train 3 2 W window
-open Train 3 3 E window
 person A Anna f
 person B Bea f
 person C Cora f
@@ -1270,8 +1264,6 @@ Bh1 B.. A.. A..
 D.. D.. D.. Dj.
 open Train 2 4 E window
 open Train 3 3 S window
-open Train 2 2 N window
-open Train 3 1 W window
 person A Anna f
 person B Ben m
 person C Carl m
@@ -1621,8 +1613,6 @@ Bh2 B.. A.. A..
 Dj. D.. D.. D..
 open Train 2 4 E window
 open Train 3 3 S window
-open Train 2 2 N window
-open Train 3 1 S window
 person A Anna f
 person B Ben m
 person C Carl m
@@ -1961,8 +1951,6 @@ C.. A.. Ay1 D..
 C.. A.. Ay1 Dj.
 open Train 4 2 S window
 open Train 4 3 E window
-open Train 1 2 N window
-open Train 1 2 W window
 person A Anna f
 person B Bea f
 person C Cora f
@@ -2311,8 +2299,6 @@ Cj. Bp. B.. D..
 C.. Bh2 Bh2 D..
 open Train 1 2 W window
 open Train 1 3 N window
-open Train 4 2 S window
-open Train 4 3 E window
 person A Anna f
 person B Ben m
 person C Carl m
@@ -2661,8 +2647,6 @@ C.. Bp. B.. D..
 Cj. Bh2 Bh2 D..
 open Train 1 2 N window
 open Train 1 3 E window
-open Train 4 2 S window
-open Train 4 2 W window
 person A Adam m
 person B Bea f
 person C Cora f
@@ -3011,8 +2995,6 @@ Cj. Bp. B.. D..
 C.. Bh2 Bh2 D..
 open Train 1 3 N window
 open Train 2 2 W window
-open Train 3 2 W window
-open Train 4 3 E window
 person A Anna f
 person B Bea f
 person C Carl m
@@ -3364,8 +3346,6 @@ C.. Ax1 A.. D..
 Cj. Ax1 A.. D..
 open Train 3 3 E window
 open Train 4 2 W window
-open Train 1 2 W window
-open Train 2 3 E window
 person A Anna f
 person B Ben m
 person C Carl m
@@ -3726,8 +3706,6 @@ Bh1 B.. A.. A..
 D.. D.. D.. Dj.
 open Train 2 4 N window
 open Train 3 4 E window
-open Train 2 2 N window
-open Train 3 1 W window
 person A Anna f
 person B Bea f
 person C Carl m
@@ -4076,8 +4054,6 @@ C.. Bp. B.. D..
 Cj. Bh1 Bh1 D..
 open Train 1 2 N window
 open Train 1 3 E window
-open Train 3 3 E window
-open Train 4 2 S window
 person A Adam m
 person B Ben m
 person C Cora f
@@ -4772,8 +4748,6 @@ Bh1 B.. A.. A..
 Dj. D.. D.. D..
 open Train 2 4 E window
 open Train 3 4 E window
-open Train 2 2 N window
-open Train 3 1 W window
 person A Anna f
 person B Bea f
 person C Carl m
@@ -5118,8 +5092,6 @@ A.. A.. B.. Bh2
 Dj. D.. D.. D..
 open Train 2 1 N window
 open Train 2 1 W window
-open Train 2 4 E window
-open Train 3 4 S window
 person A Anna f
 person B Bea f
 person C Carl m
@@ -5464,8 +5436,6 @@ C.. Ac. A.. D..
 C.. A.. A.. Dj.
 open Train 3 2 W window
 open Train 3 3 E window
-open Train 1 2 N window
-open Train 1 3 N window
 person A Anna f
 person B Ben m
 person C Carl m
@@ -5821,8 +5791,6 @@ C.. Ay1 A.. D..
 Cj. Ay1 A.. D..
 open Train 3 3 E window
 open Train 4 2 W window
-open Train 1 2 N window
-open Train 1 2 W window
 person A Anna f
 person B Bea f
 person C Cora f

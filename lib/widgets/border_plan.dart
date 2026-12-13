@@ -17,7 +17,8 @@
 ///   ([WallPart.lip]), the side walls a cap ([WallPart.side]). Between two
 ///   rooms the cap is on the line, the face in the lower room; between two
 ///   buildings the cap is split in the two materials.
-/// - A train car's shell is the station's ([BorderKind.car], GEN-100).
+/// - A train car's shell is the station's ([BorderKind.car], GEN-100); a
+///   room beside a car keeps its own wall.
 /// - Between two outdoor or half-open areas: a low edge ([BorderKind.low],
 ///   at most 16 px tall) on its owner's side, a soft blend of the two
 ///   grounds on the lower or wetter side ([BorderKind.blend], R1), or, on
@@ -288,7 +289,25 @@ class BorderPlan {
     );
 
     if (ka == AreaClass.car || kb == AreaClass.car) {
-      return make(BorderKind.car);
+      final other = ka == AreaClass.car ? kb : ka;
+      if (!other.isRoom || other == AreaClass.car) {
+        return make(BorderKind.car);
+      }
+      // A room of the station's building against a car: its own wall,
+      // inside it, the car's shell in front (owner, 2026-12-13, 14.jpeg:
+      // "the separator walls between Baggage Room and Platform 1, and
+      // Parcels Office and Platform 2 are not visible"; until then the car
+      // drew that edge alone and the room had no wall there).
+      final room = ka == AreaClass.car ? b : a;
+      return make(
+        BorderKind.wall,
+        owner: room,
+        part: !across
+            ? WallPart.side
+            : (room == b ? WallPart.face : WallPart.lip),
+        material: wallMaterial(other),
+        inside: true,
+      );
     }
     if (ka.isRoom || kb.isRoom) {
       final ma = wallMaterial(ka);

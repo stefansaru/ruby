@@ -1382,9 +1382,17 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
   }
   // Each door open or closed (GEN-097), by a hash of the case and the
   // door's place: no random call, so the rest of the draw falls as it did.
+  // A station's engine has no window (GEN-103; owner, 2026-12-13, 14.jpeg:
+  // "the window at row 1 col 4 has no purpose"): the board lights it as if
+  // by two front and two side windows, none drawn. Dropped after the draw,
+  // so the random calls fall as they did.
+  bool engineWindow(Opening o) =>
+      !o.isDoor &&
+      layout is StationLayout &&
+      areaSpecs[scene.cells[o.cell].area].name == layout.engine;
   final openings = <Opening>[
     for (final o in _drawOpenings(scene, areaSpecs, rnd, planned: planned))
-      o.withClosed(doorClosed(scene.id, o.cell, o.side)),
+      if (!engineWindow(o)) o.withClosed(doorClosed(scene.id, o.cell, o.side)),
   ];
   // Every line of a station's grid that must hold a person keeps a square
   // one can stand on (GEN-100): an empty track leaves its line one square,

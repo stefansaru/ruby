@@ -223,6 +223,28 @@ void main() {
     }
   });
 
+  test('GEN-103 no window on a station engine, in any shipped case', () {
+    var engines = 0;
+    for (final pack in <Iterable<String>>[
+      ...casePacks.values,
+      christmasPackCases,
+    ]) {
+      for (final text in pack) {
+        final c = parseCase(text);
+        final plan = findSetting(c.setting)!.layout;
+        if (plan is! StationLayout) continue;
+        final engine = c.areas.indexWhere((a) => a.name == plan.engine);
+        if (engine < 0) continue;
+        engines++;
+        for (final o in c.openings) {
+          if (o.isDoor) continue;
+          expect(c.cells[o.cell].area, isNot(engine), reason: c.id);
+        }
+      }
+    }
+    expect(engines, greaterThan(50));
+  });
+
   test('GEN-100 every generated case of a station place: the engine two by '
       'two with its nose across its front line and its seat alone, the nose '
       'facing out, the cars two wide with no door, half their squares bare '

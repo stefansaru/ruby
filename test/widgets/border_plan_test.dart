@@ -10,6 +10,7 @@ import 'package:ruby/data/borders.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
+import 'package:ruby/widgets/border_paint.dart' show doorKindOf;
 import 'package:ruby/widgets/border_plan.dart';
 
 /// The width and height of the PNG [name] of assets/art/borders/, or null.
@@ -51,8 +52,8 @@ void main() {
             case BorderKind.wall:
               expect(e.part, isNotNull);
               final pieces = switch (e.part!) {
-                WallPart.face => <String>['face', 'face_window', 'door_leaf'],
-                WallPart.lip => <String>['lip', 'lip_window', 'lip_door'],
+                WallPart.face => <String>['face'],
+                WallPart.lip => <String>['lip'],
                 WallPart.side => <String>['cap'],
               };
               for (final m in <String?>[e.material, e.material2]) {
@@ -62,6 +63,9 @@ void main() {
                     missing.add('${m}_$piece');
                   }
                 }
+                // The place's closed door (owner, 2026-12-13, doors B).
+                final door = 'door_${doorKindOf(m)}';
+                if (pieceSize(door) != (56, 24)) missing.add(door);
               }
               expect(e.material, isNotNull, reason: c.id);
             case BorderKind.low:
@@ -180,7 +184,24 @@ void main() {
     expect(party.part, WallPart.side);
     expect(party.owner, -1);
     expect((party.material, party.material2), ('brick', 'house'));
-    // A car is the station's.
+    // A room beside a car keeps its own wall (owner, 2026-12-13, 14.jpeg:
+    // the separators of the Cloakroom and the Parcels Office).
+    final beside = BorderPlan.decide(
+      0,
+      Side.south,
+      1,
+      AreaClass.car,
+      AreaClass.stone,
+      'carpet',
+      'wood',
+    );
+    expect(beside.kind, BorderKind.wall);
+    expect(
+      (beside.part, beside.owner, beside.inside),
+      (WallPart.face, 1, true),
+    );
+    expect(beside.material, 'stone');
+    // A car against the outdoors, or another car, is the station's.
     expect(
       BorderPlan.decide(
         0,

@@ -22,6 +22,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/painting.dart';
 
 import '../data/christmas.dart' show findSetting;
+import '../data/layout.dart' show StationLayout;
 import '../data/settings.dart'
     show WindowWall, halfOpenRooms, lightKinds, windowSeatKinds;
 import '../engine/model.dart';
@@ -153,6 +154,7 @@ class GridLight {
       }
     }
     daylight.addAll(seats);
+    daylight.addAll(engineDaylight(c, levels));
     // An open door joins the rooms on its two sides for the light; a closed
     // one does not (GEN-097).
     final through = <int, Set<int>>{
@@ -168,6 +170,52 @@ class GridLight {
       through[b]!.add(a);
     }
     return GridLight._(levels, indoor, shadows, lights, daylight, through);
+  }
+
+  /// The daylight of a station's engine (GEN-103; owner, 2026-12-13,
+  /// 14.jpeg: "the engine room lit as if by two front and two side windows
+  /// (not drawn)"): a window on the front of each square of its nose line,
+  /// heading away from its cab, and one on the outer side of each square of
+  /// its cab line, all lifting it to the open air's level as a lamp does.
+  /// Empty for a place with no station, or an engine in the open.
+  static List<(List<int>, Side)> engineDaylight(
+    CaseDef c,
+    Map<int, Shade> levels,
+  ) {
+    final layout = findSetting(c.setting)?.layout;
+    if (layout is! StationLayout) return const <(List<int>, Side)>[];
+    final engine = c.areas.indexWhere((a) => a.name == layout.engine);
+    if (engine < 0 || (levels[engine] ?? Shade.open) == Shade.open) {
+      return const <(List<int>, Side)>[];
+    }
+    bool isNose(Cell x) => x.kind >= 0 && c.kinds[x.kind].name == layout.nose;
+    final mine = <Cell>[
+      for (final x in c.cells)
+        if (x.area == engine) x,
+    ];
+    final nose = mine.where(isNose).toList();
+    final cab = mine.where((Cell x) => !isNose(x)).toList();
+    if (nose.isEmpty || cab.isEmpty) return const <(List<int>, Side)>[];
+    final n = nose.first;
+    final k = cab.first;
+    final front = n.row < k.row
+        ? Side.north
+        : n.row > k.row
+        ? Side.south
+        : n.col < k.col
+        ? Side.west
+        : Side.east;
+    final across = front == Side.north || front == Side.south
+        ? const <Side>[Side.west, Side.east]
+        : const <Side>[Side.north, Side.south];
+    return <(List<int>, Side)>[
+      for (final x in nose) (<int>[x.index], front),
+      for (final x in cab)
+        for (final side in across)
+          if (c.neighbor(x.index, side) < 0 ||
+              c.cells[c.neighbor(x.index, side)].area != engine)
+            (<int>[x.index], side),
+    ];
   }
 
   /// The shade of every area (by index) of a case whose place the data

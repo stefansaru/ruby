@@ -28,10 +28,6 @@ const double _px = 32;
 const double shellSide = 3;
 const double shellEnd = 1.5;
 
-/// How strongly the rails and sleepers show through a car's floor: faintly
-/// (the board review of 2026-12-12).
-const double railsThroughFloor = 0.28;
-
 /// Half the width of the runner down a car's aisle, in art pixels: a strip
 /// of 8 across the line between its two lanes.
 const double runnerHalf = 4;
@@ -199,10 +195,12 @@ class StationPlan {
     for (final (r, k) in bare) {
       _rails(canvas, rectOf(r, k), p);
     }
-    // Under a car: the ballast and the sleepers' ends beside its shell,
-    // and the rails and sleepers faintly through its floor, so that it
-    // reads as a train on rails (the board review of 2026-12-12: "No
-    // rails show under the cars, only a pink/red fill").
+    // Under a car: the ballast and the sleepers' ends beside its shell, so
+    // that it reads as a train on rails (the board review of 2026-12-12:
+    // "No rails show under the cars, only a pink/red fill"). Its floor is
+    // opaque (owner, 2026-12-13, 14.jpeg: "the in-train floor not
+    // see-through (no tracks under it)"; the rails showed through it at 28%
+    // from 2026-12-12).
     for (final i in carCells) {
       final x = c.cells[i];
       final rect = rectOf(x.row, x.col);
@@ -215,18 +213,7 @@ class StationPlan {
             ..addRect(_inset(rect, p)),
         );
       _rails(canvas, rect, p, wide: true);
-      canvas
-        ..restore()
-        ..save()
-        ..clipRect(_inset(rect, p))
-        ..saveLayer(
-          rect,
-          Paint()..color = const Color.fromRGBO(0, 0, 0, railsThroughFloor),
-        );
-      _rails(canvas, rect, p, bed: false);
-      canvas
-        ..restore()
-        ..restore();
+      canvas.restore();
     }
     _platformEdges(canvas, rectOf, p);
     _bufferStops(canvas, rectOf, p);

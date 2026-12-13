@@ -1223,7 +1223,7 @@ class _GridPainter extends CustomPainter {
     // ground a shade apart, the soft edges between grounds, the sunlight of
     // the windows.
     final borders = _borders;
-    borders?.paintGround(canvas);
+    borders?.paintGround(canvas, t: t);
     // The decor hills on the floor of a hills area, before the objects and
     // the people (docs/ArtStyle.md 22).
     if (art != null) paintDecorHills(canvas, _hills, g, art!);

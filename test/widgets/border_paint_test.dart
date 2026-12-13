@@ -3,6 +3,7 @@
 // its back, heads on top, nothing on the outline) and an open-air board
 // (the shore on the water, a picket fence under 16 px). The old look stays
 // behind the switch.
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -13,6 +14,7 @@ import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/story.dart';
 import 'package:ruby/widgets/art.dart';
+import 'package:ruby/widgets/board_ground.dart';
 import 'package:ruby/widgets/border_paint.dart';
 import 'package:ruby/widgets/case_grid.dart';
 
@@ -134,13 +136,34 @@ void main() {
     final bare = await shot(tester, parseCase(house(sofa: false)));
 
     // In the face of the wall between the Hall and the Living Room, in the
-    // sixth column (nothing there): the wall, not the old floor.
-    final face = Offset(g.rectOf(1, 5).center.dx, g.rectOf(1, 5).top + 20 * p);
+    // sixth column (nothing there): the wall, not the old floor. It is
+    // centred on the line, 30% of a square (owner, 2026-12-13, walls_height
+    // A): its cap above the line, in the Hall, and its foot 9 art pixels
+    // below it; further down, the Living Room's floor.
+    final face = Offset(g.rectOf(1, 5).center.dx, g.rectOf(1, 5).top + 4 * p);
     expect(at(now, face), isNot(at(old, face)));
-    // The open door at column 2: a gap, the Living Room's own floor as on
-    // the board without borders; beside it, the face.
-    final gap = Offset(g.rectOf(1, 1).center.dx, g.rectOf(1, 1).top + 20 * p);
+    final cap = Offset(g.rectOf(0, 5).center.dx, g.rectOf(0, 5).bottom - 7 * p);
+    expect(at(now, cap), isNot(at(old, cap)));
+    final below = Offset(g.rectOf(1, 5).center.dx, g.rectOf(1, 5).top + 16 * p);
+    expect(at(now, below), at(old, below));
+    // The open door at column 2: a plain gap as wide as the opening
+    // (doors B), the Living Room's own floor; beside it, the face.
+    final gap = Offset(g.rectOf(1, 1).center.dx, g.rectOf(1, 1).top + 4 * p);
     expect(at(now, gap), isNot(at(now, face)));
+    final gapEdge = Offset(
+      g.rectOf(1, 1).left + 6 * p,
+      g.rectOf(1, 1).top + 4 * p,
+    );
+    // Near the opening's end the floor too: what the board without
+    // borders shows there.
+    expect(at(now, gapEdge), at(old, gapEdge));
+    // The closed door at column 5: the house's panel door fills the
+    // opening, not the face.
+    final door = Offset(
+      g.rectOf(1, 4).left + 8 * p,
+      g.rectOf(1, 4).top + 6 * p,
+    );
+    expect(at(now, door), isNot(at(now, face)));
     // The sofa (columns 3 and 4) is drawn over the face behind it.
     final sofa = Offset(g.rectOf(1, 2).right, g.rectOf(1, 2).top + 30 * p);
     expect(at(now, sofa), isNot(at(bare, sofa)));
@@ -187,5 +210,102 @@ void main() {
       g.rectOf(3, 1).center.dy + 5,
     );
     expect(at(now, deep), at(old, deep));
+  });
+
+  test('APP-UX-043 the walls\' heights and the doors (owner, 2026-12-13): '
+      'inner 30% of a square, outer 45%; a door kind for every material, a '
+      'door as wide as its opening, a window narrower', () {
+    expect(innerWallArt / borderArt, closeTo(0.30, 0.01));
+    expect(outerWallArt / borderArt, closeTo(0.45, 0.01));
+    expect(innerFaceAlpha, 0.5);
+    expect(innerAboveArt * 2, closeTo(innerWallArt, 1));
+    for (final m in <String>[
+      'house',
+      'brick',
+      'stone',
+      'log',
+      'plank',
+      'glass',
+      'ship',
+      'cave',
+      'castle',
+      'car',
+    ]) {
+      expect(doorKindOf(m), isNotNull, reason: m);
+    }
+    expect(doorTo - doorFrom, greaterThan(50));
+    expect(windowTo - windowFrom, lessThan(doorTo - doorFrom));
+    final spot = openingSpot(
+      const Rect.fromLTWH(0, 0, 64, 64),
+      Side.north,
+      door: true,
+    );
+    expect(spot.left, doorFrom.toDouble());
+    expect(spot.right, doorTo.toDouble());
+    expect(spot.center.dy, 0);
+  });
+
+  test('APP-UX-043 the foam breathes 1, 2, 3, 2 art pixels and lies still '
+      'on a still board (water edges A)', () {
+    expect(foamAt(null), 1);
+    final quarter = foamBreath / 4;
+    expect(
+      <int>[for (var k = 0; k < 4; k++) foamAt(k * quarter + 0.01)],
+      <int>[1, 2, 3, 2],
+    );
+  });
+
+  testWidgets('APP-UX-043 rounded corners where one low edge turns: outer and '
+      'inner, the strips cut where the corner takes them (corners C)', (
+    tester,
+  ) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    // The Woods of 16.jpeg in small: an L of forest in the grass.
+    final c = parseCase('''
+case test-border-corners
+setting camp
+area A Field
+area B Woods
+grid Camp 4 4
+A.. A.. A.. A..
+A.. B.. B.. A..
+A.. B.. A.. A..
+A.. A.. A.. A..
+person A Adam m
+person B Bea f
+silent V Viola f
+clue A is in A
+clue B is in B
+solution A=1:1:1 B=1:2:2 V=1:3:3
+''');
+    final g = GridGeometry(c.grids.first, _box);
+    final art = Art.loaded.value;
+    final paint = BorderPainter(c, 0, g, art, BoardGround(c, 0, g, art));
+    final corners = paint.corners;
+    expect(corners, isNotEmpty);
+    expect(corners.every((k) => k.strip == 'bush_line'), isTrue);
+    // The forest's first square (row 2, column 2) turns at its top left:
+    // an outer corner there, drawn mirrored both ways.
+    expect(
+      corners.where(
+        (k) => !k.inner && k.row == 1 && k.col == 1 && k.sx == -1 && k.sy == -1,
+      ),
+      hasLength(1),
+    );
+    // Round the Field's square at row 3, column 3 the forest turns inward:
+    // an inner corner at its top left, as drawn.
+    expect(
+      corners.where(
+        (k) => k.inner && k.row == 2 && k.col == 2 && k.sx == 1 && k.sy == 1,
+      ),
+      hasLength(1),
+    );
+    expect(corners.where((k) => k.inner), hasLength(1));
+    expect(corners.where((k) => !k.inner), hasLength(5));
+    for (final k in corners) {
+      final name = '${k.strip}_round_${k.inner ? 'in' : 'out'}';
+      expect(File('assets/art/borders/$name.png').existsSync(), isTrue);
+    }
   });
 }

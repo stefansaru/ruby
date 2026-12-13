@@ -730,8 +730,6 @@ open Train 5 1 W window
 open Train 5 2 S window
 open Train 5 4 S window
 open Train 4 3 W window
-open Train 1 3 N window
-open Train 1 4 E window
 person A Anna f
 person B Ben m
 person C Carl m
@@ -1151,8 +1149,6 @@ open Train 5 1 W window
 open Train 5 2 S window
 open Train 5 5 S window
 open Train 4 4 E window
-open Train 1 4 N window
-open Train 2 3 W window
 person A Adam m
 person B Ben m
 person C Carl m
@@ -1589,8 +1585,6 @@ open Train 5 1 W window
 open Train 5 3 S window
 open Train 5 4 S window
 open Train 4 4 E window
-open Train 1 4 N window
-open Train 2 3 W window
 person A Anna f
 person B Ben m
 person C Carl m
@@ -2040,8 +2034,6 @@ open Train 2 5 E window
 open Train 4 5 E window
 open Train 4 5 W window
 open Train 3 4 S window
-open Train 2 1 N window
-open Train 3 1 W window
 person A Anna f
 person B Bea f
 person C Cora f
@@ -2499,8 +2491,6 @@ open Train 5 1 S window
 open Train 5 1 W window
 open Train 5 4 S window
 open Train 4 4 E window
-open Train 1 3 W window
-open Train 2 4 E window
 person A Adam m
 person B Ben m
 person C Cora f
@@ -3447,8 +3437,6 @@ open Train 1 2 N window
 open Train 1 5 N window
 open Train 1 5 E window
 open Train 3 3 E window
-open Train 4 2 W window
-open Train 5 3 S window
 person A Adam m
 person B Bea f
 person C Cora f
@@ -3928,8 +3916,6 @@ open Train 5 6 E window
 open Train 6 6 E window
 open Train 2 3 N window
 open Train 3 5 S window
-open Train 2 1 N window
-open Train 3 1 S window
 open Train 6 3 S window
 open Train 6 5 S window
 open Train 6 1 W window
@@ -4472,8 +4458,6 @@ open Train 5 1 W window
 open Train 6 1 S window
 open Train 4 4 N window
 open Train 5 4 S window
-open Train 4 6 N window
-open Train 5 5 S window
 person A Adam m
 person B Ben m
 person C Carl m
@@ -5027,8 +5011,6 @@ open Train 6 4 S window
 open Train 6 6 E window
 open Train 3 5 E window
 open Train 5 4 W window
-open Train 1 4 N window
-open Train 1 5 N window
 person A Anna f
 person B Bea f
 person C Cora f
@@ -5398,8 +5380,6 @@ open Train 1 5 N window
 open Train 1 6 N window
 open Train 2 4 W window
 open Train 4 5 E window
-open Train 5 5 E window
-open Train 6 5 E window
 open Train 2 1 E window
 open Train 4 1 E window
 open Train 6 1 E window
@@ -5596,8 +5576,6 @@ open Train 4 1 W window
 open Train 6 1 S window
 open Train 2 3 N window
 open Train 2 4 N window
-open Train 2 5 N window
-open Train 3 6 S window
 open Train 6 3 S window
 open Train 6 4 N window
 open Train 6 6 S window
@@ -5790,8 +5768,6 @@ open Train 6 4 S window
 open Train 6 6 E window
 open Train 3 4 W window
 open Train 4 4 W window
-open Train 1 4 W window
-open Train 2 4 W window
 open Train 4 1 E window
 open Train 1 1 N window
 open Train 2 1 E window
@@ -5985,8 +5961,6 @@ open Train 4 1 E window
 open Train 5 1 W window
 open Train 2 2 N window
 open Train 2 4 N window
-open Train 2 6 N window
-open Train 3 6 E window
 open Train 6 2 S window
 open Train 6 3 S window
 open Train 6 5 N window
@@ -6184,8 +6158,6 @@ open Train 6 5 S window
 open Train 6 6 N window
 open Train 4 2 W window
 open Train 5 2 W window
-open Train 1 3 N window
-open Train 2 3 E window
 person A Adam m
 person B Bea f
 person C Cora f
@@ -6732,8 +6704,6 @@ open Train 5 1 W window
 open Train 6 1 S window
 open Train 4 4 N window
 open Train 5 4 S window
-open Train 4 6 N window
-open Train 5 5 S window
 person A Adam m
 person B Bea f
 person C Carl m
@@ -7266,8 +7236,6 @@ open Train 5 6 E window
 open Train 6 6 E window
 open Train 4 3 N window
 open Train 5 5 S window
-open Train 4 1 N window
-open Train 5 2 S window
 open Train 1 4 N window
 open Train 1 5 S window
 open Train 1 1 N window
@@ -7797,8 +7765,6 @@ open Train 6 4 S window
 open Train 6 5 S window
 open Train 3 5 E window
 open Train 5 5 E window
-open Train 1 4 W window
-open Train 2 4 W window
 person A Anna f
 person B Ben m
 person C Carl m
@@ -8345,8 +8311,6 @@ open Train 6 4 S window
 open Train 6 6 S window
 open Train 3 4 W window
 open Train 4 4 W window
-open Train 1 4 N window
-open Train 2 5 E window
 open Train 5 1 W window
 open Train 1 1 N window
 open Train 1 1 W window

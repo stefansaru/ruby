@@ -462,23 +462,28 @@ String techniqueTerm(Technique t) => 'tech_${t.name}';
 /// 2026-12-11: "longpressing on the doors and windows should explain what
 /// they are"). A door before a window, then the sides in the order north,
 /// east, south, west; null for a square beside neither.
-String? openingLinkAt(CaseDef c, int cell) {
+String? openingLinkAt(CaseDef c, int cell) =>
+    switch (openingOfLongPress(c, cell)) {
+      null => null,
+      Opening(isDoor: false) => 'window',
+      Opening(closed: true) => 'closeddoor',
+      _ => 'opendoor',
+    };
+
+/// The door or window a long press on [cell] of [c] opens the card of
+/// ([openingLinkAt]), and the board lights (owner, 2026-12-13, 12.jpeg: "a
+/// long press on a window or a door highlights it (as objects and areas
+/// are)"): a door before a window, then the sides in the order north,
+/// east, south, west; null for a square beside neither.
+Opening? openingOfLongPress(CaseDef c, int cell) {
   Opening? found;
   for (final s in Side.values) {
     final o = c.openingAt(cell, s);
     if (o == null) continue;
-    if (o.isDoor) {
-      found = o;
-      break;
-    }
+    if (o.isDoor) return o;
     found ??= o;
   }
-  return switch (found) {
-    null => null,
-    Opening(isDoor: false) => 'window',
-    Opening(closed: true) => 'closeddoor',
-    _ => 'opendoor',
-  };
+  return found;
 }
 
 /// The object behind a link id: its name and whether someone can be on it.
