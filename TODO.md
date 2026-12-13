@@ -2209,3 +2209,16 @@ in docs/History.md). Every item named here says what is left.
     assets made defensive with tests, the art loaded sixteen at a time, six unreachable
     drawings and `cupertino_icons` dropped; the proposals not done are items 345 to 355.
 - Owner 2026-12-13 morning: "opening a map should push it to the last played queue": a case enters Recent when it is opened (not only after a piece is placed; APP-UX-042 changes).
+- Owner 2026-12-13 morning, findings on the phone build (main 2973a4a1):
+  - "Square tiles in the square are hard to tell apart from the grid lines. Should regenerate that
+    into something that can be told apart easier. Basic asphalt should be ok": the Square's paving
+    (and any floor of big square tiles, R5) redrawn as plain asphalt-like ground.
+  - "Bird lands on top of square not on top of object itself. Should define bird landing point
+    coordinates on objects. An object can have several bird landing points, for example a tree can
+    allow bird to land in it in several places": per-kind perch points (art pixel coordinates,
+    several per kind) where perching critters land.
+  - "The tall objects on the top row shouldn't be cut at the top of the border": a tall object in
+    row 1 rises above the board's top edge, uncut.
+  - Assumed (questions unanswered): auto-advance kept as built, no more work; resume stays silent,
+    no marker; hills: the line across the decor mounds removed and the clue dune redrawn low and
+    rounded with beach grass. Walls: still on their branch, to ask again.
