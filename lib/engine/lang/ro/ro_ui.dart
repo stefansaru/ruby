@@ -455,6 +455,13 @@ mixin RoUi on WordingBase, RoNames, RoCommon {
   String get filterNoMatch => 'Niciun caz nu se potrivește acestui filtru.';
   @override
   String get hideGrids => 'Ascunde grilele';
+  // The Book field's chips (2026-12-13): an agent draft, read by nobody.
+  @override
+  String get filterFromBook => 'Din carte';
+  @override
+  String get filterNotFromBook => 'Nu din carte';
+  @override
+  String get filterAnyBook => 'Toate';
   @override
   String get recentDoorLabel => 'Recente';
   @override

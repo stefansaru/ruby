@@ -424,6 +424,13 @@ mixin EsUi on WordingBase, EsNames, EsCommon {
   String get filterNoMatch => 'Ningún caso coincide con este filtro.';
   @override
   String get hideGrids => 'Ocultar tableros';
+  // The Book field's chips (2026-12-13): an agent draft, read by nobody.
+  @override
+  String get filterFromBook => 'Del libro';
+  @override
+  String get filterNotFromBook => 'No del libro';
+  @override
+  String get filterAnyBook => 'Todos';
   @override
   String get recentDoorLabel => 'Recientes';
   @override

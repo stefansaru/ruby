@@ -390,6 +390,13 @@ mixin DeUi on WordingBase, DeCommon, DeStatements {
   String get filterNoMatch => 'Kein Fall passt zu diesem Filter.';
   @override
   String get hideGrids => 'Raster ausblenden';
+  // The Book field's chips (2026-12-13): an agent draft, read by nobody.
+  @override
+  String get filterFromBook => 'Aus dem Buch';
+  @override
+  String get filterNotFromBook => 'Nicht aus dem Buch';
+  @override
+  String get filterAnyBook => 'Alle';
   @override
   String get recentDoorLabel => 'Zuletzt';
   @override

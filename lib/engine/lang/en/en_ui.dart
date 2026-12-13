@@ -416,6 +416,12 @@ mixin EnUi on WordingBase, EnCommon {
   @override
   String get hideGrids => 'Hide grids';
   @override
+  String get filterFromBook => 'From the book';
+  @override
+  String get filterNotFromBook => 'Not from the book';
+  @override
+  String get filterAnyBook => 'Any';
+  @override
   String get recentDoorLabel => 'Recent';
   @override
   String get recentDoorLine => 'The cases you played last, in every mode.';

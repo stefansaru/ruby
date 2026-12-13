@@ -569,6 +569,13 @@ mixin PlUi on WordingBase, PlNames {
   String get filterNoMatch => 'Żadna sprawa nie pasuje do tego filtra.';
   @override
   String get hideGrids => 'Ukryj plansze';
+  // The Book field's chips (2026-12-13): an agent draft, read by nobody.
+  @override
+  String get filterFromBook => 'Z książki';
+  @override
+  String get filterNotFromBook => 'Spoza książki';
+  @override
+  String get filterAnyBook => 'Wszystkie';
   @override
   String get recentDoorLabel => 'Ostatnie';
   @override

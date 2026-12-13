@@ -12,6 +12,7 @@
 
 - **Location**: the places of the cases of the level on show, by their names in the language in use, alphabetical.
 - **Size**: the grid sizes of that level ("6x6", "6x6 + 6x6" for a case of two grids), smallest first.
+- **Book** (since 2026-12-13, owner: "the filter should be able to filter based on 'From book' check, similar to hide grids", then three options, not a switch): directly under "Hide grids", three chips of which **one** is always chosen: **"Any"** (the default, every case), **"From the book"** (only the cases printed in the books, those with the book icon, GEN-085, `BookCases.ofText`) and **"Not from the book"** (the others). A tap on the chosen chip changes nothing; Clear sets it back to Any; the dot shows while it is not Any. Kept with the rest of the mode's filter (`book=yes` / `book=no` in `filter.<mode>`, nothing for Any; `BookOrigin`).
 
 A chip chosen in one level that the level on show lacks is still offered there, so that it can be let go. On the Tutorial tab the sheet offers the places and sizes of every level. A tap on a chip changes the list at once; the sheet closes by a drag down or a tap outside.
 
@@ -19,7 +20,7 @@ A chip chosen in one level that the level on show lacks is still offered there, 
 
 **Nothing left.** A level the filter leaves empty shows one line, "No case matches this filter.", and a **Clear** button (the drawn button) that clears the mode's filter.
 
-**Remembered.** Each mode's filter is kept on the device (`filter.<mode>`, `ListFilters`), read again at the next start; the three modes' filters are separate.
+**Remembered.** Each mode's filter (its Book choice too) is kept on the device (`filter.<mode>`, `ListFilters`), read again at the next start; the three modes' filters are separate.
 
 **"Hide grids"** (owner: "Add a button "Hide grids" that hides (default, currently) the maps"): on by default, the rows as they were. Off, each row of a level shows a **small board picture** beside its number, 80 x 80 (`rowPictureSize`), as the Book page's cards show their map (`CasePicture`, which those cards now use too): the first grid without the numbers round it, nobody placed; a **solved** case is drawn **solved**, everyone where the solution puts them. Beside it the place over the size and count (and a book case's app code), and the find once solved. In tiles (a wider screen) the same row. The choice is one for all the lists, kept on the device (`hide_grids`).
 
@@ -33,6 +34,7 @@ The agent's choices (2026-12-12): "Hide grids" stands in the filter sheet, not a
 - [x] A level left empty: the line and Clear (`test/screens/filters_recent_test.dart`)
 - [x] Each mode's filter and "Hide grids" kept on the device, read again at the next start (`test/screens/filters_recent_test.dart`)
 - [x] "Hide grids" on by default; off, the board picture in every row, a solved case solved; no overflow at 360x640 (`test/screens/filters_recent_test.dart`)
+- [x] The Book field: its three chips under "Hide grids", each keeping its cases, the dot while not Any, Clear back to Any, kept per mode (`test/screens/book_origin_filter_test.dart`, 2026-12-13)
 - [x] Every new word in every language of the menu (`test/lang/`)
 - [ ] Seen on the emulator in English, Romanian and Polish, upright and on its side (`output/scratch/more64/`)
 - [ ] The English approved by the owner; each language read by a native speaker (TODO 142)
@@ -40,10 +42,10 @@ The agent's choices (2026-12-12): "Hide grids" stands in the filter sheet, not a
 - [ ] Judged on a phone
 
 ## Implementation
-`FilterButton`, `showFilterSheet`, `FilterField`, `NoMatch` in `lib/screens/filter_sheet.dart`; `_openFilter`, `_PackList`, `_PictureRow`, `sortedSizes`, `rowPictureSize` in `lib/screens/home_screen.dart`; `CaseFilter`, `ListFilters` in `lib/services/list_filter.dart` (read by `Progress.init`); `headersOf` in `lib/services/packs.dart`; `CasePicture` in `lib/widgets/case_picture.dart`; `UiArt.filter`, `assets/art/ui/icon_filter.png`; the words `filterButton`, `filterLocation`, `filterSize`, `filterClear`, `filterNoMatch`, `hideGrids` of `Wording`.
+`FilterButton`, `showFilterSheet`, `FilterField`, `NoMatch` in `lib/screens/filter_sheet.dart`; `_openFilter`, `_PackList`, `_PictureRow`, `sortedSizes`, `rowPictureSize` in `lib/screens/home_screen.dart`; `CaseFilter`, `ListFilters` in `lib/services/list_filter.dart` (read by `Progress.init`); `headersOf` in `lib/services/packs.dart`; `CasePicture` in `lib/widgets/case_picture.dart`; `UiArt.filter`, `assets/art/ui/icon_filter.png`; the words `filterButton`, `filterLocation`, `filterSize`, `filterClear`, `filterNoMatch`, `hideGrids`, `filterBook`, `filterAnyBook`, `filterFromBook`, `filterNotFromBook` of `Wording` (the three chips' English PROPOSED 2026-12-13, the other languages agent drafts); `BookOrigin` in `lib/services/list_filter.dart`.
 
 ## Related Tests
-`test/screens/filters_recent_test.dart`.
+`test/screens/filters_recent_test.dart`, `test/screens/book_origin_filter_test.dart`, `test/widgets/case_picture_cache_test.dart`.
 
 ## Related Requirements
 - [APP-UX-017](APP-UX-017.md) — the doors and their lists

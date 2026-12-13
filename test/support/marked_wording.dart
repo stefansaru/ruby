@@ -110,6 +110,9 @@ const List<String> markedGetters = <String>[
   'filterClear',
   'filterNoMatch',
   'hideGrids',
+  'filterFromBook',
+  'filterNotFromBook',
+  'filterAnyBook',
   'recentDoorLabel',
   'recentDoorLine',
   'recentEmpty',
@@ -320,6 +323,12 @@ class MarkedWording extends WordingEnGb {
   String get filterNoMatch => _m(super.filterNoMatch);
   @override
   String get hideGrids => _m(super.hideGrids);
+  @override
+  String get filterFromBook => _m(super.filterFromBook);
+  @override
+  String get filterNotFromBook => _m(super.filterNotFromBook);
+  @override
+  String get filterAnyBook => _m(super.filterAnyBook);
   @override
   String get recentDoorLabel => _m(super.recentDoorLabel);
   @override

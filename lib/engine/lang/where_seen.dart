@@ -598,6 +598,24 @@ const Map<String, Where> screenWordWhere = <String, Where>{
     chars: 26,
     fit: _oneLine,
   ),
+  'filterFromBook': Where(
+    'Case list',
+    'the filter sheet > a chip of the Book field: printed cases only',
+    chars: 22,
+    fit: _oneLine,
+  ),
+  'filterNotFromBook': Where(
+    'Case list',
+    'the filter sheet > a chip of the Book field: cases not printed',
+    chars: 22,
+    fit: _oneLine,
+  ),
+  'filterAnyBook': Where(
+    'Case list',
+    'the filter sheet > a chip of the Book field: every case (default)',
+    chars: 22,
+    fit: _oneLine,
+  ),
   'recentDoorLabel': Where(
     'Main page',
     'the first door: its name on the wooden bar',

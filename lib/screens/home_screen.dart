@@ -662,6 +662,27 @@ class _ModeListScreenState extends State<ModeListScreen> {
         };
         final placeChips = placeChoices(places);
         return <FilterField>[
+          // Under "Hide grids" (owner, 2026-12-13: "the filter should be
+          // able to filter based on 'From book' check, similar to hide
+          // grids"; three choices, Any by default).
+          FilterField(
+            id: 'book',
+            title: words.filterBook,
+            choices: <FilterChoice>[
+              (key: BookOrigin.any.saved, label: words.filterAnyBook),
+              (key: BookOrigin.printed.saved, label: words.filterFromBook),
+              (
+                key: BookOrigin.notPrinted.saved,
+                label: words.filterNotFromBook,
+              ),
+            ],
+            chosen: <String>{now.origin.saved},
+            none: BookOrigin.any.saved,
+            onToggle: (key) => ListFilters.setFilter(
+              mode,
+              now.copyWith(origin: BookOrigin.read(key)),
+            ),
+          ),
           FilterField(
             id: 'place',
             title: words.filterLocation,
@@ -1135,7 +1156,7 @@ class _PackList extends StatelessWidget {
       final headers = headersOf(pack);
       final shown = <int>[
         for (final (i, h) in headers.indexed)
-          if (filter.passes(h)) i,
+          if (filter.passes(h, printed: BookCases.ofText(pack[i]) != null)) i,
       ];
       if (shown.isEmpty) {
         return NoMatch(
