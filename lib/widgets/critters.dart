@@ -1052,6 +1052,24 @@ const double flierShadowAlpha = 0.12;
   );
 }
 
+/// The square of [c] that a critter's foot lies in, [foot] in art pixels
+/// of 32 from the top left of [square] (a perch on a crown in the square
+/// above): a foot on an edge of its square is in it. Null off the grid.
+int? footSquareOf(CaseDef c, int square, Offset foot) {
+  final x = c.cells[square];
+  final grid = c.grids[x.grid];
+  int step(double v) => v < 0
+      ? (v / gridArt).floor()
+      : v > gridArt
+      ? ((v - 0.001) / gridArt).floor()
+      : 0;
+  final r = x.row + step(foot.dy);
+  final k = x.col + step(foot.dx);
+  if (r < 0 || k < 0 || r >= grid.rows || k >= grid.cols) return null;
+  final at = grid.cellAt[r][k];
+  return at < 0 ? null : at;
+}
+
 /// Where the perching critter of a visit (its number and its spot) lands:
 /// `at` its foot in art pixels of 32 from its square's top left (null: its
 /// own way, on the ground); `skip` true when it would land on an object with

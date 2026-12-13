@@ -87,12 +87,12 @@ class CasePicture extends StatefulWidget {
       ..translate(room.left, room.top);
     paintStillBoard(
       canvas,
-      session: sessionOf(c, solved: solved),
-      gridIndex: 0,
-      geometry: geometry,
-      ink: ink,
-      art: Art.loaded.value,
-      mode: mode,
+      sessionOf(c, solved: solved),
+      0,
+      geometry,
+      ink,
+      Art.loaded.value,
+      mode,
       heads: heads,
       dpr: dpr,
     );

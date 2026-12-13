@@ -1,7 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart' show ValueListenable, setEquals;
+import 'package:flutter/foundation.dart'
+    show ValueListenable, listEquals, setEquals;
 import 'package:flutter/material.dart';
 
 import '../data/christmas.dart' show floorOf;
@@ -745,24 +746,6 @@ class _GridPainter extends CustomPainter {
         (kind == 'stove' && session.c.areas[first.area].name == 'Sleigh Shed');
   }
 
-  /// The square of this grid that a critter's foot lies in, [foot] in art
-  /// pixels of 32 from the top left of [square] (a perch on a crown in the
-  /// square above); null off the grid.
-  int? _footSquare(int square, Offset foot) {
-    final x = session.c.cells[square];
-    // On an edge of its square is in it (a foot on the bottom line).
-    int step(double v) => v < 0
-        ? (v / gridArt).floor()
-        : v > gridArt
-        ? ((v - 0.001) / gridArt).floor()
-        : 0;
-    final r = x.row + step(foot.dy);
-    final k = x.col + step(foot.dx);
-    if (r < 0 || k < 0 || r >= g.grid.rows || k >= g.grid.cols) return null;
-    final at = g.grid.cellAt[r][k];
-    return at < 0 ? null : at;
-  }
-
   /// No creature where a head stands (for a sparrow, in the square above
   /// too) or a hint's mark lies (docs/ArtStyle.md 11).
   bool _blocked(int square, Critter kind) {
@@ -1379,7 +1362,7 @@ class _GridPainter extends CustomPainter {
       CritterStir.of(c.id, gridIndex),
       // A bird on a tree lands on one of its perches (owner, 2026-12-13).
       art == null ? null : perchFinder(c, _things, art!.perches, art!.keyOf),
-      _footSquare,
+      (int square, Offset foot) => footSquareOf(c, square, foot),
     );
 
     // The shade of the rooms indoors, the shadows of their walls and the
@@ -1976,46 +1959,29 @@ class _GridPainter extends CustomPainter {
       old.life != life ||
       old.dpr != dpr ||
       old.solidTabs != solidTabs ||
-      !_sameFlags(old.misplaced, misplaced) ||
+      !listEquals(old.misplaced, misplaced) ||
       old.session != session ||
       !identical(old.wording, wording) ||
-      !_same(old.pos, pos) ||
+      !listEquals(old.pos, pos) ||
       !setEquals(old.notes, notes);
-
-  static bool _sameFlags(List<bool> a, List<bool> b) {
-    for (var i = 0; i < a.length && i < b.length; i++) {
-      if (a[i] != b[i]) return false;
-    }
-    return a.length == b.length;
-  }
-
-  static bool _same(List<int> a, List<int> b) {
-    for (var i = 0; i < a.length; i++) {
-      if (a[i] != b[i]) return false;
-    }
-    return a.length == b.length;
-  }
 }
 
-/// Paints [session]'s grid [gridIndex] as [CaseGrid] does with nothing
-/// moving: no life, no hint, no glass, no entrance (the still board of a
-/// list's picture, APP-UX-040). [geometry] is the grid's at its size, [dpr]
-/// the device pixels to a logical one. The case picture cache
-/// (`case_picture_cache.dart`) records this once into an image.
+/// [session]'s grid [gridIndex] as [CaseGrid] paints it with nothing
+/// moving: the lists' cached pictures (APP-UX-040, `case_picture.dart`).
 void paintStillBoard(
-  Canvas canvas, {
-  required CaseSession session,
-  required int gridIndex,
-  required GridGeometry geometry,
-  required Color ink,
-  required Art? art,
-  required Mode mode,
+  Canvas canvas,
+  CaseSession session,
+  int gridIndex,
+  GridGeometry g,
+  Color ink,
+  Art? art,
+  Mode mode, {
   required bool heads,
   required double dpr,
 }) => _GridPainter(
   session,
   gridIndex,
-  geometry,
+  g,
   session.selected,
   List<int>.of(session.pos),
   Set<int>.of(session.notes),
@@ -2024,4 +1990,4 @@ void paintStillBoard(
   mode,
   heads: heads,
   dpr: dpr,
-).paint(canvas, geometry.size);
+).paint(canvas, g.size);
