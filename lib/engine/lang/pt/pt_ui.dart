@@ -431,11 +431,22 @@ mixin PtUi on WordingBase, PtNames, PtCommon, PtStatements, PtStory, PtHints {
   // words serve Portugal (pt_pt.dart changes nothing here).
   @override
   String get bookMarkButton => 'No livro impresso';
+  // The card's two tables (owner, 2026-12-13): agent draft, read by
+  // nobody fluent.
   @override
-  String bookMarkBody(int volume, int edition, int number) =>
-      'Este caso está no livro impresso: ${bookVolume(volume)}, '
-      '${bookEdition(edition)}, ${bookCase(number)}. '
-      'Saiba mais no nosso site.';
+  String bookFact(BookFact fact) => switch (fact) {
+    BookFact.book => 'Livro',
+    BookFact.title => 'Título',
+    BookFact.volume => 'Volume',
+    BookFact.edition => 'Edição',
+    BookFact.caseNumber => 'Caso',
+    BookFact.appCode => 'Código do app',
+    BookFact.app => 'App',
+    BookFact.mode => 'Modo',
+    BookFact.difficulty => 'Dificuldade',
+  };
+  @override
+  String get bookMoreOnSite => 'Saiba mais no nosso site.';
 
   // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
   // Agent draft, 2026-12-11, read by nobody (TODO 142); Portugal's grid is

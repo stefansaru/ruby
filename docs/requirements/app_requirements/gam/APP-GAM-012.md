@@ -21,6 +21,7 @@ Choices made overnight on 2026-12-13 while the owner slept, the quietest of each
 - [x] Start again and a solve forget the saved board; a lesson is never saved (`test/screens/resume_test.dart`)
 - [x] A saved case that no longer matches its pack (made again since) is discarded, never loaded wrongly; corrupt data never crashes (`test/engine/saved_board_test.dart`, `test/screens/resume_test.dart`). Silently, not with a message (2026-12-13, see Why)
 - [x] At most 200 boards are kept, the oldest forgotten (`test/screens/resume_test.dart`)
+- [x] A started case (a board kept, not solved) shows in its list a pulsing hourglass over a question mark in the place of the find; a solved case keeps its find; reduced motion stills it (owner, 2026-12-13; `test/screens/started_mark_test.dart`)
 - [ ] Notes per person (APP-GAM-003) are saved once they exist
 - [ ] Judged on a phone by the owner
 
@@ -31,9 +32,12 @@ Choices made overnight on 2026-12-13 while the owner slept, the quietest of each
 
 Not saved: the hint open on the grid (asked again with the lamp, free) and the statements' ticks and crosses, which are worked out from the board. The extra statements opened were already saved per case (`Progress.extrasShown`).
 
+**The mark in the lists** (owner, 2026-12-13: "a pulsating hourglass over a question mark" in the place of the found icon; solved cases keep the found icon): a row of a mode's level list whose case has a board kept (`SavedBoards.has`, keyed as the list opens it, `<mode>:<id>`) and is not solved ends in `StartedMark` (`lib/screens/home_screen.dart`): `ui/mark_started` (drawn by the agent with `tool/draw_started_icon.py` until the owner's own exists), 40 px as the find, its size breathing from 88% to 100% over 1.6 s; still at full size under reduced motion (APP-UX-020); Material's hourglass while the art is not loaded. The lists listen to `SavedBoards.changes`, which counts only a case joining or leaving the kept boards, not every move. It replaces the overnight choice of no mark (see Why). No screen-reader label yet (it would be new player copy).
+
 ## Related Tests
 - `test/engine/saved_board_test.dart`
 - `test/screens/resume_test.dart`
+- `test/screens/started_mark_test.dart`
 
 ## Related Requirements
 - [APP-GAM-003](../../app_requirements/gam/APP-GAM-003.md) — Notes per Suspect

@@ -1,9 +1,10 @@
 # APP-GAM-019 — The Person With One Square Left Is Next
 
 **Tags:** Gameplay, Input, Flow
-**Status:** 🟡 Built, not yet judged by the owner on a phone (written 2026-12-12)
-**Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`)
+**Status:** ⛔ Retired (2026-12-13)
 **NORM Sources:** (derived; no normative register exists yet)
+
+> Retired 2026-12-13. Owner ruling: drop the auto-advance. Counted from the board alone (never the statements, which would give the answer away), a placement almost never left exactly one square open, so the move almost never changed the selection. After a placement on its square the next person waiting is selected, in the list's order, as before 2026-12-12 ([APP-GAM-015](APP-GAM-015.md)). The code (`boardOpenSquares`, `oneSquareLeft`) and its two tests are gone; docs/History.md. The rest of this file is kept as history.
 
 ## Requirement
 After a placement on its square, when a person not yet placed has **only one square left**, the selection moves to that person; when several have, to the first in the list's order. Otherwise the next person waiting is selected as before (suspects in order, the silent piece last).

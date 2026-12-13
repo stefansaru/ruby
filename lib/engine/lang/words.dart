@@ -59,6 +59,29 @@ enum NameKind {
   opening,
 }
 
+/// The headings and row labels of the tables on the book icon's card
+/// (owner, 2026-12-13; APP-UX-036): [Wording.bookFact]. The table "Book"
+/// has [title], [volume], [edition], [caseNumber] and [appCode]; the table
+/// "App" has [mode], [difficulty] and [caseNumber]. No page: the app does
+/// not know it (each language's book lays out its own pages).
+enum BookFact {
+  /// The heading of the first table: "Book".
+  book,
+  title,
+  volume,
+  edition,
+
+  /// "Case", in both tables: its number in the book, its number in the
+  /// app's list.
+  caseNumber,
+  appCode,
+
+  /// The heading of the second table: "App".
+  app,
+  mode,
+  difficulty,
+}
+
 /// The fixed lines of the printed books (docs/features/Books.md), the same
 /// in every story. Until 2026-12-08 they were English written in
 /// tool/make_book.py; since then every language says them (owner,
@@ -905,15 +928,19 @@ abstract class Wording {
   /// in its tooltip: "In the printed book".
   String get bookMarkButton;
 
-  /// The title line of the card the icon opens: "Volume 1 · Edition 1 ·
-  /// Case 48", made of [bookVolume], [bookEdition] and [bookCase].
-  String bookMarkTitle(int volume, int edition, int number) =>
-      '${bookVolume(volume)} · ${bookEdition(edition)} · ${bookCase(number)}';
+  /// A heading or a row label of the two tables of the card the icon opens
+  /// (owner, 2026-12-13: "present the information in tabular form with
+  /// rows for table Book: Title, volume, edition, case, page, app code. and
+  /// a table App mode, difficulty, case"): "Book", "Title", "Volume",
+  /// "Edition", "Case", "App code"; "App", "Mode", "Difficulty". PROPOSED
+  /// COPY (2026-12-13). Until 2026-12-13 a title line "Volume 1 · Edition
+  /// 1 · Case 48" and a sentence that said it again (`bookMarkTitle`,
+  /// `bookMarkBody`).
+  String bookFact(BookFact fact);
 
-  /// The body of that card: "This level is in the printed book: Volume 1,
-  /// Edition 1, Case 48. Find out more on our website." The address under
-  /// it is no word: the screen shows it as it is.
-  String bookMarkBody(int volume, int edition, int number);
+  /// The line under the tables, over the address of the website: "Find out
+  /// more on our website." (the owner's words, 2026-12-09 and 2026-12-13).
+  String get bookMoreOnSite;
 
   // The menu's "Book code" during a case (owner, 2026-12-11: "When clicking
   // book code from the menu, during a game, we should show the same window

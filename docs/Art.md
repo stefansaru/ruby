@@ -1813,7 +1813,7 @@ drawn with them since that night (APP-UX-012; "In the game" below).
   28 px; `panel_button` / `panel_button_pressed` for Next, Next case and the
   random case (`icon_dice`); `icon_filter` on a list's bar and the Book page's (APP-UX-040, a
   funnel drawn by the agent on 2026-12-12 by a script in the icons' palette, 32 x 32 art
-  pixels at 4 x 4, until the owner supplies one); `panel_solved`, `ribbon`, `stamp_green` (the words
+  pixels at 4 x 4, until the owner supplies one); `mark_started` at the end of a list's row of a case left half done (APP-GAM-012, an hourglass over a question mark, drawn by `tool/draw_started_icon.py` on 2026-12-13, until the owner supplies one); `icon_book` on a book case's bar and the menu's "Book code" (APP-UX-036, one closed book drawn the same way by `tool/draw_book_icon.py` on 2026-12-13, until the owner supplies one); `panel_solved`, `ribbon`, `stamp_green` (the words
   written over it at -14.5 degrees, measured on the image) and `burst_1` to
   `burst_4` (80 ms each, once) for the solved card; `panel_card` for the list of
   languages; `mark_badge_cross` on a wrong placed piece
@@ -5511,7 +5511,8 @@ The emulator audit of main at f11bf34d (`output/audit_2026-12-13/report.md`, pic
 - **The tops** (code, `BoardObjects._topRects`): a kind's own top (`kindTops`: the till, the
   bell, the screen, the papers) is laid once a table; two tills, two bells or two papers on
   one counter are gone, a part with no other top that fits stays bare
-  (`test/widgets/kind_tops_once_test.dart`).
+  (`test/widgets/kind_tops_once_test.dart`). Since the owner's ruling of the same day every
+  top is laid once a table: one of each item per counter, no two teapots.
 
 ## 18. The owner's morning findings of 2026-12-13 (DRAFTS, awaiting the owner on the phone)
 

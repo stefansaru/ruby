@@ -429,19 +429,13 @@ class BoardObjects {
     Rect bodyOf(ui.Image top) =>
         art?.figureBox(top) ?? const Rect.fromLTRB(0, 0, 1, 1);
     final out = <(ui.Image, Rect)>[];
-    // A kind's own tops (a till, a bell, a screen: [kindTops]) are laid
-    // once a table: a part whose only fitting choice is one already on the
-    // table takes another, else stays bare (the second gameplay audit,
-    // 2026-12-13: two tills on a till counter, two bells on a reception
-    // desk, against the owner's "its till is a top, one per counter" of the
-    // first audit's B-15).
-    final kindName = c.kinds[c.cells[group.first].kind].name;
-    final once = <ui.Image>{
-      for (final name in kindTops[kindName] ?? const <String>[])
-        if (art?.top(name, period) case final ui.Image t) t,
-    };
-    bool laid(ui.Image t) =>
-        once.contains(t) && out.any(((ui.Image, Rect) o) => o.$1 == t);
+    // Every top is laid once a table (owner, 2026-12-13: one of each item
+    // per counter, no two teapots on one counter): a part whose only
+    // fitting choice is one already on the table takes another, else stays
+    // bare. From the second gameplay audit of 2026-12-13 until then only a
+    // kind's own tops (a till, a bell, a screen: [kindTops]; the owner's
+    // "its till is a top, one per counter" of the first audit's B-15).
+    bool laid(ui.Image t) => out.any(((ui.Image, Rect) o) => o.$1 == t);
     final n = tops.length;
     for (var i = 0; i < n; i++) {
       final part = along

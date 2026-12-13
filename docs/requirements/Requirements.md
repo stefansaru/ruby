@@ -114,7 +114,7 @@ Criteria* (checkboxes), *Implementation*, *Related Tests*, *Related Requirements
 | [APP-GAM-016](app_requirements/gam/APP-GAM-016.md) | The Magnifying Glass Finds the Last Square | Gameplay, Feedback, Motion | 🟡 Built, not judged |
 | [APP-GAM-017](app_requirements/gam/APP-GAM-017.md) | The Player's Own Crosses, in X Mode | Gameplay, Notes, Input | 🟡 Built, not judged |
 | [APP-GAM-018](app_requirements/gam/APP-GAM-018.md) | A Random Case Is Ready at Once | Gameplay, Performance, Generator | 🟡 Built, not judged |
-| [APP-GAM-019](app_requirements/gam/APP-GAM-019.md) | The Person With One Square Left Is Next | Gameplay, Input, Flow | 🟡 Built, not judged |
+| [APP-GAM-019](app_requirements/gam/APP-GAM-019.md) | The Person With One Square Left Is Next | Gameplay, Input, Flow | ⛔ Retired |
 
 ### App — User experience
 

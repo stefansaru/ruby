@@ -28,6 +28,14 @@ abstract final class SavedBoards {
   /// The cases with a board kept, the one played last first.
   static List<String> get kept => List<String>.unmodifiable(_order);
 
+  /// Counts every change of which cases have a board kept (not of a board
+  /// itself, which changes on every move): the lists listen, to show a
+  /// case left half done (owner, 2026-12-13; APP-GAM-012).
+  static final ValueNotifier<int> changes = ValueNotifier<int>(0);
+
+  /// Whether a board is kept for [which].
+  static bool has(String which) => _order.contains(which);
+
   /// The name a case's board is kept under: by its book code when it was
   /// opened as a book case (APP-UX-035), else by its mode and id, as the
   /// Recent door tells cases apart.
@@ -42,6 +50,7 @@ abstract final class SavedBoards {
       for (final k in (store.read(_listKey) ?? '').split(','))
         if (k.isNotEmpty) k,
     }.take(cap).toList();
+    changes.value++;
   }
 
   /// The board kept for [which], or null.
@@ -56,8 +65,10 @@ abstract final class SavedBoards {
     for (final old in now.skip(cap)) {
       unawaited(_save(() => _store.remove(_key(old))));
     }
+    final added = !_order.contains(which) || now.length > cap;
     _order = now.take(cap).toList();
     _saveOrder();
+    if (added) changes.value++;
   }
 
   /// Forgets the board of [which]: solved, or started again.
@@ -65,6 +76,7 @@ abstract final class SavedBoards {
     if (!_order.remove(which)) return;
     unawaited(_save(() => _store.remove(_key(which))));
     _saveOrder();
+    changes.value++;
   }
 
   static void _saveOrder() =>

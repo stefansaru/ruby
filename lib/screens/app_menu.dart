@@ -226,7 +226,7 @@ class AppMenu extends StatelessWidget {
             value: 'book',
             height: rowHeight,
             child: _Choice(
-              _Drawing('objects/bookshelf', size: row),
+              UiIcon(UiArt.book, fallback: Icons.menu_book, size: row),
               words.bookCodeMenu,
             ),
           ),
@@ -527,25 +527,4 @@ class _Choice extends StatelessWidget {
       if (after != null) ...<Widget>[const SizedBox(width: 8), after!],
     ],
   );
-}
-
-/// A drawing of the game's art as a menu entry's picture: the Book code's
-/// bookshelf until the owner's own icon exists (APP-UX-035). Nothing is
-/// drawn while the art is not loaded.
-class _Drawing extends StatelessWidget {
-  const _Drawing(this.name, {required this.size});
-
-  final String name;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    final image = Art.loaded.value?.drawing(name);
-    return SizedBox.square(
-      dimension: size,
-      child: image == null
-          ? null
-          : RawImage(image: image, filterQuality: UiArt.iconFilter),
-    );
-  }
 }

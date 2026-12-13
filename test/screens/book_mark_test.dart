@@ -13,8 +13,11 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/books/books.dart';
 import 'package:ruby/data/cases.dart';
+import 'package:ruby/engine/book_code.dart';
+import 'package:ruby/engine/tier.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/screens/about_card.dart';
+import 'package:ruby/screens/app_theme.dart';
 import 'package:ruby/screens/book_mark.dart';
 import 'package:ruby/screens/case_screen.dart';
 import 'package:ruby/services/book_cases.dart';
@@ -91,9 +94,42 @@ void main() {
     expect(BookCases.ofText(casePacks['easy']!.first), isNull);
   });
 
-  testWidgets('APP-UX-036 a tap opens the card with the volume, the edition '
-      'and the case number, the sentence and the address; the address opens '
-      'the site; the X closes the card', (tester) async {
+  testWidgets('APP-UX-036 the icon is the drawn closed book on no disc, '
+      'the same drawing as the menu\'s "Book code"', (tester) async {
+    sized(tester, const Size(360, 780));
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final book = BookCases.of(codeOf(1, 48))!;
+    await pumpCase(tester, book.text, book: book);
+    await tester.pump();
+    final icon = tester.widget<UiIcon>(
+      find.descendant(of: mark, matching: find.byType(UiIcon)),
+    );
+    expect(icon.name, UiArt.book);
+    expect(Art.loaded.value!.ui_(UiArt.book), isNotNull);
+    expect(
+      find.descendant(of: mark, matching: find.byType(RawImage)),
+      findsOneWidget,
+    );
+    // No circle: nothing in the button is decorated, round or not.
+    final decorated = find.descendant(
+      of: mark,
+      matching: find.byWidgetPredicate(
+        (Widget w) =>
+            (w is Container && w.decoration != null) || w is DecoratedBox,
+      ),
+    );
+    expect(decorated, findsNothing);
+    // The drawing stands where the disc stood: centred in the 48 of touch.
+    expect(tester.getSize(drawing), const Size(bookMarkSize, bookMarkSize));
+    expect(tester.getCenter(drawing), tester.getCenter(mark));
+  });
+
+  testWidgets('APP-UX-036 a tap opens the card: the table Book (title, '
+      'volume, edition, case, app code), the table App (mode), the line and '
+      'the address; the address opens the site; the X closes the card', (
+    tester,
+  ) async {
     sized(tester, const Size(360, 780));
     final before = openLink;
     addTearDown(() => openLink = before);
@@ -109,14 +145,42 @@ void main() {
     await tester.tap(mark);
     await tester.pumpAndSettle();
     expect(card, findsOneWidget);
-    expect(find.text('Volume 1 · Edition 1 · Case 48'), findsOneWidget);
+    String textOf(String key) =>
+        tester.widget<Text>(find.byKey(ValueKey<String>(key))).data!;
+    expect(textOf('book-head-book'), 'Book');
+    expect(textOf('book-head-app'), 'App');
+    final rows = <(String, String)>[
+      for (final f in <String>[
+        'title',
+        'volume',
+        'edition',
+        'caseNumber',
+        'appCode',
+      ])
+        (textOf('book-label-book-$f'), textOf('book-value-book-$f')),
+    ];
+    expect(rows, <(String, String)>[
+      ('Title', 'Ruby Detective Sudoku'),
+      ('Volume', '1'),
+      ('Edition', '1'),
+      ('Case', '48'),
+      ('App code', formatBookCode(book.code)),
+    ]);
     expect(
-      find.text(
-        'This level is in the printed book: Volume 1, Edition 1, Case 48. '
-        'Find out more on our website.',
-      ),
-      findsOneWidget,
+      find.byKey(const ValueKey<String>('book-label-book-page')),
+      findsNothing,
     );
+    expect(
+      (textOf('book-label-app-mode'), textOf('book-value-app-mode')),
+      ('Mode', 'Detective'),
+    );
+    // The repeated lines of before 2026-12-13 are gone.
+    expect(find.textContaining('Volume 1 · Edition 1'), findsNothing);
+    expect(
+      find.textContaining('This level is in the printed book'),
+      findsNothing,
+    );
+    expect(find.text('Find out more on our website.'), findsOneWidget);
     expect(find.text('jini.solutions/ruby'), findsOneWidget);
     expect(bookSite, Uri.parse('https://jini.solutions/ruby'));
     await tester.tap(find.byKey(const ValueKey<String>('book-mark-link')));
@@ -128,13 +192,26 @@ void main() {
     expect(mark, findsOneWidget);
   });
 
-  testWidgets('APP-UX-036 another volume: the card names it', (tester) async {
+  testWidgets('APP-UX-036 the card of a case with its place in the app: the '
+      'table App says its mode, its level and its number', (tester) async {
     sized(tester, const Size(412, 915));
     final book = BookCases.of(codeOf(2, 6))!;
-    await pumpCase(tester, book.text, book: book);
-    await tester.tap(mark);
-    await tester.pumpAndSettle();
-    expect(find.text('Volume 2 · Edition 1 · Case 6'), findsOneWidget);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BookMarkCard(book: book, place: (number: 26, tier: Tier.easy)),
+      ),
+    );
+    String textOf(String key) =>
+        tester.widget<Text>(find.byKey(ValueKey<String>(key))).data!;
+    expect(textOf('book-value-book-volume'), '2');
+    expect(textOf('book-value-book-caseNumber'), '6');
+    expect(
+      <String>[
+        for (final f in <String>['mode', 'difficulty', 'caseNumber'])
+          '${textOf('book-label-app-$f')}: ${textOf('book-value-app-$f')}',
+      ],
+      <String>['Mode: Cats', 'Difficulty: Easy', 'Case: 26'],
+    );
   });
 
   for (final size in <Size>[
@@ -223,6 +300,8 @@ void main() {
           child: MaterialApp(
             // The debug ribbon would lie over the icon's corner.
             debugShowCheckedModeBanner: false,
+            // The game's faces, as on the phone.
+            theme: themeFor(),
             home: CaseScreen(pack: <String>[book.text], index: 0, book: book),
           ),
         ),

@@ -519,11 +519,22 @@ mixin PlUi on WordingBase, PlNames {
   // Agent draft of PROPOSED English, read by nobody (TODO 142).
   @override
   String get bookMarkButton => 'W drukowanej książce';
+  // The card's two tables (owner, 2026-12-13): agent draft, read by
+  // nobody fluent.
   @override
-  String bookMarkBody(int volume, int edition, int number) =>
-      'Ta sprawa znajduje się w drukowanej książce: ${bookVolume(volume)}, '
-      '${bookEdition(edition)}, ${bookCase(number)}. '
-      'Więcej na naszej stronie.';
+  String bookFact(BookFact fact) => switch (fact) {
+    BookFact.book => 'Książka',
+    BookFact.title => 'Tytuł',
+    BookFact.volume => 'Tom',
+    BookFact.edition => 'Wydanie',
+    BookFact.caseNumber => 'Sprawa',
+    BookFact.appCode => 'Kod do aplikacji',
+    BookFact.app => 'Aplikacja',
+    BookFact.mode => 'Tryb',
+    BookFact.difficulty => 'Poziom trudności',
+  };
+  @override
+  String get bookMoreOnSite => 'Więcej na naszej stronie.';
 
   // The menu's "Book code" during a case (owner, 2026-12-11; APP-UX-039).
   // Agent draft, 2026-12-11, read by nobody (TODO 142).

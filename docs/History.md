@@ -2427,3 +2427,14 @@ inner square). On 2026-12-13 the owner ruled on the phone: "The tall objects on 
 shouldn't be cut at the top of the border", "draw them as they are overlapping the top part on
 top of the column numbers", and "The corner object should be drawn on top of the square from
 row 2 col 5": every drawing is whole (docs/ArtStyle.md 9).
+
+## The person with one square left was next (2026-12-12 to 2026-12-13; APP-GAM-019)
+
+From 2026-12-12 a placement on its square moved the selection to the first person waiting
+when the board, counted from itself alone (rows and columns taken, objects that block, the
+player's crosses; never the statements), left exactly one square open (owner, 2026-12-12:
+"the game moves to that person next"; `boardOpenSquares`, `oneSquareLeft` in
+`lib/engine/session.dart`). On 2026-12-13 the owner dropped it: counted from the board
+alone it almost never changed the selection, as a placement rarely leaves one square
+open. The next person waiting in the list's order is selected again (APP-GAM-015); the
+requirement is retired.

@@ -95,6 +95,7 @@ const List<String> markedGetters = <String>[
   'bookCodeMenu',
   'bookBack',
   'bookMarkButton',
+  'bookMoreOnSite',
   'bookNotInBook',
   'bookPlayFromBook',
   'bookQuitAsk',
@@ -286,11 +287,9 @@ class MarkedWording extends WordingEnGb {
   @override
   String get bookMarkButton => _m(super.bookMarkButton);
   @override
-  String bookMarkTitle(int volume, int edition, int number) =>
-      _m(super.bookMarkTitle(volume, edition, number));
+  String bookFact(BookFact fact) => _m(super.bookFact(fact));
   @override
-  String bookMarkBody(int volume, int edition, int number) =>
-      _m(super.bookMarkBody(volume, edition, number));
+  String get bookMoreOnSite => _m(super.bookMoreOnSite);
   @override
   String appCodeLine(String code) => _m(super.appCodeLine(code));
   @override

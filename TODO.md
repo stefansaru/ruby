@@ -2348,3 +2348,21 @@ in docs/History.md). Every item named here says what is left.
   indefinite article when the board holds more than one of that kind, as the statements do
   ("beside a hatch"); every language's equivalent; a test over cases with two of a kind.
 - Owner 2026-12-13: "The ladybug animation is inaccurate. She is flapping her red wing covers rather than her wings": redraw the ladybird's flight frames: the red wing covers (elytra) lift and stay open and still, the thin clear hind wings beat under them; at rest the covers closed, no wings showing. Check every winged critter for the same fault (beetles, the scarab, bees, flies).
+  - [x] **Done 2026-12-13 (worktree agent), the book icon and its card:** a closed book drawn in
+    the bar icons' style (`ui/icon_book`, `tool/draw_book_icon.py`) on no disc, in the same
+    place, also the menu's "Book code" icon; the card as two tables, Book (Title, Volume,
+    Edition, Case, App code) and App (Mode, Difficulty, Case), then "Find out more on our
+    website." and the button; the repeated title line and sentence gone. No Page row: the app
+    records no page and each language's book has its own pages (asks the owner whether the
+    book build should record them). New labels PROPOSED English, other languages agent drafts.
+    APP-UX-036, docs/features/BookCodes.md; pictures in output/scratch/more73/.
+- Owner's rulings of 2026-12-13, relayed by the coordinator (also listed on main):
+  - [x] **Done 2026-12-13 (worktree agent):** (a) auto-advance dropped: APP-GAM-019's code
+    (`boardOpenSquares`, `oneSquareLeft`) and its two tests removed, the requirement retired
+    and moved to docs/History.md (counted from the board alone it almost never changed the
+    selection). (b) A started case shows in its list a pulsing hourglass over a question mark
+    in the place of the find (`ui/mark_started`, `tool/draw_started_icon.py`; still under
+    reduced motion; APP-GAM-012; `test/screens/started_mark_test.dart`); solved cases keep
+    the find. (c) One of each item per counter: no top laid twice on one table (APP-UX-038,
+    `test/widgets/kind_tops_once_test.dart`). The words for the filters, Recent and "Leave the
+    lesson?" approved by the owner as written (noted).
