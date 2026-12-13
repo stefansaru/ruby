@@ -2779,3 +2779,4 @@ in docs/History.md). Every item named here says what is left.
   water bob up and down slowly, as floating, with small circular ripples around the head (each out
   of step); (3) the books after bravo: a plan first (what changed since the last build, art,
   layout, covers, title), then the build from the tagged bravo commit.
+- Owner 2026-12-13 22:20 (input/plank_bridge_card.png): the plank bridge is drawn off-centre in its square, and its card shows a different (old) picture: every object is drawn centred in its squares (unless its kind sits against a wall by rule), and its card (long press on the board) shows exactly the drawing on the board (the same variant), the glossary card the kind's board drawing; for every object, not just the footbridge; a test that card pictures are board drawings and a centring check for every drawing.
