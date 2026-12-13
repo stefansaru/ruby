@@ -19,19 +19,19 @@ void main() {
     // The float: a red block standing with its foot 6 art pixels up its
     // square, its reflection reaching 16 art pixels down, past the square.
     const p = cell / 32;
-    final foot = cell - 6 * p;
+    const foot = cell - 6 * p;
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
     paintReflection(
       canvas,
       foot: foot,
-      band: Rect.fromLTRB(0, foot, cell, foot + 16 * p),
+      band: const Rect.fromLTRB(0, foot, cell, foot + 16 * p),
       floor: water,
       p: p,
       reach: 16,
       wave: 0.3,
       draw: (Canvas c) => c.drawRect(
-        Rect.fromLTRB(8, foot - 30, cell - 8, foot),
+        const Rect.fromLTRB(8, foot - 30, cell - 8, foot),
         Paint()..color = const Color(0xFFFF0000),
       ),
     );

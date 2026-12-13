@@ -42,8 +42,8 @@ void main() {
   final cats = catPackCases.map(parseCase).toList();
   final christmas = christmasPackCases.map(parseCase).toList();
 
-  test('Romanian: the others of a sex or a look are said in the owner\'s '
-      'words, "Era în aceeași zonă cu încă ..." and "Nu mai era nicio altă '
+  test('Romanian: the others of a sex or a look are said in the words '
+      'of the owner, "Era în aceeași zonă cu încă ..." and "Nu mai era nicio altă '
       '..."; the cats counted are "motan" only when all are toms, never '
       '"pisică femelă" (owner, 2026-12-13)', () {
     final w = speak(Language.ro);

@@ -6,9 +6,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ruby/data/cases.dart';
 import 'package:ruby/engine/case_text.dart';
-import 'package:ruby/engine/lang/base.dart';
 import 'package:ruby/engine/lang/lang.dart';
-import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/story.dart';
 
 String plain(String s) => stripLinks(s).replaceAll('**', '');
