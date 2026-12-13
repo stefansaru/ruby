@@ -1134,8 +1134,7 @@ class _GridPainter extends CustomPainter {
       ..paintFloors(canvas, board, carBob)
       ..paintWater(canvas, board, t);
     // The borders on the floors (docs/Borders.md): the second area on one
-    // ground a shade apart, the soft edges between grounds, the sunlight of
-    // the windows.
+    // ground a shade apart, the soft edges between grounds.
     final borders = _borders;
     borders?.paintGround(canvas, t: t);
     // The decor hills on the floor of a hills area, before the objects and
@@ -1333,8 +1332,6 @@ class _GridPainter extends CustomPainter {
       tops: tops,
     );
     shade();
-    // The sunlight of the windows, over the shade (docs/Borders.md, Q2 b).
-    borders?.paintLight(canvas);
 
     // What a hint's step speaks of: its rows and columns lit, its objects
     // ringed. Over the objects and the walls, under the crosses, the

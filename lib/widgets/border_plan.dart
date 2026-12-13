@@ -9,8 +9,10 @@
 ///
 /// The rules (docs/Borders.md 1 and 3):
 ///
-/// - Every edge between two areas gets a decision; nothing is drawn on the
-///   grid's outline or beside a missing square (R6, [BorderKind.outer]).
+/// - Every edge between two areas gets a decision. On the grid's outline
+///   and beside a missing square a room has its outer wall (owner,
+///   2026-12-13, R6 amended); nothing is drawn there for the outdoors (R6,
+///   [BorderKind.outer]).
 /// - A room owns its walls ([BorderKind.wall]): against anything but a room
 ///   the whole wall stands inside it, the top wall a cap and a see-through
 ///   face hanging into the room ([WallPart.face]), the bottom wall a low lip
@@ -25,8 +27,8 @@
 ///   one ground, the second area a shade apart ([BorderKind.shade]; owner,
 ///   2026-12-12, Q3 "b Slightly different shade").
 /// - An open door is a gap in its wall, a closed door is drawn in it, a
-///   window is an opening with a sill and sunlight on the floor inside
-///   (R2; owner, Q2 "b Opening with a sill").
+///   window is an opening with a sill (R2; owner, Q2 "b Opening with a
+///   sill"; no sunlight on the floor since 2026-12-13).
 library;
 
 import '../data/borders.dart';
@@ -35,7 +37,8 @@ import '../engine/model.dart';
 
 /// What stands on an edge.
 enum BorderKind {
-  /// The grid's outline or the side of a missing square: nothing (R6).
+  /// The grid's outline or the side of a missing square, beside the
+  /// outdoors: nothing (R6; a room has its wall there, [wall]).
   outer,
 
   /// A room's tall wall.
@@ -148,6 +151,9 @@ class EdgeBorder {
   /// Whether the edge runs across the board (a north or south side).
   bool get across => side == Side.north || side == Side.south;
 
+  /// Whether the edge is on the grid's outline (or beside a missing square).
+  bool get onOutline => other < 0;
+
   /// An open door: a gap in the wall, nothing drawn (R2).
   bool get isGap => opening != null && opening!.isDoor && !opening!.closed;
 }
@@ -211,12 +217,28 @@ class BorderPlan {
       for (final side in Side.values) {
         final n = c.neighbor(x.index, side);
         if (n < 0) {
+          final k = classes[x.area];
+          // A room at the board's edge has its outer wall there, as its
+          // other outer walls (owner, 2026-12-13, on the walls build r2:
+          // "There should be walls on the edges of the grid", rooms only);
+          // the outdoors stays open to the edge (R6).
+          final room = k.isRoom && k != AreaClass.car;
           edges.add(
             EdgeBorder(
               cell: x.index,
               side: side,
               other: -1,
-              kind: BorderKind.outer,
+              kind: room ? BorderKind.wall : BorderKind.outer,
+              owner: room ? x.index : -1,
+              part: !room
+                  ? null
+                  : switch (side) {
+                      Side.north => WallPart.face,
+                      Side.south => WallPart.lip,
+                      Side.east || Side.west => WallPart.side,
+                    },
+              material: room ? wallMaterial(k) : null,
+              inside: room,
               opening: openingOf(x.index, side),
             ),
           );

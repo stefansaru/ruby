@@ -1,6 +1,7 @@
 // The painter of the borders (docs/Borders.md, APP-UX-043), read off the
 // pixels of two boards: a Cats house (walls, R4, an object over the wall at
-// its back, heads on top, nothing on the outline) and an open-air board
+// its back, heads on top, a room's wall on the outline and nothing there
+// for the outdoors) and an open-air board
 // (the shore on the water, a picket fence under 16 px). The old look stays
 // behind the switch.
 import 'dart:io';
@@ -114,6 +115,9 @@ Future<(int, ByteData)> shot(
 int at((int, ByteData) px, Offset p) =>
     px.$2.getUint32((p.dy.floor() * px.$1 + p.dx.floor()) * 4);
 
+/// The colour's blue.
+int blue(int rgba) => rgba >> 8 & 0xFF;
+
 /// The colour's brightness, 0 to 765.
 int light(int rgba) =>
     (rgba >> 24 & 0xFF) + (rgba >> 16 & 0xFF) + (rgba >> 8 & 0xFF);
@@ -124,8 +128,8 @@ void main() {
 
   testWidgets('APP-UX-043 a top wall hangs its face into the room below; an '
       'open door is a gap; the sofa at the top of its room is drawn over the '
-      'wall at its back; nothing on the outline; the old look behind the '
-      'switch', (tester) async {
+      'wall at its back; a room walled on the outline, the outdoors open; '
+      'the old look behind the switch', (tester) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     final c = parseCase(house());
@@ -167,11 +171,28 @@ void main() {
     // The sofa (columns 3 and 4) is drawn over the face behind it.
     final sofa = Offset(g.rectOf(1, 2).right, g.rectOf(1, 2).top + 30 * p);
     expect(at(now, sofa), isNot(at(bare, sofa)));
-    // The old look draws its dark frame on the outline; the borders none
-    // (R6): just inside the grid's left edge, the floor.
-    final edge = Offset(g.rectOf(2, 0).left + p, g.rectOf(2, 0).center.dy);
+    // The old look draws its dark frame on the outline. The borders draw a
+    // room's own wall there (owner, 2026-12-13, R6 amended): just inside
+    // the grid's left edge in the Living Room, its cap; in the Garden, open to
+    // the edge, its ground (R6).
+    final edge = Offset(
+      g.rectOf(2, 0).left + 3 * p,
+      g.rectOf(2, 0).top + 30 * p,
+    );
+    final floor = edge.translate(9 * p, 0);
     expect(light(at(old, edge)), lessThan(150));
     expect(at(now, edge), isNot(at(old, edge)));
+    // The cap, grey plaster, not the room's brown planks a little further
+    // in (the floor the old look shows there too).
+    expect(at(now, floor), at(old, floor));
+    expect(blue(at(now, edge)) - blue(at(now, floor)), greaterThan(30));
+    final garden = Offset(g.rectOf(3, 0).left + p, g.rectOf(3, 0).center.dy);
+    expect(light(at(old, garden)), lessThan(150));
+    expect(at(now, garden), isNot(at(old, garden)));
+    // The Hall's top wall on the grid's top edge: the face hangs into the
+    // Hall (45%), its cap on the edge.
+    final top = Offset(g.rectOf(0, 5).center.dx, g.rectOf(0, 5).top + 2 * p);
+    expect(at(now, top), isNot(at(old, top)));
     // The Garden's lip: inside the Living Room's bottom row, the wall.
     final lip = Offset(
       g.rectOf(2, 4).center.dx + 10 * p,
@@ -180,7 +201,9 @@ void main() {
     expect(at(now, lip), isNot(at(old, lip)));
   });
 
-  testWidgets('APP-UX-043 a head is drawn over the walls', (tester) async {
+  testWidgets('APP-UX-043 a head is drawn over the walls, on the edge too', (
+    tester,
+  ) async {
     await tester.runAsync(Art.load);
     addTearDown(() => Art.loaded.value = null);
     // Adam on the Hall's first square, by the wall below him.
@@ -190,6 +213,12 @@ void main() {
     final old = await shot(tester, c, borders: false, placed: true);
     final middle = g.rectOf(0, 0).center;
     expect(at(withHead, middle), at(old, middle));
+    // The Hall's top wall on the grid's edge (owner, 2026-12-13) stands in
+    // his square: his head is over it, the face's band (29 art pixels)
+    // unseen where the head is.
+    final p = g.cell / borderArt;
+    final high = Offset(middle.dx, g.rectOf(0, 0).top + 16 * p);
+    expect(at(withHead, high), at(old, high));
   });
 
   testWidgets('APP-UX-043 outdoors: a shore on the water, a fringe on the '

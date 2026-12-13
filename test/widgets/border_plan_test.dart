@@ -1,6 +1,7 @@
 // The borders planner (docs/Borders.md, APP-UX-043): a decision on every
-// edge between two areas of every case of the three modes' packs, nothing
-// on the outline (R6), low edges at most 16 px tall, open doors as gaps,
+// edge between two areas of every case of the three modes' packs, a room's
+// wall on the outline and nothing there for the outdoors (R6 as amended,
+// owner 2026-12-13), low edges at most 16 px tall, open doors as gaps,
 // every piece a decision names drawn in assets/art/borders/.
 import 'dart:io';
 import 'dart:typed_data';
@@ -30,9 +31,12 @@ final List<CaseDef> everyCase = <String>[
 
 void main() {
   test('APP-UX-043 every edge of every case of the packs has one decision; '
-      'nothing on the outline; the pieces exist; low edges at most 16 px', () {
+      'a room walled on the outline, the outdoors open; the pieces exist; '
+      'low edges at most 16 px', () {
     final places = <String>{};
     final missing = <String>{};
+    var roomEdges = 0;
+    var outdoorEdges = 0;
     for (final c in everyCase) {
       places.add(c.setting);
       for (var gi = 0; gi < c.grids.length; gi++) {
@@ -41,7 +45,25 @@ void main() {
         for (final e in plan.edges) {
           expect(seen.add((e.cell, e.side)), isTrue, reason: '${c.id} twice');
           if (e.other < 0) {
-            expect(e.kind, BorderKind.outer, reason: c.id);
+            // On the outline a room has its outer wall, inside it; the
+            // outdoors nothing (R6 as amended, owner 2026-12-13).
+            final k = plan.classes[c.cells[e.cell].area];
+            expect(e.onOutline, isTrue);
+            if (k.isRoom && k != AreaClass.car) {
+              expect(e.kind, BorderKind.wall, reason: c.id);
+              expect(e.owner, e.cell, reason: c.id);
+              expect(e.inside, isTrue, reason: c.id);
+              expect(e.material, wallMaterial(k), reason: c.id);
+              expect(e.part, switch (e.side) {
+                Side.north => WallPart.face,
+                Side.south => WallPart.lip,
+                Side.east || Side.west => WallPart.side,
+              }, reason: c.id);
+              roomEdges++;
+            } else {
+              expect(e.kind, BorderKind.outer, reason: c.id);
+              outdoorEdges++;
+            }
             continue;
           }
           final a = c.cells[e.cell].area;
@@ -100,6 +122,8 @@ void main() {
     }
     expect(missing, isEmpty);
     expect(places.length, greaterThan(30));
+    expect(roomEdges, greaterThan(1000));
+    expect(outdoorEdges, greaterThan(1000));
   });
 
   test('APP-UX-043 an open door is a gap in its wall, a closed one is not; '

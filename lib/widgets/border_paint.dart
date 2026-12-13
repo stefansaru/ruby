@@ -4,7 +4,7 @@
 /// painter:
 ///
 /// 1. [BorderPainter.paintGround], on the floors: the same-ground shade
-///    (Q3), the soft blends (R1) and the sunlight of the windows (Q2 b);
+///    (Q3) and the soft blends (R1);
 /// 2. [BorderPainter.paintGridLines], the grid lines on the floor only
 ///    (owner, 2026-12-12: "perhaps a thin light line between two thin dark
 ///    lines");
@@ -15,7 +15,8 @@
 ///    is behind the object"); the heads come after all of them.
 ///
 /// No black line (docs/Borders.md 1): every piece is drawn in its own
-/// colours. Nothing on the outline (R6).
+/// colours. On the outline a room has its outer wall, the outdoors nothing
+/// (R6 as amended by the owner, 2026-12-13).
 library;
 
 import 'dart:math' as math;
@@ -88,8 +89,11 @@ const int sillArt = 7;
 /// and Platform 2 are not visible"; grey on grey until then).
 const Color stoneTint = Color(0xFFDCA672);
 
-/// The sunlight a window casts on the floor inside (Q2 b): warm, light.
-const Color sunlight = Color(0x73FFF0BE);
+/// What a window on the board's edge opens on: the daylight beyond the
+/// board, where there is no ground to see (owner, 2026-12-13: a room at the
+/// edge has its wall there, "its windows and doors drawn on it as on inner
+/// outer walls"; through those the ground behind is seen).
+const Color daylight = Color(0xD9F6F0E2);
 
 /// The second area on one ground (Q3 b): its floor multiplied by this, a
 /// little warmer and darker.
@@ -300,15 +304,13 @@ class BorderPainter {
   }
 
   /// Whether the painter draws [o] in its wall: a door or window in a wall
-  /// it lays. The rest (on the outline, on a low edge or a blend, in a
-  /// car) the board draws as before; a window on the outline is the
-  /// sunlight only (R6).
+  /// it lays (a room's, on the outline too since 2026-12-13). The rest (on
+  /// the outline of the outdoors, on a low edge or a blend, in a car) the
+  /// board draws as before.
   bool draws(Opening o) {
     for (final e in plan.edges) {
       if (!identical(e.opening, o)) continue;
-      if (e.kind == BorderKind.wall) return true;
-      if (e.kind == BorderKind.outer && !o.isDoor) return true;
-      return false;
+      return e.kind == BorderKind.wall;
     }
     return false;
   }
@@ -332,16 +334,6 @@ class BorderPainter {
     }
     for (final e in plan.edges) {
       if (e.kind == BorderKind.blend) _blend(canvas, e, t);
-    }
-  }
-
-  /// The sunlight of the windows on the floor of their rooms (Q2 b), over
-  /// the rooms' shade (APP-UX-037) so that it reads as light, under the
-  /// heads.
-  void paintLight(Canvas canvas) {
-    for (final e in plan.edges) {
-      final o = e.opening;
-      if (o != null && !o.isDoor) _sun(canvas, e);
     }
   }
 
@@ -466,57 +458,6 @@ class BorderPainter {
     }
   }
 
-  /// The sunlight a window of edge [e] casts on the floor of its room (Q2
-  /// b): below a top wall's face, above a bottom lip, beside a side wall,
-  /// or inside the square on the outline. None between two rooms.
-  void _sun(Canvas canvas, EdgeBorder e) {
-    final int room;
-    final Side towards;
-    if (e.kind == BorderKind.outer) {
-      room = e.cell;
-      towards = e.side;
-    } else if (e.kind == BorderKind.wall && e.inside) {
-      room = e.owner;
-      towards = e.owner == e.cell
-          ? e.side
-          : Side.values[(e.side.index + 2) % 4];
-    } else {
-      return;
-    }
-    final r = _rect(room);
-    final w = 26 * p;
-    final h = 24 * p;
-    final lean = 8 * p;
-    final Path patch;
-    switch (towards) {
-      case Side.north || Side.south:
-        final top = towards == Side.north
-            ? r.top + (e.kind == BorderKind.outer ? 0 : outerWallArt * p)
-            : r.bottom - (e.kind == BorderKind.outer ? 0 : lipArt * p) - h;
-        final left = r.center.dx - w / 2;
-        patch = Path()
-          ..moveTo(left, top)
-          ..lineTo(left + w, top)
-          ..lineTo(left + w + lean, top + h)
-          ..lineTo(left + lean, top + h)
-          ..close();
-      case Side.west || Side.east:
-        final side = towards == Side.west ? r.left : r.right - h;
-        final top = r.center.dy - w / 2;
-        patch = Path()
-          ..moveTo(side, top)
-          ..lineTo(side + h, top + lean)
-          ..lineTo(side + h, top + w + lean)
-          ..lineTo(side, top + w)
-          ..close();
-    }
-    canvas
-      ..save()
-      ..clipRect(r)
-      ..drawPath(patch, Paint()..color = sunlight)
-      ..restore();
-  }
-
   // ---------------------------------------------------------------------
   // The grid lines.
 
@@ -583,7 +524,7 @@ class BorderPainter {
 
     for (final e in plan.edges) {
       final x = c.cells[e.cell];
-      final line = e.across ? x.row + 1 : x.row;
+      final line = e.side == Side.south ? x.row + 1 : x.row;
       switch (e.kind) {
         case BorderKind.wall:
           switch (e.part!) {
@@ -656,15 +597,22 @@ class BorderPainter {
         clipOp: ui.ClipOp.difference,
       );
     }
-    if (!inner) {
+    if (!inner && !e.onOutline) {
       // R4: the floor of the area behind under the wall (seen whole through
-      // a window's opening).
+      // a window's opening). On the outline there is none: the room's own
+      // floor shows.
       canvas
         ..save()
         ..clipRect(Rect.fromLTRB(room.left, capTop, room.right, bottom))
         ..translate(0, bottom - room.top);
       ground.floorOfSquare(canvas, e.giver);
       canvas.restore();
+    }
+    if (window && e.onOutline) {
+      canvas.drawRect(
+        Rect.fromLTRB(wa, capTop, wb, sillTop),
+        Paint()..color = daylight,
+      );
     }
     if (window) {
       canvas.clipRect(
@@ -824,18 +772,23 @@ class BorderPainter {
       );
     }
     if (window) {
-      // Through the window, the ground beyond (below the line).
-      canvas
-        ..save()
-        ..clipRect(Rect.fromLTRB(wa, into.top, wb, sillTop))
-        ..translate(0, -lipArt * p);
-      ground.floorOfSquare(canvas, e.giver);
-      canvas
-        ..restore()
-        ..clipRect(
-          Rect.fromLTRB(wa, into.top - p, wb, sillTop),
-          clipOp: ui.ClipOp.difference,
-        );
+      // Through the window, the ground beyond (below the line); on the
+      // board's edge, the daylight.
+      final opening = Rect.fromLTRB(wa, into.top, wb, sillTop);
+      if (e.onOutline) {
+        canvas.drawRect(opening, Paint()..color = daylight);
+      } else {
+        canvas
+          ..save()
+          ..clipRect(opening)
+          ..translate(0, -lipArt * p);
+        ground.floorOfSquare(canvas, e.giver);
+        canvas.restore();
+      }
+      canvas.clipRect(
+        Rect.fromLTRB(wa, into.top - p, wb, sillTop),
+        clipOp: ui.ClipOp.difference,
+      );
     }
     _part(canvas, lip, into, paint: _wallPaint(material));
     _capEdges(canvas, into.left, into.right, into.top, into.top + capArt * p);
@@ -855,7 +808,8 @@ class BorderPainter {
     final cap = _piece('${material}_cap');
     if (cap == null) return;
     final r = _rect(e.cell);
-    final x = r.right;
+    // The line: the square's east side, or its west on the outline.
+    final x = e.side == Side.west ? r.left : r.right;
     final w = cap.width * p;
     final top = r.top;
     final bottom = r.bottom;
@@ -870,8 +824,10 @@ class BorderPainter {
         clipOp: ui.ClipOp.difference,
       );
     }
+    // Inside the room: to the left of the line when the room is west of it.
+    final ownerWest = (e.owner == e.cell) == (e.side == Side.east);
     if (e.inside) {
-      final left = e.owner == e.cell ? x - w : x;
+      final left = ownerWest ? x - w : x;
       canvas.drawImageRect(
         cap,
         Rect.fromLTWH(0, 0, cap.width.toDouble(), cap.height.toDouble()),
@@ -909,7 +865,7 @@ class BorderPainter {
     }
     canvas.restore();
     if (o == null) return;
-    final left = e.inside ? (e.owner == e.cell ? x - w : x) : x - w / 2;
+    final left = e.inside ? (ownerWest ? x - w : x) : x - w / 2;
     if (!o.isDoor) {
       // A low sill in the opening, its two ends shaded, the pane a line.
       canvas
