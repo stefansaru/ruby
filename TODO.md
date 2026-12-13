@@ -2240,3 +2240,8 @@ in docs/History.md). Every item named here says what is left.
   duck house...) bobs as the boats do (BoardLife's bob), and a head on such an object bobs with it,
   in step; reduce-motion off stops both.
   - Owner, same morning: "Objects in the water should not bob synchronous": each floating object bobs on its own phase and pace (seeded per object), a person on it in step with that object only.
+- Owner 2026-12-13 09:14 (input/morning_surfboard_nobody.png): "Why people can't be on the
+  surfboard? This doesn't make sense." Ruled (multiple choice): people may be on the surfboard,
+  the air mattress and the swim ring (KindSpec sit: true; Settings.md's "surfboard: no" was the
+  first draft of 2026-11); the beach cases are made again (the books follow the app); on the Sea
+  they bob with the person on them (the bob ruling above). Cats keep their own table (GEN-070).
