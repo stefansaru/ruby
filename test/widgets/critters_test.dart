@@ -768,4 +768,17 @@ solution A=1:1:3 B=1:3:2 D=1:2:1
       isEmpty,
     );
   });
+
+  test('APP-UX-038 the seagull turns its head slowly while it stops (owner, '
+      '2026-12-13: "too fast"): each look frame at least 0.5 s', () {
+    expect(Critter.seagull.stopMs, greaterThanOrEqualTo(500));
+    expect(Critter.crab.stopMs, 170, reason: 'the others as before');
+    const spot = (kind: Critter.seagull, square: 3, area: 0);
+    // In the middle of a 6 s visit it stands still, looking.
+    final frames = <int>{
+      for (var t = 2.0; t < 2.5; t += 0.05) critterNow(spot, t, 6 - t).frame,
+    };
+    expect(frames.length, lessThanOrEqualTo(2));
+    expect(frames.every((f) => f >= Critter.seagull.startOf(1)), isTrue);
+  });
 }

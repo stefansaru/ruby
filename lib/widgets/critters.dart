@@ -118,6 +118,9 @@ enum Critter {
     CritterWay.walker,
     width: 20,
     seen: 38,
+    // Its look turns the head left and right: slow, as a gull does (owner,
+    // 2026-12-13: "turns its head left and right too fast").
+    stopMs: 560,
   ),
   pigeon(
     'pigeon',
@@ -273,7 +276,12 @@ enum Critter {
     this.way, {
     this.width = 0,
     this.seen = 0,
+    this.stopMs = 170,
   });
+
+  /// How long each frame of a walker's second motion lasts, in ms, while
+  /// it stops in the middle of its square (a sniff, a peck, a look).
+  final int stopMs;
 
   /// The start of its drawings' names under `assets/art/life/`.
   final String file;
@@ -882,7 +890,7 @@ CritterAt _moving(LifeSpot spot, double age, double left, [Offset? perch]) {
           : (16.0, false);
       final frame = walking || k.motions.length < 2
           ? loop(0, 110)
-          : loop(1, 170);
+          : loop(1, k.stopMs.toDouble());
       final dx = leftward ? 32 - x : x;
       return at(frame, Offset(dx, 29), leftward, fade);
     case CritterWay.flier:
