@@ -3593,7 +3593,11 @@ first (Art.md: the borders section is now 20).
   (a side cap on the west edge, the face over the room's own floor, a window there opening on
   `daylight`); the outdoors stays open.
 - **At the edge**: heads over the walls; the lip on the bottom edge drawn under its row's objects.
+- **The shore** (owner, 13:51, input/shore_sawtooth.png): soft scallops that drift (two sine waves
+  on the whole line, no sawtooth), the water's outer corners rounded (20 px), its inner corners a
+  quarter disc of bank, the foam never over a bank.
 - Tests: `border_plan_test` (rooms walled on the outline, the outdoors not), `border_paint_test`
-  (the cap and the top face on the edge, the garden open, a head over the edge wall). Pictures:
+  (the cap and the top face on the edge, the garden open, a head over the edge wall; the shore's
+  curves, drift and corners). Pictures:
   output/scratch/more79/. APK: output/apk/walls_branch_r3.apk.
 

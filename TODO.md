@@ -2549,3 +2549,8 @@ in docs/History.md). Every item named here says what is left.
     the lip on the bottom edge under its row's objects (in front it cut a quarter off them; a
     choice to confirm). docs/Borders.md 10, APP-UX-043; planner and painter tests; pictures
     output/scratch/more79/. Main merged into the branch first.
+- Owner 2026-12-13 13:51 (input/shore_sawtooth.png): the water's edge (the shore against land) is a sawtooth: make it rounded and slightly moving (the breathing foam), and the corners of water areas (e.g. the pond's corner at row 2, col 2) properly rounded, as the low edges' rounded corners.
+  - [x] **Done 2026-12-13 (worktree agent), on branch `bravo-borders` (walls_branch_r3.apk):** the
+    bank in soft scallops that drift (about 9 s a scallop), the foam on the water only, outer
+    corners of the water rounded 20 px, inner corners a quarter disc of bank. docs/Borders.md 10;
+    `border_paint_test`; pictures output/scratch/more79/r2/18_pond_before_vs_after.png.

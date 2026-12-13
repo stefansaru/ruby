@@ -654,7 +654,7 @@ with `RUBY_SHOTS`); every place in `output/scratch/more72/` (`sheet*.png`, `new_
 
 17 (the book icon) is done on main.
 
-## 10. Round 5 (the walls build r3): no sunlight, rooms walled at the board's edge (2026-12-13, as built)
+## 10. Round 5 (the walls build r3): no sunlight, rooms walled at the board's edge, the shore rounded (2026-12-13, as built)
 
 The owner on the walls build r2 (output/apk/walls_branch_r2.apk), 2026-12-13: "The light
 parallelograms look weird, I think we should take them out. There should be walls on the edges of
@@ -675,5 +675,16 @@ the grid." Asked whether every area or rooms only, he chose rooms only (TODO.md,
   board's bottom edge goes with its own row, under the row's objects, not in front of them as an
   inner lip: nothing stands beyond it to hide, and in front it cut a quarter off every object of the
   bottom row (a pig, a locker, a car were half hidden in the first pictures).
+- **The shore in soft curves** (owner, 2026-12-13 13:51, input/shore_sawtooth.png, the park's
+  pond `easy-035`: "the water's edge ... is a sawtooth: make it rounded and slightly moving, and
+  the corners of water areas properly rounded, as the low edges' rounded corners"): the bank's
+  depth along a shore is no longer a random walk of a pixel a step but two slow sine waves on the
+  whole line (3 to 8 art pixels, `_shoreDepth`), so it runs on from square to square in scallops,
+  never more than a pixel from its neighbour, drifting one scallop in about 9 s (`shoreDrift`; still
+  on a still board); the breathing foam follows it. Where two shores meet in one water square (an
+  outer corner of the water) the bank turns on a quarter circle of 20 px (`roundArt`, as the low
+  edges), each half in its own giver's ground; where the land's corner pokes into the water (an
+  inner corner) a quarter disc of bank, as deep as the bank, turns round it in the diagonal square.
+  The foam is drawn on the water only, never over a bank (`_shores`).
 - Pictures: `output/scratch/more79/` (`r2/*_before_vs_after.png`, the boards of the owner's
-  screenshots; `sheet_<mode>_<n>.png` and `pairs/`, every place, before this round and after).
+  screenshots and the pond (`18_pond`); `sheet_<mode>_<n>.png` and `pairs/`, every place, before this round and after).
