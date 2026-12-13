@@ -2276,3 +2276,30 @@ in docs/History.md). Every item named here says what is left.
     top redrawn; the book page's full list. docs/process/DoneLog.md; pictures in
     output/scratch/more69/. To see on the phone. Not done: the indoor shade does not reach the
     part of a drawing that rises above the board (its top reads a little lighter indoors).
+- **Owner 2026-12-13 ~10:20, on the walls build (input/12-17.jpeg), "please help me specify,
+  clarify, implement and test":**
+  - 12: a long press on a window or a door highlights it (as objects and areas are).
+  - 13: horizontal interior walls sit on the edge between rooms, slightly more transparent, only
+    30-40% of a square tall; windows show only their bottom part and a bit of their sides ("I like
+    how windows are represented in 13"); doors as wide as their openings (row 4 col 1's opening is
+    wide); several kinds of doors by room, area, period and mode; "I like how the yard wall is
+    created"; the field's ground spilling onto the pond's tiles must not be darker; the wardrobe
+    at the bottom right faces the wrong way: flip it to stand with its back against the wall.
+  - 14 (train): 2-wide engines ("Please use 2-wide engines"; today 1-wide with the driver's chair
+    behind it); the separator walls between Baggage Room and Platform 1, and Parcels Office and
+    Platform 2 are not visible; the in-train floor not see-through (no tracks under it); the
+    engine room lit as if by two front and two side windows (not drawn); the window at row 1
+    col 4 has no purpose; platforms on asphalt, not cobbles (they read like the grid lines).
+  - The grid separator (a light line between two dark lines): more contrast, the light line a
+    little lighter, the dark lines a little darker.
+  - 15: the path's ground spilling into the lake must be the same shade, not darker; "I like the
+    separator height between evergreens and path, between evergreens and cave, and between cave
+    and lake": that height for interior walls between rooms; walls between inside and outside a
+    bit taller.
+  - 16: "I like this arrangement"; the edges meeting at inner and outer corners (row 3 col 2
+    bottom right, row 4 col 4 bottom left, row 4 col 2 top left, row 5 col 4 top right) should be
+    rounded; the field's grass and the grass at the lake's edge the same shade; small calm waves
+    animated along water edges.
+  - 17: a book icon (the same as the menu's "Book code" icon) at the top left in place of the
+    bookcase at the top right, doing the same thing.
+  - "for the design choices above please draft mockups and show me options to choose from".
