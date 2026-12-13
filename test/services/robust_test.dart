@@ -12,7 +12,9 @@ import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/session.dart';
 import 'package:ruby/engine/wording.dart';
 import 'package:ruby/main.dart' as app;
+import 'package:ruby/engine/tier.dart';
 import 'package:ruby/screens/board_keeper.dart';
+import 'package:ruby/screens/home_screen.dart' show lessonsTab, openingTab;
 import 'package:ruby/screens/splash_screen.dart';
 import 'package:ruby/services/list_filter.dart';
 import 'package:ruby/services/progress.dart';
@@ -143,6 +145,16 @@ void main() {
         expect(SavedBoards.read(keeper.key), isNull, reason: junk);
       }
     });
+  });
+
+  test('APP-UX-017 a mode with no level opens on its only tab; a saved tab '
+      'no list has any more opens on Easy', () {
+    expect(openingTab(Mode.cat, const <Tier>[]), 0);
+    Progress.setLastTab(Mode.cat, 'huge');
+    expect(openingTab(Mode.cat, const <Tier>[]), 0);
+    expect(openingTab(Mode.cat, const <Tier>[Tier.tutorial, Tier.easy]), 2);
+    Progress.setLastTab(Mode.cat, lessonsTab);
+    expect(openingTab(Mode.cat, const <Tier>[Tier.easy]), 0);
   });
 
   group('the bundle', () {
