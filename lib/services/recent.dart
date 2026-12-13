@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -177,7 +178,7 @@ abstract final class Recent {
     String? book,
     Tier? tier,
   }) {
-    Future<void>(() {
+    scheduleMicrotask(() {
       if (opened() case (final c, final text, final mode)) {
         then(note(c, text, mode, book: book, tier: tier));
       }
