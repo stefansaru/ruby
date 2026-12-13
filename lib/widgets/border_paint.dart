@@ -524,7 +524,11 @@ class BorderPainter {
 
     for (final e in plan.edges) {
       final x = c.cells[e.cell];
-      final line = e.side == Side.south ? x.row + 1 : x.row;
+      // A lip on the board's bottom edge goes with its own row, under the
+      // row's objects: nothing stands in front of it to hide, and an object
+      // at the bottom of the board is not cut (owner, 2026-12-13: heads and
+      // objects at the edge not covered).
+      final line = e.side == Side.south && !e.onOutline ? x.row + 1 : x.row;
       switch (e.kind) {
         case BorderKind.wall:
           switch (e.part!) {
