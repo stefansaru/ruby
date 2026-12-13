@@ -41,7 +41,7 @@ void main() {
     }
   });
 
-  test('GEN-105 the place is one of the filter\'s places and the grids one '
+  test("GEN-105 the place is one of the filter's places and the grids one "
       'of its sizes, in every mode', () {
     for (final mode in Mode.values) {
       final ids = placesOf(mode);
@@ -97,7 +97,7 @@ void main() {
     }
   });
 
-  test('GEN-105 a case made among a filter\'s place and size is sound and '
+  test("GEN-105 a case made among a filter's place and size is sound and "
       'says them', () {
     final place = catSettings[2].id;
     final text = RandomCases.make(

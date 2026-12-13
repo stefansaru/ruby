@@ -70,7 +70,7 @@ List<String> recentKeys(WidgetTester tester) => <String>[
           .byWidgetPredicate(
             (w) =>
                 w.key is ValueKey<String> &&
-                RegExp(r'^recent-(detective|cat|christmas)-')
+                RegExp('^recent-(detective|cat|christmas)-')
                     .hasMatch((w.key! as ValueKey<String>).value),
           )
           .evaluate())
@@ -594,7 +594,7 @@ void main() {
       expect(screen.pack.single, book.text);
     });
 
-    testWidgets('APP-UX-042 the rows look like the Book page\'s cards: the '
+    testWidgets("APP-UX-042 the rows look like the Book page's cards: the "
         'board, the name, mode and place, the find once solved, the '
         'hourglass when left half done (owner, 2026-12-14)', (tester) async {
       final solved = easy(Mode.cat, 2);
