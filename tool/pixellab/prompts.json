@@ -27587,6 +27587,192 @@
     "the wall's top edge solid, its face see-through in the view",
     "natural rooms (Cave) have no door and no window (GEN-091)"
    ]
+  },
+  {
+   "id": "train_seat_station",
+   "group": "object",
+   "kind": "train seat",
+   "period": "today",
+   "modes": [
+    "detective",
+    "christmas"
+   ],
+   "owner": "train",
+   "places": [
+    "train",
+    "train_vintage",
+    "snowtrain"
+   ],
+   "areas": [
+    "train:Waiting Room",
+    "train_vintage:Waiting Room",
+    "snowtrain:Waiting Room"
+   ],
+   "floors": [
+    "wood"
+   ],
+   "sit": true,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": false,
+   "variants": 2,
+   "make": "generate",
+   "existing": [],
+   "target_files": [
+    "objects/train_seat_station",
+    "objects/train_seat_station_2"
+   ],
+   "description": "railway station waiting-room seating, front view, empty: v1 two linked wooden seats on one dark iron frame, v2 a short wooden station bench with a middle armrest and dark green iron ends",
+   "negative": "stool, crate, cat, luggage, window, lamp, candle, gem, coin, key, wallet",
+   "notes": [
+    "owner 2026-12-13 (TODO, 13:39 and the standing rule after it): \"In principle, the objects design must be representative of the design specific in their compatible destined areas\"; chosen by the area (areaDrawings, lib/widgets/art.dart; audit output/scratch/more89/area_fit.md)",
+    "\"The Chair in the station room should look like a station area specific chair\" (owner, 2026-12-13 13:39, input/station_chair.png): it was the carriage seat",
+    "create_1_direction_object, size 64, max_colors 20, top-down, the obj64 prefix of plan.json; 16 candidates, 10 generations (2026-12-14)",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+   ]
+  },
+  {
+   "id": "train_seat_stadium",
+   "group": "object",
+   "kind": "train seat",
+   "period": "today",
+   "modes": [
+    "detective"
+   ],
+   "owner": "arena",
+   "places": [
+    "arena"
+   ],
+   "areas": [
+    "arena:Stands"
+   ],
+   "floors": [
+    "concrete"
+   ],
+   "sit": true,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": false,
+   "variants": 2,
+   "make": "generate",
+   "existing": [],
+   "target_files": [
+    "objects/train_seat_stadium",
+    "objects/train_seat_stadium_2"
+   ],
+   "description": "two plastic stadium bucket seats side by side on a grey metal rail, front view, empty: v1 blue, v2 red",
+   "negative": "stool, crate, cat, luggage, window, lamp, candle, gem, coin, key, wallet",
+   "notes": [
+    "owner 2026-12-13 (TODO, 13:39 and the standing rule after it): \"In principle, the objects design must be representative of the design specific in their compatible destined areas\"; chosen by the area (areaDrawings, lib/widgets/art.dart; audit output/scratch/more89/area_fit.md)",
+    "the carriage seat in the Arena Stands was a misfit (audit 2026-12-14)",
+    "create_1_direction_object, size 64, max_colors 20, top-down, the obj64 prefix of plan.json; 16 candidates, 10 generations (2026-12-14)",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+   ]
+  },
+  {
+   "id": "stall_market",
+   "group": "object",
+   "kind": "stall",
+   "period": "today",
+   "modes": [
+    "detective",
+    "cats"
+   ],
+   "owner": "cairo",
+   "places": [
+    "cairo",
+    "india",
+    "festival"
+   ],
+   "areas": [
+    "cairo:Spice Lane",
+    "india:Tea Stall",
+    "festival:Food Court"
+   ],
+   "floors": [
+    "cobble",
+    "path"
+   ],
+   "sit": false,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": true,
+   "variants": 2,
+   "make": "generate",
+   "existing": [],
+   "target_files": [
+    "objects/stall_market",
+    "objects/stall_market_2"
+   ],
+   "description": "summer street market stall: a wooden counter under a cloth awning on poles, fruit in bowls and baskets on the counter, no garlands, no Christmas: v1 orange-and-cream stripes with oranges and lemons, v2 plain green canvas with melons and apples",
+   "negative": "stool, crate, sack, cat, luggage, window, lamp, candle, garland, gem, coin, key, wallet",
+   "notes": [
+    "owner 2026-12-13 (TODO, 13:39 and the standing rule after it): \"In principle, the objects design must be representative of the design specific in their compatible destined areas\"; chosen by the area (areaDrawings, lib/widgets/art.dart; audit output/scratch/more89/area_fit.md)",
+    "the stall's second drawing is a Christmas stall with garlands, shown in Cairo, India and the Festival (audit 2026-12-14)",
+    "create_1_direction_object, size 64, max_colors 20, top-down, the obj64 prefix of plan.json; 16 candidates, 10 generations (2026-12-14)",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+   ]
+  },
+  {
+   "id": "school_desk_office",
+   "group": "object",
+   "kind": "school desk",
+   "period": "today",
+   "modes": [
+    "detective",
+    "christmas"
+   ],
+   "owner": "office",
+   "places": [
+    "office",
+    "police",
+    "village",
+    "workshop",
+    "arena"
+   ],
+   "areas": [
+    "office:Open Office",
+    "office:Reception",
+    "police:Detectives",
+    "police:Front Desk",
+    "village:Post Office",
+    "workshop:Mail Room",
+    "arena:Commentary Box",
+    "arena:Practice Room",
+    "arena:Stage"
+   ],
+   "floors": [
+    "carpet",
+    "stone",
+    "wood"
+   ],
+   "sit": false,
+   "shape": "one",
+   "orientation": "front",
+   "canvas": 64,
+   "object_box": "64 x 64",
+   "tall": false,
+   "variants": 2,
+   "make": "generate",
+   "existing": [],
+   "target_files": [
+    "objects/school_desk_office",
+    "objects/school_desk_office_2"
+   ],
+   "description": "small office desk with a flat empty top and a drawer pedestal, an office chair in front of it, nothing on the desk: v1 light oak with a black chair, v2 dark wood with a brown leather chair",
+   "negative": "stool, computer, screen, lamp, crate, cat, window, candle, gem, coin, key, wallet",
+   "notes": [
+    "owner 2026-12-13 (TODO, 13:39 and the standing rule after it): \"In principle, the objects design must be representative of the design specific in their compatible destined areas\"; chosen by the area (areaDrawings, lib/widgets/art.dart; audit output/scratch/more89/area_fit.md)",
+    "drawn bare and saved as <id> and <id>_blank (its tops laid by the view, table_tops.dart); the pupil's desk joined to its seat was a misfit in offices, the police station, the post rooms and the arena (audit 2026-12-14)",
+    "create_1_direction_object, size 64, max_colors 20, top-down, the obj64 prefix of plan.json; 16 candidates, 10 generations (2026-12-14)",
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+   ]
   }
  ]
 }

@@ -695,12 +695,14 @@ class BoardObjects {
     final variant = variants[group.first]!;
     // A table with a top of its room: its blank drawing (TODO 332).
     final top = _tops[group.first];
-    final blank = top == null ? null : art.blank(name, period);
-    final single = blank ?? art.object(name, variant, period);
+    // The drawings of its area where it has its own ([areaDrawings]).
+    final style = areaStyleOf(name, c.areas[first.area].name);
+    final blank = top == null ? null : art.blank(name, period, style, variant);
+    final single = blank ?? art.object(name, variant, period, style);
     if (single != null) {
       final key = blank != null
-          ? 'objects/${artName(name)}${Art.blankSuffix}'
-          : art.objectName(name, variant, period);
+          ? art.blankName(name, period, style, variant)
+          : art.objectName(name, variant, period, style);
       // Its back to the nearer wall (APP-UX-016): mirrored about the square.
       final turn = mirrorBack(c, group, key);
       final onGrid = artGridOf(single.width, single.height, 1, 1);

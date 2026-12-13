@@ -633,8 +633,16 @@ class Art {
   /// drawing there is. The glossary and the books' lists show variant 0.
   /// [period]: the period of the place it stands in, whose own drawing
   /// wins ([inPeriod]); null for the shared drawing only.
-  ui.Image? object(String kind, [int variant = 0, Period? period]) =>
-      inPeriod(objectName(kind, variant, period), period);
+  ///
+  /// [style] (from [areaStyleOf]) names the drawings of the area it stands
+  /// in, `objects/<name>_<style>` and `_<style>_2`, taken where drawn;
+  /// elsewhere the kind's own drawings.
+  ui.Image? object(
+    String kind, [
+    int variant = 0,
+    Period? period,
+    String? style,
+  ]) => inPeriod(objectName(kind, variant, period, style), period);
 
   /// The drawing of the plank bridge on [cell] of [c] (GEN-094): the one
   /// that runs left to right where its banks are left and right of it (the
@@ -658,8 +666,33 @@ class Art {
   /// The blank drawing of the one-square table kind [kind]
   /// (`objects/<name>_blank`), the period's own where it has one; null
   /// when it is not drawn.
-  ui.Image? blank(String kind, [Period? period]) =>
-      inPeriod('objects/${artName(kind)}$blankSuffix', period);
+  /// [style] as for [object]: the area's own blank,
+  /// `objects/<name>_<style>_blank`, where drawn.
+  /// An area's blanks follow [variant] as [objectName] does (`_2_blank`
+  /// for an odd one, where drawn), so two side by side differ (APP-UX-013).
+  ui.Image? blank(
+    String kind, [
+    Period? period,
+    String? style,
+    int variant = 0,
+  ]) => inPeriod(blankName(kind, period, style, variant), period);
+
+  /// The name of the drawing [blank] shows.
+  String blankName(
+    String kind, [
+    Period? period,
+    String? style,
+    int variant = 0,
+  ]) {
+    final styled = 'objects/${artName(kind)}_$style';
+    if (style == null || !_drawnIn('$styled$blankSuffix', period)) {
+      return 'objects/${artName(kind)}$blankSuffix';
+    }
+    final second = '${styled}_2$blankSuffix';
+    return variant.isOdd && _drawnIn(second, period)
+        ? second
+        : '$styled$blankSuffix';
+  }
 
   /// The blank drawing of the long or cornered table kind [kind] lying
   /// [way]: its own for the way (`wide/<name>_<way>1_blank`) laid as it is,
@@ -725,8 +758,19 @@ class Art {
   /// The name is the shared one, without the period's folder, whichever
   /// folder [period] finds it in: a period's drawing faces as the shared
   /// one of its name does.
-  String objectName(String kind, [int variant = 0, Period? period]) {
-    final name = 'objects/${artName(kind)}';
+  ///
+  /// [style] (from [areaStyleOf]): `objects/<name>_<style>` and its
+  /// `_2` where the area's own first drawing is drawn, numbered as above.
+  String objectName(
+    String kind, [
+    int variant = 0,
+    Period? period,
+    String? style,
+  ]) {
+    final styled = 'objects/${artName(kind)}_$style';
+    final name = style != null && _drawnIn(styled, period)
+        ? styled
+        : 'objects/${artName(kind)}';
     // A kind drawn once per way and no longer as one drawing (the plank
     // bridge, `objects/plank_bridge_h` and `_v`; its old drawing left the
     // game on 2026-12-13, owner, input/partB_choices.txt): the one running
@@ -1113,8 +1157,26 @@ Lie lieOf(List<(int, int)> at) {
 const Map<String, int> oneSquareDrawings = <String, int>{'control desk': 3};
 
 /// The kinds drawn in the style of the area they stand in, by area name:
-/// the drawings `wide/<name>_<style>_h1`... ([Art.long]). The kind and its
-/// rules are unchanged; only its picture follows the room.
+/// the drawings `wide/<name>_<style>_h1`... ([Art.long]) of a long kind,
+/// `objects/<name>_<style>` and `_<style>_2` ([Art.object]) of a one-square
+/// one, `objects/<name>_<style>_blank` of a table ([Art.blank]). The kind
+/// and its rules are unchanged; only its picture follows the room.
+///
+/// The standing rule (owner, 2026-12-13, after the station chair: "In
+/// principle, the objects design must be representative of the design
+/// specific in their compatible destined areas"); the audit of every kind
+/// in more than one kind of area, `output/scratch/more89/area_fit.md`
+/// (2026-12-14), drew these:
+///
+/// - the train seat in the station's Waiting Room: a wooden station bench
+///   ("The Chair in the station room should look like a station area
+///   specific chair", 2026-12-13 13:39, input/station_chair.png); in the
+///   Arena's Stands, plastic stadium seats;
+/// - the stall outside Christmas (the Spice Lane, the Tea Stall, the
+///   Festival's Food Court): a summer market stall, no garlands (its second
+///   drawing is a Christmas stall);
+/// - the school desk (a pupil's desk joined to its seat) in the offices,
+///   the police station, the post rooms and the arena: an office desk.
 ///
 /// Owner, 2026-12-13 evening (input/tall_choices.txt, A49 and A51): the
 /// stone steps are "unfit for an apartment; keep for museum, jungle etc.;
@@ -1125,6 +1187,26 @@ const Map<String, int> oneSquareDrawings = <String, int>{'control desk': 3};
 const Map<String, Map<String, String>> areaDrawings =
     <String, Map<String, String>>{
       'steps': <String, String>{'Stairwell': 'stairs'},
+      'train seat': <String, String>{
+        'Waiting Room': 'station',
+        'Stands': 'stadium',
+      },
+      'stall': <String, String>{
+        'Spice Lane': 'market',
+        'Tea Stall': 'market',
+        'Food Court': 'market',
+      },
+      'school desk': <String, String>{
+        'Open Office': 'office',
+        'Reception': 'office',
+        'Detectives': 'office',
+        'Front Desk': 'office',
+        'Post Office': 'office',
+        'Mail Room': 'office',
+        'Commentary Box': 'office',
+        'Practice Room': 'office',
+        'Stage': 'office',
+      },
     };
 
 /// The style of [kind]'s drawings in the area named [area], or null for
@@ -1192,8 +1274,12 @@ Map<int, int> variantsOf(CaseDef c) {
     final first = c.cells[group.first];
     final spec = specs[c.areas[first.area].name];
     // The kinds that face each other in turn show one drawing, it and its
-    // mirror (owner, 2026-12-13, B-19 option B; [facingPairKinds]).
-    if (facingPairKinds.contains(c.kinds[first.kind].name)) {
+    // mirror (owner, 2026-12-13, B-19 option B; [facingPairKinds]); in an
+    // area with drawings of its own (the station's benches, front views
+    // with no back to turn: [areaDrawings]) they alternate as any kind.
+    final kindName = c.kinds[first.kind].name;
+    if (facingPairKinds.contains(kindName) &&
+        areaStyleOf(kindName, c.areas[first.area].name) == null) {
       out[group.first] = 0;
       continue;
     }

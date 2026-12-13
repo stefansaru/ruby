@@ -15,6 +15,7 @@ import 'package:ruby/data/cases.dart';
 import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/floors.dart';
 import 'package:ruby/data/settings.dart';
+import 'package:ruby/data/table_tops.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
 import 'package:ruby/engine/objects.dart';
@@ -222,6 +223,30 @@ void main() {
     expect(areaStyleOf('steps', 'Balcony'), isNull);
     expect(areaStyleOf('bed', 'Stairwell'), isNull);
     for (final MapEntry(key: kind, value: styles) in areaDrawings.entries) {
+      // A one-square kind's area drawings (the station's benches, the
+      // stadium seats, the market stall, the office desk; owner, 2026-12-13:
+      // "the objects design must be representative of the design specific
+      // in their compatible destined areas").
+      if (objectShapes(kind).first == Shape.one) {
+        for (final style in styles.values) {
+          final base = 'objects/${artName(kind)}_$style';
+          expect(art.objectName(kind, 0, null, style), base, reason: kind);
+          expect(art.objectName(kind, 1, null, style), '${base}_2');
+          expect(art.object(kind, 1, null, style), isNotNull, reason: base);
+          expect(art.objectName(kind, 1), 'objects/${artName(kind)}_2');
+          if (tableKinds.contains(kind)) {
+            expect(art.blankName(kind, null, style), '${base}_blank');
+            expect(art.blank(kind, null, style), isNotNull, reason: base);
+            expect(art.blankName(kind, null, style, 1), '${base}_2_blank');
+            // The kind's own keeps its one blank wherever it stands.
+            expect(
+              art.blankName(kind, null, null, 1),
+              'objects/${artName(kind)}_blank',
+            );
+          }
+        }
+        continue;
+      }
       for (final style in styles.values) {
         for (final way in <Lie>[Lie.h, Lie.v]) {
           for (final pick in <int>[0, 1]) {
@@ -240,6 +265,52 @@ void main() {
     }
     // A style with no drawings of its own falls back to the kind's.
     expect(art.long('steps', Lie.h, 0, style: 'none')?.name, 'wide/steps_h1');
+    expect(art.objectName('stall', 1, null, 'none'), 'objects/stall_2');
+    expect(
+      art.blankName('school desk', null, 'none'),
+      'objects/school_desk_blank',
+    );
+    expect(areaStyleOf('train seat', 'Waiting Room'), 'station');
+    expect(areaStyleOf('train seat', '1st Class'), isNull);
+  });
+
+  test('every area style names an area that lists its kind', () {
+    for (final MapEntry(key: kind, value: styles) in areaDrawings.entries) {
+      for (final area in styles.keys) {
+        final lists = allSettings.any(
+          (SettingDef s) => s.areas.any(
+            (AreaSpec a) =>
+                a.name == area &&
+                s.kinds.any((KindSpec k) => k.name == kind && a.allows(k)),
+          ),
+        );
+        expect(lists, isTrue, reason: '$kind in $area');
+      }
+    }
+  });
+
+  test('a facing pair kind alternates its drawings in an area of its own', () {
+    // The station's benches are front views with no back to turn: two side
+    // by side in the Waiting Room show both drawings (APP-UX-013).
+    CaseDef station(String area) => parseCase('''
+case test-001
+title The Seats
+setting train
+area A $area
+area B Ticket Hall
+kind c sit train seat
+grid Station 3 3
+Ac1 Ac2 A..
+A.. A.. A..
+B.. B.. B..
+person A Anna f
+silent V Victor m
+''');
+    final v = variantsOf(station('Waiting Room'));
+    expect(<int>{v[0]!, v[1]!}, <int>{0, 1});
+    // In a carriage they face each other in turn, both the first drawing.
+    final carriage = variantsOf(station('1st Class'));
+    expect(<int>{carriage[0]!, carriage[1]!}, <int>{0});
   });
 
   test('pubspec.yaml ships every folder of drawings', () {
