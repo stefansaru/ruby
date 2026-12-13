@@ -2245,3 +2245,7 @@ in docs/History.md). Every item named here says what is left.
   the air mattress and the swim ring (KindSpec sit: true; Settings.md's "surfboard: no" was the
   first draft of 2026-11); the beach cases are made again (the books follow the app); on the Sea
   they bob with the person on them (the bob ruling above). Cats keep their own table (GEN-070).
+- Owner 2026-12-13 09:30 (input/morning_sand.png): "Can we say she was "at the sand", instead of
+  "in the sand"?" Ruled (multiple choice): English "on the Sand", "on the Forecourt", "at the
+  Market" (en-GB and en-US; other languages keep their own preposition unless theirs reads as
+  buried/inside).
