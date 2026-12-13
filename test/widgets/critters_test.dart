@@ -651,4 +651,31 @@ solution A=1:1:3 B=1:3:2 D=1:2:1
     expect(cow.where((int f) => f == 0).length, greaterThan(cow.length ~/ 2));
     expect(cow.toSet().length, greaterThan(4));
   });
+
+  test('every walker faces the way it walks, the ladybird and the rat drawn '
+      'facing left (owner, 2026-12-13: "the ladybird walks backwards")', () {
+    expect(
+      <Critter>{
+        for (final k in Critter.values)
+          if (k.drawnLeft) k,
+      },
+      <Critter>{Critter.ladybird, Critter.rat},
+    );
+    for (final k in Critter.values) {
+      if (k.way != CritterWay.walker) continue;
+      final both = <bool>{};
+      for (var square = 0; square < 40; square++) {
+        final spot = (kind: k, square: square, area: 0);
+        // Walking in: 0.2 and 0.4 s into a visit of 6 s.
+        final a = critterNow(spot, 0.2, 5.8);
+        final b = critterNow(spot, 0.4, 5.6);
+        final goesLeft = b.foot.dx < a.foot.dx;
+        // Mirrored, a drawing facing right faces left, and the other way.
+        final facesLeft = a.flip != k.drawnLeft;
+        expect(facesLeft, goesLeft, reason: '${k.name} on square $square');
+        both.add(goesLeft);
+      }
+      expect(both, hasLength(2), reason: '${k.name} goes both ways');
+    }
+  });
 }

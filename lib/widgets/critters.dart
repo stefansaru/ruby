@@ -90,6 +90,7 @@ enum Critter {
     CritterWay.walker,
     width: 6,
     seen: 25,
+    drawnLeft: true,
   ),
   spider(
     'spider',
@@ -251,6 +252,7 @@ enum Critter {
     CritterWay.walker,
     width: 20,
     seen: 30,
+    drawnLeft: true,
   ),
   heron(
     'heron',
@@ -273,7 +275,15 @@ enum Critter {
     this.way, {
     this.width = 0,
     this.seen = 0,
+    this.drawnLeft = false,
   });
+
+  /// Whether its drawings face left (the ladybird's and the rat's, every
+  /// motion): mirrored when it goes right, so that a walker always faces
+  /// the way it goes (owner, 2026-12-13, on walls round 3: "the ladybird
+  /// walks backwards"). The rest face right. The scarab faces left too, but
+  /// pushes its ball ahead of it walking backwards, as a dung beetle does.
+  final bool drawnLeft;
 
   /// The start of its drawings' names under `assets/art/life/`.
   final String file;
@@ -823,7 +833,8 @@ CritterAt critterNow(
     if (scared >= scurryTime) return _with(at, alpha: 0);
     final u = scared / scurryTime;
     final k = spot.kind;
-    final away = at.flip ? -1.0 : 1.0;
+    // The way it faces: off the way it walked.
+    final away = at.flip != k.drawnLeft ? -1.0 : 1.0;
     final by = switch (k.way) {
       // Up and off for what flies; a quick dash off its square for the
       // rest; under the water for a swimmer.
@@ -884,7 +895,7 @@ CritterAt _moving(LifeSpot spot, double age, double left, [Offset? perch]) {
           ? loop(0, 110)
           : loop(1, 170);
       final dx = leftward ? 32 - x : x;
-      return at(frame, Offset(dx, 29), leftward, fade);
+      return at(frame, Offset(dx, 29), leftward != k.drawnLeft, fade);
     case CritterWay.flier:
       // As the sparrow: flies in (its second motion), sits (its first),
       // flies off; mirrored to face the way it flies. On an object, on its
