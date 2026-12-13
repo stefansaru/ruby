@@ -17,6 +17,7 @@ import 'package:ruby/engine/story.dart';
 import 'package:ruby/widgets/art.dart';
 import 'package:ruby/widgets/board_ground.dart';
 import 'package:ruby/widgets/border_paint.dart';
+import 'package:ruby/widgets/border_plan.dart';
 import 'package:ruby/widgets/case_grid.dart';
 
 /// A Cats house: the Hall over the Living Room (an inner plaster wall, an
@@ -336,5 +337,80 @@ solution A=1:1:1 B=1:2:2 V=1:3:3
       final name = '${k.strip}_round_${k.inner ? 'in' : 'out'}';
       expect(File('assets/art/borders/$name.png').existsSync(), isTrue);
     }
+  });
+
+  testWidgets('APP-UX-043 the shore in soft curves that drift, its corners '
+      'rounded: an outer corner of the water and an inner one (owner, '
+      '2026-12-13, input/shore_sawtooth.png)', (tester) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    // The Park: the pond's top right square (row 3, column 3) has the
+    // Lawn above and the Path beside: an outer corner of the water.
+    final c = parseCase(park);
+    final g = GridGeometry(c.grids.first, _box);
+    final p = g.cell / borderArt;
+    final art = Art.loaded.value;
+    final painter = BorderPainter(c, 0, g, art, BoardGround(c, 0, g, art));
+    final shores = painter.plan.edges
+        .where((e) => e.kind == BorderKind.blend && e.blend == BlendStyle.shore)
+        .toList();
+    expect(shores, isNotEmpty);
+    for (final e in shores) {
+      for (final t in <double?>[null, 0.7, 4.2]) {
+        final d = painter.shoreDepths(e, t);
+        expect(d.every((v) => v >= 3 && v <= 8), isTrue);
+        // No teeth: a pixel at most from the next.
+        for (var i = 1; i < d.length; i++) {
+          expect((d[i] - d[i - 1]).abs(), lessThanOrEqualTo(1));
+        }
+      }
+      // It drifts.
+      expect(painter.shoreDepths(e, 0), isNot(painter.shoreDepths(e, 3)));
+    }
+    // From square to square along one line the bank runs on.
+    final along = shores.where((e) => e.across).toList()
+      ..sort((a, b) => a.cell.compareTo(b.cell));
+    for (var i = 1; i < along.length; i++) {
+      final a = painter.shoreDepths(along[i - 1], null).last;
+      final b = painter.shoreDepths(along[i], null).first;
+      expect((a - b).abs(), lessThanOrEqualTo(1));
+    }
+    bool water(int rgba) =>
+        blue(rgba) > (rgba >> 24 & 0xFF) && blue(rgba) > (rgba >> 16 & 0xFF);
+    final now = await shot(tester, c);
+    // Eight art pixels in from the corner on the diagonal: the bank,
+    // rounded (radius 20), not water.
+    final outer = g.rectOf(2, 2).topRight.translate(-8 * p, 8 * p);
+    expect(water(at(now, outer)), isFalse);
+    // Deep in that square, water.
+    expect(water(at(now, g.rectOf(2, 2).center)), isTrue);
+
+    // An inner corner: the Lawn's square pokes into the pond at the
+    // corner of row 2, column 2; the bank turns round it there.
+    final inner = parseCase('''
+case test-border-shore-corner
+setting park
+area A Lawn
+area B Pond
+grid Park 3 3
+B.. B.. A..
+B.. B.. B..
+B.. B.. B..
+person A Adam m
+person B Bea f
+silent V Viola f
+clue A is in A
+clue B is in B
+solution A=1:1:3 B=1:2:1 V=1:3:2
+''');
+    final g2 = GridGeometry(inner.grids.first, _box);
+    final p2 = g2.cell / borderArt;
+    final shot2 = await shot(tester, inner);
+    // Two art pixels from the corner on the diagonal (the disc's radius is
+    // the bank's depth, 3 or more): the bank; ten in, the water.
+    final turn = g2.rectOf(1, 1).topRight.translate(-2 * p2, 2 * p2);
+    expect(water(at(shot2, turn)), isFalse);
+    final open = g2.rectOf(1, 1).topRight.translate(-12 * p2, 12 * p2);
+    expect(water(at(shot2, open)), isTrue);
   });
 }

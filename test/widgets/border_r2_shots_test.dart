@@ -31,6 +31,8 @@ const Map<String, String> screenshotCases = <String, String>{
   'easy-039': '15_forest',
   'easy-033': '16_camp',
   'easy-134': '17_beach',
+  // The owner's input/shore_sawtooth.png (2026-12-13): the park's pond.
+  'easy-035': '18_pond',
 };
 
 void main() {

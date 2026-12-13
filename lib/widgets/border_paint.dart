@@ -24,6 +24,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 
+import '../data/borders.dart' show AreaClass;
 import '../engine/model.dart';
 import 'art.dart';
 import 'board_ground.dart';
@@ -182,6 +183,10 @@ int foamAt(double? t) {
   return frames[((t / (foamBreath / 4)).floor()) % 4];
 }
 
+/// How long a shore's curves take to drift one scallop along, in seconds
+/// (owner, 2026-12-13: the shore "slightly moving").
+const double shoreDrift = 9;
+
 /// Where a rounded corner lies (see [BorderPainter.corners]): the corner
 /// point (a grid line crossing, by row and column), the strip, whether it is
 /// an inner corner, and the mirror that takes the drawing's orientation to
@@ -333,8 +338,222 @@ class BorderPainter {
       }
     }
     for (final e in plan.edges) {
-      if (e.kind == BorderKind.blend) _blend(canvas, e, t);
+      if (e.kind == BorderKind.blend && e.blend != BlendStyle.shore) {
+        _blend(canvas, e, t);
+      }
     }
+    _shores(canvas, t);
+  }
+
+  /// How deep a shore's bank reaches into the water at [u] art pixels along
+  /// line [line] (across the board when [across]) at [t] seconds: soft
+  /// scalloped curves, 3 to 8 art pixels, the same function on the whole
+  /// line so that the bank runs on from square to square, drifting a little
+  /// (owner, 2026-12-13, input/shore_sawtooth.png: "the water's edge ... is
+  /// a sawtooth: make it rounded and slightly moving"; a random walk of
+  /// one pixel a step until then).
+  double _shoreDepth(bool across, int line, double u, double? t) {
+    final seed = stableHash('${c.id}:shore:$across:$line');
+    final a = (seed & 0xFF) / 255 * 2 * math.pi;
+    final b = (seed >> 8 & 0xFF) / 255 * 2 * math.pi;
+    final drift = t == null ? 0.0 : t * 2 * math.pi / shoreDrift;
+    return 5.5 +
+        1.6 * math.sin(2 * math.pi * u / 26 + a + drift) +
+        0.9 * math.sin(2 * math.pi * u / 41 + b - 0.6 * drift);
+  }
+
+  /// The depths of shore [e], one per art pixel along it.
+  List<int> shoreDepths(EdgeBorder e, double? t) {
+    final x = c.cells[e.cell];
+    final line = e.across ? x.row + 1 : x.col + 1;
+    final from = (e.across ? x.col : x.row) * borderArt;
+    return <int>[
+      for (var i = 0; i < borderArt; i++)
+        _shoreDepth(e.across, line, from + i + 0.5, t).round(),
+    ];
+  }
+
+  /// The side of [e]'s owner square that faces the line.
+  Side _ownerSide(EdgeBorder e) =>
+      e.owner == e.cell ? e.side : Side.values[(e.side.index + 2) % 4];
+
+  /// The shores (R1): on the water, a bank of the land in soft curves and a
+  /// line of foam that breathes; where two shores meet in a corner of the
+  /// water, the bank turns round it: an outer corner of the water (both
+  /// shores in one square) rounded as the low edges' corners ([roundArt]),
+  /// an inner one (the land's corner poking into the water) a quarter disc
+  /// of bank round the land's corner (owner, 2026-12-13: "round the water
+  /// areas' corners properly").
+  void _shores(Canvas canvas, double? t) {
+    final shores = <(int, Side), (EdgeBorder, List<int>)>{};
+    for (final e in plan.edges) {
+      if (e.kind == BorderKind.blend && e.blend == BlendStyle.shore) {
+        shores[(e.owner, _ownerSide(e))] = (e, shoreDepths(e, t));
+      }
+    }
+    if (shores.isEmpty) return;
+    final foam = foamAt(t);
+    final land = Path();
+    final foamPaths = <(Path, Path)>[];
+    // The straight banks.
+    for (final (e, depths) in shores.values) {
+      final bank = _band(e, depths);
+      _mirrored(canvas, e, bank);
+      land.addPath(bank, Offset.zero);
+      foamPaths.add((
+        _band(e, depths, thick: foam),
+        _band(e, depths, shift: foam, thick: 1),
+      ));
+    }
+    // The corners.
+    final r = roundArt * p;
+    for (final MapEntry(key: (cell, side), value: (e, depths))
+        in shores.entries) {
+      if (side != Side.west && side != Side.east) continue;
+      final sq = _rect(cell);
+      for (final across in <Side>[Side.north, Side.south]) {
+        final ix = side == Side.west ? 1.0 : -1.0;
+        final iy = across == Side.north ? 1.0 : -1.0;
+        final corner = Offset(
+          side == Side.west ? sq.left : sq.right,
+          across == Side.north ? sq.top : sq.bottom,
+        );
+        // The depth of the bank down the board at this corner's end.
+        final d1 = depths[across == Side.north ? 0 : borderArt - 1] * p;
+        final other = shores[(cell, across)];
+        if (other != null) {
+          // An outer corner of the water: the bank rounded.
+          final (e2, depths2) = other;
+          final d2 = depths2[side == Side.west ? 0 : borderArt - 1] * p;
+          final box = Rect.fromPoints(
+            corner,
+            corner.translate(ix * (d1 + r), iy * (d2 + r)),
+          );
+          final centre = corner.translate(ix * (d1 + r), iy * (d2 + r));
+          final circle = Path()
+            ..addOval(Rect.fromCircle(center: centre, radius: r));
+          final fillet = Path.combine(
+            PathOperation.difference,
+            Path()..addRect(box),
+            circle,
+          );
+          // Each half (split on the diagonal) in the ground of the bank it
+          // turns from, so no seam runs straight down the corner.
+          final half = Path()
+            ..moveTo(corner.dx, corner.dy)
+            ..lineTo(corner.dx, centre.dy)
+            ..lineTo(centre.dx, centre.dy)
+            ..close();
+          final half2 = Path()
+            ..moveTo(corner.dx, corner.dy)
+            ..lineTo(centre.dx, corner.dy)
+            ..lineTo(centre.dx, centre.dy)
+            ..close();
+          _mirrored(
+            canvas,
+            e,
+            Path.combine(PathOperation.intersect, fillet, half),
+          );
+          _mirrored(
+            canvas,
+            e2,
+            Path.combine(PathOperation.intersect, fillet, half2),
+          );
+          land.addPath(fillet, Offset.zero);
+          foamPaths.add(
+            _ring(centre, r - foam * p, r, box, r - (foam + 1) * p),
+          );
+          continue;
+        }
+        // An inner corner: the square diagonal to the land's corner is
+        // water, its two neighbours along the corner have their shores
+        // facing the land square at the corner.
+        final dx = side == Side.west ? Side.west : Side.east;
+        final beside = c.neighbor(cell, across);
+        if (beside < 0) continue;
+        // [cell] and [across2] are water beside the land square [landSq]
+        // (west or east of [cell]), whose corner pokes in at [corner]; the
+        // square [beside] (beside [cell] across the corner, diagonal to
+        // the land) gets the quarter disc. It must be water.
+        final across2 = c.neighbor(beside, dx);
+        final landSq = c.neighbor(cell, dx);
+        if (across2 < 0 || landSq < 0) continue;
+        final opposite = Side.values[(across.index + 2) % 4];
+        final third = shores[(across2, opposite)];
+        if (third == null) continue;
+        if (plan.classes[c.cells[beside].area] != AreaClass.water) continue;
+        final (_, depths3) = third;
+        final d3 = depths3[side == Side.west ? borderArt - 1 : 0] * p;
+        final rad = (d1 + d3) / 2;
+        final box = _rect(beside);
+        final disc = Path.combine(
+          PathOperation.intersect,
+          Path()..addOval(Rect.fromCircle(center: corner, radius: rad)),
+          Path()..addRect(box),
+        );
+        _pointMirrored(canvas, corner, landSq, disc);
+        land.addPath(disc, Offset.zero);
+        foamPaths.add(
+          _ring(corner, rad, rad + foam * p, box, rad + (foam + 1) * p),
+        );
+      }
+    }
+    // The foam, on the water only: never over a bank.
+    canvas
+      ..save()
+      ..clipPath(
+        Path.combine(
+          PathOperation.difference,
+          Path()..addRect(g.rectOf(0, 0).inflate(1e5)),
+          land,
+        ),
+      );
+    for (final (thick, faint) in foamPaths) {
+      canvas
+        ..drawPath(thick, Paint()..color = const Color(0xD9FFFFFF))
+        ..drawPath(faint, Paint()..color = const Color(0x66FFFFFF));
+    }
+    canvas.restore();
+  }
+
+  /// The floor of square [giver] mirrored through the point [corner] (the
+  /// land diagonal to the square being drawn), into [clip].
+  void _pointMirrored(Canvas canvas, Offset corner, int giver, Path clip) {
+    canvas
+      ..save()
+      ..clipPath(clip)
+      ..translate(2 * corner.dx, 2 * corner.dy)
+      ..scale(-1, -1);
+    ground.floorOfSquare(canvas, giver);
+    if (plan.shaded.contains(c.cells[giver].area)) {
+      canvas.drawPaint(
+        Paint()
+          ..blendMode = BlendMode.multiply
+          ..color = shadeApartColour,
+      );
+    }
+    canvas.restore();
+  }
+
+  /// The foam round a corner: the ring between radii [a] and [b] round
+  /// [centre], and the faint one out to [c] past it (or in, when [c] is
+  /// less than [a]), inside [box].
+  (Path, Path) _ring(Offset centre, double a, double b, Rect box, double c) {
+    Path ring(double r1, double r2) {
+      final lo = math.max(0.0, math.min(r1, r2));
+      final hi = math.max(r1, r2);
+      return Path.combine(
+        PathOperation.intersect,
+        Path.combine(
+          PathOperation.difference,
+          Path()..addOval(Rect.fromCircle(center: centre, radius: hi)),
+          Path()..addOval(Rect.fromCircle(center: centre, radius: lo)),
+        ),
+        Path()..addRect(box),
+      );
+    }
+
+    return (ring(a, b), c < a ? ring(c, a) : ring(b, c));
   }
 
   /// The depths of a ragged edge, one per art pixel along it: a random walk
@@ -430,19 +649,8 @@ class BorderPainter {
       case BlendStyle.fringe:
         _mirrored(canvas, e, _band(e, _depths(e, 1, 7, gaps: true)));
       case BlendStyle.shore:
-        final depths = _depths(e, 3, 8);
-        final bank = _band(e, depths);
-        _mirrored(canvas, e, bank);
-        final foam = foamAt(t);
-        canvas
-          ..drawPath(
-            _band(e, depths, thick: foam),
-            Paint()..color = const Color(0xD9FFFFFF),
-          )
-          ..drawPath(
-            _band(e, depths, shift: foam, thick: 1),
-            Paint()..color = const Color(0x66FFFFFF),
-          );
+        // Drawn with the others by [_shores].
+        break;
       case BlendStyle.bank:
         final depths = _depths(e, 2, 6);
         _mirrored(canvas, e, _band(e, depths));
