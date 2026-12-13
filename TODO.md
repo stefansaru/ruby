@@ -2203,3 +2203,8 @@ in docs/History.md). Every item named here says what is left.
     entry, the finished entries of 2026-12-12 moved to DONE.md section 19; all five gates
     green. docs/process/DoneLog.md; coverage in docs/testing/Coverage.md 3a. Dead code found
     for stage 5 is listed there.
+  - [x] **Done 2026-12-13, night (worktree agent, branch
+    `worktree-agent-ae7cef9f22a45cc30`, not merged), stage 5:** the architecture review
+    (docs/process/ArchitectureReview_2026-12-13.md), the dead code removed, the saved data and
+    assets made defensive with tests, the art loaded sixteen at a time, six unreachable
+    drawings and `cupertino_icons` dropped; the proposals not done are items 345 to 355.
