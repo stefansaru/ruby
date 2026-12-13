@@ -2436,3 +2436,10 @@ in docs/History.md). Every item named here says what is left.
     împărțea zona cu exact N ..." and pl "postać męska / postać żeńska" applied (both agreed);
     es "exactamente 1 más" left (ChatGPT rejects "ocupante" for an object, Gemini wants "1
     ocupante más"). `test/lang/midday_rewordings_test.dart`.
+- Owner 2026-12-13 (a Romanian speaker), the Romanian count-in-area sentence (Cats): "Era în
+  aceeași zonă cu încă …": one "Era în aceeași zonă cu încă o pisică." / "… cu încă un motan.";
+  several "… cu încă 2 pisici." / "… cu încă 2 motani."; none "Nu mai era nicio altă pisică în
+  zona ei." / "Nu mai era niciun alt motan în zona sa."; "motan/motani" only when every cat
+  counted is a male, otherwise "pisică/pisici" (owner: "please state accurately if all are males,
+  use motani/motan, otherwise pisici/pisica"). Replaces "Își împărțea zona cu exact N" and
+  "pisică femelă".
