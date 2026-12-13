@@ -17,6 +17,9 @@ library;
 ///   (row - length + 1, col), its end on the area's bottom wall.
 /// - [cut]: the name does not hold there whole and is cut with an
 ///   ellipsis (no spot of the rule holds it).
+/// - [right]: at the area's right-hand corner: a flat tab ends at the right
+///   of its last square, a vertical one runs down (or up) the right of its
+///   column (rule 6).
 class TabPlace {
   const TabPlace(
     this.row,
@@ -25,6 +28,7 @@ class TabPlace {
     this.vertical = false,
     this.low = false,
     this.cut = false,
+    this.right = false,
   });
 
   final int row;
@@ -33,6 +37,7 @@ class TabPlace {
   final bool vertical;
   final bool low;
   final bool cut;
+  final bool right;
 
   /// The squares under the tab, as (row, column).
   List<(int, int)> get squares => <(int, int)>[
@@ -48,16 +53,17 @@ class TabPlace {
       other.length == length &&
       other.vertical == vertical &&
       other.low == low &&
-      other.cut == cut;
+      other.cut == cut &&
+      other.right == right;
 
   @override
-  int get hashCode => Object.hash(row, col, length, vertical, low, cut);
+  int get hashCode => Object.hash(row, col, length, vertical, low, cut, right);
 
   @override
   String toString() =>
       'TabPlace($row, $col, $length'
       '${vertical ? ', vertical' : ''}${low ? ', low' : ''}'
-      '${cut ? ', cut' : ''})';
+      '${cut ? ', cut' : ''}${right ? ', right' : ''})';
 }
 
 /// Where the name of one area goes (owner, 2026-12-09, N5 and N6, and the
@@ -95,7 +101,18 @@ class TabPlace {
 ///    the wall over the hanging "Shop", "We should avoid having adjacent
 ///    labels, even in the solution"); else it stays. A tab of rule 2
 ///    likewise goes up to the top-left square, and stands on its bottom
-///    wall only where no other name hangs from it. A vertical tab stays.
+///    wall only where no other name hangs from it.
+/// 6. **A tab that would still cover a head moves to a free corner of its
+///    area** (owner, 2026-12-13: "an area tab that would cover a head moves
+///    to a free corner of its area"; the audit of the walls build r4 found
+///    "Reading Nook", "Playground", "Platform 1" and "Platform 2" over a
+///    head, vertical tabs and a flat one with no bottom wall free): flat at
+///    the top left, the bottom left, the top right, the bottom right, then
+///    down (or up) a column at each of the four corners, the first whose
+///    squares nobody stands on and beside no other area's name (standing
+///    on a bottom wall no other name hangs from; hanging at a right-hand
+///    corner with no other name hanging just past it). With no corner free
+///    it stays.
 ///
 /// [mine] says whether the square at row `r`, column `k` (from 0) is the
 /// area's (false off the grid); [bare] whether it holds no object (asked
@@ -115,6 +132,177 @@ class TabPlace {
 /// any empty run, then one over objects, wherever in the area it was
 /// (docs/History.md).
 TabPlace? tabPlace({
+  required int rows,
+  required int cols,
+  required bool Function(int r, int k) mine,
+  required bool Function(int r, int k) bare,
+  required bool Function(int squares) fits,
+  bool Function(int squares)? fitsFull,
+  bool Function(int r, int k)? taken,
+  bool Function(int r, int k)? hung,
+}) {
+  final first = _firstPlace(
+    rows: rows,
+    cols: cols,
+    mine: mine,
+    bare: bare,
+    fits: fits,
+    fitsFull: fitsFull,
+    taken: taken,
+    hung: hung,
+  );
+  if (first == null || taken == null) return first;
+  bool clear(TabPlace p) => !p.squares.any(((int, int) s) => taken(s.$1, s.$2));
+  if (clear(first)) return first;
+  // Rule 6: a free corner.
+  // Never beside another area's name (TODO 297): standing on a wall
+  // another name hangs from, or hanging at a right-hand corner with the
+  // next square along the first of another area, whose name hangs there.
+  bool alone(TabPlace p) {
+    if (hung == null) return true;
+    if (p.low && !p.vertical) {
+      return !p.squares.any(((int, int) s) => hung(s.$1 + 1, s.$2));
+    }
+    if (!p.right || p.low) return true;
+    return p.vertical
+        ? !hung(p.row, p.col + 1)
+        : !hung(p.row, p.col + p.length);
+  }
+
+  for (final p in _corners(rows, cols, mine, fits)) {
+    if (clear(p) && alone(p)) return p;
+  }
+  return first;
+}
+
+/// The places at the four corners of the area that hold its name (set
+/// narrower if need be, never cut), in the order of rule 6.
+List<TabPlace> _corners(
+  int rows,
+  int cols,
+  bool Function(int r, int k) mine,
+  bool Function(int squares) fits,
+) {
+  int? least(int most) {
+    for (var i = 1; i <= most; i++) {
+      if (fits(i)) return i;
+    }
+    return null;
+  }
+
+  // The area's top row and its bottom-wall row (the lowest square with
+  // the area's wall below it), and their first and last squares.
+  int? top;
+  for (var r = 0; r < rows && top == null; r++) {
+    for (var k = 0; k < cols; k++) {
+      if (mine(r, k)) {
+        top = r;
+        break;
+      }
+    }
+  }
+  if (top == null) return const <TabPlace>[];
+  int? low;
+  for (var r = rows - 1; r >= 0 && low == null; r--) {
+    for (var k = 0; k < cols; k++) {
+      if (mine(r, k) && !mine(r + 1, k)) {
+        low = r;
+        break;
+      }
+    }
+  }
+  int firstIn(int r, bool Function(int k) ok) {
+    for (var k = 0; k < cols; k++) {
+      if (ok(k)) return k;
+    }
+    return -1;
+  }
+
+  int lastIn(int r, bool Function(int k) ok) {
+    for (var k = cols - 1; k >= 0; k--) {
+      if (ok(k)) return k;
+    }
+    return -1;
+  }
+
+  final out = <TabPlace>[];
+  final t = top;
+  final topLeft = firstIn(t, (k) => mine(t, k));
+  final topRight = lastIn(t, (k) => mine(t, k));
+  // Flat: hanging at the top left and the top right, standing at the
+  // bottom left and the bottom right.
+  var n = 0;
+  while (mine(t, topLeft + n)) {
+    n++;
+  }
+  var len = least(n);
+  if (len != null) out.add(TabPlace(t, topLeft, len));
+  int? lowLeft;
+  int? lowRight;
+  if (low != null) {
+    final b = low;
+    bool walled(int k) => mine(b, k) && !mine(b + 1, k);
+    lowLeft = firstIn(b, walled);
+    lowRight = lastIn(b, walled);
+    n = 0;
+    while (walled(lowLeft + n)) {
+      n++;
+    }
+    len = least(n);
+    if (len != null) out.add(TabPlace(b, lowLeft, len, low: true));
+  }
+  n = 0;
+  while (mine(t, topRight - n)) {
+    n++;
+  }
+  len = least(n);
+  if (len != null) {
+    out.add(TabPlace(t, topRight - len + 1, len, right: true));
+  }
+  if (low != null) {
+    final b = low;
+    bool walled(int k) => mine(b, k) && !mine(b + 1, k);
+    n = 0;
+    while (walled(lowRight! - n)) {
+      n++;
+    }
+    len = least(n);
+    if (len != null) {
+      out.add(TabPlace(b, lowRight - len + 1, len, low: true, right: true));
+    }
+  }
+  // Down a column from the top corners, up one from the bottom corners.
+  for (final (k, right) in <(int, bool)>[(topLeft, false), (topRight, true)]) {
+    n = 0;
+    while (mine(t + n, k)) {
+      n++;
+    }
+    len = least(n);
+    if (len != null) {
+      out.add(TabPlace(t, k, len, vertical: true, right: right));
+    }
+  }
+  if (low != null) {
+    final b = low;
+    for (final (k, right) in <(int, bool)>[
+      (lowLeft!, false),
+      (lowRight!, true),
+    ]) {
+      n = 0;
+      while (mine(b - n, k)) {
+        n++;
+      }
+      len = least(n);
+      if (len != null) {
+        out.add(TabPlace(b, k, len, vertical: true, low: true, right: right));
+      }
+    }
+  }
+  return out;
+}
+
+/// Rules 1 to 5 of [tabPlace].
+TabPlace? _firstPlace({
   required int rows,
   required int cols,
   required bool Function(int r, int k) mine,

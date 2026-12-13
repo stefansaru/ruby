@@ -169,6 +169,9 @@ class Names {
             'Clock Square' => 'Square',
             'Paint Room' => 'Art Room',
             'Toy Bench' => 'Toy Workshop',
+            // The gameplay audit C-11 (owner, 2026-12-12): "in the Parcels
+            // Office".
+            'Parcels' => 'Parcels Office',
             _ => key,
           };
         case 'kind':

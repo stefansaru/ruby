@@ -2480,3 +2480,15 @@ while the statements said "a hatch" when the board had two. The owner, 2026-12-1
 than one hatches". Since then they ask `onlyOne` as the statements do, in every language.
 Until then too the Spanish hint said "tiene la **silla**" always (ChatGPT and Gemini,
 2026-12-06).
+
+## The wall shadows, the split caps and the tabs over heads (until 2026-12-13)
+
+From 2026-12-10 every square under a roof had a shadow strip, 7% of a square, along its top under
+a wall and along its left beside one (APP-UX-037, item 4), and every drawn wall face and lip cast
+two pixels of shadow on the floor below it. Beside the drawn walls of docs/Borders.md the strips
+read as a second wall; the owner ruled on 2026-12-13 "Walls cast NO shadows at all". Until the same
+day a room's wall down the board stood 7 px inside the room against the outdoors and a wall between
+two buildings was split 4 + 4 px in their two materials ("the walls are somehow doubled"); a tab of
+an area's name that hung over a head moved only to the area's bottom wall, else stayed, drawn faint
+(2104 of them over the solved packs); the corner bench showed its own `_nw1` and `_ne1`, mirrors of
+its downward drawings. docs/Borders.md 13.

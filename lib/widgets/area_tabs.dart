@@ -152,8 +152,10 @@ TextPainter tabName(
 /// does not fit across, and cut with an ellipsis only when it fits neither
 /// way. A flat tab over a square where someone stands
 /// in [pos] (a square index per person, -1 for nobody) moves to the area's
-/// bottom wall when the name fits there and nobody stands under it (R45).
-/// An area on another grid has none here.
+/// bottom wall when the name fits there and nobody stands under it (R45);
+/// one that would still cover a head moves to a free corner of its area
+/// (rule 6 of [tabPlace], owner 2026-12-13). An area on another grid has
+/// none here.
 ///
 /// From 2026-12-07 to 2026-12-09 the first run of the area's squares that
 /// held the whole name came first, empty squares before objects, anywhere
@@ -281,13 +283,20 @@ List<AreaTab> areaTabs(
     final end = open ? slant : (squares * cell - width).clamp(0.0, slant);
     final Offset at;
     if (place.vertical) {
-      // The top left of the tab down the left of the column; standing on
-      // the bottom wall, its end there.
+      // The top left of the tab down the left of the column (the right at a
+      // right-hand corner, rule 6); standing on the bottom wall, its end
+      // there.
+      final x = place.right ? square.right - height : square.left;
       at = place.low
-          ? Offset(square.left, square.bottom - width - end)
-          : square.topLeft;
+          ? Offset(x, square.bottom - width - end)
+          : Offset(x, square.top);
     } else {
-      at = place.low ? square.bottomLeft : square.topLeft;
+      // At a right-hand corner (rule 6) the tab ends at the right of its
+      // last square.
+      final x = place.right
+          ? square.left + squares * cell - width - end
+          : square.left;
+      at = place.low ? Offset(x, square.bottom) : Offset(x, square.top);
     }
     tabs.add(
       AreaTab(

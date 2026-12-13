@@ -94,35 +94,16 @@ void main() {
     );
   });
 
-  test('APP-UX-037 a shadow lies along the top of an indoor square under a '
-      'wall and along the left of one right of a wall, and on no square '
-      'outdoors', () {
+  test('APP-UX-037 the squares under a roof are the rooms indoors and half '
+      'open; none in the Garden (no wall casts a shadow on them, owner, '
+      '2026-12-13)', () {
     final c = board();
     final light = GridLight.of(c);
-    for (final (i, side) in light.shadows) {
-      expect(light.indoor, contains(i));
-      expect(c.isWall(i, side), isTrue);
-      expect(side, isIn(<Side>[Side.north, Side.west]));
-    }
-    // The Kitchen's top row: under the outline, so a shadow on each; its
-    // first square right of the outline too.
-    expect(light.shadows, contains((at(c, 1, 1), Side.north)));
-    expect(light.shadows, contains((at(c, 1, 1), Side.west)));
-    expect(light.shadows, contains((at(c, 1, 3), Side.north)));
-    // The Kitchen's right wall is the Garden's left: no shadow on the
-    // Kitchen's side, none on the Garden's (outdoors).
-    expect(light.shadows, isNot(contains((at(c, 1, 3), Side.west))));
-    expect(light.shadows, isNot(contains((at(c, 1, 4), Side.west))));
-    // The Hall under the Kitchen: a shadow under the wall between them.
-    expect(light.shadows, contains((at(c, 3, 1), Side.north)));
-    // Inside a room no shadow.
-    expect(light.shadows, isNot(contains((at(c, 2, 2), Side.north))));
-    expect(light.shadows, isNot(contains((at(c, 2, 2), Side.west))));
-    // Nothing on the Garden.
+    expect(light.indoor, contains(at(c, 1, 1)));
+    expect(light.indoor, contains(at(c, 3, 1)));
     for (final x in c.cells) {
       if (c.areas[x.area].name != 'Garden') continue;
       expect(light.indoor, isNot(contains(x.index)));
-      expect(light.shadows.where((s) => s.$1 == x.index), isEmpty);
     }
   });
 
@@ -273,11 +254,12 @@ void main() {
     // the light): one clipPath before every disc.
     final clips = calls.where((call) => call.$1 == #clipPath).length;
     expect(clips, greaterThanOrEqualTo(expected + light.lights.length));
-    // A shadow strip on every shadow of the first grid.
+    // No wall casts a shadow (owner, 2026-12-13: "Walls cast NO shadows at
+    // all"): no shaded strip anywhere.
     final strips = calls.where(
       (call) => call.$1 == #drawRect && (call.$2[1] as Paint).shader != null,
     );
-    expect(strips, hasLength(light.shadows.length));
+    expect(strips, isEmpty);
   });
 
   testWidgets('APP-UX-037 a grid with no room indoors is drawn as before: no '

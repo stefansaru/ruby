@@ -42,7 +42,10 @@ void main() {
       'squeezed on the top row only when neither holds it', () {
     // "Living Room" over a wide room: two squares unsqueezed, not one
     // squeezed (cases 3, 4, 7, 9).
-    expect(placeOn(<String>['####', '####'], 1, full: 2), const TabPlace(0, 0, 2));
+    expect(
+      placeOn(<String>['####', '####'], 1, full: 2),
+      const TabPlace(0, 0, 2),
+    );
     // The Cats book's case 8: the Living Room's top row is its one square
     // at column 6 (rows 2 and 3), its lower part three wide: "should go on
     // bottom", the bottom wall's left, two squares at full width.
@@ -53,7 +56,10 @@ void main() {
     const orchard = <String>['..o', '.##', '###'];
     expect(placeOn(orchard, 1, full: 2), const TabPlace(2, 0, 2, low: true));
     // No row holds it whole: squeezed on the top row, as before.
-    expect(placeOn(<String>['..#', '..#'], 1, full: 2), const TabPlace(0, 2, 1));
+    expect(
+      placeOn(<String>['..#', '..#'], 1, full: 2),
+      const TabPlace(0, 2, 1),
+    );
     // The bottom wall taken by somebody, or by another name hanging under
     // it: squeezed on the top row.
     expect(
@@ -122,7 +128,8 @@ void main() {
   });
 
   test('APP-UX-008 R45: a flat name over a head goes to the bottom wall, at '
-      'its left, when nobody stands there; else it stays', () {
+      'its left, when nobody stands there; else to a free corner (rule 6, '
+      'owner 2026-12-13)', () {
     expect(
       placeOn(<String>['@#', '##'], 1),
       const TabPlace(1, 0, 1, low: true),
@@ -132,10 +139,16 @@ void main() {
       placeOn(<String>['@##', '.##'], 2),
       const TabPlace(1, 1, 2, low: true),
     );
-    // Someone there too: it stays.
-    expect(placeOn(<String>['@#', '@#'], 1), const TabPlace(0, 0, 1));
-    // One row: the bottom is the top.
-    expect(placeOn(<String>['@##'], 1), const TabPlace(0, 0, 1));
+    // Someone there too: the top right (rule 6); it stayed until
+    // 2026-12-13.
+    expect(
+      placeOn(<String>['@#', '@#'], 1),
+      const TabPlace(0, 1, 1, right: true),
+    );
+    // One row: the bottom is the top; the top right.
+    expect(placeOn(<String>['@##'], 1), const TabPlace(0, 2, 1, right: true));
+    // Every corner taken: it stays.
+    expect(placeOn(<String>['@@'], 1), const TabPlace(0, 0, 1));
     // One wide, an object on top, someone on the bottom: up to the top.
     expect(placeOn(<String>['o', '@'], 1), const TabPlace(0, 0, 1));
   });
@@ -148,7 +161,12 @@ void main() {
       // The Street over the Shop (case 35 of the English detective book): the
       // find on the Street's top left, the Shop's name hanging under the wall
       // the Street's would stand on.
-      expect(placeOn(<String>['@#', '##', '^.'], 1), const TabPlace(0, 0, 1));
+      // It stayed until 2026-12-13; now the top right, a free corner (rule
+      // 6).
+      expect(
+        placeOn(<String>['@#', '##', '^.'], 1),
+        const TabPlace(0, 1, 1, right: true),
+      );
       // The wall under the bottom row's first square is free: it stands
       // there; wanting two squares it would reach over the other name, so it
       // stays.
@@ -158,7 +176,7 @@ void main() {
       );
       expect(
         placeOn(<String>['@##', '.##', '..^'], 2),
-        const TabPlace(0, 0, 2),
+        const TabPlace(0, 1, 2, right: true),
       );
       // Rule 2, one square wide with an object on top: it hangs over the
       // object instead of standing over the other name.

@@ -376,6 +376,28 @@ solution A=1:1:1 B=1:2:2 V=1:3:4
     expect(at(now, deep), at(old, deep));
   });
 
+  testWidgets('APP-UX-043 the toothed land edge comes up to nothing where it '
+      'meets the water, running into the shore (owner, 2026-12-13, '
+      'easy-111: "Please check water connections at the corners")', (
+    tester,
+  ) async {
+    await tester.runAsync(Art.load);
+    addTearDown(() => Art.loaded.value = null);
+    final c = parseCase(park);
+    final g = GridGeometry(c.grids.first, _box);
+    final p = g.cell / borderArt;
+    final now = await shot(tester, c);
+    // Green over red: the grass; red over green: the path.
+    int green(int rgba) => (rgba >> 16 & 0xFF) - (rgba >> 24 & 0xFF);
+    // The lawn's grass spills over the path (column 4) down the line; at
+    // the bottom of row 2 that line meets the pond: there the band is gone.
+    final r = g.rectOf(1, 3);
+    final mid = Offset(r.left + 2.5 * p, r.center.dy);
+    expect(green(at(now, mid)), greaterThan(0), reason: 'the band mid-way');
+    final end = Offset(r.left + 2.5 * p, r.bottom - 2.5 * p);
+    expect(green(at(now, end)), lessThan(0), reason: 'no band at the water');
+  });
+
   test("APP-UX-043 the walls' heights and the doors (owner, 2026-12-13): "
       'inner 30% of a square, outer 45%; a door kind for every material, a '
       'door as wide as its opening, a window narrower', () {

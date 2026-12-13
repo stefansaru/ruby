@@ -3707,3 +3707,22 @@ drawn in its wall as main ruled, B-12 B; packs made again).
 - The z-order (owner, input/zorder_bottom.png): the lip on the board's bottom edge in front of its
   row's objects, its windows open on the room; THE order in docs/Borders.md 12; the audit of every
   place (output/scratch/more80/audit); the side walls' mockup A/B (output/scratch/more80/side_walls.png).
+
+## The final walls round (round 7), 2026-12-13, worktree agent
+
+- Main's merge of `bravo-borders` through the gates: one failure, the words test's witness lacked
+  English's "Parcels Office" (a comparison on the Parcels in the merged pack).
+- One wall per boundary: a wall down the board one cap, one material, centred on its line (inside
+  only on the board's edge and against a car); no party-wall strip in a face. No wall shadows at
+  all (APP-UX-037 item 4 and the faces' and lips' foot shadows). Corners closed: a wall down the
+  board lengthened to the walls across it meets (`sideSpan`). The bottom wall on the edge whole,
+  its windows opaque panes. Side walls A kept and tested. docs/Borders.md 13.
+- Tabs, rule 6 of APP-UX-008: off the heads to a free corner, never beside another name; 2104 over
+  a head of the solved packs before, 265 after.
+- Water corners: straight banks and foam stop at an outer corner's curve, which meets each bank at
+  its depth; toothed land edges taper to nothing at the water (easy-111).
+- The corner bench opening upwards: its downward drawing turned a quarter (`turnedFromSouth`).
+- Tests: `zorder_test` (the layers pair by pair, critters under heads), `tab_corner_test`,
+  `corner_turn_test`, `border_paint_test` (the taper), `grid_light_test`. Pictures
+  output/scratch/more82/ (before/after, easy-111 living, four contact sheets of every place). APK:
+  output/apk/main_final_candidate.apk.

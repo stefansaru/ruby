@@ -86,10 +86,12 @@ const String solidAcrossMaterial = 'stone';
 const double faceAlpha = 0.62;
 const double innerFaceAlpha = 0.5;
 
-/// The shadow at the foot of a wall's face, on the floor of its room, two
-/// art pixels: where the wall meets the floor, so that the wall reads
-/// without a dark line round it.
-const Color footShadow = Color(0x2E000000);
+/// What a window in the wall on the board's bottom edge shows: a pane of
+/// glass, opaque, so that the wall in front stays whole (owner, 2026-12-13,
+/// on output/scratch/more80/side_walls.png: the car's wheels showed through
+/// holes in the bottom wall; "the wall simply covers the objects' lowest
+/// strip").
+const Color edgePane = Color(0xFFBCD2DA);
 
 /// A door's opening across a square, in art pixels from its left (or top):
 /// as wide as the opening (owner, 2026-12-13, "doors as wide as their
@@ -418,76 +420,107 @@ class BorderPainter {
     final foam = foamAt(t);
     final land = Path();
     final foamPaths = <(Path, Path)>[];
-    // The straight banks.
-    for (final (e, depths) in shores.values) {
-      final bank = _band(e, depths);
-      _mirrored(canvas, e, bank);
-      land.addPath(bank, Offset.zero);
-      foamPaths.add((
-        _band(e, depths, thick: foam),
-        _band(e, depths, shift: foam, thick: 1),
-      ));
-    }
-    // The corners.
     final r = roundArt * p;
+    // The outer corners of the water first (both shores in one square):
+    // where each turns, the straight banks and their foam stop and the
+    // rounded bank alone is drawn, so no straight foam or bank pokes into
+    // the curve (owner, 2026-12-13, easy-111: "Please check water
+    // connections at the corners": the foam broke into stray white pixels
+    // where the drifting bank ran past the curve).
+    final outer = <(EdgeBorder, EdgeBorder, Offset, Offset, double)>[];
+    final boxes = Path();
     for (final MapEntry(key: (cell, side), value: (e, depths))
         in shores.entries) {
       if (side != Side.west && side != Side.east) continue;
       final sq = _rect(cell);
       for (final across in <Side>[Side.north, Side.south]) {
+        final other = shores[(cell, across)];
+        if (other == null) continue;
+        final (e2, depths2) = other;
         final ix = side == Side.west ? 1.0 : -1.0;
         final iy = across == Side.north ? 1.0 : -1.0;
         final corner = Offset(
           side == Side.west ? sq.left : sq.right,
           across == Side.north ? sq.top : sq.bottom,
         );
+        // Each bank's depth where the curve leaves it (the curve's box
+        // edge), found in two steps from the depths at the corner.
+        int at(int from, double away) {
+          final i = (away / p).round().clamp(0, borderArt - 1);
+          return from == 0 ? i : borderArt - 1 - i;
+        }
+
+        final end1 = across == Side.north ? 0 : borderArt - 1;
+        final end2 = side == Side.west ? 0 : borderArt - 1;
+        var d1 = depths[end1] * p;
+        var d2 = depths2[end2] * p;
+        for (var step = 0; step < 2; step++) {
+          final n1 = depths[at(end1, d2 + r)] * p;
+          final n2 = depths2[at(end2, d1 + r)] * p;
+          d1 = n1;
+          d2 = n2;
+        }
+        final centre = corner.translate(ix * (d1 + r), iy * (d2 + r));
+        outer.add((e, e2, corner, centre, r));
+        boxes.addRect(Rect.fromPoints(corner, centre));
+      }
+    }
+    Path outside(Path path) =>
+        Path.combine(PathOperation.difference, path, boxes);
+    // The straight banks.
+    for (final (e, depths) in shores.values) {
+      final bank = outside(_band(e, depths));
+      _mirrored(canvas, e, bank);
+      land.addPath(bank, Offset.zero);
+      foamPaths.add((
+        outside(_band(e, depths, thick: foam)),
+        outside(_band(e, depths, shift: foam, thick: 1)),
+      ));
+    }
+    // The outer corners: the bank rounded.
+    for (final (e, e2, corner, centre, r) in outer) {
+      final box = Rect.fromPoints(corner, centre);
+      final circle = Path()
+        ..addOval(Rect.fromCircle(center: centre, radius: r));
+      final fillet = Path.combine(
+        PathOperation.difference,
+        Path()..addRect(box),
+        circle,
+      );
+      // Each half (split on the diagonal) in the ground of the bank it
+      // turns from, so no seam runs straight down the corner.
+      final half = Path()
+        ..moveTo(corner.dx, corner.dy)
+        ..lineTo(corner.dx, centre.dy)
+        ..lineTo(centre.dx, centre.dy)
+        ..close();
+      final half2 = Path()
+        ..moveTo(corner.dx, corner.dy)
+        ..lineTo(centre.dx, corner.dy)
+        ..lineTo(centre.dx, centre.dy)
+        ..close();
+      _mirrored(canvas, e, Path.combine(PathOperation.intersect, fillet, half));
+      _mirrored(
+        canvas,
+        e2,
+        Path.combine(PathOperation.intersect, fillet, half2),
+      );
+      land.addPath(fillet, Offset.zero);
+      foamPaths.add(_ring(centre, r - foam * p, r, box, r - (foam + 1) * p));
+    }
+    // The inner corners.
+    for (final MapEntry(key: (cell, side), value: (_, depths))
+        in shores.entries) {
+      if (side != Side.west && side != Side.east) continue;
+      final sq = _rect(cell);
+      for (final across in <Side>[Side.north, Side.south]) {
+        if (shores[(cell, across)] != null) continue;
+        final corner = Offset(
+          side == Side.west ? sq.left : sq.right,
+          across == Side.north ? sq.top : sq.bottom,
+        );
         // The depth of the bank down the board at this corner's end.
         final d1 = depths[across == Side.north ? 0 : borderArt - 1] * p;
-        final other = shores[(cell, across)];
-        if (other != null) {
-          // An outer corner of the water: the bank rounded.
-          final (e2, depths2) = other;
-          final d2 = depths2[side == Side.west ? 0 : borderArt - 1] * p;
-          final box = Rect.fromPoints(
-            corner,
-            corner.translate(ix * (d1 + r), iy * (d2 + r)),
-          );
-          final centre = corner.translate(ix * (d1 + r), iy * (d2 + r));
-          final circle = Path()
-            ..addOval(Rect.fromCircle(center: centre, radius: r));
-          final fillet = Path.combine(
-            PathOperation.difference,
-            Path()..addRect(box),
-            circle,
-          );
-          // Each half (split on the diagonal) in the ground of the bank it
-          // turns from, so no seam runs straight down the corner.
-          final half = Path()
-            ..moveTo(corner.dx, corner.dy)
-            ..lineTo(corner.dx, centre.dy)
-            ..lineTo(centre.dx, centre.dy)
-            ..close();
-          final half2 = Path()
-            ..moveTo(corner.dx, corner.dy)
-            ..lineTo(centre.dx, corner.dy)
-            ..lineTo(centre.dx, centre.dy)
-            ..close();
-          _mirrored(
-            canvas,
-            e,
-            Path.combine(PathOperation.intersect, fillet, half),
-          );
-          _mirrored(
-            canvas,
-            e2,
-            Path.combine(PathOperation.intersect, fillet, half2),
-          );
-          land.addPath(fillet, Offset.zero);
-          foamPaths.add(
-            _ring(centre, r - foam * p, r, box, r - (foam + 1) * p),
-          );
-          continue;
-        }
         // An inner corner: the square diagonal to the land's corner is
         // water, its two neighbours along the corner have their shores
         // facing the land square at the corner.
@@ -595,6 +628,50 @@ class BorderPainter {
     ];
   }
 
+  /// How many art pixels a toothed land edge takes to come up to nothing
+  /// at an end on the water ([_tapered]).
+  static const int taperArt = 12;
+
+  /// [depths] of the toothed edge [e], brought down to nothing over
+  /// [taperArt] art pixels at an end where a square of water meets it, so
+  /// that the land's edge runs into the shore's curve at the corner
+  /// (owner, 2026-12-13, easy-111: "the toothed land edge doesn't meet it";
+  /// until then it ended square at the column line beside the water).
+  List<int> _tapered(EdgeBorder e, List<int> depths) {
+    final x = c.cells[e.cell];
+    final grid = c.grids[gridIndex];
+    bool wet(int row, int col) {
+      for (final (r, k) in <(int, int)>[
+        (row - 1, col - 1),
+        (row - 1, col),
+        (row, col - 1),
+        (row, col),
+      ]) {
+        if (r < 0 || k < 0 || r >= grid.rows || k >= grid.cols) continue;
+        final i = grid.cellAt[r][k];
+        if (i >= 0 && plan.classes[c.cells[i].area] == AreaClass.water) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    final (startWet, endWet) = e.across
+        ? (wet(x.row + 1, x.col), wet(x.row + 1, x.col + 1))
+        : (wet(x.row, x.col + 1), wet(x.row + 1, x.col + 1));
+    if (!startWet && !endWet) return depths;
+    return <int>[
+      for (var i = 0; i < depths.length; i++)
+        math.min(
+          depths[i],
+          math.min(
+            startWet ? i * 8 ~/ taperArt : 1 << 20,
+            endWet ? (depths.length - 1 - i) * 8 ~/ taperArt : 1 << 20,
+          ),
+        ),
+    ];
+  }
+
   /// The line of edge [e] in board pixels: (start, the line's coordinate
   /// across, whether the owner lies past it, i.e. below or to the right).
   (Offset, bool) _line(EdgeBorder e) {
@@ -675,7 +752,7 @@ class BorderPainter {
         // "the Lawn/Path and Path/Playground edges look weird: use the old
         // sawtooth edge (as the pond had)"; until then a thinner fringe of
         // 1 to 7 pixels with gaps, tufts). The water keeps its soft curves.
-        _mirrored(canvas, e, _band(e, _depths(e, 3, 8)));
+        _mirrored(canvas, e, _band(e, _tapered(e, _depths(e, 3, 8))));
       case BlendStyle.shore:
         // Drawn with the others by [_shores].
         break;
@@ -898,15 +975,6 @@ class BorderPainter {
       to: capArt + faceArt,
       paint: _wallPaint(material, inner ? innerFaceAlpha : faceAlpha),
     );
-    canvas
-      ..drawRect(
-        Rect.fromLTWH(room.left, bottom, room.width, p),
-        Paint()..color = footShadow,
-      )
-      ..drawRect(
-        Rect.fromLTWH(room.left, bottom + p, room.width, p),
-        Paint()..color = footShadow.withValues(alpha: 0.09),
-      );
     if (o != null && o.isDoor && o.closed) {
       _door(
         canvas,
@@ -922,18 +990,10 @@ class BorderPainter {
       paint: _wallPaint(material),
     );
     _capEdges(canvas, room.left, room.right, capTop, faceTop);
-    // A party wall: the half of the cap above the line in the other
-    // building's material.
-    final other = e.material2 == null ? null : _piece('${e.material2}_face');
-    if (other != null && inner) {
-      _part(
-        canvas,
-        other,
-        Rect.fromLTRB(room.left, capTop, room.right, capTop + 2 * p),
-        to: 2,
-        paint: _wallPaint(e.material2!),
-      );
-    }
+    // One wall per boundary, in one material (owner, 2026-12-13: "in
+    // side_walls.png the walls are somehow doubled"): between two buildings
+    // the lower room's; until then the cap's upper two pixels were drawn in
+    // the other building's.
     canvas.restore();
     if (window) _windowFrame(canvas, material, wa, wb, capTop, sillTop);
   }
@@ -1056,13 +1116,23 @@ class BorderPainter {
     }
     if (window) {
       // Through the window, the ground beyond (below the line); on the
-      // board's edge, the daylight over a top wall, and in a bottom wall
-      // nothing: the room and what stands against the wall show through
-      // (since the edge's lip is drawn in front of the objects, 2026-12-13,
-      // a pale pane lay over the wheels of a car parked against it).
+      // board's edge, the daylight over a top wall, and in a bottom wall a
+      // pane of glass ([edgePane]): the wall in front is whole, never cut
+      // round what stands against it (owner, 2026-12-13: the car's wheels
+      // showed through it; from that morning the opening was left empty).
       final opening = Rect.fromLTRB(wa, into.top, wb, sillTop);
       if (e.onOutline) {
-        if (!giverBelow) canvas.drawRect(opening, Paint()..color = daylight);
+        canvas.drawRect(
+          opening,
+          Paint()..color = giverBelow ? edgePane : daylight,
+        );
+        if (giverBelow) {
+          // A glint across the glass, from its top left.
+          canvas.drawRect(
+            Rect.fromLTWH(wa + 3 * p, into.top + 2 * p, 2 * p, p),
+            Paint()..color = const Color(0x99FFFFFF),
+          );
+        }
       } else {
         canvas
           ..save()
@@ -1078,35 +1148,112 @@ class BorderPainter {
     }
     _part(canvas, lip, into, paint: _wallPaint(material));
     _capEdges(canvas, into.left, into.right, into.top, into.top + capArt * p);
-    // Its foot a step darker and its shadow on the floor below, as a face
-    // has: a wall standing on the line reads on a floor of its own colour
-    // (the stations' warm stone on the rooms' planks); none past the
-    // board's edge or on a car's shell.
+    // Its foot a step darker, inside the wall: a wall standing on the line
+    // reads on a floor of its own colour (the stations' warm stone on the
+    // rooms' planks); none on the board's edge or on a car's shell. No
+    // shadow on the floor beyond (owner, 2026-12-13: "Walls cast NO shadows
+    // at all"; two art pixels of it until then, under every face too).
     if (!(giverBelow && _standsInside(e))) {
-      canvas
-        ..drawRect(
-          Rect.fromLTRB(into.left, into.bottom - p, into.right, into.bottom),
-          Paint()..color = const Color(0x40000000),
-        )
-        ..drawRect(
-          Rect.fromLTWH(into.left, into.bottom, into.width, p),
-          Paint()..color = footShadow,
-        )
-        ..drawRect(
-          Rect.fromLTWH(into.left, into.bottom + p, into.width, p),
-          Paint()..color = footShadow.withValues(alpha: 0.09),
-        );
+      canvas.drawRect(
+        Rect.fromLTRB(into.left, into.bottom - p, into.right, into.bottom),
+        Paint()..color = const Color(0x40000000),
+      );
     }
     canvas.restore();
     if (closed) _door(canvas, material, into);
     if (window) _windowFrame(canvas, material, wa, wb, into.top, sillTop);
   }
 
-  /// A wall down the board: its cap, inside the room against anything but
-  /// a room, on the line between two rooms (split in the two materials
-  /// between two buildings). An open door a plain gap as wide as the
-  /// opening, a closed door the place's door seen from above across it, a
-  /// window a low sill with its pane.
+  /// Where wall [e] across the board stands, top and bottom, in board
+  /// pixels: as [_face] and [_lip] lay it (a top wall's cap to its foot, a
+  /// lip, a station's solid wall). Null for anything else.
+  (double, double)? acrossSpan(EdgeBorder e) {
+    if (e.kind != BorderKind.wall || !e.across || e.material == null) {
+      return null;
+    }
+    final room = _rect(e.owner < 0 ? e.cell : e.owner);
+    switch (e.part!) {
+      case WallPart.face:
+        if (e.material == solidAcrossMaterial) {
+          final top = _standsInside(e) ? room.top : room.top - lipAboveArt * p;
+          return (top, top + lipArt * p);
+        }
+        final inner = !e.inside;
+        final capTop = inner
+            ? room.top - innerAboveArt * p
+            : _standsInside(e)
+            ? room.top
+            : room.top - outerAboveArt * p;
+        return (capTop, capTop + (inner ? innerWallArt : outerWallArt) * p);
+      case WallPart.lip:
+        final top = _standsInside(e)
+            ? room.bottom - lipArt * p
+            : room.bottom - lipAboveArt * p;
+        return (top, top + lipArt * p);
+      case WallPart.side:
+        return null;
+    }
+  }
+
+  /// The walls across the board meeting at the crossing of grid line [row]
+  /// (0 the grid's top edge) and column line [col]: on that line, on the
+  /// square left of the crossing or right of it.
+  Iterable<EdgeBorder> _acrossAt(int row, int col) =>
+      _acrossByCorner[(row, col)] ?? const <EdgeBorder>[];
+
+  late final Map<(int, int), List<EdgeBorder>> _acrossByCorner = () {
+    final out = <(int, int), List<EdgeBorder>>{};
+    for (final e in plan.edges) {
+      if (e.kind != BorderKind.wall || !e.across) continue;
+      final x = c.cells[e.cell];
+      final line = e.side == Side.south ? x.row + 1 : x.row;
+      for (final col in <int>[x.col, x.col + 1]) {
+        (out[(line, col)] ??= <EdgeBorder>[]).add(e);
+      }
+    }
+    return out;
+  }();
+
+  /// How far wall [e] down the board runs, top and bottom, in board pixels:
+  /// its square's height, lengthened at each end to the top (or the foot)
+  /// of a wall across meeting it there, so that a corner, an L or a T, is
+  /// closed, never clipped (owner, 2026-12-13, on side_walls.png: "the side
+  /// wall is lengthened to reach the upper wall"). Pure: the tests read it.
+  (double, double) sideSpan(EdgeBorder e) {
+    final x = c.cells[e.cell];
+    final r = _rect(e.cell);
+    final col = e.side == Side.west ? x.col : x.col + 1;
+    var top = r.top;
+    var bottom = r.bottom;
+    for (final a in _acrossAt(x.row, col)) {
+      final span = acrossSpan(a);
+      if (span != null && span.$1 < top) top = span.$1;
+    }
+    for (final a in _acrossAt(x.row + 1, col)) {
+      final span = acrossSpan(a);
+      if (span != null && span.$2 > bottom) bottom = span.$2;
+    }
+    return (top, bottom);
+  }
+
+  /// Whether wall [e] down the board stands inside its room rather than on
+  /// its line: on the board's edge (no square beyond, and no frame drawn
+  /// there: the wall is the board's edge) and against a train car, whose
+  /// shell stays as it is.
+  bool _sideInside(EdgeBorder e) =>
+      e.onOutline ||
+      (e.inside && plan.classes[c.cells[e.giver].area] == AreaClass.car);
+
+  /// A wall down the board: one cap, in one material, centred on the line
+  /// (owner, 2026-12-13, on side_walls.png: "the walls are somehow doubled
+  /// ... one wall per boundary", a single wall centred on the line between
+  /// two areas, never a strip per side: until then a room's cap stood
+  /// inside it against the outdoors, and between two buildings it was split
+  /// in their two materials); inside its room on the board's edge and
+  /// against a car ([_sideInside]). Lengthened to the walls across it meets
+  /// ([sideSpan]). An open door a plain gap as wide as the opening, a
+  /// closed door the place's door seen from above across it, a window a
+  /// low sill with its pane.
   void _side(Canvas canvas, EdgeBorder e) {
     final material = e.material;
     if (material == null) return;
@@ -1116,61 +1263,29 @@ class BorderPainter {
     // The line: the square's east side, or its west on the outline.
     final x = e.side == Side.west ? r.left : r.right;
     final w = cap.width * p;
-    final top = r.top;
-    final bottom = r.bottom;
+    final (top, bottom) = sideSpan(e);
     final o = e.opening;
-    final (da, db) = _span(top, doorFrom, doorTo);
-    final (wa, wb) = _span(top, windowFrom, windowTo);
+    final (da, db) = _span(r.top, doorFrom, doorTo);
+    final (wa, wb) = _span(r.top, windowFrom, windowTo);
+    // Inside the room: to the left of the line when the room is west of it.
+    final ownerWest = (e.owner == e.cell) == (e.side == Side.east);
+    final left = _sideInside(e) ? (ownerWest ? x - w : x) : x - w / 2;
     canvas.save();
     if (o != null) {
       final (from, to) = o.isDoor ? (da, db) : (wa, wb);
       canvas.clipRect(
-        Rect.fromLTRB(x - w - 2 * p, from, x + w + 2 * p, to),
+        Rect.fromLTRB(left - 2 * p, from, left + w + 2 * p, to),
         clipOp: ui.ClipOp.difference,
       );
     }
-    // Inside the room: to the left of the line when the room is west of it.
-    final ownerWest = (e.owner == e.cell) == (e.side == Side.east);
-    if (e.inside) {
-      final left = ownerWest ? x - w : x;
-      canvas.drawImageRect(
-        cap,
-        Rect.fromLTWH(0, 0, cap.width.toDouble(), cap.height.toDouble()),
-        Rect.fromLTRB(left, top, left + w, bottom),
-        _wallPaint(material),
-      );
-    } else {
-      final second = e.material2 == null ? null : _piece('${e.material2}_cap');
-      if (second == null) {
-        canvas.drawImageRect(
-          cap,
-          Rect.fromLTWH(0, 0, cap.width.toDouble(), cap.height.toDouble()),
-          Rect.fromLTRB(x - w / 2, top, x + w / 2, bottom),
-          _wallPaint(material),
-        );
-      } else {
-        // Each half in its own building's material (4 + 4 px), each with
-        // its darkest edge towards its own room.
-        final half = cap.width / 2;
-        final half2 = second.width / 2;
-        canvas
-          ..drawImageRect(
-            cap,
-            Rect.fromLTWH(0, 0, half, cap.height.toDouble()),
-            Rect.fromLTRB(x - half * p, top, x, bottom),
-            _wallPaint(material),
-          )
-          ..drawImageRect(
-            second,
-            Rect.fromLTWH(half2, 0, half2, second.height.toDouble()),
-            Rect.fromLTRB(x, top, x + half2 * p, bottom),
-            _wallPaint(e.material2!),
-          );
-      }
-    }
+    canvas.drawImageRect(
+      cap,
+      Rect.fromLTWH(0, 0, cap.width.toDouble(), cap.height.toDouble()),
+      Rect.fromLTRB(left, top, left + w, bottom),
+      _wallPaint(material),
+    );
     canvas.restore();
     if (o == null) return;
-    final left = e.inside ? (ownerWest ? x - w : x) : x - w / 2;
     if (!o.isDoor) {
       // A low sill in the opening, its two ends shaded, the pane a line.
       canvas
