@@ -4,10 +4,10 @@ id: fallen_tree_lying
 variant: v1
 kind: fallen tree
 group: object
-shows: "a fallen mossy tree trunk with a broken branch and mushrooms"
+shows: "a long fallen tree trunk with moss, orange mushrooms, a cut end and a low branch stub"
 matches_name: yes
 canvas: 192x192
-object_box: 164x98
+object_box: 146x44
 squares: 3
 orientation: lying
 front_on: yes
@@ -22,14 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [tree trunk, bark, moss, broken branch, mushrooms, cut end]
+contains: [log, bark, moss, orange mushrooms, cut end, branch stub]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 ---
 
-A thick brown fallen trunk lying across three squares, moss along its top, a broken branch sticking up, small orange mushrooms at its foot and a pale cut end at the right.
-
-
-Replaced on 2026-12-12 by the gameplay audit fix: full length, no ground (B-27) (old drawing in replaced/fallen_tree_lying_v1_r7.png).
+A thick brown log lying across three squares, patches of green moss, a few small orange mushrooms, a pale ringed cut end at the right and a short broken branch stub low along its front. Nothing sticks up.

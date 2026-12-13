@@ -4,10 +4,10 @@ id: steps_lying
 variant: v2
 kind: steps
 group: object
-shows: "three rows of stone blocks between two stone posts, grass at the foot"
+shows: "a short flight of three sandy-beige stone block steps with a big block at each end"
 matches_name: yes
 canvas: 192x192
-object_box: 142x79
+object_box: 131x52
 squares: 3
 orientation: lying
 front_on: yes
@@ -22,13 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["stone blocks", "two posts"]
+contains: [three stone steps, end blocks]
 contains_other_kinds: []
-issues: []
+issues: ["check: small lying, drawn 131 of 192 wide: does not fill its squares (kept: owner may judge)"]
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 ---
 
-Three rows of rounded stone blocks between two tall stone posts, tufts of grass at the bottom corners. Reads more like a low wall than steps.
-
-Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the small grass tufts and pebbles at the foot of the stone steps; nothing under the steps; keep the steps exactly as they are"); the rest of the drawing kept. The old picture is replaced/steps_lying_v2_r7.png.
+Three steps of rough sandy-beige blocks between two chunky end blocks. A little narrower than its squares (131 of 192 px).

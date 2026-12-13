@@ -4,10 +4,10 @@ id: display_case_lying
 variant: v1
 kind: display case
 group: object
-shows: a glass museum display case on a wooden table stand with one blue jewel on a red cushion inside
+shows: "a museum glass case on a light oak stand holding one red jewel on a cushion"
 matches_name: yes
 canvas: 128x128
-object_box: 106x100
+object_box: 114x73
 squares: 2
 orientation: lying
 front_on: yes
@@ -23,16 +23,13 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [glass case, wooden table stand with lower shelf, red cushion, blue jewel]
+contains: [glass case, oak stand, red jewel, cushion]
 contains_other_kinds: []
-issues: ["glass and the gap under the table are see-through (about 5% enclosed transparency; glass allowed)"]
+issues: []
 status: draft
-review: ""
-prompt: "museum glass display case on a wooden stand with one jewel inside, nothing else, lying across: the glass front facing the viewer, two squares long"
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
+prompt: "r9, 2026-12-13: create_object_pro_flash (one direction, high top-down), drawn low and front-on to rise at most about 16 art px; the prompt is in tool/pixellab/prompts.json notes and output/progress"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A glass box with a wooden floor on a turned-leg wooden table with a lower shelf, a single blue gem on a red cushion inside. Front-on across two squares.
-
-
-Replaced on 2026-12-12 by the gameplay audit fix: empty (A-04) (old drawing in replaced/display_case_lying_v1_r7.png).
+A see-through glass case (about 45%) on a light oak stand with two drawer panels; inside, one red jewel on a dark red cushion. Nothing else.

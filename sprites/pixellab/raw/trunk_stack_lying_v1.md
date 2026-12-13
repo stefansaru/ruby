@@ -4,10 +4,10 @@ id: trunk_stack_lying
 variant: v1
 kind: "trunk stack"
 group: object
-shows: "two old travel trunks stacked, a green one on a long brown one, straps and brass corners, front-on"
+shows: "a big brown leather steamer trunk with a smaller dark green trunk lying on it"
 matches_name: yes
 canvas: 128x128
-object_box: 110x84
+object_box: 114x70
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,13 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["brown trunk", "green trunk on top", "leather straps", "brass corners and locks"]
+contains: [brown trunk, green trunk, brass corners, straps, locks]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 ---
 
-Two old travel trunks stacked: a dark green one with stickers and a tag on a larger brown one, both with leather straps and brass corners, turned to show a front corner.
-
-Fix round 7 (2026-12-12, minor list): redrawn with create_object_pro_flash (128 x 128, low top-down, the v2 of the same pile as style image) to the entry's prompt plus "the front faces parallel to the bottom edge, not turned at a corner": the old one was seen from a front corner (fault 4). Base kept on the old bottom line. The old picture is replaced/trunk_stack_lying_v1_r7.png.
+Two travel trunks: a wide brown leather steamer trunk with brass corners, straps and a lock, and on it a smaller dark green trunk with straps.

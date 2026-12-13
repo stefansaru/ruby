@@ -4,10 +4,10 @@ id: wardrobe_lying
 variant: v1
 kind: wardrobe
 group: object
-shows: a wide wooden wardrobe with four panelled doors
+shows: "a wide low oak wardrobe with four panelled doors and brass knobs"
 matches_name: yes
 canvas: 128x128
-object_box: 116x108
+object_box: 113x67
 squares: 2
 orientation: lying
 front_on: yes
@@ -18,18 +18,18 @@ areas: ["home:Bedroom", "home:Hall", "home:Landing", "forest:Cabin", "farm:House
 floors: [carpet, wood, tile, concrete]
 occupancy: block
 backed: no
-tall: yes
+tall: no
 emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wardrobe, four panelled doors, cornice, knobs]
+contains: [oak wardrobe, four panelled doors, brass knobs, cornice, feet]
 contains_other_kinds: []
-issues: []
+issues: ["drawn low and wide (rise at most 16 px, owner 2026-12-13): may read as a sideboard"]
 status: draft
-review: ""
-prompt: "tall wooden wardrobe with two closed doors and small round knobs, lying across: two squares wide, four closed doors, two squares long"
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
+prompt: "r9, 2026-12-13: create_object_pro_flash (one direction, high top-down), drawn low and front-on to rise at most about 16 art px; the prompt is in tool/pixellab/prompts.json notes and output/progress"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A broad warm-brown wardrobe front-on across two squares with a cornice, four panelled doors with small knobs and bun feet.
+A warm oak four-door wardrobe drawn wide and low across two squares: a moulded top, four tall panelled doors with small brass knobs, short feet. It could be read as a sideboard; the four tall doors are its telling part.

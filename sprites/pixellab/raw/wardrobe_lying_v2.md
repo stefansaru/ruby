@@ -4,10 +4,10 @@ id: wardrobe_lying
 variant: v2
 kind: wardrobe
 group: object
-shows: a dark carved wardrobe with four doors and a folded cloth and a small object on top
+shows: "a wide low dark walnut wardrobe with four panelled doors, brass knobs and a moulded top"
 matches_name: yes
 canvas: 128x128
-object_box: 116x104
+object_box: 113x73
 squares: 2
 orientation: lying
 front_on: yes
@@ -18,20 +18,18 @@ areas: ["home:Bedroom", "home:Hall", "home:Landing", "forest:Cabin", "farm:House
 floors: [carpet, wood, tile, concrete]
 occupancy: block
 backed: no
-tall: yes
+tall: no
 emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["dark carved wardrobe", "four doors", "keyholes"]
+contains: [walnut wardrobe, four panelled doors, brass knobs, moulded top, bun feet]
 contains_other_kinds: []
-issues: []
+issues: ["drawn low and wide (rise at most 16 px, owner 2026-12-13): may read as a sideboard"]
 status: draft
-review: ""
-prompt: "tall wooden wardrobe with two closed doors and small round knobs, lying across: two squares wide, four closed doors, two squares long"
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
+prompt: "r9, 2026-12-13: create_object_pro_flash (one direction, high top-down), drawn low and front-on to rise at most about 16 art px; the prompt is in tool/pixellab/prompts.json notes and output/progress"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A darker carved wardrobe with arched door panels and keyholes, a folded grey-brown cloth and a small round brown object on top, and a faint pale smear on the lower right door.
-
-Fix round 7 (2026-12-12, minor list): edited with edit_image_pro_flash ("remove the folded cloth and the small brown object from the top of the wardrobe and the pale smudge on the lower right door; a clean wooden top and clean doors; keep the wardrobe exactly as it is"); the rest of the drawing kept. The old picture is replaced/wardrobe_lying_v2_r7.png.
+A dark walnut wardrobe drawn wide and low: a moulded wooden top, two pairs of panelled doors with small brass knobs, short turned feet. Low enough to rise only about a quarter square.

@@ -4,10 +4,10 @@ id: ski_rack_lying
 variant: v2
 kind: ski rack
 group: object
-shows: "a roofed wooden ski shelter with a snowy shingle roof, skis and a snowboard"
+shows: "a low wooden ski rack with snow on its rail holding red, blue and orange skis and poles"
 matches_name: yes
 canvas: 128x128
-object_box: 106x95
+object_box: 119x61
 squares: "2"
 orientation: lying
 front_on: yes
@@ -22,13 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: ["shingle roof with snow", "wooden posts", "skis and poles", "snowboard"]
+contains: [wooden rack, skis, ski poles, snow on the rail]
 contains_other_kinds: []
-issues: ["nearly square (106x99) for a lying object"]
+issues: []
 status: draft
-review: ""
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 ---
 
-A roofed wooden ski shelter with a snowy shingle roof, skis and a snowboard. Seen parts: shingle roof with snow, wooden posts, skis and poles, snowboard.
-
-Fix round 4 (2026-12-12, edit list): the hanging lantern and the snow drift at the base removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/ski_rack_lying_v2_r4.png.
+A low wooden rack with a dusting of snow on its top rail; five pairs of short skis in red, blue and orange and black ski poles stand in it. No roof.

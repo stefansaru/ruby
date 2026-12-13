@@ -4,10 +4,10 @@ id: piano_lying
 variant: v1
 kind: piano
 group: object
-shows: "an upright piano with its keys, a music sheet and a bench, its top bare"
+shows: "an upright piano in dark brown wood with its keyboard showing, no stool"
 matches_name: yes
 canvas: 128x128
-object_box: 99x101
+object_box: 105x66
 squares: 2
 orientation: lying
 front_on: yes
@@ -22,13 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [upright piano, keyboard, music sheet, piano bench]
+contains: [upright piano, keyboard, closed lid, two legs, small brass keyhole]
 contains_other_kinds: []
 issues: []
 status: draft
-review: "owner 2026-12-12 (review 2): piano_lying -> not OK: v2 (please remove light sources from v2)"
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 ---
 
-An upright piano with its keys, a music sheet and a bench, its top bare. Seen parts: upright piano, keyboard, music sheet, piano bench.
-
-Fix round 4 (2026-12-12, edit list): the potted plant, metronome, jar and bottle on top removed (edit_image_pro_flash); the rest of the drawing kept as it was. The old picture is replaced/piano_lying_v1_r4.png.
+A dark brown upright piano front-on: the closed lid on top, a row of white and black keys, two short legs. Drawn without a stool, no candles, no sheet music.

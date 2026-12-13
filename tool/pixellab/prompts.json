@@ -1476,7 +1476,8 @@
    "negative": "wardrobe, cupboard, shelf",
    "notes": [
     "lies across only, never stood up (owner, 2026-12-11)",
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -2485,7 +2486,9 @@
    "description": "two-seat sofa in green fabric with two seat cushions, a back and two arms, lying across: the back at the top, the two cushions facing the viewer, two squares long",
    "negative": "armchair, bed, bench",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image",
+    "owner 2026-12-13: \"make sure it is horizontal too\""
    ]
   },
   {
@@ -2626,7 +2629,8 @@
    "description": "long three-seat sofa in red fabric with three seat cushions, a back and two arms, lying across: the back at the top, three cushions facing the viewer, three squares long",
    "negative": "bench, bed, two sofas",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -3243,7 +3247,8 @@
    "negative": "bookcase, door, fridge",
    "notes": [
     "standing wardrobes turned, back on the left (docs/ArtStyle.md 3)",
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -3904,7 +3909,8 @@
    "description": "clothes rack: a metal rail on two stands with colourful shirts and coats on hangers, lying across: its long front side facing the viewer, its length running left to right, two squares long",
    "negative": "fence, shelf, wardrobe",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -4035,7 +4041,8 @@
    "notes": [
     "drawn WITHOUT its stool (owner, 2026-12-11)",
     "tall: proposed by the agent for the front-on view (not in docs/ArtStyle.md 9)",
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -8322,7 +8329,8 @@
    "description": "neat pile of cut firewood logs, round pale ends facing the viewer, lying across: its long front side facing the viewer, its length running left to right, three squares long",
    "negative": "pipes, bread, rocks",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -8587,7 +8595,8 @@
    "description": "fallen tree trunk lying on the ground with bark, a broken branch and moss, lying across: its long front side facing the viewer, its length running left to right, three squares long",
    "negative": "log pile, bench, crocodile",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -9843,7 +9852,9 @@
     "drawn bare (no tops); saved as <id> and <id>_blank: the view lays its tops (table_tops.dart)",
     "counter with room for a person behind it (GEN-099): the staff side left open",
     "tall: proposed by the agent for the front-on view (not in docs/ArtStyle.md 9)",
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image",
+    "owner 2026-12-13: the blank \"don't make it so dark\": blank v1 redrawn in medium oak, its glass 45%"
    ],
    "keystones": [
     "poc_pixelart/pixellab/keystones/bank_0_clear.png",
@@ -10683,7 +10694,8 @@
    "notes": [
     "no text or numbers",
     "tall: proposed by the agent for the front-on view (not in docs/ArtStyle.md 9)",
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -11047,7 +11059,8 @@
    "description": "train bunk berth: two bunk beds one above the other in a wooden frame, blue blankets, lying across: the beds' long side facing the viewer, two squares long",
    "negative": "shelf, sofa",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -11358,7 +11371,8 @@
    "description": "pile of trunks: old travel trunks stacked two high, straps and brass corners, lying across: its long front side facing the viewer, its length running left to right, two squares long",
    "negative": "crates, drawers",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -11468,7 +11482,8 @@
    "negative": "sofa, beanbags",
    "notes": [
     "frame, shelves, parcels and wheels, no wire mesh (docs/ArtStyle.md 20)",
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -12223,7 +12238,8 @@
    "notes": [
     "staff stand behind it (GEN-099)",
     "counter with room for a person behind it (GEN-099): the staff side left open",
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -12329,7 +12345,8 @@
     "the glass display counter has no other objects (owner, 2026-12-12); glass see-through; the glass keystones may serve",
     "tall: proposed by the agent for the front-on view (not in docs/ArtStyle.md 9)",
     "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
-    "open: the glass keystones (poc_pixelart/pixellab/keystones/glass_0..3.png) show bread and sweet jars behind glass; the owner to say which kind they are (pastry case or shop counter); generated anyway"
+    "open: the glass keystones (poc_pixelart/pixellab/keystones/glass_0..3.png) show bread and sweet jars behind glass; the owner to say which kind they are (pastry case or shop counter); generated anyway",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -12492,7 +12509,9 @@
    "description": "park bench: wooden slats, a backrest and black iron arm-ends, lying across: its long front side facing the viewer, its length running left to right, three squares long",
    "negative": "long bench, fence",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image",
+    "owner 2026-12-13: v2 \"too big; note in the example it is covered by the plants\": redrawn long and low"
    ]
   },
   {
@@ -12740,10 +12759,12 @@
     "wide/cargo_pallet_h1",
     "wide/cargo_pallet_h2"
    ],
-   "description": "cargo pallet: a flat wooden pallet of slats with three stacked wooden crates tied down by rope, lying across: its long front side facing the viewer, its length running left to right, two squares long",
-   "negative": "stairs, steps, ladder",
+   "description": "cargo pallet: a flat wooden pallet of slats with a low load of burlap sacks tied down by rope, no crates, lying across: its long front side facing the viewer, its length running left to right, two squares long",
+   "negative": "stairs, steps, ladder, crate, box, barrel",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image",
+    "owner 2026-12-13: \"no crates\" (sacks only)"
    ]
   },
   {
@@ -12783,10 +12804,12 @@
     "wide/cargo_pallet_v1",
     "wide/cargo_pallet_v2"
    ],
-   "description": "cargo pallet: a flat wooden pallet of slats with three stacked wooden crates tied down by rope, standing down a column: its short end facing the viewer at the bottom, its long top face running up the picture, two squares long",
-   "negative": "stairs, steps, ladder",
+   "description": "cargo pallet: a flat wooden pallet of slats with a low load of burlap sacks tied down by rope, no crates, standing down a column: its short end facing the viewer at the bottom, its long top face running up the picture, two squares long",
+   "negative": "stairs, steps, ladder, crate, box, barrel",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image",
+    "owner 2026-12-13: \"no crates\" (sacks only)"
    ]
   },
   {
@@ -14001,7 +14024,8 @@
    "notes": [
     "glass see-through",
     "tall: proposed by the agent for the front-on view (not in docs/ArtStyle.md 9)",
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -15116,7 +15140,8 @@
    "description": "short flight of stone steps, lying across: its long front side facing the viewer, its length running left to right, three squares long",
    "negative": "ladder, bench",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -15164,6 +15189,82 @@
    "negative": "ladder, bench",
    "notes": [
     "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+   ]
+  },
+  {
+   "id": "steps_stairs_lying",
+   "group": "object",
+   "kind": "steps",
+   "period": "today",
+   "modes": [
+    "cats"
+   ],
+   "owner": "flats",
+   "places": [
+    "flats"
+   ],
+   "areas": [
+    "flats:Stairwell"
+   ],
+   "floors": [
+    "stone"
+   ],
+   "sit": true,
+   "shape": "three",
+   "orientation": "lying",
+   "canvas": 192,
+   "object_box": "192 wide x up to 128 tall",
+   "tall": false,
+   "variants": 2,
+   "make": "generate",
+   "existing": [],
+   "target_files": [
+    "wide/steps_stairs_h1",
+    "wide/steps_stairs_h2"
+   ],
+   "description": "indoor apartment building stairs: a flight of steps rising away from the viewer, v1 wooden with a red carpet runner and white banisters, v2 grey terrazzo with black iron railings, lying across, three squares long",
+   "negative": "ladder, bench, stone blocks, moss, plant",
+   "notes": [
+    "owner 2026-12-13 (input/tall_choices.txt A49, A51): the stone steps are \"unfit for an apartment; keep for museum, jungle etc.; regenerate with apartment stairs\": drawn for the Stairwell of the Apartment Building, chosen by the area (areaDrawings, lib/widgets/art.dart)",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
+   ]
+  },
+  {
+   "id": "steps_stairs_standing",
+   "group": "object",
+   "kind": "steps",
+   "period": "today",
+   "modes": [
+    "cats"
+   ],
+   "owner": "flats",
+   "places": [
+    "flats"
+   ],
+   "areas": [
+    "flats:Stairwell"
+   ],
+   "floors": [
+    "stone"
+   ],
+   "sit": true,
+   "shape": "three",
+   "orientation": "standing",
+   "canvas": 192,
+   "object_box": "64 wide x up to 192 tall, centred in the 192 canvas",
+   "tall": false,
+   "variants": 2,
+   "make": "generate",
+   "existing": [],
+   "target_files": [
+    "wide/steps_stairs_v1",
+    "wide/steps_stairs_v2"
+   ],
+   "description": "indoor apartment building stairs: a flight of steps rising away from the viewer, v1 wooden with a red carpet runner and white banisters, v2 grey terrazzo with black iron railings, standing down a column, the steps climbing to the top, three squares long",
+   "negative": "ladder, bench, stone blocks, moss, plant",
+   "notes": [
+    "owner 2026-12-13 (input/tall_choices.txt A49, A51): the stone steps are \"unfit for an apartment; keep for museum, jungle etc.; regenerate with apartment stairs\": drawn for the Stairwell of the Apartment Building, chosen by the area (areaDrawings, lib/widgets/art.dart)",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -15364,7 +15465,9 @@
    "description": "roof skylight: a glass window frame set in roof tiles, lying across: its long front side facing the viewer, its length running left to right, two squares long",
    "negative": "door, solar panel",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image",
+    "owner 2026-12-13: \"has to fit exactly the square\": v1 seen from above, its frame stretched to exactly 128 x 64 (columns and rows repeated inside the panes)"
    ]
   },
   {
@@ -15801,7 +15904,9 @@
    "description": "metal lantern with a warm candle glow behind glass and a ring handle",
    "negative": "lamp post, bird cage",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image",
+    "owner 2026-12-13: \"the lantern pole nicer, same height\": v1 edited (edit_image_pro_flash) to a wrought iron post with scrolls and a stepped base, the lantern kept; its old flame frames retired (the view flickers its flame pixels)"
    ]
   },
   {
@@ -16027,7 +16132,8 @@
    "description": "larder shelves: wooden shelves of jars, tins and sacks, lying across: its long front side facing the viewer, its length running left to right, two squares long",
    "negative": "bookcase",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -16377,7 +16483,8 @@
    "description": "toy rack: a wooden rack of freshly painted wooden toys drying, lying across: its long front side facing the viewer, its length running left to right, two squares long",
    "negative": "shelf",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -16458,7 +16565,8 @@
    "description": "parcel bench: a long table with a paper roll, ribbon and presents being wrapped, lying across: its long front side facing the viewer, its length running left to right, two squares long",
    "negative": "desk",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -17446,7 +17554,8 @@
    "description": "red and white striped barrier on two posts, lying across: its long front side facing the viewer, its length running left to right, three squares long",
    "negative": "fence, candy cane",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {
@@ -17659,7 +17768,8 @@
    "description": "ski rack with skis and poles standing in it, lying across: its long front side facing the viewer, its length running left to right, two squares long",
    "negative": "fence",
    "notes": [
-    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers"
+    "no props on it unless the kind is that prop (owner, 2026-12-12); no text, letters or numbers",
+    "redrawn low on 2026-12-13 (r9, owner, input/tall_choices.txt: the tall drawings): rising at most about a quarter square (16 art px) above its squares so it hides nothing behind it; create_object_pro_flash, n_directions 1, a canvas a little larger than its squares, the reception desk (two squares) or long bench (three) as style image"
    ]
   },
   {

@@ -4,10 +4,10 @@ id: wrapping_table_lying
 variant: v1
 kind: wrapping table
 group: object
-shows: "a long wooden wrapping table front-on with a half-wrapped gift, a paper roll, a ribbon spool, scissors and tape"
+shows: "a long wooden wrapping bench with blue paper unrolled, a red ribbon spool and red scissors"
 matches_name: yes
 canvas: 128x128
-object_box: 114x75
+object_box: 127x73
 squares: 2
 orientation: lying
 front_on: yes
@@ -20,16 +20,16 @@ occupancy: block
 backed: no
 tall: no
 emits_light: no
-animated: no
+animated: "yes: 8 frames, anim/wrapping_table_lying_v1_f0.png .. f7.png (PixMiniMax, 2026-12-13): the scissors snip, the ribbon end moves"
 casts_shadow: yes
 blank_top: no
-contains: [wooden table, gift half-wrapped, roll of wrapping paper, ribbon spool, scissors, tape]
+contains: [wooden bench, paper roll, wrapping paper, ribbon spool, scissors]
 contains_other_kinds: []
 issues: []
 status: draft
-review: ""
-prompt: "parcel bench: a long table with a paper roll, ribbon and presents being wrapped, lying across: its long front side facing the viewer, its length running left to right, two squares long"
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
+prompt: "r9, 2026-12-13: create_object_pro_flash (one direction, high top-down), drawn low and front-on to rise at most about 16 art px; the prompt is in tool/pixellab/prompts.json notes and output/progress"
 sources: "data: kind, squares, orientation, modes, periods, places, areas, floors, occupancy, backed, tall, emits_light, animated, casts_shadow, blank_top (prompts.json, lib/data, lib/widgets, anim/); prompt: prompt; seen: shows, matches_name, canvas, object_box, front_on, contains, contains_other_kinds, issues"
 ---
 
-A long wooden table seen from the front, its top showing the wrapping in progress: one gift being wrapped, a roll of patterned paper unrolled across the top, a ribbon spool, scissors and a roll of tape. Front-on, nothing else. Redrawn for the owner's ruling of 2026-12-12 (illustrate the wrapping process). Fix round 4 (2026-12-12): redrawn; the old picture is in replaced/.
+A long panelled wooden bench with a light top: a roll of blue patterned paper unrolled across its left half, a spool of red ribbon and a pair of red scissors at the right. Animated: the scissors snip and the ribbon end moves (anim/ f0 to f7).

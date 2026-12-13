@@ -4,10 +4,10 @@ id: long_sofa_lying
 variant: v1
 kind: long sofa
 group: object
-shows: "a red three-seat leather sofa with tufted cushions, front-on"
+shows: "a red three-seat sofa seen straight from the front"
 matches_name: yes
 canvas: 192x192
-object_box: 153x81
+object_box: 143x54
 squares: 3
 orientation: lying
 front_on: yes
@@ -22,11 +22,11 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [sofa, three seat cushions, back, two arms, legs]
+contains: [sofa, three seat cushions, back, armrests, feet]
 contains_other_kinds: []
 issues: []
 status: draft
-review: file redrawn after the second review (the earlier file is in replaced/)
+review: "owner 2026-12-13 (input/tall_choices.txt): Regenerate, rising at most about a quarter square; redrawn in round r9"
 ---
 
-A red three-seat sofa lying across three squares: the back at the top, three seat cushions facing the viewer and rolled arms on short legs.
+A long deep red sofa across three squares, horizontal and symmetric: a low back, three seat cushions, rounded armrests, small dark wooden feet.
