@@ -35,6 +35,12 @@ abstract final class UiArt {
   static const String markWrongPlace = 'mark_wrong_place';
   static const String markSolved = 'mark_solved';
 
+  /// The end of a list's row of a case left half done (owner, 2026-12-13: "a
+  /// pulsating hourglass over a question mark" in the place of the find;
+  /// APP-GAM-012): drawn by the agent with `tool/draw_started_icon.py`
+  /// until the owner's own exists.
+  static const String markStarted = 'mark_started';
+
   /// The magnifying glass over the last square.
   static const String magnifier = 'magnifier';
 

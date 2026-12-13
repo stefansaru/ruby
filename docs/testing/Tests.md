@@ -723,7 +723,6 @@ file says of itself in its first comment is the authority.
 | `test/engine/hint_taken_test.dart` (2026-12-08) | A hint placing somebody else leaves no mark in the row or column it takes | GEN-052, APP-GAM-006 |
 | `test/engine/hint_why_test.dart` (2026-12-04) | A step citing a statement about others names the squares it takes and why | GEN-068 |
 | `test/engine/liar_split_test.dart` (2026-12-12) | In a liar case the statement the people placed break is the lie | GEN-011, GEN-026 |
-| `test/engine/one_square_left_test.dart` (2026-12-12) | The person with one square left on the board, counted from the board alone, is next | APP-GAM-019 |
 | `test/engine/saved_board_test.dart` (2026-12-13) | A half-solved board written as text and read back; anything that does not fit refused, never thrown | APP-GAM-012 |
 | `test/engine/view_decisions_test.dart` (2026-12-12) | The solved card's line and whether a card shows what its person wears, decided by the engine (TODO 156) | GEN-059 |
 | `test/exploratory/*_play_test.dart`, `cats_b_scan_test.dart`, `e_app_test.dart`, `e_lessons_test.dart` (2026-12-08) | The exploratory campaigns A to E of 2026-12-08: every mode, level, language and screen played through the real screens with a picture at every step; run only when `RUBY_EXPLORE` is set (the Cats scan also checks GEN-081 on every case) | GEN-081 (scan) |
@@ -754,7 +753,6 @@ file says of itself in its first comment is the authority.
 | `test/screens/hint_pictures_test.dart` (2026-12-12) | The hint's technique names and pictures on the case screen; the case rules as their own group | APP-GAM-006, APP-UX-027 |
 | `test/screens/home_rules_test.dart` (2026-12-08) | The rules of each mode on its door; the page scrolls to the last door | APP-UX-017, APP-UX-028 |
 | `test/screens/landscape_bar_test.dart`, `landscape_solved_test.dart` (2026-12-08) | In landscape the bar on the left, its buttons upright; a solved card's button always seen | APP-UX-033 |
-| `test/screens/one_square_left_test.dart` (2026-12-12) | The case screen selects the person with one square left after a placement | APP-GAM-019 |
 | `test/screens/resume_test.dart` (2026-12-13) | A case left half done comes back as it was; Start again and a solve forget it; a lesson never kept | APP-GAM-012 |
 | `test/screens/room_rules_test.dart` (2026-12-05) | A tap on a room's name opens its card, never places a piece; the barred note | APP-UX-026, GEN-071 |
 | `test/screens/round9_test.dart` (2026-12-09) | The owner's rulings of 2026-12-09 on the case screen | APP-GAM-017, APP-UX-008, APP-UX-033 |

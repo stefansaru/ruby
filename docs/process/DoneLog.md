@@ -3481,3 +3481,19 @@ TODO 81, APP-GAM-012 (audit A-05; the owner put it in bravo, 2026-12-12):
   `test/screens/case_names_test.dart`. APP-UX-036, docs/features/BookCodes.md, Screens.md, Art.md.
   Pictures: output/scratch/more73/ (360x780, 412x915, 915x412 bar and card; the icon beside the
   bar's others).
+
+## Three small rulings: no auto-advance, the started mark, one of each top (2026-12-13, worktree agent)
+
+- **No auto-advance** (owner): APP-GAM-019 retired; `boardOpenSquares` and `oneSquareLeft`
+  gone from `lib/engine/session.dart`, `test/engine/one_square_left_test.dart` and
+  `test/screens/one_square_left_test.dart` deleted, MT-41.7 dropped; docs/History.md says why
+  (counted from the board alone it almost never changed the selection). A placement on its
+  square selects the next person waiting in the list's order again.
+- **The started mark** (owner: "a pulsating hourglass over a question mark" in the place of the
+  found icon): `StartedMark` in `lib/screens/home_screen.dart`, `ui/mark_started` drawn by
+  `tool/draw_started_icon.py` (passes check_art.py), breathing 88% to 100% over 1.6 s, still under
+  reduced motion; `SavedBoards.changes` and `SavedBoards.has`. APP-GAM-012;
+  `test/screens/started_mark_test.dart`. Picture: output/scratch/more73/started_icon.png.
+- **One of each item per counter** (owner: no two teapots on one counter): `BoardObjects._topRects`
+  lays every top once a table (only a kind's own tops before). APP-UX-038;
+  `test/widgets/kind_tops_once_test.dart`.

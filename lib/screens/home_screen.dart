@@ -15,6 +15,7 @@ import '../services/packs.dart';
 import '../services/progress.dart';
 import '../services/random_case.dart';
 import '../services/ready_cases.dart';
+import '../services/saved_boards.dart';
 import '../services/sounds.dart';
 import '../theme/mode_look.dart';
 import '../theme/scale.dart';
@@ -749,13 +750,16 @@ class _ModeListScreenState extends State<ModeListScreen> {
 /// the drawing of its find, [find] told in [mode] (the stolen thing, the
 /// cats' find, what was lost at Christmas); an unsolved one nothing. While
 /// the drawing is not loaded, the drawn seal of before (or the green tick).
-/// 40 pixels: the seal was 32, and a find is a whole figure.
+/// 40 pixels: the seal was 32, and a find is a whole figure. A case left
+/// half done and not solved ([started], a board kept, APP-GAM-012) shows
+/// [StartedMark] in the find's place (owner, 2026-12-13).
 Widget? _rowEnd({
   required bool solved,
   required Find find,
   required Mode mode,
+  bool started = false,
 }) {
-  if (!solved) return null;
+  if (!solved) return started ? const StartedMark() : null;
   return ValueListenableBuilder<Art?>(
     valueListenable: Art.loaded,
     builder: (context, art, _) {
@@ -787,6 +791,75 @@ Widget? _rowEnd({
 
 /// The size of the find's drawing at the end of a solved row.
 const double findRowSize = 40;
+
+/// The mark of a case left half done at the end of its row (owner,
+/// 2026-12-13: "a pulsating hourglass over a question mark" in the place
+/// of the found icon; APP-GAM-012): `ui/mark_started`, [findRowSize]
+/// square, pulsing gently (its size from 88% to 100% and back in
+/// [StartedMark.period]); still under reduced motion (APP-UX-020). While
+/// the art is not loaded, Material's hourglass.
+class StartedMark extends StatefulWidget {
+  const StartedMark({super.key});
+
+  /// One breath of the pulse, in and out.
+  static const Duration period = Duration(milliseconds: 1600);
+
+  /// The smallest size of the pulse, of [findRowSize].
+  static const double least = 0.88;
+
+  @override
+  State<StartedMark> createState() => _StartedMarkState();
+}
+
+class _StartedMarkState extends State<StartedMark>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: StartedMark.period,
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pulse
+        ..stop()
+        ..value = 1;
+    } else if (!_pulse.isAnimating) {
+      _pulse.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    key: const ValueKey<String>('started-mark'),
+    dimension: findRowSize,
+    child: AnimatedBuilder(
+      animation: _pulse,
+      builder: (context, child) => Transform.scale(
+        scale:
+            StartedMark.least +
+            (1 - StartedMark.least) *
+                Curves.easeInOut.transform(
+                  MediaQuery.disableAnimationsOf(context) ? 1 : _pulse.value,
+                ),
+        child: child,
+      ),
+      child: const UiIcon(
+        UiArt.markStarted,
+        fallback: Icons.hourglass_bottom,
+        size: findRowSize,
+        fallbackSize: 32,
+      ),
+    ),
+  );
+}
 
 /// The number of a row: on paper a disc of the mode's accent (the tabs'
 /// tan; ginger for the cats, ice at Christmas; APP-UX-015) with its ink,
@@ -1051,6 +1124,7 @@ class _PackList extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: Listenable.merge(<Listenable>[
       Progress.solved,
+      SavedBoards.changes,
       ListFilters.of(mode),
       ListFilters.hideGrids,
       Progress.heads,
@@ -1105,6 +1179,7 @@ class _PackList extends StatelessWidget {
               solved: isSolved,
               find: findFor(c.id, c.lost, mode),
               mode: mode,
+              started: SavedBoards.has(SavedBoards.keyOf(mode: mode, id: c.id)),
             );
             if (pictures) {
               return _PictureRow(

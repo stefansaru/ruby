@@ -162,46 +162,12 @@ class CaseSession {
     }
     if (!place(_selected, cell)) return TapOutcome.refused;
     if (misplaced(_selected)) return TapOutcome.placed;
-    final forced = oneSquareLeft;
-    final next = forced >= 0 ? forced : nextWaiting;
+    // The next waiting person, in the list's order. From 2026-12-12 to
+    // 2026-12-13 the person with one square left on the board came first
+    // (APP-GAM-019, retired: docs/History.md).
+    final next = nextWaiting;
     if (next >= 0) _selected = next;
     return TapOutcome.placed;
-  }
-
-  /// The squares the board itself leaves open to a piece not yet placed
-  /// (APP-GAM-019): a square someone can be on, with nobody on it, not
-  /// crossed by the player ([notes]), and in no row or column of anybody
-  /// placed (nor, in a no-touch case, touching them: the board crosses
-  /// those too). Read from the board alone: never the statements, the
-  /// rules of the case or the solution, so it gives nothing away.
-  Set<int> get boardOpenSquares {
-    final placed = <int>[
-      for (final at in pos)
-        if (at >= 0) at,
-    ];
-    return <int>{
-      for (var x = 0; x < c.cells.length; x++)
-        if (c.canOccupy(x) &&
-            !placed.contains(x) &&
-            !_notes.contains(x) &&
-            !placed.any((int y) => c.clash(x, y)))
-          x,
-    };
-  }
-
-  /// The person a placement moves the selection to because only one
-  /// square is left for them (owner, 2026-12-12, APP-GAM-019: "After a
-  /// placement, when another person has only one square left, counted
-  /// only from what the board shows ... the game moves to that person
-  /// next"): the first person in the list's order who is not placed, when
-  /// the board leaves exactly one square open ([boardOpenSquares]); -1
-  /// when it leaves none or several, or nobody waits. The board offers the
-  /// same squares to everyone waiting, so a person has one square left
-  /// exactly when the board has one.
-  int get oneSquareLeft {
-    final waiting = pos.indexOf(-1);
-    if (waiting < 0) return -1;
-    return boardOpenSquares.length == 1 ? waiting : -1;
   }
 
   /// Puts [person] on [cell]. Refused (returns false) when the square

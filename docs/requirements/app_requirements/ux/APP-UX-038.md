@@ -69,8 +69,10 @@ whole account in [features/BoardLife.md](../../../features/BoardLife.md)):
    rain); the **drawn scenes** and the water's drawn frames; **each wall across the board drawn
    among the objects** (after the rows above it, before the rows below: a sofa at the top of its
    room rises over the wall at its back; owner, input/7.jpeg, "draw couch on top of wall"), a long
-   thing at a room's top stopping under the wall on every square once one is kept clear; **a
-   kind's own top** (the till, the bell, the screen, the papers) **laid once a table**; the
+   thing at a room's top stopping under the wall on every square once one is kept clear; **every
+   top laid once a table** (owner, 2026-12-13: one of each item per counter, no two teapots
+   on one counter; from the second gameplay audit of the same day until then only a kind's own
+   top, the till, the bell, the screen, the papers); the
    staff counters' tills and screens **seen from their backs** (GEN-099 keeps the rule).
 
 ## Why
@@ -93,7 +95,7 @@ and snow are fine", the amounts "both OK").
 - [x] The PixelLab grid of 64: a drawing 64 a square wide is laid on its grid with its rise (`test/widgets/board_life_test.dart`, `test/widgets/wall_order_test.dart`)
 - [x] The critters (8): `test/widgets/critters_test.dart`
 - [x] The walls across among the objects; a long thing under its room's top wall (8): `test/widgets/wall_order_test.dart`
-- [x] A kind's own top once a table (8): `test/widgets/kind_tops_once_test.dart`
+- [x] A kind's own top once a table (8), and since 2026-12-13 every top once a table (one of each item per counter): `test/widgets/kind_tops_once_test.dart`
 - [ ] Judged on a phone by the owner, and the cost on a low-end phone looked at
 
 ## Implementation
