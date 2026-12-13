@@ -10,7 +10,6 @@ import 'package:ruby/data/christmas.dart';
 import 'package:ruby/data/settings.dart';
 import 'package:ruby/engine/case_text.dart';
 import 'package:ruby/engine/model.dart';
-import 'package:ruby/engine/tier.dart';
 import 'package:ruby/gen/gen_check.dart';
 import 'package:ruby/gen/gen_config.dart';
 import 'package:ruby/gen/gen_scene.dart';
@@ -139,17 +138,18 @@ void main() {
       kinds: c.kinds,
       cells: <Cell>[
         for (final x in c.cells)
-          x.index == off.index
-              ? Cell(
-                  index: x.index,
-                  grid: x.grid,
-                  row: x.row,
-                  col: x.col,
-                  area: x.area,
-                  kind: chair,
-                  instance: x.instance,
-                )
-              : x,
+          if (x.index == off.index)
+            Cell(
+              index: x.index,
+              grid: x.grid,
+              row: x.row,
+              col: x.col,
+              area: x.area,
+              kind: chair,
+              instance: x.instance,
+            )
+          else
+            x,
       ],
       openings: c.openings,
       people: c.people,
