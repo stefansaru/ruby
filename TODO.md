@@ -2328,3 +2328,12 @@ in docs/History.md). Every item named here says what is left.
   over a hearth is a light kind that glows. Auto-advance: the owner thought it dropped; explained,
   to rule. Q6 and Q7 left as they are (not chosen).
   - Auto-advance: dropped (owner, after the explanation): remove APP-GAM-019's code, test and requirement (moved to History.md with the reason: counted from the board alone it almost never changed the selection).
+- Owner 2026-12-13 11:08 (input/decor_beachgrass.png): "Beach grass is also found in other grassy
+  patches. We should redraw other grassy patches to include beach stuff like seashells, sand
+  castles, sand toys, slippers etc. careful with these objects as sandy areas non-beach related
+  might not get these kind of objects. For the lake we might have no sand typically. Please check
+  for consistency and accuracy." So: the decor mounds must never look like a clue kind (the beach
+  grass is a kind); beach decor gets small beach things (shells, a sand castle, a bucket and spade,
+  flip-flops), never a clue kind of that place (the beach ball is one: check the list per place);
+  desert dunes get desert decor; lake shores no sand decor; a check that no decor drawing
+  matches a kind of its place.
