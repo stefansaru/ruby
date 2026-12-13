@@ -1072,3 +1072,149 @@ List<Opening>? planDoors(
   }
   return doors;
 }
+
+/// What [layoutResort] lays on one grid: the areas in index order and the
+/// lift's line, from the Summit's end to the Car Park's.
+typedef ResortLaid = ({List<AreaSpec> specs, List<(int, int)> line});
+
+/// The kind on square [i] of a lift's line from its Summit end (GEN-103): a
+/// pylon on every even square, a ski chair between two pylons on every odd
+/// one. A line has an odd length, so both its ends hold a pylon.
+bool liftPylonAt(int i) => i.isEven;
+
+/// Lays the areas of a [Resort] place on one grid (GEN-103): the lift's line
+/// down one column (or along one row) from the [Resort.summit] at the grid's
+/// edge to the [Resort.base] at the opposite edge, of an odd length (the
+/// Car Park takes the last square of the column too where the grid's
+/// length is even); the [Resort.piste] along the line between them, two
+/// squares wide where the grid is eight or more across; the other areas
+/// seeded at random and every area grown square by square ([growBlobs]),
+/// the Piste too where the line is under five squares long (it is still
+/// under two). [pool] is the areas this grid may take, in the order the
+/// scene would take them: the Summit, the Car Park and (with three areas or
+/// more) the Piste are always taken, the rest in the pool's order up to
+/// [wanted]. Fills [areaOf] from [first]; null when the pool has no Summit
+/// or no Car Park, the grid is under four a side, a cut corner leaves no
+/// line, or the growth fails.
+///
+/// Random calls, in order: the way (down or across); across, the Summit's
+/// side; the line's column (or row); the Piste's second column, where it
+/// has one; the seeds; the growth.
+ResortLaid? layoutResort({
+  required Resort plan,
+  required List<List<int>> areaOf,
+  required List<List<bool>> has,
+  required List<AreaSpec> pool,
+  required int wanted,
+  required int first,
+  required Random rnd,
+}) {
+  final rows = areaOf.length;
+  final cols = rows == 0 ? 0 : areaOf.first.length;
+  if (rows < 4 || cols < 4 || wanted < 2) return null;
+  AreaSpec? named(String name) =>
+      pool.where((AreaSpec s) => s.name == name).firstOrNull;
+  final summit = named(plan.summit);
+  final base = named(plan.base);
+  if (summit == null || base == null) return null;
+  final piste = wanted >= 3 ? named(plan.piste) : null;
+  final order = <AreaSpec>[summit, base, ?piste];
+  for (final s in pool) {
+    if (order.length >= wanted) break;
+    if (!order.contains(s)) order.add(s);
+  }
+  if (order.length < wanted) return null;
+  int indexOf(AreaSpec s) => first + order.indexOf(s);
+
+  final down = rnd.nextBool();
+  final flip = !down && rnd.nextBool();
+  final long = down ? rows : cols;
+  final wide = down ? cols : rows;
+  // Square [i] along the line's way, [j] across it, as (row, column); the
+  // Summit's end is i = 0.
+  (int, int) at(int i, int j) => down ? (i, j) : (j, flip ? cols - 1 - i : i);
+  bool there(int i, int j) {
+    if (j < 0 || j >= wide) return false;
+    final (r, k) = at(i, j);
+    return has[r][k];
+  }
+
+  final end = long.isOdd ? long - 1 : long - 2;
+  final lines = <int>[
+    for (var j = 0; j < wide; j++)
+      if (List<int>.generate(long, (int i) => i).every((int i) => there(i, j)))
+        j,
+  ];
+  if (lines.isEmpty) return null;
+  final c = lines[rnd.nextInt(lines.length)];
+  // The Piste's second column, beside the lift, where the grid is wide.
+  int? second;
+  if (piste != null && wide >= 8) {
+    final sides = <int>[
+      for (final d in const <int>[-1, 1])
+        if (List<int>.generate(
+          end - 1,
+          (int i) => i + 1,
+        ).every((int i) => there(i, c + d)))
+          c + d,
+    ];
+    if (sides.isNotEmpty) second = sides[rnd.nextInt(sides.length)];
+  }
+  void put(int i, int j, AreaSpec s) {
+    final (r, k) = at(i, j);
+    areaOf[r][k] = indexOf(s);
+  }
+
+  put(0, c, summit);
+  for (var i = end; i < long; i++) {
+    put(i, c, base);
+  }
+  final middle = piste ?? base;
+  for (var i = 1; i < end; i++) {
+    put(i, c, middle);
+    if (second != null) put(i, second, middle);
+  }
+  var filled = 0;
+  for (var r = 0; r < rows; r++) {
+    for (var k = 0; k < cols; k++) {
+      if (areaOf[r][k] >= 0) filled++;
+    }
+  }
+  final free = <(int, int)>[
+    for (var r = 0; r < rows; r++)
+      for (var k = 0; k < cols; k++)
+        if (has[r][k] && areaOf[r][k] < 0) (r, k),
+  ]..shuffle(rnd);
+  final rest = order
+      .where((AreaSpec s) => !<AreaSpec>[summit, base, ?piste].contains(s))
+      .toList();
+  if (free.length < rest.length) return null;
+  for (var a = 0; a < rest.length; a++) {
+    final (r, k) = free[a];
+    areaOf[r][k] = indexOf(rest[a]);
+    filled++;
+  }
+  var count = 0;
+  for (final row in has) {
+    count += row.where((bool b) => b).length;
+  }
+  // The Piste keeps its band where the line is long enough to make one.
+  final grow = <int>{
+    for (final s in order)
+      if (s != piste || end - 1 < 5) indexOf(s),
+  };
+  if (!growBlobs(
+    areaOf: areaOf,
+    has: has,
+    count: count,
+    filled: filled,
+    rnd: rnd,
+    grow: grow,
+  )) {
+    return null;
+  }
+  return (
+    specs: order,
+    line: <(int, int)>[for (var i = 0; i <= end; i++) at(i, c)],
+  );
+}

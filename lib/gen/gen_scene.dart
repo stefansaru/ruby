@@ -380,6 +380,9 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
   // squares and its cab's seat; and the way each grid's tracks run.
   final noses = <int, (List<(int, int)>, (int, int))>{};
   final tracksDown = <int, bool>{};
+  // A ski resort's lift on each grid that has one (GEN-103): its line from
+  // the Summit's end to the Car Park's.
+  final lifts = <int, List<(int, int)>>{};
 
   final grids = <GridDef>[];
   final areas = <AreaDef>[];
@@ -513,7 +516,28 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
         (layout is House && !layout.band ||
             mustOut <= houseBandDepth(rows, cols));
     final plan = layout is House && !fits ? const OpenAir() : layout;
+    // A ski resort lays its lift only on a grid that holds both its ends
+    // (GEN-103); the other grid of a case of two grows in the open air.
+    final resortPool = areaPool.sublist(areaSpecs.length);
+    final resort =
+        plan is Resort &&
+        resortPool.any((AreaSpec s) => s.name == plan.summit) &&
+        resortPool.any((AreaSpec s) => s.name == plan.base);
     switch (plan) {
+      case Resort() when resort:
+        final laid = layoutResort(
+          plan: plan,
+          areaOf: areaOf,
+          has: has,
+          pool: resortPool,
+          wanted: wanted,
+          first: first,
+          rnd: rnd,
+        );
+        if (laid == null) return null;
+        lifts[g] = laid.line;
+        wanted = laid.specs.length;
+        if (!take(laid.specs)) return null;
       case OpenAir():
         final free = <(int, int)>[
           for (var r = 0; r < rows; r++)
@@ -668,6 +692,32 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
       rows,
       (_) => List<String>.filled(cols, '.'),
     );
+    // The lift (GEN-103): a pylon on every second square of its line from
+    // the Summit's end, a ski chair on each square between two. Laid
+    // before any room is furnished; no random call.
+    final line = lifts[g];
+    final liftKinds = layout is Resort ? layout.liftKinds : const <String>{};
+    if (line != null && layout is Resort) {
+      final ends = (
+        areaSpecs[areaOf[line.first.$1][line.first.$2]].name,
+        areaSpecs[areaOf[line.last.$1][line.last.$2]].name,
+      );
+      if (ends != (layout.summit, layout.base)) return null;
+      int indexOf(String name) {
+        final kind = setting.kinds.firstWhere((KindSpec x) => x.name == name);
+        var index = usedKinds.indexOf(kind);
+        if (index < 0) {
+          index = usedKinds.length;
+          usedKinds.add(kind);
+        }
+        return index;
+      }
+
+      for (var i = 0; i < line.length; i++) {
+        final (r, k) = line[i];
+        kindAt[r][k] = indexOf(liftPylonAt(i) ? layout.pylon : layout.chair);
+      }
+    }
     for (var a = 0; a < wanted; a++) {
       final spec = areaSpecs[first + a];
       // A station's engine holds its nose across its front line (one
@@ -727,7 +777,14 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
                 ...drawnOrder.where(((int, int) p) => rank(p) == r),
             ]
           : drawnOrder;
-      final listed = setting.kinds.where(spec.allows).toList()..shuffle(rnd);
+      // The lift's kinds stand only on its line (GEN-103).
+      final listed =
+          setting.kinds
+              .where(
+                (KindSpec x) => spec.allows(x) && !liftKinds.contains(x.name),
+              )
+              .toList()
+            ..shuffle(rnd);
       if (listed.isEmpty) continue;
       final target = (mine.length * (0.2 + rnd.nextDouble() * 0.15)).round();
       // A long or cornered object may take a small area past its target:
@@ -747,7 +804,8 @@ CaseDef? drawScene(GenConfig cfg, Random rnd) {
               max(1, target),
               mine.length >= 8 ? 3 : (mine.length >= 4 ? 2 : 1),
             );
-      var placed = 0;
+      // The lift's squares count as the area's things (GEN-103).
+      var placed = mine.where(((int, int) p) => kindAt[p.$1][p.$2] >= 0).length;
       // The landmarks this area already has: one of each at most (GEN-045).
       final standing = <KindSpec>{};
       // How many of each kind it has: [kindsPerRoom] at most (GEN-056).
