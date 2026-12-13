@@ -18,7 +18,7 @@ Every grid shows a number for each column (1 on the left) and for each row (1 at
 - [x] Hints name squares by column and row, both numbers ("column 2, row 3"; 2026-12-01, was "letter then number")
 
 ## Implementation
-Wording side built (2026-11-24, columns as numbers since 2026-12-01): clue sentences name rows and columns by number, a square is named through `Wording.square` (`CaseDef.cellLabel`, "B3", is only a notation of the tools now), and on a two-grid case row and column sentences end "of her grid" / "of his grid" (GEN-024). The grid draws the numbers on four sides (`lib/widgets/case_grid.dart`, APP-UX-010). The hint text is proposed copy, not approved.
+Wording side built (2026-11-24, columns as numbers since 2026-12-01): clue sentences name rows and columns by number, a square is named through `Wording.square` (`CaseDef.cellLabel`, "B3", is only a notation of the tools now), and on a two-grid case row and column sentences end "of her grid" / "of his grid" (GEN-024). The grid draws the numbers under the grid and on its left (four sides until 2026-12-13; `lib/widgets/case_grid.dart`, APP-UX-010). The hint text is proposed copy, not approved.
 
 ## Related Tests
 `test/engine/wording_test.dart`, `test/data/packs_test.dart` (GEN-024).

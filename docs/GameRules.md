@@ -212,7 +212,8 @@ murder keyword anywhere, this would help the rating, and make the book more chil
 ## 3. Coordinates
 
 Columns are numbered from the left and rows from the top (1, 2, 3...), and the numbers
-are written round the grid on all four sides (APP-UX-010). The one word for a place on a
+are written under the grid and on its left (APP-UX-010; on all four sides until 2026-12-13,
+when the owner took off those over the grid and on its right, where the top row's drawings rise). The one word for a place on a
 grid is **square**. A square is named by its column, then its row: "column 2, row 3", and
 with two grids "column 2, row 3 (Upstairs)"; each language says it through
 `Wording.square` (APP-GAM-014). Statements name a row or column outright: "She was in

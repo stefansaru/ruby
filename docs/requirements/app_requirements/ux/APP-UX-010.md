@@ -1,12 +1,12 @@
 # APP-UX-010 — Numbers Round the Grid
 
 **Tags:** UX, Clarity, Grid, Settings
-**Status:** 🟡 Built, not yet judged by the owner on a phone (written 2026-12-01; two grids and the outer wall amended 2026-12-02)
+**Status:** 🟡 Built, not yet judged by the owner on a phone (written 2026-12-01; two grids and the outer wall amended 2026-12-02; two sides only since 2026-12-13)
 **Checked by tests:** yes (a test whose name starts with the id; `test/requirements_test.dart`, 2026-12-01)
 **NORM Sources:** (derived; no normative register exists yet)
 
 ## Requirement
-Columns and rows are both **numbered**: column 1 is on the left, row 1 at the top. Every grid shows small numbers in the face Tiny5 on **all four sides**, close to the grid, in a margin of about a quarter of a square per side (a fifth until 2026-12-04; their size and margin since then: APP-UX-019). On a case with two grids each grid has its own numbers.
+Columns and rows are both **numbered**: column 1 is on the left, row 1 at the top. Every grid shows small numbers in the face Tiny5 **under the grid (the columns) and on its left (the rows)** since 2026-12-13 (on all four sides until then), close to the grid, in a margin of about a quarter of a square per side; the margins over and to the right of the grid stay, empty, so the board keeps its place and size (a fifth until 2026-12-04; their size and margin since then: APP-UX-019). On a case with two grids each grid has its own numbers.
 
 **Between two grids the row numbers are shown once** (2026-12-02): when the two grids of a case have the same number of rows and columns, they stand edge to edge (the left one at the right of its half, the right one at the left of its half) and the row numbers of the gap are drawn once, centred in it (by the left grid, on the edge of its box; the right grid draws none on its left). Two grids of different shapes keep their own numbers on both sides, as their rows do not line up. With the numbers off nothing is joined.
 
@@ -14,7 +14,7 @@ Columns and rows are both **numbered**: column 1 is on the left, row 1 at the to
 
 The three-dots menu has a checked entry **"Grid numbers"**. Off: no numbers and no margin at all; the grid uses the full width. The choice is saved (key `grid_numbers`, on by default) and the case screen and the glossary's pictures follow it at once. **A lesson always shows the numbers**, whatever the switch says, and so does the glossary's picture of "Row and column": both explain the numbers.
 
-**The numbers stand at an even distance** (2026-12-01, evening): the gap between the **ink** of each number and the outer edge of the grid's border is the same on all four sides, and the numbers over and under the grid stand half-way between the edge of the box and the border. Those beside the grid keep the same gap to the border, so a number of two digits reaches further out. It is the ink that is placed, not the text box: Tiny5 draws its digits high in their box and at its left, which put the numbers under the grid nearly on its border (`inkBox` in `lib/widgets/ink.dart`, from the glyphs of the font file).
+**The numbers stand at an even distance** (2026-12-01, evening): the gap between the **ink** of each number and the outer edge of the grid's border is the same on both sides, and the numbers under the grid stand half-way between the edge of the box and the border. Those beside the grid keep the same gap to the border, so a number of two digits reaches further out. It is the ink that is placed, not the text box: Tiny5 draws its digits high in their box and at its left, which put the numbers under the grid nearly on its border (`inkBox` in `lib/widgets/ink.dart`, from the glyphs of the font file).
 
 Where a square is on the screen follows from one class, `GridGeometry`: drawing, taps, the lit holes of a walkthrough, the zoom view and the tests all ask it.
 
@@ -31,8 +31,10 @@ Owner, 2026-12-02, on the emulator's pictures (L10_01, "1 1" between the two gri
 
 Owner, 2026-12-01 (evening, `input/problem24.jpeg`): "please ensure that the numbers on the border of the grid appear at an even distance, roughly half the distance between left and the grid (or between right and the grid, or between top and the grid) so that the numbers under the bottom row appear at the same distance as the others. currently these are too close to the bottom border of the grid". The cause: the numbers were placed by their text box, and the wall is drawn across the grid's edge, half of it in the margin. Equal gaps on all four sides rather than every number centred in its margin (the agent's decision): beside the grid a centred "1" and a centred "12" would stand at two distances from the border.
 
+Owner, 2026-12-13 (round 4 of the walls): "we can hide the grid numbers on the top and on the right, because the top row objects can protrude vertically. The grid can be left where it is today." The tall drawings of the top row rise over the column numbers (the tall-drawing rule, the posts of 2026-12-13); the numbers under and left of the grid are where a reader looks first. The empty margins are kept (the agent's reading of "the grid can be left where it is"): no layout shift, and the top row's drawings keep their room.
+
 ## Acceptance Criteria
-- [x] Numbers on four sides in Tiny5; the margin is 0.255 of a square per side, 0.31 on grids of ten and more (`GridGeometry.edgeOf`, APP-UX-019, 2026-12-04; 0.22 until then) and never under 10 logical pixels (`GridGeometry.minMargin`: on a grid of twelve by twelve on a phone a fifth of a square would not hold a number that can be read; the agent's addition)
+- [x] Numbers under the grid and on its left in Tiny5, none over it or on its right, the margins unchanged (2026-12-13; four sides until then); the margin is 0.255 of a square per side, 0.31 on grids of ten and more (`GridGeometry.edgeOf`, APP-UX-019, 2026-12-04; 0.22 until then) and never under 10 logical pixels (`GridGeometry.minMargin`: on a grid of twelve by twelve on a phone a fifth of a square would not hold a number that can be read; the agent's addition)
 - [x] The switch is in the menu on the case list and in a case, saved and restored (`test/screens/numbers_test.dart`)
 - [x] Off: the margin is zero and a tap lands on the same square it is drawn on (`test/screens/numbers_test.dart`)
 - [x] A lesson shows numbers with the switch off

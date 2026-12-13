@@ -269,7 +269,8 @@ void main() {
       ))
         if (method == #drawParagraph) args[0] as double,
     ];
-    // Apart, as on one grid: numbers on both sides of both.
+    // Apart, as on one grid: row numbers on the left of both (none on the
+    // right since 2026-12-13).
     await _pump(
       tester,
       c,
@@ -290,9 +291,9 @@ void main() {
     final g = GridGeometry(c.grids[1], const Size(180, 180));
     // (A tab's name is drawn at its own origin, 0.)
     expect(joined[1].where((x) => x > 0 && x < g.margin), isEmpty);
-    // The left grid draws them further right: on the edge of its box,
-    // which is the middle of the gap when the boxes meet.
-    expect(joined[0].length, apart[0].length);
+    // The left grid draws them too: on the edge of its box, which is the
+    // middle of the gap when the boxes meet (the right grid's left numbers).
+    expect(joined[0].length, apart[0].length + rows);
     final width = g.size.width;
     final edge = joined[0].where((x) => x > width - g.margin / 2).length;
     expect(edge, rows);

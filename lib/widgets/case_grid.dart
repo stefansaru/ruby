@@ -927,9 +927,10 @@ class _GridPainter extends CustomPainter {
     );
   }
 
-  /// The numbers of the columns and rows round the grid (APP-UX-010). The
+  /// The numbers of the columns under the grid and of the rows on its left
+  /// (APP-UX-010; on four sides until 2026-12-13). The
   /// ink of every number is the same distance from the outer edge of the
-  /// grid's border on all four sides: half of what the margin leaves
+  /// grid's border on both sides: half of what the margin leaves
   /// beside the ink of a digit's height, so that the numbers over and
   /// under the grid sit half-way between the edge of the box and the
   /// border, and those beside it as far from the border as those (owner,
@@ -971,17 +972,21 @@ class _GridPainter extends CustomPainter {
         final List<Offset> centres;
         if (across) {
           final y = room - gap - box.height / 2;
-          centres = <Offset>[Offset(along, y), Offset(along, far.height - y)];
+          // Under the grid only: none over it, where the tall drawings of
+          // the top row rise (owner, 2026-12-13: "we can hide the grid
+          // numbers on the top and on the right, because the top row
+          // objects can protrude vertically. The grid can be left where it
+          // is today"). The margin stays, so the board does not move.
+          centres = <Offset>[Offset(along, far.height - y)];
         } else {
           final x = room - gap - box.width / 2;
           centres = <Offset>[
+            // On the left only (the same ruling), none on the right.
             if (joined != Side.west) Offset(x, along),
             // Between two grids, once, in the middle of the gap: the
-            // screen sets the two boxes edge to edge (owner, 2026-12-02).
-            if (joined == Side.east)
-              Offset(far.width, along)
-            else
-              Offset(far.width - room + gap + box.width / 2, along),
+            // screen sets the two boxes edge to edge (owner, 2026-12-02);
+            // they are the right-hand grid's left numbers.
+            if (joined == Side.east) Offset(far.width, along),
           ];
         }
         for (final at in centres) {

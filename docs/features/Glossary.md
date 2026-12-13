@@ -77,7 +77,7 @@ first).
 
 People in these pictures are discs with a letter, also when the game shows heads: a
 picture is a diagram (2026-12-01). The letter is set in Geist Pixel like every letter on
-a grid, and the numbers round a picture's grid in Tiny5, small, on all four sides
+a grid, and the numbers round a picture's grid in Tiny5, small, under the grid and on its left (four sides until 2026-12-13)
 (APP-UX-009, APP-UX-010).
 
 **The pictures follow "Grid numbers" in the menu** (2026-12-01): with the switch off they
