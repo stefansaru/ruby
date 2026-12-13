@@ -3,7 +3,8 @@
 // off the heads), written only when RUBY_SHOTS names a folder: the named
 // boards into <folder>/<name>_<RUBY_SHOTS_TAG>.png (everyone placed but the last, a still board),
 // and with RUBY_SHOTS_SHEET set the largest case of every place of the three
-// modes, placed so, into <folder>/sheet/ for a contact sheet.
+// modes, placed so, into <folder>/sheet/ for a contact sheet; with
+// RUBY_SHOTS_T the RUBY_SHOTS_EXTRA boards at those seconds of a living board.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -71,6 +72,7 @@ void main() {
       Mode mode,
       int grid, {
       bool everyone = false,
+      double? t,
     }) async {
       Progress.setMode(mode);
       final s = CaseSession(c);
@@ -102,6 +104,7 @@ void main() {
                         gridIndex: grid,
                         onTapCell: (_) {},
                         mode: mode,
+                        life: t == null ? null : ValueNotifier<double>(t),
                       ),
                     ),
                   ),
@@ -138,6 +141,16 @@ void main() {
         0,
         everyone: name.startsWith('tab_'),
       );
+    }
+    // RUBY_SHOTS_T: the extra boards again on a living board at these
+    // seconds (the foam breathing, the shore drifting).
+    for (final t in (Platform.environment['RUBY_SHOTS_T'] ?? '').split(',')) {
+      final seconds = double.tryParse(t);
+      if (seconds == null || extra == null) continue;
+      for (final id in extra.split(',')) {
+        final (mode, c) = find(id);
+        await save('$dir/${id}_t${t}_$tag.png', c, mode, 0, t: seconds);
+      }
     }
     if (!sheet) return;
     final byPlace = <String, (Mode, CaseDef)>{};
