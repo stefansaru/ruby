@@ -800,6 +800,7 @@ class BoardObjects {
           mirror: mirrorAlong(c, group),
           back: (String d) => mirrorBack(c, group, d),
           period: period,
+          style: areaStyleOf(name, c.areas[cells.first.area].name),
         );
     if (long == null) return null;
     var box = g.rectOf(cells.first.row, cells.first.col);

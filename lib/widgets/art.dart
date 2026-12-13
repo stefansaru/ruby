@@ -763,6 +763,10 @@ class Art {
   ///
   /// [period] as for [object]: each drawing is the period's own where it
   /// has one ([inPeriod]); [LongArt.name] is the shared name either way.
+  ///
+  /// [style] (from [areaStyleOf]) names the drawings of the area the
+  /// object stands in, `wide/<name>_<style>_h1`..., taken where that way
+  /// has one; elsewhere the kind's own drawings.
   LongArt? long(
     String kind,
     Lie way,
@@ -770,8 +774,12 @@ class Art {
     bool mirror = false,
     bool Function(String drawing)? back,
     Period? period,
+    String? style,
   }) {
-    final base = 'wide/${artName(kind)}';
+    final styled = style == null ? null : 'wide/${artName(kind)}_$style';
+    final base = styled != null && _drawnIn('${styled}_${way.name}1', period)
+        ? styled
+        : 'wide/${artName(kind)}';
     // A kind whose L opening upwards is its L opening downwards turned a
     // quarter ([turnedFromSouth]): the drawing of the way below, turned.
     final south = switch (way) {
@@ -1062,6 +1070,25 @@ Lie lieOf(List<(int, int)> at) {
 /// problem 66: "modern locomotive controls in 1 tile, several variants";
 /// drawn the same day, input/new20). Every other kind has two at most.
 const Map<String, int> oneSquareDrawings = <String, int>{'control desk': 3};
+
+/// The kinds drawn in the style of the area they stand in, by area name:
+/// the drawings `wide/<name>_<style>_h1`... ([Art.long]). The kind and its
+/// rules are unchanged; only its picture follows the room.
+///
+/// Owner, 2026-12-13 evening (input/tall_choices.txt, A49 and A51): the
+/// stone steps are "unfit for an apartment; keep for museum, jungle etc.;
+/// regenerate with apartment stairs": the Apartment Building's Stairwell
+/// shows indoor stairs, the Balcony, Alley and Roofs the stone steps. The
+/// same rule as the station chair (TODO, 2026-12-13 13:39: "the drawing
+/// chosen by the area it stands in").
+const Map<String, Map<String, String>> areaDrawings =
+    <String, Map<String, String>>{
+      'steps': <String, String>{'Stairwell': 'stairs'},
+    };
+
+/// The style of [kind]'s drawings in the area named [area], or null for
+/// its own ([areaDrawings]).
+String? areaStyleOf(String kind, String area) => areaDrawings[kind]?[area];
 
 /// How many drawings [variantsOf] shares out among the one-square objects
 /// of [kind]: two, or what [oneSquareDrawings] says.
