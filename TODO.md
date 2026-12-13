@@ -2249,3 +2249,8 @@ in docs/History.md). Every item named here says what is left.
   "in the sand"?" Ruled (multiple choice): English "on the Sand", "on the Forecourt", "at the
   Market" (en-GB and en-US; other languages keep their own preposition unless theirs reads as
   buried/inside).
+- Owner 2026-12-13 morning: write the art pipeline (docs/ArtPipeline.md: one process with a gate
+  per stage, all lessons learned folded in, a period-accuracy step for History), the checker
+  (tool/pixellab/check_art.py: size, standing width, transparency, leftover background, ground
+  under objects, stray pixels), and prepare it to generate images (History's Castle pilot first,
+  after bravo). The walls build installed on the phone to judge.
