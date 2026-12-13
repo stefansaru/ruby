@@ -33,8 +33,10 @@ const double shellEnd = 1.5;
 const double runnerHalf = 4;
 
 /// How large a person sits inside a car, as a share of the square: 0.78,
-/// not the 0.9 of a head elsewhere, so the shell's rim reads over them
-/// (the mock boards; docs/ArtStyle.md 20).
+/// not the 0.9 of a head elsewhere, so that the shell's rim reads round
+/// them (the mock boards; docs/ArtStyle.md 20). The heads and the car's
+/// objects are drawn over the rim since 2026-12-13 (owner: "The objects
+/// inside of the train should be drawn on top of the train").
 const double carHeadShare = 0.78;
 
 /// The colours of one train's shells: body, its lit rim, its shade.
@@ -462,7 +464,8 @@ class StationPlan {
 
   /// Each car's shell over its squares (the engine's over its cab, the
   /// nose drawn), its windows on the long sides where the case has them,
-  /// and the couplers between cars: over the objects and the people. A car
+  /// and the couplers between cars: under the objects and the people (owner,
+  /// 2026-12-13; over them until then). A car
   /// is moved by [shift] (by area), its bob; a coupler by the mean of the
   /// two cars it joins.
   void paintShells(

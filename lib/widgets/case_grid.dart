@@ -1214,6 +1214,12 @@ class _GridPainter extends CustomPainter {
       }
     }
 
+    // The cars' shells and the couplers, under the objects inside them and
+    // the people (owner, 2026-12-13, input/train_inside.png: "The objects
+    // inside of the train should be drawn on top of the train. Currently
+    // chairs appear behind the train outer shell"; over both until then).
+    _station?.paintShells(canvas, g.rectOf, cell, shift: carBob);
+
     // The shadows of every standing object, one layer over the floors and
     // walls and under every object (docs/ArtStyle.md 10), once drawn.
     final shadows = drawn ? _cast!.shadows : null;
@@ -1532,9 +1538,6 @@ class _GridPainter extends CustomPainter {
         paintDust(canvas, square, cell, drop.dust);
       }
     }
-
-    // The cars' shells over the people inside them, and the couplers.
-    _station?.paintShells(canvas, g.rectOf, cell, shift: carBob);
 
     // Rain or snow over the areas in the open, over the objects and the
     // heads, under the player's marks (docs/ArtStyle.md 11). The crosses
