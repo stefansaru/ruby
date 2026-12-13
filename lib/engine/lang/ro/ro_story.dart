@@ -62,9 +62,14 @@ mixin RoStory on WordingBase, RoNames, RoCommon {
     var on = '';
     if (at.kind >= 0) {
       final prep = roOnPrep(c, at.kind, mode);
+      // "pe o trapă" when the board has two (GEN-074; owner, 2026-12-13,
+      // input/solved_a_hatch.png: as the statements say it).
+      final n = objectNoun(c, at.kind);
+      final one = onlyOne(c, at.kind);
+      final g = roBehindGenitives[c.kinds[at.kind].name];
       on = roBehind(c, at.kind)
-          ? ', $prep ${roBehindGenitives[c.kinds[at.kind].name]!.$2}'
-          : ', $prep ${theObject(objectNoun(c, at.kind))}';
+          ? ', $prep ${one ? g!.$2 : '${n.fem ? 'unei' : 'unui'} ${g!.$1}'}'
+          : ', $prep ${one ? theObject(n) : roAn(n)}';
     }
     return '**$taker** ${t.did} ${t.noun.def} ${inAreaPlain(c, at.area)}$on.';
   }
@@ -270,7 +275,9 @@ mixin RoHints on WordingBase, RoNames, RoCommon, RoStatements, RoStory {
     final on = prepIt(roOnPrep(c, kind, mode), n);
     final onWord = on.substring(0, on.lastIndexOf(' '));
     final onIt = on.substring(on.lastIndexOf(' ') + 1);
-    return '**${capital(n.def)}** se află în căsuța de la '
+    // "**O trapă** se află ..." when the case has two (owner, 2026-12-13).
+    final what = onlyOne(c, kind) ? n.def : roAn(n);
+    return '**${capital(what)}** se află în căsuța de la '
         '**${square(c, cell)}**: a fi **$onWord** $onIt nu înseamnă a fi '
         '**lângă** $it.';
   }

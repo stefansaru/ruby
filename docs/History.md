@@ -2438,3 +2438,14 @@ player's crosses; never the statements), left exactly one square open (owner, 20
 alone it almost never changed the selection, as a placement rarely leaves one square
 open. The next person waiting in the list's order is selected again (APP-GAM-015); the
 requirement is retired.
+
+## The solved line said "the" for one of two (2026-12-05 to 2026-12-13; GEN-074)
+
+From 2026-12-05 the solved line ("**Dan** found the diamond ring on the hatch on the
+**Pier**") and the hint "The **swim ring** stands on ..., and **on** is not **beside**"
+named the object on the square with the definite article always, as that one object,
+while the statements said "a hatch" when the board had two. The owner, 2026-12-13 11:18
+(input/solved_a_hatch.png): "... found the ring on [a] hatch ..." because there are more
+than one hatches". Since then they ask `onlyOne` as the statements do, in every language.
+Until then too the Spanish hint said "tiene la **silla**" always (ChatGPT and Gemini,
+2026-12-06).

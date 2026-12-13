@@ -67,9 +67,12 @@ mixin ItStory on WordingBase, ItNames, ItCommon {
     if (at.kind >= 0) {
       final o = objectOf(c, at.kind);
       // "dietro al bancone" (GEN-099).
-      on = c.kinds[at.kind].behind
-          ? 'dietro ${o.withPre('a')} '
-          : '${o.withPre(onWord(c, at.kind, mode))} ';
+      // "su una botola" when the board has two (GEN-074; owner,
+      // 2026-12-13, input/solved_a_hatch.png: as the statements say it).
+      final one = onlyOne(c, at.kind);
+      final p = c.kinds[at.kind].behind ? 'a' : onWord(c, at.kind, mode);
+      final at0 = one ? o.withPre(p) : '$p ${o.withUn}';
+      on = c.kinds[at.kind].behind ? 'dietro $at0 ' : '$at0 ';
     }
     return '**$finder** ${f.didIt} $on${inArea(c, at.area)}.';
   }
@@ -321,7 +324,9 @@ mixin ItHints on WordingBase, ItNames, ItCommon, ItStatements, ItStory {
         ? 'dietro ${n.pre('a').trim()}'
         : n.pre(onWord(c, kind, mode)).trim();
     final besidePre = n.pre('a');
-    return "Nella casella **${square(c, cell)}** c'è ${n.art}**${n.word}**: "
+    // "c'è una **botola**" when the case has two (owner, 2026-12-13).
+    final art = onlyOne(c, kind) ? n.art : n.un;
+    return "Nella casella **${square(c, cell)}** c'è $art**${n.word}**: "
         'stare **$onPre**${onPre.endsWith("'") ? '' : ' '}${n.word} non è '
         'stare **accanto** $besidePre${n.word}.';
   }
