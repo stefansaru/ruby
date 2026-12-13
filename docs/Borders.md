@@ -135,13 +135,14 @@ the mockup). See section 8, round 3.
   areas are the puzzle; a border that wanders off the line changes what the player reads.
 - **Each border belongs to one side** (the "owner side" column). *Why:* a person or an object on
   the other side must never be covered. The rules for who owns it:
-  - a **room owns its walls**: against the outdoors the whole wall stands inside the room (its
-    side cap 7 px inside the line, its top wall's see-through face hanging 34 px into the room
-    over the floor of the area behind (R4), its bottom wall a solid low lip 18 px inside the room;
-    R2). The outdoor square stays clear;
+  - a **room owns its walls**, but every wall stands centred on its line, one wall per boundary
+    (owner, 2026-12-13, rounds 6 and 7, sections 11 and 13): its side cap on the line, its top
+    wall's see-through face over the floor of the area behind (R4), its bottom wall a solid low
+    lip; only on the board's edge and against a car's shell does a wall stand inside its room.
+    Until round 7 a side cap stood 7 px inside the room against the outdoors;
   - between **two rooms**, the cap sits centred on the line and the face hangs into the lower
-    room (as the pilot, `output/scratch/more52/pilot_front.png`); between two **buildings** the cap
-    is split, each half in its own building's material (4 + 4 px);
+    room (as the pilot, `output/scratch/more52/pilot_front.png`); between two **buildings** the
+    cap is one, in the lower (or west) room's material (split 4 + 4 px until round 7);
   - between two **outdoor** areas the transition lies on the **lower or wetter** side (sand under
     grass, water under any land, path under grass, ice under snow), so the land with people on it
     keeps its whole square; a hedge or bush line belongs to the forest;
@@ -760,9 +761,9 @@ rulings:* the weather (rain, snow) over everything in the open (docs/ArtStyle.md
 and windows' drawings before the heads, the area names' tabs over all (owner, 2026-12-03, tutorial
 audit A3), the red X of a wrong piece last (APP-GAM-015).
 
-*Not decided:* a side wall against an object whose drawing reaches over the column line (A the
-object over the cap, as today; B the wall cutting it, `sideWallsInFront`, off):
-`output/scratch/more80/side_walls.png` (by `test/widgets/side_walls_mock_test.dart`).
+*Decided (owner, 2026-12-13, "side walls A"):* an object whose drawing reaches over a wall down
+the board covers the wall's cap (A); B (`sideWallsInFront`, the wall cutting it) stays off, kept
+for the mockup (`output/scratch/more80/side_walls.png`, `side_walls_mock_test.dart`).
 
 A window in the lip on the board's bottom edge shows what is behind it (the room, the foot of what
 stands against the wall), no longer the pale daylight, which lay over a parked car's wheels once
@@ -770,12 +771,68 @@ the lip came in front.
 
 *The audit* (every place, smallest and largest case, solved: `output/scratch/more80/borders/`,
 `audit/sheet_*.png`): no wall over a head, no object in front of a front wall. Seen and left for the
-owner, as they follow earlier rulings: the area names' tabs over a head where one stands on the
-tab's square (cat-tutorial-011 "Reading Nook", cat-tutorial-003 "Playground", tutorial-007
-"Platform 1", christmas-tutorial-010 "Platform 2"; the tabs over all since 2026-12-03); a counter's
+owner then, as they followed earlier rulings: the area names' tabs over a head where one stands on
+the tab's square (cat-tutorial-011 "Reading Nook", cat-tutorial-003 "Playground", tutorial-007
+"Platform 1", christmas-tutorial-010 "Platform 2"; the tabs over all since 2026-12-03; moved off
+the heads since, section 13); a counter's
 front over the chin of the head behind it (2026-12-12; the counters lose their standing places
 with the "beside counter" ruling, being done on main).
 
 Tests (`test/widgets/border_paint_test.dart`): floor under soft edge (the shore), back wall under
 object (the sofa over the face behind it), object under front wall (the sofa's foot behind the lip,
 inner and on the edge), wall under head (the Hall's edge wall); `wall_order_test` for the lines.
+
+Tests per pair since round 7 (`test/widgets/zorder_test.dart`, on the calls of the grid's
+painter): floors under grid lines under walls; the walls down row 4 and every top face under the
+car of row 4, the bottom wall on the edge over it; the walls of rows 1 and 2 under the sofa there
+(side walls A; the test fails with option B); highlights and crosses over every object and wall;
+heads over all of them; the tabs last; the critters (their soft shadow) over the objects and walls
+and under every head.
+
+## 13. Round 7, the final walls round (owner, 2026-12-13, as built)
+
+The owner on `output/scratch/more80/side_walls.png` and two screenshots of easy-111 (TODO.md, the
+last entries). Pictures: `output/scratch/more82/` (`*_before_vs_after.png`; easy-111 at 3, 7.5
+and 12 s of a living board; `contact_sheet_1..4.png`, the largest case of every place of the
+three modes).
+
+- **One wall per boundary** ("in side_walls.png the walls are somehow doubled. Can't we avoid that
+  somehow?"): a wall down the board is one cap, in one material, centred on the line between the
+  two areas, a room's against the outdoors too (it stood inside the room until then, and between
+  two buildings the cap was split 4 + 4 in their materials, section 1); inside its room only on
+  the board's edge (no square beyond: the wall is the edge) and against a car's shell. A top face
+  between two buildings no longer draws its upper two pixels in the other's material. Most of the
+  doubling was the shadow strip beside every wall (next item).
+- **No wall casts a shadow** ("Walls cast NO shadows at all"): APP-UX-037's strips under and right
+  of every wall under a roof are gone (`GridLight.shadows`, `Shade.shadow`, `shadowShare`), and
+  so are the two pixels of shadow at the foot of every face and lip; the rooms keep their levels
+  (8, 20, 32%). A solid wall keeps its foot a step darker, inside the wall.
+- **Corners closed** ("the side wall is lengthened to reach the upper wall, so the corner is
+  closed, never clipped"): a wall down the board runs from the top of a wall across meeting its
+  upper end to the foot of one meeting its lower end (`BorderPainter.sideSpan`, `acrossSpan`), so
+  an L or a T has no notch.
+- **The front wall whole**: a window in the bottom wall on the board's edge is an opaque pane
+  (`edgePane`, a glint), no longer a hole the car's wheels showed through ("the wall simply covers
+  the objects' lowest strip"; an open door is still a gap).
+- **Side walls A** (section 12): kept and tested.
+- **Tabs off the heads**: rule 6 of APP-UX-008 (`tabPlace`, `lib/widgets/tab_spot.dart`): a tab
+  that would still cover a head moves to the first free corner of its area, flat at the top left,
+  bottom left, top right, bottom right, then down or up a column at each corner, never beside
+  another area's name (TODO 297). Over the 3600 solved pack cases 2104 tabs lay over a head
+  before, 265 after, each with no corner free (a station's one-square rooms with someone in them,
+  a column whose squares are all taken). The four boards of the audit are clear
+  (`tab_corner_test.dart`).
+- **Water corners** ("Please check water connections at the corners", easy-111): at an outer corner
+  of the water the straight banks and their foam stop at the curve, and the curve leaves each bank
+  at that bank's depth there, so the drifting bank no longer pokes stray foam pixels past it; a
+  toothed land edge comes up to nothing over 12 art pixels where it meets water
+  (`_tapered`), running into the shore's curve.
+- **The corner bench** ("The L shaped bench looks flipped vertically"): every L kind's drawing
+  leaves empty the quarter its squares leave empty (checked over every L kind of the packs, every
+  way and drawing, `corner_turn_test.dart`); the bench's `_nw1` and `_ne1` were its `_sw1` and
+  `_se1` mirrored top to bottom, the seat's apron at the bottom reading as its front, so where its
+  L opens upwards the downward drawing is shown turned a quarter, backs outside
+  (`turnedFromSouth`). *For the owner:* the counters and desks opening upwards also show their
+  doors on the outside (towards the viewer, the only side a drawing from the front can show);
+  turned, the sinks and drawers lie sideways, so they keep their own drawings.
+
