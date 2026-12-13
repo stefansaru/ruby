@@ -5,7 +5,7 @@ variant: v1
 kind: train nose
 group: object
 shows: "a green steam locomotive front seen from the front and above, its boiler with a brass bell and chimney running down one column to the round smokebox door and red buffers"
-matches_name: yes
+matches_name: no
 canvas: 128x128
 object_box: 46x114
 squares: 2
@@ -24,7 +24,7 @@ casts_shadow: yes
 blank_top: no
 contains: [green boiler, chimney, brass bell, dome, red spoked wheels, cowcatcher, lamp]
 contains_other_kinds: []
-issues: []
+issues: ["heads down the board, not east: windscreen at the bottom (second gameplay audit, 2026-12-13)"]
 status: draft
 review: "owner 2026-12-12 (review 2): train_nose_e_vintage -> not OK: v1, v2 (redraw horizontal)"
 ---

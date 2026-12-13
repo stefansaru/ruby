@@ -2208,3 +2208,4 @@ in docs/History.md). Every item named here says what is left.
     (docs/process/ArchitectureReview_2026-12-13.md), the dead code removed, the saved data and
     assets made defensive with tests, the art loaded sixteen at a time, six unreachable
     drawings and `cupertino_icons` dropped; the proposals not done are items 345 to 355.
+- Owner 2026-12-13 morning: "opening a map should push it to the last played queue": a case enters Recent when it is opened (not only after a piece is placed; APP-UX-042 changes).
