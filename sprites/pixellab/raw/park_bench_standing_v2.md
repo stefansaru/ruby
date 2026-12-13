@@ -4,10 +4,10 @@ id: park_bench_standing
 variant: v2
 kind: "park bench"
 group: object
-shows: "redrawn narrow: 34 px wide, 84 tall, down one column"
+shows: "a wooden park bench down a column, its slatted back along the left side, the seat facing right, black iron arm-ends at both ends; redrawn 2026-12-14 (round r11, PixelLab pro flash 64 x 192) to fill its three squares"
 matches_name: yes
-canvas: 192x192
-object_box: 34x84
+canvas: 64x192
+object_box: 30x102
 squares: 3
 orientation: standing
 front_on: yes
@@ -22,7 +22,7 @@ emits_light: no
 animated: no
 casts_shadow: yes
 blank_top: no
-contains: [wooden slats, backrest, black iron arm-ends]
+contains: [wooden slats, backrest, iron arm-ends]
 contains_other_kinds: []
 issues: []
 status: draft

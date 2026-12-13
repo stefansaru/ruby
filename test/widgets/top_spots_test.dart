@@ -181,22 +181,25 @@ void main() {
           ),
       ];
       final used = <int>{};
+      final near = g.cell / 64 * 1.5 + 1;
       for (final f in feet) {
         var best = -1;
         var gap = double.infinity;
         for (final (i, s) in onBoard.indexed) {
-          final d = (s - f).distance;
+          final d = (s.dx - f.dx).abs();
           if (d < gap) {
             gap = d;
             best = i;
           }
         }
-        // Within an art pixel and the device pixel snap.
-        expect(
-          gap,
-          lessThan(g.cell / 64 * 1.5 + 1),
-          reason: 'standing $standing',
-        );
+        // Within an art pixel and the device pixel snap across; down its
+        // spot's line, a top whose head would rise past the top of the
+        // counter's squares is stepped towards its front edge (the counters
+        // fill their squares since 2026-12-14, fill_footprints.py), never up.
+        expect(gap, lessThan(near), reason: 'standing $standing');
+        final dy = f.dy - onBoard[best].dy;
+        expect(dy, greaterThan(-near), reason: 'standing $standing');
+        expect(dy, lessThan(g.cell * 0.3), reason: 'standing $standing');
         expect(used.add(best), isTrue, reason: 'two teddies on one spot');
       }
     }
