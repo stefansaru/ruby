@@ -120,7 +120,7 @@ Shaped from the drawing, flattened, leaning away from the nearest light of its r
 
 | What | Where | How |
 |---|---|---|
-| bob | every float on water (`floatKinds`) | 1 art pixel up and down, a sine of 2.4 s, its own phase |
+| bob | every float on water (`floatKinds`: the boats, the raft, the canoe, the air mattress, the swim ring, the duck, the surfboard and the beach ball since 2026-12-13), and a person on it with it | 1 art pixel up and down, a sine of its own pace (0.8 to 1.2 of 2.4 s, `bobPeriodOf`) and its own phase, both seeded by its first square (2026-12-13; the same 2.4 s for all until then) |
 | train bob | every car of a station, whole, and all in it (2026-12-12) | 1 device pixel up and down at most, a sine of 3.6 s, each car 0.9 rad behind the one before |
 | flicker | fireplace, campfire, candle, lantern, stove, bread oven | its drawn frames `<name>_f1`... where they exist, else three states of the flame's own pixels (brass light -> red light -> brass base), at random, 80 to 240 ms each, never the same twice running (`flameFrameAt`, section 12); and its light (APP-UX-037) glides between 0.84 and 1.10 of itself, a new level every 30 to 210 ms (sections 10, 12) |
 | waves | every water floor (pond, lake, sea, stream, canal, pool) | section 11: each wave lives: born small and faint, it grows to its 6 to 8 pixels as it travels 3 to 6 pixels one way (left or right, its own), then shrinks and fades at the end of its travel, never turning back; it rests unseen and is born again in another cell, the waves out of step; over still streaks, inside a lit shore; never a blink (the shimmer of two swapped frames went on 2026-12-11: the owner saw it blink) |
@@ -611,6 +611,17 @@ seesaw"): its tilt frames play only while someone stands on it (`BoardObjects.la
 per frame, after `sprites/pixellab/anim/seesaw_ends.json`: the left end lying across, the far
 end standing; the other end against it; mirrored with the drawing): `BoardObjects.seesawLift`,
 the head moved by it in the painter. Still: level.
+
+**The floats and who is on them** (owner, 2026-12-13 09:11, input/morning_surfboard.png: "The
+surfboard and other floating objects should bob like the boat when on the water. People standing
+on them should bob too together with the object"; the same morning: "Objects in the water should
+not bob synchronous"): every kind a pack lays on water that floats is in `floatKinds` (the
+surfboard and the beach ball joined it; the rocks, the reeds, the footbridges, the lane rope and
+the diving board stay still). Each float bobs on its own pace and phase (`bobPeriodOf`, `bobAt`,
+seeded by its first square), so no two keep step; `floatBob` gives an object's lift, and a head on
+any square of a float (and its reflection) is lifted by its float's, in step with that float only
+(`_floatLift` in the painter). Reduced motion stops both. Tests: `test/widgets/board_life_test.dart`
+(two floats out of step; a head's offset equals its boat's).
 
 **The lights on the tops** (owner, review 2: "make sure this emits light effect too with a
 small animation"): a lantern or a candle on a table (`lightTops`: lantern, candle,
