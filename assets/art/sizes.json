@@ -18661,12 +18661,12 @@
   "ui/place_tops/beach.png": {
    "group": "ui",
    "how": "pixellab_ui",
-   "note": "PixelLab banner, its 2x copy (install_dropins.py, 2026-12-12)",
+   "note": "Composed by tool/pixellab/beach_top.py on 2026-12-13 (owner: \"The design at the top with a beach ... is hardly legible. Please regenerate it\"): sky, sea and sand bands with palms, huts and umbrellas drawn by PixelLab create_image_pro (48 x 48, the farm top as style), 384 x 44 doubled.",
    "size": [
     768,
     88
    ],
-   "source": "banners/x2/beach_v1.png",
+   "source": "tool/pixellab/beach_top.py",
    "status": "draft"
   },
   "ui/place_tops/cabin.png": {

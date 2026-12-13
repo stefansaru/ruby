@@ -364,7 +364,8 @@ void main() {
     });
 
     testWidgets('APP-UX-041 a filter that lets nothing through says so; Clear '
-        'brings back the page as it was', (tester) async {
+        'brings back the whole list (owner, 2026-12-13: every case until a '
+        'filter is set)', (tester) async {
       ListFilters.setBookFilter(
         const BookFilter(books: <int>{1}, places: <String>{'nowhere'}),
       );
@@ -378,7 +379,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(ListFilters.book.value, BookFilter.none);
       expect(noMatch, findsNothing);
-      expect(find.byType(BookCaseCard), findsNothing);
+      // No filter, nothing typed: every printed case, the first on show.
+      expect(find.byType(BookCaseCard), findsWidgets);
+      final list = tester.widget<ListView>(
+        find.byKey(const ValueKey<String>('book-scroll')),
+      );
+      expect(
+        (list.childrenDelegate as SliverChildBuilderDelegate).childCount,
+        1 + BookCases.printed.length,
+      );
     });
   });
 
